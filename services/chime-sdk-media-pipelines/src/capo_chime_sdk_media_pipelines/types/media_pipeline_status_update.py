@@ -9,5 +9,5 @@ MediaPipelineStatusUpdate: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaPipelineStatusUpdate) -> str:
+def _serialize_json(value: MediaPipelineStatusUpdate) -> str:
     return value

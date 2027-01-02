@@ -28,7 +28,7 @@ class DescribeKeyRegistrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeKeyRegistrationResponse:
+def _deserialize_json(data: dict) -> DescribeKeyRegistrationResponse:
     out: DescribeKeyRegistrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("AwsAccountId") is not None:
         out["aws_account_id"] = data["AwsAccountId"]
@@ -36,14 +36,14 @@ def deserialize_json(data: dict) -> DescribeKeyRegistrationResponse:
         import capo_quicksight.types.key_registration
 
         out["key_registration"] = (
-            capo_quicksight.types.key_registration.deserialize_json(
+            capo_quicksight.types.key_registration._deserialize_json(
                 data["KeyRegistration"]
             )
         )
     if data.get("QDataKey") is not None:
         import capo_quicksight.types.q_data_key
 
-        out["q_data_key"] = capo_quicksight.types.q_data_key.deserialize_json(
+        out["q_data_key"] = capo_quicksight.types.q_data_key._deserialize_json(
             data["QDataKey"]
         )
     if data.get("RequestId") is not None:

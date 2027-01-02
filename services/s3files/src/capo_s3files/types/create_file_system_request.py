@@ -30,7 +30,7 @@ class CreateFileSystemRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFileSystemRequest) -> dict:
+def _serialize_json(value: CreateFileSystemRequest) -> dict:
     out: dict = {}
     out["bucket"] = value["bucket"]
     if "prefix" in value:
@@ -43,7 +43,7 @@ def serialize_json(value: CreateFileSystemRequest) -> dict:
     if "tags" in value:
         import capo_s3files.types.tag_list
 
-        out["tags"] = capo_s3files.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_s3files.types.tag_list._serialize_json(value["tags"])
     if "accept_bucket_warning" in value:
         out["acceptBucketWarning"] = value["accept_bucket_warning"]
     return out

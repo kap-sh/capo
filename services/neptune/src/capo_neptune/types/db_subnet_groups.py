@@ -11,19 +11,19 @@ DBSubnetGroups: TypeAlias = list["capo_neptune.types.db_subnet_group.DBSubnetGro
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBSubnetGroups:
+def _deserialize_query(el: Element) -> DBSubnetGroups:
     import capo_neptune.types.db_subnet_group
 
     out: DBSubnetGroups = []
     for child in el.findall("DBSubnetGroup"):
-        out.append(capo_neptune.types.db_subnet_group.deserialize_query(child))
+        out.append(capo_neptune.types.db_subnet_group._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DBSubnetGroups:
+def _deserialize_query_flat(parent: Element, tag: str) -> DBSubnetGroups:
     import capo_neptune.types.db_subnet_group
 
     out: DBSubnetGroups = []
     for child in parent.findall(tag):
-        out.append(capo_neptune.types.db_subnet_group.deserialize_query(child))
+        out.append(capo_neptune.types.db_subnet_group._deserialize_query(child))
     return out

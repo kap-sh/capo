@@ -14,13 +14,13 @@ class TargetRedshiftCatalog(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetRedshiftCatalog) -> dict:
+def _serialize_aws_json_1_1(value: TargetRedshiftCatalog) -> dict:
     out: dict = {}
     out["CatalogArn"] = value["catalog_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TargetRedshiftCatalog:
+def _deserialize_aws_json_1_1(data: dict) -> TargetRedshiftCatalog:
     out: TargetRedshiftCatalog = {}  # type: ignore[typeddict-item]
     if data.get("CatalogArn") is not None:
         out["catalog_arn"] = data["CatalogArn"]

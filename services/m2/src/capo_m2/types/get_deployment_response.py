@@ -29,7 +29,7 @@ class GetDeploymentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDeploymentResponse:
+def _deserialize_json(data: dict) -> GetDeploymentResponse:
     out: GetDeploymentResponse = {}  # type: ignore[typeddict-item]
     if data.get("deploymentId") is not None:
         out["deployment_id"] = data["deploymentId"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> GetDeploymentResponse:
     if data.get("creationTime") is not None:
         import capo_m2.types.timestamp
 
-        out["creation_time"] = capo_m2.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_m2.types.timestamp._deserialize_json(
             data["creationTime"]
         )
     else:

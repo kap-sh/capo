@@ -10,5 +10,5 @@ ManagementType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ManagementType:
+def _deserialize_json(data: str) -> ManagementType:
     return cast(ManagementType, data)

@@ -75,7 +75,7 @@ class BaseConfigurationItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BaseConfigurationItem:
+def _deserialize_aws_json_1_1(data: dict) -> BaseConfigurationItem:
     out: BaseConfigurationItem = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:
         out["version"] = data["version"]
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> BaseConfigurationItem:
         import capo_config_service.types.configuration_item_capture_time
 
         out["configuration_item_capture_time"] = (
-            capo_config_service.types.configuration_item_capture_time.deserialize_aws_json_1_1(
+            capo_config_service.types.configuration_item_capture_time._deserialize_aws_json_1_1(
                 data["configurationItemCaptureTime"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_1(data: dict) -> BaseConfigurationItem:
         import capo_config_service.types.configuration_item_status
 
         out["configuration_item_status"] = (
-            capo_config_service.types.configuration_item_status.deserialize_aws_json_1_1(
+            capo_config_service.types.configuration_item_status._deserialize_aws_json_1_1(
                 data["configurationItemStatus"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_1(data: dict) -> BaseConfigurationItem:
         import capo_config_service.types.resource_type
 
         out["resource_type"] = (
-            capo_config_service.types.resource_type.deserialize_aws_json_1_1(
+            capo_config_service.types.resource_type._deserialize_aws_json_1_1(
                 data["resourceType"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_1(data: dict) -> BaseConfigurationItem:
         import capo_config_service.types.resource_creation_time
 
         out["resource_creation_time"] = (
-            capo_config_service.types.resource_creation_time.deserialize_aws_json_1_1(
+            capo_config_service.types.resource_creation_time._deserialize_aws_json_1_1(
                 data["resourceCreationTime"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_aws_json_1_1(data: dict) -> BaseConfigurationItem:
         import capo_config_service.types.supplementary_configuration
 
         out["supplementary_configuration"] = (
-            capo_config_service.types.supplementary_configuration.deserialize_aws_json_1_1(
+            capo_config_service.types.supplementary_configuration._deserialize_aws_json_1_1(
                 data["supplementaryConfiguration"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_1(data: dict) -> BaseConfigurationItem:
         import capo_config_service.types.recording_frequency
 
         out["recording_frequency"] = (
-            capo_config_service.types.recording_frequency.deserialize_aws_json_1_1(
+            capo_config_service.types.recording_frequency._deserialize_aws_json_1_1(
                 data["recordingFrequency"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_aws_json_1_1(data: dict) -> BaseConfigurationItem:
         import capo_config_service.types.configuration_item_delivery_time
 
         out["configuration_item_delivery_time"] = (
-            capo_config_service.types.configuration_item_delivery_time.deserialize_aws_json_1_1(
+            capo_config_service.types.configuration_item_delivery_time._deserialize_aws_json_1_1(
                 data["configurationItemDeliveryTime"]
             )
         )

@@ -17,7 +17,7 @@ class FunctionCodeLocationError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FunctionCodeLocationError:
+def _deserialize_json(data: dict) -> FunctionCodeLocationError:
     out: FunctionCodeLocationError = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
         out["error_code"] = data["ErrorCode"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> FunctionCodeLocationError:
     return out
 
 
-def redact_sensitive(value: FunctionCodeLocationError) -> dict[str, Any]:
+def _redact_sensitive(value: FunctionCodeLocationError) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:
         out["message"] = "*** Sensitive Data Redacted ***"

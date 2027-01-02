@@ -29,7 +29,7 @@ class LambdaFunctionInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LambdaFunctionInfo:
+def _deserialize_aws_json_1_1(data: dict) -> LambdaFunctionInfo:
     out: LambdaFunctionInfo = {}  # type: ignore[typeddict-item]
     if data.get("functionName") is not None:
         out["function_name"] = data["functionName"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> LambdaFunctionInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LambdaFunctionInfo:
+def _deserialize_cbor(data: dict) -> LambdaFunctionInfo:
     out: LambdaFunctionInfo = {}  # type: ignore[typeddict-item]
     if data.get("functionName") is not None:
         out["function_name"] = data["functionName"]

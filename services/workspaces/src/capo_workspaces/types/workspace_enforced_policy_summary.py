@@ -23,7 +23,7 @@ class WorkspaceEnforcedPolicySummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> WorkspaceEnforcedPolicySummary:
+def _deserialize_aws_json_1_1(data: dict) -> WorkspaceEnforcedPolicySummary:
     out: WorkspaceEnforcedPolicySummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceEnforcedPolicySummary:
     if data.get("CreatedAt") is not None:
         import capo_workspaces.types.timestamp
 
-        out["created_at"] = capo_workspaces.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_workspaces.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     else:
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceEnforcedPolicySummary:
         import capo_workspaces.types.resource_owner_type
 
         out["owner"] = (
-            capo_workspaces.types.resource_owner_type.deserialize_aws_json_1_1(
+            capo_workspaces.types.resource_owner_type._deserialize_aws_json_1_1(
                 data["Owner"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceEnforcedPolicySummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> WorkspaceEnforcedPolicySummary:
+def _deserialize_cbor(data: dict) -> WorkspaceEnforcedPolicySummary:
     out: WorkspaceEnforcedPolicySummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -74,7 +74,7 @@ def deserialize_cbor(data: dict) -> WorkspaceEnforcedPolicySummary:
     if data.get("CreatedAt") is not None:
         import capo_workspaces.types.timestamp
 
-        out["created_at"] = capo_workspaces.types.timestamp.deserialize_cbor(
+        out["created_at"] = capo_workspaces.types.timestamp._deserialize_cbor(
             data["CreatedAt"]
         )
     else:
@@ -84,7 +84,7 @@ def deserialize_cbor(data: dict) -> WorkspaceEnforcedPolicySummary:
     if data.get("Owner") is not None:
         import capo_workspaces.types.resource_owner_type
 
-        out["owner"] = capo_workspaces.types.resource_owner_type.deserialize_cbor(
+        out["owner"] = capo_workspaces.types.resource_owner_type._deserialize_cbor(
             data["Owner"]
         )
     else:

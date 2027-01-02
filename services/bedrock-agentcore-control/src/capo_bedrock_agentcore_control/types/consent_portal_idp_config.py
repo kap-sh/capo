@@ -22,13 +22,13 @@ class ConsentPortalIdpConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConsentPortalIdpConfig) -> dict:
+def _serialize_json(value: ConsentPortalIdpConfig) -> dict:
     out: dict = {}
     out["credentialProviderArn"] = value["credential_provider_arn"]
     import capo_bedrock_agentcore_control.types.allowed_scopes_type
 
     out["scopes"] = (
-        capo_bedrock_agentcore_control.types.allowed_scopes_type.serialize_json(
+        capo_bedrock_agentcore_control.types.allowed_scopes_type._serialize_json(
             value["scopes"]
         )
     )
@@ -37,7 +37,7 @@ def serialize_json(value: ConsentPortalIdpConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ConsentPortalIdpConfig:
+def _deserialize_json(data: dict) -> ConsentPortalIdpConfig:
     out: ConsentPortalIdpConfig = {}  # type: ignore[typeddict-item]
     if data.get("credentialProviderArn") is not None:
         out["credential_provider_arn"] = data["credentialProviderArn"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> ConsentPortalIdpConfig:
         import capo_bedrock_agentcore_control.types.allowed_scopes_type
 
         out["scopes"] = (
-            capo_bedrock_agentcore_control.types.allowed_scopes_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.allowed_scopes_type._deserialize_json(
                 data["scopes"]
             )
         )

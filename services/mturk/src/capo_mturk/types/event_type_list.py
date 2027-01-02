@@ -9,10 +9,10 @@ EventTypeList: TypeAlias = list["capo_mturk.types.event_type.EventType"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventTypeList) -> list:
+def _serialize_aws_json_1_1(value: EventTypeList) -> list:
     import capo_mturk.types.event_type
 
     out: list = []
     for item in value:
-        out.append(capo_mturk.types.event_type.serialize_aws_json_1_1(item))
+        out.append(capo_mturk.types.event_type._serialize_aws_json_1_1(item))
     return out

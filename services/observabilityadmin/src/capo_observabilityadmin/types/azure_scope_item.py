@@ -21,30 +21,30 @@ class AzureScopeItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureScopeItem) -> dict:
+def _serialize_json(value: AzureScopeItem) -> dict:
     out: dict = {}
     import capo_observabilityadmin.types.azure_telemetry_type_list
 
     out["TelemetryTypes"] = (
-        capo_observabilityadmin.types.azure_telemetry_type_list.serialize_json(
+        capo_observabilityadmin.types.azure_telemetry_type_list._serialize_json(
             value["telemetry_types"]
         )
     )
     import capo_observabilityadmin.types.azure_scope
 
-    out["Scope"] = capo_observabilityadmin.types.azure_scope.serialize_json(
+    out["Scope"] = capo_observabilityadmin.types.azure_scope._serialize_json(
         value["scope"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> AzureScopeItem:
+def _deserialize_json(data: dict) -> AzureScopeItem:
     out: AzureScopeItem = {}  # type: ignore[typeddict-item]
     if data.get("TelemetryTypes") is not None:
         import capo_observabilityadmin.types.azure_telemetry_type_list
 
         out["telemetry_types"] = (
-            capo_observabilityadmin.types.azure_telemetry_type_list.deserialize_json(
+            capo_observabilityadmin.types.azure_telemetry_type_list._deserialize_json(
                 data["TelemetryTypes"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> AzureScopeItem:
     if data.get("Scope") is not None:
         import capo_observabilityadmin.types.azure_scope
 
-        out["scope"] = capo_observabilityadmin.types.azure_scope.deserialize_json(
+        out["scope"] = capo_observabilityadmin.types.azure_scope._deserialize_json(
             data["Scope"]
         )
     else:

@@ -22,27 +22,27 @@ class ActiveContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActiveContext) -> dict:
+def _serialize_json(value: ActiveContext) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_lex_runtime_service.types.active_context_time_to_live
 
     out["timeToLive"] = (
-        capo_lex_runtime_service.types.active_context_time_to_live.serialize_json(
+        capo_lex_runtime_service.types.active_context_time_to_live._serialize_json(
             value["time_to_live"]
         )
     )
     import capo_lex_runtime_service.types.active_context_parameters_map
 
     out["parameters"] = (
-        capo_lex_runtime_service.types.active_context_parameters_map.serialize_json(
+        capo_lex_runtime_service.types.active_context_parameters_map._serialize_json(
             value["parameters"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ActiveContext:
+def _deserialize_json(data: dict) -> ActiveContext:
     out: ActiveContext = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> ActiveContext:
         import capo_lex_runtime_service.types.active_context_time_to_live
 
         out["time_to_live"] = (
-            capo_lex_runtime_service.types.active_context_time_to_live.deserialize_json(
+            capo_lex_runtime_service.types.active_context_time_to_live._deserialize_json(
                 data["timeToLive"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> ActiveContext:
         import capo_lex_runtime_service.types.active_context_parameters_map
 
         out["parameters"] = (
-            capo_lex_runtime_service.types.active_context_parameters_map.deserialize_json(
+            capo_lex_runtime_service.types.active_context_parameters_map._deserialize_json(
                 data["parameters"]
             )
         )
@@ -71,13 +71,13 @@ def deserialize_json(data: dict) -> ActiveContext:
     return out
 
 
-def redact_sensitive(value: ActiveContext) -> dict[str, Any]:
+def _redact_sensitive(value: ActiveContext) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:
         import capo_lex_runtime_service.types.active_context_parameters_map
 
         out["parameters"] = (
-            capo_lex_runtime_service.types.active_context_parameters_map.redact_sensitive(
+            capo_lex_runtime_service.types.active_context_parameters_map._redact_sensitive(
                 value["parameters"]
             )
         )

@@ -30,12 +30,12 @@ class StartLendingAnalysisRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartLendingAnalysisRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartLendingAnalysisRequest) -> dict:
     out: dict = {}
     import capo_textract.types.document_location
 
     out["DocumentLocation"] = (
-        capo_textract.types.document_location.serialize_aws_json_1_1(
+        capo_textract.types.document_location._serialize_aws_json_1_1(
             value["document_location"]
         )
     )
@@ -47,14 +47,14 @@ def serialize_aws_json_1_1(value: StartLendingAnalysisRequest) -> dict:
         import capo_textract.types.notification_channel
 
         out["NotificationChannel"] = (
-            capo_textract.types.notification_channel.serialize_aws_json_1_1(
+            capo_textract.types.notification_channel._serialize_aws_json_1_1(
                 value["notification_channel"]
             )
         )
     if "output_config" in value:
         import capo_textract.types.output_config
 
-        out["OutputConfig"] = capo_textract.types.output_config.serialize_aws_json_1_1(
+        out["OutputConfig"] = capo_textract.types.output_config._serialize_aws_json_1_1(
             value["output_config"]
         )
     if "kms_key_id" in value:
@@ -63,11 +63,11 @@ def serialize_aws_json_1_1(value: StartLendingAnalysisRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartLendingAnalysisRequest) -> dict:
+def _serialize_cbor(value: StartLendingAnalysisRequest) -> dict:
     out: dict = {}
     import capo_textract.types.document_location
 
-    out["DocumentLocation"] = capo_textract.types.document_location.serialize_cbor(
+    out["DocumentLocation"] = capo_textract.types.document_location._serialize_cbor(
         value["document_location"]
     )
     if "client_request_token" in value:
@@ -78,14 +78,14 @@ def serialize_cbor(value: StartLendingAnalysisRequest) -> dict:
         import capo_textract.types.notification_channel
 
         out["NotificationChannel"] = (
-            capo_textract.types.notification_channel.serialize_cbor(
+            capo_textract.types.notification_channel._serialize_cbor(
                 value["notification_channel"]
             )
         )
     if "output_config" in value:
         import capo_textract.types.output_config
 
-        out["OutputConfig"] = capo_textract.types.output_config.serialize_cbor(
+        out["OutputConfig"] = capo_textract.types.output_config._serialize_cbor(
             value["output_config"]
         )
     if "kms_key_id" in value:

@@ -11,12 +11,12 @@ ApprovalPolicyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ApprovalPolicyList:
+def _deserialize_json(data: list) -> ApprovalPolicyList:
     import capo_quicksight.types.approval_policy
 
     out: ApprovalPolicyList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.approval_policy.deserialize_json(item))
+        out.append(capo_quicksight.types.approval_policy._deserialize_json(item))
     return out

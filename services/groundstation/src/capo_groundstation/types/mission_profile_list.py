@@ -11,7 +11,7 @@ MissionProfileList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MissionProfileList:
+def _deserialize_json(data: list) -> MissionProfileList:
     import capo_groundstation.types.mission_profile_list_item
 
     out: MissionProfileList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> MissionProfileList:
         if item is None:
             continue
         out.append(
-            capo_groundstation.types.mission_profile_list_item.deserialize_json(item)
+            capo_groundstation.types.mission_profile_list_item._deserialize_json(item)
         )
     return out

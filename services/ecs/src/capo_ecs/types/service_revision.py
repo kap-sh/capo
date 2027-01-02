@@ -96,7 +96,7 @@ class ServiceRevision(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ServiceRevision:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceRevision:
     out: ServiceRevision = {}  # type: ignore[typeddict-item]
     if data.get("serviceRevisionArn") is not None:
         out["service_revision_arn"] = data["serviceRevisionArn"]
@@ -110,14 +110,14 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceRevision:
         import capo_ecs.types.capacity_provider_strategy
 
         out["capacity_provider_strategy"] = (
-            capo_ecs.types.capacity_provider_strategy.deserialize_aws_json_1_1(
+            capo_ecs.types.capacity_provider_strategy._deserialize_aws_json_1_1(
                 data["capacityProviderStrategy"]
             )
         )
     if data.get("launchType") is not None:
         import capo_ecs.types.launch_type
 
-        out["launch_type"] = capo_ecs.types.launch_type.deserialize_aws_json_1_1(
+        out["launch_type"] = capo_ecs.types.launch_type._deserialize_aws_json_1_1(
             data["launchType"]
         )
     if data.get("platformVersion") is not None:
@@ -127,14 +127,14 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceRevision:
     if data.get("loadBalancers") is not None:
         import capo_ecs.types.load_balancers
 
-        out["load_balancers"] = capo_ecs.types.load_balancers.deserialize_aws_json_1_1(
+        out["load_balancers"] = capo_ecs.types.load_balancers._deserialize_aws_json_1_1(
             data["loadBalancers"]
         )
     if data.get("serviceRegistries") is not None:
         import capo_ecs.types.service_registries
 
         out["service_registries"] = (
-            capo_ecs.types.service_registries.deserialize_aws_json_1_1(
+            capo_ecs.types.service_registries._deserialize_aws_json_1_1(
                 data["serviceRegistries"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceRevision:
         import capo_ecs.types.network_configuration
 
         out["network_configuration"] = (
-            capo_ecs.types.network_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.network_configuration._deserialize_aws_json_1_1(
                 data["networkConfiguration"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceRevision:
         import capo_ecs.types.container_images
 
         out["container_images"] = (
-            capo_ecs.types.container_images.deserialize_aws_json_1_1(
+            capo_ecs.types.container_images._deserialize_aws_json_1_1(
                 data["containerImages"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceRevision:
         import capo_ecs.types.service_connect_configuration
 
         out["service_connect_configuration"] = (
-            capo_ecs.types.service_connect_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.service_connect_configuration._deserialize_aws_json_1_1(
                 data["serviceConnectConfiguration"]
             )
         )
@@ -170,7 +170,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceRevision:
         import capo_ecs.types.service_volume_configurations
 
         out["volume_configurations"] = (
-            capo_ecs.types.service_volume_configurations.deserialize_aws_json_1_1(
+            capo_ecs.types.service_volume_configurations._deserialize_aws_json_1_1(
                 data["volumeConfigurations"]
             )
         )
@@ -178,21 +178,21 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceRevision:
         import capo_ecs.types.deployment_ephemeral_storage
 
         out["fargate_ephemeral_storage"] = (
-            capo_ecs.types.deployment_ephemeral_storage.deserialize_aws_json_1_1(
+            capo_ecs.types.deployment_ephemeral_storage._deserialize_aws_json_1_1(
                 data["fargateEphemeralStorage"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["created_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("vpcLatticeConfigurations") is not None:
         import capo_ecs.types.vpc_lattice_configurations
 
         out["vpc_lattice_configurations"] = (
-            capo_ecs.types.vpc_lattice_configurations.deserialize_aws_json_1_1(
+            capo_ecs.types.vpc_lattice_configurations._deserialize_aws_json_1_1(
                 data["vpcLatticeConfigurations"]
             )
         )
@@ -200,7 +200,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceRevision:
         import capo_ecs.types.resolved_configuration
 
         out["resolved_configuration"] = (
-            capo_ecs.types.resolved_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.resolved_configuration._deserialize_aws_json_1_1(
                 data["resolvedConfiguration"]
             )
         )
@@ -208,7 +208,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceRevision:
         import capo_ecs.types.ecs_managed_resources
 
         out["ecs_managed_resources"] = (
-            capo_ecs.types.ecs_managed_resources.deserialize_aws_json_1_1(
+            capo_ecs.types.ecs_managed_resources._deserialize_aws_json_1_1(
                 data["ecsManagedResources"]
             )
         )
@@ -216,7 +216,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceRevision:
         import capo_ecs.types.service_revision_overrides
 
         out["overrides"] = (
-            capo_ecs.types.service_revision_overrides.deserialize_aws_json_1_1(
+            capo_ecs.types.service_revision_overrides._deserialize_aws_json_1_1(
                 data["overrides"]
             )
         )
@@ -224,7 +224,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceRevision:
         import capo_ecs.types.gateway_connector_list
 
         out["gateway_connectors"] = (
-            capo_ecs.types.gateway_connector_list.deserialize_aws_json_1_1(
+            capo_ecs.types.gateway_connector_list._deserialize_aws_json_1_1(
                 data["gatewayConnectors"]
             )
         )
@@ -232,7 +232,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceRevision:
         import capo_ecs.types.monitoring_configuration
 
         out["monitoring"] = (
-            capo_ecs.types.monitoring_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.monitoring_configuration._deserialize_aws_json_1_1(
                 data["monitoring"]
             )
         )

@@ -79,7 +79,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "UpdateAccountSendingEnabled"))
     pairs.append(("Version", "2010-12-01"))
-    capo_ses.types.update_account_sending_enabled_request.serialize_query(
+    capo_ses.types.update_account_sending_enabled_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

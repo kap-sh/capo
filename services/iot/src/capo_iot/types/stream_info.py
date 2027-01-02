@@ -34,7 +34,7 @@ class StreamInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StreamInfo:
+def _deserialize_json(data: dict) -> StreamInfo:
     out: StreamInfo = {}  # type: ignore[typeddict-item]
     if data.get("streamId") is not None:
         out["stream_id"] = data["streamId"]
@@ -47,15 +47,17 @@ def deserialize_json(data: dict) -> StreamInfo:
     if data.get("files") is not None:
         import capo_iot.types.stream_files
 
-        out["files"] = capo_iot.types.stream_files.deserialize_json(data["files"])
+        out["files"] = capo_iot.types.stream_files._deserialize_json(data["files"])
     if data.get("createdAt") is not None:
         import capo_iot.types.date_type
 
-        out["created_at"] = capo_iot.types.date_type.deserialize_json(data["createdAt"])
+        out["created_at"] = capo_iot.types.date_type._deserialize_json(
+            data["createdAt"]
+        )
     if data.get("lastUpdatedAt") is not None:
         import capo_iot.types.date_type
 
-        out["last_updated_at"] = capo_iot.types.date_type.deserialize_json(
+        out["last_updated_at"] = capo_iot.types.date_type._deserialize_json(
             data["lastUpdatedAt"]
         )
     if data.get("roleArn") is not None:

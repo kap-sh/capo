@@ -36,7 +36,7 @@ class InvestigationEc2Instance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvestigationEc2Instance:
+def _deserialize_json(data: dict) -> InvestigationEc2Instance:
     out: InvestigationEc2Instance = {}  # type: ignore[typeddict-item]
     if data.get("instanceId") is not None:
         out["instance_id"] = data["instanceId"]
@@ -59,13 +59,13 @@ def deserialize_json(data: dict) -> InvestigationEc2Instance:
     if data.get("launchedAt") is not None:
         import capo_guardduty.types.timestamp
 
-        out["launched_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["launched_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["launchedAt"]
         )
     return out
 
 
-def redact_sensitive(value: InvestigationEc2Instance) -> dict[str, Any]:
+def _redact_sensitive(value: InvestigationEc2Instance) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "private_ip_address" in value:
         out["private_ip_address"] = "*** Sensitive Data Redacted ***"

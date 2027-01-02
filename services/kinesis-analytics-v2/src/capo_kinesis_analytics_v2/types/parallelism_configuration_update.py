@@ -31,13 +31,13 @@ class ParallelismConfigurationUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ParallelismConfigurationUpdate) -> dict:
+def _serialize_aws_json_1_1(value: ParallelismConfigurationUpdate) -> dict:
     out: dict = {}
     if "configuration_type_update" in value:
         import capo_kinesis_analytics_v2.types.configuration_type
 
         out["ConfigurationTypeUpdate"] = (
-            capo_kinesis_analytics_v2.types.configuration_type.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.configuration_type._serialize_aws_json_1_1(
                 value["configuration_type_update"]
             )
         )

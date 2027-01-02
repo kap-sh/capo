@@ -26,13 +26,13 @@ class FormatConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FormatConfiguration) -> dict:
+def _serialize_json(value: FormatConfiguration) -> dict:
     out: dict = {}
     if "string_format_configuration" in value:
         import capo_quicksight.types.string_format_configuration
 
         out["StringFormatConfiguration"] = (
-            capo_quicksight.types.string_format_configuration.serialize_json(
+            capo_quicksight.types.string_format_configuration._serialize_json(
                 value["string_format_configuration"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: FormatConfiguration) -> dict:
         import capo_quicksight.types.number_format_configuration
 
         out["NumberFormatConfiguration"] = (
-            capo_quicksight.types.number_format_configuration.serialize_json(
+            capo_quicksight.types.number_format_configuration._serialize_json(
                 value["number_format_configuration"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: FormatConfiguration) -> dict:
         import capo_quicksight.types.date_time_format_configuration
 
         out["DateTimeFormatConfiguration"] = (
-            capo_quicksight.types.date_time_format_configuration.serialize_json(
+            capo_quicksight.types.date_time_format_configuration._serialize_json(
                 value["date_time_format_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FormatConfiguration:
+def _deserialize_json(data: dict) -> FormatConfiguration:
     out: FormatConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("StringFormatConfiguration") is not None:
         import capo_quicksight.types.string_format_configuration
 
         out["string_format_configuration"] = (
-            capo_quicksight.types.string_format_configuration.deserialize_json(
+            capo_quicksight.types.string_format_configuration._deserialize_json(
                 data["StringFormatConfiguration"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> FormatConfiguration:
         import capo_quicksight.types.number_format_configuration
 
         out["number_format_configuration"] = (
-            capo_quicksight.types.number_format_configuration.deserialize_json(
+            capo_quicksight.types.number_format_configuration._deserialize_json(
                 data["NumberFormatConfiguration"]
             )
         )
@@ -77,20 +77,20 @@ def deserialize_json(data: dict) -> FormatConfiguration:
         import capo_quicksight.types.date_time_format_configuration
 
         out["date_time_format_configuration"] = (
-            capo_quicksight.types.date_time_format_configuration.deserialize_json(
+            capo_quicksight.types.date_time_format_configuration._deserialize_json(
                 data["DateTimeFormatConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: FormatConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: FormatConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "string_format_configuration" in value:
         import capo_quicksight.types.string_format_configuration
 
         out["string_format_configuration"] = (
-            capo_quicksight.types.string_format_configuration.redact_sensitive(
+            capo_quicksight.types.string_format_configuration._redact_sensitive(
                 value["string_format_configuration"]
             )
         )
@@ -98,7 +98,7 @@ def redact_sensitive(value: FormatConfiguration) -> dict[str, Any]:
         import capo_quicksight.types.number_format_configuration
 
         out["number_format_configuration"] = (
-            capo_quicksight.types.number_format_configuration.redact_sensitive(
+            capo_quicksight.types.number_format_configuration._redact_sensitive(
                 value["number_format_configuration"]
             )
         )
@@ -106,7 +106,7 @@ def redact_sensitive(value: FormatConfiguration) -> dict[str, Any]:
         import capo_quicksight.types.date_time_format_configuration
 
         out["date_time_format_configuration"] = (
-            capo_quicksight.types.date_time_format_configuration.redact_sensitive(
+            capo_quicksight.types.date_time_format_configuration._redact_sensitive(
                 value["date_time_format_configuration"]
             )
         )

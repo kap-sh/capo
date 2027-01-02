@@ -31,7 +31,7 @@ class ChannelFlow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChannelFlow:
+def _deserialize_json(data: dict) -> ChannelFlow:
     out: ChannelFlow = {}  # type: ignore[typeddict-item]
     if data.get("ChannelFlowArn") is not None:
         out["channel_flow_arn"] = data["ChannelFlowArn"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> ChannelFlow:
         import capo_chime_sdk_messaging.types.processor_list
 
         out["processors"] = (
-            capo_chime_sdk_messaging.types.processor_list.deserialize_json(
+            capo_chime_sdk_messaging.types.processor_list._deserialize_json(
                 data["Processors"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> ChannelFlow:
         import capo_chime_sdk_messaging.types.timestamp
 
         out["created_timestamp"] = (
-            capo_chime_sdk_messaging.types.timestamp.deserialize_json(
+            capo_chime_sdk_messaging.types.timestamp._deserialize_json(
                 data["CreatedTimestamp"]
             )
         )
@@ -57,20 +57,20 @@ def deserialize_json(data: dict) -> ChannelFlow:
         import capo_chime_sdk_messaging.types.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_chime_sdk_messaging.types.timestamp.deserialize_json(
+            capo_chime_sdk_messaging.types.timestamp._deserialize_json(
                 data["LastUpdatedTimestamp"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ChannelFlow) -> dict[str, Any]:
+def _redact_sensitive(value: ChannelFlow) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "processors" in value:
         import capo_chime_sdk_messaging.types.processor_list
 
         out["processors"] = (
-            capo_chime_sdk_messaging.types.processor_list.redact_sensitive(
+            capo_chime_sdk_messaging.types.processor_list._redact_sensitive(
                 value["processors"]
             )
         )

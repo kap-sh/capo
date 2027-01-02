@@ -23,7 +23,7 @@ class EnvironmentConfigurationParametersDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentConfigurationParametersDetails) -> dict:
+def _serialize_json(value: EnvironmentConfigurationParametersDetails) -> dict:
     out: dict = {}
     if "ssm_path" in value:
         out["ssmPath"] = value["ssm_path"]
@@ -31,7 +31,7 @@ def serialize_json(value: EnvironmentConfigurationParametersDetails) -> dict:
         import capo_datazone.types.environment_configuration_parameters_list
 
         out["parameterOverrides"] = (
-            capo_datazone.types.environment_configuration_parameters_list.serialize_json(
+            capo_datazone.types.environment_configuration_parameters_list._serialize_json(
                 value["parameter_overrides"]
             )
         )
@@ -39,14 +39,14 @@ def serialize_json(value: EnvironmentConfigurationParametersDetails) -> dict:
         import capo_datazone.types.environment_configuration_parameters_list
 
         out["resolvedParameters"] = (
-            capo_datazone.types.environment_configuration_parameters_list.serialize_json(
+            capo_datazone.types.environment_configuration_parameters_list._serialize_json(
                 value["resolved_parameters"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EnvironmentConfigurationParametersDetails:
+def _deserialize_json(data: dict) -> EnvironmentConfigurationParametersDetails:
     out: EnvironmentConfigurationParametersDetails = {}  # type: ignore[typeddict-item]
     if data.get("ssmPath") is not None:
         out["ssm_path"] = data["ssmPath"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> EnvironmentConfigurationParametersDetails:
         import capo_datazone.types.environment_configuration_parameters_list
 
         out["parameter_overrides"] = (
-            capo_datazone.types.environment_configuration_parameters_list.deserialize_json(
+            capo_datazone.types.environment_configuration_parameters_list._deserialize_json(
                 data["parameterOverrides"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> EnvironmentConfigurationParametersDetails:
         import capo_datazone.types.environment_configuration_parameters_list
 
         out["resolved_parameters"] = (
-            capo_datazone.types.environment_configuration_parameters_list.deserialize_json(
+            capo_datazone.types.environment_configuration_parameters_list._deserialize_json(
                 data["resolvedParameters"]
             )
         )

@@ -104,7 +104,7 @@ class ServiceNetworkVpcAssociation:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateServiceNetworkVpcAssociation")
         )
         input_: capo_vpc_lattice.types.create_service_network_vpc_association_request.CreateServiceNetworkVpcAssociationRequest = {
@@ -165,7 +165,7 @@ class ServiceNetworkVpcAssociation:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetServiceNetworkVpcAssociation")
         )
         input_: capo_vpc_lattice.types.get_service_network_vpc_association_request.GetServiceNetworkVpcAssociationRequest = {
@@ -223,7 +223,7 @@ class ServiceNetworkVpcAssociation:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateServiceNetworkVpcAssociation")
         )
         input_: capo_vpc_lattice.types.update_service_network_vpc_association_request.UpdateServiceNetworkVpcAssociationRequest = {
@@ -279,7 +279,7 @@ class ServiceNetworkVpcAssociation:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteServiceNetworkVpcAssociation")
         )
         input_: capo_vpc_lattice.types.delete_service_network_vpc_association_request.DeleteServiceNetworkVpcAssociationRequest = {
@@ -335,7 +335,7 @@ class ServiceNetworkVpcAssociation:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListServiceNetworkVpcAssociations")
         )
         input_: capo_vpc_lattice.types.list_service_network_vpc_associations_request.ListServiceNetworkVpcAssociationsRequest = {}
@@ -414,7 +414,7 @@ class AsyncServiceNetworkVpcAssociation:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateServiceNetworkVpcAssociation")
         )
         input_: capo_vpc_lattice.types.create_service_network_vpc_association_request.CreateServiceNetworkVpcAssociationRequest = {
@@ -476,7 +476,7 @@ class AsyncServiceNetworkVpcAssociation:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetServiceNetworkVpcAssociation")
         )
         input_: capo_vpc_lattice.types.get_service_network_vpc_association_request.GetServiceNetworkVpcAssociationRequest = {
@@ -535,7 +535,7 @@ class AsyncServiceNetworkVpcAssociation:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateServiceNetworkVpcAssociation")
         )
         input_: capo_vpc_lattice.types.update_service_network_vpc_association_request.UpdateServiceNetworkVpcAssociationRequest = {
@@ -592,7 +592,7 @@ class AsyncServiceNetworkVpcAssociation:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteServiceNetworkVpcAssociation")
         )
         input_: capo_vpc_lattice.types.delete_service_network_vpc_association_request.DeleteServiceNetworkVpcAssociationRequest = {
@@ -649,7 +649,7 @@ class AsyncServiceNetworkVpcAssociation:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListServiceNetworkVpcAssociations")
         )
         input_: capo_vpc_lattice.types.list_service_network_vpc_associations_request.ListServiceNetworkVpcAssociationsRequest = {}

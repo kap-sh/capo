@@ -19,6 +19,6 @@ class DeleteConfiguredTableAssociationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteConfiguredTableAssociationInput) -> dict:
+def _serialize_json(value: DeleteConfiguredTableAssociationInput) -> dict:
     out: dict = {}
     return out

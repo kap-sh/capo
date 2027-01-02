@@ -11,7 +11,7 @@ TemplateInputList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TemplateInputList:
+def _deserialize_json(data: list) -> TemplateInputList:
     import capo_migrationhuborchestrator.types.template_input
 
     out: TemplateInputList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> TemplateInputList:
         if item is None:
             continue
         out.append(
-            capo_migrationhuborchestrator.types.template_input.deserialize_json(item)
+            capo_migrationhuborchestrator.types.template_input._deserialize_json(item)
         )
     return out

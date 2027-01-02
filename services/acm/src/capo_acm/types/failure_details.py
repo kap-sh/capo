@@ -18,13 +18,13 @@ class FailureDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FailureDetails:
+def _deserialize_aws_json_1_1(data: dict) -> FailureDetails:
     out: FailureDetails = {}  # type: ignore[typeddict-item]
     if data.get("Reason") is not None:
         import capo_acm.types.acme_domain_validation_failure_reason
 
         out["reason"] = (
-            capo_acm.types.acme_domain_validation_failure_reason.deserialize_aws_json_1_1(
+            capo_acm.types.acme_domain_validation_failure_reason._deserialize_aws_json_1_1(
                 data["Reason"]
             )
         )

@@ -34,14 +34,14 @@ class ValidateTemplateOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ValidateTemplateOutput:
+def _deserialize_query(el: Element) -> ValidateTemplateOutput:
     out: ValidateTemplateOutput = {}  # type: ignore[typeddict-item]
     child_parameters = el.find("Parameters")
     if child_parameters is not None:
         import capo_cloudformation.types.template_parameters
 
         out["parameters"] = (
-            capo_cloudformation.types.template_parameters.deserialize_query(
+            capo_cloudformation.types.template_parameters._deserialize_query(
                 child_parameters
             )
         )
@@ -52,7 +52,7 @@ def deserialize_query(el: Element) -> ValidateTemplateOutput:
     if child_capabilities is not None:
         import capo_cloudformation.types.capabilities
 
-        out["capabilities"] = capo_cloudformation.types.capabilities.deserialize_query(
+        out["capabilities"] = capo_cloudformation.types.capabilities._deserialize_query(
             child_capabilities
         )
     child_capabilities_reason = el.find("CapabilitiesReason")
@@ -63,7 +63,7 @@ def deserialize_query(el: Element) -> ValidateTemplateOutput:
         import capo_cloudformation.types.transforms_list
 
         out["declared_transforms"] = (
-            capo_cloudformation.types.transforms_list.deserialize_query(
+            capo_cloudformation.types.transforms_list._deserialize_query(
                 child_declared_transforms
             )
         )

@@ -21,13 +21,13 @@ class EvaluationModelConfigSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluationModelConfigSummary:
+def _deserialize_json(data: dict) -> EvaluationModelConfigSummary:
     out: EvaluationModelConfigSummary = {}  # type: ignore[typeddict-item]
     if data.get("bedrockModelIdentifiers") is not None:
         import capo_bedrock.types.evaluation_bedrock_model_identifiers
 
         out["bedrock_model_identifiers"] = (
-            capo_bedrock.types.evaluation_bedrock_model_identifiers.deserialize_json(
+            capo_bedrock.types.evaluation_bedrock_model_identifiers._deserialize_json(
                 data["bedrockModelIdentifiers"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> EvaluationModelConfigSummary:
         import capo_bedrock.types.evaluation_precomputed_inference_source_identifiers
 
         out["precomputed_inference_source_identifiers"] = (
-            capo_bedrock.types.evaluation_precomputed_inference_source_identifiers.deserialize_json(
+            capo_bedrock.types.evaluation_precomputed_inference_source_identifiers._deserialize_json(
                 data["precomputedInferenceSourceIdentifiers"]
             )
         )

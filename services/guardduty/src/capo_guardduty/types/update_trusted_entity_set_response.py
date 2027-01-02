@@ -8,6 +8,6 @@ class UpdateTrustedEntitySetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateTrustedEntitySetResponse:
+def _deserialize_json(data: dict) -> UpdateTrustedEntitySetResponse:
     out: UpdateTrustedEntitySetResponse = {}  # type: ignore[typeddict-item]
     return out

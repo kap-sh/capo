@@ -9,12 +9,12 @@ VpcEndpoints: TypeAlias = list["capo_opensearch.types.vpc_endpoint.VpcEndpoint"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> VpcEndpoints:
+def _deserialize_json(data: list) -> VpcEndpoints:
     import capo_opensearch.types.vpc_endpoint
 
     out: VpcEndpoints = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_opensearch.types.vpc_endpoint.deserialize_json(item))
+        out.append(capo_opensearch.types.vpc_endpoint._deserialize_json(item))
     return out

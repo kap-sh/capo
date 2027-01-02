@@ -60,14 +60,14 @@ class AlfrescoConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AlfrescoConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: AlfrescoConfiguration) -> dict:
     out: dict = {}
     out["SiteUrl"] = value["site_url"]
     out["SiteId"] = value["site_id"]
     out["SecretArn"] = value["secret_arn"]
     import capo_kendra.types.s3_path
 
-    out["SslCertificateS3Path"] = capo_kendra.types.s3_path.serialize_aws_json_1_1(
+    out["SslCertificateS3Path"] = capo_kendra.types.s3_path._serialize_aws_json_1_1(
         value["ssl_certificate_s3_path"]
     )
     out["CrawlSystemFolders"] = value.get("crawl_system_folders", False)
@@ -75,14 +75,14 @@ def serialize_aws_json_1_1(value: AlfrescoConfiguration) -> dict:
     if "entity_filter" in value:
         import capo_kendra.types.entity_filter
 
-        out["EntityFilter"] = capo_kendra.types.entity_filter.serialize_aws_json_1_1(
+        out["EntityFilter"] = capo_kendra.types.entity_filter._serialize_aws_json_1_1(
             value["entity_filter"]
         )
     if "document_library_field_mappings" in value:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["DocumentLibraryFieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["document_library_field_mappings"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_aws_json_1_1(value: AlfrescoConfiguration) -> dict:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["BlogFieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["blog_field_mappings"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_aws_json_1_1(value: AlfrescoConfiguration) -> dict:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["WikiFieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["wiki_field_mappings"]
             )
         )
@@ -106,7 +106,7 @@ def serialize_aws_json_1_1(value: AlfrescoConfiguration) -> dict:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["InclusionPatterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._serialize_aws_json_1_1(
                 value["inclusion_patterns"]
             )
         )
@@ -114,7 +114,7 @@ def serialize_aws_json_1_1(value: AlfrescoConfiguration) -> dict:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["ExclusionPatterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._serialize_aws_json_1_1(
                 value["exclusion_patterns"]
             )
         )
@@ -122,14 +122,14 @@ def serialize_aws_json_1_1(value: AlfrescoConfiguration) -> dict:
         import capo_kendra.types.data_source_vpc_configuration
 
         out["VpcConfiguration"] = (
-            capo_kendra.types.data_source_vpc_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_vpc_configuration._serialize_aws_json_1_1(
                 value["vpc_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AlfrescoConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> AlfrescoConfiguration:
     out: AlfrescoConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SiteUrl") is not None:
         out["site_url"] = data["SiteUrl"]
@@ -147,7 +147,7 @@ def deserialize_aws_json_1_1(data: dict) -> AlfrescoConfiguration:
         import capo_kendra.types.s3_path
 
         out["ssl_certificate_s3_path"] = (
-            capo_kendra.types.s3_path.deserialize_aws_json_1_1(
+            capo_kendra.types.s3_path._deserialize_aws_json_1_1(
                 data["SslCertificateS3Path"]
             )
         )
@@ -166,14 +166,16 @@ def deserialize_aws_json_1_1(data: dict) -> AlfrescoConfiguration:
     if data.get("EntityFilter") is not None:
         import capo_kendra.types.entity_filter
 
-        out["entity_filter"] = capo_kendra.types.entity_filter.deserialize_aws_json_1_1(
-            data["EntityFilter"]
+        out["entity_filter"] = (
+            capo_kendra.types.entity_filter._deserialize_aws_json_1_1(
+                data["EntityFilter"]
+            )
         )
     if data.get("DocumentLibraryFieldMappings") is not None:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["document_library_field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["DocumentLibraryFieldMappings"]
             )
         )
@@ -181,7 +183,7 @@ def deserialize_aws_json_1_1(data: dict) -> AlfrescoConfiguration:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["blog_field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["BlogFieldMappings"]
             )
         )
@@ -189,7 +191,7 @@ def deserialize_aws_json_1_1(data: dict) -> AlfrescoConfiguration:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["wiki_field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["WikiFieldMappings"]
             )
         )
@@ -197,7 +199,7 @@ def deserialize_aws_json_1_1(data: dict) -> AlfrescoConfiguration:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["inclusion_patterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._deserialize_aws_json_1_1(
                 data["InclusionPatterns"]
             )
         )
@@ -205,7 +207,7 @@ def deserialize_aws_json_1_1(data: dict) -> AlfrescoConfiguration:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["exclusion_patterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._deserialize_aws_json_1_1(
                 data["ExclusionPatterns"]
             )
         )
@@ -213,7 +215,7 @@ def deserialize_aws_json_1_1(data: dict) -> AlfrescoConfiguration:
         import capo_kendra.types.data_source_vpc_configuration
 
         out["vpc_configuration"] = (
-            capo_kendra.types.data_source_vpc_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_vpc_configuration._deserialize_aws_json_1_1(
                 data["VpcConfiguration"]
             )
         )

@@ -31,7 +31,7 @@ class IssueArtifactItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IssueArtifactItem:
+def _deserialize_json(data: dict) -> IssueArtifactItem:
     out: IssueArtifactItem = {}  # type: ignore[typeddict-item]
     if data.get("artifactId") is not None:
         out["artifact_id"] = data["artifactId"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> IssueArtifactItem:
         import capo_continuum.types.issue_artifact_type
 
         out["artifact_type"] = (
-            capo_continuum.types.issue_artifact_type.deserialize_json(
+            capo_continuum.types.issue_artifact_type._deserialize_json(
                 data["artifactType"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> IssueArtifactItem:
         import capo_continuum.types.issue_artifact_producer_summary
 
         out["producer"] = (
-            capo_continuum.types.issue_artifact_producer_summary.deserialize_json(
+            capo_continuum.types.issue_artifact_producer_summary._deserialize_json(
                 data["producer"]
             )
         )

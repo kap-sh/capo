@@ -44,7 +44,7 @@ class ModelInvocationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ModelInvocationInput:
+def _deserialize_json(data: dict) -> ModelInvocationInput:
     out: ModelInvocationInput = {}  # type: ignore[typeddict-item]
     if data.get("traceId") is not None:
         out["trace_id"] = data["traceId"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> ModelInvocationInput:
     if data.get("type") is not None:
         import capo_bedrock_agent_runtime.types.prompt_type
 
-        out["type"] = capo_bedrock_agent_runtime.types.prompt_type.deserialize_json(
+        out["type"] = capo_bedrock_agent_runtime.types.prompt_type._deserialize_json(
             data["type"]
         )
     if data.get("overrideLambda") is not None:
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> ModelInvocationInput:
         import capo_bedrock_agent_runtime.types.creation_mode
 
         out["prompt_creation_mode"] = (
-            capo_bedrock_agent_runtime.types.creation_mode.deserialize_json(
+            capo_bedrock_agent_runtime.types.creation_mode._deserialize_json(
                 data["promptCreationMode"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> ModelInvocationInput:
         import capo_bedrock_agent_runtime.types.inference_configuration
 
         out["inference_configuration"] = (
-            capo_bedrock_agent_runtime.types.inference_configuration.deserialize_json(
+            capo_bedrock_agent_runtime.types.inference_configuration._deserialize_json(
                 data["inferenceConfiguration"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> ModelInvocationInput:
         import capo_bedrock_agent_runtime.types.creation_mode
 
         out["parser_mode"] = (
-            capo_bedrock_agent_runtime.types.creation_mode.deserialize_json(
+            capo_bedrock_agent_runtime.types.creation_mode._deserialize_json(
                 data["parserMode"]
             )
         )

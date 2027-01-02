@@ -14,7 +14,7 @@ class DescribeSolutionVersionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSolutionVersionRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeSolutionVersionRequest) -> dict:
     out: dict = {}
     out["solutionVersionArn"] = value["solution_version_arn"]
     return out

@@ -9,12 +9,12 @@ Histogram: TypeAlias = list["capo_xray.types.histogram_entry.HistogramEntry"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Histogram:
+def _deserialize_json(data: list) -> Histogram:
     import capo_xray.types.histogram_entry
 
     out: Histogram = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_xray.types.histogram_entry.deserialize_json(item))
+        out.append(capo_xray.types.histogram_entry._deserialize_json(item))
     return out

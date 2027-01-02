@@ -22,7 +22,7 @@ class ListGroupingStatusesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListGroupingStatusesOutput:
+def _deserialize_json(data: dict) -> ListGroupingStatusesOutput:
     out: ListGroupingStatusesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Group") is not None:
         out["group"] = data["Group"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> ListGroupingStatusesOutput:
         import capo_resource_groups.types.grouping_statuses_list
 
         out["grouping_statuses"] = (
-            capo_resource_groups.types.grouping_statuses_list.deserialize_json(
+            capo_resource_groups.types.grouping_statuses_list._deserialize_json(
                 data["GroupingStatuses"]
             )
         )

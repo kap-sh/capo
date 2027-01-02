@@ -16,6 +16,6 @@ class GetSmsTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSmsTemplateRequest) -> dict:
+def _serialize_json(value: GetSmsTemplateRequest) -> dict:
     out: dict = {}
     return out

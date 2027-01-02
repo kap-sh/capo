@@ -29,7 +29,7 @@ class ListDatasetExamplesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDatasetExamplesResponse:
+def _deserialize_json(data: dict) -> ListDatasetExamplesResponse:
     out: ListDatasetExamplesResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasetArn") is not None:
         out["dataset_arn"] = data["datasetArn"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> ListDatasetExamplesResponse:
         import capo_bedrock_agentcore_control.types.dataset_example_list
 
         out["examples"] = (
-            capo_bedrock_agentcore_control.types.dataset_example_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.dataset_example_list._deserialize_json(
                 data["examples"]
             )
         )
@@ -58,13 +58,13 @@ def deserialize_json(data: dict) -> ListDatasetExamplesResponse:
     return out
 
 
-def redact_sensitive(value: ListDatasetExamplesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListDatasetExamplesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "examples" in value:
         import capo_bedrock_agentcore_control.types.dataset_example_list
 
         out["examples"] = (
-            capo_bedrock_agentcore_control.types.dataset_example_list.redact_sensitive(
+            capo_bedrock_agentcore_control.types.dataset_example_list._redact_sensitive(
                 value["examples"]
             )
         )

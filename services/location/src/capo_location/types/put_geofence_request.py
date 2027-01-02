@@ -23,28 +23,28 @@ class PutGeofenceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutGeofenceRequest) -> dict:
+def _serialize_json(value: PutGeofenceRequest) -> dict:
     out: dict = {}
     import capo_location.types.geofence_geometry
 
-    out["Geometry"] = capo_location.types.geofence_geometry.serialize_json(
+    out["Geometry"] = capo_location.types.geofence_geometry._serialize_json(
         value["geometry"]
     )
     if "geofence_properties" in value:
         import capo_location.types.property_map
 
-        out["GeofenceProperties"] = capo_location.types.property_map.serialize_json(
+        out["GeofenceProperties"] = capo_location.types.property_map._serialize_json(
             value["geofence_properties"]
         )
     return out
 
 
-def redact_sensitive(value: PutGeofenceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutGeofenceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "geometry" in value:
         import capo_location.types.geofence_geometry
 
-        out["geometry"] = capo_location.types.geofence_geometry.redact_sensitive(
+        out["geometry"] = capo_location.types.geofence_geometry._redact_sensitive(
             value["geometry"]
         )
     if "geofence_properties" in value:

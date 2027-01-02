@@ -26,17 +26,17 @@ class UpdateScheduledActionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateScheduledActionRequest) -> dict:
+def _serialize_json(value: UpdateScheduledActionRequest) -> dict:
     out: dict = {}
     out["ActionID"] = value["action_id"]
     import capo_opensearch.types.action_type
 
-    out["ActionType"] = capo_opensearch.types.action_type.serialize_json(
+    out["ActionType"] = capo_opensearch.types.action_type._serialize_json(
         value["action_type"]
     )
     import capo_opensearch.types.schedule_at
 
-    out["ScheduleAt"] = capo_opensearch.types.schedule_at.serialize_json(
+    out["ScheduleAt"] = capo_opensearch.types.schedule_at._serialize_json(
         value["schedule_at"]
     )
     if "desired_start_time" in value:

@@ -19,7 +19,7 @@ class StartPartnerAvailabilitySearchResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> StartPartnerAvailabilitySearchResponse:
+def _deserialize_aws_json_1_0(data: dict) -> StartPartnerAvailabilitySearchResponse:
     out: StartPartnerAvailabilitySearchResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(data: dict) -> StartPartnerAvailabilitySearchRespon
         import capo_interconnect.types.address
 
         out["canonical_address"] = (
-            capo_interconnect.types.address.deserialize_aws_json_1_0(
+            capo_interconnect.types.address._deserialize_aws_json_1_0(
                 data["canonicalAddress"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> StartPartnerAvailabilitySearchRespon
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StartPartnerAvailabilitySearchResponse:
+def _deserialize_cbor(data: dict) -> StartPartnerAvailabilitySearchResponse:
     out: StartPartnerAvailabilitySearchResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -50,7 +50,7 @@ def deserialize_cbor(data: dict) -> StartPartnerAvailabilitySearchResponse:
     if data.get("canonicalAddress") is not None:
         import capo_interconnect.types.address
 
-        out["canonical_address"] = capo_interconnect.types.address.deserialize_cbor(
+        out["canonical_address"] = capo_interconnect.types.address._deserialize_cbor(
             data["canonicalAddress"]
         )
     else:
@@ -60,7 +60,7 @@ def deserialize_cbor(data: dict) -> StartPartnerAvailabilitySearchResponse:
     return out
 
 
-def redact_sensitive(value: StartPartnerAvailabilitySearchResponse) -> dict[str, Any]:
+def _redact_sensitive(value: StartPartnerAvailabilitySearchResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "canonical_address" in value:
         out["canonical_address"] = "*** Sensitive Data Redacted ***"

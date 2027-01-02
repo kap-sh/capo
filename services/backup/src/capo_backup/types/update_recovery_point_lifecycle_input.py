@@ -20,12 +20,12 @@ class UpdateRecoveryPointLifecycleInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRecoveryPointLifecycleInput) -> dict:
+def _serialize_json(value: UpdateRecoveryPointLifecycleInput) -> dict:
     out: dict = {}
     if "lifecycle" in value:
         import capo_backup.types.lifecycle
 
-        out["Lifecycle"] = capo_backup.types.lifecycle.serialize_json(
+        out["Lifecycle"] = capo_backup.types.lifecycle._serialize_json(
             value["lifecycle"]
         )
     return out

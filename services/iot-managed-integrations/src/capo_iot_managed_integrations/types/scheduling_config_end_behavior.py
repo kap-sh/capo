@@ -10,9 +10,9 @@ SchedulingConfigEndBehavior: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchedulingConfigEndBehavior) -> str:
+def _serialize_json(value: SchedulingConfigEndBehavior) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SchedulingConfigEndBehavior:
+def _deserialize_json(data: str) -> SchedulingConfigEndBehavior:
     return cast(SchedulingConfigEndBehavior, data)

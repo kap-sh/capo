@@ -11,7 +11,7 @@ RouteSpanScooterAccessAttributeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RouteSpanScooterAccessAttributeList:
+def _deserialize_json(data: list) -> RouteSpanScooterAccessAttributeList:
     import capo_geo_routes.types.route_span_scooter_access_attribute
 
     out: RouteSpanScooterAccessAttributeList = []
@@ -19,12 +19,12 @@ def deserialize_json(data: list) -> RouteSpanScooterAccessAttributeList:
         if item is None:
             continue
         out.append(
-            capo_geo_routes.types.route_span_scooter_access_attribute.deserialize_json(
+            capo_geo_routes.types.route_span_scooter_access_attribute._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: RouteSpanScooterAccessAttributeList) -> list[Any]:
+def _redact_sensitive(value: RouteSpanScooterAccessAttributeList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

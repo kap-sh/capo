@@ -21,12 +21,12 @@ class CodegenGenericDataModel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodegenGenericDataModel) -> dict:
+def _serialize_json(value: CodegenGenericDataModel) -> dict:
     out: dict = {}
     import capo_amplifyuibuilder.types.codegen_generic_data_fields
 
     out["fields"] = (
-        capo_amplifyuibuilder.types.codegen_generic_data_fields.serialize_json(
+        capo_amplifyuibuilder.types.codegen_generic_data_fields._serialize_json(
             value["fields"]
         )
     )
@@ -35,20 +35,20 @@ def serialize_json(value: CodegenGenericDataModel) -> dict:
     import capo_amplifyuibuilder.types.codegen_primary_keys_list
 
     out["primaryKeys"] = (
-        capo_amplifyuibuilder.types.codegen_primary_keys_list.serialize_json(
+        capo_amplifyuibuilder.types.codegen_primary_keys_list._serialize_json(
             value["primary_keys"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> CodegenGenericDataModel:
+def _deserialize_json(data: dict) -> CodegenGenericDataModel:
     out: CodegenGenericDataModel = {}  # type: ignore[typeddict-item]
     if data.get("fields") is not None:
         import capo_amplifyuibuilder.types.codegen_generic_data_fields
 
         out["fields"] = (
-            capo_amplifyuibuilder.types.codegen_generic_data_fields.deserialize_json(
+            capo_amplifyuibuilder.types.codegen_generic_data_fields._deserialize_json(
                 data["fields"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> CodegenGenericDataModel:
         import capo_amplifyuibuilder.types.codegen_primary_keys_list
 
         out["primary_keys"] = (
-            capo_amplifyuibuilder.types.codegen_primary_keys_list.deserialize_json(
+            capo_amplifyuibuilder.types.codegen_primary_keys_list._deserialize_json(
                 data["primaryKeys"]
             )
         )

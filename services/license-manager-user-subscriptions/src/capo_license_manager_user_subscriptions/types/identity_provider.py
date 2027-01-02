@@ -24,7 +24,7 @@ IdentityProvider: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentityProvider) -> dict:
+def _serialize_json(value: IdentityProvider) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IdentityProvider: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_json(value: IdentityProvider) -> dict:
         import capo_license_manager_user_subscriptions.types.active_directory_identity_provider
 
         return {
-            "ActiveDirectoryIdentityProvider": capo_license_manager_user_subscriptions.types.active_directory_identity_provider.serialize_json(
+            "ActiveDirectoryIdentityProvider": capo_license_manager_user_subscriptions.types.active_directory_identity_provider._serialize_json(
                 value["ActiveDirectoryIdentityProvider"]
             )
         }
@@ -41,12 +41,12 @@ def serialize_json(value: IdentityProvider) -> dict:
         raise SerializationError("IdentityProvider: no variant present")
 
 
-def deserialize_json(data: dict) -> IdentityProvider:
+def _deserialize_json(data: dict) -> IdentityProvider:
     if data.get("ActiveDirectoryIdentityProvider") is not None:
         import capo_license_manager_user_subscriptions.types.active_directory_identity_provider
 
         return {
-            "ActiveDirectoryIdentityProvider": capo_license_manager_user_subscriptions.types.active_directory_identity_provider.deserialize_json(
+            "ActiveDirectoryIdentityProvider": capo_license_manager_user_subscriptions.types.active_directory_identity_provider._deserialize_json(
                 data["ActiveDirectoryIdentityProvider"]
             )
         }

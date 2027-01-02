@@ -96,7 +96,7 @@ def build_request(
         headers["x-amz-account-id"] = input_["account_id"]
     if "lifecycle_configuration" in input_:
         payload_root = Element("_")
-        capo_s3_control.types.lifecycle_configuration.serialize_xml(
+        capo_s3_control.types.lifecycle_configuration._serialize_xml(
             input_["lifecycle_configuration"], payload_root, "LifecycleConfiguration"
         )
         body: bytes | None = tostring(payload_root[0])

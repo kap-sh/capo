@@ -22,7 +22,7 @@ class CustomExtension(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomExtension) -> dict:
+def _serialize_aws_json_1_1(value: CustomExtension) -> dict:
     out: dict = {}
     out["ObjectIdentifier"] = value["object_identifier"]
     out["Value"] = value["value"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: CustomExtension) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CustomExtension) -> dict:
+def _serialize_cbor(value: CustomExtension) -> dict:
     out: dict = {}
     out["ObjectIdentifier"] = value["object_identifier"]
     out["Value"] = value["value"]

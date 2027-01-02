@@ -21,12 +21,12 @@ class RecordingMode(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecordingMode) -> dict:
+def _serialize_aws_json_1_1(value: RecordingMode) -> dict:
     out: dict = {}
     import capo_config_service.types.recording_frequency
 
     out["recordingFrequency"] = (
-        capo_config_service.types.recording_frequency.serialize_aws_json_1_1(
+        capo_config_service.types.recording_frequency._serialize_aws_json_1_1(
             value["recording_frequency"]
         )
     )
@@ -34,20 +34,20 @@ def serialize_aws_json_1_1(value: RecordingMode) -> dict:
         import capo_config_service.types.recording_mode_overrides
 
         out["recordingModeOverrides"] = (
-            capo_config_service.types.recording_mode_overrides.serialize_aws_json_1_1(
+            capo_config_service.types.recording_mode_overrides._serialize_aws_json_1_1(
                 value["recording_mode_overrides"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RecordingMode:
+def _deserialize_aws_json_1_1(data: dict) -> RecordingMode:
     out: RecordingMode = {}  # type: ignore[typeddict-item]
     if data.get("recordingFrequency") is not None:
         import capo_config_service.types.recording_frequency
 
         out["recording_frequency"] = (
-            capo_config_service.types.recording_frequency.deserialize_aws_json_1_1(
+            capo_config_service.types.recording_frequency._deserialize_aws_json_1_1(
                 data["recordingFrequency"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecordingMode:
         import capo_config_service.types.recording_mode_overrides
 
         out["recording_mode_overrides"] = (
-            capo_config_service.types.recording_mode_overrides.deserialize_aws_json_1_1(
+            capo_config_service.types.recording_mode_overrides._deserialize_aws_json_1_1(
                 data["recordingModeOverrides"]
             )
         )

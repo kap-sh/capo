@@ -17,7 +17,7 @@ class DescribeAttachmentUploadStatusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAttachmentUploadStatusRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeAttachmentUploadStatusRequest) -> dict:
     out: dict = {}
     out["uploadId"] = value["upload_id"]
     if "dry_run" in value:

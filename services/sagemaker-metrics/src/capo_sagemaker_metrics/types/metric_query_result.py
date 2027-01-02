@@ -27,13 +27,13 @@ class MetricQueryResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MetricQueryResult:
+def _deserialize_json(data: dict) -> MetricQueryResult:
     out: MetricQueryResult = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_sagemaker_metrics.types.metric_query_result_status
 
         out["status"] = (
-            capo_sagemaker_metrics.types.metric_query_result_status.deserialize_json(
+            capo_sagemaker_metrics.types.metric_query_result_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> MetricQueryResult:
         import capo_sagemaker_metrics.types.x_axis_values
 
         out["x_axis_values"] = (
-            capo_sagemaker_metrics.types.x_axis_values.deserialize_json(
+            capo_sagemaker_metrics.types.x_axis_values._deserialize_json(
                 data["XAxisValues"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> MetricQueryResult:
         import capo_sagemaker_metrics.types.metric_values
 
         out["metric_values"] = (
-            capo_sagemaker_metrics.types.metric_values.deserialize_json(
+            capo_sagemaker_metrics.types.metric_values._deserialize_json(
                 data["MetricValues"]
             )
         )

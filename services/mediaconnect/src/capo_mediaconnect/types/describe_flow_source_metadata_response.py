@@ -37,7 +37,7 @@ class DescribeFlowSourceMetadataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeFlowSourceMetadataResponse:
+def _deserialize_json(data: dict) -> DescribeFlowSourceMetadataResponse:
     out: DescribeFlowSourceMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("flowArn") is not None:
         out["flow_arn"] = data["flowArn"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> DescribeFlowSourceMetadataResponse:
         import capo_mediaconnect.types.__list_of_message_detail
 
         out["messages"] = (
-            capo_mediaconnect.types.__list_of_message_detail.deserialize_json(
+            capo_mediaconnect.types.__list_of_message_detail._deserialize_json(
                 data["messages"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> DescribeFlowSourceMetadataResponse:
         import capo_mediaconnect.types.transport_media_info
 
         out["transport_media_info"] = (
-            capo_mediaconnect.types.transport_media_info.deserialize_json(
+            capo_mediaconnect.types.transport_media_info._deserialize_json(
                 data["transportMediaInfo"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> DescribeFlowSourceMetadataResponse:
         import capo_mediaconnect.types.ndi_source_metadata_info
 
         out["ndi_info"] = (
-            capo_mediaconnect.types.ndi_source_metadata_info.deserialize_json(
+            capo_mediaconnect.types.ndi_source_metadata_info._deserialize_json(
                 data["ndiInfo"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> DescribeFlowSourceMetadataResponse:
         import capo_mediaconnect.types.rtmp_source_metadata_info
 
         out["rtmp_info"] = (
-            capo_mediaconnect.types.rtmp_source_metadata_info.deserialize_json(
+            capo_mediaconnect.types.rtmp_source_metadata_info._deserialize_json(
                 data["rtmpInfo"]
             )
         )

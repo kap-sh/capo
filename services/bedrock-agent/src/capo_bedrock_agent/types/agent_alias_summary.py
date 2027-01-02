@@ -38,7 +38,7 @@ class AgentAliasSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentAliasSummary:
+def _deserialize_json(data: dict) -> AgentAliasSummary:
     out: AgentAliasSummary = {}  # type: ignore[typeddict-item]
     if data.get("agentAliasId") is not None:
         out["agent_alias_id"] = data["agentAliasId"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> AgentAliasSummary:
         import capo_bedrock_agent.types.agent_alias_routing_configuration
 
         out["routing_configuration"] = (
-            capo_bedrock_agent.types.agent_alias_routing_configuration.deserialize_json(
+            capo_bedrock_agent.types.agent_alias_routing_configuration._deserialize_json(
                 data["routingConfiguration"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> AgentAliasSummary:
         import capo_bedrock_agent.types.agent_alias_status
 
         out["agent_alias_status"] = (
-            capo_bedrock_agent.types.agent_alias_status.deserialize_json(
+            capo_bedrock_agent.types.agent_alias_status._deserialize_json(
                 data["agentAliasStatus"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> AgentAliasSummary:
     if data.get("createdAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["created_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["created_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> AgentAliasSummary:
     if data.get("updatedAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["updated_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> AgentAliasSummary:
         import capo_bedrock_agent.types.alias_invocation_state
 
         out["alias_invocation_state"] = (
-            capo_bedrock_agent.types.alias_invocation_state.deserialize_json(
+            capo_bedrock_agent.types.alias_invocation_state._deserialize_json(
                 data["aliasInvocationState"]
             )
         )

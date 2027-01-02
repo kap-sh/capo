@@ -19,7 +19,7 @@ class RegisteredNewRelicDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegisteredNewRelicDetails:
+def _deserialize_json(data: dict) -> RegisteredNewRelicDetails:
     out: RegisteredNewRelicDetails = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> RegisteredNewRelicDetails:
     if data.get("region") is not None:
         import capo_devops_agent.types.new_relic_region
 
-        out["region"] = capo_devops_agent.types.new_relic_region.deserialize_json(
+        out["region"] = capo_devops_agent.types.new_relic_region._deserialize_json(
             data["region"]
         )
     else:
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> RegisteredNewRelicDetails:
     return out
 
 
-def redact_sensitive(value: RegisteredNewRelicDetails) -> dict[str, Any]:
+def _redact_sensitive(value: RegisteredNewRelicDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

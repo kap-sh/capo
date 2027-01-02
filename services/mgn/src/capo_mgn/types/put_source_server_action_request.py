@@ -57,7 +57,7 @@ class PutSourceServerActionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutSourceServerActionRequest) -> dict:
+def _serialize_json(value: PutSourceServerActionRequest) -> dict:
     out: dict = {}
     out["sourceServerID"] = value["source_server_id"]
     out["actionName"] = value["action_name"]
@@ -75,14 +75,14 @@ def serialize_json(value: PutSourceServerActionRequest) -> dict:
     if "parameters" in value:
         import capo_mgn.types.ssm_document_parameters
 
-        out["parameters"] = capo_mgn.types.ssm_document_parameters.serialize_json(
+        out["parameters"] = capo_mgn.types.ssm_document_parameters._serialize_json(
             value["parameters"]
         )
     if "external_parameters" in value:
         import capo_mgn.types.ssm_document_external_parameters
 
         out["externalParameters"] = (
-            capo_mgn.types.ssm_document_external_parameters.serialize_json(
+            capo_mgn.types.ssm_document_external_parameters._serialize_json(
                 value["external_parameters"]
             )
         )

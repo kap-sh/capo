@@ -17,12 +17,12 @@ class ListTagsForResourceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListTagsForResourceOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListTagsForResourceOutput:
     out: ListTagsForResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:
         import capo_codedeploy.types.tag_list
 
-        out["tags"] = capo_codedeploy.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_codedeploy.types.tag_list._deserialize_aws_json_1_1(
             data["Tags"]
         )
     if data.get("NextToken") is not None:
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListTagsForResourceOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListTagsForResourceOutput:
+def _deserialize_cbor(data: dict) -> ListTagsForResourceOutput:
     out: ListTagsForResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:
         import capo_codedeploy.types.tag_list
 
-        out["tags"] = capo_codedeploy.types.tag_list.deserialize_cbor(data["Tags"])
+        out["tags"] = capo_codedeploy.types.tag_list._deserialize_cbor(data["Tags"])
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     return out

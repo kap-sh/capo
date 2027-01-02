@@ -20,7 +20,7 @@ class ListMigrationTasksRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListMigrationTasksRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListMigrationTasksRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]

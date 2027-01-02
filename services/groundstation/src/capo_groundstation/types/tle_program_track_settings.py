@@ -14,13 +14,13 @@ class TleProgramTrackSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TleProgramTrackSettings) -> dict:
+def _serialize_json(value: TleProgramTrackSettings) -> dict:
     out: dict = {}
     out["ephemerisId"] = value["ephemeris_id"]
     return out
 
 
-def deserialize_json(data: dict) -> TleProgramTrackSettings:
+def _deserialize_json(data: dict) -> TleProgramTrackSettings:
     out: TleProgramTrackSettings = {}  # type: ignore[typeddict-item]
     if data.get("ephemerisId") is not None:
         out["ephemeris_id"] = data["ephemerisId"]

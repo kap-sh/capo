@@ -17,7 +17,7 @@ class ChannelARNInvalidException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ChannelARNInvalidException_:
+def _deserialize_aws_json_1_1(data: dict) -> ChannelARNInvalidException_:
     out: ChannelARNInvalidException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -47,7 +47,7 @@ class ChannelARNInvalidException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ChannelARNInvalidException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

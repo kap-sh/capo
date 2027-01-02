@@ -14,7 +14,7 @@ class InterfaceRelationshipSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InterfaceRelationshipSummary:
+def _deserialize_json(data: dict) -> InterfaceRelationshipSummary:
     out: InterfaceRelationshipSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

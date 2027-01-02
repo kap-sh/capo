@@ -13,20 +13,20 @@ ComponentDeploymentSpecifications: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ComponentDeploymentSpecifications) -> dict:
+def _serialize_json(input_to_serialize: ComponentDeploymentSpecifications) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_greengrassv2.types.component_deployment_specification
 
         out[key] = (
-            capo_greengrassv2.types.component_deployment_specification.serialize_json(
+            capo_greengrassv2.types.component_deployment_specification._serialize_json(
                 value
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ComponentDeploymentSpecifications:
+def _deserialize_json(data: dict) -> ComponentDeploymentSpecifications:
     out: ComponentDeploymentSpecifications = {}
     for key, value in data.items():
         if value is None:
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> ComponentDeploymentSpecifications:
         import capo_greengrassv2.types.component_deployment_specification
 
         out[key] = (
-            capo_greengrassv2.types.component_deployment_specification.deserialize_json(
+            capo_greengrassv2.types.component_deployment_specification._deserialize_json(
                 value
             )
         )

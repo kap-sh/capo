@@ -24,7 +24,7 @@ class RequestEnvironmentInfoMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RequestEnvironmentInfoMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -34,6 +34,6 @@ def serialize_query(
         pairs.append((f"{key_prefix}EnvironmentName", str(value["environment_name"])))
     import capo_elastic_beanstalk.types.environment_info_type
 
-    capo_elastic_beanstalk.types.environment_info_type.serialize_query(
+    capo_elastic_beanstalk.types.environment_info_type._serialize_query(
         value["info_type"], pairs, f"{key_prefix}InfoType"
     )

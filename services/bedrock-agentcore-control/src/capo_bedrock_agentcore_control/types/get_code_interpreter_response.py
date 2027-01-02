@@ -58,7 +58,7 @@ class GetCodeInterpreterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCodeInterpreterResponse:
+def _deserialize_json(data: dict) -> GetCodeInterpreterResponse:
     out: GetCodeInterpreterResponse = {}  # type: ignore[typeddict-item]
     if data.get("codeInterpreterId") is not None:
         out["code_interpreter_id"] = data["codeInterpreterId"]
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> GetCodeInterpreterResponse:
         import capo_bedrock_agentcore_control.types.code_interpreter_network_configuration
 
         out["network_configuration"] = (
-            capo_bedrock_agentcore_control.types.code_interpreter_network_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.code_interpreter_network_configuration._deserialize_json(
                 data["networkConfiguration"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> GetCodeInterpreterResponse:
         import capo_bedrock_agentcore_control.types.code_interpreter_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.code_interpreter_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.code_interpreter_status._deserialize_json(
                 data["status"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> GetCodeInterpreterResponse:
         import capo_bedrock_agentcore_control.types.certificates
 
         out["certificates"] = (
-            capo_bedrock_agentcore_control.types.certificates.deserialize_json(
+            capo_bedrock_agentcore_control.types.certificates._deserialize_json(
                 data["certificates"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> GetCodeInterpreterResponse:
         import capo_bedrock_agentcore_control.types.tools_file_system_configurations
 
         out["filesystem_configurations"] = (
-            capo_bedrock_agentcore_control.types.tools_file_system_configurations.deserialize_json(
+            capo_bedrock_agentcore_control.types.tools_file_system_configurations._deserialize_json(
                 data["filesystemConfigurations"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> GetCodeInterpreterResponse:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_json(data: dict) -> GetCodeInterpreterResponse:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["last_updated_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_json(data: dict) -> GetCodeInterpreterResponse:
     return out
 
 
-def redact_sensitive(value: GetCodeInterpreterResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetCodeInterpreterResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

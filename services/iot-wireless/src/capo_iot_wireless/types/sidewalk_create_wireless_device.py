@@ -26,7 +26,7 @@ class SidewalkCreateWirelessDevice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SidewalkCreateWirelessDevice) -> dict:
+def _serialize_json(value: SidewalkCreateWirelessDevice) -> dict:
     out: dict = {}
     if "device_profile_id" in value:
         out["DeviceProfileId"] = value["device_profile_id"]
@@ -34,7 +34,7 @@ def serialize_json(value: SidewalkCreateWirelessDevice) -> dict:
         import capo_iot_wireless.types.sidewalk_positioning
 
         out["Positioning"] = (
-            capo_iot_wireless.types.sidewalk_positioning.serialize_json(
+            capo_iot_wireless.types.sidewalk_positioning._serialize_json(
                 value["positioning"]
             )
         )

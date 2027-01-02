@@ -24,18 +24,18 @@ class PortalContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PortalContent) -> dict:
+def _serialize_json(value: PortalContent) -> dict:
     out: dict = {}
     out["displayName"] = value["display_name"]
     if "description" in value:
         out["description"] = value["description"]
     import capo_apiportal.types.portal_theme
 
-    out["theme"] = capo_apiportal.types.portal_theme.serialize_json(value["theme"])
+    out["theme"] = capo_apiportal.types.portal_theme._serialize_json(value["theme"])
     return out
 
 
-def deserialize_json(data: dict) -> PortalContent:
+def _deserialize_json(data: dict) -> PortalContent:
     out: PortalContent = {}  # type: ignore[typeddict-item]
     if data.get("displayName") is not None:
         out["display_name"] = data["displayName"]
@@ -46,7 +46,9 @@ def deserialize_json(data: dict) -> PortalContent:
     if data.get("theme") is not None:
         import capo_apiportal.types.portal_theme
 
-        out["theme"] = capo_apiportal.types.portal_theme.deserialize_json(data["theme"])
+        out["theme"] = capo_apiportal.types.portal_theme._deserialize_json(
+            data["theme"]
+        )
     else:
         raise DeserializationError("PortalContent.theme required")
     return out

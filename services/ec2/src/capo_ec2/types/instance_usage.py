@@ -19,7 +19,7 @@ class InstanceUsage(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceUsage:
+def _deserialize_ec2_query(el: Element) -> InstanceUsage:
     out: InstanceUsage = {}  # type: ignore[typeddict-item]
     child_account_id = el.find("accountId")
     if child_account_id is not None:

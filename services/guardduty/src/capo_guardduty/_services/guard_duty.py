@@ -403,7 +403,7 @@ class GuardDutyClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[GuardDutyClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -475,7 +475,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptAdministratorInvitation")
         )
         input_: capo_guardduty.types.accept_administrator_invitation_request.AcceptAdministratorInvitationRequest = {
@@ -529,7 +529,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptInvitation")
         )
         input_: capo_guardduty.types.accept_invitation_request.AcceptInvitationRequest = {
@@ -581,7 +581,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ArchiveFindings")
         )
         input_: capo_guardduty.types.archive_findings_request.ArchiveFindingsRequest = {
@@ -638,7 +638,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCustomDetectionRuleAssociation")
         )
         input_: capo_guardduty.types.create_custom_detection_rule_association_request.CreateCustomDetectionRuleAssociationRequest = {}
@@ -706,7 +706,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateCustomDetectionRuleOrgConfiguration"),
         )
@@ -778,7 +778,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDetector")
         )
         input_: capo_guardduty.types.create_detector_request.CreateDetectorRequest = {}
@@ -853,7 +853,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFilter")
         )
         input_: capo_guardduty.types.create_filter_request.CreateFilterRequest = {
@@ -923,7 +923,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInvestigation")
         )
         input_: capo_guardduty.types.create_investigation_request.CreateInvestigationRequest = {
@@ -991,7 +991,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIPSet")
         )
         input_: capo_guardduty.types.create_ip_set_request.CreateIPSetRequest = {
@@ -1066,7 +1066,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMalwareProtectionPlan")
         )
         input_: capo_guardduty.types.create_malware_protection_plan_request.CreateMalwareProtectionPlanRequest = {}
@@ -1130,9 +1130,9 @@ class GuardDutyClient:
         ) -> dict[str, Any]:
             import capo_guardduty.types.create_members_request
 
-            return capo_guardduty.types.create_members_request.redact_sensitive(input_)
+            return capo_guardduty.types.create_members_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateMembers", redact_input=_redact_input),
         )
@@ -1193,7 +1193,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePublishingDestination")
         )
         input_: capo_guardduty.types.create_publishing_destination_request.CreatePublishingDestinationRequest = {
@@ -1252,7 +1252,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSampleFindings")
         )
         input_: capo_guardduty.types.create_sample_findings_request.CreateSampleFindingsRequest = {
@@ -1318,7 +1318,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateThreatEntitySet")
         )
         input_: capo_guardduty.types.create_threat_entity_set_request.CreateThreatEntitySetRequest = {
@@ -1398,7 +1398,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateThreatIntelSet")
         )
         input_: capo_guardduty.types.create_threat_intel_set_request.CreateThreatIntelSetRequest = {
@@ -1477,7 +1477,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTrustedEntitySet")
         )
         input_: capo_guardduty.types.create_trusted_entity_set_request.CreateTrustedEntitySetRequest = {
@@ -1538,7 +1538,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeclineInvitations")
         )
         input_: capo_guardduty.types.decline_invitations_request.DeclineInvitationsRequest = {}
@@ -1588,7 +1588,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCustomDetectionRuleAssociation")
         )
         input_: capo_guardduty.types.delete_custom_detection_rule_association_request.DeleteCustomDetectionRuleAssociationRequest = {
@@ -1640,7 +1640,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteCustomDetectionRuleOrgConfiguration"),
         )
@@ -1689,7 +1689,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDetector")
         )
         input_: capo_guardduty.types.delete_detector_request.DeleteDetectorRequest = {
@@ -1737,7 +1737,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFilter")
         )
         input_: capo_guardduty.types.delete_filter_request.DeleteFilterRequest = {
@@ -1784,7 +1784,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInvitations")
         )
         input_: capo_guardduty.types.delete_invitations_request.DeleteInvitationsRequest = {}
@@ -1832,7 +1832,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIPSet")
         )
         input_: capo_guardduty.types.delete_ip_set_request.DeleteIPSetRequest = {
@@ -1879,7 +1879,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMalwareProtectionPlan")
         )
         input_: capo_guardduty.types.delete_malware_protection_plan_request.DeleteMalwareProtectionPlanRequest = {
@@ -1927,7 +1927,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMembers")
         )
         input_: capo_guardduty.types.delete_members_request.DeleteMembersRequest = {
@@ -1977,7 +1977,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePublishingDestination")
         )
         input_: capo_guardduty.types.delete_publishing_destination_request.DeletePublishingDestinationRequest = {
@@ -2026,7 +2026,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteThreatEntitySet")
         )
         input_: capo_guardduty.types.delete_threat_entity_set_request.DeleteThreatEntitySetRequest = {
@@ -2075,7 +2075,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteThreatIntelSet")
         )
         input_: capo_guardduty.types.delete_threat_intel_set_request.DeleteThreatIntelSetRequest = {
@@ -2124,7 +2124,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTrustedEntitySet")
         )
         input_: capo_guardduty.types.delete_trusted_entity_set_request.DeleteTrustedEntitySetRequest = {
@@ -2185,7 +2185,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMalwareScans")
         )
         input_: capo_guardduty.types.describe_malware_scans_request.DescribeMalwareScansRequest = {
@@ -2277,7 +2277,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeOrganizationConfiguration")
         )
         input_: capo_guardduty.types.describe_organization_configuration_request.DescribeOrganizationConfigurationRequest = {
@@ -2351,7 +2351,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePublishingDestination")
         )
         input_: capo_guardduty.types.describe_publishing_destination_request.DescribePublishingDestinationRequest = {
@@ -2398,7 +2398,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableOrganizationAdminAccount")
         )
         input_: capo_guardduty.types.disable_organization_admin_account_request.DisableOrganizationAdminAccountRequest = {}
@@ -2444,7 +2444,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateFromAdministratorAccount")
         )
         input_: capo_guardduty.types.disassociate_from_administrator_account_request.DisassociateFromAdministratorAccountRequest = {
@@ -2490,7 +2490,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateFromMasterAccount")
         )
         input_: capo_guardduty.types.disassociate_from_master_account_request.DisassociateFromMasterAccountRequest = {
@@ -2540,7 +2540,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateMembers")
         )
         input_: capo_guardduty.types.disassociate_members_request.DisassociateMembersRequest = {
@@ -2588,7 +2588,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableOrganizationAdminAccount")
         )
         input_: capo_guardduty.types.enable_organization_admin_account_request.EnableOrganizationAdminAccountRequest = {}
@@ -2634,7 +2634,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAdministratorAccount")
         )
         input_: capo_guardduty.types.get_administrator_account_request.GetAdministratorAccountRequest = {
@@ -2688,7 +2688,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCoverageStatistics")
         )
         input_: capo_guardduty.types.get_coverage_statistics_request.GetCoverageStatisticsRequest = {
@@ -2740,7 +2740,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCustomDetectionRule")
         )
         input_: capo_guardduty.types.get_custom_detection_rule_request.GetCustomDetectionRuleRequest = {
@@ -2790,7 +2790,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCustomDetectionRuleAssociation")
         )
         input_: capo_guardduty.types.get_custom_detection_rule_association_request.GetCustomDetectionRuleAssociationRequest = {
@@ -2841,7 +2841,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCustomDetectionRuleOrgConfiguration")
         )
         input_: capo_guardduty.types.get_custom_detection_rule_org_configuration_request.GetCustomDetectionRuleOrgConfigurationRequest = {
@@ -2889,7 +2889,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDetector")
         )
         input_: capo_guardduty.types.get_detector_request.GetDetectorRequest = {
@@ -2937,7 +2937,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFilter")
         )
         input_: capo_guardduty.types.get_filter_request.GetFilterRequest = {
@@ -2995,9 +2995,9 @@ class GuardDutyClient:
         ) -> dict[str, Any]:
             import capo_guardduty.types.get_findings_response
 
-            return capo_guardduty.types.get_findings_response.redact_sensitive(output)
+            return capo_guardduty.types.get_findings_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetFindings", redact_output=_redact_output),
         )
@@ -3064,7 +3064,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFindingsStatistics")
         )
         input_: capo_guardduty.types.get_findings_statistics_request.GetFindingsStatisticsRequest = {
@@ -3128,7 +3128,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInvestigation")
         )
         input_: capo_guardduty.types.get_investigation_request.GetInvestigationRequest = {
@@ -3171,7 +3171,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInvitationsCount")
         )
         input_: capo_guardduty.types.get_invitations_count_request.GetInvitationsCountRequest = {}
@@ -3217,7 +3217,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIPSet")
         )
         input_: capo_guardduty.types.get_ip_set_request.GetIPSetRequest = {
@@ -3266,7 +3266,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMalwareProtectionPlan")
         )
         input_: capo_guardduty.types.get_malware_protection_plan_request.GetMalwareProtectionPlanRequest = {
@@ -3313,7 +3313,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMalwareScan")
         )
         input_: capo_guardduty.types.get_malware_scan_request.GetMalwareScanRequest = {
@@ -3359,7 +3359,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMalwareScanSettings")
         )
         input_: capo_guardduty.types.get_malware_scan_settings_request.GetMalwareScanSettingsRequest = {
@@ -3405,7 +3405,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMasterAccount")
         )
         input_: capo_guardduty.types.get_master_account_request.GetMasterAccountRequest = {
@@ -3455,7 +3455,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMemberDetectors")
         )
         input_: capo_guardduty.types.get_member_detectors_request.GetMemberDetectorsRequest = {
@@ -3510,9 +3510,9 @@ class GuardDutyClient:
         ) -> dict[str, Any]:
             import capo_guardduty.types.get_members_response
 
-            return capo_guardduty.types.get_members_response.redact_sensitive(output)
+            return capo_guardduty.types.get_members_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetMembers", redact_output=_redact_output),
         )
@@ -3555,7 +3555,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOrganizationStatistics")
         )
 
@@ -3600,7 +3600,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRemainingFreeTrialDays")
         )
         input_: capo_guardduty.types.get_remaining_free_trial_days_request.GetRemainingFreeTrialDaysRequest = {
@@ -3651,7 +3651,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetThreatEntitySet")
         )
         input_: capo_guardduty.types.get_threat_entity_set_request.GetThreatEntitySetRequest = {
@@ -3700,7 +3700,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetThreatIntelSet")
         )
         input_: capo_guardduty.types.get_threat_intel_set_request.GetThreatIntelSetRequest = {
@@ -3749,7 +3749,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTrustedEntitySet")
         )
         input_: capo_guardduty.types.get_trusted_entity_set_request.GetTrustedEntitySetRequest = {
@@ -3812,7 +3812,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUsageStatistics")
         )
         input_: capo_guardduty.types.get_usage_statistics_request.GetUsageStatisticsRequest = {
@@ -3908,7 +3908,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("InviteMembers")
         )
         input_: capo_guardduty.types.invite_members_request.InviteMembersRequest = {
@@ -3972,7 +3972,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCoverage")
         )
         input_: capo_guardduty.types.list_coverage_request.ListCoverageRequest = {
@@ -4067,7 +4067,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCustomDetectionRuleAssociations")
         )
         input_: capo_guardduty.types.list_custom_detection_rule_associations_request.ListCustomDetectionRuleAssociationsRequest = {}
@@ -4156,7 +4156,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListCustomDetectionRuleOrgConfigurations"),
         )
@@ -4244,7 +4244,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCustomDetectionRules")
         )
         input_: capo_guardduty.types.list_custom_detection_rules_request.ListCustomDetectionRulesRequest = {}
@@ -4324,7 +4324,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDetectors")
         )
         input_: capo_guardduty.types.list_detectors_request.ListDetectorsRequest = {}
@@ -4398,7 +4398,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFilters")
         )
         input_: capo_guardduty.types.list_filters_request.ListFiltersRequest = {
@@ -4484,7 +4484,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFindings")
         )
         input_: capo_guardduty.types.list_findings_request.ListFindingsRequest = {
@@ -4587,11 +4587,11 @@ class GuardDutyClient:
         ) -> dict[str, Any]:
             import capo_guardduty.types.list_investigation_records_response
 
-            return capo_guardduty.types.list_investigation_records_response.redact_sensitive(
+            return capo_guardduty.types.list_investigation_records_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListInvestigationRecords", redact_output=_redact_output),
         )
@@ -4689,7 +4689,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInvestigations")
         )
         input_: capo_guardduty.types.list_investigations_request.ListInvestigationsRequest = {
@@ -4777,7 +4777,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInvitations")
         )
         input_: capo_guardduty.types.list_invitations_request.ListInvitationsRequest = {}
@@ -4851,7 +4851,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIPSets")
         )
         input_: capo_guardduty.types.list_ip_sets_request.ListIPSetsRequest = {
@@ -4926,7 +4926,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMalwareProtectionPlans")
         )
         input_: capo_guardduty.types.list_malware_protection_plans_request.ListMalwareProtectionPlansRequest = {}
@@ -4982,7 +4982,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMalwareScans")
         )
         input_: capo_guardduty.types.list_malware_scans_request.ListMalwareScansRequest = {}
@@ -5075,9 +5075,9 @@ class GuardDutyClient:
         ) -> dict[str, Any]:
             import capo_guardduty.types.list_members_response
 
-            return capo_guardduty.types.list_members_response.redact_sensitive(output)
+            return capo_guardduty.types.list_members_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListMembers", redact_output=_redact_output),
         )
@@ -5158,7 +5158,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOrganizationAdminAccounts")
         )
         input_: capo_guardduty.types.list_organization_admin_accounts_request.ListOrganizationAdminAccountsRequest = {}
@@ -5232,7 +5232,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPublishingDestinations")
         )
         input_: capo_guardduty.types.list_publishing_destinations_request.ListPublishingDestinationsRequest = {
@@ -5305,7 +5305,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_guardduty.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -5355,7 +5355,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListThreatEntitySets")
         )
         input_: capo_guardduty.types.list_threat_entity_sets_request.ListThreatEntitySetsRequest = {
@@ -5433,7 +5433,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListThreatIntelSets")
         )
         input_: capo_guardduty.types.list_threat_intel_sets_request.ListThreatIntelSetsRequest = {
@@ -5511,7 +5511,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTrustedEntitySets")
         )
         input_: capo_guardduty.types.list_trusted_entity_sets_request.ListTrustedEntitySetsRequest = {
@@ -5588,7 +5588,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendObjectMalwareScan")
         )
         input_: capo_guardduty.types.send_object_malware_scan_request.SendObjectMalwareScanRequest = {}
@@ -5641,7 +5641,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMalwareScan")
         )
         input_: capo_guardduty.types.start_malware_scan_request.StartMalwareScanRequest = {}
@@ -5694,7 +5694,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMonitoringMembers")
         )
         input_: capo_guardduty.types.start_monitoring_members_request.StartMonitoringMembersRequest = {
@@ -5744,7 +5744,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopMonitoringMembers")
         )
         input_: capo_guardduty.types.stop_monitoring_members_request.StopMonitoringMembersRequest = {
@@ -5795,7 +5795,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_guardduty.types.tag_resource_request.TagResourceRequest = {
@@ -5844,7 +5844,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UnarchiveFindings")
         )
         input_: capo_guardduty.types.unarchive_findings_request.UnarchiveFindingsRequest = {
@@ -5895,7 +5895,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_guardduty.types.untag_resource_request.UntagResourceRequest = {
@@ -5950,7 +5950,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCustomDetectionRuleAssociation")
         )
         input_: capo_guardduty.types.update_custom_detection_rule_association_request.UpdateCustomDetectionRuleAssociationRequest = {
@@ -6012,7 +6012,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateCustomDetectionRuleOrgConfiguration"),
         )
@@ -6079,7 +6079,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDetector")
         )
         input_: capo_guardduty.types.update_detector_request.UpdateDetectorRequest = {
@@ -6147,7 +6147,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFilter")
         )
         input_: capo_guardduty.types.update_filter_request.UpdateFilterRequest = {
@@ -6216,12 +6216,12 @@ class GuardDutyClient:
             import capo_guardduty.types.update_findings_feedback_request
 
             return (
-                capo_guardduty.types.update_findings_feedback_request.redact_sensitive(
+                capo_guardduty.types.update_findings_feedback_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateFindingsFeedback", redact_input=_redact_input),
         )
@@ -6287,7 +6287,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIPSet")
         )
         input_: capo_guardduty.types.update_ip_set_request.UpdateIPSetRequest = {
@@ -6352,7 +6352,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMalwareProtectionPlan")
         )
         input_: capo_guardduty.types.update_malware_protection_plan_request.UpdateMalwareProtectionPlanRequest = {
@@ -6412,7 +6412,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMalwareScanSettings")
         )
         input_: capo_guardduty.types.update_malware_scan_settings_request.UpdateMalwareScanSettingsRequest = {
@@ -6472,7 +6472,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMemberDetectors")
         )
         input_: capo_guardduty.types.update_member_detectors_request.UpdateMemberDetectorsRequest = {
@@ -6538,7 +6538,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateOrganizationConfiguration")
         )
         input_: capo_guardduty.types.update_organization_configuration_request.UpdateOrganizationConfigurationRequest = {
@@ -6600,7 +6600,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePublishingDestination")
         )
         input_: capo_guardduty.types.update_publishing_destination_request.UpdatePublishingDestinationRequest = {
@@ -6661,7 +6661,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateThreatEntitySet")
         )
         input_: capo_guardduty.types.update_threat_entity_set_request.UpdateThreatEntitySetRequest = {
@@ -6729,7 +6729,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateThreatIntelSet")
         )
         input_: capo_guardduty.types.update_threat_intel_set_request.UpdateThreatIntelSetRequest = {
@@ -6796,7 +6796,7 @@ class GuardDutyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTrustedEntitySet")
         )
         input_: capo_guardduty.types.update_trusted_entity_set_request.UpdateTrustedEntitySetRequest = {

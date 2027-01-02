@@ -9,5 +9,5 @@ RouteTransitIntermediateStopAttribute: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RouteTransitIntermediateStopAttribute:
+def _deserialize_json(data: str) -> RouteTransitIntermediateStopAttribute:
     return cast(RouteTransitIntermediateStopAttribute, data)

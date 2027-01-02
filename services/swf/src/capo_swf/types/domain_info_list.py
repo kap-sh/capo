@@ -9,12 +9,12 @@ DomainInfoList: TypeAlias = list["capo_swf.types.domain_info.DomainInfo"]
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> DomainInfoList:
+def _deserialize_aws_json_1_0(data: list) -> DomainInfoList:
     import capo_swf.types.domain_info
 
     out: DomainInfoList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_swf.types.domain_info.deserialize_aws_json_1_0(item))
+        out.append(capo_swf.types.domain_info._deserialize_aws_json_1_0(item))
     return out

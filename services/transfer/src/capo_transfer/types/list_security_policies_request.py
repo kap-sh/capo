@@ -17,7 +17,7 @@ class ListSecurityPoliciesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSecurityPoliciesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListSecurityPoliciesRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]

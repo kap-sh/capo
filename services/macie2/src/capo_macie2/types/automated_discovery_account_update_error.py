@@ -19,7 +19,7 @@ class AutomatedDiscoveryAccountUpdateError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedDiscoveryAccountUpdateError:
+def _deserialize_json(data: dict) -> AutomatedDiscoveryAccountUpdateError:
     out: AutomatedDiscoveryAccountUpdateError = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> AutomatedDiscoveryAccountUpdateError:
         import capo_macie2.types.automated_discovery_account_update_error_code
 
         out["error_code"] = (
-            capo_macie2.types.automated_discovery_account_update_error_code.deserialize_json(
+            capo_macie2.types.automated_discovery_account_update_error_code._deserialize_json(
                 data["errorCode"]
             )
         )

@@ -14,7 +14,7 @@ class ApiRegistrationWithSellerConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApiRegistrationWithSellerConfiguration:
+def _deserialize_json(data: dict) -> ApiRegistrationWithSellerConfiguration:
     out: ApiRegistrationWithSellerConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("fulfillmentUrl") is not None:
         out["fulfillment_url"] = data["fulfillmentUrl"]

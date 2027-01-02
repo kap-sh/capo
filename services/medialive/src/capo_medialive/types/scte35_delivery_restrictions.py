@@ -31,13 +31,13 @@ class Scte35DeliveryRestrictions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scte35DeliveryRestrictions) -> dict:
+def _serialize_json(value: Scte35DeliveryRestrictions) -> dict:
     out: dict = {}
     if "archive_allowed_flag" in value:
         import capo_medialive.types.scte35_archive_allowed_flag
 
         out["archiveAllowedFlag"] = (
-            capo_medialive.types.scte35_archive_allowed_flag.serialize_json(
+            capo_medialive.types.scte35_archive_allowed_flag._serialize_json(
                 value["archive_allowed_flag"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: Scte35DeliveryRestrictions) -> dict:
         import capo_medialive.types.scte35_device_restrictions
 
         out["deviceRestrictions"] = (
-            capo_medialive.types.scte35_device_restrictions.serialize_json(
+            capo_medialive.types.scte35_device_restrictions._serialize_json(
                 value["device_restrictions"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: Scte35DeliveryRestrictions) -> dict:
         import capo_medialive.types.scte35_no_regional_blackout_flag
 
         out["noRegionalBlackoutFlag"] = (
-            capo_medialive.types.scte35_no_regional_blackout_flag.serialize_json(
+            capo_medialive.types.scte35_no_regional_blackout_flag._serialize_json(
                 value["no_regional_blackout_flag"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_json(value: Scte35DeliveryRestrictions) -> dict:
         import capo_medialive.types.scte35_web_delivery_allowed_flag
 
         out["webDeliveryAllowedFlag"] = (
-            capo_medialive.types.scte35_web_delivery_allowed_flag.serialize_json(
+            capo_medialive.types.scte35_web_delivery_allowed_flag._serialize_json(
                 value["web_delivery_allowed_flag"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Scte35DeliveryRestrictions:
+def _deserialize_json(data: dict) -> Scte35DeliveryRestrictions:
     out: Scte35DeliveryRestrictions = {}  # type: ignore[typeddict-item]
     if data.get("archiveAllowedFlag") is not None:
         import capo_medialive.types.scte35_archive_allowed_flag
 
         out["archive_allowed_flag"] = (
-            capo_medialive.types.scte35_archive_allowed_flag.deserialize_json(
+            capo_medialive.types.scte35_archive_allowed_flag._deserialize_json(
                 data["archiveAllowedFlag"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> Scte35DeliveryRestrictions:
         import capo_medialive.types.scte35_device_restrictions
 
         out["device_restrictions"] = (
-            capo_medialive.types.scte35_device_restrictions.deserialize_json(
+            capo_medialive.types.scte35_device_restrictions._deserialize_json(
                 data["deviceRestrictions"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> Scte35DeliveryRestrictions:
         import capo_medialive.types.scte35_no_regional_blackout_flag
 
         out["no_regional_blackout_flag"] = (
-            capo_medialive.types.scte35_no_regional_blackout_flag.deserialize_json(
+            capo_medialive.types.scte35_no_regional_blackout_flag._deserialize_json(
                 data["noRegionalBlackoutFlag"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> Scte35DeliveryRestrictions:
         import capo_medialive.types.scte35_web_delivery_allowed_flag
 
         out["web_delivery_allowed_flag"] = (
-            capo_medialive.types.scte35_web_delivery_allowed_flag.deserialize_json(
+            capo_medialive.types.scte35_web_delivery_allowed_flag._deserialize_json(
                 data["webDeliveryAllowedFlag"]
             )
         )

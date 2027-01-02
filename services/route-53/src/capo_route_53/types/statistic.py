@@ -14,9 +14,9 @@ Statistic: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def from_xml_text(text: str) -> Statistic:
+def _from_xml_text(text: str) -> Statistic:
     return cast(Statistic, text)
 
 
-def deserialize_xml(el: Element) -> Statistic:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> Statistic:
+    return _from_xml_text(el.text or "")

@@ -20,12 +20,12 @@ class DescribeOpsItemsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeOpsItemsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeOpsItemsRequest) -> dict:
     out: dict = {}
     if "ops_item_filters" in value:
         import capo_ssm.types.ops_item_filters
 
-        out["OpsItemFilters"] = capo_ssm.types.ops_item_filters.serialize_aws_json_1_1(
+        out["OpsItemFilters"] = capo_ssm.types.ops_item_filters._serialize_aws_json_1_1(
             value["ops_item_filters"]
         )
     if "max_results" in value:

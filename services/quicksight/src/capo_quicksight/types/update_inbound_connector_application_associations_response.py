@@ -16,7 +16,7 @@ class UpdateInboundConnectorApplicationAssociationsResponse(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> UpdateInboundConnectorApplicationAssociationsResponse:
     out: UpdateInboundConnectorApplicationAssociationsResponse = {}  # type: ignore[typeddict-item]

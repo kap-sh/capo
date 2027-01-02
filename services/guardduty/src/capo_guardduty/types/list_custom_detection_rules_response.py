@@ -17,12 +17,12 @@ class ListCustomDetectionRulesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCustomDetectionRulesResponse:
+def _deserialize_json(data: dict) -> ListCustomDetectionRulesResponse:
     out: ListCustomDetectionRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("rules") is not None:
         import capo_guardduty.types.rule_summary_list
 
-        out["rules"] = capo_guardduty.types.rule_summary_list.deserialize_json(
+        out["rules"] = capo_guardduty.types.rule_summary_list._deserialize_json(
             data["rules"]
         )
     if data.get("nextToken") is not None:

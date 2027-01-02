@@ -34,7 +34,7 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterException":
-            raise capo_amplifyuibuilder.errors.invalid_parameter_exception.InvalidParameterException.from_json(
+            raise capo_amplifyuibuilder.errors.invalid_parameter_exception.InvalidParameterException._from_json(
                 data, message, response=response
             )
         case _:
@@ -44,7 +44,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_amplifyuibuilder.types.exchange_code_for_token_response.ExchangeCodeForTokenResponse:
-    out: capo_amplifyuibuilder.types.exchange_code_for_token_response.ExchangeCodeForTokenResponse = capo_amplifyuibuilder.types.exchange_code_for_token_response.deserialize_json(
+    out: capo_amplifyuibuilder.types.exchange_code_for_token_response.ExchangeCodeForTokenResponse = capo_amplifyuibuilder.types.exchange_code_for_token_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -53,7 +53,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_amplifyuibuilder.types.exchange_code_for_token_response.ExchangeCodeForTokenResponse:
-    out: capo_amplifyuibuilder.types.exchange_code_for_token_response.ExchangeCodeForTokenResponse = capo_amplifyuibuilder.types.exchange_code_for_token_response.deserialize_json(
+    out: capo_amplifyuibuilder.types.exchange_code_for_token_response.ExchangeCodeForTokenResponse = capo_amplifyuibuilder.types.exchange_code_for_token_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -104,7 +104,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_amplifyuibuilder.types.exchange_code_for_token_request_body.serialize_json(
+        capo_amplifyuibuilder.types.exchange_code_for_token_request_body._serialize_json(
             input_["request"]
         ),
         allow_nan=False,

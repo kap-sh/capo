@@ -11,9 +11,9 @@ Eac3CodingMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Eac3CodingMode) -> str:
+def _serialize_json(value: Eac3CodingMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Eac3CodingMode:
+def _deserialize_json(data: str) -> Eac3CodingMode:
     return cast(Eac3CodingMode, data)

@@ -23,7 +23,7 @@ class CreateBackendStorageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBackendStorageRequest) -> dict:
+def _serialize_json(value: CreateBackendStorageRequest) -> dict:
     out: dict = {}
     if "backend_environment_name" in value:
         out["backendEnvironmentName"] = value["backend_environment_name"]
@@ -31,7 +31,7 @@ def serialize_json(value: CreateBackendStorageRequest) -> dict:
         import capo_amplifybackend.types.create_backend_storage_resource_config
 
         out["resourceConfig"] = (
-            capo_amplifybackend.types.create_backend_storage_resource_config.serialize_json(
+            capo_amplifybackend.types.create_backend_storage_resource_config._serialize_json(
                 value["resource_config"]
             )
         )

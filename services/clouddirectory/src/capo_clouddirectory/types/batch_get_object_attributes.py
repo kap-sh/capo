@@ -20,22 +20,22 @@ class BatchGetObjectAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetObjectAttributes) -> dict:
+def _serialize_json(value: BatchGetObjectAttributes) -> dict:
     out: dict = {}
     import capo_clouddirectory.types.object_reference
 
-    out["ObjectReference"] = capo_clouddirectory.types.object_reference.serialize_json(
+    out["ObjectReference"] = capo_clouddirectory.types.object_reference._serialize_json(
         value["object_reference"]
     )
     import capo_clouddirectory.types.schema_facet
 
-    out["SchemaFacet"] = capo_clouddirectory.types.schema_facet.serialize_json(
+    out["SchemaFacet"] = capo_clouddirectory.types.schema_facet._serialize_json(
         value["schema_facet"]
     )
     import capo_clouddirectory.types.attribute_name_list
 
     out["AttributeNames"] = (
-        capo_clouddirectory.types.attribute_name_list.serialize_json(
+        capo_clouddirectory.types.attribute_name_list._serialize_json(
             value["attribute_names"]
         )
     )

@@ -9,5 +9,5 @@ UpdateTargets: TypeAlias = list["capo_greengrass.types.__string.__string"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTargets) -> list:
+def _serialize_json(value: UpdateTargets) -> list:
     return list(value)

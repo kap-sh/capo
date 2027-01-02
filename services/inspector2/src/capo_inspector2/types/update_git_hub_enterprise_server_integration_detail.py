@@ -32,7 +32,7 @@ UpdateGitHubEnterpriseServerIntegrationDetail: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateGitHubEnterpriseServerIntegrationDetail) -> dict:
+def _serialize_json(value: UpdateGitHubEnterpriseServerIntegrationDetail) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"UpdateGitHubEnterpriseServerIntegrationDetail: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: UpdateGitHubEnterpriseServerIntegrationDetail) -> dict
         import capo_inspector2.types.update_git_hub_enterprise_server_app_installation_detail
 
         return {
-            "appInstallation": capo_inspector2.types.update_git_hub_enterprise_server_app_installation_detail.serialize_json(
+            "appInstallation": capo_inspector2.types.update_git_hub_enterprise_server_app_installation_detail._serialize_json(
                 value["appInstallation"]
             )
         }
@@ -49,7 +49,7 @@ def serialize_json(value: UpdateGitHubEnterpriseServerIntegrationDetail) -> dict
         import capo_inspector2.types.git_hub_enterprise_server_app_registration_detail
 
         return {
-            "appRegistration": capo_inspector2.types.git_hub_enterprise_server_app_registration_detail.serialize_json(
+            "appRegistration": capo_inspector2.types.git_hub_enterprise_server_app_registration_detail._serialize_json(
                 value["appRegistration"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: UpdateGitHubEnterpriseServerIntegrationDetail) -> dict
         )
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: UpdateGitHubEnterpriseServerIntegrationDetail,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -67,7 +67,7 @@ def redact_sensitive(
         import capo_inspector2.types.update_git_hub_enterprise_server_app_installation_detail
 
         out["appInstallation"] = (
-            capo_inspector2.types.update_git_hub_enterprise_server_app_installation_detail.redact_sensitive(
+            capo_inspector2.types.update_git_hub_enterprise_server_app_installation_detail._redact_sensitive(
                 value["appInstallation"]
             )
         )
@@ -75,7 +75,7 @@ def redact_sensitive(
         import capo_inspector2.types.git_hub_enterprise_server_app_registration_detail
 
         out["appRegistration"] = (
-            capo_inspector2.types.git_hub_enterprise_server_app_registration_detail.redact_sensitive(
+            capo_inspector2.types.git_hub_enterprise_server_app_registration_detail._redact_sensitive(
                 value["appRegistration"]
             )
         )

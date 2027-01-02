@@ -18,14 +18,14 @@ class PolicyGenerationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyGenerationDetails) -> dict:
+def _serialize_json(value: PolicyGenerationDetails) -> dict:
     out: dict = {}
     out["policyGenerationId"] = value["policy_generation_id"]
     out["policyGenerationAssetId"] = value["policy_generation_asset_id"]
     return out
 
 
-def deserialize_json(data: dict) -> PolicyGenerationDetails:
+def _deserialize_json(data: dict) -> PolicyGenerationDetails:
     out: PolicyGenerationDetails = {}  # type: ignore[typeddict-item]
     if data.get("policyGenerationId") is not None:
         out["policy_generation_id"] = data["policyGenerationId"]

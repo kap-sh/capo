@@ -16,26 +16,26 @@ class AIRecommendationPerformanceTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIRecommendationPerformanceTarget) -> dict:
+def _serialize_aws_json_1_1(value: AIRecommendationPerformanceTarget) -> dict:
     out: dict = {}
     if "constraints" in value:
         import capo_sagemaker.types.ai_recommendation_constraint_list
 
         out["Constraints"] = (
-            capo_sagemaker.types.ai_recommendation_constraint_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_constraint_list._serialize_aws_json_1_1(
                 value["constraints"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AIRecommendationPerformanceTarget:
+def _deserialize_aws_json_1_1(data: dict) -> AIRecommendationPerformanceTarget:
     out: AIRecommendationPerformanceTarget = {}  # type: ignore[typeddict-item]
     if data.get("Constraints") is not None:
         import capo_sagemaker.types.ai_recommendation_constraint_list
 
         out["constraints"] = (
-            capo_sagemaker.types.ai_recommendation_constraint_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_constraint_list._deserialize_aws_json_1_1(
                 data["Constraints"]
             )
         )

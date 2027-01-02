@@ -14,12 +14,12 @@ class DeleteWorkflowRunResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteWorkflowRunResponse:
+def _deserialize_json(data: dict) -> DeleteWorkflowRunResponse:
     out: DeleteWorkflowRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_nova_act.types.workflow_run_status
 
-        out["status"] = capo_nova_act.types.workflow_run_status.deserialize_json(
+        out["status"] = capo_nova_act.types.workflow_run_status._deserialize_json(
             data["status"]
         )
     else:

@@ -11,12 +11,12 @@ ThesaurusSummaryItems: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ThesaurusSummaryItems:
+def _deserialize_aws_json_1_1(data: list) -> ThesaurusSummaryItems:
     import capo_kendra.types.thesaurus_summary
 
     out: ThesaurusSummaryItems = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_kendra.types.thesaurus_summary.deserialize_aws_json_1_1(item))
+        out.append(capo_kendra.types.thesaurus_summary._deserialize_aws_json_1_1(item))
     return out

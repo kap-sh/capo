@@ -35,7 +35,7 @@ class HyperParameterSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HyperParameterSpecification) -> dict:
+def _serialize_aws_json_1_1(value: HyperParameterSpecification) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -44,13 +44,13 @@ def serialize_aws_json_1_1(value: HyperParameterSpecification) -> dict:
     if "type" in value:
         import capo_sagemaker.types.parameter_type
 
-        out["Type"] = capo_sagemaker.types.parameter_type.serialize_aws_json_1_1(
+        out["Type"] = capo_sagemaker.types.parameter_type._serialize_aws_json_1_1(
             value["type"]
         )
     if "range" in value:
         import capo_sagemaker.types.parameter_range
 
-        out["Range"] = capo_sagemaker.types.parameter_range.serialize_aws_json_1_1(
+        out["Range"] = capo_sagemaker.types.parameter_range._serialize_aws_json_1_1(
             value["range"]
         )
     if "is_tunable" in value:
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: HyperParameterSpecification) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HyperParameterSpecification:
+def _deserialize_aws_json_1_1(data: dict) -> HyperParameterSpecification:
     out: HyperParameterSpecification = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -71,13 +71,13 @@ def deserialize_aws_json_1_1(data: dict) -> HyperParameterSpecification:
     if data.get("Type") is not None:
         import capo_sagemaker.types.parameter_type
 
-        out["type"] = capo_sagemaker.types.parameter_type.deserialize_aws_json_1_1(
+        out["type"] = capo_sagemaker.types.parameter_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("Range") is not None:
         import capo_sagemaker.types.parameter_range
 
-        out["range"] = capo_sagemaker.types.parameter_range.deserialize_aws_json_1_1(
+        out["range"] = capo_sagemaker.types.parameter_range._deserialize_aws_json_1_1(
             data["Range"]
         )
     if data.get("IsTunable") is not None:

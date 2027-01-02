@@ -36,7 +36,7 @@ class DistributionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DistributionConfiguration:
+def _deserialize_json(data: dict) -> DistributionConfiguration:
     out: DistributionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> DistributionConfiguration:
         import capo_imagebuilder.types.distribution_list
 
         out["distributions"] = (
-            capo_imagebuilder.types.distribution_list.deserialize_json(
+            capo_imagebuilder.types.distribution_list._deserialize_json(
                 data["distributions"]
             )
         )
@@ -63,5 +63,5 @@ def deserialize_json(data: dict) -> DistributionConfiguration:
     if data.get("tags") is not None:
         import capo_imagebuilder.types.tag_map
 
-        out["tags"] = capo_imagebuilder.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_imagebuilder.types.tag_map._deserialize_json(data["tags"])
     return out

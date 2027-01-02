@@ -36,7 +36,7 @@ class ListRecommendationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRecommendationsRequest) -> dict:
+def _serialize_json(value: ListRecommendationsRequest) -> dict:
     out: dict = {}
     if "task_id" in value:
         out["taskId"] = value["task_id"]
@@ -45,14 +45,14 @@ def serialize_json(value: ListRecommendationsRequest) -> dict:
     if "status" in value:
         import capo_devops_agent.types.recommendation_status
 
-        out["status"] = capo_devops_agent.types.recommendation_status.serialize_json(
+        out["status"] = capo_devops_agent.types.recommendation_status._serialize_json(
             value["status"]
         )
     if "priority" in value:
         import capo_devops_agent.types.recommendation_priority
 
         out["priority"] = (
-            capo_devops_agent.types.recommendation_priority.serialize_json(
+            capo_devops_agent.types.recommendation_priority._serialize_json(
                 value["priority"]
             )
         )

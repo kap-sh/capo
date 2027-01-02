@@ -17,12 +17,12 @@ class IcebergPartitionSpec(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IcebergPartitionSpec) -> dict:
+def _serialize_aws_json_1_1(value: IcebergPartitionSpec) -> dict:
     out: dict = {}
     import capo_glue.types.iceberg_partition_spec_field_list
 
     out["Fields"] = (
-        capo_glue.types.iceberg_partition_spec_field_list.serialize_aws_json_1_1(
+        capo_glue.types.iceberg_partition_spec_field_list._serialize_aws_json_1_1(
             value["fields"]
         )
     )
@@ -30,13 +30,13 @@ def serialize_aws_json_1_1(value: IcebergPartitionSpec) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IcebergPartitionSpec:
+def _deserialize_aws_json_1_1(data: dict) -> IcebergPartitionSpec:
     out: IcebergPartitionSpec = {}  # type: ignore[typeddict-item]
     if data.get("Fields") is not None:
         import capo_glue.types.iceberg_partition_spec_field_list
 
         out["fields"] = (
-            capo_glue.types.iceberg_partition_spec_field_list.deserialize_aws_json_1_1(
+            capo_glue.types.iceberg_partition_spec_field_list._deserialize_aws_json_1_1(
                 data["Fields"]
             )
         )

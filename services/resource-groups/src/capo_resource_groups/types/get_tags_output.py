@@ -17,12 +17,12 @@ class GetTagsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTagsOutput:
+def _deserialize_json(data: dict) -> GetTagsOutput:
     out: GetTagsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
     if data.get("Tags") is not None:
         import capo_resource_groups.types.tags
 
-        out["tags"] = capo_resource_groups.types.tags.deserialize_json(data["Tags"])
+        out["tags"] = capo_resource_groups.types.tags._deserialize_json(data["Tags"])
     return out

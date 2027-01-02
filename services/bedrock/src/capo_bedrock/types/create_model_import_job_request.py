@@ -39,24 +39,24 @@ class CreateModelImportJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateModelImportJobRequest) -> dict:
+def _serialize_json(value: CreateModelImportJobRequest) -> dict:
     out: dict = {}
     out["jobName"] = value["job_name"]
     out["importedModelName"] = value["imported_model_name"]
     out["roleArn"] = value["role_arn"]
     import capo_bedrock.types.model_data_source
 
-    out["modelDataSource"] = capo_bedrock.types.model_data_source.serialize_json(
+    out["modelDataSource"] = capo_bedrock.types.model_data_source._serialize_json(
         value["model_data_source"]
     )
     if "job_tags" in value:
         import capo_bedrock.types.tag_list
 
-        out["jobTags"] = capo_bedrock.types.tag_list.serialize_json(value["job_tags"])
+        out["jobTags"] = capo_bedrock.types.tag_list._serialize_json(value["job_tags"])
     if "imported_model_tags" in value:
         import capo_bedrock.types.tag_list
 
-        out["importedModelTags"] = capo_bedrock.types.tag_list.serialize_json(
+        out["importedModelTags"] = capo_bedrock.types.tag_list._serialize_json(
             value["imported_model_tags"]
         )
     if "client_request_token" in value:
@@ -64,7 +64,7 @@ def serialize_json(value: CreateModelImportJobRequest) -> dict:
     if "vpc_config" in value:
         import capo_bedrock.types.vpc_config
 
-        out["vpcConfig"] = capo_bedrock.types.vpc_config.serialize_json(
+        out["vpcConfig"] = capo_bedrock.types.vpc_config._serialize_json(
             value["vpc_config"]
         )
     if "imported_model_kms_key_id" in value:

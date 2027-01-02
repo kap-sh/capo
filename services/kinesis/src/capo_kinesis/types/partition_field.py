@@ -17,24 +17,24 @@ class PartitionField(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PartitionField) -> dict:
+def _serialize_aws_json_1_1(value: PartitionField) -> dict:
     out: dict = {}
     import capo_kinesis.types.partition_transform
 
-    out["Transform"] = capo_kinesis.types.partition_transform.serialize_aws_json_1_1(
+    out["Transform"] = capo_kinesis.types.partition_transform._serialize_aws_json_1_1(
         value["transform"]
     )
     out["SourceName"] = value["source_name"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PartitionField:
+def _deserialize_aws_json_1_1(data: dict) -> PartitionField:
     out: PartitionField = {}  # type: ignore[typeddict-item]
     if data.get("Transform") is not None:
         import capo_kinesis.types.partition_transform
 
         out["transform"] = (
-            capo_kinesis.types.partition_transform.deserialize_aws_json_1_1(
+            capo_kinesis.types.partition_transform._deserialize_aws_json_1_1(
                 data["Transform"]
             )
         )

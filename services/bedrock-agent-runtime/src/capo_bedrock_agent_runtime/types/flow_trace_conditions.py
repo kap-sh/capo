@@ -11,7 +11,7 @@ FlowTraceConditions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FlowTraceConditions:
+def _deserialize_json(data: list) -> FlowTraceConditions:
     import capo_bedrock_agent_runtime.types.flow_trace_condition
 
     out: FlowTraceConditions = []
@@ -19,10 +19,12 @@ def deserialize_json(data: list) -> FlowTraceConditions:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.flow_trace_condition.deserialize_json(item)
+            capo_bedrock_agent_runtime.types.flow_trace_condition._deserialize_json(
+                item
+            )
         )
     return out
 
 
-def redact_sensitive(value: FlowTraceConditions) -> list[Any]:
+def _redact_sensitive(value: FlowTraceConditions) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

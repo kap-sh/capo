@@ -21,14 +21,14 @@ class DescribePublicIpv4PoolsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribePublicIpv4PoolsResult:
+def _deserialize_ec2_query(el: Element) -> DescribePublicIpv4PoolsResult:
     out: DescribePublicIpv4PoolsResult = {}  # type: ignore[typeddict-item]
     child_public_ipv4_pools = el.find("publicIpv4PoolSet")
     if child_public_ipv4_pools is not None:
         import capo_ec2.types.public_ipv4_pool_set
 
         out["public_ipv4_pools"] = (
-            capo_ec2.types.public_ipv4_pool_set.deserialize_ec2_query(
+            capo_ec2.types.public_ipv4_pool_set._deserialize_ec2_query(
                 child_public_ipv4_pools
             )
         )

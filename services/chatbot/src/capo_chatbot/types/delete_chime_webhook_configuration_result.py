@@ -8,6 +8,6 @@ class DeleteChimeWebhookConfigurationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteChimeWebhookConfigurationResult:
+def _deserialize_json(data: dict) -> DeleteChimeWebhookConfigurationResult:
     out: DeleteChimeWebhookConfigurationResult = {}  # type: ignore[typeddict-item]
     return out

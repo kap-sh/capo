@@ -17,12 +17,12 @@ class GetMLTaskRunsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetMLTaskRunsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetMLTaskRunsResponse:
     out: GetMLTaskRunsResponse = {}  # type: ignore[typeddict-item]
     if data.get("TaskRuns") is not None:
         import capo_glue.types.task_run_list
 
-        out["task_runs"] = capo_glue.types.task_run_list.deserialize_aws_json_1_1(
+        out["task_runs"] = capo_glue.types.task_run_list._deserialize_aws_json_1_1(
             data["TaskRuns"]
         )
     if data.get("NextToken") is not None:

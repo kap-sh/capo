@@ -31,7 +31,7 @@ class ReplicationPendingModifiedValues(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReplicationPendingModifiedValues:
+def _deserialize_aws_json_1_1(data: dict) -> ReplicationPendingModifiedValues:
     out: ReplicationPendingModifiedValues = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationInstanceClass") is not None:
         out["replication_instance_class"] = data["ReplicationInstanceClass"]

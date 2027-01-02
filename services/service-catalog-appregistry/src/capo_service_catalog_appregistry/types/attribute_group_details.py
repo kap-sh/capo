@@ -29,7 +29,7 @@ class AttributeGroupDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AttributeGroupDetails:
+def _deserialize_json(data: dict) -> AttributeGroupDetails:
     out: AttributeGroupDetails = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

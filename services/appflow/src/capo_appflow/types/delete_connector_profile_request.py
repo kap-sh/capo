@@ -19,7 +19,7 @@ class DeleteConnectorProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteConnectorProfileRequest) -> dict:
+def _serialize_json(value: DeleteConnectorProfileRequest) -> dict:
     out: dict = {}
     out["connectorProfileName"] = value["connector_profile_name"]
     if "force_delete" in value:

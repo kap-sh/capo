@@ -86,7 +86,7 @@ class VpcEndpoint:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateVpcEndpoint")
         )
         input_: capo_opensearchserverless.types.create_vpc_endpoint_request.CreateVpcEndpointRequest = {
@@ -145,7 +145,7 @@ class VpcEndpoint:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteVpcEndpoint")
         )
         input_: capo_opensearchserverless.types.delete_vpc_endpoint_request.DeleteVpcEndpointRequest = {
@@ -200,7 +200,7 @@ class VpcEndpoint:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListVpcEndpoints")
         )
         input_: capo_opensearchserverless.types.list_vpc_endpoints_request.ListVpcEndpointsRequest = {}
@@ -270,7 +270,7 @@ class AsyncVpcEndpoint:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateVpcEndpoint")
         )
         input_: capo_opensearchserverless.types.create_vpc_endpoint_request.CreateVpcEndpointRequest = {
@@ -330,7 +330,7 @@ class AsyncVpcEndpoint:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteVpcEndpoint")
         )
         input_: capo_opensearchserverless.types.delete_vpc_endpoint_request.DeleteVpcEndpointRequest = {
@@ -386,7 +386,7 @@ class AsyncVpcEndpoint:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListVpcEndpoints")
         )
         input_: capo_opensearchserverless.types.list_vpc_endpoints_request.ListVpcEndpointsRequest = {}

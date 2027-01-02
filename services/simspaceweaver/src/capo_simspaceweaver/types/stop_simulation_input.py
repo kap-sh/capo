@@ -14,7 +14,7 @@ class StopSimulationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopSimulationInput) -> dict:
+def _serialize_json(value: StopSimulationInput) -> dict:
     out: dict = {}
     out["Simulation"] = value["simulation"]
     return out

@@ -95,7 +95,7 @@ def build_request(
     if "account_id" in input_:
         headers["x-amz-account-id"] = input_["account_id"]
     payload_root = Element("_")
-    capo_s3_control.types.tagging.serialize_xml(
+    capo_s3_control.types.tagging._serialize_xml(
         input_["tagging"], payload_root, "Tagging"
     )
     body: bytes | None = tostring(payload_root[0])

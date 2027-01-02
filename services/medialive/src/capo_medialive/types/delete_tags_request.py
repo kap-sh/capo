@@ -16,6 +16,6 @@ class DeleteTagsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteTagsRequest) -> dict:
+def _serialize_json(value: DeleteTagsRequest) -> dict:
     out: dict = {}
     return out

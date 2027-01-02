@@ -23,12 +23,12 @@ class SearchRegistryRecordsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchRegistryRecordsRequest) -> dict:
+def _serialize_json(value: SearchRegistryRecordsRequest) -> dict:
     out: dict = {}
     out["searchQuery"] = value["search_query"]
     import capo_bedrock_agentcore.types.registry_id_list
 
-    out["registryIds"] = capo_bedrock_agentcore.types.registry_id_list.serialize_json(
+    out["registryIds"] = capo_bedrock_agentcore.types.registry_id_list._serialize_json(
         value["registry_ids"]
     )
     if "max_results" in value:

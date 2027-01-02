@@ -27,12 +27,12 @@ class StartVoiceToneAnalysisTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartVoiceToneAnalysisTaskRequest) -> dict:
+def _serialize_json(value: StartVoiceToneAnalysisTaskRequest) -> dict:
     out: dict = {}
     import capo_chime_sdk_media_pipelines.types.voice_analytics_language_code
 
     out["LanguageCode"] = (
-        capo_chime_sdk_media_pipelines.types.voice_analytics_language_code.serialize_json(
+        capo_chime_sdk_media_pipelines.types.voice_analytics_language_code._serialize_json(
             value["language_code"]
         )
     )
@@ -40,7 +40,7 @@ def serialize_json(value: StartVoiceToneAnalysisTaskRequest) -> dict:
         import capo_chime_sdk_media_pipelines.types.kinesis_video_stream_source_task_configuration
 
         out["KinesisVideoStreamSourceTaskConfiguration"] = (
-            capo_chime_sdk_media_pipelines.types.kinesis_video_stream_source_task_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.kinesis_video_stream_source_task_configuration._serialize_json(
                 value["kinesis_video_stream_source_task_configuration"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: StartVoiceToneAnalysisTaskRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: StartVoiceToneAnalysisTaskRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartVoiceToneAnalysisTaskRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_request_token" in value:
         out["client_request_token"] = "*** Sensitive Data Redacted ***"

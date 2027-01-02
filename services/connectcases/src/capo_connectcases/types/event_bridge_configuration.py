@@ -18,21 +18,21 @@ class EventBridgeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventBridgeConfiguration) -> dict:
+def _serialize_json(value: EventBridgeConfiguration) -> dict:
     out: dict = {}
     out["enabled"] = value["enabled"]
     if "included_data" in value:
         import capo_connectcases.types.event_included_data
 
         out["includedData"] = (
-            capo_connectcases.types.event_included_data.serialize_json(
+            capo_connectcases.types.event_included_data._serialize_json(
                 value["included_data"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EventBridgeConfiguration:
+def _deserialize_json(data: dict) -> EventBridgeConfiguration:
     out: EventBridgeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> EventBridgeConfiguration:
         import capo_connectcases.types.event_included_data
 
         out["included_data"] = (
-            capo_connectcases.types.event_included_data.deserialize_json(
+            capo_connectcases.types.event_included_data._deserialize_json(
                 data["includedData"]
             )
         )

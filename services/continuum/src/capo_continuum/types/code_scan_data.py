@@ -36,7 +36,7 @@ class CodeScanData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CodeScanData:
+def _deserialize_json(data: dict) -> CodeScanData:
     out: CodeScanData = {}  # type: ignore[typeddict-item]
     if data.get("scanRunId") is not None:
         out["scan_run_id"] = data["scanRunId"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> CodeScanData:
     if data.get("status") is not None:
         import capo_continuum.types.scan_status
 
-        out["status"] = capo_continuum.types.scan_status.deserialize_json(
+        out["status"] = capo_continuum.types.scan_status._deserialize_json(
             data["status"]
         )
     else:
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> CodeScanData:
     if data.get("origin") is not None:
         import capo_continuum.types.scan_origin
 
-        out["origin"] = capo_continuum.types.scan_origin.deserialize_json(
+        out["origin"] = capo_continuum.types.scan_origin._deserialize_json(
             data["origin"]
         )
     else:
@@ -83,7 +83,9 @@ def deserialize_json(data: dict) -> CodeScanData:
     if data.get("failureStage") is not None:
         import capo_continuum.types.scan_failure_stage
 
-        out["failure_stage"] = capo_continuum.types.scan_failure_stage.deserialize_json(
-            data["failureStage"]
+        out["failure_stage"] = (
+            capo_continuum.types.scan_failure_stage._deserialize_json(
+                data["failureStage"]
+            )
         )
     return out

@@ -181,7 +181,7 @@ class AsyncMarketplaceCatalogClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncMarketplaceCatalogClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -252,7 +252,7 @@ class AsyncMarketplaceCatalogClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDescribeEntities")
         )
         input_: capo_marketplace_catalog.types.batch_describe_entities_request.BatchDescribeEntitiesRequest = {
@@ -305,7 +305,7 @@ class AsyncMarketplaceCatalogClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelChangeSet")
         )
         input_: capo_marketplace_catalog.types.cancel_change_set_request.CancelChangeSetRequest = {
@@ -356,7 +356,7 @@ class AsyncMarketplaceCatalogClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_marketplace_catalog.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {
@@ -416,7 +416,7 @@ class AsyncMarketplaceCatalogClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAssessment")
         )
         input_: capo_marketplace_catalog.types.describe_assessment_request.DescribeAssessmentRequest = {
@@ -503,7 +503,7 @@ class AsyncMarketplaceCatalogClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeChangeSet")
         )
         input_: capo_marketplace_catalog.types.describe_change_set_request.DescribeChangeSetRequest = {
@@ -559,7 +559,7 @@ class AsyncMarketplaceCatalogClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEntity")
         )
         input_: capo_marketplace_catalog.types.describe_entity_request.DescribeEntityRequest = {
@@ -610,7 +610,7 @@ class AsyncMarketplaceCatalogClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_marketplace_catalog.types.get_resource_policy_request.GetResourcePolicyRequest = {
@@ -679,7 +679,7 @@ class AsyncMarketplaceCatalogClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssessments")
         )
         input_: capo_marketplace_catalog.types.list_assessments_request.ListAssessmentsRequest = {
@@ -792,7 +792,7 @@ class AsyncMarketplaceCatalogClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListChangeSets")
         )
         input_: capo_marketplace_catalog.types.list_change_sets_request.ListChangeSetsRequest = {
@@ -912,7 +912,7 @@ class AsyncMarketplaceCatalogClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEntities")
         )
         input_: capo_marketplace_catalog.types.list_entities_request.ListEntitiesRequest = {
@@ -1025,7 +1025,7 @@ class AsyncMarketplaceCatalogClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_marketplace_catalog.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1077,7 +1077,7 @@ class AsyncMarketplaceCatalogClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_marketplace_catalog.types.put_resource_policy_request.PutResourcePolicyRequest = {
@@ -1144,7 +1144,7 @@ class AsyncMarketplaceCatalogClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartAssessment")
         )
         input_: capo_marketplace_catalog.types.start_assessment_request.StartAssessmentRequest = {
@@ -1221,7 +1221,7 @@ class AsyncMarketplaceCatalogClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartChangeSet")
         )
         input_: capo_marketplace_catalog.types.start_change_set_request.StartChangeSetRequest = {
@@ -1283,7 +1283,7 @@ class AsyncMarketplaceCatalogClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_marketplace_catalog.types.tag_resource_request.TagResourceRequest = {
@@ -1336,7 +1336,7 @@ class AsyncMarketplaceCatalogClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_marketplace_catalog.types.untag_resource_request.UntagResourceRequest = {

@@ -31,7 +31,7 @@ class JobExecutionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobExecutionSummary:
+def _deserialize_json(data: dict) -> JobExecutionSummary:
     out: JobExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:
         out["job_id"] = data["jobId"]

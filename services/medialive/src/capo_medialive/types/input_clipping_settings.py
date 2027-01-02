@@ -22,51 +22,51 @@ class InputClippingSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputClippingSettings) -> dict:
+def _serialize_json(value: InputClippingSettings) -> dict:
     out: dict = {}
     if "input_timecode_source" in value:
         import capo_medialive.types.input_timecode_source
 
         out["inputTimecodeSource"] = (
-            capo_medialive.types.input_timecode_source.serialize_json(
+            capo_medialive.types.input_timecode_source._serialize_json(
                 value["input_timecode_source"]
             )
         )
     if "start_timecode" in value:
         import capo_medialive.types.start_timecode
 
-        out["startTimecode"] = capo_medialive.types.start_timecode.serialize_json(
+        out["startTimecode"] = capo_medialive.types.start_timecode._serialize_json(
             value["start_timecode"]
         )
     if "stop_timecode" in value:
         import capo_medialive.types.stop_timecode
 
-        out["stopTimecode"] = capo_medialive.types.stop_timecode.serialize_json(
+        out["stopTimecode"] = capo_medialive.types.stop_timecode._serialize_json(
             value["stop_timecode"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> InputClippingSettings:
+def _deserialize_json(data: dict) -> InputClippingSettings:
     out: InputClippingSettings = {}  # type: ignore[typeddict-item]
     if data.get("inputTimecodeSource") is not None:
         import capo_medialive.types.input_timecode_source
 
         out["input_timecode_source"] = (
-            capo_medialive.types.input_timecode_source.deserialize_json(
+            capo_medialive.types.input_timecode_source._deserialize_json(
                 data["inputTimecodeSource"]
             )
         )
     if data.get("startTimecode") is not None:
         import capo_medialive.types.start_timecode
 
-        out["start_timecode"] = capo_medialive.types.start_timecode.deserialize_json(
+        out["start_timecode"] = capo_medialive.types.start_timecode._deserialize_json(
             data["startTimecode"]
         )
     if data.get("stopTimecode") is not None:
         import capo_medialive.types.stop_timecode
 
-        out["stop_timecode"] = capo_medialive.types.stop_timecode.deserialize_json(
+        out["stop_timecode"] = capo_medialive.types.stop_timecode._deserialize_json(
             data["stopTimecode"]
         )
     return out

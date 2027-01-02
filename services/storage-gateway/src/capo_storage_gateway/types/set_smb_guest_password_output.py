@@ -13,7 +13,7 @@ class SetSMBGuestPasswordOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SetSMBGuestPasswordOutput:
+def _deserialize_aws_json_1_1(data: dict) -> SetSMBGuestPasswordOutput:
     out: SetSMBGuestPasswordOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayARN") is not None:
         out["gateway_arn"] = data["GatewayARN"]

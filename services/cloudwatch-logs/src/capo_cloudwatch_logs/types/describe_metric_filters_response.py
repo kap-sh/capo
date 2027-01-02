@@ -18,13 +18,13 @@ class DescribeMetricFiltersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeMetricFiltersResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeMetricFiltersResponse:
     out: DescribeMetricFiltersResponse = {}  # type: ignore[typeddict-item]
     if data.get("metricFilters") is not None:
         import capo_cloudwatch_logs.types.metric_filters
 
         out["metric_filters"] = (
-            capo_cloudwatch_logs.types.metric_filters.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.metric_filters._deserialize_aws_json_1_1(
                 data["metricFilters"]
             )
         )

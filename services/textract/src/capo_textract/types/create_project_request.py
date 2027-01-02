@@ -57,7 +57,7 @@ class CreateProjectRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateProjectRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateProjectRequest) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: CreateProjectRequest) -> dict:
     import capo_textract.types.extraction_configuration
 
     out["ExtractionConfiguration"] = (
-        capo_textract.types.extraction_configuration.serialize_aws_json_1_1(
+        capo_textract.types.extraction_configuration._serialize_aws_json_1_1(
             value["extraction_configuration"]
         )
     )
@@ -75,7 +75,7 @@ def serialize_aws_json_1_1(value: CreateProjectRequest) -> dict:
         import capo_textract.types.generative_configuration
 
         out["GenerativeConfiguration"] = (
-            capo_textract.types.generative_configuration.serialize_aws_json_1_1(
+            capo_textract.types.generative_configuration._serialize_aws_json_1_1(
                 value["generative_configuration"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_aws_json_1_1(value: CreateProjectRequest) -> dict:
         import capo_textract.types.custom_configuration
 
         out["CustomConfiguration"] = (
-            capo_textract.types.custom_configuration.serialize_aws_json_1_1(
+            capo_textract.types.custom_configuration._serialize_aws_json_1_1(
                 value["custom_configuration"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_aws_json_1_1(value: CreateProjectRequest) -> dict:
         import capo_textract.types.splitter_configuration
 
         out["SplitterConfiguration"] = (
-            capo_textract.types.splitter_configuration.serialize_aws_json_1_1(
+            capo_textract.types.splitter_configuration._serialize_aws_json_1_1(
                 value["splitter_configuration"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_aws_json_1_1(value: CreateProjectRequest) -> dict:
         import capo_textract.types.sensitive_data_configuration
 
         out["SensitiveDataConfiguration"] = (
-            capo_textract.types.sensitive_data_configuration.serialize_aws_json_1_1(
+            capo_textract.types.sensitive_data_configuration._serialize_aws_json_1_1(
                 value["sensitive_data_configuration"]
             )
         )
@@ -107,19 +107,19 @@ def serialize_aws_json_1_1(value: CreateProjectRequest) -> dict:
         import capo_textract.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_textract.types.encryption_configuration.serialize_aws_json_1_1(
+            capo_textract.types.encryption_configuration._serialize_aws_json_1_1(
                 value["encryption_configuration"]
             )
         )
     if "tags" in value:
         import capo_textract.types.tag_map
 
-        out["Tags"] = capo_textract.types.tag_map.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_textract.types.tag_map._serialize_aws_json_1_1(value["tags"])
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateProjectRequest) -> dict:
+def _serialize_cbor(value: CreateProjectRequest) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
@@ -129,7 +129,7 @@ def serialize_cbor(value: CreateProjectRequest) -> dict:
     import capo_textract.types.extraction_configuration
 
     out["ExtractionConfiguration"] = (
-        capo_textract.types.extraction_configuration.serialize_cbor(
+        capo_textract.types.extraction_configuration._serialize_cbor(
             value["extraction_configuration"]
         )
     )
@@ -137,7 +137,7 @@ def serialize_cbor(value: CreateProjectRequest) -> dict:
         import capo_textract.types.generative_configuration
 
         out["GenerativeConfiguration"] = (
-            capo_textract.types.generative_configuration.serialize_cbor(
+            capo_textract.types.generative_configuration._serialize_cbor(
                 value["generative_configuration"]
             )
         )
@@ -145,7 +145,7 @@ def serialize_cbor(value: CreateProjectRequest) -> dict:
         import capo_textract.types.custom_configuration
 
         out["CustomConfiguration"] = (
-            capo_textract.types.custom_configuration.serialize_cbor(
+            capo_textract.types.custom_configuration._serialize_cbor(
                 value["custom_configuration"]
             )
         )
@@ -153,7 +153,7 @@ def serialize_cbor(value: CreateProjectRequest) -> dict:
         import capo_textract.types.splitter_configuration
 
         out["SplitterConfiguration"] = (
-            capo_textract.types.splitter_configuration.serialize_cbor(
+            capo_textract.types.splitter_configuration._serialize_cbor(
                 value["splitter_configuration"]
             )
         )
@@ -161,7 +161,7 @@ def serialize_cbor(value: CreateProjectRequest) -> dict:
         import capo_textract.types.sensitive_data_configuration
 
         out["SensitiveDataConfiguration"] = (
-            capo_textract.types.sensitive_data_configuration.serialize_cbor(
+            capo_textract.types.sensitive_data_configuration._serialize_cbor(
                 value["sensitive_data_configuration"]
             )
         )
@@ -169,12 +169,12 @@ def serialize_cbor(value: CreateProjectRequest) -> dict:
         import capo_textract.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_textract.types.encryption_configuration.serialize_cbor(
+            capo_textract.types.encryption_configuration._serialize_cbor(
                 value["encryption_configuration"]
             )
         )
     if "tags" in value:
         import capo_textract.types.tag_map
 
-        out["Tags"] = capo_textract.types.tag_map.serialize_cbor(value["tags"])
+        out["Tags"] = capo_textract.types.tag_map._serialize_cbor(value["tags"])
     return out

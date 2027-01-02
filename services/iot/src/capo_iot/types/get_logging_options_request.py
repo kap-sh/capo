@@ -8,6 +8,6 @@ class GetLoggingOptionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLoggingOptionsRequest) -> dict:
+def _serialize_json(value: GetLoggingOptionsRequest) -> dict:
     out: dict = {}
     return out

@@ -14,14 +14,14 @@ class BatchGetDataQualityRulesetEvaluationRunRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: BatchGetDataQualityRulesetEvaluationRunRequest,
 ) -> dict:
     out: dict = {}
     import capo_glue.types.data_quality_ruleset_evaluation_run_id_list
 
     out["RunIds"] = (
-        capo_glue.types.data_quality_ruleset_evaluation_run_id_list.serialize_aws_json_1_1(
+        capo_glue.types.data_quality_ruleset_evaluation_run_id_list._serialize_aws_json_1_1(
             value["run_ids"]
         )
     )

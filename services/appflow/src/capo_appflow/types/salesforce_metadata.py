@@ -24,19 +24,19 @@ class SalesforceMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SalesforceMetadata:
+def _deserialize_json(data: dict) -> SalesforceMetadata:
     out: SalesforceMetadata = {}  # type: ignore[typeddict-item]
     if data.get("oAuthScopes") is not None:
         import capo_appflow.types.o_auth_scope_list
 
-        out["o_auth_scopes"] = capo_appflow.types.o_auth_scope_list.deserialize_json(
+        out["o_auth_scopes"] = capo_appflow.types.o_auth_scope_list._deserialize_json(
             data["oAuthScopes"]
         )
     if data.get("dataTransferApis") is not None:
         import capo_appflow.types.salesforce_data_transfer_api_list
 
         out["data_transfer_apis"] = (
-            capo_appflow.types.salesforce_data_transfer_api_list.deserialize_json(
+            capo_appflow.types.salesforce_data_transfer_api_list._deserialize_json(
                 data["dataTransferApis"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> SalesforceMetadata:
         import capo_appflow.types.o_auth2_grant_type_supported_list
 
         out["oauth2_grant_types_supported"] = (
-            capo_appflow.types.o_auth2_grant_type_supported_list.deserialize_json(
+            capo_appflow.types.o_auth2_grant_type_supported_list._deserialize_json(
                 data["oauth2GrantTypesSupported"]
             )
         )

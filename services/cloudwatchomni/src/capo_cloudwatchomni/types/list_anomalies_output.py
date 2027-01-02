@@ -19,12 +19,12 @@ class ListAnomaliesOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAnomaliesOutput:
+def _deserialize_cbor(data: dict) -> ListAnomaliesOutput:
     out: ListAnomaliesOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_cloudwatchomni.types.anomaly_list
 
-        out["items"] = capo_cloudwatchomni.types.anomaly_list.deserialize_cbor(
+        out["items"] = capo_cloudwatchomni.types.anomaly_list._deserialize_cbor(
             data["items"]
         )
     else:
@@ -34,12 +34,12 @@ def deserialize_cbor(data: dict) -> ListAnomaliesOutput:
     return out
 
 
-def redact_sensitive(value: ListAnomaliesOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListAnomaliesOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_cloudwatchomni.types.anomaly_list
 
-        out["items"] = capo_cloudwatchomni.types.anomaly_list.redact_sensitive(
+        out["items"] = capo_cloudwatchomni.types.anomaly_list._redact_sensitive(
             value["items"]
         )
     return out

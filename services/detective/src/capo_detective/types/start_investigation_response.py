@@ -16,7 +16,7 @@ class StartInvestigationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartInvestigationResponse:
+def _deserialize_json(data: dict) -> StartInvestigationResponse:
     out: StartInvestigationResponse = {}  # type: ignore[typeddict-item]
     if data.get("InvestigationId") is not None:
         out["investigation_id"] = data["InvestigationId"]

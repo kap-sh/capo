@@ -20,13 +20,13 @@ class AgenticRetrieveResultEvent(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AgenticRetrieveResultEvent:
+def _deserialize_cbor(data: dict) -> AgenticRetrieveResultEvent:
     out: AgenticRetrieveResultEvent = {}  # type: ignore[typeddict-item]
     if data.get("retrievedContext") is not None:
         import capo_context.types.retrieved_context_list
 
         out["retrieved_context"] = (
-            capo_context.types.retrieved_context_list.deserialize_cbor(
+            capo_context.types.retrieved_context_list._deserialize_cbor(
                 data["retrievedContext"]
             )
         )
@@ -37,19 +37,19 @@ def deserialize_cbor(data: dict) -> AgenticRetrieveResultEvent:
     if data.get("citations") is not None:
         import capo_context.types.citation_list
 
-        out["citations"] = capo_context.types.citation_list.deserialize_cbor(
+        out["citations"] = capo_context.types.citation_list._deserialize_cbor(
             data["citations"]
         )
     return out
 
 
-def redact_sensitive(value: AgenticRetrieveResultEvent) -> dict[str, Any]:
+def _redact_sensitive(value: AgenticRetrieveResultEvent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "retrieved_context" in value:
         import capo_context.types.retrieved_context_list
 
         out["retrieved_context"] = (
-            capo_context.types.retrieved_context_list.redact_sensitive(
+            capo_context.types.retrieved_context_list._redact_sensitive(
                 value["retrieved_context"]
             )
         )

@@ -17,14 +17,14 @@ class TagFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagFilter) -> dict:
+def _serialize_aws_json_1_1(value: TagFilter) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     if "values" in value:
         import capo_cloudwatch_logs.types.tag_filter_values
 
         out["values"] = (
-            capo_cloudwatch_logs.types.tag_filter_values.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.tag_filter_values._serialize_aws_json_1_1(
                 value["values"]
             )
         )

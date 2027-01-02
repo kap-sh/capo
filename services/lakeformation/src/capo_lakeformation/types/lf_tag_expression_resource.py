@@ -19,7 +19,7 @@ class LFTagExpressionResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LFTagExpressionResource) -> dict:
+def _serialize_json(value: LFTagExpressionResource) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -27,7 +27,7 @@ def serialize_json(value: LFTagExpressionResource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LFTagExpressionResource:
+def _deserialize_json(data: dict) -> LFTagExpressionResource:
     out: LFTagExpressionResource = {}  # type: ignore[typeddict-item]
     if data.get("CatalogId") is not None:
         out["catalog_id"] = data["CatalogId"]

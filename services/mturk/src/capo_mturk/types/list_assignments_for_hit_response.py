@@ -19,7 +19,7 @@ class ListAssignmentsForHITResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAssignmentsForHITResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListAssignmentsForHITResponse:
     out: ListAssignmentsForHITResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -28,7 +28,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListAssignmentsForHITResponse:
     if data.get("Assignments") is not None:
         import capo_mturk.types.assignment_list
 
-        out["assignments"] = capo_mturk.types.assignment_list.deserialize_aws_json_1_1(
+        out["assignments"] = capo_mturk.types.assignment_list._deserialize_aws_json_1_1(
             data["Assignments"]
         )
     return out

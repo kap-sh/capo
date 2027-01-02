@@ -28,12 +28,12 @@ class UpdateScheduledAuditRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateScheduledAuditRequest) -> dict:
+def _serialize_json(value: UpdateScheduledAuditRequest) -> dict:
     out: dict = {}
     if "frequency" in value:
         import capo_iot.types.audit_frequency
 
-        out["frequency"] = capo_iot.types.audit_frequency.serialize_json(
+        out["frequency"] = capo_iot.types.audit_frequency._serialize_json(
             value["frequency"]
         )
     if "day_of_month" in value:
@@ -41,14 +41,14 @@ def serialize_json(value: UpdateScheduledAuditRequest) -> dict:
     if "day_of_week" in value:
         import capo_iot.types.day_of_week
 
-        out["dayOfWeek"] = capo_iot.types.day_of_week.serialize_json(
+        out["dayOfWeek"] = capo_iot.types.day_of_week._serialize_json(
             value["day_of_week"]
         )
     if "target_check_names" in value:
         import capo_iot.types.target_audit_check_names
 
         out["targetCheckNames"] = (
-            capo_iot.types.target_audit_check_names.serialize_json(
+            capo_iot.types.target_audit_check_names._serialize_json(
                 value["target_check_names"]
             )
         )

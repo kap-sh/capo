@@ -11,12 +11,12 @@ PermissionTemplateParameterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PermissionTemplateParameterList:
+def _deserialize_json(data: list) -> PermissionTemplateParameterList:
     import capo_ram.types.permission_template_parameter
 
     out: PermissionTemplateParameterList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ram.types.permission_template_parameter.deserialize_json(item))
+        out.append(capo_ram.types.permission_template_parameter._deserialize_json(item))
     return out

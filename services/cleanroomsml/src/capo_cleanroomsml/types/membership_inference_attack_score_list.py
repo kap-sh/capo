@@ -11,7 +11,7 @@ MembershipInferenceAttackScoreList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MembershipInferenceAttackScoreList:
+def _deserialize_json(data: list) -> MembershipInferenceAttackScoreList:
     import capo_cleanroomsml.types.membership_inference_attack_score
 
     out: MembershipInferenceAttackScoreList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> MembershipInferenceAttackScoreList:
         if item is None:
             continue
         out.append(
-            capo_cleanroomsml.types.membership_inference_attack_score.deserialize_json(
+            capo_cleanroomsml.types.membership_inference_attack_score._deserialize_json(
                 item
             )
         )

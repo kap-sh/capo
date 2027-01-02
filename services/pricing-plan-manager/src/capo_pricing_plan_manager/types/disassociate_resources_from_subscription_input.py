@@ -24,12 +24,12 @@ class DisassociateResourcesFromSubscriptionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateResourcesFromSubscriptionInput) -> dict:
+def _serialize_json(value: DisassociateResourcesFromSubscriptionInput) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     import capo_pricing_plan_manager.types.resource_arns
 
-    out["resourceArns"] = capo_pricing_plan_manager.types.resource_arns.serialize_json(
+    out["resourceArns"] = capo_pricing_plan_manager.types.resource_arns._serialize_json(
         value["resource_arns"]
     )
     if "client_token" in value:

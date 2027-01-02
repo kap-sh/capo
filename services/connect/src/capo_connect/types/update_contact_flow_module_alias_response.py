@@ -8,6 +8,6 @@ class UpdateContactFlowModuleAliasResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateContactFlowModuleAliasResponse:
+def _deserialize_json(data: dict) -> UpdateContactFlowModuleAliasResponse:
     out: UpdateContactFlowModuleAliasResponse = {}  # type: ignore[typeddict-item]
     return out

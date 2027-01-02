@@ -16,13 +16,13 @@ class DescribePointInTimeRecoveryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribePointInTimeRecoveryResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribePointInTimeRecoveryResponse:
     out: DescribePointInTimeRecoveryResponse = {}  # type: ignore[typeddict-item]
     if data.get("Restoration") is not None:
         import capo_cognito_identity_provider.types.restoration_type
 
         out["restoration"] = (
-            capo_cognito_identity_provider.types.restoration_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.restoration_type._deserialize_aws_json_1_1(
                 data["Restoration"]
             )
         )

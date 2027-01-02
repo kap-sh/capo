@@ -11,19 +11,19 @@ Ipv6CidrBlockSet: TypeAlias = list["capo_ec2.types.ipv6_cidr_block.Ipv6CidrBlock
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> Ipv6CidrBlockSet:
+def _deserialize_ec2_query(el: Element) -> Ipv6CidrBlockSet:
     import capo_ec2.types.ipv6_cidr_block
 
     out: Ipv6CidrBlockSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.ipv6_cidr_block.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.ipv6_cidr_block._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> Ipv6CidrBlockSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> Ipv6CidrBlockSet:
     import capo_ec2.types.ipv6_cidr_block
 
     out: Ipv6CidrBlockSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.ipv6_cidr_block.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.ipv6_cidr_block._deserialize_ec2_query(child))
     return out

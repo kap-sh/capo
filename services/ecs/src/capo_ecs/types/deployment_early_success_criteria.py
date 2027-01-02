@@ -24,7 +24,7 @@ class DeploymentEarlySuccessCriteria(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentEarlySuccessCriteria) -> dict:
+def _serialize_aws_json_1_1(value: DeploymentEarlySuccessCriteria) -> dict:
     out: dict = {}
     out["enable"] = value.get("enable", False)
     if "healthy_percent" in value:
@@ -33,14 +33,14 @@ def serialize_aws_json_1_1(value: DeploymentEarlySuccessCriteria) -> dict:
         import capo_ecs.types.service_revision_cleanup
 
         out["sourceServiceRevisionCleanup"] = (
-            capo_ecs.types.service_revision_cleanup.serialize_aws_json_1_1(
+            capo_ecs.types.service_revision_cleanup._serialize_aws_json_1_1(
                 value["source_service_revision_cleanup"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeploymentEarlySuccessCriteria:
+def _deserialize_aws_json_1_1(data: dict) -> DeploymentEarlySuccessCriteria:
     out: DeploymentEarlySuccessCriteria = {}  # type: ignore[typeddict-item]
     if data.get("enable") is not None:
         out["enable"] = data["enable"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentEarlySuccessCriteria:
         import capo_ecs.types.service_revision_cleanup
 
         out["source_service_revision_cleanup"] = (
-            capo_ecs.types.service_revision_cleanup.deserialize_aws_json_1_1(
+            capo_ecs.types.service_revision_cleanup._deserialize_aws_json_1_1(
                 data["sourceServiceRevisionCleanup"]
             )
         )

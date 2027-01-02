@@ -37,7 +37,7 @@ class ChannelNamespace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChannelNamespace:
+def _deserialize_json(data: dict) -> ChannelNamespace:
     out: ChannelNamespace = {}  # type: ignore[typeddict-item]
     if data.get("apiId") is not None:
         out["api_id"] = data["apiId"]
@@ -46,13 +46,13 @@ def deserialize_json(data: dict) -> ChannelNamespace:
     if data.get("subscribeAuthModes") is not None:
         import capo_appsync.types.auth_modes
 
-        out["subscribe_auth_modes"] = capo_appsync.types.auth_modes.deserialize_json(
+        out["subscribe_auth_modes"] = capo_appsync.types.auth_modes._deserialize_json(
             data["subscribeAuthModes"]
         )
     if data.get("publishAuthModes") is not None:
         import capo_appsync.types.auth_modes
 
-        out["publish_auth_modes"] = capo_appsync.types.auth_modes.deserialize_json(
+        out["publish_auth_modes"] = capo_appsync.types.auth_modes._deserialize_json(
             data["publishAuthModes"]
         )
     if data.get("codeHandlers") is not None:
@@ -60,23 +60,23 @@ def deserialize_json(data: dict) -> ChannelNamespace:
     if data.get("tags") is not None:
         import capo_appsync.types.tag_map
 
-        out["tags"] = capo_appsync.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_appsync.types.tag_map._deserialize_json(data["tags"])
     if data.get("channelNamespaceArn") is not None:
         out["channel_namespace_arn"] = data["channelNamespaceArn"]
     if data.get("created") is not None:
         import capo_appsync.types.timestamp
 
-        out["created"] = capo_appsync.types.timestamp.deserialize_json(data["created"])
+        out["created"] = capo_appsync.types.timestamp._deserialize_json(data["created"])
     if data.get("lastModified") is not None:
         import capo_appsync.types.timestamp
 
-        out["last_modified"] = capo_appsync.types.timestamp.deserialize_json(
+        out["last_modified"] = capo_appsync.types.timestamp._deserialize_json(
             data["lastModified"]
         )
     if data.get("handlerConfigs") is not None:
         import capo_appsync.types.handler_configs
 
-        out["handler_configs"] = capo_appsync.types.handler_configs.deserialize_json(
+        out["handler_configs"] = capo_appsync.types.handler_configs._deserialize_json(
             data["handlerConfigs"]
         )
     return out

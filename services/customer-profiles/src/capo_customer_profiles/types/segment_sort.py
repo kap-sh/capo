@@ -14,23 +14,25 @@ class SegmentSort(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SegmentSort) -> dict:
+def _serialize_json(value: SegmentSort) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.sort_attribute_list
 
-    out["Attributes"] = capo_customer_profiles.types.sort_attribute_list.serialize_json(
-        value["attributes"]
+    out["Attributes"] = (
+        capo_customer_profiles.types.sort_attribute_list._serialize_json(
+            value["attributes"]
+        )
     )
     return out
 
 
-def deserialize_json(data: dict) -> SegmentSort:
+def _deserialize_json(data: dict) -> SegmentSort:
     out: SegmentSort = {}  # type: ignore[typeddict-item]
     if data.get("Attributes") is not None:
         import capo_customer_profiles.types.sort_attribute_list
 
         out["attributes"] = (
-            capo_customer_profiles.types.sort_attribute_list.deserialize_json(
+            capo_customer_profiles.types.sort_attribute_list._deserialize_json(
                 data["Attributes"]
             )
         )

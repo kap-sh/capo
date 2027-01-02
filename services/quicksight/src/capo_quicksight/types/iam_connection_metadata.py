@@ -14,7 +14,7 @@ class IAMConnectionMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IAMConnectionMetadata) -> dict:
+def _serialize_json(value: IAMConnectionMetadata) -> dict:
     out: dict = {}
     out["RoleArn"] = value["role_arn"]
     return out

@@ -11,7 +11,7 @@ ResourceSharePermissionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResourceSharePermissionList:
+def _deserialize_json(data: list) -> ResourceSharePermissionList:
     import capo_ram.types.resource_share_permission_summary
 
     out: ResourceSharePermissionList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ResourceSharePermissionList:
         if item is None:
             continue
         out.append(
-            capo_ram.types.resource_share_permission_summary.deserialize_json(item)
+            capo_ram.types.resource_share_permission_summary._deserialize_json(item)
         )
     return out

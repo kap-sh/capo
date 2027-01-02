@@ -38,20 +38,20 @@ class CreateNetworkAnalyzerConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNetworkAnalyzerConfigurationRequest) -> dict:
+def _serialize_json(value: CreateNetworkAnalyzerConfigurationRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "trace_content" in value:
         import capo_iot_wireless.types.trace_content
 
-        out["TraceContent"] = capo_iot_wireless.types.trace_content.serialize_json(
+        out["TraceContent"] = capo_iot_wireless.types.trace_content._serialize_json(
             value["trace_content"]
         )
     if "wireless_devices" in value:
         import capo_iot_wireless.types.wireless_device_list
 
         out["WirelessDevices"] = (
-            capo_iot_wireless.types.wireless_device_list.serialize_json(
+            capo_iot_wireless.types.wireless_device_list._serialize_json(
                 value["wireless_devices"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_json(value: CreateNetworkAnalyzerConfigurationRequest) -> dict:
         import capo_iot_wireless.types.wireless_gateway_list
 
         out["WirelessGateways"] = (
-            capo_iot_wireless.types.wireless_gateway_list.serialize_json(
+            capo_iot_wireless.types.wireless_gateway_list._serialize_json(
                 value["wireless_gateways"]
             )
         )
@@ -68,14 +68,14 @@ def serialize_json(value: CreateNetworkAnalyzerConfigurationRequest) -> dict:
     if "tags" in value:
         import capo_iot_wireless.types.tag_list
 
-        out["Tags"] = capo_iot_wireless.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_iot_wireless.types.tag_list._serialize_json(value["tags"])
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     if "multicast_groups" in value:
         import capo_iot_wireless.types.network_analyzer_multicast_group_list
 
         out["MulticastGroups"] = (
-            capo_iot_wireless.types.network_analyzer_multicast_group_list.serialize_json(
+            capo_iot_wireless.types.network_analyzer_multicast_group_list._serialize_json(
                 value["multicast_groups"]
             )
         )

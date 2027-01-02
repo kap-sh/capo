@@ -11,10 +11,10 @@ SearchJobsFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchJobsFilterList) -> list:
+def _serialize_json(value: SearchJobsFilterList) -> list:
     import capo_braket.types.search_jobs_filter
 
     out: list = []
     for item in value:
-        out.append(capo_braket.types.search_jobs_filter.serialize_json(item))
+        out.append(capo_braket.types.search_jobs_filter._serialize_json(item))
     return out

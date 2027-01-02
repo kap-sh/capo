@@ -29,12 +29,12 @@ class MessageThreading(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageThreading) -> dict:
+def _serialize_json(value: MessageThreading) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_sesv2.types.feature_status
 
-        out["Status"] = capo_sesv2.types.feature_status.serialize_json(value["status"])
+        out["Status"] = capo_sesv2.types.feature_status._serialize_json(value["status"])
     if "reply_to_local_part_prefix" in value:
         out["ReplyToLocalPartPrefix"] = value["reply_to_local_part_prefix"]
     if "reply_to_display_name" in value:
@@ -44,12 +44,14 @@ def serialize_json(value: MessageThreading) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MessageThreading:
+def _deserialize_json(data: dict) -> MessageThreading:
     out: MessageThreading = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_sesv2.types.feature_status
 
-        out["status"] = capo_sesv2.types.feature_status.deserialize_json(data["Status"])
+        out["status"] = capo_sesv2.types.feature_status._deserialize_json(
+            data["Status"]
+        )
     if data.get("ReplyToLocalPartPrefix") is not None:
         out["reply_to_local_part_prefix"] = data["ReplyToLocalPartPrefix"]
     if data.get("ReplyToDisplayName") is not None:

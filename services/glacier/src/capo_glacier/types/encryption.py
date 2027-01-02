@@ -19,12 +19,12 @@ class Encryption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Encryption) -> dict:
+def _serialize_json(value: Encryption) -> dict:
     out: dict = {}
     if "encryption_type" in value:
         import capo_glacier.types.encryption_type
 
-        out["EncryptionType"] = capo_glacier.types.encryption_type.serialize_json(
+        out["EncryptionType"] = capo_glacier.types.encryption_type._serialize_json(
             value["encryption_type"]
         )
     if "kms_key_id" in value:
@@ -34,12 +34,12 @@ def serialize_json(value: Encryption) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Encryption:
+def _deserialize_json(data: dict) -> Encryption:
     out: Encryption = {}  # type: ignore[typeddict-item]
     if data.get("EncryptionType") is not None:
         import capo_glacier.types.encryption_type
 
-        out["encryption_type"] = capo_glacier.types.encryption_type.deserialize_json(
+        out["encryption_type"] = capo_glacier.types.encryption_type._deserialize_json(
             data["EncryptionType"]
         )
     if data.get("KMSKeyId") is not None:

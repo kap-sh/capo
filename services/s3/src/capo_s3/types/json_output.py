@@ -16,7 +16,7 @@ class JSONOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: JSONOutput, parent: Element, tag: str) -> None:
+def _serialize_xml(value: JSONOutput, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "record_delimiter" in value:
         SubElement(el, "RecordDelimiter").text = str(value["record_delimiter"])

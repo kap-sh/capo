@@ -11,12 +11,12 @@ RecoveryPlanExecutionSourceServerList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecoveryPlanExecutionSourceServerList) -> list:
+def _serialize_json(value: RecoveryPlanExecutionSourceServerList) -> list:
     import capo_drs.types.recovery_plan_execution_source_server
 
     out: list = []
     for item in value:
         out.append(
-            capo_drs.types.recovery_plan_execution_source_server.serialize_json(item)
+            capo_drs.types.recovery_plan_execution_source_server._serialize_json(item)
         )
     return out

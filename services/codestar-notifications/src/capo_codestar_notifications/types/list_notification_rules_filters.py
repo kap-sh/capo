@@ -11,13 +11,13 @@ ListNotificationRulesFilters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNotificationRulesFilters) -> list:
+def _serialize_json(value: ListNotificationRulesFilters) -> list:
     import capo_codestar_notifications.types.list_notification_rules_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_codestar_notifications.types.list_notification_rules_filter.serialize_json(
+            capo_codestar_notifications.types.list_notification_rules_filter._serialize_json(
                 item
             )
         )

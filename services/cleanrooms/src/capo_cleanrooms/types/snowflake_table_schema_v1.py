@@ -17,14 +17,14 @@ class SnowflakeTableSchemaV1(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnowflakeTableSchemaV1) -> dict:
+def _serialize_json(value: SnowflakeTableSchemaV1) -> dict:
     out: dict = {}
     out["columnName"] = value["column_name"]
     out["columnType"] = value["column_type"]
     return out
 
 
-def deserialize_json(data: dict) -> SnowflakeTableSchemaV1:
+def _deserialize_json(data: dict) -> SnowflakeTableSchemaV1:
     out: SnowflakeTableSchemaV1 = {}  # type: ignore[typeddict-item]
     if data.get("columnName") is not None:
         out["column_name"] = data["columnName"]

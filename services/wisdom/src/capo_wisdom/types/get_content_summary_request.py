@@ -16,6 +16,6 @@ class GetContentSummaryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetContentSummaryRequest) -> dict:
+def _serialize_json(value: GetContentSummaryRequest) -> dict:
     out: dict = {}
     return out

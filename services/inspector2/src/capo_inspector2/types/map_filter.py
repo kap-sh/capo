@@ -20,7 +20,7 @@ class MapFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MapFilter) -> dict:
+def _serialize_json(value: MapFilter) -> dict:
     out: dict = {}
     out["comparison"] = value["comparison"]
     out["key"] = value["key"]
@@ -29,7 +29,7 @@ def serialize_json(value: MapFilter) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MapFilter:
+def _deserialize_json(data: dict) -> MapFilter:
     out: MapFilter = {}  # type: ignore[typeddict-item]
     if data.get("comparison") is not None:
         out["comparison"] = data["comparison"]

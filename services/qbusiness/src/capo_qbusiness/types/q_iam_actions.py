@@ -9,5 +9,5 @@ QIamActions: TypeAlias = list["capo_qbusiness.types.q_iam_action.QIamAction"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QIamActions) -> list:
+def _serialize_json(value: QIamActions) -> list:
     return list(value)

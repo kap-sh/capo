@@ -6,5 +6,5 @@ BlockerType: TypeAlias = Literal["AUTOMATED",]
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: str) -> BlockerType:
+def _deserialize_aws_json_1_0(data: str) -> BlockerType:
     return cast(BlockerType, data)

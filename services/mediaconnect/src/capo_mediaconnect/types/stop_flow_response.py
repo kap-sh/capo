@@ -16,12 +16,12 @@ class StopFlowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopFlowResponse:
+def _deserialize_json(data: dict) -> StopFlowResponse:
     out: StopFlowResponse = {}  # type: ignore[typeddict-item]
     if data.get("flowArn") is not None:
         out["flow_arn"] = data["flowArn"]
     if data.get("status") is not None:
         import capo_mediaconnect.types.status
 
-        out["status"] = capo_mediaconnect.types.status.deserialize_json(data["status"])
+        out["status"] = capo_mediaconnect.types.status._deserialize_json(data["status"])
     return out

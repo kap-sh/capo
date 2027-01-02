@@ -13,18 +13,20 @@ SecondaryInterfaceIpv4AddressList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SecondaryInterfaceIpv4AddressList:
+def _deserialize_ec2_query(el: Element) -> SecondaryInterfaceIpv4AddressList:
     import capo_ec2.types.secondary_interface_ipv4_address
 
     out: SecondaryInterfaceIpv4AddressList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.secondary_interface_ipv4_address.deserialize_ec2_query(child)
+            capo_ec2.types.secondary_interface_ipv4_address._deserialize_ec2_query(
+                child
+            )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> SecondaryInterfaceIpv4AddressList:
     import capo_ec2.types.secondary_interface_ipv4_address
@@ -32,6 +34,8 @@ def deserialize_ec2_query_flat(
     out: SecondaryInterfaceIpv4AddressList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.secondary_interface_ipv4_address.deserialize_ec2_query(child)
+            capo_ec2.types.secondary_interface_ipv4_address._deserialize_ec2_query(
+                child
+            )
         )
     return out

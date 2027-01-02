@@ -21,13 +21,13 @@ class BuyerAgreementApprovalGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApprovalGroup:
+def _deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApprovalGroup:
     out: BuyerAgreementApprovalGroup = {}  # type: ignore[typeddict-item]
     if data.get("approvalCriteria") is not None:
         import capo_marketplace_agreement.types.buyer_agreement_approval_criteria
 
         out["approval_criteria"] = (
-            capo_marketplace_agreement.types.buyer_agreement_approval_criteria.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.buyer_agreement_approval_criteria._deserialize_aws_json_1_0(
                 data["approvalCriteria"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApprovalGroup:
         import capo_marketplace_agreement.types.buyer_approver_outcomes
 
         out["approvers"] = (
-            capo_marketplace_agreement.types.buyer_approver_outcomes.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.buyer_approver_outcomes._deserialize_aws_json_1_0(
                 data["approvers"]
             )
         )
@@ -49,13 +49,13 @@ def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApprovalGroup:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BuyerAgreementApprovalGroup:
+def _deserialize_cbor(data: dict) -> BuyerAgreementApprovalGroup:
     out: BuyerAgreementApprovalGroup = {}  # type: ignore[typeddict-item]
     if data.get("approvalCriteria") is not None:
         import capo_marketplace_agreement.types.buyer_agreement_approval_criteria
 
         out["approval_criteria"] = (
-            capo_marketplace_agreement.types.buyer_agreement_approval_criteria.deserialize_cbor(
+            capo_marketplace_agreement.types.buyer_agreement_approval_criteria._deserialize_cbor(
                 data["approvalCriteria"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_cbor(data: dict) -> BuyerAgreementApprovalGroup:
         import capo_marketplace_agreement.types.buyer_approver_outcomes
 
         out["approvers"] = (
-            capo_marketplace_agreement.types.buyer_approver_outcomes.deserialize_cbor(
+            capo_marketplace_agreement.types.buyer_approver_outcomes._deserialize_cbor(
                 data["approvers"]
             )
         )
@@ -76,13 +76,13 @@ def deserialize_cbor(data: dict) -> BuyerAgreementApprovalGroup:
     return out
 
 
-def redact_sensitive(value: BuyerAgreementApprovalGroup) -> dict[str, Any]:
+def _redact_sensitive(value: BuyerAgreementApprovalGroup) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "approvers" in value:
         import capo_marketplace_agreement.types.buyer_approver_outcomes
 
         out["approvers"] = (
-            capo_marketplace_agreement.types.buyer_approver_outcomes.redact_sensitive(
+            capo_marketplace_agreement.types.buyer_approver_outcomes._redact_sensitive(
                 value["approvers"]
             )
         )

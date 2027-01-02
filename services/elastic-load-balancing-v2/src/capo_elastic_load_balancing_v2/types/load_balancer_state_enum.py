@@ -13,9 +13,9 @@ LoadBalancerStateEnum: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> LoadBalancerStateEnum:
+def _from_query_text(text: str) -> LoadBalancerStateEnum:
     return cast(LoadBalancerStateEnum, text)
 
 
-def deserialize_query(el: Element) -> LoadBalancerStateEnum:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> LoadBalancerStateEnum:
+    return _from_query_text(el.text or "")

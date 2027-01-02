@@ -17,7 +17,7 @@ class CustomerManagedPolicyReference(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomerManagedPolicyReference) -> dict:
+def _serialize_aws_json_1_1(value: CustomerManagedPolicyReference) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "path" in value:
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: CustomerManagedPolicyReference) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CustomerManagedPolicyReference:
+def _deserialize_aws_json_1_1(data: dict) -> CustomerManagedPolicyReference:
     out: CustomerManagedPolicyReference = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

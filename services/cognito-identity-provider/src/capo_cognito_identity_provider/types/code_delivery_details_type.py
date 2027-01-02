@@ -26,7 +26,7 @@ class CodeDeliveryDetailsType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CodeDeliveryDetailsType:
+def _deserialize_aws_json_1_1(data: dict) -> CodeDeliveryDetailsType:
     out: CodeDeliveryDetailsType = {}  # type: ignore[typeddict-item]
     if data.get("Destination") is not None:
         out["destination"] = data["Destination"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeDeliveryDetailsType:
         import capo_cognito_identity_provider.types.delivery_medium_type
 
         out["delivery_medium"] = (
-            capo_cognito_identity_provider.types.delivery_medium_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.delivery_medium_type._deserialize_aws_json_1_1(
                 data["DeliveryMedium"]
             )
         )

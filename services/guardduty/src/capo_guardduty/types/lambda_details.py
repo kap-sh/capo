@@ -33,7 +33,7 @@ class LambdaDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LambdaDetails:
+def _deserialize_json(data: dict) -> LambdaDetails:
     out: LambdaDetails = {}  # type: ignore[typeddict-item]
     if data.get("functionArn") is not None:
         out["function_arn"] = data["functionArn"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> LambdaDetails:
     if data.get("lastModifiedAt") is not None:
         import capo_guardduty.types.timestamp
 
-        out["last_modified_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["last_modified_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["lastModifiedAt"]
         )
     if data.get("revisionId") is not None:
@@ -56,11 +56,11 @@ def deserialize_json(data: dict) -> LambdaDetails:
     if data.get("vpcConfig") is not None:
         import capo_guardduty.types.vpc_config
 
-        out["vpc_config"] = capo_guardduty.types.vpc_config.deserialize_json(
+        out["vpc_config"] = capo_guardduty.types.vpc_config._deserialize_json(
             data["vpcConfig"]
         )
     if data.get("tags") is not None:
         import capo_guardduty.types.tags
 
-        out["tags"] = capo_guardduty.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_guardduty.types.tags._deserialize_json(data["tags"])
     return out

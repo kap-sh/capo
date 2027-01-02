@@ -34,7 +34,7 @@ PayloadType: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PayloadType) -> dict:
+def _serialize_json(value: PayloadType) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PayloadType: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: PayloadType) -> dict:
         import capo_bedrock_agentcore.types.conversational
 
         return {
-            "conversational": capo_bedrock_agentcore.types.conversational.serialize_json(
+            "conversational": capo_bedrock_agentcore.types.conversational._serialize_json(
                 value["conversational"]
             )
         }
@@ -53,7 +53,7 @@ def serialize_json(value: PayloadType) -> dict:
         import capo_bedrock_agentcore.types.memory_json_data
 
         return {
-            "json": capo_bedrock_agentcore.types.memory_json_data.serialize_json(
+            "json": capo_bedrock_agentcore.types.memory_json_data._serialize_json(
                 value["json"]
             )
         }
@@ -61,12 +61,12 @@ def serialize_json(value: PayloadType) -> dict:
         raise SerializationError("PayloadType: no variant present")
 
 
-def deserialize_json(data: dict) -> PayloadType:
+def _deserialize_json(data: dict) -> PayloadType:
     if data.get("conversational") is not None:
         import capo_bedrock_agentcore.types.conversational
 
         return {
-            "conversational": capo_bedrock_agentcore.types.conversational.deserialize_json(
+            "conversational": capo_bedrock_agentcore.types.conversational._deserialize_json(
                 data["conversational"]
             )
         }
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> PayloadType:
         import capo_bedrock_agentcore.types.memory_json_data
 
         return {
-            "json": capo_bedrock_agentcore.types.memory_json_data.deserialize_json(
+            "json": capo_bedrock_agentcore.types.memory_json_data._deserialize_json(
                 data["json"]
             )
         }
@@ -89,13 +89,13 @@ def deserialize_json(data: dict) -> PayloadType:
         raise DeserializationError("PayloadType: no recognized variant key")
 
 
-def redact_sensitive(value: PayloadType) -> dict[str, Any]:
+def _redact_sensitive(value: PayloadType) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "conversational" in value:
         import capo_bedrock_agentcore.types.conversational
 
         out["conversational"] = (
-            capo_bedrock_agentcore.types.conversational.redact_sensitive(
+            capo_bedrock_agentcore.types.conversational._redact_sensitive(
                 value["conversational"]
             )
         )

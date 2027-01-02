@@ -72,7 +72,7 @@ class IdentityStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeIdentityStore")
         )
         input_: capo_identitystore.types.describe_identity_store_request.DescribeIdentityStoreRequest = {
@@ -126,7 +126,7 @@ class IdentityStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateIdentityStore")
         )
         input_: capo_identitystore.types.update_identity_store_request.UpdateIdentityStoreRequest = {
@@ -178,7 +178,7 @@ class IdentityStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListIdentityStores")
         )
         input_: capo_identitystore.types.list_identity_stores_request.ListIdentityStoresRequest = {}
@@ -235,7 +235,7 @@ class AsyncIdentityStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeIdentityStore")
         )
         input_: capo_identitystore.types.describe_identity_store_request.DescribeIdentityStoreRequest = {
@@ -290,7 +290,7 @@ class AsyncIdentityStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateIdentityStore")
         )
         input_: capo_identitystore.types.update_identity_store_request.UpdateIdentityStoreRequest = {
@@ -343,7 +343,7 @@ class AsyncIdentityStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListIdentityStores")
         )
         input_: capo_identitystore.types.list_identity_stores_request.ListIdentityStoresRequest = {}

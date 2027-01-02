@@ -17,12 +17,12 @@ class ListModelManifestNodesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListModelManifestNodesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListModelManifestNodesResponse:
     out: ListModelManifestNodesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nodes") is not None:
         import capo_iotfleetwise.types.nodes
 
-        out["nodes"] = capo_iotfleetwise.types.nodes.deserialize_aws_json_1_0(
+        out["nodes"] = capo_iotfleetwise.types.nodes._deserialize_aws_json_1_0(
             data["nodes"]
         )
     if data.get("nextToken") is not None:

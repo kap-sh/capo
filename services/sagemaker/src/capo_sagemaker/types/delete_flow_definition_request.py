@@ -16,7 +16,7 @@ class DeleteFlowDefinitionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteFlowDefinitionRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteFlowDefinitionRequest) -> dict:
     out: dict = {}
     if "flow_definition_name" in value:
         out["FlowDefinitionName"] = value["flow_definition_name"]

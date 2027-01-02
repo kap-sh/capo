@@ -17,7 +17,7 @@ class MemoryRecordDeleteInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemoryRecordDeleteInput) -> dict:
+def _serialize_json(value: MemoryRecordDeleteInput) -> dict:
     out: dict = {}
     out["memoryRecordId"] = value["memory_record_id"]
     if "namespace" in value:

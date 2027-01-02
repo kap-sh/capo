@@ -14,12 +14,12 @@ class CopyJobTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CopyJobTemplateResponse:
+def _deserialize_json(data: dict) -> CopyJobTemplateResponse:
     out: CopyJobTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("templateType") is not None:
         import capo_deadline.types.job_template_type
 
-        out["template_type"] = capo_deadline.types.job_template_type.deserialize_json(
+        out["template_type"] = capo_deadline.types.job_template_type._deserialize_json(
             data["templateType"]
         )
     else:

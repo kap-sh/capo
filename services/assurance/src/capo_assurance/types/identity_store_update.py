@@ -27,7 +27,7 @@ IdentityStoreUpdate: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IdentityStoreUpdate) -> dict:
+def _serialize_cbor(value: IdentityStoreUpdate) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IdentityStoreUpdate: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -36,7 +36,7 @@ def serialize_cbor(value: IdentityStoreUpdate) -> dict:
         import capo_assurance.types.identity_store_config
 
         return {
-            "config": capo_assurance.types.identity_store_config.serialize_cbor(
+            "config": capo_assurance.types.identity_store_config._serialize_cbor(
                 value["config"]
             )
         }

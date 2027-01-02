@@ -17,14 +17,14 @@ class PrimaryValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrimaryValue) -> dict:
+def _serialize_json(value: PrimaryValue) -> dict:
     out: dict = {}
     out["AttributeName"] = value["attribute_name"]
     out["Value"] = value["value"]
     return out
 
 
-def deserialize_json(data: dict) -> PrimaryValue:
+def _deserialize_json(data: dict) -> PrimaryValue:
     out: PrimaryValue = {}  # type: ignore[typeddict-item]
     if data.get("AttributeName") is not None:
         out["attribute_name"] = data["AttributeName"]

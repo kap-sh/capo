@@ -25,19 +25,19 @@ class NotifyApplicationStateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotifyApplicationStateRequest) -> dict:
+def _serialize_aws_json_1_1(value: NotifyApplicationStateRequest) -> dict:
     out: dict = {}
     out["ApplicationId"] = value["application_id"]
     import capo_migration_hub.types.application_status
 
-    out["Status"] = capo_migration_hub.types.application_status.serialize_aws_json_1_1(
+    out["Status"] = capo_migration_hub.types.application_status._serialize_aws_json_1_1(
         value["status"]
     )
     if "update_date_time" in value:
         import capo_migration_hub.types.update_date_time
 
         out["UpdateDateTime"] = (
-            capo_migration_hub.types.update_date_time.serialize_aws_json_1_1(
+            capo_migration_hub.types.update_date_time._serialize_aws_json_1_1(
                 value["update_date_time"]
             )
         )

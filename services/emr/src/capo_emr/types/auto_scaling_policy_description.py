@@ -22,13 +22,13 @@ class AutoScalingPolicyDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AutoScalingPolicyDescription:
+def _deserialize_aws_json_1_1(data: dict) -> AutoScalingPolicyDescription:
     out: AutoScalingPolicyDescription = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_emr.types.auto_scaling_policy_status
 
         out["status"] = (
-            capo_emr.types.auto_scaling_policy_status.deserialize_aws_json_1_1(
+            capo_emr.types.auto_scaling_policy_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -36,14 +36,14 @@ def deserialize_aws_json_1_1(data: dict) -> AutoScalingPolicyDescription:
         import capo_emr.types.scaling_constraints
 
         out["constraints"] = (
-            capo_emr.types.scaling_constraints.deserialize_aws_json_1_1(
+            capo_emr.types.scaling_constraints._deserialize_aws_json_1_1(
                 data["Constraints"]
             )
         )
     if data.get("Rules") is not None:
         import capo_emr.types.scaling_rule_list
 
-        out["rules"] = capo_emr.types.scaling_rule_list.deserialize_aws_json_1_1(
+        out["rules"] = capo_emr.types.scaling_rule_list._deserialize_aws_json_1_1(
             data["Rules"]
         )
     return out

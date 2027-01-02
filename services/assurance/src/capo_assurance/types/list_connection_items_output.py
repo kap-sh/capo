@@ -17,12 +17,12 @@ class ListConnectionItemsOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListConnectionItemsOutput:
+def _deserialize_cbor(data: dict) -> ListConnectionItemsOutput:
     out: ListConnectionItemsOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_assurance.types.connection_item_list
 
-        out["items"] = capo_assurance.types.connection_item_list.deserialize_cbor(
+        out["items"] = capo_assurance.types.connection_item_list._deserialize_cbor(
             data["items"]
         )
     else:
@@ -32,12 +32,12 @@ def deserialize_cbor(data: dict) -> ListConnectionItemsOutput:
     return out
 
 
-def redact_sensitive(value: ListConnectionItemsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListConnectionItemsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_assurance.types.connection_item_list
 
-        out["items"] = capo_assurance.types.connection_item_list.redact_sensitive(
+        out["items"] = capo_assurance.types.connection_item_list._redact_sensitive(
             value["items"]
         )
     return out

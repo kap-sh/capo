@@ -101,7 +101,7 @@ class HarnessEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateHarnessEndpoint")
         )
         input_: capo_bedrock_agentcore_control.types.create_harness_endpoint_request.CreateHarnessEndpointRequest = {
@@ -167,7 +167,7 @@ class HarnessEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteHarnessEndpoint")
         )
         input_: capo_bedrock_agentcore_control.types.delete_harness_endpoint_request.DeleteHarnessEndpointRequest = {
@@ -222,7 +222,7 @@ class HarnessEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetHarnessEndpoint")
         )
         input_: capo_bedrock_agentcore_control.types.get_harness_endpoint_request.GetHarnessEndpointRequest = {
@@ -280,7 +280,7 @@ class HarnessEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListHarnessEndpoints")
         )
         input_: capo_bedrock_agentcore_control.types.list_harness_endpoints_request.ListHarnessEndpointsRequest = {
@@ -349,7 +349,7 @@ class HarnessEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateHarnessEndpoint")
         )
         input_: capo_bedrock_agentcore_control.types.update_harness_endpoint_request.UpdateHarnessEndpointRequest = {
@@ -430,7 +430,7 @@ class AsyncHarnessEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateHarnessEndpoint")
         )
         input_: capo_bedrock_agentcore_control.types.create_harness_endpoint_request.CreateHarnessEndpointRequest = {
@@ -497,7 +497,7 @@ class AsyncHarnessEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteHarnessEndpoint")
         )
         input_: capo_bedrock_agentcore_control.types.delete_harness_endpoint_request.DeleteHarnessEndpointRequest = {
@@ -553,7 +553,7 @@ class AsyncHarnessEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetHarnessEndpoint")
         )
         input_: capo_bedrock_agentcore_control.types.get_harness_endpoint_request.GetHarnessEndpointRequest = {
@@ -612,7 +612,7 @@ class AsyncHarnessEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListHarnessEndpoints")
         )
         input_: capo_bedrock_agentcore_control.types.list_harness_endpoints_request.ListHarnessEndpointsRequest = {
@@ -682,7 +682,7 @@ class AsyncHarnessEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateHarnessEndpoint")
         )
         input_: capo_bedrock_agentcore_control.types.update_harness_endpoint_request.UpdateHarnessEndpointRequest = {

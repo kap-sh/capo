@@ -20,11 +20,11 @@ class CreateDataSetImportTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDataSetImportTaskRequest) -> dict:
+def _serialize_json(value: CreateDataSetImportTaskRequest) -> dict:
     out: dict = {}
     import capo_m2.types.data_set_import_config
 
-    out["importConfig"] = capo_m2.types.data_set_import_config.serialize_json(
+    out["importConfig"] = capo_m2.types.data_set_import_config._serialize_json(
         value["import_config"]
     )
     if "client_token" in value:

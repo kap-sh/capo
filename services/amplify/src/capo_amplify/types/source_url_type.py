@@ -9,9 +9,9 @@ SourceUrlType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceUrlType) -> str:
+def _serialize_json(value: SourceUrlType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SourceUrlType:
+def _deserialize_json(data: str) -> SourceUrlType:
     return cast(SourceUrlType, data)

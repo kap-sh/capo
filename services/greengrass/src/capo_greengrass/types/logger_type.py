@@ -9,9 +9,9 @@ LoggerType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoggerType) -> str:
+def _serialize_json(value: LoggerType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> LoggerType:
+def _deserialize_json(data: str) -> LoggerType:
     return cast(LoggerType, data)

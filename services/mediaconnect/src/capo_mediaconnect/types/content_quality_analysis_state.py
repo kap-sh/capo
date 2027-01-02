@@ -9,9 +9,9 @@ ContentQualityAnalysisState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentQualityAnalysisState) -> str:
+def _serialize_json(value: ContentQualityAnalysisState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ContentQualityAnalysisState:
+def _deserialize_json(data: str) -> ContentQualityAnalysisState:
     return cast(ContentQualityAnalysisState, data)

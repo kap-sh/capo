@@ -11,7 +11,7 @@ SpeakerSearchResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SpeakerSearchResultList:
+def _deserialize_json(data: list) -> SpeakerSearchResultList:
     import capo_chime_sdk_voice.types.speaker_search_result
 
     out: SpeakerSearchResultList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> SpeakerSearchResultList:
         if item is None:
             continue
         out.append(
-            capo_chime_sdk_voice.types.speaker_search_result.deserialize_json(item)
+            capo_chime_sdk_voice.types.speaker_search_result._deserialize_json(item)
         )
     return out

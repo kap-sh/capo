@@ -14,7 +14,7 @@ class TextGenerationResolvedAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TextGenerationResolvedAttributes:
+def _deserialize_aws_json_1_1(data: dict) -> TextGenerationResolvedAttributes:
     out: TextGenerationResolvedAttributes = {}  # type: ignore[typeddict-item]
     if data.get("BaseModelName") is not None:
         out["base_model_name"] = data["BaseModelName"]

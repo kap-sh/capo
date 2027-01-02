@@ -21,7 +21,7 @@ class ListTaxExemptionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTaxExemptionsResponse:
+def _deserialize_json(data: dict) -> ListTaxExemptionsResponse:
     out: ListTaxExemptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> ListTaxExemptionsResponse:
         import capo_taxsettings.types.tax_exemption_details_map
 
         out["tax_exemption_details_map"] = (
-            capo_taxsettings.types.tax_exemption_details_map.deserialize_json(
+            capo_taxsettings.types.tax_exemption_details_map._deserialize_json(
                 data["taxExemptionDetailsMap"]
             )
         )

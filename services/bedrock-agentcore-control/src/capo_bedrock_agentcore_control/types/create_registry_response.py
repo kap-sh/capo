@@ -14,7 +14,7 @@ class CreateRegistryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateRegistryResponse:
+def _deserialize_json(data: dict) -> CreateRegistryResponse:
     out: CreateRegistryResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryArn") is not None:
         out["registry_arn"] = data["registryArn"]

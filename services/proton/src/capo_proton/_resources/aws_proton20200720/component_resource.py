@@ -110,16 +110,16 @@ class ComponentResource:
         ) -> dict[str, Any]:
             import capo_proton.types.create_component_input
 
-            return capo_proton.types.create_component_input.redact_sensitive(input_)
+            return capo_proton.types.create_component_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_proton.types.create_component_output.CreateComponentOutput",
         ) -> dict[str, Any]:
             import capo_proton.types.create_component_output
 
-            return capo_proton.types.create_component_output.redact_sensitive(output)
+            return capo_proton.types.create_component_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateComponent",
@@ -195,9 +195,9 @@ class ComponentResource:
         ) -> dict[str, Any]:
             import capo_proton.types.get_component_output
 
-            return capo_proton.types.get_component_output.redact_sensitive(output)
+            return capo_proton.types.get_component_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetComponent", redact_output=_redact_output),
         )
@@ -272,16 +272,16 @@ class ComponentResource:
         ) -> dict[str, Any]:
             import capo_proton.types.update_component_input
 
-            return capo_proton.types.update_component_input.redact_sensitive(input_)
+            return capo_proton.types.update_component_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_proton.types.update_component_output.UpdateComponentOutput",
         ) -> dict[str, Any]:
             import capo_proton.types.update_component_output
 
-            return capo_proton.types.update_component_output.redact_sensitive(output)
+            return capo_proton.types.update_component_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateComponent",
@@ -355,9 +355,9 @@ class ComponentResource:
         ) -> dict[str, Any]:
             import capo_proton.types.delete_component_output
 
-            return capo_proton.types.delete_component_output.redact_sensitive(output)
+            return capo_proton.types.delete_component_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteComponent", redact_output=_redact_output),
         )
@@ -425,9 +425,9 @@ class ComponentResource:
         ) -> dict[str, Any]:
             import capo_proton.types.list_components_output
 
-            return capo_proton.types.list_components_output.redact_sensitive(output)
+            return capo_proton.types.list_components_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListComponents", redact_output=_redact_output),
         )
@@ -520,16 +520,16 @@ class AsyncComponentResource:
         ) -> dict[str, Any]:
             import capo_proton.types.create_component_input
 
-            return capo_proton.types.create_component_input.redact_sensitive(input_)
+            return capo_proton.types.create_component_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_proton.types.create_component_output.CreateComponentOutput",
         ) -> dict[str, Any]:
             import capo_proton.types.create_component_output
 
-            return capo_proton.types.create_component_output.redact_sensitive(output)
+            return capo_proton.types.create_component_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateComponent",
@@ -606,9 +606,9 @@ class AsyncComponentResource:
         ) -> dict[str, Any]:
             import capo_proton.types.get_component_output
 
-            return capo_proton.types.get_component_output.redact_sensitive(output)
+            return capo_proton.types.get_component_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetComponent", redact_output=_redact_output),
         )
@@ -684,16 +684,16 @@ class AsyncComponentResource:
         ) -> dict[str, Any]:
             import capo_proton.types.update_component_input
 
-            return capo_proton.types.update_component_input.redact_sensitive(input_)
+            return capo_proton.types.update_component_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_proton.types.update_component_output.UpdateComponentOutput",
         ) -> dict[str, Any]:
             import capo_proton.types.update_component_output
 
-            return capo_proton.types.update_component_output.redact_sensitive(output)
+            return capo_proton.types.update_component_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateComponent",
@@ -768,9 +768,9 @@ class AsyncComponentResource:
         ) -> dict[str, Any]:
             import capo_proton.types.delete_component_output
 
-            return capo_proton.types.delete_component_output.redact_sensitive(output)
+            return capo_proton.types.delete_component_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteComponent", redact_output=_redact_output),
         )
@@ -839,9 +839,9 @@ class AsyncComponentResource:
         ) -> dict[str, Any]:
             import capo_proton.types.list_components_output
 
-            return capo_proton.types.list_components_output.redact_sensitive(output)
+            return capo_proton.types.list_components_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListComponents", redact_output=_redact_output),
         )

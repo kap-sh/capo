@@ -26,7 +26,7 @@ class SpotProvisioningSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SpotProvisioningSpecification) -> dict:
+def _serialize_aws_json_1_1(value: SpotProvisioningSpecification) -> dict:
     out: dict = {}
     if "timeout_duration_minutes" in value:
         out["TimeoutDurationMinutes"] = value["timeout_duration_minutes"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: SpotProvisioningSpecification) -> dict:
         import capo_emr.types.spot_provisioning_timeout_action
 
         out["TimeoutAction"] = (
-            capo_emr.types.spot_provisioning_timeout_action.serialize_aws_json_1_1(
+            capo_emr.types.spot_provisioning_timeout_action._serialize_aws_json_1_1(
                 value["timeout_action"]
             )
         )
@@ -44,14 +44,14 @@ def serialize_aws_json_1_1(value: SpotProvisioningSpecification) -> dict:
         import capo_emr.types.spot_provisioning_allocation_strategy
 
         out["AllocationStrategy"] = (
-            capo_emr.types.spot_provisioning_allocation_strategy.serialize_aws_json_1_1(
+            capo_emr.types.spot_provisioning_allocation_strategy._serialize_aws_json_1_1(
                 value["allocation_strategy"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SpotProvisioningSpecification:
+def _deserialize_aws_json_1_1(data: dict) -> SpotProvisioningSpecification:
     out: SpotProvisioningSpecification = {}  # type: ignore[typeddict-item]
     if data.get("TimeoutDurationMinutes") is not None:
         out["timeout_duration_minutes"] = data["TimeoutDurationMinutes"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> SpotProvisioningSpecification:
         import capo_emr.types.spot_provisioning_timeout_action
 
         out["timeout_action"] = (
-            capo_emr.types.spot_provisioning_timeout_action.deserialize_aws_json_1_1(
+            capo_emr.types.spot_provisioning_timeout_action._deserialize_aws_json_1_1(
                 data["TimeoutAction"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> SpotProvisioningSpecification:
         import capo_emr.types.spot_provisioning_allocation_strategy
 
         out["allocation_strategy"] = (
-            capo_emr.types.spot_provisioning_allocation_strategy.deserialize_aws_json_1_1(
+            capo_emr.types.spot_provisioning_allocation_strategy._deserialize_aws_json_1_1(
                 data["AllocationStrategy"]
             )
         )

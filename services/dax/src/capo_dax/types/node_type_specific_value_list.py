@@ -11,7 +11,7 @@ NodeTypeSpecificValueList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> NodeTypeSpecificValueList:
+def _deserialize_aws_json_1_1(data: list) -> NodeTypeSpecificValueList:
     import capo_dax.types.node_type_specific_value
 
     out: NodeTypeSpecificValueList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> NodeTypeSpecificValueList:
         if item is None:
             continue
         out.append(
-            capo_dax.types.node_type_specific_value.deserialize_aws_json_1_1(item)
+            capo_dax.types.node_type_specific_value._deserialize_aws_json_1_1(item)
         )
     return out

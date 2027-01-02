@@ -24,11 +24,11 @@ class ExperimentRunDataset(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExperimentRunDataset) -> dict:
+def _serialize_cbor(value: ExperimentRunDataset) -> dict:
     out: dict = {}
     import capo_cloudwatchomni.types.dataset_source_type
 
-    out["source"] = capo_cloudwatchomni.types.dataset_source_type.serialize_cbor(
+    out["source"] = capo_cloudwatchomni.types.dataset_source_type._serialize_cbor(
         value["source"]
     )
     if "id" in value:
@@ -44,12 +44,12 @@ def serialize_cbor(value: ExperimentRunDataset) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ExperimentRunDataset:
+def _deserialize_cbor(data: dict) -> ExperimentRunDataset:
     out: ExperimentRunDataset = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         import capo_cloudwatchomni.types.dataset_source_type
 
-        out["source"] = capo_cloudwatchomni.types.dataset_source_type.deserialize_cbor(
+        out["source"] = capo_cloudwatchomni.types.dataset_source_type._deserialize_cbor(
             data["source"]
         )
     else:

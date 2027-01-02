@@ -105,7 +105,7 @@ class AliasResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAgentAlias")
         )
         input_: capo_bedrock_agent.types.create_agent_alias_request.CreateAgentAliasRequest = {
@@ -168,7 +168,7 @@ class AliasResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAgentAlias")
         )
         input_: capo_bedrock_agent.types.delete_agent_alias_request.DeleteAgentAliasRequest = {
@@ -220,7 +220,7 @@ class AliasResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAgentAlias")
         )
         input_: capo_bedrock_agent.types.get_agent_alias_request.GetAgentAliasRequest = {
@@ -276,7 +276,7 @@ class AliasResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAgentAliases")
         )
         input_: capo_bedrock_agent.types.list_agent_aliases_request.ListAgentAliasesRequest = {
@@ -349,7 +349,7 @@ class AliasResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAgentAlias")
         )
         input_: capo_bedrock_agent.types.update_agent_alias_request.UpdateAgentAliasRequest = {
@@ -432,7 +432,7 @@ class AsyncAliasResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAgentAlias")
         )
         input_: capo_bedrock_agent.types.create_agent_alias_request.CreateAgentAliasRequest = {
@@ -496,7 +496,7 @@ class AsyncAliasResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAgentAlias")
         )
         input_: capo_bedrock_agent.types.delete_agent_alias_request.DeleteAgentAliasRequest = {
@@ -549,7 +549,7 @@ class AsyncAliasResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAgentAlias")
         )
         input_: capo_bedrock_agent.types.get_agent_alias_request.GetAgentAliasRequest = {
@@ -606,7 +606,7 @@ class AsyncAliasResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAgentAliases")
         )
         input_: capo_bedrock_agent.types.list_agent_aliases_request.ListAgentAliasesRequest = {
@@ -680,7 +680,7 @@ class AsyncAliasResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAgentAlias")
         )
         input_: capo_bedrock_agent.types.update_agent_alias_request.UpdateAgentAliasRequest = {

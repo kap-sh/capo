@@ -16,23 +16,23 @@ class MediaPackageAdditionalDestinations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaPackageAdditionalDestinations) -> dict:
+def _serialize_json(value: MediaPackageAdditionalDestinations) -> dict:
     out: dict = {}
     if "destination" in value:
         import capo_medialive.types.output_location_ref
 
-        out["destination"] = capo_medialive.types.output_location_ref.serialize_json(
+        out["destination"] = capo_medialive.types.output_location_ref._serialize_json(
             value["destination"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> MediaPackageAdditionalDestinations:
+def _deserialize_json(data: dict) -> MediaPackageAdditionalDestinations:
     out: MediaPackageAdditionalDestinations = {}  # type: ignore[typeddict-item]
     if data.get("destination") is not None:
         import capo_medialive.types.output_location_ref
 
-        out["destination"] = capo_medialive.types.output_location_ref.deserialize_json(
+        out["destination"] = capo_medialive.types.output_location_ref._deserialize_json(
             data["destination"]
         )
     return out

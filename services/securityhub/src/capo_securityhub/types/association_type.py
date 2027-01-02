@@ -9,9 +9,9 @@ AssociationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociationType) -> str:
+def _serialize_json(value: AssociationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AssociationType:
+def _deserialize_json(data: str) -> AssociationType:
     return cast(AssociationType, data)

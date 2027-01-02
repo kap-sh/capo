@@ -19,7 +19,7 @@ class ListAvailableModuleVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAvailableModuleVersionsResponse:
+def _deserialize_json(data: dict) -> ListAvailableModuleVersionsResponse:
     out: ListAvailableModuleVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("moduleId") is not None:
         out["module_id"] = data["moduleId"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> ListAvailableModuleVersionsResponse:
         import capo_rtbfabric.types.available_module_version_summary_list
 
         out["versions"] = (
-            capo_rtbfabric.types.available_module_version_summary_list.deserialize_json(
+            capo_rtbfabric.types.available_module_version_summary_list._deserialize_json(
                 data["versions"]
             )
         )

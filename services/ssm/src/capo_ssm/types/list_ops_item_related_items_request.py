@@ -27,7 +27,7 @@ class ListOpsItemRelatedItemsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListOpsItemRelatedItemsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListOpsItemRelatedItemsRequest) -> dict:
     out: dict = {}
     if "ops_item_id" in value:
         out["OpsItemId"] = value["ops_item_id"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: ListOpsItemRelatedItemsRequest) -> dict:
         import capo_ssm.types.ops_item_related_items_filters
 
         out["Filters"] = (
-            capo_ssm.types.ops_item_related_items_filters.serialize_aws_json_1_1(
+            capo_ssm.types.ops_item_related_items_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

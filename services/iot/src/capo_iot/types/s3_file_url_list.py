@@ -9,5 +9,5 @@ S3FileUrlList: TypeAlias = list["capo_iot.types.s3_file_url.S3FileUrl"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> S3FileUrlList:
+def _deserialize_json(data: list) -> S3FileUrlList:
     return [item for item in data if item is not None]

@@ -69,7 +69,7 @@ class UpdateMaintenanceWindowRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateMaintenanceWindowRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateMaintenanceWindowRequest) -> dict:
     out: dict = {}
     out["WindowId"] = value["window_id"]
     if "name" in value:
@@ -99,7 +99,7 @@ def serialize_aws_json_1_1(value: UpdateMaintenanceWindowRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateMaintenanceWindowRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateMaintenanceWindowRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

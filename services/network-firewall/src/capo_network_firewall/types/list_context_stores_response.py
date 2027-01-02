@@ -19,7 +19,7 @@ class ListContextStoresResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListContextStoresResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListContextStoresResponse:
     out: ListContextStoresResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListContextStoresResponse:
         import capo_network_firewall.types.context_stores
 
         out["context_stores"] = (
-            capo_network_firewall.types.context_stores.deserialize_aws_json_1_0(
+            capo_network_firewall.types.context_stores._deserialize_aws_json_1_0(
                 data["ContextStores"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListContextStoresResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListContextStoresResponse:
+def _deserialize_cbor(data: dict) -> ListContextStoresResponse:
     out: ListContextStoresResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -45,7 +45,7 @@ def deserialize_cbor(data: dict) -> ListContextStoresResponse:
         import capo_network_firewall.types.context_stores
 
         out["context_stores"] = (
-            capo_network_firewall.types.context_stores.deserialize_cbor(
+            capo_network_firewall.types.context_stores._deserialize_cbor(
                 data["ContextStores"]
             )
         )

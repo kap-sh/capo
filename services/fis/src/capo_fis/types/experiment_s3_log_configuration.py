@@ -17,7 +17,7 @@ class ExperimentS3LogConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExperimentS3LogConfiguration:
+def _deserialize_json(data: dict) -> ExperimentS3LogConfiguration:
     out: ExperimentS3LogConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("bucketName") is not None:
         out["bucket_name"] = data["bucketName"]

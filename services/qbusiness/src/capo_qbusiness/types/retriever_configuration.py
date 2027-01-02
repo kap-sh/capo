@@ -32,7 +32,7 @@ RetrieverConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrieverConfiguration) -> dict:
+def _serialize_json(value: RetrieverConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RetrieverConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: RetrieverConfiguration) -> dict:
         import capo_qbusiness.types.native_index_configuration
 
         return {
-            "nativeIndexConfiguration": capo_qbusiness.types.native_index_configuration.serialize_json(
+            "nativeIndexConfiguration": capo_qbusiness.types.native_index_configuration._serialize_json(
                 value["nativeIndexConfiguration"]
             )
         }
@@ -49,7 +49,7 @@ def serialize_json(value: RetrieverConfiguration) -> dict:
         import capo_qbusiness.types.kendra_index_configuration
 
         return {
-            "kendraIndexConfiguration": capo_qbusiness.types.kendra_index_configuration.serialize_json(
+            "kendraIndexConfiguration": capo_qbusiness.types.kendra_index_configuration._serialize_json(
                 value["kendraIndexConfiguration"]
             )
         }
@@ -57,12 +57,12 @@ def serialize_json(value: RetrieverConfiguration) -> dict:
         raise SerializationError("RetrieverConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> RetrieverConfiguration:
+def _deserialize_json(data: dict) -> RetrieverConfiguration:
     if data.get("nativeIndexConfiguration") is not None:
         import capo_qbusiness.types.native_index_configuration
 
         return {
-            "nativeIndexConfiguration": capo_qbusiness.types.native_index_configuration.deserialize_json(
+            "nativeIndexConfiguration": capo_qbusiness.types.native_index_configuration._deserialize_json(
                 data["nativeIndexConfiguration"]
             )
         }
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> RetrieverConfiguration:
         import capo_qbusiness.types.kendra_index_configuration
 
         return {
-            "kendraIndexConfiguration": capo_qbusiness.types.kendra_index_configuration.deserialize_json(
+            "kendraIndexConfiguration": capo_qbusiness.types.kendra_index_configuration._deserialize_json(
                 data["kendraIndexConfiguration"]
             )
         }

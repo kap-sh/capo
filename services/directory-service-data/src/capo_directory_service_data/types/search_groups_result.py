@@ -25,7 +25,7 @@ class SearchGroupsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchGroupsResult:
+def _deserialize_json(data: dict) -> SearchGroupsResult:
     out: SearchGroupsResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> SearchGroupsResult:
     if data.get("Groups") is not None:
         import capo_directory_service_data.types.group_list
 
-        out["groups"] = capo_directory_service_data.types.group_list.deserialize_json(
+        out["groups"] = capo_directory_service_data.types.group_list._deserialize_json(
             data["Groups"]
         )
     if data.get("NextToken") is not None:
@@ -42,12 +42,12 @@ def deserialize_json(data: dict) -> SearchGroupsResult:
     return out
 
 
-def redact_sensitive(value: SearchGroupsResult) -> dict[str, Any]:
+def _redact_sensitive(value: SearchGroupsResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "groups" in value:
         import capo_directory_service_data.types.group_list
 
-        out["groups"] = capo_directory_service_data.types.group_list.redact_sensitive(
+        out["groups"] = capo_directory_service_data.types.group_list._redact_sensitive(
             value["groups"]
         )
     if "next_token" in value:

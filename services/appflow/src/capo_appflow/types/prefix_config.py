@@ -22,50 +22,50 @@ class PrefixConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrefixConfig) -> dict:
+def _serialize_json(value: PrefixConfig) -> dict:
     out: dict = {}
     if "prefix_type" in value:
         import capo_appflow.types.prefix_type
 
-        out["prefixType"] = capo_appflow.types.prefix_type.serialize_json(
+        out["prefixType"] = capo_appflow.types.prefix_type._serialize_json(
             value["prefix_type"]
         )
     if "prefix_format" in value:
         import capo_appflow.types.prefix_format
 
-        out["prefixFormat"] = capo_appflow.types.prefix_format.serialize_json(
+        out["prefixFormat"] = capo_appflow.types.prefix_format._serialize_json(
             value["prefix_format"]
         )
     if "path_prefix_hierarchy" in value:
         import capo_appflow.types.path_prefix_hierarchy
 
         out["pathPrefixHierarchy"] = (
-            capo_appflow.types.path_prefix_hierarchy.serialize_json(
+            capo_appflow.types.path_prefix_hierarchy._serialize_json(
                 value["path_prefix_hierarchy"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PrefixConfig:
+def _deserialize_json(data: dict) -> PrefixConfig:
     out: PrefixConfig = {}  # type: ignore[typeddict-item]
     if data.get("prefixType") is not None:
         import capo_appflow.types.prefix_type
 
-        out["prefix_type"] = capo_appflow.types.prefix_type.deserialize_json(
+        out["prefix_type"] = capo_appflow.types.prefix_type._deserialize_json(
             data["prefixType"]
         )
     if data.get("prefixFormat") is not None:
         import capo_appflow.types.prefix_format
 
-        out["prefix_format"] = capo_appflow.types.prefix_format.deserialize_json(
+        out["prefix_format"] = capo_appflow.types.prefix_format._deserialize_json(
             data["prefixFormat"]
         )
     if data.get("pathPrefixHierarchy") is not None:
         import capo_appflow.types.path_prefix_hierarchy
 
         out["path_prefix_hierarchy"] = (
-            capo_appflow.types.path_prefix_hierarchy.deserialize_json(
+            capo_appflow.types.path_prefix_hierarchy._deserialize_json(
                 data["pathPrefixHierarchy"]
             )
         )

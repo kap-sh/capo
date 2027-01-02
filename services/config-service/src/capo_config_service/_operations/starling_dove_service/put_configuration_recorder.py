@@ -35,27 +35,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidConfigurationRecorderNameException":
-            raise capo_config_service.errors.invalid_configuration_recorder_name_exception.InvalidConfigurationRecorderNameException.from_aws_json_1_1(
+            raise capo_config_service.errors.invalid_configuration_recorder_name_exception.InvalidConfigurationRecorderNameException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidRecordingGroupException":
-            raise capo_config_service.errors.invalid_recording_group_exception.InvalidRecordingGroupException.from_aws_json_1_1(
+            raise capo_config_service.errors.invalid_recording_group_exception.InvalidRecordingGroupException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidRoleException":
-            raise capo_config_service.errors.invalid_role_exception.InvalidRoleException.from_aws_json_1_1(
+            raise capo_config_service.errors.invalid_role_exception.InvalidRoleException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "MaxNumberOfConfigurationRecordersExceededException":
-            raise capo_config_service.errors.max_number_of_configuration_recorders_exceeded_exception.MaxNumberOfConfigurationRecordersExceededException.from_aws_json_1_1(
+            raise capo_config_service.errors.max_number_of_configuration_recorders_exceeded_exception.MaxNumberOfConfigurationRecordersExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnmodifiableEntityException":
-            raise capo_config_service.errors.unmodifiable_entity_exception.UnmodifiableEntityException.from_aws_json_1_1(
+            raise capo_config_service.errors.unmodifiable_entity_exception.UnmodifiableEntityException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_config_service.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_config_service.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -107,7 +107,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "StarlingDoveService.PutConfigurationRecorder"
     body: bytes | None = json.dumps(
-        capo_config_service.types.put_configuration_recorder_request.serialize_aws_json_1_1(
+        capo_config_service.types.put_configuration_recorder_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

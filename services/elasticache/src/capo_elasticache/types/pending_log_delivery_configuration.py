@@ -29,13 +29,13 @@ class PendingLogDeliveryConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PendingLogDeliveryConfiguration:
+def _deserialize_query(el: Element) -> PendingLogDeliveryConfiguration:
     out: PendingLogDeliveryConfiguration = {}  # type: ignore[typeddict-item]
     child_log_type = el.find("LogType")
     if child_log_type is not None:
         import capo_elasticache.types.log_type
 
-        out["log_type"] = capo_elasticache.types.log_type.deserialize_query(
+        out["log_type"] = capo_elasticache.types.log_type._deserialize_query(
             child_log_type
         )
     child_destination_type = el.find("DestinationType")
@@ -43,7 +43,7 @@ def deserialize_query(el: Element) -> PendingLogDeliveryConfiguration:
         import capo_elasticache.types.destination_type
 
         out["destination_type"] = (
-            capo_elasticache.types.destination_type.deserialize_query(
+            capo_elasticache.types.destination_type._deserialize_query(
                 child_destination_type
             )
         )
@@ -52,7 +52,7 @@ def deserialize_query(el: Element) -> PendingLogDeliveryConfiguration:
         import capo_elasticache.types.destination_details
 
         out["destination_details"] = (
-            capo_elasticache.types.destination_details.deserialize_query(
+            capo_elasticache.types.destination_details._deserialize_query(
                 child_destination_details
             )
         )
@@ -60,7 +60,7 @@ def deserialize_query(el: Element) -> PendingLogDeliveryConfiguration:
     if child_log_format is not None:
         import capo_elasticache.types.log_format
 
-        out["log_format"] = capo_elasticache.types.log_format.deserialize_query(
+        out["log_format"] = capo_elasticache.types.log_format._deserialize_query(
             child_log_format
         )
     return out

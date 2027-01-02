@@ -9,21 +9,21 @@ MappingRules: TypeAlias = list["capo_rolesanywhere.types.mapping_rule.MappingRul
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MappingRules) -> list:
+def _serialize_json(value: MappingRules) -> list:
     import capo_rolesanywhere.types.mapping_rule
 
     out: list = []
     for item in value:
-        out.append(capo_rolesanywhere.types.mapping_rule.serialize_json(item))
+        out.append(capo_rolesanywhere.types.mapping_rule._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> MappingRules:
+def _deserialize_json(data: list) -> MappingRules:
     import capo_rolesanywhere.types.mapping_rule
 
     out: MappingRules = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_rolesanywhere.types.mapping_rule.deserialize_json(item))
+        out.append(capo_rolesanywhere.types.mapping_rule._deserialize_json(item))
     return out

@@ -21,14 +21,14 @@ class ListResourceRecordSetChangesResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListResourceRecordSetChangesResponse:
+def _deserialize_xml(el: Element) -> ListResourceRecordSetChangesResponse:
     out: ListResourceRecordSetChangesResponse = {}  # type: ignore[typeddict-item]
     child_resource_record_set_changes = el.find("ResourceRecordSetChanges")
     if child_resource_record_set_changes is not None:
         import capo_route_53.types.resource_record_set_changes
 
         out["resource_record_set_changes"] = (
-            capo_route_53.types.resource_record_set_changes.deserialize_xml(
+            capo_route_53.types.resource_record_set_changes._deserialize_xml(
                 child_resource_record_set_changes
             )
         )

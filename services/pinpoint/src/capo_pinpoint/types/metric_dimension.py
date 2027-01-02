@@ -17,7 +17,7 @@ class MetricDimension(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricDimension) -> dict:
+def _serialize_json(value: MetricDimension) -> dict:
     out: dict = {}
     if "comparison_operator" in value:
         out["ComparisonOperator"] = value["comparison_operator"]
@@ -34,7 +34,7 @@ def serialize_json(value: MetricDimension) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MetricDimension:
+def _deserialize_json(data: dict) -> MetricDimension:
     out: MetricDimension = {}  # type: ignore[typeddict-item]
     if data.get("ComparisonOperator") is not None:
         out["comparison_operator"] = data["ComparisonOperator"]

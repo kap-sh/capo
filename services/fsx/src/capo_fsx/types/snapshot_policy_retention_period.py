@@ -21,13 +21,13 @@ class SnapshotPolicyRetentionPeriod(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnapshotPolicyRetentionPeriod) -> dict:
+def _serialize_aws_json_1_1(value: SnapshotPolicyRetentionPeriod) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_fsx.types.snapshot_policy_retention_period_type
 
         out["Type"] = (
-            capo_fsx.types.snapshot_policy_retention_period_type.serialize_aws_json_1_1(
+            capo_fsx.types.snapshot_policy_retention_period_type._serialize_aws_json_1_1(
                 value["type"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_aws_json_1_1(value: SnapshotPolicyRetentionPeriod) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SnapshotPolicyRetentionPeriod:
+def _deserialize_aws_json_1_1(data: dict) -> SnapshotPolicyRetentionPeriod:
     out: SnapshotPolicyRetentionPeriod = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_fsx.types.snapshot_policy_retention_period_type
 
         out["type"] = (
-            capo_fsx.types.snapshot_policy_retention_period_type.deserialize_aws_json_1_1(
+            capo_fsx.types.snapshot_policy_retention_period_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )

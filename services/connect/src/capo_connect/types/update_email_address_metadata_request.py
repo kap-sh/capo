@@ -28,7 +28,7 @@ class UpdateEmailAddressMetadataRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEmailAddressMetadataRequest) -> dict:
+def _serialize_json(value: UpdateEmailAddressMetadataRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -39,7 +39,7 @@ def serialize_json(value: UpdateEmailAddressMetadataRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateEmailAddressMetadataRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateEmailAddressMetadataRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

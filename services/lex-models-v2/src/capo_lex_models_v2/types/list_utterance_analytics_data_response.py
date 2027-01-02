@@ -22,7 +22,7 @@ class ListUtteranceAnalyticsDataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListUtteranceAnalyticsDataResponse:
+def _deserialize_json(data: dict) -> ListUtteranceAnalyticsDataResponse:
     out: ListUtteranceAnalyticsDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:
         out["bot_id"] = data["botId"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> ListUtteranceAnalyticsDataResponse:
         import capo_lex_models_v2.types.utterance_specifications
 
         out["utterances"] = (
-            capo_lex_models_v2.types.utterance_specifications.deserialize_json(
+            capo_lex_models_v2.types.utterance_specifications._deserialize_json(
                 data["utterances"]
             )
         )

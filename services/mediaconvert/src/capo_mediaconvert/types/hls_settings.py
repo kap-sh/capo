@@ -38,7 +38,7 @@ class HlsSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsSettings) -> dict:
+def _serialize_json(value: HlsSettings) -> dict:
     out: dict = {}
     if "audio_group_id" in value:
         out["audioGroupId"] = value["audio_group_id"]
@@ -46,7 +46,7 @@ def serialize_json(value: HlsSettings) -> dict:
         import capo_mediaconvert.types.hls_audio_only_container
 
         out["audioOnlyContainer"] = (
-            capo_mediaconvert.types.hls_audio_only_container.serialize_json(
+            capo_mediaconvert.types.hls_audio_only_container._serialize_json(
                 value["audio_only_container"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_json(value: HlsSettings) -> dict:
         import capo_mediaconvert.types.hls_audio_track_type
 
         out["audioTrackType"] = (
-            capo_mediaconvert.types.hls_audio_track_type.serialize_json(
+            capo_mediaconvert.types.hls_audio_track_type._serialize_json(
                 value["audio_track_type"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_json(value: HlsSettings) -> dict:
         import capo_mediaconvert.types.hls_descriptive_video_service_flag
 
         out["descriptiveVideoServiceFlag"] = (
-            capo_mediaconvert.types.hls_descriptive_video_service_flag.serialize_json(
+            capo_mediaconvert.types.hls_descriptive_video_service_flag._serialize_json(
                 value["descriptive_video_service_flag"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_json(value: HlsSettings) -> dict:
         import capo_mediaconvert.types.hls_i_frame_only_manifest
 
         out["iFrameOnlyManifest"] = (
-            capo_mediaconvert.types.hls_i_frame_only_manifest.serialize_json(
+            capo_mediaconvert.types.hls_i_frame_only_manifest._serialize_json(
                 value["i_frame_only_manifest"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_json(value: HlsSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HlsSettings:
+def _deserialize_json(data: dict) -> HlsSettings:
     out: HlsSettings = {}  # type: ignore[typeddict-item]
     if data.get("audioGroupId") is not None:
         out["audio_group_id"] = data["audioGroupId"]
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> HlsSettings:
         import capo_mediaconvert.types.hls_audio_only_container
 
         out["audio_only_container"] = (
-            capo_mediaconvert.types.hls_audio_only_container.deserialize_json(
+            capo_mediaconvert.types.hls_audio_only_container._deserialize_json(
                 data["audioOnlyContainer"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> HlsSettings:
         import capo_mediaconvert.types.hls_audio_track_type
 
         out["audio_track_type"] = (
-            capo_mediaconvert.types.hls_audio_track_type.deserialize_json(
+            capo_mediaconvert.types.hls_audio_track_type._deserialize_json(
                 data["audioTrackType"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> HlsSettings:
         import capo_mediaconvert.types.hls_descriptive_video_service_flag
 
         out["descriptive_video_service_flag"] = (
-            capo_mediaconvert.types.hls_descriptive_video_service_flag.deserialize_json(
+            capo_mediaconvert.types.hls_descriptive_video_service_flag._deserialize_json(
                 data["descriptiveVideoServiceFlag"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> HlsSettings:
         import capo_mediaconvert.types.hls_i_frame_only_manifest
 
         out["i_frame_only_manifest"] = (
-            capo_mediaconvert.types.hls_i_frame_only_manifest.deserialize_json(
+            capo_mediaconvert.types.hls_i_frame_only_manifest._deserialize_json(
                 data["iFrameOnlyManifest"]
             )
         )

@@ -19,7 +19,7 @@ SourceConfiguration: TypeAlias = SourceConfigurationGlueTableMember | UnknownUni
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceConfiguration) -> dict:
+def _serialize_json(value: SourceConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SourceConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: SourceConfiguration) -> dict:
         import capo_s3tables.types.glue_table_source
 
         return {
-            "glueTable": capo_s3tables.types.glue_table_source.serialize_json(
+            "glueTable": capo_s3tables.types.glue_table_source._serialize_json(
                 value["glueTable"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: SourceConfiguration) -> dict:
         raise SerializationError("SourceConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> SourceConfiguration:
+def _deserialize_json(data: dict) -> SourceConfiguration:
     if data.get("glueTable") is not None:
         import capo_s3tables.types.glue_table_source
 
         return {
-            "glueTable": capo_s3tables.types.glue_table_source.deserialize_json(
+            "glueTable": capo_s3tables.types.glue_table_source._deserialize_json(
                 data["glueTable"]
             )
         }

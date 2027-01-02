@@ -11,12 +11,12 @@ QAppSessionDataList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> QAppSessionDataList:
+def _deserialize_json(data: list) -> QAppSessionDataList:
     import capo_qapps.types.q_app_session_data
 
     out: QAppSessionDataList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qapps.types.q_app_session_data.deserialize_json(item))
+        out.append(capo_qapps.types.q_app_session_data._deserialize_json(item))
     return out

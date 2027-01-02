@@ -6,5 +6,5 @@ AwsConfigConnectorArnComparison: TypeAlias = Literal["EQUALS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsConfigConnectorArnComparison) -> str:
+def _serialize_json(value: AwsConfigConnectorArnComparison) -> str:
     return value

@@ -19,7 +19,7 @@ class PutEventsResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PutEventsResponse:
+def _deserialize_cbor(data: dict) -> PutEventsResponse:
     out: PutEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FailedEntryCount") is not None:
         out["failed_entry_count"] = data["FailedEntryCount"]
@@ -29,7 +29,7 @@ def deserialize_cbor(data: dict) -> PutEventsResponse:
         import capo_eventbridgev2.types.put_events_result_entry_list
 
         out["entries"] = (
-            capo_eventbridgev2.types.put_events_result_entry_list.deserialize_cbor(
+            capo_eventbridgev2.types.put_events_result_entry_list._deserialize_cbor(
                 data["Entries"]
             )
         )

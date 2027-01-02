@@ -20,14 +20,14 @@ class MemberError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MemberError:
+def _deserialize_json(data: dict) -> MemberError:
     out: MemberError = {}  # type: ignore[typeddict-item]
     if data.get("MemberId") is not None:
         out["member_id"] = data["MemberId"]
     if data.get("ErrorCode") is not None:
         import capo_chime.types.error_code
 
-        out["error_code"] = capo_chime.types.error_code.deserialize_json(
+        out["error_code"] = capo_chime.types.error_code._deserialize_json(
             data["ErrorCode"]
         )
     if data.get("ErrorMessage") is not None:

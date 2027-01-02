@@ -31,13 +31,13 @@ class AwsNetworkFirewallFirewallPolicyDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsNetworkFirewallFirewallPolicyDetails) -> dict:
+def _serialize_json(value: AwsNetworkFirewallFirewallPolicyDetails) -> dict:
     out: dict = {}
     if "firewall_policy" in value:
         import capo_securityhub.types.firewall_policy_details
 
         out["FirewallPolicy"] = (
-            capo_securityhub.types.firewall_policy_details.serialize_json(
+            capo_securityhub.types.firewall_policy_details._serialize_json(
                 value["firewall_policy"]
             )
         )
@@ -52,13 +52,13 @@ def serialize_json(value: AwsNetworkFirewallFirewallPolicyDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsNetworkFirewallFirewallPolicyDetails:
+def _deserialize_json(data: dict) -> AwsNetworkFirewallFirewallPolicyDetails:
     out: AwsNetworkFirewallFirewallPolicyDetails = {}  # type: ignore[typeddict-item]
     if data.get("FirewallPolicy") is not None:
         import capo_securityhub.types.firewall_policy_details
 
         out["firewall_policy"] = (
-            capo_securityhub.types.firewall_policy_details.deserialize_json(
+            capo_securityhub.types.firewall_policy_details._deserialize_json(
                 data["FirewallPolicy"]
             )
         )

@@ -9,12 +9,12 @@ APIKeySummaries: TypeAlias = list["capo_wafv2.types.api_key_summary.APIKeySummar
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> APIKeySummaries:
+def _deserialize_aws_json_1_1(data: list) -> APIKeySummaries:
     import capo_wafv2.types.api_key_summary
 
     out: APIKeySummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wafv2.types.api_key_summary.deserialize_aws_json_1_1(item))
+        out.append(capo_wafv2.types.api_key_summary._deserialize_aws_json_1_1(item))
     return out

@@ -24,6 +24,6 @@ class ListResourceProvidersInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListResourceProvidersInput) -> dict:
+def _serialize_json(value: ListResourceProvidersInput) -> dict:
     out: dict = {}
     return out

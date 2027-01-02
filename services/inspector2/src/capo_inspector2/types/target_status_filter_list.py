@@ -11,10 +11,10 @@ TargetStatusFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetStatusFilterList) -> list:
+def _serialize_json(value: TargetStatusFilterList) -> list:
     import capo_inspector2.types.cis_target_status_filter
 
     out: list = []
     for item in value:
-        out.append(capo_inspector2.types.cis_target_status_filter.serialize_json(item))
+        out.append(capo_inspector2.types.cis_target_status_filter._serialize_json(item))
     return out

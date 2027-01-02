@@ -26,7 +26,7 @@ AttachPoint: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AttachPoint) -> dict:
+def _serialize_aws_json_1_0(value: AttachPoint) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AttachPoint: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: AttachPoint) -> dict:
         raise SerializationError("AttachPoint: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> AttachPoint:
+def _deserialize_aws_json_1_0(data: dict) -> AttachPoint:
     if data.get("directConnectGateway") is not None:
         return {"directConnectGateway": data["directConnectGateway"]}
     elif data.get("arn") is not None:
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> AttachPoint:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AttachPoint) -> dict:
+def _serialize_cbor(value: AttachPoint) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AttachPoint: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -67,7 +67,7 @@ def serialize_cbor(value: AttachPoint) -> dict:
         raise SerializationError("AttachPoint: no variant present")
 
 
-def deserialize_cbor(data: dict) -> AttachPoint:
+def _deserialize_cbor(data: dict) -> AttachPoint:
     if data.get("directConnectGateway") is not None:
         return {"directConnectGateway": data["directConnectGateway"]}
     elif data.get("arn") is not None:

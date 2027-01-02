@@ -20,7 +20,7 @@ class FileMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FileMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> FileMetadata:
     out: FileMetadata = {}  # type: ignore[typeddict-item]
     if data.get("absolutePath") is not None:
         out["absolute_path"] = data["absolutePath"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> FileMetadata:
         import capo_codecommit.types.file_mode_type_enum
 
         out["file_mode"] = (
-            capo_codecommit.types.file_mode_type_enum.deserialize_aws_json_1_1(
+            capo_codecommit.types.file_mode_type_enum._deserialize_aws_json_1_1(
                 data["fileMode"]
             )
         )

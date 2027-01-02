@@ -11,7 +11,7 @@ RequestedServiceQuotaChangeHistoryListDefinition: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: list,
 ) -> RequestedServiceQuotaChangeHistoryListDefinition:
     import capo_service_quotas.types.requested_service_quota_change
@@ -21,7 +21,7 @@ def deserialize_aws_json_1_1(
         if item is None:
             continue
         out.append(
-            capo_service_quotas.types.requested_service_quota_change.deserialize_aws_json_1_1(
+            capo_service_quotas.types.requested_service_quota_change._deserialize_aws_json_1_1(
                 item
             )
         )

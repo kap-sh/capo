@@ -9,21 +9,21 @@ PriorityClassList: TypeAlias = list["capo_sagemaker.types.priority_class.Priorit
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PriorityClassList) -> list:
+def _serialize_aws_json_1_1(value: PriorityClassList) -> list:
     import capo_sagemaker.types.priority_class
 
     out: list = []
     for item in value:
-        out.append(capo_sagemaker.types.priority_class.serialize_aws_json_1_1(item))
+        out.append(capo_sagemaker.types.priority_class._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> PriorityClassList:
+def _deserialize_aws_json_1_1(data: list) -> PriorityClassList:
     import capo_sagemaker.types.priority_class
 
     out: PriorityClassList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sagemaker.types.priority_class.deserialize_aws_json_1_1(item))
+        out.append(capo_sagemaker.types.priority_class._deserialize_aws_json_1_1(item))
     return out

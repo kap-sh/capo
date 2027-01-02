@@ -25,7 +25,7 @@ class CreateParticipantRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateParticipantRequest) -> dict:
+def _serialize_json(value: CreateParticipantRequest) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     out["ContactId"] = value["contact_id"]
@@ -34,7 +34,7 @@ def serialize_json(value: CreateParticipantRequest) -> dict:
     import capo_connect.types.participant_details_to_add
 
     out["ParticipantDetails"] = (
-        capo_connect.types.participant_details_to_add.serialize_json(
+        capo_connect.types.participant_details_to_add._serialize_json(
             value["participant_details"]
         )
     )

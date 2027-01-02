@@ -16,12 +16,12 @@ class PutTaxInheritanceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutTaxInheritanceRequest) -> dict:
+def _serialize_json(value: PutTaxInheritanceRequest) -> dict:
     out: dict = {}
     if "heritage_status" in value:
         import capo_taxsettings.types.heritage_status
 
-        out["heritageStatus"] = capo_taxsettings.types.heritage_status.serialize_json(
+        out["heritageStatus"] = capo_taxsettings.types.heritage_status._serialize_json(
             value["heritage_status"]
         )
     return out

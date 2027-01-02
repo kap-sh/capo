@@ -70,13 +70,13 @@ class Transport(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Transport:
+def _deserialize_json(data: dict) -> Transport:
     out: Transport = {}  # type: ignore[typeddict-item]
     if data.get("cidrAllowList") is not None:
         import capo_mediaconnect.types.__list_of_string
 
         out["cidr_allow_list"] = (
-            capo_mediaconnect.types.__list_of_string.deserialize_json(
+            capo_mediaconnect.types.__list_of_string._deserialize_json(
                 data["cidrAllowList"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> Transport:
     if data.get("protocol") is not None:
         import capo_mediaconnect.types.protocol
 
-        out["protocol"] = capo_mediaconnect.types.protocol.deserialize_json(
+        out["protocol"] = capo_mediaconnect.types.protocol._deserialize_json(
             data["protocol"]
         )
     if data.get("remoteId") is not None:
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> Transport:
         import capo_mediaconnect.types.ndi_source_settings
 
         out["ndi_source_settings"] = (
-            capo_mediaconnect.types.ndi_source_settings.deserialize_json(
+            capo_mediaconnect.types.ndi_source_settings._deserialize_json(
                 data["ndiSourceSettings"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> Transport:
         import capo_mediaconnect.types.ndi_output_timecode_source
 
         out["ndi_output_timecode_source"] = (
-            capo_mediaconnect.types.ndi_output_timecode_source.deserialize_json(
+            capo_mediaconnect.types.ndi_output_timecode_source._deserialize_json(
                 data["ndiOutputTimecodeSource"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_json(data: dict) -> Transport:
         import capo_mediaconnect.types.rtmp_push_source_settings
 
         out["rtmp_push_source_settings"] = (
-            capo_mediaconnect.types.rtmp_push_source_settings.deserialize_json(
+            capo_mediaconnect.types.rtmp_push_source_settings._deserialize_json(
                 data["rtmpPushSourceSettings"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_json(data: dict) -> Transport:
         import capo_mediaconnect.types.rtmp_push_output_settings
 
         out["rtmp_push_output_settings"] = (
-            capo_mediaconnect.types.rtmp_push_output_settings.deserialize_json(
+            capo_mediaconnect.types.rtmp_push_output_settings._deserialize_json(
                 data["rtmpPushOutputSettings"]
             )
         )

@@ -22,7 +22,7 @@ class DescribeDetectorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDetectorRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeDetectorRequest) -> dict:
     out: dict = {}
     out["detectorId"] = value["detector_id"]
     if "next_token" in value:

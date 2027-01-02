@@ -29,30 +29,30 @@ class CreateDnsSetupUrlRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDnsSetupUrlRequest) -> dict:
+def _serialize_json(value: CreateDnsSetupUrlRequest) -> dict:
     out: dict = {}
     if "dkim" in value:
         import capo_sesv2.types.dns_setup_dkim
 
-        out["Dkim"] = capo_sesv2.types.dns_setup_dkim.serialize_json(value["dkim"])
+        out["Dkim"] = capo_sesv2.types.dns_setup_dkim._serialize_json(value["dkim"])
     if "mail_from" in value:
         import capo_sesv2.types.dns_setup_mail_from
 
-        out["MailFrom"] = capo_sesv2.types.dns_setup_mail_from.serialize_json(
+        out["MailFrom"] = capo_sesv2.types.dns_setup_mail_from._serialize_json(
             value["mail_from"]
         )
     if "dmarc" in value:
         import capo_sesv2.types.dns_setup_dmarc
 
-        out["Dmarc"] = capo_sesv2.types.dns_setup_dmarc.serialize_json(value["dmarc"])
+        out["Dmarc"] = capo_sesv2.types.dns_setup_dmarc._serialize_json(value["dmarc"])
     if "tracking" in value:
         import capo_sesv2.types.dns_setup_tracking
 
-        out["Tracking"] = capo_sesv2.types.dns_setup_tracking.serialize_json(
+        out["Tracking"] = capo_sesv2.types.dns_setup_tracking._serialize_json(
             value["tracking"]
         )
     if "bimi" in value:
         import capo_sesv2.types.dns_setup_bimi
 
-        out["Bimi"] = capo_sesv2.types.dns_setup_bimi.serialize_json(value["bimi"])
+        out["Bimi"] = capo_sesv2.types.dns_setup_bimi._serialize_json(value["bimi"])
     return out

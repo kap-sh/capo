@@ -22,7 +22,7 @@ class ListProtectionGroupsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListProtectionGroupsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListProtectionGroupsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: ListProtectionGroupsRequest) -> dict:
         import capo_shield.types.inclusion_protection_group_filters
 
         out["InclusionFilters"] = (
-            capo_shield.types.inclusion_protection_group_filters.serialize_aws_json_1_1(
+            capo_shield.types.inclusion_protection_group_filters._serialize_aws_json_1_1(
                 value["inclusion_filters"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: ListProtectionGroupsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListProtectionGroupsRequest) -> dict:
+def _serialize_cbor(value: ListProtectionGroupsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -50,7 +50,7 @@ def serialize_cbor(value: ListProtectionGroupsRequest) -> dict:
         import capo_shield.types.inclusion_protection_group_filters
 
         out["InclusionFilters"] = (
-            capo_shield.types.inclusion_protection_group_filters.serialize_cbor(
+            capo_shield.types.inclusion_protection_group_filters._serialize_cbor(
                 value["inclusion_filters"]
             )
         )

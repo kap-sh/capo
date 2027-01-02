@@ -11,7 +11,7 @@ HarnessVersionSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> HarnessVersionSummaries:
+def _deserialize_json(data: list) -> HarnessVersionSummaries:
     import capo_bedrock_agentcore_control.types.harness_version_summary
 
     out: HarnessVersionSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> HarnessVersionSummaries:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.harness_version_summary.deserialize_json(
+            capo_bedrock_agentcore_control.types.harness_version_summary._deserialize_json(
                 item
             )
         )

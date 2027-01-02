@@ -16,12 +16,12 @@ class ExportComponentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExportComponentsResponse:
+def _deserialize_json(data: dict) -> ExportComponentsResponse:
     out: ExportComponentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("entities") is not None:
         import capo_amplifyuibuilder.types.component_list
 
-        out["entities"] = capo_amplifyuibuilder.types.component_list.deserialize_json(
+        out["entities"] = capo_amplifyuibuilder.types.component_list._deserialize_json(
             data["entities"]
         )
     else:

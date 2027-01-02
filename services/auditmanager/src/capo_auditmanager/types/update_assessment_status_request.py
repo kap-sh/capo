@@ -17,11 +17,11 @@ class UpdateAssessmentStatusRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAssessmentStatusRequest) -> dict:
+def _serialize_json(value: UpdateAssessmentStatusRequest) -> dict:
     out: dict = {}
     import capo_auditmanager.types.assessment_status
 
-    out["status"] = capo_auditmanager.types.assessment_status.serialize_json(
+    out["status"] = capo_auditmanager.types.assessment_status._serialize_json(
         value["status"]
     )
     return out

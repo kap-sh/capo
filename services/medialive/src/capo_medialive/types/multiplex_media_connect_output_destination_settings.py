@@ -14,7 +14,7 @@ class MultiplexMediaConnectOutputDestinationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MultiplexMediaConnectOutputDestinationSettings:
+def _deserialize_json(data: dict) -> MultiplexMediaConnectOutputDestinationSettings:
     out: MultiplexMediaConnectOutputDestinationSettings = {}  # type: ignore[typeddict-item]
     if data.get("entitlementArn") is not None:
         out["entitlement_arn"] = data["entitlementArn"]

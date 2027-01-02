@@ -9,14 +9,14 @@ class LatestPassedFilter(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LatestPassedFilter) -> dict:
+def _serialize_cbor(value: LatestPassedFilter) -> dict:
     out: dict = {}
     if "endpoint_arn" in value:
         out["endpointArn"] = value["endpoint_arn"]
     return out
 
 
-def deserialize_cbor(data: dict) -> LatestPassedFilter:
+def _deserialize_cbor(data: dict) -> LatestPassedFilter:
     out: LatestPassedFilter = {}  # type: ignore[typeddict-item]
     if data.get("endpointArn") is not None:
         out["endpoint_arn"] = data["endpointArn"]

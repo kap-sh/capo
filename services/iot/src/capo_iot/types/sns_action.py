@@ -19,20 +19,20 @@ class SnsAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnsAction) -> dict:
+def _serialize_json(value: SnsAction) -> dict:
     out: dict = {}
     out["targetArn"] = value["target_arn"]
     out["roleArn"] = value["role_arn"]
     if "message_format" in value:
         import capo_iot.types.message_format
 
-        out["messageFormat"] = capo_iot.types.message_format.serialize_json(
+        out["messageFormat"] = capo_iot.types.message_format._serialize_json(
             value["message_format"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SnsAction:
+def _deserialize_json(data: dict) -> SnsAction:
     out: SnsAction = {}  # type: ignore[typeddict-item]
     if data.get("targetArn") is not None:
         out["target_arn"] = data["targetArn"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> SnsAction:
     if data.get("messageFormat") is not None:
         import capo_iot.types.message_format
 
-        out["message_format"] = capo_iot.types.message_format.deserialize_json(
+        out["message_format"] = capo_iot.types.message_format._deserialize_json(
             data["messageFormat"]
         )
     return out

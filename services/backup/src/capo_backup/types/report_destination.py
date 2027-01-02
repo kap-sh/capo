@@ -17,12 +17,12 @@ class ReportDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReportDestination:
+def _deserialize_json(data: dict) -> ReportDestination:
     out: ReportDestination = {}  # type: ignore[typeddict-item]
     if data.get("S3BucketName") is not None:
         out["s3_bucket_name"] = data["S3BucketName"]
     if data.get("S3Keys") is not None:
         import capo_backup.types.string_list
 
-        out["s3_keys"] = capo_backup.types.string_list.deserialize_json(data["S3Keys"])
+        out["s3_keys"] = capo_backup.types.string_list._deserialize_json(data["S3Keys"])
     return out

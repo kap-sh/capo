@@ -9,5 +9,5 @@ FileIdList: TypeAlias = list["capo_connect.types.file_id.FileId"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FileIdList) -> list:
+def _serialize_json(value: FileIdList) -> list:
     return list(value)

@@ -11,12 +11,12 @@ OrderSummaryListDefinition: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> OrderSummaryListDefinition:
+def _deserialize_json(data: list) -> OrderSummaryListDefinition:
     import capo_outposts.types.order_summary
 
     out: OrderSummaryListDefinition = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_outposts.types.order_summary.deserialize_json(item))
+        out.append(capo_outposts.types.order_summary._deserialize_json(item))
     return out

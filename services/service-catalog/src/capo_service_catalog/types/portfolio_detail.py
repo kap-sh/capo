@@ -33,7 +33,7 @@ class PortfolioDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PortfolioDetail:
+def _deserialize_aws_json_1_1(data: dict) -> PortfolioDetail:
     out: PortfolioDetail = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> PortfolioDetail:
         import capo_service_catalog.types.creation_time
 
         out["created_time"] = (
-            capo_service_catalog.types.creation_time.deserialize_aws_json_1_1(
+            capo_service_catalog.types.creation_time._deserialize_aws_json_1_1(
                 data["CreatedTime"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> PortfolioDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PortfolioDetail:
+def _deserialize_cbor(data: dict) -> PortfolioDetail:
     out: PortfolioDetail = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -70,8 +70,10 @@ def deserialize_cbor(data: dict) -> PortfolioDetail:
     if data.get("CreatedTime") is not None:
         import capo_service_catalog.types.creation_time
 
-        out["created_time"] = capo_service_catalog.types.creation_time.deserialize_cbor(
-            data["CreatedTime"]
+        out["created_time"] = (
+            capo_service_catalog.types.creation_time._deserialize_cbor(
+                data["CreatedTime"]
+            )
         )
     if data.get("ProviderName") is not None:
         out["provider_name"] = data["ProviderName"]

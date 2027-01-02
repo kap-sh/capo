@@ -18,12 +18,12 @@ class MetricSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricSource) -> dict:
+def _serialize_json(value: MetricSource) -> dict:
     out: dict = {}
     import capo_application_signals.types.attributes
 
     out["MetricSourceKeyAttributes"] = (
-        capo_application_signals.types.attributes.serialize_json(
+        capo_application_signals.types.attributes._serialize_json(
             value["metric_source_key_attributes"]
         )
     )
@@ -31,20 +31,20 @@ def serialize_json(value: MetricSource) -> dict:
         import capo_application_signals.types.attributes
 
         out["MetricSourceAttributes"] = (
-            capo_application_signals.types.attributes.serialize_json(
+            capo_application_signals.types.attributes._serialize_json(
                 value["metric_source_attributes"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MetricSource:
+def _deserialize_json(data: dict) -> MetricSource:
     out: MetricSource = {}  # type: ignore[typeddict-item]
     if data.get("MetricSourceKeyAttributes") is not None:
         import capo_application_signals.types.attributes
 
         out["metric_source_key_attributes"] = (
-            capo_application_signals.types.attributes.deserialize_json(
+            capo_application_signals.types.attributes._deserialize_json(
                 data["MetricSourceKeyAttributes"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> MetricSource:
         import capo_application_signals.types.attributes
 
         out["metric_source_attributes"] = (
-            capo_application_signals.types.attributes.deserialize_json(
+            capo_application_signals.types.attributes._deserialize_json(
                 data["MetricSourceAttributes"]
             )
         )

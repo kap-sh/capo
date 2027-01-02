@@ -36,39 +36,39 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InternalServerException":
-            raise capo_comprehend.errors.internal_server_exception.InternalServerException.from_cbor(
+            raise capo_comprehend.errors.internal_server_exception.InternalServerException._from_cbor(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_comprehend.errors.invalid_request_exception.InvalidRequestException.from_cbor(
+            raise capo_comprehend.errors.invalid_request_exception.InvalidRequestException._from_cbor(
                 data, message, response=response
             )
         case "KmsKeyValidationException":
-            raise capo_comprehend.errors.kms_key_validation_exception.KmsKeyValidationException.from_cbor(
+            raise capo_comprehend.errors.kms_key_validation_exception.KmsKeyValidationException._from_cbor(
                 data, message, response=response
             )
         case "ResourceInUseException":
-            raise capo_comprehend.errors.resource_in_use_exception.ResourceInUseException.from_cbor(
+            raise capo_comprehend.errors.resource_in_use_exception.ResourceInUseException._from_cbor(
                 data, message, response=response
             )
         case "ResourceLimitExceededException":
-            raise capo_comprehend.errors.resource_limit_exceeded_exception.ResourceLimitExceededException.from_cbor(
+            raise capo_comprehend.errors.resource_limit_exceeded_exception.ResourceLimitExceededException._from_cbor(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_comprehend.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+            raise capo_comprehend.errors.resource_not_found_exception.ResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case "ResourceUnavailableException":
-            raise capo_comprehend.errors.resource_unavailable_exception.ResourceUnavailableException.from_cbor(
+            raise capo_comprehend.errors.resource_unavailable_exception.ResourceUnavailableException._from_cbor(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_comprehend.errors.too_many_requests_exception.TooManyRequestsException.from_cbor(
+            raise capo_comprehend.errors.too_many_requests_exception.TooManyRequestsException._from_cbor(
                 data, message, response=response
             )
         case "TooManyTagsException":
-            raise capo_comprehend.errors.too_many_tags_exception.TooManyTagsException.from_cbor(
+            raise capo_comprehend.errors.too_many_tags_exception.TooManyTagsException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -79,7 +79,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_comprehend.types.import_model_response.ImportModelResponse:
     out: capo_comprehend.types.import_model_response.ImportModelResponse = (
-        capo_comprehend.types.import_model_response.deserialize_cbor(
+        capo_comprehend.types.import_model_response._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -90,7 +90,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_comprehend.types.import_model_response.ImportModelResponse:
     out: capo_comprehend.types.import_model_response.ImportModelResponse = (
-        capo_comprehend.types.import_model_response.deserialize_cbor(
+        capo_comprehend.types.import_model_response._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -145,7 +145,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_comprehend.types.import_model_request.serialize_cbor(input_)
+        capo_comprehend.types.import_model_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

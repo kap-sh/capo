@@ -37,7 +37,7 @@ class UpdateGameSessionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateGameSessionInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateGameSessionInput) -> dict:
     out: dict = {}
     if "game_session_id" in value:
         out["GameSessionId"] = value["game_session_id"]
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: UpdateGameSessionInput) -> dict:
         import capo_gamelift.types.player_session_creation_policy
 
         out["PlayerSessionCreationPolicy"] = (
-            capo_gamelift.types.player_session_creation_policy.serialize_aws_json_1_1(
+            capo_gamelift.types.player_session_creation_policy._serialize_aws_json_1_1(
                 value["player_session_creation_policy"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: UpdateGameSessionInput) -> dict:
         import capo_gamelift.types.protection_policy
 
         out["ProtectionPolicy"] = (
-            capo_gamelift.types.protection_policy.serialize_aws_json_1_1(
+            capo_gamelift.types.protection_policy._serialize_aws_json_1_1(
                 value["protection_policy"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: UpdateGameSessionInput) -> dict:
         import capo_gamelift.types.game_property_list
 
         out["GameProperties"] = (
-            capo_gamelift.types.game_property_list.serialize_aws_json_1_1(
+            capo_gamelift.types.game_property_list._serialize_aws_json_1_1(
                 value["game_properties"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: UpdateGameSessionInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateGameSessionInput) -> dict:
+def _serialize_cbor(value: UpdateGameSessionInput) -> dict:
     out: dict = {}
     if "game_session_id" in value:
         out["GameSessionId"] = value["game_session_id"]
@@ -85,32 +85,32 @@ def serialize_cbor(value: UpdateGameSessionInput) -> dict:
         import capo_gamelift.types.player_session_creation_policy
 
         out["PlayerSessionCreationPolicy"] = (
-            capo_gamelift.types.player_session_creation_policy.serialize_cbor(
+            capo_gamelift.types.player_session_creation_policy._serialize_cbor(
                 value["player_session_creation_policy"]
             )
         )
     if "protection_policy" in value:
         import capo_gamelift.types.protection_policy
 
-        out["ProtectionPolicy"] = capo_gamelift.types.protection_policy.serialize_cbor(
+        out["ProtectionPolicy"] = capo_gamelift.types.protection_policy._serialize_cbor(
             value["protection_policy"]
         )
     if "game_properties" in value:
         import capo_gamelift.types.game_property_list
 
-        out["GameProperties"] = capo_gamelift.types.game_property_list.serialize_cbor(
+        out["GameProperties"] = capo_gamelift.types.game_property_list._serialize_cbor(
             value["game_properties"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateGameSessionInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateGameSessionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "game_properties" in value:
         import capo_gamelift.types.game_property_list
 
         out["game_properties"] = (
-            capo_gamelift.types.game_property_list.redact_sensitive(
+            capo_gamelift.types.game_property_list._redact_sensitive(
                 value["game_properties"]
             )
         )

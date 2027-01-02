@@ -17,13 +17,13 @@ class ListTaskDefinitionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListTaskDefinitionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListTaskDefinitionsResponse:
     out: ListTaskDefinitionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("taskDefinitionArns") is not None:
         import capo_ecs.types.string_list
 
         out["task_definition_arns"] = (
-            capo_ecs.types.string_list.deserialize_aws_json_1_1(
+            capo_ecs.types.string_list._deserialize_aws_json_1_1(
                 data["taskDefinitionArns"]
             )
         )

@@ -11,7 +11,7 @@ PartiQLBatchResponse: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> PartiQLBatchResponse:
+def _deserialize_aws_json_1_0(data: list) -> PartiQLBatchResponse:
     import capo_dynamodb.types.batch_statement_response
 
     out: PartiQLBatchResponse = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_0(data: list) -> PartiQLBatchResponse:
         if item is None:
             continue
         out.append(
-            capo_dynamodb.types.batch_statement_response.deserialize_aws_json_1_0(item)
+            capo_dynamodb.types.batch_statement_response._deserialize_aws_json_1_0(item)
         )
     return out

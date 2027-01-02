@@ -14,12 +14,12 @@ class BatchGetResourceConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetResourceConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetResourceConfigRequest) -> dict:
     out: dict = {}
     import capo_config_service.types.resource_keys
 
     out["resourceKeys"] = (
-        capo_config_service.types.resource_keys.serialize_aws_json_1_1(
+        capo_config_service.types.resource_keys._serialize_aws_json_1_1(
             value["resource_keys"]
         )
     )

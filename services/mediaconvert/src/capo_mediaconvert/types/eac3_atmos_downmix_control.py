@@ -10,9 +10,9 @@ Eac3AtmosDownmixControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Eac3AtmosDownmixControl) -> str:
+def _serialize_json(value: Eac3AtmosDownmixControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Eac3AtmosDownmixControl:
+def _deserialize_json(data: str) -> Eac3AtmosDownmixControl:
     return cast(Eac3AtmosDownmixControl, data)

@@ -14,23 +14,23 @@ class Logging(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Logging) -> dict:
+def _serialize_json(value: Logging) -> dict:
     out: dict = {}
     if "cluster_logging" in value:
         import capo_eks.types.log_setups
 
-        out["clusterLogging"] = capo_eks.types.log_setups.serialize_json(
+        out["clusterLogging"] = capo_eks.types.log_setups._serialize_json(
             value["cluster_logging"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Logging:
+def _deserialize_json(data: dict) -> Logging:
     out: Logging = {}  # type: ignore[typeddict-item]
     if data.get("clusterLogging") is not None:
         import capo_eks.types.log_setups
 
-        out["cluster_logging"] = capo_eks.types.log_setups.deserialize_json(
+        out["cluster_logging"] = capo_eks.types.log_setups._deserialize_json(
             data["clusterLogging"]
         )
     return out

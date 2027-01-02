@@ -11,12 +11,12 @@ EnvironmentMembersList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EnvironmentMembersList:
+def _deserialize_aws_json_1_1(data: list) -> EnvironmentMembersList:
     import capo_cloud9.types.environment_member
 
     out: EnvironmentMembersList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloud9.types.environment_member.deserialize_aws_json_1_1(item))
+        out.append(capo_cloud9.types.environment_member._deserialize_aws_json_1_1(item))
     return out

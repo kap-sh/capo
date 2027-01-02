@@ -19,13 +19,13 @@ class BatchPutGeofenceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchPutGeofenceResponse:
+def _deserialize_json(data: dict) -> BatchPutGeofenceResponse:
     out: BatchPutGeofenceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Successes") is not None:
         import capo_location.types.batch_put_geofence_success_list
 
         out["successes"] = (
-            capo_location.types.batch_put_geofence_success_list.deserialize_json(
+            capo_location.types.batch_put_geofence_success_list._deserialize_json(
                 data["Successes"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> BatchPutGeofenceResponse:
         import capo_location.types.batch_put_geofence_error_list
 
         out["errors"] = (
-            capo_location.types.batch_put_geofence_error_list.deserialize_json(
+            capo_location.types.batch_put_geofence_error_list._deserialize_json(
                 data["Errors"]
             )
         )
@@ -44,13 +44,13 @@ def deserialize_json(data: dict) -> BatchPutGeofenceResponse:
     return out
 
 
-def redact_sensitive(value: BatchPutGeofenceResponse) -> dict[str, Any]:
+def _redact_sensitive(value: BatchPutGeofenceResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "successes" in value:
         import capo_location.types.batch_put_geofence_success_list
 
         out["successes"] = (
-            capo_location.types.batch_put_geofence_success_list.redact_sensitive(
+            capo_location.types.batch_put_geofence_success_list._redact_sensitive(
                 value["successes"]
             )
         )

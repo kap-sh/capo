@@ -33,7 +33,7 @@ class GetBotResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBotResponse:
+def _deserialize_json(data: dict) -> GetBotResponse:
     out: GetBotResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:
         out["bot_id"] = data["botId"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> GetBotResponse:
     if data.get("status") is not None:
         import capo_wickr.types.bot_status
 
-        out["status"] = capo_wickr.types.bot_status.deserialize_json(data["status"])
+        out["status"] = capo_wickr.types.bot_status._deserialize_json(data["status"])
     if data.get("groupId") is not None:
         out["group_id"] = data["groupId"]
     if data.get("hasChallenge") is not None:

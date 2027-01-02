@@ -8,6 +8,6 @@ class DeleteRegistryPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteRegistryPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteRegistryPolicyRequest) -> dict:
     out: dict = {}
     return out

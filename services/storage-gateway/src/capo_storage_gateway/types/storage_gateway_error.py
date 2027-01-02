@@ -17,13 +17,13 @@ class StorageGatewayError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StorageGatewayError:
+def _deserialize_aws_json_1_1(data: dict) -> StorageGatewayError:
     out: StorageGatewayError = {}  # type: ignore[typeddict-item]
     if data.get("errorCode") is not None:
         import capo_storage_gateway.types.error_code
 
         out["error_code"] = (
-            capo_storage_gateway.types.error_code.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.error_code._deserialize_aws_json_1_1(
                 data["errorCode"]
             )
         )
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> StorageGatewayError:
         import capo_storage_gateway.types.error_details
 
         out["error_details"] = (
-            capo_storage_gateway.types.error_details.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.error_details._deserialize_aws_json_1_1(
                 data["errorDetails"]
             )
         )

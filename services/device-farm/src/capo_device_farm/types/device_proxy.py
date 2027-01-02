@@ -17,14 +17,14 @@ class DeviceProxy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeviceProxy) -> dict:
+def _serialize_aws_json_1_1(value: DeviceProxy) -> dict:
     out: dict = {}
     out["host"] = value["host"]
     out["port"] = value.get("port", 3128)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeviceProxy:
+def _deserialize_aws_json_1_1(data: dict) -> DeviceProxy:
     out: DeviceProxy = {}  # type: ignore[typeddict-item]
     if data.get("host") is not None:
         out["host"] = data["host"]

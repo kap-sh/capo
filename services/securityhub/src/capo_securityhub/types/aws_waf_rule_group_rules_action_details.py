@@ -14,14 +14,14 @@ class AwsWafRuleGroupRulesActionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsWafRuleGroupRulesActionDetails) -> dict:
+def _serialize_json(value: AwsWafRuleGroupRulesActionDetails) -> dict:
     out: dict = {}
     if "type" in value:
         out["Type"] = value["type"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsWafRuleGroupRulesActionDetails:
+def _deserialize_json(data: dict) -> AwsWafRuleGroupRulesActionDetails:
     out: AwsWafRuleGroupRulesActionDetails = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]

@@ -18,7 +18,7 @@ class DeregisterTransitGatewayMulticastGroupSourcesResult(TypedDict, closed=True
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> DeregisterTransitGatewayMulticastGroupSourcesResult:
     out: DeregisterTransitGatewayMulticastGroupSourcesResult = {}  # type: ignore[typeddict-item]
@@ -29,7 +29,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.transit_gateway_multicast_deregistered_group_sources
 
         out["deregistered_multicast_group_sources"] = (
-            capo_ec2.types.transit_gateway_multicast_deregistered_group_sources.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_multicast_deregistered_group_sources._deserialize_ec2_query(
                 child_deregistered_multicast_group_sources
             )
         )

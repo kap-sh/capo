@@ -25,13 +25,13 @@ class ListServiceVersionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListServiceVersionsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListServiceVersionsResult:
     out: ListServiceVersionsResult = {}  # type: ignore[typeddict-item]
     if data.get("ServiceVersions") is not None:
         import capo_snowball.types.service_version_list
 
         out["service_versions"] = (
-            capo_snowball.types.service_version_list.deserialize_aws_json_1_1(
+            capo_snowball.types.service_version_list._deserialize_aws_json_1_1(
                 data["ServiceVersions"]
             )
         )
@@ -40,8 +40,10 @@ def deserialize_aws_json_1_1(data: dict) -> ListServiceVersionsResult:
     if data.get("ServiceName") is not None:
         import capo_snowball.types.service_name
 
-        out["service_name"] = capo_snowball.types.service_name.deserialize_aws_json_1_1(
-            data["ServiceName"]
+        out["service_name"] = (
+            capo_snowball.types.service_name._deserialize_aws_json_1_1(
+                data["ServiceName"]
+            )
         )
     else:
         import typing
@@ -53,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListServiceVersionsResult:
         import capo_snowball.types.dependent_service_list
 
         out["dependent_services"] = (
-            capo_snowball.types.dependent_service_list.deserialize_aws_json_1_1(
+            capo_snowball.types.dependent_service_list._deserialize_aws_json_1_1(
                 data["DependentServices"]
             )
         )
@@ -63,13 +65,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListServiceVersionsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListServiceVersionsResult:
+def _deserialize_cbor(data: dict) -> ListServiceVersionsResult:
     out: ListServiceVersionsResult = {}  # type: ignore[typeddict-item]
     if data.get("ServiceVersions") is not None:
         import capo_snowball.types.service_version_list
 
         out["service_versions"] = (
-            capo_snowball.types.service_version_list.deserialize_cbor(
+            capo_snowball.types.service_version_list._deserialize_cbor(
                 data["ServiceVersions"]
             )
         )
@@ -78,7 +80,7 @@ def deserialize_cbor(data: dict) -> ListServiceVersionsResult:
     if data.get("ServiceName") is not None:
         import capo_snowball.types.service_name
 
-        out["service_name"] = capo_snowball.types.service_name.deserialize_cbor(
+        out["service_name"] = capo_snowball.types.service_name._deserialize_cbor(
             data["ServiceName"]
         )
     else:
@@ -91,7 +93,7 @@ def deserialize_cbor(data: dict) -> ListServiceVersionsResult:
         import capo_snowball.types.dependent_service_list
 
         out["dependent_services"] = (
-            capo_snowball.types.dependent_service_list.deserialize_cbor(
+            capo_snowball.types.dependent_service_list._deserialize_cbor(
                 data["DependentServices"]
             )
         )

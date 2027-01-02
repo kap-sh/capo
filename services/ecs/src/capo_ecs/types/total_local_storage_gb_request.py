@@ -16,7 +16,7 @@ class TotalLocalStorageGBRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TotalLocalStorageGBRequest) -> dict:
+def _serialize_aws_json_1_1(value: TotalLocalStorageGBRequest) -> dict:
     out: dict = {}
     if "min" in value:
         out["min"] = (
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: TotalLocalStorageGBRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TotalLocalStorageGBRequest:
+def _deserialize_aws_json_1_1(data: dict) -> TotalLocalStorageGBRequest:
     out: TotalLocalStorageGBRequest = {}  # type: ignore[typeddict-item]
     if data.get("min") is not None:
         out["min"] = float(data["min"])

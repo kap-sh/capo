@@ -16,26 +16,26 @@ class AliasRoutingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AliasRoutingConfiguration) -> dict:
+def _serialize_json(value: AliasRoutingConfiguration) -> dict:
     out: dict = {}
     if "additional_version_weights" in value:
         import capo_lambda.types.additional_version_weights
 
         out["AdditionalVersionWeights"] = (
-            capo_lambda.types.additional_version_weights.serialize_json(
+            capo_lambda.types.additional_version_weights._serialize_json(
                 value["additional_version_weights"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AliasRoutingConfiguration:
+def _deserialize_json(data: dict) -> AliasRoutingConfiguration:
     out: AliasRoutingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AdditionalVersionWeights") is not None:
         import capo_lambda.types.additional_version_weights
 
         out["additional_version_weights"] = (
-            capo_lambda.types.additional_version_weights.deserialize_json(
+            capo_lambda.types.additional_version_weights._deserialize_json(
                 data["AdditionalVersionWeights"]
             )
         )

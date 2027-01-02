@@ -10,5 +10,5 @@ TotalCountRelation: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> TotalCountRelation:
+def _deserialize_aws_json_1_1(data: str) -> TotalCountRelation:
     return cast(TotalCountRelation, data)

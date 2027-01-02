@@ -19,7 +19,7 @@ class CreateUsageReportSubscriptionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateUsageReportSubscriptionResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateUsageReportSubscriptionResult:
     out: CreateUsageReportSubscriptionResult = {}  # type: ignore[typeddict-item]
     if data.get("S3BucketName") is not None:
         out["s3_bucket_name"] = data["S3BucketName"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateUsageReportSubscriptionResult:
         import capo_appstream.types.usage_report_schedule
 
         out["schedule"] = (
-            capo_appstream.types.usage_report_schedule.deserialize_aws_json_1_1(
+            capo_appstream.types.usage_report_schedule._deserialize_aws_json_1_1(
                 data["Schedule"]
             )
         )
@@ -35,14 +35,14 @@ def deserialize_aws_json_1_1(data: dict) -> CreateUsageReportSubscriptionResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateUsageReportSubscriptionResult:
+def _deserialize_cbor(data: dict) -> CreateUsageReportSubscriptionResult:
     out: CreateUsageReportSubscriptionResult = {}  # type: ignore[typeddict-item]
     if data.get("S3BucketName") is not None:
         out["s3_bucket_name"] = data["S3BucketName"]
     if data.get("Schedule") is not None:
         import capo_appstream.types.usage_report_schedule
 
-        out["schedule"] = capo_appstream.types.usage_report_schedule.deserialize_cbor(
+        out["schedule"] = capo_appstream.types.usage_report_schedule._deserialize_cbor(
             data["Schedule"]
         )
     return out

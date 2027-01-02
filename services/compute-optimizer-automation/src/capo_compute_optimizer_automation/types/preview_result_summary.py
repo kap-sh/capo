@@ -17,7 +17,7 @@ class PreviewResultSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PreviewResultSummary:
+def _deserialize_aws_json_1_0(data: dict) -> PreviewResultSummary:
     out: PreviewResultSummary = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> PreviewResultSummary:
         import capo_compute_optimizer_automation.types.rule_preview_total
 
         out["total"] = (
-            capo_compute_optimizer_automation.types.rule_preview_total.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.rule_preview_total._deserialize_aws_json_1_0(
                 data["total"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> PreviewResultSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PreviewResultSummary:
+def _deserialize_cbor(data: dict) -> PreviewResultSummary:
     out: PreviewResultSummary = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -47,7 +47,7 @@ def deserialize_cbor(data: dict) -> PreviewResultSummary:
         import capo_compute_optimizer_automation.types.rule_preview_total
 
         out["total"] = (
-            capo_compute_optimizer_automation.types.rule_preview_total.deserialize_cbor(
+            capo_compute_optimizer_automation.types.rule_preview_total._deserialize_cbor(
                 data["total"]
             )
         )

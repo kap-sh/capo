@@ -22,7 +22,7 @@ class UpdateHostInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateHostInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateHostInput) -> dict:
     out: dict = {}
     out["HostArn"] = value["host_arn"]
     if "provider_endpoint" in value:
@@ -31,7 +31,7 @@ def serialize_aws_json_1_0(value: UpdateHostInput) -> dict:
         import capo_codeconnections.types.vpc_configuration
 
         out["VpcConfiguration"] = (
-            capo_codeconnections.types.vpc_configuration.serialize_aws_json_1_0(
+            capo_codeconnections.types.vpc_configuration._serialize_aws_json_1_0(
                 value["vpc_configuration"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: UpdateHostInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateHostInput) -> dict:
+def _serialize_cbor(value: UpdateHostInput) -> dict:
     out: dict = {}
     out["HostArn"] = value["host_arn"]
     if "provider_endpoint" in value:
@@ -48,7 +48,7 @@ def serialize_cbor(value: UpdateHostInput) -> dict:
         import capo_codeconnections.types.vpc_configuration
 
         out["VpcConfiguration"] = (
-            capo_codeconnections.types.vpc_configuration.serialize_cbor(
+            capo_codeconnections.types.vpc_configuration._serialize_cbor(
                 value["vpc_configuration"]
             )
         )

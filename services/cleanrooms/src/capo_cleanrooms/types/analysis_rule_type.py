@@ -11,9 +11,9 @@ AnalysisRuleType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisRuleType) -> str:
+def _serialize_json(value: AnalysisRuleType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AnalysisRuleType:
+def _deserialize_json(data: str) -> AnalysisRuleType:
     return cast(AnalysisRuleType, data)

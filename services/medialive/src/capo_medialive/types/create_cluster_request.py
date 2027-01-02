@@ -29,12 +29,12 @@ class CreateClusterRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateClusterRequest) -> dict:
+def _serialize_json(value: CreateClusterRequest) -> dict:
     out: dict = {}
     if "cluster_type" in value:
         import capo_medialive.types.cluster_type
 
-        out["clusterType"] = capo_medialive.types.cluster_type.serialize_json(
+        out["clusterType"] = capo_medialive.types.cluster_type._serialize_json(
             value["cluster_type"]
         )
     if "instance_role_arn" in value:
@@ -45,7 +45,7 @@ def serialize_json(value: CreateClusterRequest) -> dict:
         import capo_medialive.types.cluster_network_settings_create_request
 
         out["networkSettings"] = (
-            capo_medialive.types.cluster_network_settings_create_request.serialize_json(
+            capo_medialive.types.cluster_network_settings_create_request._serialize_json(
                 value["network_settings"]
             )
         )
@@ -54,5 +54,5 @@ def serialize_json(value: CreateClusterRequest) -> dict:
     if "tags" in value:
         import capo_medialive.types.tags
 
-        out["tags"] = capo_medialive.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_medialive.types.tags._serialize_json(value["tags"])
     return out

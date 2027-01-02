@@ -25,17 +25,17 @@ class EcrContainerImageMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EcrContainerImageMetadata:
+def _deserialize_json(data: dict) -> EcrContainerImageMetadata:
     out: EcrContainerImageMetadata = {}  # type: ignore[typeddict-item]
     if data.get("tags") is not None:
         import capo_inspector2.types.tag_list
 
-        out["tags"] = capo_inspector2.types.tag_list.deserialize_json(data["tags"])
+        out["tags"] = capo_inspector2.types.tag_list._deserialize_json(data["tags"])
     if data.get("imagePulledAt") is not None:
         import capo_inspector2.types.date_time_timestamp
 
         out["image_pulled_at"] = (
-            capo_inspector2.types.date_time_timestamp.deserialize_json(
+            capo_inspector2.types.date_time_timestamp._deserialize_json(
                 data["imagePulledAt"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> EcrContainerImageMetadata:
         import capo_inspector2.types.date_time_timestamp
 
         out["last_in_use_at"] = (
-            capo_inspector2.types.date_time_timestamp.deserialize_json(
+            capo_inspector2.types.date_time_timestamp._deserialize_json(
                 data["lastInUseAt"]
             )
         )

@@ -8,6 +8,6 @@ class RedshiftMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RedshiftMetadata:
+def _deserialize_json(data: dict) -> RedshiftMetadata:
     out: RedshiftMetadata = {}  # type: ignore[typeddict-item]
     return out

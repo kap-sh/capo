@@ -59,7 +59,7 @@ class Cluster(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Cluster:
+def _deserialize_aws_json_1_1(data: dict) -> Cluster:
     out: Cluster = {}  # type: ignore[typeddict-item]
     if data.get("clusterArn") is not None:
         out["cluster_arn"] = data["clusterArn"]
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> Cluster:
         import capo_ecs.types.cluster_configuration
 
         out["configuration"] = (
-            capo_ecs.types.cluster_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.cluster_configuration._deserialize_aws_json_1_1(
                 data["configuration"]
             )
         )
@@ -96,37 +96,39 @@ def deserialize_aws_json_1_1(data: dict) -> Cluster:
     if data.get("statistics") is not None:
         import capo_ecs.types.statistics
 
-        out["statistics"] = capo_ecs.types.statistics.deserialize_aws_json_1_1(
+        out["statistics"] = capo_ecs.types.statistics._deserialize_aws_json_1_1(
             data["statistics"]
         )
     if data.get("tags") is not None:
         import capo_ecs.types.tags
 
-        out["tags"] = capo_ecs.types.tags.deserialize_aws_json_1_1(data["tags"])
+        out["tags"] = capo_ecs.types.tags._deserialize_aws_json_1_1(data["tags"])
     if data.get("settings") is not None:
         import capo_ecs.types.cluster_settings
 
-        out["settings"] = capo_ecs.types.cluster_settings.deserialize_aws_json_1_1(
+        out["settings"] = capo_ecs.types.cluster_settings._deserialize_aws_json_1_1(
             data["settings"]
         )
     if data.get("capacityProviders") is not None:
         import capo_ecs.types.string_list
 
-        out["capacity_providers"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
-            data["capacityProviders"]
+        out["capacity_providers"] = (
+            capo_ecs.types.string_list._deserialize_aws_json_1_1(
+                data["capacityProviders"]
+            )
         )
     if data.get("defaultCapacityProviderStrategy") is not None:
         import capo_ecs.types.capacity_provider_strategy
 
         out["default_capacity_provider_strategy"] = (
-            capo_ecs.types.capacity_provider_strategy.deserialize_aws_json_1_1(
+            capo_ecs.types.capacity_provider_strategy._deserialize_aws_json_1_1(
                 data["defaultCapacityProviderStrategy"]
             )
         )
     if data.get("attachments") is not None:
         import capo_ecs.types.attachments
 
-        out["attachments"] = capo_ecs.types.attachments.deserialize_aws_json_1_1(
+        out["attachments"] = capo_ecs.types.attachments._deserialize_aws_json_1_1(
             data["attachments"]
         )
     if data.get("attachmentsStatus") is not None:
@@ -135,7 +137,7 @@ def deserialize_aws_json_1_1(data: dict) -> Cluster:
         import capo_ecs.types.cluster_service_connect_defaults
 
         out["service_connect_defaults"] = (
-            capo_ecs.types.cluster_service_connect_defaults.deserialize_aws_json_1_1(
+            capo_ecs.types.cluster_service_connect_defaults._deserialize_aws_json_1_1(
                 data["serviceConnectDefaults"]
             )
         )

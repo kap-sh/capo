@@ -44,14 +44,14 @@ class FindingDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingDetail:
+def _deserialize_json(data: dict) -> FindingDetail:
     out: FindingDetail = {}  # type: ignore[typeddict-item]
     if data.get("findingArn") is not None:
         out["finding_arn"] = data["findingArn"]
     if data.get("cisaData") is not None:
         import capo_inspector2.types.cisa_data
 
-        out["cisa_data"] = capo_inspector2.types.cisa_data.deserialize_json(
+        out["cisa_data"] = capo_inspector2.types.cisa_data._deserialize_json(
             data["cisaData"]
         )
     if data.get("riskScore") is not None:
@@ -59,22 +59,22 @@ def deserialize_json(data: dict) -> FindingDetail:
     if data.get("evidences") is not None:
         import capo_inspector2.types.evidence_list
 
-        out["evidences"] = capo_inspector2.types.evidence_list.deserialize_json(
+        out["evidences"] = capo_inspector2.types.evidence_list._deserialize_json(
             data["evidences"]
         )
     if data.get("ttps") is not None:
         import capo_inspector2.types.ttps
 
-        out["ttps"] = capo_inspector2.types.ttps.deserialize_json(data["ttps"])
+        out["ttps"] = capo_inspector2.types.ttps._deserialize_json(data["ttps"])
     if data.get("tools") is not None:
         import capo_inspector2.types.tools
 
-        out["tools"] = capo_inspector2.types.tools.deserialize_json(data["tools"])
+        out["tools"] = capo_inspector2.types.tools._deserialize_json(data["tools"])
     if data.get("exploitObserved") is not None:
         import capo_inspector2.types.exploit_observed
 
         out["exploit_observed"] = (
-            capo_inspector2.types.exploit_observed.deserialize_json(
+            capo_inspector2.types.exploit_observed._deserialize_json(
                 data["exploitObserved"]
             )
         )
@@ -82,14 +82,14 @@ def deserialize_json(data: dict) -> FindingDetail:
         import capo_inspector2.types.vulnerability_reference_urls
 
         out["reference_urls"] = (
-            capo_inspector2.types.vulnerability_reference_urls.deserialize_json(
+            capo_inspector2.types.vulnerability_reference_urls._deserialize_json(
                 data["referenceUrls"]
             )
         )
     if data.get("cwes") is not None:
         import capo_inspector2.types.cwes
 
-        out["cwes"] = capo_inspector2.types.cwes.deserialize_json(data["cwes"])
+        out["cwes"] = capo_inspector2.types.cwes._deserialize_json(data["cwes"])
     if data.get("epssScore") is not None:
         out["epss_score"] = float(data["epssScore"])
     return out

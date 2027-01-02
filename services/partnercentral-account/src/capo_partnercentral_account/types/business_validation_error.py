@@ -16,7 +16,7 @@ class BusinessValidationError(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BusinessValidationError:
+def _deserialize_aws_json_1_0(data: dict) -> BusinessValidationError:
     out: BusinessValidationError = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessValidationError:
         import capo_partnercentral_account.types.business_validation_code
 
         out["code"] = (
-            capo_partnercentral_account.types.business_validation_code.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_validation_code._deserialize_aws_json_1_0(
                 data["Code"]
             )
         )

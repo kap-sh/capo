@@ -45,5 +45,5 @@ EphemerisErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> EphemerisErrorCode:
+def _deserialize_json(data: str) -> EphemerisErrorCode:
     return cast(EphemerisErrorCode, data)

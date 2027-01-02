@@ -27,13 +27,13 @@ class CreateCodeReviewRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCodeReviewRequest) -> dict:
+def _serialize_json(value: CreateCodeReviewRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["RepositoryAssociationArn"] = value["repository_association_arn"]
     import capo_codeguru_reviewer.types.code_review_type
 
-    out["Type"] = capo_codeguru_reviewer.types.code_review_type.serialize_json(
+    out["Type"] = capo_codeguru_reviewer.types.code_review_type._serialize_json(
         value["type"]
     )
     if "client_request_token" in value:

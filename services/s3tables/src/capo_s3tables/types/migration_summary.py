@@ -40,7 +40,7 @@ class MigrationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MigrationSummary:
+def _deserialize_json(data: dict) -> MigrationSummary:
     out: MigrationSummary = {}  # type: ignore[typeddict-item]
     if data.get("migrationId") is not None:
         out["migration_id"] = data["migrationId"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> MigrationSummary:
     if data.get("type") is not None:
         import capo_s3tables.types.migration_type
 
-        out["type"] = capo_s3tables.types.migration_type.deserialize_json(data["type"])
+        out["type"] = capo_s3tables.types.migration_type._deserialize_json(data["type"])
     else:
         import typing
 
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> MigrationSummary:
     if data.get("state") is not None:
         import capo_s3tables.types.migration_state
 
-        out["state"] = capo_s3tables.types.migration_state.deserialize_json(
+        out["state"] = capo_s3tables.types.migration_state._deserialize_json(
             data["state"]
         )
     else:

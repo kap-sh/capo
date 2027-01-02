@@ -17,7 +17,7 @@ class RcsRequestLocationAction(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RcsRequestLocationAction) -> dict:
+def _serialize_aws_json_1_0(value: RcsRequestLocationAction) -> dict:
     out: dict = {}
     out["Text"] = value["text"]
     out["PostbackData"] = value["postback_data"]

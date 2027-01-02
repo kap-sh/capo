@@ -21,7 +21,7 @@ class DnsOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DnsOptions) -> dict:
+def _serialize_json(value: DnsOptions) -> dict:
     out: dict = {}
     if "private_dns_preference" in value:
         out["privateDnsPreference"] = value["private_dns_preference"]
@@ -29,14 +29,14 @@ def serialize_json(value: DnsOptions) -> dict:
         import capo_vpc_lattice.types.private_dns_specified_domains_list
 
         out["privateDnsSpecifiedDomains"] = (
-            capo_vpc_lattice.types.private_dns_specified_domains_list.serialize_json(
+            capo_vpc_lattice.types.private_dns_specified_domains_list._serialize_json(
                 value["private_dns_specified_domains"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DnsOptions:
+def _deserialize_json(data: dict) -> DnsOptions:
     out: DnsOptions = {}  # type: ignore[typeddict-item]
     if data.get("privateDnsPreference") is not None:
         out["private_dns_preference"] = data["privateDnsPreference"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> DnsOptions:
         import capo_vpc_lattice.types.private_dns_specified_domains_list
 
         out["private_dns_specified_domains"] = (
-            capo_vpc_lattice.types.private_dns_specified_domains_list.deserialize_json(
+            capo_vpc_lattice.types.private_dns_specified_domains_list._deserialize_json(
                 data["privateDnsSpecifiedDomains"]
             )
         )

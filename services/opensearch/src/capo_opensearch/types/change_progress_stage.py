@@ -27,7 +27,7 @@ class ChangeProgressStage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChangeProgressStage:
+def _deserialize_json(data: dict) -> ChangeProgressStage:
     out: ChangeProgressStage = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> ChangeProgressStage:
     if data.get("LastUpdated") is not None:
         import capo_opensearch.types.last_updated
 
-        out["last_updated"] = capo_opensearch.types.last_updated.deserialize_json(
+        out["last_updated"] = capo_opensearch.types.last_updated._deserialize_json(
             data["LastUpdated"]
         )
     return out

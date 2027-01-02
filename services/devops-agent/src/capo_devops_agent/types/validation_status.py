@@ -11,9 +11,9 @@ ValidationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidationStatus) -> str:
+def _serialize_json(value: ValidationStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ValidationStatus:
+def _deserialize_json(data: str) -> ValidationStatus:
     return cast(ValidationStatus, data)

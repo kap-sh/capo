@@ -12,21 +12,21 @@ JwtValidationActionAdditionalClaimFormatEnum: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: JwtValidationActionAdditionalClaimFormatEnum) -> str:
+def _to_query_text(value: JwtValidationActionAdditionalClaimFormatEnum) -> str:
     return value
 
 
-def from_query_text(text: str) -> JwtValidationActionAdditionalClaimFormatEnum:
+def _from_query_text(text: str) -> JwtValidationActionAdditionalClaimFormatEnum:
     return cast(JwtValidationActionAdditionalClaimFormatEnum, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: JwtValidationActionAdditionalClaimFormatEnum,
     pairs: list[tuple[str, str]],
     prefix: str,
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> JwtValidationActionAdditionalClaimFormatEnum:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> JwtValidationActionAdditionalClaimFormatEnum:
+    return _from_query_text(el.text or "")

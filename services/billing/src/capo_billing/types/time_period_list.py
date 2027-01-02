@@ -11,7 +11,7 @@ TimePeriodList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> TimePeriodList:
+def _deserialize_aws_json_1_0(data: list) -> TimePeriodList:
     import capo_billing.types.enterprise_support_time_period
 
     out: TimePeriodList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> TimePeriodList:
         if item is None:
             continue
         out.append(
-            capo_billing.types.enterprise_support_time_period.deserialize_aws_json_1_0(
+            capo_billing.types.enterprise_support_time_period._deserialize_aws_json_1_0(
                 item
             )
         )

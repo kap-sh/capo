@@ -7,9 +7,9 @@ InstrumentBalanceToken: TypeAlias = Literal["USDC",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstrumentBalanceToken) -> str:
+def _serialize_json(value: InstrumentBalanceToken) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InstrumentBalanceToken:
+def _deserialize_json(data: str) -> InstrumentBalanceToken:
     return cast(InstrumentBalanceToken, data)

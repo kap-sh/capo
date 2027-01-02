@@ -9,9 +9,9 @@ ApplyTimeOf: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplyTimeOf) -> str:
+def _serialize_json(value: ApplyTimeOf) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ApplyTimeOf:
+def _deserialize_json(data: str) -> ApplyTimeOf:
     return cast(ApplyTimeOf, data)

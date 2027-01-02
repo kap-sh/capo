@@ -26,7 +26,7 @@ class DescribeIdentityProviderConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeIdentityProviderConfigurationResponse:
     out: DescribeIdentityProviderConfigurationResponse = {}  # type: ignore[typeddict-item]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(
         import capo_workmail.types.identity_provider_authentication_mode
 
         out["authentication_mode"] = (
-            capo_workmail.types.identity_provider_authentication_mode.deserialize_aws_json_1_1(
+            capo_workmail.types.identity_provider_authentication_mode._deserialize_aws_json_1_1(
                 data["AuthenticationMode"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(
         import capo_workmail.types.identity_center_configuration
 
         out["identity_center_configuration"] = (
-            capo_workmail.types.identity_center_configuration.deserialize_aws_json_1_1(
+            capo_workmail.types.identity_center_configuration._deserialize_aws_json_1_1(
                 data["IdentityCenterConfiguration"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(
         import capo_workmail.types.personal_access_token_configuration
 
         out["personal_access_token_configuration"] = (
-            capo_workmail.types.personal_access_token_configuration.deserialize_aws_json_1_1(
+            capo_workmail.types.personal_access_token_configuration._deserialize_aws_json_1_1(
                 data["PersonalAccessTokenConfiguration"]
             )
         )

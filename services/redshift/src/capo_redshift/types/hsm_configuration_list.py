@@ -13,19 +13,19 @@ HsmConfigurationList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> HsmConfigurationList:
+def _deserialize_query(el: Element) -> HsmConfigurationList:
     import capo_redshift.types.hsm_configuration
 
     out: HsmConfigurationList = []
     for child in el.findall("HsmConfiguration"):
-        out.append(capo_redshift.types.hsm_configuration.deserialize_query(child))
+        out.append(capo_redshift.types.hsm_configuration._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> HsmConfigurationList:
+def _deserialize_query_flat(parent: Element, tag: str) -> HsmConfigurationList:
     import capo_redshift.types.hsm_configuration
 
     out: HsmConfigurationList = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.hsm_configuration.deserialize_query(child))
+        out.append(capo_redshift.types.hsm_configuration._deserialize_query(child))
     return out

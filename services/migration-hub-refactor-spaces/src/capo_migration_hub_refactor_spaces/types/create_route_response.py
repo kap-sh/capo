@@ -65,7 +65,7 @@ class CreateRouteResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateRouteResponse:
+def _deserialize_json(data: dict) -> CreateRouteResponse:
     out: CreateRouteResponse = {}  # type: ignore[typeddict-item]
     if data.get("RouteId") is not None:
         out["route_id"] = data["RouteId"]
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> CreateRouteResponse:
         import capo_migration_hub_refactor_spaces.types.uri_path_route_input
 
         out["uri_path_route"] = (
-            capo_migration_hub_refactor_spaces.types.uri_path_route_input.deserialize_json(
+            capo_migration_hub_refactor_spaces.types.uri_path_route_input._deserialize_json(
                 data["UriPathRoute"]
             )
         )
@@ -94,14 +94,16 @@ def deserialize_json(data: dict) -> CreateRouteResponse:
     if data.get("Tags") is not None:
         import capo_migration_hub_refactor_spaces.types.tag_map
 
-        out["tags"] = capo_migration_hub_refactor_spaces.types.tag_map.deserialize_json(
-            data["Tags"]
+        out["tags"] = (
+            capo_migration_hub_refactor_spaces.types.tag_map._deserialize_json(
+                data["Tags"]
+            )
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_migration_hub_refactor_spaces.types.timestamp
 
         out["last_updated_time"] = (
-            capo_migration_hub_refactor_spaces.types.timestamp.deserialize_json(
+            capo_migration_hub_refactor_spaces.types.timestamp._deserialize_json(
                 data["LastUpdatedTime"]
             )
         )
@@ -109,14 +111,14 @@ def deserialize_json(data: dict) -> CreateRouteResponse:
         import capo_migration_hub_refactor_spaces.types.timestamp
 
         out["created_time"] = (
-            capo_migration_hub_refactor_spaces.types.timestamp.deserialize_json(
+            capo_migration_hub_refactor_spaces.types.timestamp._deserialize_json(
                 data["CreatedTime"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateRouteResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateRouteResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

@@ -32,7 +32,7 @@ class UpdateServiceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateServiceRequest) -> dict:
+def _serialize_json(value: UpdateServiceRequest) -> dict:
     out: dict = {}
     if "certificate_arn" in value:
         out["certificateArn"] = value["certificate_arn"]

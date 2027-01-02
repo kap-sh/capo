@@ -21,12 +21,12 @@ class AssociateAccessPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateAccessPolicyRequest) -> dict:
+def _serialize_json(value: AssociateAccessPolicyRequest) -> dict:
     out: dict = {}
     out["policyArn"] = value["policy_arn"]
     import capo_eks.types.access_scope
 
-    out["accessScope"] = capo_eks.types.access_scope.serialize_json(
+    out["accessScope"] = capo_eks.types.access_scope._serialize_json(
         value["access_scope"]
     )
     return out

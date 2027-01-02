@@ -30,7 +30,7 @@ class RetrieveMemoryRecordsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrieveMemoryRecordsInput) -> dict:
+def _serialize_json(value: RetrieveMemoryRecordsInput) -> dict:
     out: dict = {}
     if "namespace" in value:
         out["namespace"] = value["namespace"]
@@ -38,8 +38,10 @@ def serialize_json(value: RetrieveMemoryRecordsInput) -> dict:
         out["namespacePath"] = value["namespace_path"]
     import capo_bedrock_agentcore.types.search_criteria
 
-    out["searchCriteria"] = capo_bedrock_agentcore.types.search_criteria.serialize_json(
-        value["search_criteria"]
+    out["searchCriteria"] = (
+        capo_bedrock_agentcore.types.search_criteria._serialize_json(
+            value["search_criteria"]
+        )
     )
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
@@ -48,13 +50,13 @@ def serialize_json(value: RetrieveMemoryRecordsInput) -> dict:
     return out
 
 
-def redact_sensitive(value: RetrieveMemoryRecordsInput) -> dict[str, Any]:
+def _redact_sensitive(value: RetrieveMemoryRecordsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "search_criteria" in value:
         import capo_bedrock_agentcore.types.search_criteria
 
         out["search_criteria"] = (
-            capo_bedrock_agentcore.types.search_criteria.redact_sensitive(
+            capo_bedrock_agentcore.types.search_criteria._redact_sensitive(
                 value["search_criteria"]
             )
         )

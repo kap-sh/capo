@@ -19,7 +19,7 @@ class ListRecommendersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRecommendersResponse:
+def _deserialize_json(data: dict) -> ListRecommendersResponse:
     out: ListRecommendersResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,20 +27,20 @@ def deserialize_json(data: dict) -> ListRecommendersResponse:
         import capo_customer_profiles.types.recommender_summary_list
 
         out["recommenders"] = (
-            capo_customer_profiles.types.recommender_summary_list.deserialize_json(
+            capo_customer_profiles.types.recommender_summary_list._deserialize_json(
                 data["Recommenders"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ListRecommendersResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListRecommendersResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "recommenders" in value:
         import capo_customer_profiles.types.recommender_summary_list
 
         out["recommenders"] = (
-            capo_customer_profiles.types.recommender_summary_list.redact_sensitive(
+            capo_customer_profiles.types.recommender_summary_list._redact_sensitive(
                 value["recommenders"]
             )
         )

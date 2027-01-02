@@ -8,6 +8,6 @@ class DeleteSecurityProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteSecurityProfileResponse:
+def _deserialize_json(data: dict) -> DeleteSecurityProfileResponse:
     out: DeleteSecurityProfileResponse = {}  # type: ignore[typeddict-item]
     return out

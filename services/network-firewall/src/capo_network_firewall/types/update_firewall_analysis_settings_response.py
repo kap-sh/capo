@@ -25,13 +25,13 @@ class UpdateFirewallAnalysisSettingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateFirewallAnalysisSettingsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateFirewallAnalysisSettingsResponse:
     out: UpdateFirewallAnalysisSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EnabledAnalysisTypes") is not None:
         import capo_network_firewall.types.enabled_analysis_types
 
         out["enabled_analysis_types"] = (
-            capo_network_firewall.types.enabled_analysis_types.deserialize_aws_json_1_0(
+            capo_network_firewall.types.enabled_analysis_types._deserialize_aws_json_1_0(
                 data["EnabledAnalysisTypes"]
             )
         )
@@ -45,13 +45,13 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateFirewallAnalysisSettingsRespon
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateFirewallAnalysisSettingsResponse:
+def _deserialize_cbor(data: dict) -> UpdateFirewallAnalysisSettingsResponse:
     out: UpdateFirewallAnalysisSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EnabledAnalysisTypes") is not None:
         import capo_network_firewall.types.enabled_analysis_types
 
         out["enabled_analysis_types"] = (
-            capo_network_firewall.types.enabled_analysis_types.deserialize_cbor(
+            capo_network_firewall.types.enabled_analysis_types._deserialize_cbor(
                 data["EnabledAnalysisTypes"]
             )
         )

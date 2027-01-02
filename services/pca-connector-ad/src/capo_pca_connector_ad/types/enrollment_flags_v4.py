@@ -17,7 +17,7 @@ class EnrollmentFlagsV4(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnrollmentFlagsV4) -> dict:
+def _serialize_json(value: EnrollmentFlagsV4) -> dict:
     out: dict = {}
     if "include_symmetric_algorithms" in value:
         out["IncludeSymmetricAlgorithms"] = value["include_symmetric_algorithms"]
@@ -36,7 +36,7 @@ def serialize_json(value: EnrollmentFlagsV4) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EnrollmentFlagsV4:
+def _deserialize_json(data: dict) -> EnrollmentFlagsV4:
     out: EnrollmentFlagsV4 = {}  # type: ignore[typeddict-item]
     if data.get("IncludeSymmetricAlgorithms") is not None:
         out["include_symmetric_algorithms"] = data["IncludeSymmetricAlgorithms"]

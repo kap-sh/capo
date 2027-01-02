@@ -33,7 +33,7 @@ class AssetBundleImportJobVPCConnectionOverrideParameters(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleImportJobVPCConnectionOverrideParameters) -> dict:
+def _serialize_json(value: AssetBundleImportJobVPCConnectionOverrideParameters) -> dict:
     out: dict = {}
     out["VPCConnectionId"] = value["vpc_connection_id"]
     if "name" in value:
@@ -41,21 +41,21 @@ def serialize_json(value: AssetBundleImportJobVPCConnectionOverrideParameters) -
     if "subnet_ids" in value:
         import capo_quicksight.types.subnet_id_list
 
-        out["SubnetIds"] = capo_quicksight.types.subnet_id_list.serialize_json(
+        out["SubnetIds"] = capo_quicksight.types.subnet_id_list._serialize_json(
             value["subnet_ids"]
         )
     if "security_group_ids" in value:
         import capo_quicksight.types.security_group_id_list
 
         out["SecurityGroupIds"] = (
-            capo_quicksight.types.security_group_id_list.serialize_json(
+            capo_quicksight.types.security_group_id_list._serialize_json(
                 value["security_group_ids"]
             )
         )
     if "dns_resolvers" in value:
         import capo_quicksight.types.dns_resolver_list
 
-        out["DnsResolvers"] = capo_quicksight.types.dns_resolver_list.serialize_json(
+        out["DnsResolvers"] = capo_quicksight.types.dns_resolver_list._serialize_json(
             value["dns_resolvers"]
         )
     if "role_arn" in value:
@@ -63,7 +63,9 @@ def serialize_json(value: AssetBundleImportJobVPCConnectionOverrideParameters) -
     return out
 
 
-def deserialize_json(data: dict) -> AssetBundleImportJobVPCConnectionOverrideParameters:
+def _deserialize_json(
+    data: dict,
+) -> AssetBundleImportJobVPCConnectionOverrideParameters:
     out: AssetBundleImportJobVPCConnectionOverrideParameters = {}  # type: ignore[typeddict-item]
     if data.get("VPCConnectionId") is not None:
         out["vpc_connection_id"] = data["VPCConnectionId"]
@@ -74,22 +76,24 @@ def deserialize_json(data: dict) -> AssetBundleImportJobVPCConnectionOverridePar
     if data.get("SubnetIds") is not None:
         import capo_quicksight.types.subnet_id_list
 
-        out["subnet_ids"] = capo_quicksight.types.subnet_id_list.deserialize_json(
+        out["subnet_ids"] = capo_quicksight.types.subnet_id_list._deserialize_json(
             data["SubnetIds"]
         )
     if data.get("SecurityGroupIds") is not None:
         import capo_quicksight.types.security_group_id_list
 
         out["security_group_ids"] = (
-            capo_quicksight.types.security_group_id_list.deserialize_json(
+            capo_quicksight.types.security_group_id_list._deserialize_json(
                 data["SecurityGroupIds"]
             )
         )
     if data.get("DnsResolvers") is not None:
         import capo_quicksight.types.dns_resolver_list
 
-        out["dns_resolvers"] = capo_quicksight.types.dns_resolver_list.deserialize_json(
-            data["DnsResolvers"]
+        out["dns_resolvers"] = (
+            capo_quicksight.types.dns_resolver_list._deserialize_json(
+                data["DnsResolvers"]
+            )
         )
     if data.get("RoleArn") is not None:
         out["role_arn"] = data["RoleArn"]

@@ -22,12 +22,14 @@ class CompleteResourceTokenAuthRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompleteResourceTokenAuthRequest) -> dict:
+def _serialize_json(value: CompleteResourceTokenAuthRequest) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.user_identifier
 
-    out["userIdentifier"] = capo_bedrock_agentcore.types.user_identifier.serialize_json(
-        value["user_identifier"]
+    out["userIdentifier"] = (
+        capo_bedrock_agentcore.types.user_identifier._serialize_json(
+            value["user_identifier"]
+        )
     )
     out["sessionUri"] = value["session_uri"]
     if "completion_code" in value:
@@ -35,13 +37,13 @@ def serialize_json(value: CompleteResourceTokenAuthRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CompleteResourceTokenAuthRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CompleteResourceTokenAuthRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_identifier" in value:
         import capo_bedrock_agentcore.types.user_identifier
 
         out["user_identifier"] = (
-            capo_bedrock_agentcore.types.user_identifier.redact_sensitive(
+            capo_bedrock_agentcore.types.user_identifier._redact_sensitive(
                 value["user_identifier"]
             )
         )

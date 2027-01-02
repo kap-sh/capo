@@ -17,12 +17,12 @@ class ListPublishingDestinationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPublishingDestinationsResponse:
+def _deserialize_json(data: dict) -> ListPublishingDestinationsResponse:
     out: ListPublishingDestinationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("destinations") is not None:
         import capo_guardduty.types.destinations
 
-        out["destinations"] = capo_guardduty.types.destinations.deserialize_json(
+        out["destinations"] = capo_guardduty.types.destinations._deserialize_json(
             data["destinations"]
         )
     if data.get("nextToken") is not None:

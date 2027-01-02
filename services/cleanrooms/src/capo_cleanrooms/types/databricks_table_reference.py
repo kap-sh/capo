@@ -26,7 +26,7 @@ class DatabricksTableReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatabricksTableReference) -> dict:
+def _serialize_json(value: DatabricksTableReference) -> dict:
     out: dict = {}
     out["schemaName"] = value["schema_name"]
     out["tableName"] = value["table_name"]
@@ -34,14 +34,14 @@ def serialize_json(value: DatabricksTableReference) -> dict:
     import capo_cleanrooms.types.databricks_connection_type
 
     out["connectionType"] = (
-        capo_cleanrooms.types.databricks_connection_type.serialize_json(
+        capo_cleanrooms.types.databricks_connection_type._serialize_json(
             value["connection_type"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> DatabricksTableReference:
+def _deserialize_json(data: dict) -> DatabricksTableReference:
     out: DatabricksTableReference = {}  # type: ignore[typeddict-item]
     if data.get("schemaName") is not None:
         out["schema_name"] = data["schemaName"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> DatabricksTableReference:
         import capo_cleanrooms.types.databricks_connection_type
 
         out["connection_type"] = (
-            capo_cleanrooms.types.databricks_connection_type.deserialize_json(
+            capo_cleanrooms.types.databricks_connection_type._deserialize_json(
                 data["connectionType"]
             )
         )

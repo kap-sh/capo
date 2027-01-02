@@ -11,7 +11,7 @@ __listOfListedGatewayInstance: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfListedGatewayInstance:
+def _deserialize_json(data: list) -> __listOfListedGatewayInstance:
     import capo_mediaconnect.types.listed_gateway_instance
 
     out: __listOfListedGatewayInstance = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> __listOfListedGatewayInstance:
         if item is None:
             continue
         out.append(
-            capo_mediaconnect.types.listed_gateway_instance.deserialize_json(item)
+            capo_mediaconnect.types.listed_gateway_instance._deserialize_json(item)
         )
     return out

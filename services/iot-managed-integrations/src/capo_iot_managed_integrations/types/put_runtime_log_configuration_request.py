@@ -19,12 +19,12 @@ class PutRuntimeLogConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutRuntimeLogConfigurationRequest) -> dict:
+def _serialize_json(value: PutRuntimeLogConfigurationRequest) -> dict:
     out: dict = {}
     import capo_iot_managed_integrations.types.runtime_log_configurations
 
     out["RuntimeLogConfigurations"] = (
-        capo_iot_managed_integrations.types.runtime_log_configurations.serialize_json(
+        capo_iot_managed_integrations.types.runtime_log_configurations._serialize_json(
             value["runtime_log_configurations"]
         )
     )

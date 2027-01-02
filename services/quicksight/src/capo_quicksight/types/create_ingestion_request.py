@@ -23,12 +23,12 @@ class CreateIngestionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIngestionRequest) -> dict:
+def _serialize_json(value: CreateIngestionRequest) -> dict:
     out: dict = {}
     if "ingestion_type" in value:
         import capo_quicksight.types.ingestion_type
 
-        out["IngestionType"] = capo_quicksight.types.ingestion_type.serialize_json(
+        out["IngestionType"] = capo_quicksight.types.ingestion_type._serialize_json(
             value["ingestion_type"]
         )
     return out

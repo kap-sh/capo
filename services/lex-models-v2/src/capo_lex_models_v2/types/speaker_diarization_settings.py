@@ -14,13 +14,13 @@ class SpeakerDiarizationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpeakerDiarizationSettings) -> dict:
+def _serialize_json(value: SpeakerDiarizationSettings) -> dict:
     out: dict = {}
     out["enabled"] = value.get("enabled", False)
     return out
 
 
-def deserialize_json(data: dict) -> SpeakerDiarizationSettings:
+def _deserialize_json(data: dict) -> SpeakerDiarizationSettings:
     out: SpeakerDiarizationSettings = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

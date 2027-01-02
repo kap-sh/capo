@@ -9,12 +9,12 @@ VcfVersionList: TypeAlias = list["capo_evs.types.vcf_version_info.VcfVersionInfo
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> VcfVersionList:
+def _deserialize_aws_json_1_0(data: list) -> VcfVersionList:
     import capo_evs.types.vcf_version_info
 
     out: VcfVersionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_evs.types.vcf_version_info.deserialize_aws_json_1_0(item))
+        out.append(capo_evs.types.vcf_version_info._deserialize_aws_json_1_0(item))
     return out

@@ -39,7 +39,7 @@ class CreateConnectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateConnectionRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateConnectionRequest) -> dict:
     out: dict = {}
     out["location"] = value["location"]
     out["bandwidth"] = value["bandwidth"]
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: CreateConnectionRequest) -> dict:
     if "tags" in value:
         import capo_direct_connect.types.tag_list
 
-        out["tags"] = capo_direct_connect.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_direct_connect.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "provider_name" in value:
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: CreateConnectionRequest) -> dict:
         import capo_direct_connect.types.request_billing_mode
 
         out["billingMode"] = (
-            capo_direct_connect.types.request_billing_mode.serialize_aws_json_1_1(
+            capo_direct_connect.types.request_billing_mode._serialize_aws_json_1_1(
                 value["billing_mode"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: CreateConnectionRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateConnectionRequest) -> dict:
+def _serialize_cbor(value: CreateConnectionRequest) -> dict:
     out: dict = {}
     out["location"] = value["location"]
     out["bandwidth"] = value["bandwidth"]
@@ -78,7 +78,7 @@ def serialize_cbor(value: CreateConnectionRequest) -> dict:
     if "tags" in value:
         import capo_direct_connect.types.tag_list
 
-        out["tags"] = capo_direct_connect.types.tag_list.serialize_cbor(value["tags"])
+        out["tags"] = capo_direct_connect.types.tag_list._serialize_cbor(value["tags"])
     if "provider_name" in value:
         out["providerName"] = value["provider_name"]
     if "request_mac_sec" in value:
@@ -87,7 +87,7 @@ def serialize_cbor(value: CreateConnectionRequest) -> dict:
         import capo_direct_connect.types.request_billing_mode
 
         out["billingMode"] = (
-            capo_direct_connect.types.request_billing_mode.serialize_cbor(
+            capo_direct_connect.types.request_billing_mode._serialize_cbor(
                 value["billing_mode"]
             )
         )

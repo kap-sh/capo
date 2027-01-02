@@ -19,28 +19,30 @@ class TriggerConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TriggerConfig) -> dict:
+def _serialize_json(value: TriggerConfig) -> dict:
     out: dict = {}
     import capo_appflow.types.trigger_type
 
-    out["triggerType"] = capo_appflow.types.trigger_type.serialize_json(
+    out["triggerType"] = capo_appflow.types.trigger_type._serialize_json(
         value["trigger_type"]
     )
     if "trigger_properties" in value:
         import capo_appflow.types.trigger_properties
 
-        out["triggerProperties"] = capo_appflow.types.trigger_properties.serialize_json(
-            value["trigger_properties"]
+        out["triggerProperties"] = (
+            capo_appflow.types.trigger_properties._serialize_json(
+                value["trigger_properties"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TriggerConfig:
+def _deserialize_json(data: dict) -> TriggerConfig:
     out: TriggerConfig = {}  # type: ignore[typeddict-item]
     if data.get("triggerType") is not None:
         import capo_appflow.types.trigger_type
 
-        out["trigger_type"] = capo_appflow.types.trigger_type.deserialize_json(
+        out["trigger_type"] = capo_appflow.types.trigger_type._deserialize_json(
             data["triggerType"]
         )
     else:
@@ -53,7 +55,7 @@ def deserialize_json(data: dict) -> TriggerConfig:
         import capo_appflow.types.trigger_properties
 
         out["trigger_properties"] = (
-            capo_appflow.types.trigger_properties.deserialize_json(
+            capo_appflow.types.trigger_properties._deserialize_json(
                 data["triggerProperties"]
             )
         )

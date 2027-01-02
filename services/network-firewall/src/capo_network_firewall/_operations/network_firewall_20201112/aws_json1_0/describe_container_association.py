@@ -40,19 +40,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerError":
-            raise capo_network_firewall.errors.internal_server_error.InternalServerError.from_aws_json_1_0(
+            raise capo_network_firewall.errors.internal_server_error.InternalServerError._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_network_firewall.errors.invalid_request_exception.InvalidRequestException.from_aws_json_1_0(
+            raise capo_network_firewall.errors.invalid_request_exception.InvalidRequestException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_network_firewall.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_0(
+            raise capo_network_firewall.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_network_firewall.errors.throttling_exception.ThrottlingException.from_aws_json_1_0(
+            raise capo_network_firewall.errors.throttling_exception.ThrottlingException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -62,7 +62,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_network_firewall.types.describe_container_association_response.DescribeContainerAssociationResponse:
-    out: capo_network_firewall.types.describe_container_association_response.DescribeContainerAssociationResponse = capo_network_firewall.types.describe_container_association_response.deserialize_aws_json_1_0(
+    out: capo_network_firewall.types.describe_container_association_response.DescribeContainerAssociationResponse = capo_network_firewall.types.describe_container_association_response._deserialize_aws_json_1_0(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -71,7 +71,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_network_firewall.types.describe_container_association_response.DescribeContainerAssociationResponse:
-    out: capo_network_firewall.types.describe_container_association_response.DescribeContainerAssociationResponse = capo_network_firewall.types.describe_container_association_response.deserialize_aws_json_1_0(
+    out: capo_network_firewall.types.describe_container_association_response.DescribeContainerAssociationResponse = capo_network_firewall.types.describe_container_association_response._deserialize_aws_json_1_0(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -122,7 +122,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "NetworkFirewall_20201112.DescribeContainerAssociation"
     body: bytes | None = json.dumps(
-        capo_network_firewall.types.describe_container_association_request.serialize_aws_json_1_0(
+        capo_network_firewall.types.describe_container_association_request._serialize_aws_json_1_0(
             input_
         ),
         allow_nan=False,

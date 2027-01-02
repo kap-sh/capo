@@ -24,7 +24,7 @@ class UpdateEnvironmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEnvironmentRequest) -> dict:
+def _serialize_json(value: UpdateEnvironmentRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -33,7 +33,7 @@ def serialize_json(value: UpdateEnvironmentRequest) -> dict:
     if "monitors" in value:
         import capo_appconfig.types.monitor_list
 
-        out["Monitors"] = capo_appconfig.types.monitor_list.serialize_json(
+        out["Monitors"] = capo_appconfig.types.monitor_list._serialize_json(
             value["monitors"]
         )
     return out

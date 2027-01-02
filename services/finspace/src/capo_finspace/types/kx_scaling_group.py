@@ -42,7 +42,7 @@ class KxScalingGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KxScalingGroup:
+def _deserialize_json(data: dict) -> KxScalingGroup:
     out: KxScalingGroup = {}  # type: ignore[typeddict-item]
     if data.get("scalingGroupName") is not None:
         out["scaling_group_name"] = data["scalingGroupName"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> KxScalingGroup:
     if data.get("clusters") is not None:
         import capo_finspace.types.kx_cluster_name_list
 
-        out["clusters"] = capo_finspace.types.kx_cluster_name_list.deserialize_json(
+        out["clusters"] = capo_finspace.types.kx_cluster_name_list._deserialize_json(
             data["clusters"]
         )
     if data.get("availabilityZoneId") is not None:
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> KxScalingGroup:
     if data.get("status") is not None:
         import capo_finspace.types.kx_scaling_group_status
 
-        out["status"] = capo_finspace.types.kx_scaling_group_status.deserialize_json(
+        out["status"] = capo_finspace.types.kx_scaling_group_status._deserialize_json(
             data["status"]
         )
     if data.get("statusReason") is not None:
@@ -67,13 +67,15 @@ def deserialize_json(data: dict) -> KxScalingGroup:
     if data.get("lastModifiedTimestamp") is not None:
         import capo_finspace.types.timestamp
 
-        out["last_modified_timestamp"] = capo_finspace.types.timestamp.deserialize_json(
-            data["lastModifiedTimestamp"]
+        out["last_modified_timestamp"] = (
+            capo_finspace.types.timestamp._deserialize_json(
+                data["lastModifiedTimestamp"]
+            )
         )
     if data.get("createdTimestamp") is not None:
         import capo_finspace.types.timestamp
 
-        out["created_timestamp"] = capo_finspace.types.timestamp.deserialize_json(
+        out["created_timestamp"] = capo_finspace.types.timestamp._deserialize_json(
             data["createdTimestamp"]
         )
     return out

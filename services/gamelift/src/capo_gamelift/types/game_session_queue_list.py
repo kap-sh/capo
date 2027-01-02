@@ -11,7 +11,7 @@ GameSessionQueueList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> GameSessionQueueList:
+def _deserialize_aws_json_1_1(data: list) -> GameSessionQueueList:
     import capo_gamelift.types.game_session_queue
 
     out: GameSessionQueueList = []
@@ -19,26 +19,26 @@ def deserialize_aws_json_1_1(data: list) -> GameSessionQueueList:
         if item is None:
             continue
         out.append(
-            capo_gamelift.types.game_session_queue.deserialize_aws_json_1_1(item)
+            capo_gamelift.types.game_session_queue._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> GameSessionQueueList:
+def _deserialize_cbor(data: list) -> GameSessionQueueList:
     import capo_gamelift.types.game_session_queue
 
     out: GameSessionQueueList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_gamelift.types.game_session_queue.deserialize_cbor(item))
+        out.append(capo_gamelift.types.game_session_queue._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: GameSessionQueueList) -> list[Any]:
+def _redact_sensitive(value: GameSessionQueueList) -> list[Any]:
     import capo_gamelift.types.game_session_queue
 
     return [
-        capo_gamelift.types.game_session_queue.redact_sensitive(item) for item in value
+        capo_gamelift.types.game_session_queue._redact_sensitive(item) for item in value
     ]

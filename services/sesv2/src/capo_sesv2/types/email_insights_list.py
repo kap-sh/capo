@@ -9,18 +9,18 @@ EmailInsightsList: TypeAlias = list["capo_sesv2.types.email_insights.EmailInsigh
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EmailInsightsList:
+def _deserialize_json(data: list) -> EmailInsightsList:
     import capo_sesv2.types.email_insights
 
     out: EmailInsightsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sesv2.types.email_insights.deserialize_json(item))
+        out.append(capo_sesv2.types.email_insights._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: EmailInsightsList) -> list[Any]:
+def _redact_sensitive(value: EmailInsightsList) -> list[Any]:
     import capo_sesv2.types.email_insights
 
-    return [capo_sesv2.types.email_insights.redact_sensitive(item) for item in value]
+    return [capo_sesv2.types.email_insights._redact_sensitive(item) for item in value]

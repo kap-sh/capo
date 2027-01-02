@@ -73,20 +73,20 @@ class RequestSpotLaunchSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: RequestSpotLaunchSpecification, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "security_group_ids" in value:
         import capo_ec2.types.request_spot_launch_specification_security_group_id_list
 
-        capo_ec2.types.request_spot_launch_specification_security_group_id_list.serialize_ec2_query(
+        capo_ec2.types.request_spot_launch_specification_security_group_id_list._serialize_ec2_query(
             value["security_group_ids"], pairs, f"{key_prefix}SecurityGroupId"
         )
     if "security_groups" in value:
         import capo_ec2.types.request_spot_launch_specification_security_group_list
 
-        capo_ec2.types.request_spot_launch_specification_security_group_list.serialize_ec2_query(
+        capo_ec2.types.request_spot_launch_specification_security_group_list._serialize_ec2_query(
             value["security_groups"], pairs, f"{key_prefix}SecurityGroup"
         )
     if "addressing_type" in value:
@@ -94,7 +94,7 @@ def serialize_ec2_query(
     if "block_device_mappings" in value:
         import capo_ec2.types.block_device_mapping_list
 
-        capo_ec2.types.block_device_mapping_list.serialize_ec2_query(
+        capo_ec2.types.block_device_mapping_list._serialize_ec2_query(
             value["block_device_mappings"], pairs, f"{key_prefix}BlockDeviceMapping"
         )
     if "ebs_optimized" in value:
@@ -104,7 +104,7 @@ def serialize_ec2_query(
     if "iam_instance_profile" in value:
         import capo_ec2.types.iam_instance_profile_specification
 
-        capo_ec2.types.iam_instance_profile_specification.serialize_ec2_query(
+        capo_ec2.types.iam_instance_profile_specification._serialize_ec2_query(
             value["iam_instance_profile"], pairs, f"{key_prefix}IamInstanceProfile"
         )
     if "image_id" in value:
@@ -112,7 +112,7 @@ def serialize_ec2_query(
     if "instance_type" in value:
         import capo_ec2.types.instance_type
 
-        capo_ec2.types.instance_type.serialize_ec2_query(
+        capo_ec2.types.instance_type._serialize_ec2_query(
             value["instance_type"], pairs, f"{key_prefix}InstanceType"
         )
     if "kernel_id" in value:
@@ -122,19 +122,19 @@ def serialize_ec2_query(
     if "monitoring" in value:
         import capo_ec2.types.run_instances_monitoring_enabled
 
-        capo_ec2.types.run_instances_monitoring_enabled.serialize_ec2_query(
+        capo_ec2.types.run_instances_monitoring_enabled._serialize_ec2_query(
             value["monitoring"], pairs, f"{key_prefix}Monitoring"
         )
     if "network_interfaces" in value:
         import capo_ec2.types.instance_network_interface_specification_list
 
-        capo_ec2.types.instance_network_interface_specification_list.serialize_ec2_query(
+        capo_ec2.types.instance_network_interface_specification_list._serialize_ec2_query(
             value["network_interfaces"], pairs, f"{key_prefix}NetworkInterface"
         )
     if "placement" in value:
         import capo_ec2.types.spot_placement
 
-        capo_ec2.types.spot_placement.serialize_ec2_query(
+        capo_ec2.types.spot_placement._serialize_ec2_query(
             value["placement"], pairs, f"{key_prefix}Placement"
         )
     if "ramdisk_id" in value:
@@ -145,7 +145,7 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}UserData", str(value["user_data"])))
 
 
-def redact_sensitive(value: RequestSpotLaunchSpecification) -> dict[str, Any]:
+def _redact_sensitive(value: RequestSpotLaunchSpecification) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_data" in value:
         out["user_data"] = "*** Sensitive Data Redacted ***"

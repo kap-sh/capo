@@ -22,12 +22,12 @@ class NetworkReachabilityDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkReachabilityDetails:
+def _deserialize_json(data: dict) -> NetworkReachabilityDetails:
     out: NetworkReachabilityDetails = {}  # type: ignore[typeddict-item]
     if data.get("openPortRange") is not None:
         import capo_inspector2.types.port_range
 
-        out["open_port_range"] = capo_inspector2.types.port_range.deserialize_json(
+        out["open_port_range"] = capo_inspector2.types.port_range._deserialize_json(
             data["openPortRange"]
         )
     else:
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> NetworkReachabilityDetails:
     if data.get("networkPath") is not None:
         import capo_inspector2.types.network_path
 
-        out["network_path"] = capo_inspector2.types.network_path.deserialize_json(
+        out["network_path"] = capo_inspector2.types.network_path._deserialize_json(
             data["networkPath"]
         )
     else:

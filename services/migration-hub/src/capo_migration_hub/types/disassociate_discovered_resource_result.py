@@ -8,6 +8,6 @@ class DisassociateDiscoveredResourceResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DisassociateDiscoveredResourceResult:
+def _deserialize_aws_json_1_1(data: dict) -> DisassociateDiscoveredResourceResult:
     out: DisassociateDiscoveredResourceResult = {}  # type: ignore[typeddict-item]
     return out

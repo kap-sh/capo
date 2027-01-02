@@ -47,13 +47,13 @@ class AdministrativeAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AdministrativeAction:
+def _deserialize_aws_json_1_1(data: dict) -> AdministrativeAction:
     out: AdministrativeAction = {}  # type: ignore[typeddict-item]
     if data.get("AdministrativeActionType") is not None:
         import capo_fsx.types.administrative_action_type
 
         out["administrative_action_type"] = (
-            capo_fsx.types.administrative_action_type.deserialize_aws_json_1_1(
+            capo_fsx.types.administrative_action_type._deserialize_aws_json_1_1(
                 data["AdministrativeActionType"]
             )
         )
@@ -62,18 +62,18 @@ def deserialize_aws_json_1_1(data: dict) -> AdministrativeAction:
     if data.get("RequestTime") is not None:
         import capo_fsx.types.request_time
 
-        out["request_time"] = capo_fsx.types.request_time.deserialize_aws_json_1_1(
+        out["request_time"] = capo_fsx.types.request_time._deserialize_aws_json_1_1(
             data["RequestTime"]
         )
     if data.get("Status") is not None:
         import capo_fsx.types.status
 
-        out["status"] = capo_fsx.types.status.deserialize_aws_json_1_1(data["Status"])
+        out["status"] = capo_fsx.types.status._deserialize_aws_json_1_1(data["Status"])
     if data.get("TargetFileSystemValues") is not None:
         import capo_fsx.types.file_system
 
         out["target_file_system_values"] = (
-            capo_fsx.types.file_system.deserialize_aws_json_1_1(
+            capo_fsx.types.file_system._deserialize_aws_json_1_1(
                 data["TargetFileSystemValues"]
             )
         )
@@ -81,21 +81,21 @@ def deserialize_aws_json_1_1(data: dict) -> AdministrativeAction:
         import capo_fsx.types.administrative_action_failure_details
 
         out["failure_details"] = (
-            capo_fsx.types.administrative_action_failure_details.deserialize_aws_json_1_1(
+            capo_fsx.types.administrative_action_failure_details._deserialize_aws_json_1_1(
                 data["FailureDetails"]
             )
         )
     if data.get("TargetVolumeValues") is not None:
         import capo_fsx.types.volume
 
-        out["target_volume_values"] = capo_fsx.types.volume.deserialize_aws_json_1_1(
+        out["target_volume_values"] = capo_fsx.types.volume._deserialize_aws_json_1_1(
             data["TargetVolumeValues"]
         )
     if data.get("TargetSnapshotValues") is not None:
         import capo_fsx.types.snapshot
 
         out["target_snapshot_values"] = (
-            capo_fsx.types.snapshot.deserialize_aws_json_1_1(
+            capo_fsx.types.snapshot._deserialize_aws_json_1_1(
                 data["TargetSnapshotValues"]
             )
         )
@@ -108,24 +108,24 @@ def deserialize_aws_json_1_1(data: dict) -> AdministrativeAction:
     return out
 
 
-def redact_sensitive(value: AdministrativeAction) -> dict[str, Any]:
+def _redact_sensitive(value: AdministrativeAction) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "target_file_system_values" in value:
         import capo_fsx.types.file_system
 
-        out["target_file_system_values"] = capo_fsx.types.file_system.redact_sensitive(
+        out["target_file_system_values"] = capo_fsx.types.file_system._redact_sensitive(
             value["target_file_system_values"]
         )
     if "target_volume_values" in value:
         import capo_fsx.types.volume
 
-        out["target_volume_values"] = capo_fsx.types.volume.redact_sensitive(
+        out["target_volume_values"] = capo_fsx.types.volume._redact_sensitive(
             value["target_volume_values"]
         )
     if "target_snapshot_values" in value:
         import capo_fsx.types.snapshot
 
-        out["target_snapshot_values"] = capo_fsx.types.snapshot.redact_sensitive(
+        out["target_snapshot_values"] = capo_fsx.types.snapshot._redact_sensitive(
             value["target_snapshot_values"]
         )
     return out

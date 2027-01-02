@@ -19,7 +19,7 @@ class AwsDynamoDbTableStreamSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsDynamoDbTableStreamSpecification) -> dict:
+def _serialize_json(value: AwsDynamoDbTableStreamSpecification) -> dict:
     out: dict = {}
     if "stream_enabled" in value:
         out["StreamEnabled"] = value["stream_enabled"]
@@ -28,7 +28,7 @@ def serialize_json(value: AwsDynamoDbTableStreamSpecification) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsDynamoDbTableStreamSpecification:
+def _deserialize_json(data: dict) -> AwsDynamoDbTableStreamSpecification:
     out: AwsDynamoDbTableStreamSpecification = {}  # type: ignore[typeddict-item]
     if data.get("StreamEnabled") is not None:
         out["stream_enabled"] = data["StreamEnabled"]

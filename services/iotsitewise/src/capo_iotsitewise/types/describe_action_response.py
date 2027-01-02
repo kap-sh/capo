@@ -30,7 +30,7 @@ class DescribeActionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeActionResponse:
+def _deserialize_json(data: dict) -> DescribeActionResponse:
     out: DescribeActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("actionId") is not None:
         out["action_id"] = data["actionId"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> DescribeActionResponse:
         import capo_iotsitewise.types.target_resource
 
         out["target_resource"] = (
-            capo_iotsitewise.types.target_resource.deserialize_json(
+            capo_iotsitewise.types.target_resource._deserialize_json(
                 data["targetResource"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> DescribeActionResponse:
     if data.get("actionPayload") is not None:
         import capo_iotsitewise.types.action_payload
 
-        out["action_payload"] = capo_iotsitewise.types.action_payload.deserialize_json(
+        out["action_payload"] = capo_iotsitewise.types.action_payload._deserialize_json(
             data["actionPayload"]
         )
     else:
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> DescribeActionResponse:
     if data.get("executionTime") is not None:
         import capo_iotsitewise.types.timestamp
 
-        out["execution_time"] = capo_iotsitewise.types.timestamp.deserialize_json(
+        out["execution_time"] = capo_iotsitewise.types.timestamp._deserialize_json(
             data["executionTime"]
         )
     else:
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> DescribeActionResponse:
     if data.get("resolveTo") is not None:
         import capo_iotsitewise.types.resolve_to
 
-        out["resolve_to"] = capo_iotsitewise.types.resolve_to.deserialize_json(
+        out["resolve_to"] = capo_iotsitewise.types.resolve_to._deserialize_json(
             data["resolveTo"]
         )
     return out

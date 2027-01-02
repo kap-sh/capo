@@ -24,13 +24,13 @@ class SectionalElement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SectionalElement) -> dict:
+def _serialize_json(value: SectionalElement) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     if "position" in value:
         import capo_amplifyuibuilder.types.field_position
 
-        out["position"] = capo_amplifyuibuilder.types.field_position.serialize_json(
+        out["position"] = capo_amplifyuibuilder.types.field_position._serialize_json(
             value["position"]
         )
     if "text" in value:
@@ -44,7 +44,7 @@ def serialize_json(value: SectionalElement) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SectionalElement:
+def _deserialize_json(data: dict) -> SectionalElement:
     out: SectionalElement = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> SectionalElement:
     if data.get("position") is not None:
         import capo_amplifyuibuilder.types.field_position
 
-        out["position"] = capo_amplifyuibuilder.types.field_position.deserialize_json(
+        out["position"] = capo_amplifyuibuilder.types.field_position._deserialize_json(
             data["position"]
         )
     if data.get("text") is not None:

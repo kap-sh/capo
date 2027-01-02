@@ -27,12 +27,12 @@ class CodeConfigurationParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeConfigurationParameters) -> dict:
+def _serialize_json(value: CodeConfigurationParameters) -> dict:
     out: dict = {}
     if "code_type" in value:
         import capo_endusermessaging.types.code_type
 
-        out["codeType"] = capo_endusermessaging.types.code_type.serialize_json(
+        out["codeType"] = capo_endusermessaging.types.code_type._serialize_json(
             value["code_type"]
         )
     if "code_length" in value:
@@ -44,12 +44,12 @@ def serialize_json(value: CodeConfigurationParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CodeConfigurationParameters:
+def _deserialize_json(data: dict) -> CodeConfigurationParameters:
     out: CodeConfigurationParameters = {}  # type: ignore[typeddict-item]
     if data.get("codeType") is not None:
         import capo_endusermessaging.types.code_type
 
-        out["code_type"] = capo_endusermessaging.types.code_type.deserialize_json(
+        out["code_type"] = capo_endusermessaging.types.code_type._deserialize_json(
             data["codeType"]
         )
     if data.get("codeLength") is not None:

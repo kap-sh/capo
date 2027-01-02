@@ -26,7 +26,7 @@ class PreparedStatement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PreparedStatement:
+def _deserialize_json(data: dict) -> PreparedStatement:
     out: PreparedStatement = {}  # type: ignore[typeddict-item]
     if data.get("StatementName") is not None:
         out["statement_name"] = data["StatementName"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> PreparedStatement:
     if data.get("LastModifiedTime") is not None:
         import capo_athena.types.date
 
-        out["last_modified_time"] = capo_athena.types.date.deserialize_json(
+        out["last_modified_time"] = capo_athena.types.date._deserialize_json(
             data["LastModifiedTime"]
         )
     return out

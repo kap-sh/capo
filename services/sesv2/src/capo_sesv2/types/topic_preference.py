@@ -17,18 +17,18 @@ class TopicPreference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicPreference) -> dict:
+def _serialize_json(value: TopicPreference) -> dict:
     out: dict = {}
     out["TopicName"] = value["topic_name"]
     import capo_sesv2.types.subscription_status
 
-    out["SubscriptionStatus"] = capo_sesv2.types.subscription_status.serialize_json(
+    out["SubscriptionStatus"] = capo_sesv2.types.subscription_status._serialize_json(
         value["subscription_status"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> TopicPreference:
+def _deserialize_json(data: dict) -> TopicPreference:
     out: TopicPreference = {}  # type: ignore[typeddict-item]
     if data.get("TopicName") is not None:
         out["topic_name"] = data["TopicName"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> TopicPreference:
         import capo_sesv2.types.subscription_status
 
         out["subscription_status"] = (
-            capo_sesv2.types.subscription_status.deserialize_json(
+            capo_sesv2.types.subscription_status._deserialize_json(
                 data["SubscriptionStatus"]
             )
         )

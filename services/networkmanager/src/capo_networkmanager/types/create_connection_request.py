@@ -32,7 +32,7 @@ class CreateConnectionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConnectionRequest) -> dict:
+def _serialize_json(value: CreateConnectionRequest) -> dict:
     out: dict = {}
     out["DeviceId"] = value["device_id"]
     out["ConnectedDeviceId"] = value["connected_device_id"]
@@ -45,5 +45,5 @@ def serialize_json(value: CreateConnectionRequest) -> dict:
     if "tags" in value:
         import capo_networkmanager.types.tag_list
 
-        out["Tags"] = capo_networkmanager.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_networkmanager.types.tag_list._serialize_json(value["tags"])
     return out

@@ -11,9 +11,9 @@ ImportStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportStatus) -> str:
+def _serialize_aws_json_1_1(value: ImportStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ImportStatus:
+def _deserialize_aws_json_1_1(data: str) -> ImportStatus:
     return cast(ImportStatus, data)

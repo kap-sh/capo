@@ -11,13 +11,13 @@ TagSpecifications: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TagSpecifications) -> list:
+def _serialize_aws_json_1_0(value: TagSpecifications) -> list:
     import capo_workspaces_instances.types.tag_specification
 
     out: list = []
     for item in value:
         out.append(
-            capo_workspaces_instances.types.tag_specification.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.tag_specification._serialize_aws_json_1_0(
                 item
             )
         )
@@ -25,12 +25,12 @@ def serialize_aws_json_1_0(value: TagSpecifications) -> list:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TagSpecifications) -> list:
+def _serialize_cbor(value: TagSpecifications) -> list:
     import capo_workspaces_instances.types.tag_specification
 
     out: list = []
     for item in value:
         out.append(
-            capo_workspaces_instances.types.tag_specification.serialize_cbor(item)
+            capo_workspaces_instances.types.tag_specification._serialize_cbor(item)
         )
     return out

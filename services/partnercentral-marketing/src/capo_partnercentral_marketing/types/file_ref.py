@@ -17,7 +17,7 @@ class FileRef(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FileRef) -> dict:
+def _serialize_cbor(value: FileRef) -> dict:
     out: dict = {}
     out["S3Uri"] = value["s3_uri"]
     out["VersionId"] = value["version_id"]

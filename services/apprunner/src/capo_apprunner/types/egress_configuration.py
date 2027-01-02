@@ -19,12 +19,12 @@ class EgressConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EgressConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: EgressConfiguration) -> dict:
     out: dict = {}
     if "egress_type" in value:
         import capo_apprunner.types.egress_type
 
-        out["EgressType"] = capo_apprunner.types.egress_type.serialize_aws_json_1_0(
+        out["EgressType"] = capo_apprunner.types.egress_type._serialize_aws_json_1_0(
             value["egress_type"]
         )
     if "vpc_connector_arn" in value:
@@ -32,12 +32,12 @@ def serialize_aws_json_1_0(value: EgressConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> EgressConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> EgressConfiguration:
     out: EgressConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("EgressType") is not None:
         import capo_apprunner.types.egress_type
 
-        out["egress_type"] = capo_apprunner.types.egress_type.deserialize_aws_json_1_0(
+        out["egress_type"] = capo_apprunner.types.egress_type._deserialize_aws_json_1_0(
             data["EgressType"]
         )
     if data.get("VpcConnectorArn") is not None:

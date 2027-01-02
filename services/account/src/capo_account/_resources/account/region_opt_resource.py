@@ -70,7 +70,7 @@ class RegionOptResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisableRegion")
         )
         input_: capo_account.types.disable_region_request.DisableRegionRequest = {
@@ -121,7 +121,7 @@ class RegionOptResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("EnableRegion")
         )
         input_: capo_account.types.enable_region_request.EnableRegionRequest = {
@@ -173,7 +173,7 @@ class RegionOptResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetRegionOptStatus")
         )
         input_: capo_account.types.get_region_opt_status_request.GetRegionOptStatusRequest = {
@@ -231,7 +231,7 @@ class RegionOptResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRegions")
         )
         input_: capo_account.types.list_regions_request.ListRegionsRequest = {}
@@ -292,7 +292,7 @@ class AsyncRegionOptResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisableRegion")
         )
         input_: capo_account.types.disable_region_request.DisableRegionRequest = {
@@ -344,7 +344,7 @@ class AsyncRegionOptResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("EnableRegion")
         )
         input_: capo_account.types.enable_region_request.EnableRegionRequest = {
@@ -397,7 +397,7 @@ class AsyncRegionOptResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetRegionOptStatus")
         )
         input_: capo_account.types.get_region_opt_status_request.GetRegionOptStatusRequest = {
@@ -456,7 +456,7 @@ class AsyncRegionOptResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRegions")
         )
         input_: capo_account.types.list_regions_request.ListRegionsRequest = {}

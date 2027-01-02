@@ -19,7 +19,7 @@ class AuthorizationCodeProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AuthorizationCodeProperties) -> dict:
+def _serialize_aws_json_1_1(value: AuthorizationCodeProperties) -> dict:
     out: dict = {}
     if "authorization_code" in value:
         out["AuthorizationCode"] = value["authorization_code"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: AuthorizationCodeProperties) -> dict:
     return out
 
 
-def redact_sensitive(value: AuthorizationCodeProperties) -> dict[str, Any]:
+def _redact_sensitive(value: AuthorizationCodeProperties) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authorization_code" in value:
         out["authorization_code"] = "*** Sensitive Data Redacted ***"

@@ -11,7 +11,7 @@ class AgenticRetrieveBedrockGuardrailConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveBedrockGuardrailConfiguration) -> dict:
+def _serialize_json(value: AgenticRetrieveBedrockGuardrailConfiguration) -> dict:
     out: dict = {}
     out["guardrailId"] = value["guardrail_id"]
     out["guardrailVersion"] = value["guardrail_version"]

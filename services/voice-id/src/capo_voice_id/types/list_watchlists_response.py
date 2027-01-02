@@ -19,13 +19,13 @@ class ListWatchlistsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListWatchlistsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListWatchlistsResponse:
     out: ListWatchlistsResponse = {}  # type: ignore[typeddict-item]
     if data.get("WatchlistSummaries") is not None:
         import capo_voice_id.types.watchlist_summaries
 
         out["watchlist_summaries"] = (
-            capo_voice_id.types.watchlist_summaries.deserialize_aws_json_1_0(
+            capo_voice_id.types.watchlist_summaries._deserialize_aws_json_1_0(
                 data["WatchlistSummaries"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListWatchlistsResponse:
     return out
 
 
-def redact_sensitive(value: ListWatchlistsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListWatchlistsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "watchlist_summaries" in value:
         import capo_voice_id.types.watchlist_summaries
 
         out["watchlist_summaries"] = (
-            capo_voice_id.types.watchlist_summaries.redact_sensitive(
+            capo_voice_id.types.watchlist_summaries._redact_sensitive(
                 value["watchlist_summaries"]
             )
         )

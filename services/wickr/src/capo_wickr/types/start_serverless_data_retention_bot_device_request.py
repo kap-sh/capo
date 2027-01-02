@@ -14,6 +14,6 @@ class StartServerlessDataRetentionBotDeviceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartServerlessDataRetentionBotDeviceRequest) -> dict:
+def _serialize_json(value: StartServerlessDataRetentionBotDeviceRequest) -> dict:
     out: dict = {}
     return out

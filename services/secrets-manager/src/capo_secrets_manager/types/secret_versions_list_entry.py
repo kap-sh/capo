@@ -36,7 +36,7 @@ class SecretVersionsListEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SecretVersionsListEntry:
+def _deserialize_aws_json_1_1(data: dict) -> SecretVersionsListEntry:
     out: SecretVersionsListEntry = {}  # type: ignore[typeddict-item]
     if data.get("VersionId") is not None:
         out["version_id"] = data["VersionId"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> SecretVersionsListEntry:
         import capo_secrets_manager.types.secret_version_stages_type
 
         out["version_stages"] = (
-            capo_secrets_manager.types.secret_version_stages_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.secret_version_stages_type._deserialize_aws_json_1_1(
                 data["VersionStages"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> SecretVersionsListEntry:
         import capo_secrets_manager.types.last_accessed_date_type
 
         out["last_accessed_date"] = (
-            capo_secrets_manager.types.last_accessed_date_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.last_accessed_date_type._deserialize_aws_json_1_1(
                 data["LastAccessedDate"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> SecretVersionsListEntry:
         import capo_secrets_manager.types.created_date_type
 
         out["created_date"] = (
-            capo_secrets_manager.types.created_date_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.created_date_type._deserialize_aws_json_1_1(
                 data["CreatedDate"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> SecretVersionsListEntry:
         import capo_secrets_manager.types.kms_key_id_list_type
 
         out["kms_key_ids"] = (
-            capo_secrets_manager.types.kms_key_id_list_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.kms_key_id_list_type._deserialize_aws_json_1_1(
                 data["KmsKeyIds"]
             )
         )

@@ -314,7 +314,7 @@ class CodeBuildClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[CodeBuildClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -395,7 +395,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteBuilds")
         )
         input_: capo_codebuild.types.batch_delete_builds_input.BatchDeleteBuildsInput = {
@@ -453,7 +453,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetBuildBatches")
         )
         input_: capo_codebuild.types.batch_get_build_batches_input.BatchGetBuildBatchesInput = {
@@ -509,7 +509,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetBuilds")
         )
         input_: capo_codebuild.types.batch_get_builds_input.BatchGetBuildsInput = {
@@ -572,11 +572,11 @@ class CodeBuildClient:
         ) -> dict[str, Any]:
             import capo_codebuild.types.batch_get_command_executions_output
 
-            return capo_codebuild.types.batch_get_command_executions_output.redact_sensitive(
+            return capo_codebuild.types.batch_get_command_executions_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetCommandExecutions", redact_output=_redact_output),
         )
@@ -634,7 +634,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetFleets")
         )
         input_: capo_codebuild.types.batch_get_fleets_input.BatchGetFleetsInput = {
@@ -690,7 +690,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetProjects")
         )
         input_: capo_codebuild.types.batch_get_projects_input.BatchGetProjectsInput = {
@@ -748,7 +748,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetReportGroups")
         )
         input_: capo_codebuild.types.batch_get_report_groups_input.BatchGetReportGroupsInput = {
@@ -804,7 +804,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetReports")
         )
         input_: capo_codebuild.types.batch_get_reports_input.BatchGetReportsInput = {
@@ -860,7 +860,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetSandboxes")
         )
         input_: capo_codebuild.types.batch_get_sandboxes_input.BatchGetSandboxesInput = {
@@ -951,7 +951,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFleet")
         )
         input_: capo_codebuild.types.create_fleet_input.CreateFleetInput = {
@@ -1094,7 +1094,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProject")
         )
         input_: capo_codebuild.types.create_project_input.CreateProjectInput = {
@@ -1196,7 +1196,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateReportGroup")
         )
         input_: capo_codebuild.types.create_report_group_input.CreateReportGroupInput = {
@@ -1281,7 +1281,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWebhook")
         )
         input_: capo_codebuild.types.create_webhook_input.CreateWebhookInput = {
@@ -1349,7 +1349,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBuildBatch")
         )
         input_: capo_codebuild.types.delete_build_batch_input.DeleteBuildBatchInput = {
@@ -1405,7 +1405,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFleet")
         )
         input_: capo_codebuild.types.delete_fleet_input.DeleteFleetInput = {"arn": arn}
@@ -1459,7 +1459,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProject")
         )
         input_: capo_codebuild.types.delete_project_input.DeleteProjectInput = {
@@ -1515,7 +1515,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteReport")
         )
         input_: capo_codebuild.types.delete_report_input.DeleteReportInput = {
@@ -1573,7 +1573,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteReportGroup")
         )
         input_: capo_codebuild.types.delete_report_group_input.DeleteReportGroupInput = {
@@ -1633,7 +1633,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_codebuild.types.delete_resource_policy_input.DeleteResourcePolicyInput = {
@@ -1690,7 +1690,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSourceCredentials")
         )
         input_: capo_codebuild.types.delete_source_credentials_input.DeleteSourceCredentialsInput = {
@@ -1748,7 +1748,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWebhook")
         )
         input_: capo_codebuild.types.delete_webhook_input.DeleteWebhookInput = {
@@ -1824,7 +1824,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCodeCoverages")
         )
         input_: capo_codebuild.types.describe_code_coverages_input.DescribeCodeCoveragesInput = {
@@ -1939,7 +1939,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTestCases")
         )
         input_: capo_codebuild.types.describe_test_cases_input.DescribeTestCasesInput = {
@@ -2032,7 +2032,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetReportGroupTrend")
         )
         input_: capo_codebuild.types.get_report_group_trend_input.GetReportGroupTrendInput = {
@@ -2092,7 +2092,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_codebuild.types.get_resource_policy_input.GetResourcePolicyInput = {
@@ -2168,12 +2168,12 @@ class CodeBuildClient:
             import capo_codebuild.types.import_source_credentials_input
 
             return (
-                capo_codebuild.types.import_source_credentials_input.redact_sensitive(
+                capo_codebuild.types.import_source_credentials_input._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ImportSourceCredentials", redact_input=_redact_input),
         )
@@ -2237,7 +2237,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("InvalidateProjectCache")
         )
         input_: capo_codebuild.types.invalidate_project_cache_input.InvalidateProjectCacheInput = {
@@ -2303,7 +2303,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBuildBatches")
         )
         input_: capo_codebuild.types.list_build_batches_input.ListBuildBatchesInput = {}
@@ -2410,7 +2410,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBuildBatchesForProject")
         )
         input_: capo_codebuild.types.list_build_batches_for_project_input.ListBuildBatchesForProjectInput = {}
@@ -2512,7 +2512,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBuilds")
         )
         input_: capo_codebuild.types.list_builds_input.ListBuildsInput = {}
@@ -2603,7 +2603,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBuildsForProject")
         )
         input_: capo_codebuild.types.list_builds_for_project_input.ListBuildsForProjectInput = {
@@ -2705,7 +2705,7 @@ class CodeBuildClient:
         ) -> dict[str, Any]:
             import capo_codebuild.types.list_command_executions_for_sandbox_input
 
-            return capo_codebuild.types.list_command_executions_for_sandbox_input.redact_sensitive(
+            return capo_codebuild.types.list_command_executions_for_sandbox_input._redact_sensitive(
                 input_
             )
 
@@ -2714,11 +2714,11 @@ class CodeBuildClient:
         ) -> dict[str, Any]:
             import capo_codebuild.types.list_command_executions_for_sandbox_output
 
-            return capo_codebuild.types.list_command_executions_for_sandbox_output.redact_sensitive(
+            return capo_codebuild.types.list_command_executions_for_sandbox_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListCommandExecutionsForSandbox",
@@ -2808,7 +2808,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCuratedEnvironmentImages")
         )
         input_: capo_codebuild.types.list_curated_environment_images_input.ListCuratedEnvironmentImagesInput = {}
@@ -2879,9 +2879,9 @@ class CodeBuildClient:
         ) -> dict[str, Any]:
             import capo_codebuild.types.list_fleets_input
 
-            return capo_codebuild.types.list_fleets_input.redact_sensitive(input_)
+            return capo_codebuild.types.list_fleets_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFleets", redact_input=_redact_input)
         )
         input_: capo_codebuild.types.list_fleets_input.ListFleetsInput = {}
@@ -2983,7 +2983,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProjects")
         )
         input_: capo_codebuild.types.list_projects_input.ListProjectsInput = {}
@@ -3083,7 +3083,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReportGroups")
         )
         input_: capo_codebuild.types.list_report_groups_input.ListReportGroupsInput = {}
@@ -3183,7 +3183,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReports")
         )
         input_: capo_codebuild.types.list_reports_input.ListReportsInput = {}
@@ -3284,7 +3284,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReportsForReportGroup")
         )
         input_: capo_codebuild.types.list_reports_for_report_group_input.ListReportsForReportGroupInput = {
@@ -3384,7 +3384,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSandboxes")
         )
         input_: capo_codebuild.types.list_sandboxes_input.ListSandboxesInput = {}
@@ -3487,12 +3487,12 @@ class CodeBuildClient:
             import capo_codebuild.types.list_sandboxes_for_project_input
 
             return (
-                capo_codebuild.types.list_sandboxes_for_project_input.redact_sensitive(
+                capo_codebuild.types.list_sandboxes_for_project_input._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListSandboxesForProject", redact_input=_redact_input),
         )
@@ -3597,7 +3597,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSharedProjects")
         )
         input_: capo_codebuild.types.list_shared_projects_input.ListSharedProjectsInput = {}
@@ -3701,7 +3701,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSharedReportGroups")
         )
         input_: capo_codebuild.types.list_shared_report_groups_input.ListSharedReportGroupsInput = {}
@@ -3787,7 +3787,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSourceCredentials")
         )
         input_: capo_codebuild.types.list_source_credentials_input.ListSourceCredentialsInput = {}
@@ -3844,7 +3844,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_codebuild.types.put_resource_policy_input.PutResourcePolicyInput = {
@@ -3905,7 +3905,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RetryBuild")
         )
         input_: capo_codebuild.types.retry_build_input.RetryBuildInput = {}
@@ -3970,7 +3970,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RetryBuildBatch")
         )
         input_: capo_codebuild.types.retry_build_batch_input.RetryBuildBatchInput = {}
@@ -4154,7 +4154,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartBuild")
         )
         input_: capo_codebuild.types.start_build_input.StartBuildInput = {
@@ -4393,7 +4393,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartBuildBatch")
         )
         input_: capo_codebuild.types.start_build_batch_input.StartBuildBatchInput = {
@@ -4529,7 +4529,7 @@ class CodeBuildClient:
         ) -> dict[str, Any]:
             import capo_codebuild.types.start_command_execution_input
 
-            return capo_codebuild.types.start_command_execution_input.redact_sensitive(
+            return capo_codebuild.types.start_command_execution_input._redact_sensitive(
                 input_
             )
 
@@ -4538,11 +4538,13 @@ class CodeBuildClient:
         ) -> dict[str, Any]:
             import capo_codebuild.types.start_command_execution_output
 
-            return capo_codebuild.types.start_command_execution_output.redact_sensitive(
-                output
+            return (
+                capo_codebuild.types.start_command_execution_output._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartCommandExecution",
@@ -4619,9 +4621,9 @@ class CodeBuildClient:
         ) -> dict[str, Any]:
             import capo_codebuild.types.start_sandbox_input
 
-            return capo_codebuild.types.start_sandbox_input.redact_sensitive(input_)
+            return capo_codebuild.types.start_sandbox_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartSandbox", redact_input=_redact_input),
         )
@@ -4681,7 +4683,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartSandboxConnection")
         )
         input_: capo_codebuild.types.start_sandbox_connection_input.StartSandboxConnectionInput = {
@@ -4738,7 +4740,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopBuild")
         )
         input_: capo_codebuild.types.stop_build_input.StopBuildInput = {"id": id}
@@ -4793,7 +4795,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopBuildBatch")
         )
         input_: capo_codebuild.types.stop_build_batch_input.StopBuildBatchInput = {
@@ -4850,7 +4852,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopSandbox")
         )
         input_: capo_codebuild.types.stop_sandbox_input.StopSandboxInput = {"id": id}
@@ -4943,7 +4945,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFleet")
         )
         input_: capo_codebuild.types.update_fleet_input.UpdateFleetInput = {"arn": arn}
@@ -5091,7 +5093,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProject")
         )
         input_: capo_codebuild.types.update_project_input.UpdateProjectInput = {
@@ -5195,7 +5197,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProjectVisibility")
         )
         input_: capo_codebuild.types.update_project_visibility_input.UpdateProjectVisibilityInput = {
@@ -5261,7 +5263,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateReportGroup")
         )
         input_: capo_codebuild.types.update_report_group_input.UpdateReportGroupInput = {
@@ -5339,7 +5341,7 @@ class CodeBuildClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWebhook")
         )
         input_: capo_codebuild.types.update_webhook_input.UpdateWebhookInput = {

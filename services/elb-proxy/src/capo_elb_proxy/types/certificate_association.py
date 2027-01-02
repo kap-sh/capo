@@ -23,7 +23,7 @@ class CertificateAssociation(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CertificateAssociation:
+def _deserialize_cbor(data: dict) -> CertificateAssociation:
     out: CertificateAssociation = {}  # type: ignore[typeddict-item]
     if data.get("certificateArn") is not None:
         out["certificate_arn"] = data["certificateArn"]
@@ -33,7 +33,7 @@ def deserialize_cbor(data: dict) -> CertificateAssociation:
         import capo_elb_proxy.types.certificate_association_status
 
         out["status"] = (
-            capo_elb_proxy.types.certificate_association_status.deserialize_cbor(
+            capo_elb_proxy.types.certificate_association_status._deserialize_cbor(
                 data["status"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_cbor(data: dict) -> CertificateAssociation:
     if data.get("createdAt") is not None:
         import capo_elb_proxy.types._prelude.timestamp
 
-        out["created_at"] = capo_elb_proxy.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_elb_proxy.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     return out

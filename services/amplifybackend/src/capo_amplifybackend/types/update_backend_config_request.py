@@ -19,13 +19,13 @@ class UpdateBackendConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBackendConfigRequest) -> dict:
+def _serialize_json(value: UpdateBackendConfigRequest) -> dict:
     out: dict = {}
     if "login_auth_config" in value:
         import capo_amplifybackend.types.login_auth_config_req_obj
 
         out["loginAuthConfig"] = (
-            capo_amplifybackend.types.login_auth_config_req_obj.serialize_json(
+            capo_amplifybackend.types.login_auth_config_req_obj._serialize_json(
                 value["login_auth_config"]
             )
         )

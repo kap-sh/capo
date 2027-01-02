@@ -9,5 +9,5 @@ TranscribeMedicalType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TranscribeMedicalType) -> str:
+def _serialize_json(value: TranscribeMedicalType) -> str:
     return value

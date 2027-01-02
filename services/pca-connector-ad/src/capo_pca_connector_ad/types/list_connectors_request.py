@@ -17,6 +17,6 @@ class ListConnectorsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListConnectorsRequest) -> dict:
+def _serialize_json(value: ListConnectorsRequest) -> dict:
     out: dict = {}
     return out

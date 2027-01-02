@@ -40,7 +40,7 @@ ScheduleActionOperation: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduleActionOperation) -> dict:
+def _serialize_json(value: ScheduleActionOperation) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ScheduleActionOperation: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -49,7 +49,7 @@ def serialize_json(value: ScheduleActionOperation) -> dict:
         import capo_elementalinference.types.update_output_status
 
         return {
-            "updateOutputStatus": capo_elementalinference.types.update_output_status.serialize_json(
+            "updateOutputStatus": capo_elementalinference.types.update_output_status._serialize_json(
                 value["updateOutputStatus"]
             )
         }
@@ -57,7 +57,7 @@ def serialize_json(value: ScheduleActionOperation) -> dict:
         import capo_elementalinference.types.update_clipping_data_source_configuration
 
         return {
-            "updateClippingDataSourceConfiguration": capo_elementalinference.types.update_clipping_data_source_configuration.serialize_json(
+            "updateClippingDataSourceConfiguration": capo_elementalinference.types.update_clipping_data_source_configuration._serialize_json(
                 value["updateClippingDataSourceConfiguration"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_json(value: ScheduleActionOperation) -> dict:
         import capo_elementalinference.types.remove_clipping_data_source_configuration
 
         return {
-            "removeClippingDataSourceConfiguration": capo_elementalinference.types.remove_clipping_data_source_configuration.serialize_json(
+            "removeClippingDataSourceConfiguration": capo_elementalinference.types.remove_clipping_data_source_configuration._serialize_json(
                 value["removeClippingDataSourceConfiguration"]
             )
         }
@@ -73,12 +73,12 @@ def serialize_json(value: ScheduleActionOperation) -> dict:
         raise SerializationError("ScheduleActionOperation: no variant present")
 
 
-def deserialize_json(data: dict) -> ScheduleActionOperation:
+def _deserialize_json(data: dict) -> ScheduleActionOperation:
     if data.get("updateOutputStatus") is not None:
         import capo_elementalinference.types.update_output_status
 
         return {
-            "updateOutputStatus": capo_elementalinference.types.update_output_status.deserialize_json(
+            "updateOutputStatus": capo_elementalinference.types.update_output_status._deserialize_json(
                 data["updateOutputStatus"]
             )
         }
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> ScheduleActionOperation:
         import capo_elementalinference.types.update_clipping_data_source_configuration
 
         return {
-            "updateClippingDataSourceConfiguration": capo_elementalinference.types.update_clipping_data_source_configuration.deserialize_json(
+            "updateClippingDataSourceConfiguration": capo_elementalinference.types.update_clipping_data_source_configuration._deserialize_json(
                 data["updateClippingDataSourceConfiguration"]
             )
         }
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> ScheduleActionOperation:
         import capo_elementalinference.types.remove_clipping_data_source_configuration
 
         return {
-            "removeClippingDataSourceConfiguration": capo_elementalinference.types.remove_clipping_data_source_configuration.deserialize_json(
+            "removeClippingDataSourceConfiguration": capo_elementalinference.types.remove_clipping_data_source_configuration._deserialize_json(
                 data["removeClippingDataSourceConfiguration"]
             )
         }

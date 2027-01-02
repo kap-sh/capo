@@ -9,9 +9,9 @@ MemberAccountDiscountVisibility: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MemberAccountDiscountVisibility) -> str:
+def _serialize_aws_json_1_0(value: MemberAccountDiscountVisibility) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> MemberAccountDiscountVisibility:
+def _deserialize_aws_json_1_0(data: str) -> MemberAccountDiscountVisibility:
     return cast(MemberAccountDiscountVisibility, data)

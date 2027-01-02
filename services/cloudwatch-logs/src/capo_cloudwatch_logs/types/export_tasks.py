@@ -9,7 +9,7 @@ ExportTasks: TypeAlias = list["capo_cloudwatch_logs.types.export_task.ExportTask
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ExportTasks:
+def _deserialize_aws_json_1_1(data: list) -> ExportTasks:
     import capo_cloudwatch_logs.types.export_task
 
     out: ExportTasks = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> ExportTasks:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_logs.types.export_task.deserialize_aws_json_1_1(item)
+            capo_cloudwatch_logs.types.export_task._deserialize_aws_json_1_1(item)
         )
     return out

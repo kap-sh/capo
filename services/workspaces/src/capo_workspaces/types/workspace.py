@@ -94,7 +94,7 @@ class Workspace(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Workspace:
+def _deserialize_aws_json_1_1(data: dict) -> Workspace:
     out: Workspace = {}  # type: ignore[typeddict-item]
     if data.get("WorkspaceId") is not None:
         out["workspace_id"] = data["WorkspaceId"]
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_1(data: dict) -> Workspace:
     if data.get("State") is not None:
         import capo_workspaces.types.workspace_state
 
-        out["state"] = capo_workspaces.types.workspace_state.deserialize_aws_json_1_1(
+        out["state"] = capo_workspaces.types.workspace_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("BundleId") is not None:
@@ -134,7 +134,7 @@ def deserialize_aws_json_1_1(data: dict) -> Workspace:
         import capo_workspaces.types.iam_properties
 
         out["iam_properties"] = (
-            capo_workspaces.types.iam_properties.deserialize_aws_json_1_1(
+            capo_workspaces.types.iam_properties._deserialize_aws_json_1_1(
                 data["IamProperties"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_aws_json_1_1(data: dict) -> Workspace:
         import capo_workspaces.types.workspace_properties
 
         out["workspace_properties"] = (
-            capo_workspaces.types.workspace_properties.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspace_properties._deserialize_aws_json_1_1(
                 data["WorkspaceProperties"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_aws_json_1_1(data: dict) -> Workspace:
         import capo_workspaces.types.modification_state_list
 
         out["modification_states"] = (
-            capo_workspaces.types.modification_state_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.modification_state_list._deserialize_aws_json_1_1(
                 data["ModificationStates"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_aws_json_1_1(data: dict) -> Workspace:
         import capo_workspaces.types.related_workspaces
 
         out["related_workspaces"] = (
-            capo_workspaces.types.related_workspaces.deserialize_aws_json_1_1(
+            capo_workspaces.types.related_workspaces._deserialize_aws_json_1_1(
                 data["RelatedWorkspaces"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_aws_json_1_1(data: dict) -> Workspace:
         import capo_workspaces.types.data_replication_settings
 
         out["data_replication_settings"] = (
-            capo_workspaces.types.data_replication_settings.deserialize_aws_json_1_1(
+            capo_workspaces.types.data_replication_settings._deserialize_aws_json_1_1(
                 data["DataReplicationSettings"]
             )
         )
@@ -174,7 +174,7 @@ def deserialize_aws_json_1_1(data: dict) -> Workspace:
         import capo_workspaces.types.standby_workspaces_properties_list
 
         out["standby_workspaces_properties"] = (
-            capo_workspaces.types.standby_workspaces_properties_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.standby_workspaces_properties_list._deserialize_aws_json_1_1(
                 data["StandbyWorkspacesProperties"]
             )
         )
@@ -182,7 +182,7 @@ def deserialize_aws_json_1_1(data: dict) -> Workspace:
         import capo_workspaces.types.workspace_category
 
         out["workspace_category"] = (
-            capo_workspaces.types.workspace_category.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspace_category._deserialize_aws_json_1_1(
                 data["WorkspaceCategory"]
             )
         )
@@ -192,7 +192,7 @@ def deserialize_aws_json_1_1(data: dict) -> Workspace:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Workspace:
+def _deserialize_cbor(data: dict) -> Workspace:
     out: Workspace = {}  # type: ignore[typeddict-item]
     if data.get("WorkspaceId") is not None:
         out["workspace_id"] = data["WorkspaceId"]
@@ -207,7 +207,7 @@ def deserialize_cbor(data: dict) -> Workspace:
     if data.get("State") is not None:
         import capo_workspaces.types.workspace_state
 
-        out["state"] = capo_workspaces.types.workspace_state.deserialize_cbor(
+        out["state"] = capo_workspaces.types.workspace_state._deserialize_cbor(
             data["State"]
         )
     if data.get("BundleId") is not None:
@@ -231,14 +231,14 @@ def deserialize_cbor(data: dict) -> Workspace:
     if data.get("IamProperties") is not None:
         import capo_workspaces.types.iam_properties
 
-        out["iam_properties"] = capo_workspaces.types.iam_properties.deserialize_cbor(
+        out["iam_properties"] = capo_workspaces.types.iam_properties._deserialize_cbor(
             data["IamProperties"]
         )
     if data.get("WorkspaceProperties") is not None:
         import capo_workspaces.types.workspace_properties
 
         out["workspace_properties"] = (
-            capo_workspaces.types.workspace_properties.deserialize_cbor(
+            capo_workspaces.types.workspace_properties._deserialize_cbor(
                 data["WorkspaceProperties"]
             )
         )
@@ -246,7 +246,7 @@ def deserialize_cbor(data: dict) -> Workspace:
         import capo_workspaces.types.modification_state_list
 
         out["modification_states"] = (
-            capo_workspaces.types.modification_state_list.deserialize_cbor(
+            capo_workspaces.types.modification_state_list._deserialize_cbor(
                 data["ModificationStates"]
             )
         )
@@ -254,7 +254,7 @@ def deserialize_cbor(data: dict) -> Workspace:
         import capo_workspaces.types.related_workspaces
 
         out["related_workspaces"] = (
-            capo_workspaces.types.related_workspaces.deserialize_cbor(
+            capo_workspaces.types.related_workspaces._deserialize_cbor(
                 data["RelatedWorkspaces"]
             )
         )
@@ -262,7 +262,7 @@ def deserialize_cbor(data: dict) -> Workspace:
         import capo_workspaces.types.data_replication_settings
 
         out["data_replication_settings"] = (
-            capo_workspaces.types.data_replication_settings.deserialize_cbor(
+            capo_workspaces.types.data_replication_settings._deserialize_cbor(
                 data["DataReplicationSettings"]
             )
         )
@@ -270,7 +270,7 @@ def deserialize_cbor(data: dict) -> Workspace:
         import capo_workspaces.types.standby_workspaces_properties_list
 
         out["standby_workspaces_properties"] = (
-            capo_workspaces.types.standby_workspaces_properties_list.deserialize_cbor(
+            capo_workspaces.types.standby_workspaces_properties_list._deserialize_cbor(
                 data["StandbyWorkspacesProperties"]
             )
         )
@@ -278,7 +278,7 @@ def deserialize_cbor(data: dict) -> Workspace:
         import capo_workspaces.types.workspace_category
 
         out["workspace_category"] = (
-            capo_workspaces.types.workspace_category.deserialize_cbor(
+            capo_workspaces.types.workspace_category._deserialize_cbor(
                 data["WorkspaceCategory"]
             )
         )

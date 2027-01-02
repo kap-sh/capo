@@ -22,21 +22,21 @@ class CreateObservabilityConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateObservabilityConfigurationRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateObservabilityConfigurationRequest) -> dict:
     out: dict = {}
     out["ObservabilityConfigurationName"] = value["observability_configuration_name"]
     if "trace_configuration" in value:
         import capo_apprunner.types.trace_configuration
 
         out["TraceConfiguration"] = (
-            capo_apprunner.types.trace_configuration.serialize_aws_json_1_0(
+            capo_apprunner.types.trace_configuration._serialize_aws_json_1_0(
                 value["trace_configuration"]
             )
         )
     if "tags" in value:
         import capo_apprunner.types.tag_list
 
-        out["Tags"] = capo_apprunner.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_apprunner.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     return out

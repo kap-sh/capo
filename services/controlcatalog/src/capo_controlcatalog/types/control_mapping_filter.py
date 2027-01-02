@@ -26,13 +26,13 @@ class ControlMappingFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlMappingFilter) -> dict:
+def _serialize_json(value: ControlMappingFilter) -> dict:
     out: dict = {}
     if "control_arns" in value:
         import capo_controlcatalog.types.control_arn_filter_list
 
         out["ControlArns"] = (
-            capo_controlcatalog.types.control_arn_filter_list.serialize_json(
+            capo_controlcatalog.types.control_arn_filter_list._serialize_json(
                 value["control_arns"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: ControlMappingFilter) -> dict:
         import capo_controlcatalog.types.common_control_arn_filter_list
 
         out["CommonControlArns"] = (
-            capo_controlcatalog.types.common_control_arn_filter_list.serialize_json(
+            capo_controlcatalog.types.common_control_arn_filter_list._serialize_json(
                 value["common_control_arns"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: ControlMappingFilter) -> dict:
         import capo_controlcatalog.types.mapping_type_filter_list
 
         out["MappingTypes"] = (
-            capo_controlcatalog.types.mapping_type_filter_list.serialize_json(
+            capo_controlcatalog.types.mapping_type_filter_list._serialize_json(
                 value["mapping_types"]
             )
         )

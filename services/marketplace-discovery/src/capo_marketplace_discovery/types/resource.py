@@ -27,13 +27,13 @@ class Resource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Resource:
+def _deserialize_json(data: dict) -> Resource:
     out: Resource = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:
         import capo_marketplace_discovery.types.resource_type
 
         out["resource_type"] = (
-            capo_marketplace_discovery.types.resource_type.deserialize_json(
+            capo_marketplace_discovery.types.resource_type._deserialize_json(
                 data["resourceType"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> Resource:
         import capo_marketplace_discovery.types.resource_content_type
 
         out["content_type"] = (
-            capo_marketplace_discovery.types.resource_content_type.deserialize_json(
+            capo_marketplace_discovery.types.resource_content_type._deserialize_json(
                 data["contentType"]
             )
         )

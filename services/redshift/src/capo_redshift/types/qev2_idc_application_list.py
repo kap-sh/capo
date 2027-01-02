@@ -13,19 +13,19 @@ Qev2IdcApplicationList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Qev2IdcApplicationList:
+def _deserialize_query(el: Element) -> Qev2IdcApplicationList:
     import capo_redshift.types.qev2_idc_application
 
     out: Qev2IdcApplicationList = []
     for child in el.findall("member"):
-        out.append(capo_redshift.types.qev2_idc_application.deserialize_query(child))
+        out.append(capo_redshift.types.qev2_idc_application._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> Qev2IdcApplicationList:
+def _deserialize_query_flat(parent: Element, tag: str) -> Qev2IdcApplicationList:
     import capo_redshift.types.qev2_idc_application
 
     out: Qev2IdcApplicationList = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.qev2_idc_application.deserialize_query(child))
+        out.append(capo_redshift.types.qev2_idc_application._deserialize_query(child))
     return out

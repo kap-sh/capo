@@ -38,7 +38,7 @@ class ChannelContractSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ChannelContractSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ChannelContractSummary:
     out: ChannelContractSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> ChannelContractSummary:
         import capo_partnercentral_channel.types.channel_contract_type
 
         out["contract_type"] = (
-            capo_partnercentral_channel.types.channel_contract_type.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.channel_contract_type._deserialize_aws_json_1_0(
                 data["contractType"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_0(data: dict) -> ChannelContractSummary:
         import capo_partnercentral_channel.types.channel_contract_status
 
         out["status"] = (
-            capo_partnercentral_channel.types.channel_contract_status.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.channel_contract_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_0(data: dict) -> ChannelContractSummary:
         import capo_partnercentral_channel.types.date_time
 
         out["created_at"] = (
-            capo_partnercentral_channel.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.date_time._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_0(data: dict) -> ChannelContractSummary:
         import capo_partnercentral_channel.types.date_time
 
         out["updated_at"] = (
-            capo_partnercentral_channel.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.date_time._deserialize_aws_json_1_0(
                 data["updatedAt"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_0(data: dict) -> ChannelContractSummary:
         import capo_partnercentral_channel.types.date_time
 
         out["responded_at"] = (
-            capo_partnercentral_channel.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.date_time._deserialize_aws_json_1_0(
                 data["respondedAt"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_aws_json_1_0(data: dict) -> ChannelContractSummary:
         import capo_partnercentral_channel.types.channel_contract_summary_details
 
         out["details"] = (
-            capo_partnercentral_channel.types.channel_contract_summary_details.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.channel_contract_summary_details._deserialize_aws_json_1_0(
                 data["details"]
             )
         )
@@ -127,13 +127,13 @@ def deserialize_aws_json_1_0(data: dict) -> ChannelContractSummary:
     return out
 
 
-def redact_sensitive(value: ChannelContractSummary) -> dict[str, Any]:
+def _redact_sensitive(value: ChannelContractSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "details" in value:
         import capo_partnercentral_channel.types.channel_contract_summary_details
 
         out["details"] = (
-            capo_partnercentral_channel.types.channel_contract_summary_details.redact_sensitive(
+            capo_partnercentral_channel.types.channel_contract_summary_details._redact_sensitive(
                 value["details"]
             )
         )

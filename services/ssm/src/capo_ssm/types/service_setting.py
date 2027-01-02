@@ -29,7 +29,7 @@ class ServiceSetting(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ServiceSetting:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceSetting:
     out: ServiceSetting = {}  # type: ignore[typeddict-item]
     if data.get("SettingId") is not None:
         out["setting_id"] = data["SettingId"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceSetting:
     if data.get("LastModifiedDate") is not None:
         import capo_ssm.types.date_time
 
-        out["last_modified_date"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["last_modified_date"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["LastModifiedDate"]
         )
     if data.get("LastModifiedUser") is not None:

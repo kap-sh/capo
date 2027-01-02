@@ -17,13 +17,13 @@ class UntagResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UntagResourceRequest) -> dict:
+def _serialize_aws_json_1_0(value: UntagResourceRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     import capo_bcm_pricing_calculator.types.resource_tag_keys
 
     out["tagKeys"] = (
-        capo_bcm_pricing_calculator.types.resource_tag_keys.serialize_aws_json_1_0(
+        capo_bcm_pricing_calculator.types.resource_tag_keys._serialize_aws_json_1_0(
             value["tag_keys"]
         )
     )

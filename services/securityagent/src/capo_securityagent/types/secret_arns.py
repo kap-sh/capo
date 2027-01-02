@@ -9,9 +9,9 @@ SecretArns: TypeAlias = list["capo_securityagent.types.secret_arn.SecretArn"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecretArns) -> list:
+def _serialize_json(value: SecretArns) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> SecretArns:
+def _deserialize_json(data: list) -> SecretArns:
     return [item for item in data if item is not None]

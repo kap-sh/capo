@@ -39,9 +39,9 @@ GuardrailChecksSensitiveInformationEntityType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailChecksSensitiveInformationEntityType) -> str:
+def _serialize_json(value: GuardrailChecksSensitiveInformationEntityType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GuardrailChecksSensitiveInformationEntityType:
+def _deserialize_json(data: str) -> GuardrailChecksSensitiveInformationEntityType:
     return cast(GuardrailChecksSensitiveInformationEntityType, data)

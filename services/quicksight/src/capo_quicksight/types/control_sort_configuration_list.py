@@ -11,18 +11,18 @@ ControlSortConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlSortConfigurationList) -> list:
+def _serialize_json(value: ControlSortConfigurationList) -> list:
     import capo_quicksight.types.control_sort_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.control_sort_configuration.serialize_json(item)
+            capo_quicksight.types.control_sort_configuration._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> ControlSortConfigurationList:
+def _deserialize_json(data: list) -> ControlSortConfigurationList:
     import capo_quicksight.types.control_sort_configuration
 
     out: ControlSortConfigurationList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> ControlSortConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.control_sort_configuration.deserialize_json(item)
+            capo_quicksight.types.control_sort_configuration._deserialize_json(item)
         )
     return out

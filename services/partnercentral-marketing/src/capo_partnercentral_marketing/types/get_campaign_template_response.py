@@ -18,13 +18,13 @@ class GetCampaignTemplateResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetCampaignTemplateResponse:
+def _deserialize_cbor(data: dict) -> GetCampaignTemplateResponse:
     out: GetCampaignTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("CampaignTemplate") is not None:
         import capo_partnercentral_marketing.types.campaign_template
 
         out["campaign_template"] = (
-            capo_partnercentral_marketing.types.campaign_template.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_template._deserialize_cbor(
                 data["CampaignTemplate"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_cbor(data: dict) -> GetCampaignTemplateResponse:
     return out
 
 
-def redact_sensitive(value: GetCampaignTemplateResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetCampaignTemplateResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "campaign_template" in value:
         import capo_partnercentral_marketing.types.campaign_template
 
         out["campaign_template"] = (
-            capo_partnercentral_marketing.types.campaign_template.redact_sensitive(
+            capo_partnercentral_marketing.types.campaign_template._redact_sensitive(
                 value["campaign_template"]
             )
         )

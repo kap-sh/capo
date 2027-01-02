@@ -19,7 +19,7 @@ class InputDeviceConfigurableAudioChannelPairConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputDeviceConfigurableAudioChannelPairConfig) -> dict:
+def _serialize_json(value: InputDeviceConfigurableAudioChannelPairConfig) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]
@@ -27,7 +27,7 @@ def serialize_json(value: InputDeviceConfigurableAudioChannelPairConfig) -> dict
         import capo_medialive.types.input_device_configurable_audio_channel_pair_profile
 
         out["profile"] = (
-            capo_medialive.types.input_device_configurable_audio_channel_pair_profile.serialize_json(
+            capo_medialive.types.input_device_configurable_audio_channel_pair_profile._serialize_json(
                 value["profile"]
             )
         )

@@ -17,7 +17,7 @@ class FindingTypeCount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingTypeCount:
+def _deserialize_json(data: dict) -> FindingTypeCount:
     out: FindingTypeCount = {}  # type: ignore[typeddict-item]
     if data.get("findingType") is not None:
         out["finding_type"] = data["findingType"]

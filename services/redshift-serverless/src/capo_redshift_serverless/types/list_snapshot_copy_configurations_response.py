@@ -19,7 +19,7 @@ class ListSnapshotCopyConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListSnapshotCopyConfigurationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListSnapshotCopyConfigurationsResponse:
     out: ListSnapshotCopyConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListSnapshotCopyConfigurationsRespon
         import capo_redshift_serverless.types.snapshot_copy_configurations
 
         out["snapshot_copy_configurations"] = (
-            capo_redshift_serverless.types.snapshot_copy_configurations.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.snapshot_copy_configurations._deserialize_aws_json_1_1(
                 data["snapshotCopyConfigurations"]
             )
         )

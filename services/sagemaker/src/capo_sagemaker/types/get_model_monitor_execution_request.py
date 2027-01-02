@@ -19,14 +19,14 @@ class GetModelMonitorExecutionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetModelMonitorExecutionRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetModelMonitorExecutionRequest) -> dict:
     out: dict = {}
     if "model_monitor_config_name_or_arn" in value:
         out["ModelMonitorConfigNameOrArn"] = value["model_monitor_config_name_or_arn"]
     if "scheduled_at" in value:
         import capo_sagemaker.types.timestamp
 
-        out["ScheduledAt"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+        out["ScheduledAt"] = capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
             value["scheduled_at"]
         )
     return out

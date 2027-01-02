@@ -14,6 +14,6 @@ class GetAssessmentFrameworkRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAssessmentFrameworkRequest) -> dict:
+def _serialize_json(value: GetAssessmentFrameworkRequest) -> dict:
     out: dict = {}
     return out

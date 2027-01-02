@@ -11,7 +11,7 @@ AgenticConnectorErrorList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AgenticConnectorErrorList:
+def _deserialize_aws_json_1_1(data: list) -> AgenticConnectorErrorList:
     import capo_workspaces.types.agentic_connector_error
 
     out: AgenticConnectorErrorList = []
@@ -19,18 +19,22 @@ def deserialize_aws_json_1_1(data: list) -> AgenticConnectorErrorList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.agentic_connector_error.deserialize_aws_json_1_1(item)
+            capo_workspaces.types.agentic_connector_error._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AgenticConnectorErrorList:
+def _deserialize_cbor(data: list) -> AgenticConnectorErrorList:
     import capo_workspaces.types.agentic_connector_error
 
     out: AgenticConnectorErrorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_workspaces.types.agentic_connector_error.deserialize_cbor(item))
+        out.append(
+            capo_workspaces.types.agentic_connector_error._deserialize_cbor(item)
+        )
     return out

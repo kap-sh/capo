@@ -11,5 +11,5 @@ StartTestRequestSourceServerIDs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartTestRequestSourceServerIDs) -> list:
+def _serialize_json(value: StartTestRequestSourceServerIDs) -> list:
     return list(value)

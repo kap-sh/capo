@@ -14,14 +14,14 @@ class InputConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InputConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: InputConfiguration) -> dict:
     out: dict = {}
     out["S3Uri"] = value["s3_uri"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InputConfiguration) -> dict:
+def _serialize_cbor(value: InputConfiguration) -> dict:
     out: dict = {}
     out["S3Uri"] = value["s3_uri"]
     return out

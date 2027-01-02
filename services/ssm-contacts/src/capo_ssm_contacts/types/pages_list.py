@@ -9,12 +9,12 @@ PagesList: TypeAlias = list["capo_ssm_contacts.types.page.Page"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PagesList:
+def _deserialize_aws_json_1_1(data: list) -> PagesList:
     import capo_ssm_contacts.types.page
 
     out: PagesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ssm_contacts.types.page.deserialize_aws_json_1_1(item))
+        out.append(capo_ssm_contacts.types.page._deserialize_aws_json_1_1(item))
     return out

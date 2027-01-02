@@ -8,6 +8,6 @@ class SidewalkCreateDeviceProfile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SidewalkCreateDeviceProfile) -> dict:
+def _serialize_json(value: SidewalkCreateDeviceProfile) -> dict:
     out: dict = {}
     return out

@@ -90,7 +90,7 @@ class DictionaryResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateDictionary")
         )
         input_: capo_elementalinference.types.create_dictionary_request.CreateDictionaryRequest = {
@@ -144,7 +144,7 @@ class DictionaryResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDictionary")
         )
         input_: capo_elementalinference.types.get_dictionary_request.GetDictionaryRequest = {
@@ -206,7 +206,7 @@ class DictionaryResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateDictionary")
         )
         input_: capo_elementalinference.types.update_dictionary_request.UpdateDictionaryRequest = {
@@ -262,7 +262,7 @@ class DictionaryResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDictionary")
         )
         input_: capo_elementalinference.types.delete_dictionary_request.DeleteDictionaryRequest = {
@@ -312,7 +312,7 @@ class DictionaryResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDictionaries")
         )
         input_: capo_elementalinference.types.list_dictionaries_request.ListDictionariesRequest = {}
@@ -363,7 +363,7 @@ class DictionaryResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ExportDictionaryEntries")
         )
         input_: capo_elementalinference.types.export_dictionary_entries_request.ExportDictionaryEntriesRequest = {
@@ -427,7 +427,7 @@ class AsyncDictionaryResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateDictionary")
         )
         input_: capo_elementalinference.types.create_dictionary_request.CreateDictionaryRequest = {
@@ -482,7 +482,7 @@ class AsyncDictionaryResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDictionary")
         )
         input_: capo_elementalinference.types.get_dictionary_request.GetDictionaryRequest = {
@@ -545,7 +545,7 @@ class AsyncDictionaryResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateDictionary")
         )
         input_: capo_elementalinference.types.update_dictionary_request.UpdateDictionaryRequest = {
@@ -602,7 +602,7 @@ class AsyncDictionaryResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDictionary")
         )
         input_: capo_elementalinference.types.delete_dictionary_request.DeleteDictionaryRequest = {
@@ -653,7 +653,7 @@ class AsyncDictionaryResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDictionaries")
         )
         input_: capo_elementalinference.types.list_dictionaries_request.ListDictionariesRequest = {}
@@ -705,7 +705,7 @@ class AsyncDictionaryResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ExportDictionaryEntries")
         )
         input_: capo_elementalinference.types.export_dictionary_entries_request.ExportDictionaryEntriesRequest = {

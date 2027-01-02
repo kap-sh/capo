@@ -19,14 +19,14 @@ class KmsEncryptionSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: KmsEncryptionSettings) -> dict:
+def _serialize_aws_json_1_0(value: KmsEncryptionSettings) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     if "encryption_context" in value:
         import capo_verifiedpermissions.types.encryption_context
 
         out["encryptionContext"] = (
-            capo_verifiedpermissions.types.encryption_context.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.encryption_context._serialize_aws_json_1_0(
                 value["encryption_context"]
             )
         )

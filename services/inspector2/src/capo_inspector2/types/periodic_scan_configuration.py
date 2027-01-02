@@ -21,26 +21,28 @@ class PeriodicScanConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PeriodicScanConfiguration) -> dict:
+def _serialize_json(value: PeriodicScanConfiguration) -> dict:
     out: dict = {}
     if "frequency" in value:
         import capo_inspector2.types.periodic_scan_frequency
 
-        out["frequency"] = capo_inspector2.types.periodic_scan_frequency.serialize_json(
-            value["frequency"]
+        out["frequency"] = (
+            capo_inspector2.types.periodic_scan_frequency._serialize_json(
+                value["frequency"]
+            )
         )
     if "frequency_expression" in value:
         out["frequencyExpression"] = value["frequency_expression"]
     return out
 
 
-def deserialize_json(data: dict) -> PeriodicScanConfiguration:
+def _deserialize_json(data: dict) -> PeriodicScanConfiguration:
     out: PeriodicScanConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("frequency") is not None:
         import capo_inspector2.types.periodic_scan_frequency
 
         out["frequency"] = (
-            capo_inspector2.types.periodic_scan_frequency.deserialize_json(
+            capo_inspector2.types.periodic_scan_frequency._deserialize_json(
                 data["frequency"]
             )
         )

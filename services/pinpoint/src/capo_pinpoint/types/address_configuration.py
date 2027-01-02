@@ -29,20 +29,20 @@ class AddressConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddressConfiguration) -> dict:
+def _serialize_json(value: AddressConfiguration) -> dict:
     out: dict = {}
     if "body_override" in value:
         out["BodyOverride"] = value["body_override"]
     if "channel_type" in value:
         import capo_pinpoint.types.channel_type
 
-        out["ChannelType"] = capo_pinpoint.types.channel_type.serialize_json(
+        out["ChannelType"] = capo_pinpoint.types.channel_type._serialize_json(
             value["channel_type"]
         )
     if "context" in value:
         import capo_pinpoint.types.map_of__string
 
-        out["Context"] = capo_pinpoint.types.map_of__string.serialize_json(
+        out["Context"] = capo_pinpoint.types.map_of__string._serialize_json(
             value["context"]
         )
     if "raw_content" in value:
@@ -51,7 +51,7 @@ def serialize_json(value: AddressConfiguration) -> dict:
         import capo_pinpoint.types.map_of_list_of__string
 
         out["Substitutions"] = (
-            capo_pinpoint.types.map_of_list_of__string.serialize_json(
+            capo_pinpoint.types.map_of_list_of__string._serialize_json(
                 value["substitutions"]
             )
         )

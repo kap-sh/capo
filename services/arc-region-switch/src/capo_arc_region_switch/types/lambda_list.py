@@ -9,50 +9,50 @@ LambdaList: TypeAlias = list["capo_arc_region_switch.types.lambdas.Lambdas"]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LambdaList) -> list:
+def _serialize_aws_json_1_0(value: LambdaList) -> list:
     import capo_arc_region_switch.types.lambdas
 
     out: list = []
     for item in value:
-        out.append(capo_arc_region_switch.types.lambdas.serialize_aws_json_1_0(item))
+        out.append(capo_arc_region_switch.types.lambdas._serialize_aws_json_1_0(item))
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> LambdaList:
+def _deserialize_aws_json_1_0(data: list) -> LambdaList:
     import capo_arc_region_switch.types.lambdas
 
     out: LambdaList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_arc_region_switch.types.lambdas.deserialize_aws_json_1_0(item))
+        out.append(capo_arc_region_switch.types.lambdas._deserialize_aws_json_1_0(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LambdaList) -> list:
+def _serialize_cbor(value: LambdaList) -> list:
     import capo_arc_region_switch.types.lambdas
 
     out: list = []
     for item in value:
-        out.append(capo_arc_region_switch.types.lambdas.serialize_cbor(item))
+        out.append(capo_arc_region_switch.types.lambdas._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> LambdaList:
+def _deserialize_cbor(data: list) -> LambdaList:
     import capo_arc_region_switch.types.lambdas
 
     out: LambdaList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_arc_region_switch.types.lambdas.deserialize_cbor(item))
+        out.append(capo_arc_region_switch.types.lambdas._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: LambdaList) -> list[Any]:
+def _redact_sensitive(value: LambdaList) -> list[Any]:
     import capo_arc_region_switch.types.lambdas
 
     return [
-        capo_arc_region_switch.types.lambdas.redact_sensitive(item) for item in value
+        capo_arc_region_switch.types.lambdas._redact_sensitive(item) for item in value
     ]

@@ -28,7 +28,7 @@ AttributeValueList: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeValueList) -> dict:
+def _serialize_json(value: AttributeValueList) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AttributeValueList: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: AttributeValueList) -> dict:
         import capo_ssm_incidents.types.string_list
 
         return {
-            "stringValues": capo_ssm_incidents.types.string_list.serialize_json(
+            "stringValues": capo_ssm_incidents.types.string_list._serialize_json(
                 value["stringValues"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: AttributeValueList) -> dict:
         import capo_ssm_incidents.types.integer_list
 
         return {
-            "integerValues": capo_ssm_incidents.types.integer_list.serialize_json(
+            "integerValues": capo_ssm_incidents.types.integer_list._serialize_json(
                 value["integerValues"]
             )
         }

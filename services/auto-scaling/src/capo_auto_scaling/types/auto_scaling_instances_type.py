@@ -21,14 +21,14 @@ class AutoScalingInstancesType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AutoScalingInstancesType:
+def _deserialize_query(el: Element) -> AutoScalingInstancesType:
     out: AutoScalingInstancesType = {}  # type: ignore[typeddict-item]
     child_auto_scaling_instances = el.find("AutoScalingInstances")
     if child_auto_scaling_instances is not None:
         import capo_auto_scaling.types.auto_scaling_instances
 
         out["auto_scaling_instances"] = (
-            capo_auto_scaling.types.auto_scaling_instances.deserialize_query(
+            capo_auto_scaling.types.auto_scaling_instances._deserialize_query(
                 child_auto_scaling_instances
             )
         )

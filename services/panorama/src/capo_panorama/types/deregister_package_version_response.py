@@ -8,6 +8,6 @@ class DeregisterPackageVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeregisterPackageVersionResponse:
+def _deserialize_json(data: dict) -> DeregisterPackageVersionResponse:
     out: DeregisterPackageVersionResponse = {}  # type: ignore[typeddict-item]
     return out

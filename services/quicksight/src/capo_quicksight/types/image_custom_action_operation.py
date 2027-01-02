@@ -23,13 +23,13 @@ class ImageCustomActionOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageCustomActionOperation) -> dict:
+def _serialize_json(value: ImageCustomActionOperation) -> dict:
     out: dict = {}
     if "navigation_operation" in value:
         import capo_quicksight.types.custom_action_navigation_operation
 
         out["NavigationOperation"] = (
-            capo_quicksight.types.custom_action_navigation_operation.serialize_json(
+            capo_quicksight.types.custom_action_navigation_operation._serialize_json(
                 value["navigation_operation"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_json(value: ImageCustomActionOperation) -> dict:
         import capo_quicksight.types.custom_action_url_operation
 
         out["URLOperation"] = (
-            capo_quicksight.types.custom_action_url_operation.serialize_json(
+            capo_quicksight.types.custom_action_url_operation._serialize_json(
                 value["url_operation"]
             )
         )
@@ -45,20 +45,20 @@ def serialize_json(value: ImageCustomActionOperation) -> dict:
         import capo_quicksight.types.custom_action_set_parameters_operation
 
         out["SetParametersOperation"] = (
-            capo_quicksight.types.custom_action_set_parameters_operation.serialize_json(
+            capo_quicksight.types.custom_action_set_parameters_operation._serialize_json(
                 value["set_parameters_operation"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ImageCustomActionOperation:
+def _deserialize_json(data: dict) -> ImageCustomActionOperation:
     out: ImageCustomActionOperation = {}  # type: ignore[typeddict-item]
     if data.get("NavigationOperation") is not None:
         import capo_quicksight.types.custom_action_navigation_operation
 
         out["navigation_operation"] = (
-            capo_quicksight.types.custom_action_navigation_operation.deserialize_json(
+            capo_quicksight.types.custom_action_navigation_operation._deserialize_json(
                 data["NavigationOperation"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> ImageCustomActionOperation:
         import capo_quicksight.types.custom_action_url_operation
 
         out["url_operation"] = (
-            capo_quicksight.types.custom_action_url_operation.deserialize_json(
+            capo_quicksight.types.custom_action_url_operation._deserialize_json(
                 data["URLOperation"]
             )
         )
@@ -74,20 +74,20 @@ def deserialize_json(data: dict) -> ImageCustomActionOperation:
         import capo_quicksight.types.custom_action_set_parameters_operation
 
         out["set_parameters_operation"] = (
-            capo_quicksight.types.custom_action_set_parameters_operation.deserialize_json(
+            capo_quicksight.types.custom_action_set_parameters_operation._deserialize_json(
                 data["SetParametersOperation"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ImageCustomActionOperation) -> dict[str, Any]:
+def _redact_sensitive(value: ImageCustomActionOperation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "set_parameters_operation" in value:
         import capo_quicksight.types.custom_action_set_parameters_operation
 
         out["set_parameters_operation"] = (
-            capo_quicksight.types.custom_action_set_parameters_operation.redact_sensitive(
+            capo_quicksight.types.custom_action_set_parameters_operation._redact_sensitive(
                 value["set_parameters_operation"]
             )
         )

@@ -33,7 +33,7 @@ class VirtualEdgeNetworkGatewayRouteTarget(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteTarget:
+def _deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteTarget:
     out: VirtualEdgeNetworkGatewayRouteTarget = {}  # type: ignore[typeddict-item]
     child_secondary_subnet_id = el.find("secondarySubnetId")
     if child_secondary_subnet_id is not None:

@@ -16,12 +16,12 @@ class DeletePhoneNumberRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePhoneNumberRequest) -> dict:
+def _serialize_json(value: DeletePhoneNumberRequest) -> dict:
     out: dict = {}
     return out
 
 
-def redact_sensitive(value: DeletePhoneNumberRequest) -> dict[str, Any]:
+def _redact_sensitive(value: DeletePhoneNumberRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "phone_number_id" in value:
         out["phone_number_id"] = "*** Sensitive Data Redacted ***"

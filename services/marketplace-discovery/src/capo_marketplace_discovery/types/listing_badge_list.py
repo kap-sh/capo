@@ -11,7 +11,7 @@ ListingBadgeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListingBadgeList:
+def _deserialize_json(data: list) -> ListingBadgeList:
     import capo_marketplace_discovery.types.listing_badge
 
     out: ListingBadgeList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ListingBadgeList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.listing_badge.deserialize_json(item)
+            capo_marketplace_discovery.types.listing_badge._deserialize_json(item)
         )
     return out

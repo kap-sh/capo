@@ -34,7 +34,7 @@ class InputSecurityGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InputSecurityGroup:
+def _deserialize_json(data: dict) -> InputSecurityGroup:
     out: InputSecurityGroup = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -43,31 +43,33 @@ def deserialize_json(data: dict) -> InputSecurityGroup:
     if data.get("inputs") is not None:
         import capo_medialive.types.__list_of__string
 
-        out["inputs"] = capo_medialive.types.__list_of__string.deserialize_json(
+        out["inputs"] = capo_medialive.types.__list_of__string._deserialize_json(
             data["inputs"]
         )
     if data.get("state") is not None:
         import capo_medialive.types.input_security_group_state
 
-        out["state"] = capo_medialive.types.input_security_group_state.deserialize_json(
-            data["state"]
+        out["state"] = (
+            capo_medialive.types.input_security_group_state._deserialize_json(
+                data["state"]
+            )
         )
     if data.get("tags") is not None:
         import capo_medialive.types.tags
 
-        out["tags"] = capo_medialive.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_medialive.types.tags._deserialize_json(data["tags"])
     if data.get("whitelistRules") is not None:
         import capo_medialive.types.__list_of_input_whitelist_rule
 
         out["whitelist_rules"] = (
-            capo_medialive.types.__list_of_input_whitelist_rule.deserialize_json(
+            capo_medialive.types.__list_of_input_whitelist_rule._deserialize_json(
                 data["whitelistRules"]
             )
         )
     if data.get("channels") is not None:
         import capo_medialive.types.__list_of__string
 
-        out["channels"] = capo_medialive.types.__list_of__string.deserialize_json(
+        out["channels"] = capo_medialive.types.__list_of__string._deserialize_json(
             data["channels"]
         )
     return out

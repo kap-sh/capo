@@ -19,7 +19,7 @@ class RecommendationJobOutputConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecommendationJobOutputConfig) -> dict:
+def _serialize_aws_json_1_1(value: RecommendationJobOutputConfig) -> dict:
     out: dict = {}
     if "kms_key_id" in value:
         out["KmsKeyId"] = value["kms_key_id"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: RecommendationJobOutputConfig) -> dict:
         import capo_sagemaker.types.recommendation_job_compiled_output_config
 
         out["CompiledOutputConfig"] = (
-            capo_sagemaker.types.recommendation_job_compiled_output_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_compiled_output_config._serialize_aws_json_1_1(
                 value["compiled_output_config"]
             )
         )

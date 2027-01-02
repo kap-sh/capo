@@ -20,7 +20,7 @@ class ManagedSourceEventMetadataSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ManagedSourceEventMetadataSummary:
+def _deserialize_json(data: dict) -> ManagedSourceEventMetadataSummary:
     out: ManagedSourceEventMetadataSummary = {}  # type: ignore[typeddict-item]
     if data.get("eventOriginRegion") is not None:
         out["event_origin_region"] = data["eventOriginRegion"]

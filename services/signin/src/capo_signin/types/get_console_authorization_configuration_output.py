@@ -18,7 +18,7 @@ class GetConsoleAuthorizationConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetConsoleAuthorizationConfigurationOutput:
+def _deserialize_json(data: dict) -> GetConsoleAuthorizationConfigurationOutput:
     out: GetConsoleAuthorizationConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("targetId") is not None:
         out["target_id"] = data["targetId"]

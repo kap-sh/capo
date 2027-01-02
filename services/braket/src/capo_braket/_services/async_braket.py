@@ -194,7 +194,7 @@ class AsyncBraketClient:
         self.quantum_task_resource = AsyncQuantumTaskResource(self)
         self.spending_limit_resource = AsyncSpendingLimitResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncBraketClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -266,7 +266,7 @@ class AsyncBraketClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_braket.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -316,7 +316,7 @@ class AsyncBraketClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_braket.types.tag_resource_request.TagResourceRequest = {
@@ -367,7 +367,7 @@ class AsyncBraketClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_braket.types.untag_resource_request.UntagResourceRequest = {
@@ -418,7 +418,7 @@ class AsyncBraketClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDevice")
         )
         input_: capo_braket.types.get_device_request.GetDeviceRequest = {
@@ -471,7 +471,7 @@ class AsyncBraketClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchDevices")
         )
         input_: capo_braket.types.search_devices_request.SearchDevicesRequest = {
@@ -584,7 +584,7 @@ class AsyncBraketClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateJob")
         )
         input_: capo_braket.types.create_job_request.CreateJobRequest = {
@@ -658,7 +658,7 @@ class AsyncBraketClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetJob")
         )
         input_: capo_braket.types.get_job_request.GetJobRequest = {"job_arn": job_arn}
@@ -709,7 +709,7 @@ class AsyncBraketClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelJob")
         )
         input_: capo_braket.types.cancel_job_request.CancelJobRequest = {
@@ -762,7 +762,7 @@ class AsyncBraketClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchJobs")
         )
         input_: capo_braket.types.search_jobs_request.SearchJobsRequest = {
@@ -864,7 +864,7 @@ class AsyncBraketClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateQuantumTask")
         )
         input_: capo_braket.types.create_quantum_task_request.CreateQuantumTaskRequest = {
@@ -935,7 +935,7 @@ class AsyncBraketClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQuantumTask")
         )
         input_: capo_braket.types.get_quantum_task_request.GetQuantumTaskRequest = {
@@ -990,7 +990,7 @@ class AsyncBraketClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelQuantumTask")
         )
         input_: capo_braket.types.cancel_quantum_task_request.CancelQuantumTaskRequest = {
@@ -1046,7 +1046,7 @@ class AsyncBraketClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchQuantumTasks")
         )
         input_: capo_braket.types.search_quantum_tasks_request.SearchQuantumTasksRequest = {
@@ -1132,7 +1132,7 @@ class AsyncBraketClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSpendingLimit")
         )
         input_: capo_braket.types.create_spending_limit_request.CreateSpendingLimitRequest = {
@@ -1196,7 +1196,7 @@ class AsyncBraketClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSpendingLimit")
         )
         input_: capo_braket.types.update_spending_limit_request.UpdateSpendingLimitRequest = {
@@ -1253,7 +1253,7 @@ class AsyncBraketClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSpendingLimit")
         )
         input_: capo_braket.types.delete_spending_limit_request.DeleteSpendingLimitRequest = {
@@ -1310,7 +1310,7 @@ class AsyncBraketClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchSpendingLimits")
         )
         input_: capo_braket.types.search_spending_limits_request.SearchSpendingLimitsRequest = {}

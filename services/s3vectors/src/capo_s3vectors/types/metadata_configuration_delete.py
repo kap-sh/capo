@@ -16,13 +16,13 @@ class MetadataConfigurationDelete(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataConfigurationDelete) -> dict:
+def _serialize_json(value: MetadataConfigurationDelete) -> dict:
     out: dict = {}
     if "text_search_configurations" in value:
         import capo_s3vectors.types.text_search_configuration_keys
 
         out["textSearchConfigurations"] = (
-            capo_s3vectors.types.text_search_configuration_keys.serialize_json(
+            capo_s3vectors.types.text_search_configuration_keys._serialize_json(
                 value["text_search_configurations"]
             )
         )

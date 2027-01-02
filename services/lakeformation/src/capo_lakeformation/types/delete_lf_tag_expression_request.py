@@ -19,7 +19,7 @@ class DeleteLFTagExpressionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteLFTagExpressionRequest) -> dict:
+def _serialize_json(value: DeleteLFTagExpressionRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "catalog_id" in value:

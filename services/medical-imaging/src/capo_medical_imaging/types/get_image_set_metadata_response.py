@@ -19,7 +19,7 @@ class GetImageSetMetadataResponse(TypedDict, closed=True):
     """<p>The compression format in which image set metadata attributes are returned.</p>"""
 
 
-def redact_sensitive(value: GetImageSetMetadataResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetImageSetMetadataResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "image_set_metadata_blob" in value:
         out["image_set_metadata_blob"] = "*** Streaming Data Redacted ***"

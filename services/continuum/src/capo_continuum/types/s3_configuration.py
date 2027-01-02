@@ -22,7 +22,7 @@ class S3Configuration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Configuration) -> dict:
+def _serialize_json(value: S3Configuration) -> dict:
     out: dict = {}
     out["bucket"] = value["bucket"]
     out["roleArn"] = value["role_arn"]
@@ -30,7 +30,7 @@ def serialize_json(value: S3Configuration) -> dict:
     return out
 
 
-def redact_sensitive(value: S3Configuration) -> dict[str, Any]:
+def _redact_sensitive(value: S3Configuration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "external_id" in value:
         out["external_id"] = "*** Sensitive Data Redacted ***"

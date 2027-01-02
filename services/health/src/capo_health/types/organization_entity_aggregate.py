@@ -25,7 +25,7 @@ class OrganizationEntityAggregate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OrganizationEntityAggregate:
+def _deserialize_aws_json_1_1(data: dict) -> OrganizationEntityAggregate:
     out: OrganizationEntityAggregate = {}  # type: ignore[typeddict-item]
     if data.get("eventArn") is not None:
         out["event_arn"] = data["eventArn"]
@@ -36,14 +36,14 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationEntityAggregate:
     if data.get("statuses") is not None:
         import capo_health.types.entity_statuses
 
-        out["statuses"] = capo_health.types.entity_statuses.deserialize_aws_json_1_1(
+        out["statuses"] = capo_health.types.entity_statuses._deserialize_aws_json_1_1(
             data["statuses"]
         )
     if data.get("accounts") is not None:
         import capo_health.types.account_entity_aggregates_list
 
         out["accounts"] = (
-            capo_health.types.account_entity_aggregates_list.deserialize_aws_json_1_1(
+            capo_health.types.account_entity_aggregates_list._deserialize_aws_json_1_1(
                 data["accounts"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationEntityAggregate:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> OrganizationEntityAggregate:
+def _deserialize_cbor(data: dict) -> OrganizationEntityAggregate:
     out: OrganizationEntityAggregate = {}  # type: ignore[typeddict-item]
     if data.get("eventArn") is not None:
         out["event_arn"] = data["eventArn"]
@@ -62,14 +62,14 @@ def deserialize_cbor(data: dict) -> OrganizationEntityAggregate:
     if data.get("statuses") is not None:
         import capo_health.types.entity_statuses
 
-        out["statuses"] = capo_health.types.entity_statuses.deserialize_cbor(
+        out["statuses"] = capo_health.types.entity_statuses._deserialize_cbor(
             data["statuses"]
         )
     if data.get("accounts") is not None:
         import capo_health.types.account_entity_aggregates_list
 
         out["accounts"] = (
-            capo_health.types.account_entity_aggregates_list.deserialize_cbor(
+            capo_health.types.account_entity_aggregates_list._deserialize_cbor(
                 data["accounts"]
             )
         )

@@ -11,9 +11,9 @@ CdnIdentifierSecretArns: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CdnIdentifierSecretArns) -> list:
+def _serialize_json(value: CdnIdentifierSecretArns) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> CdnIdentifierSecretArns:
+def _deserialize_json(data: list) -> CdnIdentifierSecretArns:
     return [item for item in data if item is not None]

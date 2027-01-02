@@ -21,13 +21,13 @@ class SrtListenerSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SrtListenerSettings:
+def _deserialize_json(data: dict) -> SrtListenerSettings:
     out: SrtListenerSettings = {}  # type: ignore[typeddict-item]
     if data.get("decryption") is not None:
         import capo_medialive.types.srt_listener_decryption
 
         out["decryption"] = (
-            capo_medialive.types.srt_listener_decryption.deserialize_json(
+            capo_medialive.types.srt_listener_decryption._deserialize_json(
                 data["decryption"]
             )
         )

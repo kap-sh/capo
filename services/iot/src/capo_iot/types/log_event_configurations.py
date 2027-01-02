@@ -11,21 +11,21 @@ LogEventConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogEventConfigurations) -> list:
+def _serialize_json(value: LogEventConfigurations) -> list:
     import capo_iot.types.log_event_configuration
 
     out: list = []
     for item in value:
-        out.append(capo_iot.types.log_event_configuration.serialize_json(item))
+        out.append(capo_iot.types.log_event_configuration._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> LogEventConfigurations:
+def _deserialize_json(data: list) -> LogEventConfigurations:
     import capo_iot.types.log_event_configuration
 
     out: LogEventConfigurations = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.log_event_configuration.deserialize_json(item))
+        out.append(capo_iot.types.log_event_configuration._deserialize_json(item))
     return out

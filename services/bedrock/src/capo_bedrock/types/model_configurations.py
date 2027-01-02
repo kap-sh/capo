@@ -11,21 +11,21 @@ ModelConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelConfigurations) -> list:
+def _serialize_json(value: ModelConfigurations) -> list:
     import capo_bedrock.types.model_configuration
 
     out: list = []
     for item in value:
-        out.append(capo_bedrock.types.model_configuration.serialize_json(item))
+        out.append(capo_bedrock.types.model_configuration._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ModelConfigurations:
+def _deserialize_json(data: list) -> ModelConfigurations:
     import capo_bedrock.types.model_configuration
 
     out: ModelConfigurations = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock.types.model_configuration.deserialize_json(item))
+        out.append(capo_bedrock.types.model_configuration._deserialize_json(item))
     return out

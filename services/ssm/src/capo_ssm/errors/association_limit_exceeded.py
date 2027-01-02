@@ -11,7 +11,7 @@ class AssociationLimitExceeded_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssociationLimitExceeded_:
+def _deserialize_aws_json_1_1(data: dict) -> AssociationLimitExceeded_:
     out: AssociationLimitExceeded_ = {}  # type: ignore[typeddict-item]
     return out
 
@@ -39,7 +39,7 @@ class AssociationLimitExceeded(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "AssociationLimitExceeded":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

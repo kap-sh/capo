@@ -11,20 +11,20 @@ NatGatewayCreateMappingsList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: NatGatewayCreateMappingsList) -> list:
+def _serialize_aws_json_1_0(value: NatGatewayCreateMappingsList) -> list:
     import capo_network_firewall.types.nat_gateway_create_mapping
 
     out: list = []
     for item in value:
         out.append(
-            capo_network_firewall.types.nat_gateway_create_mapping.serialize_aws_json_1_0(
+            capo_network_firewall.types.nat_gateway_create_mapping._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> NatGatewayCreateMappingsList:
+def _deserialize_aws_json_1_0(data: list) -> NatGatewayCreateMappingsList:
     import capo_network_firewall.types.nat_gateway_create_mapping
 
     out: NatGatewayCreateMappingsList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> NatGatewayCreateMappingsList:
         if item is None:
             continue
         out.append(
-            capo_network_firewall.types.nat_gateway_create_mapping.deserialize_aws_json_1_0(
+            capo_network_firewall.types.nat_gateway_create_mapping._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -40,18 +40,18 @@ def deserialize_aws_json_1_0(data: list) -> NatGatewayCreateMappingsList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NatGatewayCreateMappingsList) -> list:
+def _serialize_cbor(value: NatGatewayCreateMappingsList) -> list:
     import capo_network_firewall.types.nat_gateway_create_mapping
 
     out: list = []
     for item in value:
         out.append(
-            capo_network_firewall.types.nat_gateway_create_mapping.serialize_cbor(item)
+            capo_network_firewall.types.nat_gateway_create_mapping._serialize_cbor(item)
         )
     return out
 
 
-def deserialize_cbor(data: list) -> NatGatewayCreateMappingsList:
+def _deserialize_cbor(data: list) -> NatGatewayCreateMappingsList:
     import capo_network_firewall.types.nat_gateway_create_mapping
 
     out: NatGatewayCreateMappingsList = []
@@ -59,7 +59,7 @@ def deserialize_cbor(data: list) -> NatGatewayCreateMappingsList:
         if item is None:
             continue
         out.append(
-            capo_network_firewall.types.nat_gateway_create_mapping.deserialize_cbor(
+            capo_network_firewall.types.nat_gateway_create_mapping._deserialize_cbor(
                 item
             )
         )

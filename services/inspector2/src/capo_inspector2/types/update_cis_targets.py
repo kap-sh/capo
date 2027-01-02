@@ -21,19 +21,19 @@ class UpdateCisTargets(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCisTargets) -> dict:
+def _serialize_json(value: UpdateCisTargets) -> dict:
     out: dict = {}
     if "account_ids" in value:
         import capo_inspector2.types.target_account_list
 
-        out["accountIds"] = capo_inspector2.types.target_account_list.serialize_json(
+        out["accountIds"] = capo_inspector2.types.target_account_list._serialize_json(
             value["account_ids"]
         )
     if "target_resource_tags" in value:
         import capo_inspector2.types.target_resource_tags
 
         out["targetResourceTags"] = (
-            capo_inspector2.types.target_resource_tags.serialize_json(
+            capo_inspector2.types.target_resource_tags._serialize_json(
                 value["target_resource_tags"]
             )
         )

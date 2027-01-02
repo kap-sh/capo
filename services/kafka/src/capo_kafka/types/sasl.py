@@ -17,27 +17,27 @@ class Sasl(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Sasl) -> dict:
+def _serialize_json(value: Sasl) -> dict:
     out: dict = {}
     if "scram" in value:
         import capo_kafka.types.scram
 
-        out["scram"] = capo_kafka.types.scram.serialize_json(value["scram"])
+        out["scram"] = capo_kafka.types.scram._serialize_json(value["scram"])
     if "iam" in value:
         import capo_kafka.types.iam
 
-        out["iam"] = capo_kafka.types.iam.serialize_json(value["iam"])
+        out["iam"] = capo_kafka.types.iam._serialize_json(value["iam"])
     return out
 
 
-def deserialize_json(data: dict) -> Sasl:
+def _deserialize_json(data: dict) -> Sasl:
     out: Sasl = {}  # type: ignore[typeddict-item]
     if data.get("scram") is not None:
         import capo_kafka.types.scram
 
-        out["scram"] = capo_kafka.types.scram.deserialize_json(data["scram"])
+        out["scram"] = capo_kafka.types.scram._deserialize_json(data["scram"])
     if data.get("iam") is not None:
         import capo_kafka.types.iam
 
-        out["iam"] = capo_kafka.types.iam.deserialize_json(data["iam"])
+        out["iam"] = capo_kafka.types.iam._deserialize_json(data["iam"])
     return out

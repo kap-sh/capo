@@ -23,7 +23,7 @@ class CreateSnapshotCopyConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSnapshotCopyConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateSnapshotCopyConfigurationRequest) -> dict:
     out: dict = {}
     out["namespaceName"] = value["namespace_name"]
     out["destinationRegion"] = value["destination_region"]

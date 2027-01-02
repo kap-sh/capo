@@ -14,13 +14,13 @@ class FileContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FileContent) -> dict:
+def _serialize_json(value: FileContent) -> dict:
     out: dict = {}
     out["fileArn"] = value["file_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> FileContent:
+def _deserialize_json(data: dict) -> FileContent:
     out: FileContent = {}  # type: ignore[typeddict-item]
     if data.get("fileArn") is not None:
         out["file_arn"] = data["fileArn"]

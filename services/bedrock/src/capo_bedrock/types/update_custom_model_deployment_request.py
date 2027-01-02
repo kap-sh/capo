@@ -17,7 +17,7 @@ class UpdateCustomModelDeploymentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCustomModelDeploymentRequest) -> dict:
+def _serialize_json(value: UpdateCustomModelDeploymentRequest) -> dict:
     out: dict = {}
     out["modelArn"] = value["model_arn"]
     return out

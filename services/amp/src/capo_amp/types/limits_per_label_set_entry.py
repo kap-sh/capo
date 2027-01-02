@@ -9,14 +9,14 @@ class LimitsPerLabelSetEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LimitsPerLabelSetEntry) -> dict:
+def _serialize_json(value: LimitsPerLabelSetEntry) -> dict:
     out: dict = {}
     if "max_series" in value:
         out["maxSeries"] = value["max_series"]
     return out
 
 
-def deserialize_json(data: dict) -> LimitsPerLabelSetEntry:
+def _deserialize_json(data: dict) -> LimitsPerLabelSetEntry:
     out: LimitsPerLabelSetEntry = {}  # type: ignore[typeddict-item]
     if data.get("maxSeries") is not None:
         out["max_series"] = data["maxSeries"]

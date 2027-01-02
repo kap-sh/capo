@@ -11,18 +11,18 @@ FindingsSelectedFieldList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingsSelectedFieldList) -> list:
+def _serialize_json(value: FindingsSelectedFieldList) -> list:
     import capo_securityhub.types.findings_selectable_field
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.findings_selectable_field.serialize_json(item)
+            capo_securityhub.types.findings_selectable_field._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> FindingsSelectedFieldList:
+def _deserialize_json(data: list) -> FindingsSelectedFieldList:
     import capo_securityhub.types.findings_selectable_field
 
     out: FindingsSelectedFieldList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> FindingsSelectedFieldList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.findings_selectable_field.deserialize_json(item)
+            capo_securityhub.types.findings_selectable_field._deserialize_json(item)
         )
     return out

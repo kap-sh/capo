@@ -37,7 +37,7 @@ class GlobalNetwork(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GlobalNetwork:
+def _deserialize_json(data: dict) -> GlobalNetwork:
     out: GlobalNetwork = {}  # type: ignore[typeddict-item]
     if data.get("GlobalNetworkId") is not None:
         out["global_network_id"] = data["GlobalNetworkId"]
@@ -48,17 +48,17 @@ def deserialize_json(data: dict) -> GlobalNetwork:
     if data.get("CreatedAt") is not None:
         import capo_networkmanager.types.date_time
 
-        out["created_at"] = capo_networkmanager.types.date_time.deserialize_json(
+        out["created_at"] = capo_networkmanager.types.date_time._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("State") is not None:
         import capo_networkmanager.types.global_network_state
 
-        out["state"] = capo_networkmanager.types.global_network_state.deserialize_json(
+        out["state"] = capo_networkmanager.types.global_network_state._deserialize_json(
             data["State"]
         )
     if data.get("Tags") is not None:
         import capo_networkmanager.types.tag_list
 
-        out["tags"] = capo_networkmanager.types.tag_list.deserialize_json(data["Tags"])
+        out["tags"] = capo_networkmanager.types.tag_list._deserialize_json(data["Tags"])
     return out

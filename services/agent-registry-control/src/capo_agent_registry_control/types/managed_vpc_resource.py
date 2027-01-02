@@ -33,18 +33,18 @@ class ManagedVpcResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedVpcResource) -> dict:
+def _serialize_json(value: ManagedVpcResource) -> dict:
     out: dict = {}
     out["vpcIdentifier"] = value["vpc_identifier"]
     import capo_agent_registry_control.types.subnet_ids
 
-    out["subnetIds"] = capo_agent_registry_control.types.subnet_ids.serialize_json(
+    out["subnetIds"] = capo_agent_registry_control.types.subnet_ids._serialize_json(
         value["subnet_ids"]
     )
     import capo_agent_registry_control.types.endpoint_ip_address_type
 
     out["endpointIpAddressType"] = (
-        capo_agent_registry_control.types.endpoint_ip_address_type.serialize_json(
+        capo_agent_registry_control.types.endpoint_ip_address_type._serialize_json(
             value["endpoint_ip_address_type"]
         )
     )
@@ -52,14 +52,14 @@ def serialize_json(value: ManagedVpcResource) -> dict:
         import capo_agent_registry_control.types.security_group_ids
 
         out["securityGroupIds"] = (
-            capo_agent_registry_control.types.security_group_ids.serialize_json(
+            capo_agent_registry_control.types.security_group_ids._serialize_json(
                 value["security_group_ids"]
             )
         )
     if "tags" in value:
         import capo_agent_registry_control.types.tags_map
 
-        out["tags"] = capo_agent_registry_control.types.tags_map.serialize_json(
+        out["tags"] = capo_agent_registry_control.types.tags_map._serialize_json(
             value["tags"]
         )
     if "routing_domain" in value:
@@ -67,7 +67,7 @@ def serialize_json(value: ManagedVpcResource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ManagedVpcResource:
+def _deserialize_json(data: dict) -> ManagedVpcResource:
     out: ManagedVpcResource = {}  # type: ignore[typeddict-item]
     if data.get("vpcIdentifier") is not None:
         out["vpc_identifier"] = data["vpcIdentifier"]
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> ManagedVpcResource:
         import capo_agent_registry_control.types.subnet_ids
 
         out["subnet_ids"] = (
-            capo_agent_registry_control.types.subnet_ids.deserialize_json(
+            capo_agent_registry_control.types.subnet_ids._deserialize_json(
                 data["subnetIds"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> ManagedVpcResource:
         import capo_agent_registry_control.types.endpoint_ip_address_type
 
         out["endpoint_ip_address_type"] = (
-            capo_agent_registry_control.types.endpoint_ip_address_type.deserialize_json(
+            capo_agent_registry_control.types.endpoint_ip_address_type._deserialize_json(
                 data["endpointIpAddressType"]
             )
         )
@@ -102,14 +102,14 @@ def deserialize_json(data: dict) -> ManagedVpcResource:
         import capo_agent_registry_control.types.security_group_ids
 
         out["security_group_ids"] = (
-            capo_agent_registry_control.types.security_group_ids.deserialize_json(
+            capo_agent_registry_control.types.security_group_ids._deserialize_json(
                 data["securityGroupIds"]
             )
         )
     if data.get("tags") is not None:
         import capo_agent_registry_control.types.tags_map
 
-        out["tags"] = capo_agent_registry_control.types.tags_map.deserialize_json(
+        out["tags"] = capo_agent_registry_control.types.tags_map._deserialize_json(
             data["tags"]
         )
     if data.get("routingDomain") is not None:

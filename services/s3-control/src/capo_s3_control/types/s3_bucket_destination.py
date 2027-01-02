@@ -35,14 +35,14 @@ class S3BucketDestination(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: S3BucketDestination, parent: Element, tag: str) -> None:
+def _serialize_xml(value: S3BucketDestination, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_s3_control.types.format
 
-    capo_s3_control.types.format.serialize_xml(value["format"], el, "Format")
+    capo_s3_control.types.format._serialize_xml(value["format"], el, "Format")
     import capo_s3_control.types.output_schema_version
 
-    capo_s3_control.types.output_schema_version.serialize_xml(
+    capo_s3_control.types.output_schema_version._serialize_xml(
         value["output_schema_version"], el, "OutputSchemaVersion"
     )
     SubElement(el, "AccountId").text = str(value["account_id"])
@@ -52,18 +52,18 @@ def serialize_xml(value: S3BucketDestination, parent: Element, tag: str) -> None
     if "encryption" in value:
         import capo_s3_control.types.storage_lens_data_export_encryption
 
-        capo_s3_control.types.storage_lens_data_export_encryption.serialize_xml(
+        capo_s3_control.types.storage_lens_data_export_encryption._serialize_xml(
             value["encryption"], el, "Encryption"
         )
 
 
-def deserialize_xml(el: Element) -> S3BucketDestination:
+def _deserialize_xml(el: Element) -> S3BucketDestination:
     out: S3BucketDestination = {}  # type: ignore[typeddict-item]
     child_format = el.find("Format")
     if child_format is not None:
         import capo_s3_control.types.format
 
-        out["format"] = capo_s3_control.types.format.deserialize_xml(child_format)
+        out["format"] = capo_s3_control.types.format._deserialize_xml(child_format)
     else:
         import typing
 
@@ -73,7 +73,7 @@ def deserialize_xml(el: Element) -> S3BucketDestination:
         import capo_s3_control.types.output_schema_version
 
         out["output_schema_version"] = (
-            capo_s3_control.types.output_schema_version.deserialize_xml(
+            capo_s3_control.types.output_schema_version._deserialize_xml(
                 child_output_schema_version
             )
         )
@@ -101,7 +101,7 @@ def deserialize_xml(el: Element) -> S3BucketDestination:
         import capo_s3_control.types.storage_lens_data_export_encryption
 
         out["encryption"] = (
-            capo_s3_control.types.storage_lens_data_export_encryption.deserialize_xml(
+            capo_s3_control.types.storage_lens_data_export_encryption._deserialize_xml(
                 child_encryption
             )
         )

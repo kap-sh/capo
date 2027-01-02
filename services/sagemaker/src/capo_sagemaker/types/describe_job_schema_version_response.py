@@ -24,13 +24,13 @@ class DescribeJobSchemaVersionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeJobSchemaVersionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeJobSchemaVersionResponse:
     out: DescribeJobSchemaVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobCategory") is not None:
         import capo_sagemaker.types.job_category
 
         out["job_category"] = (
-            capo_sagemaker.types.job_category.deserialize_aws_json_1_1(
+            capo_sagemaker.types.job_category._deserialize_aws_json_1_1(
                 data["JobCategory"]
             )
         )

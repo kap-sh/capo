@@ -13,7 +13,7 @@ VectorIndexesBulkVectorBytesMap: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> VectorIndexesBulkVectorBytesMap:
+def _deserialize_aws_json_1_0(data: dict) -> VectorIndexesBulkVectorBytesMap:
     out: VectorIndexesBulkVectorBytesMap = {}
     for key, value in data.items():
         if value is None:
@@ -21,7 +21,7 @@ def deserialize_aws_json_1_0(data: dict) -> VectorIndexesBulkVectorBytesMap:
         import capo_dynamodb.types.bulk_operation_vector_bytes
 
         out[key] = (
-            capo_dynamodb.types.bulk_operation_vector_bytes.deserialize_aws_json_1_0(
+            capo_dynamodb.types.bulk_operation_vector_bytes._deserialize_aws_json_1_0(
                 value
             )
         )

@@ -38,37 +38,37 @@ class GetEstimatedWaterAllocationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEstimatedWaterAllocationRequest) -> dict:
+def _serialize_json(value: GetEstimatedWaterAllocationRequest) -> dict:
     out: dict = {}
     import capo_sustainability.types.time_period
 
-    out["TimePeriod"] = capo_sustainability.types.time_period.serialize_json(
+    out["TimePeriod"] = capo_sustainability.types.time_period._serialize_json(
         value["time_period"]
     )
     if "group_by" in value:
         import capo_sustainability.types.dimension_list
 
-        out["GroupBy"] = capo_sustainability.types.dimension_list.serialize_json(
+        out["GroupBy"] = capo_sustainability.types.dimension_list._serialize_json(
             value["group_by"]
         )
     if "filter_by" in value:
         import capo_sustainability.types.filter_expression
 
-        out["FilterBy"] = capo_sustainability.types.filter_expression.serialize_json(
+        out["FilterBy"] = capo_sustainability.types.filter_expression._serialize_json(
             value["filter_by"]
         )
     if "allocation_types" in value:
         import capo_sustainability.types.water_allocation_type_list
 
         out["AllocationTypes"] = (
-            capo_sustainability.types.water_allocation_type_list.serialize_json(
+            capo_sustainability.types.water_allocation_type_list._serialize_json(
                 value["allocation_types"]
             )
         )
     if "granularity" in value:
         import capo_sustainability.types.time_granularity
 
-        out["Granularity"] = capo_sustainability.types.time_granularity.serialize_json(
+        out["Granularity"] = capo_sustainability.types.time_granularity._serialize_json(
             value["granularity"]
         )
     if "max_results" in value:

@@ -11,7 +11,7 @@ FlowExecutionErrors: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FlowExecutionErrors:
+def _deserialize_json(data: list) -> FlowExecutionErrors:
     import capo_bedrock_agent_runtime.types.flow_execution_error
 
     out: FlowExecutionErrors = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> FlowExecutionErrors:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.flow_execution_error.deserialize_json(item)
+            capo_bedrock_agent_runtime.types.flow_execution_error._deserialize_json(
+                item
+            )
         )
     return out

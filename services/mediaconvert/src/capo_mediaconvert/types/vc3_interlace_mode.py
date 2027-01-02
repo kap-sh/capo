@@ -10,9 +10,9 @@ Vc3InterlaceMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Vc3InterlaceMode) -> str:
+def _serialize_json(value: Vc3InterlaceMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Vc3InterlaceMode:
+def _deserialize_json(data: str) -> Vc3InterlaceMode:
     return cast(Vc3InterlaceMode, data)

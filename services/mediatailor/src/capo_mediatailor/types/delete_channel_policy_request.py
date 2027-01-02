@@ -14,6 +14,6 @@ class DeleteChannelPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteChannelPolicyRequest) -> dict:
+def _serialize_json(value: DeleteChannelPolicyRequest) -> dict:
     out: dict = {}
     return out

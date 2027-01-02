@@ -19,13 +19,13 @@ class ListNetworkMigrationAnalysisResultsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListNetworkMigrationAnalysisResultsResponse:
+def _deserialize_json(data: dict) -> ListNetworkMigrationAnalysisResultsResponse:
     out: ListNetworkMigrationAnalysisResultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_mgn.types.network_migration_analysis_results_list
 
         out["items"] = (
-            capo_mgn.types.network_migration_analysis_results_list.deserialize_json(
+            capo_mgn.types.network_migration_analysis_results_list._deserialize_json(
                 data["items"]
             )
         )

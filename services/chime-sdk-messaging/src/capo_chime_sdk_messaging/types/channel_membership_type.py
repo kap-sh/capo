@@ -9,9 +9,9 @@ ChannelMembershipType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelMembershipType) -> str:
+def _serialize_json(value: ChannelMembershipType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ChannelMembershipType:
+def _deserialize_json(data: str) -> ChannelMembershipType:
     return cast(ChannelMembershipType, data)

@@ -19,7 +19,7 @@ class CompatibilityInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CompatibilityInformation:
+def _deserialize_json(data: dict) -> CompatibilityInformation:
     out: CompatibilityInformation = {}  # type: ignore[typeddict-item]
     if data.get("clientCompatibilityVersion") is not None:
         out["client_compatibility_version"] = data["clientCompatibilityVersion"]
@@ -28,8 +28,10 @@ def deserialize_json(data: dict) -> CompatibilityInformation:
     if data.get("supportedModelIds") is not None:
         import capo_nova_act.types.model_id_list
 
-        out["supported_model_ids"] = capo_nova_act.types.model_id_list.deserialize_json(
-            data["supportedModelIds"]
+        out["supported_model_ids"] = (
+            capo_nova_act.types.model_id_list._deserialize_json(
+                data["supportedModelIds"]
+            )
         )
     else:
         out["supported_model_ids"] = []

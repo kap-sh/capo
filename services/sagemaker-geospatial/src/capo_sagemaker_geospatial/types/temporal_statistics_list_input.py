@@ -11,9 +11,9 @@ TemporalStatisticsListInput: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemporalStatisticsListInput) -> list:
+def _serialize_json(value: TemporalStatisticsListInput) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> TemporalStatisticsListInput:
+def _deserialize_json(data: list) -> TemporalStatisticsListInput:
     return [item for item in data if item is not None]

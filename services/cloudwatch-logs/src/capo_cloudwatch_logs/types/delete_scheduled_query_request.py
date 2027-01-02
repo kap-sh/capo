@@ -16,7 +16,7 @@ class DeleteScheduledQueryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteScheduledQueryRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteScheduledQueryRequest) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     return out

@@ -13,7 +13,7 @@ Errors: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Errors:
+def _deserialize_json(data: dict) -> Errors:
     out: Errors = {}
     for key, value in data.items():
         if value is None:
@@ -21,7 +21,7 @@ def deserialize_json(data: dict) -> Errors:
         import capo_marketplace_catalog.types.batch_describe_error_detail
 
         out[key] = (
-            capo_marketplace_catalog.types.batch_describe_error_detail.deserialize_json(
+            capo_marketplace_catalog.types.batch_describe_error_detail._deserialize_json(
                 value
             )
         )

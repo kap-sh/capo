@@ -11,20 +11,20 @@ AIAgentSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AIAgentSummaryList:
+def _deserialize_json(data: list) -> AIAgentSummaryList:
     import capo_qconnect.types.ai_agent_summary
 
     out: AIAgentSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qconnect.types.ai_agent_summary.deserialize_json(item))
+        out.append(capo_qconnect.types.ai_agent_summary._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: AIAgentSummaryList) -> list[Any]:
+def _redact_sensitive(value: AIAgentSummaryList) -> list[Any]:
     import capo_qconnect.types.ai_agent_summary
 
     return [
-        capo_qconnect.types.ai_agent_summary.redact_sensitive(item) for item in value
+        capo_qconnect.types.ai_agent_summary._redact_sensitive(item) for item in value
     ]

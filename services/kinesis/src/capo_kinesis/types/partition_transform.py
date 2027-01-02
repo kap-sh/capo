@@ -6,9 +6,9 @@ PartitionTransform: TypeAlias = Literal["TIME_HOUR",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PartitionTransform) -> str:
+def _serialize_aws_json_1_1(value: PartitionTransform) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> PartitionTransform:
+def _deserialize_aws_json_1_1(data: str) -> PartitionTransform:
     return cast(PartitionTransform, data)

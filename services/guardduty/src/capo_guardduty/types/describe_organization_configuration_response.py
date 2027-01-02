@@ -34,7 +34,7 @@ class DescribeOrganizationConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeOrganizationConfigurationResponse:
+def _deserialize_json(data: dict) -> DescribeOrganizationConfigurationResponse:
     out: DescribeOrganizationConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("autoEnable") is not None:
         out["auto_enable"] = data["autoEnable"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> DescribeOrganizationConfigurationResponse:
         import capo_guardduty.types.organization_data_source_configurations_result
 
         out["data_sources"] = (
-            capo_guardduty.types.organization_data_source_configurations_result.deserialize_json(
+            capo_guardduty.types.organization_data_source_configurations_result._deserialize_json(
                 data["dataSources"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> DescribeOrganizationConfigurationResponse:
         import capo_guardduty.types.organization_features_configurations_results
 
         out["features"] = (
-            capo_guardduty.types.organization_features_configurations_results.deserialize_json(
+            capo_guardduty.types.organization_features_configurations_results._deserialize_json(
                 data["features"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> DescribeOrganizationConfigurationResponse:
         import capo_guardduty.types.auto_enable_members
 
         out["auto_enable_organization_members"] = (
-            capo_guardduty.types.auto_enable_members.deserialize_json(
+            capo_guardduty.types.auto_enable_members._deserialize_json(
                 data["autoEnableOrganizationMembers"]
             )
         )

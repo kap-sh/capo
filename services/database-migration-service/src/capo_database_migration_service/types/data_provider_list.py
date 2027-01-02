@@ -11,7 +11,7 @@ DataProviderList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DataProviderList:
+def _deserialize_aws_json_1_1(data: list) -> DataProviderList:
     import capo_database_migration_service.types.data_provider
 
     out: DataProviderList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> DataProviderList:
         if item is None:
             continue
         out.append(
-            capo_database_migration_service.types.data_provider.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.data_provider._deserialize_aws_json_1_1(
                 item
             )
         )

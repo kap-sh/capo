@@ -27,12 +27,12 @@ class LifecyclePolicyDetailFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifecyclePolicyDetailFilter) -> dict:
+def _serialize_json(value: LifecyclePolicyDetailFilter) -> dict:
     out: dict = {}
     import capo_imagebuilder.types.lifecycle_policy_detail_filter_type
 
     out["type"] = (
-        capo_imagebuilder.types.lifecycle_policy_detail_filter_type.serialize_json(
+        capo_imagebuilder.types.lifecycle_policy_detail_filter_type._serialize_json(
             value["type"]
         )
     )
@@ -40,21 +40,23 @@ def serialize_json(value: LifecyclePolicyDetailFilter) -> dict:
     if "unit" in value:
         import capo_imagebuilder.types.lifecycle_policy_time_unit
 
-        out["unit"] = capo_imagebuilder.types.lifecycle_policy_time_unit.serialize_json(
-            value["unit"]
+        out["unit"] = (
+            capo_imagebuilder.types.lifecycle_policy_time_unit._serialize_json(
+                value["unit"]
+            )
         )
     if "retain_at_least" in value:
         out["retainAtLeast"] = value["retain_at_least"]
     return out
 
 
-def deserialize_json(data: dict) -> LifecyclePolicyDetailFilter:
+def _deserialize_json(data: dict) -> LifecyclePolicyDetailFilter:
     out: LifecyclePolicyDetailFilter = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_imagebuilder.types.lifecycle_policy_detail_filter_type
 
         out["type"] = (
-            capo_imagebuilder.types.lifecycle_policy_detail_filter_type.deserialize_json(
+            capo_imagebuilder.types.lifecycle_policy_detail_filter_type._deserialize_json(
                 data["type"]
             )
         )
@@ -73,7 +75,7 @@ def deserialize_json(data: dict) -> LifecyclePolicyDetailFilter:
         import capo_imagebuilder.types.lifecycle_policy_time_unit
 
         out["unit"] = (
-            capo_imagebuilder.types.lifecycle_policy_time_unit.deserialize_json(
+            capo_imagebuilder.types.lifecycle_policy_time_unit._deserialize_json(
                 data["unit"]
             )
         )

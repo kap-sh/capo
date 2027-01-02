@@ -19,14 +19,16 @@ class CreateConnectionOAuthClientRequestParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateConnectionOAuthClientRequestParameters) -> dict:
+def _serialize_aws_json_1_1(
+    value: CreateConnectionOAuthClientRequestParameters,
+) -> dict:
     out: dict = {}
     out["ClientID"] = value["client_id"]
     out["ClientSecret"] = value["client_secret"]
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: CreateConnectionOAuthClientRequestParameters,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

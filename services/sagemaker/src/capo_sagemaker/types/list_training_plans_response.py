@@ -19,7 +19,7 @@ class ListTrainingPlansResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListTrainingPlansResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListTrainingPlansResponse:
     out: ListTrainingPlansResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListTrainingPlansResponse:
         import capo_sagemaker.types.training_plan_summaries
 
         out["training_plan_summaries"] = (
-            capo_sagemaker.types.training_plan_summaries.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_plan_summaries._deserialize_aws_json_1_1(
                 data["TrainingPlanSummaries"]
             )
         )

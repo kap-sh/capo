@@ -26,7 +26,7 @@ class EksPodSecurityContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksPodSecurityContext) -> dict:
+def _serialize_json(value: EksPodSecurityContext) -> dict:
     out: dict = {}
     if "run_as_user" in value:
         out["runAsUser"] = value["run_as_user"]
@@ -37,7 +37,7 @@ def serialize_json(value: EksPodSecurityContext) -> dict:
     if "seccomp_profile" in value:
         import capo_batch.types.eks_seccomp_profile
 
-        out["seccompProfile"] = capo_batch.types.eks_seccomp_profile.serialize_json(
+        out["seccompProfile"] = capo_batch.types.eks_seccomp_profile._serialize_json(
             value["seccomp_profile"]
         )
     if "fs_group" in value:
@@ -45,7 +45,7 @@ def serialize_json(value: EksPodSecurityContext) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EksPodSecurityContext:
+def _deserialize_json(data: dict) -> EksPodSecurityContext:
     out: EksPodSecurityContext = {}  # type: ignore[typeddict-item]
     if data.get("runAsUser") is not None:
         out["run_as_user"] = data["runAsUser"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> EksPodSecurityContext:
     if data.get("seccompProfile") is not None:
         import capo_batch.types.eks_seccomp_profile
 
-        out["seccomp_profile"] = capo_batch.types.eks_seccomp_profile.deserialize_json(
+        out["seccomp_profile"] = capo_batch.types.eks_seccomp_profile._deserialize_json(
             data["seccompProfile"]
         )
     if data.get("fsGroup") is not None:

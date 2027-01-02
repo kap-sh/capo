@@ -8,6 +8,6 @@ class EnableNotificationsAccessForOrganizationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnableNotificationsAccessForOrganizationRequest) -> dict:
+def _serialize_json(value: EnableNotificationsAccessForOrganizationRequest) -> dict:
     out: dict = {}
     return out

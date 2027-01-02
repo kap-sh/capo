@@ -16,5 +16,5 @@ PoiCategory: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PoiCategory) -> str:
+def _serialize_json(value: PoiCategory) -> str:
     return value

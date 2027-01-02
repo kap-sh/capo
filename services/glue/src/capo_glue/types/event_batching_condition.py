@@ -17,7 +17,7 @@ class EventBatchingCondition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventBatchingCondition) -> dict:
+def _serialize_aws_json_1_1(value: EventBatchingCondition) -> dict:
     out: dict = {}
     out["BatchSize"] = value["batch_size"]
     if "batch_window" in value:
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: EventBatchingCondition) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EventBatchingCondition:
+def _deserialize_aws_json_1_1(data: dict) -> EventBatchingCondition:
     out: EventBatchingCondition = {}  # type: ignore[typeddict-item]
     if data.get("BatchSize") is not None:
         out["batch_size"] = data["BatchSize"]

@@ -11,21 +11,21 @@ __listOfFailoverCondition: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfFailoverCondition) -> list:
+def _serialize_json(value: __listOfFailoverCondition) -> list:
     import capo_medialive.types.failover_condition
 
     out: list = []
     for item in value:
-        out.append(capo_medialive.types.failover_condition.serialize_json(item))
+        out.append(capo_medialive.types.failover_condition._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfFailoverCondition:
+def _deserialize_json(data: list) -> __listOfFailoverCondition:
     import capo_medialive.types.failover_condition
 
     out: __listOfFailoverCondition = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_medialive.types.failover_condition.deserialize_json(item))
+        out.append(capo_medialive.types.failover_condition._deserialize_json(item))
     return out

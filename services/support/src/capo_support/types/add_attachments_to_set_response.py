@@ -19,7 +19,7 @@ class AddAttachmentsToSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AddAttachmentsToSetResponse:
+def _deserialize_aws_json_1_1(data: dict) -> AddAttachmentsToSetResponse:
     out: AddAttachmentsToSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("attachmentSetId") is not None:
         out["attachment_set_id"] = data["attachmentSetId"]

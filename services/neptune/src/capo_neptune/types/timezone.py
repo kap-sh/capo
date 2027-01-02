@@ -16,7 +16,7 @@ class Timezone(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Timezone:
+def _deserialize_query(el: Element) -> Timezone:
     out: Timezone = {}  # type: ignore[typeddict-item]
     child_timezone_name = el.find("TimezoneName")
     if child_timezone_name is not None:

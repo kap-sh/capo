@@ -11,9 +11,9 @@ ScopedActionNameList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ScopedActionNameList) -> list:
+def _serialize_cbor(value: ScopedActionNameList) -> list:
     return list(value)
 
 
-def deserialize_cbor(data: list) -> ScopedActionNameList:
+def _deserialize_cbor(data: list) -> ScopedActionNameList:
     return [item for item in data if item is not None]

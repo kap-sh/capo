@@ -11,7 +11,7 @@ AssociatedPartnerList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> AssociatedPartnerList:
+def _deserialize_aws_json_1_0(data: list) -> AssociatedPartnerList:
     import capo_partnercentral_account.types.qualifications_association_partner
 
     out: AssociatedPartnerList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> AssociatedPartnerList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_account.types.qualifications_association_partner.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.qualifications_association_partner._deserialize_aws_json_1_0(
                 item
             )
         )

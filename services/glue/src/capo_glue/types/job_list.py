@@ -9,18 +9,18 @@ JobList: TypeAlias = list["capo_glue.types.job.Job"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> JobList:
+def _deserialize_aws_json_1_1(data: list) -> JobList:
     import capo_glue.types.job
 
     out: JobList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.job.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.job._deserialize_aws_json_1_1(item))
     return out
 
 
-def redact_sensitive(value: JobList) -> list[Any]:
+def _redact_sensitive(value: JobList) -> list[Any]:
     import capo_glue.types.job
 
-    return [capo_glue.types.job.redact_sensitive(item) for item in value]
+    return [capo_glue.types.job._redact_sensitive(item) for item in value]

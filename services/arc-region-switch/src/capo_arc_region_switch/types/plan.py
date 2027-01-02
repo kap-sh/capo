@@ -60,7 +60,7 @@ class Plan(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Plan:
+def _deserialize_aws_json_1_0(data: dict) -> Plan:
     out: Plan = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_0(data: dict) -> Plan:
         import capo_arc_region_switch.types.workflow_list
 
         out["workflows"] = (
-            capo_arc_region_switch.types.workflow_list.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.workflow_list._deserialize_aws_json_1_0(
                 data["workflows"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_0(data: dict) -> Plan:
         import capo_arc_region_switch.types.associated_alarm_map
 
         out["associated_alarms"] = (
-            capo_arc_region_switch.types.associated_alarm_map.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.associated_alarm_map._deserialize_aws_json_1_0(
                 data["associatedAlarms"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_0(data: dict) -> Plan:
         import capo_arc_region_switch.types.trigger_list
 
         out["triggers"] = (
-            capo_arc_region_switch.types.trigger_list.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.trigger_list._deserialize_aws_json_1_0(
                 data["triggers"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_0(data: dict) -> Plan:
         import capo_arc_region_switch.types.report_configuration
 
         out["report_configuration"] = (
-            capo_arc_region_switch.types.report_configuration.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.report_configuration._deserialize_aws_json_1_0(
                 data["reportConfiguration"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_aws_json_1_0(data: dict) -> Plan:
         import capo_arc_region_switch.types.region_list
 
         out["regions"] = (
-            capo_arc_region_switch.types.region_list.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.region_list._deserialize_aws_json_1_0(
                 data["regions"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_aws_json_1_0(data: dict) -> Plan:
         import capo_arc_region_switch.types.recovery_approach
 
         out["recovery_approach"] = (
-            capo_arc_region_switch.types.recovery_approach.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.recovery_approach._deserialize_aws_json_1_0(
                 data["recoveryApproach"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_aws_json_1_0(data: dict) -> Plan:
         import capo_arc_region_switch.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_arc_region_switch.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["updatedAt"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_aws_json_1_0(data: dict) -> Plan:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Plan:
+def _deserialize_cbor(data: dict) -> Plan:
     out: Plan = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -169,7 +169,7 @@ def deserialize_cbor(data: dict) -> Plan:
     if data.get("workflows") is not None:
         import capo_arc_region_switch.types.workflow_list
 
-        out["workflows"] = capo_arc_region_switch.types.workflow_list.deserialize_cbor(
+        out["workflows"] = capo_arc_region_switch.types.workflow_list._deserialize_cbor(
             data["workflows"]
         )
     else:
@@ -184,21 +184,21 @@ def deserialize_cbor(data: dict) -> Plan:
         import capo_arc_region_switch.types.associated_alarm_map
 
         out["associated_alarms"] = (
-            capo_arc_region_switch.types.associated_alarm_map.deserialize_cbor(
+            capo_arc_region_switch.types.associated_alarm_map._deserialize_cbor(
                 data["associatedAlarms"]
             )
         )
     if data.get("triggers") is not None:
         import capo_arc_region_switch.types.trigger_list
 
-        out["triggers"] = capo_arc_region_switch.types.trigger_list.deserialize_cbor(
+        out["triggers"] = capo_arc_region_switch.types.trigger_list._deserialize_cbor(
             data["triggers"]
         )
     if data.get("reportConfiguration") is not None:
         import capo_arc_region_switch.types.report_configuration
 
         out["report_configuration"] = (
-            capo_arc_region_switch.types.report_configuration.deserialize_cbor(
+            capo_arc_region_switch.types.report_configuration._deserialize_cbor(
                 data["reportConfiguration"]
             )
         )
@@ -211,7 +211,7 @@ def deserialize_cbor(data: dict) -> Plan:
     if data.get("regions") is not None:
         import capo_arc_region_switch.types.region_list
 
-        out["regions"] = capo_arc_region_switch.types.region_list.deserialize_cbor(
+        out["regions"] = capo_arc_region_switch.types.region_list._deserialize_cbor(
             data["regions"]
         )
     else:
@@ -220,7 +220,7 @@ def deserialize_cbor(data: dict) -> Plan:
         import capo_arc_region_switch.types.recovery_approach
 
         out["recovery_approach"] = (
-            capo_arc_region_switch.types.recovery_approach.deserialize_cbor(
+            capo_arc_region_switch.types.recovery_approach._deserialize_cbor(
                 data["recoveryApproach"]
             )
         )
@@ -242,19 +242,19 @@ def deserialize_cbor(data: dict) -> Plan:
         import capo_arc_region_switch.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_arc_region_switch.types._prelude.timestamp.deserialize_cbor(
+            capo_arc_region_switch.types._prelude.timestamp._deserialize_cbor(
                 data["updatedAt"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Plan) -> dict[str, Any]:
+def _redact_sensitive(value: Plan) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "workflows" in value:
         import capo_arc_region_switch.types.workflow_list
 
-        out["workflows"] = capo_arc_region_switch.types.workflow_list.redact_sensitive(
+        out["workflows"] = capo_arc_region_switch.types.workflow_list._redact_sensitive(
             value["workflows"]
         )
     return out

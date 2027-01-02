@@ -12,9 +12,9 @@ SMSSandboxPhoneNumberVerificationStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> SMSSandboxPhoneNumberVerificationStatus:
+def _from_query_text(text: str) -> SMSSandboxPhoneNumberVerificationStatus:
     return cast(SMSSandboxPhoneNumberVerificationStatus, text)
 
 
-def deserialize_query(el: Element) -> SMSSandboxPhoneNumberVerificationStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> SMSSandboxPhoneNumberVerificationStatus:
+    return _from_query_text(el.text or "")

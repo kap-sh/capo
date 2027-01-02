@@ -11,18 +11,18 @@ RuleDmarcValueList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RuleDmarcValueList) -> list:
+def _serialize_aws_json_1_0(value: RuleDmarcValueList) -> list:
     import capo_mailmanager.types.rule_dmarc_policy
 
     out: list = []
     for item in value:
         out.append(
-            capo_mailmanager.types.rule_dmarc_policy.serialize_aws_json_1_0(item)
+            capo_mailmanager.types.rule_dmarc_policy._serialize_aws_json_1_0(item)
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> RuleDmarcValueList:
+def _deserialize_aws_json_1_0(data: list) -> RuleDmarcValueList:
     import capo_mailmanager.types.rule_dmarc_policy
 
     out: RuleDmarcValueList = []
@@ -30,27 +30,27 @@ def deserialize_aws_json_1_0(data: list) -> RuleDmarcValueList:
         if item is None:
             continue
         out.append(
-            capo_mailmanager.types.rule_dmarc_policy.deserialize_aws_json_1_0(item)
+            capo_mailmanager.types.rule_dmarc_policy._deserialize_aws_json_1_0(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleDmarcValueList) -> list:
+def _serialize_cbor(value: RuleDmarcValueList) -> list:
     import capo_mailmanager.types.rule_dmarc_policy
 
     out: list = []
     for item in value:
-        out.append(capo_mailmanager.types.rule_dmarc_policy.serialize_cbor(item))
+        out.append(capo_mailmanager.types.rule_dmarc_policy._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> RuleDmarcValueList:
+def _deserialize_cbor(data: list) -> RuleDmarcValueList:
     import capo_mailmanager.types.rule_dmarc_policy
 
     out: RuleDmarcValueList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mailmanager.types.rule_dmarc_policy.deserialize_cbor(item))
+        out.append(capo_mailmanager.types.rule_dmarc_policy._deserialize_cbor(item))
     return out

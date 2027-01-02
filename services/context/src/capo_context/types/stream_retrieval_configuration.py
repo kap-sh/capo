@@ -9,7 +9,7 @@ class StreamRetrievalConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StreamRetrievalConfiguration) -> dict:
+def _serialize_cbor(value: StreamRetrievalConfiguration) -> dict:
     out: dict = {}
     if "max_iterations" in value:
         out["maxIterations"] = value["max_iterations"]

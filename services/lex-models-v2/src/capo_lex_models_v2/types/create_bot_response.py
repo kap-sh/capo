@@ -53,7 +53,7 @@ class CreateBotResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateBotResponse:
+def _deserialize_json(data: dict) -> CreateBotResponse:
     out: CreateBotResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:
         out["bot_id"] = data["botId"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> CreateBotResponse:
     if data.get("dataPrivacy") is not None:
         import capo_lex_models_v2.types.data_privacy
 
-        out["data_privacy"] = capo_lex_models_v2.types.data_privacy.deserialize_json(
+        out["data_privacy"] = capo_lex_models_v2.types.data_privacy._deserialize_json(
             data["dataPrivacy"]
         )
     if data.get("idleSessionTTLInSeconds") is not None:
@@ -74,44 +74,46 @@ def deserialize_json(data: dict) -> CreateBotResponse:
     if data.get("botStatus") is not None:
         import capo_lex_models_v2.types.bot_status
 
-        out["bot_status"] = capo_lex_models_v2.types.bot_status.deserialize_json(
+        out["bot_status"] = capo_lex_models_v2.types.bot_status._deserialize_json(
             data["botStatus"]
         )
     if data.get("creationDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
-        out["creation_date_time"] = capo_lex_models_v2.types.timestamp.deserialize_json(
-            data["creationDateTime"]
+        out["creation_date_time"] = (
+            capo_lex_models_v2.types.timestamp._deserialize_json(
+                data["creationDateTime"]
+            )
         )
     if data.get("botTags") is not None:
         import capo_lex_models_v2.types.tag_map
 
-        out["bot_tags"] = capo_lex_models_v2.types.tag_map.deserialize_json(
+        out["bot_tags"] = capo_lex_models_v2.types.tag_map._deserialize_json(
             data["botTags"]
         )
     if data.get("testBotAliasTags") is not None:
         import capo_lex_models_v2.types.tag_map
 
-        out["test_bot_alias_tags"] = capo_lex_models_v2.types.tag_map.deserialize_json(
+        out["test_bot_alias_tags"] = capo_lex_models_v2.types.tag_map._deserialize_json(
             data["testBotAliasTags"]
         )
     if data.get("botType") is not None:
         import capo_lex_models_v2.types.bot_type
 
-        out["bot_type"] = capo_lex_models_v2.types.bot_type.deserialize_json(
+        out["bot_type"] = capo_lex_models_v2.types.bot_type._deserialize_json(
             data["botType"]
         )
     if data.get("botMembers") is not None:
         import capo_lex_models_v2.types.bot_members
 
-        out["bot_members"] = capo_lex_models_v2.types.bot_members.deserialize_json(
+        out["bot_members"] = capo_lex_models_v2.types.bot_members._deserialize_json(
             data["botMembers"]
         )
     if data.get("errorLogSettings") is not None:
         import capo_lex_models_v2.types.error_log_settings
 
         out["error_log_settings"] = (
-            capo_lex_models_v2.types.error_log_settings.deserialize_json(
+            capo_lex_models_v2.types.error_log_settings._deserialize_json(
                 data["errorLogSettings"]
             )
         )

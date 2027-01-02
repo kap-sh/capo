@@ -22,27 +22,29 @@ class ClusterPendingUpdates(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ClusterPendingUpdates:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterPendingUpdates:
     out: ClusterPendingUpdates = {}  # type: ignore[typeddict-item]
     if data.get("Resharding") is not None:
         import capo_memorydb.types.resharding_status
 
         out["resharding"] = (
-            capo_memorydb.types.resharding_status.deserialize_aws_json_1_1(
+            capo_memorydb.types.resharding_status._deserialize_aws_json_1_1(
                 data["Resharding"]
             )
         )
     if data.get("ACLs") is not None:
         import capo_memorydb.types.ac_ls_update_status
 
-        out["ac_ls"] = capo_memorydb.types.ac_ls_update_status.deserialize_aws_json_1_1(
-            data["ACLs"]
+        out["ac_ls"] = (
+            capo_memorydb.types.ac_ls_update_status._deserialize_aws_json_1_1(
+                data["ACLs"]
+            )
         )
     if data.get("ServiceUpdates") is not None:
         import capo_memorydb.types.pending_modified_service_update_list
 
         out["service_updates"] = (
-            capo_memorydb.types.pending_modified_service_update_list.deserialize_aws_json_1_1(
+            capo_memorydb.types.pending_modified_service_update_list._deserialize_aws_json_1_1(
                 data["ServiceUpdates"]
             )
         )
@@ -50,25 +52,25 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterPendingUpdates:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ClusterPendingUpdates:
+def _deserialize_cbor(data: dict) -> ClusterPendingUpdates:
     out: ClusterPendingUpdates = {}  # type: ignore[typeddict-item]
     if data.get("Resharding") is not None:
         import capo_memorydb.types.resharding_status
 
-        out["resharding"] = capo_memorydb.types.resharding_status.deserialize_cbor(
+        out["resharding"] = capo_memorydb.types.resharding_status._deserialize_cbor(
             data["Resharding"]
         )
     if data.get("ACLs") is not None:
         import capo_memorydb.types.ac_ls_update_status
 
-        out["ac_ls"] = capo_memorydb.types.ac_ls_update_status.deserialize_cbor(
+        out["ac_ls"] = capo_memorydb.types.ac_ls_update_status._deserialize_cbor(
             data["ACLs"]
         )
     if data.get("ServiceUpdates") is not None:
         import capo_memorydb.types.pending_modified_service_update_list
 
         out["service_updates"] = (
-            capo_memorydb.types.pending_modified_service_update_list.deserialize_cbor(
+            capo_memorydb.types.pending_modified_service_update_list._deserialize_cbor(
                 data["ServiceUpdates"]
             )
         )

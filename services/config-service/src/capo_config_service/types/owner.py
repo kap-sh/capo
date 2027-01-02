@@ -10,9 +10,9 @@ Owner: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Owner) -> str:
+def _serialize_aws_json_1_1(value: Owner) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> Owner:
+def _deserialize_aws_json_1_1(data: str) -> Owner:
     return cast(Owner, data)

@@ -11,7 +11,7 @@ AzureResourceIdentifierSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AzureResourceIdentifierSummaries:
+def _deserialize_json(data: list) -> AzureResourceIdentifierSummaries:
     import capo_observabilityadmin.types.azure_resource_identifier_summary
 
     out: AzureResourceIdentifierSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AzureResourceIdentifierSummaries:
         if item is None:
             continue
         out.append(
-            capo_observabilityadmin.types.azure_resource_identifier_summary.deserialize_json(
+            capo_observabilityadmin.types.azure_resource_identifier_summary._deserialize_json(
                 item
             )
         )

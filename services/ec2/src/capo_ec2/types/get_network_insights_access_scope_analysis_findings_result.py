@@ -29,7 +29,7 @@ class GetNetworkInsightsAccessScopeAnalysisFindingsResult(TypedDict, closed=True
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> GetNetworkInsightsAccessScopeAnalysisFindingsResult:
     out: GetNetworkInsightsAccessScopeAnalysisFindingsResult = {}  # type: ignore[typeddict-item]
@@ -44,7 +44,7 @@ def deserialize_ec2_query(
     if child_analysis_status is not None:
         import capo_ec2.types.analysis_status
 
-        out["analysis_status"] = capo_ec2.types.analysis_status.deserialize_ec2_query(
+        out["analysis_status"] = capo_ec2.types.analysis_status._deserialize_ec2_query(
             child_analysis_status
         )
     child_analysis_findings = el.find("analysisFindingSet")
@@ -52,7 +52,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.access_scope_analysis_finding_list
 
         out["analysis_findings"] = (
-            capo_ec2.types.access_scope_analysis_finding_list.deserialize_ec2_query(
+            capo_ec2.types.access_scope_analysis_finding_list._deserialize_ec2_query(
                 child_analysis_findings
             )
         )

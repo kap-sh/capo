@@ -11,7 +11,7 @@ BatchDeleteGeofenceErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchDeleteGeofenceErrorList:
+def _deserialize_json(data: list) -> BatchDeleteGeofenceErrorList:
     import capo_location.types.batch_delete_geofence_error
 
     out: BatchDeleteGeofenceErrorList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> BatchDeleteGeofenceErrorList:
         if item is None:
             continue
         out.append(
-            capo_location.types.batch_delete_geofence_error.deserialize_json(item)
+            capo_location.types.batch_delete_geofence_error._deserialize_json(item)
         )
     return out

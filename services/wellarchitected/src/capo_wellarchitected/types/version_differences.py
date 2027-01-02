@@ -16,13 +16,13 @@ class VersionDifferences(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VersionDifferences:
+def _deserialize_json(data: dict) -> VersionDifferences:
     out: VersionDifferences = {}  # type: ignore[typeddict-item]
     if data.get("PillarDifferences") is not None:
         import capo_wellarchitected.types.pillar_differences
 
         out["pillar_differences"] = (
-            capo_wellarchitected.types.pillar_differences.deserialize_json(
+            capo_wellarchitected.types.pillar_differences._deserialize_json(
                 data["PillarDifferences"]
             )
         )

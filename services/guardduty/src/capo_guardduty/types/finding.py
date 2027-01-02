@@ -48,7 +48,7 @@ class Finding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Finding:
+def _deserialize_json(data: dict) -> Finding:
     out: Finding = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> Finding:
     if data.get("resource") is not None:
         import capo_guardduty.types.resource
 
-        out["resource"] = capo_guardduty.types.resource.deserialize_json(
+        out["resource"] = capo_guardduty.types.resource._deserialize_json(
             data["resource"]
         )
     if data.get("schemaVersion") is not None:
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> Finding:
     if data.get("service") is not None:
         import capo_guardduty.types.service
 
-        out["service"] = capo_guardduty.types.service.deserialize_json(data["service"])
+        out["service"] = capo_guardduty.types.service._deserialize_json(data["service"])
     if data.get("severity") is not None:
         out["severity"] = float(data["severity"])
     if data.get("title") is not None:
@@ -93,16 +93,18 @@ def deserialize_json(data: dict) -> Finding:
     return out
 
 
-def redact_sensitive(value: Finding) -> dict[str, Any]:
+def _redact_sensitive(value: Finding) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "resource" in value:
         import capo_guardduty.types.resource
 
-        out["resource"] = capo_guardduty.types.resource.redact_sensitive(
+        out["resource"] = capo_guardduty.types.resource._redact_sensitive(
             value["resource"]
         )
     if "service" in value:
         import capo_guardduty.types.service
 
-        out["service"] = capo_guardduty.types.service.redact_sensitive(value["service"])
+        out["service"] = capo_guardduty.types.service._redact_sensitive(
+            value["service"]
+        )
     return out

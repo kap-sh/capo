@@ -20,17 +20,17 @@ class Predicate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Predicate) -> dict:
+def _serialize_aws_json_1_1(value: Predicate) -> dict:
     out: dict = {}
     out["Negated"] = value["negated"]
     import capo_waf.types.predicate_type
 
-    out["Type"] = capo_waf.types.predicate_type.serialize_aws_json_1_1(value["type"])
+    out["Type"] = capo_waf.types.predicate_type._serialize_aws_json_1_1(value["type"])
     out["DataId"] = value["data_id"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Predicate:
+def _deserialize_aws_json_1_1(data: dict) -> Predicate:
     out: Predicate = {}  # type: ignore[typeddict-item]
     if data.get("Negated") is not None:
         out["negated"] = data["Negated"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> Predicate:
     if data.get("Type") is not None:
         import capo_waf.types.predicate_type
 
-        out["type"] = capo_waf.types.predicate_type.deserialize_aws_json_1_1(
+        out["type"] = capo_waf.types.predicate_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     else:

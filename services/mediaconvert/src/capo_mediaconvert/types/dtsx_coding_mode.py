@@ -10,9 +10,9 @@ DtsxCodingMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DtsxCodingMode) -> str:
+def _serialize_json(value: DtsxCodingMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DtsxCodingMode:
+def _deserialize_json(data: str) -> DtsxCodingMode:
     return cast(DtsxCodingMode, data)

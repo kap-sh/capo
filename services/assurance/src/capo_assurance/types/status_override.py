@@ -24,12 +24,12 @@ class StatusOverride(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StatusOverride:
+def _deserialize_cbor(data: dict) -> StatusOverride:
     out: StatusOverride = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_assurance.types.status_override_type
 
-        out["type"] = capo_assurance.types.status_override_type.deserialize_cbor(
+        out["type"] = capo_assurance.types.status_override_type._deserialize_cbor(
             data["type"]
         )
     else:
@@ -49,7 +49,7 @@ def deserialize_cbor(data: dict) -> StatusOverride:
     if data.get("declaredAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["declared_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["declared_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["declaredAt"]
         )
     else:
@@ -61,7 +61,7 @@ def deserialize_cbor(data: dict) -> StatusOverride:
     return out
 
 
-def redact_sensitive(value: StatusOverride) -> dict[str, Any]:
+def _redact_sensitive(value: StatusOverride) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "justification" in value:
         out["justification"] = "*** Sensitive Data Redacted ***"

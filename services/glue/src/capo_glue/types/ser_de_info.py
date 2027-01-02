@@ -19,7 +19,7 @@ class SerDeInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SerDeInfo) -> dict:
+def _serialize_aws_json_1_1(value: SerDeInfo) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -28,13 +28,13 @@ def serialize_aws_json_1_1(value: SerDeInfo) -> dict:
     if "parameters" in value:
         import capo_glue.types.parameters_map
 
-        out["Parameters"] = capo_glue.types.parameters_map.serialize_aws_json_1_1(
+        out["Parameters"] = capo_glue.types.parameters_map._serialize_aws_json_1_1(
             value["parameters"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SerDeInfo:
+def _deserialize_aws_json_1_1(data: dict) -> SerDeInfo:
     out: SerDeInfo = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> SerDeInfo:
     if data.get("Parameters") is not None:
         import capo_glue.types.parameters_map
 
-        out["parameters"] = capo_glue.types.parameters_map.deserialize_aws_json_1_1(
+        out["parameters"] = capo_glue.types.parameters_map._deserialize_aws_json_1_1(
             data["Parameters"]
         )
     return out

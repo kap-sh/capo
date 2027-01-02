@@ -19,13 +19,13 @@ class GetFindingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFindingsResponse:
+def _deserialize_json(data: dict) -> GetFindingsResponse:
     out: GetFindingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Findings") is not None:
         import capo_securityhub.types.aws_security_finding_list
 
         out["findings"] = (
-            capo_securityhub.types.aws_security_finding_list.deserialize_json(
+            capo_securityhub.types.aws_security_finding_list._deserialize_json(
                 data["Findings"]
             )
         )

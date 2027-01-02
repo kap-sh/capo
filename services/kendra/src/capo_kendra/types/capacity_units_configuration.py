@@ -19,14 +19,14 @@ class CapacityUnitsConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CapacityUnitsConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: CapacityUnitsConfiguration) -> dict:
     out: dict = {}
     out["StorageCapacityUnits"] = value["storage_capacity_units"]
     out["QueryCapacityUnits"] = value["query_capacity_units"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CapacityUnitsConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> CapacityUnitsConfiguration:
     out: CapacityUnitsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("StorageCapacityUnits") is not None:
         out["storage_capacity_units"] = data["StorageCapacityUnits"]

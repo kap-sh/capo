@@ -16,13 +16,13 @@ class LineItemFields(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LineItemFields:
+def _deserialize_aws_json_1_1(data: dict) -> LineItemFields:
     out: LineItemFields = {}  # type: ignore[typeddict-item]
     if data.get("LineItemExpenseFields") is not None:
         import capo_textract.types.expense_field_list
 
         out["line_item_expense_fields"] = (
-            capo_textract.types.expense_field_list.deserialize_aws_json_1_1(
+            capo_textract.types.expense_field_list._deserialize_aws_json_1_1(
                 data["LineItemExpenseFields"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> LineItemFields:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LineItemFields:
+def _deserialize_cbor(data: dict) -> LineItemFields:
     out: LineItemFields = {}  # type: ignore[typeddict-item]
     if data.get("LineItemExpenseFields") is not None:
         import capo_textract.types.expense_field_list
 
         out["line_item_expense_fields"] = (
-            capo_textract.types.expense_field_list.deserialize_cbor(
+            capo_textract.types.expense_field_list._deserialize_cbor(
                 data["LineItemExpenseFields"]
             )
         )

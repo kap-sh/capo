@@ -6,9 +6,9 @@ ExpressionType: TypeAlias = Literal["SQL",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExpressionType) -> str:
+def _serialize_json(value: ExpressionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ExpressionType:
+def _deserialize_json(data: str) -> ExpressionType:
     return cast(ExpressionType, data)

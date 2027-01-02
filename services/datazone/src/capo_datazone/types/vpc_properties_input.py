@@ -24,13 +24,15 @@ class VpcPropertiesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcPropertiesInput) -> dict:
+def _serialize_json(value: VpcPropertiesInput) -> dict:
     out: dict = {}
     out["vpcId"] = value["vpc_id"]
     import capo_datazone.types.vpc_connection_subnet_id_list
 
-    out["subnetIds"] = capo_datazone.types.vpc_connection_subnet_id_list.serialize_json(
-        value["subnet_ids"]
+    out["subnetIds"] = (
+        capo_datazone.types.vpc_connection_subnet_id_list._serialize_json(
+            value["subnet_ids"]
+        )
     )
     if "security_group_id" in value:
         out["securityGroupId"] = value["security_group_id"]

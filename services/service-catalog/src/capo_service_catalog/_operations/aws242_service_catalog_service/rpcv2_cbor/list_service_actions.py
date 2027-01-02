@@ -28,7 +28,7 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidParametersException":
-            raise capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException.from_cbor(
+            raise capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -38,7 +38,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_service_catalog.types.list_service_actions_output.ListServiceActionsOutput:
-    out: capo_service_catalog.types.list_service_actions_output.ListServiceActionsOutput = capo_service_catalog.types.list_service_actions_output.deserialize_cbor(
+    out: capo_service_catalog.types.list_service_actions_output.ListServiceActionsOutput = capo_service_catalog.types.list_service_actions_output._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -47,7 +47,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_service_catalog.types.list_service_actions_output.ListServiceActionsOutput:
-    out: capo_service_catalog.types.list_service_actions_output.ListServiceActionsOutput = capo_service_catalog.types.list_service_actions_output.deserialize_cbor(
+    out: capo_service_catalog.types.list_service_actions_output.ListServiceActionsOutput = capo_service_catalog.types.list_service_actions_output._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -102,7 +102,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_service_catalog.types.list_service_actions_input.serialize_cbor(input_)
+        capo_service_catalog.types.list_service_actions_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

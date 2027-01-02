@@ -6,5 +6,5 @@ TranscribeContentIdentificationType: TypeAlias = Literal["PII",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TranscribeContentIdentificationType) -> str:
+def _serialize_json(value: TranscribeContentIdentificationType) -> str:
     return value

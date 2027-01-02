@@ -46,6 +46,6 @@ class GetAssetPropertyAggregatesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAssetPropertyAggregatesRequest) -> dict:
+def _serialize_json(value: GetAssetPropertyAggregatesRequest) -> dict:
     out: dict = {}
     return out

@@ -17,7 +17,7 @@ class DeleteDefaultQBusinessApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteDefaultQBusinessApplicationResponse:
+def _deserialize_json(data: dict) -> DeleteDefaultQBusinessApplicationResponse:
     out: DeleteDefaultQBusinessApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:
         out["request_id"] = data["RequestId"]

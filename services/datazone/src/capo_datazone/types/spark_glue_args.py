@@ -9,14 +9,14 @@ class SparkGlueArgs(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SparkGlueArgs) -> dict:
+def _serialize_json(value: SparkGlueArgs) -> dict:
     out: dict = {}
     if "connection" in value:
         out["connection"] = value["connection"]
     return out
 
 
-def deserialize_json(data: dict) -> SparkGlueArgs:
+def _deserialize_json(data: dict) -> SparkGlueArgs:
     out: SparkGlueArgs = {}  # type: ignore[typeddict-item]
     if data.get("connection") is not None:
         out["connection"] = data["connection"]

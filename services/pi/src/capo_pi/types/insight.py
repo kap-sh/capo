@@ -41,7 +41,7 @@ class Insight(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Insight:
+def _deserialize_aws_json_1_1(data: dict) -> Insight:
     out: Insight = {}  # type: ignore[typeddict-item]
     if data.get("InsightId") is not None:
         out["insight_id"] = data["InsightId"]
@@ -52,32 +52,32 @@ def deserialize_aws_json_1_1(data: dict) -> Insight:
     if data.get("Context") is not None:
         import capo_pi.types.context_type
 
-        out["context"] = capo_pi.types.context_type.deserialize_aws_json_1_1(
+        out["context"] = capo_pi.types.context_type._deserialize_aws_json_1_1(
             data["Context"]
         )
     if data.get("StartTime") is not None:
         import capo_pi.types.iso_timestamp
 
-        out["start_time"] = capo_pi.types.iso_timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_pi.types.iso_timestamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_pi.types.iso_timestamp
 
-        out["end_time"] = capo_pi.types.iso_timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_pi.types.iso_timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("Severity") is not None:
         import capo_pi.types.severity
 
-        out["severity"] = capo_pi.types.severity.deserialize_aws_json_1_1(
+        out["severity"] = capo_pi.types.severity._deserialize_aws_json_1_1(
             data["Severity"]
         )
     if data.get("SupportingInsights") is not None:
         import capo_pi.types.insight_list
 
         out["supporting_insights"] = (
-            capo_pi.types.insight_list.deserialize_aws_json_1_1(
+            capo_pi.types.insight_list._deserialize_aws_json_1_1(
                 data["SupportingInsights"]
             )
         )
@@ -87,27 +87,27 @@ def deserialize_aws_json_1_1(data: dict) -> Insight:
         import capo_pi.types.recommendation_list
 
         out["recommendations"] = (
-            capo_pi.types.recommendation_list.deserialize_aws_json_1_1(
+            capo_pi.types.recommendation_list._deserialize_aws_json_1_1(
                 data["Recommendations"]
             )
         )
     if data.get("InsightData") is not None:
         import capo_pi.types.data_list
 
-        out["insight_data"] = capo_pi.types.data_list.deserialize_aws_json_1_1(
+        out["insight_data"] = capo_pi.types.data_list._deserialize_aws_json_1_1(
             data["InsightData"]
         )
     if data.get("BaselineData") is not None:
         import capo_pi.types.data_list
 
-        out["baseline_data"] = capo_pi.types.data_list.deserialize_aws_json_1_1(
+        out["baseline_data"] = capo_pi.types.data_list._deserialize_aws_json_1_1(
             data["BaselineData"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Insight:
+def _deserialize_cbor(data: dict) -> Insight:
     out: Insight = {}  # type: ignore[typeddict-item]
     if data.get("InsightId") is not None:
         out["insight_id"] = data["InsightId"]
@@ -118,25 +118,25 @@ def deserialize_cbor(data: dict) -> Insight:
     if data.get("Context") is not None:
         import capo_pi.types.context_type
 
-        out["context"] = capo_pi.types.context_type.deserialize_cbor(data["Context"])
+        out["context"] = capo_pi.types.context_type._deserialize_cbor(data["Context"])
     if data.get("StartTime") is not None:
         import capo_pi.types.iso_timestamp
 
-        out["start_time"] = capo_pi.types.iso_timestamp.deserialize_cbor(
+        out["start_time"] = capo_pi.types.iso_timestamp._deserialize_cbor(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_pi.types.iso_timestamp
 
-        out["end_time"] = capo_pi.types.iso_timestamp.deserialize_cbor(data["EndTime"])
+        out["end_time"] = capo_pi.types.iso_timestamp._deserialize_cbor(data["EndTime"])
     if data.get("Severity") is not None:
         import capo_pi.types.severity
 
-        out["severity"] = capo_pi.types.severity.deserialize_cbor(data["Severity"])
+        out["severity"] = capo_pi.types.severity._deserialize_cbor(data["Severity"])
     if data.get("SupportingInsights") is not None:
         import capo_pi.types.insight_list
 
-        out["supporting_insights"] = capo_pi.types.insight_list.deserialize_cbor(
+        out["supporting_insights"] = capo_pi.types.insight_list._deserialize_cbor(
             data["SupportingInsights"]
         )
     if data.get("Description") is not None:
@@ -144,30 +144,30 @@ def deserialize_cbor(data: dict) -> Insight:
     if data.get("Recommendations") is not None:
         import capo_pi.types.recommendation_list
 
-        out["recommendations"] = capo_pi.types.recommendation_list.deserialize_cbor(
+        out["recommendations"] = capo_pi.types.recommendation_list._deserialize_cbor(
             data["Recommendations"]
         )
     if data.get("InsightData") is not None:
         import capo_pi.types.data_list
 
-        out["insight_data"] = capo_pi.types.data_list.deserialize_cbor(
+        out["insight_data"] = capo_pi.types.data_list._deserialize_cbor(
             data["InsightData"]
         )
     if data.get("BaselineData") is not None:
         import capo_pi.types.data_list
 
-        out["baseline_data"] = capo_pi.types.data_list.deserialize_cbor(
+        out["baseline_data"] = capo_pi.types.data_list._deserialize_cbor(
             data["BaselineData"]
         )
     return out
 
 
-def redact_sensitive(value: Insight) -> dict[str, Any]:
+def _redact_sensitive(value: Insight) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "supporting_insights" in value:
         import capo_pi.types.insight_list
 
-        out["supporting_insights"] = capo_pi.types.insight_list.redact_sensitive(
+        out["supporting_insights"] = capo_pi.types.insight_list._redact_sensitive(
             value["supporting_insights"]
         )
     if "description" in value:
@@ -175,7 +175,7 @@ def redact_sensitive(value: Insight) -> dict[str, Any]:
     if "recommendations" in value:
         import capo_pi.types.recommendation_list
 
-        out["recommendations"] = capo_pi.types.recommendation_list.redact_sensitive(
+        out["recommendations"] = capo_pi.types.recommendation_list._redact_sensitive(
             value["recommendations"]
         )
     return out

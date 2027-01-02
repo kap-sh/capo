@@ -14,14 +14,14 @@ class DeleteAdapterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteAdapterRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteAdapterRequest) -> dict:
     out: dict = {}
     out["AdapterId"] = value["adapter_id"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteAdapterRequest) -> dict:
+def _serialize_cbor(value: DeleteAdapterRequest) -> dict:
     out: dict = {}
     out["AdapterId"] = value["adapter_id"]
     return out

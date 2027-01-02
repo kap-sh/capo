@@ -18,7 +18,9 @@ class DeleteTransitGatewayClientVpnAttachmentResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteTransitGatewayClientVpnAttachmentResult:
+def _deserialize_ec2_query(
+    el: Element,
+) -> DeleteTransitGatewayClientVpnAttachmentResult:
     out: DeleteTransitGatewayClientVpnAttachmentResult = {}  # type: ignore[typeddict-item]
     child_transit_gateway_client_vpn_attachment = el.find(
         "transitGatewayClientVpnAttachment"
@@ -27,7 +29,7 @@ def deserialize_ec2_query(el: Element) -> DeleteTransitGatewayClientVpnAttachmen
         import capo_ec2.types.transit_gateway_client_vpn_attachment
 
         out["transit_gateway_client_vpn_attachment"] = (
-            capo_ec2.types.transit_gateway_client_vpn_attachment.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_client_vpn_attachment._deserialize_ec2_query(
                 child_transit_gateway_client_vpn_attachment
             )
         )

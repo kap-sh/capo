@@ -27,7 +27,7 @@ class ListAcceptedPortfolioSharesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAcceptedPortfolioSharesInput) -> dict:
+def _serialize_aws_json_1_1(value: ListAcceptedPortfolioSharesInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: ListAcceptedPortfolioSharesInput) -> dict:
         import capo_service_catalog.types.portfolio_share_type
 
         out["PortfolioShareType"] = (
-            capo_service_catalog.types.portfolio_share_type.serialize_aws_json_1_1(
+            capo_service_catalog.types.portfolio_share_type._serialize_aws_json_1_1(
                 value["portfolio_share_type"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: ListAcceptedPortfolioSharesInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAcceptedPortfolioSharesInput) -> dict:
+def _serialize_cbor(value: ListAcceptedPortfolioSharesInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -59,7 +59,7 @@ def serialize_cbor(value: ListAcceptedPortfolioSharesInput) -> dict:
         import capo_service_catalog.types.portfolio_share_type
 
         out["PortfolioShareType"] = (
-            capo_service_catalog.types.portfolio_share_type.serialize_cbor(
+            capo_service_catalog.types.portfolio_share_type._serialize_cbor(
                 value["portfolio_share_type"]
             )
         )

@@ -9,9 +9,9 @@ HistogramBinType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HistogramBinType) -> str:
+def _serialize_json(value: HistogramBinType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HistogramBinType:
+def _deserialize_json(data: str) -> HistogramBinType:
     return cast(HistogramBinType, data)

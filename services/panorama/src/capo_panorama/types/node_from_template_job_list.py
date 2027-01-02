@@ -11,12 +11,12 @@ NodeFromTemplateJobList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> NodeFromTemplateJobList:
+def _deserialize_json(data: list) -> NodeFromTemplateJobList:
     import capo_panorama.types.node_from_template_job
 
     out: NodeFromTemplateJobList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_panorama.types.node_from_template_job.deserialize_json(item))
+        out.append(capo_panorama.types.node_from_template_job._deserialize_json(item))
     return out

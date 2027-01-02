@@ -17,12 +17,12 @@ class MediaStreamSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaStreamSource) -> dict:
+def _serialize_json(value: MediaStreamSource) -> dict:
     out: dict = {}
     import capo_chime_sdk_media_pipelines.types.media_pipeline_source_type
 
     out["SourceType"] = (
-        capo_chime_sdk_media_pipelines.types.media_pipeline_source_type.serialize_json(
+        capo_chime_sdk_media_pipelines.types.media_pipeline_source_type._serialize_json(
             value["source_type"]
         )
     )
@@ -30,13 +30,13 @@ def serialize_json(value: MediaStreamSource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MediaStreamSource:
+def _deserialize_json(data: dict) -> MediaStreamSource:
     out: MediaStreamSource = {}  # type: ignore[typeddict-item]
     if data.get("SourceType") is not None:
         import capo_chime_sdk_media_pipelines.types.media_pipeline_source_type
 
         out["source_type"] = (
-            capo_chime_sdk_media_pipelines.types.media_pipeline_source_type.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.media_pipeline_source_type._deserialize_json(
                 data["SourceType"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> MediaStreamSource:
     return out
 
 
-def redact_sensitive(value: MediaStreamSource) -> dict[str, Any]:
+def _redact_sensitive(value: MediaStreamSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source_arn" in value:
         out["source_arn"] = "*** Sensitive Data Redacted ***"

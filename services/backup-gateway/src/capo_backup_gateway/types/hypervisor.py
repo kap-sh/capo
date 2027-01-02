@@ -26,7 +26,7 @@ class Hypervisor(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Hypervisor:
+def _deserialize_aws_json_1_0(data: dict) -> Hypervisor:
     out: Hypervisor = {}  # type: ignore[typeddict-item]
     if data.get("Host") is not None:
         out["host"] = data["Host"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> Hypervisor:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Hypervisor:
+def _deserialize_cbor(data: dict) -> Hypervisor:
     out: Hypervisor = {}  # type: ignore[typeddict-item]
     if data.get("Host") is not None:
         out["host"] = data["Host"]

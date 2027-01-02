@@ -14,7 +14,7 @@ class DisableUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisableUserResponse:
+def _deserialize_json(data: dict) -> DisableUserResponse:
     out: DisableUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("userId") is not None:
         out["user_id"] = data["userId"]

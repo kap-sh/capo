@@ -17,13 +17,13 @@ class ExecuteSqlResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ExecuteSqlResponse:
+def _deserialize_cbor(data: dict) -> ExecuteSqlResponse:
     out: ExecuteSqlResponse = {}  # type: ignore[typeddict-item]
     if data.get("columnMetadata") is not None:
         import capo_context.types.sql_column_metadata_list
 
         out["column_metadata"] = (
-            capo_context.types.sql_column_metadata_list.deserialize_cbor(
+            capo_context.types.sql_column_metadata_list._deserialize_cbor(
                 data["columnMetadata"]
             )
         )
@@ -32,19 +32,19 @@ def deserialize_cbor(data: dict) -> ExecuteSqlResponse:
     if data.get("rows") is not None:
         import capo_context.types.sql_row_list
 
-        out["rows"] = capo_context.types.sql_row_list.deserialize_cbor(data["rows"])
+        out["rows"] = capo_context.types.sql_row_list._deserialize_cbor(data["rows"])
     else:
         out["rows"] = []
     return out
 
 
-def redact_sensitive(value: ExecuteSqlResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ExecuteSqlResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "column_metadata" in value:
         import capo_context.types.sql_column_metadata_list
 
         out["column_metadata"] = (
-            capo_context.types.sql_column_metadata_list.redact_sensitive(
+            capo_context.types.sql_column_metadata_list._redact_sensitive(
                 value["column_metadata"]
             )
         )

@@ -16,7 +16,7 @@ class UpdatePermissionGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdatePermissionGroupResponse:
+def _deserialize_json(data: dict) -> UpdatePermissionGroupResponse:
     out: UpdatePermissionGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("permissionGroupId") is not None:
         out["permission_group_id"] = data["permissionGroupId"]

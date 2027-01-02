@@ -14,10 +14,10 @@ class ReadReceiptConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReadReceiptConfig) -> dict:
+def _serialize_json(value: ReadReceiptConfig) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_wickr.types.status
 
-        out["status"] = capo_wickr.types.status.serialize_json(value["status"])
+        out["status"] = capo_wickr.types.status._serialize_json(value["status"])
     return out

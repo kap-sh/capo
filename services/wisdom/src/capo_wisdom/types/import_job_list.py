@@ -9,12 +9,12 @@ ImportJobList: TypeAlias = list["capo_wisdom.types.import_job_summary.ImportJobS
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ImportJobList:
+def _deserialize_json(data: list) -> ImportJobList:
     import capo_wisdom.types.import_job_summary
 
     out: ImportJobList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wisdom.types.import_job_summary.deserialize_json(item))
+        out.append(capo_wisdom.types.import_job_summary._deserialize_json(item))
     return out

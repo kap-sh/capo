@@ -9,9 +9,9 @@ ParameterValueType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParameterValueType) -> str:
+def _serialize_json(value: ParameterValueType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ParameterValueType:
+def _deserialize_json(data: str) -> ParameterValueType:
     return cast(ParameterValueType, data)

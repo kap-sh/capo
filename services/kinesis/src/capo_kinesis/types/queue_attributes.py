@@ -21,7 +21,7 @@ class QueueAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueueAttributes) -> dict:
+def _serialize_aws_json_1_1(value: QueueAttributes) -> dict:
     out: dict = {}
     if "visibility_timeout_seconds" in value:
         out["VisibilityTimeoutSeconds"] = value["visibility_timeout_seconds"]
@@ -29,14 +29,14 @@ def serialize_aws_json_1_1(value: QueueAttributes) -> dict:
         import capo_kinesis.types.dead_letter_configuration
 
         out["DeadLetterConfiguration"] = (
-            capo_kinesis.types.dead_letter_configuration.serialize_aws_json_1_1(
+            capo_kinesis.types.dead_letter_configuration._serialize_aws_json_1_1(
                 value["dead_letter_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> QueueAttributes:
+def _deserialize_aws_json_1_1(data: dict) -> QueueAttributes:
     out: QueueAttributes = {}  # type: ignore[typeddict-item]
     if data.get("VisibilityTimeoutSeconds") is not None:
         out["visibility_timeout_seconds"] = data["VisibilityTimeoutSeconds"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> QueueAttributes:
         import capo_kinesis.types.dead_letter_configuration
 
         out["dead_letter_configuration"] = (
-            capo_kinesis.types.dead_letter_configuration.deserialize_aws_json_1_1(
+            capo_kinesis.types.dead_letter_configuration._deserialize_aws_json_1_1(
                 data["DeadLetterConfiguration"]
             )
         )

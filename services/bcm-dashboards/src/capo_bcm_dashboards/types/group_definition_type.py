@@ -10,9 +10,9 @@ GroupDefinitionType: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GroupDefinitionType) -> str:
+def _serialize_aws_json_1_0(value: GroupDefinitionType) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> GroupDefinitionType:
+def _deserialize_aws_json_1_0(data: str) -> GroupDefinitionType:
     return cast(GroupDefinitionType, data)

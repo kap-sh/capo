@@ -104,7 +104,7 @@ class Assistant:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAssistant")
         )
         input_: capo_wisdom.types.create_assistant_request.CreateAssistantRequest = {
@@ -163,7 +163,7 @@ class Assistant:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAssistant")
         )
         input_: capo_wisdom.types.get_assistant_request.GetAssistantRequest = {
@@ -210,7 +210,7 @@ class Assistant:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAssistant")
         )
         input_: capo_wisdom.types.delete_assistant_request.DeleteAssistantRequest = {
@@ -258,7 +258,7 @@ class Assistant:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAssistants")
         )
         input_: capo_wisdom.types.list_assistants_request.ListAssistantsRequest = {}
@@ -320,11 +320,11 @@ class Assistant:
         ) -> dict[str, Any]:
             import capo_wisdom.types.get_recommendations_response
 
-            return capo_wisdom.types.get_recommendations_response.redact_sensitive(
+            return capo_wisdom.types.get_recommendations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetRecommendations", redact_output=_redact_output),
         )
@@ -381,7 +381,7 @@ class Assistant:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("NotifyRecommendationsReceived")
         )
         input_: capo_wisdom.types.notify_recommendations_received_request.NotifyRecommendationsReceivedRequest = {
@@ -442,16 +442,16 @@ class Assistant:
         ) -> dict[str, Any]:
             import capo_wisdom.types.query_assistant_request
 
-            return capo_wisdom.types.query_assistant_request.redact_sensitive(input_)
+            return capo_wisdom.types.query_assistant_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_wisdom.types.query_assistant_response.QueryAssistantResponse",
         ) -> dict[str, Any]:
             import capo_wisdom.types.query_assistant_response
 
-            return capo_wisdom.types.query_assistant_response.redact_sensitive(output)
+            return capo_wisdom.types.query_assistant_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "QueryAssistant",
@@ -514,7 +514,7 @@ class Assistant:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SearchSessions")
         )
         input_: capo_wisdom.types.search_sessions_request.SearchSessionsRequest = {
@@ -585,7 +585,7 @@ class AsyncAssistant:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAssistant")
         )
         input_: capo_wisdom.types.create_assistant_request.CreateAssistantRequest = {
@@ -645,7 +645,7 @@ class AsyncAssistant:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAssistant")
         )
         input_: capo_wisdom.types.get_assistant_request.GetAssistantRequest = {
@@ -693,7 +693,7 @@ class AsyncAssistant:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAssistant")
         )
         input_: capo_wisdom.types.delete_assistant_request.DeleteAssistantRequest = {
@@ -742,7 +742,7 @@ class AsyncAssistant:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAssistants")
         )
         input_: capo_wisdom.types.list_assistants_request.ListAssistantsRequest = {}
@@ -805,11 +805,11 @@ class AsyncAssistant:
         ) -> dict[str, Any]:
             import capo_wisdom.types.get_recommendations_response
 
-            return capo_wisdom.types.get_recommendations_response.redact_sensitive(
+            return capo_wisdom.types.get_recommendations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetRecommendations", redact_output=_redact_output),
         )
@@ -867,7 +867,7 @@ class AsyncAssistant:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("NotifyRecommendationsReceived")
         )
         input_: capo_wisdom.types.notify_recommendations_received_request.NotifyRecommendationsReceivedRequest = {
@@ -929,16 +929,16 @@ class AsyncAssistant:
         ) -> dict[str, Any]:
             import capo_wisdom.types.query_assistant_request
 
-            return capo_wisdom.types.query_assistant_request.redact_sensitive(input_)
+            return capo_wisdom.types.query_assistant_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_wisdom.types.query_assistant_response.QueryAssistantResponse",
         ) -> dict[str, Any]:
             import capo_wisdom.types.query_assistant_response
 
-            return capo_wisdom.types.query_assistant_response.redact_sensitive(output)
+            return capo_wisdom.types.query_assistant_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "QueryAssistant",
@@ -1002,7 +1002,7 @@ class AsyncAssistant:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SearchSessions")
         )
         input_: capo_wisdom.types.search_sessions_request.SearchSessionsRequest = {

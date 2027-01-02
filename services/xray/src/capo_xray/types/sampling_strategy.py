@@ -17,12 +17,12 @@ class SamplingStrategy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SamplingStrategy) -> dict:
+def _serialize_json(value: SamplingStrategy) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_xray.types.sampling_strategy_name
 
-        out["Name"] = capo_xray.types.sampling_strategy_name.serialize_json(
+        out["Name"] = capo_xray.types.sampling_strategy_name._serialize_json(
             value["name"]
         )
     if "value" in value:

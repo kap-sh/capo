@@ -35,33 +35,33 @@ class MovSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MovSettings) -> dict:
+def _serialize_json(value: MovSettings) -> dict:
     out: dict = {}
     if "audio_duration" in value:
         import capo_mediaconvert.types.cmfc_audio_duration
 
         out["audioDuration"] = (
-            capo_mediaconvert.types.cmfc_audio_duration.serialize_json(
+            capo_mediaconvert.types.cmfc_audio_duration._serialize_json(
                 value["audio_duration"]
             )
         )
     if "clap_atom" in value:
         import capo_mediaconvert.types.mov_clap_atom
 
-        out["clapAtom"] = capo_mediaconvert.types.mov_clap_atom.serialize_json(
+        out["clapAtom"] = capo_mediaconvert.types.mov_clap_atom._serialize_json(
             value["clap_atom"]
         )
     if "cslg_atom" in value:
         import capo_mediaconvert.types.mov_cslg_atom
 
-        out["cslgAtom"] = capo_mediaconvert.types.mov_cslg_atom.serialize_json(
+        out["cslgAtom"] = capo_mediaconvert.types.mov_cslg_atom._serialize_json(
             value["cslg_atom"]
         )
     if "mpeg2_four_cc_control" in value:
         import capo_mediaconvert.types.mov_mpeg2_four_cc_control
 
         out["mpeg2FourCCControl"] = (
-            capo_mediaconvert.types.mov_mpeg2_four_cc_control.serialize_json(
+            capo_mediaconvert.types.mov_mpeg2_four_cc_control._serialize_json(
                 value["mpeg2_four_cc_control"]
             )
         )
@@ -69,46 +69,46 @@ def serialize_json(value: MovSettings) -> dict:
         import capo_mediaconvert.types.mov_padding_control
 
         out["paddingControl"] = (
-            capo_mediaconvert.types.mov_padding_control.serialize_json(
+            capo_mediaconvert.types.mov_padding_control._serialize_json(
                 value["padding_control"]
             )
         )
     if "reference" in value:
         import capo_mediaconvert.types.mov_reference
 
-        out["reference"] = capo_mediaconvert.types.mov_reference.serialize_json(
+        out["reference"] = capo_mediaconvert.types.mov_reference._serialize_json(
             value["reference"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> MovSettings:
+def _deserialize_json(data: dict) -> MovSettings:
     out: MovSettings = {}  # type: ignore[typeddict-item]
     if data.get("audioDuration") is not None:
         import capo_mediaconvert.types.cmfc_audio_duration
 
         out["audio_duration"] = (
-            capo_mediaconvert.types.cmfc_audio_duration.deserialize_json(
+            capo_mediaconvert.types.cmfc_audio_duration._deserialize_json(
                 data["audioDuration"]
             )
         )
     if data.get("clapAtom") is not None:
         import capo_mediaconvert.types.mov_clap_atom
 
-        out["clap_atom"] = capo_mediaconvert.types.mov_clap_atom.deserialize_json(
+        out["clap_atom"] = capo_mediaconvert.types.mov_clap_atom._deserialize_json(
             data["clapAtom"]
         )
     if data.get("cslgAtom") is not None:
         import capo_mediaconvert.types.mov_cslg_atom
 
-        out["cslg_atom"] = capo_mediaconvert.types.mov_cslg_atom.deserialize_json(
+        out["cslg_atom"] = capo_mediaconvert.types.mov_cslg_atom._deserialize_json(
             data["cslgAtom"]
         )
     if data.get("mpeg2FourCCControl") is not None:
         import capo_mediaconvert.types.mov_mpeg2_four_cc_control
 
         out["mpeg2_four_cc_control"] = (
-            capo_mediaconvert.types.mov_mpeg2_four_cc_control.deserialize_json(
+            capo_mediaconvert.types.mov_mpeg2_four_cc_control._deserialize_json(
                 data["mpeg2FourCCControl"]
             )
         )
@@ -116,14 +116,14 @@ def deserialize_json(data: dict) -> MovSettings:
         import capo_mediaconvert.types.mov_padding_control
 
         out["padding_control"] = (
-            capo_mediaconvert.types.mov_padding_control.deserialize_json(
+            capo_mediaconvert.types.mov_padding_control._deserialize_json(
                 data["paddingControl"]
             )
         )
     if data.get("reference") is not None:
         import capo_mediaconvert.types.mov_reference
 
-        out["reference"] = capo_mediaconvert.types.mov_reference.deserialize_json(
+        out["reference"] = capo_mediaconvert.types.mov_reference._deserialize_json(
             data["reference"]
         )
     return out

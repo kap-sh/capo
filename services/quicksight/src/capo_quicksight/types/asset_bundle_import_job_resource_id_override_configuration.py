@@ -14,14 +14,16 @@ class AssetBundleImportJobResourceIdOverrideConfiguration(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleImportJobResourceIdOverrideConfiguration) -> dict:
+def _serialize_json(value: AssetBundleImportJobResourceIdOverrideConfiguration) -> dict:
     out: dict = {}
     if "prefix_for_all_resources" in value:
         out["PrefixForAllResources"] = value["prefix_for_all_resources"]
     return out
 
 
-def deserialize_json(data: dict) -> AssetBundleImportJobResourceIdOverrideConfiguration:
+def _deserialize_json(
+    data: dict,
+) -> AssetBundleImportJobResourceIdOverrideConfiguration:
     out: AssetBundleImportJobResourceIdOverrideConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("PrefixForAllResources") is not None:
         out["prefix_for_all_resources"] = data["PrefixForAllResources"]

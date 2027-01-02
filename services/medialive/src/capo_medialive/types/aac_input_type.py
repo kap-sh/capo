@@ -10,9 +10,9 @@ AacInputType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AacInputType) -> str:
+def _serialize_json(value: AacInputType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AacInputType:
+def _deserialize_json(data: str) -> AacInputType:
     return cast(AacInputType, data)

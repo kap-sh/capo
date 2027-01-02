@@ -19,12 +19,12 @@ class ListenerTlsValidationContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListenerTlsValidationContext) -> dict:
+def _serialize_json(value: ListenerTlsValidationContext) -> dict:
     out: dict = {}
     import capo_app_mesh.types.listener_tls_validation_context_trust
 
     out["trust"] = (
-        capo_app_mesh.types.listener_tls_validation_context_trust.serialize_json(
+        capo_app_mesh.types.listener_tls_validation_context_trust._serialize_json(
             value["trust"]
         )
     )
@@ -32,20 +32,20 @@ def serialize_json(value: ListenerTlsValidationContext) -> dict:
         import capo_app_mesh.types.subject_alternative_names
 
         out["subjectAlternativeNames"] = (
-            capo_app_mesh.types.subject_alternative_names.serialize_json(
+            capo_app_mesh.types.subject_alternative_names._serialize_json(
                 value["subject_alternative_names"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ListenerTlsValidationContext:
+def _deserialize_json(data: dict) -> ListenerTlsValidationContext:
     out: ListenerTlsValidationContext = {}  # type: ignore[typeddict-item]
     if data.get("trust") is not None:
         import capo_app_mesh.types.listener_tls_validation_context_trust
 
         out["trust"] = (
-            capo_app_mesh.types.listener_tls_validation_context_trust.deserialize_json(
+            capo_app_mesh.types.listener_tls_validation_context_trust._deserialize_json(
                 data["trust"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> ListenerTlsValidationContext:
         import capo_app_mesh.types.subject_alternative_names
 
         out["subject_alternative_names"] = (
-            capo_app_mesh.types.subject_alternative_names.deserialize_json(
+            capo_app_mesh.types.subject_alternative_names._deserialize_json(
                 data["subjectAlternativeNames"]
             )
         )

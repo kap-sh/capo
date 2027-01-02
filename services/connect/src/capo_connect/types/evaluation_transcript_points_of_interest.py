@@ -11,7 +11,7 @@ EvaluationTranscriptPointsOfInterest: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EvaluationTranscriptPointsOfInterest:
+def _deserialize_json(data: list) -> EvaluationTranscriptPointsOfInterest:
     import capo_connect.types.evaluation_transcript_point_of_interest
 
     out: EvaluationTranscriptPointsOfInterest = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> EvaluationTranscriptPointsOfInterest:
         if item is None:
             continue
         out.append(
-            capo_connect.types.evaluation_transcript_point_of_interest.deserialize_json(
+            capo_connect.types.evaluation_transcript_point_of_interest._deserialize_json(
                 item
             )
         )

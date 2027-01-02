@@ -16,7 +16,7 @@ class CreateModelPackageOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateModelPackageOutput:
+def _deserialize_aws_json_1_1(data: dict) -> CreateModelPackageOutput:
     out: CreateModelPackageOutput = {}  # type: ignore[typeddict-item]
     if data.get("ModelPackageArn") is not None:
         out["model_package_arn"] = data["ModelPackageArn"]

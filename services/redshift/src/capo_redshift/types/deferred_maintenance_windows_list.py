@@ -13,23 +13,25 @@ DeferredMaintenanceWindowsList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeferredMaintenanceWindowsList:
+def _deserialize_query(el: Element) -> DeferredMaintenanceWindowsList:
     import capo_redshift.types.deferred_maintenance_window
 
     out: DeferredMaintenanceWindowsList = []
     for child in el.findall("DeferredMaintenanceWindow"):
         out.append(
-            capo_redshift.types.deferred_maintenance_window.deserialize_query(child)
+            capo_redshift.types.deferred_maintenance_window._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DeferredMaintenanceWindowsList:
+def _deserialize_query_flat(
+    parent: Element, tag: str
+) -> DeferredMaintenanceWindowsList:
     import capo_redshift.types.deferred_maintenance_window
 
     out: DeferredMaintenanceWindowsList = []
     for child in parent.findall(tag):
         out.append(
-            capo_redshift.types.deferred_maintenance_window.deserialize_query(child)
+            capo_redshift.types.deferred_maintenance_window._deserialize_query(child)
         )
     return out

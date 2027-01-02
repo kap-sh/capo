@@ -31,7 +31,7 @@ class Address(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Address) -> dict:
+def _serialize_aws_json_1_0(value: Address) -> dict:
     out: dict = {}
     if "city" in value:
         out["City"] = value["city"]
@@ -43,7 +43,7 @@ def serialize_aws_json_1_0(value: Address) -> dict:
         import capo_partnercentral_selling.types.country_code
 
         out["CountryCode"] = (
-            capo_partnercentral_selling.types.country_code.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.country_code._serialize_aws_json_1_0(
                 value["country_code"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_0(value: Address) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Address:
+def _deserialize_aws_json_1_0(data: dict) -> Address:
     out: Address = {}  # type: ignore[typeddict-item]
     if data.get("City") is not None:
         out["city"] = data["City"]
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_0(data: dict) -> Address:
         import capo_partnercentral_selling.types.country_code
 
         out["country_code"] = (
-            capo_partnercentral_selling.types.country_code.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.country_code._deserialize_aws_json_1_0(
                 data["CountryCode"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_0(data: dict) -> Address:
     return out
 
 
-def redact_sensitive(value: Address) -> dict[str, Any]:
+def _redact_sensitive(value: Address) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "city" in value:
         out["city"] = "*** Sensitive Data Redacted ***"

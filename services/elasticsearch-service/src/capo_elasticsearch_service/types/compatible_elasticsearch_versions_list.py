@@ -11,7 +11,7 @@ CompatibleElasticsearchVersionsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CompatibleElasticsearchVersionsList:
+def _deserialize_json(data: list) -> CompatibleElasticsearchVersionsList:
     import capo_elasticsearch_service.types.compatible_versions_map
 
     out: CompatibleElasticsearchVersionsList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> CompatibleElasticsearchVersionsList:
         if item is None:
             continue
         out.append(
-            capo_elasticsearch_service.types.compatible_versions_map.deserialize_json(
+            capo_elasticsearch_service.types.compatible_versions_map._deserialize_json(
                 item
             )
         )

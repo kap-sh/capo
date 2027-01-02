@@ -44,7 +44,7 @@ class Delegation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Delegation:
+def _deserialize_json(data: dict) -> Delegation:
     out: Delegation = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> Delegation:
     if data.get("status") is not None:
         import capo_auditmanager.types.delegation_status
 
-        out["status"] = capo_auditmanager.types.delegation_status.deserialize_json(
+        out["status"] = capo_auditmanager.types.delegation_status._deserialize_json(
             data["status"]
         )
     if data.get("roleArn") is not None:
@@ -63,19 +63,19 @@ def deserialize_json(data: dict) -> Delegation:
     if data.get("roleType") is not None:
         import capo_auditmanager.types.role_type
 
-        out["role_type"] = capo_auditmanager.types.role_type.deserialize_json(
+        out["role_type"] = capo_auditmanager.types.role_type._deserialize_json(
             data["roleType"]
         )
     if data.get("creationTime") is not None:
         import capo_auditmanager.types.timestamp
 
-        out["creation_time"] = capo_auditmanager.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_auditmanager.types.timestamp._deserialize_json(
             data["creationTime"]
         )
     if data.get("lastUpdated") is not None:
         import capo_auditmanager.types.timestamp
 
-        out["last_updated"] = capo_auditmanager.types.timestamp.deserialize_json(
+        out["last_updated"] = capo_auditmanager.types.timestamp._deserialize_json(
             data["lastUpdated"]
         )
     if data.get("controlSetId") is not None:

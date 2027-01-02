@@ -9,9 +9,9 @@ TimeSeriesEntityType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeSeriesEntityType) -> str:
+def _serialize_json(value: TimeSeriesEntityType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TimeSeriesEntityType:
+def _deserialize_json(data: str) -> TimeSeriesEntityType:
     return cast(TimeSeriesEntityType, data)

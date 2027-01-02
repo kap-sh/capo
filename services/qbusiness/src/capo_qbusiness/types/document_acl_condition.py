@@ -20,24 +20,24 @@ class DocumentAclCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DocumentAclCondition:
+def _deserialize_json(data: dict) -> DocumentAclCondition:
     out: DocumentAclCondition = {}  # type: ignore[typeddict-item]
     if data.get("memberRelation") is not None:
         import capo_qbusiness.types.member_relation
 
-        out["member_relation"] = capo_qbusiness.types.member_relation.deserialize_json(
+        out["member_relation"] = capo_qbusiness.types.member_relation._deserialize_json(
             data["memberRelation"]
         )
     if data.get("users") is not None:
         import capo_qbusiness.types.document_acl_users
 
-        out["users"] = capo_qbusiness.types.document_acl_users.deserialize_json(
+        out["users"] = capo_qbusiness.types.document_acl_users._deserialize_json(
             data["users"]
         )
     if data.get("groups") is not None:
         import capo_qbusiness.types.document_acl_groups
 
-        out["groups"] = capo_qbusiness.types.document_acl_groups.deserialize_json(
+        out["groups"] = capo_qbusiness.types.document_acl_groups._deserialize_json(
             data["groups"]
         )
     return out

@@ -111,7 +111,7 @@ class Workload(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Workload:
+def _deserialize_json(data: dict) -> Workload:
     out: Workload = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadId") is not None:
         out["workload_id"] = data["WorkloadId"]
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> Workload:
         import capo_wellarchitected.types.workload_environment
 
         out["environment"] = (
-            capo_wellarchitected.types.workload_environment.deserialize_json(
+            capo_wellarchitected.types.workload_environment._deserialize_json(
                 data["Environment"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_json(data: dict) -> Workload:
         import capo_wellarchitected.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_wellarchitected.types._prelude.timestamp.deserialize_json(
+            capo_wellarchitected.types._prelude.timestamp._deserialize_json(
                 data["UpdatedAt"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> Workload:
         import capo_wellarchitected.types.workload_account_ids
 
         out["account_ids"] = (
-            capo_wellarchitected.types.workload_account_ids.deserialize_json(
+            capo_wellarchitected.types.workload_account_ids._deserialize_json(
                 data["AccountIds"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_json(data: dict) -> Workload:
         import capo_wellarchitected.types.workload_aws_regions
 
         out["aws_regions"] = (
-            capo_wellarchitected.types.workload_aws_regions.deserialize_json(
+            capo_wellarchitected.types.workload_aws_regions._deserialize_json(
                 data["AwsRegions"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_json(data: dict) -> Workload:
         import capo_wellarchitected.types.workload_non_aws_regions
 
         out["non_aws_regions"] = (
-            capo_wellarchitected.types.workload_non_aws_regions.deserialize_json(
+            capo_wellarchitected.types.workload_non_aws_regions._deserialize_json(
                 data["NonAwsRegions"]
             )
         )
@@ -169,7 +169,7 @@ def deserialize_json(data: dict) -> Workload:
         import capo_wellarchitected.types._prelude.timestamp
 
         out["review_restriction_date"] = (
-            capo_wellarchitected.types._prelude.timestamp.deserialize_json(
+            capo_wellarchitected.types._prelude.timestamp._deserialize_json(
                 data["ReviewRestrictionDate"]
             )
         )
@@ -187,28 +187,28 @@ def deserialize_json(data: dict) -> Workload:
         import capo_wellarchitected.types.workload_improvement_status
 
         out["improvement_status"] = (
-            capo_wellarchitected.types.workload_improvement_status.deserialize_json(
+            capo_wellarchitected.types.workload_improvement_status._deserialize_json(
                 data["ImprovementStatus"]
             )
         )
     if data.get("RiskCounts") is not None:
         import capo_wellarchitected.types.risk_counts
 
-        out["risk_counts"] = capo_wellarchitected.types.risk_counts.deserialize_json(
+        out["risk_counts"] = capo_wellarchitected.types.risk_counts._deserialize_json(
             data["RiskCounts"]
         )
     if data.get("PillarPriorities") is not None:
         import capo_wellarchitected.types.workload_pillar_priorities
 
         out["pillar_priorities"] = (
-            capo_wellarchitected.types.workload_pillar_priorities.deserialize_json(
+            capo_wellarchitected.types.workload_pillar_priorities._deserialize_json(
                 data["PillarPriorities"]
             )
         )
     if data.get("Lenses") is not None:
         import capo_wellarchitected.types.workload_lenses
 
-        out["lenses"] = capo_wellarchitected.types.workload_lenses.deserialize_json(
+        out["lenses"] = capo_wellarchitected.types.workload_lenses._deserialize_json(
             data["Lenses"]
         )
     if data.get("Owner") is not None:
@@ -218,12 +218,12 @@ def deserialize_json(data: dict) -> Workload:
     if data.get("Tags") is not None:
         import capo_wellarchitected.types.tag_map
 
-        out["tags"] = capo_wellarchitected.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_wellarchitected.types.tag_map._deserialize_json(data["Tags"])
     if data.get("DiscoveryConfig") is not None:
         import capo_wellarchitected.types.workload_discovery_config
 
         out["discovery_config"] = (
-            capo_wellarchitected.types.workload_discovery_config.deserialize_json(
+            capo_wellarchitected.types.workload_discovery_config._deserialize_json(
                 data["DiscoveryConfig"]
             )
         )
@@ -231,21 +231,23 @@ def deserialize_json(data: dict) -> Workload:
         import capo_wellarchitected.types.workload_applications
 
         out["applications"] = (
-            capo_wellarchitected.types.workload_applications.deserialize_json(
+            capo_wellarchitected.types.workload_applications._deserialize_json(
                 data["Applications"]
             )
         )
     if data.get("Profiles") is not None:
         import capo_wellarchitected.types.workload_profiles
 
-        out["profiles"] = capo_wellarchitected.types.workload_profiles.deserialize_json(
-            data["Profiles"]
+        out["profiles"] = (
+            capo_wellarchitected.types.workload_profiles._deserialize_json(
+                data["Profiles"]
+            )
         )
     if data.get("PrioritizedRiskCounts") is not None:
         import capo_wellarchitected.types.risk_counts
 
         out["prioritized_risk_counts"] = (
-            capo_wellarchitected.types.risk_counts.deserialize_json(
+            capo_wellarchitected.types.risk_counts._deserialize_json(
                 data["PrioritizedRiskCounts"]
             )
         )
@@ -253,7 +255,7 @@ def deserialize_json(data: dict) -> Workload:
         import capo_wellarchitected.types.workload_jira_configuration_output
 
         out["jira_configuration"] = (
-            capo_wellarchitected.types.workload_jira_configuration_output.deserialize_json(
+            capo_wellarchitected.types.workload_jira_configuration_output._deserialize_json(
                 data["JiraConfiguration"]
             )
         )

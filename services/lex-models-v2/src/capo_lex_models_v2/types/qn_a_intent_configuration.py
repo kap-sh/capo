@@ -20,13 +20,13 @@ class QnAIntentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QnAIntentConfiguration) -> dict:
+def _serialize_json(value: QnAIntentConfiguration) -> dict:
     out: dict = {}
     if "data_source_configuration" in value:
         import capo_lex_models_v2.types.data_source_configuration
 
         out["dataSourceConfiguration"] = (
-            capo_lex_models_v2.types.data_source_configuration.serialize_json(
+            capo_lex_models_v2.types.data_source_configuration._serialize_json(
                 value["data_source_configuration"]
             )
         )
@@ -34,20 +34,20 @@ def serialize_json(value: QnAIntentConfiguration) -> dict:
         import capo_lex_models_v2.types.bedrock_model_specification
 
         out["bedrockModelConfiguration"] = (
-            capo_lex_models_v2.types.bedrock_model_specification.serialize_json(
+            capo_lex_models_v2.types.bedrock_model_specification._serialize_json(
                 value["bedrock_model_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> QnAIntentConfiguration:
+def _deserialize_json(data: dict) -> QnAIntentConfiguration:
     out: QnAIntentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("dataSourceConfiguration") is not None:
         import capo_lex_models_v2.types.data_source_configuration
 
         out["data_source_configuration"] = (
-            capo_lex_models_v2.types.data_source_configuration.deserialize_json(
+            capo_lex_models_v2.types.data_source_configuration._deserialize_json(
                 data["dataSourceConfiguration"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> QnAIntentConfiguration:
         import capo_lex_models_v2.types.bedrock_model_specification
 
         out["bedrock_model_configuration"] = (
-            capo_lex_models_v2.types.bedrock_model_specification.deserialize_json(
+            capo_lex_models_v2.types.bedrock_model_specification._deserialize_json(
                 data["bedrockModelConfiguration"]
             )
         )

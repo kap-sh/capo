@@ -11,7 +11,7 @@ TrainedModelInferenceJobList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TrainedModelInferenceJobList:
+def _deserialize_json(data: list) -> TrainedModelInferenceJobList:
     import capo_cleanroomsml.types.trained_model_inference_job_summary
 
     out: TrainedModelInferenceJobList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> TrainedModelInferenceJobList:
         if item is None:
             continue
         out.append(
-            capo_cleanroomsml.types.trained_model_inference_job_summary.deserialize_json(
+            capo_cleanroomsml.types.trained_model_inference_job_summary._deserialize_json(
                 item
             )
         )

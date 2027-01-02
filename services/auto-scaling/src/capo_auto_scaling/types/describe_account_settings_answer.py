@@ -19,13 +19,13 @@ class DescribeAccountSettingsAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeAccountSettingsAnswer:
+def _deserialize_query(el: Element) -> DescribeAccountSettingsAnswer:
     out: DescribeAccountSettingsAnswer = {}  # type: ignore[typeddict-item]
     child_settings = el.find("Settings")
     if child_settings is not None:
         import capo_auto_scaling.types.account_settings
 
-        out["settings"] = capo_auto_scaling.types.account_settings.deserialize_query(
+        out["settings"] = capo_auto_scaling.types.account_settings._deserialize_query(
             child_settings
         )
     child_next_token = el.find("NextToken")

@@ -44,7 +44,7 @@ class GroupingRecommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GroupingRecommendation:
+def _deserialize_json(data: dict) -> GroupingRecommendation:
     out: GroupingRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("groupingRecommendationId") is not None:
         out["grouping_recommendation_id"] = data["groupingRecommendationId"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> GroupingRecommendation:
         import capo_resiliencehub.types.grouping_app_component
 
         out["grouping_app_component"] = (
-            capo_resiliencehub.types.grouping_app_component.deserialize_json(
+            capo_resiliencehub.types.grouping_app_component._deserialize_json(
                 data["groupingAppComponent"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> GroupingRecommendation:
         import capo_resiliencehub.types.grouping_resource_list
 
         out["resources"] = (
-            capo_resiliencehub.types.grouping_resource_list.deserialize_json(
+            capo_resiliencehub.types.grouping_resource_list._deserialize_json(
                 data["resources"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> GroupingRecommendation:
         import capo_resiliencehub.types.string255_list
 
         out["recommendation_reasons"] = (
-            capo_resiliencehub.types.string255_list.deserialize_json(
+            capo_resiliencehub.types.string255_list._deserialize_json(
                 data["recommendationReasons"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> GroupingRecommendation:
         import capo_resiliencehub.types.grouping_recommendation_status_type
 
         out["status"] = (
-            capo_resiliencehub.types.grouping_recommendation_status_type.deserialize_json(
+            capo_resiliencehub.types.grouping_recommendation_status_type._deserialize_json(
                 data["status"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> GroupingRecommendation:
         import capo_resiliencehub.types.grouping_recommendation_confidence_level
 
         out["confidence_level"] = (
-            capo_resiliencehub.types.grouping_recommendation_confidence_level.deserialize_json(
+            capo_resiliencehub.types.grouping_recommendation_confidence_level._deserialize_json(
                 data["confidenceLevel"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> GroupingRecommendation:
     if data.get("creationTime") is not None:
         import capo_resiliencehub.types.time_stamp
 
-        out["creation_time"] = capo_resiliencehub.types.time_stamp.deserialize_json(
+        out["creation_time"] = capo_resiliencehub.types.time_stamp._deserialize_json(
             data["creationTime"]
         )
     else:
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> GroupingRecommendation:
         import capo_resiliencehub.types.grouping_recommendation_rejection_reason
 
         out["rejection_reason"] = (
-            capo_resiliencehub.types.grouping_recommendation_rejection_reason.deserialize_json(
+            capo_resiliencehub.types.grouping_recommendation_rejection_reason._deserialize_json(
                 data["rejectionReason"]
             )
         )

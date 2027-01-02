@@ -28,30 +28,30 @@ class MultiRegionEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MultiRegionEndpoint:
+def _deserialize_json(data: dict) -> MultiRegionEndpoint:
     out: MultiRegionEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("EndpointName") is not None:
         out["endpoint_name"] = data["EndpointName"]
     if data.get("Status") is not None:
         import capo_sesv2.types.status
 
-        out["status"] = capo_sesv2.types.status.deserialize_json(data["Status"])
+        out["status"] = capo_sesv2.types.status._deserialize_json(data["Status"])
     if data.get("EndpointId") is not None:
         out["endpoint_id"] = data["EndpointId"]
     if data.get("Regions") is not None:
         import capo_sesv2.types.regions
 
-        out["regions"] = capo_sesv2.types.regions.deserialize_json(data["Regions"])
+        out["regions"] = capo_sesv2.types.regions._deserialize_json(data["Regions"])
     if data.get("CreatedTimestamp") is not None:
         import capo_sesv2.types.timestamp
 
-        out["created_timestamp"] = capo_sesv2.types.timestamp.deserialize_json(
+        out["created_timestamp"] = capo_sesv2.types.timestamp._deserialize_json(
             data["CreatedTimestamp"]
         )
     if data.get("LastUpdatedTimestamp") is not None:
         import capo_sesv2.types.timestamp
 
-        out["last_updated_timestamp"] = capo_sesv2.types.timestamp.deserialize_json(
+        out["last_updated_timestamp"] = capo_sesv2.types.timestamp._deserialize_json(
             data["LastUpdatedTimestamp"]
         )
     return out

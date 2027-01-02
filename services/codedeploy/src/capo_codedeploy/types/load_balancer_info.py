@@ -24,19 +24,21 @@ class LoadBalancerInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LoadBalancerInfo) -> dict:
+def _serialize_aws_json_1_1(value: LoadBalancerInfo) -> dict:
     out: dict = {}
     if "elb_info_list" in value:
         import capo_codedeploy.types.elb_info_list
 
-        out["elbInfoList"] = capo_codedeploy.types.elb_info_list.serialize_aws_json_1_1(
-            value["elb_info_list"]
+        out["elbInfoList"] = (
+            capo_codedeploy.types.elb_info_list._serialize_aws_json_1_1(
+                value["elb_info_list"]
+            )
         )
     if "target_group_info_list" in value:
         import capo_codedeploy.types.target_group_info_list
 
         out["targetGroupInfoList"] = (
-            capo_codedeploy.types.target_group_info_list.serialize_aws_json_1_1(
+            capo_codedeploy.types.target_group_info_list._serialize_aws_json_1_1(
                 value["target_group_info_list"]
             )
         )
@@ -44,20 +46,20 @@ def serialize_aws_json_1_1(value: LoadBalancerInfo) -> dict:
         import capo_codedeploy.types.target_group_pair_info_list
 
         out["targetGroupPairInfoList"] = (
-            capo_codedeploy.types.target_group_pair_info_list.serialize_aws_json_1_1(
+            capo_codedeploy.types.target_group_pair_info_list._serialize_aws_json_1_1(
                 value["target_group_pair_info_list"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LoadBalancerInfo:
+def _deserialize_aws_json_1_1(data: dict) -> LoadBalancerInfo:
     out: LoadBalancerInfo = {}  # type: ignore[typeddict-item]
     if data.get("elbInfoList") is not None:
         import capo_codedeploy.types.elb_info_list
 
         out["elb_info_list"] = (
-            capo_codedeploy.types.elb_info_list.deserialize_aws_json_1_1(
+            capo_codedeploy.types.elb_info_list._deserialize_aws_json_1_1(
                 data["elbInfoList"]
             )
         )
@@ -65,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> LoadBalancerInfo:
         import capo_codedeploy.types.target_group_info_list
 
         out["target_group_info_list"] = (
-            capo_codedeploy.types.target_group_info_list.deserialize_aws_json_1_1(
+            capo_codedeploy.types.target_group_info_list._deserialize_aws_json_1_1(
                 data["targetGroupInfoList"]
             )
         )
@@ -73,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> LoadBalancerInfo:
         import capo_codedeploy.types.target_group_pair_info_list
 
         out["target_group_pair_info_list"] = (
-            capo_codedeploy.types.target_group_pair_info_list.deserialize_aws_json_1_1(
+            capo_codedeploy.types.target_group_pair_info_list._deserialize_aws_json_1_1(
                 data["targetGroupPairInfoList"]
             )
         )
@@ -81,19 +83,19 @@ def deserialize_aws_json_1_1(data: dict) -> LoadBalancerInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LoadBalancerInfo) -> dict:
+def _serialize_cbor(value: LoadBalancerInfo) -> dict:
     out: dict = {}
     if "elb_info_list" in value:
         import capo_codedeploy.types.elb_info_list
 
-        out["elbInfoList"] = capo_codedeploy.types.elb_info_list.serialize_cbor(
+        out["elbInfoList"] = capo_codedeploy.types.elb_info_list._serialize_cbor(
             value["elb_info_list"]
         )
     if "target_group_info_list" in value:
         import capo_codedeploy.types.target_group_info_list
 
         out["targetGroupInfoList"] = (
-            capo_codedeploy.types.target_group_info_list.serialize_cbor(
+            capo_codedeploy.types.target_group_info_list._serialize_cbor(
                 value["target_group_info_list"]
             )
         )
@@ -101,26 +103,26 @@ def serialize_cbor(value: LoadBalancerInfo) -> dict:
         import capo_codedeploy.types.target_group_pair_info_list
 
         out["targetGroupPairInfoList"] = (
-            capo_codedeploy.types.target_group_pair_info_list.serialize_cbor(
+            capo_codedeploy.types.target_group_pair_info_list._serialize_cbor(
                 value["target_group_pair_info_list"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> LoadBalancerInfo:
+def _deserialize_cbor(data: dict) -> LoadBalancerInfo:
     out: LoadBalancerInfo = {}  # type: ignore[typeddict-item]
     if data.get("elbInfoList") is not None:
         import capo_codedeploy.types.elb_info_list
 
-        out["elb_info_list"] = capo_codedeploy.types.elb_info_list.deserialize_cbor(
+        out["elb_info_list"] = capo_codedeploy.types.elb_info_list._deserialize_cbor(
             data["elbInfoList"]
         )
     if data.get("targetGroupInfoList") is not None:
         import capo_codedeploy.types.target_group_info_list
 
         out["target_group_info_list"] = (
-            capo_codedeploy.types.target_group_info_list.deserialize_cbor(
+            capo_codedeploy.types.target_group_info_list._deserialize_cbor(
                 data["targetGroupInfoList"]
             )
         )
@@ -128,7 +130,7 @@ def deserialize_cbor(data: dict) -> LoadBalancerInfo:
         import capo_codedeploy.types.target_group_pair_info_list
 
         out["target_group_pair_info_list"] = (
-            capo_codedeploy.types.target_group_pair_info_list.deserialize_cbor(
+            capo_codedeploy.types.target_group_pair_info_list._deserialize_cbor(
                 data["targetGroupPairInfoList"]
             )
         )

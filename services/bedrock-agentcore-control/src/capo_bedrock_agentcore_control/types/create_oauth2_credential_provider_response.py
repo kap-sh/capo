@@ -41,13 +41,13 @@ class CreateOauth2CredentialProviderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateOauth2CredentialProviderResponse:
+def _deserialize_json(data: dict) -> CreateOauth2CredentialProviderResponse:
     out: CreateOauth2CredentialProviderResponse = {}  # type: ignore[typeddict-item]
     if data.get("clientSecretArn") is not None:
         import capo_bedrock_agentcore_control.types.secret
 
         out["client_secret_arn"] = (
-            capo_bedrock_agentcore_control.types.secret.deserialize_json(
+            capo_bedrock_agentcore_control.types.secret._deserialize_json(
                 data["clientSecretArn"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> CreateOauth2CredentialProviderResponse:
         import capo_bedrock_agentcore_control.types.secret_source_type
 
         out["client_secret_source"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.secret_source_type._deserialize_json(
                 data["clientSecretSource"]
             )
         )
@@ -79,26 +79,26 @@ def deserialize_json(data: dict) -> CreateOauth2CredentialProviderResponse:
         import capo_bedrock_agentcore_control.types.oauth2_provider_config_output
 
         out["oauth2_provider_config_output"] = (
-            capo_bedrock_agentcore_control.types.oauth2_provider_config_output.deserialize_json(
+            capo_bedrock_agentcore_control.types.oauth2_provider_config_output._deserialize_json(
                 data["oauth2ProviderConfigOutput"]
             )
         )
     if data.get("status") is not None:
         import capo_bedrock_agentcore_control.types.status
 
-        out["status"] = capo_bedrock_agentcore_control.types.status.deserialize_json(
+        out["status"] = capo_bedrock_agentcore_control.types.status._deserialize_json(
             data["status"]
         )
     return out
 
 
-def redact_sensitive(value: CreateOauth2CredentialProviderResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateOauth2CredentialProviderResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "oauth2_provider_config_output" in value:
         import capo_bedrock_agentcore_control.types.oauth2_provider_config_output
 
         out["oauth2_provider_config_output"] = (
-            capo_bedrock_agentcore_control.types.oauth2_provider_config_output.redact_sensitive(
+            capo_bedrock_agentcore_control.types.oauth2_provider_config_output._redact_sensitive(
                 value["oauth2_provider_config_output"]
             )
         )

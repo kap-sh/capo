@@ -19,20 +19,20 @@ class AmazonRedshiftSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AmazonRedshiftSource) -> dict:
+def _serialize_aws_json_1_1(value: AmazonRedshiftSource) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     if "data" in value:
         import capo_glue.types.amazon_redshift_node_data
 
-        out["Data"] = capo_glue.types.amazon_redshift_node_data.serialize_aws_json_1_1(
+        out["Data"] = capo_glue.types.amazon_redshift_node_data._serialize_aws_json_1_1(
             value["data"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AmazonRedshiftSource:
+def _deserialize_aws_json_1_1(data: dict) -> AmazonRedshiftSource:
     out: AmazonRedshiftSource = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> AmazonRedshiftSource:
         import capo_glue.types.amazon_redshift_node_data
 
         out["data"] = (
-            capo_glue.types.amazon_redshift_node_data.deserialize_aws_json_1_1(
+            capo_glue.types.amazon_redshift_node_data._deserialize_aws_json_1_1(
                 data["Data"]
             )
         )

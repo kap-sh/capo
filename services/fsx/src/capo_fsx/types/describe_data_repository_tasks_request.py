@@ -23,19 +23,19 @@ class DescribeDataRepositoryTasksRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDataRepositoryTasksRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeDataRepositoryTasksRequest) -> dict:
     out: dict = {}
     if "task_ids" in value:
         import capo_fsx.types.task_ids
 
-        out["TaskIds"] = capo_fsx.types.task_ids.serialize_aws_json_1_1(
+        out["TaskIds"] = capo_fsx.types.task_ids._serialize_aws_json_1_1(
             value["task_ids"]
         )
     if "filters" in value:
         import capo_fsx.types.data_repository_task_filters
 
         out["Filters"] = (
-            capo_fsx.types.data_repository_task_filters.serialize_aws_json_1_1(
+            capo_fsx.types.data_repository_task_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

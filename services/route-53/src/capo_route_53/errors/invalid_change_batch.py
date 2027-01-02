@@ -20,13 +20,13 @@ class InvalidChangeBatch_(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> InvalidChangeBatch_:
+def _deserialize_xml(el: Element) -> InvalidChangeBatch_:
     out: InvalidChangeBatch_ = {}  # type: ignore[typeddict-item]
     child_messages = el.find("messages")
     if child_messages is not None:
         import capo_route_53.types.error_messages
 
-        out["messages"] = capo_route_53.types.error_messages.deserialize_xml(
+        out["messages"] = capo_route_53.types.error_messages._deserialize_xml(
             child_messages
         )
     child_message = el.find("message")
@@ -58,7 +58,7 @@ class InvalidChangeBatch(ServiceError):
         self.data = data
 
     @classmethod
-    def from_xml(
+    def _from_xml(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidChangeBatch":
-        return cls(deserialize_xml(el), message, response=response)
+        return cls(_deserialize_xml(el), message, response=response)

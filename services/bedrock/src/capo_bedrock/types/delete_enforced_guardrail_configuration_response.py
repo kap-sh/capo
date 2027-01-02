@@ -8,6 +8,6 @@ class DeleteEnforcedGuardrailConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteEnforcedGuardrailConfigurationResponse:
+def _deserialize_json(data: dict) -> DeleteEnforcedGuardrailConfigurationResponse:
     out: DeleteEnforcedGuardrailConfigurationResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -29,13 +29,13 @@ class SourceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SourceConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: SourceConfiguration) -> dict:
     out: dict = {}
     if "code_repository" in value:
         import capo_apprunner.types.code_repository
 
         out["CodeRepository"] = (
-            capo_apprunner.types.code_repository.serialize_aws_json_1_0(
+            capo_apprunner.types.code_repository._serialize_aws_json_1_0(
                 value["code_repository"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_0(value: SourceConfiguration) -> dict:
         import capo_apprunner.types.image_repository
 
         out["ImageRepository"] = (
-            capo_apprunner.types.image_repository.serialize_aws_json_1_0(
+            capo_apprunner.types.image_repository._serialize_aws_json_1_0(
                 value["image_repository"]
             )
         )
@@ -53,20 +53,20 @@ def serialize_aws_json_1_0(value: SourceConfiguration) -> dict:
         import capo_apprunner.types.authentication_configuration
 
         out["AuthenticationConfiguration"] = (
-            capo_apprunner.types.authentication_configuration.serialize_aws_json_1_0(
+            capo_apprunner.types.authentication_configuration._serialize_aws_json_1_0(
                 value["authentication_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SourceConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> SourceConfiguration:
     out: SourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CodeRepository") is not None:
         import capo_apprunner.types.code_repository
 
         out["code_repository"] = (
-            capo_apprunner.types.code_repository.deserialize_aws_json_1_0(
+            capo_apprunner.types.code_repository._deserialize_aws_json_1_0(
                 data["CodeRepository"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_0(data: dict) -> SourceConfiguration:
         import capo_apprunner.types.image_repository
 
         out["image_repository"] = (
-            capo_apprunner.types.image_repository.deserialize_aws_json_1_0(
+            capo_apprunner.types.image_repository._deserialize_aws_json_1_0(
                 data["ImageRepository"]
             )
         )
@@ -84,26 +84,26 @@ def deserialize_aws_json_1_0(data: dict) -> SourceConfiguration:
         import capo_apprunner.types.authentication_configuration
 
         out["authentication_configuration"] = (
-            capo_apprunner.types.authentication_configuration.deserialize_aws_json_1_0(
+            capo_apprunner.types.authentication_configuration._deserialize_aws_json_1_0(
                 data["AuthenticationConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SourceConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: SourceConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "code_repository" in value:
         import capo_apprunner.types.code_repository
 
-        out["code_repository"] = capo_apprunner.types.code_repository.redact_sensitive(
+        out["code_repository"] = capo_apprunner.types.code_repository._redact_sensitive(
             value["code_repository"]
         )
     if "image_repository" in value:
         import capo_apprunner.types.image_repository
 
         out["image_repository"] = (
-            capo_apprunner.types.image_repository.redact_sensitive(
+            capo_apprunner.types.image_repository._redact_sensitive(
                 value["image_repository"]
             )
         )

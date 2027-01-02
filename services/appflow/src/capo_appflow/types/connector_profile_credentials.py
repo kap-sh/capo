@@ -104,13 +104,13 @@ class ConnectorProfileCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorProfileCredentials) -> dict:
+def _serialize_json(value: ConnectorProfileCredentials) -> dict:
     out: dict = {}
     if "amplitude" in value:
         import capo_appflow.types.amplitude_connector_profile_credentials
 
         out["Amplitude"] = (
-            capo_appflow.types.amplitude_connector_profile_credentials.serialize_json(
+            capo_appflow.types.amplitude_connector_profile_credentials._serialize_json(
                 value["amplitude"]
             )
         )
@@ -118,7 +118,7 @@ def serialize_json(value: ConnectorProfileCredentials) -> dict:
         import capo_appflow.types.datadog_connector_profile_credentials
 
         out["Datadog"] = (
-            capo_appflow.types.datadog_connector_profile_credentials.serialize_json(
+            capo_appflow.types.datadog_connector_profile_credentials._serialize_json(
                 value["datadog"]
             )
         )
@@ -126,7 +126,7 @@ def serialize_json(value: ConnectorProfileCredentials) -> dict:
         import capo_appflow.types.dynatrace_connector_profile_credentials
 
         out["Dynatrace"] = (
-            capo_appflow.types.dynatrace_connector_profile_credentials.serialize_json(
+            capo_appflow.types.dynatrace_connector_profile_credentials._serialize_json(
                 value["dynatrace"]
             )
         )
@@ -134,7 +134,7 @@ def serialize_json(value: ConnectorProfileCredentials) -> dict:
         import capo_appflow.types.google_analytics_connector_profile_credentials
 
         out["GoogleAnalytics"] = (
-            capo_appflow.types.google_analytics_connector_profile_credentials.serialize_json(
+            capo_appflow.types.google_analytics_connector_profile_credentials._serialize_json(
                 value["google_analytics"]
             )
         )
@@ -142,7 +142,7 @@ def serialize_json(value: ConnectorProfileCredentials) -> dict:
         import capo_appflow.types.honeycode_connector_profile_credentials
 
         out["Honeycode"] = (
-            capo_appflow.types.honeycode_connector_profile_credentials.serialize_json(
+            capo_appflow.types.honeycode_connector_profile_credentials._serialize_json(
                 value["honeycode"]
             )
         )
@@ -150,7 +150,7 @@ def serialize_json(value: ConnectorProfileCredentials) -> dict:
         import capo_appflow.types.infor_nexus_connector_profile_credentials
 
         out["InforNexus"] = (
-            capo_appflow.types.infor_nexus_connector_profile_credentials.serialize_json(
+            capo_appflow.types.infor_nexus_connector_profile_credentials._serialize_json(
                 value["infor_nexus"]
             )
         )
@@ -158,7 +158,7 @@ def serialize_json(value: ConnectorProfileCredentials) -> dict:
         import capo_appflow.types.marketo_connector_profile_credentials
 
         out["Marketo"] = (
-            capo_appflow.types.marketo_connector_profile_credentials.serialize_json(
+            capo_appflow.types.marketo_connector_profile_credentials._serialize_json(
                 value["marketo"]
             )
         )
@@ -166,7 +166,7 @@ def serialize_json(value: ConnectorProfileCredentials) -> dict:
         import capo_appflow.types.redshift_connector_profile_credentials
 
         out["Redshift"] = (
-            capo_appflow.types.redshift_connector_profile_credentials.serialize_json(
+            capo_appflow.types.redshift_connector_profile_credentials._serialize_json(
                 value["redshift"]
             )
         )
@@ -174,7 +174,7 @@ def serialize_json(value: ConnectorProfileCredentials) -> dict:
         import capo_appflow.types.salesforce_connector_profile_credentials
 
         out["Salesforce"] = (
-            capo_appflow.types.salesforce_connector_profile_credentials.serialize_json(
+            capo_appflow.types.salesforce_connector_profile_credentials._serialize_json(
                 value["salesforce"]
             )
         )
@@ -182,7 +182,7 @@ def serialize_json(value: ConnectorProfileCredentials) -> dict:
         import capo_appflow.types.service_now_connector_profile_credentials
 
         out["ServiceNow"] = (
-            capo_appflow.types.service_now_connector_profile_credentials.serialize_json(
+            capo_appflow.types.service_now_connector_profile_credentials._serialize_json(
                 value["service_now"]
             )
         )
@@ -190,7 +190,7 @@ def serialize_json(value: ConnectorProfileCredentials) -> dict:
         import capo_appflow.types.singular_connector_profile_credentials
 
         out["Singular"] = (
-            capo_appflow.types.singular_connector_profile_credentials.serialize_json(
+            capo_appflow.types.singular_connector_profile_credentials._serialize_json(
                 value["singular"]
             )
         )
@@ -198,7 +198,7 @@ def serialize_json(value: ConnectorProfileCredentials) -> dict:
         import capo_appflow.types.slack_connector_profile_credentials
 
         out["Slack"] = (
-            capo_appflow.types.slack_connector_profile_credentials.serialize_json(
+            capo_appflow.types.slack_connector_profile_credentials._serialize_json(
                 value["slack"]
             )
         )
@@ -206,7 +206,7 @@ def serialize_json(value: ConnectorProfileCredentials) -> dict:
         import capo_appflow.types.snowflake_connector_profile_credentials
 
         out["Snowflake"] = (
-            capo_appflow.types.snowflake_connector_profile_credentials.serialize_json(
+            capo_appflow.types.snowflake_connector_profile_credentials._serialize_json(
                 value["snowflake"]
             )
         )
@@ -214,7 +214,7 @@ def serialize_json(value: ConnectorProfileCredentials) -> dict:
         import capo_appflow.types.trendmicro_connector_profile_credentials
 
         out["Trendmicro"] = (
-            capo_appflow.types.trendmicro_connector_profile_credentials.serialize_json(
+            capo_appflow.types.trendmicro_connector_profile_credentials._serialize_json(
                 value["trendmicro"]
             )
         )
@@ -222,7 +222,7 @@ def serialize_json(value: ConnectorProfileCredentials) -> dict:
         import capo_appflow.types.veeva_connector_profile_credentials
 
         out["Veeva"] = (
-            capo_appflow.types.veeva_connector_profile_credentials.serialize_json(
+            capo_appflow.types.veeva_connector_profile_credentials._serialize_json(
                 value["veeva"]
             )
         )
@@ -230,7 +230,7 @@ def serialize_json(value: ConnectorProfileCredentials) -> dict:
         import capo_appflow.types.zendesk_connector_profile_credentials
 
         out["Zendesk"] = (
-            capo_appflow.types.zendesk_connector_profile_credentials.serialize_json(
+            capo_appflow.types.zendesk_connector_profile_credentials._serialize_json(
                 value["zendesk"]
             )
         )
@@ -238,7 +238,7 @@ def serialize_json(value: ConnectorProfileCredentials) -> dict:
         import capo_appflow.types.sapo_data_connector_profile_credentials
 
         out["SAPOData"] = (
-            capo_appflow.types.sapo_data_connector_profile_credentials.serialize_json(
+            capo_appflow.types.sapo_data_connector_profile_credentials._serialize_json(
                 value["sapo_data"]
             )
         )
@@ -246,7 +246,7 @@ def serialize_json(value: ConnectorProfileCredentials) -> dict:
         import capo_appflow.types.custom_connector_profile_credentials
 
         out["CustomConnector"] = (
-            capo_appflow.types.custom_connector_profile_credentials.serialize_json(
+            capo_appflow.types.custom_connector_profile_credentials._serialize_json(
                 value["custom_connector"]
             )
         )
@@ -254,20 +254,20 @@ def serialize_json(value: ConnectorProfileCredentials) -> dict:
         import capo_appflow.types.pardot_connector_profile_credentials
 
         out["Pardot"] = (
-            capo_appflow.types.pardot_connector_profile_credentials.serialize_json(
+            capo_appflow.types.pardot_connector_profile_credentials._serialize_json(
                 value["pardot"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ConnectorProfileCredentials) -> dict[str, Any]:
+def _redact_sensitive(value: ConnectorProfileCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "amplitude" in value:
         import capo_appflow.types.amplitude_connector_profile_credentials
 
         out["amplitude"] = (
-            capo_appflow.types.amplitude_connector_profile_credentials.redact_sensitive(
+            capo_appflow.types.amplitude_connector_profile_credentials._redact_sensitive(
                 value["amplitude"]
             )
         )
@@ -275,7 +275,7 @@ def redact_sensitive(value: ConnectorProfileCredentials) -> dict[str, Any]:
         import capo_appflow.types.datadog_connector_profile_credentials
 
         out["datadog"] = (
-            capo_appflow.types.datadog_connector_profile_credentials.redact_sensitive(
+            capo_appflow.types.datadog_connector_profile_credentials._redact_sensitive(
                 value["datadog"]
             )
         )
@@ -283,7 +283,7 @@ def redact_sensitive(value: ConnectorProfileCredentials) -> dict[str, Any]:
         import capo_appflow.types.google_analytics_connector_profile_credentials
 
         out["google_analytics"] = (
-            capo_appflow.types.google_analytics_connector_profile_credentials.redact_sensitive(
+            capo_appflow.types.google_analytics_connector_profile_credentials._redact_sensitive(
                 value["google_analytics"]
             )
         )
@@ -291,7 +291,7 @@ def redact_sensitive(value: ConnectorProfileCredentials) -> dict[str, Any]:
         import capo_appflow.types.honeycode_connector_profile_credentials
 
         out["honeycode"] = (
-            capo_appflow.types.honeycode_connector_profile_credentials.redact_sensitive(
+            capo_appflow.types.honeycode_connector_profile_credentials._redact_sensitive(
                 value["honeycode"]
             )
         )
@@ -299,7 +299,7 @@ def redact_sensitive(value: ConnectorProfileCredentials) -> dict[str, Any]:
         import capo_appflow.types.infor_nexus_connector_profile_credentials
 
         out["infor_nexus"] = (
-            capo_appflow.types.infor_nexus_connector_profile_credentials.redact_sensitive(
+            capo_appflow.types.infor_nexus_connector_profile_credentials._redact_sensitive(
                 value["infor_nexus"]
             )
         )
@@ -307,7 +307,7 @@ def redact_sensitive(value: ConnectorProfileCredentials) -> dict[str, Any]:
         import capo_appflow.types.marketo_connector_profile_credentials
 
         out["marketo"] = (
-            capo_appflow.types.marketo_connector_profile_credentials.redact_sensitive(
+            capo_appflow.types.marketo_connector_profile_credentials._redact_sensitive(
                 value["marketo"]
             )
         )
@@ -315,7 +315,7 @@ def redact_sensitive(value: ConnectorProfileCredentials) -> dict[str, Any]:
         import capo_appflow.types.redshift_connector_profile_credentials
 
         out["redshift"] = (
-            capo_appflow.types.redshift_connector_profile_credentials.redact_sensitive(
+            capo_appflow.types.redshift_connector_profile_credentials._redact_sensitive(
                 value["redshift"]
             )
         )
@@ -323,7 +323,7 @@ def redact_sensitive(value: ConnectorProfileCredentials) -> dict[str, Any]:
         import capo_appflow.types.salesforce_connector_profile_credentials
 
         out["salesforce"] = (
-            capo_appflow.types.salesforce_connector_profile_credentials.redact_sensitive(
+            capo_appflow.types.salesforce_connector_profile_credentials._redact_sensitive(
                 value["salesforce"]
             )
         )
@@ -331,7 +331,7 @@ def redact_sensitive(value: ConnectorProfileCredentials) -> dict[str, Any]:
         import capo_appflow.types.service_now_connector_profile_credentials
 
         out["service_now"] = (
-            capo_appflow.types.service_now_connector_profile_credentials.redact_sensitive(
+            capo_appflow.types.service_now_connector_profile_credentials._redact_sensitive(
                 value["service_now"]
             )
         )
@@ -339,7 +339,7 @@ def redact_sensitive(value: ConnectorProfileCredentials) -> dict[str, Any]:
         import capo_appflow.types.singular_connector_profile_credentials
 
         out["singular"] = (
-            capo_appflow.types.singular_connector_profile_credentials.redact_sensitive(
+            capo_appflow.types.singular_connector_profile_credentials._redact_sensitive(
                 value["singular"]
             )
         )
@@ -347,7 +347,7 @@ def redact_sensitive(value: ConnectorProfileCredentials) -> dict[str, Any]:
         import capo_appflow.types.slack_connector_profile_credentials
 
         out["slack"] = (
-            capo_appflow.types.slack_connector_profile_credentials.redact_sensitive(
+            capo_appflow.types.slack_connector_profile_credentials._redact_sensitive(
                 value["slack"]
             )
         )
@@ -355,7 +355,7 @@ def redact_sensitive(value: ConnectorProfileCredentials) -> dict[str, Any]:
         import capo_appflow.types.snowflake_connector_profile_credentials
 
         out["snowflake"] = (
-            capo_appflow.types.snowflake_connector_profile_credentials.redact_sensitive(
+            capo_appflow.types.snowflake_connector_profile_credentials._redact_sensitive(
                 value["snowflake"]
             )
         )
@@ -363,7 +363,7 @@ def redact_sensitive(value: ConnectorProfileCredentials) -> dict[str, Any]:
         import capo_appflow.types.trendmicro_connector_profile_credentials
 
         out["trendmicro"] = (
-            capo_appflow.types.trendmicro_connector_profile_credentials.redact_sensitive(
+            capo_appflow.types.trendmicro_connector_profile_credentials._redact_sensitive(
                 value["trendmicro"]
             )
         )
@@ -371,7 +371,7 @@ def redact_sensitive(value: ConnectorProfileCredentials) -> dict[str, Any]:
         import capo_appflow.types.veeva_connector_profile_credentials
 
         out["veeva"] = (
-            capo_appflow.types.veeva_connector_profile_credentials.redact_sensitive(
+            capo_appflow.types.veeva_connector_profile_credentials._redact_sensitive(
                 value["veeva"]
             )
         )
@@ -379,7 +379,7 @@ def redact_sensitive(value: ConnectorProfileCredentials) -> dict[str, Any]:
         import capo_appflow.types.zendesk_connector_profile_credentials
 
         out["zendesk"] = (
-            capo_appflow.types.zendesk_connector_profile_credentials.redact_sensitive(
+            capo_appflow.types.zendesk_connector_profile_credentials._redact_sensitive(
                 value["zendesk"]
             )
         )
@@ -387,7 +387,7 @@ def redact_sensitive(value: ConnectorProfileCredentials) -> dict[str, Any]:
         import capo_appflow.types.sapo_data_connector_profile_credentials
 
         out["sapo_data"] = (
-            capo_appflow.types.sapo_data_connector_profile_credentials.redact_sensitive(
+            capo_appflow.types.sapo_data_connector_profile_credentials._redact_sensitive(
                 value["sapo_data"]
             )
         )
@@ -395,7 +395,7 @@ def redact_sensitive(value: ConnectorProfileCredentials) -> dict[str, Any]:
         import capo_appflow.types.custom_connector_profile_credentials
 
         out["custom_connector"] = (
-            capo_appflow.types.custom_connector_profile_credentials.redact_sensitive(
+            capo_appflow.types.custom_connector_profile_credentials._redact_sensitive(
                 value["custom_connector"]
             )
         )
@@ -403,7 +403,7 @@ def redact_sensitive(value: ConnectorProfileCredentials) -> dict[str, Any]:
         import capo_appflow.types.pardot_connector_profile_credentials
 
         out["pardot"] = (
-            capo_appflow.types.pardot_connector_profile_credentials.redact_sensitive(
+            capo_appflow.types.pardot_connector_profile_credentials._redact_sensitive(
                 value["pardot"]
             )
         )

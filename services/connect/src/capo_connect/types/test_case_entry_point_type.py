@@ -9,9 +9,9 @@ TestCaseEntryPointType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestCaseEntryPointType) -> str:
+def _serialize_json(value: TestCaseEntryPointType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TestCaseEntryPointType:
+def _deserialize_json(data: str) -> TestCaseEntryPointType:
     return cast(TestCaseEntryPointType, data)

@@ -13,16 +13,18 @@ MetricDataQueries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MetricDataQueries) -> list:
+def _serialize_aws_json_1_0(value: MetricDataQueries) -> list:
     import capo_cloudwatch.types.metric_data_query
 
     out: list = []
     for item in value:
-        out.append(capo_cloudwatch.types.metric_data_query.serialize_aws_json_1_0(item))
+        out.append(
+            capo_cloudwatch.types.metric_data_query._serialize_aws_json_1_0(item)
+        )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> MetricDataQueries:
+def _deserialize_aws_json_1_0(data: list) -> MetricDataQueries:
     import capo_cloudwatch.types.metric_data_query
 
     out: MetricDataQueries = []
@@ -30,13 +32,13 @@ def deserialize_aws_json_1_0(data: list) -> MetricDataQueries:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch.types.metric_data_query.deserialize_aws_json_1_0(item)
+            capo_cloudwatch.types.metric_data_query._deserialize_aws_json_1_0(item)
         )
     return out
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: MetricDataQueries, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_cloudwatch.types.metric_data_query
@@ -45,21 +47,21 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_cloudwatch.types.metric_data_query.serialize_query(
+        capo_cloudwatch.types.metric_data_query._serialize_query(
             item, pairs, f"{prefix}.member.{n}"
         )
 
 
-def deserialize_query(el: Element) -> MetricDataQueries:
+def _deserialize_query(el: Element) -> MetricDataQueries:
     import capo_cloudwatch.types.metric_data_query
 
     out: MetricDataQueries = []
     for child in el.findall("member"):
-        out.append(capo_cloudwatch.types.metric_data_query.deserialize_query(child))
+        out.append(capo_cloudwatch.types.metric_data_query._deserialize_query(child))
     return out
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: MetricDataQueries, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_cloudwatch.types.metric_data_query
@@ -68,36 +70,36 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_cloudwatch.types.metric_data_query.serialize_query(
+        capo_cloudwatch.types.metric_data_query._serialize_query(
             item, pairs, f"{prefix}.{n}"
         )
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> MetricDataQueries:
+def _deserialize_query_flat(parent: Element, tag: str) -> MetricDataQueries:
     import capo_cloudwatch.types.metric_data_query
 
     out: MetricDataQueries = []
     for child in parent.findall(tag):
-        out.append(capo_cloudwatch.types.metric_data_query.deserialize_query(child))
+        out.append(capo_cloudwatch.types.metric_data_query._deserialize_query(child))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MetricDataQueries) -> list:
+def _serialize_cbor(value: MetricDataQueries) -> list:
     import capo_cloudwatch.types.metric_data_query
 
     out: list = []
     for item in value:
-        out.append(capo_cloudwatch.types.metric_data_query.serialize_cbor(item))
+        out.append(capo_cloudwatch.types.metric_data_query._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> MetricDataQueries:
+def _deserialize_cbor(data: list) -> MetricDataQueries:
     import capo_cloudwatch.types.metric_data_query
 
     out: MetricDataQueries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatch.types.metric_data_query.deserialize_cbor(item))
+        out.append(capo_cloudwatch.types.metric_data_query._deserialize_cbor(item))
     return out

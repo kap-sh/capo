@@ -47,6 +47,6 @@ class ListViolationEventsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListViolationEventsRequest) -> dict:
+def _serialize_json(value: ListViolationEventsRequest) -> dict:
     out: dict = {}
     return out

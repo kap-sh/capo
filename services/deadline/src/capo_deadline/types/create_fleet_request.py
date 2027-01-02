@@ -44,7 +44,7 @@ class CreateFleetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFleetRequest) -> dict:
+def _serialize_json(value: CreateFleetRequest) -> dict:
     out: dict = {}
     out["displayName"] = value["display_name"]
     if "description" in value:
@@ -55,25 +55,25 @@ def serialize_json(value: CreateFleetRequest) -> dict:
     out["maxWorkerCount"] = value["max_worker_count"]
     import capo_deadline.types.fleet_configuration
 
-    out["configuration"] = capo_deadline.types.fleet_configuration.serialize_json(
+    out["configuration"] = capo_deadline.types.fleet_configuration._serialize_json(
         value["configuration"]
     )
     if "tags" in value:
         import capo_deadline.types.tags
 
-        out["tags"] = capo_deadline.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_deadline.types.tags._serialize_json(value["tags"])
     if "host_configuration" in value:
         import capo_deadline.types.host_configuration
 
         out["hostConfiguration"] = (
-            capo_deadline.types.host_configuration.serialize_json(
+            capo_deadline.types.host_configuration._serialize_json(
                 value["host_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateFleetRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateFleetRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -81,7 +81,7 @@ def redact_sensitive(value: CreateFleetRequest) -> dict[str, Any]:
         import capo_deadline.types.host_configuration
 
         out["host_configuration"] = (
-            capo_deadline.types.host_configuration.redact_sensitive(
+            capo_deadline.types.host_configuration._redact_sensitive(
                 value["host_configuration"]
             )
         )

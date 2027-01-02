@@ -16,13 +16,13 @@ class InitializationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InitializationConfiguration) -> dict:
+def _serialize_json(value: InitializationConfiguration) -> dict:
     out: dict = {}
     out["disabledOnInitialization"] = value["disabled_on_initialization"]
     return out
 
 
-def deserialize_json(data: dict) -> InitializationConfiguration:
+def _deserialize_json(data: dict) -> InitializationConfiguration:
     out: InitializationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("disabledOnInitialization") is not None:
         out["disabled_on_initialization"] = data["disabledOnInitialization"]

@@ -13,14 +13,14 @@ IpRestrictionRuleMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: IpRestrictionRuleMap) -> dict:
+def _serialize_json(input_to_serialize: IpRestrictionRuleMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> IpRestrictionRuleMap:
+def _deserialize_json(data: dict) -> IpRestrictionRuleMap:
     out: IpRestrictionRuleMap = {}
     for key, value in data.items():
         if value is None:

@@ -46,7 +46,7 @@ class GetEngagementResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetEngagementResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetEngagementResponse:
     out: GetEngagementResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetEngagementResponse:
         import capo_partnercentral_selling.types.date_time
 
         out["created_at"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetEngagementResponse:
         import capo_partnercentral_selling.types.date_time
 
         out["modified_at"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["ModifiedAt"]
             )
         )
@@ -82,14 +82,14 @@ def deserialize_aws_json_1_0(data: dict) -> GetEngagementResponse:
         import capo_partnercentral_selling.types.engagement_contexts
 
         out["contexts"] = (
-            capo_partnercentral_selling.types.engagement_contexts.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_contexts._deserialize_aws_json_1_0(
                 data["Contexts"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetEngagementResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetEngagementResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "created_by" in value:
         out["created_by"] = "*** Sensitive Data Redacted ***"
@@ -99,7 +99,7 @@ def redact_sensitive(value: GetEngagementResponse) -> dict[str, Any]:
         import capo_partnercentral_selling.types.engagement_contexts
 
         out["contexts"] = (
-            capo_partnercentral_selling.types.engagement_contexts.redact_sensitive(
+            capo_partnercentral_selling.types.engagement_contexts._redact_sensitive(
                 value["contexts"]
             )
         )

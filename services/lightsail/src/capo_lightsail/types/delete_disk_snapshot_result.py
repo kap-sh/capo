@@ -14,13 +14,13 @@ class DeleteDiskSnapshotResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteDiskSnapshotResult:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteDiskSnapshotResult:
     out: DeleteDiskSnapshotResult = {}  # type: ignore[typeddict-item]
     if data.get("operations") is not None:
         import capo_lightsail.types.operation_list
 
         out["operations"] = (
-            capo_lightsail.types.operation_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.operation_list._deserialize_aws_json_1_1(
                 data["operations"]
             )
         )

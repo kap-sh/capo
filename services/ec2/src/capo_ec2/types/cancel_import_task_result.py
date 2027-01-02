@@ -20,7 +20,7 @@ class CancelImportTaskResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CancelImportTaskResult:
+def _deserialize_ec2_query(el: Element) -> CancelImportTaskResult:
     out: CancelImportTaskResult = {}  # type: ignore[typeddict-item]
     child_import_task_id = el.find("importTaskId")
     if child_import_task_id is not None:

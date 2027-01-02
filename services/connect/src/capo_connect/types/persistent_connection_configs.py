@@ -11,16 +11,18 @@ PersistentConnectionConfigs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PersistentConnectionConfigs) -> list:
+def _serialize_json(value: PersistentConnectionConfigs) -> list:
     import capo_connect.types.persistent_connection_config
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.persistent_connection_config.serialize_json(item))
+        out.append(
+            capo_connect.types.persistent_connection_config._serialize_json(item)
+        )
     return out
 
 
-def deserialize_json(data: list) -> PersistentConnectionConfigs:
+def _deserialize_json(data: list) -> PersistentConnectionConfigs:
     import capo_connect.types.persistent_connection_config
 
     out: PersistentConnectionConfigs = []
@@ -28,6 +30,6 @@ def deserialize_json(data: list) -> PersistentConnectionConfigs:
         if item is None:
             continue
         out.append(
-            capo_connect.types.persistent_connection_config.deserialize_json(item)
+            capo_connect.types.persistent_connection_config._deserialize_json(item)
         )
     return out

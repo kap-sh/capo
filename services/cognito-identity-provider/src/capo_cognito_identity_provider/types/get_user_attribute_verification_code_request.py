@@ -24,7 +24,7 @@ class GetUserAttributeVerificationCodeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetUserAttributeVerificationCodeRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetUserAttributeVerificationCodeRequest) -> dict:
     out: dict = {}
     out["AccessToken"] = value["access_token"]
     out["AttributeName"] = value["attribute_name"]
@@ -32,14 +32,14 @@ def serialize_aws_json_1_1(value: GetUserAttributeVerificationCodeRequest) -> di
         import capo_cognito_identity_provider.types.client_metadata_type
 
         out["ClientMetadata"] = (
-            capo_cognito_identity_provider.types.client_metadata_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.client_metadata_type._serialize_aws_json_1_1(
                 value["client_metadata"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetUserAttributeVerificationCodeRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GetUserAttributeVerificationCodeRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:
         out["access_token"] = "*** Sensitive Data Redacted ***"

@@ -11,7 +11,7 @@ BatchUpdateExclusionWindowsErrors: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchUpdateExclusionWindowsErrors:
+def _deserialize_json(data: list) -> BatchUpdateExclusionWindowsErrors:
     import capo_application_signals.types.batch_update_exclusion_windows_error
 
     out: BatchUpdateExclusionWindowsErrors = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchUpdateExclusionWindowsErrors:
         if item is None:
             continue
         out.append(
-            capo_application_signals.types.batch_update_exclusion_windows_error.deserialize_json(
+            capo_application_signals.types.batch_update_exclusion_windows_error._deserialize_json(
                 item
             )
         )

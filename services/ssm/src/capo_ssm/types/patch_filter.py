@@ -17,25 +17,25 @@ class PatchFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PatchFilter) -> dict:
+def _serialize_aws_json_1_1(value: PatchFilter) -> dict:
     out: dict = {}
     import capo_ssm.types.patch_filter_key
 
-    out["Key"] = capo_ssm.types.patch_filter_key.serialize_aws_json_1_1(value["key"])
+    out["Key"] = capo_ssm.types.patch_filter_key._serialize_aws_json_1_1(value["key"])
     import capo_ssm.types.patch_filter_value_list
 
-    out["Values"] = capo_ssm.types.patch_filter_value_list.serialize_aws_json_1_1(
+    out["Values"] = capo_ssm.types.patch_filter_value_list._serialize_aws_json_1_1(
         value["values"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PatchFilter:
+def _deserialize_aws_json_1_1(data: dict) -> PatchFilter:
     out: PatchFilter = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         import capo_ssm.types.patch_filter_key
 
-        out["key"] = capo_ssm.types.patch_filter_key.deserialize_aws_json_1_1(
+        out["key"] = capo_ssm.types.patch_filter_key._deserialize_aws_json_1_1(
             data["Key"]
         )
     else:
@@ -45,8 +45,10 @@ def deserialize_aws_json_1_1(data: dict) -> PatchFilter:
     if data.get("Values") is not None:
         import capo_ssm.types.patch_filter_value_list
 
-        out["values"] = capo_ssm.types.patch_filter_value_list.deserialize_aws_json_1_1(
-            data["Values"]
+        out["values"] = (
+            capo_ssm.types.patch_filter_value_list._deserialize_aws_json_1_1(
+                data["Values"]
+            )
         )
     else:
         out["values"] = []

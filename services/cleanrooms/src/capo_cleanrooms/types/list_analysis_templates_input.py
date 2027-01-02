@@ -22,6 +22,6 @@ class ListAnalysisTemplatesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAnalysisTemplatesInput) -> dict:
+def _serialize_json(value: ListAnalysisTemplatesInput) -> dict:
     out: dict = {}
     return out

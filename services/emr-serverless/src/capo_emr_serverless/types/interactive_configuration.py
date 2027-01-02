@@ -13,7 +13,7 @@ class InteractiveConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InteractiveConfiguration) -> dict:
+def _serialize_json(value: InteractiveConfiguration) -> dict:
     out: dict = {}
     if "studio_enabled" in value:
         out["studioEnabled"] = value["studio_enabled"]
@@ -24,7 +24,7 @@ def serialize_json(value: InteractiveConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InteractiveConfiguration:
+def _deserialize_json(data: dict) -> InteractiveConfiguration:
     out: InteractiveConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("studioEnabled") is not None:
         out["studio_enabled"] = data["studioEnabled"]

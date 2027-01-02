@@ -10,9 +10,9 @@ AvcIntraTelecine: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AvcIntraTelecine) -> str:
+def _serialize_json(value: AvcIntraTelecine) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AvcIntraTelecine:
+def _deserialize_json(data: str) -> AvcIntraTelecine:
     return cast(AvcIntraTelecine, data)

@@ -14,7 +14,7 @@ class GetBackupPlanFromJSONInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBackupPlanFromJSONInput) -> dict:
+def _serialize_json(value: GetBackupPlanFromJSONInput) -> dict:
     out: dict = {}
     out["BackupPlanTemplateJson"] = value["backup_plan_template_json"]
     return out

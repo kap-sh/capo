@@ -98,7 +98,7 @@ class Image(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Image:
+def _deserialize_aws_json_1_1(data: dict) -> Image:
     out: Image = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -111,14 +111,14 @@ def deserialize_aws_json_1_1(data: dict) -> Image:
     if data.get("State") is not None:
         import capo_appstream.types.image_state
 
-        out["state"] = capo_appstream.types.image_state.deserialize_aws_json_1_1(
+        out["state"] = capo_appstream.types.image_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("Visibility") is not None:
         import capo_appstream.types.visibility_type
 
         out["visibility"] = (
-            capo_appstream.types.visibility_type.deserialize_aws_json_1_1(
+            capo_appstream.types.visibility_type._deserialize_aws_json_1_1(
                 data["Visibility"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_aws_json_1_1(data: dict) -> Image:
     if data.get("Platform") is not None:
         import capo_appstream.types.platform_type
 
-        out["platform"] = capo_appstream.types.platform_type.deserialize_aws_json_1_1(
+        out["platform"] = capo_appstream.types.platform_type._deserialize_aws_json_1_1(
             data["Platform"]
         )
     if data.get("Description") is not None:
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_1(data: dict) -> Image:
         import capo_appstream.types.image_state_change_reason
 
         out["state_change_reason"] = (
-            capo_appstream.types.image_state_change_reason.deserialize_aws_json_1_1(
+            capo_appstream.types.image_state_change_reason._deserialize_aws_json_1_1(
                 data["StateChangeReason"]
             )
         )
@@ -146,21 +146,21 @@ def deserialize_aws_json_1_1(data: dict) -> Image:
         import capo_appstream.types.applications
 
         out["applications"] = (
-            capo_appstream.types.applications.deserialize_aws_json_1_1(
+            capo_appstream.types.applications._deserialize_aws_json_1_1(
                 data["Applications"]
             )
         )
     if data.get("CreatedTime") is not None:
         import capo_appstream.types.timestamp
 
-        out["created_time"] = capo_appstream.types.timestamp.deserialize_aws_json_1_1(
+        out["created_time"] = capo_appstream.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedTime"]
         )
     if data.get("PublicBaseImageReleasedDate") is not None:
         import capo_appstream.types.timestamp
 
         out["public_base_image_released_date"] = (
-            capo_appstream.types.timestamp.deserialize_aws_json_1_1(
+            capo_appstream.types.timestamp._deserialize_aws_json_1_1(
                 data["PublicBaseImageReleasedDate"]
             )
         )
@@ -170,7 +170,7 @@ def deserialize_aws_json_1_1(data: dict) -> Image:
         import capo_appstream.types.image_permissions
 
         out["image_permissions"] = (
-            capo_appstream.types.image_permissions.deserialize_aws_json_1_1(
+            capo_appstream.types.image_permissions._deserialize_aws_json_1_1(
                 data["ImagePermissions"]
             )
         )
@@ -178,7 +178,7 @@ def deserialize_aws_json_1_1(data: dict) -> Image:
         import capo_appstream.types.volume_config
 
         out["root_volume_config"] = (
-            capo_appstream.types.volume_config.deserialize_aws_json_1_1(
+            capo_appstream.types.volume_config._deserialize_aws_json_1_1(
                 data["RootVolumeConfig"]
             )
         )
@@ -186,7 +186,7 @@ def deserialize_aws_json_1_1(data: dict) -> Image:
         import capo_appstream.types.resource_errors
 
         out["image_errors"] = (
-            capo_appstream.types.resource_errors.deserialize_aws_json_1_1(
+            capo_appstream.types.resource_errors._deserialize_aws_json_1_1(
                 data["ImageErrors"]
             )
         )
@@ -194,7 +194,7 @@ def deserialize_aws_json_1_1(data: dict) -> Image:
         import capo_appstream.types.latest_appstream_agent_version
 
         out["latest_appstream_agent_version"] = (
-            capo_appstream.types.latest_appstream_agent_version.deserialize_aws_json_1_1(
+            capo_appstream.types.latest_appstream_agent_version._deserialize_aws_json_1_1(
                 data["LatestAppstreamAgentVersion"]
             )
         )
@@ -202,7 +202,7 @@ def deserialize_aws_json_1_1(data: dict) -> Image:
         import capo_appstream.types.string_list
 
         out["supported_instance_families"] = (
-            capo_appstream.types.string_list.deserialize_aws_json_1_1(
+            capo_appstream.types.string_list._deserialize_aws_json_1_1(
                 data["SupportedInstanceFamilies"]
             )
         )
@@ -210,7 +210,7 @@ def deserialize_aws_json_1_1(data: dict) -> Image:
         import capo_appstream.types.dynamic_app_providers_enabled
 
         out["dynamic_app_providers_enabled"] = (
-            capo_appstream.types.dynamic_app_providers_enabled.deserialize_aws_json_1_1(
+            capo_appstream.types.dynamic_app_providers_enabled._deserialize_aws_json_1_1(
                 data["DynamicAppProvidersEnabled"]
             )
         )
@@ -218,21 +218,21 @@ def deserialize_aws_json_1_1(data: dict) -> Image:
         import capo_appstream.types.image_shared_with_others
 
         out["image_shared_with_others"] = (
-            capo_appstream.types.image_shared_with_others.deserialize_aws_json_1_1(
+            capo_appstream.types.image_shared_with_others._deserialize_aws_json_1_1(
                 data["ImageSharedWithOthers"]
             )
         )
     if data.get("ImageType") is not None:
         import capo_appstream.types.image_type
 
-        out["image_type"] = capo_appstream.types.image_type.deserialize_aws_json_1_1(
+        out["image_type"] = capo_appstream.types.image_type._deserialize_aws_json_1_1(
             data["ImageType"]
         )
     if data.get("ImageSoftwareMetadata") is not None:
         import capo_appstream.types.image_software_metadata
 
         out["image_software_metadata"] = (
-            capo_appstream.types.image_software_metadata.deserialize_aws_json_1_1(
+            capo_appstream.types.image_software_metadata._deserialize_aws_json_1_1(
                 data["ImageSoftwareMetadata"]
             )
         )
@@ -242,7 +242,7 @@ def deserialize_aws_json_1_1(data: dict) -> Image:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Image:
+def _deserialize_cbor(data: dict) -> Image:
     out: Image = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -255,11 +255,11 @@ def deserialize_cbor(data: dict) -> Image:
     if data.get("State") is not None:
         import capo_appstream.types.image_state
 
-        out["state"] = capo_appstream.types.image_state.deserialize_cbor(data["State"])
+        out["state"] = capo_appstream.types.image_state._deserialize_cbor(data["State"])
     if data.get("Visibility") is not None:
         import capo_appstream.types.visibility_type
 
-        out["visibility"] = capo_appstream.types.visibility_type.deserialize_cbor(
+        out["visibility"] = capo_appstream.types.visibility_type._deserialize_cbor(
             data["Visibility"]
         )
     if data.get("ImageBuilderSupported") is not None:
@@ -269,7 +269,7 @@ def deserialize_cbor(data: dict) -> Image:
     if data.get("Platform") is not None:
         import capo_appstream.types.platform_type
 
-        out["platform"] = capo_appstream.types.platform_type.deserialize_cbor(
+        out["platform"] = capo_appstream.types.platform_type._deserialize_cbor(
             data["Platform"]
         )
     if data.get("Description") is not None:
@@ -278,27 +278,27 @@ def deserialize_cbor(data: dict) -> Image:
         import capo_appstream.types.image_state_change_reason
 
         out["state_change_reason"] = (
-            capo_appstream.types.image_state_change_reason.deserialize_cbor(
+            capo_appstream.types.image_state_change_reason._deserialize_cbor(
                 data["StateChangeReason"]
             )
         )
     if data.get("Applications") is not None:
         import capo_appstream.types.applications
 
-        out["applications"] = capo_appstream.types.applications.deserialize_cbor(
+        out["applications"] = capo_appstream.types.applications._deserialize_cbor(
             data["Applications"]
         )
     if data.get("CreatedTime") is not None:
         import capo_appstream.types.timestamp
 
-        out["created_time"] = capo_appstream.types.timestamp.deserialize_cbor(
+        out["created_time"] = capo_appstream.types.timestamp._deserialize_cbor(
             data["CreatedTime"]
         )
     if data.get("PublicBaseImageReleasedDate") is not None:
         import capo_appstream.types.timestamp
 
         out["public_base_image_released_date"] = (
-            capo_appstream.types.timestamp.deserialize_cbor(
+            capo_appstream.types.timestamp._deserialize_cbor(
                 data["PublicBaseImageReleasedDate"]
             )
         )
@@ -308,27 +308,29 @@ def deserialize_cbor(data: dict) -> Image:
         import capo_appstream.types.image_permissions
 
         out["image_permissions"] = (
-            capo_appstream.types.image_permissions.deserialize_cbor(
+            capo_appstream.types.image_permissions._deserialize_cbor(
                 data["ImagePermissions"]
             )
         )
     if data.get("RootVolumeConfig") is not None:
         import capo_appstream.types.volume_config
 
-        out["root_volume_config"] = capo_appstream.types.volume_config.deserialize_cbor(
-            data["RootVolumeConfig"]
+        out["root_volume_config"] = (
+            capo_appstream.types.volume_config._deserialize_cbor(
+                data["RootVolumeConfig"]
+            )
         )
     if data.get("ImageErrors") is not None:
         import capo_appstream.types.resource_errors
 
-        out["image_errors"] = capo_appstream.types.resource_errors.deserialize_cbor(
+        out["image_errors"] = capo_appstream.types.resource_errors._deserialize_cbor(
             data["ImageErrors"]
         )
     if data.get("LatestAppstreamAgentVersion") is not None:
         import capo_appstream.types.latest_appstream_agent_version
 
         out["latest_appstream_agent_version"] = (
-            capo_appstream.types.latest_appstream_agent_version.deserialize_cbor(
+            capo_appstream.types.latest_appstream_agent_version._deserialize_cbor(
                 data["LatestAppstreamAgentVersion"]
             )
         )
@@ -336,7 +338,7 @@ def deserialize_cbor(data: dict) -> Image:
         import capo_appstream.types.string_list
 
         out["supported_instance_families"] = (
-            capo_appstream.types.string_list.deserialize_cbor(
+            capo_appstream.types.string_list._deserialize_cbor(
                 data["SupportedInstanceFamilies"]
             )
         )
@@ -344,7 +346,7 @@ def deserialize_cbor(data: dict) -> Image:
         import capo_appstream.types.dynamic_app_providers_enabled
 
         out["dynamic_app_providers_enabled"] = (
-            capo_appstream.types.dynamic_app_providers_enabled.deserialize_cbor(
+            capo_appstream.types.dynamic_app_providers_enabled._deserialize_cbor(
                 data["DynamicAppProvidersEnabled"]
             )
         )
@@ -352,21 +354,21 @@ def deserialize_cbor(data: dict) -> Image:
         import capo_appstream.types.image_shared_with_others
 
         out["image_shared_with_others"] = (
-            capo_appstream.types.image_shared_with_others.deserialize_cbor(
+            capo_appstream.types.image_shared_with_others._deserialize_cbor(
                 data["ImageSharedWithOthers"]
             )
         )
     if data.get("ImageType") is not None:
         import capo_appstream.types.image_type
 
-        out["image_type"] = capo_appstream.types.image_type.deserialize_cbor(
+        out["image_type"] = capo_appstream.types.image_type._deserialize_cbor(
             data["ImageType"]
         )
     if data.get("ImageSoftwareMetadata") is not None:
         import capo_appstream.types.image_software_metadata
 
         out["image_software_metadata"] = (
-            capo_appstream.types.image_software_metadata.deserialize_cbor(
+            capo_appstream.types.image_software_metadata._deserialize_cbor(
                 data["ImageSoftwareMetadata"]
             )
         )

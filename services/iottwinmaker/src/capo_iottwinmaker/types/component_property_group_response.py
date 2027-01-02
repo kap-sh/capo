@@ -20,7 +20,7 @@ class ComponentPropertyGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ComponentPropertyGroupResponse:
+def _deserialize_json(data: dict) -> ComponentPropertyGroupResponse:
     out: ComponentPropertyGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("groupType") is not None:
         out["group_type"] = data["groupType"]
@@ -29,8 +29,10 @@ def deserialize_json(data: dict) -> ComponentPropertyGroupResponse:
     if data.get("propertyNames") is not None:
         import capo_iottwinmaker.types.property_names
 
-        out["property_names"] = capo_iottwinmaker.types.property_names.deserialize_json(
-            data["propertyNames"]
+        out["property_names"] = (
+            capo_iottwinmaker.types.property_names._deserialize_json(
+                data["propertyNames"]
+            )
         )
     else:
         out["property_names"] = []

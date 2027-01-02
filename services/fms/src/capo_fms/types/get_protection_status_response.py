@@ -25,7 +25,7 @@ class GetProtectionStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetProtectionStatusResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetProtectionStatusResponse:
     out: GetProtectionStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("AdminAccountId") is not None:
         out["admin_account_id"] = data["AdminAccountId"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetProtectionStatusResponse:
         import capo_fms.types.security_service_type
 
         out["service_type"] = (
-            capo_fms.types.security_service_type.deserialize_aws_json_1_1(
+            capo_fms.types.security_service_type._deserialize_aws_json_1_1(
                 data["ServiceType"]
             )
         )
@@ -45,14 +45,14 @@ def deserialize_aws_json_1_1(data: dict) -> GetProtectionStatusResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetProtectionStatusResponse:
+def _deserialize_cbor(data: dict) -> GetProtectionStatusResponse:
     out: GetProtectionStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("AdminAccountId") is not None:
         out["admin_account_id"] = data["AdminAccountId"]
     if data.get("ServiceType") is not None:
         import capo_fms.types.security_service_type
 
-        out["service_type"] = capo_fms.types.security_service_type.deserialize_cbor(
+        out["service_type"] = capo_fms.types.security_service_type._deserialize_cbor(
             data["ServiceType"]
         )
     if data.get("Data") is not None:

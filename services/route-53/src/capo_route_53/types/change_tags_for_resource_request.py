@@ -25,17 +25,17 @@ class ChangeTagsForResourceRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ChangeTagsForResourceRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     if "add_tags" in value:
         import capo_route_53.types.tag_list
 
-        capo_route_53.types.tag_list.serialize_xml(value["add_tags"], el, "AddTags")
+        capo_route_53.types.tag_list._serialize_xml(value["add_tags"], el, "AddTags")
     if "remove_tag_keys" in value:
         import capo_route_53.types.tag_key_list
 
-        capo_route_53.types.tag_key_list.serialize_xml(
+        capo_route_53.types.tag_key_list._serialize_xml(
             value["remove_tag_keys"], el, "RemoveTagKeys"
         )

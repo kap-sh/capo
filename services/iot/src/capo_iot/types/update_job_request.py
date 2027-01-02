@@ -41,41 +41,41 @@ class UpdateJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateJobRequest) -> dict:
+def _serialize_json(value: UpdateJobRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     if "presigned_url_config" in value:
         import capo_iot.types.presigned_url_config
 
-        out["presignedUrlConfig"] = capo_iot.types.presigned_url_config.serialize_json(
+        out["presignedUrlConfig"] = capo_iot.types.presigned_url_config._serialize_json(
             value["presigned_url_config"]
         )
     if "job_executions_rollout_config" in value:
         import capo_iot.types.job_executions_rollout_config
 
         out["jobExecutionsRolloutConfig"] = (
-            capo_iot.types.job_executions_rollout_config.serialize_json(
+            capo_iot.types.job_executions_rollout_config._serialize_json(
                 value["job_executions_rollout_config"]
             )
         )
     if "abort_config" in value:
         import capo_iot.types.abort_config
 
-        out["abortConfig"] = capo_iot.types.abort_config.serialize_json(
+        out["abortConfig"] = capo_iot.types.abort_config._serialize_json(
             value["abort_config"]
         )
     if "timeout_config" in value:
         import capo_iot.types.timeout_config
 
-        out["timeoutConfig"] = capo_iot.types.timeout_config.serialize_json(
+        out["timeoutConfig"] = capo_iot.types.timeout_config._serialize_json(
             value["timeout_config"]
         )
     if "job_executions_retry_config" in value:
         import capo_iot.types.job_executions_retry_config
 
         out["jobExecutionsRetryConfig"] = (
-            capo_iot.types.job_executions_retry_config.serialize_json(
+            capo_iot.types.job_executions_retry_config._serialize_json(
                 value["job_executions_retry_config"]
             )
         )

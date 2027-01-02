@@ -19,13 +19,13 @@ class RemediationParameterValue(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemediationParameterValue) -> dict:
+def _serialize_aws_json_1_1(value: RemediationParameterValue) -> dict:
     out: dict = {}
     if "resource_value" in value:
         import capo_config_service.types.resource_value
 
         out["ResourceValue"] = (
-            capo_config_service.types.resource_value.serialize_aws_json_1_1(
+            capo_config_service.types.resource_value._serialize_aws_json_1_1(
                 value["resource_value"]
             )
         )
@@ -33,20 +33,20 @@ def serialize_aws_json_1_1(value: RemediationParameterValue) -> dict:
         import capo_config_service.types.static_value
 
         out["StaticValue"] = (
-            capo_config_service.types.static_value.serialize_aws_json_1_1(
+            capo_config_service.types.static_value._serialize_aws_json_1_1(
                 value["static_value"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RemediationParameterValue:
+def _deserialize_aws_json_1_1(data: dict) -> RemediationParameterValue:
     out: RemediationParameterValue = {}  # type: ignore[typeddict-item]
     if data.get("ResourceValue") is not None:
         import capo_config_service.types.resource_value
 
         out["resource_value"] = (
-            capo_config_service.types.resource_value.deserialize_aws_json_1_1(
+            capo_config_service.types.resource_value._deserialize_aws_json_1_1(
                 data["ResourceValue"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> RemediationParameterValue:
         import capo_config_service.types.static_value
 
         out["static_value"] = (
-            capo_config_service.types.static_value.deserialize_aws_json_1_1(
+            capo_config_service.types.static_value._deserialize_aws_json_1_1(
                 data["StaticValue"]
             )
         )

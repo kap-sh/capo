@@ -25,7 +25,7 @@ class CoverageEksClusterDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CoverageEksClusterDetails:
+def _deserialize_json(data: dict) -> CoverageEksClusterDetails:
     out: CoverageEksClusterDetails = {}  # type: ignore[typeddict-item]
     if data.get("clusterName") is not None:
         out["cluster_name"] = data["clusterName"]
@@ -36,13 +36,13 @@ def deserialize_json(data: dict) -> CoverageEksClusterDetails:
     if data.get("addonDetails") is not None:
         import capo_guardduty.types.addon_details
 
-        out["addon_details"] = capo_guardduty.types.addon_details.deserialize_json(
+        out["addon_details"] = capo_guardduty.types.addon_details._deserialize_json(
             data["addonDetails"]
         )
     if data.get("managementType") is not None:
         import capo_guardduty.types.management_type
 
-        out["management_type"] = capo_guardduty.types.management_type.deserialize_json(
+        out["management_type"] = capo_guardduty.types.management_type._deserialize_json(
             data["managementType"]
         )
     return out

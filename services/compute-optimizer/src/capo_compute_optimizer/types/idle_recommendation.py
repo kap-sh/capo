@@ -61,7 +61,7 @@ class IdleRecommendation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> IdleRecommendation:
+def _deserialize_aws_json_1_0(data: dict) -> IdleRecommendation:
     out: IdleRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:
         out["resource_arn"] = data["resourceArn"]
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_0(data: dict) -> IdleRecommendation:
         import capo_compute_optimizer.types.idle_recommendation_resource_type
 
         out["resource_type"] = (
-            capo_compute_optimizer.types.idle_recommendation_resource_type.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.idle_recommendation_resource_type._deserialize_aws_json_1_0(
                 data["resourceType"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_0(data: dict) -> IdleRecommendation:
         import capo_compute_optimizer.types.idle_finding
 
         out["finding"] = (
-            capo_compute_optimizer.types.idle_finding.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.idle_finding._deserialize_aws_json_1_0(
                 data["finding"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_0(data: dict) -> IdleRecommendation:
         import capo_compute_optimizer.types.idle_savings_opportunity
 
         out["savings_opportunity"] = (
-            capo_compute_optimizer.types.idle_savings_opportunity.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.idle_savings_opportunity._deserialize_aws_json_1_0(
                 data["savingsOpportunity"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_0(data: dict) -> IdleRecommendation:
         import capo_compute_optimizer.types.idle_savings_opportunity_after_discounts
 
         out["savings_opportunity_after_discounts"] = (
-            capo_compute_optimizer.types.idle_savings_opportunity_after_discounts.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.idle_savings_opportunity_after_discounts._deserialize_aws_json_1_0(
                 data["savingsOpportunityAfterDiscounts"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_0(data: dict) -> IdleRecommendation:
         import capo_compute_optimizer.types.idle_utilization_metrics
 
         out["utilization_metrics"] = (
-            capo_compute_optimizer.types.idle_utilization_metrics.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.idle_utilization_metrics._deserialize_aws_json_1_0(
                 data["utilizationMetrics"]
             )
         )
@@ -119,21 +119,21 @@ def deserialize_aws_json_1_0(data: dict) -> IdleRecommendation:
         import capo_compute_optimizer.types.last_refresh_timestamp
 
         out["last_refresh_timestamp"] = (
-            capo_compute_optimizer.types.last_refresh_timestamp.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.last_refresh_timestamp._deserialize_aws_json_1_0(
                 data["lastRefreshTimestamp"]
             )
         )
     if data.get("tags") is not None:
         import capo_compute_optimizer.types.tags
 
-        out["tags"] = capo_compute_optimizer.types.tags.deserialize_aws_json_1_0(
+        out["tags"] = capo_compute_optimizer.types.tags._deserialize_aws_json_1_0(
             data["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> IdleRecommendation:
+def _deserialize_cbor(data: dict) -> IdleRecommendation:
     out: IdleRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:
         out["resource_arn"] = data["resourceArn"]
@@ -143,7 +143,7 @@ def deserialize_cbor(data: dict) -> IdleRecommendation:
         import capo_compute_optimizer.types.idle_recommendation_resource_type
 
         out["resource_type"] = (
-            capo_compute_optimizer.types.idle_recommendation_resource_type.deserialize_cbor(
+            capo_compute_optimizer.types.idle_recommendation_resource_type._deserialize_cbor(
                 data["resourceType"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_cbor(data: dict) -> IdleRecommendation:
     if data.get("finding") is not None:
         import capo_compute_optimizer.types.idle_finding
 
-        out["finding"] = capo_compute_optimizer.types.idle_finding.deserialize_cbor(
+        out["finding"] = capo_compute_optimizer.types.idle_finding._deserialize_cbor(
             data["finding"]
         )
     if data.get("findingDescription") is not None:
@@ -161,7 +161,7 @@ def deserialize_cbor(data: dict) -> IdleRecommendation:
         import capo_compute_optimizer.types.idle_savings_opportunity
 
         out["savings_opportunity"] = (
-            capo_compute_optimizer.types.idle_savings_opportunity.deserialize_cbor(
+            capo_compute_optimizer.types.idle_savings_opportunity._deserialize_cbor(
                 data["savingsOpportunity"]
             )
         )
@@ -169,7 +169,7 @@ def deserialize_cbor(data: dict) -> IdleRecommendation:
         import capo_compute_optimizer.types.idle_savings_opportunity_after_discounts
 
         out["savings_opportunity_after_discounts"] = (
-            capo_compute_optimizer.types.idle_savings_opportunity_after_discounts.deserialize_cbor(
+            capo_compute_optimizer.types.idle_savings_opportunity_after_discounts._deserialize_cbor(
                 data["savingsOpportunityAfterDiscounts"]
             )
         )
@@ -177,7 +177,7 @@ def deserialize_cbor(data: dict) -> IdleRecommendation:
         import capo_compute_optimizer.types.idle_utilization_metrics
 
         out["utilization_metrics"] = (
-            capo_compute_optimizer.types.idle_utilization_metrics.deserialize_cbor(
+            capo_compute_optimizer.types.idle_utilization_metrics._deserialize_cbor(
                 data["utilizationMetrics"]
             )
         )
@@ -189,12 +189,12 @@ def deserialize_cbor(data: dict) -> IdleRecommendation:
         import capo_compute_optimizer.types.last_refresh_timestamp
 
         out["last_refresh_timestamp"] = (
-            capo_compute_optimizer.types.last_refresh_timestamp.deserialize_cbor(
+            capo_compute_optimizer.types.last_refresh_timestamp._deserialize_cbor(
                 data["lastRefreshTimestamp"]
             )
         )
     if data.get("tags") is not None:
         import capo_compute_optimizer.types.tags
 
-        out["tags"] = capo_compute_optimizer.types.tags.deserialize_cbor(data["tags"])
+        out["tags"] = capo_compute_optimizer.types.tags._deserialize_cbor(data["tags"])
     return out

@@ -11,7 +11,7 @@ ColumnMappingList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ColumnMappingList:
+def _deserialize_json(data: list) -> ColumnMappingList:
     import capo_cleanroomsml.types.synthetic_data_column_properties
 
     out: ColumnMappingList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ColumnMappingList:
         if item is None:
             continue
         out.append(
-            capo_cleanroomsml.types.synthetic_data_column_properties.deserialize_json(
+            capo_cleanroomsml.types.synthetic_data_column_properties._deserialize_json(
                 item
             )
         )

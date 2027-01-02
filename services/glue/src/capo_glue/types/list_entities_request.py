@@ -26,7 +26,7 @@ class ListEntitiesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListEntitiesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListEntitiesRequest) -> dict:
     out: dict = {}
     if "connection_name" in value:
         out["ConnectionName"] = value["connection_name"]

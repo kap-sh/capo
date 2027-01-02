@@ -31,7 +31,7 @@ class MonitoredResourceIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MonitoredResourceIdentifier:
+def _deserialize_json(data: dict) -> MonitoredResourceIdentifier:
     out: MonitoredResourceIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("MonitoredResourceName") is not None:
         out["monitored_resource_name"] = data["MonitoredResourceName"]
@@ -41,21 +41,21 @@ def deserialize_json(data: dict) -> MonitoredResourceIdentifier:
         import capo_devops_guru.types.resource_permission
 
         out["resource_permission"] = (
-            capo_devops_guru.types.resource_permission.deserialize_json(
+            capo_devops_guru.types.resource_permission._deserialize_json(
                 data["ResourcePermission"]
             )
         )
     if data.get("LastUpdated") is not None:
         import capo_devops_guru.types.timestamp
 
-        out["last_updated"] = capo_devops_guru.types.timestamp.deserialize_json(
+        out["last_updated"] = capo_devops_guru.types.timestamp._deserialize_json(
             data["LastUpdated"]
         )
     if data.get("ResourceCollection") is not None:
         import capo_devops_guru.types.resource_collection
 
         out["resource_collection"] = (
-            capo_devops_guru.types.resource_collection.deserialize_json(
+            capo_devops_guru.types.resource_collection._deserialize_json(
                 data["ResourceCollection"]
             )
         )

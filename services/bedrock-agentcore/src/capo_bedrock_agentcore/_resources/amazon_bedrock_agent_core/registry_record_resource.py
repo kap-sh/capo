@@ -81,11 +81,11 @@ class RegistryRecordResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.search_registry_records_response
 
-            return capo_bedrock_agentcore.types.search_registry_records_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.search_registry_records_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("SearchRegistryRecords", redact_output=_redact_output),
         )
@@ -160,11 +160,11 @@ class AsyncRegistryRecordResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.search_registry_records_response
 
-            return capo_bedrock_agentcore.types.search_registry_records_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.search_registry_records_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("SearchRegistryRecords", redact_output=_redact_output),
         )

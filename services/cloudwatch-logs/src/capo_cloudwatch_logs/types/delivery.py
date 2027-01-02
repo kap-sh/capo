@@ -45,7 +45,7 @@ class Delivery(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Delivery:
+def _deserialize_aws_json_1_1(data: dict) -> Delivery:
     out: Delivery = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> Delivery:
         import capo_cloudwatch_logs.types.delivery_destination_type
 
         out["delivery_destination_type"] = (
-            capo_cloudwatch_logs.types.delivery_destination_type.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.delivery_destination_type._deserialize_aws_json_1_1(
                 data["deliveryDestinationType"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> Delivery:
         import capo_cloudwatch_logs.types.record_fields
 
         out["record_fields"] = (
-            capo_cloudwatch_logs.types.record_fields.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.record_fields._deserialize_aws_json_1_1(
                 data["recordFields"]
             )
         )
@@ -77,14 +77,14 @@ def deserialize_aws_json_1_1(data: dict) -> Delivery:
         import capo_cloudwatch_logs.types.s3_delivery_configuration
 
         out["s3_delivery_configuration"] = (
-            capo_cloudwatch_logs.types.s3_delivery_configuration.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.s3_delivery_configuration._deserialize_aws_json_1_1(
                 data["s3DeliveryConfiguration"]
             )
         )
     if data.get("tags") is not None:
         import capo_cloudwatch_logs.types.tags
 
-        out["tags"] = capo_cloudwatch_logs.types.tags.deserialize_aws_json_1_1(
+        out["tags"] = capo_cloudwatch_logs.types.tags._deserialize_aws_json_1_1(
             data["tags"]
         )
     return out

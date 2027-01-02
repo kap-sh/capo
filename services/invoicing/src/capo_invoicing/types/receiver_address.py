@@ -30,7 +30,7 @@ class ReceiverAddress(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ReceiverAddress:
+def _deserialize_aws_json_1_0(data: dict) -> ReceiverAddress:
     out: ReceiverAddress = {}  # type: ignore[typeddict-item]
     if data.get("AddressLine1") is not None:
         out["address_line1"] = data["AddressLine1"]

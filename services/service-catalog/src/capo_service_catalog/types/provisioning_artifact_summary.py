@@ -34,7 +34,7 @@ class ProvisioningArtifactSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactSummary:
     out: ProvisioningArtifactSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactSummary:
         import capo_service_catalog.types.provisioning_artifact_created_time
 
         out["created_time"] = (
-            capo_service_catalog.types.provisioning_artifact_created_time.deserialize_aws_json_1_1(
+            capo_service_catalog.types.provisioning_artifact_created_time._deserialize_aws_json_1_1(
                 data["CreatedTime"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactSummary:
         import capo_service_catalog.types.provisioning_artifact_info
 
         out["provisioning_artifact_metadata"] = (
-            capo_service_catalog.types.provisioning_artifact_info.deserialize_aws_json_1_1(
+            capo_service_catalog.types.provisioning_artifact_info._deserialize_aws_json_1_1(
                 data["ProvisioningArtifactMetadata"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ProvisioningArtifactSummary:
+def _deserialize_cbor(data: dict) -> ProvisioningArtifactSummary:
     out: ProvisioningArtifactSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -74,7 +74,7 @@ def deserialize_cbor(data: dict) -> ProvisioningArtifactSummary:
         import capo_service_catalog.types.provisioning_artifact_created_time
 
         out["created_time"] = (
-            capo_service_catalog.types.provisioning_artifact_created_time.deserialize_cbor(
+            capo_service_catalog.types.provisioning_artifact_created_time._deserialize_cbor(
                 data["CreatedTime"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_cbor(data: dict) -> ProvisioningArtifactSummary:
         import capo_service_catalog.types.provisioning_artifact_info
 
         out["provisioning_artifact_metadata"] = (
-            capo_service_catalog.types.provisioning_artifact_info.deserialize_cbor(
+            capo_service_catalog.types.provisioning_artifact_info._deserialize_cbor(
                 data["ProvisioningArtifactMetadata"]
             )
         )

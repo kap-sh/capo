@@ -16,7 +16,7 @@ class RestartConnectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RestartConnectorResponse:
+def _deserialize_json(data: dict) -> RestartConnectorResponse:
     out: RestartConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("connectorArn") is not None:
         out["connector_arn"] = data["connectorArn"]

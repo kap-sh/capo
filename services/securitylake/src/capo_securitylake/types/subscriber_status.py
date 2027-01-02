@@ -11,5 +11,5 @@ SubscriberStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SubscriberStatus:
+def _deserialize_json(data: str) -> SubscriberStatus:
     return cast(SubscriberStatus, data)

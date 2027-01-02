@@ -24,7 +24,7 @@ class DefaultClientBrandingAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DefaultClientBrandingAttributes:
+def _deserialize_aws_json_1_1(data: dict) -> DefaultClientBrandingAttributes:
     out: DefaultClientBrandingAttributes = {}  # type: ignore[typeddict-item]
     if data.get("LogoUrl") is not None:
         out["logo_url"] = data["LogoUrl"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> DefaultClientBrandingAttributes:
         import capo_workspaces.types.login_message
 
         out["login_message"] = (
-            capo_workspaces.types.login_message.deserialize_aws_json_1_1(
+            capo_workspaces.types.login_message._deserialize_aws_json_1_1(
                 data["LoginMessage"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> DefaultClientBrandingAttributes:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DefaultClientBrandingAttributes:
+def _deserialize_cbor(data: dict) -> DefaultClientBrandingAttributes:
     out: DefaultClientBrandingAttributes = {}  # type: ignore[typeddict-item]
     if data.get("LogoUrl") is not None:
         out["logo_url"] = data["LogoUrl"]
@@ -59,7 +59,7 @@ def deserialize_cbor(data: dict) -> DefaultClientBrandingAttributes:
     if data.get("LoginMessage") is not None:
         import capo_workspaces.types.login_message
 
-        out["login_message"] = capo_workspaces.types.login_message.deserialize_cbor(
+        out["login_message"] = capo_workspaces.types.login_message._deserialize_cbor(
             data["LoginMessage"]
         )
     return out

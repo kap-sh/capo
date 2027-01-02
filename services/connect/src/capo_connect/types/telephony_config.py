@@ -14,22 +14,22 @@ class TelephonyConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TelephonyConfig) -> dict:
+def _serialize_json(value: TelephonyConfig) -> dict:
     out: dict = {}
     import capo_connect.types.distribution_list
 
-    out["Distributions"] = capo_connect.types.distribution_list.serialize_json(
+    out["Distributions"] = capo_connect.types.distribution_list._serialize_json(
         value["distributions"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> TelephonyConfig:
+def _deserialize_json(data: dict) -> TelephonyConfig:
     out: TelephonyConfig = {}  # type: ignore[typeddict-item]
     if data.get("Distributions") is not None:
         import capo_connect.types.distribution_list
 
-        out["distributions"] = capo_connect.types.distribution_list.deserialize_json(
+        out["distributions"] = capo_connect.types.distribution_list._deserialize_json(
             data["Distributions"]
         )
     else:

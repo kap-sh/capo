@@ -40,12 +40,12 @@ class UpdateUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateUserRequest) -> dict:
+def _serialize_json(value: UpdateUserRequest) -> dict:
     out: dict = {}
     out["Email"] = value["email"]
     import capo_quicksight.types.user_role
 
-    out["Role"] = capo_quicksight.types.user_role.serialize_json(value["role"])
+    out["Role"] = capo_quicksight.types.user_role._serialize_json(value["role"])
     if "custom_permissions_name" in value:
         out["CustomPermissionsName"] = value["custom_permissions_name"]
     if "unapply_custom_permissions" in value:

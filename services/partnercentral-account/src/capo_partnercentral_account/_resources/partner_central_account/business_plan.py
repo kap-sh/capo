@@ -174,7 +174,7 @@ class BusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.create_business_plan_request
 
-            return capo_partnercentral_account.types.create_business_plan_request.redact_sensitive(
+            return capo_partnercentral_account.types.create_business_plan_request._redact_sensitive(
                 input_
             )
 
@@ -183,11 +183,11 @@ class BusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.create_business_plan_response
 
-            return capo_partnercentral_account.types.create_business_plan_response.redact_sensitive(
+            return capo_partnercentral_account.types.create_business_plan_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateBusinessPlan",
@@ -264,11 +264,11 @@ class BusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.get_business_plan_response
 
-            return capo_partnercentral_account.types.get_business_plan_response.redact_sensitive(
+            return capo_partnercentral_account.types.get_business_plan_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetBusinessPlan", redact_output=_redact_output),
         )
@@ -348,7 +348,7 @@ class BusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.update_business_plan_request
 
-            return capo_partnercentral_account.types.update_business_plan_request.redact_sensitive(
+            return capo_partnercentral_account.types.update_business_plan_request._redact_sensitive(
                 input_
             )
 
@@ -357,11 +357,11 @@ class BusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.update_business_plan_response
 
-            return capo_partnercentral_account.types.update_business_plan_response.redact_sensitive(
+            return capo_partnercentral_account.types.update_business_plan_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateBusinessPlan",
@@ -456,7 +456,7 @@ class BusinessPlan:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListBusinessPlans")
         )
         input_: capo_partnercentral_account.types.list_business_plans_request.ListBusinessPlansRequest = {
@@ -530,7 +530,7 @@ class BusinessPlan:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateBusinessPlan")
         )
         input_: capo_partnercentral_account.types.associate_business_plan_request.AssociateBusinessPlanRequest = {
@@ -599,11 +599,11 @@ class BusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.cancel_business_plan_response
 
-            return capo_partnercentral_account.types.cancel_business_plan_response.redact_sensitive(
+            return capo_partnercentral_account.types.cancel_business_plan_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CancelBusinessPlan", redact_output=_redact_output),
         )
@@ -671,7 +671,7 @@ class BusinessPlan:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelBusinessPlanSubmissionTask")
         )
         input_: capo_partnercentral_account.types.cancel_business_plan_submission_task_request.CancelBusinessPlanSubmissionTaskRequest = {
@@ -779,7 +779,7 @@ class BusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.create_business_plan_item_request
 
-            return capo_partnercentral_account.types.create_business_plan_item_request.redact_sensitive(
+            return capo_partnercentral_account.types.create_business_plan_item_request._redact_sensitive(
                 input_
             )
 
@@ -788,11 +788,11 @@ class BusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.create_business_plan_item_response
 
-            return capo_partnercentral_account.types.create_business_plan_item_response.redact_sensitive(
+            return capo_partnercentral_account.types.create_business_plan_item_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateBusinessPlanItem",
@@ -883,7 +883,7 @@ class BusinessPlan:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteBusinessPlanAttachment")
         )
         input_: capo_partnercentral_account.types.delete_business_plan_attachment_request.DeleteBusinessPlanAttachmentRequest = {
@@ -947,7 +947,7 @@ class BusinessPlan:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteBusinessPlanItem")
         )
         input_: capo_partnercentral_account.types.delete_business_plan_item_request.DeleteBusinessPlanItemRequest = {
@@ -1009,7 +1009,7 @@ class BusinessPlan:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateBusinessPlan")
         )
         input_: capo_partnercentral_account.types.disassociate_business_plan_request.DisassociateBusinessPlanRequest = {
@@ -1075,11 +1075,11 @@ class BusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.get_business_plan_attachment_response
 
-            return capo_partnercentral_account.types.get_business_plan_attachment_response.redact_sensitive(
+            return capo_partnercentral_account.types.get_business_plan_attachment_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetBusinessPlanAttachment", redact_output=_redact_output),
         )
@@ -1140,7 +1140,7 @@ class BusinessPlan:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetBusinessPlanAttachmentImportTask")
         )
         input_: capo_partnercentral_account.types.get_business_plan_attachment_import_task_request.GetBusinessPlanAttachmentImportTaskRequest = {
@@ -1205,11 +1205,11 @@ class BusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.get_business_plan_item_response
 
-            return capo_partnercentral_account.types.get_business_plan_item_response.redact_sensitive(
+            return capo_partnercentral_account.types.get_business_plan_item_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetBusinessPlanItem", redact_output=_redact_output),
         )
@@ -1268,7 +1268,7 @@ class BusinessPlan:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetBusinessPlanItemSchema")
         )
         input_: capo_partnercentral_account.types.get_business_plan_item_schema_request.GetBusinessPlanItemSchemaRequest = {
@@ -1327,7 +1327,7 @@ class BusinessPlan:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetBusinessPlanSubmissionTask")
         )
         input_: capo_partnercentral_account.types.get_business_plan_submission_task_request.GetBusinessPlanSubmissionTaskRequest = {
@@ -1393,7 +1393,7 @@ class BusinessPlan:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListBusinessPlanAttachmentImportTasks")
         )
         input_: capo_partnercentral_account.types.list_business_plan_attachment_import_tasks_request.ListBusinessPlanAttachmentImportTasksRequest = {
@@ -1466,7 +1466,7 @@ class BusinessPlan:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListBusinessPlanAttachments")
         )
         input_: capo_partnercentral_account.types.list_business_plan_attachments_request.ListBusinessPlanAttachmentsRequest = {
@@ -1554,11 +1554,11 @@ class BusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.list_business_plan_history_response
 
-            return capo_partnercentral_account.types.list_business_plan_history_response.redact_sensitive(
+            return capo_partnercentral_account.types.list_business_plan_history_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListBusinessPlanHistory", redact_output=_redact_output),
         )
@@ -1634,7 +1634,7 @@ class BusinessPlan:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListBusinessPlanSubmissionTasks")
         )
         input_: capo_partnercentral_account.types.list_business_plan_submission_tasks_request.ListBusinessPlanSubmissionTasksRequest = {
@@ -1712,11 +1712,11 @@ class BusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.start_business_plan_attachment_import_task_request
 
-            return capo_partnercentral_account.types.start_business_plan_attachment_import_task_request.redact_sensitive(
+            return capo_partnercentral_account.types.start_business_plan_attachment_import_task_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartBusinessPlanAttachmentImportTask", redact_input=_redact_input
@@ -1787,7 +1787,7 @@ class BusinessPlan:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartBusinessPlanSubmissionTask")
         )
         input_: capo_partnercentral_account.types.start_business_plan_submission_task_request.StartBusinessPlanSubmissionTaskRequest = {
@@ -1895,7 +1895,7 @@ class BusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.update_business_plan_item_request
 
-            return capo_partnercentral_account.types.update_business_plan_item_request.redact_sensitive(
+            return capo_partnercentral_account.types.update_business_plan_item_request._redact_sensitive(
                 input_
             )
 
@@ -1904,11 +1904,11 @@ class BusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.update_business_plan_item_response
 
-            return capo_partnercentral_account.types.update_business_plan_item_response.redact_sensitive(
+            return capo_partnercentral_account.types.update_business_plan_item_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateBusinessPlanItem",
@@ -2005,7 +2005,7 @@ class BusinessPlan:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListBusinessPlanAssociations")
         )
         input_: capo_partnercentral_account.types.list_business_plan_associations_request.ListBusinessPlanAssociationsRequest = {
@@ -2107,11 +2107,11 @@ class BusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.list_business_plan_items_response
 
-            return capo_partnercentral_account.types.list_business_plan_items_response.redact_sensitive(
+            return capo_partnercentral_account.types.list_business_plan_items_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListBusinessPlanItems", redact_output=_redact_output),
         )
@@ -2214,7 +2214,7 @@ class AsyncBusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.create_business_plan_request
 
-            return capo_partnercentral_account.types.create_business_plan_request.redact_sensitive(
+            return capo_partnercentral_account.types.create_business_plan_request._redact_sensitive(
                 input_
             )
 
@@ -2223,11 +2223,11 @@ class AsyncBusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.create_business_plan_response
 
-            return capo_partnercentral_account.types.create_business_plan_response.redact_sensitive(
+            return capo_partnercentral_account.types.create_business_plan_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateBusinessPlan",
@@ -2305,11 +2305,11 @@ class AsyncBusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.get_business_plan_response
 
-            return capo_partnercentral_account.types.get_business_plan_response.redact_sensitive(
+            return capo_partnercentral_account.types.get_business_plan_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetBusinessPlan", redact_output=_redact_output),
         )
@@ -2390,7 +2390,7 @@ class AsyncBusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.update_business_plan_request
 
-            return capo_partnercentral_account.types.update_business_plan_request.redact_sensitive(
+            return capo_partnercentral_account.types.update_business_plan_request._redact_sensitive(
                 input_
             )
 
@@ -2399,11 +2399,11 @@ class AsyncBusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.update_business_plan_response
 
-            return capo_partnercentral_account.types.update_business_plan_response.redact_sensitive(
+            return capo_partnercentral_account.types.update_business_plan_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateBusinessPlan",
@@ -2499,7 +2499,7 @@ class AsyncBusinessPlan:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListBusinessPlans")
         )
         input_: capo_partnercentral_account.types.list_business_plans_request.ListBusinessPlansRequest = {
@@ -2574,7 +2574,7 @@ class AsyncBusinessPlan:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateBusinessPlan")
         )
         input_: capo_partnercentral_account.types.associate_business_plan_request.AssociateBusinessPlanRequest = {
@@ -2644,11 +2644,11 @@ class AsyncBusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.cancel_business_plan_response
 
-            return capo_partnercentral_account.types.cancel_business_plan_response.redact_sensitive(
+            return capo_partnercentral_account.types.cancel_business_plan_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CancelBusinessPlan", redact_output=_redact_output),
         )
@@ -2717,7 +2717,7 @@ class AsyncBusinessPlan:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelBusinessPlanSubmissionTask")
         )
         input_: capo_partnercentral_account.types.cancel_business_plan_submission_task_request.CancelBusinessPlanSubmissionTaskRequest = {
@@ -2826,7 +2826,7 @@ class AsyncBusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.create_business_plan_item_request
 
-            return capo_partnercentral_account.types.create_business_plan_item_request.redact_sensitive(
+            return capo_partnercentral_account.types.create_business_plan_item_request._redact_sensitive(
                 input_
             )
 
@@ -2835,11 +2835,11 @@ class AsyncBusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.create_business_plan_item_response
 
-            return capo_partnercentral_account.types.create_business_plan_item_response.redact_sensitive(
+            return capo_partnercentral_account.types.create_business_plan_item_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateBusinessPlanItem",
@@ -2931,7 +2931,7 @@ class AsyncBusinessPlan:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteBusinessPlanAttachment")
         )
         input_: capo_partnercentral_account.types.delete_business_plan_attachment_request.DeleteBusinessPlanAttachmentRequest = {
@@ -2996,7 +2996,7 @@ class AsyncBusinessPlan:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteBusinessPlanItem")
         )
         input_: capo_partnercentral_account.types.delete_business_plan_item_request.DeleteBusinessPlanItemRequest = {
@@ -3059,7 +3059,7 @@ class AsyncBusinessPlan:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateBusinessPlan")
         )
         input_: capo_partnercentral_account.types.disassociate_business_plan_request.DisassociateBusinessPlanRequest = {
@@ -3126,11 +3126,11 @@ class AsyncBusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.get_business_plan_attachment_response
 
-            return capo_partnercentral_account.types.get_business_plan_attachment_response.redact_sensitive(
+            return capo_partnercentral_account.types.get_business_plan_attachment_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetBusinessPlanAttachment", redact_output=_redact_output),
         )
@@ -3192,7 +3192,7 @@ class AsyncBusinessPlan:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetBusinessPlanAttachmentImportTask")
         )
         input_: capo_partnercentral_account.types.get_business_plan_attachment_import_task_request.GetBusinessPlanAttachmentImportTaskRequest = {
@@ -3258,11 +3258,11 @@ class AsyncBusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.get_business_plan_item_response
 
-            return capo_partnercentral_account.types.get_business_plan_item_response.redact_sensitive(
+            return capo_partnercentral_account.types.get_business_plan_item_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetBusinessPlanItem", redact_output=_redact_output),
         )
@@ -3322,7 +3322,7 @@ class AsyncBusinessPlan:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetBusinessPlanItemSchema")
         )
         input_: capo_partnercentral_account.types.get_business_plan_item_schema_request.GetBusinessPlanItemSchemaRequest = {
@@ -3382,7 +3382,7 @@ class AsyncBusinessPlan:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetBusinessPlanSubmissionTask")
         )
         input_: capo_partnercentral_account.types.get_business_plan_submission_task_request.GetBusinessPlanSubmissionTaskRequest = {
@@ -3449,7 +3449,7 @@ class AsyncBusinessPlan:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListBusinessPlanAttachmentImportTasks")
         )
         input_: capo_partnercentral_account.types.list_business_plan_attachment_import_tasks_request.ListBusinessPlanAttachmentImportTasksRequest = {
@@ -3523,7 +3523,7 @@ class AsyncBusinessPlan:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListBusinessPlanAttachments")
         )
         input_: capo_partnercentral_account.types.list_business_plan_attachments_request.ListBusinessPlanAttachmentsRequest = {
@@ -3612,11 +3612,11 @@ class AsyncBusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.list_business_plan_history_response
 
-            return capo_partnercentral_account.types.list_business_plan_history_response.redact_sensitive(
+            return capo_partnercentral_account.types.list_business_plan_history_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListBusinessPlanHistory", redact_output=_redact_output),
         )
@@ -3693,7 +3693,7 @@ class AsyncBusinessPlan:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListBusinessPlanSubmissionTasks")
         )
         input_: capo_partnercentral_account.types.list_business_plan_submission_tasks_request.ListBusinessPlanSubmissionTasksRequest = {
@@ -3772,11 +3772,11 @@ class AsyncBusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.start_business_plan_attachment_import_task_request
 
-            return capo_partnercentral_account.types.start_business_plan_attachment_import_task_request.redact_sensitive(
+            return capo_partnercentral_account.types.start_business_plan_attachment_import_task_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartBusinessPlanAttachmentImportTask", redact_input=_redact_input
@@ -3848,7 +3848,7 @@ class AsyncBusinessPlan:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartBusinessPlanSubmissionTask")
         )
         input_: capo_partnercentral_account.types.start_business_plan_submission_task_request.StartBusinessPlanSubmissionTaskRequest = {
@@ -3957,7 +3957,7 @@ class AsyncBusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.update_business_plan_item_request
 
-            return capo_partnercentral_account.types.update_business_plan_item_request.redact_sensitive(
+            return capo_partnercentral_account.types.update_business_plan_item_request._redact_sensitive(
                 input_
             )
 
@@ -3966,11 +3966,11 @@ class AsyncBusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.update_business_plan_item_response
 
-            return capo_partnercentral_account.types.update_business_plan_item_response.redact_sensitive(
+            return capo_partnercentral_account.types.update_business_plan_item_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateBusinessPlanItem",
@@ -4068,7 +4068,7 @@ class AsyncBusinessPlan:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListBusinessPlanAssociations")
         )
         input_: capo_partnercentral_account.types.list_business_plan_associations_request.ListBusinessPlanAssociationsRequest = {
@@ -4171,11 +4171,11 @@ class AsyncBusinessPlan:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.list_business_plan_items_response
 
-            return capo_partnercentral_account.types.list_business_plan_items_response.redact_sensitive(
+            return capo_partnercentral_account.types.list_business_plan_items_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListBusinessPlanItems", redact_output=_redact_output),
         )

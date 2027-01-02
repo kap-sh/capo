@@ -28,7 +28,7 @@ class AttachVolumeInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttachVolumeInput) -> dict:
+def _serialize_aws_json_1_1(value: AttachVolumeInput) -> dict:
     out: dict = {}
     out["GatewayARN"] = value["gateway_arn"]
     if "target_name" in value:

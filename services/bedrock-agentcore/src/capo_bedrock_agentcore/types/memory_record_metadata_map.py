@@ -13,20 +13,20 @@ MemoryRecordMetadataMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: MemoryRecordMetadataMap) -> dict:
+def _serialize_json(input_to_serialize: MemoryRecordMetadataMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_bedrock_agentcore.types.memory_record_metadata_value
 
         out[key] = (
-            capo_bedrock_agentcore.types.memory_record_metadata_value.serialize_json(
+            capo_bedrock_agentcore.types.memory_record_metadata_value._serialize_json(
                 value
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MemoryRecordMetadataMap:
+def _deserialize_json(data: dict) -> MemoryRecordMetadataMap:
     out: MemoryRecordMetadataMap = {}
     for key, value in data.items():
         if value is None:
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> MemoryRecordMetadataMap:
         import capo_bedrock_agentcore.types.memory_record_metadata_value
 
         out[key] = (
-            capo_bedrock_agentcore.types.memory_record_metadata_value.deserialize_json(
+            capo_bedrock_agentcore.types.memory_record_metadata_value._deserialize_json(
                 value
             )
         )

@@ -19,37 +19,37 @@ class ParameterConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParameterConfiguration) -> dict:
+def _serialize_json(value: ParameterConfiguration) -> dict:
     out: dict = {}
     if "value_type" in value:
         import capo_securityhub.types.parameter_value_type
 
-        out["ValueType"] = capo_securityhub.types.parameter_value_type.serialize_json(
+        out["ValueType"] = capo_securityhub.types.parameter_value_type._serialize_json(
             value["value_type"]
         )
     if "value" in value:
         import capo_securityhub.types.parameter_value
 
-        out["Value"] = capo_securityhub.types.parameter_value.serialize_json(
+        out["Value"] = capo_securityhub.types.parameter_value._serialize_json(
             value["value"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ParameterConfiguration:
+def _deserialize_json(data: dict) -> ParameterConfiguration:
     out: ParameterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ValueType") is not None:
         import capo_securityhub.types.parameter_value_type
 
         out["value_type"] = (
-            capo_securityhub.types.parameter_value_type.deserialize_json(
+            capo_securityhub.types.parameter_value_type._deserialize_json(
                 data["ValueType"]
             )
         )
     if data.get("Value") is not None:
         import capo_securityhub.types.parameter_value
 
-        out["value"] = capo_securityhub.types.parameter_value.deserialize_json(
+        out["value"] = capo_securityhub.types.parameter_value._deserialize_json(
             data["Value"]
         )
     return out

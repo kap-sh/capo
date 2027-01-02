@@ -27,14 +27,14 @@ class EvaluationReviewMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluationReviewMetadata:
+def _deserialize_json(data: dict) -> EvaluationReviewMetadata:
     out: EvaluationReviewMetadata = {}  # type: ignore[typeddict-item]
     if data.get("ReviewId") is not None:
         out["review_id"] = data["ReviewId"]
     if data.get("RequestedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["requested_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["requested_time"] = capo_connect.types.timestamp._deserialize_json(
             data["RequestedTime"]
         )
     if data.get("RequestedBy") is not None:
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> EvaluationReviewMetadata:
     if data.get("CreatedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["created_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["created_time"] = capo_connect.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     else:
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> EvaluationReviewMetadata:
         import capo_connect.types.evaluation_review_request_comment_list
 
         out["review_request_comments"] = (
-            capo_connect.types.evaluation_review_request_comment_list.deserialize_json(
+            capo_connect.types.evaluation_review_request_comment_list._deserialize_json(
                 data["ReviewRequestComments"]
             )
         )

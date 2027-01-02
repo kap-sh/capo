@@ -11,5 +11,5 @@ ResourcesListType: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourcesListType) -> list:
+def _serialize_json(value: ResourcesListType) -> list:
     return list(value)

@@ -17,16 +17,16 @@ class EventFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventFilter) -> dict:
+def _serialize_aws_json_1_1(value: EventFilter) -> dict:
     out: dict = {}
     import capo_wafv2.types.event_filter_key
 
-    out["Name"] = capo_wafv2.types.event_filter_key.serialize_aws_json_1_1(
+    out["Name"] = capo_wafv2.types.event_filter_key._serialize_aws_json_1_1(
         value["name"]
     )
     import capo_wafv2.types.filter_value_list
 
-    out["Values"] = capo_wafv2.types.filter_value_list.serialize_aws_json_1_1(
+    out["Values"] = capo_wafv2.types.filter_value_list._serialize_aws_json_1_1(
         value["values"]
     )
     return out

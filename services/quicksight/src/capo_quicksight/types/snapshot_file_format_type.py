@@ -10,9 +10,9 @@ SnapshotFileFormatType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnapshotFileFormatType) -> str:
+def _serialize_json(value: SnapshotFileFormatType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SnapshotFileFormatType:
+def _deserialize_json(data: str) -> SnapshotFileFormatType:
     return cast(SnapshotFileFormatType, data)

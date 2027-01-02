@@ -14,14 +14,14 @@ class TableCreation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableCreation) -> dict:
+def _serialize_json(value: TableCreation) -> dict:
     out: dict = {}
     if "enable_table_creation" in value:
         out["enableTableCreation"] = value["enable_table_creation"]
     return out
 
 
-def deserialize_json(data: dict) -> TableCreation:
+def _deserialize_json(data: dict) -> TableCreation:
     out: TableCreation = {}  # type: ignore[typeddict-item]
     if data.get("enableTableCreation") is not None:
         out["enable_table_creation"] = data["enableTableCreation"]

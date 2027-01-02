@@ -17,7 +17,7 @@ class AssociateToConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateToConfigurationRequest) -> dict:
+def _serialize_json(value: AssociateToConfigurationRequest) -> dict:
     out: dict = {}
     out["Resource"] = value["resource"]
     out["ChatConfiguration"] = value["chat_configuration"]

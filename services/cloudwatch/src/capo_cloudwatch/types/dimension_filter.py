@@ -17,7 +17,7 @@ class DimensionFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DimensionFilter) -> dict:
+def _serialize_aws_json_1_0(value: DimensionFilter) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_0(value: DimensionFilter) -> dict:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DimensionFilter, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -38,7 +38,7 @@ def serialize_query(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DimensionFilter) -> dict:
+def _serialize_cbor(value: DimensionFilter) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]

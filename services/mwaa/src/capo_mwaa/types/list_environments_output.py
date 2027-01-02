@@ -17,12 +17,12 @@ class ListEnvironmentsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEnvironmentsOutput:
+def _deserialize_json(data: dict) -> ListEnvironmentsOutput:
     out: ListEnvironmentsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Environments") is not None:
         import capo_mwaa.types.environment_list
 
-        out["environments"] = capo_mwaa.types.environment_list.deserialize_json(
+        out["environments"] = capo_mwaa.types.environment_list._deserialize_json(
             data["Environments"]
         )
     else:

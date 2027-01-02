@@ -69,7 +69,7 @@ class Satellite:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSatellite")
         )
         input_: capo_groundstation.types.get_satellite_request.GetSatelliteRequest = {
@@ -122,7 +122,7 @@ class Satellite:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSatellites")
         )
         input_: capo_groundstation.types.list_satellites_request.ListSatellitesRequest = {}
@@ -177,7 +177,7 @@ class AsyncSatellite:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSatellite")
         )
         input_: capo_groundstation.types.get_satellite_request.GetSatelliteRequest = {
@@ -231,7 +231,7 @@ class AsyncSatellite:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSatellites")
         )
         input_: capo_groundstation.types.list_satellites_request.ListSatellitesRequest = {}

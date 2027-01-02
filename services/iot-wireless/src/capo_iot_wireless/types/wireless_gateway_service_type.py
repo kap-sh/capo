@@ -9,9 +9,9 @@ WirelessGatewayServiceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WirelessGatewayServiceType) -> str:
+def _serialize_json(value: WirelessGatewayServiceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> WirelessGatewayServiceType:
+def _deserialize_json(data: str) -> WirelessGatewayServiceType:
     return cast(WirelessGatewayServiceType, data)

@@ -9,18 +9,18 @@ ServiceName: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceName) -> str:
+def _serialize_aws_json_1_1(value: ServiceName) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ServiceName:
+def _deserialize_aws_json_1_1(data: str) -> ServiceName:
     return cast(ServiceName, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ServiceName) -> str:
+def _serialize_cbor(value: ServiceName) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> ServiceName:
+def _deserialize_cbor(data: str) -> ServiceName:
     return cast(ServiceName, data)

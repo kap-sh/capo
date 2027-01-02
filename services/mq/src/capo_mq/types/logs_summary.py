@@ -24,7 +24,7 @@ class LogsSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LogsSummary:
+def _deserialize_json(data: dict) -> LogsSummary:
     out: LogsSummary = {}  # type: ignore[typeddict-item]
     if data.get("audit") is not None:
         out["audit"] = data["audit"]
@@ -37,5 +37,5 @@ def deserialize_json(data: dict) -> LogsSummary:
     if data.get("pending") is not None:
         import capo_mq.types.pending_logs
 
-        out["pending"] = capo_mq.types.pending_logs.deserialize_json(data["pending"])
+        out["pending"] = capo_mq.types.pending_logs._deserialize_json(data["pending"])
     return out

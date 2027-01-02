@@ -33,18 +33,18 @@ class UpdateVocabularyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateVocabularyRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateVocabularyRequest) -> dict:
     out: dict = {}
     out["VocabularyName"] = value["vocabulary_name"]
     import capo_transcribe.types.language_code
 
-    out["LanguageCode"] = capo_transcribe.types.language_code.serialize_aws_json_1_1(
+    out["LanguageCode"] = capo_transcribe.types.language_code._serialize_aws_json_1_1(
         value["language_code"]
     )
     if "phrases" in value:
         import capo_transcribe.types.phrases
 
-        out["Phrases"] = capo_transcribe.types.phrases.serialize_aws_json_1_1(
+        out["Phrases"] = capo_transcribe.types.phrases._serialize_aws_json_1_1(
             value["phrases"]
         )
     if "vocabulary_file_uri" in value:
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: UpdateVocabularyRequest) -> dict:
         import capo_transcribe.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_transcribe.types.encryption_configuration.serialize_aws_json_1_1(
+            capo_transcribe.types.encryption_configuration._serialize_aws_json_1_1(
                 value["encryption_configuration"]
             )
         )
@@ -63,18 +63,18 @@ def serialize_aws_json_1_1(value: UpdateVocabularyRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateVocabularyRequest) -> dict:
+def _serialize_cbor(value: UpdateVocabularyRequest) -> dict:
     out: dict = {}
     out["VocabularyName"] = value["vocabulary_name"]
     import capo_transcribe.types.language_code
 
-    out["LanguageCode"] = capo_transcribe.types.language_code.serialize_cbor(
+    out["LanguageCode"] = capo_transcribe.types.language_code._serialize_cbor(
         value["language_code"]
     )
     if "phrases" in value:
         import capo_transcribe.types.phrases
 
-        out["Phrases"] = capo_transcribe.types.phrases.serialize_cbor(value["phrases"])
+        out["Phrases"] = capo_transcribe.types.phrases._serialize_cbor(value["phrases"])
     if "vocabulary_file_uri" in value:
         out["VocabularyFileUri"] = value["vocabulary_file_uri"]
     if "data_access_role_arn" in value:
@@ -83,7 +83,7 @@ def serialize_cbor(value: UpdateVocabularyRequest) -> dict:
         import capo_transcribe.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_transcribe.types.encryption_configuration.serialize_cbor(
+            capo_transcribe.types.encryption_configuration._serialize_cbor(
                 value["encryption_configuration"]
             )
         )

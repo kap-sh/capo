@@ -22,18 +22,18 @@ class ExecutionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecutionConfiguration) -> dict:
+def _serialize_json(value: ExecutionConfiguration) -> dict:
     out: dict = {}
     import capo_appintegrations.types.execution_mode
 
-    out["ExecutionMode"] = capo_appintegrations.types.execution_mode.serialize_json(
+    out["ExecutionMode"] = capo_appintegrations.types.execution_mode._serialize_json(
         value["execution_mode"]
     )
     if "on_demand_configuration" in value:
         import capo_appintegrations.types.on_demand_configuration
 
         out["OnDemandConfiguration"] = (
-            capo_appintegrations.types.on_demand_configuration.serialize_json(
+            capo_appintegrations.types.on_demand_configuration._serialize_json(
                 value["on_demand_configuration"]
             )
         )
@@ -41,20 +41,20 @@ def serialize_json(value: ExecutionConfiguration) -> dict:
         import capo_appintegrations.types.schedule_configuration
 
         out["ScheduleConfiguration"] = (
-            capo_appintegrations.types.schedule_configuration.serialize_json(
+            capo_appintegrations.types.schedule_configuration._serialize_json(
                 value["schedule_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ExecutionConfiguration:
+def _deserialize_json(data: dict) -> ExecutionConfiguration:
     out: ExecutionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ExecutionMode") is not None:
         import capo_appintegrations.types.execution_mode
 
         out["execution_mode"] = (
-            capo_appintegrations.types.execution_mode.deserialize_json(
+            capo_appintegrations.types.execution_mode._deserialize_json(
                 data["ExecutionMode"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> ExecutionConfiguration:
         import capo_appintegrations.types.on_demand_configuration
 
         out["on_demand_configuration"] = (
-            capo_appintegrations.types.on_demand_configuration.deserialize_json(
+            capo_appintegrations.types.on_demand_configuration._deserialize_json(
                 data["OnDemandConfiguration"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> ExecutionConfiguration:
         import capo_appintegrations.types.schedule_configuration
 
         out["schedule_configuration"] = (
-            capo_appintegrations.types.schedule_configuration.deserialize_json(
+            capo_appintegrations.types.schedule_configuration._deserialize_json(
                 data["ScheduleConfiguration"]
             )
         )

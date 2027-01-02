@@ -38,14 +38,14 @@ class RegionalEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegionalEndpoint:
+def _deserialize_json(data: dict) -> RegionalEndpoint:
     out: RegionalEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("domainName") is not None:
         out["domain_name"] = data["domainName"]
     if data.get("authType") is not None:
         import capo_lambda_web.types.auth_type
 
-        out["auth_type"] = capo_lambda_web.types.auth_type.deserialize_json(
+        out["auth_type"] = capo_lambda_web.types.auth_type._deserialize_json(
             data["authType"]
         )
     else:
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> RegionalEndpoint:
         import capo_lambda_web.types.revision_weight_list
 
         out["revision_weights"] = (
-            capo_lambda_web.types.revision_weight_list.deserialize_json(
+            capo_lambda_web.types.revision_weight_list._deserialize_json(
                 data["revisionWeights"]
             )
         )
@@ -65,19 +65,21 @@ def deserialize_json(data: dict) -> RegionalEndpoint:
     if data.get("scalingConfig") is not None:
         import capo_lambda_web.types.scaling_config
 
-        out["scaling_config"] = capo_lambda_web.types.scaling_config.deserialize_json(
+        out["scaling_config"] = capo_lambda_web.types.scaling_config._deserialize_json(
             data["scalingConfig"]
         )
     if data.get("throttleConfig") is not None:
         import capo_lambda_web.types.throttle_config
 
-        out["throttle_config"] = capo_lambda_web.types.throttle_config.deserialize_json(
-            data["throttleConfig"]
+        out["throttle_config"] = (
+            capo_lambda_web.types.throttle_config._deserialize_json(
+                data["throttleConfig"]
+            )
         )
     if data.get("state") is not None:
         import capo_lambda_web.types.endpoint_state
 
-        out["state"] = capo_lambda_web.types.endpoint_state.deserialize_json(
+        out["state"] = capo_lambda_web.types.endpoint_state._deserialize_json(
             data["state"]
         )
     else:
@@ -94,7 +96,7 @@ def deserialize_json(data: dict) -> RegionalEndpoint:
         import capo_lambda_web.types.endpoint_update_status
 
         out["update_status"] = (
-            capo_lambda_web.types.endpoint_update_status.deserialize_json(
+            capo_lambda_web.types.endpoint_update_status._deserialize_json(
                 data["updateStatus"]
             )
         )

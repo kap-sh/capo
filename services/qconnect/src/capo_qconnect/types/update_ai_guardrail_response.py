@@ -14,23 +14,23 @@ class UpdateAIGuardrailResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAIGuardrailResponse:
+def _deserialize_json(data: dict) -> UpdateAIGuardrailResponse:
     out: UpdateAIGuardrailResponse = {}  # type: ignore[typeddict-item]
     if data.get("aiGuardrail") is not None:
         import capo_qconnect.types.ai_guardrail_data
 
-        out["ai_guardrail"] = capo_qconnect.types.ai_guardrail_data.deserialize_json(
+        out["ai_guardrail"] = capo_qconnect.types.ai_guardrail_data._deserialize_json(
             data["aiGuardrail"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateAIGuardrailResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateAIGuardrailResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ai_guardrail" in value:
         import capo_qconnect.types.ai_guardrail_data
 
-        out["ai_guardrail"] = capo_qconnect.types.ai_guardrail_data.redact_sensitive(
+        out["ai_guardrail"] = capo_qconnect.types.ai_guardrail_data._redact_sensitive(
             value["ai_guardrail"]
         )
     return out

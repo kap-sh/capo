@@ -16,26 +16,26 @@ class EventSourcesConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventSourcesConfig) -> dict:
+def _serialize_json(value: EventSourcesConfig) -> dict:
     out: dict = {}
     if "amazon_code_guru_profiler" in value:
         import capo_devops_guru.types.amazon_code_guru_profiler_integration
 
         out["AmazonCodeGuruProfiler"] = (
-            capo_devops_guru.types.amazon_code_guru_profiler_integration.serialize_json(
+            capo_devops_guru.types.amazon_code_guru_profiler_integration._serialize_json(
                 value["amazon_code_guru_profiler"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EventSourcesConfig:
+def _deserialize_json(data: dict) -> EventSourcesConfig:
     out: EventSourcesConfig = {}  # type: ignore[typeddict-item]
     if data.get("AmazonCodeGuruProfiler") is not None:
         import capo_devops_guru.types.amazon_code_guru_profiler_integration
 
         out["amazon_code_guru_profiler"] = (
-            capo_devops_guru.types.amazon_code_guru_profiler_integration.deserialize_json(
+            capo_devops_guru.types.amazon_code_guru_profiler_integration._deserialize_json(
                 data["AmazonCodeGuruProfiler"]
             )
         )

@@ -156,7 +156,7 @@ class CreateDBInstanceReadReplicaMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateDBInstanceReadReplicaMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -208,7 +208,7 @@ def serialize_query(
     if "tags" in value:
         import capo_rds.types.tag_list
 
-        capo_rds.types.tag_list.serialize_query(
+        capo_rds.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "db_subnet_group_name" in value:
@@ -218,7 +218,7 @@ def serialize_query(
     if "vpc_security_group_ids" in value:
         import capo_rds.types.vpc_security_group_id_list
 
-        capo_rds.types.vpc_security_group_id_list.serialize_query(
+        capo_rds.types.vpc_security_group_id_list._serialize_query(
             value["vpc_security_group_ids"], pairs, f"{key_prefix}VpcSecurityGroupIds"
         )
     if "storage_type" in value:
@@ -252,7 +252,7 @@ def serialize_query(
     if "database_insights_mode" in value:
         import capo_rds.types.database_insights_mode
 
-        capo_rds.types.database_insights_mode.serialize_query(
+        capo_rds.types.database_insights_mode._serialize_query(
             value["database_insights_mode"], pairs, f"{key_prefix}DatabaseInsightsMode"
         )
     if "enable_performance_insights" in value:
@@ -279,7 +279,7 @@ def serialize_query(
     if "enable_cloudwatch_logs_exports" in value:
         import capo_rds.types.log_type_list
 
-        capo_rds.types.log_type_list.serialize_query(
+        capo_rds.types.log_type_list._serialize_query(
             value["enable_cloudwatch_logs_exports"],
             pairs,
             f"{key_prefix}EnableCloudwatchLogsExports",
@@ -287,7 +287,7 @@ def serialize_query(
     if "processor_features" in value:
         import capo_rds.types.processor_feature_list
 
-        capo_rds.types.processor_feature_list.serialize_query(
+        capo_rds.types.processor_feature_list._serialize_query(
             value["processor_features"], pairs, f"{key_prefix}ProcessorFeatures"
         )
     if "use_default_processor_features" in value:
@@ -321,13 +321,13 @@ def serialize_query(
     if "domain_dns_ips" in value:
         import capo_rds.types.string_list
 
-        capo_rds.types.string_list.serialize_query(
+        capo_rds.types.string_list._serialize_query(
             value["domain_dns_ips"], pairs, f"{key_prefix}DomainDnsIps"
         )
     if "replica_mode" in value:
         import capo_rds.types.replica_mode
 
-        capo_rds.types.replica_mode.serialize_query(
+        capo_rds.types.replica_mode._serialize_query(
             value["replica_mode"], pairs, f"{key_prefix}ReplicaMode"
         )
     if "enable_customer_owned_ip" in value:
@@ -385,7 +385,7 @@ def serialize_query(
     if "additional_storage_volumes" in value:
         import capo_rds.types.additional_storage_volumes_list
 
-        capo_rds.types.additional_storage_volumes_list.serialize_query(
+        capo_rds.types.additional_storage_volumes_list._serialize_query(
             value["additional_storage_volumes"],
             pairs,
             f"{key_prefix}AdditionalStorageVolumes",
@@ -393,7 +393,7 @@ def serialize_query(
     if "tag_specifications" in value:
         import capo_rds.types.tag_specification_list
 
-        capo_rds.types.tag_specification_list.serialize_query(
+        capo_rds.types.tag_specification_list._serialize_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecifications"
         )
     if "db_capacity_reservation_identifier" in value:
@@ -405,7 +405,7 @@ def serialize_query(
         )
 
 
-def redact_sensitive(value: CreateDBInstanceReadReplicaMessage) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDBInstanceReadReplicaMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pre_signed_url" in value:
         out["pre_signed_url"] = "*** Sensitive Data Redacted ***"

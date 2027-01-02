@@ -41,12 +41,12 @@ class ManagedIngressPath(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ManagedIngressPath:
+def _deserialize_aws_json_1_1(data: dict) -> ManagedIngressPath:
     out: ManagedIngressPath = {}  # type: ignore[typeddict-item]
     if data.get("accessType") is not None:
         import capo_ecs.types.access_type
 
-        out["access_type"] = capo_ecs.types.access_type.deserialize_aws_json_1_1(
+        out["access_type"] = capo_ecs.types.access_type._deserialize_aws_json_1_1(
             data["accessType"]
         )
     else:
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedIngressPath:
         import capo_ecs.types.managed_load_balancer
 
         out["load_balancer"] = (
-            capo_ecs.types.managed_load_balancer.deserialize_aws_json_1_1(
+            capo_ecs.types.managed_load_balancer._deserialize_aws_json_1_1(
                 data["loadBalancer"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedIngressPath:
         import capo_ecs.types.managed_security_groups
 
         out["load_balancer_security_groups"] = (
-            capo_ecs.types.managed_security_groups.deserialize_aws_json_1_1(
+            capo_ecs.types.managed_security_groups._deserialize_aws_json_1_1(
                 data["loadBalancerSecurityGroups"]
             )
         )
@@ -77,27 +77,27 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedIngressPath:
         import capo_ecs.types.managed_certificate
 
         out["certificate"] = (
-            capo_ecs.types.managed_certificate.deserialize_aws_json_1_1(
+            capo_ecs.types.managed_certificate._deserialize_aws_json_1_1(
                 data["certificate"]
             )
         )
     if data.get("listener") is not None:
         import capo_ecs.types.managed_listener
 
-        out["listener"] = capo_ecs.types.managed_listener.deserialize_aws_json_1_1(
+        out["listener"] = capo_ecs.types.managed_listener._deserialize_aws_json_1_1(
             data["listener"]
         )
     if data.get("rule") is not None:
         import capo_ecs.types.managed_listener_rule
 
-        out["rule"] = capo_ecs.types.managed_listener_rule.deserialize_aws_json_1_1(
+        out["rule"] = capo_ecs.types.managed_listener_rule._deserialize_aws_json_1_1(
             data["rule"]
         )
     if data.get("targetGroups") is not None:
         import capo_ecs.types.managed_target_groups
 
         out["target_groups"] = (
-            capo_ecs.types.managed_target_groups.deserialize_aws_json_1_1(
+            capo_ecs.types.managed_target_groups._deserialize_aws_json_1_1(
                 data["targetGroups"]
             )
         )

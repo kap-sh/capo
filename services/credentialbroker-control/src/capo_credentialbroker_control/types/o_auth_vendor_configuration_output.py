@@ -84,12 +84,12 @@ OAuthVendorConfigurationOutput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OAuthVendorConfigurationOutput:
+def _deserialize_json(data: dict) -> OAuthVendorConfigurationOutput:
     if data.get("githubConfiguration") is not None:
         import capo_credentialbroker_control.types.github_o_auth_configuration_output
 
         return {
-            "githubConfiguration": capo_credentialbroker_control.types.github_o_auth_configuration_output.deserialize_json(
+            "githubConfiguration": capo_credentialbroker_control.types.github_o_auth_configuration_output._deserialize_json(
                 data["githubConfiguration"]
             )
         }
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> OAuthVendorConfigurationOutput:
         import capo_credentialbroker_control.types.google_o_auth_configuration_output
 
         return {
-            "googleConfiguration": capo_credentialbroker_control.types.google_o_auth_configuration_output.deserialize_json(
+            "googleConfiguration": capo_credentialbroker_control.types.google_o_auth_configuration_output._deserialize_json(
                 data["googleConfiguration"]
             )
         }
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> OAuthVendorConfigurationOutput:
         import capo_credentialbroker_control.types.cognito_o_auth_configuration_output
 
         return {
-            "cognitoConfiguration": capo_credentialbroker_control.types.cognito_o_auth_configuration_output.deserialize_json(
+            "cognitoConfiguration": capo_credentialbroker_control.types.cognito_o_auth_configuration_output._deserialize_json(
                 data["cognitoConfiguration"]
             )
         }
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> OAuthVendorConfigurationOutput:
         import capo_credentialbroker_control.types.microsoft_o_auth_configuration_output
 
         return {
-            "microsoftConfiguration": capo_credentialbroker_control.types.microsoft_o_auth_configuration_output.deserialize_json(
+            "microsoftConfiguration": capo_credentialbroker_control.types.microsoft_o_auth_configuration_output._deserialize_json(
                 data["microsoftConfiguration"]
             )
         }
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> OAuthVendorConfigurationOutput:
         import capo_credentialbroker_control.types.atlassian_o_auth_configuration_output
 
         return {
-            "atlassianConfiguration": capo_credentialbroker_control.types.atlassian_o_auth_configuration_output.deserialize_json(
+            "atlassianConfiguration": capo_credentialbroker_control.types.atlassian_o_auth_configuration_output._deserialize_json(
                 data["atlassianConfiguration"]
             )
         }
@@ -129,7 +129,7 @@ def deserialize_json(data: dict) -> OAuthVendorConfigurationOutput:
         import capo_credentialbroker_control.types.okta_o_auth_configuration_output
 
         return {
-            "oktaConfiguration": capo_credentialbroker_control.types.okta_o_auth_configuration_output.deserialize_json(
+            "oktaConfiguration": capo_credentialbroker_control.types.okta_o_auth_configuration_output._deserialize_json(
                 data["oktaConfiguration"]
             )
         }
@@ -137,7 +137,7 @@ def deserialize_json(data: dict) -> OAuthVendorConfigurationOutput:
         import capo_credentialbroker_control.types.slack_o_auth_configuration_output
 
         return {
-            "slackConfiguration": capo_credentialbroker_control.types.slack_o_auth_configuration_output.deserialize_json(
+            "slackConfiguration": capo_credentialbroker_control.types.slack_o_auth_configuration_output._deserialize_json(
                 data["slackConfiguration"]
             )
         }
@@ -145,7 +145,7 @@ def deserialize_json(data: dict) -> OAuthVendorConfigurationOutput:
         import capo_credentialbroker_control.types.salesforce_o_auth_configuration_output
 
         return {
-            "salesforceConfiguration": capo_credentialbroker_control.types.salesforce_o_auth_configuration_output.deserialize_json(
+            "salesforceConfiguration": capo_credentialbroker_control.types.salesforce_o_auth_configuration_output._deserialize_json(
                 data["salesforceConfiguration"]
             )
         }
@@ -153,7 +153,7 @@ def deserialize_json(data: dict) -> OAuthVendorConfigurationOutput:
         import capo_credentialbroker_control.types.linkedin_o_auth_configuration_output
 
         return {
-            "linkedinConfiguration": capo_credentialbroker_control.types.linkedin_o_auth_configuration_output.deserialize_json(
+            "linkedinConfiguration": capo_credentialbroker_control.types.linkedin_o_auth_configuration_output._deserialize_json(
                 data["linkedinConfiguration"]
             )
         }
@@ -161,7 +161,7 @@ def deserialize_json(data: dict) -> OAuthVendorConfigurationOutput:
         import capo_credentialbroker_control.types.custom_o_auth_configuration_output
 
         return {
-            "customConfiguration": capo_credentialbroker_control.types.custom_o_auth_configuration_output.deserialize_json(
+            "customConfiguration": capo_credentialbroker_control.types.custom_o_auth_configuration_output._deserialize_json(
                 data["customConfiguration"]
             )
         }

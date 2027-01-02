@@ -11,7 +11,7 @@ BatchSegmentJobs: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BatchSegmentJobs:
+def _deserialize_aws_json_1_1(data: list) -> BatchSegmentJobs:
     import capo_personalize.types.batch_segment_job_summary
 
     out: BatchSegmentJobs = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> BatchSegmentJobs:
         if item is None:
             continue
         out.append(
-            capo_personalize.types.batch_segment_job_summary.deserialize_aws_json_1_1(
+            capo_personalize.types.batch_segment_job_summary._deserialize_aws_json_1_1(
                 item
             )
         )

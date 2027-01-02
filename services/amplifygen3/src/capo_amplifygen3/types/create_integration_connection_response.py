@@ -17,7 +17,7 @@ class CreateIntegrationConnectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateIntegrationConnectionResponse:
+def _deserialize_json(data: dict) -> CreateIntegrationConnectionResponse:
     out: CreateIntegrationConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionId") is not None:
         out["connection_id"] = data["ConnectionId"]

@@ -45,26 +45,26 @@ class AgenticRetrieveStreamRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveStreamRequest) -> dict:
+def _serialize_json(value: AgenticRetrieveStreamRequest) -> dict:
     out: dict = {}
     import capo_bedrock_agent_runtime.types.agentic_retrieve_messages
 
     out["messages"] = (
-        capo_bedrock_agent_runtime.types.agentic_retrieve_messages.serialize_json(
+        capo_bedrock_agent_runtime.types.agentic_retrieve_messages._serialize_json(
             value["messages"]
         )
     )
     import capo_bedrock_agent_runtime.types.agentic_retrievers
 
     out["retrievers"] = (
-        capo_bedrock_agent_runtime.types.agentic_retrievers.serialize_json(
+        capo_bedrock_agent_runtime.types.agentic_retrievers._serialize_json(
             value["retrievers"]
         )
     )
     import capo_bedrock_agent_runtime.types.agentic_retrieve_configuration
 
     out["agenticRetrieveConfiguration"] = (
-        capo_bedrock_agent_runtime.types.agentic_retrieve_configuration.serialize_json(
+        capo_bedrock_agent_runtime.types.agentic_retrieve_configuration._serialize_json(
             value["agentic_retrieve_configuration"]
         )
     )
@@ -72,7 +72,7 @@ def serialize_json(value: AgenticRetrieveStreamRequest) -> dict:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_policy_configuration
 
         out["policyConfiguration"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_policy_configuration.serialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_policy_configuration._serialize_json(
                 value["policy_configuration"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_json(value: AgenticRetrieveStreamRequest) -> dict:
         import capo_bedrock_agent_runtime.types.user_context
 
         out["userContext"] = (
-            capo_bedrock_agent_runtime.types.user_context.serialize_json(
+            capo_bedrock_agent_runtime.types.user_context._serialize_json(
                 value["user_context"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_json(value: AgenticRetrieveStreamRequest) -> dict:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_memory_configuration
 
         out["memoryConfiguration"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_memory_configuration.serialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_memory_configuration._serialize_json(
                 value["memory_configuration"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_json(value: AgenticRetrieveStreamRequest) -> dict:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_instruction_configuration
 
         out["retrievalInstructionConfiguration"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_instruction_configuration.serialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_instruction_configuration._serialize_json(
                 value["retrieval_instruction_configuration"]
             )
         )
@@ -107,13 +107,13 @@ def serialize_json(value: AgenticRetrieveStreamRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: AgenticRetrieveStreamRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AgenticRetrieveStreamRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "messages" in value:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_messages
 
         out["messages"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_messages.redact_sensitive(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_messages._redact_sensitive(
                 value["messages"]
             )
         )
@@ -121,7 +121,7 @@ def redact_sensitive(value: AgenticRetrieveStreamRequest) -> dict[str, Any]:
         import capo_bedrock_agent_runtime.types.agentic_retrievers
 
         out["retrievers"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrievers.redact_sensitive(
+            capo_bedrock_agent_runtime.types.agentic_retrievers._redact_sensitive(
                 value["retrievers"]
             )
         )

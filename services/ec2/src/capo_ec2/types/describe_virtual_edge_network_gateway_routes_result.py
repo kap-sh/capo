@@ -21,7 +21,9 @@ class DescribeVirtualEdgeNetworkGatewayRoutesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeVirtualEdgeNetworkGatewayRoutesResult:
+def _deserialize_ec2_query(
+    el: Element,
+) -> DescribeVirtualEdgeNetworkGatewayRoutesResult:
     out: DescribeVirtualEdgeNetworkGatewayRoutesResult = {}  # type: ignore[typeddict-item]
     child_virtual_edge_network_gateway_routes = el.find(
         "virtualEdgeNetworkGatewayRouteSet"
@@ -30,7 +32,7 @@ def deserialize_ec2_query(el: Element) -> DescribeVirtualEdgeNetworkGatewayRoute
         import capo_ec2.types.virtual_edge_network_gateway_route_list
 
         out["virtual_edge_network_gateway_routes"] = (
-            capo_ec2.types.virtual_edge_network_gateway_route_list.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_gateway_route_list._deserialize_ec2_query(
                 child_virtual_edge_network_gateway_routes
             )
         )

@@ -45,7 +45,7 @@ class ListEventsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListEventsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListEventsInput) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     out["actorId"] = value["actor_id"]
@@ -54,7 +54,7 @@ def serialize_aws_json_1_0(value: ListEventsInput) -> dict:
         import capo_opensearchmemory.types.event_timestamp
 
         out["eventTimestampBefore"] = (
-            capo_opensearchmemory.types.event_timestamp.serialize_aws_json_1_0(
+            capo_opensearchmemory.types.event_timestamp._serialize_aws_json_1_0(
                 value["event_timestamp_before"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_0(value: ListEventsInput) -> dict:
         import capo_opensearchmemory.types.event_timestamp
 
         out["eventTimestampAfter"] = (
-            capo_opensearchmemory.types.event_timestamp.serialize_aws_json_1_0(
+            capo_opensearchmemory.types.event_timestamp._serialize_aws_json_1_0(
                 value["event_timestamp_after"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_aws_json_1_0(value: ListEventsInput) -> dict:
         import capo_opensearchmemory.types.sort_order
 
         out["sortOrder"] = (
-            capo_opensearchmemory.types.sort_order.serialize_aws_json_1_0(
+            capo_opensearchmemory.types.sort_order._serialize_aws_json_1_0(
                 value["sort_order"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_aws_json_1_0(value: ListEventsInput) -> dict:
         import capo_opensearchmemory.types.metadata_map
 
         out["metadataFilters"] = (
-            capo_opensearchmemory.types.metadata_map.serialize_aws_json_1_0(
+            capo_opensearchmemory.types.metadata_map._serialize_aws_json_1_0(
                 value["metadata_filters"]
             )
         )

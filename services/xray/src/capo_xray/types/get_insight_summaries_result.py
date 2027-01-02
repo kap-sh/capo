@@ -19,13 +19,13 @@ class GetInsightSummariesResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetInsightSummariesResult:
+def _deserialize_json(data: dict) -> GetInsightSummariesResult:
     out: GetInsightSummariesResult = {}  # type: ignore[typeddict-item]
     if data.get("InsightSummaries") is not None:
         import capo_xray.types.insight_summary_list
 
         out["insight_summaries"] = (
-            capo_xray.types.insight_summary_list.deserialize_json(
+            capo_xray.types.insight_summary_list._deserialize_json(
                 data["InsightSummaries"]
             )
         )

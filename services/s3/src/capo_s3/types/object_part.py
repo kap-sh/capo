@@ -53,7 +53,7 @@ class ObjectPart(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ObjectPart:
+def _deserialize_xml(el: Element) -> ObjectPart:
     out: ObjectPart = {}  # type: ignore[typeddict-item]
     child_part_number = el.find("PartNumber")
     if child_part_number is not None:

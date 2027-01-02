@@ -19,7 +19,7 @@ SchemaDefinition: TypeAlias = SchemaDefinitionCedarJsonMember | UnknownUnionMemb
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SchemaDefinition) -> dict:
+def _serialize_aws_json_1_0(value: SchemaDefinition) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SchemaDefinition: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_aws_json_1_0(value: SchemaDefinition) -> dict:
         raise SerializationError("SchemaDefinition: no variant present")
 
 
-def redact_sensitive(value: SchemaDefinition) -> dict[str, Any]:
+def _redact_sensitive(value: SchemaDefinition) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "cedarJson" in value:
         out["cedarJson"] = "*** Sensitive Data Redacted ***"

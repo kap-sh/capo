@@ -14,7 +14,7 @@ class RefreshTrustedAdvisorCheckRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RefreshTrustedAdvisorCheckRequest) -> dict:
+def _serialize_aws_json_1_1(value: RefreshTrustedAdvisorCheckRequest) -> dict:
     out: dict = {}
     out["checkId"] = value["check_id"]
     return out

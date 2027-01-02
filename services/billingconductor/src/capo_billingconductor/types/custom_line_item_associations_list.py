@@ -11,5 +11,5 @@ CustomLineItemAssociationsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomLineItemAssociationsList) -> list:
+def _serialize_json(value: CustomLineItemAssociationsList) -> list:
     return list(value)

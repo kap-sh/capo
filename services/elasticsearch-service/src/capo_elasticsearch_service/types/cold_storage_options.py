@@ -14,13 +14,13 @@ class ColdStorageOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColdStorageOptions) -> dict:
+def _serialize_json(value: ColdStorageOptions) -> dict:
     out: dict = {}
     out["Enabled"] = value["enabled"]
     return out
 
 
-def deserialize_json(data: dict) -> ColdStorageOptions:
+def _deserialize_json(data: dict) -> ColdStorageOptions:
     out: ColdStorageOptions = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]

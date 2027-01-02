@@ -14,7 +14,7 @@ class DeleteDatasetGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteDatasetGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteDatasetGroupRequest) -> dict:
     out: dict = {}
     out["DatasetGroupArn"] = value["dataset_group_arn"]
     return out

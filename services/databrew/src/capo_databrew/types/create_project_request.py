@@ -28,7 +28,7 @@ class CreateProjectRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProjectRequest) -> dict:
+def _serialize_json(value: CreateProjectRequest) -> dict:
     out: dict = {}
     out["DatasetName"] = value["dataset_name"]
     out["Name"] = value["name"]
@@ -36,10 +36,10 @@ def serialize_json(value: CreateProjectRequest) -> dict:
     if "sample" in value:
         import capo_databrew.types.sample
 
-        out["Sample"] = capo_databrew.types.sample.serialize_json(value["sample"])
+        out["Sample"] = capo_databrew.types.sample._serialize_json(value["sample"])
     out["RoleArn"] = value["role_arn"]
     if "tags" in value:
         import capo_databrew.types.tag_map
 
-        out["Tags"] = capo_databrew.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_databrew.types.tag_map._serialize_json(value["tags"])
     return out

@@ -19,14 +19,14 @@ class AssociateIamInstanceProfileRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: AssociateIamInstanceProfileRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "iam_instance_profile" in value:
         import capo_ec2.types.iam_instance_profile_specification
 
-        capo_ec2.types.iam_instance_profile_specification.serialize_ec2_query(
+        capo_ec2.types.iam_instance_profile_specification._serialize_ec2_query(
             value["iam_instance_profile"], pairs, f"{key_prefix}IamInstanceProfile"
         )
     if "instance_id" in value:

@@ -17,13 +17,15 @@ class ListOntologyInductionsResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListOntologyInductionsResponse:
+def _deserialize_cbor(data: dict) -> ListOntologyInductionsResponse:
     out: ListOntologyInductionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_context.types.ontology_induction_summaries
 
-        out["items"] = capo_context.types.ontology_induction_summaries.deserialize_cbor(
-            data["items"]
+        out["items"] = (
+            capo_context.types.ontology_induction_summaries._deserialize_cbor(
+                data["items"]
+            )
         )
     else:
         out["items"] = []

@@ -25,12 +25,12 @@ class DataSourceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DataSourceConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: DataSourceConfiguration) -> dict:
     out: dict = {}
     import capo_timestream_write.types.data_source_s3_configuration
 
     out["DataSourceS3Configuration"] = (
-        capo_timestream_write.types.data_source_s3_configuration.serialize_aws_json_1_0(
+        capo_timestream_write.types.data_source_s3_configuration._serialize_aws_json_1_0(
             value["data_source_s3_configuration"]
         )
     )
@@ -38,27 +38,27 @@ def serialize_aws_json_1_0(value: DataSourceConfiguration) -> dict:
         import capo_timestream_write.types.csv_configuration
 
         out["CsvConfiguration"] = (
-            capo_timestream_write.types.csv_configuration.serialize_aws_json_1_0(
+            capo_timestream_write.types.csv_configuration._serialize_aws_json_1_0(
                 value["csv_configuration"]
             )
         )
     import capo_timestream_write.types.batch_load_data_format
 
     out["DataFormat"] = (
-        capo_timestream_write.types.batch_load_data_format.serialize_aws_json_1_0(
+        capo_timestream_write.types.batch_load_data_format._serialize_aws_json_1_0(
             value["data_format"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DataSourceConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> DataSourceConfiguration:
     out: DataSourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DataSourceS3Configuration") is not None:
         import capo_timestream_write.types.data_source_s3_configuration
 
         out["data_source_s3_configuration"] = (
-            capo_timestream_write.types.data_source_s3_configuration.deserialize_aws_json_1_0(
+            capo_timestream_write.types.data_source_s3_configuration._deserialize_aws_json_1_0(
                 data["DataSourceS3Configuration"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_0(data: dict) -> DataSourceConfiguration:
         import capo_timestream_write.types.csv_configuration
 
         out["csv_configuration"] = (
-            capo_timestream_write.types.csv_configuration.deserialize_aws_json_1_0(
+            capo_timestream_write.types.csv_configuration._deserialize_aws_json_1_0(
                 data["CsvConfiguration"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_0(data: dict) -> DataSourceConfiguration:
         import capo_timestream_write.types.batch_load_data_format
 
         out["data_format"] = (
-            capo_timestream_write.types.batch_load_data_format.deserialize_aws_json_1_0(
+            capo_timestream_write.types.batch_load_data_format._deserialize_aws_json_1_0(
                 data["DataFormat"]
             )
         )

@@ -21,13 +21,13 @@ class DescribeFleetDeploymentOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeFleetDeploymentOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeFleetDeploymentOutput:
     out: DescribeFleetDeploymentOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetDeployment") is not None:
         import capo_gamelift.types.fleet_deployment
 
         out["fleet_deployment"] = (
-            capo_gamelift.types.fleet_deployment.deserialize_aws_json_1_1(
+            capo_gamelift.types.fleet_deployment._deserialize_aws_json_1_1(
                 data["FleetDeployment"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFleetDeploymentOutput:
         import capo_gamelift.types.locational_deployments
 
         out["locational_deployments"] = (
-            capo_gamelift.types.locational_deployments.deserialize_aws_json_1_1(
+            capo_gamelift.types.locational_deployments._deserialize_aws_json_1_1(
                 data["LocationalDeployments"]
             )
         )
@@ -43,19 +43,21 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFleetDeploymentOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeFleetDeploymentOutput:
+def _deserialize_cbor(data: dict) -> DescribeFleetDeploymentOutput:
     out: DescribeFleetDeploymentOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetDeployment") is not None:
         import capo_gamelift.types.fleet_deployment
 
-        out["fleet_deployment"] = capo_gamelift.types.fleet_deployment.deserialize_cbor(
-            data["FleetDeployment"]
+        out["fleet_deployment"] = (
+            capo_gamelift.types.fleet_deployment._deserialize_cbor(
+                data["FleetDeployment"]
+            )
         )
     if data.get("LocationalDeployments") is not None:
         import capo_gamelift.types.locational_deployments
 
         out["locational_deployments"] = (
-            capo_gamelift.types.locational_deployments.deserialize_cbor(
+            capo_gamelift.types.locational_deployments._deserialize_cbor(
                 data["LocationalDeployments"]
             )
         )

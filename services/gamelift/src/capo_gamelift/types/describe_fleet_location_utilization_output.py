@@ -16,13 +16,13 @@ class DescribeFleetLocationUtilizationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeFleetLocationUtilizationOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeFleetLocationUtilizationOutput:
     out: DescribeFleetLocationUtilizationOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetUtilization") is not None:
         import capo_gamelift.types.fleet_utilization
 
         out["fleet_utilization"] = (
-            capo_gamelift.types.fleet_utilization.deserialize_aws_json_1_1(
+            capo_gamelift.types.fleet_utilization._deserialize_aws_json_1_1(
                 data["FleetUtilization"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFleetLocationUtilizationOutp
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeFleetLocationUtilizationOutput:
+def _deserialize_cbor(data: dict) -> DescribeFleetLocationUtilizationOutput:
     out: DescribeFleetLocationUtilizationOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetUtilization") is not None:
         import capo_gamelift.types.fleet_utilization
 
         out["fleet_utilization"] = (
-            capo_gamelift.types.fleet_utilization.deserialize_cbor(
+            capo_gamelift.types.fleet_utilization._deserialize_cbor(
                 data["FleetUtilization"]
             )
         )

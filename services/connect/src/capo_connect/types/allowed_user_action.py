@@ -9,9 +9,9 @@ AllowedUserAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AllowedUserAction) -> str:
+def _serialize_json(value: AllowedUserAction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AllowedUserAction:
+def _deserialize_json(data: str) -> AllowedUserAction:
     return cast(AllowedUserAction, data)

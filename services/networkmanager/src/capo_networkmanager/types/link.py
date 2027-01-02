@@ -48,7 +48,7 @@ class Link(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Link:
+def _deserialize_json(data: dict) -> Link:
     out: Link = {}  # type: ignore[typeddict-item]
     if data.get("LinkId") is not None:
         out["link_id"] = data["LinkId"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> Link:
     if data.get("Bandwidth") is not None:
         import capo_networkmanager.types.bandwidth
 
-        out["bandwidth"] = capo_networkmanager.types.bandwidth.deserialize_json(
+        out["bandwidth"] = capo_networkmanager.types.bandwidth._deserialize_json(
             data["Bandwidth"]
         )
     if data.get("Provider") is not None:
@@ -73,17 +73,17 @@ def deserialize_json(data: dict) -> Link:
     if data.get("CreatedAt") is not None:
         import capo_networkmanager.types.date_time
 
-        out["created_at"] = capo_networkmanager.types.date_time.deserialize_json(
+        out["created_at"] = capo_networkmanager.types.date_time._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("State") is not None:
         import capo_networkmanager.types.link_state
 
-        out["state"] = capo_networkmanager.types.link_state.deserialize_json(
+        out["state"] = capo_networkmanager.types.link_state._deserialize_json(
             data["State"]
         )
     if data.get("Tags") is not None:
         import capo_networkmanager.types.tag_list
 
-        out["tags"] = capo_networkmanager.types.tag_list.deserialize_json(data["Tags"])
+        out["tags"] = capo_networkmanager.types.tag_list._deserialize_json(data["Tags"])
     return out

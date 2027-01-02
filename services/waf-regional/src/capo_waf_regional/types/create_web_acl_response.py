@@ -17,12 +17,12 @@ class CreateWebACLResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateWebACLResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateWebACLResponse:
     out: CreateWebACLResponse = {}  # type: ignore[typeddict-item]
     if data.get("WebACL") is not None:
         import capo_waf_regional.types.web_acl
 
-        out["web_acl"] = capo_waf_regional.types.web_acl.deserialize_aws_json_1_1(
+        out["web_acl"] = capo_waf_regional.types.web_acl._deserialize_aws_json_1_1(
             data["WebACL"]
         )
     if data.get("ChangeToken") is not None:

@@ -26,7 +26,7 @@ class MediaInsightsPipelineConfigurationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MediaInsightsPipelineConfigurationSummary:
+def _deserialize_json(data: dict) -> MediaInsightsPipelineConfigurationSummary:
     out: MediaInsightsPipelineConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("MediaInsightsPipelineConfigurationName") is not None:
         out["media_insights_pipeline_configuration_name"] = data[
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> MediaInsightsPipelineConfigurationSummary:
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: MediaInsightsPipelineConfigurationSummary,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

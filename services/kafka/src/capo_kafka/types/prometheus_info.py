@@ -17,35 +17,35 @@ class PrometheusInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrometheusInfo) -> dict:
+def _serialize_json(value: PrometheusInfo) -> dict:
     out: dict = {}
     if "jmx_exporter" in value:
         import capo_kafka.types.jmx_exporter_info
 
-        out["jmxExporter"] = capo_kafka.types.jmx_exporter_info.serialize_json(
+        out["jmxExporter"] = capo_kafka.types.jmx_exporter_info._serialize_json(
             value["jmx_exporter"]
         )
     if "node_exporter" in value:
         import capo_kafka.types.node_exporter_info
 
-        out["nodeExporter"] = capo_kafka.types.node_exporter_info.serialize_json(
+        out["nodeExporter"] = capo_kafka.types.node_exporter_info._serialize_json(
             value["node_exporter"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> PrometheusInfo:
+def _deserialize_json(data: dict) -> PrometheusInfo:
     out: PrometheusInfo = {}  # type: ignore[typeddict-item]
     if data.get("jmxExporter") is not None:
         import capo_kafka.types.jmx_exporter_info
 
-        out["jmx_exporter"] = capo_kafka.types.jmx_exporter_info.deserialize_json(
+        out["jmx_exporter"] = capo_kafka.types.jmx_exporter_info._deserialize_json(
             data["jmxExporter"]
         )
     if data.get("nodeExporter") is not None:
         import capo_kafka.types.node_exporter_info
 
-        out["node_exporter"] = capo_kafka.types.node_exporter_info.deserialize_json(
+        out["node_exporter"] = capo_kafka.types.node_exporter_info._deserialize_json(
             data["nodeExporter"]
         )
     return out

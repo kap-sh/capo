@@ -48,15 +48,15 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation.from_xml(
+            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -68,7 +68,7 @@ def handle_response(
 ) -> (
     capo_cloudfront.types.list_connection_functions_result.ListConnectionFunctionsResult
 ):
-    out: capo_cloudfront.types.list_connection_functions_result.ListConnectionFunctionsResult = capo_cloudfront.types.list_connection_functions_result.deserialize_xml(
+    out: capo_cloudfront.types.list_connection_functions_result.ListConnectionFunctionsResult = capo_cloudfront.types.list_connection_functions_result._deserialize_xml(
         fromstring(response.read())
     )
     return out
@@ -79,7 +79,7 @@ async def async_handle_response(
 ) -> (
     capo_cloudfront.types.list_connection_functions_result.ListConnectionFunctionsResult
 ):
-    out: capo_cloudfront.types.list_connection_functions_result.ListConnectionFunctionsResult = capo_cloudfront.types.list_connection_functions_result.deserialize_xml(
+    out: capo_cloudfront.types.list_connection_functions_result.ListConnectionFunctionsResult = capo_cloudfront.types.list_connection_functions_result._deserialize_xml(
         fromstring(await response.aread())
     )
     return out
@@ -136,7 +136,7 @@ def build_request(
     if "max_items" in input_:
         SubElement(root, "MaxItems").text = str(input_["max_items"])
     if "stage" in input_:
-        capo_cloudfront.types.function_stage.serialize_xml(
+        capo_cloudfront.types.function_stage._serialize_xml(
             input_["stage"], root, "Stage"
         )
     body: bytes | None = tostring(root)

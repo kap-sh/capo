@@ -49,27 +49,29 @@ class GlobalSecondaryIndexDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GlobalSecondaryIndexDescription:
+def _deserialize_aws_json_1_0(data: dict) -> GlobalSecondaryIndexDescription:
     out: GlobalSecondaryIndexDescription = {}  # type: ignore[typeddict-item]
     if data.get("IndexName") is not None:
         out["index_name"] = data["IndexName"]
     if data.get("KeySchema") is not None:
         import capo_dynamodb.types.key_schema
 
-        out["key_schema"] = capo_dynamodb.types.key_schema.deserialize_aws_json_1_0(
+        out["key_schema"] = capo_dynamodb.types.key_schema._deserialize_aws_json_1_0(
             data["KeySchema"]
         )
     if data.get("Projection") is not None:
         import capo_dynamodb.types.projection
 
-        out["projection"] = capo_dynamodb.types.projection.deserialize_aws_json_1_0(
+        out["projection"] = capo_dynamodb.types.projection._deserialize_aws_json_1_0(
             data["Projection"]
         )
     if data.get("IndexStatus") is not None:
         import capo_dynamodb.types.index_status
 
-        out["index_status"] = capo_dynamodb.types.index_status.deserialize_aws_json_1_0(
-            data["IndexStatus"]
+        out["index_status"] = (
+            capo_dynamodb.types.index_status._deserialize_aws_json_1_0(
+                data["IndexStatus"]
+            )
         )
     if data.get("Backfilling") is not None:
         out["backfilling"] = data["Backfilling"]
@@ -77,7 +79,7 @@ def deserialize_aws_json_1_0(data: dict) -> GlobalSecondaryIndexDescription:
         import capo_dynamodb.types.provisioned_throughput_description
 
         out["provisioned_throughput"] = (
-            capo_dynamodb.types.provisioned_throughput_description.deserialize_aws_json_1_0(
+            capo_dynamodb.types.provisioned_throughput_description._deserialize_aws_json_1_0(
                 data["ProvisionedThroughput"]
             )
         )
@@ -91,7 +93,7 @@ def deserialize_aws_json_1_0(data: dict) -> GlobalSecondaryIndexDescription:
         import capo_dynamodb.types.on_demand_throughput
 
         out["on_demand_throughput"] = (
-            capo_dynamodb.types.on_demand_throughput.deserialize_aws_json_1_0(
+            capo_dynamodb.types.on_demand_throughput._deserialize_aws_json_1_0(
                 data["OnDemandThroughput"]
             )
         )
@@ -99,7 +101,7 @@ def deserialize_aws_json_1_0(data: dict) -> GlobalSecondaryIndexDescription:
         import capo_dynamodb.types.global_secondary_index_warm_throughput_description
 
         out["warm_throughput"] = (
-            capo_dynamodb.types.global_secondary_index_warm_throughput_description.deserialize_aws_json_1_0(
+            capo_dynamodb.types.global_secondary_index_warm_throughput_description._deserialize_aws_json_1_0(
                 data["WarmThroughput"]
             )
         )

@@ -44,7 +44,7 @@ class NotebookSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NotebookSummary:
+def _deserialize_json(data: dict) -> NotebookSummary:
     out: NotebookSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> NotebookSummary:
     if data.get("status") is not None:
         import capo_datazone.types.notebook_status
 
-        out["status"] = capo_datazone.types.notebook_status.deserialize_json(
+        out["status"] = capo_datazone.types.notebook_status._deserialize_json(
             data["status"]
         )
     else:
@@ -77,13 +77,13 @@ def deserialize_json(data: dict) -> NotebookSummary:
     if data.get("type") is not None:
         import capo_datazone.types.notebook_type
 
-        out["type"] = capo_datazone.types.notebook_type.deserialize_json(data["type"])
+        out["type"] = capo_datazone.types.notebook_type._deserialize_json(data["type"])
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     if data.get("createdBy") is not None:
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> NotebookSummary:
     if data.get("updatedAt") is not None:
         import capo_datazone.types.updated_at
 
-        out["updated_at"] = capo_datazone.types.updated_at.deserialize_json(
+        out["updated_at"] = capo_datazone.types.updated_at._deserialize_json(
             data["updatedAt"]
         )
     if data.get("updatedBy") is not None:
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> NotebookSummary:
     return out
 
 
-def redact_sensitive(value: NotebookSummary) -> dict[str, Any]:
+def _redact_sensitive(value: NotebookSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

@@ -17,12 +17,12 @@ class GrantItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GrantItem:
+def _deserialize_aws_json_1_1(data: dict) -> GrantItem:
     out: GrantItem = {}  # type: ignore[typeddict-item]
     if data.get("GrantType") is not None:
         import capo_sso_admin.types.grant_type
 
-        out["grant_type"] = capo_sso_admin.types.grant_type.deserialize_aws_json_1_1(
+        out["grant_type"] = capo_sso_admin.types.grant_type._deserialize_aws_json_1_1(
             data["GrantType"]
         )
     else:
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> GrantItem:
     if data.get("Grant") is not None:
         import capo_sso_admin.types.grant
 
-        out["grant"] = capo_sso_admin.types.grant.deserialize_aws_json_1_1(
+        out["grant"] = capo_sso_admin.types.grant._deserialize_aws_json_1_1(
             data["Grant"]
         )
     else:

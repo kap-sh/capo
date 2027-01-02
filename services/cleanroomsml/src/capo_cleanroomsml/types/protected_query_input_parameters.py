@@ -23,12 +23,12 @@ class ProtectedQueryInputParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProtectedQueryInputParameters) -> dict:
+def _serialize_json(value: ProtectedQueryInputParameters) -> dict:
     out: dict = {}
     import capo_cleanroomsml.types.protected_query_sql_parameters
 
     out["sqlParameters"] = (
-        capo_cleanroomsml.types.protected_query_sql_parameters.serialize_json(
+        capo_cleanroomsml.types.protected_query_sql_parameters._serialize_json(
             value["sql_parameters"]
         )
     )
@@ -36,25 +36,25 @@ def serialize_json(value: ProtectedQueryInputParameters) -> dict:
         import capo_cleanroomsml.types.compute_configuration
 
         out["computeConfiguration"] = (
-            capo_cleanroomsml.types.compute_configuration.serialize_json(
+            capo_cleanroomsml.types.compute_configuration._serialize_json(
                 value["compute_configuration"]
             )
         )
     import capo_cleanroomsml.types.result_format
 
-    out["resultFormat"] = capo_cleanroomsml.types.result_format.serialize_json(
+    out["resultFormat"] = capo_cleanroomsml.types.result_format._serialize_json(
         value.get("result_format", "CSV")
     )
     return out
 
 
-def deserialize_json(data: dict) -> ProtectedQueryInputParameters:
+def _deserialize_json(data: dict) -> ProtectedQueryInputParameters:
     out: ProtectedQueryInputParameters = {}  # type: ignore[typeddict-item]
     if data.get("sqlParameters") is not None:
         import capo_cleanroomsml.types.protected_query_sql_parameters
 
         out["sql_parameters"] = (
-            capo_cleanroomsml.types.protected_query_sql_parameters.deserialize_json(
+            capo_cleanroomsml.types.protected_query_sql_parameters._deserialize_json(
                 data["sqlParameters"]
             )
         )
@@ -66,14 +66,14 @@ def deserialize_json(data: dict) -> ProtectedQueryInputParameters:
         import capo_cleanroomsml.types.compute_configuration
 
         out["compute_configuration"] = (
-            capo_cleanroomsml.types.compute_configuration.deserialize_json(
+            capo_cleanroomsml.types.compute_configuration._deserialize_json(
                 data["computeConfiguration"]
             )
         )
     if data.get("resultFormat") is not None:
         import capo_cleanroomsml.types.result_format
 
-        out["result_format"] = capo_cleanroomsml.types.result_format.deserialize_json(
+        out["result_format"] = capo_cleanroomsml.types.result_format._deserialize_json(
             data["resultFormat"]
         )
     else:
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> ProtectedQueryInputParameters:
     return out
 
 
-def redact_sensitive(value: ProtectedQueryInputParameters) -> dict[str, Any]:
+def _redact_sensitive(value: ProtectedQueryInputParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sql_parameters" in value:
         out["sql_parameters"] = "*** Sensitive Data Redacted ***"

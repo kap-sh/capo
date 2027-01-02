@@ -11,12 +11,12 @@ AgentSpaceSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AgentSpaceSummaryList:
+def _deserialize_json(data: list) -> AgentSpaceSummaryList:
     import capo_securityagent.types.agent_space_summary
 
     out: AgentSpaceSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityagent.types.agent_space_summary.deserialize_json(item))
+        out.append(capo_securityagent.types.agent_space_summary._deserialize_json(item))
     return out

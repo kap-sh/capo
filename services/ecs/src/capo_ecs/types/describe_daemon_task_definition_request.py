@@ -14,7 +14,7 @@ class DescribeDaemonTaskDefinitionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDaemonTaskDefinitionRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeDaemonTaskDefinitionRequest) -> dict:
     out: dict = {}
     out["daemonTaskDefinition"] = value["daemon_task_definition"]
     return out

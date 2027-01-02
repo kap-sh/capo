@@ -29,7 +29,7 @@ class QueryGenerationTable(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryGenerationTable) -> dict:
+def _serialize_json(value: QueryGenerationTable) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -37,21 +37,21 @@ def serialize_json(value: QueryGenerationTable) -> dict:
     if "inclusion" in value:
         import capo_bedrock_agent.types.include_exclude
 
-        out["inclusion"] = capo_bedrock_agent.types.include_exclude.serialize_json(
+        out["inclusion"] = capo_bedrock_agent.types.include_exclude._serialize_json(
             value["inclusion"]
         )
     if "columns" in value:
         import capo_bedrock_agent.types.query_generation_columns
 
         out["columns"] = (
-            capo_bedrock_agent.types.query_generation_columns.serialize_json(
+            capo_bedrock_agent.types.query_generation_columns._serialize_json(
                 value["columns"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> QueryGenerationTable:
+def _deserialize_json(data: dict) -> QueryGenerationTable:
     out: QueryGenerationTable = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -62,14 +62,14 @@ def deserialize_json(data: dict) -> QueryGenerationTable:
     if data.get("inclusion") is not None:
         import capo_bedrock_agent.types.include_exclude
 
-        out["inclusion"] = capo_bedrock_agent.types.include_exclude.deserialize_json(
+        out["inclusion"] = capo_bedrock_agent.types.include_exclude._deserialize_json(
             data["inclusion"]
         )
     if data.get("columns") is not None:
         import capo_bedrock_agent.types.query_generation_columns
 
         out["columns"] = (
-            capo_bedrock_agent.types.query_generation_columns.deserialize_json(
+            capo_bedrock_agent.types.query_generation_columns._deserialize_json(
                 data["columns"]
             )
         )

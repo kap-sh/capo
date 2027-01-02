@@ -21,13 +21,13 @@ class TestRepositoryTriggersOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TestRepositoryTriggersOutput:
+def _deserialize_aws_json_1_1(data: dict) -> TestRepositoryTriggersOutput:
     out: TestRepositoryTriggersOutput = {}  # type: ignore[typeddict-item]
     if data.get("successfulExecutions") is not None:
         import capo_codecommit.types.repository_trigger_name_list
 
         out["successful_executions"] = (
-            capo_codecommit.types.repository_trigger_name_list.deserialize_aws_json_1_1(
+            capo_codecommit.types.repository_trigger_name_list._deserialize_aws_json_1_1(
                 data["successfulExecutions"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> TestRepositoryTriggersOutput:
         import capo_codecommit.types.repository_trigger_execution_failure_list
 
         out["failed_executions"] = (
-            capo_codecommit.types.repository_trigger_execution_failure_list.deserialize_aws_json_1_1(
+            capo_codecommit.types.repository_trigger_execution_failure_list._deserialize_aws_json_1_1(
                 data["failedExecutions"]
             )
         )

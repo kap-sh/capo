@@ -16,7 +16,7 @@ class ImageConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageConfigurationInput) -> dict:
+def _serialize_json(value: ImageConfigurationInput) -> dict:
     out: dict = {}
     if "image_uri" in value:
         out["imageUri"] = value["image_uri"]

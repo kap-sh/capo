@@ -26,6 +26,6 @@ class ListUserGroupsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListUserGroupsRequest) -> dict:
+def _serialize_json(value: ListUserGroupsRequest) -> dict:
     out: dict = {}
     return out

@@ -11,21 +11,21 @@ AcceleratorTypes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AcceleratorTypes) -> list:
+def _serialize_json(value: AcceleratorTypes) -> list:
     import capo_deadline.types.accelerator_type
 
     out: list = []
     for item in value:
-        out.append(capo_deadline.types.accelerator_type.serialize_json(item))
+        out.append(capo_deadline.types.accelerator_type._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> AcceleratorTypes:
+def _deserialize_json(data: list) -> AcceleratorTypes:
     import capo_deadline.types.accelerator_type
 
     out: AcceleratorTypes = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_deadline.types.accelerator_type.deserialize_json(item))
+        out.append(capo_deadline.types.accelerator_type._deserialize_json(item))
     return out

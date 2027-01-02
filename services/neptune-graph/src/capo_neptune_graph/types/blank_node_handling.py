@@ -6,5 +6,5 @@ BlankNodeHandling: TypeAlias = Literal["convertToIri",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BlankNodeHandling) -> str:
+def _serialize_json(value: BlankNodeHandling) -> str:
     return value

@@ -23,7 +23,7 @@ class GeospatialNullSymbolStyle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialNullSymbolStyle) -> dict:
+def _serialize_json(value: GeospatialNullSymbolStyle) -> dict:
     out: dict = {}
     if "fill_color" in value:
         out["FillColor"] = value["fill_color"]
@@ -42,7 +42,7 @@ def serialize_json(value: GeospatialNullSymbolStyle) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GeospatialNullSymbolStyle:
+def _deserialize_json(data: dict) -> GeospatialNullSymbolStyle:
     out: GeospatialNullSymbolStyle = {}  # type: ignore[typeddict-item]
     if data.get("FillColor") is not None:
         out["fill_color"] = data["FillColor"]

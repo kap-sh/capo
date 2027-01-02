@@ -20,7 +20,7 @@ class ListPartnerEventSourceAccountsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPartnerEventSourceAccountsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListPartnerEventSourceAccountsRequest) -> dict:
     out: dict = {}
     out["EventSourceName"] = value["event_source_name"]
     if "next_token" in value:

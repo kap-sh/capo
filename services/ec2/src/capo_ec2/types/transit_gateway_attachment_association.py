@@ -23,7 +23,7 @@ class TransitGatewayAttachmentAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayAttachmentAssociation:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayAttachmentAssociation:
     out: TransitGatewayAttachmentAssociation = {}  # type: ignore[typeddict-item]
     child_transit_gateway_route_table_id = el.find("transitGatewayRouteTableId")
     if child_transit_gateway_route_table_id is not None:
@@ -40,7 +40,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayAttachmentAssociation:
         import capo_ec2.types.transit_gateway_association_state
 
         out["state"] = (
-            capo_ec2.types.transit_gateway_association_state.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_association_state._deserialize_ec2_query(
                 child_state
             )
         )

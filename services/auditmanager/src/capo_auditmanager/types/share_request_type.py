@@ -9,5 +9,5 @@ ShareRequestType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ShareRequestType) -> str:
+def _serialize_json(value: ShareRequestType) -> str:
     return value

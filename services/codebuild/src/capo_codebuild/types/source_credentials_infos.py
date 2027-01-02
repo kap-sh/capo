@@ -11,7 +11,7 @@ SourceCredentialsInfos: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SourceCredentialsInfos:
+def _deserialize_aws_json_1_1(data: list) -> SourceCredentialsInfos:
     import capo_codebuild.types.source_credentials_info
 
     out: SourceCredentialsInfos = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> SourceCredentialsInfos:
         if item is None:
             continue
         out.append(
-            capo_codebuild.types.source_credentials_info.deserialize_aws_json_1_1(item)
+            capo_codebuild.types.source_credentials_info._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> SourceCredentialsInfos:
+def _deserialize_cbor(data: list) -> SourceCredentialsInfos:
     import capo_codebuild.types.source_credentials_info
 
     out: SourceCredentialsInfos = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codebuild.types.source_credentials_info.deserialize_cbor(item))
+        out.append(capo_codebuild.types.source_credentials_info._deserialize_cbor(item))
     return out

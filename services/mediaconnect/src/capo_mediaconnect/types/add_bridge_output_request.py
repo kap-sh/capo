@@ -16,13 +16,13 @@ class AddBridgeOutputRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddBridgeOutputRequest) -> dict:
+def _serialize_json(value: AddBridgeOutputRequest) -> dict:
     out: dict = {}
     if "network_output" in value:
         import capo_mediaconnect.types.add_bridge_network_output_request
 
         out["networkOutput"] = (
-            capo_mediaconnect.types.add_bridge_network_output_request.serialize_json(
+            capo_mediaconnect.types.add_bridge_network_output_request._serialize_json(
                 value["network_output"]
             )
         )

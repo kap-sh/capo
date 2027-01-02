@@ -24,7 +24,7 @@ class ImportBackendAuthRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportBackendAuthRequest) -> dict:
+def _serialize_json(value: ImportBackendAuthRequest) -> dict:
     out: dict = {}
     if "identity_pool_id" in value:
         out["identityPoolId"] = value["identity_pool_id"]

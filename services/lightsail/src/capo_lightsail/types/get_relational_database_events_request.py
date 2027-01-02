@@ -20,7 +20,7 @@ class GetRelationalDatabaseEventsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRelationalDatabaseEventsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetRelationalDatabaseEventsRequest) -> dict:
     out: dict = {}
     out["relationalDatabaseName"] = value["relational_database_name"]
     if "duration_in_minutes" in value:

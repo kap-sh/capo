@@ -19,7 +19,7 @@ class EnaSrdSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: EnaSrdSpecification, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -33,7 +33,7 @@ def serialize_ec2_query(
     if "ena_srd_udp_specification" in value:
         import capo_ec2.types.ena_srd_udp_specification
 
-        capo_ec2.types.ena_srd_udp_specification.serialize_ec2_query(
+        capo_ec2.types.ena_srd_udp_specification._serialize_ec2_query(
             value["ena_srd_udp_specification"],
             pairs,
             f"{key_prefix}EnaSrdUdpSpecification",

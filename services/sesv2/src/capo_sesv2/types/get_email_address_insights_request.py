@@ -14,7 +14,7 @@ class GetEmailAddressInsightsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEmailAddressInsightsRequest) -> dict:
+def _serialize_json(value: GetEmailAddressInsightsRequest) -> dict:
     out: dict = {}
     out["EmailAddress"] = value["email_address"]
     return out

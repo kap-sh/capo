@@ -31,7 +31,7 @@ class GetChannelResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetChannelResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetChannelResponse:
     out: GetChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChannelArn") is not None:
         out["channel_arn"] = data["ChannelArn"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetChannelResponse:
         import capo_cloudtrail.types.source_config
 
         out["source_config"] = (
-            capo_cloudtrail.types.source_config.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.source_config._deserialize_aws_json_1_1(
                 data["SourceConfig"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetChannelResponse:
         import capo_cloudtrail.types.destinations
 
         out["destinations"] = (
-            capo_cloudtrail.types.destinations.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.destinations._deserialize_aws_json_1_1(
                 data["Destinations"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetChannelResponse:
         import capo_cloudtrail.types.ingestion_status
 
         out["ingestion_status"] = (
-            capo_cloudtrail.types.ingestion_status.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.ingestion_status._deserialize_aws_json_1_1(
                 data["IngestionStatus"]
             )
         )

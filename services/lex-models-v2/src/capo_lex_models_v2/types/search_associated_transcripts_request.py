@@ -34,18 +34,18 @@ class SearchAssociatedTranscriptsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchAssociatedTranscriptsRequest) -> dict:
+def _serialize_json(value: SearchAssociatedTranscriptsRequest) -> dict:
     out: dict = {}
     if "search_order" in value:
         import capo_lex_models_v2.types.search_order
 
-        out["searchOrder"] = capo_lex_models_v2.types.search_order.serialize_json(
+        out["searchOrder"] = capo_lex_models_v2.types.search_order._serialize_json(
             value["search_order"]
         )
     import capo_lex_models_v2.types.associated_transcript_filters
 
     out["filters"] = (
-        capo_lex_models_v2.types.associated_transcript_filters.serialize_json(
+        capo_lex_models_v2.types.associated_transcript_filters._serialize_json(
             value["filters"]
         )
     )

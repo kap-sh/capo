@@ -20,13 +20,13 @@ class BatchAssociateResourcesToCustomLineItemOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchAssociateResourcesToCustomLineItemOutput:
+def _deserialize_json(data: dict) -> BatchAssociateResourcesToCustomLineItemOutput:
     out: BatchAssociateResourcesToCustomLineItemOutput = {}  # type: ignore[typeddict-item]
     if data.get("SuccessfullyAssociatedResources") is not None:
         import capo_billingconductor.types.associate_resources_response_list
 
         out["successfully_associated_resources"] = (
-            capo_billingconductor.types.associate_resources_response_list.deserialize_json(
+            capo_billingconductor.types.associate_resources_response_list._deserialize_json(
                 data["SuccessfullyAssociatedResources"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> BatchAssociateResourcesToCustomLineItemOutpu
         import capo_billingconductor.types.associate_resources_response_list
 
         out["failed_associated_resources"] = (
-            capo_billingconductor.types.associate_resources_response_list.deserialize_json(
+            capo_billingconductor.types.associate_resources_response_list._deserialize_json(
                 data["FailedAssociatedResources"]
             )
         )

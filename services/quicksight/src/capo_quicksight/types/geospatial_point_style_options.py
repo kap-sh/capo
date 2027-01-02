@@ -26,13 +26,13 @@ class GeospatialPointStyleOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialPointStyleOptions) -> dict:
+def _serialize_json(value: GeospatialPointStyleOptions) -> dict:
     out: dict = {}
     if "selected_point_style" in value:
         import capo_quicksight.types.geospatial_selected_point_style
 
         out["SelectedPointStyle"] = (
-            capo_quicksight.types.geospatial_selected_point_style.serialize_json(
+            capo_quicksight.types.geospatial_selected_point_style._serialize_json(
                 value["selected_point_style"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: GeospatialPointStyleOptions) -> dict:
         import capo_quicksight.types.cluster_marker_configuration
 
         out["ClusterMarkerConfiguration"] = (
-            capo_quicksight.types.cluster_marker_configuration.serialize_json(
+            capo_quicksight.types.cluster_marker_configuration._serialize_json(
                 value["cluster_marker_configuration"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: GeospatialPointStyleOptions) -> dict:
         import capo_quicksight.types.geospatial_heatmap_configuration
 
         out["HeatmapConfiguration"] = (
-            capo_quicksight.types.geospatial_heatmap_configuration.serialize_json(
+            capo_quicksight.types.geospatial_heatmap_configuration._serialize_json(
                 value["heatmap_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GeospatialPointStyleOptions:
+def _deserialize_json(data: dict) -> GeospatialPointStyleOptions:
     out: GeospatialPointStyleOptions = {}  # type: ignore[typeddict-item]
     if data.get("SelectedPointStyle") is not None:
         import capo_quicksight.types.geospatial_selected_point_style
 
         out["selected_point_style"] = (
-            capo_quicksight.types.geospatial_selected_point_style.deserialize_json(
+            capo_quicksight.types.geospatial_selected_point_style._deserialize_json(
                 data["SelectedPointStyle"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> GeospatialPointStyleOptions:
         import capo_quicksight.types.cluster_marker_configuration
 
         out["cluster_marker_configuration"] = (
-            capo_quicksight.types.cluster_marker_configuration.deserialize_json(
+            capo_quicksight.types.cluster_marker_configuration._deserialize_json(
                 data["ClusterMarkerConfiguration"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> GeospatialPointStyleOptions:
         import capo_quicksight.types.geospatial_heatmap_configuration
 
         out["heatmap_configuration"] = (
-            capo_quicksight.types.geospatial_heatmap_configuration.deserialize_json(
+            capo_quicksight.types.geospatial_heatmap_configuration._deserialize_json(
                 data["HeatmapConfiguration"]
             )
         )

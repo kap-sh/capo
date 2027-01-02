@@ -11,7 +11,7 @@ BatchGetFindingsErrors: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchGetFindingsErrors:
+def _deserialize_json(data: list) -> BatchGetFindingsErrors:
     import capo_codeguru_security.types.batch_get_findings_error
 
     out: BatchGetFindingsErrors = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> BatchGetFindingsErrors:
         if item is None:
             continue
         out.append(
-            capo_codeguru_security.types.batch_get_findings_error.deserialize_json(item)
+            capo_codeguru_security.types.batch_get_findings_error._deserialize_json(
+                item
+            )
         )
     return out

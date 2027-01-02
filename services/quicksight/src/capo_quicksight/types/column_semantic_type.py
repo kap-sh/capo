@@ -16,26 +16,26 @@ class ColumnSemanticType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnSemanticType) -> dict:
+def _serialize_json(value: ColumnSemanticType) -> dict:
     out: dict = {}
     if "geographical_role" in value:
         import capo_quicksight.types.geo_spatial_data_role
 
         out["GeographicalRole"] = (
-            capo_quicksight.types.geo_spatial_data_role.serialize_json(
+            capo_quicksight.types.geo_spatial_data_role._serialize_json(
                 value["geographical_role"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ColumnSemanticType:
+def _deserialize_json(data: dict) -> ColumnSemanticType:
     out: ColumnSemanticType = {}  # type: ignore[typeddict-item]
     if data.get("GeographicalRole") is not None:
         import capo_quicksight.types.geo_spatial_data_role
 
         out["geographical_role"] = (
-            capo_quicksight.types.geo_spatial_data_role.deserialize_json(
+            capo_quicksight.types.geo_spatial_data_role._deserialize_json(
                 data["GeographicalRole"]
             )
         )

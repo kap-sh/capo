@@ -50,12 +50,12 @@ class ADMMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ADMMessage) -> dict:
+def _serialize_json(value: ADMMessage) -> dict:
     out: dict = {}
     if "action" in value:
         import capo_pinpoint.types.action
 
-        out["Action"] = capo_pinpoint.types.action.serialize_json(value["action"])
+        out["Action"] = capo_pinpoint.types.action._serialize_json(value["action"])
     if "body" in value:
         out["Body"] = value["body"]
     if "consolidation_key" in value:
@@ -63,7 +63,7 @@ def serialize_json(value: ADMMessage) -> dict:
     if "data" in value:
         import capo_pinpoint.types.map_of__string
 
-        out["Data"] = capo_pinpoint.types.map_of__string.serialize_json(value["data"])
+        out["Data"] = capo_pinpoint.types.map_of__string._serialize_json(value["data"])
     if "expires_after" in value:
         out["ExpiresAfter"] = value["expires_after"]
     if "icon_reference" in value:
@@ -86,7 +86,7 @@ def serialize_json(value: ADMMessage) -> dict:
         import capo_pinpoint.types.map_of_list_of__string
 
         out["Substitutions"] = (
-            capo_pinpoint.types.map_of_list_of__string.serialize_json(
+            capo_pinpoint.types.map_of_list_of__string._serialize_json(
                 value["substitutions"]
             )
         )

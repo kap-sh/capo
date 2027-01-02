@@ -24,7 +24,7 @@ class ScheduleAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduleAction) -> dict:
+def _serialize_json(value: ScheduleAction) -> dict:
     out: dict = {}
     if "action_name" in value:
         out["actionName"] = value["action_name"]
@@ -32,7 +32,7 @@ def serialize_json(value: ScheduleAction) -> dict:
         import capo_medialive.types.schedule_action_settings
 
         out["scheduleActionSettings"] = (
-            capo_medialive.types.schedule_action_settings.serialize_json(
+            capo_medialive.types.schedule_action_settings._serialize_json(
                 value["schedule_action_settings"]
             )
         )
@@ -40,14 +40,14 @@ def serialize_json(value: ScheduleAction) -> dict:
         import capo_medialive.types.schedule_action_start_settings
 
         out["scheduleActionStartSettings"] = (
-            capo_medialive.types.schedule_action_start_settings.serialize_json(
+            capo_medialive.types.schedule_action_start_settings._serialize_json(
                 value["schedule_action_start_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ScheduleAction:
+def _deserialize_json(data: dict) -> ScheduleAction:
     out: ScheduleAction = {}  # type: ignore[typeddict-item]
     if data.get("actionName") is not None:
         out["action_name"] = data["actionName"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> ScheduleAction:
         import capo_medialive.types.schedule_action_settings
 
         out["schedule_action_settings"] = (
-            capo_medialive.types.schedule_action_settings.deserialize_json(
+            capo_medialive.types.schedule_action_settings._deserialize_json(
                 data["scheduleActionSettings"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> ScheduleAction:
         import capo_medialive.types.schedule_action_start_settings
 
         out["schedule_action_start_settings"] = (
-            capo_medialive.types.schedule_action_start_settings.deserialize_json(
+            capo_medialive.types.schedule_action_start_settings._deserialize_json(
                 data["scheduleActionStartSettings"]
             )
         )

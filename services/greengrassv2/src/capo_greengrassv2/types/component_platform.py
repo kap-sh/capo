@@ -19,7 +19,7 @@ class ComponentPlatform(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentPlatform) -> dict:
+def _serialize_json(value: ComponentPlatform) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -27,14 +27,14 @@ def serialize_json(value: ComponentPlatform) -> dict:
         import capo_greengrassv2.types.platform_attributes_map
 
         out["attributes"] = (
-            capo_greengrassv2.types.platform_attributes_map.serialize_json(
+            capo_greengrassv2.types.platform_attributes_map._serialize_json(
                 value["attributes"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ComponentPlatform:
+def _deserialize_json(data: dict) -> ComponentPlatform:
     out: ComponentPlatform = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> ComponentPlatform:
         import capo_greengrassv2.types.platform_attributes_map
 
         out["attributes"] = (
-            capo_greengrassv2.types.platform_attributes_map.deserialize_json(
+            capo_greengrassv2.types.platform_attributes_map._deserialize_json(
                 data["attributes"]
             )
         )

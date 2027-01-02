@@ -29,7 +29,7 @@ class Ec2InstanceAggregationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Ec2InstanceAggregationResponse:
+def _deserialize_json(data: dict) -> Ec2InstanceAggregationResponse:
     out: Ec2InstanceAggregationResponse = {}  # type: ignore[typeddict-item]
     if data.get("instanceId") is not None:
         out["instance_id"] = data["instanceId"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> Ec2InstanceAggregationResponse:
     if data.get("instanceTags") is not None:
         import capo_inspector2.types.tag_map
 
-        out["instance_tags"] = capo_inspector2.types.tag_map.deserialize_json(
+        out["instance_tags"] = capo_inspector2.types.tag_map._deserialize_json(
             data["instanceTags"]
         )
     if data.get("accountId") is not None:
@@ -50,8 +50,10 @@ def deserialize_json(data: dict) -> Ec2InstanceAggregationResponse:
     if data.get("severityCounts") is not None:
         import capo_inspector2.types.severity_counts
 
-        out["severity_counts"] = capo_inspector2.types.severity_counts.deserialize_json(
-            data["severityCounts"]
+        out["severity_counts"] = (
+            capo_inspector2.types.severity_counts._deserialize_json(
+                data["severityCounts"]
+            )
         )
     if data.get("networkFindings") is not None:
         out["network_findings"] = data["networkFindings"]

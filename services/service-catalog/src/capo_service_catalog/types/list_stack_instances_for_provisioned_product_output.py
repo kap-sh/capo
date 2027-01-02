@@ -19,7 +19,7 @@ class ListStackInstancesForProvisionedProductOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> ListStackInstancesForProvisionedProductOutput:
     out: ListStackInstancesForProvisionedProductOutput = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(
         import capo_service_catalog.types.stack_instances
 
         out["stack_instances"] = (
-            capo_service_catalog.types.stack_instances.deserialize_aws_json_1_1(
+            capo_service_catalog.types.stack_instances._deserialize_aws_json_1_1(
                 data["StackInstances"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListStackInstancesForProvisionedProductOutput:
+def _deserialize_cbor(data: dict) -> ListStackInstancesForProvisionedProductOutput:
     out: ListStackInstancesForProvisionedProductOutput = {}  # type: ignore[typeddict-item]
     if data.get("StackInstances") is not None:
         import capo_service_catalog.types.stack_instances
 
         out["stack_instances"] = (
-            capo_service_catalog.types.stack_instances.deserialize_cbor(
+            capo_service_catalog.types.stack_instances._deserialize_cbor(
                 data["StackInstances"]
             )
         )

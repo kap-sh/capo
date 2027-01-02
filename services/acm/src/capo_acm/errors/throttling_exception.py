@@ -23,7 +23,7 @@ class ThrottlingException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ThrottlingException_:
+def _deserialize_aws_json_1_1(data: dict) -> ThrottlingException_:
     out: ThrottlingException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> ThrottlingException_:
         import capo_acm.types.throttling_reason_list
 
         out["throttling_reasons"] = (
-            capo_acm.types.throttling_reason_list.deserialize_aws_json_1_1(
+            capo_acm.types.throttling_reason_list._deserialize_aws_json_1_1(
                 data["throttlingReasons"]
             )
         )
@@ -61,7 +61,7 @@ class ThrottlingException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ThrottlingException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

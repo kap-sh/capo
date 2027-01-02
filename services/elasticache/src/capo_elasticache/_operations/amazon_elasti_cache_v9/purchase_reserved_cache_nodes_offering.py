@@ -41,27 +41,27 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidParameterCombination":
-            raise capo_elasticache.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameterValue":
-            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_query(
                 error_el, message, response=response
             )
         case "ReservedCacheNodeAlreadyExists":
-            raise capo_elasticache.errors.reserved_cache_node_already_exists_fault.ReservedCacheNodeAlreadyExistsFault.from_query(
+            raise capo_elasticache.errors.reserved_cache_node_already_exists_fault.ReservedCacheNodeAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "ReservedCacheNodeQuotaExceeded":
-            raise capo_elasticache.errors.reserved_cache_node_quota_exceeded_fault.ReservedCacheNodeQuotaExceededFault.from_query(
+            raise capo_elasticache.errors.reserved_cache_node_quota_exceeded_fault.ReservedCacheNodeQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "ReservedCacheNodesOfferingNotFound":
-            raise capo_elasticache.errors.reserved_cache_nodes_offering_not_found_fault.ReservedCacheNodesOfferingNotFoundFault.from_query(
+            raise capo_elasticache.errors.reserved_cache_nodes_offering_not_found_fault.ReservedCacheNodesOfferingNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "TagQuotaPerResourceExceeded":
-            raise capo_elasticache.errors.tag_quota_per_resource_exceeded.TagQuotaPerResourceExceeded.from_query(
+            raise capo_elasticache.errors.tag_quota_per_resource_exceeded.TagQuotaPerResourceExceeded._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -73,7 +73,7 @@ def handle_response(
 ) -> capo_elasticache.types.purchase_reserved_cache_nodes_offering_result.PurchaseReservedCacheNodesOfferingResult:
     root = fromstring(response.read())
     result = root.find("PurchaseReservedCacheNodesOfferingResult")
-    out: capo_elasticache.types.purchase_reserved_cache_nodes_offering_result.PurchaseReservedCacheNodesOfferingResult = capo_elasticache.types.purchase_reserved_cache_nodes_offering_result.deserialize_query(
+    out: capo_elasticache.types.purchase_reserved_cache_nodes_offering_result.PurchaseReservedCacheNodesOfferingResult = capo_elasticache.types.purchase_reserved_cache_nodes_offering_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -84,7 +84,7 @@ async def async_handle_response(
 ) -> capo_elasticache.types.purchase_reserved_cache_nodes_offering_result.PurchaseReservedCacheNodesOfferingResult:
     root = fromstring(await response.aread())
     result = root.find("PurchaseReservedCacheNodesOfferingResult")
-    out: capo_elasticache.types.purchase_reserved_cache_nodes_offering_result.PurchaseReservedCacheNodesOfferingResult = capo_elasticache.types.purchase_reserved_cache_nodes_offering_result.deserialize_query(
+    out: capo_elasticache.types.purchase_reserved_cache_nodes_offering_result.PurchaseReservedCacheNodesOfferingResult = capo_elasticache.types.purchase_reserved_cache_nodes_offering_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -136,7 +136,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "PurchaseReservedCacheNodesOffering"))
     pairs.append(("Version", "2015-02-02"))
-    capo_elasticache.types.purchase_reserved_cache_nodes_offering_message.serialize_query(
+    capo_elasticache.types.purchase_reserved_cache_nodes_offering_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

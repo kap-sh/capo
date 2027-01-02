@@ -34,7 +34,7 @@ class ComponentLatestVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ComponentLatestVersion:
+def _deserialize_json(data: dict) -> ComponentLatestVersion:
     out: ComponentLatestVersion = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> ComponentLatestVersion:
     if data.get("creationTimestamp") is not None:
         import capo_greengrassv2.types.timestamp
 
-        out["creation_timestamp"] = capo_greengrassv2.types.timestamp.deserialize_json(
+        out["creation_timestamp"] = capo_greengrassv2.types.timestamp._deserialize_json(
             data["creationTimestamp"]
         )
     if data.get("description") is not None:
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> ComponentLatestVersion:
         import capo_greengrassv2.types.component_platform_list
 
         out["platforms"] = (
-            capo_greengrassv2.types.component_platform_list.deserialize_json(
+            capo_greengrassv2.types.component_platform_list._deserialize_json(
                 data["platforms"]
             )
         )

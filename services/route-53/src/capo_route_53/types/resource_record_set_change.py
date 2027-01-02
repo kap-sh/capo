@@ -35,7 +35,7 @@ class ResourceRecordSetChange(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ResourceRecordSetChange:
+def _deserialize_xml(el: Element) -> ResourceRecordSetChange:
     out: ResourceRecordSetChange = {}  # type: ignore[typeddict-item]
     child_change_id = el.find("ChangeId")
     if child_change_id is not None:
@@ -46,8 +46,10 @@ def deserialize_xml(el: Element) -> ResourceRecordSetChange:
     if child_operation is not None:
         import capo_route_53.types.change_history_operation
 
-        out["operation"] = capo_route_53.types.change_history_operation.deserialize_xml(
-            child_operation
+        out["operation"] = (
+            capo_route_53.types.change_history_operation._deserialize_xml(
+                child_operation
+            )
         )
     else:
         import typing
@@ -59,7 +61,7 @@ def deserialize_xml(el: Element) -> ResourceRecordSetChange:
     if child_submitted_at is not None:
         import capo_route_53.types.time_stamp
 
-        out["submitted_at"] = capo_route_53.types.time_stamp.deserialize_xml(
+        out["submitted_at"] = capo_route_53.types.time_stamp._deserialize_xml(
             child_submitted_at
         )
     else:
@@ -78,7 +80,7 @@ def deserialize_xml(el: Element) -> ResourceRecordSetChange:
     if child_action is not None:
         import capo_route_53.types.change_action
 
-        out["action"] = capo_route_53.types.change_action.deserialize_xml(child_action)
+        out["action"] = capo_route_53.types.change_action._deserialize_xml(child_action)
     else:
         import typing
 
@@ -90,7 +92,7 @@ def deserialize_xml(el: Element) -> ResourceRecordSetChange:
         import capo_route_53.types.resource_record_set
 
         out["resource_record_set"] = (
-            capo_route_53.types.resource_record_set.deserialize_xml(
+            capo_route_53.types.resource_record_set._deserialize_xml(
                 child_resource_record_set
             )
         )

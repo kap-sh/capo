@@ -22,7 +22,7 @@ class ListPolicyStoreAliasesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListPolicyStoreAliasesInput) -> dict:
+def _serialize_aws_json_1_0(value: ListPolicyStoreAliasesInput) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_0(value: ListPolicyStoreAliasesInput) -> dict:
         import capo_verifiedpermissions.types.policy_store_alias_filter
 
         out["filter"] = (
-            capo_verifiedpermissions.types.policy_store_alias_filter.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.policy_store_alias_filter._serialize_aws_json_1_0(
                 value["filter"]
             )
         )

@@ -15,24 +15,24 @@ class ModifyTenantDatabaseResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ModifyTenantDatabaseResult:
+def _deserialize_query(el: Element) -> ModifyTenantDatabaseResult:
     out: ModifyTenantDatabaseResult = {}  # type: ignore[typeddict-item]
     child_tenant_database = el.find("TenantDatabase")
     if child_tenant_database is not None:
         import capo_rds.types.tenant_database
 
-        out["tenant_database"] = capo_rds.types.tenant_database.deserialize_query(
+        out["tenant_database"] = capo_rds.types.tenant_database._deserialize_query(
             child_tenant_database
         )
     return out
 
 
-def redact_sensitive(value: ModifyTenantDatabaseResult) -> dict[str, Any]:
+def _redact_sensitive(value: ModifyTenantDatabaseResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tenant_database" in value:
         import capo_rds.types.tenant_database
 
-        out["tenant_database"] = capo_rds.types.tenant_database.redact_sensitive(
+        out["tenant_database"] = capo_rds.types.tenant_database._redact_sensitive(
             value["tenant_database"]
         )
     return out

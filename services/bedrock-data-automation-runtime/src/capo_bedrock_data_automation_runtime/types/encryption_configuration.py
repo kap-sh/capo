@@ -19,14 +19,14 @@ class EncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EncryptionConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: EncryptionConfiguration) -> dict:
     out: dict = {}
     out["kmsKeyId"] = value["kms_key_id"]
     if "kms_encryption_context" in value:
         import capo_bedrock_data_automation_runtime.types.encryption_context_map
 
         out["kmsEncryptionContext"] = (
-            capo_bedrock_data_automation_runtime.types.encryption_context_map.serialize_aws_json_1_1(
+            capo_bedrock_data_automation_runtime.types.encryption_context_map._serialize_aws_json_1_1(
                 value["kms_encryption_context"]
             )
         )

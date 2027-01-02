@@ -147,7 +147,7 @@ class AsyncCostOptimizationHubClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncCostOptimizationHubClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -212,7 +212,7 @@ class AsyncCostOptimizationHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPreferences")
         )
         input_: capo_cost_optimization_hub.types.get_preferences_request.GetPreferencesRequest = {}
@@ -260,7 +260,7 @@ class AsyncCostOptimizationHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRecommendation")
         )
         input_: capo_cost_optimization_hub.types.get_recommendation_request.GetRecommendationRequest = {
@@ -321,7 +321,7 @@ class AsyncCostOptimizationHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEfficiencyMetrics")
         )
         input_: capo_cost_optimization_hub.types.list_efficiency_metrics_request.ListEfficiencyMetricsRequest = {
@@ -421,7 +421,7 @@ class AsyncCostOptimizationHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEnrollmentStatuses")
         )
         input_: capo_cost_optimization_hub.types.list_enrollment_statuses_request.ListEnrollmentStatusesRequest = {}
@@ -516,7 +516,7 @@ class AsyncCostOptimizationHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecommendations")
         )
         input_: capo_cost_optimization_hub.types.list_recommendations_request.ListRecommendationsRequest = {}
@@ -616,7 +616,7 @@ class AsyncCostOptimizationHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecommendationSummaries")
         )
         input_: capo_cost_optimization_hub.types.list_recommendation_summaries_request.ListRecommendationSummariesRequest = {
@@ -707,7 +707,7 @@ class AsyncCostOptimizationHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEnrollmentStatus")
         )
         input_: capo_cost_optimization_hub.types.update_enrollment_status_request.UpdateEnrollmentStatusRequest = {
@@ -768,7 +768,7 @@ class AsyncCostOptimizationHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePreferences")
         )
         input_: capo_cost_optimization_hub.types.update_preferences_request.UpdatePreferencesRequest = {}

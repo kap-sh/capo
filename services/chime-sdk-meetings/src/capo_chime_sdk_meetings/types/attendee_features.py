@@ -14,14 +14,14 @@ class AttendeeFeatures(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttendeeFeatures) -> dict:
+def _serialize_json(value: AttendeeFeatures) -> dict:
     out: dict = {}
     if "max_count" in value:
         out["MaxCount"] = value["max_count"]
     return out
 
 
-def deserialize_json(data: dict) -> AttendeeFeatures:
+def _deserialize_json(data: dict) -> AttendeeFeatures:
     out: AttendeeFeatures = {}  # type: ignore[typeddict-item]
     if data.get("MaxCount") is not None:
         out["max_count"] = data["MaxCount"]

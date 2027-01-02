@@ -23,13 +23,13 @@ class CreateUserRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateUserRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateUserRequest) -> dict:
     out: dict = {}
     out["UserName"] = value["user_name"]
     import capo_memorydb.types.authentication_mode
 
     out["AuthenticationMode"] = (
-        capo_memorydb.types.authentication_mode.serialize_aws_json_1_1(
+        capo_memorydb.types.authentication_mode._serialize_aws_json_1_1(
             value["authentication_mode"]
         )
     )
@@ -37,22 +37,24 @@ def serialize_aws_json_1_1(value: CreateUserRequest) -> dict:
     if "tags" in value:
         import capo_memorydb.types.tag_list
 
-        out["Tags"] = capo_memorydb.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_memorydb.types.tag_list._serialize_aws_json_1_1(
+            value["tags"]
+        )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateUserRequest) -> dict:
+def _serialize_cbor(value: CreateUserRequest) -> dict:
     out: dict = {}
     out["UserName"] = value["user_name"]
     import capo_memorydb.types.authentication_mode
 
-    out["AuthenticationMode"] = capo_memorydb.types.authentication_mode.serialize_cbor(
+    out["AuthenticationMode"] = capo_memorydb.types.authentication_mode._serialize_cbor(
         value["authentication_mode"]
     )
     out["AccessString"] = value["access_string"]
     if "tags" in value:
         import capo_memorydb.types.tag_list
 
-        out["Tags"] = capo_memorydb.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_memorydb.types.tag_list._serialize_cbor(value["tags"])
     return out

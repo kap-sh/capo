@@ -20,6 +20,6 @@ class ListOutgoingCertificatesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOutgoingCertificatesRequest) -> dict:
+def _serialize_json(value: ListOutgoingCertificatesRequest) -> dict:
     out: dict = {}
     return out

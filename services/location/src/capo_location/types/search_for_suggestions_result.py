@@ -25,7 +25,7 @@ class SearchForSuggestionsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchForSuggestionsResult:
+def _deserialize_json(data: dict) -> SearchForSuggestionsResult:
     out: SearchForSuggestionsResult = {}  # type: ignore[typeddict-item]
     if data.get("Text") is not None:
         out["text"] = data["Text"]
@@ -36,21 +36,21 @@ def deserialize_json(data: dict) -> SearchForSuggestionsResult:
     if data.get("Categories") is not None:
         import capo_location.types.place_category_list
 
-        out["categories"] = capo_location.types.place_category_list.deserialize_json(
+        out["categories"] = capo_location.types.place_category_list._deserialize_json(
             data["Categories"]
         )
     if data.get("SupplementalCategories") is not None:
         import capo_location.types.place_supplemental_category_list
 
         out["supplemental_categories"] = (
-            capo_location.types.place_supplemental_category_list.deserialize_json(
+            capo_location.types.place_supplemental_category_list._deserialize_json(
                 data["SupplementalCategories"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SearchForSuggestionsResult) -> dict[str, Any]:
+def _redact_sensitive(value: SearchForSuggestionsResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"
@@ -59,14 +59,14 @@ def redact_sensitive(value: SearchForSuggestionsResult) -> dict[str, Any]:
     if "categories" in value:
         import capo_location.types.place_category_list
 
-        out["categories"] = capo_location.types.place_category_list.redact_sensitive(
+        out["categories"] = capo_location.types.place_category_list._redact_sensitive(
             value["categories"]
         )
     if "supplemental_categories" in value:
         import capo_location.types.place_supplemental_category_list
 
         out["supplemental_categories"] = (
-            capo_location.types.place_supplemental_category_list.redact_sensitive(
+            capo_location.types.place_supplemental_category_list._redact_sensitive(
                 value["supplemental_categories"]
             )
         )

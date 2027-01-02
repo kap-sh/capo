@@ -21,12 +21,12 @@ class ScanResultCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScanResultCondition) -> dict:
+def _serialize_json(value: ScanResultCondition) -> dict:
     out: dict = {}
     import capo_imagebuilder.types.maximum_severity_label
 
     out["maximumSeverityLabel"] = (
-        capo_imagebuilder.types.maximum_severity_label.serialize_json(
+        capo_imagebuilder.types.maximum_severity_label._serialize_json(
             value["maximum_severity_label"]
         )
     )
@@ -35,13 +35,13 @@ def serialize_json(value: ScanResultCondition) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ScanResultCondition:
+def _deserialize_json(data: dict) -> ScanResultCondition:
     out: ScanResultCondition = {}  # type: ignore[typeddict-item]
     if data.get("maximumSeverityLabel") is not None:
         import capo_imagebuilder.types.maximum_severity_label
 
         out["maximum_severity_label"] = (
-            capo_imagebuilder.types.maximum_severity_label.deserialize_json(
+            capo_imagebuilder.types.maximum_severity_label._deserialize_json(
                 data["maximumSeverityLabel"]
             )
         )

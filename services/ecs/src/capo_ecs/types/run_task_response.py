@@ -17,25 +17,25 @@ class RunTaskResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RunTaskResponse:
+def _deserialize_aws_json_1_1(data: dict) -> RunTaskResponse:
     out: RunTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("tasks") is not None:
         import capo_ecs.types.tasks
 
-        out["tasks"] = capo_ecs.types.tasks.deserialize_aws_json_1_1(data["tasks"])
+        out["tasks"] = capo_ecs.types.tasks._deserialize_aws_json_1_1(data["tasks"])
     if data.get("failures") is not None:
         import capo_ecs.types.failures
 
-        out["failures"] = capo_ecs.types.failures.deserialize_aws_json_1_1(
+        out["failures"] = capo_ecs.types.failures._deserialize_aws_json_1_1(
             data["failures"]
         )
     return out
 
 
-def redact_sensitive(value: RunTaskResponse) -> dict[str, Any]:
+def _redact_sensitive(value: RunTaskResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tasks" in value:
         import capo_ecs.types.tasks
 
-        out["tasks"] = capo_ecs.types.tasks.redact_sensitive(value["tasks"])
+        out["tasks"] = capo_ecs.types.tasks._redact_sensitive(value["tasks"])
     return out

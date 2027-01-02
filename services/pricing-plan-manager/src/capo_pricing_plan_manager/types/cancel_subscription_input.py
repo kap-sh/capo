@@ -21,7 +21,7 @@ class CancelSubscriptionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelSubscriptionInput) -> dict:
+def _serialize_json(value: CancelSubscriptionInput) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "client_token" in value:

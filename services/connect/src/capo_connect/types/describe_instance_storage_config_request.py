@@ -22,6 +22,6 @@ class DescribeInstanceStorageConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeInstanceStorageConfigRequest) -> dict:
+def _serialize_json(value: DescribeInstanceStorageConfigRequest) -> dict:
     out: dict = {}
     return out

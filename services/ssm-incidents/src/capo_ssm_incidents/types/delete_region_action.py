@@ -14,7 +14,7 @@ class DeleteRegionAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteRegionAction) -> dict:
+def _serialize_json(value: DeleteRegionAction) -> dict:
     out: dict = {}
     out["regionName"] = value["region_name"]
     return out

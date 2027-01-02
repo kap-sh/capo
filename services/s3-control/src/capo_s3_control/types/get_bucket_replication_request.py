@@ -19,7 +19,7 @@ class GetBucketReplicationRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: GetBucketReplicationRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)

@@ -19,12 +19,12 @@ TraceElements: TypeAlias = TraceElementsAgentTracesMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TraceElements:
+def _deserialize_json(data: dict) -> TraceElements:
     if data.get("agentTraces") is not None:
         import capo_bedrock_agent_runtime.types.agent_traces
 
         return {
-            "agentTraces": capo_bedrock_agent_runtime.types.agent_traces.deserialize_json(
+            "agentTraces": capo_bedrock_agent_runtime.types.agent_traces._deserialize_json(
                 data["agentTraces"]
             )
         }

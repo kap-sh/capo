@@ -34,15 +34,15 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ConflictException":
-            raise capo_mailmanager.errors.conflict_exception.ConflictException.from_cbor(
+            raise capo_mailmanager.errors.conflict_exception.ConflictException._from_cbor(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_mailmanager.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_cbor(
+            raise capo_mailmanager.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_cbor(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_mailmanager.errors.validation_exception.ValidationException.from_cbor(
+            raise capo_mailmanager.errors.validation_exception.ValidationException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -52,7 +52,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_mailmanager.types.create_ingress_point_response.CreateIngressPointResponse:
-    out: capo_mailmanager.types.create_ingress_point_response.CreateIngressPointResponse = capo_mailmanager.types.create_ingress_point_response.deserialize_cbor(
+    out: capo_mailmanager.types.create_ingress_point_response.CreateIngressPointResponse = capo_mailmanager.types.create_ingress_point_response._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -61,7 +61,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mailmanager.types.create_ingress_point_response.CreateIngressPointResponse:
-    out: capo_mailmanager.types.create_ingress_point_response.CreateIngressPointResponse = capo_mailmanager.types.create_ingress_point_response.deserialize_cbor(
+    out: capo_mailmanager.types.create_ingress_point_response.CreateIngressPointResponse = capo_mailmanager.types.create_ingress_point_response._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -116,7 +116,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_mailmanager.types.create_ingress_point_request.serialize_cbor(input_)
+        capo_mailmanager.types.create_ingress_point_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

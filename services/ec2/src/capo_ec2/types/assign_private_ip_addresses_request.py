@@ -32,14 +32,14 @@ class AssignPrivateIpAddressesRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: AssignPrivateIpAddressesRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "ipv4_prefixes" in value:
         import capo_ec2.types.ip_prefix_list
 
-        capo_ec2.types.ip_prefix_list.serialize_ec2_query(
+        capo_ec2.types.ip_prefix_list._serialize_ec2_query(
             value["ipv4_prefixes"], pairs, f"{key_prefix}Ipv4Prefix"
         )
     if "ipv4_prefix_count" in value:
@@ -51,7 +51,7 @@ def serialize_ec2_query(
     if "private_ip_addresses" in value:
         import capo_ec2.types.private_ip_address_string_list
 
-        capo_ec2.types.private_ip_address_string_list.serialize_ec2_query(
+        capo_ec2.types.private_ip_address_string_list._serialize_ec2_query(
             value["private_ip_addresses"], pairs, f"{key_prefix}PrivateIpAddress"
         )
     if "secondary_private_ip_address_count" in value:

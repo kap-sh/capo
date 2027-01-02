@@ -11,18 +11,18 @@ TaskTemplateDefaultFieldValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskTemplateDefaultFieldValueList) -> list:
+def _serialize_json(value: TaskTemplateDefaultFieldValueList) -> list:
     import capo_connect.types.task_template_default_field_value
 
     out: list = []
     for item in value:
         out.append(
-            capo_connect.types.task_template_default_field_value.serialize_json(item)
+            capo_connect.types.task_template_default_field_value._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> TaskTemplateDefaultFieldValueList:
+def _deserialize_json(data: list) -> TaskTemplateDefaultFieldValueList:
     import capo_connect.types.task_template_default_field_value
 
     out: TaskTemplateDefaultFieldValueList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> TaskTemplateDefaultFieldValueList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.task_template_default_field_value.deserialize_json(item)
+            capo_connect.types.task_template_default_field_value._deserialize_json(item)
         )
     return out

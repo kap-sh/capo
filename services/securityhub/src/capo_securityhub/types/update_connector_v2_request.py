@@ -21,7 +21,7 @@ class UpdateConnectorV2Request(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConnectorV2Request) -> dict:
+def _serialize_json(value: UpdateConnectorV2Request) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -29,7 +29,7 @@ def serialize_json(value: UpdateConnectorV2Request) -> dict:
         import capo_securityhub.types.provider_update_configuration
 
         out["Provider"] = (
-            capo_securityhub.types.provider_update_configuration.serialize_json(
+            capo_securityhub.types.provider_update_configuration._serialize_json(
                 value["provider"]
             )
         )

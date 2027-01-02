@@ -35,7 +35,7 @@ class MetricAttribution(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MetricAttribution:
+def _deserialize_aws_json_1_1(data: dict) -> MetricAttribution:
     out: MetricAttribution = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> MetricAttribution:
         import capo_personalize.types.metric_attribution_output
 
         out["metrics_output_config"] = (
-            capo_personalize.types.metric_attribution_output.deserialize_aws_json_1_1(
+            capo_personalize.types.metric_attribution_output._deserialize_aws_json_1_1(
                 data["metricsOutputConfig"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> MetricAttribution:
         import capo_personalize.types.date
 
         out["creation_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["creationDateTime"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> MetricAttribution:
         import capo_personalize.types.date
 
         out["last_updated_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["lastUpdatedDateTime"]
             )
         )

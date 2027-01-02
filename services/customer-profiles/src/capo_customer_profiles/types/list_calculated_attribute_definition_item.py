@@ -40,7 +40,7 @@ class ListCalculatedAttributeDefinitionItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCalculatedAttributeDefinitionItem:
+def _deserialize_json(data: dict) -> ListCalculatedAttributeDefinitionItem:
     out: ListCalculatedAttributeDefinitionItem = {}  # type: ignore[typeddict-item]
     if data.get("CalculatedAttributeName") is not None:
         out["calculated_attribute_name"] = data["CalculatedAttributeName"]
@@ -51,14 +51,14 @@ def deserialize_json(data: dict) -> ListCalculatedAttributeDefinitionItem:
     if data.get("CreatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["created_at"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["created_at"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("LastUpdatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
         out["last_updated_at"] = (
-            capo_customer_profiles.types.timestamp.deserialize_json(
+            capo_customer_profiles.types.timestamp._deserialize_json(
                 data["LastUpdatedAt"]
             )
         )
@@ -67,19 +67,19 @@ def deserialize_json(data: dict) -> ListCalculatedAttributeDefinitionItem:
     if data.get("Status") is not None:
         import capo_customer_profiles.types.readiness_status
 
-        out["status"] = capo_customer_profiles.types.readiness_status.deserialize_json(
+        out["status"] = capo_customer_profiles.types.readiness_status._deserialize_json(
             data["Status"]
         )
     if data.get("Tags") is not None:
         import capo_customer_profiles.types.tag_map
 
-        out["tags"] = capo_customer_profiles.types.tag_map.deserialize_json(
+        out["tags"] = capo_customer_profiles.types.tag_map._deserialize_json(
             data["Tags"]
         )
     return out
 
 
-def redact_sensitive(value: ListCalculatedAttributeDefinitionItem) -> dict[str, Any]:
+def _redact_sensitive(value: ListCalculatedAttributeDefinitionItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

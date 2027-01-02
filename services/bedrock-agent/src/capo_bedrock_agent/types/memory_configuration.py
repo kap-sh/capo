@@ -24,12 +24,12 @@ class MemoryConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemoryConfiguration) -> dict:
+def _serialize_json(value: MemoryConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.enabled_memory_types
 
     out["enabledMemoryTypes"] = (
-        capo_bedrock_agent.types.enabled_memory_types.serialize_json(
+        capo_bedrock_agent.types.enabled_memory_types._serialize_json(
             value["enabled_memory_types"]
         )
     )
@@ -38,20 +38,20 @@ def serialize_json(value: MemoryConfiguration) -> dict:
         import capo_bedrock_agent.types.session_summary_configuration
 
         out["sessionSummaryConfiguration"] = (
-            capo_bedrock_agent.types.session_summary_configuration.serialize_json(
+            capo_bedrock_agent.types.session_summary_configuration._serialize_json(
                 value["session_summary_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MemoryConfiguration:
+def _deserialize_json(data: dict) -> MemoryConfiguration:
     out: MemoryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("enabledMemoryTypes") is not None:
         import capo_bedrock_agent.types.enabled_memory_types
 
         out["enabled_memory_types"] = (
-            capo_bedrock_agent.types.enabled_memory_types.deserialize_json(
+            capo_bedrock_agent.types.enabled_memory_types._deserialize_json(
                 data["enabledMemoryTypes"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> MemoryConfiguration:
         import capo_bedrock_agent.types.session_summary_configuration
 
         out["session_summary_configuration"] = (
-            capo_bedrock_agent.types.session_summary_configuration.deserialize_json(
+            capo_bedrock_agent.types.session_summary_configuration._deserialize_json(
                 data["sessionSummaryConfiguration"]
             )
         )

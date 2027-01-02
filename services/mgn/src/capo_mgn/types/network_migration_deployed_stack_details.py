@@ -33,7 +33,7 @@ class NetworkMigrationDeployedStackDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkMigrationDeployedStackDetails:
+def _deserialize_json(data: dict) -> NetworkMigrationDeployedStackDetails:
     out: NetworkMigrationDeployedStackDetails = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> NetworkMigrationDeployedStackDetails:
         import capo_mgn.types.network_migration_failed_resources_list
 
         out["failed_resources"] = (
-            capo_mgn.types.network_migration_failed_resources_list.deserialize_json(
+            capo_mgn.types.network_migration_failed_resources_list._deserialize_json(
                 data["failedResources"]
             )
         )

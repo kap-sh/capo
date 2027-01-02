@@ -11,10 +11,10 @@ GuardrailPiiEntitiesConfig: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailPiiEntitiesConfig) -> list:
+def _serialize_json(value: GuardrailPiiEntitiesConfig) -> list:
     import capo_bedrock.types.guardrail_pii_entity_config
 
     out: list = []
     for item in value:
-        out.append(capo_bedrock.types.guardrail_pii_entity_config.serialize_json(item))
+        out.append(capo_bedrock.types.guardrail_pii_entity_config._serialize_json(item))
     return out

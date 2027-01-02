@@ -17,14 +17,14 @@ class IdcAuthConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdcAuthConfiguration) -> dict:
+def _serialize_json(value: IdcAuthConfiguration) -> dict:
     out: dict = {}
     out["idcApplicationArn"] = value["idc_application_arn"]
     out["roleArn"] = value["role_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> IdcAuthConfiguration:
+def _deserialize_json(data: dict) -> IdcAuthConfiguration:
     out: IdcAuthConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("idcApplicationArn") is not None:
         out["idc_application_arn"] = data["idcApplicationArn"]

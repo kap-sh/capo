@@ -11,20 +11,20 @@ IotSiteWiseSourceConfigurationFilters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IotSiteWiseSourceConfigurationFilters) -> list:
+def _serialize_json(value: IotSiteWiseSourceConfigurationFilters) -> list:
     import capo_iottwinmaker.types.iot_site_wise_source_configuration_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_iottwinmaker.types.iot_site_wise_source_configuration_filter.serialize_json(
+            capo_iottwinmaker.types.iot_site_wise_source_configuration_filter._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> IotSiteWiseSourceConfigurationFilters:
+def _deserialize_json(data: list) -> IotSiteWiseSourceConfigurationFilters:
     import capo_iottwinmaker.types.iot_site_wise_source_configuration_filter
 
     out: IotSiteWiseSourceConfigurationFilters = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> IotSiteWiseSourceConfigurationFilters:
         if item is None:
             continue
         out.append(
-            capo_iottwinmaker.types.iot_site_wise_source_configuration_filter.deserialize_json(
+            capo_iottwinmaker.types.iot_site_wise_source_configuration_filter._deserialize_json(
                 item
             )
         )

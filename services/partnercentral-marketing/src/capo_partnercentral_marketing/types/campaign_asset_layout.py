@@ -19,7 +19,7 @@ class CampaignAssetLayout(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CampaignAssetLayout:
+def _deserialize_cbor(data: dict) -> CampaignAssetLayout:
     out: CampaignAssetLayout = {}  # type: ignore[typeddict-item]
     if data.get("Selected") is not None:
         out["selected"] = data["Selected"]
@@ -27,7 +27,7 @@ def deserialize_cbor(data: dict) -> CampaignAssetLayout:
         import capo_partnercentral_marketing.types.campaign_asset_layout_option_list
 
         out["options"] = (
-            capo_partnercentral_marketing.types.campaign_asset_layout_option_list.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_asset_layout_option_list._deserialize_cbor(
                 data["Options"]
             )
         )

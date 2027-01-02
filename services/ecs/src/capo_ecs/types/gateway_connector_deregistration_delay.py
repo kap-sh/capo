@@ -14,14 +14,14 @@ class GatewayConnectorDeregistrationDelay(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GatewayConnectorDeregistrationDelay) -> dict:
+def _serialize_aws_json_1_1(value: GatewayConnectorDeregistrationDelay) -> dict:
     out: dict = {}
     if "timeout_seconds" in value:
         out["timeoutSeconds"] = value["timeout_seconds"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GatewayConnectorDeregistrationDelay:
+def _deserialize_aws_json_1_1(data: dict) -> GatewayConnectorDeregistrationDelay:
     out: GatewayConnectorDeregistrationDelay = {}  # type: ignore[typeddict-item]
     if data.get("timeoutSeconds") is not None:
         out["timeout_seconds"] = data["timeoutSeconds"]

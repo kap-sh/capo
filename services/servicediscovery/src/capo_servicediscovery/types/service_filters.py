@@ -11,22 +11,22 @@ ServiceFilters: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceFilters) -> list:
+def _serialize_aws_json_1_1(value: ServiceFilters) -> list:
     import capo_servicediscovery.types.service_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_servicediscovery.types.service_filter.serialize_aws_json_1_1(item)
+            capo_servicediscovery.types.service_filter._serialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ServiceFilters) -> list:
+def _serialize_cbor(value: ServiceFilters) -> list:
     import capo_servicediscovery.types.service_filter
 
     out: list = []
     for item in value:
-        out.append(capo_servicediscovery.types.service_filter.serialize_cbor(item))
+        out.append(capo_servicediscovery.types.service_filter._serialize_cbor(item))
     return out

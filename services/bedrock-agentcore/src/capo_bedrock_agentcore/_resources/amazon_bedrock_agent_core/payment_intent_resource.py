@@ -107,7 +107,7 @@ class PaymentIntentResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreatePaymentIntent")
         )
         input_: capo_bedrock_agentcore.types.create_payment_intent_request.CreatePaymentIntentRequest = {
@@ -174,7 +174,7 @@ class PaymentIntentResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetPaymentIntent")
         )
         input_: capo_bedrock_agentcore.types.get_payment_intent_request.GetPaymentIntentRequest = {
@@ -250,11 +250,11 @@ class PaymentIntentResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.authorize_payment_intent_request
 
-            return capo_bedrock_agentcore.types.authorize_payment_intent_request.redact_sensitive(
+            return capo_bedrock_agentcore.types.authorize_payment_intent_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("AuthorizePaymentIntent", redact_input=_redact_input),
         )
@@ -327,7 +327,7 @@ class PaymentIntentResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelPaymentIntent")
         )
         input_: capo_bedrock_agentcore.types.cancel_payment_intent_request.CancelPaymentIntentRequest = {
@@ -401,7 +401,7 @@ class PaymentIntentResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CapturePaymentIntent")
         )
         input_: capo_bedrock_agentcore.types.capture_payment_intent_request.CapturePaymentIntentRequest = {
@@ -480,11 +480,11 @@ class PaymentIntentResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.create_buyer_approval_url_response
 
-            return capo_bedrock_agentcore.types.create_buyer_approval_url_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.create_buyer_approval_url_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateBuyerApprovalUrl", redact_output=_redact_output),
         )
@@ -561,11 +561,11 @@ class PaymentIntentResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.initiate_payment_intent_response
 
-            return capo_bedrock_agentcore.types.initiate_payment_intent_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.initiate_payment_intent_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("InitiatePaymentIntent", redact_output=_redact_output),
         )
@@ -647,7 +647,7 @@ class AsyncPaymentIntentResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreatePaymentIntent")
         )
         input_: capo_bedrock_agentcore.types.create_payment_intent_request.CreatePaymentIntentRequest = {
@@ -715,7 +715,7 @@ class AsyncPaymentIntentResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetPaymentIntent")
         )
         input_: capo_bedrock_agentcore.types.get_payment_intent_request.GetPaymentIntentRequest = {
@@ -792,11 +792,11 @@ class AsyncPaymentIntentResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.authorize_payment_intent_request
 
-            return capo_bedrock_agentcore.types.authorize_payment_intent_request.redact_sensitive(
+            return capo_bedrock_agentcore.types.authorize_payment_intent_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("AuthorizePaymentIntent", redact_input=_redact_input),
         )
@@ -870,7 +870,7 @@ class AsyncPaymentIntentResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelPaymentIntent")
         )
         input_: capo_bedrock_agentcore.types.cancel_payment_intent_request.CancelPaymentIntentRequest = {
@@ -945,7 +945,7 @@ class AsyncPaymentIntentResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CapturePaymentIntent")
         )
         input_: capo_bedrock_agentcore.types.capture_payment_intent_request.CapturePaymentIntentRequest = {
@@ -1025,11 +1025,11 @@ class AsyncPaymentIntentResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.create_buyer_approval_url_response
 
-            return capo_bedrock_agentcore.types.create_buyer_approval_url_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.create_buyer_approval_url_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateBuyerApprovalUrl", redact_output=_redact_output),
         )
@@ -1107,11 +1107,11 @@ class AsyncPaymentIntentResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.initiate_payment_intent_response
 
-            return capo_bedrock_agentcore.types.initiate_payment_intent_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.initiate_payment_intent_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("InitiatePaymentIntent", redact_output=_redact_output),
         )

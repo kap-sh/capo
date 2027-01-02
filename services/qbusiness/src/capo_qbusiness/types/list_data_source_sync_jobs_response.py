@@ -19,12 +19,12 @@ class ListDataSourceSyncJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDataSourceSyncJobsResponse:
+def _deserialize_json(data: dict) -> ListDataSourceSyncJobsResponse:
     out: ListDataSourceSyncJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("history") is not None:
         import capo_qbusiness.types.data_source_sync_jobs
 
-        out["history"] = capo_qbusiness.types.data_source_sync_jobs.deserialize_json(
+        out["history"] = capo_qbusiness.types.data_source_sync_jobs._deserialize_json(
             data["history"]
         )
     if data.get("nextToken") is not None:

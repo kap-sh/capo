@@ -14,14 +14,14 @@ class GetGatewayInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetGatewayInput) -> dict:
+def _serialize_aws_json_1_0(value: GetGatewayInput) -> dict:
     out: dict = {}
     out["GatewayArn"] = value["gateway_arn"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetGatewayInput) -> dict:
+def _serialize_cbor(value: GetGatewayInput) -> dict:
     out: dict = {}
     out["GatewayArn"] = value["gateway_arn"]
     return out

@@ -44,7 +44,7 @@ class GetConnectorV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetConnectorV2Response:
+def _deserialize_json(data: dict) -> GetConnectorV2Response:
     out: GetConnectorV2Response = {}  # type: ignore[typeddict-item]
     if data.get("ConnectorArn") is not None:
         out["connector_arn"] = data["ConnectorArn"]
@@ -59,26 +59,26 @@ def deserialize_json(data: dict) -> GetConnectorV2Response:
     if data.get("CreatedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["created_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["created_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("LastUpdatedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["last_updated_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["last_updated_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["LastUpdatedAt"]
         )
     if data.get("Health") is not None:
         import capo_securityhub.types.health_check
 
-        out["health"] = capo_securityhub.types.health_check.deserialize_json(
+        out["health"] = capo_securityhub.types.health_check._deserialize_json(
             data["Health"]
         )
     if data.get("ProviderDetail") is not None:
         import capo_securityhub.types.provider_detail
 
         out["provider_detail"] = (
-            capo_securityhub.types.provider_detail.deserialize_json(
+            capo_securityhub.types.provider_detail._deserialize_json(
                 data["ProviderDetail"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> GetConnectorV2Response:
         import capo_securityhub.types.enablement_status
 
         out["enablement_status"] = (
-            capo_securityhub.types.enablement_status.deserialize_json(
+            capo_securityhub.types.enablement_status._deserialize_json(
                 data["EnablementStatus"]
             )
         )

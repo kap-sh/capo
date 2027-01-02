@@ -30,14 +30,14 @@ class CreateAllowListRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAllowListRequest) -> dict:
+def _serialize_json(value: CreateAllowListRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     if "criteria" in value:
         import capo_macie2.types.allow_list_criteria
 
-        out["criteria"] = capo_macie2.types.allow_list_criteria.serialize_json(
+        out["criteria"] = capo_macie2.types.allow_list_criteria._serialize_json(
             value["criteria"]
         )
     if "description" in value:
@@ -47,5 +47,5 @@ def serialize_json(value: CreateAllowListRequest) -> dict:
     if "tags" in value:
         import capo_macie2.types.tag_map
 
-        out["tags"] = capo_macie2.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_macie2.types.tag_map._serialize_json(value["tags"])
     return out

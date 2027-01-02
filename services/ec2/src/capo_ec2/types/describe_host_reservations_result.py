@@ -21,14 +21,14 @@ class DescribeHostReservationsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeHostReservationsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeHostReservationsResult:
     out: DescribeHostReservationsResult = {}  # type: ignore[typeddict-item]
     child_host_reservation_set = el.find("hostReservationSet")
     if child_host_reservation_set is not None:
         import capo_ec2.types.host_reservation_set
 
         out["host_reservation_set"] = (
-            capo_ec2.types.host_reservation_set.deserialize_ec2_query(
+            capo_ec2.types.host_reservation_set._deserialize_ec2_query(
                 child_host_reservation_set
             )
         )

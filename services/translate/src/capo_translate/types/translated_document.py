@@ -16,13 +16,13 @@ class TranslatedDocument(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TranslatedDocument:
+def _deserialize_aws_json_1_1(data: dict) -> TranslatedDocument:
     out: TranslatedDocument = {}  # type: ignore[typeddict-item]
     if data.get("Content") is not None:
         import capo_translate.types.translated_document_content
 
         out["content"] = (
-            capo_translate.types.translated_document_content.deserialize_aws_json_1_1(
+            capo_translate.types.translated_document_content._deserialize_aws_json_1_1(
                 data["Content"]
             )
         )
@@ -32,13 +32,13 @@ def deserialize_aws_json_1_1(data: dict) -> TranslatedDocument:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TranslatedDocument:
+def _deserialize_cbor(data: dict) -> TranslatedDocument:
     out: TranslatedDocument = {}  # type: ignore[typeddict-item]
     if data.get("Content") is not None:
         import capo_translate.types.translated_document_content
 
         out["content"] = (
-            capo_translate.types.translated_document_content.deserialize_cbor(
+            capo_translate.types.translated_document_content._deserialize_cbor(
                 data["Content"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_cbor(data: dict) -> TranslatedDocument:
     return out
 
 
-def redact_sensitive(value: TranslatedDocument) -> dict[str, Any]:
+def _redact_sensitive(value: TranslatedDocument) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

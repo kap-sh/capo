@@ -27,17 +27,17 @@ class MediaConcurrency(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaConcurrency) -> dict:
+def _serialize_json(value: MediaConcurrency) -> dict:
     out: dict = {}
     import capo_connect.types.channel
 
-    out["Channel"] = capo_connect.types.channel.serialize_json(value["channel"])
+    out["Channel"] = capo_connect.types.channel._serialize_json(value["channel"])
     out["Concurrency"] = value.get("concurrency", 0)
     if "cross_channel_behavior" in value:
         import capo_connect.types.cross_channel_behavior
 
         out["CrossChannelBehavior"] = (
-            capo_connect.types.cross_channel_behavior.serialize_json(
+            capo_connect.types.cross_channel_behavior._serialize_json(
                 value["cross_channel_behavior"]
             )
         )
@@ -45,19 +45,19 @@ def serialize_json(value: MediaConcurrency) -> dict:
         import capo_connect.types.workload_type_concurrencies
 
         out["WorkloadTypeConcurrencies"] = (
-            capo_connect.types.workload_type_concurrencies.serialize_json(
+            capo_connect.types.workload_type_concurrencies._serialize_json(
                 value["workload_type_concurrencies"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MediaConcurrency:
+def _deserialize_json(data: dict) -> MediaConcurrency:
     out: MediaConcurrency = {}  # type: ignore[typeddict-item]
     if data.get("Channel") is not None:
         import capo_connect.types.channel
 
-        out["channel"] = capo_connect.types.channel.deserialize_json(data["Channel"])
+        out["channel"] = capo_connect.types.channel._deserialize_json(data["Channel"])
     else:
         import typing
 
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> MediaConcurrency:
         import capo_connect.types.cross_channel_behavior
 
         out["cross_channel_behavior"] = (
-            capo_connect.types.cross_channel_behavior.deserialize_json(
+            capo_connect.types.cross_channel_behavior._deserialize_json(
                 data["CrossChannelBehavior"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> MediaConcurrency:
         import capo_connect.types.workload_type_concurrencies
 
         out["workload_type_concurrencies"] = (
-            capo_connect.types.workload_type_concurrencies.deserialize_json(
+            capo_connect.types.workload_type_concurrencies._deserialize_json(
                 data["WorkloadTypeConcurrencies"]
             )
         )

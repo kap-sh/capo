@@ -10,9 +10,9 @@ MetadataGenerationRunType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataGenerationRunType) -> str:
+def _serialize_json(value: MetadataGenerationRunType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MetadataGenerationRunType:
+def _deserialize_json(data: str) -> MetadataGenerationRunType:
     return cast(MetadataGenerationRunType, data)

@@ -18,7 +18,7 @@ class FunctionRef(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionRef) -> dict:
+def _serialize_json(value: FunctionRef) -> dict:
     out: dict = {}
     if "run_condition" in value:
         out["RunCondition"] = value["run_condition"]
@@ -29,7 +29,7 @@ def serialize_json(value: FunctionRef) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FunctionRef:
+def _deserialize_json(data: dict) -> FunctionRef:
     out: FunctionRef = {}  # type: ignore[typeddict-item]
     if data.get("RunCondition") is not None:
         out["run_condition"] = data["RunCondition"]

@@ -48,7 +48,7 @@ class OidcConfigOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OidcConfigOutput:
+def _deserialize_json(data: dict) -> OidcConfigOutput:
     out: OidcConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("IssuerUrl") is not None:
         out["issuer_url"] = data["IssuerUrl"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> OidcConfigOutput:
         import capo_amplifygen3.types.access_control_token_type
 
         out["token_type"] = (
-            capo_amplifygen3.types.access_control_token_type.deserialize_json(
+            capo_amplifygen3.types.access_control_token_type._deserialize_json(
                 data["TokenType"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> OidcConfigOutput:
         import capo_amplifygen3.types.token_validation_list
 
         out["token_validations"] = (
-            capo_amplifygen3.types.token_validation_list.deserialize_json(
+            capo_amplifygen3.types.token_validation_list._deserialize_json(
                 data["TokenValidations"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> OidcConfigOutput:
         import capo_amplifygen3.types.access_control_grant_type
 
         out["grant_type"] = (
-            capo_amplifygen3.types.access_control_grant_type.deserialize_json(
+            capo_amplifygen3.types.access_control_grant_type._deserialize_json(
                 data["GrantType"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> OidcConfigOutput:
         import capo_amplifygen3.types.refresh_token_strategy
 
         out["refresh_token_strategy"] = (
-            capo_amplifygen3.types.refresh_token_strategy.deserialize_json(
+            capo_amplifygen3.types.refresh_token_strategy._deserialize_json(
                 data["RefreshTokenStrategy"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> OidcConfigOutput:
         import capo_amplifygen3.types.request_params_map
 
         out["authorize_request_params"] = (
-            capo_amplifygen3.types.request_params_map.deserialize_json(
+            capo_amplifygen3.types.request_params_map._deserialize_json(
                 data["AuthorizeRequestParams"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> OidcConfigOutput:
         import capo_amplifygen3.types.request_params_map
 
         out["token_request_params"] = (
-            capo_amplifygen3.types.request_params_map.deserialize_json(
+            capo_amplifygen3.types.request_params_map._deserialize_json(
                 data["TokenRequestParams"]
             )
         )

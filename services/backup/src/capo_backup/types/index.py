@@ -9,9 +9,9 @@ Index: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Index) -> str:
+def _serialize_json(value: Index) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Index:
+def _deserialize_json(data: str) -> Index:
     return cast(Index, data)

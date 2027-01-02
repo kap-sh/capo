@@ -22,7 +22,7 @@ class CreateStreamSessionConnectionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateStreamSessionConnectionInput) -> dict:
+def _serialize_json(value: CreateStreamSessionConnectionInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
@@ -30,7 +30,7 @@ def serialize_json(value: CreateStreamSessionConnectionInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateStreamSessionConnectionInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateStreamSessionConnectionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "signal_request" in value:
         out["signal_request"] = "*** Sensitive Data Redacted ***"

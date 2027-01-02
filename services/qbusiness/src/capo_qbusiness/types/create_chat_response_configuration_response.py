@@ -17,7 +17,7 @@ class CreateChatResponseConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateChatResponseConfigurationResponse:
+def _deserialize_json(data: dict) -> CreateChatResponseConfigurationResponse:
     out: CreateChatResponseConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("chatResponseConfigurationId") is not None:
         out["chat_response_configuration_id"] = data["chatResponseConfigurationId"]

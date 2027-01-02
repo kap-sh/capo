@@ -14,12 +14,12 @@ class EvaluationAnswerInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationAnswerInput) -> dict:
+def _serialize_json(value: EvaluationAnswerInput) -> dict:
     out: dict = {}
     if "value" in value:
         import capo_connect.types.evaluation_answer_data
 
-        out["Value"] = capo_connect.types.evaluation_answer_data.serialize_json(
+        out["Value"] = capo_connect.types.evaluation_answer_data._serialize_json(
             value["value"]
         )
     return out

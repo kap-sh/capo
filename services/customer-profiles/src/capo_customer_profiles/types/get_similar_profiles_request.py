@@ -28,11 +28,11 @@ class GetSimilarProfilesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSimilarProfilesRequest) -> dict:
+def _serialize_json(value: GetSimilarProfilesRequest) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.match_type
 
-    out["MatchType"] = capo_customer_profiles.types.match_type.serialize_json(
+    out["MatchType"] = capo_customer_profiles.types.match_type._serialize_json(
         value["match_type"]
     )
     out["SearchKey"] = value["search_key"]

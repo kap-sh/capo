@@ -16,7 +16,7 @@ class AlertManagerDefinitionStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AlertManagerDefinitionStatus:
+def _deserialize_json(data: dict) -> AlertManagerDefinitionStatus:
     out: AlertManagerDefinitionStatus = {}  # type: ignore[typeddict-item]
     if data.get("statusCode") is not None:
         out["status_code"] = data["statusCode"]

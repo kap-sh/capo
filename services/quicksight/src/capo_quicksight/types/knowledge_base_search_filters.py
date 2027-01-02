@@ -11,12 +11,12 @@ KnowledgeBaseSearchFilters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseSearchFilters) -> list:
+def _serialize_json(value: KnowledgeBaseSearchFilters) -> list:
     import capo_quicksight.types.knowledge_base_search_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.knowledge_base_search_filter.serialize_json(item)
+            capo_quicksight.types.knowledge_base_search_filter._serialize_json(item)
         )
     return out

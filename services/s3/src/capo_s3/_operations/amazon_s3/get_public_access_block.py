@@ -45,7 +45,7 @@ def handle_response(
     out: capo_s3.types.get_public_access_block_output.GetPublicAccessBlockOutput = {}  # type: ignore[typeddict-item]
     if payload:
         out["public_access_block_configuration"] = (
-            capo_s3.types.public_access_block_configuration.deserialize_xml(
+            capo_s3.types.public_access_block_configuration._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -59,7 +59,7 @@ async def async_handle_response(
     out: capo_s3.types.get_public_access_block_output.GetPublicAccessBlockOutput = {}  # type: ignore[typeddict-item]
     if payload:
         out["public_access_block_configuration"] = (
-            capo_s3.types.public_access_block_configuration.deserialize_xml(
+            capo_s3.types.public_access_block_configuration._deserialize_xml(
                 fromstring(payload)
             )
         )

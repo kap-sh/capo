@@ -19,7 +19,7 @@ class TrialComponentSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TrialComponentSource:
+def _deserialize_aws_json_1_1(data: dict) -> TrialComponentSource:
     out: TrialComponentSource = {}  # type: ignore[typeddict-item]
     if data.get("SourceArn") is not None:
         out["source_arn"] = data["SourceArn"]

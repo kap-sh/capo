@@ -20,13 +20,13 @@ class GetCredentialsForIdentityInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCredentialsForIdentityInput) -> dict:
+def _serialize_aws_json_1_1(value: GetCredentialsForIdentityInput) -> dict:
     out: dict = {}
     out["IdentityId"] = value["identity_id"]
     if "logins" in value:
         import capo_cognito_identity.types.logins_map
 
-        out["Logins"] = capo_cognito_identity.types.logins_map.serialize_aws_json_1_1(
+        out["Logins"] = capo_cognito_identity.types.logins_map._serialize_aws_json_1_1(
             value["logins"]
         )
     if "custom_role_arn" in value:
@@ -34,12 +34,12 @@ def serialize_aws_json_1_1(value: GetCredentialsForIdentityInput) -> dict:
     return out
 
 
-def redact_sensitive(value: GetCredentialsForIdentityInput) -> dict[str, Any]:
+def _redact_sensitive(value: GetCredentialsForIdentityInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "logins" in value:
         import capo_cognito_identity.types.logins_map
 
-        out["logins"] = capo_cognito_identity.types.logins_map.redact_sensitive(
+        out["logins"] = capo_cognito_identity.types.logins_map._redact_sensitive(
             value["logins"]
         )
     return out

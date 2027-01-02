@@ -19,13 +19,13 @@ class ListEntitySecurityProfilesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEntitySecurityProfilesResponse:
+def _deserialize_json(data: dict) -> ListEntitySecurityProfilesResponse:
     out: ListEntitySecurityProfilesResponse = {}  # type: ignore[typeddict-item]
     if data.get("SecurityProfiles") is not None:
         import capo_connect.types.security_profiles100
 
         out["security_profiles"] = (
-            capo_connect.types.security_profiles100.deserialize_json(
+            capo_connect.types.security_profiles100._deserialize_json(
                 data["SecurityProfiles"]
             )
         )

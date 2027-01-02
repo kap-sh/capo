@@ -17,14 +17,14 @@ class StartDiscovererResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartDiscovererResponse:
+def _deserialize_json(data: dict) -> StartDiscovererResponse:
     out: StartDiscovererResponse = {}  # type: ignore[typeddict-item]
     if data.get("DiscovererId") is not None:
         out["discoverer_id"] = data["DiscovererId"]
     if data.get("State") is not None:
         import capo_schemas.types.discoverer_state
 
-        out["state"] = capo_schemas.types.discoverer_state.deserialize_json(
+        out["state"] = capo_schemas.types.discoverer_state._deserialize_json(
             data["State"]
         )
     return out

@@ -17,12 +17,12 @@ class AssociateApplicationsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateApplicationsInput) -> dict:
+def _serialize_json(value: AssociateApplicationsInput) -> dict:
     out: dict = {}
     import capo_gameliftstreams.types.identifiers
 
     out["ApplicationIdentifiers"] = (
-        capo_gameliftstreams.types.identifiers.serialize_json(
+        capo_gameliftstreams.types.identifiers._serialize_json(
             value["application_identifiers"]
         )
     )

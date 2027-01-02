@@ -13,7 +13,7 @@ DashboardValidationMessages: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> DashboardValidationMessages:
+def _deserialize_aws_json_1_0(data: list) -> DashboardValidationMessages:
     import capo_cloudwatch.types.dashboard_validation_message
 
     out: DashboardValidationMessages = []
@@ -21,7 +21,7 @@ def deserialize_aws_json_1_0(data: list) -> DashboardValidationMessages:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch.types.dashboard_validation_message.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.dashboard_validation_message._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -29,30 +29,30 @@ def deserialize_aws_json_1_0(data: list) -> DashboardValidationMessages:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DashboardValidationMessages:
+def _deserialize_query(el: Element) -> DashboardValidationMessages:
     import capo_cloudwatch.types.dashboard_validation_message
 
     out: DashboardValidationMessages = []
     for child in el.findall("member"):
         out.append(
-            capo_cloudwatch.types.dashboard_validation_message.deserialize_query(child)
+            capo_cloudwatch.types.dashboard_validation_message._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DashboardValidationMessages:
+def _deserialize_query_flat(parent: Element, tag: str) -> DashboardValidationMessages:
     import capo_cloudwatch.types.dashboard_validation_message
 
     out: DashboardValidationMessages = []
     for child in parent.findall(tag):
         out.append(
-            capo_cloudwatch.types.dashboard_validation_message.deserialize_query(child)
+            capo_cloudwatch.types.dashboard_validation_message._deserialize_query(child)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> DashboardValidationMessages:
+def _deserialize_cbor(data: list) -> DashboardValidationMessages:
     import capo_cloudwatch.types.dashboard_validation_message
 
     out: DashboardValidationMessages = []
@@ -60,6 +60,6 @@ def deserialize_cbor(data: list) -> DashboardValidationMessages:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch.types.dashboard_validation_message.deserialize_cbor(item)
+            capo_cloudwatch.types.dashboard_validation_message._deserialize_cbor(item)
         )
     return out

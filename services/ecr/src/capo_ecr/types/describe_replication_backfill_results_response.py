@@ -52,7 +52,7 @@ class DescribeReplicationBackfillResultsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeReplicationBackfillResultsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeReplicationBackfillResultsResponse:
     out: DescribeReplicationBackfillResultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:
         out["registry_id"] = data["registryId"]
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeReplicationBackfillResultsRe
         import capo_ecr.types.replication_destination
 
         out["destination"] = (
-            capo_ecr.types.replication_destination.deserialize_aws_json_1_1(
+            capo_ecr.types.replication_destination._deserialize_aws_json_1_1(
                 data["destination"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeReplicationBackfillResultsRe
         import capo_ecr.types.replication_backfill_status
 
         out["status"] = (
-            capo_ecr.types.replication_backfill_status.deserialize_aws_json_1_1(
+            capo_ecr.types.replication_backfill_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeReplicationBackfillResultsRe
         import capo_ecr.types.replication_backfill_progress
 
         out["progress"] = (
-            capo_ecr.types.replication_backfill_progress.deserialize_aws_json_1_1(
+            capo_ecr.types.replication_backfill_progress._deserialize_aws_json_1_1(
                 data["progress"]
             )
         )
@@ -88,20 +88,20 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeReplicationBackfillResultsRe
         import capo_ecr.types.replication_backfill_result_list
 
         out["results"] = (
-            capo_ecr.types.replication_backfill_result_list.deserialize_aws_json_1_1(
+            capo_ecr.types.replication_backfill_result_list._deserialize_aws_json_1_1(
                 data["results"]
             )
         )
     if data.get("startedAt") is not None:
         import capo_ecr.types.date
 
-        out["started_at"] = capo_ecr.types.date.deserialize_aws_json_1_1(
+        out["started_at"] = capo_ecr.types.date._deserialize_aws_json_1_1(
             data["startedAt"]
         )
     if data.get("endedAt") is not None:
         import capo_ecr.types.date
 
-        out["ended_at"] = capo_ecr.types.date.deserialize_aws_json_1_1(data["endedAt"])
+        out["ended_at"] = capo_ecr.types.date._deserialize_aws_json_1_1(data["endedAt"])
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     return out

@@ -24,14 +24,14 @@ class AssignIpv6AddressesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AssignIpv6AddressesResult:
+def _deserialize_ec2_query(el: Element) -> AssignIpv6AddressesResult:
     out: AssignIpv6AddressesResult = {}  # type: ignore[typeddict-item]
     child_assigned_ipv6_addresses = el.find("assignedIpv6Addresses")
     if child_assigned_ipv6_addresses is not None:
         import capo_ec2.types.ipv6_address_list
 
         out["assigned_ipv6_addresses"] = (
-            capo_ec2.types.ipv6_address_list.deserialize_ec2_query(
+            capo_ec2.types.ipv6_address_list._deserialize_ec2_query(
                 child_assigned_ipv6_addresses
             )
         )
@@ -40,7 +40,7 @@ def deserialize_ec2_query(el: Element) -> AssignIpv6AddressesResult:
         import capo_ec2.types.ip_prefix_list
 
         out["assigned_ipv6_prefixes"] = (
-            capo_ec2.types.ip_prefix_list.deserialize_ec2_query(
+            capo_ec2.types.ip_prefix_list._deserialize_ec2_query(
                 child_assigned_ipv6_prefixes
             )
         )

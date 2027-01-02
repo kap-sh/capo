@@ -28,7 +28,7 @@ class AccessKey(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AccessKey:
+def _deserialize_query(el: Element) -> AccessKey:
     out: AccessKey = {}  # type: ignore[typeddict-item]
     child_user_name = el.find("UserName")
     if child_user_name is not None:
@@ -44,7 +44,7 @@ def deserialize_query(el: Element) -> AccessKey:
     if child_status is not None:
         import capo_iam.types.status_type
 
-        out["status"] = capo_iam.types.status_type.deserialize_query(child_status)
+        out["status"] = capo_iam.types.status_type._deserialize_query(child_status)
     else:
         import typing
 
@@ -58,13 +58,13 @@ def deserialize_query(el: Element) -> AccessKey:
     if child_create_date is not None:
         import capo_iam.types.date_type
 
-        out["create_date"] = capo_iam.types.date_type.deserialize_query(
+        out["create_date"] = capo_iam.types.date_type._deserialize_query(
             child_create_date
         )
     return out
 
 
-def redact_sensitive(value: AccessKey) -> dict[str, Any]:
+def _redact_sensitive(value: AccessKey) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "secret_access_key" in value:
         out["secret_access_key"] = "*** Sensitive Data Redacted ***"

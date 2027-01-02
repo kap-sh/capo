@@ -13,7 +13,7 @@ RealTimeContactAnalysisMatchedDetails: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RealTimeContactAnalysisMatchedDetails:
+def _deserialize_json(data: dict) -> RealTimeContactAnalysisMatchedDetails:
     out: RealTimeContactAnalysisMatchedDetails = {}
     for key, value in data.items():
         if value is None:
@@ -21,7 +21,7 @@ def deserialize_json(data: dict) -> RealTimeContactAnalysisMatchedDetails:
         import capo_connect.types.real_time_contact_analysis_category_details
 
         out[key] = (
-            capo_connect.types.real_time_contact_analysis_category_details.deserialize_json(
+            capo_connect.types.real_time_contact_analysis_category_details._deserialize_json(
                 value
             )
         )

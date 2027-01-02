@@ -11,21 +11,21 @@ GuardrailContentFiltersConfig: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailContentFiltersConfig) -> list:
+def _serialize_json(value: GuardrailContentFiltersConfig) -> list:
     import capo_bedrock.types.guardrail_content_filter_config
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock.types.guardrail_content_filter_config.serialize_json(item)
+            capo_bedrock.types.guardrail_content_filter_config._serialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: GuardrailContentFiltersConfig) -> list[Any]:
+def _redact_sensitive(value: GuardrailContentFiltersConfig) -> list[Any]:
     import capo_bedrock.types.guardrail_content_filter_config
 
     return [
-        capo_bedrock.types.guardrail_content_filter_config.redact_sensitive(item)
+        capo_bedrock.types.guardrail_content_filter_config._redact_sensitive(item)
         for item in value
     ]

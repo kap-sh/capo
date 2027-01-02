@@ -26,7 +26,7 @@ class TagSearchCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagSearchCondition) -> dict:
+def _serialize_json(value: TagSearchCondition) -> dict:
     out: dict = {}
     if "tag_key" in value:
         out["tagKey"] = value["tag_key"]
@@ -36,7 +36,7 @@ def serialize_json(value: TagSearchCondition) -> dict:
         import capo_connect.types.string_comparison_type
 
         out["tagKeyComparisonType"] = (
-            capo_connect.types.string_comparison_type.serialize_json(
+            capo_connect.types.string_comparison_type._serialize_json(
                 value["tag_key_comparison_type"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: TagSearchCondition) -> dict:
         import capo_connect.types.string_comparison_type
 
         out["tagValueComparisonType"] = (
-            capo_connect.types.string_comparison_type.serialize_json(
+            capo_connect.types.string_comparison_type._serialize_json(
                 value["tag_value_comparison_type"]
             )
         )

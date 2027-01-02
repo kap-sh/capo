@@ -36,7 +36,7 @@ class RoutingInformationNextHop(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RoutingInformationNextHop:
+def _deserialize_json(data: dict) -> RoutingInformationNextHop:
     out: RoutingInformationNextHop = {}  # type: ignore[typeddict-item]
     if data.get("IpAddress") is not None:
         out["ip_address"] = data["IpAddress"]

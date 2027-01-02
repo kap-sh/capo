@@ -21,7 +21,7 @@ class S3ExpressDirectoryBucketConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3ExpressDirectoryBucketConfiguration) -> dict:
+def _serialize_json(value: S3ExpressDirectoryBucketConfiguration) -> dict:
     out: dict = {}
     if "bucket_policy" in value:
         out["bucketPolicy"] = value["bucket_policy"]
@@ -29,14 +29,14 @@ def serialize_json(value: S3ExpressDirectoryBucketConfiguration) -> dict:
         import capo_accessanalyzer.types.s3_express_directory_access_point_configurations_map
 
         out["accessPoints"] = (
-            capo_accessanalyzer.types.s3_express_directory_access_point_configurations_map.serialize_json(
+            capo_accessanalyzer.types.s3_express_directory_access_point_configurations_map._serialize_json(
                 value["access_points"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> S3ExpressDirectoryBucketConfiguration:
+def _deserialize_json(data: dict) -> S3ExpressDirectoryBucketConfiguration:
     out: S3ExpressDirectoryBucketConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("bucketPolicy") is not None:
         out["bucket_policy"] = data["bucketPolicy"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> S3ExpressDirectoryBucketConfiguration:
         import capo_accessanalyzer.types.s3_express_directory_access_point_configurations_map
 
         out["access_points"] = (
-            capo_accessanalyzer.types.s3_express_directory_access_point_configurations_map.deserialize_json(
+            capo_accessanalyzer.types.s3_express_directory_access_point_configurations_map._deserialize_json(
                 data["accessPoints"]
             )
         )

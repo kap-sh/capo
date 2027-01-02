@@ -6,5 +6,5 @@ TextToSqlConfigurationType: TypeAlias = Literal["KNOWLEDGE_BASE",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextToSqlConfigurationType) -> str:
+def _serialize_json(value: TextToSqlConfigurationType) -> str:
     return value

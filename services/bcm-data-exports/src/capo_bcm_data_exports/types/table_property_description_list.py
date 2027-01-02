@@ -11,7 +11,7 @@ TablePropertyDescriptionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TablePropertyDescriptionList:
+def _deserialize_aws_json_1_1(data: list) -> TablePropertyDescriptionList:
     import capo_bcm_data_exports.types.table_property_description
 
     out: TablePropertyDescriptionList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> TablePropertyDescriptionList:
         if item is None:
             continue
         out.append(
-            capo_bcm_data_exports.types.table_property_description.deserialize_aws_json_1_1(
+            capo_bcm_data_exports.types.table_property_description._deserialize_aws_json_1_1(
                 item
             )
         )

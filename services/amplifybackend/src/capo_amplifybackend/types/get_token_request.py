@@ -16,6 +16,6 @@ class GetTokenRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTokenRequest) -> dict:
+def _serialize_json(value: GetTokenRequest) -> dict:
     out: dict = {}
     return out

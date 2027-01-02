@@ -11,7 +11,7 @@ ContainerAttributes: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ContainerAttributes:
+def _deserialize_aws_json_1_1(data: list) -> ContainerAttributes:
     import capo_gamelift.types.container_attribute
 
     out: ContainerAttributes = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> ContainerAttributes:
         if item is None:
             continue
         out.append(
-            capo_gamelift.types.container_attribute.deserialize_aws_json_1_1(item)
+            capo_gamelift.types.container_attribute._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ContainerAttributes:
+def _deserialize_cbor(data: list) -> ContainerAttributes:
     import capo_gamelift.types.container_attribute
 
     out: ContainerAttributes = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_gamelift.types.container_attribute.deserialize_cbor(item))
+        out.append(capo_gamelift.types.container_attribute._deserialize_cbor(item))
     return out

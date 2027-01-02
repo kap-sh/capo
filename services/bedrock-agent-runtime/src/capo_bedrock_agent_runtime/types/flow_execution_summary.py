@@ -35,7 +35,7 @@ class FlowExecutionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FlowExecutionSummary:
+def _deserialize_json(data: dict) -> FlowExecutionSummary:
     out: FlowExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("executionArn") is not None:
         out["execution_arn"] = data["executionArn"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> FlowExecutionSummary:
         import capo_bedrock_agent_runtime.types.flow_execution_status
 
         out["status"] = (
-            capo_bedrock_agent_runtime.types.flow_execution_status.deserialize_json(
+            capo_bedrock_agent_runtime.types.flow_execution_status._deserialize_json(
                 data["status"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> FlowExecutionSummary:
         import capo_bedrock_agent_runtime.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agent_runtime.types.date_timestamp.deserialize_json(
+            capo_bedrock_agent_runtime.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> FlowExecutionSummary:
         import capo_bedrock_agent_runtime.types.date_timestamp
 
         out["ended_at"] = (
-            capo_bedrock_agent_runtime.types.date_timestamp.deserialize_json(
+            capo_bedrock_agent_runtime.types.date_timestamp._deserialize_json(
                 data["endedAt"]
             )
         )

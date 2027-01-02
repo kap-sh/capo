@@ -10,5 +10,5 @@ SortInferenceExperimentsBy: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SortInferenceExperimentsBy) -> str:
+def _serialize_aws_json_1_1(value: SortInferenceExperimentsBy) -> str:
     return value

@@ -36,7 +36,7 @@ class OfferSetSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OfferSetSummary:
+def _deserialize_json(data: dict) -> OfferSetSummary:
     out: OfferSetSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> OfferSetSummary:
         import capo_marketplace_catalog.types.offer_set_state_string
 
         out["state"] = (
-            capo_marketplace_catalog.types.offer_set_state_string.deserialize_json(
+            capo_marketplace_catalog.types.offer_set_state_string._deserialize_json(
                 data["State"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> OfferSetSummary:
         import capo_marketplace_catalog.types.offer_set_associated_offer_ids_list
 
         out["associated_offer_ids"] = (
-            capo_marketplace_catalog.types.offer_set_associated_offer_ids_list.deserialize_json(
+            capo_marketplace_catalog.types.offer_set_associated_offer_ids_list._deserialize_json(
                 data["AssociatedOfferIds"]
             )
         )

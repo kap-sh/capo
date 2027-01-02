@@ -19,7 +19,7 @@ class DestinationProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationProperties) -> dict:
+def _serialize_json(value: DestinationProperties) -> dict:
     out: dict = {}
     if "destination_arn" in value:
         out["destinationArn"] = value["destination_arn"]
@@ -30,7 +30,7 @@ def serialize_json(value: DestinationProperties) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DestinationProperties:
+def _deserialize_json(data: dict) -> DestinationProperties:
     out: DestinationProperties = {}  # type: ignore[typeddict-item]
     if data.get("destinationArn") is not None:
         out["destination_arn"] = data["destinationArn"]

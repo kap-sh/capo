@@ -37,7 +37,7 @@ class CloudWatchAlarmConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CloudWatchAlarmConfiguration:
+def _deserialize_xml(el: Element) -> CloudWatchAlarmConfiguration:
     out: CloudWatchAlarmConfiguration = {}  # type: ignore[typeddict-item]
     child_evaluation_periods = el.find("EvaluationPeriods")
     if child_evaluation_periods is not None:
@@ -54,7 +54,7 @@ def deserialize_xml(el: Element) -> CloudWatchAlarmConfiguration:
         import capo_route_53.types.comparison_operator
 
         out["comparison_operator"] = (
-            capo_route_53.types.comparison_operator.deserialize_xml(
+            capo_route_53.types.comparison_operator._deserialize_xml(
                 child_comparison_operator
             )
         )
@@ -83,7 +83,7 @@ def deserialize_xml(el: Element) -> CloudWatchAlarmConfiguration:
     if child_statistic is not None:
         import capo_route_53.types.statistic
 
-        out["statistic"] = capo_route_53.types.statistic.deserialize_xml(
+        out["statistic"] = capo_route_53.types.statistic._deserialize_xml(
             child_statistic
         )
     else:
@@ -94,7 +94,7 @@ def deserialize_xml(el: Element) -> CloudWatchAlarmConfiguration:
     if child_dimensions is not None:
         import capo_route_53.types.dimension_list
 
-        out["dimensions"] = capo_route_53.types.dimension_list.deserialize_xml(
+        out["dimensions"] = capo_route_53.types.dimension_list._deserialize_xml(
             child_dimensions
         )
     return out

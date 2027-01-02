@@ -20,34 +20,34 @@ class ExternalSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExternalSource) -> dict:
+def _serialize_json(value: ExternalSource) -> dict:
     out: dict = {}
     import capo_bedrock.types.external_source_type
 
-    out["sourceType"] = capo_bedrock.types.external_source_type.serialize_json(
+    out["sourceType"] = capo_bedrock.types.external_source_type._serialize_json(
         value["source_type"]
     )
     if "s3_location" in value:
         import capo_bedrock.types.s3_object_doc
 
-        out["s3Location"] = capo_bedrock.types.s3_object_doc.serialize_json(
+        out["s3Location"] = capo_bedrock.types.s3_object_doc._serialize_json(
             value["s3_location"]
         )
     if "byte_content" in value:
         import capo_bedrock.types.byte_content_doc
 
-        out["byteContent"] = capo_bedrock.types.byte_content_doc.serialize_json(
+        out["byteContent"] = capo_bedrock.types.byte_content_doc._serialize_json(
             value["byte_content"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ExternalSource:
+def _deserialize_json(data: dict) -> ExternalSource:
     out: ExternalSource = {}  # type: ignore[typeddict-item]
     if data.get("sourceType") is not None:
         import capo_bedrock.types.external_source_type
 
-        out["source_type"] = capo_bedrock.types.external_source_type.deserialize_json(
+        out["source_type"] = capo_bedrock.types.external_source_type._deserialize_json(
             data["sourceType"]
         )
     else:
@@ -59,24 +59,24 @@ def deserialize_json(data: dict) -> ExternalSource:
     if data.get("s3Location") is not None:
         import capo_bedrock.types.s3_object_doc
 
-        out["s3_location"] = capo_bedrock.types.s3_object_doc.deserialize_json(
+        out["s3_location"] = capo_bedrock.types.s3_object_doc._deserialize_json(
             data["s3Location"]
         )
     if data.get("byteContent") is not None:
         import capo_bedrock.types.byte_content_doc
 
-        out["byte_content"] = capo_bedrock.types.byte_content_doc.deserialize_json(
+        out["byte_content"] = capo_bedrock.types.byte_content_doc._deserialize_json(
             data["byteContent"]
         )
     return out
 
 
-def redact_sensitive(value: ExternalSource) -> dict[str, Any]:
+def _redact_sensitive(value: ExternalSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "byte_content" in value:
         import capo_bedrock.types.byte_content_doc
 
-        out["byte_content"] = capo_bedrock.types.byte_content_doc.redact_sensitive(
+        out["byte_content"] = capo_bedrock.types.byte_content_doc._redact_sensitive(
             value["byte_content"]
         )
     return out

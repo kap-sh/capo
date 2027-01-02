@@ -40,7 +40,7 @@ class SpekeKeyProviderCmaf(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpekeKeyProviderCmaf) -> dict:
+def _serialize_json(value: SpekeKeyProviderCmaf) -> dict:
     out: dict = {}
     if "certificate_arn" in value:
         out["certificateArn"] = value["certificate_arn"]
@@ -48,7 +48,7 @@ def serialize_json(value: SpekeKeyProviderCmaf) -> dict:
         import capo_mediaconvert.types.__list_of__string_min36_max36_pattern09a_faf809a_faf409a_faf409a_faf409a_faf12
 
         out["dashSignaledSystemIds"] = (
-            capo_mediaconvert.types.__list_of__string_min36_max36_pattern09a_faf809a_faf409a_faf409a_faf409a_faf12.serialize_json(
+            capo_mediaconvert.types.__list_of__string_min36_max36_pattern09a_faf809a_faf409a_faf409a_faf409a_faf12._serialize_json(
                 value["dash_signaled_system_ids"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_json(value: SpekeKeyProviderCmaf) -> dict:
         import capo_mediaconvert.types.encryption_contract_configuration
 
         out["encryptionContractConfiguration"] = (
-            capo_mediaconvert.types.encryption_contract_configuration.serialize_json(
+            capo_mediaconvert.types.encryption_contract_configuration._serialize_json(
                 value["encryption_contract_configuration"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_json(value: SpekeKeyProviderCmaf) -> dict:
         import capo_mediaconvert.types.__list_of__string_min36_max36_pattern09a_faf809a_faf409a_faf409a_faf409a_faf12
 
         out["hlsSignaledSystemIds"] = (
-            capo_mediaconvert.types.__list_of__string_min36_max36_pattern09a_faf809a_faf409a_faf409a_faf409a_faf12.serialize_json(
+            capo_mediaconvert.types.__list_of__string_min36_max36_pattern09a_faf809a_faf409a_faf409a_faf409a_faf12._serialize_json(
                 value["hls_signaled_system_ids"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: SpekeKeyProviderCmaf) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SpekeKeyProviderCmaf:
+def _deserialize_json(data: dict) -> SpekeKeyProviderCmaf:
     out: SpekeKeyProviderCmaf = {}  # type: ignore[typeddict-item]
     if data.get("certificateArn") is not None:
         out["certificate_arn"] = data["certificateArn"]
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> SpekeKeyProviderCmaf:
         import capo_mediaconvert.types.__list_of__string_min36_max36_pattern09a_faf809a_faf409a_faf409a_faf409a_faf12
 
         out["dash_signaled_system_ids"] = (
-            capo_mediaconvert.types.__list_of__string_min36_max36_pattern09a_faf809a_faf409a_faf409a_faf409a_faf12.deserialize_json(
+            capo_mediaconvert.types.__list_of__string_min36_max36_pattern09a_faf809a_faf409a_faf409a_faf409a_faf12._deserialize_json(
                 data["dashSignaledSystemIds"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> SpekeKeyProviderCmaf:
         import capo_mediaconvert.types.encryption_contract_configuration
 
         out["encryption_contract_configuration"] = (
-            capo_mediaconvert.types.encryption_contract_configuration.deserialize_json(
+            capo_mediaconvert.types.encryption_contract_configuration._deserialize_json(
                 data["encryptionContractConfiguration"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> SpekeKeyProviderCmaf:
         import capo_mediaconvert.types.__list_of__string_min36_max36_pattern09a_faf809a_faf409a_faf409a_faf409a_faf12
 
         out["hls_signaled_system_ids"] = (
-            capo_mediaconvert.types.__list_of__string_min36_max36_pattern09a_faf809a_faf409a_faf409a_faf409a_faf12.deserialize_json(
+            capo_mediaconvert.types.__list_of__string_min36_max36_pattern09a_faf809a_faf409a_faf409a_faf409a_faf12._deserialize_json(
                 data["hlsSignaledSystemIds"]
             )
         )

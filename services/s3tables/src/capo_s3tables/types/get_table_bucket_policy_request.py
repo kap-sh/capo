@@ -14,6 +14,6 @@ class GetTableBucketPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTableBucketPolicyRequest) -> dict:
+def _serialize_json(value: GetTableBucketPolicyRequest) -> dict:
     out: dict = {}
     return out

@@ -11,12 +11,12 @@ __listOfPackagingGroup: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfPackagingGroup:
+def _deserialize_json(data: list) -> __listOfPackagingGroup:
     import capo_mediapackage_vod.types.packaging_group
 
     out: __listOfPackagingGroup = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediapackage_vod.types.packaging_group.deserialize_json(item))
+        out.append(capo_mediapackage_vod.types.packaging_group._deserialize_json(item))
     return out

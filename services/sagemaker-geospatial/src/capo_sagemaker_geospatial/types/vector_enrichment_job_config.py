@@ -30,7 +30,7 @@ VectorEnrichmentJobConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VectorEnrichmentJobConfig) -> dict:
+def _serialize_json(value: VectorEnrichmentJobConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"VectorEnrichmentJobConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: VectorEnrichmentJobConfig) -> dict:
         import capo_sagemaker_geospatial.types.reverse_geocoding_config
 
         return {
-            "ReverseGeocodingConfig": capo_sagemaker_geospatial.types.reverse_geocoding_config.serialize_json(
+            "ReverseGeocodingConfig": capo_sagemaker_geospatial.types.reverse_geocoding_config._serialize_json(
                 value["ReverseGeocodingConfig"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_json(value: VectorEnrichmentJobConfig) -> dict:
         import capo_sagemaker_geospatial.types.map_matching_config
 
         return {
-            "MapMatchingConfig": capo_sagemaker_geospatial.types.map_matching_config.serialize_json(
+            "MapMatchingConfig": capo_sagemaker_geospatial.types.map_matching_config._serialize_json(
                 value["MapMatchingConfig"]
             )
         }
@@ -55,12 +55,12 @@ def serialize_json(value: VectorEnrichmentJobConfig) -> dict:
         raise SerializationError("VectorEnrichmentJobConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> VectorEnrichmentJobConfig:
+def _deserialize_json(data: dict) -> VectorEnrichmentJobConfig:
     if data.get("ReverseGeocodingConfig") is not None:
         import capo_sagemaker_geospatial.types.reverse_geocoding_config
 
         return {
-            "ReverseGeocodingConfig": capo_sagemaker_geospatial.types.reverse_geocoding_config.deserialize_json(
+            "ReverseGeocodingConfig": capo_sagemaker_geospatial.types.reverse_geocoding_config._deserialize_json(
                 data["ReverseGeocodingConfig"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> VectorEnrichmentJobConfig:
         import capo_sagemaker_geospatial.types.map_matching_config
 
         return {
-            "MapMatchingConfig": capo_sagemaker_geospatial.types.map_matching_config.deserialize_json(
+            "MapMatchingConfig": capo_sagemaker_geospatial.types.map_matching_config._deserialize_json(
                 data["MapMatchingConfig"]
             )
         }

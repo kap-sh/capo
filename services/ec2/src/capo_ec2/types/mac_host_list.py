@@ -11,19 +11,19 @@ MacHostList: TypeAlias = list["capo_ec2.types.mac_host.MacHost"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> MacHostList:
+def _deserialize_ec2_query(el: Element) -> MacHostList:
     import capo_ec2.types.mac_host
 
     out: MacHostList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.mac_host.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.mac_host._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> MacHostList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> MacHostList:
     import capo_ec2.types.mac_host
 
     out: MacHostList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.mac_host.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.mac_host._deserialize_ec2_query(child))
     return out

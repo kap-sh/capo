@@ -180,7 +180,7 @@ class EvaluationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateABTest")
         )
         input_: capo_bedrock_agentcore.types.create_ab_test_request.CreateABTestRequest = {
@@ -246,7 +246,7 @@ class EvaluationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteABTest")
         )
         input_: capo_bedrock_agentcore.types.delete_ab_test_request.DeleteABTestRequest = {
@@ -297,7 +297,7 @@ class EvaluationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteBatchEvaluation")
         )
         input_: capo_bedrock_agentcore.types.delete_batch_evaluation_request.DeleteBatchEvaluationRequest = {
@@ -350,7 +350,7 @@ class EvaluationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDatasetGeneration")
         )
         input_: capo_bedrock_agentcore.types.delete_dataset_generation_request.DeleteDatasetGenerationRequest = {
@@ -401,7 +401,7 @@ class EvaluationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRecommendation")
         )
         input_: capo_bedrock_agentcore.types.delete_recommendation_request.DeleteRecommendationRequest = {
@@ -469,7 +469,7 @@ class EvaluationResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.evaluate_request
 
-            return capo_bedrock_agentcore.types.evaluate_request.redact_sensitive(
+            return capo_bedrock_agentcore.types.evaluate_request._redact_sensitive(
                 input_
             )
 
@@ -478,11 +478,11 @@ class EvaluationResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.evaluate_response
 
-            return capo_bedrock_agentcore.types.evaluate_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.evaluate_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "Evaluate", redact_input=_redact_input, redact_output=_redact_output
@@ -540,7 +540,7 @@ class EvaluationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetABTest")
         )
         input_: capo_bedrock_agentcore.types.get_ab_test_request.GetABTestRequest = {
@@ -596,11 +596,11 @@ class EvaluationResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.get_agent_insight_response
 
-            return capo_bedrock_agentcore.types.get_agent_insight_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.get_agent_insight_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetAgentInsight", redact_output=_redact_output),
         )
@@ -657,11 +657,11 @@ class EvaluationResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.get_batch_evaluation_response
 
-            return capo_bedrock_agentcore.types.get_batch_evaluation_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.get_batch_evaluation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetBatchEvaluation", redact_output=_redact_output),
         )
@@ -714,7 +714,7 @@ class EvaluationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDatasetGeneration")
         )
         input_: capo_bedrock_agentcore.types.get_dataset_generation_request.GetDatasetGenerationRequest = {
@@ -769,11 +769,11 @@ class EvaluationResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.get_recommendation_response
 
-            return capo_bedrock_agentcore.types.get_recommendation_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.get_recommendation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetRecommendation", redact_output=_redact_output),
         )
@@ -825,7 +825,7 @@ class EvaluationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListABTests")
         )
         input_: capo_bedrock_agentcore.types.list_ab_tests_request.ListABTestsRequest = {}
@@ -896,11 +896,11 @@ class EvaluationResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.list_agent_insights_response
 
-            return capo_bedrock_agentcore.types.list_agent_insights_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.list_agent_insights_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListAgentInsights", redact_output=_redact_output),
         )
@@ -960,7 +960,7 @@ class EvaluationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListBatchEvaluations")
         )
         input_: capo_bedrock_agentcore.types.list_batch_evaluations_request.ListBatchEvaluationsRequest = {}
@@ -1016,7 +1016,7 @@ class EvaluationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDatasetGenerations")
         )
         input_: capo_bedrock_agentcore.types.list_dataset_generations_request.ListDatasetGenerationsRequest = {
@@ -1076,7 +1076,7 @@ class EvaluationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRecommendations")
         )
         input_: capo_bedrock_agentcore.types.list_recommendations_request.ListRecommendationsRequest = {}
@@ -1166,7 +1166,7 @@ class EvaluationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartBatchEvaluation")
         )
         input_: capo_bedrock_agentcore.types.start_batch_evaluation_request.StartBatchEvaluationRequest = {
@@ -1254,7 +1254,7 @@ class EvaluationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartDatasetGeneration")
         )
         input_: capo_bedrock_agentcore.types.start_dataset_generation_request.StartDatasetGenerationRequest = {
@@ -1336,7 +1336,7 @@ class EvaluationResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.start_recommendation_request
 
-            return capo_bedrock_agentcore.types.start_recommendation_request.redact_sensitive(
+            return capo_bedrock_agentcore.types.start_recommendation_request._redact_sensitive(
                 input_
             )
 
@@ -1345,11 +1345,11 @@ class EvaluationResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.start_recommendation_response
 
-            return capo_bedrock_agentcore.types.start_recommendation_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.start_recommendation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartRecommendation",
@@ -1416,7 +1416,7 @@ class EvaluationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopBatchEvaluation")
         )
         input_: capo_bedrock_agentcore.types.stop_batch_evaluation_request.StopBatchEvaluationRequest = {
@@ -1496,7 +1496,7 @@ class EvaluationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateABTest")
         )
         input_: capo_bedrock_agentcore.types.update_ab_test_request.UpdateABTestRequest = {
@@ -1567,7 +1567,7 @@ class EvaluationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAgentInsight")
         )
         input_: capo_bedrock_agentcore.types.update_agent_insight_request.UpdateAgentInsightRequest = {
@@ -1650,7 +1650,7 @@ class AsyncEvaluationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateABTest")
         )
         input_: capo_bedrock_agentcore.types.create_ab_test_request.CreateABTestRequest = {
@@ -1717,7 +1717,7 @@ class AsyncEvaluationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteABTest")
         )
         input_: capo_bedrock_agentcore.types.delete_ab_test_request.DeleteABTestRequest = {
@@ -1769,7 +1769,7 @@ class AsyncEvaluationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteBatchEvaluation")
         )
         input_: capo_bedrock_agentcore.types.delete_batch_evaluation_request.DeleteBatchEvaluationRequest = {
@@ -1823,7 +1823,7 @@ class AsyncEvaluationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDatasetGeneration")
         )
         input_: capo_bedrock_agentcore.types.delete_dataset_generation_request.DeleteDatasetGenerationRequest = {
@@ -1875,7 +1875,7 @@ class AsyncEvaluationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRecommendation")
         )
         input_: capo_bedrock_agentcore.types.delete_recommendation_request.DeleteRecommendationRequest = {
@@ -1944,7 +1944,7 @@ class AsyncEvaluationResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.evaluate_request
 
-            return capo_bedrock_agentcore.types.evaluate_request.redact_sensitive(
+            return capo_bedrock_agentcore.types.evaluate_request._redact_sensitive(
                 input_
             )
 
@@ -1953,11 +1953,11 @@ class AsyncEvaluationResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.evaluate_response
 
-            return capo_bedrock_agentcore.types.evaluate_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.evaluate_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "Evaluate", redact_input=_redact_input, redact_output=_redact_output
@@ -2016,7 +2016,7 @@ class AsyncEvaluationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetABTest")
         )
         input_: capo_bedrock_agentcore.types.get_ab_test_request.GetABTestRequest = {
@@ -2073,11 +2073,11 @@ class AsyncEvaluationResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.get_agent_insight_response
 
-            return capo_bedrock_agentcore.types.get_agent_insight_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.get_agent_insight_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetAgentInsight", redact_output=_redact_output),
         )
@@ -2135,11 +2135,11 @@ class AsyncEvaluationResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.get_batch_evaluation_response
 
-            return capo_bedrock_agentcore.types.get_batch_evaluation_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.get_batch_evaluation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetBatchEvaluation", redact_output=_redact_output),
         )
@@ -2193,7 +2193,7 @@ class AsyncEvaluationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDatasetGeneration")
         )
         input_: capo_bedrock_agentcore.types.get_dataset_generation_request.GetDatasetGenerationRequest = {
@@ -2249,11 +2249,11 @@ class AsyncEvaluationResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.get_recommendation_response
 
-            return capo_bedrock_agentcore.types.get_recommendation_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.get_recommendation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetRecommendation", redact_output=_redact_output),
         )
@@ -2306,7 +2306,7 @@ class AsyncEvaluationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListABTests")
         )
         input_: capo_bedrock_agentcore.types.list_ab_tests_request.ListABTestsRequest = {}
@@ -2378,11 +2378,11 @@ class AsyncEvaluationResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.list_agent_insights_response
 
-            return capo_bedrock_agentcore.types.list_agent_insights_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.list_agent_insights_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListAgentInsights", redact_output=_redact_output),
         )
@@ -2443,7 +2443,7 @@ class AsyncEvaluationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListBatchEvaluations")
         )
         input_: capo_bedrock_agentcore.types.list_batch_evaluations_request.ListBatchEvaluationsRequest = {}
@@ -2500,7 +2500,7 @@ class AsyncEvaluationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDatasetGenerations")
         )
         input_: capo_bedrock_agentcore.types.list_dataset_generations_request.ListDatasetGenerationsRequest = {
@@ -2561,7 +2561,7 @@ class AsyncEvaluationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRecommendations")
         )
         input_: capo_bedrock_agentcore.types.list_recommendations_request.ListRecommendationsRequest = {}
@@ -2652,7 +2652,7 @@ class AsyncEvaluationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartBatchEvaluation")
         )
         input_: capo_bedrock_agentcore.types.start_batch_evaluation_request.StartBatchEvaluationRequest = {
@@ -2741,7 +2741,7 @@ class AsyncEvaluationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartDatasetGeneration")
         )
         input_: capo_bedrock_agentcore.types.start_dataset_generation_request.StartDatasetGenerationRequest = {
@@ -2824,7 +2824,7 @@ class AsyncEvaluationResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.start_recommendation_request
 
-            return capo_bedrock_agentcore.types.start_recommendation_request.redact_sensitive(
+            return capo_bedrock_agentcore.types.start_recommendation_request._redact_sensitive(
                 input_
             )
 
@@ -2833,11 +2833,11 @@ class AsyncEvaluationResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.start_recommendation_response
 
-            return capo_bedrock_agentcore.types.start_recommendation_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.start_recommendation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartRecommendation",
@@ -2905,7 +2905,7 @@ class AsyncEvaluationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopBatchEvaluation")
         )
         input_: capo_bedrock_agentcore.types.stop_batch_evaluation_request.StopBatchEvaluationRequest = {
@@ -2986,7 +2986,7 @@ class AsyncEvaluationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateABTest")
         )
         input_: capo_bedrock_agentcore.types.update_ab_test_request.UpdateABTestRequest = {
@@ -3058,7 +3058,7 @@ class AsyncEvaluationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAgentInsight")
         )
         input_: capo_bedrock_agentcore.types.update_agent_insight_request.UpdateAgentInsightRequest = {

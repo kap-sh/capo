@@ -9,12 +9,12 @@ class GetDefaultScraperConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDefaultScraperConfigurationResponse:
+def _deserialize_json(data: dict) -> GetDefaultScraperConfigurationResponse:
     out: GetDefaultScraperConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:
         import capo_amp.types._prelude.blob
 
-        out["configuration"] = capo_amp.types._prelude.blob.deserialize_json(
+        out["configuration"] = capo_amp.types._prelude.blob._deserialize_json(
             data["configuration"]
         )
     else:

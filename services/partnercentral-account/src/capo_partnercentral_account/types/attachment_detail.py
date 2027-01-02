@@ -35,7 +35,7 @@ class AttachmentDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AttachmentDetail:
+def _deserialize_aws_json_1_0(data: dict) -> AttachmentDetail:
     out: AttachmentDetail = {}  # type: ignore[typeddict-item]
     if data.get("FileName") is not None:
         out["file_name"] = data["FileName"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> AttachmentDetail:
         import capo_partnercentral_account.types.attachment_source
 
         out["source"] = (
-            capo_partnercentral_account.types.attachment_source.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.attachment_source._deserialize_aws_json_1_0(
                 data["Source"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> AttachmentDetail:
         import capo_partnercentral_account.types.date_time
 
         out["created_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )

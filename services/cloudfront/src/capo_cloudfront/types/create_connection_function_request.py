@@ -23,28 +23,28 @@ class CreateConnectionFunctionRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: CreateConnectionFunctionRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Name").text = str(value["name"])
     import capo_cloudfront.types.function_config
 
-    capo_cloudfront.types.function_config.serialize_xml(
+    capo_cloudfront.types.function_config._serialize_xml(
         value["connection_function_config"], el, "ConnectionFunctionConfig"
     )
     import capo_cloudfront.types.function_blob
 
-    capo_cloudfront.types.function_blob.serialize_xml(
+    capo_cloudfront.types.function_blob._serialize_xml(
         value["connection_function_code"], el, "ConnectionFunctionCode"
     )
     if "tags" in value:
         import capo_cloudfront.types.tags
 
-        capo_cloudfront.types.tags.serialize_xml(value["tags"], el, "Tags")
+        capo_cloudfront.types.tags._serialize_xml(value["tags"], el, "Tags")
 
 
-def redact_sensitive(value: CreateConnectionFunctionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateConnectionFunctionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "connection_function_code" in value:
         out["connection_function_code"] = "*** Sensitive Data Redacted ***"

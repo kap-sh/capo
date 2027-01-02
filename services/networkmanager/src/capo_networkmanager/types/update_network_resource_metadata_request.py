@@ -20,12 +20,12 @@ class UpdateNetworkResourceMetadataRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateNetworkResourceMetadataRequest) -> dict:
+def _serialize_json(value: UpdateNetworkResourceMetadataRequest) -> dict:
     out: dict = {}
     import capo_networkmanager.types.network_resource_metadata_map
 
     out["Metadata"] = (
-        capo_networkmanager.types.network_resource_metadata_map.serialize_json(
+        capo_networkmanager.types.network_resource_metadata_map._serialize_json(
             value["metadata"]
         )
     )

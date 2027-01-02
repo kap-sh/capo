@@ -16,26 +16,26 @@ class SensitivityInspectionTemplateExcludes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SensitivityInspectionTemplateExcludes) -> dict:
+def _serialize_json(value: SensitivityInspectionTemplateExcludes) -> dict:
     out: dict = {}
     if "managed_data_identifier_ids" in value:
         import capo_macie2.types.__list_of__string
 
         out["managedDataIdentifierIds"] = (
-            capo_macie2.types.__list_of__string.serialize_json(
+            capo_macie2.types.__list_of__string._serialize_json(
                 value["managed_data_identifier_ids"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SensitivityInspectionTemplateExcludes:
+def _deserialize_json(data: dict) -> SensitivityInspectionTemplateExcludes:
     out: SensitivityInspectionTemplateExcludes = {}  # type: ignore[typeddict-item]
     if data.get("managedDataIdentifierIds") is not None:
         import capo_macie2.types.__list_of__string
 
         out["managed_data_identifier_ids"] = (
-            capo_macie2.types.__list_of__string.deserialize_json(
+            capo_macie2.types.__list_of__string._deserialize_json(
                 data["managedDataIdentifierIds"]
             )
         )

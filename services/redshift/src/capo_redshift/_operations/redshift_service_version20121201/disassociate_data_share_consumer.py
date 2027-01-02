@@ -37,11 +37,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidDataShareFault":
-            raise capo_redshift.errors.invalid_data_share_fault.InvalidDataShareFault.from_query(
+            raise capo_redshift.errors.invalid_data_share_fault.InvalidDataShareFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidNamespaceFault":
-            raise capo_redshift.errors.invalid_namespace_fault.InvalidNamespaceFault.from_query(
+            raise capo_redshift.errors.invalid_namespace_fault.InvalidNamespaceFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -54,7 +54,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("DisassociateDataShareConsumerResult")
     out: capo_redshift.types.data_share.DataShare = (
-        capo_redshift.types.data_share.deserialize_query(
+        capo_redshift.types.data_share._deserialize_query(
             result if result is not None else root
         )
     )
@@ -67,7 +67,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("DisassociateDataShareConsumerResult")
     out: capo_redshift.types.data_share.DataShare = (
-        capo_redshift.types.data_share.deserialize_query(
+        capo_redshift.types.data_share._deserialize_query(
             result if result is not None else root
         )
     )
@@ -120,7 +120,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DisassociateDataShareConsumer"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.disassociate_data_share_consumer_message.serialize_query(
+    capo_redshift.types.disassociate_data_share_consumer_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

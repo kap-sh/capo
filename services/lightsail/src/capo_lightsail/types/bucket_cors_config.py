@@ -14,23 +14,23 @@ class BucketCorsConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BucketCorsConfig) -> dict:
+def _serialize_aws_json_1_1(value: BucketCorsConfig) -> dict:
     out: dict = {}
     if "rules" in value:
         import capo_lightsail.types.bucket_cors_rules
 
-        out["rules"] = capo_lightsail.types.bucket_cors_rules.serialize_aws_json_1_1(
+        out["rules"] = capo_lightsail.types.bucket_cors_rules._serialize_aws_json_1_1(
             value["rules"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BucketCorsConfig:
+def _deserialize_aws_json_1_1(data: dict) -> BucketCorsConfig:
     out: BucketCorsConfig = {}  # type: ignore[typeddict-item]
     if data.get("rules") is not None:
         import capo_lightsail.types.bucket_cors_rules
 
-        out["rules"] = capo_lightsail.types.bucket_cors_rules.deserialize_aws_json_1_1(
+        out["rules"] = capo_lightsail.types.bucket_cors_rules._deserialize_aws_json_1_1(
             data["rules"]
         )
     return out

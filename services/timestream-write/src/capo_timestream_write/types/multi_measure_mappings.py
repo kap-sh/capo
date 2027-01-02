@@ -19,21 +19,21 @@ class MultiMeasureMappings(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MultiMeasureMappings) -> dict:
+def _serialize_aws_json_1_0(value: MultiMeasureMappings) -> dict:
     out: dict = {}
     if "target_multi_measure_name" in value:
         out["TargetMultiMeasureName"] = value["target_multi_measure_name"]
     import capo_timestream_write.types.multi_measure_attribute_mapping_list
 
     out["MultiMeasureAttributeMappings"] = (
-        capo_timestream_write.types.multi_measure_attribute_mapping_list.serialize_aws_json_1_0(
+        capo_timestream_write.types.multi_measure_attribute_mapping_list._serialize_aws_json_1_0(
             value["multi_measure_attribute_mappings"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> MultiMeasureMappings:
+def _deserialize_aws_json_1_0(data: dict) -> MultiMeasureMappings:
     out: MultiMeasureMappings = {}  # type: ignore[typeddict-item]
     if data.get("TargetMultiMeasureName") is not None:
         out["target_multi_measure_name"] = data["TargetMultiMeasureName"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> MultiMeasureMappings:
         import capo_timestream_write.types.multi_measure_attribute_mapping_list
 
         out["multi_measure_attribute_mappings"] = (
-            capo_timestream_write.types.multi_measure_attribute_mapping_list.deserialize_aws_json_1_0(
+            capo_timestream_write.types.multi_measure_attribute_mapping_list._deserialize_aws_json_1_0(
                 data["MultiMeasureAttributeMappings"]
             )
         )

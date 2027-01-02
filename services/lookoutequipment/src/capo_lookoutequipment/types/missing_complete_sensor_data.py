@@ -14,7 +14,7 @@ class MissingCompleteSensorData(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> MissingCompleteSensorData:
+def _deserialize_aws_json_1_0(data: dict) -> MissingCompleteSensorData:
     out: MissingCompleteSensorData = {}  # type: ignore[typeddict-item]
     if data.get("AffectedSensorCount") is not None:
         out["affected_sensor_count"] = data["AffectedSensorCount"]

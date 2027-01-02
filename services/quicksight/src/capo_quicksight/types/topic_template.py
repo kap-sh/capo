@@ -17,23 +17,23 @@ class TopicTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicTemplate) -> dict:
+def _serialize_json(value: TopicTemplate) -> dict:
     out: dict = {}
     if "template_type" in value:
         out["TemplateType"] = value["template_type"]
     if "slots" in value:
         import capo_quicksight.types.slots
 
-        out["Slots"] = capo_quicksight.types.slots.serialize_json(value["slots"])
+        out["Slots"] = capo_quicksight.types.slots._serialize_json(value["slots"])
     return out
 
 
-def deserialize_json(data: dict) -> TopicTemplate:
+def _deserialize_json(data: dict) -> TopicTemplate:
     out: TopicTemplate = {}  # type: ignore[typeddict-item]
     if data.get("TemplateType") is not None:
         out["template_type"] = data["TemplateType"]
     if data.get("Slots") is not None:
         import capo_quicksight.types.slots
 
-        out["slots"] = capo_quicksight.types.slots.deserialize_json(data["Slots"])
+        out["slots"] = capo_quicksight.types.slots._deserialize_json(data["Slots"])
     return out

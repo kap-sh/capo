@@ -33,7 +33,7 @@ class RestoreRuntimeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RestoreRuntimeResponse:
+def _deserialize_json(data: dict) -> RestoreRuntimeResponse:
     out: RestoreRuntimeResponse = {}  # type: ignore[typeddict-item]
     if data.get("RuntimeName") is not None:
         out["runtime_name"] = data["RuntimeName"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> RestoreRuntimeResponse:
     if data.get("State") is not None:
         import capo_lambda_core.types.runtime_state
 
-        out["state"] = capo_lambda_core.types.runtime_state.deserialize_json(
+        out["state"] = capo_lambda_core.types.runtime_state._deserialize_json(
             data["State"]
         )
     else:

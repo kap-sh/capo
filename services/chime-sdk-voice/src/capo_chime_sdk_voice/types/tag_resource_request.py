@@ -17,23 +17,23 @@ class TagResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagResourceRequest) -> dict:
+def _serialize_json(value: TagResourceRequest) -> dict:
     out: dict = {}
     out["ResourceARN"] = value["resource_arn"]
     import capo_chime_sdk_voice.types.tag_list
 
-    out["Tags"] = capo_chime_sdk_voice.types.tag_list.serialize_json(value["tags"])
+    out["Tags"] = capo_chime_sdk_voice.types.tag_list._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: TagResourceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: TagResourceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "resource_arn" in value:
         out["resource_arn"] = "*** Sensitive Data Redacted ***"
     if "tags" in value:
         import capo_chime_sdk_voice.types.tag_list
 
-        out["tags"] = capo_chime_sdk_voice.types.tag_list.redact_sensitive(
+        out["tags"] = capo_chime_sdk_voice.types.tag_list._redact_sensitive(
             value["tags"]
         )
     return out

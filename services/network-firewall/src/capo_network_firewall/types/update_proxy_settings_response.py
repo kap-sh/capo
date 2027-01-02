@@ -25,7 +25,7 @@ class UpdateProxySettingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateProxySettingsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateProxySettingsResponse:
     out: UpdateProxySettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallArn") is not None:
         out["firewall_arn"] = data["FirewallArn"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateProxySettingsResponse:
         import capo_network_firewall.types.proxy_settings
 
         out["proxy_settings"] = (
-            capo_network_firewall.types.proxy_settings.deserialize_aws_json_1_0(
+            capo_network_firewall.types.proxy_settings._deserialize_aws_json_1_0(
                 data["ProxySettings"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateProxySettingsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateProxySettingsResponse:
+def _deserialize_cbor(data: dict) -> UpdateProxySettingsResponse:
     out: UpdateProxySettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallArn") is not None:
         out["firewall_arn"] = data["FirewallArn"]
@@ -57,7 +57,7 @@ def deserialize_cbor(data: dict) -> UpdateProxySettingsResponse:
         import capo_network_firewall.types.proxy_settings
 
         out["proxy_settings"] = (
-            capo_network_firewall.types.proxy_settings.deserialize_cbor(
+            capo_network_firewall.types.proxy_settings._deserialize_cbor(
                 data["ProxySettings"]
             )
         )

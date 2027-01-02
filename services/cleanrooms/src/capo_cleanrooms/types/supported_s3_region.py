@@ -40,9 +40,9 @@ SupportedS3Region: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SupportedS3Region) -> str:
+def _serialize_json(value: SupportedS3Region) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SupportedS3Region:
+def _deserialize_json(data: str) -> SupportedS3Region:
     return cast(SupportedS3Region, data)

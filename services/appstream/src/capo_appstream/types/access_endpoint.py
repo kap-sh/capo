@@ -19,13 +19,13 @@ class AccessEndpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccessEndpoint) -> dict:
+def _serialize_aws_json_1_1(value: AccessEndpoint) -> dict:
     out: dict = {}
     if "endpoint_type" in value:
         import capo_appstream.types.access_endpoint_type
 
         out["EndpointType"] = (
-            capo_appstream.types.access_endpoint_type.serialize_aws_json_1_1(
+            capo_appstream.types.access_endpoint_type._serialize_aws_json_1_1(
                 value["endpoint_type"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_aws_json_1_1(value: AccessEndpoint) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AccessEndpoint:
+def _deserialize_aws_json_1_1(data: dict) -> AccessEndpoint:
     out: AccessEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("EndpointType") is not None:
         import capo_appstream.types.access_endpoint_type
 
         out["endpoint_type"] = (
-            capo_appstream.types.access_endpoint_type.deserialize_aws_json_1_1(
+            capo_appstream.types.access_endpoint_type._deserialize_aws_json_1_1(
                 data["EndpointType"]
             )
         )
@@ -50,12 +50,12 @@ def deserialize_aws_json_1_1(data: dict) -> AccessEndpoint:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccessEndpoint) -> dict:
+def _serialize_cbor(value: AccessEndpoint) -> dict:
     out: dict = {}
     if "endpoint_type" in value:
         import capo_appstream.types.access_endpoint_type
 
-        out["EndpointType"] = capo_appstream.types.access_endpoint_type.serialize_cbor(
+        out["EndpointType"] = capo_appstream.types.access_endpoint_type._serialize_cbor(
             value["endpoint_type"]
         )
     if "vpce_id" in value:
@@ -63,13 +63,13 @@ def serialize_cbor(value: AccessEndpoint) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> AccessEndpoint:
+def _deserialize_cbor(data: dict) -> AccessEndpoint:
     out: AccessEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("EndpointType") is not None:
         import capo_appstream.types.access_endpoint_type
 
         out["endpoint_type"] = (
-            capo_appstream.types.access_endpoint_type.deserialize_cbor(
+            capo_appstream.types.access_endpoint_type._deserialize_cbor(
                 data["EndpointType"]
             )
         )

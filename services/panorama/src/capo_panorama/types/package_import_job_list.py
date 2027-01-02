@@ -11,12 +11,12 @@ PackageImportJobList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PackageImportJobList:
+def _deserialize_json(data: list) -> PackageImportJobList:
     import capo_panorama.types.package_import_job
 
     out: PackageImportJobList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_panorama.types.package_import_job.deserialize_json(item))
+        out.append(capo_panorama.types.package_import_job._deserialize_json(item))
     return out

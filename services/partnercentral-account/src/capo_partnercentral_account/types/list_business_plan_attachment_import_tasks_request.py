@@ -23,7 +23,9 @@ class ListBusinessPlanAttachmentImportTasksRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListBusinessPlanAttachmentImportTasksRequest) -> dict:
+def _serialize_aws_json_1_0(
+    value: ListBusinessPlanAttachmentImportTasksRequest,
+) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["PlanIdentifier"] = value["plan_identifier"]

@@ -84,11 +84,11 @@ class ConnectionResource:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.get_connection_response
 
-            return capo_partnercentral_account.types.get_connection_response.redact_sensitive(
+            return capo_partnercentral_account.types.get_connection_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetConnection", redact_output=_redact_output),
         )
@@ -154,7 +154,7 @@ class ConnectionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListConnections")
         )
         input_: capo_partnercentral_account.types.list_connections_request.ListConnectionsRequest = {
@@ -227,11 +227,11 @@ class ConnectionResource:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.cancel_connection_response
 
-            return capo_partnercentral_account.types.cancel_connection_response.redact_sensitive(
+            return capo_partnercentral_account.types.cancel_connection_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CancelConnection", redact_output=_redact_output),
         )
@@ -300,11 +300,11 @@ class AsyncConnectionResource:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.get_connection_response
 
-            return capo_partnercentral_account.types.get_connection_response.redact_sensitive(
+            return capo_partnercentral_account.types.get_connection_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetConnection", redact_output=_redact_output),
         )
@@ -371,7 +371,7 @@ class AsyncConnectionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListConnections")
         )
         input_: capo_partnercentral_account.types.list_connections_request.ListConnectionsRequest = {
@@ -445,11 +445,11 @@ class AsyncConnectionResource:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.cancel_connection_response
 
-            return capo_partnercentral_account.types.cancel_connection_response.redact_sensitive(
+            return capo_partnercentral_account.types.cancel_connection_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CancelConnection", redact_output=_redact_output),
         )

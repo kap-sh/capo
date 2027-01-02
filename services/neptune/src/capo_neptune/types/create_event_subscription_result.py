@@ -17,14 +17,14 @@ class CreateEventSubscriptionResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateEventSubscriptionResult:
+def _deserialize_query(el: Element) -> CreateEventSubscriptionResult:
     out: CreateEventSubscriptionResult = {}  # type: ignore[typeddict-item]
     child_event_subscription = el.find("EventSubscription")
     if child_event_subscription is not None:
         import capo_neptune.types.event_subscription
 
         out["event_subscription"] = (
-            capo_neptune.types.event_subscription.deserialize_query(
+            capo_neptune.types.event_subscription._deserialize_query(
                 child_event_subscription
             )
         )

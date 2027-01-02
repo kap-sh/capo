@@ -27,7 +27,7 @@ class DirectoryVpcSettingsDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DirectoryVpcSettingsDescription:
+def _deserialize_aws_json_1_1(data: dict) -> DirectoryVpcSettingsDescription:
     out: DirectoryVpcSettingsDescription = {}  # type: ignore[typeddict-item]
     if data.get("VpcId") is not None:
         out["vpc_id"] = data["VpcId"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> DirectoryVpcSettingsDescription:
         import capo_directory_service.types.subnet_ids
 
         out["subnet_ids"] = (
-            capo_directory_service.types.subnet_ids.deserialize_aws_json_1_1(
+            capo_directory_service.types.subnet_ids._deserialize_aws_json_1_1(
                 data["SubnetIds"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> DirectoryVpcSettingsDescription:
         import capo_directory_service.types.availability_zones
 
         out["availability_zones"] = (
-            capo_directory_service.types.availability_zones.deserialize_aws_json_1_1(
+            capo_directory_service.types.availability_zones._deserialize_aws_json_1_1(
                 data["AvailabilityZones"]
             )
         )
@@ -53,14 +53,14 @@ def deserialize_aws_json_1_1(data: dict) -> DirectoryVpcSettingsDescription:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DirectoryVpcSettingsDescription:
+def _deserialize_cbor(data: dict) -> DirectoryVpcSettingsDescription:
     out: DirectoryVpcSettingsDescription = {}  # type: ignore[typeddict-item]
     if data.get("VpcId") is not None:
         out["vpc_id"] = data["VpcId"]
     if data.get("SubnetIds") is not None:
         import capo_directory_service.types.subnet_ids
 
-        out["subnet_ids"] = capo_directory_service.types.subnet_ids.deserialize_cbor(
+        out["subnet_ids"] = capo_directory_service.types.subnet_ids._deserialize_cbor(
             data["SubnetIds"]
         )
     if data.get("SecurityGroupId") is not None:
@@ -69,7 +69,7 @@ def deserialize_cbor(data: dict) -> DirectoryVpcSettingsDescription:
         import capo_directory_service.types.availability_zones
 
         out["availability_zones"] = (
-            capo_directory_service.types.availability_zones.deserialize_cbor(
+            capo_directory_service.types.availability_zones._deserialize_cbor(
                 data["AvailabilityZones"]
             )
         )

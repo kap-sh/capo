@@ -32,40 +32,40 @@ class PivotOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PivotOperation) -> dict:
+def _serialize_json(value: PivotOperation) -> dict:
     out: dict = {}
     out["Alias"] = value["alias"]
     import capo_quicksight.types.transform_operation_source
 
-    out["Source"] = capo_quicksight.types.transform_operation_source.serialize_json(
+    out["Source"] = capo_quicksight.types.transform_operation_source._serialize_json(
         value["source"]
     )
     if "group_by_column_names" in value:
         import capo_quicksight.types.pivot_group_by_column_name_list
 
         out["GroupByColumnNames"] = (
-            capo_quicksight.types.pivot_group_by_column_name_list.serialize_json(
+            capo_quicksight.types.pivot_group_by_column_name_list._serialize_json(
                 value["group_by_column_names"]
             )
         )
     import capo_quicksight.types.value_column_configuration
 
     out["ValueColumnConfiguration"] = (
-        capo_quicksight.types.value_column_configuration.serialize_json(
+        capo_quicksight.types.value_column_configuration._serialize_json(
             value["value_column_configuration"]
         )
     )
     import capo_quicksight.types.pivot_configuration
 
     out["PivotConfiguration"] = (
-        capo_quicksight.types.pivot_configuration.serialize_json(
+        capo_quicksight.types.pivot_configuration._serialize_json(
             value["pivot_configuration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> PivotOperation:
+def _deserialize_json(data: dict) -> PivotOperation:
     out: PivotOperation = {}  # type: ignore[typeddict-item]
     if data.get("Alias") is not None:
         out["alias"] = data["Alias"]
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> PivotOperation:
         import capo_quicksight.types.transform_operation_source
 
         out["source"] = (
-            capo_quicksight.types.transform_operation_source.deserialize_json(
+            capo_quicksight.types.transform_operation_source._deserialize_json(
                 data["Source"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> PivotOperation:
         import capo_quicksight.types.pivot_group_by_column_name_list
 
         out["group_by_column_names"] = (
-            capo_quicksight.types.pivot_group_by_column_name_list.deserialize_json(
+            capo_quicksight.types.pivot_group_by_column_name_list._deserialize_json(
                 data["GroupByColumnNames"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> PivotOperation:
         import capo_quicksight.types.value_column_configuration
 
         out["value_column_configuration"] = (
-            capo_quicksight.types.value_column_configuration.deserialize_json(
+            capo_quicksight.types.value_column_configuration._deserialize_json(
                 data["ValueColumnConfiguration"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> PivotOperation:
         import capo_quicksight.types.pivot_configuration
 
         out["pivot_configuration"] = (
-            capo_quicksight.types.pivot_configuration.deserialize_json(
+            capo_quicksight.types.pivot_configuration._deserialize_json(
                 data["PivotConfiguration"]
             )
         )

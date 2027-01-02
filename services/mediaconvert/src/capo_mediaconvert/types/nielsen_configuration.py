@@ -19,7 +19,7 @@ class NielsenConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NielsenConfiguration) -> dict:
+def _serialize_json(value: NielsenConfiguration) -> dict:
     out: dict = {}
     if "breakout_code" in value:
         out["breakoutCode"] = value["breakout_code"]
@@ -28,7 +28,7 @@ def serialize_json(value: NielsenConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> NielsenConfiguration:
+def _deserialize_json(data: dict) -> NielsenConfiguration:
     out: NielsenConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("breakoutCode") is not None:
         out["breakout_code"] = data["breakoutCode"]

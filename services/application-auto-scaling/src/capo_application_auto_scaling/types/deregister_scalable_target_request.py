@@ -24,12 +24,12 @@ class DeregisterScalableTargetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeregisterScalableTargetRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeregisterScalableTargetRequest) -> dict:
     out: dict = {}
     import capo_application_auto_scaling.types.service_namespace
 
     out["ServiceNamespace"] = (
-        capo_application_auto_scaling.types.service_namespace.serialize_aws_json_1_1(
+        capo_application_auto_scaling.types.service_namespace._serialize_aws_json_1_1(
             value["service_namespace"]
         )
     )
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: DeregisterScalableTargetRequest) -> dict:
     import capo_application_auto_scaling.types.scalable_dimension
 
     out["ScalableDimension"] = (
-        capo_application_auto_scaling.types.scalable_dimension.serialize_aws_json_1_1(
+        capo_application_auto_scaling.types.scalable_dimension._serialize_aws_json_1_1(
             value["scalable_dimension"]
         )
     )

@@ -22,25 +22,25 @@ class ProbeResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProbeResult:
+def _deserialize_json(data: dict) -> ProbeResult:
     out: ProbeResult = {}  # type: ignore[typeddict-item]
     if data.get("container") is not None:
         import capo_mediaconvert.types.container
 
-        out["container"] = capo_mediaconvert.types.container.deserialize_json(
+        out["container"] = capo_mediaconvert.types.container._deserialize_json(
             data["container"]
         )
     if data.get("metadata") is not None:
         import capo_mediaconvert.types.metadata
 
-        out["metadata"] = capo_mediaconvert.types.metadata.deserialize_json(
+        out["metadata"] = capo_mediaconvert.types.metadata._deserialize_json(
             data["metadata"]
         )
     if data.get("trackMappings") is not None:
         import capo_mediaconvert.types.__list_of_track_mapping
 
         out["track_mappings"] = (
-            capo_mediaconvert.types.__list_of_track_mapping.deserialize_json(
+            capo_mediaconvert.types.__list_of_track_mapping._deserialize_json(
                 data["trackMappings"]
             )
         )

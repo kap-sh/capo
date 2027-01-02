@@ -46,7 +46,7 @@ class Group(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Group:
+def _deserialize_aws_json_1_1(data: dict) -> Group:
     out: Group = {}  # type: ignore[typeddict-item]
     if data.get("IdentityStoreId") is not None:
         out["identity_store_id"] = data["IdentityStoreId"]
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> Group:
         import capo_identitystore.types.external_ids
 
         out["external_ids"] = (
-            capo_identitystore.types.external_ids.deserialize_aws_json_1_1(
+            capo_identitystore.types.external_ids._deserialize_aws_json_1_1(
                 data["ExternalIds"]
             )
         )
@@ -79,14 +79,18 @@ def deserialize_aws_json_1_1(data: dict) -> Group:
     if data.get("CreatedAt") is not None:
         import capo_identitystore.types.date_type
 
-        out["created_at"] = capo_identitystore.types.date_type.deserialize_aws_json_1_1(
-            data["CreatedAt"]
+        out["created_at"] = (
+            capo_identitystore.types.date_type._deserialize_aws_json_1_1(
+                data["CreatedAt"]
+            )
         )
     if data.get("UpdatedAt") is not None:
         import capo_identitystore.types.date_type
 
-        out["updated_at"] = capo_identitystore.types.date_type.deserialize_aws_json_1_1(
-            data["UpdatedAt"]
+        out["updated_at"] = (
+            capo_identitystore.types.date_type._deserialize_aws_json_1_1(
+                data["UpdatedAt"]
+            )
         )
     if data.get("CreatedBy") is not None:
         out["created_by"] = data["CreatedBy"]
@@ -95,14 +99,14 @@ def deserialize_aws_json_1_1(data: dict) -> Group:
     return out
 
 
-def redact_sensitive(value: Group) -> dict[str, Any]:
+def _redact_sensitive(value: Group) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:
         out["display_name"] = "*** Sensitive Data Redacted ***"
     if "external_ids" in value:
         import capo_identitystore.types.external_ids
 
-        out["external_ids"] = capo_identitystore.types.external_ids.redact_sensitive(
+        out["external_ids"] = capo_identitystore.types.external_ids._redact_sensitive(
             value["external_ids"]
         )
     if "description" in value:

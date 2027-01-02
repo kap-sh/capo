@@ -22,7 +22,7 @@ class UserIntentCluster(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UserIntentCluster:
+def _deserialize_json(data: dict) -> UserIntentCluster:
     out: UserIntentCluster = {}  # type: ignore[typeddict-item]
     if data.get("clusterId") is not None:
         out["cluster_id"] = data["clusterId"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> UserIntentCluster:
         import capo_bedrock_agentcore.types.user_intent_affected_session_list
 
         out["affected_sessions"] = (
-            capo_bedrock_agentcore.types.user_intent_affected_session_list.deserialize_json(
+            capo_bedrock_agentcore.types.user_intent_affected_session_list._deserialize_json(
                 data["affectedSessions"]
             )
         )

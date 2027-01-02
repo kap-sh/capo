@@ -11,7 +11,7 @@ AnalyzableServerSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AnalyzableServerSummaryList:
+def _deserialize_json(data: list) -> AnalyzableServerSummaryList:
     import capo_migrationhubstrategy.types.analyzable_server_summary
 
     out: AnalyzableServerSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AnalyzableServerSummaryList:
         if item is None:
             continue
         out.append(
-            capo_migrationhubstrategy.types.analyzable_server_summary.deserialize_json(
+            capo_migrationhubstrategy.types.analyzable_server_summary._deserialize_json(
                 item
             )
         )

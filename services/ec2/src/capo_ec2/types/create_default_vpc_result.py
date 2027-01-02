@@ -16,11 +16,11 @@ class CreateDefaultVpcResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateDefaultVpcResult:
+def _deserialize_ec2_query(el: Element) -> CreateDefaultVpcResult:
     out: CreateDefaultVpcResult = {}  # type: ignore[typeddict-item]
     child_vpc = el.find("vpc")
     if child_vpc is not None:
         import capo_ec2.types.vpc
 
-        out["vpc"] = capo_ec2.types.vpc.deserialize_ec2_query(child_vpc)
+        out["vpc"] = capo_ec2.types.vpc._deserialize_ec2_query(child_vpc)
     return out

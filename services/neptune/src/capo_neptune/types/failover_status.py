@@ -12,9 +12,9 @@ FailoverStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> FailoverStatus:
+def _from_query_text(text: str) -> FailoverStatus:
     return cast(FailoverStatus, text)
 
 
-def deserialize_query(el: Element) -> FailoverStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> FailoverStatus:
+    return _from_query_text(el.text or "")

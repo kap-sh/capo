@@ -11,14 +11,14 @@ FirelensConfigurationOptionsMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: FirelensConfigurationOptionsMap) -> dict:
+def _serialize_json(input_to_serialize: FirelensConfigurationOptionsMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> FirelensConfigurationOptionsMap:
+def _deserialize_json(data: dict) -> FirelensConfigurationOptionsMap:
     out: FirelensConfigurationOptionsMap = {}
     for key, value in data.items():
         if value is None:

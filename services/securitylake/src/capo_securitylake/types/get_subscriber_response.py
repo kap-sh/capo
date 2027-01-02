@@ -16,13 +16,13 @@ class GetSubscriberResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSubscriberResponse:
+def _deserialize_json(data: dict) -> GetSubscriberResponse:
     out: GetSubscriberResponse = {}  # type: ignore[typeddict-item]
     if data.get("subscriber") is not None:
         import capo_securitylake.types.subscriber_resource
 
         out["subscriber"] = (
-            capo_securitylake.types.subscriber_resource.deserialize_json(
+            capo_securitylake.types.subscriber_resource._deserialize_json(
                 data["subscriber"]
             )
         )

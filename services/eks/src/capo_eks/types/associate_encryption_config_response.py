@@ -13,10 +13,10 @@ class AssociateEncryptionConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateEncryptionConfigResponse:
+def _deserialize_json(data: dict) -> AssociateEncryptionConfigResponse:
     out: AssociateEncryptionConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("update") is not None:
         import capo_eks.types.update
 
-        out["update"] = capo_eks.types.update.deserialize_json(data["update"])
+        out["update"] = capo_eks.types.update._deserialize_json(data["update"])
     return out

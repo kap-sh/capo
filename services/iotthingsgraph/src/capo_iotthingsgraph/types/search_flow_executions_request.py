@@ -30,7 +30,7 @@ class SearchFlowExecutionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchFlowExecutionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: SearchFlowExecutionsRequest) -> dict:
     out: dict = {}
     out["systemInstanceId"] = value["system_instance_id"]
     if "flow_execution_id" in value:
@@ -38,13 +38,13 @@ def serialize_aws_json_1_1(value: SearchFlowExecutionsRequest) -> dict:
     if "start_time" in value:
         import capo_iotthingsgraph.types.timestamp
 
-        out["startTime"] = capo_iotthingsgraph.types.timestamp.serialize_aws_json_1_1(
+        out["startTime"] = capo_iotthingsgraph.types.timestamp._serialize_aws_json_1_1(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_iotthingsgraph.types.timestamp
 
-        out["endTime"] = capo_iotthingsgraph.types.timestamp.serialize_aws_json_1_1(
+        out["endTime"] = capo_iotthingsgraph.types.timestamp._serialize_aws_json_1_1(
             value["end_time"]
         )
     if "next_token" in value:

@@ -21,32 +21,32 @@ class MigrationPolicies(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MigrationPolicies) -> dict:
+def _serialize_json(value: MigrationPolicies) -> dict:
     out: dict = {}
     import capo_s3tables.types.unmatched_source_fields_policy
 
     out["unmatchedSourceFieldsPolicy"] = (
-        capo_s3tables.types.unmatched_source_fields_policy.serialize_json(
+        capo_s3tables.types.unmatched_source_fields_policy._serialize_json(
             value.get("unmatched_source_fields_policy", "fail")
         )
     )
     import capo_s3tables.types.incompatible_values_policy
 
     out["incompatibleValuesPolicy"] = (
-        capo_s3tables.types.incompatible_values_policy.serialize_json(
+        capo_s3tables.types.incompatible_values_policy._serialize_json(
             value.get("incompatible_values_policy", "fail")
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> MigrationPolicies:
+def _deserialize_json(data: dict) -> MigrationPolicies:
     out: MigrationPolicies = {}  # type: ignore[typeddict-item]
     if data.get("unmatchedSourceFieldsPolicy") is not None:
         import capo_s3tables.types.unmatched_source_fields_policy
 
         out["unmatched_source_fields_policy"] = (
-            capo_s3tables.types.unmatched_source_fields_policy.deserialize_json(
+            capo_s3tables.types.unmatched_source_fields_policy._deserialize_json(
                 data["unmatchedSourceFieldsPolicy"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> MigrationPolicies:
         import capo_s3tables.types.incompatible_values_policy
 
         out["incompatible_values_policy"] = (
-            capo_s3tables.types.incompatible_values_policy.deserialize_json(
+            capo_s3tables.types.incompatible_values_policy._deserialize_json(
                 data["incompatibleValuesPolicy"]
             )
         )

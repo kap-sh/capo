@@ -24,13 +24,13 @@ class RotateWebhookCredentialsRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RotateWebhookCredentialsRequest) -> dict:
+def _serialize_cbor(value: RotateWebhookCredentialsRequest) -> dict:
     out: dict = {}
     out["EventSourceArn"] = value["event_source_arn"]
     if "credential" in value:
         import capo_eventbridgev2.types.webhook_credential
 
-        out["Credential"] = capo_eventbridgev2.types.webhook_credential.serialize_cbor(
+        out["Credential"] = capo_eventbridgev2.types.webhook_credential._serialize_cbor(
             value["credential"]
         )
     if "client_token" in value:
@@ -38,13 +38,13 @@ def serialize_cbor(value: RotateWebhookCredentialsRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: RotateWebhookCredentialsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: RotateWebhookCredentialsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credential" in value:
         import capo_eventbridgev2.types.webhook_credential
 
         out["credential"] = (
-            capo_eventbridgev2.types.webhook_credential.redact_sensitive(
+            capo_eventbridgev2.types.webhook_credential._redact_sensitive(
                 value["credential"]
             )
         )

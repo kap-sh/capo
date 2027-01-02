@@ -19,19 +19,19 @@ class UpdateWebAppVpcConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateWebAppVpcConfig) -> dict:
+def _serialize_aws_json_1_1(value: UpdateWebAppVpcConfig) -> dict:
     out: dict = {}
     if "subnet_ids" in value:
         import capo_transfer.types.subnet_ids
 
-        out["SubnetIds"] = capo_transfer.types.subnet_ids.serialize_aws_json_1_1(
+        out["SubnetIds"] = capo_transfer.types.subnet_ids._serialize_aws_json_1_1(
             value["subnet_ids"]
         )
     if "ip_address_type" in value:
         import capo_transfer.types.web_app_vpc_endpoint_ip_address_type
 
         out["IpAddressType"] = (
-            capo_transfer.types.web_app_vpc_endpoint_ip_address_type.serialize_aws_json_1_1(
+            capo_transfer.types.web_app_vpc_endpoint_ip_address_type._serialize_aws_json_1_1(
                 value["ip_address_type"]
             )
         )

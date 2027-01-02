@@ -17,7 +17,7 @@ class CreateActResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateActResponse:
+def _deserialize_json(data: dict) -> CreateActResponse:
     out: CreateActResponse = {}  # type: ignore[typeddict-item]
     if data.get("actId") is not None:
         out["act_id"] = data["actId"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> CreateActResponse:
     if data.get("status") is not None:
         import capo_nova_act.types.act_status
 
-        out["status"] = capo_nova_act.types.act_status.deserialize_json(data["status"])
+        out["status"] = capo_nova_act.types.act_status._deserialize_json(data["status"])
     else:
         import typing
 

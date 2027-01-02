@@ -21,19 +21,21 @@ class Snapshot(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Snapshot:
+def _deserialize_aws_json_1_1(data: dict) -> Snapshot:
     out: Snapshot = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotTime") is not None:
         import capo_workspaces.types.timestamp
 
-        out["snapshot_time"] = capo_workspaces.types.timestamp.deserialize_aws_json_1_1(
-            data["SnapshotTime"]
+        out["snapshot_time"] = (
+            capo_workspaces.types.timestamp._deserialize_aws_json_1_1(
+                data["SnapshotTime"]
+            )
         )
     if data.get("ExpirationTime") is not None:
         import capo_workspaces.types.timestamp
 
         out["expiration_time"] = (
-            capo_workspaces.types.timestamp.deserialize_aws_json_1_1(
+            capo_workspaces.types.timestamp._deserialize_aws_json_1_1(
                 data["ExpirationTime"]
             )
         )
@@ -41,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> Snapshot:
         import capo_workspaces.types.snapshot_properties
 
         out["snapshot_properties"] = (
-            capo_workspaces.types.snapshot_properties.deserialize_aws_json_1_1(
+            capo_workspaces.types.snapshot_properties._deserialize_aws_json_1_1(
                 data["SnapshotProperties"]
             )
         )
@@ -49,25 +51,25 @@ def deserialize_aws_json_1_1(data: dict) -> Snapshot:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Snapshot:
+def _deserialize_cbor(data: dict) -> Snapshot:
     out: Snapshot = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotTime") is not None:
         import capo_workspaces.types.timestamp
 
-        out["snapshot_time"] = capo_workspaces.types.timestamp.deserialize_cbor(
+        out["snapshot_time"] = capo_workspaces.types.timestamp._deserialize_cbor(
             data["SnapshotTime"]
         )
     if data.get("ExpirationTime") is not None:
         import capo_workspaces.types.timestamp
 
-        out["expiration_time"] = capo_workspaces.types.timestamp.deserialize_cbor(
+        out["expiration_time"] = capo_workspaces.types.timestamp._deserialize_cbor(
             data["ExpirationTime"]
         )
     if data.get("SnapshotProperties") is not None:
         import capo_workspaces.types.snapshot_properties
 
         out["snapshot_properties"] = (
-            capo_workspaces.types.snapshot_properties.deserialize_cbor(
+            capo_workspaces.types.snapshot_properties._deserialize_cbor(
                 data["SnapshotProperties"]
             )
         )

@@ -25,12 +25,12 @@ HarnessEnvironmentProvider: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HarnessEnvironmentProvider:
+def _deserialize_json(data: dict) -> HarnessEnvironmentProvider:
     if data.get("agentCoreRuntimeEnvironment") is not None:
         import capo_bedrock_agentcore_control.types.harness_agent_core_runtime_environment
 
         return {
-            "agentCoreRuntimeEnvironment": capo_bedrock_agentcore_control.types.harness_agent_core_runtime_environment.deserialize_json(
+            "agentCoreRuntimeEnvironment": capo_bedrock_agentcore_control.types.harness_agent_core_runtime_environment._deserialize_json(
                 data["agentCoreRuntimeEnvironment"]
             )
         }

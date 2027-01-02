@@ -11,12 +11,14 @@ EndpointSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EndpointSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> EndpointSummaryList:
     import capo_sagemaker.types.endpoint_summary
 
     out: EndpointSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sagemaker.types.endpoint_summary.deserialize_aws_json_1_1(item))
+        out.append(
+            capo_sagemaker.types.endpoint_summary._deserialize_aws_json_1_1(item)
+        )
     return out

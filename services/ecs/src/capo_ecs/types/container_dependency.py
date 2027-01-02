@@ -17,18 +17,18 @@ class ContainerDependency(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerDependency) -> dict:
+def _serialize_aws_json_1_1(value: ContainerDependency) -> dict:
     out: dict = {}
     out["containerName"] = value["container_name"]
     import capo_ecs.types.container_condition
 
-    out["condition"] = capo_ecs.types.container_condition.serialize_aws_json_1_1(
+    out["condition"] = capo_ecs.types.container_condition._serialize_aws_json_1_1(
         value["condition"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ContainerDependency:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerDependency:
     out: ContainerDependency = {}  # type: ignore[typeddict-item]
     if data.get("containerName") is not None:
         out["container_name"] = data["containerName"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerDependency:
     if data.get("condition") is not None:
         import capo_ecs.types.container_condition
 
-        out["condition"] = capo_ecs.types.container_condition.deserialize_aws_json_1_1(
+        out["condition"] = capo_ecs.types.container_condition._deserialize_aws_json_1_1(
             data["condition"]
         )
     else:

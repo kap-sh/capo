@@ -14,26 +14,26 @@ class EC2Specification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EC2Specification) -> dict:
+def _serialize_aws_json_1_1(value: EC2Specification) -> dict:
     out: dict = {}
     if "offering_class" in value:
         import capo_cost_explorer.types.offering_class
 
         out["OfferingClass"] = (
-            capo_cost_explorer.types.offering_class.serialize_aws_json_1_1(
+            capo_cost_explorer.types.offering_class._serialize_aws_json_1_1(
                 value["offering_class"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EC2Specification:
+def _deserialize_aws_json_1_1(data: dict) -> EC2Specification:
     out: EC2Specification = {}  # type: ignore[typeddict-item]
     if data.get("OfferingClass") is not None:
         import capo_cost_explorer.types.offering_class
 
         out["offering_class"] = (
-            capo_cost_explorer.types.offering_class.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.offering_class._deserialize_aws_json_1_1(
                 data["OfferingClass"]
             )
         )

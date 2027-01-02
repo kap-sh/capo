@@ -23,13 +23,13 @@ class AcmRenewalSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AcmRenewalSummary:
+def _deserialize_aws_json_1_1(data: dict) -> AcmRenewalSummary:
     out: AcmRenewalSummary = {}  # type: ignore[typeddict-item]
     if data.get("RenewalStatus") is not None:
         import capo_acm.types.acm_renewal_status
 
         out["renewal_status"] = (
-            capo_acm.types.acm_renewal_status.deserialize_aws_json_1_1(
+            capo_acm.types.acm_renewal_status._deserialize_aws_json_1_1(
                 data["RenewalStatus"]
             )
         )
@@ -43,14 +43,14 @@ def deserialize_aws_json_1_1(data: dict) -> AcmRenewalSummary:
         import capo_acm.types.acm_failure_reason
 
         out["renewal_status_reason"] = (
-            capo_acm.types.acm_failure_reason.deserialize_aws_json_1_1(
+            capo_acm.types.acm_failure_reason._deserialize_aws_json_1_1(
                 data["RenewalStatusReason"]
             )
         )
     if data.get("UpdatedAt") is not None:
         import capo_acm.types._prelude.timestamp
 
-        out["updated_at"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
             data["UpdatedAt"]
         )
     else:

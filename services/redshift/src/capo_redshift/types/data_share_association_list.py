@@ -13,19 +13,19 @@ DataShareAssociationList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DataShareAssociationList:
+def _deserialize_query(el: Element) -> DataShareAssociationList:
     import capo_redshift.types.data_share_association
 
     out: DataShareAssociationList = []
     for child in el.findall("member"):
-        out.append(capo_redshift.types.data_share_association.deserialize_query(child))
+        out.append(capo_redshift.types.data_share_association._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DataShareAssociationList:
+def _deserialize_query_flat(parent: Element, tag: str) -> DataShareAssociationList:
     import capo_redshift.types.data_share_association
 
     out: DataShareAssociationList = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.data_share_association.deserialize_query(child))
+        out.append(capo_redshift.types.data_share_association._deserialize_query(child))
     return out

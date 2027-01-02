@@ -19,7 +19,7 @@ class Cvss2(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Cvss2:
+def _deserialize_json(data: dict) -> Cvss2:
     out: Cvss2 = {}  # type: ignore[typeddict-item]
     if data.get("baseScore") is not None:
         out["base_score"] = float(data["baseScore"])

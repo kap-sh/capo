@@ -94,11 +94,11 @@ class ChallengeResource:
         ) -> dict[str, Any]:
             import capo_pca_connector_scep.types.create_challenge_response
 
-            return capo_pca_connector_scep.types.create_challenge_response.redact_sensitive(
+            return capo_pca_connector_scep.types.create_challenge_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateChallenge", redact_output=_redact_output),
         )
@@ -153,7 +153,7 @@ class ChallengeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetChallengeMetadata")
         )
         input_: capo_pca_connector_scep.types.get_challenge_metadata_request.GetChallengeMetadataRequest = {
@@ -201,7 +201,7 @@ class ChallengeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteChallenge")
         )
         input_: capo_pca_connector_scep.types.delete_challenge_request.DeleteChallengeRequest = {
@@ -258,7 +258,7 @@ class ChallengeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListChallengeMetadata")
         )
         input_: capo_pca_connector_scep.types.list_challenge_metadata_request.ListChallengeMetadataRequest = {
@@ -316,11 +316,11 @@ class ChallengeResource:
         ) -> dict[str, Any]:
             import capo_pca_connector_scep.types.get_challenge_password_response
 
-            return capo_pca_connector_scep.types.get_challenge_password_response.redact_sensitive(
+            return capo_pca_connector_scep.types.get_challenge_password_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetChallengePassword", redact_output=_redact_output),
         )
@@ -390,11 +390,11 @@ class AsyncChallengeResource:
         ) -> dict[str, Any]:
             import capo_pca_connector_scep.types.create_challenge_response
 
-            return capo_pca_connector_scep.types.create_challenge_response.redact_sensitive(
+            return capo_pca_connector_scep.types.create_challenge_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateChallenge", redact_output=_redact_output),
         )
@@ -450,7 +450,7 @@ class AsyncChallengeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetChallengeMetadata")
         )
         input_: capo_pca_connector_scep.types.get_challenge_metadata_request.GetChallengeMetadataRequest = {
@@ -499,7 +499,7 @@ class AsyncChallengeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteChallenge")
         )
         input_: capo_pca_connector_scep.types.delete_challenge_request.DeleteChallengeRequest = {
@@ -557,7 +557,7 @@ class AsyncChallengeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListChallengeMetadata")
         )
         input_: capo_pca_connector_scep.types.list_challenge_metadata_request.ListChallengeMetadataRequest = {
@@ -616,11 +616,11 @@ class AsyncChallengeResource:
         ) -> dict[str, Any]:
             import capo_pca_connector_scep.types.get_challenge_password_response
 
-            return capo_pca_connector_scep.types.get_challenge_password_response.redact_sensitive(
+            return capo_pca_connector_scep.types.get_challenge_password_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetChallengePassword", redact_output=_redact_output),
         )

@@ -17,7 +17,7 @@ class TagSet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TagSet:
+def _deserialize_json(data: dict) -> TagSet:
     out: TagSet = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]

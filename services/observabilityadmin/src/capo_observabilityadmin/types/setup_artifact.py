@@ -27,7 +27,7 @@ class SetupArtifact(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SetupArtifact:
+def _deserialize_json(data: dict) -> SetupArtifact:
     out: SetupArtifact = {}  # type: ignore[typeddict-item]
     if data.get("FileName") is not None:
         out["file_name"] = data["FileName"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> SetupArtifact:
     if data.get("Format") is not None:
         import capo_observabilityadmin.types.setup_format
 
-        out["format"] = capo_observabilityadmin.types.setup_format.deserialize_json(
+        out["format"] = capo_observabilityadmin.types.setup_format._deserialize_json(
             data["Format"]
         )
     else:

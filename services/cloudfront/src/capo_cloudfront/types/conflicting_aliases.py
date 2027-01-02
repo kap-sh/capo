@@ -13,19 +13,19 @@ ConflictingAliases: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ConflictingAliases:
+def _deserialize_xml(el: Element) -> ConflictingAliases:
     import capo_cloudfront.types.conflicting_alias
 
     out: ConflictingAliases = []
     for child in el.findall("ConflictingAlias"):
-        out.append(capo_cloudfront.types.conflicting_alias.deserialize_xml(child))
+        out.append(capo_cloudfront.types.conflicting_alias._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> ConflictingAliases:
+def _deserialize_xml_flat(parent: Element, tag: str) -> ConflictingAliases:
     import capo_cloudfront.types.conflicting_alias
 
     out: ConflictingAliases = []
     for child in parent.findall(tag):
-        out.append(capo_cloudfront.types.conflicting_alias.deserialize_xml(child))
+        out.append(capo_cloudfront.types.conflicting_alias._deserialize_xml(child))
     return out

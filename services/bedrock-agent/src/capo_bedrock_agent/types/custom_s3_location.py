@@ -19,7 +19,7 @@ class CustomS3Location(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomS3Location) -> dict:
+def _serialize_json(value: CustomS3Location) -> dict:
     out: dict = {}
     out["uri"] = value["uri"]
     if "bucket_owner_account_id" in value:

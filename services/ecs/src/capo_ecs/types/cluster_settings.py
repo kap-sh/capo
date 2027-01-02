@@ -9,21 +9,21 @@ ClusterSettings: TypeAlias = list["capo_ecs.types.cluster_setting.ClusterSetting
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterSettings) -> list:
+def _serialize_aws_json_1_1(value: ClusterSettings) -> list:
     import capo_ecs.types.cluster_setting
 
     out: list = []
     for item in value:
-        out.append(capo_ecs.types.cluster_setting.serialize_aws_json_1_1(item))
+        out.append(capo_ecs.types.cluster_setting._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ClusterSettings:
+def _deserialize_aws_json_1_1(data: list) -> ClusterSettings:
     import capo_ecs.types.cluster_setting
 
     out: ClusterSettings = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ecs.types.cluster_setting.deserialize_aws_json_1_1(item))
+        out.append(capo_ecs.types.cluster_setting._deserialize_aws_json_1_1(item))
     return out

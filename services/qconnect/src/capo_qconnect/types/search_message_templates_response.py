@@ -17,13 +17,13 @@ class SearchMessageTemplatesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchMessageTemplatesResponse:
+def _deserialize_json(data: dict) -> SearchMessageTemplatesResponse:
     out: SearchMessageTemplatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("results") is not None:
         import capo_qconnect.types.message_template_search_results_list
 
         out["results"] = (
-            capo_qconnect.types.message_template_search_results_list.deserialize_json(
+            capo_qconnect.types.message_template_search_results_list._deserialize_json(
                 data["results"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> SearchMessageTemplatesResponse:
     return out
 
 
-def redact_sensitive(value: SearchMessageTemplatesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: SearchMessageTemplatesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "results" in value:
         import capo_qconnect.types.message_template_search_results_list
 
         out["results"] = (
-            capo_qconnect.types.message_template_search_results_list.redact_sensitive(
+            capo_qconnect.types.message_template_search_results_list._redact_sensitive(
                 value["results"]
             )
         )

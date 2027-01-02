@@ -40,14 +40,14 @@ class ImportClientBrandingRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportClientBrandingRequest) -> dict:
+def _serialize_aws_json_1_1(value: ImportClientBrandingRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     if "device_type_windows" in value:
         import capo_workspaces.types.default_import_client_branding_attributes
 
         out["DeviceTypeWindows"] = (
-            capo_workspaces.types.default_import_client_branding_attributes.serialize_aws_json_1_1(
+            capo_workspaces.types.default_import_client_branding_attributes._serialize_aws_json_1_1(
                 value["device_type_windows"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: ImportClientBrandingRequest) -> dict:
         import capo_workspaces.types.default_import_client_branding_attributes
 
         out["DeviceTypeOsx"] = (
-            capo_workspaces.types.default_import_client_branding_attributes.serialize_aws_json_1_1(
+            capo_workspaces.types.default_import_client_branding_attributes._serialize_aws_json_1_1(
                 value["device_type_osx"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: ImportClientBrandingRequest) -> dict:
         import capo_workspaces.types.default_import_client_branding_attributes
 
         out["DeviceTypeAndroid"] = (
-            capo_workspaces.types.default_import_client_branding_attributes.serialize_aws_json_1_1(
+            capo_workspaces.types.default_import_client_branding_attributes._serialize_aws_json_1_1(
                 value["device_type_android"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: ImportClientBrandingRequest) -> dict:
         import capo_workspaces.types.ios_import_client_branding_attributes
 
         out["DeviceTypeIos"] = (
-            capo_workspaces.types.ios_import_client_branding_attributes.serialize_aws_json_1_1(
+            capo_workspaces.types.ios_import_client_branding_attributes._serialize_aws_json_1_1(
                 value["device_type_ios"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: ImportClientBrandingRequest) -> dict:
         import capo_workspaces.types.default_import_client_branding_attributes
 
         out["DeviceTypeLinux"] = (
-            capo_workspaces.types.default_import_client_branding_attributes.serialize_aws_json_1_1(
+            capo_workspaces.types.default_import_client_branding_attributes._serialize_aws_json_1_1(
                 value["device_type_linux"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_aws_json_1_1(value: ImportClientBrandingRequest) -> dict:
         import capo_workspaces.types.default_import_client_branding_attributes
 
         out["DeviceTypeWeb"] = (
-            capo_workspaces.types.default_import_client_branding_attributes.serialize_aws_json_1_1(
+            capo_workspaces.types.default_import_client_branding_attributes._serialize_aws_json_1_1(
                 value["device_type_web"]
             )
         )
@@ -95,14 +95,14 @@ def serialize_aws_json_1_1(value: ImportClientBrandingRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ImportClientBrandingRequest) -> dict:
+def _serialize_cbor(value: ImportClientBrandingRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     if "device_type_windows" in value:
         import capo_workspaces.types.default_import_client_branding_attributes
 
         out["DeviceTypeWindows"] = (
-            capo_workspaces.types.default_import_client_branding_attributes.serialize_cbor(
+            capo_workspaces.types.default_import_client_branding_attributes._serialize_cbor(
                 value["device_type_windows"]
             )
         )
@@ -110,7 +110,7 @@ def serialize_cbor(value: ImportClientBrandingRequest) -> dict:
         import capo_workspaces.types.default_import_client_branding_attributes
 
         out["DeviceTypeOsx"] = (
-            capo_workspaces.types.default_import_client_branding_attributes.serialize_cbor(
+            capo_workspaces.types.default_import_client_branding_attributes._serialize_cbor(
                 value["device_type_osx"]
             )
         )
@@ -118,7 +118,7 @@ def serialize_cbor(value: ImportClientBrandingRequest) -> dict:
         import capo_workspaces.types.default_import_client_branding_attributes
 
         out["DeviceTypeAndroid"] = (
-            capo_workspaces.types.default_import_client_branding_attributes.serialize_cbor(
+            capo_workspaces.types.default_import_client_branding_attributes._serialize_cbor(
                 value["device_type_android"]
             )
         )
@@ -126,7 +126,7 @@ def serialize_cbor(value: ImportClientBrandingRequest) -> dict:
         import capo_workspaces.types.ios_import_client_branding_attributes
 
         out["DeviceTypeIos"] = (
-            capo_workspaces.types.ios_import_client_branding_attributes.serialize_cbor(
+            capo_workspaces.types.ios_import_client_branding_attributes._serialize_cbor(
                 value["device_type_ios"]
             )
         )
@@ -134,7 +134,7 @@ def serialize_cbor(value: ImportClientBrandingRequest) -> dict:
         import capo_workspaces.types.default_import_client_branding_attributes
 
         out["DeviceTypeLinux"] = (
-            capo_workspaces.types.default_import_client_branding_attributes.serialize_cbor(
+            capo_workspaces.types.default_import_client_branding_attributes._serialize_cbor(
                 value["device_type_linux"]
             )
         )
@@ -142,7 +142,7 @@ def serialize_cbor(value: ImportClientBrandingRequest) -> dict:
         import capo_workspaces.types.default_import_client_branding_attributes
 
         out["DeviceTypeWeb"] = (
-            capo_workspaces.types.default_import_client_branding_attributes.serialize_cbor(
+            capo_workspaces.types.default_import_client_branding_attributes._serialize_cbor(
                 value["device_type_web"]
             )
         )

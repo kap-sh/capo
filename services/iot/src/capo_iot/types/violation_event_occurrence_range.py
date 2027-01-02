@@ -16,23 +16,25 @@ class ViolationEventOccurrenceRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ViolationEventOccurrenceRange) -> dict:
+def _serialize_json(value: ViolationEventOccurrenceRange) -> dict:
     out: dict = {}
     import capo_iot.types.timestamp
 
-    out["startTime"] = capo_iot.types.timestamp.serialize_json(value["start_time"])
+    out["startTime"] = capo_iot.types.timestamp._serialize_json(value["start_time"])
     import capo_iot.types.timestamp
 
-    out["endTime"] = capo_iot.types.timestamp.serialize_json(value["end_time"])
+    out["endTime"] = capo_iot.types.timestamp._serialize_json(value["end_time"])
     return out
 
 
-def deserialize_json(data: dict) -> ViolationEventOccurrenceRange:
+def _deserialize_json(data: dict) -> ViolationEventOccurrenceRange:
     out: ViolationEventOccurrenceRange = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:
         import capo_iot.types.timestamp
 
-        out["start_time"] = capo_iot.types.timestamp.deserialize_json(data["startTime"])
+        out["start_time"] = capo_iot.types.timestamp._deserialize_json(
+            data["startTime"]
+        )
     else:
         import datetime
 
@@ -40,7 +42,7 @@ def deserialize_json(data: dict) -> ViolationEventOccurrenceRange:
     if data.get("endTime") is not None:
         import capo_iot.types.timestamp
 
-        out["end_time"] = capo_iot.types.timestamp.deserialize_json(data["endTime"])
+        out["end_time"] = capo_iot.types.timestamp._deserialize_json(data["endTime"])
     else:
         import datetime
 

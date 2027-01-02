@@ -16,7 +16,7 @@ class QuietTime(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuietTime) -> dict:
+def _serialize_json(value: QuietTime) -> dict:
     out: dict = {}
     if "end" in value:
         out["End"] = value["end"]
@@ -25,7 +25,7 @@ def serialize_json(value: QuietTime) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> QuietTime:
+def _deserialize_json(data: dict) -> QuietTime:
     out: QuietTime = {}  # type: ignore[typeddict-item]
     if data.get("End") is not None:
         out["end"] = data["End"]

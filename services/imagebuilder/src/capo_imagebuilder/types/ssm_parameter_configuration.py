@@ -22,7 +22,7 @@ class SsmParameterConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SsmParameterConfiguration) -> dict:
+def _serialize_json(value: SsmParameterConfiguration) -> dict:
     out: dict = {}
     if "ami_account_id" in value:
         out["amiAccountId"] = value["ami_account_id"]
@@ -31,14 +31,14 @@ def serialize_json(value: SsmParameterConfiguration) -> dict:
         import capo_imagebuilder.types.ssm_parameter_data_type
 
         out["dataType"] = (
-            capo_imagebuilder.types.ssm_parameter_data_type.serialize_json(
+            capo_imagebuilder.types.ssm_parameter_data_type._serialize_json(
                 value["data_type"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SsmParameterConfiguration:
+def _deserialize_json(data: dict) -> SsmParameterConfiguration:
     out: SsmParameterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("amiAccountId") is not None:
         out["ami_account_id"] = data["amiAccountId"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> SsmParameterConfiguration:
         import capo_imagebuilder.types.ssm_parameter_data_type
 
         out["data_type"] = (
-            capo_imagebuilder.types.ssm_parameter_data_type.deserialize_json(
+            capo_imagebuilder.types.ssm_parameter_data_type._deserialize_json(
                 data["dataType"]
             )
         )

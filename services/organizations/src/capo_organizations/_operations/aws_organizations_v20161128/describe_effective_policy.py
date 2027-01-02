@@ -39,39 +39,39 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_organizations.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_organizations.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "AWSOrganizationsNotInUseException":
-            raise capo_organizations.errors.aws_organizations_not_in_use_exception.AWSOrganizationsNotInUseException.from_aws_json_1_1(
+            raise capo_organizations.errors.aws_organizations_not_in_use_exception.AWSOrganizationsNotInUseException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ConstraintViolationException":
-            raise capo_organizations.errors.constraint_violation_exception.ConstraintViolationException.from_aws_json_1_1(
+            raise capo_organizations.errors.constraint_violation_exception.ConstraintViolationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EffectivePolicyNotFoundException":
-            raise capo_organizations.errors.effective_policy_not_found_exception.EffectivePolicyNotFoundException.from_aws_json_1_1(
+            raise capo_organizations.errors.effective_policy_not_found_exception.EffectivePolicyNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_organizations.errors.invalid_input_exception.InvalidInputException.from_aws_json_1_1(
+            raise capo_organizations.errors.invalid_input_exception.InvalidInputException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceException":
-            raise capo_organizations.errors.service_exception.ServiceException.from_aws_json_1_1(
+            raise capo_organizations.errors.service_exception.ServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TargetNotFoundException":
-            raise capo_organizations.errors.target_not_found_exception.TargetNotFoundException.from_aws_json_1_1(
+            raise capo_organizations.errors.target_not_found_exception.TargetNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_organizations.errors.too_many_requests_exception.TooManyRequestsException.from_aws_json_1_1(
+            raise capo_organizations.errors.too_many_requests_exception.TooManyRequestsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedAPIEndpointException":
-            raise capo_organizations.errors.unsupported_api_endpoint_exception.UnsupportedAPIEndpointException.from_aws_json_1_1(
+            raise capo_organizations.errors.unsupported_api_endpoint_exception.UnsupportedAPIEndpointException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -81,7 +81,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_organizations.types.describe_effective_policy_response.DescribeEffectivePolicyResponse:
-    out: capo_organizations.types.describe_effective_policy_response.DescribeEffectivePolicyResponse = capo_organizations.types.describe_effective_policy_response.deserialize_aws_json_1_1(
+    out: capo_organizations.types.describe_effective_policy_response.DescribeEffectivePolicyResponse = capo_organizations.types.describe_effective_policy_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -90,7 +90,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_organizations.types.describe_effective_policy_response.DescribeEffectivePolicyResponse:
-    out: capo_organizations.types.describe_effective_policy_response.DescribeEffectivePolicyResponse = capo_organizations.types.describe_effective_policy_response.deserialize_aws_json_1_1(
+    out: capo_organizations.types.describe_effective_policy_response.DescribeEffectivePolicyResponse = capo_organizations.types.describe_effective_policy_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -141,7 +141,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSOrganizationsV20161128.DescribeEffectivePolicy"
     body: bytes | None = json.dumps(
-        capo_organizations.types.describe_effective_policy_request.serialize_aws_json_1_1(
+        capo_organizations.types.describe_effective_policy_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

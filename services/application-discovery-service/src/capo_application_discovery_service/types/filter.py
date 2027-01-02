@@ -20,13 +20,13 @@ class Filter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Filter) -> dict:
+def _serialize_aws_json_1_1(value: Filter) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_application_discovery_service.types.filter_values
 
     out["values"] = (
-        capo_application_discovery_service.types.filter_values.serialize_aws_json_1_1(
+        capo_application_discovery_service.types.filter_values._serialize_aws_json_1_1(
             value["values"]
         )
     )

@@ -17,7 +17,7 @@ class CreateLayoutResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateLayoutResponse:
+def _deserialize_json(data: dict) -> CreateLayoutResponse:
     out: CreateLayoutResponse = {}  # type: ignore[typeddict-item]
     if data.get("layoutId") is not None:
         out["layout_id"] = data["layoutId"]

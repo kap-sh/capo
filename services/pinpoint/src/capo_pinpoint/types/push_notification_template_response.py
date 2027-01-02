@@ -57,13 +57,13 @@ class PushNotificationTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PushNotificationTemplateResponse:
+def _deserialize_json(data: dict) -> PushNotificationTemplateResponse:
     out: PushNotificationTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("ADM") is not None:
         import capo_pinpoint.types.android_push_notification_template
 
         out["adm"] = (
-            capo_pinpoint.types.android_push_notification_template.deserialize_json(
+            capo_pinpoint.types.android_push_notification_template._deserialize_json(
                 data["ADM"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> PushNotificationTemplateResponse:
         import capo_pinpoint.types.apns_push_notification_template
 
         out["apns"] = (
-            capo_pinpoint.types.apns_push_notification_template.deserialize_json(
+            capo_pinpoint.types.apns_push_notification_template._deserialize_json(
                 data["APNS"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> PushNotificationTemplateResponse:
         import capo_pinpoint.types.android_push_notification_template
 
         out["baidu"] = (
-            capo_pinpoint.types.android_push_notification_template.deserialize_json(
+            capo_pinpoint.types.android_push_notification_template._deserialize_json(
                 data["Baidu"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> PushNotificationTemplateResponse:
         import capo_pinpoint.types.default_push_notification_template
 
         out["default"] = (
-            capo_pinpoint.types.default_push_notification_template.deserialize_json(
+            capo_pinpoint.types.default_push_notification_template._deserialize_json(
                 data["Default"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> PushNotificationTemplateResponse:
         import capo_pinpoint.types.android_push_notification_template
 
         out["gcm"] = (
-            capo_pinpoint.types.android_push_notification_template.deserialize_json(
+            capo_pinpoint.types.android_push_notification_template._deserialize_json(
                 data["GCM"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> PushNotificationTemplateResponse:
     if data.get("tags") is not None:
         import capo_pinpoint.types.map_of__string
 
-        out["tags"] = capo_pinpoint.types.map_of__string.deserialize_json(data["tags"])
+        out["tags"] = capo_pinpoint.types.map_of__string._deserialize_json(data["tags"])
     if data.get("TemplateDescription") is not None:
         out["template_description"] = data["TemplateDescription"]
     if data.get("TemplateName") is not None:
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> PushNotificationTemplateResponse:
     if data.get("TemplateType") is not None:
         import capo_pinpoint.types.template_type
 
-        out["template_type"] = capo_pinpoint.types.template_type.deserialize_json(
+        out["template_type"] = capo_pinpoint.types.template_type._deserialize_json(
             data["TemplateType"]
         )
     if data.get("Version") is not None:

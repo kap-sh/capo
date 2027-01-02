@@ -11,12 +11,12 @@ __listOfEgressEndpoint: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfEgressEndpoint:
+def _deserialize_json(data: list) -> __listOfEgressEndpoint:
     import capo_mediapackage_vod.types.egress_endpoint
 
     out: __listOfEgressEndpoint = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediapackage_vod.types.egress_endpoint.deserialize_json(item))
+        out.append(capo_mediapackage_vod.types.egress_endpoint._deserialize_json(item))
     return out

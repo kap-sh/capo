@@ -16,14 +16,14 @@ class ExecutionApprovalConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExecutionApprovalConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: ExecutionApprovalConfiguration) -> dict:
     out: dict = {}
     out["timeoutMinutes"] = value.get("timeout_minutes", 60)
     out["approvalRole"] = value["approval_role"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ExecutionApprovalConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> ExecutionApprovalConfiguration:
     out: ExecutionApprovalConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("timeoutMinutes") is not None:
         out["timeout_minutes"] = data["timeoutMinutes"]
@@ -37,14 +37,14 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionApprovalConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExecutionApprovalConfiguration) -> dict:
+def _serialize_cbor(value: ExecutionApprovalConfiguration) -> dict:
     out: dict = {}
     out["timeoutMinutes"] = value.get("timeout_minutes", 60)
     out["approvalRole"] = value["approval_role"]
     return out
 
 
-def deserialize_cbor(data: dict) -> ExecutionApprovalConfiguration:
+def _deserialize_cbor(data: dict) -> ExecutionApprovalConfiguration:
     out: ExecutionApprovalConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("timeoutMinutes") is not None:
         out["timeout_minutes"] = data["timeoutMinutes"]

@@ -18,7 +18,7 @@ class BatchGetRouterInputError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetRouterInputError:
+def _deserialize_json(data: dict) -> BatchGetRouterInputError:
     out: BatchGetRouterInputError = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

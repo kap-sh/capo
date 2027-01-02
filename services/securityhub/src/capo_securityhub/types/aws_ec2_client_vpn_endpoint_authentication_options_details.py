@@ -29,7 +29,7 @@ class AwsEc2ClientVpnEndpointAuthenticationOptionsDetails(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2ClientVpnEndpointAuthenticationOptionsDetails) -> dict:
+def _serialize_json(value: AwsEc2ClientVpnEndpointAuthenticationOptionsDetails) -> dict:
     out: dict = {}
     if "type" in value:
         out["Type"] = value["type"]
@@ -37,7 +37,7 @@ def serialize_json(value: AwsEc2ClientVpnEndpointAuthenticationOptionsDetails) -
         import capo_securityhub.types.aws_ec2_client_vpn_endpoint_authentication_options_active_directory_details
 
         out["ActiveDirectory"] = (
-            capo_securityhub.types.aws_ec2_client_vpn_endpoint_authentication_options_active_directory_details.serialize_json(
+            capo_securityhub.types.aws_ec2_client_vpn_endpoint_authentication_options_active_directory_details._serialize_json(
                 value["active_directory"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: AwsEc2ClientVpnEndpointAuthenticationOptionsDetails) -
         import capo_securityhub.types.aws_ec2_client_vpn_endpoint_authentication_options_mutual_authentication_details
 
         out["MutualAuthentication"] = (
-            capo_securityhub.types.aws_ec2_client_vpn_endpoint_authentication_options_mutual_authentication_details.serialize_json(
+            capo_securityhub.types.aws_ec2_client_vpn_endpoint_authentication_options_mutual_authentication_details._serialize_json(
                 value["mutual_authentication"]
             )
         )
@@ -53,14 +53,16 @@ def serialize_json(value: AwsEc2ClientVpnEndpointAuthenticationOptionsDetails) -
         import capo_securityhub.types.aws_ec2_client_vpn_endpoint_authentication_options_federated_authentication_details
 
         out["FederatedAuthentication"] = (
-            capo_securityhub.types.aws_ec2_client_vpn_endpoint_authentication_options_federated_authentication_details.serialize_json(
+            capo_securityhub.types.aws_ec2_client_vpn_endpoint_authentication_options_federated_authentication_details._serialize_json(
                 value["federated_authentication"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2ClientVpnEndpointAuthenticationOptionsDetails:
+def _deserialize_json(
+    data: dict,
+) -> AwsEc2ClientVpnEndpointAuthenticationOptionsDetails:
     out: AwsEc2ClientVpnEndpointAuthenticationOptionsDetails = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]
@@ -68,7 +70,7 @@ def deserialize_json(data: dict) -> AwsEc2ClientVpnEndpointAuthenticationOptions
         import capo_securityhub.types.aws_ec2_client_vpn_endpoint_authentication_options_active_directory_details
 
         out["active_directory"] = (
-            capo_securityhub.types.aws_ec2_client_vpn_endpoint_authentication_options_active_directory_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_client_vpn_endpoint_authentication_options_active_directory_details._deserialize_json(
                 data["ActiveDirectory"]
             )
         )
@@ -76,7 +78,7 @@ def deserialize_json(data: dict) -> AwsEc2ClientVpnEndpointAuthenticationOptions
         import capo_securityhub.types.aws_ec2_client_vpn_endpoint_authentication_options_mutual_authentication_details
 
         out["mutual_authentication"] = (
-            capo_securityhub.types.aws_ec2_client_vpn_endpoint_authentication_options_mutual_authentication_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_client_vpn_endpoint_authentication_options_mutual_authentication_details._deserialize_json(
                 data["MutualAuthentication"]
             )
         )
@@ -84,7 +86,7 @@ def deserialize_json(data: dict) -> AwsEc2ClientVpnEndpointAuthenticationOptions
         import capo_securityhub.types.aws_ec2_client_vpn_endpoint_authentication_options_federated_authentication_details
 
         out["federated_authentication"] = (
-            capo_securityhub.types.aws_ec2_client_vpn_endpoint_authentication_options_federated_authentication_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_client_vpn_endpoint_authentication_options_federated_authentication_details._deserialize_json(
                 data["FederatedAuthentication"]
             )
         )

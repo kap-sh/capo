@@ -22,12 +22,12 @@ class ROS2PrimitiveMessageDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ROS2PrimitiveMessageDefinition) -> dict:
+def _serialize_aws_json_1_0(value: ROS2PrimitiveMessageDefinition) -> dict:
     out: dict = {}
     import capo_iotfleetwise.types.ros2_primitive_type
 
     out["primitiveType"] = (
-        capo_iotfleetwise.types.ros2_primitive_type.serialize_aws_json_1_0(
+        capo_iotfleetwise.types.ros2_primitive_type._serialize_aws_json_1_0(
             value["primitive_type"]
         )
     )
@@ -56,13 +56,13 @@ def serialize_aws_json_1_0(value: ROS2PrimitiveMessageDefinition) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ROS2PrimitiveMessageDefinition:
+def _deserialize_aws_json_1_0(data: dict) -> ROS2PrimitiveMessageDefinition:
     out: ROS2PrimitiveMessageDefinition = {}  # type: ignore[typeddict-item]
     if data.get("primitiveType") is not None:
         import capo_iotfleetwise.types.ros2_primitive_type
 
         out["primitive_type"] = (
-            capo_iotfleetwise.types.ros2_primitive_type.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.ros2_primitive_type._deserialize_aws_json_1_0(
                 data["primitiveType"]
             )
         )

@@ -42,19 +42,19 @@ class InvestigationThreatAssessment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvestigationThreatAssessment:
+def _deserialize_json(data: dict) -> InvestigationThreatAssessment:
     out: InvestigationThreatAssessment = {}  # type: ignore[typeddict-item]
     if data.get("reputation") is not None:
         import capo_guardduty.types.reputation
 
-        out["reputation"] = capo_guardduty.types.reputation.deserialize_json(
+        out["reputation"] = capo_guardduty.types.reputation._deserialize_json(
             data["reputation"]
         )
     if data.get("threatConfidence") is not None:
         import capo_guardduty.types.threat_confidence
 
         out["threat_confidence"] = (
-            capo_guardduty.types.threat_confidence.deserialize_json(
+            capo_guardduty.types.threat_confidence._deserialize_json(
                 data["threatConfidence"]
             )
         )

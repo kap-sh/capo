@@ -19,7 +19,7 @@ class FieldOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldOption) -> dict:
+def _serialize_json(value: FieldOption) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["value"] = value["value"]
@@ -27,7 +27,7 @@ def serialize_json(value: FieldOption) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FieldOption:
+def _deserialize_json(data: dict) -> FieldOption:
     out: FieldOption = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

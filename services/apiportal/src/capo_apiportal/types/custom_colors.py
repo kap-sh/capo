@@ -24,7 +24,7 @@ class CustomColors(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomColors) -> dict:
+def _serialize_json(value: CustomColors) -> dict:
     out: dict = {}
     out["backgroundColor"] = value["background_color"]
     out["navigationColor"] = value["navigation_color"]
@@ -35,7 +35,7 @@ def serialize_json(value: CustomColors) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CustomColors:
+def _deserialize_json(data: dict) -> CustomColors:
     out: CustomColors = {}  # type: ignore[typeddict-item]
     if data.get("backgroundColor") is not None:
         out["background_color"] = data["backgroundColor"]

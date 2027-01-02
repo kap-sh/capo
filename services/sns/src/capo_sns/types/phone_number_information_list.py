@@ -13,27 +13,28 @@ PhoneNumberInformationList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PhoneNumberInformationList:
+def _deserialize_query(el: Element) -> PhoneNumberInformationList:
     import capo_sns.types.phone_number_information
 
     out: PhoneNumberInformationList = []
     for child in el.findall("member"):
-        out.append(capo_sns.types.phone_number_information.deserialize_query(child))
+        out.append(capo_sns.types.phone_number_information._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> PhoneNumberInformationList:
+def _deserialize_query_flat(parent: Element, tag: str) -> PhoneNumberInformationList:
     import capo_sns.types.phone_number_information
 
     out: PhoneNumberInformationList = []
     for child in parent.findall(tag):
-        out.append(capo_sns.types.phone_number_information.deserialize_query(child))
+        out.append(capo_sns.types.phone_number_information._deserialize_query(child))
     return out
 
 
-def redact_sensitive(value: PhoneNumberInformationList) -> list[Any]:
+def _redact_sensitive(value: PhoneNumberInformationList) -> list[Any]:
     import capo_sns.types.phone_number_information
 
     return [
-        capo_sns.types.phone_number_information.redact_sensitive(item) for item in value
+        capo_sns.types.phone_number_information._redact_sensitive(item)
+        for item in value
     ]

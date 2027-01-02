@@ -22,13 +22,13 @@ class DescribeDirectoriesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDirectoriesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeDirectoriesRequest) -> dict:
     out: dict = {}
     if "directory_ids" in value:
         import capo_directory_service.types.directory_ids
 
         out["DirectoryIds"] = (
-            capo_directory_service.types.directory_ids.serialize_aws_json_1_1(
+            capo_directory_service.types.directory_ids._serialize_aws_json_1_1(
                 value["directory_ids"]
             )
         )
@@ -40,13 +40,15 @@ def serialize_aws_json_1_1(value: DescribeDirectoriesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeDirectoriesRequest) -> dict:
+def _serialize_cbor(value: DescribeDirectoriesRequest) -> dict:
     out: dict = {}
     if "directory_ids" in value:
         import capo_directory_service.types.directory_ids
 
-        out["DirectoryIds"] = capo_directory_service.types.directory_ids.serialize_cbor(
-            value["directory_ids"]
+        out["DirectoryIds"] = (
+            capo_directory_service.types.directory_ids._serialize_cbor(
+                value["directory_ids"]
+            )
         )
     if "next_token" in value:
         out["NextToken"] = value["next_token"]

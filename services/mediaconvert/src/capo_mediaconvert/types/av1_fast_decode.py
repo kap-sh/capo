@@ -10,9 +10,9 @@ Av1FastDecode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Av1FastDecode) -> str:
+def _serialize_json(value: Av1FastDecode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Av1FastDecode:
+def _deserialize_json(data: str) -> Av1FastDecode:
     return cast(Av1FastDecode, data)

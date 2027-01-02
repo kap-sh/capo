@@ -28,12 +28,12 @@ ListingItem: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListingItem:
+def _deserialize_json(data: dict) -> ListingItem:
     if data.get("assetListing") is not None:
         import capo_datazone.types.asset_listing
 
         return {
-            "assetListing": capo_datazone.types.asset_listing.deserialize_json(
+            "assetListing": capo_datazone.types.asset_listing._deserialize_json(
                 data["assetListing"]
             )
         }
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> ListingItem:
         import capo_datazone.types.data_product_listing
 
         return {
-            "dataProductListing": capo_datazone.types.data_product_listing.deserialize_json(
+            "dataProductListing": capo_datazone.types.data_product_listing._deserialize_json(
                 data["dataProductListing"]
             )
         }
@@ -54,19 +54,19 @@ def deserialize_json(data: dict) -> ListingItem:
         raise DeserializationError("ListingItem: no recognized variant key")
 
 
-def redact_sensitive(value: ListingItem) -> dict[str, Any]:
+def _redact_sensitive(value: ListingItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "assetListing" in value:
         import capo_datazone.types.asset_listing
 
-        out["assetListing"] = capo_datazone.types.asset_listing.redact_sensitive(
+        out["assetListing"] = capo_datazone.types.asset_listing._redact_sensitive(
             value["assetListing"]
         )
     if "dataProductListing" in value:
         import capo_datazone.types.data_product_listing
 
         out["dataProductListing"] = (
-            capo_datazone.types.data_product_listing.redact_sensitive(
+            capo_datazone.types.data_product_listing._redact_sensitive(
                 value["dataProductListing"]
             )
         )

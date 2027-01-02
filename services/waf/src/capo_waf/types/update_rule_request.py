@@ -20,13 +20,13 @@ class UpdateRuleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateRuleRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateRuleRequest) -> dict:
     out: dict = {}
     out["RuleId"] = value["rule_id"]
     out["ChangeToken"] = value["change_token"]
     import capo_waf.types.rule_updates
 
-    out["Updates"] = capo_waf.types.rule_updates.serialize_aws_json_1_1(
+    out["Updates"] = capo_waf.types.rule_updates._serialize_aws_json_1_1(
         value["updates"]
     )
     return out

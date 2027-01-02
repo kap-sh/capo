@@ -25,10 +25,10 @@ AgenticRuntimeErrorCode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> AgenticRuntimeErrorCode:
+def _deserialize_aws_json_1_1(data: str) -> AgenticRuntimeErrorCode:
     return cast(AgenticRuntimeErrorCode, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> AgenticRuntimeErrorCode:
+def _deserialize_cbor(data: str) -> AgenticRuntimeErrorCode:
     return cast(AgenticRuntimeErrorCode, data)

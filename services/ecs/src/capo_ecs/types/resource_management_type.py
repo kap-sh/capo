@@ -9,9 +9,9 @@ ResourceManagementType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceManagementType) -> str:
+def _serialize_aws_json_1_1(value: ResourceManagementType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ResourceManagementType:
+def _deserialize_aws_json_1_1(data: str) -> ResourceManagementType:
     return cast(ResourceManagementType, data)

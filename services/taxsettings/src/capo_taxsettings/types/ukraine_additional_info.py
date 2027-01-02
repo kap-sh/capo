@@ -14,23 +14,23 @@ class UkraineAdditionalInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UkraineAdditionalInfo) -> dict:
+def _serialize_json(value: UkraineAdditionalInfo) -> dict:
     out: dict = {}
     import capo_taxsettings.types.ukraine_trn_type
 
-    out["ukraineTrnType"] = capo_taxsettings.types.ukraine_trn_type.serialize_json(
+    out["ukraineTrnType"] = capo_taxsettings.types.ukraine_trn_type._serialize_json(
         value["ukraine_trn_type"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> UkraineAdditionalInfo:
+def _deserialize_json(data: dict) -> UkraineAdditionalInfo:
     out: UkraineAdditionalInfo = {}  # type: ignore[typeddict-item]
     if data.get("ukraineTrnType") is not None:
         import capo_taxsettings.types.ukraine_trn_type
 
         out["ukraine_trn_type"] = (
-            capo_taxsettings.types.ukraine_trn_type.deserialize_json(
+            capo_taxsettings.types.ukraine_trn_type._deserialize_json(
                 data["ukraineTrnType"]
             )
         )

@@ -22,7 +22,7 @@ class LogSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LogSource:
+def _deserialize_json(data: dict) -> LogSource:
     out: LogSource = {}  # type: ignore[typeddict-item]
     if data.get("account") is not None:
         out["account"] = data["account"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> LogSource:
         import capo_securitylake.types.log_source_resource_list
 
         out["sources"] = (
-            capo_securitylake.types.log_source_resource_list.deserialize_json(
+            capo_securitylake.types.log_source_resource_list._deserialize_json(
                 data["sources"]
             )
         )

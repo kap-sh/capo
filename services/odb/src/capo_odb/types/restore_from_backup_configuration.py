@@ -20,18 +20,20 @@ class RestoreFromBackupConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RestoreFromBackupConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: RestoreFromBackupConfiguration) -> dict:
     out: dict = {}
     out["autonomousDatabaseBackupId"] = value["autonomous_database_backup_id"]
     import capo_odb.types.clone_type
 
-    out["cloneType"] = capo_odb.types.clone_type.serialize_aws_json_1_0(
+    out["cloneType"] = capo_odb.types.clone_type._serialize_aws_json_1_0(
         value["clone_type"]
     )
     if "clone_table_space_list" in value:
         import capo_odb.types.integer_list
 
-        out["cloneTableSpaceList"] = capo_odb.types.integer_list.serialize_aws_json_1_0(
-            value["clone_table_space_list"]
+        out["cloneTableSpaceList"] = (
+            capo_odb.types.integer_list._serialize_aws_json_1_0(
+                value["clone_table_space_list"]
+            )
         )
     return out

@@ -21,7 +21,7 @@ class PolicyDetail(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PolicyDetail:
+def _deserialize_query(el: Element) -> PolicyDetail:
     out: PolicyDetail = {}  # type: ignore[typeddict-item]
     child_policy_name = el.find("PolicyName")
     if child_policy_name is not None:

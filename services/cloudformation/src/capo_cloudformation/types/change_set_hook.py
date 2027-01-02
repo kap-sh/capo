@@ -41,14 +41,14 @@ class ChangeSetHook(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ChangeSetHook:
+def _deserialize_query(el: Element) -> ChangeSetHook:
     out: ChangeSetHook = {}  # type: ignore[typeddict-item]
     child_invocation_point = el.find("InvocationPoint")
     if child_invocation_point is not None:
         import capo_cloudformation.types.hook_invocation_point
 
         out["invocation_point"] = (
-            capo_cloudformation.types.hook_invocation_point.deserialize_query(
+            capo_cloudformation.types.hook_invocation_point._deserialize_query(
                 child_invocation_point
             )
         )
@@ -57,7 +57,7 @@ def deserialize_query(el: Element) -> ChangeSetHook:
         import capo_cloudformation.types.hook_failure_mode
 
         out["failure_mode"] = (
-            capo_cloudformation.types.hook_failure_mode.deserialize_query(
+            capo_cloudformation.types.hook_failure_mode._deserialize_query(
                 child_failure_mode
             )
         )
@@ -77,7 +77,7 @@ def deserialize_query(el: Element) -> ChangeSetHook:
         import capo_cloudformation.types.change_set_hook_target_details
 
         out["target_details"] = (
-            capo_cloudformation.types.change_set_hook_target_details.deserialize_query(
+            capo_cloudformation.types.change_set_hook_target_details._deserialize_query(
                 child_target_details
             )
         )

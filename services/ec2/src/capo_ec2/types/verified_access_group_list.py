@@ -13,19 +13,19 @@ VerifiedAccessGroupList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VerifiedAccessGroupList:
+def _deserialize_ec2_query(el: Element) -> VerifiedAccessGroupList:
     import capo_ec2.types.verified_access_group
 
     out: VerifiedAccessGroupList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.verified_access_group.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.verified_access_group._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> VerifiedAccessGroupList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> VerifiedAccessGroupList:
     import capo_ec2.types.verified_access_group
 
     out: VerifiedAccessGroupList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.verified_access_group.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.verified_access_group._deserialize_ec2_query(child))
     return out

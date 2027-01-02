@@ -22,28 +22,28 @@ class ParticipatingGateways(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParticipatingGateways) -> dict:
+def _serialize_json(value: ParticipatingGateways) -> dict:
     out: dict = {}
     import capo_iot_wireless.types.downlink_mode
 
-    out["DownlinkMode"] = capo_iot_wireless.types.downlink_mode.serialize_json(
+    out["DownlinkMode"] = capo_iot_wireless.types.downlink_mode._serialize_json(
         value["downlink_mode"]
     )
     import capo_iot_wireless.types.gateway_list
 
-    out["GatewayList"] = capo_iot_wireless.types.gateway_list.serialize_json(
+    out["GatewayList"] = capo_iot_wireless.types.gateway_list._serialize_json(
         value["gateway_list"]
     )
     out["TransmissionInterval"] = value["transmission_interval"]
     return out
 
 
-def deserialize_json(data: dict) -> ParticipatingGateways:
+def _deserialize_json(data: dict) -> ParticipatingGateways:
     out: ParticipatingGateways = {}  # type: ignore[typeddict-item]
     if data.get("DownlinkMode") is not None:
         import capo_iot_wireless.types.downlink_mode
 
-        out["downlink_mode"] = capo_iot_wireless.types.downlink_mode.deserialize_json(
+        out["downlink_mode"] = capo_iot_wireless.types.downlink_mode._deserialize_json(
             data["DownlinkMode"]
         )
     else:
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> ParticipatingGateways:
     if data.get("GatewayList") is not None:
         import capo_iot_wireless.types.gateway_list
 
-        out["gateway_list"] = capo_iot_wireless.types.gateway_list.deserialize_json(
+        out["gateway_list"] = capo_iot_wireless.types.gateway_list._deserialize_json(
             data["GatewayList"]
         )
     else:

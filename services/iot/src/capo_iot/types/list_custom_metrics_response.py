@@ -17,12 +17,12 @@ class ListCustomMetricsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCustomMetricsResponse:
+def _deserialize_json(data: dict) -> ListCustomMetricsResponse:
     out: ListCustomMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("metricNames") is not None:
         import capo_iot.types.metric_names
 
-        out["metric_names"] = capo_iot.types.metric_names.deserialize_json(
+        out["metric_names"] = capo_iot.types.metric_names._deserialize_json(
             data["metricNames"]
         )
     if data.get("nextToken") is not None:

@@ -16,23 +16,23 @@ class DateRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DateRange) -> dict:
+def _serialize_json(value: DateRange) -> dict:
     out: dict = {}
     import capo_backup.types.timestamp
 
-    out["FromDate"] = capo_backup.types.timestamp.serialize_json(value["from_date"])
+    out["FromDate"] = capo_backup.types.timestamp._serialize_json(value["from_date"])
     import capo_backup.types.timestamp
 
-    out["ToDate"] = capo_backup.types.timestamp.serialize_json(value["to_date"])
+    out["ToDate"] = capo_backup.types.timestamp._serialize_json(value["to_date"])
     return out
 
 
-def deserialize_json(data: dict) -> DateRange:
+def _deserialize_json(data: dict) -> DateRange:
     out: DateRange = {}  # type: ignore[typeddict-item]
     if data.get("FromDate") is not None:
         import capo_backup.types.timestamp
 
-        out["from_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["from_date"] = capo_backup.types.timestamp._deserialize_json(
             data["FromDate"]
         )
     else:
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> DateRange:
     if data.get("ToDate") is not None:
         import capo_backup.types.timestamp
 
-        out["to_date"] = capo_backup.types.timestamp.deserialize_json(data["ToDate"])
+        out["to_date"] = capo_backup.types.timestamp._deserialize_json(data["ToDate"])
     else:
         import datetime
 

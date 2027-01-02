@@ -19,6 +19,6 @@ class DescribeExecutionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeExecutionInput) -> dict:
+def _serialize_json(value: DescribeExecutionInput) -> dict:
     out: dict = {}
     return out

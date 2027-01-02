@@ -11,20 +11,20 @@ DataSourceToIndexFieldMappingList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataSourceToIndexFieldMappingList) -> list:
+def _serialize_aws_json_1_1(value: DataSourceToIndexFieldMappingList) -> list:
     import capo_kendra.types.data_source_to_index_field_mapping
 
     out: list = []
     for item in value:
         out.append(
-            capo_kendra.types.data_source_to_index_field_mapping.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> DataSourceToIndexFieldMappingList:
+def _deserialize_aws_json_1_1(data: list) -> DataSourceToIndexFieldMappingList:
     import capo_kendra.types.data_source_to_index_field_mapping
 
     out: DataSourceToIndexFieldMappingList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> DataSourceToIndexFieldMappingList:
         if item is None:
             continue
         out.append(
-            capo_kendra.types.data_source_to_index_field_mapping.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping._deserialize_aws_json_1_1(
                 item
             )
         )

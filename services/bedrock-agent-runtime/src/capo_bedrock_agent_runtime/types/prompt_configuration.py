@@ -45,19 +45,21 @@ class PromptConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptConfiguration) -> dict:
+def _serialize_json(value: PromptConfiguration) -> dict:
     out: dict = {}
     if "prompt_type" in value:
         import capo_bedrock_agent_runtime.types.prompt_type
 
-        out["promptType"] = capo_bedrock_agent_runtime.types.prompt_type.serialize_json(
-            value["prompt_type"]
+        out["promptType"] = (
+            capo_bedrock_agent_runtime.types.prompt_type._serialize_json(
+                value["prompt_type"]
+            )
         )
     if "prompt_creation_mode" in value:
         import capo_bedrock_agent_runtime.types.creation_mode
 
         out["promptCreationMode"] = (
-            capo_bedrock_agent_runtime.types.creation_mode.serialize_json(
+            capo_bedrock_agent_runtime.types.creation_mode._serialize_json(
                 value["prompt_creation_mode"]
             )
         )
@@ -65,7 +67,7 @@ def serialize_json(value: PromptConfiguration) -> dict:
         import capo_bedrock_agent_runtime.types.prompt_state
 
         out["promptState"] = (
-            capo_bedrock_agent_runtime.types.prompt_state.serialize_json(
+            capo_bedrock_agent_runtime.types.prompt_state._serialize_json(
                 value["prompt_state"]
             )
         )
@@ -75,7 +77,7 @@ def serialize_json(value: PromptConfiguration) -> dict:
         import capo_bedrock_agent_runtime.types.inference_configuration
 
         out["inferenceConfiguration"] = (
-            capo_bedrock_agent_runtime.types.inference_configuration.serialize_json(
+            capo_bedrock_agent_runtime.types.inference_configuration._serialize_json(
                 value["inference_configuration"]
             )
         )
@@ -83,7 +85,7 @@ def serialize_json(value: PromptConfiguration) -> dict:
         import capo_bedrock_agent_runtime.types.creation_mode
 
         out["parserMode"] = (
-            capo_bedrock_agent_runtime.types.creation_mode.serialize_json(
+            capo_bedrock_agent_runtime.types.creation_mode._serialize_json(
                 value["parser_mode"]
             )
         )
@@ -94,7 +96,7 @@ def serialize_json(value: PromptConfiguration) -> dict:
     return out
 
 
-def redact_sensitive(value: PromptConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: PromptConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "base_prompt_template" in value:
         out["base_prompt_template"] = "*** Sensitive Data Redacted ***"

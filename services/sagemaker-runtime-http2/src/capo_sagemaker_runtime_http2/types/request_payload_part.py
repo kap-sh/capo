@@ -24,12 +24,12 @@ class RequestPayloadPart(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RequestPayloadPart) -> dict:
+def _serialize_json(value: RequestPayloadPart) -> dict:
     out: dict = {}
     return out
 
 
-def serialize_event_json(value: RequestPayloadPart) -> bytes:
+def _serialize_event_json(value: RequestPayloadPart) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
         ":event-type": "PayloadPart",
@@ -46,7 +46,7 @@ def serialize_event_json(value: RequestPayloadPart) -> bytes:
     return Message(headers=headers, payload=payload).encode()
 
 
-def redact_sensitive(value: RequestPayloadPart) -> dict[str, Any]:
+def _redact_sensitive(value: RequestPayloadPart) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "bytes" in value:
         out["bytes"] = "*** Sensitive Data Redacted ***"

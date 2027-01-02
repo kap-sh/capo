@@ -11,9 +11,9 @@ PrivateDnsSpecifiedDomainsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivateDnsSpecifiedDomainsList) -> list:
+def _serialize_json(value: PrivateDnsSpecifiedDomainsList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> PrivateDnsSpecifiedDomainsList:
+def _deserialize_json(data: list) -> PrivateDnsSpecifiedDomainsList:
     return [item for item in data if item is not None]

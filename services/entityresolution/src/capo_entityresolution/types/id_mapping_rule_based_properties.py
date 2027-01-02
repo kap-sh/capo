@@ -27,51 +27,51 @@ class IdMappingRuleBasedProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdMappingRuleBasedProperties) -> dict:
+def _serialize_json(value: IdMappingRuleBasedProperties) -> dict:
     out: dict = {}
     if "rules" in value:
         import capo_entityresolution.types.rule_list
 
-        out["rules"] = capo_entityresolution.types.rule_list.serialize_json(
+        out["rules"] = capo_entityresolution.types.rule_list._serialize_json(
             value["rules"]
         )
     import capo_entityresolution.types.id_mapping_workflow_rule_definition_type
 
     out["ruleDefinitionType"] = (
-        capo_entityresolution.types.id_mapping_workflow_rule_definition_type.serialize_json(
+        capo_entityresolution.types.id_mapping_workflow_rule_definition_type._serialize_json(
             value["rule_definition_type"]
         )
     )
     import capo_entityresolution.types.attribute_matching_model
 
     out["attributeMatchingModel"] = (
-        capo_entityresolution.types.attribute_matching_model.serialize_json(
+        capo_entityresolution.types.attribute_matching_model._serialize_json(
             value["attribute_matching_model"]
         )
     )
     import capo_entityresolution.types.record_matching_model
 
     out["recordMatchingModel"] = (
-        capo_entityresolution.types.record_matching_model.serialize_json(
+        capo_entityresolution.types.record_matching_model._serialize_json(
             value["record_matching_model"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> IdMappingRuleBasedProperties:
+def _deserialize_json(data: dict) -> IdMappingRuleBasedProperties:
     out: IdMappingRuleBasedProperties = {}  # type: ignore[typeddict-item]
     if data.get("rules") is not None:
         import capo_entityresolution.types.rule_list
 
-        out["rules"] = capo_entityresolution.types.rule_list.deserialize_json(
+        out["rules"] = capo_entityresolution.types.rule_list._deserialize_json(
             data["rules"]
         )
     if data.get("ruleDefinitionType") is not None:
         import capo_entityresolution.types.id_mapping_workflow_rule_definition_type
 
         out["rule_definition_type"] = (
-            capo_entityresolution.types.id_mapping_workflow_rule_definition_type.deserialize_json(
+            capo_entityresolution.types.id_mapping_workflow_rule_definition_type._deserialize_json(
                 data["ruleDefinitionType"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> IdMappingRuleBasedProperties:
         import capo_entityresolution.types.attribute_matching_model
 
         out["attribute_matching_model"] = (
-            capo_entityresolution.types.attribute_matching_model.deserialize_json(
+            capo_entityresolution.types.attribute_matching_model._deserialize_json(
                 data["attributeMatchingModel"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> IdMappingRuleBasedProperties:
         import capo_entityresolution.types.record_matching_model
 
         out["record_matching_model"] = (
-            capo_entityresolution.types.record_matching_model.deserialize_json(
+            capo_entityresolution.types.record_matching_model._deserialize_json(
                 data["recordMatchingModel"]
             )
         )

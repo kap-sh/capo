@@ -24,7 +24,7 @@ class CreateCredentialLockerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCredentialLockerRequest) -> dict:
+def _serialize_json(value: CreateCredentialLockerRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -33,13 +33,13 @@ def serialize_json(value: CreateCredentialLockerRequest) -> dict:
     if "tags" in value:
         import capo_iot_managed_integrations.types.tags_map
 
-        out["Tags"] = capo_iot_managed_integrations.types.tags_map.serialize_json(
+        out["Tags"] = capo_iot_managed_integrations.types.tags_map._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateCredentialLockerRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateCredentialLockerRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

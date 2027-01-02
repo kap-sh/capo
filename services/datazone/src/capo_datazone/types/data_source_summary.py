@@ -57,7 +57,7 @@ class DataSourceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataSourceSummary:
+def _deserialize_json(data: dict) -> DataSourceSummary:
     out: DataSourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:
         out["domain_id"] = data["domainId"]
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> DataSourceSummary:
     if data.get("status") is not None:
         import capo_datazone.types.data_source_status
 
-        out["status"] = capo_datazone.types.data_source_status.deserialize_json(
+        out["status"] = capo_datazone.types.data_source_status._deserialize_json(
             data["status"]
         )
     else:
@@ -94,34 +94,34 @@ def deserialize_json(data: dict) -> DataSourceSummary:
     if data.get("enableSetting") is not None:
         import capo_datazone.types.enable_setting
 
-        out["enable_setting"] = capo_datazone.types.enable_setting.deserialize_json(
+        out["enable_setting"] = capo_datazone.types.enable_setting._deserialize_json(
             data["enableSetting"]
         )
     if data.get("schedule") is not None:
         import capo_datazone.types.schedule_configuration
 
-        out["schedule"] = capo_datazone.types.schedule_configuration.deserialize_json(
+        out["schedule"] = capo_datazone.types.schedule_configuration._deserialize_json(
             data["schedule"]
         )
     if data.get("lastRunStatus") is not None:
         import capo_datazone.types.data_source_run_status
 
         out["last_run_status"] = (
-            capo_datazone.types.data_source_run_status.deserialize_json(
+            capo_datazone.types.data_source_run_status._deserialize_json(
                 data["lastRunStatus"]
             )
         )
     if data.get("lastRunAt") is not None:
         import capo_datazone.types.date_time
 
-        out["last_run_at"] = capo_datazone.types.date_time.deserialize_json(
+        out["last_run_at"] = capo_datazone.types.date_time._deserialize_json(
             data["lastRunAt"]
         )
     if data.get("lastRunErrorMessage") is not None:
         import capo_datazone.types.data_source_error_message
 
         out["last_run_error_message"] = (
-            capo_datazone.types.data_source_error_message.deserialize_json(
+            capo_datazone.types.data_source_error_message._deserialize_json(
                 data["lastRunErrorMessage"]
             )
         )
@@ -130,13 +130,13 @@ def deserialize_json(data: dict) -> DataSourceSummary:
     if data.get("createdAt") is not None:
         import capo_datazone.types.date_time
 
-        out["created_at"] = capo_datazone.types.date_time.deserialize_json(
+        out["created_at"] = capo_datazone.types.date_time._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_datazone.types.date_time
 
-        out["updated_at"] = capo_datazone.types.date_time.deserialize_json(
+        out["updated_at"] = capo_datazone.types.date_time._deserialize_json(
             data["updatedAt"]
         )
     if data.get("description") is not None:
@@ -144,7 +144,7 @@ def deserialize_json(data: dict) -> DataSourceSummary:
     return out
 
 
-def redact_sensitive(value: DataSourceSummary) -> dict[str, Any]:
+def _redact_sensitive(value: DataSourceSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

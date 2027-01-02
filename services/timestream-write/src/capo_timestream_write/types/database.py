@@ -30,7 +30,7 @@ class Database(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Database:
+def _deserialize_aws_json_1_0(data: dict) -> Database:
     out: Database = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_0(data: dict) -> Database:
         import capo_timestream_write.types.date
 
         out["creation_time"] = (
-            capo_timestream_write.types.date.deserialize_aws_json_1_0(
+            capo_timestream_write.types.date._deserialize_aws_json_1_0(
                 data["CreationTime"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> Database:
         import capo_timestream_write.types.date
 
         out["last_updated_time"] = (
-            capo_timestream_write.types.date.deserialize_aws_json_1_0(
+            capo_timestream_write.types.date._deserialize_aws_json_1_0(
                 data["LastUpdatedTime"]
             )
         )

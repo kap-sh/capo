@@ -39,35 +39,35 @@ class ImageGenerationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageGenerationConfiguration) -> dict:
+def _serialize_json(value: ImageGenerationConfiguration) -> dict:
     out: dict = {}
     import capo_kinesis_video.types.configuration_status
 
-    out["Status"] = capo_kinesis_video.types.configuration_status.serialize_json(
+    out["Status"] = capo_kinesis_video.types.configuration_status._serialize_json(
         value["status"]
     )
     import capo_kinesis_video.types.image_selector_type
 
     out["ImageSelectorType"] = (
-        capo_kinesis_video.types.image_selector_type.serialize_json(
+        capo_kinesis_video.types.image_selector_type._serialize_json(
             value["image_selector_type"]
         )
     )
     import capo_kinesis_video.types.image_generation_destination_config
 
     out["DestinationConfig"] = (
-        capo_kinesis_video.types.image_generation_destination_config.serialize_json(
+        capo_kinesis_video.types.image_generation_destination_config._serialize_json(
             value["destination_config"]
         )
     )
     out["SamplingInterval"] = value["sampling_interval"]
     import capo_kinesis_video.types.format
 
-    out["Format"] = capo_kinesis_video.types.format.serialize_json(value["format"])
+    out["Format"] = capo_kinesis_video.types.format._serialize_json(value["format"])
     if "format_config" in value:
         import capo_kinesis_video.types.format_config
 
-        out["FormatConfig"] = capo_kinesis_video.types.format_config.serialize_json(
+        out["FormatConfig"] = capo_kinesis_video.types.format_config._serialize_json(
             value["format_config"]
         )
     if "width_pixels" in value:
@@ -77,12 +77,12 @@ def serialize_json(value: ImageGenerationConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ImageGenerationConfiguration:
+def _deserialize_json(data: dict) -> ImageGenerationConfiguration:
     out: ImageGenerationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_kinesis_video.types.configuration_status
 
-        out["status"] = capo_kinesis_video.types.configuration_status.deserialize_json(
+        out["status"] = capo_kinesis_video.types.configuration_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> ImageGenerationConfiguration:
         import capo_kinesis_video.types.image_selector_type
 
         out["image_selector_type"] = (
-            capo_kinesis_video.types.image_selector_type.deserialize_json(
+            capo_kinesis_video.types.image_selector_type._deserialize_json(
                 data["ImageSelectorType"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> ImageGenerationConfiguration:
         import capo_kinesis_video.types.image_generation_destination_config
 
         out["destination_config"] = (
-            capo_kinesis_video.types.image_generation_destination_config.deserialize_json(
+            capo_kinesis_video.types.image_generation_destination_config._deserialize_json(
                 data["DestinationConfig"]
             )
         )
@@ -124,7 +124,9 @@ def deserialize_json(data: dict) -> ImageGenerationConfiguration:
     if data.get("Format") is not None:
         import capo_kinesis_video.types.format
 
-        out["format"] = capo_kinesis_video.types.format.deserialize_json(data["Format"])
+        out["format"] = capo_kinesis_video.types.format._deserialize_json(
+            data["Format"]
+        )
     else:
         import typing
 
@@ -132,7 +134,7 @@ def deserialize_json(data: dict) -> ImageGenerationConfiguration:
     if data.get("FormatConfig") is not None:
         import capo_kinesis_video.types.format_config
 
-        out["format_config"] = capo_kinesis_video.types.format_config.deserialize_json(
+        out["format_config"] = capo_kinesis_video.types.format_config._deserialize_json(
             data["FormatConfig"]
         )
     if data.get("WidthPixels") is not None:

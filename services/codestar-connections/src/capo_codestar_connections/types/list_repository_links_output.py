@@ -21,13 +21,13 @@ class ListRepositoryLinksOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListRepositoryLinksOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListRepositoryLinksOutput:
     out: ListRepositoryLinksOutput = {}  # type: ignore[typeddict-item]
     if data.get("RepositoryLinks") is not None:
         import capo_codestar_connections.types.repository_link_list
 
         out["repository_links"] = (
-            capo_codestar_connections.types.repository_link_list.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.repository_link_list._deserialize_aws_json_1_0(
                 data["RepositoryLinks"]
             )
         )

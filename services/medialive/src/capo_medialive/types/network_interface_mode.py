@@ -10,9 +10,9 @@ NetworkInterfaceMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkInterfaceMode) -> str:
+def _serialize_json(value: NetworkInterfaceMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NetworkInterfaceMode:
+def _deserialize_json(data: str) -> NetworkInterfaceMode:
     return cast(NetworkInterfaceMode, data)

@@ -12,19 +12,19 @@ DimensionValueSource: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: DimensionValueSource) -> str:
+def _to_query_text(value: DimensionValueSource) -> str:
     return value
 
 
-def from_query_text(text: str) -> DimensionValueSource:
+def _from_query_text(text: str) -> DimensionValueSource:
     return cast(DimensionValueSource, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: DimensionValueSource, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> DimensionValueSource:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> DimensionValueSource:
+    return _from_query_text(el.text or "")

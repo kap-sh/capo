@@ -20,7 +20,7 @@ class AlreadyExistsException_(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AlreadyExistsException_:
+def _deserialize_query(el: Element) -> AlreadyExistsException_:
     out: AlreadyExistsException_ = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -54,7 +54,7 @@ class AlreadyExistsException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_query(
+    def _from_query(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "AlreadyExistsException":
-        return cls(deserialize_query(el), message, response=response)
+        return cls(_deserialize_query(el), message, response=response)

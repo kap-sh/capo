@@ -42,7 +42,7 @@ class Object(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> Object:
+def _deserialize_xml(el: Element) -> Object:
     out: Object = {}  # type: ignore[typeddict-item]
     child_key = el.find("Key")
     if child_key is not None:
@@ -51,7 +51,7 @@ def deserialize_xml(el: Element) -> Object:
     if child_last_modified is not None:
         import capo_s3.types.last_modified
 
-        out["last_modified"] = capo_s3.types.last_modified.deserialize_xml(
+        out["last_modified"] = capo_s3.types.last_modified._deserialize_xml(
             child_last_modified
         )
     child_e_tag = el.find("ETag")
@@ -61,7 +61,7 @@ def deserialize_xml(el: Element) -> Object:
         import capo_s3.types.checksum_algorithm_list
 
         out["checksum_algorithm"] = (
-            capo_s3.types.checksum_algorithm_list.deserialize_xml_flat(
+            capo_s3.types.checksum_algorithm_list._deserialize_xml_flat(
                 el, "ChecksumAlgorithm"
             )
         )
@@ -69,7 +69,7 @@ def deserialize_xml(el: Element) -> Object:
     if child_checksum_type is not None:
         import capo_s3.types.checksum_type
 
-        out["checksum_type"] = capo_s3.types.checksum_type.deserialize_xml(
+        out["checksum_type"] = capo_s3.types.checksum_type._deserialize_xml(
             child_checksum_type
         )
     child_size = el.find("Size")
@@ -79,19 +79,19 @@ def deserialize_xml(el: Element) -> Object:
     if child_storage_class is not None:
         import capo_s3.types.object_storage_class
 
-        out["storage_class"] = capo_s3.types.object_storage_class.deserialize_xml(
+        out["storage_class"] = capo_s3.types.object_storage_class._deserialize_xml(
             child_storage_class
         )
     child_owner = el.find("Owner")
     if child_owner is not None:
         import capo_s3.types.owner
 
-        out["owner"] = capo_s3.types.owner.deserialize_xml(child_owner)
+        out["owner"] = capo_s3.types.owner._deserialize_xml(child_owner)
     child_restore_status = el.find("RestoreStatus")
     if child_restore_status is not None:
         import capo_s3.types.restore_status
 
-        out["restore_status"] = capo_s3.types.restore_status.deserialize_xml(
+        out["restore_status"] = capo_s3.types.restore_status._deserialize_xml(
             child_restore_status
         )
     return out

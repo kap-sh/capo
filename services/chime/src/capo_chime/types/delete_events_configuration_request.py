@@ -16,6 +16,6 @@ class DeleteEventsConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteEventsConfigurationRequest) -> dict:
+def _serialize_json(value: DeleteEventsConfigurationRequest) -> dict:
     out: dict = {}
     return out

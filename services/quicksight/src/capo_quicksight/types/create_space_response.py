@@ -19,7 +19,7 @@ class CreateSpaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSpaceResponse:
+def _deserialize_json(data: dict) -> CreateSpaceResponse:
     out: CreateSpaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("spaceId") is not None:
         out["space_id"] = data["spaceId"]

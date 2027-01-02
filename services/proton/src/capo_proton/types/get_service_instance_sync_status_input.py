@@ -16,7 +16,7 @@ class GetServiceInstanceSyncStatusInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetServiceInstanceSyncStatusInput) -> dict:
+def _serialize_aws_json_1_0(value: GetServiceInstanceSyncStatusInput) -> dict:
     out: dict = {}
     out["serviceName"] = value["service_name"]
     out["serviceInstanceName"] = value["service_instance_name"]

@@ -32,7 +32,7 @@ class GetTimeSeriesDataPointOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTimeSeriesDataPointOutput:
+def _deserialize_json(data: dict) -> GetTimeSeriesDataPointOutput:
     out: GetTimeSeriesDataPointOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:
         out["domain_id"] = data["domainId"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> GetTimeSeriesDataPointOutput:
         import capo_datazone.types.time_series_entity_type
 
         out["entity_type"] = (
-            capo_datazone.types.time_series_entity_type.deserialize_json(
+            capo_datazone.types.time_series_entity_type._deserialize_json(
                 data["entityType"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> GetTimeSeriesDataPointOutput:
         import capo_datazone.types.time_series_data_point_form_output
 
         out["form"] = (
-            capo_datazone.types.time_series_data_point_form_output.deserialize_json(
+            capo_datazone.types.time_series_data_point_form_output._deserialize_json(
                 data["form"]
             )
         )

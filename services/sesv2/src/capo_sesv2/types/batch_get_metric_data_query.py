@@ -28,27 +28,27 @@ class BatchGetMetricDataQuery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetMetricDataQuery) -> dict:
+def _serialize_json(value: BatchGetMetricDataQuery) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     import capo_sesv2.types.metric_namespace
 
-    out["Namespace"] = capo_sesv2.types.metric_namespace.serialize_json(
+    out["Namespace"] = capo_sesv2.types.metric_namespace._serialize_json(
         value["namespace"]
     )
     import capo_sesv2.types.metric
 
-    out["Metric"] = capo_sesv2.types.metric.serialize_json(value["metric"])
+    out["Metric"] = capo_sesv2.types.metric._serialize_json(value["metric"])
     if "dimensions" in value:
         import capo_sesv2.types.dimensions
 
-        out["Dimensions"] = capo_sesv2.types.dimensions.serialize_json(
+        out["Dimensions"] = capo_sesv2.types.dimensions._serialize_json(
             value["dimensions"]
         )
     import capo_sesv2.types.timestamp
 
-    out["StartDate"] = capo_sesv2.types.timestamp.serialize_json(value["start_date"])
+    out["StartDate"] = capo_sesv2.types.timestamp._serialize_json(value["start_date"])
     import capo_sesv2.types.timestamp
 
-    out["EndDate"] = capo_sesv2.types.timestamp.serialize_json(value["end_date"])
+    out["EndDate"] = capo_sesv2.types.timestamp._serialize_json(value["end_date"])
     return out

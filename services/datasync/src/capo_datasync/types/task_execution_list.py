@@ -11,7 +11,7 @@ TaskExecutionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TaskExecutionList:
+def _deserialize_aws_json_1_1(data: list) -> TaskExecutionList:
     import capo_datasync.types.task_execution_list_entry
 
     out: TaskExecutionList = []
@@ -19,18 +19,22 @@ def deserialize_aws_json_1_1(data: list) -> TaskExecutionList:
         if item is None:
             continue
         out.append(
-            capo_datasync.types.task_execution_list_entry.deserialize_aws_json_1_1(item)
+            capo_datasync.types.task_execution_list_entry._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> TaskExecutionList:
+def _deserialize_cbor(data: list) -> TaskExecutionList:
     import capo_datasync.types.task_execution_list_entry
 
     out: TaskExecutionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datasync.types.task_execution_list_entry.deserialize_cbor(item))
+        out.append(
+            capo_datasync.types.task_execution_list_entry._deserialize_cbor(item)
+        )
     return out

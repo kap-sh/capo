@@ -16,7 +16,7 @@ class SharedResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SharedResource:
+def _deserialize_json(data: dict) -> SharedResource:
     out: SharedResource = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:
         out["resource_type"] = data["resourceType"]

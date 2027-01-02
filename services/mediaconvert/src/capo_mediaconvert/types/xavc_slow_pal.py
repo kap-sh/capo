@@ -10,9 +10,9 @@ XavcSlowPal: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: XavcSlowPal) -> str:
+def _serialize_json(value: XavcSlowPal) -> str:
     return value
 
 
-def deserialize_json(data: str) -> XavcSlowPal:
+def _deserialize_json(data: str) -> XavcSlowPal:
     return cast(XavcSlowPal, data)

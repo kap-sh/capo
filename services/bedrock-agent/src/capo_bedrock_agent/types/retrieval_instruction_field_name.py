@@ -12,5 +12,5 @@ RetrievalInstructionFieldName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RetrievalInstructionFieldName:
+def _deserialize_json(data: str) -> RetrievalInstructionFieldName:
     return cast(RetrievalInstructionFieldName, data)

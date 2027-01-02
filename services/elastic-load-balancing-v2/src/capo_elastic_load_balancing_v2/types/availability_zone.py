@@ -32,7 +32,7 @@ class AvailabilityZone(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AvailabilityZone:
+def _deserialize_query(el: Element) -> AvailabilityZone:
     out: AvailabilityZone = {}  # type: ignore[typeddict-item]
     child_zone_name = el.find("ZoneName")
     if child_zone_name is not None:
@@ -48,7 +48,7 @@ def deserialize_query(el: Element) -> AvailabilityZone:
         import capo_elastic_load_balancing_v2.types.load_balancer_addresses
 
         out["load_balancer_addresses"] = (
-            capo_elastic_load_balancing_v2.types.load_balancer_addresses.deserialize_query(
+            capo_elastic_load_balancing_v2.types.load_balancer_addresses._deserialize_query(
                 child_load_balancer_addresses
             )
         )
@@ -57,7 +57,7 @@ def deserialize_query(el: Element) -> AvailabilityZone:
         import capo_elastic_load_balancing_v2.types.source_nat_ipv6_prefixes
 
         out["source_nat_ipv6_prefixes"] = (
-            capo_elastic_load_balancing_v2.types.source_nat_ipv6_prefixes.deserialize_query(
+            capo_elastic_load_balancing_v2.types.source_nat_ipv6_prefixes._deserialize_query(
                 child_source_nat_ipv6_prefixes
             )
         )

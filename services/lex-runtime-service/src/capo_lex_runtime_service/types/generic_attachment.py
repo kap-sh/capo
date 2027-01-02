@@ -32,7 +32,7 @@ class GenericAttachment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GenericAttachment:
+def _deserialize_json(data: dict) -> GenericAttachment:
     out: GenericAttachment = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:
         out["title"] = data["title"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> GenericAttachment:
         import capo_lex_runtime_service.types.list_of_buttons
 
         out["buttons"] = (
-            capo_lex_runtime_service.types.list_of_buttons.deserialize_json(
+            capo_lex_runtime_service.types.list_of_buttons._deserialize_json(
                 data["buttons"]
             )
         )

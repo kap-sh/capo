@@ -14,7 +14,7 @@ class GetLicenseAssetRulesetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetLicenseAssetRulesetRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetLicenseAssetRulesetRequest) -> dict:
     out: dict = {}
     out["LicenseAssetRulesetArn"] = value["license_asset_ruleset_arn"]
     return out

@@ -37,13 +37,13 @@ class ECSManagedResources(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ECSManagedResources:
+def _deserialize_aws_json_1_1(data: dict) -> ECSManagedResources:
     out: ECSManagedResources = {}  # type: ignore[typeddict-item]
     if data.get("ingressPaths") is not None:
         import capo_ecs.types.managed_ingress_paths
 
         out["ingress_paths"] = (
-            capo_ecs.types.managed_ingress_paths.deserialize_aws_json_1_1(
+            capo_ecs.types.managed_ingress_paths._deserialize_aws_json_1_1(
                 data["ingressPaths"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> ECSManagedResources:
         import capo_ecs.types.managed_auto_scaling
 
         out["auto_scaling"] = (
-            capo_ecs.types.managed_auto_scaling.deserialize_aws_json_1_1(
+            capo_ecs.types.managed_auto_scaling._deserialize_aws_json_1_1(
                 data["autoScaling"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> ECSManagedResources:
         import capo_ecs.types.managed_metric_alarms
 
         out["metric_alarms"] = (
-            capo_ecs.types.managed_metric_alarms.deserialize_aws_json_1_1(
+            capo_ecs.types.managed_metric_alarms._deserialize_aws_json_1_1(
                 data["metricAlarms"]
             )
         )
@@ -67,21 +67,21 @@ def deserialize_aws_json_1_1(data: dict) -> ECSManagedResources:
         import capo_ecs.types.managed_security_groups
 
         out["service_security_groups"] = (
-            capo_ecs.types.managed_security_groups.deserialize_aws_json_1_1(
+            capo_ecs.types.managed_security_groups._deserialize_aws_json_1_1(
                 data["serviceSecurityGroups"]
             )
         )
     if data.get("logGroups") is not None:
         import capo_ecs.types.managed_log_groups
 
-        out["log_groups"] = capo_ecs.types.managed_log_groups.deserialize_aws_json_1_1(
+        out["log_groups"] = capo_ecs.types.managed_log_groups._deserialize_aws_json_1_1(
             data["logGroups"]
         )
     if data.get("gatewayConnections") is not None:
         import capo_ecs.types.gateway_connection_list
 
         out["gateway_connections"] = (
-            capo_ecs.types.gateway_connection_list.deserialize_aws_json_1_1(
+            capo_ecs.types.gateway_connection_list._deserialize_aws_json_1_1(
                 data["gatewayConnections"]
             )
         )

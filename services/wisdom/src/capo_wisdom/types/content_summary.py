@@ -42,7 +42,7 @@ class ContentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContentSummary:
+def _deserialize_json(data: dict) -> ContentSummary:
     out: ContentSummary = {}  # type: ignore[typeddict-item]
     if data.get("contentArn") is not None:
         out["content_arn"] = data["contentArn"]
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> ContentSummary:
     if data.get("metadata") is not None:
         import capo_wisdom.types.content_metadata
 
-        out["metadata"] = capo_wisdom.types.content_metadata.deserialize_json(
+        out["metadata"] = capo_wisdom.types.content_metadata._deserialize_json(
             data["metadata"]
         )
     else:
@@ -91,5 +91,5 @@ def deserialize_json(data: dict) -> ContentSummary:
     if data.get("tags") is not None:
         import capo_wisdom.types.tags
 
-        out["tags"] = capo_wisdom.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_wisdom.types.tags._deserialize_json(data["tags"])
     return out

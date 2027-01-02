@@ -9,12 +9,12 @@ LastKnownChecksList: TypeAlias = list["capo_mgn.types.last_known_check.LastKnown
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LastKnownChecksList:
+def _deserialize_json(data: list) -> LastKnownChecksList:
     import capo_mgn.types.last_known_check
 
     out: LastKnownChecksList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mgn.types.last_known_check.deserialize_json(item))
+        out.append(capo_mgn.types.last_known_check._deserialize_json(item))
     return out

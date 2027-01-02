@@ -32,7 +32,7 @@ class UpdateGameServerInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateGameServerInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateGameServerInput) -> dict:
     out: dict = {}
     if "game_server_group_name" in value:
         out["GameServerGroupName"] = value["game_server_group_name"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: UpdateGameServerInput) -> dict:
         import capo_gamelift.types.game_server_utilization_status
 
         out["UtilizationStatus"] = (
-            capo_gamelift.types.game_server_utilization_status.serialize_aws_json_1_1(
+            capo_gamelift.types.game_server_utilization_status._serialize_aws_json_1_1(
                 value["utilization_status"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: UpdateGameServerInput) -> dict:
         import capo_gamelift.types.game_server_health_check
 
         out["HealthCheck"] = (
-            capo_gamelift.types.game_server_health_check.serialize_aws_json_1_1(
+            capo_gamelift.types.game_server_health_check._serialize_aws_json_1_1(
                 value["health_check"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: UpdateGameServerInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateGameServerInput) -> dict:
+def _serialize_cbor(value: UpdateGameServerInput) -> dict:
     out: dict = {}
     if "game_server_group_name" in value:
         out["GameServerGroupName"] = value["game_server_group_name"]
@@ -72,7 +72,7 @@ def serialize_cbor(value: UpdateGameServerInput) -> dict:
         import capo_gamelift.types.game_server_utilization_status
 
         out["UtilizationStatus"] = (
-            capo_gamelift.types.game_server_utilization_status.serialize_cbor(
+            capo_gamelift.types.game_server_utilization_status._serialize_cbor(
                 value["utilization_status"]
             )
         )
@@ -80,14 +80,14 @@ def serialize_cbor(value: UpdateGameServerInput) -> dict:
         import capo_gamelift.types.game_server_health_check
 
         out["HealthCheck"] = (
-            capo_gamelift.types.game_server_health_check.serialize_cbor(
+            capo_gamelift.types.game_server_health_check._serialize_cbor(
                 value["health_check"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateGameServerInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateGameServerInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "game_server_data" in value:
         out["game_server_data"] = "*** Sensitive Data Redacted ***"

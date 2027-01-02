@@ -36,7 +36,7 @@ class SloServiceAttributes(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SloServiceAttributes) -> dict:
+def _serialize_cbor(value: SloServiceAttributes) -> dict:
     out: dict = {}
     out["serviceName"] = value["service_name"]
     if "service_namespace" in value:
@@ -52,7 +52,7 @@ def serialize_cbor(value: SloServiceAttributes) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> SloServiceAttributes:
+def _deserialize_cbor(data: dict) -> SloServiceAttributes:
     out: SloServiceAttributes = {}  # type: ignore[typeddict-item]
     if data.get("serviceName") is not None:
         out["service_name"] = data["serviceName"]

@@ -9,9 +9,9 @@ BooleanStringList: TypeAlias = list["capo_deadline.types.boolean_string.BooleanS
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BooleanStringList) -> list:
+def _serialize_json(value: BooleanStringList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> BooleanStringList:
+def _deserialize_json(data: list) -> BooleanStringList:
     return [item for item in data if item is not None]

@@ -9,10 +9,10 @@ OrderByList: TypeAlias = list["capo_iottwinmaker.types.order_by.OrderBy"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrderByList) -> list:
+def _serialize_json(value: OrderByList) -> list:
     import capo_iottwinmaker.types.order_by
 
     out: list = []
     for item in value:
-        out.append(capo_iottwinmaker.types.order_by.serialize_json(item))
+        out.append(capo_iottwinmaker.types.order_by._serialize_json(item))
     return out

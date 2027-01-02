@@ -21,7 +21,7 @@ class UnsuccessfulInstanceCreditSpecificationItem(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> UnsuccessfulInstanceCreditSpecificationItem:
+def _deserialize_ec2_query(el: Element) -> UnsuccessfulInstanceCreditSpecificationItem:
     out: UnsuccessfulInstanceCreditSpecificationItem = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")
     if child_instance_id is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> UnsuccessfulInstanceCreditSpecificatio
         import capo_ec2.types.unsuccessful_instance_credit_specification_item_error
 
         out["error"] = (
-            capo_ec2.types.unsuccessful_instance_credit_specification_item_error.deserialize_ec2_query(
+            capo_ec2.types.unsuccessful_instance_credit_specification_item_error._deserialize_ec2_query(
                 child_error
             )
         )

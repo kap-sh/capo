@@ -23,7 +23,7 @@ class RoutingProfileManualAssignmentQueueConfigSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RoutingProfileManualAssignmentQueueConfigSummary:
+def _deserialize_json(data: dict) -> RoutingProfileManualAssignmentQueueConfigSummary:
     out: RoutingProfileManualAssignmentQueueConfigSummary = {}  # type: ignore[typeddict-item]
     if data.get("QueueId") is not None:
         out["queue_id"] = data["QueueId"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> RoutingProfileManualAssignmentQueueConfigSum
     if data.get("Channel") is not None:
         import capo_connect.types.channel
 
-        out["channel"] = capo_connect.types.channel.deserialize_json(data["Channel"])
+        out["channel"] = capo_connect.types.channel._deserialize_json(data["Channel"])
     else:
         import typing
 

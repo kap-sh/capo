@@ -17,18 +17,18 @@ class ConditionBasedSignalFetchConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ConditionBasedSignalFetchConfig) -> dict:
+def _serialize_aws_json_1_0(value: ConditionBasedSignalFetchConfig) -> dict:
     out: dict = {}
     out["conditionExpression"] = value["condition_expression"]
     import capo_iotfleetwise.types.trigger_mode
 
-    out["triggerMode"] = capo_iotfleetwise.types.trigger_mode.serialize_aws_json_1_0(
+    out["triggerMode"] = capo_iotfleetwise.types.trigger_mode._serialize_aws_json_1_0(
         value["trigger_mode"]
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ConditionBasedSignalFetchConfig:
+def _deserialize_aws_json_1_0(data: dict) -> ConditionBasedSignalFetchConfig:
     out: ConditionBasedSignalFetchConfig = {}  # type: ignore[typeddict-item]
     if data.get("conditionExpression") is not None:
         out["condition_expression"] = data["conditionExpression"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_0(data: dict) -> ConditionBasedSignalFetchConfig:
         import capo_iotfleetwise.types.trigger_mode
 
         out["trigger_mode"] = (
-            capo_iotfleetwise.types.trigger_mode.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.trigger_mode._deserialize_aws_json_1_0(
                 data["triggerMode"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_0(data: dict) -> ConditionBasedSignalFetchConfig:
     return out
 
 
-def redact_sensitive(value: ConditionBasedSignalFetchConfig) -> dict[str, Any]:
+def _redact_sensitive(value: ConditionBasedSignalFetchConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "condition_expression" in value:
         out["condition_expression"] = "*** Sensitive Data Redacted ***"

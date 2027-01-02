@@ -9,5 +9,5 @@ ProjectNames: TypeAlias = list["capo_rekognition.types.project_name.ProjectName"
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProjectNames) -> list:
+def _serialize_aws_json_1_1(value: ProjectNames) -> list:
     return list(value)

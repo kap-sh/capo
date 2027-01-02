@@ -39,7 +39,7 @@ class GetDetectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDetectorResponse:
+def _deserialize_json(data: dict) -> GetDetectorResponse:
     out: GetDetectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("createdAt") is not None:
         out["created_at"] = data["createdAt"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> GetDetectorResponse:
         import capo_guardduty.types.finding_publishing_frequency
 
         out["finding_publishing_frequency"] = (
-            capo_guardduty.types.finding_publishing_frequency.deserialize_json(
+            capo_guardduty.types.finding_publishing_frequency._deserialize_json(
                 data["findingPublishingFrequency"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> GetDetectorResponse:
     if data.get("status") is not None:
         import capo_guardduty.types.detector_status
 
-        out["status"] = capo_guardduty.types.detector_status.deserialize_json(
+        out["status"] = capo_guardduty.types.detector_status._deserialize_json(
             data["status"]
         )
     if data.get("updatedAt") is not None:
@@ -65,19 +65,19 @@ def deserialize_json(data: dict) -> GetDetectorResponse:
         import capo_guardduty.types.data_source_configurations_result
 
         out["data_sources"] = (
-            capo_guardduty.types.data_source_configurations_result.deserialize_json(
+            capo_guardduty.types.data_source_configurations_result._deserialize_json(
                 data["dataSources"]
             )
         )
     if data.get("tags") is not None:
         import capo_guardduty.types.tag_map
 
-        out["tags"] = capo_guardduty.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_guardduty.types.tag_map._deserialize_json(data["tags"])
     if data.get("features") is not None:
         import capo_guardduty.types.detector_feature_configurations_results
 
         out["features"] = (
-            capo_guardduty.types.detector_feature_configurations_results.deserialize_json(
+            capo_guardduty.types.detector_feature_configurations_results._deserialize_json(
                 data["features"]
             )
         )

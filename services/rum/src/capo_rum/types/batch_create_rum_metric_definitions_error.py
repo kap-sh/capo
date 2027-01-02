@@ -22,13 +22,13 @@ class BatchCreateRumMetricDefinitionsError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchCreateRumMetricDefinitionsError:
+def _deserialize_json(data: dict) -> BatchCreateRumMetricDefinitionsError:
     out: BatchCreateRumMetricDefinitionsError = {}  # type: ignore[typeddict-item]
     if data.get("MetricDefinition") is not None:
         import capo_rum.types.metric_definition_request
 
         out["metric_definition"] = (
-            capo_rum.types.metric_definition_request.deserialize_json(
+            capo_rum.types.metric_definition_request._deserialize_json(
                 data["MetricDefinition"]
             )
         )

@@ -13,7 +13,7 @@ TableMaintenanceJobStatus: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TableMaintenanceJobStatus:
+def _deserialize_json(data: dict) -> TableMaintenanceJobStatus:
     out: TableMaintenanceJobStatus = {}
     for key, value in data.items():
         import capo_s3tables.types.table_maintenance_job_type
@@ -22,8 +22,8 @@ def deserialize_json(data: dict) -> TableMaintenanceJobStatus:
             continue
         import capo_s3tables.types.table_maintenance_job_status_value
 
-        out[capo_s3tables.types.table_maintenance_job_type.deserialize_json(key)] = (
-            capo_s3tables.types.table_maintenance_job_status_value.deserialize_json(
+        out[capo_s3tables.types.table_maintenance_job_type._deserialize_json(key)] = (
+            capo_s3tables.types.table_maintenance_job_status_value._deserialize_json(
                 value
             )
         )

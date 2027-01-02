@@ -39,7 +39,7 @@ class QueryExecutionStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QueryExecutionStatistics:
+def _deserialize_json(data: dict) -> QueryExecutionStatistics:
     out: QueryExecutionStatistics = {}  # type: ignore[typeddict-item]
     if data.get("EngineExecutionTimeInMillis") is not None:
         out["engine_execution_time_in_millis"] = data["EngineExecutionTimeInMillis"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> QueryExecutionStatistics:
         import capo_athena.types.result_reuse_information
 
         out["result_reuse_information"] = (
-            capo_athena.types.result_reuse_information.deserialize_json(
+            capo_athena.types.result_reuse_information._deserialize_json(
                 data["ResultReuseInformation"]
             )
         )

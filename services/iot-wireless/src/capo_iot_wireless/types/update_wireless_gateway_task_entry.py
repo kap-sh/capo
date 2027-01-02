@@ -26,7 +26,7 @@ class UpdateWirelessGatewayTaskEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateWirelessGatewayTaskEntry:
+def _deserialize_json(data: dict) -> UpdateWirelessGatewayTaskEntry:
     out: UpdateWirelessGatewayTaskEntry = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> UpdateWirelessGatewayTaskEntry:
         import capo_iot_wireless.types.lo_ra_wan_update_gateway_task_entry
 
         out["lo_ra_wan"] = (
-            capo_iot_wireless.types.lo_ra_wan_update_gateway_task_entry.deserialize_json(
+            capo_iot_wireless.types.lo_ra_wan_update_gateway_task_entry._deserialize_json(
                 data["LoRaWAN"]
             )
         )

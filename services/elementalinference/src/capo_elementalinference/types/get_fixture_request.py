@@ -14,6 +14,6 @@ class GetFixtureRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFixtureRequest) -> dict:
+def _serialize_json(value: GetFixtureRequest) -> dict:
     out: dict = {}
     return out

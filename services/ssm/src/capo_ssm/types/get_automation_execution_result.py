@@ -16,13 +16,13 @@ class GetAutomationExecutionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetAutomationExecutionResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetAutomationExecutionResult:
     out: GetAutomationExecutionResult = {}  # type: ignore[typeddict-item]
     if data.get("AutomationExecution") is not None:
         import capo_ssm.types.automation_execution
 
         out["automation_execution"] = (
-            capo_ssm.types.automation_execution.deserialize_aws_json_1_1(
+            capo_ssm.types.automation_execution._deserialize_aws_json_1_1(
                 data["AutomationExecution"]
             )
         )

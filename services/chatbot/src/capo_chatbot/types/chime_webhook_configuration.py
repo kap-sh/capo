@@ -46,7 +46,7 @@ class ChimeWebhookConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChimeWebhookConfiguration:
+def _deserialize_json(data: dict) -> ChimeWebhookConfiguration:
     out: ChimeWebhookConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("WebhookDescription") is not None:
         out["webhook_description"] = data["WebhookDescription"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> ChimeWebhookConfiguration:
     if data.get("SnsTopicArns") is not None:
         import capo_chatbot.types.sns_topic_arn_list
 
-        out["sns_topic_arns"] = capo_chatbot.types.sns_topic_arn_list.deserialize_json(
+        out["sns_topic_arns"] = capo_chatbot.types.sns_topic_arn_list._deserialize_json(
             data["SnsTopicArns"]
         )
     else:
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> ChimeWebhookConfiguration:
     if data.get("Tags") is not None:
         import capo_chatbot.types.tags
 
-        out["tags"] = capo_chatbot.types.tags.deserialize_json(data["Tags"])
+        out["tags"] = capo_chatbot.types.tags._deserialize_json(data["Tags"])
     if data.get("State") is not None:
         out["state"] = data["State"]
     if data.get("StateReason") is not None:
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> ChimeWebhookConfiguration:
     return out
 
 
-def redact_sensitive(value: ChimeWebhookConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ChimeWebhookConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "webhook_description" in value:
         out["webhook_description"] = "*** Sensitive Data Redacted ***"

@@ -19,7 +19,7 @@ class StartAutomationEventRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartAutomationEventRequest) -> dict:
+def _serialize_aws_json_1_0(value: StartAutomationEventRequest) -> dict:
     out: dict = {}
     out["recommendedActionId"] = value["recommended_action_id"]
     if "client_token" in value:
@@ -28,7 +28,7 @@ def serialize_aws_json_1_0(value: StartAutomationEventRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartAutomationEventRequest) -> dict:
+def _serialize_cbor(value: StartAutomationEventRequest) -> dict:
     out: dict = {}
     out["recommendedActionId"] = value["recommended_action_id"]
     if "client_token" in value:

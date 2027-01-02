@@ -19,25 +19,25 @@ class BatchUpdateUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateUserRequest) -> dict:
+def _serialize_json(value: BatchUpdateUserRequest) -> dict:
     out: dict = {}
     import capo_chime.types.update_user_request_item_list
 
     out["UpdateUserRequestItems"] = (
-        capo_chime.types.update_user_request_item_list.serialize_json(
+        capo_chime.types.update_user_request_item_list._serialize_json(
             value["update_user_request_items"]
         )
     )
     return out
 
 
-def redact_sensitive(value: BatchUpdateUserRequest) -> dict[str, Any]:
+def _redact_sensitive(value: BatchUpdateUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "update_user_request_items" in value:
         import capo_chime.types.update_user_request_item_list
 
         out["update_user_request_items"] = (
-            capo_chime.types.update_user_request_item_list.redact_sensitive(
+            capo_chime.types.update_user_request_item_list._redact_sensitive(
                 value["update_user_request_items"]
             )
         )

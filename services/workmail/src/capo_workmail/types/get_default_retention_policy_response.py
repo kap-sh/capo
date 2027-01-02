@@ -24,7 +24,7 @@ class GetDefaultRetentionPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDefaultRetentionPolicyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetDefaultRetentionPolicyResponse:
     out: GetDefaultRetentionPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDefaultRetentionPolicyResponse:
         import capo_workmail.types.folder_configurations
 
         out["folder_configurations"] = (
-            capo_workmail.types.folder_configurations.deserialize_aws_json_1_1(
+            capo_workmail.types.folder_configurations._deserialize_aws_json_1_1(
                 data["FolderConfigurations"]
             )
         )

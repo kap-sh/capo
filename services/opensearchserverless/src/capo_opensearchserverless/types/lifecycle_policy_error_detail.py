@@ -23,7 +23,7 @@ class LifecyclePolicyErrorDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> LifecyclePolicyErrorDetail:
+def _deserialize_aws_json_1_0(data: dict) -> LifecyclePolicyErrorDetail:
     out: LifecyclePolicyErrorDetail = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]

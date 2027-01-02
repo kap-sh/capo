@@ -29,12 +29,12 @@ class MemoryStrategy(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MemoryStrategy) -> dict:
+def _serialize_aws_json_1_0(value: MemoryStrategy) -> dict:
     out: dict = {}
     import capo_opensearchmemory.types.memory_strategy_type
 
     out["type"] = (
-        capo_opensearchmemory.types.memory_strategy_type.serialize_aws_json_1_0(
+        capo_opensearchmemory.types.memory_strategy_type._serialize_aws_json_1_0(
             value["type"]
         )
     )
@@ -46,20 +46,20 @@ def serialize_aws_json_1_0(value: MemoryStrategy) -> dict:
         import capo_opensearchmemory.types.memory_strategy_configuration
 
         out["configuration"] = (
-            capo_opensearchmemory.types.memory_strategy_configuration.serialize_aws_json_1_0(
+            capo_opensearchmemory.types.memory_strategy_configuration._serialize_aws_json_1_0(
                 value["configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> MemoryStrategy:
+def _deserialize_aws_json_1_0(data: dict) -> MemoryStrategy:
     out: MemoryStrategy = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_opensearchmemory.types.memory_strategy_type
 
         out["type"] = (
-            capo_opensearchmemory.types.memory_strategy_type.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.memory_strategy_type._deserialize_aws_json_1_0(
                 data["type"]
             )
         )
@@ -77,20 +77,20 @@ def deserialize_aws_json_1_0(data: dict) -> MemoryStrategy:
         import capo_opensearchmemory.types.memory_strategy_configuration
 
         out["configuration"] = (
-            capo_opensearchmemory.types.memory_strategy_configuration.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.memory_strategy_configuration._deserialize_aws_json_1_0(
                 data["configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: MemoryStrategy) -> dict[str, Any]:
+def _redact_sensitive(value: MemoryStrategy) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration" in value:
         import capo_opensearchmemory.types.memory_strategy_configuration
 
         out["configuration"] = (
-            capo_opensearchmemory.types.memory_strategy_configuration.redact_sensitive(
+            capo_opensearchmemory.types.memory_strategy_configuration._redact_sensitive(
                 value["configuration"]
             )
         )

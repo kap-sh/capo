@@ -19,13 +19,13 @@ class ListDataSetExportHistoryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDataSetExportHistoryResponse:
+def _deserialize_json(data: dict) -> ListDataSetExportHistoryResponse:
     out: ListDataSetExportHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataSetExportTasks") is not None:
         import capo_m2.types.data_set_export_task_list
 
         out["data_set_export_tasks"] = (
-            capo_m2.types.data_set_export_task_list.deserialize_json(
+            capo_m2.types.data_set_export_task_list._deserialize_json(
                 data["dataSetExportTasks"]
             )
         )

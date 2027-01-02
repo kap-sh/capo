@@ -41,7 +41,7 @@ class MutualAuthenticationAttributes(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: MutualAuthenticationAttributes, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -59,7 +59,7 @@ def serialize_query(
     if "trust_store_association_status" in value:
         import capo_elastic_load_balancing_v2.types.trust_store_association_status_enum
 
-        capo_elastic_load_balancing_v2.types.trust_store_association_status_enum.serialize_query(
+        capo_elastic_load_balancing_v2.types.trust_store_association_status_enum._serialize_query(
             value["trust_store_association_status"],
             pairs,
             f"{key_prefix}TrustStoreAssociationStatus",
@@ -67,7 +67,7 @@ def serialize_query(
     if "advertise_trust_store_ca_names" in value:
         import capo_elastic_load_balancing_v2.types.advertise_trust_store_ca_names_enum
 
-        capo_elastic_load_balancing_v2.types.advertise_trust_store_ca_names_enum.serialize_query(
+        capo_elastic_load_balancing_v2.types.advertise_trust_store_ca_names_enum._serialize_query(
             value["advertise_trust_store_ca_names"],
             pairs,
             f"{key_prefix}AdvertiseTrustStoreCaNames",
@@ -75,14 +75,14 @@ def serialize_query(
     if "client_certificate_identity_filters" in value:
         import capo_elastic_load_balancing_v2.types.client_certificate_identity_filters
 
-        capo_elastic_load_balancing_v2.types.client_certificate_identity_filters.serialize_query(
+        capo_elastic_load_balancing_v2.types.client_certificate_identity_filters._serialize_query(
             value["client_certificate_identity_filters"],
             pairs,
             f"{key_prefix}ClientCertificateIdentityFilters",
         )
 
 
-def deserialize_query(el: Element) -> MutualAuthenticationAttributes:
+def _deserialize_query(el: Element) -> MutualAuthenticationAttributes:
     out: MutualAuthenticationAttributes = {}  # type: ignore[typeddict-item]
     child_mode = el.find("Mode")
     if child_mode is not None:
@@ -100,7 +100,7 @@ def deserialize_query(el: Element) -> MutualAuthenticationAttributes:
         import capo_elastic_load_balancing_v2.types.trust_store_association_status_enum
 
         out["trust_store_association_status"] = (
-            capo_elastic_load_balancing_v2.types.trust_store_association_status_enum.deserialize_query(
+            capo_elastic_load_balancing_v2.types.trust_store_association_status_enum._deserialize_query(
                 child_trust_store_association_status
             )
         )
@@ -109,7 +109,7 @@ def deserialize_query(el: Element) -> MutualAuthenticationAttributes:
         import capo_elastic_load_balancing_v2.types.advertise_trust_store_ca_names_enum
 
         out["advertise_trust_store_ca_names"] = (
-            capo_elastic_load_balancing_v2.types.advertise_trust_store_ca_names_enum.deserialize_query(
+            capo_elastic_load_balancing_v2.types.advertise_trust_store_ca_names_enum._deserialize_query(
                 child_advertise_trust_store_ca_names
             )
         )
@@ -120,7 +120,7 @@ def deserialize_query(el: Element) -> MutualAuthenticationAttributes:
         import capo_elastic_load_balancing_v2.types.client_certificate_identity_filters
 
         out["client_certificate_identity_filters"] = (
-            capo_elastic_load_balancing_v2.types.client_certificate_identity_filters.deserialize_query(
+            capo_elastic_load_balancing_v2.types.client_certificate_identity_filters._deserialize_query(
                 child_client_certificate_identity_filters
             )
         )

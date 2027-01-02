@@ -74,7 +74,7 @@ class MedicalScribeListeningSessionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MedicalScribeListeningSessionDetails:
+def _deserialize_json(data: dict) -> MedicalScribeListeningSessionDetails:
     out: MedicalScribeListeningSessionDetails = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:
         out["session_id"] = data["sessionId"]
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> MedicalScribeListeningSessionDetails:
         import capo_connecthealth.types.medical_scribe_language_code
 
         out["language_code"] = (
-            capo_connecthealth.types.medical_scribe_language_code.deserialize_json(
+            capo_connecthealth.types.medical_scribe_language_code._deserialize_json(
                 data["languageCode"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> MedicalScribeListeningSessionDetails:
         import capo_connecthealth.types.medical_scribe_media_encoding
 
         out["media_encoding"] = (
-            capo_connecthealth.types.medical_scribe_media_encoding.deserialize_json(
+            capo_connecthealth.types.medical_scribe_media_encoding._deserialize_json(
                 data["mediaEncoding"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> MedicalScribeListeningSessionDetails:
         import capo_connecthealth.types.medical_scribe_channel_definitions
 
         out["channel_definitions"] = (
-            capo_connecthealth.types.medical_scribe_channel_definitions.deserialize_json(
+            capo_connecthealth.types.medical_scribe_channel_definitions._deserialize_json(
                 data["channelDefinitions"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> MedicalScribeListeningSessionDetails:
         import capo_connecthealth.types.medical_scribe_post_stream_action_settings_response
 
         out["post_stream_action_settings"] = (
-            capo_connecthealth.types.medical_scribe_post_stream_action_settings_response.deserialize_json(
+            capo_connecthealth.types.medical_scribe_post_stream_action_settings_response._deserialize_json(
                 data["postStreamActionSettings"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> MedicalScribeListeningSessionDetails:
         import capo_connecthealth.types.medical_scribe_post_stream_actions_result
 
         out["post_stream_action_result"] = (
-            capo_connecthealth.types.medical_scribe_post_stream_actions_result.deserialize_json(
+            capo_connecthealth.types.medical_scribe_post_stream_actions_result._deserialize_json(
                 data["postStreamActionResult"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> MedicalScribeListeningSessionDetails:
         import capo_connecthealth.types.medical_scribe_stream_status
 
         out["stream_status"] = (
-            capo_connecthealth.types.medical_scribe_stream_status.deserialize_json(
+            capo_connecthealth.types.medical_scribe_stream_status._deserialize_json(
                 data["streamStatus"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> MedicalScribeListeningSessionDetails:
         import capo_connecthealth.types._prelude.timestamp
 
         out["stream_creation_time"] = (
-            capo_connecthealth.types._prelude.timestamp.deserialize_json(
+            capo_connecthealth.types._prelude.timestamp._deserialize_json(
                 data["streamCreationTime"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_json(data: dict) -> MedicalScribeListeningSessionDetails:
         import capo_connecthealth.types._prelude.timestamp
 
         out["stream_end_time"] = (
-            capo_connecthealth.types._prelude.timestamp.deserialize_json(
+            capo_connecthealth.types._prelude.timestamp._deserialize_json(
                 data["streamEndTime"]
             )
         )

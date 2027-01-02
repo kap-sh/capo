@@ -18,6 +18,6 @@ class DeleteFormRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteFormRequest) -> dict:
+def _serialize_json(value: DeleteFormRequest) -> dict:
     out: dict = {}
     return out

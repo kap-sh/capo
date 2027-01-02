@@ -11,21 +11,21 @@ Applications: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Applications) -> list:
+def _serialize_json(value: Applications) -> list:
     import capo_iot_wireless.types.application_config
 
     out: list = []
     for item in value:
-        out.append(capo_iot_wireless.types.application_config.serialize_json(item))
+        out.append(capo_iot_wireless.types.application_config._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> Applications:
+def _deserialize_json(data: list) -> Applications:
     import capo_iot_wireless.types.application_config
 
     out: Applications = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot_wireless.types.application_config.deserialize_json(item))
+        out.append(capo_iot_wireless.types.application_config._deserialize_json(item))
     return out

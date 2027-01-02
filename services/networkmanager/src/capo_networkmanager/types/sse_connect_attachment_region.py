@@ -16,7 +16,7 @@ class SseConnectAttachmentRegion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SseConnectAttachmentRegion:
+def _deserialize_json(data: dict) -> SseConnectAttachmentRegion:
     out: SseConnectAttachmentRegion = {}  # type: ignore[typeddict-item]
     if data.get("RegionName") is not None:
         out["region_name"] = data["RegionName"]

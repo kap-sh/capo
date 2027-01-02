@@ -17,13 +17,13 @@ class GetSseConnectRoutesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSseConnectRoutesResponse:
+def _deserialize_json(data: dict) -> GetSseConnectRoutesResponse:
     out: GetSseConnectRoutesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Routes") is not None:
         import capo_networkmanager.types.sse_connect_route_list
 
         out["routes"] = (
-            capo_networkmanager.types.sse_connect_route_list.deserialize_json(
+            capo_networkmanager.types.sse_connect_route_list._deserialize_json(
                 data["Routes"]
             )
         )

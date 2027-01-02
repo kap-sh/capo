@@ -17,33 +17,35 @@ class UsersAndGroups(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UsersAndGroups) -> dict:
+def _serialize_json(value: UsersAndGroups) -> dict:
     out: dict = {}
     if "user_ids" in value:
         import capo_qbusiness.types.user_ids
 
-        out["userIds"] = capo_qbusiness.types.user_ids.serialize_json(value["user_ids"])
+        out["userIds"] = capo_qbusiness.types.user_ids._serialize_json(
+            value["user_ids"]
+        )
     if "user_groups" in value:
         import capo_qbusiness.types.user_groups
 
-        out["userGroups"] = capo_qbusiness.types.user_groups.serialize_json(
+        out["userGroups"] = capo_qbusiness.types.user_groups._serialize_json(
             value["user_groups"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> UsersAndGroups:
+def _deserialize_json(data: dict) -> UsersAndGroups:
     out: UsersAndGroups = {}  # type: ignore[typeddict-item]
     if data.get("userIds") is not None:
         import capo_qbusiness.types.user_ids
 
-        out["user_ids"] = capo_qbusiness.types.user_ids.deserialize_json(
+        out["user_ids"] = capo_qbusiness.types.user_ids._deserialize_json(
             data["userIds"]
         )
     if data.get("userGroups") is not None:
         import capo_qbusiness.types.user_groups
 
-        out["user_groups"] = capo_qbusiness.types.user_groups.deserialize_json(
+        out["user_groups"] = capo_qbusiness.types.user_groups._deserialize_json(
             data["userGroups"]
         )
     return out

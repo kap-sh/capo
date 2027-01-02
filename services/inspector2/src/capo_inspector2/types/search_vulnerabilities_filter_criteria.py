@@ -14,11 +14,11 @@ class SearchVulnerabilitiesFilterCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchVulnerabilitiesFilterCriteria) -> dict:
+def _serialize_json(value: SearchVulnerabilitiesFilterCriteria) -> dict:
     out: dict = {}
     import capo_inspector2.types.vuln_id_list
 
-    out["vulnerabilityIds"] = capo_inspector2.types.vuln_id_list.serialize_json(
+    out["vulnerabilityIds"] = capo_inspector2.types.vuln_id_list._serialize_json(
         value["vulnerability_ids"]
     )
     return out

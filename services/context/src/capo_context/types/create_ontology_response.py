@@ -37,7 +37,7 @@ class CreateOntologyResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateOntologyResponse:
+def _deserialize_cbor(data: dict) -> CreateOntologyResponse:
     out: CreateOntologyResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -50,7 +50,7 @@ def deserialize_cbor(data: dict) -> CreateOntologyResponse:
     if data.get("updatedAt") is not None:
         import capo_context.types._prelude.timestamp
 
-        out["updated_at"] = capo_context.types._prelude.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_context.types._prelude.timestamp._deserialize_cbor(
             data["updatedAt"]
         )
     else:
@@ -67,20 +67,20 @@ def deserialize_cbor(data: dict) -> CreateOntologyResponse:
         import capo_context.types.ontology_validation_issues
 
         out["validation_issues"] = (
-            capo_context.types.ontology_validation_issues.deserialize_cbor(
+            capo_context.types.ontology_validation_issues._deserialize_cbor(
                 data["validationIssues"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateOntologyResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateOntologyResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "validation_issues" in value:
         import capo_context.types.ontology_validation_issues
 
         out["validation_issues"] = (
-            capo_context.types.ontology_validation_issues.redact_sensitive(
+            capo_context.types.ontology_validation_issues._redact_sensitive(
                 value["validation_issues"]
             )
         )

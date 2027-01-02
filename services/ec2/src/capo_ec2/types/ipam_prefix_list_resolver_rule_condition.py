@@ -32,14 +32,14 @@ class IpamPrefixListResolverRuleCondition(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamPrefixListResolverRuleCondition:
+def _deserialize_ec2_query(el: Element) -> IpamPrefixListResolverRuleCondition:
     out: IpamPrefixListResolverRuleCondition = {}  # type: ignore[typeddict-item]
     child_operation = el.find("operation")
     if child_operation is not None:
         import capo_ec2.types.ipam_prefix_list_resolver_rule_condition_operation
 
         out["operation"] = (
-            capo_ec2.types.ipam_prefix_list_resolver_rule_condition_operation.deserialize_ec2_query(
+            capo_ec2.types.ipam_prefix_list_resolver_rule_condition_operation._deserialize_ec2_query(
                 child_operation
             )
         )
@@ -59,7 +59,7 @@ def deserialize_ec2_query(el: Element) -> IpamPrefixListResolverRuleCondition:
     if child_resource_tag is not None:
         import capo_ec2.types.ipam_resource_tag
 
-        out["resource_tag"] = capo_ec2.types.ipam_resource_tag.deserialize_ec2_query(
+        out["resource_tag"] = capo_ec2.types.ipam_resource_tag._deserialize_ec2_query(
             child_resource_tag
         )
     child_cidr = el.find("cidr")

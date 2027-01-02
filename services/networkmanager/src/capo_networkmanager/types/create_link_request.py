@@ -34,7 +34,7 @@ class CreateLinkRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLinkRequest) -> dict:
+def _serialize_json(value: CreateLinkRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -42,7 +42,7 @@ def serialize_json(value: CreateLinkRequest) -> dict:
         out["Type"] = value["type"]
     import capo_networkmanager.types.bandwidth
 
-    out["Bandwidth"] = capo_networkmanager.types.bandwidth.serialize_json(
+    out["Bandwidth"] = capo_networkmanager.types.bandwidth._serialize_json(
         value["bandwidth"]
     )
     if "provider" in value:
@@ -51,5 +51,5 @@ def serialize_json(value: CreateLinkRequest) -> dict:
     if "tags" in value:
         import capo_networkmanager.types.tag_list
 
-        out["Tags"] = capo_networkmanager.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_networkmanager.types.tag_list._serialize_json(value["tags"])
     return out

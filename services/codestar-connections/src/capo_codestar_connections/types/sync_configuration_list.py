@@ -11,7 +11,7 @@ SyncConfigurationList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> SyncConfigurationList:
+def _deserialize_aws_json_1_0(data: list) -> SyncConfigurationList:
     import capo_codestar_connections.types.sync_configuration
 
     out: SyncConfigurationList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> SyncConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_codestar_connections.types.sync_configuration.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.sync_configuration._deserialize_aws_json_1_0(
                 item
             )
         )

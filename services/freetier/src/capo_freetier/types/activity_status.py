@@ -11,9 +11,9 @@ ActivityStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ActivityStatus) -> str:
+def _serialize_aws_json_1_0(value: ActivityStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> ActivityStatus:
+def _deserialize_aws_json_1_0(data: str) -> ActivityStatus:
     return cast(ActivityStatus, data)

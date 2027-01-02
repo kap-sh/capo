@@ -24,7 +24,7 @@ class CreatePortalProductRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePortalProductRequest) -> dict:
+def _serialize_json(value: CreatePortalProductRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -33,5 +33,5 @@ def serialize_json(value: CreatePortalProductRequest) -> dict:
     if "tags" in value:
         import capo_apigatewayv2.types.tags
 
-        out["tags"] = capo_apigatewayv2.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_apigatewayv2.types.tags._serialize_json(value["tags"])
     return out

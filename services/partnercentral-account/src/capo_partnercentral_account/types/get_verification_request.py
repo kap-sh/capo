@@ -16,12 +16,12 @@ class GetVerificationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetVerificationRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetVerificationRequest) -> dict:
     out: dict = {}
     import capo_partnercentral_account.types.verification_type
 
     out["VerificationType"] = (
-        capo_partnercentral_account.types.verification_type.serialize_aws_json_1_0(
+        capo_partnercentral_account.types.verification_type._serialize_aws_json_1_0(
             value["verification_type"]
         )
     )

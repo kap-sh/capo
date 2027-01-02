@@ -34,7 +34,7 @@ class GetMonitorOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMonitorOutput:
+def _deserialize_json(data: dict) -> GetMonitorOutput:
     out: GetMonitorOutput = {}  # type: ignore[typeddict-item]
     if data.get("monitorArn") is not None:
         out["monitor_arn"] = data["monitorArn"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> GetMonitorOutput:
     if data.get("state") is not None:
         import capo_networkmonitor.types.monitor_state
 
-        out["state"] = capo_networkmonitor.types.monitor_state.deserialize_json(
+        out["state"] = capo_networkmonitor.types.monitor_state._deserialize_json(
             data["state"]
         )
     else:
@@ -63,18 +63,18 @@ def deserialize_json(data: dict) -> GetMonitorOutput:
     if data.get("tags") is not None:
         import capo_networkmonitor.types.tag_map
 
-        out["tags"] = capo_networkmonitor.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_networkmonitor.types.tag_map._deserialize_json(data["tags"])
     if data.get("probes") is not None:
         import capo_networkmonitor.types.probe_list
 
-        out["probes"] = capo_networkmonitor.types.probe_list.deserialize_json(
+        out["probes"] = capo_networkmonitor.types.probe_list._deserialize_json(
             data["probes"]
         )
     if data.get("createdAt") is not None:
         import capo_networkmonitor.types.iso8601_timestamp
 
         out["created_at"] = (
-            capo_networkmonitor.types.iso8601_timestamp.deserialize_json(
+            capo_networkmonitor.types.iso8601_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> GetMonitorOutput:
         import capo_networkmonitor.types.iso8601_timestamp
 
         out["modified_at"] = (
-            capo_networkmonitor.types.iso8601_timestamp.deserialize_json(
+            capo_networkmonitor.types.iso8601_timestamp._deserialize_json(
                 data["modifiedAt"]
             )
         )

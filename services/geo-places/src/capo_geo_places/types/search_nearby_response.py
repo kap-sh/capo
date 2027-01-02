@@ -21,13 +21,13 @@ class SearchNearbyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchNearbyResponse:
+def _deserialize_json(data: dict) -> SearchNearbyResponse:
     out: SearchNearbyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResultItems") is not None:
         import capo_geo_places.types.search_nearby_result_item_list
 
         out["result_items"] = (
-            capo_geo_places.types.search_nearby_result_item_list.deserialize_json(
+            capo_geo_places.types.search_nearby_result_item_list._deserialize_json(
                 data["ResultItems"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_json(data: dict) -> SearchNearbyResponse:
     return out
 
 
-def redact_sensitive(value: SearchNearbyResponse) -> dict[str, Any]:
+def _redact_sensitive(value: SearchNearbyResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "result_items" in value:
         import capo_geo_places.types.search_nearby_result_item_list
 
         out["result_items"] = (
-            capo_geo_places.types.search_nearby_result_item_list.redact_sensitive(
+            capo_geo_places.types.search_nearby_result_item_list._redact_sensitive(
                 value["result_items"]
             )
         )

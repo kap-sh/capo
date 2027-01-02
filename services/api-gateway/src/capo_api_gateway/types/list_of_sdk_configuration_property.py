@@ -11,7 +11,7 @@ ListOfSdkConfigurationProperty: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListOfSdkConfigurationProperty:
+def _deserialize_json(data: list) -> ListOfSdkConfigurationProperty:
     import capo_api_gateway.types.sdk_configuration_property
 
     out: ListOfSdkConfigurationProperty = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ListOfSdkConfigurationProperty:
         if item is None:
             continue
         out.append(
-            capo_api_gateway.types.sdk_configuration_property.deserialize_json(item)
+            capo_api_gateway.types.sdk_configuration_property._deserialize_json(item)
         )
     return out

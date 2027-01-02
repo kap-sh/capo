@@ -19,7 +19,7 @@ class BuyerAgreementApprovalPlanLevel(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApprovalPlanLevel:
+def _deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApprovalPlanLevel:
     out: BuyerAgreementApprovalPlanLevel = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApprovalPlanLevel:
         import capo_marketplace_agreement.types.buyer_agreement_approval_plan_groups
 
         out["groups"] = (
-            capo_marketplace_agreement.types.buyer_agreement_approval_plan_groups.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.buyer_agreement_approval_plan_groups._deserialize_aws_json_1_0(
                 data["groups"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApprovalPlanLevel:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BuyerAgreementApprovalPlanLevel:
+def _deserialize_cbor(data: dict) -> BuyerAgreementApprovalPlanLevel:
     out: BuyerAgreementApprovalPlanLevel = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -45,7 +45,7 @@ def deserialize_cbor(data: dict) -> BuyerAgreementApprovalPlanLevel:
         import capo_marketplace_agreement.types.buyer_agreement_approval_plan_groups
 
         out["groups"] = (
-            capo_marketplace_agreement.types.buyer_agreement_approval_plan_groups.deserialize_cbor(
+            capo_marketplace_agreement.types.buyer_agreement_approval_plan_groups._deserialize_cbor(
                 data["groups"]
             )
         )
@@ -54,13 +54,13 @@ def deserialize_cbor(data: dict) -> BuyerAgreementApprovalPlanLevel:
     return out
 
 
-def redact_sensitive(value: BuyerAgreementApprovalPlanLevel) -> dict[str, Any]:
+def _redact_sensitive(value: BuyerAgreementApprovalPlanLevel) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "groups" in value:
         import capo_marketplace_agreement.types.buyer_agreement_approval_plan_groups
 
         out["groups"] = (
-            capo_marketplace_agreement.types.buyer_agreement_approval_plan_groups.redact_sensitive(
+            capo_marketplace_agreement.types.buyer_agreement_approval_plan_groups._redact_sensitive(
                 value["groups"]
             )
         )

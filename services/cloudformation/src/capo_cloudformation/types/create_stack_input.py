@@ -95,7 +95,7 @@ class CreateStackInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateStackInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -108,7 +108,7 @@ def serialize_query(
     if "parameters" in value:
         import capo_cloudformation.types.parameters
 
-        capo_cloudformation.types.parameters.serialize_query(
+        capo_cloudformation.types.parameters._serialize_query(
             value["parameters"], pairs, f"{key_prefix}Parameters"
         )
     if "disable_rollback" in value:
@@ -121,7 +121,7 @@ def serialize_query(
     if "rollback_configuration" in value:
         import capo_cloudformation.types.rollback_configuration
 
-        capo_cloudformation.types.rollback_configuration.serialize_query(
+        capo_cloudformation.types.rollback_configuration._serialize_query(
             value["rollback_configuration"], pairs, f"{key_prefix}RollbackConfiguration"
         )
     if "timeout_in_minutes" in value:
@@ -131,19 +131,19 @@ def serialize_query(
     if "notification_ar_ns" in value:
         import capo_cloudformation.types.notification_ar_ns
 
-        capo_cloudformation.types.notification_ar_ns.serialize_query(
+        capo_cloudformation.types.notification_ar_ns._serialize_query(
             value["notification_ar_ns"], pairs, f"{key_prefix}NotificationARNs"
         )
     if "capabilities" in value:
         import capo_cloudformation.types.capabilities
 
-        capo_cloudformation.types.capabilities.serialize_query(
+        capo_cloudformation.types.capabilities._serialize_query(
             value["capabilities"], pairs, f"{key_prefix}Capabilities"
         )
     if "resource_types" in value:
         import capo_cloudformation.types.resource_types
 
-        capo_cloudformation.types.resource_types.serialize_query(
+        capo_cloudformation.types.resource_types._serialize_query(
             value["resource_types"], pairs, f"{key_prefix}ResourceTypes"
         )
     if "role_arn" in value:
@@ -151,7 +151,7 @@ def serialize_query(
     if "on_failure" in value:
         import capo_cloudformation.types.on_failure
 
-        capo_cloudformation.types.on_failure.serialize_query(
+        capo_cloudformation.types.on_failure._serialize_query(
             value["on_failure"], pairs, f"{key_prefix}OnFailure"
         )
     if "stack_policy_body" in value:
@@ -161,7 +161,7 @@ def serialize_query(
     if "tags" in value:
         import capo_cloudformation.types.tags
 
-        capo_cloudformation.types.tags.serialize_query(
+        capo_cloudformation.types.tags._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "client_request_token" in value:
@@ -185,7 +185,7 @@ def serialize_query(
     if "deployment_config" in value:
         import capo_cloudformation.types.deployment_config
 
-        capo_cloudformation.types.deployment_config.serialize_query(
+        capo_cloudformation.types.deployment_config._serialize_query(
             value["deployment_config"], pairs, f"{key_prefix}DeploymentConfig"
         )
     if "disable_validation" in value:

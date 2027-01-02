@@ -24,20 +24,20 @@ class PolicyStatement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PolicyStatement:
+def _deserialize_json(data: dict) -> PolicyStatement:
     out: PolicyStatement = {}  # type: ignore[typeddict-item]
     if data.get("Effect") is not None:
         out["effect"] = data["Effect"]
     if data.get("Principal") is not None:
         import capo_signin.types.principal
 
-        out["principal"] = capo_signin.types.principal.deserialize_json(
+        out["principal"] = capo_signin.types.principal._deserialize_json(
             data["Principal"]
         )
     if data.get("Action") is not None:
         import capo_signin.types.policy_actions
 
-        out["action"] = capo_signin.types.policy_actions.deserialize_json(
+        out["action"] = capo_signin.types.policy_actions._deserialize_json(
             data["Action"]
         )
     if data.get("Resource") is not None:
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> PolicyStatement:
     if data.get("Condition") is not None:
         import capo_signin.types.condition_block
 
-        out["condition"] = capo_signin.types.condition_block.deserialize_json(
+        out["condition"] = capo_signin.types.condition_block._deserialize_json(
             data["Condition"]
         )
     return out

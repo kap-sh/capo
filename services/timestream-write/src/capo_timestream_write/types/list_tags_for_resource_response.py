@@ -14,12 +14,12 @@ class ListTagsForResourceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListTagsForResourceResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListTagsForResourceResponse:
     out: ListTagsForResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:
         import capo_timestream_write.types.tag_list
 
-        out["tags"] = capo_timestream_write.types.tag_list.deserialize_aws_json_1_0(
+        out["tags"] = capo_timestream_write.types.tag_list._deserialize_aws_json_1_0(
             data["Tags"]
         )
     return out

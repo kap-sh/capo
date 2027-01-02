@@ -28,38 +28,38 @@ class IcebergMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IcebergMetadata) -> dict:
+def _serialize_json(value: IcebergMetadata) -> dict:
     out: dict = {}
     if "schema" in value:
         import capo_s3tables.types.iceberg_schema
 
-        out["schema"] = capo_s3tables.types.iceberg_schema.serialize_json(
+        out["schema"] = capo_s3tables.types.iceberg_schema._serialize_json(
             value["schema"]
         )
     if "schema_v2" in value:
         import capo_s3tables.types.iceberg_schema_v2
 
-        out["schemaV2"] = capo_s3tables.types.iceberg_schema_v2.serialize_json(
+        out["schemaV2"] = capo_s3tables.types.iceberg_schema_v2._serialize_json(
             value["schema_v2"]
         )
     if "partition_spec" in value:
         import capo_s3tables.types.iceberg_partition_spec
 
         out["partitionSpec"] = (
-            capo_s3tables.types.iceberg_partition_spec.serialize_json(
+            capo_s3tables.types.iceberg_partition_spec._serialize_json(
                 value["partition_spec"]
             )
         )
     if "write_order" in value:
         import capo_s3tables.types.iceberg_sort_order
 
-        out["writeOrder"] = capo_s3tables.types.iceberg_sort_order.serialize_json(
+        out["writeOrder"] = capo_s3tables.types.iceberg_sort_order._serialize_json(
             value["write_order"]
         )
     if "properties" in value:
         import capo_s3tables.types.table_properties
 
-        out["properties"] = capo_s3tables.types.table_properties.serialize_json(
+        out["properties"] = capo_s3tables.types.table_properties._serialize_json(
             value["properties"]
         )
     return out

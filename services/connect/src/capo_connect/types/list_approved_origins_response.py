@@ -17,12 +17,12 @@ class ListApprovedOriginsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListApprovedOriginsResponse:
+def _deserialize_json(data: dict) -> ListApprovedOriginsResponse:
     out: ListApprovedOriginsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Origins") is not None:
         import capo_connect.types.origins_list
 
-        out["origins"] = capo_connect.types.origins_list.deserialize_json(
+        out["origins"] = capo_connect.types.origins_list._deserialize_json(
             data["Origins"]
         )
     if data.get("NextToken") is not None:

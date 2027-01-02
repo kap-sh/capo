@@ -22,21 +22,21 @@ class GetImageRecipeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetImageRecipeResponse:
+def _deserialize_json(data: dict) -> GetImageRecipeResponse:
     out: GetImageRecipeResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:
         out["request_id"] = data["requestId"]
     if data.get("imageRecipe") is not None:
         import capo_imagebuilder.types.image_recipe
 
-        out["image_recipe"] = capo_imagebuilder.types.image_recipe.deserialize_json(
+        out["image_recipe"] = capo_imagebuilder.types.image_recipe._deserialize_json(
             data["imageRecipe"]
         )
     if data.get("latestVersionReferences") is not None:
         import capo_imagebuilder.types.latest_version_references
 
         out["latest_version_references"] = (
-            capo_imagebuilder.types.latest_version_references.deserialize_json(
+            capo_imagebuilder.types.latest_version_references._deserialize_json(
                 data["latestVersionReferences"]
             )
         )

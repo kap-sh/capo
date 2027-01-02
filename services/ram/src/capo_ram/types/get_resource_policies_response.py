@@ -17,12 +17,12 @@ class GetResourcePoliciesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetResourcePoliciesResponse:
+def _deserialize_json(data: dict) -> GetResourcePoliciesResponse:
     out: GetResourcePoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("policies") is not None:
         import capo_ram.types.policy_list
 
-        out["policies"] = capo_ram.types.policy_list.deserialize_json(data["policies"])
+        out["policies"] = capo_ram.types.policy_list._deserialize_json(data["policies"])
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     return out

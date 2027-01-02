@@ -19,7 +19,7 @@ class ColumnRowFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ColumnRowFilter:
+def _deserialize_aws_json_1_1(data: dict) -> ColumnRowFilter:
     out: ColumnRowFilter = {}  # type: ignore[typeddict-item]
     if data.get("ColumnName") is not None:
         out["column_name"] = data["ColumnName"]

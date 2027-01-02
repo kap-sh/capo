@@ -10,9 +10,9 @@ ForwardedIPPosition: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ForwardedIPPosition) -> str:
+def _serialize_aws_json_1_1(value: ForwardedIPPosition) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ForwardedIPPosition:
+def _deserialize_aws_json_1_1(data: str) -> ForwardedIPPosition:
     return cast(ForwardedIPPosition, data)

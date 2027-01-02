@@ -16,15 +16,15 @@ class CreateManagedApiRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateManagedApiRequest) -> dict:
+def _serialize_json(value: CreateManagedApiRequest) -> dict:
     out: dict = {}
     import capo_apiportal.types.api_signature
 
-    out["apiSignature"] = capo_apiportal.types.api_signature.serialize_json(
+    out["apiSignature"] = capo_apiportal.types.api_signature._serialize_json(
         value["api_signature"]
     )
     if "tags" in value:
         import capo_apiportal.types.tags
 
-        out["tags"] = capo_apiportal.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_apiportal.types.tags._serialize_json(value["tags"])
     return out

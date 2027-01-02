@@ -12,9 +12,9 @@ ResourceCriticality: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceCriticality) -> str:
+def _serialize_json(value: ResourceCriticality) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ResourceCriticality:
+def _deserialize_json(data: str) -> ResourceCriticality:
     return cast(ResourceCriticality, data)

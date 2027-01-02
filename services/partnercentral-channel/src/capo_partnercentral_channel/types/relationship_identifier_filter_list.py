@@ -11,5 +11,5 @@ RelationshipIdentifierFilterList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RelationshipIdentifierFilterList) -> list:
+def _serialize_aws_json_1_0(value: RelationshipIdentifierFilterList) -> list:
     return list(value)

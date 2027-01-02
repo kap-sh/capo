@@ -11,7 +11,7 @@ SecurityControlDefinitions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SecurityControlDefinitions:
+def _deserialize_json(data: list) -> SecurityControlDefinitions:
     import capo_securityhub.types.security_control_definition
 
     out: SecurityControlDefinitions = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> SecurityControlDefinitions:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.security_control_definition.deserialize_json(item)
+            capo_securityhub.types.security_control_definition._deserialize_json(item)
         )
     return out

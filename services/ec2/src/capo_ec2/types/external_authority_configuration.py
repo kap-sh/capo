@@ -19,14 +19,14 @@ class ExternalAuthorityConfiguration(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ExternalAuthorityConfiguration, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "type" in value:
         import capo_ec2.types.ipam_scope_external_authority_type
 
-        capo_ec2.types.ipam_scope_external_authority_type.serialize_ec2_query(
+        capo_ec2.types.ipam_scope_external_authority_type._serialize_ec2_query(
             value["type"], pairs, f"{key_prefix}Type"
         )
     if "external_resource_identifier" in value:

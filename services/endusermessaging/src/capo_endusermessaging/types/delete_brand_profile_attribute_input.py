@@ -19,12 +19,12 @@ class DeleteBrandProfileAttributeInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteBrandProfileAttributeInput) -> dict:
+def _serialize_json(value: DeleteBrandProfileAttributeInput) -> dict:
     out: dict = {}
     return out
 
 
-def redact_sensitive(value: DeleteBrandProfileAttributeInput) -> dict[str, Any]:
+def _redact_sensitive(value: DeleteBrandProfileAttributeInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attribute_name" in value:
         out["attribute_name"] = "*** Sensitive Data Redacted ***"

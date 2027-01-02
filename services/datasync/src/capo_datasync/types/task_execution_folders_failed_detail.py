@@ -22,7 +22,7 @@ class TaskExecutionFoldersFailedDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TaskExecutionFoldersFailedDetail:
+def _deserialize_aws_json_1_1(data: dict) -> TaskExecutionFoldersFailedDetail:
     out: TaskExecutionFoldersFailedDetail = {}  # type: ignore[typeddict-item]
     if data.get("List") is not None:
         out["list"] = data["List"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> TaskExecutionFoldersFailedDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TaskExecutionFoldersFailedDetail:
+def _deserialize_cbor(data: dict) -> TaskExecutionFoldersFailedDetail:
     out: TaskExecutionFoldersFailedDetail = {}  # type: ignore[typeddict-item]
     if data.get("List") is not None:
         out["list"] = data["List"]

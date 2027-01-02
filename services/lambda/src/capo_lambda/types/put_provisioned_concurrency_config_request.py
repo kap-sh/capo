@@ -22,7 +22,7 @@ class PutProvisionedConcurrencyConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutProvisionedConcurrencyConfigRequest) -> dict:
+def _serialize_json(value: PutProvisionedConcurrencyConfigRequest) -> dict:
     out: dict = {}
     out["ProvisionedConcurrentExecutions"] = value["provisioned_concurrent_executions"]
     return out

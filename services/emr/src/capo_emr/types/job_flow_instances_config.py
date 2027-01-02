@@ -79,7 +79,7 @@ class JobFlowInstancesConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JobFlowInstancesConfig) -> dict:
+def _serialize_aws_json_1_1(value: JobFlowInstancesConfig) -> dict:
     out: dict = {}
     if "master_instance_type" in value:
         out["MasterInstanceType"] = value["master_instance_type"]
@@ -91,7 +91,7 @@ def serialize_aws_json_1_1(value: JobFlowInstancesConfig) -> dict:
         import capo_emr.types.instance_group_config_list
 
         out["InstanceGroups"] = (
-            capo_emr.types.instance_group_config_list.serialize_aws_json_1_1(
+            capo_emr.types.instance_group_config_list._serialize_aws_json_1_1(
                 value["instance_groups"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_aws_json_1_1(value: JobFlowInstancesConfig) -> dict:
         import capo_emr.types.instance_fleet_config_list
 
         out["InstanceFleets"] = (
-            capo_emr.types.instance_fleet_config_list.serialize_aws_json_1_1(
+            capo_emr.types.instance_fleet_config_list._serialize_aws_json_1_1(
                 value["instance_fleets"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_aws_json_1_1(value: JobFlowInstancesConfig) -> dict:
     if "placement" in value:
         import capo_emr.types.placement_type
 
-        out["Placement"] = capo_emr.types.placement_type.serialize_aws_json_1_1(
+        out["Placement"] = capo_emr.types.placement_type._serialize_aws_json_1_1(
             value["placement"]
         )
     if "keep_job_flow_alive_when_no_steps" in value:
@@ -125,7 +125,7 @@ def serialize_aws_json_1_1(value: JobFlowInstancesConfig) -> dict:
         import capo_emr.types.xml_string_max_len256_list
 
         out["Ec2SubnetIds"] = (
-            capo_emr.types.xml_string_max_len256_list.serialize_aws_json_1_1(
+            capo_emr.types.xml_string_max_len256_list._serialize_aws_json_1_1(
                 value["ec2_subnet_ids"]
             )
         )
@@ -141,7 +141,7 @@ def serialize_aws_json_1_1(value: JobFlowInstancesConfig) -> dict:
         import capo_emr.types.security_groups_list
 
         out["AdditionalMasterSecurityGroups"] = (
-            capo_emr.types.security_groups_list.serialize_aws_json_1_1(
+            capo_emr.types.security_groups_list._serialize_aws_json_1_1(
                 value["additional_master_security_groups"]
             )
         )
@@ -149,7 +149,7 @@ def serialize_aws_json_1_1(value: JobFlowInstancesConfig) -> dict:
         import capo_emr.types.security_groups_list
 
         out["AdditionalSlaveSecurityGroups"] = (
-            capo_emr.types.security_groups_list.serialize_aws_json_1_1(
+            capo_emr.types.security_groups_list._serialize_aws_json_1_1(
                 value["additional_slave_security_groups"]
             )
         )

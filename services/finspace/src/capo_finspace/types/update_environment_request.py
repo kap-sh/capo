@@ -27,7 +27,7 @@ class UpdateEnvironmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEnvironmentRequest) -> dict:
+def _serialize_json(value: UpdateEnvironmentRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -36,14 +36,14 @@ def serialize_json(value: UpdateEnvironmentRequest) -> dict:
     if "federation_mode" in value:
         import capo_finspace.types.federation_mode
 
-        out["federationMode"] = capo_finspace.types.federation_mode.serialize_json(
+        out["federationMode"] = capo_finspace.types.federation_mode._serialize_json(
             value["federation_mode"]
         )
     if "federation_parameters" in value:
         import capo_finspace.types.federation_parameters
 
         out["federationParameters"] = (
-            capo_finspace.types.federation_parameters.serialize_json(
+            capo_finspace.types.federation_parameters._serialize_json(
                 value["federation_parameters"]
             )
         )

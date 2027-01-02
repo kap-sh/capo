@@ -17,16 +17,16 @@ class BuiltInSlotTypeSortBy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BuiltInSlotTypeSortBy) -> dict:
+def _serialize_json(value: BuiltInSlotTypeSortBy) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.built_in_slot_type_sort_attribute
 
     out["attribute"] = (
-        capo_lex_models_v2.types.built_in_slot_type_sort_attribute.serialize_json(
+        capo_lex_models_v2.types.built_in_slot_type_sort_attribute._serialize_json(
             value["attribute"]
         )
     )
     import capo_lex_models_v2.types.sort_order
 
-    out["order"] = capo_lex_models_v2.types.sort_order.serialize_json(value["order"])
+    out["order"] = capo_lex_models_v2.types.sort_order._serialize_json(value["order"])
     return out

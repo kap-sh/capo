@@ -11,11 +11,11 @@ CertificateTransparencyLoggingPreference: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: CertificateTransparencyLoggingPreference) -> str:
+def _to_xml_text(value: CertificateTransparencyLoggingPreference) -> str:
     return value
 
 
-def serialize_xml(
+def _serialize_xml(
     value: CertificateTransparencyLoggingPreference, parent: Element, tag: str
 ) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+    SubElement(parent, tag).text = _to_xml_text(value)

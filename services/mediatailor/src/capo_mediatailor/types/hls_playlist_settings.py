@@ -17,27 +17,29 @@ class HlsPlaylistSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsPlaylistSettings) -> dict:
+def _serialize_json(value: HlsPlaylistSettings) -> dict:
     out: dict = {}
     if "manifest_window_seconds" in value:
         out["ManifestWindowSeconds"] = value["manifest_window_seconds"]
     if "ad_markup_type" in value:
         import capo_mediatailor.types.ad_markup_types
 
-        out["AdMarkupType"] = capo_mediatailor.types.ad_markup_types.serialize_json(
+        out["AdMarkupType"] = capo_mediatailor.types.ad_markup_types._serialize_json(
             value["ad_markup_type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> HlsPlaylistSettings:
+def _deserialize_json(data: dict) -> HlsPlaylistSettings:
     out: HlsPlaylistSettings = {}  # type: ignore[typeddict-item]
     if data.get("ManifestWindowSeconds") is not None:
         out["manifest_window_seconds"] = data["ManifestWindowSeconds"]
     if data.get("AdMarkupType") is not None:
         import capo_mediatailor.types.ad_markup_types
 
-        out["ad_markup_type"] = capo_mediatailor.types.ad_markup_types.deserialize_json(
-            data["AdMarkupType"]
+        out["ad_markup_type"] = (
+            capo_mediatailor.types.ad_markup_types._deserialize_json(
+                data["AdMarkupType"]
+            )
         )
     return out

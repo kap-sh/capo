@@ -19,30 +19,30 @@ class CapacityProviderVpcConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityProviderVpcConfig) -> dict:
+def _serialize_json(value: CapacityProviderVpcConfig) -> dict:
     out: dict = {}
     import capo_lambda.types.capacity_provider_subnet_ids
 
-    out["SubnetIds"] = capo_lambda.types.capacity_provider_subnet_ids.serialize_json(
+    out["SubnetIds"] = capo_lambda.types.capacity_provider_subnet_ids._serialize_json(
         value["subnet_ids"]
     )
     import capo_lambda.types.capacity_provider_security_group_ids
 
     out["SecurityGroupIds"] = (
-        capo_lambda.types.capacity_provider_security_group_ids.serialize_json(
+        capo_lambda.types.capacity_provider_security_group_ids._serialize_json(
             value["security_group_ids"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> CapacityProviderVpcConfig:
+def _deserialize_json(data: dict) -> CapacityProviderVpcConfig:
     out: CapacityProviderVpcConfig = {}  # type: ignore[typeddict-item]
     if data.get("SubnetIds") is not None:
         import capo_lambda.types.capacity_provider_subnet_ids
 
         out["subnet_ids"] = (
-            capo_lambda.types.capacity_provider_subnet_ids.deserialize_json(
+            capo_lambda.types.capacity_provider_subnet_ids._deserialize_json(
                 data["SubnetIds"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> CapacityProviderVpcConfig:
         import capo_lambda.types.capacity_provider_security_group_ids
 
         out["security_group_ids"] = (
-            capo_lambda.types.capacity_provider_security_group_ids.deserialize_json(
+            capo_lambda.types.capacity_provider_security_group_ids._deserialize_json(
                 data["SecurityGroupIds"]
             )
         )

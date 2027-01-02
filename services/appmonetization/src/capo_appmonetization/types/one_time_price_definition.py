@@ -25,18 +25,18 @@ class OneTimePriceDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OneTimePriceDefinition) -> dict:
+def _serialize_json(value: OneTimePriceDefinition) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_appmonetization.types.price
 
-    out["price"] = capo_appmonetization.types.price.serialize_json(value["price"])
+    out["price"] = capo_appmonetization.types.price._serialize_json(value["price"])
     out["metricId"] = value["metric_id"]
     out["capacity"] = value["capacity"]
     return out
 
 
-def deserialize_json(data: dict) -> OneTimePriceDefinition:
+def _deserialize_json(data: dict) -> OneTimePriceDefinition:
     out: OneTimePriceDefinition = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> OneTimePriceDefinition:
     if data.get("price") is not None:
         import capo_appmonetization.types.price
 
-        out["price"] = capo_appmonetization.types.price.deserialize_json(data["price"])
+        out["price"] = capo_appmonetization.types.price._deserialize_json(data["price"])
     else:
         raise DeserializationError("OneTimePriceDefinition.price required")
     if data.get("metricId") is not None:

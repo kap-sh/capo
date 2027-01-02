@@ -11,12 +11,12 @@ AnalyticsUtteranceMetrics: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsUtteranceMetrics) -> list:
+def _serialize_json(value: AnalyticsUtteranceMetrics) -> list:
     import capo_lex_models_v2.types.analytics_utterance_metric
 
     out: list = []
     for item in value:
         out.append(
-            capo_lex_models_v2.types.analytics_utterance_metric.serialize_json(item)
+            capo_lex_models_v2.types.analytics_utterance_metric._serialize_json(item)
         )
     return out

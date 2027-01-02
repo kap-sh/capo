@@ -19,7 +19,7 @@ class GlueStudioSchemaColumn(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GlueStudioSchemaColumn) -> dict:
+def _serialize_aws_json_1_1(value: GlueStudioSchemaColumn) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "type" in value:
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: GlueStudioSchemaColumn) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GlueStudioSchemaColumn:
+def _deserialize_aws_json_1_1(data: dict) -> GlueStudioSchemaColumn:
     out: GlueStudioSchemaColumn = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

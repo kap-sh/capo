@@ -20,7 +20,7 @@ class GetWorkUnitsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetWorkUnitsResponse:
+def _deserialize_json(data: dict) -> GetWorkUnitsResponse:
     out: GetWorkUnitsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> GetWorkUnitsResponse:
         import capo_lakeformation.types.work_unit_range_list
 
         out["work_unit_ranges"] = (
-            capo_lakeformation.types.work_unit_range_list.deserialize_json(
+            capo_lakeformation.types.work_unit_range_list._deserialize_json(
                 data["WorkUnitRanges"]
             )
         )

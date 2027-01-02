@@ -7,9 +7,9 @@ ScanCriterionKey: TypeAlias = Literal["EC2_INSTANCE_TAG",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScanCriterionKey) -> str:
+def _serialize_json(value: ScanCriterionKey) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ScanCriterionKey:
+def _deserialize_json(data: str) -> ScanCriterionKey:
     return cast(ScanCriterionKey, data)

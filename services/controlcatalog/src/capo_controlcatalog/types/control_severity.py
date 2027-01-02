@@ -11,5 +11,5 @@ ControlSeverity: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ControlSeverity:
+def _deserialize_json(data: str) -> ControlSeverity:
     return cast(ControlSeverity, data)

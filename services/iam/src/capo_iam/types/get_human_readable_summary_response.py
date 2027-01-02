@@ -24,7 +24,7 @@ class GetHumanReadableSummaryResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetHumanReadableSummaryResponse:
+def _deserialize_query(el: Element) -> GetHumanReadableSummaryResponse:
     out: GetHumanReadableSummaryResponse = {}  # type: ignore[typeddict-item]
     child_summary_content = el.find("SummaryContent")
     if child_summary_content is not None:
@@ -36,7 +36,7 @@ def deserialize_query(el: Element) -> GetHumanReadableSummaryResponse:
     if child_summary_state is not None:
         import capo_iam.types.summary_state_type
 
-        out["summary_state"] = capo_iam.types.summary_state_type.deserialize_query(
+        out["summary_state"] = capo_iam.types.summary_state_type._deserialize_query(
             child_summary_state
         )
     return out

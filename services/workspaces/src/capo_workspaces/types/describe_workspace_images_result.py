@@ -17,13 +17,13 @@ class DescribeWorkspaceImagesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeWorkspaceImagesResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeWorkspaceImagesResult:
     out: DescribeWorkspaceImagesResult = {}  # type: ignore[typeddict-item]
     if data.get("Images") is not None:
         import capo_workspaces.types.workspace_image_list
 
         out["images"] = (
-            capo_workspaces.types.workspace_image_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspace_image_list._deserialize_aws_json_1_1(
                 data["Images"]
             )
         )
@@ -33,12 +33,12 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeWorkspaceImagesResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeWorkspaceImagesResult:
+def _deserialize_cbor(data: dict) -> DescribeWorkspaceImagesResult:
     out: DescribeWorkspaceImagesResult = {}  # type: ignore[typeddict-item]
     if data.get("Images") is not None:
         import capo_workspaces.types.workspace_image_list
 
-        out["images"] = capo_workspaces.types.workspace_image_list.deserialize_cbor(
+        out["images"] = capo_workspaces.types.workspace_image_list._deserialize_cbor(
             data["Images"]
         )
     if data.get("NextToken") is not None:

@@ -29,7 +29,7 @@ class UpdateOpenIDConnectProviderRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: UpdateOpenIDConnectProviderRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -42,7 +42,7 @@ def serialize_query(
     if "context_provider" in value:
         import capo_iam.types.context_provider
 
-        capo_iam.types.context_provider.serialize_query(
+        capo_iam.types.context_provider._serialize_query(
             value["context_provider"], pairs, f"{key_prefix}ContextProvider"
         )
     if "identity_center_instance_arn" in value:

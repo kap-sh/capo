@@ -9,5 +9,5 @@ RLSPolicyStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RLSPolicyStatus:
+def _deserialize_json(data: str) -> RLSPolicyStatus:
     return cast(RLSPolicyStatus, data)

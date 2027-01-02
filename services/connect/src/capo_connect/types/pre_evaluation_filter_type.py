@@ -6,9 +6,9 @@ PreEvaluationFilterType: TypeAlias = Literal["TAG",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PreEvaluationFilterType) -> str:
+def _serialize_json(value: PreEvaluationFilterType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PreEvaluationFilterType:
+def _deserialize_json(data: str) -> PreEvaluationFilterType:
     return cast(PreEvaluationFilterType, data)

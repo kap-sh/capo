@@ -11,12 +11,12 @@ __listOfBrokerEngineType: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfBrokerEngineType:
+def _deserialize_json(data: list) -> __listOfBrokerEngineType:
     import capo_mq.types.broker_engine_type
 
     out: __listOfBrokerEngineType = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mq.types.broker_engine_type.deserialize_json(item))
+        out.append(capo_mq.types.broker_engine_type._deserialize_json(item))
     return out

@@ -166,7 +166,7 @@ class MembershipResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateMembership")
         )
         input_: capo_cleanrooms.types.create_membership_input.CreateMembershipInput = {
@@ -230,7 +230,7 @@ class MembershipResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetMembership")
         )
         input_: capo_cleanrooms.types.get_membership_input.GetMembershipInput = {
@@ -300,7 +300,7 @@ class MembershipResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateMembership")
         )
         input_: capo_cleanrooms.types.update_membership_input.UpdateMembershipInput = {
@@ -364,7 +364,7 @@ class MembershipResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteMembership")
         )
         input_: capo_cleanrooms.types.delete_membership_input.DeleteMembershipInput = {
@@ -420,7 +420,7 @@ class MembershipResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMemberships")
         )
         input_: capo_cleanrooms.types.list_memberships_input.ListMembershipsInput = {}
@@ -478,7 +478,7 @@ class MembershipResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisallowIntermediateTable")
         )
         input_: capo_cleanrooms.types.disallow_intermediate_table_input.DisallowIntermediateTableInput = {
@@ -532,7 +532,7 @@ class MembershipResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAnalysisLogExport")
         )
         input_: capo_cleanrooms.types.get_analysis_log_export_input.GetAnalysisLogExportInput = {
@@ -589,11 +589,11 @@ class MembershipResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.get_protected_job_output
 
-            return capo_cleanrooms.types.get_protected_job_output.redact_sensitive(
+            return capo_cleanrooms.types.get_protected_job_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetProtectedJob", redact_output=_redact_output),
         )
@@ -651,11 +651,11 @@ class MembershipResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.get_protected_query_output
 
-            return capo_cleanrooms.types.get_protected_query_output.redact_sensitive(
+            return capo_cleanrooms.types.get_protected_query_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetProtectedQuery", redact_output=_redact_output),
         )
@@ -718,7 +718,7 @@ class MembershipResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAnalysisLogExports")
         )
         input_: capo_cleanrooms.types.list_analysis_log_exports_input.ListAnalysisLogExportsInput = {
@@ -787,7 +787,7 @@ class MembershipResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPrivacyBudgets")
         )
         input_: capo_cleanrooms.types.list_privacy_budgets_input.ListPrivacyBudgetsInput = {
@@ -853,7 +853,7 @@ class MembershipResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListProtectedJobs")
         )
         input_: capo_cleanrooms.types.list_protected_jobs_input.ListProtectedJobsInput = {
@@ -920,7 +920,7 @@ class MembershipResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListProtectedQueries")
         )
         input_: capo_cleanrooms.types.list_protected_queries_input.ListProtectedQueriesInput = {
@@ -979,7 +979,7 @@ class MembershipResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PreviewPrivacyImpact")
         )
         input_: capo_cleanrooms.types.preview_privacy_impact_input.PreviewPrivacyImpactInput = {
@@ -1036,7 +1036,7 @@ class MembershipResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartAnalysisLogExport")
         )
         input_: capo_cleanrooms.types.start_analysis_log_export_input.StartAnalysisLogExportInput = {
@@ -1110,7 +1110,7 @@ class MembershipResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.start_protected_job_input
 
-            return capo_cleanrooms.types.start_protected_job_input.redact_sensitive(
+            return capo_cleanrooms.types.start_protected_job_input._redact_sensitive(
                 input_
             )
 
@@ -1119,11 +1119,11 @@ class MembershipResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.start_protected_job_output
 
-            return capo_cleanrooms.types.start_protected_job_output.redact_sensitive(
+            return capo_cleanrooms.types.start_protected_job_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartProtectedJob",
@@ -1207,7 +1207,7 @@ class MembershipResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.start_protected_query_input
 
-            return capo_cleanrooms.types.start_protected_query_input.redact_sensitive(
+            return capo_cleanrooms.types.start_protected_query_input._redact_sensitive(
                 input_
             )
 
@@ -1216,11 +1216,11 @@ class MembershipResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.start_protected_query_output
 
-            return capo_cleanrooms.types.start_protected_query_output.redact_sensitive(
+            return capo_cleanrooms.types.start_protected_query_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartProtectedQuery",
@@ -1292,11 +1292,11 @@ class MembershipResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.update_protected_job_output
 
-            return capo_cleanrooms.types.update_protected_job_output.redact_sensitive(
+            return capo_cleanrooms.types.update_protected_job_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateProtectedJob", redact_output=_redact_output),
         )
@@ -1360,11 +1360,13 @@ class MembershipResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.update_protected_query_output
 
-            return capo_cleanrooms.types.update_protected_query_output.redact_sensitive(
-                output
+            return (
+                capo_cleanrooms.types.update_protected_query_output._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateProtectedQuery", redact_output=_redact_output),
         )
@@ -1446,7 +1448,7 @@ class AsyncMembershipResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateMembership")
         )
         input_: capo_cleanrooms.types.create_membership_input.CreateMembershipInput = {
@@ -1511,7 +1513,7 @@ class AsyncMembershipResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetMembership")
         )
         input_: capo_cleanrooms.types.get_membership_input.GetMembershipInput = {
@@ -1582,7 +1584,7 @@ class AsyncMembershipResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateMembership")
         )
         input_: capo_cleanrooms.types.update_membership_input.UpdateMembershipInput = {
@@ -1647,7 +1649,7 @@ class AsyncMembershipResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteMembership")
         )
         input_: capo_cleanrooms.types.delete_membership_input.DeleteMembershipInput = {
@@ -1704,7 +1706,7 @@ class AsyncMembershipResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMemberships")
         )
         input_: capo_cleanrooms.types.list_memberships_input.ListMembershipsInput = {}
@@ -1763,7 +1765,7 @@ class AsyncMembershipResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisallowIntermediateTable")
         )
         input_: capo_cleanrooms.types.disallow_intermediate_table_input.DisallowIntermediateTableInput = {
@@ -1818,7 +1820,7 @@ class AsyncMembershipResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAnalysisLogExport")
         )
         input_: capo_cleanrooms.types.get_analysis_log_export_input.GetAnalysisLogExportInput = {
@@ -1876,11 +1878,11 @@ class AsyncMembershipResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.get_protected_job_output
 
-            return capo_cleanrooms.types.get_protected_job_output.redact_sensitive(
+            return capo_cleanrooms.types.get_protected_job_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetProtectedJob", redact_output=_redact_output),
         )
@@ -1939,11 +1941,11 @@ class AsyncMembershipResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.get_protected_query_output
 
-            return capo_cleanrooms.types.get_protected_query_output.redact_sensitive(
+            return capo_cleanrooms.types.get_protected_query_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetProtectedQuery", redact_output=_redact_output),
         )
@@ -2007,7 +2009,7 @@ class AsyncMembershipResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAnalysisLogExports")
         )
         input_: capo_cleanrooms.types.list_analysis_log_exports_input.ListAnalysisLogExportsInput = {
@@ -2077,7 +2079,7 @@ class AsyncMembershipResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPrivacyBudgets")
         )
         input_: capo_cleanrooms.types.list_privacy_budgets_input.ListPrivacyBudgetsInput = {
@@ -2144,7 +2146,7 @@ class AsyncMembershipResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListProtectedJobs")
         )
         input_: capo_cleanrooms.types.list_protected_jobs_input.ListProtectedJobsInput = {
@@ -2212,7 +2214,7 @@ class AsyncMembershipResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListProtectedQueries")
         )
         input_: capo_cleanrooms.types.list_protected_queries_input.ListProtectedQueriesInput = {
@@ -2272,7 +2274,7 @@ class AsyncMembershipResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PreviewPrivacyImpact")
         )
         input_: capo_cleanrooms.types.preview_privacy_impact_input.PreviewPrivacyImpactInput = {
@@ -2330,7 +2332,7 @@ class AsyncMembershipResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartAnalysisLogExport")
         )
         input_: capo_cleanrooms.types.start_analysis_log_export_input.StartAnalysisLogExportInput = {
@@ -2405,7 +2407,7 @@ class AsyncMembershipResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.start_protected_job_input
 
-            return capo_cleanrooms.types.start_protected_job_input.redact_sensitive(
+            return capo_cleanrooms.types.start_protected_job_input._redact_sensitive(
                 input_
             )
 
@@ -2414,11 +2416,11 @@ class AsyncMembershipResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.start_protected_job_output
 
-            return capo_cleanrooms.types.start_protected_job_output.redact_sensitive(
+            return capo_cleanrooms.types.start_protected_job_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartProtectedJob",
@@ -2503,7 +2505,7 @@ class AsyncMembershipResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.start_protected_query_input
 
-            return capo_cleanrooms.types.start_protected_query_input.redact_sensitive(
+            return capo_cleanrooms.types.start_protected_query_input._redact_sensitive(
                 input_
             )
 
@@ -2512,11 +2514,11 @@ class AsyncMembershipResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.start_protected_query_output
 
-            return capo_cleanrooms.types.start_protected_query_output.redact_sensitive(
+            return capo_cleanrooms.types.start_protected_query_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartProtectedQuery",
@@ -2589,11 +2591,11 @@ class AsyncMembershipResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.update_protected_job_output
 
-            return capo_cleanrooms.types.update_protected_job_output.redact_sensitive(
+            return capo_cleanrooms.types.update_protected_job_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateProtectedJob", redact_output=_redact_output),
         )
@@ -2658,11 +2660,13 @@ class AsyncMembershipResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.update_protected_query_output
 
-            return capo_cleanrooms.types.update_protected_query_output.redact_sensitive(
-                output
+            return (
+                capo_cleanrooms.types.update_protected_query_output._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateProtectedQuery", redact_output=_redact_output),
         )

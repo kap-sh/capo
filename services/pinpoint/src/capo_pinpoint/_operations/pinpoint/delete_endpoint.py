@@ -37,31 +37,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_pinpoint.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_pinpoint.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "ForbiddenException":
-            raise capo_pinpoint.errors.forbidden_exception.ForbiddenException.from_json(
+            raise capo_pinpoint.errors.forbidden_exception.ForbiddenException._from_json(
                 data, message, response=response
             )
         case "InternalServerErrorException":
-            raise capo_pinpoint.errors.internal_server_error_exception.InternalServerErrorException.from_json(
+            raise capo_pinpoint.errors.internal_server_error_exception.InternalServerErrorException._from_json(
                 data, message, response=response
             )
         case "MethodNotAllowedException":
-            raise capo_pinpoint.errors.method_not_allowed_exception.MethodNotAllowedException.from_json(
+            raise capo_pinpoint.errors.method_not_allowed_exception.MethodNotAllowedException._from_json(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_pinpoint.errors.not_found_exception.NotFoundException.from_json(
+            raise capo_pinpoint.errors.not_found_exception.NotFoundException._from_json(
                 data, message, response=response
             )
         case "PayloadTooLargeException":
-            raise capo_pinpoint.errors.payload_too_large_exception.PayloadTooLargeException.from_json(
+            raise capo_pinpoint.errors.payload_too_large_exception.PayloadTooLargeException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_pinpoint.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_pinpoint.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case _:
@@ -75,7 +75,7 @@ def handle_response(
     out: capo_pinpoint.types.delete_endpoint_response.DeleteEndpointResponse = {}  # type: ignore[typeddict-item]
     if payload:
         out["endpoint_response"] = (
-            capo_pinpoint.types.endpoint_response.deserialize_json(json.loads(payload))
+            capo_pinpoint.types.endpoint_response._deserialize_json(json.loads(payload))
         )
     return out
 
@@ -87,7 +87,7 @@ async def async_handle_response(
     out: capo_pinpoint.types.delete_endpoint_response.DeleteEndpointResponse = {}  # type: ignore[typeddict-item]
     if payload:
         out["endpoint_response"] = (
-            capo_pinpoint.types.endpoint_response.deserialize_json(json.loads(payload))
+            capo_pinpoint.types.endpoint_response._deserialize_json(json.loads(payload))
         )
     return out
 

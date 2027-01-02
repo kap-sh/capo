@@ -19,20 +19,20 @@ class AlarmConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AlarmConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: AlarmConfiguration) -> dict:
     out: dict = {}
     out["enabled"] = value.get("enabled", False)
     out["ignorePollAlarmFailure"] = value.get("ignore_poll_alarm_failure", False)
     if "alarms" in value:
         import capo_codedeploy.types.alarm_list
 
-        out["alarms"] = capo_codedeploy.types.alarm_list.serialize_aws_json_1_1(
+        out["alarms"] = capo_codedeploy.types.alarm_list._serialize_aws_json_1_1(
             value["alarms"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AlarmConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> AlarmConfiguration:
     out: AlarmConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
@@ -45,25 +45,27 @@ def deserialize_aws_json_1_1(data: dict) -> AlarmConfiguration:
     if data.get("alarms") is not None:
         import capo_codedeploy.types.alarm_list
 
-        out["alarms"] = capo_codedeploy.types.alarm_list.deserialize_aws_json_1_1(
+        out["alarms"] = capo_codedeploy.types.alarm_list._deserialize_aws_json_1_1(
             data["alarms"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AlarmConfiguration) -> dict:
+def _serialize_cbor(value: AlarmConfiguration) -> dict:
     out: dict = {}
     out["enabled"] = value.get("enabled", False)
     out["ignorePollAlarmFailure"] = value.get("ignore_poll_alarm_failure", False)
     if "alarms" in value:
         import capo_codedeploy.types.alarm_list
 
-        out["alarms"] = capo_codedeploy.types.alarm_list.serialize_cbor(value["alarms"])
+        out["alarms"] = capo_codedeploy.types.alarm_list._serialize_cbor(
+            value["alarms"]
+        )
     return out
 
 
-def deserialize_cbor(data: dict) -> AlarmConfiguration:
+def _deserialize_cbor(data: dict) -> AlarmConfiguration:
     out: AlarmConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
@@ -76,7 +78,7 @@ def deserialize_cbor(data: dict) -> AlarmConfiguration:
     if data.get("alarms") is not None:
         import capo_codedeploy.types.alarm_list
 
-        out["alarms"] = capo_codedeploy.types.alarm_list.deserialize_cbor(
+        out["alarms"] = capo_codedeploy.types.alarm_list._deserialize_cbor(
             data["alarms"]
         )
     return out

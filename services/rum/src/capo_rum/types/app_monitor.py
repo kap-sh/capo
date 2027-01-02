@@ -55,7 +55,7 @@ class AppMonitor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AppMonitor:
+def _deserialize_json(data: dict) -> AppMonitor:
     out: AppMonitor = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> AppMonitor:
     if data.get("DomainList") is not None:
         import capo_rum.types.app_monitor_domain_list
 
-        out["domain_list"] = capo_rum.types.app_monitor_domain_list.deserialize_json(
+        out["domain_list"] = capo_rum.types.app_monitor_domain_list._deserialize_json(
             data["DomainList"]
         )
     if data.get("Id") is not None:
@@ -76,34 +76,34 @@ def deserialize_json(data: dict) -> AppMonitor:
     if data.get("Tags") is not None:
         import capo_rum.types.tag_map
 
-        out["tags"] = capo_rum.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_rum.types.tag_map._deserialize_json(data["Tags"])
     if data.get("State") is not None:
         out["state"] = data["State"]
     if data.get("AppMonitorConfiguration") is not None:
         import capo_rum.types.app_monitor_configuration
 
         out["app_monitor_configuration"] = (
-            capo_rum.types.app_monitor_configuration.deserialize_json(
+            capo_rum.types.app_monitor_configuration._deserialize_json(
                 data["AppMonitorConfiguration"]
             )
         )
     if data.get("DataStorage") is not None:
         import capo_rum.types.data_storage
 
-        out["data_storage"] = capo_rum.types.data_storage.deserialize_json(
+        out["data_storage"] = capo_rum.types.data_storage._deserialize_json(
             data["DataStorage"]
         )
     if data.get("CustomEvents") is not None:
         import capo_rum.types.custom_events
 
-        out["custom_events"] = capo_rum.types.custom_events.deserialize_json(
+        out["custom_events"] = capo_rum.types.custom_events._deserialize_json(
             data["CustomEvents"]
         )
     if data.get("DeobfuscationConfiguration") is not None:
         import capo_rum.types.deobfuscation_configuration
 
         out["deobfuscation_configuration"] = (
-            capo_rum.types.deobfuscation_configuration.deserialize_json(
+            capo_rum.types.deobfuscation_configuration._deserialize_json(
                 data["DeobfuscationConfiguration"]
             )
         )

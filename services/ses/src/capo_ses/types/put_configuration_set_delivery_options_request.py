@@ -17,7 +17,7 @@ class PutConfigurationSetDeliveryOptionsRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PutConfigurationSetDeliveryOptionsRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -29,6 +29,6 @@ def serialize_query(
     if "delivery_options" in value:
         import capo_ses.types.delivery_options
 
-        capo_ses.types.delivery_options.serialize_query(
+        capo_ses.types.delivery_options._serialize_query(
             value["delivery_options"], pairs, f"{key_prefix}DeliveryOptions"
         )

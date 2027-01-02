@@ -38,7 +38,7 @@ class Project(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Project:
+def _deserialize_aws_json_1_1(data: dict) -> Project:
     out: Project = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -49,20 +49,20 @@ def deserialize_aws_json_1_1(data: dict) -> Project:
     if data.get("created") is not None:
         import capo_device_farm.types.date_time
 
-        out["created"] = capo_device_farm.types.date_time.deserialize_aws_json_1_1(
+        out["created"] = capo_device_farm.types.date_time._deserialize_aws_json_1_1(
             data["created"]
         )
     if data.get("vpcConfig") is not None:
         import capo_device_farm.types.vpc_config
 
-        out["vpc_config"] = capo_device_farm.types.vpc_config.deserialize_aws_json_1_1(
+        out["vpc_config"] = capo_device_farm.types.vpc_config._deserialize_aws_json_1_1(
             data["vpcConfig"]
         )
     if data.get("environmentVariables") is not None:
         import capo_device_farm.types.environment_variables
 
         out["environment_variables"] = (
-            capo_device_farm.types.environment_variables.deserialize_aws_json_1_1(
+            capo_device_farm.types.environment_variables._deserialize_aws_json_1_1(
                 data["environmentVariables"]
             )
         )

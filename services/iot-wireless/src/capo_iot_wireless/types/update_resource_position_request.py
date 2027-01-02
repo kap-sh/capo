@@ -22,12 +22,14 @@ class UpdateResourcePositionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateResourcePositionRequest) -> dict:
+def _serialize_json(value: UpdateResourcePositionRequest) -> dict:
     out: dict = {}
     if "geo_json_payload" in value:
         import capo_iot_wireless.types.geo_json_payload
 
-        out["GeoJsonPayload"] = capo_iot_wireless.types.geo_json_payload.serialize_json(
-            value["geo_json_payload"]
+        out["GeoJsonPayload"] = (
+            capo_iot_wireless.types.geo_json_payload._serialize_json(
+                value["geo_json_payload"]
+            )
         )
     return out

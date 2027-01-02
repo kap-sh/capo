@@ -102,7 +102,7 @@ class StreamGroupResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateStreamGroup")
         )
         input_: capo_gameliftstreams.types.create_stream_group_input.CreateStreamGroupInput = {
@@ -161,7 +161,7 @@ class StreamGroupResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetStreamGroup")
         )
         input_: capo_gameliftstreams.types.get_stream_group_input.GetStreamGroupInput = {
@@ -226,7 +226,7 @@ class StreamGroupResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateStreamGroup")
         )
         input_: capo_gameliftstreams.types.update_stream_group_input.UpdateStreamGroupInput = {
@@ -280,7 +280,7 @@ class StreamGroupResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteStreamGroup")
         )
         input_: capo_gameliftstreams.types.delete_stream_group_input.DeleteStreamGroupInput = {
@@ -332,7 +332,7 @@ class StreamGroupResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListStreamGroups")
         )
         input_: capo_gameliftstreams.types.list_stream_groups_input.ListStreamGroupsInput = {}
@@ -409,7 +409,7 @@ class AsyncStreamGroupResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateStreamGroup")
         )
         input_: capo_gameliftstreams.types.create_stream_group_input.CreateStreamGroupInput = {
@@ -469,7 +469,7 @@ class AsyncStreamGroupResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetStreamGroup")
         )
         input_: capo_gameliftstreams.types.get_stream_group_input.GetStreamGroupInput = {
@@ -535,7 +535,7 @@ class AsyncStreamGroupResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateStreamGroup")
         )
         input_: capo_gameliftstreams.types.update_stream_group_input.UpdateStreamGroupInput = {
@@ -590,7 +590,7 @@ class AsyncStreamGroupResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteStreamGroup")
         )
         input_: capo_gameliftstreams.types.delete_stream_group_input.DeleteStreamGroupInput = {
@@ -643,7 +643,7 @@ class AsyncStreamGroupResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListStreamGroups")
         )
         input_: capo_gameliftstreams.types.list_stream_groups_input.ListStreamGroupsInput = {}

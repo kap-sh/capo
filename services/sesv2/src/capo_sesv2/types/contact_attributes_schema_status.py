@@ -10,5 +10,5 @@ ContactAttributesSchemaStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ContactAttributesSchemaStatus:
+def _deserialize_json(data: str) -> ContactAttributesSchemaStatus:
     return cast(ContactAttributesSchemaStatus, data)

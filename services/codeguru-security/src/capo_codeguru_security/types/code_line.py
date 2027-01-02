@@ -11,7 +11,7 @@ class CodeLine(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CodeLine:
+def _deserialize_json(data: dict) -> CodeLine:
     out: CodeLine = {}  # type: ignore[typeddict-item]
     if data.get("number") is not None:
         out["number"] = data["number"]

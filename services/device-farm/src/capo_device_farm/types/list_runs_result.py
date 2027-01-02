@@ -17,21 +17,23 @@ class ListRunsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListRunsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListRunsResult:
     out: ListRunsResult = {}  # type: ignore[typeddict-item]
     if data.get("runs") is not None:
         import capo_device_farm.types.runs
 
-        out["runs"] = capo_device_farm.types.runs.deserialize_aws_json_1_1(data["runs"])
+        out["runs"] = capo_device_farm.types.runs._deserialize_aws_json_1_1(
+            data["runs"]
+        )
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     return out
 
 
-def redact_sensitive(value: ListRunsResult) -> dict[str, Any]:
+def _redact_sensitive(value: ListRunsResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "runs" in value:
         import capo_device_farm.types.runs
 
-        out["runs"] = capo_device_farm.types.runs.redact_sensitive(value["runs"])
+        out["runs"] = capo_device_farm.types.runs._redact_sensitive(value["runs"])
     return out

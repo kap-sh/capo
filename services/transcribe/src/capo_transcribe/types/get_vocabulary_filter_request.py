@@ -16,14 +16,14 @@ class GetVocabularyFilterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetVocabularyFilterRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetVocabularyFilterRequest) -> dict:
     out: dict = {}
     out["VocabularyFilterName"] = value["vocabulary_filter_name"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetVocabularyFilterRequest) -> dict:
+def _serialize_cbor(value: GetVocabularyFilterRequest) -> dict:
     out: dict = {}
     out["VocabularyFilterName"] = value["vocabulary_filter_name"]
     return out

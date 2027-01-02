@@ -11,21 +11,21 @@ StatisticOverrideList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StatisticOverrideList) -> list:
+def _serialize_json(value: StatisticOverrideList) -> list:
     import capo_databrew.types.statistic_override
 
     out: list = []
     for item in value:
-        out.append(capo_databrew.types.statistic_override.serialize_json(item))
+        out.append(capo_databrew.types.statistic_override._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> StatisticOverrideList:
+def _deserialize_json(data: list) -> StatisticOverrideList:
     import capo_databrew.types.statistic_override
 
     out: StatisticOverrideList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_databrew.types.statistic_override.deserialize_json(item))
+        out.append(capo_databrew.types.statistic_override._deserialize_json(item))
     return out

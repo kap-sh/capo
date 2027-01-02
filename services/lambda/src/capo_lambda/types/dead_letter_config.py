@@ -14,14 +14,14 @@ class DeadLetterConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeadLetterConfig) -> dict:
+def _serialize_json(value: DeadLetterConfig) -> dict:
     out: dict = {}
     if "target_arn" in value:
         out["TargetArn"] = value["target_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> DeadLetterConfig:
+def _deserialize_json(data: dict) -> DeadLetterConfig:
     out: DeadLetterConfig = {}  # type: ignore[typeddict-item]
     if data.get("TargetArn") is not None:
         out["target_arn"] = data["TargetArn"]

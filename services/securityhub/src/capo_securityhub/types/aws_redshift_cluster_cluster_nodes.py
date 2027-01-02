@@ -11,20 +11,20 @@ AwsRedshiftClusterClusterNodes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRedshiftClusterClusterNodes) -> list:
+def _serialize_json(value: AwsRedshiftClusterClusterNodes) -> list:
     import capo_securityhub.types.aws_redshift_cluster_cluster_node
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_redshift_cluster_cluster_node.serialize_json(
+            capo_securityhub.types.aws_redshift_cluster_cluster_node._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsRedshiftClusterClusterNodes:
+def _deserialize_json(data: list) -> AwsRedshiftClusterClusterNodes:
     import capo_securityhub.types.aws_redshift_cluster_cluster_node
 
     out: AwsRedshiftClusterClusterNodes = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsRedshiftClusterClusterNodes:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_redshift_cluster_cluster_node.deserialize_json(
+            capo_securityhub.types.aws_redshift_cluster_cluster_node._deserialize_json(
                 item
             )
         )

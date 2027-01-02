@@ -23,28 +23,28 @@ class SearchResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchResponse:
+def _deserialize_json(data: dict) -> SearchResponse:
     out: SearchResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_cloudsearch_domain.types.search_status
 
-        out["status"] = capo_cloudsearch_domain.types.search_status.deserialize_json(
+        out["status"] = capo_cloudsearch_domain.types.search_status._deserialize_json(
             data["status"]
         )
     if data.get("hits") is not None:
         import capo_cloudsearch_domain.types.hits
 
-        out["hits"] = capo_cloudsearch_domain.types.hits.deserialize_json(data["hits"])
+        out["hits"] = capo_cloudsearch_domain.types.hits._deserialize_json(data["hits"])
     if data.get("facets") is not None:
         import capo_cloudsearch_domain.types.facets
 
-        out["facets"] = capo_cloudsearch_domain.types.facets.deserialize_json(
+        out["facets"] = capo_cloudsearch_domain.types.facets._deserialize_json(
             data["facets"]
         )
     if data.get("stats") is not None:
         import capo_cloudsearch_domain.types.stats
 
-        out["stats"] = capo_cloudsearch_domain.types.stats.deserialize_json(
+        out["stats"] = capo_cloudsearch_domain.types.stats._deserialize_json(
             data["stats"]
         )
     return out

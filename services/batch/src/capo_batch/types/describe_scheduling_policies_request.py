@@ -14,10 +14,10 @@ class DescribeSchedulingPoliciesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeSchedulingPoliciesRequest) -> dict:
+def _serialize_json(value: DescribeSchedulingPoliciesRequest) -> dict:
     out: dict = {}
     if "arns" in value:
         import capo_batch.types.string_list
 
-        out["arns"] = capo_batch.types.string_list.serialize_json(value["arns"])
+        out["arns"] = capo_batch.types.string_list._serialize_json(value["arns"])
     return out

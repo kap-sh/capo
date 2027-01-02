@@ -16,7 +16,7 @@ class UnusedAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UnusedAction:
+def _deserialize_json(data: dict) -> UnusedAction:
     out: UnusedAction = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:
         out["action"] = data["action"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> UnusedAction:
     if data.get("lastAccessed") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["last_accessed"] = capo_accessanalyzer.types.timestamp.deserialize_json(
+        out["last_accessed"] = capo_accessanalyzer.types.timestamp._deserialize_json(
             data["lastAccessed"]
         )
     return out

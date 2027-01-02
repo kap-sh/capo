@@ -22,20 +22,20 @@ class ListGroupsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListGroupsOutput:
+def _deserialize_json(data: dict) -> ListGroupsOutput:
     out: ListGroupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("GroupIdentifiers") is not None:
         import capo_resource_groups.types.group_identifier_list
 
         out["group_identifiers"] = (
-            capo_resource_groups.types.group_identifier_list.deserialize_json(
+            capo_resource_groups.types.group_identifier_list._deserialize_json(
                 data["GroupIdentifiers"]
             )
         )
     if data.get("Groups") is not None:
         import capo_resource_groups.types.group_list
 
-        out["groups"] = capo_resource_groups.types.group_list.deserialize_json(
+        out["groups"] = capo_resource_groups.types.group_list._deserialize_json(
             data["Groups"]
         )
     if data.get("NextToken") is not None:

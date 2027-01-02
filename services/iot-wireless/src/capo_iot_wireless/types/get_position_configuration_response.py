@@ -19,13 +19,13 @@ class GetPositionConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPositionConfigurationResponse:
+def _deserialize_json(data: dict) -> GetPositionConfigurationResponse:
     out: GetPositionConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Solvers") is not None:
         import capo_iot_wireless.types.position_solver_details
 
         out["solvers"] = (
-            capo_iot_wireless.types.position_solver_details.deserialize_json(
+            capo_iot_wireless.types.position_solver_details._deserialize_json(
                 data["Solvers"]
             )
         )

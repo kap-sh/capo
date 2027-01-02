@@ -14,7 +14,7 @@ class ContactReservationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContactReservationDetails:
+def _deserialize_json(data: dict) -> ContactReservationDetails:
     out: ContactReservationDetails = {}  # type: ignore[typeddict-item]
     if data.get("contactId") is not None:
         out["contact_id"] = data["contactId"]

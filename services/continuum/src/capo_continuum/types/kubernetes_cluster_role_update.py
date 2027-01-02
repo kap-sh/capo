@@ -28,7 +28,7 @@ KubernetesClusterRoleUpdate: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KubernetesClusterRoleUpdate) -> dict:
+def _serialize_json(value: KubernetesClusterRoleUpdate) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"KubernetesClusterRoleUpdate: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: KubernetesClusterRoleUpdate) -> dict:
         import capo_continuum.types.kubernetes_cluster_role_configuration
 
         return {
-            "set": capo_continuum.types.kubernetes_cluster_role_configuration.serialize_json(
+            "set": capo_continuum.types.kubernetes_cluster_role_configuration._serialize_json(
                 value["set"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: KubernetesClusterRoleUpdate) -> dict:
         import capo_continuum.types.remove_kubernetes_cluster_role
 
         return {
-            "remove": capo_continuum.types.remove_kubernetes_cluster_role.serialize_json(
+            "remove": capo_continuum.types.remove_kubernetes_cluster_role._serialize_json(
                 value["remove"]
             )
         }
@@ -53,13 +53,13 @@ def serialize_json(value: KubernetesClusterRoleUpdate) -> dict:
         raise SerializationError("KubernetesClusterRoleUpdate: no variant present")
 
 
-def redact_sensitive(value: KubernetesClusterRoleUpdate) -> dict[str, Any]:
+def _redact_sensitive(value: KubernetesClusterRoleUpdate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "set" in value:
         import capo_continuum.types.kubernetes_cluster_role_configuration
 
         out["set"] = (
-            capo_continuum.types.kubernetes_cluster_role_configuration.redact_sensitive(
+            capo_continuum.types.kubernetes_cluster_role_configuration._redact_sensitive(
                 value["set"]
             )
         )

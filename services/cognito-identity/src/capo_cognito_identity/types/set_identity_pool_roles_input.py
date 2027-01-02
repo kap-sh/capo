@@ -22,19 +22,19 @@ class SetIdentityPoolRolesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SetIdentityPoolRolesInput) -> dict:
+def _serialize_aws_json_1_1(value: SetIdentityPoolRolesInput) -> dict:
     out: dict = {}
     out["IdentityPoolId"] = value["identity_pool_id"]
     import capo_cognito_identity.types.roles_map
 
-    out["Roles"] = capo_cognito_identity.types.roles_map.serialize_aws_json_1_1(
+    out["Roles"] = capo_cognito_identity.types.roles_map._serialize_aws_json_1_1(
         value["roles"]
     )
     if "role_mappings" in value:
         import capo_cognito_identity.types.role_mapping_map
 
         out["RoleMappings"] = (
-            capo_cognito_identity.types.role_mapping_map.serialize_aws_json_1_1(
+            capo_cognito_identity.types.role_mapping_map._serialize_aws_json_1_1(
                 value["role_mappings"]
             )
         )

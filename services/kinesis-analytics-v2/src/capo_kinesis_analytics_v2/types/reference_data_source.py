@@ -22,21 +22,21 @@ class ReferenceDataSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReferenceDataSource) -> dict:
+def _serialize_aws_json_1_1(value: ReferenceDataSource) -> dict:
     out: dict = {}
     out["TableName"] = value["table_name"]
     if "s3_reference_data_source" in value:
         import capo_kinesis_analytics_v2.types.s3_reference_data_source
 
         out["S3ReferenceDataSource"] = (
-            capo_kinesis_analytics_v2.types.s3_reference_data_source.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.s3_reference_data_source._serialize_aws_json_1_1(
                 value["s3_reference_data_source"]
             )
         )
     import capo_kinesis_analytics_v2.types.source_schema
 
     out["ReferenceSchema"] = (
-        capo_kinesis_analytics_v2.types.source_schema.serialize_aws_json_1_1(
+        capo_kinesis_analytics_v2.types.source_schema._serialize_aws_json_1_1(
             value["reference_schema"]
         )
     )

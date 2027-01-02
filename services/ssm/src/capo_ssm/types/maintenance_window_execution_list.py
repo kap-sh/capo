@@ -11,7 +11,7 @@ MaintenanceWindowExecutionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> MaintenanceWindowExecutionList:
+def _deserialize_aws_json_1_1(data: list) -> MaintenanceWindowExecutionList:
     import capo_ssm.types.maintenance_window_execution
 
     out: MaintenanceWindowExecutionList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> MaintenanceWindowExecutionList:
         if item is None:
             continue
         out.append(
-            capo_ssm.types.maintenance_window_execution.deserialize_aws_json_1_1(item)
+            capo_ssm.types.maintenance_window_execution._deserialize_aws_json_1_1(item)
         )
     return out

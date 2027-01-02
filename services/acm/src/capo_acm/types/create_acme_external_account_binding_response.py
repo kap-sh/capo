@@ -16,13 +16,13 @@ class CreateAcmeExternalAccountBindingResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateAcmeExternalAccountBindingResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateAcmeExternalAccountBindingResponse:
     out: CreateAcmeExternalAccountBindingResponse = {}  # type: ignore[typeddict-item]
     if data.get("ExternalAccountBinding") is not None:
         import capo_acm.types.acme_external_account_binding
 
         out["external_account_binding"] = (
-            capo_acm.types.acme_external_account_binding.deserialize_aws_json_1_1(
+            capo_acm.types.acme_external_account_binding._deserialize_aws_json_1_1(
                 data["ExternalAccountBinding"]
             )
         )

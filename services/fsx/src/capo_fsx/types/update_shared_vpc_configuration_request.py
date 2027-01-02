@@ -20,7 +20,7 @@ class UpdateSharedVpcConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateSharedVpcConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateSharedVpcConfigurationRequest) -> dict:
     out: dict = {}
     if "enable_fsx_route_table_updates_from_participant_accounts" in value:
         out["EnableFsxRouteTableUpdatesFromParticipantAccounts"] = value[

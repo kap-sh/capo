@@ -11,5 +11,5 @@ ContentBlockType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ContentBlockType:
+def _deserialize_json(data: str) -> ContentBlockType:
     return cast(ContentBlockType, data)

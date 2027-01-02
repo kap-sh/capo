@@ -27,7 +27,7 @@ class StartLifecyclePolicyPreviewResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartLifecyclePolicyPreviewResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartLifecyclePolicyPreviewResponse:
     out: StartLifecyclePolicyPreviewResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:
         out["registry_id"] = data["registryId"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> StartLifecyclePolicyPreviewResponse:
         import capo_ecr.types.lifecycle_policy_preview_status
 
         out["status"] = (
-            capo_ecr.types.lifecycle_policy_preview_status.deserialize_aws_json_1_1(
+            capo_ecr.types.lifecycle_policy_preview_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )

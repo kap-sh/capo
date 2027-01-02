@@ -18,7 +18,7 @@ class DeleteBudgetActionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteBudgetActionRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteBudgetActionRequest) -> dict:
     out: dict = {}
     out["AccountId"] = value["account_id"]
     out["BudgetName"] = value["budget_name"]

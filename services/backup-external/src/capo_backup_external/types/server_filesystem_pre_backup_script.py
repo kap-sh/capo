@@ -20,7 +20,7 @@ class ServerFilesystemPreBackupScript(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServerFilesystemPreBackupScript) -> dict:
+def _serialize_json(value: ServerFilesystemPreBackupScript) -> dict:
     out: dict = {}
     out["ContinueBackupOnScriptFailure"] = value["continue_backup_on_script_failure"]
     if "script_params" in value:
@@ -31,7 +31,7 @@ def serialize_json(value: ServerFilesystemPreBackupScript) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ServerFilesystemPreBackupScript:
+def _deserialize_json(data: dict) -> ServerFilesystemPreBackupScript:
     out: ServerFilesystemPreBackupScript = {}  # type: ignore[typeddict-item]
     if data.get("ContinueBackupOnScriptFailure") is not None:
         out["continue_backup_on_script_failure"] = data["ContinueBackupOnScriptFailure"]

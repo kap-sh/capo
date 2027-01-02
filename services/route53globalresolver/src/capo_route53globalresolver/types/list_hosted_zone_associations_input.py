@@ -20,6 +20,6 @@ class ListHostedZoneAssociationsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListHostedZoneAssociationsInput) -> dict:
+def _serialize_json(value: ListHostedZoneAssociationsInput) -> dict:
     out: dict = {}
     return out

@@ -22,6 +22,6 @@ class CreateFolderMembershipRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFolderMembershipRequest) -> dict:
+def _serialize_json(value: CreateFolderMembershipRequest) -> dict:
     out: dict = {}
     return out

@@ -16,25 +16,25 @@ class ExtensionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExtensionConfiguration) -> dict:
+def _serialize_json(value: ExtensionConfiguration) -> dict:
     out: dict = {}
     import capo_connect.types.allowed_extensions_list
 
     out["AllowedExtensions"] = (
-        capo_connect.types.allowed_extensions_list.serialize_json(
+        capo_connect.types.allowed_extensions_list._serialize_json(
             value["allowed_extensions"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ExtensionConfiguration:
+def _deserialize_json(data: dict) -> ExtensionConfiguration:
     out: ExtensionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AllowedExtensions") is not None:
         import capo_connect.types.allowed_extensions_list
 
         out["allowed_extensions"] = (
-            capo_connect.types.allowed_extensions_list.deserialize_json(
+            capo_connect.types.allowed_extensions_list._deserialize_json(
                 data["AllowedExtensions"]
             )
         )

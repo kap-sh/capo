@@ -22,6 +22,6 @@ class ListCollaborationIdNamespaceAssociationsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCollaborationIdNamespaceAssociationsInput) -> dict:
+def _serialize_json(value: ListCollaborationIdNamespaceAssociationsInput) -> dict:
     out: dict = {}
     return out

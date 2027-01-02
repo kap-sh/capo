@@ -24,12 +24,12 @@ class SalesforceKnowledgeArticleConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SalesforceKnowledgeArticleConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SalesforceKnowledgeArticleConfiguration) -> dict:
     out: dict = {}
     import capo_kendra.types.salesforce_knowledge_article_state_list
 
     out["IncludedStates"] = (
-        capo_kendra.types.salesforce_knowledge_article_state_list.serialize_aws_json_1_1(
+        capo_kendra.types.salesforce_knowledge_article_state_list._serialize_aws_json_1_1(
             value["included_states"]
         )
     )
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: SalesforceKnowledgeArticleConfiguration) -> di
         import capo_kendra.types.salesforce_standard_knowledge_article_type_configuration
 
         out["StandardKnowledgeArticleTypeConfiguration"] = (
-            capo_kendra.types.salesforce_standard_knowledge_article_type_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.salesforce_standard_knowledge_article_type_configuration._serialize_aws_json_1_1(
                 value["standard_knowledge_article_type_configuration"]
             )
         )
@@ -45,20 +45,20 @@ def serialize_aws_json_1_1(value: SalesforceKnowledgeArticleConfiguration) -> di
         import capo_kendra.types.salesforce_custom_knowledge_article_type_configuration_list
 
         out["CustomKnowledgeArticleTypeConfigurations"] = (
-            capo_kendra.types.salesforce_custom_knowledge_article_type_configuration_list.serialize_aws_json_1_1(
+            capo_kendra.types.salesforce_custom_knowledge_article_type_configuration_list._serialize_aws_json_1_1(
                 value["custom_knowledge_article_type_configurations"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SalesforceKnowledgeArticleConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> SalesforceKnowledgeArticleConfiguration:
     out: SalesforceKnowledgeArticleConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("IncludedStates") is not None:
         import capo_kendra.types.salesforce_knowledge_article_state_list
 
         out["included_states"] = (
-            capo_kendra.types.salesforce_knowledge_article_state_list.deserialize_aws_json_1_1(
+            capo_kendra.types.salesforce_knowledge_article_state_list._deserialize_aws_json_1_1(
                 data["IncludedStates"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> SalesforceKnowledgeArticleConfigurat
         import capo_kendra.types.salesforce_standard_knowledge_article_type_configuration
 
         out["standard_knowledge_article_type_configuration"] = (
-            capo_kendra.types.salesforce_standard_knowledge_article_type_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.salesforce_standard_knowledge_article_type_configuration._deserialize_aws_json_1_1(
                 data["StandardKnowledgeArticleTypeConfiguration"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> SalesforceKnowledgeArticleConfigurat
         import capo_kendra.types.salesforce_custom_knowledge_article_type_configuration_list
 
         out["custom_knowledge_article_type_configurations"] = (
-            capo_kendra.types.salesforce_custom_knowledge_article_type_configuration_list.deserialize_aws_json_1_1(
+            capo_kendra.types.salesforce_custom_knowledge_article_type_configuration_list._deserialize_aws_json_1_1(
                 data["CustomKnowledgeArticleTypeConfigurations"]
             )
         )

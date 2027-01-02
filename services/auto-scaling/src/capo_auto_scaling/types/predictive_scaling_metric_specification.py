@@ -46,7 +46,7 @@ class PredictiveScalingMetricSpecification(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PredictiveScalingMetricSpecification,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -70,7 +70,7 @@ def serialize_query(
     if "predefined_metric_pair_specification" in value:
         import capo_auto_scaling.types.predictive_scaling_predefined_metric_pair
 
-        capo_auto_scaling.types.predictive_scaling_predefined_metric_pair.serialize_query(
+        capo_auto_scaling.types.predictive_scaling_predefined_metric_pair._serialize_query(
             value["predefined_metric_pair_specification"],
             pairs,
             f"{key_prefix}PredefinedMetricPairSpecification",
@@ -78,7 +78,7 @@ def serialize_query(
     if "predefined_scaling_metric_specification" in value:
         import capo_auto_scaling.types.predictive_scaling_predefined_scaling_metric
 
-        capo_auto_scaling.types.predictive_scaling_predefined_scaling_metric.serialize_query(
+        capo_auto_scaling.types.predictive_scaling_predefined_scaling_metric._serialize_query(
             value["predefined_scaling_metric_specification"],
             pairs,
             f"{key_prefix}PredefinedScalingMetricSpecification",
@@ -86,7 +86,7 @@ def serialize_query(
     if "predefined_load_metric_specification" in value:
         import capo_auto_scaling.types.predictive_scaling_predefined_load_metric
 
-        capo_auto_scaling.types.predictive_scaling_predefined_load_metric.serialize_query(
+        capo_auto_scaling.types.predictive_scaling_predefined_load_metric._serialize_query(
             value["predefined_load_metric_specification"],
             pairs,
             f"{key_prefix}PredefinedLoadMetricSpecification",
@@ -94,7 +94,7 @@ def serialize_query(
     if "customized_scaling_metric_specification" in value:
         import capo_auto_scaling.types.predictive_scaling_customized_scaling_metric
 
-        capo_auto_scaling.types.predictive_scaling_customized_scaling_metric.serialize_query(
+        capo_auto_scaling.types.predictive_scaling_customized_scaling_metric._serialize_query(
             value["customized_scaling_metric_specification"],
             pairs,
             f"{key_prefix}CustomizedScalingMetricSpecification",
@@ -102,7 +102,7 @@ def serialize_query(
     if "customized_load_metric_specification" in value:
         import capo_auto_scaling.types.predictive_scaling_customized_load_metric
 
-        capo_auto_scaling.types.predictive_scaling_customized_load_metric.serialize_query(
+        capo_auto_scaling.types.predictive_scaling_customized_load_metric._serialize_query(
             value["customized_load_metric_specification"],
             pairs,
             f"{key_prefix}CustomizedLoadMetricSpecification",
@@ -110,14 +110,14 @@ def serialize_query(
     if "customized_capacity_metric_specification" in value:
         import capo_auto_scaling.types.predictive_scaling_customized_capacity_metric
 
-        capo_auto_scaling.types.predictive_scaling_customized_capacity_metric.serialize_query(
+        capo_auto_scaling.types.predictive_scaling_customized_capacity_metric._serialize_query(
             value["customized_capacity_metric_specification"],
             pairs,
             f"{key_prefix}CustomizedCapacityMetricSpecification",
         )
 
 
-def deserialize_query(el: Element) -> PredictiveScalingMetricSpecification:
+def _deserialize_query(el: Element) -> PredictiveScalingMetricSpecification:
     out: PredictiveScalingMetricSpecification = {}  # type: ignore[typeddict-item]
     child_target_value = el.find("TargetValue")
     if child_target_value is not None:
@@ -129,7 +129,7 @@ def deserialize_query(el: Element) -> PredictiveScalingMetricSpecification:
         import capo_auto_scaling.types.predictive_scaling_predefined_metric_pair
 
         out["predefined_metric_pair_specification"] = (
-            capo_auto_scaling.types.predictive_scaling_predefined_metric_pair.deserialize_query(
+            capo_auto_scaling.types.predictive_scaling_predefined_metric_pair._deserialize_query(
                 child_predefined_metric_pair_specification
             )
         )
@@ -140,7 +140,7 @@ def deserialize_query(el: Element) -> PredictiveScalingMetricSpecification:
         import capo_auto_scaling.types.predictive_scaling_predefined_scaling_metric
 
         out["predefined_scaling_metric_specification"] = (
-            capo_auto_scaling.types.predictive_scaling_predefined_scaling_metric.deserialize_query(
+            capo_auto_scaling.types.predictive_scaling_predefined_scaling_metric._deserialize_query(
                 child_predefined_scaling_metric_specification
             )
         )
@@ -151,7 +151,7 @@ def deserialize_query(el: Element) -> PredictiveScalingMetricSpecification:
         import capo_auto_scaling.types.predictive_scaling_predefined_load_metric
 
         out["predefined_load_metric_specification"] = (
-            capo_auto_scaling.types.predictive_scaling_predefined_load_metric.deserialize_query(
+            capo_auto_scaling.types.predictive_scaling_predefined_load_metric._deserialize_query(
                 child_predefined_load_metric_specification
             )
         )
@@ -162,7 +162,7 @@ def deserialize_query(el: Element) -> PredictiveScalingMetricSpecification:
         import capo_auto_scaling.types.predictive_scaling_customized_scaling_metric
 
         out["customized_scaling_metric_specification"] = (
-            capo_auto_scaling.types.predictive_scaling_customized_scaling_metric.deserialize_query(
+            capo_auto_scaling.types.predictive_scaling_customized_scaling_metric._deserialize_query(
                 child_customized_scaling_metric_specification
             )
         )
@@ -173,7 +173,7 @@ def deserialize_query(el: Element) -> PredictiveScalingMetricSpecification:
         import capo_auto_scaling.types.predictive_scaling_customized_load_metric
 
         out["customized_load_metric_specification"] = (
-            capo_auto_scaling.types.predictive_scaling_customized_load_metric.deserialize_query(
+            capo_auto_scaling.types.predictive_scaling_customized_load_metric._deserialize_query(
                 child_customized_load_metric_specification
             )
         )
@@ -184,7 +184,7 @@ def deserialize_query(el: Element) -> PredictiveScalingMetricSpecification:
         import capo_auto_scaling.types.predictive_scaling_customized_capacity_metric
 
         out["customized_capacity_metric_specification"] = (
-            capo_auto_scaling.types.predictive_scaling_customized_capacity_metric.deserialize_query(
+            capo_auto_scaling.types.predictive_scaling_customized_capacity_metric._deserialize_query(
                 child_customized_capacity_metric_specification
             )
         )

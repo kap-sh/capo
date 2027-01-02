@@ -35,7 +35,7 @@ class GetFindingMetricsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFindingMetricsResponse:
+def _deserialize_json(data: dict) -> GetFindingMetricsResponse:
     out: GetFindingMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("findingsIngestedSecurityHub") is not None:
         out["findings_ingested_security_hub"] = data["findingsIngestedSecurityHub"]

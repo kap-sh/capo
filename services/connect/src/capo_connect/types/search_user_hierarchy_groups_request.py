@@ -30,7 +30,7 @@ class SearchUserHierarchyGroupsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchUserHierarchyGroupsRequest) -> dict:
+def _serialize_json(value: SearchUserHierarchyGroupsRequest) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     if "next_token" in value:
@@ -41,7 +41,7 @@ def serialize_json(value: SearchUserHierarchyGroupsRequest) -> dict:
         import capo_connect.types.user_hierarchy_group_search_filter
 
         out["SearchFilter"] = (
-            capo_connect.types.user_hierarchy_group_search_filter.serialize_json(
+            capo_connect.types.user_hierarchy_group_search_filter._serialize_json(
                 value["search_filter"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: SearchUserHierarchyGroupsRequest) -> dict:
         import capo_connect.types.user_hierarchy_group_search_criteria
 
         out["SearchCriteria"] = (
-            capo_connect.types.user_hierarchy_group_search_criteria.serialize_json(
+            capo_connect.types.user_hierarchy_group_search_criteria._serialize_json(
                 value["search_criteria"]
             )
         )

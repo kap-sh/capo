@@ -21,7 +21,7 @@ class ZipUpload(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ZipUpload:
+def _deserialize_json(data: dict) -> ZipUpload:
     out: ZipUpload = {}  # type: ignore[typeddict-item]
     if data.get("Digest") is not None:
         out["digest"] = data["Digest"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> ZipUpload:
         import capo_amplifygen3.types._prelude.timestamp
 
         out["url_expires_at"] = (
-            capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+            capo_amplifygen3.types._prelude.timestamp._deserialize_json(
                 data["UrlExpiresAt"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> ZipUpload:
     return out
 
 
-def redact_sensitive(value: ZipUpload) -> dict[str, Any]:
+def _redact_sensitive(value: ZipUpload) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "upload_url" in value:
         out["upload_url"] = "*** Sensitive Data Redacted ***"

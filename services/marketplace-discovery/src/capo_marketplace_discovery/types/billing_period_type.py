@@ -6,5 +6,5 @@ BillingPeriodType: TypeAlias = Literal["Monthly",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> BillingPeriodType:
+def _deserialize_json(data: str) -> BillingPeriodType:
     return cast(BillingPeriodType, data)

@@ -9,5 +9,5 @@ NodeArnList: TypeAlias = list["capo_backup_external.types.node_arn.NodeArn"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeArnList) -> list:
+def _serialize_json(value: NodeArnList) -> list:
     return list(value)

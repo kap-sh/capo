@@ -29,7 +29,7 @@ class CreateProfileInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProfileInput) -> dict:
+def _serialize_json(value: CreateProfileInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -40,24 +40,24 @@ def serialize_json(value: CreateProfileInput) -> dict:
         import capo_cloudextensions.types.extension_defaults
 
         out["extensionDefaults"] = (
-            capo_cloudextensions.types.extension_defaults.serialize_json(
+            capo_cloudextensions.types.extension_defaults._serialize_json(
                 value["extension_defaults"]
             )
         )
     if "tags" in value:
         import capo_cloudextensions.types.tag_map
 
-        out["tags"] = capo_cloudextensions.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_cloudextensions.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateProfileInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateProfileInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "extension_defaults" in value:
         import capo_cloudextensions.types.extension_defaults
 
         out["extension_defaults"] = (
-            capo_cloudextensions.types.extension_defaults.redact_sensitive(
+            capo_cloudextensions.types.extension_defaults._redact_sensitive(
                 value["extension_defaults"]
             )
         )

@@ -30,7 +30,7 @@ class PublicKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PublicKey:
+def _deserialize_json(data: dict) -> PublicKey:
     out: PublicKey = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -43,5 +43,5 @@ def deserialize_json(data: dict) -> PublicKey:
     if data.get("tags") is not None:
         import capo_ivs_realtime.types.tags
 
-        out["tags"] = capo_ivs_realtime.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_ivs_realtime.types.tags._deserialize_json(data["tags"])
     return out

@@ -16,14 +16,14 @@ class PidMapRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PidMapRule) -> dict:
+def _serialize_json(value: PidMapRule) -> dict:
     out: dict = {}
     out["matchExpression"] = value["match_expression"]
     out["action"] = value["action"]
     return out
 
 
-def deserialize_json(data: dict) -> PidMapRule:
+def _deserialize_json(data: dict) -> PidMapRule:
     out: PidMapRule = {}  # type: ignore[typeddict-item]
     if data.get("matchExpression") is not None:
         out["match_expression"] = data["matchExpression"]

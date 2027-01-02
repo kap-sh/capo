@@ -30,7 +30,7 @@ class StoredQuery(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StoredQuery) -> dict:
+def _serialize_aws_json_1_1(value: StoredQuery) -> dict:
     out: dict = {}
     if "query_id" in value:
         out["QueryId"] = value["query_id"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: StoredQuery) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StoredQuery:
+def _deserialize_aws_json_1_1(data: dict) -> StoredQuery:
     out: StoredQuery = {}  # type: ignore[typeddict-item]
     if data.get("QueryId") is not None:
         out["query_id"] = data["QueryId"]

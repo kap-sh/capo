@@ -22,7 +22,7 @@ class SpanCitation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SpanCitation:
+def _deserialize_json(data: dict) -> SpanCitation:
     out: SpanCitation = {}  # type: ignore[typeddict-item]
     if data.get("contentId") is not None:
         out["content_id"] = data["contentId"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> SpanCitation:
     return out
 
 
-def redact_sensitive(value: SpanCitation) -> dict[str, Any]:
+def _redact_sensitive(value: SpanCitation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:
         out["title"] = "*** Sensitive Data Redacted ***"

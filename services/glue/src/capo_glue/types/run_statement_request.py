@@ -22,7 +22,7 @@ class RunStatementRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RunStatementRequest) -> dict:
+def _serialize_aws_json_1_1(value: RunStatementRequest) -> dict:
     out: dict = {}
     out["SessionId"] = value["session_id"]
     out["Code"] = value["code"]

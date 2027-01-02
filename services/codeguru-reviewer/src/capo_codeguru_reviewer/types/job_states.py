@@ -9,10 +9,10 @@ JobStates: TypeAlias = list["capo_codeguru_reviewer.types.job_state.JobState"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobStates) -> list:
+def _serialize_json(value: JobStates) -> list:
     import capo_codeguru_reviewer.types.job_state
 
     out: list = []
     for item in value:
-        out.append(capo_codeguru_reviewer.types.job_state.serialize_json(item))
+        out.append(capo_codeguru_reviewer.types.job_state._serialize_json(item))
     return out

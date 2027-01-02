@@ -16,13 +16,13 @@ class ResourceDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResourceDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceDetails:
     out: ResourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("EC2ResourceDetails") is not None:
         import capo_cost_explorer.types.ec2_resource_details
 
         out["ec2_resource_details"] = (
-            capo_cost_explorer.types.ec2_resource_details.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.ec2_resource_details._deserialize_aws_json_1_1(
                 data["EC2ResourceDetails"]
             )
         )

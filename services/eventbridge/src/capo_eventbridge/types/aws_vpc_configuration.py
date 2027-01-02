@@ -21,18 +21,18 @@ class AwsVpcConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AwsVpcConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: AwsVpcConfiguration) -> dict:
     out: dict = {}
     import capo_eventbridge.types.string_list
 
-    out["Subnets"] = capo_eventbridge.types.string_list.serialize_aws_json_1_1(
+    out["Subnets"] = capo_eventbridge.types.string_list._serialize_aws_json_1_1(
         value["subnets"]
     )
     if "security_groups" in value:
         import capo_eventbridge.types.string_list
 
         out["SecurityGroups"] = (
-            capo_eventbridge.types.string_list.serialize_aws_json_1_1(
+            capo_eventbridge.types.string_list._serialize_aws_json_1_1(
                 value["security_groups"]
             )
         )
@@ -40,19 +40,19 @@ def serialize_aws_json_1_1(value: AwsVpcConfiguration) -> dict:
         import capo_eventbridge.types.assign_public_ip
 
         out["AssignPublicIp"] = (
-            capo_eventbridge.types.assign_public_ip.serialize_aws_json_1_1(
+            capo_eventbridge.types.assign_public_ip._serialize_aws_json_1_1(
                 value["assign_public_ip"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AwsVpcConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> AwsVpcConfiguration:
     out: AwsVpcConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Subnets") is not None:
         import capo_eventbridge.types.string_list
 
-        out["subnets"] = capo_eventbridge.types.string_list.deserialize_aws_json_1_1(
+        out["subnets"] = capo_eventbridge.types.string_list._deserialize_aws_json_1_1(
             data["Subnets"]
         )
     else:
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> AwsVpcConfiguration:
         import capo_eventbridge.types.string_list
 
         out["security_groups"] = (
-            capo_eventbridge.types.string_list.deserialize_aws_json_1_1(
+            capo_eventbridge.types.string_list._deserialize_aws_json_1_1(
                 data["SecurityGroups"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> AwsVpcConfiguration:
         import capo_eventbridge.types.assign_public_ip
 
         out["assign_public_ip"] = (
-            capo_eventbridge.types.assign_public_ip.deserialize_aws_json_1_1(
+            capo_eventbridge.types.assign_public_ip._deserialize_aws_json_1_1(
                 data["AssignPublicIp"]
             )
         )

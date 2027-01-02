@@ -19,7 +19,7 @@ class DeletionProtectionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletionProtectionSettings) -> dict:
+def _serialize_json(value: DeletionProtectionSettings) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
@@ -28,7 +28,7 @@ def serialize_json(value: DeletionProtectionSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DeletionProtectionSettings:
+def _deserialize_json(data: dict) -> DeletionProtectionSettings:
     out: DeletionProtectionSettings = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]

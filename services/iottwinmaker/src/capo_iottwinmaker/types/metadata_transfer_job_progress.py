@@ -20,7 +20,7 @@ class MetadataTransferJobProgress(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MetadataTransferJobProgress:
+def _deserialize_json(data: dict) -> MetadataTransferJobProgress:
     out: MetadataTransferJobProgress = {}  # type: ignore[typeddict-item]
     if data.get("totalCount") is not None:
         out["total_count"] = data["totalCount"]

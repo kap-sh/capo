@@ -35,19 +35,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "CustomHealthNotFound":
-            raise capo_servicediscovery.errors.custom_health_not_found.CustomHealthNotFound.from_aws_json_1_1(
+            raise capo_servicediscovery.errors.custom_health_not_found.CustomHealthNotFound._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InstanceNotFound":
-            raise capo_servicediscovery.errors.instance_not_found.InstanceNotFound.from_aws_json_1_1(
+            raise capo_servicediscovery.errors.instance_not_found.InstanceNotFound._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInput":
-            raise capo_servicediscovery.errors.invalid_input.InvalidInput.from_aws_json_1_1(
+            raise capo_servicediscovery.errors.invalid_input.InvalidInput._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceNotFound":
-            raise capo_servicediscovery.errors.service_not_found.ServiceNotFound.from_aws_json_1_1(
+            raise capo_servicediscovery.errors.service_not_found.ServiceNotFound._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -101,7 +101,7 @@ def build_request(
         "Route53AutoNaming_v20170314.UpdateInstanceCustomHealthStatus"
     )
     body: bytes | None = json.dumps(
-        capo_servicediscovery.types.update_instance_custom_health_status_request.serialize_aws_json_1_1(
+        capo_servicediscovery.types.update_instance_custom_health_status_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

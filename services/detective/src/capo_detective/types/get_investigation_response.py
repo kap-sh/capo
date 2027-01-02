@@ -41,7 +41,7 @@ class GetInvestigationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetInvestigationResponse:
+def _deserialize_json(data: dict) -> GetInvestigationResponse:
     out: GetInvestigationResponse = {}  # type: ignore[typeddict-item]
     if data.get("GraphArn") is not None:
         out["graph_arn"] = data["GraphArn"]
@@ -52,39 +52,39 @@ def deserialize_json(data: dict) -> GetInvestigationResponse:
     if data.get("EntityType") is not None:
         import capo_detective.types.entity_type
 
-        out["entity_type"] = capo_detective.types.entity_type.deserialize_json(
+        out["entity_type"] = capo_detective.types.entity_type._deserialize_json(
             data["EntityType"]
         )
     if data.get("CreatedTime") is not None:
         import capo_detective.types.timestamp
 
-        out["created_time"] = capo_detective.types.timestamp.deserialize_json(
+        out["created_time"] = capo_detective.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("ScopeStartTime") is not None:
         import capo_detective.types.timestamp
 
-        out["scope_start_time"] = capo_detective.types.timestamp.deserialize_json(
+        out["scope_start_time"] = capo_detective.types.timestamp._deserialize_json(
             data["ScopeStartTime"]
         )
     if data.get("ScopeEndTime") is not None:
         import capo_detective.types.timestamp
 
-        out["scope_end_time"] = capo_detective.types.timestamp.deserialize_json(
+        out["scope_end_time"] = capo_detective.types.timestamp._deserialize_json(
             data["ScopeEndTime"]
         )
     if data.get("Status") is not None:
         import capo_detective.types.status
 
-        out["status"] = capo_detective.types.status.deserialize_json(data["Status"])
+        out["status"] = capo_detective.types.status._deserialize_json(data["Status"])
     if data.get("Severity") is not None:
         import capo_detective.types.severity
 
-        out["severity"] = capo_detective.types.severity.deserialize_json(
+        out["severity"] = capo_detective.types.severity._deserialize_json(
             data["Severity"]
         )
     if data.get("State") is not None:
         import capo_detective.types.state
 
-        out["state"] = capo_detective.types.state.deserialize_json(data["State"])
+        out["state"] = capo_detective.types.state._deserialize_json(data["State"])
     return out

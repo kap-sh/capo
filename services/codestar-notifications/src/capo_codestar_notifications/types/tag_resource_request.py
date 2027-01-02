@@ -17,10 +17,10 @@ class TagResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagResourceRequest) -> dict:
+def _serialize_json(value: TagResourceRequest) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     import capo_codestar_notifications.types.tags
 
-    out["Tags"] = capo_codestar_notifications.types.tags.serialize_json(value["tags"])
+    out["Tags"] = capo_codestar_notifications.types.tags._serialize_json(value["tags"])
     return out

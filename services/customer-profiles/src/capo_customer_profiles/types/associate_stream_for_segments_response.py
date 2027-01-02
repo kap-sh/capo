@@ -8,6 +8,6 @@ class AssociateStreamForSegmentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateStreamForSegmentsResponse:
+def _deserialize_json(data: dict) -> AssociateStreamForSegmentsResponse:
     out: AssociateStreamForSegmentsResponse = {}  # type: ignore[typeddict-item]
     return out

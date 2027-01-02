@@ -19,7 +19,7 @@ class AttributeType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttributeType) -> dict:
+def _serialize_aws_json_1_1(value: AttributeType) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "value" in value:
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: AttributeType) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AttributeType:
+def _deserialize_aws_json_1_1(data: dict) -> AttributeType:
     out: AttributeType = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> AttributeType:
     return out
 
 
-def redact_sensitive(value: AttributeType) -> dict[str, Any]:
+def _redact_sensitive(value: AttributeType) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

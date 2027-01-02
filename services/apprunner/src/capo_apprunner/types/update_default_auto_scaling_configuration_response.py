@@ -18,7 +18,7 @@ class UpdateDefaultAutoScalingConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> UpdateDefaultAutoScalingConfigurationResponse:
     out: UpdateDefaultAutoScalingConfigurationResponse = {}  # type: ignore[typeddict-item]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_0(
         import capo_apprunner.types.auto_scaling_configuration
 
         out["auto_scaling_configuration"] = (
-            capo_apprunner.types.auto_scaling_configuration.deserialize_aws_json_1_0(
+            capo_apprunner.types.auto_scaling_configuration._deserialize_aws_json_1_0(
                 data["AutoScalingConfiguration"]
             )
         )

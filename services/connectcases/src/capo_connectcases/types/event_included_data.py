@@ -21,13 +21,13 @@ class EventIncludedData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventIncludedData) -> dict:
+def _serialize_json(value: EventIncludedData) -> dict:
     out: dict = {}
     if "case_data" in value:
         import capo_connectcases.types.case_event_included_data
 
         out["caseData"] = (
-            capo_connectcases.types.case_event_included_data.serialize_json(
+            capo_connectcases.types.case_event_included_data._serialize_json(
                 value["case_data"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: EventIncludedData) -> dict:
         import capo_connectcases.types.related_item_event_included_data
 
         out["relatedItemData"] = (
-            capo_connectcases.types.related_item_event_included_data.serialize_json(
+            capo_connectcases.types.related_item_event_included_data._serialize_json(
                 value["related_item_data"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EventIncludedData:
+def _deserialize_json(data: dict) -> EventIncludedData:
     out: EventIncludedData = {}  # type: ignore[typeddict-item]
     if data.get("caseData") is not None:
         import capo_connectcases.types.case_event_included_data
 
         out["case_data"] = (
-            capo_connectcases.types.case_event_included_data.deserialize_json(
+            capo_connectcases.types.case_event_included_data._deserialize_json(
                 data["caseData"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> EventIncludedData:
         import capo_connectcases.types.related_item_event_included_data
 
         out["related_item_data"] = (
-            capo_connectcases.types.related_item_event_included_data.deserialize_json(
+            capo_connectcases.types.related_item_event_included_data._deserialize_json(
                 data["relatedItemData"]
             )
         )

@@ -59,7 +59,7 @@ class DomainDescriptionType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DomainDescriptionType:
+def _deserialize_aws_json_1_1(data: dict) -> DomainDescriptionType:
     out: DomainDescriptionType = {}  # type: ignore[typeddict-item]
     if data.get("UserPoolId") is not None:
         out["user_pool_id"] = data["UserPoolId"]
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainDescriptionType:
         import capo_cognito_identity_provider.types.domain_status_type
 
         out["status"] = (
-            capo_cognito_identity_provider.types.domain_status_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.domain_status_type._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainDescriptionType:
         import capo_cognito_identity_provider.types.custom_domain_config_type
 
         out["custom_domain_config"] = (
-            capo_cognito_identity_provider.types.custom_domain_config_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.custom_domain_config_type._deserialize_aws_json_1_1(
                 data["CustomDomainConfig"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainDescriptionType:
         import capo_cognito_identity_provider.types.routing_type
 
         out["routing"] = (
-            capo_cognito_identity_provider.types.routing_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.routing_type._deserialize_aws_json_1_1(
                 data["Routing"]
             )
         )

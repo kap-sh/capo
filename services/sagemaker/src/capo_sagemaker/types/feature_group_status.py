@@ -12,9 +12,9 @@ FeatureGroupStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FeatureGroupStatus) -> str:
+def _serialize_aws_json_1_1(value: FeatureGroupStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> FeatureGroupStatus:
+def _deserialize_aws_json_1_1(data: str) -> FeatureGroupStatus:
     return cast(FeatureGroupStatus, data)

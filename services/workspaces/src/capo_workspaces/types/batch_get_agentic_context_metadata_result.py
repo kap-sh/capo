@@ -19,13 +19,13 @@ class BatchGetAgenticContextMetadataResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchGetAgenticContextMetadataResult:
+def _deserialize_aws_json_1_1(data: dict) -> BatchGetAgenticContextMetadataResult:
     out: BatchGetAgenticContextMetadataResult = {}  # type: ignore[typeddict-item]
     if data.get("AgenticContextMetadata") is not None:
         import capo_workspaces.types.agentic_context_metadata_list
 
         out["agentic_context_metadata"] = (
-            capo_workspaces.types.agentic_context_metadata_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_context_metadata_list._deserialize_aws_json_1_1(
                 data["AgenticContextMetadata"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetAgenticContextMetadataResult
         import capo_workspaces.types.agentic_context_error_list
 
         out["errors"] = (
-            capo_workspaces.types.agentic_context_error_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_context_error_list._deserialize_aws_json_1_1(
                 data["Errors"]
             )
         )
@@ -45,13 +45,13 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetAgenticContextMetadataResult
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchGetAgenticContextMetadataResult:
+def _deserialize_cbor(data: dict) -> BatchGetAgenticContextMetadataResult:
     out: BatchGetAgenticContextMetadataResult = {}  # type: ignore[typeddict-item]
     if data.get("AgenticContextMetadata") is not None:
         import capo_workspaces.types.agentic_context_metadata_list
 
         out["agentic_context_metadata"] = (
-            capo_workspaces.types.agentic_context_metadata_list.deserialize_cbor(
+            capo_workspaces.types.agentic_context_metadata_list._deserialize_cbor(
                 data["AgenticContextMetadata"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_cbor(data: dict) -> BatchGetAgenticContextMetadataResult:
         import capo_workspaces.types.agentic_context_error_list
 
         out["errors"] = (
-            capo_workspaces.types.agentic_context_error_list.deserialize_cbor(
+            capo_workspaces.types.agentic_context_error_list._deserialize_cbor(
                 data["Errors"]
             )
         )

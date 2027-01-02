@@ -19,7 +19,7 @@ class DeleteImportedKeyMaterialResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteImportedKeyMaterialResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteImportedKeyMaterialResponse:
     out: DeleteImportedKeyMaterialResponse = {}  # type: ignore[typeddict-item]
     if data.get("KeyId") is not None:
         out["key_id"] = data["KeyId"]

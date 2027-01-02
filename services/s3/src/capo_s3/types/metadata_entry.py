@@ -19,7 +19,7 @@ class MetadataEntry(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: MetadataEntry, parent: Element, tag: str) -> None:
+def _serialize_xml(value: MetadataEntry, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "name" in value:
         SubElement(el, "Name").text = str(value["name"])

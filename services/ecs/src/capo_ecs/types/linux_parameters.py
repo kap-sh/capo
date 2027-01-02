@@ -30,18 +30,20 @@ class LinuxParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LinuxParameters) -> dict:
+def _serialize_aws_json_1_1(value: LinuxParameters) -> dict:
     out: dict = {}
     if "capabilities" in value:
         import capo_ecs.types.kernel_capabilities
 
-        out["capabilities"] = capo_ecs.types.kernel_capabilities.serialize_aws_json_1_1(
-            value["capabilities"]
+        out["capabilities"] = (
+            capo_ecs.types.kernel_capabilities._serialize_aws_json_1_1(
+                value["capabilities"]
+            )
         )
     if "devices" in value:
         import capo_ecs.types.devices_list
 
-        out["devices"] = capo_ecs.types.devices_list.serialize_aws_json_1_1(
+        out["devices"] = capo_ecs.types.devices_list._serialize_aws_json_1_1(
             value["devices"]
         )
     if "init_process_enabled" in value:
@@ -51,7 +53,7 @@ def serialize_aws_json_1_1(value: LinuxParameters) -> dict:
     if "tmpfs" in value:
         import capo_ecs.types.tmpfs_list
 
-        out["tmpfs"] = capo_ecs.types.tmpfs_list.serialize_aws_json_1_1(value["tmpfs"])
+        out["tmpfs"] = capo_ecs.types.tmpfs_list._serialize_aws_json_1_1(value["tmpfs"])
     if "max_swap" in value:
         out["maxSwap"] = value["max_swap"]
     if "swappiness" in value:
@@ -59,20 +61,20 @@ def serialize_aws_json_1_1(value: LinuxParameters) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LinuxParameters:
+def _deserialize_aws_json_1_1(data: dict) -> LinuxParameters:
     out: LinuxParameters = {}  # type: ignore[typeddict-item]
     if data.get("capabilities") is not None:
         import capo_ecs.types.kernel_capabilities
 
         out["capabilities"] = (
-            capo_ecs.types.kernel_capabilities.deserialize_aws_json_1_1(
+            capo_ecs.types.kernel_capabilities._deserialize_aws_json_1_1(
                 data["capabilities"]
             )
         )
     if data.get("devices") is not None:
         import capo_ecs.types.devices_list
 
-        out["devices"] = capo_ecs.types.devices_list.deserialize_aws_json_1_1(
+        out["devices"] = capo_ecs.types.devices_list._deserialize_aws_json_1_1(
             data["devices"]
         )
     if data.get("initProcessEnabled") is not None:
@@ -82,7 +84,9 @@ def deserialize_aws_json_1_1(data: dict) -> LinuxParameters:
     if data.get("tmpfs") is not None:
         import capo_ecs.types.tmpfs_list
 
-        out["tmpfs"] = capo_ecs.types.tmpfs_list.deserialize_aws_json_1_1(data["tmpfs"])
+        out["tmpfs"] = capo_ecs.types.tmpfs_list._deserialize_aws_json_1_1(
+            data["tmpfs"]
+        )
     if data.get("maxSwap") is not None:
         out["max_swap"] = data["maxSwap"]
     if data.get("swappiness") is not None:

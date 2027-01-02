@@ -29,7 +29,7 @@ class TransitGatewayPolicyRule(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayPolicyRule:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayPolicyRule:
     out: TransitGatewayPolicyRule = {}  # type: ignore[typeddict-item]
     child_source_cidr_block = el.find("sourceCidrBlock")
     if child_source_cidr_block is not None:
@@ -51,7 +51,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayPolicyRule:
         import capo_ec2.types.transit_gateway_policy_rule_meta_data
 
         out["meta_data"] = (
-            capo_ec2.types.transit_gateway_policy_rule_meta_data.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_policy_rule_meta_data._deserialize_ec2_query(
                 child_meta_data
             )
         )

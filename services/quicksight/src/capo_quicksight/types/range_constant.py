@@ -20,7 +20,7 @@ class RangeConstant(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RangeConstant) -> dict:
+def _serialize_json(value: RangeConstant) -> dict:
     out: dict = {}
     if "minimum" in value:
         out["Minimum"] = value["minimum"]
@@ -29,7 +29,7 @@ def serialize_json(value: RangeConstant) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RangeConstant:
+def _deserialize_json(data: dict) -> RangeConstant:
     out: RangeConstant = {}  # type: ignore[typeddict-item]
     if data.get("Minimum") is not None:
         out["minimum"] = data["Minimum"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> RangeConstant:
     return out
 
 
-def redact_sensitive(value: RangeConstant) -> dict[str, Any]:
+def _redact_sensitive(value: RangeConstant) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "minimum" in value:
         out["minimum"] = "*** Sensitive Data Redacted ***"

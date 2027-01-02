@@ -34,7 +34,7 @@ class CreateBuildInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateBuildInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateBuildInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -43,28 +43,32 @@ def serialize_aws_json_1_1(value: CreateBuildInput) -> dict:
     if "storage_location" in value:
         import capo_gamelift.types.s3_location
 
-        out["StorageLocation"] = capo_gamelift.types.s3_location.serialize_aws_json_1_1(
-            value["storage_location"]
+        out["StorageLocation"] = (
+            capo_gamelift.types.s3_location._serialize_aws_json_1_1(
+                value["storage_location"]
+            )
         )
     if "operating_system" in value:
         import capo_gamelift.types.operating_system
 
         out["OperatingSystem"] = (
-            capo_gamelift.types.operating_system.serialize_aws_json_1_1(
+            capo_gamelift.types.operating_system._serialize_aws_json_1_1(
                 value["operating_system"]
             )
         )
     if "tags" in value:
         import capo_gamelift.types.tag_list
 
-        out["Tags"] = capo_gamelift.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_gamelift.types.tag_list._serialize_aws_json_1_1(
+            value["tags"]
+        )
     if "server_sdk_version" in value:
         out["ServerSdkVersion"] = value["server_sdk_version"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateBuildInput) -> dict:
+def _serialize_cbor(value: CreateBuildInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -73,19 +77,19 @@ def serialize_cbor(value: CreateBuildInput) -> dict:
     if "storage_location" in value:
         import capo_gamelift.types.s3_location
 
-        out["StorageLocation"] = capo_gamelift.types.s3_location.serialize_cbor(
+        out["StorageLocation"] = capo_gamelift.types.s3_location._serialize_cbor(
             value["storage_location"]
         )
     if "operating_system" in value:
         import capo_gamelift.types.operating_system
 
-        out["OperatingSystem"] = capo_gamelift.types.operating_system.serialize_cbor(
+        out["OperatingSystem"] = capo_gamelift.types.operating_system._serialize_cbor(
             value["operating_system"]
         )
     if "tags" in value:
         import capo_gamelift.types.tag_list
 
-        out["Tags"] = capo_gamelift.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_gamelift.types.tag_list._serialize_cbor(value["tags"])
     if "server_sdk_version" in value:
         out["ServerSdkVersion"] = value["server_sdk_version"]
     return out

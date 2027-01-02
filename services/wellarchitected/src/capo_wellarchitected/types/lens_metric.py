@@ -19,20 +19,20 @@ class LensMetric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LensMetric:
+def _deserialize_json(data: dict) -> LensMetric:
     out: LensMetric = {}  # type: ignore[typeddict-item]
     if data.get("LensArn") is not None:
         out["lens_arn"] = data["LensArn"]
     if data.get("Pillars") is not None:
         import capo_wellarchitected.types.pillar_metrics
 
-        out["pillars"] = capo_wellarchitected.types.pillar_metrics.deserialize_json(
+        out["pillars"] = capo_wellarchitected.types.pillar_metrics._deserialize_json(
             data["Pillars"]
         )
     if data.get("RiskCounts") is not None:
         import capo_wellarchitected.types.risk_counts
 
-        out["risk_counts"] = capo_wellarchitected.types.risk_counts.deserialize_json(
+        out["risk_counts"] = capo_wellarchitected.types.risk_counts._deserialize_json(
             data["RiskCounts"]
         )
     return out

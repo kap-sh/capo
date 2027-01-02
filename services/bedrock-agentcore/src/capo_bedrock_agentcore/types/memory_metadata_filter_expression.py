@@ -22,19 +22,19 @@ class MemoryMetadataFilterExpression(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemoryMetadataFilterExpression) -> dict:
+def _serialize_json(value: MemoryMetadataFilterExpression) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.memory_record_left_expression
 
     out["left"] = (
-        capo_bedrock_agentcore.types.memory_record_left_expression.serialize_json(
+        capo_bedrock_agentcore.types.memory_record_left_expression._serialize_json(
             value["left"]
         )
     )
     import capo_bedrock_agentcore.types.memory_record_operator_type
 
     out["operator"] = (
-        capo_bedrock_agentcore.types.memory_record_operator_type.serialize_json(
+        capo_bedrock_agentcore.types.memory_record_operator_type._serialize_json(
             value["operator"]
         )
     )
@@ -42,7 +42,7 @@ def serialize_json(value: MemoryMetadataFilterExpression) -> dict:
         import capo_bedrock_agentcore.types.memory_record_right_expression
 
         out["right"] = (
-            capo_bedrock_agentcore.types.memory_record_right_expression.serialize_json(
+            capo_bedrock_agentcore.types.memory_record_right_expression._serialize_json(
                 value["right"]
             )
         )

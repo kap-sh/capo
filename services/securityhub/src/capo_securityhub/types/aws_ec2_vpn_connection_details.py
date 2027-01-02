@@ -53,7 +53,7 @@ class AwsEc2VpnConnectionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2VpnConnectionDetails) -> dict:
+def _serialize_json(value: AwsEc2VpnConnectionDetails) -> dict:
     out: dict = {}
     if "vpn_connection_id" in value:
         out["VpnConnectionId"] = value["vpn_connection_id"]
@@ -73,7 +73,7 @@ def serialize_json(value: AwsEc2VpnConnectionDetails) -> dict:
         import capo_securityhub.types.aws_ec2_vpn_connection_vgw_telemetry_list
 
         out["VgwTelemetry"] = (
-            capo_securityhub.types.aws_ec2_vpn_connection_vgw_telemetry_list.serialize_json(
+            capo_securityhub.types.aws_ec2_vpn_connection_vgw_telemetry_list._serialize_json(
                 value["vgw_telemetry"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_json(value: AwsEc2VpnConnectionDetails) -> dict:
         import capo_securityhub.types.aws_ec2_vpn_connection_options_details
 
         out["Options"] = (
-            capo_securityhub.types.aws_ec2_vpn_connection_options_details.serialize_json(
+            capo_securityhub.types.aws_ec2_vpn_connection_options_details._serialize_json(
                 value["options"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_json(value: AwsEc2VpnConnectionDetails) -> dict:
         import capo_securityhub.types.aws_ec2_vpn_connection_routes_list
 
         out["Routes"] = (
-            capo_securityhub.types.aws_ec2_vpn_connection_routes_list.serialize_json(
+            capo_securityhub.types.aws_ec2_vpn_connection_routes_list._serialize_json(
                 value["routes"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_json(value: AwsEc2VpnConnectionDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2VpnConnectionDetails:
+def _deserialize_json(data: dict) -> AwsEc2VpnConnectionDetails:
     out: AwsEc2VpnConnectionDetails = {}  # type: ignore[typeddict-item]
     if data.get("VpnConnectionId") is not None:
         out["vpn_connection_id"] = data["VpnConnectionId"]
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> AwsEc2VpnConnectionDetails:
         import capo_securityhub.types.aws_ec2_vpn_connection_vgw_telemetry_list
 
         out["vgw_telemetry"] = (
-            capo_securityhub.types.aws_ec2_vpn_connection_vgw_telemetry_list.deserialize_json(
+            capo_securityhub.types.aws_ec2_vpn_connection_vgw_telemetry_list._deserialize_json(
                 data["VgwTelemetry"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_json(data: dict) -> AwsEc2VpnConnectionDetails:
         import capo_securityhub.types.aws_ec2_vpn_connection_options_details
 
         out["options"] = (
-            capo_securityhub.types.aws_ec2_vpn_connection_options_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_vpn_connection_options_details._deserialize_json(
                 data["Options"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_json(data: dict) -> AwsEc2VpnConnectionDetails:
         import capo_securityhub.types.aws_ec2_vpn_connection_routes_list
 
         out["routes"] = (
-            capo_securityhub.types.aws_ec2_vpn_connection_routes_list.deserialize_json(
+            capo_securityhub.types.aws_ec2_vpn_connection_routes_list._deserialize_json(
                 data["Routes"]
             )
         )

@@ -21,14 +21,14 @@ class GetCapacityManagerMetricDimensionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetCapacityManagerMetricDimensionsResult:
+def _deserialize_ec2_query(el: Element) -> GetCapacityManagerMetricDimensionsResult:
     out: GetCapacityManagerMetricDimensionsResult = {}  # type: ignore[typeddict-item]
     child_metric_dimension_results = el.find("metricDimensionResultSet")
     if child_metric_dimension_results is not None:
         import capo_ec2.types.metric_dimension_result_set
 
         out["metric_dimension_results"] = (
-            capo_ec2.types.metric_dimension_result_set.deserialize_ec2_query(
+            capo_ec2.types.metric_dimension_result_set._deserialize_ec2_query(
                 child_metric_dimension_results
             )
         )

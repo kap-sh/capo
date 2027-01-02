@@ -24,7 +24,7 @@ AssociationConfigurationData: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociationConfigurationData) -> dict:
+def _serialize_json(value: AssociationConfigurationData) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AssociationConfigurationData: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_json(value: AssociationConfigurationData) -> dict:
         import capo_qconnect.types.knowledge_base_association_configuration_data
 
         return {
-            "knowledgeBaseAssociationConfigurationData": capo_qconnect.types.knowledge_base_association_configuration_data.serialize_json(
+            "knowledgeBaseAssociationConfigurationData": capo_qconnect.types.knowledge_base_association_configuration_data._serialize_json(
                 value["knowledgeBaseAssociationConfigurationData"]
             )
         }
@@ -41,12 +41,12 @@ def serialize_json(value: AssociationConfigurationData) -> dict:
         raise SerializationError("AssociationConfigurationData: no variant present")
 
 
-def deserialize_json(data: dict) -> AssociationConfigurationData:
+def _deserialize_json(data: dict) -> AssociationConfigurationData:
     if data.get("knowledgeBaseAssociationConfigurationData") is not None:
         import capo_qconnect.types.knowledge_base_association_configuration_data
 
         return {
-            "knowledgeBaseAssociationConfigurationData": capo_qconnect.types.knowledge_base_association_configuration_data.deserialize_json(
+            "knowledgeBaseAssociationConfigurationData": capo_qconnect.types.knowledge_base_association_configuration_data._deserialize_json(
                 data["knowledgeBaseAssociationConfigurationData"]
             )
         }

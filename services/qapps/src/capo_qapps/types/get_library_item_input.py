@@ -19,6 +19,6 @@ class GetLibraryItemInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLibraryItemInput) -> dict:
+def _serialize_json(value: GetLibraryItemInput) -> dict:
     out: dict = {}
     return out

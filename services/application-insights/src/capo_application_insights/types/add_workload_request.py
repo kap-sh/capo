@@ -24,14 +24,14 @@ class AddWorkloadRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddWorkloadRequest) -> dict:
+def _serialize_aws_json_1_1(value: AddWorkloadRequest) -> dict:
     out: dict = {}
     out["ResourceGroupName"] = value["resource_group_name"]
     out["ComponentName"] = value["component_name"]
     import capo_application_insights.types.workload_configuration
 
     out["WorkloadConfiguration"] = (
-        capo_application_insights.types.workload_configuration.serialize_aws_json_1_1(
+        capo_application_insights.types.workload_configuration._serialize_aws_json_1_1(
             value["workload_configuration"]
         )
     )
@@ -39,14 +39,14 @@ def serialize_aws_json_1_1(value: AddWorkloadRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AddWorkloadRequest) -> dict:
+def _serialize_cbor(value: AddWorkloadRequest) -> dict:
     out: dict = {}
     out["ResourceGroupName"] = value["resource_group_name"]
     out["ComponentName"] = value["component_name"]
     import capo_application_insights.types.workload_configuration
 
     out["WorkloadConfiguration"] = (
-        capo_application_insights.types.workload_configuration.serialize_cbor(
+        capo_application_insights.types.workload_configuration._serialize_cbor(
             value["workload_configuration"]
         )
     )

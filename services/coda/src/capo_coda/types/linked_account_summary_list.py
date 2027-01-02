@@ -11,7 +11,7 @@ LinkedAccountSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> LinkedAccountSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> LinkedAccountSummaryList:
     import capo_coda.types.linked_account_summary
 
     out: LinkedAccountSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_0(data: list) -> LinkedAccountSummaryList:
         if item is None:
             continue
         out.append(
-            capo_coda.types.linked_account_summary.deserialize_aws_json_1_0(item)
+            capo_coda.types.linked_account_summary._deserialize_aws_json_1_0(item)
         )
     return out

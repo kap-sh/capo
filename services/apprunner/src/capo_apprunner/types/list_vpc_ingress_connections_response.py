@@ -17,13 +17,13 @@ class ListVpcIngressConnectionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListVpcIngressConnectionsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListVpcIngressConnectionsResponse:
     out: ListVpcIngressConnectionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("VpcIngressConnectionSummaryList") is not None:
         import capo_apprunner.types.vpc_ingress_connection_summary_list
 
         out["vpc_ingress_connection_summary_list"] = (
-            capo_apprunner.types.vpc_ingress_connection_summary_list.deserialize_aws_json_1_0(
+            capo_apprunner.types.vpc_ingress_connection_summary_list._deserialize_aws_json_1_0(
                 data["VpcIngressConnectionSummaryList"]
             )
         )

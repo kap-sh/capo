@@ -24,7 +24,7 @@ class CreateUserResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateUserResult:
+def _deserialize_json(data: dict) -> CreateUserResult:
     out: CreateUserResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]

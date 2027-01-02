@@ -18,7 +18,7 @@ class EnableIpamInternetRegistryAssociationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> EnableIpamInternetRegistryAssociationResult:
+def _deserialize_ec2_query(el: Element) -> EnableIpamInternetRegistryAssociationResult:
     out: EnableIpamInternetRegistryAssociationResult = {}  # type: ignore[typeddict-item]
     child_ipam_internet_registry_association = el.find(
         "ipamInternetRegistryAssociation"
@@ -27,7 +27,7 @@ def deserialize_ec2_query(el: Element) -> EnableIpamInternetRegistryAssociationR
         import capo_ec2.types.ipam_internet_registry_association
 
         out["ipam_internet_registry_association"] = (
-            capo_ec2.types.ipam_internet_registry_association.deserialize_ec2_query(
+            capo_ec2.types.ipam_internet_registry_association._deserialize_ec2_query(
                 child_ipam_internet_registry_association
             )
         )

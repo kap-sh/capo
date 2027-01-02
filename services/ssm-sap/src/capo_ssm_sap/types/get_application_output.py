@@ -17,16 +17,16 @@ class GetApplicationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetApplicationOutput:
+def _deserialize_json(data: dict) -> GetApplicationOutput:
     out: GetApplicationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Application") is not None:
         import capo_ssm_sap.types.application
 
-        out["application"] = capo_ssm_sap.types.application.deserialize_json(
+        out["application"] = capo_ssm_sap.types.application._deserialize_json(
             data["Application"]
         )
     if data.get("Tags") is not None:
         import capo_ssm_sap.types.tag_map
 
-        out["tags"] = capo_ssm_sap.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_ssm_sap.types.tag_map._deserialize_json(data["Tags"])
     return out

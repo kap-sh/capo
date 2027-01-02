@@ -26,19 +26,19 @@ class ImportSourceCredentialsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportSourceCredentialsInput) -> dict:
+def _serialize_aws_json_1_1(value: ImportSourceCredentialsInput) -> dict:
     out: dict = {}
     if "username" in value:
         out["username"] = value["username"]
     out["token"] = value["token"]
     import capo_codebuild.types.server_type
 
-    out["serverType"] = capo_codebuild.types.server_type.serialize_aws_json_1_1(
+    out["serverType"] = capo_codebuild.types.server_type._serialize_aws_json_1_1(
         value["server_type"]
     )
     import capo_codebuild.types.auth_type
 
-    out["authType"] = capo_codebuild.types.auth_type.serialize_aws_json_1_1(
+    out["authType"] = capo_codebuild.types.auth_type._serialize_aws_json_1_1(
         value["auth_type"]
     )
     if "should_overwrite" in value:
@@ -47,25 +47,25 @@ def serialize_aws_json_1_1(value: ImportSourceCredentialsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ImportSourceCredentialsInput) -> dict:
+def _serialize_cbor(value: ImportSourceCredentialsInput) -> dict:
     out: dict = {}
     if "username" in value:
         out["username"] = value["username"]
     out["token"] = value["token"]
     import capo_codebuild.types.server_type
 
-    out["serverType"] = capo_codebuild.types.server_type.serialize_cbor(
+    out["serverType"] = capo_codebuild.types.server_type._serialize_cbor(
         value["server_type"]
     )
     import capo_codebuild.types.auth_type
 
-    out["authType"] = capo_codebuild.types.auth_type.serialize_cbor(value["auth_type"])
+    out["authType"] = capo_codebuild.types.auth_type._serialize_cbor(value["auth_type"])
     if "should_overwrite" in value:
         out["shouldOverwrite"] = value["should_overwrite"]
     return out
 
 
-def redact_sensitive(value: ImportSourceCredentialsInput) -> dict[str, Any]:
+def _redact_sensitive(value: ImportSourceCredentialsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "token" in value:
         out["token"] = "*** Sensitive Data Redacted ***"

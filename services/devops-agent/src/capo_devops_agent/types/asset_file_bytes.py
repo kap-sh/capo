@@ -8,9 +8,9 @@ AssetFileBytes: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetFileBytes) -> str:
+def _serialize_json(value: AssetFileBytes) -> str:
     return base64.b64encode(value).decode("ascii")
 
 
-def deserialize_json(data: str) -> AssetFileBytes:
+def _deserialize_json(data: str) -> AssetFileBytes:
     return base64.b64decode(data)

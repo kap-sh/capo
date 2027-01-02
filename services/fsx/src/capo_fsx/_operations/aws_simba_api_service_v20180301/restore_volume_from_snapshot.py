@@ -34,15 +34,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequest":
-            raise capo_fsx.errors.bad_request.BadRequest.from_aws_json_1_1(
+            raise capo_fsx.errors.bad_request.BadRequest._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_fsx.errors.internal_server_error.InternalServerError.from_aws_json_1_1(
+            raise capo_fsx.errors.internal_server_error.InternalServerError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "VolumeNotFound":
-            raise capo_fsx.errors.volume_not_found.VolumeNotFound.from_aws_json_1_1(
+            raise capo_fsx.errors.volume_not_found.VolumeNotFound._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -52,7 +52,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_fsx.types.restore_volume_from_snapshot_response.RestoreVolumeFromSnapshotResponse:
-    out: capo_fsx.types.restore_volume_from_snapshot_response.RestoreVolumeFromSnapshotResponse = capo_fsx.types.restore_volume_from_snapshot_response.deserialize_aws_json_1_1(
+    out: capo_fsx.types.restore_volume_from_snapshot_response.RestoreVolumeFromSnapshotResponse = capo_fsx.types.restore_volume_from_snapshot_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -61,7 +61,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_fsx.types.restore_volume_from_snapshot_response.RestoreVolumeFromSnapshotResponse:
-    out: capo_fsx.types.restore_volume_from_snapshot_response.RestoreVolumeFromSnapshotResponse = capo_fsx.types.restore_volume_from_snapshot_response.deserialize_aws_json_1_1(
+    out: capo_fsx.types.restore_volume_from_snapshot_response.RestoreVolumeFromSnapshotResponse = capo_fsx.types.restore_volume_from_snapshot_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -112,7 +112,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSSimbaAPIService_v20180301.RestoreVolumeFromSnapshot"
     body: bytes | None = json.dumps(
-        capo_fsx.types.restore_volume_from_snapshot_request.serialize_aws_json_1_1(
+        capo_fsx.types.restore_volume_from_snapshot_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

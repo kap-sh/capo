@@ -21,13 +21,13 @@ class IoTJobExecutionsRolloutConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IoTJobExecutionsRolloutConfig) -> dict:
+def _serialize_json(value: IoTJobExecutionsRolloutConfig) -> dict:
     out: dict = {}
     if "exponential_rate" in value:
         import capo_greengrassv2.types.io_t_job_exponential_rollout_rate
 
         out["exponentialRate"] = (
-            capo_greengrassv2.types.io_t_job_exponential_rollout_rate.serialize_json(
+            capo_greengrassv2.types.io_t_job_exponential_rollout_rate._serialize_json(
                 value["exponential_rate"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_json(value: IoTJobExecutionsRolloutConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IoTJobExecutionsRolloutConfig:
+def _deserialize_json(data: dict) -> IoTJobExecutionsRolloutConfig:
     out: IoTJobExecutionsRolloutConfig = {}  # type: ignore[typeddict-item]
     if data.get("exponentialRate") is not None:
         import capo_greengrassv2.types.io_t_job_exponential_rollout_rate
 
         out["exponential_rate"] = (
-            capo_greengrassv2.types.io_t_job_exponential_rollout_rate.deserialize_json(
+            capo_greengrassv2.types.io_t_job_exponential_rollout_rate._deserialize_json(
                 data["exponentialRate"]
             )
         )

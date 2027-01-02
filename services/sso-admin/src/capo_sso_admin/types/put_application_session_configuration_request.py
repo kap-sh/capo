@@ -19,14 +19,14 @@ class PutApplicationSessionConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutApplicationSessionConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutApplicationSessionConfigurationRequest) -> dict:
     out: dict = {}
     out["ApplicationArn"] = value["application_arn"]
     if "user_background_session_application_status" in value:
         import capo_sso_admin.types.user_background_session_application_status
 
         out["UserBackgroundSessionApplicationStatus"] = (
-            capo_sso_admin.types.user_background_session_application_status.serialize_aws_json_1_1(
+            capo_sso_admin.types.user_background_session_application_status._serialize_aws_json_1_1(
                 value["user_background_session_application_status"]
             )
         )

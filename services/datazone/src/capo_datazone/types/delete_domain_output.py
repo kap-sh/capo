@@ -14,12 +14,12 @@ class DeleteDomainOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteDomainOutput:
+def _deserialize_json(data: dict) -> DeleteDomainOutput:
     out: DeleteDomainOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_datazone.types.domain_status
 
-        out["status"] = capo_datazone.types.domain_status.deserialize_json(
+        out["status"] = capo_datazone.types.domain_status._deserialize_json(
             data["status"]
         )
     else:

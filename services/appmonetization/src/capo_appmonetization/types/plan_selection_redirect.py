@@ -20,7 +20,7 @@ class PlanSelectionRedirect(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PlanSelectionRedirect:
+def _deserialize_json(data: dict) -> PlanSelectionRedirect:
     out: PlanSelectionRedirect = {}  # type: ignore[typeddict-item]
     if data.get("pricingUrl") is not None:
         out["pricing_url"] = data["pricingUrl"]
@@ -31,13 +31,13 @@ def deserialize_json(data: dict) -> PlanSelectionRedirect:
     if data.get("expiresAt") is not None:
         import capo_appmonetization.types.timestamp
 
-        out["expires_at"] = capo_appmonetization.types.timestamp.deserialize_json(
+        out["expires_at"] = capo_appmonetization.types.timestamp._deserialize_json(
             data["expiresAt"]
         )
     return out
 
 
-def redact_sensitive(value: PlanSelectionRedirect) -> dict[str, Any]:
+def _redact_sensitive(value: PlanSelectionRedirect) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pricing_url" in value:
         out["pricing_url"] = "*** Sensitive Data Redacted ***"

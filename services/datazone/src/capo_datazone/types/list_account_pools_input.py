@@ -31,12 +31,12 @@ class ListAccountPoolsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAccountPoolsInput) -> dict:
+def _serialize_json(value: ListAccountPoolsInput) -> dict:
     out: dict = {}
     return out
 
 
-def redact_sensitive(value: ListAccountPoolsInput) -> dict[str, Any]:
+def _redact_sensitive(value: ListAccountPoolsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

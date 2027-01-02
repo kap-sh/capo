@@ -20,6 +20,6 @@ class DescribeStandardsControlsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeStandardsControlsRequest) -> dict:
+def _serialize_json(value: DescribeStandardsControlsRequest) -> dict:
     out: dict = {}
     return out

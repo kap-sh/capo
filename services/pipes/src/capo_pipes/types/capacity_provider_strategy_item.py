@@ -20,7 +20,7 @@ class CapacityProviderStrategyItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityProviderStrategyItem) -> dict:
+def _serialize_json(value: CapacityProviderStrategyItem) -> dict:
     out: dict = {}
     out["capacityProvider"] = value["capacity_provider"]
     out["weight"] = value.get("weight", 0)
@@ -28,7 +28,7 @@ def serialize_json(value: CapacityProviderStrategyItem) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CapacityProviderStrategyItem:
+def _deserialize_json(data: dict) -> CapacityProviderStrategyItem:
     out: CapacityProviderStrategyItem = {}  # type: ignore[typeddict-item]
     if data.get("capacityProvider") is not None:
         out["capacity_provider"] = data["capacityProvider"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> CapacityProviderStrategyItem:
     return out
 
 
-def redact_sensitive(value: CapacityProviderStrategyItem) -> dict[str, Any]:
+def _redact_sensitive(value: CapacityProviderStrategyItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "capacity_provider" in value:
         out["capacity_provider"] = "*** Sensitive Data Redacted ***"

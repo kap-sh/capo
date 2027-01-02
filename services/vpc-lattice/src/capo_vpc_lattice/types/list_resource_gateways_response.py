@@ -19,12 +19,12 @@ class ListResourceGatewaysResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListResourceGatewaysResponse:
+def _deserialize_json(data: dict) -> ListResourceGatewaysResponse:
     out: ListResourceGatewaysResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_vpc_lattice.types.resource_gateway_list
 
-        out["items"] = capo_vpc_lattice.types.resource_gateway_list.deserialize_json(
+        out["items"] = capo_vpc_lattice.types.resource_gateway_list._deserialize_json(
             data["items"]
         )
     if data.get("nextToken") is not None:

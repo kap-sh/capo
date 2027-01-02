@@ -19,14 +19,14 @@ class AwsEcsTaskDefinitionContainerDefinitionsFirelensConfigurationDetails(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsEcsTaskDefinitionContainerDefinitionsFirelensConfigurationDetails,
 ) -> dict:
     out: dict = {}
     if "options" in value:
         import capo_securityhub.types.field_map
 
-        out["Options"] = capo_securityhub.types.field_map.serialize_json(
+        out["Options"] = capo_securityhub.types.field_map._serialize_json(
             value["options"]
         )
     if "type" in value:
@@ -34,14 +34,14 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsEcsTaskDefinitionContainerDefinitionsFirelensConfigurationDetails:
     out: AwsEcsTaskDefinitionContainerDefinitionsFirelensConfigurationDetails = {}  # type: ignore[typeddict-item]
     if data.get("Options") is not None:
         import capo_securityhub.types.field_map
 
-        out["options"] = capo_securityhub.types.field_map.deserialize_json(
+        out["options"] = capo_securityhub.types.field_map._deserialize_json(
             data["Options"]
         )
     if data.get("Type") is not None:

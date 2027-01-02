@@ -14,23 +14,23 @@ class BatchGetInvoiceProfileResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BatchGetInvoiceProfileResponse:
+def _deserialize_aws_json_1_0(data: dict) -> BatchGetInvoiceProfileResponse:
     out: BatchGetInvoiceProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("Profiles") is not None:
         import capo_invoicing.types.profile_list
 
-        out["profiles"] = capo_invoicing.types.profile_list.deserialize_aws_json_1_0(
+        out["profiles"] = capo_invoicing.types.profile_list._deserialize_aws_json_1_0(
             data["Profiles"]
         )
     return out
 
 
-def redact_sensitive(value: BatchGetInvoiceProfileResponse) -> dict[str, Any]:
+def _redact_sensitive(value: BatchGetInvoiceProfileResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "profiles" in value:
         import capo_invoicing.types.profile_list
 
-        out["profiles"] = capo_invoicing.types.profile_list.redact_sensitive(
+        out["profiles"] = capo_invoicing.types.profile_list._redact_sensitive(
             value["profiles"]
         )
     return out

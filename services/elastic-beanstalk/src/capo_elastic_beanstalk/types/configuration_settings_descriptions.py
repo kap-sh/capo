@@ -18,14 +18,14 @@ class ConfigurationSettingsDescriptions(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ConfigurationSettingsDescriptions:
+def _deserialize_query(el: Element) -> ConfigurationSettingsDescriptions:
     out: ConfigurationSettingsDescriptions = {}  # type: ignore[typeddict-item]
     child_configuration_settings = el.find("ConfigurationSettings")
     if child_configuration_settings is not None:
         import capo_elastic_beanstalk.types.configuration_settings_description_list
 
         out["configuration_settings"] = (
-            capo_elastic_beanstalk.types.configuration_settings_description_list.deserialize_query(
+            capo_elastic_beanstalk.types.configuration_settings_description_list._deserialize_query(
                 child_configuration_settings
             )
         )

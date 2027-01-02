@@ -26,7 +26,9 @@ class DeleteDirectConnectGatewayAssociationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteDirectConnectGatewayAssociationRequest) -> dict:
+def _serialize_aws_json_1_1(
+    value: DeleteDirectConnectGatewayAssociationRequest,
+) -> dict:
     out: dict = {}
     if "association_id" in value:
         out["associationId"] = value["association_id"]
@@ -38,7 +40,7 @@ def serialize_aws_json_1_1(value: DeleteDirectConnectGatewayAssociationRequest) 
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteDirectConnectGatewayAssociationRequest) -> dict:
+def _serialize_cbor(value: DeleteDirectConnectGatewayAssociationRequest) -> dict:
     out: dict = {}
     if "association_id" in value:
         out["associationId"] = value["association_id"]

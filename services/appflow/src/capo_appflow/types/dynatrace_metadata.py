@@ -8,6 +8,6 @@ class DynatraceMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DynatraceMetadata:
+def _deserialize_json(data: dict) -> DynatraceMetadata:
     out: DynatraceMetadata = {}  # type: ignore[typeddict-item]
     return out

@@ -25,7 +25,7 @@ DiffieHellmanDerivationData: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DiffieHellmanDerivationData) -> dict:
+def _serialize_json(value: DiffieHellmanDerivationData) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DiffieHellmanDerivationData: cannot serialize unknown variant {value['$unknown']['name']!r}"

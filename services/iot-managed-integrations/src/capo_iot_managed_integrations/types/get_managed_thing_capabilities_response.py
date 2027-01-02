@@ -26,7 +26,7 @@ class GetManagedThingCapabilitiesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetManagedThingCapabilitiesResponse:
+def _deserialize_json(data: dict) -> GetManagedThingCapabilitiesResponse:
     out: GetManagedThingCapabilitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ManagedThingId") is not None:
         out["managed_thing_id"] = data["ManagedThingId"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> GetManagedThingCapabilitiesResponse:
         import capo_iot_managed_integrations.types.capability_report
 
         out["capability_report"] = (
-            capo_iot_managed_integrations.types.capability_report.deserialize_json(
+            capo_iot_managed_integrations.types.capability_report._deserialize_json(
                 data["CapabilityReport"]
             )
         )

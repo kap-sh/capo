@@ -21,14 +21,14 @@ class FailedQueuedPurchaseDeletion(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> FailedQueuedPurchaseDeletion:
+def _deserialize_ec2_query(el: Element) -> FailedQueuedPurchaseDeletion:
     out: FailedQueuedPurchaseDeletion = {}  # type: ignore[typeddict-item]
     child_error = el.find("error")
     if child_error is not None:
         import capo_ec2.types.delete_queued_reserved_instances_error
 
         out["error"] = (
-            capo_ec2.types.delete_queued_reserved_instances_error.deserialize_ec2_query(
+            capo_ec2.types.delete_queued_reserved_instances_error._deserialize_ec2_query(
                 child_error
             )
         )

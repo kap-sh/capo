@@ -21,7 +21,7 @@ class RecommendationSource(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RecommendationSource:
+def _deserialize_aws_json_1_0(data: dict) -> RecommendationSource:
     out: RecommendationSource = {}  # type: ignore[typeddict-item]
     if data.get("recommendationSourceArn") is not None:
         out["recommendation_source_arn"] = data["recommendationSourceArn"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendationSource:
         import capo_compute_optimizer.types.recommendation_source_type
 
         out["recommendation_source_type"] = (
-            capo_compute_optimizer.types.recommendation_source_type.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.recommendation_source_type._deserialize_aws_json_1_0(
                 data["recommendationSourceType"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendationSource:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RecommendationSource:
+def _deserialize_cbor(data: dict) -> RecommendationSource:
     out: RecommendationSource = {}  # type: ignore[typeddict-item]
     if data.get("recommendationSourceArn") is not None:
         out["recommendation_source_arn"] = data["recommendationSourceArn"]
@@ -45,7 +45,7 @@ def deserialize_cbor(data: dict) -> RecommendationSource:
         import capo_compute_optimizer.types.recommendation_source_type
 
         out["recommendation_source_type"] = (
-            capo_compute_optimizer.types.recommendation_source_type.deserialize_cbor(
+            capo_compute_optimizer.types.recommendation_source_type._deserialize_cbor(
                 data["recommendationSourceType"]
             )
         )

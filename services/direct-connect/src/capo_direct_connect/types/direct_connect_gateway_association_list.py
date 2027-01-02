@@ -11,7 +11,7 @@ DirectConnectGatewayAssociationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DirectConnectGatewayAssociationList:
+def _deserialize_aws_json_1_1(data: list) -> DirectConnectGatewayAssociationList:
     import capo_direct_connect.types.direct_connect_gateway_association
 
     out: DirectConnectGatewayAssociationList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> DirectConnectGatewayAssociationList:
         if item is None:
             continue
         out.append(
-            capo_direct_connect.types.direct_connect_gateway_association.deserialize_aws_json_1_1(
+            capo_direct_connect.types.direct_connect_gateway_association._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> DirectConnectGatewayAssociationList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> DirectConnectGatewayAssociationList:
+def _deserialize_cbor(data: list) -> DirectConnectGatewayAssociationList:
     import capo_direct_connect.types.direct_connect_gateway_association
 
     out: DirectConnectGatewayAssociationList = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> DirectConnectGatewayAssociationList:
         if item is None:
             continue
         out.append(
-            capo_direct_connect.types.direct_connect_gateway_association.deserialize_cbor(
+            capo_direct_connect.types.direct_connect_gateway_association._deserialize_cbor(
                 item
             )
         )

@@ -17,7 +17,7 @@ class FrontOfQueueJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FrontOfQueueJobSummary:
+def _deserialize_json(data: dict) -> FrontOfQueueJobSummary:
     out: FrontOfQueueJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:
         out["job_arn"] = data["jobArn"]

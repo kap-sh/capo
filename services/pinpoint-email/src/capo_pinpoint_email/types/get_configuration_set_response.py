@@ -39,7 +39,7 @@ class GetConfigurationSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetConfigurationSetResponse:
+def _deserialize_json(data: dict) -> GetConfigurationSetResponse:
     out: GetConfigurationSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationSetName") is not None:
         out["configuration_set_name"] = data["ConfigurationSetName"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> GetConfigurationSetResponse:
         import capo_pinpoint_email.types.tracking_options
 
         out["tracking_options"] = (
-            capo_pinpoint_email.types.tracking_options.deserialize_json(
+            capo_pinpoint_email.types.tracking_options._deserialize_json(
                 data["TrackingOptions"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> GetConfigurationSetResponse:
         import capo_pinpoint_email.types.delivery_options
 
         out["delivery_options"] = (
-            capo_pinpoint_email.types.delivery_options.deserialize_json(
+            capo_pinpoint_email.types.delivery_options._deserialize_json(
                 data["DeliveryOptions"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> GetConfigurationSetResponse:
         import capo_pinpoint_email.types.reputation_options
 
         out["reputation_options"] = (
-            capo_pinpoint_email.types.reputation_options.deserialize_json(
+            capo_pinpoint_email.types.reputation_options._deserialize_json(
                 data["ReputationOptions"]
             )
         )
@@ -71,12 +71,12 @@ def deserialize_json(data: dict) -> GetConfigurationSetResponse:
         import capo_pinpoint_email.types.sending_options
 
         out["sending_options"] = (
-            capo_pinpoint_email.types.sending_options.deserialize_json(
+            capo_pinpoint_email.types.sending_options._deserialize_json(
                 data["SendingOptions"]
             )
         )
     if data.get("Tags") is not None:
         import capo_pinpoint_email.types.tag_list
 
-        out["tags"] = capo_pinpoint_email.types.tag_list.deserialize_json(data["Tags"])
+        out["tags"] = capo_pinpoint_email.types.tag_list._deserialize_json(data["Tags"])
     return out

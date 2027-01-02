@@ -20,7 +20,7 @@ class DeactivateEvaluationFormRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeactivateEvaluationFormRequest) -> dict:
+def _serialize_json(value: DeactivateEvaluationFormRequest) -> dict:
     out: dict = {}
     out["EvaluationFormVersion"] = value["evaluation_form_version"]
     return out

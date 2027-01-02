@@ -14,14 +14,14 @@ class SelectedStep(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SelectedStep) -> dict:
+def _serialize_aws_json_1_1(value: SelectedStep) -> dict:
     out: dict = {}
     if "step_name" in value:
         out["StepName"] = value["step_name"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SelectedStep:
+def _deserialize_aws_json_1_1(data: dict) -> SelectedStep:
     out: SelectedStep = {}  # type: ignore[typeddict-item]
     if data.get("StepName") is not None:
         out["step_name"] = data["StepName"]

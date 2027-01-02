@@ -30,12 +30,12 @@ SubscribedListingItem: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SubscribedListingItem:
+def _deserialize_json(data: dict) -> SubscribedListingItem:
     if data.get("assetListing") is not None:
         import capo_datazone.types.subscribed_asset_listing
 
         return {
-            "assetListing": capo_datazone.types.subscribed_asset_listing.deserialize_json(
+            "assetListing": capo_datazone.types.subscribed_asset_listing._deserialize_json(
                 data["assetListing"]
             )
         }
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> SubscribedListingItem:
         import capo_datazone.types.subscribed_product_listing
 
         return {
-            "productListing": capo_datazone.types.subscribed_product_listing.deserialize_json(
+            "productListing": capo_datazone.types.subscribed_product_listing._deserialize_json(
                 data["productListing"]
             )
         }
@@ -56,13 +56,13 @@ def deserialize_json(data: dict) -> SubscribedListingItem:
         raise DeserializationError("SubscribedListingItem: no recognized variant key")
 
 
-def redact_sensitive(value: SubscribedListingItem) -> dict[str, Any]:
+def _redact_sensitive(value: SubscribedListingItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "assetListing" in value:
         import capo_datazone.types.subscribed_asset_listing
 
         out["assetListing"] = (
-            capo_datazone.types.subscribed_asset_listing.redact_sensitive(
+            capo_datazone.types.subscribed_asset_listing._redact_sensitive(
                 value["assetListing"]
             )
         )
@@ -70,7 +70,7 @@ def redact_sensitive(value: SubscribedListingItem) -> dict[str, Any]:
         import capo_datazone.types.subscribed_product_listing
 
         out["productListing"] = (
-            capo_datazone.types.subscribed_product_listing.redact_sensitive(
+            capo_datazone.types.subscribed_product_listing._redact_sensitive(
                 value["productListing"]
             )
         )

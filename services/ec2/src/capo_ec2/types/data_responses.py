@@ -11,19 +11,19 @@ DataResponses: TypeAlias = list["capo_ec2.types.data_response.DataResponse"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DataResponses:
+def _deserialize_ec2_query(el: Element) -> DataResponses:
     import capo_ec2.types.data_response
 
     out: DataResponses = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.data_response.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.data_response._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> DataResponses:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> DataResponses:
     import capo_ec2.types.data_response
 
     out: DataResponses = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.data_response.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.data_response._deserialize_ec2_query(child))
     return out

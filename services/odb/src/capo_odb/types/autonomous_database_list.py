@@ -11,7 +11,7 @@ AutonomousDatabaseList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> AutonomousDatabaseList:
+def _deserialize_aws_json_1_0(data: list) -> AutonomousDatabaseList:
     import capo_odb.types.autonomous_database_summary
 
     out: AutonomousDatabaseList = []
@@ -19,15 +19,15 @@ def deserialize_aws_json_1_0(data: list) -> AutonomousDatabaseList:
         if item is None:
             continue
         out.append(
-            capo_odb.types.autonomous_database_summary.deserialize_aws_json_1_0(item)
+            capo_odb.types.autonomous_database_summary._deserialize_aws_json_1_0(item)
         )
     return out
 
 
-def redact_sensitive(value: AutonomousDatabaseList) -> list[Any]:
+def _redact_sensitive(value: AutonomousDatabaseList) -> list[Any]:
     import capo_odb.types.autonomous_database_summary
 
     return [
-        capo_odb.types.autonomous_database_summary.redact_sensitive(item)
+        capo_odb.types.autonomous_database_summary._redact_sensitive(item)
         for item in value
     ]

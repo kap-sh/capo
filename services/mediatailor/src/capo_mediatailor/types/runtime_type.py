@@ -6,9 +6,9 @@ RuntimeType: TypeAlias = Literal["JSONATA",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuntimeType) -> str:
+def _serialize_json(value: RuntimeType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RuntimeType:
+def _deserialize_json(data: str) -> RuntimeType:
     return cast(RuntimeType, data)

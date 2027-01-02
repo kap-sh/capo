@@ -24,7 +24,7 @@ class SrtCallerRouterInputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SrtCallerRouterInputConfiguration) -> dict:
+def _serialize_json(value: SrtCallerRouterInputConfiguration) -> dict:
     out: dict = {}
     out["sourceAddress"] = value["source_address"]
     out["sourcePort"] = value["source_port"]
@@ -35,14 +35,14 @@ def serialize_json(value: SrtCallerRouterInputConfiguration) -> dict:
         import capo_mediaconnect.types.srt_decryption_configuration
 
         out["decryptionConfiguration"] = (
-            capo_mediaconnect.types.srt_decryption_configuration.serialize_json(
+            capo_mediaconnect.types.srt_decryption_configuration._serialize_json(
                 value["decryption_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SrtCallerRouterInputConfiguration:
+def _deserialize_json(data: dict) -> SrtCallerRouterInputConfiguration:
     out: SrtCallerRouterInputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("sourceAddress") is not None:
         out["source_address"] = data["sourceAddress"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> SrtCallerRouterInputConfiguration:
         import capo_mediaconnect.types.srt_decryption_configuration
 
         out["decryption_configuration"] = (
-            capo_mediaconnect.types.srt_decryption_configuration.deserialize_json(
+            capo_mediaconnect.types.srt_decryption_configuration._deserialize_json(
                 data["decryptionConfiguration"]
             )
         )

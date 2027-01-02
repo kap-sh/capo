@@ -34,13 +34,13 @@ class StartExportTaskInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartExportTaskInput) -> dict:
+def _serialize_json(value: StartExportTaskInput) -> dict:
     out: dict = {}
     out["graphIdentifier"] = value["graph_identifier"]
     out["roleArn"] = value["role_arn"]
     import capo_neptune_graph.types.export_format
 
-    out["format"] = capo_neptune_graph.types.export_format.serialize_json(
+    out["format"] = capo_neptune_graph.types.export_format._serialize_json(
         value["format"]
     )
     out["destination"] = value["destination"]
@@ -48,17 +48,17 @@ def serialize_json(value: StartExportTaskInput) -> dict:
     if "parquet_type" in value:
         import capo_neptune_graph.types.parquet_type
 
-        out["parquetType"] = capo_neptune_graph.types.parquet_type.serialize_json(
+        out["parquetType"] = capo_neptune_graph.types.parquet_type._serialize_json(
             value["parquet_type"]
         )
     if "export_filter" in value:
         import capo_neptune_graph.types.export_filter
 
-        out["exportFilter"] = capo_neptune_graph.types.export_filter.serialize_json(
+        out["exportFilter"] = capo_neptune_graph.types.export_filter._serialize_json(
             value["export_filter"]
         )
     if "tags" in value:
         import capo_neptune_graph.types.tag_map
 
-        out["tags"] = capo_neptune_graph.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_neptune_graph.types.tag_map._serialize_json(value["tags"])
     return out

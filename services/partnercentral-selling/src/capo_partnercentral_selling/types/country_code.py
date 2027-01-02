@@ -257,9 +257,9 @@ CountryCode: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CountryCode) -> str:
+def _serialize_aws_json_1_0(value: CountryCode) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> CountryCode:
+def _deserialize_aws_json_1_0(data: str) -> CountryCode:
     return cast(CountryCode, data)

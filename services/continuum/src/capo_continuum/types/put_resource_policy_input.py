@@ -24,7 +24,7 @@ class PutResourcePolicyInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutResourcePolicyInput) -> dict:
+def _serialize_json(value: PutResourcePolicyInput) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "policy" in value:
@@ -34,7 +34,7 @@ def serialize_json(value: PutResourcePolicyInput) -> dict:
     return out
 
 
-def redact_sensitive(value: PutResourcePolicyInput) -> dict[str, Any]:
+def _redact_sensitive(value: PutResourcePolicyInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "policy" in value:
         out["policy"] = "*** Sensitive Data Redacted ***"

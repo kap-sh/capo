@@ -14,12 +14,12 @@ class QueryTransformationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryTransformationConfiguration) -> dict:
+def _serialize_json(value: QueryTransformationConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent_runtime.types.query_transformation_type
 
     out["type"] = (
-        capo_bedrock_agent_runtime.types.query_transformation_type.serialize_json(
+        capo_bedrock_agent_runtime.types.query_transformation_type._serialize_json(
             value["type"]
         )
     )

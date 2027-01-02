@@ -23,13 +23,13 @@ class DatabaseS3DeliveryConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DatabaseS3DeliveryConfig:
+def _deserialize_json(data: dict) -> DatabaseS3DeliveryConfig:
     out: DatabaseS3DeliveryConfig = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_amplifygen3.types.database_s3_delivery_status
 
         out["status"] = (
-            capo_amplifygen3.types.database_s3_delivery_status.deserialize_json(
+            capo_amplifygen3.types.database_s3_delivery_status._deserialize_json(
                 data["Status"]
             )
         )

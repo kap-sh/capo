@@ -27,20 +27,20 @@ class DescribeLoadBalancersInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeLoadBalancersInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "load_balancer_arns" in value:
         import capo_elastic_load_balancing_v2.types.load_balancer_arns
 
-        capo_elastic_load_balancing_v2.types.load_balancer_arns.serialize_query(
+        capo_elastic_load_balancing_v2.types.load_balancer_arns._serialize_query(
             value["load_balancer_arns"], pairs, f"{key_prefix}LoadBalancerArns"
         )
     if "names" in value:
         import capo_elastic_load_balancing_v2.types.load_balancer_names
 
-        capo_elastic_load_balancing_v2.types.load_balancer_names.serialize_query(
+        capo_elastic_load_balancing_v2.types.load_balancer_names._serialize_query(
             value["names"], pairs, f"{key_prefix}Names"
         )
     if "marker" in value:

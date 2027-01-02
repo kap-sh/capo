@@ -143,7 +143,7 @@ class AsyncPricingClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncPricingClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -233,7 +233,7 @@ class AsyncPricingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeServices")
         )
         input_: capo_pricing.types.describe_services_request.DescribeServicesRequest = {}
@@ -335,7 +335,7 @@ class AsyncPricingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAttributeValues")
         )
         input_: capo_pricing.types.get_attribute_values_request.GetAttributeValuesRequest = {
@@ -421,7 +421,7 @@ class AsyncPricingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPriceListFileUrl")
         )
         input_: capo_pricing.types.get_price_list_file_url_request.GetPriceListFileUrlRequest = {
@@ -486,7 +486,7 @@ class AsyncPricingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProducts")
         )
         input_: capo_pricing.types.get_products_request.GetProductsRequest = {
@@ -589,7 +589,7 @@ class AsyncPricingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPriceLists")
         )
         input_: capo_pricing.types.list_price_lists_request.ListPriceListsRequest = {

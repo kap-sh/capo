@@ -24,6 +24,6 @@ class ListVirtualGatewaysInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListVirtualGatewaysInput) -> dict:
+def _serialize_json(value: ListVirtualGatewaysInput) -> dict:
     out: dict = {}
     return out

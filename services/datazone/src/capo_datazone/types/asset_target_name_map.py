@@ -16,7 +16,7 @@ class AssetTargetNameMap(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetTargetNameMap) -> dict:
+def _serialize_json(value: AssetTargetNameMap) -> dict:
     out: dict = {}
     out["assetId"] = value["asset_id"]
     out["targetName"] = value["target_name"]

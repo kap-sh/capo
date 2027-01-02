@@ -28,7 +28,7 @@ class TemplateVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TemplateVersionSummary:
+def _deserialize_json(data: dict) -> TemplateVersionSummary:
     out: TemplateVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -37,13 +37,13 @@ def deserialize_json(data: dict) -> TemplateVersionSummary:
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["created_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["created_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("Status") is not None:
         import capo_quicksight.types.resource_status
 
-        out["status"] = capo_quicksight.types.resource_status.deserialize_json(
+        out["status"] = capo_quicksight.types.resource_status._deserialize_json(
             data["Status"]
         )
     if data.get("Description") is not None:

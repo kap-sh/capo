@@ -7,5 +7,5 @@ LogType: TypeAlias = Literal["CLOUDWATCH",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> LogType:
+def _deserialize_json(data: str) -> LogType:
     return cast(LogType, data)

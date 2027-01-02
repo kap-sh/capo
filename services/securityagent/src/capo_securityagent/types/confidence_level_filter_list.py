@@ -11,21 +11,21 @@ ConfidenceLevelFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfidenceLevelFilterList) -> list:
+def _serialize_json(value: ConfidenceLevelFilterList) -> list:
     import capo_securityagent.types.confidence_level
 
     out: list = []
     for item in value:
-        out.append(capo_securityagent.types.confidence_level.serialize_json(item))
+        out.append(capo_securityagent.types.confidence_level._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ConfidenceLevelFilterList:
+def _deserialize_json(data: list) -> ConfidenceLevelFilterList:
     import capo_securityagent.types.confidence_level
 
     out: ConfidenceLevelFilterList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityagent.types.confidence_level.deserialize_json(item))
+        out.append(capo_securityagent.types.confidence_level._deserialize_json(item))
     return out

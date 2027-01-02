@@ -24,7 +24,7 @@ class InferenceComponentContainerSpecificationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> InferenceComponentContainerSpecificationSummary:
     out: InferenceComponentContainerSpecificationSummary = {}  # type: ignore[typeddict-item]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(
         import capo_sagemaker.types.deployed_image
 
         out["deployed_image"] = (
-            capo_sagemaker.types.deployed_image.deserialize_aws_json_1_1(
+            capo_sagemaker.types.deployed_image._deserialize_aws_json_1_1(
                 data["DeployedImage"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(
         import capo_sagemaker.types.environment_map
 
         out["environment"] = (
-            capo_sagemaker.types.environment_map.deserialize_aws_json_1_1(
+            capo_sagemaker.types.environment_map._deserialize_aws_json_1_1(
                 data["Environment"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(
         import capo_sagemaker.types.container_metrics_config
 
         out["container_metrics_config"] = (
-            capo_sagemaker.types.container_metrics_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.container_metrics_config._deserialize_aws_json_1_1(
                 data["ContainerMetricsConfig"]
             )
         )

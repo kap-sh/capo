@@ -25,7 +25,7 @@ class DescribeExportTasksRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeExportTasksRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeExportTasksRequest) -> dict:
     out: dict = {}
     if "task_id" in value:
         out["taskId"] = value["task_id"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: DescribeExportTasksRequest) -> dict:
         import capo_cloudwatch_logs.types.export_task_status_code
 
         out["statusCode"] = (
-            capo_cloudwatch_logs.types.export_task_status_code.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.export_task_status_code._serialize_aws_json_1_1(
                 value["status_code"]
             )
         )

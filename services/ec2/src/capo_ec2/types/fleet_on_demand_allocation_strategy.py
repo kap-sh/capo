@@ -11,19 +11,19 @@ FleetOnDemandAllocationStrategy: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def to_ec2_query_text(value: FleetOnDemandAllocationStrategy) -> str:
+def _to_ec2_query_text(value: FleetOnDemandAllocationStrategy) -> str:
     return value
 
 
-def from_ec2_query_text(text: str) -> FleetOnDemandAllocationStrategy:
+def _from_ec2_query_text(text: str) -> FleetOnDemandAllocationStrategy:
     return cast(FleetOnDemandAllocationStrategy, text)
 
 
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: FleetOnDemandAllocationStrategy, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_ec2_query_text(value)))
+    pairs.append((prefix, _to_ec2_query_text(value)))
 
 
-def deserialize_ec2_query(el: Element) -> FleetOnDemandAllocationStrategy:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> FleetOnDemandAllocationStrategy:
+    return _from_ec2_query_text(el.text or "")

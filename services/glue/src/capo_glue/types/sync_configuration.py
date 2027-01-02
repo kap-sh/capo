@@ -24,14 +24,14 @@ class SyncConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SyncConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SyncConfiguration) -> dict:
     out: dict = {}
     out["RoleArn"] = value["role_arn"]
     if "assets_sync_configuration" in value:
         import capo_glue.types.assets_sync_configuration
 
         out["AssetsSyncConfiguration"] = (
-            capo_glue.types.assets_sync_configuration.serialize_aws_json_1_1(
+            capo_glue.types.assets_sync_configuration._serialize_aws_json_1_1(
                 value["assets_sync_configuration"]
             )
         )
@@ -39,14 +39,14 @@ def serialize_aws_json_1_1(value: SyncConfiguration) -> dict:
         import capo_glue.types.lineage_sync_configuration
 
         out["LineageSyncConfiguration"] = (
-            capo_glue.types.lineage_sync_configuration.serialize_aws_json_1_1(
+            capo_glue.types.lineage_sync_configuration._serialize_aws_json_1_1(
                 value["lineage_sync_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SyncConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> SyncConfiguration:
     out: SyncConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("RoleArn") is not None:
         out["role_arn"] = data["RoleArn"]
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> SyncConfiguration:
         import capo_glue.types.assets_sync_configuration
 
         out["assets_sync_configuration"] = (
-            capo_glue.types.assets_sync_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.assets_sync_configuration._deserialize_aws_json_1_1(
                 data["AssetsSyncConfiguration"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> SyncConfiguration:
         import capo_glue.types.lineage_sync_configuration
 
         out["lineage_sync_configuration"] = (
-            capo_glue.types.lineage_sync_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.lineage_sync_configuration._deserialize_aws_json_1_1(
                 data["LineageSyncConfiguration"]
             )
         )

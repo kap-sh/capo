@@ -20,13 +20,13 @@ class InferenceComponentDeploymentConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InferenceComponentDeploymentConfig) -> dict:
+def _serialize_aws_json_1_1(value: InferenceComponentDeploymentConfig) -> dict:
     out: dict = {}
     if "rolling_update_policy" in value:
         import capo_sagemaker.types.inference_component_rolling_update_policy
 
         out["RollingUpdatePolicy"] = (
-            capo_sagemaker.types.inference_component_rolling_update_policy.serialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_rolling_update_policy._serialize_aws_json_1_1(
                 value["rolling_update_policy"]
             )
         )
@@ -34,20 +34,20 @@ def serialize_aws_json_1_1(value: InferenceComponentDeploymentConfig) -> dict:
         import capo_sagemaker.types.auto_rollback_config
 
         out["AutoRollbackConfiguration"] = (
-            capo_sagemaker.types.auto_rollback_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.auto_rollback_config._serialize_aws_json_1_1(
                 value["auto_rollback_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InferenceComponentDeploymentConfig:
+def _deserialize_aws_json_1_1(data: dict) -> InferenceComponentDeploymentConfig:
     out: InferenceComponentDeploymentConfig = {}  # type: ignore[typeddict-item]
     if data.get("RollingUpdatePolicy") is not None:
         import capo_sagemaker.types.inference_component_rolling_update_policy
 
         out["rolling_update_policy"] = (
-            capo_sagemaker.types.inference_component_rolling_update_policy.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_rolling_update_policy._deserialize_aws_json_1_1(
                 data["RollingUpdatePolicy"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> InferenceComponentDeploymentConfig:
         import capo_sagemaker.types.auto_rollback_config
 
         out["auto_rollback_configuration"] = (
-            capo_sagemaker.types.auto_rollback_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_rollback_config._deserialize_aws_json_1_1(
                 data["AutoRollbackConfiguration"]
             )
         )

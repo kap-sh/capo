@@ -21,7 +21,7 @@ class AwsAppSyncGraphQlApiOpenIdConnectConfigDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsAppSyncGraphQlApiOpenIdConnectConfigDetails) -> dict:
+def _serialize_json(value: AwsAppSyncGraphQlApiOpenIdConnectConfigDetails) -> dict:
     out: dict = {}
     if "auth_tt_l" in value:
         out["AuthTtL"] = value["auth_tt_l"]
@@ -34,7 +34,7 @@ def serialize_json(value: AwsAppSyncGraphQlApiOpenIdConnectConfigDetails) -> dic
     return out
 
 
-def deserialize_json(data: dict) -> AwsAppSyncGraphQlApiOpenIdConnectConfigDetails:
+def _deserialize_json(data: dict) -> AwsAppSyncGraphQlApiOpenIdConnectConfigDetails:
     out: AwsAppSyncGraphQlApiOpenIdConnectConfigDetails = {}  # type: ignore[typeddict-item]
     if data.get("AuthTtL") is not None:
         out["auth_tt_l"] = data["AuthTtL"]

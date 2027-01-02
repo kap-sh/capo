@@ -18,7 +18,7 @@ class DeprecationTimeCondition(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeprecationTimeCondition:
+def _deserialize_ec2_query(el: Element) -> DeprecationTimeCondition:
     out: DeprecationTimeCondition = {}  # type: ignore[typeddict-item]
     child_maximum_days_since_deprecated = el.find("maximumDaysSinceDeprecated")
     if child_maximum_days_since_deprecated is not None:

@@ -9,9 +9,9 @@ DataSetStringListFilterOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetStringListFilterOperator) -> str:
+def _serialize_json(value: DataSetStringListFilterOperator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataSetStringListFilterOperator:
+def _deserialize_json(data: str) -> DataSetStringListFilterOperator:
     return cast(DataSetStringListFilterOperator, data)

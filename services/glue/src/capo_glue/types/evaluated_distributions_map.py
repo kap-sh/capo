@@ -13,21 +13,21 @@ EvaluatedDistributionsMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: EvaluatedDistributionsMap) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: EvaluatedDistributionsMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_glue.types.distribution_data
 
-        out[key] = capo_glue.types.distribution_data.serialize_aws_json_1_1(value)
+        out[key] = capo_glue.types.distribution_data._serialize_aws_json_1_1(value)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EvaluatedDistributionsMap:
+def _deserialize_aws_json_1_1(data: dict) -> EvaluatedDistributionsMap:
     out: EvaluatedDistributionsMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_glue.types.distribution_data
 
-        out[key] = capo_glue.types.distribution_data.deserialize_aws_json_1_1(value)
+        out[key] = capo_glue.types.distribution_data._deserialize_aws_json_1_1(value)
     return out

@@ -8,6 +8,6 @@ class AssociateEnvironmentRoleOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateEnvironmentRoleOutput:
+def _deserialize_json(data: dict) -> AssociateEnvironmentRoleOutput:
     out: AssociateEnvironmentRoleOutput = {}  # type: ignore[typeddict-item]
     return out

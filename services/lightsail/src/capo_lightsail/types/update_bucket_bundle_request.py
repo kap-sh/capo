@@ -17,7 +17,7 @@ class UpdateBucketBundleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateBucketBundleRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateBucketBundleRequest) -> dict:
     out: dict = {}
     out["bucketName"] = value["bucket_name"]
     out["bundleId"] = value["bundle_id"]

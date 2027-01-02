@@ -34,7 +34,7 @@ class ServiceTopologyEdgeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceTopologyEdgeSummary:
+def _deserialize_json(data: dict) -> ServiceTopologyEdgeSummary:
     out: ServiceTopologyEdgeSummary = {}  # type: ignore[typeddict-item]
     if data.get("sourceResourceIdentifier") is not None:
         out["source_resource_identifier"] = data["sourceResourceIdentifier"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> ServiceTopologyEdgeSummary:
         import capo_resiliencehubv2.types.edge_property_list
 
         out["properties"] = (
-            capo_resiliencehubv2.types.edge_property_list.deserialize_json(
+            capo_resiliencehubv2.types.edge_property_list._deserialize_json(
                 data["properties"]
             )
         )

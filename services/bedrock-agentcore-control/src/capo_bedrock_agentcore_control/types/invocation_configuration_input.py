@@ -16,7 +16,7 @@ class InvocationConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvocationConfigurationInput) -> dict:
+def _serialize_json(value: InvocationConfigurationInput) -> dict:
     out: dict = {}
     out["topicArn"] = value["topic_arn"]
     out["payloadDeliveryBucketName"] = value["payload_delivery_bucket_name"]

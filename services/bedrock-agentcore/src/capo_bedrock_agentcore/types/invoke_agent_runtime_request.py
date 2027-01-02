@@ -51,15 +51,15 @@ class InvokeAgentRuntimeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvokeAgentRuntimeRequest) -> dict:
+def _serialize_json(value: InvokeAgentRuntimeRequest) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.body
 
-    out["payload"] = capo_bedrock_agentcore.types.body.serialize_json(value["payload"])
+    out["payload"] = capo_bedrock_agentcore.types.body._serialize_json(value["payload"])
     return out
 
 
-def redact_sensitive(value: InvokeAgentRuntimeRequest) -> dict[str, Any]:
+def _redact_sensitive(value: InvokeAgentRuntimeRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:
         out["payload"] = "*** Sensitive Data Redacted ***"

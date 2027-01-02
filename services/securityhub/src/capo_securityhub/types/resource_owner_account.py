@@ -14,14 +14,14 @@ class ResourceOwnerAccount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceOwnerAccount) -> dict:
+def _serialize_json(value: ResourceOwnerAccount) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]
     return out
 
 
-def deserialize_json(data: dict) -> ResourceOwnerAccount:
+def _deserialize_json(data: dict) -> ResourceOwnerAccount:
     out: ResourceOwnerAccount = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]

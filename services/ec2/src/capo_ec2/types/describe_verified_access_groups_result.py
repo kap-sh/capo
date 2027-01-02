@@ -21,14 +21,14 @@ class DescribeVerifiedAccessGroupsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeVerifiedAccessGroupsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeVerifiedAccessGroupsResult:
     out: DescribeVerifiedAccessGroupsResult = {}  # type: ignore[typeddict-item]
     child_verified_access_groups = el.find("verifiedAccessGroupSet")
     if child_verified_access_groups is not None:
         import capo_ec2.types.verified_access_group_list
 
         out["verified_access_groups"] = (
-            capo_ec2.types.verified_access_group_list.deserialize_ec2_query(
+            capo_ec2.types.verified_access_group_list._deserialize_ec2_query(
                 child_verified_access_groups
             )
         )

@@ -17,13 +17,13 @@ class CutoverOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CutoverOptions:
+def _deserialize_json(data: dict) -> CutoverOptions:
     out: CutoverOptions = {}  # type: ignore[typeddict-item]
     if data.get("Target") is not None:
         import capo_elasticsearch_service.types.cutover_target
 
         out["target"] = (
-            capo_elasticsearch_service.types.cutover_target.deserialize_json(
+            capo_elasticsearch_service.types.cutover_target._deserialize_json(
                 data["Target"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> CutoverOptions:
         import capo_elasticsearch_service.types.cutover_status
 
         out["status"] = (
-            capo_elasticsearch_service.types.cutover_status.deserialize_json(
+            capo_elasticsearch_service.types.cutover_status._deserialize_json(
                 data["Status"]
             )
         )

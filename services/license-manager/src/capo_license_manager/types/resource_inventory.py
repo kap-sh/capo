@@ -40,7 +40,7 @@ class ResourceInventory(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResourceInventory:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceInventory:
     out: ResourceInventory = {}  # type: ignore[typeddict-item]
     if data.get("ResourceId") is not None:
         out["resource_id"] = data["ResourceId"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceInventory:
         import capo_license_manager.types.resource_type
 
         out["resource_type"] = (
-            capo_license_manager.types.resource_type.deserialize_aws_json_1_1(
+            capo_license_manager.types.resource_type._deserialize_aws_json_1_1(
                 data["ResourceType"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceInventory:
         import capo_license_manager.types.string_list
 
         out["marketplace_product_codes"] = (
-            capo_license_manager.types.string_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.string_list._deserialize_aws_json_1_1(
                 data["MarketplaceProductCodes"]
             )
         )

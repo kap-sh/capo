@@ -17,6 +17,6 @@ class GetPromptFileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPromptFileRequest) -> dict:
+def _serialize_json(value: GetPromptFileRequest) -> dict:
     out: dict = {}
     return out

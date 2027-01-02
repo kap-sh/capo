@@ -27,33 +27,33 @@ class RestoreAccessBackupVaultListMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RestoreAccessBackupVaultListMember:
+def _deserialize_json(data: dict) -> RestoreAccessBackupVaultListMember:
     out: RestoreAccessBackupVaultListMember = {}  # type: ignore[typeddict-item]
     if data.get("RestoreAccessBackupVaultArn") is not None:
         out["restore_access_backup_vault_arn"] = data["RestoreAccessBackupVaultArn"]
     if data.get("CreationDate") is not None:
         import capo_backup.types.timestamp
 
-        out["creation_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_backup.types.timestamp._deserialize_json(
             data["CreationDate"]
         )
     if data.get("ApprovalDate") is not None:
         import capo_backup.types.timestamp
 
-        out["approval_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["approval_date"] = capo_backup.types.timestamp._deserialize_json(
             data["ApprovalDate"]
         )
     if data.get("VaultState") is not None:
         import capo_backup.types.vault_state
 
-        out["vault_state"] = capo_backup.types.vault_state.deserialize_json(
+        out["vault_state"] = capo_backup.types.vault_state._deserialize_json(
             data["VaultState"]
         )
     if data.get("LatestRevokeRequest") is not None:
         import capo_backup.types.latest_revoke_request
 
         out["latest_revoke_request"] = (
-            capo_backup.types.latest_revoke_request.deserialize_json(
+            capo_backup.types.latest_revoke_request._deserialize_json(
                 data["LatestRevokeRequest"]
             )
         )

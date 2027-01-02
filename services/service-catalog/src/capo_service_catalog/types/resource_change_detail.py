@@ -24,13 +24,13 @@ class ResourceChangeDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResourceChangeDetail:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceChangeDetail:
     out: ResourceChangeDetail = {}  # type: ignore[typeddict-item]
     if data.get("Target") is not None:
         import capo_service_catalog.types.resource_target_definition
 
         out["target"] = (
-            capo_service_catalog.types.resource_target_definition.deserialize_aws_json_1_1(
+            capo_service_catalog.types.resource_target_definition._deserialize_aws_json_1_1(
                 data["Target"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceChangeDetail:
         import capo_service_catalog.types.evaluation_type
 
         out["evaluation"] = (
-            capo_service_catalog.types.evaluation_type.deserialize_aws_json_1_1(
+            capo_service_catalog.types.evaluation_type._deserialize_aws_json_1_1(
                 data["Evaluation"]
             )
         )
@@ -48,21 +48,23 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceChangeDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ResourceChangeDetail:
+def _deserialize_cbor(data: dict) -> ResourceChangeDetail:
     out: ResourceChangeDetail = {}  # type: ignore[typeddict-item]
     if data.get("Target") is not None:
         import capo_service_catalog.types.resource_target_definition
 
         out["target"] = (
-            capo_service_catalog.types.resource_target_definition.deserialize_cbor(
+            capo_service_catalog.types.resource_target_definition._deserialize_cbor(
                 data["Target"]
             )
         )
     if data.get("Evaluation") is not None:
         import capo_service_catalog.types.evaluation_type
 
-        out["evaluation"] = capo_service_catalog.types.evaluation_type.deserialize_cbor(
-            data["Evaluation"]
+        out["evaluation"] = (
+            capo_service_catalog.types.evaluation_type._deserialize_cbor(
+                data["Evaluation"]
+            )
         )
     if data.get("CausingEntity") is not None:
         out["causing_entity"] = data["CausingEntity"]

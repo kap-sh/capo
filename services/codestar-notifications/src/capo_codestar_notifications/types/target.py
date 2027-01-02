@@ -19,7 +19,7 @@ class Target(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Target) -> dict:
+def _serialize_json(value: Target) -> dict:
     out: dict = {}
     if "target_type" in value:
         out["TargetType"] = value["target_type"]
@@ -28,7 +28,7 @@ def serialize_json(value: Target) -> dict:
     return out
 
 
-def redact_sensitive(value: Target) -> dict[str, Any]:
+def _redact_sensitive(value: Target) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "target_address" in value:
         out["target_address"] = "*** Sensitive Data Redacted ***"

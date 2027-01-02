@@ -25,7 +25,7 @@ class InboundRawMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InboundRawMessage) -> dict:
+def _serialize_json(value: InboundRawMessage) -> dict:
     out: dict = {}
     out["Subject"] = value["subject"]
     out["Body"] = value["body"]
@@ -33,13 +33,13 @@ def serialize_json(value: InboundRawMessage) -> dict:
     if "headers" in value:
         import capo_connect.types.email_headers
 
-        out["Headers"] = capo_connect.types.email_headers.serialize_json(
+        out["Headers"] = capo_connect.types.email_headers._serialize_json(
             value["headers"]
         )
     return out
 
 
-def redact_sensitive(value: InboundRawMessage) -> dict[str, Any]:
+def _redact_sensitive(value: InboundRawMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "subject" in value:
         out["subject"] = "*** Sensitive Data Redacted ***"

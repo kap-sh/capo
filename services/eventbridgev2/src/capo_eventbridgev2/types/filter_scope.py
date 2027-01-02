@@ -11,9 +11,9 @@ FilterScope: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FilterScope) -> str:
+def _serialize_cbor(value: FilterScope) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> FilterScope:
+def _deserialize_cbor(data: str) -> FilterScope:
     return cast(FilterScope, data)

@@ -34,13 +34,13 @@ class GetSegmentSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSegmentSubscriptionResponse:
+def _deserialize_json(data: dict) -> GetSegmentSubscriptionResponse:
     out: GetSegmentSubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_customer_profiles.types.segment_subscription_status
 
         out["status"] = (
-            capo_customer_profiles.types.segment_subscription_status.deserialize_json(
+            capo_customer_profiles.types.segment_subscription_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> GetSegmentSubscriptionResponse:
         import capo_customer_profiles.types.schedule_configuration
 
         out["schedule_configuration"] = (
-            capo_customer_profiles.types.schedule_configuration.deserialize_json(
+            capo_customer_profiles.types.schedule_configuration._deserialize_json(
                 data["ScheduleConfiguration"]
             )
         )
@@ -58,21 +58,21 @@ def deserialize_json(data: dict) -> GetSegmentSubscriptionResponse:
         import capo_customer_profiles.types.scheduled_executions
 
         out["scheduled_executions"] = (
-            capo_customer_profiles.types.scheduled_executions.deserialize_json(
+            capo_customer_profiles.types.scheduled_executions._deserialize_json(
                 data["ScheduledExecutions"]
             )
         )
     if data.get("StartedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["started_at"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["started_at"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["StartedAt"]
         )
     if data.get("LastUpdatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
         out["last_updated_at"] = (
-            capo_customer_profiles.types.timestamp.deserialize_json(
+            capo_customer_profiles.types.timestamp._deserialize_json(
                 data["LastUpdatedAt"]
             )
         )

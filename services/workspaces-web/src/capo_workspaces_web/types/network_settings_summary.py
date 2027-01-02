@@ -17,7 +17,7 @@ class NetworkSettingsSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkSettingsSummary:
+def _deserialize_json(data: dict) -> NetworkSettingsSummary:
     out: NetworkSettingsSummary = {}  # type: ignore[typeddict-item]
     if data.get("networkSettingsArn") is not None:
         out["network_settings_arn"] = data["networkSettingsArn"]

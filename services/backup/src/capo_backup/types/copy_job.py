@@ -81,7 +81,7 @@ class CopyJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CopyJob:
+def _deserialize_json(data: dict) -> CopyJob:
     out: CopyJob = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> CopyJob:
         import capo_backup.types.lifecycle
 
         out["destination_recovery_point_lifecycle"] = (
-            capo_backup.types.lifecycle.deserialize_json(
+            capo_backup.types.lifecycle._deserialize_json(
                 data["DestinationRecoveryPointLifecycle"]
             )
         )
@@ -114,19 +114,19 @@ def deserialize_json(data: dict) -> CopyJob:
     if data.get("CreationDate") is not None:
         import capo_backup.types.timestamp
 
-        out["creation_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_backup.types.timestamp._deserialize_json(
             data["CreationDate"]
         )
     if data.get("CompletionDate") is not None:
         import capo_backup.types.timestamp
 
-        out["completion_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["completion_date"] = capo_backup.types.timestamp._deserialize_json(
             data["CompletionDate"]
         )
     if data.get("State") is not None:
         import capo_backup.types.copy_job_state
 
-        out["state"] = capo_backup.types.copy_job_state.deserialize_json(data["State"])
+        out["state"] = capo_backup.types.copy_job_state._deserialize_json(data["State"])
     if data.get("StatusMessage") is not None:
         out["status_message"] = data["StatusMessage"]
     if data.get("BackupSizeInBytes") is not None:
@@ -136,7 +136,7 @@ def deserialize_json(data: dict) -> CopyJob:
     if data.get("CreatedBy") is not None:
         import capo_backup.types.recovery_point_creator
 
-        out["created_by"] = capo_backup.types.recovery_point_creator.deserialize_json(
+        out["created_by"] = capo_backup.types.recovery_point_creator._deserialize_json(
             data["CreatedBy"]
         )
     if data.get("CreatedByBackupJobId") is not None:
@@ -157,7 +157,7 @@ def deserialize_json(data: dict) -> CopyJob:
         import capo_backup.types.copy_job_child_jobs_in_state
 
         out["child_jobs_in_state"] = (
-            capo_backup.types.copy_job_child_jobs_in_state.deserialize_json(
+            capo_backup.types.copy_job_child_jobs_in_state._deserialize_json(
                 data["ChildJobsInState"]
             )
         )

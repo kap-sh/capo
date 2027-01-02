@@ -17,7 +17,7 @@ class ManagedLoggingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedLoggingConfiguration) -> dict:
+def _serialize_json(value: ManagedLoggingConfiguration) -> dict:
     out: dict = {}
     out["Enabled"] = value["enabled"]
     if "kms_key" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: ManagedLoggingConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ManagedLoggingConfiguration:
+def _deserialize_json(data: dict) -> ManagedLoggingConfiguration:
     out: ManagedLoggingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]

@@ -14,7 +14,7 @@ class GetGroupConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetGroupConfigurationInput) -> dict:
+def _serialize_json(value: GetGroupConfigurationInput) -> dict:
     out: dict = {}
     if "group" in value:
         out["Group"] = value["group"]

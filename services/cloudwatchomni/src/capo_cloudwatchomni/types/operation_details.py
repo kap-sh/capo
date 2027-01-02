@@ -13,14 +13,14 @@ OperationDetails: TypeAlias = dict[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> OperationDetails:
+def _deserialize_cbor(data: dict) -> OperationDetails:
     out: OperationDetails = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_cloudwatchomni.types.operation_identifier_sets
 
-        out[key] = capo_cloudwatchomni.types.operation_identifier_sets.deserialize_cbor(
-            value
+        out[key] = (
+            capo_cloudwatchomni.types.operation_identifier_sets._deserialize_cbor(value)
         )
     return out

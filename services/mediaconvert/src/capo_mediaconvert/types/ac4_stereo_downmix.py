@@ -12,9 +12,9 @@ Ac4StereoDownmix: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ac4StereoDownmix) -> str:
+def _serialize_json(value: Ac4StereoDownmix) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Ac4StereoDownmix:
+def _deserialize_json(data: str) -> Ac4StereoDownmix:
     return cast(Ac4StereoDownmix, data)

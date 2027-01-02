@@ -11,5 +11,5 @@ EmailAddressInsightsConfidenceVerdict: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> EmailAddressInsightsConfidenceVerdict:
+def _deserialize_json(data: str) -> EmailAddressInsightsConfidenceVerdict:
     return cast(EmailAddressInsightsConfidenceVerdict, data)

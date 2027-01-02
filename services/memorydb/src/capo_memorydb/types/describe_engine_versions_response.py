@@ -19,7 +19,7 @@ class DescribeEngineVersionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeEngineVersionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeEngineVersionsResponse:
     out: DescribeEngineVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEngineVersionsResponse:
         import capo_memorydb.types.engine_version_info_list
 
         out["engine_versions"] = (
-            capo_memorydb.types.engine_version_info_list.deserialize_aws_json_1_1(
+            capo_memorydb.types.engine_version_info_list._deserialize_aws_json_1_1(
                 data["EngineVersions"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEngineVersionsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeEngineVersionsResponse:
+def _deserialize_cbor(data: dict) -> DescribeEngineVersionsResponse:
     out: DescribeEngineVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> DescribeEngineVersionsResponse:
         import capo_memorydb.types.engine_version_info_list
 
         out["engine_versions"] = (
-            capo_memorydb.types.engine_version_info_list.deserialize_cbor(
+            capo_memorydb.types.engine_version_info_list._deserialize_cbor(
                 data["EngineVersions"]
             )
         )

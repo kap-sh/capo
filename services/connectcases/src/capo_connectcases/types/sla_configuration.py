@@ -36,7 +36,7 @@ class SlaConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SlaConfiguration:
+def _deserialize_json(data: dict) -> SlaConfiguration:
     out: SlaConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -56,14 +56,14 @@ def deserialize_json(data: dict) -> SlaConfiguration:
         import capo_connectcases.types.sla_field_value_union_list
 
         out["target_field_values"] = (
-            capo_connectcases.types.sla_field_value_union_list.deserialize_json(
+            capo_connectcases.types.sla_field_value_union_list._deserialize_json(
                 data["targetFieldValues"]
             )
         )
     if data.get("targetTime") is not None:
         import capo_connectcases.types.sla_target_time
 
-        out["target_time"] = capo_connectcases.types.sla_target_time.deserialize_json(
+        out["target_time"] = capo_connectcases.types.sla_target_time._deserialize_json(
             data["targetTime"]
         )
     else:
@@ -76,14 +76,14 @@ def deserialize_json(data: dict) -> SlaConfiguration:
         import capo_connectcases.types.sla_completion_time
 
         out["completion_time"] = (
-            capo_connectcases.types.sla_completion_time.deserialize_json(
+            capo_connectcases.types.sla_completion_time._deserialize_json(
                 data["completionTime"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SlaConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: SlaConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

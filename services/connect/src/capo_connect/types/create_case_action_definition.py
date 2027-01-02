@@ -17,21 +17,23 @@ class CreateCaseActionDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCaseActionDefinition) -> dict:
+def _serialize_json(value: CreateCaseActionDefinition) -> dict:
     out: dict = {}
     import capo_connect.types.field_values
 
-    out["Fields"] = capo_connect.types.field_values.serialize_json(value["fields"])
+    out["Fields"] = capo_connect.types.field_values._serialize_json(value["fields"])
     out["TemplateId"] = value["template_id"]
     return out
 
 
-def deserialize_json(data: dict) -> CreateCaseActionDefinition:
+def _deserialize_json(data: dict) -> CreateCaseActionDefinition:
     out: CreateCaseActionDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Fields") is not None:
         import capo_connect.types.field_values
 
-        out["fields"] = capo_connect.types.field_values.deserialize_json(data["Fields"])
+        out["fields"] = capo_connect.types.field_values._deserialize_json(
+            data["Fields"]
+        )
     else:
         out["fields"] = []
     if data.get("TemplateId") is not None:

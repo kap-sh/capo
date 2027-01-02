@@ -16,6 +16,6 @@ class DeleteQuickResponseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteQuickResponseRequest) -> dict:
+def _serialize_json(value: DeleteQuickResponseRequest) -> dict:
     out: dict = {}
     return out

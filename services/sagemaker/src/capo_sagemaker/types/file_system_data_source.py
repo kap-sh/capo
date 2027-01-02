@@ -27,7 +27,7 @@ class FileSystemDataSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FileSystemDataSource) -> dict:
+def _serialize_aws_json_1_1(value: FileSystemDataSource) -> dict:
     out: dict = {}
     if "file_system_id" in value:
         out["FileSystemId"] = value["file_system_id"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: FileSystemDataSource) -> dict:
         import capo_sagemaker.types.file_system_access_mode
 
         out["FileSystemAccessMode"] = (
-            capo_sagemaker.types.file_system_access_mode.serialize_aws_json_1_1(
+            capo_sagemaker.types.file_system_access_mode._serialize_aws_json_1_1(
                 value["file_system_access_mode"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: FileSystemDataSource) -> dict:
         import capo_sagemaker.types.file_system_type
 
         out["FileSystemType"] = (
-            capo_sagemaker.types.file_system_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.file_system_type._serialize_aws_json_1_1(
                 value["file_system_type"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: FileSystemDataSource) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FileSystemDataSource:
+def _deserialize_aws_json_1_1(data: dict) -> FileSystemDataSource:
     out: FileSystemDataSource = {}  # type: ignore[typeddict-item]
     if data.get("FileSystemId") is not None:
         out["file_system_id"] = data["FileSystemId"]
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> FileSystemDataSource:
         import capo_sagemaker.types.file_system_access_mode
 
         out["file_system_access_mode"] = (
-            capo_sagemaker.types.file_system_access_mode.deserialize_aws_json_1_1(
+            capo_sagemaker.types.file_system_access_mode._deserialize_aws_json_1_1(
                 data["FileSystemAccessMode"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> FileSystemDataSource:
         import capo_sagemaker.types.file_system_type
 
         out["file_system_type"] = (
-            capo_sagemaker.types.file_system_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.file_system_type._deserialize_aws_json_1_1(
                 data["FileSystemType"]
             )
         )

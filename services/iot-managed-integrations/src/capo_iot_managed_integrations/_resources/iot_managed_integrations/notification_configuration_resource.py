@@ -92,11 +92,11 @@ class NotificationConfigurationResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.create_notification_configuration_request
 
-            return capo_iot_managed_integrations.types.create_notification_configuration_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.create_notification_configuration_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateNotificationConfiguration", redact_input=_redact_input
@@ -152,7 +152,7 @@ class NotificationConfigurationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteNotificationConfiguration")
         )
         input_: capo_iot_managed_integrations.types.delete_notification_configuration_request.DeleteNotificationConfigurationRequest = {
@@ -206,11 +206,11 @@ class NotificationConfigurationResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.get_notification_configuration_response
 
-            return capo_iot_managed_integrations.types.get_notification_configuration_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.get_notification_configuration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetNotificationConfiguration", redact_output=_redact_output
@@ -267,7 +267,7 @@ class NotificationConfigurationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNotificationConfigurations")
         )
         input_: capo_iot_managed_integrations.types.list_notification_configurations_request.ListNotificationConfigurationsRequest = {}
@@ -318,7 +318,7 @@ class NotificationConfigurationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateNotificationConfiguration")
         )
         input_: capo_iot_managed_integrations.types.update_notification_configuration_request.UpdateNotificationConfigurationRequest = {
@@ -387,11 +387,11 @@ class AsyncNotificationConfigurationResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.create_notification_configuration_request
 
-            return capo_iot_managed_integrations.types.create_notification_configuration_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.create_notification_configuration_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateNotificationConfiguration", redact_input=_redact_input
@@ -448,7 +448,7 @@ class AsyncNotificationConfigurationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteNotificationConfiguration")
         )
         input_: capo_iot_managed_integrations.types.delete_notification_configuration_request.DeleteNotificationConfigurationRequest = {
@@ -503,11 +503,11 @@ class AsyncNotificationConfigurationResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.get_notification_configuration_response
 
-            return capo_iot_managed_integrations.types.get_notification_configuration_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.get_notification_configuration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetNotificationConfiguration", redact_output=_redact_output
@@ -565,7 +565,7 @@ class AsyncNotificationConfigurationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNotificationConfigurations")
         )
         input_: capo_iot_managed_integrations.types.list_notification_configurations_request.ListNotificationConfigurationsRequest = {}
@@ -617,7 +617,7 @@ class AsyncNotificationConfigurationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateNotificationConfiguration")
         )
         input_: capo_iot_managed_integrations.types.update_notification_configuration_request.UpdateNotificationConfigurationRequest = {

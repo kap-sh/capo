@@ -33,7 +33,7 @@ class SchemaConversionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SchemaConversionRequest:
+def _deserialize_aws_json_1_1(data: dict) -> SchemaConversionRequest:
     out: SchemaConversionRequest = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         out["status"] = data["Status"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> SchemaConversionRequest:
         import capo_database_migration_service.types.error_details
 
         out["error"] = (
-            capo_database_migration_service.types.error_details.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.error_details._deserialize_aws_json_1_1(
                 data["Error"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> SchemaConversionRequest:
         import capo_database_migration_service.types.export_sql_details
 
         out["export_sql_details"] = (
-            capo_database_migration_service.types.export_sql_details.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.export_sql_details._deserialize_aws_json_1_1(
                 data["ExportSqlDetails"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> SchemaConversionRequest:
         import capo_database_migration_service.types.progress
 
         out["progress"] = (
-            capo_database_migration_service.types.progress.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.progress._deserialize_aws_json_1_1(
                 data["Progress"]
             )
         )

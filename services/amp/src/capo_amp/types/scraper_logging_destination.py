@@ -23,7 +23,7 @@ ScraperLoggingDestination: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScraperLoggingDestination) -> dict:
+def _serialize_json(value: ScraperLoggingDestination) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ScraperLoggingDestination: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: ScraperLoggingDestination) -> dict:
         import capo_amp.types.cloud_watch_log_destination
 
         return {
-            "cloudWatchLogs": capo_amp.types.cloud_watch_log_destination.serialize_json(
+            "cloudWatchLogs": capo_amp.types.cloud_watch_log_destination._serialize_json(
                 value["cloudWatchLogs"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_json(value: ScraperLoggingDestination) -> dict:
         raise SerializationError("ScraperLoggingDestination: no variant present")
 
 
-def deserialize_json(data: dict) -> ScraperLoggingDestination:
+def _deserialize_json(data: dict) -> ScraperLoggingDestination:
     if data.get("cloudWatchLogs") is not None:
         import capo_amp.types.cloud_watch_log_destination
 
         return {
-            "cloudWatchLogs": capo_amp.types.cloud_watch_log_destination.deserialize_json(
+            "cloudWatchLogs": capo_amp.types.cloud_watch_log_destination._deserialize_json(
                 data["cloudWatchLogs"]
             )
         }

@@ -20,11 +20,11 @@ class PutRecordsRequestEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutRecordsRequestEntry) -> dict:
+def _serialize_aws_json_1_1(value: PutRecordsRequestEntry) -> dict:
     out: dict = {}
     import capo_kinesis.types.data
 
-    out["Data"] = capo_kinesis.types.data.serialize_aws_json_1_1(value["data"])
+    out["Data"] = capo_kinesis.types.data._serialize_aws_json_1_1(value["data"])
     if "explicit_hash_key" in value:
         out["ExplicitHashKey"] = value["explicit_hash_key"]
     if "partition_key" in value:

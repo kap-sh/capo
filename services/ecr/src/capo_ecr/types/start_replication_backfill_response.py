@@ -32,7 +32,7 @@ class StartReplicationBackfillResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartReplicationBackfillResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartReplicationBackfillResponse:
     out: StartReplicationBackfillResponse = {}  # type: ignore[typeddict-item]
     if data.get("replicationBackfillId") is not None:
         out["replication_backfill_id"] = data["replicationBackfillId"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> StartReplicationBackfillResponse:
         import capo_ecr.types.replication_destination
 
         out["destination"] = (
-            capo_ecr.types.replication_destination.deserialize_aws_json_1_1(
+            capo_ecr.types.replication_destination._deserialize_aws_json_1_1(
                 data["destination"]
             )
         )
@@ -50,14 +50,14 @@ def deserialize_aws_json_1_1(data: dict) -> StartReplicationBackfillResponse:
         import capo_ecr.types.replication_backfill_status
 
         out["status"] = (
-            capo_ecr.types.replication_backfill_status.deserialize_aws_json_1_1(
+            capo_ecr.types.replication_backfill_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
     if data.get("startedAt") is not None:
         import capo_ecr.types.date
 
-        out["started_at"] = capo_ecr.types.date.deserialize_aws_json_1_1(
+        out["started_at"] = capo_ecr.types.date._deserialize_aws_json_1_1(
             data["startedAt"]
         )
     return out

@@ -15,7 +15,7 @@ class ServiceEndpoint(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ServiceEndpoint:
+def _deserialize_query(el: Element) -> ServiceEndpoint:
     out: ServiceEndpoint = {}  # type: ignore[typeddict-item]
     child_endpoint = el.find("Endpoint")
     if child_endpoint is not None:

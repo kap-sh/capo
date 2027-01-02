@@ -22,13 +22,13 @@ class ListAssessmentTargetsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAssessmentTargetsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListAssessmentTargetsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_inspector.types.assessment_target_filter
 
         out["filter"] = (
-            capo_inspector.types.assessment_target_filter.serialize_aws_json_1_1(
+            capo_inspector.types.assessment_target_filter._serialize_aws_json_1_1(
                 value["filter"]
             )
         )

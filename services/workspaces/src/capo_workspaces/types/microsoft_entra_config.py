@@ -21,7 +21,7 @@ class MicrosoftEntraConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MicrosoftEntraConfig) -> dict:
+def _serialize_aws_json_1_1(value: MicrosoftEntraConfig) -> dict:
     out: dict = {}
     if "tenant_id" in value:
         out["TenantId"] = value["tenant_id"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: MicrosoftEntraConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MicrosoftEntraConfig:
+def _deserialize_aws_json_1_1(data: dict) -> MicrosoftEntraConfig:
     out: MicrosoftEntraConfig = {}  # type: ignore[typeddict-item]
     if data.get("TenantId") is not None:
         out["tenant_id"] = data["TenantId"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> MicrosoftEntraConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MicrosoftEntraConfig) -> dict:
+def _serialize_cbor(value: MicrosoftEntraConfig) -> dict:
     out: dict = {}
     if "tenant_id" in value:
         out["TenantId"] = value["tenant_id"]
@@ -49,7 +49,7 @@ def serialize_cbor(value: MicrosoftEntraConfig) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> MicrosoftEntraConfig:
+def _deserialize_cbor(data: dict) -> MicrosoftEntraConfig:
     out: MicrosoftEntraConfig = {}  # type: ignore[typeddict-item]
     if data.get("TenantId") is not None:
         out["tenant_id"] = data["TenantId"]

@@ -70,7 +70,7 @@ class ServiceDetail(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ServiceDetail:
+def _deserialize_ec2_query(el: Element) -> ServiceDetail:
     out: ServiceDetail = {}  # type: ignore[typeddict-item]
     child_service_name = el.find("serviceName")
     if child_service_name is not None:
@@ -83,7 +83,7 @@ def deserialize_ec2_query(el: Element) -> ServiceDetail:
         import capo_ec2.types.service_type_detail_set
 
         out["service_type"] = (
-            capo_ec2.types.service_type_detail_set.deserialize_ec2_query(
+            capo_ec2.types.service_type_detail_set._deserialize_ec2_query(
                 child_service_type
             )
         )
@@ -95,7 +95,7 @@ def deserialize_ec2_query(el: Element) -> ServiceDetail:
         import capo_ec2.types.value_string_list
 
         out["availability_zone_ids"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
                 child_availability_zone_ids
             )
         )
@@ -104,7 +104,7 @@ def deserialize_ec2_query(el: Element) -> ServiceDetail:
         import capo_ec2.types.value_string_list
 
         out["availability_zones"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
                 child_availability_zones
             )
         )
@@ -116,7 +116,7 @@ def deserialize_ec2_query(el: Element) -> ServiceDetail:
         import capo_ec2.types.value_string_list
 
         out["base_endpoint_dns_names"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
                 child_base_endpoint_dns_names
             )
         )
@@ -128,7 +128,7 @@ def deserialize_ec2_query(el: Element) -> ServiceDetail:
         import capo_ec2.types.private_dns_details_set
 
         out["private_dns_names"] = (
-            capo_ec2.types.private_dns_details_set.deserialize_ec2_query(
+            capo_ec2.types.private_dns_details_set._deserialize_ec2_query(
                 child_private_dns_names
             )
         )
@@ -152,7 +152,7 @@ def deserialize_ec2_query(el: Element) -> ServiceDetail:
         import capo_ec2.types.payer_responsibility
 
         out["payer_responsibility"] = (
-            capo_ec2.types.payer_responsibility.deserialize_ec2_query(
+            capo_ec2.types.payer_responsibility._deserialize_ec2_query(
                 child_payer_responsibility
             )
         )
@@ -160,7 +160,7 @@ def deserialize_ec2_query(el: Element) -> ServiceDetail:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_private_dns_name_verification_state = el.find(
         "privateDnsNameVerificationState"
     )
@@ -168,7 +168,7 @@ def deserialize_ec2_query(el: Element) -> ServiceDetail:
         import capo_ec2.types.dns_name_state
 
         out["private_dns_name_verification_state"] = (
-            capo_ec2.types.dns_name_state.deserialize_ec2_query(
+            capo_ec2.types.dns_name_state._deserialize_ec2_query(
                 child_private_dns_name_verification_state
             )
         )
@@ -177,7 +177,7 @@ def deserialize_ec2_query(el: Element) -> ServiceDetail:
         import capo_ec2.types.supported_ip_address_types
 
         out["supported_ip_address_types"] = (
-            capo_ec2.types.supported_ip_address_types.deserialize_ec2_query(
+            capo_ec2.types.supported_ip_address_types._deserialize_ec2_query(
                 child_supported_ip_address_types
             )
         )

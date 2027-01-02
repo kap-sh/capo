@@ -19,13 +19,13 @@ class ListElasticsearchInstanceTypesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListElasticsearchInstanceTypesResponse:
+def _deserialize_json(data: dict) -> ListElasticsearchInstanceTypesResponse:
     out: ListElasticsearchInstanceTypesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ElasticsearchInstanceTypes") is not None:
         import capo_elasticsearch_service.types.elasticsearch_instance_type_list
 
         out["elasticsearch_instance_types"] = (
-            capo_elasticsearch_service.types.elasticsearch_instance_type_list.deserialize_json(
+            capo_elasticsearch_service.types.elasticsearch_instance_type_list._deserialize_json(
                 data["ElasticsearchInstanceTypes"]
             )
         )

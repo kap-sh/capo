@@ -25,12 +25,12 @@ class ListBotVersionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBotVersionsRequest) -> dict:
+def _serialize_json(value: ListBotVersionsRequest) -> dict:
     out: dict = {}
     if "sort_by" in value:
         import capo_lex_models_v2.types.bot_version_sort_by
 
-        out["sortBy"] = capo_lex_models_v2.types.bot_version_sort_by.serialize_json(
+        out["sortBy"] = capo_lex_models_v2.types.bot_version_sort_by._serialize_json(
             value["sort_by"]
         )
     if "max_results" in value:

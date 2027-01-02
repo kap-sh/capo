@@ -19,13 +19,13 @@ class ListMarketplaceModelEndpointsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListMarketplaceModelEndpointsResponse:
+def _deserialize_json(data: dict) -> ListMarketplaceModelEndpointsResponse:
     out: ListMarketplaceModelEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("marketplaceModelEndpoints") is not None:
         import capo_bedrock.types.marketplace_model_endpoint_summaries
 
         out["marketplace_model_endpoints"] = (
-            capo_bedrock.types.marketplace_model_endpoint_summaries.deserialize_json(
+            capo_bedrock.types.marketplace_model_endpoint_summaries._deserialize_json(
                 data["marketplaceModelEndpoints"]
             )
         )

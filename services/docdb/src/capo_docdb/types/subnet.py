@@ -23,7 +23,7 @@ class Subnet(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Subnet:
+def _deserialize_query(el: Element) -> Subnet:
     out: Subnet = {}  # type: ignore[typeddict-item]
     child_subnet_identifier = el.find("SubnetIdentifier")
     if child_subnet_identifier is not None:
@@ -33,7 +33,7 @@ def deserialize_query(el: Element) -> Subnet:
         import capo_docdb.types.availability_zone
 
         out["subnet_availability_zone"] = (
-            capo_docdb.types.availability_zone.deserialize_query(
+            capo_docdb.types.availability_zone._deserialize_query(
                 child_subnet_availability_zone
             )
         )

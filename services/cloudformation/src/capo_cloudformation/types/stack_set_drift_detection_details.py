@@ -53,14 +53,14 @@ class StackSetDriftDetectionDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StackSetDriftDetectionDetails:
+def _deserialize_query(el: Element) -> StackSetDriftDetectionDetails:
     out: StackSetDriftDetectionDetails = {}  # type: ignore[typeddict-item]
     child_drift_status = el.find("DriftStatus")
     if child_drift_status is not None:
         import capo_cloudformation.types.stack_set_drift_status
 
         out["drift_status"] = (
-            capo_cloudformation.types.stack_set_drift_status.deserialize_query(
+            capo_cloudformation.types.stack_set_drift_status._deserialize_query(
                 child_drift_status
             )
         )
@@ -69,7 +69,7 @@ def deserialize_query(el: Element) -> StackSetDriftDetectionDetails:
         import capo_cloudformation.types.stack_set_drift_detection_status
 
         out["drift_detection_status"] = (
-            capo_cloudformation.types.stack_set_drift_detection_status.deserialize_query(
+            capo_cloudformation.types.stack_set_drift_detection_status._deserialize_query(
                 child_drift_detection_status
             )
         )
@@ -78,7 +78,7 @@ def deserialize_query(el: Element) -> StackSetDriftDetectionDetails:
         import capo_cloudformation.types.timestamp
 
         out["last_drift_check_timestamp"] = (
-            capo_cloudformation.types.timestamp.deserialize_query(
+            capo_cloudformation.types.timestamp._deserialize_query(
                 child_last_drift_check_timestamp
             )
         )

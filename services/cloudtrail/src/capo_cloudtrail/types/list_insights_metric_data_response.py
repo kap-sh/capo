@@ -39,7 +39,7 @@ class ListInsightsMetricDataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListInsightsMetricDataResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListInsightsMetricDataResponse:
     out: ListInsightsMetricDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrailARN") is not None:
         out["trail_arn"] = data["TrailARN"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListInsightsMetricDataResponse:
         import capo_cloudtrail.types.insight_type
 
         out["insight_type"] = (
-            capo_cloudtrail.types.insight_type.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.insight_type._deserialize_aws_json_1_1(
                 data["InsightType"]
             )
         )
@@ -60,14 +60,14 @@ def deserialize_aws_json_1_1(data: dict) -> ListInsightsMetricDataResponse:
     if data.get("Timestamps") is not None:
         import capo_cloudtrail.types.timestamps
 
-        out["timestamps"] = capo_cloudtrail.types.timestamps.deserialize_aws_json_1_1(
+        out["timestamps"] = capo_cloudtrail.types.timestamps._deserialize_aws_json_1_1(
             data["Timestamps"]
         )
     if data.get("Values") is not None:
         import capo_cloudtrail.types.insights_metric_values
 
         out["values"] = (
-            capo_cloudtrail.types.insights_metric_values.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.insights_metric_values._deserialize_aws_json_1_1(
                 data["Values"]
             )
         )

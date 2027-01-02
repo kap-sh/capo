@@ -236,7 +236,7 @@ class AgentRegistryControlClient:
         self.registry_record_resource = RegistryRecordResource(self)
         self.registry_resource = RegistryResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AgentRegistryControlClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -303,7 +303,7 @@ class AgentRegistryControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_agent_registry_control.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -355,7 +355,7 @@ class AgentRegistryControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_agent_registry_control.types.tag_resource_request.TagResourceRequest = {
@@ -407,7 +407,7 @@ class AgentRegistryControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_agent_registry_control.types.untag_resource_request.UntagResourceRequest = {
@@ -466,11 +466,11 @@ class AgentRegistryControlClient:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.update_publisher_association_approval_status_request
 
-            return capo_agent_registry_control.types.update_publisher_association_approval_status_request.redact_sensitive(
+            return capo_agent_registry_control.types.update_publisher_association_approval_status_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdatePublisherAssociationApprovalStatus", redact_input=_redact_input
@@ -521,7 +521,7 @@ class AgentRegistryControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociatePublisher")
         )
         input_: capo_agent_registry_control.types.disassociate_publisher_request.DisassociatePublisherRequest = {
@@ -584,11 +584,11 @@ class AgentRegistryControlClient:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.list_publisher_associations_response
 
-            return capo_agent_registry_control.types.list_publisher_associations_response.redact_sensitive(
+            return capo_agent_registry_control.types.list_publisher_associations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListPublisherAssociations", redact_output=_redact_output),
         )
@@ -693,11 +693,11 @@ class AgentRegistryControlClient:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.associate_publisher_response
 
-            return capo_agent_registry_control.types.associate_publisher_response.redact_sensitive(
+            return capo_agent_registry_control.types.associate_publisher_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AssociatePublisher", redact_output=_redact_output),
         )
@@ -767,11 +767,11 @@ class AgentRegistryControlClient:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.create_publisher_response
 
-            return capo_agent_registry_control.types.create_publisher_response.redact_sensitive(
+            return capo_agent_registry_control.types.create_publisher_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreatePublisher", redact_output=_redact_output),
         )
@@ -829,9 +829,9 @@ class AgentRegistryControlClient:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.publisher
 
-            return capo_agent_registry_control.types.publisher.redact_sensitive(output)
+            return capo_agent_registry_control.types.publisher._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetPublisher", redact_output=_redact_output),
         )
@@ -880,7 +880,7 @@ class AgentRegistryControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePublisher")
         )
         input_: capo_agent_registry_control.types.delete_publisher_request.DeletePublisherRequest = {
@@ -934,7 +934,7 @@ class AgentRegistryControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPublishers")
         )
         input_: capo_agent_registry_control.types.list_publishers_request.ListPublishersRequest = {}
@@ -1018,11 +1018,11 @@ class AgentRegistryControlClient:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.validate_publisher_response
 
-            return capo_agent_registry_control.types.validate_publisher_response.redact_sensitive(
+            return capo_agent_registry_control.types.validate_publisher_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ValidatePublisher", redact_output=_redact_output),
         )
@@ -1117,7 +1117,7 @@ class AgentRegistryControlClient:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.create_registry_record_request
 
-            return capo_agent_registry_control.types.create_registry_record_request.redact_sensitive(
+            return capo_agent_registry_control.types.create_registry_record_request._redact_sensitive(
                 input_
             )
 
@@ -1126,11 +1126,11 @@ class AgentRegistryControlClient:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.create_registry_record_response
 
-            return capo_agent_registry_control.types.create_registry_record_response.redact_sensitive(
+            return capo_agent_registry_control.types.create_registry_record_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateRegistryRecord",
@@ -1213,11 +1213,11 @@ class AgentRegistryControlClient:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.get_registry_record_response
 
-            return capo_agent_registry_control.types.get_registry_record_response.redact_sensitive(
+            return capo_agent_registry_control.types.get_registry_record_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetRegistryRecord", redact_output=_redact_output),
         )
@@ -1386,7 +1386,7 @@ class AgentRegistryControlClient:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.update_registry_record_request
 
-            return capo_agent_registry_control.types.update_registry_record_request.redact_sensitive(
+            return capo_agent_registry_control.types.update_registry_record_request._redact_sensitive(
                 input_
             )
 
@@ -1395,11 +1395,11 @@ class AgentRegistryControlClient:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.update_registry_record_response
 
-            return capo_agent_registry_control.types.update_registry_record_response.redact_sensitive(
+            return capo_agent_registry_control.types.update_registry_record_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateRegistryRecord",
@@ -1479,7 +1479,7 @@ class AgentRegistryControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRegistryRecord")
         )
         input_: capo_agent_registry_control.types.delete_registry_record_request.DeleteRegistryRecordRequest = {
@@ -1547,11 +1547,11 @@ class AgentRegistryControlClient:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.list_registry_records_response
 
-            return capo_agent_registry_control.types.list_registry_records_response.redact_sensitive(
+            return capo_agent_registry_control.types.list_registry_records_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListRegistryRecords", redact_output=_redact_output),
         )
@@ -1649,7 +1649,7 @@ class AgentRegistryControlClient:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.quarantine_registered_workload_request
 
-            return capo_agent_registry_control.types.quarantine_registered_workload_request.redact_sensitive(
+            return capo_agent_registry_control.types.quarantine_registered_workload_request._redact_sensitive(
                 input_
             )
 
@@ -1658,11 +1658,11 @@ class AgentRegistryControlClient:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.quarantine_registered_workload_response
 
-            return capo_agent_registry_control.types.quarantine_registered_workload_response.redact_sensitive(
+            return capo_agent_registry_control.types.quarantine_registered_workload_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "QuarantineRegisteredWorkload",
@@ -1721,7 +1721,7 @@ class AgentRegistryControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SubmitRegistryRecordForApproval")
         )
         input_: capo_agent_registry_control.types.submit_registry_record_for_approval_request.SubmitRegistryRecordForApprovalRequest = {
@@ -1774,7 +1774,7 @@ class AgentRegistryControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UnquarantineRegisteredWorkload")
         )
         input_: capo_agent_registry_control.types.unquarantine_registered_workload_request.UnquarantineRegisteredWorkloadRequest = {
@@ -1831,7 +1831,7 @@ class AgentRegistryControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRegistryRecordStatus")
         )
         input_: capo_agent_registry_control.types.update_registry_record_status_request.UpdateRegistryRecordStatusRequest = {
@@ -1923,11 +1923,11 @@ class AgentRegistryControlClient:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.create_registry_request
 
-            return capo_agent_registry_control.types.create_registry_request.redact_sensitive(
+            return capo_agent_registry_control.types.create_registry_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateRegistry", redact_input=_redact_input),
         )
@@ -2003,11 +2003,11 @@ class AgentRegistryControlClient:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.get_registry_response
 
-            return capo_agent_registry_control.types.get_registry_response.redact_sensitive(
+            return capo_agent_registry_control.types.get_registry_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetRegistry", redact_output=_redact_output),
         )
@@ -2158,7 +2158,7 @@ class AgentRegistryControlClient:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.update_registry_request
 
-            return capo_agent_registry_control.types.update_registry_request.redact_sensitive(
+            return capo_agent_registry_control.types.update_registry_request._redact_sensitive(
                 input_
             )
 
@@ -2167,11 +2167,11 @@ class AgentRegistryControlClient:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.update_registry_response
 
-            return capo_agent_registry_control.types.update_registry_response.redact_sensitive(
+            return capo_agent_registry_control.types.update_registry_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateRegistry",
@@ -2242,7 +2242,7 @@ class AgentRegistryControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRegistry")
         )
         input_: capo_agent_registry_control.types.delete_registry_request.DeleteRegistryRequest = {
@@ -2305,11 +2305,11 @@ class AgentRegistryControlClient:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.list_registries_response
 
-            return capo_agent_registry_control.types.list_registries_response.redact_sensitive(
+            return capo_agent_registry_control.types.list_registries_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListRegistries", redact_output=_redact_output),
         )

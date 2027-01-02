@@ -14,6 +14,6 @@ class DeleteBackupVaultLockConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteBackupVaultLockConfigurationInput) -> dict:
+def _serialize_json(value: DeleteBackupVaultLockConfigurationInput) -> dict:
     out: dict = {}
     return out

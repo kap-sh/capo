@@ -11,5 +11,5 @@ IssuePhase: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> IssuePhase:
+def _deserialize_json(data: str) -> IssuePhase:
     return cast(IssuePhase, data)

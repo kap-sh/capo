@@ -16,25 +16,25 @@ class UtteranceAggregationDuration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UtteranceAggregationDuration) -> dict:
+def _serialize_json(value: UtteranceAggregationDuration) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.relative_aggregation_duration
 
     out["relativeAggregationDuration"] = (
-        capo_lex_models_v2.types.relative_aggregation_duration.serialize_json(
+        capo_lex_models_v2.types.relative_aggregation_duration._serialize_json(
             value["relative_aggregation_duration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> UtteranceAggregationDuration:
+def _deserialize_json(data: dict) -> UtteranceAggregationDuration:
     out: UtteranceAggregationDuration = {}  # type: ignore[typeddict-item]
     if data.get("relativeAggregationDuration") is not None:
         import capo_lex_models_v2.types.relative_aggregation_duration
 
         out["relative_aggregation_duration"] = (
-            capo_lex_models_v2.types.relative_aggregation_duration.deserialize_json(
+            capo_lex_models_v2.types.relative_aggregation_duration._deserialize_json(
                 data["relativeAggregationDuration"]
             )
         )

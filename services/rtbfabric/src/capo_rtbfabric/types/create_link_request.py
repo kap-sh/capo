@@ -32,13 +32,13 @@ class CreateLinkRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLinkRequest) -> dict:
+def _serialize_json(value: CreateLinkRequest) -> dict:
     out: dict = {}
     out["peerGatewayId"] = value["peer_gateway_id"]
     if "attributes" in value:
         import capo_rtbfabric.types.link_attributes
 
-        out["attributes"] = capo_rtbfabric.types.link_attributes.serialize_json(
+        out["attributes"] = capo_rtbfabric.types.link_attributes._serialize_json(
             value["attributes"]
         )
     if "http_responder_allowed" in value:
@@ -46,10 +46,10 @@ def serialize_json(value: CreateLinkRequest) -> dict:
     if "tags" in value:
         import capo_rtbfabric.types.tags_map
 
-        out["tags"] = capo_rtbfabric.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_rtbfabric.types.tags_map._serialize_json(value["tags"])
     import capo_rtbfabric.types.link_log_settings
 
-    out["logSettings"] = capo_rtbfabric.types.link_log_settings.serialize_json(
+    out["logSettings"] = capo_rtbfabric.types.link_log_settings._serialize_json(
         value["log_settings"]
     )
     if "timeout_in_millis" in value:

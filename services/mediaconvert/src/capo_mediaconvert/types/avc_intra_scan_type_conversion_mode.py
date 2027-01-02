@@ -10,9 +10,9 @@ AvcIntraScanTypeConversionMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AvcIntraScanTypeConversionMode) -> str:
+def _serialize_json(value: AvcIntraScanTypeConversionMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AvcIntraScanTypeConversionMode:
+def _deserialize_json(data: str) -> AvcIntraScanTypeConversionMode:
     return cast(AvcIntraScanTypeConversionMode, data)

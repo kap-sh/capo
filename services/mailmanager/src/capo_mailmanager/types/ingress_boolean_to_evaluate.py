@@ -30,7 +30,7 @@ IngressBooleanToEvaluate: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IngressBooleanToEvaluate) -> dict:
+def _serialize_aws_json_1_0(value: IngressBooleanToEvaluate) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IngressBooleanToEvaluate: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: IngressBooleanToEvaluate) -> dict:
         import capo_mailmanager.types.ingress_analysis
 
         return {
-            "Analysis": capo_mailmanager.types.ingress_analysis.serialize_aws_json_1_0(
+            "Analysis": capo_mailmanager.types.ingress_analysis._serialize_aws_json_1_0(
                 value["Analysis"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: IngressBooleanToEvaluate) -> dict:
         import capo_mailmanager.types.ingress_is_in_address_list
 
         return {
-            "IsInAddressList": capo_mailmanager.types.ingress_is_in_address_list.serialize_aws_json_1_0(
+            "IsInAddressList": capo_mailmanager.types.ingress_is_in_address_list._serialize_aws_json_1_0(
                 value["IsInAddressList"]
             )
         }
@@ -55,12 +55,12 @@ def serialize_aws_json_1_0(value: IngressBooleanToEvaluate) -> dict:
         raise SerializationError("IngressBooleanToEvaluate: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> IngressBooleanToEvaluate:
+def _deserialize_aws_json_1_0(data: dict) -> IngressBooleanToEvaluate:
     if data.get("Analysis") is not None:
         import capo_mailmanager.types.ingress_analysis
 
         return {
-            "Analysis": capo_mailmanager.types.ingress_analysis.deserialize_aws_json_1_0(
+            "Analysis": capo_mailmanager.types.ingress_analysis._deserialize_aws_json_1_0(
                 data["Analysis"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_0(data: dict) -> IngressBooleanToEvaluate:
         import capo_mailmanager.types.ingress_is_in_address_list
 
         return {
-            "IsInAddressList": capo_mailmanager.types.ingress_is_in_address_list.deserialize_aws_json_1_0(
+            "IsInAddressList": capo_mailmanager.types.ingress_is_in_address_list._deserialize_aws_json_1_0(
                 data["IsInAddressList"]
             )
         }
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> IngressBooleanToEvaluate:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IngressBooleanToEvaluate) -> dict:
+def _serialize_cbor(value: IngressBooleanToEvaluate) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IngressBooleanToEvaluate: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -93,7 +93,7 @@ def serialize_cbor(value: IngressBooleanToEvaluate) -> dict:
         import capo_mailmanager.types.ingress_analysis
 
         return {
-            "Analysis": capo_mailmanager.types.ingress_analysis.serialize_cbor(
+            "Analysis": capo_mailmanager.types.ingress_analysis._serialize_cbor(
                 value["Analysis"]
             )
         }
@@ -101,7 +101,7 @@ def serialize_cbor(value: IngressBooleanToEvaluate) -> dict:
         import capo_mailmanager.types.ingress_is_in_address_list
 
         return {
-            "IsInAddressList": capo_mailmanager.types.ingress_is_in_address_list.serialize_cbor(
+            "IsInAddressList": capo_mailmanager.types.ingress_is_in_address_list._serialize_cbor(
                 value["IsInAddressList"]
             )
         }
@@ -109,12 +109,12 @@ def serialize_cbor(value: IngressBooleanToEvaluate) -> dict:
         raise SerializationError("IngressBooleanToEvaluate: no variant present")
 
 
-def deserialize_cbor(data: dict) -> IngressBooleanToEvaluate:
+def _deserialize_cbor(data: dict) -> IngressBooleanToEvaluate:
     if data.get("Analysis") is not None:
         import capo_mailmanager.types.ingress_analysis
 
         return {
-            "Analysis": capo_mailmanager.types.ingress_analysis.deserialize_cbor(
+            "Analysis": capo_mailmanager.types.ingress_analysis._deserialize_cbor(
                 data["Analysis"]
             )
         }
@@ -122,7 +122,7 @@ def deserialize_cbor(data: dict) -> IngressBooleanToEvaluate:
         import capo_mailmanager.types.ingress_is_in_address_list
 
         return {
-            "IsInAddressList": capo_mailmanager.types.ingress_is_in_address_list.deserialize_cbor(
+            "IsInAddressList": capo_mailmanager.types.ingress_is_in_address_list._deserialize_cbor(
                 data["IsInAddressList"]
             )
         }

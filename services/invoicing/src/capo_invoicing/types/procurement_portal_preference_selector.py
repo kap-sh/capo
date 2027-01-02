@@ -21,13 +21,13 @@ class ProcurementPortalPreferenceSelector(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ProcurementPortalPreferenceSelector) -> dict:
+def _serialize_aws_json_1_0(value: ProcurementPortalPreferenceSelector) -> dict:
     out: dict = {}
     if "invoice_unit_arns" in value:
         import capo_invoicing.types.invoice_unit_arns
 
         out["InvoiceUnitArns"] = (
-            capo_invoicing.types.invoice_unit_arns.serialize_aws_json_1_0(
+            capo_invoicing.types.invoice_unit_arns._serialize_aws_json_1_0(
                 value["invoice_unit_arns"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_0(value: ProcurementPortalPreferenceSelector) -> dict:
         import capo_invoicing.types.seller_of_records
 
         out["SellerOfRecords"] = (
-            capo_invoicing.types.seller_of_records.serialize_aws_json_1_0(
+            capo_invoicing.types.seller_of_records._serialize_aws_json_1_0(
                 value["seller_of_records"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ProcurementPortalPreferenceSelector:
+def _deserialize_aws_json_1_0(data: dict) -> ProcurementPortalPreferenceSelector:
     out: ProcurementPortalPreferenceSelector = {}  # type: ignore[typeddict-item]
     if data.get("InvoiceUnitArns") is not None:
         import capo_invoicing.types.invoice_unit_arns
 
         out["invoice_unit_arns"] = (
-            capo_invoicing.types.invoice_unit_arns.deserialize_aws_json_1_0(
+            capo_invoicing.types.invoice_unit_arns._deserialize_aws_json_1_0(
                 data["InvoiceUnitArns"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProcurementPortalPreferenceSelector:
         import capo_invoicing.types.seller_of_records
 
         out["seller_of_records"] = (
-            capo_invoicing.types.seller_of_records.deserialize_aws_json_1_0(
+            capo_invoicing.types.seller_of_records._deserialize_aws_json_1_0(
                 data["SellerOfRecords"]
             )
         )

@@ -16,7 +16,7 @@ class DatetimeRange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatetimeRange) -> dict:
+def _serialize_aws_json_1_1(value: DatetimeRange) -> dict:
     out: dict = {}
     out["Begin"] = value["begin"]
     if "end" in value:
@@ -24,7 +24,7 @@ def serialize_aws_json_1_1(value: DatetimeRange) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DatetimeRange:
+def _deserialize_aws_json_1_1(data: dict) -> DatetimeRange:
     out: DatetimeRange = {}  # type: ignore[typeddict-item]
     if data.get("Begin") is not None:
         out["begin"] = data["Begin"]

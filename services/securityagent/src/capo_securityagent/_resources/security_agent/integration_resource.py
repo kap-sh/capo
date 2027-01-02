@@ -102,11 +102,11 @@ class IntegrationResource:
         ) -> dict[str, Any]:
             import capo_securityagent.types.create_integration_input
 
-            return capo_securityagent.types.create_integration_input.redact_sensitive(
+            return capo_securityagent.types.create_integration_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateIntegration", redact_input=_redact_input),
         )
@@ -164,7 +164,7 @@ class IntegrationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetIntegration")
         )
         input_: capo_securityagent.types.get_integration_input.GetIntegrationInput = {
@@ -221,11 +221,11 @@ class IntegrationResource:
         ) -> dict[str, Any]:
             import capo_securityagent.types.update_integration_output
 
-            return capo_securityagent.types.update_integration_output.redact_sensitive(
+            return capo_securityagent.types.update_integration_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateIntegration", redact_output=_redact_output),
         )
@@ -277,7 +277,7 @@ class IntegrationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteIntegration")
         )
         input_: capo_securityagent.types.delete_integration_input.DeleteIntegrationInput = {
@@ -332,7 +332,7 @@ class IntegrationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListIntegrations")
         )
         input_: capo_securityagent.types.list_integrations_input.ListIntegrationsInput = {}
@@ -409,11 +409,11 @@ class AsyncIntegrationResource:
         ) -> dict[str, Any]:
             import capo_securityagent.types.create_integration_input
 
-            return capo_securityagent.types.create_integration_input.redact_sensitive(
+            return capo_securityagent.types.create_integration_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateIntegration", redact_input=_redact_input),
         )
@@ -472,7 +472,7 @@ class AsyncIntegrationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetIntegration")
         )
         input_: capo_securityagent.types.get_integration_input.GetIntegrationInput = {
@@ -530,11 +530,11 @@ class AsyncIntegrationResource:
         ) -> dict[str, Any]:
             import capo_securityagent.types.update_integration_output
 
-            return capo_securityagent.types.update_integration_output.redact_sensitive(
+            return capo_securityagent.types.update_integration_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateIntegration", redact_output=_redact_output),
         )
@@ -587,7 +587,7 @@ class AsyncIntegrationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteIntegration")
         )
         input_: capo_securityagent.types.delete_integration_input.DeleteIntegrationInput = {
@@ -643,7 +643,7 @@ class AsyncIntegrationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListIntegrations")
         )
         input_: capo_securityagent.types.list_integrations_input.ListIntegrationsInput = {}

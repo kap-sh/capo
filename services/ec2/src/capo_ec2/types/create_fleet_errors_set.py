@@ -13,19 +13,19 @@ CreateFleetErrorsSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateFleetErrorsSet:
+def _deserialize_ec2_query(el: Element) -> CreateFleetErrorsSet:
     import capo_ec2.types.create_fleet_error
 
     out: CreateFleetErrorsSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.create_fleet_error.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.create_fleet_error._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> CreateFleetErrorsSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> CreateFleetErrorsSet:
     import capo_ec2.types.create_fleet_error
 
     out: CreateFleetErrorsSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.create_fleet_error.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.create_fleet_error._deserialize_ec2_query(child))
     return out

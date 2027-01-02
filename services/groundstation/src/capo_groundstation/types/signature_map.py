@@ -6,7 +6,7 @@ SignatureMap: TypeAlias = dict["str", "bool"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: SignatureMap) -> dict:
+def _serialize_json(input_to_serialize: SignatureMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value

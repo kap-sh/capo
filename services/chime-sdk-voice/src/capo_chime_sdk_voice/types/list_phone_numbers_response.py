@@ -19,13 +19,13 @@ class ListPhoneNumbersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPhoneNumbersResponse:
+def _deserialize_json(data: dict) -> ListPhoneNumbersResponse:
     out: ListPhoneNumbersResponse = {}  # type: ignore[typeddict-item]
     if data.get("PhoneNumbers") is not None:
         import capo_chime_sdk_voice.types.phone_number_list
 
         out["phone_numbers"] = (
-            capo_chime_sdk_voice.types.phone_number_list.deserialize_json(
+            capo_chime_sdk_voice.types.phone_number_list._deserialize_json(
                 data["PhoneNumbers"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListPhoneNumbersResponse:
     return out
 
 
-def redact_sensitive(value: ListPhoneNumbersResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListPhoneNumbersResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "phone_numbers" in value:
         import capo_chime_sdk_voice.types.phone_number_list
 
         out["phone_numbers"] = (
-            capo_chime_sdk_voice.types.phone_number_list.redact_sensitive(
+            capo_chime_sdk_voice.types.phone_number_list._redact_sensitive(
                 value["phone_numbers"]
             )
         )

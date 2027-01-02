@@ -9,9 +9,9 @@ ScanMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScanMode) -> str:
+def _serialize_json(value: ScanMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ScanMode:
+def _deserialize_json(data: str) -> ScanMode:
     return cast(ScanMode, data)

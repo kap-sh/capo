@@ -9,9 +9,9 @@ RepositoryAccessMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RepositoryAccessMode) -> str:
+def _serialize_aws_json_1_1(value: RepositoryAccessMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> RepositoryAccessMode:
+def _deserialize_aws_json_1_1(data: str) -> RepositoryAccessMode:
     return cast(RepositoryAccessMode, data)

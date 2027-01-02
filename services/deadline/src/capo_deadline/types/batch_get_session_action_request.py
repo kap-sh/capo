@@ -14,12 +14,12 @@ class BatchGetSessionActionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetSessionActionRequest) -> dict:
+def _serialize_json(value: BatchGetSessionActionRequest) -> dict:
     out: dict = {}
     import capo_deadline.types.batch_get_session_action_identifiers
 
     out["identifiers"] = (
-        capo_deadline.types.batch_get_session_action_identifiers.serialize_json(
+        capo_deadline.types.batch_get_session_action_identifiers._serialize_json(
             value["identifiers"]
         )
     )

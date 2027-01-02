@@ -11,7 +11,7 @@ CustomerGatewayAssociationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CustomerGatewayAssociationList:
+def _deserialize_json(data: list) -> CustomerGatewayAssociationList:
     import capo_networkmanager.types.customer_gateway_association
 
     out: CustomerGatewayAssociationList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> CustomerGatewayAssociationList:
         if item is None:
             continue
         out.append(
-            capo_networkmanager.types.customer_gateway_association.deserialize_json(
+            capo_networkmanager.types.customer_gateway_association._deserialize_json(
                 item
             )
         )

@@ -21,13 +21,13 @@ class UpdateSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSessionRequest) -> dict:
+def _serialize_json(value: UpdateSessionRequest) -> dict:
     out: dict = {}
     if "session_metadata" in value:
         import capo_bedrock_agent_runtime.types.session_metadata_map
 
         out["sessionMetadata"] = (
-            capo_bedrock_agent_runtime.types.session_metadata_map.serialize_json(
+            capo_bedrock_agent_runtime.types.session_metadata_map._serialize_json(
                 value["session_metadata"]
             )
         )

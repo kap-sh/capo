@@ -15,13 +15,13 @@ class ListAnomaliesForInsightFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAnomaliesForInsightFilters) -> dict:
+def _serialize_json(value: ListAnomaliesForInsightFilters) -> dict:
     out: dict = {}
     if "service_collection" in value:
         import capo_devops_guru.types.service_collection
 
         out["ServiceCollection"] = (
-            capo_devops_guru.types.service_collection.serialize_json(
+            capo_devops_guru.types.service_collection._serialize_json(
                 value["service_collection"]
             )
         )

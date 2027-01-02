@@ -8,6 +8,6 @@ class UpdateStreamProcessorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateStreamProcessorResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateStreamProcessorResponse:
     out: UpdateStreamProcessorResponse = {}  # type: ignore[typeddict-item]
     return out

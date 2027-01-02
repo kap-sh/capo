@@ -13,5 +13,5 @@ CertificateAssociationStatusCode: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> CertificateAssociationStatusCode:
+def _deserialize_cbor(data: str) -> CertificateAssociationStatusCode:
     return cast(CertificateAssociationStatusCode, data)

@@ -16,7 +16,7 @@ class ModifyVpcTenancyResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyVpcTenancyResult:
+def _deserialize_ec2_query(el: Element) -> ModifyVpcTenancyResult:
     out: ModifyVpcTenancyResult = {}  # type: ignore[typeddict-item]
     child_return_value = el.find("return")
     if child_return_value is not None:

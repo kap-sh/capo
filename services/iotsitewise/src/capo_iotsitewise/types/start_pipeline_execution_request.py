@@ -40,13 +40,13 @@ class StartPipelineExecutionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartPipelineExecutionRequest) -> dict:
+def _serialize_json(value: StartPipelineExecutionRequest) -> dict:
     out: dict = {}
     if "execution_environment_variable_overrides" in value:
         import capo_iotsitewise.types.execution_environment_variables
 
         out["executionEnvironmentVariableOverrides"] = (
-            capo_iotsitewise.types.execution_environment_variables.serialize_json(
+            capo_iotsitewise.types.execution_environment_variables._serialize_json(
                 value["execution_environment_variable_overrides"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(value: StartPipelineExecutionRequest) -> dict:
         import capo_iotsitewise.types.mount_overrides
 
         out["executionMountOverrides"] = (
-            capo_iotsitewise.types.mount_overrides.serialize_json(
+            capo_iotsitewise.types.mount_overrides._serialize_json(
                 value["execution_mount_overrides"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_json(value: StartPipelineExecutionRequest) -> dict:
         import capo_iotsitewise.types.artifacts_persistence_configuration
 
         out["executionArtifactsPersistenceConfigurationOverrides"] = (
-            capo_iotsitewise.types.artifacts_persistence_configuration.serialize_json(
+            capo_iotsitewise.types.artifacts_persistence_configuration._serialize_json(
                 value["execution_artifacts_persistence_configuration_overrides"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_json(value: StartPipelineExecutionRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: StartPipelineExecutionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartPipelineExecutionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "execution_environment_variable_overrides" in value:
         out["execution_environment_variable_overrides"] = (

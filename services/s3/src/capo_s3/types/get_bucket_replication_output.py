@@ -17,14 +17,14 @@ class GetBucketReplicationOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetBucketReplicationOutput:
+def _deserialize_xml(el: Element) -> GetBucketReplicationOutput:
     out: GetBucketReplicationOutput = {}  # type: ignore[typeddict-item]
     child_replication_configuration = el.find("ReplicationConfiguration")
     if child_replication_configuration is not None:
         import capo_s3.types.replication_configuration
 
         out["replication_configuration"] = (
-            capo_s3.types.replication_configuration.deserialize_xml(
+            capo_s3.types.replication_configuration._deserialize_xml(
                 child_replication_configuration
             )
         )

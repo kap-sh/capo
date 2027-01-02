@@ -22,12 +22,12 @@ class ListReputationEntitiesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListReputationEntitiesRequest) -> dict:
+def _serialize_json(value: ListReputationEntitiesRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_sesv2.types.reputation_entity_filter
 
-        out["Filter"] = capo_sesv2.types.reputation_entity_filter.serialize_json(
+        out["Filter"] = capo_sesv2.types.reputation_entity_filter._serialize_json(
             value["filter"]
         )
     if "next_token" in value:

@@ -21,19 +21,19 @@ class UpdateSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSettings) -> dict:
+def _serialize_json(value: UpdateSettings) -> dict:
     out: dict = {}
     import capo_license_manager_user_subscriptions.types.subnets
 
     out["AddSubnets"] = (
-        capo_license_manager_user_subscriptions.types.subnets.serialize_json(
+        capo_license_manager_user_subscriptions.types.subnets._serialize_json(
             value["add_subnets"]
         )
     )
     import capo_license_manager_user_subscriptions.types.subnets
 
     out["RemoveSubnets"] = (
-        capo_license_manager_user_subscriptions.types.subnets.serialize_json(
+        capo_license_manager_user_subscriptions.types.subnets._serialize_json(
             value["remove_subnets"]
         )
     )

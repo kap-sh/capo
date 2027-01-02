@@ -14,7 +14,7 @@ class OrganizationKubernetesAuditLogsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationKubernetesAuditLogsConfiguration) -> dict:
+def _serialize_json(value: OrganizationKubernetesAuditLogsConfiguration) -> dict:
     out: dict = {}
     if "auto_enable" in value:
         out["autoEnable"] = value["auto_enable"]

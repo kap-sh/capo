@@ -11,7 +11,7 @@ ConnectPeerAssociationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConnectPeerAssociationList:
+def _deserialize_json(data: list) -> ConnectPeerAssociationList:
     import capo_networkmanager.types.connect_peer_association
 
     out: ConnectPeerAssociationList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ConnectPeerAssociationList:
         if item is None:
             continue
         out.append(
-            capo_networkmanager.types.connect_peer_association.deserialize_json(item)
+            capo_networkmanager.types.connect_peer_association._deserialize_json(item)
         )
     return out

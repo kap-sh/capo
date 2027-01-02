@@ -16,7 +16,7 @@ class UnshareDirectoryResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UnshareDirectoryResult:
+def _deserialize_aws_json_1_1(data: dict) -> UnshareDirectoryResult:
     out: UnshareDirectoryResult = {}  # type: ignore[typeddict-item]
     if data.get("SharedDirectoryId") is not None:
         out["shared_directory_id"] = data["SharedDirectoryId"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(data: dict) -> UnshareDirectoryResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UnshareDirectoryResult:
+def _deserialize_cbor(data: dict) -> UnshareDirectoryResult:
     out: UnshareDirectoryResult = {}  # type: ignore[typeddict-item]
     if data.get("SharedDirectoryId") is not None:
         out["shared_directory_id"] = data["SharedDirectoryId"]

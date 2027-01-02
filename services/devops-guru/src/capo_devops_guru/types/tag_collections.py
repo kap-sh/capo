@@ -9,21 +9,21 @@ TagCollections: TypeAlias = list["capo_devops_guru.types.tag_collection.TagColle
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagCollections) -> list:
+def _serialize_json(value: TagCollections) -> list:
     import capo_devops_guru.types.tag_collection
 
     out: list = []
     for item in value:
-        out.append(capo_devops_guru.types.tag_collection.serialize_json(item))
+        out.append(capo_devops_guru.types.tag_collection._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> TagCollections:
+def _deserialize_json(data: list) -> TagCollections:
     import capo_devops_guru.types.tag_collection
 
     out: TagCollections = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_devops_guru.types.tag_collection.deserialize_json(item))
+        out.append(capo_devops_guru.types.tag_collection._deserialize_json(item))
     return out

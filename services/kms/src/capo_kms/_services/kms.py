@@ -282,7 +282,7 @@ class KMSClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[KMSClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -359,7 +359,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelKeyDeletion")
         )
         input_: capo_kms.types.cancel_key_deletion_request.CancelKeyDeletionRequest = {
@@ -416,7 +416,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ConnectCustomKeyStore")
         )
         input_: capo_kms.types.connect_custom_key_store_request.ConnectCustomKeyStoreRequest = {
@@ -473,7 +473,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAlias")
         )
         input_: capo_kms.types.create_alias_request.CreateAliasRequest = {
@@ -586,11 +586,11 @@ class KMSClient:
         ) -> dict[str, Any]:
             import capo_kms.types.create_custom_key_store_request
 
-            return capo_kms.types.create_custom_key_store_request.redact_sensitive(
+            return capo_kms.types.create_custom_key_store_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateCustomKeyStore", redact_input=_redact_input),
         )
@@ -710,7 +710,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGrant")
         )
         input_: capo_kms.types.create_grant_request.CreateGrantRequest = {
@@ -810,7 +810,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateKey")
         )
         input_: capo_kms.types.create_key_request.CreateKeyRequest = {}
@@ -907,9 +907,9 @@ class KMSClient:
         ) -> dict[str, Any]:
             import capo_kms.types.decapsulate_response
 
-            return capo_kms.types.decapsulate_response.redact_sensitive(output)
+            return capo_kms.types.decapsulate_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("Decapsulate", redact_output=_redact_output),
         )
@@ -1006,9 +1006,9 @@ class KMSClient:
         ) -> dict[str, Any]:
             import capo_kms.types.decrypt_response
 
-            return capo_kms.types.decrypt_response.redact_sensitive(output)
+            return capo_kms.types.decrypt_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("Decrypt", redact_output=_redact_output)
         )
         input_: capo_kms.types.decrypt_request.DecryptRequest = {}
@@ -1074,7 +1074,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAlias")
         )
         input_: capo_kms.types.delete_alias_request.DeleteAliasRequest = {
@@ -1128,7 +1128,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCustomKeyStore")
         )
         input_: capo_kms.types.delete_custom_key_store_request.DeleteCustomKeyStoreRequest = {
@@ -1188,7 +1188,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteImportedKeyMaterial")
         )
         input_: capo_kms.types.delete_imported_key_material_request.DeleteImportedKeyMaterialRequest = {
@@ -1266,9 +1266,11 @@ class KMSClient:
         ) -> dict[str, Any]:
             import capo_kms.types.derive_shared_secret_response
 
-            return capo_kms.types.derive_shared_secret_response.redact_sensitive(output)
+            return capo_kms.types.derive_shared_secret_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeriveSharedSecret", redact_output=_redact_output),
         )
@@ -1345,11 +1347,11 @@ class KMSClient:
         ) -> dict[str, Any]:
             import capo_kms.types.describe_custom_key_stores_response
 
-            return capo_kms.types.describe_custom_key_stores_response.redact_sensitive(
+            return capo_kms.types.describe_custom_key_stores_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeCustomKeyStores", redact_output=_redact_output),
         )
@@ -1460,7 +1462,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeKey")
         )
         input_: capo_kms.types.describe_key_request.DescribeKeyRequest = {
@@ -1515,7 +1517,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableKey")
         )
         input_: capo_kms.types.disable_key_request.DisableKeyRequest = {
@@ -1570,7 +1572,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableKeyRotation")
         )
         input_: capo_kms.types.disable_key_rotation_request.DisableKeyRotationRequest = {
@@ -1623,7 +1625,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisconnectCustomKeyStore")
         )
         input_: capo_kms.types.disconnect_custom_key_store_request.DisconnectCustomKeyStoreRequest = {
@@ -1677,7 +1679,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableKey")
         )
         input_: capo_kms.types.enable_key_request.EnableKeyRequest = {"key_id": key_id}
@@ -1734,7 +1736,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableKeyRotation")
         )
         input_: capo_kms.types.enable_key_rotation_request.EnableKeyRotationRequest = {
@@ -1808,9 +1810,9 @@ class KMSClient:
         ) -> dict[str, Any]:
             import capo_kms.types.encapsulate_response
 
-            return capo_kms.types.encapsulate_response.redact_sensitive(output)
+            return capo_kms.types.encapsulate_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("Encapsulate", redact_output=_redact_output),
         )
@@ -1896,9 +1898,9 @@ class KMSClient:
         ) -> dict[str, Any]:
             import capo_kms.types.encrypt_request
 
-            return capo_kms.types.encrypt_request.redact_sensitive(input_)
+            return capo_kms.types.encrypt_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("Encrypt", redact_input=_redact_input)
         )
         input_: capo_kms.types.encrypt_request.EncryptRequest = {
@@ -1989,9 +1991,9 @@ class KMSClient:
         ) -> dict[str, Any]:
             import capo_kms.types.generate_data_key_response
 
-            return capo_kms.types.generate_data_key_response.redact_sensitive(output)
+            return capo_kms.types.generate_data_key_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GenerateDataKey", redact_output=_redact_output),
         )
@@ -2083,11 +2085,11 @@ class KMSClient:
         ) -> dict[str, Any]:
             import capo_kms.types.generate_data_key_pair_response
 
-            return capo_kms.types.generate_data_key_pair_response.redact_sensitive(
+            return capo_kms.types.generate_data_key_pair_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GenerateDataKeyPair", redact_output=_redact_output),
         )
@@ -2169,7 +2171,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GenerateDataKeyPairWithoutPlaintext")
         )
         input_: capo_kms.types.generate_data_key_pair_without_plaintext_request.GenerateDataKeyPairWithoutPlaintextRequest = {
@@ -2251,7 +2253,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GenerateDataKeyWithoutPlaintext")
         )
         input_: capo_kms.types.generate_data_key_without_plaintext_request.GenerateDataKeyWithoutPlaintextRequest = {
@@ -2334,9 +2336,9 @@ class KMSClient:
         ) -> dict[str, Any]:
             import capo_kms.types.generate_mac_request
 
-            return capo_kms.types.generate_mac_request.redact_sensitive(input_)
+            return capo_kms.types.generate_mac_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GenerateMac", redact_input=_redact_input),
         )
@@ -2411,9 +2413,9 @@ class KMSClient:
         ) -> dict[str, Any]:
             import capo_kms.types.generate_random_response
 
-            return capo_kms.types.generate_random_response.redact_sensitive(output)
+            return capo_kms.types.generate_random_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GenerateRandom", redact_output=_redact_output),
         )
@@ -2472,7 +2474,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetKeyLastUsage")
         )
         input_: capo_kms.types.get_key_last_usage_request.GetKeyLastUsageRequest = {
@@ -2533,7 +2535,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetKeyPolicy")
         )
         input_: capo_kms.types.get_key_policy_request.GetKeyPolicyRequest = {
@@ -2585,7 +2587,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetKeyRotationStatus")
         )
         input_: capo_kms.types.get_key_rotation_status_request.GetKeyRotationStatusRequest = {
@@ -2644,11 +2646,11 @@ class KMSClient:
         ) -> dict[str, Any]:
             import capo_kms.types.get_parameters_for_import_response
 
-            return capo_kms.types.get_parameters_for_import_response.redact_sensitive(
+            return capo_kms.types.get_parameters_for_import_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetParametersForImport", redact_output=_redact_output),
         )
@@ -2713,7 +2715,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPublicKey")
         )
         input_: capo_kms.types.get_public_key_request.GetPublicKeyRequest = {
@@ -2795,7 +2797,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportKeyMaterial")
         )
         input_: capo_kms.types.import_key_material_request.ImportKeyMaterialRequest = {
@@ -2866,7 +2868,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAliases")
         )
         input_: capo_kms.types.list_aliases_request.ListAliasesRequest = {}
@@ -2959,7 +2961,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGrants")
         )
         input_: capo_kms.types.list_grants_request.ListGrantsRequest = {
@@ -3066,7 +3068,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListKeyPolicies")
         )
         input_: capo_kms.types.list_key_policies_request.ListKeyPoliciesRequest = {
@@ -3152,7 +3154,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListKeyRotations")
         )
         input_: capo_kms.types.list_key_rotations_request.ListKeyRotationsRequest = {
@@ -3247,7 +3249,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListKeys")
         )
         input_: capo_kms.types.list_keys_request.ListKeysRequest = {}
@@ -3335,7 +3337,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceTags")
         )
         input_: capo_kms.types.list_resource_tags_request.ListResourceTagsRequest = {
@@ -3422,7 +3424,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRetirableGrants")
         )
         input_: capo_kms.types.list_retirable_grants_request.ListRetirableGrantsRequest = {}
@@ -3522,7 +3524,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutKeyPolicy")
         )
         input_: capo_kms.types.put_key_policy_request.PutKeyPolicyRequest = {
@@ -3620,7 +3622,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReEncrypt")
         )
         input_: capo_kms.types.re_encrypt_request.ReEncryptRequest = {
@@ -3712,7 +3714,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReplicateKey")
         )
         input_: capo_kms.types.replicate_key_request.ReplicateKeyRequest = {
@@ -3787,7 +3789,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RetireGrant")
         )
         input_: capo_kms.types.retire_grant_request.RetireGrantRequest = {}
@@ -3854,7 +3856,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokeGrant")
         )
         input_: capo_kms.types.revoke_grant_request.RevokeGrantRequest = {
@@ -3916,7 +3918,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RotateKeyOnDemand")
         )
         input_: capo_kms.types.rotate_key_on_demand_request.RotateKeyOnDemandRequest = {
@@ -3969,7 +3971,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ScheduleKeyDeletion")
         )
         input_: capo_kms.types.schedule_key_deletion_request.ScheduleKeyDeletionRequest = {
@@ -4047,9 +4049,9 @@ class KMSClient:
         ) -> dict[str, Any]:
             import capo_kms.types.sign_request
 
-            return capo_kms.types.sign_request.redact_sensitive(input_)
+            return capo_kms.types.sign_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("Sign", redact_input=_redact_input)
         )
         input_: capo_kms.types.sign_request.SignRequest = {
@@ -4113,7 +4115,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_kms.types.tag_resource_request.TagResourceRequest = {
@@ -4169,7 +4171,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_kms.types.untag_resource_request.UntagResourceRequest = {
@@ -4225,7 +4227,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAlias")
         )
         input_: capo_kms.types.update_alias_request.UpdateAliasRequest = {
@@ -4350,11 +4352,11 @@ class KMSClient:
         ) -> dict[str, Any]:
             import capo_kms.types.update_custom_key_store_request
 
-            return capo_kms.types.update_custom_key_store_request.redact_sensitive(
+            return capo_kms.types.update_custom_key_store_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateCustomKeyStore", redact_input=_redact_input),
         )
@@ -4434,7 +4436,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateKeyDescription")
         )
         input_: capo_kms.types.update_key_description_request.UpdateKeyDescriptionRequest = {
@@ -4495,7 +4497,7 @@ class KMSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePrimaryRegion")
         )
         input_: capo_kms.types.update_primary_region_request.UpdatePrimaryRegionRequest = {
@@ -4575,9 +4577,9 @@ class KMSClient:
         ) -> dict[str, Any]:
             import capo_kms.types.verify_request
 
-            return capo_kms.types.verify_request.redact_sensitive(input_)
+            return capo_kms.types.verify_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("Verify", redact_input=_redact_input)
         )
         input_: capo_kms.types.verify_request.VerifyRequest = {
@@ -4660,9 +4662,9 @@ class KMSClient:
         ) -> dict[str, Any]:
             import capo_kms.types.verify_mac_request
 
-            return capo_kms.types.verify_mac_request.redact_sensitive(input_)
+            return capo_kms.types.verify_mac_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("VerifyMac", redact_input=_redact_input)
         )
         input_: capo_kms.types.verify_mac_request.VerifyMacRequest = {

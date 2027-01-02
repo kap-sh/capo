@@ -14,13 +14,13 @@ class VirtualNodeHttp2ConnectionPool(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualNodeHttp2ConnectionPool) -> dict:
+def _serialize_json(value: VirtualNodeHttp2ConnectionPool) -> dict:
     out: dict = {}
     out["maxRequests"] = value["max_requests"]
     return out
 
 
-def deserialize_json(data: dict) -> VirtualNodeHttp2ConnectionPool:
+def _deserialize_json(data: dict) -> VirtualNodeHttp2ConnectionPool:
     out: VirtualNodeHttp2ConnectionPool = {}  # type: ignore[typeddict-item]
     if data.get("maxRequests") is not None:
         out["max_requests"] = data["maxRequests"]

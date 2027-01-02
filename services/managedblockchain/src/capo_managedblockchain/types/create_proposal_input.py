@@ -30,13 +30,13 @@ class CreateProposalInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProposalInput) -> dict:
+def _serialize_json(value: CreateProposalInput) -> dict:
     out: dict = {}
     out["ClientRequestToken"] = value["client_request_token"]
     out["MemberId"] = value["member_id"]
     import capo_managedblockchain.types.proposal_actions
 
-    out["Actions"] = capo_managedblockchain.types.proposal_actions.serialize_json(
+    out["Actions"] = capo_managedblockchain.types.proposal_actions._serialize_json(
         value["actions"]
     )
     if "description" in value:
@@ -44,7 +44,7 @@ def serialize_json(value: CreateProposalInput) -> dict:
     if "tags" in value:
         import capo_managedblockchain.types.input_tag_map
 
-        out["Tags"] = capo_managedblockchain.types.input_tag_map.serialize_json(
+        out["Tags"] = capo_managedblockchain.types.input_tag_map._serialize_json(
             value["tags"]
         )
     return out

@@ -28,38 +28,38 @@ class ScheduledActionType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ScheduledActionType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "resize_cluster" in value:
         import capo_redshift.types.resize_cluster_message
 
-        capo_redshift.types.resize_cluster_message.serialize_query(
+        capo_redshift.types.resize_cluster_message._serialize_query(
             value["resize_cluster"], pairs, f"{key_prefix}ResizeCluster"
         )
     if "pause_cluster" in value:
         import capo_redshift.types.pause_cluster_message
 
-        capo_redshift.types.pause_cluster_message.serialize_query(
+        capo_redshift.types.pause_cluster_message._serialize_query(
             value["pause_cluster"], pairs, f"{key_prefix}PauseCluster"
         )
     if "resume_cluster" in value:
         import capo_redshift.types.resume_cluster_message
 
-        capo_redshift.types.resume_cluster_message.serialize_query(
+        capo_redshift.types.resume_cluster_message._serialize_query(
             value["resume_cluster"], pairs, f"{key_prefix}ResumeCluster"
         )
 
 
-def deserialize_query(el: Element) -> ScheduledActionType:
+def _deserialize_query(el: Element) -> ScheduledActionType:
     out: ScheduledActionType = {}  # type: ignore[typeddict-item]
     child_resize_cluster = el.find("ResizeCluster")
     if child_resize_cluster is not None:
         import capo_redshift.types.resize_cluster_message
 
         out["resize_cluster"] = (
-            capo_redshift.types.resize_cluster_message.deserialize_query(
+            capo_redshift.types.resize_cluster_message._deserialize_query(
                 child_resize_cluster
             )
         )
@@ -68,7 +68,7 @@ def deserialize_query(el: Element) -> ScheduledActionType:
         import capo_redshift.types.pause_cluster_message
 
         out["pause_cluster"] = (
-            capo_redshift.types.pause_cluster_message.deserialize_query(
+            capo_redshift.types.pause_cluster_message._deserialize_query(
                 child_pause_cluster
             )
         )
@@ -77,7 +77,7 @@ def deserialize_query(el: Element) -> ScheduledActionType:
         import capo_redshift.types.resume_cluster_message
 
         out["resume_cluster"] = (
-            capo_redshift.types.resume_cluster_message.deserialize_query(
+            capo_redshift.types.resume_cluster_message._deserialize_query(
                 child_resume_cluster
             )
         )

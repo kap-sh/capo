@@ -26,13 +26,13 @@ class UpdateChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateChannelRequest) -> dict:
+def _serialize_json(value: UpdateChannelRequest) -> dict:
     out: dict = {}
     if "iceberg_destination_update" in value:
         import capo_kafka.types.iceberg_destination_update
 
         out["icebergDestinationUpdate"] = (
-            capo_kafka.types.iceberg_destination_update.serialize_json(
+            capo_kafka.types.iceberg_destination_update._serialize_json(
                 value["iceberg_destination_update"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: UpdateChannelRequest) -> dict:
         import capo_kafka.types.s3_destination_update
 
         out["s3DestinationUpdate"] = (
-            capo_kafka.types.s3_destination_update.serialize_json(
+            capo_kafka.types.s3_destination_update._serialize_json(
                 value["s3_destination_update"]
             )
         )

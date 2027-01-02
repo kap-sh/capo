@@ -19,7 +19,7 @@ class CreateRegistrationAssociationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateRegistrationAssociationRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateRegistrationAssociationRequest) -> dict:
     out: dict = {}
     out["RegistrationId"] = value["registration_id"]
     out["ResourceId"] = value["resource_id"]

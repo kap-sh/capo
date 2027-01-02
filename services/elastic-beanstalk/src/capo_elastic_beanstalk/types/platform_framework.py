@@ -18,7 +18,7 @@ class PlatformFramework(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PlatformFramework:
+def _deserialize_query(el: Element) -> PlatformFramework:
     out: PlatformFramework = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:

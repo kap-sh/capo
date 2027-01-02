@@ -25,7 +25,7 @@ class ModifyDBClusterSnapshotAttributeMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyDBClusterSnapshotAttributeMessage,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -43,12 +43,12 @@ def serialize_query(
     if "values_to_add" in value:
         import capo_neptune.types.attribute_value_list
 
-        capo_neptune.types.attribute_value_list.serialize_query(
+        capo_neptune.types.attribute_value_list._serialize_query(
             value["values_to_add"], pairs, f"{key_prefix}ValuesToAdd"
         )
     if "values_to_remove" in value:
         import capo_neptune.types.attribute_value_list
 
-        capo_neptune.types.attribute_value_list.serialize_query(
+        capo_neptune.types.attribute_value_list._serialize_query(
             value["values_to_remove"], pairs, f"{key_prefix}ValuesToRemove"
         )

@@ -29,13 +29,13 @@ class DolbyVisionMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DolbyVisionMetadata:
+def _deserialize_json(data: dict) -> DolbyVisionMetadata:
     out: DolbyVisionMetadata = {}  # type: ignore[typeddict-item]
     if data.get("baseLayer") is not None:
         import capo_mediaconvert.types.dolby_vision_presence
 
         out["base_layer"] = (
-            capo_mediaconvert.types.dolby_vision_presence.deserialize_json(
+            capo_mediaconvert.types.dolby_vision_presence._deserialize_json(
                 data["baseLayer"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> DolbyVisionMetadata:
         import capo_mediaconvert.types.dolby_vision_presence
 
         out["enhancement_layer"] = (
-            capo_mediaconvert.types.dolby_vision_presence.deserialize_json(
+            capo_mediaconvert.types.dolby_vision_presence._deserialize_json(
                 data["enhancementLayer"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> DolbyVisionMetadata:
     if data.get("rpu") is not None:
         import capo_mediaconvert.types.dolby_vision_presence
 
-        out["rpu"] = capo_mediaconvert.types.dolby_vision_presence.deserialize_json(
+        out["rpu"] = capo_mediaconvert.types.dolby_vision_presence._deserialize_json(
             data["rpu"]
         )
     return out

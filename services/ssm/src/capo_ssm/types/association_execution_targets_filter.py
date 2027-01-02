@@ -17,12 +17,12 @@ class AssociationExecutionTargetsFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociationExecutionTargetsFilter) -> dict:
+def _serialize_aws_json_1_1(value: AssociationExecutionTargetsFilter) -> dict:
     out: dict = {}
     import capo_ssm.types.association_execution_targets_filter_key
 
     out["Key"] = (
-        capo_ssm.types.association_execution_targets_filter_key.serialize_aws_json_1_1(
+        capo_ssm.types.association_execution_targets_filter_key._serialize_aws_json_1_1(
             value["key"]
         )
     )

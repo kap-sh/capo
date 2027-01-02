@@ -6,9 +6,9 @@ SearchType: TypeAlias = Literal["SEMANTIC",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchType) -> str:
+def _serialize_json(value: SearchType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SearchType:
+def _deserialize_json(data: str) -> SearchType:
     return cast(SearchType, data)

@@ -62,19 +62,19 @@ class AvcIntraSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AvcIntraSettings) -> dict:
+def _serialize_json(value: AvcIntraSettings) -> dict:
     out: dict = {}
     if "avc_intra_class" in value:
         import capo_mediaconvert.types.avc_intra_class
 
-        out["avcIntraClass"] = capo_mediaconvert.types.avc_intra_class.serialize_json(
+        out["avcIntraClass"] = capo_mediaconvert.types.avc_intra_class._serialize_json(
             value["avc_intra_class"]
         )
     if "avc_intra_uhd_settings" in value:
         import capo_mediaconvert.types.avc_intra_uhd_settings
 
         out["avcIntraUhdSettings"] = (
-            capo_mediaconvert.types.avc_intra_uhd_settings.serialize_json(
+            capo_mediaconvert.types.avc_intra_uhd_settings._serialize_json(
                 value["avc_intra_uhd_settings"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_json(value: AvcIntraSettings) -> dict:
         import capo_mediaconvert.types.avc_intra_framerate_control
 
         out["framerateControl"] = (
-            capo_mediaconvert.types.avc_intra_framerate_control.serialize_json(
+            capo_mediaconvert.types.avc_intra_framerate_control._serialize_json(
                 value["framerate_control"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_json(value: AvcIntraSettings) -> dict:
         import capo_mediaconvert.types.avc_intra_framerate_conversion_algorithm
 
         out["framerateConversionAlgorithm"] = (
-            capo_mediaconvert.types.avc_intra_framerate_conversion_algorithm.serialize_json(
+            capo_mediaconvert.types.avc_intra_framerate_conversion_algorithm._serialize_json(
                 value["framerate_conversion_algorithm"]
             )
         )
@@ -102,7 +102,7 @@ def serialize_json(value: AvcIntraSettings) -> dict:
         import capo_mediaconvert.types.avc_intra_interlace_mode
 
         out["interlaceMode"] = (
-            capo_mediaconvert.types.avc_intra_interlace_mode.serialize_json(
+            capo_mediaconvert.types.avc_intra_interlace_mode._serialize_json(
                 value["interlace_mode"]
             )
         )
@@ -110,7 +110,7 @@ def serialize_json(value: AvcIntraSettings) -> dict:
         import capo_mediaconvert.types.__list_of_frame_metric_type
 
         out["perFrameMetrics"] = (
-            capo_mediaconvert.types.__list_of_frame_metric_type.serialize_json(
+            capo_mediaconvert.types.__list_of_frame_metric_type._serialize_json(
                 value["per_frame_metrics"]
             )
         )
@@ -118,32 +118,32 @@ def serialize_json(value: AvcIntraSettings) -> dict:
         import capo_mediaconvert.types.avc_intra_scan_type_conversion_mode
 
         out["scanTypeConversionMode"] = (
-            capo_mediaconvert.types.avc_intra_scan_type_conversion_mode.serialize_json(
+            capo_mediaconvert.types.avc_intra_scan_type_conversion_mode._serialize_json(
                 value["scan_type_conversion_mode"]
             )
         )
     if "slow_pal" in value:
         import capo_mediaconvert.types.avc_intra_slow_pal
 
-        out["slowPal"] = capo_mediaconvert.types.avc_intra_slow_pal.serialize_json(
+        out["slowPal"] = capo_mediaconvert.types.avc_intra_slow_pal._serialize_json(
             value["slow_pal"]
         )
     if "telecine" in value:
         import capo_mediaconvert.types.avc_intra_telecine
 
-        out["telecine"] = capo_mediaconvert.types.avc_intra_telecine.serialize_json(
+        out["telecine"] = capo_mediaconvert.types.avc_intra_telecine._serialize_json(
             value["telecine"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AvcIntraSettings:
+def _deserialize_json(data: dict) -> AvcIntraSettings:
     out: AvcIntraSettings = {}  # type: ignore[typeddict-item]
     if data.get("avcIntraClass") is not None:
         import capo_mediaconvert.types.avc_intra_class
 
         out["avc_intra_class"] = (
-            capo_mediaconvert.types.avc_intra_class.deserialize_json(
+            capo_mediaconvert.types.avc_intra_class._deserialize_json(
                 data["avcIntraClass"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_json(data: dict) -> AvcIntraSettings:
         import capo_mediaconvert.types.avc_intra_uhd_settings
 
         out["avc_intra_uhd_settings"] = (
-            capo_mediaconvert.types.avc_intra_uhd_settings.deserialize_json(
+            capo_mediaconvert.types.avc_intra_uhd_settings._deserialize_json(
                 data["avcIntraUhdSettings"]
             )
         )
@@ -159,7 +159,7 @@ def deserialize_json(data: dict) -> AvcIntraSettings:
         import capo_mediaconvert.types.avc_intra_framerate_control
 
         out["framerate_control"] = (
-            capo_mediaconvert.types.avc_intra_framerate_control.deserialize_json(
+            capo_mediaconvert.types.avc_intra_framerate_control._deserialize_json(
                 data["framerateControl"]
             )
         )
@@ -167,7 +167,7 @@ def deserialize_json(data: dict) -> AvcIntraSettings:
         import capo_mediaconvert.types.avc_intra_framerate_conversion_algorithm
 
         out["framerate_conversion_algorithm"] = (
-            capo_mediaconvert.types.avc_intra_framerate_conversion_algorithm.deserialize_json(
+            capo_mediaconvert.types.avc_intra_framerate_conversion_algorithm._deserialize_json(
                 data["framerateConversionAlgorithm"]
             )
         )
@@ -179,7 +179,7 @@ def deserialize_json(data: dict) -> AvcIntraSettings:
         import capo_mediaconvert.types.avc_intra_interlace_mode
 
         out["interlace_mode"] = (
-            capo_mediaconvert.types.avc_intra_interlace_mode.deserialize_json(
+            capo_mediaconvert.types.avc_intra_interlace_mode._deserialize_json(
                 data["interlaceMode"]
             )
         )
@@ -187,7 +187,7 @@ def deserialize_json(data: dict) -> AvcIntraSettings:
         import capo_mediaconvert.types.__list_of_frame_metric_type
 
         out["per_frame_metrics"] = (
-            capo_mediaconvert.types.__list_of_frame_metric_type.deserialize_json(
+            capo_mediaconvert.types.__list_of_frame_metric_type._deserialize_json(
                 data["perFrameMetrics"]
             )
         )
@@ -195,20 +195,20 @@ def deserialize_json(data: dict) -> AvcIntraSettings:
         import capo_mediaconvert.types.avc_intra_scan_type_conversion_mode
 
         out["scan_type_conversion_mode"] = (
-            capo_mediaconvert.types.avc_intra_scan_type_conversion_mode.deserialize_json(
+            capo_mediaconvert.types.avc_intra_scan_type_conversion_mode._deserialize_json(
                 data["scanTypeConversionMode"]
             )
         )
     if data.get("slowPal") is not None:
         import capo_mediaconvert.types.avc_intra_slow_pal
 
-        out["slow_pal"] = capo_mediaconvert.types.avc_intra_slow_pal.deserialize_json(
+        out["slow_pal"] = capo_mediaconvert.types.avc_intra_slow_pal._deserialize_json(
             data["slowPal"]
         )
     if data.get("telecine") is not None:
         import capo_mediaconvert.types.avc_intra_telecine
 
-        out["telecine"] = capo_mediaconvert.types.avc_intra_telecine.deserialize_json(
+        out["telecine"] = capo_mediaconvert.types.avc_intra_telecine._deserialize_json(
             data["telecine"]
         )
     return out

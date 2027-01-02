@@ -11,18 +11,20 @@ ContextMap: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(input_to_serialize: ContextMap) -> dict:
+def _serialize_aws_json_1_0(input_to_serialize: ContextMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_verifiedpermissions.types.attribute_value
 
         out[key] = (
-            capo_verifiedpermissions.types.attribute_value.serialize_aws_json_1_0(value)
+            capo_verifiedpermissions.types.attribute_value._serialize_aws_json_1_0(
+                value
+            )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ContextMap:
+def _deserialize_aws_json_1_0(data: dict) -> ContextMap:
     out: ContextMap = {}
     for key, value in data.items():
         if value is None:
@@ -30,7 +32,7 @@ def deserialize_aws_json_1_0(data: dict) -> ContextMap:
         import capo_verifiedpermissions.types.attribute_value
 
         out[key] = (
-            capo_verifiedpermissions.types.attribute_value.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.attribute_value._deserialize_aws_json_1_0(
                 value
             )
         )

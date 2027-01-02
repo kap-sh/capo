@@ -17,10 +17,10 @@ class RemoveTagsFromCertificateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemoveTagsFromCertificateRequest) -> dict:
+def _serialize_aws_json_1_1(value: RemoveTagsFromCertificateRequest) -> dict:
     out: dict = {}
     out["CertificateArn"] = value["certificate_arn"]
     import capo_acm.types.tag_list
 
-    out["Tags"] = capo_acm.types.tag_list.serialize_aws_json_1_1(value["tags"])
+    out["Tags"] = capo_acm.types.tag_list._serialize_aws_json_1_1(value["tags"])
     return out

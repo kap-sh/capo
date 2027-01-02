@@ -22,7 +22,7 @@ IgnoreNearExpected: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IgnoreNearExpected) -> dict:
+def _serialize_json(value: IgnoreNearExpected) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IgnoreNearExpected: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -55,7 +55,7 @@ def serialize_json(value: IgnoreNearExpected) -> dict:
         raise SerializationError("IgnoreNearExpected: no variant present")
 
 
-def deserialize_json(data: dict) -> IgnoreNearExpected:
+def _deserialize_json(data: dict) -> IgnoreNearExpected:
     if data.get("amount") is not None:
         return {"amount": float(data["amount"])}
     elif data.get("ratio") is not None:

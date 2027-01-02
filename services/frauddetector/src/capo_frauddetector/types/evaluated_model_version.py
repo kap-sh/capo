@@ -23,7 +23,7 @@ class EvaluatedModelVersion(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EvaluatedModelVersion:
+def _deserialize_aws_json_1_1(data: dict) -> EvaluatedModelVersion:
     out: EvaluatedModelVersion = {}  # type: ignore[typeddict-item]
     if data.get("modelId") is not None:
         out["model_id"] = data["modelId"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> EvaluatedModelVersion:
         import capo_frauddetector.types.list_of_model_version_evaluations
 
         out["evaluations"] = (
-            capo_frauddetector.types.list_of_model_version_evaluations.deserialize_aws_json_1_1(
+            capo_frauddetector.types.list_of_model_version_evaluations._deserialize_aws_json_1_1(
                 data["evaluations"]
             )
         )

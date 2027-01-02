@@ -13,26 +13,26 @@ AppCookieStickinessPolicies: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AppCookieStickinessPolicies:
+def _deserialize_query(el: Element) -> AppCookieStickinessPolicies:
     import capo_elastic_load_balancing.types.app_cookie_stickiness_policy
 
     out: AppCookieStickinessPolicies = []
     for child in el.findall("member"):
         out.append(
-            capo_elastic_load_balancing.types.app_cookie_stickiness_policy.deserialize_query(
+            capo_elastic_load_balancing.types.app_cookie_stickiness_policy._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> AppCookieStickinessPolicies:
+def _deserialize_query_flat(parent: Element, tag: str) -> AppCookieStickinessPolicies:
     import capo_elastic_load_balancing.types.app_cookie_stickiness_policy
 
     out: AppCookieStickinessPolicies = []
     for child in parent.findall(tag):
         out.append(
-            capo_elastic_load_balancing.types.app_cookie_stickiness_policy.deserialize_query(
+            capo_elastic_load_balancing.types.app_cookie_stickiness_policy._deserialize_query(
                 child
             )
         )

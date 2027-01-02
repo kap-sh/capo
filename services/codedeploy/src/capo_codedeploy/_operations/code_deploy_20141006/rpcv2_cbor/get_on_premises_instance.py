@@ -30,15 +30,15 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InstanceNameRequiredException":
-            raise capo_codedeploy.errors.instance_name_required_exception.InstanceNameRequiredException.from_cbor(
+            raise capo_codedeploy.errors.instance_name_required_exception.InstanceNameRequiredException._from_cbor(
                 data, message, response=response
             )
         case "InstanceNotRegisteredException":
-            raise capo_codedeploy.errors.instance_not_registered_exception.InstanceNotRegisteredException.from_cbor(
+            raise capo_codedeploy.errors.instance_not_registered_exception.InstanceNotRegisteredException._from_cbor(
                 data, message, response=response
             )
         case "InvalidInstanceNameException":
-            raise capo_codedeploy.errors.invalid_instance_name_exception.InvalidInstanceNameException.from_cbor(
+            raise capo_codedeploy.errors.invalid_instance_name_exception.InvalidInstanceNameException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -48,7 +48,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.get_on_premises_instance_output.GetOnPremisesInstanceOutput:
-    out: capo_codedeploy.types.get_on_premises_instance_output.GetOnPremisesInstanceOutput = capo_codedeploy.types.get_on_premises_instance_output.deserialize_cbor(
+    out: capo_codedeploy.types.get_on_premises_instance_output.GetOnPremisesInstanceOutput = capo_codedeploy.types.get_on_premises_instance_output._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -57,7 +57,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.get_on_premises_instance_output.GetOnPremisesInstanceOutput:
-    out: capo_codedeploy.types.get_on_premises_instance_output.GetOnPremisesInstanceOutput = capo_codedeploy.types.get_on_premises_instance_output.deserialize_cbor(
+    out: capo_codedeploy.types.get_on_premises_instance_output.GetOnPremisesInstanceOutput = capo_codedeploy.types.get_on_premises_instance_output._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -112,7 +112,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codedeploy.types.get_on_premises_instance_input.serialize_cbor(input_)
+        capo_codedeploy.types.get_on_premises_instance_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

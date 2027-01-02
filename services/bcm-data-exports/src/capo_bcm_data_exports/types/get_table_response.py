@@ -25,7 +25,7 @@ class GetTableResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetTableResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetTableResponse:
     out: GetTableResponse = {}  # type: ignore[typeddict-item]
     if data.get("TableName") is not None:
         out["table_name"] = data["TableName"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetTableResponse:
         import capo_bcm_data_exports.types.table_properties
 
         out["table_properties"] = (
-            capo_bcm_data_exports.types.table_properties.deserialize_aws_json_1_1(
+            capo_bcm_data_exports.types.table_properties._deserialize_aws_json_1_1(
                 data["TableProperties"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetTableResponse:
         import capo_bcm_data_exports.types.column_list
 
         out["schema"] = (
-            capo_bcm_data_exports.types.column_list.deserialize_aws_json_1_1(
+            capo_bcm_data_exports.types.column_list._deserialize_aws_json_1_1(
                 data["Schema"]
             )
         )

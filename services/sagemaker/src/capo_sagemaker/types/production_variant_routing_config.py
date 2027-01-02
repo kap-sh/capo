@@ -21,13 +21,13 @@ class ProductionVariantRoutingConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProductionVariantRoutingConfig) -> dict:
+def _serialize_aws_json_1_1(value: ProductionVariantRoutingConfig) -> dict:
     out: dict = {}
     if "routing_strategy" in value:
         import capo_sagemaker.types.routing_strategy
 
         out["RoutingStrategy"] = (
-            capo_sagemaker.types.routing_strategy.serialize_aws_json_1_1(
+            capo_sagemaker.types.routing_strategy._serialize_aws_json_1_1(
                 value["routing_strategy"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: ProductionVariantRoutingConfig) -> dict:
         import capo_sagemaker.types.prefix_aware_routing_config
 
         out["PrefixAwareRoutingConfig"] = (
-            capo_sagemaker.types.prefix_aware_routing_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.prefix_aware_routing_config._serialize_aws_json_1_1(
                 value["prefix_aware_routing_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProductionVariantRoutingConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ProductionVariantRoutingConfig:
     out: ProductionVariantRoutingConfig = {}  # type: ignore[typeddict-item]
     if data.get("RoutingStrategy") is not None:
         import capo_sagemaker.types.routing_strategy
 
         out["routing_strategy"] = (
-            capo_sagemaker.types.routing_strategy.deserialize_aws_json_1_1(
+            capo_sagemaker.types.routing_strategy._deserialize_aws_json_1_1(
                 data["RoutingStrategy"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductionVariantRoutingConfig:
         import capo_sagemaker.types.prefix_aware_routing_config
 
         out["prefix_aware_routing_config"] = (
-            capo_sagemaker.types.prefix_aware_routing_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.prefix_aware_routing_config._deserialize_aws_json_1_1(
                 data["PrefixAwareRoutingConfig"]
             )
         )

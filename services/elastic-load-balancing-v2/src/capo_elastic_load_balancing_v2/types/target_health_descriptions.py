@@ -13,26 +13,26 @@ TargetHealthDescriptions: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TargetHealthDescriptions:
+def _deserialize_query(el: Element) -> TargetHealthDescriptions:
     import capo_elastic_load_balancing_v2.types.target_health_description
 
     out: TargetHealthDescriptions = []
     for child in el.findall("member"):
         out.append(
-            capo_elastic_load_balancing_v2.types.target_health_description.deserialize_query(
+            capo_elastic_load_balancing_v2.types.target_health_description._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> TargetHealthDescriptions:
+def _deserialize_query_flat(parent: Element, tag: str) -> TargetHealthDescriptions:
     import capo_elastic_load_balancing_v2.types.target_health_description
 
     out: TargetHealthDescriptions = []
     for child in parent.findall(tag):
         out.append(
-            capo_elastic_load_balancing_v2.types.target_health_description.deserialize_query(
+            capo_elastic_load_balancing_v2.types.target_health_description._deserialize_query(
                 child
             )
         )

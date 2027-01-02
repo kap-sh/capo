@@ -13,9 +13,9 @@ StepTargetTaskRunStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StepTargetTaskRunStatus) -> str:
+def _serialize_json(value: StepTargetTaskRunStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> StepTargetTaskRunStatus:
+def _deserialize_json(data: str) -> StepTargetTaskRunStatus:
     return cast(StepTargetTaskRunStatus, data)

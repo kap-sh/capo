@@ -63,7 +63,7 @@ class UpdateWebExperienceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWebExperienceRequest) -> dict:
+def _serialize_json(value: UpdateWebExperienceRequest) -> dict:
     out: dict = {}
     if "role_arn" in value:
         out["roleArn"] = value["role_arn"]
@@ -71,7 +71,7 @@ def serialize_json(value: UpdateWebExperienceRequest) -> dict:
         import capo_qbusiness.types.web_experience_auth_configuration
 
         out["authenticationConfiguration"] = (
-            capo_qbusiness.types.web_experience_auth_configuration.serialize_json(
+            capo_qbusiness.types.web_experience_auth_configuration._serialize_json(
                 value["authentication_configuration"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_json(value: UpdateWebExperienceRequest) -> dict:
         import capo_qbusiness.types.web_experience_sample_prompts_control_mode
 
         out["samplePromptsControlMode"] = (
-            capo_qbusiness.types.web_experience_sample_prompts_control_mode.serialize_json(
+            capo_qbusiness.types.web_experience_sample_prompts_control_mode._serialize_json(
                 value["sample_prompts_control_mode"]
             )
         )
@@ -93,21 +93,21 @@ def serialize_json(value: UpdateWebExperienceRequest) -> dict:
         import capo_qbusiness.types.identity_provider_configuration
 
         out["identityProviderConfiguration"] = (
-            capo_qbusiness.types.identity_provider_configuration.serialize_json(
+            capo_qbusiness.types.identity_provider_configuration._serialize_json(
                 value["identity_provider_configuration"]
             )
         )
     if "origins" in value:
         import capo_qbusiness.types.web_experience_origins
 
-        out["origins"] = capo_qbusiness.types.web_experience_origins.serialize_json(
+        out["origins"] = capo_qbusiness.types.web_experience_origins._serialize_json(
             value["origins"]
         )
     if "browser_extension_configuration" in value:
         import capo_qbusiness.types.browser_extension_configuration
 
         out["browserExtensionConfiguration"] = (
-            capo_qbusiness.types.browser_extension_configuration.serialize_json(
+            capo_qbusiness.types.browser_extension_configuration._serialize_json(
                 value["browser_extension_configuration"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_json(value: UpdateWebExperienceRequest) -> dict:
         import capo_qbusiness.types.customization_configuration
 
         out["customizationConfiguration"] = (
-            capo_qbusiness.types.customization_configuration.serialize_json(
+            capo_qbusiness.types.customization_configuration._serialize_json(
                 value["customization_configuration"]
             )
         )

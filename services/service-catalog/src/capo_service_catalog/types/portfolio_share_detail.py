@@ -26,7 +26,7 @@ class PortfolioShareDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PortfolioShareDetail:
+def _deserialize_aws_json_1_1(data: dict) -> PortfolioShareDetail:
     out: PortfolioShareDetail = {}  # type: ignore[typeddict-item]
     if data.get("PrincipalId") is not None:
         out["principal_id"] = data["PrincipalId"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> PortfolioShareDetail:
         import capo_service_catalog.types.describe_portfolio_share_type
 
         out["type"] = (
-            capo_service_catalog.types.describe_portfolio_share_type.deserialize_aws_json_1_1(
+            capo_service_catalog.types.describe_portfolio_share_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> PortfolioShareDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PortfolioShareDetail:
+def _deserialize_cbor(data: dict) -> PortfolioShareDetail:
     out: PortfolioShareDetail = {}  # type: ignore[typeddict-item]
     if data.get("PrincipalId") is not None:
         out["principal_id"] = data["PrincipalId"]
@@ -62,7 +62,7 @@ def deserialize_cbor(data: dict) -> PortfolioShareDetail:
         import capo_service_catalog.types.describe_portfolio_share_type
 
         out["type"] = (
-            capo_service_catalog.types.describe_portfolio_share_type.deserialize_cbor(
+            capo_service_catalog.types.describe_portfolio_share_type._deserialize_cbor(
                 data["Type"]
             )
         )

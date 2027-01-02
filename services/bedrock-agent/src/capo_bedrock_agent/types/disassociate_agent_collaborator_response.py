@@ -8,6 +8,6 @@ class DisassociateAgentCollaboratorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateAgentCollaboratorResponse:
+def _deserialize_json(data: dict) -> DisassociateAgentCollaboratorResponse:
     out: DisassociateAgentCollaboratorResponse = {}  # type: ignore[typeddict-item]
     return out

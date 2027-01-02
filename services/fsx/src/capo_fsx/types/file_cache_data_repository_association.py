@@ -27,7 +27,7 @@ class FileCacheDataRepositoryAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FileCacheDataRepositoryAssociation) -> dict:
+def _serialize_aws_json_1_1(value: FileCacheDataRepositoryAssociation) -> dict:
     out: dict = {}
     if "file_cache_path" in value:
         out["FileCachePath"] = value["file_cache_path"]
@@ -37,14 +37,16 @@ def serialize_aws_json_1_1(value: FileCacheDataRepositoryAssociation) -> dict:
         import capo_fsx.types.sub_directories_paths
 
         out["DataRepositorySubdirectories"] = (
-            capo_fsx.types.sub_directories_paths.serialize_aws_json_1_1(
+            capo_fsx.types.sub_directories_paths._serialize_aws_json_1_1(
                 value["data_repository_subdirectories"]
             )
         )
     if "nfs" in value:
         import capo_fsx.types.file_cache_nfs_configuration
 
-        out["NFS"] = capo_fsx.types.file_cache_nfs_configuration.serialize_aws_json_1_1(
-            value["nfs"]
+        out["NFS"] = (
+            capo_fsx.types.file_cache_nfs_configuration._serialize_aws_json_1_1(
+                value["nfs"]
+            )
         )
     return out

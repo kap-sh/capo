@@ -17,14 +17,14 @@ class TemplateRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateRule) -> dict:
+def _serialize_json(value: TemplateRule) -> dict:
     out: dict = {}
     out["caseRuleId"] = value["case_rule_id"]
     out["fieldId"] = value.get("field_id", "NULL")
     return out
 
 
-def deserialize_json(data: dict) -> TemplateRule:
+def _deserialize_json(data: dict) -> TemplateRule:
     out: TemplateRule = {}  # type: ignore[typeddict-item]
     if data.get("caseRuleId") is not None:
         out["case_rule_id"] = data["caseRuleId"]

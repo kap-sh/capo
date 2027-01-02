@@ -25,7 +25,7 @@ class ListProtectConfigurationRuleSetNumberOverridesResult(TypedDict, closed=Tru
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> ListProtectConfigurationRuleSetNumberOverridesResult:
     out: ListProtectConfigurationRuleSetNumberOverridesResult = {}  # type: ignore[typeddict-item]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(
         import capo_pinpoint_sms_voice_v2.types.protect_configuration_rule_set_number_override_list
 
         out["rule_set_number_overrides"] = (
-            capo_pinpoint_sms_voice_v2.types.protect_configuration_rule_set_number_override_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.protect_configuration_rule_set_number_override_list._deserialize_aws_json_1_0(
                 data["RuleSetNumberOverrides"]
             )
         )

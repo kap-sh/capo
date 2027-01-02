@@ -26,7 +26,7 @@ class MaintenanceWindowLambdaParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MaintenanceWindowLambdaParameters) -> dict:
+def _serialize_aws_json_1_1(value: MaintenanceWindowLambdaParameters) -> dict:
     out: dict = {}
     if "client_context" in value:
         out["ClientContext"] = value["client_context"]
@@ -36,14 +36,14 @@ def serialize_aws_json_1_1(value: MaintenanceWindowLambdaParameters) -> dict:
         import capo_ssm.types.maintenance_window_lambda_payload
 
         out["Payload"] = (
-            capo_ssm.types.maintenance_window_lambda_payload.serialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_lambda_payload._serialize_aws_json_1_1(
                 value["payload"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowLambdaParameters:
+def _deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowLambdaParameters:
     out: MaintenanceWindowLambdaParameters = {}  # type: ignore[typeddict-item]
     if data.get("ClientContext") is not None:
         out["client_context"] = data["ClientContext"]
@@ -53,14 +53,14 @@ def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowLambdaParameters:
         import capo_ssm.types.maintenance_window_lambda_payload
 
         out["payload"] = (
-            capo_ssm.types.maintenance_window_lambda_payload.deserialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_lambda_payload._deserialize_aws_json_1_1(
                 data["Payload"]
             )
         )
     return out
 
 
-def redact_sensitive(value: MaintenanceWindowLambdaParameters) -> dict[str, Any]:
+def _redact_sensitive(value: MaintenanceWindowLambdaParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:
         out["payload"] = "*** Sensitive Data Redacted ***"

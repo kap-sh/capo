@@ -21,7 +21,7 @@ class AmazonOpenSearchServerlessBufferingHints(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AmazonOpenSearchServerlessBufferingHints) -> dict:
+def _serialize_aws_json_1_1(value: AmazonOpenSearchServerlessBufferingHints) -> dict:
     out: dict = {}
     if "interval_in_seconds" in value:
         out["IntervalInSeconds"] = value["interval_in_seconds"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: AmazonOpenSearchServerlessBufferingHints) -> d
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AmazonOpenSearchServerlessBufferingHints:
+def _deserialize_aws_json_1_1(data: dict) -> AmazonOpenSearchServerlessBufferingHints:
     out: AmazonOpenSearchServerlessBufferingHints = {}  # type: ignore[typeddict-item]
     if data.get("IntervalInSeconds") is not None:
         out["interval_in_seconds"] = data["IntervalInSeconds"]

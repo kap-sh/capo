@@ -139,7 +139,7 @@ class SSOOIDCClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[SSOOIDCClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -249,16 +249,16 @@ class SSOOIDCClient:
         ) -> dict[str, Any]:
             import capo_sso_oidc.types.create_token_request
 
-            return capo_sso_oidc.types.create_token_request.redact_sensitive(input_)
+            return capo_sso_oidc.types.create_token_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_sso_oidc.types.create_token_response.CreateTokenResponse",
         ) -> dict[str, Any]:
             import capo_sso_oidc.types.create_token_response
 
-            return capo_sso_oidc.types.create_token_response.redact_sensitive(output)
+            return capo_sso_oidc.types.create_token_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateToken", redact_input=_redact_input, redact_output=_redact_output
@@ -382,7 +382,7 @@ class SSOOIDCClient:
         ) -> dict[str, Any]:
             import capo_sso_oidc.types.create_token_with_iam_request
 
-            return capo_sso_oidc.types.create_token_with_iam_request.redact_sensitive(
+            return capo_sso_oidc.types.create_token_with_iam_request._redact_sensitive(
                 input_
             )
 
@@ -391,11 +391,11 @@ class SSOOIDCClient:
         ) -> dict[str, Any]:
             import capo_sso_oidc.types.create_token_with_iam_response
 
-            return capo_sso_oidc.types.create_token_with_iam_response.redact_sensitive(
+            return capo_sso_oidc.types.create_token_with_iam_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateTokenWithIAM",
@@ -496,9 +496,11 @@ class SSOOIDCClient:
         ) -> dict[str, Any]:
             import capo_sso_oidc.types.register_client_response
 
-            return capo_sso_oidc.types.register_client_response.redact_sensitive(output)
+            return capo_sso_oidc.types.register_client_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RegisterClient", redact_output=_redact_output),
         )
@@ -573,13 +575,11 @@ class SSOOIDCClient:
         ) -> dict[str, Any]:
             import capo_sso_oidc.types.start_device_authorization_request
 
-            return (
-                capo_sso_oidc.types.start_device_authorization_request.redact_sensitive(
-                    input_
-                )
+            return capo_sso_oidc.types.start_device_authorization_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartDeviceAuthorization", redact_input=_redact_input),
         )

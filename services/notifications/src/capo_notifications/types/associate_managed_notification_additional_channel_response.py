@@ -8,7 +8,7 @@ class AssociateManagedNotificationAdditionalChannelResponse(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AssociateManagedNotificationAdditionalChannelResponse:
     out: AssociateManagedNotificationAdditionalChannelResponse = {}  # type: ignore[typeddict-item]

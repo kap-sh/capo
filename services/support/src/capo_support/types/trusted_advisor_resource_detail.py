@@ -24,7 +24,7 @@ class TrustedAdvisorResourceDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TrustedAdvisorResourceDetail:
+def _deserialize_aws_json_1_1(data: dict) -> TrustedAdvisorResourceDetail:
     out: TrustedAdvisorResourceDetail = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrustedAdvisorResourceDetail:
     if data.get("metadata") is not None:
         import capo_support.types.string_list
 
-        out["metadata"] = capo_support.types.string_list.deserialize_aws_json_1_1(
+        out["metadata"] = capo_support.types.string_list._deserialize_aws_json_1_1(
             data["metadata"]
         )
     else:

@@ -25,7 +25,7 @@ class RegisterCapabilityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegisterCapabilityResponse:
+def _deserialize_json(data: dict) -> RegisterCapabilityResponse:
     out: RegisterCapabilityResponse = {}  # type: ignore[typeddict-item]
     if data.get("capabilityName") is not None:
         out["capability_name"] = data["capabilityName"]
@@ -34,14 +34,14 @@ def deserialize_json(data: dict) -> RegisterCapabilityResponse:
     if data.get("status") is not None:
         import capo_opensearch.types.capability_status
 
-        out["status"] = capo_opensearch.types.capability_status.deserialize_json(
+        out["status"] = capo_opensearch.types.capability_status._deserialize_json(
             data["status"]
         )
     if data.get("capabilityConfig") is not None:
         import capo_opensearch.types.capability_base_response_config
 
         out["capability_config"] = (
-            capo_opensearch.types.capability_base_response_config.deserialize_json(
+            capo_opensearch.types.capability_base_response_config._deserialize_json(
                 data["capabilityConfig"]
             )
         )

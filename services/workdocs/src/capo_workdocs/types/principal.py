@@ -20,18 +20,18 @@ class Principal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Principal:
+def _deserialize_json(data: dict) -> Principal:
     out: Principal = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
     if data.get("Type") is not None:
         import capo_workdocs.types.principal_type
 
-        out["type"] = capo_workdocs.types.principal_type.deserialize_json(data["Type"])
+        out["type"] = capo_workdocs.types.principal_type._deserialize_json(data["Type"])
     if data.get("Roles") is not None:
         import capo_workdocs.types.permission_info_list
 
-        out["roles"] = capo_workdocs.types.permission_info_list.deserialize_json(
+        out["roles"] = capo_workdocs.types.permission_info_list._deserialize_json(
             data["Roles"]
         )
     return out

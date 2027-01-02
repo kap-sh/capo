@@ -26,7 +26,7 @@ class S3Location(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3Location) -> dict:
+def _serialize_aws_json_1_1(value: S3Location) -> dict:
     out: dict = {}
     if "bucket" in value:
         out["bucket"] = value["bucket"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: S3Location) -> dict:
     if "bundle_type" in value:
         import capo_codedeploy.types.bundle_type
 
-        out["bundleType"] = capo_codedeploy.types.bundle_type.serialize_aws_json_1_1(
+        out["bundleType"] = capo_codedeploy.types.bundle_type._serialize_aws_json_1_1(
             value["bundle_type"]
         )
     if "version" in value:
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: S3Location) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3Location:
+def _deserialize_aws_json_1_1(data: dict) -> S3Location:
     out: S3Location = {}  # type: ignore[typeddict-item]
     if data.get("bucket") is not None:
         out["bucket"] = data["bucket"]
@@ -54,8 +54,10 @@ def deserialize_aws_json_1_1(data: dict) -> S3Location:
     if data.get("bundleType") is not None:
         import capo_codedeploy.types.bundle_type
 
-        out["bundle_type"] = capo_codedeploy.types.bundle_type.deserialize_aws_json_1_1(
-            data["bundleType"]
+        out["bundle_type"] = (
+            capo_codedeploy.types.bundle_type._deserialize_aws_json_1_1(
+                data["bundleType"]
+            )
         )
     if data.get("version") is not None:
         out["version"] = data["version"]
@@ -65,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3Location:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: S3Location) -> dict:
+def _serialize_cbor(value: S3Location) -> dict:
     out: dict = {}
     if "bucket" in value:
         out["bucket"] = value["bucket"]
@@ -74,7 +76,7 @@ def serialize_cbor(value: S3Location) -> dict:
     if "bundle_type" in value:
         import capo_codedeploy.types.bundle_type
 
-        out["bundleType"] = capo_codedeploy.types.bundle_type.serialize_cbor(
+        out["bundleType"] = capo_codedeploy.types.bundle_type._serialize_cbor(
             value["bundle_type"]
         )
     if "version" in value:
@@ -84,7 +86,7 @@ def serialize_cbor(value: S3Location) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> S3Location:
+def _deserialize_cbor(data: dict) -> S3Location:
     out: S3Location = {}  # type: ignore[typeddict-item]
     if data.get("bucket") is not None:
         out["bucket"] = data["bucket"]
@@ -93,7 +95,7 @@ def deserialize_cbor(data: dict) -> S3Location:
     if data.get("bundleType") is not None:
         import capo_codedeploy.types.bundle_type
 
-        out["bundle_type"] = capo_codedeploy.types.bundle_type.deserialize_cbor(
+        out["bundle_type"] = capo_codedeploy.types.bundle_type._deserialize_cbor(
             data["bundleType"]
         )
     if data.get("version") is not None:

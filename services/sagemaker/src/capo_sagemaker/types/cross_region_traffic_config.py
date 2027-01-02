@@ -21,7 +21,7 @@ class CrossRegionTrafficConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CrossRegionTrafficConfig) -> dict:
+def _serialize_aws_json_1_1(value: CrossRegionTrafficConfig) -> dict:
     out: dict = {}
     if "max_invocations_per_second_per_instance" in value:
         out["MaxInvocationsPerSecondPerInstance"] = value[
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: CrossRegionTrafficConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CrossRegionTrafficConfig:
+def _deserialize_aws_json_1_1(data: dict) -> CrossRegionTrafficConfig:
     out: CrossRegionTrafficConfig = {}  # type: ignore[typeddict-item]
     if data.get("MaxInvocationsPerSecondPerInstance") is not None:
         out["max_invocations_per_second_per_instance"] = data[

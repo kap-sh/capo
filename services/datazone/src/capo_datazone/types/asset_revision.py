@@ -26,7 +26,7 @@ class AssetRevision(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssetRevision:
+def _deserialize_json(data: dict) -> AssetRevision:
     out: AssetRevision = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:
         out["domain_id"] = data["domainId"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> AssetRevision:
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     return out

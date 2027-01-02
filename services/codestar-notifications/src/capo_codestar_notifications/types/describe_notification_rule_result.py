@@ -58,7 +58,7 @@ class DescribeNotificationRuleResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeNotificationRuleResult:
+def _deserialize_json(data: dict) -> DescribeNotificationRuleResult:
     out: DescribeNotificationRuleResult = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> DescribeNotificationRuleResult:
         import capo_codestar_notifications.types.event_type_batch
 
         out["event_types"] = (
-            capo_codestar_notifications.types.event_type_batch.deserialize_json(
+            capo_codestar_notifications.types.event_type_batch._deserialize_json(
                 data["EventTypes"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> DescribeNotificationRuleResult:
         import capo_codestar_notifications.types.targets_batch
 
         out["targets"] = (
-            capo_codestar_notifications.types.targets_batch.deserialize_json(
+            capo_codestar_notifications.types.targets_batch._deserialize_json(
                 data["Targets"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> DescribeNotificationRuleResult:
         import capo_codestar_notifications.types.detail_type
 
         out["detail_type"] = (
-            capo_codestar_notifications.types.detail_type.deserialize_json(
+            capo_codestar_notifications.types.detail_type._deserialize_json(
                 data["DetailType"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> DescribeNotificationRuleResult:
         import capo_codestar_notifications.types.notification_rule_status
 
         out["status"] = (
-            capo_codestar_notifications.types.notification_rule_status.deserialize_json(
+            capo_codestar_notifications.types.notification_rule_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> DescribeNotificationRuleResult:
         import capo_codestar_notifications.types.created_timestamp
 
         out["created_timestamp"] = (
-            capo_codestar_notifications.types.created_timestamp.deserialize_json(
+            capo_codestar_notifications.types.created_timestamp._deserialize_json(
                 data["CreatedTimestamp"]
             )
         )
@@ -114,20 +114,20 @@ def deserialize_json(data: dict) -> DescribeNotificationRuleResult:
         import capo_codestar_notifications.types.last_modified_timestamp
 
         out["last_modified_timestamp"] = (
-            capo_codestar_notifications.types.last_modified_timestamp.deserialize_json(
+            capo_codestar_notifications.types.last_modified_timestamp._deserialize_json(
                 data["LastModifiedTimestamp"]
             )
         )
     if data.get("Tags") is not None:
         import capo_codestar_notifications.types.tags
 
-        out["tags"] = capo_codestar_notifications.types.tags.deserialize_json(
+        out["tags"] = capo_codestar_notifications.types.tags._deserialize_json(
             data["Tags"]
         )
     return out
 
 
-def redact_sensitive(value: DescribeNotificationRuleResult) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeNotificationRuleResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -135,7 +135,7 @@ def redact_sensitive(value: DescribeNotificationRuleResult) -> dict[str, Any]:
         import capo_codestar_notifications.types.targets_batch
 
         out["targets"] = (
-            capo_codestar_notifications.types.targets_batch.redact_sensitive(
+            capo_codestar_notifications.types.targets_batch._redact_sensitive(
                 value["targets"]
             )
         )

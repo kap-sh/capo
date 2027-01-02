@@ -20,14 +20,14 @@ class RefreshCacheInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RefreshCacheInput) -> dict:
+def _serialize_aws_json_1_1(value: RefreshCacheInput) -> dict:
     out: dict = {}
     out["FileShareARN"] = value["file_share_arn"]
     if "folder_list" in value:
         import capo_storage_gateway.types.folder_list
 
         out["FolderList"] = (
-            capo_storage_gateway.types.folder_list.serialize_aws_json_1_1(
+            capo_storage_gateway.types.folder_list._serialize_aws_json_1_1(
                 value["folder_list"]
             )
         )

@@ -26,13 +26,13 @@ class ColumnHierarchy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnHierarchy) -> dict:
+def _serialize_json(value: ColumnHierarchy) -> dict:
     out: dict = {}
     if "explicit_hierarchy" in value:
         import capo_quicksight.types.explicit_hierarchy
 
         out["ExplicitHierarchy"] = (
-            capo_quicksight.types.explicit_hierarchy.serialize_json(
+            capo_quicksight.types.explicit_hierarchy._serialize_json(
                 value["explicit_hierarchy"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: ColumnHierarchy) -> dict:
         import capo_quicksight.types.date_time_hierarchy
 
         out["DateTimeHierarchy"] = (
-            capo_quicksight.types.date_time_hierarchy.serialize_json(
+            capo_quicksight.types.date_time_hierarchy._serialize_json(
                 value["date_time_hierarchy"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: ColumnHierarchy) -> dict:
         import capo_quicksight.types.predefined_hierarchy
 
         out["PredefinedHierarchy"] = (
-            capo_quicksight.types.predefined_hierarchy.serialize_json(
+            capo_quicksight.types.predefined_hierarchy._serialize_json(
                 value["predefined_hierarchy"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ColumnHierarchy:
+def _deserialize_json(data: dict) -> ColumnHierarchy:
     out: ColumnHierarchy = {}  # type: ignore[typeddict-item]
     if data.get("ExplicitHierarchy") is not None:
         import capo_quicksight.types.explicit_hierarchy
 
         out["explicit_hierarchy"] = (
-            capo_quicksight.types.explicit_hierarchy.deserialize_json(
+            capo_quicksight.types.explicit_hierarchy._deserialize_json(
                 data["ExplicitHierarchy"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> ColumnHierarchy:
         import capo_quicksight.types.date_time_hierarchy
 
         out["date_time_hierarchy"] = (
-            capo_quicksight.types.date_time_hierarchy.deserialize_json(
+            capo_quicksight.types.date_time_hierarchy._deserialize_json(
                 data["DateTimeHierarchy"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> ColumnHierarchy:
         import capo_quicksight.types.predefined_hierarchy
 
         out["predefined_hierarchy"] = (
-            capo_quicksight.types.predefined_hierarchy.deserialize_json(
+            capo_quicksight.types.predefined_hierarchy._deserialize_json(
                 data["PredefinedHierarchy"]
             )
         )

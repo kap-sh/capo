@@ -11,7 +11,7 @@ class BatchEnvironmentVariable(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchEnvironmentVariable) -> dict:
+def _serialize_json(value: BatchEnvironmentVariable) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -20,7 +20,7 @@ def serialize_json(value: BatchEnvironmentVariable) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BatchEnvironmentVariable:
+def _deserialize_json(data: dict) -> BatchEnvironmentVariable:
     out: BatchEnvironmentVariable = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

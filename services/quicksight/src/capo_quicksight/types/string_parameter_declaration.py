@@ -33,12 +33,12 @@ class StringParameterDeclaration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StringParameterDeclaration) -> dict:
+def _serialize_json(value: StringParameterDeclaration) -> dict:
     out: dict = {}
     import capo_quicksight.types.parameter_value_type
 
     out["ParameterValueType"] = (
-        capo_quicksight.types.parameter_value_type.serialize_json(
+        capo_quicksight.types.parameter_value_type._serialize_json(
             value["parameter_value_type"]
         )
     )
@@ -47,7 +47,7 @@ def serialize_json(value: StringParameterDeclaration) -> dict:
         import capo_quicksight.types.string_default_values
 
         out["DefaultValues"] = (
-            capo_quicksight.types.string_default_values.serialize_json(
+            capo_quicksight.types.string_default_values._serialize_json(
                 value["default_values"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_json(value: StringParameterDeclaration) -> dict:
         import capo_quicksight.types.string_value_when_unset_configuration
 
         out["ValueWhenUnset"] = (
-            capo_quicksight.types.string_value_when_unset_configuration.serialize_json(
+            capo_quicksight.types.string_value_when_unset_configuration._serialize_json(
                 value["value_when_unset"]
             )
         )
@@ -63,20 +63,20 @@ def serialize_json(value: StringParameterDeclaration) -> dict:
         import capo_quicksight.types.mapped_data_set_parameters
 
         out["MappedDataSetParameters"] = (
-            capo_quicksight.types.mapped_data_set_parameters.serialize_json(
+            capo_quicksight.types.mapped_data_set_parameters._serialize_json(
                 value["mapped_data_set_parameters"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> StringParameterDeclaration:
+def _deserialize_json(data: dict) -> StringParameterDeclaration:
     out: StringParameterDeclaration = {}  # type: ignore[typeddict-item]
     if data.get("ParameterValueType") is not None:
         import capo_quicksight.types.parameter_value_type
 
         out["parameter_value_type"] = (
-            capo_quicksight.types.parameter_value_type.deserialize_json(
+            capo_quicksight.types.parameter_value_type._deserialize_json(
                 data["ParameterValueType"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> StringParameterDeclaration:
         import capo_quicksight.types.string_default_values
 
         out["default_values"] = (
-            capo_quicksight.types.string_default_values.deserialize_json(
+            capo_quicksight.types.string_default_values._deserialize_json(
                 data["DefaultValues"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> StringParameterDeclaration:
         import capo_quicksight.types.string_value_when_unset_configuration
 
         out["value_when_unset"] = (
-            capo_quicksight.types.string_value_when_unset_configuration.deserialize_json(
+            capo_quicksight.types.string_value_when_unset_configuration._deserialize_json(
                 data["ValueWhenUnset"]
             )
         )
@@ -110,20 +110,20 @@ def deserialize_json(data: dict) -> StringParameterDeclaration:
         import capo_quicksight.types.mapped_data_set_parameters
 
         out["mapped_data_set_parameters"] = (
-            capo_quicksight.types.mapped_data_set_parameters.deserialize_json(
+            capo_quicksight.types.mapped_data_set_parameters._deserialize_json(
                 data["MappedDataSetParameters"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StringParameterDeclaration) -> dict[str, Any]:
+def _redact_sensitive(value: StringParameterDeclaration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "default_values" in value:
         import capo_quicksight.types.string_default_values
 
         out["default_values"] = (
-            capo_quicksight.types.string_default_values.redact_sensitive(
+            capo_quicksight.types.string_default_values._redact_sensitive(
                 value["default_values"]
             )
         )
@@ -131,7 +131,7 @@ def redact_sensitive(value: StringParameterDeclaration) -> dict[str, Any]:
         import capo_quicksight.types.string_value_when_unset_configuration
 
         out["value_when_unset"] = (
-            capo_quicksight.types.string_value_when_unset_configuration.redact_sensitive(
+            capo_quicksight.types.string_value_when_unset_configuration._redact_sensitive(
                 value["value_when_unset"]
             )
         )

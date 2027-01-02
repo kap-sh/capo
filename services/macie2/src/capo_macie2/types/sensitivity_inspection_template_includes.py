@@ -22,19 +22,19 @@ class SensitivityInspectionTemplateIncludes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SensitivityInspectionTemplateIncludes) -> dict:
+def _serialize_json(value: SensitivityInspectionTemplateIncludes) -> dict:
     out: dict = {}
     if "allow_list_ids" in value:
         import capo_macie2.types.__list_of__string
 
-        out["allowListIds"] = capo_macie2.types.__list_of__string.serialize_json(
+        out["allowListIds"] = capo_macie2.types.__list_of__string._serialize_json(
             value["allow_list_ids"]
         )
     if "custom_data_identifier_ids" in value:
         import capo_macie2.types.__list_of__string
 
         out["customDataIdentifierIds"] = (
-            capo_macie2.types.__list_of__string.serialize_json(
+            capo_macie2.types.__list_of__string._serialize_json(
                 value["custom_data_identifier_ids"]
             )
         )
@@ -42,26 +42,26 @@ def serialize_json(value: SensitivityInspectionTemplateIncludes) -> dict:
         import capo_macie2.types.__list_of__string
 
         out["managedDataIdentifierIds"] = (
-            capo_macie2.types.__list_of__string.serialize_json(
+            capo_macie2.types.__list_of__string._serialize_json(
                 value["managed_data_identifier_ids"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SensitivityInspectionTemplateIncludes:
+def _deserialize_json(data: dict) -> SensitivityInspectionTemplateIncludes:
     out: SensitivityInspectionTemplateIncludes = {}  # type: ignore[typeddict-item]
     if data.get("allowListIds") is not None:
         import capo_macie2.types.__list_of__string
 
-        out["allow_list_ids"] = capo_macie2.types.__list_of__string.deserialize_json(
+        out["allow_list_ids"] = capo_macie2.types.__list_of__string._deserialize_json(
             data["allowListIds"]
         )
     if data.get("customDataIdentifierIds") is not None:
         import capo_macie2.types.__list_of__string
 
         out["custom_data_identifier_ids"] = (
-            capo_macie2.types.__list_of__string.deserialize_json(
+            capo_macie2.types.__list_of__string._deserialize_json(
                 data["customDataIdentifierIds"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> SensitivityInspectionTemplateIncludes:
         import capo_macie2.types.__list_of__string
 
         out["managed_data_identifier_ids"] = (
-            capo_macie2.types.__list_of__string.deserialize_json(
+            capo_macie2.types.__list_of__string._deserialize_json(
                 data["managedDataIdentifierIds"]
             )
         )

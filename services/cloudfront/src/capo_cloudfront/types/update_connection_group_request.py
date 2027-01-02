@@ -28,7 +28,7 @@ class UpdateConnectionGroupRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: UpdateConnectionGroupRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -43,6 +43,6 @@ def serialize_xml(
     if "viewer_fallback" in value:
         import capo_cloudfront.types.viewer_fallback
 
-        capo_cloudfront.types.viewer_fallback.serialize_xml(
+        capo_cloudfront.types.viewer_fallback._serialize_xml(
             value["viewer_fallback"], el, "ViewerFallback"
         )

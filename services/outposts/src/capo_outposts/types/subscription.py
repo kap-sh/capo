@@ -42,7 +42,7 @@ class Subscription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Subscription:
+def _deserialize_json(data: dict) -> Subscription:
     out: Subscription = {}  # type: ignore[typeddict-item]
     if data.get("SubscriptionId") is not None:
         out["subscription_id"] = data["SubscriptionId"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> Subscription:
         import capo_outposts.types.subscription_type
 
         out["subscription_type"] = (
-            capo_outposts.types.subscription_type.deserialize_json(
+            capo_outposts.types.subscription_type._deserialize_json(
                 data["SubscriptionType"]
             )
         )
@@ -58,32 +58,32 @@ def deserialize_json(data: dict) -> Subscription:
         import capo_outposts.types.subscription_status
 
         out["subscription_status"] = (
-            capo_outposts.types.subscription_status.deserialize_json(
+            capo_outposts.types.subscription_status._deserialize_json(
                 data["SubscriptionStatus"]
             )
         )
     if data.get("OrderIds") is not None:
         import capo_outposts.types.order_id_list
 
-        out["order_ids"] = capo_outposts.types.order_id_list.deserialize_json(
+        out["order_ids"] = capo_outposts.types.order_id_list._deserialize_json(
             data["OrderIds"]
         )
     if data.get("BeginDate") is not None:
         import capo_outposts.types.iso8601_timestamp
 
-        out["begin_date"] = capo_outposts.types.iso8601_timestamp.deserialize_json(
+        out["begin_date"] = capo_outposts.types.iso8601_timestamp._deserialize_json(
             data["BeginDate"]
         )
     if data.get("EndDate") is not None:
         import capo_outposts.types.iso8601_timestamp
 
-        out["end_date"] = capo_outposts.types.iso8601_timestamp.deserialize_json(
+        out["end_date"] = capo_outposts.types.iso8601_timestamp._deserialize_json(
             data["EndDate"]
         )
     if data.get("Currency") is not None:
         import capo_outposts.types.currency_code
 
-        out["currency"] = capo_outposts.types.currency_code.deserialize_json(
+        out["currency"] = capo_outposts.types.currency_code._deserialize_json(
             data["Currency"]
         )
     if data.get("MonthlyRecurringPrice") is not None:

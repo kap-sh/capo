@@ -18,14 +18,14 @@ class CreateSubnetCidrReservationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateSubnetCidrReservationResult:
+def _deserialize_ec2_query(el: Element) -> CreateSubnetCidrReservationResult:
     out: CreateSubnetCidrReservationResult = {}  # type: ignore[typeddict-item]
     child_subnet_cidr_reservation = el.find("subnetCidrReservation")
     if child_subnet_cidr_reservation is not None:
         import capo_ec2.types.subnet_cidr_reservation
 
         out["subnet_cidr_reservation"] = (
-            capo_ec2.types.subnet_cidr_reservation.deserialize_ec2_query(
+            capo_ec2.types.subnet_cidr_reservation._deserialize_ec2_query(
                 child_subnet_cidr_reservation
             )
         )

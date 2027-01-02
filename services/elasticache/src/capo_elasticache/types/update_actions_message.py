@@ -21,7 +21,7 @@ class UpdateActionsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> UpdateActionsMessage:
+def _deserialize_query(el: Element) -> UpdateActionsMessage:
     out: UpdateActionsMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -31,7 +31,7 @@ def deserialize_query(el: Element) -> UpdateActionsMessage:
         import capo_elasticache.types.update_action_list
 
         out["update_actions"] = (
-            capo_elasticache.types.update_action_list.deserialize_query(
+            capo_elasticache.types.update_action_list._deserialize_query(
                 child_update_actions
             )
         )

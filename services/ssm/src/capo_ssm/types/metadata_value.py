@@ -14,14 +14,14 @@ class MetadataValue(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetadataValue) -> dict:
+def _serialize_aws_json_1_1(value: MetadataValue) -> dict:
     out: dict = {}
     if "value" in value:
         out["Value"] = value["value"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MetadataValue:
+def _deserialize_aws_json_1_1(data: dict) -> MetadataValue:
     out: MetadataValue = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]

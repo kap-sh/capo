@@ -19,7 +19,7 @@ class CustomSecretConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomSecretConfig) -> dict:
+def _serialize_aws_json_1_1(value: CustomSecretConfig) -> dict:
     out: dict = {}
     if "secret_arn" in value:
         out["SecretArn"] = value["secret_arn"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: CustomSecretConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CustomSecretConfig:
+def _deserialize_aws_json_1_1(data: dict) -> CustomSecretConfig:
     out: CustomSecretConfig = {}  # type: ignore[typeddict-item]
     if data.get("SecretArn") is not None:
         out["secret_arn"] = data["SecretArn"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> CustomSecretConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CustomSecretConfig) -> dict:
+def _serialize_cbor(value: CustomSecretConfig) -> dict:
     out: dict = {}
     if "secret_arn" in value:
         out["SecretArn"] = value["secret_arn"]
@@ -47,7 +47,7 @@ def serialize_cbor(value: CustomSecretConfig) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> CustomSecretConfig:
+def _deserialize_cbor(data: dict) -> CustomSecretConfig:
     out: CustomSecretConfig = {}  # type: ignore[typeddict-item]
     if data.get("SecretArn") is not None:
         out["secret_arn"] = data["SecretArn"]

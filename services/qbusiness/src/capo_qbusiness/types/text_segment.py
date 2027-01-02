@@ -30,7 +30,7 @@ class TextSegment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TextSegment:
+def _deserialize_json(data: dict) -> TextSegment:
     out: TextSegment = {}  # type: ignore[typeddict-item]
     if data.get("beginOffset") is not None:
         out["begin_offset"] = data["beginOffset"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> TextSegment:
     if data.get("snippetExcerpt") is not None:
         import capo_qbusiness.types.snippet_excerpt
 
-        out["snippet_excerpt"] = capo_qbusiness.types.snippet_excerpt.deserialize_json(
+        out["snippet_excerpt"] = capo_qbusiness.types.snippet_excerpt._deserialize_json(
             data["snippetExcerpt"]
         )
     if data.get("mediaId") is not None:
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> TextSegment:
     if data.get("sourceDetails") is not None:
         import capo_qbusiness.types.source_details
 
-        out["source_details"] = capo_qbusiness.types.source_details.deserialize_json(
+        out["source_details"] = capo_qbusiness.types.source_details._deserialize_json(
             data["sourceDetails"]
         )
     return out

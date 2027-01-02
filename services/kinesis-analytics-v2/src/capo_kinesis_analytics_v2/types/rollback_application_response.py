@@ -22,13 +22,13 @@ class RollbackApplicationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RollbackApplicationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> RollbackApplicationResponse:
     out: RollbackApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationDetail") is not None:
         import capo_kinesis_analytics_v2.types.application_detail
 
         out["application_detail"] = (
-            capo_kinesis_analytics_v2.types.application_detail.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_detail._deserialize_aws_json_1_1(
                 data["ApplicationDetail"]
             )
         )

@@ -36,7 +36,7 @@ class ResponderGatewayConfigParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResponderGatewayConfigParameters:
+def _deserialize_json(data: dict) -> ResponderGatewayConfigParameters:
     out: ResponderGatewayConfigParameters = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:
         out["description"] = data["description"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> ResponderGatewayConfigParameters:
         import capo_rtbfabric.types.client_routing_policy
 
         out["client_routing_policy"] = (
-            capo_rtbfabric.types.client_routing_policy.deserialize_json(
+            capo_rtbfabric.types.client_routing_policy._deserialize_json(
                 data["clientRoutingPolicy"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> ResponderGatewayConfigParameters:
     if data.get("protocol") is not None:
         import capo_rtbfabric.types.protocol
 
-        out["protocol"] = capo_rtbfabric.types.protocol.deserialize_json(
+        out["protocol"] = capo_rtbfabric.types.protocol._deserialize_json(
             data["protocol"]
         )
     else:
@@ -67,14 +67,14 @@ def deserialize_json(data: dict) -> ResponderGatewayConfigParameters:
     if data.get("listenerConfig") is not None:
         import capo_rtbfabric.types.listener_config
 
-        out["listener_config"] = capo_rtbfabric.types.listener_config.deserialize_json(
+        out["listener_config"] = capo_rtbfabric.types.listener_config._deserialize_json(
             data["listenerConfig"]
         )
     if data.get("trustStoreConfiguration") is not None:
         import capo_rtbfabric.types.trust_store_configuration
 
         out["trust_store_configuration"] = (
-            capo_rtbfabric.types.trust_store_configuration.deserialize_json(
+            capo_rtbfabric.types.trust_store_configuration._deserialize_json(
                 data["trustStoreConfiguration"]
             )
         )
@@ -82,20 +82,20 @@ def deserialize_json(data: dict) -> ResponderGatewayConfigParameters:
         import capo_rtbfabric.types.managed_endpoint_configuration
 
         out["managed_endpoint_configuration"] = (
-            capo_rtbfabric.types.managed_endpoint_configuration.deserialize_json(
+            capo_rtbfabric.types.managed_endpoint_configuration._deserialize_json(
                 data["managedEndpointConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ResponderGatewayConfigParameters) -> dict[str, Any]:
+def _redact_sensitive(value: ResponderGatewayConfigParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "trust_store_configuration" in value:
         import capo_rtbfabric.types.trust_store_configuration
 
         out["trust_store_configuration"] = (
-            capo_rtbfabric.types.trust_store_configuration.redact_sensitive(
+            capo_rtbfabric.types.trust_store_configuration._redact_sensitive(
                 value["trust_store_configuration"]
             )
         )
@@ -103,7 +103,7 @@ def redact_sensitive(value: ResponderGatewayConfigParameters) -> dict[str, Any]:
         import capo_rtbfabric.types.managed_endpoint_configuration
 
         out["managed_endpoint_configuration"] = (
-            capo_rtbfabric.types.managed_endpoint_configuration.redact_sensitive(
+            capo_rtbfabric.types.managed_endpoint_configuration._redact_sensitive(
                 value["managed_endpoint_configuration"]
             )
         )

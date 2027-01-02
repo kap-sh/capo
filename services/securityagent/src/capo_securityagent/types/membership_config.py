@@ -19,7 +19,7 @@ MembershipConfig: TypeAlias = MembershipConfigUserMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MembershipConfig) -> dict:
+def _serialize_json(value: MembershipConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"MembershipConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,18 +28,18 @@ def serialize_json(value: MembershipConfig) -> dict:
         import capo_securityagent.types.user_config
 
         return {
-            "user": capo_securityagent.types.user_config.serialize_json(value["user"])
+            "user": capo_securityagent.types.user_config._serialize_json(value["user"])
         }
     else:
         raise SerializationError("MembershipConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> MembershipConfig:
+def _deserialize_json(data: dict) -> MembershipConfig:
     if data.get("user") is not None:
         import capo_securityagent.types.user_config
 
         return {
-            "user": capo_securityagent.types.user_config.deserialize_json(data["user"])
+            "user": capo_securityagent.types.user_config._deserialize_json(data["user"])
         }
     else:
         name = next(

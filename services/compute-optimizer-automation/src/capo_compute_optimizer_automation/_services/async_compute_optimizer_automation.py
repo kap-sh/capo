@@ -213,7 +213,7 @@ class AsyncComputeOptimizerAutomationClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncComputeOptimizerAutomationClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -309,7 +309,7 @@ class AsyncComputeOptimizerAutomationClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateAccounts")
         )
         input_: capo_compute_optimizer_automation.types.associate_accounts_request.AssociateAccountsRequest = {
@@ -410,7 +410,7 @@ class AsyncComputeOptimizerAutomationClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAutomationRule")
         )
         input_: capo_compute_optimizer_automation.types.create_automation_rule_request.CreateAutomationRuleRequest = {
@@ -500,7 +500,7 @@ class AsyncComputeOptimizerAutomationClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAutomationRule")
         )
         input_: capo_compute_optimizer_automation.types.delete_automation_rule_request.DeleteAutomationRuleRequest = {
@@ -577,7 +577,7 @@ class AsyncComputeOptimizerAutomationClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteOrganizationEnrollmentConfiguration"),
         )
@@ -653,7 +653,7 @@ class AsyncComputeOptimizerAutomationClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateAccounts")
         )
         input_: capo_compute_optimizer_automation.types.disassociate_accounts_request.DisassociateAccountsRequest = {
@@ -721,7 +721,7 @@ class AsyncComputeOptimizerAutomationClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAutomationEvent")
         )
         input_: capo_compute_optimizer_automation.types.get_automation_event_request.GetAutomationEventRequest = {
@@ -786,7 +786,7 @@ class AsyncComputeOptimizerAutomationClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAutomationRule")
         )
         input_: capo_compute_optimizer_automation.types.get_automation_rule_request.GetAutomationRuleRequest = {
@@ -847,7 +847,7 @@ class AsyncComputeOptimizerAutomationClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEnrollmentConfiguration")
         )
         input_: capo_compute_optimizer_automation.types.get_enrollment_configuration_request.GetEnrollmentConfigurationRequest = {}
@@ -914,7 +914,7 @@ class AsyncComputeOptimizerAutomationClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccounts")
         )
         input_: capo_compute_optimizer_automation.types.list_accounts_request.ListAccountsRequest = {}
@@ -1020,7 +1020,7 @@ class AsyncComputeOptimizerAutomationClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAutomationEvents")
         )
         input_: capo_compute_optimizer_automation.types.list_automation_events_request.ListAutomationEventsRequest = {}
@@ -1137,7 +1137,7 @@ class AsyncComputeOptimizerAutomationClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAutomationEventSteps")
         )
         input_: capo_compute_optimizer_automation.types.list_automation_event_steps_request.ListAutomationEventStepsRequest = {
@@ -1247,7 +1247,7 @@ class AsyncComputeOptimizerAutomationClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAutomationEventSummaries")
         )
         input_: capo_compute_optimizer_automation.types.list_automation_event_summaries_request.ListAutomationEventSummariesRequest = {}
@@ -1373,7 +1373,7 @@ class AsyncComputeOptimizerAutomationClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAutomationRulePreview")
         )
         input_: capo_compute_optimizer_automation.types.list_automation_rule_preview_request.ListAutomationRulePreviewRequest = {
@@ -1497,7 +1497,7 @@ class AsyncComputeOptimizerAutomationClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAutomationRulePreviewSummaries")
         )
         input_: capo_compute_optimizer_automation.types.list_automation_rule_preview_summaries_request.ListAutomationRulePreviewSummariesRequest = {
@@ -1614,7 +1614,7 @@ class AsyncComputeOptimizerAutomationClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAutomationRules")
         )
         input_: capo_compute_optimizer_automation.types.list_automation_rules_request.ListAutomationRulesRequest = {}
@@ -1718,7 +1718,7 @@ class AsyncComputeOptimizerAutomationClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOrganizationalUnits")
         )
         input_: capo_compute_optimizer_automation.types.list_organizational_units_request.ListOrganizationalUnitsRequest = {}
@@ -1822,7 +1822,7 @@ class AsyncComputeOptimizerAutomationClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListOrganizationEnrollmentConfigurations"),
         )
@@ -1933,7 +1933,7 @@ class AsyncComputeOptimizerAutomationClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecommendedActions")
         )
         input_: capo_compute_optimizer_automation.types.list_recommended_actions_request.ListRecommendedActionsRequest = {}
@@ -2047,7 +2047,7 @@ class AsyncComputeOptimizerAutomationClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecommendedActionSummaries")
         )
         input_: capo_compute_optimizer_automation.types.list_recommended_action_summaries_request.ListRecommendedActionSummariesRequest = {}
@@ -2150,7 +2150,7 @@ class AsyncComputeOptimizerAutomationClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_compute_optimizer_automation.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -2225,7 +2225,7 @@ class AsyncComputeOptimizerAutomationClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutOrganizationEnrollmentConfiguration")
         )
         input_: capo_compute_optimizer_automation.types.put_organization_enrollment_configuration_request.PutOrganizationEnrollmentConfigurationRequest = {
@@ -2301,7 +2301,7 @@ class AsyncComputeOptimizerAutomationClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RollbackAutomationEvent")
         )
         input_: capo_compute_optimizer_automation.types.rollback_automation_event_request.RollbackAutomationEventRequest = {
@@ -2376,7 +2376,7 @@ class AsyncComputeOptimizerAutomationClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartAutomationEvent")
         )
         input_: capo_compute_optimizer_automation.types.start_automation_event_request.StartAutomationEventRequest = {
@@ -2454,7 +2454,7 @@ class AsyncComputeOptimizerAutomationClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_compute_optimizer_automation.types.tag_resource_request.TagResourceRequest = {
@@ -2534,7 +2534,7 @@ class AsyncComputeOptimizerAutomationClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_compute_optimizer_automation.types.untag_resource_request.UntagResourceRequest = {
@@ -2645,7 +2645,7 @@ class AsyncComputeOptimizerAutomationClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAutomationRule")
         )
         input_: capo_compute_optimizer_automation.types.update_automation_rule_request.UpdateAutomationRuleRequest = {
@@ -2739,7 +2739,7 @@ class AsyncComputeOptimizerAutomationClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEnrollmentConfiguration")
         )
         input_: capo_compute_optimizer_automation.types.update_enrollment_configuration_request.UpdateEnrollmentConfigurationRequest = {

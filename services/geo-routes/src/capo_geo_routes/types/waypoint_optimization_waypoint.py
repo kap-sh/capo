@@ -43,13 +43,13 @@ class WaypointOptimizationWaypoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaypointOptimizationWaypoint) -> dict:
+def _serialize_json(value: WaypointOptimizationWaypoint) -> dict:
     out: dict = {}
     if "access_hours" in value:
         import capo_geo_routes.types.waypoint_optimization_access_hours
 
         out["AccessHours"] = (
-            capo_geo_routes.types.waypoint_optimization_access_hours.serialize_json(
+            capo_geo_routes.types.waypoint_optimization_access_hours._serialize_json(
                 value["access_hours"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: WaypointOptimizationWaypoint) -> dict:
     if "before" in value:
         import capo_geo_routes.types.before_waypoints_list
 
-        out["Before"] = capo_geo_routes.types.before_waypoints_list.serialize_json(
+        out["Before"] = capo_geo_routes.types.before_waypoints_list._serialize_json(
             value["before"]
         )
     out["Heading"] = (
@@ -74,26 +74,26 @@ def serialize_json(value: WaypointOptimizationWaypoint) -> dict:
         out["Id"] = value["id"]
     import capo_geo_routes.types.position
 
-    out["Position"] = capo_geo_routes.types.position.serialize_json(value["position"])
+    out["Position"] = capo_geo_routes.types.position._serialize_json(value["position"])
     out["ServiceDuration"] = value.get("service_duration", 0)
     if "side_of_street" in value:
         import capo_geo_routes.types.waypoint_optimization_side_of_street_options
 
         out["SideOfStreet"] = (
-            capo_geo_routes.types.waypoint_optimization_side_of_street_options.serialize_json(
+            capo_geo_routes.types.waypoint_optimization_side_of_street_options._serialize_json(
                 value["side_of_street"]
             )
         )
     return out
 
 
-def redact_sensitive(value: WaypointOptimizationWaypoint) -> dict[str, Any]:
+def _redact_sensitive(value: WaypointOptimizationWaypoint) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_hours" in value:
         import capo_geo_routes.types.waypoint_optimization_access_hours
 
         out["access_hours"] = (
-            capo_geo_routes.types.waypoint_optimization_access_hours.redact_sensitive(
+            capo_geo_routes.types.waypoint_optimization_access_hours._redact_sensitive(
                 value["access_hours"]
             )
         )
@@ -109,7 +109,7 @@ def redact_sensitive(value: WaypointOptimizationWaypoint) -> dict[str, Any]:
         import capo_geo_routes.types.waypoint_optimization_side_of_street_options
 
         out["side_of_street"] = (
-            capo_geo_routes.types.waypoint_optimization_side_of_street_options.redact_sensitive(
+            capo_geo_routes.types.waypoint_optimization_side_of_street_options._redact_sensitive(
                 value["side_of_street"]
             )
         )

@@ -16,12 +16,12 @@ class LastRunErrorStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LastRunErrorStatus:
+def _deserialize_json(data: dict) -> LastRunErrorStatus:
     out: LastRunErrorStatus = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         import capo_macie2.types.last_run_error_status_code
 
-        out["code"] = capo_macie2.types.last_run_error_status_code.deserialize_json(
+        out["code"] = capo_macie2.types.last_run_error_status_code._deserialize_json(
             data["code"]
         )
     return out

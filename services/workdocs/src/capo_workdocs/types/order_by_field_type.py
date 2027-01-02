@@ -12,5 +12,5 @@ OrderByFieldType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrderByFieldType) -> str:
+def _serialize_json(value: OrderByFieldType) -> str:
     return value

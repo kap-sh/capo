@@ -21,7 +21,7 @@ RdsDbClusterSnapshotAttributeValue: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RdsDbClusterSnapshotAttributeValue) -> dict:
+def _serialize_json(value: RdsDbClusterSnapshotAttributeValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RdsDbClusterSnapshotAttributeValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: RdsDbClusterSnapshotAttributeValue) -> dict:
         import capo_accessanalyzer.types.rds_db_cluster_snapshot_account_ids_list
 
         return {
-            "accountIds": capo_accessanalyzer.types.rds_db_cluster_snapshot_account_ids_list.serialize_json(
+            "accountIds": capo_accessanalyzer.types.rds_db_cluster_snapshot_account_ids_list._serialize_json(
                 value["accountIds"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_json(value: RdsDbClusterSnapshotAttributeValue) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> RdsDbClusterSnapshotAttributeValue:
+def _deserialize_json(data: dict) -> RdsDbClusterSnapshotAttributeValue:
     if data.get("accountIds") is not None:
         import capo_accessanalyzer.types.rds_db_cluster_snapshot_account_ids_list
 
         return {
-            "accountIds": capo_accessanalyzer.types.rds_db_cluster_snapshot_account_ids_list.deserialize_json(
+            "accountIds": capo_accessanalyzer.types.rds_db_cluster_snapshot_account_ids_list._deserialize_json(
                 data["accountIds"]
             )
         }

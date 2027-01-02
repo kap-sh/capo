@@ -46,7 +46,7 @@ class ListModelVersionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListModelVersionsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListModelVersionsRequest) -> dict:
     out: dict = {}
     out["ModelName"] = value["model_name"]
     if "next_token" in value:
@@ -57,7 +57,7 @@ def serialize_aws_json_1_0(value: ListModelVersionsRequest) -> dict:
         import capo_lookoutequipment.types.model_version_status
 
         out["Status"] = (
-            capo_lookoutequipment.types.model_version_status.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.model_version_status._serialize_aws_json_1_0(
                 value["status"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_0(value: ListModelVersionsRequest) -> dict:
         import capo_lookoutequipment.types.model_version_source_type
 
         out["SourceType"] = (
-            capo_lookoutequipment.types.model_version_source_type.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.model_version_source_type._serialize_aws_json_1_0(
                 value["source_type"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_aws_json_1_0(value: ListModelVersionsRequest) -> dict:
         import capo_lookoutequipment.types.timestamp
 
         out["CreatedAtEndTime"] = (
-            capo_lookoutequipment.types.timestamp.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._serialize_aws_json_1_0(
                 value["created_at_end_time"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_aws_json_1_0(value: ListModelVersionsRequest) -> dict:
         import capo_lookoutequipment.types.timestamp
 
         out["CreatedAtStartTime"] = (
-            capo_lookoutequipment.types.timestamp.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._serialize_aws_json_1_0(
                 value["created_at_start_time"]
             )
         )

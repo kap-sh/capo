@@ -39,7 +39,7 @@ class ReactiveInsight(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReactiveInsight:
+def _deserialize_json(data: dict) -> ReactiveInsight:
     out: ReactiveInsight = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -48,20 +48,20 @@ def deserialize_json(data: dict) -> ReactiveInsight:
     if data.get("Severity") is not None:
         import capo_devops_guru.types.insight_severity
 
-        out["severity"] = capo_devops_guru.types.insight_severity.deserialize_json(
+        out["severity"] = capo_devops_guru.types.insight_severity._deserialize_json(
             data["Severity"]
         )
     if data.get("Status") is not None:
         import capo_devops_guru.types.insight_status
 
-        out["status"] = capo_devops_guru.types.insight_status.deserialize_json(
+        out["status"] = capo_devops_guru.types.insight_status._deserialize_json(
             data["Status"]
         )
     if data.get("InsightTimeRange") is not None:
         import capo_devops_guru.types.insight_time_range
 
         out["insight_time_range"] = (
-            capo_devops_guru.types.insight_time_range.deserialize_json(
+            capo_devops_guru.types.insight_time_range._deserialize_json(
                 data["InsightTimeRange"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> ReactiveInsight:
         import capo_devops_guru.types.resource_collection
 
         out["resource_collection"] = (
-            capo_devops_guru.types.resource_collection.deserialize_json(
+            capo_devops_guru.types.resource_collection._deserialize_json(
                 data["ResourceCollection"]
             )
         )

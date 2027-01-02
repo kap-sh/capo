@@ -17,7 +17,7 @@ class ListingRevisionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListingRevisionInput) -> dict:
+def _serialize_json(value: ListingRevisionInput) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     out["revision"] = value["revision"]

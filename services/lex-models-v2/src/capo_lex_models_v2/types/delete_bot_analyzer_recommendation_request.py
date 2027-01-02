@@ -17,6 +17,6 @@ class DeleteBotAnalyzerRecommendationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteBotAnalyzerRecommendationRequest) -> dict:
+def _serialize_json(value: DeleteBotAnalyzerRecommendationRequest) -> dict:
     out: dict = {}
     return out

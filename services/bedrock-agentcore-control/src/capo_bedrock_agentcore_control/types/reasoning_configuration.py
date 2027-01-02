@@ -9,14 +9,14 @@ class ReasoningConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReasoningConfiguration) -> dict:
+def _serialize_json(value: ReasoningConfiguration) -> dict:
     out: dict = {}
     if "effort" in value:
         out["effort"] = value["effort"]
     return out
 
 
-def deserialize_json(data: dict) -> ReasoningConfiguration:
+def _deserialize_json(data: dict) -> ReasoningConfiguration:
     out: ReasoningConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("effort") is not None:
         out["effort"] = data["effort"]

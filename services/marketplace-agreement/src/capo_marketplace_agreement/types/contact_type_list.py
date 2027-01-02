@@ -11,7 +11,7 @@ ContactTypeList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ContactTypeList:
+def _deserialize_aws_json_1_0(data: list) -> ContactTypeList:
     import capo_marketplace_agreement.types.contact_type
 
     out: ContactTypeList = []
@@ -19,18 +19,22 @@ def deserialize_aws_json_1_0(data: list) -> ContactTypeList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_agreement.types.contact_type.deserialize_aws_json_1_0(item)
+            capo_marketplace_agreement.types.contact_type._deserialize_aws_json_1_0(
+                item
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ContactTypeList:
+def _deserialize_cbor(data: list) -> ContactTypeList:
     import capo_marketplace_agreement.types.contact_type
 
     out: ContactTypeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_marketplace_agreement.types.contact_type.deserialize_cbor(item))
+        out.append(
+            capo_marketplace_agreement.types.contact_type._deserialize_cbor(item)
+        )
     return out

@@ -93,7 +93,7 @@ class GameSessionPlacement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GameSessionPlacement:
+def _deserialize_aws_json_1_1(data: dict) -> GameSessionPlacement:
     out: GameSessionPlacement = {}  # type: ignore[typeddict-item]
     if data.get("PlacementId") is not None:
         out["placement_id"] = data["PlacementId"]
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> GameSessionPlacement:
         import capo_gamelift.types.game_session_placement_state
 
         out["status"] = (
-            capo_gamelift.types.game_session_placement_state.deserialize_aws_json_1_1(
+            capo_gamelift.types.game_session_placement_state._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_1(data: dict) -> GameSessionPlacement:
         import capo_gamelift.types.game_property_list
 
         out["game_properties"] = (
-            capo_gamelift.types.game_property_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.game_property_list._deserialize_aws_json_1_1(
                 data["GameProperties"]
             )
         )
@@ -129,20 +129,20 @@ def deserialize_aws_json_1_1(data: dict) -> GameSessionPlacement:
         import capo_gamelift.types.player_latency_list
 
         out["player_latencies"] = (
-            capo_gamelift.types.player_latency_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.player_latency_list._deserialize_aws_json_1_1(
                 data["PlayerLatencies"]
             )
         )
     if data.get("StartTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["start_time"] = capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["end_time"] = capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("IpAddress") is not None:
@@ -155,7 +155,7 @@ def deserialize_aws_json_1_1(data: dict) -> GameSessionPlacement:
         import capo_gamelift.types.placed_player_session_list
 
         out["placed_player_sessions"] = (
-            capo_gamelift.types.placed_player_session_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.placed_player_session_list._deserialize_aws_json_1_1(
                 data["PlacedPlayerSessions"]
             )
         )
@@ -167,7 +167,7 @@ def deserialize_aws_json_1_1(data: dict) -> GameSessionPlacement:
         import capo_gamelift.types.priority_configuration_override
 
         out["priority_configuration_override"] = (
-            capo_gamelift.types.priority_configuration_override.deserialize_aws_json_1_1(
+            capo_gamelift.types.priority_configuration_override._deserialize_aws_json_1_1(
                 data["PriorityConfigurationOverride"]
             )
         )
@@ -175,7 +175,7 @@ def deserialize_aws_json_1_1(data: dict) -> GameSessionPlacement:
         import capo_gamelift.types.player_gateway_status
 
         out["player_gateway_status"] = (
-            capo_gamelift.types.player_gateway_status.deserialize_aws_json_1_1(
+            capo_gamelift.types.player_gateway_status._deserialize_aws_json_1_1(
                 data["PlayerGatewayStatus"]
             )
         )
@@ -183,7 +183,7 @@ def deserialize_aws_json_1_1(data: dict) -> GameSessionPlacement:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GameSessionPlacement:
+def _deserialize_cbor(data: dict) -> GameSessionPlacement:
     out: GameSessionPlacement = {}  # type: ignore[typeddict-item]
     if data.get("PlacementId") is not None:
         out["placement_id"] = data["PlacementId"]
@@ -193,7 +193,7 @@ def deserialize_cbor(data: dict) -> GameSessionPlacement:
         import capo_gamelift.types.game_session_placement_state
 
         out["status"] = (
-            capo_gamelift.types.game_session_placement_state.deserialize_cbor(
+            capo_gamelift.types.game_session_placement_state._deserialize_cbor(
                 data["Status"]
             )
         )
@@ -201,7 +201,7 @@ def deserialize_cbor(data: dict) -> GameSessionPlacement:
         import capo_gamelift.types.game_property_list
 
         out["game_properties"] = (
-            capo_gamelift.types.game_property_list.deserialize_cbor(
+            capo_gamelift.types.game_property_list._deserialize_cbor(
                 data["GameProperties"]
             )
         )
@@ -219,20 +219,20 @@ def deserialize_cbor(data: dict) -> GameSessionPlacement:
         import capo_gamelift.types.player_latency_list
 
         out["player_latencies"] = (
-            capo_gamelift.types.player_latency_list.deserialize_cbor(
+            capo_gamelift.types.player_latency_list._deserialize_cbor(
                 data["PlayerLatencies"]
             )
         )
     if data.get("StartTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["start_time"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["start_time"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["end_time"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["end_time"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["EndTime"]
         )
     if data.get("IpAddress") is not None:
@@ -245,7 +245,7 @@ def deserialize_cbor(data: dict) -> GameSessionPlacement:
         import capo_gamelift.types.placed_player_session_list
 
         out["placed_player_sessions"] = (
-            capo_gamelift.types.placed_player_session_list.deserialize_cbor(
+            capo_gamelift.types.placed_player_session_list._deserialize_cbor(
                 data["PlacedPlayerSessions"]
             )
         )
@@ -257,7 +257,7 @@ def deserialize_cbor(data: dict) -> GameSessionPlacement:
         import capo_gamelift.types.priority_configuration_override
 
         out["priority_configuration_override"] = (
-            capo_gamelift.types.priority_configuration_override.deserialize_cbor(
+            capo_gamelift.types.priority_configuration_override._deserialize_cbor(
                 data["PriorityConfigurationOverride"]
             )
         )
@@ -265,20 +265,20 @@ def deserialize_cbor(data: dict) -> GameSessionPlacement:
         import capo_gamelift.types.player_gateway_status
 
         out["player_gateway_status"] = (
-            capo_gamelift.types.player_gateway_status.deserialize_cbor(
+            capo_gamelift.types.player_gateway_status._deserialize_cbor(
                 data["PlayerGatewayStatus"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GameSessionPlacement) -> dict[str, Any]:
+def _redact_sensitive(value: GameSessionPlacement) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "game_properties" in value:
         import capo_gamelift.types.game_property_list
 
         out["game_properties"] = (
-            capo_gamelift.types.game_property_list.redact_sensitive(
+            capo_gamelift.types.game_property_list._redact_sensitive(
                 value["game_properties"]
             )
         )
@@ -286,7 +286,7 @@ def redact_sensitive(value: GameSessionPlacement) -> dict[str, Any]:
         import capo_gamelift.types.player_latency_list
 
         out["player_latencies"] = (
-            capo_gamelift.types.player_latency_list.redact_sensitive(
+            capo_gamelift.types.player_latency_list._redact_sensitive(
                 value["player_latencies"]
             )
         )
@@ -298,7 +298,7 @@ def redact_sensitive(value: GameSessionPlacement) -> dict[str, Any]:
         import capo_gamelift.types.placed_player_session_list
 
         out["placed_player_sessions"] = (
-            capo_gamelift.types.placed_player_session_list.redact_sensitive(
+            capo_gamelift.types.placed_player_session_list._redact_sensitive(
                 value["placed_player_sessions"]
             )
         )

@@ -10,6 +10,6 @@ class SetLoadBalancerListenerSSLCertificateOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SetLoadBalancerListenerSSLCertificateOutput:
+def _deserialize_query(el: Element) -> SetLoadBalancerListenerSSLCertificateOutput:
     out: SetLoadBalancerListenerSSLCertificateOutput = {}  # type: ignore[typeddict-item]
     return out

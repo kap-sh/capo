@@ -16,21 +16,21 @@ class PreferredDayTimeMaintenanceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PreferredDayTimeMaintenanceConfiguration) -> dict:
+def _serialize_json(value: PreferredDayTimeMaintenanceConfiguration) -> dict:
     out: dict = {}
     import capo_mediaconnect.types.day
 
-    out["day"] = capo_mediaconnect.types.day.serialize_json(value["day"])
+    out["day"] = capo_mediaconnect.types.day._serialize_json(value["day"])
     out["time"] = value["time"]
     return out
 
 
-def deserialize_json(data: dict) -> PreferredDayTimeMaintenanceConfiguration:
+def _deserialize_json(data: dict) -> PreferredDayTimeMaintenanceConfiguration:
     out: PreferredDayTimeMaintenanceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("day") is not None:
         import capo_mediaconnect.types.day
 
-        out["day"] = capo_mediaconnect.types.day.deserialize_json(data["day"])
+        out["day"] = capo_mediaconnect.types.day._deserialize_json(data["day"])
     else:
         import typing
 

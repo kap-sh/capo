@@ -7,5 +7,5 @@ MqttPassword: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MqttPassword) -> str:
+def _serialize_json(value: MqttPassword) -> str:
     return base64.b64encode(value).decode("ascii")

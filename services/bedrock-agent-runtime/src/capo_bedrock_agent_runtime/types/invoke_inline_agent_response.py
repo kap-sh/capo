@@ -19,7 +19,7 @@ class InvokeInlineAgentResponse(TypedDict, closed=True):
     """<p> The unique identifier of the session with the agent. </p>"""
 
 
-def redact_sensitive(value: InvokeInlineAgentResponse) -> dict[str, Any]:
+def _redact_sensitive(value: InvokeInlineAgentResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "completion" in value:
         out["completion"] = "*** Streaming Data Redacted ***"

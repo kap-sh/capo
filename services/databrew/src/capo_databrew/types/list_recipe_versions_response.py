@@ -17,14 +17,14 @@ class ListRecipeVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRecipeVersionsResponse:
+def _deserialize_json(data: dict) -> ListRecipeVersionsResponse:
     out: ListRecipeVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("Recipes") is not None:
         import capo_databrew.types.recipe_list
 
-        out["recipes"] = capo_databrew.types.recipe_list.deserialize_json(
+        out["recipes"] = capo_databrew.types.recipe_list._deserialize_json(
             data["Recipes"]
         )
     else:

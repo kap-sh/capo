@@ -19,7 +19,7 @@ TemplateDetails: TypeAlias = TemplateDetailsX12Member | UnknownUnionMember
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TemplateDetails) -> dict:
+def _serialize_aws_json_1_0(value: TemplateDetails) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TemplateDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -27,6 +27,8 @@ def serialize_aws_json_1_0(value: TemplateDetails) -> dict:
     elif "x12" in value:
         import capo_b2bi.types.x12_details
 
-        return {"x12": capo_b2bi.types.x12_details.serialize_aws_json_1_0(value["x12"])}
+        return {
+            "x12": capo_b2bi.types.x12_details._serialize_aws_json_1_0(value["x12"])
+        }
     else:
         raise SerializationError("TemplateDetails: no variant present")

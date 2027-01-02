@@ -19,7 +19,7 @@ class JobAttachmentDetailsEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobAttachmentDetailsEntity:
+def _deserialize_json(data: dict) -> JobAttachmentDetailsEntity:
     out: JobAttachmentDetailsEntity = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:
         out["job_id"] = data["jobId"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> JobAttachmentDetailsEntity:
     if data.get("attachments") is not None:
         import capo_deadline.types.attachments
 
-        out["attachments"] = capo_deadline.types.attachments.deserialize_json(
+        out["attachments"] = capo_deadline.types.attachments._deserialize_json(
             data["attachments"]
         )
     else:
@@ -36,12 +36,12 @@ def deserialize_json(data: dict) -> JobAttachmentDetailsEntity:
     return out
 
 
-def redact_sensitive(value: JobAttachmentDetailsEntity) -> dict[str, Any]:
+def _redact_sensitive(value: JobAttachmentDetailsEntity) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attachments" in value:
         import capo_deadline.types.attachments
 
-        out["attachments"] = capo_deadline.types.attachments.redact_sensitive(
+        out["attachments"] = capo_deadline.types.attachments._redact_sensitive(
             value["attachments"]
         )
     return out

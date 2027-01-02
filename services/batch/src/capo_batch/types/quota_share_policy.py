@@ -16,26 +16,26 @@ class QuotaSharePolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuotaSharePolicy) -> dict:
+def _serialize_json(value: QuotaSharePolicy) -> dict:
     out: dict = {}
     if "idle_resource_assignment_strategy" in value:
         import capo_batch.types.quota_share_idle_resource_assignment_strategy
 
         out["idleResourceAssignmentStrategy"] = (
-            capo_batch.types.quota_share_idle_resource_assignment_strategy.serialize_json(
+            capo_batch.types.quota_share_idle_resource_assignment_strategy._serialize_json(
                 value["idle_resource_assignment_strategy"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> QuotaSharePolicy:
+def _deserialize_json(data: dict) -> QuotaSharePolicy:
     out: QuotaSharePolicy = {}  # type: ignore[typeddict-item]
     if data.get("idleResourceAssignmentStrategy") is not None:
         import capo_batch.types.quota_share_idle_resource_assignment_strategy
 
         out["idle_resource_assignment_strategy"] = (
-            capo_batch.types.quota_share_idle_resource_assignment_strategy.deserialize_json(
+            capo_batch.types.quota_share_idle_resource_assignment_strategy._deserialize_json(
                 data["idleResourceAssignmentStrategy"]
             )
         )

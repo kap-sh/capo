@@ -17,7 +17,7 @@ class GdgDetailAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GdgDetailAttributes:
+def _deserialize_json(data: dict) -> GdgDetailAttributes:
     out: GdgDetailAttributes = {}  # type: ignore[typeddict-item]
     if data.get("limit") is not None:
         out["limit"] = data["limit"]

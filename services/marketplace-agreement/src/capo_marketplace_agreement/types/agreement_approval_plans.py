@@ -11,7 +11,7 @@ AgreementApprovalPlans: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> AgreementApprovalPlans:
+def _deserialize_aws_json_1_0(data: list) -> AgreementApprovalPlans:
     import capo_marketplace_agreement.types.agreement_approval_plan
 
     out: AgreementApprovalPlans = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> AgreementApprovalPlans:
         if item is None:
             continue
         out.append(
-            capo_marketplace_agreement.types.agreement_approval_plan.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_approval_plan._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> AgreementApprovalPlans:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AgreementApprovalPlans:
+def _deserialize_cbor(data: list) -> AgreementApprovalPlans:
     import capo_marketplace_agreement.types.agreement_approval_plan
 
     out: AgreementApprovalPlans = []
@@ -35,17 +35,17 @@ def deserialize_cbor(data: list) -> AgreementApprovalPlans:
         if item is None:
             continue
         out.append(
-            capo_marketplace_agreement.types.agreement_approval_plan.deserialize_cbor(
+            capo_marketplace_agreement.types.agreement_approval_plan._deserialize_cbor(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: AgreementApprovalPlans) -> list[Any]:
+def _redact_sensitive(value: AgreementApprovalPlans) -> list[Any]:
     import capo_marketplace_agreement.types.agreement_approval_plan
 
     return [
-        capo_marketplace_agreement.types.agreement_approval_plan.redact_sensitive(item)
+        capo_marketplace_agreement.types.agreement_approval_plan._redact_sensitive(item)
         for item in value
     ]

@@ -16,6 +16,6 @@ class ResetChannelStateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResetChannelStateRequest) -> dict:
+def _serialize_json(value: ResetChannelStateRequest) -> dict:
     out: dict = {}
     return out

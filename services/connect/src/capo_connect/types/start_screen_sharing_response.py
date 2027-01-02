@@ -8,6 +8,6 @@ class StartScreenSharingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartScreenSharingResponse:
+def _deserialize_json(data: dict) -> StartScreenSharingResponse:
     out: StartScreenSharingResponse = {}  # type: ignore[typeddict-item]
     return out

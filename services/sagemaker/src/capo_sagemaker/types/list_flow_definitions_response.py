@@ -19,13 +19,13 @@ class ListFlowDefinitionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListFlowDefinitionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListFlowDefinitionsResponse:
     out: ListFlowDefinitionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FlowDefinitionSummaries") is not None:
         import capo_sagemaker.types.flow_definition_summaries
 
         out["flow_definition_summaries"] = (
-            capo_sagemaker.types.flow_definition_summaries.deserialize_aws_json_1_1(
+            capo_sagemaker.types.flow_definition_summaries._deserialize_aws_json_1_1(
                 data["FlowDefinitionSummaries"]
             )
         )

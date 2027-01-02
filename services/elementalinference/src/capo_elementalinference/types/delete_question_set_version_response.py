@@ -8,6 +8,6 @@ class DeleteQuestionSetVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteQuestionSetVersionResponse:
+def _deserialize_json(data: dict) -> DeleteQuestionSetVersionResponse:
     out: DeleteQuestionSetVersionResponse = {}  # type: ignore[typeddict-item]
     return out

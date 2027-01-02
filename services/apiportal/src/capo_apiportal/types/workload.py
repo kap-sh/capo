@@ -11,5 +11,5 @@ Workload: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> Workload:
+def _deserialize_json(data: str) -> Workload:
     return cast(Workload, data)

@@ -16,12 +16,12 @@ class GetMembershipOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMembershipOutput:
+def _deserialize_json(data: dict) -> GetMembershipOutput:
     out: GetMembershipOutput = {}  # type: ignore[typeddict-item]
     if data.get("membership") is not None:
         import capo_cleanrooms.types.membership
 
-        out["membership"] = capo_cleanrooms.types.membership.deserialize_json(
+        out["membership"] = capo_cleanrooms.types.membership._deserialize_json(
             data["membership"]
         )
     else:

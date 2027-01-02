@@ -11,9 +11,9 @@ TestTemplateSource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestTemplateSource) -> str:
+def _serialize_json(value: TestTemplateSource) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TestTemplateSource:
+def _deserialize_json(data: str) -> TestTemplateSource:
     return cast(TestTemplateSource, data)

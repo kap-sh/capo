@@ -22,18 +22,18 @@ class AnalysisSearchFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisSearchFilter) -> dict:
+def _serialize_json(value: AnalysisSearchFilter) -> dict:
     out: dict = {}
     if "operator" in value:
         import capo_quicksight.types.filter_operator
 
-        out["Operator"] = capo_quicksight.types.filter_operator.serialize_json(
+        out["Operator"] = capo_quicksight.types.filter_operator._serialize_json(
             value["operator"]
         )
     if "name" in value:
         import capo_quicksight.types.analysis_filter_attribute
 
-        out["Name"] = capo_quicksight.types.analysis_filter_attribute.serialize_json(
+        out["Name"] = capo_quicksight.types.analysis_filter_attribute._serialize_json(
             value["name"]
         )
     if "value" in value:

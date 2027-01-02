@@ -16,13 +16,13 @@ class ExtractionConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExtractionConfig) -> dict:
+def _serialize_json(value: ExtractionConfig) -> dict:
     out: dict = {}
     if "namespace_variables" in value:
         import capo_bedrock_agentcore.types.namespace_variables_map
 
         out["namespaceVariables"] = (
-            capo_bedrock_agentcore.types.namespace_variables_map.serialize_json(
+            capo_bedrock_agentcore.types.namespace_variables_map._serialize_json(
                 value["namespace_variables"]
             )
         )

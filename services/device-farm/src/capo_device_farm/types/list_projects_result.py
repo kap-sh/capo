@@ -17,12 +17,12 @@ class ListProjectsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListProjectsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListProjectsResult:
     out: ListProjectsResult = {}  # type: ignore[typeddict-item]
     if data.get("projects") is not None:
         import capo_device_farm.types.projects
 
-        out["projects"] = capo_device_farm.types.projects.deserialize_aws_json_1_1(
+        out["projects"] = capo_device_farm.types.projects._deserialize_aws_json_1_1(
             data["projects"]
         )
     if data.get("nextToken") is not None:

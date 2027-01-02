@@ -12,9 +12,9 @@ UncompressedFramerateConversionAlgorithm: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UncompressedFramerateConversionAlgorithm) -> str:
+def _serialize_json(value: UncompressedFramerateConversionAlgorithm) -> str:
     return value
 
 
-def deserialize_json(data: str) -> UncompressedFramerateConversionAlgorithm:
+def _deserialize_json(data: str) -> UncompressedFramerateConversionAlgorithm:
     return cast(UncompressedFramerateConversionAlgorithm, data)

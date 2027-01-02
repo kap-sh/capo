@@ -26,7 +26,7 @@ class FeatureValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FeatureValue) -> dict:
+def _serialize_json(value: FeatureValue) -> dict:
     out: dict = {}
     if "feature_name" in value:
         out["FeatureName"] = value["feature_name"]
@@ -36,14 +36,14 @@ def serialize_json(value: FeatureValue) -> dict:
         import capo_sagemaker_featurestore_runtime.types.value_as_string_list
 
         out["ValueAsStringList"] = (
-            capo_sagemaker_featurestore_runtime.types.value_as_string_list.serialize_json(
+            capo_sagemaker_featurestore_runtime.types.value_as_string_list._serialize_json(
                 value["value_as_string_list"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FeatureValue:
+def _deserialize_json(data: dict) -> FeatureValue:
     out: FeatureValue = {}  # type: ignore[typeddict-item]
     if data.get("FeatureName") is not None:
         out["feature_name"] = data["FeatureName"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> FeatureValue:
         import capo_sagemaker_featurestore_runtime.types.value_as_string_list
 
         out["value_as_string_list"] = (
-            capo_sagemaker_featurestore_runtime.types.value_as_string_list.deserialize_json(
+            capo_sagemaker_featurestore_runtime.types.value_as_string_list._deserialize_json(
                 data["ValueAsStringList"]
             )
         )

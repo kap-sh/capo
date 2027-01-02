@@ -23,13 +23,13 @@ class GetDelegatedAccessTokenResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetDelegatedAccessTokenResponse:
+def _deserialize_query(el: Element) -> GetDelegatedAccessTokenResponse:
     out: GetDelegatedAccessTokenResponse = {}  # type: ignore[typeddict-item]
     child_credentials = el.find("Credentials")
     if child_credentials is not None:
         import capo_sts.types.credentials
 
-        out["credentials"] = capo_sts.types.credentials.deserialize_query(
+        out["credentials"] = capo_sts.types.credentials._deserialize_query(
             child_credentials
         )
     child_packed_policy_size = el.find("PackedPolicySize")
@@ -41,12 +41,12 @@ def deserialize_query(el: Element) -> GetDelegatedAccessTokenResponse:
     return out
 
 
-def redact_sensitive(value: GetDelegatedAccessTokenResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetDelegatedAccessTokenResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials" in value:
         import capo_sts.types.credentials
 
-        out["credentials"] = capo_sts.types.credentials.redact_sensitive(
+        out["credentials"] = capo_sts.types.credentials._redact_sensitive(
             value["credentials"]
         )
     return out

@@ -14,7 +14,7 @@ class DeleteEventSourceRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteEventSourceRequest) -> dict:
+def _serialize_cbor(value: DeleteEventSourceRequest) -> dict:
     out: dict = {}
     out["EventSourceArn"] = value["event_source_arn"]
     return out

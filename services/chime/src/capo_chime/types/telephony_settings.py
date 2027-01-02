@@ -18,7 +18,7 @@ class TelephonySettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TelephonySettings) -> dict:
+def _serialize_json(value: TelephonySettings) -> dict:
     out: dict = {}
     out["InboundCalling"] = value["inbound_calling"]
     out["OutboundCalling"] = value["outbound_calling"]
@@ -26,7 +26,7 @@ def serialize_json(value: TelephonySettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TelephonySettings:
+def _deserialize_json(data: dict) -> TelephonySettings:
     out: TelephonySettings = {}  # type: ignore[typeddict-item]
     if data.get("InboundCalling") is not None:
         out["inbound_calling"] = data["InboundCalling"]

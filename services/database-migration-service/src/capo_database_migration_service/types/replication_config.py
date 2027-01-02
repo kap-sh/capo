@@ -62,7 +62,7 @@ class ReplicationConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReplicationConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ReplicationConfig:
     out: ReplicationConfig = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationConfigIdentifier") is not None:
         out["replication_config_identifier"] = data["ReplicationConfigIdentifier"]
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationConfig:
         import capo_database_migration_service.types.migration_type_value
 
         out["replication_type"] = (
-            capo_database_migration_service.types.migration_type_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.migration_type_value._deserialize_aws_json_1_1(
                 data["ReplicationType"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationConfig:
         import capo_database_migration_service.types.compute_config
 
         out["compute_config"] = (
-            capo_database_migration_service.types.compute_config.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.compute_config._deserialize_aws_json_1_1(
                 data["ComputeConfig"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationConfig:
         import capo_database_migration_service.types.t_stamp
 
         out["replication_config_create_time"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["ReplicationConfigCreateTime"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationConfig:
         import capo_database_migration_service.types.t_stamp
 
         out["replication_config_update_time"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["ReplicationConfigUpdateTime"]
             )
         )

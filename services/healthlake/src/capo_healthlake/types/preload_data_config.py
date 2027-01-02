@@ -14,25 +14,25 @@ class PreloadDataConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PreloadDataConfig) -> dict:
+def _serialize_aws_json_1_0(value: PreloadDataConfig) -> dict:
     out: dict = {}
     import capo_healthlake.types.preload_data_type
 
     out["PreloadDataType"] = (
-        capo_healthlake.types.preload_data_type.serialize_aws_json_1_0(
+        capo_healthlake.types.preload_data_type._serialize_aws_json_1_0(
             value["preload_data_type"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> PreloadDataConfig:
+def _deserialize_aws_json_1_0(data: dict) -> PreloadDataConfig:
     out: PreloadDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("PreloadDataType") is not None:
         import capo_healthlake.types.preload_data_type
 
         out["preload_data_type"] = (
-            capo_healthlake.types.preload_data_type.deserialize_aws_json_1_0(
+            capo_healthlake.types.preload_data_type._deserialize_aws_json_1_0(
                 data["PreloadDataType"]
             )
         )

@@ -19,7 +19,7 @@ GroundTruthSource: TypeAlias = GroundTruthSourceInlineMember | UnknownUnionMembe
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroundTruthSource) -> dict:
+def _serialize_json(value: GroundTruthSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"GroundTruthSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: GroundTruthSource) -> dict:
         import capo_bedrock_agentcore.types.inline_ground_truth
 
         return {
-            "inline": capo_bedrock_agentcore.types.inline_ground_truth.serialize_json(
+            "inline": capo_bedrock_agentcore.types.inline_ground_truth._serialize_json(
                 value["inline"]
             )
         }

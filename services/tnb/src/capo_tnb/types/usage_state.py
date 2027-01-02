@@ -9,5 +9,5 @@ UsageState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> UsageState:
+def _deserialize_json(data: str) -> UsageState:
     return cast(UsageState, data)

@@ -21,32 +21,32 @@ class SameSheetTargetVisualConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SameSheetTargetVisualConfiguration) -> dict:
+def _serialize_json(value: SameSheetTargetVisualConfiguration) -> dict:
     out: dict = {}
     if "target_visuals" in value:
         import capo_quicksight.types.target_visual_list
 
-        out["TargetVisuals"] = capo_quicksight.types.target_visual_list.serialize_json(
+        out["TargetVisuals"] = capo_quicksight.types.target_visual_list._serialize_json(
             value["target_visuals"]
         )
     if "target_visual_options" in value:
         import capo_quicksight.types.target_visual_options
 
         out["TargetVisualOptions"] = (
-            capo_quicksight.types.target_visual_options.serialize_json(
+            capo_quicksight.types.target_visual_options._serialize_json(
                 value["target_visual_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SameSheetTargetVisualConfiguration:
+def _deserialize_json(data: dict) -> SameSheetTargetVisualConfiguration:
     out: SameSheetTargetVisualConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("TargetVisuals") is not None:
         import capo_quicksight.types.target_visual_list
 
         out["target_visuals"] = (
-            capo_quicksight.types.target_visual_list.deserialize_json(
+            capo_quicksight.types.target_visual_list._deserialize_json(
                 data["TargetVisuals"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> SameSheetTargetVisualConfiguration:
         import capo_quicksight.types.target_visual_options
 
         out["target_visual_options"] = (
-            capo_quicksight.types.target_visual_options.deserialize_json(
+            capo_quicksight.types.target_visual_options._deserialize_json(
                 data["TargetVisualOptions"]
             )
         )

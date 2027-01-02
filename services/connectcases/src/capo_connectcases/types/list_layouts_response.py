@@ -17,12 +17,12 @@ class ListLayoutsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListLayoutsResponse:
+def _deserialize_json(data: dict) -> ListLayoutsResponse:
     out: ListLayoutsResponse = {}  # type: ignore[typeddict-item]
     if data.get("layouts") is not None:
         import capo_connectcases.types.layout_summary_list
 
-        out["layouts"] = capo_connectcases.types.layout_summary_list.deserialize_json(
+        out["layouts"] = capo_connectcases.types.layout_summary_list._deserialize_json(
             data["layouts"]
         )
     else:

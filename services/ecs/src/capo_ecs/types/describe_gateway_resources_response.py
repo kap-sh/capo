@@ -17,13 +17,13 @@ class DescribeGatewayResourcesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeGatewayResourcesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeGatewayResourcesResponse:
     out: DescribeGatewayResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayResources") is not None:
         import capo_ecs.types.gateway_resources
 
         out["gateway_resources"] = (
-            capo_ecs.types.gateway_resources.deserialize_aws_json_1_1(
+            capo_ecs.types.gateway_resources._deserialize_aws_json_1_1(
                 data["gatewayResources"]
             )
         )

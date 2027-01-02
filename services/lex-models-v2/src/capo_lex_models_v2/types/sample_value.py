@@ -14,13 +14,13 @@ class SampleValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SampleValue) -> dict:
+def _serialize_json(value: SampleValue) -> dict:
     out: dict = {}
     out["value"] = value["value"]
     return out
 
 
-def deserialize_json(data: dict) -> SampleValue:
+def _deserialize_json(data: dict) -> SampleValue:
     out: SampleValue = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]

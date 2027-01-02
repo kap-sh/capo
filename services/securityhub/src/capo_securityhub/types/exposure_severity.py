@@ -12,5 +12,5 @@ ExposureSeverity: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ExposureSeverity:
+def _deserialize_json(data: str) -> ExposureSeverity:
     return cast(ExposureSeverity, data)

@@ -9,7 +9,7 @@ class RateLimiterModuleParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RateLimiterModuleParameters) -> dict:
+def _serialize_json(value: RateLimiterModuleParameters) -> dict:
     out: dict = {}
     if "tps" in value:
         out["tps"] = (
@@ -24,7 +24,7 @@ def serialize_json(value: RateLimiterModuleParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RateLimiterModuleParameters:
+def _deserialize_json(data: dict) -> RateLimiterModuleParameters:
     out: RateLimiterModuleParameters = {}  # type: ignore[typeddict-item]
     if data.get("tps") is not None:
         out["tps"] = float(data["tps"])

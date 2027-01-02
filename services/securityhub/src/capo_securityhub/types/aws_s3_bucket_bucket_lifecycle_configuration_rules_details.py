@@ -52,13 +52,13 @@ class AwsS3BucketBucketLifecycleConfigurationRulesDetails(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsS3BucketBucketLifecycleConfigurationRulesDetails) -> dict:
+def _serialize_json(value: AwsS3BucketBucketLifecycleConfigurationRulesDetails) -> dict:
     out: dict = {}
     if "abort_incomplete_multipart_upload" in value:
         import capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_abort_incomplete_multipart_upload_details
 
         out["AbortIncompleteMultipartUpload"] = (
-            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_abort_incomplete_multipart_upload_details.serialize_json(
+            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_abort_incomplete_multipart_upload_details._serialize_json(
                 value["abort_incomplete_multipart_upload"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_json(value: AwsS3BucketBucketLifecycleConfigurationRulesDetails) -
         import capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_filter_details
 
         out["Filter"] = (
-            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_filter_details.serialize_json(
+            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_filter_details._serialize_json(
                 value["filter"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_json(value: AwsS3BucketBucketLifecycleConfigurationRulesDetails) -
         import capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_noncurrent_version_transitions_list
 
         out["NoncurrentVersionTransitions"] = (
-            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_noncurrent_version_transitions_list.serialize_json(
+            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_noncurrent_version_transitions_list._serialize_json(
                 value["noncurrent_version_transitions"]
             )
         )
@@ -98,20 +98,22 @@ def serialize_json(value: AwsS3BucketBucketLifecycleConfigurationRulesDetails) -
         import capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_transitions_list
 
         out["Transitions"] = (
-            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_transitions_list.serialize_json(
+            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_transitions_list._serialize_json(
                 value["transitions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsS3BucketBucketLifecycleConfigurationRulesDetails:
+def _deserialize_json(
+    data: dict,
+) -> AwsS3BucketBucketLifecycleConfigurationRulesDetails:
     out: AwsS3BucketBucketLifecycleConfigurationRulesDetails = {}  # type: ignore[typeddict-item]
     if data.get("AbortIncompleteMultipartUpload") is not None:
         import capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_abort_incomplete_multipart_upload_details
 
         out["abort_incomplete_multipart_upload"] = (
-            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_abort_incomplete_multipart_upload_details.deserialize_json(
+            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_abort_incomplete_multipart_upload_details._deserialize_json(
                 data["AbortIncompleteMultipartUpload"]
             )
         )
@@ -125,7 +127,7 @@ def deserialize_json(data: dict) -> AwsS3BucketBucketLifecycleConfigurationRules
         import capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_filter_details
 
         out["filter"] = (
-            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_filter_details.deserialize_json(
+            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_filter_details._deserialize_json(
                 data["Filter"]
             )
         )
@@ -139,7 +141,7 @@ def deserialize_json(data: dict) -> AwsS3BucketBucketLifecycleConfigurationRules
         import capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_noncurrent_version_transitions_list
 
         out["noncurrent_version_transitions"] = (
-            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_noncurrent_version_transitions_list.deserialize_json(
+            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_noncurrent_version_transitions_list._deserialize_json(
                 data["NoncurrentVersionTransitions"]
             )
         )
@@ -151,7 +153,7 @@ def deserialize_json(data: dict) -> AwsS3BucketBucketLifecycleConfigurationRules
         import capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_transitions_list
 
         out["transitions"] = (
-            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_transitions_list.deserialize_json(
+            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_transitions_list._deserialize_json(
                 data["Transitions"]
             )
         )

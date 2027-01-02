@@ -9,5 +9,5 @@ BatchErrorCode: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: str) -> BatchErrorCode:
+def _deserialize_aws_json_1_0(data: str) -> BatchErrorCode:
     return cast(BatchErrorCode, data)

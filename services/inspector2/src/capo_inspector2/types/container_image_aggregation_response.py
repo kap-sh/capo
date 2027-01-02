@@ -59,7 +59,7 @@ class ContainerImageAggregationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContainerImageAggregationResponse:
+def _deserialize_json(data: dict) -> ContainerImageAggregationResponse:
     out: ContainerImageAggregationResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceId") is not None:
         out["resource_id"] = data["resourceId"]
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> ContainerImageAggregationResponse:
     if data.get("imageTags") is not None:
         import capo_inspector2.types.string_list
 
-        out["image_tags"] = capo_inspector2.types.string_list.deserialize_json(
+        out["image_tags"] = capo_inspector2.types.string_list._deserialize_json(
             data["imageTags"]
         )
     if data.get("accountId") is not None:
@@ -94,14 +94,16 @@ def deserialize_json(data: dict) -> ContainerImageAggregationResponse:
     if data.get("severityCounts") is not None:
         import capo_inspector2.types.severity_counts
 
-        out["severity_counts"] = capo_inspector2.types.severity_counts.deserialize_json(
-            data["severityCounts"]
+        out["severity_counts"] = (
+            capo_inspector2.types.severity_counts._deserialize_json(
+                data["severityCounts"]
+            )
         )
     if data.get("lastInUseAt") is not None:
         import capo_inspector2.types.date_time_timestamp
 
         out["last_in_use_at"] = (
-            capo_inspector2.types.date_time_timestamp.deserialize_json(
+            capo_inspector2.types.date_time_timestamp._deserialize_json(
                 data["lastInUseAt"]
             )
         )

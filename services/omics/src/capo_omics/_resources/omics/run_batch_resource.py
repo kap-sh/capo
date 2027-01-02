@@ -97,7 +97,7 @@ class RunBatchResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartRunBatch")
         )
         input_: capo_omics.types.start_run_batch_request.StartRunBatchRequest = {
@@ -149,7 +149,7 @@ class RunBatchResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetBatch")
         )
         input_: capo_omics.types.get_batch_request.GetBatchRequest = {
@@ -199,7 +199,7 @@ class RunBatchResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteBatch")
         )
         input_: capo_omics.types.delete_batch_request.DeleteBatchRequest = {
@@ -254,7 +254,7 @@ class RunBatchResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListBatch")
         )
         input_: capo_omics.types.list_batch_request.ListBatchRequest = {}
@@ -314,7 +314,7 @@ class RunBatchResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelRunBatch")
         )
         input_: capo_omics.types.cancel_run_batch_request.CancelRunBatchRequest = {
@@ -366,7 +366,7 @@ class RunBatchResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRunBatch")
         )
         input_: capo_omics.types.delete_run_batch_request.DeleteRunBatchRequest = {
@@ -430,7 +430,7 @@ class RunBatchResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRunsInBatch")
         )
         input_: capo_omics.types.list_runs_in_batch_request.ListRunsInBatchRequest = {
@@ -506,7 +506,7 @@ class AsyncRunBatchResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartRunBatch")
         )
         input_: capo_omics.types.start_run_batch_request.StartRunBatchRequest = {
@@ -563,7 +563,7 @@ class AsyncRunBatchResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetBatch")
         )
         input_: capo_omics.types.get_batch_request.GetBatchRequest = {
@@ -614,7 +614,7 @@ class AsyncRunBatchResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteBatch")
         )
         input_: capo_omics.types.delete_batch_request.DeleteBatchRequest = {
@@ -672,7 +672,7 @@ class AsyncRunBatchResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListBatch")
         )
         input_: capo_omics.types.list_batch_request.ListBatchRequest = {}
@@ -733,7 +733,7 @@ class AsyncRunBatchResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelRunBatch")
         )
         input_: capo_omics.types.cancel_run_batch_request.CancelRunBatchRequest = {
@@ -786,7 +786,7 @@ class AsyncRunBatchResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRunBatch")
         )
         input_: capo_omics.types.delete_run_batch_request.DeleteRunBatchRequest = {
@@ -851,7 +851,7 @@ class AsyncRunBatchResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRunsInBatch")
         )
         input_: capo_omics.types.list_runs_in_batch_request.ListRunsInBatchRequest = {

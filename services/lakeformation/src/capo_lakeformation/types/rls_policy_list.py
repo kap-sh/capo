@@ -9,12 +9,12 @@ RLSPolicyList: TypeAlias = list["capo_lakeformation.types.rls_policy.RLSPolicy"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RLSPolicyList:
+def _deserialize_json(data: list) -> RLSPolicyList:
     import capo_lakeformation.types.rls_policy
 
     out: RLSPolicyList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lakeformation.types.rls_policy.deserialize_json(item))
+        out.append(capo_lakeformation.types.rls_policy._deserialize_json(item))
     return out

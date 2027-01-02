@@ -14,7 +14,7 @@ class RetrieveTapeArchiveOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RetrieveTapeArchiveOutput:
+def _deserialize_aws_json_1_1(data: dict) -> RetrieveTapeArchiveOutput:
     out: RetrieveTapeArchiveOutput = {}  # type: ignore[typeddict-item]
     if data.get("TapeARN") is not None:
         out["tape_arn"] = data["TapeARN"]

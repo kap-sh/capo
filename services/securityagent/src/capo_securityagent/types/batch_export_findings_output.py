@@ -17,13 +17,13 @@ class BatchExportFindingsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchExportFindingsOutput:
+def _deserialize_json(data: dict) -> BatchExportFindingsOutput:
     out: BatchExportFindingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("results") is not None:
         import capo_securityagent.types.batch_export_finding_result_list
 
         out["results"] = (
-            capo_securityagent.types.batch_export_finding_result_list.deserialize_json(
+            capo_securityagent.types.batch_export_finding_result_list._deserialize_json(
                 data["results"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> BatchExportFindingsOutput:
         import capo_securityagent.types.batch_export_finding_error_list
 
         out["errors"] = (
-            capo_securityagent.types.batch_export_finding_error_list.deserialize_json(
+            capo_securityagent.types.batch_export_finding_error_list._deserialize_json(
                 data["errors"]
             )
         )

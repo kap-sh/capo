@@ -16,14 +16,14 @@ class OptimizationModelAccessConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OptimizationModelAccessConfig) -> dict:
+def _serialize_aws_json_1_1(value: OptimizationModelAccessConfig) -> dict:
     out: dict = {}
     if "accept_eula" in value:
         out["AcceptEula"] = value["accept_eula"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OptimizationModelAccessConfig:
+def _deserialize_aws_json_1_1(data: dict) -> OptimizationModelAccessConfig:
     out: OptimizationModelAccessConfig = {}  # type: ignore[typeddict-item]
     if data.get("AcceptEula") is not None:
         out["accept_eula"] = data["AcceptEula"]

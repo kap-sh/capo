@@ -19,13 +19,13 @@ class ListDataSetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDataSetsResponse:
+def _deserialize_json(data: dict) -> ListDataSetsResponse:
     out: ListDataSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataSets") is not None:
         import capo_dataexchange.types.list_of_data_set_entry
 
         out["data_sets"] = (
-            capo_dataexchange.types.list_of_data_set_entry.deserialize_json(
+            capo_dataexchange.types.list_of_data_set_entry._deserialize_json(
                 data["DataSets"]
             )
         )

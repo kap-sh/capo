@@ -28,7 +28,7 @@ class GetScheduleGroupOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetScheduleGroupOutput:
+def _deserialize_json(data: dict) -> GetScheduleGroupOutput:
     out: GetScheduleGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -39,14 +39,14 @@ def deserialize_json(data: dict) -> GetScheduleGroupOutput:
     if data.get("CreationDate") is not None:
         import capo_scheduler.types.creation_date
 
-        out["creation_date"] = capo_scheduler.types.creation_date.deserialize_json(
+        out["creation_date"] = capo_scheduler.types.creation_date._deserialize_json(
             data["CreationDate"]
         )
     if data.get("LastModificationDate") is not None:
         import capo_scheduler.types.last_modification_date
 
         out["last_modification_date"] = (
-            capo_scheduler.types.last_modification_date.deserialize_json(
+            capo_scheduler.types.last_modification_date._deserialize_json(
                 data["LastModificationDate"]
             )
         )

@@ -29,13 +29,13 @@ class RtmpOutputSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RtmpOutputSettings) -> dict:
+def _serialize_json(value: RtmpOutputSettings) -> dict:
     out: dict = {}
     if "certificate_mode" in value:
         import capo_medialive.types.rtmp_output_certificate_mode
 
         out["certificateMode"] = (
-            capo_medialive.types.rtmp_output_certificate_mode.serialize_json(
+            capo_medialive.types.rtmp_output_certificate_mode._serialize_json(
                 value["certificate_mode"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: RtmpOutputSettings) -> dict:
     if "destination" in value:
         import capo_medialive.types.output_location_ref
 
-        out["destination"] = capo_medialive.types.output_location_ref.serialize_json(
+        out["destination"] = capo_medialive.types.output_location_ref._serialize_json(
             value["destination"]
         )
     if "num_retries" in value:
@@ -52,13 +52,13 @@ def serialize_json(value: RtmpOutputSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RtmpOutputSettings:
+def _deserialize_json(data: dict) -> RtmpOutputSettings:
     out: RtmpOutputSettings = {}  # type: ignore[typeddict-item]
     if data.get("certificateMode") is not None:
         import capo_medialive.types.rtmp_output_certificate_mode
 
         out["certificate_mode"] = (
-            capo_medialive.types.rtmp_output_certificate_mode.deserialize_json(
+            capo_medialive.types.rtmp_output_certificate_mode._deserialize_json(
                 data["certificateMode"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> RtmpOutputSettings:
     if data.get("destination") is not None:
         import capo_medialive.types.output_location_ref
 
-        out["destination"] = capo_medialive.types.output_location_ref.deserialize_json(
+        out["destination"] = capo_medialive.types.output_location_ref._deserialize_json(
             data["destination"]
         )
     if data.get("numRetries") is not None:

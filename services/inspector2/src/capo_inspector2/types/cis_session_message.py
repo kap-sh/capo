@@ -20,17 +20,17 @@ class CisSessionMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CisSessionMessage) -> dict:
+def _serialize_json(value: CisSessionMessage) -> dict:
     out: dict = {}
     out["ruleId"] = value["rule_id"]
     import capo_inspector2.types.cis_rule_status
 
-    out["status"] = capo_inspector2.types.cis_rule_status.serialize_json(
+    out["status"] = capo_inspector2.types.cis_rule_status._serialize_json(
         value["status"]
     )
     import capo_inspector2.types.cis_rule_details
 
-    out["cisRuleDetails"] = capo_inspector2.types.cis_rule_details.serialize_json(
+    out["cisRuleDetails"] = capo_inspector2.types.cis_rule_details._serialize_json(
         value["cis_rule_details"]
     )
     return out

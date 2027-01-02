@@ -9,9 +9,9 @@ GeospatialMapNavigation: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialMapNavigation) -> str:
+def _serialize_json(value: GeospatialMapNavigation) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GeospatialMapNavigation:
+def _deserialize_json(data: str) -> GeospatialMapNavigation:
     return cast(GeospatialMapNavigation, data)

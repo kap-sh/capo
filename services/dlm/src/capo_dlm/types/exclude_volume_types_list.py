@@ -11,9 +11,9 @@ ExcludeVolumeTypesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExcludeVolumeTypesList) -> list:
+def _serialize_json(value: ExcludeVolumeTypesList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ExcludeVolumeTypesList:
+def _deserialize_json(data: list) -> ExcludeVolumeTypesList:
     return [item for item in data if item is not None]

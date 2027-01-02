@@ -11,7 +11,7 @@ InstancePlatformList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> InstancePlatformList:
+def _deserialize_aws_json_1_1(data: list) -> InstancePlatformList:
     import capo_lightsail.types.instance_platform
 
     out: InstancePlatformList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> InstancePlatformList:
         if item is None:
             continue
         out.append(
-            capo_lightsail.types.instance_platform.deserialize_aws_json_1_1(item)
+            capo_lightsail.types.instance_platform._deserialize_aws_json_1_1(item)
         )
     return out

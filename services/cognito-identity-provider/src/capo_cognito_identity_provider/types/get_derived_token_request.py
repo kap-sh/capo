@@ -62,7 +62,7 @@ class GetDerivedTokenRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDerivedTokenRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetDerivedTokenRequest) -> dict:
     out: dict = {}
     out["ClientId"] = value["client_id"]
     if "client_secret" in value:
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: GetDerivedTokenRequest) -> dict:
     import capo_cognito_identity_provider.types.token_type_identifier_type
 
     out["SubjectTokenType"] = (
-        capo_cognito_identity_provider.types.token_type_identifier_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.token_type_identifier_type._serialize_aws_json_1_1(
             value["subject_token_type"]
         )
     )
@@ -83,7 +83,7 @@ def serialize_aws_json_1_1(value: GetDerivedTokenRequest) -> dict:
         import capo_cognito_identity_provider.types.token_type_identifier_type
 
         out["ActorTokenType"] = (
-            capo_cognito_identity_provider.types.token_type_identifier_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.token_type_identifier_type._serialize_aws_json_1_1(
                 value["actor_token_type"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_aws_json_1_1(value: GetDerivedTokenRequest) -> dict:
         import capo_cognito_identity_provider.types.scope_list_type
 
         out["Scopes"] = (
-            capo_cognito_identity_provider.types.scope_list_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.scope_list_type._serialize_aws_json_1_1(
                 value["scopes"]
             )
         )
@@ -101,7 +101,7 @@ def serialize_aws_json_1_1(value: GetDerivedTokenRequest) -> dict:
         import capo_cognito_identity_provider.types.audience_list_type
 
         out["Audiences"] = (
-            capo_cognito_identity_provider.types.audience_list_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.audience_list_type._serialize_aws_json_1_1(
                 value["audiences"]
             )
         )
@@ -109,7 +109,7 @@ def serialize_aws_json_1_1(value: GetDerivedTokenRequest) -> dict:
         import capo_cognito_identity_provider.types.resource_list_type
 
         out["Resources"] = (
-            capo_cognito_identity_provider.types.resource_list_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.resource_list_type._serialize_aws_json_1_1(
                 value["resources"]
             )
         )
@@ -117,14 +117,14 @@ def serialize_aws_json_1_1(value: GetDerivedTokenRequest) -> dict:
         import capo_cognito_identity_provider.types.issued_token_type_identifier_type
 
         out["RequestedTokenType"] = (
-            capo_cognito_identity_provider.types.issued_token_type_identifier_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.issued_token_type_identifier_type._serialize_aws_json_1_1(
                 value["requested_token_type"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetDerivedTokenRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GetDerivedTokenRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_id" in value:
         out["client_id"] = "*** Sensitive Data Redacted ***"

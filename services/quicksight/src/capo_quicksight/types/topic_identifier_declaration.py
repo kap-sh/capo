@@ -17,14 +17,14 @@ class TopicIdentifierDeclaration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicIdentifierDeclaration) -> dict:
+def _serialize_json(value: TopicIdentifierDeclaration) -> dict:
     out: dict = {}
     out["Identifier"] = value["identifier"]
     out["TopicArn"] = value["topic_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> TopicIdentifierDeclaration:
+def _deserialize_json(data: dict) -> TopicIdentifierDeclaration:
     out: TopicIdentifierDeclaration = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:
         out["identifier"] = data["Identifier"]

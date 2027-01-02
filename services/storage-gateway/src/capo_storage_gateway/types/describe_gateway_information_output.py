@@ -103,7 +103,7 @@ class DescribeGatewayInformationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeGatewayInformationOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeGatewayInformationOutput:
     out: DescribeGatewayInformationOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayARN") is not None:
         out["gateway_arn"] = data["GatewayARN"]
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeGatewayInformationOutput:
         import capo_storage_gateway.types.gateway_network_interfaces
 
         out["gateway_network_interfaces"] = (
-            capo_storage_gateway.types.gateway_network_interfaces.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.gateway_network_interfaces._deserialize_aws_json_1_1(
                 data["GatewayNetworkInterfaces"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeGatewayInformationOutput:
     if data.get("Tags") is not None:
         import capo_storage_gateway.types.tags
 
-        out["tags"] = capo_storage_gateway.types.tags.deserialize_aws_json_1_1(
+        out["tags"] = capo_storage_gateway.types.tags._deserialize_aws_json_1_1(
             data["Tags"]
         )
     if data.get("VPCEndpoint") is not None:
@@ -147,7 +147,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeGatewayInformationOutput:
         import capo_storage_gateway.types.host_environment
 
         out["host_environment"] = (
-            capo_storage_gateway.types.host_environment.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.host_environment._deserialize_aws_json_1_1(
                 data["HostEnvironment"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeGatewayInformationOutput:
         import capo_storage_gateway.types.gateway_capacity
 
         out["gateway_capacity"] = (
-            capo_storage_gateway.types.gateway_capacity.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.gateway_capacity._deserialize_aws_json_1_1(
                 data["GatewayCapacity"]
             )
         )
@@ -169,7 +169,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeGatewayInformationOutput:
         import capo_storage_gateway.types.supported_gateway_capacities
 
         out["supported_gateway_capacities"] = (
-            capo_storage_gateway.types.supported_gateway_capacities.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.supported_gateway_capacities._deserialize_aws_json_1_1(
                 data["SupportedGatewayCapacities"]
             )
         )
@@ -180,13 +180,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeGatewayInformationOutput:
     return out
 
 
-def redact_sensitive(value: DescribeGatewayInformationOutput) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeGatewayInformationOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "gateway_network_interfaces" in value:
         import capo_storage_gateway.types.gateway_network_interfaces
 
         out["gateway_network_interfaces"] = (
-            capo_storage_gateway.types.gateway_network_interfaces.redact_sensitive(
+            capo_storage_gateway.types.gateway_network_interfaces._redact_sensitive(
                 value["gateway_network_interfaces"]
             )
         )

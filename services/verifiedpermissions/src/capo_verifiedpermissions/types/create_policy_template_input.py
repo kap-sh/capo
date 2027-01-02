@@ -32,7 +32,7 @@ class CreatePolicyTemplateInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreatePolicyTemplateInput) -> dict:
+def _serialize_aws_json_1_0(value: CreatePolicyTemplateInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: CreatePolicyTemplateInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreatePolicyTemplateInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePolicyTemplateInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

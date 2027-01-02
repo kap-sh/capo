@@ -17,7 +17,7 @@ class GetTransformerJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetTransformerJobRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetTransformerJobRequest) -> dict:
     out: dict = {}
     out["transformerJobId"] = value["transformer_job_id"]
     out["transformerId"] = value["transformer_id"]

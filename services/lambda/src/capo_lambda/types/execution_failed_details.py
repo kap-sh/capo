@@ -16,21 +16,21 @@ class ExecutionFailedDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExecutionFailedDetails:
+def _deserialize_json(data: dict) -> ExecutionFailedDetails:
     out: ExecutionFailedDetails = {}  # type: ignore[typeddict-item]
     if data.get("Error") is not None:
         import capo_lambda.types.event_error
 
-        out["error"] = capo_lambda.types.event_error.deserialize_json(data["Error"])
+        out["error"] = capo_lambda.types.event_error._deserialize_json(data["Error"])
     else:
         raise DeserializationError("ExecutionFailedDetails.error required")
     return out
 
 
-def redact_sensitive(value: ExecutionFailedDetails) -> dict[str, Any]:
+def _redact_sensitive(value: ExecutionFailedDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "error" in value:
         import capo_lambda.types.event_error
 
-        out["error"] = capo_lambda.types.event_error.redact_sensitive(value["error"])
+        out["error"] = capo_lambda.types.event_error._redact_sensitive(value["error"])
     return out

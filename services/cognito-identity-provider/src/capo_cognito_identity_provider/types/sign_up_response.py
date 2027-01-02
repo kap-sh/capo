@@ -27,7 +27,7 @@ class SignUpResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SignUpResponse:
+def _deserialize_aws_json_1_1(data: dict) -> SignUpResponse:
     out: SignUpResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserConfirmed") is not None:
         out["user_confirmed"] = data["UserConfirmed"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> SignUpResponse:
         import capo_cognito_identity_provider.types.code_delivery_details_type
 
         out["code_delivery_details"] = (
-            capo_cognito_identity_provider.types.code_delivery_details_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.code_delivery_details_type._deserialize_aws_json_1_1(
                 data["CodeDeliveryDetails"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> SignUpResponse:
     return out
 
 
-def redact_sensitive(value: SignUpResponse) -> dict[str, Any]:
+def _redact_sensitive(value: SignUpResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "session" in value:
         out["session"] = "*** Sensitive Data Redacted ***"

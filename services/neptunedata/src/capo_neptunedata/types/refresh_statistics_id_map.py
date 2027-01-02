@@ -9,7 +9,7 @@ class RefreshStatisticsIdMap(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RefreshStatisticsIdMap:
+def _deserialize_json(data: dict) -> RefreshStatisticsIdMap:
     out: RefreshStatisticsIdMap = {}  # type: ignore[typeddict-item]
     if data.get("statisticsId") is not None:
         out["statistics_id"] = data["statisticsId"]

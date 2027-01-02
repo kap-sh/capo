@@ -9,12 +9,12 @@ Authorities: TypeAlias = list["capo_taxsettings.types.authority.Authority"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Authorities:
+def _deserialize_json(data: list) -> Authorities:
     import capo_taxsettings.types.authority
 
     out: Authorities = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_taxsettings.types.authority.deserialize_json(item))
+        out.append(capo_taxsettings.types.authority._deserialize_json(item))
     return out

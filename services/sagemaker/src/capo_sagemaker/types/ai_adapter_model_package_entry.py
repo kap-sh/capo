@@ -19,7 +19,7 @@ class AIAdapterModelPackageEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIAdapterModelPackageEntry) -> dict:
+def _serialize_aws_json_1_1(value: AIAdapterModelPackageEntry) -> dict:
     out: dict = {}
     if "adapter_id" in value:
         out["AdapterId"] = value["adapter_id"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: AIAdapterModelPackageEntry) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AIAdapterModelPackageEntry:
+def _deserialize_aws_json_1_1(data: dict) -> AIAdapterModelPackageEntry:
     out: AIAdapterModelPackageEntry = {}  # type: ignore[typeddict-item]
     if data.get("AdapterId") is not None:
         out["adapter_id"] = data["AdapterId"]

@@ -16,18 +16,18 @@ class ResourceTag(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceTag) -> dict:
+def _serialize_json(value: ResourceTag) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     import capo_resiliencehubv2.types.tag_value_list
 
-    out["values"] = capo_resiliencehubv2.types.tag_value_list.serialize_json(
+    out["values"] = capo_resiliencehubv2.types.tag_value_list._serialize_json(
         value["values"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> ResourceTag:
+def _deserialize_json(data: dict) -> ResourceTag:
     out: ResourceTag = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> ResourceTag:
     if data.get("values") is not None:
         import capo_resiliencehubv2.types.tag_value_list
 
-        out["values"] = capo_resiliencehubv2.types.tag_value_list.deserialize_json(
+        out["values"] = capo_resiliencehubv2.types.tag_value_list._deserialize_json(
             data["values"]
         )
     else:

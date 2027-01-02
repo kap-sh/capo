@@ -35,7 +35,7 @@ class PackagingGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PackagingGroup:
+def _deserialize_json(data: dict) -> PackagingGroup:
     out: PackagingGroup = {}  # type: ignore[typeddict-item]
     if data.get("approximateAssetCount") is not None:
         out["approximate_asset_count"] = data["approximateAssetCount"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> PackagingGroup:
         import capo_mediapackage_vod.types.authorization
 
         out["authorization"] = (
-            capo_mediapackage_vod.types.authorization.deserialize_json(
+            capo_mediapackage_vod.types.authorization._deserialize_json(
                 data["authorization"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> PackagingGroup:
         import capo_mediapackage_vod.types.egress_access_logs
 
         out["egress_access_logs"] = (
-            capo_mediapackage_vod.types.egress_access_logs.deserialize_json(
+            capo_mediapackage_vod.types.egress_access_logs._deserialize_json(
                 data["egressAccessLogs"]
             )
         )
@@ -66,5 +66,5 @@ def deserialize_json(data: dict) -> PackagingGroup:
     if data.get("tags") is not None:
         import capo_mediapackage_vod.types.tags
 
-        out["tags"] = capo_mediapackage_vod.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_mediapackage_vod.types.tags._deserialize_json(data["tags"])
     return out

@@ -18,13 +18,13 @@ class DatasetSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatasetSource) -> dict:
+def _serialize_aws_json_1_1(value: DatasetSource) -> dict:
     out: dict = {}
     if "ground_truth_manifest" in value:
         import capo_rekognition.types.ground_truth_manifest
 
         out["GroundTruthManifest"] = (
-            capo_rekognition.types.ground_truth_manifest.serialize_aws_json_1_1(
+            capo_rekognition.types.ground_truth_manifest._serialize_aws_json_1_1(
                 value["ground_truth_manifest"]
             )
         )

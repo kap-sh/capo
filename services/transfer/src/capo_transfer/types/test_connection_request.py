@@ -14,7 +14,7 @@ class TestConnectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TestConnectionRequest) -> dict:
+def _serialize_aws_json_1_1(value: TestConnectionRequest) -> dict:
     out: dict = {}
     out["ConnectorId"] = value["connector_id"]
     return out

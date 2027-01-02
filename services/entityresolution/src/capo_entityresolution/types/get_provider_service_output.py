@@ -53,7 +53,7 @@ class GetProviderServiceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetProviderServiceOutput:
+def _deserialize_json(data: dict) -> GetProviderServiceOutput:
     out: GetProviderServiceOutput = {}  # type: ignore[typeddict-item]
     if data.get("providerName") is not None:
         out["provider_name"] = data["providerName"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> GetProviderServiceOutput:
         import capo_entityresolution.types.service_type
 
         out["provider_service_type"] = (
-            capo_entityresolution.types.service_type.deserialize_json(
+            capo_entityresolution.types.service_type._deserialize_json(
                 data["providerServiceType"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> GetProviderServiceOutput:
         import capo_entityresolution.types.provider_id_name_space_configuration
 
         out["provider_id_name_space_configuration"] = (
-            capo_entityresolution.types.provider_id_name_space_configuration.deserialize_json(
+            capo_entityresolution.types.provider_id_name_space_configuration._deserialize_json(
                 data["providerIdNameSpaceConfiguration"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> GetProviderServiceOutput:
         import capo_entityresolution.types.provider_endpoint_configuration
 
         out["provider_endpoint_configuration"] = (
-            capo_entityresolution.types.provider_endpoint_configuration.deserialize_json(
+            capo_entityresolution.types.provider_endpoint_configuration._deserialize_json(
                 data["providerEndpointConfiguration"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> GetProviderServiceOutput:
         import capo_entityresolution.types.provider_intermediate_data_access_configuration
 
         out["provider_intermediate_data_access_configuration"] = (
-            capo_entityresolution.types.provider_intermediate_data_access_configuration.deserialize_json(
+            capo_entityresolution.types.provider_intermediate_data_access_configuration._deserialize_json(
                 data["providerIntermediateDataAccessConfiguration"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> GetProviderServiceOutput:
         import capo_entityresolution.types.provider_component_schema
 
         out["provider_component_schema"] = (
-            capo_entityresolution.types.provider_component_schema.deserialize_json(
+            capo_entityresolution.types.provider_component_schema._deserialize_json(
                 data["providerComponentSchema"]
             )
         )

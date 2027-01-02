@@ -11,12 +11,12 @@ ModelImportJobSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ModelImportJobSummaries:
+def _deserialize_json(data: list) -> ModelImportJobSummaries:
     import capo_bedrock.types.model_import_job_summary
 
     out: ModelImportJobSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock.types.model_import_job_summary.deserialize_json(item))
+        out.append(capo_bedrock.types.model_import_job_summary._deserialize_json(item))
     return out

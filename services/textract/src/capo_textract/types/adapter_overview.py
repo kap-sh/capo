@@ -23,7 +23,7 @@ class AdapterOverview(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AdapterOverview:
+def _deserialize_aws_json_1_1(data: dict) -> AdapterOverview:
     out: AdapterOverview = {}  # type: ignore[typeddict-item]
     if data.get("AdapterId") is not None:
         out["adapter_id"] = data["AdapterId"]
@@ -32,14 +32,14 @@ def deserialize_aws_json_1_1(data: dict) -> AdapterOverview:
     if data.get("CreationTime") is not None:
         import capo_textract.types.date_time
 
-        out["creation_time"] = capo_textract.types.date_time.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_textract.types.date_time._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("FeatureTypes") is not None:
         import capo_textract.types.feature_types
 
         out["feature_types"] = (
-            capo_textract.types.feature_types.deserialize_aws_json_1_1(
+            capo_textract.types.feature_types._deserialize_aws_json_1_1(
                 data["FeatureTypes"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> AdapterOverview:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AdapterOverview:
+def _deserialize_cbor(data: dict) -> AdapterOverview:
     out: AdapterOverview = {}  # type: ignore[typeddict-item]
     if data.get("AdapterId") is not None:
         out["adapter_id"] = data["AdapterId"]
@@ -56,13 +56,13 @@ def deserialize_cbor(data: dict) -> AdapterOverview:
     if data.get("CreationTime") is not None:
         import capo_textract.types.date_time
 
-        out["creation_time"] = capo_textract.types.date_time.deserialize_cbor(
+        out["creation_time"] = capo_textract.types.date_time._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("FeatureTypes") is not None:
         import capo_textract.types.feature_types
 
-        out["feature_types"] = capo_textract.types.feature_types.deserialize_cbor(
+        out["feature_types"] = capo_textract.types.feature_types._deserialize_cbor(
             data["FeatureTypes"]
         )
     return out

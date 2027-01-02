@@ -30,7 +30,7 @@ class CreateUsageLimitRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateUsageLimitRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateUsageLimitRequest) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     out["usageType"] = value["usage_type"]

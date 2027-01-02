@@ -24,7 +24,7 @@ class AwsOpenSearchServiceDomainLogPublishingOptionsDetails(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsOpenSearchServiceDomainLogPublishingOptionsDetails,
 ) -> dict:
     out: dict = {}
@@ -32,7 +32,7 @@ def serialize_json(
         import capo_securityhub.types.aws_open_search_service_domain_log_publishing_option
 
         out["IndexSlowLogs"] = (
-            capo_securityhub.types.aws_open_search_service_domain_log_publishing_option.serialize_json(
+            capo_securityhub.types.aws_open_search_service_domain_log_publishing_option._serialize_json(
                 value["index_slow_logs"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(
         import capo_securityhub.types.aws_open_search_service_domain_log_publishing_option
 
         out["SearchSlowLogs"] = (
-            capo_securityhub.types.aws_open_search_service_domain_log_publishing_option.serialize_json(
+            capo_securityhub.types.aws_open_search_service_domain_log_publishing_option._serialize_json(
                 value["search_slow_logs"]
             )
         )
@@ -48,14 +48,14 @@ def serialize_json(
         import capo_securityhub.types.aws_open_search_service_domain_log_publishing_option
 
         out["AuditLogs"] = (
-            capo_securityhub.types.aws_open_search_service_domain_log_publishing_option.serialize_json(
+            capo_securityhub.types.aws_open_search_service_domain_log_publishing_option._serialize_json(
                 value["audit_logs"]
             )
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsOpenSearchServiceDomainLogPublishingOptionsDetails:
     out: AwsOpenSearchServiceDomainLogPublishingOptionsDetails = {}  # type: ignore[typeddict-item]
@@ -63,7 +63,7 @@ def deserialize_json(
         import capo_securityhub.types.aws_open_search_service_domain_log_publishing_option
 
         out["index_slow_logs"] = (
-            capo_securityhub.types.aws_open_search_service_domain_log_publishing_option.deserialize_json(
+            capo_securityhub.types.aws_open_search_service_domain_log_publishing_option._deserialize_json(
                 data["IndexSlowLogs"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(
         import capo_securityhub.types.aws_open_search_service_domain_log_publishing_option
 
         out["search_slow_logs"] = (
-            capo_securityhub.types.aws_open_search_service_domain_log_publishing_option.deserialize_json(
+            capo_securityhub.types.aws_open_search_service_domain_log_publishing_option._deserialize_json(
                 data["SearchSlowLogs"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(
         import capo_securityhub.types.aws_open_search_service_domain_log_publishing_option
 
         out["audit_logs"] = (
-            capo_securityhub.types.aws_open_search_service_domain_log_publishing_option.deserialize_json(
+            capo_securityhub.types.aws_open_search_service_domain_log_publishing_option._deserialize_json(
                 data["AuditLogs"]
             )
         )

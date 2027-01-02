@@ -24,7 +24,7 @@ class BlockDeviceMappingRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BlockDeviceMappingRequest) -> dict:
+def _serialize_aws_json_1_0(value: BlockDeviceMappingRequest) -> dict:
     out: dict = {}
     if "device_name" in value:
         out["DeviceName"] = value["device_name"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_0(value: BlockDeviceMappingRequest) -> dict:
         import capo_workspaces_instances.types.ebs_block_device
 
         out["Ebs"] = (
-            capo_workspaces_instances.types.ebs_block_device.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.ebs_block_device._serialize_aws_json_1_0(
                 value["ebs"]
             )
         )
@@ -44,14 +44,14 @@ def serialize_aws_json_1_0(value: BlockDeviceMappingRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BlockDeviceMappingRequest) -> dict:
+def _serialize_cbor(value: BlockDeviceMappingRequest) -> dict:
     out: dict = {}
     if "device_name" in value:
         out["DeviceName"] = value["device_name"]
     if "ebs" in value:
         import capo_workspaces_instances.types.ebs_block_device
 
-        out["Ebs"] = capo_workspaces_instances.types.ebs_block_device.serialize_cbor(
+        out["Ebs"] = capo_workspaces_instances.types.ebs_block_device._serialize_cbor(
             value["ebs"]
         )
     if "no_device" in value:
@@ -61,12 +61,12 @@ def serialize_cbor(value: BlockDeviceMappingRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: BlockDeviceMappingRequest) -> dict[str, Any]:
+def _redact_sensitive(value: BlockDeviceMappingRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ebs" in value:
         import capo_workspaces_instances.types.ebs_block_device
 
-        out["ebs"] = capo_workspaces_instances.types.ebs_block_device.redact_sensitive(
+        out["ebs"] = capo_workspaces_instances.types.ebs_block_device._redact_sensitive(
             value["ebs"]
         )
     return out

@@ -17,7 +17,7 @@ class RevokePermissionSetInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RevokePermissionSetInput) -> dict:
+def _serialize_cbor(value: RevokePermissionSetInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     out["assignmentId"] = value["assignment_id"]

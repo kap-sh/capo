@@ -19,7 +19,7 @@ class CreateApiKeyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateApiKeyRequest) -> dict:
+def _serialize_json(value: CreateApiKeyRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]

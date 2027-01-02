@@ -19,7 +19,7 @@ Matcher: TypeAlias = MatcherHttpCodeMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Matcher) -> dict:
+def _serialize_json(value: Matcher) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Matcher: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: Matcher) -> dict:
         raise SerializationError("Matcher: no variant present")
 
 
-def deserialize_json(data: dict) -> Matcher:
+def _deserialize_json(data: dict) -> Matcher:
     if data.get("httpCode") is not None:
         return {"httpCode": data["httpCode"]}
     else:

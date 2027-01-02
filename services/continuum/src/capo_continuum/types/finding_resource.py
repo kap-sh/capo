@@ -21,7 +21,7 @@ class FindingResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingResource:
+def _deserialize_json(data: dict) -> FindingResource:
     out: FindingResource = {}  # type: ignore[typeddict-item]
     if data.get("uid") is not None:
         out["uid"] = data["uid"]

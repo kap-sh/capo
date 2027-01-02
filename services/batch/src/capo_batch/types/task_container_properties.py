@@ -75,24 +75,24 @@ class TaskContainerProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskContainerProperties) -> dict:
+def _serialize_json(value: TaskContainerProperties) -> dict:
     out: dict = {}
     if "command" in value:
         import capo_batch.types.string_list
 
-        out["command"] = capo_batch.types.string_list.serialize_json(value["command"])
+        out["command"] = capo_batch.types.string_list._serialize_json(value["command"])
     if "depends_on" in value:
         import capo_batch.types.task_container_dependency_list
 
         out["dependsOn"] = (
-            capo_batch.types.task_container_dependency_list.serialize_json(
+            capo_batch.types.task_container_dependency_list._serialize_json(
                 value["depends_on"]
             )
         )
     if "environment" in value:
         import capo_batch.types.environment_variables
 
-        out["environment"] = capo_batch.types.environment_variables.serialize_json(
+        out["environment"] = capo_batch.types.environment_variables._serialize_json(
             value["environment"]
         )
     if "essential" in value:
@@ -101,7 +101,7 @@ def serialize_json(value: TaskContainerProperties) -> dict:
         import capo_batch.types.firelens_configuration
 
         out["firelensConfiguration"] = (
-            capo_batch.types.firelens_configuration.serialize_json(
+            capo_batch.types.firelens_configuration._serialize_json(
                 value["firelens_configuration"]
             )
         )
@@ -110,19 +110,19 @@ def serialize_json(value: TaskContainerProperties) -> dict:
     if "linux_parameters" in value:
         import capo_batch.types.linux_parameters
 
-        out["linuxParameters"] = capo_batch.types.linux_parameters.serialize_json(
+        out["linuxParameters"] = capo_batch.types.linux_parameters._serialize_json(
             value["linux_parameters"]
         )
     if "log_configuration" in value:
         import capo_batch.types.log_configuration
 
-        out["logConfiguration"] = capo_batch.types.log_configuration.serialize_json(
+        out["logConfiguration"] = capo_batch.types.log_configuration._serialize_json(
             value["log_configuration"]
         )
     if "mount_points" in value:
         import capo_batch.types.mount_points
 
-        out["mountPoints"] = capo_batch.types.mount_points.serialize_json(
+        out["mountPoints"] = capo_batch.types.mount_points._serialize_json(
             value["mount_points"]
         )
     if "name" in value:
@@ -135,7 +135,7 @@ def serialize_json(value: TaskContainerProperties) -> dict:
         import capo_batch.types.repository_credentials
 
         out["repositoryCredentials"] = (
-            capo_batch.types.repository_credentials.serialize_json(
+            capo_batch.types.repository_credentials._serialize_json(
                 value["repository_credentials"]
             )
         )
@@ -143,18 +143,18 @@ def serialize_json(value: TaskContainerProperties) -> dict:
         import capo_batch.types.resource_requirements
 
         out["resourceRequirements"] = (
-            capo_batch.types.resource_requirements.serialize_json(
+            capo_batch.types.resource_requirements._serialize_json(
                 value["resource_requirements"]
             )
         )
     if "secrets" in value:
         import capo_batch.types.secret_list
 
-        out["secrets"] = capo_batch.types.secret_list.serialize_json(value["secrets"])
+        out["secrets"] = capo_batch.types.secret_list._serialize_json(value["secrets"])
     if "ulimits" in value:
         import capo_batch.types.ulimits
 
-        out["ulimits"] = capo_batch.types.ulimits.serialize_json(value["ulimits"])
+        out["ulimits"] = capo_batch.types.ulimits._serialize_json(value["ulimits"])
     if "user" in value:
         out["user"] = value["user"]
     if "start_timeout" in value:
@@ -164,24 +164,24 @@ def serialize_json(value: TaskContainerProperties) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TaskContainerProperties:
+def _deserialize_json(data: dict) -> TaskContainerProperties:
     out: TaskContainerProperties = {}  # type: ignore[typeddict-item]
     if data.get("command") is not None:
         import capo_batch.types.string_list
 
-        out["command"] = capo_batch.types.string_list.deserialize_json(data["command"])
+        out["command"] = capo_batch.types.string_list._deserialize_json(data["command"])
     if data.get("dependsOn") is not None:
         import capo_batch.types.task_container_dependency_list
 
         out["depends_on"] = (
-            capo_batch.types.task_container_dependency_list.deserialize_json(
+            capo_batch.types.task_container_dependency_list._deserialize_json(
                 data["dependsOn"]
             )
         )
     if data.get("environment") is not None:
         import capo_batch.types.environment_variables
 
-        out["environment"] = capo_batch.types.environment_variables.deserialize_json(
+        out["environment"] = capo_batch.types.environment_variables._deserialize_json(
             data["environment"]
         )
     if data.get("essential") is not None:
@@ -190,7 +190,7 @@ def deserialize_json(data: dict) -> TaskContainerProperties:
         import capo_batch.types.firelens_configuration
 
         out["firelens_configuration"] = (
-            capo_batch.types.firelens_configuration.deserialize_json(
+            capo_batch.types.firelens_configuration._deserialize_json(
                 data["firelensConfiguration"]
             )
         )
@@ -199,19 +199,19 @@ def deserialize_json(data: dict) -> TaskContainerProperties:
     if data.get("linuxParameters") is not None:
         import capo_batch.types.linux_parameters
 
-        out["linux_parameters"] = capo_batch.types.linux_parameters.deserialize_json(
+        out["linux_parameters"] = capo_batch.types.linux_parameters._deserialize_json(
             data["linuxParameters"]
         )
     if data.get("logConfiguration") is not None:
         import capo_batch.types.log_configuration
 
-        out["log_configuration"] = capo_batch.types.log_configuration.deserialize_json(
+        out["log_configuration"] = capo_batch.types.log_configuration._deserialize_json(
             data["logConfiguration"]
         )
     if data.get("mountPoints") is not None:
         import capo_batch.types.mount_points
 
-        out["mount_points"] = capo_batch.types.mount_points.deserialize_json(
+        out["mount_points"] = capo_batch.types.mount_points._deserialize_json(
             data["mountPoints"]
         )
     if data.get("name") is not None:
@@ -224,7 +224,7 @@ def deserialize_json(data: dict) -> TaskContainerProperties:
         import capo_batch.types.repository_credentials
 
         out["repository_credentials"] = (
-            capo_batch.types.repository_credentials.deserialize_json(
+            capo_batch.types.repository_credentials._deserialize_json(
                 data["repositoryCredentials"]
             )
         )
@@ -232,18 +232,18 @@ def deserialize_json(data: dict) -> TaskContainerProperties:
         import capo_batch.types.resource_requirements
 
         out["resource_requirements"] = (
-            capo_batch.types.resource_requirements.deserialize_json(
+            capo_batch.types.resource_requirements._deserialize_json(
                 data["resourceRequirements"]
             )
         )
     if data.get("secrets") is not None:
         import capo_batch.types.secret_list
 
-        out["secrets"] = capo_batch.types.secret_list.deserialize_json(data["secrets"])
+        out["secrets"] = capo_batch.types.secret_list._deserialize_json(data["secrets"])
     if data.get("ulimits") is not None:
         import capo_batch.types.ulimits
 
-        out["ulimits"] = capo_batch.types.ulimits.deserialize_json(data["ulimits"])
+        out["ulimits"] = capo_batch.types.ulimits._deserialize_json(data["ulimits"])
     if data.get("user") is not None:
         out["user"] = data["user"]
     if data.get("startTimeout") is not None:

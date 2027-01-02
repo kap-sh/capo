@@ -478,7 +478,7 @@ class RedshiftClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[RedshiftClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -555,7 +555,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptReservedNodeExchange")
         )
         input_: capo_redshift.types.accept_reserved_node_exchange_input_message.AcceptReservedNodeExchangeInputMessage = {}
@@ -621,7 +621,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddPartner")
         )
         input_: capo_redshift.types.partner_integration_input_message.PartnerIntegrationInputMessage = {}
@@ -683,7 +683,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateDataShareConsumer")
         )
         input_: capo_redshift.types.associate_data_share_consumer_message.AssociateDataShareConsumerMessage = {}
@@ -749,7 +749,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AuthorizeClusterSecurityGroupIngress")
         )
         input_: capo_redshift.types.authorize_cluster_security_group_ingress_message.AuthorizeClusterSecurityGroupIngressMessage = {}
@@ -804,7 +804,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AuthorizeDataShare")
         )
         input_: capo_redshift.types.authorize_data_share_message.AuthorizeDataShareMessage = {}
@@ -864,7 +864,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AuthorizeEndpointAccess")
         )
         input_: capo_redshift.types.authorize_endpoint_access_message.AuthorizeEndpointAccessMessage = {}
@@ -929,7 +929,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AuthorizeSnapshotAccess")
         )
         input_: capo_redshift.types.authorize_snapshot_access_message.AuthorizeSnapshotAccessMessage = {}
@@ -982,7 +982,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteClusterSnapshots")
         )
         input_: capo_redshift.types.batch_delete_cluster_snapshots_request.BatchDeleteClusterSnapshotsRequest = {}
@@ -1036,7 +1036,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchModifyClusterSnapshots")
         )
         input_: capo_redshift.types.batch_modify_cluster_snapshots_message.BatchModifyClusterSnapshotsMessage = {}
@@ -1090,7 +1090,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelResize")
         )
         input_: capo_redshift.types.cancel_resize_message.CancelResizeMessage = {}
@@ -1154,7 +1154,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CopyClusterSnapshot")
         )
         input_: capo_redshift.types.copy_cluster_snapshot_message.CopyClusterSnapshotMessage = {}
@@ -1217,7 +1217,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAuthenticationProfile")
         )
         input_: capo_redshift.types.create_authentication_profile_message.CreateAuthenticationProfileMessage = {}
@@ -1427,16 +1427,16 @@ class RedshiftClient:
         ) -> dict[str, Any]:
             import capo_redshift.types.create_cluster_message
 
-            return capo_redshift.types.create_cluster_message.redact_sensitive(input_)
+            return capo_redshift.types.create_cluster_message._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_redshift.types.create_cluster_result.CreateClusterResult",
         ) -> dict[str, Any]:
             import capo_redshift.types.create_cluster_result
 
-            return capo_redshift.types.create_cluster_result.redact_sensitive(output)
+            return capo_redshift.types.create_cluster_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateCluster",
@@ -1587,7 +1587,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateClusterParameterGroup")
         )
         input_: capo_redshift.types.create_cluster_parameter_group_message.CreateClusterParameterGroupMessage = {}
@@ -1647,7 +1647,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateClusterSecurityGroup")
         )
         input_: capo_redshift.types.create_cluster_security_group_message.CreateClusterSecurityGroupMessage = {}
@@ -1712,7 +1712,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateClusterSnapshot")
         )
         input_: capo_redshift.types.create_cluster_snapshot_message.CreateClusterSnapshotMessage = {}
@@ -1780,7 +1780,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateClusterSubnetGroup")
         )
         input_: capo_redshift.types.create_cluster_subnet_group_message.CreateClusterSubnetGroupMessage = {}
@@ -1841,7 +1841,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCustomDomainAssociation")
         )
         input_: capo_redshift.types.create_custom_domain_association_message.CreateCustomDomainAssociationMessage = {}
@@ -1907,7 +1907,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEndpointAccess")
         )
         input_: capo_redshift.types.create_endpoint_access_message.CreateEndpointAccessMessage = {}
@@ -1990,7 +1990,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEventSubscription")
         )
         input_: capo_redshift.types.create_event_subscription_message.CreateEventSubscriptionMessage = {}
@@ -2056,7 +2056,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateHsmClientCertificate")
         )
         input_: capo_redshift.types.create_hsm_client_certificate_message.CreateHsmClientCertificateMessage = {}
@@ -2124,7 +2124,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateHsmConfiguration")
         )
         input_: capo_redshift.types.create_hsm_configuration_message.CreateHsmConfigurationMessage = {}
@@ -2205,7 +2205,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIntegration")
         )
         input_: capo_redshift.types.create_integration_message.CreateIntegrationMessage = {}
@@ -2275,7 +2275,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateQev2IdcApplication")
         )
         input_: capo_redshift.types.create_qev2_idc_application_message.CreateQev2IdcApplicationMessage = {}
@@ -2362,7 +2362,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRedshiftIdcApplication")
         )
         input_: capo_redshift.types.create_redshift_idc_application_message.CreateRedshiftIdcApplicationMessage = {}
@@ -2448,7 +2448,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateScheduledAction")
         )
         input_: capo_redshift.types.create_scheduled_action_message.CreateScheduledActionMessage = {}
@@ -2516,7 +2516,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSnapshotCopyGrant")
         )
         input_: capo_redshift.types.create_snapshot_copy_grant_message.CreateSnapshotCopyGrantMessage = {}
@@ -2586,7 +2586,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSnapshotSchedule")
         )
         input_: capo_redshift.types.create_snapshot_schedule_message.CreateSnapshotScheduleMessage = {}
@@ -2644,7 +2644,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTags")
         )
         input_: capo_redshift.types.create_tags_message.CreateTagsMessage = {}
@@ -2715,7 +2715,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUsageLimit")
         )
         input_: capo_redshift.types.create_usage_limit_message.CreateUsageLimitMessage = {}
@@ -2772,7 +2772,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeauthorizeDataShare")
         )
         input_: capo_redshift.types.deauthorize_data_share_message.DeauthorizeDataShareMessage = {}
@@ -2822,7 +2822,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAuthenticationProfile")
         )
         input_: capo_redshift.types.delete_authentication_profile_message.DeleteAuthenticationProfileMessage = {}
@@ -2888,9 +2888,9 @@ class RedshiftClient:
         ) -> dict[str, Any]:
             import capo_redshift.types.delete_cluster_result
 
-            return capo_redshift.types.delete_cluster_result.redact_sensitive(output)
+            return capo_redshift.types.delete_cluster_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteCluster", redact_output=_redact_output),
         )
@@ -2945,7 +2945,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteClusterParameterGroup")
         )
         input_: capo_redshift.types.delete_cluster_parameter_group_message.DeleteClusterParameterGroupMessage = {}
@@ -2991,7 +2991,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteClusterSecurityGroup")
         )
         input_: capo_redshift.types.delete_cluster_security_group_message.DeleteClusterSecurityGroupMessage = {}
@@ -3043,7 +3043,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteClusterSnapshot")
         )
         input_: capo_redshift.types.delete_cluster_snapshot_message.DeleteClusterSnapshotMessage = {}
@@ -3090,7 +3090,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteClusterSubnetGroup")
         )
         input_: capo_redshift.types.delete_cluster_subnet_group_message.DeleteClusterSubnetGroupMessage = {}
@@ -3140,7 +3140,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCustomDomainAssociation")
         )
         input_: capo_redshift.types.delete_custom_domain_association_message.DeleteCustomDomainAssociationMessage = {}
@@ -3189,7 +3189,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEndpointAccess")
         )
         input_: capo_redshift.types.delete_endpoint_access_message.DeleteEndpointAccessMessage = {}
@@ -3233,7 +3233,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEventSubscription")
         )
         input_: capo_redshift.types.delete_event_subscription_message.DeleteEventSubscriptionMessage = {}
@@ -3279,7 +3279,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteHsmClientCertificate")
         )
         input_: capo_redshift.types.delete_hsm_client_certificate_message.DeleteHsmClientCertificateMessage = {}
@@ -3327,7 +3327,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteHsmConfiguration")
         )
         input_: capo_redshift.types.delete_hsm_configuration_message.DeleteHsmConfigurationMessage = {}
@@ -3375,7 +3375,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIntegration")
         )
         input_: capo_redshift.types.delete_integration_message.DeleteIntegrationMessage = {}
@@ -3437,7 +3437,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePartner")
         )
         input_: capo_redshift.types.partner_integration_input_message.PartnerIntegrationInputMessage = {}
@@ -3489,7 +3489,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteQev2IdcApplication")
         )
         input_: capo_redshift.types.delete_qev2_idc_application_message.DeleteQev2IdcApplicationMessage = {}
@@ -3537,7 +3537,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRedshiftIdcApplication")
         )
         input_: capo_redshift.types.delete_redshift_idc_application_message.DeleteRedshiftIdcApplicationMessage = {}
@@ -3581,7 +3581,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_redshift.types.delete_resource_policy_message.DeleteResourcePolicyMessage = {}
@@ -3625,7 +3625,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteScheduledAction")
         )
         input_: capo_redshift.types.delete_scheduled_action_message.DeleteScheduledActionMessage = {}
@@ -3669,7 +3669,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSnapshotCopyGrant")
         )
         input_: capo_redshift.types.delete_snapshot_copy_grant_message.DeleteSnapshotCopyGrantMessage = {}
@@ -3713,7 +3713,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSnapshotSchedule")
         )
         input_: capo_redshift.types.delete_snapshot_schedule_message.DeleteSnapshotScheduleMessage = {}
@@ -3759,7 +3759,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTags")
         )
         input_: capo_redshift.types.delete_tags_message.DeleteTagsMessage = {}
@@ -3805,7 +3805,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUsageLimit")
         )
         input_: capo_redshift.types.delete_usage_limit_message.DeleteUsageLimitMessage = {}
@@ -3858,7 +3858,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterNamespace")
         )
         input_: capo_redshift.types.deregister_namespace_input_message.DeregisterNamespaceInputMessage = {}
@@ -3906,7 +3906,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccountAttributes")
         )
         input_: capo_redshift.types.describe_account_attributes_message.DescribeAccountAttributesMessage = {}
@@ -3954,7 +3954,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAuthenticationProfiles")
         )
         input_: capo_redshift.types.describe_authentication_profiles_message.DescribeAuthenticationProfilesMessage = {}
@@ -4006,7 +4006,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClusterDbRevisions")
         )
         input_: capo_redshift.types.describe_cluster_db_revisions_message.DescribeClusterDbRevisionsMessage = {}
@@ -4092,7 +4092,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClusterParameterGroups")
         )
         input_: capo_redshift.types.describe_cluster_parameter_groups_message.DescribeClusterParameterGroupsMessage = {}
@@ -4183,7 +4183,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClusterParameters")
         )
         input_: capo_redshift.types.describe_cluster_parameters_message.DescribeClusterParametersMessage = {}
@@ -4276,9 +4276,9 @@ class RedshiftClient:
         ) -> dict[str, Any]:
             import capo_redshift.types.clusters_message
 
-            return capo_redshift.types.clusters_message.redact_sensitive(output)
+            return capo_redshift.types.clusters_message._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeClusters", redact_output=_redact_output),
         )
@@ -4603,7 +4603,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClusterSecurityGroups")
         )
         input_: capo_redshift.types.describe_cluster_security_groups_message.DescribeClusterSecurityGroupsMessage = {}
@@ -4719,7 +4719,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClusterSnapshots")
         )
         input_: capo_redshift.types.describe_cluster_snapshots_message.DescribeClusterSnapshotsMessage = {}
@@ -4959,7 +4959,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClusterSubnetGroups")
         )
         input_: capo_redshift.types.describe_cluster_subnet_groups_message.DescribeClusterSubnetGroupsMessage = {}
@@ -5049,7 +5049,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClusterTracks")
         )
         input_: capo_redshift.types.describe_cluster_tracks_message.DescribeClusterTracksMessage = {}
@@ -5133,7 +5133,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClusterVersions")
         )
         input_: capo_redshift.types.describe_cluster_versions_message.DescribeClusterVersionsMessage = {}
@@ -5227,7 +5227,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCustomDomainAssociations")
         )
         input_: capo_redshift.types.describe_custom_domain_associations_message.DescribeCustomDomainAssociationsMessage = {}
@@ -5316,7 +5316,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDataShares")
         )
         input_: capo_redshift.types.describe_data_shares_message.DescribeDataSharesMessage = {}
@@ -5401,7 +5401,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDataSharesForConsumer")
         )
         input_: capo_redshift.types.describe_data_shares_for_consumer_message.DescribeDataSharesForConsumerMessage = {}
@@ -5492,7 +5492,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDataSharesForProducer")
         )
         input_: capo_redshift.types.describe_data_shares_for_producer_message.DescribeDataSharesForProducerMessage = {}
@@ -5578,7 +5578,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDefaultClusterParameters")
         )
         input_: capo_redshift.types.describe_default_cluster_parameters_message.DescribeDefaultClusterParametersMessage = {}
@@ -5671,7 +5671,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEndpointAccess")
         )
         input_: capo_redshift.types.describe_endpoint_access_message.DescribeEndpointAccessMessage = {}
@@ -5771,7 +5771,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEndpointAuthorization")
         )
         input_: capo_redshift.types.describe_endpoint_authorization_message.DescribeEndpointAuthorizationMessage = {}
@@ -5855,7 +5855,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEventCategories")
         )
         input_: capo_redshift.types.describe_event_categories_message.DescribeEventCategoriesMessage = {}
@@ -5913,7 +5913,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEvents")
         )
         input_: capo_redshift.types.describe_events_message.DescribeEventsMessage = {}
@@ -6017,7 +6017,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEventSubscriptions")
         )
         input_: capo_redshift.types.describe_event_subscriptions_message.DescribeEventSubscriptionsMessage = {}
@@ -6115,7 +6115,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeHsmClientCertificates")
         )
         input_: capo_redshift.types.describe_hsm_client_certificates_message.DescribeHsmClientCertificatesMessage = {}
@@ -6215,7 +6215,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeHsmConfigurations")
         )
         input_: capo_redshift.types.describe_hsm_configurations_message.DescribeHsmConfigurationsMessage = {}
@@ -6312,7 +6312,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInboundIntegrations")
         )
         input_: capo_redshift.types.describe_inbound_integrations_message.DescribeInboundIntegrationsMessage = {}
@@ -6406,7 +6406,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIntegrations")
         )
         input_: capo_redshift.types.describe_integrations_message.DescribeIntegrationsMessage = {}
@@ -6488,7 +6488,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLoggingStatus")
         )
         input_: capo_redshift.types.describe_logging_status_message.DescribeLoggingStatusMessage = {}
@@ -6555,7 +6555,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeNodeConfigurationOptions")
         )
         input_: capo_redshift.types.describe_node_configuration_options_message.DescribeNodeConfigurationOptionsMessage = {}
@@ -6659,7 +6659,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeOrderableClusterOptions")
         )
         input_: capo_redshift.types.describe_orderable_cluster_options_message.DescribeOrderableClusterOptionsMessage = {}
@@ -6756,7 +6756,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePartners")
         )
         input_: capo_redshift.types.describe_partners_input_message.DescribePartnersInputMessage = {}
@@ -6816,7 +6816,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeQev2IdcApplications")
         )
         input_: capo_redshift.types.describe_qev2_idc_applications_message.DescribeQev2IdcApplicationsMessage = {}
@@ -6902,7 +6902,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRedshiftIdcApplications")
         )
         input_: capo_redshift.types.describe_redshift_idc_applications_message.DescribeRedshiftIdcApplicationsMessage = {}
@@ -6993,7 +6993,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReservedNodeExchangeStatus")
         )
         input_: capo_redshift.types.describe_reserved_node_exchange_status_input_message.DescribeReservedNodeExchangeStatusInputMessage = {}
@@ -7084,7 +7084,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReservedNodeOfferings")
         )
         input_: capo_redshift.types.describe_reserved_node_offerings_message.DescribeReservedNodeOfferingsMessage = {}
@@ -7166,7 +7166,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReservedNodes")
         )
         input_: capo_redshift.types.describe_reserved_nodes_message.DescribeReservedNodesMessage = {}
@@ -7243,7 +7243,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeResize")
         )
         input_: capo_redshift.types.describe_resize_message.DescribeResizeMessage = {}
@@ -7309,7 +7309,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeScheduledActions")
         )
         input_: capo_redshift.types.describe_scheduled_actions_message.DescribeScheduledActionsMessage = {}
@@ -7419,7 +7419,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSnapshotCopyGrants")
         )
         input_: capo_redshift.types.describe_snapshot_copy_grants_message.DescribeSnapshotCopyGrantsMessage = {}
@@ -7513,7 +7513,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSnapshotSchedules")
         )
         input_: capo_redshift.types.describe_snapshot_schedules_message.DescribeSnapshotSchedulesMessage = {}
@@ -7593,7 +7593,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeStorage")
         )
 
@@ -7644,7 +7644,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTableRestoreStatus")
         )
         input_: capo_redshift.types.describe_table_restore_status_message.DescribeTableRestoreStatusMessage = {}
@@ -7736,7 +7736,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTags")
         )
         input_: capo_redshift.types.describe_tags_message.DescribeTagsMessage = {}
@@ -7838,7 +7838,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeUsageLimits")
         )
         input_: capo_redshift.types.describe_usage_limits_message.DescribeUsageLimitsMessage = {}
@@ -7937,7 +7937,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableLogging")
         )
         input_: capo_redshift.types.disable_logging_message.DisableLoggingMessage = {}
@@ -7995,11 +7995,11 @@ class RedshiftClient:
         ) -> dict[str, Any]:
             import capo_redshift.types.disable_snapshot_copy_result
 
-            return capo_redshift.types.disable_snapshot_copy_result.redact_sensitive(
+            return capo_redshift.types.disable_snapshot_copy_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisableSnapshotCopy", redact_output=_redact_output),
         )
@@ -8052,7 +8052,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateDataShareConsumer")
         )
         input_: capo_redshift.types.disassociate_data_share_consumer_message.DisassociateDataShareConsumerMessage = {}
@@ -8123,7 +8123,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableLogging")
         )
         input_: capo_redshift.types.enable_logging_message.EnableLoggingMessage = {}
@@ -8207,11 +8207,11 @@ class RedshiftClient:
         ) -> dict[str, Any]:
             import capo_redshift.types.enable_snapshot_copy_result
 
-            return capo_redshift.types.enable_snapshot_copy_result.redact_sensitive(
+            return capo_redshift.types.enable_snapshot_copy_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("EnableSnapshotCopy", redact_output=_redact_output),
         )
@@ -8275,11 +8275,13 @@ class RedshiftClient:
         ) -> dict[str, Any]:
             import capo_redshift.types.failover_primary_compute_result
 
-            return capo_redshift.types.failover_primary_compute_result.redact_sensitive(
-                output
+            return (
+                capo_redshift.types.failover_primary_compute_result._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("FailoverPrimaryCompute", redact_output=_redact_output),
         )
@@ -8347,9 +8349,9 @@ class RedshiftClient:
         ) -> dict[str, Any]:
             import capo_redshift.types.cluster_credentials
 
-            return capo_redshift.types.cluster_credentials.redact_sensitive(output)
+            return capo_redshift.types.cluster_credentials._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetClusterCredentials", redact_output=_redact_output),
         )
@@ -8421,11 +8423,11 @@ class RedshiftClient:
         ) -> dict[str, Any]:
             import capo_redshift.types.cluster_extended_credentials
 
-            return capo_redshift.types.cluster_extended_credentials.redact_sensitive(
+            return capo_redshift.types.cluster_extended_credentials._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetClusterCredentialsWithIAM", redact_output=_redact_output
@@ -8489,11 +8491,11 @@ class RedshiftClient:
         ) -> dict[str, Any]:
             import capo_redshift.types.get_identity_center_auth_token_response
 
-            return capo_redshift.types.get_identity_center_auth_token_response.redact_sensitive(
+            return capo_redshift.types.get_identity_center_auth_token_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetIdentityCenterAuthToken", redact_output=_redact_output
@@ -8560,7 +8562,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetReservedNodeExchangeConfigurationOptions"),
         )
@@ -8659,7 +8661,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetReservedNodeExchangeOfferings")
         )
         input_: capo_redshift.types.get_reserved_node_exchange_offerings_input_message.GetReservedNodeExchangeOfferingsInputMessage = {}
@@ -8736,7 +8738,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_redshift.types.get_resource_policy_message.GetResourcePolicyMessage = {}
@@ -8790,7 +8792,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecommendations")
         )
         input_: capo_redshift.types.list_recommendations_message.ListRecommendationsMessage = {}
@@ -8872,7 +8874,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyAccountAttributes")
         )
         input_: capo_redshift.types.modify_account_attributes_message.ModifyAccountAttributesMessage = {}
@@ -8923,7 +8925,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyAquaConfiguration")
         )
         input_: capo_redshift.types.modify_aqua_input_message.ModifyAquaInputMessage = {}
@@ -8978,7 +8980,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyAuthenticationProfile")
         )
         input_: capo_redshift.types.modify_authentication_profile_message.ModifyAuthenticationProfileMessage = {}
@@ -9151,16 +9153,16 @@ class RedshiftClient:
         ) -> dict[str, Any]:
             import capo_redshift.types.modify_cluster_message
 
-            return capo_redshift.types.modify_cluster_message.redact_sensitive(input_)
+            return capo_redshift.types.modify_cluster_message._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_redshift.types.modify_cluster_result.ModifyClusterResult",
         ) -> dict[str, Any]:
             import capo_redshift.types.modify_cluster_result
 
-            return capo_redshift.types.modify_cluster_result.redact_sensitive(output)
+            return capo_redshift.types.modify_cluster_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ModifyCluster",
@@ -9291,12 +9293,12 @@ class RedshiftClient:
             import capo_redshift.types.modify_cluster_db_revision_result
 
             return (
-                capo_redshift.types.modify_cluster_db_revision_result.redact_sensitive(
+                capo_redshift.types.modify_cluster_db_revision_result._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ModifyClusterDbRevision", redact_output=_redact_output),
         )
@@ -9360,11 +9362,13 @@ class RedshiftClient:
         ) -> dict[str, Any]:
             import capo_redshift.types.modify_cluster_iam_roles_result
 
-            return capo_redshift.types.modify_cluster_iam_roles_result.redact_sensitive(
-                output
+            return (
+                capo_redshift.types.modify_cluster_iam_roles_result._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ModifyClusterIamRoles", redact_output=_redact_output),
         )
@@ -9443,12 +9447,12 @@ class RedshiftClient:
             import capo_redshift.types.modify_cluster_maintenance_result
 
             return (
-                capo_redshift.types.modify_cluster_maintenance_result.redact_sensitive(
+                capo_redshift.types.modify_cluster_maintenance_result._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ModifyClusterMaintenance", redact_output=_redact_output),
         )
@@ -9509,7 +9513,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyClusterParameterGroup")
         )
         input_: capo_redshift.types.modify_cluster_parameter_group_message.ModifyClusterParameterGroupMessage = {}
@@ -9566,7 +9570,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyClusterSnapshot")
         )
         input_: capo_redshift.types.modify_cluster_snapshot_message.ModifyClusterSnapshotMessage = {}
@@ -9623,7 +9627,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyClusterSnapshotSchedule")
         )
         input_: capo_redshift.types.modify_cluster_snapshot_schedule_message.ModifyClusterSnapshotScheduleMessage = {}
@@ -9683,7 +9687,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyClusterSubnetGroup")
         )
         input_: capo_redshift.types.modify_cluster_subnet_group_message.ModifyClusterSubnetGroupMessage = {}
@@ -9743,7 +9747,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyCustomDomainAssociation")
         )
         input_: capo_redshift.types.modify_custom_domain_association_message.ModifyCustomDomainAssociationMessage = {}
@@ -9799,7 +9803,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyEndpointAccess")
         )
         input_: capo_redshift.types.modify_endpoint_access_message.ModifyEndpointAccessMessage = {}
@@ -9872,7 +9876,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyEventSubscription")
         )
         input_: capo_redshift.types.modify_event_subscription_message.ModifyEventSubscriptionMessage = {}
@@ -9941,7 +9945,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyIntegration")
         )
         input_: capo_redshift.types.modify_integration_message.ModifyIntegrationMessage = {}
@@ -10016,7 +10020,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyLakehouseConfiguration")
         )
         input_: capo_redshift.types.modify_lakehouse_configuration_message.ModifyLakehouseConfigurationMessage = {}
@@ -10078,7 +10082,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyQev2IdcApplication")
         )
         input_: capo_redshift.types.modify_qev2_idc_application_message.ModifyQev2IdcApplicationMessage = {}
@@ -10148,7 +10152,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyRedshiftIdcApplication")
         )
         input_: capo_redshift.types.modify_redshift_idc_application_message.ModifyRedshiftIdcApplicationMessage = {}
@@ -10225,7 +10229,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyScheduledAction")
         )
         input_: capo_redshift.types.modify_scheduled_action_message.ModifyScheduledActionMessage = {}
@@ -10297,11 +10301,11 @@ class RedshiftClient:
         ) -> dict[str, Any]:
             import capo_redshift.types.modify_snapshot_copy_retention_period_result
 
-            return capo_redshift.types.modify_snapshot_copy_retention_period_result.redact_sensitive(
+            return capo_redshift.types.modify_snapshot_copy_retention_period_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ModifySnapshotCopyRetentionPeriod", redact_output=_redact_output
@@ -10359,7 +10363,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifySnapshotSchedule")
         )
         input_: capo_redshift.types.modify_snapshot_schedule_message.ModifySnapshotScheduleMessage = {}
@@ -10412,7 +10416,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyUsageLimit")
         )
         input_: capo_redshift.types.modify_usage_limit_message.ModifyUsageLimitMessage = {}
@@ -10468,9 +10472,9 @@ class RedshiftClient:
         ) -> dict[str, Any]:
             import capo_redshift.types.pause_cluster_result
 
-            return capo_redshift.types.pause_cluster_result.redact_sensitive(output)
+            return capo_redshift.types.pause_cluster_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PauseCluster", redact_output=_redact_output),
         )
@@ -10523,7 +10527,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PurchaseReservedNodeOffering")
         )
         input_: capo_redshift.types.purchase_reserved_node_offering_message.PurchaseReservedNodeOfferingMessage = {}
@@ -10575,7 +10579,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_redshift.types.put_resource_policy_message.PutResourcePolicyMessage = {}
@@ -10628,9 +10632,9 @@ class RedshiftClient:
         ) -> dict[str, Any]:
             import capo_redshift.types.reboot_cluster_result
 
-            return capo_redshift.types.reboot_cluster_result.redact_sensitive(output)
+            return capo_redshift.types.reboot_cluster_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RebootCluster", redact_output=_redact_output),
         )
@@ -10684,7 +10688,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterNamespace")
         )
         input_: capo_redshift.types.register_namespace_input_message.RegisterNamespaceInputMessage = {}
@@ -10729,7 +10733,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectDataShare")
         )
         input_: capo_redshift.types.reject_data_share_message.RejectDataShareMessage = {}
@@ -10781,7 +10785,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetClusterParameterGroup")
         )
         input_: capo_redshift.types.reset_cluster_parameter_group_message.ResetClusterParameterGroupMessage = {}
@@ -10867,9 +10871,9 @@ class RedshiftClient:
         ) -> dict[str, Any]:
             import capo_redshift.types.resize_cluster_result
 
-            return capo_redshift.types.resize_cluster_result.redact_sensitive(output)
+            return capo_redshift.types.resize_cluster_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ResizeCluster", redact_output=_redact_output),
         )
@@ -11096,11 +11100,11 @@ class RedshiftClient:
         ) -> dict[str, Any]:
             import capo_redshift.types.restore_from_cluster_snapshot_result
 
-            return capo_redshift.types.restore_from_cluster_snapshot_result.redact_sensitive(
+            return capo_redshift.types.restore_from_cluster_snapshot_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RestoreFromClusterSnapshot", redact_output=_redact_output
@@ -11260,7 +11264,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreTableFromClusterSnapshot")
         )
         input_: capo_redshift.types.restore_table_from_cluster_snapshot_message.RestoreTableFromClusterSnapshotMessage = {}
@@ -11331,9 +11335,9 @@ class RedshiftClient:
         ) -> dict[str, Any]:
             import capo_redshift.types.resume_cluster_result
 
-            return capo_redshift.types.resume_cluster_result.redact_sensitive(output)
+            return capo_redshift.types.resume_cluster_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ResumeCluster", redact_output=_redact_output),
         )
@@ -11391,7 +11395,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokeClusterSecurityGroupIngress")
         )
         input_: capo_redshift.types.revoke_cluster_security_group_ingress_message.RevokeClusterSecurityGroupIngressMessage = {}
@@ -11456,7 +11460,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokeEndpointAccess")
         )
         input_: capo_redshift.types.revoke_endpoint_access_message.RevokeEndpointAccessMessage = {}
@@ -11520,7 +11524,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokeSnapshotAccess")
         )
         input_: capo_redshift.types.revoke_snapshot_access_message.RevokeSnapshotAccessMessage = {}
@@ -11579,11 +11583,11 @@ class RedshiftClient:
         ) -> dict[str, Any]:
             import capo_redshift.types.rotate_encryption_key_result
 
-            return capo_redshift.types.rotate_encryption_key_result.redact_sensitive(
+            return capo_redshift.types.rotate_encryption_key_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RotateEncryptionKey", redact_output=_redact_output),
         )
@@ -11654,7 +11658,7 @@ class RedshiftClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePartnerStatus")
         )
         input_: capo_redshift.types.update_partner_status_input_message.UpdatePartnerStatusInputMessage = {}

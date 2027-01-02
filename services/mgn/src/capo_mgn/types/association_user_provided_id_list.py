@@ -11,9 +11,9 @@ AssociationUserProvidedIDList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociationUserProvidedIDList) -> list:
+def _serialize_json(value: AssociationUserProvidedIDList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AssociationUserProvidedIDList:
+def _deserialize_json(data: list) -> AssociationUserProvidedIDList:
     return [item for item in data if item is not None]

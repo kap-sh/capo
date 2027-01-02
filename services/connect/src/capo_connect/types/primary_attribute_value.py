@@ -22,12 +22,12 @@ class PrimaryAttributeValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrimaryAttributeValue) -> dict:
+def _serialize_json(value: PrimaryAttributeValue) -> dict:
     out: dict = {}
     if "access_type" in value:
         import capo_connect.types.access_type
 
-        out["AccessType"] = capo_connect.types.access_type.serialize_json(
+        out["AccessType"] = capo_connect.types.access_type._serialize_json(
             value["access_type"]
         )
     if "attribute_name" in value:
@@ -35,18 +35,18 @@ def serialize_json(value: PrimaryAttributeValue) -> dict:
     if "values" in value:
         import capo_connect.types.primary_value_list
 
-        out["Values"] = capo_connect.types.primary_value_list.serialize_json(
+        out["Values"] = capo_connect.types.primary_value_list._serialize_json(
             value["values"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> PrimaryAttributeValue:
+def _deserialize_json(data: dict) -> PrimaryAttributeValue:
     out: PrimaryAttributeValue = {}  # type: ignore[typeddict-item]
     if data.get("AccessType") is not None:
         import capo_connect.types.access_type
 
-        out["access_type"] = capo_connect.types.access_type.deserialize_json(
+        out["access_type"] = capo_connect.types.access_type._deserialize_json(
             data["AccessType"]
         )
     if data.get("AttributeName") is not None:
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> PrimaryAttributeValue:
     if data.get("Values") is not None:
         import capo_connect.types.primary_value_list
 
-        out["values"] = capo_connect.types.primary_value_list.deserialize_json(
+        out["values"] = capo_connect.types.primary_value_list._deserialize_json(
             data["Values"]
         )
     return out

@@ -13,20 +13,20 @@ UnsuccessfulInstanceCreditSpecificationSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> UnsuccessfulInstanceCreditSpecificationSet:
+def _deserialize_ec2_query(el: Element) -> UnsuccessfulInstanceCreditSpecificationSet:
     import capo_ec2.types.unsuccessful_instance_credit_specification_item
 
     out: UnsuccessfulInstanceCreditSpecificationSet = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.unsuccessful_instance_credit_specification_item.deserialize_ec2_query(
+            capo_ec2.types.unsuccessful_instance_credit_specification_item._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> UnsuccessfulInstanceCreditSpecificationSet:
     import capo_ec2.types.unsuccessful_instance_credit_specification_item
@@ -34,7 +34,7 @@ def deserialize_ec2_query_flat(
     out: UnsuccessfulInstanceCreditSpecificationSet = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.unsuccessful_instance_credit_specification_item.deserialize_ec2_query(
+            capo_ec2.types.unsuccessful_instance_credit_specification_item._deserialize_ec2_query(
                 child
             )
         )

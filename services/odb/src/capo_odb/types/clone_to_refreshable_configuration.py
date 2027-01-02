@@ -31,14 +31,16 @@ class CloneToRefreshableConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CloneToRefreshableConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: CloneToRefreshableConfiguration) -> dict:
     out: dict = {}
     out["sourceAutonomousDatabaseId"] = value["source_autonomous_database_id"]
     if "refreshable_mode" in value:
         import capo_odb.types.refreshable_mode
 
-        out["refreshableMode"] = capo_odb.types.refreshable_mode.serialize_aws_json_1_0(
-            value["refreshable_mode"]
+        out["refreshableMode"] = (
+            capo_odb.types.refreshable_mode._serialize_aws_json_1_0(
+                value["refreshable_mode"]
+            )
         )
     if "auto_refresh_frequency_in_seconds" in value:
         out["autoRefreshFrequencyInSeconds"] = value[
@@ -55,13 +57,13 @@ def serialize_aws_json_1_0(value: CloneToRefreshableConfiguration) -> dict:
     if "open_mode" in value:
         import capo_odb.types.open_mode
 
-        out["openMode"] = capo_odb.types.open_mode.serialize_aws_json_1_0(
+        out["openMode"] = capo_odb.types.open_mode._serialize_aws_json_1_0(
             value["open_mode"]
         )
     if "clone_type" in value:
         import capo_odb.types.clone_type
 
-        out["cloneType"] = capo_odb.types.clone_type.serialize_aws_json_1_0(
+        out["cloneType"] = capo_odb.types.clone_type._serialize_aws_json_1_0(
             value["clone_type"]
         )
     return out

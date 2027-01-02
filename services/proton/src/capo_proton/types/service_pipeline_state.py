@@ -26,7 +26,7 @@ class ServicePipelineState(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ServicePipelineState:
+def _deserialize_aws_json_1_0(data: dict) -> ServicePipelineState:
     out: ServicePipelineState = {}  # type: ignore[typeddict-item]
     if data.get("spec") is not None:
         out["spec"] = data["spec"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServicePipelineState:
     return out
 
 
-def redact_sensitive(value: ServicePipelineState) -> dict[str, Any]:
+def _redact_sensitive(value: ServicePipelineState) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "spec" in value:
         out["spec"] = "*** Sensitive Data Redacted ***"

@@ -17,12 +17,12 @@ class ListManagedAccountsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListManagedAccountsResponse:
+def _deserialize_json(data: dict) -> ListManagedAccountsResponse:
     out: ListManagedAccountsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_mgn.types.managed_accounts
 
-        out["items"] = capo_mgn.types.managed_accounts.deserialize_json(data["items"])
+        out["items"] = capo_mgn.types.managed_accounts._deserialize_json(data["items"])
     else:
         out["items"] = []
     if data.get("nextToken") is not None:

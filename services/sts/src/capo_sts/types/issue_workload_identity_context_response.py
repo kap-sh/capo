@@ -30,13 +30,13 @@ class IssueWorkloadIdentityContextResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> IssueWorkloadIdentityContextResponse:
+def _deserialize_query(el: Element) -> IssueWorkloadIdentityContextResponse:
     out: IssueWorkloadIdentityContextResponse = {}  # type: ignore[typeddict-item]
     child_provided_context = el.find("ProvidedContext")
     if child_provided_context is not None:
         import capo_sts.types.provided_context
 
-        out["provided_context"] = capo_sts.types.provided_context.deserialize_query(
+        out["provided_context"] = capo_sts.types.provided_context._deserialize_query(
             child_provided_context
         )
     else:
@@ -55,12 +55,14 @@ def deserialize_query(el: Element) -> IssueWorkloadIdentityContextResponse:
     if child_expiration is not None:
         import capo_sts.types.date_type
 
-        out["expiration"] = capo_sts.types.date_type.deserialize_query(child_expiration)
+        out["expiration"] = capo_sts.types.date_type._deserialize_query(
+            child_expiration
+        )
     child_session_expiration = el.find("SessionExpiration")
     if child_session_expiration is not None:
         import capo_sts.types.date_type
 
-        out["session_expiration"] = capo_sts.types.date_type.deserialize_query(
+        out["session_expiration"] = capo_sts.types.date_type._deserialize_query(
             child_session_expiration
         )
     return out

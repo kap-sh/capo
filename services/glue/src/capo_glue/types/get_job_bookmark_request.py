@@ -17,7 +17,7 @@ class GetJobBookmarkRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetJobBookmarkRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetJobBookmarkRequest) -> dict:
     out: dict = {}
     out["JobName"] = value["job_name"]
     if "run_id" in value:

@@ -26,7 +26,7 @@ class FailedScheduledUpdateGroupActionRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> FailedScheduledUpdateGroupActionRequest:
+def _deserialize_query(el: Element) -> FailedScheduledUpdateGroupActionRequest:
     out: FailedScheduledUpdateGroupActionRequest = {}  # type: ignore[typeddict-item]
     child_scheduled_action_name = el.find("ScheduledActionName")
     if child_scheduled_action_name is not None:

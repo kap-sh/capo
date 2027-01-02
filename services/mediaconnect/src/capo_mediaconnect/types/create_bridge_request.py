@@ -40,13 +40,13 @@ class CreateBridgeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBridgeRequest) -> dict:
+def _serialize_json(value: CreateBridgeRequest) -> dict:
     out: dict = {}
     if "egress_gateway_bridge" in value:
         import capo_mediaconnect.types.add_egress_gateway_bridge_request
 
         out["egressGatewayBridge"] = (
-            capo_mediaconnect.types.add_egress_gateway_bridge_request.serialize_json(
+            capo_mediaconnect.types.add_egress_gateway_bridge_request._serialize_json(
                 value["egress_gateway_bridge"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(value: CreateBridgeRequest) -> dict:
         import capo_mediaconnect.types.add_ingress_gateway_bridge_request
 
         out["ingressGatewayBridge"] = (
-            capo_mediaconnect.types.add_ingress_gateway_bridge_request.serialize_json(
+            capo_mediaconnect.types.add_ingress_gateway_bridge_request._serialize_json(
                 value["ingress_gateway_bridge"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_json(value: CreateBridgeRequest) -> dict:
         import capo_mediaconnect.types.__list_of_add_bridge_output_request
 
         out["outputs"] = (
-            capo_mediaconnect.types.__list_of_add_bridge_output_request.serialize_json(
+            capo_mediaconnect.types.__list_of_add_bridge_output_request._serialize_json(
                 value["outputs"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_json(value: CreateBridgeRequest) -> dict:
         import capo_mediaconnect.types.failover_config
 
         out["sourceFailoverConfig"] = (
-            capo_mediaconnect.types.failover_config.serialize_json(
+            capo_mediaconnect.types.failover_config._serialize_json(
                 value["source_failover_config"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_json(value: CreateBridgeRequest) -> dict:
         import capo_mediaconnect.types.__list_of_add_bridge_source_request
 
         out["sources"] = (
-            capo_mediaconnect.types.__list_of_add_bridge_source_request.serialize_json(
+            capo_mediaconnect.types.__list_of_add_bridge_source_request._serialize_json(
                 value["sources"]
             )
         )

@@ -42,7 +42,7 @@ CustomExtractionConfigurationInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomExtractionConfigurationInput) -> dict:
+def _serialize_json(value: CustomExtractionConfigurationInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CustomExtractionConfigurationInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -51,7 +51,7 @@ def serialize_json(value: CustomExtractionConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.semantic_override_extraction_configuration_input
 
         return {
-            "semanticExtractionOverride": capo_bedrock_agentcore_control.types.semantic_override_extraction_configuration_input.serialize_json(
+            "semanticExtractionOverride": capo_bedrock_agentcore_control.types.semantic_override_extraction_configuration_input._serialize_json(
                 value["semanticExtractionOverride"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: CustomExtractionConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.user_preference_override_extraction_configuration_input
 
         return {
-            "userPreferenceExtractionOverride": capo_bedrock_agentcore_control.types.user_preference_override_extraction_configuration_input.serialize_json(
+            "userPreferenceExtractionOverride": capo_bedrock_agentcore_control.types.user_preference_override_extraction_configuration_input._serialize_json(
                 value["userPreferenceExtractionOverride"]
             )
         }
@@ -67,7 +67,7 @@ def serialize_json(value: CustomExtractionConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.episodic_override_extraction_configuration_input
 
         return {
-            "episodicExtractionOverride": capo_bedrock_agentcore_control.types.episodic_override_extraction_configuration_input.serialize_json(
+            "episodicExtractionOverride": capo_bedrock_agentcore_control.types.episodic_override_extraction_configuration_input._serialize_json(
                 value["episodicExtractionOverride"]
             )
         }
@@ -77,13 +77,13 @@ def serialize_json(value: CustomExtractionConfigurationInput) -> dict:
         )
 
 
-def redact_sensitive(value: CustomExtractionConfigurationInput) -> dict[str, Any]:
+def _redact_sensitive(value: CustomExtractionConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "semanticExtractionOverride" in value:
         import capo_bedrock_agentcore_control.types.semantic_override_extraction_configuration_input
 
         out["semanticExtractionOverride"] = (
-            capo_bedrock_agentcore_control.types.semantic_override_extraction_configuration_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.semantic_override_extraction_configuration_input._redact_sensitive(
                 value["semanticExtractionOverride"]
             )
         )
@@ -91,7 +91,7 @@ def redact_sensitive(value: CustomExtractionConfigurationInput) -> dict[str, Any
         import capo_bedrock_agentcore_control.types.user_preference_override_extraction_configuration_input
 
         out["userPreferenceExtractionOverride"] = (
-            capo_bedrock_agentcore_control.types.user_preference_override_extraction_configuration_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.user_preference_override_extraction_configuration_input._redact_sensitive(
                 value["userPreferenceExtractionOverride"]
             )
         )
@@ -99,7 +99,7 @@ def redact_sensitive(value: CustomExtractionConfigurationInput) -> dict[str, Any
         import capo_bedrock_agentcore_control.types.episodic_override_extraction_configuration_input
 
         out["episodicExtractionOverride"] = (
-            capo_bedrock_agentcore_control.types.episodic_override_extraction_configuration_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.episodic_override_extraction_configuration_input._redact_sensitive(
                 value["episodicExtractionOverride"]
             )
         )

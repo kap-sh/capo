@@ -120,7 +120,7 @@ class Rule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateRule")
         )
         input_: capo_network_security_manager.types.create_rule_input.CreateRuleInput = {
@@ -191,7 +191,7 @@ class Rule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetRule")
         )
         input_: capo_network_security_manager.types.get_rule_input.GetRuleInput = {
@@ -268,7 +268,7 @@ class Rule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateRule")
         )
         input_: capo_network_security_manager.types.update_rule_input.UpdateRuleInput = {
@@ -332,7 +332,7 @@ class Rule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRule")
         )
         input_: capo_network_security_manager.types.delete_rule_input.DeleteRuleInput = {
@@ -396,7 +396,7 @@ class Rule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRules")
         )
         input_: capo_network_security_manager.types.list_rules_input.ListRulesInput = {}
@@ -464,7 +464,7 @@ class Rule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateRuleSnapshot")
         )
         input_: capo_network_security_manager.types.create_rule_snapshot_input.CreateRuleSnapshotInput = {
@@ -532,7 +532,7 @@ class Rule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRuleSnapshots")
         )
         input_: capo_network_security_manager.types.list_rule_snapshots_input.ListRuleSnapshotsInput = {
@@ -620,7 +620,7 @@ class AsyncRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateRule")
         )
         input_: capo_network_security_manager.types.create_rule_input.CreateRuleInput = {
@@ -692,7 +692,7 @@ class AsyncRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetRule")
         )
         input_: capo_network_security_manager.types.get_rule_input.GetRuleInput = {
@@ -770,7 +770,7 @@ class AsyncRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateRule")
         )
         input_: capo_network_security_manager.types.update_rule_input.UpdateRuleInput = {
@@ -835,7 +835,7 @@ class AsyncRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRule")
         )
         input_: capo_network_security_manager.types.delete_rule_input.DeleteRuleInput = {
@@ -900,7 +900,7 @@ class AsyncRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRules")
         )
         input_: capo_network_security_manager.types.list_rules_input.ListRulesInput = {}
@@ -969,7 +969,7 @@ class AsyncRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateRuleSnapshot")
         )
         input_: capo_network_security_manager.types.create_rule_snapshot_input.CreateRuleSnapshotInput = {
@@ -1038,7 +1038,7 @@ class AsyncRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRuleSnapshots")
         )
         input_: capo_network_security_manager.types.list_rule_snapshots_input.ListRuleSnapshotsInput = {

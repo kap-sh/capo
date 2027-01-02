@@ -23,7 +23,7 @@ class PolicyAttributeDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PolicyAttributeDescription:
+def _deserialize_query(el: Element) -> PolicyAttributeDescription:
     out: PolicyAttributeDescription = {}  # type: ignore[typeddict-item]
     child_attribute_name = el.find("AttributeName")
     if child_attribute_name is not None:

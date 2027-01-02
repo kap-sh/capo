@@ -18,11 +18,11 @@ class SelectionConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelectionConfig) -> dict:
+def _serialize_json(value: SelectionConfig) -> dict:
     out: dict = {}
     import capo_application_signals.types.selection_type
 
-    out["Type"] = capo_application_signals.types.selection_type.serialize_json(
+    out["Type"] = capo_application_signals.types.selection_type._serialize_json(
         value["type"]
     )
     if "pattern" in value:
@@ -30,12 +30,12 @@ def serialize_json(value: SelectionConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SelectionConfig:
+def _deserialize_json(data: dict) -> SelectionConfig:
     out: SelectionConfig = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_application_signals.types.selection_type
 
-        out["type"] = capo_application_signals.types.selection_type.deserialize_json(
+        out["type"] = capo_application_signals.types.selection_type._deserialize_json(
             data["Type"]
         )
     else:

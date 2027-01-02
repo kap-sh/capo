@@ -30,7 +30,7 @@ class GetDerivedTokenResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDerivedTokenResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetDerivedTokenResponse:
     out: GetDerivedTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("IssuedToken") is not None:
         out["issued_token"] = data["IssuedToken"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDerivedTokenResponse:
         import capo_cognito_identity_provider.types.issued_token_type_identifier_type
 
         out["issued_token_type"] = (
-            capo_cognito_identity_provider.types.issued_token_type_identifier_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.issued_token_type_identifier_type._deserialize_aws_json_1_1(
                 data["IssuedTokenType"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDerivedTokenResponse:
         import capo_cognito_identity_provider.types.o_auth_token_type_type
 
         out["token_type"] = (
-            capo_cognito_identity_provider.types.o_auth_token_type_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.o_auth_token_type_type._deserialize_aws_json_1_1(
                 data["TokenType"]
             )
         )
@@ -74,14 +74,14 @@ def deserialize_aws_json_1_1(data: dict) -> GetDerivedTokenResponse:
         import capo_cognito_identity_provider.types.scope_list_type
 
         out["scopes"] = (
-            capo_cognito_identity_provider.types.scope_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.scope_list_type._deserialize_aws_json_1_1(
                 data["Scopes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetDerivedTokenResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetDerivedTokenResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "issued_token" in value:
         out["issued_token"] = "*** Sensitive Data Redacted ***"

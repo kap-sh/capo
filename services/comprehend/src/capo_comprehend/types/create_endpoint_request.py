@@ -42,7 +42,7 @@ class CreateEndpointRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateEndpointRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateEndpointRequest) -> dict:
     out: dict = {}
     out["EndpointName"] = value["endpoint_name"]
     if "model_arn" in value:
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: CreateEndpointRequest) -> dict:
     if "tags" in value:
         import capo_comprehend.types.tag_list
 
-        out["Tags"] = capo_comprehend.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_comprehend.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "data_access_role_arn" in value:
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: CreateEndpointRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateEndpointRequest) -> dict:
+def _serialize_cbor(value: CreateEndpointRequest) -> dict:
     out: dict = {}
     out["EndpointName"] = value["endpoint_name"]
     if "model_arn" in value:
@@ -75,7 +75,7 @@ def serialize_cbor(value: CreateEndpointRequest) -> dict:
     if "tags" in value:
         import capo_comprehend.types.tag_list
 
-        out["Tags"] = capo_comprehend.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_comprehend.types.tag_list._serialize_cbor(value["tags"])
     if "data_access_role_arn" in value:
         out["DataAccessRoleArn"] = value["data_access_role_arn"]
     if "flywheel_arn" in value:

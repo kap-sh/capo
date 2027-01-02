@@ -14,26 +14,26 @@ class PolicyVariables(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PolicyVariables) -> dict:
+def _serialize_aws_json_1_0(value: PolicyVariables) -> dict:
     out: dict = {}
     if "rule_variables" in value:
         import capo_network_firewall.types.ip_sets
 
         out["RuleVariables"] = (
-            capo_network_firewall.types.ip_sets.serialize_aws_json_1_0(
+            capo_network_firewall.types.ip_sets._serialize_aws_json_1_0(
                 value["rule_variables"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> PolicyVariables:
+def _deserialize_aws_json_1_0(data: dict) -> PolicyVariables:
     out: PolicyVariables = {}  # type: ignore[typeddict-item]
     if data.get("RuleVariables") is not None:
         import capo_network_firewall.types.ip_sets
 
         out["rule_variables"] = (
-            capo_network_firewall.types.ip_sets.deserialize_aws_json_1_0(
+            capo_network_firewall.types.ip_sets._deserialize_aws_json_1_0(
                 data["RuleVariables"]
             )
         )
@@ -41,23 +41,23 @@ def deserialize_aws_json_1_0(data: dict) -> PolicyVariables:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PolicyVariables) -> dict:
+def _serialize_cbor(value: PolicyVariables) -> dict:
     out: dict = {}
     if "rule_variables" in value:
         import capo_network_firewall.types.ip_sets
 
-        out["RuleVariables"] = capo_network_firewall.types.ip_sets.serialize_cbor(
+        out["RuleVariables"] = capo_network_firewall.types.ip_sets._serialize_cbor(
             value["rule_variables"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> PolicyVariables:
+def _deserialize_cbor(data: dict) -> PolicyVariables:
     out: PolicyVariables = {}  # type: ignore[typeddict-item]
     if data.get("RuleVariables") is not None:
         import capo_network_firewall.types.ip_sets
 
-        out["rule_variables"] = capo_network_firewall.types.ip_sets.deserialize_cbor(
+        out["rule_variables"] = capo_network_firewall.types.ip_sets._deserialize_cbor(
             data["RuleVariables"]
         )
     return out

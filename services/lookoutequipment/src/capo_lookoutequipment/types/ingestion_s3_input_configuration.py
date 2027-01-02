@@ -20,7 +20,7 @@ class IngestionS3InputConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IngestionS3InputConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: IngestionS3InputConfiguration) -> dict:
     out: dict = {}
     out["Bucket"] = value["bucket"]
     if "prefix" in value:
@@ -30,7 +30,7 @@ def serialize_aws_json_1_0(value: IngestionS3InputConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> IngestionS3InputConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> IngestionS3InputConfiguration:
     out: IngestionS3InputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Bucket") is not None:
         out["bucket"] = data["Bucket"]

@@ -10,9 +10,9 @@ TimecodeTrack: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimecodeTrack) -> str:
+def _serialize_json(value: TimecodeTrack) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TimecodeTrack:
+def _deserialize_json(data: str) -> TimecodeTrack:
     return cast(TimecodeTrack, data)

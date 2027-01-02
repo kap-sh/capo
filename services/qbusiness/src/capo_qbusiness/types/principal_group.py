@@ -20,19 +20,19 @@ class PrincipalGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrincipalGroup) -> dict:
+def _serialize_json(value: PrincipalGroup) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     import capo_qbusiness.types.read_access_type
 
-    out["access"] = capo_qbusiness.types.read_access_type.serialize_json(
+    out["access"] = capo_qbusiness.types.read_access_type._serialize_json(
         value["access"]
     )
     if "membership_type" in value:
         import capo_qbusiness.types.membership_type
 
-        out["membershipType"] = capo_qbusiness.types.membership_type.serialize_json(
+        out["membershipType"] = capo_qbusiness.types.membership_type._serialize_json(
             value["membership_type"]
         )
     return out

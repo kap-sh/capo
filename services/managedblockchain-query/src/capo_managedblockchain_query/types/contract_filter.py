@@ -22,7 +22,7 @@ class ContractFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContractFilter) -> dict:
+def _serialize_json(value: ContractFilter) -> dict:
     out: dict = {}
     out["network"] = value["network"]
     out["tokenStandard"] = value["token_standard"]

@@ -14,23 +14,23 @@ class ThumbnailConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThumbnailConfiguration) -> dict:
+def _serialize_json(value: ThumbnailConfiguration) -> dict:
     out: dict = {}
     if "state" in value:
         import capo_medialive.types.thumbnail_state
 
-        out["state"] = capo_medialive.types.thumbnail_state.serialize_json(
+        out["state"] = capo_medialive.types.thumbnail_state._serialize_json(
             value["state"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ThumbnailConfiguration:
+def _deserialize_json(data: dict) -> ThumbnailConfiguration:
     out: ThumbnailConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:
         import capo_medialive.types.thumbnail_state
 
-        out["state"] = capo_medialive.types.thumbnail_state.deserialize_json(
+        out["state"] = capo_medialive.types.thumbnail_state._deserialize_json(
             data["state"]
         )
     return out

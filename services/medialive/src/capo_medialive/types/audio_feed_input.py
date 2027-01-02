@@ -16,7 +16,7 @@ class AudioFeedInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioFeedInput) -> dict:
+def _serialize_json(value: AudioFeedInput) -> dict:
     out: dict = {}
     if "audio_selector_name" in value:
         out["audioSelectorName"] = value["audio_selector_name"]
@@ -25,7 +25,7 @@ def serialize_json(value: AudioFeedInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AudioFeedInput:
+def _deserialize_json(data: dict) -> AudioFeedInput:
     out: AudioFeedInput = {}  # type: ignore[typeddict-item]
     if data.get("audioSelectorName") is not None:
         out["audio_selector_name"] = data["audioSelectorName"]

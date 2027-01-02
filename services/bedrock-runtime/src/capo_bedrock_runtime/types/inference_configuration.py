@@ -22,7 +22,7 @@ class InferenceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InferenceConfiguration) -> dict:
+def _serialize_json(value: InferenceConfiguration) -> dict:
     out: dict = {}
     if "max_tokens" in value:
         out["maxTokens"] = value["max_tokens"]
@@ -50,7 +50,7 @@ def serialize_json(value: InferenceConfiguration) -> dict:
         import capo_bedrock_runtime.types.non_empty_string_list
 
         out["stopSequences"] = (
-            capo_bedrock_runtime.types.non_empty_string_list.serialize_json(
+            capo_bedrock_runtime.types.non_empty_string_list._serialize_json(
                 value["stop_sequences"]
             )
         )

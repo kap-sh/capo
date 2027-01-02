@@ -17,14 +17,14 @@ class UserStorageMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UserStorageMetadata:
+def _deserialize_json(data: dict) -> UserStorageMetadata:
     out: UserStorageMetadata = {}  # type: ignore[typeddict-item]
     if data.get("StorageUtilizedInBytes") is not None:
         out["storage_utilized_in_bytes"] = data["StorageUtilizedInBytes"]
     if data.get("StorageRule") is not None:
         import capo_workdocs.types.storage_rule_type
 
-        out["storage_rule"] = capo_workdocs.types.storage_rule_type.deserialize_json(
+        out["storage_rule"] = capo_workdocs.types.storage_rule_type._deserialize_json(
             data["StorageRule"]
         )
     return out

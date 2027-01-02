@@ -11,7 +11,7 @@ DeploymentPatternVersionDataSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DeploymentPatternVersionDataSummaryList:
+def _deserialize_json(data: list) -> DeploymentPatternVersionDataSummaryList:
     import capo_launch_wizard.types.deployment_pattern_version_data_summary
 
     out: DeploymentPatternVersionDataSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> DeploymentPatternVersionDataSummaryList:
         if item is None:
             continue
         out.append(
-            capo_launch_wizard.types.deployment_pattern_version_data_summary.deserialize_json(
+            capo_launch_wizard.types.deployment_pattern_version_data_summary._deserialize_json(
                 item
             )
         )

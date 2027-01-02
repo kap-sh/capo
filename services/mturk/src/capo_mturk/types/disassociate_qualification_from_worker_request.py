@@ -20,7 +20,7 @@ class DisassociateQualificationFromWorkerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisassociateQualificationFromWorkerRequest) -> dict:
+def _serialize_aws_json_1_1(value: DisassociateQualificationFromWorkerRequest) -> dict:
     out: dict = {}
     out["WorkerId"] = value["worker_id"]
     out["QualificationTypeId"] = value["qualification_type_id"]

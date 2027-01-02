@@ -30,7 +30,7 @@ class RouteTransitNextDeparture(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteTransitNextDeparture:
+def _deserialize_json(data: dict) -> RouteTransitNextDeparture:
     out: RouteTransitNextDeparture = {}  # type: ignore[typeddict-item]
     if data.get("Delay") is not None:
         out["delay"] = data["Delay"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> RouteTransitNextDeparture:
         import capo_geo_routes.types.route_transit_trip_status
 
         out["status"] = (
-            capo_geo_routes.types.route_transit_trip_status.deserialize_json(
+            capo_geo_routes.types.route_transit_trip_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -52,14 +52,14 @@ def deserialize_json(data: dict) -> RouteTransitNextDeparture:
         import capo_geo_routes.types.route_transit_transport_mode_details
 
         out["transport"] = (
-            capo_geo_routes.types.route_transit_transport_mode_details.deserialize_json(
+            capo_geo_routes.types.route_transit_transport_mode_details._deserialize_json(
                 data["Transport"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RouteTransitNextDeparture) -> dict[str, Any]:
+def _redact_sensitive(value: RouteTransitNextDeparture) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "delay" in value:
         out["delay"] = "*** Sensitive Data Redacted ***"
@@ -73,7 +73,7 @@ def redact_sensitive(value: RouteTransitNextDeparture) -> dict[str, Any]:
         import capo_geo_routes.types.route_transit_transport_mode_details
 
         out["transport"] = (
-            capo_geo_routes.types.route_transit_transport_mode_details.redact_sensitive(
+            capo_geo_routes.types.route_transit_transport_mode_details._redact_sensitive(
                 value["transport"]
             )
         )

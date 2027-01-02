@@ -11,12 +11,12 @@ NetworkInfoList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> NetworkInfoList:
+def _deserialize_json(data: list) -> NetworkInfoList:
     import capo_migrationhubstrategy.types.network_info
 
     out: NetworkInfoList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_migrationhubstrategy.types.network_info.deserialize_json(item))
+        out.append(capo_migrationhubstrategy.types.network_info._deserialize_json(item))
     return out

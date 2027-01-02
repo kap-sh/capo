@@ -19,7 +19,7 @@ InterfaceOptions: TypeAlias = InterfaceOptionsHttpMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InterfaceOptions) -> dict:
+def _serialize_json(value: InterfaceOptions) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"InterfaceOptions: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: InterfaceOptions) -> dict:
         import capo_cloudextensions.types.http_interface_options
 
         return {
-            "http": capo_cloudextensions.types.http_interface_options.serialize_json(
+            "http": capo_cloudextensions.types.http_interface_options._serialize_json(
                 value["http"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: InterfaceOptions) -> dict:
         raise SerializationError("InterfaceOptions: no variant present")
 
 
-def deserialize_json(data: dict) -> InterfaceOptions:
+def _deserialize_json(data: dict) -> InterfaceOptions:
     if data.get("http") is not None:
         import capo_cloudextensions.types.http_interface_options
 
         return {
-            "http": capo_cloudextensions.types.http_interface_options.deserialize_json(
+            "http": capo_cloudextensions.types.http_interface_options._deserialize_json(
                 data["http"]
             )
         }
@@ -54,13 +54,13 @@ def deserialize_json(data: dict) -> InterfaceOptions:
         raise DeserializationError("InterfaceOptions: no recognized variant key")
 
 
-def redact_sensitive(value: InterfaceOptions) -> dict[str, Any]:
+def _redact_sensitive(value: InterfaceOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "http" in value:
         import capo_cloudextensions.types.http_interface_options
 
         out["http"] = (
-            capo_cloudextensions.types.http_interface_options.redact_sensitive(
+            capo_cloudextensions.types.http_interface_options._redact_sensitive(
                 value["http"]
             )
         )

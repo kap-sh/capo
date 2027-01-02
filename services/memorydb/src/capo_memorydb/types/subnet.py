@@ -24,7 +24,7 @@ class Subnet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Subnet:
+def _deserialize_aws_json_1_1(data: dict) -> Subnet:
     out: Subnet = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:
         out["identifier"] = data["Identifier"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> Subnet:
         import capo_memorydb.types.availability_zone
 
         out["availability_zone"] = (
-            capo_memorydb.types.availability_zone.deserialize_aws_json_1_1(
+            capo_memorydb.types.availability_zone._deserialize_aws_json_1_1(
                 data["AvailabilityZone"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> Subnet:
         import capo_memorydb.types.network_type_list
 
         out["supported_network_types"] = (
-            capo_memorydb.types.network_type_list.deserialize_aws_json_1_1(
+            capo_memorydb.types.network_type_list._deserialize_aws_json_1_1(
                 data["SupportedNetworkTypes"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> Subnet:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Subnet:
+def _deserialize_cbor(data: dict) -> Subnet:
     out: Subnet = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:
         out["identifier"] = data["Identifier"]
@@ -56,7 +56,7 @@ def deserialize_cbor(data: dict) -> Subnet:
         import capo_memorydb.types.availability_zone
 
         out["availability_zone"] = (
-            capo_memorydb.types.availability_zone.deserialize_cbor(
+            capo_memorydb.types.availability_zone._deserialize_cbor(
                 data["AvailabilityZone"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_cbor(data: dict) -> Subnet:
         import capo_memorydb.types.network_type_list
 
         out["supported_network_types"] = (
-            capo_memorydb.types.network_type_list.deserialize_cbor(
+            capo_memorydb.types.network_type_list._deserialize_cbor(
                 data["SupportedNetworkTypes"]
             )
         )

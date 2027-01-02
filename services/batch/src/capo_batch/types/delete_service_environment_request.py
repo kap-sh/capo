@@ -14,7 +14,7 @@ class DeleteServiceEnvironmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteServiceEnvironmentRequest) -> dict:
+def _serialize_json(value: DeleteServiceEnvironmentRequest) -> dict:
     out: dict = {}
     if "service_environment" in value:
         out["serviceEnvironment"] = value["service_environment"]

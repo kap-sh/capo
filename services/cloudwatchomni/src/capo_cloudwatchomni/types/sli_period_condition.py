@@ -16,23 +16,23 @@ class SliPeriodCondition(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SliPeriodCondition) -> dict:
+def _serialize_cbor(value: SliPeriodCondition) -> dict:
     out: dict = {}
     import capo_cloudwatchomni.types.comparator
 
-    out["comparator"] = capo_cloudwatchomni.types.comparator.serialize_cbor(
+    out["comparator"] = capo_cloudwatchomni.types.comparator._serialize_cbor(
         value["comparator"]
     )
     out["threshold"] = value["threshold"]
     return out
 
 
-def deserialize_cbor(data: dict) -> SliPeriodCondition:
+def _deserialize_cbor(data: dict) -> SliPeriodCondition:
     out: SliPeriodCondition = {}  # type: ignore[typeddict-item]
     if data.get("comparator") is not None:
         import capo_cloudwatchomni.types.comparator
 
-        out["comparator"] = capo_cloudwatchomni.types.comparator.deserialize_cbor(
+        out["comparator"] = capo_cloudwatchomni.types.comparator._deserialize_cbor(
             data["comparator"]
         )
     else:

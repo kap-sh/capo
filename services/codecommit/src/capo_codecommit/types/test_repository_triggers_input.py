@@ -17,13 +17,13 @@ class TestRepositoryTriggersInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TestRepositoryTriggersInput) -> dict:
+def _serialize_aws_json_1_1(value: TestRepositoryTriggersInput) -> dict:
     out: dict = {}
     out["repositoryName"] = value["repository_name"]
     import capo_codecommit.types.repository_triggers_list
 
     out["triggers"] = (
-        capo_codecommit.types.repository_triggers_list.serialize_aws_json_1_1(
+        capo_codecommit.types.repository_triggers_list._serialize_aws_json_1_1(
             value["triggers"]
         )
     )

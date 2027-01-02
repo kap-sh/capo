@@ -89,12 +89,12 @@ class CalculateIsolinesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CalculateIsolinesRequest) -> dict:
+def _serialize_json(value: CalculateIsolinesRequest) -> dict:
     out: dict = {}
     if "allow" in value:
         import capo_geo_routes.types.isoline_allow_options
 
-        out["Allow"] = capo_geo_routes.types.isoline_allow_options.serialize_json(
+        out["Allow"] = capo_geo_routes.types.isoline_allow_options._serialize_json(
             value["allow"]
         )
     if "arrival_time" in value:
@@ -102,7 +102,7 @@ def serialize_json(value: CalculateIsolinesRequest) -> dict:
     if "avoid" in value:
         import capo_geo_routes.types.isoline_avoidance_options
 
-        out["Avoid"] = capo_geo_routes.types.isoline_avoidance_options.serialize_json(
+        out["Avoid"] = capo_geo_routes.types.isoline_avoidance_options._serialize_json(
             value["avoid"]
         )
     if "depart_now" in value:
@@ -112,14 +112,14 @@ def serialize_json(value: CalculateIsolinesRequest) -> dict:
     if "destination" in value:
         import capo_geo_routes.types.position
 
-        out["Destination"] = capo_geo_routes.types.position.serialize_json(
+        out["Destination"] = capo_geo_routes.types.position._serialize_json(
             value["destination"]
         )
     if "destination_options" in value:
         import capo_geo_routes.types.isoline_destination_options
 
         out["DestinationOptions"] = (
-            capo_geo_routes.types.isoline_destination_options.serialize_json(
+            capo_geo_routes.types.isoline_destination_options._serialize_json(
                 value["destination_options"]
             )
         )
@@ -127,7 +127,7 @@ def serialize_json(value: CalculateIsolinesRequest) -> dict:
         import capo_geo_routes.types.geometry_format
 
         out["IsolineGeometryFormat"] = (
-            capo_geo_routes.types.geometry_format.serialize_json(
+            capo_geo_routes.types.geometry_format._serialize_json(
                 value["isoline_geometry_format"]
             )
         )
@@ -135,7 +135,7 @@ def serialize_json(value: CalculateIsolinesRequest) -> dict:
         import capo_geo_routes.types.isoline_granularity_options
 
         out["IsolineGranularity"] = (
-            capo_geo_routes.types.isoline_granularity_options.serialize_json(
+            capo_geo_routes.types.isoline_granularity_options._serialize_json(
                 value["isoline_granularity"]
             )
         )
@@ -143,7 +143,7 @@ def serialize_json(value: CalculateIsolinesRequest) -> dict:
         import capo_geo_routes.types.isoline_optimization_objective
 
         out["OptimizeIsolineFor"] = (
-            capo_geo_routes.types.isoline_optimization_objective.serialize_json(
+            capo_geo_routes.types.isoline_optimization_objective._serialize_json(
                 value["optimize_isoline_for"]
             )
         )
@@ -151,56 +151,56 @@ def serialize_json(value: CalculateIsolinesRequest) -> dict:
         import capo_geo_routes.types.routing_objective
 
         out["OptimizeRoutingFor"] = (
-            capo_geo_routes.types.routing_objective.serialize_json(
+            capo_geo_routes.types.routing_objective._serialize_json(
                 value["optimize_routing_for"]
             )
         )
     if "origin" in value:
         import capo_geo_routes.types.position
 
-        out["Origin"] = capo_geo_routes.types.position.serialize_json(value["origin"])
+        out["Origin"] = capo_geo_routes.types.position._serialize_json(value["origin"])
     if "origin_options" in value:
         import capo_geo_routes.types.isoline_origin_options
 
         out["OriginOptions"] = (
-            capo_geo_routes.types.isoline_origin_options.serialize_json(
+            capo_geo_routes.types.isoline_origin_options._serialize_json(
                 value["origin_options"]
             )
         )
     import capo_geo_routes.types.isoline_thresholds
 
-    out["Thresholds"] = capo_geo_routes.types.isoline_thresholds.serialize_json(
+    out["Thresholds"] = capo_geo_routes.types.isoline_thresholds._serialize_json(
         value["thresholds"]
     )
     if "traffic" in value:
         import capo_geo_routes.types.isoline_traffic_options
 
-        out["Traffic"] = capo_geo_routes.types.isoline_traffic_options.serialize_json(
+        out["Traffic"] = capo_geo_routes.types.isoline_traffic_options._serialize_json(
             value["traffic"]
         )
     if "travel_mode" in value:
         import capo_geo_routes.types.isoline_travel_mode
 
-        out["TravelMode"] = capo_geo_routes.types.isoline_travel_mode.serialize_json(
+        out["TravelMode"] = capo_geo_routes.types.isoline_travel_mode._serialize_json(
             value["travel_mode"]
         )
     if "travel_mode_options" in value:
         import capo_geo_routes.types.isoline_travel_mode_options
 
         out["TravelModeOptions"] = (
-            capo_geo_routes.types.isoline_travel_mode_options.serialize_json(
+            capo_geo_routes.types.isoline_travel_mode_options._serialize_json(
                 value["travel_mode_options"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CalculateIsolinesRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CalculateIsolinesRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "allow" in value:
         import capo_geo_routes.types.isoline_allow_options
 
-        out["allow"] = capo_geo_routes.types.isoline_allow_options.redact_sensitive(
+        out["allow"] = capo_geo_routes.types.isoline_allow_options._redact_sensitive(
             value["allow"]
         )
     if "arrival_time" in value:
@@ -208,8 +208,10 @@ def redact_sensitive(value: CalculateIsolinesRequest) -> dict[str, Any]:
     if "avoid" in value:
         import capo_geo_routes.types.isoline_avoidance_options
 
-        out["avoid"] = capo_geo_routes.types.isoline_avoidance_options.redact_sensitive(
-            value["avoid"]
+        out["avoid"] = (
+            capo_geo_routes.types.isoline_avoidance_options._redact_sensitive(
+                value["avoid"]
+            )
         )
     if "depart_now" in value:
         out["depart_now"] = "*** Sensitive Data Redacted ***"
@@ -221,7 +223,7 @@ def redact_sensitive(value: CalculateIsolinesRequest) -> dict[str, Any]:
         import capo_geo_routes.types.isoline_destination_options
 
         out["destination_options"] = (
-            capo_geo_routes.types.isoline_destination_options.redact_sensitive(
+            capo_geo_routes.types.isoline_destination_options._redact_sensitive(
                 value["destination_options"]
             )
         )
@@ -229,7 +231,7 @@ def redact_sensitive(value: CalculateIsolinesRequest) -> dict[str, Any]:
         import capo_geo_routes.types.isoline_granularity_options
 
         out["isoline_granularity"] = (
-            capo_geo_routes.types.isoline_granularity_options.redact_sensitive(
+            capo_geo_routes.types.isoline_granularity_options._redact_sensitive(
                 value["isoline_granularity"]
             )
         )
@@ -241,27 +243,29 @@ def redact_sensitive(value: CalculateIsolinesRequest) -> dict[str, Any]:
         import capo_geo_routes.types.isoline_origin_options
 
         out["origin_options"] = (
-            capo_geo_routes.types.isoline_origin_options.redact_sensitive(
+            capo_geo_routes.types.isoline_origin_options._redact_sensitive(
                 value["origin_options"]
             )
         )
     if "thresholds" in value:
         import capo_geo_routes.types.isoline_thresholds
 
-        out["thresholds"] = capo_geo_routes.types.isoline_thresholds.redact_sensitive(
+        out["thresholds"] = capo_geo_routes.types.isoline_thresholds._redact_sensitive(
             value["thresholds"]
         )
     if "traffic" in value:
         import capo_geo_routes.types.isoline_traffic_options
 
-        out["traffic"] = capo_geo_routes.types.isoline_traffic_options.redact_sensitive(
-            value["traffic"]
+        out["traffic"] = (
+            capo_geo_routes.types.isoline_traffic_options._redact_sensitive(
+                value["traffic"]
+            )
         )
     if "travel_mode_options" in value:
         import capo_geo_routes.types.isoline_travel_mode_options
 
         out["travel_mode_options"] = (
-            capo_geo_routes.types.isoline_travel_mode_options.redact_sensitive(
+            capo_geo_routes.types.isoline_travel_mode_options._redact_sensitive(
                 value["travel_mode_options"]
             )
         )

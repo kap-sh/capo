@@ -21,14 +21,14 @@ class DescribeServiceLinkVirtualInterfacesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeServiceLinkVirtualInterfacesResult:
+def _deserialize_ec2_query(el: Element) -> DescribeServiceLinkVirtualInterfacesResult:
     out: DescribeServiceLinkVirtualInterfacesResult = {}  # type: ignore[typeddict-item]
     child_service_link_virtual_interfaces = el.find("serviceLinkVirtualInterfaceSet")
     if child_service_link_virtual_interfaces is not None:
         import capo_ec2.types.service_link_virtual_interface_set
 
         out["service_link_virtual_interfaces"] = (
-            capo_ec2.types.service_link_virtual_interface_set.deserialize_ec2_query(
+            capo_ec2.types.service_link_virtual_interface_set._deserialize_ec2_query(
                 child_service_link_virtual_interfaces
             )
         )

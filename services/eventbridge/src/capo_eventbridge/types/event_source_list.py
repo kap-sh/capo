@@ -9,12 +9,12 @@ EventSourceList: TypeAlias = list["capo_eventbridge.types.event_source.EventSour
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EventSourceList:
+def _deserialize_aws_json_1_1(data: list) -> EventSourceList:
     import capo_eventbridge.types.event_source
 
     out: EventSourceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_eventbridge.types.event_source.deserialize_aws_json_1_1(item))
+        out.append(capo_eventbridge.types.event_source._deserialize_aws_json_1_1(item))
     return out

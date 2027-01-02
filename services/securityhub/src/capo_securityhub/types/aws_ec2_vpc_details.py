@@ -28,13 +28,13 @@ class AwsEc2VpcDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2VpcDetails) -> dict:
+def _serialize_json(value: AwsEc2VpcDetails) -> dict:
     out: dict = {}
     if "cidr_block_association_set" in value:
         import capo_securityhub.types.cidr_block_association_list
 
         out["CidrBlockAssociationSet"] = (
-            capo_securityhub.types.cidr_block_association_list.serialize_json(
+            capo_securityhub.types.cidr_block_association_list._serialize_json(
                 value["cidr_block_association_set"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_json(value: AwsEc2VpcDetails) -> dict:
         import capo_securityhub.types.ipv6_cidr_block_association_list
 
         out["Ipv6CidrBlockAssociationSet"] = (
-            capo_securityhub.types.ipv6_cidr_block_association_list.serialize_json(
+            capo_securityhub.types.ipv6_cidr_block_association_list._serialize_json(
                 value["ipv6_cidr_block_association_set"]
             )
         )
@@ -53,13 +53,13 @@ def serialize_json(value: AwsEc2VpcDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2VpcDetails:
+def _deserialize_json(data: dict) -> AwsEc2VpcDetails:
     out: AwsEc2VpcDetails = {}  # type: ignore[typeddict-item]
     if data.get("CidrBlockAssociationSet") is not None:
         import capo_securityhub.types.cidr_block_association_list
 
         out["cidr_block_association_set"] = (
-            capo_securityhub.types.cidr_block_association_list.deserialize_json(
+            capo_securityhub.types.cidr_block_association_list._deserialize_json(
                 data["CidrBlockAssociationSet"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> AwsEc2VpcDetails:
         import capo_securityhub.types.ipv6_cidr_block_association_list
 
         out["ipv6_cidr_block_association_set"] = (
-            capo_securityhub.types.ipv6_cidr_block_association_list.deserialize_json(
+            capo_securityhub.types.ipv6_cidr_block_association_list._deserialize_json(
                 data["Ipv6CidrBlockAssociationSet"]
             )
         )

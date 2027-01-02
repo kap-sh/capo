@@ -10,9 +10,9 @@ ThemeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThemeType) -> str:
+def _serialize_json(value: ThemeType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ThemeType:
+def _deserialize_json(data: str) -> ThemeType:
     return cast(ThemeType, data)

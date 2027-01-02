@@ -28,23 +28,23 @@ class CreateRegexPatternSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateRegexPatternSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateRegexPatternSetRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_wafv2.types.scope
 
-    out["Scope"] = capo_wafv2.types.scope.serialize_aws_json_1_1(value["scope"])
+    out["Scope"] = capo_wafv2.types.scope._serialize_aws_json_1_1(value["scope"])
     if "description" in value:
         out["Description"] = value["description"]
     import capo_wafv2.types.regular_expression_list
 
     out["RegularExpressionList"] = (
-        capo_wafv2.types.regular_expression_list.serialize_aws_json_1_1(
+        capo_wafv2.types.regular_expression_list._serialize_aws_json_1_1(
             value["regular_expression_list"]
         )
     )
     if "tags" in value:
         import capo_wafv2.types.tag_list
 
-        out["Tags"] = capo_wafv2.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_wafv2.types.tag_list._serialize_aws_json_1_1(value["tags"])
     return out

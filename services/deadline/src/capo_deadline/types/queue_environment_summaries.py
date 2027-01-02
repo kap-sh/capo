@@ -11,12 +11,14 @@ QueueEnvironmentSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> QueueEnvironmentSummaries:
+def _deserialize_json(data: list) -> QueueEnvironmentSummaries:
     import capo_deadline.types.queue_environment_summary
 
     out: QueueEnvironmentSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_deadline.types.queue_environment_summary.deserialize_json(item))
+        out.append(
+            capo_deadline.types.queue_environment_summary._deserialize_json(item)
+        )
     return out

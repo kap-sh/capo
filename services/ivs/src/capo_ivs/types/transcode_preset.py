@@ -9,9 +9,9 @@ TranscodePreset: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TranscodePreset) -> str:
+def _serialize_json(value: TranscodePreset) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TranscodePreset:
+def _deserialize_json(data: str) -> TranscodePreset:
     return cast(TranscodePreset, data)

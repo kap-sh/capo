@@ -8,6 +8,6 @@ class PutFindingsPublicationConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutFindingsPublicationConfigurationResponse:
+def _deserialize_json(data: dict) -> PutFindingsPublicationConfigurationResponse:
     out: PutFindingsPublicationConfigurationResponse = {}  # type: ignore[typeddict-item]
     return out

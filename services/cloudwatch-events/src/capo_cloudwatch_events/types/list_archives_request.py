@@ -26,7 +26,7 @@ class ListArchivesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListArchivesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListArchivesRequest) -> dict:
     out: dict = {}
     if "name_prefix" in value:
         out["NamePrefix"] = value["name_prefix"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: ListArchivesRequest) -> dict:
         import capo_cloudwatch_events.types.archive_state
 
         out["State"] = (
-            capo_cloudwatch_events.types.archive_state.serialize_aws_json_1_1(
+            capo_cloudwatch_events.types.archive_state._serialize_aws_json_1_1(
                 value["state"]
             )
         )

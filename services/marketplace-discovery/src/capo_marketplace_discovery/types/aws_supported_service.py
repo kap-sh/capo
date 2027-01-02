@@ -13,7 +13,7 @@ class AwsSupportedService(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AwsSupportedService:
+def _deserialize_json(data: dict) -> AwsSupportedService:
     out: AwsSupportedService = {}  # type: ignore[typeddict-item]
     if data.get("supportedServiceType") is not None:
         out["supported_service_type"] = data["supportedServiceType"]

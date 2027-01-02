@@ -18,25 +18,25 @@ class UpdateRestoreTestingSelectionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRestoreTestingSelectionInput) -> dict:
+def _serialize_json(value: UpdateRestoreTestingSelectionInput) -> dict:
     out: dict = {}
     import capo_backup.types.restore_testing_selection_for_update
 
     out["RestoreTestingSelection"] = (
-        capo_backup.types.restore_testing_selection_for_update.serialize_json(
+        capo_backup.types.restore_testing_selection_for_update._serialize_json(
             value["restore_testing_selection"]
         )
     )
     return out
 
 
-def redact_sensitive(value: UpdateRestoreTestingSelectionInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateRestoreTestingSelectionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "restore_testing_selection" in value:
         import capo_backup.types.restore_testing_selection_for_update
 
         out["restore_testing_selection"] = (
-            capo_backup.types.restore_testing_selection_for_update.redact_sensitive(
+            capo_backup.types.restore_testing_selection_for_update._redact_sensitive(
                 value["restore_testing_selection"]
             )
         )

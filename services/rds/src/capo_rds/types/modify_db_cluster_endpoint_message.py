@@ -21,7 +21,7 @@ class ModifyDBClusterEndpointMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyDBClusterEndpointMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -37,12 +37,12 @@ def serialize_query(
     if "static_members" in value:
         import capo_rds.types.string_list
 
-        capo_rds.types.string_list.serialize_query(
+        capo_rds.types.string_list._serialize_query(
             value["static_members"], pairs, f"{key_prefix}StaticMembers"
         )
     if "excluded_members" in value:
         import capo_rds.types.string_list
 
-        capo_rds.types.string_list.serialize_query(
+        capo_rds.types.string_list._serialize_query(
             value["excluded_members"], pairs, f"{key_prefix}ExcludedMembers"
         )

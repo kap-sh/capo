@@ -53,7 +53,7 @@ class CollaborationTrainedModelSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CollaborationTrainedModelSummary:
+def _deserialize_json(data: dict) -> CollaborationTrainedModelSummary:
     out: CollaborationTrainedModelSummary = {}  # type: ignore[typeddict-item]
     if data.get("createTime") is not None:
         import datetime
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> CollaborationTrainedModelSummary:
         import capo_cleanroomsml.types.incremental_training_data_channels_output
 
         out["incremental_training_data_channels"] = (
-            capo_cleanroomsml.types.incremental_training_data_channels_output.deserialize_json(
+            capo_cleanroomsml.types.incremental_training_data_channels_output._deserialize_json(
                 data["incrementalTrainingDataChannels"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> CollaborationTrainedModelSummary:
     if data.get("status") is not None:
         import capo_cleanroomsml.types.trained_model_status
 
-        out["status"] = capo_cleanroomsml.types.trained_model_status.deserialize_json(
+        out["status"] = capo_cleanroomsml.types.trained_model_status._deserialize_json(
             data["status"]
         )
     else:

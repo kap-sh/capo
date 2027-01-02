@@ -20,7 +20,7 @@ class ListBotAliasesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBotAliasesRequest) -> dict:
+def _serialize_json(value: ListBotAliasesRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]

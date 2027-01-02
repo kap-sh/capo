@@ -26,13 +26,13 @@ class SubObjectStatistics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SubObjectStatistics) -> dict:
+def _serialize_aws_json_1_1(value: SubObjectStatistics) -> dict:
     out: dict = {}
     if "source_type" in value:
         import capo_glue.types.sub_object_source_type
 
         out["SourceType"] = (
-            capo_glue.types.sub_object_source_type.serialize_aws_json_1_1(
+            capo_glue.types.sub_object_source_type._serialize_aws_json_1_1(
                 value["source_type"]
             )
         )
@@ -47,13 +47,13 @@ def serialize_aws_json_1_1(value: SubObjectStatistics) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SubObjectStatistics:
+def _deserialize_aws_json_1_1(data: dict) -> SubObjectStatistics:
     out: SubObjectStatistics = {}  # type: ignore[typeddict-item]
     if data.get("SourceType") is not None:
         import capo_glue.types.sub_object_source_type
 
         out["source_type"] = (
-            capo_glue.types.sub_object_source_type.deserialize_aws_json_1_1(
+            capo_glue.types.sub_object_source_type._deserialize_aws_json_1_1(
                 data["SourceType"]
             )
         )

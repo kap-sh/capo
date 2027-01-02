@@ -21,7 +21,7 @@ class Shard(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Shard:
+def _deserialize_aws_json_1_0(data: dict) -> Shard:
     out: Shard = {}  # type: ignore[typeddict-item]
     if data.get("ShardId") is not None:
         out["shard_id"] = data["ShardId"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(data: dict) -> Shard:
         import capo_dynamodb_streams.types.sequence_number_range
 
         out["sequence_number_range"] = (
-            capo_dynamodb_streams.types.sequence_number_range.deserialize_aws_json_1_0(
+            capo_dynamodb_streams.types.sequence_number_range._deserialize_aws_json_1_0(
                 data["SequenceNumberRange"]
             )
         )

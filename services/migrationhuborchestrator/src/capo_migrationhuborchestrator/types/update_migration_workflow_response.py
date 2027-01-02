@@ -50,7 +50,7 @@ class UpdateMigrationWorkflowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateMigrationWorkflowResponse:
+def _deserialize_json(data: dict) -> UpdateMigrationWorkflowResponse:
     out: UpdateMigrationWorkflowResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> UpdateMigrationWorkflowResponse:
         import capo_migrationhuborchestrator.types.step_input_parameters
 
         out["workflow_inputs"] = (
-            capo_migrationhuborchestrator.types.step_input_parameters.deserialize_json(
+            capo_migrationhuborchestrator.types.step_input_parameters._deserialize_json(
                 data["workflowInputs"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> UpdateMigrationWorkflowResponse:
         import capo_migrationhuborchestrator.types.string_list
 
         out["step_targets"] = (
-            capo_migrationhuborchestrator.types.string_list.deserialize_json(
+            capo_migrationhuborchestrator.types.string_list._deserialize_json(
                 data["stepTargets"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> UpdateMigrationWorkflowResponse:
         import capo_migrationhuborchestrator.types._prelude.timestamp
 
         out["creation_time"] = (
-            capo_migrationhuborchestrator.types._prelude.timestamp.deserialize_json(
+            capo_migrationhuborchestrator.types._prelude.timestamp._deserialize_json(
                 data["creationTime"]
             )
         )
@@ -94,20 +94,20 @@ def deserialize_json(data: dict) -> UpdateMigrationWorkflowResponse:
         import capo_migrationhuborchestrator.types._prelude.timestamp
 
         out["last_modified_time"] = (
-            capo_migrationhuborchestrator.types._prelude.timestamp.deserialize_json(
+            capo_migrationhuborchestrator.types._prelude.timestamp._deserialize_json(
                 data["lastModifiedTime"]
             )
         )
     if data.get("tags") is not None:
         import capo_migrationhuborchestrator.types.string_map
 
-        out["tags"] = capo_migrationhuborchestrator.types.string_map.deserialize_json(
+        out["tags"] = capo_migrationhuborchestrator.types.string_map._deserialize_json(
             data["tags"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateMigrationWorkflowResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateMigrationWorkflowResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "workflow_inputs" in value:
         out["workflow_inputs"] = "*** Sensitive Data Redacted ***"

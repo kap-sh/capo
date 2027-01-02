@@ -13,20 +13,20 @@ SuccessfulQueuedPurchaseDeletionSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SuccessfulQueuedPurchaseDeletionSet:
+def _deserialize_ec2_query(el: Element) -> SuccessfulQueuedPurchaseDeletionSet:
     import capo_ec2.types.successful_queued_purchase_deletion
 
     out: SuccessfulQueuedPurchaseDeletionSet = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.successful_queued_purchase_deletion.deserialize_ec2_query(
+            capo_ec2.types.successful_queued_purchase_deletion._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> SuccessfulQueuedPurchaseDeletionSet:
     import capo_ec2.types.successful_queued_purchase_deletion
@@ -34,7 +34,7 @@ def deserialize_ec2_query_flat(
     out: SuccessfulQueuedPurchaseDeletionSet = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.successful_queued_purchase_deletion.deserialize_ec2_query(
+            capo_ec2.types.successful_queued_purchase_deletion._deserialize_ec2_query(
                 child
             )
         )

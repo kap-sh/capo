@@ -28,7 +28,7 @@ class AssociateRepositoriesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssociateRepositoriesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> AssociateRepositoriesResponse:
     out: AssociateRepositoriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:
         out["registry_id"] = data["registryId"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssociateRepositoriesResponse:
         import capo_ecr_public.types.repository_type
 
         out["repository_type"] = (
-            capo_ecr_public.types.repository_type.deserialize_aws_json_1_1(
+            capo_ecr_public.types.repository_type._deserialize_aws_json_1_1(
                 data["repositoryType"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssociateRepositoriesResponse:
         import capo_ecr_public.types.repository_type
 
         out["associated_repository_type"] = (
-            capo_ecr_public.types.repository_type.deserialize_aws_json_1_1(
+            capo_ecr_public.types.repository_type._deserialize_aws_json_1_1(
                 data["associatedRepositoryType"]
             )
         )

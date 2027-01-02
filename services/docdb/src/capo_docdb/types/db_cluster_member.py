@@ -24,7 +24,7 @@ class DBClusterMember(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterMember:
+def _deserialize_query(el: Element) -> DBClusterMember:
     out: DBClusterMember = {}  # type: ignore[typeddict-item]
     child_db_instance_identifier = el.find("DBInstanceIdentifier")
     if child_db_instance_identifier is not None:

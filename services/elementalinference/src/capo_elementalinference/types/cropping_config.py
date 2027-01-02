@@ -16,26 +16,26 @@ class CroppingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CroppingConfig) -> dict:
+def _serialize_json(value: CroppingConfig) -> dict:
     out: dict = {}
     if "template_groups" in value:
         import capo_elementalinference.types.template_group_list
 
         out["templateGroups"] = (
-            capo_elementalinference.types.template_group_list.serialize_json(
+            capo_elementalinference.types.template_group_list._serialize_json(
                 value["template_groups"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CroppingConfig:
+def _deserialize_json(data: dict) -> CroppingConfig:
     out: CroppingConfig = {}  # type: ignore[typeddict-item]
     if data.get("templateGroups") is not None:
         import capo_elementalinference.types.template_group_list
 
         out["template_groups"] = (
-            capo_elementalinference.types.template_group_list.deserialize_json(
+            capo_elementalinference.types.template_group_list._deserialize_json(
                 data["templateGroups"]
             )
         )

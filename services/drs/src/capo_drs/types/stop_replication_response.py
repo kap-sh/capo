@@ -14,23 +14,23 @@ class StopReplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopReplicationResponse:
+def _deserialize_json(data: dict) -> StopReplicationResponse:
     out: StopReplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("sourceServer") is not None:
         import capo_drs.types.source_server
 
-        out["source_server"] = capo_drs.types.source_server.deserialize_json(
+        out["source_server"] = capo_drs.types.source_server._deserialize_json(
             data["sourceServer"]
         )
     return out
 
 
-def redact_sensitive(value: StopReplicationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: StopReplicationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source_server" in value:
         import capo_drs.types.source_server
 
-        out["source_server"] = capo_drs.types.source_server.redact_sensitive(
+        out["source_server"] = capo_drs.types.source_server._redact_sensitive(
             value["source_server"]
         )
     return out

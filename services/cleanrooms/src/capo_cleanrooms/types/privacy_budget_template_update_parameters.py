@@ -30,7 +30,7 @@ PrivacyBudgetTemplateUpdateParameters: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivacyBudgetTemplateUpdateParameters) -> dict:
+def _serialize_json(value: PrivacyBudgetTemplateUpdateParameters) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PrivacyBudgetTemplateUpdateParameters: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: PrivacyBudgetTemplateUpdateParameters) -> dict:
         import capo_cleanrooms.types.differential_privacy_template_update_parameters
 
         return {
-            "differentialPrivacy": capo_cleanrooms.types.differential_privacy_template_update_parameters.serialize_json(
+            "differentialPrivacy": capo_cleanrooms.types.differential_privacy_template_update_parameters._serialize_json(
                 value["differentialPrivacy"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_json(value: PrivacyBudgetTemplateUpdateParameters) -> dict:
         import capo_cleanrooms.types.access_budgets_privacy_template_update_parameters
 
         return {
-            "accessBudget": capo_cleanrooms.types.access_budgets_privacy_template_update_parameters.serialize_json(
+            "accessBudget": capo_cleanrooms.types.access_budgets_privacy_template_update_parameters._serialize_json(
                 value["accessBudget"]
             )
         }

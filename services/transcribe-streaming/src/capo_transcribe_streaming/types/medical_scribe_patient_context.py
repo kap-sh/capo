@@ -14,18 +14,18 @@ class MedicalScribePatientContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MedicalScribePatientContext) -> dict:
+def _serialize_json(value: MedicalScribePatientContext) -> dict:
     out: dict = {}
     if "pronouns" in value:
         import capo_transcribe_streaming.types.pronouns
 
-        out["Pronouns"] = capo_transcribe_streaming.types.pronouns.serialize_json(
+        out["Pronouns"] = capo_transcribe_streaming.types.pronouns._serialize_json(
             value["pronouns"]
         )
     return out
 
 
-def redact_sensitive(value: MedicalScribePatientContext) -> dict[str, Any]:
+def _redact_sensitive(value: MedicalScribePatientContext) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pronouns" in value:
         out["pronouns"] = "*** Sensitive Data Redacted ***"

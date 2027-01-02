@@ -20,18 +20,18 @@ JobState: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JobState) -> str:
+def _serialize_aws_json_1_1(value: JobState) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> JobState:
+def _deserialize_aws_json_1_1(data: str) -> JobState:
     return cast(JobState, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: JobState) -> str:
+def _serialize_cbor(value: JobState) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> JobState:
+def _deserialize_cbor(data: str) -> JobState:
     return cast(JobState, data)

@@ -28,7 +28,7 @@ class RelationalDatabaseBlueprint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RelationalDatabaseBlueprint:
+def _deserialize_aws_json_1_1(data: dict) -> RelationalDatabaseBlueprint:
     out: RelationalDatabaseBlueprint = {}  # type: ignore[typeddict-item]
     if data.get("blueprintId") is not None:
         out["blueprint_id"] = data["blueprintId"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> RelationalDatabaseBlueprint:
         import capo_lightsail.types.relational_database_engine
 
         out["engine"] = (
-            capo_lightsail.types.relational_database_engine.deserialize_aws_json_1_1(
+            capo_lightsail.types.relational_database_engine._deserialize_aws_json_1_1(
                 data["engine"]
             )
         )

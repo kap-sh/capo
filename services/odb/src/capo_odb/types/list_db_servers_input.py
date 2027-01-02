@@ -18,7 +18,7 @@ class ListDbServersInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListDbServersInput) -> dict:
+def _serialize_aws_json_1_0(value: ListDbServersInput) -> dict:
     out: dict = {}
     out["cloudExadataInfrastructureId"] = value["cloud_exadata_infrastructure_id"]
     if "max_results" in value:

@@ -21,13 +21,13 @@ class HttpEndpointRequestConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HttpEndpointRequestConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: HttpEndpointRequestConfiguration) -> dict:
     out: dict = {}
     if "content_encoding" in value:
         import capo_firehose.types.content_encoding
 
         out["ContentEncoding"] = (
-            capo_firehose.types.content_encoding.serialize_aws_json_1_1(
+            capo_firehose.types.content_encoding._serialize_aws_json_1_1(
                 value["content_encoding"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: HttpEndpointRequestConfiguration) -> dict:
         import capo_firehose.types.http_endpoint_common_attributes_list
 
         out["CommonAttributes"] = (
-            capo_firehose.types.http_endpoint_common_attributes_list.serialize_aws_json_1_1(
+            capo_firehose.types.http_endpoint_common_attributes_list._serialize_aws_json_1_1(
                 value["common_attributes"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HttpEndpointRequestConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> HttpEndpointRequestConfiguration:
     out: HttpEndpointRequestConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ContentEncoding") is not None:
         import capo_firehose.types.content_encoding
 
         out["content_encoding"] = (
-            capo_firehose.types.content_encoding.deserialize_aws_json_1_1(
+            capo_firehose.types.content_encoding._deserialize_aws_json_1_1(
                 data["ContentEncoding"]
             )
         )
@@ -56,20 +56,20 @@ def deserialize_aws_json_1_1(data: dict) -> HttpEndpointRequestConfiguration:
         import capo_firehose.types.http_endpoint_common_attributes_list
 
         out["common_attributes"] = (
-            capo_firehose.types.http_endpoint_common_attributes_list.deserialize_aws_json_1_1(
+            capo_firehose.types.http_endpoint_common_attributes_list._deserialize_aws_json_1_1(
                 data["CommonAttributes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: HttpEndpointRequestConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: HttpEndpointRequestConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "common_attributes" in value:
         import capo_firehose.types.http_endpoint_common_attributes_list
 
         out["common_attributes"] = (
-            capo_firehose.types.http_endpoint_common_attributes_list.redact_sensitive(
+            capo_firehose.types.http_endpoint_common_attributes_list._redact_sensitive(
                 value["common_attributes"]
             )
         )

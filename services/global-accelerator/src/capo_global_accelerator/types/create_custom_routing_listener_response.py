@@ -16,13 +16,13 @@ class CreateCustomRoutingListenerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateCustomRoutingListenerResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateCustomRoutingListenerResponse:
     out: CreateCustomRoutingListenerResponse = {}  # type: ignore[typeddict-item]
     if data.get("Listener") is not None:
         import capo_global_accelerator.types.custom_routing_listener
 
         out["listener"] = (
-            capo_global_accelerator.types.custom_routing_listener.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.custom_routing_listener._deserialize_aws_json_1_1(
                 data["Listener"]
             )
         )

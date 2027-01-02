@@ -14,14 +14,14 @@ class MonthlySchedule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MonthlySchedule) -> dict:
+def _serialize_json(value: MonthlySchedule) -> dict:
     out: dict = {}
     if "day_of_month" in value:
         out["dayOfMonth"] = value["day_of_month"]
     return out
 
 
-def deserialize_json(data: dict) -> MonthlySchedule:
+def _deserialize_json(data: dict) -> MonthlySchedule:
     out: MonthlySchedule = {}  # type: ignore[typeddict-item]
     if data.get("dayOfMonth") is not None:
         out["day_of_month"] = data["dayOfMonth"]

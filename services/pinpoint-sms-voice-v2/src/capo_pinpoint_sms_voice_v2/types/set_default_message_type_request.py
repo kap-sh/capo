@@ -17,7 +17,7 @@ class SetDefaultMessageTypeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SetDefaultMessageTypeRequest) -> dict:
+def _serialize_aws_json_1_0(value: SetDefaultMessageTypeRequest) -> dict:
     out: dict = {}
     out["ConfigurationSetName"] = value["configuration_set_name"]
     out["MessageType"] = value["message_type"]

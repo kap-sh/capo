@@ -33,7 +33,7 @@ class CreateCapacityProviderInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCapacityProviderInput) -> dict:
+def _serialize_json(value: CreateCapacityProviderInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -41,7 +41,7 @@ def serialize_json(value: CreateCapacityProviderInput) -> dict:
     import capo_bedrock_agentcore_control.types.permissions_configuration
 
     out["permissionsConfiguration"] = (
-        capo_bedrock_agentcore_control.types.permissions_configuration.serialize_json(
+        capo_bedrock_agentcore_control.types.permissions_configuration._serialize_json(
             value["permissions_configuration"]
         )
     )
@@ -50,20 +50,20 @@ def serialize_json(value: CreateCapacityProviderInput) -> dict:
     if "tags" in value:
         import capo_bedrock_agentcore_control.types.tags_map
 
-        out["tags"] = capo_bedrock_agentcore_control.types.tags_map.serialize_json(
+        out["tags"] = capo_bedrock_agentcore_control.types.tags_map._serialize_json(
             value["tags"]
         )
     import capo_bedrock_agentcore_control.types.compute_configuration
 
     out["computeConfiguration"] = (
-        capo_bedrock_agentcore_control.types.compute_configuration.serialize_json(
+        capo_bedrock_agentcore_control.types.compute_configuration._serialize_json(
             value["compute_configuration"]
         )
     )
     return out
 
 
-def redact_sensitive(value: CreateCapacityProviderInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateCapacityProviderInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

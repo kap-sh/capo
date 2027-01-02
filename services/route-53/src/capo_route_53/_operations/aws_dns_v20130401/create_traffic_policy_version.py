@@ -50,23 +50,23 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "ConcurrentModification":
-            raise capo_route_53.errors.concurrent_modification.ConcurrentModification.from_xml(
+            raise capo_route_53.errors.concurrent_modification.ConcurrentModification._from_xml(
                 error_el, message, response=response
             )
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "InvalidTrafficPolicyDocument":
-            raise capo_route_53.errors.invalid_traffic_policy_document.InvalidTrafficPolicyDocument.from_xml(
+            raise capo_route_53.errors.invalid_traffic_policy_document.InvalidTrafficPolicyDocument._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchTrafficPolicy":
-            raise capo_route_53.errors.no_such_traffic_policy.NoSuchTrafficPolicy.from_xml(
+            raise capo_route_53.errors.no_such_traffic_policy.NoSuchTrafficPolicy._from_xml(
                 error_el, message, response=response
             )
         case "TooManyTrafficPolicyVersionsForCurrentPolicy":
-            raise capo_route_53.errors.too_many_traffic_policy_versions_for_current_policy.TooManyTrafficPolicyVersionsForCurrentPolicy.from_xml(
+            raise capo_route_53.errors.too_many_traffic_policy_versions_for_current_policy.TooManyTrafficPolicyVersionsForCurrentPolicy._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -76,7 +76,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.create_traffic_policy_version_response.CreateTrafficPolicyVersionResponse:
-    out: capo_route_53.types.create_traffic_policy_version_response.CreateTrafficPolicyVersionResponse = capo_route_53.types.create_traffic_policy_version_response.deserialize_xml(
+    out: capo_route_53.types.create_traffic_policy_version_response.CreateTrafficPolicyVersionResponse = capo_route_53.types.create_traffic_policy_version_response._deserialize_xml(
         fromstring(response.read())
     )
     if "Location" in response.headers:
@@ -89,7 +89,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.create_traffic_policy_version_response.CreateTrafficPolicyVersionResponse:
-    out: capo_route_53.types.create_traffic_policy_version_response.CreateTrafficPolicyVersionResponse = capo_route_53.types.create_traffic_policy_version_response.deserialize_xml(
+    out: capo_route_53.types.create_traffic_policy_version_response.CreateTrafficPolicyVersionResponse = capo_route_53.types.create_traffic_policy_version_response._deserialize_xml(
         fromstring(await response.aread())
     )
     if "Location" in response.headers:

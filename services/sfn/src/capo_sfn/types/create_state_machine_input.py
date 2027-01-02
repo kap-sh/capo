@@ -49,7 +49,7 @@ class CreateStateMachineInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateStateMachineInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateStateMachineInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["definition"] = value["definition"]
@@ -57,26 +57,26 @@ def serialize_aws_json_1_0(value: CreateStateMachineInput) -> dict:
     if "type" in value:
         import capo_sfn.types.state_machine_type
 
-        out["type"] = capo_sfn.types.state_machine_type.serialize_aws_json_1_0(
+        out["type"] = capo_sfn.types.state_machine_type._serialize_aws_json_1_0(
             value["type"]
         )
     if "logging_configuration" in value:
         import capo_sfn.types.logging_configuration
 
         out["loggingConfiguration"] = (
-            capo_sfn.types.logging_configuration.serialize_aws_json_1_0(
+            capo_sfn.types.logging_configuration._serialize_aws_json_1_0(
                 value["logging_configuration"]
             )
         )
     if "tags" in value:
         import capo_sfn.types.tag_list
 
-        out["tags"] = capo_sfn.types.tag_list.serialize_aws_json_1_0(value["tags"])
+        out["tags"] = capo_sfn.types.tag_list._serialize_aws_json_1_0(value["tags"])
     if "tracing_configuration" in value:
         import capo_sfn.types.tracing_configuration
 
         out["tracingConfiguration"] = (
-            capo_sfn.types.tracing_configuration.serialize_aws_json_1_0(
+            capo_sfn.types.tracing_configuration._serialize_aws_json_1_0(
                 value["tracing_configuration"]
             )
         )
@@ -88,14 +88,14 @@ def serialize_aws_json_1_0(value: CreateStateMachineInput) -> dict:
         import capo_sfn.types.encryption_configuration
 
         out["encryptionConfiguration"] = (
-            capo_sfn.types.encryption_configuration.serialize_aws_json_1_0(
+            capo_sfn.types.encryption_configuration._serialize_aws_json_1_0(
                 value["encryption_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateStateMachineInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateStateMachineInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "definition" in value:
         out["definition"] = "*** Sensitive Data Redacted ***"

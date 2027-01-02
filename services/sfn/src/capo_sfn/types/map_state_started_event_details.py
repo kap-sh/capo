@@ -14,7 +14,7 @@ class MapStateStartedEventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> MapStateStartedEventDetails:
+def _deserialize_aws_json_1_0(data: dict) -> MapStateStartedEventDetails:
     out: MapStateStartedEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("length") is not None:
         out["length"] = data["length"]

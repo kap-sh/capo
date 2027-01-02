@@ -28,7 +28,7 @@ IdentityCenterPrincipalFilter: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentityCenterPrincipalFilter) -> dict:
+def _serialize_json(value: IdentityCenterPrincipalFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IdentityCenterPrincipalFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"

@@ -35,7 +35,7 @@ class DeliverabilityTestReport(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeliverabilityTestReport:
+def _deserialize_json(data: dict) -> DeliverabilityTestReport:
     out: DeliverabilityTestReport = {}  # type: ignore[typeddict-item]
     if data.get("ReportId") is not None:
         out["report_id"] = data["ReportId"]
@@ -48,14 +48,14 @@ def deserialize_json(data: dict) -> DeliverabilityTestReport:
     if data.get("CreateDate") is not None:
         import capo_pinpoint_email.types.timestamp
 
-        out["create_date"] = capo_pinpoint_email.types.timestamp.deserialize_json(
+        out["create_date"] = capo_pinpoint_email.types.timestamp._deserialize_json(
             data["CreateDate"]
         )
     if data.get("DeliverabilityTestStatus") is not None:
         import capo_pinpoint_email.types.deliverability_test_status
 
         out["deliverability_test_status"] = (
-            capo_pinpoint_email.types.deliverability_test_status.deserialize_json(
+            capo_pinpoint_email.types.deliverability_test_status._deserialize_json(
                 data["DeliverabilityTestStatus"]
             )
         )

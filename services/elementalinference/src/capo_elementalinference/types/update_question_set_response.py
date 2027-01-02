@@ -58,13 +58,13 @@ class UpdateQuestionSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateQuestionSetResponse:
+def _deserialize_json(data: dict) -> UpdateQuestionSetResponse:
     out: UpdateQuestionSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("yesNo") is not None:
         import capo_elementalinference.types.yes_no_question_list
 
         out["yes_no"] = (
-            capo_elementalinference.types.yes_no_question_list.deserialize_json(
+            capo_elementalinference.types.yes_no_question_list._deserialize_json(
                 data["yesNo"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> UpdateQuestionSetResponse:
         import capo_elementalinference.types.yes_no_per_option_question_list
 
         out["yes_no_per_option"] = (
-            capo_elementalinference.types.yes_no_per_option_question_list.deserialize_json(
+            capo_elementalinference.types.yes_no_per_option_question_list._deserialize_json(
                 data["yesNoPerOption"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> UpdateQuestionSetResponse:
         import capo_elementalinference.types.choose_one_question_list
 
         out["choose_one"] = (
-            capo_elementalinference.types.choose_one_question_list.deserialize_json(
+            capo_elementalinference.types.choose_one_question_list._deserialize_json(
                 data["chooseOne"]
             )
         )
@@ -112,14 +112,14 @@ def deserialize_json(data: dict) -> UpdateQuestionSetResponse:
         import capo_elementalinference.types.feed_references
 
         out["references"] = (
-            capo_elementalinference.types.feed_references.deserialize_json(
+            capo_elementalinference.types.feed_references._deserialize_json(
                 data["references"]
             )
         )
     if data.get("tags") is not None:
         import capo_elementalinference.types.tag_map
 
-        out["tags"] = capo_elementalinference.types.tag_map.deserialize_json(
+        out["tags"] = capo_elementalinference.types.tag_map._deserialize_json(
             data["tags"]
         )
     return out

@@ -6,5 +6,5 @@ WorkflowStatus: TypeAlias = Literal["DEPRECATED",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> WorkflowStatus:
+def _deserialize_json(data: str) -> WorkflowStatus:
     return cast(WorkflowStatus, data)

@@ -9,5 +9,5 @@ SendViaMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SendViaMode:
+def _deserialize_json(data: str) -> SendViaMode:
     return cast(SendViaMode, data)

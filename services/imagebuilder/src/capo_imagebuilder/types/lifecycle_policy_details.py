@@ -11,16 +11,18 @@ LifecyclePolicyDetails: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifecyclePolicyDetails) -> list:
+def _serialize_json(value: LifecyclePolicyDetails) -> list:
     import capo_imagebuilder.types.lifecycle_policy_detail
 
     out: list = []
     for item in value:
-        out.append(capo_imagebuilder.types.lifecycle_policy_detail.serialize_json(item))
+        out.append(
+            capo_imagebuilder.types.lifecycle_policy_detail._serialize_json(item)
+        )
     return out
 
 
-def deserialize_json(data: list) -> LifecyclePolicyDetails:
+def _deserialize_json(data: list) -> LifecyclePolicyDetails:
     import capo_imagebuilder.types.lifecycle_policy_detail
 
     out: LifecyclePolicyDetails = []
@@ -28,6 +30,6 @@ def deserialize_json(data: list) -> LifecyclePolicyDetails:
         if item is None:
             continue
         out.append(
-            capo_imagebuilder.types.lifecycle_policy_detail.deserialize_json(item)
+            capo_imagebuilder.types.lifecycle_policy_detail._deserialize_json(item)
         )
     return out

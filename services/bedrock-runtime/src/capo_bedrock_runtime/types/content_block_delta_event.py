@@ -22,12 +22,12 @@ class ContentBlockDeltaEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContentBlockDeltaEvent:
+def _deserialize_json(data: dict) -> ContentBlockDeltaEvent:
     out: ContentBlockDeltaEvent = {}  # type: ignore[typeddict-item]
     if data.get("delta") is not None:
         import capo_bedrock_runtime.types.content_block_delta
 
-        out["delta"] = capo_bedrock_runtime.types.content_block_delta.deserialize_json(
+        out["delta"] = capo_bedrock_runtime.types.content_block_delta._deserialize_json(
             data["delta"]
         )
     else:
@@ -39,21 +39,21 @@ def deserialize_json(data: dict) -> ContentBlockDeltaEvent:
     return out
 
 
-def deserialize_event_json(message: Message) -> ContentBlockDeltaEvent:
+def _deserialize_event_json(message: Message) -> ContentBlockDeltaEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: ContentBlockDeltaEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out
 
 
-def redact_sensitive(value: ContentBlockDeltaEvent) -> dict[str, Any]:
+def _redact_sensitive(value: ContentBlockDeltaEvent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "delta" in value:
         import capo_bedrock_runtime.types.content_block_delta
 
-        out["delta"] = capo_bedrock_runtime.types.content_block_delta.redact_sensitive(
+        out["delta"] = capo_bedrock_runtime.types.content_block_delta._redact_sensitive(
             value["delta"]
         )
     return out

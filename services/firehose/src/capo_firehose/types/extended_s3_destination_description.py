@@ -72,7 +72,7 @@ class ExtendedS3DestinationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExtendedS3DestinationDescription:
+def _deserialize_aws_json_1_1(data: dict) -> ExtendedS3DestinationDescription:
     out: ExtendedS3DestinationDescription = {}  # type: ignore[typeddict-item]
     if data.get("RoleARN") is not None:
         out["role_arn"] = data["RoleARN"]
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExtendedS3DestinationDescription:
         import capo_firehose.types.buffering_hints
 
         out["buffering_hints"] = (
-            capo_firehose.types.buffering_hints.deserialize_aws_json_1_1(
+            capo_firehose.types.buffering_hints._deserialize_aws_json_1_1(
                 data["BufferingHints"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExtendedS3DestinationDescription:
         import capo_firehose.types.compression_format
 
         out["compression_format"] = (
-            capo_firehose.types.compression_format.deserialize_aws_json_1_1(
+            capo_firehose.types.compression_format._deserialize_aws_json_1_1(
                 data["CompressionFormat"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExtendedS3DestinationDescription:
         import capo_firehose.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_firehose.types.encryption_configuration.deserialize_aws_json_1_1(
+            capo_firehose.types.encryption_configuration._deserialize_aws_json_1_1(
                 data["EncryptionConfiguration"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExtendedS3DestinationDescription:
         import capo_firehose.types.cloud_watch_logging_options
 
         out["cloud_watch_logging_options"] = (
-            capo_firehose.types.cloud_watch_logging_options.deserialize_aws_json_1_1(
+            capo_firehose.types.cloud_watch_logging_options._deserialize_aws_json_1_1(
                 data["CloudWatchLoggingOptions"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExtendedS3DestinationDescription:
         import capo_firehose.types.processing_configuration
 
         out["processing_configuration"] = (
-            capo_firehose.types.processing_configuration.deserialize_aws_json_1_1(
+            capo_firehose.types.processing_configuration._deserialize_aws_json_1_1(
                 data["ProcessingConfiguration"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExtendedS3DestinationDescription:
         import capo_firehose.types.s3_backup_mode
 
         out["s3_backup_mode"] = (
-            capo_firehose.types.s3_backup_mode.deserialize_aws_json_1_1(
+            capo_firehose.types.s3_backup_mode._deserialize_aws_json_1_1(
                 data["S3BackupMode"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExtendedS3DestinationDescription:
         import capo_firehose.types.s3_destination_description
 
         out["s3_backup_description"] = (
-            capo_firehose.types.s3_destination_description.deserialize_aws_json_1_1(
+            capo_firehose.types.s3_destination_description._deserialize_aws_json_1_1(
                 data["S3BackupDescription"]
             )
         )
@@ -160,7 +160,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExtendedS3DestinationDescription:
         import capo_firehose.types.data_format_conversion_configuration
 
         out["data_format_conversion_configuration"] = (
-            capo_firehose.types.data_format_conversion_configuration.deserialize_aws_json_1_1(
+            capo_firehose.types.data_format_conversion_configuration._deserialize_aws_json_1_1(
                 data["DataFormatConversionConfiguration"]
             )
         )
@@ -168,7 +168,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExtendedS3DestinationDescription:
         import capo_firehose.types.dynamic_partitioning_configuration
 
         out["dynamic_partitioning_configuration"] = (
-            capo_firehose.types.dynamic_partitioning_configuration.deserialize_aws_json_1_1(
+            capo_firehose.types.dynamic_partitioning_configuration._deserialize_aws_json_1_1(
                 data["DynamicPartitioningConfiguration"]
             )
         )

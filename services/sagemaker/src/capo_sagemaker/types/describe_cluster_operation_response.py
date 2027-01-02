@@ -42,7 +42,7 @@ class DescribeClusterOperationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeClusterOperationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeClusterOperationResponse:
     out: DescribeClusterOperationResponse = {}  # type: ignore[typeddict-item]
     if data.get("OperationId") is not None:
         out["operation_id"] = data["OperationId"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeClusterOperationResponse:
         import capo_sagemaker.types.cluster_operation_type
 
         out["type"] = (
-            capo_sagemaker.types.cluster_operation_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_operation_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -60,21 +60,21 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeClusterOperationResponse:
         import capo_sagemaker.types.cluster_operation_status
 
         out["status"] = (
-            capo_sagemaker.types.cluster_operation_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_operation_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("ScalingDetails") is not None:
         import capo_sagemaker.types.cluster_operation_scaling_details_list
 
         out["scaling_details"] = (
-            capo_sagemaker.types.cluster_operation_scaling_details_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_operation_scaling_details_list._deserialize_aws_json_1_1(
                 data["ScalingDetails"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeClusterOperationResponse:
         import capo_sagemaker.types.deep_health_check_configurations
 
         out["deep_health_check_details"] = (
-            capo_sagemaker.types.deep_health_check_configurations.deserialize_aws_json_1_1(
+            capo_sagemaker.types.deep_health_check_configurations._deserialize_aws_json_1_1(
                 data["DeepHealthCheckDetails"]
             )
         )

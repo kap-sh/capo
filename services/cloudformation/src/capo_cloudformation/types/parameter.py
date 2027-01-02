@@ -30,7 +30,7 @@ class Parameter(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: Parameter, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -49,7 +49,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}ResolvedValue", str(value["resolved_value"])))
 
 
-def deserialize_query(el: Element) -> Parameter:
+def _deserialize_query(el: Element) -> Parameter:
     out: Parameter = {}  # type: ignore[typeddict-item]
     child_parameter_key = el.find("ParameterKey")
     if child_parameter_key is not None:

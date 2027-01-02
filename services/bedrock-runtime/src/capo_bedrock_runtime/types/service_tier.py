@@ -14,22 +14,22 @@ class ServiceTier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceTier) -> dict:
+def _serialize_json(value: ServiceTier) -> dict:
     out: dict = {}
     import capo_bedrock_runtime.types.service_tier_type
 
-    out["type"] = capo_bedrock_runtime.types.service_tier_type.serialize_json(
+    out["type"] = capo_bedrock_runtime.types.service_tier_type._serialize_json(
         value["type"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> ServiceTier:
+def _deserialize_json(data: dict) -> ServiceTier:
     out: ServiceTier = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_runtime.types.service_tier_type
 
-        out["type"] = capo_bedrock_runtime.types.service_tier_type.deserialize_json(
+        out["type"] = capo_bedrock_runtime.types.service_tier_type._deserialize_json(
             data["type"]
         )
     else:

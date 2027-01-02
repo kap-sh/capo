@@ -24,12 +24,12 @@ class SlotValueSelectionSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlotValueSelectionSetting) -> dict:
+def _serialize_json(value: SlotValueSelectionSetting) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.slot_value_resolution_strategy
 
     out["resolutionStrategy"] = (
-        capo_lex_models_v2.types.slot_value_resolution_strategy.serialize_json(
+        capo_lex_models_v2.types.slot_value_resolution_strategy._serialize_json(
             value["resolution_strategy"]
         )
     )
@@ -37,7 +37,7 @@ def serialize_json(value: SlotValueSelectionSetting) -> dict:
         import capo_lex_models_v2.types.slot_value_regex_filter
 
         out["regexFilter"] = (
-            capo_lex_models_v2.types.slot_value_regex_filter.serialize_json(
+            capo_lex_models_v2.types.slot_value_regex_filter._serialize_json(
                 value["regex_filter"]
             )
         )
@@ -45,20 +45,20 @@ def serialize_json(value: SlotValueSelectionSetting) -> dict:
         import capo_lex_models_v2.types.advanced_recognition_setting
 
         out["advancedRecognitionSetting"] = (
-            capo_lex_models_v2.types.advanced_recognition_setting.serialize_json(
+            capo_lex_models_v2.types.advanced_recognition_setting._serialize_json(
                 value["advanced_recognition_setting"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SlotValueSelectionSetting:
+def _deserialize_json(data: dict) -> SlotValueSelectionSetting:
     out: SlotValueSelectionSetting = {}  # type: ignore[typeddict-item]
     if data.get("resolutionStrategy") is not None:
         import capo_lex_models_v2.types.slot_value_resolution_strategy
 
         out["resolution_strategy"] = (
-            capo_lex_models_v2.types.slot_value_resolution_strategy.deserialize_json(
+            capo_lex_models_v2.types.slot_value_resolution_strategy._deserialize_json(
                 data["resolutionStrategy"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> SlotValueSelectionSetting:
         import capo_lex_models_v2.types.slot_value_regex_filter
 
         out["regex_filter"] = (
-            capo_lex_models_v2.types.slot_value_regex_filter.deserialize_json(
+            capo_lex_models_v2.types.slot_value_regex_filter._deserialize_json(
                 data["regexFilter"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> SlotValueSelectionSetting:
         import capo_lex_models_v2.types.advanced_recognition_setting
 
         out["advanced_recognition_setting"] = (
-            capo_lex_models_v2.types.advanced_recognition_setting.deserialize_json(
+            capo_lex_models_v2.types.advanced_recognition_setting._deserialize_json(
                 data["advancedRecognitionSetting"]
             )
         )

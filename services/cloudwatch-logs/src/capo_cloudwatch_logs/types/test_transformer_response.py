@@ -16,13 +16,13 @@ class TestTransformerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TestTransformerResponse:
+def _deserialize_aws_json_1_1(data: dict) -> TestTransformerResponse:
     out: TestTransformerResponse = {}  # type: ignore[typeddict-item]
     if data.get("transformedLogs") is not None:
         import capo_cloudwatch_logs.types.transformed_logs
 
         out["transformed_logs"] = (
-            capo_cloudwatch_logs.types.transformed_logs.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.transformed_logs._deserialize_aws_json_1_1(
                 data["transformedLogs"]
             )
         )

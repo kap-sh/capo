@@ -15,7 +15,7 @@ class DefaultSessionParametersMulticast(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultSessionParametersMulticast) -> dict:
+def _serialize_json(value: DefaultSessionParametersMulticast) -> dict:
     out: dict = {}
     if "dl_dr" in value:
         out["DlDr"] = value["dl_dr"]
@@ -24,7 +24,7 @@ def serialize_json(value: DefaultSessionParametersMulticast) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DefaultSessionParametersMulticast:
+def _deserialize_json(data: dict) -> DefaultSessionParametersMulticast:
     out: DefaultSessionParametersMulticast = {}  # type: ignore[typeddict-item]
     if data.get("DlDr") is not None:
         out["dl_dr"] = data["DlDr"]

@@ -12,5 +12,5 @@ CloudComponentState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> CloudComponentState:
+def _deserialize_json(data: str) -> CloudComponentState:
     return cast(CloudComponentState, data)

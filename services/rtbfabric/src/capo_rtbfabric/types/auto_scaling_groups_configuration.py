@@ -23,12 +23,12 @@ class AutoScalingGroupsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoScalingGroupsConfiguration) -> dict:
+def _serialize_json(value: AutoScalingGroupsConfiguration) -> dict:
     out: dict = {}
     import capo_rtbfabric.types.auto_scaling_group_name_list
 
     out["autoScalingGroupNames"] = (
-        capo_rtbfabric.types.auto_scaling_group_name_list.serialize_json(
+        capo_rtbfabric.types.auto_scaling_group_name_list._serialize_json(
             value["auto_scaling_group_names"]
         )
     )
@@ -37,20 +37,20 @@ def serialize_json(value: AutoScalingGroupsConfiguration) -> dict:
         import capo_rtbfabric.types.health_check_config
 
         out["healthCheckConfig"] = (
-            capo_rtbfabric.types.health_check_config.serialize_json(
+            capo_rtbfabric.types.health_check_config._serialize_json(
                 value["health_check_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AutoScalingGroupsConfiguration:
+def _deserialize_json(data: dict) -> AutoScalingGroupsConfiguration:
     out: AutoScalingGroupsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("autoScalingGroupNames") is not None:
         import capo_rtbfabric.types.auto_scaling_group_name_list
 
         out["auto_scaling_group_names"] = (
-            capo_rtbfabric.types.auto_scaling_group_name_list.deserialize_json(
+            capo_rtbfabric.types.auto_scaling_group_name_list._deserialize_json(
                 data["autoScalingGroupNames"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> AutoScalingGroupsConfiguration:
         import capo_rtbfabric.types.health_check_config
 
         out["health_check_config"] = (
-            capo_rtbfabric.types.health_check_config.deserialize_json(
+            capo_rtbfabric.types.health_check_config._deserialize_json(
                 data["healthCheckConfig"]
             )
         )

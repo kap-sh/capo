@@ -22,21 +22,21 @@ class CreateRepositoryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateRepositoryRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateRepositoryRequest) -> dict:
     out: dict = {}
     out["repositoryName"] = value["repository_name"]
     if "catalog_data" in value:
         import capo_ecr_public.types.repository_catalog_data_input
 
         out["catalogData"] = (
-            capo_ecr_public.types.repository_catalog_data_input.serialize_aws_json_1_1(
+            capo_ecr_public.types.repository_catalog_data_input._serialize_aws_json_1_1(
                 value["catalog_data"]
             )
         )
     if "tags" in value:
         import capo_ecr_public.types.tag_list
 
-        out["tags"] = capo_ecr_public.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_ecr_public.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

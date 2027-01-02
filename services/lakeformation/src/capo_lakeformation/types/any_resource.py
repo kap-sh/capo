@@ -19,21 +19,21 @@ class AnyResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnyResource) -> dict:
+def _serialize_json(value: AnyResource) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
     import capo_lakeformation.types.any_resource_supported_types
 
     out["ResourceType"] = (
-        capo_lakeformation.types.any_resource_supported_types.serialize_json(
+        capo_lakeformation.types.any_resource_supported_types._serialize_json(
             value["resource_type"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AnyResource:
+def _deserialize_json(data: dict) -> AnyResource:
     out: AnyResource = {}  # type: ignore[typeddict-item]
     if data.get("CatalogId") is not None:
         out["catalog_id"] = data["CatalogId"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> AnyResource:
         import capo_lakeformation.types.any_resource_supported_types
 
         out["resource_type"] = (
-            capo_lakeformation.types.any_resource_supported_types.deserialize_json(
+            capo_lakeformation.types.any_resource_supported_types._deserialize_json(
                 data["ResourceType"]
             )
         )

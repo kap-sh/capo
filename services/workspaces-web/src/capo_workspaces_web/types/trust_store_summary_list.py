@@ -11,12 +11,14 @@ TrustStoreSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TrustStoreSummaryList:
+def _deserialize_json(data: list) -> TrustStoreSummaryList:
     import capo_workspaces_web.types.trust_store_summary
 
     out: TrustStoreSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_workspaces_web.types.trust_store_summary.deserialize_json(item))
+        out.append(
+            capo_workspaces_web.types.trust_store_summary._deserialize_json(item)
+        )
     return out

@@ -16,14 +16,14 @@ class PropertyMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropertyMapping) -> dict:
+def _serialize_json(value: PropertyMapping) -> dict:
     out: dict = {}
     out["assetModelPropertyId"] = value["asset_model_property_id"]
     out["interfaceAssetModelPropertyId"] = value["interface_asset_model_property_id"]
     return out
 
 
-def deserialize_json(data: dict) -> PropertyMapping:
+def _deserialize_json(data: dict) -> PropertyMapping:
     out: PropertyMapping = {}  # type: ignore[typeddict-item]
     if data.get("assetModelPropertyId") is not None:
         out["asset_model_property_id"] = data["assetModelPropertyId"]

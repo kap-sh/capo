@@ -70,7 +70,7 @@ class DescribeMlflowAppResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeMlflowAppResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeMlflowAppResponse:
     out: DescribeMlflowAppResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -88,21 +88,23 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeMlflowAppResponse:
         import capo_sagemaker.types.access_control_configuration
 
         out["access_control_configuration"] = (
-            capo_sagemaker.types.access_control_configuration.deserialize_aws_json_1_1(
+            capo_sagemaker.types.access_control_configuration._deserialize_aws_json_1_1(
                 data["AccessControlConfiguration"]
             )
         )
     if data.get("Status") is not None:
         import capo_sagemaker.types.mlflow_app_status
 
-        out["status"] = capo_sagemaker.types.mlflow_app_status.deserialize_aws_json_1_1(
-            data["Status"]
+        out["status"] = (
+            capo_sagemaker.types.mlflow_app_status._deserialize_aws_json_1_1(
+                data["Status"]
+            )
         )
     if data.get("ModelRegistrationMode") is not None:
         import capo_sagemaker.types.model_registration_mode
 
         out["model_registration_mode"] = (
-            capo_sagemaker.types.model_registration_mode.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_registration_mode._deserialize_aws_json_1_1(
                 data["ModelRegistrationMode"]
             )
         )
@@ -110,7 +112,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeMlflowAppResponse:
         import capo_sagemaker.types.account_default_status
 
         out["account_default_status"] = (
-            capo_sagemaker.types.account_default_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.account_default_status._deserialize_aws_json_1_1(
                 data["AccountDefaultStatus"]
             )
         )
@@ -118,27 +120,27 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeMlflowAppResponse:
         import capo_sagemaker.types.default_domain_id_list
 
         out["default_domain_id_list"] = (
-            capo_sagemaker.types.default_domain_id_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.default_domain_id_list._deserialize_aws_json_1_1(
                 data["DefaultDomainIdList"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("CreatedBy") is not None:
         import capo_sagemaker.types.user_context
 
-        out["created_by"] = capo_sagemaker.types.user_context.deserialize_aws_json_1_1(
+        out["created_by"] = capo_sagemaker.types.user_context._deserialize_aws_json_1_1(
             data["CreatedBy"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -146,7 +148,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeMlflowAppResponse:
         import capo_sagemaker.types.user_context
 
         out["last_modified_by"] = (
-            capo_sagemaker.types.user_context.deserialize_aws_json_1_1(
+            capo_sagemaker.types.user_context._deserialize_aws_json_1_1(
                 data["LastModifiedBy"]
             )
         )
@@ -156,7 +158,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeMlflowAppResponse:
         import capo_sagemaker.types.maintenance_status
 
         out["maintenance_status"] = (
-            capo_sagemaker.types.maintenance_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.maintenance_status._deserialize_aws_json_1_1(
                 data["MaintenanceStatus"]
             )
         )

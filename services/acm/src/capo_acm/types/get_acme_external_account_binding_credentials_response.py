@@ -16,7 +16,7 @@ class GetAcmeExternalAccountBindingCredentialsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> GetAcmeExternalAccountBindingCredentialsResponse:
     out: GetAcmeExternalAccountBindingCredentialsResponse = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: GetAcmeExternalAccountBindingCredentialsResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

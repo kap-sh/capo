@@ -23,7 +23,7 @@ class TextInputEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextInputEvent) -> dict:
+def _serialize_json(value: TextInputEvent) -> dict:
     out: dict = {}
     out["text"] = value["text"]
     if "event_id" in value:
@@ -32,18 +32,18 @@ def serialize_json(value: TextInputEvent) -> dict:
     return out
 
 
-def serialize_event_json(value: TextInputEvent) -> bytes:
+def _serialize_event_json(value: TextInputEvent) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
         ":event-type": "TextInputEvent",
         ":content-type": "application/json",
     }
     payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
+    payload = json.dumps(_serialize_json(value)).encode("utf-8")
     return Message(headers=headers, payload=payload).encode()
 
 
-def redact_sensitive(value: TextInputEvent) -> dict[str, Any]:
+def _redact_sensitive(value: TextInputEvent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"

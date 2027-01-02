@@ -16,7 +16,7 @@ class UnsupportedOperationException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UnsupportedOperationException_:
+def _deserialize_aws_json_1_0(data: dict) -> UnsupportedOperationException_:
     out: UnsupportedOperationException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_0(data: dict) -> UnsupportedOperationException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UnsupportedOperationException_:
+def _deserialize_cbor(data: dict) -> UnsupportedOperationException_:
     out: UnsupportedOperationException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -54,13 +54,13 @@ class UnsupportedOperationException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_0(
+    def _from_aws_json_1_0(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "UnsupportedOperationException":
-        return cls(deserialize_aws_json_1_0(data), message, response=response)
+        return cls(_deserialize_aws_json_1_0(data), message, response=response)
 
     @classmethod
-    def from_cbor(
+    def _from_cbor(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "UnsupportedOperationException":
-        return cls(deserialize_cbor(data), message, response=response)
+        return cls(_deserialize_cbor(data), message, response=response)

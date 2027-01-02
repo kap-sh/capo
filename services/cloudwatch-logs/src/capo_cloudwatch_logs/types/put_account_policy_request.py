@@ -33,19 +33,19 @@ class PutAccountPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutAccountPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutAccountPolicyRequest) -> dict:
     out: dict = {}
     out["policyName"] = value["policy_name"]
     out["policyDocument"] = value["policy_document"]
     import capo_cloudwatch_logs.types.policy_type
 
-    out["policyType"] = capo_cloudwatch_logs.types.policy_type.serialize_aws_json_1_1(
+    out["policyType"] = capo_cloudwatch_logs.types.policy_type._serialize_aws_json_1_1(
         value["policy_type"]
     )
     if "scope" in value:
         import capo_cloudwatch_logs.types.scope
 
-        out["scope"] = capo_cloudwatch_logs.types.scope.serialize_aws_json_1_1(
+        out["scope"] = capo_cloudwatch_logs.types.scope._serialize_aws_json_1_1(
             value["scope"]
         )
     if "selection_criteria" in value:

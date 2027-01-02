@@ -11,7 +11,7 @@ ApiEndpointSchemaList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ApiEndpointSchemaList:
+def _deserialize_json(data: list) -> ApiEndpointSchemaList:
     import capo_marketplace_discovery.types.api_endpoint_schema
 
     out: ApiEndpointSchemaList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ApiEndpointSchemaList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.api_endpoint_schema.deserialize_json(item)
+            capo_marketplace_discovery.types.api_endpoint_schema._deserialize_json(item)
         )
     return out

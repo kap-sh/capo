@@ -9,12 +9,14 @@ ProjectPolicies: TypeAlias = list["capo_rekognition.types.project_policy.Project
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ProjectPolicies:
+def _deserialize_aws_json_1_1(data: list) -> ProjectPolicies:
     import capo_rekognition.types.project_policy
 
     out: ProjectPolicies = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_rekognition.types.project_policy.deserialize_aws_json_1_1(item))
+        out.append(
+            capo_rekognition.types.project_policy._deserialize_aws_json_1_1(item)
+        )
     return out

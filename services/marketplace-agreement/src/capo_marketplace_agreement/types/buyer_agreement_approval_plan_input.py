@@ -19,7 +19,7 @@ class BuyerAgreementApprovalPlanInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BuyerAgreementApprovalPlanInput) -> dict:
+def _serialize_aws_json_1_0(value: BuyerAgreementApprovalPlanInput) -> dict:
     out: dict = {}
     out["planReference"] = value["plan_reference"]
     if "requester_note" in value:
@@ -27,7 +27,7 @@ def serialize_aws_json_1_0(value: BuyerAgreementApprovalPlanInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApprovalPlanInput:
+def _deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApprovalPlanInput:
     out: BuyerAgreementApprovalPlanInput = {}  # type: ignore[typeddict-item]
     if data.get("planReference") is not None:
         out["plan_reference"] = data["planReference"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApprovalPlanInput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BuyerAgreementApprovalPlanInput) -> dict:
+def _serialize_cbor(value: BuyerAgreementApprovalPlanInput) -> dict:
     out: dict = {}
     out["planReference"] = value["plan_reference"]
     if "requester_note" in value:
@@ -47,7 +47,7 @@ def serialize_cbor(value: BuyerAgreementApprovalPlanInput) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> BuyerAgreementApprovalPlanInput:
+def _deserialize_cbor(data: dict) -> BuyerAgreementApprovalPlanInput:
     out: BuyerAgreementApprovalPlanInput = {}  # type: ignore[typeddict-item]
     if data.get("planReference") is not None:
         out["plan_reference"] = data["planReference"]
@@ -58,7 +58,7 @@ def deserialize_cbor(data: dict) -> BuyerAgreementApprovalPlanInput:
     return out
 
 
-def redact_sensitive(value: BuyerAgreementApprovalPlanInput) -> dict[str, Any]:
+def _redact_sensitive(value: BuyerAgreementApprovalPlanInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "requester_note" in value:
         out["requester_note"] = "*** Sensitive Data Redacted ***"

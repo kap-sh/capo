@@ -11,7 +11,7 @@ ListAttributeValue: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ListAttributeValue:
+def _deserialize_aws_json_1_0(data: list) -> ListAttributeValue:
     import capo_dynamodb_streams.types.attribute_value
 
     out: ListAttributeValue = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_0(data: list) -> ListAttributeValue:
         if item is None:
             continue
         out.append(
-            capo_dynamodb_streams.types.attribute_value.deserialize_aws_json_1_0(item)
+            capo_dynamodb_streams.types.attribute_value._deserialize_aws_json_1_0(item)
         )
     return out

@@ -54,7 +54,7 @@ class AppAssessmentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AppAssessmentSummary:
+def _deserialize_json(data: dict) -> AppAssessmentSummary:
     out: AppAssessmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("appArn") is not None:
         out["app_arn"] = data["appArn"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> AppAssessmentSummary:
         import capo_resiliencehub.types.assessment_status
 
         out["assessment_status"] = (
-            capo_resiliencehub.types.assessment_status.deserialize_json(
+            capo_resiliencehub.types.assessment_status._deserialize_json(
                 data["assessmentStatus"]
             )
         )
@@ -77,19 +77,19 @@ def deserialize_json(data: dict) -> AppAssessmentSummary:
     if data.get("invoker") is not None:
         import capo_resiliencehub.types.assessment_invoker
 
-        out["invoker"] = capo_resiliencehub.types.assessment_invoker.deserialize_json(
+        out["invoker"] = capo_resiliencehub.types.assessment_invoker._deserialize_json(
             data["invoker"]
         )
     if data.get("startTime") is not None:
         import capo_resiliencehub.types.time_stamp
 
-        out["start_time"] = capo_resiliencehub.types.time_stamp.deserialize_json(
+        out["start_time"] = capo_resiliencehub.types.time_stamp._deserialize_json(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_resiliencehub.types.time_stamp
 
-        out["end_time"] = capo_resiliencehub.types.time_stamp.deserialize_json(
+        out["end_time"] = capo_resiliencehub.types.time_stamp._deserialize_json(
             data["endTime"]
         )
     if data.get("message") is not None:
@@ -104,14 +104,14 @@ def deserialize_json(data: dict) -> AppAssessmentSummary:
         import capo_resiliencehub.types.compliance_status
 
         out["compliance_status"] = (
-            capo_resiliencehub.types.compliance_status.deserialize_json(
+            capo_resiliencehub.types.compliance_status._deserialize_json(
                 data["complianceStatus"]
             )
         )
     if data.get("cost") is not None:
         import capo_resiliencehub.types.cost
 
-        out["cost"] = capo_resiliencehub.types.cost.deserialize_json(data["cost"])
+        out["cost"] = capo_resiliencehub.types.cost._deserialize_json(data["cost"])
     if data.get("resiliencyScore") is not None:
         out["resiliency_score"] = float(data["resiliencyScore"])
     else:
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> AppAssessmentSummary:
     if data.get("driftStatus") is not None:
         import capo_resiliencehub.types.drift_status
 
-        out["drift_status"] = capo_resiliencehub.types.drift_status.deserialize_json(
+        out["drift_status"] = capo_resiliencehub.types.drift_status._deserialize_json(
             data["driftStatus"]
         )
     return out

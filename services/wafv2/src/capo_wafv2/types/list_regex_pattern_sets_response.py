@@ -19,7 +19,7 @@ class ListRegexPatternSetsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListRegexPatternSetsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListRegexPatternSetsResponse:
     out: ListRegexPatternSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextMarker") is not None:
         out["next_marker"] = data["NextMarker"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListRegexPatternSetsResponse:
         import capo_wafv2.types.regex_pattern_set_summaries
 
         out["regex_pattern_sets"] = (
-            capo_wafv2.types.regex_pattern_set_summaries.deserialize_aws_json_1_1(
+            capo_wafv2.types.regex_pattern_set_summaries._deserialize_aws_json_1_1(
                 data["RegexPatternSets"]
             )
         )

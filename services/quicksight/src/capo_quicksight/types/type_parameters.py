@@ -12,14 +12,14 @@ TypeParameters: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: TypeParameters) -> dict:
+def _serialize_json(input_to_serialize: TypeParameters) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> TypeParameters:
+def _deserialize_json(data: dict) -> TypeParameters:
     out: TypeParameters = {}
     for key, value in data.items():
         if value is None:

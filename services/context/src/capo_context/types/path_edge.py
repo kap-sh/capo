@@ -19,12 +19,12 @@ class PathEdge(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PathEdge:
+def _deserialize_cbor(data: dict) -> PathEdge:
     out: PathEdge = {}  # type: ignore[typeddict-item]
     if data.get("edgeId") is not None:
         import capo_context.types.edge_identifier
 
-        out["edge_id"] = capo_context.types.edge_identifier.deserialize_cbor(
+        out["edge_id"] = capo_context.types.edge_identifier._deserialize_cbor(
             data["edgeId"]
         )
     else:
@@ -32,18 +32,18 @@ def deserialize_cbor(data: dict) -> PathEdge:
     if data.get("properties") is not None:
         import capo_context.types.metadata
 
-        out["properties"] = capo_context.types.metadata.deserialize_cbor(
+        out["properties"] = capo_context.types.metadata._deserialize_cbor(
             data["properties"]
         )
     return out
 
 
-def redact_sensitive(value: PathEdge) -> dict[str, Any]:
+def _redact_sensitive(value: PathEdge) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "properties" in value:
         import capo_context.types.metadata
 
-        out["properties"] = capo_context.types.metadata.redact_sensitive(
+        out["properties"] = capo_context.types.metadata._redact_sensitive(
             value["properties"]
         )
     return out

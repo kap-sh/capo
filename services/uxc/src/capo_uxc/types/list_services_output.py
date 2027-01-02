@@ -17,12 +17,14 @@ class ListServicesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListServicesOutput:
+def _deserialize_json(data: dict) -> ListServicesOutput:
     out: ListServicesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("services") is not None:
         import capo_uxc.types.service_list
 
-        out["services"] = capo_uxc.types.service_list.deserialize_json(data["services"])
+        out["services"] = capo_uxc.types.service_list._deserialize_json(
+            data["services"]
+        )
     return out

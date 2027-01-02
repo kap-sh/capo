@@ -141,7 +141,7 @@ class GetAgentRuntimeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAgentRuntimeResponse:
+def _deserialize_json(data: dict) -> GetAgentRuntimeResponse:
     out: GetAgentRuntimeResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentRuntimeArn") is not None:
         out["agent_runtime_arn"] = data["agentRuntimeArn"]
@@ -163,7 +163,7 @@ def deserialize_json(data: dict) -> GetAgentRuntimeResponse:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -175,7 +175,7 @@ def deserialize_json(data: dict) -> GetAgentRuntimeResponse:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["last_updated_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )
@@ -193,7 +193,7 @@ def deserialize_json(data: dict) -> GetAgentRuntimeResponse:
         import capo_bedrock_agentcore_control.types.network_configuration
 
         out["network_configuration"] = (
-            capo_bedrock_agentcore_control.types.network_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.network_configuration._deserialize_json(
                 data["networkConfiguration"]
             )
         )
@@ -201,7 +201,7 @@ def deserialize_json(data: dict) -> GetAgentRuntimeResponse:
         import capo_bedrock_agentcore_control.types.agent_runtime_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.agent_runtime_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.agent_runtime_status._deserialize_json(
                 data["status"]
             )
         )
@@ -216,7 +216,7 @@ def deserialize_json(data: dict) -> GetAgentRuntimeResponse:
         import capo_bedrock_agentcore_control.types.lifecycle_configuration
 
         out["lifecycle_configuration"] = (
-            capo_bedrock_agentcore_control.types.lifecycle_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.lifecycle_configuration._deserialize_json(
                 data["lifecycleConfiguration"]
             )
         )
@@ -228,7 +228,7 @@ def deserialize_json(data: dict) -> GetAgentRuntimeResponse:
         import capo_bedrock_agentcore_control.types.runtime_hooks_configuration
 
         out["hooks_configuration"] = (
-            capo_bedrock_agentcore_control.types.runtime_hooks_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.runtime_hooks_configuration._deserialize_json(
                 data["hooksConfiguration"]
             )
         )
@@ -240,7 +240,7 @@ def deserialize_json(data: dict) -> GetAgentRuntimeResponse:
         import capo_bedrock_agentcore_control.types.workload_identity_details
 
         out["workload_identity_details"] = (
-            capo_bedrock_agentcore_control.types.workload_identity_details.deserialize_json(
+            capo_bedrock_agentcore_control.types.workload_identity_details._deserialize_json(
                 data["workloadIdentityDetails"]
             )
         )
@@ -250,7 +250,7 @@ def deserialize_json(data: dict) -> GetAgentRuntimeResponse:
         import capo_bedrock_agentcore_control.types.agent_runtime_artifact
 
         out["agent_runtime_artifact"] = (
-            capo_bedrock_agentcore_control.types.agent_runtime_artifact.deserialize_json(
+            capo_bedrock_agentcore_control.types.agent_runtime_artifact._deserialize_json(
                 data["agentRuntimeArtifact"]
             )
         )
@@ -258,7 +258,7 @@ def deserialize_json(data: dict) -> GetAgentRuntimeResponse:
         import capo_bedrock_agentcore_control.types.protocol_configuration
 
         out["protocol_configuration"] = (
-            capo_bedrock_agentcore_control.types.protocol_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.protocol_configuration._deserialize_json(
                 data["protocolConfiguration"]
             )
         )
@@ -266,7 +266,7 @@ def deserialize_json(data: dict) -> GetAgentRuntimeResponse:
         import capo_bedrock_agentcore_control.types.environment_variables_map
 
         out["environment_variables"] = (
-            capo_bedrock_agentcore_control.types.environment_variables_map.deserialize_json(
+            capo_bedrock_agentcore_control.types.environment_variables_map._deserialize_json(
                 data["environmentVariables"]
             )
         )
@@ -274,7 +274,7 @@ def deserialize_json(data: dict) -> GetAgentRuntimeResponse:
         import capo_bedrock_agentcore_control.types.authorizer_configuration
 
         out["authorizer_configuration"] = (
-            capo_bedrock_agentcore_control.types.authorizer_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.authorizer_configuration._deserialize_json(
                 data["authorizerConfiguration"]
             )
         )
@@ -282,7 +282,7 @@ def deserialize_json(data: dict) -> GetAgentRuntimeResponse:
         import capo_bedrock_agentcore_control.types.request_header_configuration
 
         out["request_header_configuration"] = (
-            capo_bedrock_agentcore_control.types.request_header_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.request_header_configuration._deserialize_json(
                 data["requestHeaderConfiguration"]
             )
         )
@@ -290,7 +290,7 @@ def deserialize_json(data: dict) -> GetAgentRuntimeResponse:
         import capo_bedrock_agentcore_control.types.runtime_metadata_configuration
 
         out["metadata_configuration"] = (
-            capo_bedrock_agentcore_control.types.runtime_metadata_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.runtime_metadata_configuration._deserialize_json(
                 data["metadataConfiguration"]
             )
         )
@@ -298,7 +298,7 @@ def deserialize_json(data: dict) -> GetAgentRuntimeResponse:
         import capo_bedrock_agentcore_control.types.filesystem_configurations
 
         out["filesystem_configurations"] = (
-            capo_bedrock_agentcore_control.types.filesystem_configurations.deserialize_json(
+            capo_bedrock_agentcore_control.types.filesystem_configurations._deserialize_json(
                 data["filesystemConfigurations"]
             )
         )
@@ -306,7 +306,7 @@ def deserialize_json(data: dict) -> GetAgentRuntimeResponse:
         import capo_bedrock_agentcore_control.types.capacity_provider_configuration
 
         out["capacity_provider_configuration"] = (
-            capo_bedrock_agentcore_control.types.capacity_provider_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.capacity_provider_configuration._deserialize_json(
                 data["capacityProviderConfiguration"]
             )
         )
@@ -316,7 +316,7 @@ def deserialize_json(data: dict) -> GetAgentRuntimeResponse:
         import capo_bedrock_agentcore_control.types.allowed_ports
 
         out["allowed_ports"] = (
-            capo_bedrock_agentcore_control.types.allowed_ports.deserialize_json(
+            capo_bedrock_agentcore_control.types.allowed_ports._deserialize_json(
                 data["allowedPorts"]
             )
         )
@@ -324,7 +324,7 @@ def deserialize_json(data: dict) -> GetAgentRuntimeResponse:
         import capo_bedrock_agentcore_control.types.resource_configurations
 
         out["resource_configurations"] = (
-            capo_bedrock_agentcore_control.types.resource_configurations.deserialize_json(
+            capo_bedrock_agentcore_control.types.resource_configurations._deserialize_json(
                 data["resourceConfigurations"]
             )
         )
@@ -332,7 +332,7 @@ def deserialize_json(data: dict) -> GetAgentRuntimeResponse:
         import capo_bedrock_agentcore_control.types.cpu_configurations
 
         out["cpu_configurations"] = (
-            capo_bedrock_agentcore_control.types.cpu_configurations.deserialize_json(
+            capo_bedrock_agentcore_control.types.cpu_configurations._deserialize_json(
                 data["cpuConfigurations"]
             )
         )
@@ -340,14 +340,14 @@ def deserialize_json(data: dict) -> GetAgentRuntimeResponse:
         import capo_bedrock_agentcore_control.types.agent_runtime_quarantine_status
 
         out["quarantine_status"] = (
-            capo_bedrock_agentcore_control.types.agent_runtime_quarantine_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.agent_runtime_quarantine_status._deserialize_json(
                 data["quarantineStatus"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetAgentRuntimeResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetAgentRuntimeResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

@@ -8,6 +8,6 @@ class UpdateCoreDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateCoreDefinitionResponse:
+def _deserialize_json(data: dict) -> UpdateCoreDefinitionResponse:
     out: UpdateCoreDefinitionResponse = {}  # type: ignore[typeddict-item]
     return out

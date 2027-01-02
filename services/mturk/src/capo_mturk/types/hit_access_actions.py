@@ -10,9 +10,9 @@ HITAccessActions: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HITAccessActions) -> str:
+def _serialize_aws_json_1_1(value: HITAccessActions) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> HITAccessActions:
+def _deserialize_aws_json_1_1(data: str) -> HITAccessActions:
     return cast(HITAccessActions, data)

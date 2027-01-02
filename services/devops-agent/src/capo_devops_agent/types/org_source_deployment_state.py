@@ -22,14 +22,14 @@ class OrgSourceDeploymentState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrgSourceDeploymentState) -> dict:
+def _serialize_json(value: OrgSourceDeploymentState) -> dict:
     out: dict = {}
     if "deployed_account_count" in value:
         out["deployedAccountCount"] = value["deployed_account_count"]
     if "issues" in value:
         import capo_devops_agent.types.org_source_issue_list
 
-        out["issues"] = capo_devops_agent.types.org_source_issue_list.serialize_json(
+        out["issues"] = capo_devops_agent.types.org_source_issue_list._serialize_json(
             value["issues"]
         )
     if "last_evaluated_at" in value:
@@ -41,14 +41,14 @@ def serialize_json(value: OrgSourceDeploymentState) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OrgSourceDeploymentState:
+def _deserialize_json(data: dict) -> OrgSourceDeploymentState:
     out: OrgSourceDeploymentState = {}  # type: ignore[typeddict-item]
     if data.get("deployedAccountCount") is not None:
         out["deployed_account_count"] = data["deployedAccountCount"]
     if data.get("issues") is not None:
         import capo_devops_agent.types.org_source_issue_list
 
-        out["issues"] = capo_devops_agent.types.org_source_issue_list.deserialize_json(
+        out["issues"] = capo_devops_agent.types.org_source_issue_list._deserialize_json(
             data["issues"]
         )
     if data.get("lastEvaluatedAt") is not None:
@@ -60,12 +60,12 @@ def deserialize_json(data: dict) -> OrgSourceDeploymentState:
     return out
 
 
-def redact_sensitive(value: OrgSourceDeploymentState) -> dict[str, Any]:
+def _redact_sensitive(value: OrgSourceDeploymentState) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "issues" in value:
         import capo_devops_agent.types.org_source_issue_list
 
-        out["issues"] = capo_devops_agent.types.org_source_issue_list.redact_sensitive(
+        out["issues"] = capo_devops_agent.types.org_source_issue_list._redact_sensitive(
             value["issues"]
         )
     return out

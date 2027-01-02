@@ -9,9 +9,9 @@ AppNetworkAccessType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AppNetworkAccessType) -> str:
+def _serialize_aws_json_1_1(value: AppNetworkAccessType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AppNetworkAccessType:
+def _deserialize_aws_json_1_1(data: str) -> AppNetworkAccessType:
     return cast(AppNetworkAccessType, data)

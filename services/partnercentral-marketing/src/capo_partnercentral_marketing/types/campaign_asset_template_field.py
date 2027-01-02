@@ -46,7 +46,7 @@ class CampaignAssetTemplateField(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CampaignAssetTemplateField:
+def _deserialize_cbor(data: dict) -> CampaignAssetTemplateField:
     out: CampaignAssetTemplateField = {}  # type: ignore[typeddict-item]
     if data.get("FieldId") is not None:
         out["field_id"] = data["FieldId"]
@@ -60,7 +60,7 @@ def deserialize_cbor(data: dict) -> CampaignAssetTemplateField:
         import capo_partnercentral_marketing.types.template_field_section
 
         out["section"] = (
-            capo_partnercentral_marketing.types.template_field_section.deserialize_cbor(
+            capo_partnercentral_marketing.types.template_field_section._deserialize_cbor(
                 data["Section"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_cbor(data: dict) -> CampaignAssetTemplateField:
     if data.get("Type") is not None:
         import capo_partnercentral_marketing.types.field_type
 
-        out["type"] = capo_partnercentral_marketing.types.field_type.deserialize_cbor(
+        out["type"] = capo_partnercentral_marketing.types.field_type._deserialize_cbor(
             data["Type"]
         )
     else:
@@ -80,7 +80,7 @@ def deserialize_cbor(data: dict) -> CampaignAssetTemplateField:
         import capo_partnercentral_marketing.types.campaign_setting
 
         out["campaign_setting"] = (
-            capo_partnercentral_marketing.types.campaign_setting.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_setting._deserialize_cbor(
                 data["CampaignSetting"]
             )
         )
@@ -88,19 +88,19 @@ def deserialize_cbor(data: dict) -> CampaignAssetTemplateField:
         import capo_partnercentral_marketing.types.partner_profile_field
 
         out["partner_profile_field"] = (
-            capo_partnercentral_marketing.types.partner_profile_field.deserialize_cbor(
+            capo_partnercentral_marketing.types.partner_profile_field._deserialize_cbor(
                 data["PartnerProfileField"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CampaignAssetTemplateField) -> dict[str, Any]:
+def _redact_sensitive(value: CampaignAssetTemplateField) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "type" in value:
         import capo_partnercentral_marketing.types.field_type
 
-        out["type"] = capo_partnercentral_marketing.types.field_type.redact_sensitive(
+        out["type"] = capo_partnercentral_marketing.types.field_type._redact_sensitive(
             value["type"]
         )
     return out

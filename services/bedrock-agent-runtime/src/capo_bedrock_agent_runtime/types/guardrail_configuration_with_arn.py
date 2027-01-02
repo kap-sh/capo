@@ -19,7 +19,7 @@ class GuardrailConfigurationWithArn(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailConfigurationWithArn) -> dict:
+def _serialize_json(value: GuardrailConfigurationWithArn) -> dict:
     out: dict = {}
     out["guardrailIdentifier"] = value["guardrail_identifier"]
     out["guardrailVersion"] = value["guardrail_version"]

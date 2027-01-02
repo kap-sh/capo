@@ -21,18 +21,18 @@ class RoutePassThroughPlace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RoutePassThroughPlace:
+def _deserialize_json(data: dict) -> RoutePassThroughPlace:
     out: RoutePassThroughPlace = {}  # type: ignore[typeddict-item]
     if data.get("OriginalPosition") is not None:
         import capo_geo_routes.types.position23
 
-        out["original_position"] = capo_geo_routes.types.position23.deserialize_json(
+        out["original_position"] = capo_geo_routes.types.position23._deserialize_json(
             data["OriginalPosition"]
         )
     if data.get("Position") is not None:
         import capo_geo_routes.types.position23
 
-        out["position"] = capo_geo_routes.types.position23.deserialize_json(
+        out["position"] = capo_geo_routes.types.position23._deserialize_json(
             data["Position"]
         )
     else:
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> RoutePassThroughPlace:
     return out
 
 
-def redact_sensitive(value: RoutePassThroughPlace) -> dict[str, Any]:
+def _redact_sensitive(value: RoutePassThroughPlace) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "original_position" in value:
         out["original_position"] = "*** Sensitive Data Redacted ***"

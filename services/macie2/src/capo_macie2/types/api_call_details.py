@@ -21,7 +21,7 @@ class ApiCallDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApiCallDetails:
+def _deserialize_json(data: dict) -> ApiCallDetails:
     out: ApiCallDetails = {}  # type: ignore[typeddict-item]
     if data.get("api") is not None:
         out["api"] = data["api"]
@@ -30,13 +30,13 @@ def deserialize_json(data: dict) -> ApiCallDetails:
     if data.get("firstSeen") is not None:
         import capo_macie2.types.__timestamp_iso8601
 
-        out["first_seen"] = capo_macie2.types.__timestamp_iso8601.deserialize_json(
+        out["first_seen"] = capo_macie2.types.__timestamp_iso8601._deserialize_json(
             data["firstSeen"]
         )
     if data.get("lastSeen") is not None:
         import capo_macie2.types.__timestamp_iso8601
 
-        out["last_seen"] = capo_macie2.types.__timestamp_iso8601.deserialize_json(
+        out["last_seen"] = capo_macie2.types.__timestamp_iso8601._deserialize_json(
             data["lastSeen"]
         )
     return out

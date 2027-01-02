@@ -14,7 +14,7 @@ class UpdateProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateProfileResponse:
+def _deserialize_json(data: dict) -> UpdateProfileResponse:
     out: UpdateProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProfileId") is not None:
         out["profile_id"] = data["ProfileId"]

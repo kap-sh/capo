@@ -24,7 +24,7 @@ Entity: TypeAlias = EntityNodeIdMember | EntityEdgeIdMember | UnknownUnionMember
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Entity) -> dict:
+def _serialize_cbor(value: Entity) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Entity: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,20 +35,22 @@ def serialize_cbor(value: Entity) -> dict:
         import capo_context.types.edge_identifier
 
         return {
-            "edgeId": capo_context.types.edge_identifier.serialize_cbor(value["edgeId"])
+            "edgeId": capo_context.types.edge_identifier._serialize_cbor(
+                value["edgeId"]
+            )
         }
     else:
         raise SerializationError("Entity: no variant present")
 
 
-def deserialize_cbor(data: dict) -> Entity:
+def _deserialize_cbor(data: dict) -> Entity:
     if data.get("nodeId") is not None:
         return {"nodeId": data["nodeId"]}
     elif data.get("edgeId") is not None:
         import capo_context.types.edge_identifier
 
         return {
-            "edgeId": capo_context.types.edge_identifier.deserialize_cbor(
+            "edgeId": capo_context.types.edge_identifier._deserialize_cbor(
                 data["edgeId"]
             )
         }

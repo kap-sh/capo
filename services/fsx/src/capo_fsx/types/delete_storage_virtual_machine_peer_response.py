@@ -21,7 +21,7 @@ class DeleteStorageVirtualMachinePeerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteStorageVirtualMachinePeerResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteStorageVirtualMachinePeerResponse:
     out: DeleteStorageVirtualMachinePeerResponse = {}  # type: ignore[typeddict-item]
     if data.get("StorageVirtualMachinePeerId") is not None:
         out["storage_virtual_machine_peer_id"] = data["StorageVirtualMachinePeerId"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteStorageVirtualMachinePeerRespo
         import capo_fsx.types.storage_virtual_machine_peer_lifecycle
 
         out["lifecycle"] = (
-            capo_fsx.types.storage_virtual_machine_peer_lifecycle.deserialize_aws_json_1_1(
+            capo_fsx.types.storage_virtual_machine_peer_lifecycle._deserialize_aws_json_1_1(
                 data["Lifecycle"]
             )
         )

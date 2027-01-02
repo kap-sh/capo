@@ -28,7 +28,7 @@ class GetContactResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetContactResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetContactResult:
     out: GetContactResult = {}  # type: ignore[typeddict-item]
     if data.get("ContactArn") is not None:
         out["contact_arn"] = data["ContactArn"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetContactResult:
     if data.get("Type") is not None:
         import capo_ssm_contacts.types.contact_type
 
-        out["type"] = capo_ssm_contacts.types.contact_type.deserialize_aws_json_1_1(
+        out["type"] = capo_ssm_contacts.types.contact_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     else:
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetContactResult:
     if data.get("Plan") is not None:
         import capo_ssm_contacts.types.plan
 
-        out["plan"] = capo_ssm_contacts.types.plan.deserialize_aws_json_1_1(
+        out["plan"] = capo_ssm_contacts.types.plan._deserialize_aws_json_1_1(
             data["Plan"]
         )
     else:

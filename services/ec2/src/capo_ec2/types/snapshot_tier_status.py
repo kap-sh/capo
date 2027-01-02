@@ -54,7 +54,7 @@ class SnapshotTierStatus(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SnapshotTierStatus:
+def _deserialize_ec2_query(el: Element) -> SnapshotTierStatus:
     out: SnapshotTierStatus = {}  # type: ignore[typeddict-item]
     child_snapshot_id = el.find("snapshotId")
     if child_snapshot_id is not None:
@@ -66,7 +66,7 @@ def deserialize_ec2_query(el: Element) -> SnapshotTierStatus:
     if child_status is not None:
         import capo_ec2.types.snapshot_state
 
-        out["status"] = capo_ec2.types.snapshot_state.deserialize_ec2_query(
+        out["status"] = capo_ec2.types.snapshot_state._deserialize_ec2_query(
             child_status
         )
     child_owner_id = el.find("ownerId")
@@ -76,12 +76,12 @@ def deserialize_ec2_query(el: Element) -> SnapshotTierStatus:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_storage_tier = el.find("storageTier")
     if child_storage_tier is not None:
         import capo_ec2.types.storage_tier
 
-        out["storage_tier"] = capo_ec2.types.storage_tier.deserialize_ec2_query(
+        out["storage_tier"] = capo_ec2.types.storage_tier._deserialize_ec2_query(
             child_storage_tier
         )
     child_last_tiering_start_time = el.find("lastTieringStartTime")
@@ -89,7 +89,7 @@ def deserialize_ec2_query(el: Element) -> SnapshotTierStatus:
         import capo_ec2.types.millisecond_date_time
 
         out["last_tiering_start_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_last_tiering_start_time
             )
         )
@@ -101,7 +101,7 @@ def deserialize_ec2_query(el: Element) -> SnapshotTierStatus:
         import capo_ec2.types.tiering_operation_status
 
         out["last_tiering_operation_status"] = (
-            capo_ec2.types.tiering_operation_status.deserialize_ec2_query(
+            capo_ec2.types.tiering_operation_status._deserialize_ec2_query(
                 child_last_tiering_operation_status
             )
         )
@@ -117,7 +117,7 @@ def deserialize_ec2_query(el: Element) -> SnapshotTierStatus:
         import capo_ec2.types.millisecond_date_time
 
         out["archival_complete_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_archival_complete_time
             )
         )
@@ -126,7 +126,7 @@ def deserialize_ec2_query(el: Element) -> SnapshotTierStatus:
         import capo_ec2.types.millisecond_date_time
 
         out["restore_expiry_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_restore_expiry_time
             )
         )

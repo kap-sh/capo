@@ -17,14 +17,14 @@ class LoadPermissionRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: LoadPermissionRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "group" in value:
         import capo_ec2.types.permission_group
 
-        capo_ec2.types.permission_group.serialize_ec2_query(
+        capo_ec2.types.permission_group._serialize_ec2_query(
             value["group"], pairs, f"{key_prefix}Group"
         )
     if "user_id" in value:

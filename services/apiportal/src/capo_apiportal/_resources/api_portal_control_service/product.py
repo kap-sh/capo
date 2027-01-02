@@ -96,7 +96,7 @@ class Product:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateProduct")
         )
         input_: capo_apiportal.types.create_product_request.CreateProductRequest = {
@@ -154,7 +154,7 @@ class Product:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetProduct")
         )
         input_: capo_apiportal.types.get_product_request.GetProductRequest = {
@@ -218,7 +218,7 @@ class Product:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateProduct")
         )
         input_: capo_apiportal.types.update_product_request.UpdateProductRequest = {
@@ -272,7 +272,7 @@ class Product:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteProduct")
         )
         input_: capo_apiportal.types.delete_product_request.DeleteProductRequest = {
@@ -329,7 +329,7 @@ class Product:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListProducts")
         )
         input_: capo_apiportal.types.list_products_request.ListProductsRequest = {}
@@ -384,7 +384,7 @@ class Product:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateManagedApis")
         )
         input_: capo_apiportal.types.associate_managed_apis_request.AssociateManagedApisRequest = {
@@ -434,7 +434,7 @@ class Product:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateManagedApis")
         )
         input_: capo_apiportal.types.disassociate_managed_apis_request.DisassociateManagedApisRequest = {
@@ -497,7 +497,7 @@ class AsyncProduct:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateProduct")
         )
         input_: capo_apiportal.types.create_product_request.CreateProductRequest = {
@@ -556,7 +556,7 @@ class AsyncProduct:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetProduct")
         )
         input_: capo_apiportal.types.get_product_request.GetProductRequest = {
@@ -621,7 +621,7 @@ class AsyncProduct:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateProduct")
         )
         input_: capo_apiportal.types.update_product_request.UpdateProductRequest = {
@@ -676,7 +676,7 @@ class AsyncProduct:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteProduct")
         )
         input_: capo_apiportal.types.delete_product_request.DeleteProductRequest = {
@@ -734,7 +734,7 @@ class AsyncProduct:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListProducts")
         )
         input_: capo_apiportal.types.list_products_request.ListProductsRequest = {}
@@ -790,7 +790,7 @@ class AsyncProduct:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateManagedApis")
         )
         input_: capo_apiportal.types.associate_managed_apis_request.AssociateManagedApisRequest = {
@@ -841,7 +841,7 @@ class AsyncProduct:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateManagedApis")
         )
         input_: capo_apiportal.types.disassociate_managed_apis_request.DisassociateManagedApisRequest = {

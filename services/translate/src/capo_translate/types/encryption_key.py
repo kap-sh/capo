@@ -17,24 +17,26 @@ class EncryptionKey(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EncryptionKey) -> dict:
+def _serialize_aws_json_1_1(value: EncryptionKey) -> dict:
     out: dict = {}
     import capo_translate.types.encryption_key_type
 
-    out["Type"] = capo_translate.types.encryption_key_type.serialize_aws_json_1_1(
+    out["Type"] = capo_translate.types.encryption_key_type._serialize_aws_json_1_1(
         value["type"]
     )
     out["Id"] = value["id"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EncryptionKey:
+def _deserialize_aws_json_1_1(data: dict) -> EncryptionKey:
     out: EncryptionKey = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_translate.types.encryption_key_type
 
-        out["type"] = capo_translate.types.encryption_key_type.deserialize_aws_json_1_1(
-            data["Type"]
+        out["type"] = (
+            capo_translate.types.encryption_key_type._deserialize_aws_json_1_1(
+                data["Type"]
+            )
         )
     else:
         import typing
@@ -50,21 +52,23 @@ def deserialize_aws_json_1_1(data: dict) -> EncryptionKey:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EncryptionKey) -> dict:
+def _serialize_cbor(value: EncryptionKey) -> dict:
     out: dict = {}
     import capo_translate.types.encryption_key_type
 
-    out["Type"] = capo_translate.types.encryption_key_type.serialize_cbor(value["type"])
+    out["Type"] = capo_translate.types.encryption_key_type._serialize_cbor(
+        value["type"]
+    )
     out["Id"] = value["id"]
     return out
 
 
-def deserialize_cbor(data: dict) -> EncryptionKey:
+def _deserialize_cbor(data: dict) -> EncryptionKey:
     out: EncryptionKey = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_translate.types.encryption_key_type
 
-        out["type"] = capo_translate.types.encryption_key_type.deserialize_cbor(
+        out["type"] = capo_translate.types.encryption_key_type._deserialize_cbor(
             data["Type"]
         )
     else:

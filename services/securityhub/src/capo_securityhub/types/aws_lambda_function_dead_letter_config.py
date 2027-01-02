@@ -14,14 +14,14 @@ class AwsLambdaFunctionDeadLetterConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsLambdaFunctionDeadLetterConfig) -> dict:
+def _serialize_json(value: AwsLambdaFunctionDeadLetterConfig) -> dict:
     out: dict = {}
     if "target_arn" in value:
         out["TargetArn"] = value["target_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsLambdaFunctionDeadLetterConfig:
+def _deserialize_json(data: dict) -> AwsLambdaFunctionDeadLetterConfig:
     out: AwsLambdaFunctionDeadLetterConfig = {}  # type: ignore[typeddict-item]
     if data.get("TargetArn") is not None:
         out["target_arn"] = data["TargetArn"]

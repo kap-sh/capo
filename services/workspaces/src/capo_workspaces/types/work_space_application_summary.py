@@ -21,7 +21,7 @@ class WorkSpaceApplicationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> WorkSpaceApplicationSummary:
+def _deserialize_aws_json_1_1(data: dict) -> WorkSpaceApplicationSummary:
     out: WorkSpaceApplicationSummary = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:
         out["application_id"] = data["ApplicationId"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkSpaceApplicationSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> WorkSpaceApplicationSummary:
+def _deserialize_cbor(data: dict) -> WorkSpaceApplicationSummary:
     out: WorkSpaceApplicationSummary = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:
         out["application_id"] = data["ApplicationId"]

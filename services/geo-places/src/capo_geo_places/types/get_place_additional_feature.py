@@ -13,5 +13,5 @@ GetPlaceAdditionalFeature: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPlaceAdditionalFeature) -> str:
+def _serialize_json(value: GetPlaceAdditionalFeature) -> str:
     return value

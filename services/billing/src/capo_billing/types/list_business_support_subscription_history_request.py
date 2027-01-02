@@ -30,7 +30,7 @@ class ListBusinessSupportSubscriptionHistoryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
+def _serialize_aws_json_1_0(
     value: ListBusinessSupportSubscriptionHistoryRequest,
 ) -> dict:
     out: dict = {}
@@ -41,13 +41,15 @@ def serialize_aws_json_1_0(
     if "start_date" in value:
         import capo_billing.types._prelude.timestamp
 
-        out["startDate"] = capo_billing.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["start_date"]
+        out["startDate"] = (
+            capo_billing.types._prelude.timestamp._serialize_aws_json_1_0(
+                value["start_date"]
+            )
         )
     if "end_date" in value:
         import capo_billing.types._prelude.timestamp
 
-        out["endDate"] = capo_billing.types._prelude.timestamp.serialize_aws_json_1_0(
+        out["endDate"] = capo_billing.types._prelude.timestamp._serialize_aws_json_1_0(
             value["end_date"]
         )
     if "max_results" in value:

@@ -21,7 +21,7 @@ class DescribeDirectConnectGatewayAssociationProposalsResult(TypedDict, closed=T
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeDirectConnectGatewayAssociationProposalsResult:
     out: DescribeDirectConnectGatewayAssociationProposalsResult = {}  # type: ignore[typeddict-item]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(
         import capo_direct_connect.types.direct_connect_gateway_association_proposal_list
 
         out["direct_connect_gateway_association_proposals"] = (
-            capo_direct_connect.types.direct_connect_gateway_association_proposal_list.deserialize_aws_json_1_1(
+            capo_direct_connect.types.direct_connect_gateway_association_proposal_list._deserialize_aws_json_1_1(
                 data["directConnectGatewayAssociationProposals"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(
+def _deserialize_cbor(
     data: dict,
 ) -> DescribeDirectConnectGatewayAssociationProposalsResult:
     out: DescribeDirectConnectGatewayAssociationProposalsResult = {}  # type: ignore[typeddict-item]
@@ -47,7 +47,7 @@ def deserialize_cbor(
         import capo_direct_connect.types.direct_connect_gateway_association_proposal_list
 
         out["direct_connect_gateway_association_proposals"] = (
-            capo_direct_connect.types.direct_connect_gateway_association_proposal_list.deserialize_cbor(
+            capo_direct_connect.types.direct_connect_gateway_association_proposal_list._deserialize_cbor(
                 data["directConnectGatewayAssociationProposals"]
             )
         )

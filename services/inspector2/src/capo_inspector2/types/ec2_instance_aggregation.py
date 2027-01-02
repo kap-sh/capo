@@ -31,32 +31,32 @@ class Ec2InstanceAggregation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ec2InstanceAggregation) -> dict:
+def _serialize_json(value: Ec2InstanceAggregation) -> dict:
     out: dict = {}
     if "amis" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["amis"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["amis"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["amis"]
         )
     if "operating_systems" in value:
         import capo_inspector2.types.string_filter_list
 
         out["operatingSystems"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["operating_systems"]
             )
         )
     if "instance_ids" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["instanceIds"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["instanceIds"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["instance_ids"]
         )
     if "instance_tags" in value:
         import capo_inspector2.types.map_filter_list
 
-        out["instanceTags"] = capo_inspector2.types.map_filter_list.serialize_json(
+        out["instanceTags"] = capo_inspector2.types.map_filter_list._serialize_json(
             value["instance_tags"]
         )
     if "sort_order" in value:

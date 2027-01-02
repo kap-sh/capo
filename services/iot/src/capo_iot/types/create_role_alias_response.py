@@ -17,7 +17,7 @@ class CreateRoleAliasResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateRoleAliasResponse:
+def _deserialize_json(data: dict) -> CreateRoleAliasResponse:
     out: CreateRoleAliasResponse = {}  # type: ignore[typeddict-item]
     if data.get("roleAlias") is not None:
         out["role_alias"] = data["roleAlias"]

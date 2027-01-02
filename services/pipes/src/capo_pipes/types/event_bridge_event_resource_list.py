@@ -11,9 +11,9 @@ EventBridgeEventResourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventBridgeEventResourceList) -> list:
+def _serialize_json(value: EventBridgeEventResourceList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> EventBridgeEventResourceList:
+def _deserialize_json(data: list) -> EventBridgeEventResourceList:
     return [item for item in data if item is not None]

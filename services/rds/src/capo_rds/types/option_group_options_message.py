@@ -20,14 +20,14 @@ class OptionGroupOptionsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> OptionGroupOptionsMessage:
+def _deserialize_query(el: Element) -> OptionGroupOptionsMessage:
     out: OptionGroupOptionsMessage = {}  # type: ignore[typeddict-item]
     child_option_group_options = el.find("OptionGroupOptions")
     if child_option_group_options is not None:
         import capo_rds.types.option_group_options_list
 
         out["option_group_options"] = (
-            capo_rds.types.option_group_options_list.deserialize_query(
+            capo_rds.types.option_group_options_list._deserialize_query(
                 child_option_group_options
             )
         )

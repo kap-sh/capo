@@ -14,14 +14,14 @@ class VectorConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VectorConfig) -> dict:
+def _serialize_aws_json_1_1(value: VectorConfig) -> dict:
     out: dict = {}
     if "dimension" in value:
         out["Dimension"] = value["dimension"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> VectorConfig:
+def _deserialize_aws_json_1_1(data: dict) -> VectorConfig:
     out: VectorConfig = {}  # type: ignore[typeddict-item]
     if data.get("Dimension") is not None:
         out["dimension"] = data["Dimension"]

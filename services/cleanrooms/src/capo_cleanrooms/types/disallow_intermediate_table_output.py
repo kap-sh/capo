@@ -8,6 +8,6 @@ class DisallowIntermediateTableOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisallowIntermediateTableOutput:
+def _deserialize_json(data: dict) -> DisallowIntermediateTableOutput:
     out: DisallowIntermediateTableOutput = {}  # type: ignore[typeddict-item]
     return out

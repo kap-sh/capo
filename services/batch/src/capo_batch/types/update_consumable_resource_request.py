@@ -24,7 +24,7 @@ class UpdateConsumableResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConsumableResourceRequest) -> dict:
+def _serialize_json(value: UpdateConsumableResourceRequest) -> dict:
     out: dict = {}
     if "consumable_resource" in value:
         out["consumableResource"] = value["consumable_resource"]

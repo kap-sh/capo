@@ -10,9 +10,9 @@ H264ForceFieldPictures: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H264ForceFieldPictures) -> str:
+def _serialize_json(value: H264ForceFieldPictures) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H264ForceFieldPictures:
+def _deserialize_json(data: str) -> H264ForceFieldPictures:
     return cast(H264ForceFieldPictures, data)

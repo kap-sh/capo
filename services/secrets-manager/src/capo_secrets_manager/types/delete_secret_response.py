@@ -22,7 +22,7 @@ class DeleteSecretResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteSecretResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteSecretResponse:
     out: DeleteSecretResponse = {}  # type: ignore[typeddict-item]
     if data.get("ARN") is not None:
         out["arn"] = data["ARN"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteSecretResponse:
         import capo_secrets_manager.types.deletion_date_type
 
         out["deletion_date"] = (
-            capo_secrets_manager.types.deletion_date_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.deletion_date_type._deserialize_aws_json_1_1(
                 data["DeletionDate"]
             )
         )

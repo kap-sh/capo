@@ -69,7 +69,7 @@ class CreateFlowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFlowRequest) -> dict:
+def _serialize_json(value: CreateFlowRequest) -> dict:
     out: dict = {}
     if "availability_zone" in value:
         out["availabilityZone"] = value["availability_zone"]
@@ -77,7 +77,7 @@ def serialize_json(value: CreateFlowRequest) -> dict:
         import capo_mediaconnect.types.__list_of_grant_entitlement_request
 
         out["entitlements"] = (
-            capo_mediaconnect.types.__list_of_grant_entitlement_request.serialize_json(
+            capo_mediaconnect.types.__list_of_grant_entitlement_request._serialize_json(
                 value["entitlements"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_json(value: CreateFlowRequest) -> dict:
         import capo_mediaconnect.types.__list_of_add_media_stream_request
 
         out["mediaStreams"] = (
-            capo_mediaconnect.types.__list_of_add_media_stream_request.serialize_json(
+            capo_mediaconnect.types.__list_of_add_media_stream_request._serialize_json(
                 value["media_streams"]
             )
         )
@@ -95,21 +95,21 @@ def serialize_json(value: CreateFlowRequest) -> dict:
         import capo_mediaconnect.types.__list_of_add_output_request
 
         out["outputs"] = (
-            capo_mediaconnect.types.__list_of_add_output_request.serialize_json(
+            capo_mediaconnect.types.__list_of_add_output_request._serialize_json(
                 value["outputs"]
             )
         )
     if "source" in value:
         import capo_mediaconnect.types.set_source_request
 
-        out["source"] = capo_mediaconnect.types.set_source_request.serialize_json(
+        out["source"] = capo_mediaconnect.types.set_source_request._serialize_json(
             value["source"]
         )
     if "source_failover_config" in value:
         import capo_mediaconnect.types.failover_config
 
         out["sourceFailoverConfig"] = (
-            capo_mediaconnect.types.failover_config.serialize_json(
+            capo_mediaconnect.types.failover_config._serialize_json(
                 value["source_failover_config"]
             )
         )
@@ -117,7 +117,7 @@ def serialize_json(value: CreateFlowRequest) -> dict:
         import capo_mediaconnect.types.__list_of_set_source_request
 
         out["sources"] = (
-            capo_mediaconnect.types.__list_of_set_source_request.serialize_json(
+            capo_mediaconnect.types.__list_of_set_source_request._serialize_json(
                 value["sources"]
             )
         )
@@ -125,46 +125,46 @@ def serialize_json(value: CreateFlowRequest) -> dict:
         import capo_mediaconnect.types.__list_of_vpc_interface_request
 
         out["vpcInterfaces"] = (
-            capo_mediaconnect.types.__list_of_vpc_interface_request.serialize_json(
+            capo_mediaconnect.types.__list_of_vpc_interface_request._serialize_json(
                 value["vpc_interfaces"]
             )
         )
     if "maintenance" in value:
         import capo_mediaconnect.types.add_maintenance
 
-        out["maintenance"] = capo_mediaconnect.types.add_maintenance.serialize_json(
+        out["maintenance"] = capo_mediaconnect.types.add_maintenance._serialize_json(
             value["maintenance"]
         )
     if "source_monitoring_config" in value:
         import capo_mediaconnect.types.monitoring_config
 
         out["sourceMonitoringConfig"] = (
-            capo_mediaconnect.types.monitoring_config.serialize_json(
+            capo_mediaconnect.types.monitoring_config._serialize_json(
                 value["source_monitoring_config"]
             )
         )
     if "flow_size" in value:
         import capo_mediaconnect.types.flow_size
 
-        out["flowSize"] = capo_mediaconnect.types.flow_size.serialize_json(
+        out["flowSize"] = capo_mediaconnect.types.flow_size._serialize_json(
             value["flow_size"]
         )
     if "ndi_config" in value:
         import capo_mediaconnect.types.ndi_config
 
-        out["ndiConfig"] = capo_mediaconnect.types.ndi_config.serialize_json(
+        out["ndiConfig"] = capo_mediaconnect.types.ndi_config._serialize_json(
             value["ndi_config"]
         )
     if "encoding_config" in value:
         import capo_mediaconnect.types.encoding_config
 
-        out["encodingConfig"] = capo_mediaconnect.types.encoding_config.serialize_json(
+        out["encodingConfig"] = capo_mediaconnect.types.encoding_config._serialize_json(
             value["encoding_config"]
         )
     if "flow_tags" in value:
         import capo_mediaconnect.types.__map_of_string
 
-        out["flowTags"] = capo_mediaconnect.types.__map_of_string.serialize_json(
+        out["flowTags"] = capo_mediaconnect.types.__map_of_string._serialize_json(
             value["flow_tags"]
         )
     return out

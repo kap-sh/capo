@@ -16,26 +16,26 @@ class VisualMessages(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VisualMessages) -> dict:
+def _serialize_json(value: VisualMessages) -> dict:
     out: dict = {}
     if "no_data_message" in value:
         import capo_quicksight.types.visual_message_configuration
 
         out["NoDataMessage"] = (
-            capo_quicksight.types.visual_message_configuration.serialize_json(
+            capo_quicksight.types.visual_message_configuration._serialize_json(
                 value["no_data_message"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VisualMessages:
+def _deserialize_json(data: dict) -> VisualMessages:
     out: VisualMessages = {}  # type: ignore[typeddict-item]
     if data.get("NoDataMessage") is not None:
         import capo_quicksight.types.visual_message_configuration
 
         out["no_data_message"] = (
-            capo_quicksight.types.visual_message_configuration.deserialize_json(
+            capo_quicksight.types.visual_message_configuration._deserialize_json(
                 data["NoDataMessage"]
             )
         )

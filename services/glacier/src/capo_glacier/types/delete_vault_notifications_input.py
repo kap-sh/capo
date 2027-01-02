@@ -16,6 +16,6 @@ class DeleteVaultNotificationsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteVaultNotificationsInput) -> dict:
+def _serialize_json(value: DeleteVaultNotificationsInput) -> dict:
     out: dict = {}
     return out

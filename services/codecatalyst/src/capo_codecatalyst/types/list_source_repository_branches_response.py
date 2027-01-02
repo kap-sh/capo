@@ -16,7 +16,7 @@ class ListSourceRepositoryBranchesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSourceRepositoryBranchesResponse:
+def _deserialize_json(data: dict) -> ListSourceRepositoryBranchesResponse:
     out: ListSourceRepositoryBranchesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -24,7 +24,7 @@ def deserialize_json(data: dict) -> ListSourceRepositoryBranchesResponse:
         import capo_codecatalyst.types.list_source_repository_branches_items
 
         out["items"] = (
-            capo_codecatalyst.types.list_source_repository_branches_items.deserialize_json(
+            capo_codecatalyst.types.list_source_repository_branches_items._deserialize_json(
                 data["items"]
             )
         )

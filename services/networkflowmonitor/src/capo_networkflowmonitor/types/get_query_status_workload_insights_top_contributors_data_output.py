@@ -14,14 +14,14 @@ class GetQueryStatusWorkloadInsightsTopContributorsDataOutput(TypedDict, closed=
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> GetQueryStatusWorkloadInsightsTopContributorsDataOutput:
     out: GetQueryStatusWorkloadInsightsTopContributorsDataOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_networkflowmonitor.types.query_status
 
-        out["status"] = capo_networkflowmonitor.types.query_status.deserialize_json(
+        out["status"] = capo_networkflowmonitor.types.query_status._deserialize_json(
             data["status"]
         )
     else:

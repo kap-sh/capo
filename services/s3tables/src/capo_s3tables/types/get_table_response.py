@@ -63,7 +63,7 @@ class GetTableResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTableResponse:
+def _deserialize_json(data: dict) -> GetTableResponse:
     out: GetTableResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> GetTableResponse:
     if data.get("type") is not None:
         import capo_s3tables.types.table_type
 
-        out["type"] = capo_s3tables.types.table_type.deserialize_json(data["type"])
+        out["type"] = capo_s3tables.types.table_type._deserialize_json(data["type"])
     else:
         import typing
 
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> GetTableResponse:
     if data.get("namespace") is not None:
         import capo_s3tables.types.namespace_list
 
-        out["namespace"] = capo_s3tables.types.namespace_list.deserialize_json(
+        out["namespace"] = capo_s3tables.types.namespace_list._deserialize_json(
             data["namespace"]
         )
     else:
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> GetTableResponse:
     if data.get("format") is not None:
         import capo_s3tables.types.open_table_format
 
-        out["format"] = capo_s3tables.types.open_table_format.deserialize_json(
+        out["format"] = capo_s3tables.types.open_table_format._deserialize_json(
             data["format"]
         )
     else:
@@ -155,7 +155,7 @@ def deserialize_json(data: dict) -> GetTableResponse:
         import capo_s3tables.types.managed_table_information
 
         out["managed_table_information"] = (
-            capo_s3tables.types.managed_table_information.deserialize_json(
+            capo_s3tables.types.managed_table_information._deserialize_json(
                 data["managedTableInformation"]
             )
         )

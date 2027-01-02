@@ -19,13 +19,13 @@ class ApiAgenticCommerceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApiAgenticCommerceConfiguration:
+def _deserialize_json(data: dict) -> ApiAgenticCommerceConfiguration:
     out: ApiAgenticCommerceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("paymentProtocols") is not None:
         import capo_marketplace_discovery.types.api_payment_protocol_list
 
         out["payment_protocols"] = (
-            capo_marketplace_discovery.types.api_payment_protocol_list.deserialize_json(
+            capo_marketplace_discovery.types.api_payment_protocol_list._deserialize_json(
                 data["paymentProtocols"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> ApiAgenticCommerceConfiguration:
         import capo_marketplace_discovery.types.api_public_key_source
 
         out["public_key_source"] = (
-            capo_marketplace_discovery.types.api_public_key_source.deserialize_json(
+            capo_marketplace_discovery.types.api_public_key_source._deserialize_json(
                 data["publicKeySource"]
             )
         )

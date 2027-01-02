@@ -13,19 +13,19 @@ EligibleTracksToUpdateList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EligibleTracksToUpdateList:
+def _deserialize_query(el: Element) -> EligibleTracksToUpdateList:
     import capo_redshift.types.update_target
 
     out: EligibleTracksToUpdateList = []
     for child in el.findall("UpdateTarget"):
-        out.append(capo_redshift.types.update_target.deserialize_query(child))
+        out.append(capo_redshift.types.update_target._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> EligibleTracksToUpdateList:
+def _deserialize_query_flat(parent: Element, tag: str) -> EligibleTracksToUpdateList:
     import capo_redshift.types.update_target
 
     out: EligibleTracksToUpdateList = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.update_target.deserialize_query(child))
+        out.append(capo_redshift.types.update_target._deserialize_query(child))
     return out

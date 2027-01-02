@@ -30,24 +30,26 @@ class UpdateContactEvaluationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateContactEvaluationRequest) -> dict:
+def _serialize_json(value: UpdateContactEvaluationRequest) -> dict:
     out: dict = {}
     if "answers" in value:
         import capo_connect.types.evaluation_answers_input_map
 
-        out["Answers"] = capo_connect.types.evaluation_answers_input_map.serialize_json(
-            value["answers"]
+        out["Answers"] = (
+            capo_connect.types.evaluation_answers_input_map._serialize_json(
+                value["answers"]
+            )
         )
     if "notes" in value:
         import capo_connect.types.evaluation_notes_map
 
-        out["Notes"] = capo_connect.types.evaluation_notes_map.serialize_json(
+        out["Notes"] = capo_connect.types.evaluation_notes_map._serialize_json(
             value["notes"]
         )
     if "updated_by" in value:
         import capo_connect.types.evaluator_user_union
 
-        out["UpdatedBy"] = capo_connect.types.evaluator_user_union.serialize_json(
+        out["UpdatedBy"] = capo_connect.types.evaluator_user_union._serialize_json(
             value["updated_by"]
         )
     return out

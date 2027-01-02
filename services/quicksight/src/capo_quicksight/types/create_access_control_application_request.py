@@ -44,7 +44,7 @@ class CreateAccessControlApplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAccessControlApplicationRequest) -> dict:
+def _serialize_json(value: CreateAccessControlApplicationRequest) -> dict:
     out: dict = {}
     out["ApplicationId"] = value["application_id"]
     out["Name"] = value["name"]
@@ -54,26 +54,26 @@ def serialize_json(value: CreateAccessControlApplicationRequest) -> dict:
     import capo_quicksight.types.access_control_application_authentication_type
 
     out["AuthenticationType"] = (
-        capo_quicksight.types.access_control_application_authentication_type.serialize_json(
+        capo_quicksight.types.access_control_application_authentication_type._serialize_json(
             value["authentication_type"]
         )
     )
     import capo_quicksight.types.idp_authorizing_config_input
 
     out["IdpAuthorizingConfiguration"] = (
-        capo_quicksight.types.idp_authorizing_config_input.serialize_json(
+        capo_quicksight.types.idp_authorizing_config_input._serialize_json(
             value["idp_authorizing_configuration"]
         )
     )
     import capo_quicksight.types.quick_authentication_config_input
 
     out["QuickAuthenticationConfiguration"] = (
-        capo_quicksight.types.quick_authentication_config_input.serialize_json(
+        capo_quicksight.types.quick_authentication_config_input._serialize_json(
             value["quick_authentication_configuration"]
         )
     )
     if "tags" in value:
         import capo_quicksight.types.tag_list
 
-        out["Tags"] = capo_quicksight.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_quicksight.types.tag_list._serialize_json(value["tags"])
     return out

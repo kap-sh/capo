@@ -102,7 +102,7 @@ class CustomActionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCustomAction")
         )
         input_: capo_chatbot.types.create_custom_action_request.CreateCustomActionRequest = {
@@ -165,7 +165,7 @@ class CustomActionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCustomAction")
         )
         input_: capo_chatbot.types.get_custom_action_request.GetCustomActionRequest = {
@@ -229,7 +229,7 @@ class CustomActionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCustomAction")
         )
         input_: capo_chatbot.types.update_custom_action_request.UpdateCustomActionRequest = {
@@ -287,7 +287,7 @@ class CustomActionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCustomAction")
         )
         input_: capo_chatbot.types.delete_custom_action_request.DeleteCustomActionRequest = {
@@ -341,7 +341,7 @@ class CustomActionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCustomActions")
         )
         input_: capo_chatbot.types.list_custom_actions_request.ListCustomActionsRequest = {}
@@ -422,7 +422,7 @@ class AsyncCustomActionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCustomAction")
         )
         input_: capo_chatbot.types.create_custom_action_request.CreateCustomActionRequest = {
@@ -486,7 +486,7 @@ class AsyncCustomActionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCustomAction")
         )
         input_: capo_chatbot.types.get_custom_action_request.GetCustomActionRequest = {
@@ -551,7 +551,7 @@ class AsyncCustomActionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCustomAction")
         )
         input_: capo_chatbot.types.update_custom_action_request.UpdateCustomActionRequest = {
@@ -610,7 +610,7 @@ class AsyncCustomActionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCustomAction")
         )
         input_: capo_chatbot.types.delete_custom_action_request.DeleteCustomActionRequest = {
@@ -665,7 +665,7 @@ class AsyncCustomActionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCustomActions")
         )
         input_: capo_chatbot.types.list_custom_actions_request.ListCustomActionsRequest = {}

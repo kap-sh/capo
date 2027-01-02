@@ -30,7 +30,7 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServiceException":
-            raise capo_sagemaker_edge.errors.internal_service_exception.InternalServiceException.from_json(
+            raise capo_sagemaker_edge.errors.internal_service_exception.InternalServiceException._from_json(
                 data, message, response=response
             )
         case _:
@@ -41,7 +41,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_sagemaker_edge.types.get_deployments_result.GetDeploymentsResult:
     out: capo_sagemaker_edge.types.get_deployments_result.GetDeploymentsResult = (
-        capo_sagemaker_edge.types.get_deployments_result.deserialize_json(
+        capo_sagemaker_edge.types.get_deployments_result._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -52,7 +52,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_sagemaker_edge.types.get_deployments_result.GetDeploymentsResult:
     out: capo_sagemaker_edge.types.get_deployments_result.GetDeploymentsResult = (
-        capo_sagemaker_edge.types.get_deployments_result.deserialize_json(
+        capo_sagemaker_edge.types.get_deployments_result._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -103,7 +103,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_sagemaker_edge.types.get_deployments_request.serialize_json(input_),
+        capo_sagemaker_edge.types.get_deployments_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

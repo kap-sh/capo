@@ -14,7 +14,7 @@ class GetAppliedSchemaVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAppliedSchemaVersionResponse:
+def _deserialize_json(data: dict) -> GetAppliedSchemaVersionResponse:
     out: GetAppliedSchemaVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppliedSchemaArn") is not None:
         out["applied_schema_arn"] = data["AppliedSchemaArn"]

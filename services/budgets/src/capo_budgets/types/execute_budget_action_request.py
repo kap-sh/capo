@@ -21,14 +21,14 @@ class ExecuteBudgetActionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExecuteBudgetActionRequest) -> dict:
+def _serialize_aws_json_1_1(value: ExecuteBudgetActionRequest) -> dict:
     out: dict = {}
     out["AccountId"] = value["account_id"]
     out["BudgetName"] = value["budget_name"]
     out["ActionId"] = value["action_id"]
     import capo_budgets.types.execution_type
 
-    out["ExecutionType"] = capo_budgets.types.execution_type.serialize_aws_json_1_1(
+    out["ExecutionType"] = capo_budgets.types.execution_type._serialize_aws_json_1_1(
         value["execution_type"]
     )
     return out

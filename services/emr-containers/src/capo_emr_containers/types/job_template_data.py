@@ -38,7 +38,7 @@ class JobTemplateData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobTemplateData) -> dict:
+def _serialize_json(value: JobTemplateData) -> dict:
     out: dict = {}
     out["executionRoleArn"] = value["execution_role_arn"]
     out["releaseLabel"] = value["release_label"]
@@ -46,33 +46,33 @@ def serialize_json(value: JobTemplateData) -> dict:
         import capo_emr_containers.types.parametric_configuration_overrides
 
         out["configurationOverrides"] = (
-            capo_emr_containers.types.parametric_configuration_overrides.serialize_json(
+            capo_emr_containers.types.parametric_configuration_overrides._serialize_json(
                 value["configuration_overrides"]
             )
         )
     import capo_emr_containers.types.job_driver
 
-    out["jobDriver"] = capo_emr_containers.types.job_driver.serialize_json(
+    out["jobDriver"] = capo_emr_containers.types.job_driver._serialize_json(
         value["job_driver"]
     )
     if "parameter_configuration" in value:
         import capo_emr_containers.types.template_parameter_configuration_map
 
         out["parameterConfiguration"] = (
-            capo_emr_containers.types.template_parameter_configuration_map.serialize_json(
+            capo_emr_containers.types.template_parameter_configuration_map._serialize_json(
                 value["parameter_configuration"]
             )
         )
     if "job_tags" in value:
         import capo_emr_containers.types.tag_map
 
-        out["jobTags"] = capo_emr_containers.types.tag_map.serialize_json(
+        out["jobTags"] = capo_emr_containers.types.tag_map._serialize_json(
             value["job_tags"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> JobTemplateData:
+def _deserialize_json(data: dict) -> JobTemplateData:
     out: JobTemplateData = {}  # type: ignore[typeddict-item]
     if data.get("executionRoleArn") is not None:
         out["execution_role_arn"] = data["executionRoleArn"]
@@ -86,14 +86,14 @@ def deserialize_json(data: dict) -> JobTemplateData:
         import capo_emr_containers.types.parametric_configuration_overrides
 
         out["configuration_overrides"] = (
-            capo_emr_containers.types.parametric_configuration_overrides.deserialize_json(
+            capo_emr_containers.types.parametric_configuration_overrides._deserialize_json(
                 data["configurationOverrides"]
             )
         )
     if data.get("jobDriver") is not None:
         import capo_emr_containers.types.job_driver
 
-        out["job_driver"] = capo_emr_containers.types.job_driver.deserialize_json(
+        out["job_driver"] = capo_emr_containers.types.job_driver._deserialize_json(
             data["jobDriver"]
         )
     else:
@@ -102,33 +102,33 @@ def deserialize_json(data: dict) -> JobTemplateData:
         import capo_emr_containers.types.template_parameter_configuration_map
 
         out["parameter_configuration"] = (
-            capo_emr_containers.types.template_parameter_configuration_map.deserialize_json(
+            capo_emr_containers.types.template_parameter_configuration_map._deserialize_json(
                 data["parameterConfiguration"]
             )
         )
     if data.get("jobTags") is not None:
         import capo_emr_containers.types.tag_map
 
-        out["job_tags"] = capo_emr_containers.types.tag_map.deserialize_json(
+        out["job_tags"] = capo_emr_containers.types.tag_map._deserialize_json(
             data["jobTags"]
         )
     return out
 
 
-def redact_sensitive(value: JobTemplateData) -> dict[str, Any]:
+def _redact_sensitive(value: JobTemplateData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration_overrides" in value:
         import capo_emr_containers.types.parametric_configuration_overrides
 
         out["configuration_overrides"] = (
-            capo_emr_containers.types.parametric_configuration_overrides.redact_sensitive(
+            capo_emr_containers.types.parametric_configuration_overrides._redact_sensitive(
                 value["configuration_overrides"]
             )
         )
     if "job_driver" in value:
         import capo_emr_containers.types.job_driver
 
-        out["job_driver"] = capo_emr_containers.types.job_driver.redact_sensitive(
+        out["job_driver"] = capo_emr_containers.types.job_driver._redact_sensitive(
             value["job_driver"]
         )
     return out

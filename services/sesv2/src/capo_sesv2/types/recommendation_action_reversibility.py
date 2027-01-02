@@ -9,5 +9,5 @@ RecommendationActionReversibility: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RecommendationActionReversibility:
+def _deserialize_json(data: str) -> RecommendationActionReversibility:
     return cast(RecommendationActionReversibility, data)

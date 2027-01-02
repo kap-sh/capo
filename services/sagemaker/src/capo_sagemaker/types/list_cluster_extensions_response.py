@@ -19,13 +19,13 @@ class ListClusterExtensionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListClusterExtensionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListClusterExtensionsResponse:
     out: ListClusterExtensionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Extensions") is not None:
         import capo_sagemaker.types.extension_summaries
 
         out["extensions"] = (
-            capo_sagemaker.types.extension_summaries.deserialize_aws_json_1_1(
+            capo_sagemaker.types.extension_summaries._deserialize_aws_json_1_1(
                 data["Extensions"]
             )
         )

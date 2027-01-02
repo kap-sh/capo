@@ -21,13 +21,13 @@ class CreateWorkspaceServiceAccountTokenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateWorkspaceServiceAccountTokenResponse:
+def _deserialize_json(data: dict) -> CreateWorkspaceServiceAccountTokenResponse:
     out: CreateWorkspaceServiceAccountTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("serviceAccountToken") is not None:
         import capo_grafana.types.service_account_token_summary_with_key
 
         out["service_account_token"] = (
-            capo_grafana.types.service_account_token_summary_with_key.deserialize_json(
+            capo_grafana.types.service_account_token_summary_with_key._deserialize_json(
                 data["serviceAccountToken"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> CreateWorkspaceServiceAccountTokenResponse:
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: CreateWorkspaceServiceAccountTokenResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -54,7 +54,7 @@ def redact_sensitive(
         import capo_grafana.types.service_account_token_summary_with_key
 
         out["service_account_token"] = (
-            capo_grafana.types.service_account_token_summary_with_key.redact_sensitive(
+            capo_grafana.types.service_account_token_summary_with_key._redact_sensitive(
                 value["service_account_token"]
             )
         )

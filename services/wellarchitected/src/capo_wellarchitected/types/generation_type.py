@@ -11,5 +11,5 @@ GenerationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> GenerationType:
+def _deserialize_json(data: str) -> GenerationType:
     return cast(GenerationType, data)

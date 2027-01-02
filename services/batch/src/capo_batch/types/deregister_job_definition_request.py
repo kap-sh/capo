@@ -14,7 +14,7 @@ class DeregisterJobDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeregisterJobDefinitionRequest) -> dict:
+def _serialize_json(value: DeregisterJobDefinitionRequest) -> dict:
     out: dict = {}
     if "job_definition" in value:
         out["jobDefinition"] = value["job_definition"]

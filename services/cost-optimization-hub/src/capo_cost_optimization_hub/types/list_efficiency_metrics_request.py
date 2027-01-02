@@ -27,21 +27,21 @@ class ListEfficiencyMetricsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListEfficiencyMetricsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListEfficiencyMetricsRequest) -> dict:
     out: dict = {}
     if "group_by" in value:
         out["groupBy"] = value["group_by"]
     import capo_cost_optimization_hub.types.granularity_type
 
     out["granularity"] = (
-        capo_cost_optimization_hub.types.granularity_type.serialize_aws_json_1_0(
+        capo_cost_optimization_hub.types.granularity_type._serialize_aws_json_1_0(
             value["granularity"]
         )
     )
     import capo_cost_optimization_hub.types.time_period
 
     out["timePeriod"] = (
-        capo_cost_optimization_hub.types.time_period.serialize_aws_json_1_0(
+        capo_cost_optimization_hub.types.time_period._serialize_aws_json_1_0(
             value["time_period"]
         )
     )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_0(value: ListEfficiencyMetricsRequest) -> dict:
         import capo_cost_optimization_hub.types.order_by
 
         out["orderBy"] = (
-            capo_cost_optimization_hub.types.order_by.serialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.order_by._serialize_aws_json_1_0(
                 value["order_by"]
             )
         )

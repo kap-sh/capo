@@ -56,7 +56,7 @@ class GetLineageNodeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetLineageNodeOutput:
+def _deserialize_json(data: dict) -> GetLineageNodeOutput:
     out: GetLineageNodeOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:
         out["domain_id"] = data["domainId"]
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> GetLineageNodeOutput:
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     if data.get("createdBy") is not None:
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> GetLineageNodeOutput:
     if data.get("updatedAt") is not None:
         import capo_datazone.types.updated_at
 
-        out["updated_at"] = capo_datazone.types.updated_at.deserialize_json(
+        out["updated_at"] = capo_datazone.types.updated_at._deserialize_json(
             data["updatedAt"]
         )
     if data.get("updatedBy") is not None:
@@ -98,21 +98,21 @@ def deserialize_json(data: dict) -> GetLineageNodeOutput:
         import capo_datazone.types._prelude.timestamp
 
         out["event_timestamp"] = (
-            capo_datazone.types._prelude.timestamp.deserialize_json(
+            capo_datazone.types._prelude.timestamp._deserialize_json(
                 data["eventTimestamp"]
             )
         )
     if data.get("formsOutput") is not None:
         import capo_datazone.types.form_output_list
 
-        out["forms_output"] = capo_datazone.types.form_output_list.deserialize_json(
+        out["forms_output"] = capo_datazone.types.form_output_list._deserialize_json(
             data["formsOutput"]
         )
     if data.get("upstreamNodes") is not None:
         import capo_datazone.types.lineage_node_reference_list
 
         out["upstream_nodes"] = (
-            capo_datazone.types.lineage_node_reference_list.deserialize_json(
+            capo_datazone.types.lineage_node_reference_list._deserialize_json(
                 data["upstreamNodes"]
             )
         )
@@ -120,19 +120,19 @@ def deserialize_json(data: dict) -> GetLineageNodeOutput:
         import capo_datazone.types.lineage_node_reference_list
 
         out["downstream_nodes"] = (
-            capo_datazone.types.lineage_node_reference_list.deserialize_json(
+            capo_datazone.types.lineage_node_reference_list._deserialize_json(
                 data["downstreamNodes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetLineageNodeOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetLineageNodeOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "forms_output" in value:
         import capo_datazone.types.form_output_list
 
-        out["forms_output"] = capo_datazone.types.form_output_list.redact_sensitive(
+        out["forms_output"] = capo_datazone.types.form_output_list._redact_sensitive(
             value["forms_output"]
         )
     return out

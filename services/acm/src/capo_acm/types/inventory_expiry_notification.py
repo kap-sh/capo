@@ -31,7 +31,7 @@ class InventoryExpiryNotification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryExpiryNotification) -> dict:
+def _serialize_aws_json_1_1(value: InventoryExpiryNotification) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: InventoryExpiryNotification) -> dict:
         import capo_acm.types.inventory_notification_channel
 
         out["Channel"] = (
-            capo_acm.types.inventory_notification_channel.serialize_aws_json_1_1(
+            capo_acm.types.inventory_notification_channel._serialize_aws_json_1_1(
                 value["channel"]
             )
         )
@@ -51,14 +51,14 @@ def serialize_aws_json_1_1(value: InventoryExpiryNotification) -> dict:
         import capo_acm.types.inventory_notification_frequency
 
         out["Frequency"] = (
-            capo_acm.types.inventory_notification_frequency.serialize_aws_json_1_1(
+            capo_acm.types.inventory_notification_frequency._serialize_aws_json_1_1(
                 value["frequency"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InventoryExpiryNotification:
+def _deserialize_aws_json_1_1(data: dict) -> InventoryExpiryNotification:
     out: InventoryExpiryNotification = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryExpiryNotification:
         import capo_acm.types.inventory_notification_channel
 
         out["channel"] = (
-            capo_acm.types.inventory_notification_channel.deserialize_aws_json_1_1(
+            capo_acm.types.inventory_notification_channel._deserialize_aws_json_1_1(
                 data["Channel"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryExpiryNotification:
         import capo_acm.types.inventory_notification_frequency
 
         out["frequency"] = (
-            capo_acm.types.inventory_notification_frequency.deserialize_aws_json_1_1(
+            capo_acm.types.inventory_notification_frequency._deserialize_aws_json_1_1(
                 data["Frequency"]
             )
         )

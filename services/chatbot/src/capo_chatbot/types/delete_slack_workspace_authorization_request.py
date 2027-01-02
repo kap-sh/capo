@@ -14,7 +14,7 @@ class DeleteSlackWorkspaceAuthorizationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSlackWorkspaceAuthorizationRequest) -> dict:
+def _serialize_json(value: DeleteSlackWorkspaceAuthorizationRequest) -> dict:
     out: dict = {}
     out["SlackTeamId"] = value["slack_team_id"]
     return out

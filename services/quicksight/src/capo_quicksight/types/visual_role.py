@@ -12,9 +12,9 @@ VisualRole: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VisualRole) -> str:
+def _serialize_json(value: VisualRole) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VisualRole:
+def _deserialize_json(data: str) -> VisualRole:
     return cast(VisualRole, data)

@@ -14,6 +14,6 @@ class StartPipelineRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartPipelineRequest) -> dict:
+def _serialize_json(value: StartPipelineRequest) -> dict:
     out: dict = {}
     return out

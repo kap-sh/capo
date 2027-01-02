@@ -11,12 +11,12 @@ ParameterizedStatements: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ParameterizedStatements) -> list:
+def _serialize_aws_json_1_0(value: ParameterizedStatements) -> list:
     import capo_dynamodb.types.parameterized_statement
 
     out: list = []
     for item in value:
         out.append(
-            capo_dynamodb.types.parameterized_statement.serialize_aws_json_1_0(item)
+            capo_dynamodb.types.parameterized_statement._serialize_aws_json_1_0(item)
         )
     return out

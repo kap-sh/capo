@@ -35,7 +35,7 @@ class ThingConnectivity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ThingConnectivity:
+def _deserialize_json(data: dict) -> ThingConnectivity:
     out: ThingConnectivity = {}  # type: ignore[typeddict-item]
     if data.get("connected") is not None:
         out["connected"] = data["connected"]

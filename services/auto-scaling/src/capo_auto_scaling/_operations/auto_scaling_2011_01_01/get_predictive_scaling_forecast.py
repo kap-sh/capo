@@ -37,7 +37,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ResourceContention":
-            raise capo_auto_scaling.errors.resource_contention_fault.ResourceContentionFault.from_query(
+            raise capo_auto_scaling.errors.resource_contention_fault.ResourceContentionFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -49,7 +49,7 @@ def handle_response(
 ) -> capo_auto_scaling.types.get_predictive_scaling_forecast_answer.GetPredictiveScalingForecastAnswer:
     root = fromstring(response.read())
     result = root.find("GetPredictiveScalingForecastResult")
-    out: capo_auto_scaling.types.get_predictive_scaling_forecast_answer.GetPredictiveScalingForecastAnswer = capo_auto_scaling.types.get_predictive_scaling_forecast_answer.deserialize_query(
+    out: capo_auto_scaling.types.get_predictive_scaling_forecast_answer.GetPredictiveScalingForecastAnswer = capo_auto_scaling.types.get_predictive_scaling_forecast_answer._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -60,7 +60,7 @@ async def async_handle_response(
 ) -> capo_auto_scaling.types.get_predictive_scaling_forecast_answer.GetPredictiveScalingForecastAnswer:
     root = fromstring(await response.aread())
     result = root.find("GetPredictiveScalingForecastResult")
-    out: capo_auto_scaling.types.get_predictive_scaling_forecast_answer.GetPredictiveScalingForecastAnswer = capo_auto_scaling.types.get_predictive_scaling_forecast_answer.deserialize_query(
+    out: capo_auto_scaling.types.get_predictive_scaling_forecast_answer.GetPredictiveScalingForecastAnswer = capo_auto_scaling.types.get_predictive_scaling_forecast_answer._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -112,7 +112,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "GetPredictiveScalingForecast"))
     pairs.append(("Version", "2011-01-01"))
-    capo_auto_scaling.types.get_predictive_scaling_forecast_type.serialize_query(
+    capo_auto_scaling.types.get_predictive_scaling_forecast_type._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

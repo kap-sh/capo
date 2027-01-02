@@ -52,7 +52,7 @@ class AwsEc2InstanceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2InstanceDetails) -> dict:
+def _serialize_json(value: AwsEc2InstanceDetails) -> dict:
     out: dict = {}
     if "type" in value:
         out["Type"] = value["type"]
@@ -61,13 +61,13 @@ def serialize_json(value: AwsEc2InstanceDetails) -> dict:
     if "ip_v4_addresses" in value:
         import capo_securityhub.types.string_list
 
-        out["IpV4Addresses"] = capo_securityhub.types.string_list.serialize_json(
+        out["IpV4Addresses"] = capo_securityhub.types.string_list._serialize_json(
             value["ip_v4_addresses"]
         )
     if "ip_v6_addresses" in value:
         import capo_securityhub.types.string_list
 
-        out["IpV6Addresses"] = capo_securityhub.types.string_list.serialize_json(
+        out["IpV6Addresses"] = capo_securityhub.types.string_list._serialize_json(
             value["ip_v6_addresses"]
         )
     if "key_name" in value:
@@ -84,7 +84,7 @@ def serialize_json(value: AwsEc2InstanceDetails) -> dict:
         import capo_securityhub.types.aws_ec2_instance_network_interfaces_list
 
         out["NetworkInterfaces"] = (
-            capo_securityhub.types.aws_ec2_instance_network_interfaces_list.serialize_json(
+            capo_securityhub.types.aws_ec2_instance_network_interfaces_list._serialize_json(
                 value["network_interfaces"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_json(value: AwsEc2InstanceDetails) -> dict:
         import capo_securityhub.types.aws_ec2_instance_metadata_options
 
         out["MetadataOptions"] = (
-            capo_securityhub.types.aws_ec2_instance_metadata_options.serialize_json(
+            capo_securityhub.types.aws_ec2_instance_metadata_options._serialize_json(
                 value["metadata_options"]
             )
         )
@@ -102,14 +102,14 @@ def serialize_json(value: AwsEc2InstanceDetails) -> dict:
         import capo_securityhub.types.aws_ec2_instance_monitoring_details
 
         out["Monitoring"] = (
-            capo_securityhub.types.aws_ec2_instance_monitoring_details.serialize_json(
+            capo_securityhub.types.aws_ec2_instance_monitoring_details._serialize_json(
                 value["monitoring"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2InstanceDetails:
+def _deserialize_json(data: dict) -> AwsEc2InstanceDetails:
     out: AwsEc2InstanceDetails = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]
@@ -118,13 +118,13 @@ def deserialize_json(data: dict) -> AwsEc2InstanceDetails:
     if data.get("IpV4Addresses") is not None:
         import capo_securityhub.types.string_list
 
-        out["ip_v4_addresses"] = capo_securityhub.types.string_list.deserialize_json(
+        out["ip_v4_addresses"] = capo_securityhub.types.string_list._deserialize_json(
             data["IpV4Addresses"]
         )
     if data.get("IpV6Addresses") is not None:
         import capo_securityhub.types.string_list
 
-        out["ip_v6_addresses"] = capo_securityhub.types.string_list.deserialize_json(
+        out["ip_v6_addresses"] = capo_securityhub.types.string_list._deserialize_json(
             data["IpV6Addresses"]
         )
     if data.get("KeyName") is not None:
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> AwsEc2InstanceDetails:
         import capo_securityhub.types.aws_ec2_instance_network_interfaces_list
 
         out["network_interfaces"] = (
-            capo_securityhub.types.aws_ec2_instance_network_interfaces_list.deserialize_json(
+            capo_securityhub.types.aws_ec2_instance_network_interfaces_list._deserialize_json(
                 data["NetworkInterfaces"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_json(data: dict) -> AwsEc2InstanceDetails:
         import capo_securityhub.types.aws_ec2_instance_metadata_options
 
         out["metadata_options"] = (
-            capo_securityhub.types.aws_ec2_instance_metadata_options.deserialize_json(
+            capo_securityhub.types.aws_ec2_instance_metadata_options._deserialize_json(
                 data["MetadataOptions"]
             )
         )
@@ -159,7 +159,7 @@ def deserialize_json(data: dict) -> AwsEc2InstanceDetails:
         import capo_securityhub.types.aws_ec2_instance_monitoring_details
 
         out["monitoring"] = (
-            capo_securityhub.types.aws_ec2_instance_monitoring_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_instance_monitoring_details._deserialize_json(
                 data["Monitoring"]
             )
         )

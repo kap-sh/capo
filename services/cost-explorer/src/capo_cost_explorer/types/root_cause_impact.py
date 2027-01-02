@@ -14,7 +14,7 @@ class RootCauseImpact(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RootCauseImpact:
+def _deserialize_aws_json_1_1(data: dict) -> RootCauseImpact:
     out: RootCauseImpact = {}  # type: ignore[typeddict-item]
     if data.get("Contribution") is not None:
         out["contribution"] = float(data["Contribution"])

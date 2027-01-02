@@ -19,11 +19,11 @@ class UpdateUserSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateUserSettingsRequest) -> dict:
+def _serialize_json(value: UpdateUserSettingsRequest) -> dict:
     out: dict = {}
     import capo_chime.types.user_settings
 
-    out["UserSettings"] = capo_chime.types.user_settings.serialize_json(
+    out["UserSettings"] = capo_chime.types.user_settings._serialize_json(
         value["user_settings"]
     )
     return out

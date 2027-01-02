@@ -23,7 +23,7 @@ class SMSTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SMSTemplateRequest) -> dict:
+def _serialize_json(value: SMSTemplateRequest) -> dict:
     out: dict = {}
     if "body" in value:
         out["Body"] = value["body"]
@@ -34,7 +34,7 @@ def serialize_json(value: SMSTemplateRequest) -> dict:
     if "tags" in value:
         import capo_pinpoint.types.map_of__string
 
-        out["tags"] = capo_pinpoint.types.map_of__string.serialize_json(value["tags"])
+        out["tags"] = capo_pinpoint.types.map_of__string._serialize_json(value["tags"])
     if "template_description" in value:
         out["TemplateDescription"] = value["template_description"]
     return out

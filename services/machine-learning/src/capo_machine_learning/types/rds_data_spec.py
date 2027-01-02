@@ -51,12 +51,12 @@ class RDSDataSpec(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RDSDataSpec) -> dict:
+def _serialize_aws_json_1_1(value: RDSDataSpec) -> dict:
     out: dict = {}
     import capo_machine_learning.types.rds_database
 
     out["DatabaseInformation"] = (
-        capo_machine_learning.types.rds_database.serialize_aws_json_1_1(
+        capo_machine_learning.types.rds_database._serialize_aws_json_1_1(
             value["database_information"]
         )
     )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: RDSDataSpec) -> dict:
     import capo_machine_learning.types.rds_database_credentials
 
     out["DatabaseCredentials"] = (
-        capo_machine_learning.types.rds_database_credentials.serialize_aws_json_1_1(
+        capo_machine_learning.types.rds_database_credentials._serialize_aws_json_1_1(
             value["database_credentials"]
         )
     )
@@ -81,20 +81,20 @@ def serialize_aws_json_1_1(value: RDSDataSpec) -> dict:
     import capo_machine_learning.types.edp_security_group_ids
 
     out["SecurityGroupIds"] = (
-        capo_machine_learning.types.edp_security_group_ids.serialize_aws_json_1_1(
+        capo_machine_learning.types.edp_security_group_ids._serialize_aws_json_1_1(
             value["security_group_ids"]
         )
     )
     return out
 
 
-def redact_sensitive(value: RDSDataSpec) -> dict[str, Any]:
+def _redact_sensitive(value: RDSDataSpec) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "database_credentials" in value:
         import capo_machine_learning.types.rds_database_credentials
 
         out["database_credentials"] = (
-            capo_machine_learning.types.rds_database_credentials.redact_sensitive(
+            capo_machine_learning.types.rds_database_credentials._redact_sensitive(
                 value["database_credentials"]
             )
         )

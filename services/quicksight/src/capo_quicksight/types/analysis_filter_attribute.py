@@ -14,5 +14,5 @@ AnalysisFilterAttribute: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisFilterAttribute) -> str:
+def _serialize_json(value: AnalysisFilterAttribute) -> str:
     return value

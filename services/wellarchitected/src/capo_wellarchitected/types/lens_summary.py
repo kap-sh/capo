@@ -39,7 +39,7 @@ class LensSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LensSummary:
+def _deserialize_json(data: dict) -> LensSummary:
     out: LensSummary = {}  # type: ignore[typeddict-item]
     if data.get("LensArn") is not None:
         out["lens_arn"] = data["LensArn"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> LensSummary:
     if data.get("LensType") is not None:
         import capo_wellarchitected.types.lens_type
 
-        out["lens_type"] = capo_wellarchitected.types.lens_type.deserialize_json(
+        out["lens_type"] = capo_wellarchitected.types.lens_type._deserialize_json(
             data["LensType"]
         )
     if data.get("Description") is not None:
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> LensSummary:
         import capo_wellarchitected.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_wellarchitected.types._prelude.timestamp.deserialize_json(
+            capo_wellarchitected.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> LensSummary:
         import capo_wellarchitected.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_wellarchitected.types._prelude.timestamp.deserialize_json(
+            capo_wellarchitected.types._prelude.timestamp._deserialize_json(
                 data["UpdatedAt"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> LensSummary:
     if data.get("LensStatus") is not None:
         import capo_wellarchitected.types.lens_status
 
-        out["lens_status"] = capo_wellarchitected.types.lens_status.deserialize_json(
+        out["lens_status"] = capo_wellarchitected.types.lens_status._deserialize_json(
             data["LensStatus"]
         )
     return out

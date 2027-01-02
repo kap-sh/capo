@@ -20,11 +20,11 @@ class UpdateWorkspaceVisibilityRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWorkspaceVisibilityRequest) -> dict:
+def _serialize_json(value: UpdateWorkspaceVisibilityRequest) -> dict:
     out: dict = {}
     import capo_connect.types.visibility
 
-    out["Visibility"] = capo_connect.types.visibility.serialize_json(
+    out["Visibility"] = capo_connect.types.visibility._serialize_json(
         value["visibility"]
     )
     return out

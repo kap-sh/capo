@@ -21,13 +21,13 @@ class ParticipatingGatewaysMulticast(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParticipatingGatewaysMulticast) -> dict:
+def _serialize_json(value: ParticipatingGatewaysMulticast) -> dict:
     out: dict = {}
     if "gateway_list" in value:
         import capo_iot_wireless.types.gateway_list_multicast
 
         out["GatewayList"] = (
-            capo_iot_wireless.types.gateway_list_multicast.serialize_json(
+            capo_iot_wireless.types.gateway_list_multicast._serialize_json(
                 value["gateway_list"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_json(value: ParticipatingGatewaysMulticast) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ParticipatingGatewaysMulticast:
+def _deserialize_json(data: dict) -> ParticipatingGatewaysMulticast:
     out: ParticipatingGatewaysMulticast = {}  # type: ignore[typeddict-item]
     if data.get("GatewayList") is not None:
         import capo_iot_wireless.types.gateway_list_multicast
 
         out["gateway_list"] = (
-            capo_iot_wireless.types.gateway_list_multicast.deserialize_json(
+            capo_iot_wireless.types.gateway_list_multicast._deserialize_json(
                 data["GatewayList"]
             )
         )

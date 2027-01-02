@@ -19,7 +19,7 @@ class VerifyDestinationNumberRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VerifyDestinationNumberRequest) -> dict:
+def _serialize_aws_json_1_0(value: VerifyDestinationNumberRequest) -> dict:
     out: dict = {}
     out["VerifiedDestinationNumberId"] = value["verified_destination_number_id"]
     out["VerificationCode"] = value["verification_code"]

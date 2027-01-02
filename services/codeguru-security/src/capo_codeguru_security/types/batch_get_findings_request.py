@@ -16,12 +16,12 @@ class BatchGetFindingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetFindingsRequest) -> dict:
+def _serialize_json(value: BatchGetFindingsRequest) -> dict:
     out: dict = {}
     import capo_codeguru_security.types.finding_identifiers
 
     out["findingIdentifiers"] = (
-        capo_codeguru_security.types.finding_identifiers.serialize_json(
+        capo_codeguru_security.types.finding_identifiers._serialize_json(
             value["finding_identifiers"]
         )
     )

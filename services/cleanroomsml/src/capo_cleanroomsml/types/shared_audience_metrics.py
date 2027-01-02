@@ -9,9 +9,9 @@ SharedAudienceMetrics: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SharedAudienceMetrics) -> str:
+def _serialize_json(value: SharedAudienceMetrics) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SharedAudienceMetrics:
+def _deserialize_json(data: str) -> SharedAudienceMetrics:
     return cast(SharedAudienceMetrics, data)

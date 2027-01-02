@@ -14,7 +14,7 @@ class SearchedUser(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SearchedUser:
+def _deserialize_aws_json_1_1(data: dict) -> SearchedUser:
     out: SearchedUser = {}  # type: ignore[typeddict-item]
     if data.get("UserId") is not None:
         out["user_id"] = data["UserId"]

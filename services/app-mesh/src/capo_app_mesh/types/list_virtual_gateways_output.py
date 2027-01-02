@@ -16,13 +16,13 @@ class ListVirtualGatewaysOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListVirtualGatewaysOutput:
+def _deserialize_json(data: dict) -> ListVirtualGatewaysOutput:
     out: ListVirtualGatewaysOutput = {}  # type: ignore[typeddict-item]
     if data.get("virtualGateways") is not None:
         import capo_app_mesh.types.virtual_gateway_list
 
         out["virtual_gateways"] = (
-            capo_app_mesh.types.virtual_gateway_list.deserialize_json(
+            capo_app_mesh.types.virtual_gateway_list._deserialize_json(
                 data["virtualGateways"]
             )
         )

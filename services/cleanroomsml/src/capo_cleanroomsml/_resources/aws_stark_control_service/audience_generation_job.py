@@ -100,11 +100,11 @@ class AudienceGenerationJob:
         ) -> dict[str, Any]:
             import capo_cleanroomsml.types.start_audience_generation_job_request
 
-            return capo_cleanroomsml.types.start_audience_generation_job_request.redact_sensitive(
+            return capo_cleanroomsml.types.start_audience_generation_job_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StartAudienceGenerationJob", redact_input=_redact_input),
         )
@@ -168,11 +168,11 @@ class AudienceGenerationJob:
         ) -> dict[str, Any]:
             import capo_cleanroomsml.types.get_audience_generation_job_response
 
-            return capo_cleanroomsml.types.get_audience_generation_job_response.redact_sensitive(
+            return capo_cleanroomsml.types.get_audience_generation_job_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetAudienceGenerationJob", redact_output=_redact_output),
         )
@@ -220,7 +220,7 @@ class AudienceGenerationJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAudienceGenerationJob")
         )
         input_: capo_cleanroomsml.types.delete_audience_generation_job_request.DeleteAudienceGenerationJobRequest = {
@@ -275,7 +275,7 @@ class AudienceGenerationJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAudienceGenerationJobs")
         )
         input_: capo_cleanroomsml.types.list_audience_generation_jobs_request.ListAudienceGenerationJobsRequest = {}
@@ -356,11 +356,11 @@ class AsyncAudienceGenerationJob:
         ) -> dict[str, Any]:
             import capo_cleanroomsml.types.start_audience_generation_job_request
 
-            return capo_cleanroomsml.types.start_audience_generation_job_request.redact_sensitive(
+            return capo_cleanroomsml.types.start_audience_generation_job_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StartAudienceGenerationJob", redact_input=_redact_input),
         )
@@ -425,11 +425,11 @@ class AsyncAudienceGenerationJob:
         ) -> dict[str, Any]:
             import capo_cleanroomsml.types.get_audience_generation_job_response
 
-            return capo_cleanroomsml.types.get_audience_generation_job_response.redact_sensitive(
+            return capo_cleanroomsml.types.get_audience_generation_job_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetAudienceGenerationJob", redact_output=_redact_output),
         )
@@ -478,7 +478,7 @@ class AsyncAudienceGenerationJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAudienceGenerationJob")
         )
         input_: capo_cleanroomsml.types.delete_audience_generation_job_request.DeleteAudienceGenerationJobRequest = {
@@ -534,7 +534,7 @@ class AsyncAudienceGenerationJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAudienceGenerationJobs")
         )
         input_: capo_cleanroomsml.types.list_audience_generation_jobs_request.ListAudienceGenerationJobsRequest = {}

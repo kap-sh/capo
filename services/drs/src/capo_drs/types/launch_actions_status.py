@@ -19,12 +19,12 @@ class LaunchActionsStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LaunchActionsStatus:
+def _deserialize_json(data: dict) -> LaunchActionsStatus:
     out: LaunchActionsStatus = {}  # type: ignore[typeddict-item]
     if data.get("ssmAgentDiscoveryDatetime") is not None:
         out["ssm_agent_discovery_datetime"] = data["ssmAgentDiscoveryDatetime"]
     if data.get("runs") is not None:
         import capo_drs.types.launch_action_runs
 
-        out["runs"] = capo_drs.types.launch_action_runs.deserialize_json(data["runs"])
+        out["runs"] = capo_drs.types.launch_action_runs._deserialize_json(data["runs"])
     return out

@@ -11,7 +11,7 @@ ChannelSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ChannelSummaryList:
+def _deserialize_json(data: list) -> ChannelSummaryList:
     import capo_chime_sdk_messaging.types.channel_summary
 
     out: ChannelSummaryList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> ChannelSummaryList:
         if item is None:
             continue
         out.append(
-            capo_chime_sdk_messaging.types.channel_summary.deserialize_json(item)
+            capo_chime_sdk_messaging.types.channel_summary._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: ChannelSummaryList) -> list[Any]:
+def _redact_sensitive(value: ChannelSummaryList) -> list[Any]:
     import capo_chime_sdk_messaging.types.channel_summary
 
     return [
-        capo_chime_sdk_messaging.types.channel_summary.redact_sensitive(item)
+        capo_chime_sdk_messaging.types.channel_summary._redact_sensitive(item)
         for item in value
     ]

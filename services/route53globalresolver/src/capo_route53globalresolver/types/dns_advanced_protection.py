@@ -10,9 +10,9 @@ DnsAdvancedProtection: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DnsAdvancedProtection) -> str:
+def _serialize_json(value: DnsAdvancedProtection) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DnsAdvancedProtection:
+def _deserialize_json(data: str) -> DnsAdvancedProtection:
     return cast(DnsAdvancedProtection, data)

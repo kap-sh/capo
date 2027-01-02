@@ -17,7 +17,7 @@ class PendingAggregationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PendingAggregationRequest:
+def _deserialize_aws_json_1_1(data: dict) -> PendingAggregationRequest:
     out: PendingAggregationRequest = {}  # type: ignore[typeddict-item]
     if data.get("RequesterAccountId") is not None:
         out["requester_account_id"] = data["RequesterAccountId"]

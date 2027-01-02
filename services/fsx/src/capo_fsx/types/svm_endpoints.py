@@ -20,26 +20,26 @@ class SvmEndpoints(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SvmEndpoints:
+def _deserialize_aws_json_1_1(data: dict) -> SvmEndpoints:
     out: SvmEndpoints = {}  # type: ignore[typeddict-item]
     if data.get("Iscsi") is not None:
         import capo_fsx.types.svm_endpoint
 
-        out["iscsi"] = capo_fsx.types.svm_endpoint.deserialize_aws_json_1_1(
+        out["iscsi"] = capo_fsx.types.svm_endpoint._deserialize_aws_json_1_1(
             data["Iscsi"]
         )
     if data.get("Management") is not None:
         import capo_fsx.types.svm_endpoint
 
-        out["management"] = capo_fsx.types.svm_endpoint.deserialize_aws_json_1_1(
+        out["management"] = capo_fsx.types.svm_endpoint._deserialize_aws_json_1_1(
             data["Management"]
         )
     if data.get("Nfs") is not None:
         import capo_fsx.types.svm_endpoint
 
-        out["nfs"] = capo_fsx.types.svm_endpoint.deserialize_aws_json_1_1(data["Nfs"])
+        out["nfs"] = capo_fsx.types.svm_endpoint._deserialize_aws_json_1_1(data["Nfs"])
     if data.get("Smb") is not None:
         import capo_fsx.types.svm_endpoint
 
-        out["smb"] = capo_fsx.types.svm_endpoint.deserialize_aws_json_1_1(data["Smb"])
+        out["smb"] = capo_fsx.types.svm_endpoint._deserialize_aws_json_1_1(data["Smb"])
     return out

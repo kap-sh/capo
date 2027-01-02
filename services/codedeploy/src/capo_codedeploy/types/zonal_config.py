@@ -25,7 +25,7 @@ class ZonalConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ZonalConfig) -> dict:
+def _serialize_aws_json_1_1(value: ZonalConfig) -> dict:
     out: dict = {}
     if "first_zone_monitor_duration_in_seconds" in value:
         out["firstZoneMonitorDurationInSeconds"] = value[
@@ -37,14 +37,14 @@ def serialize_aws_json_1_1(value: ZonalConfig) -> dict:
         import capo_codedeploy.types.minimum_healthy_hosts_per_zone
 
         out["minimumHealthyHostsPerZone"] = (
-            capo_codedeploy.types.minimum_healthy_hosts_per_zone.serialize_aws_json_1_1(
+            capo_codedeploy.types.minimum_healthy_hosts_per_zone._serialize_aws_json_1_1(
                 value["minimum_healthy_hosts_per_zone"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ZonalConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ZonalConfig:
     out: ZonalConfig = {}  # type: ignore[typeddict-item]
     if data.get("firstZoneMonitorDurationInSeconds") is not None:
         out["first_zone_monitor_duration_in_seconds"] = data[
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> ZonalConfig:
         import capo_codedeploy.types.minimum_healthy_hosts_per_zone
 
         out["minimum_healthy_hosts_per_zone"] = (
-            capo_codedeploy.types.minimum_healthy_hosts_per_zone.deserialize_aws_json_1_1(
+            capo_codedeploy.types.minimum_healthy_hosts_per_zone._deserialize_aws_json_1_1(
                 data["minimumHealthyHostsPerZone"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> ZonalConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ZonalConfig) -> dict:
+def _serialize_cbor(value: ZonalConfig) -> dict:
     out: dict = {}
     if "first_zone_monitor_duration_in_seconds" in value:
         out["firstZoneMonitorDurationInSeconds"] = value[
@@ -76,14 +76,14 @@ def serialize_cbor(value: ZonalConfig) -> dict:
         import capo_codedeploy.types.minimum_healthy_hosts_per_zone
 
         out["minimumHealthyHostsPerZone"] = (
-            capo_codedeploy.types.minimum_healthy_hosts_per_zone.serialize_cbor(
+            capo_codedeploy.types.minimum_healthy_hosts_per_zone._serialize_cbor(
                 value["minimum_healthy_hosts_per_zone"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ZonalConfig:
+def _deserialize_cbor(data: dict) -> ZonalConfig:
     out: ZonalConfig = {}  # type: ignore[typeddict-item]
     if data.get("firstZoneMonitorDurationInSeconds") is not None:
         out["first_zone_monitor_duration_in_seconds"] = data[
@@ -95,7 +95,7 @@ def deserialize_cbor(data: dict) -> ZonalConfig:
         import capo_codedeploy.types.minimum_healthy_hosts_per_zone
 
         out["minimum_healthy_hosts_per_zone"] = (
-            capo_codedeploy.types.minimum_healthy_hosts_per_zone.deserialize_cbor(
+            capo_codedeploy.types.minimum_healthy_hosts_per_zone._deserialize_cbor(
                 data["minimumHealthyHostsPerZone"]
             )
         )

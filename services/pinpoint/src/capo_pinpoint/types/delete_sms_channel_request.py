@@ -14,6 +14,6 @@ class DeleteSmsChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSmsChannelRequest) -> dict:
+def _serialize_json(value: DeleteSmsChannelRequest) -> dict:
     out: dict = {}
     return out

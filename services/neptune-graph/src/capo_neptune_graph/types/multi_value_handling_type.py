@@ -9,9 +9,9 @@ MultiValueHandlingType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiValueHandlingType) -> str:
+def _serialize_json(value: MultiValueHandlingType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MultiValueHandlingType:
+def _deserialize_json(data: str) -> MultiValueHandlingType:
     return cast(MultiValueHandlingType, data)

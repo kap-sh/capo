@@ -9,9 +9,9 @@ GeoMatchLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeoMatchLevel) -> str:
+def _serialize_json(value: GeoMatchLevel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GeoMatchLevel:
+def _deserialize_json(data: str) -> GeoMatchLevel:
     return cast(GeoMatchLevel, data)

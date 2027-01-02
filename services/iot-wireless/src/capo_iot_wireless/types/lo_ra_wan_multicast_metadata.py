@@ -13,7 +13,7 @@ class LoRaWANMulticastMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoRaWANMulticastMetadata) -> dict:
+def _serialize_json(value: LoRaWANMulticastMetadata) -> dict:
     out: dict = {}
     if "f_port" in value:
         out["FPort"] = value["f_port"]

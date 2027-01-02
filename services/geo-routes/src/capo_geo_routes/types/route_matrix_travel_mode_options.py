@@ -26,44 +26,44 @@ class RouteMatrixTravelModeOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteMatrixTravelModeOptions) -> dict:
+def _serialize_json(value: RouteMatrixTravelModeOptions) -> dict:
     out: dict = {}
     if "car" in value:
         import capo_geo_routes.types.route_matrix_car_options
 
-        out["Car"] = capo_geo_routes.types.route_matrix_car_options.serialize_json(
+        out["Car"] = capo_geo_routes.types.route_matrix_car_options._serialize_json(
             value["car"]
         )
     if "scooter" in value:
         import capo_geo_routes.types.route_matrix_scooter_options
 
         out["Scooter"] = (
-            capo_geo_routes.types.route_matrix_scooter_options.serialize_json(
+            capo_geo_routes.types.route_matrix_scooter_options._serialize_json(
                 value["scooter"]
             )
         )
     if "truck" in value:
         import capo_geo_routes.types.route_matrix_truck_options
 
-        out["Truck"] = capo_geo_routes.types.route_matrix_truck_options.serialize_json(
+        out["Truck"] = capo_geo_routes.types.route_matrix_truck_options._serialize_json(
             value["truck"]
         )
     return out
 
 
-def redact_sensitive(value: RouteMatrixTravelModeOptions) -> dict[str, Any]:
+def _redact_sensitive(value: RouteMatrixTravelModeOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "car" in value:
         import capo_geo_routes.types.route_matrix_car_options
 
-        out["car"] = capo_geo_routes.types.route_matrix_car_options.redact_sensitive(
+        out["car"] = capo_geo_routes.types.route_matrix_car_options._redact_sensitive(
             value["car"]
         )
     if "scooter" in value:
         import capo_geo_routes.types.route_matrix_scooter_options
 
         out["scooter"] = (
-            capo_geo_routes.types.route_matrix_scooter_options.redact_sensitive(
+            capo_geo_routes.types.route_matrix_scooter_options._redact_sensitive(
                 value["scooter"]
             )
         )
@@ -71,7 +71,7 @@ def redact_sensitive(value: RouteMatrixTravelModeOptions) -> dict[str, Any]:
         import capo_geo_routes.types.route_matrix_truck_options
 
         out["truck"] = (
-            capo_geo_routes.types.route_matrix_truck_options.redact_sensitive(
+            capo_geo_routes.types.route_matrix_truck_options._redact_sensitive(
                 value["truck"]
             )
         )

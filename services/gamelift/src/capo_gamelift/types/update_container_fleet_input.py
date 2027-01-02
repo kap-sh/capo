@@ -75,7 +75,7 @@ class UpdateContainerFleetInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateContainerFleetInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateContainerFleetInput) -> dict:
     out: dict = {}
     if "fleet_id" in value:
         out["FleetId"] = value["fleet_id"]
@@ -95,7 +95,7 @@ def serialize_aws_json_1_1(value: UpdateContainerFleetInput) -> dict:
         import capo_gamelift.types.connection_port_range
 
         out["InstanceConnectionPortRange"] = (
-            capo_gamelift.types.connection_port_range.serialize_aws_json_1_1(
+            capo_gamelift.types.connection_port_range._serialize_aws_json_1_1(
                 value["instance_connection_port_range"]
             )
         )
@@ -103,7 +103,7 @@ def serialize_aws_json_1_1(value: UpdateContainerFleetInput) -> dict:
         import capo_gamelift.types.ip_permissions_list
 
         out["InstanceInboundPermissionAuthorizations"] = (
-            capo_gamelift.types.ip_permissions_list.serialize_aws_json_1_1(
+            capo_gamelift.types.ip_permissions_list._serialize_aws_json_1_1(
                 value["instance_inbound_permission_authorizations"]
             )
         )
@@ -111,7 +111,7 @@ def serialize_aws_json_1_1(value: UpdateContainerFleetInput) -> dict:
         import capo_gamelift.types.ip_permissions_list
 
         out["InstanceInboundPermissionRevocations"] = (
-            capo_gamelift.types.ip_permissions_list.serialize_aws_json_1_1(
+            capo_gamelift.types.ip_permissions_list._serialize_aws_json_1_1(
                 value["instance_inbound_permission_revocations"]
             )
         )
@@ -119,7 +119,7 @@ def serialize_aws_json_1_1(value: UpdateContainerFleetInput) -> dict:
         import capo_gamelift.types.deployment_configuration
 
         out["DeploymentConfiguration"] = (
-            capo_gamelift.types.deployment_configuration.serialize_aws_json_1_1(
+            capo_gamelift.types.deployment_configuration._serialize_aws_json_1_1(
                 value["deployment_configuration"]
             )
         )
@@ -129,7 +129,7 @@ def serialize_aws_json_1_1(value: UpdateContainerFleetInput) -> dict:
         import capo_gamelift.types.metric_group_list
 
         out["MetricGroups"] = (
-            capo_gamelift.types.metric_group_list.serialize_aws_json_1_1(
+            capo_gamelift.types.metric_group_list._serialize_aws_json_1_1(
                 value["metric_groups"]
             )
         )
@@ -137,7 +137,7 @@ def serialize_aws_json_1_1(value: UpdateContainerFleetInput) -> dict:
         import capo_gamelift.types.protection_policy
 
         out["NewGameSessionProtectionPolicy"] = (
-            capo_gamelift.types.protection_policy.serialize_aws_json_1_1(
+            capo_gamelift.types.protection_policy._serialize_aws_json_1_1(
                 value["new_game_session_protection_policy"]
             )
         )
@@ -145,7 +145,7 @@ def serialize_aws_json_1_1(value: UpdateContainerFleetInput) -> dict:
         import capo_gamelift.types.game_session_creation_limit_policy
 
         out["GameSessionCreationLimitPolicy"] = (
-            capo_gamelift.types.game_session_creation_limit_policy.serialize_aws_json_1_1(
+            capo_gamelift.types.game_session_creation_limit_policy._serialize_aws_json_1_1(
                 value["game_session_creation_limit_policy"]
             )
         )
@@ -153,7 +153,7 @@ def serialize_aws_json_1_1(value: UpdateContainerFleetInput) -> dict:
         import capo_gamelift.types.log_configuration
 
         out["LogConfiguration"] = (
-            capo_gamelift.types.log_configuration.serialize_aws_json_1_1(
+            capo_gamelift.types.log_configuration._serialize_aws_json_1_1(
                 value["log_configuration"]
             )
         )
@@ -161,7 +161,7 @@ def serialize_aws_json_1_1(value: UpdateContainerFleetInput) -> dict:
         import capo_gamelift.types.container_fleet_remove_attribute_list
 
         out["RemoveAttributes"] = (
-            capo_gamelift.types.container_fleet_remove_attribute_list.serialize_aws_json_1_1(
+            capo_gamelift.types.container_fleet_remove_attribute_list._serialize_aws_json_1_1(
                 value["remove_attributes"]
             )
         )
@@ -169,7 +169,7 @@ def serialize_aws_json_1_1(value: UpdateContainerFleetInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateContainerFleetInput) -> dict:
+def _serialize_cbor(value: UpdateContainerFleetInput) -> dict:
     out: dict = {}
     if "fleet_id" in value:
         out["FleetId"] = value["fleet_id"]
@@ -189,7 +189,7 @@ def serialize_cbor(value: UpdateContainerFleetInput) -> dict:
         import capo_gamelift.types.connection_port_range
 
         out["InstanceConnectionPortRange"] = (
-            capo_gamelift.types.connection_port_range.serialize_cbor(
+            capo_gamelift.types.connection_port_range._serialize_cbor(
                 value["instance_connection_port_range"]
             )
         )
@@ -197,7 +197,7 @@ def serialize_cbor(value: UpdateContainerFleetInput) -> dict:
         import capo_gamelift.types.ip_permissions_list
 
         out["InstanceInboundPermissionAuthorizations"] = (
-            capo_gamelift.types.ip_permissions_list.serialize_cbor(
+            capo_gamelift.types.ip_permissions_list._serialize_cbor(
                 value["instance_inbound_permission_authorizations"]
             )
         )
@@ -205,7 +205,7 @@ def serialize_cbor(value: UpdateContainerFleetInput) -> dict:
         import capo_gamelift.types.ip_permissions_list
 
         out["InstanceInboundPermissionRevocations"] = (
-            capo_gamelift.types.ip_permissions_list.serialize_cbor(
+            capo_gamelift.types.ip_permissions_list._serialize_cbor(
                 value["instance_inbound_permission_revocations"]
             )
         )
@@ -213,7 +213,7 @@ def serialize_cbor(value: UpdateContainerFleetInput) -> dict:
         import capo_gamelift.types.deployment_configuration
 
         out["DeploymentConfiguration"] = (
-            capo_gamelift.types.deployment_configuration.serialize_cbor(
+            capo_gamelift.types.deployment_configuration._serialize_cbor(
                 value["deployment_configuration"]
             )
         )
@@ -222,14 +222,14 @@ def serialize_cbor(value: UpdateContainerFleetInput) -> dict:
     if "metric_groups" in value:
         import capo_gamelift.types.metric_group_list
 
-        out["MetricGroups"] = capo_gamelift.types.metric_group_list.serialize_cbor(
+        out["MetricGroups"] = capo_gamelift.types.metric_group_list._serialize_cbor(
             value["metric_groups"]
         )
     if "new_game_session_protection_policy" in value:
         import capo_gamelift.types.protection_policy
 
         out["NewGameSessionProtectionPolicy"] = (
-            capo_gamelift.types.protection_policy.serialize_cbor(
+            capo_gamelift.types.protection_policy._serialize_cbor(
                 value["new_game_session_protection_policy"]
             )
         )
@@ -237,34 +237,34 @@ def serialize_cbor(value: UpdateContainerFleetInput) -> dict:
         import capo_gamelift.types.game_session_creation_limit_policy
 
         out["GameSessionCreationLimitPolicy"] = (
-            capo_gamelift.types.game_session_creation_limit_policy.serialize_cbor(
+            capo_gamelift.types.game_session_creation_limit_policy._serialize_cbor(
                 value["game_session_creation_limit_policy"]
             )
         )
     if "log_configuration" in value:
         import capo_gamelift.types.log_configuration
 
-        out["LogConfiguration"] = capo_gamelift.types.log_configuration.serialize_cbor(
+        out["LogConfiguration"] = capo_gamelift.types.log_configuration._serialize_cbor(
             value["log_configuration"]
         )
     if "remove_attributes" in value:
         import capo_gamelift.types.container_fleet_remove_attribute_list
 
         out["RemoveAttributes"] = (
-            capo_gamelift.types.container_fleet_remove_attribute_list.serialize_cbor(
+            capo_gamelift.types.container_fleet_remove_attribute_list._serialize_cbor(
                 value["remove_attributes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateContainerFleetInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateContainerFleetInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "instance_connection_port_range" in value:
         import capo_gamelift.types.connection_port_range
 
         out["instance_connection_port_range"] = (
-            capo_gamelift.types.connection_port_range.redact_sensitive(
+            capo_gamelift.types.connection_port_range._redact_sensitive(
                 value["instance_connection_port_range"]
             )
         )
@@ -272,7 +272,7 @@ def redact_sensitive(value: UpdateContainerFleetInput) -> dict[str, Any]:
         import capo_gamelift.types.ip_permissions_list
 
         out["instance_inbound_permission_authorizations"] = (
-            capo_gamelift.types.ip_permissions_list.redact_sensitive(
+            capo_gamelift.types.ip_permissions_list._redact_sensitive(
                 value["instance_inbound_permission_authorizations"]
             )
         )
@@ -280,7 +280,7 @@ def redact_sensitive(value: UpdateContainerFleetInput) -> dict[str, Any]:
         import capo_gamelift.types.ip_permissions_list
 
         out["instance_inbound_permission_revocations"] = (
-            capo_gamelift.types.ip_permissions_list.redact_sensitive(
+            capo_gamelift.types.ip_permissions_list._redact_sensitive(
                 value["instance_inbound_permission_revocations"]
             )
         )

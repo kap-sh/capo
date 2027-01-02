@@ -21,14 +21,14 @@ class DescribeNetworkInsightsAccessScopesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeNetworkInsightsAccessScopesResult:
+def _deserialize_ec2_query(el: Element) -> DescribeNetworkInsightsAccessScopesResult:
     out: DescribeNetworkInsightsAccessScopesResult = {}  # type: ignore[typeddict-item]
     child_network_insights_access_scopes = el.find("networkInsightsAccessScopeSet")
     if child_network_insights_access_scopes is not None:
         import capo_ec2.types.network_insights_access_scope_list
 
         out["network_insights_access_scopes"] = (
-            capo_ec2.types.network_insights_access_scope_list.deserialize_ec2_query(
+            capo_ec2.types.network_insights_access_scope_list._deserialize_ec2_query(
                 child_network_insights_access_scopes
             )
         )

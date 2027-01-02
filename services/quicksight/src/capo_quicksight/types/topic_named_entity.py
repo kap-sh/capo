@@ -44,7 +44,7 @@ class TopicNamedEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicNamedEntity) -> dict:
+def _serialize_json(value: TopicNamedEntity) -> dict:
     out: dict = {}
     out["EntityName"] = value["entity_name"]
     if "entity_description" in value:
@@ -52,14 +52,14 @@ def serialize_json(value: TopicNamedEntity) -> dict:
     if "entity_synonyms" in value:
         import capo_quicksight.types.synonyms
 
-        out["EntitySynonyms"] = capo_quicksight.types.synonyms.serialize_json(
+        out["EntitySynonyms"] = capo_quicksight.types.synonyms._serialize_json(
             value["entity_synonyms"]
         )
     if "semantic_entity_type" in value:
         import capo_quicksight.types.semantic_entity_type
 
         out["SemanticEntityType"] = (
-            capo_quicksight.types.semantic_entity_type.serialize_json(
+            capo_quicksight.types.semantic_entity_type._serialize_json(
                 value["semantic_entity_type"]
             )
         )
@@ -67,14 +67,14 @@ def serialize_json(value: TopicNamedEntity) -> dict:
         import capo_quicksight.types.named_entity_definitions
 
         out["Definition"] = (
-            capo_quicksight.types.named_entity_definitions.serialize_json(
+            capo_quicksight.types.named_entity_definitions._serialize_json(
                 value["definition"]
             )
         )
     if "sort" in value:
         import capo_quicksight.types.named_entity_sort_list
 
-        out["Sort"] = capo_quicksight.types.named_entity_sort_list.serialize_json(
+        out["Sort"] = capo_quicksight.types.named_entity_sort_list._serialize_json(
             value["sort"]
         )
     if "rank_order" in value:
@@ -84,7 +84,7 @@ def serialize_json(value: TopicNamedEntity) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TopicNamedEntity:
+def _deserialize_json(data: dict) -> TopicNamedEntity:
     out: TopicNamedEntity = {}  # type: ignore[typeddict-item]
     if data.get("EntityName") is not None:
         out["entity_name"] = data["EntityName"]
@@ -95,14 +95,14 @@ def deserialize_json(data: dict) -> TopicNamedEntity:
     if data.get("EntitySynonyms") is not None:
         import capo_quicksight.types.synonyms
 
-        out["entity_synonyms"] = capo_quicksight.types.synonyms.deserialize_json(
+        out["entity_synonyms"] = capo_quicksight.types.synonyms._deserialize_json(
             data["EntitySynonyms"]
         )
     if data.get("SemanticEntityType") is not None:
         import capo_quicksight.types.semantic_entity_type
 
         out["semantic_entity_type"] = (
-            capo_quicksight.types.semantic_entity_type.deserialize_json(
+            capo_quicksight.types.semantic_entity_type._deserialize_json(
                 data["SemanticEntityType"]
             )
         )
@@ -110,14 +110,14 @@ def deserialize_json(data: dict) -> TopicNamedEntity:
         import capo_quicksight.types.named_entity_definitions
 
         out["definition"] = (
-            capo_quicksight.types.named_entity_definitions.deserialize_json(
+            capo_quicksight.types.named_entity_definitions._deserialize_json(
                 data["Definition"]
             )
         )
     if data.get("Sort") is not None:
         import capo_quicksight.types.named_entity_sort_list
 
-        out["sort"] = capo_quicksight.types.named_entity_sort_list.deserialize_json(
+        out["sort"] = capo_quicksight.types.named_entity_sort_list._deserialize_json(
             data["Sort"]
         )
     if data.get("RankOrder") is not None:
@@ -127,14 +127,14 @@ def deserialize_json(data: dict) -> TopicNamedEntity:
     return out
 
 
-def redact_sensitive(value: TopicNamedEntity) -> dict[str, Any]:
+def _redact_sensitive(value: TopicNamedEntity) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "entity_description" in value:
         out["entity_description"] = "*** Sensitive Data Redacted ***"
     if "entity_synonyms" in value:
         import capo_quicksight.types.synonyms
 
-        out["entity_synonyms"] = capo_quicksight.types.synonyms.redact_sensitive(
+        out["entity_synonyms"] = capo_quicksight.types.synonyms._redact_sensitive(
             value["entity_synonyms"]
         )
     return out

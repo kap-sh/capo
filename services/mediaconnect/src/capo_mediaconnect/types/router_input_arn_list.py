@@ -11,5 +11,5 @@ RouterInputArnList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouterInputArnList) -> list:
+def _serialize_json(value: RouterInputArnList) -> list:
     return list(value)

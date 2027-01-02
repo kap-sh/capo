@@ -29,13 +29,13 @@ class CollectorHealthCheck(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CollectorHealthCheck:
+def _deserialize_aws_json_1_1(data: dict) -> CollectorHealthCheck:
     out: CollectorHealthCheck = {}  # type: ignore[typeddict-item]
     if data.get("CollectorStatus") is not None:
         import capo_database_migration_service.types.collector_status
 
         out["collector_status"] = (
-            capo_database_migration_service.types.collector_status.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.collector_status._deserialize_aws_json_1_1(
                 data["CollectorStatus"]
             )
         )

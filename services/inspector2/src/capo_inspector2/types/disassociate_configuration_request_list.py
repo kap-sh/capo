@@ -11,13 +11,13 @@ DisassociateConfigurationRequestList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateConfigurationRequestList) -> list:
+def _serialize_json(value: DisassociateConfigurationRequestList) -> list:
     import capo_inspector2.types.disassociate_configuration_request
 
     out: list = []
     for item in value:
         out.append(
-            capo_inspector2.types.disassociate_configuration_request.serialize_json(
+            capo_inspector2.types.disassociate_configuration_request._serialize_json(
                 item
             )
         )

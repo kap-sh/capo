@@ -11,20 +11,20 @@ SearchResultItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SearchResultItems:
+def _deserialize_json(data: list) -> SearchResultItems:
     import capo_datazone.types.search_result_item
 
     out: SearchResultItems = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.search_result_item.deserialize_json(item))
+        out.append(capo_datazone.types.search_result_item._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: SearchResultItems) -> list[Any]:
+def _redact_sensitive(value: SearchResultItems) -> list[Any]:
     import capo_datazone.types.search_result_item
 
     return [
-        capo_datazone.types.search_result_item.redact_sensitive(item) for item in value
+        capo_datazone.types.search_result_item._redact_sensitive(item) for item in value
     ]

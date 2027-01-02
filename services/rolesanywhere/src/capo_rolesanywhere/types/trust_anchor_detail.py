@@ -50,7 +50,7 @@ class TrustAnchorDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TrustAnchorDetail:
+def _deserialize_json(data: dict) -> TrustAnchorDetail:
     out: TrustAnchorDetail = {}  # type: ignore[typeddict-item]
     if data.get("trustAnchorId") is not None:
         out["trust_anchor_id"] = data["trustAnchorId"]
@@ -61,7 +61,9 @@ def deserialize_json(data: dict) -> TrustAnchorDetail:
     if data.get("source") is not None:
         import capo_rolesanywhere.types.source
 
-        out["source"] = capo_rolesanywhere.types.source.deserialize_json(data["source"])
+        out["source"] = capo_rolesanywhere.types.source._deserialize_json(
+            data["source"]
+        )
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
     if data.get("crlDpRevocationEnabled") is not None:
@@ -82,7 +84,7 @@ def deserialize_json(data: dict) -> TrustAnchorDetail:
         import capo_rolesanywhere.types.notification_setting_details
 
         out["notification_settings"] = (
-            capo_rolesanywhere.types.notification_setting_details.deserialize_json(
+            capo_rolesanywhere.types.notification_setting_details._deserialize_json(
                 data["notificationSettings"]
             )
         )

@@ -14,12 +14,12 @@ class GetUserSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetUserSettingsResponse:
+def _deserialize_json(data: dict) -> GetUserSettingsResponse:
     out: GetUserSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserSettings") is not None:
         import capo_chime.types.user_settings
 
-        out["user_settings"] = capo_chime.types.user_settings.deserialize_json(
+        out["user_settings"] = capo_chime.types.user_settings._deserialize_json(
             data["UserSettings"]
         )
     return out

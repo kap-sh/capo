@@ -79,7 +79,7 @@ class IntermediateTable(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntermediateTable:
+def _deserialize_json(data: dict) -> IntermediateTable:
     out: IntermediateTable = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -115,14 +115,14 @@ def deserialize_json(data: dict) -> IntermediateTable:
         import capo_cleanrooms.types.child_resource_list
 
         out["child_resources"] = (
-            capo_cleanrooms.types.child_resource_list.deserialize_json(
+            capo_cleanrooms.types.child_resource_list._deserialize_json(
                 data["childResources"]
             )
         )
     if data.get("createTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["create_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["create_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["createTime"]
         )
     else:
@@ -134,7 +134,7 @@ def deserialize_json(data: dict) -> IntermediateTable:
     if data.get("updateTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["update_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["update_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["updateTime"]
         )
     else:
@@ -147,7 +147,7 @@ def deserialize_json(data: dict) -> IntermediateTable:
         import capo_cleanrooms.types.intermediate_table_status
 
         out["status"] = (
-            capo_cleanrooms.types.intermediate_table_status.deserialize_json(
+            capo_cleanrooms.types.intermediate_table_status._deserialize_json(
                 data["status"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_json(data: dict) -> IntermediateTable:
         import capo_cleanrooms.types.population_analysis_configuration
 
         out["population_analysis_configuration"] = (
-            capo_cleanrooms.types.population_analysis_configuration.deserialize_json(
+            capo_cleanrooms.types.population_analysis_configuration._deserialize_json(
                 data["populationAnalysisConfiguration"]
             )
         )
@@ -178,7 +178,7 @@ def deserialize_json(data: dict) -> IntermediateTable:
         import capo_cleanrooms.types.dependency_list
 
         out["table_dependencies"] = (
-            capo_cleanrooms.types.dependency_list.deserialize_json(
+            capo_cleanrooms.types.dependency_list._deserialize_json(
                 data["tableDependencies"]
             )
         )
@@ -186,7 +186,7 @@ def deserialize_json(data: dict) -> IntermediateTable:
         import capo_cleanrooms.types.intermediate_table_active_version
 
         out["intermediate_table_version"] = (
-            capo_cleanrooms.types.intermediate_table_active_version.deserialize_json(
+            capo_cleanrooms.types.intermediate_table_active_version._deserialize_json(
                 data["intermediateTableVersion"]
             )
         )
@@ -194,7 +194,7 @@ def deserialize_json(data: dict) -> IntermediateTable:
         import capo_cleanrooms.types.intermediate_table_analysis_rule_type_list
 
         out["analysis_rule_types"] = (
-            capo_cleanrooms.types.intermediate_table_analysis_rule_type_list.deserialize_json(
+            capo_cleanrooms.types.intermediate_table_analysis_rule_type_list._deserialize_json(
                 data["analysisRuleTypes"]
             )
         )
@@ -202,20 +202,20 @@ def deserialize_json(data: dict) -> IntermediateTable:
         import capo_cleanrooms.types.intermediate_table_schema
 
         out["schema"] = (
-            capo_cleanrooms.types.intermediate_table_schema.deserialize_json(
+            capo_cleanrooms.types.intermediate_table_schema._deserialize_json(
                 data["schema"]
             )
         )
     return out
 
 
-def redact_sensitive(value: IntermediateTable) -> dict[str, Any]:
+def _redact_sensitive(value: IntermediateTable) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "population_analysis_configuration" in value:
         import capo_cleanrooms.types.population_analysis_configuration
 
         out["population_analysis_configuration"] = (
-            capo_cleanrooms.types.population_analysis_configuration.redact_sensitive(
+            capo_cleanrooms.types.population_analysis_configuration._redact_sensitive(
                 value["population_analysis_configuration"]
             )
         )
@@ -223,7 +223,7 @@ def redact_sensitive(value: IntermediateTable) -> dict[str, Any]:
         import capo_cleanrooms.types.intermediate_table_active_version
 
         out["intermediate_table_version"] = (
-            capo_cleanrooms.types.intermediate_table_active_version.redact_sensitive(
+            capo_cleanrooms.types.intermediate_table_active_version._redact_sensitive(
                 value["intermediate_table_version"]
             )
         )

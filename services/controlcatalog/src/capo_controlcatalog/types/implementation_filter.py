@@ -21,13 +21,13 @@ class ImplementationFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImplementationFilter) -> dict:
+def _serialize_json(value: ImplementationFilter) -> dict:
     out: dict = {}
     if "types" in value:
         import capo_controlcatalog.types.implementation_type_filter_list
 
         out["Types"] = (
-            capo_controlcatalog.types.implementation_type_filter_list.serialize_json(
+            capo_controlcatalog.types.implementation_type_filter_list._serialize_json(
                 value["types"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: ImplementationFilter) -> dict:
         import capo_controlcatalog.types.implementation_identifier_filter_list
 
         out["Identifiers"] = (
-            capo_controlcatalog.types.implementation_identifier_filter_list.serialize_json(
+            capo_controlcatalog.types.implementation_identifier_filter_list._serialize_json(
                 value["identifiers"]
             )
         )

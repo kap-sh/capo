@@ -49,17 +49,17 @@ class S3HudiDirectTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3HudiDirectTarget) -> dict:
+def _serialize_aws_json_1_1(value: S3HudiDirectTarget) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_glue.types.one_input
 
-    out["Inputs"] = capo_glue.types.one_input.serialize_aws_json_1_1(value["inputs"])
+    out["Inputs"] = capo_glue.types.one_input._serialize_aws_json_1_1(value["inputs"])
     out["Path"] = value["path"]
     import capo_glue.types.hudi_target_compression_type
 
     out["Compression"] = (
-        capo_glue.types.hudi_target_compression_type.serialize_aws_json_1_1(
+        capo_glue.types.hudi_target_compression_type._serialize_aws_json_1_1(
             value["compression"]
         )
     )
@@ -69,19 +69,19 @@ def serialize_aws_json_1_1(value: S3HudiDirectTarget) -> dict:
         import capo_glue.types.glue_studio_path_list
 
         out["PartitionKeys"] = (
-            capo_glue.types.glue_studio_path_list.serialize_aws_json_1_1(
+            capo_glue.types.glue_studio_path_list._serialize_aws_json_1_1(
                 value["partition_keys"]
             )
         )
     import capo_glue.types.target_format
 
-    out["Format"] = capo_glue.types.target_format.serialize_aws_json_1_1(
+    out["Format"] = capo_glue.types.target_format._serialize_aws_json_1_1(
         value["format"]
     )
     import capo_glue.types.additional_options
 
     out["AdditionalOptions"] = (
-        capo_glue.types.additional_options.serialize_aws_json_1_1(
+        capo_glue.types.additional_options._serialize_aws_json_1_1(
             value["additional_options"]
         )
     )
@@ -89,7 +89,7 @@ def serialize_aws_json_1_1(value: S3HudiDirectTarget) -> dict:
         import capo_glue.types.direct_schema_change_policy
 
         out["SchemaChangePolicy"] = (
-            capo_glue.types.direct_schema_change_policy.serialize_aws_json_1_1(
+            capo_glue.types.direct_schema_change_policy._serialize_aws_json_1_1(
                 value["schema_change_policy"]
             )
         )
@@ -97,14 +97,14 @@ def serialize_aws_json_1_1(value: S3HudiDirectTarget) -> dict:
         import capo_glue.types.auto_data_quality
 
         out["AutoDataQuality"] = (
-            capo_glue.types.auto_data_quality.serialize_aws_json_1_1(
+            capo_glue.types.auto_data_quality._serialize_aws_json_1_1(
                 value["auto_data_quality"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3HudiDirectTarget:
+def _deserialize_aws_json_1_1(data: dict) -> S3HudiDirectTarget:
     out: S3HudiDirectTarget = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3HudiDirectTarget:
     if data.get("Inputs") is not None:
         import capo_glue.types.one_input
 
-        out["inputs"] = capo_glue.types.one_input.deserialize_aws_json_1_1(
+        out["inputs"] = capo_glue.types.one_input._deserialize_aws_json_1_1(
             data["Inputs"]
         )
     else:
@@ -126,7 +126,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3HudiDirectTarget:
         import capo_glue.types.hudi_target_compression_type
 
         out["compression"] = (
-            capo_glue.types.hudi_target_compression_type.deserialize_aws_json_1_1(
+            capo_glue.types.hudi_target_compression_type._deserialize_aws_json_1_1(
                 data["Compression"]
             )
         )
@@ -142,14 +142,14 @@ def deserialize_aws_json_1_1(data: dict) -> S3HudiDirectTarget:
         import capo_glue.types.glue_studio_path_list
 
         out["partition_keys"] = (
-            capo_glue.types.glue_studio_path_list.deserialize_aws_json_1_1(
+            capo_glue.types.glue_studio_path_list._deserialize_aws_json_1_1(
                 data["PartitionKeys"]
             )
         )
     if data.get("Format") is not None:
         import capo_glue.types.target_format
 
-        out["format"] = capo_glue.types.target_format.deserialize_aws_json_1_1(
+        out["format"] = capo_glue.types.target_format._deserialize_aws_json_1_1(
             data["Format"]
         )
     else:
@@ -160,7 +160,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3HudiDirectTarget:
         import capo_glue.types.additional_options
 
         out["additional_options"] = (
-            capo_glue.types.additional_options.deserialize_aws_json_1_1(
+            capo_glue.types.additional_options._deserialize_aws_json_1_1(
                 data["AdditionalOptions"]
             )
         )
@@ -170,7 +170,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3HudiDirectTarget:
         import capo_glue.types.direct_schema_change_policy
 
         out["schema_change_policy"] = (
-            capo_glue.types.direct_schema_change_policy.deserialize_aws_json_1_1(
+            capo_glue.types.direct_schema_change_policy._deserialize_aws_json_1_1(
                 data["SchemaChangePolicy"]
             )
         )
@@ -178,7 +178,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3HudiDirectTarget:
         import capo_glue.types.auto_data_quality
 
         out["auto_data_quality"] = (
-            capo_glue.types.auto_data_quality.deserialize_aws_json_1_1(
+            capo_glue.types.auto_data_quality._deserialize_aws_json_1_1(
                 data["AutoDataQuality"]
             )
         )

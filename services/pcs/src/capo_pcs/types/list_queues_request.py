@@ -19,7 +19,7 @@ class ListQueuesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListQueuesRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListQueuesRequest) -> dict:
     out: dict = {}
     out["clusterIdentifier"] = value["cluster_identifier"]
     if "next_token" in value:

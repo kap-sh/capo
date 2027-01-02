@@ -88,9 +88,9 @@ class Crl:
         ) -> dict[str, Any]:
             import capo_rolesanywhere.types.import_crl_request
 
-            return capo_rolesanywhere.types.import_crl_request.redact_sensitive(input_)
+            return capo_rolesanywhere.types.import_crl_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ImportCrl", redact_input=_redact_input)
         )
         input_: capo_rolesanywhere.types.import_crl_request.ImportCrlRequest = {
@@ -144,7 +144,7 @@ class Crl:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCrl")
         )
         input_: capo_rolesanywhere.types.scalar_crl_request.ScalarCrlRequest = {
@@ -198,7 +198,7 @@ class Crl:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCrl")
         )
         input_: capo_rolesanywhere.types.update_crl_request.UpdateCrlRequest = {
@@ -251,7 +251,7 @@ class Crl:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCrl")
         )
         input_: capo_rolesanywhere.types.scalar_crl_request.ScalarCrlRequest = {
@@ -300,7 +300,7 @@ class Crl:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCrls")
         )
         input_: capo_rolesanywhere.types.list_request.ListRequest = {}
@@ -349,7 +349,7 @@ class Crl:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisableCrl")
         )
         input_: capo_rolesanywhere.types.scalar_crl_request.ScalarCrlRequest = {
@@ -396,7 +396,7 @@ class Crl:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("EnableCrl")
         )
         input_: capo_rolesanywhere.types.scalar_crl_request.ScalarCrlRequest = {
@@ -464,9 +464,9 @@ class AsyncCrl:
         ) -> dict[str, Any]:
             import capo_rolesanywhere.types.import_crl_request
 
-            return capo_rolesanywhere.types.import_crl_request.redact_sensitive(input_)
+            return capo_rolesanywhere.types.import_crl_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ImportCrl", redact_input=_redact_input)
         )
         input_: capo_rolesanywhere.types.import_crl_request.ImportCrlRequest = {
@@ -521,7 +521,7 @@ class AsyncCrl:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCrl")
         )
         input_: capo_rolesanywhere.types.scalar_crl_request.ScalarCrlRequest = {
@@ -576,7 +576,7 @@ class AsyncCrl:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCrl")
         )
         input_: capo_rolesanywhere.types.update_crl_request.UpdateCrlRequest = {
@@ -630,7 +630,7 @@ class AsyncCrl:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCrl")
         )
         input_: capo_rolesanywhere.types.scalar_crl_request.ScalarCrlRequest = {
@@ -680,7 +680,7 @@ class AsyncCrl:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCrls")
         )
         input_: capo_rolesanywhere.types.list_request.ListRequest = {}
@@ -730,7 +730,7 @@ class AsyncCrl:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisableCrl")
         )
         input_: capo_rolesanywhere.types.scalar_crl_request.ScalarCrlRequest = {
@@ -778,7 +778,7 @@ class AsyncCrl:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("EnableCrl")
         )
         input_: capo_rolesanywhere.types.scalar_crl_request.ScalarCrlRequest = {

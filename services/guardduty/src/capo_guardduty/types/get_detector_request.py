@@ -14,6 +14,6 @@ class GetDetectorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDetectorRequest) -> dict:
+def _serialize_json(value: GetDetectorRequest) -> dict:
     out: dict = {}
     return out

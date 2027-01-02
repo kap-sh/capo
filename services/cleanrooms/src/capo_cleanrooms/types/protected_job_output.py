@@ -26,12 +26,12 @@ ProtectedJobOutput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProtectedJobOutput:
+def _deserialize_json(data: dict) -> ProtectedJobOutput:
     if data.get("s3") is not None:
         import capo_cleanrooms.types.protected_job_s3_output
 
         return {
-            "s3": capo_cleanrooms.types.protected_job_s3_output.deserialize_json(
+            "s3": capo_cleanrooms.types.protected_job_s3_output._deserialize_json(
                 data["s3"]
             )
         }
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> ProtectedJobOutput:
         import capo_cleanrooms.types.protected_job_member_output_list
 
         return {
-            "memberList": capo_cleanrooms.types.protected_job_member_output_list.deserialize_json(
+            "memberList": capo_cleanrooms.types.protected_job_member_output_list._deserialize_json(
                 data["memberList"]
             )
         }

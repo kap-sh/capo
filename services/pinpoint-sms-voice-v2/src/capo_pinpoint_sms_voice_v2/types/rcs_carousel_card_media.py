@@ -20,7 +20,7 @@ class RcsCarouselCardMedia(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RcsCarouselCardMedia) -> dict:
+def _serialize_aws_json_1_0(value: RcsCarouselCardMedia) -> dict:
     out: dict = {}
     out["FileUrl"] = value["file_url"]
     if "thumbnail_url" in value:

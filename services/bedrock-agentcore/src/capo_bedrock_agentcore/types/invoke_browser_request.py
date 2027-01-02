@@ -19,11 +19,11 @@ class InvokeBrowserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvokeBrowserRequest) -> dict:
+def _serialize_json(value: InvokeBrowserRequest) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.browser_action
 
-    out["action"] = capo_bedrock_agentcore.types.browser_action.serialize_json(
+    out["action"] = capo_bedrock_agentcore.types.browser_action._serialize_json(
         value["action"]
     )
     return out

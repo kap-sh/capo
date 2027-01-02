@@ -27,7 +27,7 @@ class CreateConnectorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConnectorRequest) -> dict:
+def _serialize_json(value: CreateConnectorRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -37,14 +37,14 @@ def serialize_json(value: CreateConnectorRequest) -> dict:
         import capo_securityhub.types.cspm_provider_configuration
 
         out["Provider"] = (
-            capo_securityhub.types.cspm_provider_configuration.serialize_json(
+            capo_securityhub.types.cspm_provider_configuration._serialize_json(
                 value["provider"]
             )
         )
     if "tags" in value:
         import capo_securityhub.types.tag_map
 
-        out["Tags"] = capo_securityhub.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_securityhub.types.tag_map._serialize_json(value["tags"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out

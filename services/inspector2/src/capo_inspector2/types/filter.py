@@ -44,7 +44,7 @@ class Filter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Filter:
+def _deserialize_json(data: dict) -> Filter:
     out: Filter = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> Filter:
     if data.get("criteria") is not None:
         import capo_inspector2.types.filter_criteria
 
-        out["criteria"] = capo_inspector2.types.filter_criteria.deserialize_json(
+        out["criteria"] = capo_inspector2.types.filter_criteria._deserialize_json(
             data["criteria"]
         )
     else:
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> Filter:
     if data.get("createdAt") is not None:
         import capo_inspector2.types.date_time_timestamp
 
-        out["created_at"] = capo_inspector2.types.date_time_timestamp.deserialize_json(
+        out["created_at"] = capo_inspector2.types.date_time_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> Filter:
     if data.get("updatedAt") is not None:
         import capo_inspector2.types.date_time_timestamp
 
-        out["updated_at"] = capo_inspector2.types.date_time_timestamp.deserialize_json(
+        out["updated_at"] = capo_inspector2.types.date_time_timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -97,5 +97,5 @@ def deserialize_json(data: dict) -> Filter:
     if data.get("tags") is not None:
         import capo_inspector2.types.tag_map
 
-        out["tags"] = capo_inspector2.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_inspector2.types.tag_map._deserialize_json(data["tags"])
     return out

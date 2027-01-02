@@ -19,13 +19,13 @@ class LicenseServerSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LicenseServerSettings) -> dict:
+def _serialize_json(value: LicenseServerSettings) -> dict:
     out: dict = {}
     out["ServerType"] = value["server_type"]
     import capo_license_manager_user_subscriptions.types.server_settings
 
     out["ServerSettings"] = (
-        capo_license_manager_user_subscriptions.types.server_settings.serialize_json(
+        capo_license_manager_user_subscriptions.types.server_settings._serialize_json(
             value["server_settings"]
         )
     )

@@ -17,12 +17,12 @@ class ListIndicesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListIndicesResponse:
+def _deserialize_json(data: dict) -> ListIndicesResponse:
     out: ListIndicesResponse = {}  # type: ignore[typeddict-item]
     if data.get("indexNames") is not None:
         import capo_iot.types.index_names_list
 
-        out["index_names"] = capo_iot.types.index_names_list.deserialize_json(
+        out["index_names"] = capo_iot.types.index_names_list._deserialize_json(
             data["indexNames"]
         )
     if data.get("nextToken") is not None:

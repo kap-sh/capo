@@ -11,7 +11,7 @@ CostAllocationTagBackfillRequestList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CostAllocationTagBackfillRequestList:
+def _deserialize_aws_json_1_1(data: list) -> CostAllocationTagBackfillRequestList:
     import capo_cost_explorer.types.cost_allocation_tag_backfill_request
 
     out: CostAllocationTagBackfillRequestList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> CostAllocationTagBackfillRequestList
         if item is None:
             continue
         out.append(
-            capo_cost_explorer.types.cost_allocation_tag_backfill_request.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_allocation_tag_backfill_request._deserialize_aws_json_1_1(
                 item
             )
         )

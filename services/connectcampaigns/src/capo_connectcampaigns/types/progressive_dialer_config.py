@@ -19,7 +19,7 @@ class ProgressiveDialerConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProgressiveDialerConfig) -> dict:
+def _serialize_json(value: ProgressiveDialerConfig) -> dict:
     out: dict = {}
     out["bandwidthAllocation"] = (
         "NaN"
@@ -43,7 +43,7 @@ def serialize_json(value: ProgressiveDialerConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ProgressiveDialerConfig:
+def _deserialize_json(data: dict) -> ProgressiveDialerConfig:
     out: ProgressiveDialerConfig = {}  # type: ignore[typeddict-item]
     if data.get("bandwidthAllocation") is not None:
         out["bandwidth_allocation"] = float(data["bandwidthAllocation"])

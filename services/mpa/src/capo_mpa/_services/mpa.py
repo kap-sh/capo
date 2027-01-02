@@ -189,7 +189,7 @@ class MPAClient:
         self.identity_source = IdentitySource(self)
         self.session = Session(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[MPAClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -262,9 +262,9 @@ class MPAClient:
         ) -> dict[str, Any]:
             import capo_mpa.types.get_policy_version_response
 
-            return capo_mpa.types.get_policy_version_response.redact_sensitive(output)
+            return capo_mpa.types.get_policy_version_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetPolicyVersion", redact_output=_redact_output),
         )
@@ -323,9 +323,9 @@ class MPAClient:
         ) -> dict[str, Any]:
             import capo_mpa.types.get_resource_policy_response
 
-            return capo_mpa.types.get_resource_policy_response.redact_sensitive(output)
+            return capo_mpa.types.get_resource_policy_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetResourcePolicy", redact_output=_redact_output),
         )
@@ -378,7 +378,7 @@ class MPAClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPolicies")
         )
         input_: capo_mpa.types.list_policies_request.ListPoliciesRequest = {}
@@ -455,7 +455,7 @@ class MPAClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPolicyVersions")
         )
         input_: capo_mpa.types.list_policy_versions_request.ListPolicyVersionsRequest = {
@@ -536,7 +536,7 @@ class MPAClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourcePolicies")
         )
         input_: capo_mpa.types.list_resource_policies_request.ListResourcePoliciesRequest = {
@@ -618,11 +618,11 @@ class MPAClient:
         ) -> dict[str, Any]:
             import capo_mpa.types.list_tags_for_resource_response
 
-            return capo_mpa.types.list_tags_for_resource_response.redact_sensitive(
+            return capo_mpa.types.list_tags_for_resource_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTagsForResource", redact_output=_redact_output),
         )
@@ -680,9 +680,9 @@ class MPAClient:
         ) -> dict[str, Any]:
             import capo_mpa.types.tag_resource_request
 
-            return capo_mpa.types.tag_resource_request.redact_sensitive(input_)
+            return capo_mpa.types.tag_resource_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("TagResource", redact_input=_redact_input),
         )
@@ -740,9 +740,9 @@ class MPAClient:
         ) -> dict[str, Any]:
             import capo_mpa.types.untag_resource_request
 
-            return capo_mpa.types.untag_resource_request.redact_sensitive(input_)
+            return capo_mpa.types.untag_resource_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UntagResource", redact_input=_redact_input),
         )
@@ -811,9 +811,9 @@ class MPAClient:
         ) -> dict[str, Any]:
             import capo_mpa.types.create_approval_team_request
 
-            return capo_mpa.types.create_approval_team_request.redact_sensitive(input_)
+            return capo_mpa.types.create_approval_team_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateApprovalTeam", redact_input=_redact_input),
         )
@@ -877,9 +877,9 @@ class MPAClient:
         ) -> dict[str, Any]:
             import capo_mpa.types.get_approval_team_response
 
-            return capo_mpa.types.get_approval_team_response.redact_sensitive(output)
+            return capo_mpa.types.get_approval_team_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetApprovalTeam", redact_output=_redact_output),
         )
@@ -948,9 +948,9 @@ class MPAClient:
         ) -> dict[str, Any]:
             import capo_mpa.types.update_approval_team_request
 
-            return capo_mpa.types.update_approval_team_request.redact_sensitive(input_)
+            return capo_mpa.types.update_approval_team_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateApprovalTeam", redact_input=_redact_input),
         )
@@ -1011,7 +1011,7 @@ class MPAClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInactiveApprovalTeamVersion")
         )
         input_: capo_mpa.types.delete_inactive_approval_team_version_request.DeleteInactiveApprovalTeamVersionRequest = {
@@ -1067,9 +1067,9 @@ class MPAClient:
         ) -> dict[str, Any]:
             import capo_mpa.types.list_approval_teams_response
 
-            return capo_mpa.types.list_approval_teams_response.redact_sensitive(output)
+            return capo_mpa.types.list_approval_teams_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListApprovalTeams", redact_output=_redact_output),
         )
@@ -1146,7 +1146,7 @@ class MPAClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartActiveApprovalTeamDeletion")
         )
         input_: capo_mpa.types.start_active_approval_team_deletion_request.StartActiveApprovalTeamDeletionRequest = {
@@ -1201,7 +1201,7 @@ class MPAClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartApprovalTeamBaseline")
         )
         input_: capo_mpa.types.start_approval_team_baseline_request.StartApprovalTeamBaselineRequest = {
@@ -1261,11 +1261,11 @@ class MPAClient:
         ) -> dict[str, Any]:
             import capo_mpa.types.create_identity_source_request
 
-            return capo_mpa.types.create_identity_source_request.redact_sensitive(
+            return capo_mpa.types.create_identity_source_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateIdentitySource", redact_input=_redact_input),
         )
@@ -1320,7 +1320,7 @@ class MPAClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIdentitySource")
         )
         input_: capo_mpa.types.get_identity_source_request.GetIdentitySourceRequest = {
@@ -1367,7 +1367,7 @@ class MPAClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIdentitySource")
         )
         input_: capo_mpa.types.delete_identity_source_request.DeleteIdentitySourceRequest = {
@@ -1417,7 +1417,7 @@ class MPAClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIdentitySources")
         )
         input_: capo_mpa.types.list_identity_sources_request.ListIdentitySourcesRequest = {}
@@ -1495,9 +1495,9 @@ class MPAClient:
         ) -> dict[str, Any]:
             import capo_mpa.types.get_session_response
 
-            return capo_mpa.types.get_session_response.redact_sensitive(output)
+            return capo_mpa.types.get_session_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSession", redact_output=_redact_output),
         )
@@ -1548,7 +1548,7 @@ class MPAClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelSession")
         )
         input_: capo_mpa.types.cancel_session_request.CancelSessionRequest = {
@@ -1608,9 +1608,9 @@ class MPAClient:
         ) -> dict[str, Any]:
             import capo_mpa.types.list_sessions_response
 
-            return capo_mpa.types.list_sessions_response.redact_sensitive(output)
+            return capo_mpa.types.list_sessions_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListSessions", redact_output=_redact_output),
         )

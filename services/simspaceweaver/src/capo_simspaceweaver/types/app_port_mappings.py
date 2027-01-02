@@ -11,7 +11,7 @@ AppPortMappings: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AppPortMappings:
+def _deserialize_json(data: list) -> AppPortMappings:
     import capo_simspaceweaver.types.simulation_app_port_mapping
 
     out: AppPortMappings = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> AppPortMappings:
         if item is None:
             continue
         out.append(
-            capo_simspaceweaver.types.simulation_app_port_mapping.deserialize_json(item)
+            capo_simspaceweaver.types.simulation_app_port_mapping._deserialize_json(
+                item
+            )
         )
     return out

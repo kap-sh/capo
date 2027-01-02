@@ -17,13 +17,13 @@ class ListPlaceIndexesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPlaceIndexesResponse:
+def _deserialize_json(data: dict) -> ListPlaceIndexesResponse:
     out: ListPlaceIndexesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Entries") is not None:
         import capo_location.types.list_place_indexes_response_entry_list
 
         out["entries"] = (
-            capo_location.types.list_place_indexes_response_entry_list.deserialize_json(
+            capo_location.types.list_place_indexes_response_entry_list._deserialize_json(
                 data["Entries"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListPlaceIndexesResponse:
     return out
 
 
-def redact_sensitive(value: ListPlaceIndexesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListPlaceIndexesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "entries" in value:
         import capo_location.types.list_place_indexes_response_entry_list
 
         out["entries"] = (
-            capo_location.types.list_place_indexes_response_entry_list.redact_sensitive(
+            capo_location.types.list_place_indexes_response_entry_list._redact_sensitive(
                 value["entries"]
             )
         )

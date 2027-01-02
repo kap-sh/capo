@@ -18,25 +18,25 @@ class Destination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Destination) -> dict:
+def _serialize_json(value: Destination) -> dict:
     out: dict = {}
     import capo_mediapackagev2.types.s3_destination_config
 
     out["S3Destination"] = (
-        capo_mediapackagev2.types.s3_destination_config.serialize_json(
+        capo_mediapackagev2.types.s3_destination_config._serialize_json(
             value["s3_destination"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> Destination:
+def _deserialize_json(data: dict) -> Destination:
     out: Destination = {}  # type: ignore[typeddict-item]
     if data.get("S3Destination") is not None:
         import capo_mediapackagev2.types.s3_destination_config
 
         out["s3_destination"] = (
-            capo_mediapackagev2.types.s3_destination_config.deserialize_json(
+            capo_mediapackagev2.types.s3_destination_config._deserialize_json(
                 data["S3Destination"]
             )
         )

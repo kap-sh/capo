@@ -9,9 +9,9 @@ FontStyle: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FontStyle) -> str:
+def _serialize_json(value: FontStyle) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FontStyle:
+def _deserialize_json(data: str) -> FontStyle:
     return cast(FontStyle, data)

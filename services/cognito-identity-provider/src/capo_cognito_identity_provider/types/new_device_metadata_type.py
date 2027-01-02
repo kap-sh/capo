@@ -21,7 +21,7 @@ class NewDeviceMetadataType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> NewDeviceMetadataType:
+def _deserialize_aws_json_1_1(data: dict) -> NewDeviceMetadataType:
     out: NewDeviceMetadataType = {}  # type: ignore[typeddict-item]
     if data.get("DeviceKey") is not None:
         out["device_key"] = data["DeviceKey"]

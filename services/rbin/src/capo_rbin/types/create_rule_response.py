@@ -47,14 +47,14 @@ class CreateRuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateRuleResponse:
+def _deserialize_json(data: dict) -> CreateRuleResponse:
     out: CreateRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:
         out["identifier"] = data["Identifier"]
     if data.get("RetentionPeriod") is not None:
         import capo_rbin.types.retention_period
 
-        out["retention_period"] = capo_rbin.types.retention_period.deserialize_json(
+        out["retention_period"] = capo_rbin.types.retention_period._deserialize_json(
             data["RetentionPeriod"]
         )
     if data.get("Description") is not None:
@@ -62,33 +62,35 @@ def deserialize_json(data: dict) -> CreateRuleResponse:
     if data.get("Tags") is not None:
         import capo_rbin.types.tag_list
 
-        out["tags"] = capo_rbin.types.tag_list.deserialize_json(data["Tags"])
+        out["tags"] = capo_rbin.types.tag_list._deserialize_json(data["Tags"])
     if data.get("ResourceType") is not None:
         import capo_rbin.types.resource_type
 
-        out["resource_type"] = capo_rbin.types.resource_type.deserialize_json(
+        out["resource_type"] = capo_rbin.types.resource_type._deserialize_json(
             data["ResourceType"]
         )
     if data.get("ResourceTags") is not None:
         import capo_rbin.types.resource_tags
 
-        out["resource_tags"] = capo_rbin.types.resource_tags.deserialize_json(
+        out["resource_tags"] = capo_rbin.types.resource_tags._deserialize_json(
             data["ResourceTags"]
         )
     if data.get("Status") is not None:
         import capo_rbin.types.rule_status
 
-        out["status"] = capo_rbin.types.rule_status.deserialize_json(data["Status"])
+        out["status"] = capo_rbin.types.rule_status._deserialize_json(data["Status"])
     if data.get("LockConfiguration") is not None:
         import capo_rbin.types.lock_configuration
 
-        out["lock_configuration"] = capo_rbin.types.lock_configuration.deserialize_json(
-            data["LockConfiguration"]
+        out["lock_configuration"] = (
+            capo_rbin.types.lock_configuration._deserialize_json(
+                data["LockConfiguration"]
+            )
         )
     if data.get("LockState") is not None:
         import capo_rbin.types.lock_state
 
-        out["lock_state"] = capo_rbin.types.lock_state.deserialize_json(
+        out["lock_state"] = capo_rbin.types.lock_state._deserialize_json(
             data["LockState"]
         )
     if data.get("RuleArn") is not None:
@@ -97,7 +99,7 @@ def deserialize_json(data: dict) -> CreateRuleResponse:
         import capo_rbin.types.exclude_resource_tags
 
         out["exclude_resource_tags"] = (
-            capo_rbin.types.exclude_resource_tags.deserialize_json(
+            capo_rbin.types.exclude_resource_tags._deserialize_json(
                 data["ExcludeResourceTags"]
             )
         )

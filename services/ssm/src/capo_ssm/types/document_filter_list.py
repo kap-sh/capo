@@ -9,10 +9,10 @@ DocumentFilterList: TypeAlias = list["capo_ssm.types.document_filter.DocumentFil
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentFilterList) -> list:
+def _serialize_aws_json_1_1(value: DocumentFilterList) -> list:
     import capo_ssm.types.document_filter
 
     out: list = []
     for item in value:
-        out.append(capo_ssm.types.document_filter.serialize_aws_json_1_1(item))
+        out.append(capo_ssm.types.document_filter._serialize_aws_json_1_1(item))
     return out

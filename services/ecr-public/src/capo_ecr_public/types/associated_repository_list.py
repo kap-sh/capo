@@ -11,7 +11,7 @@ AssociatedRepositoryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AssociatedRepositoryList:
+def _deserialize_aws_json_1_1(data: list) -> AssociatedRepositoryList:
     import capo_ecr_public.types.associated_repository
 
     out: AssociatedRepositoryList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> AssociatedRepositoryList:
         if item is None:
             continue
         out.append(
-            capo_ecr_public.types.associated_repository.deserialize_aws_json_1_1(item)
+            capo_ecr_public.types.associated_repository._deserialize_aws_json_1_1(item)
         )
     return out

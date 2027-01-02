@@ -40,12 +40,12 @@ DeploymentState: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeploymentState:
+def _deserialize_aws_json_1_0(data: dict) -> DeploymentState:
     if data.get("serviceInstance") is not None:
         import capo_proton.types.service_instance_state
 
         return {
-            "serviceInstance": capo_proton.types.service_instance_state.deserialize_aws_json_1_0(
+            "serviceInstance": capo_proton.types.service_instance_state._deserialize_aws_json_1_0(
                 data["serviceInstance"]
             )
         }
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeploymentState:
         import capo_proton.types.environment_state
 
         return {
-            "environment": capo_proton.types.environment_state.deserialize_aws_json_1_0(
+            "environment": capo_proton.types.environment_state._deserialize_aws_json_1_0(
                 data["environment"]
             )
         }
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeploymentState:
         import capo_proton.types.service_pipeline_state
 
         return {
-            "servicePipeline": capo_proton.types.service_pipeline_state.deserialize_aws_json_1_0(
+            "servicePipeline": capo_proton.types.service_pipeline_state._deserialize_aws_json_1_0(
                 data["servicePipeline"]
             )
         }
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeploymentState:
         import capo_proton.types.component_state
 
         return {
-            "component": capo_proton.types.component_state.deserialize_aws_json_1_0(
+            "component": capo_proton.types.component_state._deserialize_aws_json_1_0(
                 data["component"]
             )
         }
@@ -82,34 +82,34 @@ def deserialize_aws_json_1_0(data: dict) -> DeploymentState:
         raise DeserializationError("DeploymentState: no recognized variant key")
 
 
-def redact_sensitive(value: DeploymentState) -> dict[str, Any]:
+def _redact_sensitive(value: DeploymentState) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "serviceInstance" in value:
         import capo_proton.types.service_instance_state
 
         out["serviceInstance"] = (
-            capo_proton.types.service_instance_state.redact_sensitive(
+            capo_proton.types.service_instance_state._redact_sensitive(
                 value["serviceInstance"]
             )
         )
     if "environment" in value:
         import capo_proton.types.environment_state
 
-        out["environment"] = capo_proton.types.environment_state.redact_sensitive(
+        out["environment"] = capo_proton.types.environment_state._redact_sensitive(
             value["environment"]
         )
     if "servicePipeline" in value:
         import capo_proton.types.service_pipeline_state
 
         out["servicePipeline"] = (
-            capo_proton.types.service_pipeline_state.redact_sensitive(
+            capo_proton.types.service_pipeline_state._redact_sensitive(
                 value["servicePipeline"]
             )
         )
     if "component" in value:
         import capo_proton.types.component_state
 
-        out["component"] = capo_proton.types.component_state.redact_sensitive(
+        out["component"] = capo_proton.types.component_state._redact_sensitive(
             value["component"]
         )
     return out

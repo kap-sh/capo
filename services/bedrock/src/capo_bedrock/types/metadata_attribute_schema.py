@@ -18,17 +18,17 @@ class MetadataAttributeSchema(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataAttributeSchema) -> dict:
+def _serialize_json(value: MetadataAttributeSchema) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     import capo_bedrock.types.attribute_type
 
-    out["type"] = capo_bedrock.types.attribute_type.serialize_json(value["type"])
+    out["type"] = capo_bedrock.types.attribute_type._serialize_json(value["type"])
     out["description"] = value["description"]
     return out
 
 
-def deserialize_json(data: dict) -> MetadataAttributeSchema:
+def _deserialize_json(data: dict) -> MetadataAttributeSchema:
     out: MetadataAttributeSchema = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> MetadataAttributeSchema:
     if data.get("type") is not None:
         import capo_bedrock.types.attribute_type
 
-        out["type"] = capo_bedrock.types.attribute_type.deserialize_json(data["type"])
+        out["type"] = capo_bedrock.types.attribute_type._deserialize_json(data["type"])
     else:
         import typing
 

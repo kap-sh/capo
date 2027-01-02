@@ -13,7 +13,7 @@ LaunchTemplateSecondaryInterfaceIpv6AddressList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> LaunchTemplateSecondaryInterfaceIpv6AddressList:
     import capo_ec2.types.launch_template_secondary_interface_ipv6_address
@@ -21,14 +21,14 @@ def deserialize_ec2_query(
     out: LaunchTemplateSecondaryInterfaceIpv6AddressList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.launch_template_secondary_interface_ipv6_address.deserialize_ec2_query(
+            capo_ec2.types.launch_template_secondary_interface_ipv6_address._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> LaunchTemplateSecondaryInterfaceIpv6AddressList:
     import capo_ec2.types.launch_template_secondary_interface_ipv6_address
@@ -36,7 +36,7 @@ def deserialize_ec2_query_flat(
     out: LaunchTemplateSecondaryInterfaceIpv6AddressList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.launch_template_secondary_interface_ipv6_address.deserialize_ec2_query(
+            capo_ec2.types.launch_template_secondary_interface_ipv6_address._deserialize_ec2_query(
                 child
             )
         )

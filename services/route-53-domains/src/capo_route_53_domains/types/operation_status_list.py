@@ -11,22 +11,22 @@ OperationStatusList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OperationStatusList) -> list:
+def _serialize_aws_json_1_1(value: OperationStatusList) -> list:
     import capo_route_53_domains.types.operation_status
 
     out: list = []
     for item in value:
         out.append(
-            capo_route_53_domains.types.operation_status.serialize_aws_json_1_1(item)
+            capo_route_53_domains.types.operation_status._serialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OperationStatusList) -> list:
+def _serialize_cbor(value: OperationStatusList) -> list:
     import capo_route_53_domains.types.operation_status
 
     out: list = []
     for item in value:
-        out.append(capo_route_53_domains.types.operation_status.serialize_cbor(item))
+        out.append(capo_route_53_domains.types.operation_status._serialize_cbor(item))
     return out

@@ -82,15 +82,17 @@ class CreateNotebookInstanceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateNotebookInstanceInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateNotebookInstanceInput) -> dict:
     out: dict = {}
     if "notebook_instance_name" in value:
         out["NotebookInstanceName"] = value["notebook_instance_name"]
     if "instance_type" in value:
         import capo_sagemaker.types.instance_type
 
-        out["InstanceType"] = capo_sagemaker.types.instance_type.serialize_aws_json_1_1(
-            value["instance_type"]
+        out["InstanceType"] = (
+            capo_sagemaker.types.instance_type._serialize_aws_json_1_1(
+                value["instance_type"]
+            )
         )
     if "subnet_id" in value:
         out["SubnetId"] = value["subnet_id"]
@@ -98,7 +100,7 @@ def serialize_aws_json_1_1(value: CreateNotebookInstanceInput) -> dict:
         import capo_sagemaker.types.security_group_ids
 
         out["SecurityGroupIds"] = (
-            capo_sagemaker.types.security_group_ids.serialize_aws_json_1_1(
+            capo_sagemaker.types.security_group_ids._serialize_aws_json_1_1(
                 value["security_group_ids"]
             )
         )
@@ -106,7 +108,7 @@ def serialize_aws_json_1_1(value: CreateNotebookInstanceInput) -> dict:
         import capo_sagemaker.types.ip_address_type
 
         out["IpAddressType"] = (
-            capo_sagemaker.types.ip_address_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.ip_address_type._serialize_aws_json_1_1(
                 value["ip_address_type"]
             )
         )
@@ -117,7 +119,7 @@ def serialize_aws_json_1_1(value: CreateNotebookInstanceInput) -> dict:
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "lifecycle_config_name" in value:
@@ -126,7 +128,7 @@ def serialize_aws_json_1_1(value: CreateNotebookInstanceInput) -> dict:
         import capo_sagemaker.types.direct_internet_access
 
         out["DirectInternetAccess"] = (
-            capo_sagemaker.types.direct_internet_access.serialize_aws_json_1_1(
+            capo_sagemaker.types.direct_internet_access._serialize_aws_json_1_1(
                 value["direct_internet_access"]
             )
         )
@@ -136,7 +138,7 @@ def serialize_aws_json_1_1(value: CreateNotebookInstanceInput) -> dict:
         import capo_sagemaker.types.notebook_instance_accelerator_types
 
         out["AcceleratorTypes"] = (
-            capo_sagemaker.types.notebook_instance_accelerator_types.serialize_aws_json_1_1(
+            capo_sagemaker.types.notebook_instance_accelerator_types._serialize_aws_json_1_1(
                 value["accelerator_types"]
             )
         )
@@ -146,14 +148,14 @@ def serialize_aws_json_1_1(value: CreateNotebookInstanceInput) -> dict:
         import capo_sagemaker.types.additional_code_repository_names_or_urls
 
         out["AdditionalCodeRepositories"] = (
-            capo_sagemaker.types.additional_code_repository_names_or_urls.serialize_aws_json_1_1(
+            capo_sagemaker.types.additional_code_repository_names_or_urls._serialize_aws_json_1_1(
                 value["additional_code_repositories"]
             )
         )
     if "root_access" in value:
         import capo_sagemaker.types.root_access
 
-        out["RootAccess"] = capo_sagemaker.types.root_access.serialize_aws_json_1_1(
+        out["RootAccess"] = capo_sagemaker.types.root_access._serialize_aws_json_1_1(
             value["root_access"]
         )
     if "platform_identifier" in value:
@@ -162,7 +164,7 @@ def serialize_aws_json_1_1(value: CreateNotebookInstanceInput) -> dict:
         import capo_sagemaker.types.instance_metadata_service_configuration
 
         out["InstanceMetadataServiceConfiguration"] = (
-            capo_sagemaker.types.instance_metadata_service_configuration.serialize_aws_json_1_1(
+            capo_sagemaker.types.instance_metadata_service_configuration._serialize_aws_json_1_1(
                 value["instance_metadata_service_configuration"]
             )
         )

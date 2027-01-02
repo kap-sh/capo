@@ -16,14 +16,14 @@ class EfsFileSystemConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EfsFileSystemConfiguration) -> dict:
+def _serialize_json(value: EfsFileSystemConfiguration) -> dict:
     out: dict = {}
     if "file_system_policy" in value:
         out["fileSystemPolicy"] = value["file_system_policy"]
     return out
 
 
-def deserialize_json(data: dict) -> EfsFileSystemConfiguration:
+def _deserialize_json(data: dict) -> EfsFileSystemConfiguration:
     out: EfsFileSystemConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("fileSystemPolicy") is not None:
         out["file_system_policy"] = data["fileSystemPolicy"]

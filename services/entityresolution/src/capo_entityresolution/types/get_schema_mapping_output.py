@@ -36,7 +36,7 @@ class GetSchemaMappingOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSchemaMappingOutput:
+def _deserialize_json(data: dict) -> GetSchemaMappingOutput:
     out: GetSchemaMappingOutput = {}  # type: ignore[typeddict-item]
     if data.get("schemaName") is not None:
         out["schema_name"] = data["schemaName"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> GetSchemaMappingOutput:
         import capo_entityresolution.types.schema_input_attributes
 
         out["mapped_input_fields"] = (
-            capo_entityresolution.types.schema_input_attributes.deserialize_json(
+            capo_entityresolution.types.schema_input_attributes._deserialize_json(
                 data["mappedInputFields"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> GetSchemaMappingOutput:
         import capo_entityresolution.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_entityresolution.types._prelude.timestamp.deserialize_json(
+            capo_entityresolution.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> GetSchemaMappingOutput:
         import capo_entityresolution.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_entityresolution.types._prelude.timestamp.deserialize_json(
+            capo_entityresolution.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -85,7 +85,9 @@ def deserialize_json(data: dict) -> GetSchemaMappingOutput:
     if data.get("tags") is not None:
         import capo_entityresolution.types.tag_map
 
-        out["tags"] = capo_entityresolution.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_entityresolution.types.tag_map._deserialize_json(
+            data["tags"]
+        )
     if data.get("hasWorkflows") is not None:
         out["has_workflows"] = data["hasWorkflows"]
     else:

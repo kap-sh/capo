@@ -17,18 +17,20 @@ class LifecyclePolicyDetailExclusionRulesAmisLastLaunched(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifecyclePolicyDetailExclusionRulesAmisLastLaunched) -> dict:
+def _serialize_json(value: LifecyclePolicyDetailExclusionRulesAmisLastLaunched) -> dict:
     out: dict = {}
     out["value"] = value["value"]
     import capo_imagebuilder.types.lifecycle_policy_time_unit
 
-    out["unit"] = capo_imagebuilder.types.lifecycle_policy_time_unit.serialize_json(
+    out["unit"] = capo_imagebuilder.types.lifecycle_policy_time_unit._serialize_json(
         value["unit"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> LifecyclePolicyDetailExclusionRulesAmisLastLaunched:
+def _deserialize_json(
+    data: dict,
+) -> LifecyclePolicyDetailExclusionRulesAmisLastLaunched:
     out: LifecyclePolicyDetailExclusionRulesAmisLastLaunched = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]
@@ -38,7 +40,7 @@ def deserialize_json(data: dict) -> LifecyclePolicyDetailExclusionRulesAmisLastL
         import capo_imagebuilder.types.lifecycle_policy_time_unit
 
         out["unit"] = (
-            capo_imagebuilder.types.lifecycle_policy_time_unit.deserialize_json(
+            capo_imagebuilder.types.lifecycle_policy_time_unit._deserialize_json(
                 data["unit"]
             )
         )

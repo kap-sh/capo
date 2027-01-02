@@ -19,13 +19,13 @@ class AddFlowMediaStreamsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddFlowMediaStreamsRequest) -> dict:
+def _serialize_json(value: AddFlowMediaStreamsRequest) -> dict:
     out: dict = {}
     if "media_streams" in value:
         import capo_mediaconnect.types.__list_of_add_media_stream_request
 
         out["mediaStreams"] = (
-            capo_mediaconnect.types.__list_of_add_media_stream_request.serialize_json(
+            capo_mediaconnect.types.__list_of_add_media_stream_request._serialize_json(
                 value["media_streams"]
             )
         )

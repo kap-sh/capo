@@ -9,12 +9,12 @@ SecurityGroups: TypeAlias = list["capo_inspector.types.security_group.SecurityGr
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SecurityGroups:
+def _deserialize_aws_json_1_1(data: list) -> SecurityGroups:
     import capo_inspector.types.security_group
 
     out: SecurityGroups = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_inspector.types.security_group.deserialize_aws_json_1_1(item))
+        out.append(capo_inspector.types.security_group._deserialize_aws_json_1_1(item))
     return out

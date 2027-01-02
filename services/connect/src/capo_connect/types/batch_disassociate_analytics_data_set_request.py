@@ -20,11 +20,11 @@ class BatchDisassociateAnalyticsDataSetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDisassociateAnalyticsDataSetRequest) -> dict:
+def _serialize_json(value: BatchDisassociateAnalyticsDataSetRequest) -> dict:
     out: dict = {}
     import capo_connect.types.data_set_ids
 
-    out["DataSetIds"] = capo_connect.types.data_set_ids.serialize_json(
+    out["DataSetIds"] = capo_connect.types.data_set_ids._serialize_json(
         value["data_set_ids"]
     )
     if "target_account_id" in value:

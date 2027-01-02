@@ -42,7 +42,7 @@ class CreateHyperParameterTuningJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateHyperParameterTuningJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateHyperParameterTuningJobRequest) -> dict:
     out: dict = {}
     if "hyper_parameter_tuning_job_name" in value:
         out["HyperParameterTuningJobName"] = value["hyper_parameter_tuning_job_name"]
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: CreateHyperParameterTuningJobRequest) -> dict:
         import capo_sagemaker.types.hyper_parameter_tuning_job_config
 
         out["HyperParameterTuningJobConfig"] = (
-            capo_sagemaker.types.hyper_parameter_tuning_job_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_tuning_job_config._serialize_aws_json_1_1(
                 value["hyper_parameter_tuning_job_config"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: CreateHyperParameterTuningJobRequest) -> dict:
         import capo_sagemaker.types.hyper_parameter_training_job_definition
 
         out["TrainingJobDefinition"] = (
-            capo_sagemaker.types.hyper_parameter_training_job_definition.serialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_training_job_definition._serialize_aws_json_1_1(
                 value["training_job_definition"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_aws_json_1_1(value: CreateHyperParameterTuningJobRequest) -> dict:
         import capo_sagemaker.types.hyper_parameter_training_job_definitions
 
         out["TrainingJobDefinitions"] = (
-            capo_sagemaker.types.hyper_parameter_training_job_definitions.serialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_training_job_definitions._serialize_aws_json_1_1(
                 value["training_job_definitions"]
             )
         )
@@ -74,20 +74,20 @@ def serialize_aws_json_1_1(value: CreateHyperParameterTuningJobRequest) -> dict:
         import capo_sagemaker.types.hyper_parameter_tuning_job_warm_start_config
 
         out["WarmStartConfig"] = (
-            capo_sagemaker.types.hyper_parameter_tuning_job_warm_start_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_tuning_job_warm_start_config._serialize_aws_json_1_1(
                 value["warm_start_config"]
             )
         )
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "autotune" in value:
         import capo_sagemaker.types.autotune
 
-        out["Autotune"] = capo_sagemaker.types.autotune.serialize_aws_json_1_1(
+        out["Autotune"] = capo_sagemaker.types.autotune._serialize_aws_json_1_1(
             value["autotune"]
         )
     return out

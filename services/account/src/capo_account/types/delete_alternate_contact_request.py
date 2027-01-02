@@ -19,7 +19,7 @@ class DeleteAlternateContactRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAlternateContactRequest) -> dict:
+def _serialize_json(value: DeleteAlternateContactRequest) -> dict:
     out: dict = {}
     out["AlternateContactType"] = value["alternate_contact_type"]
     if "account_id" in value:

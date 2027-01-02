@@ -14,10 +14,10 @@ class GetAccountResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAccountResponse:
+def _deserialize_json(data: dict) -> GetAccountResponse:
     out: GetAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("Account") is not None:
         import capo_chime.types.account
 
-        out["account"] = capo_chime.types.account.deserialize_json(data["Account"])
+        out["account"] = capo_chime.types.account._deserialize_json(data["Account"])
     return out

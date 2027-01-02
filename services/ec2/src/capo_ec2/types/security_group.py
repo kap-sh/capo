@@ -42,7 +42,7 @@ class SecurityGroup(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SecurityGroup:
+def _deserialize_ec2_query(el: Element) -> SecurityGroup:
     out: SecurityGroup = {}  # type: ignore[typeddict-item]
     child_group_id = el.find("groupId")
     if child_group_id is not None:
@@ -52,7 +52,7 @@ def deserialize_ec2_query(el: Element) -> SecurityGroup:
         import capo_ec2.types.ip_permission_list
 
         out["ip_permissions_egress"] = (
-            capo_ec2.types.ip_permission_list.deserialize_ec2_query(
+            capo_ec2.types.ip_permission_list._deserialize_ec2_query(
                 child_ip_permissions_egress
             )
         )
@@ -60,7 +60,7 @@ def deserialize_ec2_query(el: Element) -> SecurityGroup:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_vpc_id = el.find("vpcId")
     if child_vpc_id is not None:
         out["vpc_id"] = str(child_vpc_id.text or "")
@@ -74,8 +74,10 @@ def deserialize_ec2_query(el: Element) -> SecurityGroup:
     if child_max_rules_update is not None:
         import capo_ec2.types.max_rules_update
 
-        out["max_rules_update"] = capo_ec2.types.max_rules_update.deserialize_ec2_query(
-            child_max_rules_update
+        out["max_rules_update"] = (
+            capo_ec2.types.max_rules_update._deserialize_ec2_query(
+                child_max_rules_update
+            )
         )
     child_owner_id = el.find("ownerId")
     if child_owner_id is not None:
@@ -90,7 +92,9 @@ def deserialize_ec2_query(el: Element) -> SecurityGroup:
     if child_ip_permissions is not None:
         import capo_ec2.types.ip_permission_list
 
-        out["ip_permissions"] = capo_ec2.types.ip_permission_list.deserialize_ec2_query(
-            child_ip_permissions
+        out["ip_permissions"] = (
+            capo_ec2.types.ip_permission_list._deserialize_ec2_query(
+                child_ip_permissions
+            )
         )
     return out

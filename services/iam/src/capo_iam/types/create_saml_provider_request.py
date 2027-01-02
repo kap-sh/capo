@@ -38,7 +38,7 @@ class CreateSAMLProviderRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateSAMLProviderRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -49,13 +49,13 @@ def serialize_query(
     if "tags" in value:
         import capo_iam.types.tag_list_type
 
-        capo_iam.types.tag_list_type.serialize_query(
+        capo_iam.types.tag_list_type._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "assertion_encryption_mode" in value:
         import capo_iam.types.assertion_encryption_mode_type
 
-        capo_iam.types.assertion_encryption_mode_type.serialize_query(
+        capo_iam.types.assertion_encryption_mode_type._serialize_query(
             value["assertion_encryption_mode"],
             pairs,
             f"{key_prefix}AssertionEncryptionMode",
@@ -65,7 +65,7 @@ def serialize_query(
     if "context_provider" in value:
         import capo_iam.types.context_provider
 
-        capo_iam.types.context_provider.serialize_query(
+        capo_iam.types.context_provider._serialize_query(
             value["context_provider"], pairs, f"{key_prefix}ContextProvider"
         )
     if "identity_center_instance_arn" in value:
@@ -77,7 +77,7 @@ def serialize_query(
         )
 
 
-def redact_sensitive(value: CreateSAMLProviderRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateSAMLProviderRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "add_private_key" in value:
         out["add_private_key"] = "*** Sensitive Data Redacted ***"

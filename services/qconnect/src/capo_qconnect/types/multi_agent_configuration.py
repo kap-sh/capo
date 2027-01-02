@@ -32,7 +32,7 @@ MultiAgentConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiAgentConfiguration) -> dict:
+def _serialize_json(value: MultiAgentConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"MultiAgentConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: MultiAgentConfiguration) -> dict:
         import capo_qconnect.types.delegate_agent_configuration
 
         return {
-            "delegateAgentConfiguration": capo_qconnect.types.delegate_agent_configuration.serialize_json(
+            "delegateAgentConfiguration": capo_qconnect.types.delegate_agent_configuration._serialize_json(
                 value["delegateAgentConfiguration"]
             )
         }
@@ -49,7 +49,7 @@ def serialize_json(value: MultiAgentConfiguration) -> dict:
         import capo_qconnect.types.handoff_agent_configuration
 
         return {
-            "handoffAgentConfiguration": capo_qconnect.types.handoff_agent_configuration.serialize_json(
+            "handoffAgentConfiguration": capo_qconnect.types.handoff_agent_configuration._serialize_json(
                 value["handoffAgentConfiguration"]
             )
         }
@@ -57,12 +57,12 @@ def serialize_json(value: MultiAgentConfiguration) -> dict:
         raise SerializationError("MultiAgentConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> MultiAgentConfiguration:
+def _deserialize_json(data: dict) -> MultiAgentConfiguration:
     if data.get("delegateAgentConfiguration") is not None:
         import capo_qconnect.types.delegate_agent_configuration
 
         return {
-            "delegateAgentConfiguration": capo_qconnect.types.delegate_agent_configuration.deserialize_json(
+            "delegateAgentConfiguration": capo_qconnect.types.delegate_agent_configuration._deserialize_json(
                 data["delegateAgentConfiguration"]
             )
         }
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> MultiAgentConfiguration:
         import capo_qconnect.types.handoff_agent_configuration
 
         return {
-            "handoffAgentConfiguration": capo_qconnect.types.handoff_agent_configuration.deserialize_json(
+            "handoffAgentConfiguration": capo_qconnect.types.handoff_agent_configuration._deserialize_json(
                 data["handoffAgentConfiguration"]
             )
         }
@@ -83,13 +83,13 @@ def deserialize_json(data: dict) -> MultiAgentConfiguration:
         raise DeserializationError("MultiAgentConfiguration: no recognized variant key")
 
 
-def redact_sensitive(value: MultiAgentConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: MultiAgentConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "delegateAgentConfiguration" in value:
         import capo_qconnect.types.delegate_agent_configuration
 
         out["delegateAgentConfiguration"] = (
-            capo_qconnect.types.delegate_agent_configuration.redact_sensitive(
+            capo_qconnect.types.delegate_agent_configuration._redact_sensitive(
                 value["delegateAgentConfiguration"]
             )
         )
@@ -97,7 +97,7 @@ def redact_sensitive(value: MultiAgentConfiguration) -> dict[str, Any]:
         import capo_qconnect.types.handoff_agent_configuration
 
         out["handoffAgentConfiguration"] = (
-            capo_qconnect.types.handoff_agent_configuration.redact_sensitive(
+            capo_qconnect.types.handoff_agent_configuration._redact_sensitive(
                 value["handoffAgentConfiguration"]
             )
         )

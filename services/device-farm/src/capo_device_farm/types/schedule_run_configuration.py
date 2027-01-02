@@ -62,7 +62,7 @@ class ScheduleRunConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScheduleRunConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ScheduleRunConfiguration) -> dict:
     out: dict = {}
     if "extra_data_package_arn" in value:
         out["extraDataPackageArn"] = value["extra_data_package_arn"]
@@ -73,42 +73,44 @@ def serialize_aws_json_1_1(value: ScheduleRunConfiguration) -> dict:
     if "location" in value:
         import capo_device_farm.types.location
 
-        out["location"] = capo_device_farm.types.location.serialize_aws_json_1_1(
+        out["location"] = capo_device_farm.types.location._serialize_aws_json_1_1(
             value["location"]
         )
     if "vpce_configuration_arns" in value:
         import capo_device_farm.types.amazon_resource_names
 
         out["vpceConfigurationArns"] = (
-            capo_device_farm.types.amazon_resource_names.serialize_aws_json_1_1(
+            capo_device_farm.types.amazon_resource_names._serialize_aws_json_1_1(
                 value["vpce_configuration_arns"]
             )
         )
     if "device_proxy" in value:
         import capo_device_farm.types.device_proxy
 
-        out["deviceProxy"] = capo_device_farm.types.device_proxy.serialize_aws_json_1_1(
-            value["device_proxy"]
+        out["deviceProxy"] = (
+            capo_device_farm.types.device_proxy._serialize_aws_json_1_1(
+                value["device_proxy"]
+            )
         )
     if "customer_artifact_paths" in value:
         import capo_device_farm.types.customer_artifact_paths
 
         out["customerArtifactPaths"] = (
-            capo_device_farm.types.customer_artifact_paths.serialize_aws_json_1_1(
+            capo_device_farm.types.customer_artifact_paths._serialize_aws_json_1_1(
                 value["customer_artifact_paths"]
             )
         )
     if "radios" in value:
         import capo_device_farm.types.radios
 
-        out["radios"] = capo_device_farm.types.radios.serialize_aws_json_1_1(
+        out["radios"] = capo_device_farm.types.radios._serialize_aws_json_1_1(
             value["radios"]
         )
     if "auxiliary_apps" in value:
         import capo_device_farm.types.amazon_resource_names
 
         out["auxiliaryApps"] = (
-            capo_device_farm.types.amazon_resource_names.serialize_aws_json_1_1(
+            capo_device_farm.types.amazon_resource_names._serialize_aws_json_1_1(
                 value["auxiliary_apps"]
             )
         )
@@ -116,7 +118,7 @@ def serialize_aws_json_1_1(value: ScheduleRunConfiguration) -> dict:
         import capo_device_farm.types.billing_method
 
         out["billingMethod"] = (
-            capo_device_farm.types.billing_method.serialize_aws_json_1_1(
+            capo_device_farm.types.billing_method._serialize_aws_json_1_1(
                 value["billing_method"]
             )
         )
@@ -124,7 +126,7 @@ def serialize_aws_json_1_1(value: ScheduleRunConfiguration) -> dict:
         import capo_device_farm.types.environment_variables
 
         out["environmentVariables"] = (
-            capo_device_farm.types.environment_variables.serialize_aws_json_1_1(
+            capo_device_farm.types.environment_variables._serialize_aws_json_1_1(
                 value["environment_variables"]
             )
         )
@@ -134,7 +136,7 @@ def serialize_aws_json_1_1(value: ScheduleRunConfiguration) -> dict:
         import capo_device_farm.types.insights_types
 
         out["insightsTypes"] = (
-            capo_device_farm.types.insights_types.serialize_aws_json_1_1(
+            capo_device_farm.types.insights_types._serialize_aws_json_1_1(
                 value["insights_types"]
             )
         )

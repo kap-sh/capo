@@ -13,7 +13,7 @@ class DataRepositoryTaskFailureDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DataRepositoryTaskFailureDetails:
+def _deserialize_aws_json_1_1(data: dict) -> DataRepositoryTaskFailureDetails:
     out: DataRepositoryTaskFailureDetails = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]

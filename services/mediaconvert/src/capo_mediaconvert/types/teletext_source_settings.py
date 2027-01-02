@@ -16,14 +16,14 @@ class TeletextSourceSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TeletextSourceSettings) -> dict:
+def _serialize_json(value: TeletextSourceSettings) -> dict:
     out: dict = {}
     if "page_number" in value:
         out["pageNumber"] = value["page_number"]
     return out
 
 
-def deserialize_json(data: dict) -> TeletextSourceSettings:
+def _deserialize_json(data: dict) -> TeletextSourceSettings:
     out: TeletextSourceSettings = {}  # type: ignore[typeddict-item]
     if data.get("pageNumber") is not None:
         out["page_number"] = data["pageNumber"]

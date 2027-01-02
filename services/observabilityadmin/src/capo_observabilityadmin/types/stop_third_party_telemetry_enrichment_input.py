@@ -14,7 +14,7 @@ class StopThirdPartyTelemetryEnrichmentInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopThirdPartyTelemetryEnrichmentInput) -> dict:
+def _serialize_json(value: StopThirdPartyTelemetryEnrichmentInput) -> dict:
     out: dict = {}
     out["TelemetryEnrichmentIdentifier"] = value["telemetry_enrichment_identifier"]
     return out

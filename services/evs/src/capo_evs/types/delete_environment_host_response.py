@@ -19,18 +19,18 @@ class DeleteEnvironmentHostResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteEnvironmentHostResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteEnvironmentHostResponse:
     out: DeleteEnvironmentHostResponse = {}  # type: ignore[typeddict-item]
     if data.get("environmentSummary") is not None:
         import capo_evs.types.environment_summary
 
         out["environment_summary"] = (
-            capo_evs.types.environment_summary.deserialize_aws_json_1_0(
+            capo_evs.types.environment_summary._deserialize_aws_json_1_0(
                 data["environmentSummary"]
             )
         )
     if data.get("host") is not None:
         import capo_evs.types.host
 
-        out["host"] = capo_evs.types.host.deserialize_aws_json_1_0(data["host"])
+        out["host"] = capo_evs.types.host._deserialize_aws_json_1_0(data["host"])
     return out

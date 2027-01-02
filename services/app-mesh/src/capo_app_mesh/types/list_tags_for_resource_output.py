@@ -16,12 +16,12 @@ class ListTagsForResourceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTagsForResourceOutput:
+def _deserialize_json(data: dict) -> ListTagsForResourceOutput:
     out: ListTagsForResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("tags") is not None:
         import capo_app_mesh.types.tag_list
 
-        out["tags"] = capo_app_mesh.types.tag_list.deserialize_json(data["tags"])
+        out["tags"] = capo_app_mesh.types.tag_list._deserialize_json(data["tags"])
     else:
         out["tags"] = []
     if data.get("nextToken") is not None:

@@ -19,11 +19,11 @@ class BestOutreachWindow(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BestOutreachWindow) -> dict:
+def _serialize_aws_json_1_0(value: BestOutreachWindow) -> dict:
     out: dict = {}
     import capo_partnercentral_selling.types.day_of_week
 
-    out["Day"] = capo_partnercentral_selling.types.day_of_week.serialize_aws_json_1_0(
+    out["Day"] = capo_partnercentral_selling.types.day_of_week._serialize_aws_json_1_0(
         value["day"]
     )
     out["StartTimeUtc"] = value["start_time_utc"]
@@ -31,13 +31,13 @@ def serialize_aws_json_1_0(value: BestOutreachWindow) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> BestOutreachWindow:
+def _deserialize_aws_json_1_0(data: dict) -> BestOutreachWindow:
     out: BestOutreachWindow = {}  # type: ignore[typeddict-item]
     if data.get("Day") is not None:
         import capo_partnercentral_selling.types.day_of_week
 
         out["day"] = (
-            capo_partnercentral_selling.types.day_of_week.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.day_of_week._deserialize_aws_json_1_0(
                 data["Day"]
             )
         )

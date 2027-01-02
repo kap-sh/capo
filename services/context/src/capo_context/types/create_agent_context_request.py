@@ -53,7 +53,7 @@ class CreateAgentContextRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateAgentContextRequest) -> dict:
+def _serialize_cbor(value: CreateAgentContextRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -64,7 +64,7 @@ def serialize_cbor(value: CreateAgentContextRequest) -> dict:
     import capo_context.types.connection_mapping_list
 
     out["connectionMappings"] = (
-        capo_context.types.connection_mapping_list.serialize_cbor(
+        capo_context.types.connection_mapping_list._serialize_cbor(
             value["connection_mappings"]
         )
     )
@@ -72,7 +72,7 @@ def serialize_cbor(value: CreateAgentContextRequest) -> dict:
         import capo_context.types.trace_analysis_config
 
         out["traceAnalysisConfig"] = (
-            capo_context.types.trace_analysis_config.serialize_cbor(
+            capo_context.types.trace_analysis_config._serialize_cbor(
                 value["trace_analysis_config"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_cbor(value: CreateAgentContextRequest) -> dict:
         import capo_context.types.workforce_sign_in_config
 
         out["workforceSignInConfig"] = (
-            capo_context.types.workforce_sign_in_config.serialize_cbor(
+            capo_context.types.workforce_sign_in_config._serialize_cbor(
                 value["workforce_sign_in_config"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_cbor(value: CreateAgentContextRequest) -> dict:
         import capo_context.types.entity_resolution_config
 
         out["entityResolutionConfig"] = (
-            capo_context.types.entity_resolution_config.serialize_cbor(
+            capo_context.types.entity_resolution_config._serialize_cbor(
                 value["entity_resolution_config"]
             )
         )
@@ -96,19 +96,19 @@ def serialize_cbor(value: CreateAgentContextRequest) -> dict:
         import capo_context.types.trusted_identity_source_list
 
         out["trustedIdentitySources"] = (
-            capo_context.types.trusted_identity_source_list.serialize_cbor(
+            capo_context.types.trusted_identity_source_list._serialize_cbor(
                 value["trusted_identity_sources"]
             )
         )
     if "tags" in value:
         import capo_context.types.tag_map
 
-        out["tags"] = capo_context.types.tag_map.serialize_cbor(value["tags"])
+        out["tags"] = capo_context.types.tag_map._serialize_cbor(value["tags"])
     if "curation_policy_ids" in value:
         import capo_context.types.curation_policy_identifier_list
 
         out["curationPolicyIds"] = (
-            capo_context.types.curation_policy_identifier_list.serialize_cbor(
+            capo_context.types.curation_policy_identifier_list._serialize_cbor(
                 value["curation_policy_ids"]
             )
         )

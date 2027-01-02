@@ -11,7 +11,7 @@ InfrastructureConfigurationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InfrastructureConfigurationSummaryList:
+def _deserialize_json(data: list) -> InfrastructureConfigurationSummaryList:
     import capo_imagebuilder.types.infrastructure_configuration_summary
 
     out: InfrastructureConfigurationSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> InfrastructureConfigurationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_imagebuilder.types.infrastructure_configuration_summary.deserialize_json(
+            capo_imagebuilder.types.infrastructure_configuration_summary._deserialize_json(
                 item
             )
         )

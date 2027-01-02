@@ -16,22 +16,22 @@ class DataSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSource) -> dict:
+def _serialize_json(value: DataSource) -> dict:
     out: dict = {}
     import capo_braket.types.s3_data_source
 
-    out["s3DataSource"] = capo_braket.types.s3_data_source.serialize_json(
+    out["s3DataSource"] = capo_braket.types.s3_data_source._serialize_json(
         value["s3_data_source"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> DataSource:
+def _deserialize_json(data: dict) -> DataSource:
     out: DataSource = {}  # type: ignore[typeddict-item]
     if data.get("s3DataSource") is not None:
         import capo_braket.types.s3_data_source
 
-        out["s3_data_source"] = capo_braket.types.s3_data_source.deserialize_json(
+        out["s3_data_source"] = capo_braket.types.s3_data_source._deserialize_json(
             data["s3DataSource"]
         )
     else:

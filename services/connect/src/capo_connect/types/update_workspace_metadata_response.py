@@ -8,6 +8,6 @@ class UpdateWorkspaceMetadataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateWorkspaceMetadataResponse:
+def _deserialize_json(data: dict) -> UpdateWorkspaceMetadataResponse:
     out: UpdateWorkspaceMetadataResponse = {}  # type: ignore[typeddict-item]
     return out

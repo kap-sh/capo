@@ -103,41 +103,45 @@ class UpdateElasticsearchDomainConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateElasticsearchDomainConfigRequest) -> dict:
+def _serialize_json(value: UpdateElasticsearchDomainConfigRequest) -> dict:
     out: dict = {}
     if "elasticsearch_cluster_config" in value:
         import capo_elasticsearch_service.types.elasticsearch_cluster_config
 
         out["ElasticsearchClusterConfig"] = (
-            capo_elasticsearch_service.types.elasticsearch_cluster_config.serialize_json(
+            capo_elasticsearch_service.types.elasticsearch_cluster_config._serialize_json(
                 value["elasticsearch_cluster_config"]
             )
         )
     if "ebs_options" in value:
         import capo_elasticsearch_service.types.ebs_options
 
-        out["EBSOptions"] = capo_elasticsearch_service.types.ebs_options.serialize_json(
-            value["ebs_options"]
+        out["EBSOptions"] = (
+            capo_elasticsearch_service.types.ebs_options._serialize_json(
+                value["ebs_options"]
+            )
         )
     if "snapshot_options" in value:
         import capo_elasticsearch_service.types.snapshot_options
 
         out["SnapshotOptions"] = (
-            capo_elasticsearch_service.types.snapshot_options.serialize_json(
+            capo_elasticsearch_service.types.snapshot_options._serialize_json(
                 value["snapshot_options"]
             )
         )
     if "vpc_options" in value:
         import capo_elasticsearch_service.types.vpc_options
 
-        out["VPCOptions"] = capo_elasticsearch_service.types.vpc_options.serialize_json(
-            value["vpc_options"]
+        out["VPCOptions"] = (
+            capo_elasticsearch_service.types.vpc_options._serialize_json(
+                value["vpc_options"]
+            )
         )
     if "cognito_options" in value:
         import capo_elasticsearch_service.types.cognito_options
 
         out["CognitoOptions"] = (
-            capo_elasticsearch_service.types.cognito_options.serialize_json(
+            capo_elasticsearch_service.types.cognito_options._serialize_json(
                 value["cognito_options"]
             )
         )
@@ -145,7 +149,7 @@ def serialize_json(value: UpdateElasticsearchDomainConfigRequest) -> dict:
         import capo_elasticsearch_service.types.advanced_options
 
         out["AdvancedOptions"] = (
-            capo_elasticsearch_service.types.advanced_options.serialize_json(
+            capo_elasticsearch_service.types.advanced_options._serialize_json(
                 value["advanced_options"]
             )
         )
@@ -155,7 +159,7 @@ def serialize_json(value: UpdateElasticsearchDomainConfigRequest) -> dict:
         import capo_elasticsearch_service.types.log_publishing_options
 
         out["LogPublishingOptions"] = (
-            capo_elasticsearch_service.types.log_publishing_options.serialize_json(
+            capo_elasticsearch_service.types.log_publishing_options._serialize_json(
                 value["log_publishing_options"]
             )
         )
@@ -163,7 +167,7 @@ def serialize_json(value: UpdateElasticsearchDomainConfigRequest) -> dict:
         import capo_elasticsearch_service.types.catalog_options
 
         out["CatalogOptions"] = (
-            capo_elasticsearch_service.types.catalog_options.serialize_json(
+            capo_elasticsearch_service.types.catalog_options._serialize_json(
                 value["catalog_options"]
             )
         )
@@ -171,7 +175,7 @@ def serialize_json(value: UpdateElasticsearchDomainConfigRequest) -> dict:
         import capo_elasticsearch_service.types.domain_endpoint_options
 
         out["DomainEndpointOptions"] = (
-            capo_elasticsearch_service.types.domain_endpoint_options.serialize_json(
+            capo_elasticsearch_service.types.domain_endpoint_options._serialize_json(
                 value["domain_endpoint_options"]
             )
         )
@@ -179,7 +183,7 @@ def serialize_json(value: UpdateElasticsearchDomainConfigRequest) -> dict:
         import capo_elasticsearch_service.types.advanced_security_options_input
 
         out["AdvancedSecurityOptions"] = (
-            capo_elasticsearch_service.types.advanced_security_options_input.serialize_json(
+            capo_elasticsearch_service.types.advanced_security_options_input._serialize_json(
                 value["advanced_security_options"]
             )
         )
@@ -187,7 +191,7 @@ def serialize_json(value: UpdateElasticsearchDomainConfigRequest) -> dict:
         import capo_elasticsearch_service.types.node_to_node_encryption_options
 
         out["NodeToNodeEncryptionOptions"] = (
-            capo_elasticsearch_service.types.node_to_node_encryption_options.serialize_json(
+            capo_elasticsearch_service.types.node_to_node_encryption_options._serialize_json(
                 value["node_to_node_encryption_options"]
             )
         )
@@ -195,7 +199,7 @@ def serialize_json(value: UpdateElasticsearchDomainConfigRequest) -> dict:
         import capo_elasticsearch_service.types.encryption_at_rest_options
 
         out["EncryptionAtRestOptions"] = (
-            capo_elasticsearch_service.types.encryption_at_rest_options.serialize_json(
+            capo_elasticsearch_service.types.encryption_at_rest_options._serialize_json(
                 value["encryption_at_rest_options"]
             )
         )
@@ -203,7 +207,7 @@ def serialize_json(value: UpdateElasticsearchDomainConfigRequest) -> dict:
         import capo_elasticsearch_service.types.auto_tune_options
 
         out["AutoTuneOptions"] = (
-            capo_elasticsearch_service.types.auto_tune_options.serialize_json(
+            capo_elasticsearch_service.types.auto_tune_options._serialize_json(
                 value["auto_tune_options"]
             )
         )
@@ -213,7 +217,7 @@ def serialize_json(value: UpdateElasticsearchDomainConfigRequest) -> dict:
         import capo_elasticsearch_service.types.deployment_strategy_options
 
         out["DeploymentStrategyOptions"] = (
-            capo_elasticsearch_service.types.deployment_strategy_options.serialize_json(
+            capo_elasticsearch_service.types.deployment_strategy_options._serialize_json(
                 value["deployment_strategy_options"]
             )
         )
@@ -221,7 +225,7 @@ def serialize_json(value: UpdateElasticsearchDomainConfigRequest) -> dict:
         import capo_elasticsearch_service.types.automated_snapshot_pause_request_options
 
         out["AutomatedSnapshotPauseOptions"] = (
-            capo_elasticsearch_service.types.automated_snapshot_pause_request_options.serialize_json(
+            capo_elasticsearch_service.types.automated_snapshot_pause_request_options._serialize_json(
                 value["automated_snapshot_pause_options"]
             )
         )
@@ -229,7 +233,7 @@ def serialize_json(value: UpdateElasticsearchDomainConfigRequest) -> dict:
         import capo_elasticsearch_service.types.domain_use_case
 
         out["UseCase"] = (
-            capo_elasticsearch_service.types.domain_use_case.serialize_json(
+            capo_elasticsearch_service.types.domain_use_case._serialize_json(
                 value["use_case"]
             )
         )
@@ -237,20 +241,20 @@ def serialize_json(value: UpdateElasticsearchDomainConfigRequest) -> dict:
         import capo_elasticsearch_service.types.domain_engine_mode
 
         out["EngineMode"] = (
-            capo_elasticsearch_service.types.domain_engine_mode.serialize_json(
+            capo_elasticsearch_service.types.domain_engine_mode._serialize_json(
                 value["engine_mode"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateElasticsearchDomainConfigRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateElasticsearchDomainConfigRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "advanced_security_options" in value:
         import capo_elasticsearch_service.types.advanced_security_options_input
 
         out["advanced_security_options"] = (
-            capo_elasticsearch_service.types.advanced_security_options_input.redact_sensitive(
+            capo_elasticsearch_service.types.advanced_security_options_input._redact_sensitive(
                 value["advanced_security_options"]
             )
         )

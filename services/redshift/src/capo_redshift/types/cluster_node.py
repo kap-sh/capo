@@ -20,7 +20,7 @@ class ClusterNode(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ClusterNode:
+def _deserialize_query(el: Element) -> ClusterNode:
     out: ClusterNode = {}  # type: ignore[typeddict-item]
     child_node_role = el.find("NodeRole")
     if child_node_role is not None:

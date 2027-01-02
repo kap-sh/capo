@@ -16,26 +16,26 @@ class AwsRoute53QueryLoggingConfigDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRoute53QueryLoggingConfigDetails) -> dict:
+def _serialize_json(value: AwsRoute53QueryLoggingConfigDetails) -> dict:
     out: dict = {}
     if "cloud_watch_logs_log_group_arn" in value:
         import capo_securityhub.types.cloud_watch_logs_log_group_arn_config_details
 
         out["CloudWatchLogsLogGroupArn"] = (
-            capo_securityhub.types.cloud_watch_logs_log_group_arn_config_details.serialize_json(
+            capo_securityhub.types.cloud_watch_logs_log_group_arn_config_details._serialize_json(
                 value["cloud_watch_logs_log_group_arn"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsRoute53QueryLoggingConfigDetails:
+def _deserialize_json(data: dict) -> AwsRoute53QueryLoggingConfigDetails:
     out: AwsRoute53QueryLoggingConfigDetails = {}  # type: ignore[typeddict-item]
     if data.get("CloudWatchLogsLogGroupArn") is not None:
         import capo_securityhub.types.cloud_watch_logs_log_group_arn_config_details
 
         out["cloud_watch_logs_log_group_arn"] = (
-            capo_securityhub.types.cloud_watch_logs_log_group_arn_config_details.deserialize_json(
+            capo_securityhub.types.cloud_watch_logs_log_group_arn_config_details._deserialize_json(
                 data["CloudWatchLogsLogGroupArn"]
             )
         )

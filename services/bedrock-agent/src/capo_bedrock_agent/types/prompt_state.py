@@ -9,9 +9,9 @@ PromptState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptState) -> str:
+def _serialize_json(value: PromptState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PromptState:
+def _deserialize_json(data: str) -> PromptState:
     return cast(PromptState, data)

@@ -20,7 +20,7 @@ class ExchangeCodeForTokenRequestBody(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExchangeCodeForTokenRequestBody) -> dict:
+def _serialize_json(value: ExchangeCodeForTokenRequestBody) -> dict:
     out: dict = {}
     out["code"] = value["code"]
     out["redirectUri"] = value["redirect_uri"]
@@ -29,7 +29,7 @@ def serialize_json(value: ExchangeCodeForTokenRequestBody) -> dict:
     return out
 
 
-def redact_sensitive(value: ExchangeCodeForTokenRequestBody) -> dict[str, Any]:
+def _redact_sensitive(value: ExchangeCodeForTokenRequestBody) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "code" in value:
         out["code"] = "*** Sensitive Data Redacted ***"

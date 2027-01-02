@@ -53,7 +53,7 @@ class Form(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Form:
+def _deserialize_json(data: dict) -> Form:
     out: Form = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:
         out["app_id"] = data["appId"]
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> Form:
         import capo_amplifyuibuilder.types.form_action_type
 
         out["form_action_type"] = (
-            capo_amplifyuibuilder.types.form_action_type.deserialize_json(
+            capo_amplifyuibuilder.types.form_action_type._deserialize_json(
                 data["formActionType"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> Form:
     if data.get("style") is not None:
         import capo_amplifyuibuilder.types.form_style
 
-        out["style"] = capo_amplifyuibuilder.types.form_style.deserialize_json(
+        out["style"] = capo_amplifyuibuilder.types.form_style._deserialize_json(
             data["style"]
         )
     else:
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> Form:
         import capo_amplifyuibuilder.types.form_data_type_config
 
         out["data_type"] = (
-            capo_amplifyuibuilder.types.form_data_type_config.deserialize_json(
+            capo_amplifyuibuilder.types.form_data_type_config._deserialize_json(
                 data["dataType"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> Form:
     if data.get("fields") is not None:
         import capo_amplifyuibuilder.types.fields_map
 
-        out["fields"] = capo_amplifyuibuilder.types.fields_map.deserialize_json(
+        out["fields"] = capo_amplifyuibuilder.types.fields_map._deserialize_json(
             data["fields"]
         )
     else:
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> Form:
         import capo_amplifyuibuilder.types.sectional_element_map
 
         out["sectional_elements"] = (
-            capo_amplifyuibuilder.types.sectional_element_map.deserialize_json(
+            capo_amplifyuibuilder.types.sectional_element_map._deserialize_json(
                 data["sectionalElements"]
             )
         )
@@ -128,11 +128,11 @@ def deserialize_json(data: dict) -> Form:
     if data.get("tags") is not None:
         import capo_amplifyuibuilder.types.tags
 
-        out["tags"] = capo_amplifyuibuilder.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_amplifyuibuilder.types.tags._deserialize_json(data["tags"])
     if data.get("cta") is not None:
         import capo_amplifyuibuilder.types.form_cta
 
-        out["cta"] = capo_amplifyuibuilder.types.form_cta.deserialize_json(data["cta"])
+        out["cta"] = capo_amplifyuibuilder.types.form_cta._deserialize_json(data["cta"])
     if data.get("labelDecorator") is not None:
         out["label_decorator"] = data["labelDecorator"]
     return out

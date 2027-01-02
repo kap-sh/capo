@@ -17,7 +17,7 @@ class JobOutputDataConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobOutputDataConfig) -> dict:
+def _serialize_json(value: JobOutputDataConfig) -> dict:
     out: dict = {}
     if "kms_key_id" in value:
         out["kmsKeyId"] = value["kms_key_id"]
@@ -25,7 +25,7 @@ def serialize_json(value: JobOutputDataConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> JobOutputDataConfig:
+def _deserialize_json(data: dict) -> JobOutputDataConfig:
     out: JobOutputDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("kmsKeyId") is not None:
         out["kms_key_id"] = data["kmsKeyId"]

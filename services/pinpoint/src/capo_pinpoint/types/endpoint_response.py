@@ -52,7 +52,7 @@ class EndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EndpointResponse:
+def _deserialize_json(data: dict) -> EndpointResponse:
     out: EndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("Address") is not None:
         out["address"] = data["Address"]
@@ -61,13 +61,15 @@ def deserialize_json(data: dict) -> EndpointResponse:
     if data.get("Attributes") is not None:
         import capo_pinpoint.types.map_of_list_of__string
 
-        out["attributes"] = capo_pinpoint.types.map_of_list_of__string.deserialize_json(
-            data["Attributes"]
+        out["attributes"] = (
+            capo_pinpoint.types.map_of_list_of__string._deserialize_json(
+                data["Attributes"]
+            )
         )
     if data.get("ChannelType") is not None:
         import capo_pinpoint.types.channel_type
 
-        out["channel_type"] = capo_pinpoint.types.channel_type.deserialize_json(
+        out["channel_type"] = capo_pinpoint.types.channel_type._deserialize_json(
             data["ChannelType"]
         )
     if data.get("CohortId") is not None:
@@ -77,7 +79,7 @@ def deserialize_json(data: dict) -> EndpointResponse:
     if data.get("Demographic") is not None:
         import capo_pinpoint.types.endpoint_demographic
 
-        out["demographic"] = capo_pinpoint.types.endpoint_demographic.deserialize_json(
+        out["demographic"] = capo_pinpoint.types.endpoint_demographic._deserialize_json(
             data["Demographic"]
         )
     if data.get("EffectiveDate") is not None:
@@ -89,13 +91,13 @@ def deserialize_json(data: dict) -> EndpointResponse:
     if data.get("Location") is not None:
         import capo_pinpoint.types.endpoint_location
 
-        out["location"] = capo_pinpoint.types.endpoint_location.deserialize_json(
+        out["location"] = capo_pinpoint.types.endpoint_location._deserialize_json(
             data["Location"]
         )
     if data.get("Metrics") is not None:
         import capo_pinpoint.types.map_of__double
 
-        out["metrics"] = capo_pinpoint.types.map_of__double.deserialize_json(
+        out["metrics"] = capo_pinpoint.types.map_of__double._deserialize_json(
             data["Metrics"]
         )
     if data.get("OptOut") is not None:
@@ -105,5 +107,5 @@ def deserialize_json(data: dict) -> EndpointResponse:
     if data.get("User") is not None:
         import capo_pinpoint.types.endpoint_user
 
-        out["user"] = capo_pinpoint.types.endpoint_user.deserialize_json(data["User"])
+        out["user"] = capo_pinpoint.types.endpoint_user._deserialize_json(data["User"])
     return out

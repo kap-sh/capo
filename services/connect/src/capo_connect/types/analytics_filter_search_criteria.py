@@ -45,13 +45,13 @@ class AnalyticsFilterSearchCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsFilterSearchCriteria) -> dict:
+def _serialize_json(value: AnalyticsFilterSearchCriteria) -> dict:
     out: dict = {}
     if "or_conditions" in value:
         import capo_connect.types.analytics_filter_search_criteria_list
 
         out["OrConditions"] = (
-            capo_connect.types.analytics_filter_search_criteria_list.serialize_json(
+            capo_connect.types.analytics_filter_search_criteria_list._serialize_json(
                 value["or_conditions"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_json(value: AnalyticsFilterSearchCriteria) -> dict:
         import capo_connect.types.analytics_filter_search_criteria_list
 
         out["AndConditions"] = (
-            capo_connect.types.analytics_filter_search_criteria_list.serialize_json(
+            capo_connect.types.analytics_filter_search_criteria_list._serialize_json(
                 value["and_conditions"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_json(value: AnalyticsFilterSearchCriteria) -> dict:
         import capo_connect.types.analytics_number_filter_condition
 
         out["NumberCondition"] = (
-            capo_connect.types.analytics_number_filter_condition.serialize_json(
+            capo_connect.types.analytics_number_filter_condition._serialize_json(
                 value["number_condition"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: AnalyticsFilterSearchCriteria) -> dict:
         import capo_connect.types.analytics_string_filter_condition
 
         out["StringCondition"] = (
-            capo_connect.types.analytics_string_filter_condition.serialize_json(
+            capo_connect.types.analytics_string_filter_condition._serialize_json(
                 value["string_condition"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_json(value: AnalyticsFilterSearchCriteria) -> dict:
         import capo_connect.types.analytics_boolean_filter_condition
 
         out["BooleanCondition"] = (
-            capo_connect.types.analytics_boolean_filter_condition.serialize_json(
+            capo_connect.types.analytics_boolean_filter_condition._serialize_json(
                 value["boolean_condition"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_json(value: AnalyticsFilterSearchCriteria) -> dict:
         import capo_connect.types.analytics_metric_filter_condition
 
         out["MetricCondition"] = (
-            capo_connect.types.analytics_metric_filter_condition.serialize_json(
+            capo_connect.types.analytics_metric_filter_condition._serialize_json(
                 value["metric_condition"]
             )
         )
@@ -99,20 +99,20 @@ def serialize_json(value: AnalyticsFilterSearchCriteria) -> dict:
         import capo_connect.types.analytics_tag_filter_condition
 
         out["TagCondition"] = (
-            capo_connect.types.analytics_tag_filter_condition.serialize_json(
+            capo_connect.types.analytics_tag_filter_condition._serialize_json(
                 value["tag_condition"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AnalyticsFilterSearchCriteria:
+def _deserialize_json(data: dict) -> AnalyticsFilterSearchCriteria:
     out: AnalyticsFilterSearchCriteria = {}  # type: ignore[typeddict-item]
     if data.get("OrConditions") is not None:
         import capo_connect.types.analytics_filter_search_criteria_list
 
         out["or_conditions"] = (
-            capo_connect.types.analytics_filter_search_criteria_list.deserialize_json(
+            capo_connect.types.analytics_filter_search_criteria_list._deserialize_json(
                 data["OrConditions"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> AnalyticsFilterSearchCriteria:
         import capo_connect.types.analytics_filter_search_criteria_list
 
         out["and_conditions"] = (
-            capo_connect.types.analytics_filter_search_criteria_list.deserialize_json(
+            capo_connect.types.analytics_filter_search_criteria_list._deserialize_json(
                 data["AndConditions"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> AnalyticsFilterSearchCriteria:
         import capo_connect.types.analytics_number_filter_condition
 
         out["number_condition"] = (
-            capo_connect.types.analytics_number_filter_condition.deserialize_json(
+            capo_connect.types.analytics_number_filter_condition._deserialize_json(
                 data["NumberCondition"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_json(data: dict) -> AnalyticsFilterSearchCriteria:
         import capo_connect.types.analytics_string_filter_condition
 
         out["string_condition"] = (
-            capo_connect.types.analytics_string_filter_condition.deserialize_json(
+            capo_connect.types.analytics_string_filter_condition._deserialize_json(
                 data["StringCondition"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_json(data: dict) -> AnalyticsFilterSearchCriteria:
         import capo_connect.types.analytics_boolean_filter_condition
 
         out["boolean_condition"] = (
-            capo_connect.types.analytics_boolean_filter_condition.deserialize_json(
+            capo_connect.types.analytics_boolean_filter_condition._deserialize_json(
                 data["BooleanCondition"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_json(data: dict) -> AnalyticsFilterSearchCriteria:
         import capo_connect.types.analytics_metric_filter_condition
 
         out["metric_condition"] = (
-            capo_connect.types.analytics_metric_filter_condition.deserialize_json(
+            capo_connect.types.analytics_metric_filter_condition._deserialize_json(
                 data["MetricCondition"]
             )
         )
@@ -160,7 +160,7 @@ def deserialize_json(data: dict) -> AnalyticsFilterSearchCriteria:
         import capo_connect.types.analytics_tag_filter_condition
 
         out["tag_condition"] = (
-            capo_connect.types.analytics_tag_filter_condition.deserialize_json(
+            capo_connect.types.analytics_tag_filter_condition._deserialize_json(
                 data["TagCondition"]
             )
         )

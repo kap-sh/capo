@@ -36,23 +36,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ThrottlingException":
-            raise capo_kiro_admin.errors.throttling_exception.ThrottlingException.from_aws_json_1_0(
+            raise capo_kiro_admin.errors.throttling_exception.ThrottlingException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "AccessDeniedException":
-            raise capo_kiro_admin.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_0(
+            raise capo_kiro_admin.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_kiro_admin.errors.internal_server_exception.InternalServerException.from_aws_json_1_0(
+            raise capo_kiro_admin.errors.internal_server_exception.InternalServerException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_kiro_admin.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_0(
+            raise capo_kiro_admin.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_kiro_admin.errors.validation_exception.ValidationException.from_aws_json_1_0(
+            raise capo_kiro_admin.errors.validation_exception.ValidationException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -62,7 +62,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_kiro_admin.types.batch_describe_users_response.BatchDescribeUsersResponse:
-    out: capo_kiro_admin.types.batch_describe_users_response.BatchDescribeUsersResponse = capo_kiro_admin.types.batch_describe_users_response.deserialize_aws_json_1_0(
+    out: capo_kiro_admin.types.batch_describe_users_response.BatchDescribeUsersResponse = capo_kiro_admin.types.batch_describe_users_response._deserialize_aws_json_1_0(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -71,7 +71,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_kiro_admin.types.batch_describe_users_response.BatchDescribeUsersResponse:
-    out: capo_kiro_admin.types.batch_describe_users_response.BatchDescribeUsersResponse = capo_kiro_admin.types.batch_describe_users_response.deserialize_aws_json_1_0(
+    out: capo_kiro_admin.types.batch_describe_users_response.BatchDescribeUsersResponse = capo_kiro_admin.types.batch_describe_users_response._deserialize_aws_json_1_0(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -121,7 +121,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "KiroControlPlaneQDeveloperService.BatchDescribeUsers"
     body: bytes | None = json.dumps(
-        capo_kiro_admin.types.batch_describe_users_request.serialize_aws_json_1_0(
+        capo_kiro_admin.types.batch_describe_users_request._serialize_aws_json_1_0(
             input_
         ),
         allow_nan=False,

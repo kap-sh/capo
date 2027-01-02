@@ -51,7 +51,7 @@ class CaseDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CaseDetails:
+def _deserialize_aws_json_1_1(data: dict) -> CaseDetails:
     out: CaseDetails = {}  # type: ignore[typeddict-item]
     if data.get("caseId") is not None:
         out["case_id"] = data["caseId"]
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> CaseDetails:
         import capo_support.types.recent_case_communications
 
         out["recent_communications"] = (
-            capo_support.types.recent_case_communications.deserialize_aws_json_1_1(
+            capo_support.types.recent_case_communications._deserialize_aws_json_1_1(
                 data["recentCommunications"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> CaseDetails:
         import capo_support.types.cc_email_address_list
 
         out["cc_email_addresses"] = (
-            capo_support.types.cc_email_address_list.deserialize_aws_json_1_1(
+            capo_support.types.cc_email_address_list._deserialize_aws_json_1_1(
                 data["ccEmailAddresses"]
             )
         )

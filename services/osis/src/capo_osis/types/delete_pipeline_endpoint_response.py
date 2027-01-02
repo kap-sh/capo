@@ -8,6 +8,6 @@ class DeletePipelineEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeletePipelineEndpointResponse:
+def _deserialize_json(data: dict) -> DeletePipelineEndpointResponse:
     out: DeletePipelineEndpointResponse = {}  # type: ignore[typeddict-item]
     return out

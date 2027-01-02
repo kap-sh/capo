@@ -42,12 +42,12 @@ class EvaluationFormItemEnablementSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormItemEnablementSource) -> dict:
+def _serialize_json(value: EvaluationFormItemEnablementSource) -> dict:
     out: dict = {}
     import capo_connect.types.evaluation_form_item_enablement_source_type
 
     out["Type"] = (
-        capo_connect.types.evaluation_form_item_enablement_source_type.serialize_json(
+        capo_connect.types.evaluation_form_item_enablement_source_type._serialize_json(
             value["type"]
         )
     )
@@ -57,7 +57,7 @@ def serialize_json(value: EvaluationFormItemEnablementSource) -> dict:
         import capo_connect.types.evaluation_form_contact_field
 
         out["ContactField"] = (
-            capo_connect.types.evaluation_form_contact_field.serialize_json(
+            capo_connect.types.evaluation_form_contact_field._serialize_json(
                 value["contact_field"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_json(value: EvaluationFormItemEnablementSource) -> dict:
         import capo_connect.types.evaluation_form_evaluation_metadata_field
 
         out["EvaluationMetadataField"] = (
-            capo_connect.types.evaluation_form_evaluation_metadata_field.serialize_json(
+            capo_connect.types.evaluation_form_evaluation_metadata_field._serialize_json(
                 value["evaluation_metadata_field"]
             )
         )
@@ -77,20 +77,20 @@ def serialize_json(value: EvaluationFormItemEnablementSource) -> dict:
         import capo_connect.types.evaluation_form_ai_metrics_field
 
         out["AiMetricsField"] = (
-            capo_connect.types.evaluation_form_ai_metrics_field.serialize_json(
+            capo_connect.types.evaluation_form_ai_metrics_field._serialize_json(
                 value["ai_metrics_field"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EvaluationFormItemEnablementSource:
+def _deserialize_json(data: dict) -> EvaluationFormItemEnablementSource:
     out: EvaluationFormItemEnablementSource = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_connect.types.evaluation_form_item_enablement_source_type
 
         out["type"] = (
-            capo_connect.types.evaluation_form_item_enablement_source_type.deserialize_json(
+            capo_connect.types.evaluation_form_item_enablement_source_type._deserialize_json(
                 data["Type"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> EvaluationFormItemEnablementSource:
         import capo_connect.types.evaluation_form_contact_field
 
         out["contact_field"] = (
-            capo_connect.types.evaluation_form_contact_field.deserialize_json(
+            capo_connect.types.evaluation_form_contact_field._deserialize_json(
                 data["ContactField"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> EvaluationFormItemEnablementSource:
         import capo_connect.types.evaluation_form_evaluation_metadata_field
 
         out["evaluation_metadata_field"] = (
-            capo_connect.types.evaluation_form_evaluation_metadata_field.deserialize_json(
+            capo_connect.types.evaluation_form_evaluation_metadata_field._deserialize_json(
                 data["EvaluationMetadataField"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_json(data: dict) -> EvaluationFormItemEnablementSource:
         import capo_connect.types.evaluation_form_ai_metrics_field
 
         out["ai_metrics_field"] = (
-            capo_connect.types.evaluation_form_ai_metrics_field.deserialize_json(
+            capo_connect.types.evaluation_form_ai_metrics_field._deserialize_json(
                 data["AiMetricsField"]
             )
         )

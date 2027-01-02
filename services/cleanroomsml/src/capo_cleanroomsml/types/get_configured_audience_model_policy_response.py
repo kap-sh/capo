@@ -22,7 +22,7 @@ class GetConfiguredAudienceModelPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetConfiguredAudienceModelPolicyResponse:
+def _deserialize_json(data: dict) -> GetConfiguredAudienceModelPolicyResponse:
     out: GetConfiguredAudienceModelPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("configuredAudienceModelArn") is not None:
         out["configured_audience_model_arn"] = data["configuredAudienceModelArn"]

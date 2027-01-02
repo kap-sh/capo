@@ -11,7 +11,7 @@ TelemetryRuleSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TelemetryRuleSummaries:
+def _deserialize_json(data: list) -> TelemetryRuleSummaries:
     import capo_observabilityadmin.types.telemetry_rule_summary
 
     out: TelemetryRuleSummaries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> TelemetryRuleSummaries:
         if item is None:
             continue
         out.append(
-            capo_observabilityadmin.types.telemetry_rule_summary.deserialize_json(item)
+            capo_observabilityadmin.types.telemetry_rule_summary._deserialize_json(item)
         )
     return out

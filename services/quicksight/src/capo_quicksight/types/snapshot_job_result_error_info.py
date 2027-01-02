@@ -16,7 +16,7 @@ class SnapshotJobResultErrorInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SnapshotJobResultErrorInfo:
+def _deserialize_json(data: dict) -> SnapshotJobResultErrorInfo:
     out: SnapshotJobResultErrorInfo = {}  # type: ignore[typeddict-item]
     if data.get("ErrorMessage") is not None:
         out["error_message"] = data["ErrorMessage"]

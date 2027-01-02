@@ -36,7 +36,7 @@ class VpcOriginSummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> VpcOriginSummary:
+def _deserialize_xml(el: Element) -> VpcOriginSummary:
     out: VpcOriginSummary = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -57,7 +57,7 @@ def deserialize_xml(el: Element) -> VpcOriginSummary:
     if child_created_time is not None:
         import capo_cloudfront.types.timestamp
 
-        out["created_time"] = capo_cloudfront.types.timestamp.deserialize_xml(
+        out["created_time"] = capo_cloudfront.types.timestamp._deserialize_xml(
             child_created_time
         )
     else:
@@ -70,7 +70,7 @@ def deserialize_xml(el: Element) -> VpcOriginSummary:
     if child_last_modified_time is not None:
         import capo_cloudfront.types.timestamp
 
-        out["last_modified_time"] = capo_cloudfront.types.timestamp.deserialize_xml(
+        out["last_modified_time"] = capo_cloudfront.types.timestamp._deserialize_xml(
             child_last_modified_time
         )
     else:
@@ -97,7 +97,7 @@ def deserialize_xml(el: Element) -> VpcOriginSummary:
         import capo_cloudfront.types.vpc_ip_address_type
 
         out["ip_address_type"] = (
-            capo_cloudfront.types.vpc_ip_address_type.deserialize_xml(
+            capo_cloudfront.types.vpc_ip_address_type._deserialize_xml(
                 child_ip_address_type
             )
         )

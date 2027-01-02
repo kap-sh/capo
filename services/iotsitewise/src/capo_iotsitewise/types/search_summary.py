@@ -37,7 +37,7 @@ class SearchSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchSummary:
+def _deserialize_json(data: dict) -> SearchSummary:
     out: SearchSummary = {}  # type: ignore[typeddict-item]
     if data.get("searchId") is not None:
         out["search_id"] = data["searchId"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> SearchSummary:
     if data.get("status") is not None:
         import capo_iotsitewise.types.search_status
 
-        out["status"] = capo_iotsitewise.types.search_status.deserialize_json(
+        out["status"] = capo_iotsitewise.types.search_status._deserialize_json(
             data["status"]
         )
     else:
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> SearchSummary:
     if data.get("searchType") is not None:
         import capo_iotsitewise.types.search_type
 
-        out["search_type"] = capo_iotsitewise.types.search_type.deserialize_json(
+        out["search_type"] = capo_iotsitewise.types.search_type._deserialize_json(
             data["searchType"]
         )
     else:
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> SearchSummary:
     if data.get("startedAt") is not None:
         import capo_iotsitewise.types._prelude.timestamp
 
-        out["started_at"] = capo_iotsitewise.types._prelude.timestamp.deserialize_json(
+        out["started_at"] = capo_iotsitewise.types._prelude.timestamp._deserialize_json(
             data["startedAt"]
         )
     if data.get("groupId") is not None:
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> SearchSummary:
     return out
 
 
-def redact_sensitive(value: SearchSummary) -> dict[str, Any]:
+def _redact_sensitive(value: SearchSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_statement" in value:
         out["query_statement"] = "*** Sensitive Data Redacted ***"

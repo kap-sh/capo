@@ -21,7 +21,7 @@ class GetEvidenceInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetEvidenceInput) -> dict:
+def _serialize_cbor(value: GetEvidenceInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     out["evidenceId"] = value["evidence_id"]

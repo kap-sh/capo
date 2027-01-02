@@ -16,6 +16,6 @@ class GetCredentialLockerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCredentialLockerRequest) -> dict:
+def _serialize_json(value: GetCredentialLockerRequest) -> dict:
     out: dict = {}
     return out

@@ -21,14 +21,14 @@ class AccountAttributeList(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AccountAttributeList:
+def _deserialize_query(el: Element) -> AccountAttributeList:
     out: AccountAttributeList = {}  # type: ignore[typeddict-item]
     child_account_attributes = el.find("AccountAttributes")
     if child_account_attributes is not None:
         import capo_redshift.types.attribute_list
 
         out["account_attributes"] = (
-            capo_redshift.types.attribute_list.deserialize_query(
+            capo_redshift.types.attribute_list._deserialize_query(
                 child_account_attributes
             )
         )
@@ -37,7 +37,7 @@ def deserialize_query(el: Element) -> AccountAttributeList:
         import capo_redshift.types.account_identity_configuration
 
         out["identity_configuration"] = (
-            capo_redshift.types.account_identity_configuration.deserialize_query(
+            capo_redshift.types.account_identity_configuration._deserialize_query(
                 child_identity_configuration
             )
         )

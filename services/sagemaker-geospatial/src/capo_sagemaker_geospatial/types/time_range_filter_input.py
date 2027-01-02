@@ -16,18 +16,18 @@ class TimeRangeFilterInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeRangeFilterInput) -> dict:
+def _serialize_json(value: TimeRangeFilterInput) -> dict:
     out: dict = {}
     import capo_sagemaker_geospatial.types._prelude.timestamp
 
     out["StartTime"] = (
-        capo_sagemaker_geospatial.types._prelude.timestamp.serialize_json(
+        capo_sagemaker_geospatial.types._prelude.timestamp._serialize_json(
             value["start_time"]
         )
     )
     import capo_sagemaker_geospatial.types._prelude.timestamp
 
-    out["EndTime"] = capo_sagemaker_geospatial.types._prelude.timestamp.serialize_json(
+    out["EndTime"] = capo_sagemaker_geospatial.types._prelude.timestamp._serialize_json(
         value["end_time"]
     )
     return out

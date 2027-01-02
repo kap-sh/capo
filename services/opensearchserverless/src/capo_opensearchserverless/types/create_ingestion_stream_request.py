@@ -44,7 +44,7 @@ class CreateIngestionStreamRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateIngestionStreamRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateIngestionStreamRequest) -> dict:
     out: dict = {}
     out["collectionId"] = value["collection_id"]
     out["ingestionStreamName"] = value["ingestion_stream_name"]
@@ -54,7 +54,7 @@ def serialize_aws_json_1_0(value: CreateIngestionStreamRequest) -> dict:
     import capo_opensearchserverless.types.ingestion_stream_source
 
     out["source"] = (
-        capo_opensearchserverless.types.ingestion_stream_source.serialize_aws_json_1_0(
+        capo_opensearchserverless.types.ingestion_stream_source._serialize_aws_json_1_0(
             value["source"]
         )
     )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_0(value: CreateIngestionStreamRequest) -> dict:
     if "tags" in value:
         import capo_opensearchserverless.types.tags
 
-        out["tags"] = capo_opensearchserverless.types.tags.serialize_aws_json_1_0(
+        out["tags"] = capo_opensearchserverless.types.tags._serialize_aws_json_1_0(
             value["tags"]
         )
     if "client_token" in value:

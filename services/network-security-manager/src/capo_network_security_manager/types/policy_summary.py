@@ -50,7 +50,7 @@ class PolicySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PolicySummary:
+def _deserialize_json(data: dict) -> PolicySummary:
     out: PolicySummary = {}  # type: ignore[typeddict-item]
     if data.get("policyId") is not None:
         out["policy_id"] = data["policyId"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> PolicySummary:
         import capo_network_security_manager.types.entity_status
 
         out["status"] = (
-            capo_network_security_manager.types.entity_status.deserialize_json(
+            capo_network_security_manager.types.entity_status._deserialize_json(
                 data["status"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> PolicySummary:
         import capo_network_security_manager.types.policy_firewall_type
 
         out["firewall_type"] = (
-            capo_network_security_manager.types.policy_firewall_type.deserialize_json(
+            capo_network_security_manager.types.policy_firewall_type._deserialize_json(
                 data["firewallType"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> PolicySummary:
         import capo_network_security_manager.types.date_timestamp
 
         out["updated_at"] = (
-            capo_network_security_manager.types.date_timestamp.deserialize_json(
+            capo_network_security_manager.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

@@ -11,5 +11,5 @@ GlobalNetworkState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> GlobalNetworkState:
+def _deserialize_json(data: str) -> GlobalNetworkState:
     return cast(GlobalNetworkState, data)

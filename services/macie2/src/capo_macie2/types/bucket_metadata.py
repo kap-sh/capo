@@ -105,7 +105,7 @@ class BucketMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BucketMetadata:
+def _deserialize_json(data: dict) -> BucketMetadata:
     out: BucketMetadata = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> BucketMetadata:
         import capo_macie2.types.allows_unencrypted_object_uploads
 
         out["allows_unencrypted_object_uploads"] = (
-            capo_macie2.types.allows_unencrypted_object_uploads.deserialize_json(
+            capo_macie2.types.allows_unencrypted_object_uploads._deserialize_json(
                 data["allowsUnencryptedObjectUploads"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> BucketMetadata:
         import capo_macie2.types.automated_discovery_monitoring_status
 
         out["automated_discovery_monitoring_status"] = (
-            capo_macie2.types.automated_discovery_monitoring_status.deserialize_json(
+            capo_macie2.types.automated_discovery_monitoring_status._deserialize_json(
                 data["automatedDiscoveryMonitoringStatus"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> BucketMetadata:
         import capo_macie2.types.__timestamp_iso8601
 
         out["bucket_created_at"] = (
-            capo_macie2.types.__timestamp_iso8601.deserialize_json(
+            capo_macie2.types.__timestamp_iso8601._deserialize_json(
                 data["bucketCreatedAt"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_json(data: dict) -> BucketMetadata:
         import capo_macie2.types.bucket_metadata_error_code
 
         out["error_code"] = (
-            capo_macie2.types.bucket_metadata_error_code.deserialize_json(
+            capo_macie2.types.bucket_metadata_error_code._deserialize_json(
                 data["errorCode"]
             )
         )
@@ -154,21 +154,21 @@ def deserialize_json(data: dict) -> BucketMetadata:
     if data.get("jobDetails") is not None:
         import capo_macie2.types.job_details
 
-        out["job_details"] = capo_macie2.types.job_details.deserialize_json(
+        out["job_details"] = capo_macie2.types.job_details._deserialize_json(
             data["jobDetails"]
         )
     if data.get("lastAutomatedDiscoveryTime") is not None:
         import capo_macie2.types.__timestamp_iso8601
 
         out["last_automated_discovery_time"] = (
-            capo_macie2.types.__timestamp_iso8601.deserialize_json(
+            capo_macie2.types.__timestamp_iso8601._deserialize_json(
                 data["lastAutomatedDiscoveryTime"]
             )
         )
     if data.get("lastUpdated") is not None:
         import capo_macie2.types.__timestamp_iso8601
 
-        out["last_updated"] = capo_macie2.types.__timestamp_iso8601.deserialize_json(
+        out["last_updated"] = capo_macie2.types.__timestamp_iso8601._deserialize_json(
             data["lastUpdated"]
         )
     if data.get("objectCount") is not None:
@@ -177,14 +177,14 @@ def deserialize_json(data: dict) -> BucketMetadata:
         import capo_macie2.types.object_count_by_encryption_type
 
         out["object_count_by_encryption_type"] = (
-            capo_macie2.types.object_count_by_encryption_type.deserialize_json(
+            capo_macie2.types.object_count_by_encryption_type._deserialize_json(
                 data["objectCountByEncryptionType"]
             )
         )
     if data.get("publicAccess") is not None:
         import capo_macie2.types.bucket_public_access
 
-        out["public_access"] = capo_macie2.types.bucket_public_access.deserialize_json(
+        out["public_access"] = capo_macie2.types.bucket_public_access._deserialize_json(
             data["publicAccess"]
         )
     if data.get("region") is not None:
@@ -193,7 +193,7 @@ def deserialize_json(data: dict) -> BucketMetadata:
         import capo_macie2.types.replication_details
 
         out["replication_details"] = (
-            capo_macie2.types.replication_details.deserialize_json(
+            capo_macie2.types.replication_details._deserialize_json(
                 data["replicationDetails"]
             )
         )
@@ -203,14 +203,14 @@ def deserialize_json(data: dict) -> BucketMetadata:
         import capo_macie2.types.bucket_server_side_encryption
 
         out["server_side_encryption"] = (
-            capo_macie2.types.bucket_server_side_encryption.deserialize_json(
+            capo_macie2.types.bucket_server_side_encryption._deserialize_json(
                 data["serverSideEncryption"]
             )
         )
     if data.get("sharedAccess") is not None:
         import capo_macie2.types.shared_access
 
-        out["shared_access"] = capo_macie2.types.shared_access.deserialize_json(
+        out["shared_access"] = capo_macie2.types.shared_access._deserialize_json(
             data["sharedAccess"]
         )
     if data.get("sizeInBytes") is not None:
@@ -220,14 +220,14 @@ def deserialize_json(data: dict) -> BucketMetadata:
     if data.get("tags") is not None:
         import capo_macie2.types.__list_of_key_value_pair
 
-        out["tags"] = capo_macie2.types.__list_of_key_value_pair.deserialize_json(
+        out["tags"] = capo_macie2.types.__list_of_key_value_pair._deserialize_json(
             data["tags"]
         )
     if data.get("unclassifiableObjectCount") is not None:
         import capo_macie2.types.object_level_statistics
 
         out["unclassifiable_object_count"] = (
-            capo_macie2.types.object_level_statistics.deserialize_json(
+            capo_macie2.types.object_level_statistics._deserialize_json(
                 data["unclassifiableObjectCount"]
             )
         )
@@ -235,7 +235,7 @@ def deserialize_json(data: dict) -> BucketMetadata:
         import capo_macie2.types.object_level_statistics
 
         out["unclassifiable_object_size_in_bytes"] = (
-            capo_macie2.types.object_level_statistics.deserialize_json(
+            capo_macie2.types.object_level_statistics._deserialize_json(
                 data["unclassifiableObjectSizeInBytes"]
             )
         )

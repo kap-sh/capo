@@ -23,7 +23,7 @@ class VpcEncryptionNonCompliantResource(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VpcEncryptionNonCompliantResource:
+def _deserialize_ec2_query(el: Element) -> VpcEncryptionNonCompliantResource:
     out: VpcEncryptionNonCompliantResource = {}  # type: ignore[typeddict-item]
     child_id = el.find("id")
     if child_id is not None:

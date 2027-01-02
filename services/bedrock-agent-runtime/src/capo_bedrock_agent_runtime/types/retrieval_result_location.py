@@ -64,13 +64,13 @@ class RetrievalResultLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RetrievalResultLocation:
+def _deserialize_json(data: dict) -> RetrievalResultLocation:
     out: RetrievalResultLocation = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_agent_runtime.types.retrieval_result_location_type
 
         out["type"] = (
-            capo_bedrock_agent_runtime.types.retrieval_result_location_type.deserialize_json(
+            capo_bedrock_agent_runtime.types.retrieval_result_location_type._deserialize_json(
                 data["type"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> RetrievalResultLocation:
         import capo_bedrock_agent_runtime.types.retrieval_result_s3_location
 
         out["s3_location"] = (
-            capo_bedrock_agent_runtime.types.retrieval_result_s3_location.deserialize_json(
+            capo_bedrock_agent_runtime.types.retrieval_result_s3_location._deserialize_json(
                 data["s3Location"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> RetrievalResultLocation:
         import capo_bedrock_agent_runtime.types.retrieval_result_web_location
 
         out["web_location"] = (
-            capo_bedrock_agent_runtime.types.retrieval_result_web_location.deserialize_json(
+            capo_bedrock_agent_runtime.types.retrieval_result_web_location._deserialize_json(
                 data["webLocation"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> RetrievalResultLocation:
         import capo_bedrock_agent_runtime.types.retrieval_result_confluence_location
 
         out["confluence_location"] = (
-            capo_bedrock_agent_runtime.types.retrieval_result_confluence_location.deserialize_json(
+            capo_bedrock_agent_runtime.types.retrieval_result_confluence_location._deserialize_json(
                 data["confluenceLocation"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> RetrievalResultLocation:
         import capo_bedrock_agent_runtime.types.retrieval_result_salesforce_location
 
         out["salesforce_location"] = (
-            capo_bedrock_agent_runtime.types.retrieval_result_salesforce_location.deserialize_json(
+            capo_bedrock_agent_runtime.types.retrieval_result_salesforce_location._deserialize_json(
                 data["salesforceLocation"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> RetrievalResultLocation:
         import capo_bedrock_agent_runtime.types.retrieval_result_share_point_location
 
         out["share_point_location"] = (
-            capo_bedrock_agent_runtime.types.retrieval_result_share_point_location.deserialize_json(
+            capo_bedrock_agent_runtime.types.retrieval_result_share_point_location._deserialize_json(
                 data["sharePointLocation"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> RetrievalResultLocation:
         import capo_bedrock_agent_runtime.types.retrieval_result_custom_document_location
 
         out["custom_document_location"] = (
-            capo_bedrock_agent_runtime.types.retrieval_result_custom_document_location.deserialize_json(
+            capo_bedrock_agent_runtime.types.retrieval_result_custom_document_location._deserialize_json(
                 data["customDocumentLocation"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_json(data: dict) -> RetrievalResultLocation:
         import capo_bedrock_agent_runtime.types.retrieval_result_kendra_document_location
 
         out["kendra_document_location"] = (
-            capo_bedrock_agent_runtime.types.retrieval_result_kendra_document_location.deserialize_json(
+            capo_bedrock_agent_runtime.types.retrieval_result_kendra_document_location._deserialize_json(
                 data["kendraDocumentLocation"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> RetrievalResultLocation:
         import capo_bedrock_agent_runtime.types.retrieval_result_sql_location
 
         out["sql_location"] = (
-            capo_bedrock_agent_runtime.types.retrieval_result_sql_location.deserialize_json(
+            capo_bedrock_agent_runtime.types.retrieval_result_sql_location._deserialize_json(
                 data["sqlLocation"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_json(data: dict) -> RetrievalResultLocation:
         import capo_bedrock_agent_runtime.types.retrieval_result_one_drive_location
 
         out["one_drive_location"] = (
-            capo_bedrock_agent_runtime.types.retrieval_result_one_drive_location.deserialize_json(
+            capo_bedrock_agent_runtime.types.retrieval_result_one_drive_location._deserialize_json(
                 data["oneDriveLocation"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_json(data: dict) -> RetrievalResultLocation:
         import capo_bedrock_agent_runtime.types.retrieval_result_google_drive_location
 
         out["google_drive_location"] = (
-            capo_bedrock_agent_runtime.types.retrieval_result_google_drive_location.deserialize_json(
+            capo_bedrock_agent_runtime.types.retrieval_result_google_drive_location._deserialize_json(
                 data["googleDriveLocation"]
             )
         )

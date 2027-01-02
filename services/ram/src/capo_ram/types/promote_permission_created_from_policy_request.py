@@ -18,7 +18,7 @@ class PromotePermissionCreatedFromPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromotePermissionCreatedFromPolicyRequest) -> dict:
+def _serialize_json(value: PromotePermissionCreatedFromPolicyRequest) -> dict:
     out: dict = {}
     out["permissionArn"] = value["permission_arn"]
     out["name"] = value["name"]

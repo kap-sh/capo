@@ -25,32 +25,32 @@ class CreateAgentContextRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAgentContextRequest) -> dict:
+def _serialize_json(value: CreateAgentContextRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     out["title"] = value["title"]
     import capo_wellarchitected.types.context_type
 
-    out["contextType"] = capo_wellarchitected.types.context_type.serialize_json(
+    out["contextType"] = capo_wellarchitected.types.context_type._serialize_json(
         value["context_type"]
     )
     import capo_wellarchitected.types.context_content
 
-    out["content"] = capo_wellarchitected.types.context_content.serialize_json(
+    out["content"] = capo_wellarchitected.types.context_content._serialize_json(
         value["content"]
     )
     return out
 
 
-def redact_sensitive(value: CreateAgentContextRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAgentContextRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:
         out["title"] = "*** Sensitive Data Redacted ***"
     if "content" in value:
         import capo_wellarchitected.types.context_content
 
-        out["content"] = capo_wellarchitected.types.context_content.redact_sensitive(
+        out["content"] = capo_wellarchitected.types.context_content._redact_sensitive(
             value["content"]
         )
     return out

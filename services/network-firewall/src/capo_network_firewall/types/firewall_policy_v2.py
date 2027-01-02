@@ -49,13 +49,13 @@ class FirewallPolicyV2(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FirewallPolicyV2) -> dict:
+def _serialize_aws_json_1_0(value: FirewallPolicyV2) -> dict:
     out: dict = {}
     if "firewall_rule_group_entries" in value:
         import capo_network_firewall.types.firewall_rule_group_entries
 
         out["FirewallRuleGroupEntries"] = (
-            capo_network_firewall.types.firewall_rule_group_entries.serialize_aws_json_1_0(
+            capo_network_firewall.types.firewall_rule_group_entries._serialize_aws_json_1_0(
                 value["firewall_rule_group_entries"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_aws_json_1_0(value: FirewallPolicyV2) -> dict:
         import capo_network_firewall.types.ips_rule_group_entries
 
         out["IpsRuleGroupEntries"] = (
-            capo_network_firewall.types.ips_rule_group_entries.serialize_aws_json_1_0(
+            capo_network_firewall.types.ips_rule_group_entries._serialize_aws_json_1_0(
                 value["ips_rule_group_entries"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_0(value: FirewallPolicyV2) -> dict:
         import capo_network_firewall.types.policy_mode
 
         out["PolicyMode"] = (
-            capo_network_firewall.types.policy_mode.serialize_aws_json_1_0(
+            capo_network_firewall.types.policy_mode._serialize_aws_json_1_0(
                 value["policy_mode"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_aws_json_1_0(value: FirewallPolicyV2) -> dict:
         import capo_network_firewall.types.policy_default_action
 
         out["FirewallDefaultAction"] = (
-            capo_network_firewall.types.policy_default_action.serialize_aws_json_1_0(
+            capo_network_firewall.types.policy_default_action._serialize_aws_json_1_0(
                 value["firewall_default_action"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_aws_json_1_0(value: FirewallPolicyV2) -> dict:
         import capo_network_firewall.types.stateful_engine_options_v2
 
         out["StatefulEngineOptions"] = (
-            capo_network_firewall.types.stateful_engine_options_v2.serialize_aws_json_1_0(
+            capo_network_firewall.types.stateful_engine_options_v2._serialize_aws_json_1_0(
                 value["stateful_engine_options"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_aws_json_1_0(value: FirewallPolicyV2) -> dict:
         import capo_network_firewall.types.policy_variables
 
         out["PolicyVariables"] = (
-            capo_network_firewall.types.policy_variables.serialize_aws_json_1_0(
+            capo_network_firewall.types.policy_variables._serialize_aws_json_1_0(
                 value["policy_variables"]
             )
         )
@@ -105,20 +105,20 @@ def serialize_aws_json_1_0(value: FirewallPolicyV2) -> dict:
         import capo_network_firewall.types.route53_resolved_ip_validation
 
         out["Route53ResolvedIPValidation"] = (
-            capo_network_firewall.types.route53_resolved_ip_validation.serialize_aws_json_1_0(
+            capo_network_firewall.types.route53_resolved_ip_validation._serialize_aws_json_1_0(
                 value["route53_resolved_ip_validation"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> FirewallPolicyV2:
+def _deserialize_aws_json_1_0(data: dict) -> FirewallPolicyV2:
     out: FirewallPolicyV2 = {}  # type: ignore[typeddict-item]
     if data.get("FirewallRuleGroupEntries") is not None:
         import capo_network_firewall.types.firewall_rule_group_entries
 
         out["firewall_rule_group_entries"] = (
-            capo_network_firewall.types.firewall_rule_group_entries.deserialize_aws_json_1_0(
+            capo_network_firewall.types.firewall_rule_group_entries._deserialize_aws_json_1_0(
                 data["FirewallRuleGroupEntries"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallPolicyV2:
         import capo_network_firewall.types.ips_rule_group_entries
 
         out["ips_rule_group_entries"] = (
-            capo_network_firewall.types.ips_rule_group_entries.deserialize_aws_json_1_0(
+            capo_network_firewall.types.ips_rule_group_entries._deserialize_aws_json_1_0(
                 data["IpsRuleGroupEntries"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallPolicyV2:
         import capo_network_firewall.types.policy_mode
 
         out["policy_mode"] = (
-            capo_network_firewall.types.policy_mode.deserialize_aws_json_1_0(
+            capo_network_firewall.types.policy_mode._deserialize_aws_json_1_0(
                 data["PolicyMode"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallPolicyV2:
         import capo_network_firewall.types.policy_default_action
 
         out["firewall_default_action"] = (
-            capo_network_firewall.types.policy_default_action.deserialize_aws_json_1_0(
+            capo_network_firewall.types.policy_default_action._deserialize_aws_json_1_0(
                 data["FirewallDefaultAction"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallPolicyV2:
         import capo_network_firewall.types.stateful_engine_options_v2
 
         out["stateful_engine_options"] = (
-            capo_network_firewall.types.stateful_engine_options_v2.deserialize_aws_json_1_0(
+            capo_network_firewall.types.stateful_engine_options_v2._deserialize_aws_json_1_0(
                 data["StatefulEngineOptions"]
             )
         )
@@ -160,7 +160,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallPolicyV2:
         import capo_network_firewall.types.policy_variables
 
         out["policy_variables"] = (
-            capo_network_firewall.types.policy_variables.deserialize_aws_json_1_0(
+            capo_network_firewall.types.policy_variables._deserialize_aws_json_1_0(
                 data["PolicyVariables"]
             )
         )
@@ -168,7 +168,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallPolicyV2:
         import capo_network_firewall.types.route53_resolved_ip_validation
 
         out["route53_resolved_ip_validation"] = (
-            capo_network_firewall.types.route53_resolved_ip_validation.deserialize_aws_json_1_0(
+            capo_network_firewall.types.route53_resolved_ip_validation._deserialize_aws_json_1_0(
                 data["Route53ResolvedIPValidation"]
             )
         )
@@ -176,13 +176,13 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallPolicyV2:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FirewallPolicyV2) -> dict:
+def _serialize_cbor(value: FirewallPolicyV2) -> dict:
     out: dict = {}
     if "firewall_rule_group_entries" in value:
         import capo_network_firewall.types.firewall_rule_group_entries
 
         out["FirewallRuleGroupEntries"] = (
-            capo_network_firewall.types.firewall_rule_group_entries.serialize_cbor(
+            capo_network_firewall.types.firewall_rule_group_entries._serialize_cbor(
                 value["firewall_rule_group_entries"]
             )
         )
@@ -190,21 +190,21 @@ def serialize_cbor(value: FirewallPolicyV2) -> dict:
         import capo_network_firewall.types.ips_rule_group_entries
 
         out["IpsRuleGroupEntries"] = (
-            capo_network_firewall.types.ips_rule_group_entries.serialize_cbor(
+            capo_network_firewall.types.ips_rule_group_entries._serialize_cbor(
                 value["ips_rule_group_entries"]
             )
         )
     if "policy_mode" in value:
         import capo_network_firewall.types.policy_mode
 
-        out["PolicyMode"] = capo_network_firewall.types.policy_mode.serialize_cbor(
+        out["PolicyMode"] = capo_network_firewall.types.policy_mode._serialize_cbor(
             value["policy_mode"]
         )
     if "firewall_default_action" in value:
         import capo_network_firewall.types.policy_default_action
 
         out["FirewallDefaultAction"] = (
-            capo_network_firewall.types.policy_default_action.serialize_cbor(
+            capo_network_firewall.types.policy_default_action._serialize_cbor(
                 value["firewall_default_action"]
             )
         )
@@ -212,7 +212,7 @@ def serialize_cbor(value: FirewallPolicyV2) -> dict:
         import capo_network_firewall.types.stateful_engine_options_v2
 
         out["StatefulEngineOptions"] = (
-            capo_network_firewall.types.stateful_engine_options_v2.serialize_cbor(
+            capo_network_firewall.types.stateful_engine_options_v2._serialize_cbor(
                 value["stateful_engine_options"]
             )
         )
@@ -222,7 +222,7 @@ def serialize_cbor(value: FirewallPolicyV2) -> dict:
         import capo_network_firewall.types.policy_variables
 
         out["PolicyVariables"] = (
-            capo_network_firewall.types.policy_variables.serialize_cbor(
+            capo_network_firewall.types.policy_variables._serialize_cbor(
                 value["policy_variables"]
             )
         )
@@ -230,20 +230,20 @@ def serialize_cbor(value: FirewallPolicyV2) -> dict:
         import capo_network_firewall.types.route53_resolved_ip_validation
 
         out["Route53ResolvedIPValidation"] = (
-            capo_network_firewall.types.route53_resolved_ip_validation.serialize_cbor(
+            capo_network_firewall.types.route53_resolved_ip_validation._serialize_cbor(
                 value["route53_resolved_ip_validation"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> FirewallPolicyV2:
+def _deserialize_cbor(data: dict) -> FirewallPolicyV2:
     out: FirewallPolicyV2 = {}  # type: ignore[typeddict-item]
     if data.get("FirewallRuleGroupEntries") is not None:
         import capo_network_firewall.types.firewall_rule_group_entries
 
         out["firewall_rule_group_entries"] = (
-            capo_network_firewall.types.firewall_rule_group_entries.deserialize_cbor(
+            capo_network_firewall.types.firewall_rule_group_entries._deserialize_cbor(
                 data["FirewallRuleGroupEntries"]
             )
         )
@@ -251,21 +251,21 @@ def deserialize_cbor(data: dict) -> FirewallPolicyV2:
         import capo_network_firewall.types.ips_rule_group_entries
 
         out["ips_rule_group_entries"] = (
-            capo_network_firewall.types.ips_rule_group_entries.deserialize_cbor(
+            capo_network_firewall.types.ips_rule_group_entries._deserialize_cbor(
                 data["IpsRuleGroupEntries"]
             )
         )
     if data.get("PolicyMode") is not None:
         import capo_network_firewall.types.policy_mode
 
-        out["policy_mode"] = capo_network_firewall.types.policy_mode.deserialize_cbor(
+        out["policy_mode"] = capo_network_firewall.types.policy_mode._deserialize_cbor(
             data["PolicyMode"]
         )
     if data.get("FirewallDefaultAction") is not None:
         import capo_network_firewall.types.policy_default_action
 
         out["firewall_default_action"] = (
-            capo_network_firewall.types.policy_default_action.deserialize_cbor(
+            capo_network_firewall.types.policy_default_action._deserialize_cbor(
                 data["FirewallDefaultAction"]
             )
         )
@@ -273,7 +273,7 @@ def deserialize_cbor(data: dict) -> FirewallPolicyV2:
         import capo_network_firewall.types.stateful_engine_options_v2
 
         out["stateful_engine_options"] = (
-            capo_network_firewall.types.stateful_engine_options_v2.deserialize_cbor(
+            capo_network_firewall.types.stateful_engine_options_v2._deserialize_cbor(
                 data["StatefulEngineOptions"]
             )
         )
@@ -283,7 +283,7 @@ def deserialize_cbor(data: dict) -> FirewallPolicyV2:
         import capo_network_firewall.types.policy_variables
 
         out["policy_variables"] = (
-            capo_network_firewall.types.policy_variables.deserialize_cbor(
+            capo_network_firewall.types.policy_variables._deserialize_cbor(
                 data["PolicyVariables"]
             )
         )
@@ -291,7 +291,7 @@ def deserialize_cbor(data: dict) -> FirewallPolicyV2:
         import capo_network_firewall.types.route53_resolved_ip_validation
 
         out["route53_resolved_ip_validation"] = (
-            capo_network_firewall.types.route53_resolved_ip_validation.deserialize_cbor(
+            capo_network_firewall.types.route53_resolved_ip_validation._deserialize_cbor(
                 data["Route53ResolvedIPValidation"]
             )
         )

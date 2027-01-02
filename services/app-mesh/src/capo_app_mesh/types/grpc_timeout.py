@@ -16,31 +16,31 @@ class GrpcTimeout(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GrpcTimeout) -> dict:
+def _serialize_json(value: GrpcTimeout) -> dict:
     out: dict = {}
     if "per_request" in value:
         import capo_app_mesh.types.duration
 
-        out["perRequest"] = capo_app_mesh.types.duration.serialize_json(
+        out["perRequest"] = capo_app_mesh.types.duration._serialize_json(
             value["per_request"]
         )
     if "idle" in value:
         import capo_app_mesh.types.duration
 
-        out["idle"] = capo_app_mesh.types.duration.serialize_json(value["idle"])
+        out["idle"] = capo_app_mesh.types.duration._serialize_json(value["idle"])
     return out
 
 
-def deserialize_json(data: dict) -> GrpcTimeout:
+def _deserialize_json(data: dict) -> GrpcTimeout:
     out: GrpcTimeout = {}  # type: ignore[typeddict-item]
     if data.get("perRequest") is not None:
         import capo_app_mesh.types.duration
 
-        out["per_request"] = capo_app_mesh.types.duration.deserialize_json(
+        out["per_request"] = capo_app_mesh.types.duration._deserialize_json(
             data["perRequest"]
         )
     if data.get("idle") is not None:
         import capo_app_mesh.types.duration
 
-        out["idle"] = capo_app_mesh.types.duration.deserialize_json(data["idle"])
+        out["idle"] = capo_app_mesh.types.duration._deserialize_json(data["idle"])
     return out

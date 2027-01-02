@@ -28,7 +28,7 @@ class CsvConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CsvConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: CsvConfiguration) -> dict:
     out: dict = {}
     if "column_separator" in value:
         out["ColumnSeparator"] = value["column_separator"]
@@ -43,7 +43,7 @@ def serialize_aws_json_1_0(value: CsvConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CsvConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> CsvConfiguration:
     out: CsvConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ColumnSeparator") is not None:
         out["column_separator"] = data["ColumnSeparator"]

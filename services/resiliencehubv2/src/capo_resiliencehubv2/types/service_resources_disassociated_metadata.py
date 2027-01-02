@@ -18,7 +18,7 @@ class ServiceResourcesDisassociatedMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceResourcesDisassociatedMetadata:
+def _deserialize_json(data: dict) -> ServiceResourcesDisassociatedMetadata:
     out: ServiceResourcesDisassociatedMetadata = {}  # type: ignore[typeddict-item]
     if data.get("resourceCount") is not None:
         out["resource_count"] = data["resourceCount"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> ServiceResourcesDisassociatedMetadata:
         import capo_resiliencehubv2.types.resource_type_list
 
         out["resource_types"] = (
-            capo_resiliencehubv2.types.resource_type_list.deserialize_json(
+            capo_resiliencehubv2.types.resource_type_list._deserialize_json(
                 data["resourceTypes"]
             )
         )

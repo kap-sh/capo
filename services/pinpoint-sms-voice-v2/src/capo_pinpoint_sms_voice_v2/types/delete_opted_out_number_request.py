@@ -19,7 +19,7 @@ class DeleteOptedOutNumberRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteOptedOutNumberRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteOptedOutNumberRequest) -> dict:
     out: dict = {}
     out["OptOutListName"] = value["opt_out_list_name"]
     out["OptedOutNumber"] = value["opted_out_number"]

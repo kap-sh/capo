@@ -75,7 +75,7 @@ class ManagedThingAssociationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeregisterAccountAssociation")
         )
         input_: capo_iot_managed_integrations.types.deregister_account_association_request.DeregisterAccountAssociationRequest = {
@@ -138,7 +138,7 @@ class ManagedThingAssociationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListManagedThingAccountAssociations")
         )
         input_: capo_iot_managed_integrations.types.list_managed_thing_account_associations_request.ListManagedThingAccountAssociationsRequest = {}
@@ -198,7 +198,7 @@ class ManagedThingAssociationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RegisterAccountAssociation")
         )
         input_: capo_iot_managed_integrations.types.register_account_association_request.RegisterAccountAssociationRequest = {
@@ -256,7 +256,7 @@ class AsyncManagedThingAssociationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeregisterAccountAssociation")
         )
         input_: capo_iot_managed_integrations.types.deregister_account_association_request.DeregisterAccountAssociationRequest = {
@@ -320,7 +320,7 @@ class AsyncManagedThingAssociationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListManagedThingAccountAssociations")
         )
         input_: capo_iot_managed_integrations.types.list_managed_thing_account_associations_request.ListManagedThingAccountAssociationsRequest = {}
@@ -381,7 +381,7 @@ class AsyncManagedThingAssociationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RegisterAccountAssociation")
         )
         input_: capo_iot_managed_integrations.types.register_account_association_request.RegisterAccountAssociationRequest = {

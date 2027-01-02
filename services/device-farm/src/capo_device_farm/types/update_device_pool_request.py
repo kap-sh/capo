@@ -29,7 +29,7 @@ class UpdateDevicePoolRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDevicePoolRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateDevicePoolRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "name" in value:
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: UpdateDevicePoolRequest) -> dict:
     if "rules" in value:
         import capo_device_farm.types.rules
 
-        out["rules"] = capo_device_farm.types.rules.serialize_aws_json_1_1(
+        out["rules"] = capo_device_farm.types.rules._serialize_aws_json_1_1(
             value["rules"]
         )
     if "max_devices" in value:

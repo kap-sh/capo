@@ -20,7 +20,7 @@ class ListFirewallRuleTypesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListFirewallRuleTypesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListFirewallRuleTypesRequest) -> dict:
     out: dict = {}
     if "rule_type" in value:
         out["RuleType"] = value["rule_type"]

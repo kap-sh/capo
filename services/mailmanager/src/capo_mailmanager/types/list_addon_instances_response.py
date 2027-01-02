@@ -19,13 +19,13 @@ class ListAddonInstancesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListAddonInstancesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListAddonInstancesResponse:
     out: ListAddonInstancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("AddonInstances") is not None:
         import capo_mailmanager.types.addon_instances
 
         out["addon_instances"] = (
-            capo_mailmanager.types.addon_instances.deserialize_aws_json_1_0(
+            capo_mailmanager.types.addon_instances._deserialize_aws_json_1_0(
                 data["AddonInstances"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListAddonInstancesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAddonInstancesResponse:
+def _deserialize_cbor(data: dict) -> ListAddonInstancesResponse:
     out: ListAddonInstancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("AddonInstances") is not None:
         import capo_mailmanager.types.addon_instances
 
         out["addon_instances"] = (
-            capo_mailmanager.types.addon_instances.deserialize_cbor(
+            capo_mailmanager.types.addon_instances._deserialize_cbor(
                 data["AddonInstances"]
             )
         )

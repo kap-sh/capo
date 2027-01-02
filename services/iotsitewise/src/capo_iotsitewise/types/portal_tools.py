@@ -9,9 +9,9 @@ PortalTools: TypeAlias = list["capo_iotsitewise.types.name.Name"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PortalTools) -> list:
+def _serialize_json(value: PortalTools) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> PortalTools:
+def _deserialize_json(data: list) -> PortalTools:
     return [item for item in data if item is not None]

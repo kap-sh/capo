@@ -16,14 +16,14 @@ class FastLaunchSnapshotConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FastLaunchSnapshotConfiguration) -> dict:
+def _serialize_json(value: FastLaunchSnapshotConfiguration) -> dict:
     out: dict = {}
     if "target_resource_count" in value:
         out["targetResourceCount"] = value["target_resource_count"]
     return out
 
 
-def deserialize_json(data: dict) -> FastLaunchSnapshotConfiguration:
+def _deserialize_json(data: dict) -> FastLaunchSnapshotConfiguration:
     out: FastLaunchSnapshotConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("targetResourceCount") is not None:
         out["target_resource_count"] = data["targetResourceCount"]

@@ -38,7 +38,7 @@ class AccessProfile(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AccessProfile:
+def _deserialize_cbor(data: dict) -> AccessProfile:
     out: AccessProfile = {}  # type: ignore[typeddict-item]
     if data.get("profileId") is not None:
         out["profile_id"] = data["profileId"]
@@ -62,7 +62,7 @@ def deserialize_cbor(data: dict) -> AccessProfile:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["createdAt"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_cbor(data: dict) -> AccessProfile:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["updatedAt"]
             )
         )
@@ -85,14 +85,16 @@ def deserialize_cbor(data: dict) -> AccessProfile:
     if data.get("assumeStatus") is not None:
         import capo_cloudwatchomni.types.assume_status
 
-        out["assume_status"] = capo_cloudwatchomni.types.assume_status.deserialize_cbor(
-            data["assumeStatus"]
+        out["assume_status"] = (
+            capo_cloudwatchomni.types.assume_status._deserialize_cbor(
+                data["assumeStatus"]
+            )
         )
     if data.get("profileType") is not None:
         import capo_cloudwatchomni.types.access_profile_type
 
         out["profile_type"] = (
-            capo_cloudwatchomni.types.access_profile_type.deserialize_cbor(
+            capo_cloudwatchomni.types.access_profile_type._deserialize_cbor(
                 data["profileType"]
             )
         )

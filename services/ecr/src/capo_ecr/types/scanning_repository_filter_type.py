@@ -6,9 +6,9 @@ ScanningRepositoryFilterType: TypeAlias = Literal["WILDCARD",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScanningRepositoryFilterType) -> str:
+def _serialize_aws_json_1_1(value: ScanningRepositoryFilterType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ScanningRepositoryFilterType:
+def _deserialize_aws_json_1_1(data: str) -> ScanningRepositoryFilterType:
     return cast(ScanningRepositoryFilterType, data)

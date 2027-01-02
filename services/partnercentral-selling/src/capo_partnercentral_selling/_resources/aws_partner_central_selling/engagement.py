@@ -116,11 +116,11 @@ class Engagement:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.create_engagement_request
 
-            return capo_partnercentral_selling.types.create_engagement_request.redact_sensitive(
+            return capo_partnercentral_selling.types.create_engagement_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateEngagement", redact_input=_redact_input),
         )
@@ -186,11 +186,11 @@ class Engagement:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.get_engagement_response
 
-            return capo_partnercentral_selling.types.get_engagement_response.redact_sensitive(
+            return capo_partnercentral_selling.types.get_engagement_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetEngagement", redact_output=_redact_output),
         )
@@ -276,7 +276,7 @@ class Engagement:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.list_engagements_request
 
-            return capo_partnercentral_selling.types.list_engagements_request.redact_sensitive(
+            return capo_partnercentral_selling.types.list_engagements_request._redact_sensitive(
                 input_
             )
 
@@ -285,11 +285,11 @@ class Engagement:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.list_engagements_response
 
-            return capo_partnercentral_selling.types.list_engagements_response.redact_sensitive(
+            return capo_partnercentral_selling.types.list_engagements_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListEngagements",
@@ -372,11 +372,11 @@ class Engagement:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.list_engagement_members_response
 
-            return capo_partnercentral_selling.types.list_engagement_members_response.redact_sensitive(
+            return capo_partnercentral_selling.types.list_engagement_members_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListEngagementMembers", redact_output=_redact_output),
         )
@@ -463,7 +463,7 @@ class Engagement:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.search_engagements_request
 
-            return capo_partnercentral_selling.types.search_engagements_request.redact_sensitive(
+            return capo_partnercentral_selling.types.search_engagements_request._redact_sensitive(
                 input_
             )
 
@@ -472,11 +472,11 @@ class Engagement:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.search_engagements_response
 
-            return capo_partnercentral_selling.types.search_engagements_response.redact_sensitive(
+            return capo_partnercentral_selling.types.search_engagements_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchEngagements",
@@ -571,11 +571,11 @@ class AsyncEngagement:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.create_engagement_request
 
-            return capo_partnercentral_selling.types.create_engagement_request.redact_sensitive(
+            return capo_partnercentral_selling.types.create_engagement_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateEngagement", redact_input=_redact_input),
         )
@@ -642,11 +642,11 @@ class AsyncEngagement:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.get_engagement_response
 
-            return capo_partnercentral_selling.types.get_engagement_response.redact_sensitive(
+            return capo_partnercentral_selling.types.get_engagement_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetEngagement", redact_output=_redact_output),
         )
@@ -733,7 +733,7 @@ class AsyncEngagement:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.list_engagements_request
 
-            return capo_partnercentral_selling.types.list_engagements_request.redact_sensitive(
+            return capo_partnercentral_selling.types.list_engagements_request._redact_sensitive(
                 input_
             )
 
@@ -742,11 +742,11 @@ class AsyncEngagement:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.list_engagements_response
 
-            return capo_partnercentral_selling.types.list_engagements_response.redact_sensitive(
+            return capo_partnercentral_selling.types.list_engagements_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListEngagements",
@@ -830,11 +830,11 @@ class AsyncEngagement:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.list_engagement_members_response
 
-            return capo_partnercentral_selling.types.list_engagement_members_response.redact_sensitive(
+            return capo_partnercentral_selling.types.list_engagement_members_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListEngagementMembers", redact_output=_redact_output),
         )
@@ -922,7 +922,7 @@ class AsyncEngagement:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.search_engagements_request
 
-            return capo_partnercentral_selling.types.search_engagements_request.redact_sensitive(
+            return capo_partnercentral_selling.types.search_engagements_request._redact_sensitive(
                 input_
             )
 
@@ -931,11 +931,11 @@ class AsyncEngagement:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.search_engagements_response
 
-            return capo_partnercentral_selling.types.search_engagements_response.redact_sensitive(
+            return capo_partnercentral_selling.types.search_engagements_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchEngagements",

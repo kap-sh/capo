@@ -20,14 +20,14 @@ class CreateOdbPeeringConnectionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateOdbPeeringConnectionOutput:
+def _deserialize_aws_json_1_0(data: dict) -> CreateOdbPeeringConnectionOutput:
     out: CreateOdbPeeringConnectionOutput = {}  # type: ignore[typeddict-item]
     if data.get("displayName") is not None:
         out["display_name"] = data["displayName"]
     if data.get("status") is not None:
         import capo_odb.types.resource_status
 
-        out["status"] = capo_odb.types.resource_status.deserialize_aws_json_1_0(
+        out["status"] = capo_odb.types.resource_status._deserialize_aws_json_1_0(
             data["status"]
         )
     if data.get("statusReason") is not None:

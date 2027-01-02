@@ -31,15 +31,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidJobStateException":
-            raise capo_snowball.errors.invalid_job_state_exception.InvalidJobStateException.from_aws_json_1_1(
+            raise capo_snowball.errors.invalid_job_state_exception.InvalidJobStateException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidResourceException":
-            raise capo_snowball.errors.invalid_resource_exception.InvalidResourceException.from_aws_json_1_1(
+            raise capo_snowball.errors.invalid_resource_exception.InvalidResourceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "KMSRequestFailedException":
-            raise capo_snowball.errors.kms_request_failed_exception.KMSRequestFailedException.from_aws_json_1_1(
+            raise capo_snowball.errors.kms_request_failed_exception.KMSRequestFailedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -105,7 +105,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSIESnowballJobManagementService.CancelJob"
     body: bytes | None = json.dumps(
-        capo_snowball.types.cancel_job_request.serialize_aws_json_1_1(input_),
+        capo_snowball.types.cancel_job_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

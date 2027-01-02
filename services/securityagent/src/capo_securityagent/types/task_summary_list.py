@@ -9,12 +9,12 @@ TaskSummaryList: TypeAlias = list["capo_securityagent.types.task_summary.TaskSum
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TaskSummaryList:
+def _deserialize_json(data: list) -> TaskSummaryList:
     import capo_securityagent.types.task_summary
 
     out: TaskSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityagent.types.task_summary.deserialize_json(item))
+        out.append(capo_securityagent.types.task_summary._deserialize_json(item))
     return out

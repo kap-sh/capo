@@ -42,7 +42,7 @@ class AttachedFile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AttachedFile:
+def _deserialize_json(data: dict) -> AttachedFile:
     out: AttachedFile = {}  # type: ignore[typeddict-item]
     if data.get("CreationTime") is not None:
         out["creation_time"] = data["CreationTime"]
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> AttachedFile:
     if data.get("FileStatus") is not None:
         import capo_connect.types.file_status_type
 
-        out["file_status"] = capo_connect.types.file_status_type.deserialize_json(
+        out["file_status"] = capo_connect.types.file_status_type._deserialize_json(
             data["FileStatus"]
         )
     else:
@@ -79,14 +79,14 @@ def deserialize_json(data: dict) -> AttachedFile:
     if data.get("CreatedBy") is not None:
         import capo_connect.types.created_by_info
 
-        out["created_by"] = capo_connect.types.created_by_info.deserialize_json(
+        out["created_by"] = capo_connect.types.created_by_info._deserialize_json(
             data["CreatedBy"]
         )
     if data.get("FileUseCaseType") is not None:
         import capo_connect.types.file_use_case_type
 
         out["file_use_case_type"] = (
-            capo_connect.types.file_use_case_type.deserialize_json(
+            capo_connect.types.file_use_case_type._deserialize_json(
                 data["FileUseCaseType"]
             )
         )
@@ -95,5 +95,5 @@ def deserialize_json(data: dict) -> AttachedFile:
     if data.get("Tags") is not None:
         import capo_connect.types.tag_map
 
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_connect.types.tag_map._deserialize_json(data["Tags"])
     return out

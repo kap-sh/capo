@@ -9,5 +9,5 @@ Names: TypeAlias = list["capo_codeguru_reviewer.types.name.Name"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Names) -> list:
+def _serialize_json(value: Names) -> list:
     return list(value)

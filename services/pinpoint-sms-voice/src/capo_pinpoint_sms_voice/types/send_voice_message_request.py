@@ -32,7 +32,7 @@ class SendVoiceMessageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendVoiceMessageRequest) -> dict:
+def _serialize_json(value: SendVoiceMessageRequest) -> dict:
     out: dict = {}
     if "caller_id" in value:
         out["CallerId"] = value["caller_id"]
@@ -42,7 +42,7 @@ def serialize_json(value: SendVoiceMessageRequest) -> dict:
         import capo_pinpoint_sms_voice.types.voice_message_content
 
         out["Content"] = (
-            capo_pinpoint_sms_voice.types.voice_message_content.serialize_json(
+            capo_pinpoint_sms_voice.types.voice_message_content._serialize_json(
                 value["content"]
             )
         )

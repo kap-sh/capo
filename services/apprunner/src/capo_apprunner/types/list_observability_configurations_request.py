@@ -25,7 +25,7 @@ class ListObservabilityConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListObservabilityConfigurationsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListObservabilityConfigurationsRequest) -> dict:
     out: dict = {}
     if "observability_configuration_name" in value:
         out["ObservabilityConfigurationName"] = value[

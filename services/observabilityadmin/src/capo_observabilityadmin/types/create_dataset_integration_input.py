@@ -17,13 +17,13 @@ class CreateDatasetIntegrationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDatasetIntegrationInput) -> dict:
+def _serialize_json(value: CreateDatasetIntegrationInput) -> dict:
     out: dict = {}
     out["RoleArn"] = value["role_arn"]
     if "tags" in value:
         import capo_observabilityadmin.types.tag_map_input
 
-        out["Tags"] = capo_observabilityadmin.types.tag_map_input.serialize_json(
+        out["Tags"] = capo_observabilityadmin.types.tag_map_input._serialize_json(
             value["tags"]
         )
     return out

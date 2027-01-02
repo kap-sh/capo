@@ -32,7 +32,7 @@ class CreateWirelessGatewayTaskDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWirelessGatewayTaskDefinitionRequest) -> dict:
+def _serialize_json(value: CreateWirelessGatewayTaskDefinitionRequest) -> dict:
     out: dict = {}
     out["AutoCreateTasks"] = value["auto_create_tasks"]
     if "name" in value:
@@ -41,7 +41,7 @@ def serialize_json(value: CreateWirelessGatewayTaskDefinitionRequest) -> dict:
         import capo_iot_wireless.types.update_wireless_gateway_task_create
 
         out["Update"] = (
-            capo_iot_wireless.types.update_wireless_gateway_task_create.serialize_json(
+            capo_iot_wireless.types.update_wireless_gateway_task_create._serialize_json(
                 value["update"]
             )
         )
@@ -50,5 +50,5 @@ def serialize_json(value: CreateWirelessGatewayTaskDefinitionRequest) -> dict:
     if "tags" in value:
         import capo_iot_wireless.types.tag_list
 
-        out["Tags"] = capo_iot_wireless.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_iot_wireless.types.tag_list._serialize_json(value["tags"])
     return out

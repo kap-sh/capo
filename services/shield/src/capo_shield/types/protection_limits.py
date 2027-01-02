@@ -14,13 +14,13 @@ class ProtectionLimits(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProtectionLimits:
+def _deserialize_aws_json_1_1(data: dict) -> ProtectionLimits:
     out: ProtectionLimits = {}  # type: ignore[typeddict-item]
     if data.get("ProtectedResourceTypeLimits") is not None:
         import capo_shield.types.limits
 
         out["protected_resource_type_limits"] = (
-            capo_shield.types.limits.deserialize_aws_json_1_1(
+            capo_shield.types.limits._deserialize_aws_json_1_1(
                 data["ProtectedResourceTypeLimits"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> ProtectionLimits:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ProtectionLimits:
+def _deserialize_cbor(data: dict) -> ProtectionLimits:
     out: ProtectionLimits = {}  # type: ignore[typeddict-item]
     if data.get("ProtectedResourceTypeLimits") is not None:
         import capo_shield.types.limits
 
         out["protected_resource_type_limits"] = (
-            capo_shield.types.limits.deserialize_cbor(
+            capo_shield.types.limits._deserialize_cbor(
                 data["ProtectedResourceTypeLimits"]
             )
         )

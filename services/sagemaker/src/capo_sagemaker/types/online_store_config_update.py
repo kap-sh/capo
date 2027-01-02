@@ -17,18 +17,18 @@ class OnlineStoreConfigUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OnlineStoreConfigUpdate) -> dict:
+def _serialize_aws_json_1_1(value: OnlineStoreConfigUpdate) -> dict:
     out: dict = {}
     if "ttl_duration" in value:
         import capo_sagemaker.types.ttl_duration
 
-        out["TtlDuration"] = capo_sagemaker.types.ttl_duration.serialize_aws_json_1_1(
+        out["TtlDuration"] = capo_sagemaker.types.ttl_duration._serialize_aws_json_1_1(
             value["ttl_duration"]
         )
     if "storage_type" in value:
         import capo_sagemaker.types.storage_type
 
-        out["StorageType"] = capo_sagemaker.types.storage_type.serialize_aws_json_1_1(
+        out["StorageType"] = capo_sagemaker.types.storage_type._serialize_aws_json_1_1(
             value["storage_type"]
         )
     return out

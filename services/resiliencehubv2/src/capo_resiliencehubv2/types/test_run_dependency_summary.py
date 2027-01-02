@@ -35,7 +35,7 @@ class TestRunDependencySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestRunDependencySummary:
+def _deserialize_json(data: dict) -> TestRunDependencySummary:
     out: TestRunDependencySummary = {}  # type: ignore[typeddict-item]
     if data.get("dependencyId") is not None:
         out["dependency_id"] = data["dependencyId"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> TestRunDependencySummary:
         import capo_resiliencehubv2.types.dependency_criticality
 
         out["criticality"] = (
-            capo_resiliencehubv2.types.dependency_criticality.deserialize_json(
+            capo_resiliencehubv2.types.dependency_criticality._deserialize_json(
                 data["criticality"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> TestRunDependencySummary:
         import capo_resiliencehubv2.types.test_run_dependency_source
 
         out["source"] = (
-            capo_resiliencehubv2.types.test_run_dependency_source.deserialize_json(
+            capo_resiliencehubv2.types.test_run_dependency_source._deserialize_json(
                 data["source"]
             )
         )
@@ -82,8 +82,10 @@ def deserialize_json(data: dict) -> TestRunDependencySummary:
     if data.get("sourceRegions") is not None:
         import capo_resiliencehubv2.types.region_list
 
-        out["source_regions"] = capo_resiliencehubv2.types.region_list.deserialize_json(
-            data["sourceRegions"]
+        out["source_regions"] = (
+            capo_resiliencehubv2.types.region_list._deserialize_json(
+                data["sourceRegions"]
+            )
         )
     if data.get("provider") is not None:
         out["provider"] = data["provider"]

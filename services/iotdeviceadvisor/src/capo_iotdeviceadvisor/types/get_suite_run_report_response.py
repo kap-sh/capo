@@ -16,7 +16,7 @@ class GetSuiteRunReportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSuiteRunReportResponse:
+def _deserialize_json(data: dict) -> GetSuiteRunReportResponse:
     out: GetSuiteRunReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("qualificationReportDownloadUrl") is not None:
         out["qualification_report_download_url"] = data[

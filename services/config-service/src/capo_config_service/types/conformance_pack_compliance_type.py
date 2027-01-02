@@ -10,9 +10,9 @@ ConformancePackComplianceType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConformancePackComplianceType) -> str:
+def _serialize_aws_json_1_1(value: ConformancePackComplianceType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ConformancePackComplianceType:
+def _deserialize_aws_json_1_1(data: str) -> ConformancePackComplianceType:
     return cast(ConformancePackComplianceType, data)

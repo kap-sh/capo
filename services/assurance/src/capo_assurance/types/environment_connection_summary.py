@@ -37,12 +37,12 @@ class EnvironmentConnectionSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EnvironmentConnectionSummary:
+def _deserialize_cbor(data: dict) -> EnvironmentConnectionSummary:
     out: EnvironmentConnectionSummary = {}  # type: ignore[typeddict-item]
     if data.get("connectionType") is not None:
         import capo_assurance.types.connection_type
 
-        out["connection_type"] = capo_assurance.types.connection_type.deserialize_cbor(
+        out["connection_type"] = capo_assurance.types.connection_type._deserialize_cbor(
             data["connectionType"]
         )
     else:
@@ -54,7 +54,7 @@ def deserialize_cbor(data: dict) -> EnvironmentConnectionSummary:
     if data.get("status") is not None:
         import capo_assurance.types.connection_status
 
-        out["status"] = capo_assurance.types.connection_status.deserialize_cbor(
+        out["status"] = capo_assurance.types.connection_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -68,14 +68,14 @@ def deserialize_cbor(data: dict) -> EnvironmentConnectionSummary:
     if data.get("s3") is not None:
         import capo_assurance.types.s3_connection_details
 
-        out["s3"] = capo_assurance.types.s3_connection_details.deserialize_cbor(
+        out["s3"] = capo_assurance.types.s3_connection_details._deserialize_cbor(
             data["s3"]
         )
     if data.get("github") is not None:
         import capo_assurance.types.git_hub_connection_details
 
         out["github"] = (
-            capo_assurance.types.git_hub_connection_details.deserialize_cbor(
+            capo_assurance.types.git_hub_connection_details._deserialize_cbor(
                 data["github"]
             )
         )
@@ -83,14 +83,14 @@ def deserialize_cbor(data: dict) -> EnvironmentConnectionSummary:
         import capo_assurance.types.share_point_connection_details
 
         out["sharepoint"] = (
-            capo_assurance.types.share_point_connection_details.deserialize_cbor(
+            capo_assurance.types.share_point_connection_details._deserialize_cbor(
                 data["sharepoint"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["created_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     return out

@@ -11,12 +11,12 @@ ObjectAttributeUpdateList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ObjectAttributeUpdateList) -> list:
+def _serialize_json(value: ObjectAttributeUpdateList) -> list:
     import capo_clouddirectory.types.object_attribute_update
 
     out: list = []
     for item in value:
         out.append(
-            capo_clouddirectory.types.object_attribute_update.serialize_json(item)
+            capo_clouddirectory.types.object_attribute_update._serialize_json(item)
         )
     return out

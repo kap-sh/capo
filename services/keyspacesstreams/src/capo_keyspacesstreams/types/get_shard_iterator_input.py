@@ -27,14 +27,14 @@ class GetShardIteratorInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetShardIteratorInput) -> dict:
+def _serialize_aws_json_1_0(value: GetShardIteratorInput) -> dict:
     out: dict = {}
     out["streamArn"] = value["stream_arn"]
     out["shardId"] = value["shard_id"]
     import capo_keyspacesstreams.types.shard_iterator_type
 
     out["shardIteratorType"] = (
-        capo_keyspacesstreams.types.shard_iterator_type.serialize_aws_json_1_0(
+        capo_keyspacesstreams.types.shard_iterator_type._serialize_aws_json_1_0(
             value["shard_iterator_type"]
         )
     )

@@ -14,25 +14,25 @@ class SupplementalDataStorageConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SupplementalDataStorageConfiguration) -> dict:
+def _serialize_json(value: SupplementalDataStorageConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.supplemental_data_storage_locations
 
     out["storageLocations"] = (
-        capo_bedrock_agent.types.supplemental_data_storage_locations.serialize_json(
+        capo_bedrock_agent.types.supplemental_data_storage_locations._serialize_json(
             value["storage_locations"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> SupplementalDataStorageConfiguration:
+def _deserialize_json(data: dict) -> SupplementalDataStorageConfiguration:
     out: SupplementalDataStorageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("storageLocations") is not None:
         import capo_bedrock_agent.types.supplemental_data_storage_locations
 
         out["storage_locations"] = (
-            capo_bedrock_agent.types.supplemental_data_storage_locations.deserialize_json(
+            capo_bedrock_agent.types.supplemental_data_storage_locations._deserialize_json(
                 data["storageLocations"]
             )
         )

@@ -19,7 +19,7 @@ class ThingPrincipalObject(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ThingPrincipalObject:
+def _deserialize_json(data: dict) -> ThingPrincipalObject:
     out: ThingPrincipalObject = {}  # type: ignore[typeddict-item]
     if data.get("principal") is not None:
         out["principal"] = data["principal"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> ThingPrincipalObject:
         import capo_iot.types.thing_principal_type
 
         out["thing_principal_type"] = (
-            capo_iot.types.thing_principal_type.deserialize_json(
+            capo_iot.types.thing_principal_type._deserialize_json(
                 data["thingPrincipalType"]
             )
         )

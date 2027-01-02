@@ -24,7 +24,7 @@ class S3DataSpec(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3DataSpec) -> dict:
+def _serialize_aws_json_1_1(value: S3DataSpec) -> dict:
     out: dict = {}
     out["DataLocationS3"] = value["data_location_s3"]
     if "data_rearrangement" in value:

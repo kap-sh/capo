@@ -9,12 +9,12 @@ ListOfDeployment: TypeAlias = list["capo_api_gateway.types.deployment.Deployment
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListOfDeployment:
+def _deserialize_json(data: list) -> ListOfDeployment:
     import capo_api_gateway.types.deployment
 
     out: ListOfDeployment = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_api_gateway.types.deployment.deserialize_json(item))
+        out.append(capo_api_gateway.types.deployment._deserialize_json(item))
     return out

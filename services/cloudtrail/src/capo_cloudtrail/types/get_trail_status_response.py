@@ -56,7 +56,7 @@ class GetTrailStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetTrailStatusResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetTrailStatusResponse:
     out: GetTrailStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("IsLogging") is not None:
         out["is_logging"] = data["IsLogging"]
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetTrailStatusResponse:
         import capo_cloudtrail.types.date
 
         out["latest_delivery_time"] = (
-            capo_cloudtrail.types.date.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.date._deserialize_aws_json_1_1(
                 data["LatestDeliveryTime"]
             )
         )
@@ -76,20 +76,22 @@ def deserialize_aws_json_1_1(data: dict) -> GetTrailStatusResponse:
         import capo_cloudtrail.types.date
 
         out["latest_notification_time"] = (
-            capo_cloudtrail.types.date.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.date._deserialize_aws_json_1_1(
                 data["LatestNotificationTime"]
             )
         )
     if data.get("StartLoggingTime") is not None:
         import capo_cloudtrail.types.date
 
-        out["start_logging_time"] = capo_cloudtrail.types.date.deserialize_aws_json_1_1(
-            data["StartLoggingTime"]
+        out["start_logging_time"] = (
+            capo_cloudtrail.types.date._deserialize_aws_json_1_1(
+                data["StartLoggingTime"]
+            )
         )
     if data.get("StopLoggingTime") is not None:
         import capo_cloudtrail.types.date
 
-        out["stop_logging_time"] = capo_cloudtrail.types.date.deserialize_aws_json_1_1(
+        out["stop_logging_time"] = capo_cloudtrail.types.date._deserialize_aws_json_1_1(
             data["StopLoggingTime"]
         )
     if data.get("LatestCloudWatchLogsDeliveryError") is not None:
@@ -100,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetTrailStatusResponse:
         import capo_cloudtrail.types.date
 
         out["latest_cloud_watch_logs_delivery_time"] = (
-            capo_cloudtrail.types.date.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.date._deserialize_aws_json_1_1(
                 data["LatestCloudWatchLogsDeliveryTime"]
             )
         )
@@ -108,7 +110,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetTrailStatusResponse:
         import capo_cloudtrail.types.date
 
         out["latest_digest_delivery_time"] = (
-            capo_cloudtrail.types.date.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.date._deserialize_aws_json_1_1(
                 data["LatestDigestDeliveryTime"]
             )
         )

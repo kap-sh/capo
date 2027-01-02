@@ -10,9 +10,9 @@ NorwayTaxRegistrationNumberType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NorwayTaxRegistrationNumberType) -> str:
+def _serialize_json(value: NorwayTaxRegistrationNumberType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NorwayTaxRegistrationNumberType:
+def _deserialize_json(data: str) -> NorwayTaxRegistrationNumberType:
     return cast(NorwayTaxRegistrationNumberType, data)

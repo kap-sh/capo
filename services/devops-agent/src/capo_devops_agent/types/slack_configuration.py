@@ -27,14 +27,14 @@ class SlackConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlackConfiguration) -> dict:
+def _serialize_json(value: SlackConfiguration) -> dict:
     out: dict = {}
     out["workspaceId"] = value["workspace_id"]
     out["workspaceName"] = value["workspace_name"]
     import capo_devops_agent.types.slack_transmission_target
 
     out["transmissionTarget"] = (
-        capo_devops_agent.types.slack_transmission_target.serialize_json(
+        capo_devops_agent.types.slack_transmission_target._serialize_json(
             value["transmission_target"]
         )
     )
@@ -42,14 +42,14 @@ def serialize_json(value: SlackConfiguration) -> dict:
         import capo_devops_agent.types.slack_bidirectional_configuration
 
         out["bidirectional"] = (
-            capo_devops_agent.types.slack_bidirectional_configuration.serialize_json(
+            capo_devops_agent.types.slack_bidirectional_configuration._serialize_json(
                 value["bidirectional"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SlackConfiguration:
+def _deserialize_json(data: dict) -> SlackConfiguration:
     out: SlackConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("workspaceId") is not None:
         out["workspace_id"] = data["workspaceId"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> SlackConfiguration:
         import capo_devops_agent.types.slack_transmission_target
 
         out["transmission_target"] = (
-            capo_devops_agent.types.slack_transmission_target.deserialize_json(
+            capo_devops_agent.types.slack_transmission_target._deserialize_json(
                 data["transmissionTarget"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> SlackConfiguration:
         import capo_devops_agent.types.slack_bidirectional_configuration
 
         out["bidirectional"] = (
-            capo_devops_agent.types.slack_bidirectional_configuration.deserialize_json(
+            capo_devops_agent.types.slack_bidirectional_configuration._deserialize_json(
                 data["bidirectional"]
             )
         )

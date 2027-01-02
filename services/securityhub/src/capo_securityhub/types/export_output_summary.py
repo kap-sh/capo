@@ -19,12 +19,12 @@ ExportOutputSummary: TypeAlias = ExportOutputSummaryFindingsMember | UnknownUnio
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExportOutputSummary:
+def _deserialize_json(data: dict) -> ExportOutputSummary:
     if data.get("Findings") is not None:
         import capo_securityhub.types.findings_output_summary
 
         return {
-            "Findings": capo_securityhub.types.findings_output_summary.deserialize_json(
+            "Findings": capo_securityhub.types.findings_output_summary._deserialize_json(
                 data["Findings"]
             )
         }

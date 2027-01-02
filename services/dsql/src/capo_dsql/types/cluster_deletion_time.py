@@ -8,5 +8,5 @@ ClusterDeletionTime: TypeAlias = datetime.datetime
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: float) -> ClusterDeletionTime:
+def _deserialize_json(data: float) -> ClusterDeletionTime:
     return datetime.datetime.fromtimestamp(float(data), tz=datetime.timezone.utc)

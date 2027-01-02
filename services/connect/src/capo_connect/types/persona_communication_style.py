@@ -11,9 +11,9 @@ PersonaCommunicationStyle: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PersonaCommunicationStyle) -> str:
+def _serialize_json(value: PersonaCommunicationStyle) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PersonaCommunicationStyle:
+def _deserialize_json(data: str) -> PersonaCommunicationStyle:
     return cast(PersonaCommunicationStyle, data)

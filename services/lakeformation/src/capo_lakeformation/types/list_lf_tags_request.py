@@ -27,7 +27,7 @@ class ListLFTagsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListLFTagsRequest) -> dict:
+def _serialize_json(value: ListLFTagsRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -35,7 +35,7 @@ def serialize_json(value: ListLFTagsRequest) -> dict:
         import capo_lakeformation.types.resource_share_type
 
         out["ResourceShareType"] = (
-            capo_lakeformation.types.resource_share_type.serialize_json(
+            capo_lakeformation.types.resource_share_type._serialize_json(
                 value["resource_share_type"]
             )
         )

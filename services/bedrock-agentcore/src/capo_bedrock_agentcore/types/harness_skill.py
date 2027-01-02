@@ -40,7 +40,7 @@ HarnessSkill: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessSkill) -> dict:
+def _serialize_json(value: HarnessSkill) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"HarnessSkill: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -51,7 +51,7 @@ def serialize_json(value: HarnessSkill) -> dict:
         import capo_bedrock_agentcore.types.harness_skill_s3_source
 
         return {
-            "s3": capo_bedrock_agentcore.types.harness_skill_s3_source.serialize_json(
+            "s3": capo_bedrock_agentcore.types.harness_skill_s3_source._serialize_json(
                 value["s3"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: HarnessSkill) -> dict:
         import capo_bedrock_agentcore.types.harness_skill_git_source
 
         return {
-            "git": capo_bedrock_agentcore.types.harness_skill_git_source.serialize_json(
+            "git": capo_bedrock_agentcore.types.harness_skill_git_source._serialize_json(
                 value["git"]
             )
         }
@@ -67,7 +67,7 @@ def serialize_json(value: HarnessSkill) -> dict:
         import capo_bedrock_agentcore.types.harness_skill_aws_skills_source
 
         return {
-            "awsSkills": capo_bedrock_agentcore.types.harness_skill_aws_skills_source.serialize_json(
+            "awsSkills": capo_bedrock_agentcore.types.harness_skill_aws_skills_source._serialize_json(
                 value["awsSkills"]
             )
         }

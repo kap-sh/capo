@@ -33,7 +33,7 @@ class ACL(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ACL:
+def _deserialize_aws_json_1_1(data: dict) -> ACL:
     out: ACL = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -42,8 +42,10 @@ def deserialize_aws_json_1_1(data: dict) -> ACL:
     if data.get("UserNames") is not None:
         import capo_memorydb.types.user_name_list
 
-        out["user_names"] = capo_memorydb.types.user_name_list.deserialize_aws_json_1_1(
-            data["UserNames"]
+        out["user_names"] = (
+            capo_memorydb.types.user_name_list._deserialize_aws_json_1_1(
+                data["UserNames"]
+            )
         )
     if data.get("MinimumEngineVersion") is not None:
         out["minimum_engine_version"] = data["MinimumEngineVersion"]
@@ -51,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> ACL:
         import capo_memorydb.types.acl_pending_changes
 
         out["pending_changes"] = (
-            capo_memorydb.types.acl_pending_changes.deserialize_aws_json_1_1(
+            capo_memorydb.types.acl_pending_changes._deserialize_aws_json_1_1(
                 data["PendingChanges"]
             )
         )
@@ -59,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> ACL:
         import capo_memorydb.types.acl_cluster_name_list
 
         out["clusters"] = (
-            capo_memorydb.types.acl_cluster_name_list.deserialize_aws_json_1_1(
+            capo_memorydb.types.acl_cluster_name_list._deserialize_aws_json_1_1(
                 data["Clusters"]
             )
         )
@@ -69,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> ACL:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ACL:
+def _deserialize_cbor(data: dict) -> ACL:
     out: ACL = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -78,7 +80,7 @@ def deserialize_cbor(data: dict) -> ACL:
     if data.get("UserNames") is not None:
         import capo_memorydb.types.user_name_list
 
-        out["user_names"] = capo_memorydb.types.user_name_list.deserialize_cbor(
+        out["user_names"] = capo_memorydb.types.user_name_list._deserialize_cbor(
             data["UserNames"]
         )
     if data.get("MinimumEngineVersion") is not None:
@@ -87,14 +89,14 @@ def deserialize_cbor(data: dict) -> ACL:
         import capo_memorydb.types.acl_pending_changes
 
         out["pending_changes"] = (
-            capo_memorydb.types.acl_pending_changes.deserialize_cbor(
+            capo_memorydb.types.acl_pending_changes._deserialize_cbor(
                 data["PendingChanges"]
             )
         )
     if data.get("Clusters") is not None:
         import capo_memorydb.types.acl_cluster_name_list
 
-        out["clusters"] = capo_memorydb.types.acl_cluster_name_list.deserialize_cbor(
+        out["clusters"] = capo_memorydb.types.acl_cluster_name_list._deserialize_cbor(
             data["Clusters"]
         )
     if data.get("ARN") is not None:

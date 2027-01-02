@@ -32,7 +32,7 @@ class CreateManagedPrefixListRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateManagedPrefixListRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -43,7 +43,7 @@ def serialize_ec2_query(
     if "entries" in value:
         import capo_ec2.types.add_prefix_list_entries
 
-        capo_ec2.types.add_prefix_list_entries.serialize_ec2_query(
+        capo_ec2.types.add_prefix_list_entries._serialize_ec2_query(
             value["entries"], pairs, f"{key_prefix}Entry"
         )
     if "max_entries" in value:
@@ -51,7 +51,7 @@ def serialize_ec2_query(
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
     if "address_family" in value:

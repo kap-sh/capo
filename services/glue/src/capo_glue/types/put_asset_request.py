@@ -29,7 +29,7 @@ class PutAssetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutAssetRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutAssetRequest) -> dict:
     out: dict = {}
     if "asset_type_identifier" in value:
         out["AssetTypeIdentifier"] = value["asset_type_identifier"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: PutAssetRequest) -> dict:
         out["Description"] = value["description"]
     import capo_glue.types.asset_form_input_map
 
-    out["Forms"] = capo_glue.types.asset_form_input_map.serialize_aws_json_1_1(
+    out["Forms"] = capo_glue.types.asset_form_input_map._serialize_aws_json_1_1(
         value["forms"]
     )
     if "client_token" in value:

@@ -18,12 +18,12 @@ class ListViewsRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListViewsRequest) -> dict:
+def _serialize_cbor(value: ListViewsRequest) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_cloudwatchomni.types.view_type
 
-        out["type"] = capo_cloudwatchomni.types.view_type.serialize_cbor(value["type"])
+        out["type"] = capo_cloudwatchomni.types.view_type._serialize_cbor(value["type"])
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     if "next_token" in value:

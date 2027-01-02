@@ -78,7 +78,7 @@ class GetOtaTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetOtaTaskResponse:
+def _deserialize_json(data: dict) -> GetOtaTaskResponse:
     out: GetOtaTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("TaskId") is not None:
         out["task_id"] = data["TaskId"]
@@ -92,15 +92,17 @@ def deserialize_json(data: dict) -> GetOtaTaskResponse:
         import capo_iot_managed_integrations.types.ota_protocol
 
         out["protocol"] = (
-            capo_iot_managed_integrations.types.ota_protocol.deserialize_json(
+            capo_iot_managed_integrations.types.ota_protocol._deserialize_json(
                 data["Protocol"]
             )
         )
     if data.get("OtaType") is not None:
         import capo_iot_managed_integrations.types.ota_type
 
-        out["ota_type"] = capo_iot_managed_integrations.types.ota_type.deserialize_json(
-            data["OtaType"]
+        out["ota_type"] = (
+            capo_iot_managed_integrations.types.ota_type._deserialize_json(
+                data["OtaType"]
+            )
         )
     if data.get("OtaTargetQueryString") is not None:
         out["ota_target_query_string"] = data["OtaTargetQueryString"]
@@ -108,21 +110,21 @@ def deserialize_json(data: dict) -> GetOtaTaskResponse:
         import capo_iot_managed_integrations.types.ota_mechanism
 
         out["ota_mechanism"] = (
-            capo_iot_managed_integrations.types.ota_mechanism.deserialize_json(
+            capo_iot_managed_integrations.types.ota_mechanism._deserialize_json(
                 data["OtaMechanism"]
             )
         )
     if data.get("Target") is not None:
         import capo_iot_managed_integrations.types.target
 
-        out["target"] = capo_iot_managed_integrations.types.target.deserialize_json(
+        out["target"] = capo_iot_managed_integrations.types.target._deserialize_json(
             data["Target"]
         )
     if data.get("CreatedAt") is not None:
         import capo_iot_managed_integrations.types.created_at
 
         out["created_at"] = (
-            capo_iot_managed_integrations.types.created_at.deserialize_json(
+            capo_iot_managed_integrations.types.created_at._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -130,7 +132,7 @@ def deserialize_json(data: dict) -> GetOtaTaskResponse:
         import capo_iot_managed_integrations.types.last_updated_at
 
         out["last_updated_at"] = (
-            capo_iot_managed_integrations.types.last_updated_at.deserialize_json(
+            capo_iot_managed_integrations.types.last_updated_at._deserialize_json(
                 data["LastUpdatedAt"]
             )
         )
@@ -140,7 +142,7 @@ def deserialize_json(data: dict) -> GetOtaTaskResponse:
         import capo_iot_managed_integrations.types.task_processing_details
 
         out["task_processing_details"] = (
-            capo_iot_managed_integrations.types.task_processing_details.deserialize_json(
+            capo_iot_managed_integrations.types.task_processing_details._deserialize_json(
                 data["TaskProcessingDetails"]
             )
         )
@@ -148,7 +150,7 @@ def deserialize_json(data: dict) -> GetOtaTaskResponse:
         import capo_iot_managed_integrations.types.ota_task_scheduling_config
 
         out["ota_scheduling_config"] = (
-            capo_iot_managed_integrations.types.ota_task_scheduling_config.deserialize_json(
+            capo_iot_managed_integrations.types.ota_task_scheduling_config._deserialize_json(
                 data["OtaSchedulingConfig"]
             )
         )
@@ -156,26 +158,28 @@ def deserialize_json(data: dict) -> GetOtaTaskResponse:
         import capo_iot_managed_integrations.types.ota_task_execution_retry_config
 
         out["ota_task_execution_retry_config"] = (
-            capo_iot_managed_integrations.types.ota_task_execution_retry_config.deserialize_json(
+            capo_iot_managed_integrations.types.ota_task_execution_retry_config._deserialize_json(
                 data["OtaTaskExecutionRetryConfig"]
             )
         )
     if data.get("Status") is not None:
         import capo_iot_managed_integrations.types.ota_status
 
-        out["status"] = capo_iot_managed_integrations.types.ota_status.deserialize_json(
-            data["Status"]
+        out["status"] = (
+            capo_iot_managed_integrations.types.ota_status._deserialize_json(
+                data["Status"]
+            )
         )
     if data.get("Tags") is not None:
         import capo_iot_managed_integrations.types.tags_map
 
-        out["tags"] = capo_iot_managed_integrations.types.tags_map.deserialize_json(
+        out["tags"] = capo_iot_managed_integrations.types.tags_map._deserialize_json(
             data["Tags"]
         )
     return out
 
 
-def redact_sensitive(value: GetOtaTaskResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetOtaTaskResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

@@ -25,12 +25,12 @@ class DescribeBucketsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeBucketsRequest) -> dict:
+def _serialize_json(value: DescribeBucketsRequest) -> dict:
     out: dict = {}
     if "criteria" in value:
         import capo_macie2.types.bucket_criteria
 
-        out["criteria"] = capo_macie2.types.bucket_criteria.serialize_json(
+        out["criteria"] = capo_macie2.types.bucket_criteria._serialize_json(
             value["criteria"]
         )
     if "max_results" in value:
@@ -40,7 +40,7 @@ def serialize_json(value: DescribeBucketsRequest) -> dict:
     if "sort_criteria" in value:
         import capo_macie2.types.bucket_sort_criteria
 
-        out["sortCriteria"] = capo_macie2.types.bucket_sort_criteria.serialize_json(
+        out["sortCriteria"] = capo_macie2.types.bucket_sort_criteria._serialize_json(
             value["sort_criteria"]
         )
     return out

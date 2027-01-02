@@ -23,14 +23,14 @@ class AsyncResponseDetails(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> AsyncResponseDetails:
+def _deserialize_xml(el: Element) -> AsyncResponseDetails:
     out: AsyncResponseDetails = {}  # type: ignore[typeddict-item]
     child_multi_region_access_point_details = el.find("MultiRegionAccessPointDetails")
     if child_multi_region_access_point_details is not None:
         import capo_s3_control.types.multi_region_access_points_async_response
 
         out["multi_region_access_point_details"] = (
-            capo_s3_control.types.multi_region_access_points_async_response.deserialize_xml(
+            capo_s3_control.types.multi_region_access_points_async_response._deserialize_xml(
                 child_multi_region_access_point_details
             )
         )
@@ -39,7 +39,7 @@ def deserialize_xml(el: Element) -> AsyncResponseDetails:
         import capo_s3_control.types.async_error_details
 
         out["error_details"] = (
-            capo_s3_control.types.async_error_details.deserialize_xml(
+            capo_s3_control.types.async_error_details._deserialize_xml(
                 child_error_details
             )
         )

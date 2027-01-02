@@ -14,19 +14,19 @@ class CreateVolumeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateVolumeResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateVolumeResponse:
     out: CreateVolumeResponse = {}  # type: ignore[typeddict-item]
     if data.get("Volume") is not None:
         import capo_fsx.types.volume
 
-        out["volume"] = capo_fsx.types.volume.deserialize_aws_json_1_1(data["Volume"])
+        out["volume"] = capo_fsx.types.volume._deserialize_aws_json_1_1(data["Volume"])
     return out
 
 
-def redact_sensitive(value: CreateVolumeResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateVolumeResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "volume" in value:
         import capo_fsx.types.volume
 
-        out["volume"] = capo_fsx.types.volume.redact_sensitive(value["volume"])
+        out["volume"] = capo_fsx.types.volume._redact_sensitive(value["volume"])
     return out

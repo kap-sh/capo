@@ -66,84 +66,84 @@ class JobOperation(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: JobOperation, parent: Element, tag: str) -> None:
+def _serialize_xml(value: JobOperation, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "lambda_invoke" in value:
         import capo_s3_control.types.lambda_invoke_operation
 
-        capo_s3_control.types.lambda_invoke_operation.serialize_xml(
+        capo_s3_control.types.lambda_invoke_operation._serialize_xml(
             value["lambda_invoke"], el, "LambdaInvoke"
         )
     if "s3_put_object_copy" in value:
         import capo_s3_control.types.s3_copy_object_operation
 
-        capo_s3_control.types.s3_copy_object_operation.serialize_xml(
+        capo_s3_control.types.s3_copy_object_operation._serialize_xml(
             value["s3_put_object_copy"], el, "S3PutObjectCopy"
         )
     if "s3_put_object_acl" in value:
         import capo_s3_control.types.s3_set_object_acl_operation
 
-        capo_s3_control.types.s3_set_object_acl_operation.serialize_xml(
+        capo_s3_control.types.s3_set_object_acl_operation._serialize_xml(
             value["s3_put_object_acl"], el, "S3PutObjectAcl"
         )
     if "s3_put_object_tagging" in value:
         import capo_s3_control.types.s3_set_object_tagging_operation
 
-        capo_s3_control.types.s3_set_object_tagging_operation.serialize_xml(
+        capo_s3_control.types.s3_set_object_tagging_operation._serialize_xml(
             value["s3_put_object_tagging"], el, "S3PutObjectTagging"
         )
     if "s3_delete_object_tagging" in value:
         import capo_s3_control.types.s3_delete_object_tagging_operation
 
-        capo_s3_control.types.s3_delete_object_tagging_operation.serialize_xml(
+        capo_s3_control.types.s3_delete_object_tagging_operation._serialize_xml(
             value["s3_delete_object_tagging"], el, "S3DeleteObjectTagging"
         )
     if "s3_initiate_restore_object" in value:
         import capo_s3_control.types.s3_initiate_restore_object_operation
 
-        capo_s3_control.types.s3_initiate_restore_object_operation.serialize_xml(
+        capo_s3_control.types.s3_initiate_restore_object_operation._serialize_xml(
             value["s3_initiate_restore_object"], el, "S3InitiateRestoreObject"
         )
     if "s3_put_object_legal_hold" in value:
         import capo_s3_control.types.s3_set_object_legal_hold_operation
 
-        capo_s3_control.types.s3_set_object_legal_hold_operation.serialize_xml(
+        capo_s3_control.types.s3_set_object_legal_hold_operation._serialize_xml(
             value["s3_put_object_legal_hold"], el, "S3PutObjectLegalHold"
         )
     if "s3_put_object_retention" in value:
         import capo_s3_control.types.s3_set_object_retention_operation
 
-        capo_s3_control.types.s3_set_object_retention_operation.serialize_xml(
+        capo_s3_control.types.s3_set_object_retention_operation._serialize_xml(
             value["s3_put_object_retention"], el, "S3PutObjectRetention"
         )
     if "s3_replicate_object" in value:
         import capo_s3_control.types.s3_replicate_object_operation
 
-        capo_s3_control.types.s3_replicate_object_operation.serialize_xml(
+        capo_s3_control.types.s3_replicate_object_operation._serialize_xml(
             value["s3_replicate_object"], el, "S3ReplicateObject"
         )
     if "s3_compute_object_checksum" in value:
         import capo_s3_control.types.s3_compute_object_checksum_operation
 
-        capo_s3_control.types.s3_compute_object_checksum_operation.serialize_xml(
+        capo_s3_control.types.s3_compute_object_checksum_operation._serialize_xml(
             value["s3_compute_object_checksum"], el, "S3ComputeObjectChecksum"
         )
     if "s3_update_object_encryption" in value:
         import capo_s3_control.types.s3_update_object_encryption_operation
 
-        capo_s3_control.types.s3_update_object_encryption_operation.serialize_xml(
+        capo_s3_control.types.s3_update_object_encryption_operation._serialize_xml(
             value["s3_update_object_encryption"], el, "S3UpdateObjectEncryption"
         )
 
 
-def deserialize_xml(el: Element) -> JobOperation:
+def _deserialize_xml(el: Element) -> JobOperation:
     out: JobOperation = {}  # type: ignore[typeddict-item]
     child_lambda_invoke = el.find("LambdaInvoke")
     if child_lambda_invoke is not None:
         import capo_s3_control.types.lambda_invoke_operation
 
         out["lambda_invoke"] = (
-            capo_s3_control.types.lambda_invoke_operation.deserialize_xml(
+            capo_s3_control.types.lambda_invoke_operation._deserialize_xml(
                 child_lambda_invoke
             )
         )
@@ -152,7 +152,7 @@ def deserialize_xml(el: Element) -> JobOperation:
         import capo_s3_control.types.s3_copy_object_operation
 
         out["s3_put_object_copy"] = (
-            capo_s3_control.types.s3_copy_object_operation.deserialize_xml(
+            capo_s3_control.types.s3_copy_object_operation._deserialize_xml(
                 child_s3_put_object_copy
             )
         )
@@ -161,7 +161,7 @@ def deserialize_xml(el: Element) -> JobOperation:
         import capo_s3_control.types.s3_set_object_acl_operation
 
         out["s3_put_object_acl"] = (
-            capo_s3_control.types.s3_set_object_acl_operation.deserialize_xml(
+            capo_s3_control.types.s3_set_object_acl_operation._deserialize_xml(
                 child_s3_put_object_acl
             )
         )
@@ -170,7 +170,7 @@ def deserialize_xml(el: Element) -> JobOperation:
         import capo_s3_control.types.s3_set_object_tagging_operation
 
         out["s3_put_object_tagging"] = (
-            capo_s3_control.types.s3_set_object_tagging_operation.deserialize_xml(
+            capo_s3_control.types.s3_set_object_tagging_operation._deserialize_xml(
                 child_s3_put_object_tagging
             )
         )
@@ -179,7 +179,7 @@ def deserialize_xml(el: Element) -> JobOperation:
         import capo_s3_control.types.s3_delete_object_tagging_operation
 
         out["s3_delete_object_tagging"] = (
-            capo_s3_control.types.s3_delete_object_tagging_operation.deserialize_xml(
+            capo_s3_control.types.s3_delete_object_tagging_operation._deserialize_xml(
                 child_s3_delete_object_tagging
             )
         )
@@ -188,7 +188,7 @@ def deserialize_xml(el: Element) -> JobOperation:
         import capo_s3_control.types.s3_initiate_restore_object_operation
 
         out["s3_initiate_restore_object"] = (
-            capo_s3_control.types.s3_initiate_restore_object_operation.deserialize_xml(
+            capo_s3_control.types.s3_initiate_restore_object_operation._deserialize_xml(
                 child_s3_initiate_restore_object
             )
         )
@@ -197,7 +197,7 @@ def deserialize_xml(el: Element) -> JobOperation:
         import capo_s3_control.types.s3_set_object_legal_hold_operation
 
         out["s3_put_object_legal_hold"] = (
-            capo_s3_control.types.s3_set_object_legal_hold_operation.deserialize_xml(
+            capo_s3_control.types.s3_set_object_legal_hold_operation._deserialize_xml(
                 child_s3_put_object_legal_hold
             )
         )
@@ -206,7 +206,7 @@ def deserialize_xml(el: Element) -> JobOperation:
         import capo_s3_control.types.s3_set_object_retention_operation
 
         out["s3_put_object_retention"] = (
-            capo_s3_control.types.s3_set_object_retention_operation.deserialize_xml(
+            capo_s3_control.types.s3_set_object_retention_operation._deserialize_xml(
                 child_s3_put_object_retention
             )
         )
@@ -215,7 +215,7 @@ def deserialize_xml(el: Element) -> JobOperation:
         import capo_s3_control.types.s3_replicate_object_operation
 
         out["s3_replicate_object"] = (
-            capo_s3_control.types.s3_replicate_object_operation.deserialize_xml(
+            capo_s3_control.types.s3_replicate_object_operation._deserialize_xml(
                 child_s3_replicate_object
             )
         )
@@ -224,7 +224,7 @@ def deserialize_xml(el: Element) -> JobOperation:
         import capo_s3_control.types.s3_compute_object_checksum_operation
 
         out["s3_compute_object_checksum"] = (
-            capo_s3_control.types.s3_compute_object_checksum_operation.deserialize_xml(
+            capo_s3_control.types.s3_compute_object_checksum_operation._deserialize_xml(
                 child_s3_compute_object_checksum
             )
         )
@@ -233,7 +233,7 @@ def deserialize_xml(el: Element) -> JobOperation:
         import capo_s3_control.types.s3_update_object_encryption_operation
 
         out["s3_update_object_encryption"] = (
-            capo_s3_control.types.s3_update_object_encryption_operation.deserialize_xml(
+            capo_s3_control.types.s3_update_object_encryption_operation._deserialize_xml(
                 child_s3_update_object_encryption
             )
         )

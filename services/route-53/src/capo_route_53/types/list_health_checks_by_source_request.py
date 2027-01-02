@@ -23,7 +23,7 @@ class ListHealthChecksBySourceRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ListHealthChecksBySourceRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)

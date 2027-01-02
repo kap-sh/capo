@@ -14,7 +14,7 @@ class DeleteGeoMatchSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteGeoMatchSetResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteGeoMatchSetResponse:
     out: DeleteGeoMatchSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChangeToken") is not None:
         out["change_token"] = data["ChangeToken"]

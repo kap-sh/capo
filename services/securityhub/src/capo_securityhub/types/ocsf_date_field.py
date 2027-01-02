@@ -14,9 +14,9 @@ OcsfDateField: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OcsfDateField) -> str:
+def _serialize_json(value: OcsfDateField) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OcsfDateField:
+def _deserialize_json(data: str) -> OcsfDateField:
     return cast(OcsfDateField, data)

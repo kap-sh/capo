@@ -10,9 +10,9 @@ Mpeg2RateControlMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mpeg2RateControlMode) -> str:
+def _serialize_json(value: Mpeg2RateControlMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Mpeg2RateControlMode:
+def _deserialize_json(data: str) -> Mpeg2RateControlMode:
     return cast(Mpeg2RateControlMode, data)

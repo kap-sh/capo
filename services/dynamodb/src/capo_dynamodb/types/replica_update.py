@@ -17,13 +17,13 @@ class ReplicaUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReplicaUpdate) -> dict:
+def _serialize_aws_json_1_0(value: ReplicaUpdate) -> dict:
     out: dict = {}
     if "create" in value:
         import capo_dynamodb.types.create_replica_action
 
         out["Create"] = (
-            capo_dynamodb.types.create_replica_action.serialize_aws_json_1_0(
+            capo_dynamodb.types.create_replica_action._serialize_aws_json_1_0(
                 value["create"]
             )
         )
@@ -31,7 +31,7 @@ def serialize_aws_json_1_0(value: ReplicaUpdate) -> dict:
         import capo_dynamodb.types.delete_replica_action
 
         out["Delete"] = (
-            capo_dynamodb.types.delete_replica_action.serialize_aws_json_1_0(
+            capo_dynamodb.types.delete_replica_action._serialize_aws_json_1_0(
                 value["delete"]
             )
         )

@@ -47,7 +47,7 @@ class CreateCustomLineItemInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCustomLineItemInput) -> dict:
+def _serialize_json(value: CreateCustomLineItemInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Description"] = value["description"]
@@ -56,18 +56,18 @@ def serialize_json(value: CreateCustomLineItemInput) -> dict:
         import capo_billingconductor.types.custom_line_item_billing_period_range
 
         out["BillingPeriodRange"] = (
-            capo_billingconductor.types.custom_line_item_billing_period_range.serialize_json(
+            capo_billingconductor.types.custom_line_item_billing_period_range._serialize_json(
                 value["billing_period_range"]
             )
         )
     if "tags" in value:
         import capo_billingconductor.types.tag_map
 
-        out["Tags"] = capo_billingconductor.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_billingconductor.types.tag_map._serialize_json(value["tags"])
     import capo_billingconductor.types.custom_line_item_charge_details
 
     out["ChargeDetails"] = (
-        capo_billingconductor.types.custom_line_item_charge_details.serialize_json(
+        capo_billingconductor.types.custom_line_item_charge_details._serialize_json(
             value["charge_details"]
         )
     )
@@ -77,7 +77,7 @@ def serialize_json(value: CreateCustomLineItemInput) -> dict:
         import capo_billingconductor.types.computation_rule_enum
 
         out["ComputationRule"] = (
-            capo_billingconductor.types.computation_rule_enum.serialize_json(
+            capo_billingconductor.types.computation_rule_enum._serialize_json(
                 value["computation_rule"]
             )
         )
@@ -85,14 +85,14 @@ def serialize_json(value: CreateCustomLineItemInput) -> dict:
         import capo_billingconductor.types.presentation_object
 
         out["PresentationDetails"] = (
-            capo_billingconductor.types.presentation_object.serialize_json(
+            capo_billingconductor.types.presentation_object._serialize_json(
                 value["presentation_details"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateCustomLineItemInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateCustomLineItemInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

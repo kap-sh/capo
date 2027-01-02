@@ -25,31 +25,31 @@ class Intent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Intent) -> dict:
+def _serialize_json(value: Intent) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "slots" in value:
         import capo_lex_runtime_v2.types.slots
 
-        out["slots"] = capo_lex_runtime_v2.types.slots.serialize_json(value["slots"])
+        out["slots"] = capo_lex_runtime_v2.types.slots._serialize_json(value["slots"])
     if "state" in value:
         import capo_lex_runtime_v2.types.intent_state
 
-        out["state"] = capo_lex_runtime_v2.types.intent_state.serialize_json(
+        out["state"] = capo_lex_runtime_v2.types.intent_state._serialize_json(
             value["state"]
         )
     if "confirmation_state" in value:
         import capo_lex_runtime_v2.types.confirmation_state
 
         out["confirmationState"] = (
-            capo_lex_runtime_v2.types.confirmation_state.serialize_json(
+            capo_lex_runtime_v2.types.confirmation_state._serialize_json(
                 value["confirmation_state"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Intent:
+def _deserialize_json(data: dict) -> Intent:
     out: Intent = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -58,18 +58,18 @@ def deserialize_json(data: dict) -> Intent:
     if data.get("slots") is not None:
         import capo_lex_runtime_v2.types.slots
 
-        out["slots"] = capo_lex_runtime_v2.types.slots.deserialize_json(data["slots"])
+        out["slots"] = capo_lex_runtime_v2.types.slots._deserialize_json(data["slots"])
     if data.get("state") is not None:
         import capo_lex_runtime_v2.types.intent_state
 
-        out["state"] = capo_lex_runtime_v2.types.intent_state.deserialize_json(
+        out["state"] = capo_lex_runtime_v2.types.intent_state._deserialize_json(
             data["state"]
         )
     if data.get("confirmationState") is not None:
         import capo_lex_runtime_v2.types.confirmation_state
 
         out["confirmation_state"] = (
-            capo_lex_runtime_v2.types.confirmation_state.deserialize_json(
+            capo_lex_runtime_v2.types.confirmation_state._deserialize_json(
                 data["confirmationState"]
             )
         )

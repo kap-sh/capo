@@ -16,7 +16,7 @@ class AmazonRedshiftAdvancedOption(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AmazonRedshiftAdvancedOption) -> dict:
+def _serialize_aws_json_1_1(value: AmazonRedshiftAdvancedOption) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: AmazonRedshiftAdvancedOption) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AmazonRedshiftAdvancedOption:
+def _deserialize_aws_json_1_1(data: dict) -> AmazonRedshiftAdvancedOption:
     out: AmazonRedshiftAdvancedOption = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]

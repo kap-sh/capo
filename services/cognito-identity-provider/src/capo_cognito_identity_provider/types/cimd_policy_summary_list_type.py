@@ -11,7 +11,7 @@ CIMDPolicySummaryListType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CIMDPolicySummaryListType:
+def _deserialize_aws_json_1_1(data: list) -> CIMDPolicySummaryListType:
     import capo_cognito_identity_provider.types.cimd_policy_summary_type
 
     out: CIMDPolicySummaryListType = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> CIMDPolicySummaryListType:
         if item is None:
             continue
         out.append(
-            capo_cognito_identity_provider.types.cimd_policy_summary_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.cimd_policy_summary_type._deserialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: CIMDPolicySummaryListType) -> list[Any]:
+def _redact_sensitive(value: CIMDPolicySummaryListType) -> list[Any]:
     import capo_cognito_identity_provider.types.cimd_policy_summary_type
 
     return [
-        capo_cognito_identity_provider.types.cimd_policy_summary_type.redact_sensitive(
+        capo_cognito_identity_provider.types.cimd_policy_summary_type._redact_sensitive(
             item
         )
         for item in value

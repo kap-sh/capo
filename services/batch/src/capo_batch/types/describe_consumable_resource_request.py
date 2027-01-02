@@ -14,7 +14,7 @@ class DescribeConsumableResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeConsumableResourceRequest) -> dict:
+def _serialize_json(value: DescribeConsumableResourceRequest) -> dict:
     out: dict = {}
     if "consumable_resource" in value:
         out["consumableResource"] = value["consumable_resource"]

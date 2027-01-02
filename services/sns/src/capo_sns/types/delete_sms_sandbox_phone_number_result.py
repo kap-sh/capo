@@ -10,6 +10,6 @@ class DeleteSMSSandboxPhoneNumberResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeleteSMSSandboxPhoneNumberResult:
+def _deserialize_query(el: Element) -> DeleteSMSSandboxPhoneNumberResult:
     out: DeleteSMSSandboxPhoneNumberResult = {}  # type: ignore[typeddict-item]
     return out

@@ -16,7 +16,7 @@ class DescribeLoadBalancerPolicyTypesInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeLoadBalancerPolicyTypesInput,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -25,6 +25,6 @@ def serialize_query(
     if "policy_type_names" in value:
         import capo_elastic_load_balancing.types.policy_type_names
 
-        capo_elastic_load_balancing.types.policy_type_names.serialize_query(
+        capo_elastic_load_balancing.types.policy_type_names._serialize_query(
             value["policy_type_names"], pairs, f"{key_prefix}PolicyTypeNames"
         )

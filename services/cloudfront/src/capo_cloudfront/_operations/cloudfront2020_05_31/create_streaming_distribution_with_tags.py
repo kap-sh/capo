@@ -58,59 +58,59 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "CNAMEAlreadyExists":
-            raise capo_cloudfront.errors.cname_already_exists.CNAMEAlreadyExists.from_xml(
+            raise capo_cloudfront.errors.cname_already_exists.CNAMEAlreadyExists._from_xml(
                 error_el, message, response=response
             )
         case "InconsistentQuantities":
-            raise capo_cloudfront.errors.inconsistent_quantities.InconsistentQuantities.from_xml(
+            raise capo_cloudfront.errors.inconsistent_quantities.InconsistentQuantities._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "InvalidOrigin":
-            raise capo_cloudfront.errors.invalid_origin.InvalidOrigin.from_xml(
+            raise capo_cloudfront.errors.invalid_origin.InvalidOrigin._from_xml(
                 error_el, message, response=response
             )
         case "InvalidOriginAccessControl":
-            raise capo_cloudfront.errors.invalid_origin_access_control.InvalidOriginAccessControl.from_xml(
+            raise capo_cloudfront.errors.invalid_origin_access_control.InvalidOriginAccessControl._from_xml(
                 error_el, message, response=response
             )
         case "InvalidOriginAccessIdentity":
-            raise capo_cloudfront.errors.invalid_origin_access_identity.InvalidOriginAccessIdentity.from_xml(
+            raise capo_cloudfront.errors.invalid_origin_access_identity.InvalidOriginAccessIdentity._from_xml(
                 error_el, message, response=response
             )
         case "InvalidTagging":
-            raise capo_cloudfront.errors.invalid_tagging.InvalidTagging.from_xml(
+            raise capo_cloudfront.errors.invalid_tagging.InvalidTagging._from_xml(
                 error_el, message, response=response
             )
         case "MissingBody":
-            raise capo_cloudfront.errors.missing_body.MissingBody.from_xml(
+            raise capo_cloudfront.errors.missing_body.MissingBody._from_xml(
                 error_el, message, response=response
             )
         case "StreamingDistributionAlreadyExists":
-            raise capo_cloudfront.errors.streaming_distribution_already_exists.StreamingDistributionAlreadyExists.from_xml(
+            raise capo_cloudfront.errors.streaming_distribution_already_exists.StreamingDistributionAlreadyExists._from_xml(
                 error_el, message, response=response
             )
         case "TooManyStreamingDistributionCNAMEs":
-            raise capo_cloudfront.errors.too_many_streaming_distribution_cnam_es.TooManyStreamingDistributionCNAMEs.from_xml(
+            raise capo_cloudfront.errors.too_many_streaming_distribution_cnam_es.TooManyStreamingDistributionCNAMEs._from_xml(
                 error_el, message, response=response
             )
         case "TooManyStreamingDistributions":
-            raise capo_cloudfront.errors.too_many_streaming_distributions.TooManyStreamingDistributions.from_xml(
+            raise capo_cloudfront.errors.too_many_streaming_distributions.TooManyStreamingDistributions._from_xml(
                 error_el, message, response=response
             )
         case "TooManyTrustedSigners":
-            raise capo_cloudfront.errors.too_many_trusted_signers.TooManyTrustedSigners.from_xml(
+            raise capo_cloudfront.errors.too_many_trusted_signers.TooManyTrustedSigners._from_xml(
                 error_el, message, response=response
             )
         case "TrustedSignerDoesNotExist":
-            raise capo_cloudfront.errors.trusted_signer_does_not_exist.TrustedSignerDoesNotExist.from_xml(
+            raise capo_cloudfront.errors.trusted_signer_does_not_exist.TrustedSignerDoesNotExist._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -124,7 +124,7 @@ def handle_response(
     out: capo_cloudfront.types.create_streaming_distribution_with_tags_result.CreateStreamingDistributionWithTagsResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["streaming_distribution"] = (
-            capo_cloudfront.types.streaming_distribution.deserialize_xml(
+            capo_cloudfront.types.streaming_distribution._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -142,7 +142,7 @@ async def async_handle_response(
     out: capo_cloudfront.types.create_streaming_distribution_with_tags_result.CreateStreamingDistributionWithTagsResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["streaming_distribution"] = (
-            capo_cloudfront.types.streaming_distribution.deserialize_xml(
+            capo_cloudfront.types.streaming_distribution._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -197,7 +197,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     payload_root = Element("_")
-    capo_cloudfront.types.streaming_distribution_config_with_tags.serialize_xml(
+    capo_cloudfront.types.streaming_distribution_config_with_tags._serialize_xml(
         input_["streaming_distribution_config_with_tags"],
         payload_root,
         "StreamingDistributionConfigWithTags",

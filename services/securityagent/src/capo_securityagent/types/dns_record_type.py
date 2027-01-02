@@ -7,5 +7,5 @@ DNSRecordType: TypeAlias = Literal["TXT",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DNSRecordType:
+def _deserialize_json(data: str) -> DNSRecordType:
     return cast(DNSRecordType, data)

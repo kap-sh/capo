@@ -17,12 +17,12 @@ class RevokeCertificateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RevokeCertificateRequest) -> dict:
+def _serialize_aws_json_1_1(value: RevokeCertificateRequest) -> dict:
     out: dict = {}
     out["CertificateArn"] = value["certificate_arn"]
     import capo_acm.types.revocation_reason
 
-    out["RevocationReason"] = capo_acm.types.revocation_reason.serialize_aws_json_1_1(
+    out["RevocationReason"] = capo_acm.types.revocation_reason._serialize_aws_json_1_1(
         value["revocation_reason"]
     )
     return out

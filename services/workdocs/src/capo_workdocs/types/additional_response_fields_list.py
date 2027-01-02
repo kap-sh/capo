@@ -11,12 +11,12 @@ AdditionalResponseFieldsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdditionalResponseFieldsList) -> list:
+def _serialize_json(value: AdditionalResponseFieldsList) -> list:
     import capo_workdocs.types.additional_response_field_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_workdocs.types.additional_response_field_type.serialize_json(item)
+            capo_workdocs.types.additional_response_field_type._serialize_json(item)
         )
     return out

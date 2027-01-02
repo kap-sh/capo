@@ -31,7 +31,7 @@ class DescribeManagedRuleGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeManagedRuleGroupResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeManagedRuleGroupResponse:
     out: DescribeManagedRuleGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("VersionName") is not None:
         out["version_name"] = data["VersionName"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeManagedRuleGroupResponse:
     if data.get("Rules") is not None:
         import capo_wafv2.types.rule_summaries
 
-        out["rules"] = capo_wafv2.types.rule_summaries.deserialize_aws_json_1_1(
+        out["rules"] = capo_wafv2.types.rule_summaries._deserialize_aws_json_1_1(
             data["Rules"]
         )
     if data.get("LabelNamespace") is not None:
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeManagedRuleGroupResponse:
         import capo_wafv2.types.label_summaries
 
         out["available_labels"] = (
-            capo_wafv2.types.label_summaries.deserialize_aws_json_1_1(
+            capo_wafv2.types.label_summaries._deserialize_aws_json_1_1(
                 data["AvailableLabels"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeManagedRuleGroupResponse:
         import capo_wafv2.types.label_summaries
 
         out["consumed_labels"] = (
-            capo_wafv2.types.label_summaries.deserialize_aws_json_1_1(
+            capo_wafv2.types.label_summaries._deserialize_aws_json_1_1(
                 data["ConsumedLabels"]
             )
         )

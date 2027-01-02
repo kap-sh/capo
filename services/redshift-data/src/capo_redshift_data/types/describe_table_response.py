@@ -19,7 +19,7 @@ class DescribeTableResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeTableResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeTableResponse:
     out: DescribeTableResponse = {}  # type: ignore[typeddict-item]
     if data.get("TableName") is not None:
         out["table_name"] = data["TableName"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTableResponse:
         import capo_redshift_data.types.column_list
 
         out["column_list"] = (
-            capo_redshift_data.types.column_list.deserialize_aws_json_1_1(
+            capo_redshift_data.types.column_list._deserialize_aws_json_1_1(
                 data["ColumnList"]
             )
         )

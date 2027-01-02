@@ -11,19 +11,19 @@ ParametersList: TypeAlias = list["capo_elasticache.types.parameter.Parameter"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ParametersList:
+def _deserialize_query(el: Element) -> ParametersList:
     import capo_elasticache.types.parameter
 
     out: ParametersList = []
     for child in el.findall("Parameter"):
-        out.append(capo_elasticache.types.parameter.deserialize_query(child))
+        out.append(capo_elasticache.types.parameter._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ParametersList:
+def _deserialize_query_flat(parent: Element, tag: str) -> ParametersList:
     import capo_elasticache.types.parameter
 
     out: ParametersList = []
     for child in parent.findall(tag):
-        out.append(capo_elasticache.types.parameter.deserialize_query(child))
+        out.append(capo_elasticache.types.parameter._deserialize_query(child))
     return out

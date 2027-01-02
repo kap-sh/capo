@@ -22,7 +22,7 @@ class BridgeFlowSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BridgeFlowSource:
+def _deserialize_json(data: dict) -> BridgeFlowSource:
     out: BridgeFlowSource = {}  # type: ignore[typeddict-item]
     if data.get("flowArn") is not None:
         out["flow_arn"] = data["flowArn"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> BridgeFlowSource:
         import capo_mediaconnect.types.vpc_interface_attachment
 
         out["flow_vpc_interface_attachment"] = (
-            capo_mediaconnect.types.vpc_interface_attachment.deserialize_json(
+            capo_mediaconnect.types.vpc_interface_attachment._deserialize_json(
                 data["flowVpcInterfaceAttachment"]
             )
         )

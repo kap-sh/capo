@@ -20,7 +20,7 @@ class ExtensionNodeSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExtensionNodeSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ExtensionNodeSummary:
     out: ExtensionNodeSummary = {}  # type: ignore[typeddict-item]
     if data.get("TotalCount") is not None:
         out["total_count"] = data["TotalCount"]

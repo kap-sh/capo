@@ -19,20 +19,20 @@ class ArcRoutingControlState(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ArcRoutingControlState) -> dict:
+def _serialize_aws_json_1_0(value: ArcRoutingControlState) -> dict:
     out: dict = {}
     out["routingControlArn"] = value["routing_control_arn"]
     import capo_arc_region_switch.types.routing_control_state_change
 
     out["state"] = (
-        capo_arc_region_switch.types.routing_control_state_change.serialize_aws_json_1_0(
+        capo_arc_region_switch.types.routing_control_state_change._serialize_aws_json_1_0(
             value["state"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ArcRoutingControlState:
+def _deserialize_aws_json_1_0(data: dict) -> ArcRoutingControlState:
     out: ArcRoutingControlState = {}  # type: ignore[typeddict-item]
     if data.get("routingControlArn") is not None:
         out["routing_control_arn"] = data["routingControlArn"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> ArcRoutingControlState:
         import capo_arc_region_switch.types.routing_control_state_change
 
         out["state"] = (
-            capo_arc_region_switch.types.routing_control_state_change.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.routing_control_state_change._deserialize_aws_json_1_0(
                 data["state"]
             )
         )
@@ -57,20 +57,20 @@ def deserialize_aws_json_1_0(data: dict) -> ArcRoutingControlState:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ArcRoutingControlState) -> dict:
+def _serialize_cbor(value: ArcRoutingControlState) -> dict:
     out: dict = {}
     out["routingControlArn"] = value["routing_control_arn"]
     import capo_arc_region_switch.types.routing_control_state_change
 
     out["state"] = (
-        capo_arc_region_switch.types.routing_control_state_change.serialize_cbor(
+        capo_arc_region_switch.types.routing_control_state_change._serialize_cbor(
             value["state"]
         )
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> ArcRoutingControlState:
+def _deserialize_cbor(data: dict) -> ArcRoutingControlState:
     out: ArcRoutingControlState = {}  # type: ignore[typeddict-item]
     if data.get("routingControlArn") is not None:
         out["routing_control_arn"] = data["routingControlArn"]
@@ -80,7 +80,7 @@ def deserialize_cbor(data: dict) -> ArcRoutingControlState:
         import capo_arc_region_switch.types.routing_control_state_change
 
         out["state"] = (
-            capo_arc_region_switch.types.routing_control_state_change.deserialize_cbor(
+            capo_arc_region_switch.types.routing_control_state_change._deserialize_cbor(
                 data["state"]
             )
         )

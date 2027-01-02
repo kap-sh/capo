@@ -14,6 +14,6 @@ class GetPolicyInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPolicyInput) -> dict:
+def _serialize_json(value: GetPolicyInput) -> dict:
     out: dict = {}
     return out

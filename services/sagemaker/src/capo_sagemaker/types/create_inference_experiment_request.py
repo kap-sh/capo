@@ -58,7 +58,7 @@ class CreateInferenceExperimentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateInferenceExperimentRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateInferenceExperimentRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -66,7 +66,7 @@ def serialize_aws_json_1_1(value: CreateInferenceExperimentRequest) -> dict:
         import capo_sagemaker.types.inference_experiment_type
 
         out["Type"] = (
-            capo_sagemaker.types.inference_experiment_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.inference_experiment_type._serialize_aws_json_1_1(
                 value["type"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_aws_json_1_1(value: CreateInferenceExperimentRequest) -> dict:
         import capo_sagemaker.types.inference_experiment_schedule
 
         out["Schedule"] = (
-            capo_sagemaker.types.inference_experiment_schedule.serialize_aws_json_1_1(
+            capo_sagemaker.types.inference_experiment_schedule._serialize_aws_json_1_1(
                 value["schedule"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_aws_json_1_1(value: CreateInferenceExperimentRequest) -> dict:
         import capo_sagemaker.types.model_variant_config_list
 
         out["ModelVariants"] = (
-            capo_sagemaker.types.model_variant_config_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_variant_config_list._serialize_aws_json_1_1(
                 value["model_variants"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_aws_json_1_1(value: CreateInferenceExperimentRequest) -> dict:
         import capo_sagemaker.types.inference_experiment_data_storage_config
 
         out["DataStorageConfig"] = (
-            capo_sagemaker.types.inference_experiment_data_storage_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.inference_experiment_data_storage_config._serialize_aws_json_1_1(
                 value["data_storage_config"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_aws_json_1_1(value: CreateInferenceExperimentRequest) -> dict:
         import capo_sagemaker.types.shadow_mode_config
 
         out["ShadowModeConfig"] = (
-            capo_sagemaker.types.shadow_mode_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.shadow_mode_config._serialize_aws_json_1_1(
                 value["shadow_mode_config"]
             )
         )
@@ -113,7 +113,7 @@ def serialize_aws_json_1_1(value: CreateInferenceExperimentRequest) -> dict:
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

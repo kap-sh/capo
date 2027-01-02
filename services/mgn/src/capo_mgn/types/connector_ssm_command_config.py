@@ -23,7 +23,7 @@ class ConnectorSsmCommandConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorSsmCommandConfig) -> dict:
+def _serialize_json(value: ConnectorSsmCommandConfig) -> dict:
     out: dict = {}
     out["s3OutputEnabled"] = value["s3_output_enabled"]
     if "output_s3_bucket_name" in value:
@@ -34,7 +34,7 @@ def serialize_json(value: ConnectorSsmCommandConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ConnectorSsmCommandConfig:
+def _deserialize_json(data: dict) -> ConnectorSsmCommandConfig:
     out: ConnectorSsmCommandConfig = {}  # type: ignore[typeddict-item]
     if data.get("s3OutputEnabled") is not None:
         out["s3_output_enabled"] = data["s3OutputEnabled"]

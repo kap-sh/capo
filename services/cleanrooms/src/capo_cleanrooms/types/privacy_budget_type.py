@@ -9,9 +9,9 @@ PrivacyBudgetType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivacyBudgetType) -> str:
+def _serialize_json(value: PrivacyBudgetType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PrivacyBudgetType:
+def _deserialize_json(data: str) -> PrivacyBudgetType:
     return cast(PrivacyBudgetType, data)

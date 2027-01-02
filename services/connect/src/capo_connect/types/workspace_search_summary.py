@@ -37,7 +37,7 @@ class WorkspaceSearchSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkspaceSearchSummary:
+def _deserialize_json(data: dict) -> WorkspaceSearchSummary:
     out: WorkspaceSearchSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> WorkspaceSearchSummary:
     if data.get("Visibility") is not None:
         import capo_connect.types.visibility
 
-        out["visibility"] = capo_connect.types.visibility.deserialize_json(
+        out["visibility"] = capo_connect.types.visibility._deserialize_json(
             data["Visibility"]
         )
     if data.get("Description") is not None:
@@ -58,11 +58,11 @@ def deserialize_json(data: dict) -> WorkspaceSearchSummary:
     if data.get("CreatedAt") is not None:
         import capo_connect.types.timestamp
 
-        out["created_at"] = capo_connect.types.timestamp.deserialize_json(
+        out["created_at"] = capo_connect.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("Tags") is not None:
         import capo_connect.types.tag_map
 
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_connect.types.tag_map._deserialize_json(data["Tags"])
     return out

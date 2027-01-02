@@ -6,5 +6,5 @@ TagKeys: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagKeys) -> list:
+def _serialize_json(value: TagKeys) -> list:
     return list(value)

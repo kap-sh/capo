@@ -9,5 +9,5 @@ OrderIdList: TypeAlias = list["capo_outposts.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> OrderIdList:
+def _deserialize_json(data: list) -> OrderIdList:
     return [item for item in data if item is not None]

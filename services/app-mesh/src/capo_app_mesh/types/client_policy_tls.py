@@ -26,49 +26,51 @@ class ClientPolicyTls(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientPolicyTls) -> dict:
+def _serialize_json(value: ClientPolicyTls) -> dict:
     out: dict = {}
     if "enforce" in value:
         out["enforce"] = value["enforce"]
     if "ports" in value:
         import capo_app_mesh.types.port_set
 
-        out["ports"] = capo_app_mesh.types.port_set.serialize_json(value["ports"])
+        out["ports"] = capo_app_mesh.types.port_set._serialize_json(value["ports"])
     if "certificate" in value:
         import capo_app_mesh.types.client_tls_certificate
 
-        out["certificate"] = capo_app_mesh.types.client_tls_certificate.serialize_json(
+        out["certificate"] = capo_app_mesh.types.client_tls_certificate._serialize_json(
             value["certificate"]
         )
     import capo_app_mesh.types.tls_validation_context
 
-    out["validation"] = capo_app_mesh.types.tls_validation_context.serialize_json(
+    out["validation"] = capo_app_mesh.types.tls_validation_context._serialize_json(
         value["validation"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> ClientPolicyTls:
+def _deserialize_json(data: dict) -> ClientPolicyTls:
     out: ClientPolicyTls = {}  # type: ignore[typeddict-item]
     if data.get("enforce") is not None:
         out["enforce"] = data["enforce"]
     if data.get("ports") is not None:
         import capo_app_mesh.types.port_set
 
-        out["ports"] = capo_app_mesh.types.port_set.deserialize_json(data["ports"])
+        out["ports"] = capo_app_mesh.types.port_set._deserialize_json(data["ports"])
     if data.get("certificate") is not None:
         import capo_app_mesh.types.client_tls_certificate
 
         out["certificate"] = (
-            capo_app_mesh.types.client_tls_certificate.deserialize_json(
+            capo_app_mesh.types.client_tls_certificate._deserialize_json(
                 data["certificate"]
             )
         )
     if data.get("validation") is not None:
         import capo_app_mesh.types.tls_validation_context
 
-        out["validation"] = capo_app_mesh.types.tls_validation_context.deserialize_json(
-            data["validation"]
+        out["validation"] = (
+            capo_app_mesh.types.tls_validation_context._deserialize_json(
+                data["validation"]
+            )
         )
     else:
         raise DeserializationError("ClientPolicyTls.validation required")

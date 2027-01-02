@@ -20,11 +20,13 @@ class DescribeInsightDetailsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeInsightDetailsRequest) -> dict:
+def _serialize_json(value: DescribeInsightDetailsRequest) -> dict:
     out: dict = {}
     import capo_opensearch.types.insight_entity
 
-    out["Entity"] = capo_opensearch.types.insight_entity.serialize_json(value["entity"])
+    out["Entity"] = capo_opensearch.types.insight_entity._serialize_json(
+        value["entity"]
+    )
     out["InsightId"] = value["insight_id"]
     if "show_html_content" in value:
         out["ShowHtmlContent"] = value["show_html_content"]

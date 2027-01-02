@@ -11,12 +11,12 @@ GroupedByAccount: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GroupedByAccount:
+def _deserialize_json(data: list) -> GroupedByAccount:
     import capo_guardduty.types.account_statistics
 
     out: GroupedByAccount = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.account_statistics.deserialize_json(item))
+        out.append(capo_guardduty.types.account_statistics._deserialize_json(item))
     return out

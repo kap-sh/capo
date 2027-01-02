@@ -19,7 +19,7 @@ Code: TypeAlias = CodeS3LocationMember | UnknownUnionMember
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Code) -> dict:
+def _serialize_aws_json_1_0(value: Code) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Code: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_aws_json_1_0(value: Code) -> dict:
         import capo_mwaa_serverless.types.s3_location
 
         return {
-            "S3Location": capo_mwaa_serverless.types.s3_location.serialize_aws_json_1_0(
+            "S3Location": capo_mwaa_serverless.types.s3_location._serialize_aws_json_1_0(
                 value["S3Location"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_aws_json_1_0(value: Code) -> dict:
         raise SerializationError("Code: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> Code:
+def _deserialize_aws_json_1_0(data: dict) -> Code:
     if data.get("S3Location") is not None:
         import capo_mwaa_serverless.types.s3_location
 
         return {
-            "S3Location": capo_mwaa_serverless.types.s3_location.deserialize_aws_json_1_0(
+            "S3Location": capo_mwaa_serverless.types.s3_location._deserialize_aws_json_1_0(
                 data["S3Location"]
             )
         }

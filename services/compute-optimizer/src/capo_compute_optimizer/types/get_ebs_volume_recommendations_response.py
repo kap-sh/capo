@@ -24,7 +24,7 @@ class GetEBSVolumeRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetEBSVolumeRecommendationsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetEBSVolumeRecommendationsResponse:
     out: GetEBSVolumeRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetEBSVolumeRecommendationsResponse:
         import capo_compute_optimizer.types.volume_recommendations
 
         out["volume_recommendations"] = (
-            capo_compute_optimizer.types.volume_recommendations.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.volume_recommendations._deserialize_aws_json_1_0(
                 data["volumeRecommendations"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetEBSVolumeRecommendationsResponse:
         import capo_compute_optimizer.types.get_recommendation_errors
 
         out["errors"] = (
-            capo_compute_optimizer.types.get_recommendation_errors.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.get_recommendation_errors._deserialize_aws_json_1_0(
                 data["errors"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetEBSVolumeRecommendationsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetEBSVolumeRecommendationsResponse:
+def _deserialize_cbor(data: dict) -> GetEBSVolumeRecommendationsResponse:
     out: GetEBSVolumeRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -56,7 +56,7 @@ def deserialize_cbor(data: dict) -> GetEBSVolumeRecommendationsResponse:
         import capo_compute_optimizer.types.volume_recommendations
 
         out["volume_recommendations"] = (
-            capo_compute_optimizer.types.volume_recommendations.deserialize_cbor(
+            capo_compute_optimizer.types.volume_recommendations._deserialize_cbor(
                 data["volumeRecommendations"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_cbor(data: dict) -> GetEBSVolumeRecommendationsResponse:
         import capo_compute_optimizer.types.get_recommendation_errors
 
         out["errors"] = (
-            capo_compute_optimizer.types.get_recommendation_errors.deserialize_cbor(
+            capo_compute_optimizer.types.get_recommendation_errors._deserialize_cbor(
                 data["errors"]
             )
         )

@@ -105,7 +105,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteLoadBalancer"))
     pairs.append(("Version", "2012-06-01"))
-    capo_elastic_load_balancing.types.delete_access_point_input.serialize_query(
+    capo_elastic_load_balancing.types.delete_access_point_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

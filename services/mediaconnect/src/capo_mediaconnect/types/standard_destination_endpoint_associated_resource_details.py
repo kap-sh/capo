@@ -8,7 +8,7 @@ class StandardDestinationEndpointAssociatedResourceDetails(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> StandardDestinationEndpointAssociatedResourceDetails:
     out: StandardDestinationEndpointAssociatedResourceDetails = {}  # type: ignore[typeddict-item]

@@ -10,10 +10,10 @@ class NotSSEFilter(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: NotSSEFilter, parent: Element, tag: str) -> None:
+def _serialize_xml(value: NotSSEFilter, parent: Element, tag: str) -> None:
     SubElement(parent, tag)
 
 
-def deserialize_xml(el: Element) -> NotSSEFilter:
+def _deserialize_xml(el: Element) -> NotSSEFilter:
     out: NotSSEFilter = {}  # type: ignore[typeddict-item]
     return out

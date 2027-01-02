@@ -19,7 +19,7 @@ class StateEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StateEndpoint:
+def _deserialize_json(data: dict) -> StateEndpoint:
     out: StateEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("endpointId") is not None:
         out["endpoint_id"] = data["endpointId"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> StateEndpoint:
         import capo_iot_managed_integrations.types.state_capabilities
 
         out["capabilities"] = (
-            capo_iot_managed_integrations.types.state_capabilities.deserialize_json(
+            capo_iot_managed_integrations.types.state_capabilities._deserialize_json(
                 data["capabilities"]
             )
         )
@@ -38,13 +38,13 @@ def deserialize_json(data: dict) -> StateEndpoint:
     return out
 
 
-def redact_sensitive(value: StateEndpoint) -> dict[str, Any]:
+def _redact_sensitive(value: StateEndpoint) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "capabilities" in value:
         import capo_iot_managed_integrations.types.state_capabilities
 
         out["capabilities"] = (
-            capo_iot_managed_integrations.types.state_capabilities.redact_sensitive(
+            capo_iot_managed_integrations.types.state_capabilities._redact_sensitive(
                 value["capabilities"]
             )
         )

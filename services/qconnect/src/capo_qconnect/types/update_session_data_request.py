@@ -24,24 +24,24 @@ class UpdateSessionDataRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSessionDataRequest) -> dict:
+def _serialize_json(value: UpdateSessionDataRequest) -> dict:
     out: dict = {}
     if "namespace" in value:
         out["namespace"] = value["namespace"]
     import capo_qconnect.types.runtime_session_data_list
 
-    out["data"] = capo_qconnect.types.runtime_session_data_list.serialize_json(
+    out["data"] = capo_qconnect.types.runtime_session_data_list._serialize_json(
         value["data"]
     )
     return out
 
 
-def redact_sensitive(value: UpdateSessionDataRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateSessionDataRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data" in value:
         import capo_qconnect.types.runtime_session_data_list
 
-        out["data"] = capo_qconnect.types.runtime_session_data_list.redact_sensitive(
+        out["data"] = capo_qconnect.types.runtime_session_data_list._redact_sensitive(
             value["data"]
         )
     return out

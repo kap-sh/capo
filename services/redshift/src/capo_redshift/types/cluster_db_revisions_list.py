@@ -13,19 +13,19 @@ ClusterDbRevisionsList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ClusterDbRevisionsList:
+def _deserialize_query(el: Element) -> ClusterDbRevisionsList:
     import capo_redshift.types.cluster_db_revision
 
     out: ClusterDbRevisionsList = []
     for child in el.findall("ClusterDbRevision"):
-        out.append(capo_redshift.types.cluster_db_revision.deserialize_query(child))
+        out.append(capo_redshift.types.cluster_db_revision._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ClusterDbRevisionsList:
+def _deserialize_query_flat(parent: Element, tag: str) -> ClusterDbRevisionsList:
     import capo_redshift.types.cluster_db_revision
 
     out: ClusterDbRevisionsList = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.cluster_db_revision.deserialize_query(child))
+        out.append(capo_redshift.types.cluster_db_revision._deserialize_query(child))
     return out

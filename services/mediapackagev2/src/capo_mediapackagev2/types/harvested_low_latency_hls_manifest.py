@@ -14,13 +14,13 @@ class HarvestedLowLatencyHlsManifest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarvestedLowLatencyHlsManifest) -> dict:
+def _serialize_json(value: HarvestedLowLatencyHlsManifest) -> dict:
     out: dict = {}
     out["ManifestName"] = value["manifest_name"]
     return out
 
 
-def deserialize_json(data: dict) -> HarvestedLowLatencyHlsManifest:
+def _deserialize_json(data: dict) -> HarvestedLowLatencyHlsManifest:
     out: HarvestedLowLatencyHlsManifest = {}  # type: ignore[typeddict-item]
     if data.get("ManifestName") is not None:
         out["manifest_name"] = data["ManifestName"]

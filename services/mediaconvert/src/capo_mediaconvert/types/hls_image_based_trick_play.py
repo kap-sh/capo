@@ -13,9 +13,9 @@ HlsImageBasedTrickPlay: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsImageBasedTrickPlay) -> str:
+def _serialize_json(value: HlsImageBasedTrickPlay) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsImageBasedTrickPlay:
+def _deserialize_json(data: str) -> HlsImageBasedTrickPlay:
     return cast(HlsImageBasedTrickPlay, data)

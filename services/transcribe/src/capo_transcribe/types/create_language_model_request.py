@@ -31,25 +31,27 @@ class CreateLanguageModelRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLanguageModelRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateLanguageModelRequest) -> dict:
     out: dict = {}
     import capo_transcribe.types.clm_language_code
 
     out["LanguageCode"] = (
-        capo_transcribe.types.clm_language_code.serialize_aws_json_1_1(
+        capo_transcribe.types.clm_language_code._serialize_aws_json_1_1(
             value["language_code"]
         )
     )
     import capo_transcribe.types.base_model_name
 
-    out["BaseModelName"] = capo_transcribe.types.base_model_name.serialize_aws_json_1_1(
-        value["base_model_name"]
+    out["BaseModelName"] = (
+        capo_transcribe.types.base_model_name._serialize_aws_json_1_1(
+            value["base_model_name"]
+        )
     )
     out["ModelName"] = value["model_name"]
     import capo_transcribe.types.input_data_config
 
     out["InputDataConfig"] = (
-        capo_transcribe.types.input_data_config.serialize_aws_json_1_1(
+        capo_transcribe.types.input_data_config._serialize_aws_json_1_1(
             value["input_data_config"]
         )
     )
@@ -57,48 +59,48 @@ def serialize_aws_json_1_1(value: CreateLanguageModelRequest) -> dict:
         import capo_transcribe.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_transcribe.types.encryption_configuration.serialize_aws_json_1_1(
+            capo_transcribe.types.encryption_configuration._serialize_aws_json_1_1(
                 value["encryption_configuration"]
             )
         )
     if "tags" in value:
         import capo_transcribe.types.tag_list
 
-        out["Tags"] = capo_transcribe.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_transcribe.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateLanguageModelRequest) -> dict:
+def _serialize_cbor(value: CreateLanguageModelRequest) -> dict:
     out: dict = {}
     import capo_transcribe.types.clm_language_code
 
-    out["LanguageCode"] = capo_transcribe.types.clm_language_code.serialize_cbor(
+    out["LanguageCode"] = capo_transcribe.types.clm_language_code._serialize_cbor(
         value["language_code"]
     )
     import capo_transcribe.types.base_model_name
 
-    out["BaseModelName"] = capo_transcribe.types.base_model_name.serialize_cbor(
+    out["BaseModelName"] = capo_transcribe.types.base_model_name._serialize_cbor(
         value["base_model_name"]
     )
     out["ModelName"] = value["model_name"]
     import capo_transcribe.types.input_data_config
 
-    out["InputDataConfig"] = capo_transcribe.types.input_data_config.serialize_cbor(
+    out["InputDataConfig"] = capo_transcribe.types.input_data_config._serialize_cbor(
         value["input_data_config"]
     )
     if "encryption_configuration" in value:
         import capo_transcribe.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_transcribe.types.encryption_configuration.serialize_cbor(
+            capo_transcribe.types.encryption_configuration._serialize_cbor(
                 value["encryption_configuration"]
             )
         )
     if "tags" in value:
         import capo_transcribe.types.tag_list
 
-        out["Tags"] = capo_transcribe.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_transcribe.types.tag_list._serialize_cbor(value["tags"])
     return out

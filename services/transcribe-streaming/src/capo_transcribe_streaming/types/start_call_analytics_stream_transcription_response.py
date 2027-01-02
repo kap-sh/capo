@@ -102,7 +102,7 @@ class StartCallAnalyticsStreamTranscriptionResponse(TypedDict, closed=True):
     """<p>Lists the PII entity types you specified in your Call Analytics request.</p>"""
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: StartCallAnalyticsStreamTranscriptionResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

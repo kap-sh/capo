@@ -16,14 +16,14 @@ class IncrementalScanDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IncrementalScanDetails) -> dict:
+def _serialize_json(value: IncrementalScanDetails) -> dict:
     out: dict = {}
     if "baseline_resource_arn" in value:
         out["baselineResourceArn"] = value["baseline_resource_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> IncrementalScanDetails:
+def _deserialize_json(data: dict) -> IncrementalScanDetails:
     out: IncrementalScanDetails = {}  # type: ignore[typeddict-item]
     if data.get("baselineResourceArn") is not None:
         out["baseline_resource_arn"] = data["baselineResourceArn"]

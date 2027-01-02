@@ -14,7 +14,7 @@ class ActiveContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ActiveContext:
+def _deserialize_json(data: dict) -> ActiveContext:
     out: ActiveContext = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

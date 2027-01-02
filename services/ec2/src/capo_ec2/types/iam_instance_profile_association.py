@@ -31,7 +31,7 @@ class IamInstanceProfileAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IamInstanceProfileAssociation:
+def _deserialize_ec2_query(el: Element) -> IamInstanceProfileAssociation:
     out: IamInstanceProfileAssociation = {}  # type: ignore[typeddict-item]
     child_association_id = el.find("associationId")
     if child_association_id is not None:
@@ -44,7 +44,7 @@ def deserialize_ec2_query(el: Element) -> IamInstanceProfileAssociation:
         import capo_ec2.types.iam_instance_profile
 
         out["iam_instance_profile"] = (
-            capo_ec2.types.iam_instance_profile.deserialize_ec2_query(
+            capo_ec2.types.iam_instance_profile._deserialize_ec2_query(
                 child_iam_instance_profile
             )
         )
@@ -53,7 +53,7 @@ def deserialize_ec2_query(el: Element) -> IamInstanceProfileAssociation:
         import capo_ec2.types.iam_instance_profile_association_state
 
         out["state"] = (
-            capo_ec2.types.iam_instance_profile_association_state.deserialize_ec2_query(
+            capo_ec2.types.iam_instance_profile_association_state._deserialize_ec2_query(
                 child_state
             )
         )
@@ -61,7 +61,7 @@ def deserialize_ec2_query(el: Element) -> IamInstanceProfileAssociation:
     if child_timestamp is not None:
         import capo_ec2.types.date_time
 
-        out["timestamp"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["timestamp"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_timestamp
         )
     return out

@@ -10,9 +10,9 @@ InstanceGroupType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceGroupType) -> str:
+def _serialize_aws_json_1_1(value: InstanceGroupType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> InstanceGroupType:
+def _deserialize_aws_json_1_1(data: str) -> InstanceGroupType:
     return cast(InstanceGroupType, data)

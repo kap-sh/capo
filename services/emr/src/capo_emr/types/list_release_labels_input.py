@@ -20,12 +20,12 @@ class ListReleaseLabelsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListReleaseLabelsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListReleaseLabelsInput) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_emr.types.release_label_filter
 
-        out["Filters"] = capo_emr.types.release_label_filter.serialize_aws_json_1_1(
+        out["Filters"] = capo_emr.types.release_label_filter._serialize_aws_json_1_1(
             value["filters"]
         )
     if "next_token" in value:

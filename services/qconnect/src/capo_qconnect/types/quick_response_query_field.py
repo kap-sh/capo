@@ -27,12 +27,12 @@ class QuickResponseQueryField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuickResponseQueryField) -> dict:
+def _serialize_json(value: QuickResponseQueryField) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_qconnect.types.quick_response_query_value_list
 
-    out["values"] = capo_qconnect.types.quick_response_query_value_list.serialize_json(
+    out["values"] = capo_qconnect.types.quick_response_query_value_list._serialize_json(
         value["values"]
     )
     out["operator"] = value["operator"]

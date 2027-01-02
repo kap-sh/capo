@@ -26,7 +26,7 @@ class RemediationExecutionStep(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RemediationExecutionStep:
+def _deserialize_aws_json_1_1(data: dict) -> RemediationExecutionStep:
     out: RemediationExecutionStep = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> RemediationExecutionStep:
         import capo_config_service.types.remediation_execution_step_state
 
         out["state"] = (
-            capo_config_service.types.remediation_execution_step_state.deserialize_aws_json_1_1(
+            capo_config_service.types.remediation_execution_step_state._deserialize_aws_json_1_1(
                 data["State"]
             )
         )
@@ -43,13 +43,13 @@ def deserialize_aws_json_1_1(data: dict) -> RemediationExecutionStep:
     if data.get("StartTime") is not None:
         import capo_config_service.types.date
 
-        out["start_time"] = capo_config_service.types.date.deserialize_aws_json_1_1(
+        out["start_time"] = capo_config_service.types.date._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("StopTime") is not None:
         import capo_config_service.types.date
 
-        out["stop_time"] = capo_config_service.types.date.deserialize_aws_json_1_1(
+        out["stop_time"] = capo_config_service.types.date._deserialize_aws_json_1_1(
             data["StopTime"]
         )
     return out

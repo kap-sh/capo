@@ -14,12 +14,12 @@ class TestResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestResult:
+def _deserialize_json(data: dict) -> TestResult:
     out: TestResult = {}  # type: ignore[typeddict-item]
     if data.get("groups") is not None:
         import capo_iotdeviceadvisor.types.group_result_list
 
-        out["groups"] = capo_iotdeviceadvisor.types.group_result_list.deserialize_json(
+        out["groups"] = capo_iotdeviceadvisor.types.group_result_list._deserialize_json(
             data["groups"]
         )
     return out

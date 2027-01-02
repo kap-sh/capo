@@ -11,7 +11,7 @@ class Span(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Span:
+def _deserialize_json(data: dict) -> Span:
     out: Span = {}  # type: ignore[typeddict-item]
     if data.get("start") is not None:
         out["start"] = data["start"]

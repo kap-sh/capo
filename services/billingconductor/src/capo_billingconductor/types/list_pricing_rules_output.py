@@ -24,7 +24,7 @@ class ListPricingRulesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPricingRulesOutput:
+def _deserialize_json(data: dict) -> ListPricingRulesOutput:
     out: ListPricingRulesOutput = {}  # type: ignore[typeddict-item]
     if data.get("BillingPeriod") is not None:
         out["billing_period"] = data["BillingPeriod"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> ListPricingRulesOutput:
         import capo_billingconductor.types.pricing_rule_list
 
         out["pricing_rules"] = (
-            capo_billingconductor.types.pricing_rule_list.deserialize_json(
+            capo_billingconductor.types.pricing_rule_list._deserialize_json(
                 data["PricingRules"]
             )
         )
@@ -41,13 +41,13 @@ def deserialize_json(data: dict) -> ListPricingRulesOutput:
     return out
 
 
-def redact_sensitive(value: ListPricingRulesOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListPricingRulesOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pricing_rules" in value:
         import capo_billingconductor.types.pricing_rule_list
 
         out["pricing_rules"] = (
-            capo_billingconductor.types.pricing_rule_list.redact_sensitive(
+            capo_billingconductor.types.pricing_rule_list._redact_sensitive(
                 value["pricing_rules"]
             )
         )

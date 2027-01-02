@@ -39,7 +39,7 @@ class SessionActionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SessionActionSummary:
+def _deserialize_json(data: dict) -> SessionActionSummary:
     out: SessionActionSummary = {}  # type: ignore[typeddict-item]
     if data.get("sessionActionId") is not None:
         out["session_action_id"] = data["sessionActionId"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> SessionActionSummary:
     if data.get("status") is not None:
         import capo_deadline.types.session_action_status
 
-        out["status"] = capo_deadline.types.session_action_status.deserialize_json(
+        out["status"] = capo_deadline.types.session_action_status._deserialize_json(
             data["status"]
         )
     else:
@@ -60,17 +60,19 @@ def deserialize_json(data: dict) -> SessionActionSummary:
     if data.get("startedAt") is not None:
         import capo_deadline.types.started_at
 
-        out["started_at"] = capo_deadline.types.started_at.deserialize_json(
+        out["started_at"] = capo_deadline.types.started_at._deserialize_json(
             data["startedAt"]
         )
     if data.get("endedAt") is not None:
         import capo_deadline.types.ended_at
 
-        out["ended_at"] = capo_deadline.types.ended_at.deserialize_json(data["endedAt"])
+        out["ended_at"] = capo_deadline.types.ended_at._deserialize_json(
+            data["endedAt"]
+        )
     if data.get("workerUpdatedAt") is not None:
         import capo_deadline.types.timestamp
 
-        out["worker_updated_at"] = capo_deadline.types.timestamp.deserialize_json(
+        out["worker_updated_at"] = capo_deadline.types.timestamp._deserialize_json(
             data["workerUpdatedAt"]
         )
     if data.get("progressPercent") is not None:
@@ -79,7 +81,7 @@ def deserialize_json(data: dict) -> SessionActionSummary:
         import capo_deadline.types.task_run_manifest_properties_list_response
 
         out["manifests"] = (
-            capo_deadline.types.task_run_manifest_properties_list_response.deserialize_json(
+            capo_deadline.types.task_run_manifest_properties_list_response._deserialize_json(
                 data["manifests"]
             )
         )
@@ -87,7 +89,7 @@ def deserialize_json(data: dict) -> SessionActionSummary:
         import capo_deadline.types.session_action_definition_summary
 
         out["definition"] = (
-            capo_deadline.types.session_action_definition_summary.deserialize_json(
+            capo_deadline.types.session_action_definition_summary._deserialize_json(
                 data["definition"]
             )
         )
@@ -96,13 +98,13 @@ def deserialize_json(data: dict) -> SessionActionSummary:
     return out
 
 
-def redact_sensitive(value: SessionActionSummary) -> dict[str, Any]:
+def _redact_sensitive(value: SessionActionSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "definition" in value:
         import capo_deadline.types.session_action_definition_summary
 
         out["definition"] = (
-            capo_deadline.types.session_action_definition_summary.redact_sensitive(
+            capo_deadline.types.session_action_definition_summary._redact_sensitive(
                 value["definition"]
             )
         )

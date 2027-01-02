@@ -25,12 +25,12 @@ class ListFiltersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFiltersRequest) -> dict:
+def _serialize_json(value: ListFiltersRequest) -> dict:
     out: dict = {}
     if "arns" in value:
         import capo_inspector2.types.filter_arn_list
 
-        out["arns"] = capo_inspector2.types.filter_arn_list.serialize_json(
+        out["arns"] = capo_inspector2.types.filter_arn_list._serialize_json(
             value["arns"]
         )
     if "action" in value:

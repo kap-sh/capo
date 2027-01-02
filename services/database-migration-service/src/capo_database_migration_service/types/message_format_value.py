@@ -9,9 +9,9 @@ MessageFormatValue: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MessageFormatValue) -> str:
+def _serialize_aws_json_1_1(value: MessageFormatValue) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> MessageFormatValue:
+def _deserialize_aws_json_1_1(data: str) -> MessageFormatValue:
     return cast(MessageFormatValue, data)

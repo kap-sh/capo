@@ -13,7 +13,7 @@ class DashDvbFontDownload(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashDvbFontDownload) -> dict:
+def _serialize_json(value: DashDvbFontDownload) -> dict:
     out: dict = {}
     if "url" in value:
         out["Url"] = value["url"]
@@ -24,7 +24,7 @@ def serialize_json(value: DashDvbFontDownload) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DashDvbFontDownload:
+def _deserialize_json(data: dict) -> DashDvbFontDownload:
     out: DashDvbFontDownload = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:
         out["url"] = data["Url"]

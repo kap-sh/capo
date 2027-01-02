@@ -36,12 +36,12 @@ SampleOperationResult: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SampleOperationResult:
+def _deserialize_json(data: dict) -> SampleOperationResult:
     if data.get("sample") is not None:
         import capo_sagemakertrainingsessionruntime.types.sample_response
 
         return {
-            "sample": capo_sagemakertrainingsessionruntime.types.sample_response.deserialize_json(
+            "sample": capo_sagemakertrainingsessionruntime.types.sample_response._deserialize_json(
                 data["sample"]
             )
         }
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> SampleOperationResult:
         import capo_sagemakertrainingsessionruntime.types.compute_logprobs_result
 
         return {
-            "computeLogprobs": capo_sagemakertrainingsessionruntime.types.compute_logprobs_result.deserialize_json(
+            "computeLogprobs": capo_sagemakertrainingsessionruntime.types.compute_logprobs_result._deserialize_json(
                 data["computeLogprobs"]
             )
         }
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> SampleOperationResult:
         import capo_sagemakertrainingsessionruntime.types.load_weights_for_sampling_result
 
         return {
-            "loadWeightsForSampling": capo_sagemakertrainingsessionruntime.types.load_weights_for_sampling_result.deserialize_json(
+            "loadWeightsForSampling": capo_sagemakertrainingsessionruntime.types.load_weights_for_sampling_result._deserialize_json(
                 data["loadWeightsForSampling"]
             )
         }
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> SampleOperationResult:
         raise DeserializationError("SampleOperationResult: no recognized variant key")
 
 
-def redact_sensitive(value: SampleOperationResult) -> dict[str, Any]:
+def _redact_sensitive(value: SampleOperationResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sample" in value:
         out["sample"] = "*** Sensitive Data Redacted ***"

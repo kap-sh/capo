@@ -42,7 +42,7 @@ class ListPermissionAssociationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPermissionAssociationsRequest) -> dict:
+def _serialize_json(value: ListPermissionAssociationsRequest) -> dict:
     out: dict = {}
     if "permission_arn" in value:
         out["permissionArn"] = value["permission_arn"]
@@ -52,7 +52,7 @@ def serialize_json(value: ListPermissionAssociationsRequest) -> dict:
         import capo_ram.types.resource_share_association_status
 
         out["associationStatus"] = (
-            capo_ram.types.resource_share_association_status.serialize_json(
+            capo_ram.types.resource_share_association_status._serialize_json(
                 value["association_status"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: ListPermissionAssociationsRequest) -> dict:
     if "feature_set" in value:
         import capo_ram.types.permission_feature_set
 
-        out["featureSet"] = capo_ram.types.permission_feature_set.serialize_json(
+        out["featureSet"] = capo_ram.types.permission_feature_set._serialize_json(
             value["feature_set"]
         )
     if "default_version" in value:
@@ -69,7 +69,7 @@ def serialize_json(value: ListPermissionAssociationsRequest) -> dict:
     if "resource_owner" in value:
         import capo_ram.types.resource_owner
 
-        out["resourceOwner"] = capo_ram.types.resource_owner.serialize_json(
+        out["resourceOwner"] = capo_ram.types.resource_owner._serialize_json(
             value["resource_owner"]
         )
     if "resource_share_arn" in value:

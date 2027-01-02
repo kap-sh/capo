@@ -32,7 +32,7 @@ class ManagedApiEventSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ManagedApiEventSummary:
+def _deserialize_json(data: dict) -> ManagedApiEventSummary:
     out: ManagedApiEventSummary = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:
         out["event_id"] = data["eventId"]
@@ -41,39 +41,39 @@ def deserialize_json(data: dict) -> ManagedApiEventSummary:
     if data.get("eventType") is not None:
         import capo_apiportal.types.event_type
 
-        out["event_type"] = capo_apiportal.types.event_type.deserialize_json(
+        out["event_type"] = capo_apiportal.types.event_type._deserialize_json(
             data["eventType"]
         )
     if data.get("status") is not None:
         import capo_apiportal.types.event_status
 
-        out["status"] = capo_apiportal.types.event_status.deserialize_json(
+        out["status"] = capo_apiportal.types.event_status._deserialize_json(
             data["status"]
         )
     if data.get("wafApiSecurityEventDetail") is not None:
         import capo_apiportal.types.waf_api_security_event_detail
 
         out["waf_api_security_event_detail"] = (
-            capo_apiportal.types.waf_api_security_event_detail.deserialize_json(
+            capo_apiportal.types.waf_api_security_event_detail._deserialize_json(
                 data["wafApiSecurityEventDetail"]
             )
         )
     if data.get("startedAt") is not None:
         import capo_apiportal.types._prelude.timestamp
 
-        out["started_at"] = capo_apiportal.types._prelude.timestamp.deserialize_json(
+        out["started_at"] = capo_apiportal.types._prelude.timestamp._deserialize_json(
             data["startedAt"]
         )
     if data.get("endedAt") is not None:
         import capo_apiportal.types._prelude.timestamp
 
-        out["ended_at"] = capo_apiportal.types._prelude.timestamp.deserialize_json(
+        out["ended_at"] = capo_apiportal.types._prelude.timestamp._deserialize_json(
             data["endedAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_apiportal.types._prelude.timestamp
 
-        out["updated_at"] = capo_apiportal.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_apiportal.types._prelude.timestamp._deserialize_json(
             data["updatedAt"]
         )
     return out

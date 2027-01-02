@@ -17,19 +17,19 @@ class RecipeAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecipeAction) -> dict:
+def _serialize_aws_json_1_1(value: RecipeAction) -> dict:
     out: dict = {}
     out["Operation"] = value["operation"]
     if "parameters" in value:
         import capo_glue.types.parameter_map
 
-        out["Parameters"] = capo_glue.types.parameter_map.serialize_aws_json_1_1(
+        out["Parameters"] = capo_glue.types.parameter_map._serialize_aws_json_1_1(
             value["parameters"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RecipeAction:
+def _deserialize_aws_json_1_1(data: dict) -> RecipeAction:
     out: RecipeAction = {}  # type: ignore[typeddict-item]
     if data.get("Operation") is not None:
         out["operation"] = data["Operation"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecipeAction:
     if data.get("Parameters") is not None:
         import capo_glue.types.parameter_map
 
-        out["parameters"] = capo_glue.types.parameter_map.deserialize_aws_json_1_1(
+        out["parameters"] = capo_glue.types.parameter_map._deserialize_aws_json_1_1(
             data["Parameters"]
         )
     return out

@@ -23,12 +23,12 @@ class ListSecurityProfilePermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSecurityProfilePermissionsResponse:
+def _deserialize_json(data: dict) -> ListSecurityProfilePermissionsResponse:
     out: ListSecurityProfilePermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Permissions") is not None:
         import capo_connect.types.permissions_list
 
-        out["permissions"] = capo_connect.types.permissions_list.deserialize_json(
+        out["permissions"] = capo_connect.types.permissions_list._deserialize_json(
             data["Permissions"]
         )
     if data.get("NextToken") is not None:
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> ListSecurityProfilePermissionsResponse:
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     if data.get("LastModifiedRegion") is not None:

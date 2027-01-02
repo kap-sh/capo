@@ -42,13 +42,13 @@ class OrganizationalReportFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationalReportFilters) -> dict:
+def _serialize_json(value: OrganizationalReportFilters) -> dict:
     out: dict = {}
     if "account_ids" in value:
         import capo_wellarchitected.types.organizational_report_account_id_list
 
         out["accountIds"] = (
-            capo_wellarchitected.types.organizational_report_account_id_list.serialize_json(
+            capo_wellarchitected.types.organizational_report_account_id_list._serialize_json(
                 value["account_ids"]
             )
         )
@@ -56,21 +56,21 @@ def serialize_json(value: OrganizationalReportFilters) -> dict:
         import capo_wellarchitected.types.organizational_unit_id_list
 
         out["organizationalUnitIds"] = (
-            capo_wellarchitected.types.organizational_unit_id_list.serialize_json(
+            capo_wellarchitected.types.organizational_unit_id_list._serialize_json(
                 value["organizational_unit_ids"]
             )
         )
     if "pillars" in value:
         import capo_wellarchitected.types.pillar_list
 
-        out["pillars"] = capo_wellarchitected.types.pillar_list.serialize_json(
+        out["pillars"] = capo_wellarchitected.types.pillar_list._serialize_json(
             value["pillars"]
         )
     if "recommendation_types" in value:
         import capo_wellarchitected.types.recommendation_type_list
 
         out["recommendationTypes"] = (
-            capo_wellarchitected.types.recommendation_type_list.serialize_json(
+            capo_wellarchitected.types.recommendation_type_list._serialize_json(
                 value["recommendation_types"]
             )
         )
@@ -78,38 +78,38 @@ def serialize_json(value: OrganizationalReportFilters) -> dict:
         import capo_wellarchitected.types.recommendation_status_list
 
         out["statuses"] = (
-            capo_wellarchitected.types.recommendation_status_list.serialize_json(
+            capo_wellarchitected.types.recommendation_status_list._serialize_json(
                 value["statuses"]
             )
         )
     if "priorities" in value:
         import capo_wellarchitected.types.priority_list
 
-        out["priorities"] = capo_wellarchitected.types.priority_list.serialize_json(
+        out["priorities"] = capo_wellarchitected.types.priority_list._serialize_json(
             value["priorities"]
         )
     if "created_at_range" in value:
         import capo_wellarchitected.types.time_window
 
-        out["createdAtRange"] = capo_wellarchitected.types.time_window.serialize_json(
+        out["createdAtRange"] = capo_wellarchitected.types.time_window._serialize_json(
             value["created_at_range"]
         )
     if "updated_at_range" in value:
         import capo_wellarchitected.types.time_window
 
-        out["updatedAtRange"] = capo_wellarchitected.types.time_window.serialize_json(
+        out["updatedAtRange"] = capo_wellarchitected.types.time_window._serialize_json(
             value["updated_at_range"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> OrganizationalReportFilters:
+def _deserialize_json(data: dict) -> OrganizationalReportFilters:
     out: OrganizationalReportFilters = {}  # type: ignore[typeddict-item]
     if data.get("accountIds") is not None:
         import capo_wellarchitected.types.organizational_report_account_id_list
 
         out["account_ids"] = (
-            capo_wellarchitected.types.organizational_report_account_id_list.deserialize_json(
+            capo_wellarchitected.types.organizational_report_account_id_list._deserialize_json(
                 data["accountIds"]
             )
         )
@@ -117,21 +117,21 @@ def deserialize_json(data: dict) -> OrganizationalReportFilters:
         import capo_wellarchitected.types.organizational_unit_id_list
 
         out["organizational_unit_ids"] = (
-            capo_wellarchitected.types.organizational_unit_id_list.deserialize_json(
+            capo_wellarchitected.types.organizational_unit_id_list._deserialize_json(
                 data["organizationalUnitIds"]
             )
         )
     if data.get("pillars") is not None:
         import capo_wellarchitected.types.pillar_list
 
-        out["pillars"] = capo_wellarchitected.types.pillar_list.deserialize_json(
+        out["pillars"] = capo_wellarchitected.types.pillar_list._deserialize_json(
             data["pillars"]
         )
     if data.get("recommendationTypes") is not None:
         import capo_wellarchitected.types.recommendation_type_list
 
         out["recommendation_types"] = (
-            capo_wellarchitected.types.recommendation_type_list.deserialize_json(
+            capo_wellarchitected.types.recommendation_type_list._deserialize_json(
                 data["recommendationTypes"]
             )
         )
@@ -139,21 +139,21 @@ def deserialize_json(data: dict) -> OrganizationalReportFilters:
         import capo_wellarchitected.types.recommendation_status_list
 
         out["statuses"] = (
-            capo_wellarchitected.types.recommendation_status_list.deserialize_json(
+            capo_wellarchitected.types.recommendation_status_list._deserialize_json(
                 data["statuses"]
             )
         )
     if data.get("priorities") is not None:
         import capo_wellarchitected.types.priority_list
 
-        out["priorities"] = capo_wellarchitected.types.priority_list.deserialize_json(
+        out["priorities"] = capo_wellarchitected.types.priority_list._deserialize_json(
             data["priorities"]
         )
     if data.get("createdAtRange") is not None:
         import capo_wellarchitected.types.time_window
 
         out["created_at_range"] = (
-            capo_wellarchitected.types.time_window.deserialize_json(
+            capo_wellarchitected.types.time_window._deserialize_json(
                 data["createdAtRange"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_json(data: dict) -> OrganizationalReportFilters:
         import capo_wellarchitected.types.time_window
 
         out["updated_at_range"] = (
-            capo_wellarchitected.types.time_window.deserialize_json(
+            capo_wellarchitected.types.time_window._deserialize_json(
                 data["updatedAtRange"]
             )
         )

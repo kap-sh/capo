@@ -19,7 +19,7 @@ class DescribeReservedElasticsearchInstanceOfferingsResponse(TypedDict, closed=T
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> DescribeReservedElasticsearchInstanceOfferingsResponse:
     out: DescribeReservedElasticsearchInstanceOfferingsResponse = {}  # type: ignore[typeddict-item]
@@ -29,7 +29,7 @@ def deserialize_json(
         import capo_elasticsearch_service.types.reserved_elasticsearch_instance_offering_list
 
         out["reserved_elasticsearch_instance_offerings"] = (
-            capo_elasticsearch_service.types.reserved_elasticsearch_instance_offering_list.deserialize_json(
+            capo_elasticsearch_service.types.reserved_elasticsearch_instance_offering_list._deserialize_json(
                 data["ReservedElasticsearchInstanceOfferings"]
             )
         )

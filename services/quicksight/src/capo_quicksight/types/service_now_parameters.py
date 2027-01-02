@@ -14,13 +14,13 @@ class ServiceNowParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceNowParameters) -> dict:
+def _serialize_json(value: ServiceNowParameters) -> dict:
     out: dict = {}
     out["SiteBaseUrl"] = value["site_base_url"]
     return out
 
 
-def deserialize_json(data: dict) -> ServiceNowParameters:
+def _deserialize_json(data: dict) -> ServiceNowParameters:
     out: ServiceNowParameters = {}  # type: ignore[typeddict-item]
     if data.get("SiteBaseUrl") is not None:
         out["site_base_url"] = data["SiteBaseUrl"]

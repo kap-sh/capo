@@ -13,7 +13,7 @@ class LengthConstraint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LengthConstraint:
+def _deserialize_aws_json_1_1(data: dict) -> LengthConstraint:
     out: LengthConstraint = {}  # type: ignore[typeddict-item]
     if data.get("min") is not None:
         out["min"] = data["min"]

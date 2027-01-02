@@ -20,25 +20,25 @@ class ManagedCrawlerDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedCrawlerDetails) -> dict:
+def _serialize_aws_json_1_1(value: ManagedCrawlerDetails) -> dict:
     out: dict = {}
     if "crawler_arn" in value:
         out["CrawlerArn"] = value["crawler_arn"]
     import capo_glue.types.crawler_provisioning_status
 
-    out["Status"] = capo_glue.types.crawler_provisioning_status.serialize_aws_json_1_1(
+    out["Status"] = capo_glue.types.crawler_provisioning_status._serialize_aws_json_1_1(
         value["status"]
     )
     if "error" in value:
         import capo_glue.types.error_detail
 
-        out["Error"] = capo_glue.types.error_detail.serialize_aws_json_1_1(
+        out["Error"] = capo_glue.types.error_detail._serialize_aws_json_1_1(
             value["error"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ManagedCrawlerDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ManagedCrawlerDetails:
     out: ManagedCrawlerDetails = {}  # type: ignore[typeddict-item]
     if data.get("CrawlerArn") is not None:
         out["crawler_arn"] = data["CrawlerArn"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedCrawlerDetails:
         import capo_glue.types.crawler_provisioning_status
 
         out["status"] = (
-            capo_glue.types.crawler_provisioning_status.deserialize_aws_json_1_1(
+            capo_glue.types.crawler_provisioning_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedCrawlerDetails:
     if data.get("Error") is not None:
         import capo_glue.types.error_detail
 
-        out["error"] = capo_glue.types.error_detail.deserialize_aws_json_1_1(
+        out["error"] = capo_glue.types.error_detail._deserialize_aws_json_1_1(
             data["Error"]
         )
     return out

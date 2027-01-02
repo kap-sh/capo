@@ -26,7 +26,7 @@ CredentialsProvider: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CredentialsProvider) -> dict:
+def _serialize_json(value: CredentialsProvider) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CredentialsProvider: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_json(value: CredentialsProvider) -> dict:
         import capo_license_manager_user_subscriptions.types.secrets_manager_credentials_provider
 
         return {
-            "SecretsManagerCredentialsProvider": capo_license_manager_user_subscriptions.types.secrets_manager_credentials_provider.serialize_json(
+            "SecretsManagerCredentialsProvider": capo_license_manager_user_subscriptions.types.secrets_manager_credentials_provider._serialize_json(
                 value["SecretsManagerCredentialsProvider"]
             )
         }
@@ -43,12 +43,12 @@ def serialize_json(value: CredentialsProvider) -> dict:
         raise SerializationError("CredentialsProvider: no variant present")
 
 
-def deserialize_json(data: dict) -> CredentialsProvider:
+def _deserialize_json(data: dict) -> CredentialsProvider:
     if data.get("SecretsManagerCredentialsProvider") is not None:
         import capo_license_manager_user_subscriptions.types.secrets_manager_credentials_provider
 
         return {
-            "SecretsManagerCredentialsProvider": capo_license_manager_user_subscriptions.types.secrets_manager_credentials_provider.deserialize_json(
+            "SecretsManagerCredentialsProvider": capo_license_manager_user_subscriptions.types.secrets_manager_credentials_provider._deserialize_json(
                 data["SecretsManagerCredentialsProvider"]
             )
         }

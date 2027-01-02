@@ -11,9 +11,9 @@ MaxStringList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MaxStringList) -> list:
+def _serialize_json(value: MaxStringList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> MaxStringList:
+def _deserialize_json(data: list) -> MaxStringList:
     return [item for item in data if item is not None]

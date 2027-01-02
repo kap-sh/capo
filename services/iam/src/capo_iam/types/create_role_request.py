@@ -41,7 +41,7 @@ class CreateRoleRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateRoleRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -74,6 +74,6 @@ def serialize_query(
     if "tags" in value:
         import capo_iam.types.tag_list_type
 
-        capo_iam.types.tag_list_type.serialize_query(
+        capo_iam.types.tag_list_type._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )

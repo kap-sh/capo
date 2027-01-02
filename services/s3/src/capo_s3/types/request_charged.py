@@ -9,17 +9,17 @@ RequestCharged: TypeAlias = Literal["requester",]
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: RequestCharged) -> str:
+def _to_xml_text(value: RequestCharged) -> str:
     return value
 
 
-def from_xml_text(text: str) -> RequestCharged:
+def _from_xml_text(text: str) -> RequestCharged:
     return cast(RequestCharged, text)
 
 
-def serialize_xml(value: RequestCharged, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: RequestCharged, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> RequestCharged:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> RequestCharged:
+    return _from_xml_text(el.text or "")

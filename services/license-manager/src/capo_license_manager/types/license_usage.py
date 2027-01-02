@@ -16,13 +16,13 @@ class LicenseUsage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LicenseUsage:
+def _deserialize_aws_json_1_1(data: dict) -> LicenseUsage:
     out: LicenseUsage = {}  # type: ignore[typeddict-item]
     if data.get("EntitlementUsages") is not None:
         import capo_license_manager.types.entitlement_usage_list
 
         out["entitlement_usages"] = (
-            capo_license_manager.types.entitlement_usage_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.entitlement_usage_list._deserialize_aws_json_1_1(
                 data["EntitlementUsages"]
             )
         )

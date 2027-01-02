@@ -11,13 +11,13 @@ RegexPatternSetUpdates: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegexPatternSetUpdates) -> list:
+def _serialize_aws_json_1_1(value: RegexPatternSetUpdates) -> list:
     import capo_waf_regional.types.regex_pattern_set_update
 
     out: list = []
     for item in value:
         out.append(
-            capo_waf_regional.types.regex_pattern_set_update.serialize_aws_json_1_1(
+            capo_waf_regional.types.regex_pattern_set_update._serialize_aws_json_1_1(
                 item
             )
         )

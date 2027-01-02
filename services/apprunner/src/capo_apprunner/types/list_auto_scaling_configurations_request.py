@@ -25,7 +25,7 @@ class ListAutoScalingConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAutoScalingConfigurationsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListAutoScalingConfigurationsRequest) -> dict:
     out: dict = {}
     if "auto_scaling_configuration_name" in value:
         out["AutoScalingConfigurationName"] = value["auto_scaling_configuration_name"]

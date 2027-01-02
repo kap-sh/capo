@@ -27,7 +27,7 @@ class UpdateDictionaryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDictionaryRequest) -> dict:
+def _serialize_json(value: UpdateDictionaryRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -35,7 +35,7 @@ def serialize_json(value: UpdateDictionaryRequest) -> dict:
         import capo_elementalinference.types.dictionary_language
 
         out["language"] = (
-            capo_elementalinference.types.dictionary_language.serialize_json(
+            capo_elementalinference.types.dictionary_language._serialize_json(
                 value["language"]
             )
         )

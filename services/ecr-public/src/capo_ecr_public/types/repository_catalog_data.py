@@ -51,7 +51,7 @@ class RepositoryCatalogData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RepositoryCatalogData:
+def _deserialize_aws_json_1_1(data: dict) -> RepositoryCatalogData:
     out: RepositoryCatalogData = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:
         out["description"] = data["description"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> RepositoryCatalogData:
         import capo_ecr_public.types.architecture_list
 
         out["architectures"] = (
-            capo_ecr_public.types.architecture_list.deserialize_aws_json_1_1(
+            capo_ecr_public.types.architecture_list._deserialize_aws_json_1_1(
                 data["architectures"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> RepositoryCatalogData:
         import capo_ecr_public.types.operating_system_list
 
         out["operating_systems"] = (
-            capo_ecr_public.types.operating_system_list.deserialize_aws_json_1_1(
+            capo_ecr_public.types.operating_system_list._deserialize_aws_json_1_1(
                 data["operatingSystems"]
             )
         )
@@ -83,21 +83,21 @@ def deserialize_aws_json_1_1(data: dict) -> RepositoryCatalogData:
         import capo_ecr_public.types.category_list
 
         out["categories"] = (
-            capo_ecr_public.types.category_list.deserialize_aws_json_1_1(
+            capo_ecr_public.types.category_list._deserialize_aws_json_1_1(
                 data["categories"]
             )
         )
     if data.get("badges") is not None:
         import capo_ecr_public.types.badge_list
 
-        out["badges"] = capo_ecr_public.types.badge_list.deserialize_aws_json_1_1(
+        out["badges"] = capo_ecr_public.types.badge_list._deserialize_aws_json_1_1(
             data["badges"]
         )
     if data.get("artifactTypes") is not None:
         import capo_ecr_public.types.repository_artifact_type_list
 
         out["artifact_types"] = (
-            capo_ecr_public.types.repository_artifact_type_list.deserialize_aws_json_1_1(
+            capo_ecr_public.types.repository_artifact_type_list._deserialize_aws_json_1_1(
                 data["artifactTypes"]
             )
         )

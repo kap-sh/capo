@@ -17,12 +17,12 @@ class AwsBackupBackupPlanAdvancedBackupSettingsDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsBackupBackupPlanAdvancedBackupSettingsDetails) -> dict:
+def _serialize_json(value: AwsBackupBackupPlanAdvancedBackupSettingsDetails) -> dict:
     out: dict = {}
     if "backup_options" in value:
         import capo_securityhub.types.field_map
 
-        out["BackupOptions"] = capo_securityhub.types.field_map.serialize_json(
+        out["BackupOptions"] = capo_securityhub.types.field_map._serialize_json(
             value["backup_options"]
         )
     if "resource_type" in value:
@@ -30,12 +30,12 @@ def serialize_json(value: AwsBackupBackupPlanAdvancedBackupSettingsDetails) -> d
     return out
 
 
-def deserialize_json(data: dict) -> AwsBackupBackupPlanAdvancedBackupSettingsDetails:
+def _deserialize_json(data: dict) -> AwsBackupBackupPlanAdvancedBackupSettingsDetails:
     out: AwsBackupBackupPlanAdvancedBackupSettingsDetails = {}  # type: ignore[typeddict-item]
     if data.get("BackupOptions") is not None:
         import capo_securityhub.types.field_map
 
-        out["backup_options"] = capo_securityhub.types.field_map.deserialize_json(
+        out["backup_options"] = capo_securityhub.types.field_map._deserialize_json(
             data["BackupOptions"]
         )
     if data.get("ResourceType") is not None:

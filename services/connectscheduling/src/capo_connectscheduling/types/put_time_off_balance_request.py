@@ -25,11 +25,11 @@ class PutTimeOffBalanceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutTimeOffBalanceRequest) -> dict:
+def _serialize_json(value: PutTimeOffBalanceRequest) -> dict:
     out: dict = {}
     import capo_connectscheduling.types.duration
 
-    out["Balance"] = capo_connectscheduling.types.duration.serialize_json(
+    out["Balance"] = capo_connectscheduling.types.duration._serialize_json(
         value["balance"]
     )
     return out

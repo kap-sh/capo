@@ -22,19 +22,19 @@ class UpdateCertificateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateCertificateRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateCertificateRequest) -> dict:
     out: dict = {}
     out["CertificateId"] = value["certificate_id"]
     if "active_date" in value:
         import capo_transfer.types.cert_date
 
-        out["ActiveDate"] = capo_transfer.types.cert_date.serialize_aws_json_1_1(
+        out["ActiveDate"] = capo_transfer.types.cert_date._serialize_aws_json_1_1(
             value["active_date"]
         )
     if "inactive_date" in value:
         import capo_transfer.types.cert_date
 
-        out["InactiveDate"] = capo_transfer.types.cert_date.serialize_aws_json_1_1(
+        out["InactiveDate"] = capo_transfer.types.cert_date._serialize_aws_json_1_1(
             value["inactive_date"]
         )
     if "description" in value:

@@ -17,7 +17,7 @@ class ListAssociationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAssociationsOutput:
+def _deserialize_json(data: dict) -> ListAssociationsOutput:
     out: ListAssociationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> ListAssociationsOutput:
         import capo_devops_agent.types.associations_list
 
         out["associations"] = (
-            capo_devops_agent.types.associations_list.deserialize_json(
+            capo_devops_agent.types.associations_list._deserialize_json(
                 data["associations"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListAssociationsOutput:
     return out
 
 
-def redact_sensitive(value: ListAssociationsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListAssociationsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "associations" in value:
         import capo_devops_agent.types.associations_list
 
         out["associations"] = (
-            capo_devops_agent.types.associations_list.redact_sensitive(
+            capo_devops_agent.types.associations_list._redact_sensitive(
                 value["associations"]
             )
         )

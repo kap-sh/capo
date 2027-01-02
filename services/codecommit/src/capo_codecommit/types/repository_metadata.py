@@ -48,7 +48,7 @@ class RepositoryMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RepositoryMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> RepositoryMetadata:
     out: RepositoryMetadata = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> RepositoryMetadata:
         import capo_codecommit.types.last_modified_date
 
         out["last_modified_date"] = (
-            capo_codecommit.types.last_modified_date.deserialize_aws_json_1_1(
+            capo_codecommit.types.last_modified_date._deserialize_aws_json_1_1(
                 data["lastModifiedDate"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> RepositoryMetadata:
         import capo_codecommit.types.creation_date
 
         out["creation_date"] = (
-            capo_codecommit.types.creation_date.deserialize_aws_json_1_1(
+            capo_codecommit.types.creation_date._deserialize_aws_json_1_1(
                 data["creationDate"]
             )
         )

@@ -17,12 +17,12 @@ class DnsSetupRecordsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DnsSetupRecordsResult:
+def _deserialize_json(data: dict) -> DnsSetupRecordsResult:
     out: DnsSetupRecordsResult = {}  # type: ignore[typeddict-item]
     if data.get("Outcome") is not None:
         import capo_sesv2.types.dns_setup_records_outcome
 
-        out["outcome"] = capo_sesv2.types.dns_setup_records_outcome.deserialize_json(
+        out["outcome"] = capo_sesv2.types.dns_setup_records_outcome._deserialize_json(
             data["Outcome"]
         )
     else:
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> DnsSetupRecordsResult:
     if data.get("Reason") is not None:
         import capo_sesv2.types.dns_setup_skip_reason
 
-        out["reason"] = capo_sesv2.types.dns_setup_skip_reason.deserialize_json(
+        out["reason"] = capo_sesv2.types.dns_setup_skip_reason._deserialize_json(
             data["Reason"]
         )
     return out

@@ -13,18 +13,18 @@ NetworkInterfaceIpv6AddressesList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NetworkInterfaceIpv6AddressesList:
+def _deserialize_ec2_query(el: Element) -> NetworkInterfaceIpv6AddressesList:
     import capo_ec2.types.network_interface_ipv6_address
 
     out: NetworkInterfaceIpv6AddressesList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.network_interface_ipv6_address.deserialize_ec2_query(child)
+            capo_ec2.types.network_interface_ipv6_address._deserialize_ec2_query(child)
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> NetworkInterfaceIpv6AddressesList:
     import capo_ec2.types.network_interface_ipv6_address
@@ -32,6 +32,6 @@ def deserialize_ec2_query_flat(
     out: NetworkInterfaceIpv6AddressesList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.network_interface_ipv6_address.deserialize_ec2_query(child)
+            capo_ec2.types.network_interface_ipv6_address._deserialize_ec2_query(child)
         )
     return out

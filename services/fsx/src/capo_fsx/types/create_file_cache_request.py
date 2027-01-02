@@ -54,14 +54,14 @@ class CreateFileCacheRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateFileCacheRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateFileCacheRequest) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     if "file_cache_type" in value:
         import capo_fsx.types.file_cache_type
 
-        out["FileCacheType"] = capo_fsx.types.file_cache_type.serialize_aws_json_1_1(
+        out["FileCacheType"] = capo_fsx.types.file_cache_type._serialize_aws_json_1_1(
             value["file_cache_type"]
         )
     if "file_cache_type_version" in value:
@@ -71,21 +71,21 @@ def serialize_aws_json_1_1(value: CreateFileCacheRequest) -> dict:
     if "subnet_ids" in value:
         import capo_fsx.types.subnet_ids
 
-        out["SubnetIds"] = capo_fsx.types.subnet_ids.serialize_aws_json_1_1(
+        out["SubnetIds"] = capo_fsx.types.subnet_ids._serialize_aws_json_1_1(
             value["subnet_ids"]
         )
     if "security_group_ids" in value:
         import capo_fsx.types.security_group_ids
 
         out["SecurityGroupIds"] = (
-            capo_fsx.types.security_group_ids.serialize_aws_json_1_1(
+            capo_fsx.types.security_group_ids._serialize_aws_json_1_1(
                 value["security_group_ids"]
             )
         )
     if "tags" in value:
         import capo_fsx.types.tags
 
-        out["Tags"] = capo_fsx.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_fsx.types.tags._serialize_aws_json_1_1(value["tags"])
     if "copy_tags_to_data_repository_associations" in value:
         out["CopyTagsToDataRepositoryAssociations"] = value[
             "copy_tags_to_data_repository_associations"
@@ -96,7 +96,7 @@ def serialize_aws_json_1_1(value: CreateFileCacheRequest) -> dict:
         import capo_fsx.types.create_file_cache_lustre_configuration
 
         out["LustreConfiguration"] = (
-            capo_fsx.types.create_file_cache_lustre_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.create_file_cache_lustre_configuration._serialize_aws_json_1_1(
                 value["lustre_configuration"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_aws_json_1_1(value: CreateFileCacheRequest) -> dict:
         import capo_fsx.types.create_file_cache_data_repository_associations
 
         out["DataRepositoryAssociations"] = (
-            capo_fsx.types.create_file_cache_data_repository_associations.serialize_aws_json_1_1(
+            capo_fsx.types.create_file_cache_data_repository_associations._serialize_aws_json_1_1(
                 value["data_repository_associations"]
             )
         )

@@ -22,7 +22,7 @@ class CreateContactFlowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateContactFlowResponse:
+def _deserialize_json(data: dict) -> CreateContactFlowResponse:
     out: CreateContactFlowResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContactFlowId") is not None:
         out["contact_flow_id"] = data["ContactFlowId"]

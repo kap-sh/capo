@@ -19,12 +19,12 @@ class VPCDerivedInfoStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VPCDerivedInfoStatus:
+def _deserialize_json(data: dict) -> VPCDerivedInfoStatus:
     out: VPCDerivedInfoStatus = {}  # type: ignore[typeddict-item]
     if data.get("Options") is not None:
         import capo_opensearch.types.vpc_derived_info
 
-        out["options"] = capo_opensearch.types.vpc_derived_info.deserialize_json(
+        out["options"] = capo_opensearch.types.vpc_derived_info._deserialize_json(
             data["Options"]
         )
     else:
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> VPCDerivedInfoStatus:
     if data.get("Status") is not None:
         import capo_opensearch.types.option_status
 
-        out["status"] = capo_opensearch.types.option_status.deserialize_json(
+        out["status"] = capo_opensearch.types.option_status._deserialize_json(
             data["Status"]
         )
     else:

@@ -28,7 +28,7 @@ class AutomaticTapeCreationRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutomaticTapeCreationRule) -> dict:
+def _serialize_aws_json_1_1(value: AutomaticTapeCreationRule) -> dict:
     out: dict = {}
     out["TapeBarcodePrefix"] = value["tape_barcode_prefix"]
     out["PoolId"] = value["pool_id"]
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: AutomaticTapeCreationRule) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AutomaticTapeCreationRule:
+def _deserialize_aws_json_1_1(data: dict) -> AutomaticTapeCreationRule:
     out: AutomaticTapeCreationRule = {}  # type: ignore[typeddict-item]
     if data.get("TapeBarcodePrefix") is not None:
         out["tape_barcode_prefix"] = data["TapeBarcodePrefix"]

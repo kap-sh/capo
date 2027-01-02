@@ -16,6 +16,6 @@ class ListIdMappingWorkflowsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIdMappingWorkflowsInput) -> dict:
+def _serialize_json(value: ListIdMappingWorkflowsInput) -> dict:
     out: dict = {}
     return out

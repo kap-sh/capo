@@ -10,5 +10,5 @@ SbomValidationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SbomValidationStatus:
+def _deserialize_json(data: str) -> SbomValidationStatus:
     return cast(SbomValidationStatus, data)

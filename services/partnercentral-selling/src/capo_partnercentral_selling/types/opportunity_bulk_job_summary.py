@@ -44,7 +44,7 @@ class OpportunityBulkJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> OpportunityBulkJobSummary:
+def _deserialize_aws_json_1_0(data: dict) -> OpportunityBulkJobSummary:
     out: OpportunityBulkJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> OpportunityBulkJobSummary:
         import capo_partnercentral_selling.types.bulk_job_status
 
         out["status"] = (
-            capo_partnercentral_selling.types.bulk_job_status.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.bulk_job_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> OpportunityBulkJobSummary:
         import capo_partnercentral_selling.types.date_time
 
         out["created_at"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_0(data: dict) -> OpportunityBulkJobSummary:
         import capo_partnercentral_selling.types.date_time
 
         out["started_at"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["StartedAt"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_0(data: dict) -> OpportunityBulkJobSummary:
         import capo_partnercentral_selling.types.date_time
 
         out["completed_at"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["CompletedAt"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_0(data: dict) -> OpportunityBulkJobSummary:
         import capo_partnercentral_selling.types.bulk_operation_type
 
         out["operation_type"] = (
-            capo_partnercentral_selling.types.bulk_operation_type.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.bulk_operation_type._deserialize_aws_json_1_0(
                 data["OperationType"]
             )
         )

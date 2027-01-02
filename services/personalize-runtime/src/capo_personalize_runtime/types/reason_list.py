@@ -9,5 +9,5 @@ ReasonList: TypeAlias = list["capo_personalize_runtime.types.reason.Reason"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ReasonList:
+def _deserialize_json(data: list) -> ReasonList:
     return [item for item in data if item is not None]

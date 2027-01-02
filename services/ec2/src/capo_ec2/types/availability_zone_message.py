@@ -16,7 +16,7 @@ class AvailabilityZoneMessage(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AvailabilityZoneMessage:
+def _deserialize_ec2_query(el: Element) -> AvailabilityZoneMessage:
     out: AvailabilityZoneMessage = {}  # type: ignore[typeddict-item]
     child_message = el.find("message")
     if child_message is not None:

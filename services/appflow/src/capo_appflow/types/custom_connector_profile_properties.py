@@ -20,32 +20,32 @@ class CustomConnectorProfileProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomConnectorProfileProperties) -> dict:
+def _serialize_json(value: CustomConnectorProfileProperties) -> dict:
     out: dict = {}
     if "profile_properties" in value:
         import capo_appflow.types.profile_properties_map
 
         out["profileProperties"] = (
-            capo_appflow.types.profile_properties_map.serialize_json(
+            capo_appflow.types.profile_properties_map._serialize_json(
                 value["profile_properties"]
             )
         )
     if "o_auth2_properties" in value:
         import capo_appflow.types.o_auth2_properties
 
-        out["oAuth2Properties"] = capo_appflow.types.o_auth2_properties.serialize_json(
+        out["oAuth2Properties"] = capo_appflow.types.o_auth2_properties._serialize_json(
             value["o_auth2_properties"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CustomConnectorProfileProperties:
+def _deserialize_json(data: dict) -> CustomConnectorProfileProperties:
     out: CustomConnectorProfileProperties = {}  # type: ignore[typeddict-item]
     if data.get("profileProperties") is not None:
         import capo_appflow.types.profile_properties_map
 
         out["profile_properties"] = (
-            capo_appflow.types.profile_properties_map.deserialize_json(
+            capo_appflow.types.profile_properties_map._deserialize_json(
                 data["profileProperties"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> CustomConnectorProfileProperties:
         import capo_appflow.types.o_auth2_properties
 
         out["o_auth2_properties"] = (
-            capo_appflow.types.o_auth2_properties.deserialize_json(
+            capo_appflow.types.o_auth2_properties._deserialize_json(
                 data["oAuth2Properties"]
             )
         )

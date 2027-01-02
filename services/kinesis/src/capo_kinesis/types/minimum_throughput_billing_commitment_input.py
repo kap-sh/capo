@@ -14,12 +14,12 @@ class MinimumThroughputBillingCommitmentInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MinimumThroughputBillingCommitmentInput) -> dict:
+def _serialize_aws_json_1_1(value: MinimumThroughputBillingCommitmentInput) -> dict:
     out: dict = {}
     import capo_kinesis.types.minimum_throughput_billing_commitment_input_status
 
     out["Status"] = (
-        capo_kinesis.types.minimum_throughput_billing_commitment_input_status.serialize_aws_json_1_1(
+        capo_kinesis.types.minimum_throughput_billing_commitment_input_status._serialize_aws_json_1_1(
             value["status"]
         )
     )

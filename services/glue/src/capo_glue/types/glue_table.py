@@ -25,7 +25,7 @@ class GlueTable(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GlueTable) -> dict:
+def _serialize_aws_json_1_1(value: GlueTable) -> dict:
     out: dict = {}
     out["DatabaseName"] = value["database_name"]
     out["TableName"] = value["table_name"]
@@ -37,14 +37,14 @@ def serialize_aws_json_1_1(value: GlueTable) -> dict:
         import capo_glue.types.glue_table_additional_options
 
         out["AdditionalOptions"] = (
-            capo_glue.types.glue_table_additional_options.serialize_aws_json_1_1(
+            capo_glue.types.glue_table_additional_options._serialize_aws_json_1_1(
                 value["additional_options"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GlueTable:
+def _deserialize_aws_json_1_1(data: dict) -> GlueTable:
     out: GlueTable = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseName") is not None:
         out["database_name"] = data["DatabaseName"]
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> GlueTable:
         import capo_glue.types.glue_table_additional_options
 
         out["additional_options"] = (
-            capo_glue.types.glue_table_additional_options.deserialize_aws_json_1_1(
+            capo_glue.types.glue_table_additional_options._deserialize_aws_json_1_1(
                 data["AdditionalOptions"]
             )
         )

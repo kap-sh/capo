@@ -11,7 +11,7 @@ ClientAuthenticationSettingsInfo: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ClientAuthenticationSettingsInfo:
+def _deserialize_aws_json_1_1(data: list) -> ClientAuthenticationSettingsInfo:
     import capo_directory_service.types.client_authentication_setting_info
 
     out: ClientAuthenticationSettingsInfo = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ClientAuthenticationSettingsInfo:
         if item is None:
             continue
         out.append(
-            capo_directory_service.types.client_authentication_setting_info.deserialize_aws_json_1_1(
+            capo_directory_service.types.client_authentication_setting_info._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> ClientAuthenticationSettingsInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ClientAuthenticationSettingsInfo:
+def _deserialize_cbor(data: list) -> ClientAuthenticationSettingsInfo:
     import capo_directory_service.types.client_authentication_setting_info
 
     out: ClientAuthenticationSettingsInfo = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> ClientAuthenticationSettingsInfo:
         if item is None:
             continue
         out.append(
-            capo_directory_service.types.client_authentication_setting_info.deserialize_cbor(
+            capo_directory_service.types.client_authentication_setting_info._deserialize_cbor(
                 item
             )
         )

@@ -14,7 +14,7 @@ class CreateAutomationRuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAutomationRuleResponse:
+def _deserialize_json(data: dict) -> CreateAutomationRuleResponse:
     out: CreateAutomationRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("RuleArn") is not None:
         out["rule_arn"] = data["RuleArn"]

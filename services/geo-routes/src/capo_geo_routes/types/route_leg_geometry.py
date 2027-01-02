@@ -17,12 +17,12 @@ class RouteLegGeometry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteLegGeometry:
+def _deserialize_json(data: dict) -> RouteLegGeometry:
     out: RouteLegGeometry = {}  # type: ignore[typeddict-item]
     if data.get("LineString") is not None:
         import capo_geo_routes.types.line_string
 
-        out["line_string"] = capo_geo_routes.types.line_string.deserialize_json(
+        out["line_string"] = capo_geo_routes.types.line_string._deserialize_json(
             data["LineString"]
         )
     if data.get("Polyline") is not None:
@@ -30,12 +30,12 @@ def deserialize_json(data: dict) -> RouteLegGeometry:
     return out
 
 
-def redact_sensitive(value: RouteLegGeometry) -> dict[str, Any]:
+def _redact_sensitive(value: RouteLegGeometry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "line_string" in value:
         import capo_geo_routes.types.line_string
 
-        out["line_string"] = capo_geo_routes.types.line_string.redact_sensitive(
+        out["line_string"] = capo_geo_routes.types.line_string._redact_sensitive(
             value["line_string"]
         )
     if "polyline" in value:

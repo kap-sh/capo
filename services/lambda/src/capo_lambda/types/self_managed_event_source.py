@@ -14,23 +14,23 @@ class SelfManagedEventSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelfManagedEventSource) -> dict:
+def _serialize_json(value: SelfManagedEventSource) -> dict:
     out: dict = {}
     if "endpoints" in value:
         import capo_lambda.types.endpoints
 
-        out["Endpoints"] = capo_lambda.types.endpoints.serialize_json(
+        out["Endpoints"] = capo_lambda.types.endpoints._serialize_json(
             value["endpoints"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SelfManagedEventSource:
+def _deserialize_json(data: dict) -> SelfManagedEventSource:
     out: SelfManagedEventSource = {}  # type: ignore[typeddict-item]
     if data.get("Endpoints") is not None:
         import capo_lambda.types.endpoints
 
-        out["endpoints"] = capo_lambda.types.endpoints.deserialize_json(
+        out["endpoints"] = capo_lambda.types.endpoints._deserialize_json(
             data["Endpoints"]
         )
     return out

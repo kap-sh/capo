@@ -9,9 +9,9 @@ CompressionMethod: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompressionMethod) -> str:
+def _serialize_json(value: CompressionMethod) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CompressionMethod:
+def _deserialize_json(data: str) -> CompressionMethod:
     return cast(CompressionMethod, data)

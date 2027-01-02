@@ -95,40 +95,40 @@ class JobMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> JobMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> JobMetadata:
     out: JobMetadata = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
     if data.get("JobState") is not None:
         import capo_snowball.types.job_state
 
-        out["job_state"] = capo_snowball.types.job_state.deserialize_aws_json_1_1(
+        out["job_state"] = capo_snowball.types.job_state._deserialize_aws_json_1_1(
             data["JobState"]
         )
     if data.get("JobType") is not None:
         import capo_snowball.types.job_type
 
-        out["job_type"] = capo_snowball.types.job_type.deserialize_aws_json_1_1(
+        out["job_type"] = capo_snowball.types.job_type._deserialize_aws_json_1_1(
             data["JobType"]
         )
     if data.get("SnowballType") is not None:
         import capo_snowball.types.snowball_type
 
         out["snowball_type"] = (
-            capo_snowball.types.snowball_type.deserialize_aws_json_1_1(
+            capo_snowball.types.snowball_type._deserialize_aws_json_1_1(
                 data["SnowballType"]
             )
         )
     if data.get("CreationDate") is not None:
         import capo_snowball.types.timestamp
 
-        out["creation_date"] = capo_snowball.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_date"] = capo_snowball.types.timestamp._deserialize_aws_json_1_1(
             data["CreationDate"]
         )
     if data.get("Resources") is not None:
         import capo_snowball.types.job_resource
 
-        out["resources"] = capo_snowball.types.job_resource.deserialize_aws_json_1_1(
+        out["resources"] = capo_snowball.types.job_resource._deserialize_aws_json_1_1(
             data["Resources"]
         )
     if data.get("Description") is not None:
@@ -143,7 +143,7 @@ def deserialize_aws_json_1_1(data: dict) -> JobMetadata:
         import capo_snowball.types.shipping_details
 
         out["shipping_details"] = (
-            capo_snowball.types.shipping_details.deserialize_aws_json_1_1(
+            capo_snowball.types.shipping_details._deserialize_aws_json_1_1(
                 data["ShippingDetails"]
             )
         )
@@ -151,28 +151,30 @@ def deserialize_aws_json_1_1(data: dict) -> JobMetadata:
         import capo_snowball.types.snowball_capacity
 
         out["snowball_capacity_preference"] = (
-            capo_snowball.types.snowball_capacity.deserialize_aws_json_1_1(
+            capo_snowball.types.snowball_capacity._deserialize_aws_json_1_1(
                 data["SnowballCapacityPreference"]
             )
         )
     if data.get("Notification") is not None:
         import capo_snowball.types.notification
 
-        out["notification"] = capo_snowball.types.notification.deserialize_aws_json_1_1(
-            data["Notification"]
+        out["notification"] = (
+            capo_snowball.types.notification._deserialize_aws_json_1_1(
+                data["Notification"]
+            )
         )
     if data.get("DataTransferProgress") is not None:
         import capo_snowball.types.data_transfer
 
         out["data_transfer_progress"] = (
-            capo_snowball.types.data_transfer.deserialize_aws_json_1_1(
+            capo_snowball.types.data_transfer._deserialize_aws_json_1_1(
                 data["DataTransferProgress"]
             )
         )
     if data.get("JobLogInfo") is not None:
         import capo_snowball.types.job_logs
 
-        out["job_log_info"] = capo_snowball.types.job_logs.deserialize_aws_json_1_1(
+        out["job_log_info"] = capo_snowball.types.job_logs._deserialize_aws_json_1_1(
             data["JobLogInfo"]
         )
     if data.get("ClusterId") is not None:
@@ -183,7 +185,7 @@ def deserialize_aws_json_1_1(data: dict) -> JobMetadata:
         import capo_snowball.types.tax_documents
 
         out["tax_documents"] = (
-            capo_snowball.types.tax_documents.deserialize_aws_json_1_1(
+            capo_snowball.types.tax_documents._deserialize_aws_json_1_1(
                 data["TaxDocuments"]
             )
         )
@@ -191,7 +193,7 @@ def deserialize_aws_json_1_1(data: dict) -> JobMetadata:
         import capo_snowball.types.device_configuration
 
         out["device_configuration"] = (
-            capo_snowball.types.device_configuration.deserialize_aws_json_1_1(
+            capo_snowball.types.device_configuration._deserialize_aws_json_1_1(
                 data["DeviceConfiguration"]
             )
         )
@@ -199,7 +201,7 @@ def deserialize_aws_json_1_1(data: dict) -> JobMetadata:
         import capo_snowball.types.remote_management
 
         out["remote_management"] = (
-            capo_snowball.types.remote_management.deserialize_aws_json_1_1(
+            capo_snowball.types.remote_management._deserialize_aws_json_1_1(
                 data["RemoteManagement"]
             )
         )
@@ -209,21 +211,23 @@ def deserialize_aws_json_1_1(data: dict) -> JobMetadata:
         import capo_snowball.types.on_device_service_configuration
 
         out["on_device_service_configuration"] = (
-            capo_snowball.types.on_device_service_configuration.deserialize_aws_json_1_1(
+            capo_snowball.types.on_device_service_configuration._deserialize_aws_json_1_1(
                 data["OnDeviceServiceConfiguration"]
             )
         )
     if data.get("ImpactLevel") is not None:
         import capo_snowball.types.impact_level
 
-        out["impact_level"] = capo_snowball.types.impact_level.deserialize_aws_json_1_1(
-            data["ImpactLevel"]
+        out["impact_level"] = (
+            capo_snowball.types.impact_level._deserialize_aws_json_1_1(
+                data["ImpactLevel"]
+            )
         )
     if data.get("PickupDetails") is not None:
         import capo_snowball.types.pickup_details
 
         out["pickup_details"] = (
-            capo_snowball.types.pickup_details.deserialize_aws_json_1_1(
+            capo_snowball.types.pickup_details._deserialize_aws_json_1_1(
                 data["PickupDetails"]
             )
         )
@@ -233,36 +237,38 @@ def deserialize_aws_json_1_1(data: dict) -> JobMetadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> JobMetadata:
+def _deserialize_cbor(data: dict) -> JobMetadata:
     out: JobMetadata = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
     if data.get("JobState") is not None:
         import capo_snowball.types.job_state
 
-        out["job_state"] = capo_snowball.types.job_state.deserialize_cbor(
+        out["job_state"] = capo_snowball.types.job_state._deserialize_cbor(
             data["JobState"]
         )
     if data.get("JobType") is not None:
         import capo_snowball.types.job_type
 
-        out["job_type"] = capo_snowball.types.job_type.deserialize_cbor(data["JobType"])
+        out["job_type"] = capo_snowball.types.job_type._deserialize_cbor(
+            data["JobType"]
+        )
     if data.get("SnowballType") is not None:
         import capo_snowball.types.snowball_type
 
-        out["snowball_type"] = capo_snowball.types.snowball_type.deserialize_cbor(
+        out["snowball_type"] = capo_snowball.types.snowball_type._deserialize_cbor(
             data["SnowballType"]
         )
     if data.get("CreationDate") is not None:
         import capo_snowball.types.timestamp
 
-        out["creation_date"] = capo_snowball.types.timestamp.deserialize_cbor(
+        out["creation_date"] = capo_snowball.types.timestamp._deserialize_cbor(
             data["CreationDate"]
         )
     if data.get("Resources") is not None:
         import capo_snowball.types.job_resource
 
-        out["resources"] = capo_snowball.types.job_resource.deserialize_cbor(
+        out["resources"] = capo_snowball.types.job_resource._deserialize_cbor(
             data["Resources"]
         )
     if data.get("Description") is not None:
@@ -276,35 +282,37 @@ def deserialize_cbor(data: dict) -> JobMetadata:
     if data.get("ShippingDetails") is not None:
         import capo_snowball.types.shipping_details
 
-        out["shipping_details"] = capo_snowball.types.shipping_details.deserialize_cbor(
-            data["ShippingDetails"]
+        out["shipping_details"] = (
+            capo_snowball.types.shipping_details._deserialize_cbor(
+                data["ShippingDetails"]
+            )
         )
     if data.get("SnowballCapacityPreference") is not None:
         import capo_snowball.types.snowball_capacity
 
         out["snowball_capacity_preference"] = (
-            capo_snowball.types.snowball_capacity.deserialize_cbor(
+            capo_snowball.types.snowball_capacity._deserialize_cbor(
                 data["SnowballCapacityPreference"]
             )
         )
     if data.get("Notification") is not None:
         import capo_snowball.types.notification
 
-        out["notification"] = capo_snowball.types.notification.deserialize_cbor(
+        out["notification"] = capo_snowball.types.notification._deserialize_cbor(
             data["Notification"]
         )
     if data.get("DataTransferProgress") is not None:
         import capo_snowball.types.data_transfer
 
         out["data_transfer_progress"] = (
-            capo_snowball.types.data_transfer.deserialize_cbor(
+            capo_snowball.types.data_transfer._deserialize_cbor(
                 data["DataTransferProgress"]
             )
         )
     if data.get("JobLogInfo") is not None:
         import capo_snowball.types.job_logs
 
-        out["job_log_info"] = capo_snowball.types.job_logs.deserialize_cbor(
+        out["job_log_info"] = capo_snowball.types.job_logs._deserialize_cbor(
             data["JobLogInfo"]
         )
     if data.get("ClusterId") is not None:
@@ -314,14 +322,14 @@ def deserialize_cbor(data: dict) -> JobMetadata:
     if data.get("TaxDocuments") is not None:
         import capo_snowball.types.tax_documents
 
-        out["tax_documents"] = capo_snowball.types.tax_documents.deserialize_cbor(
+        out["tax_documents"] = capo_snowball.types.tax_documents._deserialize_cbor(
             data["TaxDocuments"]
         )
     if data.get("DeviceConfiguration") is not None:
         import capo_snowball.types.device_configuration
 
         out["device_configuration"] = (
-            capo_snowball.types.device_configuration.deserialize_cbor(
+            capo_snowball.types.device_configuration._deserialize_cbor(
                 data["DeviceConfiguration"]
             )
         )
@@ -329,7 +337,7 @@ def deserialize_cbor(data: dict) -> JobMetadata:
         import capo_snowball.types.remote_management
 
         out["remote_management"] = (
-            capo_snowball.types.remote_management.deserialize_cbor(
+            capo_snowball.types.remote_management._deserialize_cbor(
                 data["RemoteManagement"]
             )
         )
@@ -339,20 +347,20 @@ def deserialize_cbor(data: dict) -> JobMetadata:
         import capo_snowball.types.on_device_service_configuration
 
         out["on_device_service_configuration"] = (
-            capo_snowball.types.on_device_service_configuration.deserialize_cbor(
+            capo_snowball.types.on_device_service_configuration._deserialize_cbor(
                 data["OnDeviceServiceConfiguration"]
             )
         )
     if data.get("ImpactLevel") is not None:
         import capo_snowball.types.impact_level
 
-        out["impact_level"] = capo_snowball.types.impact_level.deserialize_cbor(
+        out["impact_level"] = capo_snowball.types.impact_level._deserialize_cbor(
             data["ImpactLevel"]
         )
     if data.get("PickupDetails") is not None:
         import capo_snowball.types.pickup_details
 
-        out["pickup_details"] = capo_snowball.types.pickup_details.deserialize_cbor(
+        out["pickup_details"] = capo_snowball.types.pickup_details._deserialize_cbor(
             data["PickupDetails"]
         )
     if data.get("SnowballId") is not None:
@@ -360,12 +368,12 @@ def deserialize_cbor(data: dict) -> JobMetadata:
     return out
 
 
-def redact_sensitive(value: JobMetadata) -> dict[str, Any]:
+def _redact_sensitive(value: JobMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pickup_details" in value:
         import capo_snowball.types.pickup_details
 
-        out["pickup_details"] = capo_snowball.types.pickup_details.redact_sensitive(
+        out["pickup_details"] = capo_snowball.types.pickup_details._redact_sensitive(
             value["pickup_details"]
         )
     return out

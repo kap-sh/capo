@@ -497,7 +497,7 @@ class AsyncPinpointSMSVoiceV2Client:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncPinpointSMSVoiceV2ClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -581,7 +581,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateOriginationIdentity")
         )
         input_: capo_pinpoint_sms_voice_v2.types.associate_origination_identity_request.AssociateOriginationIdentityRequest = {
@@ -640,7 +640,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateProtectConfiguration")
         )
         input_: capo_pinpoint_sms_voice_v2.types.associate_protect_configuration_request.AssociateProtectConfigurationRequest = {
@@ -699,7 +699,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CarrierLookup")
         )
         input_: capo_pinpoint_sms_voice_v2.types.carrier_lookup_request.CarrierLookupRequest = {
@@ -758,7 +758,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConfigurationSet")
         )
         input_: capo_pinpoint_sms_voice_v2.types.create_configuration_set_request.CreateConfigurationSetRequest = {
@@ -835,7 +835,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEventDestination")
         )
         input_: capo_pinpoint_sms_voice_v2.types.create_event_destination_request.CreateEventDestinationRequest = {
@@ -928,7 +928,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateNotifyConfiguration")
         )
         input_: capo_pinpoint_sms_voice_v2.types.create_notify_configuration_request.CreateNotifyConfigurationRequest = {
@@ -1000,7 +1000,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateOptOutList")
         )
         input_: capo_pinpoint_sms_voice_v2.types.create_opt_out_list_request.CreateOptOutListRequest = {
@@ -1071,7 +1071,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePool")
         )
         input_: capo_pinpoint_sms_voice_v2.types.create_pool_request.CreatePoolRequest = {
@@ -1138,7 +1138,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProtectConfiguration")
         )
         input_: capo_pinpoint_sms_voice_v2.types.create_protect_configuration_request.CreateProtectConfigurationRequest = {}
@@ -1207,7 +1207,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRcsAgent")
         )
         input_: capo_pinpoint_sms_voice_v2.types.create_rcs_agent_request.CreateRcsAgentRequest = {}
@@ -1271,7 +1271,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRegistration")
         )
         input_: capo_pinpoint_sms_voice_v2.types.create_registration_request.CreateRegistrationRequest = {
@@ -1330,7 +1330,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRegistrationAssociation")
         )
         input_: capo_pinpoint_sms_voice_v2.types.create_registration_association_request.CreateRegistrationAssociationRequest = {
@@ -1394,7 +1394,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRegistrationAttachment")
         )
         input_: capo_pinpoint_sms_voice_v2.types.create_registration_attachment_request.CreateRegistrationAttachmentRequest = {}
@@ -1453,7 +1453,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRegistrationVersion")
         )
         input_: capo_pinpoint_sms_voice_v2.types.create_registration_version_request.CreateRegistrationVersionRequest = {
@@ -1515,7 +1515,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVerifiedDestinationNumber")
         )
         input_: capo_pinpoint_sms_voice_v2.types.create_verified_destination_number_request.CreateVerifiedDestinationNumberRequest = {
@@ -1566,7 +1566,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteAccountDefaultProtectConfiguration"),
         )
@@ -1615,7 +1615,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConfigurationSet")
         )
         input_: capo_pinpoint_sms_voice_v2.types.delete_configuration_set_request.DeleteConfigurationSetRequest = {
@@ -1665,7 +1665,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDefaultMessageType")
         )
         input_: capo_pinpoint_sms_voice_v2.types.delete_default_message_type_request.DeleteDefaultMessageTypeRequest = {
@@ -1715,7 +1715,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDefaultSenderId")
         )
         input_: capo_pinpoint_sms_voice_v2.types.delete_default_sender_id_request.DeleteDefaultSenderIdRequest = {
@@ -1767,7 +1767,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEventDestination")
         )
         input_: capo_pinpoint_sms_voice_v2.types.delete_event_destination_request.DeleteEventDestinationRequest = {
@@ -1821,7 +1821,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteKeyword")
         )
         input_: capo_pinpoint_sms_voice_v2.types.delete_keyword_request.DeleteKeywordRequest = {
@@ -1865,7 +1865,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMediaMessageSpendLimitOverride")
         )
         input_: capo_pinpoint_sms_voice_v2.types.delete_media_message_spend_limit_override_request.DeleteMediaMessageSpendLimitOverrideRequest = {}
@@ -1920,7 +1920,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNotifyConfiguration")
         )
         input_: capo_pinpoint_sms_voice_v2.types.delete_notify_configuration_request.DeleteNotifyConfigurationRequest = {
@@ -1969,7 +1969,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNotifyMessageSpendLimitOverride")
         )
         input_: capo_pinpoint_sms_voice_v2.types.delete_notify_message_spend_limit_override_request.DeleteNotifyMessageSpendLimitOverrideRequest = {}
@@ -2020,7 +2020,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOptedOutNumber")
         )
         input_: capo_pinpoint_sms_voice_v2.types.delete_opted_out_number_request.DeleteOptedOutNumberRequest = {
@@ -2072,7 +2072,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOptOutList")
         )
         input_: capo_pinpoint_sms_voice_v2.types.delete_opt_out_list_request.DeleteOptOutListRequest = {
@@ -2123,7 +2123,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePool")
         )
         input_: capo_pinpoint_sms_voice_v2.types.delete_pool_request.DeletePoolRequest = {
@@ -2174,7 +2174,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProtectConfiguration")
         )
         input_: capo_pinpoint_sms_voice_v2.types.delete_protect_configuration_request.DeleteProtectConfigurationRequest = {
@@ -2226,7 +2226,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteProtectConfigurationRuleSetNumberOverride"),
         )
@@ -2281,7 +2281,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRcsAgent")
         )
         input_: capo_pinpoint_sms_voice_v2.types.delete_rcs_agent_request.DeleteRcsAgentRequest = {
@@ -2324,7 +2324,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRcsMessageSpendLimitOverride")
         )
         input_: capo_pinpoint_sms_voice_v2.types.delete_rcs_message_spend_limit_override_request.DeleteRcsMessageSpendLimitOverrideRequest = {}
@@ -2373,7 +2373,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRegistration")
         )
         input_: capo_pinpoint_sms_voice_v2.types.delete_registration_request.DeleteRegistrationRequest = {
@@ -2424,7 +2424,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRegistrationAttachment")
         )
         input_: capo_pinpoint_sms_voice_v2.types.delete_registration_attachment_request.DeleteRegistrationAttachmentRequest = {
@@ -2477,7 +2477,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRegistrationFieldValue")
         )
         input_: capo_pinpoint_sms_voice_v2.types.delete_registration_field_value_request.DeleteRegistrationFieldValueRequest = {
@@ -2528,7 +2528,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_pinpoint_sms_voice_v2.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {
@@ -2571,7 +2571,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTextMessageSpendLimitOverride")
         )
         input_: capo_pinpoint_sms_voice_v2.types.delete_text_message_spend_limit_override_request.DeleteTextMessageSpendLimitOverrideRequest = {}
@@ -2620,7 +2620,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVerifiedDestinationNumber")
         )
         input_: capo_pinpoint_sms_voice_v2.types.delete_verified_destination_number_request.DeleteVerifiedDestinationNumberRequest = {
@@ -2663,7 +2663,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVoiceMessageSpendLimitOverride")
         )
         input_: capo_pinpoint_sms_voice_v2.types.delete_voice_message_spend_limit_override_request.DeleteVoiceMessageSpendLimitOverrideRequest = {}
@@ -2716,7 +2716,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccountAttributes")
         )
         input_: capo_pinpoint_sms_voice_v2.types.describe_account_attributes_request.DescribeAccountAttributesRequest = {}
@@ -2799,7 +2799,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccountLimits")
         )
         input_: capo_pinpoint_sms_voice_v2.types.describe_account_limits_request.DescribeAccountLimitsRequest = {}
@@ -2891,7 +2891,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConfigurationSets")
         )
         input_: capo_pinpoint_sms_voice_v2.types.describe_configuration_sets_request.DescribeConfigurationSetsRequest = {}
@@ -2997,7 +2997,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeKeywords")
         )
         input_: capo_pinpoint_sms_voice_v2.types.describe_keywords_request.DescribeKeywordsRequest = {
@@ -3111,7 +3111,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeNotifyConfigurations")
         )
         input_: capo_pinpoint_sms_voice_v2.types.describe_notify_configurations_request.DescribeNotifyConfigurationsRequest = {}
@@ -3221,7 +3221,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeNotifyTemplates")
         )
         input_: capo_pinpoint_sms_voice_v2.types.describe_notify_templates_request.DescribeNotifyTemplatesRequest = {}
@@ -3327,7 +3327,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeOptedOutNumbers")
         )
         input_: capo_pinpoint_sms_voice_v2.types.describe_opted_out_numbers_request.DescribeOptedOutNumbersRequest = {
@@ -3433,7 +3433,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeOptOutLists")
         )
         input_: capo_pinpoint_sms_voice_v2.types.describe_opt_out_lists_request.DescribeOptOutListsRequest = {}
@@ -3537,7 +3537,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePhoneNumbers")
         )
         input_: capo_pinpoint_sms_voice_v2.types.describe_phone_numbers_request.DescribePhoneNumbersRequest = {}
@@ -3647,7 +3647,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePools")
         )
         input_: capo_pinpoint_sms_voice_v2.types.describe_pools_request.DescribePoolsRequest = {}
@@ -3755,7 +3755,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeProtectConfigurations")
         )
         input_: capo_pinpoint_sms_voice_v2.types.describe_protect_configurations_request.DescribeProtectConfigurationsRequest = {}
@@ -3861,7 +3861,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRcsAgentCountryLaunchStatus")
         )
         input_: capo_pinpoint_sms_voice_v2.types.describe_rcs_agent_country_launch_status_request.DescribeRcsAgentCountryLaunchStatusRequest = {
@@ -3971,7 +3971,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRcsAgents")
         )
         input_: capo_pinpoint_sms_voice_v2.types.describe_rcs_agents_request.DescribeRcsAgentsRequest = {}
@@ -4079,7 +4079,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRegistrationAttachments")
         )
         input_: capo_pinpoint_sms_voice_v2.types.describe_registration_attachments_request.DescribeRegistrationAttachmentsRequest = {}
@@ -4184,7 +4184,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRegistrationFieldDefinitions")
         )
         input_: capo_pinpoint_sms_voice_v2.types.describe_registration_field_definitions_request.DescribeRegistrationFieldDefinitionsRequest = {
@@ -4298,7 +4298,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRegistrationFieldValues")
         )
         input_: capo_pinpoint_sms_voice_v2.types.describe_registration_field_values_request.DescribeRegistrationFieldValuesRequest = {
@@ -4412,7 +4412,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRegistrations")
         )
         input_: capo_pinpoint_sms_voice_v2.types.describe_registrations_request.DescribeRegistrationsRequest = {}
@@ -4513,7 +4513,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRegistrationSectionDefinitions")
         )
         input_: capo_pinpoint_sms_voice_v2.types.describe_registration_section_definitions_request.DescribeRegistrationSectionDefinitionsRequest = {
@@ -4614,7 +4614,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRegistrationTypeDefinitions")
         )
         input_: capo_pinpoint_sms_voice_v2.types.describe_registration_type_definitions_request.DescribeRegistrationTypeDefinitionsRequest = {}
@@ -4720,7 +4720,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRegistrationVersions")
         )
         input_: capo_pinpoint_sms_voice_v2.types.describe_registration_versions_request.DescribeRegistrationVersionsRequest = {
@@ -4830,7 +4830,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSenderIds")
         )
         input_: capo_pinpoint_sms_voice_v2.types.describe_sender_ids_request.DescribeSenderIdsRequest = {}
@@ -4929,7 +4929,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSpendLimits")
         )
         input_: capo_pinpoint_sms_voice_v2.types.describe_spend_limits_request.DescribeSpendLimitsRequest = {}
@@ -5025,7 +5025,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVerifiedDestinationNumbers")
         )
         input_: capo_pinpoint_sms_voice_v2.types.describe_verified_destination_numbers_request.DescribeVerifiedDestinationNumbersRequest = {}
@@ -5132,7 +5132,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateOriginationIdentity")
         )
         input_: capo_pinpoint_sms_voice_v2.types.disassociate_origination_identity_request.DisassociateOriginationIdentityRequest = {
@@ -5191,7 +5191,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateProtectConfiguration")
         )
         input_: capo_pinpoint_sms_voice_v2.types.disassociate_protect_configuration_request.DisassociateProtectConfigurationRequest = {
@@ -5243,7 +5243,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DiscardRegistrationVersion")
         )
         input_: capo_pinpoint_sms_voice_v2.types.discard_registration_version_request.DiscardRegistrationVersionRequest = {
@@ -5295,7 +5295,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProtectConfigurationCountryRuleSet")
         )
         input_: capo_pinpoint_sms_voice_v2.types.get_protect_configuration_country_rule_set_request.GetProtectConfigurationCountryRuleSetRequest = {
@@ -5346,7 +5346,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_pinpoint_sms_voice_v2.types.get_resource_policy_request.GetResourcePolicyRequest = {
@@ -5423,7 +5423,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAvailablePhoneNumbers")
         )
         input_: capo_pinpoint_sms_voice_v2.types.list_available_phone_numbers_request.ListAvailablePhoneNumbersRequest = {
@@ -5546,7 +5546,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNotifyCountries")
         )
         input_: capo_pinpoint_sms_voice_v2.types.list_notify_countries_request.ListNotifyCountriesRequest = {}
@@ -5654,7 +5654,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPoolOriginationIdentities")
         )
         input_: capo_pinpoint_sms_voice_v2.types.list_pool_origination_identities_request.ListPoolOriginationIdentitiesRequest = {
@@ -5754,7 +5754,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListProtectConfigurationRuleSetNumberOverrides"),
         )
@@ -5855,7 +5855,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRegistrationAssociations")
         )
         input_: capo_pinpoint_sms_voice_v2.types.list_registration_associations_request.ListRegistrationAssociationsRequest = {
@@ -5943,7 +5943,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_pinpoint_sms_voice_v2.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -6003,7 +6003,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutKeyword")
         )
         input_: capo_pinpoint_sms_voice_v2.types.put_keyword_request.PutKeywordRequest = {
@@ -6059,7 +6059,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutMessageFeedback")
         )
         input_: capo_pinpoint_sms_voice_v2.types.put_message_feedback_request.PutMessageFeedbackRequest = {
@@ -6112,7 +6112,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutOptedOutNumber")
         )
         input_: capo_pinpoint_sms_voice_v2.types.put_opted_out_number_request.PutOptedOutNumberRequest = {
@@ -6175,7 +6175,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutProtectConfigurationRuleSetNumberOverride"),
         )
@@ -6248,7 +6248,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutRegistrationFieldValue")
         )
         input_: capo_pinpoint_sms_voice_v2.types.put_registration_field_value_request.PutRegistrationFieldValueRequest = {
@@ -6307,7 +6307,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_pinpoint_sms_voice_v2.types.put_resource_policy_request.PutResourcePolicyRequest = {
@@ -6359,7 +6359,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReleasePhoneNumber")
         )
         input_: capo_pinpoint_sms_voice_v2.types.release_phone_number_request.ReleasePhoneNumberRequest = {
@@ -6412,7 +6412,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReleaseSenderId")
         )
         input_: capo_pinpoint_sms_voice_v2.types.release_sender_id_request.ReleaseSenderIdRequest = {
@@ -6497,7 +6497,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RequestPhoneNumber")
         )
         input_: capo_pinpoint_sms_voice_v2.types.request_phone_number_request.RequestPhoneNumberRequest = {
@@ -6582,7 +6582,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RequestSenderId")
         )
         input_: capo_pinpoint_sms_voice_v2.types.request_sender_id_request.RequestSenderIdRequest = {
@@ -6666,7 +6666,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendDestinationNumberVerificationCode")
         )
         input_: capo_pinpoint_sms_voice_v2.types.send_destination_number_verification_code_request.SendDestinationNumberVerificationCodeRequest = {
@@ -6763,7 +6763,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendMediaMessage")
         )
         input_: capo_pinpoint_sms_voice_v2.types.send_media_message_request.SendMediaMessageRequest = {
@@ -6864,7 +6864,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendNotifyTextMessage")
         )
         input_: capo_pinpoint_sms_voice_v2.types.send_notify_text_message_request.SendNotifyTextMessageRequest = {
@@ -6962,7 +6962,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendNotifyVoiceMessage")
         )
         input_: capo_pinpoint_sms_voice_v2.types.send_notify_voice_message_request.SendNotifyVoiceMessageRequest = {
@@ -7070,7 +7070,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendRcsMessage")
         )
         input_: capo_pinpoint_sms_voice_v2.types.send_rcs_message_request.SendRcsMessageRequest = {
@@ -7185,7 +7185,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendTextMessage")
         )
         input_: capo_pinpoint_sms_voice_v2.types.send_text_message_request.SendTextMessageRequest = {
@@ -7297,7 +7297,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendVoiceMessage")
         )
         input_: capo_pinpoint_sms_voice_v2.types.send_voice_message_request.SendVoiceMessageRequest = {
@@ -7368,7 +7368,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetAccountDefaultProtectConfiguration")
         )
         input_: capo_pinpoint_sms_voice_v2.types.set_account_default_protect_configuration_request.SetAccountDefaultProtectConfigurationRequest = {
@@ -7420,7 +7420,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetDefaultMessageFeedbackEnabled")
         )
         input_: capo_pinpoint_sms_voice_v2.types.set_default_message_feedback_enabled_request.SetDefaultMessageFeedbackEnabledRequest = {
@@ -7473,7 +7473,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetDefaultMessageType")
         )
         input_: capo_pinpoint_sms_voice_v2.types.set_default_message_type_request.SetDefaultMessageTypeRequest = {
@@ -7526,7 +7526,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetDefaultSenderId")
         )
         input_: capo_pinpoint_sms_voice_v2.types.set_default_sender_id_request.SetDefaultSenderIdRequest = {
@@ -7576,7 +7576,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetMediaMessageSpendLimitOverride")
         )
         input_: capo_pinpoint_sms_voice_v2.types.set_media_message_spend_limit_override_request.SetMediaMessageSpendLimitOverrideRequest = {
@@ -7631,7 +7631,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetNotifyMessageSpendLimitOverride")
         )
         input_: capo_pinpoint_sms_voice_v2.types.set_notify_message_spend_limit_override_request.SetNotifyMessageSpendLimitOverrideRequest = {
@@ -7680,7 +7680,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetRcsMessageSpendLimitOverride")
         )
         input_: capo_pinpoint_sms_voice_v2.types.set_rcs_message_spend_limit_override_request.SetRcsMessageSpendLimitOverrideRequest = {
@@ -7729,7 +7729,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetTextMessageSpendLimitOverride")
         )
         input_: capo_pinpoint_sms_voice_v2.types.set_text_message_spend_limit_override_request.SetTextMessageSpendLimitOverrideRequest = {
@@ -7778,7 +7778,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetVoiceMessageSpendLimitOverride")
         )
         input_: capo_pinpoint_sms_voice_v2.types.set_voice_message_spend_limit_override_request.SetVoiceMessageSpendLimitOverrideRequest = {
@@ -7831,7 +7831,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SubmitRegistrationVersion")
         )
         input_: capo_pinpoint_sms_voice_v2.types.submit_registration_version_request.SubmitRegistrationVersionRequest = {
@@ -7886,7 +7886,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_pinpoint_sms_voice_v2.types.tag_resource_request.TagResourceRequest = {
@@ -7939,7 +7939,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_pinpoint_sms_voice_v2.types.untag_resource_request.UntagResourceRequest = {
@@ -8011,7 +8011,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEventDestination")
         )
         input_: capo_pinpoint_sms_voice_v2.types.update_event_destination_request.UpdateEventDestinationRequest = {
@@ -8097,7 +8097,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateNotifyConfiguration")
         )
         input_: capo_pinpoint_sms_voice_v2.types.update_notify_configuration_request.UpdateNotifyConfigurationRequest = {
@@ -8178,7 +8178,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePhoneNumber")
         )
         input_: capo_pinpoint_sms_voice_v2.types.update_phone_number_request.UpdatePhoneNumberRequest = {
@@ -8263,7 +8263,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePool")
         )
         input_: capo_pinpoint_sms_voice_v2.types.update_pool_request.UpdatePoolRequest = {
@@ -8329,7 +8329,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProtectConfiguration")
         )
         input_: capo_pinpoint_sms_voice_v2.types.update_protect_configuration_request.UpdateProtectConfigurationRequest = {
@@ -8385,7 +8385,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateProtectConfigurationCountryRuleSet"),
         )
@@ -8475,7 +8475,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRcsAgent")
         )
         input_: capo_pinpoint_sms_voice_v2.types.update_rcs_agent_request.UpdateRcsAgentRequest = {
@@ -8551,7 +8551,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSenderId")
         )
         input_: capo_pinpoint_sms_voice_v2.types.update_sender_id_request.UpdateSenderIdRequest = {
@@ -8607,7 +8607,7 @@ class AsyncPinpointSMSVoiceV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("VerifyDestinationNumber")
         )
         input_: capo_pinpoint_sms_voice_v2.types.verify_destination_number_request.VerifyDestinationNumberRequest = {

@@ -26,13 +26,13 @@ class GetConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetConfigurationResponse:
+def _deserialize_json(data: dict) -> GetConfigurationResponse:
     out: GetConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ecrConfiguration") is not None:
         import capo_inspector2.types.ecr_configuration_state
 
         out["ecr_configuration"] = (
-            capo_inspector2.types.ecr_configuration_state.deserialize_json(
+            capo_inspector2.types.ecr_configuration_state._deserialize_json(
                 data["ecrConfiguration"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> GetConfigurationResponse:
         import capo_inspector2.types.ec2_configuration_state
 
         out["ec2_configuration"] = (
-            capo_inspector2.types.ec2_configuration_state.deserialize_json(
+            capo_inspector2.types.ec2_configuration_state._deserialize_json(
                 data["ec2Configuration"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> GetConfigurationResponse:
         import capo_inspector2.types.ami_configuration_state
 
         out["ami_configuration"] = (
-            capo_inspector2.types.ami_configuration_state.deserialize_json(
+            capo_inspector2.types.ami_configuration_state._deserialize_json(
                 data["amiConfiguration"]
             )
         )

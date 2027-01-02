@@ -8,6 +8,6 @@ class PutFeedPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutFeedPolicyResponse:
+def _deserialize_json(data: dict) -> PutFeedPolicyResponse:
     out: PutFeedPolicyResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -11,7 +11,7 @@ ListOfDetectDominantLanguageResult: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ListOfDetectDominantLanguageResult:
+def _deserialize_aws_json_1_1(data: list) -> ListOfDetectDominantLanguageResult:
     import capo_comprehend.types.batch_detect_dominant_language_item_result
 
     out: ListOfDetectDominantLanguageResult = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ListOfDetectDominantLanguageResult:
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.batch_detect_dominant_language_item_result.deserialize_aws_json_1_1(
+            capo_comprehend.types.batch_detect_dominant_language_item_result._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> ListOfDetectDominantLanguageResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ListOfDetectDominantLanguageResult:
+def _deserialize_cbor(data: list) -> ListOfDetectDominantLanguageResult:
     import capo_comprehend.types.batch_detect_dominant_language_item_result
 
     out: ListOfDetectDominantLanguageResult = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> ListOfDetectDominantLanguageResult:
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.batch_detect_dominant_language_item_result.deserialize_cbor(
+            capo_comprehend.types.batch_detect_dominant_language_item_result._deserialize_cbor(
                 item
             )
         )

@@ -13,5 +13,5 @@ FileFormat: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> FileFormat:
+def _deserialize_cbor(data: str) -> FileFormat:
     return cast(FileFormat, data)

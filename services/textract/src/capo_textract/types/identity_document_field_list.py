@@ -11,7 +11,7 @@ IdentityDocumentFieldList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> IdentityDocumentFieldList:
+def _deserialize_aws_json_1_1(data: list) -> IdentityDocumentFieldList:
     import capo_textract.types.identity_document_field
 
     out: IdentityDocumentFieldList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> IdentityDocumentFieldList:
         if item is None:
             continue
         out.append(
-            capo_textract.types.identity_document_field.deserialize_aws_json_1_1(item)
+            capo_textract.types.identity_document_field._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> IdentityDocumentFieldList:
+def _deserialize_cbor(data: list) -> IdentityDocumentFieldList:
     import capo_textract.types.identity_document_field
 
     out: IdentityDocumentFieldList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_textract.types.identity_document_field.deserialize_cbor(item))
+        out.append(capo_textract.types.identity_document_field._deserialize_cbor(item))
     return out

@@ -39,23 +39,23 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "AuthorizationError":
-            raise capo_sns.errors.authorization_error_exception.AuthorizationErrorException.from_query(
+            raise capo_sns.errors.authorization_error_exception.AuthorizationErrorException._from_query(
                 error_el, message, response=response
             )
         case "ConcurrentAccess":
-            raise capo_sns.errors.concurrent_access_exception.ConcurrentAccessException.from_query(
+            raise capo_sns.errors.concurrent_access_exception.ConcurrentAccessException._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameter":
-            raise capo_sns.errors.invalid_parameter_exception.InvalidParameterException.from_query(
+            raise capo_sns.errors.invalid_parameter_exception.InvalidParameterException._from_query(
                 error_el, message, response=response
             )
         case "ResourceNotFound":
-            raise capo_sns.errors.resource_not_found_exception.ResourceNotFoundException.from_query(
+            raise capo_sns.errors.resource_not_found_exception.ResourceNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "TagPolicy":
-            raise capo_sns.errors.tag_policy_exception.TagPolicyException.from_query(
+            raise capo_sns.errors.tag_policy_exception.TagPolicyException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -68,7 +68,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("ListTagsForResourceResult")
     out: capo_sns.types.list_tags_for_resource_response.ListTagsForResourceResponse = (
-        capo_sns.types.list_tags_for_resource_response.deserialize_query(
+        capo_sns.types.list_tags_for_resource_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -81,7 +81,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("ListTagsForResourceResult")
     out: capo_sns.types.list_tags_for_resource_response.ListTagsForResourceResponse = (
-        capo_sns.types.list_tags_for_resource_response.deserialize_query(
+        capo_sns.types.list_tags_for_resource_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -134,7 +134,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ListTagsForResource"))
     pairs.append(("Version", "2010-03-31"))
-    capo_sns.types.list_tags_for_resource_request.serialize_query(input_, pairs, "")
+    capo_sns.types.list_tags_for_resource_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

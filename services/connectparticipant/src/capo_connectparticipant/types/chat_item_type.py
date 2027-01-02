@@ -19,5 +19,5 @@ ChatItemType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ChatItemType:
+def _deserialize_json(data: str) -> ChatItemType:
     return cast(ChatItemType, data)

@@ -64,12 +64,12 @@ class StartMedicalTranscriptionJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartMedicalTranscriptionJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartMedicalTranscriptionJobRequest) -> dict:
     out: dict = {}
     out["MedicalTranscriptionJobName"] = value["medical_transcription_job_name"]
     import capo_transcribe.types.language_code
 
-    out["LanguageCode"] = capo_transcribe.types.language_code.serialize_aws_json_1_1(
+    out["LanguageCode"] = capo_transcribe.types.language_code._serialize_aws_json_1_1(
         value["language_code"]
     )
     if "media_sample_rate_hertz" in value:
@@ -77,12 +77,12 @@ def serialize_aws_json_1_1(value: StartMedicalTranscriptionJobRequest) -> dict:
     if "media_format" in value:
         import capo_transcribe.types.media_format
 
-        out["MediaFormat"] = capo_transcribe.types.media_format.serialize_aws_json_1_1(
+        out["MediaFormat"] = capo_transcribe.types.media_format._serialize_aws_json_1_1(
             value["media_format"]
         )
     import capo_transcribe.types.media
 
-    out["Media"] = capo_transcribe.types.media.serialize_aws_json_1_1(value["media"])
+    out["Media"] = capo_transcribe.types.media._serialize_aws_json_1_1(value["media"])
     out["OutputBucketName"] = value["output_bucket_name"]
     if "output_key" in value:
         out["OutputKey"] = value["output_key"]
@@ -92,7 +92,7 @@ def serialize_aws_json_1_1(value: StartMedicalTranscriptionJobRequest) -> dict:
         import capo_transcribe.types.kms_encryption_context_map
 
         out["KMSEncryptionContext"] = (
-            capo_transcribe.types.kms_encryption_context_map.serialize_aws_json_1_1(
+            capo_transcribe.types.kms_encryption_context_map._serialize_aws_json_1_1(
                 value["kms_encryption_context"]
             )
         )
@@ -100,7 +100,7 @@ def serialize_aws_json_1_1(value: StartMedicalTranscriptionJobRequest) -> dict:
         import capo_transcribe.types.medical_transcription_setting
 
         out["Settings"] = (
-            capo_transcribe.types.medical_transcription_setting.serialize_aws_json_1_1(
+            capo_transcribe.types.medical_transcription_setting._serialize_aws_json_1_1(
                 value["settings"]
             )
         )
@@ -108,34 +108,34 @@ def serialize_aws_json_1_1(value: StartMedicalTranscriptionJobRequest) -> dict:
         import capo_transcribe.types.medical_content_identification_type
 
         out["ContentIdentificationType"] = (
-            capo_transcribe.types.medical_content_identification_type.serialize_aws_json_1_1(
+            capo_transcribe.types.medical_content_identification_type._serialize_aws_json_1_1(
                 value["content_identification_type"]
             )
         )
     import capo_transcribe.types.specialty
 
-    out["Specialty"] = capo_transcribe.types.specialty.serialize_aws_json_1_1(
+    out["Specialty"] = capo_transcribe.types.specialty._serialize_aws_json_1_1(
         value["specialty"]
     )
     import capo_transcribe.types.type
 
-    out["Type"] = capo_transcribe.types.type.serialize_aws_json_1_1(value["type"])
+    out["Type"] = capo_transcribe.types.type._serialize_aws_json_1_1(value["type"])
     if "tags" in value:
         import capo_transcribe.types.tag_list
 
-        out["Tags"] = capo_transcribe.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_transcribe.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartMedicalTranscriptionJobRequest) -> dict:
+def _serialize_cbor(value: StartMedicalTranscriptionJobRequest) -> dict:
     out: dict = {}
     out["MedicalTranscriptionJobName"] = value["medical_transcription_job_name"]
     import capo_transcribe.types.language_code
 
-    out["LanguageCode"] = capo_transcribe.types.language_code.serialize_cbor(
+    out["LanguageCode"] = capo_transcribe.types.language_code._serialize_cbor(
         value["language_code"]
     )
     if "media_sample_rate_hertz" in value:
@@ -143,12 +143,12 @@ def serialize_cbor(value: StartMedicalTranscriptionJobRequest) -> dict:
     if "media_format" in value:
         import capo_transcribe.types.media_format
 
-        out["MediaFormat"] = capo_transcribe.types.media_format.serialize_cbor(
+        out["MediaFormat"] = capo_transcribe.types.media_format._serialize_cbor(
             value["media_format"]
         )
     import capo_transcribe.types.media
 
-    out["Media"] = capo_transcribe.types.media.serialize_cbor(value["media"])
+    out["Media"] = capo_transcribe.types.media._serialize_cbor(value["media"])
     out["OutputBucketName"] = value["output_bucket_name"]
     if "output_key" in value:
         out["OutputKey"] = value["output_key"]
@@ -158,7 +158,7 @@ def serialize_cbor(value: StartMedicalTranscriptionJobRequest) -> dict:
         import capo_transcribe.types.kms_encryption_context_map
 
         out["KMSEncryptionContext"] = (
-            capo_transcribe.types.kms_encryption_context_map.serialize_cbor(
+            capo_transcribe.types.kms_encryption_context_map._serialize_cbor(
                 value["kms_encryption_context"]
             )
         )
@@ -166,7 +166,7 @@ def serialize_cbor(value: StartMedicalTranscriptionJobRequest) -> dict:
         import capo_transcribe.types.medical_transcription_setting
 
         out["Settings"] = (
-            capo_transcribe.types.medical_transcription_setting.serialize_cbor(
+            capo_transcribe.types.medical_transcription_setting._serialize_cbor(
                 value["settings"]
             )
         )
@@ -174,20 +174,20 @@ def serialize_cbor(value: StartMedicalTranscriptionJobRequest) -> dict:
         import capo_transcribe.types.medical_content_identification_type
 
         out["ContentIdentificationType"] = (
-            capo_transcribe.types.medical_content_identification_type.serialize_cbor(
+            capo_transcribe.types.medical_content_identification_type._serialize_cbor(
                 value["content_identification_type"]
             )
         )
     import capo_transcribe.types.specialty
 
-    out["Specialty"] = capo_transcribe.types.specialty.serialize_cbor(
+    out["Specialty"] = capo_transcribe.types.specialty._serialize_cbor(
         value["specialty"]
     )
     import capo_transcribe.types.type
 
-    out["Type"] = capo_transcribe.types.type.serialize_cbor(value["type"])
+    out["Type"] = capo_transcribe.types.type._serialize_cbor(value["type"])
     if "tags" in value:
         import capo_transcribe.types.tag_list
 
-        out["Tags"] = capo_transcribe.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_transcribe.types.tag_list._serialize_cbor(value["tags"])
     return out

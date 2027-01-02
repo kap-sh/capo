@@ -17,7 +17,7 @@ class CdcSpecificationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CdcSpecificationSummary:
+def _deserialize_aws_json_1_0(data: dict) -> CdcSpecificationSummary:
     out: CdcSpecificationSummary = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(data: dict) -> CdcSpecificationSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CdcSpecificationSummary:
+def _deserialize_cbor(data: dict) -> CdcSpecificationSummary:
     out: CdcSpecificationSummary = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]

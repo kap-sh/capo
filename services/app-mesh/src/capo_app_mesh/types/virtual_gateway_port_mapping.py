@@ -19,14 +19,14 @@ class VirtualGatewayPortMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualGatewayPortMapping) -> dict:
+def _serialize_json(value: VirtualGatewayPortMapping) -> dict:
     out: dict = {}
     out["port"] = value["port"]
     out["protocol"] = value["protocol"]
     return out
 
 
-def deserialize_json(data: dict) -> VirtualGatewayPortMapping:
+def _deserialize_json(data: dict) -> VirtualGatewayPortMapping:
     out: VirtualGatewayPortMapping = {}  # type: ignore[typeddict-item]
     if data.get("port") is not None:
         out["port"] = data["port"]

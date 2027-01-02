@@ -19,6 +19,6 @@ class ListIdMappingJobsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIdMappingJobsInput) -> dict:
+def _serialize_json(value: ListIdMappingJobsInput) -> dict:
     out: dict = {}
     return out

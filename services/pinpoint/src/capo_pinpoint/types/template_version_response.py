@@ -26,7 +26,7 @@ class TemplateVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TemplateVersionResponse:
+def _deserialize_json(data: dict) -> TemplateVersionResponse:
     out: TemplateVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("CreationDate") is not None:
         out["creation_date"] = data["CreationDate"]

@@ -17,10 +17,10 @@ class PutAccountSettingDefaultRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutAccountSettingDefaultRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutAccountSettingDefaultRequest) -> dict:
     out: dict = {}
     import capo_ecs.types.setting_name
 
-    out["name"] = capo_ecs.types.setting_name.serialize_aws_json_1_1(value["name"])
+    out["name"] = capo_ecs.types.setting_name._serialize_aws_json_1_1(value["name"])
     out["value"] = value["value"]
     return out

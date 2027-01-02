@@ -11,7 +11,7 @@ EstimatedWaterAllocationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EstimatedWaterAllocationList:
+def _deserialize_json(data: list) -> EstimatedWaterAllocationList:
     import capo_sustainability.types.estimated_water_allocation
 
     out: EstimatedWaterAllocationList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> EstimatedWaterAllocationList:
         if item is None:
             continue
         out.append(
-            capo_sustainability.types.estimated_water_allocation.deserialize_json(item)
+            capo_sustainability.types.estimated_water_allocation._deserialize_json(item)
         )
     return out

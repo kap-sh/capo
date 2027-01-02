@@ -26,13 +26,13 @@ class TestRunSourceEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestRunSourceEvent:
+def _deserialize_json(data: dict) -> TestRunSourceEvent:
     out: TestRunSourceEvent = {}  # type: ignore[typeddict-item]
     if data.get("timestamp") is not None:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["timestamp"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["timestamp"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> TestRunSourceEvent:
         import capo_resiliencehubv2.types.test_run_source_event_type
 
         out["event_type"] = (
-            capo_resiliencehubv2.types.test_run_source_event_type.deserialize_json(
+            capo_resiliencehubv2.types.test_run_source_event_type._deserialize_json(
                 data["eventType"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> TestRunSourceEvent:
         import capo_resiliencehubv2.types.test_run_source_event_detail
 
         out["detail"] = (
-            capo_resiliencehubv2.types.test_run_source_event_detail.deserialize_json(
+            capo_resiliencehubv2.types.test_run_source_event_detail._deserialize_json(
                 data["detail"]
             )
         )

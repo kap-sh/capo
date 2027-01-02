@@ -51,7 +51,7 @@ class UpdateTaskTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTaskTemplateRequest) -> dict:
+def _serialize_json(value: UpdateTaskTemplateRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -65,7 +65,7 @@ def serialize_json(value: UpdateTaskTemplateRequest) -> dict:
         import capo_connect.types.task_template_contact_hooks
 
         out["ContactHooks"] = (
-            capo_connect.types.task_template_contact_hooks.serialize_json(
+            capo_connect.types.task_template_contact_hooks._serialize_json(
                 value["contact_hooks"]
             )
         )
@@ -73,26 +73,26 @@ def serialize_json(value: UpdateTaskTemplateRequest) -> dict:
         import capo_connect.types.task_template_constraints
 
         out["Constraints"] = (
-            capo_connect.types.task_template_constraints.serialize_json(
+            capo_connect.types.task_template_constraints._serialize_json(
                 value["constraints"]
             )
         )
     if "defaults" in value:
         import capo_connect.types.task_template_defaults
 
-        out["Defaults"] = capo_connect.types.task_template_defaults.serialize_json(
+        out["Defaults"] = capo_connect.types.task_template_defaults._serialize_json(
             value["defaults"]
         )
     if "status" in value:
         import capo_connect.types.task_template_status
 
-        out["Status"] = capo_connect.types.task_template_status.serialize_json(
+        out["Status"] = capo_connect.types.task_template_status._serialize_json(
             value["status"]
         )
     if "fields" in value:
         import capo_connect.types.task_template_fields
 
-        out["Fields"] = capo_connect.types.task_template_fields.serialize_json(
+        out["Fields"] = capo_connect.types.task_template_fields._serialize_json(
             value["fields"]
         )
     return out

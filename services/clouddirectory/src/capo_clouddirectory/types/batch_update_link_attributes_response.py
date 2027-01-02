@@ -8,6 +8,6 @@ class BatchUpdateLinkAttributesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchUpdateLinkAttributesResponse:
+def _deserialize_json(data: dict) -> BatchUpdateLinkAttributesResponse:
     out: BatchUpdateLinkAttributesResponse = {}  # type: ignore[typeddict-item]
     return out

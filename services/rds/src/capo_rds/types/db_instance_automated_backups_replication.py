@@ -16,7 +16,7 @@ class DBInstanceAutomatedBackupsReplication(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBInstanceAutomatedBackupsReplication:
+def _deserialize_query(el: Element) -> DBInstanceAutomatedBackupsReplication:
     out: DBInstanceAutomatedBackupsReplication = {}  # type: ignore[typeddict-item]
     child_db_instance_automated_backups_arn = el.find("DBInstanceAutomatedBackupsArn")
     if child_db_instance_automated_backups_arn is not None:

@@ -24,7 +24,7 @@ class CreateFlowLogsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateFlowLogsResult:
+def _deserialize_ec2_query(el: Element) -> CreateFlowLogsResult:
     out: CreateFlowLogsResult = {}  # type: ignore[typeddict-item]
     child_client_token = el.find("clientToken")
     if child_client_token is not None:
@@ -33,7 +33,7 @@ def deserialize_ec2_query(el: Element) -> CreateFlowLogsResult:
     if child_flow_log_ids is not None:
         import capo_ec2.types.value_string_list
 
-        out["flow_log_ids"] = capo_ec2.types.value_string_list.deserialize_ec2_query(
+        out["flow_log_ids"] = capo_ec2.types.value_string_list._deserialize_ec2_query(
             child_flow_log_ids
         )
     child_unsuccessful = el.find("unsuccessful")
@@ -41,7 +41,7 @@ def deserialize_ec2_query(el: Element) -> CreateFlowLogsResult:
         import capo_ec2.types.unsuccessful_item_set
 
         out["unsuccessful"] = (
-            capo_ec2.types.unsuccessful_item_set.deserialize_ec2_query(
+            capo_ec2.types.unsuccessful_item_set._deserialize_ec2_query(
                 child_unsuccessful
             )
         )

@@ -20,7 +20,7 @@ class CreateFleetAdvisorCollectorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateFleetAdvisorCollectorRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateFleetAdvisorCollectorRequest) -> dict:
     out: dict = {}
     out["CollectorName"] = value["collector_name"]
     if "description" in value:

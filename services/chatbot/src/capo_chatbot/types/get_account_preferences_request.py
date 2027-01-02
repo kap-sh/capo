@@ -8,6 +8,6 @@ class GetAccountPreferencesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAccountPreferencesRequest) -> dict:
+def _serialize_json(value: GetAccountPreferencesRequest) -> dict:
     out: dict = {}
     return out

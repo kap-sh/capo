@@ -41,7 +41,7 @@ class NetworkScope(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkScope:
+def _deserialize_json(data: dict) -> NetworkScope:
     out: NetworkScope = {}  # type: ignore[typeddict-item]
     if data.get("NetworkScopeId") is not None:
         out["network_scope_id"] = data["NetworkScopeId"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> NetworkScope:
         import capo_networkmanager.types.network_scope_access_mode
 
         out["access_mode"] = (
-            capo_networkmanager.types.network_scope_access_mode.deserialize_json(
+            capo_networkmanager.types.network_scope_access_mode._deserialize_json(
                 data["AccessMode"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> NetworkScope:
         import capo_networkmanager.types.network_scope_region_list
 
         out["network_scope_regions"] = (
-            capo_networkmanager.types.network_scope_region_list.deserialize_json(
+            capo_networkmanager.types.network_scope_region_list._deserialize_json(
                 data["NetworkScopeRegions"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> NetworkScope:
     if data.get("State") is not None:
         import capo_networkmanager.types.network_scope_state
 
-        out["state"] = capo_networkmanager.types.network_scope_state.deserialize_json(
+        out["state"] = capo_networkmanager.types.network_scope_state._deserialize_json(
             data["State"]
         )
     else:
@@ -96,14 +96,14 @@ def deserialize_json(data: dict) -> NetworkScope:
         import capo_networkmanager.types.network_scope_state_reason
 
         out["state_reason"] = (
-            capo_networkmanager.types.network_scope_state_reason.deserialize_json(
+            capo_networkmanager.types.network_scope_state_reason._deserialize_json(
                 data["StateReason"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_networkmanager.types.date_time
 
-        out["created_at"] = capo_networkmanager.types.date_time.deserialize_json(
+        out["created_at"] = capo_networkmanager.types.date_time._deserialize_json(
             data["CreatedAt"]
         )
     else:

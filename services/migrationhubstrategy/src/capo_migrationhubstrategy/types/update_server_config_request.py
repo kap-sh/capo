@@ -19,14 +19,14 @@ class UpdateServerConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateServerConfigRequest) -> dict:
+def _serialize_json(value: UpdateServerConfigRequest) -> dict:
     out: dict = {}
     out["serverId"] = value["server_id"]
     if "strategy_option" in value:
         import capo_migrationhubstrategy.types.strategy_option
 
         out["strategyOption"] = (
-            capo_migrationhubstrategy.types.strategy_option.serialize_json(
+            capo_migrationhubstrategy.types.strategy_option._serialize_json(
                 value["strategy_option"]
             )
         )

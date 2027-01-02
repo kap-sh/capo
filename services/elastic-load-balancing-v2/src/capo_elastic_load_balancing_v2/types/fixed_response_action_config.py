@@ -28,7 +28,7 @@ class FixedResponseActionConfig(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: FixedResponseActionConfig, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -40,7 +40,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}ContentType", str(value["content_type"])))
 
 
-def deserialize_query(el: Element) -> FixedResponseActionConfig:
+def _deserialize_query(el: Element) -> FixedResponseActionConfig:
     out: FixedResponseActionConfig = {}  # type: ignore[typeddict-item]
     child_message_body = el.find("MessageBody")
     if child_message_body is not None:

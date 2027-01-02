@@ -16,6 +16,6 @@ class DisassociatePublisherRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociatePublisherRequest) -> dict:
+def _serialize_json(value: DisassociatePublisherRequest) -> dict:
     out: dict = {}
     return out

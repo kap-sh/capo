@@ -21,14 +21,14 @@ class CreateLaunchTemplateVersionResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateLaunchTemplateVersionResult:
+def _deserialize_ec2_query(el: Element) -> CreateLaunchTemplateVersionResult:
     out: CreateLaunchTemplateVersionResult = {}  # type: ignore[typeddict-item]
     child_launch_template_version = el.find("launchTemplateVersion")
     if child_launch_template_version is not None:
         import capo_ec2.types.launch_template_version
 
         out["launch_template_version"] = (
-            capo_ec2.types.launch_template_version.deserialize_ec2_query(
+            capo_ec2.types.launch_template_version._deserialize_ec2_query(
                 child_launch_template_version
             )
         )
@@ -36,19 +36,19 @@ def deserialize_ec2_query(el: Element) -> CreateLaunchTemplateVersionResult:
     if child_warning is not None:
         import capo_ec2.types.validation_warning
 
-        out["warning"] = capo_ec2.types.validation_warning.deserialize_ec2_query(
+        out["warning"] = capo_ec2.types.validation_warning._deserialize_ec2_query(
             child_warning
         )
     return out
 
 
-def redact_sensitive(value: CreateLaunchTemplateVersionResult) -> dict[str, Any]:
+def _redact_sensitive(value: CreateLaunchTemplateVersionResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "launch_template_version" in value:
         import capo_ec2.types.launch_template_version
 
         out["launch_template_version"] = (
-            capo_ec2.types.launch_template_version.redact_sensitive(
+            capo_ec2.types.launch_template_version._redact_sensitive(
                 value["launch_template_version"]
             )
         )

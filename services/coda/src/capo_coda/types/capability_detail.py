@@ -50,7 +50,7 @@ class CapabilityDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CapabilityDetail:
+def _deserialize_aws_json_1_0(data: dict) -> CapabilityDetail:
     out: CapabilityDetail = {}  # type: ignore[typeddict-item]
     if data.get("CapabilityArn") is not None:
         out["capability_arn"] = data["CapabilityArn"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(data: dict) -> CapabilityDetail:
     if data.get("OwnerType") is not None:
         import capo_coda.types.owner_type
 
-        out["owner_type"] = capo_coda.types.owner_type.deserialize_aws_json_1_0(
+        out["owner_type"] = capo_coda.types.owner_type._deserialize_aws_json_1_0(
             data["OwnerType"]
         )
     else:
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_0(data: dict) -> CapabilityDetail:
     if data.get("Type") is not None:
         import capo_coda.types.capability_type
 
-        out["type"] = capo_coda.types.capability_type.deserialize_aws_json_1_0(
+        out["type"] = capo_coda.types.capability_type._deserialize_aws_json_1_0(
             data["Type"]
         )
     else:
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_0(data: dict) -> CapabilityDetail:
     if data.get("CreatedAt") is not None:
         import capo_coda.types.timestamp
 
-        out["created_at"] = capo_coda.types.timestamp.deserialize_aws_json_1_0(
+        out["created_at"] = capo_coda.types.timestamp._deserialize_aws_json_1_0(
             data["CreatedAt"]
         )
     else:
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_0(data: dict) -> CapabilityDetail:
     if data.get("UpdatedAt") is not None:
         import capo_coda.types.timestamp
 
-        out["updated_at"] = capo_coda.types.timestamp.deserialize_aws_json_1_0(
+        out["updated_at"] = capo_coda.types.timestamp._deserialize_aws_json_1_0(
             data["UpdatedAt"]
         )
     else:
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_0(data: dict) -> CapabilityDetail:
         import capo_coda.types.managed_policy_arn_list
 
         out["managed_policy_arns"] = (
-            capo_coda.types.managed_policy_arn_list.deserialize_aws_json_1_0(
+            capo_coda.types.managed_policy_arn_list._deserialize_aws_json_1_0(
                 data["ManagedPolicyArns"]
             )
         )
@@ -118,12 +118,12 @@ def deserialize_aws_json_1_0(data: dict) -> CapabilityDetail:
         import capo_coda.types.capability_parameter_definition_list
 
         out["parameter_definitions"] = (
-            capo_coda.types.capability_parameter_definition_list.deserialize_aws_json_1_0(
+            capo_coda.types.capability_parameter_definition_list._deserialize_aws_json_1_0(
                 data["ParameterDefinitions"]
             )
         )
     if data.get("Tags") is not None:
         import capo_coda.types.tag_map
 
-        out["tags"] = capo_coda.types.tag_map.deserialize_aws_json_1_0(data["Tags"])
+        out["tags"] = capo_coda.types.tag_map._deserialize_aws_json_1_0(data["Tags"])
     return out

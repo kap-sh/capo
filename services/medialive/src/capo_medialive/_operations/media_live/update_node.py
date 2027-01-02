@@ -43,31 +43,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadGatewayException":
-            raise capo_medialive.errors.bad_gateway_exception.BadGatewayException.from_json(
+            raise capo_medialive.errors.bad_gateway_exception.BadGatewayException._from_json(
                 data, message, response=response
             )
         case "BadRequestException":
-            raise capo_medialive.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_medialive.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_medialive.errors.conflict_exception.ConflictException.from_json(
+            raise capo_medialive.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "ForbiddenException":
-            raise capo_medialive.errors.forbidden_exception.ForbiddenException.from_json(
+            raise capo_medialive.errors.forbidden_exception.ForbiddenException._from_json(
                 data, message, response=response
             )
         case "GatewayTimeoutException":
-            raise capo_medialive.errors.gateway_timeout_exception.GatewayTimeoutException.from_json(
+            raise capo_medialive.errors.gateway_timeout_exception.GatewayTimeoutException._from_json(
                 data, message, response=response
             )
         case "InternalServerErrorException":
-            raise capo_medialive.errors.internal_server_error_exception.InternalServerErrorException.from_json(
+            raise capo_medialive.errors.internal_server_error_exception.InternalServerErrorException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_medialive.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_medialive.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case _:
@@ -78,7 +78,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_medialive.types.update_node_response.UpdateNodeResponse:
     out: capo_medialive.types.update_node_response.UpdateNodeResponse = (
-        capo_medialive.types.update_node_response.deserialize_json(
+        capo_medialive.types.update_node_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -89,7 +89,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_medialive.types.update_node_response.UpdateNodeResponse:
     out: capo_medialive.types.update_node_response.UpdateNodeResponse = (
-        capo_medialive.types.update_node_response.deserialize_json(
+        capo_medialive.types.update_node_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -142,7 +142,8 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_medialive.types.update_node_request.serialize_json(input_), allow_nan=False
+        capo_medialive.types.update_node_request._serialize_json(input_),
+        allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"
     signer = (

@@ -17,7 +17,7 @@ class TooManyDistributions_(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> TooManyDistributions_:
+def _deserialize_xml(el: Element) -> TooManyDistributions_:
     out: TooManyDistributions_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("Message")
     if child_message is not None:
@@ -48,7 +48,7 @@ class TooManyDistributions(ServiceError):
         self.data = data
 
     @classmethod
-    def from_xml(
+    def _from_xml(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "TooManyDistributions":
-        return cls(deserialize_xml(el), message, response=response)
+        return cls(_deserialize_xml(el), message, response=response)

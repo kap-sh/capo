@@ -20,14 +20,14 @@ class FolderConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FolderConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: FolderConfiguration) -> dict:
     out: dict = {}
     import capo_workmail.types.folder_name
 
-    out["Name"] = capo_workmail.types.folder_name.serialize_aws_json_1_1(value["name"])
+    out["Name"] = capo_workmail.types.folder_name._serialize_aws_json_1_1(value["name"])
     import capo_workmail.types.retention_action
 
-    out["Action"] = capo_workmail.types.retention_action.serialize_aws_json_1_1(
+    out["Action"] = capo_workmail.types.retention_action._serialize_aws_json_1_1(
         value["action"]
     )
     if "period" in value:
@@ -35,12 +35,12 @@ def serialize_aws_json_1_1(value: FolderConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FolderConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> FolderConfiguration:
     out: FolderConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         import capo_workmail.types.folder_name
 
-        out["name"] = capo_workmail.types.folder_name.deserialize_aws_json_1_1(
+        out["name"] = capo_workmail.types.folder_name._deserialize_aws_json_1_1(
             data["Name"]
         )
     else:
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> FolderConfiguration:
     if data.get("Action") is not None:
         import capo_workmail.types.retention_action
 
-        out["action"] = capo_workmail.types.retention_action.deserialize_aws_json_1_1(
+        out["action"] = capo_workmail.types.retention_action._deserialize_aws_json_1_1(
             data["Action"]
         )
     else:

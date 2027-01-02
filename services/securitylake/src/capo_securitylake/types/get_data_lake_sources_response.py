@@ -24,7 +24,7 @@ class GetDataLakeSourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDataLakeSourcesResponse:
+def _deserialize_json(data: dict) -> GetDataLakeSourcesResponse:
     out: GetDataLakeSourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataLakeArn") is not None:
         out["data_lake_arn"] = data["dataLakeArn"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> GetDataLakeSourcesResponse:
         import capo_securitylake.types.data_lake_source_list
 
         out["data_lake_sources"] = (
-            capo_securitylake.types.data_lake_source_list.deserialize_json(
+            capo_securitylake.types.data_lake_source_list._deserialize_json(
                 data["dataLakeSources"]
             )
         )

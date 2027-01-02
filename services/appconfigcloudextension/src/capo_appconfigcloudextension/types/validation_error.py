@@ -30,12 +30,12 @@ ValidationError: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ValidationError:
+def _deserialize_aws_json_1_1(data: dict) -> ValidationError:
     if data.get("fieldConstraint") is not None:
         import capo_appconfigcloudextension.types.field_constraint
 
         return {
-            "fieldConstraint": capo_appconfigcloudextension.types.field_constraint.deserialize_aws_json_1_1(
+            "fieldConstraint": capo_appconfigcloudextension.types.field_constraint._deserialize_aws_json_1_1(
                 data["fieldConstraint"]
             )
         }
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> ValidationError:
         import capo_appconfigcloudextension.types.semantic_error
 
         return {
-            "semanticError": capo_appconfigcloudextension.types.semantic_error.deserialize_aws_json_1_1(
+            "semanticError": capo_appconfigcloudextension.types.semantic_error._deserialize_aws_json_1_1(
                 data["semanticError"]
             )
         }

@@ -11,7 +11,7 @@ ShareInvitationSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ShareInvitationSummaries:
+def _deserialize_json(data: list) -> ShareInvitationSummaries:
     import capo_wellarchitected.types.share_invitation_summary
 
     out: ShareInvitationSummaries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ShareInvitationSummaries:
         if item is None:
             continue
         out.append(
-            capo_wellarchitected.types.share_invitation_summary.deserialize_json(item)
+            capo_wellarchitected.types.share_invitation_summary._deserialize_json(item)
         )
     return out

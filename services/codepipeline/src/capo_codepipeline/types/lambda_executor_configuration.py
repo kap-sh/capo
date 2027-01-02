@@ -14,13 +14,13 @@ class LambdaExecutorConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LambdaExecutorConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: LambdaExecutorConfiguration) -> dict:
     out: dict = {}
     out["lambdaFunctionArn"] = value["lambda_function_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LambdaExecutorConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> LambdaExecutorConfiguration:
     out: LambdaExecutorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("lambdaFunctionArn") is not None:
         out["lambda_function_arn"] = data["lambdaFunctionArn"]
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> LambdaExecutorConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LambdaExecutorConfiguration) -> dict:
+def _serialize_cbor(value: LambdaExecutorConfiguration) -> dict:
     out: dict = {}
     out["lambdaFunctionArn"] = value["lambda_function_arn"]
     return out
 
 
-def deserialize_cbor(data: dict) -> LambdaExecutorConfiguration:
+def _deserialize_cbor(data: dict) -> LambdaExecutorConfiguration:
     out: LambdaExecutorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("lambdaFunctionArn") is not None:
         out["lambda_function_arn"] = data["lambdaFunctionArn"]

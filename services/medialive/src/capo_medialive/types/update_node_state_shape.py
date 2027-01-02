@@ -10,5 +10,5 @@ UpdateNodeStateShape: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateNodeStateShape) -> str:
+def _serialize_json(value: UpdateNodeStateShape) -> str:
     return value

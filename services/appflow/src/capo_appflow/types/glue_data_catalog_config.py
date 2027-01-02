@@ -24,7 +24,7 @@ class GlueDataCatalogConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GlueDataCatalogConfig) -> dict:
+def _serialize_json(value: GlueDataCatalogConfig) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     out["databaseName"] = value["database_name"]
@@ -32,7 +32,7 @@ def serialize_json(value: GlueDataCatalogConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GlueDataCatalogConfig:
+def _deserialize_json(data: dict) -> GlueDataCatalogConfig:
     out: GlueDataCatalogConfig = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]

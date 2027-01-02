@@ -11,7 +11,7 @@ OutputSegmentList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> OutputSegmentList:
+def _deserialize_aws_json_1_1(data: list) -> OutputSegmentList:
     import capo_bedrock_data_automation_runtime.types.output_segment
 
     out: OutputSegmentList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> OutputSegmentList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_data_automation_runtime.types.output_segment.deserialize_aws_json_1_1(
+            capo_bedrock_data_automation_runtime.types.output_segment._deserialize_aws_json_1_1(
                 item
             )
         )

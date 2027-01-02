@@ -30,7 +30,7 @@ class DataDeletionJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DataDeletionJobSummary:
+def _deserialize_aws_json_1_1(data: dict) -> DataDeletionJobSummary:
     out: DataDeletionJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("dataDeletionJobArn") is not None:
         out["data_deletion_job_arn"] = data["dataDeletionJobArn"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataDeletionJobSummary:
         import capo_personalize.types.date
 
         out["creation_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["creationDateTime"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataDeletionJobSummary:
         import capo_personalize.types.date
 
         out["last_updated_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["lastUpdatedDateTime"]
             )
         )

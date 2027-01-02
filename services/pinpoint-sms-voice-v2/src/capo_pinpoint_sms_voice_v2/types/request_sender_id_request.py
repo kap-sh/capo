@@ -32,7 +32,7 @@ class RequestSenderIdRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RequestSenderIdRequest) -> dict:
+def _serialize_aws_json_1_0(value: RequestSenderIdRequest) -> dict:
     out: dict = {}
     out["SenderId"] = value["sender_id"]
     out["IsoCountryCode"] = value["iso_country_code"]
@@ -40,7 +40,7 @@ def serialize_aws_json_1_0(value: RequestSenderIdRequest) -> dict:
         import capo_pinpoint_sms_voice_v2.types.message_type_list
 
         out["MessageTypes"] = (
-            capo_pinpoint_sms_voice_v2.types.message_type_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.message_type_list._serialize_aws_json_1_0(
                 value["message_types"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_0(value: RequestSenderIdRequest) -> dict:
     if "tags" in value:
         import capo_pinpoint_sms_voice_v2.types.tag_list
 
-        out["Tags"] = capo_pinpoint_sms_voice_v2.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_pinpoint_sms_voice_v2.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     if "client_token" in value:

@@ -19,38 +19,38 @@ class PluginVisualTableQuerySort(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PluginVisualTableQuerySort) -> dict:
+def _serialize_json(value: PluginVisualTableQuerySort) -> dict:
     out: dict = {}
     if "row_sort" in value:
         import capo_quicksight.types.row_sort_list
 
-        out["RowSort"] = capo_quicksight.types.row_sort_list.serialize_json(
+        out["RowSort"] = capo_quicksight.types.row_sort_list._serialize_json(
             value["row_sort"]
         )
     if "items_limit_configuration" in value:
         import capo_quicksight.types.plugin_visual_items_limit_configuration
 
         out["ItemsLimitConfiguration"] = (
-            capo_quicksight.types.plugin_visual_items_limit_configuration.serialize_json(
+            capo_quicksight.types.plugin_visual_items_limit_configuration._serialize_json(
                 value["items_limit_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PluginVisualTableQuerySort:
+def _deserialize_json(data: dict) -> PluginVisualTableQuerySort:
     out: PluginVisualTableQuerySort = {}  # type: ignore[typeddict-item]
     if data.get("RowSort") is not None:
         import capo_quicksight.types.row_sort_list
 
-        out["row_sort"] = capo_quicksight.types.row_sort_list.deserialize_json(
+        out["row_sort"] = capo_quicksight.types.row_sort_list._deserialize_json(
             data["RowSort"]
         )
     if data.get("ItemsLimitConfiguration") is not None:
         import capo_quicksight.types.plugin_visual_items_limit_configuration
 
         out["items_limit_configuration"] = (
-            capo_quicksight.types.plugin_visual_items_limit_configuration.deserialize_json(
+            capo_quicksight.types.plugin_visual_items_limit_configuration._deserialize_json(
                 data["ItemsLimitConfiguration"]
             )
         )

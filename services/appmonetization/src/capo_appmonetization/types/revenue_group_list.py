@@ -11,12 +11,12 @@ RevenueGroupList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RevenueGroupList:
+def _deserialize_json(data: list) -> RevenueGroupList:
     import capo_appmonetization.types.revenue_group
 
     out: RevenueGroupList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appmonetization.types.revenue_group.deserialize_json(item))
+        out.append(capo_appmonetization.types.revenue_group._deserialize_json(item))
     return out

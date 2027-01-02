@@ -19,7 +19,7 @@ class Metric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Metric:
+def _deserialize_json(data: dict) -> Metric:
     out: Metric = {}  # type: ignore[typeddict-item]
     if data.get("frameName") is not None:
         out["frame_name"] = data["frameName"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> Metric:
     if data.get("threadStates") is not None:
         import capo_codeguruprofiler.types.strings
 
-        out["thread_states"] = capo_codeguruprofiler.types.strings.deserialize_json(
+        out["thread_states"] = capo_codeguruprofiler.types.strings._deserialize_json(
             data["threadStates"]
         )
     else:

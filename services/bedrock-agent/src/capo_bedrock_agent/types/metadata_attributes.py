@@ -11,19 +11,19 @@ MetadataAttributes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataAttributes) -> list:
+def _serialize_json(value: MetadataAttributes) -> list:
     import capo_bedrock_agent.types.metadata_attribute
 
     out: list = []
     for item in value:
-        out.append(capo_bedrock_agent.types.metadata_attribute.serialize_json(item))
+        out.append(capo_bedrock_agent.types.metadata_attribute._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: MetadataAttributes) -> list[Any]:
+def _redact_sensitive(value: MetadataAttributes) -> list[Any]:
     import capo_bedrock_agent.types.metadata_attribute
 
     return [
-        capo_bedrock_agent.types.metadata_attribute.redact_sensitive(item)
+        capo_bedrock_agent.types.metadata_attribute._redact_sensitive(item)
         for item in value
     ]

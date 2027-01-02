@@ -12,5 +12,5 @@ SensitiveDataItemCategory: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SensitiveDataItemCategory:
+def _deserialize_json(data: str) -> SensitiveDataItemCategory:
     return cast(SensitiveDataItemCategory, data)

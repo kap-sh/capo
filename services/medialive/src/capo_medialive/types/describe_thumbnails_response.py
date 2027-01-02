@@ -15,13 +15,13 @@ class DescribeThumbnailsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeThumbnailsResponse:
+def _deserialize_json(data: dict) -> DescribeThumbnailsResponse:
     out: DescribeThumbnailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("thumbnailDetails") is not None:
         import capo_medialive.types.__list_of_thumbnail_detail
 
         out["thumbnail_details"] = (
-            capo_medialive.types.__list_of_thumbnail_detail.deserialize_json(
+            capo_medialive.types.__list_of_thumbnail_detail._deserialize_json(
                 data["thumbnailDetails"]
             )
         )

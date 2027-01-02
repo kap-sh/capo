@@ -16,12 +16,12 @@ class PutTraceSegmentsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutTraceSegmentsRequest) -> dict:
+def _serialize_json(value: PutTraceSegmentsRequest) -> dict:
     out: dict = {}
     import capo_xray.types.trace_segment_document_list
 
     out["TraceSegmentDocuments"] = (
-        capo_xray.types.trace_segment_document_list.serialize_json(
+        capo_xray.types.trace_segment_document_list._serialize_json(
             value["trace_segment_documents"]
         )
     )

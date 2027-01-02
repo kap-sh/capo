@@ -18,9 +18,9 @@ AdsInteractionPublishOptInEventType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdsInteractionPublishOptInEventType) -> str:
+def _serialize_json(value: AdsInteractionPublishOptInEventType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AdsInteractionPublishOptInEventType:
+def _deserialize_json(data: str) -> AdsInteractionPublishOptInEventType:
     return cast(AdsInteractionPublishOptInEventType, data)

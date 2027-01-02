@@ -17,13 +17,13 @@ class ListJobRunAttemptsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListJobRunAttemptsResponse:
+def _deserialize_json(data: dict) -> ListJobRunAttemptsResponse:
     out: ListJobRunAttemptsResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobRunAttempts") is not None:
         import capo_emr_serverless.types.job_run_attempts
 
         out["job_run_attempts"] = (
-            capo_emr_serverless.types.job_run_attempts.deserialize_json(
+            capo_emr_serverless.types.job_run_attempts._deserialize_json(
                 data["jobRunAttempts"]
             )
         )

@@ -16,13 +16,13 @@ class ServiceTypeDetail(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ServiceTypeDetail:
+def _deserialize_ec2_query(el: Element) -> ServiceTypeDetail:
     out: ServiceTypeDetail = {}  # type: ignore[typeddict-item]
     child_service_type = el.find("serviceType")
     if child_service_type is not None:
         import capo_ec2.types.service_type
 
-        out["service_type"] = capo_ec2.types.service_type.deserialize_ec2_query(
+        out["service_type"] = capo_ec2.types.service_type._deserialize_ec2_query(
             child_service_type
         )
     return out

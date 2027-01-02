@@ -25,21 +25,21 @@ class UpdateDataTablePrimaryValuesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDataTablePrimaryValuesRequest) -> dict:
+def _serialize_json(value: UpdateDataTablePrimaryValuesRequest) -> dict:
     out: dict = {}
     import capo_connect.types.primary_values_set
 
-    out["PrimaryValues"] = capo_connect.types.primary_values_set.serialize_json(
+    out["PrimaryValues"] = capo_connect.types.primary_values_set._serialize_json(
         value["primary_values"]
     )
     import capo_connect.types.primary_values_set
 
-    out["NewPrimaryValues"] = capo_connect.types.primary_values_set.serialize_json(
+    out["NewPrimaryValues"] = capo_connect.types.primary_values_set._serialize_json(
         value["new_primary_values"]
     )
     import capo_connect.types.data_table_lock_version
 
-    out["LockVersion"] = capo_connect.types.data_table_lock_version.serialize_json(
+    out["LockVersion"] = capo_connect.types.data_table_lock_version._serialize_json(
         value["lock_version"]
     )
     return out

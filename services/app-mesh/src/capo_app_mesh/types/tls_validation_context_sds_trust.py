@@ -14,13 +14,13 @@ class TlsValidationContextSdsTrust(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TlsValidationContextSdsTrust) -> dict:
+def _serialize_json(value: TlsValidationContextSdsTrust) -> dict:
     out: dict = {}
     out["secretName"] = value["secret_name"]
     return out
 
 
-def deserialize_json(data: dict) -> TlsValidationContextSdsTrust:
+def _deserialize_json(data: dict) -> TlsValidationContextSdsTrust:
     out: TlsValidationContextSdsTrust = {}  # type: ignore[typeddict-item]
     if data.get("secretName") is not None:
         out["secret_name"] = data["secretName"]

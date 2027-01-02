@@ -19,7 +19,7 @@ class GetTemplateOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetTemplateOutput:
+def _deserialize_query(el: Element) -> GetTemplateOutput:
     out: GetTemplateOutput = {}  # type: ignore[typeddict-item]
     child_template_body = el.find("TemplateBody")
     if child_template_body is not None:
@@ -29,7 +29,7 @@ def deserialize_query(el: Element) -> GetTemplateOutput:
         import capo_cloudformation.types.stage_list
 
         out["stages_available"] = (
-            capo_cloudformation.types.stage_list.deserialize_query(
+            capo_cloudformation.types.stage_list._deserialize_query(
                 child_stages_available
             )
         )

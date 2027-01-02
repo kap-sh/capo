@@ -19,13 +19,13 @@ class ListStageDevicesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListStageDevicesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListStageDevicesResponse:
     out: ListStageDevicesResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeviceDeploymentSummaries") is not None:
         import capo_sagemaker.types.device_deployment_summaries
 
         out["device_deployment_summaries"] = (
-            capo_sagemaker.types.device_deployment_summaries.deserialize_aws_json_1_1(
+            capo_sagemaker.types.device_deployment_summaries._deserialize_aws_json_1_1(
                 data["DeviceDeploymentSummaries"]
             )
         )

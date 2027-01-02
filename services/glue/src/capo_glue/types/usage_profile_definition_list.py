@@ -11,7 +11,7 @@ UsageProfileDefinitionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> UsageProfileDefinitionList:
+def _deserialize_aws_json_1_1(data: list) -> UsageProfileDefinitionList:
     import capo_glue.types.usage_profile_definition
 
     out: UsageProfileDefinitionList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> UsageProfileDefinitionList:
         if item is None:
             continue
         out.append(
-            capo_glue.types.usage_profile_definition.deserialize_aws_json_1_1(item)
+            capo_glue.types.usage_profile_definition._deserialize_aws_json_1_1(item)
         )
     return out

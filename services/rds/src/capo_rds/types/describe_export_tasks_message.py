@@ -27,7 +27,7 @@ class DescribeExportTasksMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeExportTasksMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -40,7 +40,7 @@ def serialize_query(
     if "filters" in value:
         import capo_rds.types.filter_list
 
-        capo_rds.types.filter_list.serialize_query(
+        capo_rds.types.filter_list._serialize_query(
             value["filters"], pairs, f"{key_prefix}Filters"
         )
     if "marker" in value:
@@ -50,6 +50,6 @@ def serialize_query(
     if "source_type" in value:
         import capo_rds.types.export_source_type
 
-        capo_rds.types.export_source_type.serialize_query(
+        capo_rds.types.export_source_type._serialize_query(
             value["source_type"], pairs, f"{key_prefix}SourceType"
         )

@@ -23,7 +23,7 @@ RestoreConfiguration: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RestoreConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: RestoreConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RestoreConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_aws_json_1_0(value: RestoreConfiguration) -> dict:
         import capo_healthlake.types.continuous_backup_restore_configuration
 
         return {
-            "ContinuousBackupRestoreConfiguration": capo_healthlake.types.continuous_backup_restore_configuration.serialize_aws_json_1_0(
+            "ContinuousBackupRestoreConfiguration": capo_healthlake.types.continuous_backup_restore_configuration._serialize_aws_json_1_0(
                 value["ContinuousBackupRestoreConfiguration"]
             )
         }

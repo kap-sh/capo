@@ -24,5 +24,5 @@ SchemaStatusReasonCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SchemaStatusReasonCode:
+def _deserialize_json(data: str) -> SchemaStatusReasonCode:
     return cast(SchemaStatusReasonCode, data)

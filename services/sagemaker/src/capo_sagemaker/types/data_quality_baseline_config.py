@@ -24,7 +24,7 @@ class DataQualityBaselineConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataQualityBaselineConfig) -> dict:
+def _serialize_aws_json_1_1(value: DataQualityBaselineConfig) -> dict:
     out: dict = {}
     if "baselining_job_name" in value:
         out["BaseliningJobName"] = value["baselining_job_name"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: DataQualityBaselineConfig) -> dict:
         import capo_sagemaker.types.monitoring_constraints_resource
 
         out["ConstraintsResource"] = (
-            capo_sagemaker.types.monitoring_constraints_resource.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_constraints_resource._serialize_aws_json_1_1(
                 value["constraints_resource"]
             )
         )
@@ -40,14 +40,14 @@ def serialize_aws_json_1_1(value: DataQualityBaselineConfig) -> dict:
         import capo_sagemaker.types.monitoring_statistics_resource
 
         out["StatisticsResource"] = (
-            capo_sagemaker.types.monitoring_statistics_resource.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_statistics_resource._serialize_aws_json_1_1(
                 value["statistics_resource"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataQualityBaselineConfig:
+def _deserialize_aws_json_1_1(data: dict) -> DataQualityBaselineConfig:
     out: DataQualityBaselineConfig = {}  # type: ignore[typeddict-item]
     if data.get("BaseliningJobName") is not None:
         out["baselining_job_name"] = data["BaseliningJobName"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataQualityBaselineConfig:
         import capo_sagemaker.types.monitoring_constraints_resource
 
         out["constraints_resource"] = (
-            capo_sagemaker.types.monitoring_constraints_resource.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_constraints_resource._deserialize_aws_json_1_1(
                 data["ConstraintsResource"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataQualityBaselineConfig:
         import capo_sagemaker.types.monitoring_statistics_resource
 
         out["statistics_resource"] = (
-            capo_sagemaker.types.monitoring_statistics_resource.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_statistics_resource._deserialize_aws_json_1_1(
                 data["StatisticsResource"]
             )
         )

@@ -11,7 +11,7 @@ ExperienceEntitiesSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ExperienceEntitiesSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> ExperienceEntitiesSummaryList:
     import capo_kendra.types.experience_entities_summary
 
     out: ExperienceEntitiesSummaryList = []
@@ -19,15 +19,17 @@ def deserialize_aws_json_1_1(data: list) -> ExperienceEntitiesSummaryList:
         if item is None:
             continue
         out.append(
-            capo_kendra.types.experience_entities_summary.deserialize_aws_json_1_1(item)
+            capo_kendra.types.experience_entities_summary._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out
 
 
-def redact_sensitive(value: ExperienceEntitiesSummaryList) -> list[Any]:
+def _redact_sensitive(value: ExperienceEntitiesSummaryList) -> list[Any]:
     import capo_kendra.types.experience_entities_summary
 
     return [
-        capo_kendra.types.experience_entities_summary.redact_sensitive(item)
+        capo_kendra.types.experience_entities_summary._redact_sensitive(item)
         for item in value
     ]

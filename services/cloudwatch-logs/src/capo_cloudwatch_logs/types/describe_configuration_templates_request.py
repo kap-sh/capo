@@ -32,21 +32,21 @@ class DescribeConfigurationTemplatesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeConfigurationTemplatesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeConfigurationTemplatesRequest) -> dict:
     out: dict = {}
     if "service" in value:
         out["service"] = value["service"]
     if "log_types" in value:
         import capo_cloudwatch_logs.types.log_types
 
-        out["logTypes"] = capo_cloudwatch_logs.types.log_types.serialize_aws_json_1_1(
+        out["logTypes"] = capo_cloudwatch_logs.types.log_types._serialize_aws_json_1_1(
             value["log_types"]
         )
     if "resource_types" in value:
         import capo_cloudwatch_logs.types.resource_types
 
         out["resourceTypes"] = (
-            capo_cloudwatch_logs.types.resource_types.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.resource_types._serialize_aws_json_1_1(
                 value["resource_types"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: DescribeConfigurationTemplatesRequest) -> dict
         import capo_cloudwatch_logs.types.delivery_destination_types
 
         out["deliveryDestinationTypes"] = (
-            capo_cloudwatch_logs.types.delivery_destination_types.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.delivery_destination_types._serialize_aws_json_1_1(
                 value["delivery_destination_types"]
             )
         )

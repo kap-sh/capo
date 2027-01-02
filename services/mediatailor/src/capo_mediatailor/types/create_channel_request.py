@@ -37,46 +37,46 @@ class CreateChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateChannelRequest) -> dict:
+def _serialize_json(value: CreateChannelRequest) -> dict:
     out: dict = {}
     if "filler_slate" in value:
         import capo_mediatailor.types.slate_source
 
-        out["FillerSlate"] = capo_mediatailor.types.slate_source.serialize_json(
+        out["FillerSlate"] = capo_mediatailor.types.slate_source._serialize_json(
             value["filler_slate"]
         )
     import capo_mediatailor.types.request_outputs
 
-    out["Outputs"] = capo_mediatailor.types.request_outputs.serialize_json(
+    out["Outputs"] = capo_mediatailor.types.request_outputs._serialize_json(
         value["outputs"]
     )
     import capo_mediatailor.types.playback_mode
 
-    out["PlaybackMode"] = capo_mediatailor.types.playback_mode.serialize_json(
+    out["PlaybackMode"] = capo_mediatailor.types.playback_mode._serialize_json(
         value["playback_mode"]
     )
     if "tags" in value:
         import capo_mediatailor.types.__map_of__string
 
-        out["tags"] = capo_mediatailor.types.__map_of__string.serialize_json(
+        out["tags"] = capo_mediatailor.types.__map_of__string._serialize_json(
             value["tags"]
         )
     if "tier" in value:
         import capo_mediatailor.types.tier
 
-        out["Tier"] = capo_mediatailor.types.tier.serialize_json(value["tier"])
+        out["Tier"] = capo_mediatailor.types.tier._serialize_json(value["tier"])
     if "time_shift_configuration" in value:
         import capo_mediatailor.types.time_shift_configuration
 
         out["TimeShiftConfiguration"] = (
-            capo_mediatailor.types.time_shift_configuration.serialize_json(
+            capo_mediatailor.types.time_shift_configuration._serialize_json(
                 value["time_shift_configuration"]
             )
         )
     if "audiences" in value:
         import capo_mediatailor.types.audiences
 
-        out["Audiences"] = capo_mediatailor.types.audiences.serialize_json(
+        out["Audiences"] = capo_mediatailor.types.audiences._serialize_json(
             value["audiences"]
         )
     return out

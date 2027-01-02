@@ -26,7 +26,7 @@ class ComplianceStringFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ComplianceStringFilter) -> dict:
+def _serialize_aws_json_1_1(value: ComplianceStringFilter) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: ComplianceStringFilter) -> dict:
         import capo_ssm.types.compliance_string_filter_value_list
 
         out["Values"] = (
-            capo_ssm.types.compliance_string_filter_value_list.serialize_aws_json_1_1(
+            capo_ssm.types.compliance_string_filter_value_list._serialize_aws_json_1_1(
                 value["values"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: ComplianceStringFilter) -> dict:
         import capo_ssm.types.compliance_query_operator_type
 
         out["Type"] = (
-            capo_ssm.types.compliance_query_operator_type.serialize_aws_json_1_1(
+            capo_ssm.types.compliance_query_operator_type._serialize_aws_json_1_1(
                 value["type"]
             )
         )

@@ -17,13 +17,13 @@ class BatchCreateSecurityRequirementsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchCreateSecurityRequirementsOutput:
+def _deserialize_json(data: dict) -> BatchCreateSecurityRequirementsOutput:
     out: BatchCreateSecurityRequirementsOutput = {}  # type: ignore[typeddict-item]
     if data.get("securityRequirements") is not None:
         import capo_securityagent.types.batch_create_security_requirement_result_list
 
         out["security_requirements"] = (
-            capo_securityagent.types.batch_create_security_requirement_result_list.deserialize_json(
+            capo_securityagent.types.batch_create_security_requirement_result_list._deserialize_json(
                 data["securityRequirements"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> BatchCreateSecurityRequirementsOutput:
         import capo_securityagent.types.batch_security_requirement_errors
 
         out["errors"] = (
-            capo_securityagent.types.batch_security_requirement_errors.deserialize_json(
+            capo_securityagent.types.batch_security_requirement_errors._deserialize_json(
                 data["errors"]
             )
         )

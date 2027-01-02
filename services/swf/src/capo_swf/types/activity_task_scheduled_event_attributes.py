@@ -50,12 +50,12 @@ class ActivityTaskScheduledEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ActivityTaskScheduledEventAttributes:
+def _deserialize_aws_json_1_0(data: dict) -> ActivityTaskScheduledEventAttributes:
     out: ActivityTaskScheduledEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("activityType") is not None:
         import capo_swf.types.activity_type
 
-        out["activity_type"] = capo_swf.types.activity_type.deserialize_aws_json_1_0(
+        out["activity_type"] = capo_swf.types.activity_type._deserialize_aws_json_1_0(
             data["activityType"]
         )
     else:
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_0(data: dict) -> ActivityTaskScheduledEventAttributes
     if data.get("taskList") is not None:
         import capo_swf.types.task_list
 
-        out["task_list"] = capo_swf.types.task_list.deserialize_aws_json_1_0(
+        out["task_list"] = capo_swf.types.task_list._deserialize_aws_json_1_0(
             data["taskList"]
         )
     else:

@@ -58,13 +58,13 @@ class AwsCloudFrontDistributionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCloudFrontDistributionDetails) -> dict:
+def _serialize_json(value: AwsCloudFrontDistributionDetails) -> dict:
     out: dict = {}
     if "cache_behaviors" in value:
         import capo_securityhub.types.aws_cloud_front_distribution_cache_behaviors
 
         out["CacheBehaviors"] = (
-            capo_securityhub.types.aws_cloud_front_distribution_cache_behaviors.serialize_json(
+            capo_securityhub.types.aws_cloud_front_distribution_cache_behaviors._serialize_json(
                 value["cache_behaviors"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_json(value: AwsCloudFrontDistributionDetails) -> dict:
         import capo_securityhub.types.aws_cloud_front_distribution_default_cache_behavior
 
         out["DefaultCacheBehavior"] = (
-            capo_securityhub.types.aws_cloud_front_distribution_default_cache_behavior.serialize_json(
+            capo_securityhub.types.aws_cloud_front_distribution_default_cache_behavior._serialize_json(
                 value["default_cache_behavior"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_json(value: AwsCloudFrontDistributionDetails) -> dict:
         import capo_securityhub.types.aws_cloud_front_distribution_logging
 
         out["Logging"] = (
-            capo_securityhub.types.aws_cloud_front_distribution_logging.serialize_json(
+            capo_securityhub.types.aws_cloud_front_distribution_logging._serialize_json(
                 value["logging"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_json(value: AwsCloudFrontDistributionDetails) -> dict:
         import capo_securityhub.types.aws_cloud_front_distribution_origins
 
         out["Origins"] = (
-            capo_securityhub.types.aws_cloud_front_distribution_origins.serialize_json(
+            capo_securityhub.types.aws_cloud_front_distribution_origins._serialize_json(
                 value["origins"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_json(value: AwsCloudFrontDistributionDetails) -> dict:
         import capo_securityhub.types.aws_cloud_front_distribution_origin_groups
 
         out["OriginGroups"] = (
-            capo_securityhub.types.aws_cloud_front_distribution_origin_groups.serialize_json(
+            capo_securityhub.types.aws_cloud_front_distribution_origin_groups._serialize_json(
                 value["origin_groups"]
             )
         )
@@ -112,7 +112,7 @@ def serialize_json(value: AwsCloudFrontDistributionDetails) -> dict:
         import capo_securityhub.types.aws_cloud_front_distribution_viewer_certificate
 
         out["ViewerCertificate"] = (
-            capo_securityhub.types.aws_cloud_front_distribution_viewer_certificate.serialize_json(
+            capo_securityhub.types.aws_cloud_front_distribution_viewer_certificate._serialize_json(
                 value["viewer_certificate"]
             )
         )
@@ -123,13 +123,13 @@ def serialize_json(value: AwsCloudFrontDistributionDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsCloudFrontDistributionDetails:
+def _deserialize_json(data: dict) -> AwsCloudFrontDistributionDetails:
     out: AwsCloudFrontDistributionDetails = {}  # type: ignore[typeddict-item]
     if data.get("CacheBehaviors") is not None:
         import capo_securityhub.types.aws_cloud_front_distribution_cache_behaviors
 
         out["cache_behaviors"] = (
-            capo_securityhub.types.aws_cloud_front_distribution_cache_behaviors.deserialize_json(
+            capo_securityhub.types.aws_cloud_front_distribution_cache_behaviors._deserialize_json(
                 data["CacheBehaviors"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_json(data: dict) -> AwsCloudFrontDistributionDetails:
         import capo_securityhub.types.aws_cloud_front_distribution_default_cache_behavior
 
         out["default_cache_behavior"] = (
-            capo_securityhub.types.aws_cloud_front_distribution_default_cache_behavior.deserialize_json(
+            capo_securityhub.types.aws_cloud_front_distribution_default_cache_behavior._deserialize_json(
                 data["DefaultCacheBehavior"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_json(data: dict) -> AwsCloudFrontDistributionDetails:
         import capo_securityhub.types.aws_cloud_front_distribution_logging
 
         out["logging"] = (
-            capo_securityhub.types.aws_cloud_front_distribution_logging.deserialize_json(
+            capo_securityhub.types.aws_cloud_front_distribution_logging._deserialize_json(
                 data["Logging"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_json(data: dict) -> AwsCloudFrontDistributionDetails:
         import capo_securityhub.types.aws_cloud_front_distribution_origins
 
         out["origins"] = (
-            capo_securityhub.types.aws_cloud_front_distribution_origins.deserialize_json(
+            capo_securityhub.types.aws_cloud_front_distribution_origins._deserialize_json(
                 data["Origins"]
             )
         )
@@ -169,7 +169,7 @@ def deserialize_json(data: dict) -> AwsCloudFrontDistributionDetails:
         import capo_securityhub.types.aws_cloud_front_distribution_origin_groups
 
         out["origin_groups"] = (
-            capo_securityhub.types.aws_cloud_front_distribution_origin_groups.deserialize_json(
+            capo_securityhub.types.aws_cloud_front_distribution_origin_groups._deserialize_json(
                 data["OriginGroups"]
             )
         )
@@ -177,7 +177,7 @@ def deserialize_json(data: dict) -> AwsCloudFrontDistributionDetails:
         import capo_securityhub.types.aws_cloud_front_distribution_viewer_certificate
 
         out["viewer_certificate"] = (
-            capo_securityhub.types.aws_cloud_front_distribution_viewer_certificate.deserialize_json(
+            capo_securityhub.types.aws_cloud_front_distribution_viewer_certificate._deserialize_json(
                 data["ViewerCertificate"]
             )
         )

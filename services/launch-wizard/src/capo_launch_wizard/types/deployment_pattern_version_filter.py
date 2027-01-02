@@ -17,19 +17,19 @@ class DeploymentPatternVersionFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentPatternVersionFilter) -> dict:
+def _serialize_json(value: DeploymentPatternVersionFilter) -> dict:
     out: dict = {}
     import capo_launch_wizard.types.deployment_pattern_version_filter_key
 
     out["name"] = (
-        capo_launch_wizard.types.deployment_pattern_version_filter_key.serialize_json(
+        capo_launch_wizard.types.deployment_pattern_version_filter_key._serialize_json(
             value["name"]
         )
     )
     import capo_launch_wizard.types.deployment_pattern_version_filter_values
 
     out["values"] = (
-        capo_launch_wizard.types.deployment_pattern_version_filter_values.serialize_json(
+        capo_launch_wizard.types.deployment_pattern_version_filter_values._serialize_json(
             value["values"]
         )
     )

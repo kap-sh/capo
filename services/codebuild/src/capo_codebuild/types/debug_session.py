@@ -17,7 +17,7 @@ class DebugSession(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DebugSession:
+def _deserialize_aws_json_1_1(data: dict) -> DebugSession:
     out: DebugSession = {}  # type: ignore[typeddict-item]
     if data.get("sessionEnabled") is not None:
         out["session_enabled"] = data["sessionEnabled"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> DebugSession:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DebugSession:
+def _deserialize_cbor(data: dict) -> DebugSession:
     out: DebugSession = {}  # type: ignore[typeddict-item]
     if data.get("sessionEnabled") is not None:
         out["session_enabled"] = data["sessionEnabled"]

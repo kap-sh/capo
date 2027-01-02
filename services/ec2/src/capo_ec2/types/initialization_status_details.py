@@ -23,14 +23,14 @@ class InitializationStatusDetails(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InitializationStatusDetails:
+def _deserialize_ec2_query(el: Element) -> InitializationStatusDetails:
     out: InitializationStatusDetails = {}  # type: ignore[typeddict-item]
     child_initialization_type = el.find("initializationType")
     if child_initialization_type is not None:
         import capo_ec2.types.initialization_type
 
         out["initialization_type"] = (
-            capo_ec2.types.initialization_type.deserialize_ec2_query(
+            capo_ec2.types.initialization_type._deserialize_ec2_query(
                 child_initialization_type
             )
         )

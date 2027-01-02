@@ -17,7 +17,7 @@ class DeleteRequesterGatewayResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteRequesterGatewayResponse:
+def _deserialize_json(data: dict) -> DeleteRequesterGatewayResponse:
     out: DeleteRequesterGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayId") is not None:
         out["gateway_id"] = data["gatewayId"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> DeleteRequesterGatewayResponse:
     if data.get("status") is not None:
         import capo_rtbfabric.types.requester_gateway_status
 
-        out["status"] = capo_rtbfabric.types.requester_gateway_status.deserialize_json(
+        out["status"] = capo_rtbfabric.types.requester_gateway_status._deserialize_json(
             data["status"]
         )
     else:

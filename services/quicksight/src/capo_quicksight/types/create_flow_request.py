@@ -33,7 +33,7 @@ class CreateFlowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFlowRequest) -> dict:
+def _serialize_json(value: CreateFlowRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -42,7 +42,7 @@ def serialize_json(value: CreateFlowRequest) -> dict:
     if "permissions" in value:
         import capo_quicksight.types.permissions_list
 
-        out["Permissions"] = capo_quicksight.types.permissions_list.serialize_json(
+        out["Permissions"] = capo_quicksight.types.permissions_list._serialize_json(
             value["permissions"]
         )
     if "client_token" in value:
@@ -50,7 +50,7 @@ def serialize_json(value: CreateFlowRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateFlowRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateFlowRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "flow_definition" in value:
         out["flow_definition"] = "*** Sensitive Data Redacted ***"

@@ -19,37 +19,37 @@ class Ac4Bed(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ac4Bed) -> dict:
+def _serialize_json(value: Ac4Bed) -> dict:
     out: dict = {}
     if "bitstream_mode" in value:
         import capo_medialive.types.ac4_bitstream_mode
 
-        out["bitstreamMode"] = capo_medialive.types.ac4_bitstream_mode.serialize_json(
+        out["bitstreamMode"] = capo_medialive.types.ac4_bitstream_mode._serialize_json(
             value["bitstream_mode"]
         )
     if "coding_mode" in value:
         import capo_medialive.types.ac4_coding_mode
 
-        out["codingMode"] = capo_medialive.types.ac4_coding_mode.serialize_json(
+        out["codingMode"] = capo_medialive.types.ac4_coding_mode._serialize_json(
             value["coding_mode"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Ac4Bed:
+def _deserialize_json(data: dict) -> Ac4Bed:
     out: Ac4Bed = {}  # type: ignore[typeddict-item]
     if data.get("bitstreamMode") is not None:
         import capo_medialive.types.ac4_bitstream_mode
 
         out["bitstream_mode"] = (
-            capo_medialive.types.ac4_bitstream_mode.deserialize_json(
+            capo_medialive.types.ac4_bitstream_mode._deserialize_json(
                 data["bitstreamMode"]
             )
         )
     if data.get("codingMode") is not None:
         import capo_medialive.types.ac4_coding_mode
 
-        out["coding_mode"] = capo_medialive.types.ac4_coding_mode.deserialize_json(
+        out["coding_mode"] = capo_medialive.types.ac4_coding_mode._deserialize_json(
             data["codingMode"]
         )
     return out

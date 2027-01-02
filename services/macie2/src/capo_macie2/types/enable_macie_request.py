@@ -22,7 +22,7 @@ class EnableMacieRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnableMacieRequest) -> dict:
+def _serialize_json(value: EnableMacieRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -30,12 +30,12 @@ def serialize_json(value: EnableMacieRequest) -> dict:
         import capo_macie2.types.finding_publishing_frequency
 
         out["findingPublishingFrequency"] = (
-            capo_macie2.types.finding_publishing_frequency.serialize_json(
+            capo_macie2.types.finding_publishing_frequency._serialize_json(
                 value["finding_publishing_frequency"]
             )
         )
     if "status" in value:
         import capo_macie2.types.macie_status
 
-        out["status"] = capo_macie2.types.macie_status.serialize_json(value["status"])
+        out["status"] = capo_macie2.types.macie_status._serialize_json(value["status"])
     return out

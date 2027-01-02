@@ -24,7 +24,7 @@ class CreateClusterSubnetGroupMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateClusterSubnetGroupMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -40,12 +40,12 @@ def serialize_query(
     if "subnet_ids" in value:
         import capo_redshift.types.subnet_identifier_list
 
-        capo_redshift.types.subnet_identifier_list.serialize_query(
+        capo_redshift.types.subnet_identifier_list._serialize_query(
             value["subnet_ids"], pairs, f"{key_prefix}SubnetIds"
         )
     if "tags" in value:
         import capo_redshift.types.tag_list
 
-        capo_redshift.types.tag_list.serialize_query(
+        capo_redshift.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )

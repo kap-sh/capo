@@ -34,20 +34,20 @@ class RouteTransitPlace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteTransitPlace:
+def _deserialize_json(data: dict) -> RouteTransitPlace:
     out: RouteTransitPlace = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("OriginalPosition") is not None:
         import capo_geo_routes.types.position23
 
-        out["original_position"] = capo_geo_routes.types.position23.deserialize_json(
+        out["original_position"] = capo_geo_routes.types.position23._deserialize_json(
             data["OriginalPosition"]
         )
     if data.get("Position") is not None:
         import capo_geo_routes.types.position23
 
-        out["position"] = capo_geo_routes.types.position23.deserialize_json(
+        out["position"] = capo_geo_routes.types.position23._deserialize_json(
             data["Position"]
         )
     else:
@@ -56,14 +56,14 @@ def deserialize_json(data: dict) -> RouteTransitPlace:
         import capo_geo_routes.types.route_station_details
 
         out["station_details"] = (
-            capo_geo_routes.types.route_station_details.deserialize_json(
+            capo_geo_routes.types.route_station_details._deserialize_json(
                 data["StationDetails"]
             )
         )
     if data.get("Type") is not None:
         import capo_geo_routes.types.route_transit_place_type
 
-        out["type"] = capo_geo_routes.types.route_transit_place_type.deserialize_json(
+        out["type"] = capo_geo_routes.types.route_transit_place_type._deserialize_json(
             data["Type"]
         )
     if data.get("WaypointIndex") is not None:
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> RouteTransitPlace:
     return out
 
 
-def redact_sensitive(value: RouteTransitPlace) -> dict[str, Any]:
+def _redact_sensitive(value: RouteTransitPlace) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -83,7 +83,7 @@ def redact_sensitive(value: RouteTransitPlace) -> dict[str, Any]:
         import capo_geo_routes.types.route_station_details
 
         out["station_details"] = (
-            capo_geo_routes.types.route_station_details.redact_sensitive(
+            capo_geo_routes.types.route_station_details._redact_sensitive(
                 value["station_details"]
             )
         )

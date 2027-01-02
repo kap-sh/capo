@@ -24,7 +24,7 @@ class Parameter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Parameter:
+def _deserialize_aws_json_1_1(data: dict) -> Parameter:
     out: Parameter = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> Parameter:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Parameter:
+def _deserialize_cbor(data: dict) -> Parameter:
     out: Parameter = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

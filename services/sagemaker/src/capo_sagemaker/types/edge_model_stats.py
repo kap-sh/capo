@@ -9,12 +9,12 @@ EdgeModelStats: TypeAlias = list["capo_sagemaker.types.edge_model_stat.EdgeModel
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EdgeModelStats:
+def _deserialize_aws_json_1_1(data: list) -> EdgeModelStats:
     import capo_sagemaker.types.edge_model_stat
 
     out: EdgeModelStats = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sagemaker.types.edge_model_stat.deserialize_aws_json_1_1(item))
+        out.append(capo_sagemaker.types.edge_model_stat._deserialize_aws_json_1_1(item))
     return out

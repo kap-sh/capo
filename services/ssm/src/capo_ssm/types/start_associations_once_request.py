@@ -14,11 +14,11 @@ class StartAssociationsOnceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartAssociationsOnceRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartAssociationsOnceRequest) -> dict:
     out: dict = {}
     import capo_ssm.types.association_id_list
 
-    out["AssociationIds"] = capo_ssm.types.association_id_list.serialize_aws_json_1_1(
+    out["AssociationIds"] = capo_ssm.types.association_id_list._serialize_aws_json_1_1(
         value["association_ids"]
     )
     return out

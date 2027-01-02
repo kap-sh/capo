@@ -26,7 +26,7 @@ SloTimeWindow: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SloTimeWindow) -> dict:
+def _serialize_cbor(value: SloTimeWindow) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SloTimeWindow: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_cbor(value: SloTimeWindow) -> dict:
         import capo_cloudwatchomni.types.slo_rolling_window
 
         return {
-            "rolling": capo_cloudwatchomni.types.slo_rolling_window.serialize_cbor(
+            "rolling": capo_cloudwatchomni.types.slo_rolling_window._serialize_cbor(
                 value["rolling"]
             )
         }
@@ -43,7 +43,7 @@ def serialize_cbor(value: SloTimeWindow) -> dict:
         import capo_cloudwatchomni.types.slo_calendar_window
 
         return {
-            "calendar": capo_cloudwatchomni.types.slo_calendar_window.serialize_cbor(
+            "calendar": capo_cloudwatchomni.types.slo_calendar_window._serialize_cbor(
                 value["calendar"]
             )
         }
@@ -51,12 +51,12 @@ def serialize_cbor(value: SloTimeWindow) -> dict:
         raise SerializationError("SloTimeWindow: no variant present")
 
 
-def deserialize_cbor(data: dict) -> SloTimeWindow:
+def _deserialize_cbor(data: dict) -> SloTimeWindow:
     if data.get("rolling") is not None:
         import capo_cloudwatchomni.types.slo_rolling_window
 
         return {
-            "rolling": capo_cloudwatchomni.types.slo_rolling_window.deserialize_cbor(
+            "rolling": capo_cloudwatchomni.types.slo_rolling_window._deserialize_cbor(
                 data["rolling"]
             )
         }
@@ -64,7 +64,7 @@ def deserialize_cbor(data: dict) -> SloTimeWindow:
         import capo_cloudwatchomni.types.slo_calendar_window
 
         return {
-            "calendar": capo_cloudwatchomni.types.slo_calendar_window.deserialize_cbor(
+            "calendar": capo_cloudwatchomni.types.slo_calendar_window._deserialize_cbor(
                 data["calendar"]
             )
         }

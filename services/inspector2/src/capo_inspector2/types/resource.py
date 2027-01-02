@@ -38,7 +38,7 @@ class Resource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Resource:
+def _deserialize_json(data: dict) -> Resource:
     out: Resource = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -55,11 +55,11 @@ def deserialize_json(data: dict) -> Resource:
     if data.get("tags") is not None:
         import capo_inspector2.types.tag_map
 
-        out["tags"] = capo_inspector2.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_inspector2.types.tag_map._deserialize_json(data["tags"])
     if data.get("details") is not None:
         import capo_inspector2.types.resource_details
 
-        out["details"] = capo_inspector2.types.resource_details.deserialize_json(
+        out["details"] = capo_inspector2.types.resource_details._deserialize_json(
             data["details"]
         )
     if data.get("provider") is not None:

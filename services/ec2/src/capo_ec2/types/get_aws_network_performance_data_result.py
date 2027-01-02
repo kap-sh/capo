@@ -19,13 +19,13 @@ class GetAwsNetworkPerformanceDataResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetAwsNetworkPerformanceDataResult:
+def _deserialize_ec2_query(el: Element) -> GetAwsNetworkPerformanceDataResult:
     out: GetAwsNetworkPerformanceDataResult = {}  # type: ignore[typeddict-item]
     child_data_responses = el.find("dataResponseSet")
     if child_data_responses is not None:
         import capo_ec2.types.data_responses
 
-        out["data_responses"] = capo_ec2.types.data_responses.deserialize_ec2_query(
+        out["data_responses"] = capo_ec2.types.data_responses._deserialize_ec2_query(
             child_data_responses
         )
     child_next_token = el.find("nextToken")

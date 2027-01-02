@@ -30,7 +30,7 @@ class RowLevelPermissionDataSet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RowLevelPermissionDataSet) -> dict:
+def _serialize_json(value: RowLevelPermissionDataSet) -> dict:
     out: dict = {}
     if "namespace" in value:
         out["Namespace"] = value["namespace"]
@@ -38,7 +38,7 @@ def serialize_json(value: RowLevelPermissionDataSet) -> dict:
     import capo_quicksight.types.row_level_permission_policy
 
     out["PermissionPolicy"] = (
-        capo_quicksight.types.row_level_permission_policy.serialize_json(
+        capo_quicksight.types.row_level_permission_policy._serialize_json(
             value["permission_policy"]
         )
     )
@@ -46,18 +46,18 @@ def serialize_json(value: RowLevelPermissionDataSet) -> dict:
         import capo_quicksight.types.row_level_permission_format_version
 
         out["FormatVersion"] = (
-            capo_quicksight.types.row_level_permission_format_version.serialize_json(
+            capo_quicksight.types.row_level_permission_format_version._serialize_json(
                 value["format_version"]
             )
         )
     if "status" in value:
         import capo_quicksight.types.status
 
-        out["Status"] = capo_quicksight.types.status.serialize_json(value["status"])
+        out["Status"] = capo_quicksight.types.status._serialize_json(value["status"])
     return out
 
 
-def deserialize_json(data: dict) -> RowLevelPermissionDataSet:
+def _deserialize_json(data: dict) -> RowLevelPermissionDataSet:
     out: RowLevelPermissionDataSet = {}  # type: ignore[typeddict-item]
     if data.get("Namespace") is not None:
         out["namespace"] = data["Namespace"]
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> RowLevelPermissionDataSet:
         import capo_quicksight.types.row_level_permission_policy
 
         out["permission_policy"] = (
-            capo_quicksight.types.row_level_permission_policy.deserialize_json(
+            capo_quicksight.types.row_level_permission_policy._deserialize_json(
                 data["PermissionPolicy"]
             )
         )
@@ -84,12 +84,12 @@ def deserialize_json(data: dict) -> RowLevelPermissionDataSet:
         import capo_quicksight.types.row_level_permission_format_version
 
         out["format_version"] = (
-            capo_quicksight.types.row_level_permission_format_version.deserialize_json(
+            capo_quicksight.types.row_level_permission_format_version._deserialize_json(
                 data["FormatVersion"]
             )
         )
     if data.get("Status") is not None:
         import capo_quicksight.types.status
 
-        out["status"] = capo_quicksight.types.status.deserialize_json(data["Status"])
+        out["status"] = capo_quicksight.types.status._deserialize_json(data["Status"])
     return out

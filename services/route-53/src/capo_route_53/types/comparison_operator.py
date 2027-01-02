@@ -13,9 +13,9 @@ ComparisonOperator: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def from_xml_text(text: str) -> ComparisonOperator:
+def _from_xml_text(text: str) -> ComparisonOperator:
     return cast(ComparisonOperator, text)
 
 
-def deserialize_xml(el: Element) -> ComparisonOperator:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> ComparisonOperator:
+    return _from_xml_text(el.text or "")

@@ -22,7 +22,7 @@ class UserAccessLoggingSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UserAccessLoggingSettings:
+def _deserialize_json(data: dict) -> UserAccessLoggingSettings:
     out: UserAccessLoggingSettings = {}  # type: ignore[typeddict-item]
     if data.get("userAccessLoggingSettingsArn") is not None:
         out["user_access_logging_settings_arn"] = data["userAccessLoggingSettingsArn"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> UserAccessLoggingSettings:
         import capo_workspaces_web.types.arn_list
 
         out["associated_portal_arns"] = (
-            capo_workspaces_web.types.arn_list.deserialize_json(
+            capo_workspaces_web.types.arn_list._deserialize_json(
                 data["associatedPortalArns"]
             )
         )

@@ -54,7 +54,7 @@ class GetCentralizationRuleForOrganizationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCentralizationRuleForOrganizationOutput:
+def _deserialize_json(data: dict) -> GetCentralizationRuleForOrganizationOutput:
     out: GetCentralizationRuleForOrganizationOutput = {}  # type: ignore[typeddict-item]
     if data.get("RuleName") is not None:
         out["rule_name"] = data["RuleName"]
@@ -71,14 +71,16 @@ def deserialize_json(data: dict) -> GetCentralizationRuleForOrganizationOutput:
     if data.get("RuleHealth") is not None:
         import capo_observabilityadmin.types.rule_health
 
-        out["rule_health"] = capo_observabilityadmin.types.rule_health.deserialize_json(
-            data["RuleHealth"]
+        out["rule_health"] = (
+            capo_observabilityadmin.types.rule_health._deserialize_json(
+                data["RuleHealth"]
+            )
         )
     if data.get("FailureReason") is not None:
         import capo_observabilityadmin.types.centralization_failure_reason
 
         out["failure_reason"] = (
-            capo_observabilityadmin.types.centralization_failure_reason.deserialize_json(
+            capo_observabilityadmin.types.centralization_failure_reason._deserialize_json(
                 data["FailureReason"]
             )
         )
@@ -86,7 +88,7 @@ def deserialize_json(data: dict) -> GetCentralizationRuleForOrganizationOutput:
         import capo_observabilityadmin.types.tag_propagation_status
 
         out["tag_propagation_status"] = (
-            capo_observabilityadmin.types.tag_propagation_status.deserialize_json(
+            capo_observabilityadmin.types.tag_propagation_status._deserialize_json(
                 data["TagPropagationStatus"]
             )
         )
@@ -94,7 +96,7 @@ def deserialize_json(data: dict) -> GetCentralizationRuleForOrganizationOutput:
         import capo_observabilityadmin.types.tag_propagation_failure_reason
 
         out["tag_propagation_failure_reason"] = (
-            capo_observabilityadmin.types.tag_propagation_failure_reason.deserialize_json(
+            capo_observabilityadmin.types.tag_propagation_failure_reason._deserialize_json(
                 data["TagPropagationFailureReason"]
             )
         )
@@ -102,7 +104,7 @@ def deserialize_json(data: dict) -> GetCentralizationRuleForOrganizationOutput:
         import capo_observabilityadmin.types.context_graph_status
 
         out["context_graph_status"] = (
-            capo_observabilityadmin.types.context_graph_status.deserialize_json(
+            capo_observabilityadmin.types.context_graph_status._deserialize_json(
                 data["ContextGraphStatus"]
             )
         )
@@ -110,7 +112,7 @@ def deserialize_json(data: dict) -> GetCentralizationRuleForOrganizationOutput:
         import capo_observabilityadmin.types.centralization_rule
 
         out["centralization_rule"] = (
-            capo_observabilityadmin.types.centralization_rule.deserialize_json(
+            capo_observabilityadmin.types.centralization_rule._deserialize_json(
                 data["CentralizationRule"]
             )
         )

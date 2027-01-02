@@ -17,17 +17,17 @@ class ChallengePreference(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ChallengePreference) -> dict:
+def _serialize_aws_json_1_1(value: ChallengePreference) -> dict:
     out: dict = {}
     import capo_rekognition.types.challenge_type
 
-    out["Type"] = capo_rekognition.types.challenge_type.serialize_aws_json_1_1(
+    out["Type"] = capo_rekognition.types.challenge_type._serialize_aws_json_1_1(
         value["type"]
     )
     if "versions" in value:
         import capo_rekognition.types.versions
 
-        out["Versions"] = capo_rekognition.types.versions.serialize_aws_json_1_1(
+        out["Versions"] = capo_rekognition.types.versions._serialize_aws_json_1_1(
             value["versions"]
         )
     return out

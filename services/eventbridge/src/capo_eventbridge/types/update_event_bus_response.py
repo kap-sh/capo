@@ -34,7 +34,7 @@ class UpdateEventBusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateEventBusResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateEventBusResponse:
     out: UpdateEventBusResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -48,14 +48,14 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateEventBusResponse:
         import capo_eventbridge.types.dead_letter_config
 
         out["dead_letter_config"] = (
-            capo_eventbridge.types.dead_letter_config.deserialize_aws_json_1_1(
+            capo_eventbridge.types.dead_letter_config._deserialize_aws_json_1_1(
                 data["DeadLetterConfig"]
             )
         )
     if data.get("LogConfig") is not None:
         import capo_eventbridge.types.log_config
 
-        out["log_config"] = capo_eventbridge.types.log_config.deserialize_aws_json_1_1(
+        out["log_config"] = capo_eventbridge.types.log_config._deserialize_aws_json_1_1(
             data["LogConfig"]
         )
     return out

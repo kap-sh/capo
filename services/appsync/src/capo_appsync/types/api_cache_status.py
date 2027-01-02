@@ -12,5 +12,5 @@ ApiCacheStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ApiCacheStatus:
+def _deserialize_json(data: str) -> ApiCacheStatus:
     return cast(ApiCacheStatus, data)

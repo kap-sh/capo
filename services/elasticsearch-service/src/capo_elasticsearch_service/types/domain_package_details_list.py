@@ -11,7 +11,7 @@ DomainPackageDetailsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DomainPackageDetailsList:
+def _deserialize_json(data: list) -> DomainPackageDetailsList:
     import capo_elasticsearch_service.types.domain_package_details
 
     out: DomainPackageDetailsList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> DomainPackageDetailsList:
         if item is None:
             continue
         out.append(
-            capo_elasticsearch_service.types.domain_package_details.deserialize_json(
+            capo_elasticsearch_service.types.domain_package_details._deserialize_json(
                 item
             )
         )

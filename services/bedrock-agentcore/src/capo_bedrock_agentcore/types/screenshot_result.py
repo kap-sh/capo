@@ -18,13 +18,13 @@ class ScreenshotResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScreenshotResult:
+def _deserialize_json(data: dict) -> ScreenshotResult:
     out: ScreenshotResult = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_bedrock_agentcore.types.browser_action_status
 
         out["status"] = (
-            capo_bedrock_agentcore.types.browser_action_status.deserialize_json(
+            capo_bedrock_agentcore.types.browser_action_status._deserialize_json(
                 data["status"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> ScreenshotResult:
     if data.get("data") is not None:
         import capo_bedrock_agentcore.types._prelude.blob
 
-        out["data"] = capo_bedrock_agentcore.types._prelude.blob.deserialize_json(
+        out["data"] = capo_bedrock_agentcore.types._prelude.blob._deserialize_json(
             data["data"]
         )
     return out

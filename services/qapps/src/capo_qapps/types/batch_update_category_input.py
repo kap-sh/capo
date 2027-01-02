@@ -17,11 +17,11 @@ class BatchUpdateCategoryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateCategoryInput) -> dict:
+def _serialize_json(value: BatchUpdateCategoryInput) -> dict:
     out: dict = {}
     import capo_qapps.types.category_list_input
 
-    out["categories"] = capo_qapps.types.category_list_input.serialize_json(
+    out["categories"] = capo_qapps.types.category_list_input._serialize_json(
         value["categories"]
     )
     return out

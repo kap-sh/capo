@@ -26,7 +26,7 @@ class NoiseReducerSpatialFilterSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NoiseReducerSpatialFilterSettings) -> dict:
+def _serialize_json(value: NoiseReducerSpatialFilterSettings) -> dict:
     out: dict = {}
     if "post_filter_sharpen_strength" in value:
         out["postFilterSharpenStrength"] = value["post_filter_sharpen_strength"]
@@ -37,7 +37,7 @@ def serialize_json(value: NoiseReducerSpatialFilterSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> NoiseReducerSpatialFilterSettings:
+def _deserialize_json(data: dict) -> NoiseReducerSpatialFilterSettings:
     out: NoiseReducerSpatialFilterSettings = {}  # type: ignore[typeddict-item]
     if data.get("postFilterSharpenStrength") is not None:
         out["post_filter_sharpen_strength"] = data["postFilterSharpenStrength"]

@@ -16,13 +16,13 @@ class StartCallAnalyticsJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartCallAnalyticsJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartCallAnalyticsJobResponse:
     out: StartCallAnalyticsJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("CallAnalyticsJob") is not None:
         import capo_transcribe.types.call_analytics_job
 
         out["call_analytics_job"] = (
-            capo_transcribe.types.call_analytics_job.deserialize_aws_json_1_1(
+            capo_transcribe.types.call_analytics_job._deserialize_aws_json_1_1(
                 data["CallAnalyticsJob"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> StartCallAnalyticsJobResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StartCallAnalyticsJobResponse:
+def _deserialize_cbor(data: dict) -> StartCallAnalyticsJobResponse:
     out: StartCallAnalyticsJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("CallAnalyticsJob") is not None:
         import capo_transcribe.types.call_analytics_job
 
         out["call_analytics_job"] = (
-            capo_transcribe.types.call_analytics_job.deserialize_cbor(
+            capo_transcribe.types.call_analytics_job._deserialize_cbor(
                 data["CallAnalyticsJob"]
             )
         )

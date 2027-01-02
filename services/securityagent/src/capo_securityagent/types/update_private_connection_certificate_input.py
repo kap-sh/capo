@@ -19,14 +19,14 @@ class UpdatePrivateConnectionCertificateInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePrivateConnectionCertificateInput) -> dict:
+def _serialize_json(value: UpdatePrivateConnectionCertificateInput) -> dict:
     out: dict = {}
     out["privateConnectionName"] = value["private_connection_name"]
     out["certificate"] = value["certificate"]
     return out
 
 
-def redact_sensitive(value: UpdatePrivateConnectionCertificateInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatePrivateConnectionCertificateInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "certificate" in value:
         out["certificate"] = "*** Sensitive Data Redacted ***"

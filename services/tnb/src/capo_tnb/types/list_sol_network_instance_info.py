@@ -35,7 +35,7 @@ class ListSolNetworkInstanceInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSolNetworkInstanceInfo:
+def _deserialize_json(data: dict) -> ListSolNetworkInstanceInfo:
     out: ListSolNetworkInstanceInfo = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> ListSolNetworkInstanceInfo:
     if data.get("nsState") is not None:
         import capo_tnb.types.ns_state
 
-        out["ns_state"] = capo_tnb.types.ns_state.deserialize_json(data["nsState"])
+        out["ns_state"] = capo_tnb.types.ns_state._deserialize_json(data["nsState"])
     else:
         import typing
 
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> ListSolNetworkInstanceInfo:
         import capo_tnb.types.list_sol_network_instance_metadata
 
         out["metadata"] = (
-            capo_tnb.types.list_sol_network_instance_metadata.deserialize_json(
+            capo_tnb.types.list_sol_network_instance_metadata._deserialize_json(
                 data["metadata"]
             )
         )

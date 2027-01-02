@@ -14,7 +14,7 @@ class UserInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserInfo) -> dict:
+def _serialize_json(value: UserInfo) -> dict:
     out: dict = {}
     if "user_id" in value:
         out["UserId"] = value["user_id"]

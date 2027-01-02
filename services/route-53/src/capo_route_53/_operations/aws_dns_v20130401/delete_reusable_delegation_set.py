@@ -46,19 +46,19 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "DelegationSetInUse":
-            raise capo_route_53.errors.delegation_set_in_use.DelegationSetInUse.from_xml(
+            raise capo_route_53.errors.delegation_set_in_use.DelegationSetInUse._from_xml(
                 error_el, message, response=response
             )
         case "DelegationSetNotReusable":
-            raise capo_route_53.errors.delegation_set_not_reusable.DelegationSetNotReusable.from_xml(
+            raise capo_route_53.errors.delegation_set_not_reusable.DelegationSetNotReusable._from_xml(
                 error_el, message, response=response
             )
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchDelegationSet":
-            raise capo_route_53.errors.no_such_delegation_set.NoSuchDelegationSet.from_xml(
+            raise capo_route_53.errors.no_such_delegation_set.NoSuchDelegationSet._from_xml(
                 error_el, message, response=response
             )
         case _:

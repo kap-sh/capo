@@ -90,14 +90,14 @@ class StartTranscriptionJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartTranscriptionJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartTranscriptionJobRequest) -> dict:
     out: dict = {}
     out["TranscriptionJobName"] = value["transcription_job_name"]
     if "language_code" in value:
         import capo_transcribe.types.language_code
 
         out["LanguageCode"] = (
-            capo_transcribe.types.language_code.serialize_aws_json_1_1(
+            capo_transcribe.types.language_code._serialize_aws_json_1_1(
                 value["language_code"]
             )
         )
@@ -106,12 +106,12 @@ def serialize_aws_json_1_1(value: StartTranscriptionJobRequest) -> dict:
     if "media_format" in value:
         import capo_transcribe.types.media_format
 
-        out["MediaFormat"] = capo_transcribe.types.media_format.serialize_aws_json_1_1(
+        out["MediaFormat"] = capo_transcribe.types.media_format._serialize_aws_json_1_1(
             value["media_format"]
         )
     import capo_transcribe.types.media
 
-    out["Media"] = capo_transcribe.types.media.serialize_aws_json_1_1(value["media"])
+    out["Media"] = capo_transcribe.types.media._serialize_aws_json_1_1(value["media"])
     if "output_bucket_name" in value:
         out["OutputBucketName"] = value["output_bucket_name"]
     if "output_key" in value:
@@ -122,21 +122,21 @@ def serialize_aws_json_1_1(value: StartTranscriptionJobRequest) -> dict:
         import capo_transcribe.types.kms_encryption_context_map
 
         out["KMSEncryptionContext"] = (
-            capo_transcribe.types.kms_encryption_context_map.serialize_aws_json_1_1(
+            capo_transcribe.types.kms_encryption_context_map._serialize_aws_json_1_1(
                 value["kms_encryption_context"]
             )
         )
     if "settings" in value:
         import capo_transcribe.types.settings
 
-        out["Settings"] = capo_transcribe.types.settings.serialize_aws_json_1_1(
+        out["Settings"] = capo_transcribe.types.settings._serialize_aws_json_1_1(
             value["settings"]
         )
     if "model_settings" in value:
         import capo_transcribe.types.model_settings
 
         out["ModelSettings"] = (
-            capo_transcribe.types.model_settings.serialize_aws_json_1_1(
+            capo_transcribe.types.model_settings._serialize_aws_json_1_1(
                 value["model_settings"]
             )
         )
@@ -144,7 +144,7 @@ def serialize_aws_json_1_1(value: StartTranscriptionJobRequest) -> dict:
         import capo_transcribe.types.job_execution_settings
 
         out["JobExecutionSettings"] = (
-            capo_transcribe.types.job_execution_settings.serialize_aws_json_1_1(
+            capo_transcribe.types.job_execution_settings._serialize_aws_json_1_1(
                 value["job_execution_settings"]
             )
         )
@@ -152,7 +152,7 @@ def serialize_aws_json_1_1(value: StartTranscriptionJobRequest) -> dict:
         import capo_transcribe.types.content_redaction
 
         out["ContentRedaction"] = (
-            capo_transcribe.types.content_redaction.serialize_aws_json_1_1(
+            capo_transcribe.types.content_redaction._serialize_aws_json_1_1(
                 value["content_redaction"]
             )
         )
@@ -164,27 +164,27 @@ def serialize_aws_json_1_1(value: StartTranscriptionJobRequest) -> dict:
         import capo_transcribe.types.language_options
 
         out["LanguageOptions"] = (
-            capo_transcribe.types.language_options.serialize_aws_json_1_1(
+            capo_transcribe.types.language_options._serialize_aws_json_1_1(
                 value["language_options"]
             )
         )
     if "subtitles" in value:
         import capo_transcribe.types.subtitles
 
-        out["Subtitles"] = capo_transcribe.types.subtitles.serialize_aws_json_1_1(
+        out["Subtitles"] = capo_transcribe.types.subtitles._serialize_aws_json_1_1(
             value["subtitles"]
         )
     if "tags" in value:
         import capo_transcribe.types.tag_list
 
-        out["Tags"] = capo_transcribe.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_transcribe.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "language_id_settings" in value:
         import capo_transcribe.types.language_id_settings_map
 
         out["LanguageIdSettings"] = (
-            capo_transcribe.types.language_id_settings_map.serialize_aws_json_1_1(
+            capo_transcribe.types.language_id_settings_map._serialize_aws_json_1_1(
                 value["language_id_settings"]
             )
         )
@@ -192,7 +192,7 @@ def serialize_aws_json_1_1(value: StartTranscriptionJobRequest) -> dict:
         import capo_transcribe.types.toxicity_detection
 
         out["ToxicityDetection"] = (
-            capo_transcribe.types.toxicity_detection.serialize_aws_json_1_1(
+            capo_transcribe.types.toxicity_detection._serialize_aws_json_1_1(
                 value["toxicity_detection"]
             )
         )
@@ -200,13 +200,13 @@ def serialize_aws_json_1_1(value: StartTranscriptionJobRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartTranscriptionJobRequest) -> dict:
+def _serialize_cbor(value: StartTranscriptionJobRequest) -> dict:
     out: dict = {}
     out["TranscriptionJobName"] = value["transcription_job_name"]
     if "language_code" in value:
         import capo_transcribe.types.language_code
 
-        out["LanguageCode"] = capo_transcribe.types.language_code.serialize_cbor(
+        out["LanguageCode"] = capo_transcribe.types.language_code._serialize_cbor(
             value["language_code"]
         )
     if "media_sample_rate_hertz" in value:
@@ -214,12 +214,12 @@ def serialize_cbor(value: StartTranscriptionJobRequest) -> dict:
     if "media_format" in value:
         import capo_transcribe.types.media_format
 
-        out["MediaFormat"] = capo_transcribe.types.media_format.serialize_cbor(
+        out["MediaFormat"] = capo_transcribe.types.media_format._serialize_cbor(
             value["media_format"]
         )
     import capo_transcribe.types.media
 
-    out["Media"] = capo_transcribe.types.media.serialize_cbor(value["media"])
+    out["Media"] = capo_transcribe.types.media._serialize_cbor(value["media"])
     if "output_bucket_name" in value:
         out["OutputBucketName"] = value["output_bucket_name"]
     if "output_key" in value:
@@ -230,27 +230,27 @@ def serialize_cbor(value: StartTranscriptionJobRequest) -> dict:
         import capo_transcribe.types.kms_encryption_context_map
 
         out["KMSEncryptionContext"] = (
-            capo_transcribe.types.kms_encryption_context_map.serialize_cbor(
+            capo_transcribe.types.kms_encryption_context_map._serialize_cbor(
                 value["kms_encryption_context"]
             )
         )
     if "settings" in value:
         import capo_transcribe.types.settings
 
-        out["Settings"] = capo_transcribe.types.settings.serialize_cbor(
+        out["Settings"] = capo_transcribe.types.settings._serialize_cbor(
             value["settings"]
         )
     if "model_settings" in value:
         import capo_transcribe.types.model_settings
 
-        out["ModelSettings"] = capo_transcribe.types.model_settings.serialize_cbor(
+        out["ModelSettings"] = capo_transcribe.types.model_settings._serialize_cbor(
             value["model_settings"]
         )
     if "job_execution_settings" in value:
         import capo_transcribe.types.job_execution_settings
 
         out["JobExecutionSettings"] = (
-            capo_transcribe.types.job_execution_settings.serialize_cbor(
+            capo_transcribe.types.job_execution_settings._serialize_cbor(
                 value["job_execution_settings"]
             )
         )
@@ -258,7 +258,7 @@ def serialize_cbor(value: StartTranscriptionJobRequest) -> dict:
         import capo_transcribe.types.content_redaction
 
         out["ContentRedaction"] = (
-            capo_transcribe.types.content_redaction.serialize_cbor(
+            capo_transcribe.types.content_redaction._serialize_cbor(
                 value["content_redaction"]
             )
         )
@@ -269,24 +269,24 @@ def serialize_cbor(value: StartTranscriptionJobRequest) -> dict:
     if "language_options" in value:
         import capo_transcribe.types.language_options
 
-        out["LanguageOptions"] = capo_transcribe.types.language_options.serialize_cbor(
+        out["LanguageOptions"] = capo_transcribe.types.language_options._serialize_cbor(
             value["language_options"]
         )
     if "subtitles" in value:
         import capo_transcribe.types.subtitles
 
-        out["Subtitles"] = capo_transcribe.types.subtitles.serialize_cbor(
+        out["Subtitles"] = capo_transcribe.types.subtitles._serialize_cbor(
             value["subtitles"]
         )
     if "tags" in value:
         import capo_transcribe.types.tag_list
 
-        out["Tags"] = capo_transcribe.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_transcribe.types.tag_list._serialize_cbor(value["tags"])
     if "language_id_settings" in value:
         import capo_transcribe.types.language_id_settings_map
 
         out["LanguageIdSettings"] = (
-            capo_transcribe.types.language_id_settings_map.serialize_cbor(
+            capo_transcribe.types.language_id_settings_map._serialize_cbor(
                 value["language_id_settings"]
             )
         )
@@ -294,7 +294,7 @@ def serialize_cbor(value: StartTranscriptionJobRequest) -> dict:
         import capo_transcribe.types.toxicity_detection
 
         out["ToxicityDetection"] = (
-            capo_transcribe.types.toxicity_detection.serialize_cbor(
+            capo_transcribe.types.toxicity_detection._serialize_cbor(
                 value["toxicity_detection"]
             )
         )

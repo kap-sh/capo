@@ -19,13 +19,13 @@ class ReasonCodeSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ReasonCodeSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ReasonCodeSummary:
     out: ReasonCodeSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_compute_optimizer.types.finding_reason_code
 
         out["name"] = (
-            capo_compute_optimizer.types.finding_reason_code.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.finding_reason_code._deserialize_aws_json_1_0(
                 data["name"]
             )
         )
@@ -37,13 +37,15 @@ def deserialize_aws_json_1_0(data: dict) -> ReasonCodeSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ReasonCodeSummary:
+def _deserialize_cbor(data: dict) -> ReasonCodeSummary:
     out: ReasonCodeSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_compute_optimizer.types.finding_reason_code
 
-        out["name"] = capo_compute_optimizer.types.finding_reason_code.deserialize_cbor(
-            data["name"]
+        out["name"] = (
+            capo_compute_optimizer.types.finding_reason_code._deserialize_cbor(
+                data["name"]
+            )
         )
     if data.get("value") is not None:
         out["value"] = float(data["value"])

@@ -21,7 +21,7 @@ class AwsRdsDbInstanceEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRdsDbInstanceEndpoint) -> dict:
+def _serialize_json(value: AwsRdsDbInstanceEndpoint) -> dict:
     out: dict = {}
     if "address" in value:
         out["Address"] = value["address"]
@@ -32,7 +32,7 @@ def serialize_json(value: AwsRdsDbInstanceEndpoint) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsRdsDbInstanceEndpoint:
+def _deserialize_json(data: dict) -> AwsRdsDbInstanceEndpoint:
     out: AwsRdsDbInstanceEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("Address") is not None:
         out["address"] = data["Address"]

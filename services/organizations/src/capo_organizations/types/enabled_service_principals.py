@@ -11,7 +11,7 @@ EnabledServicePrincipals: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EnabledServicePrincipals:
+def _deserialize_aws_json_1_1(data: list) -> EnabledServicePrincipals:
     import capo_organizations.types.enabled_service_principal
 
     out: EnabledServicePrincipals = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> EnabledServicePrincipals:
         if item is None:
             continue
         out.append(
-            capo_organizations.types.enabled_service_principal.deserialize_aws_json_1_1(
+            capo_organizations.types.enabled_service_principal._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -14,13 +14,13 @@ class ReviewSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReviewSummary:
+def _deserialize_json(data: dict) -> ReviewSummary:
     out: ReviewSummary = {}  # type: ignore[typeddict-item]
     if data.get("reviewSourceSummaries") is not None:
         import capo_marketplace_discovery.types.review_source_summary_list
 
         out["review_source_summaries"] = (
-            capo_marketplace_discovery.types.review_source_summary_list.deserialize_json(
+            capo_marketplace_discovery.types.review_source_summary_list._deserialize_json(
                 data["reviewSourceSummaries"]
             )
         )

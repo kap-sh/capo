@@ -14,7 +14,7 @@ class SendManagedThingCommandResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SendManagedThingCommandResponse:
+def _deserialize_json(data: dict) -> SendManagedThingCommandResponse:
     out: SendManagedThingCommandResponse = {}  # type: ignore[typeddict-item]
     if data.get("TraceId") is not None:
         out["trace_id"] = data["TraceId"]

@@ -19,13 +19,13 @@ class GetCoreNetworkChangeEventsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCoreNetworkChangeEventsResponse:
+def _deserialize_json(data: dict) -> GetCoreNetworkChangeEventsResponse:
     out: GetCoreNetworkChangeEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("CoreNetworkChangeEvents") is not None:
         import capo_networkmanager.types.core_network_change_event_list
 
         out["core_network_change_events"] = (
-            capo_networkmanager.types.core_network_change_event_list.deserialize_json(
+            capo_networkmanager.types.core_network_change_event_list._deserialize_json(
                 data["CoreNetworkChangeEvents"]
             )
         )

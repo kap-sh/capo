@@ -16,13 +16,13 @@ class ListDestinationEndpointsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDestinationEndpointsResponse:
+def _deserialize_json(data: dict) -> ListDestinationEndpointsResponse:
     out: ListDestinationEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("destinationEndpoints") is not None:
         import capo_mediaconnect.types.listed_destination_endpoint_list
 
         out["destination_endpoints"] = (
-            capo_mediaconnect.types.listed_destination_endpoint_list.deserialize_json(
+            capo_mediaconnect.types.listed_destination_endpoint_list._deserialize_json(
                 data["destinationEndpoints"]
             )
         )

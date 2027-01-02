@@ -17,7 +17,7 @@ class UpdateCapacityReservationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCapacityReservationInput) -> dict:
+def _serialize_json(value: UpdateCapacityReservationInput) -> dict:
     out: dict = {}
     out["TargetDpus"] = value["target_dpus"]
     return out

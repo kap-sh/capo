@@ -12,9 +12,9 @@ RepositoryAssociationState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RepositoryAssociationState) -> str:
+def _serialize_json(value: RepositoryAssociationState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RepositoryAssociationState:
+def _deserialize_json(data: str) -> RepositoryAssociationState:
     return cast(RepositoryAssociationState, data)

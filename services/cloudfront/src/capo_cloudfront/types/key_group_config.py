@@ -21,17 +21,17 @@ class KeyGroupConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: KeyGroupConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(value: KeyGroupConfig, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Name").text = str(value["name"])
     import capo_cloudfront.types.public_key_id_list
 
-    capo_cloudfront.types.public_key_id_list.serialize_xml(value["items"], el, "Items")
+    capo_cloudfront.types.public_key_id_list._serialize_xml(value["items"], el, "Items")
     if "comment" in value:
         SubElement(el, "Comment").text = str(value["comment"])
 
 
-def deserialize_xml(el: Element) -> KeyGroupConfig:
+def _deserialize_xml(el: Element) -> KeyGroupConfig:
     out: KeyGroupConfig = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -42,7 +42,7 @@ def deserialize_xml(el: Element) -> KeyGroupConfig:
     if child_items is not None:
         import capo_cloudfront.types.public_key_id_list
 
-        out["items"] = capo_cloudfront.types.public_key_id_list.deserialize_xml(
+        out["items"] = capo_cloudfront.types.public_key_id_list._deserialize_xml(
             child_items
         )
     else:

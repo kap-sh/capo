@@ -23,27 +23,29 @@ class NodeAggregator(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NodeAggregator) -> dict:
+def _serialize_aws_json_1_1(value: NodeAggregator) -> dict:
     out: dict = {}
     import capo_ssm.types.node_aggregator_type
 
-    out["AggregatorType"] = capo_ssm.types.node_aggregator_type.serialize_aws_json_1_1(
+    out["AggregatorType"] = capo_ssm.types.node_aggregator_type._serialize_aws_json_1_1(
         value["aggregator_type"]
     )
     import capo_ssm.types.node_type_name
 
-    out["TypeName"] = capo_ssm.types.node_type_name.serialize_aws_json_1_1(
+    out["TypeName"] = capo_ssm.types.node_type_name._serialize_aws_json_1_1(
         value["type_name"]
     )
     import capo_ssm.types.node_attribute_name
 
-    out["AttributeName"] = capo_ssm.types.node_attribute_name.serialize_aws_json_1_1(
+    out["AttributeName"] = capo_ssm.types.node_attribute_name._serialize_aws_json_1_1(
         value["attribute_name"]
     )
     if "aggregators" in value:
         import capo_ssm.types.node_aggregator_list
 
-        out["Aggregators"] = capo_ssm.types.node_aggregator_list.serialize_aws_json_1_1(
-            value["aggregators"]
+        out["Aggregators"] = (
+            capo_ssm.types.node_aggregator_list._serialize_aws_json_1_1(
+                value["aggregators"]
+            )
         )
     return out

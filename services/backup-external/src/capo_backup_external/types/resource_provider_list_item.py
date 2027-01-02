@@ -61,13 +61,13 @@ class ResourceProviderListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceProviderListItem:
+def _deserialize_json(data: dict) -> ResourceProviderListItem:
     out: ResourceProviderListItem = {}  # type: ignore[typeddict-item]
     if data.get("AgentComplianceStatus") is not None:
         import capo_backup_external.types.resource_provider_agent_compliance_status
 
         out["agent_compliance_status"] = (
-            capo_backup_external.types.resource_provider_agent_compliance_status.deserialize_json(
+            capo_backup_external.types.resource_provider_agent_compliance_status._deserialize_json(
                 data["AgentComplianceStatus"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> ResourceProviderListItem:
         import capo_backup_external.types.resource_provider_agent_upgrade_status
 
         out["agent_upgrade_status"] = (
-            capo_backup_external.types.resource_provider_agent_upgrade_status.deserialize_json(
+            capo_backup_external.types.resource_provider_agent_upgrade_status._deserialize_json(
                 data["AgentUpgradeStatus"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> ResourceProviderListItem:
         import capo_backup_external.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_backup_external.types._prelude.timestamp.deserialize_json(
+            capo_backup_external.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> ResourceProviderListItem:
         import capo_backup_external.types._prelude.timestamp
 
         out["last_sync_started_at"] = (
-            capo_backup_external.types._prelude.timestamp.deserialize_json(
+            capo_backup_external.types._prelude.timestamp._deserialize_json(
                 data["LastSyncStartedAt"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> ResourceProviderListItem:
         import capo_backup_external.types._prelude.timestamp
 
         out["last_sync_completed_at"] = (
-            capo_backup_external.types._prelude.timestamp.deserialize_json(
+            capo_backup_external.types._prelude.timestamp._deserialize_json(
                 data["LastSyncCompletedAt"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_json(data: dict) -> ResourceProviderListItem:
         import capo_backup_external.types.resource_provider_type
 
         out["provider_type"] = (
-            capo_backup_external.types.resource_provider_type.deserialize_json(
+            capo_backup_external.types.resource_provider_type._deserialize_json(
                 data["ProviderType"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_json(data: dict) -> ResourceProviderListItem:
         import capo_backup_external.types.resource_provider_status
 
         out["status"] = (
-            capo_backup_external.types.resource_provider_status.deserialize_json(
+            capo_backup_external.types.resource_provider_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -160,7 +160,7 @@ def deserialize_json(data: dict) -> ResourceProviderListItem:
         import capo_backup_external.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_backup_external.types._prelude.timestamp.deserialize_json(
+            capo_backup_external.types._prelude.timestamp._deserialize_json(
                 data["UpdatedAt"]
             )
         )

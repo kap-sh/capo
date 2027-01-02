@@ -10,5 +10,5 @@ ScheduleActionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ScheduleActionStatus:
+def _deserialize_json(data: str) -> ScheduleActionStatus:
     return cast(ScheduleActionStatus, data)

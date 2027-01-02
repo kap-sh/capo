@@ -27,7 +27,7 @@ class ClusterAccountingDatabase(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterAccountingDatabase) -> dict:
+def _serialize_aws_json_1_1(value: ClusterAccountingDatabase) -> dict:
     out: dict = {}
     out["Endpoint"] = value["endpoint"]
     if "port" in value:
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: ClusterAccountingDatabase) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ClusterAccountingDatabase:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterAccountingDatabase:
     out: ClusterAccountingDatabase = {}  # type: ignore[typeddict-item]
     if data.get("Endpoint") is not None:
         out["endpoint"] = data["Endpoint"]

@@ -20,7 +20,7 @@ class AssetBundleImportJobFolderOverrideParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleImportJobFolderOverrideParameters) -> dict:
+def _serialize_json(value: AssetBundleImportJobFolderOverrideParameters) -> dict:
     out: dict = {}
     out["FolderId"] = value["folder_id"]
     if "name" in value:
@@ -30,7 +30,7 @@ def serialize_json(value: AssetBundleImportJobFolderOverrideParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AssetBundleImportJobFolderOverrideParameters:
+def _deserialize_json(data: dict) -> AssetBundleImportJobFolderOverrideParameters:
     out: AssetBundleImportJobFolderOverrideParameters = {}  # type: ignore[typeddict-item]
     if data.get("FolderId") is not None:
         out["folder_id"] = data["FolderId"]

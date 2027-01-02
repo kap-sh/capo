@@ -11,10 +11,10 @@ SearchCollectionTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchCollectionTypeList) -> list:
+def _serialize_json(value: SearchCollectionTypeList) -> list:
     import capo_workdocs.types.search_collection_type
 
     out: list = []
     for item in value:
-        out.append(capo_workdocs.types.search_collection_type.serialize_json(item))
+        out.append(capo_workdocs.types.search_collection_type._serialize_json(item))
     return out

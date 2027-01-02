@@ -18,7 +18,7 @@ class AgenticRetrieveSourceMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgenticRetrieveSourceMetadata:
+def _deserialize_json(data: dict) -> AgenticRetrieveSourceMetadata:
     out: AgenticRetrieveSourceMetadata = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:
         out["identifier"] = data["identifier"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> AgenticRetrieveSourceMetadata:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_type
 
         out["retrieval_type"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_type.deserialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_type._deserialize_json(
                 data["retrievalType"]
             )
         )

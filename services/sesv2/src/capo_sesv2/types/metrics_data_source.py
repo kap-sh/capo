@@ -25,36 +25,36 @@ class MetricsDataSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricsDataSource) -> dict:
+def _serialize_json(value: MetricsDataSource) -> dict:
     out: dict = {}
     import capo_sesv2.types.export_dimensions
 
-    out["Dimensions"] = capo_sesv2.types.export_dimensions.serialize_json(
+    out["Dimensions"] = capo_sesv2.types.export_dimensions._serialize_json(
         value["dimensions"]
     )
     import capo_sesv2.types.metric_namespace
 
-    out["Namespace"] = capo_sesv2.types.metric_namespace.serialize_json(
+    out["Namespace"] = capo_sesv2.types.metric_namespace._serialize_json(
         value["namespace"]
     )
     import capo_sesv2.types.export_metrics
 
-    out["Metrics"] = capo_sesv2.types.export_metrics.serialize_json(value["metrics"])
+    out["Metrics"] = capo_sesv2.types.export_metrics._serialize_json(value["metrics"])
     import capo_sesv2.types.timestamp
 
-    out["StartDate"] = capo_sesv2.types.timestamp.serialize_json(value["start_date"])
+    out["StartDate"] = capo_sesv2.types.timestamp._serialize_json(value["start_date"])
     import capo_sesv2.types.timestamp
 
-    out["EndDate"] = capo_sesv2.types.timestamp.serialize_json(value["end_date"])
+    out["EndDate"] = capo_sesv2.types.timestamp._serialize_json(value["end_date"])
     return out
 
 
-def deserialize_json(data: dict) -> MetricsDataSource:
+def _deserialize_json(data: dict) -> MetricsDataSource:
     out: MetricsDataSource = {}  # type: ignore[typeddict-item]
     if data.get("Dimensions") is not None:
         import capo_sesv2.types.export_dimensions
 
-        out["dimensions"] = capo_sesv2.types.export_dimensions.deserialize_json(
+        out["dimensions"] = capo_sesv2.types.export_dimensions._deserialize_json(
             data["Dimensions"]
         )
     else:
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> MetricsDataSource:
     if data.get("Namespace") is not None:
         import capo_sesv2.types.metric_namespace
 
-        out["namespace"] = capo_sesv2.types.metric_namespace.deserialize_json(
+        out["namespace"] = capo_sesv2.types.metric_namespace._deserialize_json(
             data["Namespace"]
         )
     else:
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> MetricsDataSource:
     if data.get("Metrics") is not None:
         import capo_sesv2.types.export_metrics
 
-        out["metrics"] = capo_sesv2.types.export_metrics.deserialize_json(
+        out["metrics"] = capo_sesv2.types.export_metrics._deserialize_json(
             data["Metrics"]
         )
     else:
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> MetricsDataSource:
     if data.get("StartDate") is not None:
         import capo_sesv2.types.timestamp
 
-        out["start_date"] = capo_sesv2.types.timestamp.deserialize_json(
+        out["start_date"] = capo_sesv2.types.timestamp._deserialize_json(
             data["StartDate"]
         )
     else:
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> MetricsDataSource:
     if data.get("EndDate") is not None:
         import capo_sesv2.types.timestamp
 
-        out["end_date"] = capo_sesv2.types.timestamp.deserialize_json(data["EndDate"])
+        out["end_date"] = capo_sesv2.types.timestamp._deserialize_json(data["EndDate"])
     else:
         import datetime
 

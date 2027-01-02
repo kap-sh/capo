@@ -20,7 +20,7 @@ class GetResourcePoliciesResponseEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetResourcePoliciesResponseEntry:
+def _deserialize_aws_json_1_1(data: dict) -> GetResourcePoliciesResponseEntry:
     out: GetResourcePoliciesResponseEntry = {}  # type: ignore[typeddict-item]
     if data.get("PolicyId") is not None:
         out["policy_id"] = data["PolicyId"]

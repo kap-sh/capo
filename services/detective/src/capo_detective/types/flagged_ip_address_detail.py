@@ -17,12 +17,12 @@ class FlaggedIpAddressDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FlaggedIpAddressDetail:
+def _deserialize_json(data: dict) -> FlaggedIpAddressDetail:
     out: FlaggedIpAddressDetail = {}  # type: ignore[typeddict-item]
     if data.get("IpAddress") is not None:
         out["ip_address"] = data["IpAddress"]
     if data.get("Reason") is not None:
         import capo_detective.types.reason
 
-        out["reason"] = capo_detective.types.reason.deserialize_json(data["Reason"])
+        out["reason"] = capo_detective.types.reason._deserialize_json(data["Reason"])
     return out

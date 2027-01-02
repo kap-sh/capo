@@ -10,9 +10,9 @@ ServiceRoleType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceRoleType) -> str:
+def _serialize_json(value: ServiceRoleType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ServiceRoleType:
+def _deserialize_json(data: str) -> ServiceRoleType:
     return cast(ServiceRoleType, data)

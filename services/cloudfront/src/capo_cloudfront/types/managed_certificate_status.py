@@ -16,9 +16,9 @@ ManagedCertificateStatus: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def from_xml_text(text: str) -> ManagedCertificateStatus:
+def _from_xml_text(text: str) -> ManagedCertificateStatus:
     return cast(ManagedCertificateStatus, text)
 
 
-def deserialize_xml(el: Element) -> ManagedCertificateStatus:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> ManagedCertificateStatus:
+    return _from_xml_text(el.text or "")

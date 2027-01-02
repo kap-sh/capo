@@ -16,35 +16,35 @@ class HandlerConfigs(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HandlerConfigs) -> dict:
+def _serialize_json(value: HandlerConfigs) -> dict:
     out: dict = {}
     if "on_publish" in value:
         import capo_appsync.types.handler_config
 
-        out["onPublish"] = capo_appsync.types.handler_config.serialize_json(
+        out["onPublish"] = capo_appsync.types.handler_config._serialize_json(
             value["on_publish"]
         )
     if "on_subscribe" in value:
         import capo_appsync.types.handler_config
 
-        out["onSubscribe"] = capo_appsync.types.handler_config.serialize_json(
+        out["onSubscribe"] = capo_appsync.types.handler_config._serialize_json(
             value["on_subscribe"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> HandlerConfigs:
+def _deserialize_json(data: dict) -> HandlerConfigs:
     out: HandlerConfigs = {}  # type: ignore[typeddict-item]
     if data.get("onPublish") is not None:
         import capo_appsync.types.handler_config
 
-        out["on_publish"] = capo_appsync.types.handler_config.deserialize_json(
+        out["on_publish"] = capo_appsync.types.handler_config._deserialize_json(
             data["onPublish"]
         )
     if data.get("onSubscribe") is not None:
         import capo_appsync.types.handler_config
 
-        out["on_subscribe"] = capo_appsync.types.handler_config.deserialize_json(
+        out["on_subscribe"] = capo_appsync.types.handler_config._deserialize_json(
             data["onSubscribe"]
         )
     return out

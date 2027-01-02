@@ -22,7 +22,7 @@ class VpcEndpointError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VpcEndpointError:
+def _deserialize_json(data: dict) -> VpcEndpointError:
     out: VpcEndpointError = {}  # type: ignore[typeddict-item]
     if data.get("VpcEndpointId") is not None:
         out["vpc_endpoint_id"] = data["VpcEndpointId"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> VpcEndpointError:
         import capo_opensearch.types.vpc_endpoint_error_code
 
         out["error_code"] = (
-            capo_opensearch.types.vpc_endpoint_error_code.deserialize_json(
+            capo_opensearch.types.vpc_endpoint_error_code._deserialize_json(
                 data["ErrorCode"]
             )
         )

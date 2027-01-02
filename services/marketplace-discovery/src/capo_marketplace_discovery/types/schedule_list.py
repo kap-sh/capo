@@ -11,7 +11,7 @@ ScheduleList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ScheduleList:
+def _deserialize_json(data: list) -> ScheduleList:
     import capo_marketplace_discovery.types.schedule_item
 
     out: ScheduleList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ScheduleList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.schedule_item.deserialize_json(item)
+            capo_marketplace_discovery.types.schedule_item._deserialize_json(item)
         )
     return out

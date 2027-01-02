@@ -17,7 +17,7 @@ class TestEventPatternRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TestEventPatternRequest) -> dict:
+def _serialize_aws_json_1_1(value: TestEventPatternRequest) -> dict:
     out: dict = {}
     out["EventPattern"] = value["event_pattern"]
     out["Event"] = value["event"]

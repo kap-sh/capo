@@ -26,20 +26,20 @@ class GetContainerLogRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetContainerLogRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetContainerLogRequest) -> dict:
     out: dict = {}
     out["serviceName"] = value["service_name"]
     out["containerName"] = value["container_name"]
     if "start_time" in value:
         import capo_lightsail.types.iso_date
 
-        out["startTime"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
+        out["startTime"] = capo_lightsail.types.iso_date._serialize_aws_json_1_1(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_lightsail.types.iso_date
 
-        out["endTime"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
+        out["endTime"] = capo_lightsail.types.iso_date._serialize_aws_json_1_1(
             value["end_time"]
         )
     if "filter_pattern" in value:

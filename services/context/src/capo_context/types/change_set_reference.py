@@ -14,7 +14,7 @@ class ChangeSetReference(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ChangeSetReference:
+def _deserialize_cbor(data: dict) -> ChangeSetReference:
     out: ChangeSetReference = {}  # type: ignore[typeddict-item]
     if data.get("changeSetId") is not None:
         out["change_set_id"] = data["changeSetId"]

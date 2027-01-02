@@ -13,19 +13,19 @@ JobListDescriptorList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> JobListDescriptorList:
+def _deserialize_xml(el: Element) -> JobListDescriptorList:
     import capo_s3_control.types.job_list_descriptor
 
     out: JobListDescriptorList = []
     for child in el.findall("member"):
-        out.append(capo_s3_control.types.job_list_descriptor.deserialize_xml(child))
+        out.append(capo_s3_control.types.job_list_descriptor._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> JobListDescriptorList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> JobListDescriptorList:
     import capo_s3_control.types.job_list_descriptor
 
     out: JobListDescriptorList = []
     for child in parent.findall(tag):
-        out.append(capo_s3_control.types.job_list_descriptor.deserialize_xml(child))
+        out.append(capo_s3_control.types.job_list_descriptor._deserialize_xml(child))
     return out

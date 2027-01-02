@@ -14,7 +14,7 @@ class WorkloadIdentityReplacementValueEntry(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: WorkloadIdentityReplacementValueEntry,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -22,6 +22,6 @@ def serialize_query(
     key_prefix = f"{prefix}." if prefix else ""
     import capo_iam.types.workload_identity_replacement_value_list_type
 
-    capo_iam.types.workload_identity_replacement_value_list_type.serialize_query(
+    capo_iam.types.workload_identity_replacement_value_list_type._serialize_query(
         value["values"], pairs, f"{key_prefix}Values"
     )

@@ -34,19 +34,19 @@ class TitleAggregation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TitleAggregation) -> dict:
+def _serialize_json(value: TitleAggregation) -> dict:
     out: dict = {}
     if "titles" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["titles"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["titles"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["titles"]
         )
     if "vulnerability_ids" in value:
         import capo_inspector2.types.string_filter_list
 
         out["vulnerabilityIds"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["vulnerability_ids"]
             )
         )

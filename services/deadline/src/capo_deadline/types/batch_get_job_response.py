@@ -17,12 +17,12 @@ class BatchGetJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetJobResponse:
+def _deserialize_json(data: dict) -> BatchGetJobResponse:
     out: BatchGetJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobs") is not None:
         import capo_deadline.types.batch_get_job_items
 
-        out["jobs"] = capo_deadline.types.batch_get_job_items.deserialize_json(
+        out["jobs"] = capo_deadline.types.batch_get_job_items._deserialize_json(
             data["jobs"]
         )
     else:
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> BatchGetJobResponse:
     if data.get("errors") is not None:
         import capo_deadline.types.batch_get_job_errors
 
-        out["errors"] = capo_deadline.types.batch_get_job_errors.deserialize_json(
+        out["errors"] = capo_deadline.types.batch_get_job_errors._deserialize_json(
             data["errors"]
         )
     else:
@@ -38,12 +38,12 @@ def deserialize_json(data: dict) -> BatchGetJobResponse:
     return out
 
 
-def redact_sensitive(value: BatchGetJobResponse) -> dict[str, Any]:
+def _redact_sensitive(value: BatchGetJobResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "jobs" in value:
         import capo_deadline.types.batch_get_job_items
 
-        out["jobs"] = capo_deadline.types.batch_get_job_items.redact_sensitive(
+        out["jobs"] = capo_deadline.types.batch_get_job_items._redact_sensitive(
             value["jobs"]
         )
     return out

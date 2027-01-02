@@ -17,7 +17,7 @@ class ProvisioningParameter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProvisioningParameter) -> dict:
+def _serialize_aws_json_1_1(value: ProvisioningParameter) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: ProvisioningParameter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProvisioningParameter) -> dict:
+def _serialize_cbor(value: ProvisioningParameter) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]

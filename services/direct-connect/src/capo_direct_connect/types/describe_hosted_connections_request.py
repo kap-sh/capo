@@ -24,7 +24,7 @@ class DescribeHostedConnectionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeHostedConnectionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeHostedConnectionsRequest) -> dict:
     out: dict = {}
     out["connectionId"] = value["connection_id"]
     if "max_results" in value:
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: DescribeHostedConnectionsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeHostedConnectionsRequest) -> dict:
+def _serialize_cbor(value: DescribeHostedConnectionsRequest) -> dict:
     out: dict = {}
     out["connectionId"] = value["connection_id"]
     if "max_results" in value:

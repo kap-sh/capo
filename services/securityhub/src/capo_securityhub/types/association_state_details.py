@@ -18,7 +18,7 @@ class AssociationStateDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociationStateDetails) -> dict:
+def _serialize_json(value: AssociationStateDetails) -> dict:
     out: dict = {}
     if "state" in value:
         out["State"] = value["state"]
@@ -27,7 +27,7 @@ def serialize_json(value: AssociationStateDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AssociationStateDetails:
+def _deserialize_json(data: dict) -> AssociationStateDetails:
     out: AssociationStateDetails = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:
         out["state"] = data["State"]

@@ -10,9 +10,9 @@ M3u8KlvBehavior: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: M3u8KlvBehavior) -> str:
+def _serialize_json(value: M3u8KlvBehavior) -> str:
     return value
 
 
-def deserialize_json(data: str) -> M3u8KlvBehavior:
+def _deserialize_json(data: str) -> M3u8KlvBehavior:
     return cast(M3u8KlvBehavior, data)

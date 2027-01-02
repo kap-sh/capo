@@ -24,13 +24,13 @@ class DescribeProvisionedProductPlanOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeProvisionedProductPlanOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeProvisionedProductPlanOutput:
     out: DescribeProvisionedProductPlanOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProvisionedProductPlanDetails") is not None:
         import capo_service_catalog.types.provisioned_product_plan_details
 
         out["provisioned_product_plan_details"] = (
-            capo_service_catalog.types.provisioned_product_plan_details.deserialize_aws_json_1_1(
+            capo_service_catalog.types.provisioned_product_plan_details._deserialize_aws_json_1_1(
                 data["ProvisionedProductPlanDetails"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeProvisionedProductPlanOutput
         import capo_service_catalog.types.resource_changes
 
         out["resource_changes"] = (
-            capo_service_catalog.types.resource_changes.deserialize_aws_json_1_1(
+            capo_service_catalog.types.resource_changes._deserialize_aws_json_1_1(
                 data["ResourceChanges"]
             )
         )
@@ -48,13 +48,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeProvisionedProductPlanOutput
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeProvisionedProductPlanOutput:
+def _deserialize_cbor(data: dict) -> DescribeProvisionedProductPlanOutput:
     out: DescribeProvisionedProductPlanOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProvisionedProductPlanDetails") is not None:
         import capo_service_catalog.types.provisioned_product_plan_details
 
         out["provisioned_product_plan_details"] = (
-            capo_service_catalog.types.provisioned_product_plan_details.deserialize_cbor(
+            capo_service_catalog.types.provisioned_product_plan_details._deserialize_cbor(
                 data["ProvisionedProductPlanDetails"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_cbor(data: dict) -> DescribeProvisionedProductPlanOutput:
         import capo_service_catalog.types.resource_changes
 
         out["resource_changes"] = (
-            capo_service_catalog.types.resource_changes.deserialize_cbor(
+            capo_service_catalog.types.resource_changes._deserialize_cbor(
                 data["ResourceChanges"]
             )
         )

@@ -17,18 +17,18 @@ class EksSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksSource) -> dict:
+def _serialize_json(value: EksSource) -> dict:
     out: dict = {}
     out["eksClusterArn"] = value["eks_cluster_arn"]
     import capo_resiliencehub.types.eks_namespace_list
 
-    out["namespaces"] = capo_resiliencehub.types.eks_namespace_list.serialize_json(
+    out["namespaces"] = capo_resiliencehub.types.eks_namespace_list._serialize_json(
         value["namespaces"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> EksSource:
+def _deserialize_json(data: dict) -> EksSource:
     out: EksSource = {}  # type: ignore[typeddict-item]
     if data.get("eksClusterArn") is not None:
         out["eks_cluster_arn"] = data["eksClusterArn"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> EksSource:
         import capo_resiliencehub.types.eks_namespace_list
 
         out["namespaces"] = (
-            capo_resiliencehub.types.eks_namespace_list.deserialize_json(
+            capo_resiliencehub.types.eks_namespace_list._deserialize_json(
                 data["namespaces"]
             )
         )

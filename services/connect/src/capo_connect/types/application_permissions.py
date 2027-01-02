@@ -9,9 +9,9 @@ ApplicationPermissions: TypeAlias = list["capo_connect.types.permission.Permissi
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationPermissions) -> list:
+def _serialize_json(value: ApplicationPermissions) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ApplicationPermissions:
+def _deserialize_json(data: list) -> ApplicationPermissions:
     return [item for item in data if item is not None]

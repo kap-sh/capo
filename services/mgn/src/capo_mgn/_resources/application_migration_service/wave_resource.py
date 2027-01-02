@@ -86,14 +86,14 @@ class WaveResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.create_wave_request
 
-            return capo_mgn.types.create_wave_request.redact_sensitive(input_)
+            return capo_mgn.types.create_wave_request._redact_sensitive(input_)
 
         def _redact_output(output: "capo_mgn.types.wave.Wave") -> dict[str, Any]:
             import capo_mgn.types.wave
 
-            return capo_mgn.types.wave.redact_sensitive(output)
+            return capo_mgn.types.wave._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateWave", redact_input=_redact_input, redact_output=_redact_output
@@ -149,7 +149,7 @@ class WaveResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteWave")
         )
         input_: capo_mgn.types.delete_wave_request.DeleteWaveRequest = {
@@ -207,9 +207,9 @@ class WaveResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.list_waves_response
 
-            return capo_mgn.types.list_waves_response.redact_sensitive(output)
+            return capo_mgn.types.list_waves_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListWaves", redact_output=_redact_output),
         )
@@ -267,9 +267,9 @@ class WaveResource:
         def _redact_output(output: "capo_mgn.types.wave.Wave") -> dict[str, Any]:
             import capo_mgn.types.wave
 
-            return capo_mgn.types.wave.redact_sensitive(output)
+            return capo_mgn.types.wave._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ArchiveWave", redact_output=_redact_output),
         )
@@ -324,7 +324,7 @@ class WaveResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateApplications")
         )
         input_: capo_mgn.types.associate_applications_request.AssociateApplicationsRequest = {
@@ -378,7 +378,7 @@ class WaveResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateApplications")
         )
         input_: capo_mgn.types.disassociate_applications_request.DisassociateApplicationsRequest = {
@@ -431,9 +431,9 @@ class WaveResource:
         def _redact_output(output: "capo_mgn.types.wave.Wave") -> dict[str, Any]:
             import capo_mgn.types.wave
 
-            return capo_mgn.types.wave.redact_sensitive(output)
+            return capo_mgn.types.wave._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UnarchiveWave", redact_output=_redact_output),
         )
@@ -490,9 +490,9 @@ class WaveResource:
         def _redact_output(output: "capo_mgn.types.wave.Wave") -> dict[str, Any]:
             import capo_mgn.types.wave
 
-            return capo_mgn.types.wave.redact_sensitive(output)
+            return capo_mgn.types.wave._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateWave", redact_output=_redact_output),
         )
@@ -561,14 +561,14 @@ class AsyncWaveResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.create_wave_request
 
-            return capo_mgn.types.create_wave_request.redact_sensitive(input_)
+            return capo_mgn.types.create_wave_request._redact_sensitive(input_)
 
         def _redact_output(output: "capo_mgn.types.wave.Wave") -> dict[str, Any]:
             import capo_mgn.types.wave
 
-            return capo_mgn.types.wave.redact_sensitive(output)
+            return capo_mgn.types.wave._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateWave", redact_input=_redact_input, redact_output=_redact_output
@@ -625,7 +625,7 @@ class AsyncWaveResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteWave")
         )
         input_: capo_mgn.types.delete_wave_request.DeleteWaveRequest = {
@@ -686,9 +686,9 @@ class AsyncWaveResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.list_waves_response
 
-            return capo_mgn.types.list_waves_response.redact_sensitive(output)
+            return capo_mgn.types.list_waves_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListWaves", redact_output=_redact_output),
         )
@@ -747,9 +747,9 @@ class AsyncWaveResource:
         def _redact_output(output: "capo_mgn.types.wave.Wave") -> dict[str, Any]:
             import capo_mgn.types.wave
 
-            return capo_mgn.types.wave.redact_sensitive(output)
+            return capo_mgn.types.wave._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ArchiveWave", redact_output=_redact_output),
         )
@@ -805,7 +805,7 @@ class AsyncWaveResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateApplications")
         )
         input_: capo_mgn.types.associate_applications_request.AssociateApplicationsRequest = {
@@ -860,7 +860,7 @@ class AsyncWaveResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateApplications")
         )
         input_: capo_mgn.types.disassociate_applications_request.DisassociateApplicationsRequest = {
@@ -914,9 +914,9 @@ class AsyncWaveResource:
         def _redact_output(output: "capo_mgn.types.wave.Wave") -> dict[str, Any]:
             import capo_mgn.types.wave
 
-            return capo_mgn.types.wave.redact_sensitive(output)
+            return capo_mgn.types.wave._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UnarchiveWave", redact_output=_redact_output),
         )
@@ -974,9 +974,9 @@ class AsyncWaveResource:
         def _redact_output(output: "capo_mgn.types.wave.Wave") -> dict[str, Any]:
             import capo_mgn.types.wave
 
-            return capo_mgn.types.wave.redact_sensitive(output)
+            return capo_mgn.types.wave._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateWave", redact_output=_redact_output),
         )

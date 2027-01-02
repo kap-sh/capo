@@ -27,12 +27,12 @@ class SubResourceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SubResourceSummary:
+def _deserialize_aws_json_1_1(data: dict) -> SubResourceSummary:
     out: SubResourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_shield.types.sub_resource_type
 
-        out["type"] = capo_shield.types.sub_resource_type.deserialize_aws_json_1_1(
+        out["type"] = capo_shield.types.sub_resource_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("Id") is not None:
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> SubResourceSummary:
         import capo_shield.types.summarized_attack_vector_list
 
         out["attack_vectors"] = (
-            capo_shield.types.summarized_attack_vector_list.deserialize_aws_json_1_1(
+            capo_shield.types.summarized_attack_vector_list._deserialize_aws_json_1_1(
                 data["AttackVectors"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> SubResourceSummary:
         import capo_shield.types.summarized_counter_list
 
         out["counters"] = (
-            capo_shield.types.summarized_counter_list.deserialize_aws_json_1_1(
+            capo_shield.types.summarized_counter_list._deserialize_aws_json_1_1(
                 data["Counters"]
             )
         )
@@ -57,26 +57,28 @@ def deserialize_aws_json_1_1(data: dict) -> SubResourceSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SubResourceSummary:
+def _deserialize_cbor(data: dict) -> SubResourceSummary:
     out: SubResourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_shield.types.sub_resource_type
 
-        out["type"] = capo_shield.types.sub_resource_type.deserialize_cbor(data["Type"])
+        out["type"] = capo_shield.types.sub_resource_type._deserialize_cbor(
+            data["Type"]
+        )
     if data.get("Id") is not None:
         out["id"] = data["Id"]
     if data.get("AttackVectors") is not None:
         import capo_shield.types.summarized_attack_vector_list
 
         out["attack_vectors"] = (
-            capo_shield.types.summarized_attack_vector_list.deserialize_cbor(
+            capo_shield.types.summarized_attack_vector_list._deserialize_cbor(
                 data["AttackVectors"]
             )
         )
     if data.get("Counters") is not None:
         import capo_shield.types.summarized_counter_list
 
-        out["counters"] = capo_shield.types.summarized_counter_list.deserialize_cbor(
+        out["counters"] = capo_shield.types.summarized_counter_list._deserialize_cbor(
             data["Counters"]
         )
     return out

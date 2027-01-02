@@ -19,13 +19,13 @@ class ListImportFileTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListImportFileTaskResponse:
+def _deserialize_json(data: dict) -> ListImportFileTaskResponse:
     out: ListImportFileTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("taskInfos") is not None:
         import capo_migrationhubstrategy.types.list_import_file_task_information
 
         out["task_infos"] = (
-            capo_migrationhubstrategy.types.list_import_file_task_information.deserialize_json(
+            capo_migrationhubstrategy.types.list_import_file_task_information._deserialize_json(
                 data["taskInfos"]
             )
         )

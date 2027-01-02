@@ -11,12 +11,12 @@ AnomalyProfileFeatureObjects: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AnomalyProfileFeatureObjects:
+def _deserialize_json(data: list) -> AnomalyProfileFeatureObjects:
     import capo_guardduty.types.anomaly_object
 
     out: AnomalyProfileFeatureObjects = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.anomaly_object.deserialize_json(item))
+        out.append(capo_guardduty.types.anomaly_object._deserialize_json(item))
     return out

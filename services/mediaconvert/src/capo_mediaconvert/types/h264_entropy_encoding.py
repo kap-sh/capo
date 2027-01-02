@@ -10,9 +10,9 @@ H264EntropyEncoding: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H264EntropyEncoding) -> str:
+def _serialize_json(value: H264EntropyEncoding) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H264EntropyEncoding:
+def _deserialize_json(data: str) -> H264EntropyEncoding:
     return cast(H264EntropyEncoding, data)

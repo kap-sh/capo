@@ -21,7 +21,7 @@ class CreateEndpointResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateEndpointResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateEndpointResponse:
     out: CreateEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("EndpointArn") is not None:
         out["endpoint_arn"] = data["EndpointArn"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateEndpointResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateEndpointResponse:
+def _deserialize_cbor(data: dict) -> CreateEndpointResponse:
     out: CreateEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("EndpointArn") is not None:
         out["endpoint_arn"] = data["EndpointArn"]

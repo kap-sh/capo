@@ -14,6 +14,6 @@ class GetMarketplaceModelEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMarketplaceModelEndpointRequest) -> dict:
+def _serialize_json(value: GetMarketplaceModelEndpointRequest) -> dict:
     out: dict = {}
     return out

@@ -14,23 +14,23 @@ class MxfAs10ProfileSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MxfAs10ProfileSettings) -> dict:
+def _serialize_json(value: MxfAs10ProfileSettings) -> dict:
     out: dict = {}
     if "shim_name" in value:
         import capo_mediaconvert.types.mxf_as10_shim_name
 
-        out["shimName"] = capo_mediaconvert.types.mxf_as10_shim_name.serialize_json(
+        out["shimName"] = capo_mediaconvert.types.mxf_as10_shim_name._serialize_json(
             value["shim_name"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> MxfAs10ProfileSettings:
+def _deserialize_json(data: dict) -> MxfAs10ProfileSettings:
     out: MxfAs10ProfileSettings = {}  # type: ignore[typeddict-item]
     if data.get("shimName") is not None:
         import capo_mediaconvert.types.mxf_as10_shim_name
 
-        out["shim_name"] = capo_mediaconvert.types.mxf_as10_shim_name.deserialize_json(
+        out["shim_name"] = capo_mediaconvert.types.mxf_as10_shim_name._deserialize_json(
             data["shimName"]
         )
     return out

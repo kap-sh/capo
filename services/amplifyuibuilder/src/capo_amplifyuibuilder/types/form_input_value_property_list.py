@@ -11,18 +11,18 @@ FormInputValuePropertyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FormInputValuePropertyList) -> list:
+def _serialize_json(value: FormInputValuePropertyList) -> list:
     import capo_amplifyuibuilder.types.form_input_value_property
 
     out: list = []
     for item in value:
         out.append(
-            capo_amplifyuibuilder.types.form_input_value_property.serialize_json(item)
+            capo_amplifyuibuilder.types.form_input_value_property._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> FormInputValuePropertyList:
+def _deserialize_json(data: list) -> FormInputValuePropertyList:
     import capo_amplifyuibuilder.types.form_input_value_property
 
     out: FormInputValuePropertyList = []
@@ -30,6 +30,8 @@ def deserialize_json(data: list) -> FormInputValuePropertyList:
         if item is None:
             continue
         out.append(
-            capo_amplifyuibuilder.types.form_input_value_property.deserialize_json(item)
+            capo_amplifyuibuilder.types.form_input_value_property._deserialize_json(
+                item
+            )
         )
     return out

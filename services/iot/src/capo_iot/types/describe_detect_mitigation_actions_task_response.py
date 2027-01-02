@@ -16,13 +16,13 @@ class DescribeDetectMitigationActionsTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeDetectMitigationActionsTaskResponse:
+def _deserialize_json(data: dict) -> DescribeDetectMitigationActionsTaskResponse:
     out: DescribeDetectMitigationActionsTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("taskSummary") is not None:
         import capo_iot.types.detect_mitigation_actions_task_summary
 
         out["task_summary"] = (
-            capo_iot.types.detect_mitigation_actions_task_summary.deserialize_json(
+            capo_iot.types.detect_mitigation_actions_task_summary._deserialize_json(
                 data["taskSummary"]
             )
         )

@@ -32,34 +32,34 @@ class FilterGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterGroup) -> dict:
+def _serialize_json(value: FilterGroup) -> dict:
     out: dict = {}
     out["FilterGroupId"] = value["filter_group_id"]
     import capo_quicksight.types.filter_list
 
-    out["Filters"] = capo_quicksight.types.filter_list.serialize_json(value["filters"])
+    out["Filters"] = capo_quicksight.types.filter_list._serialize_json(value["filters"])
     import capo_quicksight.types.filter_scope_configuration
 
     out["ScopeConfiguration"] = (
-        capo_quicksight.types.filter_scope_configuration.serialize_json(
+        capo_quicksight.types.filter_scope_configuration._serialize_json(
             value["scope_configuration"]
         )
     )
     if "status" in value:
         import capo_quicksight.types.widget_status
 
-        out["Status"] = capo_quicksight.types.widget_status.serialize_json(
+        out["Status"] = capo_quicksight.types.widget_status._serialize_json(
             value["status"]
         )
     import capo_quicksight.types.cross_dataset_types
 
-    out["CrossDataset"] = capo_quicksight.types.cross_dataset_types.serialize_json(
+    out["CrossDataset"] = capo_quicksight.types.cross_dataset_types._serialize_json(
         value["cross_dataset"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> FilterGroup:
+def _deserialize_json(data: dict) -> FilterGroup:
     out: FilterGroup = {}  # type: ignore[typeddict-item]
     if data.get("FilterGroupId") is not None:
         out["filter_group_id"] = data["FilterGroupId"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> FilterGroup:
     if data.get("Filters") is not None:
         import capo_quicksight.types.filter_list
 
-        out["filters"] = capo_quicksight.types.filter_list.deserialize_json(
+        out["filters"] = capo_quicksight.types.filter_list._deserialize_json(
             data["Filters"]
         )
     else:
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> FilterGroup:
         import capo_quicksight.types.filter_scope_configuration
 
         out["scope_configuration"] = (
-            capo_quicksight.types.filter_scope_configuration.deserialize_json(
+            capo_quicksight.types.filter_scope_configuration._deserialize_json(
                 data["ScopeConfiguration"]
             )
         )
@@ -86,14 +86,14 @@ def deserialize_json(data: dict) -> FilterGroup:
     if data.get("Status") is not None:
         import capo_quicksight.types.widget_status
 
-        out["status"] = capo_quicksight.types.widget_status.deserialize_json(
+        out["status"] = capo_quicksight.types.widget_status._deserialize_json(
             data["Status"]
         )
     if data.get("CrossDataset") is not None:
         import capo_quicksight.types.cross_dataset_types
 
         out["cross_dataset"] = (
-            capo_quicksight.types.cross_dataset_types.deserialize_json(
+            capo_quicksight.types.cross_dataset_types._deserialize_json(
                 data["CrossDataset"]
             )
         )
@@ -106,12 +106,12 @@ def deserialize_json(data: dict) -> FilterGroup:
     return out
 
 
-def redact_sensitive(value: FilterGroup) -> dict[str, Any]:
+def _redact_sensitive(value: FilterGroup) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filters" in value:
         import capo_quicksight.types.filter_list
 
-        out["filters"] = capo_quicksight.types.filter_list.redact_sensitive(
+        out["filters"] = capo_quicksight.types.filter_list._redact_sensitive(
             value["filters"]
         )
     return out

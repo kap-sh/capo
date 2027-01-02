@@ -20,7 +20,7 @@ class ExportCertificateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExportCertificateResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ExportCertificateResponse:
     out: ExportCertificateResponse = {}  # type: ignore[typeddict-item]
     if data.get("Certificate") is not None:
         out["certificate"] = data["Certificate"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExportCertificateResponse:
     return out
 
 
-def redact_sensitive(value: ExportCertificateResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ExportCertificateResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "private_key" in value:
         out["private_key"] = "*** Sensitive Data Redacted ***"

@@ -21,7 +21,7 @@ class OriginApprovalRuleTemplate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OriginApprovalRuleTemplate:
+def _deserialize_aws_json_1_1(data: dict) -> OriginApprovalRuleTemplate:
     out: OriginApprovalRuleTemplate = {}  # type: ignore[typeddict-item]
     if data.get("approvalRuleTemplateId") is not None:
         out["approval_rule_template_id"] = data["approvalRuleTemplateId"]

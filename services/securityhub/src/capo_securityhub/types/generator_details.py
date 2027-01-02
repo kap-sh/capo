@@ -19,7 +19,7 @@ class GeneratorDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeneratorDetails) -> dict:
+def _serialize_json(value: GeneratorDetails) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -28,11 +28,13 @@ def serialize_json(value: GeneratorDetails) -> dict:
     if "labels" in value:
         import capo_securityhub.types.type_list
 
-        out["Labels"] = capo_securityhub.types.type_list.serialize_json(value["labels"])
+        out["Labels"] = capo_securityhub.types.type_list._serialize_json(
+            value["labels"]
+        )
     return out
 
 
-def deserialize_json(data: dict) -> GeneratorDetails:
+def _deserialize_json(data: dict) -> GeneratorDetails:
     out: GeneratorDetails = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -41,7 +43,7 @@ def deserialize_json(data: dict) -> GeneratorDetails:
     if data.get("Labels") is not None:
         import capo_securityhub.types.type_list
 
-        out["labels"] = capo_securityhub.types.type_list.deserialize_json(
+        out["labels"] = capo_securityhub.types.type_list._deserialize_json(
             data["Labels"]
         )
     return out

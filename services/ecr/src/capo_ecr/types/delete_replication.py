@@ -14,13 +14,13 @@ class DeleteReplication(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteReplication) -> dict:
+def _serialize_aws_json_1_1(value: DeleteReplication) -> dict:
     out: dict = {}
     out["enabled"] = value.get("enabled", False)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeleteReplication:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteReplication:
     out: DeleteReplication = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

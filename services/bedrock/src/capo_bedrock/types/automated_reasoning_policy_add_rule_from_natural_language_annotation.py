@@ -16,7 +16,7 @@ class AutomatedReasoningPolicyAddRuleFromNaturalLanguageAnnotation(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AutomatedReasoningPolicyAddRuleFromNaturalLanguageAnnotation,
 ) -> dict:
     out: dict = {}
@@ -24,7 +24,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AutomatedReasoningPolicyAddRuleFromNaturalLanguageAnnotation:
     out: AutomatedReasoningPolicyAddRuleFromNaturalLanguageAnnotation = {}  # type: ignore[typeddict-item]
@@ -35,7 +35,7 @@ def deserialize_json(
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AutomatedReasoningPolicyAddRuleFromNaturalLanguageAnnotation,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

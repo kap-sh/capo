@@ -19,7 +19,7 @@ class AwsCloudFrontDistributionOriginGroupFailoverStatusCodes(TypedDict, closed=
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsCloudFrontDistributionOriginGroupFailoverStatusCodes,
 ) -> dict:
     out: dict = {}
@@ -27,7 +27,7 @@ def serialize_json(
         import capo_securityhub.types.aws_cloud_front_distribution_origin_group_failover_status_codes_item_list
 
         out["Items"] = (
-            capo_securityhub.types.aws_cloud_front_distribution_origin_group_failover_status_codes_item_list.serialize_json(
+            capo_securityhub.types.aws_cloud_front_distribution_origin_group_failover_status_codes_item_list._serialize_json(
                 value["items"]
             )
         )
@@ -36,7 +36,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsCloudFrontDistributionOriginGroupFailoverStatusCodes:
     out: AwsCloudFrontDistributionOriginGroupFailoverStatusCodes = {}  # type: ignore[typeddict-item]
@@ -44,7 +44,7 @@ def deserialize_json(
         import capo_securityhub.types.aws_cloud_front_distribution_origin_group_failover_status_codes_item_list
 
         out["items"] = (
-            capo_securityhub.types.aws_cloud_front_distribution_origin_group_failover_status_codes_item_list.deserialize_json(
+            capo_securityhub.types.aws_cloud_front_distribution_origin_group_failover_status_codes_item_list._deserialize_json(
                 data["Items"]
             )
         )

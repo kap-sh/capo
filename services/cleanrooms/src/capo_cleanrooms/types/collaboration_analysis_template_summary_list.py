@@ -11,7 +11,7 @@ CollaborationAnalysisTemplateSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CollaborationAnalysisTemplateSummaryList:
+def _deserialize_json(data: list) -> CollaborationAnalysisTemplateSummaryList:
     import capo_cleanrooms.types.collaboration_analysis_template_summary
 
     out: CollaborationAnalysisTemplateSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> CollaborationAnalysisTemplateSummaryList:
         if item is None:
             continue
         out.append(
-            capo_cleanrooms.types.collaboration_analysis_template_summary.deserialize_json(
+            capo_cleanrooms.types.collaboration_analysis_template_summary._deserialize_json(
                 item
             )
         )

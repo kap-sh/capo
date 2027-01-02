@@ -8,6 +8,6 @@ class DeleteAppBundleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteAppBundleResponse:
+def _deserialize_json(data: dict) -> DeleteAppBundleResponse:
     out: DeleteAppBundleResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -46,7 +46,7 @@ class ProvisioningArtifactDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactDetail:
+def _deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactDetail:
     out: ProvisioningArtifactDetail = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactDetail:
         import capo_service_catalog.types.provisioning_artifact_type
 
         out["type"] = (
-            capo_service_catalog.types.provisioning_artifact_type.deserialize_aws_json_1_1(
+            capo_service_catalog.types.provisioning_artifact_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactDetail:
         import capo_service_catalog.types.creation_time
 
         out["created_time"] = (
-            capo_service_catalog.types.creation_time.deserialize_aws_json_1_1(
+            capo_service_catalog.types.creation_time._deserialize_aws_json_1_1(
                 data["CreatedTime"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactDetail:
         import capo_service_catalog.types.provisioning_artifact_guidance
 
         out["guidance"] = (
-            capo_service_catalog.types.provisioning_artifact_guidance.deserialize_aws_json_1_1(
+            capo_service_catalog.types.provisioning_artifact_guidance._deserialize_aws_json_1_1(
                 data["Guidance"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ProvisioningArtifactDetail:
+def _deserialize_cbor(data: dict) -> ProvisioningArtifactDetail:
     out: ProvisioningArtifactDetail = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -98,15 +98,17 @@ def deserialize_cbor(data: dict) -> ProvisioningArtifactDetail:
         import capo_service_catalog.types.provisioning_artifact_type
 
         out["type"] = (
-            capo_service_catalog.types.provisioning_artifact_type.deserialize_cbor(
+            capo_service_catalog.types.provisioning_artifact_type._deserialize_cbor(
                 data["Type"]
             )
         )
     if data.get("CreatedTime") is not None:
         import capo_service_catalog.types.creation_time
 
-        out["created_time"] = capo_service_catalog.types.creation_time.deserialize_cbor(
-            data["CreatedTime"]
+        out["created_time"] = (
+            capo_service_catalog.types.creation_time._deserialize_cbor(
+                data["CreatedTime"]
+            )
         )
     if data.get("Active") is not None:
         out["active"] = data["Active"]
@@ -114,7 +116,7 @@ def deserialize_cbor(data: dict) -> ProvisioningArtifactDetail:
         import capo_service_catalog.types.provisioning_artifact_guidance
 
         out["guidance"] = (
-            capo_service_catalog.types.provisioning_artifact_guidance.deserialize_cbor(
+            capo_service_catalog.types.provisioning_artifact_guidance._deserialize_cbor(
                 data["Guidance"]
             )
         )

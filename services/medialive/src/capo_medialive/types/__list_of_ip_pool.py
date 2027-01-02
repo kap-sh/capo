@@ -9,12 +9,12 @@ __listOfIpPool: TypeAlias = list["capo_medialive.types.ip_pool.IpPool"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfIpPool:
+def _deserialize_json(data: list) -> __listOfIpPool:
     import capo_medialive.types.ip_pool
 
     out: __listOfIpPool = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_medialive.types.ip_pool.deserialize_json(item))
+        out.append(capo_medialive.types.ip_pool._deserialize_json(item))
     return out

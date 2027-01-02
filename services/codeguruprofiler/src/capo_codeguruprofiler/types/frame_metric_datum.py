@@ -18,13 +18,15 @@ class FrameMetricDatum(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FrameMetricDatum:
+def _deserialize_json(data: dict) -> FrameMetricDatum:
     out: FrameMetricDatum = {}  # type: ignore[typeddict-item]
     if data.get("frameMetric") is not None:
         import capo_codeguruprofiler.types.frame_metric
 
-        out["frame_metric"] = capo_codeguruprofiler.types.frame_metric.deserialize_json(
-            data["frameMetric"]
+        out["frame_metric"] = (
+            capo_codeguruprofiler.types.frame_metric._deserialize_json(
+                data["frameMetric"]
+            )
         )
     else:
         raise DeserializationError("FrameMetricDatum.frame_metric required")
@@ -32,7 +34,7 @@ def deserialize_json(data: dict) -> FrameMetricDatum:
         import capo_codeguruprofiler.types.frame_metric_values
 
         out["values"] = (
-            capo_codeguruprofiler.types.frame_metric_values.deserialize_json(
+            capo_codeguruprofiler.types.frame_metric_values._deserialize_json(
                 data["values"]
             )
         )

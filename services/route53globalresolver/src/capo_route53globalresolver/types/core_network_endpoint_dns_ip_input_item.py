@@ -30,7 +30,7 @@ class CoreNetworkEndpointDnsIpInputItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoreNetworkEndpointDnsIpInputItem) -> dict:
+def _serialize_json(value: CoreNetworkEndpointDnsIpInputItem) -> dict:
     out: dict = {}
     if "ipv4_address" in value:
         out["ipv4Address"] = value["ipv4_address"]
@@ -40,14 +40,14 @@ def serialize_json(value: CoreNetworkEndpointDnsIpInputItem) -> dict:
     import capo_route53globalresolver.types.region_scope_type
 
     out["regionScope"] = (
-        capo_route53globalresolver.types.region_scope_type.serialize_json(
+        capo_route53globalresolver.types.region_scope_type._serialize_json(
             value["region_scope"]
         )
     )
     if "regions" in value:
         import capo_route53globalresolver.types.regions
 
-        out["regions"] = capo_route53globalresolver.types.regions.serialize_json(
+        out["regions"] = capo_route53globalresolver.types.regions._serialize_json(
             value["regions"]
         )
     return out

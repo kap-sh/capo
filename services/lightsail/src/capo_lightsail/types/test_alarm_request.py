@@ -17,12 +17,12 @@ class TestAlarmRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TestAlarmRequest) -> dict:
+def _serialize_aws_json_1_1(value: TestAlarmRequest) -> dict:
     out: dict = {}
     out["alarmName"] = value["alarm_name"]
     import capo_lightsail.types.alarm_state
 
-    out["state"] = capo_lightsail.types.alarm_state.serialize_aws_json_1_1(
+    out["state"] = capo_lightsail.types.alarm_state._serialize_aws_json_1_1(
         value["state"]
     )
     return out

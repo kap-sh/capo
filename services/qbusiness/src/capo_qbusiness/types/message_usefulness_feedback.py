@@ -27,24 +27,24 @@ class MessageUsefulnessFeedback(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageUsefulnessFeedback) -> dict:
+def _serialize_json(value: MessageUsefulnessFeedback) -> dict:
     out: dict = {}
     import capo_qbusiness.types.message_usefulness
 
-    out["usefulness"] = capo_qbusiness.types.message_usefulness.serialize_json(
+    out["usefulness"] = capo_qbusiness.types.message_usefulness._serialize_json(
         value["usefulness"]
     )
     if "reason" in value:
         import capo_qbusiness.types.message_usefulness_reason
 
-        out["reason"] = capo_qbusiness.types.message_usefulness_reason.serialize_json(
+        out["reason"] = capo_qbusiness.types.message_usefulness_reason._serialize_json(
             value["reason"]
         )
     if "comment" in value:
         out["comment"] = value["comment"]
     import capo_qbusiness.types.timestamp
 
-    out["submittedAt"] = capo_qbusiness.types.timestamp.serialize_json(
+    out["submittedAt"] = capo_qbusiness.types.timestamp._serialize_json(
         value["submitted_at"]
     )
     return out

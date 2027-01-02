@@ -10,9 +10,9 @@ H264Syntax: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H264Syntax) -> str:
+def _serialize_json(value: H264Syntax) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H264Syntax:
+def _deserialize_json(data: str) -> H264Syntax:
     return cast(H264Syntax, data)

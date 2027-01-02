@@ -98,7 +98,7 @@ class EnvironmentTemplateVersionResource:
         ) -> dict[str, Any]:
             import capo_proton.types.create_environment_template_version_input
 
-            return capo_proton.types.create_environment_template_version_input.redact_sensitive(
+            return capo_proton.types.create_environment_template_version_input._redact_sensitive(
                 input_
             )
 
@@ -107,11 +107,11 @@ class EnvironmentTemplateVersionResource:
         ) -> dict[str, Any]:
             import capo_proton.types.create_environment_template_version_output
 
-            return capo_proton.types.create_environment_template_version_output.redact_sensitive(
+            return capo_proton.types.create_environment_template_version_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateEnvironmentTemplateVersion",
@@ -184,11 +184,11 @@ class EnvironmentTemplateVersionResource:
         ) -> dict[str, Any]:
             import capo_proton.types.get_environment_template_version_output
 
-            return capo_proton.types.get_environment_template_version_output.redact_sensitive(
+            return capo_proton.types.get_environment_template_version_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetEnvironmentTemplateVersion", redact_output=_redact_output
@@ -258,7 +258,7 @@ class EnvironmentTemplateVersionResource:
         ) -> dict[str, Any]:
             import capo_proton.types.update_environment_template_version_input
 
-            return capo_proton.types.update_environment_template_version_input.redact_sensitive(
+            return capo_proton.types.update_environment_template_version_input._redact_sensitive(
                 input_
             )
 
@@ -267,11 +267,11 @@ class EnvironmentTemplateVersionResource:
         ) -> dict[str, Any]:
             import capo_proton.types.update_environment_template_version_output
 
-            return capo_proton.types.update_environment_template_version_output.redact_sensitive(
+            return capo_proton.types.update_environment_template_version_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateEnvironmentTemplateVersion",
@@ -341,11 +341,11 @@ class EnvironmentTemplateVersionResource:
         ) -> dict[str, Any]:
             import capo_proton.types.delete_environment_template_version_output
 
-            return capo_proton.types.delete_environment_template_version_output.redact_sensitive(
+            return capo_proton.types.delete_environment_template_version_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "DeleteEnvironmentTemplateVersion", redact_output=_redact_output
@@ -414,11 +414,11 @@ class EnvironmentTemplateVersionResource:
         ) -> dict[str, Any]:
             import capo_proton.types.list_environment_template_versions_output
 
-            return capo_proton.types.list_environment_template_versions_output.redact_sensitive(
+            return capo_proton.types.list_environment_template_versions_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListEnvironmentTemplateVersions", redact_output=_redact_output
@@ -501,7 +501,7 @@ class AsyncEnvironmentTemplateVersionResource:
         ) -> dict[str, Any]:
             import capo_proton.types.create_environment_template_version_input
 
-            return capo_proton.types.create_environment_template_version_input.redact_sensitive(
+            return capo_proton.types.create_environment_template_version_input._redact_sensitive(
                 input_
             )
 
@@ -510,11 +510,11 @@ class AsyncEnvironmentTemplateVersionResource:
         ) -> dict[str, Any]:
             import capo_proton.types.create_environment_template_version_output
 
-            return capo_proton.types.create_environment_template_version_output.redact_sensitive(
+            return capo_proton.types.create_environment_template_version_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateEnvironmentTemplateVersion",
@@ -588,11 +588,11 @@ class AsyncEnvironmentTemplateVersionResource:
         ) -> dict[str, Any]:
             import capo_proton.types.get_environment_template_version_output
 
-            return capo_proton.types.get_environment_template_version_output.redact_sensitive(
+            return capo_proton.types.get_environment_template_version_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetEnvironmentTemplateVersion", redact_output=_redact_output
@@ -663,7 +663,7 @@ class AsyncEnvironmentTemplateVersionResource:
         ) -> dict[str, Any]:
             import capo_proton.types.update_environment_template_version_input
 
-            return capo_proton.types.update_environment_template_version_input.redact_sensitive(
+            return capo_proton.types.update_environment_template_version_input._redact_sensitive(
                 input_
             )
 
@@ -672,11 +672,11 @@ class AsyncEnvironmentTemplateVersionResource:
         ) -> dict[str, Any]:
             import capo_proton.types.update_environment_template_version_output
 
-            return capo_proton.types.update_environment_template_version_output.redact_sensitive(
+            return capo_proton.types.update_environment_template_version_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateEnvironmentTemplateVersion",
@@ -747,11 +747,11 @@ class AsyncEnvironmentTemplateVersionResource:
         ) -> dict[str, Any]:
             import capo_proton.types.delete_environment_template_version_output
 
-            return capo_proton.types.delete_environment_template_version_output.redact_sensitive(
+            return capo_proton.types.delete_environment_template_version_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "DeleteEnvironmentTemplateVersion", redact_output=_redact_output
@@ -821,11 +821,11 @@ class AsyncEnvironmentTemplateVersionResource:
         ) -> dict[str, Any]:
             import capo_proton.types.list_environment_template_versions_output
 
-            return capo_proton.types.list_environment_template_versions_output.redact_sensitive(
+            return capo_proton.types.list_environment_template_versions_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListEnvironmentTemplateVersions", redact_output=_redact_output

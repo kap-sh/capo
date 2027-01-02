@@ -32,7 +32,7 @@ class AwsOpportunityLifeCycle(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AwsOpportunityLifeCycle:
+def _deserialize_aws_json_1_0(data: dict) -> AwsOpportunityLifeCycle:
     out: AwsOpportunityLifeCycle = {}  # type: ignore[typeddict-item]
     if data.get("TargetCloseDate") is not None:
         out["target_close_date"] = data["TargetCloseDate"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_0(data: dict) -> AwsOpportunityLifeCycle:
         import capo_partnercentral_selling.types.aws_closed_lost_reason
 
         out["closed_lost_reason"] = (
-            capo_partnercentral_selling.types.aws_closed_lost_reason.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aws_closed_lost_reason._deserialize_aws_json_1_0(
                 data["ClosedLostReason"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(data: dict) -> AwsOpportunityLifeCycle:
         import capo_partnercentral_selling.types.aws_opportunity_stage
 
         out["stage"] = (
-            capo_partnercentral_selling.types.aws_opportunity_stage.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aws_opportunity_stage._deserialize_aws_json_1_0(
                 data["Stage"]
             )
         )
@@ -58,14 +58,14 @@ def deserialize_aws_json_1_0(data: dict) -> AwsOpportunityLifeCycle:
         import capo_partnercentral_selling.types.profile_next_steps_histories
 
         out["next_steps_history"] = (
-            capo_partnercentral_selling.types.profile_next_steps_histories.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.profile_next_steps_histories._deserialize_aws_json_1_0(
                 data["NextStepsHistory"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AwsOpportunityLifeCycle) -> dict[str, Any]:
+def _redact_sensitive(value: AwsOpportunityLifeCycle) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_steps" in value:
         out["next_steps"] = "*** Sensitive Data Redacted ***"

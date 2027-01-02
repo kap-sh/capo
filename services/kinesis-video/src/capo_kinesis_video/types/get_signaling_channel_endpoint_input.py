@@ -19,14 +19,14 @@ class GetSignalingChannelEndpointInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSignalingChannelEndpointInput) -> dict:
+def _serialize_json(value: GetSignalingChannelEndpointInput) -> dict:
     out: dict = {}
     out["ChannelARN"] = value["channel_arn"]
     if "single_master_channel_endpoint_configuration" in value:
         import capo_kinesis_video.types.single_master_channel_endpoint_configuration
 
         out["SingleMasterChannelEndpointConfiguration"] = (
-            capo_kinesis_video.types.single_master_channel_endpoint_configuration.serialize_json(
+            capo_kinesis_video.types.single_master_channel_endpoint_configuration._serialize_json(
                 value["single_master_channel_endpoint_configuration"]
             )
         )

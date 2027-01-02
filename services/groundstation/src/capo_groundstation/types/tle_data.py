@@ -20,13 +20,13 @@ class TLEData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TLEData) -> dict:
+def _serialize_json(value: TLEData) -> dict:
     out: dict = {}
     out["tleLine1"] = value["tle_line1"]
     out["tleLine2"] = value["tle_line2"]
     import capo_groundstation.types.time_range
 
-    out["validTimeRange"] = capo_groundstation.types.time_range.serialize_json(
+    out["validTimeRange"] = capo_groundstation.types.time_range._serialize_json(
         value["valid_time_range"]
     )
     return out

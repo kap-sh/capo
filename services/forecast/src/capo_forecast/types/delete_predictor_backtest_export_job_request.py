@@ -14,7 +14,7 @@ class DeletePredictorBacktestExportJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeletePredictorBacktestExportJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeletePredictorBacktestExportJobRequest) -> dict:
     out: dict = {}
     out["PredictorBacktestExportJobArn"] = value["predictor_backtest_export_job_arn"]
     return out

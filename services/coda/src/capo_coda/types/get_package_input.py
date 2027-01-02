@@ -14,7 +14,7 @@ class GetPackageInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetPackageInput) -> dict:
+def _serialize_aws_json_1_0(value: GetPackageInput) -> dict:
     out: dict = {}
     out["PackageArn"] = value["package_arn"]
     return out

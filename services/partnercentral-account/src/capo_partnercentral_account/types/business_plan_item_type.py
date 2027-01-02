@@ -13,9 +13,9 @@ BusinessPlanItemType: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BusinessPlanItemType) -> str:
+def _serialize_aws_json_1_0(value: BusinessPlanItemType) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> BusinessPlanItemType:
+def _deserialize_aws_json_1_0(data: str) -> BusinessPlanItemType:
     return cast(BusinessPlanItemType, data)

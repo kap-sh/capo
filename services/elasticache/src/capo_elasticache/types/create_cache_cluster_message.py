@@ -105,7 +105,7 @@ class CreateCacheClusterMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateCacheClusterMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -118,7 +118,7 @@ def serialize_query(
     if "az_mode" in value:
         import capo_elasticache.types.az_mode
 
-        capo_elasticache.types.az_mode.serialize_query(
+        capo_elasticache.types.az_mode._serialize_query(
             value["az_mode"], pairs, f"{key_prefix}AZMode"
         )
     if "preferred_availability_zone" in value:
@@ -131,7 +131,7 @@ def serialize_query(
     if "preferred_availability_zones" in value:
         import capo_elasticache.types.preferred_availability_zone_list
 
-        capo_elasticache.types.preferred_availability_zone_list.serialize_query(
+        capo_elasticache.types.preferred_availability_zone_list._serialize_query(
             value["preferred_availability_zones"],
             pairs,
             f"{key_prefix}PreferredAvailabilityZones",
@@ -158,7 +158,7 @@ def serialize_query(
     if "cache_security_group_names" in value:
         import capo_elasticache.types.cache_security_group_name_list
 
-        capo_elasticache.types.cache_security_group_name_list.serialize_query(
+        capo_elasticache.types.cache_security_group_name_list._serialize_query(
             value["cache_security_group_names"],
             pairs,
             f"{key_prefix}CacheSecurityGroupNames",
@@ -166,19 +166,19 @@ def serialize_query(
     if "security_group_ids" in value:
         import capo_elasticache.types.security_group_ids_list
 
-        capo_elasticache.types.security_group_ids_list.serialize_query(
+        capo_elasticache.types.security_group_ids_list._serialize_query(
             value["security_group_ids"], pairs, f"{key_prefix}SecurityGroupIds"
         )
     if "tags" in value:
         import capo_elasticache.types.tag_list
 
-        capo_elasticache.types.tag_list.serialize_query(
+        capo_elasticache.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "snapshot_arns" in value:
         import capo_elasticache.types.snapshot_arns_list
 
-        capo_elasticache.types.snapshot_arns_list.serialize_query(
+        capo_elasticache.types.snapshot_arns_list._serialize_query(
             value["snapshot_arns"], pairs, f"{key_prefix}SnapshotArns"
         )
     if "snapshot_name" in value:
@@ -217,7 +217,7 @@ def serialize_query(
     if "outpost_mode" in value:
         import capo_elasticache.types.outpost_mode
 
-        capo_elasticache.types.outpost_mode.serialize_query(
+        capo_elasticache.types.outpost_mode._serialize_query(
             value["outpost_mode"], pairs, f"{key_prefix}OutpostMode"
         )
     if "preferred_outpost_arn" in value:
@@ -227,13 +227,13 @@ def serialize_query(
     if "preferred_outpost_arns" in value:
         import capo_elasticache.types.preferred_outpost_arn_list
 
-        capo_elasticache.types.preferred_outpost_arn_list.serialize_query(
+        capo_elasticache.types.preferred_outpost_arn_list._serialize_query(
             value["preferred_outpost_arns"], pairs, f"{key_prefix}PreferredOutpostArns"
         )
     if "log_delivery_configurations" in value:
         import capo_elasticache.types.log_delivery_configuration_request_list
 
-        capo_elasticache.types.log_delivery_configuration_request_list.serialize_query(
+        capo_elasticache.types.log_delivery_configuration_request_list._serialize_query(
             value["log_delivery_configurations"],
             pairs,
             f"{key_prefix}LogDeliveryConfigurations",
@@ -248,12 +248,12 @@ def serialize_query(
     if "network_type" in value:
         import capo_elasticache.types.network_type
 
-        capo_elasticache.types.network_type.serialize_query(
+        capo_elasticache.types.network_type._serialize_query(
             value["network_type"], pairs, f"{key_prefix}NetworkType"
         )
     if "ip_discovery" in value:
         import capo_elasticache.types.ip_discovery
 
-        capo_elasticache.types.ip_discovery.serialize_query(
+        capo_elasticache.types.ip_discovery._serialize_query(
             value["ip_discovery"], pairs, f"{key_prefix}IpDiscovery"
         )

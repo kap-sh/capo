@@ -11,7 +11,7 @@ GatewayNetworkInterfaces: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> GatewayNetworkInterfaces:
+def _deserialize_aws_json_1_1(data: list) -> GatewayNetworkInterfaces:
     import capo_storage_gateway.types.network_interface
 
     out: GatewayNetworkInterfaces = []
@@ -19,10 +19,10 @@ def deserialize_aws_json_1_1(data: list) -> GatewayNetworkInterfaces:
         if item is None:
             continue
         out.append(
-            capo_storage_gateway.types.network_interface.deserialize_aws_json_1_1(item)
+            capo_storage_gateway.types.network_interface._deserialize_aws_json_1_1(item)
         )
     return out
 
 
-def redact_sensitive(value: GatewayNetworkInterfaces) -> list[Any]:
+def _redact_sensitive(value: GatewayNetworkInterfaces) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

@@ -26,7 +26,7 @@ class Container(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Container:
+def _deserialize_json(data: dict) -> Container:
     out: Container = {}  # type: ignore[typeddict-item]
     if data.get("bitRate") is not None:
         out["bit_rate"] = data["bitRate"]
@@ -35,13 +35,13 @@ def deserialize_json(data: dict) -> Container:
     if data.get("format") is not None:
         import capo_mediaconvert.types.format
 
-        out["format"] = capo_mediaconvert.types.format.deserialize_json(data["format"])
+        out["format"] = capo_mediaconvert.types.format._deserialize_json(data["format"])
     if data.get("startTimecode") is not None:
         out["start_timecode"] = data["startTimecode"]
     if data.get("tracks") is not None:
         import capo_mediaconvert.types.__list_of_track
 
-        out["tracks"] = capo_mediaconvert.types.__list_of_track.deserialize_json(
+        out["tracks"] = capo_mediaconvert.types.__list_of_track._deserialize_json(
             data["tracks"]
         )
     return out

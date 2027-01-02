@@ -35,15 +35,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "WAFInternalErrorException":
-            raise capo_wafv2.errors.waf_internal_error_exception.WAFInternalErrorException.from_aws_json_1_1(
+            raise capo_wafv2.errors.waf_internal_error_exception.WAFInternalErrorException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "WAFInvalidOperationException":
-            raise capo_wafv2.errors.waf_invalid_operation_exception.WAFInvalidOperationException.from_aws_json_1_1(
+            raise capo_wafv2.errors.waf_invalid_operation_exception.WAFInvalidOperationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "WAFInvalidParameterException":
-            raise capo_wafv2.errors.waf_invalid_parameter_exception.WAFInvalidParameterException.from_aws_json_1_1(
+            raise capo_wafv2.errors.waf_invalid_parameter_exception.WAFInvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -54,7 +54,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_wafv2.types.list_event_actors_response.ListEventActorsResponse:
     out: capo_wafv2.types.list_event_actors_response.ListEventActorsResponse = (
-        capo_wafv2.types.list_event_actors_response.deserialize_aws_json_1_1(
+        capo_wafv2.types.list_event_actors_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -65,7 +65,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_wafv2.types.list_event_actors_response.ListEventActorsResponse:
     out: capo_wafv2.types.list_event_actors_response.ListEventActorsResponse = (
-        capo_wafv2.types.list_event_actors_response.deserialize_aws_json_1_1(
+        capo_wafv2.types.list_event_actors_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -117,7 +117,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSWAF_20190729.ListEventActors"
     body: bytes | None = json.dumps(
-        capo_wafv2.types.list_event_actors_request.serialize_aws_json_1_1(input_),
+        capo_wafv2.types.list_event_actors_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

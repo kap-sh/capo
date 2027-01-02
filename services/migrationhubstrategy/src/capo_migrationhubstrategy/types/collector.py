@@ -36,7 +36,7 @@ class Collector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Collector:
+def _deserialize_json(data: dict) -> Collector:
     out: Collector = {}  # type: ignore[typeddict-item]
     if data.get("collectorId") is not None:
         out["collector_id"] = data["collectorId"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> Collector:
         import capo_migrationhubstrategy.types.configuration_summary
 
         out["configuration_summary"] = (
-            capo_migrationhubstrategy.types.configuration_summary.deserialize_json(
+            capo_migrationhubstrategy.types.configuration_summary._deserialize_json(
                 data["configurationSummary"]
             )
         )

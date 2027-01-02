@@ -44,7 +44,7 @@ class StartBackupJobInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartBackupJobInput) -> dict:
+def _serialize_json(value: StartBackupJobInput) -> dict:
     out: dict = {}
     out["BackupVaultName"] = value["backup_vault_name"]
     if "logically_air_gapped_backup_vault_arn" in value:
@@ -62,29 +62,29 @@ def serialize_json(value: StartBackupJobInput) -> dict:
     if "lifecycle" in value:
         import capo_backup.types.lifecycle
 
-        out["Lifecycle"] = capo_backup.types.lifecycle.serialize_json(
+        out["Lifecycle"] = capo_backup.types.lifecycle._serialize_json(
             value["lifecycle"]
         )
     if "recovery_point_tags" in value:
         import capo_backup.types.tags
 
-        out["RecoveryPointTags"] = capo_backup.types.tags.serialize_json(
+        out["RecoveryPointTags"] = capo_backup.types.tags._serialize_json(
             value["recovery_point_tags"]
         )
     if "backup_options" in value:
         import capo_backup.types.backup_options
 
-        out["BackupOptions"] = capo_backup.types.backup_options.serialize_json(
+        out["BackupOptions"] = capo_backup.types.backup_options._serialize_json(
             value["backup_options"]
         )
     if "index" in value:
         import capo_backup.types.index
 
-        out["Index"] = capo_backup.types.index.serialize_json(value["index"])
+        out["Index"] = capo_backup.types.index._serialize_json(value["index"])
     return out
 
 
-def redact_sensitive(value: StartBackupJobInput) -> dict[str, Any]:
+def _redact_sensitive(value: StartBackupJobInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "recovery_point_tags" in value:
         out["recovery_point_tags"] = "*** Sensitive Data Redacted ***"

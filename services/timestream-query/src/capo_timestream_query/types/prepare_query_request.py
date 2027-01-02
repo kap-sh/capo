@@ -19,7 +19,7 @@ class PrepareQueryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PrepareQueryRequest) -> dict:
+def _serialize_aws_json_1_0(value: PrepareQueryRequest) -> dict:
     out: dict = {}
     out["QueryString"] = value["query_string"]
     if "validate_only" in value:
@@ -27,7 +27,7 @@ def serialize_aws_json_1_0(value: PrepareQueryRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: PrepareQueryRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PrepareQueryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_string" in value:
         out["query_string"] = "*** Sensitive Data Redacted ***"

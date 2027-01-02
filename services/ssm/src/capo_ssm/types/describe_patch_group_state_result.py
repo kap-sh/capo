@@ -53,7 +53,7 @@ class DescribePatchGroupStateResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribePatchGroupStateResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribePatchGroupStateResult:
     out: DescribePatchGroupStateResult = {}  # type: ignore[typeddict-item]
     if data.get("Instances") is not None:
         out["instances"] = data["Instances"]

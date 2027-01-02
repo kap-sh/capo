@@ -17,13 +17,13 @@ class GenerateMatchIdOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GenerateMatchIdOutput:
+def _deserialize_json(data: dict) -> GenerateMatchIdOutput:
     out: GenerateMatchIdOutput = {}  # type: ignore[typeddict-item]
     if data.get("matchGroups") is not None:
         import capo_entityresolution.types.match_groups_list
 
         out["match_groups"] = (
-            capo_entityresolution.types.match_groups_list.deserialize_json(
+            capo_entityresolution.types.match_groups_list._deserialize_json(
                 data["matchGroups"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> GenerateMatchIdOutput:
         import capo_entityresolution.types.failed_records_list
 
         out["failed_records"] = (
-            capo_entityresolution.types.failed_records_list.deserialize_json(
+            capo_entityresolution.types.failed_records_list._deserialize_json(
                 data["failedRecords"]
             )
         )

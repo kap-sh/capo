@@ -9,18 +9,18 @@ NodeList: TypeAlias = list["capo_ssm.types.node.Node"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> NodeList:
+def _deserialize_aws_json_1_1(data: list) -> NodeList:
     import capo_ssm.types.node
 
     out: NodeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ssm.types.node.deserialize_aws_json_1_1(item))
+        out.append(capo_ssm.types.node._deserialize_aws_json_1_1(item))
     return out
 
 
-def redact_sensitive(value: NodeList) -> list[Any]:
+def _redact_sensitive(value: NodeList) -> list[Any]:
     import capo_ssm.types.node
 
-    return [capo_ssm.types.node.redact_sensitive(item) for item in value]
+    return [capo_ssm.types.node._redact_sensitive(item) for item in value]

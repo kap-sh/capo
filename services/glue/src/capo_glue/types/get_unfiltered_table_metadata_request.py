@@ -46,7 +46,7 @@ class GetUnfilteredTableMetadataRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetUnfilteredTableMetadataRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetUnfilteredTableMetadataRequest) -> dict:
     out: dict = {}
     if "region" in value:
         out["Region"] = value["region"]
@@ -56,13 +56,13 @@ def serialize_aws_json_1_1(value: GetUnfilteredTableMetadataRequest) -> dict:
     if "audit_context" in value:
         import capo_glue.types.audit_context
 
-        out["AuditContext"] = capo_glue.types.audit_context.serialize_aws_json_1_1(
+        out["AuditContext"] = capo_glue.types.audit_context._serialize_aws_json_1_1(
             value["audit_context"]
         )
     import capo_glue.types.permission_type_list
 
     out["SupportedPermissionTypes"] = (
-        capo_glue.types.permission_type_list.serialize_aws_json_1_1(
+        capo_glue.types.permission_type_list._serialize_aws_json_1_1(
             value["supported_permission_types"]
         )
     )
@@ -74,21 +74,21 @@ def serialize_aws_json_1_1(value: GetUnfilteredTableMetadataRequest) -> dict:
         import capo_glue.types.supported_dialect
 
         out["SupportedDialect"] = (
-            capo_glue.types.supported_dialect.serialize_aws_json_1_1(
+            capo_glue.types.supported_dialect._serialize_aws_json_1_1(
                 value["supported_dialect"]
             )
         )
     if "permissions" in value:
         import capo_glue.types.permission_list
 
-        out["Permissions"] = capo_glue.types.permission_list.serialize_aws_json_1_1(
+        out["Permissions"] = capo_glue.types.permission_list._serialize_aws_json_1_1(
             value["permissions"]
         )
     if "query_session_context" in value:
         import capo_glue.types.query_session_context
 
         out["QuerySessionContext"] = (
-            capo_glue.types.query_session_context.serialize_aws_json_1_1(
+            capo_glue.types.query_session_context._serialize_aws_json_1_1(
                 value["query_session_context"]
             )
         )

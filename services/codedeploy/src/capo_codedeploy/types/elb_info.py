@@ -14,14 +14,14 @@ class ELBInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ELBInfo) -> dict:
+def _serialize_aws_json_1_1(value: ELBInfo) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ELBInfo:
+def _deserialize_aws_json_1_1(data: dict) -> ELBInfo:
     out: ELBInfo = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -29,14 +29,14 @@ def deserialize_aws_json_1_1(data: dict) -> ELBInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ELBInfo) -> dict:
+def _serialize_cbor(value: ELBInfo) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     return out
 
 
-def deserialize_cbor(data: dict) -> ELBInfo:
+def _deserialize_cbor(data: dict) -> ELBInfo:
     out: ELBInfo = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

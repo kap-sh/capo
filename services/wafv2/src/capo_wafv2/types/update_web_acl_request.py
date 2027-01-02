@@ -77,16 +77,16 @@ class UpdateWebACLRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateWebACLRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateWebACLRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_wafv2.types.scope
 
-    out["Scope"] = capo_wafv2.types.scope.serialize_aws_json_1_1(value["scope"])
+    out["Scope"] = capo_wafv2.types.scope._serialize_aws_json_1_1(value["scope"])
     out["Id"] = value["id"]
     import capo_wafv2.types.default_action
 
-    out["DefaultAction"] = capo_wafv2.types.default_action.serialize_aws_json_1_1(
+    out["DefaultAction"] = capo_wafv2.types.default_action._serialize_aws_json_1_1(
         value["default_action"]
     )
     if "description" in value:
@@ -94,17 +94,19 @@ def serialize_aws_json_1_1(value: UpdateWebACLRequest) -> dict:
     if "rules" in value:
         import capo_wafv2.types.rules
 
-        out["Rules"] = capo_wafv2.types.rules.serialize_aws_json_1_1(value["rules"])
+        out["Rules"] = capo_wafv2.types.rules._serialize_aws_json_1_1(value["rules"])
     import capo_wafv2.types.visibility_config
 
-    out["VisibilityConfig"] = capo_wafv2.types.visibility_config.serialize_aws_json_1_1(
-        value["visibility_config"]
+    out["VisibilityConfig"] = (
+        capo_wafv2.types.visibility_config._serialize_aws_json_1_1(
+            value["visibility_config"]
+        )
     )
     if "data_protection_config" in value:
         import capo_wafv2.types.data_protection_config
 
         out["DataProtectionConfig"] = (
-            capo_wafv2.types.data_protection_config.serialize_aws_json_1_1(
+            capo_wafv2.types.data_protection_config._serialize_aws_json_1_1(
                 value["data_protection_config"]
             )
         )
@@ -113,35 +115,35 @@ def serialize_aws_json_1_1(value: UpdateWebACLRequest) -> dict:
         import capo_wafv2.types.custom_response_bodies
 
         out["CustomResponseBodies"] = (
-            capo_wafv2.types.custom_response_bodies.serialize_aws_json_1_1(
+            capo_wafv2.types.custom_response_bodies._serialize_aws_json_1_1(
                 value["custom_response_bodies"]
             )
         )
     if "captcha_config" in value:
         import capo_wafv2.types.captcha_config
 
-        out["CaptchaConfig"] = capo_wafv2.types.captcha_config.serialize_aws_json_1_1(
+        out["CaptchaConfig"] = capo_wafv2.types.captcha_config._serialize_aws_json_1_1(
             value["captcha_config"]
         )
     if "challenge_config" in value:
         import capo_wafv2.types.challenge_config
 
         out["ChallengeConfig"] = (
-            capo_wafv2.types.challenge_config.serialize_aws_json_1_1(
+            capo_wafv2.types.challenge_config._serialize_aws_json_1_1(
                 value["challenge_config"]
             )
         )
     if "token_domains" in value:
         import capo_wafv2.types.token_domains
 
-        out["TokenDomains"] = capo_wafv2.types.token_domains.serialize_aws_json_1_1(
+        out["TokenDomains"] = capo_wafv2.types.token_domains._serialize_aws_json_1_1(
             value["token_domains"]
         )
     if "association_config" in value:
         import capo_wafv2.types.association_config
 
         out["AssociationConfig"] = (
-            capo_wafv2.types.association_config.serialize_aws_json_1_1(
+            capo_wafv2.types.association_config._serialize_aws_json_1_1(
                 value["association_config"]
             )
         )
@@ -149,7 +151,7 @@ def serialize_aws_json_1_1(value: UpdateWebACLRequest) -> dict:
         import capo_wafv2.types.on_source_d_do_s_protection_config
 
         out["OnSourceDDoSProtectionConfig"] = (
-            capo_wafv2.types.on_source_d_do_s_protection_config.serialize_aws_json_1_1(
+            capo_wafv2.types.on_source_d_do_s_protection_config._serialize_aws_json_1_1(
                 value["on_source_d_do_s_protection_config"]
             )
         )
@@ -157,7 +159,7 @@ def serialize_aws_json_1_1(value: UpdateWebACLRequest) -> dict:
         import capo_wafv2.types.application_config
 
         out["ApplicationConfig"] = (
-            capo_wafv2.types.application_config.serialize_aws_json_1_1(
+            capo_wafv2.types.application_config._serialize_aws_json_1_1(
                 value["application_config"]
             )
         )
@@ -165,7 +167,7 @@ def serialize_aws_json_1_1(value: UpdateWebACLRequest) -> dict:
         import capo_wafv2.types.monetization_config
 
         out["MonetizationConfig"] = (
-            capo_wafv2.types.monetization_config.serialize_aws_json_1_1(
+            capo_wafv2.types.monetization_config._serialize_aws_json_1_1(
                 value["monetization_config"]
             )
         )
@@ -173,7 +175,7 @@ def serialize_aws_json_1_1(value: UpdateWebACLRequest) -> dict:
         import capo_wafv2.types.analytics_config
 
         out["AnalyticsConfig"] = (
-            capo_wafv2.types.analytics_config.serialize_aws_json_1_1(
+            capo_wafv2.types.analytics_config._serialize_aws_json_1_1(
                 value["analytics_config"]
             )
         )

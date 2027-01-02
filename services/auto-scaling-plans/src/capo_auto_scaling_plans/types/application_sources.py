@@ -11,13 +11,13 @@ ApplicationSources: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApplicationSources) -> list:
+def _serialize_aws_json_1_1(value: ApplicationSources) -> list:
     import capo_auto_scaling_plans.types.application_source
 
     out: list = []
     for item in value:
         out.append(
-            capo_auto_scaling_plans.types.application_source.serialize_aws_json_1_1(
+            capo_auto_scaling_plans.types.application_source._serialize_aws_json_1_1(
                 item
             )
         )

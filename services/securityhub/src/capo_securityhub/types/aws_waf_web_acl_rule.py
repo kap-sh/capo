@@ -32,19 +32,19 @@ class AwsWafWebAclRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsWafWebAclRule) -> dict:
+def _serialize_json(value: AwsWafWebAclRule) -> dict:
     out: dict = {}
     if "action" in value:
         import capo_securityhub.types.waf_action
 
-        out["Action"] = capo_securityhub.types.waf_action.serialize_json(
+        out["Action"] = capo_securityhub.types.waf_action._serialize_json(
             value["action"]
         )
     if "excluded_rules" in value:
         import capo_securityhub.types.waf_excluded_rule_list
 
         out["ExcludedRules"] = (
-            capo_securityhub.types.waf_excluded_rule_list.serialize_json(
+            capo_securityhub.types.waf_excluded_rule_list._serialize_json(
                 value["excluded_rules"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_json(value: AwsWafWebAclRule) -> dict:
         import capo_securityhub.types.waf_override_action
 
         out["OverrideAction"] = (
-            capo_securityhub.types.waf_override_action.serialize_json(
+            capo_securityhub.types.waf_override_action._serialize_json(
                 value["override_action"]
             )
         )
@@ -65,19 +65,19 @@ def serialize_json(value: AwsWafWebAclRule) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsWafWebAclRule:
+def _deserialize_json(data: dict) -> AwsWafWebAclRule:
     out: AwsWafWebAclRule = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_securityhub.types.waf_action
 
-        out["action"] = capo_securityhub.types.waf_action.deserialize_json(
+        out["action"] = capo_securityhub.types.waf_action._deserialize_json(
             data["Action"]
         )
     if data.get("ExcludedRules") is not None:
         import capo_securityhub.types.waf_excluded_rule_list
 
         out["excluded_rules"] = (
-            capo_securityhub.types.waf_excluded_rule_list.deserialize_json(
+            capo_securityhub.types.waf_excluded_rule_list._deserialize_json(
                 data["ExcludedRules"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> AwsWafWebAclRule:
         import capo_securityhub.types.waf_override_action
 
         out["override_action"] = (
-            capo_securityhub.types.waf_override_action.deserialize_json(
+            capo_securityhub.types.waf_override_action._deserialize_json(
                 data["OverrideAction"]
             )
         )

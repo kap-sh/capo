@@ -14,14 +14,14 @@ class IPSetReference(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IPSetReference) -> dict:
+def _serialize_aws_json_1_0(value: IPSetReference) -> dict:
     out: dict = {}
     if "reference_arn" in value:
         out["ReferenceArn"] = value["reference_arn"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> IPSetReference:
+def _deserialize_aws_json_1_0(data: dict) -> IPSetReference:
     out: IPSetReference = {}  # type: ignore[typeddict-item]
     if data.get("ReferenceArn") is not None:
         out["reference_arn"] = data["ReferenceArn"]
@@ -29,14 +29,14 @@ def deserialize_aws_json_1_0(data: dict) -> IPSetReference:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IPSetReference) -> dict:
+def _serialize_cbor(value: IPSetReference) -> dict:
     out: dict = {}
     if "reference_arn" in value:
         out["ReferenceArn"] = value["reference_arn"]
     return out
 
 
-def deserialize_cbor(data: dict) -> IPSetReference:
+def _deserialize_cbor(data: dict) -> IPSetReference:
     out: IPSetReference = {}  # type: ignore[typeddict-item]
     if data.get("ReferenceArn") is not None:
         out["reference_arn"] = data["ReferenceArn"]

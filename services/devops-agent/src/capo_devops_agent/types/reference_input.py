@@ -22,7 +22,7 @@ class ReferenceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReferenceInput) -> dict:
+def _serialize_json(value: ReferenceInput) -> dict:
     out: dict = {}
     out["system"] = value["system"]
     if "title" in value:

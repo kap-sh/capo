@@ -16,6 +16,6 @@ class DeleteManagedThingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteManagedThingRequest) -> dict:
+def _serialize_json(value: DeleteManagedThingRequest) -> dict:
     out: dict = {}
     return out

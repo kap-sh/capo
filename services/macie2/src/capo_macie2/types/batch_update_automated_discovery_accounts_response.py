@@ -16,13 +16,13 @@ class BatchUpdateAutomatedDiscoveryAccountsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchUpdateAutomatedDiscoveryAccountsResponse:
+def _deserialize_json(data: dict) -> BatchUpdateAutomatedDiscoveryAccountsResponse:
     out: BatchUpdateAutomatedDiscoveryAccountsResponse = {}  # type: ignore[typeddict-item]
     if data.get("errors") is not None:
         import capo_macie2.types.__list_of_automated_discovery_account_update_error
 
         out["errors"] = (
-            capo_macie2.types.__list_of_automated_discovery_account_update_error.deserialize_json(
+            capo_macie2.types.__list_of_automated_discovery_account_update_error._deserialize_json(
                 data["errors"]
             )
         )

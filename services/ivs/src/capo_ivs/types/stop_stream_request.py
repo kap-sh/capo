@@ -14,7 +14,7 @@ class StopStreamRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopStreamRequest) -> dict:
+def _serialize_json(value: StopStreamRequest) -> dict:
     out: dict = {}
     out["channelArn"] = value["channel_arn"]
     return out

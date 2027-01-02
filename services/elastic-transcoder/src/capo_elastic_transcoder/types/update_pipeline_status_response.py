@@ -14,12 +14,12 @@ class UpdatePipelineStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdatePipelineStatusResponse:
+def _deserialize_json(data: dict) -> UpdatePipelineStatusResponse:
     out: UpdatePipelineStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("Pipeline") is not None:
         import capo_elastic_transcoder.types.pipeline
 
-        out["pipeline"] = capo_elastic_transcoder.types.pipeline.deserialize_json(
+        out["pipeline"] = capo_elastic_transcoder.types.pipeline._deserialize_json(
             data["Pipeline"]
         )
     return out

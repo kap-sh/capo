@@ -16,7 +16,7 @@ class InvokeModelWithBidirectionalStreamRequest(TypedDict, closed=True):
     """<p>The prompt and inference parameters in the format specified in the <code>BidirectionalInputPayloadPart</code> in the header. You must provide the body in JSON format. To see the format and content of the request and response bodies for different models, refer to <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters.html">Inference parameters</a>. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/api-methods-run.html">Run inference</a> in the Bedrock User Guide.</p>"""
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: InvokeModelWithBidirectionalStreamRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

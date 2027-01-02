@@ -10,9 +10,9 @@ UncompressedFramerateControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UncompressedFramerateControl) -> str:
+def _serialize_json(value: UncompressedFramerateControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> UncompressedFramerateControl:
+def _deserialize_json(data: str) -> UncompressedFramerateControl:
     return cast(UncompressedFramerateControl, data)

@@ -17,14 +17,14 @@ class GetDistributionLatestCacheResetResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDistributionLatestCacheResetResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetDistributionLatestCacheResetResult:
     out: GetDistributionLatestCacheResetResult = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]
     if data.get("createTime") is not None:
         import capo_lightsail.types.iso_date
 
-        out["create_time"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["create_time"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["createTime"]
         )
     return out

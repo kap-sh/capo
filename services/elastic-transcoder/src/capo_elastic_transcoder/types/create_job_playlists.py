@@ -11,12 +11,12 @@ CreateJobPlaylists: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateJobPlaylists) -> list:
+def _serialize_json(value: CreateJobPlaylists) -> list:
     import capo_elastic_transcoder.types.create_job_playlist
 
     out: list = []
     for item in value:
         out.append(
-            capo_elastic_transcoder.types.create_job_playlist.serialize_json(item)
+            capo_elastic_transcoder.types.create_job_playlist._serialize_json(item)
         )
     return out

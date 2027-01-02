@@ -6,5 +6,5 @@ RouteVehicleAfterTravelStepType: TypeAlias = Literal["Park",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RouteVehicleAfterTravelStepType:
+def _deserialize_json(data: str) -> RouteVehicleAfterTravelStepType:
     return cast(RouteVehicleAfterTravelStepType, data)

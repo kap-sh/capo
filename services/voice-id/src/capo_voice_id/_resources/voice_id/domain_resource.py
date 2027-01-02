@@ -94,16 +94,16 @@ class DomainResource:
         ) -> dict[str, Any]:
             import capo_voice_id.types.create_domain_request
 
-            return capo_voice_id.types.create_domain_request.redact_sensitive(input_)
+            return capo_voice_id.types.create_domain_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_voice_id.types.create_domain_response.CreateDomainResponse",
         ) -> dict[str, Any]:
             import capo_voice_id.types.create_domain_response
 
-            return capo_voice_id.types.create_domain_response.redact_sensitive(output)
+            return capo_voice_id.types.create_domain_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateDomain", redact_input=_redact_input, redact_output=_redact_output
@@ -168,9 +168,11 @@ class DomainResource:
         ) -> dict[str, Any]:
             import capo_voice_id.types.describe_domain_response
 
-            return capo_voice_id.types.describe_domain_response.redact_sensitive(output)
+            return capo_voice_id.types.describe_domain_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribeDomain", redact_output=_redact_output),
         )
@@ -232,16 +234,16 @@ class DomainResource:
         ) -> dict[str, Any]:
             import capo_voice_id.types.update_domain_request
 
-            return capo_voice_id.types.update_domain_request.redact_sensitive(input_)
+            return capo_voice_id.types.update_domain_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_voice_id.types.update_domain_response.UpdateDomainResponse",
         ) -> dict[str, Any]:
             import capo_voice_id.types.update_domain_response
 
-            return capo_voice_id.types.update_domain_response.redact_sensitive(output)
+            return capo_voice_id.types.update_domain_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateDomain", redact_input=_redact_input, redact_output=_redact_output
@@ -296,7 +298,7 @@ class DomainResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDomain")
         )
         input_: capo_voice_id.types.delete_domain_request.DeleteDomainRequest = {
@@ -353,9 +355,9 @@ class DomainResource:
         ) -> dict[str, Any]:
             import capo_voice_id.types.list_domains_response
 
-            return capo_voice_id.types.list_domains_response.redact_sensitive(output)
+            return capo_voice_id.types.list_domains_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListDomains", redact_output=_redact_output),
         )
@@ -430,16 +432,16 @@ class AsyncDomainResource:
         ) -> dict[str, Any]:
             import capo_voice_id.types.create_domain_request
 
-            return capo_voice_id.types.create_domain_request.redact_sensitive(input_)
+            return capo_voice_id.types.create_domain_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_voice_id.types.create_domain_response.CreateDomainResponse",
         ) -> dict[str, Any]:
             import capo_voice_id.types.create_domain_response
 
-            return capo_voice_id.types.create_domain_response.redact_sensitive(output)
+            return capo_voice_id.types.create_domain_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateDomain", redact_input=_redact_input, redact_output=_redact_output
@@ -505,9 +507,11 @@ class AsyncDomainResource:
         ) -> dict[str, Any]:
             import capo_voice_id.types.describe_domain_response
 
-            return capo_voice_id.types.describe_domain_response.redact_sensitive(output)
+            return capo_voice_id.types.describe_domain_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribeDomain", redact_output=_redact_output),
         )
@@ -570,16 +574,16 @@ class AsyncDomainResource:
         ) -> dict[str, Any]:
             import capo_voice_id.types.update_domain_request
 
-            return capo_voice_id.types.update_domain_request.redact_sensitive(input_)
+            return capo_voice_id.types.update_domain_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_voice_id.types.update_domain_response.UpdateDomainResponse",
         ) -> dict[str, Any]:
             import capo_voice_id.types.update_domain_response
 
-            return capo_voice_id.types.update_domain_response.redact_sensitive(output)
+            return capo_voice_id.types.update_domain_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateDomain", redact_input=_redact_input, redact_output=_redact_output
@@ -635,7 +639,7 @@ class AsyncDomainResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDomain")
         )
         input_: capo_voice_id.types.delete_domain_request.DeleteDomainRequest = {
@@ -693,9 +697,9 @@ class AsyncDomainResource:
         ) -> dict[str, Any]:
             import capo_voice_id.types.list_domains_response
 
-            return capo_voice_id.types.list_domains_response.redact_sensitive(output)
+            return capo_voice_id.types.list_domains_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListDomains", redact_output=_redact_output),
         )

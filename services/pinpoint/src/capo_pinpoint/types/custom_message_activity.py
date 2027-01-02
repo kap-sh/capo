@@ -30,7 +30,7 @@ class CustomMessageActivity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomMessageActivity) -> dict:
+def _serialize_json(value: CustomMessageActivity) -> dict:
     out: dict = {}
     if "delivery_uri" in value:
         out["DeliveryUri"] = value["delivery_uri"]
@@ -38,7 +38,7 @@ def serialize_json(value: CustomMessageActivity) -> dict:
         import capo_pinpoint.types.list_of__endpoint_types_element
 
         out["EndpointTypes"] = (
-            capo_pinpoint.types.list_of__endpoint_types_element.serialize_json(
+            capo_pinpoint.types.list_of__endpoint_types_element._serialize_json(
                 value["endpoint_types"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_json(value: CustomMessageActivity) -> dict:
         import capo_pinpoint.types.journey_custom_message
 
         out["MessageConfig"] = (
-            capo_pinpoint.types.journey_custom_message.serialize_json(
+            capo_pinpoint.types.journey_custom_message._serialize_json(
                 value["message_config"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_json(value: CustomMessageActivity) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CustomMessageActivity:
+def _deserialize_json(data: dict) -> CustomMessageActivity:
     out: CustomMessageActivity = {}  # type: ignore[typeddict-item]
     if data.get("DeliveryUri") is not None:
         out["delivery_uri"] = data["DeliveryUri"]
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> CustomMessageActivity:
         import capo_pinpoint.types.list_of__endpoint_types_element
 
         out["endpoint_types"] = (
-            capo_pinpoint.types.list_of__endpoint_types_element.deserialize_json(
+            capo_pinpoint.types.list_of__endpoint_types_element._deserialize_json(
                 data["EndpointTypes"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> CustomMessageActivity:
         import capo_pinpoint.types.journey_custom_message
 
         out["message_config"] = (
-            capo_pinpoint.types.journey_custom_message.deserialize_json(
+            capo_pinpoint.types.journey_custom_message._deserialize_json(
                 data["MessageConfig"]
             )
         )

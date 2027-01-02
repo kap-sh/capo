@@ -24,7 +24,7 @@ class LicenseConfigurationAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LicenseConfigurationAssociation:
+def _deserialize_aws_json_1_1(data: dict) -> LicenseConfigurationAssociation:
     out: LicenseConfigurationAssociation = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> LicenseConfigurationAssociation:
         import capo_license_manager.types.resource_type
 
         out["resource_type"] = (
-            capo_license_manager.types.resource_type.deserialize_aws_json_1_1(
+            capo_license_manager.types.resource_type._deserialize_aws_json_1_1(
                 data["ResourceType"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> LicenseConfigurationAssociation:
         import capo_license_manager.types.date_time
 
         out["association_time"] = (
-            capo_license_manager.types.date_time.deserialize_aws_json_1_1(
+            capo_license_manager.types.date_time._deserialize_aws_json_1_1(
                 data["AssociationTime"]
             )
         )

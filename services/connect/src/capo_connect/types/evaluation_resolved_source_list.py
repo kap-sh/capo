@@ -11,12 +11,14 @@ EvaluationResolvedSourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EvaluationResolvedSourceList:
+def _deserialize_json(data: list) -> EvaluationResolvedSourceList:
     import capo_connect.types.evaluation_resolved_source
 
     out: EvaluationResolvedSourceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.evaluation_resolved_source.deserialize_json(item))
+        out.append(
+            capo_connect.types.evaluation_resolved_source._deserialize_json(item)
+        )
     return out

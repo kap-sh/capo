@@ -35,7 +35,7 @@ class SmallMultiplesOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SmallMultiplesOptions) -> dict:
+def _serialize_json(value: SmallMultiplesOptions) -> dict:
     out: dict = {}
     if "max_visible_rows" in value:
         out["MaxVisibleRows"] = value["max_visible_rows"]
@@ -45,7 +45,7 @@ def serialize_json(value: SmallMultiplesOptions) -> dict:
         import capo_quicksight.types.panel_configuration
 
         out["PanelConfiguration"] = (
-            capo_quicksight.types.panel_configuration.serialize_json(
+            capo_quicksight.types.panel_configuration._serialize_json(
                 value["panel_configuration"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: SmallMultiplesOptions) -> dict:
         import capo_quicksight.types.small_multiples_axis_properties
 
         out["XAxis"] = (
-            capo_quicksight.types.small_multiples_axis_properties.serialize_json(
+            capo_quicksight.types.small_multiples_axis_properties._serialize_json(
                 value["x_axis"]
             )
         )
@@ -61,14 +61,14 @@ def serialize_json(value: SmallMultiplesOptions) -> dict:
         import capo_quicksight.types.small_multiples_axis_properties
 
         out["YAxis"] = (
-            capo_quicksight.types.small_multiples_axis_properties.serialize_json(
+            capo_quicksight.types.small_multiples_axis_properties._serialize_json(
                 value["y_axis"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SmallMultiplesOptions:
+def _deserialize_json(data: dict) -> SmallMultiplesOptions:
     out: SmallMultiplesOptions = {}  # type: ignore[typeddict-item]
     if data.get("MaxVisibleRows") is not None:
         out["max_visible_rows"] = data["MaxVisibleRows"]
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> SmallMultiplesOptions:
         import capo_quicksight.types.panel_configuration
 
         out["panel_configuration"] = (
-            capo_quicksight.types.panel_configuration.deserialize_json(
+            capo_quicksight.types.panel_configuration._deserialize_json(
                 data["PanelConfiguration"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> SmallMultiplesOptions:
         import capo_quicksight.types.small_multiples_axis_properties
 
         out["x_axis"] = (
-            capo_quicksight.types.small_multiples_axis_properties.deserialize_json(
+            capo_quicksight.types.small_multiples_axis_properties._deserialize_json(
                 data["XAxis"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> SmallMultiplesOptions:
         import capo_quicksight.types.small_multiples_axis_properties
 
         out["y_axis"] = (
-            capo_quicksight.types.small_multiples_axis_properties.deserialize_json(
+            capo_quicksight.types.small_multiples_axis_properties._deserialize_json(
                 data["YAxis"]
             )
         )

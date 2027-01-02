@@ -19,5 +19,5 @@ RegistryRecordStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RegistryRecordStatus:
+def _deserialize_json(data: str) -> RegistryRecordStatus:
     return cast(RegistryRecordStatus, data)

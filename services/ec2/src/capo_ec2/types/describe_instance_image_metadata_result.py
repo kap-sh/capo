@@ -21,14 +21,14 @@ class DescribeInstanceImageMetadataResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeInstanceImageMetadataResult:
+def _deserialize_ec2_query(el: Element) -> DescribeInstanceImageMetadataResult:
     out: DescribeInstanceImageMetadataResult = {}  # type: ignore[typeddict-item]
     child_instance_image_metadata = el.find("instanceImageMetadataSet")
     if child_instance_image_metadata is not None:
         import capo_ec2.types.instance_image_metadata_list
 
         out["instance_image_metadata"] = (
-            capo_ec2.types.instance_image_metadata_list.deserialize_ec2_query(
+            capo_ec2.types.instance_image_metadata_list._deserialize_ec2_query(
                 child_instance_image_metadata
             )
         )

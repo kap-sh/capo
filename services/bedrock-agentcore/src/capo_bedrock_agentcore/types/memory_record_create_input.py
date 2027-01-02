@@ -36,22 +36,22 @@ class MemoryRecordCreateInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemoryRecordCreateInput) -> dict:
+def _serialize_json(value: MemoryRecordCreateInput) -> dict:
     out: dict = {}
     out["requestIdentifier"] = value["request_identifier"]
     import capo_bedrock_agentcore.types.namespaces_list
 
-    out["namespaces"] = capo_bedrock_agentcore.types.namespaces_list.serialize_json(
+    out["namespaces"] = capo_bedrock_agentcore.types.namespaces_list._serialize_json(
         value["namespaces"]
     )
     import capo_bedrock_agentcore.types.memory_content
 
-    out["content"] = capo_bedrock_agentcore.types.memory_content.serialize_json(
+    out["content"] = capo_bedrock_agentcore.types.memory_content._serialize_json(
         value["content"]
     )
     import capo_bedrock_agentcore.types._prelude.timestamp
 
-    out["timestamp"] = capo_bedrock_agentcore.types._prelude.timestamp.serialize_json(
+    out["timestamp"] = capo_bedrock_agentcore.types._prelude.timestamp._serialize_json(
         value["timestamp"]
     )
     if "memory_strategy_id" in value:
@@ -60,19 +60,19 @@ def serialize_json(value: MemoryRecordCreateInput) -> dict:
         import capo_bedrock_agentcore.types.memory_record_metadata_map
 
         out["metadata"] = (
-            capo_bedrock_agentcore.types.memory_record_metadata_map.serialize_json(
+            capo_bedrock_agentcore.types.memory_record_metadata_map._serialize_json(
                 value["metadata"]
             )
         )
     return out
 
 
-def redact_sensitive(value: MemoryRecordCreateInput) -> dict[str, Any]:
+def _redact_sensitive(value: MemoryRecordCreateInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         import capo_bedrock_agentcore.types.memory_content
 
-        out["content"] = capo_bedrock_agentcore.types.memory_content.redact_sensitive(
+        out["content"] = capo_bedrock_agentcore.types.memory_content._redact_sensitive(
             value["content"]
         )
     return out

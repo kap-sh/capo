@@ -15,13 +15,13 @@ class UpdateBlueprintResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateBlueprintResponse:
+def _deserialize_json(data: dict) -> UpdateBlueprintResponse:
     out: UpdateBlueprintResponse = {}  # type: ignore[typeddict-item]
     if data.get("blueprint") is not None:
         import capo_bedrock_data_automation.types.blueprint
 
         out["blueprint"] = (
-            capo_bedrock_data_automation.types.blueprint.deserialize_json(
+            capo_bedrock_data_automation.types.blueprint._deserialize_json(
                 data["blueprint"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_json(data: dict) -> UpdateBlueprintResponse:
     return out
 
 
-def redact_sensitive(value: UpdateBlueprintResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateBlueprintResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "blueprint" in value:
         import capo_bedrock_data_automation.types.blueprint
 
         out["blueprint"] = (
-            capo_bedrock_data_automation.types.blueprint.redact_sensitive(
+            capo_bedrock_data_automation.types.blueprint._redact_sensitive(
                 value["blueprint"]
             )
         )

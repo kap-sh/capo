@@ -16,13 +16,13 @@ class DisassociateResolverRuleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DisassociateResolverRuleResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DisassociateResolverRuleResponse:
     out: DisassociateResolverRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResolverRuleAssociation") is not None:
         import capo_route53resolver.types.resolver_rule_association
 
         out["resolver_rule_association"] = (
-            capo_route53resolver.types.resolver_rule_association.deserialize_aws_json_1_1(
+            capo_route53resolver.types.resolver_rule_association._deserialize_aws_json_1_1(
                 data["ResolverRuleAssociation"]
             )
         )

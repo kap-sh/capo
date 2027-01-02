@@ -11,13 +11,13 @@ AgenticRetrieveMemoryMetadataFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveMemoryMetadataFilterList) -> list:
+def _serialize_json(value: AgenticRetrieveMemoryMetadataFilterList) -> list:
     import capo_bedrock_agent_runtime.types.agentic_retrieve_memory_metadata_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agent_runtime.types.agentic_retrieve_memory_metadata_filter.serialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_memory_metadata_filter._serialize_json(
                 item
             )
         )

@@ -16,7 +16,7 @@ class GetRDSDatabaseRecommendationProjectedMetricsResponse(TypedDict, closed=Tru
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> GetRDSDatabaseRecommendationProjectedMetricsResponse:
     out: GetRDSDatabaseRecommendationProjectedMetricsResponse = {}  # type: ignore[typeddict-item]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_0(
         import capo_compute_optimizer.types.rds_database_recommended_option_projected_metrics
 
         out["recommended_option_projected_metrics"] = (
-            capo_compute_optimizer.types.rds_database_recommended_option_projected_metrics.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.rds_database_recommended_option_projected_metrics._deserialize_aws_json_1_0(
                 data["recommendedOptionProjectedMetrics"]
             )
         )
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(
+def _deserialize_cbor(
     data: dict,
 ) -> GetRDSDatabaseRecommendationProjectedMetricsResponse:
     out: GetRDSDatabaseRecommendationProjectedMetricsResponse = {}  # type: ignore[typeddict-item]
@@ -40,7 +40,7 @@ def deserialize_cbor(
         import capo_compute_optimizer.types.rds_database_recommended_option_projected_metrics
 
         out["recommended_option_projected_metrics"] = (
-            capo_compute_optimizer.types.rds_database_recommended_option_projected_metrics.deserialize_cbor(
+            capo_compute_optimizer.types.rds_database_recommended_option_projected_metrics._deserialize_cbor(
                 data["recommendedOptionProjectedMetrics"]
             )
         )

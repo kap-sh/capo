@@ -16,13 +16,13 @@ class DetachLoadBalancerFromSubnetsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DetachLoadBalancerFromSubnetsOutput:
+def _deserialize_query(el: Element) -> DetachLoadBalancerFromSubnetsOutput:
     out: DetachLoadBalancerFromSubnetsOutput = {}  # type: ignore[typeddict-item]
     child_subnets = el.find("Subnets")
     if child_subnets is not None:
         import capo_elastic_load_balancing.types.subnets
 
-        out["subnets"] = capo_elastic_load_balancing.types.subnets.deserialize_query(
+        out["subnets"] = capo_elastic_load_balancing.types.subnets._deserialize_query(
             child_subnets
         )
     return out

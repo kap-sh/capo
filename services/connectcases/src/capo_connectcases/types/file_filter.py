@@ -14,7 +14,7 @@ class FileFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FileFilter) -> dict:
+def _serialize_json(value: FileFilter) -> dict:
     out: dict = {}
     if "file_arn" in value:
         out["fileArn"] = value["file_arn"]

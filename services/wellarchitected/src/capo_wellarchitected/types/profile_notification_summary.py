@@ -35,7 +35,7 @@ class ProfileNotificationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProfileNotificationSummary:
+def _deserialize_json(data: dict) -> ProfileNotificationSummary:
     out: ProfileNotificationSummary = {}  # type: ignore[typeddict-item]
     if data.get("CurrentProfileVersion") is not None:
         out["current_profile_version"] = data["CurrentProfileVersion"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> ProfileNotificationSummary:
         import capo_wellarchitected.types.profile_notification_type
 
         out["type"] = (
-            capo_wellarchitected.types.profile_notification_type.deserialize_json(
+            capo_wellarchitected.types.profile_notification_type._deserialize_json(
                 data["Type"]
             )
         )

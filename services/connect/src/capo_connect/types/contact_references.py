@@ -13,21 +13,21 @@ ContactReferences: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ContactReferences) -> dict:
+def _serialize_json(input_to_serialize: ContactReferences) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_connect.types.reference
 
-        out[key] = capo_connect.types.reference.serialize_json(value)
+        out[key] = capo_connect.types.reference._serialize_json(value)
     return out
 
 
-def deserialize_json(data: dict) -> ContactReferences:
+def _deserialize_json(data: dict) -> ContactReferences:
     out: ContactReferences = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_connect.types.reference
 
-        out[key] = capo_connect.types.reference.deserialize_json(value)
+        out[key] = capo_connect.types.reference._deserialize_json(value)
     return out

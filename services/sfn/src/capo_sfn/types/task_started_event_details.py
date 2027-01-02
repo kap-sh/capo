@@ -16,7 +16,7 @@ class TaskStartedEventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TaskStartedEventDetails:
+def _deserialize_aws_json_1_0(data: dict) -> TaskStartedEventDetails:
     out: TaskStartedEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:
         out["resource_type"] = data["resourceType"]

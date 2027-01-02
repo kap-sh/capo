@@ -16,13 +16,13 @@ class CallAnalyticsJobDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CallAnalyticsJobDetails:
+def _deserialize_aws_json_1_1(data: dict) -> CallAnalyticsJobDetails:
     out: CallAnalyticsJobDetails = {}  # type: ignore[typeddict-item]
     if data.get("Skipped") is not None:
         import capo_transcribe.types.call_analytics_skipped_feature_list
 
         out["skipped"] = (
-            capo_transcribe.types.call_analytics_skipped_feature_list.deserialize_aws_json_1_1(
+            capo_transcribe.types.call_analytics_skipped_feature_list._deserialize_aws_json_1_1(
                 data["Skipped"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> CallAnalyticsJobDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CallAnalyticsJobDetails:
+def _deserialize_cbor(data: dict) -> CallAnalyticsJobDetails:
     out: CallAnalyticsJobDetails = {}  # type: ignore[typeddict-item]
     if data.get("Skipped") is not None:
         import capo_transcribe.types.call_analytics_skipped_feature_list
 
         out["skipped"] = (
-            capo_transcribe.types.call_analytics_skipped_feature_list.deserialize_cbor(
+            capo_transcribe.types.call_analytics_skipped_feature_list._deserialize_cbor(
                 data["Skipped"]
             )
         )

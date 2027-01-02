@@ -16,26 +16,26 @@ class SlotTypeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlotTypeConfiguration) -> dict:
+def _serialize_json(value: SlotTypeConfiguration) -> dict:
     out: dict = {}
     if "regex_configuration" in value:
         import capo_lex_model_building_service.types.slot_type_regex_configuration
 
         out["regexConfiguration"] = (
-            capo_lex_model_building_service.types.slot_type_regex_configuration.serialize_json(
+            capo_lex_model_building_service.types.slot_type_regex_configuration._serialize_json(
                 value["regex_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SlotTypeConfiguration:
+def _deserialize_json(data: dict) -> SlotTypeConfiguration:
     out: SlotTypeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("regexConfiguration") is not None:
         import capo_lex_model_building_service.types.slot_type_regex_configuration
 
         out["regex_configuration"] = (
-            capo_lex_model_building_service.types.slot_type_regex_configuration.deserialize_json(
+            capo_lex_model_building_service.types.slot_type_regex_configuration._deserialize_json(
                 data["regexConfiguration"]
             )
         )

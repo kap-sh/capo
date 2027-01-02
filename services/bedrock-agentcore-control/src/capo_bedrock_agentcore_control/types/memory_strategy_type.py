@@ -12,5 +12,5 @@ MemoryStrategyType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> MemoryStrategyType:
+def _deserialize_json(data: str) -> MemoryStrategyType:
     return cast(MemoryStrategyType, data)

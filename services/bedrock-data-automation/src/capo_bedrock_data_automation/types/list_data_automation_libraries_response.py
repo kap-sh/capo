@@ -17,13 +17,13 @@ class ListDataAutomationLibrariesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDataAutomationLibrariesResponse:
+def _deserialize_json(data: dict) -> ListDataAutomationLibrariesResponse:
     out: ListDataAutomationLibrariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("libraries") is not None:
         import capo_bedrock_data_automation.types.data_automation_library_summaries
 
         out["libraries"] = (
-            capo_bedrock_data_automation.types.data_automation_library_summaries.deserialize_json(
+            capo_bedrock_data_automation.types.data_automation_library_summaries._deserialize_json(
                 data["libraries"]
             )
         )
@@ -32,13 +32,13 @@ def deserialize_json(data: dict) -> ListDataAutomationLibrariesResponse:
     return out
 
 
-def redact_sensitive(value: ListDataAutomationLibrariesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListDataAutomationLibrariesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "libraries" in value:
         import capo_bedrock_data_automation.types.data_automation_library_summaries
 
         out["libraries"] = (
-            capo_bedrock_data_automation.types.data_automation_library_summaries.redact_sensitive(
+            capo_bedrock_data_automation.types.data_automation_library_summaries._redact_sensitive(
                 value["libraries"]
             )
         )

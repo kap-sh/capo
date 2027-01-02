@@ -43,7 +43,7 @@ class CreateServiceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateServiceRequest) -> dict:
+def _serialize_json(value: CreateServiceRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -51,7 +51,7 @@ def serialize_json(value: CreateServiceRequest) -> dict:
     if "tags" in value:
         import capo_vpc_lattice.types.tag_map
 
-        out["tags"] = capo_vpc_lattice.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_vpc_lattice.types.tag_map._serialize_json(value["tags"])
     if "custom_domain_name" in value:
         out["customDomainName"] = value["custom_domain_name"]
     if "certificate_arn" in value:

@@ -9,5 +9,5 @@ AccountIdList: TypeAlias = list["capo_cost_optimization_hub.types.account_id.Acc
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AccountIdList) -> list:
+def _serialize_aws_json_1_0(value: AccountIdList) -> list:
     return list(value)

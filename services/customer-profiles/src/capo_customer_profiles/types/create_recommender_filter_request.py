@@ -32,7 +32,7 @@ class CreateRecommenderFilterRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRecommenderFilterRequest) -> dict:
+def _serialize_json(value: CreateRecommenderFilterRequest) -> dict:
     out: dict = {}
     out["RecommenderFilterExpression"] = value["recommender_filter_expression"]
     if "recommender_schema_name" in value:
@@ -42,11 +42,13 @@ def serialize_json(value: CreateRecommenderFilterRequest) -> dict:
     if "tags" in value:
         import capo_customer_profiles.types.tag_map
 
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_customer_profiles.types.tag_map._serialize_json(
+            value["tags"]
+        )
     return out
 
 
-def redact_sensitive(value: CreateRecommenderFilterRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateRecommenderFilterRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "recommender_filter_expression" in value:
         out["recommender_filter_expression"] = "*** Sensitive Data Redacted ***"

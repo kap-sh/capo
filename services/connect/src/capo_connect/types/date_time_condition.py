@@ -24,7 +24,7 @@ class DateTimeCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DateTimeCondition) -> dict:
+def _serialize_json(value: DateTimeCondition) -> dict:
     out: dict = {}
     if "field_name" in value:
         out["FieldName"] = value["field_name"]
@@ -36,7 +36,7 @@ def serialize_json(value: DateTimeCondition) -> dict:
         import capo_connect.types.date_time_comparison_type
 
         out["ComparisonType"] = (
-            capo_connect.types.date_time_comparison_type.serialize_json(
+            capo_connect.types.date_time_comparison_type._serialize_json(
                 value["comparison_type"]
             )
         )

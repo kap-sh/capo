@@ -16,7 +16,7 @@ class AIAgentConfigurationData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AIAgentConfigurationData) -> dict:
+def _serialize_json(value: AIAgentConfigurationData) -> dict:
     out: dict = {}
     out["aiAgentId"] = value["ai_agent_id"]
     if "enabled" in value:
@@ -24,7 +24,7 @@ def serialize_json(value: AIAgentConfigurationData) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AIAgentConfigurationData:
+def _deserialize_json(data: dict) -> AIAgentConfigurationData:
     out: AIAgentConfigurationData = {}  # type: ignore[typeddict-item]
     if data.get("aiAgentId") is not None:
         out["ai_agent_id"] = data["aiAgentId"]

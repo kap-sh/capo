@@ -13,20 +13,20 @@ RegionEventSourceMappingMap: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(input_to_serialize: RegionEventSourceMappingMap) -> dict:
+def _serialize_aws_json_1_0(input_to_serialize: RegionEventSourceMappingMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_arc_region_switch.types.event_source_mapping
 
         out[key] = (
-            capo_arc_region_switch.types.event_source_mapping.serialize_aws_json_1_0(
+            capo_arc_region_switch.types.event_source_mapping._serialize_aws_json_1_0(
                 value
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> RegionEventSourceMappingMap:
+def _deserialize_aws_json_1_0(data: dict) -> RegionEventSourceMappingMap:
     out: RegionEventSourceMappingMap = {}
     for key, value in data.items():
         if value is None:
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> RegionEventSourceMappingMap:
         import capo_arc_region_switch.types.event_source_mapping
 
         out[key] = (
-            capo_arc_region_switch.types.event_source_mapping.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.event_source_mapping._deserialize_aws_json_1_0(
                 value
             )
         )
@@ -42,25 +42,25 @@ def deserialize_aws_json_1_0(data: dict) -> RegionEventSourceMappingMap:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(input_to_serialize: RegionEventSourceMappingMap) -> dict:
+def _serialize_cbor(input_to_serialize: RegionEventSourceMappingMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_arc_region_switch.types.event_source_mapping
 
-        out[key] = capo_arc_region_switch.types.event_source_mapping.serialize_cbor(
+        out[key] = capo_arc_region_switch.types.event_source_mapping._serialize_cbor(
             value
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> RegionEventSourceMappingMap:
+def _deserialize_cbor(data: dict) -> RegionEventSourceMappingMap:
     out: RegionEventSourceMappingMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_arc_region_switch.types.event_source_mapping
 
-        out[key] = capo_arc_region_switch.types.event_source_mapping.deserialize_cbor(
+        out[key] = capo_arc_region_switch.types.event_source_mapping._deserialize_cbor(
             value
         )
     return out

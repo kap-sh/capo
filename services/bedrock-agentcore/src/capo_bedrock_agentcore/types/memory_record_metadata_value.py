@@ -40,7 +40,7 @@ MemoryRecordMetadataValue: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemoryRecordMetadataValue) -> dict:
+def _serialize_json(value: MemoryRecordMetadataValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"MemoryRecordMetadataValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -51,7 +51,7 @@ def serialize_json(value: MemoryRecordMetadataValue) -> dict:
         import capo_bedrock_agentcore.types.string_value_list
 
         return {
-            "stringListValue": capo_bedrock_agentcore.types.string_value_list.serialize_json(
+            "stringListValue": capo_bedrock_agentcore.types.string_value_list._serialize_json(
                 value["stringListValue"]
             )
         }
@@ -71,7 +71,7 @@ def serialize_json(value: MemoryRecordMetadataValue) -> dict:
         import capo_bedrock_agentcore.types._prelude.timestamp
 
         return {
-            "dateTimeValue": capo_bedrock_agentcore.types._prelude.timestamp.serialize_json(
+            "dateTimeValue": capo_bedrock_agentcore.types._prelude.timestamp._serialize_json(
                 value["dateTimeValue"]
             )
         }
@@ -79,14 +79,14 @@ def serialize_json(value: MemoryRecordMetadataValue) -> dict:
         raise SerializationError("MemoryRecordMetadataValue: no variant present")
 
 
-def deserialize_json(data: dict) -> MemoryRecordMetadataValue:
+def _deserialize_json(data: dict) -> MemoryRecordMetadataValue:
     if data.get("stringValue") is not None:
         return {"stringValue": data["stringValue"]}
     elif data.get("stringListValue") is not None:
         import capo_bedrock_agentcore.types.string_value_list
 
         return {
-            "stringListValue": capo_bedrock_agentcore.types.string_value_list.deserialize_json(
+            "stringListValue": capo_bedrock_agentcore.types.string_value_list._deserialize_json(
                 data["stringListValue"]
             )
         }
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> MemoryRecordMetadataValue:
         import capo_bedrock_agentcore.types._prelude.timestamp
 
         return {
-            "dateTimeValue": capo_bedrock_agentcore.types._prelude.timestamp.deserialize_json(
+            "dateTimeValue": capo_bedrock_agentcore.types._prelude.timestamp._deserialize_json(
                 data["dateTimeValue"]
             )
         }

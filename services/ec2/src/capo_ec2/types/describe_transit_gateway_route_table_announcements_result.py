@@ -21,7 +21,7 @@ class DescribeTransitGatewayRouteTableAnnouncementsResult(TypedDict, closed=True
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> DescribeTransitGatewayRouteTableAnnouncementsResult:
     out: DescribeTransitGatewayRouteTableAnnouncementsResult = {}  # type: ignore[typeddict-item]
@@ -32,7 +32,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.transit_gateway_route_table_announcement_list
 
         out["transit_gateway_route_table_announcements"] = (
-            capo_ec2.types.transit_gateway_route_table_announcement_list.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_route_table_announcement_list._deserialize_ec2_query(
                 child_transit_gateway_route_table_announcements
             )
         )

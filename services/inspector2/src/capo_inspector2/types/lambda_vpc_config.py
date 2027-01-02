@@ -22,19 +22,19 @@ class LambdaVpcConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LambdaVpcConfig:
+def _deserialize_json(data: dict) -> LambdaVpcConfig:
     out: LambdaVpcConfig = {}  # type: ignore[typeddict-item]
     if data.get("subnetIds") is not None:
         import capo_inspector2.types.subnet_id_list
 
-        out["subnet_ids"] = capo_inspector2.types.subnet_id_list.deserialize_json(
+        out["subnet_ids"] = capo_inspector2.types.subnet_id_list._deserialize_json(
             data["subnetIds"]
         )
     if data.get("securityGroupIds") is not None:
         import capo_inspector2.types.security_group_id_list
 
         out["security_group_ids"] = (
-            capo_inspector2.types.security_group_id_list.deserialize_json(
+            capo_inspector2.types.security_group_id_list._deserialize_json(
                 data["securityGroupIds"]
             )
         )

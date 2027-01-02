@@ -282,7 +282,7 @@ class AsyncforecastClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncforecastClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -396,11 +396,11 @@ class AsyncforecastClient:
         ) -> dict[str, Any]:
             import capo_forecast.types.create_auto_predictor_request
 
-            return capo_forecast.types.create_auto_predictor_request.redact_sensitive(
+            return capo_forecast.types.create_auto_predictor_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateAutoPredictor", redact_input=_redact_input),
         )
@@ -492,9 +492,9 @@ class AsyncforecastClient:
         ) -> dict[str, Any]:
             import capo_forecast.types.create_dataset_request
 
-            return capo_forecast.types.create_dataset_request.redact_sensitive(input_)
+            return capo_forecast.types.create_dataset_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateDataset", redact_input=_redact_input),
         )
@@ -565,11 +565,11 @@ class AsyncforecastClient:
         ) -> dict[str, Any]:
             import capo_forecast.types.create_dataset_group_request
 
-            return capo_forecast.types.create_dataset_group_request.redact_sensitive(
+            return capo_forecast.types.create_dataset_group_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateDatasetGroup", redact_input=_redact_input),
         )
@@ -655,12 +655,12 @@ class AsyncforecastClient:
             import capo_forecast.types.create_dataset_import_job_request
 
             return (
-                capo_forecast.types.create_dataset_import_job_request.redact_sensitive(
+                capo_forecast.types.create_dataset_import_job_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateDatasetImportJob", redact_input=_redact_input),
         )
@@ -750,11 +750,11 @@ class AsyncforecastClient:
         ) -> dict[str, Any]:
             import capo_forecast.types.create_explainability_request
 
-            return capo_forecast.types.create_explainability_request.redact_sensitive(
+            return capo_forecast.types.create_explainability_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateExplainability", redact_input=_redact_input),
         )
@@ -831,11 +831,11 @@ class AsyncforecastClient:
         ) -> dict[str, Any]:
             import capo_forecast.types.create_explainability_export_request
 
-            return capo_forecast.types.create_explainability_export_request.redact_sensitive(
+            return capo_forecast.types.create_explainability_export_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateExplainabilityExport", redact_input=_redact_input),
         )
@@ -909,9 +909,9 @@ class AsyncforecastClient:
         ) -> dict[str, Any]:
             import capo_forecast.types.create_forecast_request
 
-            return capo_forecast.types.create_forecast_request.redact_sensitive(input_)
+            return capo_forecast.types.create_forecast_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateForecast", redact_input=_redact_input),
         )
@@ -982,13 +982,11 @@ class AsyncforecastClient:
         ) -> dict[str, Any]:
             import capo_forecast.types.create_forecast_export_job_request
 
-            return (
-                capo_forecast.types.create_forecast_export_job_request.redact_sensitive(
-                    input_
-                )
+            return capo_forecast.types.create_forecast_export_job_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateForecastExportJob", redact_input=_redact_input),
         )
@@ -1054,9 +1052,9 @@ class AsyncforecastClient:
         ) -> dict[str, Any]:
             import capo_forecast.types.create_monitor_request
 
-            return capo_forecast.types.create_monitor_request.redact_sensitive(input_)
+            return capo_forecast.types.create_monitor_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateMonitor", redact_input=_redact_input),
         )
@@ -1157,9 +1155,11 @@ class AsyncforecastClient:
         ) -> dict[str, Any]:
             import capo_forecast.types.create_predictor_request
 
-            return capo_forecast.types.create_predictor_request.redact_sensitive(input_)
+            return capo_forecast.types.create_predictor_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreatePredictor", redact_input=_redact_input),
         )
@@ -1247,11 +1247,11 @@ class AsyncforecastClient:
         ) -> dict[str, Any]:
             import capo_forecast.types.create_predictor_backtest_export_job_request
 
-            return capo_forecast.types.create_predictor_backtest_export_job_request.redact_sensitive(
+            return capo_forecast.types.create_predictor_backtest_export_job_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreatePredictorBacktestExportJob", redact_input=_redact_input
@@ -1323,11 +1323,13 @@ class AsyncforecastClient:
         ) -> dict[str, Any]:
             import capo_forecast.types.create_what_if_analysis_request
 
-            return capo_forecast.types.create_what_if_analysis_request.redact_sensitive(
-                input_
+            return (
+                capo_forecast.types.create_what_if_analysis_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateWhatIfAnalysis", redact_input=_redact_input),
         )
@@ -1400,11 +1402,13 @@ class AsyncforecastClient:
         ) -> dict[str, Any]:
             import capo_forecast.types.create_what_if_forecast_request
 
-            return capo_forecast.types.create_what_if_forecast_request.redact_sensitive(
-                input_
+            return (
+                capo_forecast.types.create_what_if_forecast_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateWhatIfForecast", redact_input=_redact_input),
         )
@@ -1477,11 +1481,11 @@ class AsyncforecastClient:
         ) -> dict[str, Any]:
             import capo_forecast.types.create_what_if_forecast_export_request
 
-            return capo_forecast.types.create_what_if_forecast_export_request.redact_sensitive(
+            return capo_forecast.types.create_what_if_forecast_export_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateWhatIfForecastExport", redact_input=_redact_input),
         )
@@ -1534,7 +1538,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataset")
         )
         input_: capo_forecast.types.delete_dataset_request.DeleteDatasetRequest = {
@@ -1580,7 +1584,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDatasetGroup")
         )
         input_: capo_forecast.types.delete_dataset_group_request.DeleteDatasetGroupRequest = {
@@ -1626,7 +1630,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDatasetImportJob")
         )
         input_: capo_forecast.types.delete_dataset_import_job_request.DeleteDatasetImportJobRequest = {
@@ -1672,7 +1676,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteExplainability")
         )
         input_: capo_forecast.types.delete_explainability_request.DeleteExplainabilityRequest = {
@@ -1718,7 +1722,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteExplainabilityExport")
         )
         input_: capo_forecast.types.delete_explainability_export_request.DeleteExplainabilityExportRequest = {
@@ -1764,7 +1768,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteForecast")
         )
         input_: capo_forecast.types.delete_forecast_request.DeleteForecastRequest = {
@@ -1810,7 +1814,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteForecastExportJob")
         )
         input_: capo_forecast.types.delete_forecast_export_job_request.DeleteForecastExportJobRequest = {
@@ -1856,7 +1860,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMonitor")
         )
         input_: capo_forecast.types.delete_monitor_request.DeleteMonitorRequest = {
@@ -1902,7 +1906,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePredictor")
         )
         input_: capo_forecast.types.delete_predictor_request.DeletePredictorRequest = {
@@ -1948,7 +1952,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePredictorBacktestExportJob")
         )
         input_: capo_forecast.types.delete_predictor_backtest_export_job_request.DeletePredictorBacktestExportJobRequest = {
@@ -1994,7 +1998,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourceTree")
         )
         input_: capo_forecast.types.delete_resource_tree_request.DeleteResourceTreeRequest = {
@@ -2040,7 +2044,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWhatIfAnalysis")
         )
         input_: capo_forecast.types.delete_what_if_analysis_request.DeleteWhatIfAnalysisRequest = {
@@ -2086,7 +2090,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWhatIfForecast")
         )
         input_: capo_forecast.types.delete_what_if_forecast_request.DeleteWhatIfForecastRequest = {
@@ -2132,7 +2136,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWhatIfForecastExport")
         )
         input_: capo_forecast.types.delete_what_if_forecast_export_request.DeleteWhatIfForecastExportRequest = {
@@ -2179,7 +2183,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAutoPredictor")
         )
         input_: capo_forecast.types.describe_auto_predictor_request.DescribeAutoPredictorRequest = {
@@ -2226,7 +2230,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDataset")
         )
         input_: capo_forecast.types.describe_dataset_request.DescribeDatasetRequest = {
@@ -2273,7 +2277,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDatasetGroup")
         )
         input_: capo_forecast.types.describe_dataset_group_request.DescribeDatasetGroupRequest = {
@@ -2320,7 +2324,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDatasetImportJob")
         )
         input_: capo_forecast.types.describe_dataset_import_job_request.DescribeDatasetImportJobRequest = {
@@ -2367,7 +2371,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeExplainability")
         )
         input_: capo_forecast.types.describe_explainability_request.DescribeExplainabilityRequest = {
@@ -2414,7 +2418,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeExplainabilityExport")
         )
         input_: capo_forecast.types.describe_explainability_export_request.DescribeExplainabilityExportRequest = {
@@ -2461,7 +2465,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeForecast")
         )
         input_: capo_forecast.types.describe_forecast_request.DescribeForecastRequest = {
@@ -2508,7 +2512,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeForecastExportJob")
         )
         input_: capo_forecast.types.describe_forecast_export_job_request.DescribeForecastExportJobRequest = {
@@ -2555,7 +2559,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMonitor")
         )
         input_: capo_forecast.types.describe_monitor_request.DescribeMonitorRequest = {
@@ -2602,7 +2606,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePredictor")
         )
         input_: capo_forecast.types.describe_predictor_request.DescribePredictorRequest = {
@@ -2649,7 +2653,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePredictorBacktestExportJob")
         )
         input_: capo_forecast.types.describe_predictor_backtest_export_job_request.DescribePredictorBacktestExportJobRequest = {
@@ -2696,7 +2700,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeWhatIfAnalysis")
         )
         input_: capo_forecast.types.describe_what_if_analysis_request.DescribeWhatIfAnalysisRequest = {
@@ -2743,7 +2747,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeWhatIfForecast")
         )
         input_: capo_forecast.types.describe_what_if_forecast_request.DescribeWhatIfForecastRequest = {
@@ -2790,7 +2794,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeWhatIfForecastExport")
         )
         input_: capo_forecast.types.describe_what_if_forecast_export_request.DescribeWhatIfForecastExportRequest = {
@@ -2838,7 +2842,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccuracyMetrics")
         )
         input_: capo_forecast.types.get_accuracy_metrics_request.GetAccuracyMetricsRequest = {
@@ -2886,7 +2890,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDatasetGroups")
         )
         input_: capo_forecast.types.list_dataset_groups_request.ListDatasetGroupsRequest = {}
@@ -2961,7 +2965,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDatasetImportJobs")
         )
         input_: capo_forecast.types.list_dataset_import_jobs_request.ListDatasetImportJobsRequest = {}
@@ -3037,7 +3041,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDatasets")
         )
         input_: capo_forecast.types.list_datasets_request.ListDatasetsRequest = {}
@@ -3112,7 +3116,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExplainabilities")
         )
         input_: capo_forecast.types.list_explainabilities_request.ListExplainabilitiesRequest = {}
@@ -3191,7 +3195,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExplainabilityExports")
         )
         input_: capo_forecast.types.list_explainability_exports_request.ListExplainabilityExportsRequest = {}
@@ -3270,7 +3274,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListForecastExportJobs")
         )
         input_: capo_forecast.types.list_forecast_export_jobs_request.ListForecastExportJobsRequest = {}
@@ -3349,7 +3353,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListForecasts")
         )
         input_: capo_forecast.types.list_forecasts_request.ListForecastsRequest = {}
@@ -3431,7 +3435,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMonitorEvaluations")
         )
         input_: capo_forecast.types.list_monitor_evaluations_request.ListMonitorEvaluationsRequest = {
@@ -3514,7 +3518,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMonitors")
         )
         input_: capo_forecast.types.list_monitors_request.ListMonitorsRequest = {}
@@ -3593,7 +3597,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPredictorBacktestExportJobs")
         )
         input_: capo_forecast.types.list_predictor_backtest_export_jobs_request.ListPredictorBacktestExportJobsRequest = {}
@@ -3672,7 +3676,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPredictors")
         )
         input_: capo_forecast.types.list_predictors_request.ListPredictorsRequest = {}
@@ -3752,11 +3756,13 @@ class AsyncforecastClient:
         ) -> dict[str, Any]:
             import capo_forecast.types.list_tags_for_resource_response
 
-            return capo_forecast.types.list_tags_for_resource_response.redact_sensitive(
-                output
+            return (
+                capo_forecast.types.list_tags_for_resource_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTagsForResource", redact_output=_redact_output),
         )
@@ -3810,7 +3816,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWhatIfAnalyses")
         )
         input_: capo_forecast.types.list_what_if_analyses_request.ListWhatIfAnalysesRequest = {}
@@ -3889,7 +3895,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWhatIfForecastExports")
         )
         input_: capo_forecast.types.list_what_if_forecast_exports_request.ListWhatIfForecastExportsRequest = {}
@@ -3968,7 +3974,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWhatIfForecasts")
         )
         input_: capo_forecast.types.list_what_if_forecasts_request.ListWhatIfForecastsRequest = {}
@@ -4043,7 +4049,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResumeResource")
         )
         input_: capo_forecast.types.resume_resource_request.ResumeResourceRequest = {
@@ -4089,7 +4095,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopResource")
         )
         input_: capo_forecast.types.stop_resource_request.StopResourceRequest = {
@@ -4144,9 +4150,9 @@ class AsyncforecastClient:
         ) -> dict[str, Any]:
             import capo_forecast.types.tag_resource_request
 
-            return capo_forecast.types.tag_resource_request.redact_sensitive(input_)
+            return capo_forecast.types.tag_resource_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("TagResource", redact_input=_redact_input),
         )
@@ -4202,9 +4208,9 @@ class AsyncforecastClient:
         ) -> dict[str, Any]:
             import capo_forecast.types.untag_resource_request
 
-            return capo_forecast.types.untag_resource_request.redact_sensitive(input_)
+            return capo_forecast.types.untag_resource_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UntagResource", redact_input=_redact_input),
         )
@@ -4256,7 +4262,7 @@ class AsyncforecastClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDatasetGroup")
         )
         input_: capo_forecast.types.update_dataset_group_request.UpdateDatasetGroupRequest = {

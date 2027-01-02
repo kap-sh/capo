@@ -39,7 +39,7 @@ class UpdateAgentOrganizationalProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAgentOrganizationalProfileRequest) -> dict:
+def _serialize_json(value: UpdateAgentOrganizationalProfileRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -52,7 +52,7 @@ def serialize_json(value: UpdateAgentOrganizationalProfileRequest) -> dict:
     if "pillars" in value:
         import capo_wellarchitected.types.pillars
 
-        out["pillars"] = capo_wellarchitected.types.pillars.serialize_json(
+        out["pillars"] = capo_wellarchitected.types.pillars._serialize_json(
             value["pillars"]
         )
     if "deletion_protection" in value:
@@ -61,14 +61,14 @@ def serialize_json(value: UpdateAgentOrganizationalProfileRequest) -> dict:
         import capo_wellarchitected.types.organizational_aggregation_configuration
 
         out["organizationalAggregationConfiguration"] = (
-            capo_wellarchitected.types.organizational_aggregation_configuration.serialize_json(
+            capo_wellarchitected.types.organizational_aggregation_configuration._serialize_json(
                 value["organizational_aggregation_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateAgentOrganizationalProfileRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateAgentOrganizationalProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:
         out["display_name"] = "*** Sensitive Data Redacted ***"

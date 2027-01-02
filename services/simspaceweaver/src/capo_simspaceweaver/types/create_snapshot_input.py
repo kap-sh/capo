@@ -17,12 +17,12 @@ class CreateSnapshotInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSnapshotInput) -> dict:
+def _serialize_json(value: CreateSnapshotInput) -> dict:
     out: dict = {}
     out["Simulation"] = value["simulation"]
     import capo_simspaceweaver.types.s3_destination
 
-    out["Destination"] = capo_simspaceweaver.types.s3_destination.serialize_json(
+    out["Destination"] = capo_simspaceweaver.types.s3_destination._serialize_json(
         value["destination"]
     )
     return out

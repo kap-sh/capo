@@ -18,13 +18,13 @@ class ListTaskInstancesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListTaskInstancesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListTaskInstancesResponse:
     out: ListTaskInstancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("TaskInstances") is not None:
         import capo_mwaa_serverless.types.task_instance_summaries
 
         out["task_instances"] = (
-            capo_mwaa_serverless.types.task_instance_summaries.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.task_instance_summaries._deserialize_aws_json_1_0(
                 data["TaskInstances"]
             )
         )

@@ -13,19 +13,19 @@ AttributeValueList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AttributeValueList:
+def _deserialize_query(el: Element) -> AttributeValueList:
     import capo_redshift.types.attribute_value_target
 
     out: AttributeValueList = []
     for child in el.findall("AttributeValueTarget"):
-        out.append(capo_redshift.types.attribute_value_target.deserialize_query(child))
+        out.append(capo_redshift.types.attribute_value_target._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> AttributeValueList:
+def _deserialize_query_flat(parent: Element, tag: str) -> AttributeValueList:
     import capo_redshift.types.attribute_value_target
 
     out: AttributeValueList = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.attribute_value_target.deserialize_query(child))
+        out.append(capo_redshift.types.attribute_value_target._deserialize_query(child))
     return out

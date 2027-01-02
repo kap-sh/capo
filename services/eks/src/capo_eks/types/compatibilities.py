@@ -9,12 +9,12 @@ Compatibilities: TypeAlias = list["capo_eks.types.compatibility.Compatibility"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Compatibilities:
+def _deserialize_json(data: list) -> Compatibilities:
     import capo_eks.types.compatibility
 
     out: Compatibilities = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_eks.types.compatibility.deserialize_json(item))
+        out.append(capo_eks.types.compatibility._deserialize_json(item))
     return out

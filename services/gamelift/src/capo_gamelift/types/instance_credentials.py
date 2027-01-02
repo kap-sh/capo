@@ -16,7 +16,7 @@ class InstanceCredentials(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceCredentials:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceCredentials:
     out: InstanceCredentials = {}  # type: ignore[typeddict-item]
     if data.get("UserName") is not None:
         out["user_name"] = data["UserName"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceCredentials:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> InstanceCredentials:
+def _deserialize_cbor(data: dict) -> InstanceCredentials:
     out: InstanceCredentials = {}  # type: ignore[typeddict-item]
     if data.get("UserName") is not None:
         out["user_name"] = data["UserName"]

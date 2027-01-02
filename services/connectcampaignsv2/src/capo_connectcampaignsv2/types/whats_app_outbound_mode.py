@@ -21,7 +21,7 @@ WhatsAppOutboundMode: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WhatsAppOutboundMode) -> dict:
+def _serialize_json(value: WhatsAppOutboundMode) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"WhatsAppOutboundMode: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: WhatsAppOutboundMode) -> dict:
         import capo_connectcampaignsv2.types.agentless_config
 
         return {
-            "agentless": capo_connectcampaignsv2.types.agentless_config.serialize_json(
+            "agentless": capo_connectcampaignsv2.types.agentless_config._serialize_json(
                 value["agentless"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: WhatsAppOutboundMode) -> dict:
         raise SerializationError("WhatsAppOutboundMode: no variant present")
 
 
-def deserialize_json(data: dict) -> WhatsAppOutboundMode:
+def _deserialize_json(data: dict) -> WhatsAppOutboundMode:
     if data.get("agentless") is not None:
         import capo_connectcampaignsv2.types.agentless_config
 
         return {
-            "agentless": capo_connectcampaignsv2.types.agentless_config.deserialize_json(
+            "agentless": capo_connectcampaignsv2.types.agentless_config._deserialize_json(
                 data["agentless"]
             )
         }

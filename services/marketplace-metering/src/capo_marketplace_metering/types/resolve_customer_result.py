@@ -32,7 +32,7 @@ class ResolveCustomerResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResolveCustomerResult:
+def _deserialize_aws_json_1_1(data: dict) -> ResolveCustomerResult:
     out: ResolveCustomerResult = {}  # type: ignore[typeddict-item]
     if data.get("CustomerIdentifier") is not None:
         out["customer_identifier"] = data["CustomerIdentifier"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResolveCustomerResult:
         import capo_marketplace_metering.types.metadata
 
         out["metadata"] = (
-            capo_marketplace_metering.types.metadata.deserialize_aws_json_1_1(
+            capo_marketplace_metering.types.metadata._deserialize_aws_json_1_1(
                 data["Metadata"]
             )
         )

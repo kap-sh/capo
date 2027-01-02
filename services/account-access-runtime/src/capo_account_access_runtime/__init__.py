@@ -23,8 +23,6 @@ from ._auth._providers import SsoTokenCacheProvider as SsoTokenCacheProvider
 from ._auth._providers import (
     StaticBearerTokenProvider as StaticBearerTokenProvider,
 )
-from ._auth._signers import HttpBearerSigner as HttpBearerSigner
-from ._auth._signers import Signer as Signer
 from ._body import Body as Body
 from ._services._pipeline import (
     AsyncOperationOptions as AsyncOperationOptions,

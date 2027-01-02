@@ -26,7 +26,7 @@ class ConnectionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectionConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ConnectionConfiguration) -> dict:
     out: dict = {}
     out["DatabaseHost"] = value["database_host"]
     out["DatabasePort"] = value["database_port"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: ConnectionConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConnectionConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ConnectionConfiguration:
     out: ConnectionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseHost") is not None:
         out["database_host"] = data["DatabaseHost"]

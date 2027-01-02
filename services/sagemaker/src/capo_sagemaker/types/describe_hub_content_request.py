@@ -32,7 +32,7 @@ class DescribeHubContentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeHubContentRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeHubContentRequest) -> dict:
     out: dict = {}
     if "hub_name" in value:
         out["HubName"] = value["hub_name"]
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: DescribeHubContentRequest) -> dict:
         import capo_sagemaker.types.hub_content_type
 
         out["HubContentType"] = (
-            capo_sagemaker.types.hub_content_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.hub_content_type._serialize_aws_json_1_1(
                 value["hub_content_type"]
             )
         )
@@ -51,7 +51,9 @@ def serialize_aws_json_1_1(value: DescribeHubContentRequest) -> dict:
     if "included_data" in value:
         import capo_sagemaker.types.included_data
 
-        out["IncludedData"] = capo_sagemaker.types.included_data.serialize_aws_json_1_1(
-            value["included_data"]
+        out["IncludedData"] = (
+            capo_sagemaker.types.included_data._serialize_aws_json_1_1(
+                value["included_data"]
+            )
         )
     return out

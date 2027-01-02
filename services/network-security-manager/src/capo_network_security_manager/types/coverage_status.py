@@ -9,5 +9,5 @@ CoverageStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> CoverageStatus:
+def _deserialize_json(data: str) -> CoverageStatus:
     return cast(CoverageStatus, data)

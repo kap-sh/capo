@@ -23,6 +23,6 @@ class ListWorkersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListWorkersRequest) -> dict:
+def _serialize_json(value: ListWorkersRequest) -> dict:
     out: dict = {}
     return out

@@ -14,14 +14,14 @@ class ListTagsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTagsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListTagsRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListTagsRequest) -> dict:
+def _serialize_cbor(value: ListTagsRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     return out

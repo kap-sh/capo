@@ -17,12 +17,12 @@ class DataLakeReplicationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLakeReplicationConfiguration) -> dict:
+def _serialize_json(value: DataLakeReplicationConfiguration) -> dict:
     out: dict = {}
     if "regions" in value:
         import capo_securitylake.types.region_list
 
-        out["regions"] = capo_securitylake.types.region_list.serialize_json(
+        out["regions"] = capo_securitylake.types.region_list._serialize_json(
             value["regions"]
         )
     if "role_arn" in value:
@@ -30,12 +30,12 @@ def serialize_json(value: DataLakeReplicationConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DataLakeReplicationConfiguration:
+def _deserialize_json(data: dict) -> DataLakeReplicationConfiguration:
     out: DataLakeReplicationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("regions") is not None:
         import capo_securitylake.types.region_list
 
-        out["regions"] = capo_securitylake.types.region_list.deserialize_json(
+        out["regions"] = capo_securitylake.types.region_list._deserialize_json(
             data["regions"]
         )
     if data.get("roleArn") is not None:

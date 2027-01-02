@@ -26,7 +26,7 @@ LoggingFormat: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoggingFormat) -> dict:
+def _serialize_json(value: LoggingFormat) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"LoggingFormat: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -36,18 +36,18 @@ def serialize_json(value: LoggingFormat) -> dict:
     elif "json" in value:
         import capo_app_mesh.types.json_format
 
-        return {"json": capo_app_mesh.types.json_format.serialize_json(value["json"])}
+        return {"json": capo_app_mesh.types.json_format._serialize_json(value["json"])}
     else:
         raise SerializationError("LoggingFormat: no variant present")
 
 
-def deserialize_json(data: dict) -> LoggingFormat:
+def _deserialize_json(data: dict) -> LoggingFormat:
     if data.get("text") is not None:
         return {"text": data["text"]}
     elif data.get("json") is not None:
         import capo_app_mesh.types.json_format
 
-        return {"json": capo_app_mesh.types.json_format.deserialize_json(data["json"])}
+        return {"json": capo_app_mesh.types.json_format._deserialize_json(data["json"])}
     else:
         name = next(
             (k for k, v in data.items() if v is not None and k != "__type"), None

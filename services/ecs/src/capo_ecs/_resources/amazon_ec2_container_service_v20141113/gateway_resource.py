@@ -96,7 +96,7 @@ class GatewayResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateGatewayWithCluster")
         )
         input_: capo_ecs.types.associate_gateway_with_cluster_request.AssociateGatewayWithClusterRequest = {
@@ -168,7 +168,7 @@ class GatewayResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateGateway")
         )
         input_: capo_ecs.types.create_gateway_request.CreateGatewayRequest = {
@@ -235,7 +235,7 @@ class GatewayResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteGateway")
         )
         input_: capo_ecs.types.delete_gateway_request.DeleteGatewayRequest = {
@@ -291,7 +291,7 @@ class GatewayResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeGateway")
         )
         input_: capo_ecs.types.describe_gateway_request.DescribeGatewayRequest = {
@@ -351,7 +351,7 @@ class GatewayResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeGatewayResources")
         )
         input_: capo_ecs.types.describe_gateway_resources_request.DescribeGatewayResourcesRequest = {
@@ -415,7 +415,7 @@ class GatewayResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateGatewayFromCluster")
         )
         input_: capo_ecs.types.disassociate_gateway_from_cluster_request.DisassociateGatewayFromClusterRequest = {
@@ -481,7 +481,7 @@ class GatewayResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListGatewayClusterAssociations")
         )
         input_: capo_ecs.types.list_gateway_cluster_associations_request.ListGatewayClusterAssociationsRequest = {}
@@ -550,7 +550,7 @@ class GatewayResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListGateways")
         )
         input_: capo_ecs.types.list_gateways_request.ListGatewaysRequest = {}
@@ -626,7 +626,7 @@ class GatewayResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateGateway")
         )
         input_: capo_ecs.types.update_gateway_request.UpdateGatewayRequest = {
@@ -699,7 +699,7 @@ class AsyncGatewayResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateGatewayWithCluster")
         )
         input_: capo_ecs.types.associate_gateway_with_cluster_request.AssociateGatewayWithClusterRequest = {
@@ -772,7 +772,7 @@ class AsyncGatewayResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateGateway")
         )
         input_: capo_ecs.types.create_gateway_request.CreateGatewayRequest = {
@@ -840,7 +840,7 @@ class AsyncGatewayResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteGateway")
         )
         input_: capo_ecs.types.delete_gateway_request.DeleteGatewayRequest = {
@@ -897,7 +897,7 @@ class AsyncGatewayResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeGateway")
         )
         input_: capo_ecs.types.describe_gateway_request.DescribeGatewayRequest = {
@@ -958,7 +958,7 @@ class AsyncGatewayResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeGatewayResources")
         )
         input_: capo_ecs.types.describe_gateway_resources_request.DescribeGatewayResourcesRequest = {
@@ -1023,7 +1023,7 @@ class AsyncGatewayResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateGatewayFromCluster")
         )
         input_: capo_ecs.types.disassociate_gateway_from_cluster_request.DisassociateGatewayFromClusterRequest = {
@@ -1090,7 +1090,7 @@ class AsyncGatewayResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListGatewayClusterAssociations")
         )
         input_: capo_ecs.types.list_gateway_cluster_associations_request.ListGatewayClusterAssociationsRequest = {}
@@ -1160,7 +1160,7 @@ class AsyncGatewayResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListGateways")
         )
         input_: capo_ecs.types.list_gateways_request.ListGatewaysRequest = {}
@@ -1237,7 +1237,7 @@ class AsyncGatewayResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateGateway")
         )
         input_: capo_ecs.types.update_gateway_request.UpdateGatewayRequest = {

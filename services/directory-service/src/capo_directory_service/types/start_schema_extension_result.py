@@ -16,7 +16,7 @@ class StartSchemaExtensionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartSchemaExtensionResult:
+def _deserialize_aws_json_1_1(data: dict) -> StartSchemaExtensionResult:
     out: StartSchemaExtensionResult = {}  # type: ignore[typeddict-item]
     if data.get("SchemaExtensionId") is not None:
         out["schema_extension_id"] = data["SchemaExtensionId"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(data: dict) -> StartSchemaExtensionResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StartSchemaExtensionResult:
+def _deserialize_cbor(data: dict) -> StartSchemaExtensionResult:
     out: StartSchemaExtensionResult = {}  # type: ignore[typeddict-item]
     if data.get("SchemaExtensionId") is not None:
         out["schema_extension_id"] = data["SchemaExtensionId"]

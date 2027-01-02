@@ -9,9 +9,9 @@ ProjectedColumnNameList: TypeAlias = list["capo_quicksight.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProjectedColumnNameList) -> list:
+def _serialize_json(value: ProjectedColumnNameList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ProjectedColumnNameList:
+def _deserialize_json(data: list) -> ProjectedColumnNameList:
     return [item for item in data if item is not None]

@@ -18,7 +18,7 @@ class Webhook(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Webhook:
+def _deserialize_json(data: dict) -> Webhook:
     out: Webhook = {}  # type: ignore[typeddict-item]
     if data.get("webhookUrl") is not None:
         out["webhook_url"] = data["webhookUrl"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> Webhook:
     if data.get("webhookType") is not None:
         import capo_devops_agent.types.webhook_type
 
-        out["webhook_type"] = capo_devops_agent.types.webhook_type.deserialize_json(
+        out["webhook_type"] = capo_devops_agent.types.webhook_type._deserialize_json(
             data["webhookType"]
         )
     if data.get("webhookId") is not None:

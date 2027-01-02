@@ -8,6 +8,6 @@ class StartQuotaUtilizationReportRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartQuotaUtilizationReportRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartQuotaUtilizationReportRequest) -> dict:
     out: dict = {}
     return out

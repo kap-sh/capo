@@ -6,9 +6,9 @@ MediaStreamPipelineSinkType: TypeAlias = Literal["KinesisVideoStreamPool",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaStreamPipelineSinkType) -> str:
+def _serialize_json(value: MediaStreamPipelineSinkType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MediaStreamPipelineSinkType:
+def _deserialize_json(data: str) -> MediaStreamPipelineSinkType:
     return cast(MediaStreamPipelineSinkType, data)

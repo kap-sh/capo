@@ -87,7 +87,7 @@ class Nodegroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Nodegroup:
+def _deserialize_json(data: dict) -> Nodegroup:
     out: Nodegroup = {}  # type: ignore[typeddict-item]
     if data.get("nodegroupName") is not None:
         out["nodegroup_name"] = data["nodegroupName"]
@@ -102,65 +102,69 @@ def deserialize_json(data: dict) -> Nodegroup:
     if data.get("createdAt") is not None:
         import capo_eks.types.timestamp
 
-        out["created_at"] = capo_eks.types.timestamp.deserialize_json(data["createdAt"])
+        out["created_at"] = capo_eks.types.timestamp._deserialize_json(
+            data["createdAt"]
+        )
     if data.get("modifiedAt") is not None:
         import capo_eks.types.timestamp
 
-        out["modified_at"] = capo_eks.types.timestamp.deserialize_json(
+        out["modified_at"] = capo_eks.types.timestamp._deserialize_json(
             data["modifiedAt"]
         )
     if data.get("status") is not None:
         import capo_eks.types.nodegroup_status
 
-        out["status"] = capo_eks.types.nodegroup_status.deserialize_json(data["status"])
+        out["status"] = capo_eks.types.nodegroup_status._deserialize_json(
+            data["status"]
+        )
     if data.get("capacityType") is not None:
         import capo_eks.types.capacity_types
 
-        out["capacity_type"] = capo_eks.types.capacity_types.deserialize_json(
+        out["capacity_type"] = capo_eks.types.capacity_types._deserialize_json(
             data["capacityType"]
         )
     if data.get("scalingConfig") is not None:
         import capo_eks.types.nodegroup_scaling_config
 
         out["scaling_config"] = (
-            capo_eks.types.nodegroup_scaling_config.deserialize_json(
+            capo_eks.types.nodegroup_scaling_config._deserialize_json(
                 data["scalingConfig"]
             )
         )
     if data.get("instanceTypes") is not None:
         import capo_eks.types.string_list
 
-        out["instance_types"] = capo_eks.types.string_list.deserialize_json(
+        out["instance_types"] = capo_eks.types.string_list._deserialize_json(
             data["instanceTypes"]
         )
     if data.get("subnets") is not None:
         import capo_eks.types.string_list
 
-        out["subnets"] = capo_eks.types.string_list.deserialize_json(data["subnets"])
+        out["subnets"] = capo_eks.types.string_list._deserialize_json(data["subnets"])
     if data.get("remoteAccess") is not None:
         import capo_eks.types.remote_access_config
 
-        out["remote_access"] = capo_eks.types.remote_access_config.deserialize_json(
+        out["remote_access"] = capo_eks.types.remote_access_config._deserialize_json(
             data["remoteAccess"]
         )
     if data.get("amiType") is not None:
         import capo_eks.types.ami_types
 
-        out["ami_type"] = capo_eks.types.ami_types.deserialize_json(data["amiType"])
+        out["ami_type"] = capo_eks.types.ami_types._deserialize_json(data["amiType"])
     if data.get("nodeRole") is not None:
         out["node_role"] = data["nodeRole"]
     if data.get("labels") is not None:
         import capo_eks.types.labels_map
 
-        out["labels"] = capo_eks.types.labels_map.deserialize_json(data["labels"])
+        out["labels"] = capo_eks.types.labels_map._deserialize_json(data["labels"])
     if data.get("taints") is not None:
         import capo_eks.types.taints_list
 
-        out["taints"] = capo_eks.types.taints_list.deserialize_json(data["taints"])
+        out["taints"] = capo_eks.types.taints_list._deserialize_json(data["taints"])
     if data.get("resources") is not None:
         import capo_eks.types.nodegroup_resources
 
-        out["resources"] = capo_eks.types.nodegroup_resources.deserialize_json(
+        out["resources"] = capo_eks.types.nodegroup_resources._deserialize_json(
             data["resources"]
         )
     if data.get("diskSize") is not None:
@@ -168,35 +172,37 @@ def deserialize_json(data: dict) -> Nodegroup:
     if data.get("health") is not None:
         import capo_eks.types.nodegroup_health
 
-        out["health"] = capo_eks.types.nodegroup_health.deserialize_json(data["health"])
+        out["health"] = capo_eks.types.nodegroup_health._deserialize_json(
+            data["health"]
+        )
     if data.get("updateConfig") is not None:
         import capo_eks.types.nodegroup_update_config
 
-        out["update_config"] = capo_eks.types.nodegroup_update_config.deserialize_json(
+        out["update_config"] = capo_eks.types.nodegroup_update_config._deserialize_json(
             data["updateConfig"]
         )
     if data.get("nodeRepairConfig") is not None:
         import capo_eks.types.node_repair_config
 
-        out["node_repair_config"] = capo_eks.types.node_repair_config.deserialize_json(
+        out["node_repair_config"] = capo_eks.types.node_repair_config._deserialize_json(
             data["nodeRepairConfig"]
         )
     if data.get("launchTemplate") is not None:
         import capo_eks.types.launch_template_specification
 
         out["launch_template"] = (
-            capo_eks.types.launch_template_specification.deserialize_json(
+            capo_eks.types.launch_template_specification._deserialize_json(
                 data["launchTemplate"]
             )
         )
     if data.get("tags") is not None:
         import capo_eks.types.tag_map
 
-        out["tags"] = capo_eks.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_eks.types.tag_map._deserialize_json(data["tags"])
     if data.get("warmPoolConfig") is not None:
         import capo_eks.types.warm_pool_config
 
-        out["warm_pool_config"] = capo_eks.types.warm_pool_config.deserialize_json(
+        out["warm_pool_config"] = capo_eks.types.warm_pool_config._deserialize_json(
             data["warmPoolConfig"]
         )
     return out

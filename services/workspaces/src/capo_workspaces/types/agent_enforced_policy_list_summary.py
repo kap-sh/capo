@@ -20,7 +20,7 @@ class AgentEnforcedPolicyListSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AgentEnforcedPolicyListSummary:
+def _deserialize_aws_json_1_1(data: dict) -> AgentEnforcedPolicyListSummary:
     out: AgentEnforcedPolicyListSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgentEnforcedPolicyListSummary:
         import capo_workspaces.types.resource_owner_type
 
         out["owner"] = (
-            capo_workspaces.types.resource_owner_type.deserialize_aws_json_1_1(
+            capo_workspaces.types.resource_owner_type._deserialize_aws_json_1_1(
                 data["Owner"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgentEnforcedPolicyListSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AgentEnforcedPolicyListSummary:
+def _deserialize_cbor(data: dict) -> AgentEnforcedPolicyListSummary:
     out: AgentEnforcedPolicyListSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -61,7 +61,7 @@ def deserialize_cbor(data: dict) -> AgentEnforcedPolicyListSummary:
     if data.get("Owner") is not None:
         import capo_workspaces.types.resource_owner_type
 
-        out["owner"] = capo_workspaces.types.resource_owner_type.deserialize_cbor(
+        out["owner"] = capo_workspaces.types.resource_owner_type._deserialize_cbor(
             data["Owner"]
         )
     else:

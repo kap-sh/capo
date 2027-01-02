@@ -17,6 +17,6 @@ class DescribeDataSetRefreshPropertiesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDataSetRefreshPropertiesRequest) -> dict:
+def _serialize_json(value: DescribeDataSetRefreshPropertiesRequest) -> dict:
     out: dict = {}
     return out

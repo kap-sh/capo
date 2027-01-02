@@ -44,7 +44,7 @@ class CreateEventTriggerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEventTriggerRequest) -> dict:
+def _serialize_json(value: CreateEventTriggerRequest) -> dict:
     out: dict = {}
     out["ObjectTypeName"] = value["object_type_name"]
     if "description" in value:
@@ -52,7 +52,7 @@ def serialize_json(value: CreateEventTriggerRequest) -> dict:
     import capo_customer_profiles.types.event_trigger_conditions
 
     out["EventTriggerConditions"] = (
-        capo_customer_profiles.types.event_trigger_conditions.serialize_json(
+        capo_customer_profiles.types.event_trigger_conditions._serialize_json(
             value["event_trigger_conditions"]
         )
     )
@@ -62,7 +62,7 @@ def serialize_json(value: CreateEventTriggerRequest) -> dict:
         import capo_customer_profiles.types.intent_filter_definition
 
         out["IntentFilterDefinition"] = (
-            capo_customer_profiles.types.intent_filter_definition.serialize_json(
+            capo_customer_profiles.types.intent_filter_definition._serialize_json(
                 value["intent_filter_definition"]
             )
         )
@@ -70,18 +70,20 @@ def serialize_json(value: CreateEventTriggerRequest) -> dict:
         import capo_customer_profiles.types.event_trigger_limits
 
         out["EventTriggerLimits"] = (
-            capo_customer_profiles.types.event_trigger_limits.serialize_json(
+            capo_customer_profiles.types.event_trigger_limits._serialize_json(
                 value["event_trigger_limits"]
             )
         )
     if "tags" in value:
         import capo_customer_profiles.types.tag_map
 
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_customer_profiles.types.tag_map._serialize_json(
+            value["tags"]
+        )
     return out
 
 
-def redact_sensitive(value: CreateEventTriggerRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateEventTriggerRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

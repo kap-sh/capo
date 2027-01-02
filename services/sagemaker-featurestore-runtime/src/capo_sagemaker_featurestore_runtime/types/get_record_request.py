@@ -29,6 +29,6 @@ class GetRecordRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRecordRequest) -> dict:
+def _serialize_json(value: GetRecordRequest) -> dict:
     out: dict = {}
     return out

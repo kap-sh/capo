@@ -34,12 +34,12 @@ class ApplyGuardrailResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApplyGuardrailResponse:
+def _deserialize_json(data: dict) -> ApplyGuardrailResponse:
     out: ApplyGuardrailResponse = {}  # type: ignore[typeddict-item]
     if data.get("usage") is not None:
         import capo_bedrock_runtime.types.guardrail_usage
 
-        out["usage"] = capo_bedrock_runtime.types.guardrail_usage.deserialize_json(
+        out["usage"] = capo_bedrock_runtime.types.guardrail_usage._deserialize_json(
             data["usage"]
         )
     else:
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> ApplyGuardrailResponse:
     if data.get("action") is not None:
         import capo_bedrock_runtime.types.guardrail_action
 
-        out["action"] = capo_bedrock_runtime.types.guardrail_action.deserialize_json(
+        out["action"] = capo_bedrock_runtime.types.guardrail_action._deserialize_json(
             data["action"]
         )
     else:
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> ApplyGuardrailResponse:
         import capo_bedrock_runtime.types.guardrail_output_content_list
 
         out["outputs"] = (
-            capo_bedrock_runtime.types.guardrail_output_content_list.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_output_content_list._deserialize_json(
                 data["outputs"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> ApplyGuardrailResponse:
         import capo_bedrock_runtime.types.guardrail_assessment_list
 
         out["assessments"] = (
-            capo_bedrock_runtime.types.guardrail_assessment_list.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_assessment_list._deserialize_json(
                 data["assessments"]
             )
         )
@@ -82,20 +82,20 @@ def deserialize_json(data: dict) -> ApplyGuardrailResponse:
         import capo_bedrock_runtime.types.guardrail_coverage
 
         out["guardrail_coverage"] = (
-            capo_bedrock_runtime.types.guardrail_coverage.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_coverage._deserialize_json(
                 data["guardrailCoverage"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ApplyGuardrailResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ApplyGuardrailResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "assessments" in value:
         import capo_bedrock_runtime.types.guardrail_assessment_list
 
         out["assessments"] = (
-            capo_bedrock_runtime.types.guardrail_assessment_list.redact_sensitive(
+            capo_bedrock_runtime.types.guardrail_assessment_list._redact_sensitive(
                 value["assessments"]
             )
         )

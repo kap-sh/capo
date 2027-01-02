@@ -22,26 +22,26 @@ class RescoreRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RescoreRequest) -> dict:
+def _serialize_aws_json_1_0(value: RescoreRequest) -> dict:
     out: dict = {}
     out["RescoreExecutionPlanId"] = value["rescore_execution_plan_id"]
     out["SearchQuery"] = value["search_query"]
     import capo_kendra_ranking.types.document_list
 
-    out["Documents"] = capo_kendra_ranking.types.document_list.serialize_aws_json_1_0(
+    out["Documents"] = capo_kendra_ranking.types.document_list._serialize_aws_json_1_0(
         value["documents"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RescoreRequest) -> dict:
+def _serialize_cbor(value: RescoreRequest) -> dict:
     out: dict = {}
     out["RescoreExecutionPlanId"] = value["rescore_execution_plan_id"]
     out["SearchQuery"] = value["search_query"]
     import capo_kendra_ranking.types.document_list
 
-    out["Documents"] = capo_kendra_ranking.types.document_list.serialize_cbor(
+    out["Documents"] = capo_kendra_ranking.types.document_list._serialize_cbor(
         value["documents"]
     )
     return out

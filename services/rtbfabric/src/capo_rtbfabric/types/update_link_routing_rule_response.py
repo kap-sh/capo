@@ -24,7 +24,7 @@ class UpdateLinkRoutingRuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateLinkRoutingRuleResponse:
+def _deserialize_json(data: dict) -> UpdateLinkRoutingRuleResponse:
     out: UpdateLinkRoutingRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("ruleId") is not None:
         out["rule_id"] = data["ruleId"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> UpdateLinkRoutingRuleResponse:
     if data.get("status") is not None:
         import capo_rtbfabric.types.rule_status
 
-        out["status"] = capo_rtbfabric.types.rule_status.deserialize_json(
+        out["status"] = capo_rtbfabric.types.rule_status._deserialize_json(
             data["status"]
         )
     else:
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> UpdateLinkRoutingRuleResponse:
     if data.get("updatedAt") is not None:
         import capo_rtbfabric.types._prelude.timestamp
 
-        out["updated_at"] = capo_rtbfabric.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_rtbfabric.types._prelude.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:

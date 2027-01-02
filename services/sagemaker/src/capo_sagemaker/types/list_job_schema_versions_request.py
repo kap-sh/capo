@@ -20,12 +20,12 @@ class ListJobSchemaVersionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListJobSchemaVersionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListJobSchemaVersionsRequest) -> dict:
     out: dict = {}
     if "job_category" in value:
         import capo_sagemaker.types.job_category
 
-        out["JobCategory"] = capo_sagemaker.types.job_category.serialize_aws_json_1_1(
+        out["JobCategory"] = capo_sagemaker.types.job_category._serialize_aws_json_1_1(
             value["job_category"]
         )
     if "next_token" in value:

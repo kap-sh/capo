@@ -30,7 +30,7 @@ class SearchKnowledgeBasesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchKnowledgeBasesRequest) -> dict:
+def _serialize_json(value: SearchKnowledgeBasesRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -40,14 +40,14 @@ def serialize_json(value: SearchKnowledgeBasesRequest) -> dict:
         import capo_quicksight.types.knowledge_base_search_filters
 
         out["Filters"] = (
-            capo_quicksight.types.knowledge_base_search_filters.serialize_json(
+            capo_quicksight.types.knowledge_base_search_filters._serialize_json(
                 value["filters"]
             )
         )
     if "sort_by" in value:
         import capo_quicksight.types.knowledge_base_sort_by
 
-        out["SortBy"] = capo_quicksight.types.knowledge_base_sort_by.serialize_json(
+        out["SortBy"] = capo_quicksight.types.knowledge_base_sort_by._serialize_json(
             value["sort_by"]
         )
     return out

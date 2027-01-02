@@ -11,12 +11,12 @@ DetectorFeatureConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetectorFeatureConfigurations) -> list:
+def _serialize_json(value: DetectorFeatureConfigurations) -> list:
     import capo_guardduty.types.detector_feature_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_guardduty.types.detector_feature_configuration.serialize_json(item)
+            capo_guardduty.types.detector_feature_configuration._serialize_json(item)
         )
     return out

@@ -52,7 +52,7 @@ class CreateEnvironmentInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateEnvironmentInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateEnvironmentInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["templateName"] = value["template_name"]
@@ -71,12 +71,12 @@ def serialize_aws_json_1_0(value: CreateEnvironmentInput) -> dict:
     if "tags" in value:
         import capo_proton.types.tag_list
 
-        out["tags"] = capo_proton.types.tag_list.serialize_aws_json_1_0(value["tags"])
+        out["tags"] = capo_proton.types.tag_list._serialize_aws_json_1_0(value["tags"])
     if "provisioning_repository" in value:
         import capo_proton.types.repository_branch_input
 
         out["provisioningRepository"] = (
-            capo_proton.types.repository_branch_input.serialize_aws_json_1_0(
+            capo_proton.types.repository_branch_input._serialize_aws_json_1_0(
                 value["provisioning_repository"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_aws_json_1_0(value: CreateEnvironmentInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateEnvironmentInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateEnvironmentInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

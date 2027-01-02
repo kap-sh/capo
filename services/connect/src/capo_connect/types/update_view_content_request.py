@@ -23,25 +23,25 @@ class UpdateViewContentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateViewContentRequest) -> dict:
+def _serialize_json(value: UpdateViewContentRequest) -> dict:
     out: dict = {}
     import capo_connect.types.view_status
 
-    out["Status"] = capo_connect.types.view_status.serialize_json(value["status"])
+    out["Status"] = capo_connect.types.view_status._serialize_json(value["status"])
     import capo_connect.types.view_input_content
 
-    out["Content"] = capo_connect.types.view_input_content.serialize_json(
+    out["Content"] = capo_connect.types.view_input_content._serialize_json(
         value["content"]
     )
     return out
 
 
-def redact_sensitive(value: UpdateViewContentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateViewContentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         import capo_connect.types.view_input_content
 
-        out["content"] = capo_connect.types.view_input_content.redact_sensitive(
+        out["content"] = capo_connect.types.view_input_content._redact_sensitive(
             value["content"]
         )
     return out

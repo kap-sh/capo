@@ -60,7 +60,7 @@ class VolumeRecycleBinInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VolumeRecycleBinInfo:
+def _deserialize_ec2_query(el: Element) -> VolumeRecycleBinInfo:
     out: VolumeRecycleBinInfo = {}  # type: ignore[typeddict-item]
     child_volume_id = el.find("volumeId")
     if child_volume_id is not None:
@@ -69,14 +69,14 @@ def deserialize_ec2_query(el: Element) -> VolumeRecycleBinInfo:
     if child_volume_type is not None:
         import capo_ec2.types.volume_type
 
-        out["volume_type"] = capo_ec2.types.volume_type.deserialize_ec2_query(
+        out["volume_type"] = capo_ec2.types.volume_type._deserialize_ec2_query(
             child_volume_type
         )
     child_state = el.find("state")
     if child_state is not None:
         import capo_ec2.types.volume_state
 
-        out["state"] = capo_ec2.types.volume_state.deserialize_ec2_query(child_state)
+        out["state"] = capo_ec2.types.volume_state._deserialize_ec2_query(child_state)
     child_size = el.find("size")
     if child_size is not None:
         out["size"] = int(child_size.text or "")
@@ -105,14 +105,14 @@ def deserialize_ec2_query(el: Element) -> VolumeRecycleBinInfo:
     if child_operator is not None:
         import capo_ec2.types.operator_response
 
-        out["operator"] = capo_ec2.types.operator_response.deserialize_ec2_query(
+        out["operator"] = capo_ec2.types.operator_response._deserialize_ec2_query(
             child_operator
         )
     child_create_time = el.find("createTime")
     if child_create_time is not None:
         import capo_ec2.types.date_time
 
-        out["create_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["create_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_create_time
         )
     child_recycle_bin_enter_time = el.find("recycleBinEnterTime")
@@ -120,7 +120,7 @@ def deserialize_ec2_query(el: Element) -> VolumeRecycleBinInfo:
         import capo_ec2.types.millisecond_date_time
 
         out["recycle_bin_enter_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_recycle_bin_enter_time
             )
         )
@@ -129,7 +129,7 @@ def deserialize_ec2_query(el: Element) -> VolumeRecycleBinInfo:
         import capo_ec2.types.millisecond_date_time
 
         out["recycle_bin_exit_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_recycle_bin_exit_time
             )
         )
@@ -140,7 +140,7 @@ def deserialize_ec2_query(el: Element) -> VolumeRecycleBinInfo:
         import capo_ec2.types.multi_availability_zone_volume_configuration
 
         out["multi_availability_zone_configuration"] = (
-            capo_ec2.types.multi_availability_zone_volume_configuration.deserialize_ec2_query(
+            capo_ec2.types.multi_availability_zone_volume_configuration._deserialize_ec2_query(
                 child_multi_availability_zone_configuration
             )
         )

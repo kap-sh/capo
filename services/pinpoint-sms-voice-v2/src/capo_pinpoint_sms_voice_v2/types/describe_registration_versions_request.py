@@ -32,14 +32,14 @@ class DescribeRegistrationVersionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeRegistrationVersionsRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeRegistrationVersionsRequest) -> dict:
     out: dict = {}
     out["RegistrationId"] = value["registration_id"]
     if "version_numbers" in value:
         import capo_pinpoint_sms_voice_v2.types.registration_version_number_list
 
         out["VersionNumbers"] = (
-            capo_pinpoint_sms_voice_v2.types.registration_version_number_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.registration_version_number_list._serialize_aws_json_1_0(
                 value["version_numbers"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: DescribeRegistrationVersionsRequest) -> dict:
         import capo_pinpoint_sms_voice_v2.types.registration_version_filter_list
 
         out["Filters"] = (
-            capo_pinpoint_sms_voice_v2.types.registration_version_filter_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.registration_version_filter_list._serialize_aws_json_1_0(
                 value["filters"]
             )
         )

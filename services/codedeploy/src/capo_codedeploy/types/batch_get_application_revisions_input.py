@@ -17,13 +17,13 @@ class BatchGetApplicationRevisionsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetApplicationRevisionsInput) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetApplicationRevisionsInput) -> dict:
     out: dict = {}
     out["applicationName"] = value["application_name"]
     import capo_codedeploy.types.revision_location_list
 
     out["revisions"] = (
-        capo_codedeploy.types.revision_location_list.serialize_aws_json_1_1(
+        capo_codedeploy.types.revision_location_list._serialize_aws_json_1_1(
             value["revisions"]
         )
     )
@@ -31,12 +31,12 @@ def serialize_aws_json_1_1(value: BatchGetApplicationRevisionsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetApplicationRevisionsInput) -> dict:
+def _serialize_cbor(value: BatchGetApplicationRevisionsInput) -> dict:
     out: dict = {}
     out["applicationName"] = value["application_name"]
     import capo_codedeploy.types.revision_location_list
 
-    out["revisions"] = capo_codedeploy.types.revision_location_list.serialize_cbor(
+    out["revisions"] = capo_codedeploy.types.revision_location_list._serialize_cbor(
         value["revisions"]
     )
     return out

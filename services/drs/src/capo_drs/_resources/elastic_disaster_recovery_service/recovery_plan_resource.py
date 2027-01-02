@@ -84,16 +84,18 @@ class RecoveryPlanResource:
         ) -> dict[str, Any]:
             import capo_drs.types.create_recovery_plan_request
 
-            return capo_drs.types.create_recovery_plan_request.redact_sensitive(input_)
+            return capo_drs.types.create_recovery_plan_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_drs.types.create_recovery_plan_response.CreateRecoveryPlanResponse",
         ) -> dict[str, Any]:
             import capo_drs.types.create_recovery_plan_response
 
-            return capo_drs.types.create_recovery_plan_response.redact_sensitive(output)
+            return capo_drs.types.create_recovery_plan_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateRecoveryPlan",
@@ -175,7 +177,7 @@ class RecoveryPlanResource:
             import capo_drs.types.start_recovery_plan_execution_request
 
             return (
-                capo_drs.types.start_recovery_plan_execution_request.redact_sensitive(
+                capo_drs.types.start_recovery_plan_execution_request._redact_sensitive(
                     input_
                 )
             )
@@ -186,12 +188,12 @@ class RecoveryPlanResource:
             import capo_drs.types.start_recovery_plan_execution_response
 
             return (
-                capo_drs.types.start_recovery_plan_execution_response.redact_sensitive(
+                capo_drs.types.start_recovery_plan_execution_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartRecoveryPlanExecution",
@@ -274,16 +276,18 @@ class AsyncRecoveryPlanResource:
         ) -> dict[str, Any]:
             import capo_drs.types.create_recovery_plan_request
 
-            return capo_drs.types.create_recovery_plan_request.redact_sensitive(input_)
+            return capo_drs.types.create_recovery_plan_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_drs.types.create_recovery_plan_response.CreateRecoveryPlanResponse",
         ) -> dict[str, Any]:
             import capo_drs.types.create_recovery_plan_response
 
-            return capo_drs.types.create_recovery_plan_response.redact_sensitive(output)
+            return capo_drs.types.create_recovery_plan_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateRecoveryPlan",
@@ -366,7 +370,7 @@ class AsyncRecoveryPlanResource:
             import capo_drs.types.start_recovery_plan_execution_request
 
             return (
-                capo_drs.types.start_recovery_plan_execution_request.redact_sensitive(
+                capo_drs.types.start_recovery_plan_execution_request._redact_sensitive(
                     input_
                 )
             )
@@ -377,12 +381,12 @@ class AsyncRecoveryPlanResource:
             import capo_drs.types.start_recovery_plan_execution_response
 
             return (
-                capo_drs.types.start_recovery_plan_execution_response.redact_sensitive(
+                capo_drs.types.start_recovery_plan_execution_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartRecoveryPlanExecution",

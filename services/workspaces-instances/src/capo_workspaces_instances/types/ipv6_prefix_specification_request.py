@@ -14,7 +14,7 @@ class Ipv6PrefixSpecificationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Ipv6PrefixSpecificationRequest) -> dict:
+def _serialize_aws_json_1_0(value: Ipv6PrefixSpecificationRequest) -> dict:
     out: dict = {}
     if "ipv6_prefix" in value:
         out["Ipv6Prefix"] = value["ipv6_prefix"]
@@ -22,7 +22,7 @@ def serialize_aws_json_1_0(value: Ipv6PrefixSpecificationRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Ipv6PrefixSpecificationRequest) -> dict:
+def _serialize_cbor(value: Ipv6PrefixSpecificationRequest) -> dict:
     out: dict = {}
     if "ipv6_prefix" in value:
         out["Ipv6Prefix"] = value["ipv6_prefix"]

@@ -21,13 +21,13 @@ class TargetGroupPairInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetGroupPairInfo) -> dict:
+def _serialize_aws_json_1_1(value: TargetGroupPairInfo) -> dict:
     out: dict = {}
     if "target_groups" in value:
         import capo_codedeploy.types.target_group_info_list
 
         out["targetGroups"] = (
-            capo_codedeploy.types.target_group_info_list.serialize_aws_json_1_1(
+            capo_codedeploy.types.target_group_info_list._serialize_aws_json_1_1(
                 value["target_groups"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: TargetGroupPairInfo) -> dict:
         import capo_codedeploy.types.traffic_route
 
         out["prodTrafficRoute"] = (
-            capo_codedeploy.types.traffic_route.serialize_aws_json_1_1(
+            capo_codedeploy.types.traffic_route._serialize_aws_json_1_1(
                 value["prod_traffic_route"]
             )
         )
@@ -43,20 +43,20 @@ def serialize_aws_json_1_1(value: TargetGroupPairInfo) -> dict:
         import capo_codedeploy.types.traffic_route
 
         out["testTrafficRoute"] = (
-            capo_codedeploy.types.traffic_route.serialize_aws_json_1_1(
+            capo_codedeploy.types.traffic_route._serialize_aws_json_1_1(
                 value["test_traffic_route"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TargetGroupPairInfo:
+def _deserialize_aws_json_1_1(data: dict) -> TargetGroupPairInfo:
     out: TargetGroupPairInfo = {}  # type: ignore[typeddict-item]
     if data.get("targetGroups") is not None:
         import capo_codedeploy.types.target_group_info_list
 
         out["target_groups"] = (
-            capo_codedeploy.types.target_group_info_list.deserialize_aws_json_1_1(
+            capo_codedeploy.types.target_group_info_list._deserialize_aws_json_1_1(
                 data["targetGroups"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> TargetGroupPairInfo:
         import capo_codedeploy.types.traffic_route
 
         out["prod_traffic_route"] = (
-            capo_codedeploy.types.traffic_route.deserialize_aws_json_1_1(
+            capo_codedeploy.types.traffic_route._deserialize_aws_json_1_1(
                 data["prodTrafficRoute"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> TargetGroupPairInfo:
         import capo_codedeploy.types.traffic_route
 
         out["test_traffic_route"] = (
-            capo_codedeploy.types.traffic_route.deserialize_aws_json_1_1(
+            capo_codedeploy.types.traffic_route._deserialize_aws_json_1_1(
                 data["testTrafficRoute"]
             )
         )
@@ -80,38 +80,38 @@ def deserialize_aws_json_1_1(data: dict) -> TargetGroupPairInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TargetGroupPairInfo) -> dict:
+def _serialize_cbor(value: TargetGroupPairInfo) -> dict:
     out: dict = {}
     if "target_groups" in value:
         import capo_codedeploy.types.target_group_info_list
 
         out["targetGroups"] = (
-            capo_codedeploy.types.target_group_info_list.serialize_cbor(
+            capo_codedeploy.types.target_group_info_list._serialize_cbor(
                 value["target_groups"]
             )
         )
     if "prod_traffic_route" in value:
         import capo_codedeploy.types.traffic_route
 
-        out["prodTrafficRoute"] = capo_codedeploy.types.traffic_route.serialize_cbor(
+        out["prodTrafficRoute"] = capo_codedeploy.types.traffic_route._serialize_cbor(
             value["prod_traffic_route"]
         )
     if "test_traffic_route" in value:
         import capo_codedeploy.types.traffic_route
 
-        out["testTrafficRoute"] = capo_codedeploy.types.traffic_route.serialize_cbor(
+        out["testTrafficRoute"] = capo_codedeploy.types.traffic_route._serialize_cbor(
             value["test_traffic_route"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> TargetGroupPairInfo:
+def _deserialize_cbor(data: dict) -> TargetGroupPairInfo:
     out: TargetGroupPairInfo = {}  # type: ignore[typeddict-item]
     if data.get("targetGroups") is not None:
         import capo_codedeploy.types.target_group_info_list
 
         out["target_groups"] = (
-            capo_codedeploy.types.target_group_info_list.deserialize_cbor(
+            capo_codedeploy.types.target_group_info_list._deserialize_cbor(
                 data["targetGroups"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_cbor(data: dict) -> TargetGroupPairInfo:
         import capo_codedeploy.types.traffic_route
 
         out["prod_traffic_route"] = (
-            capo_codedeploy.types.traffic_route.deserialize_cbor(
+            capo_codedeploy.types.traffic_route._deserialize_cbor(
                 data["prodTrafficRoute"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_cbor(data: dict) -> TargetGroupPairInfo:
         import capo_codedeploy.types.traffic_route
 
         out["test_traffic_route"] = (
-            capo_codedeploy.types.traffic_route.deserialize_cbor(
+            capo_codedeploy.types.traffic_route._deserialize_cbor(
                 data["testTrafficRoute"]
             )
         )

@@ -82,7 +82,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "RestartAppServer"))
     pairs.append(("Version", "2010-12-01"))
-    capo_elastic_beanstalk.types.restart_app_server_message.serialize_query(
+    capo_elastic_beanstalk.types.restart_app_server_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

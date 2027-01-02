@@ -11,18 +11,18 @@ InstanceModeList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InstanceModeList) -> list:
+def _serialize_aws_json_1_0(value: InstanceModeList) -> list:
     import capo_timestream_influxdb.types.instance_mode
 
     out: list = []
     for item in value:
         out.append(
-            capo_timestream_influxdb.types.instance_mode.serialize_aws_json_1_0(item)
+            capo_timestream_influxdb.types.instance_mode._serialize_aws_json_1_0(item)
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> InstanceModeList:
+def _deserialize_aws_json_1_0(data: list) -> InstanceModeList:
     import capo_timestream_influxdb.types.instance_mode
 
     out: InstanceModeList = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_0(data: list) -> InstanceModeList:
         if item is None:
             continue
         out.append(
-            capo_timestream_influxdb.types.instance_mode.deserialize_aws_json_1_0(item)
+            capo_timestream_influxdb.types.instance_mode._deserialize_aws_json_1_0(item)
         )
     return out

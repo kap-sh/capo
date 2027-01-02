@@ -19,7 +19,7 @@ class BatchDetectKeyPhrasesItemResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchDetectKeyPhrasesItemResult:
+def _deserialize_aws_json_1_1(data: dict) -> BatchDetectKeyPhrasesItemResult:
     out: BatchDetectKeyPhrasesItemResult = {}  # type: ignore[typeddict-item]
     if data.get("Index") is not None:
         out["index"] = data["Index"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDetectKeyPhrasesItemResult:
         import capo_comprehend.types.list_of_key_phrases
 
         out["key_phrases"] = (
-            capo_comprehend.types.list_of_key_phrases.deserialize_aws_json_1_1(
+            capo_comprehend.types.list_of_key_phrases._deserialize_aws_json_1_1(
                 data["KeyPhrases"]
             )
         )
@@ -35,14 +35,16 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDetectKeyPhrasesItemResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchDetectKeyPhrasesItemResult:
+def _deserialize_cbor(data: dict) -> BatchDetectKeyPhrasesItemResult:
     out: BatchDetectKeyPhrasesItemResult = {}  # type: ignore[typeddict-item]
     if data.get("Index") is not None:
         out["index"] = data["Index"]
     if data.get("KeyPhrases") is not None:
         import capo_comprehend.types.list_of_key_phrases
 
-        out["key_phrases"] = capo_comprehend.types.list_of_key_phrases.deserialize_cbor(
-            data["KeyPhrases"]
+        out["key_phrases"] = (
+            capo_comprehend.types.list_of_key_phrases._deserialize_cbor(
+                data["KeyPhrases"]
+            )
         )
     return out

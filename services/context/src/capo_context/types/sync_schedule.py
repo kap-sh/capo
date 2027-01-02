@@ -26,7 +26,7 @@ SyncSchedule: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SyncSchedule) -> dict:
+def _serialize_cbor(value: SyncSchedule) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SyncSchedule: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_cbor(value: SyncSchedule) -> dict:
         import capo_context.types.sync_frequency
 
         return {
-            "frequency": capo_context.types.sync_frequency.serialize_cbor(
+            "frequency": capo_context.types.sync_frequency._serialize_cbor(
                 value["frequency"]
             )
         }
@@ -45,12 +45,12 @@ def serialize_cbor(value: SyncSchedule) -> dict:
         raise SerializationError("SyncSchedule: no variant present")
 
 
-def deserialize_cbor(data: dict) -> SyncSchedule:
+def _deserialize_cbor(data: dict) -> SyncSchedule:
     if data.get("frequency") is not None:
         import capo_context.types.sync_frequency
 
         return {
-            "frequency": capo_context.types.sync_frequency.deserialize_cbor(
+            "frequency": capo_context.types.sync_frequency._deserialize_cbor(
                 data["frequency"]
             )
         }

@@ -10,9 +10,9 @@ SubscriberState: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SubscriberState) -> str:
+def _serialize_cbor(value: SubscriberState) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> SubscriberState:
+def _deserialize_cbor(data: str) -> SubscriberState:
     return cast(SubscriberState, data)

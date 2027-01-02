@@ -22,7 +22,7 @@ class MergeBranchesByFastForwardInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MergeBranchesByFastForwardInput) -> dict:
+def _serialize_aws_json_1_1(value: MergeBranchesByFastForwardInput) -> dict:
     out: dict = {}
     out["repositoryName"] = value["repository_name"]
     out["sourceCommitSpecifier"] = value["source_commit_specifier"]

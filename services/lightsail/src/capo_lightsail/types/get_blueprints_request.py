@@ -20,7 +20,7 @@ class GetBlueprintsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetBlueprintsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetBlueprintsRequest) -> dict:
     out: dict = {}
     if "include_inactive" in value:
         out["includeInactive"] = value["include_inactive"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: GetBlueprintsRequest) -> dict:
     if "app_category" in value:
         import capo_lightsail.types.app_category
 
-        out["appCategory"] = capo_lightsail.types.app_category.serialize_aws_json_1_1(
+        out["appCategory"] = capo_lightsail.types.app_category._serialize_aws_json_1_1(
             value["app_category"]
         )
     return out

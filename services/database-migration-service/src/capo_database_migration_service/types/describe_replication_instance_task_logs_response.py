@@ -23,7 +23,9 @@ class DescribeReplicationInstanceTaskLogsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeReplicationInstanceTaskLogsResponse:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> DescribeReplicationInstanceTaskLogsResponse:
     out: DescribeReplicationInstanceTaskLogsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationInstanceArn") is not None:
         out["replication_instance_arn"] = data["ReplicationInstanceArn"]
@@ -31,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeReplicationInstanceTaskLogsR
         import capo_database_migration_service.types.replication_instance_task_logs_list
 
         out["replication_instance_task_logs"] = (
-            capo_database_migration_service.types.replication_instance_task_logs_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.replication_instance_task_logs_list._deserialize_aws_json_1_1(
                 data["ReplicationInstanceTaskLogs"]
             )
         )

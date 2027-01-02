@@ -9,7 +9,7 @@ class GeneratedPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GeneratedPolicy:
+def _deserialize_json(data: dict) -> GeneratedPolicy:
     out: GeneratedPolicy = {}  # type: ignore[typeddict-item]
     if data.get("policy") is not None:
         out["policy"] = data["policy"]

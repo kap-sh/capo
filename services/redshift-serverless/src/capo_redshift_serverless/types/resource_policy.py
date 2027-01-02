@@ -11,7 +11,7 @@ class ResourcePolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResourcePolicy:
+def _deserialize_aws_json_1_1(data: dict) -> ResourcePolicy:
     out: ResourcePolicy = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:
         out["resource_arn"] = data["resourceArn"]

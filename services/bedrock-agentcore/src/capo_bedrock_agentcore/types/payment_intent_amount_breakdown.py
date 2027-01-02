@@ -24,40 +24,40 @@ class PaymentIntentAmountBreakdown(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaymentIntentAmountBreakdown) -> dict:
+def _serialize_json(value: PaymentIntentAmountBreakdown) -> dict:
     out: dict = {}
     if "shipping" in value:
         import capo_bedrock_agentcore.types.payment_intent_amount
 
         out["shipping"] = (
-            capo_bedrock_agentcore.types.payment_intent_amount.serialize_json(
+            capo_bedrock_agentcore.types.payment_intent_amount._serialize_json(
                 value["shipping"]
             )
         )
     if "tax" in value:
         import capo_bedrock_agentcore.types.payment_intent_amount
 
-        out["tax"] = capo_bedrock_agentcore.types.payment_intent_amount.serialize_json(
+        out["tax"] = capo_bedrock_agentcore.types.payment_intent_amount._serialize_json(
             value["tax"]
         )
     if "discount" in value:
         import capo_bedrock_agentcore.types.payment_intent_amount
 
         out["discount"] = (
-            capo_bedrock_agentcore.types.payment_intent_amount.serialize_json(
+            capo_bedrock_agentcore.types.payment_intent_amount._serialize_json(
                 value["discount"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PaymentIntentAmountBreakdown:
+def _deserialize_json(data: dict) -> PaymentIntentAmountBreakdown:
     out: PaymentIntentAmountBreakdown = {}  # type: ignore[typeddict-item]
     if data.get("shipping") is not None:
         import capo_bedrock_agentcore.types.payment_intent_amount
 
         out["shipping"] = (
-            capo_bedrock_agentcore.types.payment_intent_amount.deserialize_json(
+            capo_bedrock_agentcore.types.payment_intent_amount._deserialize_json(
                 data["shipping"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> PaymentIntentAmountBreakdown:
         import capo_bedrock_agentcore.types.payment_intent_amount
 
         out["tax"] = (
-            capo_bedrock_agentcore.types.payment_intent_amount.deserialize_json(
+            capo_bedrock_agentcore.types.payment_intent_amount._deserialize_json(
                 data["tax"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> PaymentIntentAmountBreakdown:
         import capo_bedrock_agentcore.types.payment_intent_amount
 
         out["discount"] = (
-            capo_bedrock_agentcore.types.payment_intent_amount.deserialize_json(
+            capo_bedrock_agentcore.types.payment_intent_amount._deserialize_json(
                 data["discount"]
             )
         )

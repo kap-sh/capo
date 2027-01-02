@@ -23,7 +23,7 @@ class ListOrganizationEnrollmentConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
+def _serialize_aws_json_1_0(
     value: ListOrganizationEnrollmentConfigurationsRequest,
 ) -> dict:
     out: dict = {}
@@ -31,7 +31,7 @@ def serialize_aws_json_1_0(
         import capo_compute_optimizer_automation.types.organization_target_type
 
         out["targetType"] = (
-            capo_compute_optimizer_automation.types.organization_target_type.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organization_target_type._serialize_aws_json_1_0(
                 value["target_type"]
             )
         )
@@ -43,13 +43,13 @@ def serialize_aws_json_1_0(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListOrganizationEnrollmentConfigurationsRequest) -> dict:
+def _serialize_cbor(value: ListOrganizationEnrollmentConfigurationsRequest) -> dict:
     out: dict = {}
     if "target_type" in value:
         import capo_compute_optimizer_automation.types.organization_target_type
 
         out["targetType"] = (
-            capo_compute_optimizer_automation.types.organization_target_type.serialize_cbor(
+            capo_compute_optimizer_automation.types.organization_target_type._serialize_cbor(
                 value["target_type"]
             )
         )

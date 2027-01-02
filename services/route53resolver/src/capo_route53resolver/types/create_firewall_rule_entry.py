@@ -73,7 +73,7 @@ class CreateFirewallRuleEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateFirewallRuleEntry) -> dict:
+def _serialize_aws_json_1_1(value: CreateFirewallRuleEntry) -> dict:
     out: dict = {}
     out["CreatorRequestId"] = value["creator_request_id"]
     out["FirewallRuleGroupId"] = value["firewall_rule_group_id"]
@@ -82,14 +82,14 @@ def serialize_aws_json_1_1(value: CreateFirewallRuleEntry) -> dict:
     out["Priority"] = value["priority"]
     import capo_route53resolver.types.action
 
-    out["Action"] = capo_route53resolver.types.action.serialize_aws_json_1_1(
+    out["Action"] = capo_route53resolver.types.action._serialize_aws_json_1_1(
         value["action"]
     )
     if "block_response" in value:
         import capo_route53resolver.types.block_response
 
         out["BlockResponse"] = (
-            capo_route53resolver.types.block_response.serialize_aws_json_1_1(
+            capo_route53resolver.types.block_response._serialize_aws_json_1_1(
                 value["block_response"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_aws_json_1_1(value: CreateFirewallRuleEntry) -> dict:
         import capo_route53resolver.types.block_override_dns_type
 
         out["BlockOverrideDnsType"] = (
-            capo_route53resolver.types.block_override_dns_type.serialize_aws_json_1_1(
+            capo_route53resolver.types.block_override_dns_type._serialize_aws_json_1_1(
                 value["block_override_dns_type"]
             )
         )
@@ -110,7 +110,7 @@ def serialize_aws_json_1_1(value: CreateFirewallRuleEntry) -> dict:
         import capo_route53resolver.types.firewall_domain_redirection_action
 
         out["FirewallDomainRedirectionAction"] = (
-            capo_route53resolver.types.firewall_domain_redirection_action.serialize_aws_json_1_1(
+            capo_route53resolver.types.firewall_domain_redirection_action._serialize_aws_json_1_1(
                 value["firewall_domain_redirection_action"]
             )
         )
@@ -120,7 +120,7 @@ def serialize_aws_json_1_1(value: CreateFirewallRuleEntry) -> dict:
         import capo_route53resolver.types.dns_threat_protection
 
         out["DnsThreatProtection"] = (
-            capo_route53resolver.types.dns_threat_protection.serialize_aws_json_1_1(
+            capo_route53resolver.types.dns_threat_protection._serialize_aws_json_1_1(
                 value["dns_threat_protection"]
             )
         )
@@ -128,7 +128,7 @@ def serialize_aws_json_1_1(value: CreateFirewallRuleEntry) -> dict:
         import capo_route53resolver.types.confidence_threshold
 
         out["ConfidenceThreshold"] = (
-            capo_route53resolver.types.confidence_threshold.serialize_aws_json_1_1(
+            capo_route53resolver.types.confidence_threshold._serialize_aws_json_1_1(
                 value["confidence_threshold"]
             )
         )
@@ -136,14 +136,14 @@ def serialize_aws_json_1_1(value: CreateFirewallRuleEntry) -> dict:
         import capo_route53resolver.types.firewall_rule_type
 
         out["FirewallRuleType"] = (
-            capo_route53resolver.types.firewall_rule_type.serialize_aws_json_1_1(
+            capo_route53resolver.types.firewall_rule_type._serialize_aws_json_1_1(
                 value["firewall_rule_type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateFirewallRuleEntry:
+def _deserialize_aws_json_1_1(data: dict) -> CreateFirewallRuleEntry:
     out: CreateFirewallRuleEntry = {}  # type: ignore[typeddict-item]
     if data.get("CreatorRequestId") is not None:
         out["creator_request_id"] = data["CreatorRequestId"]
@@ -162,7 +162,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateFirewallRuleEntry:
     if data.get("Action") is not None:
         import capo_route53resolver.types.action
 
-        out["action"] = capo_route53resolver.types.action.deserialize_aws_json_1_1(
+        out["action"] = capo_route53resolver.types.action._deserialize_aws_json_1_1(
             data["Action"]
         )
     else:
@@ -173,7 +173,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateFirewallRuleEntry:
         import capo_route53resolver.types.block_response
 
         out["block_response"] = (
-            capo_route53resolver.types.block_response.deserialize_aws_json_1_1(
+            capo_route53resolver.types.block_response._deserialize_aws_json_1_1(
                 data["BlockResponse"]
             )
         )
@@ -183,7 +183,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateFirewallRuleEntry:
         import capo_route53resolver.types.block_override_dns_type
 
         out["block_override_dns_type"] = (
-            capo_route53resolver.types.block_override_dns_type.deserialize_aws_json_1_1(
+            capo_route53resolver.types.block_override_dns_type._deserialize_aws_json_1_1(
                 data["BlockOverrideDnsType"]
             )
         )
@@ -197,7 +197,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateFirewallRuleEntry:
         import capo_route53resolver.types.firewall_domain_redirection_action
 
         out["firewall_domain_redirection_action"] = (
-            capo_route53resolver.types.firewall_domain_redirection_action.deserialize_aws_json_1_1(
+            capo_route53resolver.types.firewall_domain_redirection_action._deserialize_aws_json_1_1(
                 data["FirewallDomainRedirectionAction"]
             )
         )
@@ -207,7 +207,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateFirewallRuleEntry:
         import capo_route53resolver.types.dns_threat_protection
 
         out["dns_threat_protection"] = (
-            capo_route53resolver.types.dns_threat_protection.deserialize_aws_json_1_1(
+            capo_route53resolver.types.dns_threat_protection._deserialize_aws_json_1_1(
                 data["DnsThreatProtection"]
             )
         )
@@ -215,7 +215,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateFirewallRuleEntry:
         import capo_route53resolver.types.confidence_threshold
 
         out["confidence_threshold"] = (
-            capo_route53resolver.types.confidence_threshold.deserialize_aws_json_1_1(
+            capo_route53resolver.types.confidence_threshold._deserialize_aws_json_1_1(
                 data["ConfidenceThreshold"]
             )
         )
@@ -223,7 +223,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateFirewallRuleEntry:
         import capo_route53resolver.types.firewall_rule_type
 
         out["firewall_rule_type"] = (
-            capo_route53resolver.types.firewall_rule_type.deserialize_aws_json_1_1(
+            capo_route53resolver.types.firewall_rule_type._deserialize_aws_json_1_1(
                 data["FirewallRuleType"]
             )
         )

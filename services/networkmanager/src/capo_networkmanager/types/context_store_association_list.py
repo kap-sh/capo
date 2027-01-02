@@ -11,7 +11,7 @@ ContextStoreAssociationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ContextStoreAssociationList:
+def _deserialize_json(data: list) -> ContextStoreAssociationList:
     import capo_networkmanager.types.context_store_association
 
     out: ContextStoreAssociationList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ContextStoreAssociationList:
         if item is None:
             continue
         out.append(
-            capo_networkmanager.types.context_store_association.deserialize_json(item)
+            capo_networkmanager.types.context_store_association._deserialize_json(item)
         )
     return out

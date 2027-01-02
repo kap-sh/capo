@@ -16,13 +16,13 @@ class DisassociateCustomerGatewayResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateCustomerGatewayResponse:
+def _deserialize_json(data: dict) -> DisassociateCustomerGatewayResponse:
     out: DisassociateCustomerGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("CustomerGatewayAssociation") is not None:
         import capo_networkmanager.types.customer_gateway_association
 
         out["customer_gateway_association"] = (
-            capo_networkmanager.types.customer_gateway_association.deserialize_json(
+            capo_networkmanager.types.customer_gateway_association._deserialize_json(
                 data["CustomerGatewayAssociation"]
             )
         )

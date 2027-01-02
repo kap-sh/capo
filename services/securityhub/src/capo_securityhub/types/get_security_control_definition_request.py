@@ -16,6 +16,6 @@ class GetSecurityControlDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSecurityControlDefinitionRequest) -> dict:
+def _serialize_json(value: GetSecurityControlDefinitionRequest) -> dict:
     out: dict = {}
     return out

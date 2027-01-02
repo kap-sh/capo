@@ -14,7 +14,7 @@ class DescribeDomainRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDomainRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeDomainRequest) -> dict:
     out: dict = {}
     if "domain_id" in value:
         out["DomainId"] = value["domain_id"]

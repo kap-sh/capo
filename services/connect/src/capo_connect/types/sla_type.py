@@ -6,9 +6,9 @@ SlaType: TypeAlias = Literal["CaseField",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlaType) -> str:
+def _serialize_json(value: SlaType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SlaType:
+def _deserialize_json(data: str) -> SlaType:
     return cast(SlaType, data)

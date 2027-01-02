@@ -19,7 +19,7 @@ class MemberIdArnPair(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MemberIdArnPair:
+def _deserialize_json(data: dict) -> MemberIdArnPair:
     out: MemberIdArnPair = {}  # type: ignore[typeddict-item]
     if data.get("MemberId") is not None:
         out["member_id"] = data["MemberId"]

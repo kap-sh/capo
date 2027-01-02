@@ -40,14 +40,14 @@ class GetAssetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAssetResponse:
+def _deserialize_json(data: dict) -> GetAssetResponse:
     out: GetAssetResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
     if data.get("AssetDetails") is not None:
         import capo_dataexchange.types.asset_details
 
-        out["asset_details"] = capo_dataexchange.types.asset_details.deserialize_json(
+        out["asset_details"] = capo_dataexchange.types.asset_details._deserialize_json(
             data["AssetDetails"]
         )
     if data.get("AssetType") is not None:
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> GetAssetResponse:
     if data.get("CreatedAt") is not None:
         import capo_dataexchange.types.timestamp
 
-        out["created_at"] = capo_dataexchange.types.timestamp.deserialize_json(
+        out["created_at"] = capo_dataexchange.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("DataSetId") is not None:
@@ -71,13 +71,13 @@ def deserialize_json(data: dict) -> GetAssetResponse:
     if data.get("Tags") is not None:
         import capo_dataexchange.types.map_of__string
 
-        out["tags"] = capo_dataexchange.types.map_of__string.deserialize_json(
+        out["tags"] = capo_dataexchange.types.map_of__string._deserialize_json(
             data["Tags"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_dataexchange.types.timestamp
 
-        out["updated_at"] = capo_dataexchange.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_dataexchange.types.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     return out

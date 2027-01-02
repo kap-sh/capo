@@ -48,7 +48,7 @@ class ConnectorProfile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConnectorProfile:
+def _deserialize_json(data: dict) -> ConnectorProfile:
     out: ConnectorProfile = {}  # type: ignore[typeddict-item]
     if data.get("connectorProfileArn") is not None:
         out["connector_profile_arn"] = data["connectorProfileArn"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> ConnectorProfile:
     if data.get("connectorType") is not None:
         import capo_appflow.types.connector_type
 
-        out["connector_type"] = capo_appflow.types.connector_type.deserialize_json(
+        out["connector_type"] = capo_appflow.types.connector_type._deserialize_json(
             data["connectorType"]
         )
     if data.get("connectorLabel") is not None:
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> ConnectorProfile:
     if data.get("connectionMode") is not None:
         import capo_appflow.types.connection_mode
 
-        out["connection_mode"] = capo_appflow.types.connection_mode.deserialize_json(
+        out["connection_mode"] = capo_appflow.types.connection_mode._deserialize_json(
             data["connectionMode"]
         )
     if data.get("credentialsArn") is not None:
@@ -74,25 +74,25 @@ def deserialize_json(data: dict) -> ConnectorProfile:
         import capo_appflow.types.connector_profile_properties
 
         out["connector_profile_properties"] = (
-            capo_appflow.types.connector_profile_properties.deserialize_json(
+            capo_appflow.types.connector_profile_properties._deserialize_json(
                 data["connectorProfileProperties"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_appflow.types.date
 
-        out["created_at"] = capo_appflow.types.date.deserialize_json(data["createdAt"])
+        out["created_at"] = capo_appflow.types.date._deserialize_json(data["createdAt"])
     if data.get("lastUpdatedAt") is not None:
         import capo_appflow.types.date
 
-        out["last_updated_at"] = capo_appflow.types.date.deserialize_json(
+        out["last_updated_at"] = capo_appflow.types.date._deserialize_json(
             data["lastUpdatedAt"]
         )
     if data.get("privateConnectionProvisioningState") is not None:
         import capo_appflow.types.private_connection_provisioning_state
 
         out["private_connection_provisioning_state"] = (
-            capo_appflow.types.private_connection_provisioning_state.deserialize_json(
+            capo_appflow.types.private_connection_provisioning_state._deserialize_json(
                 data["privateConnectionProvisioningState"]
             )
         )

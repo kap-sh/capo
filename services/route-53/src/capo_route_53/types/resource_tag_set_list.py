@@ -13,19 +13,19 @@ ResourceTagSetList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ResourceTagSetList:
+def _deserialize_xml(el: Element) -> ResourceTagSetList:
     import capo_route_53.types.resource_tag_set
 
     out: ResourceTagSetList = []
     for child in el.findall("ResourceTagSet"):
-        out.append(capo_route_53.types.resource_tag_set.deserialize_xml(child))
+        out.append(capo_route_53.types.resource_tag_set._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> ResourceTagSetList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> ResourceTagSetList:
     import capo_route_53.types.resource_tag_set
 
     out: ResourceTagSetList = []
     for child in parent.findall(tag):
-        out.append(capo_route_53.types.resource_tag_set.deserialize_xml(child))
+        out.append(capo_route_53.types.resource_tag_set._deserialize_xml(child))
     return out

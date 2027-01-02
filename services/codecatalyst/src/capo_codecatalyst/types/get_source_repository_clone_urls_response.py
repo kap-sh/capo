@@ -9,7 +9,7 @@ class GetSourceRepositoryCloneUrlsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSourceRepositoryCloneUrlsResponse:
+def _deserialize_json(data: dict) -> GetSourceRepositoryCloneUrlsResponse:
     out: GetSourceRepositoryCloneUrlsResponse = {}  # type: ignore[typeddict-item]
     if data.get("https") is not None:
         out["https"] = data["https"]

@@ -14,22 +14,22 @@ class WaypointOptimizationExclusionOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaypointOptimizationExclusionOptions) -> dict:
+def _serialize_json(value: WaypointOptimizationExclusionOptions) -> dict:
     out: dict = {}
     import capo_geo_routes.types.country_code_list
 
-    out["Countries"] = capo_geo_routes.types.country_code_list.serialize_json(
+    out["Countries"] = capo_geo_routes.types.country_code_list._serialize_json(
         value["countries"]
     )
     return out
 
 
-def redact_sensitive(value: WaypointOptimizationExclusionOptions) -> dict[str, Any]:
+def _redact_sensitive(value: WaypointOptimizationExclusionOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "countries" in value:
         import capo_geo_routes.types.country_code_list
 
-        out["countries"] = capo_geo_routes.types.country_code_list.redact_sensitive(
+        out["countries"] = capo_geo_routes.types.country_code_list._redact_sensitive(
             value["countries"]
         )
     return out

@@ -25,7 +25,7 @@ class GetMLTransformsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetMLTransformsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetMLTransformsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -35,14 +35,14 @@ def serialize_aws_json_1_1(value: GetMLTransformsRequest) -> dict:
         import capo_glue.types.transform_filter_criteria
 
         out["Filter"] = (
-            capo_glue.types.transform_filter_criteria.serialize_aws_json_1_1(
+            capo_glue.types.transform_filter_criteria._serialize_aws_json_1_1(
                 value["filter"]
             )
         )
     if "sort" in value:
         import capo_glue.types.transform_sort_criteria
 
-        out["Sort"] = capo_glue.types.transform_sort_criteria.serialize_aws_json_1_1(
+        out["Sort"] = capo_glue.types.transform_sort_criteria._serialize_aws_json_1_1(
             value["sort"]
         )
     return out

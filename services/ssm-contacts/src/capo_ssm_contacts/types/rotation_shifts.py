@@ -9,7 +9,7 @@ RotationShifts: TypeAlias = list["capo_ssm_contacts.types.rotation_shift.Rotatio
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RotationShifts:
+def _deserialize_aws_json_1_1(data: list) -> RotationShifts:
     import capo_ssm_contacts.types.rotation_shift
 
     out: RotationShifts = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> RotationShifts:
         if item is None:
             continue
         out.append(
-            capo_ssm_contacts.types.rotation_shift.deserialize_aws_json_1_1(item)
+            capo_ssm_contacts.types.rotation_shift._deserialize_aws_json_1_1(item)
         )
     return out

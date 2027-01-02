@@ -11,7 +11,7 @@ class GetMatchIdOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMatchIdOutput:
+def _deserialize_json(data: dict) -> GetMatchIdOutput:
     out: GetMatchIdOutput = {}  # type: ignore[typeddict-item]
     if data.get("matchId") is not None:
         out["match_id"] = data["matchId"]

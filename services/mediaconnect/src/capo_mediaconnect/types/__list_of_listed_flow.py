@@ -9,12 +9,12 @@ __listOfListedFlow: TypeAlias = list["capo_mediaconnect.types.listed_flow.Listed
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfListedFlow:
+def _deserialize_json(data: list) -> __listOfListedFlow:
     import capo_mediaconnect.types.listed_flow
 
     out: __listOfListedFlow = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediaconnect.types.listed_flow.deserialize_json(item))
+        out.append(capo_mediaconnect.types.listed_flow._deserialize_json(item))
     return out

@@ -19,6 +19,6 @@ class DeleteWhatsAppMessageMediaInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteWhatsAppMessageMediaInput) -> dict:
+def _serialize_json(value: DeleteWhatsAppMessageMediaInput) -> dict:
     out: dict = {}
     return out

@@ -22,7 +22,7 @@ class ValidateCloudConnectorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ValidateCloudConnectorRequest) -> dict:
+def _serialize_aws_json_1_1(value: ValidateCloudConnectorRequest) -> dict:
     out: dict = {}
     out["CloudConnectorId"] = value["cloud_connector_id"]
     if "max_results" in value:

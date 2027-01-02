@@ -19,7 +19,7 @@ class IdentityCenterDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IdentityCenterDetails:
+def _deserialize_json(data: dict) -> IdentityCenterDetails:
     out: IdentityCenterDetails = {}  # type: ignore[typeddict-item]
     if data.get("instanceArn") is not None:
         out["instance_arn"] = data["instanceArn"]

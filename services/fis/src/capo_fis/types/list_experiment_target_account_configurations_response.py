@@ -19,13 +19,13 @@ class ListExperimentTargetAccountConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListExperimentTargetAccountConfigurationsResponse:
+def _deserialize_json(data: dict) -> ListExperimentTargetAccountConfigurationsResponse:
     out: ListExperimentTargetAccountConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("targetAccountConfigurations") is not None:
         import capo_fis.types.experiment_target_account_configuration_list
 
         out["target_account_configurations"] = (
-            capo_fis.types.experiment_target_account_configuration_list.deserialize_json(
+            capo_fis.types.experiment_target_account_configuration_list._deserialize_json(
                 data["targetAccountConfigurations"]
             )
         )

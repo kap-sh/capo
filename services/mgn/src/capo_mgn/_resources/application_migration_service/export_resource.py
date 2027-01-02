@@ -82,16 +82,16 @@ class ExportResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.start_export_request
 
-            return capo_mgn.types.start_export_request.redact_sensitive(input_)
+            return capo_mgn.types.start_export_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_mgn.types.start_export_response.StartExportResponse",
         ) -> dict[str, Any]:
             import capo_mgn.types.start_export_response
 
-            return capo_mgn.types.start_export_response.redact_sensitive(output)
+            return capo_mgn.types.start_export_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartExport", redact_input=_redact_input, redact_output=_redact_output
@@ -154,9 +154,9 @@ class ExportResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.list_exports_response
 
-            return capo_mgn.types.list_exports_response.redact_sensitive(output)
+            return capo_mgn.types.list_exports_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListExports", redact_output=_redact_output),
         )
@@ -211,7 +211,7 @@ class ExportResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListExportErrors")
         )
         input_: capo_mgn.types.list_export_errors_request.ListExportErrorsRequest = {
@@ -279,16 +279,16 @@ class AsyncExportResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.start_export_request
 
-            return capo_mgn.types.start_export_request.redact_sensitive(input_)
+            return capo_mgn.types.start_export_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_mgn.types.start_export_response.StartExportResponse",
         ) -> dict[str, Any]:
             import capo_mgn.types.start_export_response
 
-            return capo_mgn.types.start_export_response.redact_sensitive(output)
+            return capo_mgn.types.start_export_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartExport", redact_input=_redact_input, redact_output=_redact_output
@@ -352,9 +352,9 @@ class AsyncExportResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.list_exports_response
 
-            return capo_mgn.types.list_exports_response.redact_sensitive(output)
+            return capo_mgn.types.list_exports_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListExports", redact_output=_redact_output),
         )
@@ -410,7 +410,7 @@ class AsyncExportResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListExportErrors")
         )
         input_: capo_mgn.types.list_export_errors_request.ListExportErrorsRequest = {

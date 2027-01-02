@@ -12,9 +12,9 @@ SeverityLabel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SeverityLabel) -> str:
+def _serialize_json(value: SeverityLabel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SeverityLabel:
+def _deserialize_json(data: str) -> SeverityLabel:
     return cast(SeverityLabel, data)

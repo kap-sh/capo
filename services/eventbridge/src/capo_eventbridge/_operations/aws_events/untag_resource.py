@@ -34,19 +34,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConcurrentModificationException":
-            raise capo_eventbridge.errors.concurrent_modification_exception.ConcurrentModificationException.from_aws_json_1_1(
+            raise capo_eventbridge.errors.concurrent_modification_exception.ConcurrentModificationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalException":
-            raise capo_eventbridge.errors.internal_exception.InternalException.from_aws_json_1_1(
+            raise capo_eventbridge.errors.internal_exception.InternalException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ManagedRuleException":
-            raise capo_eventbridge.errors.managed_rule_exception.ManagedRuleException.from_aws_json_1_1(
+            raise capo_eventbridge.errors.managed_rule_exception.ManagedRuleException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_eventbridge.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_eventbridge.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -121,7 +121,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSEvents.UntagResource"
     body: bytes | None = json.dumps(
-        capo_eventbridge.types.untag_resource_request.serialize_aws_json_1_1(input_),
+        capo_eventbridge.types.untag_resource_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

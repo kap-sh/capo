@@ -9,21 +9,21 @@ Rules: TypeAlias = list["capo_device_farm.types.rule.Rule"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Rules) -> list:
+def _serialize_aws_json_1_1(value: Rules) -> list:
     import capo_device_farm.types.rule
 
     out: list = []
     for item in value:
-        out.append(capo_device_farm.types.rule.serialize_aws_json_1_1(item))
+        out.append(capo_device_farm.types.rule._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> Rules:
+def _deserialize_aws_json_1_1(data: list) -> Rules:
     import capo_device_farm.types.rule
 
     out: Rules = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_device_farm.types.rule.deserialize_aws_json_1_1(item))
+        out.append(capo_device_farm.types.rule._deserialize_aws_json_1_1(item))
     return out

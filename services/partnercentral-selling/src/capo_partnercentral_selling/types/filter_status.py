@@ -11,13 +11,13 @@ FilterStatus: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FilterStatus) -> list:
+def _serialize_aws_json_1_0(value: FilterStatus) -> list:
     import capo_partnercentral_selling.types.solution_status
 
     out: list = []
     for item in value:
         out.append(
-            capo_partnercentral_selling.types.solution_status.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.solution_status._serialize_aws_json_1_0(
                 item
             )
         )

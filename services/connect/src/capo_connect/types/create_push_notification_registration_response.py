@@ -14,7 +14,7 @@ class CreatePushNotificationRegistrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreatePushNotificationRegistrationResponse:
+def _deserialize_json(data: dict) -> CreatePushNotificationRegistrationResponse:
     out: CreatePushNotificationRegistrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("RegistrationId") is not None:
         out["registration_id"] = data["RegistrationId"]

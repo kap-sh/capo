@@ -9,7 +9,7 @@ class SendMessageJsonDelta(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SendMessageJsonDelta:
+def _deserialize_json(data: dict) -> SendMessageJsonDelta:
     out: SendMessageJsonDelta = {}  # type: ignore[typeddict-item]
     if data.get("partialJson") is not None:
         out["partial_json"] = data["partialJson"]

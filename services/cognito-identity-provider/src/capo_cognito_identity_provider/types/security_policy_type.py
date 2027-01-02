@@ -10,9 +10,9 @@ SecurityPolicyType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SecurityPolicyType) -> str:
+def _serialize_aws_json_1_1(value: SecurityPolicyType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SecurityPolicyType:
+def _deserialize_aws_json_1_1(data: str) -> SecurityPolicyType:
     return cast(SecurityPolicyType, data)

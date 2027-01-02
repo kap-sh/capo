@@ -14,6 +14,6 @@ class DescribeQuickSightQSearchConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeQuickSightQSearchConfigurationRequest) -> dict:
+def _serialize_json(value: DescribeQuickSightQSearchConfigurationRequest) -> dict:
     out: dict = {}
     return out

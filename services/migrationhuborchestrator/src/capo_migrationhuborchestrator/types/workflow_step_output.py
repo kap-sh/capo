@@ -26,7 +26,7 @@ class WorkflowStepOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkflowStepOutput) -> dict:
+def _serialize_json(value: WorkflowStepOutput) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -38,14 +38,14 @@ def serialize_json(value: WorkflowStepOutput) -> dict:
         import capo_migrationhuborchestrator.types.workflow_step_output_union
 
         out["value"] = (
-            capo_migrationhuborchestrator.types.workflow_step_output_union.serialize_json(
+            capo_migrationhuborchestrator.types.workflow_step_output_union._serialize_json(
                 value["value"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> WorkflowStepOutput:
+def _deserialize_json(data: dict) -> WorkflowStepOutput:
     out: WorkflowStepOutput = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> WorkflowStepOutput:
         import capo_migrationhuborchestrator.types.workflow_step_output_union
 
         out["value"] = (
-            capo_migrationhuborchestrator.types.workflow_step_output_union.deserialize_json(
+            capo_migrationhuborchestrator.types.workflow_step_output_union._deserialize_json(
                 data["value"]
             )
         )

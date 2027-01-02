@@ -70,25 +70,27 @@ class ConverseStreamRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConverseStreamRequest) -> dict:
+def _serialize_json(value: ConverseStreamRequest) -> dict:
     out: dict = {}
     if "messages" in value:
         import capo_bedrock_runtime.types.messages
 
-        out["messages"] = capo_bedrock_runtime.types.messages.serialize_json(
+        out["messages"] = capo_bedrock_runtime.types.messages._serialize_json(
             value["messages"]
         )
     if "system" in value:
         import capo_bedrock_runtime.types.system_content_blocks
 
-        out["system"] = capo_bedrock_runtime.types.system_content_blocks.serialize_json(
-            value["system"]
+        out["system"] = (
+            capo_bedrock_runtime.types.system_content_blocks._serialize_json(
+                value["system"]
+            )
         )
     if "inference_config" in value:
         import capo_bedrock_runtime.types.inference_configuration
 
         out["inferenceConfig"] = (
-            capo_bedrock_runtime.types.inference_configuration.serialize_json(
+            capo_bedrock_runtime.types.inference_configuration._serialize_json(
                 value["inference_config"]
             )
         )
@@ -96,7 +98,7 @@ def serialize_json(value: ConverseStreamRequest) -> dict:
         import capo_bedrock_runtime.types.tool_configuration
 
         out["toolConfig"] = (
-            capo_bedrock_runtime.types.tool_configuration.serialize_json(
+            capo_bedrock_runtime.types.tool_configuration._serialize_json(
                 value["tool_config"]
             )
         )
@@ -104,7 +106,7 @@ def serialize_json(value: ConverseStreamRequest) -> dict:
         import capo_bedrock_runtime.types.guardrail_stream_configuration
 
         out["guardrailConfig"] = (
-            capo_bedrock_runtime.types.guardrail_stream_configuration.serialize_json(
+            capo_bedrock_runtime.types.guardrail_stream_configuration._serialize_json(
                 value["guardrail_config"]
             )
         )
@@ -116,7 +118,7 @@ def serialize_json(value: ConverseStreamRequest) -> dict:
         import capo_bedrock_runtime.types.prompt_variable_map
 
         out["promptVariables"] = (
-            capo_bedrock_runtime.types.prompt_variable_map.serialize_json(
+            capo_bedrock_runtime.types.prompt_variable_map._serialize_json(
                 value["prompt_variables"]
             )
         )
@@ -124,7 +126,7 @@ def serialize_json(value: ConverseStreamRequest) -> dict:
         import capo_bedrock_runtime.types.additional_model_response_field_paths
 
         out["additionalModelResponseFieldPaths"] = (
-            capo_bedrock_runtime.types.additional_model_response_field_paths.serialize_json(
+            capo_bedrock_runtime.types.additional_model_response_field_paths._serialize_json(
                 value["additional_model_response_field_paths"]
             )
         )
@@ -132,7 +134,7 @@ def serialize_json(value: ConverseStreamRequest) -> dict:
         import capo_bedrock_runtime.types.request_metadata
 
         out["requestMetadata"] = (
-            capo_bedrock_runtime.types.request_metadata.serialize_json(
+            capo_bedrock_runtime.types.request_metadata._serialize_json(
                 value["request_metadata"]
             )
         )
@@ -140,38 +142,38 @@ def serialize_json(value: ConverseStreamRequest) -> dict:
         import capo_bedrock_runtime.types.performance_configuration
 
         out["performanceConfig"] = (
-            capo_bedrock_runtime.types.performance_configuration.serialize_json(
+            capo_bedrock_runtime.types.performance_configuration._serialize_json(
                 value["performance_config"]
             )
         )
     if "service_tier" in value:
         import capo_bedrock_runtime.types.service_tier
 
-        out["serviceTier"] = capo_bedrock_runtime.types.service_tier.serialize_json(
+        out["serviceTier"] = capo_bedrock_runtime.types.service_tier._serialize_json(
             value["service_tier"]
         )
     if "output_config" in value:
         import capo_bedrock_runtime.types.output_config
 
-        out["outputConfig"] = capo_bedrock_runtime.types.output_config.serialize_json(
+        out["outputConfig"] = capo_bedrock_runtime.types.output_config._serialize_json(
             value["output_config"]
         )
     return out
 
 
-def redact_sensitive(value: ConverseStreamRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ConverseStreamRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "messages" in value:
         import capo_bedrock_runtime.types.messages
 
-        out["messages"] = capo_bedrock_runtime.types.messages.redact_sensitive(
+        out["messages"] = capo_bedrock_runtime.types.messages._redact_sensitive(
             value["messages"]
         )
     if "system" in value:
         import capo_bedrock_runtime.types.system_content_blocks
 
         out["system"] = (
-            capo_bedrock_runtime.types.system_content_blocks.redact_sensitive(
+            capo_bedrock_runtime.types.system_content_blocks._redact_sensitive(
                 value["system"]
             )
         )
@@ -183,7 +185,7 @@ def redact_sensitive(value: ConverseStreamRequest) -> dict[str, Any]:
         import capo_bedrock_runtime.types.output_config
 
         out["output_config"] = (
-            capo_bedrock_runtime.types.output_config.redact_sensitive(
+            capo_bedrock_runtime.types.output_config._redact_sensitive(
                 value["output_config"]
             )
         )

@@ -14,7 +14,7 @@ class GetViewRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetViewRequest) -> dict:
+def _serialize_cbor(value: GetViewRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     return out

@@ -35,7 +35,7 @@ class AmiConfigurationState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AmiConfigurationState:
+def _deserialize_json(data: dict) -> AmiConfigurationState:
     out: AmiConfigurationState = {}  # type: ignore[typeddict-item]
     if data.get("lastLaunchedWithin") is not None:
         out["last_launched_within"] = data["lastLaunchedWithin"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> AmiConfigurationState:
         import capo_inspector2.types.ami_scan_mode_configuration
 
         out["scan_mode_configuration"] = (
-            capo_inspector2.types.ami_scan_mode_configuration.deserialize_json(
+            capo_inspector2.types.ami_scan_mode_configuration._deserialize_json(
                 data["scanModeConfiguration"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> AmiConfigurationState:
     if data.get("updatedAt") is not None:
         import capo_inspector2.types.date_time_timestamp
 
-        out["updated_at"] = capo_inspector2.types.date_time_timestamp.deserialize_json(
+        out["updated_at"] = capo_inspector2.types.date_time_timestamp._deserialize_json(
             data["updatedAt"]
         )
     return out

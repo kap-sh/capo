@@ -14,13 +14,13 @@ class ProtectedJobResultConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProtectedJobResultConfigurationOutput:
+def _deserialize_json(data: dict) -> ProtectedJobResultConfigurationOutput:
     out: ProtectedJobResultConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("outputConfiguration") is not None:
         import capo_cleanrooms.types.protected_job_output_configuration_output
 
         out["output_configuration"] = (
-            capo_cleanrooms.types.protected_job_output_configuration_output.deserialize_json(
+            capo_cleanrooms.types.protected_job_output_configuration_output._deserialize_json(
                 data["outputConfiguration"]
             )
         )

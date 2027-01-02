@@ -10,9 +10,9 @@ UncompressedSlowPal: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UncompressedSlowPal) -> str:
+def _serialize_json(value: UncompressedSlowPal) -> str:
     return value
 
 
-def deserialize_json(data: str) -> UncompressedSlowPal:
+def _deserialize_json(data: str) -> UncompressedSlowPal:
     return cast(UncompressedSlowPal, data)

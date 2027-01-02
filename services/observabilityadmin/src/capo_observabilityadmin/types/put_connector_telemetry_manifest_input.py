@@ -24,12 +24,12 @@ class PutConnectorTelemetryManifestInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutConnectorTelemetryManifestInput) -> dict:
+def _serialize_json(value: PutConnectorTelemetryManifestInput) -> dict:
     out: dict = {}
     out["ConnectorIdentifier"] = value["connector_identifier"]
     import capo_observabilityadmin.types.telemetry_manifest
 
-    out["Manifest"] = capo_observabilityadmin.types.telemetry_manifest.serialize_json(
+    out["Manifest"] = capo_observabilityadmin.types.telemetry_manifest._serialize_json(
         value["manifest"]
     )
     if "expected_version" in value:
@@ -39,7 +39,7 @@ def serialize_json(value: PutConnectorTelemetryManifestInput) -> dict:
     return out
 
 
-def redact_sensitive(value: PutConnectorTelemetryManifestInput) -> dict[str, Any]:
+def _redact_sensitive(value: PutConnectorTelemetryManifestInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_token" in value:
         out["client_token"] = "*** Sensitive Data Redacted ***"

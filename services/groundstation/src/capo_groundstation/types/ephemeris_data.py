@@ -34,7 +34,7 @@ EphemerisData: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EphemerisData) -> dict:
+def _serialize_json(value: EphemerisData) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EphemerisData: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,19 +43,19 @@ def serialize_json(value: EphemerisData) -> dict:
         import capo_groundstation.types.tle_ephemeris
 
         return {
-            "tle": capo_groundstation.types.tle_ephemeris.serialize_json(value["tle"])
+            "tle": capo_groundstation.types.tle_ephemeris._serialize_json(value["tle"])
         }
     elif "oem" in value:
         import capo_groundstation.types.oem_ephemeris
 
         return {
-            "oem": capo_groundstation.types.oem_ephemeris.serialize_json(value["oem"])
+            "oem": capo_groundstation.types.oem_ephemeris._serialize_json(value["oem"])
         }
     elif "azEl" in value:
         import capo_groundstation.types.az_el_ephemeris
 
         return {
-            "azEl": capo_groundstation.types.az_el_ephemeris.serialize_json(
+            "azEl": capo_groundstation.types.az_el_ephemeris._serialize_json(
                 value["azEl"]
             )
         }

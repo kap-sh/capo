@@ -16,7 +16,7 @@ class DeleteStudioLifecycleConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteStudioLifecycleConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteStudioLifecycleConfigRequest) -> dict:
     out: dict = {}
     if "studio_lifecycle_config_name" in value:
         out["StudioLifecycleConfigName"] = value["studio_lifecycle_config_name"]

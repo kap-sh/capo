@@ -13,7 +13,7 @@ class HarnessSummarizationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessSummarizationConfiguration) -> dict:
+def _serialize_json(value: HarnessSummarizationConfiguration) -> dict:
     out: dict = {}
     if "summary_ratio" in value:
         out["summaryRatio"] = (
@@ -32,7 +32,7 @@ def serialize_json(value: HarnessSummarizationConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HarnessSummarizationConfiguration:
+def _deserialize_json(data: dict) -> HarnessSummarizationConfiguration:
     out: HarnessSummarizationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("summaryRatio") is not None:
         out["summary_ratio"] = float(data["summaryRatio"])

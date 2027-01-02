@@ -23,7 +23,7 @@ class UpdateDependencyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDependencyRequest) -> dict:
+def _serialize_json(value: UpdateDependencyRequest) -> dict:
     out: dict = {}
     out["serviceArn"] = value["service_arn"]
     out["dependencyId"] = value["dependency_id"]
@@ -31,7 +31,7 @@ def serialize_json(value: UpdateDependencyRequest) -> dict:
         import capo_resiliencehubv2.types.dependency_criticality
 
         out["criticality"] = (
-            capo_resiliencehubv2.types.dependency_criticality.serialize_json(
+            capo_resiliencehubv2.types.dependency_criticality._serialize_json(
                 value["criticality"]
             )
         )

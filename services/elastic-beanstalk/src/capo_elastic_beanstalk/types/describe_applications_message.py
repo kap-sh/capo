@@ -16,13 +16,13 @@ class DescribeApplicationsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeApplicationsMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "application_names" in value:
         import capo_elastic_beanstalk.types.application_names_list
 
-        capo_elastic_beanstalk.types.application_names_list.serialize_query(
+        capo_elastic_beanstalk.types.application_names_list._serialize_query(
             value["application_names"], pairs, f"{key_prefix}ApplicationNames"
         )

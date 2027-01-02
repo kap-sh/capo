@@ -20,7 +20,7 @@ class IoTJobRateIncreaseCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IoTJobRateIncreaseCriteria) -> dict:
+def _serialize_json(value: IoTJobRateIncreaseCriteria) -> dict:
     out: dict = {}
     if "number_of_notified_things" in value:
         out["numberOfNotifiedThings"] = value["number_of_notified_things"]
@@ -29,7 +29,7 @@ def serialize_json(value: IoTJobRateIncreaseCriteria) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IoTJobRateIncreaseCriteria:
+def _deserialize_json(data: dict) -> IoTJobRateIncreaseCriteria:
     out: IoTJobRateIncreaseCriteria = {}  # type: ignore[typeddict-item]
     if data.get("numberOfNotifiedThings") is not None:
         out["number_of_notified_things"] = data["numberOfNotifiedThings"]

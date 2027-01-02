@@ -27,7 +27,7 @@ class GetWebFunctionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetWebFunctionResponse:
+def _deserialize_json(data: dict) -> GetWebFunctionResponse:
     out: GetWebFunctionResponse = {}  # type: ignore[typeddict-item]
     if data.get("functionName") is not None:
         out["function_name"] = data["functionName"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> GetWebFunctionResponse:
     if data.get("state") is not None:
         import capo_lambda_web.types.function_state
 
-        out["state"] = capo_lambda_web.types.function_state.deserialize_json(
+        out["state"] = capo_lambda_web.types.function_state._deserialize_json(
             data["state"]
         )
     else:
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> GetWebFunctionResponse:
     if data.get("createdAt") is not None:
         import capo_lambda_web.types.date_time
 
-        out["created_at"] = capo_lambda_web.types.date_time.deserialize_json(
+        out["created_at"] = capo_lambda_web.types.date_time._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> GetWebFunctionResponse:
     if data.get("updatedAt") is not None:
         import capo_lambda_web.types.date_time
 
-        out["updated_at"] = capo_lambda_web.types.date_time.deserialize_json(
+        out["updated_at"] = capo_lambda_web.types.date_time._deserialize_json(
             data["updatedAt"]
         )
     else:

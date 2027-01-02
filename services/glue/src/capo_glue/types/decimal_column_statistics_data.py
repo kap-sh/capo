@@ -21,18 +21,18 @@ class DecimalColumnStatisticsData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DecimalColumnStatisticsData) -> dict:
+def _serialize_aws_json_1_1(value: DecimalColumnStatisticsData) -> dict:
     out: dict = {}
     if "minimum_value" in value:
         import capo_glue.types.decimal_number
 
-        out["MinimumValue"] = capo_glue.types.decimal_number.serialize_aws_json_1_1(
+        out["MinimumValue"] = capo_glue.types.decimal_number._serialize_aws_json_1_1(
             value["minimum_value"]
         )
     if "maximum_value" in value:
         import capo_glue.types.decimal_number
 
-        out["MaximumValue"] = capo_glue.types.decimal_number.serialize_aws_json_1_1(
+        out["MaximumValue"] = capo_glue.types.decimal_number._serialize_aws_json_1_1(
             value["maximum_value"]
         )
     out["NumberOfNulls"] = value.get("number_of_nulls", 0)
@@ -40,18 +40,18 @@ def serialize_aws_json_1_1(value: DecimalColumnStatisticsData) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DecimalColumnStatisticsData:
+def _deserialize_aws_json_1_1(data: dict) -> DecimalColumnStatisticsData:
     out: DecimalColumnStatisticsData = {}  # type: ignore[typeddict-item]
     if data.get("MinimumValue") is not None:
         import capo_glue.types.decimal_number
 
-        out["minimum_value"] = capo_glue.types.decimal_number.deserialize_aws_json_1_1(
+        out["minimum_value"] = capo_glue.types.decimal_number._deserialize_aws_json_1_1(
             data["MinimumValue"]
         )
     if data.get("MaximumValue") is not None:
         import capo_glue.types.decimal_number
 
-        out["maximum_value"] = capo_glue.types.decimal_number.deserialize_aws_json_1_1(
+        out["maximum_value"] = capo_glue.types.decimal_number._deserialize_aws_json_1_1(
             data["MaximumValue"]
         )
     if data.get("NumberOfNulls") is not None:

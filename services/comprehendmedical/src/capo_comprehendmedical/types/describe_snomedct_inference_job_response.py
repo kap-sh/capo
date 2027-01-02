@@ -15,13 +15,13 @@ class DescribeSNOMEDCTInferenceJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeSNOMEDCTInferenceJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeSNOMEDCTInferenceJobResponse:
     out: DescribeSNOMEDCTInferenceJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("ComprehendMedicalAsyncJobProperties") is not None:
         import capo_comprehendmedical.types.comprehend_medical_async_job_properties
 
         out["comprehend_medical_async_job_properties"] = (
-            capo_comprehendmedical.types.comprehend_medical_async_job_properties.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.comprehend_medical_async_job_properties._deserialize_aws_json_1_1(
                 data["ComprehendMedicalAsyncJobProperties"]
             )
         )
@@ -29,13 +29,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSNOMEDCTInferenceJobResponse
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeSNOMEDCTInferenceJobResponse:
+def _deserialize_cbor(data: dict) -> DescribeSNOMEDCTInferenceJobResponse:
     out: DescribeSNOMEDCTInferenceJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("ComprehendMedicalAsyncJobProperties") is not None:
         import capo_comprehendmedical.types.comprehend_medical_async_job_properties
 
         out["comprehend_medical_async_job_properties"] = (
-            capo_comprehendmedical.types.comprehend_medical_async_job_properties.deserialize_cbor(
+            capo_comprehendmedical.types.comprehend_medical_async_job_properties._deserialize_cbor(
                 data["ComprehendMedicalAsyncJobProperties"]
             )
         )

@@ -32,13 +32,13 @@ class UpdateDataProtectionSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDataProtectionSettingsRequest) -> dict:
+def _serialize_json(value: UpdateDataProtectionSettingsRequest) -> dict:
     out: dict = {}
     if "inline_redaction_configuration" in value:
         import capo_workspaces_web.types.inline_redaction_configuration
 
         out["inlineRedactionConfiguration"] = (
-            capo_workspaces_web.types.inline_redaction_configuration.serialize_json(
+            capo_workspaces_web.types.inline_redaction_configuration._serialize_json(
                 value["inline_redaction_configuration"]
             )
         )
@@ -51,13 +51,13 @@ def serialize_json(value: UpdateDataProtectionSettingsRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateDataProtectionSettingsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateDataProtectionSettingsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inline_redaction_configuration" in value:
         import capo_workspaces_web.types.inline_redaction_configuration
 
         out["inline_redaction_configuration"] = (
-            capo_workspaces_web.types.inline_redaction_configuration.redact_sensitive(
+            capo_workspaces_web.types.inline_redaction_configuration._redact_sensitive(
                 value["inline_redaction_configuration"]
             )
         )

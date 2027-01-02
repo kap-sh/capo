@@ -22,13 +22,13 @@ class DescribeFleetAttributesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeFleetAttributesInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeFleetAttributesInput) -> dict:
     out: dict = {}
     if "fleet_ids" in value:
         import capo_gamelift.types.fleet_id_or_arn_list
 
         out["FleetIds"] = (
-            capo_gamelift.types.fleet_id_or_arn_list.serialize_aws_json_1_1(
+            capo_gamelift.types.fleet_id_or_arn_list._serialize_aws_json_1_1(
                 value["fleet_ids"]
             )
         )
@@ -40,12 +40,12 @@ def serialize_aws_json_1_1(value: DescribeFleetAttributesInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeFleetAttributesInput) -> dict:
+def _serialize_cbor(value: DescribeFleetAttributesInput) -> dict:
     out: dict = {}
     if "fleet_ids" in value:
         import capo_gamelift.types.fleet_id_or_arn_list
 
-        out["FleetIds"] = capo_gamelift.types.fleet_id_or_arn_list.serialize_cbor(
+        out["FleetIds"] = capo_gamelift.types.fleet_id_or_arn_list._serialize_cbor(
             value["fleet_ids"]
         )
     if "limit" in value:

@@ -11,12 +11,12 @@ ListOfGatewayResponse: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListOfGatewayResponse:
+def _deserialize_json(data: list) -> ListOfGatewayResponse:
     import capo_api_gateway.types.gateway_response
 
     out: ListOfGatewayResponse = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_api_gateway.types.gateway_response.deserialize_json(item))
+        out.append(capo_api_gateway.types.gateway_response._deserialize_json(item))
     return out

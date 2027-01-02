@@ -6,9 +6,9 @@ BackupType: TypeAlias = Literal["CONTINUOUS",]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BackupType) -> str:
+def _serialize_aws_json_1_0(value: BackupType) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> BackupType:
+def _deserialize_aws_json_1_0(data: str) -> BackupType:
     return cast(BackupType, data)

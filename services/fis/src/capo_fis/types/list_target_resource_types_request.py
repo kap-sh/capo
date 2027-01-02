@@ -19,6 +19,6 @@ class ListTargetResourceTypesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTargetResourceTypesRequest) -> dict:
+def _serialize_json(value: ListTargetResourceTypesRequest) -> dict:
     out: dict = {}
     return out

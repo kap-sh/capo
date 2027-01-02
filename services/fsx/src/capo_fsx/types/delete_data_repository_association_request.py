@@ -25,7 +25,7 @@ class DeleteDataRepositoryAssociationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteDataRepositoryAssociationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteDataRepositoryAssociationRequest) -> dict:
     out: dict = {}
     if "association_id" in value:
         out["AssociationId"] = value["association_id"]

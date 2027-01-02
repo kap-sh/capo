@@ -17,11 +17,11 @@ class ExportDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportDestination) -> dict:
+def _serialize_json(value: ExportDestination) -> dict:
     out: dict = {}
     import capo_sesv2.types.data_format
 
-    out["DataFormat"] = capo_sesv2.types.data_format.serialize_json(
+    out["DataFormat"] = capo_sesv2.types.data_format._serialize_json(
         value["data_format"]
     )
     if "s3_url" in value:
@@ -29,12 +29,12 @@ def serialize_json(value: ExportDestination) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ExportDestination:
+def _deserialize_json(data: dict) -> ExportDestination:
     out: ExportDestination = {}  # type: ignore[typeddict-item]
     if data.get("DataFormat") is not None:
         import capo_sesv2.types.data_format
 
-        out["data_format"] = capo_sesv2.types.data_format.deserialize_json(
+        out["data_format"] = capo_sesv2.types.data_format._deserialize_json(
             data["DataFormat"]
         )
     else:

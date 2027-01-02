@@ -20,15 +20,15 @@ class ValidateSolFunctionPackageContentInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidateSolFunctionPackageContentInput) -> dict:
+def _serialize_json(value: ValidateSolFunctionPackageContentInput) -> dict:
     out: dict = {}
     import capo_tnb.types.sensitive_blob
 
-    out["file"] = capo_tnb.types.sensitive_blob.serialize_json(value["file"])
+    out["file"] = capo_tnb.types.sensitive_blob._serialize_json(value["file"])
     return out
 
 
-def redact_sensitive(value: ValidateSolFunctionPackageContentInput) -> dict[str, Any]:
+def _redact_sensitive(value: ValidateSolFunctionPackageContentInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "file" in value:
         out["file"] = "*** Sensitive Data Redacted ***"

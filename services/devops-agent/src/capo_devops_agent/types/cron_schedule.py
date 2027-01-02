@@ -14,13 +14,13 @@ class CronSchedule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CronSchedule) -> dict:
+def _serialize_json(value: CronSchedule) -> dict:
     out: dict = {}
     out["expression"] = value["expression"]
     return out
 
 
-def deserialize_json(data: dict) -> CronSchedule:
+def _deserialize_json(data: dict) -> CronSchedule:
     out: CronSchedule = {}  # type: ignore[typeddict-item]
     if data.get("expression") is not None:
         out["expression"] = data["expression"]

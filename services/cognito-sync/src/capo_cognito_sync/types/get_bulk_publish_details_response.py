@@ -29,21 +29,21 @@ class GetBulkPublishDetailsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBulkPublishDetailsResponse:
+def _deserialize_json(data: dict) -> GetBulkPublishDetailsResponse:
     out: GetBulkPublishDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityPoolId") is not None:
         out["identity_pool_id"] = data["IdentityPoolId"]
     if data.get("BulkPublishStartTime") is not None:
         import capo_cognito_sync.types.date
 
-        out["bulk_publish_start_time"] = capo_cognito_sync.types.date.deserialize_json(
+        out["bulk_publish_start_time"] = capo_cognito_sync.types.date._deserialize_json(
             data["BulkPublishStartTime"]
         )
     if data.get("BulkPublishCompleteTime") is not None:
         import capo_cognito_sync.types.date
 
         out["bulk_publish_complete_time"] = (
-            capo_cognito_sync.types.date.deserialize_json(
+            capo_cognito_sync.types.date._deserialize_json(
                 data["BulkPublishCompleteTime"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> GetBulkPublishDetailsResponse:
         import capo_cognito_sync.types.bulk_publish_status
 
         out["bulk_publish_status"] = (
-            capo_cognito_sync.types.bulk_publish_status.deserialize_json(
+            capo_cognito_sync.types.bulk_publish_status._deserialize_json(
                 data["BulkPublishStatus"]
             )
         )

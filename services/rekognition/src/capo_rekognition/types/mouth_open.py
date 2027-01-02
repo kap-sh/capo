@@ -17,7 +17,7 @@ class MouthOpen(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MouthOpen:
+def _deserialize_aws_json_1_1(data: dict) -> MouthOpen:
     out: MouthOpen = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]

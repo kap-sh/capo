@@ -27,45 +27,45 @@ class AttributeTypesSelector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeTypesSelector) -> dict:
+def _serialize_json(value: AttributeTypesSelector) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.attribute_matching_model
 
     out["AttributeMatchingModel"] = (
-        capo_customer_profiles.types.attribute_matching_model.serialize_json(
+        capo_customer_profiles.types.attribute_matching_model._serialize_json(
             value["attribute_matching_model"]
         )
     )
     if "address" in value:
         import capo_customer_profiles.types.address_list
 
-        out["Address"] = capo_customer_profiles.types.address_list.serialize_json(
+        out["Address"] = capo_customer_profiles.types.address_list._serialize_json(
             value["address"]
         )
     if "phone_number" in value:
         import capo_customer_profiles.types.phone_number_list
 
         out["PhoneNumber"] = (
-            capo_customer_profiles.types.phone_number_list.serialize_json(
+            capo_customer_profiles.types.phone_number_list._serialize_json(
                 value["phone_number"]
             )
         )
     if "email_address" in value:
         import capo_customer_profiles.types.email_list
 
-        out["EmailAddress"] = capo_customer_profiles.types.email_list.serialize_json(
+        out["EmailAddress"] = capo_customer_profiles.types.email_list._serialize_json(
             value["email_address"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AttributeTypesSelector:
+def _deserialize_json(data: dict) -> AttributeTypesSelector:
     out: AttributeTypesSelector = {}  # type: ignore[typeddict-item]
     if data.get("AttributeMatchingModel") is not None:
         import capo_customer_profiles.types.attribute_matching_model
 
         out["attribute_matching_model"] = (
-            capo_customer_profiles.types.attribute_matching_model.deserialize_json(
+            capo_customer_profiles.types.attribute_matching_model._deserialize_json(
                 data["AttributeMatchingModel"]
             )
         )
@@ -79,21 +79,23 @@ def deserialize_json(data: dict) -> AttributeTypesSelector:
     if data.get("Address") is not None:
         import capo_customer_profiles.types.address_list
 
-        out["address"] = capo_customer_profiles.types.address_list.deserialize_json(
+        out["address"] = capo_customer_profiles.types.address_list._deserialize_json(
             data["Address"]
         )
     if data.get("PhoneNumber") is not None:
         import capo_customer_profiles.types.phone_number_list
 
         out["phone_number"] = (
-            capo_customer_profiles.types.phone_number_list.deserialize_json(
+            capo_customer_profiles.types.phone_number_list._deserialize_json(
                 data["PhoneNumber"]
             )
         )
     if data.get("EmailAddress") is not None:
         import capo_customer_profiles.types.email_list
 
-        out["email_address"] = capo_customer_profiles.types.email_list.deserialize_json(
-            data["EmailAddress"]
+        out["email_address"] = (
+            capo_customer_profiles.types.email_list._deserialize_json(
+                data["EmailAddress"]
+            )
         )
     return out

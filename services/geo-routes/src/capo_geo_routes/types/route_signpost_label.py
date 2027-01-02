@@ -17,35 +17,35 @@ class RouteSignpostLabel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteSignpostLabel:
+def _deserialize_json(data: dict) -> RouteSignpostLabel:
     out: RouteSignpostLabel = {}  # type: ignore[typeddict-item]
     if data.get("RouteNumber") is not None:
         import capo_geo_routes.types.route_number
 
-        out["route_number"] = capo_geo_routes.types.route_number.deserialize_json(
+        out["route_number"] = capo_geo_routes.types.route_number._deserialize_json(
             data["RouteNumber"]
         )
     if data.get("Text") is not None:
         import capo_geo_routes.types.localized_string
 
-        out["text"] = capo_geo_routes.types.localized_string.deserialize_json(
+        out["text"] = capo_geo_routes.types.localized_string._deserialize_json(
             data["Text"]
         )
     return out
 
 
-def redact_sensitive(value: RouteSignpostLabel) -> dict[str, Any]:
+def _redact_sensitive(value: RouteSignpostLabel) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "route_number" in value:
         import capo_geo_routes.types.route_number
 
-        out["route_number"] = capo_geo_routes.types.route_number.redact_sensitive(
+        out["route_number"] = capo_geo_routes.types.route_number._redact_sensitive(
             value["route_number"]
         )
     if "text" in value:
         import capo_geo_routes.types.localized_string
 
-        out["text"] = capo_geo_routes.types.localized_string.redact_sensitive(
+        out["text"] = capo_geo_routes.types.localized_string._redact_sensitive(
             value["text"]
         )
     return out

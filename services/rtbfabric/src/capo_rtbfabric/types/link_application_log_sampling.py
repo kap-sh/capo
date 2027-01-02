@@ -11,7 +11,7 @@ class LinkApplicationLogSampling(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LinkApplicationLogSampling) -> dict:
+def _serialize_json(value: LinkApplicationLogSampling) -> dict:
     out: dict = {}
     out["errorLog"] = (
         "NaN"
@@ -34,7 +34,7 @@ def serialize_json(value: LinkApplicationLogSampling) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LinkApplicationLogSampling:
+def _deserialize_json(data: dict) -> LinkApplicationLogSampling:
     out: LinkApplicationLogSampling = {}  # type: ignore[typeddict-item]
     if data.get("errorLog") is not None:
         out["error_log"] = float(data["errorLog"])

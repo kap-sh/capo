@@ -11,7 +11,7 @@ EnvironmentTemplateVersionSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> EnvironmentTemplateVersionSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> EnvironmentTemplateVersionSummaryList:
     import capo_proton.types.environment_template_version_summary
 
     out: EnvironmentTemplateVersionSummaryList = []
@@ -19,17 +19,17 @@ def deserialize_aws_json_1_0(data: list) -> EnvironmentTemplateVersionSummaryLis
         if item is None:
             continue
         out.append(
-            capo_proton.types.environment_template_version_summary.deserialize_aws_json_1_0(
+            capo_proton.types.environment_template_version_summary._deserialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: EnvironmentTemplateVersionSummaryList) -> list[Any]:
+def _redact_sensitive(value: EnvironmentTemplateVersionSummaryList) -> list[Any]:
     import capo_proton.types.environment_template_version_summary
 
     return [
-        capo_proton.types.environment_template_version_summary.redact_sensitive(item)
+        capo_proton.types.environment_template_version_summary._redact_sensitive(item)
         for item in value
     ]

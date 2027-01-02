@@ -28,7 +28,7 @@ CaseIdentifierUnion: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaseIdentifierUnion) -> dict:
+def _serialize_json(value: CaseIdentifierUnion) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CaseIdentifierUnion: cannot serialize unknown variant {value['$unknown']['name']!r}"

@@ -119,7 +119,7 @@ ServiceDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceDetails) -> dict:
+def _serialize_json(value: ServiceDetails) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ServiceDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -128,7 +128,7 @@ def serialize_json(value: ServiceDetails) -> dict:
         import capo_devops_agent.types.dynatrace_service_details
 
         return {
-            "dynatrace": capo_devops_agent.types.dynatrace_service_details.serialize_json(
+            "dynatrace": capo_devops_agent.types.dynatrace_service_details._serialize_json(
                 value["dynatrace"]
             )
         }
@@ -136,7 +136,7 @@ def serialize_json(value: ServiceDetails) -> dict:
         import capo_devops_agent.types.service_now_service_details
 
         return {
-            "servicenow": capo_devops_agent.types.service_now_service_details.serialize_json(
+            "servicenow": capo_devops_agent.types.service_now_service_details._serialize_json(
                 value["servicenow"]
             )
         }
@@ -144,7 +144,7 @@ def serialize_json(value: ServiceDetails) -> dict:
         import capo_devops_agent.types.datadog_service_details
 
         return {
-            "mcpserverdatadog": capo_devops_agent.types.datadog_service_details.serialize_json(
+            "mcpserverdatadog": capo_devops_agent.types.datadog_service_details._serialize_json(
                 value["mcpserverdatadog"]
             )
         }
@@ -152,7 +152,7 @@ def serialize_json(value: ServiceDetails) -> dict:
         import capo_devops_agent.types.mcp_server_details
 
         return {
-            "mcpserver": capo_devops_agent.types.mcp_server_details.serialize_json(
+            "mcpserver": capo_devops_agent.types.mcp_server_details._serialize_json(
                 value["mcpserver"]
             )
         }
@@ -160,7 +160,7 @@ def serialize_json(value: ServiceDetails) -> dict:
         import capo_devops_agent.types.git_lab_details
 
         return {
-            "gitlab": capo_devops_agent.types.git_lab_details.serialize_json(
+            "gitlab": capo_devops_agent.types.git_lab_details._serialize_json(
                 value["gitlab"]
             )
         }
@@ -168,7 +168,7 @@ def serialize_json(value: ServiceDetails) -> dict:
         import capo_devops_agent.types.mcp_server_details
 
         return {
-            "mcpserversplunk": capo_devops_agent.types.mcp_server_details.serialize_json(
+            "mcpserversplunk": capo_devops_agent.types.mcp_server_details._serialize_json(
                 value["mcpserversplunk"]
             )
         }
@@ -176,7 +176,7 @@ def serialize_json(value: ServiceDetails) -> dict:
         import capo_devops_agent.types.new_relic_service_details
 
         return {
-            "mcpservernewrelic": capo_devops_agent.types.new_relic_service_details.serialize_json(
+            "mcpservernewrelic": capo_devops_agent.types.new_relic_service_details._serialize_json(
                 value["mcpservernewrelic"]
             )
         }
@@ -184,7 +184,7 @@ def serialize_json(value: ServiceDetails) -> dict:
         import capo_devops_agent.types.event_channel_details
 
         return {
-            "eventChannel": capo_devops_agent.types.event_channel_details.serialize_json(
+            "eventChannel": capo_devops_agent.types.event_channel_details._serialize_json(
                 value["eventChannel"]
             )
         }
@@ -192,7 +192,7 @@ def serialize_json(value: ServiceDetails) -> dict:
         import capo_devops_agent.types.grafana_service_details
 
         return {
-            "mcpservergrafana": capo_devops_agent.types.grafana_service_details.serialize_json(
+            "mcpservergrafana": capo_devops_agent.types.grafana_service_details._serialize_json(
                 value["mcpservergrafana"]
             )
         }
@@ -200,7 +200,7 @@ def serialize_json(value: ServiceDetails) -> dict:
         import capo_devops_agent.types.pager_duty_details
 
         return {
-            "pagerduty": capo_devops_agent.types.pager_duty_details.serialize_json(
+            "pagerduty": capo_devops_agent.types.pager_duty_details._serialize_json(
                 value["pagerduty"]
             )
         }
@@ -208,7 +208,7 @@ def serialize_json(value: ServiceDetails) -> dict:
         import capo_devops_agent.types.registered_azure_identity_details
 
         return {
-            "azureidentity": capo_devops_agent.types.registered_azure_identity_details.serialize_json(
+            "azureidentity": capo_devops_agent.types.registered_azure_identity_details._serialize_json(
                 value["azureidentity"]
             )
         }
@@ -216,7 +216,7 @@ def serialize_json(value: ServiceDetails) -> dict:
         import capo_devops_agent.types.mcp_server_sig_v4_service_details
 
         return {
-            "mcpserversigv4": capo_devops_agent.types.mcp_server_sig_v4_service_details.serialize_json(
+            "mcpserversigv4": capo_devops_agent.types.mcp_server_sig_v4_service_details._serialize_json(
                 value["mcpserversigv4"]
             )
         }
@@ -224,7 +224,7 @@ def serialize_json(value: ServiceDetails) -> dict:
         import capo_devops_agent.types.remote_agent_service_details
 
         return {
-            "remoteagent": capo_devops_agent.types.remote_agent_service_details.serialize_json(
+            "remoteagent": capo_devops_agent.types.remote_agent_service_details._serialize_json(
                 value["remoteagent"]
             )
         }
@@ -232,7 +232,7 @@ def serialize_json(value: ServiceDetails) -> dict:
         import capo_devops_agent.types.remote_agent_sig_v4_service_details
 
         return {
-            "remoteagentsigv4": capo_devops_agent.types.remote_agent_sig_v4_service_details.serialize_json(
+            "remoteagentsigv4": capo_devops_agent.types.remote_agent_sig_v4_service_details._serialize_json(
                 value["remoteagentsigv4"]
             )
         }
@@ -240,7 +240,7 @@ def serialize_json(value: ServiceDetails) -> dict:
         import capo_devops_agent.types.agent_space_service_details
 
         return {
-            "agentspace": capo_devops_agent.types.agent_space_service_details.serialize_json(
+            "agentspace": capo_devops_agent.types.agent_space_service_details._serialize_json(
                 value["agentspace"]
             )
         }
@@ -248,13 +248,13 @@ def serialize_json(value: ServiceDetails) -> dict:
         raise SerializationError("ServiceDetails: no variant present")
 
 
-def redact_sensitive(value: ServiceDetails) -> dict[str, Any]:
+def _redact_sensitive(value: ServiceDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "dynatrace" in value:
         import capo_devops_agent.types.dynatrace_service_details
 
         out["dynatrace"] = (
-            capo_devops_agent.types.dynatrace_service_details.redact_sensitive(
+            capo_devops_agent.types.dynatrace_service_details._redact_sensitive(
                 value["dynatrace"]
             )
         )
@@ -262,7 +262,7 @@ def redact_sensitive(value: ServiceDetails) -> dict[str, Any]:
         import capo_devops_agent.types.service_now_service_details
 
         out["servicenow"] = (
-            capo_devops_agent.types.service_now_service_details.redact_sensitive(
+            capo_devops_agent.types.service_now_service_details._redact_sensitive(
                 value["servicenow"]
             )
         )
@@ -270,27 +270,27 @@ def redact_sensitive(value: ServiceDetails) -> dict[str, Any]:
         import capo_devops_agent.types.datadog_service_details
 
         out["mcpserverdatadog"] = (
-            capo_devops_agent.types.datadog_service_details.redact_sensitive(
+            capo_devops_agent.types.datadog_service_details._redact_sensitive(
                 value["mcpserverdatadog"]
             )
         )
     if "mcpserver" in value:
         import capo_devops_agent.types.mcp_server_details
 
-        out["mcpserver"] = capo_devops_agent.types.mcp_server_details.redact_sensitive(
+        out["mcpserver"] = capo_devops_agent.types.mcp_server_details._redact_sensitive(
             value["mcpserver"]
         )
     if "gitlab" in value:
         import capo_devops_agent.types.git_lab_details
 
-        out["gitlab"] = capo_devops_agent.types.git_lab_details.redact_sensitive(
+        out["gitlab"] = capo_devops_agent.types.git_lab_details._redact_sensitive(
             value["gitlab"]
         )
     if "mcpserversplunk" in value:
         import capo_devops_agent.types.mcp_server_details
 
         out["mcpserversplunk"] = (
-            capo_devops_agent.types.mcp_server_details.redact_sensitive(
+            capo_devops_agent.types.mcp_server_details._redact_sensitive(
                 value["mcpserversplunk"]
             )
         )
@@ -298,7 +298,7 @@ def redact_sensitive(value: ServiceDetails) -> dict[str, Any]:
         import capo_devops_agent.types.new_relic_service_details
 
         out["mcpservernewrelic"] = (
-            capo_devops_agent.types.new_relic_service_details.redact_sensitive(
+            capo_devops_agent.types.new_relic_service_details._redact_sensitive(
                 value["mcpservernewrelic"]
             )
         )
@@ -306,21 +306,21 @@ def redact_sensitive(value: ServiceDetails) -> dict[str, Any]:
         import capo_devops_agent.types.grafana_service_details
 
         out["mcpservergrafana"] = (
-            capo_devops_agent.types.grafana_service_details.redact_sensitive(
+            capo_devops_agent.types.grafana_service_details._redact_sensitive(
                 value["mcpservergrafana"]
             )
         )
     if "pagerduty" in value:
         import capo_devops_agent.types.pager_duty_details
 
-        out["pagerduty"] = capo_devops_agent.types.pager_duty_details.redact_sensitive(
+        out["pagerduty"] = capo_devops_agent.types.pager_duty_details._redact_sensitive(
             value["pagerduty"]
         )
     if "mcpserversigv4" in value:
         import capo_devops_agent.types.mcp_server_sig_v4_service_details
 
         out["mcpserversigv4"] = (
-            capo_devops_agent.types.mcp_server_sig_v4_service_details.redact_sensitive(
+            capo_devops_agent.types.mcp_server_sig_v4_service_details._redact_sensitive(
                 value["mcpserversigv4"]
             )
         )
@@ -328,7 +328,7 @@ def redact_sensitive(value: ServiceDetails) -> dict[str, Any]:
         import capo_devops_agent.types.remote_agent_service_details
 
         out["remoteagent"] = (
-            capo_devops_agent.types.remote_agent_service_details.redact_sensitive(
+            capo_devops_agent.types.remote_agent_service_details._redact_sensitive(
                 value["remoteagent"]
             )
         )
@@ -336,7 +336,7 @@ def redact_sensitive(value: ServiceDetails) -> dict[str, Any]:
         import capo_devops_agent.types.remote_agent_sig_v4_service_details
 
         out["remoteagentsigv4"] = (
-            capo_devops_agent.types.remote_agent_sig_v4_service_details.redact_sensitive(
+            capo_devops_agent.types.remote_agent_sig_v4_service_details._redact_sensitive(
                 value["remoteagentsigv4"]
             )
         )

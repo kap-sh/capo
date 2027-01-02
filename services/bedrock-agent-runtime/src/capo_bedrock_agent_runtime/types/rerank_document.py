@@ -21,18 +21,18 @@ class RerankDocument(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RerankDocument) -> dict:
+def _serialize_json(value: RerankDocument) -> dict:
     out: dict = {}
     import capo_bedrock_agent_runtime.types.rerank_document_type
 
-    out["type"] = capo_bedrock_agent_runtime.types.rerank_document_type.serialize_json(
+    out["type"] = capo_bedrock_agent_runtime.types.rerank_document_type._serialize_json(
         value["type"]
     )
     if "text_document" in value:
         import capo_bedrock_agent_runtime.types.rerank_text_document
 
         out["textDocument"] = (
-            capo_bedrock_agent_runtime.types.rerank_text_document.serialize_json(
+            capo_bedrock_agent_runtime.types.rerank_text_document._serialize_json(
                 value["text_document"]
             )
         )
@@ -41,13 +41,13 @@ def serialize_json(value: RerankDocument) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RerankDocument:
+def _deserialize_json(data: dict) -> RerankDocument:
     out: RerankDocument = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_agent_runtime.types.rerank_document_type
 
         out["type"] = (
-            capo_bedrock_agent_runtime.types.rerank_document_type.deserialize_json(
+            capo_bedrock_agent_runtime.types.rerank_document_type._deserialize_json(
                 data["type"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> RerankDocument:
         import capo_bedrock_agent_runtime.types.rerank_text_document
 
         out["text_document"] = (
-            capo_bedrock_agent_runtime.types.rerank_text_document.deserialize_json(
+            capo_bedrock_agent_runtime.types.rerank_text_document._deserialize_json(
                 data["textDocument"]
             )
         )

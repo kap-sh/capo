@@ -16,7 +16,7 @@ class IpamPolicyOrganizationTarget(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamPolicyOrganizationTarget:
+def _deserialize_ec2_query(el: Element) -> IpamPolicyOrganizationTarget:
     out: IpamPolicyOrganizationTarget = {}  # type: ignore[typeddict-item]
     child_organization_target_id = el.find("organizationTargetId")
     if child_organization_target_id is not None:

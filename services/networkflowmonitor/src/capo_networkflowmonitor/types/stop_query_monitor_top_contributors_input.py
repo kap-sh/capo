@@ -16,6 +16,6 @@ class StopQueryMonitorTopContributorsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopQueryMonitorTopContributorsInput) -> dict:
+def _serialize_json(value: StopQueryMonitorTopContributorsInput) -> dict:
     out: dict = {}
     return out

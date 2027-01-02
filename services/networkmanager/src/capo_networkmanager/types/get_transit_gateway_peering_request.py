@@ -14,6 +14,6 @@ class GetTransitGatewayPeeringRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTransitGatewayPeeringRequest) -> dict:
+def _serialize_json(value: GetTransitGatewayPeeringRequest) -> dict:
     out: dict = {}
     return out

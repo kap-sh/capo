@@ -17,13 +17,13 @@ class ListKafkaVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListKafkaVersionsResponse:
+def _deserialize_json(data: dict) -> ListKafkaVersionsResponse:
     out: ListKafkaVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("kafkaVersions") is not None:
         import capo_kafka.types.__list_of_kafka_version
 
         out["kafka_versions"] = (
-            capo_kafka.types.__list_of_kafka_version.deserialize_json(
+            capo_kafka.types.__list_of_kafka_version._deserialize_json(
                 data["kafkaVersions"]
             )
         )

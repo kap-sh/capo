@@ -10,9 +10,9 @@ UnAuthenticatedElement: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnAuthenticatedElement) -> str:
+def _serialize_json(value: UnAuthenticatedElement) -> str:
     return value
 
 
-def deserialize_json(data: str) -> UnAuthenticatedElement:
+def _deserialize_json(data: str) -> UnAuthenticatedElement:
     return cast(UnAuthenticatedElement, data)

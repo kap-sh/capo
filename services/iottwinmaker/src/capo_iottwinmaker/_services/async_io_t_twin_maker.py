@@ -248,7 +248,7 @@ class AsyncIoTTwinMakerClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncIoTTwinMakerClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -321,7 +321,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchPutPropertyValues")
         )
         input_: capo_iottwinmaker.types.batch_put_property_values_request.BatchPutPropertyValuesRequest = {
@@ -373,7 +373,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelMetadataTransferJob")
         )
         input_: capo_iottwinmaker.types.cancel_metadata_transfer_job_request.CancelMetadataTransferJobRequest = {
@@ -456,7 +456,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateComponentType")
         )
         input_: capo_iottwinmaker.types.create_component_type_request.CreateComponentTypeRequest = {
@@ -546,7 +546,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEntity")
         )
         input_: capo_iottwinmaker.types.create_entity_request.CreateEntityRequest = {
@@ -617,7 +617,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMetadataTransferJob")
         )
         input_: capo_iottwinmaker.types.create_metadata_transfer_job_request.CreateMetadataTransferJobRequest = {
@@ -689,7 +689,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateScene")
         )
         input_: capo_iottwinmaker.types.create_scene_request.CreateSceneRequest = {
@@ -756,7 +756,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSyncJob")
         )
         input_: capo_iottwinmaker.types.create_sync_job_request.CreateSyncJobRequest = {
@@ -819,7 +819,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorkspace")
         )
         input_: capo_iottwinmaker.types.create_workspace_request.CreateWorkspaceRequest = {
@@ -879,7 +879,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteComponentType")
         )
         input_: capo_iottwinmaker.types.delete_component_type_request.DeleteComponentTypeRequest = {
@@ -934,7 +934,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEntity")
         )
         input_: capo_iottwinmaker.types.delete_entity_request.DeleteEntityRequest = {
@@ -989,7 +989,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteScene")
         )
         input_: capo_iottwinmaker.types.delete_scene_request.DeleteSceneRequest = {
@@ -1043,7 +1043,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSyncJob")
         )
         input_: capo_iottwinmaker.types.delete_sync_job_request.DeleteSyncJobRequest = {
@@ -1094,7 +1094,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkspace")
         )
         input_: capo_iottwinmaker.types.delete_workspace_request.DeleteWorkspaceRequest = {
@@ -1153,7 +1153,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExecuteQuery")
         )
         input_: capo_iottwinmaker.types.execute_query_request.ExecuteQueryRequest = {
@@ -1236,7 +1236,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetComponentType")
         )
         input_: capo_iottwinmaker.types.get_component_type_request.GetComponentTypeRequest = {
@@ -1289,7 +1289,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEntity")
         )
         input_: capo_iottwinmaker.types.get_entity_request.GetEntityRequest = {
@@ -1340,7 +1340,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMetadataTransferJob")
         )
         input_: capo_iottwinmaker.types.get_metadata_transfer_job_request.GetMetadataTransferJobRequest = {
@@ -1383,7 +1383,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPricingPlan")
         )
         input_: capo_iottwinmaker.types.get_pricing_plan_request.GetPricingPlanRequest = {}
@@ -1457,7 +1457,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPropertyValue")
         )
         input_: capo_iottwinmaker.types.get_property_value_request.GetPropertyValueRequest = {
@@ -1606,7 +1606,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPropertyValueHistory")
         )
         input_: capo_iottwinmaker.types.get_property_value_history_request.GetPropertyValueHistoryRequest = {
@@ -1741,7 +1741,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetScene")
         )
         input_: capo_iottwinmaker.types.get_scene_request.GetSceneRequest = {
@@ -1795,7 +1795,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSyncJob")
         )
         input_: capo_iottwinmaker.types.get_sync_job_request.GetSyncJobRequest = {
@@ -1847,7 +1847,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkspace")
         )
         input_: capo_iottwinmaker.types.get_workspace_request.GetWorkspaceRequest = {
@@ -1907,7 +1907,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListComponents")
         )
         input_: capo_iottwinmaker.types.list_components_request.ListComponentsRequest = {
@@ -1999,7 +1999,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListComponentTypes")
         )
         input_: capo_iottwinmaker.types.list_component_types_request.ListComponentTypesRequest = {
@@ -2088,7 +2088,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEntities")
         )
         input_: capo_iottwinmaker.types.list_entities_request.ListEntitiesRequest = {
@@ -2179,7 +2179,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMetadataTransferJobs")
         )
         input_: capo_iottwinmaker.types.list_metadata_transfer_jobs_request.ListMetadataTransferJobsRequest = {
@@ -2276,7 +2276,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProperties")
         )
         input_: capo_iottwinmaker.types.list_properties_request.ListPropertiesRequest = {
@@ -2368,7 +2368,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListScenes")
         )
         input_: capo_iottwinmaker.types.list_scenes_request.ListScenesRequest = {
@@ -2450,7 +2450,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSyncJobs")
         )
         input_: capo_iottwinmaker.types.list_sync_jobs_request.ListSyncJobsRequest = {
@@ -2538,7 +2538,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSyncResources")
         )
         input_: capo_iottwinmaker.types.list_sync_resources_request.ListSyncResourcesRequest = {
@@ -2624,7 +2624,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_iottwinmaker.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -2679,7 +2679,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkspaces")
         )
         input_: capo_iottwinmaker.types.list_workspaces_request.ListWorkspacesRequest = {}
@@ -2751,7 +2751,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_iottwinmaker.types.tag_resource_request.TagResourceRequest = {
@@ -2801,7 +2801,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_iottwinmaker.types.untag_resource_request.UntagResourceRequest = {
@@ -2883,7 +2883,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateComponentType")
         )
         input_: capo_iottwinmaker.types.update_component_type_request.UpdateComponentTypeRequest = {
@@ -2970,7 +2970,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEntity")
         )
         input_: capo_iottwinmaker.types.update_entity_request.UpdateEntityRequest = {
@@ -3036,7 +3036,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePricingPlan")
         )
         input_: capo_iottwinmaker.types.update_pricing_plan_request.UpdatePricingPlanRequest = {
@@ -3102,7 +3102,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateScene")
         )
         input_: capo_iottwinmaker.types.update_scene_request.UpdateSceneRequest = {
@@ -3168,7 +3168,7 @@ class AsyncIoTTwinMakerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWorkspace")
         )
         input_: capo_iottwinmaker.types.update_workspace_request.UpdateWorkspaceRequest = {

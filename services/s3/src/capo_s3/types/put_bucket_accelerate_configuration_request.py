@@ -29,12 +29,12 @@ class PutBucketAccelerateConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: PutBucketAccelerateConfigurationRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.accelerate_configuration
 
-    capo_s3.types.accelerate_configuration.serialize_xml(
+    capo_s3.types.accelerate_configuration._serialize_xml(
         value["accelerate_configuration"], el, "AccelerateConfiguration"
     )

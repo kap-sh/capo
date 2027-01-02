@@ -19,7 +19,7 @@ class DataRequestFulfillmentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataRequestFulfillmentConfiguration) -> dict:
+def _serialize_json(value: DataRequestFulfillmentConfiguration) -> dict:
     out: dict = {}
     out["dataRequestType"] = value["data_request_type"]
     if "max_single_context_characters" in value:
@@ -27,7 +27,7 @@ def serialize_json(value: DataRequestFulfillmentConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DataRequestFulfillmentConfiguration:
+def _deserialize_json(data: dict) -> DataRequestFulfillmentConfiguration:
     out: DataRequestFulfillmentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("dataRequestType") is not None:
         out["data_request_type"] = data["dataRequestType"]

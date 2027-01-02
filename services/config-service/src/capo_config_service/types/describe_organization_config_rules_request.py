@@ -22,13 +22,13 @@ class DescribeOrganizationConfigRulesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeOrganizationConfigRulesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeOrganizationConfigRulesRequest) -> dict:
     out: dict = {}
     if "organization_config_rule_names" in value:
         import capo_config_service.types.organization_config_rule_names
 
         out["OrganizationConfigRuleNames"] = (
-            capo_config_service.types.organization_config_rule_names.serialize_aws_json_1_1(
+            capo_config_service.types.organization_config_rule_names._serialize_aws_json_1_1(
                 value["organization_config_rule_names"]
             )
         )

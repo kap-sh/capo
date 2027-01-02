@@ -24,66 +24,66 @@ class Expression(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Expression) -> dict:
+def _serialize_json(value: Expression) -> dict:
     out: dict = {}
     if "attribute_condition" in value:
         import capo_connect.types.attribute_condition
 
         out["AttributeCondition"] = (
-            capo_connect.types.attribute_condition.serialize_json(
+            capo_connect.types.attribute_condition._serialize_json(
                 value["attribute_condition"]
             )
         )
     if "and_expression" in value:
         import capo_connect.types.expressions
 
-        out["AndExpression"] = capo_connect.types.expressions.serialize_json(
+        out["AndExpression"] = capo_connect.types.expressions._serialize_json(
             value["and_expression"]
         )
     if "or_expression" in value:
         import capo_connect.types.expressions
 
-        out["OrExpression"] = capo_connect.types.expressions.serialize_json(
+        out["OrExpression"] = capo_connect.types.expressions._serialize_json(
             value["or_expression"]
         )
     if "not_attribute_condition" in value:
         import capo_connect.types.attribute_condition
 
         out["NotAttributeCondition"] = (
-            capo_connect.types.attribute_condition.serialize_json(
+            capo_connect.types.attribute_condition._serialize_json(
                 value["not_attribute_condition"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Expression:
+def _deserialize_json(data: dict) -> Expression:
     out: Expression = {}  # type: ignore[typeddict-item]
     if data.get("AttributeCondition") is not None:
         import capo_connect.types.attribute_condition
 
         out["attribute_condition"] = (
-            capo_connect.types.attribute_condition.deserialize_json(
+            capo_connect.types.attribute_condition._deserialize_json(
                 data["AttributeCondition"]
             )
         )
     if data.get("AndExpression") is not None:
         import capo_connect.types.expressions
 
-        out["and_expression"] = capo_connect.types.expressions.deserialize_json(
+        out["and_expression"] = capo_connect.types.expressions._deserialize_json(
             data["AndExpression"]
         )
     if data.get("OrExpression") is not None:
         import capo_connect.types.expressions
 
-        out["or_expression"] = capo_connect.types.expressions.deserialize_json(
+        out["or_expression"] = capo_connect.types.expressions._deserialize_json(
             data["OrExpression"]
         )
     if data.get("NotAttributeCondition") is not None:
         import capo_connect.types.attribute_condition
 
         out["not_attribute_condition"] = (
-            capo_connect.types.attribute_condition.deserialize_json(
+            capo_connect.types.attribute_condition._deserialize_json(
                 data["NotAttributeCondition"]
             )
         )

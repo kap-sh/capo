@@ -70,14 +70,14 @@ class ReservedInstances(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ReservedInstances:
+def _deserialize_ec2_query(el: Element) -> ReservedInstances:
     out: ReservedInstances = {}  # type: ignore[typeddict-item]
     child_currency_code = el.find("currencyCode")
     if child_currency_code is not None:
         import capo_ec2.types.currency_code_values
 
         out["currency_code"] = (
-            capo_ec2.types.currency_code_values.deserialize_ec2_query(
+            capo_ec2.types.currency_code_values._deserialize_ec2_query(
                 child_currency_code
             )
         )
@@ -85,7 +85,7 @@ def deserialize_ec2_query(el: Element) -> ReservedInstances:
     if child_instance_tenancy is not None:
         import capo_ec2.types.tenancy
 
-        out["instance_tenancy"] = capo_ec2.types.tenancy.deserialize_ec2_query(
+        out["instance_tenancy"] = capo_ec2.types.tenancy._deserialize_ec2_query(
             child_instance_tenancy
         )
     child_offering_class = el.find("offeringClass")
@@ -93,7 +93,7 @@ def deserialize_ec2_query(el: Element) -> ReservedInstances:
         import capo_ec2.types.offering_class_type
 
         out["offering_class"] = (
-            capo_ec2.types.offering_class_type.deserialize_ec2_query(
+            capo_ec2.types.offering_class_type._deserialize_ec2_query(
                 child_offering_class
             )
         )
@@ -102,7 +102,7 @@ def deserialize_ec2_query(el: Element) -> ReservedInstances:
         import capo_ec2.types.offering_type_values
 
         out["offering_type"] = (
-            capo_ec2.types.offering_type_values.deserialize_ec2_query(
+            capo_ec2.types.offering_type_values._deserialize_ec2_query(
                 child_offering_type
             )
         )
@@ -111,7 +111,7 @@ def deserialize_ec2_query(el: Element) -> ReservedInstances:
         import capo_ec2.types.recurring_charges_list
 
         out["recurring_charges"] = (
-            capo_ec2.types.recurring_charges_list.deserialize_ec2_query(
+            capo_ec2.types.recurring_charges_list._deserialize_ec2_query(
                 child_recurring_charges
             )
         )
@@ -119,12 +119,12 @@ def deserialize_ec2_query(el: Element) -> ReservedInstances:
     if child_scope is not None:
         import capo_ec2.types.scope
 
-        out["scope"] = capo_ec2.types.scope.deserialize_ec2_query(child_scope)
+        out["scope"] = capo_ec2.types.scope._deserialize_ec2_query(child_scope)
     child_tags = el.find("tagSet")
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_availability_zone_id = el.find("availabilityZoneId")
     if child_availability_zone_id is not None:
         out["availability_zone_id"] = str(child_availability_zone_id.text or "")
@@ -135,7 +135,7 @@ def deserialize_ec2_query(el: Element) -> ReservedInstances:
     if child_instance_type is not None:
         import capo_ec2.types.instance_type
 
-        out["instance_type"] = capo_ec2.types.instance_type.deserialize_ec2_query(
+        out["instance_type"] = capo_ec2.types.instance_type._deserialize_ec2_query(
             child_instance_type
         )
     child_availability_zone = el.find("availabilityZone")
@@ -145,12 +145,12 @@ def deserialize_ec2_query(el: Element) -> ReservedInstances:
     if child_start is not None:
         import capo_ec2.types.date_time
 
-        out["start"] = capo_ec2.types.date_time.deserialize_ec2_query(child_start)
+        out["start"] = capo_ec2.types.date_time._deserialize_ec2_query(child_start)
     child_end = el.find("end")
     if child_end is not None:
         import capo_ec2.types.date_time
 
-        out["end"] = capo_ec2.types.date_time.deserialize_ec2_query(child_end)
+        out["end"] = capo_ec2.types.date_time._deserialize_ec2_query(child_end)
     child_duration = el.find("duration")
     if child_duration is not None:
         out["duration"] = int(child_duration.text or "")
@@ -168,7 +168,7 @@ def deserialize_ec2_query(el: Element) -> ReservedInstances:
         import capo_ec2.types.ri_product_description
 
         out["product_description"] = (
-            capo_ec2.types.ri_product_description.deserialize_ec2_query(
+            capo_ec2.types.ri_product_description._deserialize_ec2_query(
                 child_product_description
             )
         )
@@ -176,7 +176,7 @@ def deserialize_ec2_query(el: Element) -> ReservedInstances:
     if child_state is not None:
         import capo_ec2.types.reserved_instance_state
 
-        out["state"] = capo_ec2.types.reserved_instance_state.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.reserved_instance_state._deserialize_ec2_query(
             child_state
         )
     return out

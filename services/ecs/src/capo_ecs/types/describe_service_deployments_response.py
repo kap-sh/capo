@@ -19,20 +19,20 @@ class DescribeServiceDeploymentsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeServiceDeploymentsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeServiceDeploymentsResponse:
     out: DescribeServiceDeploymentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("serviceDeployments") is not None:
         import capo_ecs.types.service_deployments
 
         out["service_deployments"] = (
-            capo_ecs.types.service_deployments.deserialize_aws_json_1_1(
+            capo_ecs.types.service_deployments._deserialize_aws_json_1_1(
                 data["serviceDeployments"]
             )
         )
     if data.get("failures") is not None:
         import capo_ecs.types.failures
 
-        out["failures"] = capo_ecs.types.failures.deserialize_aws_json_1_1(
+        out["failures"] = capo_ecs.types.failures._deserialize_aws_json_1_1(
             data["failures"]
         )
     return out

@@ -21,7 +21,7 @@ class CancelledSpotInstanceRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CancelledSpotInstanceRequest:
+def _deserialize_ec2_query(el: Element) -> CancelledSpotInstanceRequest:
     out: CancelledSpotInstanceRequest = {}  # type: ignore[typeddict-item]
     child_spot_instance_request_id = el.find("spotInstanceRequestId")
     if child_spot_instance_request_id is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> CancelledSpotInstanceRequest:
         import capo_ec2.types.cancel_spot_instance_request_state
 
         out["state"] = (
-            capo_ec2.types.cancel_spot_instance_request_state.deserialize_ec2_query(
+            capo_ec2.types.cancel_spot_instance_request_state._deserialize_ec2_query(
                 child_state
             )
         )

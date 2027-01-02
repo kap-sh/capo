@@ -11,20 +11,20 @@ AwsRedshiftClusterClusterParameterGroups: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRedshiftClusterClusterParameterGroups) -> list:
+def _serialize_json(value: AwsRedshiftClusterClusterParameterGroups) -> list:
     import capo_securityhub.types.aws_redshift_cluster_cluster_parameter_group
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_redshift_cluster_cluster_parameter_group.serialize_json(
+            capo_securityhub.types.aws_redshift_cluster_cluster_parameter_group._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsRedshiftClusterClusterParameterGroups:
+def _deserialize_json(data: list) -> AwsRedshiftClusterClusterParameterGroups:
     import capo_securityhub.types.aws_redshift_cluster_cluster_parameter_group
 
     out: AwsRedshiftClusterClusterParameterGroups = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsRedshiftClusterClusterParameterGroups:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_redshift_cluster_cluster_parameter_group.deserialize_json(
+            capo_securityhub.types.aws_redshift_cluster_cluster_parameter_group._deserialize_json(
                 item
             )
         )

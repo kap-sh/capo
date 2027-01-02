@@ -17,7 +17,7 @@ class ListConnectInstanceIntegrationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListConnectInstanceIntegrationsResponse:
+def _deserialize_json(data: dict) -> ListConnectInstanceIntegrationsResponse:
     out: ListConnectInstanceIntegrationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> ListConnectInstanceIntegrationsResponse:
         import capo_connectcampaignsv2.types.integration_summary_list
 
         out["integration_summary_list"] = (
-            capo_connectcampaignsv2.types.integration_summary_list.deserialize_json(
+            capo_connectcampaignsv2.types.integration_summary_list._deserialize_json(
                 data["integrationSummaryList"]
             )
         )

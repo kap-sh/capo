@@ -19,11 +19,11 @@ class CaseEventIncludedData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaseEventIncludedData) -> dict:
+def _serialize_json(value: CaseEventIncludedData) -> dict:
     out: dict = {}
     import capo_connectcases.types.field_identifier_list
 
-    out["fields"] = capo_connectcases.types.field_identifier_list.serialize_json(
+    out["fields"] = capo_connectcases.types.field_identifier_list._serialize_json(
         value["fields"]
     )
     if "auto_include_fields" in value:
@@ -31,12 +31,12 @@ def serialize_json(value: CaseEventIncludedData) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CaseEventIncludedData:
+def _deserialize_json(data: dict) -> CaseEventIncludedData:
     out: CaseEventIncludedData = {}  # type: ignore[typeddict-item]
     if data.get("fields") is not None:
         import capo_connectcases.types.field_identifier_list
 
-        out["fields"] = capo_connectcases.types.field_identifier_list.deserialize_json(
+        out["fields"] = capo_connectcases.types.field_identifier_list._deserialize_json(
             data["fields"]
         )
     else:

@@ -25,20 +25,20 @@ class StructuredMessageListDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StructuredMessageListDefinition) -> dict:
+def _serialize_aws_json_1_0(value: StructuredMessageListDefinition) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_iotfleetwise.types.structured_message
 
     out["memberType"] = (
-        capo_iotfleetwise.types.structured_message.serialize_aws_json_1_0(
+        capo_iotfleetwise.types.structured_message._serialize_aws_json_1_0(
             value["member_type"]
         )
     )
     import capo_iotfleetwise.types.structured_message_list_type
 
     out["listType"] = (
-        capo_iotfleetwise.types.structured_message_list_type.serialize_aws_json_1_0(
+        capo_iotfleetwise.types.structured_message_list_type._serialize_aws_json_1_0(
             value["list_type"]
         )
     )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_0(value: StructuredMessageListDefinition) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> StructuredMessageListDefinition:
+def _deserialize_aws_json_1_0(data: dict) -> StructuredMessageListDefinition:
     out: StructuredMessageListDefinition = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> StructuredMessageListDefinition:
         import capo_iotfleetwise.types.structured_message
 
         out["member_type"] = (
-            capo_iotfleetwise.types.structured_message.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.structured_message._deserialize_aws_json_1_0(
                 data["memberType"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_0(data: dict) -> StructuredMessageListDefinition:
         import capo_iotfleetwise.types.structured_message_list_type
 
         out["list_type"] = (
-            capo_iotfleetwise.types.structured_message_list_type.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.structured_message_list_type._deserialize_aws_json_1_0(
                 data["listType"]
             )
         )

@@ -22,26 +22,26 @@ class PublicKey(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PublicKey:
+def _deserialize_aws_json_1_1(data: dict) -> PublicKey:
     out: PublicKey = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         import capo_cloudtrail.types.byte_buffer
 
-        out["value"] = capo_cloudtrail.types.byte_buffer.deserialize_aws_json_1_1(
+        out["value"] = capo_cloudtrail.types.byte_buffer._deserialize_aws_json_1_1(
             data["Value"]
         )
     if data.get("ValidityStartTime") is not None:
         import capo_cloudtrail.types.date
 
         out["validity_start_time"] = (
-            capo_cloudtrail.types.date.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.date._deserialize_aws_json_1_1(
                 data["ValidityStartTime"]
             )
         )
     if data.get("ValidityEndTime") is not None:
         import capo_cloudtrail.types.date
 
-        out["validity_end_time"] = capo_cloudtrail.types.date.deserialize_aws_json_1_1(
+        out["validity_end_time"] = capo_cloudtrail.types.date._deserialize_aws_json_1_1(
             data["ValidityEndTime"]
         )
     if data.get("Fingerprint") is not None:

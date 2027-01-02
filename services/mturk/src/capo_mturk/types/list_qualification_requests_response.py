@@ -21,7 +21,7 @@ class ListQualificationRequestsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListQualificationRequestsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListQualificationRequestsResponse:
     out: ListQualificationRequestsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NumResults") is not None:
         out["num_results"] = data["NumResults"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListQualificationRequestsResponse:
         import capo_mturk.types.qualification_request_list
 
         out["qualification_requests"] = (
-            capo_mturk.types.qualification_request_list.deserialize_aws_json_1_1(
+            capo_mturk.types.qualification_request_list._deserialize_aws_json_1_1(
                 data["QualificationRequests"]
             )
         )

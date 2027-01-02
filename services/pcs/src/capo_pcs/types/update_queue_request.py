@@ -30,7 +30,7 @@ class UpdateQueueRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateQueueRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateQueueRequest) -> dict:
     out: dict = {}
     out["clusterIdentifier"] = value["cluster_identifier"]
     out["queueIdentifier"] = value["queue_identifier"]
@@ -38,7 +38,7 @@ def serialize_aws_json_1_0(value: UpdateQueueRequest) -> dict:
         import capo_pcs.types.compute_node_group_configuration_list
 
         out["computeNodeGroupConfigurations"] = (
-            capo_pcs.types.compute_node_group_configuration_list.serialize_aws_json_1_0(
+            capo_pcs.types.compute_node_group_configuration_list._serialize_aws_json_1_0(
                 value["compute_node_group_configurations"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_0(value: UpdateQueueRequest) -> dict:
         import capo_pcs.types.update_queue_slurm_configuration_request
 
         out["slurmConfiguration"] = (
-            capo_pcs.types.update_queue_slurm_configuration_request.serialize_aws_json_1_0(
+            capo_pcs.types.update_queue_slurm_configuration_request._serialize_aws_json_1_0(
                 value["slurm_configuration"]
             )
         )

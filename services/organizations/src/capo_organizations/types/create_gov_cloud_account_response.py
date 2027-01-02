@@ -15,26 +15,26 @@ class CreateGovCloudAccountResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateGovCloudAccountResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateGovCloudAccountResponse:
     out: CreateGovCloudAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("CreateAccountStatus") is not None:
         import capo_organizations.types.create_account_status
 
         out["create_account_status"] = (
-            capo_organizations.types.create_account_status.deserialize_aws_json_1_1(
+            capo_organizations.types.create_account_status._deserialize_aws_json_1_1(
                 data["CreateAccountStatus"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateGovCloudAccountResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateGovCloudAccountResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "create_account_status" in value:
         import capo_organizations.types.create_account_status
 
         out["create_account_status"] = (
-            capo_organizations.types.create_account_status.redact_sensitive(
+            capo_organizations.types.create_account_status._redact_sensitive(
                 value["create_account_status"]
             )
         )

@@ -11,12 +11,12 @@ ResourceErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResourceErrorList:
+def _deserialize_json(data: list) -> ResourceErrorList:
     import capo_resiliencehub.types.resource_error
 
     out: ResourceErrorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_resiliencehub.types.resource_error.deserialize_json(item))
+        out.append(capo_resiliencehub.types.resource_error._deserialize_json(item))
     return out

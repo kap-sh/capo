@@ -11,7 +11,7 @@ BatchItemErrorList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BatchItemErrorList:
+def _deserialize_aws_json_1_1(data: list) -> BatchItemErrorList:
     import capo_comprehend.types.batch_item_error
 
     out: BatchItemErrorList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> BatchItemErrorList:
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.batch_item_error.deserialize_aws_json_1_1(item)
+            capo_comprehend.types.batch_item_error._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> BatchItemErrorList:
+def _deserialize_cbor(data: list) -> BatchItemErrorList:
     import capo_comprehend.types.batch_item_error
 
     out: BatchItemErrorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_comprehend.types.batch_item_error.deserialize_cbor(item))
+        out.append(capo_comprehend.types.batch_item_error._deserialize_cbor(item))
     return out

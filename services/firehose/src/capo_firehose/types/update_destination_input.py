@@ -72,7 +72,7 @@ class UpdateDestinationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDestinationInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateDestinationInput) -> dict:
     out: dict = {}
     out["DeliveryStreamName"] = value["delivery_stream_name"]
     out["CurrentDeliveryStreamVersionId"] = value["current_delivery_stream_version_id"]
@@ -81,7 +81,7 @@ def serialize_aws_json_1_1(value: UpdateDestinationInput) -> dict:
         import capo_firehose.types.s3_destination_update
 
         out["S3DestinationUpdate"] = (
-            capo_firehose.types.s3_destination_update.serialize_aws_json_1_1(
+            capo_firehose.types.s3_destination_update._serialize_aws_json_1_1(
                 value["s3_destination_update"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_aws_json_1_1(value: UpdateDestinationInput) -> dict:
         import capo_firehose.types.extended_s3_destination_update
 
         out["ExtendedS3DestinationUpdate"] = (
-            capo_firehose.types.extended_s3_destination_update.serialize_aws_json_1_1(
+            capo_firehose.types.extended_s3_destination_update._serialize_aws_json_1_1(
                 value["extended_s3_destination_update"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_aws_json_1_1(value: UpdateDestinationInput) -> dict:
         import capo_firehose.types.redshift_destination_update
 
         out["RedshiftDestinationUpdate"] = (
-            capo_firehose.types.redshift_destination_update.serialize_aws_json_1_1(
+            capo_firehose.types.redshift_destination_update._serialize_aws_json_1_1(
                 value["redshift_destination_update"]
             )
         )
@@ -105,7 +105,7 @@ def serialize_aws_json_1_1(value: UpdateDestinationInput) -> dict:
         import capo_firehose.types.elasticsearch_destination_update
 
         out["ElasticsearchDestinationUpdate"] = (
-            capo_firehose.types.elasticsearch_destination_update.serialize_aws_json_1_1(
+            capo_firehose.types.elasticsearch_destination_update._serialize_aws_json_1_1(
                 value["elasticsearch_destination_update"]
             )
         )
@@ -113,7 +113,7 @@ def serialize_aws_json_1_1(value: UpdateDestinationInput) -> dict:
         import capo_firehose.types.amazonopensearchservice_destination_update
 
         out["AmazonopensearchserviceDestinationUpdate"] = (
-            capo_firehose.types.amazonopensearchservice_destination_update.serialize_aws_json_1_1(
+            capo_firehose.types.amazonopensearchservice_destination_update._serialize_aws_json_1_1(
                 value["amazonopensearchservice_destination_update"]
             )
         )
@@ -121,7 +121,7 @@ def serialize_aws_json_1_1(value: UpdateDestinationInput) -> dict:
         import capo_firehose.types.splunk_destination_update
 
         out["SplunkDestinationUpdate"] = (
-            capo_firehose.types.splunk_destination_update.serialize_aws_json_1_1(
+            capo_firehose.types.splunk_destination_update._serialize_aws_json_1_1(
                 value["splunk_destination_update"]
             )
         )
@@ -129,7 +129,7 @@ def serialize_aws_json_1_1(value: UpdateDestinationInput) -> dict:
         import capo_firehose.types.http_endpoint_destination_update
 
         out["HttpEndpointDestinationUpdate"] = (
-            capo_firehose.types.http_endpoint_destination_update.serialize_aws_json_1_1(
+            capo_firehose.types.http_endpoint_destination_update._serialize_aws_json_1_1(
                 value["http_endpoint_destination_update"]
             )
         )
@@ -137,7 +137,7 @@ def serialize_aws_json_1_1(value: UpdateDestinationInput) -> dict:
         import capo_firehose.types.amazon_open_search_serverless_destination_update
 
         out["AmazonOpenSearchServerlessDestinationUpdate"] = (
-            capo_firehose.types.amazon_open_search_serverless_destination_update.serialize_aws_json_1_1(
+            capo_firehose.types.amazon_open_search_serverless_destination_update._serialize_aws_json_1_1(
                 value["amazon_open_search_serverless_destination_update"]
             )
         )
@@ -145,7 +145,7 @@ def serialize_aws_json_1_1(value: UpdateDestinationInput) -> dict:
         import capo_firehose.types.snowflake_destination_update
 
         out["SnowflakeDestinationUpdate"] = (
-            capo_firehose.types.snowflake_destination_update.serialize_aws_json_1_1(
+            capo_firehose.types.snowflake_destination_update._serialize_aws_json_1_1(
                 value["snowflake_destination_update"]
             )
         )
@@ -153,20 +153,20 @@ def serialize_aws_json_1_1(value: UpdateDestinationInput) -> dict:
         import capo_firehose.types.iceberg_destination_update
 
         out["IcebergDestinationUpdate"] = (
-            capo_firehose.types.iceberg_destination_update.serialize_aws_json_1_1(
+            capo_firehose.types.iceberg_destination_update._serialize_aws_json_1_1(
                 value["iceberg_destination_update"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateDestinationInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateDestinationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "redshift_destination_update" in value:
         import capo_firehose.types.redshift_destination_update
 
         out["redshift_destination_update"] = (
-            capo_firehose.types.redshift_destination_update.redact_sensitive(
+            capo_firehose.types.redshift_destination_update._redact_sensitive(
                 value["redshift_destination_update"]
             )
         )
@@ -174,7 +174,7 @@ def redact_sensitive(value: UpdateDestinationInput) -> dict[str, Any]:
         import capo_firehose.types.http_endpoint_destination_update
 
         out["http_endpoint_destination_update"] = (
-            capo_firehose.types.http_endpoint_destination_update.redact_sensitive(
+            capo_firehose.types.http_endpoint_destination_update._redact_sensitive(
                 value["http_endpoint_destination_update"]
             )
         )
@@ -182,7 +182,7 @@ def redact_sensitive(value: UpdateDestinationInput) -> dict[str, Any]:
         import capo_firehose.types.snowflake_destination_update
 
         out["snowflake_destination_update"] = (
-            capo_firehose.types.snowflake_destination_update.redact_sensitive(
+            capo_firehose.types.snowflake_destination_update._redact_sensitive(
                 value["snowflake_destination_update"]
             )
         )

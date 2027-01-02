@@ -8,9 +8,9 @@ ReportFormatType: TypeAlias = Literal["text/csv",]
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> ReportFormatType:
+def _from_query_text(text: str) -> ReportFormatType:
     return cast(ReportFormatType, text)
 
 
-def deserialize_query(el: Element) -> ReportFormatType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> ReportFormatType:
+    return _from_query_text(el.text or "")

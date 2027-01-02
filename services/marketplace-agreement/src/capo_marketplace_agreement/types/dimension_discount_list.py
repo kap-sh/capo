@@ -11,7 +11,7 @@ DimensionDiscountList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> DimensionDiscountList:
+def _deserialize_aws_json_1_0(data: list) -> DimensionDiscountList:
     import capo_marketplace_agreement.types.dimension_discount
 
     out: DimensionDiscountList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> DimensionDiscountList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_agreement.types.dimension_discount.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.dimension_discount._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> DimensionDiscountList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> DimensionDiscountList:
+def _deserialize_cbor(data: list) -> DimensionDiscountList:
     import capo_marketplace_agreement.types.dimension_discount
 
     out: DimensionDiscountList = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> DimensionDiscountList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_agreement.types.dimension_discount.deserialize_cbor(item)
+            capo_marketplace_agreement.types.dimension_discount._deserialize_cbor(item)
         )
     return out

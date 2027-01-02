@@ -92,7 +92,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_cloudwatch.types.stop_o_tel_enrichment_input.serialize_cbor(input_)
+        capo_cloudwatch.types.stop_o_tel_enrichment_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

@@ -83,7 +83,7 @@ class ManagedApi:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateManagedApi")
         )
         input_: capo_apiportal.types.create_managed_api_request.CreateManagedApiRequest = {
@@ -133,7 +133,7 @@ class ManagedApi:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetManagedApi")
         )
         input_: capo_apiportal.types.get_managed_api_request.GetManagedApiRequest = {
@@ -182,7 +182,7 @@ class ManagedApi:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteManagedApi")
         )
         input_: capo_apiportal.types.delete_managed_api_request.DeleteManagedApiRequest = {
@@ -233,7 +233,7 @@ class ManagedApi:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListManagedApis")
         )
         input_: capo_apiportal.types.list_managed_apis_request.ListManagedApisRequest = {}
@@ -296,7 +296,7 @@ class ManagedApi:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListManagedApiEvents")
         )
         input_: capo_apiportal.types.list_managed_api_events_request.ListManagedApiEventsRequest = {
@@ -359,7 +359,7 @@ class AsyncManagedApi:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateManagedApi")
         )
         input_: capo_apiportal.types.create_managed_api_request.CreateManagedApiRequest = {
@@ -410,7 +410,7 @@ class AsyncManagedApi:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetManagedApi")
         )
         input_: capo_apiportal.types.get_managed_api_request.GetManagedApiRequest = {
@@ -460,7 +460,7 @@ class AsyncManagedApi:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteManagedApi")
         )
         input_: capo_apiportal.types.delete_managed_api_request.DeleteManagedApiRequest = {
@@ -512,7 +512,7 @@ class AsyncManagedApi:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListManagedApis")
         )
         input_: capo_apiportal.types.list_managed_apis_request.ListManagedApisRequest = {}
@@ -576,7 +576,7 @@ class AsyncManagedApi:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListManagedApiEvents")
         )
         input_: capo_apiportal.types.list_managed_api_events_request.ListManagedApiEventsRequest = {

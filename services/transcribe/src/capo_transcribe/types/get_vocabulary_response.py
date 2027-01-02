@@ -41,7 +41,7 @@ class GetVocabularyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetVocabularyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetVocabularyResponse:
     out: GetVocabularyResponse = {}  # type: ignore[typeddict-item]
     if data.get("VocabularyName") is not None:
         out["vocabulary_name"] = data["VocabularyName"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetVocabularyResponse:
         import capo_transcribe.types.language_code
 
         out["language_code"] = (
-            capo_transcribe.types.language_code.deserialize_aws_json_1_1(
+            capo_transcribe.types.language_code._deserialize_aws_json_1_1(
                 data["LanguageCode"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetVocabularyResponse:
         import capo_transcribe.types.vocabulary_state
 
         out["vocabulary_state"] = (
-            capo_transcribe.types.vocabulary_state.deserialize_aws_json_1_1(
+            capo_transcribe.types.vocabulary_state._deserialize_aws_json_1_1(
                 data["VocabularyState"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetVocabularyResponse:
         import capo_transcribe.types.date_time
 
         out["last_modified_time"] = (
-            capo_transcribe.types.date_time.deserialize_aws_json_1_1(
+            capo_transcribe.types.date_time._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetVocabularyResponse:
         import capo_transcribe.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_transcribe.types.encryption_configuration.deserialize_aws_json_1_1(
+            capo_transcribe.types.encryption_configuration._deserialize_aws_json_1_1(
                 data["EncryptionConfiguration"]
             )
         )
@@ -87,28 +87,28 @@ def deserialize_aws_json_1_1(data: dict) -> GetVocabularyResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetVocabularyResponse:
+def _deserialize_cbor(data: dict) -> GetVocabularyResponse:
     out: GetVocabularyResponse = {}  # type: ignore[typeddict-item]
     if data.get("VocabularyName") is not None:
         out["vocabulary_name"] = data["VocabularyName"]
     if data.get("LanguageCode") is not None:
         import capo_transcribe.types.language_code
 
-        out["language_code"] = capo_transcribe.types.language_code.deserialize_cbor(
+        out["language_code"] = capo_transcribe.types.language_code._deserialize_cbor(
             data["LanguageCode"]
         )
     if data.get("VocabularyState") is not None:
         import capo_transcribe.types.vocabulary_state
 
         out["vocabulary_state"] = (
-            capo_transcribe.types.vocabulary_state.deserialize_cbor(
+            capo_transcribe.types.vocabulary_state._deserialize_cbor(
                 data["VocabularyState"]
             )
         )
     if data.get("LastModifiedTime") is not None:
         import capo_transcribe.types.date_time
 
-        out["last_modified_time"] = capo_transcribe.types.date_time.deserialize_cbor(
+        out["last_modified_time"] = capo_transcribe.types.date_time._deserialize_cbor(
             data["LastModifiedTime"]
         )
     if data.get("FailureReason") is not None:
@@ -121,7 +121,7 @@ def deserialize_cbor(data: dict) -> GetVocabularyResponse:
         import capo_transcribe.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_transcribe.types.encryption_configuration.deserialize_cbor(
+            capo_transcribe.types.encryption_configuration._deserialize_cbor(
                 data["EncryptionConfiguration"]
             )
         )

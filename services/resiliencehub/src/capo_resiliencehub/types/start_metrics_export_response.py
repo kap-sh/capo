@@ -19,7 +19,7 @@ class StartMetricsExportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartMetricsExportResponse:
+def _deserialize_json(data: dict) -> StartMetricsExportResponse:
     out: StartMetricsExportResponse = {}  # type: ignore[typeddict-item]
     if data.get("metricsExportId") is not None:
         out["metrics_export_id"] = data["metricsExportId"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> StartMetricsExportResponse:
         import capo_resiliencehub.types.metrics_export_status_type
 
         out["status"] = (
-            capo_resiliencehub.types.metrics_export_status_type.deserialize_json(
+            capo_resiliencehub.types.metrics_export_status_type._deserialize_json(
                 data["status"]
             )
         )

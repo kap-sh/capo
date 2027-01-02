@@ -10,9 +10,9 @@ RecrawlBehavior: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecrawlBehavior) -> str:
+def _serialize_aws_json_1_1(value: RecrawlBehavior) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> RecrawlBehavior:
+def _deserialize_aws_json_1_1(data: str) -> RecrawlBehavior:
     return cast(RecrawlBehavior, data)

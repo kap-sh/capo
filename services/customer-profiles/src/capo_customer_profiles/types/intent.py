@@ -17,26 +17,28 @@ class Intent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Intent) -> dict:
+def _serialize_json(value: Intent) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.intent_domain
 
-    out["IntentDomain"] = capo_customer_profiles.types.intent_domain.serialize_json(
+    out["IntentDomain"] = capo_customer_profiles.types.intent_domain._serialize_json(
         value["intent_domain"]
     )
     import capo_customer_profiles.types.intent_type
 
-    out["Type"] = capo_customer_profiles.types.intent_type.serialize_json(value["type"])
+    out["Type"] = capo_customer_profiles.types.intent_type._serialize_json(
+        value["type"]
+    )
     return out
 
 
-def deserialize_json(data: dict) -> Intent:
+def _deserialize_json(data: dict) -> Intent:
     out: Intent = {}  # type: ignore[typeddict-item]
     if data.get("IntentDomain") is not None:
         import capo_customer_profiles.types.intent_domain
 
         out["intent_domain"] = (
-            capo_customer_profiles.types.intent_domain.deserialize_json(
+            capo_customer_profiles.types.intent_domain._deserialize_json(
                 data["IntentDomain"]
             )
         )
@@ -49,7 +51,7 @@ def deserialize_json(data: dict) -> Intent:
     if data.get("Type") is not None:
         import capo_customer_profiles.types.intent_type
 
-        out["type"] = capo_customer_profiles.types.intent_type.deserialize_json(
+        out["type"] = capo_customer_profiles.types.intent_type._deserialize_json(
             data["Type"]
         )
     else:

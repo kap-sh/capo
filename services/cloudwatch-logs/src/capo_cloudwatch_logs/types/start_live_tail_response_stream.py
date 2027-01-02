@@ -53,7 +53,7 @@ _StartLiveTailResponseStream: TypeAlias = (
 StartLiveTailResponseStream: TypeAlias = AnyIterator[_StartLiveTailResponseStream]
 
 
-def deserialize_event_aws_json_1_1(
+def _deserialize_event_aws_json_1_1(
     message: Message, *, response: zapros.Response
 ) -> _StartLiveTailResponseStream:
     headers = message.headers
@@ -64,7 +64,7 @@ def deserialize_event_aws_json_1_1(
             case "SessionTimeoutException":
                 import capo_cloudwatch_logs.errors.session_timeout_exception
 
-                data = capo_cloudwatch_logs.errors.session_timeout_exception.deserialize_event_aws_json_1_1(
+                data = capo_cloudwatch_logs.errors.session_timeout_exception._deserialize_event_aws_json_1_1(
                     message
                 )
                 raise capo_cloudwatch_logs.errors.session_timeout_exception.SessionTimeoutException(
@@ -73,7 +73,7 @@ def deserialize_event_aws_json_1_1(
             case "SessionStreamingException":
                 import capo_cloudwatch_logs.errors.session_streaming_exception
 
-                data = capo_cloudwatch_logs.errors.session_streaming_exception.deserialize_event_aws_json_1_1(
+                data = capo_cloudwatch_logs.errors.session_streaming_exception._deserialize_event_aws_json_1_1(
                     message
                 )
                 raise capo_cloudwatch_logs.errors.session_streaming_exception.SessionStreamingException(
@@ -96,7 +96,7 @@ def deserialize_event_aws_json_1_1(
             import capo_cloudwatch_logs.types.live_tail_session_start
 
             return {
-                "sessionStart": capo_cloudwatch_logs.types.live_tail_session_start.deserialize_event_aws_json_1_1(
+                "sessionStart": capo_cloudwatch_logs.types.live_tail_session_start._deserialize_event_aws_json_1_1(
                     message
                 )
             }
@@ -104,7 +104,7 @@ def deserialize_event_aws_json_1_1(
             import capo_cloudwatch_logs.types.live_tail_session_update
 
             return {
-                "sessionUpdate": capo_cloudwatch_logs.types.live_tail_session_update.deserialize_event_aws_json_1_1(
+                "sessionUpdate": capo_cloudwatch_logs.types.live_tail_session_update._deserialize_event_aws_json_1_1(
                     message
                 )
             }

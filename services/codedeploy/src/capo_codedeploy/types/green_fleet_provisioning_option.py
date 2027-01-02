@@ -16,26 +16,26 @@ class GreenFleetProvisioningOption(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GreenFleetProvisioningOption) -> dict:
+def _serialize_aws_json_1_1(value: GreenFleetProvisioningOption) -> dict:
     out: dict = {}
     if "action" in value:
         import capo_codedeploy.types.green_fleet_provisioning_action
 
         out["action"] = (
-            capo_codedeploy.types.green_fleet_provisioning_action.serialize_aws_json_1_1(
+            capo_codedeploy.types.green_fleet_provisioning_action._serialize_aws_json_1_1(
                 value["action"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GreenFleetProvisioningOption:
+def _deserialize_aws_json_1_1(data: dict) -> GreenFleetProvisioningOption:
     out: GreenFleetProvisioningOption = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:
         import capo_codedeploy.types.green_fleet_provisioning_action
 
         out["action"] = (
-            capo_codedeploy.types.green_fleet_provisioning_action.deserialize_aws_json_1_1(
+            capo_codedeploy.types.green_fleet_provisioning_action._deserialize_aws_json_1_1(
                 data["action"]
             )
         )
@@ -43,26 +43,26 @@ def deserialize_aws_json_1_1(data: dict) -> GreenFleetProvisioningOption:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GreenFleetProvisioningOption) -> dict:
+def _serialize_cbor(value: GreenFleetProvisioningOption) -> dict:
     out: dict = {}
     if "action" in value:
         import capo_codedeploy.types.green_fleet_provisioning_action
 
         out["action"] = (
-            capo_codedeploy.types.green_fleet_provisioning_action.serialize_cbor(
+            capo_codedeploy.types.green_fleet_provisioning_action._serialize_cbor(
                 value["action"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> GreenFleetProvisioningOption:
+def _deserialize_cbor(data: dict) -> GreenFleetProvisioningOption:
     out: GreenFleetProvisioningOption = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:
         import capo_codedeploy.types.green_fleet_provisioning_action
 
         out["action"] = (
-            capo_codedeploy.types.green_fleet_provisioning_action.deserialize_cbor(
+            capo_codedeploy.types.green_fleet_provisioning_action._deserialize_cbor(
                 data["action"]
             )
         )

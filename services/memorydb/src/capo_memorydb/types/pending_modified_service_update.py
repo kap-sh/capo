@@ -17,7 +17,7 @@ class PendingModifiedServiceUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PendingModifiedServiceUpdate:
+def _deserialize_aws_json_1_1(data: dict) -> PendingModifiedServiceUpdate:
     out: PendingModifiedServiceUpdate = {}  # type: ignore[typeddict-item]
     if data.get("ServiceUpdateName") is not None:
         out["service_update_name"] = data["ServiceUpdateName"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(data: dict) -> PendingModifiedServiceUpdate:
         import capo_memorydb.types.service_update_status
 
         out["status"] = (
-            capo_memorydb.types.service_update_status.deserialize_aws_json_1_1(
+            capo_memorydb.types.service_update_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -33,14 +33,14 @@ def deserialize_aws_json_1_1(data: dict) -> PendingModifiedServiceUpdate:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PendingModifiedServiceUpdate:
+def _deserialize_cbor(data: dict) -> PendingModifiedServiceUpdate:
     out: PendingModifiedServiceUpdate = {}  # type: ignore[typeddict-item]
     if data.get("ServiceUpdateName") is not None:
         out["service_update_name"] = data["ServiceUpdateName"]
     if data.get("Status") is not None:
         import capo_memorydb.types.service_update_status
 
-        out["status"] = capo_memorydb.types.service_update_status.deserialize_cbor(
+        out["status"] = capo_memorydb.types.service_update_status._deserialize_cbor(
             data["Status"]
         )
     return out

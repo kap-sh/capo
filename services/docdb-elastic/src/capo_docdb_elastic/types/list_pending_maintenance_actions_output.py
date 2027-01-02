@@ -17,13 +17,13 @@ class ListPendingMaintenanceActionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPendingMaintenanceActionsOutput:
+def _deserialize_json(data: dict) -> ListPendingMaintenanceActionsOutput:
     out: ListPendingMaintenanceActionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("resourcePendingMaintenanceActions") is not None:
         import capo_docdb_elastic.types.resource_pending_maintenance_action_list
 
         out["resource_pending_maintenance_actions"] = (
-            capo_docdb_elastic.types.resource_pending_maintenance_action_list.deserialize_json(
+            capo_docdb_elastic.types.resource_pending_maintenance_action_list._deserialize_json(
                 data["resourcePendingMaintenanceActions"]
             )
         )

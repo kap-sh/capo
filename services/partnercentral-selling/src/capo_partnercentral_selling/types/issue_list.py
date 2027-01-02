@@ -9,7 +9,7 @@ IssueList: TypeAlias = list["capo_partnercentral_selling.types.issue.Issue"]
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> IssueList:
+def _deserialize_aws_json_1_0(data: list) -> IssueList:
     import capo_partnercentral_selling.types.issue
 
     out: IssueList = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_0(data: list) -> IssueList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_selling.types.issue.deserialize_aws_json_1_0(item)
+            capo_partnercentral_selling.types.issue._deserialize_aws_json_1_0(item)
         )
     return out

@@ -15,10 +15,10 @@ FleetStatusCode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> FleetStatusCode:
+def _deserialize_aws_json_1_1(data: str) -> FleetStatusCode:
     return cast(FleetStatusCode, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> FleetStatusCode:
+def _deserialize_cbor(data: str) -> FleetStatusCode:
     return cast(FleetStatusCode, data)

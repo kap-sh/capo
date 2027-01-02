@@ -11,12 +11,12 @@ ActionSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ActionSummaries:
+def _deserialize_json(data: list) -> ActionSummaries:
     import capo_supportauthz.types.action_summary
 
     out: ActionSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_supportauthz.types.action_summary.deserialize_json(item))
+        out.append(capo_supportauthz.types.action_summary._deserialize_json(item))
     return out

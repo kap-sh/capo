@@ -16,13 +16,15 @@ class CreateVpnConcentratorResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateVpnConcentratorResult:
+def _deserialize_ec2_query(el: Element) -> CreateVpnConcentratorResult:
     out: CreateVpnConcentratorResult = {}  # type: ignore[typeddict-item]
     child_vpn_concentrator = el.find("vpnConcentrator")
     if child_vpn_concentrator is not None:
         import capo_ec2.types.vpn_concentrator
 
-        out["vpn_concentrator"] = capo_ec2.types.vpn_concentrator.deserialize_ec2_query(
-            child_vpn_concentrator
+        out["vpn_concentrator"] = (
+            capo_ec2.types.vpn_concentrator._deserialize_ec2_query(
+                child_vpn_concentrator
+            )
         )
     return out

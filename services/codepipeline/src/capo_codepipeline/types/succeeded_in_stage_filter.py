@@ -14,7 +14,7 @@ class SucceededInStageFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SucceededInStageFilter) -> dict:
+def _serialize_aws_json_1_1(value: SucceededInStageFilter) -> dict:
     out: dict = {}
     if "stage_name" in value:
         out["stageName"] = value["stage_name"]
@@ -22,7 +22,7 @@ def serialize_aws_json_1_1(value: SucceededInStageFilter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SucceededInStageFilter) -> dict:
+def _serialize_cbor(value: SucceededInStageFilter) -> dict:
     out: dict = {}
     if "stage_name" in value:
         out["stageName"] = value["stage_name"]

@@ -20,7 +20,7 @@ class GetEinvoiceDocumentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetEinvoiceDocumentResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetEinvoiceDocumentResponse:
     out: GetEinvoiceDocumentResponse = {}  # type: ignore[typeddict-item]
     if data.get("EinvoiceId") is not None:
         out["einvoice_id"] = data["EinvoiceId"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetEinvoiceDocumentResponse:
         import capo_invoicing.types.document_format
 
         out["document_format"] = (
-            capo_invoicing.types.document_format.deserialize_aws_json_1_0(
+            capo_invoicing.types.document_format._deserialize_aws_json_1_0(
                 data["DocumentFormat"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetEinvoiceDocumentResponse:
     return out
 
 
-def redact_sensitive(value: GetEinvoiceDocumentResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetEinvoiceDocumentResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "document" in value:
         out["document"] = "*** Sensitive Data Redacted ***"

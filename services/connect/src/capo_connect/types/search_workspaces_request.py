@@ -30,7 +30,7 @@ class SearchWorkspacesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchWorkspacesRequest) -> dict:
+def _serialize_json(value: SearchWorkspacesRequest) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     if "next_token" in value:
@@ -40,14 +40,16 @@ def serialize_json(value: SearchWorkspacesRequest) -> dict:
     if "search_filter" in value:
         import capo_connect.types.workspace_search_filter
 
-        out["SearchFilter"] = capo_connect.types.workspace_search_filter.serialize_json(
-            value["search_filter"]
+        out["SearchFilter"] = (
+            capo_connect.types.workspace_search_filter._serialize_json(
+                value["search_filter"]
+            )
         )
     if "search_criteria" in value:
         import capo_connect.types.workspace_search_criteria
 
         out["SearchCriteria"] = (
-            capo_connect.types.workspace_search_criteria.serialize_json(
+            capo_connect.types.workspace_search_criteria._serialize_json(
                 value["search_criteria"]
             )
         )

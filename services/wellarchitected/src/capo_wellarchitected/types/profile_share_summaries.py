@@ -11,7 +11,7 @@ ProfileShareSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProfileShareSummaries:
+def _deserialize_json(data: list) -> ProfileShareSummaries:
     import capo_wellarchitected.types.profile_share_summary
 
     out: ProfileShareSummaries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ProfileShareSummaries:
         if item is None:
             continue
         out.append(
-            capo_wellarchitected.types.profile_share_summary.deserialize_json(item)
+            capo_wellarchitected.types.profile_share_summary._deserialize_json(item)
         )
     return out

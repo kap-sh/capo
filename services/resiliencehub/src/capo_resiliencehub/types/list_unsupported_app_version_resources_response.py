@@ -22,13 +22,13 @@ class ListUnsupportedAppVersionResourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListUnsupportedAppVersionResourcesResponse:
+def _deserialize_json(data: dict) -> ListUnsupportedAppVersionResourcesResponse:
     out: ListUnsupportedAppVersionResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("unsupportedResources") is not None:
         import capo_resiliencehub.types.unsupported_resource_list
 
         out["unsupported_resources"] = (
-            capo_resiliencehub.types.unsupported_resource_list.deserialize_json(
+            capo_resiliencehub.types.unsupported_resource_list._deserialize_json(
                 data["unsupportedResources"]
             )
         )

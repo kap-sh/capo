@@ -21,13 +21,13 @@ class TrainingDataConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrainingDataConfig) -> dict:
+def _serialize_aws_json_1_1(value: TrainingDataConfig) -> dict:
     out: dict = {}
     if "excluded_dataset_columns" in value:
         import capo_personalize.types.excluded_dataset_columns
 
         out["excludedDatasetColumns"] = (
-            capo_personalize.types.excluded_dataset_columns.serialize_aws_json_1_1(
+            capo_personalize.types.excluded_dataset_columns._serialize_aws_json_1_1(
                 value["excluded_dataset_columns"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: TrainingDataConfig) -> dict:
         import capo_personalize.types.included_dataset_columns
 
         out["includedDatasetColumns"] = (
-            capo_personalize.types.included_dataset_columns.serialize_aws_json_1_1(
+            capo_personalize.types.included_dataset_columns._serialize_aws_json_1_1(
                 value["included_dataset_columns"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TrainingDataConfig:
+def _deserialize_aws_json_1_1(data: dict) -> TrainingDataConfig:
     out: TrainingDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("excludedDatasetColumns") is not None:
         import capo_personalize.types.excluded_dataset_columns
 
         out["excluded_dataset_columns"] = (
-            capo_personalize.types.excluded_dataset_columns.deserialize_aws_json_1_1(
+            capo_personalize.types.excluded_dataset_columns._deserialize_aws_json_1_1(
                 data["excludedDatasetColumns"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingDataConfig:
         import capo_personalize.types.included_dataset_columns
 
         out["included_dataset_columns"] = (
-            capo_personalize.types.included_dataset_columns.deserialize_aws_json_1_1(
+            capo_personalize.types.included_dataset_columns._deserialize_aws_json_1_1(
                 data["includedDatasetColumns"]
             )
         )

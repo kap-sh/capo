@@ -17,7 +17,7 @@ class CmafIngestOutputSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmafIngestOutputSettings) -> dict:
+def _serialize_json(value: CmafIngestOutputSettings) -> dict:
     out: dict = {}
     if "name_modifier" in value:
         out["nameModifier"] = value["name_modifier"]
@@ -26,7 +26,7 @@ def serialize_json(value: CmafIngestOutputSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CmafIngestOutputSettings:
+def _deserialize_json(data: dict) -> CmafIngestOutputSettings:
     out: CmafIngestOutputSettings = {}  # type: ignore[typeddict-item]
     if data.get("nameModifier") is not None:
         out["name_modifier"] = data["nameModifier"]

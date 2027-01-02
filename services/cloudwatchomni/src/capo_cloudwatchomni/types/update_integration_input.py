@@ -26,18 +26,20 @@ class UpdateIntegrationInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateIntegrationInput) -> dict:
+def _serialize_cbor(value: UpdateIntegrationInput) -> dict:
     out: dict = {}
     import capo_cloudwatchomni.types.integration_identifier
 
-    out["identifier"] = capo_cloudwatchomni.types.integration_identifier.serialize_cbor(
-        value["identifier"]
+    out["identifier"] = (
+        capo_cloudwatchomni.types.integration_identifier._serialize_cbor(
+            value["identifier"]
+        )
     )
     if "credential" in value:
         import capo_cloudwatchomni.types.integration_credential
 
         out["credential"] = (
-            capo_cloudwatchomni.types.integration_credential.serialize_cbor(
+            capo_cloudwatchomni.types.integration_credential._serialize_cbor(
                 value["credential"]
             )
         )
@@ -45,7 +47,7 @@ def serialize_cbor(value: UpdateIntegrationInput) -> dict:
         import capo_cloudwatchomni.types.string_map
 
         out["integrationAttributes"] = (
-            capo_cloudwatchomni.types.string_map.serialize_cbor(
+            capo_cloudwatchomni.types.string_map._serialize_cbor(
                 value["integration_attributes"]
             )
         )
@@ -54,13 +56,13 @@ def serialize_cbor(value: UpdateIntegrationInput) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateIntegrationInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateIntegrationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credential" in value:
         import capo_cloudwatchomni.types.integration_credential
 
         out["credential"] = (
-            capo_cloudwatchomni.types.integration_credential.redact_sensitive(
+            capo_cloudwatchomni.types.integration_credential._redact_sensitive(
                 value["credential"]
             )
         )

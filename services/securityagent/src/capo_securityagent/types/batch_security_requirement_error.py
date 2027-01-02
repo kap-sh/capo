@@ -20,7 +20,7 @@ class BatchSecurityRequirementError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchSecurityRequirementError:
+def _deserialize_json(data: dict) -> BatchSecurityRequirementError:
     out: BatchSecurityRequirementError = {}  # type: ignore[typeddict-item]
     if data.get("securityRequirementName") is not None:
         out["security_requirement_name"] = data["securityRequirementName"]

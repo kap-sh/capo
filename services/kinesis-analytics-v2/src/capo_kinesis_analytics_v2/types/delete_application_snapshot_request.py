@@ -20,14 +20,14 @@ class DeleteApplicationSnapshotRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteApplicationSnapshotRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteApplicationSnapshotRequest) -> dict:
     out: dict = {}
     out["ApplicationName"] = value["application_name"]
     out["SnapshotName"] = value["snapshot_name"]
     import capo_kinesis_analytics_v2.types.timestamp
 
     out["SnapshotCreationTimestamp"] = (
-        capo_kinesis_analytics_v2.types.timestamp.serialize_aws_json_1_1(
+        capo_kinesis_analytics_v2.types.timestamp._serialize_aws_json_1_1(
             value["snapshot_creation_timestamp"]
         )
     )

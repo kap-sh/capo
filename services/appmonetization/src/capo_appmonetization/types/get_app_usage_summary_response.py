@@ -29,7 +29,7 @@ class GetAppUsageSummaryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAppUsageSummaryResponse:
+def _deserialize_json(data: dict) -> GetAppUsageSummaryResponse:
     out: GetAppUsageSummaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:
         out["app_id"] = data["appId"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> GetAppUsageSummaryResponse:
         import capo_appmonetization.types.usage_summary_dimension
 
         out["group_by"] = (
-            capo_appmonetization.types.usage_summary_dimension.deserialize_json(
+            capo_appmonetization.types.usage_summary_dimension._deserialize_json(
                 data["groupBy"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> GetAppUsageSummaryResponse:
     if data.get("groups") is not None:
         import capo_appmonetization.types.usage_group_list
 
-        out["groups"] = capo_appmonetization.types.usage_group_list.deserialize_json(
+        out["groups"] = capo_appmonetization.types.usage_group_list._deserialize_json(
             data["groups"]
         )
     else:
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> GetAppUsageSummaryResponse:
     if data.get("startedAt") is not None:
         import capo_appmonetization.types.timestamp
 
-        out["started_at"] = capo_appmonetization.types.timestamp.deserialize_json(
+        out["started_at"] = capo_appmonetization.types.timestamp._deserialize_json(
             data["startedAt"]
         )
     else:
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> GetAppUsageSummaryResponse:
     if data.get("endedAt") is not None:
         import capo_appmonetization.types.timestamp
 
-        out["ended_at"] = capo_appmonetization.types.timestamp.deserialize_json(
+        out["ended_at"] = capo_appmonetization.types.timestamp._deserialize_json(
             data["endedAt"]
         )
     else:
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> GetAppUsageSummaryResponse:
     if data.get("updatedAt") is not None:
         import capo_appmonetization.types.timestamp
 
-        out["updated_at"] = capo_appmonetization.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_appmonetization.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:

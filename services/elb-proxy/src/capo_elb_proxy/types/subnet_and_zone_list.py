@@ -11,12 +11,12 @@ SubnetAndZoneList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> SubnetAndZoneList:
+def _deserialize_cbor(data: list) -> SubnetAndZoneList:
     import capo_elb_proxy.types.subnet_and_zone
 
     out: SubnetAndZoneList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_elb_proxy.types.subnet_and_zone.deserialize_cbor(item))
+        out.append(capo_elb_proxy.types.subnet_and_zone._deserialize_cbor(item))
     return out

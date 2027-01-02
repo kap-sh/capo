@@ -25,7 +25,7 @@ EventFilter: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventFilter) -> dict:
+def _serialize_json(value: EventFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EventFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -36,20 +36,22 @@ def serialize_json(value: EventFilter) -> dict:
         import capo_workspaces_web.types.events
 
         return {
-            "include": capo_workspaces_web.types.events.serialize_json(value["include"])
+            "include": capo_workspaces_web.types.events._serialize_json(
+                value["include"]
+            )
         }
     else:
         raise SerializationError("EventFilter: no variant present")
 
 
-def deserialize_json(data: dict) -> EventFilter:
+def _deserialize_json(data: dict) -> EventFilter:
     if data.get("all") is not None:
         return {"all": None}
     elif data.get("include") is not None:
         import capo_workspaces_web.types.events
 
         return {
-            "include": capo_workspaces_web.types.events.deserialize_json(
+            "include": capo_workspaces_web.types.events._deserialize_json(
                 data["include"]
             )
         }

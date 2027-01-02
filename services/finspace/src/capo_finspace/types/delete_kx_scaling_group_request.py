@@ -22,6 +22,6 @@ class DeleteKxScalingGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteKxScalingGroupRequest) -> dict:
+def _serialize_json(value: DeleteKxScalingGroupRequest) -> dict:
     out: dict = {}
     return out

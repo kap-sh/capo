@@ -10,9 +10,9 @@ SnapmirrorPolicySnapshotCopyMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnapmirrorPolicySnapshotCopyMode) -> str:
+def _serialize_aws_json_1_1(value: SnapmirrorPolicySnapshotCopyMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SnapmirrorPolicySnapshotCopyMode:
+def _deserialize_aws_json_1_1(data: str) -> SnapmirrorPolicySnapshotCopyMode:
     return cast(SnapmirrorPolicySnapshotCopyMode, data)

@@ -31,7 +31,7 @@ class KafkaSchemaRegistryConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KafkaSchemaRegistryConfig) -> dict:
+def _serialize_json(value: KafkaSchemaRegistryConfig) -> dict:
     out: dict = {}
     if "schema_registry_uri" in value:
         out["SchemaRegistryURI"] = value["schema_registry_uri"]
@@ -39,7 +39,7 @@ def serialize_json(value: KafkaSchemaRegistryConfig) -> dict:
         import capo_lambda.types.schema_registry_event_record_format
 
         out["EventRecordFormat"] = (
-            capo_lambda.types.schema_registry_event_record_format.serialize_json(
+            capo_lambda.types.schema_registry_event_record_format._serialize_json(
                 value["event_record_format"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_json(value: KafkaSchemaRegistryConfig) -> dict:
         import capo_lambda.types.kafka_schema_registry_access_config_list
 
         out["AccessConfigs"] = (
-            capo_lambda.types.kafka_schema_registry_access_config_list.serialize_json(
+            capo_lambda.types.kafka_schema_registry_access_config_list._serialize_json(
                 value["access_configs"]
             )
         )
@@ -55,14 +55,14 @@ def serialize_json(value: KafkaSchemaRegistryConfig) -> dict:
         import capo_lambda.types.kafka_schema_validation_config_list
 
         out["SchemaValidationConfigs"] = (
-            capo_lambda.types.kafka_schema_validation_config_list.serialize_json(
+            capo_lambda.types.kafka_schema_validation_config_list._serialize_json(
                 value["schema_validation_configs"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> KafkaSchemaRegistryConfig:
+def _deserialize_json(data: dict) -> KafkaSchemaRegistryConfig:
     out: KafkaSchemaRegistryConfig = {}  # type: ignore[typeddict-item]
     if data.get("SchemaRegistryURI") is not None:
         out["schema_registry_uri"] = data["SchemaRegistryURI"]
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> KafkaSchemaRegistryConfig:
         import capo_lambda.types.schema_registry_event_record_format
 
         out["event_record_format"] = (
-            capo_lambda.types.schema_registry_event_record_format.deserialize_json(
+            capo_lambda.types.schema_registry_event_record_format._deserialize_json(
                 data["EventRecordFormat"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> KafkaSchemaRegistryConfig:
         import capo_lambda.types.kafka_schema_registry_access_config_list
 
         out["access_configs"] = (
-            capo_lambda.types.kafka_schema_registry_access_config_list.deserialize_json(
+            capo_lambda.types.kafka_schema_registry_access_config_list._deserialize_json(
                 data["AccessConfigs"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> KafkaSchemaRegistryConfig:
         import capo_lambda.types.kafka_schema_validation_config_list
 
         out["schema_validation_configs"] = (
-            capo_lambda.types.kafka_schema_validation_config_list.deserialize_json(
+            capo_lambda.types.kafka_schema_validation_config_list._deserialize_json(
                 data["SchemaValidationConfigs"]
             )
         )

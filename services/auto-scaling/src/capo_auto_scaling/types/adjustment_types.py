@@ -13,19 +13,19 @@ AdjustmentTypes: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AdjustmentTypes:
+def _deserialize_query(el: Element) -> AdjustmentTypes:
     import capo_auto_scaling.types.adjustment_type
 
     out: AdjustmentTypes = []
     for child in el.findall("member"):
-        out.append(capo_auto_scaling.types.adjustment_type.deserialize_query(child))
+        out.append(capo_auto_scaling.types.adjustment_type._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> AdjustmentTypes:
+def _deserialize_query_flat(parent: Element, tag: str) -> AdjustmentTypes:
     import capo_auto_scaling.types.adjustment_type
 
     out: AdjustmentTypes = []
     for child in parent.findall(tag):
-        out.append(capo_auto_scaling.types.adjustment_type.deserialize_query(child))
+        out.append(capo_auto_scaling.types.adjustment_type._deserialize_query(child))
     return out

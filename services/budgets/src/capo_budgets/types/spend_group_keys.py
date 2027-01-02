@@ -9,5 +9,5 @@ SpendGroupKeys: TypeAlias = list["capo_budgets.types.spend_group_key.SpendGroupK
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SpendGroupKeys:
+def _deserialize_aws_json_1_1(data: list) -> SpendGroupKeys:
     return [item for item in data if item is not None]

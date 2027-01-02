@@ -32,7 +32,7 @@ class UpdateIdentityProviderRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIdentityProviderRequest) -> dict:
+def _serialize_json(value: UpdateIdentityProviderRequest) -> dict:
     out: dict = {}
     if "identity_provider_name" in value:
         out["identityProviderName"] = value["identity_provider_name"]
@@ -42,7 +42,7 @@ def serialize_json(value: UpdateIdentityProviderRequest) -> dict:
         import capo_workspaces_web.types.identity_provider_details
 
         out["identityProviderDetails"] = (
-            capo_workspaces_web.types.identity_provider_details.serialize_json(
+            capo_workspaces_web.types.identity_provider_details._serialize_json(
                 value["identity_provider_details"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: UpdateIdentityProviderRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateIdentityProviderRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateIdentityProviderRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "identity_provider_name" in value:
         out["identity_provider_name"] = "*** Sensitive Data Redacted ***"

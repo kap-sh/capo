@@ -14,7 +14,7 @@ class AssociateServiceRoleToAccountResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateServiceRoleToAccountResponse:
+def _deserialize_json(data: dict) -> AssociateServiceRoleToAccountResponse:
     out: AssociateServiceRoleToAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("AssociatedAt") is not None:
         out["associated_at"] = data["AssociatedAt"]

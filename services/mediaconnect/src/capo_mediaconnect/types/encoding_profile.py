@@ -9,9 +9,9 @@ EncodingProfile: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncodingProfile) -> str:
+def _serialize_json(value: EncodingProfile) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EncodingProfile:
+def _deserialize_json(data: str) -> EncodingProfile:
     return cast(EncodingProfile, data)

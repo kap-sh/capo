@@ -13,9 +13,9 @@ CompanySize: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CompanySize) -> str:
+def _serialize_cbor(value: CompanySize) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> CompanySize:
+def _deserialize_cbor(data: str) -> CompanySize:
     return cast(CompanySize, data)

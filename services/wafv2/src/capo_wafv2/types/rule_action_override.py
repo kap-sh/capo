@@ -19,18 +19,18 @@ class RuleActionOverride(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RuleActionOverride) -> dict:
+def _serialize_aws_json_1_1(value: RuleActionOverride) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_wafv2.types.rule_action
 
-    out["ActionToUse"] = capo_wafv2.types.rule_action.serialize_aws_json_1_1(
+    out["ActionToUse"] = capo_wafv2.types.rule_action._serialize_aws_json_1_1(
         value["action_to_use"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RuleActionOverride:
+def _deserialize_aws_json_1_1(data: dict) -> RuleActionOverride:
     out: RuleActionOverride = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> RuleActionOverride:
     if data.get("ActionToUse") is not None:
         import capo_wafv2.types.rule_action
 
-        out["action_to_use"] = capo_wafv2.types.rule_action.deserialize_aws_json_1_1(
+        out["action_to_use"] = capo_wafv2.types.rule_action._deserialize_aws_json_1_1(
             data["ActionToUse"]
         )
     else:

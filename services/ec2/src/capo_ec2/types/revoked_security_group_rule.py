@@ -45,7 +45,7 @@ class RevokedSecurityGroupRule(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> RevokedSecurityGroupRule:
+def _deserialize_ec2_query(el: Element) -> RevokedSecurityGroupRule:
     out: RevokedSecurityGroupRule = {}  # type: ignore[typeddict-item]
     child_security_group_rule_id = el.find("securityGroupRuleId")
     if child_security_group_rule_id is not None:

@@ -11,7 +11,7 @@ TestSetSlotDiscrepancyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TestSetSlotDiscrepancyList:
+def _deserialize_json(data: list) -> TestSetSlotDiscrepancyList:
     import capo_lex_models_v2.types.test_set_slot_discrepancy_item
 
     out: TestSetSlotDiscrepancyList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> TestSetSlotDiscrepancyList:
         if item is None:
             continue
         out.append(
-            capo_lex_models_v2.types.test_set_slot_discrepancy_item.deserialize_json(
+            capo_lex_models_v2.types.test_set_slot_discrepancy_item._deserialize_json(
                 item
             )
         )

@@ -9,9 +9,9 @@ AssociationCidrList: TypeAlias = list["capo_mgn.types.cidr_block.CidrBlock"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociationCidrList) -> list:
+def _serialize_json(value: AssociationCidrList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AssociationCidrList:
+def _deserialize_json(data: list) -> AssociationCidrList:
     return [item for item in data if item is not None]

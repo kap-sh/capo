@@ -29,11 +29,11 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "DirectConnectClientException":
-            raise capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException.from_cbor(
+            raise capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException._from_cbor(
                 data, message, response=response
             )
         case "DirectConnectServerException":
-            raise capo_direct_connect.errors.direct_connect_server_exception.DirectConnectServerException.from_cbor(
+            raise capo_direct_connect.errors.direct_connect_server_exception.DirectConnectServerException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -44,7 +44,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_direct_connect.types.virtual_interfaces.VirtualInterfaces:
     out: capo_direct_connect.types.virtual_interfaces.VirtualInterfaces = (
-        capo_direct_connect.types.virtual_interfaces.deserialize_cbor(
+        capo_direct_connect.types.virtual_interfaces._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -55,7 +55,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_direct_connect.types.virtual_interfaces.VirtualInterfaces:
     out: capo_direct_connect.types.virtual_interfaces.VirtualInterfaces = (
-        capo_direct_connect.types.virtual_interfaces.deserialize_cbor(
+        capo_direct_connect.types.virtual_interfaces._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -111,7 +111,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_direct_connect.types.describe_virtual_interfaces_request.serialize_cbor(
+        capo_direct_connect.types.describe_virtual_interfaces_request._serialize_cbor(
             input_
         )
     )

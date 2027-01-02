@@ -27,7 +27,7 @@ class TimeseriesItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeseriesItem) -> dict:
+def _serialize_json(value: TimeseriesItem) -> dict:
     out: dict = {}
     if "time_series_id" in value:
         out["timeSeriesId"] = value["time_series_id"]
@@ -36,19 +36,19 @@ def serialize_json(value: TimeseriesItem) -> dict:
     if "trim_settings" in value:
         import capo_iotsitewise.types.trim_settings
 
-        out["trimSettings"] = capo_iotsitewise.types.trim_settings.serialize_json(
+        out["trimSettings"] = capo_iotsitewise.types.trim_settings._serialize_json(
             value["trim_settings"]
         )
     if "format_settings" in value:
         import capo_iotsitewise.types.format_settings
 
-        out["formatSettings"] = capo_iotsitewise.types.format_settings.serialize_json(
+        out["formatSettings"] = capo_iotsitewise.types.format_settings._serialize_json(
             value["format_settings"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TimeseriesItem:
+def _deserialize_json(data: dict) -> TimeseriesItem:
     out: TimeseriesItem = {}  # type: ignore[typeddict-item]
     if data.get("timeSeriesId") is not None:
         out["time_series_id"] = data["timeSeriesId"]
@@ -57,14 +57,14 @@ def deserialize_json(data: dict) -> TimeseriesItem:
     if data.get("trimSettings") is not None:
         import capo_iotsitewise.types.trim_settings
 
-        out["trim_settings"] = capo_iotsitewise.types.trim_settings.deserialize_json(
+        out["trim_settings"] = capo_iotsitewise.types.trim_settings._deserialize_json(
             data["trimSettings"]
         )
     if data.get("formatSettings") is not None:
         import capo_iotsitewise.types.format_settings
 
         out["format_settings"] = (
-            capo_iotsitewise.types.format_settings.deserialize_json(
+            capo_iotsitewise.types.format_settings._deserialize_json(
                 data["formatSettings"]
             )
         )

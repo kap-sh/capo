@@ -29,13 +29,13 @@ class ApplicationTagResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApplicationTagResult:
+def _deserialize_json(data: dict) -> ApplicationTagResult:
     out: ApplicationTagResult = {}  # type: ignore[typeddict-item]
     if data.get("applicationTagStatus") is not None:
         import capo_service_catalog_appregistry.types.application_tag_status
 
         out["application_tag_status"] = (
-            capo_service_catalog_appregistry.types.application_tag_status.deserialize_json(
+            capo_service_catalog_appregistry.types.application_tag_status._deserialize_json(
                 data["applicationTagStatus"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> ApplicationTagResult:
         import capo_service_catalog_appregistry.types.resources_list
 
         out["resources"] = (
-            capo_service_catalog_appregistry.types.resources_list.deserialize_json(
+            capo_service_catalog_appregistry.types.resources_list._deserialize_json(
                 data["resources"]
             )
         )

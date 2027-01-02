@@ -21,7 +21,7 @@ class ResponseHeadersPolicyRemoveHeadersConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ResponseHeadersPolicyRemoveHeadersConfig, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -29,12 +29,12 @@ def serialize_xml(
     if "items" in value:
         import capo_cloudfront.types.response_headers_policy_remove_header_list
 
-        capo_cloudfront.types.response_headers_policy_remove_header_list.serialize_xml(
+        capo_cloudfront.types.response_headers_policy_remove_header_list._serialize_xml(
             value["items"], el, "Items"
         )
 
 
-def deserialize_xml(el: Element) -> ResponseHeadersPolicyRemoveHeadersConfig:
+def _deserialize_xml(el: Element) -> ResponseHeadersPolicyRemoveHeadersConfig:
     out: ResponseHeadersPolicyRemoveHeadersConfig = {}  # type: ignore[typeddict-item]
     child_quantity = el.find("Quantity")
     if child_quantity is not None:
@@ -46,7 +46,7 @@ def deserialize_xml(el: Element) -> ResponseHeadersPolicyRemoveHeadersConfig:
         import capo_cloudfront.types.response_headers_policy_remove_header_list
 
         out["items"] = (
-            capo_cloudfront.types.response_headers_policy_remove_header_list.deserialize_xml(
+            capo_cloudfront.types.response_headers_policy_remove_header_list._deserialize_xml(
                 child_items
             )
         )

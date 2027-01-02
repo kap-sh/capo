@@ -41,7 +41,7 @@ class RemediationResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RemediationResource:
+def _deserialize_json(data: dict) -> RemediationResource:
     out: RemediationResource = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> RemediationResource:
         import capo_securityhub.types.cloud_provider_name
 
         out["cloud_provider"] = (
-            capo_securityhub.types.cloud_provider_name.deserialize_json(
+            capo_securityhub.types.cloud_provider_name._deserialize_json(
                 data["CloudProvider"]
             )
         )

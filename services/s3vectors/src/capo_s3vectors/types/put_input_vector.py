@@ -20,11 +20,11 @@ class PutInputVector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutInputVector) -> dict:
+def _serialize_json(value: PutInputVector) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     import capo_s3vectors.types.vector_data
 
-    out["data"] = capo_s3vectors.types.vector_data.serialize_json(value["data"])
+    out["data"] = capo_s3vectors.types.vector_data._serialize_json(value["data"])
     out["metadata"] = value.get("metadata", {})
     return out

@@ -10,5 +10,5 @@ EstimateStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> EstimateStatus:
+def _deserialize_json(data: str) -> EstimateStatus:
     return cast(EstimateStatus, data)

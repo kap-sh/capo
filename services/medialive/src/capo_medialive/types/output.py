@@ -31,13 +31,13 @@ class Output(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Output) -> dict:
+def _serialize_json(value: Output) -> dict:
     out: dict = {}
     if "audio_description_names" in value:
         import capo_medialive.types.__list_of__string
 
         out["audioDescriptionNames"] = (
-            capo_medialive.types.__list_of__string.serialize_json(
+            capo_medialive.types.__list_of__string._serialize_json(
                 value["audio_description_names"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: Output) -> dict:
         import capo_medialive.types.__list_of__string
 
         out["captionDescriptionNames"] = (
-            capo_medialive.types.__list_of__string.serialize_json(
+            capo_medialive.types.__list_of__string._serialize_json(
                 value["caption_description_names"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(value: Output) -> dict:
     if "output_settings" in value:
         import capo_medialive.types.output_settings
 
-        out["outputSettings"] = capo_medialive.types.output_settings.serialize_json(
+        out["outputSettings"] = capo_medialive.types.output_settings._serialize_json(
             value["output_settings"]
         )
     if "video_description_name" in value:
@@ -62,13 +62,13 @@ def serialize_json(value: Output) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Output:
+def _deserialize_json(data: dict) -> Output:
     out: Output = {}  # type: ignore[typeddict-item]
     if data.get("audioDescriptionNames") is not None:
         import capo_medialive.types.__list_of__string
 
         out["audio_description_names"] = (
-            capo_medialive.types.__list_of__string.deserialize_json(
+            capo_medialive.types.__list_of__string._deserialize_json(
                 data["audioDescriptionNames"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> Output:
         import capo_medialive.types.__list_of__string
 
         out["caption_description_names"] = (
-            capo_medialive.types.__list_of__string.deserialize_json(
+            capo_medialive.types.__list_of__string._deserialize_json(
                 data["captionDescriptionNames"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> Output:
     if data.get("outputSettings") is not None:
         import capo_medialive.types.output_settings
 
-        out["output_settings"] = capo_medialive.types.output_settings.deserialize_json(
+        out["output_settings"] = capo_medialive.types.output_settings._deserialize_json(
             data["outputSettings"]
         )
     if data.get("videoDescriptionName") is not None:

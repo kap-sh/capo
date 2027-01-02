@@ -9,9 +9,9 @@ ValidationEnumValues: TypeAlias = list["capo_connect.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidationEnumValues) -> list:
+def _serialize_json(value: ValidationEnumValues) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ValidationEnumValues:
+def _deserialize_json(data: list) -> ValidationEnumValues:
     return [item for item in data if item is not None]

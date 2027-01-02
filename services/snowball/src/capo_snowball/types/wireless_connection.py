@@ -14,13 +14,13 @@ class WirelessConnection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WirelessConnection) -> dict:
+def _serialize_aws_json_1_1(value: WirelessConnection) -> dict:
     out: dict = {}
     out["IsWifiEnabled"] = value.get("is_wifi_enabled", False)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> WirelessConnection:
+def _deserialize_aws_json_1_1(data: dict) -> WirelessConnection:
     out: WirelessConnection = {}  # type: ignore[typeddict-item]
     if data.get("IsWifiEnabled") is not None:
         out["is_wifi_enabled"] = data["IsWifiEnabled"]
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> WirelessConnection:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WirelessConnection) -> dict:
+def _serialize_cbor(value: WirelessConnection) -> dict:
     out: dict = {}
     out["IsWifiEnabled"] = value.get("is_wifi_enabled", False)
     return out
 
 
-def deserialize_cbor(data: dict) -> WirelessConnection:
+def _deserialize_cbor(data: dict) -> WirelessConnection:
     out: WirelessConnection = {}  # type: ignore[typeddict-item]
     if data.get("IsWifiEnabled") is not None:
         out["is_wifi_enabled"] = data["IsWifiEnabled"]

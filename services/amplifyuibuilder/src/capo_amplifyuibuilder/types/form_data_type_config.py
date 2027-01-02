@@ -18,14 +18,14 @@ class FormDataTypeConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FormDataTypeConfig) -> dict:
+def _serialize_json(value: FormDataTypeConfig) -> dict:
     out: dict = {}
     out["dataSourceType"] = value["data_source_type"]
     out["dataTypeName"] = value["data_type_name"]
     return out
 
 
-def deserialize_json(data: dict) -> FormDataTypeConfig:
+def _deserialize_json(data: dict) -> FormDataTypeConfig:
     out: FormDataTypeConfig = {}  # type: ignore[typeddict-item]
     if data.get("dataSourceType") is not None:
         out["data_source_type"] = data["dataSourceType"]

@@ -37,11 +37,11 @@ class Delete(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Delete) -> dict:
+def _serialize_aws_json_1_0(value: Delete) -> dict:
     out: dict = {}
     import capo_dynamodb.types.key
 
-    out["Key"] = capo_dynamodb.types.key.serialize_aws_json_1_0(value["key"])
+    out["Key"] = capo_dynamodb.types.key._serialize_aws_json_1_0(value["key"])
     out["TableName"] = value["table_name"]
     if "condition_expression" in value:
         out["ConditionExpression"] = value["condition_expression"]
@@ -49,7 +49,7 @@ def serialize_aws_json_1_0(value: Delete) -> dict:
         import capo_dynamodb.types.expression_attribute_name_map
 
         out["ExpressionAttributeNames"] = (
-            capo_dynamodb.types.expression_attribute_name_map.serialize_aws_json_1_0(
+            capo_dynamodb.types.expression_attribute_name_map._serialize_aws_json_1_0(
                 value["expression_attribute_names"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_aws_json_1_0(value: Delete) -> dict:
         import capo_dynamodb.types.expression_attribute_value_map
 
         out["ExpressionAttributeValues"] = (
-            capo_dynamodb.types.expression_attribute_value_map.serialize_aws_json_1_0(
+            capo_dynamodb.types.expression_attribute_value_map._serialize_aws_json_1_0(
                 value["expression_attribute_values"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_0(value: Delete) -> dict:
         import capo_dynamodb.types.return_values_on_condition_check_failure
 
         out["ReturnValuesOnConditionCheckFailure"] = (
-            capo_dynamodb.types.return_values_on_condition_check_failure.serialize_aws_json_1_0(
+            capo_dynamodb.types.return_values_on_condition_check_failure._serialize_aws_json_1_0(
                 value["return_values_on_condition_check_failure"]
             )
         )

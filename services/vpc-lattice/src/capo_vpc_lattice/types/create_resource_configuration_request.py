@@ -59,24 +59,24 @@ class CreateResourceConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateResourceConfigurationRequest) -> dict:
+def _serialize_json(value: CreateResourceConfigurationRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_vpc_lattice.types.resource_configuration_type
 
-    out["type"] = capo_vpc_lattice.types.resource_configuration_type.serialize_json(
+    out["type"] = capo_vpc_lattice.types.resource_configuration_type._serialize_json(
         value["type"]
     )
     if "port_ranges" in value:
         import capo_vpc_lattice.types.port_range_list
 
-        out["portRanges"] = capo_vpc_lattice.types.port_range_list.serialize_json(
+        out["portRanges"] = capo_vpc_lattice.types.port_range_list._serialize_json(
             value["port_ranges"]
         )
     if "protocol" in value:
         import capo_vpc_lattice.types.protocol_type
 
-        out["protocol"] = capo_vpc_lattice.types.protocol_type.serialize_json(
+        out["protocol"] = capo_vpc_lattice.types.protocol_type._serialize_json(
             value["protocol"]
         )
     if "resource_gateway_identifier" in value:
@@ -89,7 +89,7 @@ def serialize_json(value: CreateResourceConfigurationRequest) -> dict:
         import capo_vpc_lattice.types.resource_configuration_definition
 
         out["resourceConfigurationDefinition"] = (
-            capo_vpc_lattice.types.resource_configuration_definition.serialize_json(
+            capo_vpc_lattice.types.resource_configuration_definition._serialize_json(
                 value["resource_configuration_definition"]
             )
         )
@@ -108,5 +108,5 @@ def serialize_json(value: CreateResourceConfigurationRequest) -> dict:
     if "tags" in value:
         import capo_vpc_lattice.types.tag_map
 
-        out["tags"] = capo_vpc_lattice.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_vpc_lattice.types.tag_map._serialize_json(value["tags"])
     return out

@@ -21,7 +21,7 @@ class SidewalkSingleStartImportInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SidewalkSingleStartImportInfo) -> dict:
+def _serialize_json(value: SidewalkSingleStartImportInfo) -> dict:
     out: dict = {}
     if "sidewalk_manufacturing_sn" in value:
         out["SidewalkManufacturingSn"] = value["sidewalk_manufacturing_sn"]
@@ -29,7 +29,7 @@ def serialize_json(value: SidewalkSingleStartImportInfo) -> dict:
         import capo_iot_wireless.types.sidewalk_positioning
 
         out["Positioning"] = (
-            capo_iot_wireless.types.sidewalk_positioning.serialize_json(
+            capo_iot_wireless.types.sidewalk_positioning._serialize_json(
                 value["positioning"]
             )
         )

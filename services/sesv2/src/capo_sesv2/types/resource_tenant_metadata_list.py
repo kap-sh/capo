@@ -11,12 +11,12 @@ ResourceTenantMetadataList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResourceTenantMetadataList:
+def _deserialize_json(data: list) -> ResourceTenantMetadataList:
     import capo_sesv2.types.resource_tenant_metadata
 
     out: ResourceTenantMetadataList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sesv2.types.resource_tenant_metadata.deserialize_json(item))
+        out.append(capo_sesv2.types.resource_tenant_metadata._deserialize_json(item))
     return out

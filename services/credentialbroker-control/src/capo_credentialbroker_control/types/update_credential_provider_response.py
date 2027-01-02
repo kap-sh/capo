@@ -44,7 +44,7 @@ class UpdateCredentialProviderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateCredentialProviderResponse:
+def _deserialize_json(data: dict) -> UpdateCredentialProviderResponse:
     out: UpdateCredentialProviderResponse = {}  # type: ignore[typeddict-item]
     if data.get("credentialProviderArn") is not None:
         out["credential_provider_arn"] = data["credentialProviderArn"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> UpdateCredentialProviderResponse:
         import capo_credentialbroker_control.types.provider_type
 
         out["provider_type"] = (
-            capo_credentialbroker_control.types.provider_type.deserialize_json(
+            capo_credentialbroker_control.types.provider_type._deserialize_json(
                 data["providerType"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> UpdateCredentialProviderResponse:
         import capo_credentialbroker_control.types.provider_status
 
         out["status"] = (
-            capo_credentialbroker_control.types.provider_status.deserialize_json(
+            capo_credentialbroker_control.types.provider_status._deserialize_json(
                 data["status"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> UpdateCredentialProviderResponse:
         import capo_credentialbroker_control.types.credential_provider_configuration_output
 
         out["provider_configuration"] = (
-            capo_credentialbroker_control.types.credential_provider_configuration_output.deserialize_json(
+            capo_credentialbroker_control.types.credential_provider_configuration_output._deserialize_json(
                 data["providerConfiguration"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> UpdateCredentialProviderResponse:
         import capo_credentialbroker_control.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_credentialbroker_control.types._prelude.timestamp.deserialize_json(
+            capo_credentialbroker_control.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> UpdateCredentialProviderResponse:
         import capo_credentialbroker_control.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_credentialbroker_control.types._prelude.timestamp.deserialize_json(
+            capo_credentialbroker_control.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

@@ -87,7 +87,7 @@ class Finding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Finding:
+def _deserialize_json(data: dict) -> Finding:
     out: Finding = {}  # type: ignore[typeddict-item]
     if data.get("findingArn") is not None:
         out["finding_arn"] = data["findingArn"]
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> Finding:
     if data.get("remediation") is not None:
         import capo_inspector2.types.remediation
 
-        out["remediation"] = capo_inspector2.types.remediation.deserialize_json(
+        out["remediation"] = capo_inspector2.types.remediation._deserialize_json(
             data["remediation"]
         )
     else:
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> Finding:
         import capo_inspector2.types.date_time_timestamp
 
         out["first_observed_at"] = (
-            capo_inspector2.types.date_time_timestamp.deserialize_json(
+            capo_inspector2.types.date_time_timestamp._deserialize_json(
                 data["firstObservedAt"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_json(data: dict) -> Finding:
         import capo_inspector2.types.date_time_timestamp
 
         out["last_observed_at"] = (
-            capo_inspector2.types.date_time_timestamp.deserialize_json(
+            capo_inspector2.types.date_time_timestamp._deserialize_json(
                 data["lastObservedAt"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_json(data: dict) -> Finding:
     if data.get("updatedAt") is not None:
         import capo_inspector2.types.date_time_timestamp
 
-        out["updated_at"] = capo_inspector2.types.date_time_timestamp.deserialize_json(
+        out["updated_at"] = capo_inspector2.types.date_time_timestamp._deserialize_json(
             data["updatedAt"]
         )
     if data.get("status") is not None:
@@ -160,7 +160,7 @@ def deserialize_json(data: dict) -> Finding:
     if data.get("resources") is not None:
         import capo_inspector2.types.resource_list
 
-        out["resources"] = capo_inspector2.types.resource_list.deserialize_json(
+        out["resources"] = capo_inspector2.types.resource_list._deserialize_json(
             data["resources"]
         )
     else:
@@ -171,7 +171,7 @@ def deserialize_json(data: dict) -> Finding:
         import capo_inspector2.types.inspector_score_details
 
         out["inspector_score_details"] = (
-            capo_inspector2.types.inspector_score_details.deserialize_json(
+            capo_inspector2.types.inspector_score_details._deserialize_json(
                 data["inspectorScoreDetails"]
             )
         )
@@ -179,7 +179,7 @@ def deserialize_json(data: dict) -> Finding:
         import capo_inspector2.types.network_reachability_details
 
         out["network_reachability_details"] = (
-            capo_inspector2.types.network_reachability_details.deserialize_json(
+            capo_inspector2.types.network_reachability_details._deserialize_json(
                 data["networkReachabilityDetails"]
             )
         )
@@ -187,7 +187,7 @@ def deserialize_json(data: dict) -> Finding:
         import capo_inspector2.types.package_vulnerability_details
 
         out["package_vulnerability_details"] = (
-            capo_inspector2.types.package_vulnerability_details.deserialize_json(
+            capo_inspector2.types.package_vulnerability_details._deserialize_json(
                 data["packageVulnerabilityDetails"]
             )
         )
@@ -199,7 +199,7 @@ def deserialize_json(data: dict) -> Finding:
         import capo_inspector2.types.exploitability_details
 
         out["exploitability_details"] = (
-            capo_inspector2.types.exploitability_details.deserialize_json(
+            capo_inspector2.types.exploitability_details._deserialize_json(
                 data["exploitabilityDetails"]
             )
         )
@@ -207,12 +207,12 @@ def deserialize_json(data: dict) -> Finding:
         import capo_inspector2.types.code_vulnerability_details
 
         out["code_vulnerability_details"] = (
-            capo_inspector2.types.code_vulnerability_details.deserialize_json(
+            capo_inspector2.types.code_vulnerability_details._deserialize_json(
                 data["codeVulnerabilityDetails"]
             )
         )
     if data.get("epss") is not None:
         import capo_inspector2.types.epss_details
 
-        out["epss"] = capo_inspector2.types.epss_details.deserialize_json(data["epss"])
+        out["epss"] = capo_inspector2.types.epss_details._deserialize_json(data["epss"])
     return out

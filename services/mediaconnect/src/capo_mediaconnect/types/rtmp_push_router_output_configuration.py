@@ -22,7 +22,7 @@ class RtmpPushRouterOutputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RtmpPushRouterOutputConfiguration) -> dict:
+def _serialize_json(value: RtmpPushRouterOutputConfiguration) -> dict:
     out: dict = {}
     out["destinationAddress"] = value["destination_address"]
     out["destinationPort"] = value["destination_port"]
@@ -31,13 +31,13 @@ def serialize_json(value: RtmpPushRouterOutputConfiguration) -> dict:
     if "tls_encryption" in value:
         import capo_mediaconnect.types.tls_encryption
 
-        out["tlsEncryption"] = capo_mediaconnect.types.tls_encryption.serialize_json(
+        out["tlsEncryption"] = capo_mediaconnect.types.tls_encryption._serialize_json(
             value["tls_encryption"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> RtmpPushRouterOutputConfiguration:
+def _deserialize_json(data: dict) -> RtmpPushRouterOutputConfiguration:
     out: RtmpPushRouterOutputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("destinationAddress") is not None:
         out["destination_address"] = data["destinationAddress"]
@@ -58,7 +58,9 @@ def deserialize_json(data: dict) -> RtmpPushRouterOutputConfiguration:
     if data.get("tlsEncryption") is not None:
         import capo_mediaconnect.types.tls_encryption
 
-        out["tls_encryption"] = capo_mediaconnect.types.tls_encryption.deserialize_json(
-            data["tlsEncryption"]
+        out["tls_encryption"] = (
+            capo_mediaconnect.types.tls_encryption._deserialize_json(
+                data["tlsEncryption"]
+            )
         )
     return out

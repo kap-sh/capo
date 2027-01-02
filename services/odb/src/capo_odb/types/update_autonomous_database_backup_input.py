@@ -16,7 +16,7 @@ class UpdateAutonomousDatabaseBackupInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateAutonomousDatabaseBackupInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateAutonomousDatabaseBackupInput) -> dict:
     out: dict = {}
     out["autonomousDatabaseBackupId"] = value["autonomous_database_backup_id"]
     if "retention_period_in_days" in value:

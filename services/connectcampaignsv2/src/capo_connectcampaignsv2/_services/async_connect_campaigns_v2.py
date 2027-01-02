@@ -195,7 +195,7 @@ class AsyncConnectCampaignsV2Client:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -296,12 +296,12 @@ class AsyncConnectCampaignsV2Client:
             import capo_connectcampaignsv2.types.create_campaign_request
 
             return (
-                capo_connectcampaignsv2.types.create_campaign_request.redact_sensitive(
+                capo_connectcampaignsv2.types.create_campaign_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateCampaign", redact_input=_redact_input),
         )
@@ -365,7 +365,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCampaign")
         )
         input_: capo_connectcampaignsv2.types.delete_campaign_request.DeleteCampaignRequest = {
@@ -411,7 +411,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCampaignChannelSubtypeConfig")
         )
         input_: capo_connectcampaignsv2.types.delete_campaign_channel_subtype_config_request.DeleteCampaignChannelSubtypeConfigRequest = {
@@ -459,7 +459,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCampaignCommunicationLimits")
         )
         input_: capo_connectcampaignsv2.types.delete_campaign_communication_limits_request.DeleteCampaignCommunicationLimitsRequest = {
@@ -507,7 +507,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCampaignCommunicationTime")
         )
         input_: capo_connectcampaignsv2.types.delete_campaign_communication_time_request.DeleteCampaignCommunicationTimeRequest = {
@@ -554,7 +554,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCampaignEntryLimits")
         )
         input_: capo_connectcampaignsv2.types.delete_campaign_entry_limits_request.DeleteCampaignEntryLimitsRequest = {
@@ -603,7 +603,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnectInstanceConfig")
         )
         input_: capo_connectcampaignsv2.types.delete_connect_instance_config_request.DeleteConnectInstanceConfigRequest = {
@@ -651,7 +651,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnectInstanceIntegration")
         )
         input_: capo_connectcampaignsv2.types.delete_connect_instance_integration_request.DeleteConnectInstanceIntegrationRequest = {
@@ -697,7 +697,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInstanceOnboardingJob")
         )
         input_: capo_connectcampaignsv2.types.delete_instance_onboarding_job_request.DeleteInstanceOnboardingJobRequest = {
@@ -748,11 +748,11 @@ class AsyncConnectCampaignsV2Client:
         ) -> dict[str, Any]:
             import capo_connectcampaignsv2.types.describe_campaign_response
 
-            return capo_connectcampaignsv2.types.describe_campaign_response.redact_sensitive(
+            return capo_connectcampaignsv2.types.describe_campaign_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeCampaign", redact_output=_redact_output),
         )
@@ -800,7 +800,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCampaignState")
         )
         input_: capo_connectcampaignsv2.types.get_campaign_state_request.GetCampaignStateRequest = {
@@ -846,7 +846,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCampaignStateBatch")
         )
         input_: capo_connectcampaignsv2.types.get_campaign_state_batch_request.GetCampaignStateBatchRequest = {
@@ -892,7 +892,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnectInstanceConfig")
         )
         input_: capo_connectcampaignsv2.types.get_connect_instance_config_request.GetConnectInstanceConfigRequest = {
@@ -938,7 +938,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInstanceCommunicationLimits")
         )
         input_: capo_connectcampaignsv2.types.get_instance_communication_limits_request.GetInstanceCommunicationLimitsRequest = {
@@ -984,7 +984,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInstanceOnboardingJobStatus")
         )
         input_: capo_connectcampaignsv2.types.get_instance_onboarding_job_status_request.GetInstanceOnboardingJobStatusRequest = {
@@ -1037,7 +1037,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCampaigns")
         )
         input_: capo_connectcampaignsv2.types.list_campaigns_request.ListCampaignsRequest = {}
@@ -1126,7 +1126,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConnectInstanceIntegrations")
         )
         input_: capo_connectcampaignsv2.types.list_connect_instance_integrations_request.ListConnectInstanceIntegrationsRequest = {
@@ -1205,7 +1205,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_connectcampaignsv2.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1252,7 +1252,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PauseCampaign")
         )
         input_: capo_connectcampaignsv2.types.pause_campaign_request.PauseCampaignRequest = {
@@ -1299,7 +1299,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutConnectInstanceIntegration")
         )
         input_: capo_connectcampaignsv2.types.put_connect_instance_integration_request.PutConnectInstanceIntegrationRequest = {
@@ -1346,7 +1346,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutInstanceCommunicationLimits")
         )
         input_: capo_connectcampaignsv2.types.put_instance_communication_limits_request.PutInstanceCommunicationLimitsRequest = {
@@ -1402,11 +1402,11 @@ class AsyncConnectCampaignsV2Client:
         ) -> dict[str, Any]:
             import capo_connectcampaignsv2.types.put_outbound_request_batch_request
 
-            return capo_connectcampaignsv2.types.put_outbound_request_batch_request.redact_sensitive(
+            return capo_connectcampaignsv2.types.put_outbound_request_batch_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutOutboundRequestBatch", redact_input=_redact_input),
         )
@@ -1458,7 +1458,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutProfileOutboundRequestBatch")
         )
         input_: capo_connectcampaignsv2.types.put_profile_outbound_request_batch_request.PutProfileOutboundRequestBatchRequest = {
@@ -1506,7 +1506,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResumeCampaign")
         )
         input_: capo_connectcampaignsv2.types.resume_campaign_request.ResumeCampaignRequest = {
@@ -1553,7 +1553,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartCampaign")
         )
         input_: capo_connectcampaignsv2.types.start_campaign_request.StartCampaignRequest = {
@@ -1602,7 +1602,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartInstanceOnboardingJob")
         )
         input_: capo_connectcampaignsv2.types.start_instance_onboarding_job_request.StartInstanceOnboardingJobRequest = {
@@ -1650,7 +1650,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopCampaign")
         )
         input_: capo_connectcampaignsv2.types.stop_campaign_request.StopCampaignRequest = {
@@ -1696,7 +1696,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_connectcampaignsv2.types.tag_resource_request.TagResourceRequest = {
@@ -1743,7 +1743,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_connectcampaignsv2.types.untag_resource_request.UntagResourceRequest = {
@@ -1795,11 +1795,11 @@ class AsyncConnectCampaignsV2Client:
         ) -> dict[str, Any]:
             import capo_connectcampaignsv2.types.update_campaign_channel_subtype_config_request
 
-            return capo_connectcampaignsv2.types.update_campaign_channel_subtype_config_request.redact_sensitive(
+            return capo_connectcampaignsv2.types.update_campaign_channel_subtype_config_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateCampaignChannelSubtypeConfig", redact_input=_redact_input
@@ -1850,7 +1850,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCampaignCommunicationLimits")
         )
         input_: capo_connectcampaignsv2.types.update_campaign_communication_limits_request.UpdateCampaignCommunicationLimitsRequest = {
@@ -1898,7 +1898,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCampaignCommunicationTime")
         )
         input_: capo_connectcampaignsv2.types.update_campaign_communication_time_request.UpdateCampaignCommunicationTimeRequest = {
@@ -1946,7 +1946,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCampaignEntryLimits")
         )
         input_: capo_connectcampaignsv2.types.update_campaign_entry_limits_request.UpdateCampaignEntryLimitsRequest = {
@@ -1994,7 +1994,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCampaignFlowAssociation")
         )
         input_: capo_connectcampaignsv2.types.update_campaign_flow_association_request.UpdateCampaignFlowAssociationRequest = {
@@ -2041,7 +2041,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCampaignName")
         )
         input_: capo_connectcampaignsv2.types.update_campaign_name_request.UpdateCampaignNameRequest = {
@@ -2089,7 +2089,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCampaignSchedule")
         )
         input_: capo_connectcampaignsv2.types.update_campaign_schedule_request.UpdateCampaignScheduleRequest = {
@@ -2137,7 +2137,7 @@ class AsyncConnectCampaignsV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCampaignSource")
         )
         input_: capo_connectcampaignsv2.types.update_campaign_source_request.UpdateCampaignSourceRequest = {

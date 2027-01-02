@@ -46,7 +46,7 @@ class ResiliencyPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResiliencyPolicy:
+def _deserialize_json(data: dict) -> ResiliencyPolicy:
     out: ResiliencyPolicy = {}  # type: ignore[typeddict-item]
     if data.get("policyArn") is not None:
         out["policy_arn"] = data["policyArn"]
@@ -58,44 +58,44 @@ def deserialize_json(data: dict) -> ResiliencyPolicy:
         import capo_resiliencehub.types.data_location_constraint
 
         out["data_location_constraint"] = (
-            capo_resiliencehub.types.data_location_constraint.deserialize_json(
+            capo_resiliencehub.types.data_location_constraint._deserialize_json(
                 data["dataLocationConstraint"]
             )
         )
     if data.get("tier") is not None:
         import capo_resiliencehub.types.resiliency_policy_tier
 
-        out["tier"] = capo_resiliencehub.types.resiliency_policy_tier.deserialize_json(
+        out["tier"] = capo_resiliencehub.types.resiliency_policy_tier._deserialize_json(
             data["tier"]
         )
     if data.get("estimatedCostTier") is not None:
         import capo_resiliencehub.types.estimated_cost_tier
 
         out["estimated_cost_tier"] = (
-            capo_resiliencehub.types.estimated_cost_tier.deserialize_json(
+            capo_resiliencehub.types.estimated_cost_tier._deserialize_json(
                 data["estimatedCostTier"]
             )
         )
     if data.get("policy") is not None:
         import capo_resiliencehub.types.disruption_policy
 
-        out["policy"] = capo_resiliencehub.types.disruption_policy.deserialize_json(
+        out["policy"] = capo_resiliencehub.types.disruption_policy._deserialize_json(
             data["policy"]
         )
     if data.get("creationTime") is not None:
         import capo_resiliencehub.types.time_stamp
 
-        out["creation_time"] = capo_resiliencehub.types.time_stamp.deserialize_json(
+        out["creation_time"] = capo_resiliencehub.types.time_stamp._deserialize_json(
             data["creationTime"]
         )
     if data.get("tags") is not None:
         import capo_resiliencehub.types.tag_map
 
-        out["tags"] = capo_resiliencehub.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_resiliencehub.types.tag_map._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: ResiliencyPolicy) -> dict[str, Any]:
+def _redact_sensitive(value: ResiliencyPolicy) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

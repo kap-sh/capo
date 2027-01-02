@@ -11,9 +11,9 @@ ProgrammingLanguage: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProgrammingLanguage) -> str:
+def _serialize_json(value: ProgrammingLanguage) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ProgrammingLanguage:
+def _deserialize_json(data: str) -> ProgrammingLanguage:
     return cast(ProgrammingLanguage, data)

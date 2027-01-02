@@ -29,13 +29,13 @@ class IdleSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IdleSettings) -> dict:
+def _serialize_aws_json_1_1(value: IdleSettings) -> dict:
     out: dict = {}
     if "lifecycle_management" in value:
         import capo_sagemaker.types.lifecycle_management
 
         out["LifecycleManagement"] = (
-            capo_sagemaker.types.lifecycle_management.serialize_aws_json_1_1(
+            capo_sagemaker.types.lifecycle_management._serialize_aws_json_1_1(
                 value["lifecycle_management"]
             )
         )
@@ -48,13 +48,13 @@ def serialize_aws_json_1_1(value: IdleSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IdleSettings:
+def _deserialize_aws_json_1_1(data: dict) -> IdleSettings:
     out: IdleSettings = {}  # type: ignore[typeddict-item]
     if data.get("LifecycleManagement") is not None:
         import capo_sagemaker.types.lifecycle_management
 
         out["lifecycle_management"] = (
-            capo_sagemaker.types.lifecycle_management.deserialize_aws_json_1_1(
+            capo_sagemaker.types.lifecycle_management._deserialize_aws_json_1_1(
                 data["LifecycleManagement"]
             )
         )

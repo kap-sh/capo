@@ -18,13 +18,13 @@ class DescribeSecurityPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeSecurityPolicyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeSecurityPolicyResponse:
     out: DescribeSecurityPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("SecurityPolicy") is not None:
         import capo_transfer.types.described_security_policy
 
         out["security_policy"] = (
-            capo_transfer.types.described_security_policy.deserialize_aws_json_1_1(
+            capo_transfer.types.described_security_policy._deserialize_aws_json_1_1(
                 data["SecurityPolicy"]
             )
         )

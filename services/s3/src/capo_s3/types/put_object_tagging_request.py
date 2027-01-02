@@ -39,8 +39,8 @@ class PutObjectTaggingRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: PutObjectTaggingRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: PutObjectTaggingRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.tagging
 
-    capo_s3.types.tagging.serialize_xml(value["tagging"], el, "Tagging")
+    capo_s3.types.tagging._serialize_xml(value["tagging"], el, "Tagging")

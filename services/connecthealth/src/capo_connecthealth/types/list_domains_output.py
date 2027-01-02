@@ -16,12 +16,12 @@ class ListDomainsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDomainsOutput:
+def _deserialize_json(data: dict) -> ListDomainsOutput:
     out: ListDomainsOutput = {}  # type: ignore[typeddict-item]
     if data.get("domains") is not None:
         import capo_connecthealth.types.domain_summary_list
 
-        out["domains"] = capo_connecthealth.types.domain_summary_list.deserialize_json(
+        out["domains"] = capo_connecthealth.types.domain_summary_list._deserialize_json(
             data["domains"]
         )
     else:

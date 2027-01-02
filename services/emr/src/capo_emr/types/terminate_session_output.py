@@ -20,7 +20,7 @@ class TerminateSessionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TerminateSessionOutput:
+def _deserialize_aws_json_1_1(data: dict) -> TerminateSessionOutput:
     out: TerminateSessionOutput = {}  # type: ignore[typeddict-item]
     if data.get("ClusterId") is not None:
         out["cluster_id"] = data["ClusterId"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> TerminateSessionOutput:
     if data.get("State") is not None:
         import capo_emr.types.session_state
 
-        out["state"] = capo_emr.types.session_state.deserialize_aws_json_1_1(
+        out["state"] = capo_emr.types.session_state._deserialize_aws_json_1_1(
             data["State"]
         )
     return out

@@ -17,6 +17,6 @@ class GetIngestionStreamRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIngestionStreamRequest) -> dict:
+def _serialize_json(value: GetIngestionStreamRequest) -> dict:
     out: dict = {}
     return out

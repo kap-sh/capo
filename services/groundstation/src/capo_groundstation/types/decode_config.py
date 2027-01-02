@@ -14,13 +14,13 @@ class DecodeConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DecodeConfig) -> dict:
+def _serialize_json(value: DecodeConfig) -> dict:
     out: dict = {}
     out["unvalidatedJSON"] = value["unvalidated_json"]
     return out
 
 
-def deserialize_json(data: dict) -> DecodeConfig:
+def _deserialize_json(data: dict) -> DecodeConfig:
     out: DecodeConfig = {}  # type: ignore[typeddict-item]
     if data.get("unvalidatedJSON") is not None:
         out["unvalidated_json"] = data["unvalidatedJSON"]

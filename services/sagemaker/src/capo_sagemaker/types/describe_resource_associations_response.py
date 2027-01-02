@@ -29,7 +29,7 @@ class DescribeResourceAssociationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeResourceAssociationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeResourceAssociationsResponse:
     out: DescribeResourceAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SMCapacityReservationArn") is not None:
         out["sm_capacity_reservation_arn"] = data["SMCapacityReservationArn"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeResourceAssociationsResponse
         import capo_sagemaker.types.capacity_reservation_resource_associations
 
         out["resource_associations"] = (
-            capo_sagemaker.types.capacity_reservation_resource_associations.deserialize_aws_json_1_1(
+            capo_sagemaker.types.capacity_reservation_resource_associations._deserialize_aws_json_1_1(
                 data["ResourceAssociations"]
             )
         )

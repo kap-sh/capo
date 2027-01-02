@@ -26,7 +26,7 @@ class ValidStorageOptions(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ValidStorageOptions:
+def _deserialize_query(el: Element) -> ValidStorageOptions:
     out: ValidStorageOptions = {}  # type: ignore[typeddict-item]
     child_storage_type = el.find("StorageType")
     if child_storage_type is not None:
@@ -35,14 +35,14 @@ def deserialize_query(el: Element) -> ValidStorageOptions:
     if child_storage_size is not None:
         import capo_neptune.types.range_list
 
-        out["storage_size"] = capo_neptune.types.range_list.deserialize_query(
+        out["storage_size"] = capo_neptune.types.range_list._deserialize_query(
             child_storage_size
         )
     child_provisioned_iops = el.find("ProvisionedIops")
     if child_provisioned_iops is not None:
         import capo_neptune.types.range_list
 
-        out["provisioned_iops"] = capo_neptune.types.range_list.deserialize_query(
+        out["provisioned_iops"] = capo_neptune.types.range_list._deserialize_query(
             child_provisioned_iops
         )
     child_iops_to_storage_ratio = el.find("IopsToStorageRatio")
@@ -50,7 +50,7 @@ def deserialize_query(el: Element) -> ValidStorageOptions:
         import capo_neptune.types.double_range_list
 
         out["iops_to_storage_ratio"] = (
-            capo_neptune.types.double_range_list.deserialize_query(
+            capo_neptune.types.double_range_list._deserialize_query(
                 child_iops_to_storage_ratio
             )
         )

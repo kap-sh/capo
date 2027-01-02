@@ -21,30 +21,30 @@ class ExtensionsV3(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExtensionsV3) -> dict:
+def _serialize_json(value: ExtensionsV3) -> dict:
     out: dict = {}
     import capo_pca_connector_ad.types.key_usage
 
-    out["KeyUsage"] = capo_pca_connector_ad.types.key_usage.serialize_json(
+    out["KeyUsage"] = capo_pca_connector_ad.types.key_usage._serialize_json(
         value["key_usage"]
     )
     if "application_policies" in value:
         import capo_pca_connector_ad.types.application_policies
 
         out["ApplicationPolicies"] = (
-            capo_pca_connector_ad.types.application_policies.serialize_json(
+            capo_pca_connector_ad.types.application_policies._serialize_json(
                 value["application_policies"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ExtensionsV3:
+def _deserialize_json(data: dict) -> ExtensionsV3:
     out: ExtensionsV3 = {}  # type: ignore[typeddict-item]
     if data.get("KeyUsage") is not None:
         import capo_pca_connector_ad.types.key_usage
 
-        out["key_usage"] = capo_pca_connector_ad.types.key_usage.deserialize_json(
+        out["key_usage"] = capo_pca_connector_ad.types.key_usage._deserialize_json(
             data["KeyUsage"]
         )
     else:
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> ExtensionsV3:
         import capo_pca_connector_ad.types.application_policies
 
         out["application_policies"] = (
-            capo_pca_connector_ad.types.application_policies.deserialize_json(
+            capo_pca_connector_ad.types.application_policies._deserialize_json(
                 data["ApplicationPolicies"]
             )
         )

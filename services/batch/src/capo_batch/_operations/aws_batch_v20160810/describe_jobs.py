@@ -32,11 +32,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ClientException":
-            raise capo_batch.errors.client_exception.ClientException.from_json(
+            raise capo_batch.errors.client_exception.ClientException._from_json(
                 data, message, response=response
             )
         case "ServerException":
-            raise capo_batch.errors.server_exception.ServerException.from_json(
+            raise capo_batch.errors.server_exception.ServerException._from_json(
                 data, message, response=response
             )
         case _:
@@ -47,7 +47,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_batch.types.describe_jobs_response.DescribeJobsResponse:
     out: capo_batch.types.describe_jobs_response.DescribeJobsResponse = (
-        capo_batch.types.describe_jobs_response.deserialize_json(
+        capo_batch.types.describe_jobs_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -58,7 +58,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_batch.types.describe_jobs_response.DescribeJobsResponse:
     out: capo_batch.types.describe_jobs_response.DescribeJobsResponse = (
-        capo_batch.types.describe_jobs_response.deserialize_json(
+        capo_batch.types.describe_jobs_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -109,7 +109,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_batch.types.describe_jobs_request.serialize_json(input_), allow_nan=False
+        capo_batch.types.describe_jobs_request._serialize_json(input_), allow_nan=False
     ).encode()
     headers["content-type"] = "application/json"
     signer = (

@@ -14,7 +14,7 @@ class DeleteLicenseManagerReportGeneratorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteLicenseManagerReportGeneratorRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteLicenseManagerReportGeneratorRequest) -> dict:
     out: dict = {}
     out["LicenseManagerReportGeneratorArn"] = value[
         "license_manager_report_generator_arn"

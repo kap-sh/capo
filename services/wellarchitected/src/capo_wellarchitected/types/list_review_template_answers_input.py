@@ -23,6 +23,6 @@ class ListReviewTemplateAnswersInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListReviewTemplateAnswersInput) -> dict:
+def _serialize_json(value: ListReviewTemplateAnswersInput) -> dict:
     out: dict = {}
     return out

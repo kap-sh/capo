@@ -21,7 +21,7 @@ class ListAssetsForLicenseAssetGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAssetsForLicenseAssetGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListAssetsForLicenseAssetGroupRequest) -> dict:
     out: dict = {}
     out["LicenseAssetGroupArn"] = value["license_asset_group_arn"]
     out["AssetType"] = value["asset_type"]

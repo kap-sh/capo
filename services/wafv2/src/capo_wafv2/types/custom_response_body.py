@@ -17,24 +17,24 @@ class CustomResponseBody(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomResponseBody) -> dict:
+def _serialize_aws_json_1_1(value: CustomResponseBody) -> dict:
     out: dict = {}
     import capo_wafv2.types.response_content_type
 
-    out["ContentType"] = capo_wafv2.types.response_content_type.serialize_aws_json_1_1(
+    out["ContentType"] = capo_wafv2.types.response_content_type._serialize_aws_json_1_1(
         value["content_type"]
     )
     out["Content"] = value["content"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CustomResponseBody:
+def _deserialize_aws_json_1_1(data: dict) -> CustomResponseBody:
     out: CustomResponseBody = {}  # type: ignore[typeddict-item]
     if data.get("ContentType") is not None:
         import capo_wafv2.types.response_content_type
 
         out["content_type"] = (
-            capo_wafv2.types.response_content_type.deserialize_aws_json_1_1(
+            capo_wafv2.types.response_content_type._deserialize_aws_json_1_1(
                 data["ContentType"]
             )
         )

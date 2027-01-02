@@ -18,7 +18,7 @@ class FleetAmountCapability(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FleetAmountCapability) -> dict:
+def _serialize_json(value: FleetAmountCapability) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["min"] = (
@@ -43,7 +43,7 @@ def serialize_json(value: FleetAmountCapability) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FleetAmountCapability:
+def _deserialize_json(data: dict) -> FleetAmountCapability:
     out: FleetAmountCapability = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

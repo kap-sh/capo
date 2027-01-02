@@ -28,27 +28,27 @@ class ForwardedValues(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ForwardedValues, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ForwardedValues, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "QueryString").text = "true" if value["query_string"] else "false"
     import capo_cloudfront.types.cookie_preference
 
-    capo_cloudfront.types.cookie_preference.serialize_xml(
+    capo_cloudfront.types.cookie_preference._serialize_xml(
         value["cookies"], el, "Cookies"
     )
     if "headers" in value:
         import capo_cloudfront.types.headers
 
-        capo_cloudfront.types.headers.serialize_xml(value["headers"], el, "Headers")
+        capo_cloudfront.types.headers._serialize_xml(value["headers"], el, "Headers")
     if "query_string_cache_keys" in value:
         import capo_cloudfront.types.query_string_cache_keys
 
-        capo_cloudfront.types.query_string_cache_keys.serialize_xml(
+        capo_cloudfront.types.query_string_cache_keys._serialize_xml(
             value["query_string_cache_keys"], el, "QueryStringCacheKeys"
         )
 
 
-def deserialize_xml(el: Element) -> ForwardedValues:
+def _deserialize_xml(el: Element) -> ForwardedValues:
     out: ForwardedValues = {}  # type: ignore[typeddict-item]
     child_query_string = el.find("QueryString")
     if child_query_string is not None:
@@ -59,7 +59,7 @@ def deserialize_xml(el: Element) -> ForwardedValues:
     if child_cookies is not None:
         import capo_cloudfront.types.cookie_preference
 
-        out["cookies"] = capo_cloudfront.types.cookie_preference.deserialize_xml(
+        out["cookies"] = capo_cloudfront.types.cookie_preference._deserialize_xml(
             child_cookies
         )
     else:
@@ -68,13 +68,13 @@ def deserialize_xml(el: Element) -> ForwardedValues:
     if child_headers is not None:
         import capo_cloudfront.types.headers
 
-        out["headers"] = capo_cloudfront.types.headers.deserialize_xml(child_headers)
+        out["headers"] = capo_cloudfront.types.headers._deserialize_xml(child_headers)
     child_query_string_cache_keys = el.find("QueryStringCacheKeys")
     if child_query_string_cache_keys is not None:
         import capo_cloudfront.types.query_string_cache_keys
 
         out["query_string_cache_keys"] = (
-            capo_cloudfront.types.query_string_cache_keys.deserialize_xml(
+            capo_cloudfront.types.query_string_cache_keys._deserialize_xml(
                 child_query_string_cache_keys
             )
         )

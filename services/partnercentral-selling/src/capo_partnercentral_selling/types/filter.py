@@ -52,13 +52,13 @@ class Filter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Filter) -> dict:
+def _serialize_aws_json_1_0(value: Filter) -> dict:
     out: dict = {}
     if "and_all_filters" in value:
         import capo_partnercentral_selling.types.filter_list
 
         out["AndAllFilters"] = (
-            capo_partnercentral_selling.types.filter_list.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.filter_list._serialize_aws_json_1_0(
                 value["and_all_filters"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_aws_json_1_0(value: Filter) -> dict:
         import capo_partnercentral_selling.types.filter_list
 
         out["OrAllFilters"] = (
-            capo_partnercentral_selling.types.filter_list.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.filter_list._serialize_aws_json_1_0(
                 value["or_all_filters"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_aws_json_1_0(value: Filter) -> dict:
         import capo_partnercentral_selling.types.filter
 
         out["NotFilter"] = (
-            capo_partnercentral_selling.types.filter.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.filter._serialize_aws_json_1_0(
                 value["not_filter"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_aws_json_1_0(value: Filter) -> dict:
         import capo_partnercentral_selling.types.filter_condition
 
         out["EqualsTo"] = (
-            capo_partnercentral_selling.types.filter_condition.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.filter_condition._serialize_aws_json_1_0(
                 value["equals_to"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_aws_json_1_0(value: Filter) -> dict:
         import capo_partnercentral_selling.types.filter_condition
 
         out["ContainsAny"] = (
-            capo_partnercentral_selling.types.filter_condition.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.filter_condition._serialize_aws_json_1_0(
                 value["contains_any"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_aws_json_1_0(value: Filter) -> dict:
         import capo_partnercentral_selling.types.filter_condition
 
         out["ContainsAll"] = (
-            capo_partnercentral_selling.types.filter_condition.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.filter_condition._serialize_aws_json_1_0(
                 value["contains_all"]
             )
         )
@@ -106,7 +106,7 @@ def serialize_aws_json_1_0(value: Filter) -> dict:
         import capo_partnercentral_selling.types.filter_condition
 
         out["GreaterThan"] = (
-            capo_partnercentral_selling.types.filter_condition.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.filter_condition._serialize_aws_json_1_0(
                 value["greater_than"]
             )
         )
@@ -114,7 +114,7 @@ def serialize_aws_json_1_0(value: Filter) -> dict:
         import capo_partnercentral_selling.types.filter_condition
 
         out["GreaterThanOrEquals"] = (
-            capo_partnercentral_selling.types.filter_condition.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.filter_condition._serialize_aws_json_1_0(
                 value["greater_than_or_equals"]
             )
         )
@@ -122,7 +122,7 @@ def serialize_aws_json_1_0(value: Filter) -> dict:
         import capo_partnercentral_selling.types.filter_condition
 
         out["LessThan"] = (
-            capo_partnercentral_selling.types.filter_condition.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.filter_condition._serialize_aws_json_1_0(
                 value["less_than"]
             )
         )
@@ -130,7 +130,7 @@ def serialize_aws_json_1_0(value: Filter) -> dict:
         import capo_partnercentral_selling.types.filter_condition
 
         out["LessThanOrEquals"] = (
-            capo_partnercentral_selling.types.filter_condition.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.filter_condition._serialize_aws_json_1_0(
                 value["less_than_or_equals"]
             )
         )

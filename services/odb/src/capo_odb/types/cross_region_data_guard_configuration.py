@@ -14,7 +14,7 @@ class CrossRegionDataGuardConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CrossRegionDataGuardConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: CrossRegionDataGuardConfiguration) -> dict:
     out: dict = {}
     out["sourceAutonomousDatabaseArn"] = value["source_autonomous_database_arn"]
     return out

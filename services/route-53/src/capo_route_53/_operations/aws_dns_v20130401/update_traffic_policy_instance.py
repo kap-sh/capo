@@ -45,23 +45,23 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ConflictingTypes":
-            raise capo_route_53.errors.conflicting_types.ConflictingTypes.from_xml(
+            raise capo_route_53.errors.conflicting_types.ConflictingTypes._from_xml(
                 error_el, message, response=response
             )
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchTrafficPolicy":
-            raise capo_route_53.errors.no_such_traffic_policy.NoSuchTrafficPolicy.from_xml(
+            raise capo_route_53.errors.no_such_traffic_policy.NoSuchTrafficPolicy._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchTrafficPolicyInstance":
-            raise capo_route_53.errors.no_such_traffic_policy_instance.NoSuchTrafficPolicyInstance.from_xml(
+            raise capo_route_53.errors.no_such_traffic_policy_instance.NoSuchTrafficPolicyInstance._from_xml(
                 error_el, message, response=response
             )
         case "PriorRequestNotComplete":
-            raise capo_route_53.errors.prior_request_not_complete.PriorRequestNotComplete.from_xml(
+            raise capo_route_53.errors.prior_request_not_complete.PriorRequestNotComplete._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -71,7 +71,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.update_traffic_policy_instance_response.UpdateTrafficPolicyInstanceResponse:
-    out: capo_route_53.types.update_traffic_policy_instance_response.UpdateTrafficPolicyInstanceResponse = capo_route_53.types.update_traffic_policy_instance_response.deserialize_xml(
+    out: capo_route_53.types.update_traffic_policy_instance_response.UpdateTrafficPolicyInstanceResponse = capo_route_53.types.update_traffic_policy_instance_response._deserialize_xml(
         fromstring(response.read())
     )
     return out
@@ -80,7 +80,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.update_traffic_policy_instance_response.UpdateTrafficPolicyInstanceResponse:
-    out: capo_route_53.types.update_traffic_policy_instance_response.UpdateTrafficPolicyInstanceResponse = capo_route_53.types.update_traffic_policy_instance_response.deserialize_xml(
+    out: capo_route_53.types.update_traffic_policy_instance_response.UpdateTrafficPolicyInstanceResponse = capo_route_53.types.update_traffic_policy_instance_response._deserialize_xml(
         fromstring(await response.aread())
     )
     return out

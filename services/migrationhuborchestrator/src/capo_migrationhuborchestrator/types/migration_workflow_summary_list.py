@@ -11,7 +11,7 @@ MigrationWorkflowSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MigrationWorkflowSummaryList:
+def _deserialize_json(data: list) -> MigrationWorkflowSummaryList:
     import capo_migrationhuborchestrator.types.migration_workflow_summary
 
     out: MigrationWorkflowSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> MigrationWorkflowSummaryList:
         if item is None:
             continue
         out.append(
-            capo_migrationhuborchestrator.types.migration_workflow_summary.deserialize_json(
+            capo_migrationhuborchestrator.types.migration_workflow_summary._deserialize_json(
                 item
             )
         )

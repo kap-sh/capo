@@ -17,7 +17,7 @@ class GroupByValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GroupByValue:
+def _deserialize_json(data: dict) -> GroupByValue:
     out: GroupByValue = {}  # type: ignore[typeddict-item]
     if data.get("FieldValue") is not None:
         out["field_value"] = data["FieldValue"]

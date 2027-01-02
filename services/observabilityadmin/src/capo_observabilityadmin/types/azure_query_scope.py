@@ -21,7 +21,7 @@ class AzureQueryScope(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureQueryScope) -> dict:
+def _serialize_json(value: AzureQueryScope) -> dict:
     out: dict = {}
     if "management_group_id" in value:
         out["ManagementGroupId"] = value["management_group_id"]
@@ -29,7 +29,7 @@ def serialize_json(value: AzureQueryScope) -> dict:
         import capo_observabilityadmin.types.azure_subscription_id_list
 
         out["SubscriptionIds"] = (
-            capo_observabilityadmin.types.azure_subscription_id_list.serialize_json(
+            capo_observabilityadmin.types.azure_subscription_id_list._serialize_json(
                 value["subscription_ids"]
             )
         )

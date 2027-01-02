@@ -29,7 +29,7 @@ class ReservationUtilizationGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReservationUtilizationGroup:
+def _deserialize_aws_json_1_1(data: dict) -> ReservationUtilizationGroup:
     out: ReservationUtilizationGroup = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReservationUtilizationGroup:
         import capo_cost_explorer.types.attributes
 
         out["attributes"] = (
-            capo_cost_explorer.types.attributes.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.attributes._deserialize_aws_json_1_1(
                 data["Attributes"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReservationUtilizationGroup:
         import capo_cost_explorer.types.reservation_aggregates
 
         out["utilization"] = (
-            capo_cost_explorer.types.reservation_aggregates.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.reservation_aggregates._deserialize_aws_json_1_1(
                 data["Utilization"]
             )
         )

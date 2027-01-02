@@ -19,7 +19,7 @@ class UpdateStaticPolicyDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateStaticPolicyDefinition) -> dict:
+def _serialize_aws_json_1_0(value: UpdateStaticPolicyDefinition) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_0(value: UpdateStaticPolicyDefinition) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateStaticPolicyDefinition) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateStaticPolicyDefinition) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

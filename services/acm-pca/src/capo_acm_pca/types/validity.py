@@ -17,22 +17,22 @@ class Validity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Validity) -> dict:
+def _serialize_aws_json_1_1(value: Validity) -> dict:
     out: dict = {}
     out["Value"] = value["value"]
     import capo_acm_pca.types.validity_period_type
 
-    out["Type"] = capo_acm_pca.types.validity_period_type.serialize_aws_json_1_1(
+    out["Type"] = capo_acm_pca.types.validity_period_type._serialize_aws_json_1_1(
         value["type"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Validity) -> dict:
+def _serialize_cbor(value: Validity) -> dict:
     out: dict = {}
     out["Value"] = value["value"]
     import capo_acm_pca.types.validity_period_type
 
-    out["Type"] = capo_acm_pca.types.validity_period_type.serialize_cbor(value["type"])
+    out["Type"] = capo_acm_pca.types.validity_period_type._serialize_cbor(value["type"])
     return out

@@ -13,7 +13,7 @@ LocalGatewayVirtualInterfaceIdSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: LocalGatewayVirtualInterfaceIdSet, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -22,14 +22,14 @@ def serialize_ec2_query(
         pairs.append((f"{prefix}.{n}", str(item)))
 
 
-def deserialize_ec2_query(el: Element) -> LocalGatewayVirtualInterfaceIdSet:
+def _deserialize_ec2_query(el: Element) -> LocalGatewayVirtualInterfaceIdSet:
     out: LocalGatewayVirtualInterfaceIdSet = []
     for child in el.findall("item"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> LocalGatewayVirtualInterfaceIdSet:
     out: LocalGatewayVirtualInterfaceIdSet = []

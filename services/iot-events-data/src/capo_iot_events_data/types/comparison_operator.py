@@ -13,5 +13,5 @@ ComparisonOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ComparisonOperator:
+def _deserialize_json(data: str) -> ComparisonOperator:
     return cast(ComparisonOperator, data)

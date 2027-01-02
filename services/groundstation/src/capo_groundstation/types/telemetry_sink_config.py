@@ -21,32 +21,32 @@ class TelemetrySinkConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TelemetrySinkConfig) -> dict:
+def _serialize_json(value: TelemetrySinkConfig) -> dict:
     out: dict = {}
     import capo_groundstation.types.telemetry_sink_type
 
     out["telemetrySinkType"] = (
-        capo_groundstation.types.telemetry_sink_type.serialize_json(
+        capo_groundstation.types.telemetry_sink_type._serialize_json(
             value["telemetry_sink_type"]
         )
     )
     import capo_groundstation.types.telemetry_sink_data
 
     out["telemetrySinkData"] = (
-        capo_groundstation.types.telemetry_sink_data.serialize_json(
+        capo_groundstation.types.telemetry_sink_data._serialize_json(
             value["telemetry_sink_data"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> TelemetrySinkConfig:
+def _deserialize_json(data: dict) -> TelemetrySinkConfig:
     out: TelemetrySinkConfig = {}  # type: ignore[typeddict-item]
     if data.get("telemetrySinkType") is not None:
         import capo_groundstation.types.telemetry_sink_type
 
         out["telemetry_sink_type"] = (
-            capo_groundstation.types.telemetry_sink_type.deserialize_json(
+            capo_groundstation.types.telemetry_sink_type._deserialize_json(
                 data["telemetrySinkType"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> TelemetrySinkConfig:
         import capo_groundstation.types.telemetry_sink_data
 
         out["telemetry_sink_data"] = (
-            capo_groundstation.types.telemetry_sink_data.deserialize_json(
+            capo_groundstation.types.telemetry_sink_data._deserialize_json(
                 data["telemetrySinkData"]
             )
         )

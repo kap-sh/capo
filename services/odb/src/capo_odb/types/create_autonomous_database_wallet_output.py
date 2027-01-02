@@ -16,13 +16,13 @@ class CreateAutonomousDatabaseWalletOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateAutonomousDatabaseWalletOutput:
+def _deserialize_aws_json_1_0(data: dict) -> CreateAutonomousDatabaseWalletOutput:
     out: CreateAutonomousDatabaseWalletOutput = {}  # type: ignore[typeddict-item]
     if data.get("autonomousDatabaseWalletFile") is not None:
         import capo_odb.types.autonomous_database_wallet_file
 
         out["autonomous_database_wallet_file"] = (
-            capo_odb.types.autonomous_database_wallet_file.deserialize_aws_json_1_0(
+            capo_odb.types.autonomous_database_wallet_file._deserialize_aws_json_1_0(
                 data["autonomousDatabaseWalletFile"]
             )
         )
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateAutonomousDatabaseWalletOutput
     return out
 
 
-def redact_sensitive(value: CreateAutonomousDatabaseWalletOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAutonomousDatabaseWalletOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "autonomous_database_wallet_file" in value:
         out["autonomous_database_wallet_file"] = "*** Sensitive Data Redacted ***"

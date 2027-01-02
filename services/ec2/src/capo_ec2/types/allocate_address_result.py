@@ -31,7 +31,7 @@ class AllocateAddressResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AllocateAddressResult:
+def _deserialize_ec2_query(el: Element) -> AllocateAddressResult:
     out: AllocateAddressResult = {}  # type: ignore[typeddict-item]
     child_allocation_id = el.find("allocationId")
     if child_allocation_id is not None:
@@ -46,7 +46,7 @@ def deserialize_ec2_query(el: Element) -> AllocateAddressResult:
     if child_domain is not None:
         import capo_ec2.types.domain_type
 
-        out["domain"] = capo_ec2.types.domain_type.deserialize_ec2_query(child_domain)
+        out["domain"] = capo_ec2.types.domain_type._deserialize_ec2_query(child_domain)
     child_customer_owned_ip = el.find("customerOwnedIp")
     if child_customer_owned_ip is not None:
         out["customer_owned_ip"] = str(child_customer_owned_ip.text or "")

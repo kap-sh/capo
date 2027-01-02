@@ -16,17 +16,17 @@ S3StorageClass: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: S3StorageClass) -> str:
+def _to_xml_text(value: S3StorageClass) -> str:
     return value
 
 
-def from_xml_text(text: str) -> S3StorageClass:
+def _from_xml_text(text: str) -> S3StorageClass:
     return cast(S3StorageClass, text)
 
 
-def serialize_xml(value: S3StorageClass, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: S3StorageClass, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> S3StorageClass:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> S3StorageClass:
+    return _from_xml_text(el.text or "")

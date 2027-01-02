@@ -40,7 +40,7 @@ class CapacityReservationBillingRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CapacityReservationBillingRequest:
+def _deserialize_ec2_query(el: Element) -> CapacityReservationBillingRequest:
     out: CapacityReservationBillingRequest = {}  # type: ignore[typeddict-item]
     child_capacity_reservation_id = el.find("capacityReservationId")
     if child_capacity_reservation_id is not None:
@@ -60,7 +60,7 @@ def deserialize_ec2_query(el: Element) -> CapacityReservationBillingRequest:
         import capo_ec2.types.millisecond_date_time
 
         out["last_update_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_last_update_time
             )
         )
@@ -69,7 +69,7 @@ def deserialize_ec2_query(el: Element) -> CapacityReservationBillingRequest:
         import capo_ec2.types.capacity_reservation_billing_request_status
 
         out["status"] = (
-            capo_ec2.types.capacity_reservation_billing_request_status.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_billing_request_status._deserialize_ec2_query(
                 child_status
             )
         )
@@ -81,7 +81,7 @@ def deserialize_ec2_query(el: Element) -> CapacityReservationBillingRequest:
         import capo_ec2.types.capacity_reservation_info
 
         out["capacity_reservation_info"] = (
-            capo_ec2.types.capacity_reservation_info.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_info._deserialize_ec2_query(
                 child_capacity_reservation_info
             )
         )

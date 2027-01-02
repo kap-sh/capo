@@ -15,5 +15,5 @@ TrainedModelInferenceJobStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TrainedModelInferenceJobStatus:
+def _deserialize_json(data: str) -> TrainedModelInferenceJobStatus:
     return cast(TrainedModelInferenceJobStatus, data)

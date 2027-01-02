@@ -9,5 +9,5 @@ tagKeyList: TypeAlias = list["capo_frauddetector.types.tag_key.tagKey"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: tagKeyList) -> list:
+def _serialize_aws_json_1_1(value: tagKeyList) -> list:
     return list(value)

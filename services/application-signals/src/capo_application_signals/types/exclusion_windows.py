@@ -11,16 +11,18 @@ ExclusionWindows: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExclusionWindows) -> list:
+def _serialize_json(value: ExclusionWindows) -> list:
     import capo_application_signals.types.exclusion_window
 
     out: list = []
     for item in value:
-        out.append(capo_application_signals.types.exclusion_window.serialize_json(item))
+        out.append(
+            capo_application_signals.types.exclusion_window._serialize_json(item)
+        )
     return out
 
 
-def deserialize_json(data: list) -> ExclusionWindows:
+def _deserialize_json(data: list) -> ExclusionWindows:
     import capo_application_signals.types.exclusion_window
 
     out: ExclusionWindows = []
@@ -28,6 +30,6 @@ def deserialize_json(data: list) -> ExclusionWindows:
         if item is None:
             continue
         out.append(
-            capo_application_signals.types.exclusion_window.deserialize_json(item)
+            capo_application_signals.types.exclusion_window._deserialize_json(item)
         )
     return out

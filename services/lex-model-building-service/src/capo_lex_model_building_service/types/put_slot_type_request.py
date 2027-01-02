@@ -45,7 +45,7 @@ class PutSlotTypeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutSlotTypeRequest) -> dict:
+def _serialize_json(value: PutSlotTypeRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -53,7 +53,7 @@ def serialize_json(value: PutSlotTypeRequest) -> dict:
         import capo_lex_model_building_service.types.enumeration_values
 
         out["enumerationValues"] = (
-            capo_lex_model_building_service.types.enumeration_values.serialize_json(
+            capo_lex_model_building_service.types.enumeration_values._serialize_json(
                 value["enumeration_values"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_json(value: PutSlotTypeRequest) -> dict:
         import capo_lex_model_building_service.types.slot_value_selection_strategy
 
         out["valueSelectionStrategy"] = (
-            capo_lex_model_building_service.types.slot_value_selection_strategy.serialize_json(
+            capo_lex_model_building_service.types.slot_value_selection_strategy._serialize_json(
                 value["value_selection_strategy"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: PutSlotTypeRequest) -> dict:
         import capo_lex_model_building_service.types.slot_type_configurations
 
         out["slotTypeConfigurations"] = (
-            capo_lex_model_building_service.types.slot_type_configurations.serialize_json(
+            capo_lex_model_building_service.types.slot_type_configurations._serialize_json(
                 value["slot_type_configurations"]
             )
         )

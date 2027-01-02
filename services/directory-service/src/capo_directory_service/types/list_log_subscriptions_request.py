@@ -20,7 +20,7 @@ class ListLogSubscriptionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListLogSubscriptionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListLogSubscriptionsRequest) -> dict:
     out: dict = {}
     if "directory_id" in value:
         out["DirectoryId"] = value["directory_id"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: ListLogSubscriptionsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListLogSubscriptionsRequest) -> dict:
+def _serialize_cbor(value: ListLogSubscriptionsRequest) -> dict:
     out: dict = {}
     if "directory_id" in value:
         out["DirectoryId"] = value["directory_id"]

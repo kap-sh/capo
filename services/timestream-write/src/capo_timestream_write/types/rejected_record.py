@@ -22,7 +22,7 @@ class RejectedRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RejectedRecord:
+def _deserialize_aws_json_1_0(data: dict) -> RejectedRecord:
     out: RejectedRecord = {}  # type: ignore[typeddict-item]
     if data.get("RecordIndex") is not None:
         out["record_index"] = data["RecordIndex"]

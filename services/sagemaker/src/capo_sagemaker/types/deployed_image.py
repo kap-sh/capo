@@ -19,7 +19,7 @@ class DeployedImage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeployedImage:
+def _deserialize_aws_json_1_1(data: dict) -> DeployedImage:
     out: DeployedImage = {}  # type: ignore[typeddict-item]
     if data.get("SpecifiedImage") is not None:
         out["specified_image"] = data["SpecifiedImage"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeployedImage:
         import capo_sagemaker.types.timestamp
 
         out["resolution_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["ResolutionTime"]
             )
         )

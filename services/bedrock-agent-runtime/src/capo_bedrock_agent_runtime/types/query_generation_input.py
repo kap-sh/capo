@@ -16,11 +16,11 @@ class QueryGenerationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryGenerationInput) -> dict:
+def _serialize_json(value: QueryGenerationInput) -> dict:
     out: dict = {}
     import capo_bedrock_agent_runtime.types.input_query_type
 
-    out["type"] = capo_bedrock_agent_runtime.types.input_query_type.serialize_json(
+    out["type"] = capo_bedrock_agent_runtime.types.input_query_type._serialize_json(
         value["type"]
     )
     out["text"] = value["text"]

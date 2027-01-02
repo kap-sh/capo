@@ -60,7 +60,7 @@ Property: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Property) -> dict:
+def _serialize_json(value: Property) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Property: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -69,7 +69,7 @@ def serialize_json(value: Property) -> dict:
         import capo_sagemaker_geospatial.types.eo_cloud_cover_input
 
         return {
-            "EoCloudCover": capo_sagemaker_geospatial.types.eo_cloud_cover_input.serialize_json(
+            "EoCloudCover": capo_sagemaker_geospatial.types.eo_cloud_cover_input._serialize_json(
                 value["EoCloudCover"]
             )
         }
@@ -77,7 +77,7 @@ def serialize_json(value: Property) -> dict:
         import capo_sagemaker_geospatial.types.view_off_nadir_input
 
         return {
-            "ViewOffNadir": capo_sagemaker_geospatial.types.view_off_nadir_input.serialize_json(
+            "ViewOffNadir": capo_sagemaker_geospatial.types.view_off_nadir_input._serialize_json(
                 value["ViewOffNadir"]
             )
         }
@@ -85,7 +85,7 @@ def serialize_json(value: Property) -> dict:
         import capo_sagemaker_geospatial.types.view_sun_azimuth_input
 
         return {
-            "ViewSunAzimuth": capo_sagemaker_geospatial.types.view_sun_azimuth_input.serialize_json(
+            "ViewSunAzimuth": capo_sagemaker_geospatial.types.view_sun_azimuth_input._serialize_json(
                 value["ViewSunAzimuth"]
             )
         }
@@ -93,7 +93,7 @@ def serialize_json(value: Property) -> dict:
         import capo_sagemaker_geospatial.types.view_sun_elevation_input
 
         return {
-            "ViewSunElevation": capo_sagemaker_geospatial.types.view_sun_elevation_input.serialize_json(
+            "ViewSunElevation": capo_sagemaker_geospatial.types.view_sun_elevation_input._serialize_json(
                 value["ViewSunElevation"]
             )
         }
@@ -101,7 +101,7 @@ def serialize_json(value: Property) -> dict:
         import capo_sagemaker_geospatial.types.platform_input
 
         return {
-            "Platform": capo_sagemaker_geospatial.types.platform_input.serialize_json(
+            "Platform": capo_sagemaker_geospatial.types.platform_input._serialize_json(
                 value["Platform"]
             )
         }
@@ -109,7 +109,7 @@ def serialize_json(value: Property) -> dict:
         import capo_sagemaker_geospatial.types.landsat_cloud_cover_land_input
 
         return {
-            "LandsatCloudCoverLand": capo_sagemaker_geospatial.types.landsat_cloud_cover_land_input.serialize_json(
+            "LandsatCloudCoverLand": capo_sagemaker_geospatial.types.landsat_cloud_cover_land_input._serialize_json(
                 value["LandsatCloudCoverLand"]
             )
         }
@@ -117,12 +117,12 @@ def serialize_json(value: Property) -> dict:
         raise SerializationError("Property: no variant present")
 
 
-def deserialize_json(data: dict) -> Property:
+def _deserialize_json(data: dict) -> Property:
     if data.get("EoCloudCover") is not None:
         import capo_sagemaker_geospatial.types.eo_cloud_cover_input
 
         return {
-            "EoCloudCover": capo_sagemaker_geospatial.types.eo_cloud_cover_input.deserialize_json(
+            "EoCloudCover": capo_sagemaker_geospatial.types.eo_cloud_cover_input._deserialize_json(
                 data["EoCloudCover"]
             )
         }
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> Property:
         import capo_sagemaker_geospatial.types.view_off_nadir_input
 
         return {
-            "ViewOffNadir": capo_sagemaker_geospatial.types.view_off_nadir_input.deserialize_json(
+            "ViewOffNadir": capo_sagemaker_geospatial.types.view_off_nadir_input._deserialize_json(
                 data["ViewOffNadir"]
             )
         }
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> Property:
         import capo_sagemaker_geospatial.types.view_sun_azimuth_input
 
         return {
-            "ViewSunAzimuth": capo_sagemaker_geospatial.types.view_sun_azimuth_input.deserialize_json(
+            "ViewSunAzimuth": capo_sagemaker_geospatial.types.view_sun_azimuth_input._deserialize_json(
                 data["ViewSunAzimuth"]
             )
         }
@@ -146,7 +146,7 @@ def deserialize_json(data: dict) -> Property:
         import capo_sagemaker_geospatial.types.view_sun_elevation_input
 
         return {
-            "ViewSunElevation": capo_sagemaker_geospatial.types.view_sun_elevation_input.deserialize_json(
+            "ViewSunElevation": capo_sagemaker_geospatial.types.view_sun_elevation_input._deserialize_json(
                 data["ViewSunElevation"]
             )
         }
@@ -154,7 +154,7 @@ def deserialize_json(data: dict) -> Property:
         import capo_sagemaker_geospatial.types.platform_input
 
         return {
-            "Platform": capo_sagemaker_geospatial.types.platform_input.deserialize_json(
+            "Platform": capo_sagemaker_geospatial.types.platform_input._deserialize_json(
                 data["Platform"]
             )
         }
@@ -162,7 +162,7 @@ def deserialize_json(data: dict) -> Property:
         import capo_sagemaker_geospatial.types.landsat_cloud_cover_land_input
 
         return {
-            "LandsatCloudCoverLand": capo_sagemaker_geospatial.types.landsat_cloud_cover_land_input.deserialize_json(
+            "LandsatCloudCoverLand": capo_sagemaker_geospatial.types.landsat_cloud_cover_land_input._deserialize_json(
                 data["LandsatCloudCoverLand"]
             )
         }

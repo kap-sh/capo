@@ -14,13 +14,13 @@ class DataSourceLocation(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DataSourceLocation) -> dict:
+def _serialize_cbor(value: DataSourceLocation) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     return out
 
 
-def deserialize_cbor(data: dict) -> DataSourceLocation:
+def _deserialize_cbor(data: dict) -> DataSourceLocation:
     out: DataSourceLocation = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

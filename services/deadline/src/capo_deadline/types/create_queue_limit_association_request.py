@@ -20,7 +20,7 @@ class CreateQueueLimitAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateQueueLimitAssociationRequest) -> dict:
+def _serialize_json(value: CreateQueueLimitAssociationRequest) -> dict:
     out: dict = {}
     out["queueId"] = value["queue_id"]
     out["limitId"] = value["limit_id"]

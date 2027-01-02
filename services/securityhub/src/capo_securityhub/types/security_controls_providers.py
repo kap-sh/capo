@@ -11,12 +11,12 @@ SecurityControlsProviders: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityControlsProviders) -> list:
+def _serialize_json(value: SecurityControlsProviders) -> list:
     import capo_securityhub.types.security_controls_provider
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.security_controls_provider.serialize_json(item)
+            capo_securityhub.types.security_controls_provider._serialize_json(item)
         )
     return out

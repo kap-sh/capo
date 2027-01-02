@@ -29,6 +29,6 @@ class ListDataIntegrationFlowExecutionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDataIntegrationFlowExecutionsRequest) -> dict:
+def _serialize_json(value: ListDataIntegrationFlowExecutionsRequest) -> dict:
     out: dict = {}
     return out

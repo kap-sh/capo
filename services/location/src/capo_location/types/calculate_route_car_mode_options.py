@@ -16,7 +16,7 @@ class CalculateRouteCarModeOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CalculateRouteCarModeOptions) -> dict:
+def _serialize_json(value: CalculateRouteCarModeOptions) -> dict:
     out: dict = {}
     if "avoid_ferries" in value:
         out["AvoidFerries"] = value["avoid_ferries"]
@@ -25,7 +25,7 @@ def serialize_json(value: CalculateRouteCarModeOptions) -> dict:
     return out
 
 
-def redact_sensitive(value: CalculateRouteCarModeOptions) -> dict[str, Any]:
+def _redact_sensitive(value: CalculateRouteCarModeOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "avoid_ferries" in value:
         out["avoid_ferries"] = "*** Sensitive Data Redacted ***"

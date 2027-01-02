@@ -9,12 +9,12 @@ JobDefinitionList: TypeAlias = list["capo_batch.types.job_definition.JobDefiniti
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> JobDefinitionList:
+def _deserialize_json(data: list) -> JobDefinitionList:
     import capo_batch.types.job_definition
 
     out: JobDefinitionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_batch.types.job_definition.deserialize_json(item))
+        out.append(capo_batch.types.job_definition._deserialize_json(item))
     return out

@@ -18,7 +18,7 @@ class AwsEc2LaunchTemplateDataInstanceRequirementsAcceleratorTotalMemoryMiBDetai
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsEc2LaunchTemplateDataInstanceRequirementsAcceleratorTotalMemoryMiBDetails,
 ) -> dict:
     out: dict = {}
@@ -29,7 +29,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsEc2LaunchTemplateDataInstanceRequirementsAcceleratorTotalMemoryMiBDetails:
     out: AwsEc2LaunchTemplateDataInstanceRequirementsAcceleratorTotalMemoryMiBDetails = {}  # type: ignore[typeddict-item]

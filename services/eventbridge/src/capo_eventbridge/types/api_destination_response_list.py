@@ -11,7 +11,7 @@ ApiDestinationResponseList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ApiDestinationResponseList:
+def _deserialize_aws_json_1_1(data: list) -> ApiDestinationResponseList:
     import capo_eventbridge.types.api_destination
 
     out: ApiDestinationResponseList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ApiDestinationResponseList:
         if item is None:
             continue
         out.append(
-            capo_eventbridge.types.api_destination.deserialize_aws_json_1_1(item)
+            capo_eventbridge.types.api_destination._deserialize_aws_json_1_1(item)
         )
     return out

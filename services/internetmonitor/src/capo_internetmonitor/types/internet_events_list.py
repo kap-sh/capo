@@ -11,7 +11,7 @@ InternetEventsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InternetEventsList:
+def _deserialize_json(data: list) -> InternetEventsList:
     import capo_internetmonitor.types.internet_event_summary
 
     out: InternetEventsList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> InternetEventsList:
         if item is None:
             continue
         out.append(
-            capo_internetmonitor.types.internet_event_summary.deserialize_json(item)
+            capo_internetmonitor.types.internet_event_summary._deserialize_json(item)
         )
     return out

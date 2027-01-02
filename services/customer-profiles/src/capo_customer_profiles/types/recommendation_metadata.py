@@ -16,13 +16,13 @@ class RecommendationMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationMetadata) -> dict:
+def _serialize_json(value: RecommendationMetadata) -> dict:
     out: dict = {}
     if "columns" in value:
         import capo_customer_profiles.types.metadata_columns_list
 
         out["Columns"] = (
-            capo_customer_profiles.types.metadata_columns_list.serialize_json(
+            capo_customer_profiles.types.metadata_columns_list._serialize_json(
                 value["columns"]
             )
         )

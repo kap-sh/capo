@@ -22,14 +22,14 @@ class CreateRevisionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRevisionRequest) -> dict:
+def _serialize_json(value: CreateRevisionRequest) -> dict:
     out: dict = {}
     if "comment" in value:
         out["Comment"] = value["comment"]
     if "tags" in value:
         import capo_dataexchange.types.map_of__string
 
-        out["Tags"] = capo_dataexchange.types.map_of__string.serialize_json(
+        out["Tags"] = capo_dataexchange.types.map_of__string._serialize_json(
             value["tags"]
         )
     return out

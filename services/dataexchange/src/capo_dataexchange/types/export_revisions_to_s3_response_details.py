@@ -25,7 +25,7 @@ class ExportRevisionsToS3ResponseDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExportRevisionsToS3ResponseDetails:
+def _deserialize_json(data: dict) -> ExportRevisionsToS3ResponseDetails:
     out: ExportRevisionsToS3ResponseDetails = {}  # type: ignore[typeddict-item]
     if data.get("DataSetId") is not None:
         out["data_set_id"] = data["DataSetId"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> ExportRevisionsToS3ResponseDetails:
         import capo_dataexchange.types.export_server_side_encryption
 
         out["encryption"] = (
-            capo_dataexchange.types.export_server_side_encryption.deserialize_json(
+            capo_dataexchange.types.export_server_side_encryption._deserialize_json(
                 data["Encryption"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> ExportRevisionsToS3ResponseDetails:
         import capo_dataexchange.types.list_of_revision_destination_entry
 
         out["revision_destinations"] = (
-            capo_dataexchange.types.list_of_revision_destination_entry.deserialize_json(
+            capo_dataexchange.types.list_of_revision_destination_entry._deserialize_json(
                 data["RevisionDestinations"]
             )
         )

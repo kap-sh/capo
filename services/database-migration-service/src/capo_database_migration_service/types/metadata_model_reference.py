@@ -18,7 +18,7 @@ class MetadataModelReference(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MetadataModelReference:
+def _deserialize_aws_json_1_1(data: dict) -> MetadataModelReference:
     out: MetadataModelReference = {}  # type: ignore[typeddict-item]
     if data.get("MetadataModelName") is not None:
         out["metadata_model_name"] = data["MetadataModelName"]

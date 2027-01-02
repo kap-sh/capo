@@ -75,7 +75,7 @@ class Endpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Endpoint:
+def _deserialize_json(data: dict) -> Endpoint:
     out: Endpoint = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> Endpoint:
     if data.get("state") is not None:
         import capo_emr_containers.types.endpoint_state
 
-        out["state"] = capo_emr_containers.types.endpoint_state.deserialize_json(
+        out["state"] = capo_emr_containers.types.endpoint_state._deserialize_json(
             data["state"]
         )
     if data.get("releaseLabel") is not None:
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> Endpoint:
         import capo_emr_containers.types.certificate
 
         out["certificate_authority"] = (
-            capo_emr_containers.types.certificate.deserialize_json(
+            capo_emr_containers.types.certificate._deserialize_json(
                 data["certificateAuthority"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> Endpoint:
         import capo_emr_containers.types.configuration_overrides
 
         out["configuration_overrides"] = (
-            capo_emr_containers.types.configuration_overrides.deserialize_json(
+            capo_emr_containers.types.configuration_overrides._deserialize_json(
                 data["configurationOverrides"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> Endpoint:
     if data.get("createdAt") is not None:
         import capo_emr_containers.types.date
 
-        out["created_at"] = capo_emr_containers.types.date.deserialize_json(
+        out["created_at"] = capo_emr_containers.types.date._deserialize_json(
             data["createdAt"]
         )
     if data.get("securityGroup") is not None:
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> Endpoint:
     if data.get("subnetIds") is not None:
         import capo_emr_containers.types.subnet_ids
 
-        out["subnet_ids"] = capo_emr_containers.types.subnet_ids.deserialize_json(
+        out["subnet_ids"] = capo_emr_containers.types.subnet_ids._deserialize_json(
             data["subnetIds"]
         )
     if data.get("stateDetails") is not None:
@@ -139,24 +139,24 @@ def deserialize_json(data: dict) -> Endpoint:
         import capo_emr_containers.types.failure_reason
 
         out["failure_reason"] = (
-            capo_emr_containers.types.failure_reason.deserialize_json(
+            capo_emr_containers.types.failure_reason._deserialize_json(
                 data["failureReason"]
             )
         )
     if data.get("tags") is not None:
         import capo_emr_containers.types.tag_map
 
-        out["tags"] = capo_emr_containers.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_emr_containers.types.tag_map._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: Endpoint) -> dict[str, Any]:
+def _redact_sensitive(value: Endpoint) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration_overrides" in value:
         import capo_emr_containers.types.configuration_overrides
 
         out["configuration_overrides"] = (
-            capo_emr_containers.types.configuration_overrides.redact_sensitive(
+            capo_emr_containers.types.configuration_overrides._redact_sensitive(
                 value["configuration_overrides"]
             )
         )

@@ -11,9 +11,9 @@ AzureResourceTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureResourceTypeList) -> list:
+def _serialize_json(value: AzureResourceTypeList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AzureResourceTypeList:
+def _deserialize_json(data: list) -> AzureResourceTypeList:
     return [item for item in data if item is not None]

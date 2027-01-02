@@ -123,7 +123,7 @@ class ReplicationConfigurationTemplateResource:
         ) -> dict[str, Any]:
             import capo_drs.types.create_replication_configuration_template_request
 
-            return capo_drs.types.create_replication_configuration_template_request.redact_sensitive(
+            return capo_drs.types.create_replication_configuration_template_request._redact_sensitive(
                 input_
             )
 
@@ -132,11 +132,11 @@ class ReplicationConfigurationTemplateResource:
         ) -> dict[str, Any]:
             import capo_drs.types.replication_configuration_template
 
-            return capo_drs.types.replication_configuration_template.redact_sensitive(
+            return capo_drs.types.replication_configuration_template._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateReplicationConfigurationTemplate",
@@ -273,7 +273,7 @@ class ReplicationConfigurationTemplateResource:
         ) -> dict[str, Any]:
             import capo_drs.types.update_replication_configuration_template_request
 
-            return capo_drs.types.update_replication_configuration_template_request.redact_sensitive(
+            return capo_drs.types.update_replication_configuration_template_request._redact_sensitive(
                 input_
             )
 
@@ -282,11 +282,11 @@ class ReplicationConfigurationTemplateResource:
         ) -> dict[str, Any]:
             import capo_drs.types.replication_configuration_template
 
-            return capo_drs.types.replication_configuration_template.redact_sensitive(
+            return capo_drs.types.replication_configuration_template._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateReplicationConfigurationTemplate",
@@ -380,7 +380,7 @@ class ReplicationConfigurationTemplateResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteReplicationConfigurationTemplate")
         )
         input_: capo_drs.types.delete_replication_configuration_template_request.DeleteReplicationConfigurationTemplateRequest = {
@@ -442,11 +442,11 @@ class ReplicationConfigurationTemplateResource:
         ) -> dict[str, Any]:
             import capo_drs.types.describe_replication_configuration_templates_response
 
-            return capo_drs.types.describe_replication_configuration_templates_response.redact_sensitive(
+            return capo_drs.types.describe_replication_configuration_templates_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeReplicationConfigurationTemplates",
@@ -555,7 +555,7 @@ class AsyncReplicationConfigurationTemplateResource:
         ) -> dict[str, Any]:
             import capo_drs.types.create_replication_configuration_template_request
 
-            return capo_drs.types.create_replication_configuration_template_request.redact_sensitive(
+            return capo_drs.types.create_replication_configuration_template_request._redact_sensitive(
                 input_
             )
 
@@ -564,11 +564,11 @@ class AsyncReplicationConfigurationTemplateResource:
         ) -> dict[str, Any]:
             import capo_drs.types.replication_configuration_template
 
-            return capo_drs.types.replication_configuration_template.redact_sensitive(
+            return capo_drs.types.replication_configuration_template._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateReplicationConfigurationTemplate",
@@ -706,7 +706,7 @@ class AsyncReplicationConfigurationTemplateResource:
         ) -> dict[str, Any]:
             import capo_drs.types.update_replication_configuration_template_request
 
-            return capo_drs.types.update_replication_configuration_template_request.redact_sensitive(
+            return capo_drs.types.update_replication_configuration_template_request._redact_sensitive(
                 input_
             )
 
@@ -715,11 +715,11 @@ class AsyncReplicationConfigurationTemplateResource:
         ) -> dict[str, Any]:
             import capo_drs.types.replication_configuration_template
 
-            return capo_drs.types.replication_configuration_template.redact_sensitive(
+            return capo_drs.types.replication_configuration_template._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateReplicationConfigurationTemplate",
@@ -814,7 +814,7 @@ class AsyncReplicationConfigurationTemplateResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteReplicationConfigurationTemplate")
         )
         input_: capo_drs.types.delete_replication_configuration_template_request.DeleteReplicationConfigurationTemplateRequest = {
@@ -877,11 +877,11 @@ class AsyncReplicationConfigurationTemplateResource:
         ) -> dict[str, Any]:
             import capo_drs.types.describe_replication_configuration_templates_response
 
-            return capo_drs.types.describe_replication_configuration_templates_response.redact_sensitive(
+            return capo_drs.types.describe_replication_configuration_templates_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeReplicationConfigurationTemplates",

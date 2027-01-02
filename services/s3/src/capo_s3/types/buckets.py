@@ -11,19 +11,19 @@ Buckets: TypeAlias = list["capo_s3.types.bucket.Bucket"]
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> Buckets:
+def _deserialize_xml(el: Element) -> Buckets:
     import capo_s3.types.bucket
 
     out: Buckets = []
     for child in el.findall("Bucket"):
-        out.append(capo_s3.types.bucket.deserialize_xml(child))
+        out.append(capo_s3.types.bucket._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> Buckets:
+def _deserialize_xml_flat(parent: Element, tag: str) -> Buckets:
     import capo_s3.types.bucket
 
     out: Buckets = []
     for child in parent.findall(tag):
-        out.append(capo_s3.types.bucket.deserialize_xml(child))
+        out.append(capo_s3.types.bucket._deserialize_xml(child))
     return out

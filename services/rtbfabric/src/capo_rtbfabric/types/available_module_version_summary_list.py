@@ -11,7 +11,7 @@ AvailableModuleVersionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AvailableModuleVersionSummaryList:
+def _deserialize_json(data: list) -> AvailableModuleVersionSummaryList:
     import capo_rtbfabric.types.available_module_version_summary
 
     out: AvailableModuleVersionSummaryList = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> AvailableModuleVersionSummaryList:
         if item is None:
             continue
         out.append(
-            capo_rtbfabric.types.available_module_version_summary.deserialize_json(item)
+            capo_rtbfabric.types.available_module_version_summary._deserialize_json(
+                item
+            )
         )
     return out

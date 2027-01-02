@@ -16,13 +16,13 @@ class GetCatalogImportStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetCatalogImportStatusResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetCatalogImportStatusResponse:
     out: GetCatalogImportStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("ImportStatus") is not None:
         import capo_glue.types.catalog_import_status
 
         out["import_status"] = (
-            capo_glue.types.catalog_import_status.deserialize_aws_json_1_1(
+            capo_glue.types.catalog_import_status._deserialize_aws_json_1_1(
                 data["ImportStatus"]
             )
         )

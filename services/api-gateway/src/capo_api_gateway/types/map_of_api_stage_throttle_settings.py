@@ -13,21 +13,21 @@ MapOfApiStageThrottleSettings: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: MapOfApiStageThrottleSettings) -> dict:
+def _serialize_json(input_to_serialize: MapOfApiStageThrottleSettings) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_api_gateway.types.throttle_settings
 
-        out[key] = capo_api_gateway.types.throttle_settings.serialize_json(value)
+        out[key] = capo_api_gateway.types.throttle_settings._serialize_json(value)
     return out
 
 
-def deserialize_json(data: dict) -> MapOfApiStageThrottleSettings:
+def _deserialize_json(data: dict) -> MapOfApiStageThrottleSettings:
     out: MapOfApiStageThrottleSettings = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_api_gateway.types.throttle_settings
 
-        out[key] = capo_api_gateway.types.throttle_settings.deserialize_json(value)
+        out[key] = capo_api_gateway.types.throttle_settings._deserialize_json(value)
     return out

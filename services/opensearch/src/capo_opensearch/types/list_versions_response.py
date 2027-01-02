@@ -17,12 +17,12 @@ class ListVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListVersionsResponse:
+def _deserialize_json(data: dict) -> ListVersionsResponse:
     out: ListVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Versions") is not None:
         import capo_opensearch.types.version_list
 
-        out["versions"] = capo_opensearch.types.version_list.deserialize_json(
+        out["versions"] = capo_opensearch.types.version_list._deserialize_json(
             data["Versions"]
         )
     if data.get("NextToken") is not None:

@@ -13,20 +13,20 @@ ElasticGpuSpecificationResponseList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ElasticGpuSpecificationResponseList:
+def _deserialize_ec2_query(el: Element) -> ElasticGpuSpecificationResponseList:
     import capo_ec2.types.elastic_gpu_specification_response
 
     out: ElasticGpuSpecificationResponseList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.elastic_gpu_specification_response.deserialize_ec2_query(
+            capo_ec2.types.elastic_gpu_specification_response._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> ElasticGpuSpecificationResponseList:
     import capo_ec2.types.elastic_gpu_specification_response
@@ -34,7 +34,7 @@ def deserialize_ec2_query_flat(
     out: ElasticGpuSpecificationResponseList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.elastic_gpu_specification_response.deserialize_ec2_query(
+            capo_ec2.types.elastic_gpu_specification_response._deserialize_ec2_query(
                 child
             )
         )

@@ -91,13 +91,13 @@ class ResaleAuthorizationFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResaleAuthorizationFilters) -> dict:
+def _serialize_json(value: ResaleAuthorizationFilters) -> dict:
     out: dict = {}
     if "entity_id" in value:
         import capo_marketplace_catalog.types.resale_authorization_entity_id_filter
 
         out["EntityId"] = (
-            capo_marketplace_catalog.types.resale_authorization_entity_id_filter.serialize_json(
+            capo_marketplace_catalog.types.resale_authorization_entity_id_filter._serialize_json(
                 value["entity_id"]
             )
         )
@@ -105,7 +105,7 @@ def serialize_json(value: ResaleAuthorizationFilters) -> dict:
         import capo_marketplace_catalog.types.resale_authorization_name_filter
 
         out["Name"] = (
-            capo_marketplace_catalog.types.resale_authorization_name_filter.serialize_json(
+            capo_marketplace_catalog.types.resale_authorization_name_filter._serialize_json(
                 value["name"]
             )
         )
@@ -113,7 +113,7 @@ def serialize_json(value: ResaleAuthorizationFilters) -> dict:
         import capo_marketplace_catalog.types.resale_authorization_product_id_filter
 
         out["ProductId"] = (
-            capo_marketplace_catalog.types.resale_authorization_product_id_filter.serialize_json(
+            capo_marketplace_catalog.types.resale_authorization_product_id_filter._serialize_json(
                 value["product_id"]
             )
         )
@@ -121,7 +121,7 @@ def serialize_json(value: ResaleAuthorizationFilters) -> dict:
         import capo_marketplace_catalog.types.resale_authorization_created_date_filter
 
         out["CreatedDate"] = (
-            capo_marketplace_catalog.types.resale_authorization_created_date_filter.serialize_json(
+            capo_marketplace_catalog.types.resale_authorization_created_date_filter._serialize_json(
                 value["created_date"]
             )
         )
@@ -129,7 +129,7 @@ def serialize_json(value: ResaleAuthorizationFilters) -> dict:
         import capo_marketplace_catalog.types.resale_authorization_availability_end_date_filter
 
         out["AvailabilityEndDate"] = (
-            capo_marketplace_catalog.types.resale_authorization_availability_end_date_filter.serialize_json(
+            capo_marketplace_catalog.types.resale_authorization_availability_end_date_filter._serialize_json(
                 value["availability_end_date"]
             )
         )
@@ -137,7 +137,7 @@ def serialize_json(value: ResaleAuthorizationFilters) -> dict:
         import capo_marketplace_catalog.types.resale_authorization_manufacturer_account_id_filter
 
         out["ManufacturerAccountId"] = (
-            capo_marketplace_catalog.types.resale_authorization_manufacturer_account_id_filter.serialize_json(
+            capo_marketplace_catalog.types.resale_authorization_manufacturer_account_id_filter._serialize_json(
                 value["manufacturer_account_id"]
             )
         )
@@ -145,7 +145,7 @@ def serialize_json(value: ResaleAuthorizationFilters) -> dict:
         import capo_marketplace_catalog.types.resale_authorization_product_name_filter
 
         out["ProductName"] = (
-            capo_marketplace_catalog.types.resale_authorization_product_name_filter.serialize_json(
+            capo_marketplace_catalog.types.resale_authorization_product_name_filter._serialize_json(
                 value["product_name"]
             )
         )
@@ -153,7 +153,7 @@ def serialize_json(value: ResaleAuthorizationFilters) -> dict:
         import capo_marketplace_catalog.types.resale_authorization_manufacturer_legal_name_filter
 
         out["ManufacturerLegalName"] = (
-            capo_marketplace_catalog.types.resale_authorization_manufacturer_legal_name_filter.serialize_json(
+            capo_marketplace_catalog.types.resale_authorization_manufacturer_legal_name_filter._serialize_json(
                 value["manufacturer_legal_name"]
             )
         )
@@ -161,7 +161,7 @@ def serialize_json(value: ResaleAuthorizationFilters) -> dict:
         import capo_marketplace_catalog.types.resale_authorization_reseller_account_id_filter
 
         out["ResellerAccountID"] = (
-            capo_marketplace_catalog.types.resale_authorization_reseller_account_id_filter.serialize_json(
+            capo_marketplace_catalog.types.resale_authorization_reseller_account_id_filter._serialize_json(
                 value["reseller_account_id"]
             )
         )
@@ -169,7 +169,7 @@ def serialize_json(value: ResaleAuthorizationFilters) -> dict:
         import capo_marketplace_catalog.types.resale_authorization_reseller_legal_name_filter
 
         out["ResellerLegalName"] = (
-            capo_marketplace_catalog.types.resale_authorization_reseller_legal_name_filter.serialize_json(
+            capo_marketplace_catalog.types.resale_authorization_reseller_legal_name_filter._serialize_json(
                 value["reseller_legal_name"]
             )
         )
@@ -177,7 +177,7 @@ def serialize_json(value: ResaleAuthorizationFilters) -> dict:
         import capo_marketplace_catalog.types.resale_authorization_status_filter
 
         out["Status"] = (
-            capo_marketplace_catalog.types.resale_authorization_status_filter.serialize_json(
+            capo_marketplace_catalog.types.resale_authorization_status_filter._serialize_json(
                 value["status"]
             )
         )
@@ -185,7 +185,7 @@ def serialize_json(value: ResaleAuthorizationFilters) -> dict:
         import capo_marketplace_catalog.types.resale_authorization_offer_extended_status_filter
 
         out["OfferExtendedStatus"] = (
-            capo_marketplace_catalog.types.resale_authorization_offer_extended_status_filter.serialize_json(
+            capo_marketplace_catalog.types.resale_authorization_offer_extended_status_filter._serialize_json(
                 value["offer_extended_status"]
             )
         )
@@ -193,7 +193,7 @@ def serialize_json(value: ResaleAuthorizationFilters) -> dict:
         import capo_marketplace_catalog.types.resale_authorization_last_modified_date_filter
 
         out["LastModifiedDate"] = (
-            capo_marketplace_catalog.types.resale_authorization_last_modified_date_filter.serialize_json(
+            capo_marketplace_catalog.types.resale_authorization_last_modified_date_filter._serialize_json(
                 value["last_modified_date"]
             )
         )
@@ -201,7 +201,7 @@ def serialize_json(value: ResaleAuthorizationFilters) -> dict:
         import capo_marketplace_catalog.types.resale_authorization_reseller_role_filter
 
         out["ResellerRole"] = (
-            capo_marketplace_catalog.types.resale_authorization_reseller_role_filter.serialize_json(
+            capo_marketplace_catalog.types.resale_authorization_reseller_role_filter._serialize_json(
                 value["reseller_role"]
             )
         )
@@ -209,7 +209,7 @@ def serialize_json(value: ResaleAuthorizationFilters) -> dict:
         import capo_marketplace_catalog.types.resale_authorization_source_authorization_filter
 
         out["SourceAuthorization"] = (
-            capo_marketplace_catalog.types.resale_authorization_source_authorization_filter.serialize_json(
+            capo_marketplace_catalog.types.resale_authorization_source_authorization_filter._serialize_json(
                 value["source_authorization"]
             )
         )
@@ -217,7 +217,7 @@ def serialize_json(value: ResaleAuthorizationFilters) -> dict:
         import capo_marketplace_catalog.types.resale_authorization_issuer_account_id_filter
 
         out["IssuerAccountId"] = (
-            capo_marketplace_catalog.types.resale_authorization_issuer_account_id_filter.serialize_json(
+            capo_marketplace_catalog.types.resale_authorization_issuer_account_id_filter._serialize_json(
                 value["issuer_account_id"]
             )
         )

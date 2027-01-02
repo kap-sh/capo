@@ -16,7 +16,7 @@ class CreateConsumableResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateConsumableResourceResponse:
+def _deserialize_json(data: dict) -> CreateConsumableResourceResponse:
     out: CreateConsumableResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("consumableResourceName") is not None:
         out["consumable_resource_name"] = data["consumableResourceName"]

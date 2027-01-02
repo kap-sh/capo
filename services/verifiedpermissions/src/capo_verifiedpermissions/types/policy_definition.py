@@ -30,7 +30,7 @@ PolicyDefinition: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PolicyDefinition) -> dict:
+def _serialize_aws_json_1_0(value: PolicyDefinition) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PolicyDefinition: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: PolicyDefinition) -> dict:
         import capo_verifiedpermissions.types.static_policy_definition
 
         return {
-            "static": capo_verifiedpermissions.types.static_policy_definition.serialize_aws_json_1_0(
+            "static": capo_verifiedpermissions.types.static_policy_definition._serialize_aws_json_1_0(
                 value["static"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: PolicyDefinition) -> dict:
         import capo_verifiedpermissions.types.template_linked_policy_definition
 
         return {
-            "templateLinked": capo_verifiedpermissions.types.template_linked_policy_definition.serialize_aws_json_1_0(
+            "templateLinked": capo_verifiedpermissions.types.template_linked_policy_definition._serialize_aws_json_1_0(
                 value["templateLinked"]
             )
         }
@@ -55,13 +55,13 @@ def serialize_aws_json_1_0(value: PolicyDefinition) -> dict:
         raise SerializationError("PolicyDefinition: no variant present")
 
 
-def redact_sensitive(value: PolicyDefinition) -> dict[str, Any]:
+def _redact_sensitive(value: PolicyDefinition) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "static" in value:
         import capo_verifiedpermissions.types.static_policy_definition
 
         out["static"] = (
-            capo_verifiedpermissions.types.static_policy_definition.redact_sensitive(
+            capo_verifiedpermissions.types.static_policy_definition._redact_sensitive(
                 value["static"]
             )
         )
@@ -69,7 +69,7 @@ def redact_sensitive(value: PolicyDefinition) -> dict[str, Any]:
         import capo_verifiedpermissions.types.template_linked_policy_definition
 
         out["templateLinked"] = (
-            capo_verifiedpermissions.types.template_linked_policy_definition.redact_sensitive(
+            capo_verifiedpermissions.types.template_linked_policy_definition._redact_sensitive(
                 value["templateLinked"]
             )
         )

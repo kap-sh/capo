@@ -17,7 +17,7 @@ class DeleteRegexMatchSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteRegexMatchSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteRegexMatchSetRequest) -> dict:
     out: dict = {}
     out["RegexMatchSetId"] = value["regex_match_set_id"]
     out["ChangeToken"] = value["change_token"]

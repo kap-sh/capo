@@ -11,7 +11,7 @@ TargetInstancesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TargetInstancesList:
+def _deserialize_aws_json_1_1(data: list) -> TargetInstancesList:
     import capo_cost_explorer.types.target_instance
 
     out: TargetInstancesList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> TargetInstancesList:
         if item is None:
             continue
         out.append(
-            capo_cost_explorer.types.target_instance.deserialize_aws_json_1_1(item)
+            capo_cost_explorer.types.target_instance._deserialize_aws_json_1_1(item)
         )
     return out

@@ -20,29 +20,29 @@ class CachePolicyCookiesConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CachePolicyCookiesConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(value: CachePolicyCookiesConfig, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.cache_policy_cookie_behavior
 
-    capo_cloudfront.types.cache_policy_cookie_behavior.serialize_xml(
+    capo_cloudfront.types.cache_policy_cookie_behavior._serialize_xml(
         value["cookie_behavior"], el, "CookieBehavior"
     )
     if "cookies" in value:
         import capo_cloudfront.types.cookie_names
 
-        capo_cloudfront.types.cookie_names.serialize_xml(
+        capo_cloudfront.types.cookie_names._serialize_xml(
             value["cookies"], el, "Cookies"
         )
 
 
-def deserialize_xml(el: Element) -> CachePolicyCookiesConfig:
+def _deserialize_xml(el: Element) -> CachePolicyCookiesConfig:
     out: CachePolicyCookiesConfig = {}  # type: ignore[typeddict-item]
     child_cookie_behavior = el.find("CookieBehavior")
     if child_cookie_behavior is not None:
         import capo_cloudfront.types.cache_policy_cookie_behavior
 
         out["cookie_behavior"] = (
-            capo_cloudfront.types.cache_policy_cookie_behavior.deserialize_xml(
+            capo_cloudfront.types.cache_policy_cookie_behavior._deserialize_xml(
                 child_cookie_behavior
             )
         )
@@ -57,7 +57,7 @@ def deserialize_xml(el: Element) -> CachePolicyCookiesConfig:
     if child_cookies is not None:
         import capo_cloudfront.types.cookie_names
 
-        out["cookies"] = capo_cloudfront.types.cookie_names.deserialize_xml(
+        out["cookies"] = capo_cloudfront.types.cookie_names._deserialize_xml(
             child_cookies
         )
     return out

@@ -21,7 +21,7 @@ class DeleteBrandProfileOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteBrandProfileOutput:
+def _deserialize_json(data: dict) -> DeleteBrandProfileOutput:
     out: DeleteBrandProfileOutput = {}  # type: ignore[typeddict-item]
     if data.get("brandProfileId") is not None:
         out["brand_profile_id"] = data["brandProfileId"]

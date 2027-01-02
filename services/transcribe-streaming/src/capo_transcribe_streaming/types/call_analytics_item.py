@@ -31,7 +31,7 @@ class CallAnalyticsItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CallAnalyticsItem:
+def _deserialize_json(data: dict) -> CallAnalyticsItem:
     out: CallAnalyticsItem = {}  # type: ignore[typeddict-item]
     if data.get("BeginOffsetMillis") is not None:
         out["begin_offset_millis"] = data["BeginOffsetMillis"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> CallAnalyticsItem:
     if data.get("Type") is not None:
         import capo_transcribe_streaming.types.item_type
 
-        out["type"] = capo_transcribe_streaming.types.item_type.deserialize_json(
+        out["type"] = capo_transcribe_streaming.types.item_type._deserialize_json(
             data["Type"]
         )
     if data.get("Content") is not None:

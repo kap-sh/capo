@@ -35,7 +35,7 @@ class ListTaskHistoryInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListTaskHistoryInput) -> dict:
+def _serialize_cbor(value: ListTaskHistoryInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     out["project"] = value["project"]

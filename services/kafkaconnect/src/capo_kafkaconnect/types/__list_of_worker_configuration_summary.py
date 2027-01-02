@@ -11,7 +11,7 @@ __listOfWorkerConfigurationSummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfWorkerConfigurationSummary:
+def _deserialize_json(data: list) -> __listOfWorkerConfigurationSummary:
     import capo_kafkaconnect.types.worker_configuration_summary
 
     out: __listOfWorkerConfigurationSummary = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> __listOfWorkerConfigurationSummary:
         if item is None:
             continue
         out.append(
-            capo_kafkaconnect.types.worker_configuration_summary.deserialize_json(item)
+            capo_kafkaconnect.types.worker_configuration_summary._deserialize_json(item)
         )
     return out

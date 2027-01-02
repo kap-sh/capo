@@ -34,7 +34,7 @@ class ServerSpecificationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServerSpecificationDetails:
+def _deserialize_json(data: dict) -> ServerSpecificationDetails:
     out: ServerSpecificationDetails = {}  # type: ignore[typeddict-item]
     if data.get("ServerPowerDrawKva") is not None:
         out["server_power_draw_kva"] = float(data["ServerPowerDrawKva"])
@@ -49,14 +49,16 @@ def deserialize_json(data: dict) -> ServerSpecificationDetails:
     if data.get("RackUnitHeight") is not None:
         import capo_outposts.types.rack_unit_height
 
-        out["rack_unit_height"] = capo_outposts.types.rack_unit_height.deserialize_json(
-            data["RackUnitHeight"]
+        out["rack_unit_height"] = (
+            capo_outposts.types.rack_unit_height._deserialize_json(
+                data["RackUnitHeight"]
+            )
         )
     if data.get("EC2Capacities") is not None:
         import capo_outposts.types.ec2_capacity_list_definition
 
         out["ec2_capacities"] = (
-            capo_outposts.types.ec2_capacity_list_definition.deserialize_json(
+            capo_outposts.types.ec2_capacity_list_definition._deserialize_json(
                 data["EC2Capacities"]
             )
         )

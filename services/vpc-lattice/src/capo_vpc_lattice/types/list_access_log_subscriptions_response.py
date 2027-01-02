@@ -19,13 +19,13 @@ class ListAccessLogSubscriptionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAccessLogSubscriptionsResponse:
+def _deserialize_json(data: dict) -> ListAccessLogSubscriptionsResponse:
     out: ListAccessLogSubscriptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_vpc_lattice.types.access_log_subscription_list
 
         out["items"] = (
-            capo_vpc_lattice.types.access_log_subscription_list.deserialize_json(
+            capo_vpc_lattice.types.access_log_subscription_list._deserialize_json(
                 data["items"]
             )
         )

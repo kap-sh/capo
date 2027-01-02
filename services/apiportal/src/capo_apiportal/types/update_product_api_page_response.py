@@ -39,7 +39,7 @@ class UpdateProductApiPageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateProductApiPageResponse:
+def _deserialize_json(data: dict) -> UpdateProductApiPageResponse:
     out: UpdateProductApiPageResponse = {}  # type: ignore[typeddict-item]
     if data.get("productApiPageId") is not None:
         out["product_api_page_id"] = data["productApiPageId"]
@@ -52,14 +52,14 @@ def deserialize_json(data: dict) -> UpdateProductApiPageResponse:
     if data.get("apiId") is not None:
         import capo_apiportal.types.api_id
 
-        out["api_id"] = capo_apiportal.types.api_id.deserialize_json(data["apiId"])
+        out["api_id"] = capo_apiportal.types.api_id._deserialize_json(data["apiId"])
     else:
         raise DeserializationError("UpdateProductApiPageResponse.api_id required")
     if data.get("displayContent") is not None:
         import capo_apiportal.types.api_page_display_content_response
 
         out["display_content"] = (
-            capo_apiportal.types.api_page_display_content_response.deserialize_json(
+            capo_apiportal.types.api_page_display_content_response._deserialize_json(
                 data["displayContent"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> UpdateProductApiPageResponse:
     if data.get("tryItState") is not None:
         import capo_apiportal.types.try_it_state
 
-        out["try_it_state"] = capo_apiportal.types.try_it_state.deserialize_json(
+        out["try_it_state"] = capo_apiportal.types.try_it_state._deserialize_json(
             data["tryItState"]
         )
     else:
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> UpdateProductApiPageResponse:
     if data.get("updatedAt") is not None:
         import capo_apiportal.types._prelude.timestamp
 
-        out["updated_at"] = capo_apiportal.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_apiportal.types._prelude.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> UpdateProductApiPageResponse:
     if data.get("status") is not None:
         import capo_apiportal.types.status
 
-        out["status"] = capo_apiportal.types.status.deserialize_json(data["status"])
+        out["status"] = capo_apiportal.types.status._deserialize_json(data["status"])
     else:
         import typing
 
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> UpdateProductApiPageResponse:
         import capo_apiportal.types.product_api_page_status_exception
 
         out["status_exception"] = (
-            capo_apiportal.types.product_api_page_status_exception.deserialize_json(
+            capo_apiportal.types.product_api_page_status_exception._deserialize_json(
                 data["statusException"]
             )
         )

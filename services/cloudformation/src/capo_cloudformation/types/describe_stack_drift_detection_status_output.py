@@ -44,7 +44,7 @@ class DescribeStackDriftDetectionStatusOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeStackDriftDetectionStatusOutput:
+def _deserialize_query(el: Element) -> DescribeStackDriftDetectionStatusOutput:
     out: DescribeStackDriftDetectionStatusOutput = {}  # type: ignore[typeddict-item]
     child_stack_id = el.find("StackId")
     if child_stack_id is not None:
@@ -57,7 +57,7 @@ def deserialize_query(el: Element) -> DescribeStackDriftDetectionStatusOutput:
         import capo_cloudformation.types.stack_drift_status
 
         out["stack_drift_status"] = (
-            capo_cloudformation.types.stack_drift_status.deserialize_query(
+            capo_cloudformation.types.stack_drift_status._deserialize_query(
                 child_stack_drift_status
             )
         )
@@ -66,7 +66,7 @@ def deserialize_query(el: Element) -> DescribeStackDriftDetectionStatusOutput:
         import capo_cloudformation.types.stack_drift_detection_status
 
         out["detection_status"] = (
-            capo_cloudformation.types.stack_drift_detection_status.deserialize_query(
+            capo_cloudformation.types.stack_drift_detection_status._deserialize_query(
                 child_detection_status
             )
         )
@@ -82,7 +82,7 @@ def deserialize_query(el: Element) -> DescribeStackDriftDetectionStatusOutput:
     if child_timestamp is not None:
         import capo_cloudformation.types.timestamp
 
-        out["timestamp"] = capo_cloudformation.types.timestamp.deserialize_query(
+        out["timestamp"] = capo_cloudformation.types.timestamp._deserialize_query(
             child_timestamp
         )
     return out

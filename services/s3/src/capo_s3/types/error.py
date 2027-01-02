@@ -25,7 +25,7 @@ class Error(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> Error:
+def _deserialize_xml(el: Element) -> Error:
     out: Error = {}  # type: ignore[typeddict-item]
     child_key = el.find("Key")
     if child_key is not None:

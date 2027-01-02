@@ -6,9 +6,9 @@ ResponseConfigurationType: TypeAlias = Literal["ALL",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResponseConfigurationType) -> str:
+def _serialize_json(value: ResponseConfigurationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ResponseConfigurationType:
+def _deserialize_json(data: str) -> ResponseConfigurationType:
     return cast(ResponseConfigurationType, data)

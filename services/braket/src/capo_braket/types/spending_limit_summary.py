@@ -37,7 +37,7 @@ class SpendingLimitSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SpendingLimitSummary:
+def _deserialize_json(data: dict) -> SpendingLimitSummary:
     out: SpendingLimitSummary = {}  # type: ignore[typeddict-item]
     if data.get("spendingLimitArn") is not None:
         out["spending_limit_arn"] = data["spendingLimitArn"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> SpendingLimitSummary:
     if data.get("timePeriod") is not None:
         import capo_braket.types.time_period
 
-        out["time_period"] = capo_braket.types.time_period.deserialize_json(
+        out["time_period"] = capo_braket.types.time_period._deserialize_json(
             data["timePeriod"]
         )
     else:
@@ -90,5 +90,5 @@ def deserialize_json(data: dict) -> SpendingLimitSummary:
     if data.get("tags") is not None:
         import capo_braket.types.tags_map
 
-        out["tags"] = capo_braket.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_braket.types.tags_map._deserialize_json(data["tags"])
     return out

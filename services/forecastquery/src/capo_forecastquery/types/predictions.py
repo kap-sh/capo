@@ -13,12 +13,12 @@ Predictions: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Predictions:
+def _deserialize_aws_json_1_1(data: dict) -> Predictions:
     out: Predictions = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_forecastquery.types.time_series
 
-        out[key] = capo_forecastquery.types.time_series.deserialize_aws_json_1_1(value)
+        out[key] = capo_forecastquery.types.time_series._deserialize_aws_json_1_1(value)
     return out

@@ -26,14 +26,14 @@ class InferenceProviderTargetConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InferenceProviderTargetConfiguration) -> dict:
+def _serialize_json(value: InferenceProviderTargetConfiguration) -> dict:
     out: dict = {}
     out["endpoint"] = value["endpoint"]
     if "model_mapping" in value:
         import capo_bedrock_agentcore_control.types.model_mapping
 
         out["modelMapping"] = (
-            capo_bedrock_agentcore_control.types.model_mapping.serialize_json(
+            capo_bedrock_agentcore_control.types.model_mapping._serialize_json(
                 value["model_mapping"]
             )
         )
@@ -41,14 +41,14 @@ def serialize_json(value: InferenceProviderTargetConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.inference_operation_configurations
 
         out["operations"] = (
-            capo_bedrock_agentcore_control.types.inference_operation_configurations.serialize_json(
+            capo_bedrock_agentcore_control.types.inference_operation_configurations._serialize_json(
                 value["operations"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> InferenceProviderTargetConfiguration:
+def _deserialize_json(data: dict) -> InferenceProviderTargetConfiguration:
     out: InferenceProviderTargetConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("endpoint") is not None:
         out["endpoint"] = data["endpoint"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> InferenceProviderTargetConfiguration:
         import capo_bedrock_agentcore_control.types.model_mapping
 
         out["model_mapping"] = (
-            capo_bedrock_agentcore_control.types.model_mapping.deserialize_json(
+            capo_bedrock_agentcore_control.types.model_mapping._deserialize_json(
                 data["modelMapping"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> InferenceProviderTargetConfiguration:
         import capo_bedrock_agentcore_control.types.inference_operation_configurations
 
         out["operations"] = (
-            capo_bedrock_agentcore_control.types.inference_operation_configurations.deserialize_json(
+            capo_bedrock_agentcore_control.types.inference_operation_configurations._deserialize_json(
                 data["operations"]
             )
         )

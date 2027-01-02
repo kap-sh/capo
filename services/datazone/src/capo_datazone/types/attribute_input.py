@@ -17,16 +17,16 @@ class AttributeInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeInput) -> dict:
+def _serialize_json(value: AttributeInput) -> dict:
     out: dict = {}
     out["attributeIdentifier"] = value["attribute_identifier"]
     import capo_datazone.types.form_input_list
 
-    out["forms"] = capo_datazone.types.form_input_list.serialize_json(value["forms"])
+    out["forms"] = capo_datazone.types.form_input_list._serialize_json(value["forms"])
     return out
 
 
-def redact_sensitive(value: AttributeInput) -> dict[str, Any]:
+def _redact_sensitive(value: AttributeInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "forms" in value:
         out["forms"] = "*** Sensitive Data Redacted ***"

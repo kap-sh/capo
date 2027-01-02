@@ -22,20 +22,20 @@ class DescribeCapacityProvidersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeCapacityProvidersResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeCapacityProvidersResponse:
     out: DescribeCapacityProvidersResponse = {}  # type: ignore[typeddict-item]
     if data.get("capacityProviders") is not None:
         import capo_ecs.types.capacity_providers
 
         out["capacity_providers"] = (
-            capo_ecs.types.capacity_providers.deserialize_aws_json_1_1(
+            capo_ecs.types.capacity_providers._deserialize_aws_json_1_1(
                 data["capacityProviders"]
             )
         )
     if data.get("failures") is not None:
         import capo_ecs.types.failures
 
-        out["failures"] = capo_ecs.types.failures.deserialize_aws_json_1_1(
+        out["failures"] = capo_ecs.types.failures._deserialize_aws_json_1_1(
             data["failures"]
         )
     if data.get("nextToken") is not None:

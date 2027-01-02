@@ -14,7 +14,7 @@ class CancelSbomExportRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelSbomExportRequest) -> dict:
+def _serialize_json(value: CancelSbomExportRequest) -> dict:
     out: dict = {}
     out["reportId"] = value["report_id"]
     return out

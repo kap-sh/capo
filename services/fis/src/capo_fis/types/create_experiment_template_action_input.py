@@ -34,7 +34,7 @@ class CreateExperimentTemplateActionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateExperimentTemplateActionInput) -> dict:
+def _serialize_json(value: CreateExperimentTemplateActionInput) -> dict:
     out: dict = {}
     out["actionId"] = value["action_id"]
     if "description" in value:
@@ -43,7 +43,7 @@ def serialize_json(value: CreateExperimentTemplateActionInput) -> dict:
         import capo_fis.types.experiment_template_action_parameter_map
 
         out["parameters"] = (
-            capo_fis.types.experiment_template_action_parameter_map.serialize_json(
+            capo_fis.types.experiment_template_action_parameter_map._serialize_json(
                 value["parameters"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: CreateExperimentTemplateActionInput) -> dict:
         import capo_fis.types.experiment_template_action_target_map
 
         out["targets"] = (
-            capo_fis.types.experiment_template_action_target_map.serialize_json(
+            capo_fis.types.experiment_template_action_target_map._serialize_json(
                 value["targets"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_json(value: CreateExperimentTemplateActionInput) -> dict:
         import capo_fis.types.experiment_template_action_start_after_list
 
         out["startAfter"] = (
-            capo_fis.types.experiment_template_action_start_after_list.serialize_json(
+            capo_fis.types.experiment_template_action_start_after_list._serialize_json(
                 value["start_after"]
             )
         )

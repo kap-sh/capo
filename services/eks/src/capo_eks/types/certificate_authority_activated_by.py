@@ -9,5 +9,5 @@ CertificateAuthorityActivatedBy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> CertificateAuthorityActivatedBy:
+def _deserialize_json(data: str) -> CertificateAuthorityActivatedBy:
     return cast(CertificateAuthorityActivatedBy, data)

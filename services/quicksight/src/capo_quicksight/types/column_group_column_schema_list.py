@@ -11,18 +11,18 @@ ColumnGroupColumnSchemaList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnGroupColumnSchemaList) -> list:
+def _serialize_json(value: ColumnGroupColumnSchemaList) -> list:
     import capo_quicksight.types.column_group_column_schema
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.column_group_column_schema.serialize_json(item)
+            capo_quicksight.types.column_group_column_schema._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> ColumnGroupColumnSchemaList:
+def _deserialize_json(data: list) -> ColumnGroupColumnSchemaList:
     import capo_quicksight.types.column_group_column_schema
 
     out: ColumnGroupColumnSchemaList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> ColumnGroupColumnSchemaList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.column_group_column_schema.deserialize_json(item)
+            capo_quicksight.types.column_group_column_schema._deserialize_json(item)
         )
     return out

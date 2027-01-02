@@ -20,11 +20,11 @@ class CreateReplicationSetInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateReplicationSetInput) -> dict:
+def _serialize_json(value: CreateReplicationSetInput) -> dict:
     out: dict = {}
     import capo_ssm_incidents.types.region_map_input
 
-    out["regions"] = capo_ssm_incidents.types.region_map_input.serialize_json(
+    out["regions"] = capo_ssm_incidents.types.region_map_input._serialize_json(
         value["regions"]
     )
     if "client_token" in value:
@@ -32,5 +32,5 @@ def serialize_json(value: CreateReplicationSetInput) -> dict:
     if "tags" in value:
         import capo_ssm_incidents.types.tag_map
 
-        out["tags"] = capo_ssm_incidents.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_ssm_incidents.types.tag_map._serialize_json(value["tags"])
     return out

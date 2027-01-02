@@ -25,7 +25,7 @@ class DeleteResourcePolicyResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteResourcePolicyResult:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteResourcePolicyResult:
     out: DeleteResourcePolicyResult = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteResourcePolicyResult:
         import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["CreatedTimestamp"]
             )
         )

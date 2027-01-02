@@ -30,14 +30,14 @@ class ColorConversion3DLUTSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColorConversion3DLUTSetting) -> dict:
+def _serialize_json(value: ColorConversion3DLUTSetting) -> dict:
     out: dict = {}
     if "file_input" in value:
         out["fileInput"] = value["file_input"]
     if "input_color_space" in value:
         import capo_mediaconvert.types.color_space
 
-        out["inputColorSpace"] = capo_mediaconvert.types.color_space.serialize_json(
+        out["inputColorSpace"] = capo_mediaconvert.types.color_space._serialize_json(
             value["input_color_space"]
         )
     if "input_mastering_luminance" in value:
@@ -45,7 +45,7 @@ def serialize_json(value: ColorConversion3DLUTSetting) -> dict:
     if "output_color_space" in value:
         import capo_mediaconvert.types.color_space
 
-        out["outputColorSpace"] = capo_mediaconvert.types.color_space.serialize_json(
+        out["outputColorSpace"] = capo_mediaconvert.types.color_space._serialize_json(
             value["output_color_space"]
         )
     if "output_mastering_luminance" in value:
@@ -53,15 +53,17 @@ def serialize_json(value: ColorConversion3DLUTSetting) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ColorConversion3DLUTSetting:
+def _deserialize_json(data: dict) -> ColorConversion3DLUTSetting:
     out: ColorConversion3DLUTSetting = {}  # type: ignore[typeddict-item]
     if data.get("fileInput") is not None:
         out["file_input"] = data["fileInput"]
     if data.get("inputColorSpace") is not None:
         import capo_mediaconvert.types.color_space
 
-        out["input_color_space"] = capo_mediaconvert.types.color_space.deserialize_json(
-            data["inputColorSpace"]
+        out["input_color_space"] = (
+            capo_mediaconvert.types.color_space._deserialize_json(
+                data["inputColorSpace"]
+            )
         )
     if data.get("inputMasteringLuminance") is not None:
         out["input_mastering_luminance"] = data["inputMasteringLuminance"]
@@ -69,7 +71,7 @@ def deserialize_json(data: dict) -> ColorConversion3DLUTSetting:
         import capo_mediaconvert.types.color_space
 
         out["output_color_space"] = (
-            capo_mediaconvert.types.color_space.deserialize_json(
+            capo_mediaconvert.types.color_space._deserialize_json(
                 data["outputColorSpace"]
             )
         )

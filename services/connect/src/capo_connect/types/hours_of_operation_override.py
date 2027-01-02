@@ -56,7 +56,7 @@ class HoursOfOperationOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HoursOfOperationOverride:
+def _deserialize_json(data: dict) -> HoursOfOperationOverride:
     out: HoursOfOperationOverride = {}  # type: ignore[typeddict-item]
     if data.get("HoursOfOperationOverrideId") is not None:
         out["hours_of_operation_override_id"] = data["HoursOfOperationOverrideId"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> HoursOfOperationOverride:
         import capo_connect.types.hours_of_operation_override_config_list
 
         out["config"] = (
-            capo_connect.types.hours_of_operation_override_config_list.deserialize_json(
+            capo_connect.types.hours_of_operation_override_config_list._deserialize_json(
                 data["Config"]
             )
         )
@@ -84,14 +84,14 @@ def deserialize_json(data: dict) -> HoursOfOperationOverride:
         import capo_connect.types.recurrence_config
 
         out["recurrence_config"] = (
-            capo_connect.types.recurrence_config.deserialize_json(
+            capo_connect.types.recurrence_config._deserialize_json(
                 data["RecurrenceConfig"]
             )
         )
     if data.get("OverrideType") is not None:
         import capo_connect.types.override_type
 
-        out["override_type"] = capo_connect.types.override_type.deserialize_json(
+        out["override_type"] = capo_connect.types.override_type._deserialize_json(
             data["OverrideType"]
         )
     return out

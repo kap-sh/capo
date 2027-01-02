@@ -17,19 +17,19 @@ class UnindexedFace(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UnindexedFace:
+def _deserialize_aws_json_1_1(data: dict) -> UnindexedFace:
     out: UnindexedFace = {}  # type: ignore[typeddict-item]
     if data.get("Reasons") is not None:
         import capo_rekognition.types.reasons
 
-        out["reasons"] = capo_rekognition.types.reasons.deserialize_aws_json_1_1(
+        out["reasons"] = capo_rekognition.types.reasons._deserialize_aws_json_1_1(
             data["Reasons"]
         )
     if data.get("FaceDetail") is not None:
         import capo_rekognition.types.face_detail
 
         out["face_detail"] = (
-            capo_rekognition.types.face_detail.deserialize_aws_json_1_1(
+            capo_rekognition.types.face_detail._deserialize_aws_json_1_1(
                 data["FaceDetail"]
             )
         )

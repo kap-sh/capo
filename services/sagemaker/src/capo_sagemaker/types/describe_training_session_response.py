@@ -16,13 +16,13 @@ class DescribeTrainingSessionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeTrainingSessionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeTrainingSessionResponse:
     out: DescribeTrainingSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrainingSessionDetail") is not None:
         import capo_sagemaker.types.training_session_detail
 
         out["training_session_detail"] = (
-            capo_sagemaker.types.training_session_detail.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_session_detail._deserialize_aws_json_1_1(
                 data["TrainingSessionDetail"]
             )
         )

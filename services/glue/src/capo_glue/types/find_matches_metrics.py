@@ -32,7 +32,7 @@ class FindMatchesMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FindMatchesMetrics:
+def _deserialize_aws_json_1_1(data: dict) -> FindMatchesMetrics:
     out: FindMatchesMetrics = {}  # type: ignore[typeddict-item]
     if data.get("AreaUnderPRCurve") is not None:
         out["area_under_pr_curve"] = float(data["AreaUnderPRCurve"])
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> FindMatchesMetrics:
         import capo_glue.types.confusion_matrix
 
         out["confusion_matrix"] = (
-            capo_glue.types.confusion_matrix.deserialize_aws_json_1_1(
+            capo_glue.types.confusion_matrix._deserialize_aws_json_1_1(
                 data["ConfusionMatrix"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> FindMatchesMetrics:
         import capo_glue.types.column_importance_list
 
         out["column_importances"] = (
-            capo_glue.types.column_importance_list.deserialize_aws_json_1_1(
+            capo_glue.types.column_importance_list._deserialize_aws_json_1_1(
                 data["ColumnImportances"]
             )
         )

@@ -20,6 +20,6 @@ class DescribeAccountCustomizationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAccountCustomizationRequest) -> dict:
+def _serialize_json(value: DescribeAccountCustomizationRequest) -> dict:
     out: dict = {}
     return out

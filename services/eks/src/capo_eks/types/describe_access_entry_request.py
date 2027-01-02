@@ -16,6 +16,6 @@ class DescribeAccessEntryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAccessEntryRequest) -> dict:
+def _serialize_json(value: DescribeAccessEntryRequest) -> dict:
     out: dict = {}
     return out

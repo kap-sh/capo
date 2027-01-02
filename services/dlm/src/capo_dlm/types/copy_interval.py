@@ -19,20 +19,20 @@ class CopyInterval(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CopyInterval) -> dict:
+def _serialize_json(value: CopyInterval) -> dict:
     out: dict = {}
     if "interval" in value:
         out["Interval"] = value["interval"]
     if "interval_unit" in value:
         import capo_dlm.types.copy_interval_unit_values
 
-        out["IntervalUnit"] = capo_dlm.types.copy_interval_unit_values.serialize_json(
+        out["IntervalUnit"] = capo_dlm.types.copy_interval_unit_values._serialize_json(
             value["interval_unit"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CopyInterval:
+def _deserialize_json(data: dict) -> CopyInterval:
     out: CopyInterval = {}  # type: ignore[typeddict-item]
     if data.get("Interval") is not None:
         out["interval"] = data["Interval"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> CopyInterval:
         import capo_dlm.types.copy_interval_unit_values
 
         out["interval_unit"] = (
-            capo_dlm.types.copy_interval_unit_values.deserialize_json(
+            capo_dlm.types.copy_interval_unit_values._deserialize_json(
                 data["IntervalUnit"]
             )
         )

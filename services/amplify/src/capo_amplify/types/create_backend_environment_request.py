@@ -25,7 +25,7 @@ class CreateBackendEnvironmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBackendEnvironmentRequest) -> dict:
+def _serialize_json(value: CreateBackendEnvironmentRequest) -> dict:
     out: dict = {}
     out["environmentName"] = value["environment_name"]
     if "stack_name" in value:

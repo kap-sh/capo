@@ -17,12 +17,12 @@ class ListClustersOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListClustersOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListClustersOutput:
     out: ListClustersOutput = {}  # type: ignore[typeddict-item]
     if data.get("Clusters") is not None:
         import capo_emr.types.cluster_summary_list
 
-        out["clusters"] = capo_emr.types.cluster_summary_list.deserialize_aws_json_1_1(
+        out["clusters"] = capo_emr.types.cluster_summary_list._deserialize_aws_json_1_1(
             data["Clusters"]
         )
     if data.get("Marker") is not None:

@@ -47,12 +47,12 @@ class CreateCertificateAuthorityRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCertificateAuthorityRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateCertificateAuthorityRequest) -> dict:
     out: dict = {}
     import capo_acm_pca.types.certificate_authority_configuration
 
     out["CertificateAuthorityConfiguration"] = (
-        capo_acm_pca.types.certificate_authority_configuration.serialize_aws_json_1_1(
+        capo_acm_pca.types.certificate_authority_configuration._serialize_aws_json_1_1(
             value["certificate_authority_configuration"]
         )
     )
@@ -60,14 +60,14 @@ def serialize_aws_json_1_1(value: CreateCertificateAuthorityRequest) -> dict:
         import capo_acm_pca.types.revocation_configuration
 
         out["RevocationConfiguration"] = (
-            capo_acm_pca.types.revocation_configuration.serialize_aws_json_1_1(
+            capo_acm_pca.types.revocation_configuration._serialize_aws_json_1_1(
                 value["revocation_configuration"]
             )
         )
     import capo_acm_pca.types.certificate_authority_type
 
     out["CertificateAuthorityType"] = (
-        capo_acm_pca.types.certificate_authority_type.serialize_aws_json_1_1(
+        capo_acm_pca.types.certificate_authority_type._serialize_aws_json_1_1(
             value["certificate_authority_type"]
         )
     )
@@ -77,19 +77,19 @@ def serialize_aws_json_1_1(value: CreateCertificateAuthorityRequest) -> dict:
         import capo_acm_pca.types.key_storage_security_standard
 
         out["KeyStorageSecurityStandard"] = (
-            capo_acm_pca.types.key_storage_security_standard.serialize_aws_json_1_1(
+            capo_acm_pca.types.key_storage_security_standard._serialize_aws_json_1_1(
                 value["key_storage_security_standard"]
             )
         )
     if "tags" in value:
         import capo_acm_pca.types.tag_list
 
-        out["Tags"] = capo_acm_pca.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_acm_pca.types.tag_list._serialize_aws_json_1_1(value["tags"])
     if "usage_mode" in value:
         import capo_acm_pca.types.certificate_authority_usage_mode
 
         out["UsageMode"] = (
-            capo_acm_pca.types.certificate_authority_usage_mode.serialize_aws_json_1_1(
+            capo_acm_pca.types.certificate_authority_usage_mode._serialize_aws_json_1_1(
                 value["usage_mode"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_aws_json_1_1(value: CreateCertificateAuthorityRequest) -> dict:
         import capo_acm_pca.types.service_affiliation
 
         out["ServiceAffiliation"] = (
-            capo_acm_pca.types.service_affiliation.serialize_aws_json_1_1(
+            capo_acm_pca.types.service_affiliation._serialize_aws_json_1_1(
                 value["service_affiliation"]
             )
         )
@@ -105,12 +105,12 @@ def serialize_aws_json_1_1(value: CreateCertificateAuthorityRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateCertificateAuthorityRequest) -> dict:
+def _serialize_cbor(value: CreateCertificateAuthorityRequest) -> dict:
     out: dict = {}
     import capo_acm_pca.types.certificate_authority_configuration
 
     out["CertificateAuthorityConfiguration"] = (
-        capo_acm_pca.types.certificate_authority_configuration.serialize_cbor(
+        capo_acm_pca.types.certificate_authority_configuration._serialize_cbor(
             value["certificate_authority_configuration"]
         )
     )
@@ -118,14 +118,14 @@ def serialize_cbor(value: CreateCertificateAuthorityRequest) -> dict:
         import capo_acm_pca.types.revocation_configuration
 
         out["RevocationConfiguration"] = (
-            capo_acm_pca.types.revocation_configuration.serialize_cbor(
+            capo_acm_pca.types.revocation_configuration._serialize_cbor(
                 value["revocation_configuration"]
             )
         )
     import capo_acm_pca.types.certificate_authority_type
 
     out["CertificateAuthorityType"] = (
-        capo_acm_pca.types.certificate_authority_type.serialize_cbor(
+        capo_acm_pca.types.certificate_authority_type._serialize_cbor(
             value["certificate_authority_type"]
         )
     )
@@ -135,19 +135,19 @@ def serialize_cbor(value: CreateCertificateAuthorityRequest) -> dict:
         import capo_acm_pca.types.key_storage_security_standard
 
         out["KeyStorageSecurityStandard"] = (
-            capo_acm_pca.types.key_storage_security_standard.serialize_cbor(
+            capo_acm_pca.types.key_storage_security_standard._serialize_cbor(
                 value["key_storage_security_standard"]
             )
         )
     if "tags" in value:
         import capo_acm_pca.types.tag_list
 
-        out["Tags"] = capo_acm_pca.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_acm_pca.types.tag_list._serialize_cbor(value["tags"])
     if "usage_mode" in value:
         import capo_acm_pca.types.certificate_authority_usage_mode
 
         out["UsageMode"] = (
-            capo_acm_pca.types.certificate_authority_usage_mode.serialize_cbor(
+            capo_acm_pca.types.certificate_authority_usage_mode._serialize_cbor(
                 value["usage_mode"]
             )
         )
@@ -155,7 +155,7 @@ def serialize_cbor(value: CreateCertificateAuthorityRequest) -> dict:
         import capo_acm_pca.types.service_affiliation
 
         out["ServiceAffiliation"] = (
-            capo_acm_pca.types.service_affiliation.serialize_cbor(
+            capo_acm_pca.types.service_affiliation._serialize_cbor(
                 value["service_affiliation"]
             )
         )

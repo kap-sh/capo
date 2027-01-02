@@ -39,7 +39,7 @@ class CreateGroupInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateGroupInput) -> dict:
+def _serialize_json(value: CreateGroupInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -47,18 +47,20 @@ def serialize_json(value: CreateGroupInput) -> dict:
     if "resource_query" in value:
         import capo_resource_groups.types.resource_query
 
-        out["ResourceQuery"] = capo_resource_groups.types.resource_query.serialize_json(
-            value["resource_query"]
+        out["ResourceQuery"] = (
+            capo_resource_groups.types.resource_query._serialize_json(
+                value["resource_query"]
+            )
         )
     if "tags" in value:
         import capo_resource_groups.types.tags
 
-        out["Tags"] = capo_resource_groups.types.tags.serialize_json(value["tags"])
+        out["Tags"] = capo_resource_groups.types.tags._serialize_json(value["tags"])
     if "configuration" in value:
         import capo_resource_groups.types.group_configuration_list
 
         out["Configuration"] = (
-            capo_resource_groups.types.group_configuration_list.serialize_json(
+            capo_resource_groups.types.group_configuration_list._serialize_json(
                 value["configuration"]
             )
         )

@@ -19,7 +19,7 @@ class DeleteDetectorVersionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteDetectorVersionRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteDetectorVersionRequest) -> dict:
     out: dict = {}
     out["detectorId"] = value["detector_id"]
     out["detectorVersionId"] = value["detector_version_id"]

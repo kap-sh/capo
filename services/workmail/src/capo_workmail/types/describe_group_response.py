@@ -31,7 +31,7 @@ class DescribeGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeGroupResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeGroupResponse:
     out: DescribeGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("GroupId") is not None:
         out["group_id"] = data["GroupId"]
@@ -42,19 +42,19 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeGroupResponse:
     if data.get("State") is not None:
         import capo_workmail.types.entity_state
 
-        out["state"] = capo_workmail.types.entity_state.deserialize_aws_json_1_1(
+        out["state"] = capo_workmail.types.entity_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("EnabledDate") is not None:
         import capo_workmail.types.timestamp
 
-        out["enabled_date"] = capo_workmail.types.timestamp.deserialize_aws_json_1_1(
+        out["enabled_date"] = capo_workmail.types.timestamp._deserialize_aws_json_1_1(
             data["EnabledDate"]
         )
     if data.get("DisabledDate") is not None:
         import capo_workmail.types.timestamp
 
-        out["disabled_date"] = capo_workmail.types.timestamp.deserialize_aws_json_1_1(
+        out["disabled_date"] = capo_workmail.types.timestamp._deserialize_aws_json_1_1(
             data["DisabledDate"]
         )
     if data.get("HiddenFromGlobalAddressList") is not None:

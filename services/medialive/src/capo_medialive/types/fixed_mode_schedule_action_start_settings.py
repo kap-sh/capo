@@ -14,14 +14,14 @@ class FixedModeScheduleActionStartSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FixedModeScheduleActionStartSettings) -> dict:
+def _serialize_json(value: FixedModeScheduleActionStartSettings) -> dict:
     out: dict = {}
     if "time" in value:
         out["time"] = value["time"]
     return out
 
 
-def deserialize_json(data: dict) -> FixedModeScheduleActionStartSettings:
+def _deserialize_json(data: dict) -> FixedModeScheduleActionStartSettings:
     out: FixedModeScheduleActionStartSettings = {}  # type: ignore[typeddict-item]
     if data.get("time") is not None:
         out["time"] = data["time"]

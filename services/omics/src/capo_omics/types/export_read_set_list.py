@@ -9,10 +9,10 @@ ExportReadSetList: TypeAlias = list["capo_omics.types.export_read_set.ExportRead
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportReadSetList) -> list:
+def _serialize_json(value: ExportReadSetList) -> list:
     import capo_omics.types.export_read_set
 
     out: list = []
     for item in value:
-        out.append(capo_omics.types.export_read_set.serialize_json(item))
+        out.append(capo_omics.types.export_read_set._serialize_json(item))
     return out

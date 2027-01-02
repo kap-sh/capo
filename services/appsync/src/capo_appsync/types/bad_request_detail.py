@@ -14,12 +14,12 @@ class BadRequestDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BadRequestDetail:
+def _deserialize_json(data: dict) -> BadRequestDetail:
     out: BadRequestDetail = {}  # type: ignore[typeddict-item]
     if data.get("codeErrors") is not None:
         import capo_appsync.types.code_errors
 
-        out["code_errors"] = capo_appsync.types.code_errors.deserialize_json(
+        out["code_errors"] = capo_appsync.types.code_errors._deserialize_json(
             data["codeErrors"]
         )
     return out

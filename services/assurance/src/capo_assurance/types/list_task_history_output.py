@@ -17,12 +17,12 @@ class ListTaskHistoryOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListTaskHistoryOutput:
+def _deserialize_cbor(data: dict) -> ListTaskHistoryOutput:
     out: ListTaskHistoryOutput = {}  # type: ignore[typeddict-item]
     if data.get("history") is not None:
         import capo_assurance.types.task_history_entry_list
 
-        out["history"] = capo_assurance.types.task_history_entry_list.deserialize_cbor(
+        out["history"] = capo_assurance.types.task_history_entry_list._deserialize_cbor(
             data["history"]
         )
     else:
@@ -32,12 +32,12 @@ def deserialize_cbor(data: dict) -> ListTaskHistoryOutput:
     return out
 
 
-def redact_sensitive(value: ListTaskHistoryOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListTaskHistoryOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "history" in value:
         import capo_assurance.types.task_history_entry_list
 
-        out["history"] = capo_assurance.types.task_history_entry_list.redact_sensitive(
+        out["history"] = capo_assurance.types.task_history_entry_list._redact_sensitive(
             value["history"]
         )
     return out

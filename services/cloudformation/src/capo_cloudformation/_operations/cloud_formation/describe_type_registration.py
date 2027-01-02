@@ -35,7 +35,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "CFNRegistryException":
-            raise capo_cloudformation.errors.cfn_registry_exception.CFNRegistryException.from_query(
+            raise capo_cloudformation.errors.cfn_registry_exception.CFNRegistryException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -47,7 +47,7 @@ def handle_response(
 ) -> capo_cloudformation.types.describe_type_registration_output.DescribeTypeRegistrationOutput:
     root = fromstring(response.read())
     result = root.find("DescribeTypeRegistrationResult")
-    out: capo_cloudformation.types.describe_type_registration_output.DescribeTypeRegistrationOutput = capo_cloudformation.types.describe_type_registration_output.deserialize_query(
+    out: capo_cloudformation.types.describe_type_registration_output.DescribeTypeRegistrationOutput = capo_cloudformation.types.describe_type_registration_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -58,7 +58,7 @@ async def async_handle_response(
 ) -> capo_cloudformation.types.describe_type_registration_output.DescribeTypeRegistrationOutput:
     root = fromstring(await response.aread())
     result = root.find("DescribeTypeRegistrationResult")
-    out: capo_cloudformation.types.describe_type_registration_output.DescribeTypeRegistrationOutput = capo_cloudformation.types.describe_type_registration_output.deserialize_query(
+    out: capo_cloudformation.types.describe_type_registration_output.DescribeTypeRegistrationOutput = capo_cloudformation.types.describe_type_registration_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -110,7 +110,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeTypeRegistration"))
     pairs.append(("Version", "2010-05-15"))
-    capo_cloudformation.types.describe_type_registration_input.serialize_query(
+    capo_cloudformation.types.describe_type_registration_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

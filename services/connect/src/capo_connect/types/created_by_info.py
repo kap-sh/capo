@@ -27,7 +27,7 @@ CreatedByInfo: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatedByInfo) -> dict:
+def _serialize_json(value: CreatedByInfo) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CreatedByInfo: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -40,7 +40,7 @@ def serialize_json(value: CreatedByInfo) -> dict:
         raise SerializationError("CreatedByInfo: no variant present")
 
 
-def deserialize_json(data: dict) -> CreatedByInfo:
+def _deserialize_json(data: dict) -> CreatedByInfo:
     if data.get("ConnectUserArn") is not None:
         return {"ConnectUserArn": data["ConnectUserArn"]}
     elif data.get("AWSIdentityArn") is not None:

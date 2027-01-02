@@ -7,5 +7,5 @@ BatchTimestamp: TypeAlias = datetime.datetime
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> BatchTimestamp:
+def _deserialize_json(data: str) -> BatchTimestamp:
     return datetime.datetime.fromisoformat(data.replace("Z", "+00:00"))

@@ -9,9 +9,9 @@ AsnList: TypeAlias = list["capo_wafv2.types.asn.ASN"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AsnList) -> list:
+def _serialize_aws_json_1_1(value: AsnList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> AsnList:
+def _deserialize_aws_json_1_1(data: list) -> AsnList:
     return [item for item in data if item is not None]

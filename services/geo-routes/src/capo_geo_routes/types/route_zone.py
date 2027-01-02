@@ -17,12 +17,12 @@ class RouteZone(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteZone:
+def _deserialize_json(data: dict) -> RouteZone:
     out: RouteZone = {}  # type: ignore[typeddict-item]
     if data.get("Category") is not None:
         import capo_geo_routes.types.route_zone_category
 
-        out["category"] = capo_geo_routes.types.route_zone_category.deserialize_json(
+        out["category"] = capo_geo_routes.types.route_zone_category._deserialize_json(
             data["Category"]
         )
     if data.get("Name") is not None:
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> RouteZone:
     return out
 
 
-def redact_sensitive(value: RouteZone) -> dict[str, Any]:
+def _redact_sensitive(value: RouteZone) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "category" in value:
         out["category"] = "*** Sensitive Data Redacted ***"

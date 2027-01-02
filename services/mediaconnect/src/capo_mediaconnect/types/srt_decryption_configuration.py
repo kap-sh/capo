@@ -16,25 +16,25 @@ class SrtDecryptionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SrtDecryptionConfiguration) -> dict:
+def _serialize_json(value: SrtDecryptionConfiguration) -> dict:
     out: dict = {}
     import capo_mediaconnect.types.secrets_manager_encryption_key_configuration
 
     out["encryptionKey"] = (
-        capo_mediaconnect.types.secrets_manager_encryption_key_configuration.serialize_json(
+        capo_mediaconnect.types.secrets_manager_encryption_key_configuration._serialize_json(
             value["encryption_key"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> SrtDecryptionConfiguration:
+def _deserialize_json(data: dict) -> SrtDecryptionConfiguration:
     out: SrtDecryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("encryptionKey") is not None:
         import capo_mediaconnect.types.secrets_manager_encryption_key_configuration
 
         out["encryption_key"] = (
-            capo_mediaconnect.types.secrets_manager_encryption_key_configuration.deserialize_json(
+            capo_mediaconnect.types.secrets_manager_encryption_key_configuration._deserialize_json(
                 data["encryptionKey"]
             )
         )

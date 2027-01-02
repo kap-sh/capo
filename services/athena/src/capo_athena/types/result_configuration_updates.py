@@ -44,7 +44,7 @@ class ResultConfigurationUpdates(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResultConfigurationUpdates) -> dict:
+def _serialize_json(value: ResultConfigurationUpdates) -> dict:
     out: dict = {}
     if "output_location" in value:
         out["OutputLocation"] = value["output_location"]
@@ -54,7 +54,7 @@ def serialize_json(value: ResultConfigurationUpdates) -> dict:
         import capo_athena.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_athena.types.encryption_configuration.serialize_json(
+            capo_athena.types.encryption_configuration._serialize_json(
                 value["encryption_configuration"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_json(value: ResultConfigurationUpdates) -> dict:
     if "acl_configuration" in value:
         import capo_athena.types.acl_configuration
 
-        out["AclConfiguration"] = capo_athena.types.acl_configuration.serialize_json(
+        out["AclConfiguration"] = capo_athena.types.acl_configuration._serialize_json(
             value["acl_configuration"]
         )
     if "remove_acl_configuration" in value:

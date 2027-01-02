@@ -21,13 +21,13 @@ class UpdateCloudFrontOriginAccessIdentityRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: UpdateCloudFrontOriginAccessIdentityRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.cloud_front_origin_access_identity_config
 
-    capo_cloudfront.types.cloud_front_origin_access_identity_config.serialize_xml(
+    capo_cloudfront.types.cloud_front_origin_access_identity_config._serialize_xml(
         value["cloud_front_origin_access_identity_config"],
         el,
         "CloudFrontOriginAccessIdentityConfig",

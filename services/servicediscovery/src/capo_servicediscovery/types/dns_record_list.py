@@ -9,16 +9,16 @@ DnsRecordList: TypeAlias = list["capo_servicediscovery.types.dns_record.DnsRecor
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DnsRecordList) -> list:
+def _serialize_aws_json_1_1(value: DnsRecordList) -> list:
     import capo_servicediscovery.types.dns_record
 
     out: list = []
     for item in value:
-        out.append(capo_servicediscovery.types.dns_record.serialize_aws_json_1_1(item))
+        out.append(capo_servicediscovery.types.dns_record._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> DnsRecordList:
+def _deserialize_aws_json_1_1(data: list) -> DnsRecordList:
     import capo_servicediscovery.types.dns_record
 
     out: DnsRecordList = []
@@ -26,27 +26,27 @@ def deserialize_aws_json_1_1(data: list) -> DnsRecordList:
         if item is None:
             continue
         out.append(
-            capo_servicediscovery.types.dns_record.deserialize_aws_json_1_1(item)
+            capo_servicediscovery.types.dns_record._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DnsRecordList) -> list:
+def _serialize_cbor(value: DnsRecordList) -> list:
     import capo_servicediscovery.types.dns_record
 
     out: list = []
     for item in value:
-        out.append(capo_servicediscovery.types.dns_record.serialize_cbor(item))
+        out.append(capo_servicediscovery.types.dns_record._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> DnsRecordList:
+def _deserialize_cbor(data: list) -> DnsRecordList:
     import capo_servicediscovery.types.dns_record
 
     out: DnsRecordList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_servicediscovery.types.dns_record.deserialize_cbor(item))
+        out.append(capo_servicediscovery.types.dns_record._deserialize_cbor(item))
     return out

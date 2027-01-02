@@ -19,7 +19,7 @@ class RollbackStackOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RollbackStackOutput:
+def _deserialize_query(el: Element) -> RollbackStackOutput:
     out: RollbackStackOutput = {}  # type: ignore[typeddict-item]
     child_stack_id = el.find("StackId")
     if child_stack_id is not None:

@@ -77,7 +77,7 @@ class Agent:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RegisterAgent")
         )
         input_: capo_groundstation.types.register_agent_request.RegisterAgentRequest = {
@@ -127,7 +127,7 @@ class Agent:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAgentConfiguration")
         )
         input_: capo_groundstation.types.get_agent_configuration_request.GetAgentConfigurationRequest = {
@@ -180,7 +180,7 @@ class Agent:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAgentStatus")
         )
         input_: capo_groundstation.types.update_agent_status_request.UpdateAgentStatusRequest = {
@@ -240,7 +240,7 @@ class AsyncAgent:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RegisterAgent")
         )
         input_: capo_groundstation.types.register_agent_request.RegisterAgentRequest = {
@@ -291,7 +291,7 @@ class AsyncAgent:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAgentConfiguration")
         )
         input_: capo_groundstation.types.get_agent_configuration_request.GetAgentConfigurationRequest = {
@@ -345,7 +345,7 @@ class AsyncAgent:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAgentStatus")
         )
         input_: capo_groundstation.types.update_agent_status_request.UpdateAgentStatusRequest = {

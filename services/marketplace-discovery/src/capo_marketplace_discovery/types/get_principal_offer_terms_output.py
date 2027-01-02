@@ -19,7 +19,7 @@ class GetPrincipalOfferTermsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPrincipalOfferTermsOutput:
+def _deserialize_json(data: dict) -> GetPrincipalOfferTermsOutput:
     out: GetPrincipalOfferTermsOutput = {}  # type: ignore[typeddict-item]
     if data.get("locale") is not None:
         out["locale"] = data["locale"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> GetPrincipalOfferTermsOutput:
         import capo_marketplace_discovery.types.principal_offer_terms_list
 
         out["terms"] = (
-            capo_marketplace_discovery.types.principal_offer_terms_list.deserialize_json(
+            capo_marketplace_discovery.types.principal_offer_terms_list._deserialize_json(
                 data["terms"]
             )
         )

@@ -18,7 +18,7 @@ class RemoteAgentAPIKeyConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoteAgentAPIKeyConfig) -> dict:
+def _serialize_json(value: RemoteAgentAPIKeyConfig) -> dict:
     out: dict = {}
     out["apiKeyName"] = value["api_key_name"]
     out["apiKeyValue"] = value["api_key_value"]
@@ -26,7 +26,7 @@ def serialize_json(value: RemoteAgentAPIKeyConfig) -> dict:
     return out
 
 
-def redact_sensitive(value: RemoteAgentAPIKeyConfig) -> dict[str, Any]:
+def _redact_sensitive(value: RemoteAgentAPIKeyConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_key_value" in value:
         out["api_key_value"] = "*** Sensitive Data Redacted ***"

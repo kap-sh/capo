@@ -19,13 +19,13 @@ class DescribeDataMigrationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeDataMigrationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeDataMigrationsResponse:
     out: DescribeDataMigrationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataMigrations") is not None:
         import capo_database_migration_service.types.data_migrations
 
         out["data_migrations"] = (
-            capo_database_migration_service.types.data_migrations.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.data_migrations._deserialize_aws_json_1_1(
                 data["DataMigrations"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDataMigrationsResponse:
     return out
 
 
-def redact_sensitive(value: DescribeDataMigrationsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeDataMigrationsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data_migrations" in value:
         import capo_database_migration_service.types.data_migrations
 
         out["data_migrations"] = (
-            capo_database_migration_service.types.data_migrations.redact_sensitive(
+            capo_database_migration_service.types.data_migrations._redact_sensitive(
                 value["data_migrations"]
             )
         )

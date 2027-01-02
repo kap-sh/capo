@@ -14,12 +14,12 @@ class AppliedOrchestrationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AppliedOrchestrationConfiguration:
+def _deserialize_json(data: dict) -> AppliedOrchestrationConfiguration:
     out: AppliedOrchestrationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("control") is not None:
         import capo_qbusiness.types.orchestration_control
 
-        out["control"] = capo_qbusiness.types.orchestration_control.deserialize_json(
+        out["control"] = capo_qbusiness.types.orchestration_control._deserialize_json(
             data["control"]
         )
     else:

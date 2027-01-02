@@ -84,7 +84,7 @@ AIAgentConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AIAgentConfiguration) -> dict:
+def _serialize_json(value: AIAgentConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AIAgentConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -93,7 +93,7 @@ def serialize_json(value: AIAgentConfiguration) -> dict:
         import capo_qconnect.types.manual_search_ai_agent_configuration
 
         return {
-            "manualSearchAIAgentConfiguration": capo_qconnect.types.manual_search_ai_agent_configuration.serialize_json(
+            "manualSearchAIAgentConfiguration": capo_qconnect.types.manual_search_ai_agent_configuration._serialize_json(
                 value["manualSearchAIAgentConfiguration"]
             )
         }
@@ -101,7 +101,7 @@ def serialize_json(value: AIAgentConfiguration) -> dict:
         import capo_qconnect.types.answer_recommendation_ai_agent_configuration
 
         return {
-            "answerRecommendationAIAgentConfiguration": capo_qconnect.types.answer_recommendation_ai_agent_configuration.serialize_json(
+            "answerRecommendationAIAgentConfiguration": capo_qconnect.types.answer_recommendation_ai_agent_configuration._serialize_json(
                 value["answerRecommendationAIAgentConfiguration"]
             )
         }
@@ -109,7 +109,7 @@ def serialize_json(value: AIAgentConfiguration) -> dict:
         import capo_qconnect.types.self_service_ai_agent_configuration
 
         return {
-            "selfServiceAIAgentConfiguration": capo_qconnect.types.self_service_ai_agent_configuration.serialize_json(
+            "selfServiceAIAgentConfiguration": capo_qconnect.types.self_service_ai_agent_configuration._serialize_json(
                 value["selfServiceAIAgentConfiguration"]
             )
         }
@@ -117,7 +117,7 @@ def serialize_json(value: AIAgentConfiguration) -> dict:
         import capo_qconnect.types.email_response_ai_agent_configuration
 
         return {
-            "emailResponseAIAgentConfiguration": capo_qconnect.types.email_response_ai_agent_configuration.serialize_json(
+            "emailResponseAIAgentConfiguration": capo_qconnect.types.email_response_ai_agent_configuration._serialize_json(
                 value["emailResponseAIAgentConfiguration"]
             )
         }
@@ -125,7 +125,7 @@ def serialize_json(value: AIAgentConfiguration) -> dict:
         import capo_qconnect.types.email_overview_ai_agent_configuration
 
         return {
-            "emailOverviewAIAgentConfiguration": capo_qconnect.types.email_overview_ai_agent_configuration.serialize_json(
+            "emailOverviewAIAgentConfiguration": capo_qconnect.types.email_overview_ai_agent_configuration._serialize_json(
                 value["emailOverviewAIAgentConfiguration"]
             )
         }
@@ -133,7 +133,7 @@ def serialize_json(value: AIAgentConfiguration) -> dict:
         import capo_qconnect.types.email_generative_answer_ai_agent_configuration
 
         return {
-            "emailGenerativeAnswerAIAgentConfiguration": capo_qconnect.types.email_generative_answer_ai_agent_configuration.serialize_json(
+            "emailGenerativeAnswerAIAgentConfiguration": capo_qconnect.types.email_generative_answer_ai_agent_configuration._serialize_json(
                 value["emailGenerativeAnswerAIAgentConfiguration"]
             )
         }
@@ -141,7 +141,7 @@ def serialize_json(value: AIAgentConfiguration) -> dict:
         import capo_qconnect.types.orchestration_ai_agent_configuration
 
         return {
-            "orchestrationAIAgentConfiguration": capo_qconnect.types.orchestration_ai_agent_configuration.serialize_json(
+            "orchestrationAIAgentConfiguration": capo_qconnect.types.orchestration_ai_agent_configuration._serialize_json(
                 value["orchestrationAIAgentConfiguration"]
             )
         }
@@ -149,7 +149,7 @@ def serialize_json(value: AIAgentConfiguration) -> dict:
         import capo_qconnect.types.note_taking_ai_agent_configuration
 
         return {
-            "noteTakingAIAgentConfiguration": capo_qconnect.types.note_taking_ai_agent_configuration.serialize_json(
+            "noteTakingAIAgentConfiguration": capo_qconnect.types.note_taking_ai_agent_configuration._serialize_json(
                 value["noteTakingAIAgentConfiguration"]
             )
         }
@@ -157,7 +157,7 @@ def serialize_json(value: AIAgentConfiguration) -> dict:
         import capo_qconnect.types.case_summarization_ai_agent_configuration
 
         return {
-            "caseSummarizationAIAgentConfiguration": capo_qconnect.types.case_summarization_ai_agent_configuration.serialize_json(
+            "caseSummarizationAIAgentConfiguration": capo_qconnect.types.case_summarization_ai_agent_configuration._serialize_json(
                 value["caseSummarizationAIAgentConfiguration"]
             )
         }
@@ -165,12 +165,12 @@ def serialize_json(value: AIAgentConfiguration) -> dict:
         raise SerializationError("AIAgentConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> AIAgentConfiguration:
+def _deserialize_json(data: dict) -> AIAgentConfiguration:
     if data.get("manualSearchAIAgentConfiguration") is not None:
         import capo_qconnect.types.manual_search_ai_agent_configuration
 
         return {
-            "manualSearchAIAgentConfiguration": capo_qconnect.types.manual_search_ai_agent_configuration.deserialize_json(
+            "manualSearchAIAgentConfiguration": capo_qconnect.types.manual_search_ai_agent_configuration._deserialize_json(
                 data["manualSearchAIAgentConfiguration"]
             )
         }
@@ -178,7 +178,7 @@ def deserialize_json(data: dict) -> AIAgentConfiguration:
         import capo_qconnect.types.answer_recommendation_ai_agent_configuration
 
         return {
-            "answerRecommendationAIAgentConfiguration": capo_qconnect.types.answer_recommendation_ai_agent_configuration.deserialize_json(
+            "answerRecommendationAIAgentConfiguration": capo_qconnect.types.answer_recommendation_ai_agent_configuration._deserialize_json(
                 data["answerRecommendationAIAgentConfiguration"]
             )
         }
@@ -186,7 +186,7 @@ def deserialize_json(data: dict) -> AIAgentConfiguration:
         import capo_qconnect.types.self_service_ai_agent_configuration
 
         return {
-            "selfServiceAIAgentConfiguration": capo_qconnect.types.self_service_ai_agent_configuration.deserialize_json(
+            "selfServiceAIAgentConfiguration": capo_qconnect.types.self_service_ai_agent_configuration._deserialize_json(
                 data["selfServiceAIAgentConfiguration"]
             )
         }
@@ -194,7 +194,7 @@ def deserialize_json(data: dict) -> AIAgentConfiguration:
         import capo_qconnect.types.email_response_ai_agent_configuration
 
         return {
-            "emailResponseAIAgentConfiguration": capo_qconnect.types.email_response_ai_agent_configuration.deserialize_json(
+            "emailResponseAIAgentConfiguration": capo_qconnect.types.email_response_ai_agent_configuration._deserialize_json(
                 data["emailResponseAIAgentConfiguration"]
             )
         }
@@ -202,7 +202,7 @@ def deserialize_json(data: dict) -> AIAgentConfiguration:
         import capo_qconnect.types.email_overview_ai_agent_configuration
 
         return {
-            "emailOverviewAIAgentConfiguration": capo_qconnect.types.email_overview_ai_agent_configuration.deserialize_json(
+            "emailOverviewAIAgentConfiguration": capo_qconnect.types.email_overview_ai_agent_configuration._deserialize_json(
                 data["emailOverviewAIAgentConfiguration"]
             )
         }
@@ -210,7 +210,7 @@ def deserialize_json(data: dict) -> AIAgentConfiguration:
         import capo_qconnect.types.email_generative_answer_ai_agent_configuration
 
         return {
-            "emailGenerativeAnswerAIAgentConfiguration": capo_qconnect.types.email_generative_answer_ai_agent_configuration.deserialize_json(
+            "emailGenerativeAnswerAIAgentConfiguration": capo_qconnect.types.email_generative_answer_ai_agent_configuration._deserialize_json(
                 data["emailGenerativeAnswerAIAgentConfiguration"]
             )
         }
@@ -218,7 +218,7 @@ def deserialize_json(data: dict) -> AIAgentConfiguration:
         import capo_qconnect.types.orchestration_ai_agent_configuration
 
         return {
-            "orchestrationAIAgentConfiguration": capo_qconnect.types.orchestration_ai_agent_configuration.deserialize_json(
+            "orchestrationAIAgentConfiguration": capo_qconnect.types.orchestration_ai_agent_configuration._deserialize_json(
                 data["orchestrationAIAgentConfiguration"]
             )
         }
@@ -226,7 +226,7 @@ def deserialize_json(data: dict) -> AIAgentConfiguration:
         import capo_qconnect.types.note_taking_ai_agent_configuration
 
         return {
-            "noteTakingAIAgentConfiguration": capo_qconnect.types.note_taking_ai_agent_configuration.deserialize_json(
+            "noteTakingAIAgentConfiguration": capo_qconnect.types.note_taking_ai_agent_configuration._deserialize_json(
                 data["noteTakingAIAgentConfiguration"]
             )
         }
@@ -234,7 +234,7 @@ def deserialize_json(data: dict) -> AIAgentConfiguration:
         import capo_qconnect.types.case_summarization_ai_agent_configuration
 
         return {
-            "caseSummarizationAIAgentConfiguration": capo_qconnect.types.case_summarization_ai_agent_configuration.deserialize_json(
+            "caseSummarizationAIAgentConfiguration": capo_qconnect.types.case_summarization_ai_agent_configuration._deserialize_json(
                 data["caseSummarizationAIAgentConfiguration"]
             )
         }
@@ -247,13 +247,13 @@ def deserialize_json(data: dict) -> AIAgentConfiguration:
         raise DeserializationError("AIAgentConfiguration: no recognized variant key")
 
 
-def redact_sensitive(value: AIAgentConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: AIAgentConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "answerRecommendationAIAgentConfiguration" in value:
         import capo_qconnect.types.answer_recommendation_ai_agent_configuration
 
         out["answerRecommendationAIAgentConfiguration"] = (
-            capo_qconnect.types.answer_recommendation_ai_agent_configuration.redact_sensitive(
+            capo_qconnect.types.answer_recommendation_ai_agent_configuration._redact_sensitive(
                 value["answerRecommendationAIAgentConfiguration"]
             )
         )
@@ -261,7 +261,7 @@ def redact_sensitive(value: AIAgentConfiguration) -> dict[str, Any]:
         import capo_qconnect.types.orchestration_ai_agent_configuration
 
         out["orchestrationAIAgentConfiguration"] = (
-            capo_qconnect.types.orchestration_ai_agent_configuration.redact_sensitive(
+            capo_qconnect.types.orchestration_ai_agent_configuration._redact_sensitive(
                 value["orchestrationAIAgentConfiguration"]
             )
         )

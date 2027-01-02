@@ -9,9 +9,9 @@ PreRollAdSequencingMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PreRollAdSequencingMode) -> str:
+def _serialize_json(value: PreRollAdSequencingMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PreRollAdSequencingMode:
+def _deserialize_json(data: str) -> PreRollAdSequencingMode:
     return cast(PreRollAdSequencingMode, data)

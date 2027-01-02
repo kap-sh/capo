@@ -16,6 +16,6 @@ class ListClassificationScopesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListClassificationScopesRequest) -> dict:
+def _serialize_json(value: ListClassificationScopesRequest) -> dict:
     out: dict = {}
     return out

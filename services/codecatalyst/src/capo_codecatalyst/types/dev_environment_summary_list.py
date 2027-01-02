@@ -11,7 +11,7 @@ DevEnvironmentSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DevEnvironmentSummaryList:
+def _deserialize_json(data: list) -> DevEnvironmentSummaryList:
     import capo_codecatalyst.types.dev_environment_summary
 
     out: DevEnvironmentSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> DevEnvironmentSummaryList:
         if item is None:
             continue
         out.append(
-            capo_codecatalyst.types.dev_environment_summary.deserialize_json(item)
+            capo_codecatalyst.types.dev_environment_summary._deserialize_json(item)
         )
     return out

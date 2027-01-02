@@ -33,7 +33,9 @@ class Listener(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Listener, pairs: list[tuple[str, str]], prefix: str) -> None:
+def _serialize_query(
+    value: Listener, pairs: list[tuple[str, str]], prefix: str
+) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}Protocol", str(value["protocol"])))
     pairs.append(
@@ -48,7 +50,7 @@ def serialize_query(value: Listener, pairs: list[tuple[str, str]], prefix: str) 
         )
 
 
-def deserialize_query(el: Element) -> Listener:
+def _deserialize_query(el: Element) -> Listener:
     out: Listener = {}  # type: ignore[typeddict-item]
     child_protocol = el.find("Protocol")
     if child_protocol is not None:

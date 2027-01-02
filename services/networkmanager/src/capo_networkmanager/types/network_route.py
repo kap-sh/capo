@@ -39,7 +39,7 @@ class NetworkRoute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkRoute:
+def _deserialize_json(data: dict) -> NetworkRoute:
     out: NetworkRoute = {}  # type: ignore[typeddict-item]
     if data.get("DestinationCidrBlock") is not None:
         out["destination_cidr_block"] = data["DestinationCidrBlock"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> NetworkRoute:
         import capo_networkmanager.types.network_route_destination_list
 
         out["destinations"] = (
-            capo_networkmanager.types.network_route_destination_list.deserialize_json(
+            capo_networkmanager.types.network_route_destination_list._deserialize_json(
                 data["Destinations"]
             )
         )
@@ -56,13 +56,13 @@ def deserialize_json(data: dict) -> NetworkRoute:
     if data.get("State") is not None:
         import capo_networkmanager.types.route_state
 
-        out["state"] = capo_networkmanager.types.route_state.deserialize_json(
+        out["state"] = capo_networkmanager.types.route_state._deserialize_json(
             data["State"]
         )
     if data.get("Type") is not None:
         import capo_networkmanager.types.route_type
 
-        out["type"] = capo_networkmanager.types.route_type.deserialize_json(
+        out["type"] = capo_networkmanager.types.route_type._deserialize_json(
             data["Type"]
         )
     if data.get("IsOverlappingRoute") is not None:
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> NetworkRoute:
         import capo_networkmanager.types.dry_run_change_state
 
         out["dry_run_change_state"] = (
-            capo_networkmanager.types.dry_run_change_state.deserialize_json(
+            capo_networkmanager.types.dry_run_change_state._deserialize_json(
                 data["DryRunChangeState"]
             )
         )

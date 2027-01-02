@@ -20,7 +20,7 @@ class ThirdPartySourceRepository(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThirdPartySourceRepository) -> dict:
+def _serialize_json(value: ThirdPartySourceRepository) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["ConnectionArn"] = value["connection_arn"]

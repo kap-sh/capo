@@ -10,5 +10,5 @@ ControlRelationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ControlRelationType:
+def _deserialize_json(data: str) -> ControlRelationType:
     return cast(ControlRelationType, data)

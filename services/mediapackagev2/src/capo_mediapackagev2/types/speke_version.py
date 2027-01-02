@@ -9,9 +9,9 @@ SpekeVersion: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpekeVersion) -> str:
+def _serialize_json(value: SpekeVersion) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SpekeVersion:
+def _deserialize_json(data: str) -> SpekeVersion:
     return cast(SpekeVersion, data)

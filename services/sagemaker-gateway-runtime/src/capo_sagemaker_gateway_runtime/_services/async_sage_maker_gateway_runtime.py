@@ -125,7 +125,7 @@ class AsyncSageMakerGatewayRuntimeClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncSageMakerGatewayRuntimeClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -215,7 +215,7 @@ class AsyncSageMakerGatewayRuntimeClient:
         ) -> dict[str, Any]:
             import capo_sagemaker_gateway_runtime.types.invoke_global_inference_gateway_input
 
-            return capo_sagemaker_gateway_runtime.types.invoke_global_inference_gateway_input.redact_sensitive(
+            return capo_sagemaker_gateway_runtime.types.invoke_global_inference_gateway_input._redact_sensitive(
                 input_
             )
 
@@ -224,11 +224,11 @@ class AsyncSageMakerGatewayRuntimeClient:
         ) -> dict[str, Any]:
             import capo_sagemaker_gateway_runtime.types.invoke_global_inference_gateway_output
 
-            return capo_sagemaker_gateway_runtime.types.invoke_global_inference_gateway_output.redact_sensitive(
+            return capo_sagemaker_gateway_runtime.types.invoke_global_inference_gateway_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeGlobalInferenceGateway",
@@ -311,7 +311,7 @@ class AsyncSageMakerGatewayRuntimeClient:
         ) -> dict[str, Any]:
             import capo_sagemaker_gateway_runtime.types.invoke_global_inference_gateway_with_response_stream_input
 
-            return capo_sagemaker_gateway_runtime.types.invoke_global_inference_gateway_with_response_stream_input.redact_sensitive(
+            return capo_sagemaker_gateway_runtime.types.invoke_global_inference_gateway_with_response_stream_input._redact_sensitive(
                 input_
             )
 
@@ -320,11 +320,11 @@ class AsyncSageMakerGatewayRuntimeClient:
         ) -> dict[str, Any]:
             import capo_sagemaker_gateway_runtime.types.invoke_global_inference_gateway_with_response_stream_output
 
-            return capo_sagemaker_gateway_runtime.types.invoke_global_inference_gateway_with_response_stream_output.redact_sensitive(
+            return capo_sagemaker_gateway_runtime.types.invoke_global_inference_gateway_with_response_stream_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeGlobalInferenceGatewayWithResponseStream",

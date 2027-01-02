@@ -28,18 +28,18 @@ class VpcConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcConfigRequest) -> dict:
+def _serialize_json(value: VpcConfigRequest) -> dict:
     out: dict = {}
     if "subnet_ids" in value:
         import capo_eks.types.string_list
 
-        out["subnetIds"] = capo_eks.types.string_list.serialize_json(
+        out["subnetIds"] = capo_eks.types.string_list._serialize_json(
             value["subnet_ids"]
         )
     if "security_group_ids" in value:
         import capo_eks.types.string_list
 
-        out["securityGroupIds"] = capo_eks.types.string_list.serialize_json(
+        out["securityGroupIds"] = capo_eks.types.string_list._serialize_json(
             value["security_group_ids"]
         )
     if "endpoint_public_access" in value:
@@ -49,14 +49,14 @@ def serialize_json(value: VpcConfigRequest) -> dict:
     if "public_access_cidrs" in value:
         import capo_eks.types.string_list
 
-        out["publicAccessCidrs"] = capo_eks.types.string_list.serialize_json(
+        out["publicAccessCidrs"] = capo_eks.types.string_list._serialize_json(
             value["public_access_cidrs"]
         )
     if "control_plane_egress_mode" in value:
         import capo_eks.types.control_plane_egress_mode_type
 
         out["controlPlaneEgressMode"] = (
-            capo_eks.types.control_plane_egress_mode_type.serialize_json(
+            capo_eks.types.control_plane_egress_mode_type._serialize_json(
                 value["control_plane_egress_mode"]
             )
         )

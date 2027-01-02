@@ -30,7 +30,7 @@ class NetworkScopePrincipal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkScopePrincipal:
+def _deserialize_json(data: dict) -> NetworkScopePrincipal:
     out: NetworkScopePrincipal = {}  # type: ignore[typeddict-item]
     if data.get("NetworkScopeId") is not None:
         out["network_scope_id"] = data["NetworkScopeId"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> NetworkScopePrincipal:
         import capo_networkmanager.types.network_scope_region_list
 
         out["principal_regions"] = (
-            capo_networkmanager.types.network_scope_region_list.deserialize_json(
+            capo_networkmanager.types.network_scope_region_list._deserialize_json(
                 data["PrincipalRegions"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> NetworkScopePrincipal:
         import capo_networkmanager.types.network_scope_principal_state
 
         out["state"] = (
-            capo_networkmanager.types.network_scope_principal_state.deserialize_json(
+            capo_networkmanager.types.network_scope_principal_state._deserialize_json(
                 data["State"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> NetworkScopePrincipal:
         import capo_networkmanager.types.network_scope_principal_state_reason
 
         out["state_reason"] = (
-            capo_networkmanager.types.network_scope_principal_state_reason.deserialize_json(
+            capo_networkmanager.types.network_scope_principal_state_reason._deserialize_json(
                 data["StateReason"]
             )
         )

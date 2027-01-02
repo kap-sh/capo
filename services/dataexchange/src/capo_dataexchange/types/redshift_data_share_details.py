@@ -24,7 +24,7 @@ class RedshiftDataShareDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftDataShareDetails) -> dict:
+def _serialize_json(value: RedshiftDataShareDetails) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     out["Database"] = value["database"]

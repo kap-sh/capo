@@ -19,25 +19,25 @@ class ReceiptIpFilter(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ReceiptIpFilter, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     import capo_ses.types.receipt_filter_policy
 
-    capo_ses.types.receipt_filter_policy.serialize_query(
+    capo_ses.types.receipt_filter_policy._serialize_query(
         value["policy"], pairs, f"{key_prefix}Policy"
     )
     pairs.append((f"{key_prefix}Cidr", str(value["cidr"])))
 
 
-def deserialize_query(el: Element) -> ReceiptIpFilter:
+def _deserialize_query(el: Element) -> ReceiptIpFilter:
     out: ReceiptIpFilter = {}  # type: ignore[typeddict-item]
     child_policy = el.find("Policy")
     if child_policy is not None:
         import capo_ses.types.receipt_filter_policy
 
-        out["policy"] = capo_ses.types.receipt_filter_policy.deserialize_query(
+        out["policy"] = capo_ses.types.receipt_filter_policy._deserialize_query(
             child_policy
         )
     else:

@@ -17,6 +17,6 @@ class DeleteNamespaceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteNamespaceRequest) -> dict:
+def _serialize_json(value: DeleteNamespaceRequest) -> dict:
     out: dict = {}
     return out

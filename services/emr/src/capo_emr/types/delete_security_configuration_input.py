@@ -14,7 +14,7 @@ class DeleteSecurityConfigurationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteSecurityConfigurationInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteSecurityConfigurationInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]

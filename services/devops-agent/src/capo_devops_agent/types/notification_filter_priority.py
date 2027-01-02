@@ -12,9 +12,9 @@ NotificationFilterPriority: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationFilterPriority) -> str:
+def _serialize_json(value: NotificationFilterPriority) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NotificationFilterPriority:
+def _deserialize_json(data: str) -> NotificationFilterPriority:
     return cast(NotificationFilterPriority, data)

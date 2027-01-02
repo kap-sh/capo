@@ -14,13 +14,13 @@ class SpaceIdentityCenterConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SpaceIdentityCenterConfiguration) -> dict:
+def _serialize_cbor(value: SpaceIdentityCenterConfiguration) -> dict:
     out: dict = {}
     out["region"] = value["region"]
     return out
 
 
-def deserialize_cbor(data: dict) -> SpaceIdentityCenterConfiguration:
+def _deserialize_cbor(data: dict) -> SpaceIdentityCenterConfiguration:
     out: SpaceIdentityCenterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:
         out["region"] = data["region"]

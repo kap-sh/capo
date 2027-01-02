@@ -9,5 +9,5 @@ AnswerIds: TypeAlias = list["capo_quicksight.types.answer_id.AnswerId"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnswerIds) -> list:
+def _serialize_json(value: AnswerIds) -> list:
     return list(value)

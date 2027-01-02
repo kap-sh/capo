@@ -16,13 +16,13 @@ class AcceptConnectionInvitationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AcceptConnectionInvitationResponse:
+def _deserialize_aws_json_1_0(data: dict) -> AcceptConnectionInvitationResponse:
     out: AcceptConnectionInvitationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Connection") is not None:
         import capo_partnercentral_account.types.connection
 
         out["connection"] = (
-            capo_partnercentral_account.types.connection.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.connection._deserialize_aws_json_1_0(
                 data["Connection"]
             )
         )
@@ -33,13 +33,13 @@ def deserialize_aws_json_1_0(data: dict) -> AcceptConnectionInvitationResponse:
     return out
 
 
-def redact_sensitive(value: AcceptConnectionInvitationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: AcceptConnectionInvitationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "connection" in value:
         import capo_partnercentral_account.types.connection
 
         out["connection"] = (
-            capo_partnercentral_account.types.connection.redact_sensitive(
+            capo_partnercentral_account.types.connection._redact_sensitive(
                 value["connection"]
             )
         )

@@ -109,7 +109,7 @@ class DescribeChangeSetOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeChangeSetOutput:
+def _deserialize_query(el: Element) -> DescribeChangeSetOutput:
     out: DescribeChangeSetOutput = {}  # type: ignore[typeddict-item]
     child_change_set_name = el.find("ChangeSetName")
     if child_change_set_name is not None:
@@ -130,7 +130,7 @@ def deserialize_query(el: Element) -> DescribeChangeSetOutput:
     if child_parameters is not None:
         import capo_cloudformation.types.parameters
 
-        out["parameters"] = capo_cloudformation.types.parameters.deserialize_query(
+        out["parameters"] = capo_cloudformation.types.parameters._deserialize_query(
             child_parameters
         )
     child_creation_time = el.find("CreationTime")
@@ -138,7 +138,7 @@ def deserialize_query(el: Element) -> DescribeChangeSetOutput:
         import capo_cloudformation.types.creation_time
 
         out["creation_time"] = (
-            capo_cloudformation.types.creation_time.deserialize_query(
+            capo_cloudformation.types.creation_time._deserialize_query(
                 child_creation_time
             )
         )
@@ -147,7 +147,7 @@ def deserialize_query(el: Element) -> DescribeChangeSetOutput:
         import capo_cloudformation.types.execution_status
 
         out["execution_status"] = (
-            capo_cloudformation.types.execution_status.deserialize_query(
+            capo_cloudformation.types.execution_status._deserialize_query(
                 child_execution_status
             )
         )
@@ -155,7 +155,7 @@ def deserialize_query(el: Element) -> DescribeChangeSetOutput:
     if child_status is not None:
         import capo_cloudformation.types.change_set_status
 
-        out["status"] = capo_cloudformation.types.change_set_status.deserialize_query(
+        out["status"] = capo_cloudformation.types.change_set_status._deserialize_query(
             child_status
         )
     child_status_reason = el.find("StatusReason")
@@ -166,7 +166,7 @@ def deserialize_query(el: Element) -> DescribeChangeSetOutput:
         import capo_cloudformation.types.stack_drift_status
 
         out["stack_drift_status"] = (
-            capo_cloudformation.types.stack_drift_status.deserialize_query(
+            capo_cloudformation.types.stack_drift_status._deserialize_query(
                 child_stack_drift_status
             )
         )
@@ -175,7 +175,7 @@ def deserialize_query(el: Element) -> DescribeChangeSetOutput:
         import capo_cloudformation.types.notification_ar_ns
 
         out["notification_ar_ns"] = (
-            capo_cloudformation.types.notification_ar_ns.deserialize_query(
+            capo_cloudformation.types.notification_ar_ns._deserialize_query(
                 child_notification_ar_ns
             )
         )
@@ -184,7 +184,7 @@ def deserialize_query(el: Element) -> DescribeChangeSetOutput:
         import capo_cloudformation.types.rollback_configuration
 
         out["rollback_configuration"] = (
-            capo_cloudformation.types.rollback_configuration.deserialize_query(
+            capo_cloudformation.types.rollback_configuration._deserialize_query(
                 child_rollback_configuration
             )
         )
@@ -192,19 +192,19 @@ def deserialize_query(el: Element) -> DescribeChangeSetOutput:
     if child_capabilities is not None:
         import capo_cloudformation.types.capabilities
 
-        out["capabilities"] = capo_cloudformation.types.capabilities.deserialize_query(
+        out["capabilities"] = capo_cloudformation.types.capabilities._deserialize_query(
             child_capabilities
         )
     child_tags = el.find("Tags")
     if child_tags is not None:
         import capo_cloudformation.types.tags
 
-        out["tags"] = capo_cloudformation.types.tags.deserialize_query(child_tags)
+        out["tags"] = capo_cloudformation.types.tags._deserialize_query(child_tags)
     child_changes = el.find("Changes")
     if child_changes is not None:
         import capo_cloudformation.types.changes
 
-        out["changes"] = capo_cloudformation.types.changes.deserialize_query(
+        out["changes"] = capo_cloudformation.types.changes._deserialize_query(
             child_changes
         )
     child_next_token = el.find("NextToken")
@@ -226,7 +226,7 @@ def deserialize_query(el: Element) -> DescribeChangeSetOutput:
         import capo_cloudformation.types.on_stack_failure
 
         out["on_stack_failure"] = (
-            capo_cloudformation.types.on_stack_failure.deserialize_query(
+            capo_cloudformation.types.on_stack_failure._deserialize_query(
                 child_on_stack_failure
             )
         )
@@ -240,7 +240,7 @@ def deserialize_query(el: Element) -> DescribeChangeSetOutput:
         import capo_cloudformation.types.deployment_mode
 
         out["deployment_mode"] = (
-            capo_cloudformation.types.deployment_mode.deserialize_query(
+            capo_cloudformation.types.deployment_mode._deserialize_query(
                 child_deployment_mode
             )
         )
@@ -249,7 +249,7 @@ def deserialize_query(el: Element) -> DescribeChangeSetOutput:
         import capo_cloudformation.types.deployment_config
 
         out["deployment_config"] = (
-            capo_cloudformation.types.deployment_config.deserialize_query(
+            capo_cloudformation.types.deployment_config._deserialize_query(
                 child_deployment_config
             )
         )

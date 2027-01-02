@@ -11,5 +11,5 @@ ChangeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ChangeType:
+def _deserialize_json(data: str) -> ChangeType:
     return cast(ChangeType, data)

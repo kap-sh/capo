@@ -20,7 +20,7 @@ class DurationRange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DurationRange) -> dict:
+def _serialize_aws_json_1_1(value: DurationRange) -> dict:
     out: dict = {}
     if "min_seconds" in value:
         out["minSeconds"] = value["min_seconds"]

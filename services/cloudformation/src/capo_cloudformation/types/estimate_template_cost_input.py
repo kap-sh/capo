@@ -20,7 +20,7 @@ class EstimateTemplateCostInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: EstimateTemplateCostInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -31,6 +31,6 @@ def serialize_query(
     if "parameters" in value:
         import capo_cloudformation.types.parameters
 
-        capo_cloudformation.types.parameters.serialize_query(
+        capo_cloudformation.types.parameters._serialize_query(
             value["parameters"], pairs, f"{key_prefix}Parameters"
         )

@@ -22,26 +22,26 @@ class AmazonRedshiftTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AmazonRedshiftTarget) -> dict:
+def _serialize_aws_json_1_1(value: AmazonRedshiftTarget) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     if "data" in value:
         import capo_glue.types.amazon_redshift_node_data
 
-        out["Data"] = capo_glue.types.amazon_redshift_node_data.serialize_aws_json_1_1(
+        out["Data"] = capo_glue.types.amazon_redshift_node_data._serialize_aws_json_1_1(
             value["data"]
         )
     if "inputs" in value:
         import capo_glue.types.one_input
 
-        out["Inputs"] = capo_glue.types.one_input.serialize_aws_json_1_1(
+        out["Inputs"] = capo_glue.types.one_input._serialize_aws_json_1_1(
             value["inputs"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AmazonRedshiftTarget:
+def _deserialize_aws_json_1_1(data: dict) -> AmazonRedshiftTarget:
     out: AmazonRedshiftTarget = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -49,14 +49,14 @@ def deserialize_aws_json_1_1(data: dict) -> AmazonRedshiftTarget:
         import capo_glue.types.amazon_redshift_node_data
 
         out["data"] = (
-            capo_glue.types.amazon_redshift_node_data.deserialize_aws_json_1_1(
+            capo_glue.types.amazon_redshift_node_data._deserialize_aws_json_1_1(
                 data["Data"]
             )
         )
     if data.get("Inputs") is not None:
         import capo_glue.types.one_input
 
-        out["inputs"] = capo_glue.types.one_input.deserialize_aws_json_1_1(
+        out["inputs"] = capo_glue.types.one_input._deserialize_aws_json_1_1(
             data["Inputs"]
         )
     return out

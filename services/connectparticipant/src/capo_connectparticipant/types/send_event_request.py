@@ -23,7 +23,7 @@ class SendEventRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendEventRequest) -> dict:
+def _serialize_json(value: SendEventRequest) -> dict:
     out: dict = {}
     out["ContentType"] = value["content_type"]
     if "content" in value:

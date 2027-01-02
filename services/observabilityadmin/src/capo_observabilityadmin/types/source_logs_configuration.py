@@ -29,7 +29,7 @@ class SourceLogsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceLogsConfiguration) -> dict:
+def _serialize_json(value: SourceLogsConfiguration) -> dict:
     out: dict = {}
     out["LogGroupSelectionCriteria"] = value.get("log_group_selection_criteria", "*")
     if "data_source_selection_criteria" in value:
@@ -37,7 +37,7 @@ def serialize_json(value: SourceLogsConfiguration) -> dict:
     import capo_observabilityadmin.types.encrypted_log_group_strategy
 
     out["EncryptedLogGroupStrategy"] = (
-        capo_observabilityadmin.types.encrypted_log_group_strategy.serialize_json(
+        capo_observabilityadmin.types.encrypted_log_group_strategy._serialize_json(
             value["encrypted_log_group_strategy"]
         )
     )
@@ -45,14 +45,14 @@ def serialize_json(value: SourceLogsConfiguration) -> dict:
         import capo_observabilityadmin.types.centralize_with_data_protection
 
         out["CentralizeWithDataProtection"] = (
-            capo_observabilityadmin.types.centralize_with_data_protection.serialize_json(
+            capo_observabilityadmin.types.centralize_with_data_protection._serialize_json(
                 value["centralize_with_data_protection"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SourceLogsConfiguration:
+def _deserialize_json(data: dict) -> SourceLogsConfiguration:
     out: SourceLogsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("LogGroupSelectionCriteria") is not None:
         out["log_group_selection_criteria"] = data["LogGroupSelectionCriteria"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> SourceLogsConfiguration:
         import capo_observabilityadmin.types.encrypted_log_group_strategy
 
         out["encrypted_log_group_strategy"] = (
-            capo_observabilityadmin.types.encrypted_log_group_strategy.deserialize_json(
+            capo_observabilityadmin.types.encrypted_log_group_strategy._deserialize_json(
                 data["EncryptedLogGroupStrategy"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> SourceLogsConfiguration:
         import capo_observabilityadmin.types.centralize_with_data_protection
 
         out["centralize_with_data_protection"] = (
-            capo_observabilityadmin.types.centralize_with_data_protection.deserialize_json(
+            capo_observabilityadmin.types.centralize_with_data_protection._deserialize_json(
                 data["CentralizeWithDataProtection"]
             )
         )

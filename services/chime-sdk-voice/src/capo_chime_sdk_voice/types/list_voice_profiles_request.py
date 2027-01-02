@@ -22,6 +22,6 @@ class ListVoiceProfilesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListVoiceProfilesRequest) -> dict:
+def _serialize_json(value: ListVoiceProfilesRequest) -> dict:
     out: dict = {}
     return out

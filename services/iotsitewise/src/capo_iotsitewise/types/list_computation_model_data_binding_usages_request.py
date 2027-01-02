@@ -22,12 +22,12 @@ class ListComputationModelDataBindingUsagesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListComputationModelDataBindingUsagesRequest) -> dict:
+def _serialize_json(value: ListComputationModelDataBindingUsagesRequest) -> dict:
     out: dict = {}
     import capo_iotsitewise.types.data_binding_value_filter
 
     out["dataBindingValueFilter"] = (
-        capo_iotsitewise.types.data_binding_value_filter.serialize_json(
+        capo_iotsitewise.types.data_binding_value_filter._serialize_json(
             value["data_binding_value_filter"]
         )
     )

@@ -10,9 +10,9 @@ ReasoningEffort: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReasoningEffort) -> str:
+def _serialize_json(value: ReasoningEffort) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ReasoningEffort:
+def _deserialize_json(data: str) -> ReasoningEffort:
     return cast(ReasoningEffort, data)

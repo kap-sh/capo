@@ -19,13 +19,13 @@ class CreateEnvironmentConnectionInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateEnvironmentConnectionInput) -> dict:
+def _serialize_cbor(value: CreateEnvironmentConnectionInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     import capo_assurance.types.connection_provider_config
 
     out["providerConfig"] = (
-        capo_assurance.types.connection_provider_config.serialize_cbor(
+        capo_assurance.types.connection_provider_config._serialize_cbor(
             value["provider_config"]
         )
     )

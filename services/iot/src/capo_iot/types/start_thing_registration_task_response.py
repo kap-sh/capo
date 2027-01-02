@@ -14,7 +14,7 @@ class StartThingRegistrationTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartThingRegistrationTaskResponse:
+def _deserialize_json(data: dict) -> StartThingRegistrationTaskResponse:
     out: StartThingRegistrationTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:
         out["task_id"] = data["taskId"]

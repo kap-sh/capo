@@ -55,13 +55,13 @@ class ListInferenceRecommendationsJobsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListInferenceRecommendationsJobsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListInferenceRecommendationsJobsRequest) -> dict:
     out: dict = {}
     if "creation_time_after" in value:
         import capo_sagemaker.types.creation_time
 
         out["CreationTimeAfter"] = (
-            capo_sagemaker.types.creation_time.serialize_aws_json_1_1(
+            capo_sagemaker.types.creation_time._serialize_aws_json_1_1(
                 value["creation_time_after"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_1(value: ListInferenceRecommendationsJobsRequest) -> di
         import capo_sagemaker.types.creation_time
 
         out["CreationTimeBefore"] = (
-            capo_sagemaker.types.creation_time.serialize_aws_json_1_1(
+            capo_sagemaker.types.creation_time._serialize_aws_json_1_1(
                 value["creation_time_before"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_aws_json_1_1(value: ListInferenceRecommendationsJobsRequest) -> di
         import capo_sagemaker.types.last_modified_time
 
         out["LastModifiedTimeAfter"] = (
-            capo_sagemaker.types.last_modified_time.serialize_aws_json_1_1(
+            capo_sagemaker.types.last_modified_time._serialize_aws_json_1_1(
                 value["last_modified_time_after"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_aws_json_1_1(value: ListInferenceRecommendationsJobsRequest) -> di
         import capo_sagemaker.types.last_modified_time
 
         out["LastModifiedTimeBefore"] = (
-            capo_sagemaker.types.last_modified_time.serialize_aws_json_1_1(
+            capo_sagemaker.types.last_modified_time._serialize_aws_json_1_1(
                 value["last_modified_time_before"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_aws_json_1_1(value: ListInferenceRecommendationsJobsRequest) -> di
         import capo_sagemaker.types.recommendation_job_status
 
         out["StatusEquals"] = (
-            capo_sagemaker.types.recommendation_job_status.serialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_status._serialize_aws_json_1_1(
                 value["status_equals"]
             )
         )
@@ -103,14 +103,14 @@ def serialize_aws_json_1_1(value: ListInferenceRecommendationsJobsRequest) -> di
         import capo_sagemaker.types.list_inference_recommendations_jobs_sort_by
 
         out["SortBy"] = (
-            capo_sagemaker.types.list_inference_recommendations_jobs_sort_by.serialize_aws_json_1_1(
+            capo_sagemaker.types.list_inference_recommendations_jobs_sort_by._serialize_aws_json_1_1(
                 value["sort_by"]
             )
         )
     if "sort_order" in value:
         import capo_sagemaker.types.sort_order
 
-        out["SortOrder"] = capo_sagemaker.types.sort_order.serialize_aws_json_1_1(
+        out["SortOrder"] = capo_sagemaker.types.sort_order._serialize_aws_json_1_1(
             value["sort_order"]
         )
     if "next_token" in value:

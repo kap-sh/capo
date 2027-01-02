@@ -11,12 +11,12 @@ FormSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FormSummaryList:
+def _deserialize_json(data: list) -> FormSummaryList:
     import capo_amplifyuibuilder.types.form_summary
 
     out: FormSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_amplifyuibuilder.types.form_summary.deserialize_json(item))
+        out.append(capo_amplifyuibuilder.types.form_summary._deserialize_json(item))
     return out

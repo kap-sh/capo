@@ -16,7 +16,7 @@ class IdMappingTableInputSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IdMappingTableInputSource:
+def _deserialize_json(data: dict) -> IdMappingTableInputSource:
     out: IdMappingTableInputSource = {}  # type: ignore[typeddict-item]
     if data.get("idNamespaceAssociationId") is not None:
         out["id_namespace_association_id"] = data["idNamespaceAssociationId"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> IdMappingTableInputSource:
     if data.get("type") is not None:
         import capo_cleanrooms.types.id_namespace_type
 
-        out["type"] = capo_cleanrooms.types.id_namespace_type.deserialize_json(
+        out["type"] = capo_cleanrooms.types.id_namespace_type._deserialize_json(
             data["type"]
         )
     else:

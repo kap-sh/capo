@@ -22,11 +22,11 @@ class DialogAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DialogAction) -> dict:
+def _serialize_json(value: DialogAction) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.dialog_action_type
 
-    out["type"] = capo_lex_models_v2.types.dialog_action_type.serialize_json(
+    out["type"] = capo_lex_models_v2.types.dialog_action_type._serialize_json(
         value["type"]
     )
     if "slot_to_elicit" in value:
@@ -36,12 +36,12 @@ def serialize_json(value: DialogAction) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DialogAction:
+def _deserialize_json(data: dict) -> DialogAction:
     out: DialogAction = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_lex_models_v2.types.dialog_action_type
 
-        out["type"] = capo_lex_models_v2.types.dialog_action_type.deserialize_json(
+        out["type"] = capo_lex_models_v2.types.dialog_action_type._deserialize_json(
             data["type"]
         )
     else:

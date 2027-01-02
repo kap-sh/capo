@@ -83,56 +83,58 @@ class TopicIRFilterOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicIRFilterOption) -> dict:
+def _serialize_json(value: TopicIRFilterOption) -> dict:
     out: dict = {}
     if "filter_type" in value:
         import capo_quicksight.types.topic_ir_filter_type
 
-        out["FilterType"] = capo_quicksight.types.topic_ir_filter_type.serialize_json(
+        out["FilterType"] = capo_quicksight.types.topic_ir_filter_type._serialize_json(
             value["filter_type"]
         )
     if "filter_class" in value:
         import capo_quicksight.types.filter_class
 
-        out["FilterClass"] = capo_quicksight.types.filter_class.serialize_json(
+        out["FilterClass"] = capo_quicksight.types.filter_class._serialize_json(
             value["filter_class"]
         )
     if "operand_field" in value:
         import capo_quicksight.types.identifier
 
-        out["OperandField"] = capo_quicksight.types.identifier.serialize_json(
+        out["OperandField"] = capo_quicksight.types.identifier._serialize_json(
             value["operand_field"]
         )
     if "function" in value:
         import capo_quicksight.types.topic_ir_filter_function
 
-        out["Function"] = capo_quicksight.types.topic_ir_filter_function.serialize_json(
-            value["function"]
+        out["Function"] = (
+            capo_quicksight.types.topic_ir_filter_function._serialize_json(
+                value["function"]
+            )
         )
     if "constant" in value:
         import capo_quicksight.types.topic_constant_value
 
-        out["Constant"] = capo_quicksight.types.topic_constant_value.serialize_json(
+        out["Constant"] = capo_quicksight.types.topic_constant_value._serialize_json(
             value["constant"]
         )
     out["Inverse"] = value.get("inverse", False)
     if "null_filter" in value:
         import capo_quicksight.types.null_filter_option
 
-        out["NullFilter"] = capo_quicksight.types.null_filter_option.serialize_json(
+        out["NullFilter"] = capo_quicksight.types.null_filter_option._serialize_json(
             value["null_filter"]
         )
     if "aggregation" in value:
         import capo_quicksight.types.agg_type
 
-        out["Aggregation"] = capo_quicksight.types.agg_type.serialize_json(
+        out["Aggregation"] = capo_quicksight.types.agg_type._serialize_json(
             value["aggregation"]
         )
     if "aggregation_function_parameters" in value:
         import capo_quicksight.types.agg_function_param_map
 
         out["AggregationFunctionParameters"] = (
-            capo_quicksight.types.agg_function_param_map.serialize_json(
+            capo_quicksight.types.agg_function_param_map._serialize_json(
                 value["aggregation_function_parameters"]
             )
         )
@@ -140,28 +142,28 @@ def serialize_json(value: TopicIRFilterOption) -> dict:
         import capo_quicksight.types.aggregation_partition_by_list
 
         out["AggregationPartitionBy"] = (
-            capo_quicksight.types.aggregation_partition_by_list.serialize_json(
+            capo_quicksight.types.aggregation_partition_by_list._serialize_json(
                 value["aggregation_partition_by"]
             )
         )
     if "range" in value:
         import capo_quicksight.types.topic_constant_value
 
-        out["Range"] = capo_quicksight.types.topic_constant_value.serialize_json(
+        out["Range"] = capo_quicksight.types.topic_constant_value._serialize_json(
             value["range"]
         )
     out["Inclusive"] = value.get("inclusive", False)
     if "time_granularity" in value:
         import capo_quicksight.types.time_granularity
 
-        out["TimeGranularity"] = capo_quicksight.types.time_granularity.serialize_json(
+        out["TimeGranularity"] = capo_quicksight.types.time_granularity._serialize_json(
             value["time_granularity"]
         )
     if "last_next_offset" in value:
         import capo_quicksight.types.topic_constant_value
 
         out["LastNextOffset"] = (
-            capo_quicksight.types.topic_constant_value.serialize_json(
+            capo_quicksight.types.topic_constant_value._serialize_json(
                 value["last_next_offset"]
             )
         )
@@ -169,7 +171,7 @@ def serialize_json(value: TopicIRFilterOption) -> dict:
         import capo_quicksight.types.filter_agg_metrics_list
 
         out["AggMetrics"] = (
-            capo_quicksight.types.filter_agg_metrics_list.serialize_json(
+            capo_quicksight.types.filter_agg_metrics_list._serialize_json(
                 value["agg_metrics"]
             )
         )
@@ -177,7 +179,7 @@ def serialize_json(value: TopicIRFilterOption) -> dict:
         import capo_quicksight.types.topic_constant_value
 
         out["TopBottomLimit"] = (
-            capo_quicksight.types.topic_constant_value.serialize_json(
+            capo_quicksight.types.topic_constant_value._serialize_json(
                 value["top_bottom_limit"]
             )
         )
@@ -185,51 +187,51 @@ def serialize_json(value: TopicIRFilterOption) -> dict:
         import capo_quicksight.types.topic_sort_direction
 
         out["SortDirection"] = (
-            capo_quicksight.types.topic_sort_direction.serialize_json(
+            capo_quicksight.types.topic_sort_direction._serialize_json(
                 value["sort_direction"]
             )
         )
     if "anchor" in value:
         import capo_quicksight.types.anchor
 
-        out["Anchor"] = capo_quicksight.types.anchor.serialize_json(value["anchor"])
+        out["Anchor"] = capo_quicksight.types.anchor._serialize_json(value["anchor"])
     return out
 
 
-def deserialize_json(data: dict) -> TopicIRFilterOption:
+def _deserialize_json(data: dict) -> TopicIRFilterOption:
     out: TopicIRFilterOption = {}  # type: ignore[typeddict-item]
     if data.get("FilterType") is not None:
         import capo_quicksight.types.topic_ir_filter_type
 
         out["filter_type"] = (
-            capo_quicksight.types.topic_ir_filter_type.deserialize_json(
+            capo_quicksight.types.topic_ir_filter_type._deserialize_json(
                 data["FilterType"]
             )
         )
     if data.get("FilterClass") is not None:
         import capo_quicksight.types.filter_class
 
-        out["filter_class"] = capo_quicksight.types.filter_class.deserialize_json(
+        out["filter_class"] = capo_quicksight.types.filter_class._deserialize_json(
             data["FilterClass"]
         )
     if data.get("OperandField") is not None:
         import capo_quicksight.types.identifier
 
-        out["operand_field"] = capo_quicksight.types.identifier.deserialize_json(
+        out["operand_field"] = capo_quicksight.types.identifier._deserialize_json(
             data["OperandField"]
         )
     if data.get("Function") is not None:
         import capo_quicksight.types.topic_ir_filter_function
 
         out["function"] = (
-            capo_quicksight.types.topic_ir_filter_function.deserialize_json(
+            capo_quicksight.types.topic_ir_filter_function._deserialize_json(
                 data["Function"]
             )
         )
     if data.get("Constant") is not None:
         import capo_quicksight.types.topic_constant_value
 
-        out["constant"] = capo_quicksight.types.topic_constant_value.deserialize_json(
+        out["constant"] = capo_quicksight.types.topic_constant_value._deserialize_json(
             data["Constant"]
         )
     if data.get("Inverse") is not None:
@@ -239,20 +241,20 @@ def deserialize_json(data: dict) -> TopicIRFilterOption:
     if data.get("NullFilter") is not None:
         import capo_quicksight.types.null_filter_option
 
-        out["null_filter"] = capo_quicksight.types.null_filter_option.deserialize_json(
+        out["null_filter"] = capo_quicksight.types.null_filter_option._deserialize_json(
             data["NullFilter"]
         )
     if data.get("Aggregation") is not None:
         import capo_quicksight.types.agg_type
 
-        out["aggregation"] = capo_quicksight.types.agg_type.deserialize_json(
+        out["aggregation"] = capo_quicksight.types.agg_type._deserialize_json(
             data["Aggregation"]
         )
     if data.get("AggregationFunctionParameters") is not None:
         import capo_quicksight.types.agg_function_param_map
 
         out["aggregation_function_parameters"] = (
-            capo_quicksight.types.agg_function_param_map.deserialize_json(
+            capo_quicksight.types.agg_function_param_map._deserialize_json(
                 data["AggregationFunctionParameters"]
             )
         )
@@ -260,14 +262,14 @@ def deserialize_json(data: dict) -> TopicIRFilterOption:
         import capo_quicksight.types.aggregation_partition_by_list
 
         out["aggregation_partition_by"] = (
-            capo_quicksight.types.aggregation_partition_by_list.deserialize_json(
+            capo_quicksight.types.aggregation_partition_by_list._deserialize_json(
                 data["AggregationPartitionBy"]
             )
         )
     if data.get("Range") is not None:
         import capo_quicksight.types.topic_constant_value
 
-        out["range"] = capo_quicksight.types.topic_constant_value.deserialize_json(
+        out["range"] = capo_quicksight.types.topic_constant_value._deserialize_json(
             data["Range"]
         )
     if data.get("Inclusive") is not None:
@@ -278,7 +280,7 @@ def deserialize_json(data: dict) -> TopicIRFilterOption:
         import capo_quicksight.types.time_granularity
 
         out["time_granularity"] = (
-            capo_quicksight.types.time_granularity.deserialize_json(
+            capo_quicksight.types.time_granularity._deserialize_json(
                 data["TimeGranularity"]
             )
         )
@@ -286,7 +288,7 @@ def deserialize_json(data: dict) -> TopicIRFilterOption:
         import capo_quicksight.types.topic_constant_value
 
         out["last_next_offset"] = (
-            capo_quicksight.types.topic_constant_value.deserialize_json(
+            capo_quicksight.types.topic_constant_value._deserialize_json(
                 data["LastNextOffset"]
             )
         )
@@ -294,7 +296,7 @@ def deserialize_json(data: dict) -> TopicIRFilterOption:
         import capo_quicksight.types.filter_agg_metrics_list
 
         out["agg_metrics"] = (
-            capo_quicksight.types.filter_agg_metrics_list.deserialize_json(
+            capo_quicksight.types.filter_agg_metrics_list._deserialize_json(
                 data["AggMetrics"]
             )
         )
@@ -302,7 +304,7 @@ def deserialize_json(data: dict) -> TopicIRFilterOption:
         import capo_quicksight.types.topic_constant_value
 
         out["top_bottom_limit"] = (
-            capo_quicksight.types.topic_constant_value.deserialize_json(
+            capo_quicksight.types.topic_constant_value._deserialize_json(
                 data["TopBottomLimit"]
             )
         )
@@ -310,12 +312,12 @@ def deserialize_json(data: dict) -> TopicIRFilterOption:
         import capo_quicksight.types.topic_sort_direction
 
         out["sort_direction"] = (
-            capo_quicksight.types.topic_sort_direction.deserialize_json(
+            capo_quicksight.types.topic_sort_direction._deserialize_json(
                 data["SortDirection"]
             )
         )
     if data.get("Anchor") is not None:
         import capo_quicksight.types.anchor
 
-        out["anchor"] = capo_quicksight.types.anchor.deserialize_json(data["Anchor"])
+        out["anchor"] = capo_quicksight.types.anchor._deserialize_json(data["Anchor"])
     return out

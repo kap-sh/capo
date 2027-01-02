@@ -14,12 +14,12 @@ class CreateProjectResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateProjectResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateProjectResult:
     out: CreateProjectResult = {}  # type: ignore[typeddict-item]
     if data.get("project") is not None:
         import capo_device_farm.types.project
 
-        out["project"] = capo_device_farm.types.project.deserialize_aws_json_1_1(
+        out["project"] = capo_device_farm.types.project._deserialize_aws_json_1_1(
             data["project"]
         )
     return out

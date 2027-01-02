@@ -11,7 +11,7 @@ BatchPutDocumentResponseFailedDocuments: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BatchPutDocumentResponseFailedDocuments:
+def _deserialize_aws_json_1_1(data: list) -> BatchPutDocumentResponseFailedDocuments:
     import capo_kendra.types.batch_put_document_response_failed_document
 
     out: BatchPutDocumentResponseFailedDocuments = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> BatchPutDocumentResponseFailedDocume
         if item is None:
             continue
         out.append(
-            capo_kendra.types.batch_put_document_response_failed_document.deserialize_aws_json_1_1(
+            capo_kendra.types.batch_put_document_response_failed_document._deserialize_aws_json_1_1(
                 item
             )
         )

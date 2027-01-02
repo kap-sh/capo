@@ -21,21 +21,21 @@ class FMKBParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FMKBParameters) -> dict:
+def _serialize_json(value: FMKBParameters) -> dict:
     out: dict = {}
     out["KnowledgeBaseArn"] = value["knowledge_base_arn"]
     if "linked_data_source_ids" in value:
         import capo_quicksight.types.linked_data_source_ids
 
         out["LinkedDataSourceIds"] = (
-            capo_quicksight.types.linked_data_source_ids.serialize_json(
+            capo_quicksight.types.linked_data_source_ids._serialize_json(
                 value["linked_data_source_ids"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FMKBParameters:
+def _deserialize_json(data: dict) -> FMKBParameters:
     out: FMKBParameters = {}  # type: ignore[typeddict-item]
     if data.get("KnowledgeBaseArn") is not None:
         out["knowledge_base_arn"] = data["KnowledgeBaseArn"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> FMKBParameters:
         import capo_quicksight.types.linked_data_source_ids
 
         out["linked_data_source_ids"] = (
-            capo_quicksight.types.linked_data_source_ids.deserialize_json(
+            capo_quicksight.types.linked_data_source_ids._deserialize_json(
                 data["LinkedDataSourceIds"]
             )
         )

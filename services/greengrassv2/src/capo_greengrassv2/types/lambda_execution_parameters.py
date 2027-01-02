@@ -60,13 +60,13 @@ class LambdaExecutionParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaExecutionParameters) -> dict:
+def _serialize_json(value: LambdaExecutionParameters) -> dict:
     out: dict = {}
     if "event_sources" in value:
         import capo_greengrassv2.types.lambda_event_source_list
 
         out["eventSources"] = (
-            capo_greengrassv2.types.lambda_event_source_list.serialize_json(
+            capo_greengrassv2.types.lambda_event_source_list._serialize_json(
                 value["event_sources"]
             )
         )
@@ -86,21 +86,21 @@ def serialize_json(value: LambdaExecutionParameters) -> dict:
         import capo_greengrassv2.types.lambda_input_payload_encoding_type
 
         out["inputPayloadEncodingType"] = (
-            capo_greengrassv2.types.lambda_input_payload_encoding_type.serialize_json(
+            capo_greengrassv2.types.lambda_input_payload_encoding_type._serialize_json(
                 value["input_payload_encoding_type"]
             )
         )
     if "exec_args" in value:
         import capo_greengrassv2.types.lambda_exec_args_list
 
-        out["execArgs"] = capo_greengrassv2.types.lambda_exec_args_list.serialize_json(
+        out["execArgs"] = capo_greengrassv2.types.lambda_exec_args_list._serialize_json(
             value["exec_args"]
         )
     if "environment_variables" in value:
         import capo_greengrassv2.types.lambda_environment_variables
 
         out["environmentVariables"] = (
-            capo_greengrassv2.types.lambda_environment_variables.serialize_json(
+            capo_greengrassv2.types.lambda_environment_variables._serialize_json(
                 value["environment_variables"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_json(value: LambdaExecutionParameters) -> dict:
         import capo_greengrassv2.types.lambda_linux_process_params
 
         out["linuxProcessParams"] = (
-            capo_greengrassv2.types.lambda_linux_process_params.serialize_json(
+            capo_greengrassv2.types.lambda_linux_process_params._serialize_json(
                 value["linux_process_params"]
             )
         )

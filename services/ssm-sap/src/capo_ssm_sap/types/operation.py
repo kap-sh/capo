@@ -44,7 +44,7 @@ class Operation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Operation:
+def _deserialize_json(data: dict) -> Operation:
     out: Operation = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> Operation:
     if data.get("Status") is not None:
         import capo_ssm_sap.types.operation_status
 
-        out["status"] = capo_ssm_sap.types.operation_status.deserialize_json(
+        out["status"] = capo_ssm_sap.types.operation_status._deserialize_json(
             data["Status"]
         )
     if data.get("StatusMessage") is not None:
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> Operation:
     if data.get("Properties") is not None:
         import capo_ssm_sap.types.operation_properties
 
-        out["properties"] = capo_ssm_sap.types.operation_properties.deserialize_json(
+        out["properties"] = capo_ssm_sap.types.operation_properties._deserialize_json(
             data["Properties"]
         )
     if data.get("ResourceType") is not None:
@@ -73,20 +73,20 @@ def deserialize_json(data: dict) -> Operation:
     if data.get("StartTime") is not None:
         import capo_ssm_sap.types._prelude.timestamp
 
-        out["start_time"] = capo_ssm_sap.types._prelude.timestamp.deserialize_json(
+        out["start_time"] = capo_ssm_sap.types._prelude.timestamp._deserialize_json(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_ssm_sap.types._prelude.timestamp
 
-        out["end_time"] = capo_ssm_sap.types._prelude.timestamp.deserialize_json(
+        out["end_time"] = capo_ssm_sap.types._prelude.timestamp._deserialize_json(
             data["EndTime"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_ssm_sap.types._prelude.timestamp
 
         out["last_updated_time"] = (
-            capo_ssm_sap.types._prelude.timestamp.deserialize_json(
+            capo_ssm_sap.types._prelude.timestamp._deserialize_json(
                 data["LastUpdatedTime"]
             )
         )

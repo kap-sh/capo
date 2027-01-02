@@ -79,13 +79,13 @@ class BatchReadOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchReadOperation) -> dict:
+def _serialize_json(value: BatchReadOperation) -> dict:
     out: dict = {}
     if "list_object_attributes" in value:
         import capo_clouddirectory.types.batch_list_object_attributes
 
         out["ListObjectAttributes"] = (
-            capo_clouddirectory.types.batch_list_object_attributes.serialize_json(
+            capo_clouddirectory.types.batch_list_object_attributes._serialize_json(
                 value["list_object_attributes"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_json(value: BatchReadOperation) -> dict:
         import capo_clouddirectory.types.batch_list_object_children
 
         out["ListObjectChildren"] = (
-            capo_clouddirectory.types.batch_list_object_children.serialize_json(
+            capo_clouddirectory.types.batch_list_object_children._serialize_json(
                 value["list_object_children"]
             )
         )
@@ -101,7 +101,7 @@ def serialize_json(value: BatchReadOperation) -> dict:
         import capo_clouddirectory.types.batch_list_attached_indices
 
         out["ListAttachedIndices"] = (
-            capo_clouddirectory.types.batch_list_attached_indices.serialize_json(
+            capo_clouddirectory.types.batch_list_attached_indices._serialize_json(
                 value["list_attached_indices"]
             )
         )
@@ -109,7 +109,7 @@ def serialize_json(value: BatchReadOperation) -> dict:
         import capo_clouddirectory.types.batch_list_object_parent_paths
 
         out["ListObjectParentPaths"] = (
-            capo_clouddirectory.types.batch_list_object_parent_paths.serialize_json(
+            capo_clouddirectory.types.batch_list_object_parent_paths._serialize_json(
                 value["list_object_parent_paths"]
             )
         )
@@ -117,7 +117,7 @@ def serialize_json(value: BatchReadOperation) -> dict:
         import capo_clouddirectory.types.batch_get_object_information
 
         out["GetObjectInformation"] = (
-            capo_clouddirectory.types.batch_get_object_information.serialize_json(
+            capo_clouddirectory.types.batch_get_object_information._serialize_json(
                 value["get_object_information"]
             )
         )
@@ -125,7 +125,7 @@ def serialize_json(value: BatchReadOperation) -> dict:
         import capo_clouddirectory.types.batch_get_object_attributes
 
         out["GetObjectAttributes"] = (
-            capo_clouddirectory.types.batch_get_object_attributes.serialize_json(
+            capo_clouddirectory.types.batch_get_object_attributes._serialize_json(
                 value["get_object_attributes"]
             )
         )
@@ -133,7 +133,7 @@ def serialize_json(value: BatchReadOperation) -> dict:
         import capo_clouddirectory.types.batch_list_object_parents
 
         out["ListObjectParents"] = (
-            capo_clouddirectory.types.batch_list_object_parents.serialize_json(
+            capo_clouddirectory.types.batch_list_object_parents._serialize_json(
                 value["list_object_parents"]
             )
         )
@@ -141,7 +141,7 @@ def serialize_json(value: BatchReadOperation) -> dict:
         import capo_clouddirectory.types.batch_list_object_policies
 
         out["ListObjectPolicies"] = (
-            capo_clouddirectory.types.batch_list_object_policies.serialize_json(
+            capo_clouddirectory.types.batch_list_object_policies._serialize_json(
                 value["list_object_policies"]
             )
         )
@@ -149,7 +149,7 @@ def serialize_json(value: BatchReadOperation) -> dict:
         import capo_clouddirectory.types.batch_list_policy_attachments
 
         out["ListPolicyAttachments"] = (
-            capo_clouddirectory.types.batch_list_policy_attachments.serialize_json(
+            capo_clouddirectory.types.batch_list_policy_attachments._serialize_json(
                 value["list_policy_attachments"]
             )
         )
@@ -157,21 +157,21 @@ def serialize_json(value: BatchReadOperation) -> dict:
         import capo_clouddirectory.types.batch_lookup_policy
 
         out["LookupPolicy"] = (
-            capo_clouddirectory.types.batch_lookup_policy.serialize_json(
+            capo_clouddirectory.types.batch_lookup_policy._serialize_json(
                 value["lookup_policy"]
             )
         )
     if "list_index" in value:
         import capo_clouddirectory.types.batch_list_index
 
-        out["ListIndex"] = capo_clouddirectory.types.batch_list_index.serialize_json(
+        out["ListIndex"] = capo_clouddirectory.types.batch_list_index._serialize_json(
             value["list_index"]
         )
     if "list_outgoing_typed_links" in value:
         import capo_clouddirectory.types.batch_list_outgoing_typed_links
 
         out["ListOutgoingTypedLinks"] = (
-            capo_clouddirectory.types.batch_list_outgoing_typed_links.serialize_json(
+            capo_clouddirectory.types.batch_list_outgoing_typed_links._serialize_json(
                 value["list_outgoing_typed_links"]
             )
         )
@@ -179,7 +179,7 @@ def serialize_json(value: BatchReadOperation) -> dict:
         import capo_clouddirectory.types.batch_list_incoming_typed_links
 
         out["ListIncomingTypedLinks"] = (
-            capo_clouddirectory.types.batch_list_incoming_typed_links.serialize_json(
+            capo_clouddirectory.types.batch_list_incoming_typed_links._serialize_json(
                 value["list_incoming_typed_links"]
             )
         )
@@ -187,7 +187,7 @@ def serialize_json(value: BatchReadOperation) -> dict:
         import capo_clouddirectory.types.batch_get_link_attributes
 
         out["GetLinkAttributes"] = (
-            capo_clouddirectory.types.batch_get_link_attributes.serialize_json(
+            capo_clouddirectory.types.batch_get_link_attributes._serialize_json(
                 value["get_link_attributes"]
             )
         )

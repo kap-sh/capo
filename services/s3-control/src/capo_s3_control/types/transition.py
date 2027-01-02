@@ -24,28 +24,28 @@ class Transition(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Transition, parent: Element, tag: str) -> None:
+def _serialize_xml(value: Transition, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "date" in value:
         import capo_s3_control.types.date
 
-        capo_s3_control.types.date.serialize_xml(value["date"], el, "Date")
+        capo_s3_control.types.date._serialize_xml(value["date"], el, "Date")
     SubElement(el, "Days").text = str(value.get("days", 0))
     if "storage_class" in value:
         import capo_s3_control.types.transition_storage_class
 
-        capo_s3_control.types.transition_storage_class.serialize_xml(
+        capo_s3_control.types.transition_storage_class._serialize_xml(
             value["storage_class"], el, "StorageClass"
         )
 
 
-def deserialize_xml(el: Element) -> Transition:
+def _deserialize_xml(el: Element) -> Transition:
     out: Transition = {}  # type: ignore[typeddict-item]
     child_date = el.find("Date")
     if child_date is not None:
         import capo_s3_control.types.date
 
-        out["date"] = capo_s3_control.types.date.deserialize_xml(child_date)
+        out["date"] = capo_s3_control.types.date._deserialize_xml(child_date)
     child_days = el.find("Days")
     if child_days is not None:
         out["days"] = int(child_days.text or "")
@@ -56,7 +56,7 @@ def deserialize_xml(el: Element) -> Transition:
         import capo_s3_control.types.transition_storage_class
 
         out["storage_class"] = (
-            capo_s3_control.types.transition_storage_class.deserialize_xml(
+            capo_s3_control.types.transition_storage_class._deserialize_xml(
                 child_storage_class
             )
         )

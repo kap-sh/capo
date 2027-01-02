@@ -16,26 +16,26 @@ class RestEndpointIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RestEndpointIdentifier) -> dict:
+def _serialize_json(value: RestEndpointIdentifier) -> dict:
     out: dict = {}
     if "identifier_parts" in value:
         import capo_apigatewayv2.types.identifier_parts
 
         out["identifierParts"] = (
-            capo_apigatewayv2.types.identifier_parts.serialize_json(
+            capo_apigatewayv2.types.identifier_parts._serialize_json(
                 value["identifier_parts"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RestEndpointIdentifier:
+def _deserialize_json(data: dict) -> RestEndpointIdentifier:
     out: RestEndpointIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("identifierParts") is not None:
         import capo_apigatewayv2.types.identifier_parts
 
         out["identifier_parts"] = (
-            capo_apigatewayv2.types.identifier_parts.deserialize_json(
+            capo_apigatewayv2.types.identifier_parts._deserialize_json(
                 data["identifierParts"]
             )
         )

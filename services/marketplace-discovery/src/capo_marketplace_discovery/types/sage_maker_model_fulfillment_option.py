@@ -41,7 +41,7 @@ class SageMakerModelFulfillmentOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SageMakerModelFulfillmentOption:
+def _deserialize_json(data: dict) -> SageMakerModelFulfillmentOption:
     out: SageMakerModelFulfillmentOption = {}  # type: ignore[typeddict-item]
     if data.get("fulfillmentOptionId") is not None:
         out["fulfillment_option_id"] = data["fulfillmentOptionId"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> SageMakerModelFulfillmentOption:
         import capo_marketplace_discovery.types.fulfillment_option_type
 
         out["fulfillment_option_type"] = (
-            capo_marketplace_discovery.types.fulfillment_option_type.deserialize_json(
+            capo_marketplace_discovery.types.fulfillment_option_type._deserialize_json(
                 data["fulfillmentOptionType"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> SageMakerModelFulfillmentOption:
         import capo_marketplace_discovery.types.sage_maker_model_recommendation
 
         out["recommendation"] = (
-            capo_marketplace_discovery.types.sage_maker_model_recommendation.deserialize_json(
+            capo_marketplace_discovery.types.sage_maker_model_recommendation._deserialize_json(
                 data["recommendation"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> SageMakerModelFulfillmentOption:
         import capo_marketplace_discovery.types.sage_maker_model_content_type_list
 
         out["supported_content_types"] = (
-            capo_marketplace_discovery.types.sage_maker_model_content_type_list.deserialize_json(
+            capo_marketplace_discovery.types.sage_maker_model_content_type_list._deserialize_json(
                 data["supportedContentTypes"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> SageMakerModelFulfillmentOption:
         import capo_marketplace_discovery.types.sage_maker_model_response_mime_type_list
 
         out["supported_response_mime_types"] = (
-            capo_marketplace_discovery.types.sage_maker_model_response_mime_type_list.deserialize_json(
+            capo_marketplace_discovery.types.sage_maker_model_response_mime_type_list._deserialize_json(
                 data["supportedResponseMimeTypes"]
             )
         )

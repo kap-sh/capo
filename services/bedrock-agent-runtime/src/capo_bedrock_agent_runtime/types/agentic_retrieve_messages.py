@@ -11,23 +11,25 @@ AgenticRetrieveMessages: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveMessages) -> list:
+def _serialize_json(value: AgenticRetrieveMessages) -> list:
     import capo_bedrock_agent_runtime.types.agentic_retrieve_message
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agent_runtime.types.agentic_retrieve_message.serialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_message._serialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: AgenticRetrieveMessages) -> list[Any]:
+def _redact_sensitive(value: AgenticRetrieveMessages) -> list[Any]:
     import capo_bedrock_agent_runtime.types.agentic_retrieve_message
 
     return [
-        capo_bedrock_agent_runtime.types.agentic_retrieve_message.redact_sensitive(item)
+        capo_bedrock_agent_runtime.types.agentic_retrieve_message._redact_sensitive(
+            item
+        )
         for item in value
     ]

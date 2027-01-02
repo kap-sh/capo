@@ -23,7 +23,7 @@ class FederatedUser(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FederatedUser:
+def _deserialize_json(data: dict) -> FederatedUser:
     out: FederatedUser = {}  # type: ignore[typeddict-item]
     if data.get("accessKeyId") is not None:
         out["access_key_id"] = data["accessKeyId"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> FederatedUser:
     if data.get("sessionContext") is not None:
         import capo_macie2.types.session_context
 
-        out["session_context"] = capo_macie2.types.session_context.deserialize_json(
+        out["session_context"] = capo_macie2.types.session_context._deserialize_json(
             data["sessionContext"]
         )
     return out

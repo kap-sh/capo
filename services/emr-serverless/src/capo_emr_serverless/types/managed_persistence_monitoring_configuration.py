@@ -18,7 +18,7 @@ class ManagedPersistenceMonitoringConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedPersistenceMonitoringConfiguration) -> dict:
+def _serialize_json(value: ManagedPersistenceMonitoringConfiguration) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["enabled"] = value["enabled"]
@@ -27,7 +27,7 @@ def serialize_json(value: ManagedPersistenceMonitoringConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ManagedPersistenceMonitoringConfiguration:
+def _deserialize_json(data: dict) -> ManagedPersistenceMonitoringConfiguration:
     out: ManagedPersistenceMonitoringConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

@@ -21,14 +21,14 @@ class TraverseAgentContextResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TraverseAgentContextResponse:
+def _deserialize_cbor(data: dict) -> TraverseAgentContextResponse:
     out: TraverseAgentContextResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("items") is not None:
         import capo_context.types.neighbor_node_list
 
-        out["items"] = capo_context.types.neighbor_node_list.deserialize_cbor(
+        out["items"] = capo_context.types.neighbor_node_list._deserialize_cbor(
             data["items"]
         )
     else:
@@ -37,26 +37,26 @@ def deserialize_cbor(data: dict) -> TraverseAgentContextResponse:
         import capo_context.types.authorization_required
 
         out["authorization_required"] = (
-            capo_context.types.authorization_required.deserialize_cbor(
+            capo_context.types.authorization_required._deserialize_cbor(
                 data["authorizationRequired"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TraverseAgentContextResponse) -> dict[str, Any]:
+def _redact_sensitive(value: TraverseAgentContextResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_context.types.neighbor_node_list
 
-        out["items"] = capo_context.types.neighbor_node_list.redact_sensitive(
+        out["items"] = capo_context.types.neighbor_node_list._redact_sensitive(
             value["items"]
         )
     if "authorization_required" in value:
         import capo_context.types.authorization_required
 
         out["authorization_required"] = (
-            capo_context.types.authorization_required.redact_sensitive(
+            capo_context.types.authorization_required._redact_sensitive(
                 value["authorization_required"]
             )
         )

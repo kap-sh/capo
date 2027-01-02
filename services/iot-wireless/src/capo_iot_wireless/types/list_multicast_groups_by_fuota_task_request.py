@@ -18,6 +18,6 @@ class ListMulticastGroupsByFuotaTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMulticastGroupsByFuotaTaskRequest) -> dict:
+def _serialize_json(value: ListMulticastGroupsByFuotaTaskRequest) -> dict:
     out: dict = {}
     return out

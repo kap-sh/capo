@@ -47,27 +47,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InputValidationError":
-            raise capo_sagemaker_runtime_http2.errors.input_validation_error.InputValidationError.from_json(
+            raise capo_sagemaker_runtime_http2.errors.input_validation_error.InputValidationError._from_json(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_sagemaker_runtime_http2.errors.internal_server_error.InternalServerError.from_json(
+            raise capo_sagemaker_runtime_http2.errors.internal_server_error.InternalServerError._from_json(
                 data, message, response=response
             )
         case "InternalStreamFailure":
-            raise capo_sagemaker_runtime_http2.errors.internal_stream_failure.InternalStreamFailure.from_json(
+            raise capo_sagemaker_runtime_http2.errors.internal_stream_failure.InternalStreamFailure._from_json(
                 data, message, response=response
             )
         case "ModelError":
-            raise capo_sagemaker_runtime_http2.errors.model_error.ModelError.from_json(
+            raise capo_sagemaker_runtime_http2.errors.model_error.ModelError._from_json(
                 data, message, response=response
             )
         case "ModelStreamError":
-            raise capo_sagemaker_runtime_http2.errors.model_stream_error.ModelStreamError.from_json(
+            raise capo_sagemaker_runtime_http2.errors.model_stream_error.ModelStreamError._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableError":
-            raise capo_sagemaker_runtime_http2.errors.service_unavailable_error.ServiceUnavailableError.from_json(
+            raise capo_sagemaker_runtime_http2.errors.service_unavailable_error.ServiceUnavailableError._from_json(
                 data, message, response=response
             )
         case _:
@@ -79,7 +79,7 @@ def handle_response(
 ) -> capo_sagemaker_runtime_http2.types.invoke_endpoint_with_bidirectional_stream_output.InvokeEndpointWithBidirectionalStreamOutput:
     _message_decoder = MessageDecoder()
     _union_deser = functools.partial(
-        capo_sagemaker_runtime_http2.types.response_stream_event.deserialize_event_json,
+        capo_sagemaker_runtime_http2.types.response_stream_event._deserialize_event_json,
         response=response,
     )
     _iter = cast(Any, response.iter_bytes())
@@ -98,7 +98,7 @@ async def async_handle_response(
 ) -> capo_sagemaker_runtime_http2.types.invoke_endpoint_with_bidirectional_stream_output.InvokeEndpointWithBidirectionalStreamOutput:
     _message_decoder = MessageDecoder()
     _union_deser = functools.partial(
-        capo_sagemaker_runtime_http2.types.response_stream_event.deserialize_event_json,
+        capo_sagemaker_runtime_http2.types.response_stream_event._deserialize_event_json,
         response=response,
     )
     _iter = cast(Any, response.async_iter_bytes())
@@ -176,7 +176,7 @@ def build_request(
 
     body = capo_sagemaker_runtime_http2._iter.map_sync_iterator(
         input_["body"],
-        capo_sagemaker_runtime_http2.types.request_stream_event.serialize_event_json,
+        capo_sagemaker_runtime_http2.types.request_stream_event._serialize_event_json,
     )
 
     headers["content-type"] = "application/vnd.amazon-eventstream"
@@ -236,7 +236,7 @@ def async_build_request(
 
     body = capo_sagemaker_runtime_http2._iter.map_async_iterator(
         input_["body"],
-        capo_sagemaker_runtime_http2.types.request_stream_event.serialize_event_json,
+        capo_sagemaker_runtime_http2.types.request_stream_event._serialize_event_json,
     )
 
     headers["content-type"] = "application/vnd.amazon-eventstream"

@@ -25,7 +25,7 @@ class RegisterDomainInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RegisterDomainInput) -> dict:
+def _serialize_aws_json_1_0(value: RegisterDomainInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -36,7 +36,7 @@ def serialize_aws_json_1_0(value: RegisterDomainInput) -> dict:
     if "tags" in value:
         import capo_swf.types.resource_tag_list
 
-        out["tags"] = capo_swf.types.resource_tag_list.serialize_aws_json_1_0(
+        out["tags"] = capo_swf.types.resource_tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     return out

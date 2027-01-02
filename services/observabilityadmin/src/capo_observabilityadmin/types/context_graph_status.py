@@ -11,5 +11,5 @@ ContextGraphStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ContextGraphStatus:
+def _deserialize_json(data: str) -> ContextGraphStatus:
     return cast(ContextGraphStatus, data)

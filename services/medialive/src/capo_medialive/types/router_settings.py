@@ -23,13 +23,13 @@ class RouterSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouterSettings) -> dict:
+def _serialize_json(value: RouterSettings) -> dict:
     out: dict = {}
     if "destinations" in value:
         import capo_medialive.types.__list_of_router_destination_settings
 
         out["destinations"] = (
-            capo_medialive.types.__list_of_router_destination_settings.serialize_json(
+            capo_medialive.types.__list_of_router_destination_settings._serialize_json(
                 value["destinations"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_json(value: RouterSettings) -> dict:
         import capo_medialive.types.router_encryption_type
 
         out["encryptionType"] = (
-            capo_medialive.types.router_encryption_type.serialize_json(
+            capo_medialive.types.router_encryption_type._serialize_json(
                 value["encryption_type"]
             )
         )

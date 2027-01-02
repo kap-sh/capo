@@ -9,12 +9,12 @@ TenantResourceList: TypeAlias = list["capo_sesv2.types.tenant_resource.TenantRes
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TenantResourceList:
+def _deserialize_json(data: list) -> TenantResourceList:
     import capo_sesv2.types.tenant_resource
 
     out: TenantResourceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sesv2.types.tenant_resource.deserialize_json(item))
+        out.append(capo_sesv2.types.tenant_resource._deserialize_json(item))
     return out

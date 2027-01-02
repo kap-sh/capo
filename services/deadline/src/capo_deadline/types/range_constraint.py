@@ -9,5 +9,5 @@ RangeConstraint: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RangeConstraint:
+def _deserialize_json(data: str) -> RangeConstraint:
     return cast(RangeConstraint, data)

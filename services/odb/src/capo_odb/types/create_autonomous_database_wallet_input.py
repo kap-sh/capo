@@ -33,13 +33,13 @@ class CreateAutonomousDatabaseWalletInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateAutonomousDatabaseWalletInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateAutonomousDatabaseWalletInput) -> dict:
     out: dict = {}
     out["autonomousDatabaseId"] = value["autonomous_database_id"]
     if "wallet_type" in value:
         import capo_odb.types.wallet_type
 
-        out["walletType"] = capo_odb.types.wallet_type.serialize_aws_json_1_0(
+        out["walletType"] = capo_odb.types.wallet_type._serialize_aws_json_1_0(
             value["wallet_type"]
         )
     if "password" in value:
@@ -48,7 +48,7 @@ def serialize_aws_json_1_0(value: CreateAutonomousDatabaseWalletInput) -> dict:
         import capo_odb.types.wallet_password_source
 
         out["passwordSource"] = (
-            capo_odb.types.wallet_password_source.serialize_aws_json_1_0(
+            capo_odb.types.wallet_password_source._serialize_aws_json_1_0(
                 value["password_source"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_0(value: CreateAutonomousDatabaseWalletInput) -> dict:
         import capo_odb.types.wallet_password_source_configuration_input
 
         out["passwordSourceConfiguration"] = (
-            capo_odb.types.wallet_password_source_configuration_input.serialize_aws_json_1_0(
+            capo_odb.types.wallet_password_source_configuration_input._serialize_aws_json_1_0(
                 value["password_source_configuration"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_0(value: CreateAutonomousDatabaseWalletInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateAutonomousDatabaseWalletInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAutonomousDatabaseWalletInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

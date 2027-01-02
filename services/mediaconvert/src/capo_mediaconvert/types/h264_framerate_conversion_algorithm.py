@@ -12,9 +12,9 @@ H264FramerateConversionAlgorithm: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H264FramerateConversionAlgorithm) -> str:
+def _serialize_json(value: H264FramerateConversionAlgorithm) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H264FramerateConversionAlgorithm:
+def _deserialize_json(data: str) -> H264FramerateConversionAlgorithm:
     return cast(H264FramerateConversionAlgorithm, data)

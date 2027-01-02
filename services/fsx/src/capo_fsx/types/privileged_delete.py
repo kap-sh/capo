@@ -10,9 +10,9 @@ PrivilegedDelete: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PrivilegedDelete) -> str:
+def _serialize_aws_json_1_1(value: PrivilegedDelete) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> PrivilegedDelete:
+def _deserialize_aws_json_1_1(data: str) -> PrivilegedDelete:
     return cast(PrivilegedDelete, data)

@@ -59,7 +59,7 @@ class EcsParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EcsParameters) -> dict:
+def _serialize_aws_json_1_1(value: EcsParameters) -> dict:
     out: dict = {}
     out["TaskDefinitionArn"] = value["task_definition_arn"]
     if "task_count" in value:
@@ -67,14 +67,14 @@ def serialize_aws_json_1_1(value: EcsParameters) -> dict:
     if "launch_type" in value:
         import capo_eventbridge.types.launch_type
 
-        out["LaunchType"] = capo_eventbridge.types.launch_type.serialize_aws_json_1_1(
+        out["LaunchType"] = capo_eventbridge.types.launch_type._serialize_aws_json_1_1(
             value["launch_type"]
         )
     if "network_configuration" in value:
         import capo_eventbridge.types.network_configuration
 
         out["NetworkConfiguration"] = (
-            capo_eventbridge.types.network_configuration.serialize_aws_json_1_1(
+            capo_eventbridge.types.network_configuration._serialize_aws_json_1_1(
                 value["network_configuration"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_aws_json_1_1(value: EcsParameters) -> dict:
         import capo_eventbridge.types.capacity_provider_strategy
 
         out["CapacityProviderStrategy"] = (
-            capo_eventbridge.types.capacity_provider_strategy.serialize_aws_json_1_1(
+            capo_eventbridge.types.capacity_provider_strategy._serialize_aws_json_1_1(
                 value["capacity_provider_strategy"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_aws_json_1_1(value: EcsParameters) -> dict:
         import capo_eventbridge.types.placement_constraints
 
         out["PlacementConstraints"] = (
-            capo_eventbridge.types.placement_constraints.serialize_aws_json_1_1(
+            capo_eventbridge.types.placement_constraints._serialize_aws_json_1_1(
                 value["placement_constraints"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_aws_json_1_1(value: EcsParameters) -> dict:
         import capo_eventbridge.types.placement_strategies
 
         out["PlacementStrategy"] = (
-            capo_eventbridge.types.placement_strategies.serialize_aws_json_1_1(
+            capo_eventbridge.types.placement_strategies._serialize_aws_json_1_1(
                 value["placement_strategy"]
             )
         )
@@ -112,7 +112,7 @@ def serialize_aws_json_1_1(value: EcsParameters) -> dict:
         import capo_eventbridge.types.propagate_tags
 
         out["PropagateTags"] = (
-            capo_eventbridge.types.propagate_tags.serialize_aws_json_1_1(
+            capo_eventbridge.types.propagate_tags._serialize_aws_json_1_1(
                 value["propagate_tags"]
             )
         )
@@ -121,13 +121,13 @@ def serialize_aws_json_1_1(value: EcsParameters) -> dict:
     if "tags" in value:
         import capo_eventbridge.types.tag_list
 
-        out["Tags"] = capo_eventbridge.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_eventbridge.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EcsParameters:
+def _deserialize_aws_json_1_1(data: dict) -> EcsParameters:
     out: EcsParameters = {}  # type: ignore[typeddict-item]
     if data.get("TaskDefinitionArn") is not None:
         out["task_definition_arn"] = data["TaskDefinitionArn"]
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_1(data: dict) -> EcsParameters:
         import capo_eventbridge.types.launch_type
 
         out["launch_type"] = (
-            capo_eventbridge.types.launch_type.deserialize_aws_json_1_1(
+            capo_eventbridge.types.launch_type._deserialize_aws_json_1_1(
                 data["LaunchType"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_aws_json_1_1(data: dict) -> EcsParameters:
         import capo_eventbridge.types.network_configuration
 
         out["network_configuration"] = (
-            capo_eventbridge.types.network_configuration.deserialize_aws_json_1_1(
+            capo_eventbridge.types.network_configuration._deserialize_aws_json_1_1(
                 data["NetworkConfiguration"]
             )
         )
@@ -159,7 +159,7 @@ def deserialize_aws_json_1_1(data: dict) -> EcsParameters:
         import capo_eventbridge.types.capacity_provider_strategy
 
         out["capacity_provider_strategy"] = (
-            capo_eventbridge.types.capacity_provider_strategy.deserialize_aws_json_1_1(
+            capo_eventbridge.types.capacity_provider_strategy._deserialize_aws_json_1_1(
                 data["CapacityProviderStrategy"]
             )
         )
@@ -175,7 +175,7 @@ def deserialize_aws_json_1_1(data: dict) -> EcsParameters:
         import capo_eventbridge.types.placement_constraints
 
         out["placement_constraints"] = (
-            capo_eventbridge.types.placement_constraints.deserialize_aws_json_1_1(
+            capo_eventbridge.types.placement_constraints._deserialize_aws_json_1_1(
                 data["PlacementConstraints"]
             )
         )
@@ -183,7 +183,7 @@ def deserialize_aws_json_1_1(data: dict) -> EcsParameters:
         import capo_eventbridge.types.placement_strategies
 
         out["placement_strategy"] = (
-            capo_eventbridge.types.placement_strategies.deserialize_aws_json_1_1(
+            capo_eventbridge.types.placement_strategies._deserialize_aws_json_1_1(
                 data["PlacementStrategy"]
             )
         )
@@ -191,7 +191,7 @@ def deserialize_aws_json_1_1(data: dict) -> EcsParameters:
         import capo_eventbridge.types.propagate_tags
 
         out["propagate_tags"] = (
-            capo_eventbridge.types.propagate_tags.deserialize_aws_json_1_1(
+            capo_eventbridge.types.propagate_tags._deserialize_aws_json_1_1(
                 data["PropagateTags"]
             )
         )
@@ -200,7 +200,7 @@ def deserialize_aws_json_1_1(data: dict) -> EcsParameters:
     if data.get("Tags") is not None:
         import capo_eventbridge.types.tag_list
 
-        out["tags"] = capo_eventbridge.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_eventbridge.types.tag_list._deserialize_aws_json_1_1(
             data["Tags"]
         )
     return out

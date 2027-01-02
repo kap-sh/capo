@@ -30,7 +30,7 @@ class PutInsightRuleInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutInsightRuleInput) -> dict:
+def _serialize_aws_json_1_0(value: PutInsightRuleInput) -> dict:
     out: dict = {}
     if "rule_name" in value:
         out["RuleName"] = value["rule_name"]
@@ -41,7 +41,7 @@ def serialize_aws_json_1_0(value: PutInsightRuleInput) -> dict:
     if "tags" in value:
         import capo_cloudwatch.types.tag_list
 
-        out["Tags"] = capo_cloudwatch.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_cloudwatch.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     if "apply_on_transformed_logs" in value:
@@ -50,7 +50,7 @@ def serialize_aws_json_1_0(value: PutInsightRuleInput) -> dict:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PutInsightRuleInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -63,7 +63,7 @@ def serialize_query(
     if "tags" in value:
         import capo_cloudwatch.types.tag_list
 
-        capo_cloudwatch.types.tag_list.serialize_query(
+        capo_cloudwatch.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "apply_on_transformed_logs" in value:
@@ -76,7 +76,7 @@ def serialize_query(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutInsightRuleInput) -> dict:
+def _serialize_cbor(value: PutInsightRuleInput) -> dict:
     out: dict = {}
     if "rule_name" in value:
         out["RuleName"] = value["rule_name"]
@@ -87,7 +87,7 @@ def serialize_cbor(value: PutInsightRuleInput) -> dict:
     if "tags" in value:
         import capo_cloudwatch.types.tag_list
 
-        out["Tags"] = capo_cloudwatch.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_cloudwatch.types.tag_list._serialize_cbor(value["tags"])
     if "apply_on_transformed_logs" in value:
         out["ApplyOnTransformedLogs"] = value["apply_on_transformed_logs"]
     return out

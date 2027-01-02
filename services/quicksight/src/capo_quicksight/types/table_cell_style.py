@@ -43,33 +43,33 @@ class TableCellStyle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableCellStyle) -> dict:
+def _serialize_json(value: TableCellStyle) -> dict:
     out: dict = {}
     if "visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["Visibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["Visibility"] = capo_quicksight.types.visibility._serialize_json(
             value["visibility"]
         )
     if "font_configuration" in value:
         import capo_quicksight.types.font_configuration
 
         out["FontConfiguration"] = (
-            capo_quicksight.types.font_configuration.serialize_json(
+            capo_quicksight.types.font_configuration._serialize_json(
                 value["font_configuration"]
             )
         )
     if "text_wrap" in value:
         import capo_quicksight.types.text_wrap
 
-        out["TextWrap"] = capo_quicksight.types.text_wrap.serialize_json(
+        out["TextWrap"] = capo_quicksight.types.text_wrap._serialize_json(
             value["text_wrap"]
         )
     if "horizontal_text_alignment" in value:
         import capo_quicksight.types.horizontal_text_alignment
 
         out["HorizontalTextAlignment"] = (
-            capo_quicksight.types.horizontal_text_alignment.serialize_json(
+            capo_quicksight.types.horizontal_text_alignment._serialize_json(
                 value["horizontal_text_alignment"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_json(value: TableCellStyle) -> dict:
         import capo_quicksight.types.vertical_text_alignment
 
         out["VerticalTextAlignment"] = (
-            capo_quicksight.types.vertical_text_alignment.serialize_json(
+            capo_quicksight.types.vertical_text_alignment._serialize_json(
                 value["vertical_text_alignment"]
             )
         )
@@ -89,40 +89,40 @@ def serialize_json(value: TableCellStyle) -> dict:
         import capo_quicksight.types.global_table_border_options
 
         out["Border"] = (
-            capo_quicksight.types.global_table_border_options.serialize_json(
+            capo_quicksight.types.global_table_border_options._serialize_json(
                 value["border"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TableCellStyle:
+def _deserialize_json(data: dict) -> TableCellStyle:
     out: TableCellStyle = {}  # type: ignore[typeddict-item]
     if data.get("Visibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["Visibility"]
         )
     if data.get("FontConfiguration") is not None:
         import capo_quicksight.types.font_configuration
 
         out["font_configuration"] = (
-            capo_quicksight.types.font_configuration.deserialize_json(
+            capo_quicksight.types.font_configuration._deserialize_json(
                 data["FontConfiguration"]
             )
         )
     if data.get("TextWrap") is not None:
         import capo_quicksight.types.text_wrap
 
-        out["text_wrap"] = capo_quicksight.types.text_wrap.deserialize_json(
+        out["text_wrap"] = capo_quicksight.types.text_wrap._deserialize_json(
             data["TextWrap"]
         )
     if data.get("HorizontalTextAlignment") is not None:
         import capo_quicksight.types.horizontal_text_alignment
 
         out["horizontal_text_alignment"] = (
-            capo_quicksight.types.horizontal_text_alignment.deserialize_json(
+            capo_quicksight.types.horizontal_text_alignment._deserialize_json(
                 data["HorizontalTextAlignment"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> TableCellStyle:
         import capo_quicksight.types.vertical_text_alignment
 
         out["vertical_text_alignment"] = (
-            capo_quicksight.types.vertical_text_alignment.deserialize_json(
+            capo_quicksight.types.vertical_text_alignment._deserialize_json(
                 data["VerticalTextAlignment"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_json(data: dict) -> TableCellStyle:
         import capo_quicksight.types.global_table_border_options
 
         out["border"] = (
-            capo_quicksight.types.global_table_border_options.deserialize_json(
+            capo_quicksight.types.global_table_border_options._deserialize_json(
                 data["Border"]
             )
         )

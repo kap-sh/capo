@@ -16,26 +16,26 @@ class GetAlternateContactResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAlternateContactResponse:
+def _deserialize_json(data: dict) -> GetAlternateContactResponse:
     out: GetAlternateContactResponse = {}  # type: ignore[typeddict-item]
     if data.get("AlternateContact") is not None:
         import capo_account.types.alternate_contact
 
         out["alternate_contact"] = (
-            capo_account.types.alternate_contact.deserialize_json(
+            capo_account.types.alternate_contact._deserialize_json(
                 data["AlternateContact"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetAlternateContactResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetAlternateContactResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "alternate_contact" in value:
         import capo_account.types.alternate_contact
 
         out["alternate_contact"] = (
-            capo_account.types.alternate_contact.redact_sensitive(
+            capo_account.types.alternate_contact._redact_sensitive(
                 value["alternate_contact"]
             )
         )

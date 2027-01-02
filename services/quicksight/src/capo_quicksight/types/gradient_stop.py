@@ -19,7 +19,7 @@ class GradientStop(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GradientStop) -> dict:
+def _serialize_json(value: GradientStop) -> dict:
     out: dict = {}
     out["GradientOffset"] = (
         "NaN"
@@ -45,7 +45,7 @@ def serialize_json(value: GradientStop) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GradientStop:
+def _deserialize_json(data: dict) -> GradientStop:
     out: GradientStop = {}  # type: ignore[typeddict-item]
     if data.get("GradientOffset") is not None:
         out["gradient_offset"] = float(data["GradientOffset"])

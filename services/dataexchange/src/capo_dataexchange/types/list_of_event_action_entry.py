@@ -11,12 +11,12 @@ ListOfEventActionEntry: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListOfEventActionEntry:
+def _deserialize_json(data: list) -> ListOfEventActionEntry:
     import capo_dataexchange.types.event_action_entry
 
     out: ListOfEventActionEntry = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_dataexchange.types.event_action_entry.deserialize_json(item))
+        out.append(capo_dataexchange.types.event_action_entry._deserialize_json(item))
     return out

@@ -32,20 +32,20 @@ class OperationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> OperationSummary:
+def _deserialize_aws_json_1_0(data: dict) -> OperationSummary:
     out: OperationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
     if data.get("Type") is not None:
         import capo_apprunner.types.operation_type
 
-        out["type"] = capo_apprunner.types.operation_type.deserialize_aws_json_1_0(
+        out["type"] = capo_apprunner.types.operation_type._deserialize_aws_json_1_0(
             data["Type"]
         )
     if data.get("Status") is not None:
         import capo_apprunner.types.operation_status
 
-        out["status"] = capo_apprunner.types.operation_status.deserialize_aws_json_1_0(
+        out["status"] = capo_apprunner.types.operation_status._deserialize_aws_json_1_0(
             data["Status"]
         )
     if data.get("TargetArn") is not None:
@@ -53,19 +53,19 @@ def deserialize_aws_json_1_0(data: dict) -> OperationSummary:
     if data.get("StartedAt") is not None:
         import capo_apprunner.types.timestamp
 
-        out["started_at"] = capo_apprunner.types.timestamp.deserialize_aws_json_1_0(
+        out["started_at"] = capo_apprunner.types.timestamp._deserialize_aws_json_1_0(
             data["StartedAt"]
         )
     if data.get("EndedAt") is not None:
         import capo_apprunner.types.timestamp
 
-        out["ended_at"] = capo_apprunner.types.timestamp.deserialize_aws_json_1_0(
+        out["ended_at"] = capo_apprunner.types.timestamp._deserialize_aws_json_1_0(
             data["EndedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_apprunner.types.timestamp
 
-        out["updated_at"] = capo_apprunner.types.timestamp.deserialize_aws_json_1_0(
+        out["updated_at"] = capo_apprunner.types.timestamp._deserialize_aws_json_1_0(
             data["UpdatedAt"]
         )
     return out

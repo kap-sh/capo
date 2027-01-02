@@ -22,13 +22,13 @@ class SubDomain(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SubDomain:
+def _deserialize_json(data: dict) -> SubDomain:
     out: SubDomain = {}  # type: ignore[typeddict-item]
     if data.get("subDomainSetting") is not None:
         import capo_amplify.types.sub_domain_setting
 
         out["sub_domain_setting"] = (
-            capo_amplify.types.sub_domain_setting.deserialize_json(
+            capo_amplify.types.sub_domain_setting._deserialize_json(
                 data["subDomainSetting"]
             )
         )

@@ -16,7 +16,7 @@ class DockerServerStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DockerServerStatus) -> dict:
+def _serialize_aws_json_1_1(value: DockerServerStatus) -> dict:
     out: dict = {}
     if "status" in value:
         out["status"] = value["status"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: DockerServerStatus) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DockerServerStatus:
+def _deserialize_aws_json_1_1(data: dict) -> DockerServerStatus:
     out: DockerServerStatus = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> DockerServerStatus:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DockerServerStatus) -> dict:
+def _serialize_cbor(value: DockerServerStatus) -> dict:
     out: dict = {}
     if "status" in value:
         out["status"] = value["status"]
@@ -44,7 +44,7 @@ def serialize_cbor(value: DockerServerStatus) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> DockerServerStatus:
+def _deserialize_cbor(data: dict) -> DockerServerStatus:
     out: DockerServerStatus = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]

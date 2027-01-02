@@ -29,29 +29,29 @@ class WebCrawlerConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WebCrawlerConfiguration) -> dict:
+def _serialize_json(value: WebCrawlerConfiguration) -> dict:
     out: dict = {}
     import capo_qconnect.types.url_configuration
 
-    out["urlConfiguration"] = capo_qconnect.types.url_configuration.serialize_json(
+    out["urlConfiguration"] = capo_qconnect.types.url_configuration._serialize_json(
         value["url_configuration"]
     )
     if "crawler_limits" in value:
         import capo_qconnect.types.web_crawler_limits
 
-        out["crawlerLimits"] = capo_qconnect.types.web_crawler_limits.serialize_json(
+        out["crawlerLimits"] = capo_qconnect.types.web_crawler_limits._serialize_json(
             value["crawler_limits"]
         )
     if "inclusion_filters" in value:
         import capo_qconnect.types.url_filter_list
 
-        out["inclusionFilters"] = capo_qconnect.types.url_filter_list.serialize_json(
+        out["inclusionFilters"] = capo_qconnect.types.url_filter_list._serialize_json(
             value["inclusion_filters"]
         )
     if "exclusion_filters" in value:
         import capo_qconnect.types.url_filter_list
 
-        out["exclusionFilters"] = capo_qconnect.types.url_filter_list.serialize_json(
+        out["exclusionFilters"] = capo_qconnect.types.url_filter_list._serialize_json(
             value["exclusion_filters"]
         )
     if "scope" in value:
@@ -59,13 +59,13 @@ def serialize_json(value: WebCrawlerConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WebCrawlerConfiguration:
+def _deserialize_json(data: dict) -> WebCrawlerConfiguration:
     out: WebCrawlerConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("urlConfiguration") is not None:
         import capo_qconnect.types.url_configuration
 
         out["url_configuration"] = (
-            capo_qconnect.types.url_configuration.deserialize_json(
+            capo_qconnect.types.url_configuration._deserialize_json(
                 data["urlConfiguration"]
             )
         )
@@ -74,27 +74,33 @@ def deserialize_json(data: dict) -> WebCrawlerConfiguration:
     if data.get("crawlerLimits") is not None:
         import capo_qconnect.types.web_crawler_limits
 
-        out["crawler_limits"] = capo_qconnect.types.web_crawler_limits.deserialize_json(
-            data["crawlerLimits"]
+        out["crawler_limits"] = (
+            capo_qconnect.types.web_crawler_limits._deserialize_json(
+                data["crawlerLimits"]
+            )
         )
     if data.get("inclusionFilters") is not None:
         import capo_qconnect.types.url_filter_list
 
-        out["inclusion_filters"] = capo_qconnect.types.url_filter_list.deserialize_json(
-            data["inclusionFilters"]
+        out["inclusion_filters"] = (
+            capo_qconnect.types.url_filter_list._deserialize_json(
+                data["inclusionFilters"]
+            )
         )
     if data.get("exclusionFilters") is not None:
         import capo_qconnect.types.url_filter_list
 
-        out["exclusion_filters"] = capo_qconnect.types.url_filter_list.deserialize_json(
-            data["exclusionFilters"]
+        out["exclusion_filters"] = (
+            capo_qconnect.types.url_filter_list._deserialize_json(
+                data["exclusionFilters"]
+            )
         )
     if data.get("scope") is not None:
         out["scope"] = data["scope"]
     return out
 
 
-def redact_sensitive(value: WebCrawlerConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: WebCrawlerConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inclusion_filters" in value:
         out["inclusion_filters"] = "*** Sensitive Data Redacted ***"

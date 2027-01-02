@@ -17,14 +17,14 @@ class RuntimeReachabilityReasonFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuntimeReachabilityReasonFilter) -> dict:
+def _serialize_json(value: RuntimeReachabilityReasonFilter) -> dict:
     out: dict = {}
     out["comparison"] = value["comparison"]
     out["value"] = value["value"]
     return out
 
 
-def deserialize_json(data: dict) -> RuntimeReachabilityReasonFilter:
+def _deserialize_json(data: dict) -> RuntimeReachabilityReasonFilter:
     out: RuntimeReachabilityReasonFilter = {}  # type: ignore[typeddict-item]
     if data.get("comparison") is not None:
         out["comparison"] = data["comparison"]

@@ -19,13 +19,13 @@ class ElasticsearchClusterConfigStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ElasticsearchClusterConfigStatus:
+def _deserialize_json(data: dict) -> ElasticsearchClusterConfigStatus:
     out: ElasticsearchClusterConfigStatus = {}  # type: ignore[typeddict-item]
     if data.get("Options") is not None:
         import capo_elasticsearch_service.types.elasticsearch_cluster_config
 
         out["options"] = (
-            capo_elasticsearch_service.types.elasticsearch_cluster_config.deserialize_json(
+            capo_elasticsearch_service.types.elasticsearch_cluster_config._deserialize_json(
                 data["Options"]
             )
         )
@@ -34,8 +34,10 @@ def deserialize_json(data: dict) -> ElasticsearchClusterConfigStatus:
     if data.get("Status") is not None:
         import capo_elasticsearch_service.types.option_status
 
-        out["status"] = capo_elasticsearch_service.types.option_status.deserialize_json(
-            data["Status"]
+        out["status"] = (
+            capo_elasticsearch_service.types.option_status._deserialize_json(
+                data["Status"]
+            )
         )
     else:
         raise DeserializationError("ElasticsearchClusterConfigStatus.status required")

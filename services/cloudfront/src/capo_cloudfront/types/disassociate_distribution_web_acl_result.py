@@ -18,7 +18,7 @@ class DisassociateDistributionWebACLResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DisassociateDistributionWebACLResult:
+def _deserialize_xml(el: Element) -> DisassociateDistributionWebACLResult:
     out: DisassociateDistributionWebACLResult = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:

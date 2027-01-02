@@ -8,11 +8,11 @@ class RateLimitIP(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RateLimitIP) -> dict:
+def _serialize_aws_json_1_1(value: RateLimitIP) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RateLimitIP:
+def _deserialize_aws_json_1_1(data: dict) -> RateLimitIP:
     out: RateLimitIP = {}  # type: ignore[typeddict-item]
     return out

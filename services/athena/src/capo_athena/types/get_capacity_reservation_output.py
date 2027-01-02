@@ -16,13 +16,13 @@ class GetCapacityReservationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCapacityReservationOutput:
+def _deserialize_json(data: dict) -> GetCapacityReservationOutput:
     out: GetCapacityReservationOutput = {}  # type: ignore[typeddict-item]
     if data.get("CapacityReservation") is not None:
         import capo_athena.types.capacity_reservation
 
         out["capacity_reservation"] = (
-            capo_athena.types.capacity_reservation.deserialize_json(
+            capo_athena.types.capacity_reservation._deserialize_json(
                 data["CapacityReservation"]
             )
         )

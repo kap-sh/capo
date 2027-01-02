@@ -6,5 +6,5 @@ DigitalSignatureMethod: TypeAlias = Literal["JWT_PS384",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DigitalSignatureMethod) -> str:
+def _serialize_aws_json_1_1(value: DigitalSignatureMethod) -> str:
     return value

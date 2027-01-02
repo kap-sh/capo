@@ -24,13 +24,13 @@ class LDAPSSettingInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LDAPSSettingInfo:
+def _deserialize_aws_json_1_1(data: dict) -> LDAPSSettingInfo:
     out: LDAPSSettingInfo = {}  # type: ignore[typeddict-item]
     if data.get("LDAPSStatus") is not None:
         import capo_directory_service.types.ldaps_status
 
         out["ldaps_status"] = (
-            capo_directory_service.types.ldaps_status.deserialize_aws_json_1_1(
+            capo_directory_service.types.ldaps_status._deserialize_aws_json_1_1(
                 data["LDAPSStatus"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> LDAPSSettingInfo:
         import capo_directory_service.types.last_updated_date_time
 
         out["last_updated_date_time"] = (
-            capo_directory_service.types.last_updated_date_time.deserialize_aws_json_1_1(
+            capo_directory_service.types.last_updated_date_time._deserialize_aws_json_1_1(
                 data["LastUpdatedDateTime"]
             )
         )
@@ -48,13 +48,13 @@ def deserialize_aws_json_1_1(data: dict) -> LDAPSSettingInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LDAPSSettingInfo:
+def _deserialize_cbor(data: dict) -> LDAPSSettingInfo:
     out: LDAPSSettingInfo = {}  # type: ignore[typeddict-item]
     if data.get("LDAPSStatus") is not None:
         import capo_directory_service.types.ldaps_status
 
         out["ldaps_status"] = (
-            capo_directory_service.types.ldaps_status.deserialize_cbor(
+            capo_directory_service.types.ldaps_status._deserialize_cbor(
                 data["LDAPSStatus"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_cbor(data: dict) -> LDAPSSettingInfo:
         import capo_directory_service.types.last_updated_date_time
 
         out["last_updated_date_time"] = (
-            capo_directory_service.types.last_updated_date_time.deserialize_cbor(
+            capo_directory_service.types.last_updated_date_time._deserialize_cbor(
                 data["LastUpdatedDateTime"]
             )
         )

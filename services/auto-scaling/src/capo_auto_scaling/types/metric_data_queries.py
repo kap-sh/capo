@@ -13,7 +13,7 @@ MetricDataQueries: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: MetricDataQueries, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_auto_scaling.types.metric_data_query
@@ -22,21 +22,21 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_auto_scaling.types.metric_data_query.serialize_query(
+        capo_auto_scaling.types.metric_data_query._serialize_query(
             item, pairs, f"{prefix}.member.{n}"
         )
 
 
-def deserialize_query(el: Element) -> MetricDataQueries:
+def _deserialize_query(el: Element) -> MetricDataQueries:
     import capo_auto_scaling.types.metric_data_query
 
     out: MetricDataQueries = []
     for child in el.findall("member"):
-        out.append(capo_auto_scaling.types.metric_data_query.deserialize_query(child))
+        out.append(capo_auto_scaling.types.metric_data_query._deserialize_query(child))
     return out
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: MetricDataQueries, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_auto_scaling.types.metric_data_query
@@ -45,15 +45,15 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_auto_scaling.types.metric_data_query.serialize_query(
+        capo_auto_scaling.types.metric_data_query._serialize_query(
             item, pairs, f"{prefix}.{n}"
         )
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> MetricDataQueries:
+def _deserialize_query_flat(parent: Element, tag: str) -> MetricDataQueries:
     import capo_auto_scaling.types.metric_data_query
 
     out: MetricDataQueries = []
     for child in parent.findall(tag):
-        out.append(capo_auto_scaling.types.metric_data_query.deserialize_query(child))
+        out.append(capo_auto_scaling.types.metric_data_query._deserialize_query(child))
     return out

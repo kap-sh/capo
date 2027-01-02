@@ -16,13 +16,13 @@ class ExperimentTemplateReportConfigurationOutputsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExperimentTemplateReportConfigurationOutputsInput) -> dict:
+def _serialize_json(value: ExperimentTemplateReportConfigurationOutputsInput) -> dict:
     out: dict = {}
     if "s3_configuration" in value:
         import capo_fis.types.report_configuration_s3_output_input
 
         out["s3Configuration"] = (
-            capo_fis.types.report_configuration_s3_output_input.serialize_json(
+            capo_fis.types.report_configuration_s3_output_input._serialize_json(
                 value["s3_configuration"]
             )
         )

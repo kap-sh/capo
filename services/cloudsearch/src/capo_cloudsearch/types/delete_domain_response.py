@@ -15,13 +15,13 @@ class DeleteDomainResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeleteDomainResponse:
+def _deserialize_query(el: Element) -> DeleteDomainResponse:
     out: DeleteDomainResponse = {}  # type: ignore[typeddict-item]
     child_domain_status = el.find("DomainStatus")
     if child_domain_status is not None:
         import capo_cloudsearch.types.domain_status
 
-        out["domain_status"] = capo_cloudsearch.types.domain_status.deserialize_query(
+        out["domain_status"] = capo_cloudsearch.types.domain_status._deserialize_query(
             child_domain_status
         )
     return out

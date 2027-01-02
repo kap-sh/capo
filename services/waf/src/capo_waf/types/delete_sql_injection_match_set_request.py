@@ -17,7 +17,7 @@ class DeleteSqlInjectionMatchSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteSqlInjectionMatchSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteSqlInjectionMatchSetRequest) -> dict:
     out: dict = {}
     out["SqlInjectionMatchSetId"] = value["sql_injection_match_set_id"]
     out["ChangeToken"] = value["change_token"]

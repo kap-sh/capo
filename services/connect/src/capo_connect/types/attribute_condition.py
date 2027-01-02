@@ -35,7 +35,7 @@ class AttributeCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeCondition) -> dict:
+def _serialize_json(value: AttributeCondition) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -54,11 +54,11 @@ def serialize_json(value: AttributeCondition) -> dict:
     if "range" in value:
         import capo_connect.types.range
 
-        out["Range"] = capo_connect.types.range.serialize_json(value["range"])
+        out["Range"] = capo_connect.types.range._serialize_json(value["range"])
     if "match_criteria" in value:
         import capo_connect.types.match_criteria
 
-        out["MatchCriteria"] = capo_connect.types.match_criteria.serialize_json(
+        out["MatchCriteria"] = capo_connect.types.match_criteria._serialize_json(
             value["match_criteria"]
         )
     if "comparison_operator" in value:
@@ -66,7 +66,7 @@ def serialize_json(value: AttributeCondition) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AttributeCondition:
+def _deserialize_json(data: dict) -> AttributeCondition:
     out: AttributeCondition = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -77,11 +77,11 @@ def deserialize_json(data: dict) -> AttributeCondition:
     if data.get("Range") is not None:
         import capo_connect.types.range
 
-        out["range"] = capo_connect.types.range.deserialize_json(data["Range"])
+        out["range"] = capo_connect.types.range._deserialize_json(data["Range"])
     if data.get("MatchCriteria") is not None:
         import capo_connect.types.match_criteria
 
-        out["match_criteria"] = capo_connect.types.match_criteria.deserialize_json(
+        out["match_criteria"] = capo_connect.types.match_criteria._deserialize_json(
             data["MatchCriteria"]
         )
     if data.get("ComparisonOperator") is not None:

@@ -32,7 +32,7 @@ class UpdateOrganizationConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateOrganizationConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateOrganizationConfigurationRequest) -> dict:
     out: dict = {}
     if "auto_enable" in value:
         out["autoEnable"] = value["auto_enable"]
@@ -40,7 +40,7 @@ def serialize_json(value: UpdateOrganizationConfigurationRequest) -> dict:
         import capo_guardduty.types.organization_data_source_configurations
 
         out["dataSources"] = (
-            capo_guardduty.types.organization_data_source_configurations.serialize_json(
+            capo_guardduty.types.organization_data_source_configurations._serialize_json(
                 value["data_sources"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: UpdateOrganizationConfigurationRequest) -> dict:
         import capo_guardduty.types.organization_features_configurations
 
         out["features"] = (
-            capo_guardduty.types.organization_features_configurations.serialize_json(
+            capo_guardduty.types.organization_features_configurations._serialize_json(
                 value["features"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_json(value: UpdateOrganizationConfigurationRequest) -> dict:
         import capo_guardduty.types.auto_enable_members
 
         out["autoEnableOrganizationMembers"] = (
-            capo_guardduty.types.auto_enable_members.serialize_json(
+            capo_guardduty.types.auto_enable_members._serialize_json(
                 value["auto_enable_organization_members"]
             )
         )

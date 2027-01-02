@@ -19,20 +19,22 @@ class KxDatabaseListEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KxDatabaseListEntry:
+def _deserialize_json(data: dict) -> KxDatabaseListEntry:
     out: KxDatabaseListEntry = {}  # type: ignore[typeddict-item]
     if data.get("databaseName") is not None:
         out["database_name"] = data["databaseName"]
     if data.get("createdTimestamp") is not None:
         import capo_finspace.types.timestamp
 
-        out["created_timestamp"] = capo_finspace.types.timestamp.deserialize_json(
+        out["created_timestamp"] = capo_finspace.types.timestamp._deserialize_json(
             data["createdTimestamp"]
         )
     if data.get("lastModifiedTimestamp") is not None:
         import capo_finspace.types.timestamp
 
-        out["last_modified_timestamp"] = capo_finspace.types.timestamp.deserialize_json(
-            data["lastModifiedTimestamp"]
+        out["last_modified_timestamp"] = (
+            capo_finspace.types.timestamp._deserialize_json(
+                data["lastModifiedTimestamp"]
+            )
         )
     return out

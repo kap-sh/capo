@@ -16,7 +16,7 @@ class StopAIBenchmarkJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopAIBenchmarkJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: StopAIBenchmarkJobRequest) -> dict:
     out: dict = {}
     if "ai_benchmark_job_name" in value:
         out["AIBenchmarkJobName"] = value["ai_benchmark_job_name"]

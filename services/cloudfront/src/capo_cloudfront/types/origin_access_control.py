@@ -21,7 +21,7 @@ class OriginAccessControl(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> OriginAccessControl:
+def _deserialize_xml(el: Element) -> OriginAccessControl:
     out: OriginAccessControl = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -33,7 +33,7 @@ def deserialize_xml(el: Element) -> OriginAccessControl:
         import capo_cloudfront.types.origin_access_control_config
 
         out["origin_access_control_config"] = (
-            capo_cloudfront.types.origin_access_control_config.deserialize_xml(
+            capo_cloudfront.types.origin_access_control_config._deserialize_xml(
                 child_origin_access_control_config
             )
         )

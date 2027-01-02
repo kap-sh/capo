@@ -48,14 +48,14 @@ class Recipe(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Recipe:
+def _deserialize_json(data: dict) -> Recipe:
     out: Recipe = {}  # type: ignore[typeddict-item]
     if data.get("CreatedBy") is not None:
         out["created_by"] = data["CreatedBy"]
     if data.get("CreateDate") is not None:
         import capo_databrew.types.date
 
-        out["create_date"] = capo_databrew.types.date.deserialize_json(
+        out["create_date"] = capo_databrew.types.date._deserialize_json(
             data["CreateDate"]
         )
     if data.get("LastModifiedBy") is not None:
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> Recipe:
     if data.get("LastModifiedDate") is not None:
         import capo_databrew.types.date
 
-        out["last_modified_date"] = capo_databrew.types.date.deserialize_json(
+        out["last_modified_date"] = capo_databrew.types.date._deserialize_json(
             data["LastModifiedDate"]
         )
     if data.get("ProjectName") is not None:
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> Recipe:
     if data.get("PublishedDate") is not None:
         import capo_databrew.types.date
 
-        out["published_date"] = capo_databrew.types.date.deserialize_json(
+        out["published_date"] = capo_databrew.types.date._deserialize_json(
             data["PublishedDate"]
         )
     if data.get("Description") is not None:
@@ -87,13 +87,13 @@ def deserialize_json(data: dict) -> Recipe:
     if data.get("Steps") is not None:
         import capo_databrew.types.recipe_step_list
 
-        out["steps"] = capo_databrew.types.recipe_step_list.deserialize_json(
+        out["steps"] = capo_databrew.types.recipe_step_list._deserialize_json(
             data["Steps"]
         )
     if data.get("Tags") is not None:
         import capo_databrew.types.tag_map
 
-        out["tags"] = capo_databrew.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_databrew.types.tag_map._deserialize_json(data["Tags"])
     if data.get("RecipeVersion") is not None:
         out["recipe_version"] = data["RecipeVersion"]
     return out

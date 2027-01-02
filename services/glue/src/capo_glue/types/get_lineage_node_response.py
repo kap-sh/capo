@@ -45,7 +45,7 @@ class GetLineageNodeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetLineageNodeResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetLineageNodeResponse:
     out: GetLineageNodeResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetLineageNodeResponse:
         import capo_glue.types.lineage_event_timestamp
 
         out["event_timestamp"] = (
-            capo_glue.types.lineage_event_timestamp.deserialize_aws_json_1_1(
+            capo_glue.types.lineage_event_timestamp._deserialize_aws_json_1_1(
                 data["EventTimestamp"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetLineageNodeResponse:
         import capo_glue.types.lineage_node_reference_list
 
         out["upstream_nodes"] = (
-            capo_glue.types.lineage_node_reference_list.deserialize_aws_json_1_1(
+            capo_glue.types.lineage_node_reference_list._deserialize_aws_json_1_1(
                 data["UpstreamNodes"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetLineageNodeResponse:
         import capo_glue.types.lineage_node_reference_list
 
         out["downstream_nodes"] = (
-            capo_glue.types.lineage_node_reference_list.deserialize_aws_json_1_1(
+            capo_glue.types.lineage_node_reference_list._deserialize_aws_json_1_1(
                 data["DownstreamNodes"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetLineageNodeResponse:
         import capo_glue.types.lineage_form_list
 
         out["forms_output"] = (
-            capo_glue.types.lineage_form_list.deserialize_aws_json_1_1(
+            capo_glue.types.lineage_form_list._deserialize_aws_json_1_1(
                 data["FormsOutput"]
             )
         )

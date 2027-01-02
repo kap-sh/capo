@@ -23,13 +23,13 @@ class UpdateMembershipPaymentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMembershipPaymentConfiguration) -> dict:
+def _serialize_json(value: UpdateMembershipPaymentConfiguration) -> dict:
     out: dict = {}
     if "query_compute" in value:
         import capo_cleanrooms.types.membership_query_compute_payment_config
 
         out["queryCompute"] = (
-            capo_cleanrooms.types.membership_query_compute_payment_config.serialize_json(
+            capo_cleanrooms.types.membership_query_compute_payment_config._serialize_json(
                 value["query_compute"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_json(value: UpdateMembershipPaymentConfiguration) -> dict:
         import capo_cleanrooms.types.membership_ml_payment_config
 
         out["machineLearning"] = (
-            capo_cleanrooms.types.membership_ml_payment_config.serialize_json(
+            capo_cleanrooms.types.membership_ml_payment_config._serialize_json(
                 value["machine_learning"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: UpdateMembershipPaymentConfiguration) -> dict:
         import capo_cleanrooms.types.membership_job_compute_payment_config
 
         out["jobCompute"] = (
-            capo_cleanrooms.types.membership_job_compute_payment_config.serialize_json(
+            capo_cleanrooms.types.membership_job_compute_payment_config._serialize_json(
                 value["job_compute"]
             )
         )

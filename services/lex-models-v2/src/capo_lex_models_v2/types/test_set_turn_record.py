@@ -27,7 +27,7 @@ class TestSetTurnRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestSetTurnRecord:
+def _deserialize_json(data: dict) -> TestSetTurnRecord:
     out: TestSetTurnRecord = {}  # type: ignore[typeddict-item]
     if data.get("recordNumber") is not None:
         out["record_number"] = data["recordNumber"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> TestSetTurnRecord:
         import capo_lex_models_v2.types.turn_specification
 
         out["turn_specification"] = (
-            capo_lex_models_v2.types.turn_specification.deserialize_json(
+            capo_lex_models_v2.types.turn_specification._deserialize_json(
                 data["turnSpecification"]
             )
         )

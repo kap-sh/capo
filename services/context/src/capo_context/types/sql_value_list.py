@@ -9,12 +9,12 @@ SqlValueList: TypeAlias = list["capo_context.types.sql_value.SqlValue"]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> SqlValueList:
+def _deserialize_cbor(data: list) -> SqlValueList:
     import capo_context.types.sql_value
 
     out: SqlValueList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_context.types.sql_value.deserialize_cbor(item))
+        out.append(capo_context.types.sql_value._deserialize_cbor(item))
     return out

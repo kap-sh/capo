@@ -11,18 +11,18 @@ RoutingConfigurationList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RoutingConfigurationList) -> list:
+def _serialize_aws_json_1_0(value: RoutingConfigurationList) -> list:
     import capo_sfn.types.routing_configuration_list_item
 
     out: list = []
     for item in value:
         out.append(
-            capo_sfn.types.routing_configuration_list_item.serialize_aws_json_1_0(item)
+            capo_sfn.types.routing_configuration_list_item._serialize_aws_json_1_0(item)
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> RoutingConfigurationList:
+def _deserialize_aws_json_1_0(data: list) -> RoutingConfigurationList:
     import capo_sfn.types.routing_configuration_list_item
 
     out: RoutingConfigurationList = []
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_0(data: list) -> RoutingConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_sfn.types.routing_configuration_list_item.deserialize_aws_json_1_0(
+            capo_sfn.types.routing_configuration_list_item._deserialize_aws_json_1_0(
                 item
             )
         )

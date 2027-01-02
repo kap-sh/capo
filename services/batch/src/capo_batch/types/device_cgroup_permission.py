@@ -10,9 +10,9 @@ DeviceCgroupPermission: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeviceCgroupPermission) -> str:
+def _serialize_json(value: DeviceCgroupPermission) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DeviceCgroupPermission:
+def _deserialize_json(data: str) -> DeviceCgroupPermission:
     return cast(DeviceCgroupPermission, data)

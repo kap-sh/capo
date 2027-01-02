@@ -16,23 +16,23 @@ class ChannelLoggingConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ChannelLoggingConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ChannelLoggingConfiguration) -> dict:
     out: dict = {}
     import capo_kinesis.types.cloud_watch_logs
 
-    out["CloudWatchLogs"] = capo_kinesis.types.cloud_watch_logs.serialize_aws_json_1_1(
+    out["CloudWatchLogs"] = capo_kinesis.types.cloud_watch_logs._serialize_aws_json_1_1(
         value["cloud_watch_logs"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ChannelLoggingConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ChannelLoggingConfiguration:
     out: ChannelLoggingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CloudWatchLogs") is not None:
         import capo_kinesis.types.cloud_watch_logs
 
         out["cloud_watch_logs"] = (
-            capo_kinesis.types.cloud_watch_logs.deserialize_aws_json_1_1(
+            capo_kinesis.types.cloud_watch_logs._deserialize_aws_json_1_1(
                 data["CloudWatchLogs"]
             )
         )

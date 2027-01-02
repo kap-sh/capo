@@ -17,6 +17,6 @@ class ListApprovalTeamsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListApprovalTeamsRequest) -> dict:
+def _serialize_json(value: ListApprovalTeamsRequest) -> dict:
     out: dict = {}
     return out

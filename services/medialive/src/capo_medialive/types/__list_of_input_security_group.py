@@ -11,12 +11,12 @@ __listOfInputSecurityGroup: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfInputSecurityGroup:
+def _deserialize_json(data: list) -> __listOfInputSecurityGroup:
     import capo_medialive.types.input_security_group
 
     out: __listOfInputSecurityGroup = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_medialive.types.input_security_group.deserialize_json(item))
+        out.append(capo_medialive.types.input_security_group._deserialize_json(item))
     return out

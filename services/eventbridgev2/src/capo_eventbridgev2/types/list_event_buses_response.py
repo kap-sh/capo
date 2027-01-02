@@ -19,13 +19,13 @@ class ListEventBusesResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListEventBusesResponse:
+def _deserialize_cbor(data: dict) -> ListEventBusesResponse:
     out: ListEventBusesResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventBuses") is not None:
         import capo_eventbridgev2.types.event_bus_summary_list
 
         out["event_buses"] = (
-            capo_eventbridgev2.types.event_bus_summary_list.deserialize_cbor(
+            capo_eventbridgev2.types.event_bus_summary_list._deserialize_cbor(
                 data["EventBuses"]
             )
         )

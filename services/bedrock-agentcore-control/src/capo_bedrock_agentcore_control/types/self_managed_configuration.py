@@ -21,13 +21,13 @@ class SelfManagedConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SelfManagedConfiguration:
+def _deserialize_json(data: dict) -> SelfManagedConfiguration:
     out: SelfManagedConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("triggerConditions") is not None:
         import capo_bedrock_agentcore_control.types.trigger_conditions_list
 
         out["trigger_conditions"] = (
-            capo_bedrock_agentcore_control.types.trigger_conditions_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.trigger_conditions_list._deserialize_json(
                 data["triggerConditions"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> SelfManagedConfiguration:
         import capo_bedrock_agentcore_control.types.invocation_configuration
 
         out["invocation_configuration"] = (
-            capo_bedrock_agentcore_control.types.invocation_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.invocation_configuration._deserialize_json(
                 data["invocationConfiguration"]
             )
         )

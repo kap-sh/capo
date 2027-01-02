@@ -67,13 +67,13 @@ class UpdateLaunchConfigurationTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLaunchConfigurationTemplateRequest) -> dict:
+def _serialize_json(value: UpdateLaunchConfigurationTemplateRequest) -> dict:
     out: dict = {}
     out["launchConfigurationTemplateID"] = value["launch_configuration_template_id"]
     if "post_launch_actions" in value:
         import capo_mgn.types.post_launch_actions
 
-        out["postLaunchActions"] = capo_mgn.types.post_launch_actions.serialize_json(
+        out["postLaunchActions"] = capo_mgn.types.post_launch_actions._serialize_json(
             value["post_launch_actions"]
         )
     if "enable_map_auto_tagging" in value:
@@ -97,7 +97,7 @@ def serialize_json(value: UpdateLaunchConfigurationTemplateRequest) -> dict:
     if "licensing" in value:
         import capo_mgn.types.licensing
 
-        out["licensing"] = capo_mgn.types.licensing.serialize_json(value["licensing"])
+        out["licensing"] = capo_mgn.types.licensing._serialize_json(value["licensing"])
     if "boot_mode" in value:
         out["bootMode"] = value["boot_mode"]
     out["smallVolumeMaxSize"] = value.get("small_volume_max_size", 0)
@@ -105,7 +105,7 @@ def serialize_json(value: UpdateLaunchConfigurationTemplateRequest) -> dict:
         import capo_mgn.types.launch_template_disk_conf
 
         out["smallVolumeConf"] = (
-            capo_mgn.types.launch_template_disk_conf.serialize_json(
+            capo_mgn.types.launch_template_disk_conf._serialize_json(
                 value["small_volume_conf"]
             )
         )
@@ -113,7 +113,7 @@ def serialize_json(value: UpdateLaunchConfigurationTemplateRequest) -> dict:
         import capo_mgn.types.launch_template_disk_conf
 
         out["largeVolumeConf"] = (
-            capo_mgn.types.launch_template_disk_conf.serialize_json(
+            capo_mgn.types.launch_template_disk_conf._serialize_json(
                 value["large_volume_conf"]
             )
         )

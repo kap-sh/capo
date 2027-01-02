@@ -20,7 +20,7 @@ class CreateWorkspaceApiKeyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateWorkspaceApiKeyResponse:
+def _deserialize_json(data: dict) -> CreateWorkspaceApiKeyResponse:
     out: CreateWorkspaceApiKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("keyName") is not None:
         out["key_name"] = data["keyName"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> CreateWorkspaceApiKeyResponse:
     return out
 
 
-def redact_sensitive(value: CreateWorkspaceApiKeyResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateWorkspaceApiKeyResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key" in value:
         out["key"] = "*** Sensitive Data Redacted ***"

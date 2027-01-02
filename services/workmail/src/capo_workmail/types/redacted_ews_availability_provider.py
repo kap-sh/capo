@@ -17,7 +17,7 @@ class RedactedEwsAvailabilityProvider(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RedactedEwsAvailabilityProvider:
+def _deserialize_aws_json_1_1(data: dict) -> RedactedEwsAvailabilityProvider:
     out: RedactedEwsAvailabilityProvider = {}  # type: ignore[typeddict-item]
     if data.get("EwsEndpoint") is not None:
         out["ews_endpoint"] = data["EwsEndpoint"]

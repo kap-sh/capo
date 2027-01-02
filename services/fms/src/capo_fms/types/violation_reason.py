@@ -37,10 +37,10 @@ ViolationReason: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> ViolationReason:
+def _deserialize_aws_json_1_1(data: str) -> ViolationReason:
     return cast(ViolationReason, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> ViolationReason:
+def _deserialize_cbor(data: str) -> ViolationReason:
     return cast(ViolationReason, data)

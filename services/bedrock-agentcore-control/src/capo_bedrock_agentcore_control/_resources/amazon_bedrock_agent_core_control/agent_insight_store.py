@@ -80,11 +80,11 @@ class AgentInsightStore:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_agent_insight_store_response
 
-            return capo_bedrock_agentcore_control.types.get_agent_insight_store_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_agent_insight_store_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetAgentInsightStore", redact_output=_redact_output),
         )
@@ -153,11 +153,11 @@ class AgentInsightStore:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_agent_insight_store_response
 
-            return capo_bedrock_agentcore_control.types.update_agent_insight_store_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_agent_insight_store_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateAgentInsightStore", redact_output=_redact_output),
         )
@@ -215,7 +215,7 @@ class AgentInsightStore:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAgentInsightStores")
         )
         input_: capo_bedrock_agentcore_control.types.list_agent_insight_stores_request.ListAgentInsightStoresRequest = {}
@@ -277,11 +277,11 @@ class AsyncAgentInsightStore:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_agent_insight_store_response
 
-            return capo_bedrock_agentcore_control.types.get_agent_insight_store_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_agent_insight_store_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetAgentInsightStore", redact_output=_redact_output),
         )
@@ -351,11 +351,11 @@ class AsyncAgentInsightStore:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_agent_insight_store_response
 
-            return capo_bedrock_agentcore_control.types.update_agent_insight_store_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_agent_insight_store_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateAgentInsightStore", redact_output=_redact_output),
         )
@@ -414,7 +414,7 @@ class AsyncAgentInsightStore:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAgentInsightStores")
         )
         input_: capo_bedrock_agentcore_control.types.list_agent_insight_stores_request.ListAgentInsightStoresRequest = {}

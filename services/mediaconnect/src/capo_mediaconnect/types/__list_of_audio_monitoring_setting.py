@@ -11,18 +11,18 @@ __listOfAudioMonitoringSetting: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfAudioMonitoringSetting) -> list:
+def _serialize_json(value: __listOfAudioMonitoringSetting) -> list:
     import capo_mediaconnect.types.audio_monitoring_setting
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediaconnect.types.audio_monitoring_setting.serialize_json(item)
+            capo_mediaconnect.types.audio_monitoring_setting._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> __listOfAudioMonitoringSetting:
+def _deserialize_json(data: list) -> __listOfAudioMonitoringSetting:
     import capo_mediaconnect.types.audio_monitoring_setting
 
     out: __listOfAudioMonitoringSetting = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> __listOfAudioMonitoringSetting:
         if item is None:
             continue
         out.append(
-            capo_mediaconnect.types.audio_monitoring_setting.deserialize_json(item)
+            capo_mediaconnect.types.audio_monitoring_setting._deserialize_json(item)
         )
     return out

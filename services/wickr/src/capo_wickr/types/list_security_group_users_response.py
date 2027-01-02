@@ -17,12 +17,12 @@ class ListSecurityGroupUsersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSecurityGroupUsersResponse:
+def _deserialize_json(data: dict) -> ListSecurityGroupUsersResponse:
     out: ListSecurityGroupUsersResponse = {}  # type: ignore[typeddict-item]
     if data.get("users") is not None:
         import capo_wickr.types.users
 
-        out["users"] = capo_wickr.types.users.deserialize_json(data["users"])
+        out["users"] = capo_wickr.types.users._deserialize_json(data["users"])
     else:
         out["users"] = []
     if data.get("nextToken") is not None:
@@ -30,10 +30,10 @@ def deserialize_json(data: dict) -> ListSecurityGroupUsersResponse:
     return out
 
 
-def redact_sensitive(value: ListSecurityGroupUsersResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListSecurityGroupUsersResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "users" in value:
         import capo_wickr.types.users
 
-        out["users"] = capo_wickr.types.users.redact_sensitive(value["users"])
+        out["users"] = capo_wickr.types.users._redact_sensitive(value["users"])
     return out

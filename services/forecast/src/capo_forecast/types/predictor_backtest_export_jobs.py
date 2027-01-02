@@ -11,7 +11,7 @@ PredictorBacktestExportJobs: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PredictorBacktestExportJobs:
+def _deserialize_aws_json_1_1(data: list) -> PredictorBacktestExportJobs:
     import capo_forecast.types.predictor_backtest_export_job_summary
 
     out: PredictorBacktestExportJobs = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> PredictorBacktestExportJobs:
         if item is None:
             continue
         out.append(
-            capo_forecast.types.predictor_backtest_export_job_summary.deserialize_aws_json_1_1(
+            capo_forecast.types.predictor_backtest_export_job_summary._deserialize_aws_json_1_1(
                 item
             )
         )

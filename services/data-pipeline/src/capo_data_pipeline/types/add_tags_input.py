@@ -17,12 +17,12 @@ class AddTagsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddTagsInput) -> dict:
+def _serialize_aws_json_1_1(value: AddTagsInput) -> dict:
     out: dict = {}
     out["pipelineId"] = value["pipeline_id"]
     import capo_data_pipeline.types.tag_list
 
-    out["tags"] = capo_data_pipeline.types.tag_list.serialize_aws_json_1_1(
+    out["tags"] = capo_data_pipeline.types.tag_list._serialize_aws_json_1_1(
         value["tags"]
     )
     return out

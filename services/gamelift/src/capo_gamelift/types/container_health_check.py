@@ -36,13 +36,13 @@ class ContainerHealthCheck(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerHealthCheck) -> dict:
+def _serialize_aws_json_1_1(value: ContainerHealthCheck) -> dict:
     out: dict = {}
     if "command" in value:
         import capo_gamelift.types.container_command_string_list
 
         out["Command"] = (
-            capo_gamelift.types.container_command_string_list.serialize_aws_json_1_1(
+            capo_gamelift.types.container_command_string_list._serialize_aws_json_1_1(
                 value["command"]
             )
         )
@@ -57,13 +57,13 @@ def serialize_aws_json_1_1(value: ContainerHealthCheck) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ContainerHealthCheck:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerHealthCheck:
     out: ContainerHealthCheck = {}  # type: ignore[typeddict-item]
     if data.get("Command") is not None:
         import capo_gamelift.types.container_command_string_list
 
         out["command"] = (
-            capo_gamelift.types.container_command_string_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.container_command_string_list._deserialize_aws_json_1_1(
                 data["Command"]
             )
         )
@@ -79,13 +79,13 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerHealthCheck:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ContainerHealthCheck) -> dict:
+def _serialize_cbor(value: ContainerHealthCheck) -> dict:
     out: dict = {}
     if "command" in value:
         import capo_gamelift.types.container_command_string_list
 
         out["Command"] = (
-            capo_gamelift.types.container_command_string_list.serialize_cbor(
+            capo_gamelift.types.container_command_string_list._serialize_cbor(
                 value["command"]
             )
         )
@@ -100,13 +100,13 @@ def serialize_cbor(value: ContainerHealthCheck) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ContainerHealthCheck:
+def _deserialize_cbor(data: dict) -> ContainerHealthCheck:
     out: ContainerHealthCheck = {}  # type: ignore[typeddict-item]
     if data.get("Command") is not None:
         import capo_gamelift.types.container_command_string_list
 
         out["command"] = (
-            capo_gamelift.types.container_command_string_list.deserialize_cbor(
+            capo_gamelift.types.container_command_string_list._deserialize_cbor(
                 data["Command"]
             )
         )

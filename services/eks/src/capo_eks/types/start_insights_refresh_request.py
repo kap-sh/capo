@@ -14,6 +14,6 @@ class StartInsightsRefreshRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartInsightsRefreshRequest) -> dict:
+def _serialize_json(value: StartInsightsRefreshRequest) -> dict:
     out: dict = {}
     return out

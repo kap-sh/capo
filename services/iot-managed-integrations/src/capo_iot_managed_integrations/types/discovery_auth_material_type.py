@@ -6,5 +6,5 @@ DiscoveryAuthMaterialType: TypeAlias = Literal["ZWAVE_INSTALL_CODE",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DiscoveryAuthMaterialType) -> str:
+def _serialize_json(value: DiscoveryAuthMaterialType) -> str:
     return value

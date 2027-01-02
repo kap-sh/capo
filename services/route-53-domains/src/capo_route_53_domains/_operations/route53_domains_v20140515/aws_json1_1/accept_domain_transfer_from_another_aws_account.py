@@ -35,19 +35,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "DomainLimitExceeded":
-            raise capo_route_53_domains.errors.domain_limit_exceeded.DomainLimitExceeded.from_aws_json_1_1(
+            raise capo_route_53_domains.errors.domain_limit_exceeded.DomainLimitExceeded._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInput":
-            raise capo_route_53_domains.errors.invalid_input.InvalidInput.from_aws_json_1_1(
+            raise capo_route_53_domains.errors.invalid_input.InvalidInput._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationLimitExceeded":
-            raise capo_route_53_domains.errors.operation_limit_exceeded.OperationLimitExceeded.from_aws_json_1_1(
+            raise capo_route_53_domains.errors.operation_limit_exceeded.OperationLimitExceeded._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedTLD":
-            raise capo_route_53_domains.errors.unsupported_tld.UnsupportedTLD.from_aws_json_1_1(
+            raise capo_route_53_domains.errors.unsupported_tld.UnsupportedTLD._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -57,7 +57,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_route_53_domains.types.accept_domain_transfer_from_another_aws_account_response.AcceptDomainTransferFromAnotherAwsAccountResponse:
-    out: capo_route_53_domains.types.accept_domain_transfer_from_another_aws_account_response.AcceptDomainTransferFromAnotherAwsAccountResponse = capo_route_53_domains.types.accept_domain_transfer_from_another_aws_account_response.deserialize_aws_json_1_1(
+    out: capo_route_53_domains.types.accept_domain_transfer_from_another_aws_account_response.AcceptDomainTransferFromAnotherAwsAccountResponse = capo_route_53_domains.types.accept_domain_transfer_from_another_aws_account_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -66,7 +66,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53_domains.types.accept_domain_transfer_from_another_aws_account_response.AcceptDomainTransferFromAnotherAwsAccountResponse:
-    out: capo_route_53_domains.types.accept_domain_transfer_from_another_aws_account_response.AcceptDomainTransferFromAnotherAwsAccountResponse = capo_route_53_domains.types.accept_domain_transfer_from_another_aws_account_response.deserialize_aws_json_1_1(
+    out: capo_route_53_domains.types.accept_domain_transfer_from_another_aws_account_response.AcceptDomainTransferFromAnotherAwsAccountResponse = capo_route_53_domains.types.accept_domain_transfer_from_another_aws_account_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -119,7 +119,7 @@ def build_request(
         "Route53Domains_v20140515.AcceptDomainTransferFromAnotherAwsAccount"
     )
     body: bytes | None = json.dumps(
-        capo_route_53_domains.types.accept_domain_transfer_from_another_aws_account_request.serialize_aws_json_1_1(
+        capo_route_53_domains.types.accept_domain_transfer_from_another_aws_account_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

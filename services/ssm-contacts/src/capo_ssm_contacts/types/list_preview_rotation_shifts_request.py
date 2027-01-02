@@ -38,31 +38,31 @@ class ListPreviewRotationShiftsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPreviewRotationShiftsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListPreviewRotationShiftsRequest) -> dict:
     out: dict = {}
     if "rotation_start_time" in value:
         import capo_ssm_contacts.types.date_time
 
         out["RotationStartTime"] = (
-            capo_ssm_contacts.types.date_time.serialize_aws_json_1_1(
+            capo_ssm_contacts.types.date_time._serialize_aws_json_1_1(
                 value["rotation_start_time"]
             )
         )
     if "start_time" in value:
         import capo_ssm_contacts.types.date_time
 
-        out["StartTime"] = capo_ssm_contacts.types.date_time.serialize_aws_json_1_1(
+        out["StartTime"] = capo_ssm_contacts.types.date_time._serialize_aws_json_1_1(
             value["start_time"]
         )
     import capo_ssm_contacts.types.date_time
 
-    out["EndTime"] = capo_ssm_contacts.types.date_time.serialize_aws_json_1_1(
+    out["EndTime"] = capo_ssm_contacts.types.date_time._serialize_aws_json_1_1(
         value["end_time"]
     )
     import capo_ssm_contacts.types.rotation_preview_member_list
 
     out["Members"] = (
-        capo_ssm_contacts.types.rotation_preview_member_list.serialize_aws_json_1_1(
+        capo_ssm_contacts.types.rotation_preview_member_list._serialize_aws_json_1_1(
             value["members"]
         )
     )
@@ -70,15 +70,17 @@ def serialize_aws_json_1_1(value: ListPreviewRotationShiftsRequest) -> dict:
     import capo_ssm_contacts.types.recurrence_settings
 
     out["Recurrence"] = (
-        capo_ssm_contacts.types.recurrence_settings.serialize_aws_json_1_1(
+        capo_ssm_contacts.types.recurrence_settings._serialize_aws_json_1_1(
             value["recurrence"]
         )
     )
     if "overrides" in value:
         import capo_ssm_contacts.types.override_list
 
-        out["Overrides"] = capo_ssm_contacts.types.override_list.serialize_aws_json_1_1(
-            value["overrides"]
+        out["Overrides"] = (
+            capo_ssm_contacts.types.override_list._serialize_aws_json_1_1(
+                value["overrides"]
+            )
         )
     if "next_token" in value:
         out["NextToken"] = value["next_token"]

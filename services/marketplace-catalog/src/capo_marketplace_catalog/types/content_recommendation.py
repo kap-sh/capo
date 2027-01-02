@@ -27,13 +27,13 @@ class ContentRecommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContentRecommendation:
+def _deserialize_json(data: dict) -> ContentRecommendation:
     out: ContentRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_marketplace_catalog.types.content_recommendation_status
 
         out["status"] = (
-            capo_marketplace_catalog.types.content_recommendation_status.deserialize_json(
+            capo_marketplace_catalog.types.content_recommendation_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> ContentRecommendation:
         import capo_marketplace_catalog.types.content_alternatives
 
         out["alternatives"] = (
-            capo_marketplace_catalog.types.content_alternatives.deserialize_json(
+            capo_marketplace_catalog.types.content_alternatives._deserialize_json(
                 data["Alternatives"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> ContentRecommendation:
         import capo_marketplace_catalog.types.follow_up_question_list
 
         out["follow_up_questions"] = (
-            capo_marketplace_catalog.types.follow_up_question_list.deserialize_json(
+            capo_marketplace_catalog.types.follow_up_question_list._deserialize_json(
                 data["FollowUpQuestions"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> ContentRecommendation:
     if data.get("Findings") is not None:
         import capo_marketplace_catalog.types.finding_list
 
-        out["findings"] = capo_marketplace_catalog.types.finding_list.deserialize_json(
+        out["findings"] = capo_marketplace_catalog.types.finding_list._deserialize_json(
             data["Findings"]
         )
     else:

@@ -11,9 +11,9 @@ X12GS05TimeFormat: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: X12GS05TimeFormat) -> str:
+def _serialize_aws_json_1_0(value: X12GS05TimeFormat) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> X12GS05TimeFormat:
+def _deserialize_aws_json_1_0(data: str) -> X12GS05TimeFormat:
     return cast(X12GS05TimeFormat, data)

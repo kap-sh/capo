@@ -121,7 +121,7 @@ class AsyncKinesisVideoMediaClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncKinesisVideoMediaClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -210,11 +210,11 @@ class AsyncKinesisVideoMediaClient:
         ) -> dict[str, Any]:
             import capo_kinesis_video_media.types.get_media_output
 
-            return capo_kinesis_video_media.types.get_media_output.redact_sensitive(
+            return capo_kinesis_video_media.types.get_media_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMedia", redact_output=_redact_output)
         )
         input_: capo_kinesis_video_media.types.get_media_input.GetMediaInput = {

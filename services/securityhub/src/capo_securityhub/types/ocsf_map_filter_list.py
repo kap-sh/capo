@@ -11,21 +11,21 @@ OcsfMapFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OcsfMapFilterList) -> list:
+def _serialize_json(value: OcsfMapFilterList) -> list:
     import capo_securityhub.types.ocsf_map_filter
 
     out: list = []
     for item in value:
-        out.append(capo_securityhub.types.ocsf_map_filter.serialize_json(item))
+        out.append(capo_securityhub.types.ocsf_map_filter._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> OcsfMapFilterList:
+def _deserialize_json(data: list) -> OcsfMapFilterList:
     import capo_securityhub.types.ocsf_map_filter
 
     out: OcsfMapFilterList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.ocsf_map_filter.deserialize_json(item))
+        out.append(capo_securityhub.types.ocsf_map_filter._deserialize_json(item))
     return out

@@ -14,7 +14,7 @@ class AlternateSoftwareMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AlternateSoftwareMetadata:
+def _deserialize_json(data: dict) -> AlternateSoftwareMetadata:
     out: AlternateSoftwareMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Version") is not None:
         out["version"] = data["Version"]

@@ -16,12 +16,12 @@ class ListRuntimeVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRuntimeVersionsResponse:
+def _deserialize_json(data: dict) -> ListRuntimeVersionsResponse:
     out: ListRuntimeVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_lambda_core.types.runtime_version_list
 
-        out["items"] = capo_lambda_core.types.runtime_version_list.deserialize_json(
+        out["items"] = capo_lambda_core.types.runtime_version_list._deserialize_json(
             data["Items"]
         )
     else:

@@ -123,7 +123,7 @@ class AsyncSageMakerRuntimeHTTP2Client:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncSageMakerRuntimeHTTP2ClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -211,7 +211,7 @@ class AsyncSageMakerRuntimeHTTP2Client:
         ) -> dict[str, Any]:
             import capo_sagemaker_runtime_http2.types.invoke_endpoint_with_bidirectional_stream_input
 
-            return capo_sagemaker_runtime_http2.types.invoke_endpoint_with_bidirectional_stream_input.redact_sensitive(
+            return capo_sagemaker_runtime_http2.types.invoke_endpoint_with_bidirectional_stream_input._redact_sensitive(
                 input_
             )
 
@@ -220,11 +220,11 @@ class AsyncSageMakerRuntimeHTTP2Client:
         ) -> dict[str, Any]:
             import capo_sagemaker_runtime_http2.types.invoke_endpoint_with_bidirectional_stream_output
 
-            return capo_sagemaker_runtime_http2.types.invoke_endpoint_with_bidirectional_stream_output.redact_sensitive(
+            return capo_sagemaker_runtime_http2.types.invoke_endpoint_with_bidirectional_stream_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeEndpointWithBidirectionalStream",

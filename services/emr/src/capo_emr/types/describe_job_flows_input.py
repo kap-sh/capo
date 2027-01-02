@@ -24,31 +24,31 @@ class DescribeJobFlowsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeJobFlowsInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeJobFlowsInput) -> dict:
     out: dict = {}
     if "created_after" in value:
         import capo_emr.types.date
 
-        out["CreatedAfter"] = capo_emr.types.date.serialize_aws_json_1_1(
+        out["CreatedAfter"] = capo_emr.types.date._serialize_aws_json_1_1(
             value["created_after"]
         )
     if "created_before" in value:
         import capo_emr.types.date
 
-        out["CreatedBefore"] = capo_emr.types.date.serialize_aws_json_1_1(
+        out["CreatedBefore"] = capo_emr.types.date._serialize_aws_json_1_1(
             value["created_before"]
         )
     if "job_flow_ids" in value:
         import capo_emr.types.xml_string_list
 
-        out["JobFlowIds"] = capo_emr.types.xml_string_list.serialize_aws_json_1_1(
+        out["JobFlowIds"] = capo_emr.types.xml_string_list._serialize_aws_json_1_1(
             value["job_flow_ids"]
         )
     if "job_flow_states" in value:
         import capo_emr.types.job_flow_execution_state_list
 
         out["JobFlowStates"] = (
-            capo_emr.types.job_flow_execution_state_list.serialize_aws_json_1_1(
+            capo_emr.types.job_flow_execution_state_list._serialize_aws_json_1_1(
                 value["job_flow_states"]
             )
         )

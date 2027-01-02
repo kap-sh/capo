@@ -11,9 +11,9 @@ PlaybackRestrictionPolicyAllowedOriginList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlaybackRestrictionPolicyAllowedOriginList) -> list:
+def _serialize_json(value: PlaybackRestrictionPolicyAllowedOriginList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> PlaybackRestrictionPolicyAllowedOriginList:
+def _deserialize_json(data: list) -> PlaybackRestrictionPolicyAllowedOriginList:
     return [item for item in data if item is not None]

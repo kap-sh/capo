@@ -22,7 +22,7 @@ class ModifyAvailabilityZoneGroupRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyAvailabilityZoneGroupRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -31,7 +31,7 @@ def serialize_ec2_query(
     if "opt_in_status" in value:
         import capo_ec2.types.modify_availability_zone_opt_in_status
 
-        capo_ec2.types.modify_availability_zone_opt_in_status.serialize_ec2_query(
+        capo_ec2.types.modify_availability_zone_opt_in_status._serialize_ec2_query(
             value["opt_in_status"], pairs, f"{key_prefix}OptInStatus"
         )
     if "dry_run" in value:

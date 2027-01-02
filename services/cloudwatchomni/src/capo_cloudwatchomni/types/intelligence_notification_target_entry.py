@@ -23,14 +23,14 @@ class IntelligenceNotificationTargetEntry(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IntelligenceNotificationTargetEntry) -> dict:
+def _serialize_cbor(value: IntelligenceNotificationTargetEntry) -> dict:
     out: dict = {}
     if "target_id" in value:
         out["targetId"] = value["target_id"]
     import capo_cloudwatchomni.types.intelligence_notification_target
 
     out["target"] = (
-        capo_cloudwatchomni.types.intelligence_notification_target.serialize_cbor(
+        capo_cloudwatchomni.types.intelligence_notification_target._serialize_cbor(
             value["target"]
         )
     )
@@ -38,14 +38,14 @@ def serialize_cbor(value: IntelligenceNotificationTargetEntry) -> dict:
         import capo_cloudwatchomni.types.intelligence_notification_filter
 
         out["filter"] = (
-            capo_cloudwatchomni.types.intelligence_notification_filter.serialize_cbor(
+            capo_cloudwatchomni.types.intelligence_notification_filter._serialize_cbor(
                 value["filter"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> IntelligenceNotificationTargetEntry:
+def _deserialize_cbor(data: dict) -> IntelligenceNotificationTargetEntry:
     out: IntelligenceNotificationTargetEntry = {}  # type: ignore[typeddict-item]
     if data.get("targetId") is not None:
         out["target_id"] = data["targetId"]
@@ -53,7 +53,7 @@ def deserialize_cbor(data: dict) -> IntelligenceNotificationTargetEntry:
         import capo_cloudwatchomni.types.intelligence_notification_target
 
         out["target"] = (
-            capo_cloudwatchomni.types.intelligence_notification_target.deserialize_cbor(
+            capo_cloudwatchomni.types.intelligence_notification_target._deserialize_cbor(
                 data["target"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_cbor(data: dict) -> IntelligenceNotificationTargetEntry:
         import capo_cloudwatchomni.types.intelligence_notification_filter
 
         out["filter"] = (
-            capo_cloudwatchomni.types.intelligence_notification_filter.deserialize_cbor(
+            capo_cloudwatchomni.types.intelligence_notification_filter._deserialize_cbor(
                 data["filter"]
             )
         )

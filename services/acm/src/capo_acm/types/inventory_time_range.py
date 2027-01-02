@@ -16,18 +16,18 @@ class InventoryTimeRange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryTimeRange) -> dict:
+def _serialize_aws_json_1_1(value: InventoryTimeRange) -> dict:
     out: dict = {}
     if "after" in value:
         import capo_acm.types._prelude.timestamp
 
-        out["After"] = capo_acm.types._prelude.timestamp.serialize_aws_json_1_1(
+        out["After"] = capo_acm.types._prelude.timestamp._serialize_aws_json_1_1(
             value["after"]
         )
     if "before" in value:
         import capo_acm.types._prelude.timestamp
 
-        out["Before"] = capo_acm.types._prelude.timestamp.serialize_aws_json_1_1(
+        out["Before"] = capo_acm.types._prelude.timestamp._serialize_aws_json_1_1(
             value["before"]
         )
     return out

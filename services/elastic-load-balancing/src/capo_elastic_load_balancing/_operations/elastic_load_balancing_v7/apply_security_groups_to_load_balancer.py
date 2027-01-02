@@ -40,15 +40,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "LoadBalancerNotFound":
-            raise capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException.from_query(
+            raise capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "InvalidConfigurationRequest":
-            raise capo_elastic_load_balancing.errors.invalid_configuration_request_exception.InvalidConfigurationRequestException.from_query(
+            raise capo_elastic_load_balancing.errors.invalid_configuration_request_exception.InvalidConfigurationRequestException._from_query(
                 error_el, message, response=response
             )
         case "InvalidSecurityGroup":
-            raise capo_elastic_load_balancing.errors.invalid_security_group_exception.InvalidSecurityGroupException.from_query(
+            raise capo_elastic_load_balancing.errors.invalid_security_group_exception.InvalidSecurityGroupException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -60,7 +60,7 @@ def handle_response(
 ) -> capo_elastic_load_balancing.types.apply_security_groups_to_load_balancer_output.ApplySecurityGroupsToLoadBalancerOutput:
     root = fromstring(response.read())
     result = root.find("ApplySecurityGroupsToLoadBalancerResult")
-    out: capo_elastic_load_balancing.types.apply_security_groups_to_load_balancer_output.ApplySecurityGroupsToLoadBalancerOutput = capo_elastic_load_balancing.types.apply_security_groups_to_load_balancer_output.deserialize_query(
+    out: capo_elastic_load_balancing.types.apply_security_groups_to_load_balancer_output.ApplySecurityGroupsToLoadBalancerOutput = capo_elastic_load_balancing.types.apply_security_groups_to_load_balancer_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -71,7 +71,7 @@ async def async_handle_response(
 ) -> capo_elastic_load_balancing.types.apply_security_groups_to_load_balancer_output.ApplySecurityGroupsToLoadBalancerOutput:
     root = fromstring(await response.aread())
     result = root.find("ApplySecurityGroupsToLoadBalancerResult")
-    out: capo_elastic_load_balancing.types.apply_security_groups_to_load_balancer_output.ApplySecurityGroupsToLoadBalancerOutput = capo_elastic_load_balancing.types.apply_security_groups_to_load_balancer_output.deserialize_query(
+    out: capo_elastic_load_balancing.types.apply_security_groups_to_load_balancer_output.ApplySecurityGroupsToLoadBalancerOutput = capo_elastic_load_balancing.types.apply_security_groups_to_load_balancer_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -125,7 +125,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ApplySecurityGroupsToLoadBalancer"))
     pairs.append(("Version", "2012-06-01"))
-    capo_elastic_load_balancing.types.apply_security_groups_to_load_balancer_input.serialize_query(
+    capo_elastic_load_balancing.types.apply_security_groups_to_load_balancer_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

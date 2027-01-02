@@ -11,7 +11,7 @@ ProvisionedCapacityList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProvisionedCapacityList:
+def _deserialize_json(data: list) -> ProvisionedCapacityList:
     import capo_glacier.types.provisioned_capacity_description
 
     out: ProvisionedCapacityList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ProvisionedCapacityList:
         if item is None:
             continue
         out.append(
-            capo_glacier.types.provisioned_capacity_description.deserialize_json(item)
+            capo_glacier.types.provisioned_capacity_description._deserialize_json(item)
         )
     return out

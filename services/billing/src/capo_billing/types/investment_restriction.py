@@ -16,12 +16,12 @@ class InvestmentRestriction(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InvestmentRestriction:
+def _deserialize_aws_json_1_0(data: dict) -> InvestmentRestriction:
     out: InvestmentRestriction = {}  # type: ignore[typeddict-item]
     if data.get("amount") is not None:
         import capo_billing.types.amount
 
-        out["amount"] = capo_billing.types.amount.deserialize_aws_json_1_0(
+        out["amount"] = capo_billing.types.amount._deserialize_aws_json_1_0(
             data["amount"]
         )
     else:

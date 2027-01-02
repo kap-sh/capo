@@ -30,7 +30,7 @@ class ListGatewayRoutesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListGatewayRoutesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListGatewayRoutesRequest) -> dict:
     out: dict = {}
     if "gateway" in value:
         out["gateway"] = value["gateway"]
@@ -43,8 +43,10 @@ def serialize_aws_json_1_1(value: ListGatewayRoutesRequest) -> dict:
     if "status" in value:
         import capo_ecs.types.gateway_route_status_list
 
-        out["status"] = capo_ecs.types.gateway_route_status_list.serialize_aws_json_1_1(
-            value["status"]
+        out["status"] = (
+            capo_ecs.types.gateway_route_status_list._serialize_aws_json_1_1(
+                value["status"]
+            )
         )
     if "max_results" in value:
         out["maxResults"] = value["max_results"]

@@ -33,14 +33,14 @@ class PacketHeaderStatement(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PacketHeaderStatement:
+def _deserialize_ec2_query(el: Element) -> PacketHeaderStatement:
     out: PacketHeaderStatement = {}  # type: ignore[typeddict-item]
     child_source_addresses = el.find("sourceAddressSet")
     if child_source_addresses is not None:
         import capo_ec2.types.value_string_list
 
         out["source_addresses"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
                 child_source_addresses
             )
         )
@@ -49,7 +49,7 @@ def deserialize_ec2_query(el: Element) -> PacketHeaderStatement:
         import capo_ec2.types.value_string_list
 
         out["destination_addresses"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
                 child_destination_addresses
             )
         )
@@ -57,7 +57,7 @@ def deserialize_ec2_query(el: Element) -> PacketHeaderStatement:
     if child_source_ports is not None:
         import capo_ec2.types.value_string_list
 
-        out["source_ports"] = capo_ec2.types.value_string_list.deserialize_ec2_query(
+        out["source_ports"] = capo_ec2.types.value_string_list._deserialize_ec2_query(
             child_source_ports
         )
     child_destination_ports = el.find("destinationPortSet")
@@ -65,7 +65,7 @@ def deserialize_ec2_query(el: Element) -> PacketHeaderStatement:
         import capo_ec2.types.value_string_list
 
         out["destination_ports"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
                 child_destination_ports
             )
         )
@@ -74,7 +74,7 @@ def deserialize_ec2_query(el: Element) -> PacketHeaderStatement:
         import capo_ec2.types.value_string_list
 
         out["source_prefix_lists"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
                 child_source_prefix_lists
             )
         )
@@ -83,7 +83,7 @@ def deserialize_ec2_query(el: Element) -> PacketHeaderStatement:
         import capo_ec2.types.value_string_list
 
         out["destination_prefix_lists"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
                 child_destination_prefix_lists
             )
         )
@@ -91,7 +91,7 @@ def deserialize_ec2_query(el: Element) -> PacketHeaderStatement:
     if child_protocols is not None:
         import capo_ec2.types.protocol_list
 
-        out["protocols"] = capo_ec2.types.protocol_list.deserialize_ec2_query(
+        out["protocols"] = capo_ec2.types.protocol_list._deserialize_ec2_query(
             child_protocols
         )
     return out

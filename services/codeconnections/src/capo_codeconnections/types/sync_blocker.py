@@ -38,7 +38,7 @@ class SyncBlocker(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SyncBlocker:
+def _deserialize_aws_json_1_0(data: dict) -> SyncBlocker:
     out: SyncBlocker = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> SyncBlocker:
     if data.get("Type") is not None:
         import capo_codeconnections.types.blocker_type
 
-        out["type"] = capo_codeconnections.types.blocker_type.deserialize_aws_json_1_0(
+        out["type"] = capo_codeconnections.types.blocker_type._deserialize_aws_json_1_0(
             data["Type"]
         )
     else:
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_0(data: dict) -> SyncBlocker:
         import capo_codeconnections.types.blocker_status
 
         out["status"] = (
-            capo_codeconnections.types.blocker_status.deserialize_aws_json_1_0(
+            capo_codeconnections.types.blocker_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_0(data: dict) -> SyncBlocker:
         import capo_codeconnections.types.timestamp
 
         out["created_at"] = (
-            capo_codeconnections.types.timestamp.deserialize_aws_json_1_0(
+            capo_codeconnections.types.timestamp._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_0(data: dict) -> SyncBlocker:
         import capo_codeconnections.types.sync_blocker_context_list
 
         out["contexts"] = (
-            capo_codeconnections.types.sync_blocker_context_list.deserialize_aws_json_1_0(
+            capo_codeconnections.types.sync_blocker_context_list._deserialize_aws_json_1_0(
                 data["Contexts"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_0(data: dict) -> SyncBlocker:
         import capo_codeconnections.types.timestamp
 
         out["resolved_at"] = (
-            capo_codeconnections.types.timestamp.deserialize_aws_json_1_0(
+            capo_codeconnections.types.timestamp._deserialize_aws_json_1_0(
                 data["ResolvedAt"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_0(data: dict) -> SyncBlocker:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SyncBlocker:
+def _deserialize_cbor(data: dict) -> SyncBlocker:
     out: SyncBlocker = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -117,7 +117,7 @@ def deserialize_cbor(data: dict) -> SyncBlocker:
     if data.get("Type") is not None:
         import capo_codeconnections.types.blocker_type
 
-        out["type"] = capo_codeconnections.types.blocker_type.deserialize_cbor(
+        out["type"] = capo_codeconnections.types.blocker_type._deserialize_cbor(
             data["Type"]
         )
     else:
@@ -129,7 +129,7 @@ def deserialize_cbor(data: dict) -> SyncBlocker:
     if data.get("Status") is not None:
         import capo_codeconnections.types.blocker_status
 
-        out["status"] = capo_codeconnections.types.blocker_status.deserialize_cbor(
+        out["status"] = capo_codeconnections.types.blocker_status._deserialize_cbor(
             data["Status"]
         )
     else:
@@ -145,7 +145,7 @@ def deserialize_cbor(data: dict) -> SyncBlocker:
     if data.get("CreatedAt") is not None:
         import capo_codeconnections.types.timestamp
 
-        out["created_at"] = capo_codeconnections.types.timestamp.deserialize_cbor(
+        out["created_at"] = capo_codeconnections.types.timestamp._deserialize_cbor(
             data["CreatedAt"]
         )
     else:
@@ -156,7 +156,7 @@ def deserialize_cbor(data: dict) -> SyncBlocker:
         import capo_codeconnections.types.sync_blocker_context_list
 
         out["contexts"] = (
-            capo_codeconnections.types.sync_blocker_context_list.deserialize_cbor(
+            capo_codeconnections.types.sync_blocker_context_list._deserialize_cbor(
                 data["Contexts"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_cbor(data: dict) -> SyncBlocker:
     if data.get("ResolvedAt") is not None:
         import capo_codeconnections.types.timestamp
 
-        out["resolved_at"] = capo_codeconnections.types.timestamp.deserialize_cbor(
+        out["resolved_at"] = capo_codeconnections.types.timestamp._deserialize_cbor(
             data["ResolvedAt"]
         )
     return out

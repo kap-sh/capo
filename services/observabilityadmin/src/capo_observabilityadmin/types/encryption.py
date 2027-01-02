@@ -17,11 +17,11 @@ class Encryption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Encryption) -> dict:
+def _serialize_json(value: Encryption) -> dict:
     out: dict = {}
     import capo_observabilityadmin.types.sse_algorithm
 
-    out["SseAlgorithm"] = capo_observabilityadmin.types.sse_algorithm.serialize_json(
+    out["SseAlgorithm"] = capo_observabilityadmin.types.sse_algorithm._serialize_json(
         value["sse_algorithm"]
     )
     if "kms_key_arn" in value:
@@ -29,13 +29,13 @@ def serialize_json(value: Encryption) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Encryption:
+def _deserialize_json(data: dict) -> Encryption:
     out: Encryption = {}  # type: ignore[typeddict-item]
     if data.get("SseAlgorithm") is not None:
         import capo_observabilityadmin.types.sse_algorithm
 
         out["sse_algorithm"] = (
-            capo_observabilityadmin.types.sse_algorithm.deserialize_json(
+            capo_observabilityadmin.types.sse_algorithm._deserialize_json(
                 data["SseAlgorithm"]
             )
         )

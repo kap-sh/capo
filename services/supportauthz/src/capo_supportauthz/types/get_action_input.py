@@ -14,6 +14,6 @@ class GetActionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetActionInput) -> dict:
+def _serialize_json(value: GetActionInput) -> dict:
     out: dict = {}
     return out

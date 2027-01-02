@@ -27,7 +27,7 @@ class UpdateDeviceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDeviceRequest) -> dict:
+def _serialize_json(value: UpdateDeviceRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -37,14 +37,14 @@ def serialize_json(value: UpdateDeviceRequest) -> dict:
         import capo_workspaces_thin_client.types.software_set_update_schedule
 
         out["softwareSetUpdateSchedule"] = (
-            capo_workspaces_thin_client.types.software_set_update_schedule.serialize_json(
+            capo_workspaces_thin_client.types.software_set_update_schedule._serialize_json(
                 value["software_set_update_schedule"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateDeviceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateDeviceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

@@ -21,7 +21,7 @@ class StorageConfigurationOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StorageConfigurationOutput:
+def _deserialize_cbor(data: dict) -> StorageConfigurationOutput:
     out: StorageConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("RetentionPeriodInDays") is not None:
         out["retention_period_in_days"] = data["RetentionPeriodInDays"]
@@ -29,7 +29,7 @@ def deserialize_cbor(data: dict) -> StorageConfigurationOutput:
         import capo_eventbridgev2.types.timestamp
 
         out["retention_window_start_time"] = (
-            capo_eventbridgev2.types.timestamp.deserialize_cbor(
+            capo_eventbridgev2.types.timestamp._deserialize_cbor(
                 data["RetentionWindowStartTime"]
             )
         )

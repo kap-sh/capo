@@ -22,13 +22,13 @@ class DescribeDirectoryConfigsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDirectoryConfigsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeDirectoryConfigsRequest) -> dict:
     out: dict = {}
     if "directory_names" in value:
         import capo_appstream.types.directory_name_list
 
         out["DirectoryNames"] = (
-            capo_appstream.types.directory_name_list.serialize_aws_json_1_1(
+            capo_appstream.types.directory_name_list._serialize_aws_json_1_1(
                 value["directory_names"]
             )
         )
@@ -40,13 +40,15 @@ def serialize_aws_json_1_1(value: DescribeDirectoryConfigsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeDirectoryConfigsRequest) -> dict:
+def _serialize_cbor(value: DescribeDirectoryConfigsRequest) -> dict:
     out: dict = {}
     if "directory_names" in value:
         import capo_appstream.types.directory_name_list
 
-        out["DirectoryNames"] = capo_appstream.types.directory_name_list.serialize_cbor(
-            value["directory_names"]
+        out["DirectoryNames"] = (
+            capo_appstream.types.directory_name_list._serialize_cbor(
+                value["directory_names"]
+            )
         )
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]

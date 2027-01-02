@@ -19,13 +19,13 @@ class ListImportsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListImportsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListImportsOutput:
     out: ListImportsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ImportSummaryList") is not None:
         import capo_dynamodb.types.import_summary_list
 
         out["import_summary_list"] = (
-            capo_dynamodb.types.import_summary_list.deserialize_aws_json_1_0(
+            capo_dynamodb.types.import_summary_list._deserialize_aws_json_1_0(
                 data["ImportSummaryList"]
             )
         )

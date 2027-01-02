@@ -18,7 +18,7 @@ class AddBridgeSourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AddBridgeSourcesResponse:
+def _deserialize_json(data: dict) -> AddBridgeSourcesResponse:
     out: AddBridgeSourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("bridgeArn") is not None:
         out["bridge_arn"] = data["bridgeArn"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> AddBridgeSourcesResponse:
         import capo_mediaconnect.types.__list_of_bridge_source
 
         out["sources"] = (
-            capo_mediaconnect.types.__list_of_bridge_source.deserialize_json(
+            capo_mediaconnect.types.__list_of_bridge_source._deserialize_json(
                 data["sources"]
             )
         )

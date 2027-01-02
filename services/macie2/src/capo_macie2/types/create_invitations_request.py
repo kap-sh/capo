@@ -20,12 +20,12 @@ class CreateInvitationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateInvitationsRequest) -> dict:
+def _serialize_json(value: CreateInvitationsRequest) -> dict:
     out: dict = {}
     if "account_ids" in value:
         import capo_macie2.types.__list_of__string
 
-        out["accountIds"] = capo_macie2.types.__list_of__string.serialize_json(
+        out["accountIds"] = capo_macie2.types.__list_of__string._serialize_json(
             value["account_ids"]
         )
     if "disable_email_notification" in value:

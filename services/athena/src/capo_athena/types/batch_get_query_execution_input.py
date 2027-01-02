@@ -16,11 +16,13 @@ class BatchGetQueryExecutionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetQueryExecutionInput) -> dict:
+def _serialize_json(value: BatchGetQueryExecutionInput) -> dict:
     out: dict = {}
     import capo_athena.types.query_execution_id_list
 
-    out["QueryExecutionIds"] = capo_athena.types.query_execution_id_list.serialize_json(
-        value["query_execution_ids"]
+    out["QueryExecutionIds"] = (
+        capo_athena.types.query_execution_id_list._serialize_json(
+            value["query_execution_ids"]
+        )
     )
     return out

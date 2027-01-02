@@ -34,12 +34,12 @@ class LdapServerMetadataOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LdapServerMetadataOutput:
+def _deserialize_json(data: dict) -> LdapServerMetadataOutput:
     out: LdapServerMetadataOutput = {}  # type: ignore[typeddict-item]
     if data.get("hosts") is not None:
         import capo_mq.types.__list_of__string
 
-        out["hosts"] = capo_mq.types.__list_of__string.deserialize_json(data["hosts"])
+        out["hosts"] = capo_mq.types.__list_of__string._deserialize_json(data["hosts"])
     if data.get("roleBase") is not None:
         out["role_base"] = data["roleBase"]
     if data.get("roleName") is not None:

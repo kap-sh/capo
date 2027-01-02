@@ -35,6 +35,6 @@ class ListTimeSeriesDataPointsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTimeSeriesDataPointsInput) -> dict:
+def _serialize_json(value: ListTimeSeriesDataPointsInput) -> dict:
     out: dict = {}
     return out

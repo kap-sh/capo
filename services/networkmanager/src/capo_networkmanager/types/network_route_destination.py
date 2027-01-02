@@ -43,7 +43,7 @@ class NetworkRouteDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkRouteDestination:
+def _deserialize_json(data: dict) -> NetworkRouteDestination:
     out: NetworkRouteDestination = {}  # type: ignore[typeddict-item]
     if data.get("CoreNetworkAttachmentId") is not None:
         out["core_network_attachment_id"] = data["CoreNetworkAttachmentId"]

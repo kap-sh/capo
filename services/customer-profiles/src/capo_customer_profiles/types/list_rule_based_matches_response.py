@@ -17,12 +17,12 @@ class ListRuleBasedMatchesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRuleBasedMatchesResponse:
+def _deserialize_json(data: dict) -> ListRuleBasedMatchesResponse:
     out: ListRuleBasedMatchesResponse = {}  # type: ignore[typeddict-item]
     if data.get("MatchIds") is not None:
         import capo_customer_profiles.types.match_id_list
 
-        out["match_ids"] = capo_customer_profiles.types.match_id_list.deserialize_json(
+        out["match_ids"] = capo_customer_profiles.types.match_id_list._deserialize_json(
             data["MatchIds"]
         )
     if data.get("NextToken") is not None:

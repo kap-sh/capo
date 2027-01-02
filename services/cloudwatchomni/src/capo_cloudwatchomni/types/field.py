@@ -16,7 +16,7 @@ class Field(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Field:
+def _deserialize_cbor(data: dict) -> Field:
     out: Field = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -25,7 +25,7 @@ def deserialize_cbor(data: dict) -> Field:
     if data.get("children") is not None:
         import capo_cloudwatchomni.types.field_list
 
-        out["children"] = capo_cloudwatchomni.types.field_list.deserialize_cbor(
+        out["children"] = capo_cloudwatchomni.types.field_list._deserialize_cbor(
             data["children"]
         )
     return out

@@ -39,13 +39,13 @@ class KafkaClusterDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KafkaClusterDescription:
+def _deserialize_json(data: dict) -> KafkaClusterDescription:
     out: KafkaClusterDescription = {}  # type: ignore[typeddict-item]
     if data.get("amazonMskCluster") is not None:
         import capo_kafka.types.amazon_msk_cluster
 
         out["amazon_msk_cluster"] = (
-            capo_kafka.types.amazon_msk_cluster.deserialize_json(
+            capo_kafka.types.amazon_msk_cluster._deserialize_json(
                 data["amazonMskCluster"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> KafkaClusterDescription:
         import capo_kafka.types.apache_kafka_cluster
 
         out["apache_kafka_cluster"] = (
-            capo_kafka.types.apache_kafka_cluster.deserialize_json(
+            capo_kafka.types.apache_kafka_cluster._deserialize_json(
                 data["apacheKafkaCluster"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> KafkaClusterDescription:
         import capo_kafka.types.kafka_cluster_client_vpc_config
 
         out["vpc_config"] = (
-            capo_kafka.types.kafka_cluster_client_vpc_config.deserialize_json(
+            capo_kafka.types.kafka_cluster_client_vpc_config._deserialize_json(
                 data["vpcConfig"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> KafkaClusterDescription:
         import capo_kafka.types.kafka_cluster_client_authentication
 
         out["client_authentication"] = (
-            capo_kafka.types.kafka_cluster_client_authentication.deserialize_json(
+            capo_kafka.types.kafka_cluster_client_authentication._deserialize_json(
                 data["clientAuthentication"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> KafkaClusterDescription:
         import capo_kafka.types.kafka_cluster_encryption_in_transit
 
         out["encryption_in_transit"] = (
-            capo_kafka.types.kafka_cluster_encryption_in_transit.deserialize_json(
+            capo_kafka.types.kafka_cluster_encryption_in_transit._deserialize_json(
                 data["encryptionInTransit"]
             )
         )

@@ -19,32 +19,32 @@ class KernelGatewayImageConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: KernelGatewayImageConfig) -> dict:
+def _serialize_aws_json_1_1(value: KernelGatewayImageConfig) -> dict:
     out: dict = {}
     if "kernel_specs" in value:
         import capo_sagemaker.types.kernel_specs
 
-        out["KernelSpecs"] = capo_sagemaker.types.kernel_specs.serialize_aws_json_1_1(
+        out["KernelSpecs"] = capo_sagemaker.types.kernel_specs._serialize_aws_json_1_1(
             value["kernel_specs"]
         )
     if "file_system_config" in value:
         import capo_sagemaker.types.file_system_config
 
         out["FileSystemConfig"] = (
-            capo_sagemaker.types.file_system_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.file_system_config._serialize_aws_json_1_1(
                 value["file_system_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> KernelGatewayImageConfig:
+def _deserialize_aws_json_1_1(data: dict) -> KernelGatewayImageConfig:
     out: KernelGatewayImageConfig = {}  # type: ignore[typeddict-item]
     if data.get("KernelSpecs") is not None:
         import capo_sagemaker.types.kernel_specs
 
         out["kernel_specs"] = (
-            capo_sagemaker.types.kernel_specs.deserialize_aws_json_1_1(
+            capo_sagemaker.types.kernel_specs._deserialize_aws_json_1_1(
                 data["KernelSpecs"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> KernelGatewayImageConfig:
         import capo_sagemaker.types.file_system_config
 
         out["file_system_config"] = (
-            capo_sagemaker.types.file_system_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.file_system_config._deserialize_aws_json_1_1(
                 data["FileSystemConfig"]
             )
         )

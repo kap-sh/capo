@@ -19,21 +19,21 @@ class ChannelRecommendation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ChannelRecommendation) -> dict:
+def _serialize_aws_json_1_0(value: ChannelRecommendation) -> dict:
     out: dict = {}
     out["RecommendedChannel"] = value["recommended_channel"]
     if "best_outreach_windows" in value:
         import capo_partnercentral_selling.types.best_outreach_window_list
 
         out["BestOutreachWindows"] = (
-            capo_partnercentral_selling.types.best_outreach_window_list.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.best_outreach_window_list._serialize_aws_json_1_0(
                 value["best_outreach_windows"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ChannelRecommendation:
+def _deserialize_aws_json_1_0(data: dict) -> ChannelRecommendation:
     out: ChannelRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("RecommendedChannel") is not None:
         out["recommended_channel"] = data["RecommendedChannel"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_0(data: dict) -> ChannelRecommendation:
         import capo_partnercentral_selling.types.best_outreach_window_list
 
         out["best_outreach_windows"] = (
-            capo_partnercentral_selling.types.best_outreach_window_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.best_outreach_window_list._deserialize_aws_json_1_0(
                 data["BestOutreachWindows"]
             )
         )

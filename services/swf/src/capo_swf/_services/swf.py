@@ -212,7 +212,7 @@ class SWFClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[SWFClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -302,7 +302,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CountClosedWorkflowExecutions")
         )
         input_: capo_swf.types.count_closed_workflow_executions_input.CountClosedWorkflowExecutionsInput = {
@@ -372,7 +372,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CountOpenWorkflowExecutions")
         )
         input_: capo_swf.types.count_open_workflow_executions_input.CountOpenWorkflowExecutionsInput = {
@@ -425,7 +425,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CountPendingActivityTasks")
         )
         input_: capo_swf.types.count_pending_activity_tasks_input.CountPendingActivityTasksInput = {
@@ -472,7 +472,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CountPendingDecisionTasks")
         )
         input_: capo_swf.types.count_pending_decision_tasks_input.CountPendingDecisionTasksInput = {
@@ -520,7 +520,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteActivityType")
         )
         input_: capo_swf.types.delete_activity_type_input.DeleteActivityTypeInput = {
@@ -568,7 +568,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkflowType")
         )
         input_: capo_swf.types.delete_workflow_type_input.DeleteWorkflowTypeInput = {
@@ -616,7 +616,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeprecateActivityType")
         )
         input_: capo_swf.types.deprecate_activity_type_input.DeprecateActivityTypeInput = {
@@ -662,7 +662,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeprecateDomain")
         )
         input_: capo_swf.types.deprecate_domain_input.DeprecateDomainInput = {
@@ -709,7 +709,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeprecateWorkflowType")
         )
         input_: capo_swf.types.deprecate_workflow_type_input.DeprecateWorkflowTypeInput = {
@@ -758,7 +758,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeActivityType")
         )
         input_: capo_swf.types.describe_activity_type_input.DescribeActivityTypeInput = {
@@ -803,7 +803,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDomain")
         )
         input_: capo_swf.types.describe_domain_input.DescribeDomainInput = {
@@ -851,7 +851,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeWorkflowExecution")
         )
         input_: capo_swf.types.describe_workflow_execution_input.DescribeWorkflowExecutionInput = {
@@ -900,7 +900,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeWorkflowType")
         )
         input_: capo_swf.types.describe_workflow_type_input.DescribeWorkflowTypeInput = {
@@ -953,7 +953,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkflowExecutionHistory")
         )
         input_: capo_swf.types.get_workflow_execution_history_input.GetWorkflowExecutionHistoryInput = {
@@ -1042,7 +1042,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListActivityTypes")
         )
         input_: capo_swf.types.list_activity_types_input.ListActivityTypesInput = {
@@ -1155,7 +1155,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListClosedWorkflowExecutions")
         )
         input_: capo_swf.types.list_closed_workflow_executions_input.ListClosedWorkflowExecutionsInput = {
@@ -1270,7 +1270,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDomains")
         )
         input_: capo_swf.types.list_domains_input.ListDomainsInput = {
@@ -1366,7 +1366,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOpenWorkflowExecutions")
         )
         input_: capo_swf.types.list_open_workflow_executions_input.ListOpenWorkflowExecutionsInput = {
@@ -1464,7 +1464,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_swf.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -1518,7 +1518,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkflowTypes")
         )
         input_: capo_swf.types.list_workflow_types_input.ListWorkflowTypesInput = {
@@ -1606,7 +1606,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PollForActivityTask")
         )
         input_: capo_swf.types.poll_for_activity_task_input.PollForActivityTaskInput = {
@@ -1668,7 +1668,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PollForDecisionTask")
         )
         input_: capo_swf.types.poll_for_decision_task_input.PollForDecisionTaskInput = {
@@ -1761,7 +1761,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RecordActivityTaskHeartbeat")
         )
         input_: capo_swf.types.record_activity_task_heartbeat_input.RecordActivityTaskHeartbeatInput = {
@@ -1837,7 +1837,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterActivityType")
         )
         input_: capo_swf.types.register_activity_type_input.RegisterActivityTypeInput = {
@@ -1911,7 +1911,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterDomain")
         )
         input_: capo_swf.types.register_domain_input.RegisterDomainInput = {
@@ -1988,7 +1988,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterWorkflowType")
         )
         input_: capo_swf.types.register_workflow_type_input.RegisterWorkflowTypeInput = {
@@ -2058,7 +2058,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RequestCancelWorkflowExecution")
         )
         input_: capo_swf.types.request_cancel_workflow_execution_input.RequestCancelWorkflowExecutionInput = {
@@ -2107,7 +2107,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RespondActivityTaskCanceled")
         )
         input_: capo_swf.types.respond_activity_task_canceled_input.RespondActivityTaskCanceledInput = {
@@ -2155,7 +2155,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RespondActivityTaskCompleted")
         )
         input_: capo_swf.types.respond_activity_task_completed_input.RespondActivityTaskCompletedInput = {
@@ -2205,7 +2205,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RespondActivityTaskFailed")
         )
         input_: capo_swf.types.respond_activity_task_failed_input.RespondActivityTaskFailedInput = {
@@ -2263,7 +2263,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RespondDecisionTaskCompleted")
         )
         input_: capo_swf.types.respond_decision_task_completed_input.RespondDecisionTaskCompletedInput = {
@@ -2327,7 +2327,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SignalWorkflowExecution")
         )
         input_: capo_swf.types.signal_workflow_execution_input.SignalWorkflowExecutionInput = {
@@ -2405,7 +2405,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartWorkflowExecution")
         )
         input_: capo_swf.types.start_workflow_execution_input.StartWorkflowExecutionInput = {
@@ -2473,7 +2473,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_swf.types.tag_resource_input.TagResourceInput = {
@@ -2530,7 +2530,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TerminateWorkflowExecution")
         )
         input_: capo_swf.types.terminate_workflow_execution_input.TerminateWorkflowExecutionInput = {
@@ -2586,7 +2586,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UndeprecateActivityType")
         )
         input_: capo_swf.types.undeprecate_activity_type_input.UndeprecateActivityTypeInput = {
@@ -2632,7 +2632,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UndeprecateDomain")
         )
         input_: capo_swf.types.undeprecate_domain_input.UndeprecateDomainInput = {
@@ -2679,7 +2679,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UndeprecateWorkflowType")
         )
         input_: capo_swf.types.undeprecate_workflow_type_input.UndeprecateWorkflowTypeInput = {
@@ -2727,7 +2727,7 @@ class SWFClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_swf.types.untag_resource_input.UntagResourceInput = {

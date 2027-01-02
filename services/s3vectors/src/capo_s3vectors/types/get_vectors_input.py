@@ -29,7 +29,7 @@ class GetVectorsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetVectorsInput) -> dict:
+def _serialize_json(value: GetVectorsInput) -> dict:
     out: dict = {}
     if "vector_bucket_name" in value:
         out["vectorBucketName"] = value["vector_bucket_name"]
@@ -39,7 +39,7 @@ def serialize_json(value: GetVectorsInput) -> dict:
         out["indexArn"] = value["index_arn"]
     import capo_s3vectors.types.get_vectors_input_list
 
-    out["keys"] = capo_s3vectors.types.get_vectors_input_list.serialize_json(
+    out["keys"] = capo_s3vectors.types.get_vectors_input_list._serialize_json(
         value["keys"]
     )
     if "return_data" in value:

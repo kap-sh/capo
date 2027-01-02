@@ -16,37 +16,37 @@ class ColorsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColorsConfiguration) -> dict:
+def _serialize_json(value: ColorsConfiguration) -> dict:
     out: dict = {}
     if "custom_colors" in value:
         import capo_quicksight.types.custom_colors_list
 
-        out["CustomColors"] = capo_quicksight.types.custom_colors_list.serialize_json(
+        out["CustomColors"] = capo_quicksight.types.custom_colors_list._serialize_json(
             value["custom_colors"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ColorsConfiguration:
+def _deserialize_json(data: dict) -> ColorsConfiguration:
     out: ColorsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CustomColors") is not None:
         import capo_quicksight.types.custom_colors_list
 
         out["custom_colors"] = (
-            capo_quicksight.types.custom_colors_list.deserialize_json(
+            capo_quicksight.types.custom_colors_list._deserialize_json(
                 data["CustomColors"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ColorsConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ColorsConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_colors" in value:
         import capo_quicksight.types.custom_colors_list
 
         out["custom_colors"] = (
-            capo_quicksight.types.custom_colors_list.redact_sensitive(
+            capo_quicksight.types.custom_colors_list._redact_sensitive(
                 value["custom_colors"]
             )
         )

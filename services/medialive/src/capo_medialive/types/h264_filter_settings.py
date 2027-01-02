@@ -31,13 +31,13 @@ class H264FilterSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H264FilterSettings) -> dict:
+def _serialize_json(value: H264FilterSettings) -> dict:
     out: dict = {}
     if "temporal_filter_settings" in value:
         import capo_medialive.types.temporal_filter_settings
 
         out["temporalFilterSettings"] = (
-            capo_medialive.types.temporal_filter_settings.serialize_json(
+            capo_medialive.types.temporal_filter_settings._serialize_json(
                 value["temporal_filter_settings"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: H264FilterSettings) -> dict:
         import capo_medialive.types.bandwidth_reduction_filter_settings
 
         out["bandwidthReductionFilterSettings"] = (
-            capo_medialive.types.bandwidth_reduction_filter_settings.serialize_json(
+            capo_medialive.types.bandwidth_reduction_filter_settings._serialize_json(
                 value["bandwidth_reduction_filter_settings"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: H264FilterSettings) -> dict:
         import capo_medialive.types.auto_filter_settings
 
         out["autoFilterSettings"] = (
-            capo_medialive.types.auto_filter_settings.serialize_json(
+            capo_medialive.types.auto_filter_settings._serialize_json(
                 value["auto_filter_settings"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: H264FilterSettings) -> dict:
         import capo_medialive.types.none_filter_settings
 
         out["noneFilterSettings"] = (
-            capo_medialive.types.none_filter_settings.serialize_json(
+            capo_medialive.types.none_filter_settings._serialize_json(
                 value["none_filter_settings"]
             )
         )
@@ -69,20 +69,20 @@ def serialize_json(value: H264FilterSettings) -> dict:
         import capo_medialive.types.perceptual_filter_settings
 
         out["perceptualFilterSettings"] = (
-            capo_medialive.types.perceptual_filter_settings.serialize_json(
+            capo_medialive.types.perceptual_filter_settings._serialize_json(
                 value["perceptual_filter_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> H264FilterSettings:
+def _deserialize_json(data: dict) -> H264FilterSettings:
     out: H264FilterSettings = {}  # type: ignore[typeddict-item]
     if data.get("temporalFilterSettings") is not None:
         import capo_medialive.types.temporal_filter_settings
 
         out["temporal_filter_settings"] = (
-            capo_medialive.types.temporal_filter_settings.deserialize_json(
+            capo_medialive.types.temporal_filter_settings._deserialize_json(
                 data["temporalFilterSettings"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> H264FilterSettings:
         import capo_medialive.types.bandwidth_reduction_filter_settings
 
         out["bandwidth_reduction_filter_settings"] = (
-            capo_medialive.types.bandwidth_reduction_filter_settings.deserialize_json(
+            capo_medialive.types.bandwidth_reduction_filter_settings._deserialize_json(
                 data["bandwidthReductionFilterSettings"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> H264FilterSettings:
         import capo_medialive.types.auto_filter_settings
 
         out["auto_filter_settings"] = (
-            capo_medialive.types.auto_filter_settings.deserialize_json(
+            capo_medialive.types.auto_filter_settings._deserialize_json(
                 data["autoFilterSettings"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> H264FilterSettings:
         import capo_medialive.types.none_filter_settings
 
         out["none_filter_settings"] = (
-            capo_medialive.types.none_filter_settings.deserialize_json(
+            capo_medialive.types.none_filter_settings._deserialize_json(
                 data["noneFilterSettings"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> H264FilterSettings:
         import capo_medialive.types.perceptual_filter_settings
 
         out["perceptual_filter_settings"] = (
-            capo_medialive.types.perceptual_filter_settings.deserialize_json(
+            capo_medialive.types.perceptual_filter_settings._deserialize_json(
                 data["perceptualFilterSettings"]
             )
         )

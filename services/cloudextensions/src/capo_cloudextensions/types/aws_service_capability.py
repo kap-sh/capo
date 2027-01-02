@@ -14,13 +14,13 @@ class AwsServiceCapability(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AwsServiceCapability:
+def _deserialize_json(data: dict) -> AwsServiceCapability:
     out: AwsServiceCapability = {}  # type: ignore[typeddict-item]
     if data.get("services") is not None:
         import capo_cloudextensions.types.map_service_to_operation_list
 
         out["services"] = (
-            capo_cloudextensions.types.map_service_to_operation_list.deserialize_json(
+            capo_cloudextensions.types.map_service_to_operation_list._deserialize_json(
                 data["services"]
             )
         )

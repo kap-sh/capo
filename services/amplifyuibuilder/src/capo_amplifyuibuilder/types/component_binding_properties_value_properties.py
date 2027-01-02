@@ -28,7 +28,7 @@ class ComponentBindingPropertiesValueProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentBindingPropertiesValueProperties) -> dict:
+def _serialize_json(value: ComponentBindingPropertiesValueProperties) -> dict:
     out: dict = {}
     if "model" in value:
         out["model"] = value["model"]
@@ -37,7 +37,7 @@ def serialize_json(value: ComponentBindingPropertiesValueProperties) -> dict:
     if "predicates" in value:
         import capo_amplifyuibuilder.types.predicate_list
 
-        out["predicates"] = capo_amplifyuibuilder.types.predicate_list.serialize_json(
+        out["predicates"] = capo_amplifyuibuilder.types.predicate_list._serialize_json(
             value["predicates"]
         )
     if "user_attribute" in value:
@@ -53,7 +53,7 @@ def serialize_json(value: ComponentBindingPropertiesValueProperties) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ComponentBindingPropertiesValueProperties:
+def _deserialize_json(data: dict) -> ComponentBindingPropertiesValueProperties:
     out: ComponentBindingPropertiesValueProperties = {}  # type: ignore[typeddict-item]
     if data.get("model") is not None:
         out["model"] = data["model"]
@@ -62,8 +62,10 @@ def deserialize_json(data: dict) -> ComponentBindingPropertiesValueProperties:
     if data.get("predicates") is not None:
         import capo_amplifyuibuilder.types.predicate_list
 
-        out["predicates"] = capo_amplifyuibuilder.types.predicate_list.deserialize_json(
-            data["predicates"]
+        out["predicates"] = (
+            capo_amplifyuibuilder.types.predicate_list._deserialize_json(
+                data["predicates"]
+            )
         )
     if data.get("userAttribute") is not None:
         out["user_attribute"] = data["userAttribute"]

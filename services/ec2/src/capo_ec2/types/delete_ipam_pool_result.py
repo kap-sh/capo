@@ -16,13 +16,13 @@ class DeleteIpamPoolResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteIpamPoolResult:
+def _deserialize_ec2_query(el: Element) -> DeleteIpamPoolResult:
     out: DeleteIpamPoolResult = {}  # type: ignore[typeddict-item]
     child_ipam_pool = el.find("ipamPool")
     if child_ipam_pool is not None:
         import capo_ec2.types.ipam_pool
 
-        out["ipam_pool"] = capo_ec2.types.ipam_pool.deserialize_ec2_query(
+        out["ipam_pool"] = capo_ec2.types.ipam_pool._deserialize_ec2_query(
             child_ipam_pool
         )
     return out

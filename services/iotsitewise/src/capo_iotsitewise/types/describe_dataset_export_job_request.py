@@ -17,6 +17,6 @@ class DescribeDatasetExportJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDatasetExportJobRequest) -> dict:
+def _serialize_json(value: DescribeDatasetExportJobRequest) -> dict:
     out: dict = {}
     return out

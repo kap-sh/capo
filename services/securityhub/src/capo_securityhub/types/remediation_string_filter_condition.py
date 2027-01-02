@@ -14,7 +14,7 @@ class RemediationStringFilterCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemediationStringFilterCondition) -> dict:
+def _serialize_json(value: RemediationStringFilterCondition) -> dict:
     out: dict = {}
     if "value" in value:
         out["Value"] = value["value"]

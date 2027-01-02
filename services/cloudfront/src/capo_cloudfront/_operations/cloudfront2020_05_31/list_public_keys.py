@@ -43,7 +43,7 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_response(
     payload = response.read()
     out: capo_cloudfront.types.list_public_keys_result.ListPublicKeysResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["public_key_list"] = capo_cloudfront.types.public_key_list.deserialize_xml(
+        out["public_key_list"] = capo_cloudfront.types.public_key_list._deserialize_xml(
             fromstring(payload)
         )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
     payload = await response.aread()
     out: capo_cloudfront.types.list_public_keys_result.ListPublicKeysResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["public_key_list"] = capo_cloudfront.types.public_key_list.deserialize_xml(
+        out["public_key_list"] = capo_cloudfront.types.public_key_list._deserialize_xml(
             fromstring(payload)
         )
     return out

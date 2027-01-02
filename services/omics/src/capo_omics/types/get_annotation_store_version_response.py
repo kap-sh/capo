@@ -48,7 +48,7 @@ class GetAnnotationStoreVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAnnotationStoreVersionResponse:
+def _deserialize_json(data: dict) -> GetAnnotationStoreVersionResponse:
     out: GetAnnotationStoreVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("storeId") is not None:
         out["store_id"] = data["storeId"]
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> GetAnnotationStoreVersionResponse:
     if data.get("creationTime") is not None:
         import capo_omics.types.creation_time
 
-        out["creation_time"] = capo_omics.types.creation_time.deserialize_json(
+        out["creation_time"] = capo_omics.types.creation_time._deserialize_json(
             data["creationTime"]
         )
     else:
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> GetAnnotationStoreVersionResponse:
     if data.get("updateTime") is not None:
         import capo_omics.types.update_time
 
-        out["update_time"] = capo_omics.types.update_time.deserialize_json(
+        out["update_time"] = capo_omics.types.update_time._deserialize_json(
             data["updateTime"]
         )
     else:
@@ -105,13 +105,13 @@ def deserialize_json(data: dict) -> GetAnnotationStoreVersionResponse:
     if data.get("tags") is not None:
         import capo_omics.types.tag_map
 
-        out["tags"] = capo_omics.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_omics.types.tag_map._deserialize_json(data["tags"])
     else:
         out["tags"] = {}
     if data.get("versionOptions") is not None:
         import capo_omics.types.version_options
 
-        out["version_options"] = capo_omics.types.version_options.deserialize_json(
+        out["version_options"] = capo_omics.types.version_options._deserialize_json(
             data["versionOptions"]
         )
     if data.get("statusMessage") is not None:

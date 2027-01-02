@@ -17,35 +17,35 @@ class LayoutConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LayoutConfiguration) -> dict:
+def _serialize_json(value: LayoutConfiguration) -> dict:
     out: dict = {}
     if "grid" in value:
         import capo_ivs_realtime.types.grid_configuration
 
-        out["grid"] = capo_ivs_realtime.types.grid_configuration.serialize_json(
+        out["grid"] = capo_ivs_realtime.types.grid_configuration._serialize_json(
             value["grid"]
         )
     if "pip" in value:
         import capo_ivs_realtime.types.pip_configuration
 
-        out["pip"] = capo_ivs_realtime.types.pip_configuration.serialize_json(
+        out["pip"] = capo_ivs_realtime.types.pip_configuration._serialize_json(
             value["pip"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> LayoutConfiguration:
+def _deserialize_json(data: dict) -> LayoutConfiguration:
     out: LayoutConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("grid") is not None:
         import capo_ivs_realtime.types.grid_configuration
 
-        out["grid"] = capo_ivs_realtime.types.grid_configuration.deserialize_json(
+        out["grid"] = capo_ivs_realtime.types.grid_configuration._deserialize_json(
             data["grid"]
         )
     if data.get("pip") is not None:
         import capo_ivs_realtime.types.pip_configuration
 
-        out["pip"] = capo_ivs_realtime.types.pip_configuration.deserialize_json(
+        out["pip"] = capo_ivs_realtime.types.pip_configuration._deserialize_json(
             data["pip"]
         )
     return out

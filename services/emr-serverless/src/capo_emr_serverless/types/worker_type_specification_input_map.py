@@ -13,13 +13,13 @@ WorkerTypeSpecificationInputMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: WorkerTypeSpecificationInputMap) -> dict:
+def _serialize_json(input_to_serialize: WorkerTypeSpecificationInputMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_emr_serverless.types.worker_type_specification_input
 
         out[key] = (
-            capo_emr_serverless.types.worker_type_specification_input.serialize_json(
+            capo_emr_serverless.types.worker_type_specification_input._serialize_json(
                 value
             )
         )

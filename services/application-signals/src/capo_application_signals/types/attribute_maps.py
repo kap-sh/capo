@@ -11,12 +11,12 @@ AttributeMaps: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AttributeMaps:
+def _deserialize_json(data: list) -> AttributeMaps:
     import capo_application_signals.types.attribute_map
 
     out: AttributeMaps = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_application_signals.types.attribute_map.deserialize_json(item))
+        out.append(capo_application_signals.types.attribute_map._deserialize_json(item))
     return out

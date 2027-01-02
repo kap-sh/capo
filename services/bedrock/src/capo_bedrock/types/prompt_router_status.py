@@ -6,5 +6,5 @@ PromptRouterStatus: TypeAlias = Literal["AVAILABLE",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PromptRouterStatus:
+def _deserialize_json(data: str) -> PromptRouterStatus:
     return cast(PromptRouterStatus, data)

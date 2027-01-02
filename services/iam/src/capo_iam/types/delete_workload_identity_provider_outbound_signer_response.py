@@ -22,7 +22,7 @@ class DeleteWorkloadIdentityProviderOutboundSignerResponse(TypedDict, closed=Tru
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(
+def _deserialize_query(
     el: Element,
 ) -> DeleteWorkloadIdentityProviderOutboundSignerResponse:
     out: DeleteWorkloadIdentityProviderOutboundSignerResponse = {}  # type: ignore[typeddict-item]
@@ -38,7 +38,7 @@ def deserialize_query(
         import capo_iam.types.workload_identity_outbound_signer_configuration
 
         out["outbound_signer"] = (
-            capo_iam.types.workload_identity_outbound_signer_configuration.deserialize_query(
+            capo_iam.types.workload_identity_outbound_signer_configuration._deserialize_query(
                 child_outbound_signer
             )
         )
@@ -49,7 +49,7 @@ def deserialize_query(
         import capo_iam.types.workload_identity_outbound_signer_deletion_status_type
 
         out["status"] = (
-            capo_iam.types.workload_identity_outbound_signer_deletion_status_type.deserialize_query(
+            capo_iam.types.workload_identity_outbound_signer_deletion_status_type._deserialize_query(
                 child_status
             )
         )

@@ -22,7 +22,7 @@ class PollForTaskInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PollForTaskInput) -> dict:
+def _serialize_aws_json_1_1(value: PollForTaskInput) -> dict:
     out: dict = {}
     out["workerGroup"] = value["worker_group"]
     if "hostname" in value:
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: PollForTaskInput) -> dict:
         import capo_data_pipeline.types.instance_identity
 
         out["instanceIdentity"] = (
-            capo_data_pipeline.types.instance_identity.serialize_aws_json_1_1(
+            capo_data_pipeline.types.instance_identity._serialize_aws_json_1_1(
                 value["instance_identity"]
             )
         )

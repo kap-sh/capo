@@ -17,7 +17,7 @@ class CreateIntentVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIntentVersionRequest) -> dict:
+def _serialize_json(value: CreateIntentVersionRequest) -> dict:
     out: dict = {}
     if "checksum" in value:
         out["checksum"] = value["checksum"]

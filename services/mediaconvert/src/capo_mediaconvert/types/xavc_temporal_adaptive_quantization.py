@@ -10,9 +10,9 @@ XavcTemporalAdaptiveQuantization: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: XavcTemporalAdaptiveQuantization) -> str:
+def _serialize_json(value: XavcTemporalAdaptiveQuantization) -> str:
     return value
 
 
-def deserialize_json(data: str) -> XavcTemporalAdaptiveQuantization:
+def _deserialize_json(data: str) -> XavcTemporalAdaptiveQuantization:
     return cast(XavcTemporalAdaptiveQuantization, data)

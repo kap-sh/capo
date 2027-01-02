@@ -10,9 +10,9 @@ StorageMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StorageMode) -> str:
+def _serialize_json(value: StorageMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> StorageMode:
+def _deserialize_json(data: str) -> StorageMode:
     return cast(StorageMode, data)

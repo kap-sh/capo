@@ -20,6 +20,6 @@ class BuildBotLocaleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BuildBotLocaleRequest) -> dict:
+def _serialize_json(value: BuildBotLocaleRequest) -> dict:
     out: dict = {}
     return out

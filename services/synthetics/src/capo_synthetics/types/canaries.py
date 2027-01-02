@@ -9,12 +9,12 @@ Canaries: TypeAlias = list["capo_synthetics.types.canary.Canary"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Canaries:
+def _deserialize_json(data: list) -> Canaries:
     import capo_synthetics.types.canary
 
     out: Canaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_synthetics.types.canary.deserialize_json(item))
+        out.append(capo_synthetics.types.canary._deserialize_json(item))
     return out

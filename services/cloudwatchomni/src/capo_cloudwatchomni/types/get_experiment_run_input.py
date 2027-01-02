@@ -17,7 +17,7 @@ class GetExperimentRunInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetExperimentRunInput) -> dict:
+def _serialize_cbor(value: GetExperimentRunInput) -> dict:
     out: dict = {}
     out["experimentId"] = value["experiment_id"]
     out["runId"] = value["run_id"]

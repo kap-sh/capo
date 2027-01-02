@@ -26,7 +26,7 @@ class ListRegistrationAssociationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListRegistrationAssociationsResult:
+def _deserialize_aws_json_1_0(data: dict) -> ListRegistrationAssociationsResult:
     out: ListRegistrationAssociationsResult = {}  # type: ignore[typeddict-item]
     if data.get("RegistrationArn") is not None:
         out["registration_arn"] = data["RegistrationArn"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListRegistrationAssociationsResult:
         import capo_pinpoint_sms_voice_v2.types.registration_association_metadata_list
 
         out["registration_associations"] = (
-            capo_pinpoint_sms_voice_v2.types.registration_association_metadata_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.registration_association_metadata_list._deserialize_aws_json_1_0(
                 data["RegistrationAssociations"]
             )
         )

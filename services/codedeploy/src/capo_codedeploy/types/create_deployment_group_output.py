@@ -16,7 +16,7 @@ class CreateDeploymentGroupOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateDeploymentGroupOutput:
+def _deserialize_aws_json_1_1(data: dict) -> CreateDeploymentGroupOutput:
     out: CreateDeploymentGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("deploymentGroupId") is not None:
         out["deployment_group_id"] = data["deploymentGroupId"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateDeploymentGroupOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateDeploymentGroupOutput:
+def _deserialize_cbor(data: dict) -> CreateDeploymentGroupOutput:
     out: CreateDeploymentGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("deploymentGroupId") is not None:
         out["deployment_group_id"] = data["deploymentGroupId"]

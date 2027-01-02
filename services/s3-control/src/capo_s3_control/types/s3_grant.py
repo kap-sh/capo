@@ -19,32 +19,34 @@ class S3Grant(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: S3Grant, parent: Element, tag: str) -> None:
+def _serialize_xml(value: S3Grant, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "grantee" in value:
         import capo_s3_control.types.s3_grantee
 
-        capo_s3_control.types.s3_grantee.serialize_xml(value["grantee"], el, "Grantee")
+        capo_s3_control.types.s3_grantee._serialize_xml(value["grantee"], el, "Grantee")
     if "permission" in value:
         import capo_s3_control.types.s3_permission
 
-        capo_s3_control.types.s3_permission.serialize_xml(
+        capo_s3_control.types.s3_permission._serialize_xml(
             value["permission"], el, "Permission"
         )
 
 
-def deserialize_xml(el: Element) -> S3Grant:
+def _deserialize_xml(el: Element) -> S3Grant:
     out: S3Grant = {}  # type: ignore[typeddict-item]
     child_grantee = el.find("Grantee")
     if child_grantee is not None:
         import capo_s3_control.types.s3_grantee
 
-        out["grantee"] = capo_s3_control.types.s3_grantee.deserialize_xml(child_grantee)
+        out["grantee"] = capo_s3_control.types.s3_grantee._deserialize_xml(
+            child_grantee
+        )
     child_permission = el.find("Permission")
     if child_permission is not None:
         import capo_s3_control.types.s3_permission
 
-        out["permission"] = capo_s3_control.types.s3_permission.deserialize_xml(
+        out["permission"] = capo_s3_control.types.s3_permission._deserialize_xml(
             child_permission
         )
     return out

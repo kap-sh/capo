@@ -11,21 +11,23 @@ AnalyticsTagFilterValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsTagFilterValueList) -> list:
+def _serialize_json(value: AnalyticsTagFilterValueList) -> list:
     import capo_connect.types.analytics_tag_filter_value
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.analytics_tag_filter_value.serialize_json(item))
+        out.append(capo_connect.types.analytics_tag_filter_value._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> AnalyticsTagFilterValueList:
+def _deserialize_json(data: list) -> AnalyticsTagFilterValueList:
     import capo_connect.types.analytics_tag_filter_value
 
     out: AnalyticsTagFilterValueList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.analytics_tag_filter_value.deserialize_json(item))
+        out.append(
+            capo_connect.types.analytics_tag_filter_value._deserialize_json(item)
+        )
     return out

@@ -8,6 +8,6 @@ class DeleteServiceLevelObjectiveOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteServiceLevelObjectiveOutput:
+def _deserialize_json(data: dict) -> DeleteServiceLevelObjectiveOutput:
     out: DeleteServiceLevelObjectiveOutput = {}  # type: ignore[typeddict-item]
     return out

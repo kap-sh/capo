@@ -37,13 +37,13 @@ class SolutionUpdateSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SolutionUpdateSummary:
+def _deserialize_aws_json_1_1(data: dict) -> SolutionUpdateSummary:
     out: SolutionUpdateSummary = {}  # type: ignore[typeddict-item]
     if data.get("solutionUpdateConfig") is not None:
         import capo_personalize.types.solution_update_config
 
         out["solution_update_config"] = (
-            capo_personalize.types.solution_update_config.deserialize_aws_json_1_1(
+            capo_personalize.types.solution_update_config._deserialize_aws_json_1_1(
                 data["solutionUpdateConfig"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> SolutionUpdateSummary:
         import capo_personalize.types.date
 
         out["creation_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["creationDateTime"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> SolutionUpdateSummary:
         import capo_personalize.types.date
 
         out["last_updated_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["lastUpdatedDateTime"]
             )
         )

@@ -22,14 +22,14 @@ class GitConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GitConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: GitConfiguration) -> dict:
     out: dict = {}
     out["sourceActionName"] = value["source_action_name"]
     if "push" in value:
         import capo_codepipeline.types.git_push_filter_list
 
         out["push"] = (
-            capo_codepipeline.types.git_push_filter_list.serialize_aws_json_1_1(
+            capo_codepipeline.types.git_push_filter_list._serialize_aws_json_1_1(
                 value["push"]
             )
         )
@@ -37,14 +37,14 @@ def serialize_aws_json_1_1(value: GitConfiguration) -> dict:
         import capo_codepipeline.types.git_pull_request_filter_list
 
         out["pullRequest"] = (
-            capo_codepipeline.types.git_pull_request_filter_list.serialize_aws_json_1_1(
+            capo_codepipeline.types.git_pull_request_filter_list._serialize_aws_json_1_1(
                 value["pull_request"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GitConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> GitConfiguration:
     out: GitConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("sourceActionName") is not None:
         out["source_action_name"] = data["sourceActionName"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> GitConfiguration:
         import capo_codepipeline.types.git_push_filter_list
 
         out["push"] = (
-            capo_codepipeline.types.git_push_filter_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.git_push_filter_list._deserialize_aws_json_1_1(
                 data["push"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> GitConfiguration:
         import capo_codepipeline.types.git_pull_request_filter_list
 
         out["pull_request"] = (
-            capo_codepipeline.types.git_pull_request_filter_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.git_pull_request_filter_list._deserialize_aws_json_1_1(
                 data["pullRequest"]
             )
         )
@@ -70,27 +70,27 @@ def deserialize_aws_json_1_1(data: dict) -> GitConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GitConfiguration) -> dict:
+def _serialize_cbor(value: GitConfiguration) -> dict:
     out: dict = {}
     out["sourceActionName"] = value["source_action_name"]
     if "push" in value:
         import capo_codepipeline.types.git_push_filter_list
 
-        out["push"] = capo_codepipeline.types.git_push_filter_list.serialize_cbor(
+        out["push"] = capo_codepipeline.types.git_push_filter_list._serialize_cbor(
             value["push"]
         )
     if "pull_request" in value:
         import capo_codepipeline.types.git_pull_request_filter_list
 
         out["pullRequest"] = (
-            capo_codepipeline.types.git_pull_request_filter_list.serialize_cbor(
+            capo_codepipeline.types.git_pull_request_filter_list._serialize_cbor(
                 value["pull_request"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> GitConfiguration:
+def _deserialize_cbor(data: dict) -> GitConfiguration:
     out: GitConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("sourceActionName") is not None:
         out["source_action_name"] = data["sourceActionName"]
@@ -99,14 +99,14 @@ def deserialize_cbor(data: dict) -> GitConfiguration:
     if data.get("push") is not None:
         import capo_codepipeline.types.git_push_filter_list
 
-        out["push"] = capo_codepipeline.types.git_push_filter_list.deserialize_cbor(
+        out["push"] = capo_codepipeline.types.git_push_filter_list._deserialize_cbor(
             data["push"]
         )
     if data.get("pullRequest") is not None:
         import capo_codepipeline.types.git_pull_request_filter_list
 
         out["pull_request"] = (
-            capo_codepipeline.types.git_pull_request_filter_list.deserialize_cbor(
+            capo_codepipeline.types.git_pull_request_filter_list._deserialize_cbor(
                 data["pullRequest"]
             )
         )

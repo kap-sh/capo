@@ -23,7 +23,7 @@ class ProviderProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProviderProperties) -> dict:
+def _serialize_json(value: ProviderProperties) -> dict:
     out: dict = {}
     out["providerServiceArn"] = value["provider_service_arn"]
     if "provider_configuration" in value:
@@ -32,14 +32,14 @@ def serialize_json(value: ProviderProperties) -> dict:
         import capo_entityresolution.types.intermediate_source_configuration
 
         out["intermediateSourceConfiguration"] = (
-            capo_entityresolution.types.intermediate_source_configuration.serialize_json(
+            capo_entityresolution.types.intermediate_source_configuration._serialize_json(
                 value["intermediate_source_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ProviderProperties:
+def _deserialize_json(data: dict) -> ProviderProperties:
     out: ProviderProperties = {}  # type: ignore[typeddict-item]
     if data.get("providerServiceArn") is not None:
         out["provider_service_arn"] = data["providerServiceArn"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> ProviderProperties:
         import capo_entityresolution.types.intermediate_source_configuration
 
         out["intermediate_source_configuration"] = (
-            capo_entityresolution.types.intermediate_source_configuration.deserialize_json(
+            capo_entityresolution.types.intermediate_source_configuration._deserialize_json(
                 data["intermediateSourceConfiguration"]
             )
         )

@@ -16,7 +16,7 @@ class OpenHoursRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OpenHoursRule) -> dict:
+def _serialize_json(value: OpenHoursRule) -> dict:
     out: dict = {}
     if "start_time" in value:
         out["StartTime"] = value["start_time"]
@@ -25,7 +25,7 @@ def serialize_json(value: OpenHoursRule) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OpenHoursRule:
+def _deserialize_json(data: dict) -> OpenHoursRule:
     out: OpenHoursRule = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:
         out["start_time"] = data["StartTime"]

@@ -55,7 +55,7 @@ class StartNotebookRunInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartNotebookRunInput) -> dict:
+def _serialize_json(value: StartNotebookRunInput) -> dict:
     out: dict = {}
     out["owningProjectIdentifier"] = value["owning_project_identifier"]
     out["notebookIdentifier"] = value["notebook_identifier"]
@@ -64,43 +64,51 @@ def serialize_json(value: StartNotebookRunInput) -> dict:
     if "compute_configuration" in value:
         import capo_datazone.types.compute_config
 
-        out["computeConfiguration"] = capo_datazone.types.compute_config.serialize_json(
-            value["compute_configuration"]
+        out["computeConfiguration"] = (
+            capo_datazone.types.compute_config._serialize_json(
+                value["compute_configuration"]
+            )
         )
     if "network_configuration" in value:
         import capo_datazone.types.network_config
 
-        out["networkConfiguration"] = capo_datazone.types.network_config.serialize_json(
-            value["network_configuration"]
+        out["networkConfiguration"] = (
+            capo_datazone.types.network_config._serialize_json(
+                value["network_configuration"]
+            )
         )
     if "timeout_configuration" in value:
         import capo_datazone.types.timeout_config
 
-        out["timeoutConfiguration"] = capo_datazone.types.timeout_config.serialize_json(
-            value["timeout_configuration"]
+        out["timeoutConfiguration"] = (
+            capo_datazone.types.timeout_config._serialize_json(
+                value["timeout_configuration"]
+            )
         )
     if "notification_configuration" in value:
         import capo_datazone.types.notification_config
 
         out["notificationConfiguration"] = (
-            capo_datazone.types.notification_config.serialize_json(
+            capo_datazone.types.notification_config._serialize_json(
                 value["notification_configuration"]
             )
         )
     if "trigger_source" in value:
         import capo_datazone.types.trigger_source
 
-        out["triggerSource"] = capo_datazone.types.trigger_source.serialize_json(
+        out["triggerSource"] = capo_datazone.types.trigger_source._serialize_json(
             value["trigger_source"]
         )
     if "metadata" in value:
         import capo_datazone.types.metadata
 
-        out["metadata"] = capo_datazone.types.metadata.serialize_json(value["metadata"])
+        out["metadata"] = capo_datazone.types.metadata._serialize_json(
+            value["metadata"]
+        )
     if "parameters" in value:
         import capo_datazone.types.parameters
 
-        out["parameters"] = capo_datazone.types.parameters.serialize_json(
+        out["parameters"] = capo_datazone.types.parameters._serialize_json(
             value["parameters"]
         )
     if "client_token" in value:
@@ -108,12 +116,12 @@ def serialize_json(value: StartNotebookRunInput) -> dict:
     return out
 
 
-def redact_sensitive(value: StartNotebookRunInput) -> dict[str, Any]:
+def _redact_sensitive(value: StartNotebookRunInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "metadata" in value:
         import capo_datazone.types.metadata
 
-        out["metadata"] = capo_datazone.types.metadata.redact_sensitive(
+        out["metadata"] = capo_datazone.types.metadata._redact_sensitive(
             value["metadata"]
         )
     if "parameters" in value:

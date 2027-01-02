@@ -19,13 +19,13 @@ class DescribeRemediationExceptionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeRemediationExceptionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeRemediationExceptionsResponse:
     out: DescribeRemediationExceptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("RemediationExceptions") is not None:
         import capo_config_service.types.remediation_exceptions
 
         out["remediation_exceptions"] = (
-            capo_config_service.types.remediation_exceptions.deserialize_aws_json_1_1(
+            capo_config_service.types.remediation_exceptions._deserialize_aws_json_1_1(
                 data["RemediationExceptions"]
             )
         )

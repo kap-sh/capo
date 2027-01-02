@@ -21,14 +21,14 @@ class DescribeTransitGatewayRouteTablesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeTransitGatewayRouteTablesResult:
+def _deserialize_ec2_query(el: Element) -> DescribeTransitGatewayRouteTablesResult:
     out: DescribeTransitGatewayRouteTablesResult = {}  # type: ignore[typeddict-item]
     child_transit_gateway_route_tables = el.find("transitGatewayRouteTables")
     if child_transit_gateway_route_tables is not None:
         import capo_ec2.types.transit_gateway_route_table_list
 
         out["transit_gateway_route_tables"] = (
-            capo_ec2.types.transit_gateway_route_table_list.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_route_table_list._deserialize_ec2_query(
                 child_transit_gateway_route_tables
             )
         )

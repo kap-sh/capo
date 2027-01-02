@@ -9,7 +9,7 @@ class StopTelemetryQueryRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StopTelemetryQueryRequest) -> dict:
+def _serialize_cbor(value: StopTelemetryQueryRequest) -> dict:
     out: dict = {}
     out["queryId"] = value["query_id"]
     return out

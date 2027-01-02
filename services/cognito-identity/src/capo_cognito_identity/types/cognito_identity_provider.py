@@ -26,7 +26,7 @@ class CognitoIdentityProvider(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CognitoIdentityProvider) -> dict:
+def _serialize_aws_json_1_1(value: CognitoIdentityProvider) -> dict:
     out: dict = {}
     if "provider_name" in value:
         out["ProviderName"] = value["provider_name"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: CognitoIdentityProvider) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CognitoIdentityProvider:
+def _deserialize_aws_json_1_1(data: dict) -> CognitoIdentityProvider:
     out: CognitoIdentityProvider = {}  # type: ignore[typeddict-item]
     if data.get("ProviderName") is not None:
         out["provider_name"] = data["ProviderName"]

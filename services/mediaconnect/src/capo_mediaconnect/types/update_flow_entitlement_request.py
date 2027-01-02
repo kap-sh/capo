@@ -31,28 +31,28 @@ class UpdateFlowEntitlementRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFlowEntitlementRequest) -> dict:
+def _serialize_json(value: UpdateFlowEntitlementRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     if "encryption" in value:
         import capo_mediaconnect.types.update_encryption
 
-        out["encryption"] = capo_mediaconnect.types.update_encryption.serialize_json(
+        out["encryption"] = capo_mediaconnect.types.update_encryption._serialize_json(
             value["encryption"]
         )
     if "entitlement_status" in value:
         import capo_mediaconnect.types.entitlement_status
 
         out["entitlementStatus"] = (
-            capo_mediaconnect.types.entitlement_status.serialize_json(
+            capo_mediaconnect.types.entitlement_status._serialize_json(
                 value["entitlement_status"]
             )
         )
     if "subscribers" in value:
         import capo_mediaconnect.types.__list_of_string
 
-        out["subscribers"] = capo_mediaconnect.types.__list_of_string.serialize_json(
+        out["subscribers"] = capo_mediaconnect.types.__list_of_string._serialize_json(
             value["subscribers"]
         )
     return out

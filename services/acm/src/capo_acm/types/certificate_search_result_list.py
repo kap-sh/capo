@@ -11,7 +11,7 @@ CertificateSearchResultList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CertificateSearchResultList:
+def _deserialize_aws_json_1_1(data: list) -> CertificateSearchResultList:
     import capo_acm.types.certificate_search_result
 
     out: CertificateSearchResultList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> CertificateSearchResultList:
         if item is None:
             continue
         out.append(
-            capo_acm.types.certificate_search_result.deserialize_aws_json_1_1(item)
+            capo_acm.types.certificate_search_result._deserialize_aws_json_1_1(item)
         )
     return out

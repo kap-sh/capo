@@ -11,9 +11,9 @@ ThresholdType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThresholdType) -> str:
+def _serialize_json(value: ThresholdType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ThresholdType:
+def _deserialize_json(data: str) -> ThresholdType:
     return cast(ThresholdType, data)

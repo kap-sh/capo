@@ -8,6 +8,6 @@ class StartMergeCasesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartMergeCasesResponse:
+def _deserialize_json(data: dict) -> StartMergeCasesResponse:
     out: StartMergeCasesResponse = {}  # type: ignore[typeddict-item]
     return out

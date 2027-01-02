@@ -45,13 +45,13 @@ class UnifiedStudioSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UnifiedStudioSettings) -> dict:
+def _serialize_aws_json_1_1(value: UnifiedStudioSettings) -> dict:
     out: dict = {}
     if "studio_web_portal_access" in value:
         import capo_sagemaker.types.feature_status
 
         out["StudioWebPortalAccess"] = (
-            capo_sagemaker.types.feature_status.serialize_aws_json_1_1(
+            capo_sagemaker.types.feature_status._serialize_aws_json_1_1(
                 value["studio_web_portal_access"]
             )
         )
@@ -72,13 +72,13 @@ def serialize_aws_json_1_1(value: UnifiedStudioSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UnifiedStudioSettings:
+def _deserialize_aws_json_1_1(data: dict) -> UnifiedStudioSettings:
     out: UnifiedStudioSettings = {}  # type: ignore[typeddict-item]
     if data.get("StudioWebPortalAccess") is not None:
         import capo_sagemaker.types.feature_status
 
         out["studio_web_portal_access"] = (
-            capo_sagemaker.types.feature_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.feature_status._deserialize_aws_json_1_1(
                 data["StudioWebPortalAccess"]
             )
         )

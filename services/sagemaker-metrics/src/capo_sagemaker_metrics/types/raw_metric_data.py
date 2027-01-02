@@ -23,14 +23,14 @@ class RawMetricData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RawMetricData) -> dict:
+def _serialize_json(value: RawMetricData) -> dict:
     out: dict = {}
     if "metric_name" in value:
         out["MetricName"] = value["metric_name"]
     if "timestamp" in value:
         import capo_sagemaker_metrics.types.timestamp
 
-        out["Timestamp"] = capo_sagemaker_metrics.types.timestamp.serialize_json(
+        out["Timestamp"] = capo_sagemaker_metrics.types.timestamp._serialize_json(
             value["timestamp"]
         )
     if "step" in value:

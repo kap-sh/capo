@@ -44,33 +44,33 @@ class GeospatialMapConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialMapConfiguration) -> dict:
+def _serialize_json(value: GeospatialMapConfiguration) -> dict:
     out: dict = {}
     if "field_wells" in value:
         import capo_quicksight.types.geospatial_map_field_wells
 
         out["FieldWells"] = (
-            capo_quicksight.types.geospatial_map_field_wells.serialize_json(
+            capo_quicksight.types.geospatial_map_field_wells._serialize_json(
                 value["field_wells"]
             )
         )
     if "legend" in value:
         import capo_quicksight.types.legend_options
 
-        out["Legend"] = capo_quicksight.types.legend_options.serialize_json(
+        out["Legend"] = capo_quicksight.types.legend_options._serialize_json(
             value["legend"]
         )
     if "tooltip" in value:
         import capo_quicksight.types.tooltip_options
 
-        out["Tooltip"] = capo_quicksight.types.tooltip_options.serialize_json(
+        out["Tooltip"] = capo_quicksight.types.tooltip_options._serialize_json(
             value["tooltip"]
         )
     if "window_options" in value:
         import capo_quicksight.types.geospatial_window_options
 
         out["WindowOptions"] = (
-            capo_quicksight.types.geospatial_window_options.serialize_json(
+            capo_quicksight.types.geospatial_window_options._serialize_json(
                 value["window_options"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_json(value: GeospatialMapConfiguration) -> dict:
         import capo_quicksight.types.geospatial_map_style_options
 
         out["MapStyleOptions"] = (
-            capo_quicksight.types.geospatial_map_style_options.serialize_json(
+            capo_quicksight.types.geospatial_map_style_options._serialize_json(
                 value["map_style_options"]
             )
         )
@@ -86,54 +86,54 @@ def serialize_json(value: GeospatialMapConfiguration) -> dict:
         import capo_quicksight.types.geospatial_point_style_options
 
         out["PointStyleOptions"] = (
-            capo_quicksight.types.geospatial_point_style_options.serialize_json(
+            capo_quicksight.types.geospatial_point_style_options._serialize_json(
                 value["point_style_options"]
             )
         )
     if "visual_palette" in value:
         import capo_quicksight.types.visual_palette
 
-        out["VisualPalette"] = capo_quicksight.types.visual_palette.serialize_json(
+        out["VisualPalette"] = capo_quicksight.types.visual_palette._serialize_json(
             value["visual_palette"]
         )
     if "interactions" in value:
         import capo_quicksight.types.visual_interaction_options
 
         out["Interactions"] = (
-            capo_quicksight.types.visual_interaction_options.serialize_json(
+            capo_quicksight.types.visual_interaction_options._serialize_json(
                 value["interactions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GeospatialMapConfiguration:
+def _deserialize_json(data: dict) -> GeospatialMapConfiguration:
     out: GeospatialMapConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("FieldWells") is not None:
         import capo_quicksight.types.geospatial_map_field_wells
 
         out["field_wells"] = (
-            capo_quicksight.types.geospatial_map_field_wells.deserialize_json(
+            capo_quicksight.types.geospatial_map_field_wells._deserialize_json(
                 data["FieldWells"]
             )
         )
     if data.get("Legend") is not None:
         import capo_quicksight.types.legend_options
 
-        out["legend"] = capo_quicksight.types.legend_options.deserialize_json(
+        out["legend"] = capo_quicksight.types.legend_options._deserialize_json(
             data["Legend"]
         )
     if data.get("Tooltip") is not None:
         import capo_quicksight.types.tooltip_options
 
-        out["tooltip"] = capo_quicksight.types.tooltip_options.deserialize_json(
+        out["tooltip"] = capo_quicksight.types.tooltip_options._deserialize_json(
             data["Tooltip"]
         )
     if data.get("WindowOptions") is not None:
         import capo_quicksight.types.geospatial_window_options
 
         out["window_options"] = (
-            capo_quicksight.types.geospatial_window_options.deserialize_json(
+            capo_quicksight.types.geospatial_window_options._deserialize_json(
                 data["WindowOptions"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> GeospatialMapConfiguration:
         import capo_quicksight.types.geospatial_map_style_options
 
         out["map_style_options"] = (
-            capo_quicksight.types.geospatial_map_style_options.deserialize_json(
+            capo_quicksight.types.geospatial_map_style_options._deserialize_json(
                 data["MapStyleOptions"]
             )
         )
@@ -149,41 +149,41 @@ def deserialize_json(data: dict) -> GeospatialMapConfiguration:
         import capo_quicksight.types.geospatial_point_style_options
 
         out["point_style_options"] = (
-            capo_quicksight.types.geospatial_point_style_options.deserialize_json(
+            capo_quicksight.types.geospatial_point_style_options._deserialize_json(
                 data["PointStyleOptions"]
             )
         )
     if data.get("VisualPalette") is not None:
         import capo_quicksight.types.visual_palette
 
-        out["visual_palette"] = capo_quicksight.types.visual_palette.deserialize_json(
+        out["visual_palette"] = capo_quicksight.types.visual_palette._deserialize_json(
             data["VisualPalette"]
         )
     if data.get("Interactions") is not None:
         import capo_quicksight.types.visual_interaction_options
 
         out["interactions"] = (
-            capo_quicksight.types.visual_interaction_options.deserialize_json(
+            capo_quicksight.types.visual_interaction_options._deserialize_json(
                 data["Interactions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GeospatialMapConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: GeospatialMapConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "field_wells" in value:
         import capo_quicksight.types.geospatial_map_field_wells
 
         out["field_wells"] = (
-            capo_quicksight.types.geospatial_map_field_wells.redact_sensitive(
+            capo_quicksight.types.geospatial_map_field_wells._redact_sensitive(
                 value["field_wells"]
             )
         )
     if "visual_palette" in value:
         import capo_quicksight.types.visual_palette
 
-        out["visual_palette"] = capo_quicksight.types.visual_palette.redact_sensitive(
+        out["visual_palette"] = capo_quicksight.types.visual_palette._redact_sensitive(
             value["visual_palette"]
         )
     return out

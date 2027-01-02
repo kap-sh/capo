@@ -16,14 +16,14 @@ class ResponseStreamingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResponseStreamingConfiguration) -> dict:
+def _serialize_json(value: ResponseStreamingConfiguration) -> dict:
     out: dict = {}
     if "max_events_per_invocation" in value:
         out["maxEventsPerInvocation"] = value["max_events_per_invocation"]
     return out
 
 
-def deserialize_json(data: dict) -> ResponseStreamingConfiguration:
+def _deserialize_json(data: dict) -> ResponseStreamingConfiguration:
     out: ResponseStreamingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("maxEventsPerInvocation") is not None:
         out["max_events_per_invocation"] = data["maxEventsPerInvocation"]

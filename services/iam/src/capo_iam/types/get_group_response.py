@@ -26,20 +26,20 @@ class GetGroupResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetGroupResponse:
+def _deserialize_query(el: Element) -> GetGroupResponse:
     out: GetGroupResponse = {}  # type: ignore[typeddict-item]
     child_group = el.find("Group")
     if child_group is not None:
         import capo_iam.types.group
 
-        out["group"] = capo_iam.types.group.deserialize_query(child_group)
+        out["group"] = capo_iam.types.group._deserialize_query(child_group)
     else:
         raise DeserializationError("GetGroupResponse.group required")
     child_users = el.find("Users")
     if child_users is not None:
         import capo_iam.types.user_list_type
 
-        out["users"] = capo_iam.types.user_list_type.deserialize_query(child_users)
+        out["users"] = capo_iam.types.user_list_type._deserialize_query(child_users)
     else:
         out["users"] = []
     child_is_truncated = el.find("IsTruncated")

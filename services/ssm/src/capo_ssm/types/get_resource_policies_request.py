@@ -22,7 +22,7 @@ class GetResourcePoliciesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetResourcePoliciesRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetResourcePoliciesRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     if "next_token" in value:

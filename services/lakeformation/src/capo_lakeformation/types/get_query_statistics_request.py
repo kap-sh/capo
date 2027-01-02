@@ -14,7 +14,7 @@ class GetQueryStatisticsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetQueryStatisticsRequest) -> dict:
+def _serialize_json(value: GetQueryStatisticsRequest) -> dict:
     out: dict = {}
     out["QueryId"] = value["query_id"]
     return out

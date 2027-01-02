@@ -18,7 +18,7 @@ class BasePathMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BasePathMapping:
+def _deserialize_json(data: dict) -> BasePathMapping:
     out: BasePathMapping = {}  # type: ignore[typeddict-item]
     if data.get("basePath") is not None:
         out["base_path"] = data["basePath"]

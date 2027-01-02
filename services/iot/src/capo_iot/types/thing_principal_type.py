@@ -9,9 +9,9 @@ ThingPrincipalType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThingPrincipalType) -> str:
+def _serialize_json(value: ThingPrincipalType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ThingPrincipalType:
+def _deserialize_json(data: str) -> ThingPrincipalType:
     return cast(ThingPrincipalType, data)

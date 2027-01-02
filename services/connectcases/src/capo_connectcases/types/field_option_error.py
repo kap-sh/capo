@@ -18,7 +18,7 @@ class FieldOptionError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FieldOptionError:
+def _deserialize_json(data: dict) -> FieldOptionError:
     out: FieldOptionError = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]

@@ -27,13 +27,13 @@ class MonitoringScheduleConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonitoringScheduleConfig) -> dict:
+def _serialize_aws_json_1_1(value: MonitoringScheduleConfig) -> dict:
     out: dict = {}
     if "schedule_config" in value:
         import capo_sagemaker.types.schedule_config
 
         out["ScheduleConfig"] = (
-            capo_sagemaker.types.schedule_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.schedule_config._serialize_aws_json_1_1(
                 value["schedule_config"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: MonitoringScheduleConfig) -> dict:
         import capo_sagemaker.types.monitoring_job_definition
 
         out["MonitoringJobDefinition"] = (
-            capo_sagemaker.types.monitoring_job_definition.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_job_definition._serialize_aws_json_1_1(
                 value["monitoring_job_definition"]
             )
         )
@@ -51,20 +51,20 @@ def serialize_aws_json_1_1(value: MonitoringScheduleConfig) -> dict:
         import capo_sagemaker.types.monitoring_type
 
         out["MonitoringType"] = (
-            capo_sagemaker.types.monitoring_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_type._serialize_aws_json_1_1(
                 value["monitoring_type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MonitoringScheduleConfig:
+def _deserialize_aws_json_1_1(data: dict) -> MonitoringScheduleConfig:
     out: MonitoringScheduleConfig = {}  # type: ignore[typeddict-item]
     if data.get("ScheduleConfig") is not None:
         import capo_sagemaker.types.schedule_config
 
         out["schedule_config"] = (
-            capo_sagemaker.types.schedule_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.schedule_config._deserialize_aws_json_1_1(
                 data["ScheduleConfig"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> MonitoringScheduleConfig:
         import capo_sagemaker.types.monitoring_job_definition
 
         out["monitoring_job_definition"] = (
-            capo_sagemaker.types.monitoring_job_definition.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_job_definition._deserialize_aws_json_1_1(
                 data["MonitoringJobDefinition"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> MonitoringScheduleConfig:
         import capo_sagemaker.types.monitoring_type
 
         out["monitoring_type"] = (
-            capo_sagemaker.types.monitoring_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_type._deserialize_aws_json_1_1(
                 data["MonitoringType"]
             )
         )

@@ -14,7 +14,7 @@ class RoutePedestrianTravelOnlySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RoutePedestrianTravelOnlySummary:
+def _deserialize_json(data: dict) -> RoutePedestrianTravelOnlySummary:
     out: RoutePedestrianTravelOnlySummary = {}  # type: ignore[typeddict-item]
     if data.get("Duration") is not None:
         out["duration"] = data["Duration"]
@@ -23,7 +23,7 @@ def deserialize_json(data: dict) -> RoutePedestrianTravelOnlySummary:
     return out
 
 
-def redact_sensitive(value: RoutePedestrianTravelOnlySummary) -> dict[str, Any]:
+def _redact_sensitive(value: RoutePedestrianTravelOnlySummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "duration" in value:
         out["duration"] = "*** Sensitive Data Redacted ***"

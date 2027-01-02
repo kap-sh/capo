@@ -17,6 +17,6 @@ class DeleteLineageEventInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteLineageEventInput) -> dict:
+def _serialize_json(value: DeleteLineageEventInput) -> dict:
     out: dict = {}
     return out

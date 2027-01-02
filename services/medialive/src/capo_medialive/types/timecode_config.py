@@ -21,12 +21,12 @@ class TimecodeConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimecodeConfig) -> dict:
+def _serialize_json(value: TimecodeConfig) -> dict:
     out: dict = {}
     if "source" in value:
         import capo_medialive.types.timecode_config_source
 
-        out["source"] = capo_medialive.types.timecode_config_source.serialize_json(
+        out["source"] = capo_medialive.types.timecode_config_source._serialize_json(
             value["source"]
         )
     if "sync_threshold" in value:
@@ -34,12 +34,12 @@ def serialize_json(value: TimecodeConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TimecodeConfig:
+def _deserialize_json(data: dict) -> TimecodeConfig:
     out: TimecodeConfig = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         import capo_medialive.types.timecode_config_source
 
-        out["source"] = capo_medialive.types.timecode_config_source.deserialize_json(
+        out["source"] = capo_medialive.types.timecode_config_source._deserialize_json(
             data["source"]
         )
     if data.get("syncThreshold") is not None:

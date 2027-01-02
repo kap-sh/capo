@@ -18,6 +18,6 @@ class AbortMultipartUploadOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> AbortMultipartUploadOutput:
+def _deserialize_xml(el: Element) -> AbortMultipartUploadOutput:
     out: AbortMultipartUploadOutput = {}  # type: ignore[typeddict-item]
     return out

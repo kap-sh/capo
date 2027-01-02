@@ -17,7 +17,7 @@ class BillingDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BillingDetails:
+def _deserialize_aws_json_1_0(data: dict) -> BillingDetails:
     out: BillingDetails = {}  # type: ignore[typeddict-item]
     if data.get("billedMemoryUsedInMB") is not None:
         out["billed_memory_used_in_mb"] = data["billedMemoryUsedInMB"]

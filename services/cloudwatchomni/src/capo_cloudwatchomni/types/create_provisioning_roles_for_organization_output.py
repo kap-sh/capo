@@ -31,13 +31,13 @@ class CreateProvisioningRolesForOrganizationOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateProvisioningRolesForOrganizationOutput:
+def _deserialize_cbor(data: dict) -> CreateProvisioningRolesForOrganizationOutput:
     out: CreateProvisioningRolesForOrganizationOutput = {}  # type: ignore[typeddict-item]
     if data.get("provisioningRole") is not None:
         import capo_cloudwatchomni.types.provisioning_role
 
         out["provisioning_role"] = (
-            capo_cloudwatchomni.types.provisioning_role.deserialize_cbor(
+            capo_cloudwatchomni.types.provisioning_role._deserialize_cbor(
                 data["provisioningRole"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_cbor(data: dict) -> CreateProvisioningRolesForOrganizationOutput
         import capo_cloudwatchomni.types.space_data_access_role
 
         out["space_data_access_role"] = (
-            capo_cloudwatchomni.types.space_data_access_role.deserialize_cbor(
+            capo_cloudwatchomni.types.space_data_access_role._deserialize_cbor(
                 data["spaceDataAccessRole"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_cbor(data: dict) -> CreateProvisioningRolesForOrganizationOutput
         import capo_cloudwatchomni.types.dataset_integration_role
 
         out["dataset_integration_role"] = (
-            capo_cloudwatchomni.types.dataset_integration_role.deserialize_cbor(
+            capo_cloudwatchomni.types.dataset_integration_role._deserialize_cbor(
                 data["datasetIntegrationRole"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_cbor(data: dict) -> CreateProvisioningRolesForOrganizationOutput
         import capo_cloudwatchomni.types.agent_core_evaluation_role
 
         out["agent_core_evaluation_role"] = (
-            capo_cloudwatchomni.types.agent_core_evaluation_role.deserialize_cbor(
+            capo_cloudwatchomni.types.agent_core_evaluation_role._deserialize_cbor(
                 data["agentCoreEvaluationRole"]
             )
         )

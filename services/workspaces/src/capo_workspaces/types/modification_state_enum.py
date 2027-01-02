@@ -10,10 +10,10 @@ ModificationStateEnum: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> ModificationStateEnum:
+def _deserialize_aws_json_1_1(data: str) -> ModificationStateEnum:
     return cast(ModificationStateEnum, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> ModificationStateEnum:
+def _deserialize_cbor(data: str) -> ModificationStateEnum:
     return cast(ModificationStateEnum, data)

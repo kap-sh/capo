@@ -33,13 +33,13 @@ class GetEvaluationFormValidationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetEvaluationFormValidationResponse:
+def _deserialize_json(data: dict) -> GetEvaluationFormValidationResponse:
     out: GetEvaluationFormValidationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_connect.types.evaluation_form_validation_status
 
         out["status"] = (
-            capo_connect.types.evaluation_form_validation_status.deserialize_json(
+            capo_connect.types.evaluation_form_validation_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> GetEvaluationFormValidationResponse:
     if data.get("StartedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["started_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["started_time"] = capo_connect.types.timestamp._deserialize_json(
             data["StartedTime"]
         )
     else:
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> GetEvaluationFormValidationResponse:
         import capo_connect.types.evaluation_form_validation_finding_list
 
         out["findings"] = (
-            capo_connect.types.evaluation_form_validation_finding_list.deserialize_json(
+            capo_connect.types.evaluation_form_validation_finding_list._deserialize_json(
                 data["Findings"]
             )
         )

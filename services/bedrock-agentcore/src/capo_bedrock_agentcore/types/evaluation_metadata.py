@@ -23,7 +23,7 @@ EvaluationMetadata: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationMetadata) -> dict:
+def _serialize_json(value: EvaluationMetadata) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EvaluationMetadata: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: EvaluationMetadata) -> dict:
         import capo_bedrock_agentcore.types.session_metadata_list
 
         return {
-            "sessionMetadata": capo_bedrock_agentcore.types.session_metadata_list.serialize_json(
+            "sessionMetadata": capo_bedrock_agentcore.types.session_metadata_list._serialize_json(
                 value["sessionMetadata"]
             )
         }

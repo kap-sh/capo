@@ -9,9 +9,9 @@ AccountDefaultStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccountDefaultStatus) -> str:
+def _serialize_aws_json_1_1(value: AccountDefaultStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AccountDefaultStatus:
+def _deserialize_aws_json_1_1(data: str) -> AccountDefaultStatus:
     return cast(AccountDefaultStatus, data)

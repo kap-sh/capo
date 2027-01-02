@@ -14,13 +14,13 @@ class OutputDataConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputDataConfig) -> dict:
+def _serialize_json(value: OutputDataConfig) -> dict:
     out: dict = {}
     out["s3OutputPath"] = value["s3_output_path"]
     return out
 
 
-def deserialize_json(data: dict) -> OutputDataConfig:
+def _deserialize_json(data: dict) -> OutputDataConfig:
     out: OutputDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("s3OutputPath") is not None:
         out["s3_output_path"] = data["s3OutputPath"]

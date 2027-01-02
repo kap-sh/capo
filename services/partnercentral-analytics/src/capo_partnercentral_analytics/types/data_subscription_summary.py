@@ -36,7 +36,7 @@ class DataSubscriptionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataSubscriptionSummary:
+def _deserialize_json(data: dict) -> DataSubscriptionSummary:
     out: DataSubscriptionSummary = {}  # type: ignore[typeddict-item]
     if data.get("dataSubscriptionIdentifier") is not None:
         out["data_subscription_identifier"] = data["dataSubscriptionIdentifier"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> DataSubscriptionSummary:
         import capo_partnercentral_analytics.types.delivery_state
 
         out["delivery_state"] = (
-            capo_partnercentral_analytics.types.delivery_state.deserialize_json(
+            capo_partnercentral_analytics.types.delivery_state._deserialize_json(
                 data["deliveryState"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> DataSubscriptionSummary:
         import capo_partnercentral_analytics.types._prelude.timestamp
 
         out["delivered_through"] = (
-            capo_partnercentral_analytics.types._prelude.timestamp.deserialize_json(
+            capo_partnercentral_analytics.types._prelude.timestamp._deserialize_json(
                 data["deliveredThrough"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> DataSubscriptionSummary:
         import capo_partnercentral_analytics.types._prelude.timestamp
 
         out["last_delivery_time"] = (
-            capo_partnercentral_analytics.types._prelude.timestamp.deserialize_json(
+            capo_partnercentral_analytics.types._prelude.timestamp._deserialize_json(
                 data["lastDeliveryTime"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> DataSubscriptionSummary:
         import capo_partnercentral_analytics.types.initial_delivery_progress
 
         out["initial_delivery_progress"] = (
-            capo_partnercentral_analytics.types.initial_delivery_progress.deserialize_json(
+            capo_partnercentral_analytics.types.initial_delivery_progress._deserialize_json(
                 data["initialDeliveryProgress"]
             )
         )

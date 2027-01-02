@@ -9,21 +9,21 @@ UserAliases: TypeAlias = list["capo_qbusiness.types.user_alias.UserAlias"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserAliases) -> list:
+def _serialize_json(value: UserAliases) -> list:
     import capo_qbusiness.types.user_alias
 
     out: list = []
     for item in value:
-        out.append(capo_qbusiness.types.user_alias.serialize_json(item))
+        out.append(capo_qbusiness.types.user_alias._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> UserAliases:
+def _deserialize_json(data: list) -> UserAliases:
     import capo_qbusiness.types.user_alias
 
     out: UserAliases = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qbusiness.types.user_alias.deserialize_json(item))
+        out.append(capo_qbusiness.types.user_alias._deserialize_json(item))
     return out

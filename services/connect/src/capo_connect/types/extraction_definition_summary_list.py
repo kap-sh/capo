@@ -11,7 +11,7 @@ ExtractionDefinitionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ExtractionDefinitionSummaryList:
+def _deserialize_json(data: list) -> ExtractionDefinitionSummaryList:
     import capo_connect.types.extraction_definition_summary
 
     out: ExtractionDefinitionSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ExtractionDefinitionSummaryList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.extraction_definition_summary.deserialize_json(item)
+            capo_connect.types.extraction_definition_summary._deserialize_json(item)
         )
     return out

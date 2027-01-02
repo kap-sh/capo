@@ -40,7 +40,7 @@ class StartOntologyInductionRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartOntologyInductionRequest) -> dict:
+def _serialize_cbor(value: StartOntologyInductionRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -50,7 +50,7 @@ def serialize_cbor(value: StartOntologyInductionRequest) -> dict:
     import capo_context.types.ontology_induction_input_config
 
     out["inputConfig"] = (
-        capo_context.types.ontology_induction_input_config.serialize_cbor(
+        capo_context.types.ontology_induction_input_config._serialize_cbor(
             value["input_config"]
         )
     )
@@ -61,23 +61,23 @@ def serialize_cbor(value: StartOntologyInductionRequest) -> dict:
     if "tags" in value:
         import capo_context.types.tag_map
 
-        out["tags"] = capo_context.types.tag_map.serialize_cbor(value["tags"])
+        out["tags"] = capo_context.types.tag_map._serialize_cbor(value["tags"])
     if "ontology_tags" in value:
         import capo_context.types.tag_map
 
-        out["ontologyTags"] = capo_context.types.tag_map.serialize_cbor(
+        out["ontologyTags"] = capo_context.types.tag_map._serialize_cbor(
             value["ontology_tags"]
         )
     return out
 
 
-def redact_sensitive(value: StartOntologyInductionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartOntologyInductionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_config" in value:
         import capo_context.types.ontology_induction_input_config
 
         out["input_config"] = (
-            capo_context.types.ontology_induction_input_config.redact_sensitive(
+            capo_context.types.ontology_induction_input_config._redact_sensitive(
                 value["input_config"]
             )
         )

@@ -22,7 +22,7 @@ class Device(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Device) -> dict:
+def _serialize_aws_json_1_1(value: Device) -> dict:
     out: dict = {}
     if "device_name" in value:
         out["DeviceName"] = value["device_name"]

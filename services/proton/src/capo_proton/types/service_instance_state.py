@@ -40,7 +40,7 @@ class ServiceInstanceState(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ServiceInstanceState:
+def _deserialize_aws_json_1_0(data: dict) -> ServiceInstanceState:
     out: ServiceInstanceState = {}  # type: ignore[typeddict-item]
     if data.get("spec") is not None:
         out["spec"] = data["spec"]
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServiceInstanceState:
         import capo_proton.types.component_deployment_id_list
 
         out["last_successful_component_deployment_ids"] = (
-            capo_proton.types.component_deployment_id_list.deserialize_aws_json_1_0(
+            capo_proton.types.component_deployment_id_list._deserialize_aws_json_1_0(
                 data["lastSuccessfulComponentDeploymentIds"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServiceInstanceState:
     return out
 
 
-def redact_sensitive(value: ServiceInstanceState) -> dict[str, Any]:
+def _redact_sensitive(value: ServiceInstanceState) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "spec" in value:
         out["spec"] = "*** Sensitive Data Redacted ***"

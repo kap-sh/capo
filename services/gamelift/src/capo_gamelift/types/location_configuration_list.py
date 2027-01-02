@@ -11,22 +11,22 @@ LocationConfigurationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LocationConfigurationList) -> list:
+def _serialize_aws_json_1_1(value: LocationConfigurationList) -> list:
     import capo_gamelift.types.location_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_gamelift.types.location_configuration.serialize_aws_json_1_1(item)
+            capo_gamelift.types.location_configuration._serialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LocationConfigurationList) -> list:
+def _serialize_cbor(value: LocationConfigurationList) -> list:
     import capo_gamelift.types.location_configuration
 
     out: list = []
     for item in value:
-        out.append(capo_gamelift.types.location_configuration.serialize_cbor(item))
+        out.append(capo_gamelift.types.location_configuration._serialize_cbor(item))
     return out

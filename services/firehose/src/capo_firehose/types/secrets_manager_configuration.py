@@ -20,7 +20,7 @@ class SecretsManagerConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SecretsManagerConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SecretsManagerConfiguration) -> dict:
     out: dict = {}
     if "secret_arn" in value:
         out["SecretARN"] = value["secret_arn"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: SecretsManagerConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SecretsManagerConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> SecretsManagerConfiguration:
     out: SecretsManagerConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SecretARN") is not None:
         out["secret_arn"] = data["SecretARN"]

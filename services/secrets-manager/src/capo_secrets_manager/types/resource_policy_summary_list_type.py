@@ -11,7 +11,7 @@ ResourcePolicySummaryListType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ResourcePolicySummaryListType:
+def _deserialize_aws_json_1_1(data: list) -> ResourcePolicySummaryListType:
     import capo_secrets_manager.types.resource_policy_summary
 
     out: ResourcePolicySummaryListType = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ResourcePolicySummaryListType:
         if item is None:
             continue
         out.append(
-            capo_secrets_manager.types.resource_policy_summary.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.resource_policy_summary._deserialize_aws_json_1_1(
                 item
             )
         )

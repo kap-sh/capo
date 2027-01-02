@@ -9,5 +9,5 @@ DomainUnitIds: TypeAlias = list["capo_datazone.types.domain_unit_id.DomainUnitId
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DomainUnitIds:
+def _deserialize_json(data: list) -> DomainUnitIds:
     return [item for item in data if item is not None]

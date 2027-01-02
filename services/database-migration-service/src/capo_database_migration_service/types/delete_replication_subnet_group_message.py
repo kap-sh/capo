@@ -16,7 +16,7 @@ class DeleteReplicationSubnetGroupMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteReplicationSubnetGroupMessage) -> dict:
+def _serialize_aws_json_1_1(value: DeleteReplicationSubnetGroupMessage) -> dict:
     out: dict = {}
     out["ReplicationSubnetGroupIdentifier"] = value[
         "replication_subnet_group_identifier"

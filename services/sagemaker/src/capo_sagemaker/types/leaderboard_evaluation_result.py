@@ -46,7 +46,7 @@ class LeaderboardEvaluationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LeaderboardEvaluationResult) -> dict:
+def _serialize_aws_json_1_1(value: LeaderboardEvaluationResult) -> dict:
     out: dict = {}
     if "criterion_name" in value:
         out["CriterionName"] = value["criterion_name"]
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: LeaderboardEvaluationResult) -> dict:
         import capo_sagemaker.types.leaderboard_metric_map
 
         out["Metrics"] = (
-            capo_sagemaker.types.leaderboard_metric_map.serialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_metric_map._serialize_aws_json_1_1(
                 value["metrics"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: LeaderboardEvaluationResult) -> dict:
         import capo_sagemaker.types.leaderboard_candidate_producer
 
         out["Producer"] = (
-            capo_sagemaker.types.leaderboard_candidate_producer.serialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_candidate_producer._serialize_aws_json_1_1(
                 value["producer"]
             )
         )
@@ -74,26 +74,26 @@ def serialize_aws_json_1_1(value: LeaderboardEvaluationResult) -> dict:
         import capo_sagemaker.types.leaderboard_reference_map
 
         out["References"] = (
-            capo_sagemaker.types.leaderboard_reference_map.serialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_reference_map._serialize_aws_json_1_1(
                 value["references"]
             )
         )
     if "recorded_at" in value:
         import capo_sagemaker.types.timestamp
 
-        out["RecordedAt"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+        out["RecordedAt"] = capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
             value["recorded_at"]
         )
     if "ingested_at" in value:
         import capo_sagemaker.types.timestamp
 
-        out["IngestedAt"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+        out["IngestedAt"] = capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
             value["ingested_at"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LeaderboardEvaluationResult:
+def _deserialize_aws_json_1_1(data: dict) -> LeaderboardEvaluationResult:
     out: LeaderboardEvaluationResult = {}  # type: ignore[typeddict-item]
     if data.get("CriterionName") is not None:
         out["criterion_name"] = data["CriterionName"]
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_1(data: dict) -> LeaderboardEvaluationResult:
         import capo_sagemaker.types.leaderboard_metric_map
 
         out["metrics"] = (
-            capo_sagemaker.types.leaderboard_metric_map.deserialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_metric_map._deserialize_aws_json_1_1(
                 data["Metrics"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_1(data: dict) -> LeaderboardEvaluationResult:
         import capo_sagemaker.types.leaderboard_candidate_producer
 
         out["producer"] = (
-            capo_sagemaker.types.leaderboard_candidate_producer.deserialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_candidate_producer._deserialize_aws_json_1_1(
                 data["Producer"]
             )
         )
@@ -121,20 +121,20 @@ def deserialize_aws_json_1_1(data: dict) -> LeaderboardEvaluationResult:
         import capo_sagemaker.types.leaderboard_reference_map
 
         out["references"] = (
-            capo_sagemaker.types.leaderboard_reference_map.deserialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_reference_map._deserialize_aws_json_1_1(
                 data["References"]
             )
         )
     if data.get("RecordedAt") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["recorded_at"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["recorded_at"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["RecordedAt"]
         )
     if data.get("IngestedAt") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["ingested_at"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["ingested_at"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["IngestedAt"]
         )
     return out

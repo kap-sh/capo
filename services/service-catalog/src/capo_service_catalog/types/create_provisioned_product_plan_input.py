@@ -50,7 +50,7 @@ class CreateProvisionedProductPlanInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateProvisionedProductPlanInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateProvisionedProductPlanInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: CreateProvisionedProductPlanInput) -> dict:
     import capo_service_catalog.types.provisioned_product_plan_type
 
     out["PlanType"] = (
-        capo_service_catalog.types.provisioned_product_plan_type.serialize_aws_json_1_1(
+        capo_service_catalog.types.provisioned_product_plan_type._serialize_aws_json_1_1(
             value["plan_type"]
         )
     )
@@ -66,7 +66,7 @@ def serialize_aws_json_1_1(value: CreateProvisionedProductPlanInput) -> dict:
         import capo_service_catalog.types.notification_arns
 
         out["NotificationArns"] = (
-            capo_service_catalog.types.notification_arns.serialize_aws_json_1_1(
+            capo_service_catalog.types.notification_arns._serialize_aws_json_1_1(
                 value["notification_arns"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: CreateProvisionedProductPlanInput) -> dict:
         import capo_service_catalog.types.update_provisioning_parameters
 
         out["ProvisioningParameters"] = (
-            capo_service_catalog.types.update_provisioning_parameters.serialize_aws_json_1_1(
+            capo_service_catalog.types.update_provisioning_parameters._serialize_aws_json_1_1(
                 value["provisioning_parameters"]
             )
         )
@@ -87,14 +87,14 @@ def serialize_aws_json_1_1(value: CreateProvisionedProductPlanInput) -> dict:
     if "tags" in value:
         import capo_service_catalog.types.tags
 
-        out["Tags"] = capo_service_catalog.types.tags.serialize_aws_json_1_1(
+        out["Tags"] = capo_service_catalog.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateProvisionedProductPlanInput) -> dict:
+def _serialize_cbor(value: CreateProvisionedProductPlanInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -102,7 +102,7 @@ def serialize_cbor(value: CreateProvisionedProductPlanInput) -> dict:
     import capo_service_catalog.types.provisioned_product_plan_type
 
     out["PlanType"] = (
-        capo_service_catalog.types.provisioned_product_plan_type.serialize_cbor(
+        capo_service_catalog.types.provisioned_product_plan_type._serialize_cbor(
             value["plan_type"]
         )
     )
@@ -110,7 +110,7 @@ def serialize_cbor(value: CreateProvisionedProductPlanInput) -> dict:
         import capo_service_catalog.types.notification_arns
 
         out["NotificationArns"] = (
-            capo_service_catalog.types.notification_arns.serialize_cbor(
+            capo_service_catalog.types.notification_arns._serialize_cbor(
                 value["notification_arns"]
             )
         )
@@ -123,7 +123,7 @@ def serialize_cbor(value: CreateProvisionedProductPlanInput) -> dict:
         import capo_service_catalog.types.update_provisioning_parameters
 
         out["ProvisioningParameters"] = (
-            capo_service_catalog.types.update_provisioning_parameters.serialize_cbor(
+            capo_service_catalog.types.update_provisioning_parameters._serialize_cbor(
                 value["provisioning_parameters"]
             )
         )
@@ -131,5 +131,5 @@ def serialize_cbor(value: CreateProvisionedProductPlanInput) -> dict:
     if "tags" in value:
         import capo_service_catalog.types.tags
 
-        out["Tags"] = capo_service_catalog.types.tags.serialize_cbor(value["tags"])
+        out["Tags"] = capo_service_catalog.types.tags._serialize_cbor(value["tags"])
     return out

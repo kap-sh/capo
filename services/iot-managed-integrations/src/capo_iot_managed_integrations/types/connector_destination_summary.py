@@ -31,7 +31,7 @@ class ConnectorDestinationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConnectorDestinationSummary:
+def _deserialize_json(data: dict) -> ConnectorDestinationSummary:
     out: ConnectorDestinationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

@@ -18,13 +18,13 @@ class UsageQuantity(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UsageQuantity:
+def _deserialize_aws_json_1_0(data: dict) -> UsageQuantity:
     out: UsageQuantity = {}  # type: ignore[typeddict-item]
     if data.get("startHour") is not None:
         import capo_bcm_pricing_calculator.types._prelude.timestamp
 
         out["start_hour"] = (
-            capo_bcm_pricing_calculator.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["startHour"]
             )
         )

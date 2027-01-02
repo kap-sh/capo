@@ -11,19 +11,19 @@ AccessPointList: TypeAlias = list["capo_s3_control.types.access_point.AccessPoin
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> AccessPointList:
+def _deserialize_xml(el: Element) -> AccessPointList:
     import capo_s3_control.types.access_point
 
     out: AccessPointList = []
     for child in el.findall("AccessPoint"):
-        out.append(capo_s3_control.types.access_point.deserialize_xml(child))
+        out.append(capo_s3_control.types.access_point._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> AccessPointList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> AccessPointList:
     import capo_s3_control.types.access_point
 
     out: AccessPointList = []
     for child in parent.findall(tag):
-        out.append(capo_s3_control.types.access_point.deserialize_xml(child))
+        out.append(capo_s3_control.types.access_point._deserialize_xml(child))
     return out

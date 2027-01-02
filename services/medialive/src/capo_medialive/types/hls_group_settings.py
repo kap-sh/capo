@@ -189,13 +189,15 @@ class HlsGroupSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsGroupSettings) -> dict:
+def _serialize_json(value: HlsGroupSettings) -> dict:
     out: dict = {}
     if "ad_markers" in value:
         import capo_medialive.types.__list_of_hls_ad_markers
 
-        out["adMarkers"] = capo_medialive.types.__list_of_hls_ad_markers.serialize_json(
-            value["ad_markers"]
+        out["adMarkers"] = (
+            capo_medialive.types.__list_of_hls_ad_markers._serialize_json(
+                value["ad_markers"]
+            )
         )
     if "base_url_content" in value:
         out["baseUrlContent"] = value["base_url_content"]
@@ -209,7 +211,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_medialive.types.__list_of_caption_language_mapping
 
         out["captionLanguageMappings"] = (
-            capo_medialive.types.__list_of_caption_language_mapping.serialize_json(
+            capo_medialive.types.__list_of_caption_language_mapping._serialize_json(
                 value["caption_language_mappings"]
             )
         )
@@ -217,21 +219,21 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_medialive.types.hls_caption_language_setting
 
         out["captionLanguageSetting"] = (
-            capo_medialive.types.hls_caption_language_setting.serialize_json(
+            capo_medialive.types.hls_caption_language_setting._serialize_json(
                 value["caption_language_setting"]
             )
         )
     if "client_cache" in value:
         import capo_medialive.types.hls_client_cache
 
-        out["clientCache"] = capo_medialive.types.hls_client_cache.serialize_json(
+        out["clientCache"] = capo_medialive.types.hls_client_cache._serialize_json(
             value["client_cache"]
         )
     if "codec_specification" in value:
         import capo_medialive.types.hls_codec_specification
 
         out["codecSpecification"] = (
-            capo_medialive.types.hls_codec_specification.serialize_json(
+            capo_medialive.types.hls_codec_specification._serialize_json(
                 value["codec_specification"]
             )
         )
@@ -240,14 +242,14 @@ def serialize_json(value: HlsGroupSettings) -> dict:
     if "destination" in value:
         import capo_medialive.types.output_location_ref
 
-        out["destination"] = capo_medialive.types.output_location_ref.serialize_json(
+        out["destination"] = capo_medialive.types.output_location_ref._serialize_json(
             value["destination"]
         )
     if "directory_structure" in value:
         import capo_medialive.types.hls_directory_structure
 
         out["directoryStructure"] = (
-            capo_medialive.types.hls_directory_structure.serialize_json(
+            capo_medialive.types.hls_directory_structure._serialize_json(
                 value["directory_structure"]
             )
         )
@@ -255,27 +257,29 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_medialive.types.hls_discontinuity_tags
 
         out["discontinuityTags"] = (
-            capo_medialive.types.hls_discontinuity_tags.serialize_json(
+            capo_medialive.types.hls_discontinuity_tags._serialize_json(
                 value["discontinuity_tags"]
             )
         )
     if "encryption_type" in value:
         import capo_medialive.types.hls_encryption_type
 
-        out["encryptionType"] = capo_medialive.types.hls_encryption_type.serialize_json(
-            value["encryption_type"]
+        out["encryptionType"] = (
+            capo_medialive.types.hls_encryption_type._serialize_json(
+                value["encryption_type"]
+            )
         )
     if "hls_cdn_settings" in value:
         import capo_medialive.types.hls_cdn_settings
 
-        out["hlsCdnSettings"] = capo_medialive.types.hls_cdn_settings.serialize_json(
+        out["hlsCdnSettings"] = capo_medialive.types.hls_cdn_settings._serialize_json(
             value["hls_cdn_settings"]
         )
     if "hls_id3_segment_tagging" in value:
         import capo_medialive.types.hls_id3_segment_tagging_state
 
         out["hlsId3SegmentTagging"] = (
-            capo_medialive.types.hls_id3_segment_tagging_state.serialize_json(
+            capo_medialive.types.hls_id3_segment_tagging_state._serialize_json(
                 value["hls_id3_segment_tagging"]
             )
         )
@@ -283,7 +287,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_medialive.types.i_frame_only_playlist_type
 
         out["iFrameOnlyPlaylists"] = (
-            capo_medialive.types.i_frame_only_playlist_type.serialize_json(
+            capo_medialive.types.i_frame_only_playlist_type._serialize_json(
                 value["i_frame_only_playlists"]
             )
         )
@@ -291,7 +295,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_medialive.types.hls_incomplete_segment_behavior
 
         out["incompleteSegmentBehavior"] = (
-            capo_medialive.types.hls_incomplete_segment_behavior.serialize_json(
+            capo_medialive.types.hls_incomplete_segment_behavior._serialize_json(
                 value["incomplete_segment_behavior"]
             )
         )
@@ -301,20 +305,20 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_medialive.types.input_loss_action_for_hls_out
 
         out["inputLossAction"] = (
-            capo_medialive.types.input_loss_action_for_hls_out.serialize_json(
+            capo_medialive.types.input_loss_action_for_hls_out._serialize_json(
                 value["input_loss_action"]
             )
         )
     if "iv_in_manifest" in value:
         import capo_medialive.types.hls_iv_in_manifest
 
-        out["ivInManifest"] = capo_medialive.types.hls_iv_in_manifest.serialize_json(
+        out["ivInManifest"] = capo_medialive.types.hls_iv_in_manifest._serialize_json(
             value["iv_in_manifest"]
         )
     if "iv_source" in value:
         import capo_medialive.types.hls_iv_source
 
-        out["ivSource"] = capo_medialive.types.hls_iv_source.serialize_json(
+        out["ivSource"] = capo_medialive.types.hls_iv_source._serialize_json(
             value["iv_source"]
         )
     if "keep_segments" in value:
@@ -327,7 +331,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_medialive.types.key_provider_settings
 
         out["keyProviderSettings"] = (
-            capo_medialive.types.key_provider_settings.serialize_json(
+            capo_medialive.types.key_provider_settings._serialize_json(
                 value["key_provider_settings"]
             )
         )
@@ -335,7 +339,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_medialive.types.hls_manifest_compression
 
         out["manifestCompression"] = (
-            capo_medialive.types.hls_manifest_compression.serialize_json(
+            capo_medialive.types.hls_manifest_compression._serialize_json(
                 value["manifest_compression"]
             )
         )
@@ -343,7 +347,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_medialive.types.hls_manifest_duration_format
 
         out["manifestDurationFormat"] = (
-            capo_medialive.types.hls_manifest_duration_format.serialize_json(
+            capo_medialive.types.hls_manifest_duration_format._serialize_json(
                 value["manifest_duration_format"]
             )
         )
@@ -352,12 +356,12 @@ def serialize_json(value: HlsGroupSettings) -> dict:
     if "mode" in value:
         import capo_medialive.types.hls_mode
 
-        out["mode"] = capo_medialive.types.hls_mode.serialize_json(value["mode"])
+        out["mode"] = capo_medialive.types.hls_mode._serialize_json(value["mode"])
     if "output_selection" in value:
         import capo_medialive.types.hls_output_selection
 
         out["outputSelection"] = (
-            capo_medialive.types.hls_output_selection.serialize_json(
+            capo_medialive.types.hls_output_selection._serialize_json(
                 value["output_selection"]
             )
         )
@@ -365,7 +369,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_medialive.types.hls_program_date_time
 
         out["programDateTime"] = (
-            capo_medialive.types.hls_program_date_time.serialize_json(
+            capo_medialive.types.hls_program_date_time._serialize_json(
                 value["program_date_time"]
             )
         )
@@ -373,7 +377,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_medialive.types.hls_program_date_time_clock
 
         out["programDateTimeClock"] = (
-            capo_medialive.types.hls_program_date_time_clock.serialize_json(
+            capo_medialive.types.hls_program_date_time_clock._serialize_json(
                 value["program_date_time_clock"]
             )
         )
@@ -383,7 +387,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_medialive.types.hls_redundant_manifest
 
         out["redundantManifest"] = (
-            capo_medialive.types.hls_redundant_manifest.serialize_json(
+            capo_medialive.types.hls_redundant_manifest._serialize_json(
                 value["redundant_manifest"]
             )
         )
@@ -393,7 +397,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_medialive.types.hls_segmentation_mode
 
         out["segmentationMode"] = (
-            capo_medialive.types.hls_segmentation_mode.serialize_json(
+            capo_medialive.types.hls_segmentation_mode._serialize_json(
                 value["segmentation_mode"]
             )
         )
@@ -403,7 +407,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_medialive.types.hls_stream_inf_resolution
 
         out["streamInfResolution"] = (
-            capo_medialive.types.hls_stream_inf_resolution.serialize_json(
+            capo_medialive.types.hls_stream_inf_resolution._serialize_json(
                 value["stream_inf_resolution"]
             )
         )
@@ -411,7 +415,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_medialive.types.hls_timed_metadata_id3_frame
 
         out["timedMetadataId3Frame"] = (
-            capo_medialive.types.hls_timed_metadata_id3_frame.serialize_json(
+            capo_medialive.types.hls_timed_metadata_id3_frame._serialize_json(
                 value["timed_metadata_id3_frame"]
             )
         )
@@ -422,19 +426,19 @@ def serialize_json(value: HlsGroupSettings) -> dict:
     if "ts_file_mode" in value:
         import capo_medialive.types.hls_ts_file_mode
 
-        out["tsFileMode"] = capo_medialive.types.hls_ts_file_mode.serialize_json(
+        out["tsFileMode"] = capo_medialive.types.hls_ts_file_mode._serialize_json(
             value["ts_file_mode"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> HlsGroupSettings:
+def _deserialize_json(data: dict) -> HlsGroupSettings:
     out: HlsGroupSettings = {}  # type: ignore[typeddict-item]
     if data.get("adMarkers") is not None:
         import capo_medialive.types.__list_of_hls_ad_markers
 
         out["ad_markers"] = (
-            capo_medialive.types.__list_of_hls_ad_markers.deserialize_json(
+            capo_medialive.types.__list_of_hls_ad_markers._deserialize_json(
                 data["adMarkers"]
             )
         )
@@ -450,7 +454,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_medialive.types.__list_of_caption_language_mapping
 
         out["caption_language_mappings"] = (
-            capo_medialive.types.__list_of_caption_language_mapping.deserialize_json(
+            capo_medialive.types.__list_of_caption_language_mapping._deserialize_json(
                 data["captionLanguageMappings"]
             )
         )
@@ -458,21 +462,21 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_medialive.types.hls_caption_language_setting
 
         out["caption_language_setting"] = (
-            capo_medialive.types.hls_caption_language_setting.deserialize_json(
+            capo_medialive.types.hls_caption_language_setting._deserialize_json(
                 data["captionLanguageSetting"]
             )
         )
     if data.get("clientCache") is not None:
         import capo_medialive.types.hls_client_cache
 
-        out["client_cache"] = capo_medialive.types.hls_client_cache.deserialize_json(
+        out["client_cache"] = capo_medialive.types.hls_client_cache._deserialize_json(
             data["clientCache"]
         )
     if data.get("codecSpecification") is not None:
         import capo_medialive.types.hls_codec_specification
 
         out["codec_specification"] = (
-            capo_medialive.types.hls_codec_specification.deserialize_json(
+            capo_medialive.types.hls_codec_specification._deserialize_json(
                 data["codecSpecification"]
             )
         )
@@ -481,14 +485,14 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
     if data.get("destination") is not None:
         import capo_medialive.types.output_location_ref
 
-        out["destination"] = capo_medialive.types.output_location_ref.deserialize_json(
+        out["destination"] = capo_medialive.types.output_location_ref._deserialize_json(
             data["destination"]
         )
     if data.get("directoryStructure") is not None:
         import capo_medialive.types.hls_directory_structure
 
         out["directory_structure"] = (
-            capo_medialive.types.hls_directory_structure.deserialize_json(
+            capo_medialive.types.hls_directory_structure._deserialize_json(
                 data["directoryStructure"]
             )
         )
@@ -496,7 +500,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_medialive.types.hls_discontinuity_tags
 
         out["discontinuity_tags"] = (
-            capo_medialive.types.hls_discontinuity_tags.deserialize_json(
+            capo_medialive.types.hls_discontinuity_tags._deserialize_json(
                 data["discontinuityTags"]
             )
         )
@@ -504,7 +508,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_medialive.types.hls_encryption_type
 
         out["encryption_type"] = (
-            capo_medialive.types.hls_encryption_type.deserialize_json(
+            capo_medialive.types.hls_encryption_type._deserialize_json(
                 data["encryptionType"]
             )
         )
@@ -512,7 +516,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_medialive.types.hls_cdn_settings
 
         out["hls_cdn_settings"] = (
-            capo_medialive.types.hls_cdn_settings.deserialize_json(
+            capo_medialive.types.hls_cdn_settings._deserialize_json(
                 data["hlsCdnSettings"]
             )
         )
@@ -520,7 +524,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_medialive.types.hls_id3_segment_tagging_state
 
         out["hls_id3_segment_tagging"] = (
-            capo_medialive.types.hls_id3_segment_tagging_state.deserialize_json(
+            capo_medialive.types.hls_id3_segment_tagging_state._deserialize_json(
                 data["hlsId3SegmentTagging"]
             )
         )
@@ -528,7 +532,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_medialive.types.i_frame_only_playlist_type
 
         out["i_frame_only_playlists"] = (
-            capo_medialive.types.i_frame_only_playlist_type.deserialize_json(
+            capo_medialive.types.i_frame_only_playlist_type._deserialize_json(
                 data["iFrameOnlyPlaylists"]
             )
         )
@@ -536,7 +540,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_medialive.types.hls_incomplete_segment_behavior
 
         out["incomplete_segment_behavior"] = (
-            capo_medialive.types.hls_incomplete_segment_behavior.deserialize_json(
+            capo_medialive.types.hls_incomplete_segment_behavior._deserialize_json(
                 data["incompleteSegmentBehavior"]
             )
         )
@@ -546,7 +550,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_medialive.types.input_loss_action_for_hls_out
 
         out["input_loss_action"] = (
-            capo_medialive.types.input_loss_action_for_hls_out.deserialize_json(
+            capo_medialive.types.input_loss_action_for_hls_out._deserialize_json(
                 data["inputLossAction"]
             )
         )
@@ -554,14 +558,14 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_medialive.types.hls_iv_in_manifest
 
         out["iv_in_manifest"] = (
-            capo_medialive.types.hls_iv_in_manifest.deserialize_json(
+            capo_medialive.types.hls_iv_in_manifest._deserialize_json(
                 data["ivInManifest"]
             )
         )
     if data.get("ivSource") is not None:
         import capo_medialive.types.hls_iv_source
 
-        out["iv_source"] = capo_medialive.types.hls_iv_source.deserialize_json(
+        out["iv_source"] = capo_medialive.types.hls_iv_source._deserialize_json(
             data["ivSource"]
         )
     if data.get("keepSegments") is not None:
@@ -574,7 +578,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_medialive.types.key_provider_settings
 
         out["key_provider_settings"] = (
-            capo_medialive.types.key_provider_settings.deserialize_json(
+            capo_medialive.types.key_provider_settings._deserialize_json(
                 data["keyProviderSettings"]
             )
         )
@@ -582,7 +586,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_medialive.types.hls_manifest_compression
 
         out["manifest_compression"] = (
-            capo_medialive.types.hls_manifest_compression.deserialize_json(
+            capo_medialive.types.hls_manifest_compression._deserialize_json(
                 data["manifestCompression"]
             )
         )
@@ -590,7 +594,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_medialive.types.hls_manifest_duration_format
 
         out["manifest_duration_format"] = (
-            capo_medialive.types.hls_manifest_duration_format.deserialize_json(
+            capo_medialive.types.hls_manifest_duration_format._deserialize_json(
                 data["manifestDurationFormat"]
             )
         )
@@ -599,12 +603,12 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
     if data.get("mode") is not None:
         import capo_medialive.types.hls_mode
 
-        out["mode"] = capo_medialive.types.hls_mode.deserialize_json(data["mode"])
+        out["mode"] = capo_medialive.types.hls_mode._deserialize_json(data["mode"])
     if data.get("outputSelection") is not None:
         import capo_medialive.types.hls_output_selection
 
         out["output_selection"] = (
-            capo_medialive.types.hls_output_selection.deserialize_json(
+            capo_medialive.types.hls_output_selection._deserialize_json(
                 data["outputSelection"]
             )
         )
@@ -612,7 +616,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_medialive.types.hls_program_date_time
 
         out["program_date_time"] = (
-            capo_medialive.types.hls_program_date_time.deserialize_json(
+            capo_medialive.types.hls_program_date_time._deserialize_json(
                 data["programDateTime"]
             )
         )
@@ -620,7 +624,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_medialive.types.hls_program_date_time_clock
 
         out["program_date_time_clock"] = (
-            capo_medialive.types.hls_program_date_time_clock.deserialize_json(
+            capo_medialive.types.hls_program_date_time_clock._deserialize_json(
                 data["programDateTimeClock"]
             )
         )
@@ -630,7 +634,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_medialive.types.hls_redundant_manifest
 
         out["redundant_manifest"] = (
-            capo_medialive.types.hls_redundant_manifest.deserialize_json(
+            capo_medialive.types.hls_redundant_manifest._deserialize_json(
                 data["redundantManifest"]
             )
         )
@@ -640,7 +644,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_medialive.types.hls_segmentation_mode
 
         out["segmentation_mode"] = (
-            capo_medialive.types.hls_segmentation_mode.deserialize_json(
+            capo_medialive.types.hls_segmentation_mode._deserialize_json(
                 data["segmentationMode"]
             )
         )
@@ -650,7 +654,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_medialive.types.hls_stream_inf_resolution
 
         out["stream_inf_resolution"] = (
-            capo_medialive.types.hls_stream_inf_resolution.deserialize_json(
+            capo_medialive.types.hls_stream_inf_resolution._deserialize_json(
                 data["streamInfResolution"]
             )
         )
@@ -658,7 +662,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_medialive.types.hls_timed_metadata_id3_frame
 
         out["timed_metadata_id3_frame"] = (
-            capo_medialive.types.hls_timed_metadata_id3_frame.deserialize_json(
+            capo_medialive.types.hls_timed_metadata_id3_frame._deserialize_json(
                 data["timedMetadataId3Frame"]
             )
         )
@@ -669,7 +673,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
     if data.get("tsFileMode") is not None:
         import capo_medialive.types.hls_ts_file_mode
 
-        out["ts_file_mode"] = capo_medialive.types.hls_ts_file_mode.deserialize_json(
+        out["ts_file_mode"] = capo_medialive.types.hls_ts_file_mode._deserialize_json(
             data["tsFileMode"]
         )
     return out

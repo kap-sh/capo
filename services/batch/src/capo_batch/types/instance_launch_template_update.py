@@ -44,7 +44,7 @@ class InstanceLaunchTemplateUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceLaunchTemplateUpdate) -> dict:
+def _serialize_json(value: InstanceLaunchTemplateUpdate) -> dict:
     out: dict = {}
     if "ec2_instance_profile_arn" in value:
         out["ec2InstanceProfileArn"] = value["ec2_instance_profile_arn"]
@@ -52,7 +52,7 @@ def serialize_json(value: InstanceLaunchTemplateUpdate) -> dict:
         import capo_batch.types.managed_instances_network_configuration
 
         out["networkConfiguration"] = (
-            capo_batch.types.managed_instances_network_configuration.serialize_json(
+            capo_batch.types.managed_instances_network_configuration._serialize_json(
                 value["network_configuration"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_json(value: InstanceLaunchTemplateUpdate) -> dict:
         import capo_batch.types.instance_requirements_request
 
         out["instanceRequirements"] = (
-            capo_batch.types.instance_requirements_request.serialize_json(
+            capo_batch.types.instance_requirements_request._serialize_json(
                 value["instance_requirements"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_json(value: InstanceLaunchTemplateUpdate) -> dict:
         import capo_batch.types.managed_instances_storage_configuration
 
         out["storageConfiguration"] = (
-            capo_batch.types.managed_instances_storage_configuration.serialize_json(
+            capo_batch.types.managed_instances_storage_configuration._serialize_json(
                 value["storage_configuration"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_json(value: InstanceLaunchTemplateUpdate) -> dict:
         import capo_batch.types.capacity_reservation_request
 
         out["capacityReservations"] = (
-            capo_batch.types.capacity_reservation_request.serialize_json(
+            capo_batch.types.capacity_reservation_request._serialize_json(
                 value["capacity_reservations"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_json(value: InstanceLaunchTemplateUpdate) -> dict:
         import capo_batch.types.managed_instances_local_storage_configuration
 
         out["localStorageConfiguration"] = (
-            capo_batch.types.managed_instances_local_storage_configuration.serialize_json(
+            capo_batch.types.managed_instances_local_storage_configuration._serialize_json(
                 value["local_storage_configuration"]
             )
         )

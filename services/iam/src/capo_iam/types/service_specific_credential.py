@@ -48,13 +48,13 @@ class ServiceSpecificCredential(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ServiceSpecificCredential:
+def _deserialize_query(el: Element) -> ServiceSpecificCredential:
     out: ServiceSpecificCredential = {}  # type: ignore[typeddict-item]
     child_create_date = el.find("CreateDate")
     if child_create_date is not None:
         import capo_iam.types.date_type
 
-        out["create_date"] = capo_iam.types.date_type.deserialize_query(
+        out["create_date"] = capo_iam.types.date_type._deserialize_query(
             child_create_date
         )
     else:
@@ -67,7 +67,7 @@ def deserialize_query(el: Element) -> ServiceSpecificCredential:
     if child_expiration_date is not None:
         import capo_iam.types.date_type
 
-        out["expiration_date"] = capo_iam.types.date_type.deserialize_query(
+        out["expiration_date"] = capo_iam.types.date_type._deserialize_query(
             child_expiration_date
         )
     child_service_name = el.find("ServiceName")
@@ -109,7 +109,7 @@ def deserialize_query(el: Element) -> ServiceSpecificCredential:
     if child_status is not None:
         import capo_iam.types.status_type
 
-        out["status"] = capo_iam.types.status_type.deserialize_query(child_status)
+        out["status"] = capo_iam.types.status_type._deserialize_query(child_status)
     else:
         import typing
 
@@ -117,7 +117,7 @@ def deserialize_query(el: Element) -> ServiceSpecificCredential:
     return out
 
 
-def redact_sensitive(value: ServiceSpecificCredential) -> dict[str, Any]:
+def _redact_sensitive(value: ServiceSpecificCredential) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "service_password" in value:
         out["service_password"] = "*** Sensitive Data Redacted ***"

@@ -14,13 +14,13 @@ class TransformationLambdaConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransformationLambdaConfiguration) -> dict:
+def _serialize_json(value: TransformationLambdaConfiguration) -> dict:
     out: dict = {}
     out["lambdaArn"] = value["lambda_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> TransformationLambdaConfiguration:
+def _deserialize_json(data: dict) -> TransformationLambdaConfiguration:
     out: TransformationLambdaConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("lambdaArn") is not None:
         out["lambda_arn"] = data["lambdaArn"]

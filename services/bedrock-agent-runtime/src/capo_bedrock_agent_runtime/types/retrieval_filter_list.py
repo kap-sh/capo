@@ -11,16 +11,16 @@ RetrievalFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrievalFilterList) -> list:
+def _serialize_json(value: RetrievalFilterList) -> list:
     import capo_bedrock_agent_runtime.types.retrieval_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agent_runtime.types.retrieval_filter.serialize_json(item)
+            capo_bedrock_agent_runtime.types.retrieval_filter._serialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: RetrievalFilterList) -> list[Any]:
+def _redact_sensitive(value: RetrievalFilterList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

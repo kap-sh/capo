@@ -17,13 +17,13 @@ class DescribeAssessmentRunsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeAssessmentRunsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeAssessmentRunsResponse:
     out: DescribeAssessmentRunsResponse = {}  # type: ignore[typeddict-item]
     if data.get("assessmentRuns") is not None:
         import capo_inspector.types.assessment_run_list
 
         out["assessment_runs"] = (
-            capo_inspector.types.assessment_run_list.deserialize_aws_json_1_1(
+            capo_inspector.types.assessment_run_list._deserialize_aws_json_1_1(
                 data["assessmentRuns"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAssessmentRunsResponse:
         import capo_inspector.types.failed_items
 
         out["failed_items"] = (
-            capo_inspector.types.failed_items.deserialize_aws_json_1_1(
+            capo_inspector.types.failed_items._deserialize_aws_json_1_1(
                 data["failedItems"]
             )
         )

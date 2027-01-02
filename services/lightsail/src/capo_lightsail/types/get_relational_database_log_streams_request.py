@@ -14,7 +14,7 @@ class GetRelationalDatabaseLogStreamsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRelationalDatabaseLogStreamsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetRelationalDatabaseLogStreamsRequest) -> dict:
     out: dict = {}
     out["relationalDatabaseName"] = value["relational_database_name"]
     return out

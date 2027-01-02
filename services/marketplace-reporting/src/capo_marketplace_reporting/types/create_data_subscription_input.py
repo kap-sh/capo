@@ -31,13 +31,13 @@ class CreateDataSubscriptionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDataSubscriptionInput) -> dict:
+def _serialize_json(value: CreateDataSubscriptionInput) -> dict:
     out: dict = {}
     out["datasetIdentifier"] = value["dataset_identifier"]
     import capo_marketplace_reporting.types.delivery_method
 
     out["deliveryMethod"] = (
-        capo_marketplace_reporting.types.delivery_method.serialize_json(
+        capo_marketplace_reporting.types.delivery_method._serialize_json(
             value["delivery_method"]
         )
     )
@@ -48,7 +48,7 @@ def serialize_json(value: CreateDataSubscriptionInput) -> dict:
     if "tags" in value:
         import capo_marketplace_reporting.types.tag_map
 
-        out["tags"] = capo_marketplace_reporting.types.tag_map.serialize_json(
+        out["tags"] = capo_marketplace_reporting.types.tag_map._serialize_json(
             value["tags"]
         )
     return out

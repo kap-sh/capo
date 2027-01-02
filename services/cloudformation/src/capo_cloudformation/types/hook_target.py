@@ -29,14 +29,14 @@ class HookTarget(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> HookTarget:
+def _deserialize_query(el: Element) -> HookTarget:
     out: HookTarget = {}  # type: ignore[typeddict-item]
     child_target_type = el.find("TargetType")
     if child_target_type is not None:
         import capo_cloudformation.types.hook_target_type
 
         out["target_type"] = (
-            capo_cloudformation.types.hook_target_type.deserialize_query(
+            capo_cloudformation.types.hook_target_type._deserialize_query(
                 child_target_type
             )
         )
@@ -50,7 +50,7 @@ def deserialize_query(el: Element) -> HookTarget:
     if child_action is not None:
         import capo_cloudformation.types.hook_target_action
 
-        out["action"] = capo_cloudformation.types.hook_target_action.deserialize_query(
+        out["action"] = capo_cloudformation.types.hook_target_action._deserialize_query(
             child_action
         )
     return out

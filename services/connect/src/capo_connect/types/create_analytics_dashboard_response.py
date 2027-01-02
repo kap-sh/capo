@@ -17,7 +17,7 @@ class CreateAnalyticsDashboardResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAnalyticsDashboardResponse:
+def _deserialize_json(data: dict) -> CreateAnalyticsDashboardResponse:
     out: CreateAnalyticsDashboardResponse = {}  # type: ignore[typeddict-item]
     if data.get("DashboardArn") is not None:
         out["dashboard_arn"] = data["DashboardArn"]

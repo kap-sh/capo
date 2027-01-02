@@ -9,5 +9,5 @@ RouteSpanRailwayCrossingAttribute: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RouteSpanRailwayCrossingAttribute:
+def _deserialize_json(data: str) -> RouteSpanRailwayCrossingAttribute:
     return cast(RouteSpanRailwayCrossingAttribute, data)

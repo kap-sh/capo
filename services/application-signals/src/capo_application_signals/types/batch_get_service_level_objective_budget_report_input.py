@@ -18,17 +18,19 @@ class BatchGetServiceLevelObjectiveBudgetReportInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetServiceLevelObjectiveBudgetReportInput) -> dict:
+def _serialize_json(value: BatchGetServiceLevelObjectiveBudgetReportInput) -> dict:
     out: dict = {}
     import capo_application_signals.types._prelude.timestamp
 
-    out["Timestamp"] = capo_application_signals.types._prelude.timestamp.serialize_json(
-        value["timestamp"]
+    out["Timestamp"] = (
+        capo_application_signals.types._prelude.timestamp._serialize_json(
+            value["timestamp"]
+        )
     )
     import capo_application_signals.types.service_level_objective_ids
 
     out["SloIds"] = (
-        capo_application_signals.types.service_level_objective_ids.serialize_json(
+        capo_application_signals.types.service_level_objective_ids._serialize_json(
             value["slo_ids"]
         )
     )

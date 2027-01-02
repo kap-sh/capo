@@ -16,5 +16,5 @@ AllowListStatusCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AllowListStatusCode:
+def _deserialize_json(data: str) -> AllowListStatusCode:
     return cast(AllowListStatusCode, data)

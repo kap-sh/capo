@@ -25,14 +25,14 @@ class DescribeSharedDirectoriesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSharedDirectoriesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeSharedDirectoriesRequest) -> dict:
     out: dict = {}
     out["OwnerDirectoryId"] = value["owner_directory_id"]
     if "shared_directory_ids" in value:
         import capo_directory_service.types.directory_ids
 
         out["SharedDirectoryIds"] = (
-            capo_directory_service.types.directory_ids.serialize_aws_json_1_1(
+            capo_directory_service.types.directory_ids._serialize_aws_json_1_1(
                 value["shared_directory_ids"]
             )
         )
@@ -44,14 +44,14 @@ def serialize_aws_json_1_1(value: DescribeSharedDirectoriesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeSharedDirectoriesRequest) -> dict:
+def _serialize_cbor(value: DescribeSharedDirectoriesRequest) -> dict:
     out: dict = {}
     out["OwnerDirectoryId"] = value["owner_directory_id"]
     if "shared_directory_ids" in value:
         import capo_directory_service.types.directory_ids
 
         out["SharedDirectoryIds"] = (
-            capo_directory_service.types.directory_ids.serialize_cbor(
+            capo_directory_service.types.directory_ids._serialize_cbor(
                 value["shared_directory_ids"]
             )
         )

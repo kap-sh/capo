@@ -13,12 +13,12 @@ class MediaAnalysisManifestSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MediaAnalysisManifestSummary:
+def _deserialize_aws_json_1_1(data: dict) -> MediaAnalysisManifestSummary:
     out: MediaAnalysisManifestSummary = {}  # type: ignore[typeddict-item]
     if data.get("S3Object") is not None:
         import capo_rekognition.types.s3_object
 
-        out["s3_object"] = capo_rekognition.types.s3_object.deserialize_aws_json_1_1(
+        out["s3_object"] = capo_rekognition.types.s3_object._deserialize_aws_json_1_1(
             data["S3Object"]
         )
     return out

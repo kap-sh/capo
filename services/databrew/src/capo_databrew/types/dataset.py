@@ -51,7 +51,7 @@ class Dataset(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Dataset:
+def _deserialize_json(data: dict) -> Dataset:
     out: Dataset = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> Dataset:
     if data.get("CreateDate") is not None:
         import capo_databrew.types.date
 
-        out["create_date"] = capo_databrew.types.date.deserialize_json(
+        out["create_date"] = capo_databrew.types.date._deserialize_json(
             data["CreateDate"]
         )
     if data.get("Name") is not None:
@@ -70,25 +70,25 @@ def deserialize_json(data: dict) -> Dataset:
     if data.get("Format") is not None:
         import capo_databrew.types.input_format
 
-        out["format"] = capo_databrew.types.input_format.deserialize_json(
+        out["format"] = capo_databrew.types.input_format._deserialize_json(
             data["Format"]
         )
     if data.get("FormatOptions") is not None:
         import capo_databrew.types.format_options
 
-        out["format_options"] = capo_databrew.types.format_options.deserialize_json(
+        out["format_options"] = capo_databrew.types.format_options._deserialize_json(
             data["FormatOptions"]
         )
     if data.get("Input") is not None:
         import capo_databrew.types.input
 
-        out["input"] = capo_databrew.types.input.deserialize_json(data["Input"])
+        out["input"] = capo_databrew.types.input._deserialize_json(data["Input"])
     else:
         raise DeserializationError("Dataset.input required")
     if data.get("LastModifiedDate") is not None:
         import capo_databrew.types.date
 
-        out["last_modified_date"] = capo_databrew.types.date.deserialize_json(
+        out["last_modified_date"] = capo_databrew.types.date._deserialize_json(
             data["LastModifiedDate"]
         )
     if data.get("LastModifiedBy") is not None:
@@ -96,17 +96,17 @@ def deserialize_json(data: dict) -> Dataset:
     if data.get("Source") is not None:
         import capo_databrew.types.source
 
-        out["source"] = capo_databrew.types.source.deserialize_json(data["Source"])
+        out["source"] = capo_databrew.types.source._deserialize_json(data["Source"])
     if data.get("PathOptions") is not None:
         import capo_databrew.types.path_options
 
-        out["path_options"] = capo_databrew.types.path_options.deserialize_json(
+        out["path_options"] = capo_databrew.types.path_options._deserialize_json(
             data["PathOptions"]
         )
     if data.get("Tags") is not None:
         import capo_databrew.types.tag_map
 
-        out["tags"] = capo_databrew.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_databrew.types.tag_map._deserialize_json(data["Tags"])
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]
     return out

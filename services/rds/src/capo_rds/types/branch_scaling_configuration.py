@@ -21,7 +21,7 @@ class BranchScalingConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: BranchScalingConfiguration, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -49,7 +49,7 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> BranchScalingConfiguration:
+def _deserialize_query(el: Element) -> BranchScalingConfiguration:
     out: BranchScalingConfiguration = {}  # type: ignore[typeddict-item]
     child_max_capacity = el.find("MaxCapacity")
     if child_max_capacity is not None:

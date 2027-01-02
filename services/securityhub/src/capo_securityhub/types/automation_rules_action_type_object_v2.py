@@ -16,13 +16,13 @@ class AutomationRulesActionTypeObjectV2(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomationRulesActionTypeObjectV2:
+def _deserialize_json(data: dict) -> AutomationRulesActionTypeObjectV2:
     out: AutomationRulesActionTypeObjectV2 = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_securityhub.types.automation_rules_action_type_v2
 
         out["type"] = (
-            capo_securityhub.types.automation_rules_action_type_v2.deserialize_json(
+            capo_securityhub.types.automation_rules_action_type_v2._deserialize_json(
                 data["Type"]
             )
         )

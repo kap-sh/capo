@@ -10,9 +10,9 @@ PackageVersionOriginType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageVersionOriginType) -> str:
+def _serialize_json(value: PackageVersionOriginType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PackageVersionOriginType:
+def _deserialize_json(data: str) -> PackageVersionOriginType:
     return cast(PackageVersionOriginType, data)

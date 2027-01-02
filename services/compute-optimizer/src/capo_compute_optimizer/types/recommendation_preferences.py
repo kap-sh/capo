@@ -16,13 +16,13 @@ class RecommendationPreferences(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RecommendationPreferences) -> dict:
+def _serialize_aws_json_1_0(value: RecommendationPreferences) -> dict:
     out: dict = {}
     if "cpu_vendor_architectures" in value:
         import capo_compute_optimizer.types.cpu_vendor_architectures
 
         out["cpuVendorArchitectures"] = (
-            capo_compute_optimizer.types.cpu_vendor_architectures.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.cpu_vendor_architectures._serialize_aws_json_1_0(
                 value["cpu_vendor_architectures"]
             )
         )
@@ -30,13 +30,13 @@ def serialize_aws_json_1_0(value: RecommendationPreferences) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RecommendationPreferences) -> dict:
+def _serialize_cbor(value: RecommendationPreferences) -> dict:
     out: dict = {}
     if "cpu_vendor_architectures" in value:
         import capo_compute_optimizer.types.cpu_vendor_architectures
 
         out["cpuVendorArchitectures"] = (
-            capo_compute_optimizer.types.cpu_vendor_architectures.serialize_cbor(
+            capo_compute_optimizer.types.cpu_vendor_architectures._serialize_cbor(
                 value["cpu_vendor_architectures"]
             )
         )

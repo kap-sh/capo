@@ -45,7 +45,7 @@ class GetControlStatusOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetControlStatusOutput:
+def _deserialize_cbor(data: dict) -> GetControlStatusOutput:
     out: GetControlStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("controlId") is not None:
         out["control_id"] = data["controlId"]
@@ -56,7 +56,7 @@ def deserialize_cbor(data: dict) -> GetControlStatusOutput:
     if data.get("status") is not None:
         import capo_assurance.types.compliance_status
 
-        out["status"] = capo_assurance.types.compliance_status.deserialize_cbor(
+        out["status"] = capo_assurance.types.compliance_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -78,7 +78,7 @@ def deserialize_cbor(data: dict) -> GetControlStatusOutput:
     if data.get("statusOverride") is not None:
         import capo_assurance.types.status_override
 
-        out["status_override"] = capo_assurance.types.status_override.deserialize_cbor(
+        out["status_override"] = capo_assurance.types.status_override._deserialize_cbor(
             data["statusOverride"]
         )
     if data.get("lastAssessmentId") is not None:
@@ -87,7 +87,7 @@ def deserialize_cbor(data: dict) -> GetControlStatusOutput:
         import capo_assurance.types._prelude.timestamp
 
         out["last_assessed_at"] = (
-            capo_assurance.types._prelude.timestamp.deserialize_cbor(
+            capo_assurance.types._prelude.timestamp._deserialize_cbor(
                 data["lastAssessedAt"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_cbor(data: dict) -> GetControlStatusOutput:
         import capo_assurance.types.assessment_status
 
         out["last_assessment_status"] = (
-            capo_assurance.types.assessment_status.deserialize_cbor(
+            capo_assurance.types.assessment_status._deserialize_cbor(
                 data["lastAssessmentStatus"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_cbor(data: dict) -> GetControlStatusOutput:
         import capo_assurance.types.requirement_status_list
 
         out["requirement_statuses"] = (
-            capo_assurance.types.requirement_status_list.deserialize_cbor(
+            capo_assurance.types.requirement_status_list._deserialize_cbor(
                 data["requirementStatuses"]
             )
         )
@@ -112,19 +112,19 @@ def deserialize_cbor(data: dict) -> GetControlStatusOutput:
     return out
 
 
-def redact_sensitive(value: GetControlStatusOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetControlStatusOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "status_override" in value:
         import capo_assurance.types.status_override
 
-        out["status_override"] = capo_assurance.types.status_override.redact_sensitive(
+        out["status_override"] = capo_assurance.types.status_override._redact_sensitive(
             value["status_override"]
         )
     if "requirement_statuses" in value:
         import capo_assurance.types.requirement_status_list
 
         out["requirement_statuses"] = (
-            capo_assurance.types.requirement_status_list.redact_sensitive(
+            capo_assurance.types.requirement_status_list._redact_sensitive(
                 value["requirement_statuses"]
             )
         )

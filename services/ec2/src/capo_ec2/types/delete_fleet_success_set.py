@@ -13,23 +13,23 @@ DeleteFleetSuccessSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteFleetSuccessSet:
+def _deserialize_ec2_query(el: Element) -> DeleteFleetSuccessSet:
     import capo_ec2.types.delete_fleet_success_item
 
     out: DeleteFleetSuccessSet = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.delete_fleet_success_item.deserialize_ec2_query(child)
+            capo_ec2.types.delete_fleet_success_item._deserialize_ec2_query(child)
         )
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> DeleteFleetSuccessSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> DeleteFleetSuccessSet:
     import capo_ec2.types.delete_fleet_success_item
 
     out: DeleteFleetSuccessSet = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.delete_fleet_success_item.deserialize_ec2_query(child)
+            capo_ec2.types.delete_fleet_success_item._deserialize_ec2_query(child)
         )
     return out

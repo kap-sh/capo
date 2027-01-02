@@ -19,13 +19,13 @@ class ListChannelsModeratedByAppInstanceUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListChannelsModeratedByAppInstanceUserResponse:
+def _deserialize_json(data: dict) -> ListChannelsModeratedByAppInstanceUserResponse:
     out: ListChannelsModeratedByAppInstanceUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("Channels") is not None:
         import capo_chime_sdk_messaging.types.channel_moderated_by_app_instance_user_summary_list
 
         out["channels"] = (
-            capo_chime_sdk_messaging.types.channel_moderated_by_app_instance_user_summary_list.deserialize_json(
+            capo_chime_sdk_messaging.types.channel_moderated_by_app_instance_user_summary_list._deserialize_json(
                 data["Channels"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> ListChannelsModeratedByAppInstanceUserRespon
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: ListChannelsModeratedByAppInstanceUserResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -42,7 +42,7 @@ def redact_sensitive(
         import capo_chime_sdk_messaging.types.channel_moderated_by_app_instance_user_summary_list
 
         out["channels"] = (
-            capo_chime_sdk_messaging.types.channel_moderated_by_app_instance_user_summary_list.redact_sensitive(
+            capo_chime_sdk_messaging.types.channel_moderated_by_app_instance_user_summary_list._redact_sensitive(
                 value["channels"]
             )
         )

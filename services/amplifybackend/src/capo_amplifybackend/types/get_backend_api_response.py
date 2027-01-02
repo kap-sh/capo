@@ -25,7 +25,7 @@ class GetBackendAPIResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBackendAPIResponse:
+def _deserialize_json(data: dict) -> GetBackendAPIResponse:
     out: GetBackendAPIResponse = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:
         out["app_id"] = data["appId"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> GetBackendAPIResponse:
         import capo_amplifybackend.types.backend_api_resource_config
 
         out["resource_config"] = (
-            capo_amplifybackend.types.backend_api_resource_config.deserialize_json(
+            capo_amplifybackend.types.backend_api_resource_config._deserialize_json(
                 data["resourceConfig"]
             )
         )

@@ -14,7 +14,7 @@ class EnvironmentExitSessionActionDefinitionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnvironmentExitSessionActionDefinitionSummary:
+def _deserialize_json(data: dict) -> EnvironmentExitSessionActionDefinitionSummary:
     out: EnvironmentExitSessionActionDefinitionSummary = {}  # type: ignore[typeddict-item]
     if data.get("environmentId") is not None:
         out["environment_id"] = data["environmentId"]

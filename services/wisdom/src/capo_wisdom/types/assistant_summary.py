@@ -42,7 +42,7 @@ class AssistantSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssistantSummary:
+def _deserialize_json(data: dict) -> AssistantSummary:
     out: AssistantSummary = {}  # type: ignore[typeddict-item]
     if data.get("assistantId") is not None:
         out["assistant_id"] = data["assistantId"]
@@ -69,12 +69,12 @@ def deserialize_json(data: dict) -> AssistantSummary:
     if data.get("tags") is not None:
         import capo_wisdom.types.tags
 
-        out["tags"] = capo_wisdom.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_wisdom.types.tags._deserialize_json(data["tags"])
     if data.get("serverSideEncryptionConfiguration") is not None:
         import capo_wisdom.types.server_side_encryption_configuration
 
         out["server_side_encryption_configuration"] = (
-            capo_wisdom.types.server_side_encryption_configuration.deserialize_json(
+            capo_wisdom.types.server_side_encryption_configuration._deserialize_json(
                 data["serverSideEncryptionConfiguration"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> AssistantSummary:
         import capo_wisdom.types.assistant_integration_configuration
 
         out["integration_configuration"] = (
-            capo_wisdom.types.assistant_integration_configuration.deserialize_json(
+            capo_wisdom.types.assistant_integration_configuration._deserialize_json(
                 data["integrationConfiguration"]
             )
         )

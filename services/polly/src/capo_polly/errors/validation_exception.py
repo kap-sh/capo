@@ -26,7 +26,7 @@ class ValidationException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ValidationException_:
+def _deserialize_json(data: dict) -> ValidationException_:
     out: ValidationException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> ValidationException_:
     if data.get("reason") is not None:
         import capo_polly.types.validation_exception_reason
 
-        out["reason"] = capo_polly.types.validation_exception_reason.deserialize_json(
+        out["reason"] = capo_polly.types.validation_exception_reason._deserialize_json(
             data["reason"]
         )
     else:
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> ValidationException_:
         import capo_polly.types.validation_exception_field_list
 
         out["fields"] = (
-            capo_polly.types.validation_exception_field_list.deserialize_json(
+            capo_polly.types.validation_exception_field_list._deserialize_json(
                 data["fields"]
             )
         )
@@ -78,16 +78,16 @@ class ValidationException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ValidationException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)
 
 
-def deserialize_event_json(message: Message) -> ValidationException_:
+def _deserialize_event_json(message: Message) -> ValidationException_:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: ValidationException_ = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

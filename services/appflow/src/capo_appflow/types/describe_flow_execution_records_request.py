@@ -20,7 +20,7 @@ class DescribeFlowExecutionRecordsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeFlowExecutionRecordsRequest) -> dict:
+def _serialize_json(value: DescribeFlowExecutionRecordsRequest) -> dict:
     out: dict = {}
     out["flowName"] = value["flow_name"]
     if "max_results" in value:

@@ -19,18 +19,18 @@ class GroupByRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupByRule) -> dict:
+def _serialize_json(value: GroupByRule) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_securityhub.types.ocsf_finding_filters
 
-        out["Filters"] = capo_securityhub.types.ocsf_finding_filters.serialize_json(
+        out["Filters"] = capo_securityhub.types.ocsf_finding_filters._serialize_json(
             value["filters"]
         )
     if "group_by_field" in value:
         import capo_securityhub.types.group_by_field
 
-        out["GroupByField"] = capo_securityhub.types.group_by_field.serialize_json(
+        out["GroupByField"] = capo_securityhub.types.group_by_field._serialize_json(
             value["group_by_field"]
         )
     return out

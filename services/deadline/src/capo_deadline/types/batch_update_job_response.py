@@ -14,12 +14,12 @@ class BatchUpdateJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchUpdateJobResponse:
+def _deserialize_json(data: dict) -> BatchUpdateJobResponse:
     out: BatchUpdateJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("errors") is not None:
         import capo_deadline.types.batch_update_job_errors
 
-        out["errors"] = capo_deadline.types.batch_update_job_errors.deserialize_json(
+        out["errors"] = capo_deadline.types.batch_update_job_errors._deserialize_json(
             data["errors"]
         )
     else:

@@ -21,7 +21,7 @@ class PostLaunchActionsStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PostLaunchActionsStatus:
+def _deserialize_json(data: dict) -> PostLaunchActionsStatus:
     out: PostLaunchActionsStatus = {}  # type: ignore[typeddict-item]
     if data.get("ssmAgentDiscoveryDatetime") is not None:
         out["ssm_agent_discovery_datetime"] = data["ssmAgentDiscoveryDatetime"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> PostLaunchActionsStatus:
         import capo_mgn.types.post_launch_actions_launch_status_list
 
         out["post_launch_actions_launch_status_list"] = (
-            capo_mgn.types.post_launch_actions_launch_status_list.deserialize_json(
+            capo_mgn.types.post_launch_actions_launch_status_list._deserialize_json(
                 data["postLaunchActionsLaunchStatusList"]
             )
         )

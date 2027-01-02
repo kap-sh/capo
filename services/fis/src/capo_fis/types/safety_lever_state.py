@@ -19,12 +19,12 @@ class SafetyLeverState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SafetyLeverState:
+def _deserialize_json(data: dict) -> SafetyLeverState:
     out: SafetyLeverState = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_fis.types.safety_lever_status
 
-        out["status"] = capo_fis.types.safety_lever_status.deserialize_json(
+        out["status"] = capo_fis.types.safety_lever_status._deserialize_json(
             data["status"]
         )
     if data.get("reason") is not None:

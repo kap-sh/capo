@@ -30,7 +30,7 @@ class AwsEcsTaskDefinitionVolumesEfsVolumeConfigurationDetails(TypedDict, closed
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsEcsTaskDefinitionVolumesEfsVolumeConfigurationDetails,
 ) -> dict:
     out: dict = {}
@@ -38,7 +38,7 @@ def serialize_json(
         import capo_securityhub.types.aws_ecs_task_definition_volumes_efs_volume_configuration_authorization_config_details
 
         out["AuthorizationConfig"] = (
-            capo_securityhub.types.aws_ecs_task_definition_volumes_efs_volume_configuration_authorization_config_details.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_volumes_efs_volume_configuration_authorization_config_details._serialize_json(
                 value["authorization_config"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsEcsTaskDefinitionVolumesEfsVolumeConfigurationDetails:
     out: AwsEcsTaskDefinitionVolumesEfsVolumeConfigurationDetails = {}  # type: ignore[typeddict-item]
@@ -61,7 +61,7 @@ def deserialize_json(
         import capo_securityhub.types.aws_ecs_task_definition_volumes_efs_volume_configuration_authorization_config_details
 
         out["authorization_config"] = (
-            capo_securityhub.types.aws_ecs_task_definition_volumes_efs_volume_configuration_authorization_config_details.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_volumes_efs_volume_configuration_authorization_config_details._deserialize_json(
                 data["AuthorizationConfig"]
             )
         )

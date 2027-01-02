@@ -21,7 +21,7 @@ class DnsConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DnsConfiguration:
+def _deserialize_xml(el: Element) -> DnsConfiguration:
     out: DnsConfiguration = {}  # type: ignore[typeddict-item]
     child_domain = el.find("Domain")
     if child_domain is not None:
@@ -32,7 +32,7 @@ def deserialize_xml(el: Element) -> DnsConfiguration:
     if child_status is not None:
         import capo_cloudfront.types.dns_configuration_status
 
-        out["status"] = capo_cloudfront.types.dns_configuration_status.deserialize_xml(
+        out["status"] = capo_cloudfront.types.dns_configuration_status._deserialize_xml(
             child_status
         )
     else:

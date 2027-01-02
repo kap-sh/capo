@@ -63,7 +63,7 @@ class GetResourceSnapshotJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetResourceSnapshotJobResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetResourceSnapshotJobResponse:
     out: GetResourceSnapshotJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:
         out["catalog"] = data["Catalog"]
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetResourceSnapshotJobResponse:
         import capo_partnercentral_selling.types.resource_type
 
         out["resource_type"] = (
-            capo_partnercentral_selling.types.resource_type.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.resource_type._deserialize_aws_json_1_0(
                 data["ResourceType"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetResourceSnapshotJobResponse:
         import capo_partnercentral_selling.types.date_time
 
         out["created_at"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetResourceSnapshotJobResponse:
         import capo_partnercentral_selling.types.resource_snapshot_job_status
 
         out["status"] = (
-            capo_partnercentral_selling.types.resource_snapshot_job_status.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.resource_snapshot_job_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetResourceSnapshotJobResponse:
         import capo_partnercentral_selling.types.date_time
 
         out["last_successful_execution_date"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["LastSuccessfulExecutionDate"]
             )
         )

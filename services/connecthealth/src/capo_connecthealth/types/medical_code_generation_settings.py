@@ -9,7 +9,7 @@ class MedicalCodeGenerationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MedicalCodeGenerationSettings) -> dict:
+def _serialize_json(value: MedicalCodeGenerationSettings) -> dict:
     out: dict = {}
     out["enabled"] = value["enabled"]
     return out

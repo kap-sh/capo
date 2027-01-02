@@ -19,7 +19,7 @@ class ListPipelineEndpointsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPipelineEndpointsResponse:
+def _deserialize_json(data: dict) -> ListPipelineEndpointsResponse:
     out: ListPipelineEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListPipelineEndpointsResponse:
         import capo_osis.types.pipeline_endpoints_summary_list
 
         out["pipeline_endpoints"] = (
-            capo_osis.types.pipeline_endpoints_summary_list.deserialize_json(
+            capo_osis.types.pipeline_endpoints_summary_list._deserialize_json(
                 data["PipelineEndpoints"]
             )
         )

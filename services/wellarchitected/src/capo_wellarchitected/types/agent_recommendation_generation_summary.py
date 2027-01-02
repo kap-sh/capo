@@ -51,7 +51,7 @@ class AgentRecommendationGenerationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentRecommendationGenerationSummary:
+def _deserialize_json(data: dict) -> AgentRecommendationGenerationSummary:
     out: AgentRecommendationGenerationSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> AgentRecommendationGenerationSummary:
     if data.get("status") is not None:
         import capo_wellarchitected.types.generation_status
 
-        out["status"] = capo_wellarchitected.types.generation_status.deserialize_json(
+        out["status"] = capo_wellarchitected.types.generation_status._deserialize_json(
             data["status"]
         )
     else:
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> AgentRecommendationGenerationSummary:
         import capo_wellarchitected.types.generation_type
 
         out["generation_type"] = (
-            capo_wellarchitected.types.generation_type.deserialize_json(
+            capo_wellarchitected.types.generation_type._deserialize_json(
                 data["generationType"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> AgentRecommendationGenerationSummary:
         import capo_wellarchitected.types.generation_recommendation_types
 
         out["generation_recommendation_types"] = (
-            capo_wellarchitected.types.generation_recommendation_types.deserialize_json(
+            capo_wellarchitected.types.generation_recommendation_types._deserialize_json(
                 data["generationRecommendationTypes"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_json(data: dict) -> AgentRecommendationGenerationSummary:
         import capo_wellarchitected.types.error_details
 
         out["error_details"] = (
-            capo_wellarchitected.types.error_details.deserialize_json(
+            capo_wellarchitected.types.error_details._deserialize_json(
                 data["errorDetails"]
             )
         )

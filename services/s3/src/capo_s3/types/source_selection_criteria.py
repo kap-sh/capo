@@ -23,30 +23,30 @@ class SourceSelectionCriteria(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: SourceSelectionCriteria, parent: Element, tag: str) -> None:
+def _serialize_xml(value: SourceSelectionCriteria, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "sse_kms_encrypted_objects" in value:
         import capo_s3.types.sse_kms_encrypted_objects
 
-        capo_s3.types.sse_kms_encrypted_objects.serialize_xml(
+        capo_s3.types.sse_kms_encrypted_objects._serialize_xml(
             value["sse_kms_encrypted_objects"], el, "SseKmsEncryptedObjects"
         )
     if "replica_modifications" in value:
         import capo_s3.types.replica_modifications
 
-        capo_s3.types.replica_modifications.serialize_xml(
+        capo_s3.types.replica_modifications._serialize_xml(
             value["replica_modifications"], el, "ReplicaModifications"
         )
 
 
-def deserialize_xml(el: Element) -> SourceSelectionCriteria:
+def _deserialize_xml(el: Element) -> SourceSelectionCriteria:
     out: SourceSelectionCriteria = {}  # type: ignore[typeddict-item]
     child_sse_kms_encrypted_objects = el.find("SseKmsEncryptedObjects")
     if child_sse_kms_encrypted_objects is not None:
         import capo_s3.types.sse_kms_encrypted_objects
 
         out["sse_kms_encrypted_objects"] = (
-            capo_s3.types.sse_kms_encrypted_objects.deserialize_xml(
+            capo_s3.types.sse_kms_encrypted_objects._deserialize_xml(
                 child_sse_kms_encrypted_objects
             )
         )
@@ -55,7 +55,7 @@ def deserialize_xml(el: Element) -> SourceSelectionCriteria:
         import capo_s3.types.replica_modifications
 
         out["replica_modifications"] = (
-            capo_s3.types.replica_modifications.deserialize_xml(
+            capo_s3.types.replica_modifications._deserialize_xml(
                 child_replica_modifications
             )
         )

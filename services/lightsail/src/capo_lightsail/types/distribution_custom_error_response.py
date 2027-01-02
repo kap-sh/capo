@@ -22,7 +22,7 @@ class DistributionCustomErrorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DistributionCustomErrorResponse) -> dict:
+def _serialize_aws_json_1_1(value: DistributionCustomErrorResponse) -> dict:
     out: dict = {}
     if "error_code" in value:
         out["errorCode"] = value["error_code"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: DistributionCustomErrorResponse) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DistributionCustomErrorResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DistributionCustomErrorResponse:
     out: DistributionCustomErrorResponse = {}  # type: ignore[typeddict-item]
     if data.get("errorCode") is not None:
         out["error_code"] = data["errorCode"]

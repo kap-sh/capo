@@ -11,5 +11,5 @@ FlowVerdictValue: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> FlowVerdictValue:
+def _deserialize_json(data: str) -> FlowVerdictValue:
     return cast(FlowVerdictValue, data)

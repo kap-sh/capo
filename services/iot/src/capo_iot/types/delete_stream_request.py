@@ -14,6 +14,6 @@ class DeleteStreamRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteStreamRequest) -> dict:
+def _serialize_json(value: DeleteStreamRequest) -> dict:
     out: dict = {}
     return out

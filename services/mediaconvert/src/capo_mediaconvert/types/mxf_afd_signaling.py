@@ -10,9 +10,9 @@ MxfAfdSignaling: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MxfAfdSignaling) -> str:
+def _serialize_json(value: MxfAfdSignaling) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MxfAfdSignaling:
+def _deserialize_json(data: str) -> MxfAfdSignaling:
     return cast(MxfAfdSignaling, data)

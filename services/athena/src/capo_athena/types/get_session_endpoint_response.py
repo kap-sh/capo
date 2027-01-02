@@ -20,7 +20,7 @@ class GetSessionEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSessionEndpointResponse:
+def _deserialize_json(data: dict) -> GetSessionEndpointResponse:
     out: GetSessionEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("EndpointUrl") is not None:
         out["endpoint_url"] = data["EndpointUrl"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> GetSessionEndpointResponse:
         import capo_athena.types.timestamp
 
         out["auth_token_expiration_time"] = (
-            capo_athena.types.timestamp.deserialize_json(
+            capo_athena.types.timestamp._deserialize_json(
                 data["AuthTokenExpirationTime"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> GetSessionEndpointResponse:
     return out
 
 
-def redact_sensitive(value: GetSessionEndpointResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetSessionEndpointResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "auth_token" in value:
         out["auth_token"] = "*** Sensitive Data Redacted ***"

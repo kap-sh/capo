@@ -17,7 +17,7 @@ class ListSchemasRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSchemasRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListSchemasRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]

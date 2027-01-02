@@ -30,7 +30,7 @@ class CreateGlossaryTermResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateGlossaryTermResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateGlossaryTermResponse:
     out: CreateGlossaryTermResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]

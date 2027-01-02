@@ -13,23 +13,25 @@ ReservedNodeExchangeStatusList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ReservedNodeExchangeStatusList:
+def _deserialize_query(el: Element) -> ReservedNodeExchangeStatusList:
     import capo_redshift.types.reserved_node_exchange_status
 
     out: ReservedNodeExchangeStatusList = []
     for child in el.findall("ReservedNodeExchangeStatus"):
         out.append(
-            capo_redshift.types.reserved_node_exchange_status.deserialize_query(child)
+            capo_redshift.types.reserved_node_exchange_status._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ReservedNodeExchangeStatusList:
+def _deserialize_query_flat(
+    parent: Element, tag: str
+) -> ReservedNodeExchangeStatusList:
     import capo_redshift.types.reserved_node_exchange_status
 
     out: ReservedNodeExchangeStatusList = []
     for child in parent.findall(tag):
         out.append(
-            capo_redshift.types.reserved_node_exchange_status.deserialize_query(child)
+            capo_redshift.types.reserved_node_exchange_status._deserialize_query(child)
         )
     return out

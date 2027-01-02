@@ -11,12 +11,12 @@ __listOfPrefetchSchedule: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfPrefetchSchedule:
+def _deserialize_json(data: list) -> __listOfPrefetchSchedule:
     import capo_mediatailor.types.prefetch_schedule
 
     out: __listOfPrefetchSchedule = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediatailor.types.prefetch_schedule.deserialize_json(item))
+        out.append(capo_mediatailor.types.prefetch_schedule._deserialize_json(item))
     return out

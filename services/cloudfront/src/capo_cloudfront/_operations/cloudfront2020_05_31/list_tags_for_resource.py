@@ -46,19 +46,19 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "InvalidTagging":
-            raise capo_cloudfront.errors.invalid_tagging.InvalidTagging.from_xml(
+            raise capo_cloudfront.errors.invalid_tagging.InvalidTagging._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchResource":
-            raise capo_cloudfront.errors.no_such_resource.NoSuchResource.from_xml(
+            raise capo_cloudfront.errors.no_such_resource.NoSuchResource._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -69,7 +69,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.list_tags_for_resource_result.ListTagsForResourceResult:
     out: capo_cloudfront.types.list_tags_for_resource_result.ListTagsForResourceResult = {
-        "tags": capo_cloudfront.types.tags.deserialize_xml(fromstring(response.read()))
+        "tags": capo_cloudfront.types.tags._deserialize_xml(fromstring(response.read()))
     }  # type: ignore[typeddict-item]
     return out
 
@@ -78,7 +78,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.list_tags_for_resource_result.ListTagsForResourceResult:
     out: capo_cloudfront.types.list_tags_for_resource_result.ListTagsForResourceResult = {
-        "tags": capo_cloudfront.types.tags.deserialize_xml(
+        "tags": capo_cloudfront.types.tags._deserialize_xml(
             fromstring(await response.aread())
         )
     }  # type: ignore[typeddict-item]

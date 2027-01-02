@@ -11,7 +11,7 @@ ServiceTopologyEdgeSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ServiceTopologyEdgeSummaryList:
+def _deserialize_json(data: list) -> ServiceTopologyEdgeSummaryList:
     import capo_resiliencehubv2.types.service_topology_edge_summary
 
     out: ServiceTopologyEdgeSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ServiceTopologyEdgeSummaryList:
         if item is None:
             continue
         out.append(
-            capo_resiliencehubv2.types.service_topology_edge_summary.deserialize_json(
+            capo_resiliencehubv2.types.service_topology_edge_summary._deserialize_json(
                 item
             )
         )

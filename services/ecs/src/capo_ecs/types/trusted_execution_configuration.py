@@ -17,11 +17,11 @@ class TrustedExecutionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrustedExecutionConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: TrustedExecutionConfiguration) -> dict:
     out: dict = {}
     import capo_ecs.types.isolation_mode
 
-    out["isolationMode"] = capo_ecs.types.isolation_mode.serialize_aws_json_1_1(
+    out["isolationMode"] = capo_ecs.types.isolation_mode._serialize_aws_json_1_1(
         value["isolation_mode"]
     )
     if "attestation_policy" in value:
@@ -29,12 +29,12 @@ def serialize_aws_json_1_1(value: TrustedExecutionConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TrustedExecutionConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> TrustedExecutionConfiguration:
     out: TrustedExecutionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("isolationMode") is not None:
         import capo_ecs.types.isolation_mode
 
-        out["isolation_mode"] = capo_ecs.types.isolation_mode.deserialize_aws_json_1_1(
+        out["isolation_mode"] = capo_ecs.types.isolation_mode._deserialize_aws_json_1_1(
             data["isolationMode"]
         )
     else:

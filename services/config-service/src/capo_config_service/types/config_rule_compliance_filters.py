@@ -27,7 +27,7 @@ class ConfigRuleComplianceFilters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfigRuleComplianceFilters) -> dict:
+def _serialize_aws_json_1_1(value: ConfigRuleComplianceFilters) -> dict:
     out: dict = {}
     if "config_rule_name" in value:
         out["ConfigRuleName"] = value["config_rule_name"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: ConfigRuleComplianceFilters) -> dict:
         import capo_config_service.types.compliance_type
 
         out["ComplianceType"] = (
-            capo_config_service.types.compliance_type.serialize_aws_json_1_1(
+            capo_config_service.types.compliance_type._serialize_aws_json_1_1(
                 value["compliance_type"]
             )
         )

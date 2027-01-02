@@ -14,14 +14,14 @@ class GetVirtualMachineInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetVirtualMachineInput) -> dict:
+def _serialize_aws_json_1_0(value: GetVirtualMachineInput) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetVirtualMachineInput) -> dict:
+def _serialize_cbor(value: GetVirtualMachineInput) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     return out

@@ -9,9 +9,9 @@ TierLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TierLevel) -> str:
+def _serialize_json(value: TierLevel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TierLevel:
+def _deserialize_json(data: str) -> TierLevel:
     return cast(TierLevel, data)

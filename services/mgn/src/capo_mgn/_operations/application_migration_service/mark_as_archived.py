@@ -37,15 +37,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConflictException":
-            raise capo_mgn.errors.conflict_exception.ConflictException.from_json(
+            raise capo_mgn.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "UninitializedAccountException":
-            raise capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException.from_json(
+            raise capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException._from_json(
                 data, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_mgn.types.source_server.SourceServer:
     out: capo_mgn.types.source_server.SourceServer = (
-        capo_mgn.types.source_server.deserialize_json(
+        capo_mgn.types.source_server._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -67,7 +67,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mgn.types.source_server.SourceServer:
     out: capo_mgn.types.source_server.SourceServer = (
-        capo_mgn.types.source_server.deserialize_json(
+        capo_mgn.types.source_server._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -118,7 +118,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_mgn.types.mark_as_archived_request.serialize_json(input_), allow_nan=False
+        capo_mgn.types.mark_as_archived_request._serialize_json(input_), allow_nan=False
     ).encode()
     headers["content-type"] = "application/json"
     signer = (

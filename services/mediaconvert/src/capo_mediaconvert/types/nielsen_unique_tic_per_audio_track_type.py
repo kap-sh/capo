@@ -10,9 +10,9 @@ NielsenUniqueTicPerAudioTrackType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NielsenUniqueTicPerAudioTrackType) -> str:
+def _serialize_json(value: NielsenUniqueTicPerAudioTrackType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NielsenUniqueTicPerAudioTrackType:
+def _deserialize_json(data: str) -> NielsenUniqueTicPerAudioTrackType:
     return cast(NielsenUniqueTicPerAudioTrackType, data)

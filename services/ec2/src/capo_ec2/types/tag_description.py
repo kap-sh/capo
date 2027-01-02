@@ -23,7 +23,7 @@ class TagDescription(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TagDescription:
+def _deserialize_ec2_query(el: Element) -> TagDescription:
     out: TagDescription = {}  # type: ignore[typeddict-item]
     child_key = el.find("key")
     if child_key is not None:
@@ -35,7 +35,7 @@ def deserialize_ec2_query(el: Element) -> TagDescription:
     if child_resource_type is not None:
         import capo_ec2.types.resource_type
 
-        out["resource_type"] = capo_ec2.types.resource_type.deserialize_ec2_query(
+        out["resource_type"] = capo_ec2.types.resource_type._deserialize_ec2_query(
             child_resource_type
         )
     child_value = el.find("value")

@@ -74,14 +74,14 @@ class RouteTruckOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTruckOptions) -> dict:
+def _serialize_json(value: RouteTruckOptions) -> dict:
     out: dict = {}
     if "axle_count" in value:
         out["AxleCount"] = value["axle_count"]
     if "engine_type" in value:
         import capo_geo_routes.types.route_engine_type
 
-        out["EngineType"] = capo_geo_routes.types.route_engine_type.serialize_json(
+        out["EngineType"] = capo_geo_routes.types.route_engine_type._serialize_json(
             value["engine_type"]
         )
     out["GrossWeight"] = value.get("gross_weight", 0)
@@ -89,7 +89,7 @@ def serialize_json(value: RouteTruckOptions) -> dict:
         import capo_geo_routes.types.route_hazardous_cargo_type_list
 
         out["HazardousCargos"] = (
-            capo_geo_routes.types.route_hazardous_cargo_type_list.serialize_json(
+            capo_geo_routes.types.route_hazardous_cargo_type_list._serialize_json(
                 value["hazardous_cargos"]
             )
         )
@@ -101,7 +101,7 @@ def serialize_json(value: RouteTruckOptions) -> dict:
         import capo_geo_routes.types.route_vehicle_license_plate
 
         out["LicensePlate"] = (
-            capo_geo_routes.types.route_vehicle_license_plate.serialize_json(
+            capo_geo_routes.types.route_vehicle_license_plate._serialize_json(
                 value["license_plate"]
             )
         )
@@ -123,13 +123,13 @@ def serialize_json(value: RouteTruckOptions) -> dict:
     if "trailer" in value:
         import capo_geo_routes.types.route_trailer_options
 
-        out["Trailer"] = capo_geo_routes.types.route_trailer_options.serialize_json(
+        out["Trailer"] = capo_geo_routes.types.route_trailer_options._serialize_json(
             value["trailer"]
         )
     if "truck_type" in value:
         import capo_geo_routes.types.route_truck_type
 
-        out["TruckType"] = capo_geo_routes.types.route_truck_type.serialize_json(
+        out["TruckType"] = capo_geo_routes.types.route_truck_type._serialize_json(
             value["truck_type"]
         )
     if "tunnel_restriction_code" in value:
@@ -139,7 +139,7 @@ def serialize_json(value: RouteTruckOptions) -> dict:
         import capo_geo_routes.types.weight_per_axle_group
 
         out["WeightPerAxleGroup"] = (
-            capo_geo_routes.types.weight_per_axle_group.serialize_json(
+            capo_geo_routes.types.weight_per_axle_group._serialize_json(
                 value["weight_per_axle_group"]
             )
         )
@@ -147,7 +147,7 @@ def serialize_json(value: RouteTruckOptions) -> dict:
     return out
 
 
-def redact_sensitive(value: RouteTruckOptions) -> dict[str, Any]:
+def _redact_sensitive(value: RouteTruckOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "axle_count" in value:
         out["axle_count"] = "*** Sensitive Data Redacted ***"
@@ -159,7 +159,7 @@ def redact_sensitive(value: RouteTruckOptions) -> dict[str, Any]:
         import capo_geo_routes.types.route_hazardous_cargo_type_list
 
         out["hazardous_cargos"] = (
-            capo_geo_routes.types.route_hazardous_cargo_type_list.redact_sensitive(
+            capo_geo_routes.types.route_hazardous_cargo_type_list._redact_sensitive(
                 value["hazardous_cargos"]
             )
         )
@@ -175,7 +175,7 @@ def redact_sensitive(value: RouteTruckOptions) -> dict[str, Any]:
         import capo_geo_routes.types.route_vehicle_license_plate
 
         out["license_plate"] = (
-            capo_geo_routes.types.route_vehicle_license_plate.redact_sensitive(
+            capo_geo_routes.types.route_vehicle_license_plate._redact_sensitive(
                 value["license_plate"]
             )
         )
@@ -190,7 +190,7 @@ def redact_sensitive(value: RouteTruckOptions) -> dict[str, Any]:
     if "trailer" in value:
         import capo_geo_routes.types.route_trailer_options
 
-        out["trailer"] = capo_geo_routes.types.route_trailer_options.redact_sensitive(
+        out["trailer"] = capo_geo_routes.types.route_trailer_options._redact_sensitive(
             value["trailer"]
         )
     if "truck_type" in value:
@@ -203,7 +203,7 @@ def redact_sensitive(value: RouteTruckOptions) -> dict[str, Any]:
         import capo_geo_routes.types.weight_per_axle_group
 
         out["weight_per_axle_group"] = (
-            capo_geo_routes.types.weight_per_axle_group.redact_sensitive(
+            capo_geo_routes.types.weight_per_axle_group._redact_sensitive(
                 value["weight_per_axle_group"]
             )
         )

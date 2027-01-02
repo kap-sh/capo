@@ -18,14 +18,14 @@ class FleetSpotMaintenanceStrategies(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> FleetSpotMaintenanceStrategies:
+def _deserialize_ec2_query(el: Element) -> FleetSpotMaintenanceStrategies:
     out: FleetSpotMaintenanceStrategies = {}  # type: ignore[typeddict-item]
     child_capacity_rebalance = el.find("capacityRebalance")
     if child_capacity_rebalance is not None:
         import capo_ec2.types.fleet_spot_capacity_rebalance
 
         out["capacity_rebalance"] = (
-            capo_ec2.types.fleet_spot_capacity_rebalance.deserialize_ec2_query(
+            capo_ec2.types.fleet_spot_capacity_rebalance._deserialize_ec2_query(
                 child_capacity_rebalance
             )
         )

@@ -17,12 +17,12 @@ class AssetPermission(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetPermission) -> dict:
+def _serialize_json(value: AssetPermission) -> dict:
     out: dict = {}
     out["assetId"] = value["asset_id"]
     import capo_datazone.types.permissions
 
-    out["permissions"] = capo_datazone.types.permissions.serialize_json(
+    out["permissions"] = capo_datazone.types.permissions._serialize_json(
         value["permissions"]
     )
     return out

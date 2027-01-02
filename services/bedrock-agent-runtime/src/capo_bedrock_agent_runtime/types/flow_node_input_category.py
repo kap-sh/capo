@@ -10,5 +10,5 @@ FlowNodeInputCategory: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> FlowNodeInputCategory:
+def _deserialize_json(data: str) -> FlowNodeInputCategory:
     return cast(FlowNodeInputCategory, data)

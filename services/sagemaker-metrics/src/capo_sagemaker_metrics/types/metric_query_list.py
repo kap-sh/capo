@@ -11,10 +11,10 @@ MetricQueryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricQueryList) -> list:
+def _serialize_json(value: MetricQueryList) -> list:
     import capo_sagemaker_metrics.types.metric_query
 
     out: list = []
     for item in value:
-        out.append(capo_sagemaker_metrics.types.metric_query.serialize_json(item))
+        out.append(capo_sagemaker_metrics.types.metric_query._serialize_json(item))
     return out

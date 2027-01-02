@@ -17,6 +17,6 @@ class ListPlaybackConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPlaybackConfigurationsRequest) -> dict:
+def _serialize_json(value: ListPlaybackConfigurationsRequest) -> dict:
     out: dict = {}
     return out

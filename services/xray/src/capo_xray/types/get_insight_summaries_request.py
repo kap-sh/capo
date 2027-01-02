@@ -33,12 +33,12 @@ class GetInsightSummariesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInsightSummariesRequest) -> dict:
+def _serialize_json(value: GetInsightSummariesRequest) -> dict:
     out: dict = {}
     if "states" in value:
         import capo_xray.types.insight_state_list
 
-        out["States"] = capo_xray.types.insight_state_list.serialize_json(
+        out["States"] = capo_xray.types.insight_state_list._serialize_json(
             value["states"]
         )
     if "group_arn" in value:
@@ -47,10 +47,10 @@ def serialize_json(value: GetInsightSummariesRequest) -> dict:
         out["GroupName"] = value["group_name"]
     import capo_xray.types.timestamp
 
-    out["StartTime"] = capo_xray.types.timestamp.serialize_json(value["start_time"])
+    out["StartTime"] = capo_xray.types.timestamp._serialize_json(value["start_time"])
     import capo_xray.types.timestamp
 
-    out["EndTime"] = capo_xray.types.timestamp.serialize_json(value["end_time"])
+    out["EndTime"] = capo_xray.types.timestamp._serialize_json(value["end_time"])
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:

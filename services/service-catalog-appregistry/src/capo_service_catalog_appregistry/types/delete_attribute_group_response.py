@@ -16,13 +16,13 @@ class DeleteAttributeGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteAttributeGroupResponse:
+def _deserialize_json(data: dict) -> DeleteAttributeGroupResponse:
     out: DeleteAttributeGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("attributeGroup") is not None:
         import capo_service_catalog_appregistry.types.attribute_group_summary
 
         out["attribute_group"] = (
-            capo_service_catalog_appregistry.types.attribute_group_summary.deserialize_json(
+            capo_service_catalog_appregistry.types.attribute_group_summary._deserialize_json(
                 data["attributeGroup"]
             )
         )

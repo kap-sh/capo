@@ -17,7 +17,7 @@ class DescribeAlarmContributorsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeAlarmContributorsInput) -> dict:
+def _serialize_aws_json_1_0(value: DescribeAlarmContributorsInput) -> dict:
     out: dict = {}
     if "alarm_name" in value:
         out["AlarmName"] = value["alarm_name"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_0(value: DescribeAlarmContributorsInput) -> dict:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeAlarmContributorsInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -38,7 +38,7 @@ def serialize_query(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeAlarmContributorsInput) -> dict:
+def _serialize_cbor(value: DescribeAlarmContributorsInput) -> dict:
     out: dict = {}
     if "alarm_name" in value:
         out["AlarmName"] = value["alarm_name"]

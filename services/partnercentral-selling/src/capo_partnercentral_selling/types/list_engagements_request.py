@@ -49,14 +49,14 @@ class ListEngagementsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListEngagementsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListEngagementsRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     if "created_by" in value:
         import capo_partnercentral_selling.types.aws_account_list
 
         out["CreatedBy"] = (
-            capo_partnercentral_selling.types.aws_account_list.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aws_account_list._serialize_aws_json_1_0(
                 value["created_by"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_0(value: ListEngagementsRequest) -> dict:
         import capo_partnercentral_selling.types.aws_account_list
 
         out["ExcludeCreatedBy"] = (
-            capo_partnercentral_selling.types.aws_account_list.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aws_account_list._serialize_aws_json_1_0(
                 value["exclude_created_by"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_aws_json_1_0(value: ListEngagementsRequest) -> dict:
         import capo_partnercentral_selling.types.engagement_context_type_list
 
         out["ContextTypes"] = (
-            capo_partnercentral_selling.types.engagement_context_type_list.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_context_type_list._serialize_aws_json_1_0(
                 value["context_types"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_aws_json_1_0(value: ListEngagementsRequest) -> dict:
         import capo_partnercentral_selling.types.engagement_context_type_list
 
         out["ExcludeContextTypes"] = (
-            capo_partnercentral_selling.types.engagement_context_type_list.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_context_type_list._serialize_aws_json_1_0(
                 value["exclude_context_types"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_aws_json_1_0(value: ListEngagementsRequest) -> dict:
         import capo_partnercentral_selling.types.engagement_sort
 
         out["Sort"] = (
-            capo_partnercentral_selling.types.engagement_sort.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_sort._serialize_aws_json_1_0(
                 value["sort"]
             )
         )
@@ -100,20 +100,20 @@ def serialize_aws_json_1_0(value: ListEngagementsRequest) -> dict:
         import capo_partnercentral_selling.types.engagement_identifiers
 
         out["EngagementIdentifier"] = (
-            capo_partnercentral_selling.types.engagement_identifiers.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_identifiers._serialize_aws_json_1_0(
                 value["engagement_identifier"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ListEngagementsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ListEngagementsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "created_by" in value:
         import capo_partnercentral_selling.types.aws_account_list
 
         out["created_by"] = (
-            capo_partnercentral_selling.types.aws_account_list.redact_sensitive(
+            capo_partnercentral_selling.types.aws_account_list._redact_sensitive(
                 value["created_by"]
             )
         )
@@ -121,7 +121,7 @@ def redact_sensitive(value: ListEngagementsRequest) -> dict[str, Any]:
         import capo_partnercentral_selling.types.aws_account_list
 
         out["exclude_created_by"] = (
-            capo_partnercentral_selling.types.aws_account_list.redact_sensitive(
+            capo_partnercentral_selling.types.aws_account_list._redact_sensitive(
                 value["exclude_created_by"]
             )
         )

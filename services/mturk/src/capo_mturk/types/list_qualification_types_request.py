@@ -24,7 +24,7 @@ class ListQualificationTypesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListQualificationTypesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListQualificationTypesRequest) -> dict:
     out: dict = {}
     if "query" in value:
         out["Query"] = value["query"]

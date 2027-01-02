@@ -16,14 +16,14 @@ class AvailBlanking(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AvailBlanking) -> dict:
+def _serialize_json(value: AvailBlanking) -> dict:
     out: dict = {}
     if "avail_blanking_image" in value:
         out["availBlankingImage"] = value["avail_blanking_image"]
     return out
 
 
-def deserialize_json(data: dict) -> AvailBlanking:
+def _deserialize_json(data: dict) -> AvailBlanking:
     out: AvailBlanking = {}  # type: ignore[typeddict-item]
     if data.get("availBlankingImage") is not None:
         out["avail_blanking_image"] = data["availBlankingImage"]

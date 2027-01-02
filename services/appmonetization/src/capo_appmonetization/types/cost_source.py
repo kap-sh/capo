@@ -12,5 +12,5 @@ CostSource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CostSource) -> str:
+def _serialize_json(value: CostSource) -> str:
     return value

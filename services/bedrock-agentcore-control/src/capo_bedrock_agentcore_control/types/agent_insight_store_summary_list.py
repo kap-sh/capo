@@ -11,7 +11,7 @@ AgentInsightStoreSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AgentInsightStoreSummaryList:
+def _deserialize_json(data: list) -> AgentInsightStoreSummaryList:
     import capo_bedrock_agentcore_control.types.agent_insight_store_summary
 
     out: AgentInsightStoreSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AgentInsightStoreSummaryList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.agent_insight_store_summary.deserialize_json(
+            capo_bedrock_agentcore_control.types.agent_insight_store_summary._deserialize_json(
                 item
             )
         )

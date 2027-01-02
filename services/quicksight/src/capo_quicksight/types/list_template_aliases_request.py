@@ -25,6 +25,6 @@ class ListTemplateAliasesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTemplateAliasesRequest) -> dict:
+def _serialize_json(value: ListTemplateAliasesRequest) -> dict:
     out: dict = {}
     return out

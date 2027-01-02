@@ -16,25 +16,25 @@ class DestinationConfigurations(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DestinationConfigurations) -> dict:
+def _serialize_aws_json_1_1(value: DestinationConfigurations) -> dict:
     out: dict = {}
     import capo_bcm_data_exports.types.s3_destination
 
     out["S3Destination"] = (
-        capo_bcm_data_exports.types.s3_destination.serialize_aws_json_1_1(
+        capo_bcm_data_exports.types.s3_destination._serialize_aws_json_1_1(
             value["s3_destination"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DestinationConfigurations:
+def _deserialize_aws_json_1_1(data: dict) -> DestinationConfigurations:
     out: DestinationConfigurations = {}  # type: ignore[typeddict-item]
     if data.get("S3Destination") is not None:
         import capo_bcm_data_exports.types.s3_destination
 
         out["s3_destination"] = (
-            capo_bcm_data_exports.types.s3_destination.deserialize_aws_json_1_1(
+            capo_bcm_data_exports.types.s3_destination._deserialize_aws_json_1_1(
                 data["S3Destination"]
             )
         )

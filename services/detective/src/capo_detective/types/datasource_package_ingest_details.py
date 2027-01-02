@@ -13,7 +13,7 @@ DatasourcePackageIngestDetails: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DatasourcePackageIngestDetails:
+def _deserialize_json(data: dict) -> DatasourcePackageIngestDetails:
     out: DatasourcePackageIngestDetails = {}
     for key, value in data.items():
         import capo_detective.types.datasource_package
@@ -22,8 +22,8 @@ def deserialize_json(data: dict) -> DatasourcePackageIngestDetails:
             continue
         import capo_detective.types.datasource_package_ingest_detail
 
-        out[capo_detective.types.datasource_package.deserialize_json(key)] = (
-            capo_detective.types.datasource_package_ingest_detail.deserialize_json(
+        out[capo_detective.types.datasource_package._deserialize_json(key)] = (
+            capo_detective.types.datasource_package_ingest_detail._deserialize_json(
                 value
             )
         )

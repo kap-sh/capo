@@ -50,7 +50,7 @@ class CreateDirectConnectGatewayAttachmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDirectConnectGatewayAttachmentRequest) -> dict:
+def _serialize_json(value: CreateDirectConnectGatewayAttachmentRequest) -> dict:
     out: dict = {}
     out["CoreNetworkId"] = value["core_network_id"]
     out["DirectConnectGatewayArn"] = value["direct_connect_gateway_arn"]
@@ -59,7 +59,7 @@ def serialize_json(value: CreateDirectConnectGatewayAttachmentRequest) -> dict:
     import capo_networkmanager.types.external_region_code_list
 
     out["EdgeLocations"] = (
-        capo_networkmanager.types.external_region_code_list.serialize_json(
+        capo_networkmanager.types.external_region_code_list._serialize_json(
             value["edge_locations"]
         )
     )
@@ -67,7 +67,7 @@ def serialize_json(value: CreateDirectConnectGatewayAttachmentRequest) -> dict:
         import capo_networkmanager.types.nat_gateway_support_value
 
         out["NatGatewaySupport"] = (
-            capo_networkmanager.types.nat_gateway_support_value.serialize_json(
+            capo_networkmanager.types.nat_gateway_support_value._serialize_json(
                 value["nat_gateway_support"]
             )
         )
@@ -77,14 +77,14 @@ def serialize_json(value: CreateDirectConnectGatewayAttachmentRequest) -> dict:
         import capo_networkmanager.types.nat_rule_request_list
 
         out["NatGatewayRules"] = (
-            capo_networkmanager.types.nat_rule_request_list.serialize_json(
+            capo_networkmanager.types.nat_rule_request_list._serialize_json(
                 value["nat_gateway_rules"]
             )
         )
     if "tags" in value:
         import capo_networkmanager.types.tag_list
 
-        out["Tags"] = capo_networkmanager.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_networkmanager.types.tag_list._serialize_json(value["tags"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out

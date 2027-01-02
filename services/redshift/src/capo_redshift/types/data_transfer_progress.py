@@ -35,7 +35,7 @@ class DataTransferProgress(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DataTransferProgress:
+def _deserialize_query(el: Element) -> DataTransferProgress:
     out: DataTransferProgress = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")
     if child_status is not None:

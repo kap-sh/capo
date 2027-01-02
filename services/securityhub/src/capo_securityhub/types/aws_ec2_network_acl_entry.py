@@ -34,7 +34,7 @@ class AwsEc2NetworkAclEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2NetworkAclEntry) -> dict:
+def _serialize_json(value: AwsEc2NetworkAclEntry) -> dict:
     out: dict = {}
     if "cidr_block" in value:
         out["CidrBlock"] = value["cidr_block"]
@@ -43,7 +43,7 @@ def serialize_json(value: AwsEc2NetworkAclEntry) -> dict:
     if "icmp_type_code" in value:
         import capo_securityhub.types.icmp_type_code
 
-        out["IcmpTypeCode"] = capo_securityhub.types.icmp_type_code.serialize_json(
+        out["IcmpTypeCode"] = capo_securityhub.types.icmp_type_code._serialize_json(
             value["icmp_type_code"]
         )
     if "ipv6_cidr_block" in value:
@@ -51,7 +51,7 @@ def serialize_json(value: AwsEc2NetworkAclEntry) -> dict:
     if "port_range" in value:
         import capo_securityhub.types.port_range_from_to
 
-        out["PortRange"] = capo_securityhub.types.port_range_from_to.serialize_json(
+        out["PortRange"] = capo_securityhub.types.port_range_from_to._serialize_json(
             value["port_range"]
         )
     if "protocol" in value:
@@ -63,7 +63,7 @@ def serialize_json(value: AwsEc2NetworkAclEntry) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2NetworkAclEntry:
+def _deserialize_json(data: dict) -> AwsEc2NetworkAclEntry:
     out: AwsEc2NetworkAclEntry = {}  # type: ignore[typeddict-item]
     if data.get("CidrBlock") is not None:
         out["cidr_block"] = data["CidrBlock"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> AwsEc2NetworkAclEntry:
     if data.get("IcmpTypeCode") is not None:
         import capo_securityhub.types.icmp_type_code
 
-        out["icmp_type_code"] = capo_securityhub.types.icmp_type_code.deserialize_json(
+        out["icmp_type_code"] = capo_securityhub.types.icmp_type_code._deserialize_json(
             data["IcmpTypeCode"]
         )
     if data.get("Ipv6CidrBlock") is not None:
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> AwsEc2NetworkAclEntry:
     if data.get("PortRange") is not None:
         import capo_securityhub.types.port_range_from_to
 
-        out["port_range"] = capo_securityhub.types.port_range_from_to.deserialize_json(
+        out["port_range"] = capo_securityhub.types.port_range_from_to._deserialize_json(
             data["PortRange"]
         )
     if data.get("Protocol") is not None:

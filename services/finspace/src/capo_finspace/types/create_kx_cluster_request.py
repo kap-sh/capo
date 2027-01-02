@@ -98,21 +98,21 @@ class CreateKxClusterRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateKxClusterRequest) -> dict:
+def _serialize_json(value: CreateKxClusterRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     out["clusterName"] = value["cluster_name"]
     import capo_finspace.types.kx_cluster_type
 
-    out["clusterType"] = capo_finspace.types.kx_cluster_type.serialize_json(
+    out["clusterType"] = capo_finspace.types.kx_cluster_type._serialize_json(
         value["cluster_type"]
     )
     if "tickerplant_log_configuration" in value:
         import capo_finspace.types.tickerplant_log_configuration
 
         out["tickerplantLogConfiguration"] = (
-            capo_finspace.types.tickerplant_log_configuration.serialize_json(
+            capo_finspace.types.tickerplant_log_configuration._serialize_json(
                 value["tickerplant_log_configuration"]
             )
         )
@@ -120,7 +120,7 @@ def serialize_json(value: CreateKxClusterRequest) -> dict:
         import capo_finspace.types.kx_database_configurations
 
         out["databases"] = (
-            capo_finspace.types.kx_database_configurations.serialize_json(
+            capo_finspace.types.kx_database_configurations._serialize_json(
                 value["databases"]
             )
         )
@@ -128,7 +128,7 @@ def serialize_json(value: CreateKxClusterRequest) -> dict:
         import capo_finspace.types.kx_cache_storage_configurations
 
         out["cacheStorageConfigurations"] = (
-            capo_finspace.types.kx_cache_storage_configurations.serialize_json(
+            capo_finspace.types.kx_cache_storage_configurations._serialize_json(
                 value["cache_storage_configurations"]
             )
         )
@@ -136,7 +136,7 @@ def serialize_json(value: CreateKxClusterRequest) -> dict:
         import capo_finspace.types.auto_scaling_configuration
 
         out["autoScalingConfiguration"] = (
-            capo_finspace.types.auto_scaling_configuration.serialize_json(
+            capo_finspace.types.auto_scaling_configuration._serialize_json(
                 value["auto_scaling_configuration"]
             )
         )
@@ -146,14 +146,14 @@ def serialize_json(value: CreateKxClusterRequest) -> dict:
         import capo_finspace.types.capacity_configuration
 
         out["capacityConfiguration"] = (
-            capo_finspace.types.capacity_configuration.serialize_json(
+            capo_finspace.types.capacity_configuration._serialize_json(
                 value["capacity_configuration"]
             )
         )
     out["releaseLabel"] = value["release_label"]
     import capo_finspace.types.vpc_configuration
 
-    out["vpcConfiguration"] = capo_finspace.types.vpc_configuration.serialize_json(
+    out["vpcConfiguration"] = capo_finspace.types.vpc_configuration._serialize_json(
         value["vpc_configuration"]
     )
     if "initialization_script" in value:
@@ -162,14 +162,14 @@ def serialize_json(value: CreateKxClusterRequest) -> dict:
         import capo_finspace.types.kx_command_line_arguments
 
         out["commandLineArguments"] = (
-            capo_finspace.types.kx_command_line_arguments.serialize_json(
+            capo_finspace.types.kx_command_line_arguments._serialize_json(
                 value["command_line_arguments"]
             )
         )
     if "code" in value:
         import capo_finspace.types.code_configuration
 
-        out["code"] = capo_finspace.types.code_configuration.serialize_json(
+        out["code"] = capo_finspace.types.code_configuration._serialize_json(
             value["code"]
         )
     if "execution_role" in value:
@@ -178,24 +178,24 @@ def serialize_json(value: CreateKxClusterRequest) -> dict:
         import capo_finspace.types.kx_savedown_storage_configuration
 
         out["savedownStorageConfiguration"] = (
-            capo_finspace.types.kx_savedown_storage_configuration.serialize_json(
+            capo_finspace.types.kx_savedown_storage_configuration._serialize_json(
                 value["savedown_storage_configuration"]
             )
         )
     import capo_finspace.types.kx_az_mode
 
-    out["azMode"] = capo_finspace.types.kx_az_mode.serialize_json(value["az_mode"])
+    out["azMode"] = capo_finspace.types.kx_az_mode._serialize_json(value["az_mode"])
     if "availability_zone_id" in value:
         out["availabilityZoneId"] = value["availability_zone_id"]
     if "tags" in value:
         import capo_finspace.types.tag_map
 
-        out["tags"] = capo_finspace.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_finspace.types.tag_map._serialize_json(value["tags"])
     if "scaling_group_configuration" in value:
         import capo_finspace.types.kx_scaling_group_configuration
 
         out["scalingGroupConfiguration"] = (
-            capo_finspace.types.kx_scaling_group_configuration.serialize_json(
+            capo_finspace.types.kx_scaling_group_configuration._serialize_json(
                 value["scaling_group_configuration"]
             )
         )

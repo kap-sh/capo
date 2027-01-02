@@ -16,14 +16,14 @@ class AwsCloudFrontDistributionCacheBehavior(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCloudFrontDistributionCacheBehavior) -> dict:
+def _serialize_json(value: AwsCloudFrontDistributionCacheBehavior) -> dict:
     out: dict = {}
     if "viewer_protocol_policy" in value:
         out["ViewerProtocolPolicy"] = value["viewer_protocol_policy"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsCloudFrontDistributionCacheBehavior:
+def _deserialize_json(data: dict) -> AwsCloudFrontDistributionCacheBehavior:
     out: AwsCloudFrontDistributionCacheBehavior = {}  # type: ignore[typeddict-item]
     if data.get("ViewerProtocolPolicy") is not None:
         out["viewer_protocol_policy"] = data["ViewerProtocolPolicy"]

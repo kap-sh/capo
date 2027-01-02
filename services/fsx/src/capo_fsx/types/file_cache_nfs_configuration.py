@@ -17,18 +17,18 @@ class FileCacheNFSConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FileCacheNFSConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: FileCacheNFSConfiguration) -> dict:
     out: dict = {}
     if "version" in value:
         import capo_fsx.types.nfs_version
 
-        out["Version"] = capo_fsx.types.nfs_version.serialize_aws_json_1_1(
+        out["Version"] = capo_fsx.types.nfs_version._serialize_aws_json_1_1(
             value["version"]
         )
     if "dns_ips" in value:
         import capo_fsx.types.repository_dns_ips
 
-        out["DnsIps"] = capo_fsx.types.repository_dns_ips.serialize_aws_json_1_1(
+        out["DnsIps"] = capo_fsx.types.repository_dns_ips._serialize_aws_json_1_1(
             value["dns_ips"]
         )
     return out

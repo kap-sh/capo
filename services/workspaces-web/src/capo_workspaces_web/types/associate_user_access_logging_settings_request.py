@@ -16,6 +16,6 @@ class AssociateUserAccessLoggingSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateUserAccessLoggingSettingsRequest) -> dict:
+def _serialize_json(value: AssociateUserAccessLoggingSettingsRequest) -> dict:
     out: dict = {}
     return out

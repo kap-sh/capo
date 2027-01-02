@@ -30,9 +30,9 @@ SchemaAttributeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchemaAttributeType) -> str:
+def _serialize_json(value: SchemaAttributeType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SchemaAttributeType:
+def _deserialize_json(data: str) -> SchemaAttributeType:
     return cast(SchemaAttributeType, data)

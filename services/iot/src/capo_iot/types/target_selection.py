@@ -9,9 +9,9 @@ TargetSelection: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetSelection) -> str:
+def _serialize_json(value: TargetSelection) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TargetSelection:
+def _deserialize_json(data: str) -> TargetSelection:
     return cast(TargetSelection, data)

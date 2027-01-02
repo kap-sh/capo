@@ -16,7 +16,7 @@ InputFileSource: TypeAlias = InputFileSourceFileContentMember | UnknownUnionMemb
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InputFileSource) -> dict:
+def _serialize_aws_json_1_0(value: InputFileSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"InputFileSource: cannot serialize unknown variant {value['$unknown']['name']!r}"

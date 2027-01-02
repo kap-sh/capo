@@ -19,27 +19,29 @@ class ShippingDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ShippingDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ShippingDetails:
     out: ShippingDetails = {}  # type: ignore[typeddict-item]
     if data.get("ShippingOption") is not None:
         import capo_snowball.types.shipping_option
 
         out["shipping_option"] = (
-            capo_snowball.types.shipping_option.deserialize_aws_json_1_1(
+            capo_snowball.types.shipping_option._deserialize_aws_json_1_1(
                 data["ShippingOption"]
             )
         )
     if data.get("InboundShipment") is not None:
         import capo_snowball.types.shipment
 
-        out["inbound_shipment"] = capo_snowball.types.shipment.deserialize_aws_json_1_1(
-            data["InboundShipment"]
+        out["inbound_shipment"] = (
+            capo_snowball.types.shipment._deserialize_aws_json_1_1(
+                data["InboundShipment"]
+            )
         )
     if data.get("OutboundShipment") is not None:
         import capo_snowball.types.shipment
 
         out["outbound_shipment"] = (
-            capo_snowball.types.shipment.deserialize_aws_json_1_1(
+            capo_snowball.types.shipment._deserialize_aws_json_1_1(
                 data["OutboundShipment"]
             )
         )
@@ -47,24 +49,24 @@ def deserialize_aws_json_1_1(data: dict) -> ShippingDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ShippingDetails:
+def _deserialize_cbor(data: dict) -> ShippingDetails:
     out: ShippingDetails = {}  # type: ignore[typeddict-item]
     if data.get("ShippingOption") is not None:
         import capo_snowball.types.shipping_option
 
-        out["shipping_option"] = capo_snowball.types.shipping_option.deserialize_cbor(
+        out["shipping_option"] = capo_snowball.types.shipping_option._deserialize_cbor(
             data["ShippingOption"]
         )
     if data.get("InboundShipment") is not None:
         import capo_snowball.types.shipment
 
-        out["inbound_shipment"] = capo_snowball.types.shipment.deserialize_cbor(
+        out["inbound_shipment"] = capo_snowball.types.shipment._deserialize_cbor(
             data["InboundShipment"]
         )
     if data.get("OutboundShipment") is not None:
         import capo_snowball.types.shipment
 
-        out["outbound_shipment"] = capo_snowball.types.shipment.deserialize_cbor(
+        out["outbound_shipment"] = capo_snowball.types.shipment._deserialize_cbor(
             data["OutboundShipment"]
         )
     return out

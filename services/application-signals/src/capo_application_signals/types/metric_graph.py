@@ -22,13 +22,13 @@ class MetricGraph(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MetricGraph:
+def _deserialize_json(data: dict) -> MetricGraph:
     out: MetricGraph = {}  # type: ignore[typeddict-item]
     if data.get("MetricDataQueries") is not None:
         import capo_application_signals.types.metric_data_queries
 
         out["metric_data_queries"] = (
-            capo_application_signals.types.metric_data_queries.deserialize_json(
+            capo_application_signals.types.metric_data_queries._deserialize_json(
                 data["MetricDataQueries"]
             )
         )
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> MetricGraph:
         import capo_application_signals.types._prelude.timestamp
 
         out["start_time"] = (
-            capo_application_signals.types._prelude.timestamp.deserialize_json(
+            capo_application_signals.types._prelude.timestamp._deserialize_json(
                 data["StartTime"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> MetricGraph:
         import capo_application_signals.types._prelude.timestamp
 
         out["end_time"] = (
-            capo_application_signals.types._prelude.timestamp.deserialize_json(
+            capo_application_signals.types._prelude.timestamp._deserialize_json(
                 data["EndTime"]
             )
         )

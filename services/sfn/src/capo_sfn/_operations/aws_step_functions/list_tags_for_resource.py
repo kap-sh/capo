@@ -31,11 +31,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidArn":
-            raise capo_sfn.errors.invalid_arn.InvalidArn.from_aws_json_1_0(
+            raise capo_sfn.errors.invalid_arn.InvalidArn._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ResourceNotFound":
-            raise capo_sfn.errors.resource_not_found.ResourceNotFound.from_aws_json_1_0(
+            raise capo_sfn.errors.resource_not_found.ResourceNotFound._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -46,7 +46,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_sfn.types.list_tags_for_resource_output.ListTagsForResourceOutput:
     out: capo_sfn.types.list_tags_for_resource_output.ListTagsForResourceOutput = (
-        capo_sfn.types.list_tags_for_resource_output.deserialize_aws_json_1_0(
+        capo_sfn.types.list_tags_for_resource_output._deserialize_aws_json_1_0(
             json.loads(response.read() or b"{}")
         )
     )
@@ -57,7 +57,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_sfn.types.list_tags_for_resource_output.ListTagsForResourceOutput:
     out: capo_sfn.types.list_tags_for_resource_output.ListTagsForResourceOutput = (
-        capo_sfn.types.list_tags_for_resource_output.deserialize_aws_json_1_0(
+        capo_sfn.types.list_tags_for_resource_output._deserialize_aws_json_1_0(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -109,7 +109,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSStepFunctions.ListTagsForResource"
     body: bytes | None = json.dumps(
-        capo_sfn.types.list_tags_for_resource_input.serialize_aws_json_1_0(input_),
+        capo_sfn.types.list_tags_for_resource_input._serialize_aws_json_1_0(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.0"

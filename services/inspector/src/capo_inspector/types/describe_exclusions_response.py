@@ -17,13 +17,15 @@ class DescribeExclusionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeExclusionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeExclusionsResponse:
     out: DescribeExclusionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("exclusions") is not None:
         import capo_inspector.types.exclusion_map
 
-        out["exclusions"] = capo_inspector.types.exclusion_map.deserialize_aws_json_1_1(
-            data["exclusions"]
+        out["exclusions"] = (
+            capo_inspector.types.exclusion_map._deserialize_aws_json_1_1(
+                data["exclusions"]
+            )
         )
     else:
         out["exclusions"] = {}
@@ -31,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeExclusionsResponse:
         import capo_inspector.types.failed_items
 
         out["failed_items"] = (
-            capo_inspector.types.failed_items.deserialize_aws_json_1_1(
+            capo_inspector.types.failed_items._deserialize_aws_json_1_1(
                 data["failedItems"]
             )
         )

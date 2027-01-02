@@ -22,7 +22,7 @@ class CancelPlanExecutionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CancelPlanExecutionRequest) -> dict:
+def _serialize_aws_json_1_0(value: CancelPlanExecutionRequest) -> dict:
     out: dict = {}
     out["planArn"] = value["plan_arn"]
     out["executionId"] = value["execution_id"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_0(value: CancelPlanExecutionRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CancelPlanExecutionRequest) -> dict:
+def _serialize_cbor(value: CancelPlanExecutionRequest) -> dict:
     out: dict = {}
     out["planArn"] = value["plan_arn"]
     out["executionId"] = value["execution_id"]

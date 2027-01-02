@@ -14,6 +14,6 @@ class GetTableBucketLoggingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTableBucketLoggingRequest) -> dict:
+def _serialize_json(value: GetTableBucketLoggingRequest) -> dict:
     out: dict = {}
     return out

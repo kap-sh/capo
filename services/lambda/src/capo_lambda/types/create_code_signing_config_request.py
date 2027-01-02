@@ -25,25 +25,25 @@ class CreateCodeSigningConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCodeSigningConfigRequest) -> dict:
+def _serialize_json(value: CreateCodeSigningConfigRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
     import capo_lambda.types.allowed_publishers
 
-    out["AllowedPublishers"] = capo_lambda.types.allowed_publishers.serialize_json(
+    out["AllowedPublishers"] = capo_lambda.types.allowed_publishers._serialize_json(
         value["allowed_publishers"]
     )
     if "code_signing_policies" in value:
         import capo_lambda.types.code_signing_policies
 
         out["CodeSigningPolicies"] = (
-            capo_lambda.types.code_signing_policies.serialize_json(
+            capo_lambda.types.code_signing_policies._serialize_json(
                 value["code_signing_policies"]
             )
         )
     if "tags" in value:
         import capo_lambda.types.tags
 
-        out["Tags"] = capo_lambda.types.tags.serialize_json(value["tags"])
+        out["Tags"] = capo_lambda.types.tags._serialize_json(value["tags"])
     return out

@@ -19,13 +19,13 @@ class GetCloudFormationStackRecordsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetCloudFormationStackRecordsResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetCloudFormationStackRecordsResult:
     out: GetCloudFormationStackRecordsResult = {}  # type: ignore[typeddict-item]
     if data.get("cloudFormationStackRecords") is not None:
         import capo_lightsail.types.cloud_formation_stack_record_list
 
         out["cloud_formation_stack_records"] = (
-            capo_lightsail.types.cloud_formation_stack_record_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.cloud_formation_stack_record_list._deserialize_aws_json_1_1(
                 data["cloudFormationStackRecords"]
             )
         )

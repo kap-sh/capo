@@ -14,26 +14,26 @@ class BlockchainInstant(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BlockchainInstant) -> dict:
+def _serialize_json(value: BlockchainInstant) -> dict:
     out: dict = {}
     if "time" in value:
         import capo_managedblockchain_query.types._prelude.timestamp
 
         out["time"] = (
-            capo_managedblockchain_query.types._prelude.timestamp.serialize_json(
+            capo_managedblockchain_query.types._prelude.timestamp._serialize_json(
                 value["time"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BlockchainInstant:
+def _deserialize_json(data: dict) -> BlockchainInstant:
     out: BlockchainInstant = {}  # type: ignore[typeddict-item]
     if data.get("time") is not None:
         import capo_managedblockchain_query.types._prelude.timestamp
 
         out["time"] = (
-            capo_managedblockchain_query.types._prelude.timestamp.deserialize_json(
+            capo_managedblockchain_query.types._prelude.timestamp._deserialize_json(
                 data["time"]
             )
         )

@@ -94,12 +94,12 @@ class TrustAnchor:
             import capo_rolesanywhere.types.create_trust_anchor_request
 
             return (
-                capo_rolesanywhere.types.create_trust_anchor_request.redact_sensitive(
+                capo_rolesanywhere.types.create_trust_anchor_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateTrustAnchor", redact_input=_redact_input),
         )
@@ -159,7 +159,7 @@ class TrustAnchor:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTrustAnchor")
         )
         input_: capo_rolesanywhere.types.scalar_trust_anchor_request.ScalarTrustAnchorRequest = {
@@ -215,7 +215,7 @@ class TrustAnchor:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTrustAnchor")
         )
         input_: capo_rolesanywhere.types.update_trust_anchor_request.UpdateTrustAnchorRequest = {
@@ -270,7 +270,7 @@ class TrustAnchor:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTrustAnchor")
         )
         input_: capo_rolesanywhere.types.scalar_trust_anchor_request.ScalarTrustAnchorRequest = {
@@ -321,7 +321,7 @@ class TrustAnchor:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTrustAnchors")
         )
         input_: capo_rolesanywhere.types.list_request.ListRequest = {}
@@ -370,7 +370,7 @@ class TrustAnchor:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisableTrustAnchor")
         )
         input_: capo_rolesanywhere.types.scalar_trust_anchor_request.ScalarTrustAnchorRequest = {
@@ -417,7 +417,7 @@ class TrustAnchor:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("EnableTrustAnchor")
         )
         input_: capo_rolesanywhere.types.scalar_trust_anchor_request.ScalarTrustAnchorRequest = {
@@ -490,12 +490,12 @@ class AsyncTrustAnchor:
             import capo_rolesanywhere.types.create_trust_anchor_request
 
             return (
-                capo_rolesanywhere.types.create_trust_anchor_request.redact_sensitive(
+                capo_rolesanywhere.types.create_trust_anchor_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateTrustAnchor", redact_input=_redact_input),
         )
@@ -556,7 +556,7 @@ class AsyncTrustAnchor:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTrustAnchor")
         )
         input_: capo_rolesanywhere.types.scalar_trust_anchor_request.ScalarTrustAnchorRequest = {
@@ -613,7 +613,7 @@ class AsyncTrustAnchor:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTrustAnchor")
         )
         input_: capo_rolesanywhere.types.update_trust_anchor_request.UpdateTrustAnchorRequest = {
@@ -669,7 +669,7 @@ class AsyncTrustAnchor:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTrustAnchor")
         )
         input_: capo_rolesanywhere.types.scalar_trust_anchor_request.ScalarTrustAnchorRequest = {
@@ -721,7 +721,7 @@ class AsyncTrustAnchor:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTrustAnchors")
         )
         input_: capo_rolesanywhere.types.list_request.ListRequest = {}
@@ -771,7 +771,7 @@ class AsyncTrustAnchor:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisableTrustAnchor")
         )
         input_: capo_rolesanywhere.types.scalar_trust_anchor_request.ScalarTrustAnchorRequest = {
@@ -819,7 +819,7 @@ class AsyncTrustAnchor:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("EnableTrustAnchor")
         )
         input_: capo_rolesanywhere.types.scalar_trust_anchor_request.ScalarTrustAnchorRequest = {

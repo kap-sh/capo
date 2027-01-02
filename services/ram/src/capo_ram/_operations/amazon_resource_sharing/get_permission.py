@@ -36,27 +36,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterException":
-            raise capo_ram.errors.invalid_parameter_exception.InvalidParameterException.from_json(
+            raise capo_ram.errors.invalid_parameter_exception.InvalidParameterException._from_json(
                 data, message, response=response
             )
         case "MalformedArnException":
-            raise capo_ram.errors.malformed_arn_exception.MalformedArnException.from_json(
+            raise capo_ram.errors.malformed_arn_exception.MalformedArnException._from_json(
                 data, message, response=response
             )
         case "OperationNotPermittedException":
-            raise capo_ram.errors.operation_not_permitted_exception.OperationNotPermittedException.from_json(
+            raise capo_ram.errors.operation_not_permitted_exception.OperationNotPermittedException._from_json(
                 data, message, response=response
             )
         case "ServerInternalException":
-            raise capo_ram.errors.server_internal_exception.ServerInternalException.from_json(
+            raise capo_ram.errors.server_internal_exception.ServerInternalException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_ram.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_ram.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case "UnknownResourceException":
-            raise capo_ram.errors.unknown_resource_exception.UnknownResourceException.from_json(
+            raise capo_ram.errors.unknown_resource_exception.UnknownResourceException._from_json(
                 data, message, response=response
             )
         case _:
@@ -67,7 +67,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_ram.types.get_permission_response.GetPermissionResponse:
     out: capo_ram.types.get_permission_response.GetPermissionResponse = (
-        capo_ram.types.get_permission_response.deserialize_json(
+        capo_ram.types.get_permission_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -78,7 +78,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ram.types.get_permission_response.GetPermissionResponse:
     out: capo_ram.types.get_permission_response.GetPermissionResponse = (
-        capo_ram.types.get_permission_response.deserialize_json(
+        capo_ram.types.get_permission_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -129,7 +129,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_ram.types.get_permission_request.serialize_json(input_), allow_nan=False
+        capo_ram.types.get_permission_request._serialize_json(input_), allow_nan=False
     ).encode()
     headers["content-type"] = "application/json"
     signer = (

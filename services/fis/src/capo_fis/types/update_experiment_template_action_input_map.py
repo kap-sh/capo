@@ -13,13 +13,13 @@ UpdateExperimentTemplateActionInputMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: UpdateExperimentTemplateActionInputMap) -> dict:
+def _serialize_json(input_to_serialize: UpdateExperimentTemplateActionInputMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_fis.types.update_experiment_template_action_input_item
 
         out[key] = (
-            capo_fis.types.update_experiment_template_action_input_item.serialize_json(
+            capo_fis.types.update_experiment_template_action_input_item._serialize_json(
                 value
             )
         )

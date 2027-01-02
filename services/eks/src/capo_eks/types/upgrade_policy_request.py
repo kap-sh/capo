@@ -14,12 +14,12 @@ class UpgradePolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpgradePolicyRequest) -> dict:
+def _serialize_json(value: UpgradePolicyRequest) -> dict:
     out: dict = {}
     if "support_type" in value:
         import capo_eks.types.support_type
 
-        out["supportType"] = capo_eks.types.support_type.serialize_json(
+        out["supportType"] = capo_eks.types.support_type._serialize_json(
             value["support_type"]
         )
     return out

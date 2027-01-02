@@ -36,12 +36,12 @@ class GetTrafficDistributionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTrafficDistributionResponse:
+def _deserialize_json(data: dict) -> GetTrafficDistributionResponse:
     out: GetTrafficDistributionResponse = {}  # type: ignore[typeddict-item]
     if data.get("TelephonyConfig") is not None:
         import capo_connect.types.telephony_config
 
-        out["telephony_config"] = capo_connect.types.telephony_config.deserialize_json(
+        out["telephony_config"] = capo_connect.types.telephony_config._deserialize_json(
             data["TelephonyConfig"]
         )
     if data.get("Id") is not None:
@@ -51,25 +51,25 @@ def deserialize_json(data: dict) -> GetTrafficDistributionResponse:
     if data.get("SignInConfig") is not None:
         import capo_connect.types.sign_in_config
 
-        out["sign_in_config"] = capo_connect.types.sign_in_config.deserialize_json(
+        out["sign_in_config"] = capo_connect.types.sign_in_config._deserialize_json(
             data["SignInConfig"]
         )
     if data.get("AgentConfig") is not None:
         import capo_connect.types.agent_config
 
-        out["agent_config"] = capo_connect.types.agent_config.deserialize_json(
+        out["agent_config"] = capo_connect.types.agent_config._deserialize_json(
             data["AgentConfig"]
         )
     if data.get("ChannelsConfig") is not None:
         import capo_connect.types.channels_config
 
-        out["channels_config"] = capo_connect.types.channels_config.deserialize_json(
+        out["channels_config"] = capo_connect.types.channels_config._deserialize_json(
             data["ChannelsConfig"]
         )
     if data.get("LastFailoverTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_failover_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_failover_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastFailoverTime"]
         )
     return out

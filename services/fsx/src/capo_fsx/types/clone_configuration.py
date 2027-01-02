@@ -17,7 +17,7 @@ class CloneConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CloneConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> CloneConfiguration:
     out: CloneConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ParentVolumeId") is not None:
         out["parent_volume_id"] = data["ParentVolumeId"]

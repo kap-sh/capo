@@ -11,7 +11,7 @@ AttachedFilesConfigurationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AttachedFilesConfigurationSummaryList:
+def _deserialize_json(data: list) -> AttachedFilesConfigurationSummaryList:
     import capo_connect.types.attached_files_configuration_summary
 
     out: AttachedFilesConfigurationSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AttachedFilesConfigurationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.attached_files_configuration_summary.deserialize_json(
+            capo_connect.types.attached_files_configuration_summary._deserialize_json(
                 item
             )
         )

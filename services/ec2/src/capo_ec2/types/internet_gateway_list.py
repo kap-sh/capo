@@ -11,19 +11,19 @@ InternetGatewayList: TypeAlias = list["capo_ec2.types.internet_gateway.InternetG
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InternetGatewayList:
+def _deserialize_ec2_query(el: Element) -> InternetGatewayList:
     import capo_ec2.types.internet_gateway
 
     out: InternetGatewayList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.internet_gateway.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.internet_gateway._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> InternetGatewayList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> InternetGatewayList:
     import capo_ec2.types.internet_gateway
 
     out: InternetGatewayList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.internet_gateway.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.internet_gateway._deserialize_ec2_query(child))
     return out

@@ -44,9 +44,9 @@ TargetDevice: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetDevice) -> str:
+def _serialize_aws_json_1_1(value: TargetDevice) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> TargetDevice:
+def _deserialize_aws_json_1_1(data: str) -> TargetDevice:
     return cast(TargetDevice, data)

@@ -24,7 +24,7 @@ class NodeRepairConfigOverrides(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeRepairConfigOverrides) -> dict:
+def _serialize_json(value: NodeRepairConfigOverrides) -> dict:
     out: dict = {}
     if "node_monitoring_condition" in value:
         out["nodeMonitoringCondition"] = value["node_monitoring_condition"]
@@ -35,13 +35,13 @@ def serialize_json(value: NodeRepairConfigOverrides) -> dict:
     if "repair_action" in value:
         import capo_eks.types.repair_action
 
-        out["repairAction"] = capo_eks.types.repair_action.serialize_json(
+        out["repairAction"] = capo_eks.types.repair_action._serialize_json(
             value["repair_action"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> NodeRepairConfigOverrides:
+def _deserialize_json(data: dict) -> NodeRepairConfigOverrides:
     out: NodeRepairConfigOverrides = {}  # type: ignore[typeddict-item]
     if data.get("nodeMonitoringCondition") is not None:
         out["node_monitoring_condition"] = data["nodeMonitoringCondition"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> NodeRepairConfigOverrides:
     if data.get("repairAction") is not None:
         import capo_eks.types.repair_action
 
-        out["repair_action"] = capo_eks.types.repair_action.deserialize_json(
+        out["repair_action"] = capo_eks.types.repair_action._deserialize_json(
             data["repairAction"]
         )
     return out

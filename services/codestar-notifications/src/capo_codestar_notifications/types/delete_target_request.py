@@ -19,7 +19,7 @@ class DeleteTargetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteTargetRequest) -> dict:
+def _serialize_json(value: DeleteTargetRequest) -> dict:
     out: dict = {}
     out["TargetAddress"] = value["target_address"]
     if "force_unsubscribe_all" in value:
@@ -27,7 +27,7 @@ def serialize_json(value: DeleteTargetRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: DeleteTargetRequest) -> dict[str, Any]:
+def _redact_sensitive(value: DeleteTargetRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "target_address" in value:
         out["target_address"] = "*** Sensitive Data Redacted ***"

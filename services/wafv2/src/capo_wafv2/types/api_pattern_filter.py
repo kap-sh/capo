@@ -25,7 +25,7 @@ class ApiPatternFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApiPatternFilter) -> dict:
+def _serialize_aws_json_1_1(value: ApiPatternFilter) -> dict:
     out: dict = {}
     if "method" in value:
         out["Method"] = value["method"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: ApiPatternFilter) -> dict:
         import capo_wafv2.types.api_pattern_domain_list
 
         out["Domains"] = (
-            capo_wafv2.types.api_pattern_domain_list.serialize_aws_json_1_1(
+            capo_wafv2.types.api_pattern_domain_list._serialize_aws_json_1_1(
                 value["domains"]
             )
         )

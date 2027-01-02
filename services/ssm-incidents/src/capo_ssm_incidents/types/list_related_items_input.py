@@ -20,7 +20,7 @@ class ListRelatedItemsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRelatedItemsInput) -> dict:
+def _serialize_json(value: ListRelatedItemsInput) -> dict:
     out: dict = {}
     out["incidentRecordArn"] = value["incident_record_arn"]
     if "max_results" in value:

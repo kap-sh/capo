@@ -24,11 +24,11 @@ class PostAgentProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PostAgentProfileRequest) -> dict:
+def _serialize_json(value: PostAgentProfileRequest) -> dict:
     out: dict = {}
     import capo_codeguruprofiler.types.agent_profile
 
-    out["agentProfile"] = capo_codeguruprofiler.types.agent_profile.serialize_json(
+    out["agentProfile"] = capo_codeguruprofiler.types.agent_profile._serialize_json(
         value["agent_profile"]
     )
     return out

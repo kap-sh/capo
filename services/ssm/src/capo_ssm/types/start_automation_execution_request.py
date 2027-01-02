@@ -61,7 +61,7 @@ class StartAutomationExecutionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartAutomationExecutionRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartAutomationExecutionRequest) -> dict:
     out: dict = {}
     out["DocumentName"] = value["document_name"]
     if "document_version" in value:
@@ -70,7 +70,7 @@ def serialize_aws_json_1_1(value: StartAutomationExecutionRequest) -> dict:
         import capo_ssm.types.automation_parameter_map
 
         out["Parameters"] = (
-            capo_ssm.types.automation_parameter_map.serialize_aws_json_1_1(
+            capo_ssm.types.automation_parameter_map._serialize_aws_json_1_1(
                 value["parameters"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: StartAutomationExecutionRequest) -> dict:
     if "mode" in value:
         import capo_ssm.types.execution_mode
 
-        out["Mode"] = capo_ssm.types.execution_mode.serialize_aws_json_1_1(
+        out["Mode"] = capo_ssm.types.execution_mode._serialize_aws_json_1_1(
             value["mode"]
         )
     if "target_parameter_name" in value:
@@ -87,13 +87,13 @@ def serialize_aws_json_1_1(value: StartAutomationExecutionRequest) -> dict:
     if "targets" in value:
         import capo_ssm.types.automation_targets
 
-        out["Targets"] = capo_ssm.types.automation_targets.serialize_aws_json_1_1(
+        out["Targets"] = capo_ssm.types.automation_targets._serialize_aws_json_1_1(
             value["targets"]
         )
     if "target_maps" in value:
         import capo_ssm.types.target_maps
 
-        out["TargetMaps"] = capo_ssm.types.target_maps.serialize_aws_json_1_1(
+        out["TargetMaps"] = capo_ssm.types.target_maps._serialize_aws_json_1_1(
             value["target_maps"]
         )
     if "max_concurrency" in value:
@@ -103,18 +103,20 @@ def serialize_aws_json_1_1(value: StartAutomationExecutionRequest) -> dict:
     if "target_locations" in value:
         import capo_ssm.types.target_locations
 
-        out["TargetLocations"] = capo_ssm.types.target_locations.serialize_aws_json_1_1(
-            value["target_locations"]
+        out["TargetLocations"] = (
+            capo_ssm.types.target_locations._serialize_aws_json_1_1(
+                value["target_locations"]
+            )
         )
     if "tags" in value:
         import capo_ssm.types.tag_list
 
-        out["Tags"] = capo_ssm.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_ssm.types.tag_list._serialize_aws_json_1_1(value["tags"])
     if "alarm_configuration" in value:
         import capo_ssm.types.alarm_configuration
 
         out["AlarmConfiguration"] = (
-            capo_ssm.types.alarm_configuration.serialize_aws_json_1_1(
+            capo_ssm.types.alarm_configuration._serialize_aws_json_1_1(
                 value["alarm_configuration"]
             )
         )

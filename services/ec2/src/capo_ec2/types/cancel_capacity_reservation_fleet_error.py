@@ -23,7 +23,7 @@ class CancelCapacityReservationFleetError(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CancelCapacityReservationFleetError:
+def _deserialize_ec2_query(el: Element) -> CancelCapacityReservationFleetError:
     out: CancelCapacityReservationFleetError = {}  # type: ignore[typeddict-item]
     child_code = el.find("code")
     if child_code is not None:

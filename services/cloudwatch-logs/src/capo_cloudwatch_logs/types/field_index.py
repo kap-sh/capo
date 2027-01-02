@@ -36,7 +36,7 @@ class FieldIndex(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FieldIndex:
+def _deserialize_aws_json_1_1(data: dict) -> FieldIndex:
     out: FieldIndex = {}  # type: ignore[typeddict-item]
     if data.get("logGroupIdentifier") is not None:
         out["log_group_identifier"] = data["logGroupIdentifier"]
@@ -51,14 +51,14 @@ def deserialize_aws_json_1_1(data: dict) -> FieldIndex:
     if data.get("type") is not None:
         import capo_cloudwatch_logs.types.index_type
 
-        out["type"] = capo_cloudwatch_logs.types.index_type.deserialize_aws_json_1_1(
+        out["type"] = capo_cloudwatch_logs.types.index_type._deserialize_aws_json_1_1(
             data["type"]
         )
     if data.get("indexCategory") is not None:
         import capo_cloudwatch_logs.types.index_category
 
         out["index_category"] = (
-            capo_cloudwatch_logs.types.index_category.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.index_category._deserialize_aws_json_1_1(
                 data["indexCategory"]
             )
         )

@@ -19,7 +19,7 @@ class RecommenderFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommenderFilter) -> dict:
+def _serialize_json(value: RecommenderFilter) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -27,20 +27,20 @@ def serialize_json(value: RecommenderFilter) -> dict:
         import capo_customer_profiles.types.recommender_filter_values
 
         out["Values"] = (
-            capo_customer_profiles.types.recommender_filter_values.serialize_json(
+            capo_customer_profiles.types.recommender_filter_values._serialize_json(
                 value["values"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RecommenderFilter) -> dict[str, Any]:
+def _redact_sensitive(value: RecommenderFilter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "values" in value:
         import capo_customer_profiles.types.recommender_filter_values
 
         out["values"] = (
-            capo_customer_profiles.types.recommender_filter_values.redact_sensitive(
+            capo_customer_profiles.types.recommender_filter_values._redact_sensitive(
                 value["values"]
             )
         )

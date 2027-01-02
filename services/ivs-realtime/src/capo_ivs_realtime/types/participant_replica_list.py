@@ -11,12 +11,12 @@ ParticipantReplicaList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ParticipantReplicaList:
+def _deserialize_json(data: list) -> ParticipantReplicaList:
     import capo_ivs_realtime.types.participant_replica
 
     out: ParticipantReplicaList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ivs_realtime.types.participant_replica.deserialize_json(item))
+        out.append(capo_ivs_realtime.types.participant_replica._deserialize_json(item))
     return out

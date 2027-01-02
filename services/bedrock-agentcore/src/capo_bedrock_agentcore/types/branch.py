@@ -17,7 +17,7 @@ class Branch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Branch) -> dict:
+def _serialize_json(value: Branch) -> dict:
     out: dict = {}
     if "root_event_id" in value:
         out["rootEventId"] = value["root_event_id"]
@@ -25,7 +25,7 @@ def serialize_json(value: Branch) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Branch:
+def _deserialize_json(data: dict) -> Branch:
     out: Branch = {}  # type: ignore[typeddict-item]
     if data.get("rootEventId") is not None:
         out["root_event_id"] = data["rootEventId"]

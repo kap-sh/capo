@@ -9,5 +9,5 @@ ChannelList: TypeAlias = list["capo_connectcases.types.channel.Channel"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelList) -> list:
+def _serialize_json(value: ChannelList) -> list:
     return list(value)

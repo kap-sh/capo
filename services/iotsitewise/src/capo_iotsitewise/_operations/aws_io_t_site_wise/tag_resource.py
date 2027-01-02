@@ -38,35 +38,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConflictingOperationException":
-            raise capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException.from_json(
+            raise capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException._from_json(
                 data, message, response=response
             )
         case "InternalFailureException":
-            raise capo_iotsitewise.errors.internal_failure_exception.InternalFailureException.from_json(
+            raise capo_iotsitewise.errors.internal_failure_exception.InternalFailureException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_iotsitewise.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_iotsitewise.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_iotsitewise.errors.limit_exceeded_exception.LimitExceededException.from_json(
+            raise capo_iotsitewise.errors.limit_exceeded_exception.LimitExceededException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_iotsitewise.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_iotsitewise.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_iotsitewise.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_iotsitewise.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "TooManyTagsException":
-            raise capo_iotsitewise.errors.too_many_tags_exception.TooManyTagsException.from_json(
+            raise capo_iotsitewise.errors.too_many_tags_exception.TooManyTagsException._from_json(
                 data, message, response=response
             )
         case "UnauthorizedException":
-            raise capo_iotsitewise.errors.unauthorized_exception.UnauthorizedException.from_json(
+            raise capo_iotsitewise.errors.unauthorized_exception.UnauthorizedException._from_json(
                 data, message, response=response
             )
         case _:
@@ -134,7 +134,7 @@ def build_request(
         params.append(("resourceArn", input_["resource_arn"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_iotsitewise.types.tag_resource_request.serialize_json(input_),
+        capo_iotsitewise.types.tag_resource_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

@@ -28,7 +28,7 @@ class SubjectSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SubjectSummary:
+def _deserialize_json(data: dict) -> SubjectSummary:
     out: SubjectSummary = {}  # type: ignore[typeddict-item]
     if data.get("subjectArn") is not None:
         out["subject_arn"] = data["subjectArn"]

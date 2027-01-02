@@ -31,7 +31,7 @@ class SolutionVersionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SolutionVersionSummary:
+def _deserialize_aws_json_1_1(data: dict) -> SolutionVersionSummary:
     out: SolutionVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("solutionVersionArn") is not None:
         out["solution_version_arn"] = data["solutionVersionArn"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> SolutionVersionSummary:
         import capo_personalize.types.training_mode
 
         out["training_mode"] = (
-            capo_personalize.types.training_mode.deserialize_aws_json_1_1(
+            capo_personalize.types.training_mode._deserialize_aws_json_1_1(
                 data["trainingMode"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> SolutionVersionSummary:
         import capo_personalize.types.training_type
 
         out["training_type"] = (
-            capo_personalize.types.training_type.deserialize_aws_json_1_1(
+            capo_personalize.types.training_type._deserialize_aws_json_1_1(
                 data["trainingType"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> SolutionVersionSummary:
         import capo_personalize.types.date
 
         out["creation_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["creationDateTime"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> SolutionVersionSummary:
         import capo_personalize.types.date
 
         out["last_updated_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["lastUpdatedDateTime"]
             )
         )

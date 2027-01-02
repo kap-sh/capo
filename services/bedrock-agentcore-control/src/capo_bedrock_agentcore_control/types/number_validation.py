@@ -11,7 +11,7 @@ class NumberValidation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NumberValidation) -> dict:
+def _serialize_json(value: NumberValidation) -> dict:
     out: dict = {}
     if "min_value" in value:
         out["minValue"] = (
@@ -36,7 +36,7 @@ def serialize_json(value: NumberValidation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> NumberValidation:
+def _deserialize_json(data: dict) -> NumberValidation:
     out: NumberValidation = {}  # type: ignore[typeddict-item]
     if data.get("minValue") is not None:
         out["min_value"] = float(data["minValue"])

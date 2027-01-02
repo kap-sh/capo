@@ -21,7 +21,7 @@ OutputConfig: TypeAlias = OutputConfigCloudWatchConfigMember | UnknownUnionMembe
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputConfig) -> dict:
+def _serialize_json(value: OutputConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"OutputConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: OutputConfig) -> dict:
         import capo_bedrock_agentcore.types.cloud_watch_output_config
 
         return {
-            "cloudWatchConfig": capo_bedrock_agentcore.types.cloud_watch_output_config.serialize_json(
+            "cloudWatchConfig": capo_bedrock_agentcore.types.cloud_watch_output_config._serialize_json(
                 value["cloudWatchConfig"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: OutputConfig) -> dict:
         raise SerializationError("OutputConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> OutputConfig:
+def _deserialize_json(data: dict) -> OutputConfig:
     if data.get("cloudWatchConfig") is not None:
         import capo_bedrock_agentcore.types.cloud_watch_output_config
 
         return {
-            "cloudWatchConfig": capo_bedrock_agentcore.types.cloud_watch_output_config.deserialize_json(
+            "cloudWatchConfig": capo_bedrock_agentcore.types.cloud_watch_output_config._deserialize_json(
                 data["cloudWatchConfig"]
             )
         }

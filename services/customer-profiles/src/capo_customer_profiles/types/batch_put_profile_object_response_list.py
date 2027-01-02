@@ -11,7 +11,7 @@ BatchPutProfileObjectResponseList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchPutProfileObjectResponseList:
+def _deserialize_json(data: list) -> BatchPutProfileObjectResponseList:
     import capo_customer_profiles.types.batch_put_profile_object_response_item
 
     out: BatchPutProfileObjectResponseList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchPutProfileObjectResponseList:
         if item is None:
             continue
         out.append(
-            capo_customer_profiles.types.batch_put_profile_object_response_item.deserialize_json(
+            capo_customer_profiles.types.batch_put_profile_object_response_item._deserialize_json(
                 item
             )
         )

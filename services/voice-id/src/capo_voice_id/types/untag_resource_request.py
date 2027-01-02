@@ -17,23 +17,23 @@ class UntagResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UntagResourceRequest) -> dict:
+def _serialize_aws_json_1_0(value: UntagResourceRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     import capo_voice_id.types.tag_key_list
 
-    out["TagKeys"] = capo_voice_id.types.tag_key_list.serialize_aws_json_1_0(
+    out["TagKeys"] = capo_voice_id.types.tag_key_list._serialize_aws_json_1_0(
         value["tag_keys"]
     )
     return out
 
 
-def redact_sensitive(value: UntagResourceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UntagResourceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tag_keys" in value:
         import capo_voice_id.types.tag_key_list
 
-        out["tag_keys"] = capo_voice_id.types.tag_key_list.redact_sensitive(
+        out["tag_keys"] = capo_voice_id.types.tag_key_list._redact_sensitive(
             value["tag_keys"]
         )
     return out

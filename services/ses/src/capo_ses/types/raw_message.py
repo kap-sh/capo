@@ -14,12 +14,12 @@ class RawMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RawMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     import capo_ses.types.raw_message_data
 
-    capo_ses.types.raw_message_data.serialize_query(
+    capo_ses.types.raw_message_data._serialize_query(
         value["data"], pairs, f"{key_prefix}Data"
     )

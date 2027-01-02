@@ -19,13 +19,13 @@ class TransitioningImageTotalCount(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TransitioningImageTotalCount:
+def _deserialize_aws_json_1_1(data: dict) -> TransitioningImageTotalCount:
     out: TransitioningImageTotalCount = {}  # type: ignore[typeddict-item]
     if data.get("targetStorageClass") is not None:
         import capo_ecr.types.lifecycle_policy_target_storage_class
 
         out["target_storage_class"] = (
-            capo_ecr.types.lifecycle_policy_target_storage_class.deserialize_aws_json_1_1(
+            capo_ecr.types.lifecycle_policy_target_storage_class._deserialize_aws_json_1_1(
                 data["targetStorageClass"]
             )
         )

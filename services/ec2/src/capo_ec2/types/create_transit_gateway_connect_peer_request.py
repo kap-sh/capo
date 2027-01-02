@@ -39,7 +39,7 @@ class CreateTransitGatewayConnectPeerRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateTransitGatewayConnectPeerRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -64,19 +64,19 @@ def serialize_ec2_query(
     if "bgp_options" in value:
         import capo_ec2.types.transit_gateway_connect_request_bgp_options
 
-        capo_ec2.types.transit_gateway_connect_request_bgp_options.serialize_ec2_query(
+        capo_ec2.types.transit_gateway_connect_request_bgp_options._serialize_ec2_query(
             value["bgp_options"], pairs, f"{key_prefix}BgpOptions"
         )
     if "inside_cidr_blocks" in value:
         import capo_ec2.types.inside_cidr_blocks_string_list
 
-        capo_ec2.types.inside_cidr_blocks_string_list.serialize_ec2_query(
+        capo_ec2.types.inside_cidr_blocks_string_list._serialize_ec2_query(
             value["inside_cidr_blocks"], pairs, f"{key_prefix}InsideCidrBlocks"
         )
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
     if "dry_run" in value:

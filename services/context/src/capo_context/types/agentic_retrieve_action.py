@@ -19,7 +19,7 @@ class AgenticRetrieveAction(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AgenticRetrieveAction:
+def _deserialize_cbor(data: dict) -> AgenticRetrieveAction:
     out: AgenticRetrieveAction = {}  # type: ignore[typeddict-item]
     if data.get("inputQuery") is not None:
         out["input_query"] = data["inputQuery"]
@@ -27,14 +27,14 @@ def deserialize_cbor(data: dict) -> AgenticRetrieveAction:
         import capo_context.types.agentic_retrieve_source_retriever_list
 
         out["source_retrievers"] = (
-            capo_context.types.agentic_retrieve_source_retriever_list.deserialize_cbor(
+            capo_context.types.agentic_retrieve_source_retriever_list._deserialize_cbor(
                 data["sourceRetrievers"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AgenticRetrieveAction) -> dict[str, Any]:
+def _redact_sensitive(value: AgenticRetrieveAction) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_query" in value:
         out["input_query"] = "*** Sensitive Data Redacted ***"

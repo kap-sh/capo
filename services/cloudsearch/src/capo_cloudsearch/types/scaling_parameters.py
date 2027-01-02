@@ -23,14 +23,14 @@ class ScalingParameters(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ScalingParameters, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "desired_instance_type" in value:
         import capo_cloudsearch.types.partition_instance_type
 
-        capo_cloudsearch.types.partition_instance_type.serialize_query(
+        capo_cloudsearch.types.partition_instance_type._serialize_query(
             value["desired_instance_type"], pairs, f"{key_prefix}DesiredInstanceType"
         )
     pairs.append(
@@ -47,14 +47,14 @@ def serialize_query(
     )
 
 
-def deserialize_query(el: Element) -> ScalingParameters:
+def _deserialize_query(el: Element) -> ScalingParameters:
     out: ScalingParameters = {}  # type: ignore[typeddict-item]
     child_desired_instance_type = el.find("DesiredInstanceType")
     if child_desired_instance_type is not None:
         import capo_cloudsearch.types.partition_instance_type
 
         out["desired_instance_type"] = (
-            capo_cloudsearch.types.partition_instance_type.deserialize_query(
+            capo_cloudsearch.types.partition_instance_type._deserialize_query(
                 child_desired_instance_type
             )
         )

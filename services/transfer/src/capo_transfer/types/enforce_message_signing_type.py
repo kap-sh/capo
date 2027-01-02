@@ -9,9 +9,9 @@ EnforceMessageSigningType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EnforceMessageSigningType) -> str:
+def _serialize_aws_json_1_1(value: EnforceMessageSigningType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> EnforceMessageSigningType:
+def _deserialize_aws_json_1_1(data: str) -> EnforceMessageSigningType:
     return cast(EnforceMessageSigningType, data)

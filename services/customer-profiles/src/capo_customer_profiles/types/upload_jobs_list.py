@@ -11,12 +11,12 @@ UploadJobsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UploadJobsList:
+def _deserialize_json(data: list) -> UploadJobsList:
     import capo_customer_profiles.types.upload_job_item
 
     out: UploadJobsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_customer_profiles.types.upload_job_item.deserialize_json(item))
+        out.append(capo_customer_profiles.types.upload_job_item._deserialize_json(item))
     return out

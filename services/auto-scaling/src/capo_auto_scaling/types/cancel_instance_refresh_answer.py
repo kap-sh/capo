@@ -18,7 +18,7 @@ class CancelInstanceRefreshAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CancelInstanceRefreshAnswer:
+def _deserialize_query(el: Element) -> CancelInstanceRefreshAnswer:
     out: CancelInstanceRefreshAnswer = {}  # type: ignore[typeddict-item]
     child_instance_refresh_id = el.find("InstanceRefreshId")
     if child_instance_refresh_id is not None:

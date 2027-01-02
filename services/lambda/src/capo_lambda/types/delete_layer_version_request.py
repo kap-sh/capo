@@ -17,6 +17,6 @@ class DeleteLayerVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteLayerVersionRequest) -> dict:
+def _serialize_json(value: DeleteLayerVersionRequest) -> dict:
     out: dict = {}
     return out

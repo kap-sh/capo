@@ -18,7 +18,7 @@ class CreateShareRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateShareRequest) -> dict:
+def _serialize_json(value: CreateShareRequest) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     out["principalSubscriber"] = value["principal_subscriber"]

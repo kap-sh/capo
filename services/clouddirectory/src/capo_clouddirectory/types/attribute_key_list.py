@@ -11,10 +11,10 @@ AttributeKeyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeKeyList) -> list:
+def _serialize_json(value: AttributeKeyList) -> list:
     import capo_clouddirectory.types.attribute_key
 
     out: list = []
     for item in value:
-        out.append(capo_clouddirectory.types.attribute_key.serialize_json(item))
+        out.append(capo_clouddirectory.types.attribute_key._serialize_json(item))
     return out

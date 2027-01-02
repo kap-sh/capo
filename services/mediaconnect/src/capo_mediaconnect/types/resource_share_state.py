@@ -9,5 +9,5 @@ ResourceShareState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ResourceShareState:
+def _deserialize_json(data: str) -> ResourceShareState:
     return cast(ResourceShareState, data)

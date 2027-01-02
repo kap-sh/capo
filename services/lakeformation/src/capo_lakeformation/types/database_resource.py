@@ -19,7 +19,7 @@ class DatabaseResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatabaseResource) -> dict:
+def _serialize_json(value: DatabaseResource) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -27,7 +27,7 @@ def serialize_json(value: DatabaseResource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DatabaseResource:
+def _deserialize_json(data: dict) -> DatabaseResource:
     out: DatabaseResource = {}  # type: ignore[typeddict-item]
     if data.get("CatalogId") is not None:
         out["catalog_id"] = data["CatalogId"]

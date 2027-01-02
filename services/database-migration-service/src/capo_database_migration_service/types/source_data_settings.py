@@ -11,20 +11,20 @@ SourceDataSettings: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SourceDataSettings) -> list:
+def _serialize_aws_json_1_1(value: SourceDataSettings) -> list:
     import capo_database_migration_service.types.source_data_setting
 
     out: list = []
     for item in value:
         out.append(
-            capo_database_migration_service.types.source_data_setting.serialize_aws_json_1_1(
+            capo_database_migration_service.types.source_data_setting._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> SourceDataSettings:
+def _deserialize_aws_json_1_1(data: list) -> SourceDataSettings:
     import capo_database_migration_service.types.source_data_setting
 
     out: SourceDataSettings = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> SourceDataSettings:
         if item is None:
             continue
         out.append(
-            capo_database_migration_service.types.source_data_setting.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.source_data_setting._deserialize_aws_json_1_1(
                 item
             )
         )

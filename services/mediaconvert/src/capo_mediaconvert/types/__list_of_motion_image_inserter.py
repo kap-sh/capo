@@ -11,21 +11,23 @@ __listOfMotionImageInserter: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfMotionImageInserter) -> list:
+def _serialize_json(value: __listOfMotionImageInserter) -> list:
     import capo_mediaconvert.types.motion_image_inserter
 
     out: list = []
     for item in value:
-        out.append(capo_mediaconvert.types.motion_image_inserter.serialize_json(item))
+        out.append(capo_mediaconvert.types.motion_image_inserter._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfMotionImageInserter:
+def _deserialize_json(data: list) -> __listOfMotionImageInserter:
     import capo_mediaconvert.types.motion_image_inserter
 
     out: __listOfMotionImageInserter = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediaconvert.types.motion_image_inserter.deserialize_json(item))
+        out.append(
+            capo_mediaconvert.types.motion_image_inserter._deserialize_json(item)
+        )
     return out

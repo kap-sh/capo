@@ -10,9 +10,9 @@ ScheduleState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduleState) -> str:
+def _serialize_json(value: ScheduleState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ScheduleState:
+def _deserialize_json(data: str) -> ScheduleState:
     return cast(ScheduleState, data)

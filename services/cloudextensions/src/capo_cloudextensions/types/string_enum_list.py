@@ -9,5 +9,5 @@ StringEnumList: TypeAlias = list["capo_cloudextensions.types.string_1_16.String_
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> StringEnumList:
+def _deserialize_json(data: list) -> StringEnumList:
     return [item for item in data if item is not None]

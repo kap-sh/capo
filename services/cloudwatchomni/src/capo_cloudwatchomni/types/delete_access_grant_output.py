@@ -8,6 +8,6 @@ class DeleteAccessGrantOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteAccessGrantOutput:
+def _deserialize_cbor(data: dict) -> DeleteAccessGrantOutput:
     out: DeleteAccessGrantOutput = {}  # type: ignore[typeddict-item]
     return out

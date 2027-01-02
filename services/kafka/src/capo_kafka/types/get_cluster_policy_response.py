@@ -16,7 +16,7 @@ class GetClusterPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetClusterPolicyResponse:
+def _deserialize_json(data: dict) -> GetClusterPolicyResponse:
     out: GetClusterPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("currentVersion") is not None:
         out["current_version"] = data["currentVersion"]

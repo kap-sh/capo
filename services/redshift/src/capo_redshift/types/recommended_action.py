@@ -25,7 +25,7 @@ class RecommendedAction(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RecommendedAction:
+def _deserialize_query(el: Element) -> RecommendedAction:
     out: RecommendedAction = {}  # type: ignore[typeddict-item]
     child_text = el.find("Text")
     if child_text is not None:
@@ -40,7 +40,7 @@ def deserialize_query(el: Element) -> RecommendedAction:
     if child_type is not None:
         import capo_redshift.types.recommended_action_type
 
-        out["type"] = capo_redshift.types.recommended_action_type.deserialize_query(
+        out["type"] = capo_redshift.types.recommended_action_type._deserialize_query(
             child_type
         )
     return out

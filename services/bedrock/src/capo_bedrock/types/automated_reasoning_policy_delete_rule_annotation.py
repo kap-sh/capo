@@ -14,13 +14,13 @@ class AutomatedReasoningPolicyDeleteRuleAnnotation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyDeleteRuleAnnotation) -> dict:
+def _serialize_json(value: AutomatedReasoningPolicyDeleteRuleAnnotation) -> dict:
     out: dict = {}
     out["ruleId"] = value["rule_id"]
     return out
 
 
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyDeleteRuleAnnotation:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyDeleteRuleAnnotation:
     out: AutomatedReasoningPolicyDeleteRuleAnnotation = {}  # type: ignore[typeddict-item]
     if data.get("ruleId") is not None:
         out["rule_id"] = data["ruleId"]

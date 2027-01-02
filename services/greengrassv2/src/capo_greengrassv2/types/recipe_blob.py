@@ -7,9 +7,9 @@ RecipeBlob: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecipeBlob) -> str:
+def _serialize_json(value: RecipeBlob) -> str:
     return base64.b64encode(value).decode("ascii")
 
 
-def deserialize_json(data: str) -> RecipeBlob:
+def _deserialize_json(data: str) -> RecipeBlob:
     return base64.b64decode(data)

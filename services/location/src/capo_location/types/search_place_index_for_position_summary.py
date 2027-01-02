@@ -24,12 +24,12 @@ class SearchPlaceIndexForPositionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchPlaceIndexForPositionSummary:
+def _deserialize_json(data: dict) -> SearchPlaceIndexForPositionSummary:
     out: SearchPlaceIndexForPositionSummary = {}  # type: ignore[typeddict-item]
     if data.get("Position") is not None:
         import capo_location.types.position
 
-        out["position"] = capo_location.types.position.deserialize_json(
+        out["position"] = capo_location.types.position._deserialize_json(
             data["Position"]
         )
     else:
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> SearchPlaceIndexForPositionSummary:
     return out
 
 
-def redact_sensitive(value: SearchPlaceIndexForPositionSummary) -> dict[str, Any]:
+def _redact_sensitive(value: SearchPlaceIndexForPositionSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "position" in value:
         out["position"] = "*** Sensitive Data Redacted ***"

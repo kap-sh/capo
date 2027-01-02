@@ -12,7 +12,7 @@ class AccessDenied_(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> AccessDenied_:
+def _deserialize_xml(el: Element) -> AccessDenied_:
     out: AccessDenied_ = {}  # type: ignore[typeddict-item]
     return out
 
@@ -40,7 +40,7 @@ class AccessDenied(ServiceError):
         self.data = data
 
     @classmethod
-    def from_xml(
+    def _from_xml(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "AccessDenied":
-        return cls(deserialize_xml(el), message, response=response)
+        return cls(_deserialize_xml(el), message, response=response)

@@ -45,7 +45,7 @@ class RenewalTerm(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RenewalTerm:
+def _deserialize_aws_json_1_0(data: dict) -> RenewalTerm:
     out: RenewalTerm = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> RenewalTerm:
         import capo_marketplace_agreement.types.renewal_term_configuration
 
         out["configuration"] = (
-            capo_marketplace_agreement.types.renewal_term_configuration.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.renewal_term_configuration._deserialize_aws_json_1_0(
                 data["configuration"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_0(data: dict) -> RenewalTerm:
         import capo_marketplace_agreement.types.price_increase
 
         out["price_increase"] = (
-            capo_marketplace_agreement.types.price_increase.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.price_increase._deserialize_aws_json_1_0(
                 data["priceIncrease"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_0(data: dict) -> RenewalTerm:
         import capo_marketplace_agreement.types.term_template_list
 
         out["term_templates"] = (
-            capo_marketplace_agreement.types.term_template_list.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.term_template_list._deserialize_aws_json_1_0(
                 data["termTemplates"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_0(data: dict) -> RenewalTerm:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RenewalTerm:
+def _deserialize_cbor(data: dict) -> RenewalTerm:
     out: RenewalTerm = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -95,7 +95,7 @@ def deserialize_cbor(data: dict) -> RenewalTerm:
         import capo_marketplace_agreement.types.renewal_term_configuration
 
         out["configuration"] = (
-            capo_marketplace_agreement.types.renewal_term_configuration.deserialize_cbor(
+            capo_marketplace_agreement.types.renewal_term_configuration._deserialize_cbor(
                 data["configuration"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_cbor(data: dict) -> RenewalTerm:
         import capo_marketplace_agreement.types.price_increase
 
         out["price_increase"] = (
-            capo_marketplace_agreement.types.price_increase.deserialize_cbor(
+            capo_marketplace_agreement.types.price_increase._deserialize_cbor(
                 data["priceIncrease"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_cbor(data: dict) -> RenewalTerm:
         import capo_marketplace_agreement.types.term_template_list
 
         out["term_templates"] = (
-            capo_marketplace_agreement.types.term_template_list.deserialize_cbor(
+            capo_marketplace_agreement.types.term_template_list._deserialize_cbor(
                 data["termTemplates"]
             )
         )

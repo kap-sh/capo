@@ -21,7 +21,7 @@ class IngestEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IngestEndpoint:
+def _deserialize_json(data: dict) -> IngestEndpoint:
     out: IngestEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> IngestEndpoint:
     return out
 
 
-def redact_sensitive(value: IngestEndpoint) -> dict[str, Any]:
+def _redact_sensitive(value: IngestEndpoint) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

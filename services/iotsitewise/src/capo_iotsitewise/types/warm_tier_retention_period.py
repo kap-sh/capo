@@ -17,7 +17,7 @@ class WarmTierRetentionPeriod(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WarmTierRetentionPeriod) -> dict:
+def _serialize_json(value: WarmTierRetentionPeriod) -> dict:
     out: dict = {}
     if "number_of_days" in value:
         out["numberOfDays"] = value["number_of_days"]
@@ -26,7 +26,7 @@ def serialize_json(value: WarmTierRetentionPeriod) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WarmTierRetentionPeriod:
+def _deserialize_json(data: dict) -> WarmTierRetentionPeriod:
     out: WarmTierRetentionPeriod = {}  # type: ignore[typeddict-item]
     if data.get("numberOfDays") is not None:
         out["number_of_days"] = data["numberOfDays"]

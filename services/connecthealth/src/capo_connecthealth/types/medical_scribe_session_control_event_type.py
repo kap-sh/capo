@@ -6,5 +6,5 @@ MedicalScribeSessionControlEventType: TypeAlias = Literal["END_OF_SESSION",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MedicalScribeSessionControlEventType) -> str:
+def _serialize_json(value: MedicalScribeSessionControlEventType) -> str:
     return value

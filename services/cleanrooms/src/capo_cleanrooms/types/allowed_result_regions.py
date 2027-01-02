@@ -11,21 +11,21 @@ AllowedResultRegions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AllowedResultRegions) -> list:
+def _serialize_json(value: AllowedResultRegions) -> list:
     import capo_cleanrooms.types.supported_s3_region
 
     out: list = []
     for item in value:
-        out.append(capo_cleanrooms.types.supported_s3_region.serialize_json(item))
+        out.append(capo_cleanrooms.types.supported_s3_region._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> AllowedResultRegions:
+def _deserialize_json(data: list) -> AllowedResultRegions:
     import capo_cleanrooms.types.supported_s3_region
 
     out: AllowedResultRegions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cleanrooms.types.supported_s3_region.deserialize_json(item))
+        out.append(capo_cleanrooms.types.supported_s3_region._deserialize_json(item))
     return out

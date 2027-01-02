@@ -42,7 +42,7 @@ PolicyGrantPrincipal: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyGrantPrincipal) -> dict:
+def _serialize_json(value: PolicyGrantPrincipal) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PolicyGrantPrincipal: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -51,7 +51,7 @@ def serialize_json(value: PolicyGrantPrincipal) -> dict:
         import capo_datazone.types.user_policy_grant_principal
 
         return {
-            "user": capo_datazone.types.user_policy_grant_principal.serialize_json(
+            "user": capo_datazone.types.user_policy_grant_principal._serialize_json(
                 value["user"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: PolicyGrantPrincipal) -> dict:
         import capo_datazone.types.group_policy_grant_principal
 
         return {
-            "group": capo_datazone.types.group_policy_grant_principal.serialize_json(
+            "group": capo_datazone.types.group_policy_grant_principal._serialize_json(
                 value["group"]
             )
         }
@@ -67,7 +67,7 @@ def serialize_json(value: PolicyGrantPrincipal) -> dict:
         import capo_datazone.types.project_policy_grant_principal
 
         return {
-            "project": capo_datazone.types.project_policy_grant_principal.serialize_json(
+            "project": capo_datazone.types.project_policy_grant_principal._serialize_json(
                 value["project"]
             )
         }
@@ -75,7 +75,7 @@ def serialize_json(value: PolicyGrantPrincipal) -> dict:
         import capo_datazone.types.domain_unit_policy_grant_principal
 
         return {
-            "domainUnit": capo_datazone.types.domain_unit_policy_grant_principal.serialize_json(
+            "domainUnit": capo_datazone.types.domain_unit_policy_grant_principal._serialize_json(
                 value["domainUnit"]
             )
         }
@@ -83,12 +83,12 @@ def serialize_json(value: PolicyGrantPrincipal) -> dict:
         raise SerializationError("PolicyGrantPrincipal: no variant present")
 
 
-def deserialize_json(data: dict) -> PolicyGrantPrincipal:
+def _deserialize_json(data: dict) -> PolicyGrantPrincipal:
     if data.get("user") is not None:
         import capo_datazone.types.user_policy_grant_principal
 
         return {
-            "user": capo_datazone.types.user_policy_grant_principal.deserialize_json(
+            "user": capo_datazone.types.user_policy_grant_principal._deserialize_json(
                 data["user"]
             )
         }
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> PolicyGrantPrincipal:
         import capo_datazone.types.group_policy_grant_principal
 
         return {
-            "group": capo_datazone.types.group_policy_grant_principal.deserialize_json(
+            "group": capo_datazone.types.group_policy_grant_principal._deserialize_json(
                 data["group"]
             )
         }
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> PolicyGrantPrincipal:
         import capo_datazone.types.project_policy_grant_principal
 
         return {
-            "project": capo_datazone.types.project_policy_grant_principal.deserialize_json(
+            "project": capo_datazone.types.project_policy_grant_principal._deserialize_json(
                 data["project"]
             )
         }
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> PolicyGrantPrincipal:
         import capo_datazone.types.domain_unit_policy_grant_principal
 
         return {
-            "domainUnit": capo_datazone.types.domain_unit_policy_grant_principal.deserialize_json(
+            "domainUnit": capo_datazone.types.domain_unit_policy_grant_principal._deserialize_json(
                 data["domainUnit"]
             )
         }

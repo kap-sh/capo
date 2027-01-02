@@ -9,10 +9,10 @@ TimeIntervalList: TypeAlias = list["capo_iotsitewise.types.time_interval.TimeInt
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeIntervalList) -> list:
+def _serialize_json(value: TimeIntervalList) -> list:
     import capo_iotsitewise.types.time_interval
 
     out: list = []
     for item in value:
-        out.append(capo_iotsitewise.types.time_interval.serialize_json(item))
+        out.append(capo_iotsitewise.types.time_interval._serialize_json(item))
     return out

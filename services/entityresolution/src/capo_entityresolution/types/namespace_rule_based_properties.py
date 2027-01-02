@@ -29,19 +29,19 @@ class NamespaceRuleBasedProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NamespaceRuleBasedProperties) -> dict:
+def _serialize_json(value: NamespaceRuleBasedProperties) -> dict:
     out: dict = {}
     if "rules" in value:
         import capo_entityresolution.types.rule_list
 
-        out["rules"] = capo_entityresolution.types.rule_list.serialize_json(
+        out["rules"] = capo_entityresolution.types.rule_list._serialize_json(
             value["rules"]
         )
     if "rule_definition_types" in value:
         import capo_entityresolution.types.id_mapping_workflow_rule_definition_type_list
 
         out["ruleDefinitionTypes"] = (
-            capo_entityresolution.types.id_mapping_workflow_rule_definition_type_list.serialize_json(
+            capo_entityresolution.types.id_mapping_workflow_rule_definition_type_list._serialize_json(
                 value["rule_definition_types"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: NamespaceRuleBasedProperties) -> dict:
         import capo_entityresolution.types.attribute_matching_model
 
         out["attributeMatchingModel"] = (
-            capo_entityresolution.types.attribute_matching_model.serialize_json(
+            capo_entityresolution.types.attribute_matching_model._serialize_json(
                 value["attribute_matching_model"]
             )
         )
@@ -57,26 +57,26 @@ def serialize_json(value: NamespaceRuleBasedProperties) -> dict:
         import capo_entityresolution.types.record_matching_model_list
 
         out["recordMatchingModels"] = (
-            capo_entityresolution.types.record_matching_model_list.serialize_json(
+            capo_entityresolution.types.record_matching_model_list._serialize_json(
                 value["record_matching_models"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NamespaceRuleBasedProperties:
+def _deserialize_json(data: dict) -> NamespaceRuleBasedProperties:
     out: NamespaceRuleBasedProperties = {}  # type: ignore[typeddict-item]
     if data.get("rules") is not None:
         import capo_entityresolution.types.rule_list
 
-        out["rules"] = capo_entityresolution.types.rule_list.deserialize_json(
+        out["rules"] = capo_entityresolution.types.rule_list._deserialize_json(
             data["rules"]
         )
     if data.get("ruleDefinitionTypes") is not None:
         import capo_entityresolution.types.id_mapping_workflow_rule_definition_type_list
 
         out["rule_definition_types"] = (
-            capo_entityresolution.types.id_mapping_workflow_rule_definition_type_list.deserialize_json(
+            capo_entityresolution.types.id_mapping_workflow_rule_definition_type_list._deserialize_json(
                 data["ruleDefinitionTypes"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> NamespaceRuleBasedProperties:
         import capo_entityresolution.types.attribute_matching_model
 
         out["attribute_matching_model"] = (
-            capo_entityresolution.types.attribute_matching_model.deserialize_json(
+            capo_entityresolution.types.attribute_matching_model._deserialize_json(
                 data["attributeMatchingModel"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> NamespaceRuleBasedProperties:
         import capo_entityresolution.types.record_matching_model_list
 
         out["record_matching_models"] = (
-            capo_entityresolution.types.record_matching_model_list.deserialize_json(
+            capo_entityresolution.types.record_matching_model_list._deserialize_json(
                 data["recordMatchingModels"]
             )
         )

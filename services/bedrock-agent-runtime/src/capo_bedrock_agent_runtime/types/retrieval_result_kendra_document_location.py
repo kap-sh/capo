@@ -9,7 +9,7 @@ class RetrievalResultKendraDocumentLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RetrievalResultKendraDocumentLocation:
+def _deserialize_json(data: dict) -> RetrievalResultKendraDocumentLocation:
     out: RetrievalResultKendraDocumentLocation = {}  # type: ignore[typeddict-item]
     if data.get("uri") is not None:
         out["uri"] = data["uri"]

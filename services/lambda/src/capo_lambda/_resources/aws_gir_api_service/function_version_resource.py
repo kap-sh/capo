@@ -94,9 +94,9 @@ class FunctionVersionResource:
         ) -> dict[str, Any]:
             import capo_lambda.types.function_configuration
 
-            return capo_lambda.types.function_configuration.redact_sensitive(output)
+            return capo_lambda.types.function_configuration._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("PublishVersion", redact_output=_redact_output),
         )
@@ -169,12 +169,12 @@ class FunctionVersionResource:
             import capo_lambda.types.list_versions_by_function_response
 
             return (
-                capo_lambda.types.list_versions_by_function_response.redact_sensitive(
+                capo_lambda.types.list_versions_by_function_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListVersionsByFunction", redact_output=_redact_output),
         )
@@ -258,9 +258,9 @@ class AsyncFunctionVersionResource:
         ) -> dict[str, Any]:
             import capo_lambda.types.function_configuration
 
-            return capo_lambda.types.function_configuration.redact_sensitive(output)
+            return capo_lambda.types.function_configuration._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("PublishVersion", redact_output=_redact_output),
         )
@@ -334,12 +334,12 @@ class AsyncFunctionVersionResource:
             import capo_lambda.types.list_versions_by_function_response
 
             return (
-                capo_lambda.types.list_versions_by_function_response.redact_sensitive(
+                capo_lambda.types.list_versions_by_function_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListVersionsByFunction", redact_output=_redact_output),
         )

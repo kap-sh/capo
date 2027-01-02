@@ -24,7 +24,7 @@ class AIBenchmarkEndpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIBenchmarkEndpoint) -> dict:
+def _serialize_aws_json_1_1(value: AIBenchmarkEndpoint) -> dict:
     out: dict = {}
     if "identifier" in value:
         out["Identifier"] = value["identifier"]
@@ -34,14 +34,14 @@ def serialize_aws_json_1_1(value: AIBenchmarkEndpoint) -> dict:
         import capo_sagemaker.types.ai_benchmark_inference_component_list
 
         out["InferenceComponents"] = (
-            capo_sagemaker.types.ai_benchmark_inference_component_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_benchmark_inference_component_list._serialize_aws_json_1_1(
                 value["inference_components"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AIBenchmarkEndpoint:
+def _deserialize_aws_json_1_1(data: dict) -> AIBenchmarkEndpoint:
     out: AIBenchmarkEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:
         out["identifier"] = data["Identifier"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> AIBenchmarkEndpoint:
         import capo_sagemaker.types.ai_benchmark_inference_component_list
 
         out["inference_components"] = (
-            capo_sagemaker.types.ai_benchmark_inference_component_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_benchmark_inference_component_list._deserialize_aws_json_1_1(
                 data["InferenceComponents"]
             )
         )

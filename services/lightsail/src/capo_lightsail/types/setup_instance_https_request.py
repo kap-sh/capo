@@ -25,28 +25,28 @@ class SetupInstanceHttpsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SetupInstanceHttpsRequest) -> dict:
+def _serialize_aws_json_1_1(value: SetupInstanceHttpsRequest) -> dict:
     out: dict = {}
     out["instanceName"] = value["instance_name"]
     out["emailAddress"] = value["email_address"]
     import capo_lightsail.types.setup_domain_name_list
 
     out["domainNames"] = (
-        capo_lightsail.types.setup_domain_name_list.serialize_aws_json_1_1(
+        capo_lightsail.types.setup_domain_name_list._serialize_aws_json_1_1(
             value["domain_names"]
         )
     )
     import capo_lightsail.types.certificate_provider
 
     out["certificateProvider"] = (
-        capo_lightsail.types.certificate_provider.serialize_aws_json_1_1(
+        capo_lightsail.types.certificate_provider._serialize_aws_json_1_1(
             value["certificate_provider"]
         )
     )
     return out
 
 
-def redact_sensitive(value: SetupInstanceHttpsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SetupInstanceHttpsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email_address" in value:
         out["email_address"] = "*** Sensitive Data Redacted ***"

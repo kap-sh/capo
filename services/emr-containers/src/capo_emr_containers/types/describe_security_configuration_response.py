@@ -16,13 +16,13 @@ class DescribeSecurityConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeSecurityConfigurationResponse:
+def _deserialize_json(data: dict) -> DescribeSecurityConfigurationResponse:
     out: DescribeSecurityConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("securityConfiguration") is not None:
         import capo_emr_containers.types.security_configuration
 
         out["security_configuration"] = (
-            capo_emr_containers.types.security_configuration.deserialize_json(
+            capo_emr_containers.types.security_configuration._deserialize_json(
                 data["securityConfiguration"]
             )
         )

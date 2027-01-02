@@ -29,12 +29,12 @@ class MigrationStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MigrationStep:
+def _deserialize_json(data: dict) -> MigrationStep:
     out: MigrationStep = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_amplifygen3.types.deployment_step_status
 
-        out["status"] = capo_amplifygen3.types.deployment_step_status.deserialize_json(
+        out["status"] = capo_amplifygen3.types.deployment_step_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -46,20 +46,20 @@ def deserialize_json(data: dict) -> MigrationStep:
     if data.get("StartedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["started_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["started_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["StartedAt"]
         )
     if data.get("EndedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["ended_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["ended_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["EndedAt"]
         )
     if data.get("AppliedMigrationNames") is not None:
         import capo_amplifygen3.types.migration_name_list
 
         out["applied_migration_names"] = (
-            capo_amplifygen3.types.migration_name_list.deserialize_json(
+            capo_amplifygen3.types.migration_name_list._deserialize_json(
                 data["AppliedMigrationNames"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> MigrationStep:
         import capo_amplifygen3.types.migration_name_list
 
         out["skipped_migration_names"] = (
-            capo_amplifygen3.types.migration_name_list.deserialize_json(
+            capo_amplifygen3.types.migration_name_list._deserialize_json(
                 data["SkippedMigrationNames"]
             )
         )

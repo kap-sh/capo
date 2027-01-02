@@ -12,9 +12,9 @@ CspmEnablementStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CspmEnablementStatus) -> str:
+def _serialize_json(value: CspmEnablementStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CspmEnablementStatus:
+def _deserialize_json(data: str) -> CspmEnablementStatus:
     return cast(CspmEnablementStatus, data)

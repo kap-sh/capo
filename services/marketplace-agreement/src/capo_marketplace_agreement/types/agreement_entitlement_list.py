@@ -11,7 +11,7 @@ AgreementEntitlementList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> AgreementEntitlementList:
+def _deserialize_aws_json_1_0(data: list) -> AgreementEntitlementList:
     import capo_marketplace_agreement.types.agreement_entitlement
 
     out: AgreementEntitlementList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> AgreementEntitlementList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_agreement.types.agreement_entitlement.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_entitlement._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> AgreementEntitlementList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AgreementEntitlementList:
+def _deserialize_cbor(data: list) -> AgreementEntitlementList:
     import capo_marketplace_agreement.types.agreement_entitlement
 
     out: AgreementEntitlementList = []
@@ -35,17 +35,17 @@ def deserialize_cbor(data: list) -> AgreementEntitlementList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_agreement.types.agreement_entitlement.deserialize_cbor(
+            capo_marketplace_agreement.types.agreement_entitlement._deserialize_cbor(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: AgreementEntitlementList) -> list[Any]:
+def _redact_sensitive(value: AgreementEntitlementList) -> list[Any]:
     import capo_marketplace_agreement.types.agreement_entitlement
 
     return [
-        capo_marketplace_agreement.types.agreement_entitlement.redact_sensitive(item)
+        capo_marketplace_agreement.types.agreement_entitlement._redact_sensitive(item)
         for item in value
     ]

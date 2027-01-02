@@ -14,7 +14,7 @@ class DescribeSecurityPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSecurityPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeSecurityPolicyRequest) -> dict:
     out: dict = {}
     out["SecurityPolicyName"] = value["security_policy_name"]
     return out

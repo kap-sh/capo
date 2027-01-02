@@ -21,7 +21,7 @@ CatalogConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CatalogConfiguration) -> dict:
+def _serialize_json(value: CatalogConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CatalogConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: CatalogConfiguration) -> dict:
         import capo_opensearch.types.service_managed_s3_tables_catalog
 
         return {
-            "ServiceManagedS3Tables": capo_opensearch.types.service_managed_s3_tables_catalog.serialize_json(
+            "ServiceManagedS3Tables": capo_opensearch.types.service_managed_s3_tables_catalog._serialize_json(
                 value["ServiceManagedS3Tables"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: CatalogConfiguration) -> dict:
         raise SerializationError("CatalogConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> CatalogConfiguration:
+def _deserialize_json(data: dict) -> CatalogConfiguration:
     if data.get("ServiceManagedS3Tables") is not None:
         import capo_opensearch.types.service_managed_s3_tables_catalog
 
         return {
-            "ServiceManagedS3Tables": capo_opensearch.types.service_managed_s3_tables_catalog.deserialize_json(
+            "ServiceManagedS3Tables": capo_opensearch.types.service_managed_s3_tables_catalog._deserialize_json(
                 data["ServiceManagedS3Tables"]
             )
         }

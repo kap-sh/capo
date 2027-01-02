@@ -9,12 +9,12 @@ UserAppsList: TypeAlias = list["capo_qapps.types.user_app_item.UserAppItem"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UserAppsList:
+def _deserialize_json(data: list) -> UserAppsList:
     import capo_qapps.types.user_app_item
 
     out: UserAppsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qapps.types.user_app_item.deserialize_json(item))
+        out.append(capo_qapps.types.user_app_item._deserialize_json(item))
     return out

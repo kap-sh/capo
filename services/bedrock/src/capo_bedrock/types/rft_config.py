@@ -19,36 +19,38 @@ class RFTConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RFTConfig) -> dict:
+def _serialize_json(value: RFTConfig) -> dict:
     out: dict = {}
     if "grader_config" in value:
         import capo_bedrock.types.grader_config
 
-        out["graderConfig"] = capo_bedrock.types.grader_config.serialize_json(
+        out["graderConfig"] = capo_bedrock.types.grader_config._serialize_json(
             value["grader_config"]
         )
     if "hyper_parameters" in value:
         import capo_bedrock.types.rft_hyper_parameters
 
-        out["hyperParameters"] = capo_bedrock.types.rft_hyper_parameters.serialize_json(
-            value["hyper_parameters"]
+        out["hyperParameters"] = (
+            capo_bedrock.types.rft_hyper_parameters._serialize_json(
+                value["hyper_parameters"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RFTConfig:
+def _deserialize_json(data: dict) -> RFTConfig:
     out: RFTConfig = {}  # type: ignore[typeddict-item]
     if data.get("graderConfig") is not None:
         import capo_bedrock.types.grader_config
 
-        out["grader_config"] = capo_bedrock.types.grader_config.deserialize_json(
+        out["grader_config"] = capo_bedrock.types.grader_config._deserialize_json(
             data["graderConfig"]
         )
     if data.get("hyperParameters") is not None:
         import capo_bedrock.types.rft_hyper_parameters
 
         out["hyper_parameters"] = (
-            capo_bedrock.types.rft_hyper_parameters.deserialize_json(
+            capo_bedrock.types.rft_hyper_parameters._deserialize_json(
                 data["hyperParameters"]
             )
         )

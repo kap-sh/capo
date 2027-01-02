@@ -11,12 +11,14 @@ FixtureSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FixtureSummaryList:
+def _deserialize_json(data: list) -> FixtureSummaryList:
     import capo_elementalinference.types.fixture_summary
 
     out: FixtureSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_elementalinference.types.fixture_summary.deserialize_json(item))
+        out.append(
+            capo_elementalinference.types.fixture_summary._deserialize_json(item)
+        )
     return out

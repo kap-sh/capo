@@ -14,7 +14,7 @@ class GetRuleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRuleRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetRuleRequest) -> dict:
     out: dict = {}
     out["RuleId"] = value["rule_id"]
     return out

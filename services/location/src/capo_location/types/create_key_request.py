@@ -30,12 +30,12 @@ class CreateKeyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateKeyRequest) -> dict:
+def _serialize_json(value: CreateKeyRequest) -> dict:
     out: dict = {}
     out["KeyName"] = value["key_name"]
     import capo_location.types.api_key_restrictions
 
-    out["Restrictions"] = capo_location.types.api_key_restrictions.serialize_json(
+    out["Restrictions"] = capo_location.types.api_key_restrictions._serialize_json(
         value["restrictions"]
     )
     if "description" in value:
@@ -43,7 +43,7 @@ def serialize_json(value: CreateKeyRequest) -> dict:
     if "expire_time" in value:
         import capo_location.types.timestamp
 
-        out["ExpireTime"] = capo_location.types.timestamp.serialize_json(
+        out["ExpireTime"] = capo_location.types.timestamp._serialize_json(
             value["expire_time"]
         )
     if "no_expiry" in value:
@@ -51,17 +51,19 @@ def serialize_json(value: CreateKeyRequest) -> dict:
     if "tags" in value:
         import capo_location.types.tag_map
 
-        out["Tags"] = capo_location.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_location.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateKeyRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateKeyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "restrictions" in value:
         import capo_location.types.api_key_restrictions
 
-        out["restrictions"] = capo_location.types.api_key_restrictions.redact_sensitive(
-            value["restrictions"]
+        out["restrictions"] = (
+            capo_location.types.api_key_restrictions._redact_sensitive(
+                value["restrictions"]
+            )
         )
     if "expire_time" in value:
         out["expire_time"] = "*** Sensitive Data Redacted ***"

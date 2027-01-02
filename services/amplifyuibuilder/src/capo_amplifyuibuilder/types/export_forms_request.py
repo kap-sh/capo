@@ -13,6 +13,6 @@ class ExportFormsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportFormsRequest) -> dict:
+def _serialize_json(value: ExportFormsRequest) -> dict:
     out: dict = {}
     return out

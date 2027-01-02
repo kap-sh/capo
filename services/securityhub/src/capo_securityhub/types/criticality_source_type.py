@@ -12,5 +12,5 @@ CriticalitySourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> CriticalitySourceType:
+def _deserialize_json(data: str) -> CriticalitySourceType:
     return cast(CriticalitySourceType, data)

@@ -25,21 +25,21 @@ class UpdateFacetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFacetRequest) -> dict:
+def _serialize_json(value: UpdateFacetRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "attribute_updates" in value:
         import capo_clouddirectory.types.facet_attribute_update_list
 
         out["AttributeUpdates"] = (
-            capo_clouddirectory.types.facet_attribute_update_list.serialize_json(
+            capo_clouddirectory.types.facet_attribute_update_list._serialize_json(
                 value["attribute_updates"]
             )
         )
     if "object_type" in value:
         import capo_clouddirectory.types.object_type
 
-        out["ObjectType"] = capo_clouddirectory.types.object_type.serialize_json(
+        out["ObjectType"] = capo_clouddirectory.types.object_type._serialize_json(
             value["object_type"]
         )
     return out

@@ -23,6 +23,6 @@ class ListKxChangesetsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListKxChangesetsRequest) -> dict:
+def _serialize_json(value: ListKxChangesetsRequest) -> dict:
     out: dict = {}
     return out

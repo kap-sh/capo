@@ -11,7 +11,7 @@ WorkflowRunStatusReasons: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> WorkflowRunStatusReasons:
+def _deserialize_json(data: list) -> WorkflowRunStatusReasons:
     import capo_codecatalyst.types.workflow_run_status_reason
 
     out: WorkflowRunStatusReasons = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> WorkflowRunStatusReasons:
         if item is None:
             continue
         out.append(
-            capo_codecatalyst.types.workflow_run_status_reason.deserialize_json(item)
+            capo_codecatalyst.types.workflow_run_status_reason._deserialize_json(item)
         )
     return out

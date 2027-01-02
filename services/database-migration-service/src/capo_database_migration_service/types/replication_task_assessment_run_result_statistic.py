@@ -24,7 +24,9 @@ class ReplicationTaskAssessmentRunResultStatistic(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReplicationTaskAssessmentRunResultStatistic:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> ReplicationTaskAssessmentRunResultStatistic:
     out: ReplicationTaskAssessmentRunResultStatistic = {}  # type: ignore[typeddict-item]
     if data.get("Passed") is not None:
         out["passed"] = data["Passed"]

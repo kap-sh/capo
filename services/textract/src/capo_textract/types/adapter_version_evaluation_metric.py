@@ -21,13 +21,13 @@ class AdapterVersionEvaluationMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AdapterVersionEvaluationMetric:
+def _deserialize_aws_json_1_1(data: dict) -> AdapterVersionEvaluationMetric:
     out: AdapterVersionEvaluationMetric = {}  # type: ignore[typeddict-item]
     if data.get("Baseline") is not None:
         import capo_textract.types.evaluation_metric
 
         out["baseline"] = (
-            capo_textract.types.evaluation_metric.deserialize_aws_json_1_1(
+            capo_textract.types.evaluation_metric._deserialize_aws_json_1_1(
                 data["Baseline"]
             )
         )
@@ -35,38 +35,42 @@ def deserialize_aws_json_1_1(data: dict) -> AdapterVersionEvaluationMetric:
         import capo_textract.types.evaluation_metric
 
         out["adapter_version"] = (
-            capo_textract.types.evaluation_metric.deserialize_aws_json_1_1(
+            capo_textract.types.evaluation_metric._deserialize_aws_json_1_1(
                 data["AdapterVersion"]
             )
         )
     if data.get("FeatureType") is not None:
         import capo_textract.types.feature_type
 
-        out["feature_type"] = capo_textract.types.feature_type.deserialize_aws_json_1_1(
-            data["FeatureType"]
+        out["feature_type"] = (
+            capo_textract.types.feature_type._deserialize_aws_json_1_1(
+                data["FeatureType"]
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AdapterVersionEvaluationMetric:
+def _deserialize_cbor(data: dict) -> AdapterVersionEvaluationMetric:
     out: AdapterVersionEvaluationMetric = {}  # type: ignore[typeddict-item]
     if data.get("Baseline") is not None:
         import capo_textract.types.evaluation_metric
 
-        out["baseline"] = capo_textract.types.evaluation_metric.deserialize_cbor(
+        out["baseline"] = capo_textract.types.evaluation_metric._deserialize_cbor(
             data["Baseline"]
         )
     if data.get("AdapterVersion") is not None:
         import capo_textract.types.evaluation_metric
 
-        out["adapter_version"] = capo_textract.types.evaluation_metric.deserialize_cbor(
-            data["AdapterVersion"]
+        out["adapter_version"] = (
+            capo_textract.types.evaluation_metric._deserialize_cbor(
+                data["AdapterVersion"]
+            )
         )
     if data.get("FeatureType") is not None:
         import capo_textract.types.feature_type
 
-        out["feature_type"] = capo_textract.types.feature_type.deserialize_cbor(
+        out["feature_type"] = capo_textract.types.feature_type._deserialize_cbor(
             data["FeatureType"]
         )
     return out

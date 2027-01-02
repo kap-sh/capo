@@ -11,20 +11,20 @@ EventActionabilityList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventActionabilityList) -> list:
+def _serialize_aws_json_1_1(value: EventActionabilityList) -> list:
     import capo_health.types.event_actionability
 
     out: list = []
     for item in value:
-        out.append(capo_health.types.event_actionability.serialize_aws_json_1_1(item))
+        out.append(capo_health.types.event_actionability._serialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EventActionabilityList) -> list:
+def _serialize_cbor(value: EventActionabilityList) -> list:
     import capo_health.types.event_actionability
 
     out: list = []
     for item in value:
-        out.append(capo_health.types.event_actionability.serialize_cbor(item))
+        out.append(capo_health.types.event_actionability._serialize_cbor(item))
     return out

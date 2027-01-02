@@ -17,12 +17,12 @@ class StartTelemetryEvaluationForOrganizationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartTelemetryEvaluationForOrganizationInput) -> dict:
+def _serialize_json(value: StartTelemetryEvaluationForOrganizationInput) -> dict:
     out: dict = {}
     if "regions" in value:
         import capo_observabilityadmin.types.regions
 
-        out["Regions"] = capo_observabilityadmin.types.regions.serialize_json(
+        out["Regions"] = capo_observabilityadmin.types.regions._serialize_json(
             value["regions"]
         )
     if "all_regions" in value:

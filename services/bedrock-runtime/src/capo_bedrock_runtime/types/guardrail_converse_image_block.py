@@ -17,32 +17,32 @@ class GuardrailConverseImageBlock(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailConverseImageBlock) -> dict:
+def _serialize_json(value: GuardrailConverseImageBlock) -> dict:
     out: dict = {}
     import capo_bedrock_runtime.types.guardrail_converse_image_format
 
     out["format"] = (
-        capo_bedrock_runtime.types.guardrail_converse_image_format.serialize_json(
+        capo_bedrock_runtime.types.guardrail_converse_image_format._serialize_json(
             value["format"]
         )
     )
     import capo_bedrock_runtime.types.guardrail_converse_image_source
 
     out["source"] = (
-        capo_bedrock_runtime.types.guardrail_converse_image_source.serialize_json(
+        capo_bedrock_runtime.types.guardrail_converse_image_source._serialize_json(
             value["source"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> GuardrailConverseImageBlock:
+def _deserialize_json(data: dict) -> GuardrailConverseImageBlock:
     out: GuardrailConverseImageBlock = {}  # type: ignore[typeddict-item]
     if data.get("format") is not None:
         import capo_bedrock_runtime.types.guardrail_converse_image_format
 
         out["format"] = (
-            capo_bedrock_runtime.types.guardrail_converse_image_format.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_converse_image_format._deserialize_json(
                 data["format"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> GuardrailConverseImageBlock:
         import capo_bedrock_runtime.types.guardrail_converse_image_source
 
         out["source"] = (
-            capo_bedrock_runtime.types.guardrail_converse_image_source.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_converse_image_source._deserialize_json(
                 data["source"]
             )
         )

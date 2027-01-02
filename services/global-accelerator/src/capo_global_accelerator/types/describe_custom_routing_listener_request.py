@@ -14,7 +14,7 @@ class DescribeCustomRoutingListenerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeCustomRoutingListenerRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeCustomRoutingListenerRequest) -> dict:
     out: dict = {}
     out["ListenerArn"] = value["listener_arn"]
     return out

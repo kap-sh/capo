@@ -83,7 +83,7 @@ class Crawler(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Crawler:
+def _deserialize_aws_json_1_1(data: dict) -> Crawler:
     out: Crawler = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> Crawler:
     if data.get("Targets") is not None:
         import capo_glue.types.crawler_targets
 
-        out["targets"] = capo_glue.types.crawler_targets.deserialize_aws_json_1_1(
+        out["targets"] = capo_glue.types.crawler_targets._deserialize_aws_json_1_1(
             data["Targets"]
         )
     if data.get("DatabaseName") is not None:
@@ -103,21 +103,23 @@ def deserialize_aws_json_1_1(data: dict) -> Crawler:
         import capo_glue.types.classifier_name_list
 
         out["classifiers"] = (
-            capo_glue.types.classifier_name_list.deserialize_aws_json_1_1(
+            capo_glue.types.classifier_name_list._deserialize_aws_json_1_1(
                 data["Classifiers"]
             )
         )
     if data.get("RecrawlPolicy") is not None:
         import capo_glue.types.recrawl_policy
 
-        out["recrawl_policy"] = capo_glue.types.recrawl_policy.deserialize_aws_json_1_1(
-            data["RecrawlPolicy"]
+        out["recrawl_policy"] = (
+            capo_glue.types.recrawl_policy._deserialize_aws_json_1_1(
+                data["RecrawlPolicy"]
+            )
         )
     if data.get("SchemaChangePolicy") is not None:
         import capo_glue.types.schema_change_policy
 
         out["schema_change_policy"] = (
-            capo_glue.types.schema_change_policy.deserialize_aws_json_1_1(
+            capo_glue.types.schema_change_policy._deserialize_aws_json_1_1(
                 data["SchemaChangePolicy"]
             )
         )
@@ -125,14 +127,14 @@ def deserialize_aws_json_1_1(data: dict) -> Crawler:
         import capo_glue.types.lineage_configuration
 
         out["lineage_configuration"] = (
-            capo_glue.types.lineage_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.lineage_configuration._deserialize_aws_json_1_1(
                 data["LineageConfiguration"]
             )
         )
     if data.get("State") is not None:
         import capo_glue.types.crawler_state
 
-        out["state"] = capo_glue.types.crawler_state.deserialize_aws_json_1_1(
+        out["state"] = capo_glue.types.crawler_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("TablePrefix") is not None:
@@ -140,7 +142,7 @@ def deserialize_aws_json_1_1(data: dict) -> Crawler:
     if data.get("Schedule") is not None:
         import capo_glue.types.schedule
 
-        out["schedule"] = capo_glue.types.schedule.deserialize_aws_json_1_1(
+        out["schedule"] = capo_glue.types.schedule._deserialize_aws_json_1_1(
             data["Schedule"]
         )
     if data.get("CrawlElapsedTime") is not None:
@@ -150,19 +152,19 @@ def deserialize_aws_json_1_1(data: dict) -> Crawler:
     if data.get("CreationTime") is not None:
         import capo_glue.types.timestamp
 
-        out["creation_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastUpdated") is not None:
         import capo_glue.types.timestamp
 
-        out["last_updated"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["last_updated"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["LastUpdated"]
         )
     if data.get("LastCrawl") is not None:
         import capo_glue.types.last_crawl_info
 
-        out["last_crawl"] = capo_glue.types.last_crawl_info.deserialize_aws_json_1_1(
+        out["last_crawl"] = capo_glue.types.last_crawl_info._deserialize_aws_json_1_1(
             data["LastCrawl"]
         )
     if data.get("Version") is not None:
@@ -177,7 +179,7 @@ def deserialize_aws_json_1_1(data: dict) -> Crawler:
         import capo_glue.types.lake_formation_configuration
 
         out["lake_formation_configuration"] = (
-            capo_glue.types.lake_formation_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.lake_formation_configuration._deserialize_aws_json_1_1(
                 data["LakeFormationConfiguration"]
             )
         )

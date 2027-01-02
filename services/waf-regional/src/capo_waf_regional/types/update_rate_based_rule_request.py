@@ -23,13 +23,13 @@ class UpdateRateBasedRuleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateRateBasedRuleRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateRateBasedRuleRequest) -> dict:
     out: dict = {}
     out["RuleId"] = value["rule_id"]
     out["ChangeToken"] = value["change_token"]
     import capo_waf_regional.types.rule_updates
 
-    out["Updates"] = capo_waf_regional.types.rule_updates.serialize_aws_json_1_1(
+    out["Updates"] = capo_waf_regional.types.rule_updates._serialize_aws_json_1_1(
         value["updates"]
     )
     out["RateLimit"] = value["rate_limit"]

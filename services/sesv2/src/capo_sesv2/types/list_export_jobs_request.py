@@ -25,7 +25,7 @@ class ListExportJobsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListExportJobsRequest) -> dict:
+def _serialize_json(value: ListExportJobsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -34,13 +34,13 @@ def serialize_json(value: ListExportJobsRequest) -> dict:
     if "export_source_type" in value:
         import capo_sesv2.types.export_source_type
 
-        out["ExportSourceType"] = capo_sesv2.types.export_source_type.serialize_json(
+        out["ExportSourceType"] = capo_sesv2.types.export_source_type._serialize_json(
             value["export_source_type"]
         )
     if "job_status" in value:
         import capo_sesv2.types.job_status
 
-        out["JobStatus"] = capo_sesv2.types.job_status.serialize_json(
+        out["JobStatus"] = capo_sesv2.types.job_status._serialize_json(
             value["job_status"]
         )
     return out

@@ -20,7 +20,7 @@ class FlowTraceDependencyEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FlowTraceDependencyEvent:
+def _deserialize_json(data: dict) -> FlowTraceDependencyEvent:
     out: FlowTraceDependencyEvent = {}  # type: ignore[typeddict-item]
     if data.get("nodeName") is not None:
         out["node_name"] = data["nodeName"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> FlowTraceDependencyEvent:
         import capo_bedrock_agent_runtime.types.date_timestamp
 
         out["timestamp"] = (
-            capo_bedrock_agent_runtime.types.date_timestamp.deserialize_json(
+            capo_bedrock_agent_runtime.types.date_timestamp._deserialize_json(
                 data["timestamp"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> FlowTraceDependencyEvent:
         import capo_bedrock_agent_runtime.types.trace_elements
 
         out["trace_elements"] = (
-            capo_bedrock_agent_runtime.types.trace_elements.deserialize_json(
+            capo_bedrock_agent_runtime.types.trace_elements._deserialize_json(
                 data["traceElements"]
             )
         )

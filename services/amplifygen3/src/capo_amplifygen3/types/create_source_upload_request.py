@@ -14,11 +14,11 @@ class CreateSourceUploadRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSourceUploadRequest) -> dict:
+def _serialize_json(value: CreateSourceUploadRequest) -> dict:
     out: dict = {}
     import capo_amplifygen3.types.zip_upload_request
 
-    out["ZipUpload"] = capo_amplifygen3.types.zip_upload_request.serialize_json(
+    out["ZipUpload"] = capo_amplifygen3.types.zip_upload_request._serialize_json(
         value["zip_upload"]
     )
     return out

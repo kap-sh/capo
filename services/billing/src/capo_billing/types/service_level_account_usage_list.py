@@ -11,7 +11,7 @@ ServiceLevelAccountUsageList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ServiceLevelAccountUsageList:
+def _deserialize_aws_json_1_0(data: list) -> ServiceLevelAccountUsageList:
     import capo_billing.types.service_level_account_usage
 
     out: ServiceLevelAccountUsageList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> ServiceLevelAccountUsageList:
         if item is None:
             continue
         out.append(
-            capo_billing.types.service_level_account_usage.deserialize_aws_json_1_0(
+            capo_billing.types.service_level_account_usage._deserialize_aws_json_1_0(
                 item
             )
         )

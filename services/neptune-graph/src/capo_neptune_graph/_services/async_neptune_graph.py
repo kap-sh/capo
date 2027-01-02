@@ -249,7 +249,7 @@ class AsyncNeptuneGraphClient:
         self.snapshot_resource = AsyncSnapshotResource(self)
         self.task_resource = AsyncTaskResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -321,7 +321,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelQuery")
         )
         input_: capo_neptune_graph.types.cancel_query_input.CancelQueryInput = {
@@ -397,11 +397,11 @@ class AsyncNeptuneGraphClient:
         ) -> dict[str, Any]:
             import capo_neptune_graph.types.execute_query_output
 
-            return capo_neptune_graph.types.execute_query_output.redact_sensitive(
+            return capo_neptune_graph.types.execute_query_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ExecuteQuery", redact_output=_redact_output),
         )
@@ -468,7 +468,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGraphSummary")
         )
         input_: capo_neptune_graph.types.get_graph_summary_input.GetGraphSummaryInput = {
@@ -522,7 +522,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQuery")
         )
         input_: capo_neptune_graph.types.get_query_input.GetQueryInput = {
@@ -578,7 +578,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQueries")
         )
         input_: capo_neptune_graph.types.list_queries_input.ListQueriesInput = {
@@ -630,7 +630,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_neptune_graph.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -681,7 +681,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_neptune_graph.types.tag_resource_input.TagResourceInput = {
@@ -733,7 +733,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_neptune_graph.types.untag_resource_input.UntagResourceInput = {
@@ -810,7 +810,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGraph")
         )
         input_: capo_neptune_graph.types.create_graph_input.CreateGraphInput = {
@@ -878,7 +878,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGraph")
         )
         input_: capo_neptune_graph.types.delete_graph_input.DeleteGraphInput = {
@@ -928,7 +928,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGraph")
         )
         input_: capo_neptune_graph.types.get_graph_input.GetGraphInput = {
@@ -1145,7 +1145,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGraphs")
         )
         input_: capo_neptune_graph.types.list_graphs_input.ListGraphsInput = {}
@@ -1223,7 +1223,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetGraph")
         )
         input_: capo_neptune_graph.types.reset_graph_input.ResetGraphInput = {
@@ -1295,7 +1295,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreGraphFromSnapshot")
         )
         input_: capo_neptune_graph.types.restore_graph_from_snapshot_input.RestoreGraphFromSnapshotInput = {
@@ -1358,7 +1358,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartGraph")
         )
         input_: capo_neptune_graph.types.start_graph_input.StartGraphInput = {
@@ -1408,7 +1408,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopGraph")
         )
         input_: capo_neptune_graph.types.stop_graph_input.StopGraphInput = {
@@ -1474,7 +1474,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGraph")
         )
         input_: capo_neptune_graph.types.update_graph_input.UpdateGraphInput = {
@@ -1543,7 +1543,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePrivateGraphEndpoint")
         )
         input_: capo_neptune_graph.types.create_private_graph_endpoint_input.CreatePrivateGraphEndpointInput = {
@@ -1601,7 +1601,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePrivateGraphEndpoint")
         )
         input_: capo_neptune_graph.types.delete_private_graph_endpoint_input.DeletePrivateGraphEndpointInput = {
@@ -1653,7 +1653,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPrivateGraphEndpoint")
         )
         input_: capo_neptune_graph.types.get_private_graph_endpoint_input.GetPrivateGraphEndpointInput = {
@@ -1832,7 +1832,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPrivateGraphEndpoints")
         )
         input_: capo_neptune_graph.types.list_private_graph_endpoints_input.ListPrivateGraphEndpointsInput = {
@@ -1917,7 +1917,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGraphSnapshot")
         )
         input_: capo_neptune_graph.types.create_graph_snapshot_input.CreateGraphSnapshotInput = {
@@ -1970,7 +1970,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGraphSnapshot")
         )
         input_: capo_neptune_graph.types.delete_graph_snapshot_input.DeleteGraphSnapshotInput = {
@@ -2019,7 +2019,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGraphSnapshot")
         )
         input_: capo_neptune_graph.types.get_graph_snapshot_input.GetGraphSnapshotInput = {
@@ -2191,7 +2191,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGraphSnapshots")
         )
         input_: capo_neptune_graph.types.list_graph_snapshots_input.ListGraphSnapshotsInput = {}
@@ -2273,7 +2273,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelExportTask")
         )
         input_: capo_neptune_graph.types.cancel_export_task_input.CancelExportTaskInput = {
@@ -2323,7 +2323,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelImportTask")
         )
         input_: capo_neptune_graph.types.cancel_import_task_input.CancelImportTaskInput = {
@@ -2419,7 +2419,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGraphUsingImportTask")
         )
         input_: capo_neptune_graph.types.create_graph_using_import_task_input.CreateGraphUsingImportTaskInput = {
@@ -2496,7 +2496,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetExportTask")
         )
         input_: capo_neptune_graph.types.get_export_task_input.GetExportTaskInput = {
@@ -2667,7 +2667,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetImportTask")
         )
         input_: capo_neptune_graph.types.get_import_task_input.GetImportTaskInput = {
@@ -2853,7 +2853,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExportTasks")
         )
         input_: capo_neptune_graph.types.list_export_tasks_input.ListExportTasksInput = {}
@@ -2944,7 +2944,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListImportTasks")
         )
         input_: capo_neptune_graph.types.list_import_tasks_input.ListImportTasksInput = {}
@@ -3046,7 +3046,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartExportTask")
         )
         input_: capo_neptune_graph.types.start_export_task_input.StartExportTaskInput = {
@@ -3126,7 +3126,7 @@ class AsyncNeptuneGraphClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartImportTask")
         )
         input_: capo_neptune_graph.types.start_import_task_input.StartImportTaskInput = {

@@ -42,7 +42,7 @@ class ProcurementToolApproverOutcome(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ProcurementToolApproverOutcome:
+def _deserialize_aws_json_1_0(data: dict) -> ProcurementToolApproverOutcome:
     out: ProcurementToolApproverOutcome = {}  # type: ignore[typeddict-item]
     if data.get("note") is not None:
         out["note"] = data["note"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProcurementToolApproverOutcome:
         import capo_marketplace_agreement.types.approver_outcome_status
 
         out["status"] = (
-            capo_marketplace_agreement.types.approver_outcome_status.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.approver_outcome_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProcurementToolApproverOutcome:
         import capo_marketplace_agreement.types.timestamp
 
         out["updated_at"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.timestamp._deserialize_aws_json_1_0(
                 data["updatedAt"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProcurementToolApproverOutcome:
         import capo_marketplace_agreement.types.agreement_approval_purchase_orders
 
         out["purchase_orders"] = (
-            capo_marketplace_agreement.types.agreement_approval_purchase_orders.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_approval_purchase_orders._deserialize_aws_json_1_0(
                 data["purchaseOrders"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProcurementToolApproverOutcome:
         import capo_marketplace_agreement.types.caller_identity
 
         out["overridden_by"] = (
-            capo_marketplace_agreement.types.caller_identity.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.caller_identity._deserialize_aws_json_1_0(
                 data["overriddenBy"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProcurementToolApproverOutcome:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ProcurementToolApproverOutcome:
+def _deserialize_cbor(data: dict) -> ProcurementToolApproverOutcome:
     out: ProcurementToolApproverOutcome = {}  # type: ignore[typeddict-item]
     if data.get("note") is not None:
         out["note"] = data["note"]
@@ -107,7 +107,7 @@ def deserialize_cbor(data: dict) -> ProcurementToolApproverOutcome:
         import capo_marketplace_agreement.types.approver_outcome_status
 
         out["status"] = (
-            capo_marketplace_agreement.types.approver_outcome_status.deserialize_cbor(
+            capo_marketplace_agreement.types.approver_outcome_status._deserialize_cbor(
                 data["status"]
             )
         )
@@ -121,8 +121,10 @@ def deserialize_cbor(data: dict) -> ProcurementToolApproverOutcome:
     if data.get("updatedAt") is not None:
         import capo_marketplace_agreement.types.timestamp
 
-        out["updated_at"] = capo_marketplace_agreement.types.timestamp.deserialize_cbor(
-            data["updatedAt"]
+        out["updated_at"] = (
+            capo_marketplace_agreement.types.timestamp._deserialize_cbor(
+                data["updatedAt"]
+            )
         )
     else:
         import datetime
@@ -138,7 +140,7 @@ def deserialize_cbor(data: dict) -> ProcurementToolApproverOutcome:
         import capo_marketplace_agreement.types.agreement_approval_purchase_orders
 
         out["purchase_orders"] = (
-            capo_marketplace_agreement.types.agreement_approval_purchase_orders.deserialize_cbor(
+            capo_marketplace_agreement.types.agreement_approval_purchase_orders._deserialize_cbor(
                 data["purchaseOrders"]
             )
         )
@@ -146,14 +148,14 @@ def deserialize_cbor(data: dict) -> ProcurementToolApproverOutcome:
         import capo_marketplace_agreement.types.caller_identity
 
         out["overridden_by"] = (
-            capo_marketplace_agreement.types.caller_identity.deserialize_cbor(
+            capo_marketplace_agreement.types.caller_identity._deserialize_cbor(
                 data["overriddenBy"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ProcurementToolApproverOutcome) -> dict[str, Any]:
+def _redact_sensitive(value: ProcurementToolApproverOutcome) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "note" in value:
         out["note"] = "*** Sensitive Data Redacted ***"

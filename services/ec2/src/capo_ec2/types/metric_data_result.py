@@ -24,14 +24,14 @@ class MetricDataResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> MetricDataResult:
+def _deserialize_ec2_query(el: Element) -> MetricDataResult:
     out: MetricDataResult = {}  # type: ignore[typeddict-item]
     child_dimension = el.find("dimension")
     if child_dimension is not None:
         import capo_ec2.types.capacity_manager_dimension
 
         out["dimension"] = (
-            capo_ec2.types.capacity_manager_dimension.deserialize_ec2_query(
+            capo_ec2.types.capacity_manager_dimension._deserialize_ec2_query(
                 child_dimension
             )
         )
@@ -39,14 +39,14 @@ def deserialize_ec2_query(el: Element) -> MetricDataResult:
     if child_timestamp is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["timestamp"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+        out["timestamp"] = capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
             child_timestamp
         )
     child_metric_values = el.find("metricValueSet")
     if child_metric_values is not None:
         import capo_ec2.types.metric_value_set
 
-        out["metric_values"] = capo_ec2.types.metric_value_set.deserialize_ec2_query(
+        out["metric_values"] = capo_ec2.types.metric_value_set._deserialize_ec2_query(
             child_metric_values
         )
     return out

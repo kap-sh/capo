@@ -8,6 +8,6 @@ class DeleteAgreementAcceptanceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteAgreementAcceptanceOutput:
+def _deserialize_json(data: dict) -> DeleteAgreementAcceptanceOutput:
     out: DeleteAgreementAcceptanceOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -40,7 +40,7 @@ class CreateControlRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateControlRequest) -> dict:
+def _serialize_json(value: CreateControlRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -54,18 +54,18 @@ def serialize_json(value: CreateControlRequest) -> dict:
     import capo_auditmanager.types.create_control_mapping_sources
 
     out["controlMappingSources"] = (
-        capo_auditmanager.types.create_control_mapping_sources.serialize_json(
+        capo_auditmanager.types.create_control_mapping_sources._serialize_json(
             value["control_mapping_sources"]
         )
     )
     if "tags" in value:
         import capo_auditmanager.types.tag_map
 
-        out["tags"] = capo_auditmanager.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_auditmanager.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateControlRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateControlRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -79,7 +79,7 @@ def redact_sensitive(value: CreateControlRequest) -> dict[str, Any]:
         import capo_auditmanager.types.create_control_mapping_sources
 
         out["control_mapping_sources"] = (
-            capo_auditmanager.types.create_control_mapping_sources.redact_sensitive(
+            capo_auditmanager.types.create_control_mapping_sources._redact_sensitive(
                 value["control_mapping_sources"]
             )
         )

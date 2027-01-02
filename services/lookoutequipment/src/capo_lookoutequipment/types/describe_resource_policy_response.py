@@ -24,7 +24,7 @@ class DescribeResourcePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeResourcePolicyResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeResourcePolicyResponse:
     out: DescribeResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("PolicyRevisionId") is not None:
         out["policy_revision_id"] = data["PolicyRevisionId"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeResourcePolicyResponse:
         import capo_lookoutequipment.types.timestamp
 
         out["creation_time"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["CreationTime"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeResourcePolicyResponse:
         import capo_lookoutequipment.types.timestamp
 
         out["last_modified_time"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["LastModifiedTime"]
             )
         )

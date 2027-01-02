@@ -43,35 +43,35 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DataGroupEndpointQuotaExceededFault":
-            raise capo_rds.errors.data_group_endpoint_quota_exceeded_fault.DataGroupEndpointQuotaExceededFault.from_query(
+            raise capo_rds.errors.data_group_endpoint_quota_exceeded_fault.DataGroupEndpointQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "DataGroupNameInUseFault":
-            raise capo_rds.errors.data_group_name_in_use_fault.DataGroupNameInUseFault.from_query(
+            raise capo_rds.errors.data_group_name_in_use_fault.DataGroupNameInUseFault._from_query(
                 error_el, message, response=response
             )
         case "DataGroupNotFoundFault":
-            raise capo_rds.errors.data_group_not_found_fault.DataGroupNotFoundFault.from_query(
+            raise capo_rds.errors.data_group_not_found_fault.DataGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DataGroupQuotaExceededFault":
-            raise capo_rds.errors.data_group_quota_exceeded_fault.DataGroupQuotaExceededFault.from_query(
+            raise capo_rds.errors.data_group_quota_exceeded_fault.DataGroupQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterNotFoundFault":
-            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDataGroupStateFault":
-            raise capo_rds.errors.invalid_data_group_state_fault.InvalidDataGroupStateFault.from_query(
+            raise capo_rds.errors.invalid_data_group_state_fault.InvalidDataGroupStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBClusterStateFault":
-            raise capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault.from_query(
+            raise capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case "KMSKeyNotAccessibleFault":
-            raise capo_rds.errors.kms_key_not_accessible_fault.KMSKeyNotAccessibleFault.from_query(
+            raise capo_rds.errors.kms_key_not_accessible_fault.KMSKeyNotAccessibleFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -84,7 +84,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("MoveDataGroupResult")
     out: capo_rds.types.move_data_group_result.MoveDataGroupResult = (
-        capo_rds.types.move_data_group_result.deserialize_query(
+        capo_rds.types.move_data_group_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -97,7 +97,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("MoveDataGroupResult")
     out: capo_rds.types.move_data_group_result.MoveDataGroupResult = (
-        capo_rds.types.move_data_group_result.deserialize_query(
+        capo_rds.types.move_data_group_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -150,7 +150,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "MoveDataGroup"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.move_data_group_message.serialize_query(input_, pairs, "")
+    capo_rds.types.move_data_group_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

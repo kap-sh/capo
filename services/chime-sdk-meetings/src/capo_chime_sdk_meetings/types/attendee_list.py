@@ -9,20 +9,20 @@ AttendeeList: TypeAlias = list["capo_chime_sdk_meetings.types.attendee.Attendee"
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AttendeeList:
+def _deserialize_json(data: list) -> AttendeeList:
     import capo_chime_sdk_meetings.types.attendee
 
     out: AttendeeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_chime_sdk_meetings.types.attendee.deserialize_json(item))
+        out.append(capo_chime_sdk_meetings.types.attendee._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: AttendeeList) -> list[Any]:
+def _redact_sensitive(value: AttendeeList) -> list[Any]:
     import capo_chime_sdk_meetings.types.attendee
 
     return [
-        capo_chime_sdk_meetings.types.attendee.redact_sensitive(item) for item in value
+        capo_chime_sdk_meetings.types.attendee._redact_sensitive(item) for item in value
     ]

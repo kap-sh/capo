@@ -13,16 +13,16 @@ DocumentThumbnailUrlMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DocumentThumbnailUrlMap:
+def _deserialize_json(data: dict) -> DocumentThumbnailUrlMap:
     out: DocumentThumbnailUrlMap = {}
     for key, value in data.items():
         import capo_workdocs.types.document_thumbnail_type
 
         if value is None:
             continue
-        out[capo_workdocs.types.document_thumbnail_type.deserialize_json(key)] = value
+        out[capo_workdocs.types.document_thumbnail_type._deserialize_json(key)] = value
     return out
 
 
-def redact_sensitive(value: DocumentThumbnailUrlMap) -> dict[str, Any]:
+def _redact_sensitive(value: DocumentThumbnailUrlMap) -> dict[str, Any]:
     return dict.fromkeys(value, "*** Sensitive Data Redacted ***")

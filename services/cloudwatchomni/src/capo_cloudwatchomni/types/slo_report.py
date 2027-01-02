@@ -32,7 +32,7 @@ class SloReport(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SloReport:
+def _deserialize_cbor(data: dict) -> SloReport:
     out: SloReport = {}  # type: ignore[typeddict-item]
     if data.get("sloId") is not None:
         out["slo_id"] = data["sloId"]
@@ -41,7 +41,7 @@ def deserialize_cbor(data: dict) -> SloReport:
     if data.get("state") is not None:
         import capo_cloudwatchomni.types.slo_report_state
 
-        out["state"] = capo_cloudwatchomni.types.slo_report_state.deserialize_cbor(
+        out["state"] = capo_cloudwatchomni.types.slo_report_state._deserialize_cbor(
             data["state"]
         )
     else:
@@ -50,7 +50,7 @@ def deserialize_cbor(data: dict) -> SloReport:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["measured_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["measuredAt"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_cbor(data: dict) -> SloReport:
         import capo_cloudwatchomni.types.slo_report_burn_rate
 
         out["burn_rate"] = (
-            capo_cloudwatchomni.types.slo_report_burn_rate.deserialize_cbor(
+            capo_cloudwatchomni.types.slo_report_burn_rate._deserialize_cbor(
                 data["burnRate"]
             )
         )

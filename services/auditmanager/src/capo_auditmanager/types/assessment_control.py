@@ -41,7 +41,7 @@ class AssessmentControl(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssessmentControl:
+def _deserialize_json(data: dict) -> AssessmentControl:
     out: AssessmentControl = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -52,26 +52,26 @@ def deserialize_json(data: dict) -> AssessmentControl:
     if data.get("status") is not None:
         import capo_auditmanager.types.control_status
 
-        out["status"] = capo_auditmanager.types.control_status.deserialize_json(
+        out["status"] = capo_auditmanager.types.control_status._deserialize_json(
             data["status"]
         )
     if data.get("response") is not None:
         import capo_auditmanager.types.control_response
 
-        out["response"] = capo_auditmanager.types.control_response.deserialize_json(
+        out["response"] = capo_auditmanager.types.control_response._deserialize_json(
             data["response"]
         )
     if data.get("comments") is not None:
         import capo_auditmanager.types.control_comments
 
-        out["comments"] = capo_auditmanager.types.control_comments.deserialize_json(
+        out["comments"] = capo_auditmanager.types.control_comments._deserialize_json(
             data["comments"]
         )
     if data.get("evidenceSources") is not None:
         import capo_auditmanager.types.evidence_sources
 
         out["evidence_sources"] = (
-            capo_auditmanager.types.evidence_sources.deserialize_json(
+            capo_auditmanager.types.evidence_sources._deserialize_json(
                 data["evidenceSources"]
             )
         )
@@ -86,14 +86,14 @@ def deserialize_json(data: dict) -> AssessmentControl:
     return out
 
 
-def redact_sensitive(value: AssessmentControl) -> dict[str, Any]:
+def _redact_sensitive(value: AssessmentControl) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
     if "comments" in value:
         import capo_auditmanager.types.control_comments
 
-        out["comments"] = capo_auditmanager.types.control_comments.redact_sensitive(
+        out["comments"] = capo_auditmanager.types.control_comments._redact_sensitive(
             value["comments"]
         )
     return out

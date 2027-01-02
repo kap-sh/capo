@@ -28,7 +28,7 @@ class UpdateEventSourceResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateEventSourceResponse:
+def _deserialize_cbor(data: dict) -> UpdateEventSourceResponse:
     out: UpdateEventSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventSourceArn") is not None:
         out["event_source_arn"] = data["EventSourceArn"]
@@ -39,13 +39,15 @@ def deserialize_cbor(data: dict) -> UpdateEventSourceResponse:
     if data.get("State") is not None:
         import capo_eventbridgev2.types.event_source_state
 
-        out["state"] = capo_eventbridgev2.types.event_source_state.deserialize_cbor(
+        out["state"] = capo_eventbridgev2.types.event_source_state._deserialize_cbor(
             data["State"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_eventbridgev2.types.timestamp
 
-        out["last_modified_time"] = capo_eventbridgev2.types.timestamp.deserialize_cbor(
-            data["LastModifiedTime"]
+        out["last_modified_time"] = (
+            capo_eventbridgev2.types.timestamp._deserialize_cbor(
+                data["LastModifiedTime"]
+            )
         )
     return out

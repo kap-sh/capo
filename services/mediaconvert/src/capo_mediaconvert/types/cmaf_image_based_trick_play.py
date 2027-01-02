@@ -13,9 +13,9 @@ CmafImageBasedTrickPlay: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmafImageBasedTrickPlay) -> str:
+def _serialize_json(value: CmafImageBasedTrickPlay) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CmafImageBasedTrickPlay:
+def _deserialize_json(data: str) -> CmafImageBasedTrickPlay:
     return cast(CmafImageBasedTrickPlay, data)

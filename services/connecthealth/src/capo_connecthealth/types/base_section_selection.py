@@ -28,7 +28,7 @@ BaseSectionSelection: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BaseSectionSelection) -> dict:
+def _serialize_json(value: BaseSectionSelection) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"BaseSectionSelection: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: BaseSectionSelection) -> dict:
         import capo_connecthealth.types.all_base_sections
 
         return {
-            "allSections": capo_connecthealth.types.all_base_sections.serialize_json(
+            "allSections": capo_connecthealth.types.all_base_sections._serialize_json(
                 value["allSections"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: BaseSectionSelection) -> dict:
         import capo_connecthealth.types.section_name_list
 
         return {
-            "sectionNames": capo_connecthealth.types.section_name_list.serialize_json(
+            "sectionNames": capo_connecthealth.types.section_name_list._serialize_json(
                 value["sectionNames"]
             )
         }

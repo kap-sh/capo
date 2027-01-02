@@ -9,5 +9,5 @@ SourceServerIDs: TypeAlias = list["capo_drs.types.source_server_id.SourceServerI
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceServerIDs) -> list:
+def _serialize_json(value: SourceServerIDs) -> list:
     return list(value)

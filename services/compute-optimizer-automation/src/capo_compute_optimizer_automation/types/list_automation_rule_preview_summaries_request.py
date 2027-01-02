@@ -31,12 +31,12 @@ class ListAutomationRulePreviewSummariesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAutomationRulePreviewSummariesRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListAutomationRulePreviewSummariesRequest) -> dict:
     out: dict = {}
     import capo_compute_optimizer_automation.types.rule_type
 
     out["ruleType"] = (
-        capo_compute_optimizer_automation.types.rule_type.serialize_aws_json_1_0(
+        capo_compute_optimizer_automation.types.rule_type._serialize_aws_json_1_0(
             value["rule_type"]
         )
     )
@@ -44,14 +44,14 @@ def serialize_aws_json_1_0(value: ListAutomationRulePreviewSummariesRequest) -> 
         import capo_compute_optimizer_automation.types.organization_scope
 
         out["organizationScope"] = (
-            capo_compute_optimizer_automation.types.organization_scope.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organization_scope._serialize_aws_json_1_0(
                 value["organization_scope"]
             )
         )
     import capo_compute_optimizer_automation.types.recommended_action_type_list
 
     out["recommendedActionTypes"] = (
-        capo_compute_optimizer_automation.types.recommended_action_type_list.serialize_aws_json_1_0(
+        capo_compute_optimizer_automation.types.recommended_action_type_list._serialize_aws_json_1_0(
             value["recommended_action_types"]
         )
     )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_0(value: ListAutomationRulePreviewSummariesRequest) -> 
         import capo_compute_optimizer_automation.types.criteria
 
         out["criteria"] = (
-            capo_compute_optimizer_automation.types.criteria.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.criteria._serialize_aws_json_1_0(
                 value["criteria"]
             )
         )
@@ -71,25 +71,25 @@ def serialize_aws_json_1_0(value: ListAutomationRulePreviewSummariesRequest) -> 
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAutomationRulePreviewSummariesRequest) -> dict:
+def _serialize_cbor(value: ListAutomationRulePreviewSummariesRequest) -> dict:
     out: dict = {}
     import capo_compute_optimizer_automation.types.rule_type
 
-    out["ruleType"] = capo_compute_optimizer_automation.types.rule_type.serialize_cbor(
+    out["ruleType"] = capo_compute_optimizer_automation.types.rule_type._serialize_cbor(
         value["rule_type"]
     )
     if "organization_scope" in value:
         import capo_compute_optimizer_automation.types.organization_scope
 
         out["organizationScope"] = (
-            capo_compute_optimizer_automation.types.organization_scope.serialize_cbor(
+            capo_compute_optimizer_automation.types.organization_scope._serialize_cbor(
                 value["organization_scope"]
             )
         )
     import capo_compute_optimizer_automation.types.recommended_action_type_list
 
     out["recommendedActionTypes"] = (
-        capo_compute_optimizer_automation.types.recommended_action_type_list.serialize_cbor(
+        capo_compute_optimizer_automation.types.recommended_action_type_list._serialize_cbor(
             value["recommended_action_types"]
         )
     )
@@ -97,7 +97,7 @@ def serialize_cbor(value: ListAutomationRulePreviewSummariesRequest) -> dict:
         import capo_compute_optimizer_automation.types.criteria
 
         out["criteria"] = (
-            capo_compute_optimizer_automation.types.criteria.serialize_cbor(
+            capo_compute_optimizer_automation.types.criteria._serialize_cbor(
                 value["criteria"]
             )
         )

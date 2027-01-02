@@ -16,7 +16,7 @@ class DescribeOrganizationalUnitRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeOrganizationalUnitRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeOrganizationalUnitRequest) -> dict:
     out: dict = {}
     out["OrganizationalUnitId"] = value["organizational_unit_id"]
     return out

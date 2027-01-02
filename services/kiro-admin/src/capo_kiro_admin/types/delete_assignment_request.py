@@ -28,7 +28,7 @@ class DeleteAssignmentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteAssignmentRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteAssignmentRequest) -> dict:
     out: dict = {}
     if "principal_id" in value:
         out["principalId"] = value["principal_id"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_0(value: DeleteAssignmentRequest) -> dict:
         import capo_kiro_admin.types.principal_type
 
         out["principalType"] = (
-            capo_kiro_admin.types.principal_type.serialize_aws_json_1_0(
+            capo_kiro_admin.types.principal_type._serialize_aws_json_1_0(
                 value["principal_type"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_0(value: DeleteAssignmentRequest) -> dict:
         import capo_kiro_admin.types.deletion_mode
 
         out["deletionMode"] = (
-            capo_kiro_admin.types.deletion_mode.serialize_aws_json_1_0(
+            capo_kiro_admin.types.deletion_mode._serialize_aws_json_1_0(
                 value["deletion_mode"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_0(value: DeleteAssignmentRequest) -> dict:
         import capo_kiro_admin.types.subscription_type
 
         out["subscriptionType"] = (
-            capo_kiro_admin.types.subscription_type.serialize_aws_json_1_0(
+            capo_kiro_admin.types.subscription_type._serialize_aws_json_1_0(
                 value["subscription_type"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_0(value: DeleteAssignmentRequest) -> dict:
         import capo_kiro_admin.types.deletion_scope
 
         out["deletionScope"] = (
-            capo_kiro_admin.types.deletion_scope.serialize_aws_json_1_0(
+            capo_kiro_admin.types.deletion_scope._serialize_aws_json_1_0(
                 value["deletion_scope"]
             )
         )
@@ -68,34 +68,34 @@ def serialize_aws_json_1_0(value: DeleteAssignmentRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteAssignmentRequest) -> dict:
+def _serialize_cbor(value: DeleteAssignmentRequest) -> dict:
     out: dict = {}
     if "principal_id" in value:
         out["principalId"] = value["principal_id"]
     if "principal_type" in value:
         import capo_kiro_admin.types.principal_type
 
-        out["principalType"] = capo_kiro_admin.types.principal_type.serialize_cbor(
+        out["principalType"] = capo_kiro_admin.types.principal_type._serialize_cbor(
             value["principal_type"]
         )
     if "deletion_mode" in value:
         import capo_kiro_admin.types.deletion_mode
 
-        out["deletionMode"] = capo_kiro_admin.types.deletion_mode.serialize_cbor(
+        out["deletionMode"] = capo_kiro_admin.types.deletion_mode._serialize_cbor(
             value["deletion_mode"]
         )
     if "subscription_type" in value:
         import capo_kiro_admin.types.subscription_type
 
         out["subscriptionType"] = (
-            capo_kiro_admin.types.subscription_type.serialize_cbor(
+            capo_kiro_admin.types.subscription_type._serialize_cbor(
                 value["subscription_type"]
             )
         )
     if "deletion_scope" in value:
         import capo_kiro_admin.types.deletion_scope
 
-        out["deletionScope"] = capo_kiro_admin.types.deletion_scope.serialize_cbor(
+        out["deletionScope"] = capo_kiro_admin.types.deletion_scope._serialize_cbor(
             value["deletion_scope"]
         )
     return out

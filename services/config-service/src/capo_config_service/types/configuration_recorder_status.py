@@ -41,7 +41,7 @@ class ConfigurationRecorderStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConfigurationRecorderStatus:
+def _deserialize_aws_json_1_1(data: dict) -> ConfigurationRecorderStatus:
     out: ConfigurationRecorderStatus = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -51,15 +51,17 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigurationRecorderStatus:
         import capo_config_service.types.date
 
         out["last_start_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["lastStartTime"]
             )
         )
     if data.get("lastStopTime") is not None:
         import capo_config_service.types.date
 
-        out["last_stop_time"] = capo_config_service.types.date.deserialize_aws_json_1_1(
-            data["lastStopTime"]
+        out["last_stop_time"] = (
+            capo_config_service.types.date._deserialize_aws_json_1_1(
+                data["lastStopTime"]
+            )
         )
     if data.get("recording") is not None:
         out["recording"] = data["recording"]
@@ -69,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigurationRecorderStatus:
         import capo_config_service.types.recorder_status
 
         out["last_status"] = (
-            capo_config_service.types.recorder_status.deserialize_aws_json_1_1(
+            capo_config_service.types.recorder_status._deserialize_aws_json_1_1(
                 data["lastStatus"]
             )
         )
@@ -81,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigurationRecorderStatus:
         import capo_config_service.types.date
 
         out["last_status_change_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["lastStatusChangeTime"]
             )
         )

@@ -38,7 +38,7 @@ class ImportVmImageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportVmImageRequest) -> dict:
+def _serialize_json(value: ImportVmImageRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["semanticVersion"] = value["semantic_version"]
@@ -46,7 +46,9 @@ def serialize_json(value: ImportVmImageRequest) -> dict:
         out["description"] = value["description"]
     import capo_imagebuilder.types.platform
 
-    out["platform"] = capo_imagebuilder.types.platform.serialize_json(value["platform"])
+    out["platform"] = capo_imagebuilder.types.platform._serialize_json(
+        value["platform"]
+    )
     if "os_version" in value:
         out["osVersion"] = value["os_version"]
     out["vmImportTaskId"] = value["vm_import_task_id"]
@@ -54,13 +56,13 @@ def serialize_json(value: ImportVmImageRequest) -> dict:
         import capo_imagebuilder.types.image_logging_configuration
 
         out["loggingConfiguration"] = (
-            capo_imagebuilder.types.image_logging_configuration.serialize_json(
+            capo_imagebuilder.types.image_logging_configuration._serialize_json(
                 value["logging_configuration"]
             )
         )
     if "tags" in value:
         import capo_imagebuilder.types.tag_map
 
-        out["tags"] = capo_imagebuilder.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_imagebuilder.types.tag_map._serialize_json(value["tags"])
     out["clientToken"] = value["client_token"]
     return out

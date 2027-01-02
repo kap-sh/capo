@@ -25,22 +25,22 @@ class TestConnectionFunctionRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: TestConnectionFunctionRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     if "stage" in value:
         import capo_cloudfront.types.function_stage
 
-        capo_cloudfront.types.function_stage.serialize_xml(value["stage"], el, "Stage")
+        capo_cloudfront.types.function_stage._serialize_xml(value["stage"], el, "Stage")
     import capo_cloudfront.types.function_event_object
 
-    capo_cloudfront.types.function_event_object.serialize_xml(
+    capo_cloudfront.types.function_event_object._serialize_xml(
         value["connection_object"], el, "ConnectionObject"
     )
 
 
-def redact_sensitive(value: TestConnectionFunctionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: TestConnectionFunctionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "connection_object" in value:
         out["connection_object"] = "*** Sensitive Data Redacted ***"

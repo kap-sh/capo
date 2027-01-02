@@ -17,7 +17,7 @@ class DeleteDiskRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteDiskRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteDiskRequest) -> dict:
     out: dict = {}
     out["diskName"] = value["disk_name"]
     if "force_delete_add_ons" in value:

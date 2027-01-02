@@ -14,6 +14,6 @@ class DescribeEksAnywhereSubscriptionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeEksAnywhereSubscriptionRequest) -> dict:
+def _serialize_json(value: DescribeEksAnywhereSubscriptionRequest) -> dict:
     out: dict = {}
     return out

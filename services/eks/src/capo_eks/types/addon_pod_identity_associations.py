@@ -16,7 +16,7 @@ class AddonPodIdentityAssociations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddonPodIdentityAssociations) -> dict:
+def _serialize_json(value: AddonPodIdentityAssociations) -> dict:
     out: dict = {}
     out["serviceAccount"] = value["service_account"]
     out["roleArn"] = value["role_arn"]

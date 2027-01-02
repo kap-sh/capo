@@ -14,7 +14,7 @@ class DescribeValidDBInstanceModificationsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeValidDBInstanceModificationsMessage,
     pairs: list[tuple[str, str]],
     prefix: str,

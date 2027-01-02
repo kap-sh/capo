@@ -36,7 +36,7 @@ ProgramTrackSettings: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProgramTrackSettings) -> dict:
+def _serialize_json(value: ProgramTrackSettings) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ProgramTrackSettings: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -45,7 +45,7 @@ def serialize_json(value: ProgramTrackSettings) -> dict:
         import capo_groundstation.types.az_el_program_track_settings
 
         return {
-            "azEl": capo_groundstation.types.az_el_program_track_settings.serialize_json(
+            "azEl": capo_groundstation.types.az_el_program_track_settings._serialize_json(
                 value["azEl"]
             )
         }
@@ -53,7 +53,7 @@ def serialize_json(value: ProgramTrackSettings) -> dict:
         import capo_groundstation.types.oem_program_track_settings
 
         return {
-            "oem": capo_groundstation.types.oem_program_track_settings.serialize_json(
+            "oem": capo_groundstation.types.oem_program_track_settings._serialize_json(
                 value["oem"]
             )
         }
@@ -61,7 +61,7 @@ def serialize_json(value: ProgramTrackSettings) -> dict:
         import capo_groundstation.types.tle_program_track_settings
 
         return {
-            "tle": capo_groundstation.types.tle_program_track_settings.serialize_json(
+            "tle": capo_groundstation.types.tle_program_track_settings._serialize_json(
                 value["tle"]
             )
         }
@@ -69,12 +69,12 @@ def serialize_json(value: ProgramTrackSettings) -> dict:
         raise SerializationError("ProgramTrackSettings: no variant present")
 
 
-def deserialize_json(data: dict) -> ProgramTrackSettings:
+def _deserialize_json(data: dict) -> ProgramTrackSettings:
     if data.get("azEl") is not None:
         import capo_groundstation.types.az_el_program_track_settings
 
         return {
-            "azEl": capo_groundstation.types.az_el_program_track_settings.deserialize_json(
+            "azEl": capo_groundstation.types.az_el_program_track_settings._deserialize_json(
                 data["azEl"]
             )
         }
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> ProgramTrackSettings:
         import capo_groundstation.types.oem_program_track_settings
 
         return {
-            "oem": capo_groundstation.types.oem_program_track_settings.deserialize_json(
+            "oem": capo_groundstation.types.oem_program_track_settings._deserialize_json(
                 data["oem"]
             )
         }
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> ProgramTrackSettings:
         import capo_groundstation.types.tle_program_track_settings
 
         return {
-            "tle": capo_groundstation.types.tle_program_track_settings.deserialize_json(
+            "tle": capo_groundstation.types.tle_program_track_settings._deserialize_json(
                 data["tle"]
             )
         }

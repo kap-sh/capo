@@ -31,7 +31,7 @@ ApiSchemaConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiSchemaConfiguration) -> dict:
+def _serialize_json(value: ApiSchemaConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ApiSchemaConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -40,7 +40,7 @@ def serialize_json(value: ApiSchemaConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.s3_configuration
 
         return {
-            "s3": capo_bedrock_agentcore_control.types.s3_configuration.serialize_json(
+            "s3": capo_bedrock_agentcore_control.types.s3_configuration._serialize_json(
                 value["s3"]
             )
         }
@@ -50,12 +50,12 @@ def serialize_json(value: ApiSchemaConfiguration) -> dict:
         raise SerializationError("ApiSchemaConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> ApiSchemaConfiguration:
+def _deserialize_json(data: dict) -> ApiSchemaConfiguration:
     if data.get("s3") is not None:
         import capo_bedrock_agentcore_control.types.s3_configuration
 
         return {
-            "s3": capo_bedrock_agentcore_control.types.s3_configuration.deserialize_json(
+            "s3": capo_bedrock_agentcore_control.types.s3_configuration._deserialize_json(
                 data["s3"]
             )
         }
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> ApiSchemaConfiguration:
         raise DeserializationError("ApiSchemaConfiguration: no recognized variant key")
 
 
-def redact_sensitive(value: ApiSchemaConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ApiSchemaConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inlinePayload" in value:
         out["inlinePayload"] = "*** Sensitive Data Redacted ***"

@@ -72,7 +72,7 @@ class Component(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Component:
+def _deserialize_json(data: dict) -> Component:
     out: Component = {}  # type: ignore[typeddict-item]
     if data.get("ComponentId") is not None:
         out["component_id"] = data["ComponentId"]
@@ -85,21 +85,23 @@ def deserialize_json(data: dict) -> Component:
     if data.get("ChildComponents") is not None:
         import capo_ssm_sap.types.component_id_list
 
-        out["child_components"] = capo_ssm_sap.types.component_id_list.deserialize_json(
-            data["ChildComponents"]
+        out["child_components"] = (
+            capo_ssm_sap.types.component_id_list._deserialize_json(
+                data["ChildComponents"]
+            )
         )
     if data.get("ApplicationId") is not None:
         out["application_id"] = data["ApplicationId"]
     if data.get("ComponentType") is not None:
         import capo_ssm_sap.types.component_type
 
-        out["component_type"] = capo_ssm_sap.types.component_type.deserialize_json(
+        out["component_type"] = capo_ssm_sap.types.component_type._deserialize_json(
             data["ComponentType"]
         )
     if data.get("Status") is not None:
         import capo_ssm_sap.types.component_status
 
-        out["status"] = capo_ssm_sap.types.component_status.deserialize_json(
+        out["status"] = capo_ssm_sap.types.component_status._deserialize_json(
             data["Status"]
         )
     if data.get("SapHostname") is not None:
@@ -113,39 +115,39 @@ def deserialize_json(data: dict) -> Component:
     if data.get("Resilience") is not None:
         import capo_ssm_sap.types.resilience
 
-        out["resilience"] = capo_ssm_sap.types.resilience.deserialize_json(
+        out["resilience"] = capo_ssm_sap.types.resilience._deserialize_json(
             data["Resilience"]
         )
     if data.get("AssociatedHost") is not None:
         import capo_ssm_sap.types.associated_host
 
-        out["associated_host"] = capo_ssm_sap.types.associated_host.deserialize_json(
+        out["associated_host"] = capo_ssm_sap.types.associated_host._deserialize_json(
             data["AssociatedHost"]
         )
     if data.get("Databases") is not None:
         import capo_ssm_sap.types.database_id_list
 
-        out["databases"] = capo_ssm_sap.types.database_id_list.deserialize_json(
+        out["databases"] = capo_ssm_sap.types.database_id_list._deserialize_json(
             data["Databases"]
         )
     if data.get("Hosts") is not None:
         import capo_ssm_sap.types.host_list
 
-        out["hosts"] = capo_ssm_sap.types.host_list.deserialize_json(data["Hosts"])
+        out["hosts"] = capo_ssm_sap.types.host_list._deserialize_json(data["Hosts"])
     if data.get("PrimaryHost") is not None:
         out["primary_host"] = data["PrimaryHost"]
     if data.get("DatabaseConnection") is not None:
         import capo_ssm_sap.types.database_connection
 
         out["database_connection"] = (
-            capo_ssm_sap.types.database_connection.deserialize_json(
+            capo_ssm_sap.types.database_connection._deserialize_json(
                 data["DatabaseConnection"]
             )
         )
     if data.get("LastUpdated") is not None:
         import capo_ssm_sap.types._prelude.timestamp
 
-        out["last_updated"] = capo_ssm_sap.types._prelude.timestamp.deserialize_json(
+        out["last_updated"] = capo_ssm_sap.types._prelude.timestamp._deserialize_json(
             data["LastUpdated"]
         )
     if data.get("Arn") is not None:

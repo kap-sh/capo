@@ -19,7 +19,7 @@ class CreateScheduledQueryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateScheduledQueryResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateScheduledQueryResponse:
     out: CreateScheduledQueryResponse = {}  # type: ignore[typeddict-item]
     if data.get("scheduledQueryArn") is not None:
         out["scheduled_query_arn"] = data["scheduledQueryArn"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateScheduledQueryResponse:
         import capo_cloudwatch_logs.types.scheduled_query_state
 
         out["state"] = (
-            capo_cloudwatch_logs.types.scheduled_query_state.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.scheduled_query_state._deserialize_aws_json_1_1(
                 data["state"]
             )
         )

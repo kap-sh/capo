@@ -12,9 +12,9 @@ AddressTransferStatus: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> AddressTransferStatus:
+def _from_ec2_query_text(text: str) -> AddressTransferStatus:
     return cast(AddressTransferStatus, text)
 
 
-def deserialize_ec2_query(el: Element) -> AddressTransferStatus:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> AddressTransferStatus:
+    return _from_ec2_query_text(el.text or "")

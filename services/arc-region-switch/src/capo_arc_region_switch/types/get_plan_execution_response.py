@@ -58,7 +58,7 @@ class GetPlanExecutionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetPlanExecutionResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetPlanExecutionResponse:
     out: GetPlanExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("planArn") is not None:
         out["plan_arn"] = data["planArn"]
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetPlanExecutionResponse:
         import capo_arc_region_switch.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_arc_region_switch.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["updatedAt"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetPlanExecutionResponse:
         import capo_arc_region_switch.types._prelude.timestamp
 
         out["start_time"] = (
-            capo_arc_region_switch.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["startTime"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetPlanExecutionResponse:
         import capo_arc_region_switch.types._prelude.timestamp
 
         out["end_time"] = (
-            capo_arc_region_switch.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["endTime"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetPlanExecutionResponse:
         import capo_arc_region_switch.types.execution_mode
 
         out["mode"] = (
-            capo_arc_region_switch.types.execution_mode.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.execution_mode._deserialize_aws_json_1_0(
                 data["mode"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetPlanExecutionResponse:
         import capo_arc_region_switch.types.execution_state
 
         out["execution_state"] = (
-            capo_arc_region_switch.types.execution_state.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.execution_state._deserialize_aws_json_1_0(
                 data["executionState"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetPlanExecutionResponse:
         import capo_arc_region_switch.types.execution_action
 
         out["execution_action"] = (
-            capo_arc_region_switch.types.execution_action.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.execution_action._deserialize_aws_json_1_0(
                 data["executionAction"]
             )
         )
@@ -152,14 +152,14 @@ def deserialize_aws_json_1_0(data: dict) -> GetPlanExecutionResponse:
         import capo_arc_region_switch.types.step_states
 
         out["step_states"] = (
-            capo_arc_region_switch.types.step_states.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.step_states._deserialize_aws_json_1_0(
                 data["stepStates"]
             )
         )
     if data.get("plan") is not None:
         import capo_arc_region_switch.types.plan
 
-        out["plan"] = capo_arc_region_switch.types.plan.deserialize_aws_json_1_0(
+        out["plan"] = capo_arc_region_switch.types.plan._deserialize_aws_json_1_0(
             data["plan"]
         )
     if data.get("actualRecoveryTime") is not None:
@@ -168,7 +168,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetPlanExecutionResponse:
         import capo_arc_region_switch.types.generated_report_details
 
         out["generated_report_details"] = (
-            capo_arc_region_switch.types.generated_report_details.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.generated_report_details._deserialize_aws_json_1_0(
                 data["generatedReportDetails"]
             )
         )
@@ -178,7 +178,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetPlanExecutionResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetPlanExecutionResponse:
+def _deserialize_cbor(data: dict) -> GetPlanExecutionResponse:
     out: GetPlanExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("planArn") is not None:
         out["plan_arn"] = data["planArn"]
@@ -194,7 +194,7 @@ def deserialize_cbor(data: dict) -> GetPlanExecutionResponse:
         import capo_arc_region_switch.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_arc_region_switch.types._prelude.timestamp.deserialize_cbor(
+            capo_arc_region_switch.types._prelude.timestamp._deserialize_cbor(
                 data["updatedAt"]
             )
         )
@@ -204,7 +204,7 @@ def deserialize_cbor(data: dict) -> GetPlanExecutionResponse:
         import capo_arc_region_switch.types._prelude.timestamp
 
         out["start_time"] = (
-            capo_arc_region_switch.types._prelude.timestamp.deserialize_cbor(
+            capo_arc_region_switch.types._prelude.timestamp._deserialize_cbor(
                 data["startTime"]
             )
         )
@@ -216,14 +216,14 @@ def deserialize_cbor(data: dict) -> GetPlanExecutionResponse:
         import capo_arc_region_switch.types._prelude.timestamp
 
         out["end_time"] = (
-            capo_arc_region_switch.types._prelude.timestamp.deserialize_cbor(
+            capo_arc_region_switch.types._prelude.timestamp._deserialize_cbor(
                 data["endTime"]
             )
         )
     if data.get("mode") is not None:
         import capo_arc_region_switch.types.execution_mode
 
-        out["mode"] = capo_arc_region_switch.types.execution_mode.deserialize_cbor(
+        out["mode"] = capo_arc_region_switch.types.execution_mode._deserialize_cbor(
             data["mode"]
         )
     else:
@@ -236,7 +236,7 @@ def deserialize_cbor(data: dict) -> GetPlanExecutionResponse:
         import capo_arc_region_switch.types.execution_state
 
         out["execution_state"] = (
-            capo_arc_region_switch.types.execution_state.deserialize_cbor(
+            capo_arc_region_switch.types.execution_state._deserialize_cbor(
                 data["executionState"]
             )
         )
@@ -250,7 +250,7 @@ def deserialize_cbor(data: dict) -> GetPlanExecutionResponse:
         import capo_arc_region_switch.types.execution_action
 
         out["execution_action"] = (
-            capo_arc_region_switch.types.execution_action.deserialize_cbor(
+            capo_arc_region_switch.types.execution_action._deserialize_cbor(
                 data["executionAction"]
             )
         )
@@ -269,20 +269,20 @@ def deserialize_cbor(data: dict) -> GetPlanExecutionResponse:
     if data.get("stepStates") is not None:
         import capo_arc_region_switch.types.step_states
 
-        out["step_states"] = capo_arc_region_switch.types.step_states.deserialize_cbor(
+        out["step_states"] = capo_arc_region_switch.types.step_states._deserialize_cbor(
             data["stepStates"]
         )
     if data.get("plan") is not None:
         import capo_arc_region_switch.types.plan
 
-        out["plan"] = capo_arc_region_switch.types.plan.deserialize_cbor(data["plan"])
+        out["plan"] = capo_arc_region_switch.types.plan._deserialize_cbor(data["plan"])
     if data.get("actualRecoveryTime") is not None:
         out["actual_recovery_time"] = data["actualRecoveryTime"]
     if data.get("generatedReportDetails") is not None:
         import capo_arc_region_switch.types.generated_report_details
 
         out["generated_report_details"] = (
-            capo_arc_region_switch.types.generated_report_details.deserialize_cbor(
+            capo_arc_region_switch.types.generated_report_details._deserialize_cbor(
                 data["generatedReportDetails"]
             )
         )
@@ -291,10 +291,10 @@ def deserialize_cbor(data: dict) -> GetPlanExecutionResponse:
     return out
 
 
-def redact_sensitive(value: GetPlanExecutionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetPlanExecutionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "plan" in value:
         import capo_arc_region_switch.types.plan
 
-        out["plan"] = capo_arc_region_switch.types.plan.redact_sensitive(value["plan"])
+        out["plan"] = capo_arc_region_switch.types.plan._redact_sensitive(value["plan"])
     return out

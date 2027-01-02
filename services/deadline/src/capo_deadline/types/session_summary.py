@@ -42,7 +42,7 @@ class SessionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SessionSummary:
+def _deserialize_json(data: dict) -> SessionSummary:
     out: SessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:
         out["session_id"] = data["sessionId"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> SessionSummary:
     if data.get("startedAt") is not None:
         import capo_deadline.types.started_at
 
-        out["started_at"] = capo_deadline.types.started_at.deserialize_json(
+        out["started_at"] = capo_deadline.types.started_at._deserialize_json(
             data["startedAt"]
         )
     else:
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> SessionSummary:
         import capo_deadline.types.session_lifecycle_status
 
         out["lifecycle_status"] = (
-            capo_deadline.types.session_lifecycle_status.deserialize_json(
+            capo_deadline.types.session_lifecycle_status._deserialize_json(
                 data["lifecycleStatus"]
             )
         )
@@ -83,19 +83,21 @@ def deserialize_json(data: dict) -> SessionSummary:
     if data.get("endedAt") is not None:
         import capo_deadline.types.ended_at
 
-        out["ended_at"] = capo_deadline.types.ended_at.deserialize_json(data["endedAt"])
+        out["ended_at"] = capo_deadline.types.ended_at._deserialize_json(
+            data["endedAt"]
+        )
     if data.get("targetLifecycleStatus") is not None:
         import capo_deadline.types.session_lifecycle_target_status
 
         out["target_lifecycle_status"] = (
-            capo_deadline.types.session_lifecycle_target_status.deserialize_json(
+            capo_deadline.types.session_lifecycle_target_status._deserialize_json(
                 data["targetLifecycleStatus"]
             )
         )
     if data.get("updatedAt") is not None:
         import capo_deadline.types.updated_at
 
-        out["updated_at"] = capo_deadline.types.updated_at.deserialize_json(
+        out["updated_at"] = capo_deadline.types.updated_at._deserialize_json(
             data["updatedAt"]
         )
     if data.get("updatedBy") is not None:

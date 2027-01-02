@@ -14,14 +14,14 @@ class DeleteSourceCredentialsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteSourceCredentialsInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteSourceCredentialsInput) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteSourceCredentialsInput) -> dict:
+def _serialize_cbor(value: DeleteSourceCredentialsInput) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     return out

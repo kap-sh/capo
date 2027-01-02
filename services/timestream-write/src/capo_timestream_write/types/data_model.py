@@ -38,20 +38,20 @@ class DataModel(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DataModel) -> dict:
+def _serialize_aws_json_1_0(value: DataModel) -> dict:
     out: dict = {}
     if "time_column" in value:
         out["TimeColumn"] = value["time_column"]
     if "time_unit" in value:
         import capo_timestream_write.types.time_unit
 
-        out["TimeUnit"] = capo_timestream_write.types.time_unit.serialize_aws_json_1_0(
+        out["TimeUnit"] = capo_timestream_write.types.time_unit._serialize_aws_json_1_0(
             value["time_unit"]
         )
     import capo_timestream_write.types.dimension_mappings
 
     out["DimensionMappings"] = (
-        capo_timestream_write.types.dimension_mappings.serialize_aws_json_1_0(
+        capo_timestream_write.types.dimension_mappings._serialize_aws_json_1_0(
             value["dimension_mappings"]
         )
     )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_0(value: DataModel) -> dict:
         import capo_timestream_write.types.multi_measure_mappings
 
         out["MultiMeasureMappings"] = (
-            capo_timestream_write.types.multi_measure_mappings.serialize_aws_json_1_0(
+            capo_timestream_write.types.multi_measure_mappings._serialize_aws_json_1_0(
                 value["multi_measure_mappings"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_aws_json_1_0(value: DataModel) -> dict:
         import capo_timestream_write.types.mixed_measure_mapping_list
 
         out["MixedMeasureMappings"] = (
-            capo_timestream_write.types.mixed_measure_mapping_list.serialize_aws_json_1_0(
+            capo_timestream_write.types.mixed_measure_mapping_list._serialize_aws_json_1_0(
                 value["mixed_measure_mappings"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_aws_json_1_0(value: DataModel) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DataModel:
+def _deserialize_aws_json_1_0(data: dict) -> DataModel:
     out: DataModel = {}  # type: ignore[typeddict-item]
     if data.get("TimeColumn") is not None:
         out["time_column"] = data["TimeColumn"]
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> DataModel:
         import capo_timestream_write.types.time_unit
 
         out["time_unit"] = (
-            capo_timestream_write.types.time_unit.deserialize_aws_json_1_0(
+            capo_timestream_write.types.time_unit._deserialize_aws_json_1_0(
                 data["TimeUnit"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_0(data: dict) -> DataModel:
         import capo_timestream_write.types.dimension_mappings
 
         out["dimension_mappings"] = (
-            capo_timestream_write.types.dimension_mappings.deserialize_aws_json_1_0(
+            capo_timestream_write.types.dimension_mappings._deserialize_aws_json_1_0(
                 data["DimensionMappings"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_0(data: dict) -> DataModel:
         import capo_timestream_write.types.multi_measure_mappings
 
         out["multi_measure_mappings"] = (
-            capo_timestream_write.types.multi_measure_mappings.deserialize_aws_json_1_0(
+            capo_timestream_write.types.multi_measure_mappings._deserialize_aws_json_1_0(
                 data["MultiMeasureMappings"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_0(data: dict) -> DataModel:
         import capo_timestream_write.types.mixed_measure_mapping_list
 
         out["mixed_measure_mappings"] = (
-            capo_timestream_write.types.mixed_measure_mapping_list.deserialize_aws_json_1_0(
+            capo_timestream_write.types.mixed_measure_mapping_list._deserialize_aws_json_1_0(
                 data["MixedMeasureMappings"]
             )
         )

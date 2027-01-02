@@ -14,9 +14,9 @@ class SentimentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SentimentConfiguration) -> dict:
+def _serialize_json(value: SentimentConfiguration) -> dict:
     out: dict = {}
     import capo_connect.types.behavior
 
-    out["Behavior"] = capo_connect.types.behavior.serialize_json(value["behavior"])
+    out["Behavior"] = capo_connect.types.behavior._serialize_json(value["behavior"])
     return out

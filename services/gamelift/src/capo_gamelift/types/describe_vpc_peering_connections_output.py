@@ -16,13 +16,13 @@ class DescribeVpcPeeringConnectionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeVpcPeeringConnectionsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeVpcPeeringConnectionsOutput:
     out: DescribeVpcPeeringConnectionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("VpcPeeringConnections") is not None:
         import capo_gamelift.types.vpc_peering_connection_list
 
         out["vpc_peering_connections"] = (
-            capo_gamelift.types.vpc_peering_connection_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.vpc_peering_connection_list._deserialize_aws_json_1_1(
                 data["VpcPeeringConnections"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeVpcPeeringConnectionsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeVpcPeeringConnectionsOutput:
+def _deserialize_cbor(data: dict) -> DescribeVpcPeeringConnectionsOutput:
     out: DescribeVpcPeeringConnectionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("VpcPeeringConnections") is not None:
         import capo_gamelift.types.vpc_peering_connection_list
 
         out["vpc_peering_connections"] = (
-            capo_gamelift.types.vpc_peering_connection_list.deserialize_cbor(
+            capo_gamelift.types.vpc_peering_connection_list._deserialize_cbor(
                 data["VpcPeeringConnections"]
             )
         )

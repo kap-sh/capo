@@ -24,7 +24,7 @@ class ServiceAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ServiceAttributes:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceAttributes:
     out: ServiceAttributes = {}  # type: ignore[typeddict-item]
     if data.get("ServiceArn") is not None:
         out["service_arn"] = data["ServiceArn"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceAttributes:
         import capo_servicediscovery.types.service_attributes_map
 
         out["attributes"] = (
-            capo_servicediscovery.types.service_attributes_map.deserialize_aws_json_1_1(
+            capo_servicediscovery.types.service_attributes_map._deserialize_aws_json_1_1(
                 data["Attributes"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceAttributes:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ServiceAttributes:
+def _deserialize_cbor(data: dict) -> ServiceAttributes:
     out: ServiceAttributes = {}  # type: ignore[typeddict-item]
     if data.get("ServiceArn") is not None:
         out["service_arn"] = data["ServiceArn"]
@@ -52,7 +52,7 @@ def deserialize_cbor(data: dict) -> ServiceAttributes:
         import capo_servicediscovery.types.service_attributes_map
 
         out["attributes"] = (
-            capo_servicediscovery.types.service_attributes_map.deserialize_cbor(
+            capo_servicediscovery.types.service_attributes_map._deserialize_cbor(
                 data["Attributes"]
             )
         )

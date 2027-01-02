@@ -25,40 +25,42 @@ class TreeMapAggregatedFieldWells(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TreeMapAggregatedFieldWells) -> dict:
+def _serialize_json(value: TreeMapAggregatedFieldWells) -> dict:
     out: dict = {}
     if "groups" in value:
         import capo_quicksight.types.tree_map_dimension_field_list
 
         out["Groups"] = (
-            capo_quicksight.types.tree_map_dimension_field_list.serialize_json(
+            capo_quicksight.types.tree_map_dimension_field_list._serialize_json(
                 value["groups"]
             )
         )
     if "sizes" in value:
         import capo_quicksight.types.tree_map_measure_field_list
 
-        out["Sizes"] = capo_quicksight.types.tree_map_measure_field_list.serialize_json(
-            value["sizes"]
+        out["Sizes"] = (
+            capo_quicksight.types.tree_map_measure_field_list._serialize_json(
+                value["sizes"]
+            )
         )
     if "colors" in value:
         import capo_quicksight.types.tree_map_measure_field_list
 
         out["Colors"] = (
-            capo_quicksight.types.tree_map_measure_field_list.serialize_json(
+            capo_quicksight.types.tree_map_measure_field_list._serialize_json(
                 value["colors"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TreeMapAggregatedFieldWells:
+def _deserialize_json(data: dict) -> TreeMapAggregatedFieldWells:
     out: TreeMapAggregatedFieldWells = {}  # type: ignore[typeddict-item]
     if data.get("Groups") is not None:
         import capo_quicksight.types.tree_map_dimension_field_list
 
         out["groups"] = (
-            capo_quicksight.types.tree_map_dimension_field_list.deserialize_json(
+            capo_quicksight.types.tree_map_dimension_field_list._deserialize_json(
                 data["Groups"]
             )
         )
@@ -66,7 +68,7 @@ def deserialize_json(data: dict) -> TreeMapAggregatedFieldWells:
         import capo_quicksight.types.tree_map_measure_field_list
 
         out["sizes"] = (
-            capo_quicksight.types.tree_map_measure_field_list.deserialize_json(
+            capo_quicksight.types.tree_map_measure_field_list._deserialize_json(
                 data["Sizes"]
             )
         )
@@ -74,20 +76,20 @@ def deserialize_json(data: dict) -> TreeMapAggregatedFieldWells:
         import capo_quicksight.types.tree_map_measure_field_list
 
         out["colors"] = (
-            capo_quicksight.types.tree_map_measure_field_list.deserialize_json(
+            capo_quicksight.types.tree_map_measure_field_list._deserialize_json(
                 data["Colors"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TreeMapAggregatedFieldWells) -> dict[str, Any]:
+def _redact_sensitive(value: TreeMapAggregatedFieldWells) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "groups" in value:
         import capo_quicksight.types.tree_map_dimension_field_list
 
         out["groups"] = (
-            capo_quicksight.types.tree_map_dimension_field_list.redact_sensitive(
+            capo_quicksight.types.tree_map_dimension_field_list._redact_sensitive(
                 value["groups"]
             )
         )
@@ -95,7 +97,7 @@ def redact_sensitive(value: TreeMapAggregatedFieldWells) -> dict[str, Any]:
         import capo_quicksight.types.tree_map_measure_field_list
 
         out["sizes"] = (
-            capo_quicksight.types.tree_map_measure_field_list.redact_sensitive(
+            capo_quicksight.types.tree_map_measure_field_list._redact_sensitive(
                 value["sizes"]
             )
         )
@@ -103,7 +105,7 @@ def redact_sensitive(value: TreeMapAggregatedFieldWells) -> dict[str, Any]:
         import capo_quicksight.types.tree_map_measure_field_list
 
         out["colors"] = (
-            capo_quicksight.types.tree_map_measure_field_list.redact_sensitive(
+            capo_quicksight.types.tree_map_measure_field_list._redact_sensitive(
                 value["colors"]
             )
         )

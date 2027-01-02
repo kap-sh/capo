@@ -11,24 +11,24 @@ OrganizationTagList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> OrganizationTagList:
+def _deserialize_aws_json_1_1(data: list) -> OrganizationTagList:
     import capo_health.types.organization_tag
 
     out: OrganizationTagList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_health.types.organization_tag.deserialize_aws_json_1_1(item))
+        out.append(capo_health.types.organization_tag._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> OrganizationTagList:
+def _deserialize_cbor(data: list) -> OrganizationTagList:
     import capo_health.types.organization_tag
 
     out: OrganizationTagList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_health.types.organization_tag.deserialize_cbor(item))
+        out.append(capo_health.types.organization_tag._deserialize_cbor(item))
     return out

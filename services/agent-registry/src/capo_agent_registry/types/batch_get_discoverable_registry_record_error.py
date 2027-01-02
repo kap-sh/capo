@@ -22,7 +22,7 @@ class BatchGetDiscoverableRegistryRecordError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetDiscoverableRegistryRecordError:
+def _deserialize_json(data: dict) -> BatchGetDiscoverableRegistryRecordError:
     out: BatchGetDiscoverableRegistryRecordError = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:
         out["registry_id"] = data["registryId"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> BatchGetDiscoverableRegistryRecordError:
         import capo_agent_registry.types.batch_get_discoverable_registry_record_error_code
 
         out["error_code"] = (
-            capo_agent_registry.types.batch_get_discoverable_registry_record_error_code.deserialize_json(
+            capo_agent_registry.types.batch_get_discoverable_registry_record_error_code._deserialize_json(
                 data["errorCode"]
             )
         )

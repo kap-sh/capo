@@ -9,9 +9,9 @@ PayloadType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PayloadType) -> str:
+def _serialize_json(value: PayloadType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PayloadType:
+def _deserialize_json(data: str) -> PayloadType:
     return cast(PayloadType, data)

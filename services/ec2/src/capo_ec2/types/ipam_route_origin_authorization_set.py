@@ -13,18 +13,18 @@ IpamRouteOriginAuthorizationSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamRouteOriginAuthorizationSet:
+def _deserialize_ec2_query(el: Element) -> IpamRouteOriginAuthorizationSet:
     import capo_ec2.types.ipam_route_origin_authorization
 
     out: IpamRouteOriginAuthorizationSet = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.ipam_route_origin_authorization.deserialize_ec2_query(child)
+            capo_ec2.types.ipam_route_origin_authorization._deserialize_ec2_query(child)
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> IpamRouteOriginAuthorizationSet:
     import capo_ec2.types.ipam_route_origin_authorization
@@ -32,6 +32,6 @@ def deserialize_ec2_query_flat(
     out: IpamRouteOriginAuthorizationSet = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.ipam_route_origin_authorization.deserialize_ec2_query(child)
+            capo_ec2.types.ipam_route_origin_authorization._deserialize_ec2_query(child)
         )
     return out

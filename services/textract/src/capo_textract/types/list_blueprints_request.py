@@ -28,7 +28,7 @@ class ListBlueprintsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListBlueprintsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListBlueprintsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: ListBlueprintsRequest) -> dict:
         import capo_textract.types.project_filter
 
         out["ProjectFilter"] = (
-            capo_textract.types.project_filter.serialize_aws_json_1_1(
+            capo_textract.types.project_filter._serialize_aws_json_1_1(
                 value["project_filter"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: ListBlueprintsRequest) -> dict:
         import capo_textract.types.resource_owner
 
         out["ResourceOwner"] = (
-            capo_textract.types.resource_owner.serialize_aws_json_1_1(
+            capo_textract.types.resource_owner._serialize_aws_json_1_1(
                 value["resource_owner"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: ListBlueprintsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListBlueprintsRequest) -> dict:
+def _serialize_cbor(value: ListBlueprintsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -67,13 +67,13 @@ def serialize_cbor(value: ListBlueprintsRequest) -> dict:
     if "project_filter" in value:
         import capo_textract.types.project_filter
 
-        out["ProjectFilter"] = capo_textract.types.project_filter.serialize_cbor(
+        out["ProjectFilter"] = capo_textract.types.project_filter._serialize_cbor(
             value["project_filter"]
         )
     if "resource_owner" in value:
         import capo_textract.types.resource_owner
 
-        out["ResourceOwner"] = capo_textract.types.resource_owner.serialize_cbor(
+        out["ResourceOwner"] = capo_textract.types.resource_owner._serialize_cbor(
             value["resource_owner"]
         )
     return out

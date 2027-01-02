@@ -14,14 +14,14 @@ class OnSuccess(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OnSuccess) -> dict:
+def _serialize_json(value: OnSuccess) -> dict:
     out: dict = {}
     if "destination" in value:
         out["Destination"] = value["destination"]
     return out
 
 
-def deserialize_json(data: dict) -> OnSuccess:
+def _deserialize_json(data: dict) -> OnSuccess:
     out: OnSuccess = {}  # type: ignore[typeddict-item]
     if data.get("Destination") is not None:
         out["destination"] = data["Destination"]

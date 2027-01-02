@@ -20,7 +20,7 @@ class DeviceProfile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeviceProfile:
+def _deserialize_json(data: dict) -> DeviceProfile:
     out: DeviceProfile = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

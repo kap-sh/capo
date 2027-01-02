@@ -19,13 +19,13 @@ class ListReportDefinitionsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListReportDefinitionsResult:
+def _deserialize_json(data: dict) -> ListReportDefinitionsResult:
     out: ListReportDefinitionsResult = {}  # type: ignore[typeddict-item]
     if data.get("reportDefinitions") is not None:
         import capo_applicationcostprofiler.types.report_definition_list
 
         out["report_definitions"] = (
-            capo_applicationcostprofiler.types.report_definition_list.deserialize_json(
+            capo_applicationcostprofiler.types.report_definition_list._deserialize_json(
                 data["reportDefinitions"]
             )
         )

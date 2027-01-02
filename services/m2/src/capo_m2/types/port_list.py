@@ -9,5 +9,5 @@ PortList: TypeAlias = list["capo_m2.types.integer.Integer"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PortList:
+def _deserialize_json(data: list) -> PortList:
     return [item for item in data if item is not None]

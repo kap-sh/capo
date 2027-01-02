@@ -25,26 +25,26 @@ class SloFilterCriteria(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SloFilterCriteria) -> dict:
+def _serialize_cbor(value: SloFilterCriteria) -> dict:
     out: dict = {}
     if "name_prefix" in value:
         out["namePrefix"] = value["name_prefix"]
     if "names" in value:
         import capo_cloudwatchomni.types.slo_name_filter_list
 
-        out["names"] = capo_cloudwatchomni.types.slo_name_filter_list.serialize_cbor(
+        out["names"] = capo_cloudwatchomni.types.slo_name_filter_list._serialize_cbor(
             value["names"]
         )
     if "ids" in value:
         import capo_cloudwatchomni.types.slo_id_filter_list
 
-        out["ids"] = capo_cloudwatchomni.types.slo_id_filter_list.serialize_cbor(
+        out["ids"] = capo_cloudwatchomni.types.slo_id_filter_list._serialize_cbor(
             value["ids"]
         )
     if "state_value" in value:
         import capo_cloudwatchomni.types.slo_state_list
 
-        out["stateValue"] = capo_cloudwatchomni.types.slo_state_list.serialize_cbor(
+        out["stateValue"] = capo_cloudwatchomni.types.slo_state_list._serialize_cbor(
             value["state_value"]
         )
     return out

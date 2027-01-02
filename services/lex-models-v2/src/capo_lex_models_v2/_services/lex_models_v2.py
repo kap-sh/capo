@@ -468,7 +468,7 @@ class LexModelsV2Client:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[LexModelsV2ClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -545,7 +545,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchCreateCustomVocabularyItem")
         )
         input_: capo_lex_models_v2.types.batch_create_custom_vocabulary_item_request.BatchCreateCustomVocabularyItemRequest = {
@@ -603,7 +603,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteCustomVocabularyItem")
         )
         input_: capo_lex_models_v2.types.batch_delete_custom_vocabulary_item_request.BatchDeleteCustomVocabularyItemRequest = {
@@ -661,7 +661,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchUpdateCustomVocabularyItem")
         )
         input_: capo_lex_models_v2.types.batch_update_custom_vocabulary_item_request.BatchUpdateCustomVocabularyItemRequest = {
@@ -718,7 +718,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BuildBotLocale")
         )
         input_: capo_lex_models_v2.types.build_bot_locale_request.BuildBotLocaleRequest = {
@@ -792,7 +792,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBot")
         )
         input_: capo_lex_models_v2.types.create_bot_request.CreateBotRequest = {
@@ -880,7 +880,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBotAlias")
         )
         input_: capo_lex_models_v2.types.create_bot_alias_request.CreateBotAliasRequest = {
@@ -980,7 +980,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBotLocale")
         )
         input_: capo_lex_models_v2.types.create_bot_locale_request.CreateBotLocaleRequest = {
@@ -1053,7 +1053,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBotReplica")
         )
         input_: capo_lex_models_v2.types.create_bot_replica_request.CreateBotReplicaRequest = {
@@ -1112,7 +1112,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBotVersion")
         )
         input_: capo_lex_models_v2.types.create_bot_version_request.CreateBotVersionRequest = {
@@ -1176,11 +1176,11 @@ class LexModelsV2Client:
         ) -> dict[str, Any]:
             import capo_lex_models_v2.types.create_export_request
 
-            return capo_lex_models_v2.types.create_export_request.redact_sensitive(
+            return capo_lex_models_v2.types.create_export_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateExport", redact_input=_redact_input),
         )
@@ -1296,7 +1296,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIntent")
         )
         input_: capo_lex_models_v2.types.create_intent_request.CreateIntentRequest = {
@@ -1381,7 +1381,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateResourcePolicy")
         )
         input_: capo_lex_models_v2.types.create_resource_policy_request.CreateResourcePolicyRequest = {
@@ -1449,7 +1449,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateResourcePolicyStatement")
         )
         input_: capo_lex_models_v2.types.create_resource_policy_statement_request.CreateResourcePolicyStatementRequest = {
@@ -1537,7 +1537,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSlot")
         )
         input_: capo_lex_models_v2.types.create_slot_request.CreateSlotRequest = {
@@ -1632,7 +1632,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSlotType")
         )
         input_: capo_lex_models_v2.types.create_slot_type_request.CreateSlotTypeRequest = {
@@ -1699,7 +1699,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTestSetDiscrepancyReport")
         )
         input_: capo_lex_models_v2.types.create_test_set_discrepancy_report_request.CreateTestSetDiscrepancyReportRequest = {
@@ -1743,7 +1743,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUploadUrl")
         )
         input_: capo_lex_models_v2.types.create_upload_url_request.CreateUploadUrlRequest = {}
@@ -1795,7 +1795,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBot")
         )
         input_: capo_lex_models_v2.types.delete_bot_request.DeleteBotRequest = {
@@ -1853,7 +1853,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBotAlias")
         )
         input_: capo_lex_models_v2.types.delete_bot_alias_request.DeleteBotAliasRequest = {
@@ -1906,7 +1906,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBotAnalyzerRecommendation")
         )
         input_: capo_lex_models_v2.types.delete_bot_analyzer_recommendation_request.DeleteBotAnalyzerRecommendationRequest = {
@@ -1961,7 +1961,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBotLocale")
         )
         input_: capo_lex_models_v2.types.delete_bot_locale_request.DeleteBotLocaleRequest = {
@@ -2017,7 +2017,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBotReplica")
         )
         input_: capo_lex_models_v2.types.delete_bot_replica_request.DeleteBotReplicaRequest = {
@@ -2076,7 +2076,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBotVersion")
         )
         input_: capo_lex_models_v2.types.delete_bot_version_request.DeleteBotVersionRequest = {
@@ -2133,7 +2133,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCustomVocabulary")
         )
         input_: capo_lex_models_v2.types.delete_custom_vocabulary_request.DeleteCustomVocabularyRequest = {
@@ -2184,7 +2184,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteExport")
         )
         input_: capo_lex_models_v2.types.delete_export_request.DeleteExportRequest = {
@@ -2233,7 +2233,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteImport")
         )
         input_: capo_lex_models_v2.types.delete_import_request.DeleteImportRequest = {
@@ -2287,7 +2287,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIntent")
         )
         input_: capo_lex_models_v2.types.delete_intent_request.DeleteIntentRequest = {
@@ -2342,7 +2342,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_lex_models_v2.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {
@@ -2398,7 +2398,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicyStatement")
         )
         input_: capo_lex_models_v2.types.delete_resource_policy_statement_request.DeleteResourcePolicyStatementRequest = {
@@ -2457,7 +2457,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSlot")
         )
         input_: capo_lex_models_v2.types.delete_slot_request.DeleteSlotRequest = {
@@ -2519,7 +2519,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSlotType")
         )
         input_: capo_lex_models_v2.types.delete_slot_type_request.DeleteSlotTypeRequest = {
@@ -2572,7 +2572,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTestSet")
         )
         input_: capo_lex_models_v2.types.delete_test_set_request.DeleteTestSetRequest = {
@@ -2623,7 +2623,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUtterances")
         )
         input_: capo_lex_models_v2.types.delete_utterances_request.DeleteUtterancesRequest = {
@@ -2676,7 +2676,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBot")
         )
         input_: capo_lex_models_v2.types.describe_bot_request.DescribeBotRequest = {
@@ -2795,7 +2795,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBotAlias")
         )
         input_: capo_lex_models_v2.types.describe_bot_alias_request.DescribeBotAliasRequest = {
@@ -2919,7 +2919,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBotAnalyzerRecommendation")
         )
         input_: capo_lex_models_v2.types.describe_bot_analyzer_recommendation_request.DescribeBotAnalyzerRecommendationRequest = {
@@ -3003,7 +3003,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBotLocale")
         )
         input_: capo_lex_models_v2.types.describe_bot_locale_request.DescribeBotLocaleRequest = {
@@ -3312,11 +3312,11 @@ class LexModelsV2Client:
         ) -> dict[str, Any]:
             import capo_lex_models_v2.types.describe_bot_recommendation_response
 
-            return capo_lex_models_v2.types.describe_bot_recommendation_response.redact_sensitive(
+            return capo_lex_models_v2.types.describe_bot_recommendation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeBotRecommendation", redact_output=_redact_output),
         )
@@ -3371,7 +3371,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBotReplica")
         )
         input_: capo_lex_models_v2.types.describe_bot_replica_request.DescribeBotReplicaRequest = {
@@ -3426,7 +3426,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBotResourceGeneration")
         )
         input_: capo_lex_models_v2.types.describe_bot_resource_generation_request.DescribeBotResourceGenerationRequest = {
@@ -3480,7 +3480,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBotVersion")
         )
         input_: capo_lex_models_v2.types.describe_bot_version_request.DescribeBotVersionRequest = {
@@ -3599,7 +3599,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCustomVocabularyMetadata")
         )
         input_: capo_lex_models_v2.types.describe_custom_vocabulary_metadata_request.DescribeCustomVocabularyMetadataRequest = {
@@ -3649,7 +3649,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeExport")
         )
         input_: capo_lex_models_v2.types.describe_export_request.DescribeExportRequest = {
@@ -3756,7 +3756,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeImport")
         )
         input_: capo_lex_models_v2.types.describe_import_request.DescribeImportRequest = {
@@ -3870,7 +3870,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIntent")
         )
         input_: capo_lex_models_v2.types.describe_intent_request.DescribeIntentRequest = {
@@ -3920,7 +3920,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeResourcePolicy")
         )
         input_: capo_lex_models_v2.types.describe_resource_policy_request.DescribeResourcePolicyRequest = {
@@ -3977,7 +3977,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSlot")
         )
         input_: capo_lex_models_v2.types.describe_slot_request.DescribeSlotRequest = {
@@ -4038,7 +4038,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSlotType")
         )
         input_: capo_lex_models_v2.types.describe_slot_type_request.DescribeSlotTypeRequest = {
@@ -4090,7 +4090,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTestExecution")
         )
         input_: capo_lex_models_v2.types.describe_test_execution_request.DescribeTestExecutionRequest = {
@@ -4139,7 +4139,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTestSet")
         )
         input_: capo_lex_models_v2.types.describe_test_set_request.DescribeTestSetRequest = {
@@ -4188,7 +4188,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTestSetDiscrepancyReport")
         )
         input_: capo_lex_models_v2.types.describe_test_set_discrepancy_report_request.DescribeTestSetDiscrepancyReportRequest = {
@@ -4237,7 +4237,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTestSetGeneration")
         )
         input_: capo_lex_models_v2.types.describe_test_set_generation_request.DescribeTestSetGenerationRequest = {
@@ -4294,7 +4294,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GenerateBotElement")
         )
         input_: capo_lex_models_v2.types.generate_bot_element_request.GenerateBotElementRequest = {
@@ -4346,7 +4346,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTestExecutionArtifactsUrl")
         )
         input_: capo_lex_models_v2.types.get_test_execution_artifacts_url_request.GetTestExecutionArtifactsUrlRequest = {
@@ -4416,7 +4416,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAggregatedUtterances")
         )
         input_: capo_lex_models_v2.types.list_aggregated_utterances_request.ListAggregatedUtterancesRequest = {
@@ -4522,7 +4522,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBotAliases")
         )
         input_: capo_lex_models_v2.types.list_bot_aliases_request.ListBotAliasesRequest = {
@@ -4602,7 +4602,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBotAliasReplicas")
         )
         input_: capo_lex_models_v2.types.list_bot_alias_replicas_request.ListBotAliasReplicasRequest = {
@@ -4689,7 +4689,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBotAnalyzerHistory")
         )
         input_: capo_lex_models_v2.types.list_bot_analyzer_history_request.ListBotAnalyzerHistoryRequest = {
@@ -4789,7 +4789,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBotLocales")
         )
         input_: capo_lex_models_v2.types.list_bot_locales_request.ListBotLocalesRequest = {
@@ -4886,7 +4886,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBotRecommendations")
         )
         input_: capo_lex_models_v2.types.list_bot_recommendations_request.ListBotRecommendationsRequest = {
@@ -4966,7 +4966,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBotReplicas")
         )
         input_: capo_lex_models_v2.types.list_bot_replicas_request.ListBotReplicasRequest = {
@@ -5026,7 +5026,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBotResourceGenerations")
         )
         input_: capo_lex_models_v2.types.list_bot_resource_generations_request.ListBotResourceGenerationsRequest = {
@@ -5118,7 +5118,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBots")
         )
         input_: capo_lex_models_v2.types.list_bots_request.ListBotsRequest = {}
@@ -5206,7 +5206,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBotVersionReplicas")
         )
         input_: capo_lex_models_v2.types.list_bot_version_replicas_request.ListBotVersionReplicasRequest = {
@@ -5297,7 +5297,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBotVersions")
         )
         input_: capo_lex_models_v2.types.list_bot_versions_request.ListBotVersionsRequest = {
@@ -5387,7 +5387,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBuiltInIntents")
         )
         input_: capo_lex_models_v2.types.list_built_in_intents_request.ListBuiltInIntentsRequest = {
@@ -5479,7 +5479,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBuiltInSlotTypes")
         )
         input_: capo_lex_models_v2.types.list_built_in_slot_types_request.ListBuiltInSlotTypesRequest = {
@@ -5570,7 +5570,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCustomVocabularyItems")
         )
         input_: capo_lex_models_v2.types.list_custom_vocabulary_items_request.ListCustomVocabularyItemsRequest = {
@@ -5665,7 +5665,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExports")
         )
         input_: capo_lex_models_v2.types.list_exports_request.ListExportsRequest = {}
@@ -5776,7 +5776,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListImports")
         )
         input_: capo_lex_models_v2.types.list_imports_request.ListImportsRequest = {}
@@ -5895,7 +5895,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIntentMetrics")
         )
         input_: capo_lex_models_v2.types.list_intent_metrics_request.ListIntentMetricsRequest = {
@@ -6007,7 +6007,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIntentPaths")
         )
         input_: capo_lex_models_v2.types.list_intent_paths_request.ListIntentPathsRequest = {
@@ -6076,7 +6076,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIntents")
         )
         input_: capo_lex_models_v2.types.list_intents_request.ListIntentsRequest = {
@@ -6191,7 +6191,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIntentStageMetrics")
         )
         input_: capo_lex_models_v2.types.list_intent_stage_metrics_request.ListIntentStageMetricsRequest = {
@@ -6303,7 +6303,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecommendedIntents")
         )
         input_: capo_lex_models_v2.types.list_recommended_intents_request.ListRecommendedIntentsRequest = {
@@ -6403,7 +6403,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSessionAnalyticsData")
         )
         input_: capo_lex_models_v2.types.list_session_analytics_data_request.ListSessionAnalyticsDataRequest = {
@@ -6518,7 +6518,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSessionMetrics")
         )
         input_: capo_lex_models_v2.types.list_session_metrics_request.ListSessionMetricsRequest = {
@@ -6633,7 +6633,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSlots")
         )
         input_: capo_lex_models_v2.types.list_slots_request.ListSlotsRequest = {
@@ -6740,7 +6740,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSlotTypes")
         )
         input_: capo_lex_models_v2.types.list_slot_types_request.ListSlotTypesRequest = {
@@ -6832,7 +6832,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_lex_models_v2.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -6887,7 +6887,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTestExecutionResultItems")
         )
         input_: capo_lex_models_v2.types.list_test_execution_result_items_request.ListTestExecutionResultItemsRequest = {
@@ -6970,7 +6970,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTestExecutions")
         )
         input_: capo_lex_models_v2.types.list_test_executions_request.ListTestExecutionsRequest = {}
@@ -7051,7 +7051,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTestSetRecords")
         )
         input_: capo_lex_models_v2.types.list_test_set_records_request.ListTestSetRecordsRequest = {
@@ -7131,7 +7131,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTestSets")
         )
         input_: capo_lex_models_v2.types.list_test_sets_request.ListTestSetsRequest = {}
@@ -7224,7 +7224,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUtteranceAnalyticsData")
         )
         input_: capo_lex_models_v2.types.list_utterance_analytics_data_request.ListUtteranceAnalyticsDataRequest = {
@@ -7343,7 +7343,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUtteranceMetrics")
         )
         input_: capo_lex_models_v2.types.list_utterance_metrics_request.ListUtteranceMetricsRequest = {
@@ -7467,7 +7467,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchAssociatedTranscripts")
         )
         input_: capo_lex_models_v2.types.search_associated_transcripts_request.SearchAssociatedTranscriptsRequest = {
@@ -7536,7 +7536,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartBotAnalyzer")
         )
         input_: capo_lex_models_v2.types.start_bot_analyzer_request.StartBotAnalyzerRequest = {
@@ -7607,7 +7607,7 @@ class LexModelsV2Client:
         ) -> dict[str, Any]:
             import capo_lex_models_v2.types.start_bot_recommendation_request
 
-            return capo_lex_models_v2.types.start_bot_recommendation_request.redact_sensitive(
+            return capo_lex_models_v2.types.start_bot_recommendation_request._redact_sensitive(
                 input_
             )
 
@@ -7616,11 +7616,11 @@ class LexModelsV2Client:
         ) -> dict[str, Any]:
             import capo_lex_models_v2.types.start_bot_recommendation_response
 
-            return capo_lex_models_v2.types.start_bot_recommendation_response.redact_sensitive(
+            return capo_lex_models_v2.types.start_bot_recommendation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartBotRecommendation",
@@ -7686,7 +7686,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartBotResourceGeneration")
         )
         input_: capo_lex_models_v2.types.start_bot_resource_generation_request.StartBotResourceGenerationRequest = {
@@ -7752,11 +7752,11 @@ class LexModelsV2Client:
         ) -> dict[str, Any]:
             import capo_lex_models_v2.types.start_import_request
 
-            return capo_lex_models_v2.types.start_import_request.redact_sensitive(
+            return capo_lex_models_v2.types.start_import_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartImport", redact_input=_redact_input),
         )
@@ -7819,7 +7819,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartTestExecution")
         )
         input_: capo_lex_models_v2.types.start_test_execution_request.StartTestExecutionRequest = {
@@ -7885,7 +7885,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartTestSetGeneration")
         )
         input_: capo_lex_models_v2.types.start_test_set_generation_request.StartTestSetGenerationRequest = {
@@ -7942,7 +7942,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopBotAnalyzer")
         )
         input_: capo_lex_models_v2.types.stop_bot_analyzer_request.StopBotAnalyzerRequest = {
@@ -8000,7 +8000,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopBotRecommendation")
         )
         input_: capo_lex_models_v2.types.stop_bot_recommendation_request.StopBotRecommendationRequest = {
@@ -8053,7 +8053,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_lex_models_v2.types.tag_resource_request.TagResourceRequest = {
@@ -8104,7 +8104,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_lex_models_v2.types.untag_resource_request.UntagResourceRequest = {
@@ -8175,7 +8175,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBot")
         )
         input_: capo_lex_models_v2.types.update_bot_request.UpdateBotRequest = {
@@ -8258,7 +8258,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBotAlias")
         )
         input_: capo_lex_models_v2.types.update_bot_alias_request.UpdateBotAliasRequest = {
@@ -8358,7 +8358,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBotLocale")
         )
         input_: capo_lex_models_v2.types.update_bot_locale_request.UpdateBotLocaleRequest = {
@@ -8441,7 +8441,7 @@ class LexModelsV2Client:
         ) -> dict[str, Any]:
             import capo_lex_models_v2.types.update_bot_recommendation_request
 
-            return capo_lex_models_v2.types.update_bot_recommendation_request.redact_sensitive(
+            return capo_lex_models_v2.types.update_bot_recommendation_request._redact_sensitive(
                 input_
             )
 
@@ -8450,11 +8450,11 @@ class LexModelsV2Client:
         ) -> dict[str, Any]:
             import capo_lex_models_v2.types.update_bot_recommendation_response
 
-            return capo_lex_models_v2.types.update_bot_recommendation_response.redact_sensitive(
+            return capo_lex_models_v2.types.update_bot_recommendation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateBotRecommendation",
@@ -8522,11 +8522,11 @@ class LexModelsV2Client:
         ) -> dict[str, Any]:
             import capo_lex_models_v2.types.update_export_request
 
-            return capo_lex_models_v2.types.update_export_request.redact_sensitive(
+            return capo_lex_models_v2.types.update_export_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateExport", redact_input=_redact_input),
         )
@@ -8647,7 +8647,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIntent")
         )
         input_: capo_lex_models_v2.types.update_intent_request.UpdateIntentRequest = {
@@ -8739,7 +8739,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateResourcePolicy")
         )
         input_: capo_lex_models_v2.types.update_resource_policy_request.UpdateResourcePolicyRequest = {
@@ -8824,7 +8824,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSlot")
         )
         input_: capo_lex_models_v2.types.update_slot_request.UpdateSlotRequest = {
@@ -8921,7 +8921,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSlotType")
         )
         input_: capo_lex_models_v2.types.update_slot_type_request.UpdateSlotTypeRequest = {
@@ -8993,7 +8993,7 @@ class LexModelsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTestSet")
         )
         input_: capo_lex_models_v2.types.update_test_set_request.UpdateTestSetRequest = {

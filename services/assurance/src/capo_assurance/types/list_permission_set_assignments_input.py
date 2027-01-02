@@ -20,7 +20,7 @@ class ListPermissionSetAssignmentsInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListPermissionSetAssignmentsInput) -> dict:
+def _serialize_cbor(value: ListPermissionSetAssignmentsInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     if "max_results" in value:

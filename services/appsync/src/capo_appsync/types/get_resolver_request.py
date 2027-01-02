@@ -19,6 +19,6 @@ class GetResolverRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResolverRequest) -> dict:
+def _serialize_json(value: GetResolverRequest) -> dict:
     out: dict = {}
     return out

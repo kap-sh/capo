@@ -14,14 +14,14 @@ class QueryRecommendationTriggerData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QueryRecommendationTriggerData:
+def _deserialize_json(data: dict) -> QueryRecommendationTriggerData:
     out: QueryRecommendationTriggerData = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:
         out["text"] = data["text"]
     return out
 
 
-def redact_sensitive(value: QueryRecommendationTriggerData) -> dict[str, Any]:
+def _redact_sensitive(value: QueryRecommendationTriggerData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"

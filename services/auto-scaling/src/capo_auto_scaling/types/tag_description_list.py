@@ -13,19 +13,19 @@ TagDescriptionList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TagDescriptionList:
+def _deserialize_query(el: Element) -> TagDescriptionList:
     import capo_auto_scaling.types.tag_description
 
     out: TagDescriptionList = []
     for child in el.findall("member"):
-        out.append(capo_auto_scaling.types.tag_description.deserialize_query(child))
+        out.append(capo_auto_scaling.types.tag_description._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> TagDescriptionList:
+def _deserialize_query_flat(parent: Element, tag: str) -> TagDescriptionList:
     import capo_auto_scaling.types.tag_description
 
     out: TagDescriptionList = []
     for child in parent.findall(tag):
-        out.append(capo_auto_scaling.types.tag_description.deserialize_query(child))
+        out.append(capo_auto_scaling.types.tag_description._deserialize_query(child))
     return out

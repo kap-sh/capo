@@ -17,13 +17,13 @@ class ListKeysOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListKeysOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListKeysOutput:
     out: ListKeysOutput = {}  # type: ignore[typeddict-item]
     if data.get("Keys") is not None:
         import capo_payment_cryptography.types.key_summary_list
 
         out["keys"] = (
-            capo_payment_cryptography.types.key_summary_list.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.key_summary_list._deserialize_aws_json_1_0(
                 data["Keys"]
             )
         )

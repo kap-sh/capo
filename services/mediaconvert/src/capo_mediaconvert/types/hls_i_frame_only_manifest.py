@@ -11,9 +11,9 @@ HlsIFrameOnlyManifest: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsIFrameOnlyManifest) -> str:
+def _serialize_json(value: HlsIFrameOnlyManifest) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsIFrameOnlyManifest:
+def _deserialize_json(data: str) -> HlsIFrameOnlyManifest:
     return cast(HlsIFrameOnlyManifest, data)

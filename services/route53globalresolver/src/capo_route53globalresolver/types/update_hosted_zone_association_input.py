@@ -19,7 +19,7 @@ class UpdateHostedZoneAssociationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateHostedZoneAssociationInput) -> dict:
+def _serialize_json(value: UpdateHostedZoneAssociationInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]

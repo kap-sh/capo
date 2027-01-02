@@ -20,7 +20,7 @@ class ExportSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ExportSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ExportSummary:
     out: ExportSummary = {}  # type: ignore[typeddict-item]
     if data.get("ExportArn") is not None:
         out["export_arn"] = data["ExportArn"]
@@ -28,14 +28,14 @@ def deserialize_aws_json_1_0(data: dict) -> ExportSummary:
         import capo_dynamodb.types.export_status
 
         out["export_status"] = (
-            capo_dynamodb.types.export_status.deserialize_aws_json_1_0(
+            capo_dynamodb.types.export_status._deserialize_aws_json_1_0(
                 data["ExportStatus"]
             )
         )
     if data.get("ExportType") is not None:
         import capo_dynamodb.types.export_type
 
-        out["export_type"] = capo_dynamodb.types.export_type.deserialize_aws_json_1_0(
+        out["export_type"] = capo_dynamodb.types.export_type._deserialize_aws_json_1_0(
             data["ExportType"]
         )
     return out

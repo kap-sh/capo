@@ -11,7 +11,7 @@ AdvancedPromptOptimizationJobSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AdvancedPromptOptimizationJobSummaries:
+def _deserialize_json(data: list) -> AdvancedPromptOptimizationJobSummaries:
     import capo_bedrock.types.advanced_prompt_optimization_job_summary
 
     out: AdvancedPromptOptimizationJobSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AdvancedPromptOptimizationJobSummaries:
         if item is None:
             continue
         out.append(
-            capo_bedrock.types.advanced_prompt_optimization_job_summary.deserialize_json(
+            capo_bedrock.types.advanced_prompt_optimization_job_summary._deserialize_json(
                 item
             )
         )

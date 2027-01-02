@@ -33,14 +33,14 @@ class StartScanJobInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartScanJobInput) -> dict:
+def _serialize_json(value: StartScanJobInput) -> dict:
     out: dict = {}
     out["BackupVaultName"] = value["backup_vault_name"]
     if "continuous_scan_end_time" in value:
         import capo_backup.types._prelude.timestamp
 
         out["ContinuousScanEndTime"] = (
-            capo_backup.types._prelude.timestamp.serialize_json(
+            capo_backup.types._prelude.timestamp._serialize_json(
                 value["continuous_scan_end_time"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: StartScanJobInput) -> dict:
         out["IdempotencyToken"] = value["idempotency_token"]
     import capo_backup.types.malware_scanner
 
-    out["MalwareScanner"] = capo_backup.types.malware_scanner.serialize_json(
+    out["MalwareScanner"] = capo_backup.types.malware_scanner._serialize_json(
         value["malware_scanner"]
     )
     out["RecoveryPointArn"] = value["recovery_point_arn"]
@@ -57,6 +57,6 @@ def serialize_json(value: StartScanJobInput) -> dict:
         out["ScanBaseRecoveryPointArn"] = value["scan_base_recovery_point_arn"]
     import capo_backup.types.scan_mode
 
-    out["ScanMode"] = capo_backup.types.scan_mode.serialize_json(value["scan_mode"])
+    out["ScanMode"] = capo_backup.types.scan_mode._serialize_json(value["scan_mode"])
     out["ScannerRoleArn"] = value["scanner_role_arn"]
     return out

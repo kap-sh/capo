@@ -16,7 +16,7 @@ class CollectorDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CollectorDetails:
+def _deserialize_json(data: dict) -> CollectorDetails:
     out: CollectorDetails = {}  # type: ignore[typeddict-item]
     if data.get("collectorDataAccessRoleArn") is not None:
         out["collector_data_access_role_arn"] = data["collectorDataAccessRoleArn"]

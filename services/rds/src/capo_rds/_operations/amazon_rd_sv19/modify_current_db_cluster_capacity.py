@@ -36,15 +36,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBClusterNotFoundFault":
-            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBClusterCapacityFault":
-            raise capo_rds.errors.invalid_db_cluster_capacity_fault.InvalidDBClusterCapacityFault.from_query(
+            raise capo_rds.errors.invalid_db_cluster_capacity_fault.InvalidDBClusterCapacityFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBClusterStateFault":
-            raise capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault.from_query(
+            raise capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -57,7 +57,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("ModifyCurrentDBClusterCapacityResult")
     out: capo_rds.types.db_cluster_capacity_info.DBClusterCapacityInfo = (
-        capo_rds.types.db_cluster_capacity_info.deserialize_query(
+        capo_rds.types.db_cluster_capacity_info._deserialize_query(
             result if result is not None else root
         )
     )
@@ -70,7 +70,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("ModifyCurrentDBClusterCapacityResult")
     out: capo_rds.types.db_cluster_capacity_info.DBClusterCapacityInfo = (
-        capo_rds.types.db_cluster_capacity_info.deserialize_query(
+        capo_rds.types.db_cluster_capacity_info._deserialize_query(
             result if result is not None else root
         )
     )
@@ -123,7 +123,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ModifyCurrentDBClusterCapacity"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.modify_current_db_cluster_capacity_message.serialize_query(
+    capo_rds.types.modify_current_db_cluster_capacity_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

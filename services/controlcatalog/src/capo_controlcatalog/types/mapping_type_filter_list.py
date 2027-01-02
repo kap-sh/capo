@@ -11,10 +11,10 @@ MappingTypeFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MappingTypeFilterList) -> list:
+def _serialize_json(value: MappingTypeFilterList) -> list:
     import capo_controlcatalog.types.mapping_type
 
     out: list = []
     for item in value:
-        out.append(capo_controlcatalog.types.mapping_type.serialize_json(item))
+        out.append(capo_controlcatalog.types.mapping_type._serialize_json(item))
     return out

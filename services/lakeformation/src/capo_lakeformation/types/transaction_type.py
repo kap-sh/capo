@@ -9,5 +9,5 @@ TransactionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransactionType) -> str:
+def _serialize_json(value: TransactionType) -> str:
     return value

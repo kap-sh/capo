@@ -19,13 +19,13 @@ class RuleGroupSourceCustomActionsDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleGroupSourceCustomActionsDetails) -> dict:
+def _serialize_json(value: RuleGroupSourceCustomActionsDetails) -> dict:
     out: dict = {}
     if "action_definition" in value:
         import capo_securityhub.types.stateless_custom_action_definition
 
         out["ActionDefinition"] = (
-            capo_securityhub.types.stateless_custom_action_definition.serialize_json(
+            capo_securityhub.types.stateless_custom_action_definition._serialize_json(
                 value["action_definition"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: RuleGroupSourceCustomActionsDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RuleGroupSourceCustomActionsDetails:
+def _deserialize_json(data: dict) -> RuleGroupSourceCustomActionsDetails:
     out: RuleGroupSourceCustomActionsDetails = {}  # type: ignore[typeddict-item]
     if data.get("ActionDefinition") is not None:
         import capo_securityhub.types.stateless_custom_action_definition
 
         out["action_definition"] = (
-            capo_securityhub.types.stateless_custom_action_definition.deserialize_json(
+            capo_securityhub.types.stateless_custom_action_definition._deserialize_json(
                 data["ActionDefinition"]
             )
         )

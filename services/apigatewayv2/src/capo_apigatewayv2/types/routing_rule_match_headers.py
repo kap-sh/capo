@@ -16,26 +16,26 @@ class RoutingRuleMatchHeaders(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutingRuleMatchHeaders) -> dict:
+def _serialize_json(value: RoutingRuleMatchHeaders) -> dict:
     out: dict = {}
     if "any_of" in value:
         import capo_apigatewayv2.types.__list_of_routing_rule_match_header_value
 
         out["anyOf"] = (
-            capo_apigatewayv2.types.__list_of_routing_rule_match_header_value.serialize_json(
+            capo_apigatewayv2.types.__list_of_routing_rule_match_header_value._serialize_json(
                 value["any_of"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RoutingRuleMatchHeaders:
+def _deserialize_json(data: dict) -> RoutingRuleMatchHeaders:
     out: RoutingRuleMatchHeaders = {}  # type: ignore[typeddict-item]
     if data.get("anyOf") is not None:
         import capo_apigatewayv2.types.__list_of_routing_rule_match_header_value
 
         out["any_of"] = (
-            capo_apigatewayv2.types.__list_of_routing_rule_match_header_value.deserialize_json(
+            capo_apigatewayv2.types.__list_of_routing_rule_match_header_value._deserialize_json(
                 data["anyOf"]
             )
         )

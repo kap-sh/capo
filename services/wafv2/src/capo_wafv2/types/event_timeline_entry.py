@@ -23,12 +23,12 @@ class EventTimelineEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EventTimelineEntry:
+def _deserialize_aws_json_1_1(data: dict) -> EventTimelineEntry:
     out: EventTimelineEntry = {}  # type: ignore[typeddict-item]
     if data.get("ChangeTime") is not None:
         import capo_wafv2.types.timestamp
 
-        out["change_time"] = capo_wafv2.types.timestamp.deserialize_aws_json_1_1(
+        out["change_time"] = capo_wafv2.types.timestamp._deserialize_aws_json_1_1(
             data["ChangeTime"]
         )
     if data.get("Label") is not None:
@@ -36,14 +36,14 @@ def deserialize_aws_json_1_1(data: dict) -> EventTimelineEntry:
     if data.get("Confidence") is not None:
         import capo_wafv2.types.confidence
 
-        out["confidence"] = capo_wafv2.types.confidence.deserialize_aws_json_1_1(
+        out["confidence"] = capo_wafv2.types.confidence._deserialize_aws_json_1_1(
             data["Confidence"]
         )
     if data.get("ApiPatterns") is not None:
         import capo_wafv2.types.api_pattern_list
 
         out["api_patterns"] = (
-            capo_wafv2.types.api_pattern_list.deserialize_aws_json_1_1(
+            capo_wafv2.types.api_pattern_list._deserialize_aws_json_1_1(
                 data["ApiPatterns"]
             )
         )

@@ -75,7 +75,7 @@ class ClusterRestrictedInstanceGroupDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ClusterRestrictedInstanceGroupDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterRestrictedInstanceGroupDetails:
     out: ClusterRestrictedInstanceGroupDetails = {}  # type: ignore[typeddict-item]
     if data.get("CurrentCount") is not None:
         out["current_count"] = data["CurrentCount"]
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterRestrictedInstanceGroupDetail
         import capo_sagemaker.types.cluster_instance_type
 
         out["instance_type"] = (
-            capo_sagemaker.types.cluster_instance_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_instance_type._deserialize_aws_json_1_1(
                 data["InstanceType"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterRestrictedInstanceGroupDetail
         import capo_sagemaker.types.cluster_instance_storage_configs
 
         out["instance_storage_configs"] = (
-            capo_sagemaker.types.cluster_instance_storage_configs.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_instance_storage_configs._deserialize_aws_json_1_1(
                 data["InstanceStorageConfigs"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterRestrictedInstanceGroupDetail
         import capo_sagemaker.types.on_start_deep_health_checks
 
         out["on_start_deep_health_checks"] = (
-            capo_sagemaker.types.on_start_deep_health_checks.deserialize_aws_json_1_1(
+            capo_sagemaker.types.on_start_deep_health_checks._deserialize_aws_json_1_1(
                 data["OnStartDeepHealthChecks"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterRestrictedInstanceGroupDetail
         import capo_sagemaker.types.instance_group_status
 
         out["status"] = (
-            capo_sagemaker.types.instance_group_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.instance_group_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterRestrictedInstanceGroupDetail
         import capo_sagemaker.types.vpc_config
 
         out["override_vpc_config"] = (
-            capo_sagemaker.types.vpc_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.vpc_config._deserialize_aws_json_1_1(
                 data["OverrideVpcConfig"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterRestrictedInstanceGroupDetail
         import capo_sagemaker.types.scheduled_update_config
 
         out["scheduled_update_config"] = (
-            capo_sagemaker.types.scheduled_update_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.scheduled_update_config._deserialize_aws_json_1_1(
                 data["ScheduledUpdateConfig"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterRestrictedInstanceGroupDetail
         import capo_sagemaker.types.environment_config_details
 
         out["environment_config"] = (
-            capo_sagemaker.types.environment_config_details.deserialize_aws_json_1_1(
+            capo_sagemaker.types.environment_config_details._deserialize_aws_json_1_1(
                 data["EnvironmentConfig"]
             )
         )

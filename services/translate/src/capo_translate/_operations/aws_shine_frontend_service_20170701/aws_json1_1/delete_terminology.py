@@ -31,19 +31,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerException":
-            raise capo_translate.errors.internal_server_exception.InternalServerException.from_aws_json_1_1(
+            raise capo_translate.errors.internal_server_exception.InternalServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_translate.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_aws_json_1_1(
+            raise capo_translate.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_translate.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_translate.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_translate.errors.too_many_requests_exception.TooManyRequestsException.from_aws_json_1_1(
+            raise capo_translate.errors.too_many_requests_exception.TooManyRequestsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -95,7 +95,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSShineFrontendService_20170701.DeleteTerminology"
     body: bytes | None = json.dumps(
-        capo_translate.types.delete_terminology_request.serialize_aws_json_1_1(input_),
+        capo_translate.types.delete_terminology_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

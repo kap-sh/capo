@@ -28,7 +28,7 @@ class ListRequestedServiceQuotaChangeHistoryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: ListRequestedServiceQuotaChangeHistoryRequest,
 ) -> dict:
     out: dict = {}
@@ -37,8 +37,10 @@ def serialize_aws_json_1_1(
     if "status" in value:
         import capo_service_quotas.types.request_status
 
-        out["Status"] = capo_service_quotas.types.request_status.serialize_aws_json_1_1(
-            value["status"]
+        out["Status"] = (
+            capo_service_quotas.types.request_status._serialize_aws_json_1_1(
+                value["status"]
+            )
         )
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -48,7 +50,7 @@ def serialize_aws_json_1_1(
         import capo_service_quotas.types.applied_level_enum
 
         out["QuotaRequestedAtLevel"] = (
-            capo_service_quotas.types.applied_level_enum.serialize_aws_json_1_1(
+            capo_service_quotas.types.applied_level_enum._serialize_aws_json_1_1(
                 value["quota_requested_at_level"]
             )
         )

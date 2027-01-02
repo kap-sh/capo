@@ -22,7 +22,7 @@ class GatewaySummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GatewaySummary:
+def _deserialize_aws_json_1_1(data: dict) -> GatewaySummary:
     out: GatewaySummary = {}  # type: ignore[typeddict-item]
     if data.get("gatewayArn") is not None:
         out["gateway_arn"] = data["gatewayArn"]
@@ -31,13 +31,13 @@ def deserialize_aws_json_1_1(data: dict) -> GatewaySummary:
     if data.get("status") is not None:
         import capo_ecs.types.gateway_status
 
-        out["status"] = capo_ecs.types.gateway_status.deserialize_aws_json_1_1(
+        out["status"] = capo_ecs.types.gateway_status._deserialize_aws_json_1_1(
             data["status"]
         )
     if data.get("createdAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["created_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     return out

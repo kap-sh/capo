@@ -19,7 +19,7 @@ class ReadAuthorizationCodeGrantDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReadAuthorizationCodeGrantDetails:
+def _deserialize_json(data: dict) -> ReadAuthorizationCodeGrantDetails:
     out: ReadAuthorizationCodeGrantDetails = {}  # type: ignore[typeddict-item]
     if data.get("ClientId") is not None:
         out["client_id"] = data["ClientId"]

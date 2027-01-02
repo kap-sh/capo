@@ -21,12 +21,12 @@ MaintenanceSchedule: TypeAlias = MaintenanceScheduleWindowMember | UnknownUnionM
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MaintenanceSchedule:
+def _deserialize_json(data: dict) -> MaintenanceSchedule:
     if data.get("window") is not None:
         import capo_mediaconnect.types.window_maintenance_schedule
 
         return {
-            "Window": capo_mediaconnect.types.window_maintenance_schedule.deserialize_json(
+            "Window": capo_mediaconnect.types.window_maintenance_schedule._deserialize_json(
                 data["window"]
             )
         }

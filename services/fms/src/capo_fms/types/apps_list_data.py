@@ -33,7 +33,7 @@ class AppsListData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AppsListData) -> dict:
+def _serialize_aws_json_1_1(value: AppsListData) -> dict:
     out: dict = {}
     if "list_id" in value:
         out["ListId"] = value["list_id"]
@@ -43,32 +43,32 @@ def serialize_aws_json_1_1(value: AppsListData) -> dict:
     if "create_time" in value:
         import capo_fms.types.time_stamp
 
-        out["CreateTime"] = capo_fms.types.time_stamp.serialize_aws_json_1_1(
+        out["CreateTime"] = capo_fms.types.time_stamp._serialize_aws_json_1_1(
             value["create_time"]
         )
     if "last_update_time" in value:
         import capo_fms.types.time_stamp
 
-        out["LastUpdateTime"] = capo_fms.types.time_stamp.serialize_aws_json_1_1(
+        out["LastUpdateTime"] = capo_fms.types.time_stamp._serialize_aws_json_1_1(
             value["last_update_time"]
         )
     import capo_fms.types.apps_list
 
-    out["AppsList"] = capo_fms.types.apps_list.serialize_aws_json_1_1(
+    out["AppsList"] = capo_fms.types.apps_list._serialize_aws_json_1_1(
         value["apps_list"]
     )
     if "previous_apps_list" in value:
         import capo_fms.types.previous_apps_list
 
         out["PreviousAppsList"] = (
-            capo_fms.types.previous_apps_list.serialize_aws_json_1_1(
+            capo_fms.types.previous_apps_list._serialize_aws_json_1_1(
                 value["previous_apps_list"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AppsListData:
+def _deserialize_aws_json_1_1(data: dict) -> AppsListData:
     out: AppsListData = {}  # type: ignore[typeddict-item]
     if data.get("ListId") is not None:
         out["list_id"] = data["ListId"]
@@ -81,19 +81,19 @@ def deserialize_aws_json_1_1(data: dict) -> AppsListData:
     if data.get("CreateTime") is not None:
         import capo_fms.types.time_stamp
 
-        out["create_time"] = capo_fms.types.time_stamp.deserialize_aws_json_1_1(
+        out["create_time"] = capo_fms.types.time_stamp._deserialize_aws_json_1_1(
             data["CreateTime"]
         )
     if data.get("LastUpdateTime") is not None:
         import capo_fms.types.time_stamp
 
-        out["last_update_time"] = capo_fms.types.time_stamp.deserialize_aws_json_1_1(
+        out["last_update_time"] = capo_fms.types.time_stamp._deserialize_aws_json_1_1(
             data["LastUpdateTime"]
         )
     if data.get("AppsList") is not None:
         import capo_fms.types.apps_list
 
-        out["apps_list"] = capo_fms.types.apps_list.deserialize_aws_json_1_1(
+        out["apps_list"] = capo_fms.types.apps_list._deserialize_aws_json_1_1(
             data["AppsList"]
         )
     else:
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> AppsListData:
         import capo_fms.types.previous_apps_list
 
         out["previous_apps_list"] = (
-            capo_fms.types.previous_apps_list.deserialize_aws_json_1_1(
+            capo_fms.types.previous_apps_list._deserialize_aws_json_1_1(
                 data["PreviousAppsList"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_1(data: dict) -> AppsListData:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AppsListData) -> dict:
+def _serialize_cbor(value: AppsListData) -> dict:
     out: dict = {}
     if "list_id" in value:
         out["ListId"] = value["list_id"]
@@ -120,28 +120,28 @@ def serialize_cbor(value: AppsListData) -> dict:
     if "create_time" in value:
         import capo_fms.types.time_stamp
 
-        out["CreateTime"] = capo_fms.types.time_stamp.serialize_cbor(
+        out["CreateTime"] = capo_fms.types.time_stamp._serialize_cbor(
             value["create_time"]
         )
     if "last_update_time" in value:
         import capo_fms.types.time_stamp
 
-        out["LastUpdateTime"] = capo_fms.types.time_stamp.serialize_cbor(
+        out["LastUpdateTime"] = capo_fms.types.time_stamp._serialize_cbor(
             value["last_update_time"]
         )
     import capo_fms.types.apps_list
 
-    out["AppsList"] = capo_fms.types.apps_list.serialize_cbor(value["apps_list"])
+    out["AppsList"] = capo_fms.types.apps_list._serialize_cbor(value["apps_list"])
     if "previous_apps_list" in value:
         import capo_fms.types.previous_apps_list
 
-        out["PreviousAppsList"] = capo_fms.types.previous_apps_list.serialize_cbor(
+        out["PreviousAppsList"] = capo_fms.types.previous_apps_list._serialize_cbor(
             value["previous_apps_list"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> AppsListData:
+def _deserialize_cbor(data: dict) -> AppsListData:
     out: AppsListData = {}  # type: ignore[typeddict-item]
     if data.get("ListId") is not None:
         out["list_id"] = data["ListId"]
@@ -154,25 +154,25 @@ def deserialize_cbor(data: dict) -> AppsListData:
     if data.get("CreateTime") is not None:
         import capo_fms.types.time_stamp
 
-        out["create_time"] = capo_fms.types.time_stamp.deserialize_cbor(
+        out["create_time"] = capo_fms.types.time_stamp._deserialize_cbor(
             data["CreateTime"]
         )
     if data.get("LastUpdateTime") is not None:
         import capo_fms.types.time_stamp
 
-        out["last_update_time"] = capo_fms.types.time_stamp.deserialize_cbor(
+        out["last_update_time"] = capo_fms.types.time_stamp._deserialize_cbor(
             data["LastUpdateTime"]
         )
     if data.get("AppsList") is not None:
         import capo_fms.types.apps_list
 
-        out["apps_list"] = capo_fms.types.apps_list.deserialize_cbor(data["AppsList"])
+        out["apps_list"] = capo_fms.types.apps_list._deserialize_cbor(data["AppsList"])
     else:
         out["apps_list"] = []
     if data.get("PreviousAppsList") is not None:
         import capo_fms.types.previous_apps_list
 
-        out["previous_apps_list"] = capo_fms.types.previous_apps_list.deserialize_cbor(
+        out["previous_apps_list"] = capo_fms.types.previous_apps_list._deserialize_cbor(
             data["PreviousAppsList"]
         )
     return out

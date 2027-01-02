@@ -19,13 +19,13 @@ class ListHumanTaskUisResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListHumanTaskUisResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListHumanTaskUisResponse:
     out: ListHumanTaskUisResponse = {}  # type: ignore[typeddict-item]
     if data.get("HumanTaskUiSummaries") is not None:
         import capo_sagemaker.types.human_task_ui_summaries
 
         out["human_task_ui_summaries"] = (
-            capo_sagemaker.types.human_task_ui_summaries.deserialize_aws_json_1_1(
+            capo_sagemaker.types.human_task_ui_summaries._deserialize_aws_json_1_1(
                 data["HumanTaskUiSummaries"]
             )
         )

@@ -16,7 +16,7 @@ class GetResolverQueryLogConfigAssociationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetResolverQueryLogConfigAssociationRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetResolverQueryLogConfigAssociationRequest) -> dict:
     out: dict = {}
     out["ResolverQueryLogConfigAssociationId"] = value[
         "resolver_query_log_config_association_id"

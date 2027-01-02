@@ -14,13 +14,13 @@ class GeospatialHeatmapDataColor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialHeatmapDataColor) -> dict:
+def _serialize_json(value: GeospatialHeatmapDataColor) -> dict:
     out: dict = {}
     out["Color"] = value["color"]
     return out
 
 
-def deserialize_json(data: dict) -> GeospatialHeatmapDataColor:
+def _deserialize_json(data: dict) -> GeospatialHeatmapDataColor:
     out: GeospatialHeatmapDataColor = {}  # type: ignore[typeddict-item]
     if data.get("Color") is not None:
         out["color"] = data["Color"]

@@ -23,13 +23,15 @@ class StepFunctionsParameters(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StepFunctionsParameters) -> dict:
+def _serialize_cbor(value: StepFunctionsParameters) -> dict:
     out: dict = {}
     if "invocation_type" in value:
         import capo_eventbridgev2.types.invocation_type
 
-        out["InvocationType"] = capo_eventbridgev2.types.invocation_type.serialize_cbor(
-            value["invocation_type"]
+        out["InvocationType"] = (
+            capo_eventbridgev2.types.invocation_type._serialize_cbor(
+                value["invocation_type"]
+            )
         )
     if "name" in value:
         out["Name"] = value["name"]
@@ -40,13 +42,13 @@ def serialize_cbor(value: StepFunctionsParameters) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> StepFunctionsParameters:
+def _deserialize_cbor(data: dict) -> StepFunctionsParameters:
     out: StepFunctionsParameters = {}  # type: ignore[typeddict-item]
     if data.get("InvocationType") is not None:
         import capo_eventbridgev2.types.invocation_type
 
         out["invocation_type"] = (
-            capo_eventbridgev2.types.invocation_type.deserialize_cbor(
+            capo_eventbridgev2.types.invocation_type._deserialize_cbor(
                 data["InvocationType"]
             )
         )

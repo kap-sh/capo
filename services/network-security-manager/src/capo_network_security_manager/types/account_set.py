@@ -21,13 +21,13 @@ class AccountSet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountSet) -> dict:
+def _serialize_json(value: AccountSet) -> dict:
     out: dict = {}
     if "account_ids" in value:
         import capo_network_security_manager.types.account_list
 
         out["accountIds"] = (
-            capo_network_security_manager.types.account_list.serialize_json(
+            capo_network_security_manager.types.account_list._serialize_json(
                 value["account_ids"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: AccountSet) -> dict:
         import capo_network_security_manager.types.organizational_unit_list
 
         out["organizationalUnits"] = (
-            capo_network_security_manager.types.organizational_unit_list.serialize_json(
+            capo_network_security_manager.types.organizational_unit_list._serialize_json(
                 value["organizational_units"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AccountSet:
+def _deserialize_json(data: dict) -> AccountSet:
     out: AccountSet = {}  # type: ignore[typeddict-item]
     if data.get("accountIds") is not None:
         import capo_network_security_manager.types.account_list
 
         out["account_ids"] = (
-            capo_network_security_manager.types.account_list.deserialize_json(
+            capo_network_security_manager.types.account_list._deserialize_json(
                 data["accountIds"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> AccountSet:
         import capo_network_security_manager.types.organizational_unit_list
 
         out["organizational_units"] = (
-            capo_network_security_manager.types.organizational_unit_list.deserialize_json(
+            capo_network_security_manager.types.organizational_unit_list._deserialize_json(
                 data["organizationalUnits"]
             )
         )

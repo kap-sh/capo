@@ -16,12 +16,14 @@ class ArtifactConfigInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArtifactConfigInput) -> dict:
+def _serialize_json(value: ArtifactConfigInput) -> dict:
     out: dict = {}
     if "s3_encryption" in value:
         import capo_synthetics.types.s3_encryption_config
 
-        out["S3Encryption"] = capo_synthetics.types.s3_encryption_config.serialize_json(
-            value["s3_encryption"]
+        out["S3Encryption"] = (
+            capo_synthetics.types.s3_encryption_config._serialize_json(
+                value["s3_encryption"]
+            )
         )
     return out

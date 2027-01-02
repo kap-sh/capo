@@ -28,12 +28,12 @@ class CreateOAuth2TokenResponseBody(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateOAuth2TokenResponseBody:
+def _deserialize_json(data: dict) -> CreateOAuth2TokenResponseBody:
     out: CreateOAuth2TokenResponseBody = {}  # type: ignore[typeddict-item]
     if data.get("accessToken") is not None:
         import capo_signin.types.access_token
 
-        out["access_token"] = capo_signin.types.access_token.deserialize_json(
+        out["access_token"] = capo_signin.types.access_token._deserialize_json(
             data["accessToken"]
         )
     else:
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> CreateOAuth2TokenResponseBody:
     return out
 
 
-def redact_sensitive(value: CreateOAuth2TokenResponseBody) -> dict[str, Any]:
+def _redact_sensitive(value: CreateOAuth2TokenResponseBody) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:
         out["access_token"] = "*** Sensitive Data Redacted ***"

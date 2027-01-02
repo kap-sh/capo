@@ -14,26 +14,26 @@ class ObjectStorageExternalIdentityConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ObjectStorageExternalIdentityConfig) -> dict:
+def _serialize_aws_json_1_1(value: ObjectStorageExternalIdentityConfig) -> dict:
     out: dict = {}
     if "google_oidc" in value:
         import capo_datasync.types.google_oidc_config
 
         out["GoogleOidc"] = (
-            capo_datasync.types.google_oidc_config.serialize_aws_json_1_1(
+            capo_datasync.types.google_oidc_config._serialize_aws_json_1_1(
                 value["google_oidc"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ObjectStorageExternalIdentityConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ObjectStorageExternalIdentityConfig:
     out: ObjectStorageExternalIdentityConfig = {}  # type: ignore[typeddict-item]
     if data.get("GoogleOidc") is not None:
         import capo_datasync.types.google_oidc_config
 
         out["google_oidc"] = (
-            capo_datasync.types.google_oidc_config.deserialize_aws_json_1_1(
+            capo_datasync.types.google_oidc_config._deserialize_aws_json_1_1(
                 data["GoogleOidc"]
             )
         )
@@ -41,23 +41,23 @@ def deserialize_aws_json_1_1(data: dict) -> ObjectStorageExternalIdentityConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ObjectStorageExternalIdentityConfig) -> dict:
+def _serialize_cbor(value: ObjectStorageExternalIdentityConfig) -> dict:
     out: dict = {}
     if "google_oidc" in value:
         import capo_datasync.types.google_oidc_config
 
-        out["GoogleOidc"] = capo_datasync.types.google_oidc_config.serialize_cbor(
+        out["GoogleOidc"] = capo_datasync.types.google_oidc_config._serialize_cbor(
             value["google_oidc"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ObjectStorageExternalIdentityConfig:
+def _deserialize_cbor(data: dict) -> ObjectStorageExternalIdentityConfig:
     out: ObjectStorageExternalIdentityConfig = {}  # type: ignore[typeddict-item]
     if data.get("GoogleOidc") is not None:
         import capo_datasync.types.google_oidc_config
 
-        out["google_oidc"] = capo_datasync.types.google_oidc_config.deserialize_cbor(
+        out["google_oidc"] = capo_datasync.types.google_oidc_config._deserialize_cbor(
             data["GoogleOidc"]
         )
     return out

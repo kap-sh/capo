@@ -16,14 +16,14 @@ class TextCaptionPositionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextCaptionPositionSettings) -> dict:
+def _serialize_json(value: TextCaptionPositionSettings) -> dict:
     out: dict = {}
     if "y_position_percentage" in value:
         out["yPositionPercentage"] = value["y_position_percentage"]
     return out
 
 
-def deserialize_json(data: dict) -> TextCaptionPositionSettings:
+def _deserialize_json(data: dict) -> TextCaptionPositionSettings:
     out: TextCaptionPositionSettings = {}  # type: ignore[typeddict-item]
     if data.get("yPositionPercentage") is not None:
         out["y_position_percentage"] = data["yPositionPercentage"]

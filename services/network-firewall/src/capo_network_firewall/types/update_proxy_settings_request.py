@@ -25,7 +25,7 @@ class UpdateProxySettingsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateProxySettingsRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateProxySettingsRequest) -> dict:
     out: dict = {}
     if "firewall_arn" in value:
         out["FirewallArn"] = value["firewall_arn"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: UpdateProxySettingsRequest) -> dict:
         import capo_network_firewall.types.proxy_settings
 
         out["ProxySettings"] = (
-            capo_network_firewall.types.proxy_settings.serialize_aws_json_1_0(
+            capo_network_firewall.types.proxy_settings._serialize_aws_json_1_0(
                 value["proxy_settings"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: UpdateProxySettingsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateProxySettingsRequest) -> dict:
+def _serialize_cbor(value: UpdateProxySettingsRequest) -> dict:
     out: dict = {}
     if "firewall_arn" in value:
         out["FirewallArn"] = value["firewall_arn"]
@@ -57,7 +57,7 @@ def serialize_cbor(value: UpdateProxySettingsRequest) -> dict:
         import capo_network_firewall.types.proxy_settings
 
         out["ProxySettings"] = (
-            capo_network_firewall.types.proxy_settings.serialize_cbor(
+            capo_network_firewall.types.proxy_settings._serialize_cbor(
                 value["proxy_settings"]
             )
         )

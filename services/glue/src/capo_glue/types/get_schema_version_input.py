@@ -24,12 +24,12 @@ class GetSchemaVersionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSchemaVersionInput) -> dict:
+def _serialize_aws_json_1_1(value: GetSchemaVersionInput) -> dict:
     out: dict = {}
     if "schema_id" in value:
         import capo_glue.types.schema_id
 
-        out["SchemaId"] = capo_glue.types.schema_id.serialize_aws_json_1_1(
+        out["SchemaId"] = capo_glue.types.schema_id._serialize_aws_json_1_1(
             value["schema_id"]
         )
     if "schema_version_id" in value:
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: GetSchemaVersionInput) -> dict:
         import capo_glue.types.schema_version_number
 
         out["SchemaVersionNumber"] = (
-            capo_glue.types.schema_version_number.serialize_aws_json_1_1(
+            capo_glue.types.schema_version_number._serialize_aws_json_1_1(
                 value["schema_version_number"]
             )
         )

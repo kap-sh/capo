@@ -13,9 +13,9 @@ CancelBatchErrorCode: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> CancelBatchErrorCode:
+def _from_ec2_query_text(text: str) -> CancelBatchErrorCode:
     return cast(CancelBatchErrorCode, text)
 
 
-def deserialize_ec2_query(el: Element) -> CancelBatchErrorCode:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> CancelBatchErrorCode:
+    return _from_ec2_query_text(el.text or "")

@@ -16,26 +16,26 @@ class EndpointNetworkConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EndpointNetworkConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: EndpointNetworkConfiguration) -> dict:
     out: dict = {}
     if "ip_addresses" in value:
         import capo_storage_gateway.types.ip_address_list
 
         out["IpAddresses"] = (
-            capo_storage_gateway.types.ip_address_list.serialize_aws_json_1_1(
+            capo_storage_gateway.types.ip_address_list._serialize_aws_json_1_1(
                 value["ip_addresses"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EndpointNetworkConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> EndpointNetworkConfiguration:
     out: EndpointNetworkConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("IpAddresses") is not None:
         import capo_storage_gateway.types.ip_address_list
 
         out["ip_addresses"] = (
-            capo_storage_gateway.types.ip_address_list.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.ip_address_list._deserialize_aws_json_1_1(
                 data["IpAddresses"]
             )
         )

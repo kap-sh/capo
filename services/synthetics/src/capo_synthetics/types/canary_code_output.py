@@ -22,7 +22,7 @@ class CanaryCodeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CanaryCodeOutput:
+def _deserialize_json(data: dict) -> CanaryCodeOutput:
     out: CanaryCodeOutput = {}  # type: ignore[typeddict-item]
     if data.get("SourceLocationArn") is not None:
         out["source_location_arn"] = data["SourceLocationArn"]
@@ -31,13 +31,15 @@ def deserialize_json(data: dict) -> CanaryCodeOutput:
     if data.get("BlueprintTypes") is not None:
         import capo_synthetics.types.blueprint_types
 
-        out["blueprint_types"] = capo_synthetics.types.blueprint_types.deserialize_json(
-            data["BlueprintTypes"]
+        out["blueprint_types"] = (
+            capo_synthetics.types.blueprint_types._deserialize_json(
+                data["BlueprintTypes"]
+            )
         )
     if data.get("Dependencies") is not None:
         import capo_synthetics.types.dependencies
 
-        out["dependencies"] = capo_synthetics.types.dependencies.deserialize_json(
+        out["dependencies"] = capo_synthetics.types.dependencies._deserialize_json(
             data["Dependencies"]
         )
     return out

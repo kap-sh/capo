@@ -25,20 +25,20 @@ class CostCategorySplitChargeRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CostCategorySplitChargeRule) -> dict:
+def _serialize_aws_json_1_1(value: CostCategorySplitChargeRule) -> dict:
     out: dict = {}
     out["Source"] = value["source"]
     import capo_cost_explorer.types.cost_category_split_charge_rule_targets_list
 
     out["Targets"] = (
-        capo_cost_explorer.types.cost_category_split_charge_rule_targets_list.serialize_aws_json_1_1(
+        capo_cost_explorer.types.cost_category_split_charge_rule_targets_list._serialize_aws_json_1_1(
             value["targets"]
         )
     )
     import capo_cost_explorer.types.cost_category_split_charge_method
 
     out["Method"] = (
-        capo_cost_explorer.types.cost_category_split_charge_method.serialize_aws_json_1_1(
+        capo_cost_explorer.types.cost_category_split_charge_method._serialize_aws_json_1_1(
             value["method"]
         )
     )
@@ -46,14 +46,14 @@ def serialize_aws_json_1_1(value: CostCategorySplitChargeRule) -> dict:
         import capo_cost_explorer.types.cost_category_split_charge_rule_parameters_list
 
         out["Parameters"] = (
-            capo_cost_explorer.types.cost_category_split_charge_rule_parameters_list.serialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_category_split_charge_rule_parameters_list._serialize_aws_json_1_1(
                 value["parameters"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CostCategorySplitChargeRule:
+def _deserialize_aws_json_1_1(data: dict) -> CostCategorySplitChargeRule:
     out: CostCategorySplitChargeRule = {}  # type: ignore[typeddict-item]
     if data.get("Source") is not None:
         out["source"] = data["Source"]
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> CostCategorySplitChargeRule:
         import capo_cost_explorer.types.cost_category_split_charge_rule_targets_list
 
         out["targets"] = (
-            capo_cost_explorer.types.cost_category_split_charge_rule_targets_list.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_category_split_charge_rule_targets_list._deserialize_aws_json_1_1(
                 data["Targets"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> CostCategorySplitChargeRule:
         import capo_cost_explorer.types.cost_category_split_charge_method
 
         out["method"] = (
-            capo_cost_explorer.types.cost_category_split_charge_method.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_category_split_charge_method._deserialize_aws_json_1_1(
                 data["Method"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> CostCategorySplitChargeRule:
         import capo_cost_explorer.types.cost_category_split_charge_rule_parameters_list
 
         out["parameters"] = (
-            capo_cost_explorer.types.cost_category_split_charge_rule_parameters_list.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_category_split_charge_rule_parameters_list._deserialize_aws_json_1_1(
                 data["Parameters"]
             )
         )

@@ -22,7 +22,7 @@ class DbServerPatchingDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DbServerPatchingDetails:
+def _deserialize_aws_json_1_0(data: dict) -> DbServerPatchingDetails:
     out: DbServerPatchingDetails = {}  # type: ignore[typeddict-item]
     if data.get("estimatedPatchDuration") is not None:
         out["estimated_patch_duration"] = data["estimatedPatchDuration"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_0(data: dict) -> DbServerPatchingDetails:
         import capo_odb.types.db_server_patching_status
 
         out["patching_status"] = (
-            capo_odb.types.db_server_patching_status.deserialize_aws_json_1_0(
+            capo_odb.types.db_server_patching_status._deserialize_aws_json_1_0(
                 data["patchingStatus"]
             )
         )

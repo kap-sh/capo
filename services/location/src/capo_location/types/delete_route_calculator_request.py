@@ -14,6 +14,6 @@ class DeleteRouteCalculatorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteRouteCalculatorRequest) -> dict:
+def _serialize_json(value: DeleteRouteCalculatorRequest) -> dict:
     out: dict = {}
     return out

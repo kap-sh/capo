@@ -11,9 +11,9 @@ IndonesiaTaxRegistrationNumberType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IndonesiaTaxRegistrationNumberType) -> str:
+def _serialize_json(value: IndonesiaTaxRegistrationNumberType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> IndonesiaTaxRegistrationNumberType:
+def _deserialize_json(data: str) -> IndonesiaTaxRegistrationNumberType:
     return cast(IndonesiaTaxRegistrationNumberType, data)

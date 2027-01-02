@@ -17,13 +17,13 @@ class ListAgentRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAgentRecommendationsResponse:
+def _deserialize_json(data: dict) -> ListAgentRecommendationsResponse:
     out: ListAgentRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_wellarchitected.types.agent_recommendation_summaries
 
         out["items"] = (
-            capo_wellarchitected.types.agent_recommendation_summaries.deserialize_json(
+            capo_wellarchitected.types.agent_recommendation_summaries._deserialize_json(
                 data["items"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListAgentRecommendationsResponse:
     return out
 
 
-def redact_sensitive(value: ListAgentRecommendationsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListAgentRecommendationsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_wellarchitected.types.agent_recommendation_summaries
 
         out["items"] = (
-            capo_wellarchitected.types.agent_recommendation_summaries.redact_sensitive(
+            capo_wellarchitected.types.agent_recommendation_summaries._redact_sensitive(
                 value["items"]
             )
         )

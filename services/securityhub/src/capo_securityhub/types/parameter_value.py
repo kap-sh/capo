@@ -62,7 +62,7 @@ ParameterValue: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParameterValue) -> dict:
+def _serialize_json(value: ParameterValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ParameterValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -73,7 +73,7 @@ def serialize_json(value: ParameterValue) -> dict:
         import capo_securityhub.types.integer_list
 
         return {
-            "IntegerList": capo_securityhub.types.integer_list.serialize_json(
+            "IntegerList": capo_securityhub.types.integer_list._serialize_json(
                 value["IntegerList"]
             )
         }
@@ -95,7 +95,7 @@ def serialize_json(value: ParameterValue) -> dict:
         import capo_securityhub.types.string_list
 
         return {
-            "StringList": capo_securityhub.types.string_list.serialize_json(
+            "StringList": capo_securityhub.types.string_list._serialize_json(
                 value["StringList"]
             )
         }
@@ -107,7 +107,7 @@ def serialize_json(value: ParameterValue) -> dict:
         import capo_securityhub.types.string_list
 
         return {
-            "EnumList": capo_securityhub.types.string_list.serialize_json(
+            "EnumList": capo_securityhub.types.string_list._serialize_json(
                 value["EnumList"]
             )
         }
@@ -115,14 +115,14 @@ def serialize_json(value: ParameterValue) -> dict:
         raise SerializationError("ParameterValue: no variant present")
 
 
-def deserialize_json(data: dict) -> ParameterValue:
+def _deserialize_json(data: dict) -> ParameterValue:
     if data.get("Integer") is not None:
         return {"Integer": data["Integer"]}
     elif data.get("IntegerList") is not None:
         import capo_securityhub.types.integer_list
 
         return {
-            "IntegerList": capo_securityhub.types.integer_list.deserialize_json(
+            "IntegerList": capo_securityhub.types.integer_list._deserialize_json(
                 data["IntegerList"]
             )
         }
@@ -134,7 +134,7 @@ def deserialize_json(data: dict) -> ParameterValue:
         import capo_securityhub.types.string_list
 
         return {
-            "StringList": capo_securityhub.types.string_list.deserialize_json(
+            "StringList": capo_securityhub.types.string_list._deserialize_json(
                 data["StringList"]
             )
         }
@@ -146,7 +146,7 @@ def deserialize_json(data: dict) -> ParameterValue:
         import capo_securityhub.types.string_list
 
         return {
-            "EnumList": capo_securityhub.types.string_list.deserialize_json(
+            "EnumList": capo_securityhub.types.string_list._deserialize_json(
                 data["EnumList"]
             )
         }

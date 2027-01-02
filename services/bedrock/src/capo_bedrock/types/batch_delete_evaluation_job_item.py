@@ -19,7 +19,7 @@ class BatchDeleteEvaluationJobItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDeleteEvaluationJobItem:
+def _deserialize_json(data: dict) -> BatchDeleteEvaluationJobItem:
     out: BatchDeleteEvaluationJobItem = {}  # type: ignore[typeddict-item]
     if data.get("jobIdentifier") is not None:
         out["job_identifier"] = data["jobIdentifier"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> BatchDeleteEvaluationJobItem:
     if data.get("jobStatus") is not None:
         import capo_bedrock.types.evaluation_job_status
 
-        out["job_status"] = capo_bedrock.types.evaluation_job_status.deserialize_json(
+        out["job_status"] = capo_bedrock.types.evaluation_job_status._deserialize_json(
             data["jobStatus"]
         )
     else:
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> BatchDeleteEvaluationJobItem:
     return out
 
 
-def redact_sensitive(value: BatchDeleteEvaluationJobItem) -> dict[str, Any]:
+def _redact_sensitive(value: BatchDeleteEvaluationJobItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "job_identifier" in value:
         out["job_identifier"] = "*** Sensitive Data Redacted ***"

@@ -11,9 +11,9 @@ CustomerAwsAccountIdFilterList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CustomerAwsAccountIdFilterList) -> list:
+def _serialize_cbor(value: CustomerAwsAccountIdFilterList) -> list:
     return list(value)
 
 
-def redact_sensitive(value: CustomerAwsAccountIdFilterList) -> list[Any]:
+def _redact_sensitive(value: CustomerAwsAccountIdFilterList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

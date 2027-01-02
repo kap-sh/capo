@@ -16,26 +16,26 @@ class ReleaseConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReleaseConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ReleaseConfiguration) -> dict:
     out: dict = {}
     if "duration_since_last_access" in value:
         import capo_fsx.types.duration_since_last_access
 
         out["DurationSinceLastAccess"] = (
-            capo_fsx.types.duration_since_last_access.serialize_aws_json_1_1(
+            capo_fsx.types.duration_since_last_access._serialize_aws_json_1_1(
                 value["duration_since_last_access"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ReleaseConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ReleaseConfiguration:
     out: ReleaseConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DurationSinceLastAccess") is not None:
         import capo_fsx.types.duration_since_last_access
 
         out["duration_since_last_access"] = (
-            capo_fsx.types.duration_since_last_access.deserialize_aws_json_1_1(
+            capo_fsx.types.duration_since_last_access._deserialize_aws_json_1_1(
                 data["DurationSinceLastAccess"]
             )
         )

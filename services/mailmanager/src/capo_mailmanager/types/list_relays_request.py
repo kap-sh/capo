@@ -16,7 +16,7 @@ class ListRelaysRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListRelaysRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListRelaysRequest) -> dict:
     out: dict = {}
     if "page_size" in value:
         out["PageSize"] = value["page_size"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_0(value: ListRelaysRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListRelaysRequest) -> dict:
+def _serialize_cbor(value: ListRelaysRequest) -> dict:
     out: dict = {}
     if "page_size" in value:
         out["PageSize"] = value["page_size"]

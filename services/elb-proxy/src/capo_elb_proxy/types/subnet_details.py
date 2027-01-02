@@ -14,7 +14,7 @@ class SubnetDetails(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SubnetDetails) -> dict:
+def _serialize_cbor(value: SubnetDetails) -> dict:
     out: dict = {}
     out["subnetId"] = value["subnet_id"]
     return out

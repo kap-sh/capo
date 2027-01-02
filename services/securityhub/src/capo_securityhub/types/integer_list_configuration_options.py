@@ -21,12 +21,12 @@ class IntegerListConfigurationOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntegerListConfigurationOptions:
+def _deserialize_json(data: dict) -> IntegerListConfigurationOptions:
     out: IntegerListConfigurationOptions = {}  # type: ignore[typeddict-item]
     if data.get("DefaultValue") is not None:
         import capo_securityhub.types.integer_list
 
-        out["default_value"] = capo_securityhub.types.integer_list.deserialize_json(
+        out["default_value"] = capo_securityhub.types.integer_list._deserialize_json(
             data["DefaultValue"]
         )
     if data.get("Min") is not None:

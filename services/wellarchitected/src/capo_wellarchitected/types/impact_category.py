@@ -11,5 +11,5 @@ ImpactCategory: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ImpactCategory:
+def _deserialize_json(data: str) -> ImpactCategory:
     return cast(ImpactCategory, data)

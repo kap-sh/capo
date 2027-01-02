@@ -9,13 +9,13 @@ class AIGuardrailAssessment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AIGuardrailAssessment) -> dict:
+def _serialize_json(value: AIGuardrailAssessment) -> dict:
     out: dict = {}
     out["blocked"] = value["blocked"]
     return out
 
 
-def deserialize_json(data: dict) -> AIGuardrailAssessment:
+def _deserialize_json(data: dict) -> AIGuardrailAssessment:
     out: AIGuardrailAssessment = {}  # type: ignore[typeddict-item]
     if data.get("blocked") is not None:
         out["blocked"] = data["blocked"]

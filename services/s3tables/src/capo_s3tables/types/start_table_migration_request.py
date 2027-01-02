@@ -33,29 +33,29 @@ class StartTableMigrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartTableMigrationRequest) -> dict:
+def _serialize_json(value: StartTableMigrationRequest) -> dict:
     out: dict = {}
     out["roleARN"] = value["role_arn"]
     import capo_s3tables.types.destination_table
 
-    out["destinationTable"] = capo_s3tables.types.destination_table.serialize_json(
+    out["destinationTable"] = capo_s3tables.types.destination_table._serialize_json(
         value["destination_table"]
     )
     import capo_s3tables.types.migration_source_type
 
-    out["sourceType"] = capo_s3tables.types.migration_source_type.serialize_json(
+    out["sourceType"] = capo_s3tables.types.migration_source_type._serialize_json(
         value["source_type"]
     )
     import capo_s3tables.types.source_configuration
 
-    out["source"] = capo_s3tables.types.source_configuration.serialize_json(
+    out["source"] = capo_s3tables.types.source_configuration._serialize_json(
         value["source"]
     )
     if "data_migration" in value:
         import capo_s3tables.types.data_migration_settings
 
         out["dataMigration"] = (
-            capo_s3tables.types.data_migration_settings.serialize_json(
+            capo_s3tables.types.data_migration_settings._serialize_json(
                 value["data_migration"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_json(value: StartTableMigrationRequest) -> dict:
     import capo_s3tables.types.migration_output_configuration
 
     out["migrationOutput"] = (
-        capo_s3tables.types.migration_output_configuration.serialize_json(
+        capo_s3tables.types.migration_output_configuration._serialize_json(
             value["migration_output"]
         )
     )

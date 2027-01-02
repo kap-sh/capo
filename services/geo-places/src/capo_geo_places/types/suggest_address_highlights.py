@@ -14,23 +14,23 @@ class SuggestAddressHighlights(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SuggestAddressHighlights:
+def _deserialize_json(data: dict) -> SuggestAddressHighlights:
     out: SuggestAddressHighlights = {}  # type: ignore[typeddict-item]
     if data.get("Label") is not None:
         import capo_geo_places.types.highlight_list
 
-        out["label"] = capo_geo_places.types.highlight_list.deserialize_json(
+        out["label"] = capo_geo_places.types.highlight_list._deserialize_json(
             data["Label"]
         )
     return out
 
 
-def redact_sensitive(value: SuggestAddressHighlights) -> dict[str, Any]:
+def _redact_sensitive(value: SuggestAddressHighlights) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "label" in value:
         import capo_geo_places.types.highlight_list
 
-        out["label"] = capo_geo_places.types.highlight_list.redact_sensitive(
+        out["label"] = capo_geo_places.types.highlight_list._redact_sensitive(
             value["label"]
         )
     return out

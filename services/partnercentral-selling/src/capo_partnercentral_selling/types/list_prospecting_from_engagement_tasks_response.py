@@ -16,7 +16,7 @@ class ListProspectingFromEngagementTasksResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListProspectingFromEngagementTasksResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListProspectingFromEngagementTasksResponse:
     out: ListProspectingFromEngagementTasksResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListProspectingFromEngagementTasksRe
         import capo_partnercentral_selling.types.prospecting_task_summary_list
 
         out["task_summaries"] = (
-            capo_partnercentral_selling.types.prospecting_task_summary_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.prospecting_task_summary_list._deserialize_aws_json_1_0(
                 data["TaskSummaries"]
             )
         )

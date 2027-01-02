@@ -11,18 +11,18 @@ HomeDirectoryMappings: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HomeDirectoryMappings) -> list:
+def _serialize_aws_json_1_1(value: HomeDirectoryMappings) -> list:
     import capo_transfer.types.home_directory_map_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_transfer.types.home_directory_map_entry.serialize_aws_json_1_1(item)
+            capo_transfer.types.home_directory_map_entry._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> HomeDirectoryMappings:
+def _deserialize_aws_json_1_1(data: list) -> HomeDirectoryMappings:
     import capo_transfer.types.home_directory_map_entry
 
     out: HomeDirectoryMappings = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> HomeDirectoryMappings:
         if item is None:
             continue
         out.append(
-            capo_transfer.types.home_directory_map_entry.deserialize_aws_json_1_1(item)
+            capo_transfer.types.home_directory_map_entry._deserialize_aws_json_1_1(item)
         )
     return out

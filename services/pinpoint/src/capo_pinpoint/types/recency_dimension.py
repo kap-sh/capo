@@ -17,33 +17,35 @@ class RecencyDimension(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecencyDimension) -> dict:
+def _serialize_json(value: RecencyDimension) -> dict:
     out: dict = {}
     if "duration" in value:
         import capo_pinpoint.types.duration
 
-        out["Duration"] = capo_pinpoint.types.duration.serialize_json(value["duration"])
+        out["Duration"] = capo_pinpoint.types.duration._serialize_json(
+            value["duration"]
+        )
     if "recency_type" in value:
         import capo_pinpoint.types.recency_type
 
-        out["RecencyType"] = capo_pinpoint.types.recency_type.serialize_json(
+        out["RecencyType"] = capo_pinpoint.types.recency_type._serialize_json(
             value["recency_type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> RecencyDimension:
+def _deserialize_json(data: dict) -> RecencyDimension:
     out: RecencyDimension = {}  # type: ignore[typeddict-item]
     if data.get("Duration") is not None:
         import capo_pinpoint.types.duration
 
-        out["duration"] = capo_pinpoint.types.duration.deserialize_json(
+        out["duration"] = capo_pinpoint.types.duration._deserialize_json(
             data["Duration"]
         )
     if data.get("RecencyType") is not None:
         import capo_pinpoint.types.recency_type
 
-        out["recency_type"] = capo_pinpoint.types.recency_type.deserialize_json(
+        out["recency_type"] = capo_pinpoint.types.recency_type._deserialize_json(
             data["RecencyType"]
         )
     return out

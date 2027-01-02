@@ -14,13 +14,13 @@ class AllowedExtension(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AllowedExtension) -> dict:
+def _serialize_json(value: AllowedExtension) -> dict:
     out: dict = {}
     out["Extension"] = value["extension"]
     return out
 
 
-def deserialize_json(data: dict) -> AllowedExtension:
+def _deserialize_json(data: dict) -> AllowedExtension:
     out: AllowedExtension = {}  # type: ignore[typeddict-item]
     if data.get("Extension") is not None:
         out["extension"] = data["Extension"]

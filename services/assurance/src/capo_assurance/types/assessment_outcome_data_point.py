@@ -20,12 +20,12 @@ class AssessmentOutcomeDataPoint(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AssessmentOutcomeDataPoint:
+def _deserialize_cbor(data: dict) -> AssessmentOutcomeDataPoint:
     out: AssessmentOutcomeDataPoint = {}  # type: ignore[typeddict-item]
     if data.get("timestamp") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["timestamp"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["timestamp"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["timestamp"]
         )
     else:
@@ -36,7 +36,7 @@ def deserialize_cbor(data: dict) -> AssessmentOutcomeDataPoint:
         import capo_assurance.types.assessment_outcome_entry_list
 
         out["outcomes"] = (
-            capo_assurance.types.assessment_outcome_entry_list.deserialize_cbor(
+            capo_assurance.types.assessment_outcome_entry_list._deserialize_cbor(
                 data["outcomes"]
             )
         )

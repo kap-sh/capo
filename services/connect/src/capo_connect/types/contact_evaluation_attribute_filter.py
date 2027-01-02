@@ -29,13 +29,13 @@ class ContactEvaluationAttributeFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactEvaluationAttributeFilter) -> dict:
+def _serialize_json(value: ContactEvaluationAttributeFilter) -> dict:
     out: dict = {}
     if "or_conditions" in value:
         import capo_connect.types.contact_evaluation_attribute_or_condition_list
 
         out["OrConditions"] = (
-            capo_connect.types.contact_evaluation_attribute_or_condition_list.serialize_json(
+            capo_connect.types.contact_evaluation_attribute_or_condition_list._serialize_json(
                 value["or_conditions"]
             )
         )
@@ -43,21 +43,21 @@ def serialize_json(value: ContactEvaluationAttributeFilter) -> dict:
         import capo_connect.types.contact_evaluation_attribute_and_condition
 
         out["AndCondition"] = (
-            capo_connect.types.contact_evaluation_attribute_and_condition.serialize_json(
+            capo_connect.types.contact_evaluation_attribute_and_condition._serialize_json(
                 value["and_condition"]
             )
         )
     if "tag_condition" in value:
         import capo_connect.types.tag_condition
 
-        out["TagCondition"] = capo_connect.types.tag_condition.serialize_json(
+        out["TagCondition"] = capo_connect.types.tag_condition._serialize_json(
             value["tag_condition"]
         )
     if "contact_evaluation_attribute_condition" in value:
         import capo_connect.types.contact_evaluation_attribute_condition
 
         out["ContactEvaluationAttributeCondition"] = (
-            capo_connect.types.contact_evaluation_attribute_condition.serialize_json(
+            capo_connect.types.contact_evaluation_attribute_condition._serialize_json(
                 value["contact_evaluation_attribute_condition"]
             )
         )

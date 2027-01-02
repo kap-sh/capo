@@ -24,20 +24,20 @@ class CreateVpcLinkRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateVpcLinkRequest) -> dict:
+def _serialize_json(value: CreateVpcLinkRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
         out["description"] = value["description"]
     import capo_api_gateway.types.list_of_string
 
-    out["targetArns"] = capo_api_gateway.types.list_of_string.serialize_json(
+    out["targetArns"] = capo_api_gateway.types.list_of_string._serialize_json(
         value["target_arns"]
     )
     if "tags" in value:
         import capo_api_gateway.types.map_of_string_to_string
 
-        out["tags"] = capo_api_gateway.types.map_of_string_to_string.serialize_json(
+        out["tags"] = capo_api_gateway.types.map_of_string_to_string._serialize_json(
             value["tags"]
         )
     return out

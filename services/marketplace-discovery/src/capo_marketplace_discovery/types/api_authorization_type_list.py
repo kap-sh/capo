@@ -11,7 +11,7 @@ ApiAuthorizationTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ApiAuthorizationTypeList:
+def _deserialize_json(data: list) -> ApiAuthorizationTypeList:
     import capo_marketplace_discovery.types.api_authorization_type
 
     out: ApiAuthorizationTypeList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ApiAuthorizationTypeList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.api_authorization_type.deserialize_json(
+            capo_marketplace_discovery.types.api_authorization_type._deserialize_json(
                 item
             )
         )

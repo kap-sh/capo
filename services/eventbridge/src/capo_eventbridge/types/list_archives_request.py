@@ -26,7 +26,7 @@ class ListArchivesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListArchivesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListArchivesRequest) -> dict:
     out: dict = {}
     if "name_prefix" in value:
         out["NamePrefix"] = value["name_prefix"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: ListArchivesRequest) -> dict:
     if "state" in value:
         import capo_eventbridge.types.archive_state
 
-        out["State"] = capo_eventbridge.types.archive_state.serialize_aws_json_1_1(
+        out["State"] = capo_eventbridge.types.archive_state._serialize_aws_json_1_1(
             value["state"]
         )
     if "next_token" in value:

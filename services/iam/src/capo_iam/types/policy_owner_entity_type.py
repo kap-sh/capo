@@ -12,9 +12,9 @@ policyOwnerEntityType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> policyOwnerEntityType:
+def _from_query_text(text: str) -> policyOwnerEntityType:
     return cast(policyOwnerEntityType, text)
 
 
-def deserialize_query(el: Element) -> policyOwnerEntityType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> policyOwnerEntityType:
+    return _from_query_text(el.text or "")

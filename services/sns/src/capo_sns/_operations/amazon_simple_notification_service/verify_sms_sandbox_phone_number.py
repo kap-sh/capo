@@ -39,27 +39,27 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "AuthorizationError":
-            raise capo_sns.errors.authorization_error_exception.AuthorizationErrorException.from_query(
+            raise capo_sns.errors.authorization_error_exception.AuthorizationErrorException._from_query(
                 error_el, message, response=response
             )
         case "InternalError":
-            raise capo_sns.errors.internal_error_exception.InternalErrorException.from_query(
+            raise capo_sns.errors.internal_error_exception.InternalErrorException._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameter":
-            raise capo_sns.errors.invalid_parameter_exception.InvalidParameterException.from_query(
+            raise capo_sns.errors.invalid_parameter_exception.InvalidParameterException._from_query(
                 error_el, message, response=response
             )
         case "ResourceNotFound":
-            raise capo_sns.errors.resource_not_found_exception.ResourceNotFoundException.from_query(
+            raise capo_sns.errors.resource_not_found_exception.ResourceNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "Throttled":
-            raise capo_sns.errors.throttled_exception.ThrottledException.from_query(
+            raise capo_sns.errors.throttled_exception.ThrottledException._from_query(
                 error_el, message, response=response
             )
         case "VerificationException":
-            raise capo_sns.errors.verification_exception.VerificationException.from_query(
+            raise capo_sns.errors.verification_exception.VerificationException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -128,7 +128,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "VerifySMSSandboxPhoneNumber"))
     pairs.append(("Version", "2010-03-31"))
-    capo_sns.types.verify_sms_sandbox_phone_number_input.serialize_query(
+    capo_sns.types.verify_sms_sandbox_phone_number_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

@@ -9,9 +9,9 @@ Accounts: TypeAlias = list["capo_ssm.types.account.Account"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Accounts) -> list:
+def _serialize_aws_json_1_1(value: Accounts) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> Accounts:
+def _deserialize_aws_json_1_1(data: list) -> Accounts:
     return [item for item in data if item is not None]

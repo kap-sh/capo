@@ -16,13 +16,13 @@ class MetadataConfigurationAdd(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataConfigurationAdd) -> dict:
+def _serialize_json(value: MetadataConfigurationAdd) -> dict:
     out: dict = {}
     if "text_search_configurations" in value:
         import capo_s3vectors.types.text_search_configurations
 
         out["textSearchConfigurations"] = (
-            capo_s3vectors.types.text_search_configurations.serialize_json(
+            capo_s3vectors.types.text_search_configurations._serialize_json(
                 value["text_search_configurations"]
             )
         )

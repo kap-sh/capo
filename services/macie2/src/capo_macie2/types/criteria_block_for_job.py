@@ -19,23 +19,23 @@ CriteriaBlockForJob = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CriteriaBlockForJob) -> dict:
+def _serialize_json(value: CriteriaBlockForJob) -> dict:
     out: dict = {}
     if "and" in value:
         import capo_macie2.types.__list_of_criteria_for_job
 
-        out["and"] = capo_macie2.types.__list_of_criteria_for_job.serialize_json(
+        out["and"] = capo_macie2.types.__list_of_criteria_for_job._serialize_json(
             value["and"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CriteriaBlockForJob:
+def _deserialize_json(data: dict) -> CriteriaBlockForJob:
     out: CriteriaBlockForJob = {}  # type: ignore[typeddict-item]
     if data.get("and") is not None:
         import capo_macie2.types.__list_of_criteria_for_job
 
-        out["and"] = capo_macie2.types.__list_of_criteria_for_job.deserialize_json(
+        out["and"] = capo_macie2.types.__list_of_criteria_for_job._deserialize_json(
             data["and"]
         )
     return out

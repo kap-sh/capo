@@ -23,7 +23,7 @@ class ExportSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExportSummary:
+def _deserialize_json(data: dict) -> ExportSummary:
     out: ExportSummary = {}  # type: ignore[typeddict-item]
     if data.get("exportArn") is not None:
         out["export_arn"] = data["exportArn"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> ExportSummary:
     if data.get("exportStatus") is not None:
         import capo_simpledbv2.types.export_status
 
-        out["export_status"] = capo_simpledbv2.types.export_status.deserialize_json(
+        out["export_status"] = capo_simpledbv2.types.export_status._deserialize_json(
             data["exportStatus"]
         )
     else:
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> ExportSummary:
     if data.get("requestedAt") is not None:
         import capo_simpledbv2.types.requested_at
 
-        out["requested_at"] = capo_simpledbv2.types.requested_at.deserialize_json(
+        out["requested_at"] = capo_simpledbv2.types.requested_at._deserialize_json(
             data["requestedAt"]
         )
     else:

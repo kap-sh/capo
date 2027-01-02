@@ -23,14 +23,14 @@ class PublishBatchResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PublishBatchResponse:
+def _deserialize_query(el: Element) -> PublishBatchResponse:
     out: PublishBatchResponse = {}  # type: ignore[typeddict-item]
     child_successful = el.find("Successful")
     if child_successful is not None:
         import capo_sns.types.publish_batch_result_entry_list
 
         out["successful"] = (
-            capo_sns.types.publish_batch_result_entry_list.deserialize_query(
+            capo_sns.types.publish_batch_result_entry_list._deserialize_query(
                 child_successful
             )
         )
@@ -38,7 +38,7 @@ def deserialize_query(el: Element) -> PublishBatchResponse:
     if child_failed is not None:
         import capo_sns.types.batch_result_error_entry_list
 
-        out["failed"] = capo_sns.types.batch_result_error_entry_list.deserialize_query(
+        out["failed"] = capo_sns.types.batch_result_error_entry_list._deserialize_query(
             child_failed
         )
     return out

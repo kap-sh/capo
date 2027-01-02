@@ -29,7 +29,7 @@ class TranslateTextResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TranslateTextResponse:
+def _deserialize_aws_json_1_1(data: dict) -> TranslateTextResponse:
     out: TranslateTextResponse = {}  # type: ignore[typeddict-item]
     if data.get("TranslatedText") is not None:
         out["translated_text"] = data["TranslatedText"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> TranslateTextResponse:
         import capo_translate.types.applied_terminology_list
 
         out["applied_terminologies"] = (
-            capo_translate.types.applied_terminology_list.deserialize_aws_json_1_1(
+            capo_translate.types.applied_terminology_list._deserialize_aws_json_1_1(
                 data["AppliedTerminologies"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> TranslateTextResponse:
         import capo_translate.types.translation_settings
 
         out["applied_settings"] = (
-            capo_translate.types.translation_settings.deserialize_aws_json_1_1(
+            capo_translate.types.translation_settings._deserialize_aws_json_1_1(
                 data["AppliedSettings"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> TranslateTextResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TranslateTextResponse:
+def _deserialize_cbor(data: dict) -> TranslateTextResponse:
     out: TranslateTextResponse = {}  # type: ignore[typeddict-item]
     if data.get("TranslatedText") is not None:
         out["translated_text"] = data["TranslatedText"]
@@ -81,7 +81,7 @@ def deserialize_cbor(data: dict) -> TranslateTextResponse:
         import capo_translate.types.applied_terminology_list
 
         out["applied_terminologies"] = (
-            capo_translate.types.applied_terminology_list.deserialize_cbor(
+            capo_translate.types.applied_terminology_list._deserialize_cbor(
                 data["AppliedTerminologies"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_cbor(data: dict) -> TranslateTextResponse:
         import capo_translate.types.translation_settings
 
         out["applied_settings"] = (
-            capo_translate.types.translation_settings.deserialize_cbor(
+            capo_translate.types.translation_settings._deserialize_cbor(
                 data["AppliedSettings"]
             )
         )

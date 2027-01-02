@@ -10,9 +10,9 @@ H264SpatialAq: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H264SpatialAq) -> str:
+def _serialize_json(value: H264SpatialAq) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H264SpatialAq:
+def _deserialize_json(data: str) -> H264SpatialAq:
     return cast(H264SpatialAq, data)

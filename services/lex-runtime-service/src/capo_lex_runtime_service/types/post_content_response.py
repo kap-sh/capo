@@ -76,7 +76,7 @@ class PostContentResponse(TypedDict, closed=True):
     """<p>A list of active contexts for the session. A context can be set when an intent is fulfilled or by calling the <code>PostContent</code>, <code>PostText</code>, or <code>PutSession</code> operation.</p> <p>You can use a context to control the intents that can follow up an intent, or to modify the operation of your application.</p>"""
 
 
-def redact_sensitive(value: PostContentResponse) -> dict[str, Any]:
+def _redact_sensitive(value: PostContentResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:
         out["message"] = "*** Sensitive Data Redacted ***"

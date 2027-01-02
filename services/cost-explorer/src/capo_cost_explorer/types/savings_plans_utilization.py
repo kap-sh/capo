@@ -28,7 +28,7 @@ class SavingsPlansUtilization(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SavingsPlansUtilization:
+def _deserialize_aws_json_1_1(data: dict) -> SavingsPlansUtilization:
     out: SavingsPlansUtilization = {}  # type: ignore[typeddict-item]
     if data.get("TotalCommitment") is not None:
         out["total_commitment"] = data["TotalCommitment"]

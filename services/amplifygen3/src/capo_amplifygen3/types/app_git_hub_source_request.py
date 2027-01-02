@@ -11,7 +11,7 @@ class AppGitHubSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppGitHubSourceRequest) -> dict:
+def _serialize_json(value: AppGitHubSourceRequest) -> dict:
     out: dict = {}
     out["RepositoryUrl"] = value["repository_url"]
     out["ProductionBranch"] = value["production_branch"]

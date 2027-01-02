@@ -23,13 +23,13 @@ class UpdateExpressConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateExpressConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateExpressConfigurationRequest) -> dict:
     out: dict = {}
     if "config_parameters" in value:
         import capo_redshift_serverless.types.config_parameter_list
 
         out["configParameters"] = (
-            capo_redshift_serverless.types.config_parameter_list.serialize_aws_json_1_1(
+            capo_redshift_serverless.types.config_parameter_list._serialize_aws_json_1_1(
                 value["config_parameters"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: UpdateExpressConfigurationRequest) -> dict:
         import capo_redshift_serverless.types.logging_configuration
 
         out["loggingConfiguration"] = (
-            capo_redshift_serverless.types.logging_configuration.serialize_aws_json_1_1(
+            capo_redshift_serverless.types.logging_configuration._serialize_aws_json_1_1(
                 value["logging_configuration"]
             )
         )

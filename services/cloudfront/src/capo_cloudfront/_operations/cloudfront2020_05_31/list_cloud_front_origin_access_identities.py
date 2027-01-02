@@ -43,7 +43,7 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -57,7 +57,7 @@ def handle_response(
     out: capo_cloudfront.types.list_cloud_front_origin_access_identities_result.ListCloudFrontOriginAccessIdentitiesResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["cloud_front_origin_access_identity_list"] = (
-            capo_cloudfront.types.cloud_front_origin_access_identity_list.deserialize_xml(
+            capo_cloudfront.types.cloud_front_origin_access_identity_list._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -71,7 +71,7 @@ async def async_handle_response(
     out: capo_cloudfront.types.list_cloud_front_origin_access_identities_result.ListCloudFrontOriginAccessIdentitiesResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["cloud_front_origin_access_identity_list"] = (
-            capo_cloudfront.types.cloud_front_origin_access_identity_list.deserialize_xml(
+            capo_cloudfront.types.cloud_front_origin_access_identity_list._deserialize_xml(
                 fromstring(payload)
             )
         )

@@ -19,13 +19,13 @@ class DescribeAccountLimitsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeAccountLimitsResult:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeAccountLimitsResult:
     out: DescribeAccountLimitsResult = {}  # type: ignore[typeddict-item]
     if data.get("AccountLimits") is not None:
         import capo_pinpoint_sms_voice_v2.types.account_limit_list
 
         out["account_limits"] = (
-            capo_pinpoint_sms_voice_v2.types.account_limit_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.account_limit_list._deserialize_aws_json_1_0(
                 data["AccountLimits"]
             )
         )

@@ -11,12 +11,12 @@ ResourceDriftList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResourceDriftList:
+def _deserialize_json(data: list) -> ResourceDriftList:
     import capo_resiliencehub.types.resource_drift
 
     out: ResourceDriftList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_resiliencehub.types.resource_drift.deserialize_json(item))
+        out.append(capo_resiliencehub.types.resource_drift._deserialize_json(item))
     return out

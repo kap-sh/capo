@@ -19,14 +19,14 @@ class DescribeClusterVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeClusterVersionsResponse:
+def _deserialize_json(data: dict) -> DescribeClusterVersionsResponse:
     out: DescribeClusterVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("clusterVersions") is not None:
         import capo_eks.types.cluster_version_list
 
-        out["cluster_versions"] = capo_eks.types.cluster_version_list.deserialize_json(
+        out["cluster_versions"] = capo_eks.types.cluster_version_list._deserialize_json(
             data["clusterVersions"]
         )
     return out

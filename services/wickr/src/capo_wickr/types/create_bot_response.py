@@ -26,7 +26,7 @@ class CreateBotResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateBotResponse:
+def _deserialize_json(data: dict) -> CreateBotResponse:
     out: CreateBotResponse = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]

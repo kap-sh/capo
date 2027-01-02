@@ -9,10 +9,10 @@ Models: TypeAlias = list["capo_sagemaker_edge.types.model.Model"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Models) -> list:
+def _serialize_json(value: Models) -> list:
     import capo_sagemaker_edge.types.model
 
     out: list = []
     for item in value:
-        out.append(capo_sagemaker_edge.types.model.serialize_json(item))
+        out.append(capo_sagemaker_edge.types.model._serialize_json(item))
     return out

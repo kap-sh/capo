@@ -21,7 +21,7 @@ class StartVerificationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartVerificationRequest) -> dict:
+def _serialize_aws_json_1_0(value: StartVerificationRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
@@ -29,20 +29,20 @@ def serialize_aws_json_1_0(value: StartVerificationRequest) -> dict:
         import capo_partnercentral_account.types.verification_details
 
         out["VerificationDetails"] = (
-            capo_partnercentral_account.types.verification_details.serialize_aws_json_1_0(
+            capo_partnercentral_account.types.verification_details._serialize_aws_json_1_0(
                 value["verification_details"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StartVerificationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartVerificationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "verification_details" in value:
         import capo_partnercentral_account.types.verification_details
 
         out["verification_details"] = (
-            capo_partnercentral_account.types.verification_details.redact_sensitive(
+            capo_partnercentral_account.types.verification_details._redact_sensitive(
                 value["verification_details"]
             )
         )

@@ -19,13 +19,13 @@ class ListEntityRecognizersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListEntityRecognizersResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListEntityRecognizersResponse:
     out: ListEntityRecognizersResponse = {}  # type: ignore[typeddict-item]
     if data.get("EntityRecognizerPropertiesList") is not None:
         import capo_comprehend.types.entity_recognizer_properties_list
 
         out["entity_recognizer_properties_list"] = (
-            capo_comprehend.types.entity_recognizer_properties_list.deserialize_aws_json_1_1(
+            capo_comprehend.types.entity_recognizer_properties_list._deserialize_aws_json_1_1(
                 data["EntityRecognizerPropertiesList"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListEntityRecognizersResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListEntityRecognizersResponse:
+def _deserialize_cbor(data: dict) -> ListEntityRecognizersResponse:
     out: ListEntityRecognizersResponse = {}  # type: ignore[typeddict-item]
     if data.get("EntityRecognizerPropertiesList") is not None:
         import capo_comprehend.types.entity_recognizer_properties_list
 
         out["entity_recognizer_properties_list"] = (
-            capo_comprehend.types.entity_recognizer_properties_list.deserialize_cbor(
+            capo_comprehend.types.entity_recognizer_properties_list._deserialize_cbor(
                 data["EntityRecognizerPropertiesList"]
             )
         )
@@ -50,13 +50,13 @@ def deserialize_cbor(data: dict) -> ListEntityRecognizersResponse:
     return out
 
 
-def redact_sensitive(value: ListEntityRecognizersResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListEntityRecognizersResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "entity_recognizer_properties_list" in value:
         import capo_comprehend.types.entity_recognizer_properties_list
 
         out["entity_recognizer_properties_list"] = (
-            capo_comprehend.types.entity_recognizer_properties_list.redact_sensitive(
+            capo_comprehend.types.entity_recognizer_properties_list._redact_sensitive(
                 value["entity_recognizer_properties_list"]
             )
         )

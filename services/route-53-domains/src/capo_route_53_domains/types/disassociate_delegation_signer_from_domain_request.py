@@ -17,7 +17,7 @@ class DisassociateDelegationSignerFromDomainRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: DisassociateDelegationSignerFromDomainRequest,
 ) -> dict:
     out: dict = {}
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DisassociateDelegationSignerFromDomainRequest) -> dict:
+def _serialize_cbor(value: DisassociateDelegationSignerFromDomainRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     out["Id"] = value["id"]

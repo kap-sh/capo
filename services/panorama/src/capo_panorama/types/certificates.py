@@ -7,5 +7,5 @@ Certificates: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> Certificates:
+def _deserialize_json(data: str) -> Certificates:
     return base64.b64decode(data)

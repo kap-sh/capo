@@ -14,13 +14,13 @@ class PostLineageEventRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PostLineageEventRequest) -> dict:
+def _serialize_aws_json_1_1(value: PostLineageEventRequest) -> dict:
     out: dict = {}
     out["Event"] = value["event"]
     return out
 
 
-def redact_sensitive(value: PostLineageEventRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PostLineageEventRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "event" in value:
         out["event"] = "*** Sensitive Data Redacted ***"

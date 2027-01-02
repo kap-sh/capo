@@ -34,7 +34,7 @@ class Group(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Group:
+def _deserialize_json(data: dict) -> Group:
     out: Group = {}  # type: ignore[typeddict-item]
     if data.get("GroupArn") is not None:
         out["group_arn"] = data["GroupArn"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> Group:
         import capo_resource_groups.types.application_tag
 
         out["application_tag"] = (
-            capo_resource_groups.types.application_tag.deserialize_json(
+            capo_resource_groups.types.application_tag._deserialize_json(
                 data["ApplicationTag"]
             )
         )

@@ -37,40 +37,42 @@ class PutSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutSessionRequest) -> dict:
+def _serialize_json(value: PutSessionRequest) -> dict:
     out: dict = {}
     if "messages" in value:
         import capo_lex_runtime_v2.types.messages
 
-        out["messages"] = capo_lex_runtime_v2.types.messages.serialize_json(
+        out["messages"] = capo_lex_runtime_v2.types.messages._serialize_json(
             value["messages"]
         )
     import capo_lex_runtime_v2.types.session_state
 
-    out["sessionState"] = capo_lex_runtime_v2.types.session_state.serialize_json(
+    out["sessionState"] = capo_lex_runtime_v2.types.session_state._serialize_json(
         value["session_state"]
     )
     if "request_attributes" in value:
         import capo_lex_runtime_v2.types.string_map
 
-        out["requestAttributes"] = capo_lex_runtime_v2.types.string_map.serialize_json(
+        out["requestAttributes"] = capo_lex_runtime_v2.types.string_map._serialize_json(
             value["request_attributes"]
         )
     return out
 
 
-def redact_sensitive(value: PutSessionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutSessionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "messages" in value:
         import capo_lex_runtime_v2.types.messages
 
-        out["messages"] = capo_lex_runtime_v2.types.messages.redact_sensitive(
+        out["messages"] = capo_lex_runtime_v2.types.messages._redact_sensitive(
             value["messages"]
         )
     if "session_state" in value:
         import capo_lex_runtime_v2.types.session_state
 
-        out["session_state"] = capo_lex_runtime_v2.types.session_state.redact_sensitive(
-            value["session_state"]
+        out["session_state"] = (
+            capo_lex_runtime_v2.types.session_state._redact_sensitive(
+                value["session_state"]
+            )
         )
     return out

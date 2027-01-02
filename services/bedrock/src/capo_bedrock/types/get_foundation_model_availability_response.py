@@ -32,7 +32,7 @@ class GetFoundationModelAvailabilityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFoundationModelAvailabilityResponse:
+def _deserialize_json(data: dict) -> GetFoundationModelAvailabilityResponse:
     out: GetFoundationModelAvailabilityResponse = {}  # type: ignore[typeddict-item]
     if data.get("modelId") is not None:
         out["model_id"] = data["modelId"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> GetFoundationModelAvailabilityResponse:
         import capo_bedrock.types.agreement_availability
 
         out["agreement_availability"] = (
-            capo_bedrock.types.agreement_availability.deserialize_json(
+            capo_bedrock.types.agreement_availability._deserialize_json(
                 data["agreementAvailability"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> GetFoundationModelAvailabilityResponse:
         import capo_bedrock.types.authorization_status
 
         out["authorization_status"] = (
-            capo_bedrock.types.authorization_status.deserialize_json(
+            capo_bedrock.types.authorization_status._deserialize_json(
                 data["authorizationStatus"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> GetFoundationModelAvailabilityResponse:
         import capo_bedrock.types.entitlement_availability
 
         out["entitlement_availability"] = (
-            capo_bedrock.types.entitlement_availability.deserialize_json(
+            capo_bedrock.types.entitlement_availability._deserialize_json(
                 data["entitlementAvailability"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> GetFoundationModelAvailabilityResponse:
         import capo_bedrock.types.region_availability
 
         out["region_availability"] = (
-            capo_bedrock.types.region_availability.deserialize_json(
+            capo_bedrock.types.region_availability._deserialize_json(
                 data["regionAvailability"]
             )
         )

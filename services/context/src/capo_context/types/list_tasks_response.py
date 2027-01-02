@@ -17,12 +17,12 @@ class ListTasksResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListTasksResponse:
+def _deserialize_cbor(data: dict) -> ListTasksResponse:
     out: ListTasksResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_context.types.task_summary_list
 
-        out["items"] = capo_context.types.task_summary_list.deserialize_cbor(
+        out["items"] = capo_context.types.task_summary_list._deserialize_cbor(
             data["items"]
         )
     else:
@@ -32,12 +32,12 @@ def deserialize_cbor(data: dict) -> ListTasksResponse:
     return out
 
 
-def redact_sensitive(value: ListTasksResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListTasksResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_context.types.task_summary_list
 
-        out["items"] = capo_context.types.task_summary_list.redact_sensitive(
+        out["items"] = capo_context.types.task_summary_list._redact_sensitive(
             value["items"]
         )
     return out

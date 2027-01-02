@@ -19,7 +19,7 @@ class ConnectionProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectionProperties) -> dict:
+def _serialize_json(value: ConnectionProperties) -> dict:
     out: dict = {}
     if "endpoint" in value:
         out["Endpoint"] = value["endpoint"]
@@ -27,14 +27,14 @@ def serialize_json(value: ConnectionProperties) -> dict:
         import capo_opensearch.types.cross_cluster_search_connection_properties
 
         out["CrossClusterSearch"] = (
-            capo_opensearch.types.cross_cluster_search_connection_properties.serialize_json(
+            capo_opensearch.types.cross_cluster_search_connection_properties._serialize_json(
                 value["cross_cluster_search"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ConnectionProperties:
+def _deserialize_json(data: dict) -> ConnectionProperties:
     out: ConnectionProperties = {}  # type: ignore[typeddict-item]
     if data.get("Endpoint") is not None:
         out["endpoint"] = data["Endpoint"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> ConnectionProperties:
         import capo_opensearch.types.cross_cluster_search_connection_properties
 
         out["cross_cluster_search"] = (
-            capo_opensearch.types.cross_cluster_search_connection_properties.deserialize_json(
+            capo_opensearch.types.cross_cluster_search_connection_properties._deserialize_json(
                 data["CrossClusterSearch"]
             )
         )

@@ -19,12 +19,12 @@ class UpdateQPersonalizationConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateQPersonalizationConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateQPersonalizationConfigurationRequest) -> dict:
     out: dict = {}
     import capo_quicksight.types.personalization_mode
 
     out["PersonalizationMode"] = (
-        capo_quicksight.types.personalization_mode.serialize_json(
+        capo_quicksight.types.personalization_mode._serialize_json(
             value["personalization_mode"]
         )
     )

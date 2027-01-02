@@ -11,21 +11,21 @@ SigninDelegateGroupList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SigninDelegateGroupList) -> list:
+def _serialize_json(value: SigninDelegateGroupList) -> list:
     import capo_chime.types.signin_delegate_group
 
     out: list = []
     for item in value:
-        out.append(capo_chime.types.signin_delegate_group.serialize_json(item))
+        out.append(capo_chime.types.signin_delegate_group._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> SigninDelegateGroupList:
+def _deserialize_json(data: list) -> SigninDelegateGroupList:
     import capo_chime.types.signin_delegate_group
 
     out: SigninDelegateGroupList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_chime.types.signin_delegate_group.deserialize_json(item))
+        out.append(capo_chime.types.signin_delegate_group._deserialize_json(item))
     return out

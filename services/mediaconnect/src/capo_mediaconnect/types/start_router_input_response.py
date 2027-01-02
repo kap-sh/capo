@@ -29,7 +29,7 @@ class StartRouterInputResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartRouterInputResponse:
+def _deserialize_json(data: dict) -> StartRouterInputResponse:
     out: StartRouterInputResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> StartRouterInputResponse:
     if data.get("state") is not None:
         import capo_mediaconnect.types.router_input_state
 
-        out["state"] = capo_mediaconnect.types.router_input_state.deserialize_json(
+        out["state"] = capo_mediaconnect.types.router_input_state._deserialize_json(
             data["state"]
         )
     else:
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> StartRouterInputResponse:
         import capo_mediaconnect.types.maintenance_schedule_type
 
         out["maintenance_schedule_type"] = (
-            capo_mediaconnect.types.maintenance_schedule_type.deserialize_json(
+            capo_mediaconnect.types.maintenance_schedule_type._deserialize_json(
                 data["maintenanceScheduleType"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> StartRouterInputResponse:
         import capo_mediaconnect.types.maintenance_schedule
 
         out["maintenance_schedule"] = (
-            capo_mediaconnect.types.maintenance_schedule.deserialize_json(
+            capo_mediaconnect.types.maintenance_schedule._deserialize_json(
                 data["maintenanceSchedule"]
             )
         )

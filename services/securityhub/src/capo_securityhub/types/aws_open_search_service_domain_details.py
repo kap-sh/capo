@@ -73,7 +73,7 @@ class AwsOpenSearchServiceDomainDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsOpenSearchServiceDomainDetails) -> dict:
+def _serialize_json(value: AwsOpenSearchServiceDomainDetails) -> dict:
     out: dict = {}
     if "arn" in value:
         out["Arn"] = value["arn"]
@@ -91,7 +91,7 @@ def serialize_json(value: AwsOpenSearchServiceDomainDetails) -> dict:
         import capo_securityhub.types.aws_open_search_service_domain_encryption_at_rest_options_details
 
         out["EncryptionAtRestOptions"] = (
-            capo_securityhub.types.aws_open_search_service_domain_encryption_at_rest_options_details.serialize_json(
+            capo_securityhub.types.aws_open_search_service_domain_encryption_at_rest_options_details._serialize_json(
                 value["encryption_at_rest_options"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_json(value: AwsOpenSearchServiceDomainDetails) -> dict:
         import capo_securityhub.types.aws_open_search_service_domain_node_to_node_encryption_options_details
 
         out["NodeToNodeEncryptionOptions"] = (
-            capo_securityhub.types.aws_open_search_service_domain_node_to_node_encryption_options_details.serialize_json(
+            capo_securityhub.types.aws_open_search_service_domain_node_to_node_encryption_options_details._serialize_json(
                 value["node_to_node_encryption_options"]
             )
         )
@@ -107,7 +107,7 @@ def serialize_json(value: AwsOpenSearchServiceDomainDetails) -> dict:
         import capo_securityhub.types.aws_open_search_service_domain_service_software_options_details
 
         out["ServiceSoftwareOptions"] = (
-            capo_securityhub.types.aws_open_search_service_domain_service_software_options_details.serialize_json(
+            capo_securityhub.types.aws_open_search_service_domain_service_software_options_details._serialize_json(
                 value["service_software_options"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_json(value: AwsOpenSearchServiceDomainDetails) -> dict:
         import capo_securityhub.types.aws_open_search_service_domain_cluster_config_details
 
         out["ClusterConfig"] = (
-            capo_securityhub.types.aws_open_search_service_domain_cluster_config_details.serialize_json(
+            capo_securityhub.types.aws_open_search_service_domain_cluster_config_details._serialize_json(
                 value["cluster_config"]
             )
         )
@@ -123,7 +123,7 @@ def serialize_json(value: AwsOpenSearchServiceDomainDetails) -> dict:
         import capo_securityhub.types.aws_open_search_service_domain_domain_endpoint_options_details
 
         out["DomainEndpointOptions"] = (
-            capo_securityhub.types.aws_open_search_service_domain_domain_endpoint_options_details.serialize_json(
+            capo_securityhub.types.aws_open_search_service_domain_domain_endpoint_options_details._serialize_json(
                 value["domain_endpoint_options"]
             )
         )
@@ -131,7 +131,7 @@ def serialize_json(value: AwsOpenSearchServiceDomainDetails) -> dict:
         import capo_securityhub.types.aws_open_search_service_domain_vpc_options_details
 
         out["VpcOptions"] = (
-            capo_securityhub.types.aws_open_search_service_domain_vpc_options_details.serialize_json(
+            capo_securityhub.types.aws_open_search_service_domain_vpc_options_details._serialize_json(
                 value["vpc_options"]
             )
         )
@@ -139,28 +139,28 @@ def serialize_json(value: AwsOpenSearchServiceDomainDetails) -> dict:
         import capo_securityhub.types.aws_open_search_service_domain_log_publishing_options_details
 
         out["LogPublishingOptions"] = (
-            capo_securityhub.types.aws_open_search_service_domain_log_publishing_options_details.serialize_json(
+            capo_securityhub.types.aws_open_search_service_domain_log_publishing_options_details._serialize_json(
                 value["log_publishing_options"]
             )
         )
     if "domain_endpoints" in value:
         import capo_securityhub.types.field_map
 
-        out["DomainEndpoints"] = capo_securityhub.types.field_map.serialize_json(
+        out["DomainEndpoints"] = capo_securityhub.types.field_map._serialize_json(
             value["domain_endpoints"]
         )
     if "advanced_security_options" in value:
         import capo_securityhub.types.aws_open_search_service_domain_advanced_security_options_details
 
         out["AdvancedSecurityOptions"] = (
-            capo_securityhub.types.aws_open_search_service_domain_advanced_security_options_details.serialize_json(
+            capo_securityhub.types.aws_open_search_service_domain_advanced_security_options_details._serialize_json(
                 value["advanced_security_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsOpenSearchServiceDomainDetails:
+def _deserialize_json(data: dict) -> AwsOpenSearchServiceDomainDetails:
     out: AwsOpenSearchServiceDomainDetails = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -178,7 +178,7 @@ def deserialize_json(data: dict) -> AwsOpenSearchServiceDomainDetails:
         import capo_securityhub.types.aws_open_search_service_domain_encryption_at_rest_options_details
 
         out["encryption_at_rest_options"] = (
-            capo_securityhub.types.aws_open_search_service_domain_encryption_at_rest_options_details.deserialize_json(
+            capo_securityhub.types.aws_open_search_service_domain_encryption_at_rest_options_details._deserialize_json(
                 data["EncryptionAtRestOptions"]
             )
         )
@@ -186,7 +186,7 @@ def deserialize_json(data: dict) -> AwsOpenSearchServiceDomainDetails:
         import capo_securityhub.types.aws_open_search_service_domain_node_to_node_encryption_options_details
 
         out["node_to_node_encryption_options"] = (
-            capo_securityhub.types.aws_open_search_service_domain_node_to_node_encryption_options_details.deserialize_json(
+            capo_securityhub.types.aws_open_search_service_domain_node_to_node_encryption_options_details._deserialize_json(
                 data["NodeToNodeEncryptionOptions"]
             )
         )
@@ -194,7 +194,7 @@ def deserialize_json(data: dict) -> AwsOpenSearchServiceDomainDetails:
         import capo_securityhub.types.aws_open_search_service_domain_service_software_options_details
 
         out["service_software_options"] = (
-            capo_securityhub.types.aws_open_search_service_domain_service_software_options_details.deserialize_json(
+            capo_securityhub.types.aws_open_search_service_domain_service_software_options_details._deserialize_json(
                 data["ServiceSoftwareOptions"]
             )
         )
@@ -202,7 +202,7 @@ def deserialize_json(data: dict) -> AwsOpenSearchServiceDomainDetails:
         import capo_securityhub.types.aws_open_search_service_domain_cluster_config_details
 
         out["cluster_config"] = (
-            capo_securityhub.types.aws_open_search_service_domain_cluster_config_details.deserialize_json(
+            capo_securityhub.types.aws_open_search_service_domain_cluster_config_details._deserialize_json(
                 data["ClusterConfig"]
             )
         )
@@ -210,7 +210,7 @@ def deserialize_json(data: dict) -> AwsOpenSearchServiceDomainDetails:
         import capo_securityhub.types.aws_open_search_service_domain_domain_endpoint_options_details
 
         out["domain_endpoint_options"] = (
-            capo_securityhub.types.aws_open_search_service_domain_domain_endpoint_options_details.deserialize_json(
+            capo_securityhub.types.aws_open_search_service_domain_domain_endpoint_options_details._deserialize_json(
                 data["DomainEndpointOptions"]
             )
         )
@@ -218,7 +218,7 @@ def deserialize_json(data: dict) -> AwsOpenSearchServiceDomainDetails:
         import capo_securityhub.types.aws_open_search_service_domain_vpc_options_details
 
         out["vpc_options"] = (
-            capo_securityhub.types.aws_open_search_service_domain_vpc_options_details.deserialize_json(
+            capo_securityhub.types.aws_open_search_service_domain_vpc_options_details._deserialize_json(
                 data["VpcOptions"]
             )
         )
@@ -226,21 +226,21 @@ def deserialize_json(data: dict) -> AwsOpenSearchServiceDomainDetails:
         import capo_securityhub.types.aws_open_search_service_domain_log_publishing_options_details
 
         out["log_publishing_options"] = (
-            capo_securityhub.types.aws_open_search_service_domain_log_publishing_options_details.deserialize_json(
+            capo_securityhub.types.aws_open_search_service_domain_log_publishing_options_details._deserialize_json(
                 data["LogPublishingOptions"]
             )
         )
     if data.get("DomainEndpoints") is not None:
         import capo_securityhub.types.field_map
 
-        out["domain_endpoints"] = capo_securityhub.types.field_map.deserialize_json(
+        out["domain_endpoints"] = capo_securityhub.types.field_map._deserialize_json(
             data["DomainEndpoints"]
         )
     if data.get("AdvancedSecurityOptions") is not None:
         import capo_securityhub.types.aws_open_search_service_domain_advanced_security_options_details
 
         out["advanced_security_options"] = (
-            capo_securityhub.types.aws_open_search_service_domain_advanced_security_options_details.deserialize_json(
+            capo_securityhub.types.aws_open_search_service_domain_advanced_security_options_details._deserialize_json(
                 data["AdvancedSecurityOptions"]
             )
         )

@@ -18,7 +18,7 @@ class KinesisFirehoseDestination(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: KinesisFirehoseDestination, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -26,7 +26,7 @@ def serialize_query(
     pairs.append((f"{key_prefix}DeliveryStreamARN", str(value["delivery_stream_arn"])))
 
 
-def deserialize_query(el: Element) -> KinesisFirehoseDestination:
+def _deserialize_query(el: Element) -> KinesisFirehoseDestination:
     out: KinesisFirehoseDestination = {}  # type: ignore[typeddict-item]
     child_iam_role_arn = el.find("IAMRoleARN")
     if child_iam_role_arn is not None:

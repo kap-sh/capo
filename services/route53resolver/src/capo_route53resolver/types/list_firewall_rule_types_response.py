@@ -19,13 +19,13 @@ class ListFirewallRuleTypesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListFirewallRuleTypesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListFirewallRuleTypesResponse:
     out: ListFirewallRuleTypesResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallRuleTypes") is not None:
         import capo_route53resolver.types.firewall_rule_type_definitions
 
         out["firewall_rule_types"] = (
-            capo_route53resolver.types.firewall_rule_type_definitions.deserialize_aws_json_1_1(
+            capo_route53resolver.types.firewall_rule_type_definitions._deserialize_aws_json_1_1(
                 data["FirewallRuleTypes"]
             )
         )

@@ -18,7 +18,7 @@ class GetBackendStorageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBackendStorageRequest) -> dict:
+def _serialize_json(value: GetBackendStorageRequest) -> dict:
     out: dict = {}
     if "resource_name" in value:
         out["resourceName"] = value["resource_name"]

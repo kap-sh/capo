@@ -16,14 +16,14 @@ class SystemsManagerAgent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SystemsManagerAgent) -> dict:
+def _serialize_json(value: SystemsManagerAgent) -> dict:
     out: dict = {}
     if "uninstall_after_build" in value:
         out["uninstallAfterBuild"] = value["uninstall_after_build"]
     return out
 
 
-def deserialize_json(data: dict) -> SystemsManagerAgent:
+def _deserialize_json(data: dict) -> SystemsManagerAgent:
     out: SystemsManagerAgent = {}  # type: ignore[typeddict-item]
     if data.get("uninstallAfterBuild") is not None:
         out["uninstall_after_build"] = data["uninstallAfterBuild"]

@@ -19,7 +19,7 @@ class DeleteWorkloadIdentityTemplateResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeleteWorkloadIdentityTemplateResponse:
+def _deserialize_query(el: Element) -> DeleteWorkloadIdentityTemplateResponse:
     out: DeleteWorkloadIdentityTemplateResponse = {}  # type: ignore[typeddict-item]
     child_workload_identity_template_arn = el.find("WorkloadIdentityTemplateArn")
     if child_workload_identity_template_arn is not None:
@@ -33,7 +33,7 @@ def deserialize_query(el: Element) -> DeleteWorkloadIdentityTemplateResponse:
         import capo_iam.types.workload_identity_template_deletion_status_type
 
         out["status"] = (
-            capo_iam.types.workload_identity_template_deletion_status_type.deserialize_query(
+            capo_iam.types.workload_identity_template_deletion_status_type._deserialize_query(
                 child_status
             )
         )

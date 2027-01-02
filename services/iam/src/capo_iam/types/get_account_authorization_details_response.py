@@ -39,14 +39,14 @@ class GetAccountAuthorizationDetailsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetAccountAuthorizationDetailsResponse:
+def _deserialize_query(el: Element) -> GetAccountAuthorizationDetailsResponse:
     out: GetAccountAuthorizationDetailsResponse = {}  # type: ignore[typeddict-item]
     child_user_detail_list = el.find("UserDetailList")
     if child_user_detail_list is not None:
         import capo_iam.types.user_detail_list_type
 
         out["user_detail_list"] = (
-            capo_iam.types.user_detail_list_type.deserialize_query(
+            capo_iam.types.user_detail_list_type._deserialize_query(
                 child_user_detail_list
             )
         )
@@ -55,7 +55,7 @@ def deserialize_query(el: Element) -> GetAccountAuthorizationDetailsResponse:
         import capo_iam.types.group_detail_list_type
 
         out["group_detail_list"] = (
-            capo_iam.types.group_detail_list_type.deserialize_query(
+            capo_iam.types.group_detail_list_type._deserialize_query(
                 child_group_detail_list
             )
         )
@@ -64,7 +64,7 @@ def deserialize_query(el: Element) -> GetAccountAuthorizationDetailsResponse:
         import capo_iam.types.role_detail_list_type
 
         out["role_detail_list"] = (
-            capo_iam.types.role_detail_list_type.deserialize_query(
+            capo_iam.types.role_detail_list_type._deserialize_query(
                 child_role_detail_list
             )
         )
@@ -73,7 +73,7 @@ def deserialize_query(el: Element) -> GetAccountAuthorizationDetailsResponse:
         import capo_iam.types.managed_policy_detail_list_type
 
         out["policies"] = (
-            capo_iam.types.managed_policy_detail_list_type.deserialize_query(
+            capo_iam.types.managed_policy_detail_list_type._deserialize_query(
                 child_policies
             )
         )

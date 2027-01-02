@@ -23,14 +23,14 @@ class DestinationDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DestinationDetails, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "cloud_watch_logs_details" in value:
         import capo_elasticache.types.cloud_watch_logs_destination_details
 
-        capo_elasticache.types.cloud_watch_logs_destination_details.serialize_query(
+        capo_elasticache.types.cloud_watch_logs_destination_details._serialize_query(
             value["cloud_watch_logs_details"],
             pairs,
             f"{key_prefix}CloudWatchLogsDetails",
@@ -38,21 +38,21 @@ def serialize_query(
     if "kinesis_firehose_details" in value:
         import capo_elasticache.types.kinesis_firehose_destination_details
 
-        capo_elasticache.types.kinesis_firehose_destination_details.serialize_query(
+        capo_elasticache.types.kinesis_firehose_destination_details._serialize_query(
             value["kinesis_firehose_details"],
             pairs,
             f"{key_prefix}KinesisFirehoseDetails",
         )
 
 
-def deserialize_query(el: Element) -> DestinationDetails:
+def _deserialize_query(el: Element) -> DestinationDetails:
     out: DestinationDetails = {}  # type: ignore[typeddict-item]
     child_cloud_watch_logs_details = el.find("CloudWatchLogsDetails")
     if child_cloud_watch_logs_details is not None:
         import capo_elasticache.types.cloud_watch_logs_destination_details
 
         out["cloud_watch_logs_details"] = (
-            capo_elasticache.types.cloud_watch_logs_destination_details.deserialize_query(
+            capo_elasticache.types.cloud_watch_logs_destination_details._deserialize_query(
                 child_cloud_watch_logs_details
             )
         )
@@ -61,7 +61,7 @@ def deserialize_query(el: Element) -> DestinationDetails:
         import capo_elasticache.types.kinesis_firehose_destination_details
 
         out["kinesis_firehose_details"] = (
-            capo_elasticache.types.kinesis_firehose_destination_details.deserialize_query(
+            capo_elasticache.types.kinesis_firehose_destination_details._deserialize_query(
                 child_kinesis_firehose_details
             )
         )

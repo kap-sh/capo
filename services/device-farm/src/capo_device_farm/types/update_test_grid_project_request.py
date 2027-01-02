@@ -27,7 +27,7 @@ class UpdateTestGridProjectRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateTestGridProjectRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateTestGridProjectRequest) -> dict:
     out: dict = {}
     out["projectArn"] = value["project_arn"]
     if "name" in value:
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: UpdateTestGridProjectRequest) -> dict:
         import capo_device_farm.types.test_grid_vpc_config
 
         out["vpcConfig"] = (
-            capo_device_farm.types.test_grid_vpc_config.serialize_aws_json_1_1(
+            capo_device_farm.types.test_grid_vpc_config._serialize_aws_json_1_1(
                 value["vpc_config"]
             )
         )

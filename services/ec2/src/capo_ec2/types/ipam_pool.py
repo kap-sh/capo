@@ -87,7 +87,7 @@ class IpamPool(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamPool:
+def _deserialize_ec2_query(el: Element) -> IpamPool:
     out: IpamPool = {}  # type: ignore[typeddict-item]
     child_owner_id = el.find("ownerId")
     if child_owner_id is not None:
@@ -108,7 +108,7 @@ def deserialize_ec2_query(el: Element) -> IpamPool:
     if child_ipam_scope_type is not None:
         import capo_ec2.types.ipam_scope_type
 
-        out["ipam_scope_type"] = capo_ec2.types.ipam_scope_type.deserialize_ec2_query(
+        out["ipam_scope_type"] = capo_ec2.types.ipam_scope_type._deserialize_ec2_query(
             child_ipam_scope_type
         )
     child_ipam_arn = el.find("ipamArn")
@@ -127,7 +127,9 @@ def deserialize_ec2_query(el: Element) -> IpamPool:
     if child_state is not None:
         import capo_ec2.types.ipam_pool_state
 
-        out["state"] = capo_ec2.types.ipam_pool_state.deserialize_ec2_query(child_state)
+        out["state"] = capo_ec2.types.ipam_pool_state._deserialize_ec2_query(
+            child_state
+        )
     child_state_message = el.find("stateMessage")
     if child_state_message is not None:
         out["state_message"] = str(child_state_message.text or "")
@@ -146,7 +148,7 @@ def deserialize_ec2_query(el: Element) -> IpamPool:
     if child_address_family is not None:
         import capo_ec2.types.address_family
 
-        out["address_family"] = capo_ec2.types.address_family.deserialize_ec2_query(
+        out["address_family"] = capo_ec2.types.address_family._deserialize_ec2_query(
             child_address_family
         )
     child_allocation_min_netmask_length = el.find("allocationMinNetmaskLength")
@@ -169,7 +171,7 @@ def deserialize_ec2_query(el: Element) -> IpamPool:
         import capo_ec2.types.ipam_resource_tag_list
 
         out["allocation_resource_tags"] = (
-            capo_ec2.types.ipam_resource_tag_list.deserialize_ec2_query(
+            capo_ec2.types.ipam_resource_tag_list._deserialize_ec2_query(
                 child_allocation_resource_tags
             )
         )
@@ -177,20 +179,22 @@ def deserialize_ec2_query(el: Element) -> IpamPool:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_aws_service = el.find("awsService")
     if child_aws_service is not None:
         import capo_ec2.types.ipam_pool_aws_service
 
-        out["aws_service"] = capo_ec2.types.ipam_pool_aws_service.deserialize_ec2_query(
-            child_aws_service
+        out["aws_service"] = (
+            capo_ec2.types.ipam_pool_aws_service._deserialize_ec2_query(
+                child_aws_service
+            )
         )
     child_public_ip_source = el.find("publicIpSource")
     if child_public_ip_source is not None:
         import capo_ec2.types.ipam_pool_public_ip_source
 
         out["public_ip_source"] = (
-            capo_ec2.types.ipam_pool_public_ip_source.deserialize_ec2_query(
+            capo_ec2.types.ipam_pool_public_ip_source._deserialize_ec2_query(
                 child_public_ip_source
             )
         )
@@ -199,7 +203,7 @@ def deserialize_ec2_query(el: Element) -> IpamPool:
         import capo_ec2.types.ipam_pool_source_resource
 
         out["source_resource"] = (
-            capo_ec2.types.ipam_pool_source_resource.deserialize_ec2_query(
+            capo_ec2.types.ipam_pool_source_resource._deserialize_ec2_query(
                 child_source_resource
             )
         )

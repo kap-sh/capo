@@ -14,7 +14,7 @@ class EnableImportFindingsForProductRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnableImportFindingsForProductRequest) -> dict:
+def _serialize_json(value: EnableImportFindingsForProductRequest) -> dict:
     out: dict = {}
     if "product_arn" in value:
         out["ProductArn"] = value["product_arn"]

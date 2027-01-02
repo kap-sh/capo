@@ -17,7 +17,7 @@ class DescribeEventCategoriesMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEventCategoriesMessage) -> dict:
+def _serialize_aws_json_1_1(value: DescribeEventCategoriesMessage) -> dict:
     out: dict = {}
     if "source_type" in value:
         out["SourceType"] = value["source_type"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: DescribeEventCategoriesMessage) -> dict:
         import capo_database_migration_service.types.filter_list
 
         out["Filters"] = (
-            capo_database_migration_service.types.filter_list.serialize_aws_json_1_1(
+            capo_database_migration_service.types.filter_list._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

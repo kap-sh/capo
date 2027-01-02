@@ -30,7 +30,7 @@ class UpdateNodegroupVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateNodegroupVersionRequest) -> dict:
+def _serialize_json(value: UpdateNodegroupVersionRequest) -> dict:
     out: dict = {}
     if "version" in value:
         out["version"] = value["version"]
@@ -40,7 +40,7 @@ def serialize_json(value: UpdateNodegroupVersionRequest) -> dict:
         import capo_eks.types.launch_template_specification
 
         out["launchTemplate"] = (
-            capo_eks.types.launch_template_specification.serialize_json(
+            capo_eks.types.launch_template_specification._serialize_json(
                 value["launch_template"]
             )
         )

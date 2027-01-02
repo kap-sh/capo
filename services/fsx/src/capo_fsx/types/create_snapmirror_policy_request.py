@@ -49,7 +49,7 @@ class CreateSnapmirrorPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSnapmirrorPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateSnapmirrorPolicyRequest) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: CreateSnapmirrorPolicyRequest) -> dict:
         import capo_fsx.types.snapmirror_policy_snapshot_copy_mode
 
         out["SnapshotCopyMode"] = (
-            capo_fsx.types.snapmirror_policy_snapshot_copy_mode.serialize_aws_json_1_1(
+            capo_fsx.types.snapmirror_policy_snapshot_copy_mode._serialize_aws_json_1_1(
                 value["snapshot_copy_mode"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: CreateSnapmirrorPolicyRequest) -> dict:
         import capo_fsx.types.snapmirror_policy_retention_rules
 
         out["RetentionRules"] = (
-            capo_fsx.types.snapmirror_policy_retention_rules.serialize_aws_json_1_1(
+            capo_fsx.types.snapmirror_policy_retention_rules._serialize_aws_json_1_1(
                 value["retention_rules"]
             )
         )
@@ -84,5 +84,5 @@ def serialize_aws_json_1_1(value: CreateSnapmirrorPolicyRequest) -> dict:
     if "tags" in value:
         import capo_fsx.types.tags
 
-        out["Tags"] = capo_fsx.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_fsx.types.tags._serialize_aws_json_1_1(value["tags"])
     return out

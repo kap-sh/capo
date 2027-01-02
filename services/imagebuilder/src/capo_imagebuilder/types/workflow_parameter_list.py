@@ -11,21 +11,21 @@ WorkflowParameterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkflowParameterList) -> list:
+def _serialize_json(value: WorkflowParameterList) -> list:
     import capo_imagebuilder.types.workflow_parameter
 
     out: list = []
     for item in value:
-        out.append(capo_imagebuilder.types.workflow_parameter.serialize_json(item))
+        out.append(capo_imagebuilder.types.workflow_parameter._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> WorkflowParameterList:
+def _deserialize_json(data: list) -> WorkflowParameterList:
     import capo_imagebuilder.types.workflow_parameter
 
     out: WorkflowParameterList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_imagebuilder.types.workflow_parameter.deserialize_json(item))
+        out.append(capo_imagebuilder.types.workflow_parameter._deserialize_json(item))
     return out

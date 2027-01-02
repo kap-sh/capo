@@ -31,7 +31,7 @@ class UpgradeHistory(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpgradeHistory:
+def _deserialize_json(data: dict) -> UpgradeHistory:
     out: UpgradeHistory = {}  # type: ignore[typeddict-item]
     if data.get("UpgradeName") is not None:
         out["upgrade_name"] = data["UpgradeName"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> UpgradeHistory:
         import capo_elasticsearch_service.types.start_timestamp
 
         out["start_timestamp"] = (
-            capo_elasticsearch_service.types.start_timestamp.deserialize_json(
+            capo_elasticsearch_service.types.start_timestamp._deserialize_json(
                 data["StartTimestamp"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> UpgradeHistory:
         import capo_elasticsearch_service.types.upgrade_status
 
         out["upgrade_status"] = (
-            capo_elasticsearch_service.types.upgrade_status.deserialize_json(
+            capo_elasticsearch_service.types.upgrade_status._deserialize_json(
                 data["UpgradeStatus"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> UpgradeHistory:
         import capo_elasticsearch_service.types.upgrade_steps_list
 
         out["steps_list"] = (
-            capo_elasticsearch_service.types.upgrade_steps_list.deserialize_json(
+            capo_elasticsearch_service.types.upgrade_steps_list._deserialize_json(
                 data["StepsList"]
             )
         )

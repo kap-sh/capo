@@ -11,7 +11,7 @@ class UpdateSnapshotRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateSnapshotRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateSnapshotRequest) -> dict:
     out: dict = {}
     out["snapshotName"] = value["snapshot_name"]
     if "retention_period" in value:

@@ -14,10 +14,10 @@ class CreatePresetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreatePresetResponse:
+def _deserialize_json(data: dict) -> CreatePresetResponse:
     out: CreatePresetResponse = {}  # type: ignore[typeddict-item]
     if data.get("preset") is not None:
         import capo_mediaconvert.types.preset
 
-        out["preset"] = capo_mediaconvert.types.preset.deserialize_json(data["preset"])
+        out["preset"] = capo_mediaconvert.types.preset._deserialize_json(data["preset"])
     return out

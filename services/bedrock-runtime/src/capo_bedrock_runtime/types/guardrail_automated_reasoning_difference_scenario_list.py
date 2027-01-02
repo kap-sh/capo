@@ -11,7 +11,7 @@ GuardrailAutomatedReasoningDifferenceScenarioList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GuardrailAutomatedReasoningDifferenceScenarioList:
+def _deserialize_json(data: list) -> GuardrailAutomatedReasoningDifferenceScenarioList:
     import capo_bedrock_runtime.types.guardrail_automated_reasoning_scenario
 
     out: GuardrailAutomatedReasoningDifferenceScenarioList = []
@@ -19,20 +19,20 @@ def deserialize_json(data: list) -> GuardrailAutomatedReasoningDifferenceScenari
         if item is None:
             continue
         out.append(
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_scenario.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_scenario._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: GuardrailAutomatedReasoningDifferenceScenarioList,
 ) -> list[Any]:
     import capo_bedrock_runtime.types.guardrail_automated_reasoning_scenario
 
     return [
-        capo_bedrock_runtime.types.guardrail_automated_reasoning_scenario.redact_sensitive(
+        capo_bedrock_runtime.types.guardrail_automated_reasoning_scenario._redact_sensitive(
             item
         )
         for item in value

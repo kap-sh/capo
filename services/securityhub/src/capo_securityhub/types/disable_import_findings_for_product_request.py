@@ -14,6 +14,6 @@ class DisableImportFindingsForProductRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisableImportFindingsForProductRequest) -> dict:
+def _serialize_json(value: DisableImportFindingsForProductRequest) -> dict:
     out: dict = {}
     return out

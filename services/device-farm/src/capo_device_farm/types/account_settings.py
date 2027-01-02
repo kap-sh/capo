@@ -43,7 +43,7 @@ class AccountSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AccountSettings:
+def _deserialize_aws_json_1_1(data: dict) -> AccountSettings:
     out: AccountSettings = {}  # type: ignore[typeddict-item]
     if data.get("awsAccountNumber") is not None:
         out["aws_account_number"] = data["awsAccountNumber"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> AccountSettings:
         import capo_device_farm.types.purchased_devices_map
 
         out["unmetered_devices"] = (
-            capo_device_farm.types.purchased_devices_map.deserialize_aws_json_1_1(
+            capo_device_farm.types.purchased_devices_map._deserialize_aws_json_1_1(
                 data["unmeteredDevices"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> AccountSettings:
         import capo_device_farm.types.purchased_devices_map
 
         out["unmetered_remote_access_devices"] = (
-            capo_device_farm.types.purchased_devices_map.deserialize_aws_json_1_1(
+            capo_device_farm.types.purchased_devices_map._deserialize_aws_json_1_1(
                 data["unmeteredRemoteAccessDevices"]
             )
         )
@@ -69,15 +69,17 @@ def deserialize_aws_json_1_1(data: dict) -> AccountSettings:
         import capo_device_farm.types.trial_minutes
 
         out["trial_minutes"] = (
-            capo_device_farm.types.trial_minutes.deserialize_aws_json_1_1(
+            capo_device_farm.types.trial_minutes._deserialize_aws_json_1_1(
                 data["trialMinutes"]
             )
         )
     if data.get("maxSlots") is not None:
         import capo_device_farm.types.max_slot_map
 
-        out["max_slots"] = capo_device_farm.types.max_slot_map.deserialize_aws_json_1_1(
-            data["maxSlots"]
+        out["max_slots"] = (
+            capo_device_farm.types.max_slot_map._deserialize_aws_json_1_1(
+                data["maxSlots"]
+            )
         )
     if data.get("defaultJobTimeoutMinutes") is not None:
         out["default_job_timeout_minutes"] = data["defaultJobTimeoutMinutes"]

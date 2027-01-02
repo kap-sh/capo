@@ -25,13 +25,13 @@ class ConfigurationDefinitionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationDefinitionInput) -> dict:
+def _serialize_json(value: ConfigurationDefinitionInput) -> dict:
     out: dict = {}
     out["Type"] = value["type"]
     import capo_ssm_quicksetup.types.configuration_parameters_map
 
     out["Parameters"] = (
-        capo_ssm_quicksetup.types.configuration_parameters_map.serialize_json(
+        capo_ssm_quicksetup.types.configuration_parameters_map._serialize_json(
             value["parameters"]
         )
     )

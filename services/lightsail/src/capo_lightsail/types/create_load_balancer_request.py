@@ -38,7 +38,7 @@ class CreateLoadBalancerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLoadBalancerRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateLoadBalancerRequest) -> dict:
     out: dict = {}
     out["loadBalancerName"] = value["load_balancer_name"]
     out["instancePort"] = value["instance_port"]
@@ -52,21 +52,21 @@ def serialize_aws_json_1_1(value: CreateLoadBalancerRequest) -> dict:
         import capo_lightsail.types.domain_name_list
 
         out["certificateAlternativeNames"] = (
-            capo_lightsail.types.domain_name_list.serialize_aws_json_1_1(
+            capo_lightsail.types.domain_name_list._serialize_aws_json_1_1(
                 value["certificate_alternative_names"]
             )
         )
     if "tags" in value:
         import capo_lightsail.types.tag_list
 
-        out["tags"] = capo_lightsail.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_lightsail.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "ip_address_type" in value:
         import capo_lightsail.types.ip_address_type
 
         out["ipAddressType"] = (
-            capo_lightsail.types.ip_address_type.serialize_aws_json_1_1(
+            capo_lightsail.types.ip_address_type._serialize_aws_json_1_1(
                 value["ip_address_type"]
             )
         )

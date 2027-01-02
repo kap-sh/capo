@@ -16,7 +16,7 @@ class StopNotebookExecutionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopNotebookExecutionInput) -> dict:
+def _serialize_aws_json_1_1(value: StopNotebookExecutionInput) -> dict:
     out: dict = {}
     if "notebook_execution_id" in value:
         out["NotebookExecutionId"] = value["notebook_execution_id"]

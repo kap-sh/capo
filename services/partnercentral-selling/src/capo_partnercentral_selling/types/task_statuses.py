@@ -11,12 +11,12 @@ TaskStatuses: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TaskStatuses) -> list:
+def _serialize_aws_json_1_0(value: TaskStatuses) -> list:
     import capo_partnercentral_selling.types.task_status
 
     out: list = []
     for item in value:
         out.append(
-            capo_partnercentral_selling.types.task_status.serialize_aws_json_1_0(item)
+            capo_partnercentral_selling.types.task_status._serialize_aws_json_1_0(item)
         )
     return out

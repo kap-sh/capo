@@ -14,22 +14,22 @@ class InsightsContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightsContext) -> dict:
+def _serialize_json(value: InsightsContext) -> dict:
     out: dict = {}
     import capo_connecthealth.types.insights_type
 
-    out["insightsType"] = capo_connecthealth.types.insights_type.serialize_json(
+    out["insightsType"] = capo_connecthealth.types.insights_type._serialize_json(
         value["insights_type"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> InsightsContext:
+def _deserialize_json(data: dict) -> InsightsContext:
     out: InsightsContext = {}  # type: ignore[typeddict-item]
     if data.get("insightsType") is not None:
         import capo_connecthealth.types.insights_type
 
-        out["insights_type"] = capo_connecthealth.types.insights_type.deserialize_json(
+        out["insights_type"] = capo_connecthealth.types.insights_type._deserialize_json(
             data["insightsType"]
         )
     else:

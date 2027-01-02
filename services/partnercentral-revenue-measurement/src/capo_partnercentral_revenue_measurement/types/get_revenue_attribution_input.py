@@ -22,12 +22,12 @@ class GetRevenueAttributionInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetRevenueAttributionInput) -> dict:
+def _serialize_cbor(value: GetRevenueAttributionInput) -> dict:
     out: dict = {}
     import capo_partnercentral_revenue_measurement.types.catalog_name
 
     out["Catalog"] = (
-        capo_partnercentral_revenue_measurement.types.catalog_name.serialize_cbor(
+        capo_partnercentral_revenue_measurement.types.catalog_name._serialize_cbor(
             value["catalog"]
         )
     )

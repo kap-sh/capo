@@ -14,12 +14,12 @@ class GetStatementResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetStatementResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetStatementResponse:
     out: GetStatementResponse = {}  # type: ignore[typeddict-item]
     if data.get("Statement") is not None:
         import capo_glue.types.statement
 
-        out["statement"] = capo_glue.types.statement.deserialize_aws_json_1_1(
+        out["statement"] = capo_glue.types.statement._deserialize_aws_json_1_1(
             data["Statement"]
         )
     return out

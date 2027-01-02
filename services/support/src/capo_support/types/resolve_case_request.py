@@ -17,7 +17,7 @@ class ResolveCaseRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResolveCaseRequest) -> dict:
+def _serialize_aws_json_1_1(value: ResolveCaseRequest) -> dict:
     out: dict = {}
     if "case_id" in value:
         out["caseId"] = value["case_id"]

@@ -74,7 +74,7 @@ class CreateReplicationInstanceMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateReplicationInstanceMessage) -> dict:
+def _serialize_aws_json_1_1(value: CreateReplicationInstanceMessage) -> dict:
     out: dict = {}
     out["ReplicationInstanceIdentifier"] = value["replication_instance_identifier"]
     if "allocated_storage" in value:
@@ -84,7 +84,7 @@ def serialize_aws_json_1_1(value: CreateReplicationInstanceMessage) -> dict:
         import capo_database_migration_service.types.vpc_security_group_id_list
 
         out["VpcSecurityGroupIds"] = (
-            capo_database_migration_service.types.vpc_security_group_id_list.serialize_aws_json_1_1(
+            capo_database_migration_service.types.vpc_security_group_id_list._serialize_aws_json_1_1(
                 value["vpc_security_group_ids"]
             )
         )
@@ -106,7 +106,7 @@ def serialize_aws_json_1_1(value: CreateReplicationInstanceMessage) -> dict:
         import capo_database_migration_service.types.tag_list
 
         out["Tags"] = (
-            capo_database_migration_service.types.tag_list.serialize_aws_json_1_1(
+            capo_database_migration_service.types.tag_list._serialize_aws_json_1_1(
                 value["tags"]
             )
         )
@@ -124,7 +124,7 @@ def serialize_aws_json_1_1(value: CreateReplicationInstanceMessage) -> dict:
         import capo_database_migration_service.types.kerberos_authentication_settings
 
         out["KerberosAuthenticationSettings"] = (
-            capo_database_migration_service.types.kerberos_authentication_settings.serialize_aws_json_1_1(
+            capo_database_migration_service.types.kerberos_authentication_settings._serialize_aws_json_1_1(
                 value["kerberos_authentication_settings"]
             )
         )

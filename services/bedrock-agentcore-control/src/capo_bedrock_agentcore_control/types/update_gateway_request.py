@@ -86,7 +86,7 @@ class UpdateGatewayRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateGatewayRequest) -> dict:
+def _serialize_json(value: UpdateGatewayRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -96,7 +96,7 @@ def serialize_json(value: UpdateGatewayRequest) -> dict:
         import capo_bedrock_agentcore_control.types.gateway_protocol_type
 
         out["protocolType"] = (
-            capo_bedrock_agentcore_control.types.gateway_protocol_type.serialize_json(
+            capo_bedrock_agentcore_control.types.gateway_protocol_type._serialize_json(
                 value["protocol_type"]
             )
         )
@@ -104,14 +104,14 @@ def serialize_json(value: UpdateGatewayRequest) -> dict:
         import capo_bedrock_agentcore_control.types.gateway_protocol_configuration
 
         out["protocolConfiguration"] = (
-            capo_bedrock_agentcore_control.types.gateway_protocol_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.gateway_protocol_configuration._serialize_json(
                 value["protocol_configuration"]
             )
         )
     import capo_bedrock_agentcore_control.types.authorizer_type
 
     out["authorizerType"] = (
-        capo_bedrock_agentcore_control.types.authorizer_type.serialize_json(
+        capo_bedrock_agentcore_control.types.authorizer_type._serialize_json(
             value["authorizer_type"]
         )
     )
@@ -119,7 +119,7 @@ def serialize_json(value: UpdateGatewayRequest) -> dict:
         import capo_bedrock_agentcore_control.types.authorizer_configuration
 
         out["authorizerConfiguration"] = (
-            capo_bedrock_agentcore_control.types.authorizer_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.authorizer_configuration._serialize_json(
                 value["authorizer_configuration"]
             )
         )
@@ -129,7 +129,7 @@ def serialize_json(value: UpdateGatewayRequest) -> dict:
         import capo_bedrock_agentcore_control.types.custom_transform_configuration
 
         out["customTransformConfiguration"] = (
-            capo_bedrock_agentcore_control.types.custom_transform_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.custom_transform_configuration._serialize_json(
                 value["custom_transform_configuration"]
             )
         )
@@ -137,7 +137,7 @@ def serialize_json(value: UpdateGatewayRequest) -> dict:
         import capo_bedrock_agentcore_control.types.gateway_interceptor_configurations
 
         out["interceptorConfigurations"] = (
-            capo_bedrock_agentcore_control.types.gateway_interceptor_configurations.serialize_json(
+            capo_bedrock_agentcore_control.types.gateway_interceptor_configurations._serialize_json(
                 value["interceptor_configurations"]
             )
         )
@@ -145,7 +145,7 @@ def serialize_json(value: UpdateGatewayRequest) -> dict:
         import capo_bedrock_agentcore_control.types.gateway_policy_engine_configuration
 
         out["policyEngineConfiguration"] = (
-            capo_bedrock_agentcore_control.types.gateway_policy_engine_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.gateway_policy_engine_configuration._serialize_json(
                 value["policy_engine_configuration"]
             )
         )
@@ -153,7 +153,7 @@ def serialize_json(value: UpdateGatewayRequest) -> dict:
         import capo_bedrock_agentcore_control.types.exception_level
 
         out["exceptionLevel"] = (
-            capo_bedrock_agentcore_control.types.exception_level.serialize_json(
+            capo_bedrock_agentcore_control.types.exception_level._serialize_json(
                 value["exception_level"]
             )
         )
@@ -161,7 +161,7 @@ def serialize_json(value: UpdateGatewayRequest) -> dict:
         import capo_bedrock_agentcore_control.types.waf_configuration
 
         out["wafConfiguration"] = (
-            capo_bedrock_agentcore_control.types.waf_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.waf_configuration._serialize_json(
                 value["waf_configuration"]
             )
         )
@@ -169,7 +169,7 @@ def serialize_json(value: UpdateGatewayRequest) -> dict:
         import capo_bedrock_agentcore_control.types.domain_override
 
         out["domainOverride"] = (
-            capo_bedrock_agentcore_control.types.domain_override.serialize_json(
+            capo_bedrock_agentcore_control.types.domain_override._serialize_json(
                 value["domain_override"]
             )
         )
@@ -178,7 +178,7 @@ def serialize_json(value: UpdateGatewayRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateGatewayRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateGatewayRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -186,7 +186,7 @@ def redact_sensitive(value: UpdateGatewayRequest) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.gateway_protocol_configuration
 
         out["protocol_configuration"] = (
-            capo_bedrock_agentcore_control.types.gateway_protocol_configuration.redact_sensitive(
+            capo_bedrock_agentcore_control.types.gateway_protocol_configuration._redact_sensitive(
                 value["protocol_configuration"]
             )
         )

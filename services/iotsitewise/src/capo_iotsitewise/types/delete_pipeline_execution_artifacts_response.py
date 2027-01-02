@@ -16,13 +16,13 @@ class DeletePipelineExecutionArtifactsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeletePipelineExecutionArtifactsResponse:
+def _deserialize_json(data: dict) -> DeletePipelineExecutionArtifactsResponse:
     out: DeletePipelineExecutionArtifactsResponse = {}  # type: ignore[typeddict-item]
     if data.get("artifactsPersistenceStatus") is not None:
         import capo_iotsitewise.types.artifacts_persistence_status
 
         out["artifacts_persistence_status"] = (
-            capo_iotsitewise.types.artifacts_persistence_status.deserialize_json(
+            capo_iotsitewise.types.artifacts_persistence_status._deserialize_json(
                 data["artifactsPersistenceStatus"]
             )
         )

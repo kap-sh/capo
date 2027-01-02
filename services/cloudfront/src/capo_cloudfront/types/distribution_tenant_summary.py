@@ -42,7 +42,7 @@ class DistributionTenantSummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DistributionTenantSummary:
+def _deserialize_xml(el: Element) -> DistributionTenantSummary:
     out: DistributionTenantSummary = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -68,7 +68,7 @@ def deserialize_xml(el: Element) -> DistributionTenantSummary:
     if child_domains is not None:
         import capo_cloudfront.types.domain_result_list
 
-        out["domains"] = capo_cloudfront.types.domain_result_list.deserialize_xml(
+        out["domains"] = capo_cloudfront.types.domain_result_list._deserialize_xml(
             child_domains
         )
     else:
@@ -80,14 +80,14 @@ def deserialize_xml(el: Element) -> DistributionTenantSummary:
     if child_customizations is not None:
         import capo_cloudfront.types.customizations
 
-        out["customizations"] = capo_cloudfront.types.customizations.deserialize_xml(
+        out["customizations"] = capo_cloudfront.types.customizations._deserialize_xml(
             child_customizations
         )
     child_created_time = el.find("CreatedTime")
     if child_created_time is not None:
         import capo_cloudfront.types.timestamp
 
-        out["created_time"] = capo_cloudfront.types.timestamp.deserialize_xml(
+        out["created_time"] = capo_cloudfront.types.timestamp._deserialize_xml(
             child_created_time
         )
     else:
@@ -100,7 +100,7 @@ def deserialize_xml(el: Element) -> DistributionTenantSummary:
     if child_last_modified_time is not None:
         import capo_cloudfront.types.timestamp
 
-        out["last_modified_time"] = capo_cloudfront.types.timestamp.deserialize_xml(
+        out["last_modified_time"] = capo_cloudfront.types.timestamp._deserialize_xml(
             child_last_modified_time
         )
     else:

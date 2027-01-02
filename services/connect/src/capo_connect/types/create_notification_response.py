@@ -17,7 +17,7 @@ class CreateNotificationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateNotificationResponse:
+def _deserialize_json(data: dict) -> CreateNotificationResponse:
     out: CreateNotificationResponse = {}  # type: ignore[typeddict-item]
     if data.get("NotificationId") is not None:
         out["notification_id"] = data["NotificationId"]

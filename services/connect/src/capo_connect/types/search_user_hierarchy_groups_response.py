@@ -24,13 +24,13 @@ class SearchUserHierarchyGroupsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchUserHierarchyGroupsResponse:
+def _deserialize_json(data: dict) -> SearchUserHierarchyGroupsResponse:
     out: SearchUserHierarchyGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserHierarchyGroups") is not None:
         import capo_connect.types.user_hierarchy_group_list
 
         out["user_hierarchy_groups"] = (
-            capo_connect.types.user_hierarchy_group_list.deserialize_json(
+            capo_connect.types.user_hierarchy_group_list._deserialize_json(
                 data["UserHierarchyGroups"]
             )
         )

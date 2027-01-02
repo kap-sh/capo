@@ -11,7 +11,7 @@ LoadForecasts: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> LoadForecasts:
+def _deserialize_aws_json_1_1(data: list) -> LoadForecasts:
     import capo_application_auto_scaling.types.load_forecast
 
     out: LoadForecasts = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> LoadForecasts:
         if item is None:
             continue
         out.append(
-            capo_application_auto_scaling.types.load_forecast.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.load_forecast._deserialize_aws_json_1_1(
                 item
             )
         )

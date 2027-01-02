@@ -16,7 +16,7 @@ class SelectiveExecutionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SelectiveExecutionResult:
+def _deserialize_aws_json_1_1(data: dict) -> SelectiveExecutionResult:
     out: SelectiveExecutionResult = {}  # type: ignore[typeddict-item]
     if data.get("SourcePipelineExecutionArn") is not None:
         out["source_pipeline_execution_arn"] = data["SourcePipelineExecutionArn"]

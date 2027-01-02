@@ -9,9 +9,9 @@ SqlServerAuthenticationMethod: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SqlServerAuthenticationMethod) -> str:
+def _serialize_aws_json_1_1(value: SqlServerAuthenticationMethod) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SqlServerAuthenticationMethod:
+def _deserialize_aws_json_1_1(data: str) -> SqlServerAuthenticationMethod:
     return cast(SqlServerAuthenticationMethod, data)

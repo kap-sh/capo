@@ -21,12 +21,12 @@ EntitlementDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EntitlementDetails:
+def _deserialize_json(data: dict) -> EntitlementDetails:
     if data.get("principalRole") is not None:
         import capo_account_access.types.principal_role_entitlement_details
 
         return {
-            "principalRole": capo_account_access.types.principal_role_entitlement_details.deserialize_json(
+            "principalRole": capo_account_access.types.principal_role_entitlement_details._deserialize_json(
                 data["principalRole"]
             )
         }

@@ -16,13 +16,13 @@ class IteratorDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> IteratorDescription:
+def _deserialize_aws_json_1_0(data: dict) -> IteratorDescription:
     out: IteratorDescription = {}  # type: ignore[typeddict-item]
     if data.get("iteratorPosition") is not None:
         import capo_keyspacesstreams.types.iterator_position
 
         out["iterator_position"] = (
-            capo_keyspacesstreams.types.iterator_position.deserialize_aws_json_1_0(
+            capo_keyspacesstreams.types.iterator_position._deserialize_aws_json_1_0(
                 data["iteratorPosition"]
             )
         )

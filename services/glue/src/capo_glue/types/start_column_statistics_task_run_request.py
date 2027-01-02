@@ -31,15 +31,17 @@ class StartColumnStatisticsTaskRunRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartColumnStatisticsTaskRunRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartColumnStatisticsTaskRunRequest) -> dict:
     out: dict = {}
     out["DatabaseName"] = value["database_name"]
     out["TableName"] = value["table_name"]
     if "column_name_list" in value:
         import capo_glue.types.column_name_list
 
-        out["ColumnNameList"] = capo_glue.types.column_name_list.serialize_aws_json_1_1(
-            value["column_name_list"]
+        out["ColumnNameList"] = (
+            capo_glue.types.column_name_list._serialize_aws_json_1_1(
+                value["column_name_list"]
+            )
         )
     out["Role"] = value["role"]
     if "sample_size" in value:

@@ -23,7 +23,7 @@ class Prediction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Prediction:
+def _deserialize_aws_json_1_1(data: dict) -> Prediction:
     out: Prediction = {}  # type: ignore[typeddict-item]
     if data.get("predictedLabel") is not None:
         out["predicted_label"] = data["predictedLabel"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> Prediction:
         import capo_machine_learning.types.score_value_per_label_map
 
         out["predicted_scores"] = (
-            capo_machine_learning.types.score_value_per_label_map.deserialize_aws_json_1_1(
+            capo_machine_learning.types.score_value_per_label_map._deserialize_aws_json_1_1(
                 data["predictedScores"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> Prediction:
         import capo_machine_learning.types.details_map
 
         out["details"] = (
-            capo_machine_learning.types.details_map.deserialize_aws_json_1_1(
+            capo_machine_learning.types.details_map._deserialize_aws_json_1_1(
                 data["details"]
             )
         )

@@ -16,6 +16,6 @@ class DeleteTrainingDatasetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteTrainingDatasetRequest) -> dict:
+def _serialize_json(value: DeleteTrainingDatasetRequest) -> dict:
     out: dict = {}
     return out

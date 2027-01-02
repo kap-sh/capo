@@ -18,13 +18,13 @@ class DescribeStorageVirtualMachinePeersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeStorageVirtualMachinePeersResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeStorageVirtualMachinePeersResponse:
     out: DescribeStorageVirtualMachinePeersResponse = {}  # type: ignore[typeddict-item]
     if data.get("StorageVirtualMachinePeers") is not None:
         import capo_fsx.types.storage_virtual_machine_peers
 
         out["storage_virtual_machine_peers"] = (
-            capo_fsx.types.storage_virtual_machine_peers.deserialize_aws_json_1_1(
+            capo_fsx.types.storage_virtual_machine_peers._deserialize_aws_json_1_1(
                 data["StorageVirtualMachinePeers"]
             )
         )

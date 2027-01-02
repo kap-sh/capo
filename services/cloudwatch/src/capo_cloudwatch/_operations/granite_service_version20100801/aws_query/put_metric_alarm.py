@@ -44,7 +44,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "LimitExceeded":
-            raise capo_cloudwatch.errors.limit_exceeded_fault.LimitExceededFault.from_query(
+            raise capo_cloudwatch.errors.limit_exceeded_fault.LimitExceededFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -97,7 +97,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "PutMetricAlarm"))
     pairs.append(("Version", "2010-08-01"))
-    capo_cloudwatch.types.put_metric_alarm_input.serialize_query(input_, pairs, "")
+    capo_cloudwatch.types.put_metric_alarm_input._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

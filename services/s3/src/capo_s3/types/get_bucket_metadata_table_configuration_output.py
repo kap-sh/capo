@@ -18,7 +18,7 @@ class GetBucketMetadataTableConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetBucketMetadataTableConfigurationOutput:
+def _deserialize_xml(el: Element) -> GetBucketMetadataTableConfigurationOutput:
     out: GetBucketMetadataTableConfigurationOutput = {}  # type: ignore[typeddict-item]
     child_get_bucket_metadata_table_configuration_result = el.find(
         "GetBucketMetadataTableConfigurationResult"
@@ -27,7 +27,7 @@ def deserialize_xml(el: Element) -> GetBucketMetadataTableConfigurationOutput:
         import capo_s3.types.get_bucket_metadata_table_configuration_result
 
         out["get_bucket_metadata_table_configuration_result"] = (
-            capo_s3.types.get_bucket_metadata_table_configuration_result.deserialize_xml(
+            capo_s3.types.get_bucket_metadata_table_configuration_result._deserialize_xml(
                 child_get_bucket_metadata_table_configuration_result
             )
         )

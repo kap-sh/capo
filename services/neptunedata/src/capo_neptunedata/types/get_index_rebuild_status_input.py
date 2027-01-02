@@ -9,6 +9,6 @@ class GetIndexRebuildStatusInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIndexRebuildStatusInput) -> dict:
+def _serialize_json(value: GetIndexRebuildStatusInput) -> dict:
     out: dict = {}
     return out

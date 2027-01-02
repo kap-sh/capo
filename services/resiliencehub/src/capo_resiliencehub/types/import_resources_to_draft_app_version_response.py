@@ -33,7 +33,7 @@ class ImportResourcesToDraftAppVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImportResourcesToDraftAppVersionResponse:
+def _deserialize_json(data: dict) -> ImportResourcesToDraftAppVersionResponse:
     out: ImportResourcesToDraftAppVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("appArn") is not None:
         out["app_arn"] = data["appArn"]
@@ -46,14 +46,14 @@ def deserialize_json(data: dict) -> ImportResourcesToDraftAppVersionResponse:
     if data.get("sourceArns") is not None:
         import capo_resiliencehub.types.arn_list
 
-        out["source_arns"] = capo_resiliencehub.types.arn_list.deserialize_json(
+        out["source_arns"] = capo_resiliencehub.types.arn_list._deserialize_json(
             data["sourceArns"]
         )
     if data.get("status") is not None:
         import capo_resiliencehub.types.resource_import_status_type
 
         out["status"] = (
-            capo_resiliencehub.types.resource_import_status_type.deserialize_json(
+            capo_resiliencehub.types.resource_import_status_type._deserialize_json(
                 data["status"]
             )
         )
@@ -68,14 +68,14 @@ def deserialize_json(data: dict) -> ImportResourcesToDraftAppVersionResponse:
         import capo_resiliencehub.types.terraform_source_list
 
         out["terraform_sources"] = (
-            capo_resiliencehub.types.terraform_source_list.deserialize_json(
+            capo_resiliencehub.types.terraform_source_list._deserialize_json(
                 data["terraformSources"]
             )
         )
     if data.get("eksSources") is not None:
         import capo_resiliencehub.types.eks_source_list
 
-        out["eks_sources"] = capo_resiliencehub.types.eks_source_list.deserialize_json(
+        out["eks_sources"] = capo_resiliencehub.types.eks_source_list._deserialize_json(
             data["eksSources"]
         )
     return out

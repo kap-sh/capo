@@ -22,12 +22,12 @@ class Route(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Route:
+def _deserialize_json(data: dict) -> Route:
     out: Route = {}  # type: ignore[typeddict-item]
     if data.get("Legs") is not None:
         import capo_geo_routes.types.route_leg_list
 
-        out["legs"] = capo_geo_routes.types.route_leg_list.deserialize_json(
+        out["legs"] = capo_geo_routes.types.route_leg_list._deserialize_json(
             data["Legs"]
         )
     else:
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> Route:
         import capo_geo_routes.types.route_major_road_label_list
 
         out["major_road_labels"] = (
-            capo_geo_routes.types.route_major_road_label_list.deserialize_json(
+            capo_geo_routes.types.route_major_road_label_list._deserialize_json(
                 data["MajorRoadLabels"]
             )
         )
@@ -45,32 +45,32 @@ def deserialize_json(data: dict) -> Route:
     if data.get("Summary") is not None:
         import capo_geo_routes.types.route_summary
 
-        out["summary"] = capo_geo_routes.types.route_summary.deserialize_json(
+        out["summary"] = capo_geo_routes.types.route_summary._deserialize_json(
             data["Summary"]
         )
     return out
 
 
-def redact_sensitive(value: Route) -> dict[str, Any]:
+def _redact_sensitive(value: Route) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "legs" in value:
         import capo_geo_routes.types.route_leg_list
 
-        out["legs"] = capo_geo_routes.types.route_leg_list.redact_sensitive(
+        out["legs"] = capo_geo_routes.types.route_leg_list._redact_sensitive(
             value["legs"]
         )
     if "major_road_labels" in value:
         import capo_geo_routes.types.route_major_road_label_list
 
         out["major_road_labels"] = (
-            capo_geo_routes.types.route_major_road_label_list.redact_sensitive(
+            capo_geo_routes.types.route_major_road_label_list._redact_sensitive(
                 value["major_road_labels"]
             )
         )
     if "summary" in value:
         import capo_geo_routes.types.route_summary
 
-        out["summary"] = capo_geo_routes.types.route_summary.redact_sensitive(
+        out["summary"] = capo_geo_routes.types.route_summary._redact_sensitive(
             value["summary"]
         )
     return out

@@ -50,7 +50,7 @@ class ThirdPartyCostItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ThirdPartyCostItem:
+def _deserialize_json(data: dict) -> ThirdPartyCostItem:
     out: ThirdPartyCostItem = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:
         out["app_id"] = data["appId"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> ThirdPartyCostItem:
         import capo_appmonetization.types.third_party_cost_frequency
 
         out["frequency"] = (
-            capo_appmonetization.types.third_party_cost_frequency.deserialize_json(
+            capo_appmonetization.types.third_party_cost_frequency._deserialize_json(
                 data["frequency"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> ThirdPartyCostItem:
     if data.get("currency") is not None:
         import capo_appmonetization.types.currency
 
-        out["currency"] = capo_appmonetization.types.currency.deserialize_json(
+        out["currency"] = capo_appmonetization.types.currency._deserialize_json(
             data["currency"]
         )
     else:
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> ThirdPartyCostItem:
     if data.get("createdAt") is not None:
         import capo_appmonetization.types.timestamp
 
-        out["created_at"] = capo_appmonetization.types.timestamp.deserialize_json(
+        out["created_at"] = capo_appmonetization.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> ThirdPartyCostItem:
     if data.get("updatedAt") is not None:
         import capo_appmonetization.types.timestamp
 
-        out["updated_at"] = capo_appmonetization.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_appmonetization.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:

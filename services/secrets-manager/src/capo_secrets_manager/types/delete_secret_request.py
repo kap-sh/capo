@@ -24,7 +24,7 @@ class DeleteSecretRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteSecretRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteSecretRequest) -> dict:
     out: dict = {}
     out["SecretId"] = value["secret_id"]
     if "recovery_window_in_days" in value:

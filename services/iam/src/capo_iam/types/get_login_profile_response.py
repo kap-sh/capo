@@ -17,13 +17,13 @@ class GetLoginProfileResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetLoginProfileResponse:
+def _deserialize_query(el: Element) -> GetLoginProfileResponse:
     out: GetLoginProfileResponse = {}  # type: ignore[typeddict-item]
     child_login_profile = el.find("LoginProfile")
     if child_login_profile is not None:
         import capo_iam.types.login_profile
 
-        out["login_profile"] = capo_iam.types.login_profile.deserialize_query(
+        out["login_profile"] = capo_iam.types.login_profile._deserialize_query(
             child_login_profile
         )
     else:

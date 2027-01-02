@@ -40,47 +40,47 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_s3vectors.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_s3vectors.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_s3vectors.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_s3vectors.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "RequestTimeoutException":
-            raise capo_s3vectors.errors.request_timeout_exception.RequestTimeoutException.from_json(
+            raise capo_s3vectors.errors.request_timeout_exception.RequestTimeoutException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_s3vectors.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_s3vectors.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_s3vectors.errors.validation_exception.ValidationException.from_json(
+            raise capo_s3vectors.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case "KmsDisabledException":
-            raise capo_s3vectors.errors.kms_disabled_exception.KmsDisabledException.from_json(
+            raise capo_s3vectors.errors.kms_disabled_exception.KmsDisabledException._from_json(
                 data, message, response=response
             )
         case "KmsInvalidKeyUsageException":
-            raise capo_s3vectors.errors.kms_invalid_key_usage_exception.KmsInvalidKeyUsageException.from_json(
+            raise capo_s3vectors.errors.kms_invalid_key_usage_exception.KmsInvalidKeyUsageException._from_json(
                 data, message, response=response
             )
         case "KmsInvalidStateException":
-            raise capo_s3vectors.errors.kms_invalid_state_exception.KmsInvalidStateException.from_json(
+            raise capo_s3vectors.errors.kms_invalid_state_exception.KmsInvalidStateException._from_json(
                 data, message, response=response
             )
         case "KmsNotFoundException":
-            raise capo_s3vectors.errors.kms_not_found_exception.KmsNotFoundException.from_json(
+            raise capo_s3vectors.errors.kms_not_found_exception.KmsNotFoundException._from_json(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_s3vectors.errors.not_found_exception.NotFoundException.from_json(
+            raise capo_s3vectors.errors.not_found_exception.NotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_s3vectors.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_s3vectors.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case _:
@@ -142,7 +142,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_s3vectors.types.delete_vectors_input.serialize_json(input_),
+        capo_s3vectors.types.delete_vectors_input._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

@@ -29,7 +29,7 @@ class LiveTailSessionLogEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LiveTailSessionLogEvent:
+def _deserialize_aws_json_1_1(data: dict) -> LiveTailSessionLogEvent:
     out: LiveTailSessionLogEvent = {}  # type: ignore[typeddict-item]
     if data.get("logStreamName") is not None:
         out["log_stream_name"] = data["logStreamName"]

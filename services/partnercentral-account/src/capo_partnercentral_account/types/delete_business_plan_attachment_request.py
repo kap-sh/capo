@@ -25,7 +25,7 @@ class DeleteBusinessPlanAttachmentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteBusinessPlanAttachmentRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteBusinessPlanAttachmentRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["PlanIdentifier"] = value["plan_identifier"]

@@ -131,13 +131,11 @@ class BrandProfileResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.create_brand_profile_input
 
-            return (
-                capo_endusermessaging.types.create_brand_profile_input.redact_sensitive(
-                    input_
-                )
+            return capo_endusermessaging.types.create_brand_profile_input._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateBrandProfile", redact_input=_redact_input),
         )
@@ -199,7 +197,7 @@ class BrandProfileResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetBrandProfile")
         )
         input_: capo_endusermessaging.types.get_brand_profile_input.GetBrandProfileInput = {
@@ -260,7 +258,7 @@ class BrandProfileResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateBrandProfile")
         )
         input_: capo_endusermessaging.types.update_brand_profile_input.UpdateBrandProfileInput = {
@@ -319,7 +317,7 @@ class BrandProfileResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteBrandProfile")
         )
         input_: capo_endusermessaging.types.delete_brand_profile_input.DeleteBrandProfileInput = {
@@ -378,7 +376,7 @@ class BrandProfileResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListBrandProfiles")
         )
         input_: capo_endusermessaging.types.list_brand_profiles_input.ListBrandProfilesInput = {}
@@ -447,7 +445,7 @@ class BrandProfileResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.create_brand_profile_attributes_input
 
-            return capo_endusermessaging.types.create_brand_profile_attributes_input.redact_sensitive(
+            return capo_endusermessaging.types.create_brand_profile_attributes_input._redact_sensitive(
                 input_
             )
 
@@ -456,11 +454,11 @@ class BrandProfileResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.create_brand_profile_attributes_output
 
-            return capo_endusermessaging.types.create_brand_profile_attributes_output.redact_sensitive(
+            return capo_endusermessaging.types.create_brand_profile_attributes_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateBrandProfileAttributes",
@@ -537,11 +535,11 @@ class BrandProfileResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.create_registrations_from_brand_profile_input
 
-            return capo_endusermessaging.types.create_registrations_from_brand_profile_input.redact_sensitive(
+            return capo_endusermessaging.types.create_registrations_from_brand_profile_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateRegistrationsFromBrandProfile", redact_input=_redact_input
@@ -612,7 +610,7 @@ class BrandProfileResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.delete_brand_profile_attribute_input
 
-            return capo_endusermessaging.types.delete_brand_profile_attribute_input.redact_sensitive(
+            return capo_endusermessaging.types.delete_brand_profile_attribute_input._redact_sensitive(
                 input_
             )
 
@@ -621,11 +619,11 @@ class BrandProfileResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.delete_brand_profile_attribute_output
 
-            return capo_endusermessaging.types.delete_brand_profile_attribute_output.redact_sensitive(
+            return capo_endusermessaging.types.delete_brand_profile_attribute_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "DeleteBrandProfileAttribute",
@@ -692,7 +690,7 @@ class BrandProfileResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.get_brand_profile_attribute_input
 
-            return capo_endusermessaging.types.get_brand_profile_attribute_input.redact_sensitive(
+            return capo_endusermessaging.types.get_brand_profile_attribute_input._redact_sensitive(
                 input_
             )
 
@@ -701,11 +699,11 @@ class BrandProfileResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.get_brand_profile_attribute_output
 
-            return capo_endusermessaging.types.get_brand_profile_attribute_output.redact_sensitive(
+            return capo_endusermessaging.types.get_brand_profile_attribute_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetBrandProfileAttribute",
@@ -776,11 +774,11 @@ class BrandProfileResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.list_brand_profile_attributes_output
 
-            return capo_endusermessaging.types.list_brand_profile_attributes_output.redact_sensitive(
+            return capo_endusermessaging.types.list_brand_profile_attributes_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListBrandProfileAttributes", redact_output=_redact_output
@@ -847,7 +845,7 @@ class BrandProfileResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRegistrationsFromBrandProfile")
         )
         input_: capo_endusermessaging.types.list_registrations_from_brand_profile_input.ListRegistrationsFromBrandProfileInput = {
@@ -927,7 +925,7 @@ class BrandProfileResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.update_brand_profile_attribute_input
 
-            return capo_endusermessaging.types.update_brand_profile_attribute_input.redact_sensitive(
+            return capo_endusermessaging.types.update_brand_profile_attribute_input._redact_sensitive(
                 input_
             )
 
@@ -936,11 +934,11 @@ class BrandProfileResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.update_brand_profile_attribute_output
 
-            return capo_endusermessaging.types.update_brand_profile_attribute_output.redact_sensitive(
+            return capo_endusermessaging.types.update_brand_profile_attribute_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateBrandProfileAttribute",
@@ -1026,11 +1024,11 @@ class BrandProfileResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.update_brand_profile_from_registration_input
 
-            return capo_endusermessaging.types.update_brand_profile_from_registration_input.redact_sensitive(
+            return capo_endusermessaging.types.update_brand_profile_from_registration_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateBrandProfileFromRegistration", redact_input=_redact_input
@@ -1113,11 +1111,11 @@ class BrandProfileResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.update_registrations_from_brand_profile_input
 
-            return capo_endusermessaging.types.update_registrations_from_brand_profile_input.redact_sensitive(
+            return capo_endusermessaging.types.update_registrations_from_brand_profile_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateRegistrationsFromBrandProfile", redact_input=_redact_input
@@ -1199,11 +1197,11 @@ class BrandProfileResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.create_brand_profile_from_registration_input
 
-            return capo_endusermessaging.types.create_brand_profile_from_registration_input.redact_sensitive(
+            return capo_endusermessaging.types.create_brand_profile_from_registration_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateBrandProfileFromRegistration", redact_input=_redact_input
@@ -1288,13 +1286,11 @@ class AsyncBrandProfileResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.create_brand_profile_input
 
-            return (
-                capo_endusermessaging.types.create_brand_profile_input.redact_sensitive(
-                    input_
-                )
+            return capo_endusermessaging.types.create_brand_profile_input._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateBrandProfile", redact_input=_redact_input),
         )
@@ -1357,7 +1353,7 @@ class AsyncBrandProfileResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetBrandProfile")
         )
         input_: capo_endusermessaging.types.get_brand_profile_input.GetBrandProfileInput = {
@@ -1419,7 +1415,7 @@ class AsyncBrandProfileResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateBrandProfile")
         )
         input_: capo_endusermessaging.types.update_brand_profile_input.UpdateBrandProfileInput = {
@@ -1479,7 +1475,7 @@ class AsyncBrandProfileResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteBrandProfile")
         )
         input_: capo_endusermessaging.types.delete_brand_profile_input.DeleteBrandProfileInput = {
@@ -1539,7 +1535,7 @@ class AsyncBrandProfileResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListBrandProfiles")
         )
         input_: capo_endusermessaging.types.list_brand_profiles_input.ListBrandProfilesInput = {}
@@ -1609,7 +1605,7 @@ class AsyncBrandProfileResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.create_brand_profile_attributes_input
 
-            return capo_endusermessaging.types.create_brand_profile_attributes_input.redact_sensitive(
+            return capo_endusermessaging.types.create_brand_profile_attributes_input._redact_sensitive(
                 input_
             )
 
@@ -1618,11 +1614,11 @@ class AsyncBrandProfileResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.create_brand_profile_attributes_output
 
-            return capo_endusermessaging.types.create_brand_profile_attributes_output.redact_sensitive(
+            return capo_endusermessaging.types.create_brand_profile_attributes_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateBrandProfileAttributes",
@@ -1700,11 +1696,11 @@ class AsyncBrandProfileResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.create_registrations_from_brand_profile_input
 
-            return capo_endusermessaging.types.create_registrations_from_brand_profile_input.redact_sensitive(
+            return capo_endusermessaging.types.create_registrations_from_brand_profile_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateRegistrationsFromBrandProfile", redact_input=_redact_input
@@ -1776,7 +1772,7 @@ class AsyncBrandProfileResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.delete_brand_profile_attribute_input
 
-            return capo_endusermessaging.types.delete_brand_profile_attribute_input.redact_sensitive(
+            return capo_endusermessaging.types.delete_brand_profile_attribute_input._redact_sensitive(
                 input_
             )
 
@@ -1785,11 +1781,11 @@ class AsyncBrandProfileResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.delete_brand_profile_attribute_output
 
-            return capo_endusermessaging.types.delete_brand_profile_attribute_output.redact_sensitive(
+            return capo_endusermessaging.types.delete_brand_profile_attribute_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "DeleteBrandProfileAttribute",
@@ -1857,7 +1853,7 @@ class AsyncBrandProfileResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.get_brand_profile_attribute_input
 
-            return capo_endusermessaging.types.get_brand_profile_attribute_input.redact_sensitive(
+            return capo_endusermessaging.types.get_brand_profile_attribute_input._redact_sensitive(
                 input_
             )
 
@@ -1866,11 +1862,11 @@ class AsyncBrandProfileResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.get_brand_profile_attribute_output
 
-            return capo_endusermessaging.types.get_brand_profile_attribute_output.redact_sensitive(
+            return capo_endusermessaging.types.get_brand_profile_attribute_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetBrandProfileAttribute",
@@ -1942,11 +1938,11 @@ class AsyncBrandProfileResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.list_brand_profile_attributes_output
 
-            return capo_endusermessaging.types.list_brand_profile_attributes_output.redact_sensitive(
+            return capo_endusermessaging.types.list_brand_profile_attributes_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListBrandProfileAttributes", redact_output=_redact_output
@@ -2014,7 +2010,7 @@ class AsyncBrandProfileResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRegistrationsFromBrandProfile")
         )
         input_: capo_endusermessaging.types.list_registrations_from_brand_profile_input.ListRegistrationsFromBrandProfileInput = {
@@ -2095,7 +2091,7 @@ class AsyncBrandProfileResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.update_brand_profile_attribute_input
 
-            return capo_endusermessaging.types.update_brand_profile_attribute_input.redact_sensitive(
+            return capo_endusermessaging.types.update_brand_profile_attribute_input._redact_sensitive(
                 input_
             )
 
@@ -2104,11 +2100,11 @@ class AsyncBrandProfileResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.update_brand_profile_attribute_output
 
-            return capo_endusermessaging.types.update_brand_profile_attribute_output.redact_sensitive(
+            return capo_endusermessaging.types.update_brand_profile_attribute_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateBrandProfileAttribute",
@@ -2195,11 +2191,11 @@ class AsyncBrandProfileResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.update_brand_profile_from_registration_input
 
-            return capo_endusermessaging.types.update_brand_profile_from_registration_input.redact_sensitive(
+            return capo_endusermessaging.types.update_brand_profile_from_registration_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateBrandProfileFromRegistration", redact_input=_redact_input
@@ -2283,11 +2279,11 @@ class AsyncBrandProfileResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.update_registrations_from_brand_profile_input
 
-            return capo_endusermessaging.types.update_registrations_from_brand_profile_input.redact_sensitive(
+            return capo_endusermessaging.types.update_registrations_from_brand_profile_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateRegistrationsFromBrandProfile", redact_input=_redact_input
@@ -2370,11 +2366,11 @@ class AsyncBrandProfileResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.create_brand_profile_from_registration_input
 
-            return capo_endusermessaging.types.create_brand_profile_from_registration_input.redact_sensitive(
+            return capo_endusermessaging.types.create_brand_profile_from_registration_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateBrandProfileFromRegistration", redact_input=_redact_input

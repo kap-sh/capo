@@ -16,14 +16,14 @@ class ResourceDataSyncDestinationDataSharing(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceDataSyncDestinationDataSharing) -> dict:
+def _serialize_aws_json_1_1(value: ResourceDataSyncDestinationDataSharing) -> dict:
     out: dict = {}
     if "destination_data_sharing_type" in value:
         out["DestinationDataSharingType"] = value["destination_data_sharing_type"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncDestinationDataSharing:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncDestinationDataSharing:
     out: ResourceDataSyncDestinationDataSharing = {}  # type: ignore[typeddict-item]
     if data.get("DestinationDataSharingType") is not None:
         out["destination_data_sharing_type"] = data["DestinationDataSharingType"]

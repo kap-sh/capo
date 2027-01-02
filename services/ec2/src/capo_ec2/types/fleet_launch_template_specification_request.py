@@ -29,7 +29,7 @@ class FleetLaunchTemplateSpecificationRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: FleetLaunchTemplateSpecificationRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -54,7 +54,7 @@ def serialize_ec2_query(
         )
 
 
-def redact_sensitive(value: FleetLaunchTemplateSpecificationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: FleetLaunchTemplateSpecificationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "launch_template_specification_user_data" in value:
         out["launch_template_specification_user_data"] = (

@@ -16,7 +16,7 @@ class UpdateSubscriptionsToEventBridgeMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateSubscriptionsToEventBridgeMessage) -> dict:
+def _serialize_aws_json_1_1(value: UpdateSubscriptionsToEventBridgeMessage) -> dict:
     out: dict = {}
     if "force_move" in value:
         out["ForceMove"] = value["force_move"]

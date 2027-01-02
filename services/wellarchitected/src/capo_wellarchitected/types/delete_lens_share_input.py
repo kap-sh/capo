@@ -19,6 +19,6 @@ class DeleteLensShareInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteLensShareInput) -> dict:
+def _serialize_json(value: DeleteLensShareInput) -> dict:
     out: dict = {}
     return out

@@ -26,24 +26,24 @@ class CreateCisScanConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCisScanConfigurationRequest) -> dict:
+def _serialize_json(value: CreateCisScanConfigurationRequest) -> dict:
     out: dict = {}
     out["scanName"] = value["scan_name"]
     import capo_inspector2.types.cis_security_level
 
-    out["securityLevel"] = capo_inspector2.types.cis_security_level.serialize_json(
+    out["securityLevel"] = capo_inspector2.types.cis_security_level._serialize_json(
         value["security_level"]
     )
     import capo_inspector2.types.schedule
 
-    out["schedule"] = capo_inspector2.types.schedule.serialize_json(value["schedule"])
+    out["schedule"] = capo_inspector2.types.schedule._serialize_json(value["schedule"])
     import capo_inspector2.types.create_cis_targets
 
-    out["targets"] = capo_inspector2.types.create_cis_targets.serialize_json(
+    out["targets"] = capo_inspector2.types.create_cis_targets._serialize_json(
         value["targets"]
     )
     if "tags" in value:
         import capo_inspector2.types.cis_tag_map
 
-        out["tags"] = capo_inspector2.types.cis_tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_inspector2.types.cis_tag_map._serialize_json(value["tags"])
     return out

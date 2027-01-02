@@ -18,7 +18,7 @@ class ReferenceLink(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ReferenceLink:
+def _deserialize_query(el: Element) -> ReferenceLink:
     out: ReferenceLink = {}  # type: ignore[typeddict-item]
     child_text = el.find("Text")
     if child_text is not None:

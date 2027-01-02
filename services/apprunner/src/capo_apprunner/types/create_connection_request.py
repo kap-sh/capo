@@ -20,18 +20,18 @@ class CreateConnectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateConnectionRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateConnectionRequest) -> dict:
     out: dict = {}
     out["ConnectionName"] = value["connection_name"]
     import capo_apprunner.types.provider_type
 
-    out["ProviderType"] = capo_apprunner.types.provider_type.serialize_aws_json_1_0(
+    out["ProviderType"] = capo_apprunner.types.provider_type._serialize_aws_json_1_0(
         value["provider_type"]
     )
     if "tags" in value:
         import capo_apprunner.types.tag_list
 
-        out["Tags"] = capo_apprunner.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_apprunner.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     return out

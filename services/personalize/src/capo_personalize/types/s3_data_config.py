@@ -17,7 +17,7 @@ class S3DataConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3DataConfig) -> dict:
+def _serialize_aws_json_1_1(value: S3DataConfig) -> dict:
     out: dict = {}
     out["path"] = value["path"]
     if "kms_key_arn" in value:
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: S3DataConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3DataConfig:
+def _deserialize_aws_json_1_1(data: dict) -> S3DataConfig:
     out: S3DataConfig = {}  # type: ignore[typeddict-item]
     if data.get("path") is not None:
         out["path"] = data["path"]

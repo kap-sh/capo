@@ -16,7 +16,7 @@ class PostWhatsAppMessageMediaOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PostWhatsAppMessageMediaOutput:
+def _deserialize_json(data: dict) -> PostWhatsAppMessageMediaOutput:
     out: PostWhatsAppMessageMediaOutput = {}  # type: ignore[typeddict-item]
     if data.get("mediaId") is not None:
         out["media_id"] = data["mediaId"]

@@ -16,13 +16,13 @@ class DescribeEC2InstanceLimitsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeEC2InstanceLimitsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeEC2InstanceLimitsOutput:
     out: DescribeEC2InstanceLimitsOutput = {}  # type: ignore[typeddict-item]
     if data.get("EC2InstanceLimits") is not None:
         import capo_gamelift.types.ec2_instance_limit_list
 
         out["ec2_instance_limits"] = (
-            capo_gamelift.types.ec2_instance_limit_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.ec2_instance_limit_list._deserialize_aws_json_1_1(
                 data["EC2InstanceLimits"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEC2InstanceLimitsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeEC2InstanceLimitsOutput:
+def _deserialize_cbor(data: dict) -> DescribeEC2InstanceLimitsOutput:
     out: DescribeEC2InstanceLimitsOutput = {}  # type: ignore[typeddict-item]
     if data.get("EC2InstanceLimits") is not None:
         import capo_gamelift.types.ec2_instance_limit_list
 
         out["ec2_instance_limits"] = (
-            capo_gamelift.types.ec2_instance_limit_list.deserialize_cbor(
+            capo_gamelift.types.ec2_instance_limit_list._deserialize_cbor(
                 data["EC2InstanceLimits"]
             )
         )

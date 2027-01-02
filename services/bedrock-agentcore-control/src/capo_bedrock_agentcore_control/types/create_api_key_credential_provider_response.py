@@ -32,13 +32,13 @@ class CreateApiKeyCredentialProviderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateApiKeyCredentialProviderResponse:
+def _deserialize_json(data: dict) -> CreateApiKeyCredentialProviderResponse:
     out: CreateApiKeyCredentialProviderResponse = {}  # type: ignore[typeddict-item]
     if data.get("apiKeySecretArn") is not None:
         import capo_bedrock_agentcore_control.types.secret
 
         out["api_key_secret_arn"] = (
-            capo_bedrock_agentcore_control.types.secret.deserialize_json(
+            capo_bedrock_agentcore_control.types.secret._deserialize_json(
                 data["apiKeySecretArn"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> CreateApiKeyCredentialProviderResponse:
         import capo_bedrock_agentcore_control.types.secret_source_type
 
         out["api_key_secret_source"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.secret_source_type._deserialize_json(
                 data["apiKeySecretSource"]
             )
         )

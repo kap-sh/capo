@@ -21,7 +21,7 @@ class Alarm(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Alarm:
+def _deserialize_query(el: Element) -> Alarm:
     out: Alarm = {}  # type: ignore[typeddict-item]
     child_alarm_name = el.find("AlarmName")
     if child_alarm_name is not None:

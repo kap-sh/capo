@@ -13,12 +13,12 @@ RegionalEndpoints: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegionalEndpoints:
+def _deserialize_json(data: dict) -> RegionalEndpoints:
     out: RegionalEndpoints = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_lambda_web.types.regional_endpoint
 
-        out[key] = capo_lambda_web.types.regional_endpoint.deserialize_json(value)
+        out[key] = capo_lambda_web.types.regional_endpoint._deserialize_json(value)
     return out

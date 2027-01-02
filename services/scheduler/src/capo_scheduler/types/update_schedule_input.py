@@ -56,7 +56,7 @@ class UpdateScheduleInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateScheduleInput) -> dict:
+def _serialize_json(value: UpdateScheduleInput) -> dict:
     out: dict = {}
     if "group_name" in value:
         out["GroupName"] = value["group_name"]
@@ -64,13 +64,15 @@ def serialize_json(value: UpdateScheduleInput) -> dict:
     if "start_date" in value:
         import capo_scheduler.types.start_date
 
-        out["StartDate"] = capo_scheduler.types.start_date.serialize_json(
+        out["StartDate"] = capo_scheduler.types.start_date._serialize_json(
             value["start_date"]
         )
     if "end_date" in value:
         import capo_scheduler.types.end_date
 
-        out["EndDate"] = capo_scheduler.types.end_date.serialize_json(value["end_date"])
+        out["EndDate"] = capo_scheduler.types.end_date._serialize_json(
+            value["end_date"]
+        )
     if "description" in value:
         out["Description"] = value["description"]
     if "schedule_expression_timezone" in value:
@@ -81,11 +83,11 @@ def serialize_json(value: UpdateScheduleInput) -> dict:
         out["KmsKeyArn"] = value["kms_key_arn"]
     import capo_scheduler.types.target
 
-    out["Target"] = capo_scheduler.types.target.serialize_json(value["target"])
+    out["Target"] = capo_scheduler.types.target._serialize_json(value["target"])
     import capo_scheduler.types.flexible_time_window
 
     out["FlexibleTimeWindow"] = (
-        capo_scheduler.types.flexible_time_window.serialize_json(
+        capo_scheduler.types.flexible_time_window._serialize_json(
             value["flexible_time_window"]
         )
     )

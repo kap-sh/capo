@@ -11,12 +11,12 @@ ApplicationInstances: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ApplicationInstances:
+def _deserialize_json(data: list) -> ApplicationInstances:
     import capo_panorama.types.application_instance
 
     out: ApplicationInstances = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_panorama.types.application_instance.deserialize_json(item))
+        out.append(capo_panorama.types.application_instance._deserialize_json(item))
     return out

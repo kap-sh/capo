@@ -64,7 +64,7 @@ class GcpMySQLSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GcpMySQLSettings) -> dict:
+def _serialize_aws_json_1_1(value: GcpMySQLSettings) -> dict:
     out: dict = {}
     if "after_connect_script" in value:
         out["AfterConnectScript"] = value["after_connect_script"]
@@ -80,7 +80,7 @@ def serialize_aws_json_1_1(value: GcpMySQLSettings) -> dict:
         import capo_database_migration_service.types.target_db_type
 
         out["TargetDbType"] = (
-            capo_database_migration_service.types.target_db_type.serialize_aws_json_1_1(
+            capo_database_migration_service.types.target_db_type._serialize_aws_json_1_1(
                 value["target_db_type"]
             )
         )
@@ -105,7 +105,7 @@ def serialize_aws_json_1_1(value: GcpMySQLSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GcpMySQLSettings:
+def _deserialize_aws_json_1_1(data: dict) -> GcpMySQLSettings:
     out: GcpMySQLSettings = {}  # type: ignore[typeddict-item]
     if data.get("AfterConnectScript") is not None:
         out["after_connect_script"] = data["AfterConnectScript"]
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_1(data: dict) -> GcpMySQLSettings:
         import capo_database_migration_service.types.target_db_type
 
         out["target_db_type"] = (
-            capo_database_migration_service.types.target_db_type.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.target_db_type._deserialize_aws_json_1_1(
                 data["TargetDbType"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_aws_json_1_1(data: dict) -> GcpMySQLSettings:
     return out
 
 
-def redact_sensitive(value: GcpMySQLSettings) -> dict[str, Any]:
+def _redact_sensitive(value: GcpMySQLSettings) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

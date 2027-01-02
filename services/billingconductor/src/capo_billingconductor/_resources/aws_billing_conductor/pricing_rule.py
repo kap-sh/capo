@@ -136,12 +136,12 @@ class PricingRule:
             import capo_billingconductor.types.create_pricing_rule_input
 
             return (
-                capo_billingconductor.types.create_pricing_rule_input.redact_sensitive(
+                capo_billingconductor.types.create_pricing_rule_input._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreatePricingRule", redact_input=_redact_input),
         )
@@ -241,7 +241,7 @@ class PricingRule:
             import capo_billingconductor.types.update_pricing_rule_input
 
             return (
-                capo_billingconductor.types.update_pricing_rule_input.redact_sensitive(
+                capo_billingconductor.types.update_pricing_rule_input._redact_sensitive(
                     input_
                 )
             )
@@ -251,13 +251,11 @@ class PricingRule:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.update_pricing_rule_output
 
-            return (
-                capo_billingconductor.types.update_pricing_rule_output.redact_sensitive(
-                    output
-                )
+            return capo_billingconductor.types.update_pricing_rule_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdatePricingRule",
@@ -323,7 +321,7 @@ class PricingRule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePricingRule")
         )
         input_: capo_billingconductor.types.delete_pricing_rule_input.DeletePricingRuleInput = {
@@ -389,12 +387,12 @@ class PricingRule:
             import capo_billingconductor.types.list_pricing_rules_output
 
             return (
-                capo_billingconductor.types.list_pricing_rules_output.redact_sensitive(
+                capo_billingconductor.types.list_pricing_rules_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListPricingRules", redact_output=_redact_output),
         )
@@ -460,7 +458,7 @@ class PricingRule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListPricingRulesAssociatedToPricingPlan"),
         )
@@ -563,12 +561,12 @@ class AsyncPricingRule:
             import capo_billingconductor.types.create_pricing_rule_input
 
             return (
-                capo_billingconductor.types.create_pricing_rule_input.redact_sensitive(
+                capo_billingconductor.types.create_pricing_rule_input._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreatePricingRule", redact_input=_redact_input),
         )
@@ -669,7 +667,7 @@ class AsyncPricingRule:
             import capo_billingconductor.types.update_pricing_rule_input
 
             return (
-                capo_billingconductor.types.update_pricing_rule_input.redact_sensitive(
+                capo_billingconductor.types.update_pricing_rule_input._redact_sensitive(
                     input_
                 )
             )
@@ -679,13 +677,11 @@ class AsyncPricingRule:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.update_pricing_rule_output
 
-            return (
-                capo_billingconductor.types.update_pricing_rule_output.redact_sensitive(
-                    output
-                )
+            return capo_billingconductor.types.update_pricing_rule_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdatePricingRule",
@@ -752,7 +748,7 @@ class AsyncPricingRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePricingRule")
         )
         input_: capo_billingconductor.types.delete_pricing_rule_input.DeletePricingRuleInput = {
@@ -819,12 +815,12 @@ class AsyncPricingRule:
             import capo_billingconductor.types.list_pricing_rules_output
 
             return (
-                capo_billingconductor.types.list_pricing_rules_output.redact_sensitive(
+                capo_billingconductor.types.list_pricing_rules_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListPricingRules", redact_output=_redact_output),
         )
@@ -891,7 +887,7 @@ class AsyncPricingRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListPricingRulesAssociatedToPricingPlan"),
         )

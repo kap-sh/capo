@@ -11,7 +11,7 @@ CvssScoreAdjustmentList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CvssScoreAdjustmentList:
+def _deserialize_aws_json_1_1(data: list) -> CvssScoreAdjustmentList:
     import capo_ecr_public.types.cvss_score_adjustment
 
     out: CvssScoreAdjustmentList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> CvssScoreAdjustmentList:
         if item is None:
             continue
         out.append(
-            capo_ecr_public.types.cvss_score_adjustment.deserialize_aws_json_1_1(item)
+            capo_ecr_public.types.cvss_score_adjustment._deserialize_aws_json_1_1(item)
         )
     return out

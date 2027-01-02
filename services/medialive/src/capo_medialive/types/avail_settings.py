@@ -21,17 +21,17 @@ class AvailSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AvailSettings) -> dict:
+def _serialize_json(value: AvailSettings) -> dict:
     out: dict = {}
     if "esam" in value:
         import capo_medialive.types.esam
 
-        out["esam"] = capo_medialive.types.esam.serialize_json(value["esam"])
+        out["esam"] = capo_medialive.types.esam._serialize_json(value["esam"])
     if "scte35_splice_insert" in value:
         import capo_medialive.types.scte35_splice_insert
 
         out["scte35SpliceInsert"] = (
-            capo_medialive.types.scte35_splice_insert.serialize_json(
+            capo_medialive.types.scte35_splice_insert._serialize_json(
                 value["scte35_splice_insert"]
             )
         )
@@ -39,24 +39,24 @@ def serialize_json(value: AvailSettings) -> dict:
         import capo_medialive.types.scte35_time_signal_apos
 
         out["scte35TimeSignalApos"] = (
-            capo_medialive.types.scte35_time_signal_apos.serialize_json(
+            capo_medialive.types.scte35_time_signal_apos._serialize_json(
                 value["scte35_time_signal_apos"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AvailSettings:
+def _deserialize_json(data: dict) -> AvailSettings:
     out: AvailSettings = {}  # type: ignore[typeddict-item]
     if data.get("esam") is not None:
         import capo_medialive.types.esam
 
-        out["esam"] = capo_medialive.types.esam.deserialize_json(data["esam"])
+        out["esam"] = capo_medialive.types.esam._deserialize_json(data["esam"])
     if data.get("scte35SpliceInsert") is not None:
         import capo_medialive.types.scte35_splice_insert
 
         out["scte35_splice_insert"] = (
-            capo_medialive.types.scte35_splice_insert.deserialize_json(
+            capo_medialive.types.scte35_splice_insert._deserialize_json(
                 data["scte35SpliceInsert"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> AvailSettings:
         import capo_medialive.types.scte35_time_signal_apos
 
         out["scte35_time_signal_apos"] = (
-            capo_medialive.types.scte35_time_signal_apos.deserialize_json(
+            capo_medialive.types.scte35_time_signal_apos._deserialize_json(
                 data["scte35TimeSignalApos"]
             )
         )

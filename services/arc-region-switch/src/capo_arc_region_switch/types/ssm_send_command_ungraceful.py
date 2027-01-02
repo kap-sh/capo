@@ -16,26 +16,26 @@ class SsmSendCommandUngraceful(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SsmSendCommandUngraceful) -> dict:
+def _serialize_aws_json_1_0(value: SsmSendCommandUngraceful) -> dict:
     out: dict = {}
     if "behavior" in value:
         import capo_arc_region_switch.types.ssm_send_command_ungraceful_behavior
 
         out["behavior"] = (
-            capo_arc_region_switch.types.ssm_send_command_ungraceful_behavior.serialize_aws_json_1_0(
+            capo_arc_region_switch.types.ssm_send_command_ungraceful_behavior._serialize_aws_json_1_0(
                 value["behavior"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SsmSendCommandUngraceful:
+def _deserialize_aws_json_1_0(data: dict) -> SsmSendCommandUngraceful:
     out: SsmSendCommandUngraceful = {}  # type: ignore[typeddict-item]
     if data.get("behavior") is not None:
         import capo_arc_region_switch.types.ssm_send_command_ungraceful_behavior
 
         out["behavior"] = (
-            capo_arc_region_switch.types.ssm_send_command_ungraceful_behavior.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.ssm_send_command_ungraceful_behavior._deserialize_aws_json_1_0(
                 data["behavior"]
             )
         )
@@ -43,26 +43,26 @@ def deserialize_aws_json_1_0(data: dict) -> SsmSendCommandUngraceful:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SsmSendCommandUngraceful) -> dict:
+def _serialize_cbor(value: SsmSendCommandUngraceful) -> dict:
     out: dict = {}
     if "behavior" in value:
         import capo_arc_region_switch.types.ssm_send_command_ungraceful_behavior
 
         out["behavior"] = (
-            capo_arc_region_switch.types.ssm_send_command_ungraceful_behavior.serialize_cbor(
+            capo_arc_region_switch.types.ssm_send_command_ungraceful_behavior._serialize_cbor(
                 value["behavior"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> SsmSendCommandUngraceful:
+def _deserialize_cbor(data: dict) -> SsmSendCommandUngraceful:
     out: SsmSendCommandUngraceful = {}  # type: ignore[typeddict-item]
     if data.get("behavior") is not None:
         import capo_arc_region_switch.types.ssm_send_command_ungraceful_behavior
 
         out["behavior"] = (
-            capo_arc_region_switch.types.ssm_send_command_ungraceful_behavior.deserialize_cbor(
+            capo_arc_region_switch.types.ssm_send_command_ungraceful_behavior._deserialize_cbor(
                 data["behavior"]
             )
         )

@@ -16,6 +16,6 @@ class GetAutomatedReasoningPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAutomatedReasoningPolicyRequest) -> dict:
+def _serialize_json(value: GetAutomatedReasoningPolicyRequest) -> dict:
     out: dict = {}
     return out

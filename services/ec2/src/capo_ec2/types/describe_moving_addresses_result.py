@@ -21,14 +21,14 @@ class DescribeMovingAddressesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeMovingAddressesResult:
+def _deserialize_ec2_query(el: Element) -> DescribeMovingAddressesResult:
     out: DescribeMovingAddressesResult = {}  # type: ignore[typeddict-item]
     child_moving_address_statuses = el.find("movingAddressStatusSet")
     if child_moving_address_statuses is not None:
         import capo_ec2.types.moving_address_status_set
 
         out["moving_address_statuses"] = (
-            capo_ec2.types.moving_address_status_set.deserialize_ec2_query(
+            capo_ec2.types.moving_address_status_set._deserialize_ec2_query(
                 child_moving_address_statuses
             )
         )

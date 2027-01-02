@@ -9,7 +9,7 @@ class VoutFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VoutFilter) -> dict:
+def _serialize_json(value: VoutFilter) -> dict:
     out: dict = {}
     out["voutSpent"] = value["vout_spent"]
     return out

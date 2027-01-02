@@ -9,9 +9,9 @@ ListingMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListingMode) -> str:
+def _serialize_json(value: ListingMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ListingMode:
+def _deserialize_json(data: str) -> ListingMode:
     return cast(ListingMode, data)

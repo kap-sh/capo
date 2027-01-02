@@ -20,7 +20,7 @@ class GlueDataSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GlueDataSource) -> dict:
+def _serialize_json(value: GlueDataSource) -> dict:
     out: dict = {}
     out["tableName"] = value["table_name"]
     out["databaseName"] = value["database_name"]
@@ -29,7 +29,7 @@ def serialize_json(value: GlueDataSource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GlueDataSource:
+def _deserialize_json(data: dict) -> GlueDataSource:
     out: GlueDataSource = {}  # type: ignore[typeddict-item]
     if data.get("tableName") is not None:
         out["table_name"] = data["tableName"]

@@ -51,19 +51,19 @@ class PutAlarmRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutAlarmRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutAlarmRequest) -> dict:
     out: dict = {}
     out["alarmName"] = value["alarm_name"]
     import capo_lightsail.types.metric_name
 
-    out["metricName"] = capo_lightsail.types.metric_name.serialize_aws_json_1_1(
+    out["metricName"] = capo_lightsail.types.metric_name._serialize_aws_json_1_1(
         value["metric_name"]
     )
     out["monitoredResourceName"] = value["monitored_resource_name"]
     import capo_lightsail.types.comparison_operator
 
     out["comparisonOperator"] = (
-        capo_lightsail.types.comparison_operator.serialize_aws_json_1_1(
+        capo_lightsail.types.comparison_operator._serialize_aws_json_1_1(
             value["comparison_operator"]
         )
     )
@@ -83,7 +83,7 @@ def serialize_aws_json_1_1(value: PutAlarmRequest) -> dict:
         import capo_lightsail.types.treat_missing_data
 
         out["treatMissingData"] = (
-            capo_lightsail.types.treat_missing_data.serialize_aws_json_1_1(
+            capo_lightsail.types.treat_missing_data._serialize_aws_json_1_1(
                 value["treat_missing_data"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_aws_json_1_1(value: PutAlarmRequest) -> dict:
         import capo_lightsail.types.contact_protocols_list
 
         out["contactProtocols"] = (
-            capo_lightsail.types.contact_protocols_list.serialize_aws_json_1_1(
+            capo_lightsail.types.contact_protocols_list._serialize_aws_json_1_1(
                 value["contact_protocols"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_aws_json_1_1(value: PutAlarmRequest) -> dict:
         import capo_lightsail.types.notification_trigger_list
 
         out["notificationTriggers"] = (
-            capo_lightsail.types.notification_trigger_list.serialize_aws_json_1_1(
+            capo_lightsail.types.notification_trigger_list._serialize_aws_json_1_1(
                 value["notification_triggers"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_aws_json_1_1(value: PutAlarmRequest) -> dict:
     if "tags" in value:
         import capo_lightsail.types.tag_list
 
-        out["tags"] = capo_lightsail.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_lightsail.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

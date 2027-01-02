@@ -11,12 +11,12 @@ TableOptimizerRuns: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TableOptimizerRuns:
+def _deserialize_aws_json_1_1(data: list) -> TableOptimizerRuns:
     import capo_glue.types.table_optimizer_run
 
     out: TableOptimizerRuns = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.table_optimizer_run.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.table_optimizer_run._deserialize_aws_json_1_1(item))
     return out

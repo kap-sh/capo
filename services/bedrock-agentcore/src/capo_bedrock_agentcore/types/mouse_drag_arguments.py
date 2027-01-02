@@ -22,7 +22,7 @@ class MouseDragArguments(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MouseDragArguments) -> dict:
+def _serialize_json(value: MouseDragArguments) -> dict:
     out: dict = {}
     out["endX"] = value["end_x"]
     out["endY"] = value["end_y"]
@@ -31,7 +31,7 @@ def serialize_json(value: MouseDragArguments) -> dict:
     if "button" in value:
         import capo_bedrock_agentcore.types.mouse_button
 
-        out["button"] = capo_bedrock_agentcore.types.mouse_button.serialize_json(
+        out["button"] = capo_bedrock_agentcore.types.mouse_button._serialize_json(
             value["button"]
         )
     return out

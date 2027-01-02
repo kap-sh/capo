@@ -16,7 +16,7 @@ class UpdateLandingZoneOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateLandingZoneOutput:
+def _deserialize_json(data: dict) -> UpdateLandingZoneOutput:
     out: UpdateLandingZoneOutput = {}  # type: ignore[typeddict-item]
     if data.get("operationIdentifier") is not None:
         out["operation_identifier"] = data["operationIdentifier"]

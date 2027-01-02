@@ -11,12 +11,12 @@ ListOfUsagePlanKey: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListOfUsagePlanKey:
+def _deserialize_json(data: list) -> ListOfUsagePlanKey:
     import capo_api_gateway.types.usage_plan_key
 
     out: ListOfUsagePlanKey = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_api_gateway.types.usage_plan_key.deserialize_json(item))
+        out.append(capo_api_gateway.types.usage_plan_key._deserialize_json(item))
     return out

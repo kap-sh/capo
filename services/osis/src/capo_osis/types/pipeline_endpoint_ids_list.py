@@ -11,5 +11,5 @@ PipelineEndpointIdsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipelineEndpointIdsList) -> list:
+def _serialize_json(value: PipelineEndpointIdsList) -> list:
     return list(value)

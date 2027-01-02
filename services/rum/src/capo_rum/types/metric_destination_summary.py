@@ -20,7 +20,7 @@ class MetricDestinationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MetricDestinationSummary:
+def _deserialize_json(data: dict) -> MetricDestinationSummary:
     out: MetricDestinationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Destination") is not None:
         out["destination"] = data["Destination"]

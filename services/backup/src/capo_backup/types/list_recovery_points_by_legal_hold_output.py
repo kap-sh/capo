@@ -19,13 +19,13 @@ class ListRecoveryPointsByLegalHoldOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRecoveryPointsByLegalHoldOutput:
+def _deserialize_json(data: dict) -> ListRecoveryPointsByLegalHoldOutput:
     out: ListRecoveryPointsByLegalHoldOutput = {}  # type: ignore[typeddict-item]
     if data.get("RecoveryPoints") is not None:
         import capo_backup.types.recovery_points_list
 
         out["recovery_points"] = (
-            capo_backup.types.recovery_points_list.deserialize_json(
+            capo_backup.types.recovery_points_list._deserialize_json(
                 data["RecoveryPoints"]
             )
         )

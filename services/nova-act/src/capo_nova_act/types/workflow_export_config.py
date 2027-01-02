@@ -17,7 +17,7 @@ class WorkflowExportConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkflowExportConfig) -> dict:
+def _serialize_json(value: WorkflowExportConfig) -> dict:
     out: dict = {}
     out["s3BucketName"] = value["s3_bucket_name"]
     if "s3_key_prefix" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: WorkflowExportConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WorkflowExportConfig:
+def _deserialize_json(data: dict) -> WorkflowExportConfig:
     out: WorkflowExportConfig = {}  # type: ignore[typeddict-item]
     if data.get("s3BucketName") is not None:
         out["s3_bucket_name"] = data["s3BucketName"]

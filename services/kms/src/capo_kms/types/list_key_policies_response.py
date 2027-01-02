@@ -20,12 +20,12 @@ class ListKeyPoliciesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListKeyPoliciesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListKeyPoliciesResponse:
     out: ListKeyPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("PolicyNames") is not None:
         import capo_kms.types.policy_name_list
 
-        out["policy_names"] = capo_kms.types.policy_name_list.deserialize_aws_json_1_1(
+        out["policy_names"] = capo_kms.types.policy_name_list._deserialize_aws_json_1_1(
             data["PolicyNames"]
         )
     if data.get("NextMarker") is not None:

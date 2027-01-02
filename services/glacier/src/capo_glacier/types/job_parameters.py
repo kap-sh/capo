@@ -39,7 +39,7 @@ class JobParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobParameters) -> dict:
+def _serialize_json(value: JobParameters) -> dict:
     out: dict = {}
     if "format" in value:
         out["Format"] = value["format"]
@@ -59,20 +59,20 @@ def serialize_json(value: JobParameters) -> dict:
         import capo_glacier.types.inventory_retrieval_job_input
 
         out["InventoryRetrievalParameters"] = (
-            capo_glacier.types.inventory_retrieval_job_input.serialize_json(
+            capo_glacier.types.inventory_retrieval_job_input._serialize_json(
                 value["inventory_retrieval_parameters"]
             )
         )
     if "select_parameters" in value:
         import capo_glacier.types.select_parameters
 
-        out["SelectParameters"] = capo_glacier.types.select_parameters.serialize_json(
+        out["SelectParameters"] = capo_glacier.types.select_parameters._serialize_json(
             value["select_parameters"]
         )
     if "output_location" in value:
         import capo_glacier.types.output_location
 
-        out["OutputLocation"] = capo_glacier.types.output_location.serialize_json(
+        out["OutputLocation"] = capo_glacier.types.output_location._serialize_json(
             value["output_location"]
         )
     return out

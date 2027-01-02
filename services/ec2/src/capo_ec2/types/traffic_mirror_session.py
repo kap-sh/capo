@@ -36,7 +36,7 @@ class TrafficMirrorSession(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TrafficMirrorSession:
+def _deserialize_ec2_query(el: Element) -> TrafficMirrorSession:
     out: TrafficMirrorSession = {}  # type: ignore[typeddict-item]
     child_traffic_mirror_session_id = el.find("trafficMirrorSessionId")
     if child_traffic_mirror_session_id is not None:
@@ -71,5 +71,5 @@ def deserialize_ec2_query(el: Element) -> TrafficMirrorSession:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

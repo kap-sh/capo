@@ -11,13 +11,13 @@ PackageGroupAllowedRepositoryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageGroupAllowedRepositoryList) -> list:
+def _serialize_json(value: PackageGroupAllowedRepositoryList) -> list:
     import capo_codeartifact.types.package_group_allowed_repository
 
     out: list = []
     for item in value:
         out.append(
-            capo_codeartifact.types.package_group_allowed_repository.serialize_json(
+            capo_codeartifact.types.package_group_allowed_repository._serialize_json(
                 item
             )
         )

@@ -8,6 +8,6 @@ class UpdateSystemTableResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateSystemTableResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateSystemTableResponse:
     out: UpdateSystemTableResponse = {}  # type: ignore[typeddict-item]
     return out

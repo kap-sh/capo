@@ -10,9 +10,9 @@ LoggingLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoggingLevel) -> str:
+def _serialize_json(value: LoggingLevel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> LoggingLevel:
+def _deserialize_json(data: str) -> LoggingLevel:
     return cast(LoggingLevel, data)

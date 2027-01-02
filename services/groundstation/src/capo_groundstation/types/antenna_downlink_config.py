@@ -16,23 +16,23 @@ class AntennaDownlinkConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AntennaDownlinkConfig) -> dict:
+def _serialize_json(value: AntennaDownlinkConfig) -> dict:
     out: dict = {}
     import capo_groundstation.types.spectrum_config
 
-    out["spectrumConfig"] = capo_groundstation.types.spectrum_config.serialize_json(
+    out["spectrumConfig"] = capo_groundstation.types.spectrum_config._serialize_json(
         value["spectrum_config"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> AntennaDownlinkConfig:
+def _deserialize_json(data: dict) -> AntennaDownlinkConfig:
     out: AntennaDownlinkConfig = {}  # type: ignore[typeddict-item]
     if data.get("spectrumConfig") is not None:
         import capo_groundstation.types.spectrum_config
 
         out["spectrum_config"] = (
-            capo_groundstation.types.spectrum_config.deserialize_json(
+            capo_groundstation.types.spectrum_config._deserialize_json(
                 data["spectrumConfig"]
             )
         )

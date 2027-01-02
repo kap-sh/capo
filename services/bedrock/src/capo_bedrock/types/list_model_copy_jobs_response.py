@@ -19,7 +19,7 @@ class ListModelCopyJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListModelCopyJobsResponse:
+def _deserialize_json(data: dict) -> ListModelCopyJobsResponse:
     out: ListModelCopyJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListModelCopyJobsResponse:
         import capo_bedrock.types.model_copy_job_summaries
 
         out["model_copy_job_summaries"] = (
-            capo_bedrock.types.model_copy_job_summaries.deserialize_json(
+            capo_bedrock.types.model_copy_job_summaries._deserialize_json(
                 data["modelCopyJobSummaries"]
             )
         )

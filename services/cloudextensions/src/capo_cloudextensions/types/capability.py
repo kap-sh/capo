@@ -22,7 +22,7 @@ class Capability(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Capability:
+def _deserialize_json(data: dict) -> Capability:
     out: Capability = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> Capability:
         import capo_cloudextensions.types.capability_definition
 
         out["definition"] = (
-            capo_cloudextensions.types.capability_definition.deserialize_json(
+            capo_cloudextensions.types.capability_definition._deserialize_json(
                 data["definition"]
             )
         )

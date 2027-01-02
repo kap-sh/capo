@@ -25,7 +25,7 @@ class CfnCreateTemplateProvider(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CfnCreateTemplateProvider) -> dict:
+def _serialize_aws_json_1_1(value: CfnCreateTemplateProvider) -> dict:
     out: dict = {}
     if "template_name" in value:
         out["TemplateName"] = value["template_name"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: CfnCreateTemplateProvider) -> dict:
         import capo_sagemaker.types.cfn_stack_create_parameters
 
         out["Parameters"] = (
-            capo_sagemaker.types.cfn_stack_create_parameters.serialize_aws_json_1_1(
+            capo_sagemaker.types.cfn_stack_create_parameters._serialize_aws_json_1_1(
                 value["parameters"]
             )
         )

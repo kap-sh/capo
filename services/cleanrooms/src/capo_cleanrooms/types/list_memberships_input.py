@@ -20,6 +20,6 @@ class ListMembershipsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMembershipsInput) -> dict:
+def _serialize_json(value: ListMembershipsInput) -> dict:
     out: dict = {}
     return out

@@ -9,7 +9,7 @@ class Notification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Notification:
+def _deserialize_json(data: dict) -> Notification:
     out: Notification = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]

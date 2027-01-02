@@ -17,28 +17,28 @@ class ImageInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageInput) -> dict:
+def _serialize_json(value: ImageInput) -> dict:
     out: dict = {}
     import capo_bedrock_agent_runtime.types.image_input_format
 
-    out["format"] = capo_bedrock_agent_runtime.types.image_input_format.serialize_json(
+    out["format"] = capo_bedrock_agent_runtime.types.image_input_format._serialize_json(
         value["format"]
     )
     import capo_bedrock_agent_runtime.types.image_input_source
 
-    out["source"] = capo_bedrock_agent_runtime.types.image_input_source.serialize_json(
+    out["source"] = capo_bedrock_agent_runtime.types.image_input_source._serialize_json(
         value["source"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> ImageInput:
+def _deserialize_json(data: dict) -> ImageInput:
     out: ImageInput = {}  # type: ignore[typeddict-item]
     if data.get("format") is not None:
         import capo_bedrock_agent_runtime.types.image_input_format
 
         out["format"] = (
-            capo_bedrock_agent_runtime.types.image_input_format.deserialize_json(
+            capo_bedrock_agent_runtime.types.image_input_format._deserialize_json(
                 data["format"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> ImageInput:
         import capo_bedrock_agent_runtime.types.image_input_source
 
         out["source"] = (
-            capo_bedrock_agent_runtime.types.image_input_source.deserialize_json(
+            capo_bedrock_agent_runtime.types.image_input_source._deserialize_json(
                 data["source"]
             )
         )

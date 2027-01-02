@@ -17,14 +17,14 @@ class FacetAttributeReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FacetAttributeReference) -> dict:
+def _serialize_json(value: FacetAttributeReference) -> dict:
     out: dict = {}
     out["TargetFacetName"] = value["target_facet_name"]
     out["TargetAttributeName"] = value["target_attribute_name"]
     return out
 
 
-def deserialize_json(data: dict) -> FacetAttributeReference:
+def _deserialize_json(data: dict) -> FacetAttributeReference:
     out: FacetAttributeReference = {}  # type: ignore[typeddict-item]
     if data.get("TargetFacetName") is not None:
         out["target_facet_name"] = data["TargetFacetName"]

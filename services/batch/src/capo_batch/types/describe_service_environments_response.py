@@ -19,13 +19,13 @@ class DescribeServiceEnvironmentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeServiceEnvironmentsResponse:
+def _deserialize_json(data: dict) -> DescribeServiceEnvironmentsResponse:
     out: DescribeServiceEnvironmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("serviceEnvironments") is not None:
         import capo_batch.types.service_environment_detail_list
 
         out["service_environments"] = (
-            capo_batch.types.service_environment_detail_list.deserialize_json(
+            capo_batch.types.service_environment_detail_list._deserialize_json(
                 data["serviceEnvironments"]
             )
         )

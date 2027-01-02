@@ -16,11 +16,11 @@ class StartAuthorizationFlowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAuthorizationFlowRequest) -> dict:
+def _serialize_json(value: StartAuthorizationFlowRequest) -> dict:
     out: dict = {}
     import capo_amplifygen3.types.git_provider
 
-    out["Provider"] = capo_amplifygen3.types.git_provider.serialize_json(
+    out["Provider"] = capo_amplifygen3.types.git_provider._serialize_json(
         value["provider"]
     )
     out["RedirectUrl"] = value["redirect_url"]

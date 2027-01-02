@@ -10,9 +10,9 @@ AudioExtractionCategoryType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioExtractionCategoryType) -> str:
+def _serialize_json(value: AudioExtractionCategoryType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AudioExtractionCategoryType:
+def _deserialize_json(data: str) -> AudioExtractionCategoryType:
     return cast(AudioExtractionCategoryType, data)

@@ -21,13 +21,13 @@ class GetFindingsReportAccountSummaryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFindingsReportAccountSummaryResponse:
+def _deserialize_json(data: dict) -> GetFindingsReportAccountSummaryResponse:
     out: GetFindingsReportAccountSummaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("reportSummaries") is not None:
         import capo_codeguruprofiler.types.findings_report_summaries
 
         out["report_summaries"] = (
-            capo_codeguruprofiler.types.findings_report_summaries.deserialize_json(
+            capo_codeguruprofiler.types.findings_report_summaries._deserialize_json(
                 data["reportSummaries"]
             )
         )

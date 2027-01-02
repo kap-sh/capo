@@ -48,7 +48,7 @@ class ScheduleEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScheduleEntry:
+def _deserialize_json(data: dict) -> ScheduleEntry:
     out: ScheduleEntry = {}  # type: ignore[typeddict-item]
     if data.get("ApproximateDurationSeconds") is not None:
         out["approximate_duration_seconds"] = data["ApproximateDurationSeconds"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> ScheduleEntry:
         import capo_mediatailor.types.__timestamp_unix
 
         out["approximate_start_time"] = (
-            capo_mediatailor.types.__timestamp_unix.deserialize_json(
+            capo_mediatailor.types.__timestamp_unix._deserialize_json(
                 data["ApproximateStartTime"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> ScheduleEntry:
         import capo_mediatailor.types.__list_of_schedule_ad_break
 
         out["schedule_ad_breaks"] = (
-            capo_mediatailor.types.__list_of_schedule_ad_break.deserialize_json(
+            capo_mediatailor.types.__list_of_schedule_ad_break._deserialize_json(
                 data["ScheduleAdBreaks"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> ScheduleEntry:
         import capo_mediatailor.types.schedule_entry_type
 
         out["schedule_entry_type"] = (
-            capo_mediatailor.types.schedule_entry_type.deserialize_json(
+            capo_mediatailor.types.schedule_entry_type._deserialize_json(
                 data["ScheduleEntryType"]
             )
         )
@@ -99,13 +99,13 @@ def deserialize_json(data: dict) -> ScheduleEntry:
     if data.get("Audiences") is not None:
         import capo_mediatailor.types.audiences
 
-        out["audiences"] = capo_mediatailor.types.audiences.deserialize_json(
+        out["audiences"] = capo_mediatailor.types.audiences._deserialize_json(
             data["Audiences"]
         )
     if data.get("Scte35Markers") is not None:
         import capo_mediatailor.types.scte35_markers
 
-        out["scte35_markers"] = capo_mediatailor.types.scte35_markers.deserialize_json(
+        out["scte35_markers"] = capo_mediatailor.types.scte35_markers._deserialize_json(
             data["Scte35Markers"]
         )
     return out

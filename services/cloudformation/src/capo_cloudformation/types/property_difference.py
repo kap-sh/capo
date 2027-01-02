@@ -28,7 +28,7 @@ class PropertyDifference(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PropertyDifference:
+def _deserialize_query(el: Element) -> PropertyDifference:
     out: PropertyDifference = {}  # type: ignore[typeddict-item]
     child_property_path = el.find("PropertyPath")
     if child_property_path is not None:
@@ -44,7 +44,7 @@ def deserialize_query(el: Element) -> PropertyDifference:
         import capo_cloudformation.types.difference_type
 
         out["difference_type"] = (
-            capo_cloudformation.types.difference_type.deserialize_query(
+            capo_cloudformation.types.difference_type._deserialize_query(
                 child_difference_type
             )
         )

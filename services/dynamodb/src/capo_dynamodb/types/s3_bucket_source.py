@@ -20,7 +20,7 @@ class S3BucketSource(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: S3BucketSource) -> dict:
+def _serialize_aws_json_1_0(value: S3BucketSource) -> dict:
     out: dict = {}
     if "s3_bucket_owner" in value:
         out["S3BucketOwner"] = value["s3_bucket_owner"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_0(value: S3BucketSource) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> S3BucketSource:
+def _deserialize_aws_json_1_0(data: dict) -> S3BucketSource:
     out: S3BucketSource = {}  # type: ignore[typeddict-item]
     if data.get("S3BucketOwner") is not None:
         out["s3_bucket_owner"] = data["S3BucketOwner"]

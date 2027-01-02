@@ -30,7 +30,7 @@ AccountSource: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountSource) -> dict:
+def _serialize_json(value: AccountSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AccountSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: AccountSource) -> dict:
         import capo_datazone.types.account_info_list
 
         return {
-            "accounts": capo_datazone.types.account_info_list.serialize_json(
+            "accounts": capo_datazone.types.account_info_list._serialize_json(
                 value["accounts"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_json(value: AccountSource) -> dict:
         import capo_datazone.types.custom_account_pool_handler
 
         return {
-            "customAccountPoolHandler": capo_datazone.types.custom_account_pool_handler.serialize_json(
+            "customAccountPoolHandler": capo_datazone.types.custom_account_pool_handler._serialize_json(
                 value["customAccountPoolHandler"]
             )
         }
@@ -55,12 +55,12 @@ def serialize_json(value: AccountSource) -> dict:
         raise SerializationError("AccountSource: no variant present")
 
 
-def deserialize_json(data: dict) -> AccountSource:
+def _deserialize_json(data: dict) -> AccountSource:
     if data.get("accounts") is not None:
         import capo_datazone.types.account_info_list
 
         return {
-            "accounts": capo_datazone.types.account_info_list.deserialize_json(
+            "accounts": capo_datazone.types.account_info_list._deserialize_json(
                 data["accounts"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> AccountSource:
         import capo_datazone.types.custom_account_pool_handler
 
         return {
-            "customAccountPoolHandler": capo_datazone.types.custom_account_pool_handler.deserialize_json(
+            "customAccountPoolHandler": capo_datazone.types.custom_account_pool_handler._deserialize_json(
                 data["customAccountPoolHandler"]
             )
         }
@@ -81,12 +81,12 @@ def deserialize_json(data: dict) -> AccountSource:
         raise DeserializationError("AccountSource: no recognized variant key")
 
 
-def redact_sensitive(value: AccountSource) -> dict[str, Any]:
+def _redact_sensitive(value: AccountSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "accounts" in value:
         import capo_datazone.types.account_info_list
 
-        out["accounts"] = capo_datazone.types.account_info_list.redact_sensitive(
+        out["accounts"] = capo_datazone.types.account_info_list._redact_sensitive(
             value["accounts"]
         )
     return out

@@ -19,13 +19,13 @@ class VideoSelectorSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoSelectorSettings) -> dict:
+def _serialize_json(value: VideoSelectorSettings) -> dict:
     out: dict = {}
     if "video_selector_pid" in value:
         import capo_medialive.types.video_selector_pid
 
         out["videoSelectorPid"] = (
-            capo_medialive.types.video_selector_pid.serialize_json(
+            capo_medialive.types.video_selector_pid._serialize_json(
                 value["video_selector_pid"]
             )
         )
@@ -33,20 +33,20 @@ def serialize_json(value: VideoSelectorSettings) -> dict:
         import capo_medialive.types.video_selector_program_id
 
         out["videoSelectorProgramId"] = (
-            capo_medialive.types.video_selector_program_id.serialize_json(
+            capo_medialive.types.video_selector_program_id._serialize_json(
                 value["video_selector_program_id"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VideoSelectorSettings:
+def _deserialize_json(data: dict) -> VideoSelectorSettings:
     out: VideoSelectorSettings = {}  # type: ignore[typeddict-item]
     if data.get("videoSelectorPid") is not None:
         import capo_medialive.types.video_selector_pid
 
         out["video_selector_pid"] = (
-            capo_medialive.types.video_selector_pid.deserialize_json(
+            capo_medialive.types.video_selector_pid._deserialize_json(
                 data["videoSelectorPid"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> VideoSelectorSettings:
         import capo_medialive.types.video_selector_program_id
 
         out["video_selector_program_id"] = (
-            capo_medialive.types.video_selector_program_id.deserialize_json(
+            capo_medialive.types.video_selector_program_id._deserialize_json(
                 data["videoSelectorProgramId"]
             )
         )

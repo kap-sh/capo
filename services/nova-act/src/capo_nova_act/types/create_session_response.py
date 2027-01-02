@@ -14,7 +14,7 @@ class CreateSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSessionResponse:
+def _deserialize_json(data: dict) -> CreateSessionResponse:
     out: CreateSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:
         out["session_id"] = data["sessionId"]

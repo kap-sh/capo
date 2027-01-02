@@ -99,7 +99,7 @@ class TableStatistics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TableStatistics:
+def _deserialize_aws_json_1_1(data: dict) -> TableStatistics:
     out: TableStatistics = {}  # type: ignore[typeddict-item]
     if data.get("SchemaName") is not None:
         out["schema_name"] = data["SchemaName"]
@@ -145,7 +145,7 @@ def deserialize_aws_json_1_1(data: dict) -> TableStatistics:
         import capo_database_migration_service.types.t_stamp
 
         out["full_load_start_time"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["FullLoadStartTime"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_aws_json_1_1(data: dict) -> TableStatistics:
         import capo_database_migration_service.types.t_stamp
 
         out["full_load_end_time"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["FullLoadEndTime"]
             )
         )
@@ -163,7 +163,7 @@ def deserialize_aws_json_1_1(data: dict) -> TableStatistics:
         import capo_database_migration_service.types.t_stamp
 
         out["last_update_time"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["LastUpdateTime"]
             )
         )

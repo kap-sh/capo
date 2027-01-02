@@ -14,22 +14,22 @@ class RouteExclusionOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteExclusionOptions) -> dict:
+def _serialize_json(value: RouteExclusionOptions) -> dict:
     out: dict = {}
     import capo_geo_routes.types.country_code_list
 
-    out["Countries"] = capo_geo_routes.types.country_code_list.serialize_json(
+    out["Countries"] = capo_geo_routes.types.country_code_list._serialize_json(
         value["countries"]
     )
     return out
 
 
-def redact_sensitive(value: RouteExclusionOptions) -> dict[str, Any]:
+def _redact_sensitive(value: RouteExclusionOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "countries" in value:
         import capo_geo_routes.types.country_code_list
 
-        out["countries"] = capo_geo_routes.types.country_code_list.redact_sensitive(
+        out["countries"] = capo_geo_routes.types.country_code_list._redact_sensitive(
             value["countries"]
         )
     return out

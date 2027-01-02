@@ -13,7 +13,7 @@ ExecutionResult: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExecutionResult:
+def _deserialize_json(data: dict) -> ExecutionResult:
     out: ExecutionResult = {}
     for key, value in data.items():
         if value is None:

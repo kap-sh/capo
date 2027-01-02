@@ -25,12 +25,12 @@ class CatalogTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CatalogTarget) -> dict:
+def _serialize_aws_json_1_1(value: CatalogTarget) -> dict:
     out: dict = {}
     out["DatabaseName"] = value["database_name"]
     import capo_glue.types.catalog_tables_list
 
-    out["Tables"] = capo_glue.types.catalog_tables_list.serialize_aws_json_1_1(
+    out["Tables"] = capo_glue.types.catalog_tables_list._serialize_aws_json_1_1(
         value["tables"]
     )
     if "connection_name" in value:
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: CatalogTarget) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CatalogTarget:
+def _deserialize_aws_json_1_1(data: dict) -> CatalogTarget:
     out: CatalogTarget = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseName") is not None:
         out["database_name"] = data["DatabaseName"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> CatalogTarget:
     if data.get("Tables") is not None:
         import capo_glue.types.catalog_tables_list
 
-        out["tables"] = capo_glue.types.catalog_tables_list.deserialize_aws_json_1_1(
+        out["tables"] = capo_glue.types.catalog_tables_list._deserialize_aws_json_1_1(
             data["Tables"]
         )
     else:

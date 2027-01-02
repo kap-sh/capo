@@ -14,7 +14,7 @@ class DeleteEventOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteEventOutput:
+def _deserialize_json(data: dict) -> DeleteEventOutput:
     out: DeleteEventOutput = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:
         out["event_id"] = data["eventId"]

@@ -19,12 +19,12 @@ class CreateWhatsAppMessageTemplateFromLibraryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWhatsAppMessageTemplateFromLibraryInput) -> dict:
+def _serialize_json(value: CreateWhatsAppMessageTemplateFromLibraryInput) -> dict:
     out: dict = {}
     import capo_socialmessaging.types.meta_library_template
 
     out["metaLibraryTemplate"] = (
-        capo_socialmessaging.types.meta_library_template.serialize_json(
+        capo_socialmessaging.types.meta_library_template._serialize_json(
             value["meta_library_template"]
         )
     )

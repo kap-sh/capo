@@ -8,6 +8,6 @@ class GetDataLakeOrganizationConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataLakeOrganizationConfigurationRequest) -> dict:
+def _serialize_json(value: GetDataLakeOrganizationConfigurationRequest) -> dict:
     out: dict = {}
     return out

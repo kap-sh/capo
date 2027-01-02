@@ -16,26 +16,26 @@ class VisualCustomActionDefaults(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VisualCustomActionDefaults) -> dict:
+def _serialize_json(value: VisualCustomActionDefaults) -> dict:
     out: dict = {}
     if "highlight_operation" in value:
         import capo_quicksight.types.visual_highlight_operation
 
         out["highlightOperation"] = (
-            capo_quicksight.types.visual_highlight_operation.serialize_json(
+            capo_quicksight.types.visual_highlight_operation._serialize_json(
                 value["highlight_operation"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VisualCustomActionDefaults:
+def _deserialize_json(data: dict) -> VisualCustomActionDefaults:
     out: VisualCustomActionDefaults = {}  # type: ignore[typeddict-item]
     if data.get("highlightOperation") is not None:
         import capo_quicksight.types.visual_highlight_operation
 
         out["highlight_operation"] = (
-            capo_quicksight.types.visual_highlight_operation.deserialize_json(
+            capo_quicksight.types.visual_highlight_operation._deserialize_json(
                 data["highlightOperation"]
             )
         )

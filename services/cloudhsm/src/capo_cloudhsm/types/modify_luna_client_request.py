@@ -17,7 +17,7 @@ class ModifyLunaClientRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyLunaClientRequest) -> dict:
+def _serialize_aws_json_1_1(value: ModifyLunaClientRequest) -> dict:
     out: dict = {}
     out["ClientArn"] = value["client_arn"]
     out["Certificate"] = value["certificate"]

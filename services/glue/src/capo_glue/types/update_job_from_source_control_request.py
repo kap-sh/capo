@@ -38,7 +38,7 @@ class UpdateJobFromSourceControlRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateJobFromSourceControlRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateJobFromSourceControlRequest) -> dict:
     out: dict = {}
     if "job_name" in value:
         out["JobName"] = value["job_name"]
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: UpdateJobFromSourceControlRequest) -> dict:
         import capo_glue.types.source_control_provider
 
         out["Provider"] = (
-            capo_glue.types.source_control_provider.serialize_aws_json_1_1(
+            capo_glue.types.source_control_provider._serialize_aws_json_1_1(
                 value["provider"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: UpdateJobFromSourceControlRequest) -> dict:
         import capo_glue.types.source_control_auth_strategy
 
         out["AuthStrategy"] = (
-            capo_glue.types.source_control_auth_strategy.serialize_aws_json_1_1(
+            capo_glue.types.source_control_auth_strategy._serialize_aws_json_1_1(
                 value["auth_strategy"]
             )
         )

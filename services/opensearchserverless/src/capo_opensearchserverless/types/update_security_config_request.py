@@ -42,7 +42,7 @@ class UpdateSecurityConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateSecurityConfigRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateSecurityConfigRequest) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     out["configVersion"] = value["config_version"]
@@ -52,7 +52,7 @@ def serialize_aws_json_1_0(value: UpdateSecurityConfigRequest) -> dict:
         import capo_opensearchserverless.types.saml_config_options
 
         out["samlOptions"] = (
-            capo_opensearchserverless.types.saml_config_options.serialize_aws_json_1_0(
+            capo_opensearchserverless.types.saml_config_options._serialize_aws_json_1_0(
                 value["saml_options"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_0(value: UpdateSecurityConfigRequest) -> dict:
         import capo_opensearchserverless.types.update_iam_identity_center_config_options
 
         out["iamIdentityCenterOptionsUpdates"] = (
-            capo_opensearchserverless.types.update_iam_identity_center_config_options.serialize_aws_json_1_0(
+            capo_opensearchserverless.types.update_iam_identity_center_config_options._serialize_aws_json_1_0(
                 value["iam_identity_center_options_updates"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_0(value: UpdateSecurityConfigRequest) -> dict:
         import capo_opensearchserverless.types.iam_federation_config_options
 
         out["iamFederationOptions"] = (
-            capo_opensearchserverless.types.iam_federation_config_options.serialize_aws_json_1_0(
+            capo_opensearchserverless.types.iam_federation_config_options._serialize_aws_json_1_0(
                 value["iam_federation_options"]
             )
         )

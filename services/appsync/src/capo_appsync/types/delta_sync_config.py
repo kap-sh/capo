@@ -19,7 +19,7 @@ class DeltaSyncConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeltaSyncConfig) -> dict:
+def _serialize_json(value: DeltaSyncConfig) -> dict:
     out: dict = {}
     out["baseTableTTL"] = value.get("base_table_ttl", 0)
     if "delta_sync_table_name" in value:
@@ -28,7 +28,7 @@ def serialize_json(value: DeltaSyncConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DeltaSyncConfig:
+def _deserialize_json(data: dict) -> DeltaSyncConfig:
     out: DeltaSyncConfig = {}  # type: ignore[typeddict-item]
     if data.get("baseTableTTL") is not None:
         out["base_table_ttl"] = data["baseTableTTL"]

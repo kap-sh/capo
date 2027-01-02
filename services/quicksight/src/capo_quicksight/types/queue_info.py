@@ -16,7 +16,7 @@ class QueueInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QueueInfo:
+def _deserialize_json(data: dict) -> QueueInfo:
     out: QueueInfo = {}  # type: ignore[typeddict-item]
     if data.get("WaitingOnIngestion") is not None:
         out["waiting_on_ingestion"] = data["WaitingOnIngestion"]

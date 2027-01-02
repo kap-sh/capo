@@ -28,6 +28,6 @@ class ListAuditTasksRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAuditTasksRequest) -> dict:
+def _serialize_json(value: ListAuditTasksRequest) -> dict:
     out: dict = {}
     return out

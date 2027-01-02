@@ -9,12 +9,12 @@ FieldsList: TypeAlias = list["capo_glue.types.field.Field"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FieldsList:
+def _deserialize_aws_json_1_1(data: list) -> FieldsList:
     import capo_glue.types.field
 
     out: FieldsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.field.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.field._deserialize_aws_json_1_1(item))
     return out

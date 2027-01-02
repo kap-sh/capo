@@ -12,9 +12,9 @@ EffectiveDurability: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> EffectiveDurability:
+def _from_query_text(text: str) -> EffectiveDurability:
     return cast(EffectiveDurability, text)
 
 
-def deserialize_query(el: Element) -> EffectiveDurability:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> EffectiveDurability:
+    return _from_query_text(el.text or "")

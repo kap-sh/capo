@@ -25,6 +25,6 @@ class ListIntermediateTableVersionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIntermediateTableVersionsInput) -> dict:
+def _serialize_json(value: ListIntermediateTableVersionsInput) -> dict:
     out: dict = {}
     return out

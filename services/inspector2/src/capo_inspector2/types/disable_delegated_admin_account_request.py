@@ -14,7 +14,7 @@ class DisableDelegatedAdminAccountRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisableDelegatedAdminAccountRequest) -> dict:
+def _serialize_json(value: DisableDelegatedAdminAccountRequest) -> dict:
     out: dict = {}
     out["delegatedAdminAccountId"] = value["delegated_admin_account_id"]
     return out

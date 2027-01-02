@@ -49,13 +49,13 @@ class InferenceComponentSpecificationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InferenceComponentSpecificationSummary:
+def _deserialize_aws_json_1_1(data: dict) -> InferenceComponentSpecificationSummary:
     out: InferenceComponentSpecificationSummary = {}  # type: ignore[typeddict-item]
     if data.get("InstanceType") is not None:
         import capo_sagemaker.types.production_variant_instance_type
 
         out["instance_type"] = (
-            capo_sagemaker.types.production_variant_instance_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_instance_type._deserialize_aws_json_1_1(
                 data["InstanceType"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> InferenceComponentSpecificationSumma
         import capo_sagemaker.types.inference_component_container_specification_summary
 
         out["container"] = (
-            capo_sagemaker.types.inference_component_container_specification_summary.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_container_specification_summary._deserialize_aws_json_1_1(
                 data["Container"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> InferenceComponentSpecificationSumma
         import capo_sagemaker.types.inference_component_startup_parameters
 
         out["startup_parameters"] = (
-            capo_sagemaker.types.inference_component_startup_parameters.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_startup_parameters._deserialize_aws_json_1_1(
                 data["StartupParameters"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> InferenceComponentSpecificationSumma
         import capo_sagemaker.types.inference_component_compute_resource_requirements
 
         out["compute_resource_requirements"] = (
-            capo_sagemaker.types.inference_component_compute_resource_requirements.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_compute_resource_requirements._deserialize_aws_json_1_1(
                 data["ComputeResourceRequirements"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> InferenceComponentSpecificationSumma
         import capo_sagemaker.types.inference_component_data_cache_config_summary
 
         out["data_cache_config"] = (
-            capo_sagemaker.types.inference_component_data_cache_config_summary.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_data_cache_config_summary._deserialize_aws_json_1_1(
                 data["DataCacheConfig"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> InferenceComponentSpecificationSumma
         import capo_sagemaker.types.inference_component_scheduling_config
 
         out["scheduling_config"] = (
-            capo_sagemaker.types.inference_component_scheduling_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_scheduling_config._deserialize_aws_json_1_1(
                 data["SchedulingConfig"]
             )
         )

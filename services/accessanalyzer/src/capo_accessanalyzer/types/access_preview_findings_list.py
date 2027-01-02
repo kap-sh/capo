@@ -11,7 +11,7 @@ AccessPreviewFindingsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AccessPreviewFindingsList:
+def _deserialize_json(data: list) -> AccessPreviewFindingsList:
     import capo_accessanalyzer.types.access_preview_finding
 
     out: AccessPreviewFindingsList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AccessPreviewFindingsList:
         if item is None:
             continue
         out.append(
-            capo_accessanalyzer.types.access_preview_finding.deserialize_json(item)
+            capo_accessanalyzer.types.access_preview_finding._deserialize_json(item)
         )
     return out

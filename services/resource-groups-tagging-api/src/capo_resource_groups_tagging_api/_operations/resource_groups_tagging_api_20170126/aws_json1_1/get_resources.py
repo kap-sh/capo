@@ -39,19 +39,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServiceException":
-            raise capo_resource_groups_tagging_api.errors.internal_service_exception.InternalServiceException.from_aws_json_1_1(
+            raise capo_resource_groups_tagging_api.errors.internal_service_exception.InternalServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_resource_groups_tagging_api.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_resource_groups_tagging_api.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "PaginationTokenExpiredException":
-            raise capo_resource_groups_tagging_api.errors.pagination_token_expired_exception.PaginationTokenExpiredException.from_aws_json_1_1(
+            raise capo_resource_groups_tagging_api.errors.pagination_token_expired_exception.PaginationTokenExpiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ThrottledException":
-            raise capo_resource_groups_tagging_api.errors.throttled_exception.ThrottledException.from_aws_json_1_1(
+            raise capo_resource_groups_tagging_api.errors.throttled_exception.ThrottledException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -61,7 +61,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_resource_groups_tagging_api.types.get_resources_output.GetResourcesOutput:
-    out: capo_resource_groups_tagging_api.types.get_resources_output.GetResourcesOutput = capo_resource_groups_tagging_api.types.get_resources_output.deserialize_aws_json_1_1(
+    out: capo_resource_groups_tagging_api.types.get_resources_output.GetResourcesOutput = capo_resource_groups_tagging_api.types.get_resources_output._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -70,7 +70,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_resource_groups_tagging_api.types.get_resources_output.GetResourcesOutput:
-    out: capo_resource_groups_tagging_api.types.get_resources_output.GetResourcesOutput = capo_resource_groups_tagging_api.types.get_resources_output.deserialize_aws_json_1_1(
+    out: capo_resource_groups_tagging_api.types.get_resources_output.GetResourcesOutput = capo_resource_groups_tagging_api.types.get_resources_output._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -123,7 +123,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "ResourceGroupsTaggingAPI_20170126.GetResources"
     body: bytes | None = json.dumps(
-        capo_resource_groups_tagging_api.types.get_resources_input.serialize_aws_json_1_1(
+        capo_resource_groups_tagging_api.types.get_resources_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

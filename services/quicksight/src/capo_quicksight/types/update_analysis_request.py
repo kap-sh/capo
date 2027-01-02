@@ -43,20 +43,20 @@ class UpdateAnalysisRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAnalysisRequest) -> dict:
+def _serialize_json(value: UpdateAnalysisRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "parameters" in value:
         import capo_quicksight.types.parameters
 
-        out["Parameters"] = capo_quicksight.types.parameters.serialize_json(
+        out["Parameters"] = capo_quicksight.types.parameters._serialize_json(
             value["parameters"]
         )
     if "source_entity" in value:
         import capo_quicksight.types.analysis_source_entity
 
         out["SourceEntity"] = (
-            capo_quicksight.types.analysis_source_entity.serialize_json(
+            capo_quicksight.types.analysis_source_entity._serialize_json(
                 value["source_entity"]
             )
         )
@@ -65,32 +65,32 @@ def serialize_json(value: UpdateAnalysisRequest) -> dict:
     if "definition" in value:
         import capo_quicksight.types.analysis_definition
 
-        out["Definition"] = capo_quicksight.types.analysis_definition.serialize_json(
+        out["Definition"] = capo_quicksight.types.analysis_definition._serialize_json(
             value["definition"]
         )
     if "validation_strategy" in value:
         import capo_quicksight.types.validation_strategy
 
         out["ValidationStrategy"] = (
-            capo_quicksight.types.validation_strategy.serialize_json(
+            capo_quicksight.types.validation_strategy._serialize_json(
                 value["validation_strategy"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateAnalysisRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateAnalysisRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:
         import capo_quicksight.types.parameters
 
-        out["parameters"] = capo_quicksight.types.parameters.redact_sensitive(
+        out["parameters"] = capo_quicksight.types.parameters._redact_sensitive(
             value["parameters"]
         )
     if "definition" in value:
         import capo_quicksight.types.analysis_definition
 
-        out["definition"] = capo_quicksight.types.analysis_definition.redact_sensitive(
+        out["definition"] = capo_quicksight.types.analysis_definition._redact_sensitive(
             value["definition"]
         )
     return out

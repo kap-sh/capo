@@ -42,7 +42,7 @@ class ReplicationStats(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReplicationStats:
+def _deserialize_aws_json_1_1(data: dict) -> ReplicationStats:
     out: ReplicationStats = {}  # type: ignore[typeddict-item]
     if data.get("FullLoadProgressPercent") is not None:
         out["full_load_progress_percent"] = data["FullLoadProgressPercent"]
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationStats:
         import capo_database_migration_service.types.t_stamp
 
         out["fresh_start_date"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["FreshStartDate"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationStats:
         import capo_database_migration_service.types.t_stamp
 
         out["start_date"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["StartDate"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationStats:
         import capo_database_migration_service.types.t_stamp
 
         out["stop_date"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["StopDate"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationStats:
         import capo_database_migration_service.types.t_stamp
 
         out["full_load_start_date"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["FullLoadStartDate"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationStats:
         import capo_database_migration_service.types.t_stamp
 
         out["full_load_finish_date"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["FullLoadFinishDate"]
             )
         )

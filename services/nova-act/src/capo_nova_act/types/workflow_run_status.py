@@ -12,9 +12,9 @@ WorkflowRunStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkflowRunStatus) -> str:
+def _serialize_json(value: WorkflowRunStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> WorkflowRunStatus:
+def _deserialize_json(data: str) -> WorkflowRunStatus:
     return cast(WorkflowRunStatus, data)

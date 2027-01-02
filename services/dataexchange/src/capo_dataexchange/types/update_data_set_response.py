@@ -39,7 +39,7 @@ class UpdateDataSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateDataSetResponse:
+def _deserialize_json(data: dict) -> UpdateDataSetResponse:
     out: UpdateDataSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> UpdateDataSetResponse:
     if data.get("CreatedAt") is not None:
         import capo_dataexchange.types.timestamp
 
-        out["created_at"] = capo_dataexchange.types.timestamp.deserialize_json(
+        out["created_at"] = capo_dataexchange.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("Description") is not None:
@@ -62,15 +62,17 @@ def deserialize_json(data: dict) -> UpdateDataSetResponse:
     if data.get("OriginDetails") is not None:
         import capo_dataexchange.types.origin_details
 
-        out["origin_details"] = capo_dataexchange.types.origin_details.deserialize_json(
-            data["OriginDetails"]
+        out["origin_details"] = (
+            capo_dataexchange.types.origin_details._deserialize_json(
+                data["OriginDetails"]
+            )
         )
     if data.get("SourceId") is not None:
         out["source_id"] = data["SourceId"]
     if data.get("UpdatedAt") is not None:
         import capo_dataexchange.types.timestamp
 
-        out["updated_at"] = capo_dataexchange.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_dataexchange.types.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     return out

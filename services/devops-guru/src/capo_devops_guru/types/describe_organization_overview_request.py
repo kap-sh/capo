@@ -24,30 +24,30 @@ class DescribeOrganizationOverviewRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeOrganizationOverviewRequest) -> dict:
+def _serialize_json(value: DescribeOrganizationOverviewRequest) -> dict:
     out: dict = {}
     import capo_devops_guru.types.timestamp
 
-    out["FromTime"] = capo_devops_guru.types.timestamp.serialize_json(
+    out["FromTime"] = capo_devops_guru.types.timestamp._serialize_json(
         value["from_time"]
     )
     if "to_time" in value:
         import capo_devops_guru.types.timestamp
 
-        out["ToTime"] = capo_devops_guru.types.timestamp.serialize_json(
+        out["ToTime"] = capo_devops_guru.types.timestamp._serialize_json(
             value["to_time"]
         )
     if "account_ids" in value:
         import capo_devops_guru.types.account_id_list
 
-        out["AccountIds"] = capo_devops_guru.types.account_id_list.serialize_json(
+        out["AccountIds"] = capo_devops_guru.types.account_id_list._serialize_json(
             value["account_ids"]
         )
     if "organizational_unit_ids" in value:
         import capo_devops_guru.types.organizational_unit_id_list
 
         out["OrganizationalUnitIds"] = (
-            capo_devops_guru.types.organizational_unit_id_list.serialize_json(
+            capo_devops_guru.types.organizational_unit_id_list._serialize_json(
                 value["organizational_unit_ids"]
             )
         )

@@ -9,12 +9,12 @@ HostList: TypeAlias = list["capo_ssm_sap.types.host.Host"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> HostList:
+def _deserialize_json(data: list) -> HostList:
     import capo_ssm_sap.types.host
 
     out: HostList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ssm_sap.types.host.deserialize_json(item))
+        out.append(capo_ssm_sap.types.host._deserialize_json(item))
     return out

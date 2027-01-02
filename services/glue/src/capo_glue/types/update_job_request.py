@@ -17,23 +17,23 @@ class UpdateJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateJobRequest) -> dict:
     out: dict = {}
     out["JobName"] = value["job_name"]
     import capo_glue.types.job_update
 
-    out["JobUpdate"] = capo_glue.types.job_update.serialize_aws_json_1_1(
+    out["JobUpdate"] = capo_glue.types.job_update._serialize_aws_json_1_1(
         value["job_update"]
     )
     return out
 
 
-def redact_sensitive(value: UpdateJobRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "job_update" in value:
         import capo_glue.types.job_update
 
-        out["job_update"] = capo_glue.types.job_update.redact_sensitive(
+        out["job_update"] = capo_glue.types.job_update._redact_sensitive(
             value["job_update"]
         )
     return out

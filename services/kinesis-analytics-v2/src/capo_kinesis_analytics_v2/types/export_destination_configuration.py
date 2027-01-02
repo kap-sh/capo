@@ -29,12 +29,12 @@ class ExportDestinationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExportDestinationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ExportDestinationConfiguration) -> dict:
     out: dict = {}
     import capo_kinesis_analytics_v2.types.storage_location_type
 
     out["DestinationType"] = (
-        capo_kinesis_analytics_v2.types.storage_location_type.serialize_aws_json_1_1(
+        capo_kinesis_analytics_v2.types.storage_location_type._serialize_aws_json_1_1(
             value["destination_type"]
         )
     )
@@ -43,14 +43,14 @@ def serialize_aws_json_1_1(value: ExportDestinationConfiguration) -> dict:
         import capo_kinesis_analytics_v2.types.snapshot_encryption_configuration
 
         out["DestinationEncryptionConfiguration"] = (
-            capo_kinesis_analytics_v2.types.snapshot_encryption_configuration.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.snapshot_encryption_configuration._serialize_aws_json_1_1(
                 value["destination_encryption_configuration"]
             )
         )
     import capo_kinesis_analytics_v2.types.s3_prefix_location
 
     out["DestinationS3PrefixLocation"] = (
-        capo_kinesis_analytics_v2.types.s3_prefix_location.serialize_aws_json_1_1(
+        capo_kinesis_analytics_v2.types.s3_prefix_location._serialize_aws_json_1_1(
             value["destination_s3_prefix_location"]
         )
     )

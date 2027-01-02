@@ -21,14 +21,14 @@ class UpdateReservationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateReservationRequest) -> dict:
+def _serialize_json(value: UpdateReservationRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     if "renewal_settings" in value:
         import capo_medialive.types.renewal_settings
 
-        out["renewalSettings"] = capo_medialive.types.renewal_settings.serialize_json(
+        out["renewalSettings"] = capo_medialive.types.renewal_settings._serialize_json(
             value["renewal_settings"]
         )
     return out

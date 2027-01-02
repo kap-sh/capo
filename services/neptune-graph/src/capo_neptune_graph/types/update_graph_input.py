@@ -31,7 +31,7 @@ class UpdateGraphInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateGraphInput) -> dict:
+def _serialize_json(value: UpdateGraphInput) -> dict:
     out: dict = {}
     if "public_connectivity" in value:
         out["publicConnectivity"] = value["public_connectivity"]
@@ -41,7 +41,7 @@ def serialize_json(value: UpdateGraphInput) -> dict:
         import capo_neptune_graph.types.compute_configuration
 
         out["computeConfiguration"] = (
-            capo_neptune_graph.types.compute_configuration.serialize_json(
+            capo_neptune_graph.types.compute_configuration._serialize_json(
                 value["compute_configuration"]
             )
         )

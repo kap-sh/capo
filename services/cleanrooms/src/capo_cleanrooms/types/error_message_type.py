@@ -6,9 +6,9 @@ ErrorMessageType: TypeAlias = Literal["DETAILED",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ErrorMessageType) -> str:
+def _serialize_json(value: ErrorMessageType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ErrorMessageType:
+def _deserialize_json(data: str) -> ErrorMessageType:
     return cast(ErrorMessageType, data)

@@ -17,13 +17,13 @@ class ListDatabasesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDatabasesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListDatabasesResponse:
     out: ListDatabasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Databases") is not None:
         import capo_redshift_data.types.database_list
 
         out["databases"] = (
-            capo_redshift_data.types.database_list.deserialize_aws_json_1_1(
+            capo_redshift_data.types.database_list._deserialize_aws_json_1_1(
                 data["Databases"]
             )
         )

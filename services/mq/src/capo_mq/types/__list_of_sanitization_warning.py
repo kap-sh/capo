@@ -11,12 +11,12 @@ __listOfSanitizationWarning: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfSanitizationWarning:
+def _deserialize_json(data: list) -> __listOfSanitizationWarning:
     import capo_mq.types.sanitization_warning
 
     out: __listOfSanitizationWarning = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mq.types.sanitization_warning.deserialize_json(item))
+        out.append(capo_mq.types.sanitization_warning._deserialize_json(item))
     return out

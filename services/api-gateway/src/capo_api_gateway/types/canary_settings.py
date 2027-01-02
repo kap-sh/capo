@@ -25,7 +25,7 @@ class CanarySettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CanarySettings) -> dict:
+def _serialize_json(value: CanarySettings) -> dict:
     out: dict = {}
     out["percentTraffic"] = (
         "NaN"
@@ -42,7 +42,7 @@ def serialize_json(value: CanarySettings) -> dict:
         import capo_api_gateway.types.map_of_string_to_string
 
         out["stageVariableOverrides"] = (
-            capo_api_gateway.types.map_of_string_to_string.serialize_json(
+            capo_api_gateway.types.map_of_string_to_string._serialize_json(
                 value["stage_variable_overrides"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: CanarySettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CanarySettings:
+def _deserialize_json(data: dict) -> CanarySettings:
     out: CanarySettings = {}  # type: ignore[typeddict-item]
     if data.get("percentTraffic") is not None:
         out["percent_traffic"] = float(data["percentTraffic"])
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> CanarySettings:
         import capo_api_gateway.types.map_of_string_to_string
 
         out["stage_variable_overrides"] = (
-            capo_api_gateway.types.map_of_string_to_string.deserialize_json(
+            capo_api_gateway.types.map_of_string_to_string._deserialize_json(
                 data["stageVariableOverrides"]
             )
         )

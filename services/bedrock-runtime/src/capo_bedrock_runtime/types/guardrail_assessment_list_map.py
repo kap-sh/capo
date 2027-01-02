@@ -12,7 +12,7 @@ GuardrailAssessmentListMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailAssessmentListMap:
+def _deserialize_json(data: dict) -> GuardrailAssessmentListMap:
     out: GuardrailAssessmentListMap = {}
     for key, value in data.items():
         if value is None:
@@ -20,15 +20,19 @@ def deserialize_json(data: dict) -> GuardrailAssessmentListMap:
         import capo_bedrock_runtime.types.guardrail_assessment_list
 
         out[key] = (
-            capo_bedrock_runtime.types.guardrail_assessment_list.deserialize_json(value)
+            capo_bedrock_runtime.types.guardrail_assessment_list._deserialize_json(
+                value
+            )
         )
     return out
 
 
-def redact_sensitive(value: GuardrailAssessmentListMap) -> dict[str, Any]:
+def _redact_sensitive(value: GuardrailAssessmentListMap) -> dict[str, Any]:
     import capo_bedrock_runtime.types.guardrail_assessment_list
 
     return {
-        key: capo_bedrock_runtime.types.guardrail_assessment_list.redact_sensitive(item)
+        key: capo_bedrock_runtime.types.guardrail_assessment_list._redact_sensitive(
+            item
+        )
         for key, item in value.items()
     }

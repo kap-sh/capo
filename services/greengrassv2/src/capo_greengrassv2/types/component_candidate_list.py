@@ -11,10 +11,10 @@ ComponentCandidateList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentCandidateList) -> list:
+def _serialize_json(value: ComponentCandidateList) -> list:
     import capo_greengrassv2.types.component_candidate
 
     out: list = []
     for item in value:
-        out.append(capo_greengrassv2.types.component_candidate.serialize_json(item))
+        out.append(capo_greengrassv2.types.component_candidate._serialize_json(item))
     return out

@@ -14,10 +14,10 @@ LagState: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> LagState:
+def _deserialize_aws_json_1_1(data: str) -> LagState:
     return cast(LagState, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> LagState:
+def _deserialize_cbor(data: str) -> LagState:
     return cast(LagState, data)

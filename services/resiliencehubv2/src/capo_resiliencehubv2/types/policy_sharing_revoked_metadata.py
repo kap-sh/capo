@@ -9,7 +9,7 @@ class PolicySharingRevokedMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PolicySharingRevokedMetadata:
+def _deserialize_json(data: dict) -> PolicySharingRevokedMetadata:
     out: PolicySharingRevokedMetadata = {}  # type: ignore[typeddict-item]
     if data.get("affectedServiceCount") is not None:
         out["affected_service_count"] = data["affectedServiceCount"]

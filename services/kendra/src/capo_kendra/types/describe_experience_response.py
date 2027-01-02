@@ -45,7 +45,7 @@ class DescribeExperienceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeExperienceResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeExperienceResponse:
     out: DescribeExperienceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeExperienceResponse:
         import capo_kendra.types.experience_endpoints
 
         out["endpoints"] = (
-            capo_kendra.types.experience_endpoints.deserialize_aws_json_1_1(
+            capo_kendra.types.experience_endpoints._deserialize_aws_json_1_1(
                 data["Endpoints"]
             )
         )
@@ -65,20 +65,20 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeExperienceResponse:
         import capo_kendra.types.experience_configuration
 
         out["configuration"] = (
-            capo_kendra.types.experience_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.experience_configuration._deserialize_aws_json_1_1(
                 data["Configuration"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_kendra.types.timestamp
 
-        out["created_at"] = capo_kendra.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_kendra.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_kendra.types.timestamp
 
-        out["updated_at"] = capo_kendra.types.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_kendra.types.timestamp._deserialize_aws_json_1_1(
             data["UpdatedAt"]
         )
     if data.get("Description") is not None:
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeExperienceResponse:
     if data.get("Status") is not None:
         import capo_kendra.types.experience_status
 
-        out["status"] = capo_kendra.types.experience_status.deserialize_aws_json_1_1(
+        out["status"] = capo_kendra.types.experience_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("RoleArn") is not None:

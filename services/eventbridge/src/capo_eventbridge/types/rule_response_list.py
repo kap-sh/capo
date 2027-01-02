@@ -9,12 +9,12 @@ RuleResponseList: TypeAlias = list["capo_eventbridge.types.rule.Rule"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RuleResponseList:
+def _deserialize_aws_json_1_1(data: list) -> RuleResponseList:
     import capo_eventbridge.types.rule
 
     out: RuleResponseList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_eventbridge.types.rule.deserialize_aws_json_1_1(item))
+        out.append(capo_eventbridge.types.rule._deserialize_aws_json_1_1(item))
     return out

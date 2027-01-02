@@ -14,13 +14,13 @@ class DiscountAppliesTo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DiscountAppliesTo:
+def _deserialize_json(data: dict) -> DiscountAppliesTo:
     out: DiscountAppliesTo = {}  # type: ignore[typeddict-item]
     if data.get("products") is not None:
         import capo_marketplace_discovery.types.product_list
 
         out["products"] = (
-            capo_marketplace_discovery.types.product_list.deserialize_json(
+            capo_marketplace_discovery.types.product_list._deserialize_json(
                 data["products"]
             )
         )

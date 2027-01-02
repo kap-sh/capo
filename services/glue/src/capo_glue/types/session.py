@@ -70,20 +70,20 @@ class Session(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Session:
+def _deserialize_aws_json_1_1(data: dict) -> Session:
     out: Session = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
     if data.get("CreatedOn") is not None:
         import capo_glue.types.timestamp_value
 
-        out["created_on"] = capo_glue.types.timestamp_value.deserialize_aws_json_1_1(
+        out["created_on"] = capo_glue.types.timestamp_value._deserialize_aws_json_1_1(
             data["CreatedOn"]
         )
     if data.get("Status") is not None:
         import capo_glue.types.session_status
 
-        out["status"] = capo_glue.types.session_status.deserialize_aws_json_1_1(
+        out["status"] = capo_glue.types.session_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("ErrorMessage") is not None:
@@ -95,21 +95,21 @@ def deserialize_aws_json_1_1(data: dict) -> Session:
     if data.get("Command") is not None:
         import capo_glue.types.session_command
 
-        out["command"] = capo_glue.types.session_command.deserialize_aws_json_1_1(
+        out["command"] = capo_glue.types.session_command._deserialize_aws_json_1_1(
             data["Command"]
         )
     if data.get("DefaultArguments") is not None:
         import capo_glue.types.orchestration_arguments_map
 
         out["default_arguments"] = (
-            capo_glue.types.orchestration_arguments_map.deserialize_aws_json_1_1(
+            capo_glue.types.orchestration_arguments_map._deserialize_aws_json_1_1(
                 data["DefaultArguments"]
             )
         )
     if data.get("Connections") is not None:
         import capo_glue.types.connections_list
 
-        out["connections"] = capo_glue.types.connections_list.deserialize_aws_json_1_1(
+        out["connections"] = capo_glue.types.connections_list._deserialize_aws_json_1_1(
             data["Connections"]
         )
     if data.get("Progress") is not None:
@@ -127,13 +127,13 @@ def deserialize_aws_json_1_1(data: dict) -> Session:
     if data.get("WorkerType") is not None:
         import capo_glue.types.worker_type
 
-        out["worker_type"] = capo_glue.types.worker_type.deserialize_aws_json_1_1(
+        out["worker_type"] = capo_glue.types.worker_type._deserialize_aws_json_1_1(
             data["WorkerType"]
         )
     if data.get("CompletedOn") is not None:
         import capo_glue.types.timestamp_value
 
-        out["completed_on"] = capo_glue.types.timestamp_value.deserialize_aws_json_1_1(
+        out["completed_on"] = capo_glue.types.timestamp_value._deserialize_aws_json_1_1(
             data["CompletedOn"]
         )
     if data.get("ExecutionTime") is not None:
@@ -147,7 +147,7 @@ def deserialize_aws_json_1_1(data: dict) -> Session:
     if data.get("SessionType") is not None:
         import capo_glue.types.session_type
 
-        out["session_type"] = capo_glue.types.session_type.deserialize_aws_json_1_1(
+        out["session_type"] = capo_glue.types.session_type._deserialize_aws_json_1_1(
             data["SessionType"]
         )
     return out

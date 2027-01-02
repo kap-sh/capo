@@ -16,7 +16,7 @@ class DeleteLifecyclePolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteLifecyclePolicyResponse:
+def _deserialize_json(data: dict) -> DeleteLifecyclePolicyResponse:
     out: DeleteLifecyclePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("lifecyclePolicyArn") is not None:
         out["lifecycle_policy_arn"] = data["lifecyclePolicyArn"]

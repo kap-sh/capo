@@ -11,7 +11,7 @@ CompatibleEnvironmentTemplateList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> CompatibleEnvironmentTemplateList:
+def _deserialize_aws_json_1_0(data: list) -> CompatibleEnvironmentTemplateList:
     import capo_proton.types.compatible_environment_template
 
     out: CompatibleEnvironmentTemplateList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> CompatibleEnvironmentTemplateList:
         if item is None:
             continue
         out.append(
-            capo_proton.types.compatible_environment_template.deserialize_aws_json_1_0(
+            capo_proton.types.compatible_environment_template._deserialize_aws_json_1_0(
                 item
             )
         )

@@ -17,7 +17,7 @@ class PresignedUrlAccessConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PresignedUrlAccessConfig) -> dict:
+def _serialize_aws_json_1_1(value: PresignedUrlAccessConfig) -> dict:
     out: dict = {}
     if "accept_eula" in value:
         out["AcceptEula"] = value["accept_eula"]

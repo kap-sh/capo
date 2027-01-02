@@ -9,9 +9,9 @@ Chipset: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Chipset) -> str:
+def _serialize_json(value: Chipset) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Chipset:
+def _deserialize_json(data: str) -> Chipset:
     return cast(Chipset, data)

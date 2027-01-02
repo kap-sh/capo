@@ -14,6 +14,6 @@ class InitiateVaultLockOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InitiateVaultLockOutput:
+def _deserialize_json(data: dict) -> InitiateVaultLockOutput:
     out: InitiateVaultLockOutput = {}  # type: ignore[typeddict-item]
     return out

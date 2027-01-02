@@ -8,11 +8,11 @@ class SceneTrigger(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SceneTrigger) -> dict:
+def _serialize_json(value: SceneTrigger) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> SceneTrigger:
+def _deserialize_json(data: dict) -> SceneTrigger:
     out: SceneTrigger = {}  # type: ignore[typeddict-item]
     return out

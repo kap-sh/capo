@@ -11,18 +11,18 @@ AwsApiGatewayMethodSettingsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsApiGatewayMethodSettingsList) -> list:
+def _serialize_json(value: AwsApiGatewayMethodSettingsList) -> list:
     import capo_securityhub.types.aws_api_gateway_method_settings
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_api_gateway_method_settings.serialize_json(item)
+            capo_securityhub.types.aws_api_gateway_method_settings._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsApiGatewayMethodSettingsList:
+def _deserialize_json(data: list) -> AwsApiGatewayMethodSettingsList:
     import capo_securityhub.types.aws_api_gateway_method_settings
 
     out: AwsApiGatewayMethodSettingsList = []
@@ -30,7 +30,7 @@ def deserialize_json(data: list) -> AwsApiGatewayMethodSettingsList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_api_gateway_method_settings.deserialize_json(
+            capo_securityhub.types.aws_api_gateway_method_settings._deserialize_json(
                 item
             )
         )

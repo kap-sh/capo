@@ -59,7 +59,7 @@ class AgentActionGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentActionGroup:
+def _deserialize_json(data: dict) -> AgentActionGroup:
     out: AgentActionGroup = {}  # type: ignore[typeddict-item]
     if data.get("agentId") is not None:
         out["agent_id"] = data["agentId"]
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> AgentActionGroup:
     if data.get("createdAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["created_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["created_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> AgentActionGroup:
     if data.get("updatedAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["updated_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> AgentActionGroup:
         import capo_bedrock_agent.types.action_group_signature
 
         out["parent_action_signature"] = (
-            capo_bedrock_agent.types.action_group_signature.deserialize_json(
+            capo_bedrock_agent.types.action_group_signature._deserialize_json(
                 data["parentActionSignature"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> AgentActionGroup:
         import capo_bedrock_agent.types.action_group_signature_params
 
         out["parent_action_group_signature_params"] = (
-            capo_bedrock_agent.types.action_group_signature_params.deserialize_json(
+            capo_bedrock_agent.types.action_group_signature_params._deserialize_json(
                 data["parentActionGroupSignatureParams"]
             )
         )
@@ -121,21 +121,21 @@ def deserialize_json(data: dict) -> AgentActionGroup:
         import capo_bedrock_agent.types.action_group_executor
 
         out["action_group_executor"] = (
-            capo_bedrock_agent.types.action_group_executor.deserialize_json(
+            capo_bedrock_agent.types.action_group_executor._deserialize_json(
                 data["actionGroupExecutor"]
             )
         )
     if data.get("apiSchema") is not None:
         import capo_bedrock_agent.types.api_schema
 
-        out["api_schema"] = capo_bedrock_agent.types.api_schema.deserialize_json(
+        out["api_schema"] = capo_bedrock_agent.types.api_schema._deserialize_json(
             data["apiSchema"]
         )
     if data.get("functionSchema") is not None:
         import capo_bedrock_agent.types.function_schema
 
         out["function_schema"] = (
-            capo_bedrock_agent.types.function_schema.deserialize_json(
+            capo_bedrock_agent.types.function_schema._deserialize_json(
                 data["functionSchema"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_json(data: dict) -> AgentActionGroup:
         import capo_bedrock_agent.types.action_group_state
 
         out["action_group_state"] = (
-            capo_bedrock_agent.types.action_group_state.deserialize_json(
+            capo_bedrock_agent.types.action_group_state._deserialize_json(
                 data["actionGroupState"]
             )
         )
@@ -156,12 +156,12 @@ def deserialize_json(data: dict) -> AgentActionGroup:
     return out
 
 
-def redact_sensitive(value: AgentActionGroup) -> dict[str, Any]:
+def _redact_sensitive(value: AgentActionGroup) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_schema" in value:
         import capo_bedrock_agent.types.api_schema
 
-        out["api_schema"] = capo_bedrock_agent.types.api_schema.redact_sensitive(
+        out["api_schema"] = capo_bedrock_agent.types.api_schema._redact_sensitive(
             value["api_schema"]
         )
     return out

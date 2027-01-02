@@ -10,9 +10,9 @@ MotionGraphicsInsertion: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MotionGraphicsInsertion) -> str:
+def _serialize_json(value: MotionGraphicsInsertion) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MotionGraphicsInsertion:
+def _deserialize_json(data: str) -> MotionGraphicsInsertion:
     return cast(MotionGraphicsInsertion, data)

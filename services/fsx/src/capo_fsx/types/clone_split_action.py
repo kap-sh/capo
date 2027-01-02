@@ -6,5 +6,5 @@ CloneSplitAction: TypeAlias = Literal["START",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CloneSplitAction) -> str:
+def _serialize_aws_json_1_1(value: CloneSplitAction) -> str:
     return value

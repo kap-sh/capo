@@ -16,25 +16,25 @@ class IngestionInputConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IngestionInputConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: IngestionInputConfiguration) -> dict:
     out: dict = {}
     import capo_lookoutequipment.types.ingestion_s3_input_configuration
 
     out["S3InputConfiguration"] = (
-        capo_lookoutequipment.types.ingestion_s3_input_configuration.serialize_aws_json_1_0(
+        capo_lookoutequipment.types.ingestion_s3_input_configuration._serialize_aws_json_1_0(
             value["s3_input_configuration"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> IngestionInputConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> IngestionInputConfiguration:
     out: IngestionInputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("S3InputConfiguration") is not None:
         import capo_lookoutequipment.types.ingestion_s3_input_configuration
 
         out["s3_input_configuration"] = (
-            capo_lookoutequipment.types.ingestion_s3_input_configuration.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.ingestion_s3_input_configuration._deserialize_aws_json_1_0(
                 data["S3InputConfiguration"]
             )
         )

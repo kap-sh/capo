@@ -27,26 +27,26 @@ class ListAttacksRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAttacksRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListAttacksRequest) -> dict:
     out: dict = {}
     if "resource_arns" in value:
         import capo_shield.types.resource_arn_filter_list
 
         out["ResourceArns"] = (
-            capo_shield.types.resource_arn_filter_list.serialize_aws_json_1_1(
+            capo_shield.types.resource_arn_filter_list._serialize_aws_json_1_1(
                 value["resource_arns"]
             )
         )
     if "start_time" in value:
         import capo_shield.types.time_range
 
-        out["StartTime"] = capo_shield.types.time_range.serialize_aws_json_1_1(
+        out["StartTime"] = capo_shield.types.time_range._serialize_aws_json_1_1(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_shield.types.time_range
 
-        out["EndTime"] = capo_shield.types.time_range.serialize_aws_json_1_1(
+        out["EndTime"] = capo_shield.types.time_range._serialize_aws_json_1_1(
             value["end_time"]
         )
     if "next_token" in value:
@@ -57,24 +57,26 @@ def serialize_aws_json_1_1(value: ListAttacksRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAttacksRequest) -> dict:
+def _serialize_cbor(value: ListAttacksRequest) -> dict:
     out: dict = {}
     if "resource_arns" in value:
         import capo_shield.types.resource_arn_filter_list
 
-        out["ResourceArns"] = capo_shield.types.resource_arn_filter_list.serialize_cbor(
-            value["resource_arns"]
+        out["ResourceArns"] = (
+            capo_shield.types.resource_arn_filter_list._serialize_cbor(
+                value["resource_arns"]
+            )
         )
     if "start_time" in value:
         import capo_shield.types.time_range
 
-        out["StartTime"] = capo_shield.types.time_range.serialize_cbor(
+        out["StartTime"] = capo_shield.types.time_range._serialize_cbor(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_shield.types.time_range
 
-        out["EndTime"] = capo_shield.types.time_range.serialize_cbor(value["end_time"])
+        out["EndTime"] = capo_shield.types.time_range._serialize_cbor(value["end_time"])
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     if "max_results" in value:

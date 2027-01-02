@@ -11,7 +11,7 @@ PolicyGenerationAssets: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PolicyGenerationAssets:
+def _deserialize_json(data: list) -> PolicyGenerationAssets:
     import capo_bedrock_agentcore_control.types.policy_generation_asset
 
     out: PolicyGenerationAssets = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> PolicyGenerationAssets:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.policy_generation_asset.deserialize_json(
+            capo_bedrock_agentcore_control.types.policy_generation_asset._deserialize_json(
                 item
             )
         )

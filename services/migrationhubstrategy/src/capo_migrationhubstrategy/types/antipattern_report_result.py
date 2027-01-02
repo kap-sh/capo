@@ -30,13 +30,13 @@ class AntipatternReportResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AntipatternReportResult:
+def _deserialize_json(data: dict) -> AntipatternReportResult:
     out: AntipatternReportResult = {}  # type: ignore[typeddict-item]
     if data.get("analyzerName") is not None:
         import capo_migrationhubstrategy.types.analyzer_name_union
 
         out["analyzer_name"] = (
-            capo_migrationhubstrategy.types.analyzer_name_union.deserialize_json(
+            capo_migrationhubstrategy.types.analyzer_name_union._deserialize_json(
                 data["analyzerName"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> AntipatternReportResult:
         import capo_migrationhubstrategy.types.s3_object
 
         out["anti_pattern_report_s3_object"] = (
-            capo_migrationhubstrategy.types.s3_object.deserialize_json(
+            capo_migrationhubstrategy.types.s3_object._deserialize_json(
                 data["antiPatternReportS3Object"]
             )
         )

@@ -17,7 +17,7 @@ class GetLinkInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLinkInput) -> dict:
+def _serialize_json(value: GetLinkInput) -> dict:
     out: dict = {}
     out["Identifier"] = value["identifier"]
     if "include_tags" in value:

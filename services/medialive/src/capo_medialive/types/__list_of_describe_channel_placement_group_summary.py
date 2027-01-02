@@ -11,7 +11,7 @@ __listOfDescribeChannelPlacementGroupSummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfDescribeChannelPlacementGroupSummary:
+def _deserialize_json(data: list) -> __listOfDescribeChannelPlacementGroupSummary:
     import capo_medialive.types.describe_channel_placement_group_summary
 
     out: __listOfDescribeChannelPlacementGroupSummary = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> __listOfDescribeChannelPlacementGroupSummary
         if item is None:
             continue
         out.append(
-            capo_medialive.types.describe_channel_placement_group_summary.deserialize_json(
+            capo_medialive.types.describe_channel_placement_group_summary._deserialize_json(
                 item
             )
         )

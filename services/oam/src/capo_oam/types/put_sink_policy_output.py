@@ -13,7 +13,7 @@ class PutSinkPolicyOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutSinkPolicyOutput:
+def _deserialize_json(data: dict) -> PutSinkPolicyOutput:
     out: PutSinkPolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("SinkArn") is not None:
         out["sink_arn"] = data["SinkArn"]

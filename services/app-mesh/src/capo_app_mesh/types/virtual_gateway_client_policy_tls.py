@@ -26,45 +26,45 @@ class VirtualGatewayClientPolicyTls(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualGatewayClientPolicyTls) -> dict:
+def _serialize_json(value: VirtualGatewayClientPolicyTls) -> dict:
     out: dict = {}
     if "enforce" in value:
         out["enforce"] = value["enforce"]
     if "ports" in value:
         import capo_app_mesh.types.port_set
 
-        out["ports"] = capo_app_mesh.types.port_set.serialize_json(value["ports"])
+        out["ports"] = capo_app_mesh.types.port_set._serialize_json(value["ports"])
     if "certificate" in value:
         import capo_app_mesh.types.virtual_gateway_client_tls_certificate
 
         out["certificate"] = (
-            capo_app_mesh.types.virtual_gateway_client_tls_certificate.serialize_json(
+            capo_app_mesh.types.virtual_gateway_client_tls_certificate._serialize_json(
                 value["certificate"]
             )
         )
     import capo_app_mesh.types.virtual_gateway_tls_validation_context
 
     out["validation"] = (
-        capo_app_mesh.types.virtual_gateway_tls_validation_context.serialize_json(
+        capo_app_mesh.types.virtual_gateway_tls_validation_context._serialize_json(
             value["validation"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> VirtualGatewayClientPolicyTls:
+def _deserialize_json(data: dict) -> VirtualGatewayClientPolicyTls:
     out: VirtualGatewayClientPolicyTls = {}  # type: ignore[typeddict-item]
     if data.get("enforce") is not None:
         out["enforce"] = data["enforce"]
     if data.get("ports") is not None:
         import capo_app_mesh.types.port_set
 
-        out["ports"] = capo_app_mesh.types.port_set.deserialize_json(data["ports"])
+        out["ports"] = capo_app_mesh.types.port_set._deserialize_json(data["ports"])
     if data.get("certificate") is not None:
         import capo_app_mesh.types.virtual_gateway_client_tls_certificate
 
         out["certificate"] = (
-            capo_app_mesh.types.virtual_gateway_client_tls_certificate.deserialize_json(
+            capo_app_mesh.types.virtual_gateway_client_tls_certificate._deserialize_json(
                 data["certificate"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> VirtualGatewayClientPolicyTls:
         import capo_app_mesh.types.virtual_gateway_tls_validation_context
 
         out["validation"] = (
-            capo_app_mesh.types.virtual_gateway_tls_validation_context.deserialize_json(
+            capo_app_mesh.types.virtual_gateway_tls_validation_context._deserialize_json(
                 data["validation"]
             )
         )

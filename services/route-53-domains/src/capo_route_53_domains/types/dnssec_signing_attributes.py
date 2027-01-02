@@ -23,7 +23,7 @@ class DnssecSigningAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DnssecSigningAttributes) -> dict:
+def _serialize_aws_json_1_1(value: DnssecSigningAttributes) -> dict:
     out: dict = {}
     if "algorithm" in value:
         out["Algorithm"] = value["algorithm"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: DnssecSigningAttributes) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DnssecSigningAttributes) -> dict:
+def _serialize_cbor(value: DnssecSigningAttributes) -> dict:
     out: dict = {}
     if "algorithm" in value:
         out["Algorithm"] = value["algorithm"]

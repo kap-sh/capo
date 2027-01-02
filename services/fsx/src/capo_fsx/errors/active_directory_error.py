@@ -24,7 +24,7 @@ class ActiveDirectoryError_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ActiveDirectoryError_:
+def _deserialize_aws_json_1_1(data: dict) -> ActiveDirectoryError_:
     out: ActiveDirectoryError_ = {}  # type: ignore[typeddict-item]
     if data.get("ActiveDirectoryId") is not None:
         out["active_directory_id"] = data["ActiveDirectoryId"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActiveDirectoryError_:
         import capo_fsx.types.active_directory_error_type
 
         out["type"] = (
-            capo_fsx.types.active_directory_error_type.deserialize_aws_json_1_1(
+            capo_fsx.types.active_directory_error_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -64,7 +64,7 @@ class ActiveDirectoryError(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ActiveDirectoryError":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

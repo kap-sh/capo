@@ -17,12 +17,12 @@ class GenerateQueryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GenerateQueryRequest) -> dict:
+def _serialize_aws_json_1_1(value: GenerateQueryRequest) -> dict:
     out: dict = {}
     import capo_cloudtrail.types.event_data_store_list
 
     out["EventDataStores"] = (
-        capo_cloudtrail.types.event_data_store_list.serialize_aws_json_1_1(
+        capo_cloudtrail.types.event_data_store_list._serialize_aws_json_1_1(
             value["event_data_stores"]
         )
     )

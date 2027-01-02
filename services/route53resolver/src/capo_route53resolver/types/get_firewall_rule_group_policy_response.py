@@ -16,7 +16,7 @@ class GetFirewallRuleGroupPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetFirewallRuleGroupPolicyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetFirewallRuleGroupPolicyResponse:
     out: GetFirewallRuleGroupPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallRuleGroupPolicy") is not None:
         out["firewall_rule_group_policy"] = data["FirewallRuleGroupPolicy"]

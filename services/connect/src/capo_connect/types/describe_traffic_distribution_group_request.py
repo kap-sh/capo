@@ -14,6 +14,6 @@ class DescribeTrafficDistributionGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeTrafficDistributionGroupRequest) -> dict:
+def _serialize_json(value: DescribeTrafficDistributionGroupRequest) -> dict:
     out: dict = {}
     return out

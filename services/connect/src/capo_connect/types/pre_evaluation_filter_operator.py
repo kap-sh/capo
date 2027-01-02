@@ -6,9 +6,9 @@ PreEvaluationFilterOperator: TypeAlias = Literal["EQUALS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PreEvaluationFilterOperator) -> str:
+def _serialize_json(value: PreEvaluationFilterOperator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PreEvaluationFilterOperator:
+def _deserialize_json(data: str) -> PreEvaluationFilterOperator:
     return cast(PreEvaluationFilterOperator, data)

@@ -19,7 +19,7 @@ class DetailedGlossaryTerm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DetailedGlossaryTerm:
+def _deserialize_json(data: dict) -> DetailedGlossaryTerm:
     out: DetailedGlossaryTerm = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> DetailedGlossaryTerm:
     return out
 
 
-def redact_sensitive(value: DetailedGlossaryTerm) -> dict[str, Any]:
+def _redact_sensitive(value: DetailedGlossaryTerm) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

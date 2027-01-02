@@ -97,7 +97,7 @@ class Workgroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Workgroup:
+def _deserialize_aws_json_1_1(data: dict) -> Workgroup:
     out: Workgroup = {}  # type: ignore[typeddict-item]
     if data.get("workgroupId") is not None:
         out["workgroup_id"] = data["workgroupId"]
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_1(data: dict) -> Workgroup:
         import capo_redshift_serverless.types.config_parameter_list
 
         out["config_parameters"] = (
-            capo_redshift_serverless.types.config_parameter_list.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.config_parameter_list._deserialize_aws_json_1_1(
                 data["configParameters"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_1(data: dict) -> Workgroup:
         import capo_redshift_serverless.types.security_group_id_list
 
         out["security_group_ids"] = (
-            capo_redshift_serverless.types.security_group_id_list.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.security_group_id_list._deserialize_aws_json_1_1(
                 data["securityGroupIds"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_aws_json_1_1(data: dict) -> Workgroup:
         import capo_redshift_serverless.types.subnet_id_list
 
         out["subnet_ids"] = (
-            capo_redshift_serverless.types.subnet_id_list.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.subnet_id_list._deserialize_aws_json_1_1(
                 data["subnetIds"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_aws_json_1_1(data: dict) -> Workgroup:
         import capo_redshift_serverless.types.endpoint
 
         out["endpoint"] = (
-            capo_redshift_serverless.types.endpoint.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.endpoint._deserialize_aws_json_1_1(
                 data["endpoint"]
             )
         )
@@ -175,7 +175,7 @@ def deserialize_aws_json_1_1(data: dict) -> Workgroup:
         import capo_redshift_serverless.types.vpc_ids
 
         out["cross_account_vpcs"] = (
-            capo_redshift_serverless.types.vpc_ids.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.vpc_ids._deserialize_aws_json_1_1(
                 data["crossAccountVpcs"]
             )
         )
@@ -185,7 +185,7 @@ def deserialize_aws_json_1_1(data: dict) -> Workgroup:
         import capo_redshift_serverless.types.performance_target
 
         out["price_performance_target"] = (
-            capo_redshift_serverless.types.performance_target.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.performance_target._deserialize_aws_json_1_1(
                 data["pricePerformanceTarget"]
             )
         )

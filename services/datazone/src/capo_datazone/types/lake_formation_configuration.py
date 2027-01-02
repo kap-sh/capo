@@ -19,7 +19,7 @@ class LakeFormationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LakeFormationConfiguration) -> dict:
+def _serialize_json(value: LakeFormationConfiguration) -> dict:
     out: dict = {}
     if "location_registration_role" in value:
         out["locationRegistrationRole"] = value["location_registration_role"]
@@ -27,14 +27,14 @@ def serialize_json(value: LakeFormationConfiguration) -> dict:
         import capo_datazone.types.s3_location_list
 
         out["locationRegistrationExcludeS3Locations"] = (
-            capo_datazone.types.s3_location_list.serialize_json(
+            capo_datazone.types.s3_location_list._serialize_json(
                 value["location_registration_exclude_s3_locations"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LakeFormationConfiguration:
+def _deserialize_json(data: dict) -> LakeFormationConfiguration:
     out: LakeFormationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("locationRegistrationRole") is not None:
         out["location_registration_role"] = data["locationRegistrationRole"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> LakeFormationConfiguration:
         import capo_datazone.types.s3_location_list
 
         out["location_registration_exclude_s3_locations"] = (
-            capo_datazone.types.s3_location_list.deserialize_json(
+            capo_datazone.types.s3_location_list._deserialize_json(
                 data["locationRegistrationExcludeS3Locations"]
             )
         )

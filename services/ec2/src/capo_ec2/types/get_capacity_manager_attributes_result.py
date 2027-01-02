@@ -39,14 +39,14 @@ class GetCapacityManagerAttributesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetCapacityManagerAttributesResult:
+def _deserialize_ec2_query(el: Element) -> GetCapacityManagerAttributesResult:
     out: GetCapacityManagerAttributesResult = {}  # type: ignore[typeddict-item]
     child_capacity_manager_status = el.find("capacityManagerStatus")
     if child_capacity_manager_status is not None:
         import capo_ec2.types.capacity_manager_status
 
         out["capacity_manager_status"] = (
-            capo_ec2.types.capacity_manager_status.deserialize_ec2_query(
+            capo_ec2.types.capacity_manager_status._deserialize_ec2_query(
                 child_capacity_manager_status
             )
         )
@@ -62,8 +62,10 @@ def deserialize_ec2_query(el: Element) -> GetCapacityManagerAttributesResult:
     if child_ingestion_status is not None:
         import capo_ec2.types.ingestion_status
 
-        out["ingestion_status"] = capo_ec2.types.ingestion_status.deserialize_ec2_query(
-            child_ingestion_status
+        out["ingestion_status"] = (
+            capo_ec2.types.ingestion_status._deserialize_ec2_query(
+                child_ingestion_status
+            )
         )
     child_ingestion_status_message = el.find("ingestionStatusMessage")
     if child_ingestion_status_message is not None:
@@ -73,7 +75,7 @@ def deserialize_ec2_query(el: Element) -> GetCapacityManagerAttributesResult:
         import capo_ec2.types.millisecond_date_time
 
         out["earliest_datapoint_timestamp"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_earliest_datapoint_timestamp
             )
         )
@@ -82,7 +84,7 @@ def deserialize_ec2_query(el: Element) -> GetCapacityManagerAttributesResult:
         import capo_ec2.types.millisecond_date_time
 
         out["latest_datapoint_timestamp"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_latest_datapoint_timestamp
             )
         )

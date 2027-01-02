@@ -29,19 +29,19 @@ class CreateVocabularyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateVocabularyRequest) -> dict:
+def _serialize_json(value: CreateVocabularyRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     out["VocabularyName"] = value["vocabulary_name"]
     import capo_connect.types.vocabulary_language_code
 
-    out["LanguageCode"] = capo_connect.types.vocabulary_language_code.serialize_json(
+    out["LanguageCode"] = capo_connect.types.vocabulary_language_code._serialize_json(
         value["language_code"]
     )
     out["Content"] = value["content"]
     if "tags" in value:
         import capo_connect.types.tag_map
 
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_connect.types.tag_map._serialize_json(value["tags"])
     return out

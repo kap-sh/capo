@@ -94,7 +94,7 @@ class GetModelCustomizationJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetModelCustomizationJobResponse:
+def _deserialize_json(data: dict) -> GetModelCustomizationJobResponse:
     out: GetModelCustomizationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:
         out["job_arn"] = data["jobArn"]
@@ -120,14 +120,14 @@ def deserialize_json(data: dict) -> GetModelCustomizationJobResponse:
         import capo_bedrock.types.model_customization_job_status
 
         out["status"] = (
-            capo_bedrock.types.model_customization_job_status.deserialize_json(
+            capo_bedrock.types.model_customization_job_status._deserialize_json(
                 data["status"]
             )
         )
     if data.get("statusDetails") is not None:
         import capo_bedrock.types.status_details
 
-        out["status_details"] = capo_bedrock.types.status_details.deserialize_json(
+        out["status_details"] = capo_bedrock.types.status_details._deserialize_json(
             data["statusDetails"]
         )
     if data.get("failureMessage") is not None:
@@ -135,7 +135,7 @@ def deserialize_json(data: dict) -> GetModelCustomizationJobResponse:
     if data.get("creationTime") is not None:
         import capo_bedrock.types.timestamp
 
-        out["creation_time"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_bedrock.types.timestamp._deserialize_json(
             data["creationTime"]
         )
     else:
@@ -147,13 +147,15 @@ def deserialize_json(data: dict) -> GetModelCustomizationJobResponse:
     if data.get("lastModifiedTime") is not None:
         import capo_bedrock.types.timestamp
 
-        out["last_modified_time"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_bedrock.types.timestamp._deserialize_json(
             data["lastModifiedTime"]
         )
     if data.get("endTime") is not None:
         import capo_bedrock.types.timestamp
 
-        out["end_time"] = capo_bedrock.types.timestamp.deserialize_json(data["endTime"])
+        out["end_time"] = capo_bedrock.types.timestamp._deserialize_json(
+            data["endTime"]
+        )
     if data.get("baseModelArn") is not None:
         out["base_model_arn"] = data["baseModelArn"]
     else:
@@ -162,7 +164,7 @@ def deserialize_json(data: dict) -> GetModelCustomizationJobResponse:
         import capo_bedrock.types.model_customization_hyper_parameters
 
         out["hyper_parameters"] = (
-            capo_bedrock.types.model_customization_hyper_parameters.deserialize_json(
+            capo_bedrock.types.model_customization_hyper_parameters._deserialize_json(
                 data["hyperParameters"]
             )
         )
@@ -170,7 +172,7 @@ def deserialize_json(data: dict) -> GetModelCustomizationJobResponse:
         import capo_bedrock.types.training_data_config
 
         out["training_data_config"] = (
-            capo_bedrock.types.training_data_config.deserialize_json(
+            capo_bedrock.types.training_data_config._deserialize_json(
                 data["trainingDataConfig"]
             )
         )
@@ -182,7 +184,7 @@ def deserialize_json(data: dict) -> GetModelCustomizationJobResponse:
         import capo_bedrock.types.validation_data_config
 
         out["validation_data_config"] = (
-            capo_bedrock.types.validation_data_config.deserialize_json(
+            capo_bedrock.types.validation_data_config._deserialize_json(
                 data["validationDataConfig"]
             )
         )
@@ -194,7 +196,7 @@ def deserialize_json(data: dict) -> GetModelCustomizationJobResponse:
         import capo_bedrock.types.output_data_config
 
         out["output_data_config"] = (
-            capo_bedrock.types.output_data_config.deserialize_json(
+            capo_bedrock.types.output_data_config._deserialize_json(
                 data["outputDataConfig"]
             )
         )
@@ -206,7 +208,7 @@ def deserialize_json(data: dict) -> GetModelCustomizationJobResponse:
         import capo_bedrock.types.customization_type
 
         out["customization_type"] = (
-            capo_bedrock.types.customization_type.deserialize_json(
+            capo_bedrock.types.customization_type._deserialize_json(
                 data["customizationType"]
             )
         )
@@ -215,41 +217,41 @@ def deserialize_json(data: dict) -> GetModelCustomizationJobResponse:
     if data.get("trainingMetrics") is not None:
         import capo_bedrock.types.training_metrics
 
-        out["training_metrics"] = capo_bedrock.types.training_metrics.deserialize_json(
+        out["training_metrics"] = capo_bedrock.types.training_metrics._deserialize_json(
             data["trainingMetrics"]
         )
     if data.get("validationMetrics") is not None:
         import capo_bedrock.types.validation_metrics
 
         out["validation_metrics"] = (
-            capo_bedrock.types.validation_metrics.deserialize_json(
+            capo_bedrock.types.validation_metrics._deserialize_json(
                 data["validationMetrics"]
             )
         )
     if data.get("vpcConfig") is not None:
         import capo_bedrock.types.vpc_config
 
-        out["vpc_config"] = capo_bedrock.types.vpc_config.deserialize_json(
+        out["vpc_config"] = capo_bedrock.types.vpc_config._deserialize_json(
             data["vpcConfig"]
         )
     if data.get("customizationConfig") is not None:
         import capo_bedrock.types.customization_config
 
         out["customization_config"] = (
-            capo_bedrock.types.customization_config.deserialize_json(
+            capo_bedrock.types.customization_config._deserialize_json(
                 data["customizationConfig"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetModelCustomizationJobResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetModelCustomizationJobResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "training_data_config" in value:
         import capo_bedrock.types.training_data_config
 
         out["training_data_config"] = (
-            capo_bedrock.types.training_data_config.redact_sensitive(
+            capo_bedrock.types.training_data_config._redact_sensitive(
                 value["training_data_config"]
             )
         )

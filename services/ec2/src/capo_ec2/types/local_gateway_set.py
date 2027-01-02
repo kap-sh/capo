@@ -11,19 +11,19 @@ LocalGatewaySet: TypeAlias = list["capo_ec2.types.local_gateway.LocalGateway"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LocalGatewaySet:
+def _deserialize_ec2_query(el: Element) -> LocalGatewaySet:
     import capo_ec2.types.local_gateway
 
     out: LocalGatewaySet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.local_gateway.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.local_gateway._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> LocalGatewaySet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> LocalGatewaySet:
     import capo_ec2.types.local_gateway
 
     out: LocalGatewaySet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.local_gateway.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.local_gateway._deserialize_ec2_query(child))
     return out

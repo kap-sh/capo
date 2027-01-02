@@ -13,32 +13,32 @@ SpotFleetRequestConfigSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SpotFleetRequestConfigSet:
+def _deserialize_ec2_query(el: Element) -> SpotFleetRequestConfigSet:
     import capo_ec2.types.spot_fleet_request_config
 
     out: SpotFleetRequestConfigSet = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.spot_fleet_request_config.deserialize_ec2_query(child)
+            capo_ec2.types.spot_fleet_request_config._deserialize_ec2_query(child)
         )
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> SpotFleetRequestConfigSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> SpotFleetRequestConfigSet:
     import capo_ec2.types.spot_fleet_request_config
 
     out: SpotFleetRequestConfigSet = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.spot_fleet_request_config.deserialize_ec2_query(child)
+            capo_ec2.types.spot_fleet_request_config._deserialize_ec2_query(child)
         )
     return out
 
 
-def redact_sensitive(value: SpotFleetRequestConfigSet) -> list[Any]:
+def _redact_sensitive(value: SpotFleetRequestConfigSet) -> list[Any]:
     import capo_ec2.types.spot_fleet_request_config
 
     return [
-        capo_ec2.types.spot_fleet_request_config.redact_sensitive(item)
+        capo_ec2.types.spot_fleet_request_config._redact_sensitive(item)
         for item in value
     ]

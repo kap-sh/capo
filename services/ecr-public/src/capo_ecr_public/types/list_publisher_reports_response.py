@@ -17,13 +17,13 @@ class ListPublisherReportsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListPublisherReportsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListPublisherReportsResponse:
     out: ListPublisherReportsResponse = {}  # type: ignore[typeddict-item]
     if data.get("reports") is not None:
         import capo_ecr_public.types.publisher_report_list
 
         out["reports"] = (
-            capo_ecr_public.types.publisher_report_list.deserialize_aws_json_1_1(
+            capo_ecr_public.types.publisher_report_list._deserialize_aws_json_1_1(
                 data["reports"]
             )
         )

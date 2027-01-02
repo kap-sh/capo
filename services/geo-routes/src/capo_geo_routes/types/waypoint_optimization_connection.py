@@ -24,7 +24,7 @@ WaypointOptimizationConnection = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WaypointOptimizationConnection:
+def _deserialize_json(data: dict) -> WaypointOptimizationConnection:
     out: WaypointOptimizationConnection = {}  # type: ignore[typeddict-item]
     if data.get("Distance") is not None:
         out["distance"] = data["Distance"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> WaypointOptimizationConnection:
     return out
 
 
-def redact_sensitive(value: WaypointOptimizationConnection) -> dict[str, Any]:
+def _redact_sensitive(value: WaypointOptimizationConnection) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "distance" in value:
         out["distance"] = "*** Sensitive Data Redacted ***"

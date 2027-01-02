@@ -38,7 +38,7 @@ class CopyProductInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CopyProductInput) -> dict:
+def _serialize_aws_json_1_1(value: CopyProductInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: CopyProductInput) -> dict:
         import capo_service_catalog.types.source_provisioning_artifact_properties
 
         out["SourceProvisioningArtifactIdentifiers"] = (
-            capo_service_catalog.types.source_provisioning_artifact_properties.serialize_aws_json_1_1(
+            capo_service_catalog.types.source_provisioning_artifact_properties._serialize_aws_json_1_1(
                 value["source_provisioning_artifact_identifiers"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: CopyProductInput) -> dict:
         import capo_service_catalog.types.copy_options
 
         out["CopyOptions"] = (
-            capo_service_catalog.types.copy_options.serialize_aws_json_1_1(
+            capo_service_catalog.types.copy_options._serialize_aws_json_1_1(
                 value["copy_options"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: CopyProductInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CopyProductInput) -> dict:
+def _serialize_cbor(value: CopyProductInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -81,14 +81,14 @@ def serialize_cbor(value: CopyProductInput) -> dict:
         import capo_service_catalog.types.source_provisioning_artifact_properties
 
         out["SourceProvisioningArtifactIdentifiers"] = (
-            capo_service_catalog.types.source_provisioning_artifact_properties.serialize_cbor(
+            capo_service_catalog.types.source_provisioning_artifact_properties._serialize_cbor(
                 value["source_provisioning_artifact_identifiers"]
             )
         )
     if "copy_options" in value:
         import capo_service_catalog.types.copy_options
 
-        out["CopyOptions"] = capo_service_catalog.types.copy_options.serialize_cbor(
+        out["CopyOptions"] = capo_service_catalog.types.copy_options._serialize_cbor(
             value["copy_options"]
         )
     out["IdempotencyToken"] = value["idempotency_token"]

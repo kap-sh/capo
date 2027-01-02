@@ -14,7 +14,7 @@ class UpdateSizeConstraintSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateSizeConstraintSetResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateSizeConstraintSetResponse:
     out: UpdateSizeConstraintSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChangeToken") is not None:
         out["change_token"] = data["ChangeToken"]

@@ -14,7 +14,7 @@ class CreateHapgRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateHapgRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateHapgRequest) -> dict:
     out: dict = {}
     out["Label"] = value["label"]
     return out

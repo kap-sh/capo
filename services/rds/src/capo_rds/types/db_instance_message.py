@@ -19,7 +19,7 @@ class DBInstanceMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBInstanceMessage:
+def _deserialize_query(el: Element) -> DBInstanceMessage:
     out: DBInstanceMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -28,18 +28,18 @@ def deserialize_query(el: Element) -> DBInstanceMessage:
     if child_db_instances is not None:
         import capo_rds.types.db_instance_list
 
-        out["db_instances"] = capo_rds.types.db_instance_list.deserialize_query(
+        out["db_instances"] = capo_rds.types.db_instance_list._deserialize_query(
             child_db_instances
         )
     return out
 
 
-def redact_sensitive(value: DBInstanceMessage) -> dict[str, Any]:
+def _redact_sensitive(value: DBInstanceMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "db_instances" in value:
         import capo_rds.types.db_instance_list
 
-        out["db_instances"] = capo_rds.types.db_instance_list.redact_sensitive(
+        out["db_instances"] = capo_rds.types.db_instance_list._redact_sensitive(
             value["db_instances"]
         )
     return out

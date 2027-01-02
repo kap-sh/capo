@@ -19,12 +19,12 @@ class AssetFileContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetFileContent) -> dict:
+def _serialize_json(value: AssetFileContent) -> dict:
     out: dict = {}
     out["path"] = value["path"]
     import capo_devops_agent.types.asset_file_body
 
-    out["body"] = capo_devops_agent.types.asset_file_body.serialize_json(value["body"])
+    out["body"] = capo_devops_agent.types.asset_file_body._serialize_json(value["body"])
     if "metadata" in value:
         out["metadata"] = value["metadata"]
     return out

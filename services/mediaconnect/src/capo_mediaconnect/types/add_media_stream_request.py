@@ -36,13 +36,13 @@ class AddMediaStreamRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddMediaStreamRequest) -> dict:
+def _serialize_json(value: AddMediaStreamRequest) -> dict:
     out: dict = {}
     if "attributes" in value:
         import capo_mediaconnect.types.media_stream_attributes_request
 
         out["attributes"] = (
-            capo_mediaconnect.types.media_stream_attributes_request.serialize_json(
+            capo_mediaconnect.types.media_stream_attributes_request._serialize_json(
                 value["attributes"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: AddMediaStreamRequest) -> dict:
         import capo_mediaconnect.types.media_stream_type
 
         out["mediaStreamType"] = (
-            capo_mediaconnect.types.media_stream_type.serialize_json(
+            capo_mediaconnect.types.media_stream_type._serialize_json(
                 value["media_stream_type"]
             )
         )
@@ -67,7 +67,9 @@ def serialize_json(value: AddMediaStreamRequest) -> dict:
     if "media_stream_tags" in value:
         import capo_mediaconnect.types.__map_of_string
 
-        out["mediaStreamTags"] = capo_mediaconnect.types.__map_of_string.serialize_json(
-            value["media_stream_tags"]
+        out["mediaStreamTags"] = (
+            capo_mediaconnect.types.__map_of_string._serialize_json(
+                value["media_stream_tags"]
+            )
         )
     return out

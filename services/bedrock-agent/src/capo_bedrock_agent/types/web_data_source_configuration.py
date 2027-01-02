@@ -23,12 +23,12 @@ class WebDataSourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WebDataSourceConfiguration) -> dict:
+def _serialize_json(value: WebDataSourceConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.web_source_configuration
 
     out["sourceConfiguration"] = (
-        capo_bedrock_agent.types.web_source_configuration.serialize_json(
+        capo_bedrock_agent.types.web_source_configuration._serialize_json(
             value["source_configuration"]
         )
     )
@@ -36,20 +36,20 @@ def serialize_json(value: WebDataSourceConfiguration) -> dict:
         import capo_bedrock_agent.types.web_crawler_configuration
 
         out["crawlerConfiguration"] = (
-            capo_bedrock_agent.types.web_crawler_configuration.serialize_json(
+            capo_bedrock_agent.types.web_crawler_configuration._serialize_json(
                 value["crawler_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> WebDataSourceConfiguration:
+def _deserialize_json(data: dict) -> WebDataSourceConfiguration:
     out: WebDataSourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("sourceConfiguration") is not None:
         import capo_bedrock_agent.types.web_source_configuration
 
         out["source_configuration"] = (
-            capo_bedrock_agent.types.web_source_configuration.deserialize_json(
+            capo_bedrock_agent.types.web_source_configuration._deserialize_json(
                 data["sourceConfiguration"]
             )
         )
@@ -61,20 +61,20 @@ def deserialize_json(data: dict) -> WebDataSourceConfiguration:
         import capo_bedrock_agent.types.web_crawler_configuration
 
         out["crawler_configuration"] = (
-            capo_bedrock_agent.types.web_crawler_configuration.deserialize_json(
+            capo_bedrock_agent.types.web_crawler_configuration._deserialize_json(
                 data["crawlerConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: WebDataSourceConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: WebDataSourceConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "crawler_configuration" in value:
         import capo_bedrock_agent.types.web_crawler_configuration
 
         out["crawler_configuration"] = (
-            capo_bedrock_agent.types.web_crawler_configuration.redact_sensitive(
+            capo_bedrock_agent.types.web_crawler_configuration._redact_sensitive(
                 value["crawler_configuration"]
             )
         )

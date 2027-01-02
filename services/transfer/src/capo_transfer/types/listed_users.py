@@ -9,12 +9,12 @@ ListedUsers: TypeAlias = list["capo_transfer.types.listed_user.ListedUser"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ListedUsers:
+def _deserialize_aws_json_1_1(data: list) -> ListedUsers:
     import capo_transfer.types.listed_user
 
     out: ListedUsers = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_transfer.types.listed_user.deserialize_aws_json_1_1(item))
+        out.append(capo_transfer.types.listed_user._deserialize_aws_json_1_1(item))
     return out

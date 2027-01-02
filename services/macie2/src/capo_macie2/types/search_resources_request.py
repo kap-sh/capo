@@ -27,13 +27,13 @@ class SearchResourcesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchResourcesRequest) -> dict:
+def _serialize_json(value: SearchResourcesRequest) -> dict:
     out: dict = {}
     if "bucket_criteria" in value:
         import capo_macie2.types.search_resources_bucket_criteria
 
         out["bucketCriteria"] = (
-            capo_macie2.types.search_resources_bucket_criteria.serialize_json(
+            capo_macie2.types.search_resources_bucket_criteria._serialize_json(
                 value["bucket_criteria"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: SearchResourcesRequest) -> dict:
         import capo_macie2.types.search_resources_sort_criteria
 
         out["sortCriteria"] = (
-            capo_macie2.types.search_resources_sort_criteria.serialize_json(
+            capo_macie2.types.search_resources_sort_criteria._serialize_json(
                 value["sort_criteria"]
             )
         )

@@ -14,25 +14,25 @@ class CircuitBreakerConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CircuitBreakerConfiguration) -> dict:
+def _serialize_json(value: CircuitBreakerConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.circuit_breaker_mode
 
     out["mode"] = (
-        capo_bedrock_agentcore_control.types.circuit_breaker_mode.serialize_json(
+        capo_bedrock_agentcore_control.types.circuit_breaker_mode._serialize_json(
             value.get("mode", "ENABLED")
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> CircuitBreakerConfiguration:
+def _deserialize_json(data: dict) -> CircuitBreakerConfiguration:
     out: CircuitBreakerConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("mode") is not None:
         import capo_bedrock_agentcore_control.types.circuit_breaker_mode
 
         out["mode"] = (
-            capo_bedrock_agentcore_control.types.circuit_breaker_mode.deserialize_json(
+            capo_bedrock_agentcore_control.types.circuit_breaker_mode._deserialize_json(
                 data["mode"]
             )
         )

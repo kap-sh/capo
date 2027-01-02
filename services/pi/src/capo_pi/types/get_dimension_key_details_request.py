@@ -27,11 +27,11 @@ class GetDimensionKeyDetailsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDimensionKeyDetailsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetDimensionKeyDetailsRequest) -> dict:
     out: dict = {}
     import capo_pi.types.service_type
 
-    out["ServiceType"] = capo_pi.types.service_type.serialize_aws_json_1_1(
+    out["ServiceType"] = capo_pi.types.service_type._serialize_aws_json_1_1(
         value["service_type"]
     )
     out["Identifier"] = value["identifier"]
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: GetDimensionKeyDetailsRequest) -> dict:
         import capo_pi.types.requested_dimension_list
 
         out["RequestedDimensions"] = (
-            capo_pi.types.requested_dimension_list.serialize_aws_json_1_1(
+            capo_pi.types.requested_dimension_list._serialize_aws_json_1_1(
                 value["requested_dimensions"]
             )
         )
@@ -49,11 +49,11 @@ def serialize_aws_json_1_1(value: GetDimensionKeyDetailsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetDimensionKeyDetailsRequest) -> dict:
+def _serialize_cbor(value: GetDimensionKeyDetailsRequest) -> dict:
     out: dict = {}
     import capo_pi.types.service_type
 
-    out["ServiceType"] = capo_pi.types.service_type.serialize_cbor(
+    out["ServiceType"] = capo_pi.types.service_type._serialize_cbor(
         value["service_type"]
     )
     out["Identifier"] = value["identifier"]
@@ -63,7 +63,7 @@ def serialize_cbor(value: GetDimensionKeyDetailsRequest) -> dict:
         import capo_pi.types.requested_dimension_list
 
         out["RequestedDimensions"] = (
-            capo_pi.types.requested_dimension_list.serialize_cbor(
+            capo_pi.types.requested_dimension_list._serialize_cbor(
                 value["requested_dimensions"]
             )
         )

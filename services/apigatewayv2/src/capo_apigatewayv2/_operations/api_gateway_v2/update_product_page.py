@@ -35,19 +35,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_apigatewayv2.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_apigatewayv2.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "BadRequestException":
-            raise capo_apigatewayv2.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_apigatewayv2.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_apigatewayv2.errors.not_found_exception.NotFoundException.from_json(
+            raise capo_apigatewayv2.errors.not_found_exception.NotFoundException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_apigatewayv2.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_apigatewayv2.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case _:
@@ -57,7 +57,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_apigatewayv2.types.update_product_page_response.UpdateProductPageResponse:
-    out: capo_apigatewayv2.types.update_product_page_response.UpdateProductPageResponse = capo_apigatewayv2.types.update_product_page_response.deserialize_json(
+    out: capo_apigatewayv2.types.update_product_page_response.UpdateProductPageResponse = capo_apigatewayv2.types.update_product_page_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -66,7 +66,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_apigatewayv2.types.update_product_page_response.UpdateProductPageResponse:
-    out: capo_apigatewayv2.types.update_product_page_response.UpdateProductPageResponse = capo_apigatewayv2.types.update_product_page_response.deserialize_json(
+    out: capo_apigatewayv2.types.update_product_page_response.UpdateProductPageResponse = capo_apigatewayv2.types.update_product_page_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -121,7 +121,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_apigatewayv2.types.update_product_page_request.serialize_json(input_),
+        capo_apigatewayv2.types.update_product_page_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

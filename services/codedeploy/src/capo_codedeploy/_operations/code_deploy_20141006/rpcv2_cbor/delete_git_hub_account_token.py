@@ -31,23 +31,23 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "GitHubAccountTokenDoesNotExistException":
-            raise capo_codedeploy.errors.git_hub_account_token_does_not_exist_exception.GitHubAccountTokenDoesNotExistException.from_cbor(
+            raise capo_codedeploy.errors.git_hub_account_token_does_not_exist_exception.GitHubAccountTokenDoesNotExistException._from_cbor(
                 data, message, response=response
             )
         case "GitHubAccountTokenNameRequiredException":
-            raise capo_codedeploy.errors.git_hub_account_token_name_required_exception.GitHubAccountTokenNameRequiredException.from_cbor(
+            raise capo_codedeploy.errors.git_hub_account_token_name_required_exception.GitHubAccountTokenNameRequiredException._from_cbor(
                 data, message, response=response
             )
         case "InvalidGitHubAccountTokenNameException":
-            raise capo_codedeploy.errors.invalid_git_hub_account_token_name_exception.InvalidGitHubAccountTokenNameException.from_cbor(
+            raise capo_codedeploy.errors.invalid_git_hub_account_token_name_exception.InvalidGitHubAccountTokenNameException._from_cbor(
                 data, message, response=response
             )
         case "OperationNotSupportedException":
-            raise capo_codedeploy.errors.operation_not_supported_exception.OperationNotSupportedException.from_cbor(
+            raise capo_codedeploy.errors.operation_not_supported_exception.OperationNotSupportedException._from_cbor(
                 data, message, response=response
             )
         case "ResourceValidationException":
-            raise capo_codedeploy.errors.resource_validation_exception.ResourceValidationException.from_cbor(
+            raise capo_codedeploy.errors.resource_validation_exception.ResourceValidationException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -57,7 +57,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.delete_git_hub_account_token_output.DeleteGitHubAccountTokenOutput:
-    out: capo_codedeploy.types.delete_git_hub_account_token_output.DeleteGitHubAccountTokenOutput = capo_codedeploy.types.delete_git_hub_account_token_output.deserialize_cbor(
+    out: capo_codedeploy.types.delete_git_hub_account_token_output.DeleteGitHubAccountTokenOutput = capo_codedeploy.types.delete_git_hub_account_token_output._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -66,7 +66,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.delete_git_hub_account_token_output.DeleteGitHubAccountTokenOutput:
-    out: capo_codedeploy.types.delete_git_hub_account_token_output.DeleteGitHubAccountTokenOutput = capo_codedeploy.types.delete_git_hub_account_token_output.deserialize_cbor(
+    out: capo_codedeploy.types.delete_git_hub_account_token_output.DeleteGitHubAccountTokenOutput = capo_codedeploy.types.delete_git_hub_account_token_output._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -121,7 +121,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codedeploy.types.delete_git_hub_account_token_input.serialize_cbor(input_)
+        capo_codedeploy.types.delete_git_hub_account_token_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

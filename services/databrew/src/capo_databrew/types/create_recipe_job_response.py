@@ -14,7 +14,7 @@ class CreateRecipeJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateRecipeJobResponse:
+def _deserialize_json(data: dict) -> CreateRecipeJobResponse:
     out: CreateRecipeJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

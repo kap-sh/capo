@@ -23,7 +23,7 @@ Schedule: TypeAlias = ScheduleAtMember | ScheduleCronMember | UnknownUnionMember
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Schedule) -> dict:
+def _serialize_aws_json_1_1(value: Schedule) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Schedule: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: Schedule) -> dict:
         import capo_redshift_serverless.types._prelude.timestamp
 
         return {
-            "at": capo_redshift_serverless.types._prelude.timestamp.serialize_aws_json_1_1(
+            "at": capo_redshift_serverless.types._prelude.timestamp._serialize_aws_json_1_1(
                 value["at"]
             )
         }
@@ -42,12 +42,12 @@ def serialize_aws_json_1_1(value: Schedule) -> dict:
         raise SerializationError("Schedule: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> Schedule:
+def _deserialize_aws_json_1_1(data: dict) -> Schedule:
     if data.get("at") is not None:
         import capo_redshift_serverless.types._prelude.timestamp
 
         return {
-            "at": capo_redshift_serverless.types._prelude.timestamp.deserialize_aws_json_1_1(
+            "at": capo_redshift_serverless.types._prelude.timestamp._deserialize_aws_json_1_1(
                 data["at"]
             )
         }

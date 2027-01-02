@@ -23,7 +23,7 @@ class RotateTunnelAccessTokenResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RotateTunnelAccessTokenResponse:
+def _deserialize_aws_json_1_1(data: dict) -> RotateTunnelAccessTokenResponse:
     out: RotateTunnelAccessTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("tunnelArn") is not None:
         out["tunnel_arn"] = data["tunnelArn"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> RotateTunnelAccessTokenResponse:
     return out
 
 
-def redact_sensitive(value: RotateTunnelAccessTokenResponse) -> dict[str, Any]:
+def _redact_sensitive(value: RotateTunnelAccessTokenResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source_access_token" in value:
         out["source_access_token"] = "*** Sensitive Data Redacted ***"

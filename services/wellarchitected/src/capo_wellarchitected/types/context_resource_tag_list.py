@@ -11,16 +11,18 @@ ContextResourceTagList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContextResourceTagList) -> list:
+def _serialize_json(value: ContextResourceTagList) -> list:
     import capo_wellarchitected.types.context_resource_tag
 
     out: list = []
     for item in value:
-        out.append(capo_wellarchitected.types.context_resource_tag.serialize_json(item))
+        out.append(
+            capo_wellarchitected.types.context_resource_tag._serialize_json(item)
+        )
     return out
 
 
-def deserialize_json(data: list) -> ContextResourceTagList:
+def _deserialize_json(data: list) -> ContextResourceTagList:
     import capo_wellarchitected.types.context_resource_tag
 
     out: ContextResourceTagList = []
@@ -28,6 +30,6 @@ def deserialize_json(data: list) -> ContextResourceTagList:
         if item is None:
             continue
         out.append(
-            capo_wellarchitected.types.context_resource_tag.deserialize_json(item)
+            capo_wellarchitected.types.context_resource_tag._deserialize_json(item)
         )
     return out

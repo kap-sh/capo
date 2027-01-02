@@ -16,12 +16,12 @@ class IcebergSortOrder(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IcebergSortOrder) -> dict:
+def _serialize_json(value: IcebergSortOrder) -> dict:
     out: dict = {}
     out["order-id"] = value["order_id"]
     import capo_s3tables.types.iceberg_sort_field_list
 
-    out["fields"] = capo_s3tables.types.iceberg_sort_field_list.serialize_json(
+    out["fields"] = capo_s3tables.types.iceberg_sort_field_list._serialize_json(
         value["fields"]
     )
     return out

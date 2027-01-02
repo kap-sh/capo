@@ -19,7 +19,7 @@ class ServiceJobRetryStrategy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceJobRetryStrategy) -> dict:
+def _serialize_json(value: ServiceJobRetryStrategy) -> dict:
     out: dict = {}
     if "attempts" in value:
         out["attempts"] = value["attempts"]
@@ -27,14 +27,14 @@ def serialize_json(value: ServiceJobRetryStrategy) -> dict:
         import capo_batch.types.service_job_evaluate_on_exit_list
 
         out["evaluateOnExit"] = (
-            capo_batch.types.service_job_evaluate_on_exit_list.serialize_json(
+            capo_batch.types.service_job_evaluate_on_exit_list._serialize_json(
                 value["evaluate_on_exit"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ServiceJobRetryStrategy:
+def _deserialize_json(data: dict) -> ServiceJobRetryStrategy:
     out: ServiceJobRetryStrategy = {}  # type: ignore[typeddict-item]
     if data.get("attempts") is not None:
         out["attempts"] = data["attempts"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> ServiceJobRetryStrategy:
         import capo_batch.types.service_job_evaluate_on_exit_list
 
         out["evaluate_on_exit"] = (
-            capo_batch.types.service_job_evaluate_on_exit_list.deserialize_json(
+            capo_batch.types.service_job_evaluate_on_exit_list._deserialize_json(
                 data["evaluateOnExit"]
             )
         )

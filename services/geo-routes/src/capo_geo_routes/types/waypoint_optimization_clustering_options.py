@@ -19,12 +19,12 @@ class WaypointOptimizationClusteringOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaypointOptimizationClusteringOptions) -> dict:
+def _serialize_json(value: WaypointOptimizationClusteringOptions) -> dict:
     out: dict = {}
     import capo_geo_routes.types.waypoint_optimization_clustering_algorithm
 
     out["Algorithm"] = (
-        capo_geo_routes.types.waypoint_optimization_clustering_algorithm.serialize_json(
+        capo_geo_routes.types.waypoint_optimization_clustering_algorithm._serialize_json(
             value["algorithm"]
         )
     )
@@ -32,14 +32,14 @@ def serialize_json(value: WaypointOptimizationClusteringOptions) -> dict:
         import capo_geo_routes.types.waypoint_optimization_driving_distance_options
 
         out["DrivingDistanceOptions"] = (
-            capo_geo_routes.types.waypoint_optimization_driving_distance_options.serialize_json(
+            capo_geo_routes.types.waypoint_optimization_driving_distance_options._serialize_json(
                 value["driving_distance_options"]
             )
         )
     return out
 
 
-def redact_sensitive(value: WaypointOptimizationClusteringOptions) -> dict[str, Any]:
+def _redact_sensitive(value: WaypointOptimizationClusteringOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "algorithm" in value:
         out["algorithm"] = "*** Sensitive Data Redacted ***"

@@ -27,7 +27,7 @@ class UpdateWorkloadRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateWorkloadRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateWorkloadRequest) -> dict:
     out: dict = {}
     out["ResourceGroupName"] = value["resource_group_name"]
     out["ComponentName"] = value["component_name"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: UpdateWorkloadRequest) -> dict:
     import capo_application_insights.types.workload_configuration
 
     out["WorkloadConfiguration"] = (
-        capo_application_insights.types.workload_configuration.serialize_aws_json_1_1(
+        capo_application_insights.types.workload_configuration._serialize_aws_json_1_1(
             value["workload_configuration"]
         )
     )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: UpdateWorkloadRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateWorkloadRequest) -> dict:
+def _serialize_cbor(value: UpdateWorkloadRequest) -> dict:
     out: dict = {}
     out["ResourceGroupName"] = value["resource_group_name"]
     out["ComponentName"] = value["component_name"]
@@ -53,7 +53,7 @@ def serialize_cbor(value: UpdateWorkloadRequest) -> dict:
     import capo_application_insights.types.workload_configuration
 
     out["WorkloadConfiguration"] = (
-        capo_application_insights.types.workload_configuration.serialize_cbor(
+        capo_application_insights.types.workload_configuration._serialize_cbor(
             value["workload_configuration"]
         )
     )

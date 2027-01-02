@@ -16,26 +16,26 @@ class Xavc4kIntraCbgProfileSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Xavc4kIntraCbgProfileSettings) -> dict:
+def _serialize_json(value: Xavc4kIntraCbgProfileSettings) -> dict:
     out: dict = {}
     if "xavc_class" in value:
         import capo_mediaconvert.types.xavc4k_intra_cbg_profile_class
 
         out["xavcClass"] = (
-            capo_mediaconvert.types.xavc4k_intra_cbg_profile_class.serialize_json(
+            capo_mediaconvert.types.xavc4k_intra_cbg_profile_class._serialize_json(
                 value["xavc_class"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Xavc4kIntraCbgProfileSettings:
+def _deserialize_json(data: dict) -> Xavc4kIntraCbgProfileSettings:
     out: Xavc4kIntraCbgProfileSettings = {}  # type: ignore[typeddict-item]
     if data.get("xavcClass") is not None:
         import capo_mediaconvert.types.xavc4k_intra_cbg_profile_class
 
         out["xavc_class"] = (
-            capo_mediaconvert.types.xavc4k_intra_cbg_profile_class.deserialize_json(
+            capo_mediaconvert.types.xavc4k_intra_cbg_profile_class._deserialize_json(
                 data["xavcClass"]
             )
         )

@@ -16,26 +16,26 @@ class DataPointTooltipOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataPointTooltipOption) -> dict:
+def _serialize_json(value: DataPointTooltipOption) -> dict:
     out: dict = {}
     if "availability_status" in value:
         import capo_quicksight.types.dashboard_behavior
 
         out["AvailabilityStatus"] = (
-            capo_quicksight.types.dashboard_behavior.serialize_json(
+            capo_quicksight.types.dashboard_behavior._serialize_json(
                 value["availability_status"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataPointTooltipOption:
+def _deserialize_json(data: dict) -> DataPointTooltipOption:
     out: DataPointTooltipOption = {}  # type: ignore[typeddict-item]
     if data.get("AvailabilityStatus") is not None:
         import capo_quicksight.types.dashboard_behavior
 
         out["availability_status"] = (
-            capo_quicksight.types.dashboard_behavior.deserialize_json(
+            capo_quicksight.types.dashboard_behavior._deserialize_json(
                 data["AvailabilityStatus"]
             )
         )

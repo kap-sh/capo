@@ -24,26 +24,28 @@ class McpLambdaTargetConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: McpLambdaTargetConfiguration) -> dict:
+def _serialize_json(value: McpLambdaTargetConfiguration) -> dict:
     out: dict = {}
     out["lambdaArn"] = value["lambda_arn"]
     import capo_bedrock_agentcore_control.types.tool_schema
 
-    out["toolSchema"] = capo_bedrock_agentcore_control.types.tool_schema.serialize_json(
-        value["tool_schema"]
+    out["toolSchema"] = (
+        capo_bedrock_agentcore_control.types.tool_schema._serialize_json(
+            value["tool_schema"]
+        )
     )
     if "propagated_headers_encoding" in value:
         import capo_bedrock_agentcore_control.types.propagated_headers_encoding
 
         out["propagatedHeadersEncoding"] = (
-            capo_bedrock_agentcore_control.types.propagated_headers_encoding.serialize_json(
+            capo_bedrock_agentcore_control.types.propagated_headers_encoding._serialize_json(
                 value["propagated_headers_encoding"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> McpLambdaTargetConfiguration:
+def _deserialize_json(data: dict) -> McpLambdaTargetConfiguration:
     out: McpLambdaTargetConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("lambdaArn") is not None:
         out["lambda_arn"] = data["lambdaArn"]
@@ -53,7 +55,7 @@ def deserialize_json(data: dict) -> McpLambdaTargetConfiguration:
         import capo_bedrock_agentcore_control.types.tool_schema
 
         out["tool_schema"] = (
-            capo_bedrock_agentcore_control.types.tool_schema.deserialize_json(
+            capo_bedrock_agentcore_control.types.tool_schema._deserialize_json(
                 data["toolSchema"]
             )
         )
@@ -63,20 +65,20 @@ def deserialize_json(data: dict) -> McpLambdaTargetConfiguration:
         import capo_bedrock_agentcore_control.types.propagated_headers_encoding
 
         out["propagated_headers_encoding"] = (
-            capo_bedrock_agentcore_control.types.propagated_headers_encoding.deserialize_json(
+            capo_bedrock_agentcore_control.types.propagated_headers_encoding._deserialize_json(
                 data["propagatedHeadersEncoding"]
             )
         )
     return out
 
 
-def redact_sensitive(value: McpLambdaTargetConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: McpLambdaTargetConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tool_schema" in value:
         import capo_bedrock_agentcore_control.types.tool_schema
 
         out["tool_schema"] = (
-            capo_bedrock_agentcore_control.types.tool_schema.redact_sensitive(
+            capo_bedrock_agentcore_control.types.tool_schema._redact_sensitive(
                 value["tool_schema"]
             )
         )

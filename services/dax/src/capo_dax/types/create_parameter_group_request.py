@@ -16,7 +16,7 @@ class CreateParameterGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateParameterGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateParameterGroupRequest) -> dict:
     out: dict = {}
     out["ParameterGroupName"] = value["parameter_group_name"]
     if "description" in value:

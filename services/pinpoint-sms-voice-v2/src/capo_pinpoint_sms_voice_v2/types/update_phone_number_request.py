@@ -39,7 +39,7 @@ class UpdatePhoneNumberRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdatePhoneNumberRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdatePhoneNumberRequest) -> dict:
     out: dict = {}
     out["PhoneNumberId"] = value["phone_number_id"]
     if "two_way_enabled" in value:

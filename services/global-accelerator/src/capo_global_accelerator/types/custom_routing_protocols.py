@@ -11,20 +11,20 @@ CustomRoutingProtocols: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomRoutingProtocols) -> list:
+def _serialize_aws_json_1_1(value: CustomRoutingProtocols) -> list:
     import capo_global_accelerator.types.custom_routing_protocol
 
     out: list = []
     for item in value:
         out.append(
-            capo_global_accelerator.types.custom_routing_protocol.serialize_aws_json_1_1(
+            capo_global_accelerator.types.custom_routing_protocol._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> CustomRoutingProtocols:
+def _deserialize_aws_json_1_1(data: list) -> CustomRoutingProtocols:
     import capo_global_accelerator.types.custom_routing_protocol
 
     out: CustomRoutingProtocols = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> CustomRoutingProtocols:
         if item is None:
             continue
         out.append(
-            capo_global_accelerator.types.custom_routing_protocol.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.custom_routing_protocol._deserialize_aws_json_1_1(
                 item
             )
         )

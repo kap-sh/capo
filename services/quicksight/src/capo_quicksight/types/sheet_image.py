@@ -46,19 +46,19 @@ class SheetImage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SheetImage) -> dict:
+def _serialize_json(value: SheetImage) -> dict:
     out: dict = {}
     out["SheetImageId"] = value["sheet_image_id"]
     import capo_quicksight.types.sheet_image_source
 
-    out["Source"] = capo_quicksight.types.sheet_image_source.serialize_json(
+    out["Source"] = capo_quicksight.types.sheet_image_source._serialize_json(
         value["source"]
     )
     if "scaling" in value:
         import capo_quicksight.types.sheet_image_scaling_configuration
 
         out["Scaling"] = (
-            capo_quicksight.types.sheet_image_scaling_configuration.serialize_json(
+            capo_quicksight.types.sheet_image_scaling_configuration._serialize_json(
                 value["scaling"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_json(value: SheetImage) -> dict:
         import capo_quicksight.types.sheet_image_tooltip_configuration
 
         out["Tooltip"] = (
-            capo_quicksight.types.sheet_image_tooltip_configuration.serialize_json(
+            capo_quicksight.types.sheet_image_tooltip_configuration._serialize_json(
                 value["tooltip"]
             )
         )
@@ -76,20 +76,20 @@ def serialize_json(value: SheetImage) -> dict:
         import capo_quicksight.types.image_interaction_options
 
         out["Interactions"] = (
-            capo_quicksight.types.image_interaction_options.serialize_json(
+            capo_quicksight.types.image_interaction_options._serialize_json(
                 value["interactions"]
             )
         )
     if "actions" in value:
         import capo_quicksight.types.image_custom_action_list
 
-        out["Actions"] = capo_quicksight.types.image_custom_action_list.serialize_json(
+        out["Actions"] = capo_quicksight.types.image_custom_action_list._serialize_json(
             value["actions"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SheetImage:
+def _deserialize_json(data: dict) -> SheetImage:
     out: SheetImage = {}  # type: ignore[typeddict-item]
     if data.get("SheetImageId") is not None:
         out["sheet_image_id"] = data["SheetImageId"]
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> SheetImage:
     if data.get("Source") is not None:
         import capo_quicksight.types.sheet_image_source
 
-        out["source"] = capo_quicksight.types.sheet_image_source.deserialize_json(
+        out["source"] = capo_quicksight.types.sheet_image_source._deserialize_json(
             data["Source"]
         )
     else:
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> SheetImage:
         import capo_quicksight.types.sheet_image_scaling_configuration
 
         out["scaling"] = (
-            capo_quicksight.types.sheet_image_scaling_configuration.deserialize_json(
+            capo_quicksight.types.sheet_image_scaling_configuration._deserialize_json(
                 data["Scaling"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> SheetImage:
         import capo_quicksight.types.sheet_image_tooltip_configuration
 
         out["tooltip"] = (
-            capo_quicksight.types.sheet_image_tooltip_configuration.deserialize_json(
+            capo_quicksight.types.sheet_image_tooltip_configuration._deserialize_json(
                 data["Tooltip"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> SheetImage:
         import capo_quicksight.types.image_interaction_options
 
         out["interactions"] = (
-            capo_quicksight.types.image_interaction_options.deserialize_json(
+            capo_quicksight.types.image_interaction_options._deserialize_json(
                 data["Interactions"]
             )
         )
@@ -133,20 +133,20 @@ def deserialize_json(data: dict) -> SheetImage:
         import capo_quicksight.types.image_custom_action_list
 
         out["actions"] = (
-            capo_quicksight.types.image_custom_action_list.deserialize_json(
+            capo_quicksight.types.image_custom_action_list._deserialize_json(
                 data["Actions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SheetImage) -> dict[str, Any]:
+def _redact_sensitive(value: SheetImage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "actions" in value:
         import capo_quicksight.types.image_custom_action_list
 
         out["actions"] = (
-            capo_quicksight.types.image_custom_action_list.redact_sensitive(
+            capo_quicksight.types.image_custom_action_list._redact_sensitive(
                 value["actions"]
             )
         )

@@ -47,79 +47,79 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BranchDoesNotExistException":
-            raise capo_codecommit.errors.branch_does_not_exist_exception.BranchDoesNotExistException.from_aws_json_1_1(
+            raise capo_codecommit.errors.branch_does_not_exist_exception.BranchDoesNotExistException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "BranchNameIsTagNameException":
-            raise capo_codecommit.errors.branch_name_is_tag_name_exception.BranchNameIsTagNameException.from_aws_json_1_1(
+            raise capo_codecommit.errors.branch_name_is_tag_name_exception.BranchNameIsTagNameException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "BranchNameRequiredException":
-            raise capo_codecommit.errors.branch_name_required_exception.BranchNameRequiredException.from_aws_json_1_1(
+            raise capo_codecommit.errors.branch_name_required_exception.BranchNameRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "CommitDoesNotExistException":
-            raise capo_codecommit.errors.commit_does_not_exist_exception.CommitDoesNotExistException.from_aws_json_1_1(
+            raise capo_codecommit.errors.commit_does_not_exist_exception.CommitDoesNotExistException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "CommitRequiredException":
-            raise capo_codecommit.errors.commit_required_exception.CommitRequiredException.from_aws_json_1_1(
+            raise capo_codecommit.errors.commit_required_exception.CommitRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ConcurrentReferenceUpdateException":
-            raise capo_codecommit.errors.concurrent_reference_update_exception.ConcurrentReferenceUpdateException.from_aws_json_1_1(
+            raise capo_codecommit.errors.concurrent_reference_update_exception.ConcurrentReferenceUpdateException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EncryptionIntegrityChecksFailedException":
-            raise capo_codecommit.errors.encryption_integrity_checks_failed_exception.EncryptionIntegrityChecksFailedException.from_aws_json_1_1(
+            raise capo_codecommit.errors.encryption_integrity_checks_failed_exception.EncryptionIntegrityChecksFailedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EncryptionKeyAccessDeniedException":
-            raise capo_codecommit.errors.encryption_key_access_denied_exception.EncryptionKeyAccessDeniedException.from_aws_json_1_1(
+            raise capo_codecommit.errors.encryption_key_access_denied_exception.EncryptionKeyAccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EncryptionKeyDisabledException":
-            raise capo_codecommit.errors.encryption_key_disabled_exception.EncryptionKeyDisabledException.from_aws_json_1_1(
+            raise capo_codecommit.errors.encryption_key_disabled_exception.EncryptionKeyDisabledException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EncryptionKeyNotFoundException":
-            raise capo_codecommit.errors.encryption_key_not_found_exception.EncryptionKeyNotFoundException.from_aws_json_1_1(
+            raise capo_codecommit.errors.encryption_key_not_found_exception.EncryptionKeyNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EncryptionKeyUnavailableException":
-            raise capo_codecommit.errors.encryption_key_unavailable_exception.EncryptionKeyUnavailableException.from_aws_json_1_1(
+            raise capo_codecommit.errors.encryption_key_unavailable_exception.EncryptionKeyUnavailableException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidBranchNameException":
-            raise capo_codecommit.errors.invalid_branch_name_exception.InvalidBranchNameException.from_aws_json_1_1(
+            raise capo_codecommit.errors.invalid_branch_name_exception.InvalidBranchNameException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidCommitException":
-            raise capo_codecommit.errors.invalid_commit_exception.InvalidCommitException.from_aws_json_1_1(
+            raise capo_codecommit.errors.invalid_commit_exception.InvalidCommitException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidRepositoryNameException":
-            raise capo_codecommit.errors.invalid_repository_name_exception.InvalidRepositoryNameException.from_aws_json_1_1(
+            raise capo_codecommit.errors.invalid_repository_name_exception.InvalidRepositoryNameException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidTargetBranchException":
-            raise capo_codecommit.errors.invalid_target_branch_exception.InvalidTargetBranchException.from_aws_json_1_1(
+            raise capo_codecommit.errors.invalid_target_branch_exception.InvalidTargetBranchException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ManualMergeRequiredException":
-            raise capo_codecommit.errors.manual_merge_required_exception.ManualMergeRequiredException.from_aws_json_1_1(
+            raise capo_codecommit.errors.manual_merge_required_exception.ManualMergeRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "RepositoryDoesNotExistException":
-            raise capo_codecommit.errors.repository_does_not_exist_exception.RepositoryDoesNotExistException.from_aws_json_1_1(
+            raise capo_codecommit.errors.repository_does_not_exist_exception.RepositoryDoesNotExistException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "RepositoryNameRequiredException":
-            raise capo_codecommit.errors.repository_name_required_exception.RepositoryNameRequiredException.from_aws_json_1_1(
+            raise capo_codecommit.errors.repository_name_required_exception.RepositoryNameRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TipsDivergenceExceededException":
-            raise capo_codecommit.errors.tips_divergence_exceeded_exception.TipsDivergenceExceededException.from_aws_json_1_1(
+            raise capo_codecommit.errors.tips_divergence_exceeded_exception.TipsDivergenceExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -129,7 +129,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_codecommit.types.merge_branches_by_fast_forward_output.MergeBranchesByFastForwardOutput:
-    out: capo_codecommit.types.merge_branches_by_fast_forward_output.MergeBranchesByFastForwardOutput = capo_codecommit.types.merge_branches_by_fast_forward_output.deserialize_aws_json_1_1(
+    out: capo_codecommit.types.merge_branches_by_fast_forward_output.MergeBranchesByFastForwardOutput = capo_codecommit.types.merge_branches_by_fast_forward_output._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -138,7 +138,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codecommit.types.merge_branches_by_fast_forward_output.MergeBranchesByFastForwardOutput:
-    out: capo_codecommit.types.merge_branches_by_fast_forward_output.MergeBranchesByFastForwardOutput = capo_codecommit.types.merge_branches_by_fast_forward_output.deserialize_aws_json_1_1(
+    out: capo_codecommit.types.merge_branches_by_fast_forward_output.MergeBranchesByFastForwardOutput = capo_codecommit.types.merge_branches_by_fast_forward_output._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -189,7 +189,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodeCommit_20150413.MergeBranchesByFastForward"
     body: bytes | None = json.dumps(
-        capo_codecommit.types.merge_branches_by_fast_forward_input.serialize_aws_json_1_1(
+        capo_codecommit.types.merge_branches_by_fast_forward_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

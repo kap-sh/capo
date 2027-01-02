@@ -16,7 +16,7 @@ class PutKMSEncryptionKeyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutKMSEncryptionKeyRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutKMSEncryptionKeyRequest) -> dict:
     out: dict = {}
     out["kmsEncryptionKeyArn"] = value["kms_encryption_key_arn"]
     return out

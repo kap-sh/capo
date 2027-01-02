@@ -20,7 +20,7 @@ class PipelineExperimentConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PipelineExperimentConfig:
+def _deserialize_aws_json_1_1(data: dict) -> PipelineExperimentConfig:
     out: PipelineExperimentConfig = {}  # type: ignore[typeddict-item]
     if data.get("ExperimentName") is not None:
         out["experiment_name"] = data["ExperimentName"]

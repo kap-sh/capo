@@ -20,26 +20,26 @@ class BatchPutProfileObjectRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutProfileObjectRequest) -> dict:
+def _serialize_json(value: BatchPutProfileObjectRequest) -> dict:
     out: dict = {}
     out["ObjectTypeName"] = value["object_type_name"]
     import capo_customer_profiles.types.batch_put_profile_object_request_item_list
 
     out["Items"] = (
-        capo_customer_profiles.types.batch_put_profile_object_request_item_list.serialize_json(
+        capo_customer_profiles.types.batch_put_profile_object_request_item_list._serialize_json(
             value["items"]
         )
     )
     return out
 
 
-def redact_sensitive(value: BatchPutProfileObjectRequest) -> dict[str, Any]:
+def _redact_sensitive(value: BatchPutProfileObjectRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_customer_profiles.types.batch_put_profile_object_request_item_list
 
         out["items"] = (
-            capo_customer_profiles.types.batch_put_profile_object_request_item_list.redact_sensitive(
+            capo_customer_profiles.types.batch_put_profile_object_request_item_list._redact_sensitive(
                 value["items"]
             )
         )

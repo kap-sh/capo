@@ -20,7 +20,7 @@ class AccountInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountInfo:
+def _deserialize_json(data: dict) -> AccountInfo:
     out: AccountInfo = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]

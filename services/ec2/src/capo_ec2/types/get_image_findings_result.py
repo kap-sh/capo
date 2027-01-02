@@ -21,14 +21,14 @@ class GetImageFindingsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetImageFindingsResult:
+def _deserialize_ec2_query(el: Element) -> GetImageFindingsResult:
     out: GetImageFindingsResult = {}  # type: ignore[typeddict-item]
     child_image_findings = el.find("imageFindingSet")
     if child_image_findings is not None:
         import capo_ec2.types.get_image_findings_entry_set
 
         out["image_findings"] = (
-            capo_ec2.types.get_image_findings_entry_set.deserialize_ec2_query(
+            capo_ec2.types.get_image_findings_entry_set._deserialize_ec2_query(
                 child_image_findings
             )
         )

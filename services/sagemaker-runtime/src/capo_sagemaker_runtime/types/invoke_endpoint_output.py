@@ -36,18 +36,18 @@ class InvokeEndpointOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvokeEndpointOutput:
+def _deserialize_json(data: dict) -> InvokeEndpointOutput:
     out: InvokeEndpointOutput = {}  # type: ignore[typeddict-item]
     if data.get("Body") is not None:
         import capo_sagemaker_runtime.types.body_blob
 
-        out["body"] = capo_sagemaker_runtime.types.body_blob.deserialize_json(
+        out["body"] = capo_sagemaker_runtime.types.body_blob._deserialize_json(
             data["Body"]
         )
     return out
 
 
-def redact_sensitive(value: InvokeEndpointOutput) -> dict[str, Any]:
+def _redact_sensitive(value: InvokeEndpointOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Sensitive Data Redacted ***"

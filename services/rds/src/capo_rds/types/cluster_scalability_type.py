@@ -11,19 +11,19 @@ ClusterScalabilityType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: ClusterScalabilityType) -> str:
+def _to_query_text(value: ClusterScalabilityType) -> str:
     return value
 
 
-def from_query_text(text: str) -> ClusterScalabilityType:
+def _from_query_text(text: str) -> ClusterScalabilityType:
     return cast(ClusterScalabilityType, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: ClusterScalabilityType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> ClusterScalabilityType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> ClusterScalabilityType:
+    return _from_query_text(el.text or "")

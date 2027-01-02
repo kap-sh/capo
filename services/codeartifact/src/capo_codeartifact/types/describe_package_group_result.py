@@ -16,13 +16,13 @@ class DescribePackageGroupResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribePackageGroupResult:
+def _deserialize_json(data: dict) -> DescribePackageGroupResult:
     out: DescribePackageGroupResult = {}  # type: ignore[typeddict-item]
     if data.get("packageGroup") is not None:
         import capo_codeartifact.types.package_group_description
 
         out["package_group"] = (
-            capo_codeartifact.types.package_group_description.deserialize_json(
+            capo_codeartifact.types.package_group_description._deserialize_json(
                 data["packageGroup"]
             )
         )

@@ -14,7 +14,7 @@ class GetAccessTokenRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAccessTokenRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetAccessTokenRequest) -> dict:
     out: dict = {}
     out["AccessRequestId"] = value["access_request_id"]
     return out

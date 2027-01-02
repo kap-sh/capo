@@ -10,9 +10,9 @@ PerceptualFilterStrength: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PerceptualFilterStrength) -> str:
+def _serialize_json(value: PerceptualFilterStrength) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PerceptualFilterStrength:
+def _deserialize_json(data: str) -> PerceptualFilterStrength:
     return cast(PerceptualFilterStrength, data)

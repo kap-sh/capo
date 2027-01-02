@@ -34,7 +34,7 @@ class PutAttachmentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutAttachmentRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutAttachmentRequest) -> dict:
     out: dict = {}
     out["AssetIdentifier"] = value["asset_identifier"]
     if "iterable_form_name" in value:

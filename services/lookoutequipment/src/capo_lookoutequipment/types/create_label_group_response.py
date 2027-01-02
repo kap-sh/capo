@@ -21,7 +21,7 @@ class CreateLabelGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateLabelGroupResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateLabelGroupResponse:
     out: CreateLabelGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("LabelGroupName") is not None:
         out["label_group_name"] = data["LabelGroupName"]

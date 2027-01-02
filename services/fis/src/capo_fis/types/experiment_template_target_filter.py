@@ -21,7 +21,7 @@ class ExperimentTemplateTargetFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExperimentTemplateTargetFilter:
+def _deserialize_json(data: dict) -> ExperimentTemplateTargetFilter:
     out: ExperimentTemplateTargetFilter = {}  # type: ignore[typeddict-item]
     if data.get("path") is not None:
         out["path"] = data["path"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> ExperimentTemplateTargetFilter:
         import capo_fis.types.experiment_template_target_filter_values
 
         out["values"] = (
-            capo_fis.types.experiment_template_target_filter_values.deserialize_json(
+            capo_fis.types.experiment_template_target_filter_values._deserialize_json(
                 data["values"]
             )
         )

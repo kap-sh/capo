@@ -16,26 +16,26 @@ class TimeSeriesSelector(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TimeSeriesSelector) -> dict:
+def _serialize_aws_json_1_1(value: TimeSeriesSelector) -> dict:
     out: dict = {}
     if "time_series_identifiers" in value:
         import capo_forecast.types.time_series_identifiers
 
         out["TimeSeriesIdentifiers"] = (
-            capo_forecast.types.time_series_identifiers.serialize_aws_json_1_1(
+            capo_forecast.types.time_series_identifiers._serialize_aws_json_1_1(
                 value["time_series_identifiers"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TimeSeriesSelector:
+def _deserialize_aws_json_1_1(data: dict) -> TimeSeriesSelector:
     out: TimeSeriesSelector = {}  # type: ignore[typeddict-item]
     if data.get("TimeSeriesIdentifiers") is not None:
         import capo_forecast.types.time_series_identifiers
 
         out["time_series_identifiers"] = (
-            capo_forecast.types.time_series_identifiers.deserialize_aws_json_1_1(
+            capo_forecast.types.time_series_identifiers._deserialize_aws_json_1_1(
                 data["TimeSeriesIdentifiers"]
             )
         )

@@ -28,7 +28,7 @@ FabricSwitchingConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FabricSwitchingConfiguration) -> dict:
+def _serialize_json(value: FabricSwitchingConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"FabricSwitchingConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: FabricSwitchingConfiguration) -> dict:
         import capo_mediaconnect.types.immediate_fabric_switching_configuration
 
         return {
-            "immediate": capo_mediaconnect.types.immediate_fabric_switching_configuration.serialize_json(
+            "immediate": capo_mediaconnect.types.immediate_fabric_switching_configuration._serialize_json(
                 value["Immediate"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: FabricSwitchingConfiguration) -> dict:
         import capo_mediaconnect.types.key_frame_fabric_switching_configuration
 
         return {
-            "keyFrame": capo_mediaconnect.types.key_frame_fabric_switching_configuration.serialize_json(
+            "keyFrame": capo_mediaconnect.types.key_frame_fabric_switching_configuration._serialize_json(
                 value["KeyFrame"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_json(value: FabricSwitchingConfiguration) -> dict:
         raise SerializationError("FabricSwitchingConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> FabricSwitchingConfiguration:
+def _deserialize_json(data: dict) -> FabricSwitchingConfiguration:
     if data.get("immediate") is not None:
         import capo_mediaconnect.types.immediate_fabric_switching_configuration
 
         return {
-            "Immediate": capo_mediaconnect.types.immediate_fabric_switching_configuration.deserialize_json(
+            "Immediate": capo_mediaconnect.types.immediate_fabric_switching_configuration._deserialize_json(
                 data["immediate"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> FabricSwitchingConfiguration:
         import capo_mediaconnect.types.key_frame_fabric_switching_configuration
 
         return {
-            "KeyFrame": capo_mediaconnect.types.key_frame_fabric_switching_configuration.deserialize_json(
+            "KeyFrame": capo_mediaconnect.types.key_frame_fabric_switching_configuration._deserialize_json(
                 data["keyFrame"]
             )
         }

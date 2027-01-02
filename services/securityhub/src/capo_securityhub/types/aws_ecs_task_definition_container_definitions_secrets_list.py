@@ -11,20 +11,22 @@ AwsEcsTaskDefinitionContainerDefinitionsSecretsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcsTaskDefinitionContainerDefinitionsSecretsList) -> list:
+def _serialize_json(value: AwsEcsTaskDefinitionContainerDefinitionsSecretsList) -> list:
     import capo_securityhub.types.aws_ecs_task_definition_container_definitions_secrets_details
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_secrets_details.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_secrets_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsEcsTaskDefinitionContainerDefinitionsSecretsList:
+def _deserialize_json(
+    data: list,
+) -> AwsEcsTaskDefinitionContainerDefinitionsSecretsList:
     import capo_securityhub.types.aws_ecs_task_definition_container_definitions_secrets_details
 
     out: AwsEcsTaskDefinitionContainerDefinitionsSecretsList = []
@@ -32,7 +34,7 @@ def deserialize_json(data: list) -> AwsEcsTaskDefinitionContainerDefinitionsSecr
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_secrets_details.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_secrets_details._deserialize_json(
                 item
             )
         )

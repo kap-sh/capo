@@ -54,7 +54,7 @@ class ServicePipeline(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ServicePipeline:
+def _deserialize_aws_json_1_0(data: dict) -> ServicePipeline:
     out: ServicePipeline = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServicePipeline:
         import capo_proton.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_proton.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_proton.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServicePipeline:
         import capo_proton.types._prelude.timestamp
 
         out["last_deployment_attempted_at"] = (
-            capo_proton.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_proton.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["lastDeploymentAttemptedAt"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServicePipeline:
         import capo_proton.types._prelude.timestamp
 
         out["last_deployment_succeeded_at"] = (
-            capo_proton.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_proton.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["lastDeploymentSucceededAt"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServicePipeline:
     return out
 
 
-def redact_sensitive(value: ServicePipeline) -> dict[str, Any]:
+def _redact_sensitive(value: ServicePipeline) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "deployment_status_message" in value:
         out["deployment_status_message"] = "*** Sensitive Data Redacted ***"

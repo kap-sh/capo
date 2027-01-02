@@ -11,7 +11,7 @@ BatchEvaluateGeofencesErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchEvaluateGeofencesErrorList:
+def _deserialize_json(data: list) -> BatchEvaluateGeofencesErrorList:
     import capo_location.types.batch_evaluate_geofences_error
 
     out: BatchEvaluateGeofencesErrorList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> BatchEvaluateGeofencesErrorList:
         if item is None:
             continue
         out.append(
-            capo_location.types.batch_evaluate_geofences_error.deserialize_json(item)
+            capo_location.types.batch_evaluate_geofences_error._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: BatchEvaluateGeofencesErrorList) -> list[Any]:
+def _redact_sensitive(value: BatchEvaluateGeofencesErrorList) -> list[Any]:
     import capo_location.types.batch_evaluate_geofences_error
 
     return [
-        capo_location.types.batch_evaluate_geofences_error.redact_sensitive(item)
+        capo_location.types.batch_evaluate_geofences_error._redact_sensitive(item)
         for item in value
     ]

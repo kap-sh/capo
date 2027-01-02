@@ -25,7 +25,7 @@ class StartAssetBundleExportJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartAssetBundleExportJobResponse:
+def _deserialize_json(data: dict) -> StartAssetBundleExportJobResponse:
     out: StartAssetBundleExportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

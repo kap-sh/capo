@@ -77,7 +77,7 @@ class PutScalingPolicyType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PutScalingPolicyType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -118,7 +118,7 @@ def serialize_query(
     if "step_adjustments" in value:
         import capo_auto_scaling.types.step_adjustments
 
-        capo_auto_scaling.types.step_adjustments.serialize_query(
+        capo_auto_scaling.types.step_adjustments._serialize_query(
             value["step_adjustments"], pairs, f"{key_prefix}StepAdjustments"
         )
     if "estimated_instance_warmup" in value:
@@ -131,7 +131,7 @@ def serialize_query(
     if "target_tracking_configuration" in value:
         import capo_auto_scaling.types.target_tracking_configuration
 
-        capo_auto_scaling.types.target_tracking_configuration.serialize_query(
+        capo_auto_scaling.types.target_tracking_configuration._serialize_query(
             value["target_tracking_configuration"],
             pairs,
             f"{key_prefix}TargetTrackingConfiguration",
@@ -141,7 +141,7 @@ def serialize_query(
     if "predictive_scaling_configuration" in value:
         import capo_auto_scaling.types.predictive_scaling_configuration
 
-        capo_auto_scaling.types.predictive_scaling_configuration.serialize_query(
+        capo_auto_scaling.types.predictive_scaling_configuration._serialize_query(
             value["predictive_scaling_configuration"],
             pairs,
             f"{key_prefix}PredictiveScalingConfiguration",

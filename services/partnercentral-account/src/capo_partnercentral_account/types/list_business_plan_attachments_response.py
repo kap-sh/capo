@@ -17,13 +17,13 @@ class ListBusinessPlanAttachmentsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListBusinessPlanAttachmentsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListBusinessPlanAttachmentsResponse:
     out: ListBusinessPlanAttachmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AttachmentSummaryList") is not None:
         import capo_partnercentral_account.types.attachment_summary_list
 
         out["attachment_summary_list"] = (
-            capo_partnercentral_account.types.attachment_summary_list.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.attachment_summary_list._deserialize_aws_json_1_0(
                 data["AttachmentSummaryList"]
             )
         )

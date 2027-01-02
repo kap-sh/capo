@@ -41,7 +41,7 @@ class GetFilterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFilterResponse:
+def _deserialize_json(data: dict) -> GetFilterResponse:
     out: GetFilterResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> GetFilterResponse:
     if data.get("action") is not None:
         import capo_guardduty.types.filter_action
 
-        out["action"] = capo_guardduty.types.filter_action.deserialize_json(
+        out["action"] = capo_guardduty.types.filter_action._deserialize_json(
             data["action"]
         )
     if data.get("rank") is not None:
@@ -59,24 +59,24 @@ def deserialize_json(data: dict) -> GetFilterResponse:
         import capo_guardduty.types.finding_criteria
 
         out["finding_criteria"] = (
-            capo_guardduty.types.finding_criteria.deserialize_json(
+            capo_guardduty.types.finding_criteria._deserialize_json(
                 data["findingCriteria"]
             )
         )
     if data.get("tags") is not None:
         import capo_guardduty.types.tag_map
 
-        out["tags"] = capo_guardduty.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_guardduty.types.tag_map._deserialize_json(data["tags"])
     if data.get("createdAt") is not None:
         import capo_guardduty.types.timestamp
 
-        out["created_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["created_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_guardduty.types.timestamp
 
-        out["updated_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     if data.get("version") is not None:

@@ -30,7 +30,7 @@ class CreateAppRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAppRequest) -> dict:
+def _serialize_json(value: CreateAppRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -40,12 +40,12 @@ def serialize_json(value: CreateAppRequest) -> dict:
     if "tags" in value:
         import capo_appmonetization.types.tag_map
 
-        out["tags"] = capo_appmonetization.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_appmonetization.types.tag_map._serialize_json(value["tags"])
     if "cost_tracking" in value:
         import capo_appmonetization.types.cost_tracking_configuration
 
         out["costTracking"] = (
-            capo_appmonetization.types.cost_tracking_configuration.serialize_json(
+            capo_appmonetization.types.cost_tracking_configuration._serialize_json(
                 value["cost_tracking"]
             )
         )

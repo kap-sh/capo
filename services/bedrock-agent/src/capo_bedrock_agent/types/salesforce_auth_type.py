@@ -6,9 +6,9 @@ SalesforceAuthType: TypeAlias = Literal["OAUTH2_CLIENT_CREDENTIALS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SalesforceAuthType) -> str:
+def _serialize_json(value: SalesforceAuthType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SalesforceAuthType:
+def _deserialize_json(data: str) -> SalesforceAuthType:
     return cast(SalesforceAuthType, data)

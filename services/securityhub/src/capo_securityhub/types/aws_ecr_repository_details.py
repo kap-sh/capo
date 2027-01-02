@@ -36,7 +36,7 @@ class AwsEcrRepositoryDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcrRepositoryDetails) -> dict:
+def _serialize_json(value: AwsEcrRepositoryDetails) -> dict:
     out: dict = {}
     if "arn" in value:
         out["Arn"] = value["arn"]
@@ -44,7 +44,7 @@ def serialize_json(value: AwsEcrRepositoryDetails) -> dict:
         import capo_securityhub.types.aws_ecr_repository_image_scanning_configuration_details
 
         out["ImageScanningConfiguration"] = (
-            capo_securityhub.types.aws_ecr_repository_image_scanning_configuration_details.serialize_json(
+            capo_securityhub.types.aws_ecr_repository_image_scanning_configuration_details._serialize_json(
                 value["image_scanning_configuration"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(value: AwsEcrRepositoryDetails) -> dict:
         import capo_securityhub.types.aws_ecr_repository_lifecycle_policy_details
 
         out["LifecyclePolicy"] = (
-            capo_securityhub.types.aws_ecr_repository_lifecycle_policy_details.serialize_json(
+            capo_securityhub.types.aws_ecr_repository_lifecycle_policy_details._serialize_json(
                 value["lifecycle_policy"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_json(value: AwsEcrRepositoryDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEcrRepositoryDetails:
+def _deserialize_json(data: dict) -> AwsEcrRepositoryDetails:
     out: AwsEcrRepositoryDetails = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> AwsEcrRepositoryDetails:
         import capo_securityhub.types.aws_ecr_repository_image_scanning_configuration_details
 
         out["image_scanning_configuration"] = (
-            capo_securityhub.types.aws_ecr_repository_image_scanning_configuration_details.deserialize_json(
+            capo_securityhub.types.aws_ecr_repository_image_scanning_configuration_details._deserialize_json(
                 data["ImageScanningConfiguration"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> AwsEcrRepositoryDetails:
         import capo_securityhub.types.aws_ecr_repository_lifecycle_policy_details
 
         out["lifecycle_policy"] = (
-            capo_securityhub.types.aws_ecr_repository_lifecycle_policy_details.deserialize_json(
+            capo_securityhub.types.aws_ecr_repository_lifecycle_policy_details._deserialize_json(
                 data["LifecyclePolicy"]
             )
         )

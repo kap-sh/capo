@@ -38,7 +38,7 @@ class AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDetails(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDetails,
 ) -> dict:
     out: dict = {}
@@ -46,7 +46,7 @@ def serialize_json(
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_linux_parameters_capabilities_details
 
         out["Capabilities"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_linux_parameters_capabilities_details.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_linux_parameters_capabilities_details._serialize_json(
                 value["capabilities"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_linux_parameters_devices_list
 
         out["Devices"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_linux_parameters_devices_list.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_linux_parameters_devices_list._serialize_json(
                 value["devices"]
             )
         )
@@ -70,14 +70,14 @@ def serialize_json(
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_linux_parameters_tmpfs_list
 
         out["Tmpfs"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_linux_parameters_tmpfs_list.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_linux_parameters_tmpfs_list._serialize_json(
                 value["tmpfs"]
             )
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDetails:
     out: AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDetails = {}  # type: ignore[typeddict-item]
@@ -85,7 +85,7 @@ def deserialize_json(
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_linux_parameters_capabilities_details
 
         out["capabilities"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_linux_parameters_capabilities_details.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_linux_parameters_capabilities_details._deserialize_json(
                 data["Capabilities"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_linux_parameters_devices_list
 
         out["devices"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_linux_parameters_devices_list.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_linux_parameters_devices_list._deserialize_json(
                 data["Devices"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_linux_parameters_tmpfs_list
 
         out["tmpfs"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_linux_parameters_tmpfs_list.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_linux_parameters_tmpfs_list._deserialize_json(
                 data["Tmpfs"]
             )
         )

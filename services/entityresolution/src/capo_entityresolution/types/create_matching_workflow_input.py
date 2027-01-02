@@ -42,7 +42,7 @@ class CreateMatchingWorkflowInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMatchingWorkflowInput) -> dict:
+def _serialize_json(value: CreateMatchingWorkflowInput) -> dict:
     out: dict = {}
     out["workflowName"] = value["workflow_name"]
     if "description" in value:
@@ -50,21 +50,21 @@ def serialize_json(value: CreateMatchingWorkflowInput) -> dict:
     import capo_entityresolution.types.input_source_config
 
     out["inputSourceConfig"] = (
-        capo_entityresolution.types.input_source_config.serialize_json(
+        capo_entityresolution.types.input_source_config._serialize_json(
             value["input_source_config"]
         )
     )
     import capo_entityresolution.types.output_source_config
 
     out["outputSourceConfig"] = (
-        capo_entityresolution.types.output_source_config.serialize_json(
+        capo_entityresolution.types.output_source_config._serialize_json(
             value["output_source_config"]
         )
     )
     import capo_entityresolution.types.resolution_techniques
 
     out["resolutionTechniques"] = (
-        capo_entityresolution.types.resolution_techniques.serialize_json(
+        capo_entityresolution.types.resolution_techniques._serialize_json(
             value["resolution_techniques"]
         )
     )
@@ -72,7 +72,7 @@ def serialize_json(value: CreateMatchingWorkflowInput) -> dict:
         import capo_entityresolution.types.incremental_run_config
 
         out["incrementalRunConfig"] = (
-            capo_entityresolution.types.incremental_run_config.serialize_json(
+            capo_entityresolution.types.incremental_run_config._serialize_json(
                 value["incremental_run_config"]
             )
         )
@@ -80,5 +80,5 @@ def serialize_json(value: CreateMatchingWorkflowInput) -> dict:
     if "tags" in value:
         import capo_entityresolution.types.tag_map
 
-        out["tags"] = capo_entityresolution.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_entityresolution.types.tag_map._serialize_json(value["tags"])
     return out

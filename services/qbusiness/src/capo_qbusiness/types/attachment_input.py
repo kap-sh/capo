@@ -20,18 +20,18 @@ class AttachmentInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttachmentInput) -> dict:
+def _serialize_json(value: AttachmentInput) -> dict:
     out: dict = {}
     if "data" in value:
         import capo_qbusiness.types.blob
 
-        out["data"] = capo_qbusiness.types.blob.serialize_json(value["data"])
+        out["data"] = capo_qbusiness.types.blob._serialize_json(value["data"])
     if "name" in value:
         out["name"] = value["name"]
     if "copy_from" in value:
         import capo_qbusiness.types.copy_from_source
 
-        out["copyFrom"] = capo_qbusiness.types.copy_from_source.serialize_json(
+        out["copyFrom"] = capo_qbusiness.types.copy_from_source._serialize_json(
             value["copy_from"]
         )
     return out

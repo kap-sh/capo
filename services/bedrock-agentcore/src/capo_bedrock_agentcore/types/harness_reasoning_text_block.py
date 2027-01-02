@@ -11,7 +11,7 @@ class HarnessReasoningTextBlock(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessReasoningTextBlock) -> dict:
+def _serialize_json(value: HarnessReasoningTextBlock) -> dict:
     out: dict = {}
     out["text"] = value["text"]
     if "signature" in value:

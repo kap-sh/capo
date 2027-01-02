@@ -14,23 +14,23 @@ class TrackingFilterGeometry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrackingFilterGeometry) -> dict:
+def _serialize_json(value: TrackingFilterGeometry) -> dict:
     out: dict = {}
     if "polygon" in value:
         import capo_location.types.linear_rings
 
-        out["Polygon"] = capo_location.types.linear_rings.serialize_json(
+        out["Polygon"] = capo_location.types.linear_rings._serialize_json(
             value["polygon"]
         )
     return out
 
 
-def redact_sensitive(value: TrackingFilterGeometry) -> dict[str, Any]:
+def _redact_sensitive(value: TrackingFilterGeometry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "polygon" in value:
         import capo_location.types.linear_rings
 
-        out["polygon"] = capo_location.types.linear_rings.redact_sensitive(
+        out["polygon"] = capo_location.types.linear_rings._redact_sensitive(
             value["polygon"]
         )
     return out

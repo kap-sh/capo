@@ -24,12 +24,12 @@ class OnBehalfOfTokenExchangeConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OnBehalfOfTokenExchangeConfigurationInput) -> dict:
+def _serialize_json(value: OnBehalfOfTokenExchangeConfigurationInput) -> dict:
     out: dict = {}
     import capo_credentialbroker_control.types.subject_token_source_configuration
 
     out["subjectTokenSource"] = (
-        capo_credentialbroker_control.types.subject_token_source_configuration.serialize_json(
+        capo_credentialbroker_control.types.subject_token_source_configuration._serialize_json(
             value["subject_token_source"]
         )
     )
@@ -37,7 +37,7 @@ def serialize_json(value: OnBehalfOfTokenExchangeConfigurationInput) -> dict:
         import capo_credentialbroker_control.types.token_exchange_actor_configuration_input
 
         out["tokenExchangeActorConfiguration"] = (
-            capo_credentialbroker_control.types.token_exchange_actor_configuration_input.serialize_json(
+            capo_credentialbroker_control.types.token_exchange_actor_configuration_input._serialize_json(
                 value["token_exchange_actor_configuration"]
             )
         )
@@ -45,14 +45,14 @@ def serialize_json(value: OnBehalfOfTokenExchangeConfigurationInput) -> dict:
         import capo_credentialbroker_control.types.token_exchange_requester_configuration_input
 
         out["tokenExchangeRequesterConfiguration"] = (
-            capo_credentialbroker_control.types.token_exchange_requester_configuration_input.serialize_json(
+            capo_credentialbroker_control.types.token_exchange_requester_configuration_input._serialize_json(
                 value["token_exchange_requester_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: OnBehalfOfTokenExchangeConfigurationInput,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -60,7 +60,7 @@ def redact_sensitive(
         import capo_credentialbroker_control.types.token_exchange_requester_configuration_input
 
         out["token_exchange_requester_configuration"] = (
-            capo_credentialbroker_control.types.token_exchange_requester_configuration_input.redact_sensitive(
+            capo_credentialbroker_control.types.token_exchange_requester_configuration_input._redact_sensitive(
                 value["token_exchange_requester_configuration"]
             )
         )

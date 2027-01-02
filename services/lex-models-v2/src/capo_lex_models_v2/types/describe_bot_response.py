@@ -55,7 +55,7 @@ class DescribeBotResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeBotResponse:
+def _deserialize_json(data: dict) -> DescribeBotResponse:
     out: DescribeBotResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:
         out["bot_id"] = data["botId"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> DescribeBotResponse:
     if data.get("dataPrivacy") is not None:
         import capo_lex_models_v2.types.data_privacy
 
-        out["data_privacy"] = capo_lex_models_v2.types.data_privacy.deserialize_json(
+        out["data_privacy"] = capo_lex_models_v2.types.data_privacy._deserialize_json(
             data["dataPrivacy"]
         )
     if data.get("idleSessionTTLInSeconds") is not None:
@@ -76,40 +76,42 @@ def deserialize_json(data: dict) -> DescribeBotResponse:
     if data.get("botStatus") is not None:
         import capo_lex_models_v2.types.bot_status
 
-        out["bot_status"] = capo_lex_models_v2.types.bot_status.deserialize_json(
+        out["bot_status"] = capo_lex_models_v2.types.bot_status._deserialize_json(
             data["botStatus"]
         )
     if data.get("creationDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
-        out["creation_date_time"] = capo_lex_models_v2.types.timestamp.deserialize_json(
-            data["creationDateTime"]
+        out["creation_date_time"] = (
+            capo_lex_models_v2.types.timestamp._deserialize_json(
+                data["creationDateTime"]
+            )
         )
     if data.get("lastUpdatedDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
         out["last_updated_date_time"] = (
-            capo_lex_models_v2.types.timestamp.deserialize_json(
+            capo_lex_models_v2.types.timestamp._deserialize_json(
                 data["lastUpdatedDateTime"]
             )
         )
     if data.get("botType") is not None:
         import capo_lex_models_v2.types.bot_type
 
-        out["bot_type"] = capo_lex_models_v2.types.bot_type.deserialize_json(
+        out["bot_type"] = capo_lex_models_v2.types.bot_type._deserialize_json(
             data["botType"]
         )
     if data.get("botMembers") is not None:
         import capo_lex_models_v2.types.bot_members
 
-        out["bot_members"] = capo_lex_models_v2.types.bot_members.deserialize_json(
+        out["bot_members"] = capo_lex_models_v2.types.bot_members._deserialize_json(
             data["botMembers"]
         )
     if data.get("failureReasons") is not None:
         import capo_lex_models_v2.types.failure_reasons
 
         out["failure_reasons"] = (
-            capo_lex_models_v2.types.failure_reasons.deserialize_json(
+            capo_lex_models_v2.types.failure_reasons._deserialize_json(
                 data["failureReasons"]
             )
         )
@@ -117,7 +119,7 @@ def deserialize_json(data: dict) -> DescribeBotResponse:
         import capo_lex_models_v2.types.error_log_settings
 
         out["error_log_settings"] = (
-            capo_lex_models_v2.types.error_log_settings.deserialize_json(
+            capo_lex_models_v2.types.error_log_settings._deserialize_json(
                 data["errorLogSettings"]
             )
         )

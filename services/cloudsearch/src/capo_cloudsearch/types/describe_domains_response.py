@@ -15,14 +15,14 @@ class DescribeDomainsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeDomainsResponse:
+def _deserialize_query(el: Element) -> DescribeDomainsResponse:
     out: DescribeDomainsResponse = {}  # type: ignore[typeddict-item]
     child_domain_status_list = el.find("DomainStatusList")
     if child_domain_status_list is not None:
         import capo_cloudsearch.types.domain_status_list
 
         out["domain_status_list"] = (
-            capo_cloudsearch.types.domain_status_list.deserialize_query(
+            capo_cloudsearch.types.domain_status_list._deserialize_query(
                 child_domain_status_list
             )
         )

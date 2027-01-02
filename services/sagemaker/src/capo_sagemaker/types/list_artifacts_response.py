@@ -19,13 +19,13 @@ class ListArtifactsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListArtifactsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListArtifactsResponse:
     out: ListArtifactsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ArtifactSummaries") is not None:
         import capo_sagemaker.types.artifact_summaries
 
         out["artifact_summaries"] = (
-            capo_sagemaker.types.artifact_summaries.deserialize_aws_json_1_1(
+            capo_sagemaker.types.artifact_summaries._deserialize_aws_json_1_1(
                 data["ArtifactSummaries"]
             )
         )

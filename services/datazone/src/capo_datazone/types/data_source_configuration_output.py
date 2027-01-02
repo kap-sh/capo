@@ -40,12 +40,12 @@ DataSourceConfigurationOutput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataSourceConfigurationOutput:
+def _deserialize_json(data: dict) -> DataSourceConfigurationOutput:
     if data.get("glueRunConfiguration") is not None:
         import capo_datazone.types.glue_run_configuration_output
 
         return {
-            "glueRunConfiguration": capo_datazone.types.glue_run_configuration_output.deserialize_json(
+            "glueRunConfiguration": capo_datazone.types.glue_run_configuration_output._deserialize_json(
                 data["glueRunConfiguration"]
             )
         }
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> DataSourceConfigurationOutput:
         import capo_datazone.types.redshift_run_configuration_output
 
         return {
-            "redshiftRunConfiguration": capo_datazone.types.redshift_run_configuration_output.deserialize_json(
+            "redshiftRunConfiguration": capo_datazone.types.redshift_run_configuration_output._deserialize_json(
                 data["redshiftRunConfiguration"]
             )
         }
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> DataSourceConfigurationOutput:
         import capo_datazone.types.sage_maker_run_configuration_output
 
         return {
-            "sageMakerRunConfiguration": capo_datazone.types.sage_maker_run_configuration_output.deserialize_json(
+            "sageMakerRunConfiguration": capo_datazone.types.sage_maker_run_configuration_output._deserialize_json(
                 data["sageMakerRunConfiguration"]
             )
         }

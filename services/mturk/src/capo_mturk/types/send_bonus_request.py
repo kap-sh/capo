@@ -28,7 +28,7 @@ class SendBonusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SendBonusRequest) -> dict:
+def _serialize_aws_json_1_1(value: SendBonusRequest) -> dict:
     out: dict = {}
     out["WorkerId"] = value["worker_id"]
     out["BonusAmount"] = value["bonus_amount"]

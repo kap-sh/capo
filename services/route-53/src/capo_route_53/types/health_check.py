@@ -34,7 +34,7 @@ class HealthCheck(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> HealthCheck:
+def _deserialize_xml(el: Element) -> HealthCheck:
     out: HealthCheck = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -50,7 +50,7 @@ def deserialize_xml(el: Element) -> HealthCheck:
     if child_linked_service is not None:
         import capo_route_53.types.linked_service
 
-        out["linked_service"] = capo_route_53.types.linked_service.deserialize_xml(
+        out["linked_service"] = capo_route_53.types.linked_service._deserialize_xml(
             child_linked_service
         )
     child_health_check_config = el.find("HealthCheckConfig")
@@ -58,7 +58,7 @@ def deserialize_xml(el: Element) -> HealthCheck:
         import capo_route_53.types.health_check_config
 
         out["health_check_config"] = (
-            capo_route_53.types.health_check_config.deserialize_xml(
+            capo_route_53.types.health_check_config._deserialize_xml(
                 child_health_check_config
             )
         )
@@ -74,7 +74,7 @@ def deserialize_xml(el: Element) -> HealthCheck:
         import capo_route_53.types.cloud_watch_alarm_configuration
 
         out["cloud_watch_alarm_configuration"] = (
-            capo_route_53.types.cloud_watch_alarm_configuration.deserialize_xml(
+            capo_route_53.types.cloud_watch_alarm_configuration._deserialize_xml(
                 child_cloud_watch_alarm_configuration
             )
         )

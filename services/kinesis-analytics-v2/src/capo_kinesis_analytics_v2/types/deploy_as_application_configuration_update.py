@@ -16,13 +16,13 @@ class DeployAsApplicationConfigurationUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeployAsApplicationConfigurationUpdate) -> dict:
+def _serialize_aws_json_1_1(value: DeployAsApplicationConfigurationUpdate) -> dict:
     out: dict = {}
     if "s3_content_location_update" in value:
         import capo_kinesis_analytics_v2.types.s3_content_base_location_update
 
         out["S3ContentLocationUpdate"] = (
-            capo_kinesis_analytics_v2.types.s3_content_base_location_update.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.s3_content_base_location_update._serialize_aws_json_1_1(
                 value["s3_content_location_update"]
             )
         )

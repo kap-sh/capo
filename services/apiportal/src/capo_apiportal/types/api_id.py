@@ -16,13 +16,13 @@ class ApiId(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApiId:
+def _deserialize_json(data: dict) -> ApiId:
     out: ApiId = {}  # type: ignore[typeddict-item]
     if data.get("identifierParts") is not None:
         import capo_apiportal.types.identifier_parts
 
         out["identifier_parts"] = (
-            capo_apiportal.types.identifier_parts.deserialize_json(
+            capo_apiportal.types.identifier_parts._deserialize_json(
                 data["identifierParts"]
             )
         )

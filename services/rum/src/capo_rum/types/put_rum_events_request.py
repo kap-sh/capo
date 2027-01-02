@@ -31,22 +31,24 @@ class PutRumEventsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutRumEventsRequest) -> dict:
+def _serialize_json(value: PutRumEventsRequest) -> dict:
     out: dict = {}
     out["BatchId"] = value["batch_id"]
     import capo_rum.types.app_monitor_details
 
-    out["AppMonitorDetails"] = capo_rum.types.app_monitor_details.serialize_json(
+    out["AppMonitorDetails"] = capo_rum.types.app_monitor_details._serialize_json(
         value["app_monitor_details"]
     )
     import capo_rum.types.user_details
 
-    out["UserDetails"] = capo_rum.types.user_details.serialize_json(
+    out["UserDetails"] = capo_rum.types.user_details._serialize_json(
         value["user_details"]
     )
     import capo_rum.types.rum_event_list
 
-    out["RumEvents"] = capo_rum.types.rum_event_list.serialize_json(value["rum_events"])
+    out["RumEvents"] = capo_rum.types.rum_event_list._serialize_json(
+        value["rum_events"]
+    )
     if "alias" in value:
         out["Alias"] = value["alias"]
     if "session_metadata" in value:

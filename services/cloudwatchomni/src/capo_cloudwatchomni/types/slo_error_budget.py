@@ -18,12 +18,12 @@ class SloErrorBudget(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SloErrorBudget:
+def _deserialize_cbor(data: dict) -> SloErrorBudget:
     out: SloErrorBudget = {}  # type: ignore[typeddict-item]
     if data.get("unit") is not None:
         import capo_cloudwatchomni.types.slo_budget_unit
 
-        out["unit"] = capo_cloudwatchomni.types.slo_budget_unit.deserialize_cbor(
+        out["unit"] = capo_cloudwatchomni.types.slo_budget_unit._deserialize_cbor(
             data["unit"]
         )
     else:

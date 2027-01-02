@@ -47,7 +47,7 @@ class CreateDomainRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDomainRequest) -> dict:
+def _serialize_json(value: CreateDomainRequest) -> dict:
     out: dict = {}
     out["DefaultExpirationDays"] = value["default_expiration_days"]
     if "default_encryption_key" in value:
@@ -57,14 +57,14 @@ def serialize_json(value: CreateDomainRequest) -> dict:
     if "matching" in value:
         import capo_customer_profiles.types.matching_request
 
-        out["Matching"] = capo_customer_profiles.types.matching_request.serialize_json(
+        out["Matching"] = capo_customer_profiles.types.matching_request._serialize_json(
             value["matching"]
         )
     if "rule_based_matching" in value:
         import capo_customer_profiles.types.rule_based_matching_request
 
         out["RuleBasedMatching"] = (
-            capo_customer_profiles.types.rule_based_matching_request.serialize_json(
+            capo_customer_profiles.types.rule_based_matching_request._serialize_json(
                 value["rule_based_matching"]
             )
         )
@@ -72,12 +72,14 @@ def serialize_json(value: CreateDomainRequest) -> dict:
         import capo_customer_profiles.types.data_store_request
 
         out["DataStore"] = (
-            capo_customer_profiles.types.data_store_request.serialize_json(
+            capo_customer_profiles.types.data_store_request._serialize_json(
                 value["data_store"]
             )
         )
     if "tags" in value:
         import capo_customer_profiles.types.tag_map
 
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_customer_profiles.types.tag_map._serialize_json(
+            value["tags"]
+        )
     return out

@@ -26,7 +26,7 @@ class GetCredentialsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCredentialsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetCredentialsRequest) -> dict:
     out: dict = {}
     if "db_name" in value:
         out["dbName"] = value["db_name"]

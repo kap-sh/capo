@@ -18,7 +18,7 @@ class ListAutonomousDatabaseVersionsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAutonomousDatabaseVersionsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListAutonomousDatabaseVersionsInput) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_0(value: ListAutonomousDatabaseVersionsInput) -> dict:
     if "db_workload" in value:
         import capo_odb.types.db_workload
 
-        out["dbWorkload"] = capo_odb.types.db_workload.serialize_aws_json_1_0(
+        out["dbWorkload"] = capo_odb.types.db_workload._serialize_aws_json_1_0(
             value["db_workload"]
         )
     return out

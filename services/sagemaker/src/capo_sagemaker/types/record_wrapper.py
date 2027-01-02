@@ -9,9 +9,9 @@ RecordWrapper: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecordWrapper) -> str:
+def _serialize_aws_json_1_1(value: RecordWrapper) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> RecordWrapper:
+def _deserialize_aws_json_1_1(data: str) -> RecordWrapper:
     return cast(RecordWrapper, data)

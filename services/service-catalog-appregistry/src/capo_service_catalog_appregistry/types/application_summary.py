@@ -38,7 +38,7 @@ class ApplicationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApplicationSummary:
+def _deserialize_json(data: dict) -> ApplicationSummary:
     out: ApplicationSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> ApplicationSummary:
         import capo_service_catalog_appregistry.types.timestamp
 
         out["creation_time"] = (
-            capo_service_catalog_appregistry.types.timestamp.deserialize_json(
+            capo_service_catalog_appregistry.types.timestamp._deserialize_json(
                 data["creationTime"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> ApplicationSummary:
         import capo_service_catalog_appregistry.types.timestamp
 
         out["last_update_time"] = (
-            capo_service_catalog_appregistry.types.timestamp.deserialize_json(
+            capo_service_catalog_appregistry.types.timestamp._deserialize_json(
                 data["lastUpdateTime"]
             )
         )

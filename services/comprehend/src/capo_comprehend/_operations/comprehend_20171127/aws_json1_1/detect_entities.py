@@ -41,23 +41,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerException":
-            raise capo_comprehend.errors.internal_server_exception.InternalServerException.from_aws_json_1_1(
+            raise capo_comprehend.errors.internal_server_exception.InternalServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_comprehend.errors.invalid_request_exception.InvalidRequestException.from_aws_json_1_1(
+            raise capo_comprehend.errors.invalid_request_exception.InvalidRequestException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceUnavailableException":
-            raise capo_comprehend.errors.resource_unavailable_exception.ResourceUnavailableException.from_aws_json_1_1(
+            raise capo_comprehend.errors.resource_unavailable_exception.ResourceUnavailableException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TextSizeLimitExceededException":
-            raise capo_comprehend.errors.text_size_limit_exceeded_exception.TextSizeLimitExceededException.from_aws_json_1_1(
+            raise capo_comprehend.errors.text_size_limit_exceeded_exception.TextSizeLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedLanguageException":
-            raise capo_comprehend.errors.unsupported_language_exception.UnsupportedLanguageException.from_aws_json_1_1(
+            raise capo_comprehend.errors.unsupported_language_exception.UnsupportedLanguageException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -68,7 +68,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_comprehend.types.detect_entities_response.DetectEntitiesResponse:
     out: capo_comprehend.types.detect_entities_response.DetectEntitiesResponse = (
-        capo_comprehend.types.detect_entities_response.deserialize_aws_json_1_1(
+        capo_comprehend.types.detect_entities_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -79,7 +79,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_comprehend.types.detect_entities_response.DetectEntitiesResponse:
     out: capo_comprehend.types.detect_entities_response.DetectEntitiesResponse = (
-        capo_comprehend.types.detect_entities_response.deserialize_aws_json_1_1(
+        capo_comprehend.types.detect_entities_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -131,7 +131,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "Comprehend_20171127.DetectEntities"
     body: bytes | None = json.dumps(
-        capo_comprehend.types.detect_entities_request.serialize_aws_json_1_1(input_),
+        capo_comprehend.types.detect_entities_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

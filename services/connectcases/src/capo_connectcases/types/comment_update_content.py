@@ -17,7 +17,7 @@ class CommentUpdateContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommentUpdateContent) -> dict:
+def _serialize_json(value: CommentUpdateContent) -> dict:
     out: dict = {}
     out["body"] = value["body"]
     out["contentType"] = value["content_type"]

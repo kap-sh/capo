@@ -26,7 +26,7 @@ class UpdateCapacityProviderRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateCapacityProviderRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateCapacityProviderRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "cluster" in value:
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: UpdateCapacityProviderRequest) -> dict:
         import capo_ecs.types.auto_scaling_group_provider_update
 
         out["autoScalingGroupProvider"] = (
-            capo_ecs.types.auto_scaling_group_provider_update.serialize_aws_json_1_1(
+            capo_ecs.types.auto_scaling_group_provider_update._serialize_aws_json_1_1(
                 value["auto_scaling_group_provider"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: UpdateCapacityProviderRequest) -> dict:
         import capo_ecs.types.update_managed_instances_provider_configuration
 
         out["managedInstancesProvider"] = (
-            capo_ecs.types.update_managed_instances_provider_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.update_managed_instances_provider_configuration._serialize_aws_json_1_1(
                 value["managed_instances_provider"]
             )
         )

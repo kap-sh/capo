@@ -44,39 +44,39 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_security_ir.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_security_ir.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_security_ir.errors.conflict_exception.ConflictException.from_json(
+            raise capo_security_ir.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_security_ir.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_security_ir.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "InvalidTokenException":
-            raise capo_security_ir.errors.invalid_token_exception.InvalidTokenException.from_json(
+            raise capo_security_ir.errors.invalid_token_exception.InvalidTokenException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "SecurityIncidentResponseNotActiveException":
-            raise capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException.from_json(
+            raise capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException._from_json(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_json(
+            raise capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_security_ir.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_security_ir.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_security_ir.errors.validation_exception.ValidationException.from_json(
+            raise capo_security_ir.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -87,7 +87,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_security_ir.types.get_membership_response.GetMembershipResponse:
     out: capo_security_ir.types.get_membership_response.GetMembershipResponse = (
-        capo_security_ir.types.get_membership_response.deserialize_json(
+        capo_security_ir.types.get_membership_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -98,7 +98,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_security_ir.types.get_membership_response.GetMembershipResponse:
     out: capo_security_ir.types.get_membership_response.GetMembershipResponse = (
-        capo_security_ir.types.get_membership_response.deserialize_json(
+        capo_security_ir.types.get_membership_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

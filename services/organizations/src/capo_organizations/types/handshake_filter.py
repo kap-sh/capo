@@ -19,13 +19,15 @@ class HandshakeFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HandshakeFilter) -> dict:
+def _serialize_aws_json_1_1(value: HandshakeFilter) -> dict:
     out: dict = {}
     if "action_type" in value:
         import capo_organizations.types.action_type
 
-        out["ActionType"] = capo_organizations.types.action_type.serialize_aws_json_1_1(
-            value["action_type"]
+        out["ActionType"] = (
+            capo_organizations.types.action_type._serialize_aws_json_1_1(
+                value["action_type"]
+            )
         )
     if "parent_handshake_id" in value:
         out["ParentHandshakeId"] = value["parent_handshake_id"]

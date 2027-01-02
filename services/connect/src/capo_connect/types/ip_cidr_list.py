@@ -9,9 +9,9 @@ IpCidrList: TypeAlias = list["capo_connect.types.ip_cidr.IpCidr"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IpCidrList) -> list:
+def _serialize_json(value: IpCidrList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> IpCidrList:
+def _deserialize_json(data: list) -> IpCidrList:
     return [item for item in data if item is not None]

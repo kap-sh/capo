@@ -20,7 +20,7 @@ class CreateLoggerDefinitionVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateLoggerDefinitionVersionResponse:
+def _deserialize_json(data: dict) -> CreateLoggerDefinitionVersionResponse:
     out: CreateLoggerDefinitionVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

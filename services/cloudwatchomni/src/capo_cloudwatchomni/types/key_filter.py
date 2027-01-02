@@ -17,13 +17,13 @@ class KeyFilter(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: KeyFilter) -> dict:
+def _serialize_cbor(value: KeyFilter) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     if "values" in value:
         import capo_cloudwatchomni.types.key_filter_values
 
-        out["values"] = capo_cloudwatchomni.types.key_filter_values.serialize_cbor(
+        out["values"] = capo_cloudwatchomni.types.key_filter_values._serialize_cbor(
             value["values"]
         )
     return out

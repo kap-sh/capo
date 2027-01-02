@@ -9,12 +9,12 @@ ResourcePolicyList: TypeAlias = list["capo_xray.types.resource_policy.ResourcePo
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResourcePolicyList:
+def _deserialize_json(data: list) -> ResourcePolicyList:
     import capo_xray.types.resource_policy
 
     out: ResourcePolicyList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_xray.types.resource_policy.deserialize_json(item))
+        out.append(capo_xray.types.resource_policy._deserialize_json(item))
     return out

@@ -22,12 +22,12 @@ class ProjectListFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProjectListFilter) -> dict:
+def _serialize_json(value: ProjectListFilter) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     import capo_codecatalyst.types.string_list
 
-    out["values"] = capo_codecatalyst.types.string_list.serialize_json(value["values"])
+    out["values"] = capo_codecatalyst.types.string_list._serialize_json(value["values"])
     if "comparison_operator" in value:
         out["comparisonOperator"] = value["comparison_operator"]
     return out

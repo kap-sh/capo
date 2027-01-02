@@ -41,7 +41,7 @@ def handle_response(
 ) -> capo_ses.types.describe_active_receipt_rule_set_response.DescribeActiveReceiptRuleSetResponse:
     root = fromstring(response.read())
     result = root.find("DescribeActiveReceiptRuleSetResult")
-    out: capo_ses.types.describe_active_receipt_rule_set_response.DescribeActiveReceiptRuleSetResponse = capo_ses.types.describe_active_receipt_rule_set_response.deserialize_query(
+    out: capo_ses.types.describe_active_receipt_rule_set_response.DescribeActiveReceiptRuleSetResponse = capo_ses.types.describe_active_receipt_rule_set_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -52,7 +52,7 @@ async def async_handle_response(
 ) -> capo_ses.types.describe_active_receipt_rule_set_response.DescribeActiveReceiptRuleSetResponse:
     root = fromstring(await response.aread())
     result = root.find("DescribeActiveReceiptRuleSetResult")
-    out: capo_ses.types.describe_active_receipt_rule_set_response.DescribeActiveReceiptRuleSetResponse = capo_ses.types.describe_active_receipt_rule_set_response.deserialize_query(
+    out: capo_ses.types.describe_active_receipt_rule_set_response.DescribeActiveReceiptRuleSetResponse = capo_ses.types.describe_active_receipt_rule_set_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -104,7 +104,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeActiveReceiptRuleSet"))
     pairs.append(("Version", "2010-12-01"))
-    capo_ses.types.describe_active_receipt_rule_set_request.serialize_query(
+    capo_ses.types.describe_active_receipt_rule_set_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

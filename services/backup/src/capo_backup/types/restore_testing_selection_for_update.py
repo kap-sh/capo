@@ -29,21 +29,21 @@ class RestoreTestingSelectionForUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RestoreTestingSelectionForUpdate) -> dict:
+def _serialize_json(value: RestoreTestingSelectionForUpdate) -> dict:
     out: dict = {}
     if "iam_role_arn" in value:
         out["IamRoleArn"] = value["iam_role_arn"]
     if "protected_resource_arns" in value:
         import capo_backup.types.string_list
 
-        out["ProtectedResourceArns"] = capo_backup.types.string_list.serialize_json(
+        out["ProtectedResourceArns"] = capo_backup.types.string_list._serialize_json(
             value["protected_resource_arns"]
         )
     if "protected_resource_conditions" in value:
         import capo_backup.types.protected_resource_conditions
 
         out["ProtectedResourceConditions"] = (
-            capo_backup.types.protected_resource_conditions.serialize_json(
+            capo_backup.types.protected_resource_conditions._serialize_json(
                 value["protected_resource_conditions"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: RestoreTestingSelectionForUpdate) -> dict:
         import capo_backup.types.sensitive_string_map
 
         out["RestoreMetadataOverrides"] = (
-            capo_backup.types.sensitive_string_map.serialize_json(
+            capo_backup.types.sensitive_string_map._serialize_json(
                 value["restore_metadata_overrides"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_json(value: RestoreTestingSelectionForUpdate) -> dict:
     return out
 
 
-def redact_sensitive(value: RestoreTestingSelectionForUpdate) -> dict[str, Any]:
+def _redact_sensitive(value: RestoreTestingSelectionForUpdate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "restore_metadata_overrides" in value:
         out["restore_metadata_overrides"] = "*** Sensitive Data Redacted ***"

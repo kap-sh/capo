@@ -23,7 +23,7 @@ class VpcTransitConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VpcTransitConfigurationResponse:
+def _deserialize_json(data: dict) -> VpcTransitConfigurationResponse:
     out: VpcTransitConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("VpcId") is not None:
         out["vpc_id"] = data["VpcId"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> VpcTransitConfigurationResponse:
         import capo_gameliftstreams.types.ipv4_cidr_block_list
 
         out["ipv4_cidr_blocks"] = (
-            capo_gameliftstreams.types.ipv4_cidr_block_list.deserialize_json(
+            capo_gameliftstreams.types.ipv4_cidr_block_list._deserialize_json(
                 data["Ipv4CidrBlocks"]
             )
         )

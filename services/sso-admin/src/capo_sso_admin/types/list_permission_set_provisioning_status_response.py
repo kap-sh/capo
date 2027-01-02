@@ -19,13 +19,15 @@ class ListPermissionSetProvisioningStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListPermissionSetProvisioningStatusResponse:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> ListPermissionSetProvisioningStatusResponse:
     out: ListPermissionSetProvisioningStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("PermissionSetsProvisioningStatus") is not None:
         import capo_sso_admin.types.permission_set_provisioning_status_list
 
         out["permission_sets_provisioning_status"] = (
-            capo_sso_admin.types.permission_set_provisioning_status_list.deserialize_aws_json_1_1(
+            capo_sso_admin.types.permission_set_provisioning_status_list._deserialize_aws_json_1_1(
                 data["PermissionSetsProvisioningStatus"]
             )
         )

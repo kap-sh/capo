@@ -14,6 +14,6 @@ class DeleteAccessPointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAccessPointRequest) -> dict:
+def _serialize_json(value: DeleteAccessPointRequest) -> dict:
     out: dict = {}
     return out

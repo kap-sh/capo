@@ -9,5 +9,5 @@ Esps: TypeAlias = list["capo_pinpoint_email.types.esp.Esp"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Esps:
+def _deserialize_json(data: list) -> Esps:
     return [item for item in data if item is not None]

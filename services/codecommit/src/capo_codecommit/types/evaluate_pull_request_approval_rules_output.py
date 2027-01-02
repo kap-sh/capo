@@ -16,12 +16,12 @@ class EvaluatePullRequestApprovalRulesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EvaluatePullRequestApprovalRulesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> EvaluatePullRequestApprovalRulesOutput:
     out: EvaluatePullRequestApprovalRulesOutput = {}  # type: ignore[typeddict-item]
     if data.get("evaluation") is not None:
         import capo_codecommit.types.evaluation
 
-        out["evaluation"] = capo_codecommit.types.evaluation.deserialize_aws_json_1_1(
+        out["evaluation"] = capo_codecommit.types.evaluation._deserialize_aws_json_1_1(
             data["evaluation"]
         )
     else:

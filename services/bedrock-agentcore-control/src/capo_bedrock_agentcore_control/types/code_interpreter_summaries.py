@@ -11,7 +11,7 @@ CodeInterpreterSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CodeInterpreterSummaries:
+def _deserialize_json(data: list) -> CodeInterpreterSummaries:
     import capo_bedrock_agentcore_control.types.code_interpreter_summary
 
     out: CodeInterpreterSummaries = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> CodeInterpreterSummaries:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.code_interpreter_summary.deserialize_json(
+            capo_bedrock_agentcore_control.types.code_interpreter_summary._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: CodeInterpreterSummaries) -> list[Any]:
+def _redact_sensitive(value: CodeInterpreterSummaries) -> list[Any]:
     import capo_bedrock_agentcore_control.types.code_interpreter_summary
 
     return [
-        capo_bedrock_agentcore_control.types.code_interpreter_summary.redact_sensitive(
+        capo_bedrock_agentcore_control.types.code_interpreter_summary._redact_sensitive(
             item
         )
         for item in value

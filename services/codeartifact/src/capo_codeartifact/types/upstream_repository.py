@@ -14,7 +14,7 @@ class UpstreamRepository(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpstreamRepository) -> dict:
+def _serialize_json(value: UpstreamRepository) -> dict:
     out: dict = {}
     out["repositoryName"] = value["repository_name"]
     return out

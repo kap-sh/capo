@@ -19,7 +19,7 @@ class VirtualGatewayHttpConnectionPool(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualGatewayHttpConnectionPool) -> dict:
+def _serialize_json(value: VirtualGatewayHttpConnectionPool) -> dict:
     out: dict = {}
     out["maxConnections"] = value["max_connections"]
     if "max_pending_requests" in value:
@@ -27,7 +27,7 @@ def serialize_json(value: VirtualGatewayHttpConnectionPool) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VirtualGatewayHttpConnectionPool:
+def _deserialize_json(data: dict) -> VirtualGatewayHttpConnectionPool:
     out: VirtualGatewayHttpConnectionPool = {}  # type: ignore[typeddict-item]
     if data.get("maxConnections") is not None:
         out["max_connections"] = data["maxConnections"]

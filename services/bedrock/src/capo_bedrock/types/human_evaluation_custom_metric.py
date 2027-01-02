@@ -22,7 +22,7 @@ class HumanEvaluationCustomMetric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HumanEvaluationCustomMetric) -> dict:
+def _serialize_json(value: HumanEvaluationCustomMetric) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -31,7 +31,7 @@ def serialize_json(value: HumanEvaluationCustomMetric) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HumanEvaluationCustomMetric:
+def _deserialize_json(data: dict) -> HumanEvaluationCustomMetric:
     out: HumanEvaluationCustomMetric = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> HumanEvaluationCustomMetric:
     return out
 
 
-def redact_sensitive(value: HumanEvaluationCustomMetric) -> dict[str, Any]:
+def _redact_sensitive(value: HumanEvaluationCustomMetric) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

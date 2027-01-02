@@ -19,7 +19,7 @@ class ListCallAnalyticsCategoriesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListCallAnalyticsCategoriesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListCallAnalyticsCategoriesResponse:
     out: ListCallAnalyticsCategoriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListCallAnalyticsCategoriesResponse:
         import capo_transcribe.types.category_properties_list
 
         out["categories"] = (
-            capo_transcribe.types.category_properties_list.deserialize_aws_json_1_1(
+            capo_transcribe.types.category_properties_list._deserialize_aws_json_1_1(
                 data["Categories"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListCallAnalyticsCategoriesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListCallAnalyticsCategoriesResponse:
+def _deserialize_cbor(data: dict) -> ListCallAnalyticsCategoriesResponse:
     out: ListCallAnalyticsCategoriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> ListCallAnalyticsCategoriesResponse:
         import capo_transcribe.types.category_properties_list
 
         out["categories"] = (
-            capo_transcribe.types.category_properties_list.deserialize_cbor(
+            capo_transcribe.types.category_properties_list._deserialize_cbor(
                 data["Categories"]
             )
         )

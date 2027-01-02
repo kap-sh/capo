@@ -24,12 +24,12 @@ class UpdateBrandRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBrandRequest) -> dict:
+def _serialize_json(value: UpdateBrandRequest) -> dict:
     out: dict = {}
     if "brand_definition" in value:
         import capo_quicksight.types.brand_definition
 
-        out["BrandDefinition"] = capo_quicksight.types.brand_definition.serialize_json(
+        out["BrandDefinition"] = capo_quicksight.types.brand_definition._serialize_json(
             value["brand_definition"]
         )
     return out

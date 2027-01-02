@@ -51,7 +51,7 @@ class DescribeArchiveResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeArchiveResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeArchiveResponse:
     out: DescribeArchiveResponse = {}  # type: ignore[typeddict-item]
     if data.get("ArchiveArn") is not None:
         out["archive_arn"] = data["ArchiveArn"]
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeArchiveResponse:
         import capo_cloudwatch_events.types.archive_state
 
         out["state"] = (
-            capo_cloudwatch_events.types.archive_state.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.archive_state._deserialize_aws_json_1_1(
                 data["State"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeArchiveResponse:
         import capo_cloudwatch_events.types.timestamp
 
         out["creation_time"] = (
-            capo_cloudwatch_events.types.timestamp.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.timestamp._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )

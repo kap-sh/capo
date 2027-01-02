@@ -21,13 +21,13 @@ class XavcHdIntraCbgProfileSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: XavcHdIntraCbgProfileSettings) -> dict:
+def _serialize_json(value: XavcHdIntraCbgProfileSettings) -> dict:
     out: dict = {}
     if "interlace_mode" in value:
         import capo_mediaconvert.types.xavc_interlace_mode
 
         out["interlaceMode"] = (
-            capo_mediaconvert.types.xavc_interlace_mode.serialize_json(
+            capo_mediaconvert.types.xavc_interlace_mode._serialize_json(
                 value["interlace_mode"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: XavcHdIntraCbgProfileSettings) -> dict:
         import capo_mediaconvert.types.xavc_hd_intra_cbg_profile_class
 
         out["xavcClass"] = (
-            capo_mediaconvert.types.xavc_hd_intra_cbg_profile_class.serialize_json(
+            capo_mediaconvert.types.xavc_hd_intra_cbg_profile_class._serialize_json(
                 value["xavc_class"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> XavcHdIntraCbgProfileSettings:
+def _deserialize_json(data: dict) -> XavcHdIntraCbgProfileSettings:
     out: XavcHdIntraCbgProfileSettings = {}  # type: ignore[typeddict-item]
     if data.get("interlaceMode") is not None:
         import capo_mediaconvert.types.xavc_interlace_mode
 
         out["interlace_mode"] = (
-            capo_mediaconvert.types.xavc_interlace_mode.deserialize_json(
+            capo_mediaconvert.types.xavc_interlace_mode._deserialize_json(
                 data["interlaceMode"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> XavcHdIntraCbgProfileSettings:
         import capo_mediaconvert.types.xavc_hd_intra_cbg_profile_class
 
         out["xavc_class"] = (
-            capo_mediaconvert.types.xavc_hd_intra_cbg_profile_class.deserialize_json(
+            capo_mediaconvert.types.xavc_hd_intra_cbg_profile_class._deserialize_json(
                 data["xavcClass"]
             )
         )

@@ -14,7 +14,7 @@ class StopCrawlerScheduleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopCrawlerScheduleRequest) -> dict:
+def _serialize_aws_json_1_1(value: StopCrawlerScheduleRequest) -> dict:
     out: dict = {}
     out["CrawlerName"] = value["crawler_name"]
     return out

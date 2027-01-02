@@ -11,19 +11,19 @@ Processes: TypeAlias = list["capo_auto_scaling.types.process_type.ProcessType"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Processes:
+def _deserialize_query(el: Element) -> Processes:
     import capo_auto_scaling.types.process_type
 
     out: Processes = []
     for child in el.findall("member"):
-        out.append(capo_auto_scaling.types.process_type.deserialize_query(child))
+        out.append(capo_auto_scaling.types.process_type._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> Processes:
+def _deserialize_query_flat(parent: Element, tag: str) -> Processes:
     import capo_auto_scaling.types.process_type
 
     out: Processes = []
     for child in parent.findall(tag):
-        out.append(capo_auto_scaling.types.process_type.deserialize_query(child))
+        out.append(capo_auto_scaling.types.process_type._deserialize_query(child))
     return out

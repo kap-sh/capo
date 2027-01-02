@@ -17,7 +17,7 @@ class InputLogEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InputLogEvent) -> dict:
+def _serialize_aws_json_1_1(value: InputLogEvent) -> dict:
     out: dict = {}
     out["timestamp"] = value["timestamp"]
     out["message"] = value["message"]

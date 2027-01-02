@@ -54,7 +54,7 @@ class CreateProjectProfileOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateProjectProfileOutput:
+def _deserialize_json(data: dict) -> CreateProjectProfileOutput:
     out: CreateProjectProfileOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:
         out["domain_id"] = data["domainId"]
@@ -73,12 +73,12 @@ def deserialize_json(data: dict) -> CreateProjectProfileOutput:
     if data.get("status") is not None:
         import capo_datazone.types.status
 
-        out["status"] = capo_datazone.types.status.deserialize_json(data["status"])
+        out["status"] = capo_datazone.types.status._deserialize_json(data["status"])
     if data.get("projectResourceTags") is not None:
         import capo_datazone.types.project_resource_tag_parameters
 
         out["project_resource_tags"] = (
-            capo_datazone.types.project_resource_tag_parameters.deserialize_json(
+            capo_datazone.types.project_resource_tag_parameters._deserialize_json(
                 data["projectResourceTags"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> CreateProjectProfileOutput:
         import capo_datazone.types.environment_configurations_list
 
         out["environment_configurations"] = (
-            capo_datazone.types.environment_configurations_list.deserialize_json(
+            capo_datazone.types.environment_configurations_list._deserialize_json(
                 data["environmentConfigurations"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> CreateProjectProfileOutput:
     return out
 
 
-def redact_sensitive(value: CreateProjectProfileOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateProjectProfileOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -131,7 +131,7 @@ def redact_sensitive(value: CreateProjectProfileOutput) -> dict[str, Any]:
         import capo_datazone.types.environment_configurations_list
 
         out["environment_configurations"] = (
-            capo_datazone.types.environment_configurations_list.redact_sensitive(
+            capo_datazone.types.environment_configurations_list._redact_sensitive(
                 value["environment_configurations"]
             )
         )

@@ -11,29 +11,30 @@ ChangeSetOperationList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ChangeSetOperationList) -> list:
+def _serialize_cbor(value: ChangeSetOperationList) -> list:
     import capo_context.types.change_set_operation
 
     out: list = []
     for item in value:
-        out.append(capo_context.types.change_set_operation.serialize_cbor(item))
+        out.append(capo_context.types.change_set_operation._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> ChangeSetOperationList:
+def _deserialize_cbor(data: list) -> ChangeSetOperationList:
     import capo_context.types.change_set_operation
 
     out: ChangeSetOperationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_context.types.change_set_operation.deserialize_cbor(item))
+        out.append(capo_context.types.change_set_operation._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: ChangeSetOperationList) -> list[Any]:
+def _redact_sensitive(value: ChangeSetOperationList) -> list[Any]:
     import capo_context.types.change_set_operation
 
     return [
-        capo_context.types.change_set_operation.redact_sensitive(item) for item in value
+        capo_context.types.change_set_operation._redact_sensitive(item)
+        for item in value
     ]

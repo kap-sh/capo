@@ -23,18 +23,18 @@ class CostInputs(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CostInputs) -> dict:
+def _serialize_json(value: CostInputs) -> dict:
     out: dict = {}
     if "source" in value:
         import capo_appmonetization.types.cost_source
 
-        out["source"] = capo_appmonetization.types.cost_source.serialize_json(
+        out["source"] = capo_appmonetization.types.cost_source._serialize_json(
             value["source"]
         )
     if "unknown" in value:
         import capo_appmonetization.types.unknown_cost_list
 
-        out["unknown"] = capo_appmonetization.types.unknown_cost_list.serialize_json(
+        out["unknown"] = capo_appmonetization.types.unknown_cost_list._serialize_json(
             value["unknown"]
         )
     if "fixed_monthly_cost" in value:
@@ -50,18 +50,18 @@ def serialize_json(value: CostInputs) -> dict:
     if "margins" in value:
         import capo_appmonetization.types.margin_list
 
-        out["margins"] = capo_appmonetization.types.margin_list.serialize_json(
+        out["margins"] = capo_appmonetization.types.margin_list._serialize_json(
             value["margins"]
         )
     return out
 
 
-def redact_sensitive(value: CostInputs) -> dict[str, Any]:
+def _redact_sensitive(value: CostInputs) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "unknown" in value:
         import capo_appmonetization.types.unknown_cost_list
 
-        out["unknown"] = capo_appmonetization.types.unknown_cost_list.redact_sensitive(
+        out["unknown"] = capo_appmonetization.types.unknown_cost_list._redact_sensitive(
             value["unknown"]
         )
     if "fixed_monthly_cost" in value:

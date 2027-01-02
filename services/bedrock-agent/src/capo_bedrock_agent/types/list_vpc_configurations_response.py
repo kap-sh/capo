@@ -17,13 +17,13 @@ class ListVpcConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListVpcConfigurationsResponse:
+def _deserialize_json(data: dict) -> ListVpcConfigurationsResponse:
     out: ListVpcConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_bedrock_agent.types.vpc_configuration_summary_list
 
         out["items"] = (
-            capo_bedrock_agent.types.vpc_configuration_summary_list.deserialize_json(
+            capo_bedrock_agent.types.vpc_configuration_summary_list._deserialize_json(
                 data["items"]
             )
         )

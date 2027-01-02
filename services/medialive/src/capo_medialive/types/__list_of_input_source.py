@@ -9,12 +9,12 @@ __listOfInputSource: TypeAlias = list["capo_medialive.types.input_source.InputSo
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfInputSource:
+def _deserialize_json(data: list) -> __listOfInputSource:
     import capo_medialive.types.input_source
 
     out: __listOfInputSource = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_medialive.types.input_source.deserialize_json(item))
+        out.append(capo_medialive.types.input_source._deserialize_json(item))
     return out

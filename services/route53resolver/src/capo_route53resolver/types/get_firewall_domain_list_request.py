@@ -14,7 +14,7 @@ class GetFirewallDomainListRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetFirewallDomainListRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetFirewallDomainListRequest) -> dict:
     out: dict = {}
     out["FirewallDomainListId"] = value["firewall_domain_list_id"]
     return out

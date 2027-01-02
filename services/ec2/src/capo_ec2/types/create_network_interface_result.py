@@ -19,14 +19,14 @@ class CreateNetworkInterfaceResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateNetworkInterfaceResult:
+def _deserialize_ec2_query(el: Element) -> CreateNetworkInterfaceResult:
     out: CreateNetworkInterfaceResult = {}  # type: ignore[typeddict-item]
     child_network_interface = el.find("networkInterface")
     if child_network_interface is not None:
         import capo_ec2.types.network_interface
 
         out["network_interface"] = (
-            capo_ec2.types.network_interface.deserialize_ec2_query(
+            capo_ec2.types.network_interface._deserialize_ec2_query(
                 child_network_interface
             )
         )

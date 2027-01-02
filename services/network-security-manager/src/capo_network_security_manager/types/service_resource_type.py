@@ -12,9 +12,9 @@ ServiceResourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceResourceType) -> str:
+def _serialize_json(value: ServiceResourceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ServiceResourceType:
+def _deserialize_json(data: str) -> ServiceResourceType:
     return cast(ServiceResourceType, data)

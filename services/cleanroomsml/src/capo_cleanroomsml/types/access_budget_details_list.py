@@ -11,12 +11,14 @@ AccessBudgetDetailsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AccessBudgetDetailsList:
+def _deserialize_json(data: list) -> AccessBudgetDetailsList:
     import capo_cleanroomsml.types.access_budget_details
 
     out: AccessBudgetDetailsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cleanroomsml.types.access_budget_details.deserialize_json(item))
+        out.append(
+            capo_cleanroomsml.types.access_budget_details._deserialize_json(item)
+        )
     return out

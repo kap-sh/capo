@@ -55,13 +55,13 @@ class IssueSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IssueSummary:
+def _deserialize_json(data: dict) -> IssueSummary:
     out: IssueSummary = {}  # type: ignore[typeddict-item]
     if data.get("sourceRepository") is not None:
         import capo_continuum.types.code_source_repository
 
         out["source_repository"] = (
-            capo_continuum.types.code_source_repository.deserialize_json(
+            capo_continuum.types.code_source_repository._deserialize_json(
                 data["sourceRepository"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> IssueSummary:
     if data.get("severity") is not None:
         import capo_continuum.types.issue_severity
 
-        out["severity"] = capo_continuum.types.issue_severity.deserialize_json(
+        out["severity"] = capo_continuum.types.issue_severity._deserialize_json(
             data["severity"]
         )
     if data.get("confidence") is not None:
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> IssueSummary:
     if data.get("status") is not None:
         import capo_continuum.types.issue_status
 
-        out["status"] = capo_continuum.types.issue_status.deserialize_json(
+        out["status"] = capo_continuum.types.issue_status._deserialize_json(
             data["status"]
         )
     else:
@@ -98,12 +98,12 @@ def deserialize_json(data: dict) -> IssueSummary:
     if data.get("phase") is not None:
         import capo_continuum.types.issue_phase
 
-        out["phase"] = capo_continuum.types.issue_phase.deserialize_json(data["phase"])
+        out["phase"] = capo_continuum.types.issue_phase._deserialize_json(data["phase"])
     if data.get("statusReason") is not None:
         import capo_continuum.types.issue_status_reason
 
         out["status_reason"] = (
-            capo_continuum.types.issue_status_reason.deserialize_json(
+            capo_continuum.types.issue_status_reason._deserialize_json(
                 data["statusReason"]
             )
         )

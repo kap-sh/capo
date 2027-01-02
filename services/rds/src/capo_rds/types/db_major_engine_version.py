@@ -23,7 +23,7 @@ class DBMajorEngineVersion(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBMajorEngineVersion:
+def _deserialize_query(el: Element) -> DBMajorEngineVersion:
     out: DBMajorEngineVersion = {}  # type: ignore[typeddict-item]
     child_engine = el.find("Engine")
     if child_engine is not None:
@@ -36,7 +36,7 @@ def deserialize_query(el: Element) -> DBMajorEngineVersion:
         import capo_rds.types.supported_engine_lifecycle_list
 
         out["supported_engine_lifecycles"] = (
-            capo_rds.types.supported_engine_lifecycle_list.deserialize_query(
+            capo_rds.types.supported_engine_lifecycle_list._deserialize_query(
                 child_supported_engine_lifecycles
             )
         )

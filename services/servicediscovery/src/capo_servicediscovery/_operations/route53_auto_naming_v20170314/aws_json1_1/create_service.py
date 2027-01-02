@@ -42,23 +42,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidInput":
-            raise capo_servicediscovery.errors.invalid_input.InvalidInput.from_aws_json_1_1(
+            raise capo_servicediscovery.errors.invalid_input.InvalidInput._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NamespaceNotFound":
-            raise capo_servicediscovery.errors.namespace_not_found.NamespaceNotFound.from_aws_json_1_1(
+            raise capo_servicediscovery.errors.namespace_not_found.NamespaceNotFound._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceLimitExceeded":
-            raise capo_servicediscovery.errors.resource_limit_exceeded.ResourceLimitExceeded.from_aws_json_1_1(
+            raise capo_servicediscovery.errors.resource_limit_exceeded.ResourceLimitExceeded._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceAlreadyExists":
-            raise capo_servicediscovery.errors.service_already_exists.ServiceAlreadyExists.from_aws_json_1_1(
+            raise capo_servicediscovery.errors.service_already_exists.ServiceAlreadyExists._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TooManyTagsException":
-            raise capo_servicediscovery.errors.too_many_tags_exception.TooManyTagsException.from_aws_json_1_1(
+            raise capo_servicediscovery.errors.too_many_tags_exception.TooManyTagsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -69,7 +69,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_servicediscovery.types.create_service_response.CreateServiceResponse:
     out: capo_servicediscovery.types.create_service_response.CreateServiceResponse = (
-        capo_servicediscovery.types.create_service_response.deserialize_aws_json_1_1(
+        capo_servicediscovery.types.create_service_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -80,7 +80,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_servicediscovery.types.create_service_response.CreateServiceResponse:
     out: capo_servicediscovery.types.create_service_response.CreateServiceResponse = (
-        capo_servicediscovery.types.create_service_response.deserialize_aws_json_1_1(
+        capo_servicediscovery.types.create_service_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -132,7 +132,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "Route53AutoNaming_v20170314.CreateService"
     body: bytes | None = json.dumps(
-        capo_servicediscovery.types.create_service_request.serialize_aws_json_1_1(
+        capo_servicediscovery.types.create_service_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

@@ -19,13 +19,13 @@ class ListSourceAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSourceAssociationsResponse:
+def _deserialize_json(data: dict) -> ListSourceAssociationsResponse:
     out: ListSourceAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("sourceAssociations") is not None:
         import capo_ram.types.associated_source_list
 
         out["source_associations"] = (
-            capo_ram.types.associated_source_list.deserialize_json(
+            capo_ram.types.associated_source_list._deserialize_json(
                 data["sourceAssociations"]
             )
         )

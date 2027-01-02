@@ -45,53 +45,53 @@ class ImportCustomWorkspaceImageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportCustomWorkspaceImageRequest) -> dict:
+def _serialize_aws_json_1_1(value: ImportCustomWorkspaceImageRequest) -> dict:
     out: dict = {}
     out["ImageName"] = value["image_name"]
     out["ImageDescription"] = value["image_description"]
     import capo_workspaces.types.image_compute_type
 
     out["ComputeType"] = (
-        capo_workspaces.types.image_compute_type.serialize_aws_json_1_1(
+        capo_workspaces.types.image_compute_type._serialize_aws_json_1_1(
             value["compute_type"]
         )
     )
     import capo_workspaces.types.custom_image_protocol
 
     out["Protocol"] = (
-        capo_workspaces.types.custom_image_protocol.serialize_aws_json_1_1(
+        capo_workspaces.types.custom_image_protocol._serialize_aws_json_1_1(
             value["protocol"]
         )
     )
     import capo_workspaces.types.image_source_identifier
 
     out["ImageSource"] = (
-        capo_workspaces.types.image_source_identifier.serialize_aws_json_1_1(
+        capo_workspaces.types.image_source_identifier._serialize_aws_json_1_1(
             value["image_source"]
         )
     )
     out["InfrastructureConfigurationArn"] = value["infrastructure_configuration_arn"]
     import capo_workspaces.types.platform
 
-    out["Platform"] = capo_workspaces.types.platform.serialize_aws_json_1_1(
+    out["Platform"] = capo_workspaces.types.platform._serialize_aws_json_1_1(
         value["platform"]
     )
     import capo_workspaces.types.os_version
 
-    out["OsVersion"] = capo_workspaces.types.os_version.serialize_aws_json_1_1(
+    out["OsVersion"] = capo_workspaces.types.os_version._serialize_aws_json_1_1(
         value["os_version"]
     )
     if "tags" in value:
         import capo_workspaces.types.tag_list
 
-        out["Tags"] = capo_workspaces.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_workspaces.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "image_validation_mode" in value:
         import capo_workspaces.types.image_validation_mode
 
         out["ImageValidationMode"] = (
-            capo_workspaces.types.image_validation_mode.serialize_aws_json_1_1(
+            capo_workspaces.types.image_validation_mode._serialize_aws_json_1_1(
                 value["image_validation_mode"]
             )
         )
@@ -99,43 +99,43 @@ def serialize_aws_json_1_1(value: ImportCustomWorkspaceImageRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ImportCustomWorkspaceImageRequest) -> dict:
+def _serialize_cbor(value: ImportCustomWorkspaceImageRequest) -> dict:
     out: dict = {}
     out["ImageName"] = value["image_name"]
     out["ImageDescription"] = value["image_description"]
     import capo_workspaces.types.image_compute_type
 
-    out["ComputeType"] = capo_workspaces.types.image_compute_type.serialize_cbor(
+    out["ComputeType"] = capo_workspaces.types.image_compute_type._serialize_cbor(
         value["compute_type"]
     )
     import capo_workspaces.types.custom_image_protocol
 
-    out["Protocol"] = capo_workspaces.types.custom_image_protocol.serialize_cbor(
+    out["Protocol"] = capo_workspaces.types.custom_image_protocol._serialize_cbor(
         value["protocol"]
     )
     import capo_workspaces.types.image_source_identifier
 
-    out["ImageSource"] = capo_workspaces.types.image_source_identifier.serialize_cbor(
+    out["ImageSource"] = capo_workspaces.types.image_source_identifier._serialize_cbor(
         value["image_source"]
     )
     out["InfrastructureConfigurationArn"] = value["infrastructure_configuration_arn"]
     import capo_workspaces.types.platform
 
-    out["Platform"] = capo_workspaces.types.platform.serialize_cbor(value["platform"])
+    out["Platform"] = capo_workspaces.types.platform._serialize_cbor(value["platform"])
     import capo_workspaces.types.os_version
 
-    out["OsVersion"] = capo_workspaces.types.os_version.serialize_cbor(
+    out["OsVersion"] = capo_workspaces.types.os_version._serialize_cbor(
         value["os_version"]
     )
     if "tags" in value:
         import capo_workspaces.types.tag_list
 
-        out["Tags"] = capo_workspaces.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_workspaces.types.tag_list._serialize_cbor(value["tags"])
     if "image_validation_mode" in value:
         import capo_workspaces.types.image_validation_mode
 
         out["ImageValidationMode"] = (
-            capo_workspaces.types.image_validation_mode.serialize_cbor(
+            capo_workspaces.types.image_validation_mode._serialize_cbor(
                 value["image_validation_mode"]
             )
         )

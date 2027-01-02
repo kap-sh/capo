@@ -32,13 +32,13 @@ class UpdateQuestionSetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateQuestionSetRequest) -> dict:
+def _serialize_json(value: UpdateQuestionSetRequest) -> dict:
     out: dict = {}
     if "yes_no" in value:
         import capo_elementalinference.types.yes_no_question_list
 
         out["yesNo"] = (
-            capo_elementalinference.types.yes_no_question_list.serialize_json(
+            capo_elementalinference.types.yes_no_question_list._serialize_json(
                 value["yes_no"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_json(value: UpdateQuestionSetRequest) -> dict:
         import capo_elementalinference.types.yes_no_per_option_question_list
 
         out["yesNoPerOption"] = (
-            capo_elementalinference.types.yes_no_per_option_question_list.serialize_json(
+            capo_elementalinference.types.yes_no_per_option_question_list._serialize_json(
                 value["yes_no_per_option"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(value: UpdateQuestionSetRequest) -> dict:
         import capo_elementalinference.types.choose_one_question_list
 
         out["chooseOne"] = (
-            capo_elementalinference.types.choose_one_question_list.serialize_json(
+            capo_elementalinference.types.choose_one_question_list._serialize_json(
                 value["choose_one"]
             )
         )

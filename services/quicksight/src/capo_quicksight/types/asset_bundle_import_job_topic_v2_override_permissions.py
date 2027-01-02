@@ -19,32 +19,32 @@ class AssetBundleImportJobTopicV2OverridePermissions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleImportJobTopicV2OverridePermissions) -> dict:
+def _serialize_json(value: AssetBundleImportJobTopicV2OverridePermissions) -> dict:
     out: dict = {}
     import capo_quicksight.types.asset_bundle_restrictive_resource_id_list
 
     out["TopicIds"] = (
-        capo_quicksight.types.asset_bundle_restrictive_resource_id_list.serialize_json(
+        capo_quicksight.types.asset_bundle_restrictive_resource_id_list._serialize_json(
             value["topic_ids"]
         )
     )
     import capo_quicksight.types.asset_bundle_resource_permissions
 
     out["Permissions"] = (
-        capo_quicksight.types.asset_bundle_resource_permissions.serialize_json(
+        capo_quicksight.types.asset_bundle_resource_permissions._serialize_json(
             value["permissions"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AssetBundleImportJobTopicV2OverridePermissions:
+def _deserialize_json(data: dict) -> AssetBundleImportJobTopicV2OverridePermissions:
     out: AssetBundleImportJobTopicV2OverridePermissions = {}  # type: ignore[typeddict-item]
     if data.get("TopicIds") is not None:
         import capo_quicksight.types.asset_bundle_restrictive_resource_id_list
 
         out["topic_ids"] = (
-            capo_quicksight.types.asset_bundle_restrictive_resource_id_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_restrictive_resource_id_list._deserialize_json(
                 data["TopicIds"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobTopicV2OverridePermissio
         import capo_quicksight.types.asset_bundle_resource_permissions
 
         out["permissions"] = (
-            capo_quicksight.types.asset_bundle_resource_permissions.deserialize_json(
+            capo_quicksight.types.asset_bundle_resource_permissions._deserialize_json(
                 data["Permissions"]
             )
         )

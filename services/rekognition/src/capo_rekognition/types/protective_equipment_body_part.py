@@ -22,12 +22,12 @@ class ProtectiveEquipmentBodyPart(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProtectiveEquipmentBodyPart:
+def _deserialize_aws_json_1_1(data: dict) -> ProtectiveEquipmentBodyPart:
     out: ProtectiveEquipmentBodyPart = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         import capo_rekognition.types.body_part
 
-        out["name"] = capo_rekognition.types.body_part.deserialize_aws_json_1_1(
+        out["name"] = capo_rekognition.types.body_part._deserialize_aws_json_1_1(
             data["Name"]
         )
     if data.get("Confidence") is not None:
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProtectiveEquipmentBodyPart:
         import capo_rekognition.types.equipment_detections
 
         out["equipment_detections"] = (
-            capo_rekognition.types.equipment_detections.deserialize_aws_json_1_1(
+            capo_rekognition.types.equipment_detections._deserialize_aws_json_1_1(
                 data["EquipmentDetections"]
             )
         )

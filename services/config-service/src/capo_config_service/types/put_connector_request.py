@@ -19,19 +19,19 @@ class PutConnectorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutConnectorRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutConnectorRequest) -> dict:
     out: dict = {}
     import capo_config_service.types.connector_configuration
 
     out["ConnectorConfiguration"] = (
-        capo_config_service.types.connector_configuration.serialize_aws_json_1_1(
+        capo_config_service.types.connector_configuration._serialize_aws_json_1_1(
             value["connector_configuration"]
         )
     )
     if "tags" in value:
         import capo_config_service.types.tags_list
 
-        out["Tags"] = capo_config_service.types.tags_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_config_service.types.tags_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

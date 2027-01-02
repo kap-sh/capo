@@ -28,13 +28,13 @@ class GeneralLabelsSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GeneralLabelsSettings) -> dict:
+def _serialize_aws_json_1_1(value: GeneralLabelsSettings) -> dict:
     out: dict = {}
     if "label_inclusion_filters" in value:
         import capo_rekognition.types.general_labels_filter_list
 
         out["LabelInclusionFilters"] = (
-            capo_rekognition.types.general_labels_filter_list.serialize_aws_json_1_1(
+            capo_rekognition.types.general_labels_filter_list._serialize_aws_json_1_1(
                 value["label_inclusion_filters"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: GeneralLabelsSettings) -> dict:
         import capo_rekognition.types.general_labels_filter_list
 
         out["LabelExclusionFilters"] = (
-            capo_rekognition.types.general_labels_filter_list.serialize_aws_json_1_1(
+            capo_rekognition.types.general_labels_filter_list._serialize_aws_json_1_1(
                 value["label_exclusion_filters"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: GeneralLabelsSettings) -> dict:
         import capo_rekognition.types.general_labels_filter_list
 
         out["LabelCategoryInclusionFilters"] = (
-            capo_rekognition.types.general_labels_filter_list.serialize_aws_json_1_1(
+            capo_rekognition.types.general_labels_filter_list._serialize_aws_json_1_1(
                 value["label_category_inclusion_filters"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: GeneralLabelsSettings) -> dict:
         import capo_rekognition.types.general_labels_filter_list
 
         out["LabelCategoryExclusionFilters"] = (
-            capo_rekognition.types.general_labels_filter_list.serialize_aws_json_1_1(
+            capo_rekognition.types.general_labels_filter_list._serialize_aws_json_1_1(
                 value["label_category_exclusion_filters"]
             )
         )

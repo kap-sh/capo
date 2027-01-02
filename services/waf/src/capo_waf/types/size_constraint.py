@@ -25,24 +25,24 @@ class SizeConstraint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SizeConstraint) -> dict:
+def _serialize_aws_json_1_1(value: SizeConstraint) -> dict:
     out: dict = {}
     import capo_waf.types.field_to_match
 
-    out["FieldToMatch"] = capo_waf.types.field_to_match.serialize_aws_json_1_1(
+    out["FieldToMatch"] = capo_waf.types.field_to_match._serialize_aws_json_1_1(
         value["field_to_match"]
     )
     import capo_waf.types.text_transformation
 
     out["TextTransformation"] = (
-        capo_waf.types.text_transformation.serialize_aws_json_1_1(
+        capo_waf.types.text_transformation._serialize_aws_json_1_1(
             value["text_transformation"]
         )
     )
     import capo_waf.types.comparison_operator
 
     out["ComparisonOperator"] = (
-        capo_waf.types.comparison_operator.serialize_aws_json_1_1(
+        capo_waf.types.comparison_operator._serialize_aws_json_1_1(
             value["comparison_operator"]
         )
     )
@@ -50,12 +50,12 @@ def serialize_aws_json_1_1(value: SizeConstraint) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SizeConstraint:
+def _deserialize_aws_json_1_1(data: dict) -> SizeConstraint:
     out: SizeConstraint = {}  # type: ignore[typeddict-item]
     if data.get("FieldToMatch") is not None:
         import capo_waf.types.field_to_match
 
-        out["field_to_match"] = capo_waf.types.field_to_match.deserialize_aws_json_1_1(
+        out["field_to_match"] = capo_waf.types.field_to_match._deserialize_aws_json_1_1(
             data["FieldToMatch"]
         )
     else:
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> SizeConstraint:
         import capo_waf.types.text_transformation
 
         out["text_transformation"] = (
-            capo_waf.types.text_transformation.deserialize_aws_json_1_1(
+            capo_waf.types.text_transformation._deserialize_aws_json_1_1(
                 data["TextTransformation"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> SizeConstraint:
         import capo_waf.types.comparison_operator
 
         out["comparison_operator"] = (
-            capo_waf.types.comparison_operator.deserialize_aws_json_1_1(
+            capo_waf.types.comparison_operator._deserialize_aws_json_1_1(
                 data["ComparisonOperator"]
             )
         )

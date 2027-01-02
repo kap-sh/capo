@@ -26,7 +26,7 @@ class GetAttachmentUploadLinksRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAttachmentUploadLinksRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetAttachmentUploadLinksRequest) -> dict:
     out: dict = {}
     out["fileName"] = value["file_name"]
     if "file_size_bytes" in value:
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: GetAttachmentUploadLinksRequest) -> dict:
     if "upload_range" in value:
         import capo_support.types.upload_range
 
-        out["uploadRange"] = capo_support.types.upload_range.serialize_aws_json_1_1(
+        out["uploadRange"] = capo_support.types.upload_range._serialize_aws_json_1_1(
             value["upload_range"]
         )
     if "dry_run" in value:

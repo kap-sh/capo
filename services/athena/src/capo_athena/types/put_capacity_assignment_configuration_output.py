@@ -8,6 +8,6 @@ class PutCapacityAssignmentConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutCapacityAssignmentConfigurationOutput:
+def _deserialize_json(data: dict) -> PutCapacityAssignmentConfigurationOutput:
     out: PutCapacityAssignmentConfigurationOutput = {}  # type: ignore[typeddict-item]
     return out

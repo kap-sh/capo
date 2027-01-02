@@ -11,20 +11,20 @@ EinvoiceDeliveryDocumentTypes: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EinvoiceDeliveryDocumentTypes) -> list:
+def _serialize_aws_json_1_0(value: EinvoiceDeliveryDocumentTypes) -> list:
     import capo_invoicing.types.einvoice_delivery_document_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_invoicing.types.einvoice_delivery_document_type.serialize_aws_json_1_0(
+            capo_invoicing.types.einvoice_delivery_document_type._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> EinvoiceDeliveryDocumentTypes:
+def _deserialize_aws_json_1_0(data: list) -> EinvoiceDeliveryDocumentTypes:
     import capo_invoicing.types.einvoice_delivery_document_type
 
     out: EinvoiceDeliveryDocumentTypes = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> EinvoiceDeliveryDocumentTypes:
         if item is None:
             continue
         out.append(
-            capo_invoicing.types.einvoice_delivery_document_type.deserialize_aws_json_1_0(
+            capo_invoicing.types.einvoice_delivery_document_type._deserialize_aws_json_1_0(
                 item
             )
         )

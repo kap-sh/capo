@@ -19,7 +19,7 @@ class AgentAliasRoutingConfigurationListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentAliasRoutingConfigurationListItem) -> dict:
+def _serialize_json(value: AgentAliasRoutingConfigurationListItem) -> dict:
     out: dict = {}
     if "agent_version" in value:
         out["agentVersion"] = value["agent_version"]
@@ -28,7 +28,7 @@ def serialize_json(value: AgentAliasRoutingConfigurationListItem) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AgentAliasRoutingConfigurationListItem:
+def _deserialize_json(data: dict) -> AgentAliasRoutingConfigurationListItem:
     out: AgentAliasRoutingConfigurationListItem = {}  # type: ignore[typeddict-item]
     if data.get("agentVersion") is not None:
         out["agent_version"] = data["agentVersion"]

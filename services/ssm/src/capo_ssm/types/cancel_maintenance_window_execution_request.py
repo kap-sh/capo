@@ -16,7 +16,7 @@ class CancelMaintenanceWindowExecutionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CancelMaintenanceWindowExecutionRequest) -> dict:
+def _serialize_aws_json_1_1(value: CancelMaintenanceWindowExecutionRequest) -> dict:
     out: dict = {}
     out["WindowExecutionId"] = value["window_execution_id"]
     return out

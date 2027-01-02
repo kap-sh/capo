@@ -21,7 +21,7 @@ class UpdateApplianceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateApplianceOutput:
+def _deserialize_json(data: dict) -> UpdateApplianceOutput:
     out: UpdateApplianceOutput = {}  # type: ignore[typeddict-item]
     if data.get("ApplianceArn") is not None:
         out["appliance_arn"] = data["ApplianceArn"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> UpdateApplianceOutput:
         import capo_backup_external.types.appliance_operation_mode
 
         out["appliance_operation_mode"] = (
-            capo_backup_external.types.appliance_operation_mode.deserialize_json(
+            capo_backup_external.types.appliance_operation_mode._deserialize_json(
                 data["ApplianceOperationMode"]
             )
         )

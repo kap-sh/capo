@@ -26,14 +26,14 @@ class ListDocumentMetadataHistoryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDocumentMetadataHistoryRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListDocumentMetadataHistoryRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "document_version" in value:
         out["DocumentVersion"] = value["document_version"]
     import capo_ssm.types.document_metadata_enum
 
-    out["Metadata"] = capo_ssm.types.document_metadata_enum.serialize_aws_json_1_1(
+    out["Metadata"] = capo_ssm.types.document_metadata_enum._serialize_aws_json_1_1(
         value["metadata"]
     )
     if "next_token" in value:

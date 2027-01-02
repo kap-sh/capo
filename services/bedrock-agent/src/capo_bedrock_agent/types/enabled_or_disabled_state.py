@@ -9,9 +9,9 @@ EnabledOrDisabledState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnabledOrDisabledState) -> str:
+def _serialize_json(value: EnabledOrDisabledState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EnabledOrDisabledState:
+def _deserialize_json(data: str) -> EnabledOrDisabledState:
     return cast(EnabledOrDisabledState, data)

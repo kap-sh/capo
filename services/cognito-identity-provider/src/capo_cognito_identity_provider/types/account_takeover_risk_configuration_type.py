@@ -21,33 +21,33 @@ class AccountTakeoverRiskConfigurationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccountTakeoverRiskConfigurationType) -> dict:
+def _serialize_aws_json_1_1(value: AccountTakeoverRiskConfigurationType) -> dict:
     out: dict = {}
     if "notify_configuration" in value:
         import capo_cognito_identity_provider.types.notify_configuration_type
 
         out["NotifyConfiguration"] = (
-            capo_cognito_identity_provider.types.notify_configuration_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.notify_configuration_type._serialize_aws_json_1_1(
                 value["notify_configuration"]
             )
         )
     import capo_cognito_identity_provider.types.account_takeover_actions_type
 
     out["Actions"] = (
-        capo_cognito_identity_provider.types.account_takeover_actions_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.account_takeover_actions_type._serialize_aws_json_1_1(
             value["actions"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AccountTakeoverRiskConfigurationType:
+def _deserialize_aws_json_1_1(data: dict) -> AccountTakeoverRiskConfigurationType:
     out: AccountTakeoverRiskConfigurationType = {}  # type: ignore[typeddict-item]
     if data.get("NotifyConfiguration") is not None:
         import capo_cognito_identity_provider.types.notify_configuration_type
 
         out["notify_configuration"] = (
-            capo_cognito_identity_provider.types.notify_configuration_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.notify_configuration_type._deserialize_aws_json_1_1(
                 data["NotifyConfiguration"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> AccountTakeoverRiskConfigurationType
         import capo_cognito_identity_provider.types.account_takeover_actions_type
 
         out["actions"] = (
-            capo_cognito_identity_provider.types.account_takeover_actions_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.account_takeover_actions_type._deserialize_aws_json_1_1(
                 data["Actions"]
             )
         )

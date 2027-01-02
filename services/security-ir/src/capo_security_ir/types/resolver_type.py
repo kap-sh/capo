@@ -9,9 +9,9 @@ ResolverType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResolverType) -> str:
+def _serialize_json(value: ResolverType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ResolverType:
+def _deserialize_json(data: str) -> ResolverType:
     return cast(ResolverType, data)

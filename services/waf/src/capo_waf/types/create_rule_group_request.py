@@ -23,7 +23,7 @@ class CreateRuleGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateRuleGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateRuleGroupRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["MetricName"] = value["metric_name"]
@@ -31,5 +31,5 @@ def serialize_aws_json_1_1(value: CreateRuleGroupRequest) -> dict:
     if "tags" in value:
         import capo_waf.types.tag_list
 
-        out["Tags"] = capo_waf.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_waf.types.tag_list._serialize_aws_json_1_1(value["tags"])
     return out

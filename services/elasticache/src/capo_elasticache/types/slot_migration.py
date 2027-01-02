@@ -16,7 +16,7 @@ class SlotMigration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SlotMigration:
+def _deserialize_query(el: Element) -> SlotMigration:
     out: SlotMigration = {}  # type: ignore[typeddict-item]
     child_progress_percentage = el.find("ProgressPercentage")
     if child_progress_percentage is not None:

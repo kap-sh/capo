@@ -16,13 +16,13 @@ class CreateMembersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMembersRequest) -> dict:
+def _serialize_json(value: CreateMembersRequest) -> dict:
     out: dict = {}
     if "account_details" in value:
         import capo_securityhub.types.account_details_list
 
         out["AccountDetails"] = (
-            capo_securityhub.types.account_details_list.serialize_json(
+            capo_securityhub.types.account_details_list._serialize_json(
                 value["account_details"]
             )
         )

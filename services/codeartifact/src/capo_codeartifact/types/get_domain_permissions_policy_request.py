@@ -17,6 +17,6 @@ class GetDomainPermissionsPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDomainPermissionsPolicyRequest) -> dict:
+def _serialize_json(value: GetDomainPermissionsPolicyRequest) -> dict:
     out: dict = {}
     return out

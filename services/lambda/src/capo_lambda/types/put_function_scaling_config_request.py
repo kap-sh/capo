@@ -24,13 +24,13 @@ class PutFunctionScalingConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutFunctionScalingConfigRequest) -> dict:
+def _serialize_json(value: PutFunctionScalingConfigRequest) -> dict:
     out: dict = {}
     if "function_scaling_config" in value:
         import capo_lambda.types.function_scaling_config
 
         out["FunctionScalingConfig"] = (
-            capo_lambda.types.function_scaling_config.serialize_json(
+            capo_lambda.types.function_scaling_config._serialize_json(
                 value["function_scaling_config"]
             )
         )

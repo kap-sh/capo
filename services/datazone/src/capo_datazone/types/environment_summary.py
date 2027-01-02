@@ -60,7 +60,7 @@ class EnvironmentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnvironmentSummary:
+def _deserialize_json(data: dict) -> EnvironmentSummary:
     out: EnvironmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("projectId") is not None:
         out["project_id"] = data["projectId"]
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> EnvironmentSummary:
     if data.get("status") is not None:
         import capo_datazone.types.environment_status
 
-        out["status"] = capo_datazone.types.environment_status.deserialize_json(
+        out["status"] = capo_datazone.types.environment_status._deserialize_json(
             data["status"]
         )
     if data.get("environmentConfigurationId") is not None:
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> EnvironmentSummary:
     return out
 
 
-def redact_sensitive(value: EnvironmentSummary) -> dict[str, Any]:
+def _redact_sensitive(value: EnvironmentSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

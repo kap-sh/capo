@@ -16,21 +16,21 @@ class GetPlaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPlaceResponse:
+def _deserialize_json(data: dict) -> GetPlaceResponse:
     out: GetPlaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Place") is not None:
         import capo_location.types.place
 
-        out["place"] = capo_location.types.place.deserialize_json(data["Place"])
+        out["place"] = capo_location.types.place._deserialize_json(data["Place"])
     else:
         raise DeserializationError("GetPlaceResponse.place required")
     return out
 
 
-def redact_sensitive(value: GetPlaceResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetPlaceResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "place" in value:
         import capo_location.types.place
 
-        out["place"] = capo_location.types.place.redact_sensitive(value["place"])
+        out["place"] = capo_location.types.place._redact_sensitive(value["place"])
     return out

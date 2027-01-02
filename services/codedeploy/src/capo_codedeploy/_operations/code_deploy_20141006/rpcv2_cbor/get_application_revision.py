@@ -34,27 +34,27 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ApplicationDoesNotExistException":
-            raise capo_codedeploy.errors.application_does_not_exist_exception.ApplicationDoesNotExistException.from_cbor(
+            raise capo_codedeploy.errors.application_does_not_exist_exception.ApplicationDoesNotExistException._from_cbor(
                 data, message, response=response
             )
         case "ApplicationNameRequiredException":
-            raise capo_codedeploy.errors.application_name_required_exception.ApplicationNameRequiredException.from_cbor(
+            raise capo_codedeploy.errors.application_name_required_exception.ApplicationNameRequiredException._from_cbor(
                 data, message, response=response
             )
         case "InvalidApplicationNameException":
-            raise capo_codedeploy.errors.invalid_application_name_exception.InvalidApplicationNameException.from_cbor(
+            raise capo_codedeploy.errors.invalid_application_name_exception.InvalidApplicationNameException._from_cbor(
                 data, message, response=response
             )
         case "InvalidRevisionException":
-            raise capo_codedeploy.errors.invalid_revision_exception.InvalidRevisionException.from_cbor(
+            raise capo_codedeploy.errors.invalid_revision_exception.InvalidRevisionException._from_cbor(
                 data, message, response=response
             )
         case "RevisionDoesNotExistException":
-            raise capo_codedeploy.errors.revision_does_not_exist_exception.RevisionDoesNotExistException.from_cbor(
+            raise capo_codedeploy.errors.revision_does_not_exist_exception.RevisionDoesNotExistException._from_cbor(
                 data, message, response=response
             )
         case "RevisionRequiredException":
-            raise capo_codedeploy.errors.revision_required_exception.RevisionRequiredException.from_cbor(
+            raise capo_codedeploy.errors.revision_required_exception.RevisionRequiredException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -64,7 +64,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.get_application_revision_output.GetApplicationRevisionOutput:
-    out: capo_codedeploy.types.get_application_revision_output.GetApplicationRevisionOutput = capo_codedeploy.types.get_application_revision_output.deserialize_cbor(
+    out: capo_codedeploy.types.get_application_revision_output.GetApplicationRevisionOutput = capo_codedeploy.types.get_application_revision_output._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -73,7 +73,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.get_application_revision_output.GetApplicationRevisionOutput:
-    out: capo_codedeploy.types.get_application_revision_output.GetApplicationRevisionOutput = capo_codedeploy.types.get_application_revision_output.deserialize_cbor(
+    out: capo_codedeploy.types.get_application_revision_output.GetApplicationRevisionOutput = capo_codedeploy.types.get_application_revision_output._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -128,7 +128,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codedeploy.types.get_application_revision_input.serialize_cbor(input_)
+        capo_codedeploy.types.get_application_revision_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

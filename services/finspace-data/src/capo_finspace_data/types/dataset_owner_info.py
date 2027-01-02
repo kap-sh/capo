@@ -20,7 +20,7 @@ class DatasetOwnerInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatasetOwnerInfo) -> dict:
+def _serialize_json(value: DatasetOwnerInfo) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -31,7 +31,7 @@ def serialize_json(value: DatasetOwnerInfo) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DatasetOwnerInfo:
+def _deserialize_json(data: dict) -> DatasetOwnerInfo:
     out: DatasetOwnerInfo = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> DatasetOwnerInfo:
     return out
 
 
-def redact_sensitive(value: DatasetOwnerInfo) -> dict[str, Any]:
+def _redact_sensitive(value: DatasetOwnerInfo) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email" in value:
         out["email"] = "*** Sensitive Data Redacted ***"

@@ -11,7 +11,7 @@ ValidationExceptionErrorList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ValidationExceptionErrorList:
+def _deserialize_aws_json_1_0(data: list) -> ValidationExceptionErrorList:
     import capo_partnercentral_selling.types.validation_exception_error
 
     out: ValidationExceptionErrorList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> ValidationExceptionErrorList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_selling.types.validation_exception_error.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.validation_exception_error._deserialize_aws_json_1_0(
                 item
             )
         )

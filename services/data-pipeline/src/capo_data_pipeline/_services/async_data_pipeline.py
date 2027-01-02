@@ -173,7 +173,7 @@ class AsyncDataPipelineClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncDataPipelineClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -252,7 +252,7 @@ class AsyncDataPipelineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ActivatePipeline")
         )
         input_: capo_data_pipeline.types.activate_pipeline_input.ActivatePipelineInput = {
@@ -307,7 +307,7 @@ class AsyncDataPipelineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddTags")
         )
         input_: capo_data_pipeline.types.add_tags_input.AddTagsInput = {
@@ -361,7 +361,7 @@ class AsyncDataPipelineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePipeline")
         )
         input_: capo_data_pipeline.types.create_pipeline_input.CreatePipelineInput = {
@@ -419,7 +419,7 @@ class AsyncDataPipelineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeactivatePipeline")
         )
         input_: capo_data_pipeline.types.deactivate_pipeline_input.DeactivatePipelineInput = {
@@ -467,7 +467,7 @@ class AsyncDataPipelineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePipeline")
         )
         input_: capo_data_pipeline.types.delete_pipeline_input.DeletePipelineInput = {
@@ -524,7 +524,7 @@ class AsyncDataPipelineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeObjects")
         )
         input_: capo_data_pipeline.types.describe_objects_input.DescribeObjectsInput = {
@@ -606,7 +606,7 @@ class AsyncDataPipelineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePipelines")
         )
         input_: capo_data_pipeline.types.describe_pipelines_input.DescribePipelinesInput = {
@@ -660,7 +660,7 @@ class AsyncDataPipelineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EvaluateExpression")
         )
         input_: capo_data_pipeline.types.evaluate_expression_input.EvaluateExpressionInput = {
@@ -713,7 +713,7 @@ class AsyncDataPipelineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPipelineDefinition")
         )
         input_: capo_data_pipeline.types.get_pipeline_definition_input.GetPipelineDefinitionInput = {
@@ -762,7 +762,7 @@ class AsyncDataPipelineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPipelines")
         )
         input_: capo_data_pipeline.types.list_pipelines_input.ListPipelinesInput = {}
@@ -836,7 +836,7 @@ class AsyncDataPipelineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PollForTask")
         )
         input_: capo_data_pipeline.types.poll_for_task_input.PollForTaskInput = {
@@ -899,7 +899,7 @@ class AsyncDataPipelineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutPipelineDefinition")
         )
         input_: capo_data_pipeline.types.put_pipeline_definition_input.PutPipelineDefinitionInput = {
@@ -961,7 +961,7 @@ class AsyncDataPipelineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("QueryObjects")
         )
         input_: capo_data_pipeline.types.query_objects_input.QueryObjectsInput = {
@@ -1047,7 +1047,7 @@ class AsyncDataPipelineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveTags")
         )
         input_: capo_data_pipeline.types.remove_tags_input.RemoveTagsInput = {
@@ -1102,7 +1102,7 @@ class AsyncDataPipelineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReportTaskProgress")
         )
         input_: capo_data_pipeline.types.report_task_progress_input.ReportTaskProgressInput = {
@@ -1155,7 +1155,7 @@ class AsyncDataPipelineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReportTaskRunnerHeartbeat")
         )
         input_: capo_data_pipeline.types.report_task_runner_heartbeat_input.ReportTaskRunnerHeartbeatInput = {
@@ -1210,7 +1210,7 @@ class AsyncDataPipelineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetStatus")
         )
         input_: capo_data_pipeline.types.set_status_input.SetStatusInput = {
@@ -1272,7 +1272,7 @@ class AsyncDataPipelineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetTaskStatus")
         )
         input_: capo_data_pipeline.types.set_task_status_input.SetTaskStatusInput = {
@@ -1338,7 +1338,7 @@ class AsyncDataPipelineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ValidatePipelineDefinition")
         )
         input_: capo_data_pipeline.types.validate_pipeline_definition_input.ValidatePipelineDefinitionInput = {

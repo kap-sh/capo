@@ -9,9 +9,9 @@ EntitlementStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntitlementStatus) -> str:
+def _serialize_json(value: EntitlementStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EntitlementStatus:
+def _deserialize_json(data: str) -> EntitlementStatus:
     return cast(EntitlementStatus, data)

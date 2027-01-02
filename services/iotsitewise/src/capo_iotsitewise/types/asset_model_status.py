@@ -17,12 +17,12 @@ class AssetModelStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssetModelStatus:
+def _deserialize_json(data: dict) -> AssetModelStatus:
     out: AssetModelStatus = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:
         import capo_iotsitewise.types.asset_model_state
 
-        out["state"] = capo_iotsitewise.types.asset_model_state.deserialize_json(
+        out["state"] = capo_iotsitewise.types.asset_model_state._deserialize_json(
             data["state"]
         )
     else:
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> AssetModelStatus:
     if data.get("error") is not None:
         import capo_iotsitewise.types.error_details
 
-        out["error"] = capo_iotsitewise.types.error_details.deserialize_json(
+        out["error"] = capo_iotsitewise.types.error_details._deserialize_json(
             data["error"]
         )
     return out

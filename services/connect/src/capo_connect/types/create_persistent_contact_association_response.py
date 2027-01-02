@@ -14,7 +14,7 @@ class CreatePersistentContactAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreatePersistentContactAssociationResponse:
+def _deserialize_json(data: dict) -> CreatePersistentContactAssociationResponse:
     out: CreatePersistentContactAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContinuedFromContactId") is not None:
         out["continued_from_contact_id"] = data["ContinuedFromContactId"]

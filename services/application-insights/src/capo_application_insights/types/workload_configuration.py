@@ -24,14 +24,14 @@ class WorkloadConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkloadConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: WorkloadConfiguration) -> dict:
     out: dict = {}
     if "workload_name" in value:
         out["WorkloadName"] = value["workload_name"]
     if "tier" in value:
         import capo_application_insights.types.tier
 
-        out["Tier"] = capo_application_insights.types.tier.serialize_aws_json_1_1(
+        out["Tier"] = capo_application_insights.types.tier._serialize_aws_json_1_1(
             value["tier"]
         )
     if "configuration" in value:
@@ -39,14 +39,14 @@ def serialize_aws_json_1_1(value: WorkloadConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> WorkloadConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> WorkloadConfiguration:
     out: WorkloadConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadName") is not None:
         out["workload_name"] = data["WorkloadName"]
     if data.get("Tier") is not None:
         import capo_application_insights.types.tier
 
-        out["tier"] = capo_application_insights.types.tier.deserialize_aws_json_1_1(
+        out["tier"] = capo_application_insights.types.tier._deserialize_aws_json_1_1(
             data["Tier"]
         )
     if data.get("Configuration") is not None:
@@ -55,27 +55,29 @@ def deserialize_aws_json_1_1(data: dict) -> WorkloadConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WorkloadConfiguration) -> dict:
+def _serialize_cbor(value: WorkloadConfiguration) -> dict:
     out: dict = {}
     if "workload_name" in value:
         out["WorkloadName"] = value["workload_name"]
     if "tier" in value:
         import capo_application_insights.types.tier
 
-        out["Tier"] = capo_application_insights.types.tier.serialize_cbor(value["tier"])
+        out["Tier"] = capo_application_insights.types.tier._serialize_cbor(
+            value["tier"]
+        )
     if "configuration" in value:
         out["Configuration"] = value["configuration"]
     return out
 
 
-def deserialize_cbor(data: dict) -> WorkloadConfiguration:
+def _deserialize_cbor(data: dict) -> WorkloadConfiguration:
     out: WorkloadConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadName") is not None:
         out["workload_name"] = data["WorkloadName"]
     if data.get("Tier") is not None:
         import capo_application_insights.types.tier
 
-        out["tier"] = capo_application_insights.types.tier.deserialize_cbor(
+        out["tier"] = capo_application_insights.types.tier._deserialize_cbor(
             data["Tier"]
         )
     if data.get("Configuration") is not None:

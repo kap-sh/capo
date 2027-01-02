@@ -18,14 +18,14 @@ class RDSDatabase(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RDSDatabase) -> dict:
+def _serialize_aws_json_1_1(value: RDSDatabase) -> dict:
     out: dict = {}
     out["InstanceIdentifier"] = value["instance_identifier"]
     out["DatabaseName"] = value["database_name"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RDSDatabase:
+def _deserialize_aws_json_1_1(data: dict) -> RDSDatabase:
     out: RDSDatabase = {}  # type: ignore[typeddict-item]
     if data.get("InstanceIdentifier") is not None:
         out["instance_identifier"] = data["InstanceIdentifier"]

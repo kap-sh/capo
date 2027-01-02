@@ -11,21 +11,21 @@ BatchPutGeofenceRequestEntryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutGeofenceRequestEntryList) -> list:
+def _serialize_json(value: BatchPutGeofenceRequestEntryList) -> list:
     import capo_location.types.batch_put_geofence_request_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_location.types.batch_put_geofence_request_entry.serialize_json(item)
+            capo_location.types.batch_put_geofence_request_entry._serialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: BatchPutGeofenceRequestEntryList) -> list[Any]:
+def _redact_sensitive(value: BatchPutGeofenceRequestEntryList) -> list[Any]:
     import capo_location.types.batch_put_geofence_request_entry
 
     return [
-        capo_location.types.batch_put_geofence_request_entry.redact_sensitive(item)
+        capo_location.types.batch_put_geofence_request_entry._redact_sensitive(item)
         for item in value
     ]

@@ -94,7 +94,7 @@ class GetBatchEvaluationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBatchEvaluationResponse:
+def _deserialize_json(data: dict) -> GetBatchEvaluationResponse:
     out: GetBatchEvaluationResponse = {}  # type: ignore[typeddict-item]
     if data.get("batchEvaluationId") is not None:
         out["batch_evaluation_id"] = data["batchEvaluationId"]
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> GetBatchEvaluationResponse:
         import capo_bedrock_agentcore.types.batch_evaluation_status
 
         out["status"] = (
-            capo_bedrock_agentcore.types.batch_evaluation_status.deserialize_json(
+            capo_bedrock_agentcore.types.batch_evaluation_status._deserialize_json(
                 data["status"]
             )
         )
@@ -137,21 +137,21 @@ def deserialize_json(data: dict) -> GetBatchEvaluationResponse:
         import capo_bedrock_agentcore.types.evaluator_list
 
         out["evaluators"] = (
-            capo_bedrock_agentcore.types.evaluator_list.deserialize_json(
+            capo_bedrock_agentcore.types.evaluator_list._deserialize_json(
                 data["evaluators"]
             )
         )
     if data.get("insights") is not None:
         import capo_bedrock_agentcore.types.insight_list
 
-        out["insights"] = capo_bedrock_agentcore.types.insight_list.deserialize_json(
+        out["insights"] = capo_bedrock_agentcore.types.insight_list._deserialize_json(
             data["insights"]
         )
     if data.get("dataSourceConfig") is not None:
         import capo_bedrock_agentcore.types.data_source_config
 
         out["data_source_config"] = (
-            capo_bedrock_agentcore.types.data_source_config.deserialize_json(
+            capo_bedrock_agentcore.types.data_source_config._deserialize_json(
                 data["dataSourceConfig"]
             )
         )
@@ -159,7 +159,7 @@ def deserialize_json(data: dict) -> GetBatchEvaluationResponse:
         import capo_bedrock_agentcore.types.output_config
 
         out["output_config"] = (
-            capo_bedrock_agentcore.types.output_config.deserialize_json(
+            capo_bedrock_agentcore.types.output_config._deserialize_json(
                 data["outputConfig"]
             )
         )
@@ -167,7 +167,7 @@ def deserialize_json(data: dict) -> GetBatchEvaluationResponse:
         import capo_bedrock_agentcore.types.evaluation_job_results
 
         out["evaluation_results"] = (
-            capo_bedrock_agentcore.types.evaluation_job_results.deserialize_json(
+            capo_bedrock_agentcore.types.evaluation_job_results._deserialize_json(
                 data["evaluationResults"]
             )
         )
@@ -175,7 +175,7 @@ def deserialize_json(data: dict) -> GetBatchEvaluationResponse:
         import capo_bedrock_agentcore.types.insight_result_list
 
         out["insight_results"] = (
-            capo_bedrock_agentcore.types.insight_result_list.deserialize_json(
+            capo_bedrock_agentcore.types.insight_result_list._deserialize_json(
                 data["insightResults"]
             )
         )
@@ -183,7 +183,7 @@ def deserialize_json(data: dict) -> GetBatchEvaluationResponse:
         import capo_bedrock_agentcore.types.failure_analysis_result_content
 
         out["failure_analysis_result"] = (
-            capo_bedrock_agentcore.types.failure_analysis_result_content.deserialize_json(
+            capo_bedrock_agentcore.types.failure_analysis_result_content._deserialize_json(
                 data["failureAnalysisResult"]
             )
         )
@@ -191,7 +191,7 @@ def deserialize_json(data: dict) -> GetBatchEvaluationResponse:
         import capo_bedrock_agentcore.types.user_intent_clustering_result_content
 
         out["user_intent_result"] = (
-            capo_bedrock_agentcore.types.user_intent_clustering_result_content.deserialize_json(
+            capo_bedrock_agentcore.types.user_intent_clustering_result_content._deserialize_json(
                 data["userIntentResult"]
             )
         )
@@ -199,7 +199,7 @@ def deserialize_json(data: dict) -> GetBatchEvaluationResponse:
         import capo_bedrock_agentcore.types.execution_summary_clustering_result_content
 
         out["execution_summary_result"] = (
-            capo_bedrock_agentcore.types.execution_summary_clustering_result_content.deserialize_json(
+            capo_bedrock_agentcore.types.execution_summary_clustering_result_content._deserialize_json(
                 data["executionSummaryResult"]
             )
         )
@@ -207,7 +207,7 @@ def deserialize_json(data: dict) -> GetBatchEvaluationResponse:
         import capo_bedrock_agentcore.types.error_details_list
 
         out["error_details"] = (
-            capo_bedrock_agentcore.types.error_details_list.deserialize_json(
+            capo_bedrock_agentcore.types.error_details_list._deserialize_json(
                 data["errorDetails"]
             )
         )
@@ -225,20 +225,20 @@ def deserialize_json(data: dict) -> GetBatchEvaluationResponse:
         import capo_bedrock_agentcore.types.dataset_execution_details
 
         out["dataset_execution_details"] = (
-            capo_bedrock_agentcore.types.dataset_execution_details.deserialize_json(
+            capo_bedrock_agentcore.types.dataset_execution_details._deserialize_json(
                 data["datasetExecutionDetails"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetBatchEvaluationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetBatchEvaluationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "insight_results" in value:
         import capo_bedrock_agentcore.types.insight_result_list
 
         out["insight_results"] = (
-            capo_bedrock_agentcore.types.insight_result_list.redact_sensitive(
+            capo_bedrock_agentcore.types.insight_result_list._redact_sensitive(
                 value["insight_results"]
             )
         )

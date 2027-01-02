@@ -16,13 +16,13 @@ class ListChatsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListChatsResponse:
+def _deserialize_json(data: dict) -> ListChatsResponse:
     out: ListChatsResponse = {}  # type: ignore[typeddict-item]
     if data.get("executions") is not None:
         import capo_devops_agent.types.chat_execution_list
 
         out["executions"] = (
-            capo_devops_agent.types.chat_execution_list.deserialize_json(
+            capo_devops_agent.types.chat_execution_list._deserialize_json(
                 data["executions"]
             )
         )

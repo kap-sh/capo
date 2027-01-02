@@ -25,13 +25,13 @@ class PreferredResource(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PreferredResource) -> dict:
+def _serialize_aws_json_1_0(value: PreferredResource) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_compute_optimizer.types.preferred_resource_name
 
         out["name"] = (
-            capo_compute_optimizer.types.preferred_resource_name.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.preferred_resource_name._serialize_aws_json_1_0(
                 value["name"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: PreferredResource) -> dict:
         import capo_compute_optimizer.types.preferred_resource_values
 
         out["includeList"] = (
-            capo_compute_optimizer.types.preferred_resource_values.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.preferred_resource_values._serialize_aws_json_1_0(
                 value["include_list"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: PreferredResource) -> dict:
         import capo_compute_optimizer.types.preferred_resource_values
 
         out["excludeList"] = (
-            capo_compute_optimizer.types.preferred_resource_values.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.preferred_resource_values._serialize_aws_json_1_0(
                 value["exclude_list"]
             )
         )
@@ -55,13 +55,13 @@ def serialize_aws_json_1_0(value: PreferredResource) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PreferredResource) -> dict:
+def _serialize_cbor(value: PreferredResource) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_compute_optimizer.types.preferred_resource_name
 
         out["name"] = (
-            capo_compute_optimizer.types.preferred_resource_name.serialize_cbor(
+            capo_compute_optimizer.types.preferred_resource_name._serialize_cbor(
                 value["name"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_cbor(value: PreferredResource) -> dict:
         import capo_compute_optimizer.types.preferred_resource_values
 
         out["includeList"] = (
-            capo_compute_optimizer.types.preferred_resource_values.serialize_cbor(
+            capo_compute_optimizer.types.preferred_resource_values._serialize_cbor(
                 value["include_list"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_cbor(value: PreferredResource) -> dict:
         import capo_compute_optimizer.types.preferred_resource_values
 
         out["excludeList"] = (
-            capo_compute_optimizer.types.preferred_resource_values.serialize_cbor(
+            capo_compute_optimizer.types.preferred_resource_values._serialize_cbor(
                 value["exclude_list"]
             )
         )

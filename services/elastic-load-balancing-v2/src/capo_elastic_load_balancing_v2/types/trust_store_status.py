@@ -11,9 +11,9 @@ TrustStoreStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> TrustStoreStatus:
+def _from_query_text(text: str) -> TrustStoreStatus:
     return cast(TrustStoreStatus, text)
 
 
-def deserialize_query(el: Element) -> TrustStoreStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> TrustStoreStatus:
+    return _from_query_text(el.text or "")

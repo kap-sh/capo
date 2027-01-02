@@ -16,14 +16,14 @@ class SnowflakeRetryOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnowflakeRetryOptions) -> dict:
+def _serialize_aws_json_1_1(value: SnowflakeRetryOptions) -> dict:
     out: dict = {}
     if "duration_in_seconds" in value:
         out["DurationInSeconds"] = value["duration_in_seconds"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SnowflakeRetryOptions:
+def _deserialize_aws_json_1_1(data: dict) -> SnowflakeRetryOptions:
     out: SnowflakeRetryOptions = {}  # type: ignore[typeddict-item]
     if data.get("DurationInSeconds") is not None:
         out["duration_in_seconds"] = data["DurationInSeconds"]

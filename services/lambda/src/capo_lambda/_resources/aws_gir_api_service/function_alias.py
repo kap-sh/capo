@@ -91,7 +91,7 @@ class FunctionAlias:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAlias")
         )
         input_: capo_lambda.types.create_alias_request.CreateAliasRequest = {
@@ -153,7 +153,7 @@ class FunctionAlias:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAlias")
         )
         input_: capo_lambda.types.get_alias_request.GetAliasRequest = {
@@ -224,7 +224,7 @@ class FunctionAlias:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAlias")
         )
         input_: capo_lambda.types.update_alias_request.UpdateAliasRequest = {
@@ -288,7 +288,7 @@ class FunctionAlias:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAlias")
         )
         input_: capo_lambda.types.delete_alias_request.DeleteAliasRequest = {
@@ -351,7 +351,7 @@ class FunctionAlias:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAliases")
         )
         input_: capo_lambda.types.list_aliases_request.ListAliasesRequest = {
@@ -429,7 +429,7 @@ class AsyncFunctionAlias:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAlias")
         )
         input_: capo_lambda.types.create_alias_request.CreateAliasRequest = {
@@ -492,7 +492,7 @@ class AsyncFunctionAlias:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAlias")
         )
         input_: capo_lambda.types.get_alias_request.GetAliasRequest = {
@@ -564,7 +564,7 @@ class AsyncFunctionAlias:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAlias")
         )
         input_: capo_lambda.types.update_alias_request.UpdateAliasRequest = {
@@ -629,7 +629,7 @@ class AsyncFunctionAlias:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAlias")
         )
         input_: capo_lambda.types.delete_alias_request.DeleteAliasRequest = {
@@ -693,7 +693,7 @@ class AsyncFunctionAlias:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAliases")
         )
         input_: capo_lambda.types.list_aliases_request.ListAliasesRequest = {

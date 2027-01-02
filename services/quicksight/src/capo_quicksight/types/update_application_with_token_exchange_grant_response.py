@@ -17,7 +17,7 @@ class UpdateApplicationWithTokenExchangeGrantResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateApplicationWithTokenExchangeGrantResponse:
+def _deserialize_json(data: dict) -> UpdateApplicationWithTokenExchangeGrantResponse:
     out: UpdateApplicationWithTokenExchangeGrantResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:
         out["request_id"] = data["RequestId"]

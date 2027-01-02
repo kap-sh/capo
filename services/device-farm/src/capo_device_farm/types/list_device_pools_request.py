@@ -20,13 +20,13 @@ class ListDevicePoolsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDevicePoolsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListDevicePoolsRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "type" in value:
         import capo_device_farm.types.device_pool_type
 
-        out["type"] = capo_device_farm.types.device_pool_type.serialize_aws_json_1_1(
+        out["type"] = capo_device_farm.types.device_pool_type._serialize_aws_json_1_1(
             value["type"]
         )
     if "next_token" in value:

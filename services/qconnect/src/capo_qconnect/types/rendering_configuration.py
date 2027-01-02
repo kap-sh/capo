@@ -14,14 +14,14 @@ class RenderingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RenderingConfiguration) -> dict:
+def _serialize_json(value: RenderingConfiguration) -> dict:
     out: dict = {}
     if "template_uri" in value:
         out["templateUri"] = value["template_uri"]
     return out
 
 
-def deserialize_json(data: dict) -> RenderingConfiguration:
+def _deserialize_json(data: dict) -> RenderingConfiguration:
     out: RenderingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("templateUri") is not None:
         out["template_uri"] = data["templateUri"]

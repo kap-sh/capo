@@ -84,7 +84,7 @@ class ReservationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateReservation")
         )
         input_: capo_redshift_serverless.types.create_reservation_request.CreateReservationRequest = {
@@ -138,7 +138,7 @@ class ReservationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetReservation")
         )
         input_: capo_redshift_serverless.types.get_reservation_request.GetReservationRequest = {
@@ -186,7 +186,7 @@ class ReservationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetReservationOffering")
         )
         input_: capo_redshift_serverless.types.get_reservation_offering_request.GetReservationOfferingRequest = {
@@ -237,7 +237,7 @@ class ReservationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListReservationOfferings")
         )
         input_: capo_redshift_serverless.types.list_reservation_offerings_request.ListReservationOfferingsRequest = {}
@@ -290,7 +290,7 @@ class ReservationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListReservations")
         )
         input_: capo_redshift_serverless.types.list_reservations_request.ListReservationsRequest = {}
@@ -353,7 +353,7 @@ class AsyncReservationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateReservation")
         )
         input_: capo_redshift_serverless.types.create_reservation_request.CreateReservationRequest = {
@@ -408,7 +408,7 @@ class AsyncReservationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetReservation")
         )
         input_: capo_redshift_serverless.types.get_reservation_request.GetReservationRequest = {
@@ -457,7 +457,7 @@ class AsyncReservationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetReservationOffering")
         )
         input_: capo_redshift_serverless.types.get_reservation_offering_request.GetReservationOfferingRequest = {
@@ -509,7 +509,7 @@ class AsyncReservationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListReservationOfferings")
         )
         input_: capo_redshift_serverless.types.list_reservation_offerings_request.ListReservationOfferingsRequest = {}
@@ -563,7 +563,7 @@ class AsyncReservationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListReservations")
         )
         input_: capo_redshift_serverless.types.list_reservations_request.ListReservationsRequest = {}

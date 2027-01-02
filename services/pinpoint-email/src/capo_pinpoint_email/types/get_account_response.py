@@ -26,12 +26,12 @@ class GetAccountResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAccountResponse:
+def _deserialize_json(data: dict) -> GetAccountResponse:
     out: GetAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("SendQuota") is not None:
         import capo_pinpoint_email.types.send_quota
 
-        out["send_quota"] = capo_pinpoint_email.types.send_quota.deserialize_json(
+        out["send_quota"] = capo_pinpoint_email.types.send_quota._deserialize_json(
             data["SendQuota"]
         )
     if data.get("SendingEnabled") is not None:

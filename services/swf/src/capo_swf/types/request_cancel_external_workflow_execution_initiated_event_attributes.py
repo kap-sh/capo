@@ -25,7 +25,7 @@ class RequestCancelExternalWorkflowExecutionInitiatedEventAttributes(
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> RequestCancelExternalWorkflowExecutionInitiatedEventAttributes:
     out: RequestCancelExternalWorkflowExecutionInitiatedEventAttributes = {}  # type: ignore[typeddict-item]

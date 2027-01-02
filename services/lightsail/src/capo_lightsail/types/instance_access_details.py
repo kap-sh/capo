@@ -46,14 +46,14 @@ class InstanceAccessDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceAccessDetails:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceAccessDetails:
     out: InstanceAccessDetails = {}  # type: ignore[typeddict-item]
     if data.get("certKey") is not None:
         out["cert_key"] = data["certKey"]
     if data.get("expiresAt") is not None:
         import capo_lightsail.types.iso_date
 
-        out["expires_at"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["expires_at"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["expiresAt"]
         )
     if data.get("ipAddress") is not None:
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceAccessDetails:
         import capo_lightsail.types.ipv6_address_list
 
         out["ipv6_addresses"] = (
-            capo_lightsail.types.ipv6_address_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.ipv6_address_list._deserialize_aws_json_1_1(
                 data["ipv6Addresses"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceAccessDetails:
         import capo_lightsail.types.password_data
 
         out["password_data"] = (
-            capo_lightsail.types.password_data.deserialize_aws_json_1_1(
+            capo_lightsail.types.password_data._deserialize_aws_json_1_1(
                 data["passwordData"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceAccessDetails:
         import capo_lightsail.types.instance_access_protocol
 
         out["protocol"] = (
-            capo_lightsail.types.instance_access_protocol.deserialize_aws_json_1_1(
+            capo_lightsail.types.instance_access_protocol._deserialize_aws_json_1_1(
                 data["protocol"]
             )
         )
@@ -93,20 +93,22 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceAccessDetails:
     if data.get("hostKeys") is not None:
         import capo_lightsail.types.host_keys_list
 
-        out["host_keys"] = capo_lightsail.types.host_keys_list.deserialize_aws_json_1_1(
-            data["hostKeys"]
+        out["host_keys"] = (
+            capo_lightsail.types.host_keys_list._deserialize_aws_json_1_1(
+                data["hostKeys"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: InstanceAccessDetails) -> dict[str, Any]:
+def _redact_sensitive(value: InstanceAccessDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"
     if "password_data" in value:
         import capo_lightsail.types.password_data
 
-        out["password_data"] = capo_lightsail.types.password_data.redact_sensitive(
+        out["password_data"] = capo_lightsail.types.password_data._redact_sensitive(
             value["password_data"]
         )
     if "private_key" in value:

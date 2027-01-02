@@ -16,7 +16,7 @@ class PrivateCaOcspConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PrivateCaOcspConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: PrivateCaOcspConfiguration) -> dict:
     out: dict = {}
     out["Enabled"] = value["enabled"]
     if "ocsp_custom_cname" in value:

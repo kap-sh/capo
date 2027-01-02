@@ -11,7 +11,7 @@ MatchmakingTicketList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> MatchmakingTicketList:
+def _deserialize_aws_json_1_1(data: list) -> MatchmakingTicketList:
     import capo_gamelift.types.matchmaking_ticket
 
     out: MatchmakingTicketList = []
@@ -19,26 +19,26 @@ def deserialize_aws_json_1_1(data: list) -> MatchmakingTicketList:
         if item is None:
             continue
         out.append(
-            capo_gamelift.types.matchmaking_ticket.deserialize_aws_json_1_1(item)
+            capo_gamelift.types.matchmaking_ticket._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> MatchmakingTicketList:
+def _deserialize_cbor(data: list) -> MatchmakingTicketList:
     import capo_gamelift.types.matchmaking_ticket
 
     out: MatchmakingTicketList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_gamelift.types.matchmaking_ticket.deserialize_cbor(item))
+        out.append(capo_gamelift.types.matchmaking_ticket._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: MatchmakingTicketList) -> list[Any]:
+def _redact_sensitive(value: MatchmakingTicketList) -> list[Any]:
     import capo_gamelift.types.matchmaking_ticket
 
     return [
-        capo_gamelift.types.matchmaking_ticket.redact_sensitive(item) for item in value
+        capo_gamelift.types.matchmaking_ticket._redact_sensitive(item) for item in value
     ]

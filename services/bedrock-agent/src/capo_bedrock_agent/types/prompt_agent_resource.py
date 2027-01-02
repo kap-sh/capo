@@ -14,13 +14,13 @@ class PromptAgentResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptAgentResource) -> dict:
+def _serialize_json(value: PromptAgentResource) -> dict:
     out: dict = {}
     out["agentIdentifier"] = value["agent_identifier"]
     return out
 
 
-def deserialize_json(data: dict) -> PromptAgentResource:
+def _deserialize_json(data: dict) -> PromptAgentResource:
     out: PromptAgentResource = {}  # type: ignore[typeddict-item]
     if data.get("agentIdentifier") is not None:
         out["agent_identifier"] = data["agentIdentifier"]

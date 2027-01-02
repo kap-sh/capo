@@ -26,36 +26,36 @@ class KeyNameConstraint(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: KeyNameConstraint, parent: Element, tag: str) -> None:
+def _serialize_xml(value: KeyNameConstraint, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "match_any_prefix" in value:
         import capo_s3_control.types.non_empty_max_length1024_string_list
 
-        capo_s3_control.types.non_empty_max_length1024_string_list.serialize_xml(
+        capo_s3_control.types.non_empty_max_length1024_string_list._serialize_xml(
             value["match_any_prefix"], el, "MatchAnyPrefix"
         )
     if "match_any_suffix" in value:
         import capo_s3_control.types.non_empty_max_length1024_string_list
 
-        capo_s3_control.types.non_empty_max_length1024_string_list.serialize_xml(
+        capo_s3_control.types.non_empty_max_length1024_string_list._serialize_xml(
             value["match_any_suffix"], el, "MatchAnySuffix"
         )
     if "match_any_substring" in value:
         import capo_s3_control.types.non_empty_max_length1024_string_list
 
-        capo_s3_control.types.non_empty_max_length1024_string_list.serialize_xml(
+        capo_s3_control.types.non_empty_max_length1024_string_list._serialize_xml(
             value["match_any_substring"], el, "MatchAnySubstring"
         )
 
 
-def deserialize_xml(el: Element) -> KeyNameConstraint:
+def _deserialize_xml(el: Element) -> KeyNameConstraint:
     out: KeyNameConstraint = {}  # type: ignore[typeddict-item]
     child_match_any_prefix = el.find("MatchAnyPrefix")
     if child_match_any_prefix is not None:
         import capo_s3_control.types.non_empty_max_length1024_string_list
 
         out["match_any_prefix"] = (
-            capo_s3_control.types.non_empty_max_length1024_string_list.deserialize_xml(
+            capo_s3_control.types.non_empty_max_length1024_string_list._deserialize_xml(
                 child_match_any_prefix
             )
         )
@@ -64,7 +64,7 @@ def deserialize_xml(el: Element) -> KeyNameConstraint:
         import capo_s3_control.types.non_empty_max_length1024_string_list
 
         out["match_any_suffix"] = (
-            capo_s3_control.types.non_empty_max_length1024_string_list.deserialize_xml(
+            capo_s3_control.types.non_empty_max_length1024_string_list._deserialize_xml(
                 child_match_any_suffix
             )
         )
@@ -73,7 +73,7 @@ def deserialize_xml(el: Element) -> KeyNameConstraint:
         import capo_s3_control.types.non_empty_max_length1024_string_list
 
         out["match_any_substring"] = (
-            capo_s3_control.types.non_empty_max_length1024_string_list.deserialize_xml(
+            capo_s3_control.types.non_empty_max_length1024_string_list._deserialize_xml(
                 child_match_any_substring
             )
         )

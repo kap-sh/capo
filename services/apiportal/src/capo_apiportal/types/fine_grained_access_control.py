@@ -9,9 +9,9 @@ FineGrainedAccessControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FineGrainedAccessControl) -> str:
+def _serialize_json(value: FineGrainedAccessControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FineGrainedAccessControl:
+def _deserialize_json(data: str) -> FineGrainedAccessControl:
     return cast(FineGrainedAccessControl, data)

@@ -11,5 +11,5 @@ CloudSubnetIdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CloudSubnetIdList:
+def _deserialize_json(data: list) -> CloudSubnetIdList:
     return [item for item in data if item is not None]

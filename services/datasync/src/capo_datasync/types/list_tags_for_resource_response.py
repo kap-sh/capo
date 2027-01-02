@@ -17,12 +17,12 @@ class ListTagsForResourceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListTagsForResourceResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListTagsForResourceResponse:
     out: ListTagsForResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:
         import capo_datasync.types.output_tag_list
 
-        out["tags"] = capo_datasync.types.output_tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_datasync.types.output_tag_list._deserialize_aws_json_1_1(
             data["Tags"]
         )
     if data.get("NextToken") is not None:
@@ -31,12 +31,14 @@ def deserialize_aws_json_1_1(data: dict) -> ListTagsForResourceResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListTagsForResourceResponse:
+def _deserialize_cbor(data: dict) -> ListTagsForResourceResponse:
     out: ListTagsForResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:
         import capo_datasync.types.output_tag_list
 
-        out["tags"] = capo_datasync.types.output_tag_list.deserialize_cbor(data["Tags"])
+        out["tags"] = capo_datasync.types.output_tag_list._deserialize_cbor(
+            data["Tags"]
+        )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     return out

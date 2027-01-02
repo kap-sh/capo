@@ -359,7 +359,7 @@ class ComprehendClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[ComprehendClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -448,11 +448,11 @@ class ComprehendClient:
         ) -> dict[str, Any]:
             import capo_comprehend.types.batch_detect_dominant_language_request
 
-            return capo_comprehend.types.batch_detect_dominant_language_request.redact_sensitive(
+            return capo_comprehend.types.batch_detect_dominant_language_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchDetectDominantLanguage", redact_input=_redact_input),
         )
@@ -520,11 +520,13 @@ class ComprehendClient:
         ) -> dict[str, Any]:
             import capo_comprehend.types.batch_detect_entities_request
 
-            return capo_comprehend.types.batch_detect_entities_request.redact_sensitive(
-                input_
+            return (
+                capo_comprehend.types.batch_detect_entities_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchDetectEntities", redact_input=_redact_input),
         )
@@ -593,13 +595,11 @@ class ComprehendClient:
         ) -> dict[str, Any]:
             import capo_comprehend.types.batch_detect_key_phrases_request
 
-            return (
-                capo_comprehend.types.batch_detect_key_phrases_request.redact_sensitive(
-                    input_
-                )
+            return capo_comprehend.types.batch_detect_key_phrases_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchDetectKeyPhrases", redact_input=_redact_input),
         )
@@ -669,12 +669,12 @@ class ComprehendClient:
             import capo_comprehend.types.batch_detect_sentiment_request
 
             return (
-                capo_comprehend.types.batch_detect_sentiment_request.redact_sensitive(
+                capo_comprehend.types.batch_detect_sentiment_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchDetectSentiment", redact_input=_redact_input),
         )
@@ -743,11 +743,11 @@ class ComprehendClient:
         ) -> dict[str, Any]:
             import capo_comprehend.types.batch_detect_syntax_request
 
-            return capo_comprehend.types.batch_detect_syntax_request.redact_sensitive(
+            return capo_comprehend.types.batch_detect_syntax_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchDetectSyntax", redact_input=_redact_input),
         )
@@ -816,11 +816,11 @@ class ComprehendClient:
         ) -> dict[str, Any]:
             import capo_comprehend.types.batch_detect_targeted_sentiment_request
 
-            return capo_comprehend.types.batch_detect_targeted_sentiment_request.redact_sensitive(
+            return capo_comprehend.types.batch_detect_targeted_sentiment_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchDetectTargetedSentiment", redact_input=_redact_input
@@ -900,11 +900,11 @@ class ComprehendClient:
         ) -> dict[str, Any]:
             import capo_comprehend.types.classify_document_request
 
-            return capo_comprehend.types.classify_document_request.redact_sensitive(
+            return capo_comprehend.types.classify_document_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ClassifyDocument", redact_input=_redact_input),
         )
@@ -972,7 +972,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ContainsPiiEntities")
         )
         input_: capo_comprehend.types.contains_pii_entities_request.ContainsPiiEntitiesRequest = {
@@ -1049,7 +1049,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataset")
         )
         input_: capo_comprehend.types.create_dataset_request.CreateDatasetRequest = {
@@ -1153,7 +1153,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDocumentClassifier")
         )
         input_: capo_comprehend.types.create_document_classifier_request.CreateDocumentClassifierRequest = {
@@ -1258,7 +1258,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEndpoint")
         )
         input_: capo_comprehend.types.create_endpoint_request.CreateEndpointRequest = {
@@ -1355,7 +1355,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEntityRecognizer")
         )
         input_: capo_comprehend.types.create_entity_recognizer_request.CreateEntityRecognizerRequest = {
@@ -1460,7 +1460,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFlywheel")
         )
         input_: capo_comprehend.types.create_flywheel_request.CreateFlywheelRequest = {
@@ -1536,7 +1536,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDocumentClassifier")
         )
         input_: capo_comprehend.types.delete_document_classifier_request.DeleteDocumentClassifierRequest = {
@@ -1596,7 +1596,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEndpoint")
         )
         input_: capo_comprehend.types.delete_endpoint_request.DeleteEndpointRequest = {
@@ -1657,7 +1657,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEntityRecognizer")
         )
         input_: capo_comprehend.types.delete_entity_recognizer_request.DeleteEntityRecognizerRequest = {
@@ -1718,7 +1718,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFlywheel")
         )
         input_: capo_comprehend.types.delete_flywheel_request.DeleteFlywheelRequest = {
@@ -1780,7 +1780,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_comprehend.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {
@@ -1841,7 +1841,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDataset")
         )
         input_: capo_comprehend.types.describe_dataset_request.DescribeDatasetRequest = {
@@ -1900,7 +1900,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDocumentClassificationJob")
         )
         input_: capo_comprehend.types.describe_document_classification_job_request.DescribeDocumentClassificationJobRequest = {
@@ -1964,11 +1964,11 @@ class ComprehendClient:
         ) -> dict[str, Any]:
             import capo_comprehend.types.describe_document_classifier_response
 
-            return capo_comprehend.types.describe_document_classifier_response.redact_sensitive(
+            return capo_comprehend.types.describe_document_classifier_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeDocumentClassifier", redact_output=_redact_output
@@ -2030,7 +2030,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDominantLanguageDetectionJob")
         )
         input_: capo_comprehend.types.describe_dominant_language_detection_job_request.DescribeDominantLanguageDetectionJobRequest = {
@@ -2089,7 +2089,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEndpoint")
         )
         input_: capo_comprehend.types.describe_endpoint_request.DescribeEndpointRequest = {
@@ -2148,7 +2148,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEntitiesDetectionJob")
         )
         input_: capo_comprehend.types.describe_entities_detection_job_request.DescribeEntitiesDetectionJobRequest = {
@@ -2212,11 +2212,11 @@ class ComprehendClient:
         ) -> dict[str, Any]:
             import capo_comprehend.types.describe_entity_recognizer_response
 
-            return capo_comprehend.types.describe_entity_recognizer_response.redact_sensitive(
+            return capo_comprehend.types.describe_entity_recognizer_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeEntityRecognizer", redact_output=_redact_output),
         )
@@ -2276,7 +2276,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEventsDetectionJob")
         )
         input_: capo_comprehend.types.describe_events_detection_job_request.DescribeEventsDetectionJobRequest = {
@@ -2335,7 +2335,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFlywheel")
         )
         input_: capo_comprehend.types.describe_flywheel_request.DescribeFlywheelRequest = {
@@ -2396,7 +2396,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFlywheelIteration")
         )
         input_: capo_comprehend.types.describe_flywheel_iteration_request.DescribeFlywheelIterationRequest = {
@@ -2456,7 +2456,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeKeyPhrasesDetectionJob")
         )
         input_: capo_comprehend.types.describe_key_phrases_detection_job_request.DescribeKeyPhrasesDetectionJobRequest = {
@@ -2515,7 +2515,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePiiEntitiesDetectionJob")
         )
         input_: capo_comprehend.types.describe_pii_entities_detection_job_request.DescribePiiEntitiesDetectionJobRequest = {
@@ -2573,7 +2573,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeResourcePolicy")
         )
         input_: capo_comprehend.types.describe_resource_policy_request.DescribeResourcePolicyRequest = {
@@ -2632,7 +2632,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSentimentDetectionJob")
         )
         input_: capo_comprehend.types.describe_sentiment_detection_job_request.DescribeSentimentDetectionJobRequest = {
@@ -2691,7 +2691,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTargetedSentimentDetectionJob")
         )
         input_: capo_comprehend.types.describe_targeted_sentiment_detection_job_request.DescribeTargetedSentimentDetectionJobRequest = {
@@ -2750,7 +2750,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTopicsDetectionJob")
         )
         input_: capo_comprehend.types.describe_topics_detection_job_request.DescribeTopicsDetectionJobRequest = {
@@ -2813,13 +2813,11 @@ class ComprehendClient:
         ) -> dict[str, Any]:
             import capo_comprehend.types.detect_dominant_language_request
 
-            return (
-                capo_comprehend.types.detect_dominant_language_request.redact_sensitive(
-                    input_
-                )
+            return capo_comprehend.types.detect_dominant_language_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DetectDominantLanguage", redact_input=_redact_input),
         )
@@ -2903,11 +2901,11 @@ class ComprehendClient:
         ) -> dict[str, Any]:
             import capo_comprehend.types.detect_entities_request
 
-            return capo_comprehend.types.detect_entities_request.redact_sensitive(
+            return capo_comprehend.types.detect_entities_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DetectEntities", redact_input=_redact_input),
         )
@@ -2982,11 +2980,11 @@ class ComprehendClient:
         ) -> dict[str, Any]:
             import capo_comprehend.types.detect_key_phrases_request
 
-            return capo_comprehend.types.detect_key_phrases_request.redact_sensitive(
+            return capo_comprehend.types.detect_key_phrases_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DetectKeyPhrases", redact_input=_redact_input),
         )
@@ -3049,7 +3047,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetectPiiEntities")
         )
         input_: capo_comprehend.types.detect_pii_entities_request.DetectPiiEntitiesRequest = {
@@ -3116,11 +3114,11 @@ class ComprehendClient:
         ) -> dict[str, Any]:
             import capo_comprehend.types.detect_sentiment_request
 
-            return capo_comprehend.types.detect_sentiment_request.redact_sensitive(
+            return capo_comprehend.types.detect_sentiment_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DetectSentiment", redact_input=_redact_input),
         )
@@ -3188,9 +3186,9 @@ class ComprehendClient:
         ) -> dict[str, Any]:
             import capo_comprehend.types.detect_syntax_request
 
-            return capo_comprehend.types.detect_syntax_request.redact_sensitive(input_)
+            return capo_comprehend.types.detect_syntax_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DetectSyntax", redact_input=_redact_input),
         )
@@ -3258,11 +3256,11 @@ class ComprehendClient:
         ) -> dict[str, Any]:
             import capo_comprehend.types.detect_targeted_sentiment_request
 
-            return capo_comprehend.types.detect_targeted_sentiment_request.redact_sensitive(
+            return capo_comprehend.types.detect_targeted_sentiment_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DetectTargetedSentiment", redact_input=_redact_input),
         )
@@ -3332,11 +3330,11 @@ class ComprehendClient:
         ) -> dict[str, Any]:
             import capo_comprehend.types.detect_toxic_content_request
 
-            return capo_comprehend.types.detect_toxic_content_request.redact_sensitive(
+            return capo_comprehend.types.detect_toxic_content_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DetectToxicContent", redact_input=_redact_input),
         )
@@ -3416,7 +3414,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportModel")
         )
         input_: capo_comprehend.types.import_model_request.ImportModelRequest = {
@@ -3496,7 +3494,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDatasets")
         )
         input_: capo_comprehend.types.list_datasets_request.ListDatasetsRequest = {}
@@ -3597,7 +3595,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDocumentClassificationJobs")
         )
         input_: capo_comprehend.types.list_document_classification_jobs_request.ListDocumentClassificationJobsRequest = {}
@@ -3699,11 +3697,11 @@ class ComprehendClient:
         ) -> dict[str, Any]:
             import capo_comprehend.types.list_document_classifiers_response
 
-            return capo_comprehend.types.list_document_classifiers_response.redact_sensitive(
+            return capo_comprehend.types.list_document_classifiers_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListDocumentClassifiers", redact_output=_redact_output),
         )
@@ -3796,7 +3794,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDocumentClassifierSummaries")
         )
         input_: capo_comprehend.types.list_document_classifier_summaries_request.ListDocumentClassifierSummariesRequest = {}
@@ -3887,7 +3885,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDominantLanguageDetectionJobs")
         )
         input_: capo_comprehend.types.list_dominant_language_detection_jobs_request.ListDominantLanguageDetectionJobsRequest = {}
@@ -3981,7 +3979,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEndpoints")
         )
         input_: capo_comprehend.types.list_endpoints_request.ListEndpointsRequest = {}
@@ -4078,7 +4076,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEntitiesDetectionJobs")
         )
         input_: capo_comprehend.types.list_entities_detection_jobs_request.ListEntitiesDetectionJobsRequest = {}
@@ -4180,13 +4178,11 @@ class ComprehendClient:
         ) -> dict[str, Any]:
             import capo_comprehend.types.list_entity_recognizers_response
 
-            return (
-                capo_comprehend.types.list_entity_recognizers_response.redact_sensitive(
-                    output
-                )
+            return capo_comprehend.types.list_entity_recognizers_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListEntityRecognizers", redact_output=_redact_output),
         )
@@ -4279,7 +4275,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEntityRecognizerSummaries")
         )
         input_: capo_comprehend.types.list_entity_recognizer_summaries_request.ListEntityRecognizerSummariesRequest = {}
@@ -4370,7 +4366,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEventsDetectionJobs")
         )
         input_: capo_comprehend.types.list_events_detection_jobs_request.ListEventsDetectionJobsRequest = {}
@@ -4470,7 +4466,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFlywheelIterationHistory")
         )
         input_: capo_comprehend.types.list_flywheel_iteration_history_request.ListFlywheelIterationHistoryRequest = {
@@ -4569,7 +4565,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFlywheels")
         )
         input_: capo_comprehend.types.list_flywheels_request.ListFlywheelsRequest = {}
@@ -4666,7 +4662,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListKeyPhrasesDetectionJobs")
         )
         input_: capo_comprehend.types.list_key_phrases_detection_jobs_request.ListKeyPhrasesDetectionJobsRequest = {}
@@ -4763,7 +4759,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPiiEntitiesDetectionJobs")
         )
         input_: capo_comprehend.types.list_pii_entities_detection_jobs_request.ListPiiEntitiesDetectionJobsRequest = {}
@@ -4864,7 +4860,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSentimentDetectionJobs")
         )
         input_: capo_comprehend.types.list_sentiment_detection_jobs_request.ListSentimentDetectionJobsRequest = {}
@@ -4952,7 +4948,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_comprehend.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -5019,7 +5015,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTargetedSentimentDetectionJobs")
         )
         input_: capo_comprehend.types.list_targeted_sentiment_detection_jobs_request.ListTargetedSentimentDetectionJobsRequest = {}
@@ -5116,7 +5112,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTopicsDetectionJobs")
         )
         input_: capo_comprehend.types.list_topics_detection_jobs_request.ListTopicsDetectionJobsRequest = {}
@@ -5210,7 +5206,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_comprehend.types.put_resource_policy_request.PutResourcePolicyRequest = {
@@ -5300,7 +5296,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDocumentClassificationJob")
         )
         input_: capo_comprehend.types.start_document_classification_job_request.StartDocumentClassificationJobRequest = {
@@ -5394,7 +5390,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDominantLanguageDetectionJob")
         )
         input_: capo_comprehend.types.start_dominant_language_detection_job_request.StartDominantLanguageDetectionJobRequest = {
@@ -5496,7 +5492,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartEntitiesDetectionJob")
         )
         input_: capo_comprehend.types.start_entities_detection_job_request.StartEntitiesDetectionJobRequest = {
@@ -5591,7 +5587,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartEventsDetectionJob")
         )
         input_: capo_comprehend.types.start_events_detection_job_request.StartEventsDetectionJobRequest = {
@@ -5666,7 +5662,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartFlywheelIteration")
         )
         input_: capo_comprehend.types.start_flywheel_iteration_request.StartFlywheelIterationRequest = {
@@ -5747,7 +5743,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartKeyPhrasesDetectionJob")
         )
         input_: capo_comprehend.types.start_key_phrases_detection_job_request.StartKeyPhrasesDetectionJobRequest = {
@@ -5842,7 +5838,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartPiiEntitiesDetectionJob")
         )
         input_: capo_comprehend.types.start_pii_entities_detection_job_request.StartPiiEntitiesDetectionJobRequest = {
@@ -5934,7 +5930,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartSentimentDetectionJob")
         )
         input_: capo_comprehend.types.start_sentiment_detection_job_request.StartSentimentDetectionJobRequest = {
@@ -6025,7 +6021,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartTargetedSentimentDetectionJob")
         )
         input_: capo_comprehend.types.start_targeted_sentiment_detection_job_request.StartTargetedSentimentDetectionJobRequest = {
@@ -6120,7 +6116,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartTopicsDetectionJob")
         )
         input_: capo_comprehend.types.start_topics_detection_job_request.StartTopicsDetectionJobRequest = {
@@ -6193,7 +6189,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopDominantLanguageDetectionJob")
         )
         input_: capo_comprehend.types.stop_dominant_language_detection_job_request.StopDominantLanguageDetectionJobRequest = {
@@ -6251,7 +6247,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopEntitiesDetectionJob")
         )
         input_: capo_comprehend.types.stop_entities_detection_job_request.StopEntitiesDetectionJobRequest = {
@@ -6309,7 +6305,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopEventsDetectionJob")
         )
         input_: capo_comprehend.types.stop_events_detection_job_request.StopEventsDetectionJobRequest = {
@@ -6367,7 +6363,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopKeyPhrasesDetectionJob")
         )
         input_: capo_comprehend.types.stop_key_phrases_detection_job_request.StopKeyPhrasesDetectionJobRequest = {
@@ -6425,7 +6421,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopPiiEntitiesDetectionJob")
         )
         input_: capo_comprehend.types.stop_pii_entities_detection_job_request.StopPiiEntitiesDetectionJobRequest = {
@@ -6483,7 +6479,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopSentimentDetectionJob")
         )
         input_: capo_comprehend.types.stop_sentiment_detection_job_request.StopSentimentDetectionJobRequest = {
@@ -6541,7 +6537,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopTargetedSentimentDetectionJob")
         )
         input_: capo_comprehend.types.stop_targeted_sentiment_detection_job_request.StopTargetedSentimentDetectionJobRequest = {
@@ -6600,7 +6596,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopTrainingDocumentClassifier")
         )
         input_: capo_comprehend.types.stop_training_document_classifier_request.StopTrainingDocumentClassifierRequest = {
@@ -6659,7 +6655,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopTrainingEntityRecognizer")
         )
         input_: capo_comprehend.types.stop_training_entity_recognizer_request.StopTrainingEntityRecognizerRequest = {
@@ -6721,7 +6717,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_comprehend.types.tag_resource_request.TagResourceRequest = {
@@ -6784,7 +6780,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_comprehend.types.untag_resource_request.UntagResourceRequest = {
@@ -6863,7 +6859,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEndpoint")
         )
         input_: capo_comprehend.types.update_endpoint_request.UpdateEndpointRequest = {
@@ -6943,7 +6939,7 @@ class ComprehendClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFlywheel")
         )
         input_: capo_comprehend.types.update_flywheel_request.UpdateFlywheelRequest = {

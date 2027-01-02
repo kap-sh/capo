@@ -13,19 +13,19 @@ SecurityGroupRuleList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SecurityGroupRuleList:
+def _deserialize_ec2_query(el: Element) -> SecurityGroupRuleList:
     import capo_ec2.types.security_group_rule
 
     out: SecurityGroupRuleList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.security_group_rule.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.security_group_rule._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> SecurityGroupRuleList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> SecurityGroupRuleList:
     import capo_ec2.types.security_group_rule
 
     out: SecurityGroupRuleList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.security_group_rule.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.security_group_rule._deserialize_ec2_query(child))
     return out

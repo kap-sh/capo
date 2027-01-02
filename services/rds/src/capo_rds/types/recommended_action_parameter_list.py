@@ -13,19 +13,25 @@ RecommendedActionParameterList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RecommendedActionParameterList:
+def _deserialize_query(el: Element) -> RecommendedActionParameterList:
     import capo_rds.types.recommended_action_parameter
 
     out: RecommendedActionParameterList = []
     for child in el.findall("member"):
-        out.append(capo_rds.types.recommended_action_parameter.deserialize_query(child))
+        out.append(
+            capo_rds.types.recommended_action_parameter._deserialize_query(child)
+        )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> RecommendedActionParameterList:
+def _deserialize_query_flat(
+    parent: Element, tag: str
+) -> RecommendedActionParameterList:
     import capo_rds.types.recommended_action_parameter
 
     out: RecommendedActionParameterList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.recommended_action_parameter.deserialize_query(child))
+        out.append(
+            capo_rds.types.recommended_action_parameter._deserialize_query(child)
+        )
     return out

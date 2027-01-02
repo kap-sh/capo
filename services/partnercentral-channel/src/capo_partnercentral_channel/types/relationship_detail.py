@@ -70,7 +70,7 @@ class RelationshipDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RelationshipDetail:
+def _deserialize_aws_json_1_0(data: dict) -> RelationshipDetail:
     out: RelationshipDetail = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> RelationshipDetail:
         import capo_partnercentral_channel.types.association_type
 
         out["association_type"] = (
-            capo_partnercentral_channel.types.association_type.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.association_type._deserialize_aws_json_1_0(
                 data["associationType"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_0(data: dict) -> RelationshipDetail:
         import capo_partnercentral_channel.types.resale_account_model
 
         out["resale_account_model"] = (
-            capo_partnercentral_channel.types.resale_account_model.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.resale_account_model._deserialize_aws_json_1_0(
                 data["resaleAccountModel"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_0(data: dict) -> RelationshipDetail:
         import capo_partnercentral_channel.types.sector
 
         out["sector"] = (
-            capo_partnercentral_channel.types.sector.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.sector._deserialize_aws_json_1_0(
                 data["sector"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_aws_json_1_0(data: dict) -> RelationshipDetail:
         import capo_partnercentral_channel.types.account_scope
 
         out["account_scope"] = (
-            capo_partnercentral_channel.types.account_scope.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.account_scope._deserialize_aws_json_1_0(
                 data["accountScope"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_0(data: dict) -> RelationshipDetail:
         import capo_partnercentral_channel.types.date_time
 
         out["created_at"] = (
-            capo_partnercentral_channel.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.date_time._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_0(data: dict) -> RelationshipDetail:
         import capo_partnercentral_channel.types.date_time
 
         out["updated_at"] = (
-            capo_partnercentral_channel.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.date_time._deserialize_aws_json_1_0(
                 data["updatedAt"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_aws_json_1_0(data: dict) -> RelationshipDetail:
         import capo_partnercentral_channel.types.date_time
 
         out["start_date"] = (
-            capo_partnercentral_channel.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.date_time._deserialize_aws_json_1_0(
                 data["startDate"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_aws_json_1_0(data: dict) -> RelationshipDetail:
         import capo_partnercentral_channel.types.date_time
 
         out["end_date"] = (
-            capo_partnercentral_channel.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.date_time._deserialize_aws_json_1_0(
                 data["endDate"]
             )
         )

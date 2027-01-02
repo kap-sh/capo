@@ -9,12 +9,12 @@ LexBotConfigList: TypeAlias = list["capo_connect.types.lex_bot_config.LexBotConf
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LexBotConfigList:
+def _deserialize_json(data: list) -> LexBotConfigList:
     import capo_connect.types.lex_bot_config
 
     out: LexBotConfigList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.lex_bot_config.deserialize_json(item))
+        out.append(capo_connect.types.lex_bot_config._deserialize_json(item))
     return out

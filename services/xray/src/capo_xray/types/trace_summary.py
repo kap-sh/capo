@@ -75,14 +75,14 @@ class TraceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TraceSummary:
+def _deserialize_json(data: dict) -> TraceSummary:
     out: TraceSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
     if data.get("StartTime") is not None:
         import capo_xray.types.timestamp
 
-        out["start_time"] = capo_xray.types.timestamp.deserialize_json(
+        out["start_time"] = capo_xray.types.timestamp._deserialize_json(
             data["StartTime"]
         )
     if data.get("Duration") is not None:
@@ -100,66 +100,66 @@ def deserialize_json(data: dict) -> TraceSummary:
     if data.get("Http") is not None:
         import capo_xray.types.http
 
-        out["http"] = capo_xray.types.http.deserialize_json(data["Http"])
+        out["http"] = capo_xray.types.http._deserialize_json(data["Http"])
     if data.get("Annotations") is not None:
         import capo_xray.types.annotations
 
-        out["annotations"] = capo_xray.types.annotations.deserialize_json(
+        out["annotations"] = capo_xray.types.annotations._deserialize_json(
             data["Annotations"]
         )
     if data.get("Users") is not None:
         import capo_xray.types.trace_users
 
-        out["users"] = capo_xray.types.trace_users.deserialize_json(data["Users"])
+        out["users"] = capo_xray.types.trace_users._deserialize_json(data["Users"])
     if data.get("ServiceIds") is not None:
         import capo_xray.types.service_ids
 
-        out["service_ids"] = capo_xray.types.service_ids.deserialize_json(
+        out["service_ids"] = capo_xray.types.service_ids._deserialize_json(
             data["ServiceIds"]
         )
     if data.get("ResourceARNs") is not None:
         import capo_xray.types.trace_resource_ar_ns
 
-        out["resource_ar_ns"] = capo_xray.types.trace_resource_ar_ns.deserialize_json(
+        out["resource_ar_ns"] = capo_xray.types.trace_resource_ar_ns._deserialize_json(
             data["ResourceARNs"]
         )
     if data.get("InstanceIds") is not None:
         import capo_xray.types.trace_instance_ids
 
-        out["instance_ids"] = capo_xray.types.trace_instance_ids.deserialize_json(
+        out["instance_ids"] = capo_xray.types.trace_instance_ids._deserialize_json(
             data["InstanceIds"]
         )
     if data.get("AvailabilityZones") is not None:
         import capo_xray.types.trace_availability_zones
 
         out["availability_zones"] = (
-            capo_xray.types.trace_availability_zones.deserialize_json(
+            capo_xray.types.trace_availability_zones._deserialize_json(
                 data["AvailabilityZones"]
             )
         )
     if data.get("EntryPoint") is not None:
         import capo_xray.types.service_id
 
-        out["entry_point"] = capo_xray.types.service_id.deserialize_json(
+        out["entry_point"] = capo_xray.types.service_id._deserialize_json(
             data["EntryPoint"]
         )
     if data.get("FaultRootCauses") is not None:
         import capo_xray.types.fault_root_causes
 
-        out["fault_root_causes"] = capo_xray.types.fault_root_causes.deserialize_json(
+        out["fault_root_causes"] = capo_xray.types.fault_root_causes._deserialize_json(
             data["FaultRootCauses"]
         )
     if data.get("ErrorRootCauses") is not None:
         import capo_xray.types.error_root_causes
 
-        out["error_root_causes"] = capo_xray.types.error_root_causes.deserialize_json(
+        out["error_root_causes"] = capo_xray.types.error_root_causes._deserialize_json(
             data["ErrorRootCauses"]
         )
     if data.get("ResponseTimeRootCauses") is not None:
         import capo_xray.types.response_time_root_causes
 
         out["response_time_root_causes"] = (
-            capo_xray.types.response_time_root_causes.deserialize_json(
+            capo_xray.types.response_time_root_causes._deserialize_json(
                 data["ResponseTimeRootCauses"]
             )
         )
@@ -170,7 +170,7 @@ def deserialize_json(data: dict) -> TraceSummary:
     if data.get("MatchedEventTime") is not None:
         import capo_xray.types.timestamp
 
-        out["matched_event_time"] = capo_xray.types.timestamp.deserialize_json(
+        out["matched_event_time"] = capo_xray.types.timestamp._deserialize_json(
             data["MatchedEventTime"]
         )
     return out

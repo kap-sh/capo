@@ -88,7 +88,7 @@ class KnowledgeBaseDocumentResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteKnowledgeBaseDocuments")
         )
         input_: capo_bedrock_agent.types.delete_knowledge_base_documents_request.DeleteKnowledgeBaseDocumentsRequest = {
@@ -147,7 +147,7 @@ class KnowledgeBaseDocumentResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetKnowledgeBaseDocuments")
         )
         input_: capo_bedrock_agent.types.get_knowledge_base_documents_request.GetKnowledgeBaseDocumentsRequest = {
@@ -212,11 +212,11 @@ class KnowledgeBaseDocumentResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.ingest_knowledge_base_documents_request
 
-            return capo_bedrock_agent.types.ingest_knowledge_base_documents_request.redact_sensitive(
+            return capo_bedrock_agent.types.ingest_knowledge_base_documents_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "IngestKnowledgeBaseDocuments", redact_input=_redact_input
@@ -280,7 +280,7 @@ class KnowledgeBaseDocumentResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListKnowledgeBaseDocuments")
         )
         input_: capo_bedrock_agent.types.list_knowledge_base_documents_request.ListKnowledgeBaseDocumentsRequest = {
@@ -349,7 +349,7 @@ class AsyncKnowledgeBaseDocumentResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteKnowledgeBaseDocuments")
         )
         input_: capo_bedrock_agent.types.delete_knowledge_base_documents_request.DeleteKnowledgeBaseDocumentsRequest = {
@@ -409,7 +409,7 @@ class AsyncKnowledgeBaseDocumentResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetKnowledgeBaseDocuments")
         )
         input_: capo_bedrock_agent.types.get_knowledge_base_documents_request.GetKnowledgeBaseDocumentsRequest = {
@@ -475,11 +475,11 @@ class AsyncKnowledgeBaseDocumentResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.ingest_knowledge_base_documents_request
 
-            return capo_bedrock_agent.types.ingest_knowledge_base_documents_request.redact_sensitive(
+            return capo_bedrock_agent.types.ingest_knowledge_base_documents_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "IngestKnowledgeBaseDocuments", redact_input=_redact_input
@@ -544,7 +544,7 @@ class AsyncKnowledgeBaseDocumentResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListKnowledgeBaseDocuments")
         )
         input_: capo_bedrock_agent.types.list_knowledge_base_documents_request.ListKnowledgeBaseDocumentsRequest = {

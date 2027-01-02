@@ -16,7 +16,7 @@ class MediaConnectRouterOutputConnectionMap(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaConnectRouterOutputConnectionMap) -> dict:
+def _serialize_json(value: MediaConnectRouterOutputConnectionMap) -> dict:
     out: dict = {}
     if "pipeline0" in value:
         out["pipeline0"] = value["pipeline0"]
@@ -25,7 +25,7 @@ def serialize_json(value: MediaConnectRouterOutputConnectionMap) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MediaConnectRouterOutputConnectionMap:
+def _deserialize_json(data: dict) -> MediaConnectRouterOutputConnectionMap:
     out: MediaConnectRouterOutputConnectionMap = {}  # type: ignore[typeddict-item]
     if data.get("pipeline0") is not None:
         out["pipeline0"] = data["pipeline0"]

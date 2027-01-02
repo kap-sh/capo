@@ -56,7 +56,7 @@ class CreateGameServerGroupInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateGameServerGroupInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateGameServerGroupInput) -> dict:
     out: dict = {}
     if "game_server_group_name" in value:
         out["GameServerGroupName"] = value["game_server_group_name"]
@@ -70,7 +70,7 @@ def serialize_aws_json_1_1(value: CreateGameServerGroupInput) -> dict:
         import capo_gamelift.types.launch_template_specification
 
         out["LaunchTemplate"] = (
-            capo_gamelift.types.launch_template_specification.serialize_aws_json_1_1(
+            capo_gamelift.types.launch_template_specification._serialize_aws_json_1_1(
                 value["launch_template"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_aws_json_1_1(value: CreateGameServerGroupInput) -> dict:
         import capo_gamelift.types.instance_definitions
 
         out["InstanceDefinitions"] = (
-            capo_gamelift.types.instance_definitions.serialize_aws_json_1_1(
+            capo_gamelift.types.instance_definitions._serialize_aws_json_1_1(
                 value["instance_definitions"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_aws_json_1_1(value: CreateGameServerGroupInput) -> dict:
         import capo_gamelift.types.game_server_group_auto_scaling_policy
 
         out["AutoScalingPolicy"] = (
-            capo_gamelift.types.game_server_group_auto_scaling_policy.serialize_aws_json_1_1(
+            capo_gamelift.types.game_server_group_auto_scaling_policy._serialize_aws_json_1_1(
                 value["auto_scaling_policy"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_aws_json_1_1(value: CreateGameServerGroupInput) -> dict:
         import capo_gamelift.types.balancing_strategy
 
         out["BalancingStrategy"] = (
-            capo_gamelift.types.balancing_strategy.serialize_aws_json_1_1(
+            capo_gamelift.types.balancing_strategy._serialize_aws_json_1_1(
                 value["balancing_strategy"]
             )
         )
@@ -102,25 +102,27 @@ def serialize_aws_json_1_1(value: CreateGameServerGroupInput) -> dict:
         import capo_gamelift.types.game_server_protection_policy
 
         out["GameServerProtectionPolicy"] = (
-            capo_gamelift.types.game_server_protection_policy.serialize_aws_json_1_1(
+            capo_gamelift.types.game_server_protection_policy._serialize_aws_json_1_1(
                 value["game_server_protection_policy"]
             )
         )
     if "vpc_subnets" in value:
         import capo_gamelift.types.vpc_subnets
 
-        out["VpcSubnets"] = capo_gamelift.types.vpc_subnets.serialize_aws_json_1_1(
+        out["VpcSubnets"] = capo_gamelift.types.vpc_subnets._serialize_aws_json_1_1(
             value["vpc_subnets"]
         )
     if "tags" in value:
         import capo_gamelift.types.tag_list
 
-        out["Tags"] = capo_gamelift.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_gamelift.types.tag_list._serialize_aws_json_1_1(
+            value["tags"]
+        )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateGameServerGroupInput) -> dict:
+def _serialize_cbor(value: CreateGameServerGroupInput) -> dict:
     out: dict = {}
     if "game_server_group_name" in value:
         out["GameServerGroupName"] = value["game_server_group_name"]
@@ -134,7 +136,7 @@ def serialize_cbor(value: CreateGameServerGroupInput) -> dict:
         import capo_gamelift.types.launch_template_specification
 
         out["LaunchTemplate"] = (
-            capo_gamelift.types.launch_template_specification.serialize_cbor(
+            capo_gamelift.types.launch_template_specification._serialize_cbor(
                 value["launch_template"]
             )
         )
@@ -142,7 +144,7 @@ def serialize_cbor(value: CreateGameServerGroupInput) -> dict:
         import capo_gamelift.types.instance_definitions
 
         out["InstanceDefinitions"] = (
-            capo_gamelift.types.instance_definitions.serialize_cbor(
+            capo_gamelift.types.instance_definitions._serialize_cbor(
                 value["instance_definitions"]
             )
         )
@@ -150,7 +152,7 @@ def serialize_cbor(value: CreateGameServerGroupInput) -> dict:
         import capo_gamelift.types.game_server_group_auto_scaling_policy
 
         out["AutoScalingPolicy"] = (
-            capo_gamelift.types.game_server_group_auto_scaling_policy.serialize_cbor(
+            capo_gamelift.types.game_server_group_auto_scaling_policy._serialize_cbor(
                 value["auto_scaling_policy"]
             )
         )
@@ -158,7 +160,7 @@ def serialize_cbor(value: CreateGameServerGroupInput) -> dict:
         import capo_gamelift.types.balancing_strategy
 
         out["BalancingStrategy"] = (
-            capo_gamelift.types.balancing_strategy.serialize_cbor(
+            capo_gamelift.types.balancing_strategy._serialize_cbor(
                 value["balancing_strategy"]
             )
         )
@@ -166,18 +168,18 @@ def serialize_cbor(value: CreateGameServerGroupInput) -> dict:
         import capo_gamelift.types.game_server_protection_policy
 
         out["GameServerProtectionPolicy"] = (
-            capo_gamelift.types.game_server_protection_policy.serialize_cbor(
+            capo_gamelift.types.game_server_protection_policy._serialize_cbor(
                 value["game_server_protection_policy"]
             )
         )
     if "vpc_subnets" in value:
         import capo_gamelift.types.vpc_subnets
 
-        out["VpcSubnets"] = capo_gamelift.types.vpc_subnets.serialize_cbor(
+        out["VpcSubnets"] = capo_gamelift.types.vpc_subnets._serialize_cbor(
             value["vpc_subnets"]
         )
     if "tags" in value:
         import capo_gamelift.types.tag_list
 
-        out["Tags"] = capo_gamelift.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_gamelift.types.tag_list._serialize_cbor(value["tags"])
     return out

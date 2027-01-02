@@ -31,12 +31,12 @@ class UpdateRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRuleRequest) -> dict:
+def _serialize_json(value: UpdateRuleRequest) -> dict:
     out: dict = {}
     if "retention_period" in value:
         import capo_rbin.types.retention_period
 
-        out["RetentionPeriod"] = capo_rbin.types.retention_period.serialize_json(
+        out["RetentionPeriod"] = capo_rbin.types.retention_period._serialize_json(
             value["retention_period"]
         )
     if "description" in value:
@@ -44,20 +44,20 @@ def serialize_json(value: UpdateRuleRequest) -> dict:
     if "resource_type" in value:
         import capo_rbin.types.resource_type
 
-        out["ResourceType"] = capo_rbin.types.resource_type.serialize_json(
+        out["ResourceType"] = capo_rbin.types.resource_type._serialize_json(
             value["resource_type"]
         )
     if "resource_tags" in value:
         import capo_rbin.types.resource_tags
 
-        out["ResourceTags"] = capo_rbin.types.resource_tags.serialize_json(
+        out["ResourceTags"] = capo_rbin.types.resource_tags._serialize_json(
             value["resource_tags"]
         )
     if "exclude_resource_tags" in value:
         import capo_rbin.types.exclude_resource_tags
 
         out["ExcludeResourceTags"] = (
-            capo_rbin.types.exclude_resource_tags.serialize_json(
+            capo_rbin.types.exclude_resource_tags._serialize_json(
                 value["exclude_resource_tags"]
             )
         )

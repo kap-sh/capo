@@ -21,6 +21,6 @@ class GetLineageNodeInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLineageNodeInput) -> dict:
+def _serialize_json(value: GetLineageNodeInput) -> dict:
     out: dict = {}
     return out

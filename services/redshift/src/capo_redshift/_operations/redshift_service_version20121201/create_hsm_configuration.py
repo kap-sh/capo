@@ -39,19 +39,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "HsmConfigurationAlreadyExistsFault":
-            raise capo_redshift.errors.hsm_configuration_already_exists_fault.HsmConfigurationAlreadyExistsFault.from_query(
+            raise capo_redshift.errors.hsm_configuration_already_exists_fault.HsmConfigurationAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "HsmConfigurationQuotaExceededFault":
-            raise capo_redshift.errors.hsm_configuration_quota_exceeded_fault.HsmConfigurationQuotaExceededFault.from_query(
+            raise capo_redshift.errors.hsm_configuration_quota_exceeded_fault.HsmConfigurationQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidTagFault":
-            raise capo_redshift.errors.invalid_tag_fault.InvalidTagFault.from_query(
+            raise capo_redshift.errors.invalid_tag_fault.InvalidTagFault._from_query(
                 error_el, message, response=response
             )
         case "TagLimitExceededFault":
-            raise capo_redshift.errors.tag_limit_exceeded_fault.TagLimitExceededFault.from_query(
+            raise capo_redshift.errors.tag_limit_exceeded_fault.TagLimitExceededFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -63,7 +63,7 @@ def handle_response(
 ) -> capo_redshift.types.create_hsm_configuration_result.CreateHsmConfigurationResult:
     root = fromstring(response.read())
     result = root.find("CreateHsmConfigurationResult")
-    out: capo_redshift.types.create_hsm_configuration_result.CreateHsmConfigurationResult = capo_redshift.types.create_hsm_configuration_result.deserialize_query(
+    out: capo_redshift.types.create_hsm_configuration_result.CreateHsmConfigurationResult = capo_redshift.types.create_hsm_configuration_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -74,7 +74,7 @@ async def async_handle_response(
 ) -> capo_redshift.types.create_hsm_configuration_result.CreateHsmConfigurationResult:
     root = fromstring(await response.aread())
     result = root.find("CreateHsmConfigurationResult")
-    out: capo_redshift.types.create_hsm_configuration_result.CreateHsmConfigurationResult = capo_redshift.types.create_hsm_configuration_result.deserialize_query(
+    out: capo_redshift.types.create_hsm_configuration_result.CreateHsmConfigurationResult = capo_redshift.types.create_hsm_configuration_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -126,7 +126,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateHsmConfiguration"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.create_hsm_configuration_message.serialize_query(
+    capo_redshift.types.create_hsm_configuration_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

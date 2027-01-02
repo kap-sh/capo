@@ -42,7 +42,7 @@ class GetResourceEvaluationSummaryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetResourceEvaluationSummaryResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetResourceEvaluationSummaryResponse:
     out: GetResourceEvaluationSummaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceEvaluationId") is not None:
         out["resource_evaluation_id"] = data["ResourceEvaluationId"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetResourceEvaluationSummaryResponse
         import capo_config_service.types.evaluation_mode
 
         out["evaluation_mode"] = (
-            capo_config_service.types.evaluation_mode.deserialize_aws_json_1_1(
+            capo_config_service.types.evaluation_mode._deserialize_aws_json_1_1(
                 data["EvaluationMode"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetResourceEvaluationSummaryResponse
         import capo_config_service.types.evaluation_status
 
         out["evaluation_status"] = (
-            capo_config_service.types.evaluation_status.deserialize_aws_json_1_1(
+            capo_config_service.types.evaluation_status._deserialize_aws_json_1_1(
                 data["EvaluationStatus"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetResourceEvaluationSummaryResponse
         import capo_config_service.types.date
 
         out["evaluation_start_timestamp"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["EvaluationStartTimestamp"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetResourceEvaluationSummaryResponse
         import capo_config_service.types.compliance_type
 
         out["compliance"] = (
-            capo_config_service.types.compliance_type.deserialize_aws_json_1_1(
+            capo_config_service.types.compliance_type._deserialize_aws_json_1_1(
                 data["Compliance"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetResourceEvaluationSummaryResponse
         import capo_config_service.types.evaluation_context
 
         out["evaluation_context"] = (
-            capo_config_service.types.evaluation_context.deserialize_aws_json_1_1(
+            capo_config_service.types.evaluation_context._deserialize_aws_json_1_1(
                 data["EvaluationContext"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetResourceEvaluationSummaryResponse
         import capo_config_service.types.resource_details
 
         out["resource_details"] = (
-            capo_config_service.types.resource_details.deserialize_aws_json_1_1(
+            capo_config_service.types.resource_details._deserialize_aws_json_1_1(
                 data["ResourceDetails"]
             )
         )

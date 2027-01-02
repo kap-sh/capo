@@ -11,7 +11,7 @@ QueryResultRows: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> QueryResultRows:
+def _deserialize_aws_json_1_1(data: list) -> QueryResultRows:
     import capo_cloudtrail.types.query_result_row
 
     out: QueryResultRows = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> QueryResultRows:
         if item is None:
             continue
         out.append(
-            capo_cloudtrail.types.query_result_row.deserialize_aws_json_1_1(item)
+            capo_cloudtrail.types.query_result_row._deserialize_aws_json_1_1(item)
         )
     return out

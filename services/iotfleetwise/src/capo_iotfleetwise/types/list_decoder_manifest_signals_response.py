@@ -19,13 +19,13 @@ class ListDecoderManifestSignalsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListDecoderManifestSignalsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListDecoderManifestSignalsResponse:
     out: ListDecoderManifestSignalsResponse = {}  # type: ignore[typeddict-item]
     if data.get("signalDecoders") is not None:
         import capo_iotfleetwise.types.signal_decoders
 
         out["signal_decoders"] = (
-            capo_iotfleetwise.types.signal_decoders.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.signal_decoders._deserialize_aws_json_1_0(
                 data["signalDecoders"]
             )
         )

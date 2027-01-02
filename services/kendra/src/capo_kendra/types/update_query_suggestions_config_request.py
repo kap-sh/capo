@@ -40,13 +40,13 @@ class UpdateQuerySuggestionsConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateQuerySuggestionsConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateQuerySuggestionsConfigRequest) -> dict:
     out: dict = {}
     out["IndexId"] = value["index_id"]
     if "mode" in value:
         import capo_kendra.types.mode
 
-        out["Mode"] = capo_kendra.types.mode.serialize_aws_json_1_1(value["mode"])
+        out["Mode"] = capo_kendra.types.mode._serialize_aws_json_1_1(value["mode"])
     if "query_log_look_back_window_in_days" in value:
         out["QueryLogLookBackWindowInDays"] = value[
             "query_log_look_back_window_in_days"
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: UpdateQuerySuggestionsConfigRequest) -> dict:
         import capo_kendra.types.attribute_suggestions_update_config
 
         out["AttributeSuggestionsConfig"] = (
-            capo_kendra.types.attribute_suggestions_update_config.serialize_aws_json_1_1(
+            capo_kendra.types.attribute_suggestions_update_config._serialize_aws_json_1_1(
                 value["attribute_suggestions_config"]
             )
         )

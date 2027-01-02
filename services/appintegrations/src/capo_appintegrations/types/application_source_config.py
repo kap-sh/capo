@@ -16,26 +16,26 @@ class ApplicationSourceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationSourceConfig) -> dict:
+def _serialize_json(value: ApplicationSourceConfig) -> dict:
     out: dict = {}
     if "external_url_config" in value:
         import capo_appintegrations.types.external_url_config
 
         out["ExternalUrlConfig"] = (
-            capo_appintegrations.types.external_url_config.serialize_json(
+            capo_appintegrations.types.external_url_config._serialize_json(
                 value["external_url_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ApplicationSourceConfig:
+def _deserialize_json(data: dict) -> ApplicationSourceConfig:
     out: ApplicationSourceConfig = {}  # type: ignore[typeddict-item]
     if data.get("ExternalUrlConfig") is not None:
         import capo_appintegrations.types.external_url_config
 
         out["external_url_config"] = (
-            capo_appintegrations.types.external_url_config.deserialize_json(
+            capo_appintegrations.types.external_url_config._deserialize_json(
                 data["ExternalUrlConfig"]
             )
         )

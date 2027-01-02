@@ -17,13 +17,13 @@ class ListInstanceGroupsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListInstanceGroupsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListInstanceGroupsOutput:
     out: ListInstanceGroupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("InstanceGroups") is not None:
         import capo_emr.types.instance_group_list
 
         out["instance_groups"] = (
-            capo_emr.types.instance_group_list.deserialize_aws_json_1_1(
+            capo_emr.types.instance_group_list._deserialize_aws_json_1_1(
                 data["InstanceGroups"]
             )
         )

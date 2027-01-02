@@ -42,7 +42,7 @@ class WorkflowVersionListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkflowVersionListItem:
+def _deserialize_json(data: dict) -> WorkflowVersionListItem:
     out: WorkflowVersionListItem = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -61,13 +61,13 @@ def deserialize_json(data: dict) -> WorkflowVersionListItem:
     if data.get("creationTime") is not None:
         import capo_omics.types.workflow_timestamp
 
-        out["creation_time"] = capo_omics.types.workflow_timestamp.deserialize_json(
+        out["creation_time"] = capo_omics.types.workflow_timestamp._deserialize_json(
             data["creationTime"]
         )
     if data.get("metadata") is not None:
         import capo_omics.types.workflow_metadata
 
-        out["metadata"] = capo_omics.types.workflow_metadata.deserialize_json(
+        out["metadata"] = capo_omics.types.workflow_metadata._deserialize_json(
             data["metadata"]
         )
     return out

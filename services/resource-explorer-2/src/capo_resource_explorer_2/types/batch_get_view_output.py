@@ -19,31 +19,31 @@ class BatchGetViewOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetViewOutput:
+def _deserialize_json(data: dict) -> BatchGetViewOutput:
     out: BatchGetViewOutput = {}  # type: ignore[typeddict-item]
     if data.get("Views") is not None:
         import capo_resource_explorer_2.types.view_list
 
-        out["views"] = capo_resource_explorer_2.types.view_list.deserialize_json(
+        out["views"] = capo_resource_explorer_2.types.view_list._deserialize_json(
             data["Views"]
         )
     if data.get("Errors") is not None:
         import capo_resource_explorer_2.types.batch_get_view_errors
 
         out["errors"] = (
-            capo_resource_explorer_2.types.batch_get_view_errors.deserialize_json(
+            capo_resource_explorer_2.types.batch_get_view_errors._deserialize_json(
                 data["Errors"]
             )
         )
     return out
 
 
-def redact_sensitive(value: BatchGetViewOutput) -> dict[str, Any]:
+def _redact_sensitive(value: BatchGetViewOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "views" in value:
         import capo_resource_explorer_2.types.view_list
 
-        out["views"] = capo_resource_explorer_2.types.view_list.redact_sensitive(
+        out["views"] = capo_resource_explorer_2.types.view_list._redact_sensitive(
             value["views"]
         )
     return out

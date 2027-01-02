@@ -19,14 +19,14 @@ class PutDataLakeSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutDataLakeSettingsRequest) -> dict:
+def _serialize_json(value: PutDataLakeSettingsRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
     import capo_lakeformation.types.data_lake_settings
 
     out["DataLakeSettings"] = (
-        capo_lakeformation.types.data_lake_settings.serialize_json(
+        capo_lakeformation.types.data_lake_settings._serialize_json(
             value["data_lake_settings"]
         )
     )

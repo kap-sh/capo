@@ -23,7 +23,7 @@ class UpdateOrganizationConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateOrganizationConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateOrganizationConfigurationRequest) -> dict:
     out: dict = {}
     if "auto_enable" in value:
         out["AutoEnable"] = value["auto_enable"]
@@ -31,7 +31,7 @@ def serialize_json(value: UpdateOrganizationConfigurationRequest) -> dict:
         import capo_securityhub.types.auto_enable_standards
 
         out["AutoEnableStandards"] = (
-            capo_securityhub.types.auto_enable_standards.serialize_json(
+            capo_securityhub.types.auto_enable_standards._serialize_json(
                 value["auto_enable_standards"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_json(value: UpdateOrganizationConfigurationRequest) -> dict:
         import capo_securityhub.types.organization_configuration
 
         out["OrganizationConfiguration"] = (
-            capo_securityhub.types.organization_configuration.serialize_json(
+            capo_securityhub.types.organization_configuration._serialize_json(
                 value["organization_configuration"]
             )
         )

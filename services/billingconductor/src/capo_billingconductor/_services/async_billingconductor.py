@@ -271,7 +271,7 @@ class AsyncbillingconductorClient:
         self.pricing_plan = AsyncPricingPlan(self)
         self.pricing_rule = AsyncPricingRule(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncbillingconductorClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -357,7 +357,7 @@ class AsyncbillingconductorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBillingGroupCostReport")
         )
         input_: capo_billingconductor.types.get_billing_group_cost_report_input.GetBillingGroupCostReportInput = {
@@ -449,7 +449,7 @@ class AsyncbillingconductorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBillingTransferPreference")
         )
         input_: capo_billingconductor.types.get_billing_transfer_preference_input.GetBillingTransferPreferenceInput = {
@@ -512,11 +512,11 @@ class AsyncbillingconductorClient:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.list_account_associations_output
 
-            return capo_billingconductor.types.list_account_associations_output.redact_sensitive(
+            return capo_billingconductor.types.list_account_associations_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAccountAssociations", redact_output=_redact_output),
         )
@@ -611,7 +611,7 @@ class AsyncbillingconductorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBillingGroupCostReports")
         )
         input_: capo_billingconductor.types.list_billing_group_cost_reports_input.ListBillingGroupCostReportsInput = {}
@@ -699,7 +699,7 @@ class AsyncbillingconductorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_billingconductor.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -751,7 +751,7 @@ class AsyncbillingconductorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_billingconductor.types.tag_resource_request.TagResourceRequest = {
@@ -804,7 +804,7 @@ class AsyncbillingconductorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_billingconductor.types.untag_resource_request.UntagResourceRequest = {
@@ -862,7 +862,7 @@ class AsyncbillingconductorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBillingTransferPreference")
         )
         input_: capo_billingconductor.types.update_billing_transfer_preference_input.UpdateBillingTransferPreferenceInput = {
@@ -940,13 +940,11 @@ class AsyncbillingconductorClient:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.create_billing_group_input
 
-            return (
-                capo_billingconductor.types.create_billing_group_input.redact_sensitive(
-                    input_
-                )
+            return capo_billingconductor.types.create_billing_group_input._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateBillingGroup", redact_input=_redact_input),
         )
@@ -1034,10 +1032,8 @@ class AsyncbillingconductorClient:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.update_billing_group_input
 
-            return (
-                capo_billingconductor.types.update_billing_group_input.redact_sensitive(
-                    input_
-                )
+            return capo_billingconductor.types.update_billing_group_input._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -1045,11 +1041,11 @@ class AsyncbillingconductorClient:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.update_billing_group_output
 
-            return capo_billingconductor.types.update_billing_group_output.redact_sensitive(
+            return capo_billingconductor.types.update_billing_group_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateBillingGroup",
@@ -1113,7 +1109,7 @@ class AsyncbillingconductorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBillingGroup")
         )
         input_: capo_billingconductor.types.delete_billing_group_input.DeleteBillingGroupInput = {
@@ -1182,13 +1178,11 @@ class AsyncbillingconductorClient:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.list_billing_groups_output
 
-            return (
-                capo_billingconductor.types.list_billing_groups_output.redact_sensitive(
-                    output
-                )
+            return capo_billingconductor.types.list_billing_groups_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListBillingGroups", redact_output=_redact_output),
         )
@@ -1283,7 +1277,7 @@ class AsyncbillingconductorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateAccounts")
         )
         input_: capo_billingconductor.types.associate_accounts_input.AssociateAccountsInput = {
@@ -1337,7 +1331,7 @@ class AsyncbillingconductorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateAccounts")
         )
         input_: capo_billingconductor.types.disassociate_accounts_input.DisassociateAccountsInput = {
@@ -1420,11 +1414,11 @@ class AsyncbillingconductorClient:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.create_custom_line_item_input
 
-            return capo_billingconductor.types.create_custom_line_item_input.redact_sensitive(
+            return capo_billingconductor.types.create_custom_line_item_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateCustomLineItem", redact_input=_redact_input),
         )
@@ -1512,7 +1506,7 @@ class AsyncbillingconductorClient:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.update_custom_line_item_input
 
-            return capo_billingconductor.types.update_custom_line_item_input.redact_sensitive(
+            return capo_billingconductor.types.update_custom_line_item_input._redact_sensitive(
                 input_
             )
 
@@ -1521,11 +1515,11 @@ class AsyncbillingconductorClient:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.update_custom_line_item_output
 
-            return capo_billingconductor.types.update_custom_line_item_output.redact_sensitive(
+            return capo_billingconductor.types.update_custom_line_item_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateCustomLineItem",
@@ -1591,7 +1585,7 @@ class AsyncbillingconductorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCustomLineItem")
         )
         input_: capo_billingconductor.types.delete_custom_line_item_input.DeleteCustomLineItemInput = {
@@ -1660,7 +1654,7 @@ class AsyncbillingconductorClient:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.list_custom_line_items_input
 
-            return capo_billingconductor.types.list_custom_line_items_input.redact_sensitive(
+            return capo_billingconductor.types.list_custom_line_items_input._redact_sensitive(
                 input_
             )
 
@@ -1669,11 +1663,11 @@ class AsyncbillingconductorClient:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.list_custom_line_items_output
 
-            return capo_billingconductor.types.list_custom_line_items_output.redact_sensitive(
+            return capo_billingconductor.types.list_custom_line_items_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListCustomLineItems",
@@ -1773,7 +1767,7 @@ class AsyncbillingconductorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchAssociateResourcesToCustomLineItem"),
         )
@@ -1833,7 +1827,7 @@ class AsyncbillingconductorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchDisassociateResourcesFromCustomLineItem"),
         )
@@ -1901,11 +1895,11 @@ class AsyncbillingconductorClient:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.list_custom_line_item_versions_output
 
-            return capo_billingconductor.types.list_custom_line_item_versions_output.redact_sensitive(
+            return capo_billingconductor.types.list_custom_line_item_versions_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListCustomLineItemVersions", redact_output=_redact_output
@@ -2008,7 +2002,7 @@ class AsyncbillingconductorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListResourcesAssociatedToCustomLineItem"),
         )
@@ -2125,12 +2119,12 @@ class AsyncbillingconductorClient:
             import capo_billingconductor.types.create_pricing_plan_input
 
             return (
-                capo_billingconductor.types.create_pricing_plan_input.redact_sensitive(
+                capo_billingconductor.types.create_pricing_plan_input._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreatePricingPlan", redact_input=_redact_input),
         )
@@ -2207,7 +2201,7 @@ class AsyncbillingconductorClient:
             import capo_billingconductor.types.update_pricing_plan_input
 
             return (
-                capo_billingconductor.types.update_pricing_plan_input.redact_sensitive(
+                capo_billingconductor.types.update_pricing_plan_input._redact_sensitive(
                     input_
                 )
             )
@@ -2217,13 +2211,11 @@ class AsyncbillingconductorClient:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.update_pricing_plan_output
 
-            return (
-                capo_billingconductor.types.update_pricing_plan_output.redact_sensitive(
-                    output
-                )
+            return capo_billingconductor.types.update_pricing_plan_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdatePricingPlan",
@@ -2284,7 +2276,7 @@ class AsyncbillingconductorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePricingPlan")
         )
         input_: capo_billingconductor.types.delete_pricing_plan_input.DeletePricingPlanInput = {
@@ -2351,12 +2343,12 @@ class AsyncbillingconductorClient:
             import capo_billingconductor.types.list_pricing_plans_output
 
             return (
-                capo_billingconductor.types.list_pricing_plans_output.redact_sensitive(
+                capo_billingconductor.types.list_pricing_plans_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListPricingPlans", redact_output=_redact_output),
         )
@@ -2449,7 +2441,7 @@ class AsyncbillingconductorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociatePricingRules")
         )
         input_: capo_billingconductor.types.associate_pricing_rules_input.AssociatePricingRulesInput = {
@@ -2503,7 +2495,7 @@ class AsyncbillingconductorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociatePricingRules")
         )
         input_: capo_billingconductor.types.disassociate_pricing_rules_input.DisassociatePricingRulesInput = {
@@ -2564,7 +2556,7 @@ class AsyncbillingconductorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListPricingPlansAssociatedWithPricingRule"),
         )
@@ -2692,12 +2684,12 @@ class AsyncbillingconductorClient:
             import capo_billingconductor.types.create_pricing_rule_input
 
             return (
-                capo_billingconductor.types.create_pricing_rule_input.redact_sensitive(
+                capo_billingconductor.types.create_pricing_rule_input._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreatePricingRule", redact_input=_redact_input),
         )
@@ -2798,7 +2790,7 @@ class AsyncbillingconductorClient:
             import capo_billingconductor.types.update_pricing_rule_input
 
             return (
-                capo_billingconductor.types.update_pricing_rule_input.redact_sensitive(
+                capo_billingconductor.types.update_pricing_rule_input._redact_sensitive(
                     input_
                 )
             )
@@ -2808,13 +2800,11 @@ class AsyncbillingconductorClient:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.update_pricing_rule_output
 
-            return (
-                capo_billingconductor.types.update_pricing_rule_output.redact_sensitive(
-                    output
-                )
+            return capo_billingconductor.types.update_pricing_rule_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdatePricingRule",
@@ -2881,7 +2871,7 @@ class AsyncbillingconductorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePricingRule")
         )
         input_: capo_billingconductor.types.delete_pricing_rule_input.DeletePricingRuleInput = {
@@ -2948,12 +2938,12 @@ class AsyncbillingconductorClient:
             import capo_billingconductor.types.list_pricing_rules_output
 
             return (
-                capo_billingconductor.types.list_pricing_rules_output.redact_sensitive(
+                capo_billingconductor.types.list_pricing_rules_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListPricingRules", redact_output=_redact_output),
         )
@@ -3052,7 +3042,7 @@ class AsyncbillingconductorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListPricingRulesAssociatedToPricingPlan"),
         )

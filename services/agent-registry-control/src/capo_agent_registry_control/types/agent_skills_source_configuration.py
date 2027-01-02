@@ -21,7 +21,7 @@ AgentSkillsSourceConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentSkillsSourceConfiguration) -> dict:
+def _serialize_json(value: AgentSkillsSourceConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AgentSkillsSourceConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: AgentSkillsSourceConfiguration) -> dict:
         import capo_agent_registry_control.types.s3_source_configuration
 
         return {
-            "s3": capo_agent_registry_control.types.s3_source_configuration.serialize_json(
+            "s3": capo_agent_registry_control.types.s3_source_configuration._serialize_json(
                 value["s3"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: AgentSkillsSourceConfiguration) -> dict:
         raise SerializationError("AgentSkillsSourceConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> AgentSkillsSourceConfiguration:
+def _deserialize_json(data: dict) -> AgentSkillsSourceConfiguration:
     if data.get("s3") is not None:
         import capo_agent_registry_control.types.s3_source_configuration
 
         return {
-            "s3": capo_agent_registry_control.types.s3_source_configuration.deserialize_json(
+            "s3": capo_agent_registry_control.types.s3_source_configuration._deserialize_json(
                 data["s3"]
             )
         }

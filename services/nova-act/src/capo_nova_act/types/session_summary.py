@@ -14,7 +14,7 @@ class SessionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SessionSummary:
+def _deserialize_json(data: dict) -> SessionSummary:
     out: SessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:
         out["session_id"] = data["sessionId"]

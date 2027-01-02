@@ -12,9 +12,9 @@ PhoneNumberAssociationName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PhoneNumberAssociationName) -> str:
+def _serialize_json(value: PhoneNumberAssociationName) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PhoneNumberAssociationName:
+def _deserialize_json(data: str) -> PhoneNumberAssociationName:
     return cast(PhoneNumberAssociationName, data)

@@ -21,13 +21,13 @@ class ListSessionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSessionsOutput:
+def _deserialize_json(data: dict) -> ListSessionsOutput:
     out: ListSessionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("sessionSummaries") is not None:
         import capo_bedrock_agentcore.types.session_summary_list
 
         out["session_summaries"] = (
-            capo_bedrock_agentcore.types.session_summary_list.deserialize_json(
+            capo_bedrock_agentcore.types.session_summary_list._deserialize_json(
                 data["sessionSummaries"]
             )
         )

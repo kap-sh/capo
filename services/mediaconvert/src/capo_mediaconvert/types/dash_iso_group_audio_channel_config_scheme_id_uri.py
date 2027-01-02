@@ -10,9 +10,9 @@ DashIsoGroupAudioChannelConfigSchemeIdUri: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashIsoGroupAudioChannelConfigSchemeIdUri) -> str:
+def _serialize_json(value: DashIsoGroupAudioChannelConfigSchemeIdUri) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DashIsoGroupAudioChannelConfigSchemeIdUri:
+def _deserialize_json(data: str) -> DashIsoGroupAudioChannelConfigSchemeIdUri:
     return cast(DashIsoGroupAudioChannelConfigSchemeIdUri, data)

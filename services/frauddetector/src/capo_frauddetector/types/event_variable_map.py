@@ -13,12 +13,12 @@ EventVariableMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: EventVariableMap) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: EventVariableMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def redact_sensitive(value: EventVariableMap) -> dict[str, Any]:
+def _redact_sensitive(value: EventVariableMap) -> dict[str, Any]:
     return dict.fromkeys(value, "*** Sensitive Data Redacted ***")

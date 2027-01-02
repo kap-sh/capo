@@ -24,13 +24,13 @@ class DeregisterDeviceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeregisterDeviceRequest) -> dict:
+def _serialize_json(value: DeregisterDeviceRequest) -> dict:
     out: dict = {}
     if "target_device_status" in value:
         import capo_workspaces_thin_client.types.target_device_status
 
         out["targetDeviceStatus"] = (
-            capo_workspaces_thin_client.types.target_device_status.serialize_json(
+            capo_workspaces_thin_client.types.target_device_status._serialize_json(
                 value["target_device_status"]
             )
         )

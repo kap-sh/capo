@@ -11,9 +11,9 @@ PredefinedAttributePurposeNameList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PredefinedAttributePurposeNameList) -> list:
+def _serialize_json(value: PredefinedAttributePurposeNameList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> PredefinedAttributePurposeNameList:
+def _deserialize_json(data: list) -> PredefinedAttributePurposeNameList:
     return [item for item in data if item is not None]

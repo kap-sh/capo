@@ -25,7 +25,7 @@ class CloudwatchMetricAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudwatchMetricAction) -> dict:
+def _serialize_json(value: CloudwatchMetricAction) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     out["metricNamespace"] = value["metric_namespace"]
@@ -37,7 +37,7 @@ def serialize_json(value: CloudwatchMetricAction) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CloudwatchMetricAction:
+def _deserialize_json(data: dict) -> CloudwatchMetricAction:
     out: CloudwatchMetricAction = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]

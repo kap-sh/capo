@@ -20,7 +20,7 @@ class StorageLensTableDestination(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: StorageLensTableDestination, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -30,12 +30,12 @@ def serialize_xml(
     if "encryption" in value:
         import capo_s3_control.types.storage_lens_data_export_encryption
 
-        capo_s3_control.types.storage_lens_data_export_encryption.serialize_xml(
+        capo_s3_control.types.storage_lens_data_export_encryption._serialize_xml(
             value["encryption"], el, "Encryption"
         )
 
 
-def deserialize_xml(el: Element) -> StorageLensTableDestination:
+def _deserialize_xml(el: Element) -> StorageLensTableDestination:
     out: StorageLensTableDestination = {}  # type: ignore[typeddict-item]
     child_is_enabled = el.find("IsEnabled")
     if child_is_enabled is not None:
@@ -47,7 +47,7 @@ def deserialize_xml(el: Element) -> StorageLensTableDestination:
         import capo_s3_control.types.storage_lens_data_export_encryption
 
         out["encryption"] = (
-            capo_s3_control.types.storage_lens_data_export_encryption.deserialize_xml(
+            capo_s3_control.types.storage_lens_data_export_encryption._deserialize_xml(
                 child_encryption
             )
         )

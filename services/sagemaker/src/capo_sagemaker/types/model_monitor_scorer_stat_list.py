@@ -11,7 +11,7 @@ ModelMonitorScorerStatList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ModelMonitorScorerStatList:
+def _deserialize_aws_json_1_1(data: list) -> ModelMonitorScorerStatList:
     import capo_sagemaker.types.model_monitor_scorer_stat
 
     out: ModelMonitorScorerStatList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ModelMonitorScorerStatList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.model_monitor_scorer_stat.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_monitor_scorer_stat._deserialize_aws_json_1_1(
                 item
             )
         )

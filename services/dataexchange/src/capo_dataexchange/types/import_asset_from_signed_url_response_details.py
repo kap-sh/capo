@@ -30,7 +30,7 @@ class ImportAssetFromSignedUrlResponseDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImportAssetFromSignedUrlResponseDetails:
+def _deserialize_json(data: dict) -> ImportAssetFromSignedUrlResponseDetails:
     out: ImportAssetFromSignedUrlResponseDetails = {}  # type: ignore[typeddict-item]
     if data.get("AssetName") is not None:
         out["asset_name"] = data["AssetName"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> ImportAssetFromSignedUrlResponseDetails:
         import capo_dataexchange.types.timestamp
 
         out["signed_url_expires_at"] = (
-            capo_dataexchange.types.timestamp.deserialize_json(
+            capo_dataexchange.types.timestamp._deserialize_json(
                 data["SignedUrlExpiresAt"]
             )
         )

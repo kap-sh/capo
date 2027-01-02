@@ -11,7 +11,7 @@ __listOfInputDeviceConfigurableAudioChannelPairConfig: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: __listOfInputDeviceConfigurableAudioChannelPairConfig,
 ) -> list:
     import capo_medialive.types.input_device_configurable_audio_channel_pair_config
@@ -19,7 +19,7 @@ def serialize_json(
     out: list = []
     for item in value:
         out.append(
-            capo_medialive.types.input_device_configurable_audio_channel_pair_config.serialize_json(
+            capo_medialive.types.input_device_configurable_audio_channel_pair_config._serialize_json(
                 item
             )
         )

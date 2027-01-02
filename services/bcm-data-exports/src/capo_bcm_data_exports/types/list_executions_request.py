@@ -20,7 +20,7 @@ class ListExecutionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListExecutionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListExecutionsRequest) -> dict:
     out: dict = {}
     out["ExportArn"] = value["export_arn"]
     if "max_results" in value:

@@ -9,7 +9,7 @@ class SloReportBurnRateInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SloReportBurnRateInput) -> dict:
+def _serialize_cbor(value: SloReportBurnRateInput) -> dict:
     out: dict = {}
     out["windowMinutes"] = value.get("window_minutes", 60)
     return out

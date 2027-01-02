@@ -18,7 +18,7 @@ class SubnetAndZone(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SubnetAndZone:
+def _deserialize_cbor(data: dict) -> SubnetAndZone:
     out: SubnetAndZone = {}  # type: ignore[typeddict-item]
     if data.get("subnetId") is not None:
         out["subnet_id"] = data["subnetId"]

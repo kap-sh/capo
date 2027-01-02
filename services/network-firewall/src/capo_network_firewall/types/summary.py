@@ -16,13 +16,13 @@ class Summary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Summary:
+def _deserialize_aws_json_1_0(data: dict) -> Summary:
     out: Summary = {}  # type: ignore[typeddict-item]
     if data.get("RuleSummaries") is not None:
         import capo_network_firewall.types.rule_summaries
 
         out["rule_summaries"] = (
-            capo_network_firewall.types.rule_summaries.deserialize_aws_json_1_0(
+            capo_network_firewall.types.rule_summaries._deserialize_aws_json_1_0(
                 data["RuleSummaries"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_0(data: dict) -> Summary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Summary:
+def _deserialize_cbor(data: dict) -> Summary:
     out: Summary = {}  # type: ignore[typeddict-item]
     if data.get("RuleSummaries") is not None:
         import capo_network_firewall.types.rule_summaries
 
         out["rule_summaries"] = (
-            capo_network_firewall.types.rule_summaries.deserialize_cbor(
+            capo_network_firewall.types.rule_summaries._deserialize_cbor(
                 data["RuleSummaries"]
             )
         )

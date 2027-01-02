@@ -14,12 +14,12 @@ class SqlRow(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SqlRow:
+def _deserialize_cbor(data: dict) -> SqlRow:
     out: SqlRow = {}  # type: ignore[typeddict-item]
     if data.get("values") is not None:
         import capo_context.types.sql_value_list
 
-        out["values"] = capo_context.types.sql_value_list.deserialize_cbor(
+        out["values"] = capo_context.types.sql_value_list._deserialize_cbor(
             data["values"]
         )
     else:
@@ -27,7 +27,7 @@ def deserialize_cbor(data: dict) -> SqlRow:
     return out
 
 
-def redact_sensitive(value: SqlRow) -> dict[str, Any]:
+def _redact_sensitive(value: SqlRow) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "values" in value:
         out["values"] = "*** Sensitive Data Redacted ***"

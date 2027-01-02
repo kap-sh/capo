@@ -11,9 +11,9 @@ ChannelContractLegalEntityNameFilterList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ChannelContractLegalEntityNameFilterList) -> list:
+def _serialize_aws_json_1_0(value: ChannelContractLegalEntityNameFilterList) -> list:
     return list(value)
 
 
-def redact_sensitive(value: ChannelContractLegalEntityNameFilterList) -> list[Any]:
+def _redact_sensitive(value: ChannelContractLegalEntityNameFilterList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

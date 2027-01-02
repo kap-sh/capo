@@ -36,12 +36,12 @@ SearchTypesResultItem: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchTypesResultItem:
+def _deserialize_json(data: dict) -> SearchTypesResultItem:
     if data.get("assetTypeItem") is not None:
         import capo_datazone.types.asset_type_item
 
         return {
-            "assetTypeItem": capo_datazone.types.asset_type_item.deserialize_json(
+            "assetTypeItem": capo_datazone.types.asset_type_item._deserialize_json(
                 data["assetTypeItem"]
             )
         }
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> SearchTypesResultItem:
         import capo_datazone.types.form_type_data
 
         return {
-            "formTypeItem": capo_datazone.types.form_type_data.deserialize_json(
+            "formTypeItem": capo_datazone.types.form_type_data._deserialize_json(
                 data["formTypeItem"]
             )
         }
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> SearchTypesResultItem:
         import capo_datazone.types.lineage_node_type_item
 
         return {
-            "lineageNodeTypeItem": capo_datazone.types.lineage_node_type_item.deserialize_json(
+            "lineageNodeTypeItem": capo_datazone.types.lineage_node_type_item._deserialize_json(
                 data["lineageNodeTypeItem"]
             )
         }
@@ -70,25 +70,25 @@ def deserialize_json(data: dict) -> SearchTypesResultItem:
         raise DeserializationError("SearchTypesResultItem: no recognized variant key")
 
 
-def redact_sensitive(value: SearchTypesResultItem) -> dict[str, Any]:
+def _redact_sensitive(value: SearchTypesResultItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "assetTypeItem" in value:
         import capo_datazone.types.asset_type_item
 
-        out["assetTypeItem"] = capo_datazone.types.asset_type_item.redact_sensitive(
+        out["assetTypeItem"] = capo_datazone.types.asset_type_item._redact_sensitive(
             value["assetTypeItem"]
         )
     if "formTypeItem" in value:
         import capo_datazone.types.form_type_data
 
-        out["formTypeItem"] = capo_datazone.types.form_type_data.redact_sensitive(
+        out["formTypeItem"] = capo_datazone.types.form_type_data._redact_sensitive(
             value["formTypeItem"]
         )
     if "lineageNodeTypeItem" in value:
         import capo_datazone.types.lineage_node_type_item
 
         out["lineageNodeTypeItem"] = (
-            capo_datazone.types.lineage_node_type_item.redact_sensitive(
+            capo_datazone.types.lineage_node_type_item._redact_sensitive(
                 value["lineageNodeTypeItem"]
             )
         )

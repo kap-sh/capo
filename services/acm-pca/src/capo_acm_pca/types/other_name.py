@@ -17,14 +17,14 @@ class OtherName(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OtherName) -> dict:
+def _serialize_aws_json_1_1(value: OtherName) -> dict:
     out: dict = {}
     out["TypeId"] = value["type_id"]
     out["Value"] = value["value"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OtherName:
+def _deserialize_aws_json_1_1(data: dict) -> OtherName:
     out: OtherName = {}  # type: ignore[typeddict-item]
     if data.get("TypeId") is not None:
         out["type_id"] = data["TypeId"]
@@ -38,14 +38,14 @@ def deserialize_aws_json_1_1(data: dict) -> OtherName:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OtherName) -> dict:
+def _serialize_cbor(value: OtherName) -> dict:
     out: dict = {}
     out["TypeId"] = value["type_id"]
     out["Value"] = value["value"]
     return out
 
 
-def deserialize_cbor(data: dict) -> OtherName:
+def _deserialize_cbor(data: dict) -> OtherName:
     out: OtherName = {}  # type: ignore[typeddict-item]
     if data.get("TypeId") is not None:
         out["type_id"] = data["TypeId"]

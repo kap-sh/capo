@@ -14,7 +14,7 @@ class DetectedDataDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DetectedDataDetails:
+def _deserialize_json(data: dict) -> DetectedDataDetails:
     out: DetectedDataDetails = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]

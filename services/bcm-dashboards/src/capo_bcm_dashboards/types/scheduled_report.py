@@ -59,7 +59,7 @@ class ScheduledReport(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ScheduledReport:
+def _deserialize_aws_json_1_0(data: dict) -> ScheduledReport:
     out: ScheduledReport = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduledReport:
         import capo_bcm_dashboards.types.schedule_config
 
         out["schedule_config"] = (
-            capo_bcm_dashboards.types.schedule_config.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.schedule_config._deserialize_aws_json_1_0(
                 data["scheduleConfig"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduledReport:
         import capo_bcm_dashboards.types.widget_id_list
 
         out["widget_ids"] = (
-            capo_bcm_dashboards.types.widget_id_list.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.widget_id_list._deserialize_aws_json_1_0(
                 data["widgetIds"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduledReport:
         import capo_bcm_dashboards.types.date_time_range
 
         out["widget_date_range_override"] = (
-            capo_bcm_dashboards.types.date_time_range.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.date_time_range._deserialize_aws_json_1_0(
                 data["widgetDateRangeOverride"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduledReport:
         import capo_bcm_dashboards.types.generic_time_stamp
 
         out["created_at"] = (
-            capo_bcm_dashboards.types.generic_time_stamp.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.generic_time_stamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduledReport:
         import capo_bcm_dashboards.types.generic_time_stamp
 
         out["updated_at"] = (
-            capo_bcm_dashboards.types.generic_time_stamp.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.generic_time_stamp._deserialize_aws_json_1_0(
                 data["updatedAt"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduledReport:
         import capo_bcm_dashboards.types.generic_time_stamp
 
         out["last_execution_at"] = (
-            capo_bcm_dashboards.types.generic_time_stamp.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.generic_time_stamp._deserialize_aws_json_1_0(
                 data["lastExecutionAt"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduledReport:
         import capo_bcm_dashboards.types.health_status
 
         out["health_status"] = (
-            capo_bcm_dashboards.types.health_status.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.health_status._deserialize_aws_json_1_0(
                 data["healthStatus"]
             )
         )

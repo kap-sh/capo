@@ -26,7 +26,7 @@ class Scte35SpliceInsert(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scte35SpliceInsert) -> dict:
+def _serialize_json(value: Scte35SpliceInsert) -> dict:
     out: dict = {}
     if "ad_avail_offset" in value:
         out["adAvailOffset"] = value["ad_avail_offset"]
@@ -34,7 +34,7 @@ def serialize_json(value: Scte35SpliceInsert) -> dict:
         import capo_medialive.types.scte35_splice_insert_no_regional_blackout_behavior
 
         out["noRegionalBlackoutFlag"] = (
-            capo_medialive.types.scte35_splice_insert_no_regional_blackout_behavior.serialize_json(
+            capo_medialive.types.scte35_splice_insert_no_regional_blackout_behavior._serialize_json(
                 value["no_regional_blackout_flag"]
             )
         )
@@ -42,14 +42,14 @@ def serialize_json(value: Scte35SpliceInsert) -> dict:
         import capo_medialive.types.scte35_splice_insert_web_delivery_allowed_behavior
 
         out["webDeliveryAllowedFlag"] = (
-            capo_medialive.types.scte35_splice_insert_web_delivery_allowed_behavior.serialize_json(
+            capo_medialive.types.scte35_splice_insert_web_delivery_allowed_behavior._serialize_json(
                 value["web_delivery_allowed_flag"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Scte35SpliceInsert:
+def _deserialize_json(data: dict) -> Scte35SpliceInsert:
     out: Scte35SpliceInsert = {}  # type: ignore[typeddict-item]
     if data.get("adAvailOffset") is not None:
         out["ad_avail_offset"] = data["adAvailOffset"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> Scte35SpliceInsert:
         import capo_medialive.types.scte35_splice_insert_no_regional_blackout_behavior
 
         out["no_regional_blackout_flag"] = (
-            capo_medialive.types.scte35_splice_insert_no_regional_blackout_behavior.deserialize_json(
+            capo_medialive.types.scte35_splice_insert_no_regional_blackout_behavior._deserialize_json(
                 data["noRegionalBlackoutFlag"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> Scte35SpliceInsert:
         import capo_medialive.types.scte35_splice_insert_web_delivery_allowed_behavior
 
         out["web_delivery_allowed_flag"] = (
-            capo_medialive.types.scte35_splice_insert_web_delivery_allowed_behavior.deserialize_json(
+            capo_medialive.types.scte35_splice_insert_web_delivery_allowed_behavior._deserialize_json(
                 data["webDeliveryAllowedFlag"]
             )
         )

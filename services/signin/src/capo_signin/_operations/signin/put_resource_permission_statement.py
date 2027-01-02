@@ -34,27 +34,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_signin.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_signin.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_signin.errors.conflict_exception.ConflictException.from_json(
+            raise capo_signin.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_signin.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_signin.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_signin.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_json(
+            raise capo_signin.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsError":
-            raise capo_signin.errors.too_many_requests_error.TooManyRequestsError.from_json(
+            raise capo_signin.errors.too_many_requests_error.TooManyRequestsError._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_signin.errors.validation_exception.ValidationException.from_json(
+            raise capo_signin.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -64,7 +64,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_signin.types.put_resource_permission_statement_output.PutResourcePermissionStatementOutput:
-    out: capo_signin.types.put_resource_permission_statement_output.PutResourcePermissionStatementOutput = capo_signin.types.put_resource_permission_statement_output.deserialize_json(
+    out: capo_signin.types.put_resource_permission_statement_output.PutResourcePermissionStatementOutput = capo_signin.types.put_resource_permission_statement_output._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -73,7 +73,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_signin.types.put_resource_permission_statement_output.PutResourcePermissionStatementOutput:
-    out: capo_signin.types.put_resource_permission_statement_output.PutResourcePermissionStatementOutput = capo_signin.types.put_resource_permission_statement_output.deserialize_json(
+    out: capo_signin.types.put_resource_permission_statement_output.PutResourcePermissionStatementOutput = capo_signin.types.put_resource_permission_statement_output._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -125,7 +125,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_signin.types.put_resource_permission_statement_input.serialize_json(
+        capo_signin.types.put_resource_permission_statement_input._serialize_json(
             input_
         ),
         allow_nan=False,

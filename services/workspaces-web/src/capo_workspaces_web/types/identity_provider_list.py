@@ -11,7 +11,7 @@ IdentityProviderList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IdentityProviderList:
+def _deserialize_json(data: list) -> IdentityProviderList:
     import capo_workspaces_web.types.identity_provider_summary
 
     out: IdentityProviderList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> IdentityProviderList:
         if item is None:
             continue
         out.append(
-            capo_workspaces_web.types.identity_provider_summary.deserialize_json(item)
+            capo_workspaces_web.types.identity_provider_summary._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: IdentityProviderList) -> list[Any]:
+def _redact_sensitive(value: IdentityProviderList) -> list[Any]:
     import capo_workspaces_web.types.identity_provider_summary
 
     return [
-        capo_workspaces_web.types.identity_provider_summary.redact_sensitive(item)
+        capo_workspaces_web.types.identity_provider_summary._redact_sensitive(item)
         for item in value
     ]

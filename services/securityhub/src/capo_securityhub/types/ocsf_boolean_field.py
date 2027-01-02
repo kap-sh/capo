@@ -10,9 +10,9 @@ OcsfBooleanField: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OcsfBooleanField) -> str:
+def _serialize_json(value: OcsfBooleanField) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OcsfBooleanField:
+def _deserialize_json(data: str) -> OcsfBooleanField:
     return cast(OcsfBooleanField, data)

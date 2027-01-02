@@ -31,7 +31,7 @@ class DaemonDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DaemonDetail:
+def _deserialize_aws_json_1_1(data: dict) -> DaemonDetail:
     out: DaemonDetail = {}  # type: ignore[typeddict-item]
     if data.get("daemonArn") is not None:
         out["daemon_arn"] = data["daemonArn"]
@@ -40,14 +40,14 @@ def deserialize_aws_json_1_1(data: dict) -> DaemonDetail:
     if data.get("status") is not None:
         import capo_ecs.types.daemon_status
 
-        out["status"] = capo_ecs.types.daemon_status.deserialize_aws_json_1_1(
+        out["status"] = capo_ecs.types.daemon_status._deserialize_aws_json_1_1(
             data["status"]
         )
     if data.get("currentRevisions") is not None:
         import capo_ecs.types.daemon_revision_detail_list
 
         out["current_revisions"] = (
-            capo_ecs.types.daemon_revision_detail_list.deserialize_aws_json_1_1(
+            capo_ecs.types.daemon_revision_detail_list._deserialize_aws_json_1_1(
                 data["currentRevisions"]
             )
         )
@@ -56,13 +56,13 @@ def deserialize_aws_json_1_1(data: dict) -> DaemonDetail:
     if data.get("createdAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["created_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["updated_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["updatedAt"]
         )
     return out

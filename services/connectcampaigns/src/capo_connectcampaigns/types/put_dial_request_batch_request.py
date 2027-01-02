@@ -15,23 +15,23 @@ class PutDialRequestBatchRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutDialRequestBatchRequest) -> dict:
+def _serialize_json(value: PutDialRequestBatchRequest) -> dict:
     out: dict = {}
     import capo_connectcampaigns.types.dial_request_list
 
-    out["dialRequests"] = capo_connectcampaigns.types.dial_request_list.serialize_json(
+    out["dialRequests"] = capo_connectcampaigns.types.dial_request_list._serialize_json(
         value["dial_requests"]
     )
     return out
 
 
-def redact_sensitive(value: PutDialRequestBatchRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutDialRequestBatchRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "dial_requests" in value:
         import capo_connectcampaigns.types.dial_request_list
 
         out["dial_requests"] = (
-            capo_connectcampaigns.types.dial_request_list.redact_sensitive(
+            capo_connectcampaigns.types.dial_request_list._redact_sensitive(
                 value["dial_requests"]
             )
         )

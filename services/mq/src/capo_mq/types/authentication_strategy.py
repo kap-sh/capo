@@ -11,9 +11,9 @@ AuthenticationStrategy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthenticationStrategy) -> str:
+def _serialize_json(value: AuthenticationStrategy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AuthenticationStrategy:
+def _deserialize_json(data: str) -> AuthenticationStrategy:
     return cast(AuthenticationStrategy, data)

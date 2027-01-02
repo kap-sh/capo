@@ -17,7 +17,7 @@ class TopicFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicFilter) -> dict:
+def _serialize_json(value: TopicFilter) -> dict:
     out: dict = {}
     if "topic_name" in value:
         out["TopicName"] = value["topic_name"]

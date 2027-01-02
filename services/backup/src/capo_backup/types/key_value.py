@@ -11,14 +11,14 @@ class KeyValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KeyValue) -> dict:
+def _serialize_json(value: KeyValue) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     out["Value"] = value["value"]
     return out
 
 
-def deserialize_json(data: dict) -> KeyValue:
+def _deserialize_json(data: dict) -> KeyValue:
     out: KeyValue = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]

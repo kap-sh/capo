@@ -20,6 +20,6 @@ class DescribePipelineRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribePipelineRequest) -> dict:
+def _serialize_json(value: DescribePipelineRequest) -> dict:
     out: dict = {}
     return out

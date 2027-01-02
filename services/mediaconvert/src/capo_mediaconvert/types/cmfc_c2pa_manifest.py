@@ -10,9 +10,9 @@ CmfcC2paManifest: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmfcC2paManifest) -> str:
+def _serialize_json(value: CmfcC2paManifest) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CmfcC2paManifest:
+def _deserialize_json(data: str) -> CmfcC2paManifest:
     return cast(CmfcC2paManifest, data)

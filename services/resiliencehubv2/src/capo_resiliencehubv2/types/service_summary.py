@@ -73,7 +73,7 @@ class ServiceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceSummary:
+def _deserialize_json(data: dict) -> ServiceSummary:
     out: ServiceSummary = {}  # type: ignore[typeddict-item]
     if data.get("serviceArn") is not None:
         out["service_arn"] = data["serviceArn"]
@@ -87,14 +87,14 @@ def deserialize_json(data: dict) -> ServiceSummary:
         import capo_resiliencehubv2.types.associated_system_list
 
         out["associated_systems"] = (
-            capo_resiliencehubv2.types.associated_system_list.deserialize_json(
+            capo_resiliencehubv2.types.associated_system_list._deserialize_json(
                 data["associatedSystems"]
             )
         )
     if data.get("regions") is not None:
         import capo_resiliencehubv2.types.region_list
 
-        out["regions"] = capo_resiliencehubv2.types.region_list.deserialize_json(
+        out["regions"] = capo_resiliencehubv2.types.region_list._deserialize_json(
             data["regions"]
         )
     if data.get("policyArn") is not None:
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> ServiceSummary:
         import capo_resiliencehubv2.types.assessment_status
 
         out["assessment_status"] = (
-            capo_resiliencehubv2.types.assessment_status.deserialize_json(
+            capo_resiliencehubv2.types.assessment_status._deserialize_json(
                 data["assessmentStatus"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> ServiceSummary:
         import capo_resiliencehubv2.types.dev_ops_agent_connection_status
 
         out["dev_ops_agent_status"] = (
-            capo_resiliencehubv2.types.dev_ops_agent_connection_status.deserialize_json(
+            capo_resiliencehubv2.types.dev_ops_agent_connection_status._deserialize_json(
                 data["devOpsAgentStatus"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> ServiceSummary:
         import capo_resiliencehubv2.types.dependency_discovery_config
 
         out["dependency_discovery"] = (
-            capo_resiliencehubv2.types.dependency_discovery_config.deserialize_json(
+            capo_resiliencehubv2.types.dependency_discovery_config._deserialize_json(
                 data["dependencyDiscovery"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_json(data: dict) -> ServiceSummary:
         import capo_resiliencehubv2.types.achievability
 
         out["achievability"] = (
-            capo_resiliencehubv2.types.achievability.deserialize_json(
+            capo_resiliencehubv2.types.achievability._deserialize_json(
                 data["achievability"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_json(data: dict) -> ServiceSummary:
         import capo_resiliencehubv2.types.resilience_score_summary
 
         out["resilience_score"] = (
-            capo_resiliencehubv2.types.resilience_score_summary.deserialize_json(
+            capo_resiliencehubv2.types.resilience_score_summary._deserialize_json(
                 data["resilienceScore"]
             )
         )
@@ -155,7 +155,7 @@ def deserialize_json(data: dict) -> ServiceSummary:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -163,7 +163,7 @@ def deserialize_json(data: dict) -> ServiceSummary:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

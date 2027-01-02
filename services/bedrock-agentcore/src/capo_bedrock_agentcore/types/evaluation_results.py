@@ -11,7 +11,7 @@ EvaluationResults: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EvaluationResults:
+def _deserialize_json(data: list) -> EvaluationResults:
     import capo_bedrock_agentcore.types.evaluation_result_content
 
     out: EvaluationResults = []
@@ -19,17 +19,17 @@ def deserialize_json(data: list) -> EvaluationResults:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore.types.evaluation_result_content.deserialize_json(
+            capo_bedrock_agentcore.types.evaluation_result_content._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: EvaluationResults) -> list[Any]:
+def _redact_sensitive(value: EvaluationResults) -> list[Any]:
     import capo_bedrock_agentcore.types.evaluation_result_content
 
     return [
-        capo_bedrock_agentcore.types.evaluation_result_content.redact_sensitive(item)
+        capo_bedrock_agentcore.types.evaluation_result_content._redact_sensitive(item)
         for item in value
     ]

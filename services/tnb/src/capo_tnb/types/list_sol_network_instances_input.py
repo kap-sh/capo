@@ -16,6 +16,6 @@ class ListSolNetworkInstancesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSolNetworkInstancesInput) -> dict:
+def _serialize_json(value: ListSolNetworkInstancesInput) -> dict:
     out: dict = {}
     return out

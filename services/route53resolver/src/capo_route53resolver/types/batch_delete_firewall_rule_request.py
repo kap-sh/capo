@@ -14,12 +14,12 @@ class BatchDeleteFirewallRuleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchDeleteFirewallRuleRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchDeleteFirewallRuleRequest) -> dict:
     out: dict = {}
     import capo_route53resolver.types.delete_firewall_rule_entries
 
     out["DeleteFirewallRuleEntries"] = (
-        capo_route53resolver.types.delete_firewall_rule_entries.serialize_aws_json_1_1(
+        capo_route53resolver.types.delete_firewall_rule_entries._serialize_aws_json_1_1(
             value["delete_firewall_rule_entries"]
         )
     )

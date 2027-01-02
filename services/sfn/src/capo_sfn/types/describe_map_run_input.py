@@ -14,7 +14,7 @@ class DescribeMapRunInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeMapRunInput) -> dict:
+def _serialize_aws_json_1_0(value: DescribeMapRunInput) -> dict:
     out: dict = {}
     out["mapRunArn"] = value["map_run_arn"]
     return out

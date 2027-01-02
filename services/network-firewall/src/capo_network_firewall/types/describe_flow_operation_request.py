@@ -36,7 +36,7 @@ class DescribeFlowOperationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeFlowOperationRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeFlowOperationRequest) -> dict:
     out: dict = {}
     out["FirewallArn"] = value["firewall_arn"]
     if "availability_zone" in value:
@@ -52,7 +52,7 @@ def serialize_aws_json_1_0(value: DescribeFlowOperationRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeFlowOperationRequest) -> dict:
+def _serialize_cbor(value: DescribeFlowOperationRequest) -> dict:
     out: dict = {}
     out["FirewallArn"] = value["firewall_arn"]
     if "availability_zone" in value:

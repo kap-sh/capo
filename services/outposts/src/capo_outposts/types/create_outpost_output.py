@@ -13,10 +13,10 @@ class CreateOutpostOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateOutpostOutput:
+def _deserialize_json(data: dict) -> CreateOutpostOutput:
     out: CreateOutpostOutput = {}  # type: ignore[typeddict-item]
     if data.get("Outpost") is not None:
         import capo_outposts.types.outpost
 
-        out["outpost"] = capo_outposts.types.outpost.deserialize_json(data["Outpost"])
+        out["outpost"] = capo_outposts.types.outpost._deserialize_json(data["Outpost"])
     return out

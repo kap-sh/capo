@@ -20,7 +20,7 @@ class InvalidSnsTopicException_(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> InvalidSnsTopicException_:
+def _deserialize_query(el: Element) -> InvalidSnsTopicException_:
     out: InvalidSnsTopicException_ = {}  # type: ignore[typeddict-item]
     child_topic = el.find("Topic")
     if child_topic is not None:
@@ -54,7 +54,7 @@ class InvalidSnsTopicException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_query(
+    def _from_query(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidSnsTopicException":
-        return cls(deserialize_query(el), message, response=response)
+        return cls(_deserialize_query(el), message, response=response)

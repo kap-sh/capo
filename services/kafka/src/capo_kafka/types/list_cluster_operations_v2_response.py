@@ -19,13 +19,13 @@ class ListClusterOperationsV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListClusterOperationsV2Response:
+def _deserialize_json(data: dict) -> ListClusterOperationsV2Response:
     out: ListClusterOperationsV2Response = {}  # type: ignore[typeddict-item]
     if data.get("clusterOperationInfoList") is not None:
         import capo_kafka.types.__list_of_cluster_operation_v2_summary
 
         out["cluster_operation_info_list"] = (
-            capo_kafka.types.__list_of_cluster_operation_v2_summary.deserialize_json(
+            capo_kafka.types.__list_of_cluster_operation_v2_summary._deserialize_json(
                 data["clusterOperationInfoList"]
             )
         )

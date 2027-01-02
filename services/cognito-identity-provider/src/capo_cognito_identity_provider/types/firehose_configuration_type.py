@@ -14,14 +14,14 @@ class FirehoseConfigurationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FirehoseConfigurationType) -> dict:
+def _serialize_aws_json_1_1(value: FirehoseConfigurationType) -> dict:
     out: dict = {}
     if "stream_arn" in value:
         out["StreamArn"] = value["stream_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FirehoseConfigurationType:
+def _deserialize_aws_json_1_1(data: dict) -> FirehoseConfigurationType:
     out: FirehoseConfigurationType = {}  # type: ignore[typeddict-item]
     if data.get("StreamArn") is not None:
         out["stream_arn"] = data["StreamArn"]

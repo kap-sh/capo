@@ -14,6 +14,6 @@ class DeleteMLConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteMLConfigurationRequest) -> dict:
+def _serialize_json(value: DeleteMLConfigurationRequest) -> dict:
     out: dict = {}
     return out

@@ -51,13 +51,13 @@ class AssetBundleImportJobOverrideTags(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleImportJobOverrideTags) -> dict:
+def _serialize_json(value: AssetBundleImportJobOverrideTags) -> dict:
     out: dict = {}
     if "vpc_connections" in value:
         import capo_quicksight.types.asset_bundle_import_job_vpc_connection_override_tags_list
 
         out["VPCConnections"] = (
-            capo_quicksight.types.asset_bundle_import_job_vpc_connection_override_tags_list.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_vpc_connection_override_tags_list._serialize_json(
                 value["vpc_connections"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_json(value: AssetBundleImportJobOverrideTags) -> dict:
         import capo_quicksight.types.asset_bundle_import_job_data_source_override_tags_list
 
         out["DataSources"] = (
-            capo_quicksight.types.asset_bundle_import_job_data_source_override_tags_list.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_data_source_override_tags_list._serialize_json(
                 value["data_sources"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_json(value: AssetBundleImportJobOverrideTags) -> dict:
         import capo_quicksight.types.asset_bundle_import_job_data_set_override_tags_list
 
         out["DataSets"] = (
-            capo_quicksight.types.asset_bundle_import_job_data_set_override_tags_list.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_data_set_override_tags_list._serialize_json(
                 value["data_sets"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_json(value: AssetBundleImportJobOverrideTags) -> dict:
         import capo_quicksight.types.asset_bundle_import_job_theme_override_tags_list
 
         out["Themes"] = (
-            capo_quicksight.types.asset_bundle_import_job_theme_override_tags_list.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_theme_override_tags_list._serialize_json(
                 value["themes"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_json(value: AssetBundleImportJobOverrideTags) -> dict:
         import capo_quicksight.types.asset_bundle_import_job_analysis_override_tags_list
 
         out["Analyses"] = (
-            capo_quicksight.types.asset_bundle_import_job_analysis_override_tags_list.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_analysis_override_tags_list._serialize_json(
                 value["analyses"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_json(value: AssetBundleImportJobOverrideTags) -> dict:
         import capo_quicksight.types.asset_bundle_import_job_dashboard_override_tags_list
 
         out["Dashboards"] = (
-            capo_quicksight.types.asset_bundle_import_job_dashboard_override_tags_list.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_dashboard_override_tags_list._serialize_json(
                 value["dashboards"]
             )
         )
@@ -105,7 +105,7 @@ def serialize_json(value: AssetBundleImportJobOverrideTags) -> dict:
         import capo_quicksight.types.asset_bundle_import_job_folder_override_tags_list
 
         out["Folders"] = (
-            capo_quicksight.types.asset_bundle_import_job_folder_override_tags_list.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_folder_override_tags_list._serialize_json(
                 value["folders"]
             )
         )
@@ -113,20 +113,20 @@ def serialize_json(value: AssetBundleImportJobOverrideTags) -> dict:
         import capo_quicksight.types.asset_bundle_import_job_topic_v2_override_tags_list
 
         out["TopicsV2"] = (
-            capo_quicksight.types.asset_bundle_import_job_topic_v2_override_tags_list.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_topic_v2_override_tags_list._serialize_json(
                 value["topics_v2"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AssetBundleImportJobOverrideTags:
+def _deserialize_json(data: dict) -> AssetBundleImportJobOverrideTags:
     out: AssetBundleImportJobOverrideTags = {}  # type: ignore[typeddict-item]
     if data.get("VPCConnections") is not None:
         import capo_quicksight.types.asset_bundle_import_job_vpc_connection_override_tags_list
 
         out["vpc_connections"] = (
-            capo_quicksight.types.asset_bundle_import_job_vpc_connection_override_tags_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_vpc_connection_override_tags_list._deserialize_json(
                 data["VPCConnections"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobOverrideTags:
         import capo_quicksight.types.asset_bundle_import_job_data_source_override_tags_list
 
         out["data_sources"] = (
-            capo_quicksight.types.asset_bundle_import_job_data_source_override_tags_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_data_source_override_tags_list._deserialize_json(
                 data["DataSources"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobOverrideTags:
         import capo_quicksight.types.asset_bundle_import_job_data_set_override_tags_list
 
         out["data_sets"] = (
-            capo_quicksight.types.asset_bundle_import_job_data_set_override_tags_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_data_set_override_tags_list._deserialize_json(
                 data["DataSets"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobOverrideTags:
         import capo_quicksight.types.asset_bundle_import_job_theme_override_tags_list
 
         out["themes"] = (
-            capo_quicksight.types.asset_bundle_import_job_theme_override_tags_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_theme_override_tags_list._deserialize_json(
                 data["Themes"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobOverrideTags:
         import capo_quicksight.types.asset_bundle_import_job_analysis_override_tags_list
 
         out["analyses"] = (
-            capo_quicksight.types.asset_bundle_import_job_analysis_override_tags_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_analysis_override_tags_list._deserialize_json(
                 data["Analyses"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobOverrideTags:
         import capo_quicksight.types.asset_bundle_import_job_dashboard_override_tags_list
 
         out["dashboards"] = (
-            capo_quicksight.types.asset_bundle_import_job_dashboard_override_tags_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_dashboard_override_tags_list._deserialize_json(
                 data["Dashboards"]
             )
         )
@@ -174,7 +174,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobOverrideTags:
         import capo_quicksight.types.asset_bundle_import_job_folder_override_tags_list
 
         out["folders"] = (
-            capo_quicksight.types.asset_bundle_import_job_folder_override_tags_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_folder_override_tags_list._deserialize_json(
                 data["Folders"]
             )
         )
@@ -182,7 +182,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobOverrideTags:
         import capo_quicksight.types.asset_bundle_import_job_topic_v2_override_tags_list
 
         out["topics_v2"] = (
-            capo_quicksight.types.asset_bundle_import_job_topic_v2_override_tags_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_topic_v2_override_tags_list._deserialize_json(
                 data["TopicsV2"]
             )
         )

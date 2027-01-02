@@ -33,13 +33,13 @@ class ListBillScenariosRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListBillScenariosRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListBillScenariosRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_bcm_pricing_calculator.types.list_bill_scenarios_filters
 
         out["filters"] = (
-            capo_bcm_pricing_calculator.types.list_bill_scenarios_filters.serialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.list_bill_scenarios_filters._serialize_aws_json_1_0(
                 value["filters"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: ListBillScenariosRequest) -> dict:
         import capo_bcm_pricing_calculator.types.filter_timestamp
 
         out["createdAtFilter"] = (
-            capo_bcm_pricing_calculator.types.filter_timestamp.serialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.filter_timestamp._serialize_aws_json_1_0(
                 value["created_at_filter"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_0(value: ListBillScenariosRequest) -> dict:
         import capo_bcm_pricing_calculator.types.filter_timestamp
 
         out["expiresAtFilter"] = (
-            capo_bcm_pricing_calculator.types.filter_timestamp.serialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.filter_timestamp._serialize_aws_json_1_0(
                 value["expires_at_filter"]
             )
         )

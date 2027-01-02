@@ -20,12 +20,12 @@ class GetSolFunctionPackageMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSolFunctionPackageMetadata:
+def _deserialize_json(data: dict) -> GetSolFunctionPackageMetadata:
     out: GetSolFunctionPackageMetadata = {}  # type: ignore[typeddict-item]
     if data.get("vnfd") is not None:
         import capo_tnb.types.function_artifact_meta
 
-        out["vnfd"] = capo_tnb.types.function_artifact_meta.deserialize_json(
+        out["vnfd"] = capo_tnb.types.function_artifact_meta._deserialize_json(
             data["vnfd"]
         )
     if data.get("createdAt") is not None:

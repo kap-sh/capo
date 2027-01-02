@@ -13,19 +13,19 @@ SecondaryNetworkList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SecondaryNetworkList:
+def _deserialize_ec2_query(el: Element) -> SecondaryNetworkList:
     import capo_ec2.types.secondary_network
 
     out: SecondaryNetworkList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.secondary_network.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.secondary_network._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> SecondaryNetworkList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> SecondaryNetworkList:
     import capo_ec2.types.secondary_network
 
     out: SecondaryNetworkList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.secondary_network.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.secondary_network._deserialize_ec2_query(child))
     return out

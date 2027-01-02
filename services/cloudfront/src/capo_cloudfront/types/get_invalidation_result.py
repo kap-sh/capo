@@ -16,13 +16,13 @@ class GetInvalidationResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetInvalidationResult:
+def _deserialize_xml(el: Element) -> GetInvalidationResult:
     out: GetInvalidationResult = {}  # type: ignore[typeddict-item]
     child_invalidation = el.find("Invalidation")
     if child_invalidation is not None:
         import capo_cloudfront.types.invalidation
 
-        out["invalidation"] = capo_cloudfront.types.invalidation.deserialize_xml(
+        out["invalidation"] = capo_cloudfront.types.invalidation._deserialize_xml(
             child_invalidation
         )
     return out

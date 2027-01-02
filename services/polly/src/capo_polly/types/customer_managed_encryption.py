@@ -19,19 +19,19 @@ class CustomerManagedEncryption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomerManagedEncryption) -> dict:
+def _serialize_json(value: CustomerManagedEncryption) -> dict:
     out: dict = {}
     out["KmsKeyArn"] = value["kms_key_arn"]
     if "encryption_context" in value:
         import capo_polly.types.encryption_context
 
-        out["EncryptionContext"] = capo_polly.types.encryption_context.serialize_json(
+        out["EncryptionContext"] = capo_polly.types.encryption_context._serialize_json(
             value["encryption_context"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CustomerManagedEncryption:
+def _deserialize_json(data: dict) -> CustomerManagedEncryption:
     out: CustomerManagedEncryption = {}  # type: ignore[typeddict-item]
     if data.get("KmsKeyArn") is not None:
         out["kms_key_arn"] = data["KmsKeyArn"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> CustomerManagedEncryption:
         import capo_polly.types.encryption_context
 
         out["encryption_context"] = (
-            capo_polly.types.encryption_context.deserialize_json(
+            capo_polly.types.encryption_context._deserialize_json(
                 data["EncryptionContext"]
             )
         )

@@ -30,9 +30,9 @@ AMITypes: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AMITypes) -> str:
+def _serialize_json(value: AMITypes) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AMITypes:
+def _deserialize_json(data: str) -> AMITypes:
     return cast(AMITypes, data)

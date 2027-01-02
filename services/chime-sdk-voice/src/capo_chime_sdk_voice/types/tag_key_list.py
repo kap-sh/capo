@@ -9,9 +9,9 @@ TagKeyList: TypeAlias = list["capo_chime_sdk_voice.types.tag_key.TagKey"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagKeyList) -> list:
+def _serialize_json(value: TagKeyList) -> list:
     return list(value)
 
 
-def redact_sensitive(value: TagKeyList) -> list[Any]:
+def _redact_sensitive(value: TagKeyList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

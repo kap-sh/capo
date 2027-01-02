@@ -22,22 +22,24 @@ class DescribeInsightsRefreshResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeInsightsRefreshResponse:
+def _deserialize_json(data: dict) -> DescribeInsightsRefreshResponse:
     out: DescribeInsightsRefreshResponse = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
     if data.get("status") is not None:
         import capo_eks.types.insights_refresh_status
 
-        out["status"] = capo_eks.types.insights_refresh_status.deserialize_json(
+        out["status"] = capo_eks.types.insights_refresh_status._deserialize_json(
             data["status"]
         )
     if data.get("startedAt") is not None:
         import capo_eks.types.timestamp
 
-        out["started_at"] = capo_eks.types.timestamp.deserialize_json(data["startedAt"])
+        out["started_at"] = capo_eks.types.timestamp._deserialize_json(
+            data["startedAt"]
+        )
     if data.get("endedAt") is not None:
         import capo_eks.types.timestamp
 
-        out["ended_at"] = capo_eks.types.timestamp.deserialize_json(data["endedAt"])
+        out["ended_at"] = capo_eks.types.timestamp._deserialize_json(data["endedAt"])
     return out

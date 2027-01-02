@@ -16,25 +16,25 @@ class TransformationOutputDataConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TransformationOutputDataConfig) -> dict:
+def _serialize_aws_json_1_0(value: TransformationOutputDataConfig) -> dict:
     out: dict = {}
     import capo_healthlake.types.data_transformation_s3_configuration
 
     out["S3Configuration"] = (
-        capo_healthlake.types.data_transformation_s3_configuration.serialize_aws_json_1_0(
+        capo_healthlake.types.data_transformation_s3_configuration._serialize_aws_json_1_0(
             value["s3_configuration"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> TransformationOutputDataConfig:
+def _deserialize_aws_json_1_0(data: dict) -> TransformationOutputDataConfig:
     out: TransformationOutputDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("S3Configuration") is not None:
         import capo_healthlake.types.data_transformation_s3_configuration
 
         out["s3_configuration"] = (
-            capo_healthlake.types.data_transformation_s3_configuration.deserialize_aws_json_1_0(
+            capo_healthlake.types.data_transformation_s3_configuration._deserialize_aws_json_1_0(
                 data["S3Configuration"]
             )
         )

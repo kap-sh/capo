@@ -18,15 +18,17 @@ class ListAgentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAgentsResponse:
+def _deserialize_json(data: dict) -> ListAgentsResponse:
     out: ListAgentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:
         out["request_id"] = data["RequestId"]
     if data.get("AgentSummaries") is not None:
         import capo_quicksight.types.agent_summaries
 
-        out["agent_summaries"] = capo_quicksight.types.agent_summaries.deserialize_json(
-            data["AgentSummaries"]
+        out["agent_summaries"] = (
+            capo_quicksight.types.agent_summaries._deserialize_json(
+                data["AgentSummaries"]
+            )
         )
     else:
         out["agent_summaries"] = []

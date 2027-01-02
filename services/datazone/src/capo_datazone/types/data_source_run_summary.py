@@ -48,7 +48,7 @@ class DataSourceRunSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataSourceRunSummary:
+def _deserialize_json(data: dict) -> DataSourceRunSummary:
     out: DataSourceRunSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> DataSourceRunSummary:
     if data.get("type") is not None:
         import capo_datazone.types.data_source_run_type
 
-        out["type"] = capo_datazone.types.data_source_run_type.deserialize_json(
+        out["type"] = capo_datazone.types.data_source_run_type._deserialize_json(
             data["type"]
         )
     else:
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> DataSourceRunSummary:
     if data.get("status") is not None:
         import capo_datazone.types.data_source_run_status
 
-        out["status"] = capo_datazone.types.data_source_run_status.deserialize_json(
+        out["status"] = capo_datazone.types.data_source_run_status._deserialize_json(
             data["status"]
         )
     else:
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> DataSourceRunSummary:
         import capo_datazone.types.run_statistics_for_assets
 
         out["run_statistics_for_assets"] = (
-            capo_datazone.types.run_statistics_for_assets.deserialize_json(
+            capo_datazone.types.run_statistics_for_assets._deserialize_json(
                 data["runStatisticsForAssets"]
             )
         )
@@ -98,14 +98,14 @@ def deserialize_json(data: dict) -> DataSourceRunSummary:
         import capo_datazone.types.data_source_error_message
 
         out["error_message"] = (
-            capo_datazone.types.data_source_error_message.deserialize_json(
+            capo_datazone.types.data_source_error_message._deserialize_json(
                 data["errorMessage"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_datazone.types.date_time
 
-        out["created_at"] = capo_datazone.types.date_time.deserialize_json(
+        out["created_at"] = capo_datazone.types.date_time._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> DataSourceRunSummary:
     if data.get("updatedAt") is not None:
         import capo_datazone.types.date_time
 
-        out["updated_at"] = capo_datazone.types.date_time.deserialize_json(
+        out["updated_at"] = capo_datazone.types.date_time._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -125,20 +125,20 @@ def deserialize_json(data: dict) -> DataSourceRunSummary:
     if data.get("startedAt") is not None:
         import capo_datazone.types.date_time
 
-        out["started_at"] = capo_datazone.types.date_time.deserialize_json(
+        out["started_at"] = capo_datazone.types.date_time._deserialize_json(
             data["startedAt"]
         )
     if data.get("stoppedAt") is not None:
         import capo_datazone.types.date_time
 
-        out["stopped_at"] = capo_datazone.types.date_time.deserialize_json(
+        out["stopped_at"] = capo_datazone.types.date_time._deserialize_json(
             data["stoppedAt"]
         )
     if data.get("lineageSummary") is not None:
         import capo_datazone.types.data_source_run_lineage_summary
 
         out["lineage_summary"] = (
-            capo_datazone.types.data_source_run_lineage_summary.deserialize_json(
+            capo_datazone.types.data_source_run_lineage_summary._deserialize_json(
                 data["lineageSummary"]
             )
         )

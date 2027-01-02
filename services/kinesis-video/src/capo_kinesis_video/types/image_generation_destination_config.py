@@ -17,14 +17,14 @@ class ImageGenerationDestinationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageGenerationDestinationConfig) -> dict:
+def _serialize_json(value: ImageGenerationDestinationConfig) -> dict:
     out: dict = {}
     out["Uri"] = value["uri"]
     out["DestinationRegion"] = value["destination_region"]
     return out
 
 
-def deserialize_json(data: dict) -> ImageGenerationDestinationConfig:
+def _deserialize_json(data: dict) -> ImageGenerationDestinationConfig:
     out: ImageGenerationDestinationConfig = {}  # type: ignore[typeddict-item]
     if data.get("Uri") is not None:
         out["uri"] = data["Uri"]

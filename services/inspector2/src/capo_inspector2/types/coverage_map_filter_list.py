@@ -11,10 +11,10 @@ CoverageMapFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoverageMapFilterList) -> list:
+def _serialize_json(value: CoverageMapFilterList) -> list:
     import capo_inspector2.types.coverage_map_filter
 
     out: list = []
     for item in value:
-        out.append(capo_inspector2.types.coverage_map_filter.serialize_json(item))
+        out.append(capo_inspector2.types.coverage_map_filter._serialize_json(item))
     return out

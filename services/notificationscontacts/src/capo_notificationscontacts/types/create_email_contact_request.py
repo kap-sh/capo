@@ -22,20 +22,20 @@ class CreateEmailContactRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEmailContactRequest) -> dict:
+def _serialize_json(value: CreateEmailContactRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["emailAddress"] = value["email_address"]
     if "tags" in value:
         import capo_notificationscontacts.types.tag_map
 
-        out["tags"] = capo_notificationscontacts.types.tag_map.serialize_json(
+        out["tags"] = capo_notificationscontacts.types.tag_map._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateEmailContactRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateEmailContactRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

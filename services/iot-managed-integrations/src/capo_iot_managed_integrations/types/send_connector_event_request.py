@@ -58,14 +58,14 @@ class SendConnectorEventRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendConnectorEventRequest) -> dict:
+def _serialize_json(value: SendConnectorEventRequest) -> dict:
     out: dict = {}
     if "user_id" in value:
         out["UserId"] = value["user_id"]
     import capo_iot_managed_integrations.types.connector_event_operation
 
     out["Operation"] = (
-        capo_iot_managed_integrations.types.connector_event_operation.serialize_json(
+        capo_iot_managed_integrations.types.connector_event_operation._serialize_json(
             value["operation"]
         )
     )
@@ -84,21 +84,21 @@ def serialize_json(value: SendConnectorEventRequest) -> dict:
     if "devices" in value:
         import capo_iot_managed_integrations.types.devices
 
-        out["Devices"] = capo_iot_managed_integrations.types.devices.serialize_json(
+        out["Devices"] = capo_iot_managed_integrations.types.devices._serialize_json(
             value["devices"]
         )
     if "matter_endpoint" in value:
         import capo_iot_managed_integrations.types.matter_endpoint
 
         out["MatterEndpoint"] = (
-            capo_iot_managed_integrations.types.matter_endpoint.serialize_json(
+            capo_iot_managed_integrations.types.matter_endpoint._serialize_json(
                 value["matter_endpoint"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SendConnectorEventRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SendConnectorEventRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_id" in value:
         out["user_id"] = "*** Sensitive Data Redacted ***"
@@ -109,14 +109,14 @@ def redact_sensitive(value: SendConnectorEventRequest) -> dict[str, Any]:
     if "devices" in value:
         import capo_iot_managed_integrations.types.devices
 
-        out["devices"] = capo_iot_managed_integrations.types.devices.redact_sensitive(
+        out["devices"] = capo_iot_managed_integrations.types.devices._redact_sensitive(
             value["devices"]
         )
     if "matter_endpoint" in value:
         import capo_iot_managed_integrations.types.matter_endpoint
 
         out["matter_endpoint"] = (
-            capo_iot_managed_integrations.types.matter_endpoint.redact_sensitive(
+            capo_iot_managed_integrations.types.matter_endpoint._redact_sensitive(
                 value["matter_endpoint"]
             )
         )

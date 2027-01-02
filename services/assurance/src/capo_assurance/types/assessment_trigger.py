@@ -11,5 +11,5 @@ AssessmentTrigger: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> AssessmentTrigger:
+def _deserialize_cbor(data: str) -> AssessmentTrigger:
     return cast(AssessmentTrigger, data)

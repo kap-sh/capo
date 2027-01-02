@@ -11,19 +11,19 @@ AssociationList: TypeAlias = list["capo_redshift.types.association.Association"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AssociationList:
+def _deserialize_query(el: Element) -> AssociationList:
     import capo_redshift.types.association
 
     out: AssociationList = []
     for child in el.findall("Association"):
-        out.append(capo_redshift.types.association.deserialize_query(child))
+        out.append(capo_redshift.types.association._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> AssociationList:
+def _deserialize_query_flat(parent: Element, tag: str) -> AssociationList:
     import capo_redshift.types.association
 
     out: AssociationList = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.association.deserialize_query(child))
+        out.append(capo_redshift.types.association._deserialize_query(child))
     return out

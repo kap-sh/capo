@@ -11,13 +11,13 @@ EvaluationMetricNames: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationMetricNames) -> list:
+def _serialize_json(value: EvaluationMetricNames) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> EvaluationMetricNames:
+def _deserialize_json(data: list) -> EvaluationMetricNames:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: EvaluationMetricNames) -> list[Any]:
+def _redact_sensitive(value: EvaluationMetricNames) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

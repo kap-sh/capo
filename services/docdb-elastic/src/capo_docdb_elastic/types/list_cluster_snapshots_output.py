@@ -19,13 +19,13 @@ class ListClusterSnapshotsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListClusterSnapshotsOutput:
+def _deserialize_json(data: dict) -> ListClusterSnapshotsOutput:
     out: ListClusterSnapshotsOutput = {}  # type: ignore[typeddict-item]
     if data.get("snapshots") is not None:
         import capo_docdb_elastic.types.cluster_snapshot_list
 
         out["snapshots"] = (
-            capo_docdb_elastic.types.cluster_snapshot_list.deserialize_json(
+            capo_docdb_elastic.types.cluster_snapshot_list._deserialize_json(
                 data["snapshots"]
             )
         )

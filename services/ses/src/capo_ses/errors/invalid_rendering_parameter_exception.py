@@ -19,7 +19,7 @@ class InvalidRenderingParameterException_(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> InvalidRenderingParameterException_:
+def _deserialize_query(el: Element) -> InvalidRenderingParameterException_:
     out: InvalidRenderingParameterException_ = {}  # type: ignore[typeddict-item]
     child_template_name = el.find("TemplateName")
     if child_template_name is not None:
@@ -53,7 +53,7 @@ class InvalidRenderingParameterException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_query(
+    def _from_query(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidRenderingParameterException":
-        return cls(deserialize_query(el), message, response=response)
+        return cls(_deserialize_query(el), message, response=response)

@@ -34,7 +34,7 @@ class GetLicenseEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetLicenseEndpointResponse:
+def _deserialize_json(data: dict) -> GetLicenseEndpointResponse:
     out: GetLicenseEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("licenseEndpointId") is not None:
         out["license_endpoint_id"] = data["licenseEndpointId"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> GetLicenseEndpointResponse:
     if data.get("status") is not None:
         import capo_deadline.types.license_endpoint_status
 
-        out["status"] = capo_deadline.types.license_endpoint_status.deserialize_json(
+        out["status"] = capo_deadline.types.license_endpoint_status._deserialize_json(
             data["status"]
         )
     else:
@@ -63,14 +63,14 @@ def deserialize_json(data: dict) -> GetLicenseEndpointResponse:
     if data.get("subnetIds") is not None:
         import capo_deadline.types.subnet_id_list
 
-        out["subnet_ids"] = capo_deadline.types.subnet_id_list.deserialize_json(
+        out["subnet_ids"] = capo_deadline.types.subnet_id_list._deserialize_json(
             data["subnetIds"]
         )
     if data.get("securityGroupIds") is not None:
         import capo_deadline.types.security_group_id_list
 
         out["security_group_ids"] = (
-            capo_deadline.types.security_group_id_list.deserialize_json(
+            capo_deadline.types.security_group_id_list._deserialize_json(
                 data["securityGroupIds"]
             )
         )

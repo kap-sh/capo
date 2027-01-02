@@ -29,7 +29,7 @@ class UpdateServicePipelineInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateServicePipelineInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateServicePipelineInput) -> dict:
     out: dict = {}
     out["serviceName"] = value["service_name"]
     out["spec"] = value["spec"]
@@ -41,7 +41,7 @@ def serialize_aws_json_1_0(value: UpdateServicePipelineInput) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateServicePipelineInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateServicePipelineInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "spec" in value:
         out["spec"] = "*** Sensitive Data Redacted ***"

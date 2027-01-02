@@ -11,22 +11,22 @@ ProtectionGroupPatternFilters: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProtectionGroupPatternFilters) -> list:
+def _serialize_aws_json_1_1(value: ProtectionGroupPatternFilters) -> list:
     import capo_shield.types.protection_group_pattern
 
     out: list = []
     for item in value:
         out.append(
-            capo_shield.types.protection_group_pattern.serialize_aws_json_1_1(item)
+            capo_shield.types.protection_group_pattern._serialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProtectionGroupPatternFilters) -> list:
+def _serialize_cbor(value: ProtectionGroupPatternFilters) -> list:
     import capo_shield.types.protection_group_pattern
 
     out: list = []
     for item in value:
-        out.append(capo_shield.types.protection_group_pattern.serialize_cbor(item))
+        out.append(capo_shield.types.protection_group_pattern._serialize_cbor(item))
     return out

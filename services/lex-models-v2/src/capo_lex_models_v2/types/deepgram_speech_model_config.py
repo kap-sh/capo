@@ -19,7 +19,7 @@ class DeepgramSpeechModelConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeepgramSpeechModelConfig) -> dict:
+def _serialize_json(value: DeepgramSpeechModelConfig) -> dict:
     out: dict = {}
     out["apiTokenSecretArn"] = value["api_token_secret_arn"]
     if "model_id" in value:
@@ -27,7 +27,7 @@ def serialize_json(value: DeepgramSpeechModelConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DeepgramSpeechModelConfig:
+def _deserialize_json(data: dict) -> DeepgramSpeechModelConfig:
     out: DeepgramSpeechModelConfig = {}  # type: ignore[typeddict-item]
     if data.get("apiTokenSecretArn") is not None:
         out["api_token_secret_arn"] = data["apiTokenSecretArn"]

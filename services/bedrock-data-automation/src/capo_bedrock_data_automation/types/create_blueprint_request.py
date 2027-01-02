@@ -31,17 +31,17 @@ class CreateBlueprintRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBlueprintRequest) -> dict:
+def _serialize_json(value: CreateBlueprintRequest) -> dict:
     out: dict = {}
     out["blueprintName"] = value["blueprint_name"]
     import capo_bedrock_data_automation.types.type
 
-    out["type"] = capo_bedrock_data_automation.types.type.serialize_json(value["type"])
+    out["type"] = capo_bedrock_data_automation.types.type._serialize_json(value["type"])
     if "blueprint_stage" in value:
         import capo_bedrock_data_automation.types.blueprint_stage
 
         out["blueprintStage"] = (
-            capo_bedrock_data_automation.types.blueprint_stage.serialize_json(
+            capo_bedrock_data_automation.types.blueprint_stage._serialize_json(
                 value["blueprint_stage"]
             )
         )
@@ -52,20 +52,20 @@ def serialize_json(value: CreateBlueprintRequest) -> dict:
         import capo_bedrock_data_automation.types.encryption_configuration
 
         out["encryptionConfiguration"] = (
-            capo_bedrock_data_automation.types.encryption_configuration.serialize_json(
+            capo_bedrock_data_automation.types.encryption_configuration._serialize_json(
                 value["encryption_configuration"]
             )
         )
     if "tags" in value:
         import capo_bedrock_data_automation.types.tag_list
 
-        out["tags"] = capo_bedrock_data_automation.types.tag_list.serialize_json(
+        out["tags"] = capo_bedrock_data_automation.types.tag_list._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateBlueprintRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateBlueprintRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "blueprint_name" in value:
         out["blueprint_name"] = "*** Sensitive Data Redacted ***"

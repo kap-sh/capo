@@ -11,9 +11,9 @@ AfdSignaling: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AfdSignaling) -> str:
+def _serialize_json(value: AfdSignaling) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AfdSignaling:
+def _deserialize_json(data: str) -> AfdSignaling:
     return cast(AfdSignaling, data)

@@ -18,6 +18,6 @@ class DeleteWorkspaceServiceAccountTokenRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteWorkspaceServiceAccountTokenRequest) -> dict:
+def _serialize_json(value: DeleteWorkspaceServiceAccountTokenRequest) -> dict:
     out: dict = {}
     return out

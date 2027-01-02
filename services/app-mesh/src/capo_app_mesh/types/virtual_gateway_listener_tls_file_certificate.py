@@ -16,14 +16,14 @@ class VirtualGatewayListenerTlsFileCertificate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualGatewayListenerTlsFileCertificate) -> dict:
+def _serialize_json(value: VirtualGatewayListenerTlsFileCertificate) -> dict:
     out: dict = {}
     out["certificateChain"] = value["certificate_chain"]
     out["privateKey"] = value["private_key"]
     return out
 
 
-def deserialize_json(data: dict) -> VirtualGatewayListenerTlsFileCertificate:
+def _deserialize_json(data: dict) -> VirtualGatewayListenerTlsFileCertificate:
     out: VirtualGatewayListenerTlsFileCertificate = {}  # type: ignore[typeddict-item]
     if data.get("certificateChain") is not None:
         out["certificate_chain"] = data["certificateChain"]

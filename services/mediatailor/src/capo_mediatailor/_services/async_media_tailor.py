@@ -305,7 +305,7 @@ class AsyncMediaTailorClient:
         self.source_location_resource = AsyncSourceLocationResource(self)
         self.vod_source_resource = AsyncVodSourceResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -386,7 +386,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ConfigureLogsForPlaybackConfiguration")
         )
         input_: capo_mediatailor.types.configure_logs_for_playback_configuration_request.ConfigureLogsForPlaybackConfigurationRequest = {
@@ -444,7 +444,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAlerts")
         )
         input_: capo_mediatailor.types.list_alerts_request.ListAlertsRequest = {
@@ -518,7 +518,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_mediatailor.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -564,7 +564,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_mediatailor.types.tag_resource_request.TagResourceRequest = {
@@ -611,7 +611,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_mediatailor.types.untag_resource_request.UntagResourceRequest = {
@@ -677,7 +677,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateChannel")
         )
         input_: capo_mediatailor.types.create_channel_request.CreateChannelRequest = {
@@ -734,7 +734,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeChannel")
         )
         input_: capo_mediatailor.types.describe_channel_request.DescribeChannelRequest = {
@@ -791,7 +791,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateChannel")
         )
         input_: capo_mediatailor.types.update_channel_request.UpdateChannelRequest = {
@@ -843,7 +843,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteChannel")
         )
         input_: capo_mediatailor.types.delete_channel_request.DeleteChannelRequest = {
@@ -890,7 +890,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListChannels")
         )
         input_: capo_mediatailor.types.list_channels_request.ListChannelsRequest = {}
@@ -961,7 +961,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ConfigureLogsForChannel")
         )
         input_: capo_mediatailor.types.configure_logs_for_channel_request.ConfigureLogsForChannelRequest = {
@@ -1015,7 +1015,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetChannelSchedule")
         )
         input_: capo_mediatailor.types.get_channel_schedule_request.GetChannelScheduleRequest = {
@@ -1096,7 +1096,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartChannel")
         )
         input_: capo_mediatailor.types.start_channel_request.StartChannelRequest = {
@@ -1141,7 +1141,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopChannel")
         )
         input_: capo_mediatailor.types.stop_channel_request.StopChannelRequest = {
@@ -1188,7 +1188,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutChannelPolicy")
         )
         input_: capo_mediatailor.types.put_channel_policy_request.PutChannelPolicyRequest = {
@@ -1234,7 +1234,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetChannelPolicy")
         )
         input_: capo_mediatailor.types.get_channel_policy_request.GetChannelPolicyRequest = {
@@ -1279,7 +1279,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteChannelPolicy")
         )
         input_: capo_mediatailor.types.delete_channel_policy_request.DeleteChannelPolicyRequest = {
@@ -1350,7 +1350,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProgram")
         )
         input_: capo_mediatailor.types.create_program_request.CreateProgramRequest = {
@@ -1412,7 +1412,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeProgram")
         )
         input_: capo_mediatailor.types.describe_program_request.DescribeProgramRequest = {
@@ -1474,7 +1474,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProgram")
         )
         input_: capo_mediatailor.types.update_program_request.UpdateProgramRequest = {
@@ -1529,7 +1529,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProgram")
         )
         input_: capo_mediatailor.types.delete_program_request.DeleteProgramRequest = {
@@ -1615,7 +1615,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutFunction")
         )
         input_: capo_mediatailor.types.put_function_request.PutFunctionRequest = {
@@ -1689,7 +1689,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFunction")
         )
         input_: capo_mediatailor.types.get_function_request.GetFunctionRequest = {
@@ -1734,7 +1734,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFunction")
         )
         input_: capo_mediatailor.types.delete_function_request.DeleteFunctionRequest = {
@@ -1781,7 +1781,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFunctions")
         )
         input_: capo_mediatailor.types.list_functions_request.ListFunctionsRequest = {}
@@ -1858,7 +1858,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLiveSource")
         )
         input_: capo_mediatailor.types.create_live_source_request.CreateLiveSourceRequest = {
@@ -1909,7 +1909,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLiveSource")
         )
         input_: capo_mediatailor.types.describe_live_source_request.DescribeLiveSourceRequest = {
@@ -1959,7 +1959,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLiveSource")
         )
         input_: capo_mediatailor.types.update_live_source_request.UpdateLiveSourceRequest = {
@@ -2008,7 +2008,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLiveSource")
         )
         input_: capo_mediatailor.types.delete_live_source_request.DeleteLiveSourceRequest = {
@@ -2058,7 +2058,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLiveSources")
         )
         input_: capo_mediatailor.types.list_live_sources_request.ListLiveSourcesRequest = {
@@ -2211,7 +2211,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutPlaybackConfiguration")
         )
         input_: capo_mediatailor.types.put_playback_configuration_request.PutPlaybackConfigurationRequest = {
@@ -2304,7 +2304,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPlaybackConfiguration")
         )
         input_: capo_mediatailor.types.get_playback_configuration_request.GetPlaybackConfigurationRequest = {
@@ -2349,7 +2349,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePlaybackConfiguration")
         )
         input_: capo_mediatailor.types.delete_playback_configuration_request.DeletePlaybackConfigurationRequest = {
@@ -2396,7 +2396,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPlaybackConfigurations")
         )
         input_: capo_mediatailor.types.list_playback_configurations_request.ListPlaybackConfigurationsRequest = {}
@@ -2489,7 +2489,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePrefetchSchedule")
         )
         input_: capo_mediatailor.types.create_prefetch_schedule_request.CreatePrefetchScheduleRequest = {
@@ -2551,7 +2551,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPrefetchSchedule")
         )
         input_: capo_mediatailor.types.get_prefetch_schedule_request.GetPrefetchScheduleRequest = {
@@ -2599,7 +2599,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePrefetchSchedule")
         )
         input_: capo_mediatailor.types.delete_prefetch_schedule_request.DeletePrefetchScheduleRequest = {
@@ -2657,7 +2657,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPrefetchSchedules")
         )
         input_: capo_mediatailor.types.list_prefetch_schedules_request.ListPrefetchSchedulesRequest = {
@@ -2760,7 +2760,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSourceLocation")
         )
         input_: capo_mediatailor.types.create_source_location_request.CreateSourceLocationRequest = {
@@ -2816,7 +2816,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSourceLocation")
         )
         input_: capo_mediatailor.types.describe_source_location_request.DescribeSourceLocationRequest = {
@@ -2875,7 +2875,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSourceLocation")
         )
         input_: capo_mediatailor.types.update_source_location_request.UpdateSourceLocationRequest = {
@@ -2929,7 +2929,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSourceLocation")
         )
         input_: capo_mediatailor.types.delete_source_location_request.DeleteSourceLocationRequest = {
@@ -2976,7 +2976,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSourceLocations")
         )
         input_: capo_mediatailor.types.list_source_locations_request.ListSourceLocationsRequest = {}
@@ -3053,7 +3053,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVodSource")
         )
         input_: capo_mediatailor.types.create_vod_source_request.CreateVodSourceRequest = {
@@ -3106,7 +3106,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVodSource")
         )
         input_: capo_mediatailor.types.describe_vod_source_request.DescribeVodSourceRequest = {
@@ -3156,7 +3156,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateVodSource")
         )
         input_: capo_mediatailor.types.update_vod_source_request.UpdateVodSourceRequest = {
@@ -3205,7 +3205,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVodSource")
         )
         input_: capo_mediatailor.types.delete_vod_source_request.DeleteVodSourceRequest = {
@@ -3255,7 +3255,7 @@ class AsyncMediaTailorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVodSources")
         )
         input_: capo_mediatailor.types.list_vod_sources_request.ListVodSourcesRequest = {

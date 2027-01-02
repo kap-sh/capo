@@ -16,25 +16,27 @@ class InstanceAccessControlAttributeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceAccessControlAttributeConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: InstanceAccessControlAttributeConfiguration) -> dict:
     out: dict = {}
     import capo_sso_admin.types.access_control_attribute_list
 
     out["AccessControlAttributes"] = (
-        capo_sso_admin.types.access_control_attribute_list.serialize_aws_json_1_1(
+        capo_sso_admin.types.access_control_attribute_list._serialize_aws_json_1_1(
             value["access_control_attributes"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InstanceAccessControlAttributeConfiguration:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> InstanceAccessControlAttributeConfiguration:
     out: InstanceAccessControlAttributeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AccessControlAttributes") is not None:
         import capo_sso_admin.types.access_control_attribute_list
 
         out["access_control_attributes"] = (
-            capo_sso_admin.types.access_control_attribute_list.deserialize_aws_json_1_1(
+            capo_sso_admin.types.access_control_attribute_list._deserialize_aws_json_1_1(
                 data["AccessControlAttributes"]
             )
         )

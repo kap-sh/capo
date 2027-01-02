@@ -7,9 +7,9 @@ DeduplicationType: TypeAlias = Literal["CONTENT_BASED",]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeduplicationType) -> str:
+def _serialize_cbor(value: DeduplicationType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> DeduplicationType:
+def _deserialize_cbor(data: str) -> DeduplicationType:
     return cast(DeduplicationType, data)

@@ -7,9 +7,9 @@ ContextType: TypeAlias = Literal["APPLICATION",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContextType) -> str:
+def _serialize_json(value: ContextType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ContextType:
+def _deserialize_json(data: str) -> ContextType:
     return cast(ContextType, data)

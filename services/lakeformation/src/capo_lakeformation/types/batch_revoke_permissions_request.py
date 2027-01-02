@@ -19,14 +19,14 @@ class BatchRevokePermissionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchRevokePermissionsRequest) -> dict:
+def _serialize_json(value: BatchRevokePermissionsRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
     import capo_lakeformation.types.batch_permissions_request_entry_list
 
     out["Entries"] = (
-        capo_lakeformation.types.batch_permissions_request_entry_list.serialize_json(
+        capo_lakeformation.types.batch_permissions_request_entry_list._serialize_json(
             value["entries"]
         )
     )

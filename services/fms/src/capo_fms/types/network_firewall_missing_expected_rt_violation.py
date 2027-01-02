@@ -26,7 +26,7 @@ class NetworkFirewallMissingExpectedRTViolation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> NetworkFirewallMissingExpectedRTViolation:
+def _deserialize_aws_json_1_1(data: dict) -> NetworkFirewallMissingExpectedRTViolation:
     out: NetworkFirewallMissingExpectedRTViolation = {}  # type: ignore[typeddict-item]
     if data.get("ViolationTarget") is not None:
         out["violation_target"] = data["ViolationTarget"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkFirewallMissingExpectedRTViol
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> NetworkFirewallMissingExpectedRTViolation:
+def _deserialize_cbor(data: dict) -> NetworkFirewallMissingExpectedRTViolation:
     out: NetworkFirewallMissingExpectedRTViolation = {}  # type: ignore[typeddict-item]
     if data.get("ViolationTarget") is not None:
         out["violation_target"] = data["ViolationTarget"]

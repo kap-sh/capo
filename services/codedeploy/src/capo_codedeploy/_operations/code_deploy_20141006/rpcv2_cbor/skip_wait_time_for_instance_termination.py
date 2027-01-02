@@ -31,27 +31,27 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "DeploymentAlreadyCompletedException":
-            raise capo_codedeploy.errors.deployment_already_completed_exception.DeploymentAlreadyCompletedException.from_cbor(
+            raise capo_codedeploy.errors.deployment_already_completed_exception.DeploymentAlreadyCompletedException._from_cbor(
                 data, message, response=response
             )
         case "DeploymentDoesNotExistException":
-            raise capo_codedeploy.errors.deployment_does_not_exist_exception.DeploymentDoesNotExistException.from_cbor(
+            raise capo_codedeploy.errors.deployment_does_not_exist_exception.DeploymentDoesNotExistException._from_cbor(
                 data, message, response=response
             )
         case "DeploymentIdRequiredException":
-            raise capo_codedeploy.errors.deployment_id_required_exception.DeploymentIdRequiredException.from_cbor(
+            raise capo_codedeploy.errors.deployment_id_required_exception.DeploymentIdRequiredException._from_cbor(
                 data, message, response=response
             )
         case "DeploymentNotStartedException":
-            raise capo_codedeploy.errors.deployment_not_started_exception.DeploymentNotStartedException.from_cbor(
+            raise capo_codedeploy.errors.deployment_not_started_exception.DeploymentNotStartedException._from_cbor(
                 data, message, response=response
             )
         case "InvalidDeploymentIdException":
-            raise capo_codedeploy.errors.invalid_deployment_id_exception.InvalidDeploymentIdException.from_cbor(
+            raise capo_codedeploy.errors.invalid_deployment_id_exception.InvalidDeploymentIdException._from_cbor(
                 data, message, response=response
             )
         case "UnsupportedActionForDeploymentTypeException":
-            raise capo_codedeploy.errors.unsupported_action_for_deployment_type_exception.UnsupportedActionForDeploymentTypeException.from_cbor(
+            raise capo_codedeploy.errors.unsupported_action_for_deployment_type_exception.UnsupportedActionForDeploymentTypeException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -107,7 +107,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codedeploy.types.skip_wait_time_for_instance_termination_input.serialize_cbor(
+        capo_codedeploy.types.skip_wait_time_for_instance_termination_input._serialize_cbor(
             input_
         )
     )

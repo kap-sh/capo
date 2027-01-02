@@ -17,13 +17,13 @@ class ListTagsForResourceResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListTagsForResourceResponse:
+def _deserialize_xml(el: Element) -> ListTagsForResourceResponse:
     out: ListTagsForResourceResponse = {}  # type: ignore[typeddict-item]
     child_resource_tag_set = el.find("ResourceTagSet")
     if child_resource_tag_set is not None:
         import capo_route_53.types.resource_tag_set
 
-        out["resource_tag_set"] = capo_route_53.types.resource_tag_set.deserialize_xml(
+        out["resource_tag_set"] = capo_route_53.types.resource_tag_set._deserialize_xml(
             child_resource_tag_set
         )
     else:

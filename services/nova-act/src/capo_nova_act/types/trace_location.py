@@ -17,13 +17,15 @@ class TraceLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TraceLocation:
+def _deserialize_json(data: dict) -> TraceLocation:
     out: TraceLocation = {}  # type: ignore[typeddict-item]
     if data.get("locationType") is not None:
         import capo_nova_act.types.trace_location_type
 
-        out["location_type"] = capo_nova_act.types.trace_location_type.deserialize_json(
-            data["locationType"]
+        out["location_type"] = (
+            capo_nova_act.types.trace_location_type._deserialize_json(
+                data["locationType"]
+            )
         )
     else:
         import typing

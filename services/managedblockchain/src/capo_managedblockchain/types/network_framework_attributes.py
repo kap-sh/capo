@@ -21,13 +21,13 @@ class NetworkFrameworkAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkFrameworkAttributes:
+def _deserialize_json(data: dict) -> NetworkFrameworkAttributes:
     out: NetworkFrameworkAttributes = {}  # type: ignore[typeddict-item]
     if data.get("Fabric") is not None:
         import capo_managedblockchain.types.network_fabric_attributes
 
         out["fabric"] = (
-            capo_managedblockchain.types.network_fabric_attributes.deserialize_json(
+            capo_managedblockchain.types.network_fabric_attributes._deserialize_json(
                 data["Fabric"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> NetworkFrameworkAttributes:
         import capo_managedblockchain.types.network_ethereum_attributes
 
         out["ethereum"] = (
-            capo_managedblockchain.types.network_ethereum_attributes.deserialize_json(
+            capo_managedblockchain.types.network_ethereum_attributes._deserialize_json(
                 data["Ethereum"]
             )
         )

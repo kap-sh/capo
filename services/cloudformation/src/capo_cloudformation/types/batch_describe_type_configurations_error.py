@@ -24,7 +24,7 @@ class BatchDescribeTypeConfigurationsError(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> BatchDescribeTypeConfigurationsError:
+def _deserialize_query(el: Element) -> BatchDescribeTypeConfigurationsError:
     out: BatchDescribeTypeConfigurationsError = {}  # type: ignore[typeddict-item]
     child_error_code = el.find("ErrorCode")
     if child_error_code is not None:
@@ -37,7 +37,7 @@ def deserialize_query(el: Element) -> BatchDescribeTypeConfigurationsError:
         import capo_cloudformation.types.type_configuration_identifier
 
         out["type_configuration_identifier"] = (
-            capo_cloudformation.types.type_configuration_identifier.deserialize_query(
+            capo_cloudformation.types.type_configuration_identifier._deserialize_query(
                 child_type_configuration_identifier
             )
         )

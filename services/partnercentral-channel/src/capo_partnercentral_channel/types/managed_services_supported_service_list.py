@@ -11,20 +11,20 @@ ManagedServicesSupportedServiceList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ManagedServicesSupportedServiceList) -> list:
+def _serialize_aws_json_1_0(value: ManagedServicesSupportedServiceList) -> list:
     import capo_partnercentral_channel.types.managed_services_supported_service
 
     out: list = []
     for item in value:
         out.append(
-            capo_partnercentral_channel.types.managed_services_supported_service.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.managed_services_supported_service._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> ManagedServicesSupportedServiceList:
+def _deserialize_aws_json_1_0(data: list) -> ManagedServicesSupportedServiceList:
     import capo_partnercentral_channel.types.managed_services_supported_service
 
     out: ManagedServicesSupportedServiceList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> ManagedServicesSupportedServiceList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_channel.types.managed_services_supported_service.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.managed_services_supported_service._deserialize_aws_json_1_0(
                 item
             )
         )

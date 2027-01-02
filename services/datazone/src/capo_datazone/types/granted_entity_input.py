@@ -19,7 +19,7 @@ GrantedEntityInput: TypeAlias = GrantedEntityInputListingMember | UnknownUnionMe
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GrantedEntityInput) -> dict:
+def _serialize_json(value: GrantedEntityInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"GrantedEntityInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: GrantedEntityInput) -> dict:
         import capo_datazone.types.listing_revision_input
 
         return {
-            "listing": capo_datazone.types.listing_revision_input.serialize_json(
+            "listing": capo_datazone.types.listing_revision_input._serialize_json(
                 value["listing"]
             )
         }

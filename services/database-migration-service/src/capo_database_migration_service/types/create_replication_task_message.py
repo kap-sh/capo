@@ -51,7 +51,7 @@ class CreateReplicationTaskMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateReplicationTaskMessage) -> dict:
+def _serialize_aws_json_1_1(value: CreateReplicationTaskMessage) -> dict:
     out: dict = {}
     out["ReplicationTaskIdentifier"] = value["replication_task_identifier"]
     out["SourceEndpointArn"] = value["source_endpoint_arn"]
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: CreateReplicationTaskMessage) -> dict:
     import capo_database_migration_service.types.migration_type_value
 
     out["MigrationType"] = (
-        capo_database_migration_service.types.migration_type_value.serialize_aws_json_1_1(
+        capo_database_migration_service.types.migration_type_value._serialize_aws_json_1_1(
             value["migration_type"]
         )
     )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: CreateReplicationTaskMessage) -> dict:
         import capo_database_migration_service.types.t_stamp
 
         out["CdcStartTime"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._serialize_aws_json_1_1(
                 value["cdc_start_time"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_aws_json_1_1(value: CreateReplicationTaskMessage) -> dict:
         import capo_database_migration_service.types.tag_list
 
         out["Tags"] = (
-            capo_database_migration_service.types.tag_list.serialize_aws_json_1_1(
+            capo_database_migration_service.types.tag_list._serialize_aws_json_1_1(
                 value["tags"]
             )
         )

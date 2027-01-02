@@ -46,7 +46,7 @@ class ListSolNetworkPackageInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSolNetworkPackageInfo:
+def _deserialize_json(data: dict) -> ListSolNetworkPackageInfo:
     out: ListSolNetworkPackageInfo = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> ListSolNetworkPackageInfo:
         import capo_tnb.types.nsd_onboarding_state
 
         out["nsd_onboarding_state"] = (
-            capo_tnb.types.nsd_onboarding_state.deserialize_json(
+            capo_tnb.types.nsd_onboarding_state._deserialize_json(
                 data["nsdOnboardingState"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> ListSolNetworkPackageInfo:
         import capo_tnb.types.nsd_operational_state
 
         out["nsd_operational_state"] = (
-            capo_tnb.types.nsd_operational_state.deserialize_json(
+            capo_tnb.types.nsd_operational_state._deserialize_json(
                 data["nsdOperationalState"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> ListSolNetworkPackageInfo:
     if data.get("nsdUsageState") is not None:
         import capo_tnb.types.nsd_usage_state
 
-        out["nsd_usage_state"] = capo_tnb.types.nsd_usage_state.deserialize_json(
+        out["nsd_usage_state"] = capo_tnb.types.nsd_usage_state._deserialize_json(
             data["nsdUsageState"]
         )
     else:
@@ -109,14 +109,14 @@ def deserialize_json(data: dict) -> ListSolNetworkPackageInfo:
     if data.get("vnfPkgIds") is not None:
         import capo_tnb.types.vnf_pkg_id_list
 
-        out["vnf_pkg_ids"] = capo_tnb.types.vnf_pkg_id_list.deserialize_json(
+        out["vnf_pkg_ids"] = capo_tnb.types.vnf_pkg_id_list._deserialize_json(
             data["vnfPkgIds"]
         )
     if data.get("metadata") is not None:
         import capo_tnb.types.list_sol_network_package_metadata
 
         out["metadata"] = (
-            capo_tnb.types.list_sol_network_package_metadata.deserialize_json(
+            capo_tnb.types.list_sol_network_package_metadata._deserialize_json(
                 data["metadata"]
             )
         )

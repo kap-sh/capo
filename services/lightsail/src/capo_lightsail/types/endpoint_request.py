@@ -22,7 +22,7 @@ class EndpointRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EndpointRequest) -> dict:
+def _serialize_aws_json_1_1(value: EndpointRequest) -> dict:
     out: dict = {}
     out["containerName"] = value["container_name"]
     out["containerPort"] = value["container_port"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: EndpointRequest) -> dict:
         import capo_lightsail.types.container_service_health_check_config
 
         out["healthCheck"] = (
-            capo_lightsail.types.container_service_health_check_config.serialize_aws_json_1_1(
+            capo_lightsail.types.container_service_health_check_config._serialize_aws_json_1_1(
                 value["health_check"]
             )
         )

@@ -15,13 +15,13 @@ class GetApplicationDateRangeKpiResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetApplicationDateRangeKpiResponse:
+def _deserialize_json(data: dict) -> GetApplicationDateRangeKpiResponse:
     out: GetApplicationDateRangeKpiResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationDateRangeKpiResponse") is not None:
         import capo_pinpoint.types.application_date_range_kpi_response
 
         out["application_date_range_kpi_response"] = (
-            capo_pinpoint.types.application_date_range_kpi_response.deserialize_json(
+            capo_pinpoint.types.application_date_range_kpi_response._deserialize_json(
                 data["ApplicationDateRangeKpiResponse"]
             )
         )

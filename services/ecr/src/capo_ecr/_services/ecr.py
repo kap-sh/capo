@@ -313,7 +313,7 @@ class ECRClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[ECRClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -386,7 +386,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchCheckLayerAvailability")
         )
         input_: capo_ecr.types.batch_check_layer_availability_request.BatchCheckLayerAvailabilityRequest = {
@@ -446,7 +446,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteImage")
         )
         input_: capo_ecr.types.batch_delete_image_request.BatchDeleteImageRequest = {
@@ -512,7 +512,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetImage")
         )
         input_: capo_ecr.types.batch_get_image_request.BatchGetImageRequest = {
@@ -565,7 +565,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetRepositoryScanningConfiguration"),
         )
@@ -625,7 +625,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CompleteLayerUpload")
         )
         input_: capo_ecr.types.complete_layer_upload_request.CompleteLayerUploadRequest = {
@@ -704,7 +704,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePullThroughCacheRule")
         )
         input_: capo_ecr.types.create_pull_through_cache_rule_request.CreatePullThroughCacheRuleRequest = {
@@ -794,7 +794,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRepository")
         )
         input_: capo_ecr.types.create_repository_request.CreateRepositoryRequest = {
@@ -889,7 +889,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRepositoryCreationTemplate")
         )
         input_: capo_ecr.types.create_repository_creation_template_request.CreateRepositoryCreationTemplateRequest = {
@@ -961,7 +961,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLifecyclePolicy")
         )
         input_: capo_ecr.types.delete_lifecycle_policy_request.DeleteLifecyclePolicyRequest = {
@@ -1013,7 +1013,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePullThroughCacheRule")
         )
         input_: capo_ecr.types.delete_pull_through_cache_rule_request.DeletePullThroughCacheRuleRequest = {
@@ -1057,7 +1057,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRegistryPolicy")
         )
         input_: capo_ecr.types.delete_registry_policy_request.DeleteRegistryPolicyRequest = {}
@@ -1114,7 +1114,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRepository")
         )
         input_: capo_ecr.types.delete_repository_request.DeleteRepositoryRequest = {
@@ -1166,7 +1166,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRepositoryCreationTemplate")
         )
         input_: capo_ecr.types.delete_repository_creation_template_request.DeleteRepositoryCreationTemplateRequest = {
@@ -1222,7 +1222,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRepositoryPolicy")
         )
         input_: capo_ecr.types.delete_repository_policy_request.DeleteRepositoryPolicyRequest = {
@@ -1265,7 +1265,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSigningConfiguration")
         )
         input_: capo_ecr.types.delete_signing_configuration_request.DeleteSigningConfigurationRequest = {}
@@ -1318,7 +1318,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterPullTimeUpdateExclusion")
         )
         input_: capo_ecr.types.deregister_pull_time_update_exclusion_request.DeregisterPullTimeUpdateExclusionRequest = {
@@ -1370,7 +1370,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeImageReplicationStatus")
         )
         input_: capo_ecr.types.describe_image_replication_status_request.DescribeImageReplicationStatusRequest = {
@@ -1435,7 +1435,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeImages")
         )
         input_: capo_ecr.types.describe_images_request.DescribeImagesRequest = {
@@ -1536,7 +1536,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeImageScanFindings")
         )
         input_: capo_ecr.types.describe_image_scan_findings_request.DescribeImageScanFindingsRequest = {
@@ -1690,7 +1690,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeImageSigningStatus")
         )
         input_: capo_ecr.types.describe_image_signing_status_request.DescribeImageSigningStatusRequest = {
@@ -1749,7 +1749,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePullThroughCacheRules")
         )
         input_: capo_ecr.types.describe_pull_through_cache_rules_request.DescribePullThroughCacheRulesRequest = {}
@@ -1824,7 +1824,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRegistry")
         )
         input_: capo_ecr.types.describe_registry_request.DescribeRegistryRequest = {}
@@ -1880,7 +1880,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReplicationBackfillResults")
         )
         input_: capo_ecr.types.describe_replication_backfill_results_request.DescribeReplicationBackfillResultsRequest = {
@@ -1981,7 +1981,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRepositories")
         )
         input_: capo_ecr.types.describe_repositories_request.DescribeRepositoriesRequest = {}
@@ -2066,7 +2066,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRepositoryCreationTemplates")
         )
         input_: capo_ecr.types.describe_repository_creation_templates_request.DescribeRepositoryCreationTemplatesRequest = {}
@@ -2141,7 +2141,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccountSetting")
         )
         input_: capo_ecr.types.get_account_setting_request.GetAccountSettingRequest = {
@@ -2191,7 +2191,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAuthorizationToken")
         )
         input_: capo_ecr.types.get_authorization_token_request.GetAuthorizationTokenRequest = {}
@@ -2245,7 +2245,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDownloadUrlForLayer")
         )
         input_: capo_ecr.types.get_download_url_for_layer_request.GetDownloadUrlForLayerRequest = {
@@ -2299,7 +2299,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLifecyclePolicy")
         )
         input_: capo_ecr.types.get_lifecycle_policy_request.GetLifecyclePolicyRequest = {
@@ -2366,7 +2366,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLifecyclePolicyPreview")
         )
         input_: capo_ecr.types.get_lifecycle_policy_preview_request.GetLifecyclePolicyPreviewRequest = {
@@ -2530,7 +2530,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRegistryPolicy")
         )
         input_: capo_ecr.types.get_registry_policy_request.GetRegistryPolicyRequest = {}
@@ -2569,7 +2569,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRegistryScanningConfiguration")
         )
         input_: capo_ecr.types.get_registry_scanning_configuration_request.GetRegistryScanningConfigurationRequest = {}
@@ -2623,7 +2623,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRepositoryPolicy")
         )
         input_: capo_ecr.types.get_repository_policy_request.GetRepositoryPolicyRequest = {
@@ -2667,7 +2667,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSigningConfiguration")
         )
         input_: capo_ecr.types.get_signing_configuration_request.GetSigningConfigurationRequest = {}
@@ -2715,7 +2715,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("InitiateLayerUpload")
         )
         input_: capo_ecr.types.initiate_layer_upload_request.InitiateLayerUploadRequest = {
@@ -2794,7 +2794,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListImageReferrers")
         )
         input_: capo_ecr.types.list_image_referrers_request.ListImageReferrersRequest = {
@@ -2864,7 +2864,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListImages")
         )
         input_: capo_ecr.types.list_images_request.ListImagesRequest = {
@@ -2960,7 +2960,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPullTimeUpdateExclusions")
         )
         input_: capo_ecr.types.list_pull_time_update_exclusions_request.ListPullTimeUpdateExclusionsRequest = {}
@@ -3015,7 +3015,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReplicationBackfills")
         )
         input_: capo_ecr.types.list_replication_backfills_request.ListReplicationBackfillsRequest = {}
@@ -3092,7 +3092,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_ecr.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -3142,7 +3142,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAccountSetting")
         )
         input_: capo_ecr.types.put_account_setting_request.PutAccountSettingRequest = {
@@ -3207,7 +3207,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutImage")
         )
         input_: capo_ecr.types.put_image_request.PutImageRequest = {
@@ -3268,7 +3268,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutImageScanningConfiguration")
         )
         input_: capo_ecr.types.put_image_scanning_configuration_request.PutImageScanningConfigurationRequest = {
@@ -3328,7 +3328,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutImageTagMutability")
         )
         input_: capo_ecr.types.put_image_tag_mutability_request.PutImageTagMutabilityRequest = {
@@ -3387,7 +3387,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutLifecyclePolicy")
         )
         input_: capo_ecr.types.put_lifecycle_policy_request.PutLifecyclePolicyRequest = {
@@ -3437,7 +3437,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutRegistryPolicy")
         )
         input_: capo_ecr.types.put_registry_policy_request.PutRegistryPolicyRequest = {
@@ -3489,7 +3489,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutRegistryScanningConfiguration")
         )
         input_: capo_ecr.types.put_registry_scanning_configuration_request.PutRegistryScanningConfigurationRequest = {}
@@ -3538,7 +3538,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutReplicationConfiguration")
         )
         input_: capo_ecr.types.put_replication_configuration_request.PutReplicationConfigurationRequest = {
@@ -3585,7 +3585,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutSigningConfiguration")
         )
         input_: capo_ecr.types.put_signing_configuration_request.PutSigningConfigurationRequest = {
@@ -3634,7 +3634,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterPullTimeUpdateExclusion")
         )
         input_: capo_ecr.types.register_pull_time_update_exclusion_request.RegisterPullTimeUpdateExclusionRequest = {
@@ -3687,7 +3687,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetRepositoryPolicy")
         )
         input_: capo_ecr.types.set_repository_policy_request.SetRepositoryPolicyRequest = {
@@ -3747,7 +3747,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartImageScan")
         )
         input_: capo_ecr.types.start_image_scan_request.StartImageScanRequest = {
@@ -3806,7 +3806,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartLifecyclePolicyPreview")
         )
         input_: capo_ecr.types.start_lifecycle_policy_preview_request.StartLifecyclePolicyPreviewRequest = {
@@ -3861,7 +3861,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartReplicationBackfill")
         )
         input_: capo_ecr.types.start_replication_backfill_request.StartReplicationBackfillRequest = {
@@ -3914,7 +3914,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopReplicationBackfill")
         )
         input_: capo_ecr.types.stop_replication_backfill_request.StopReplicationBackfillRequest = {
@@ -3967,7 +3967,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_ecr.types.tag_resource_request.TagResourceRequest = {
@@ -4019,7 +4019,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_ecr.types.untag_resource_request.UntagResourceRequest = {
@@ -4085,7 +4085,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateImageStorageClass")
         )
         input_: capo_ecr.types.update_image_storage_class_request.UpdateImageStorageClassRequest = {
@@ -4152,7 +4152,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePullThroughCacheRule")
         )
         input_: capo_ecr.types.update_pull_through_cache_rule_request.UpdatePullThroughCacheRuleRequest = {
@@ -4241,7 +4241,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRepositoryCreationTemplate")
         )
         input_: capo_ecr.types.update_repository_creation_template_request.UpdateRepositoryCreationTemplateRequest = {
@@ -4322,7 +4322,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UploadLayerPart")
         )
         input_: capo_ecr.types.upload_layer_part_request.UploadLayerPartRequest = {
@@ -4378,7 +4378,7 @@ class ECRClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ValidatePullThroughCacheRule")
         )
         input_: capo_ecr.types.validate_pull_through_cache_rule_request.ValidatePullThroughCacheRuleRequest = {

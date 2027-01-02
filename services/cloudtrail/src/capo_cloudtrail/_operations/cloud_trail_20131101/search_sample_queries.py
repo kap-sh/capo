@@ -32,15 +32,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterException":
-            raise capo_cloudtrail.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationNotPermittedException":
-            raise capo_cloudtrail.errors.operation_not_permitted_exception.OperationNotPermittedException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.operation_not_permitted_exception.OperationNotPermittedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedOperationException":
-            raise capo_cloudtrail.errors.unsupported_operation_exception.UnsupportedOperationException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.unsupported_operation_exception.UnsupportedOperationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -50,7 +50,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudtrail.types.search_sample_queries_response.SearchSampleQueriesResponse:
-    out: capo_cloudtrail.types.search_sample_queries_response.SearchSampleQueriesResponse = capo_cloudtrail.types.search_sample_queries_response.deserialize_aws_json_1_1(
+    out: capo_cloudtrail.types.search_sample_queries_response.SearchSampleQueriesResponse = capo_cloudtrail.types.search_sample_queries_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -59,7 +59,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudtrail.types.search_sample_queries_response.SearchSampleQueriesResponse:
-    out: capo_cloudtrail.types.search_sample_queries_response.SearchSampleQueriesResponse = capo_cloudtrail.types.search_sample_queries_response.deserialize_aws_json_1_1(
+    out: capo_cloudtrail.types.search_sample_queries_response.SearchSampleQueriesResponse = capo_cloudtrail.types.search_sample_queries_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -110,7 +110,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CloudTrail_20131101.SearchSampleQueries"
     body: bytes | None = json.dumps(
-        capo_cloudtrail.types.search_sample_queries_request.serialize_aws_json_1_1(
+        capo_cloudtrail.types.search_sample_queries_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

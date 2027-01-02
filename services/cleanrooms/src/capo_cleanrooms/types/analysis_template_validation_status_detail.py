@@ -22,13 +22,13 @@ class AnalysisTemplateValidationStatusDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnalysisTemplateValidationStatusDetail:
+def _deserialize_json(data: dict) -> AnalysisTemplateValidationStatusDetail:
     out: AnalysisTemplateValidationStatusDetail = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_cleanrooms.types.analysis_template_validation_type
 
         out["type"] = (
-            capo_cleanrooms.types.analysis_template_validation_type.deserialize_json(
+            capo_cleanrooms.types.analysis_template_validation_type._deserialize_json(
                 data["type"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> AnalysisTemplateValidationStatusDetail:
         import capo_cleanrooms.types.analysis_template_validation_status
 
         out["status"] = (
-            capo_cleanrooms.types.analysis_template_validation_status.deserialize_json(
+            capo_cleanrooms.types.analysis_template_validation_status._deserialize_json(
                 data["status"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> AnalysisTemplateValidationStatusDetail:
         import capo_cleanrooms.types.analysis_template_validation_status_reason_list
 
         out["reasons"] = (
-            capo_cleanrooms.types.analysis_template_validation_status_reason_list.deserialize_json(
+            capo_cleanrooms.types.analysis_template_validation_status_reason_list._deserialize_json(
                 data["reasons"]
             )
         )

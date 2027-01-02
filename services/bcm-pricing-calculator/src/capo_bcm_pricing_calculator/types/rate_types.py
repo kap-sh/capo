@@ -9,18 +9,18 @@ RateTypes: TypeAlias = list["capo_bcm_pricing_calculator.types.rate_type.RateTyp
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RateTypes) -> list:
+def _serialize_aws_json_1_0(value: RateTypes) -> list:
     import capo_bcm_pricing_calculator.types.rate_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_bcm_pricing_calculator.types.rate_type.serialize_aws_json_1_0(item)
+            capo_bcm_pricing_calculator.types.rate_type._serialize_aws_json_1_0(item)
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> RateTypes:
+def _deserialize_aws_json_1_0(data: list) -> RateTypes:
     import capo_bcm_pricing_calculator.types.rate_type
 
     out: RateTypes = []
@@ -28,6 +28,6 @@ def deserialize_aws_json_1_0(data: list) -> RateTypes:
         if item is None:
             continue
         out.append(
-            capo_bcm_pricing_calculator.types.rate_type.deserialize_aws_json_1_0(item)
+            capo_bcm_pricing_calculator.types.rate_type._deserialize_aws_json_1_0(item)
         )
     return out

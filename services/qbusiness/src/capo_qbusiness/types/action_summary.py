@@ -20,7 +20,7 @@ class ActionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ActionSummary:
+def _deserialize_json(data: dict) -> ActionSummary:
     out: ActionSummary = {}  # type: ignore[typeddict-item]
     if data.get("actionIdentifier") is not None:
         out["action_identifier"] = data["actionIdentifier"]

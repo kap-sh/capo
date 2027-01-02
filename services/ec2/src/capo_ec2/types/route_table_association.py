@@ -32,7 +32,7 @@ class RouteTableAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> RouteTableAssociation:
+def _deserialize_ec2_query(el: Element) -> RouteTableAssociation:
     out: RouteTableAssociation = {}  # type: ignore[typeddict-item]
     child_main = el.find("main")
     if child_main is not None:
@@ -59,7 +59,7 @@ def deserialize_ec2_query(el: Element) -> RouteTableAssociation:
         import capo_ec2.types.route_table_association_state
 
         out["association_state"] = (
-            capo_ec2.types.route_table_association_state.deserialize_ec2_query(
+            capo_ec2.types.route_table_association_state._deserialize_ec2_query(
                 child_association_state
             )
         )

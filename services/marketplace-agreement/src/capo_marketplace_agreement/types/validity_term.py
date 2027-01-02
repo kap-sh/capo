@@ -33,7 +33,7 @@ class ValidityTerm(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ValidityTerm:
+def _deserialize_aws_json_1_0(data: dict) -> ValidityTerm:
     out: ValidityTerm = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> ValidityTerm:
         import capo_marketplace_agreement.types.timestamp
 
         out["agreement_start_date"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.timestamp._deserialize_aws_json_1_0(
                 data["agreementStartDate"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> ValidityTerm:
         import capo_marketplace_agreement.types.timestamp
 
         out["agreement_end_date"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.timestamp._deserialize_aws_json_1_0(
                 data["agreementEndDate"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_0(data: dict) -> ValidityTerm:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ValidityTerm:
+def _deserialize_cbor(data: dict) -> ValidityTerm:
     out: ValidityTerm = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -73,7 +73,7 @@ def deserialize_cbor(data: dict) -> ValidityTerm:
         import capo_marketplace_agreement.types.timestamp
 
         out["agreement_start_date"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_cbor(
+            capo_marketplace_agreement.types.timestamp._deserialize_cbor(
                 data["agreementStartDate"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_cbor(data: dict) -> ValidityTerm:
         import capo_marketplace_agreement.types.timestamp
 
         out["agreement_end_date"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_cbor(
+            capo_marketplace_agreement.types.timestamp._deserialize_cbor(
                 data["agreementEndDate"]
             )
         )

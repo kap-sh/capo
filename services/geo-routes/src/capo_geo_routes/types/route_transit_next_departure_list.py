@@ -11,7 +11,7 @@ RouteTransitNextDepartureList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RouteTransitNextDepartureList:
+def _deserialize_json(data: list) -> RouteTransitNextDepartureList:
     import capo_geo_routes.types.route_transit_next_departure
 
     out: RouteTransitNextDepartureList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> RouteTransitNextDepartureList:
         if item is None:
             continue
         out.append(
-            capo_geo_routes.types.route_transit_next_departure.deserialize_json(item)
+            capo_geo_routes.types.route_transit_next_departure._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: RouteTransitNextDepartureList) -> list[Any]:
+def _redact_sensitive(value: RouteTransitNextDepartureList) -> list[Any]:
     import capo_geo_routes.types.route_transit_next_departure
 
     return [
-        capo_geo_routes.types.route_transit_next_departure.redact_sensitive(item)
+        capo_geo_routes.types.route_transit_next_departure._redact_sensitive(item)
         for item in value
     ]

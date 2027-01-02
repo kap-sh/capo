@@ -17,5 +17,5 @@ NetworkConnectorStateReasonCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> NetworkConnectorStateReasonCode:
+def _deserialize_json(data: str) -> NetworkConnectorStateReasonCode:
     return cast(NetworkConnectorStateReasonCode, data)

@@ -26,7 +26,7 @@ class OfferInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OfferInformation:
+def _deserialize_json(data: dict) -> OfferInformation:
     out: OfferInformation = {}  # type: ignore[typeddict-item]
     if data.get("offerId") is not None:
         out["offer_id"] = data["offerId"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> OfferInformation:
         import capo_marketplace_discovery.types.seller_information
 
         out["seller_of_record"] = (
-            capo_marketplace_discovery.types.seller_information.deserialize_json(
+            capo_marketplace_discovery.types.seller_information._deserialize_json(
                 data["sellerOfRecord"]
             )
         )

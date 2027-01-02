@@ -22,7 +22,7 @@ class UpdateArchiveRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateArchiveRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateArchiveRequest) -> dict:
     out: dict = {}
     out["ArchiveId"] = value["archive_id"]
     if "archive_name" in value:
@@ -31,7 +31,7 @@ def serialize_aws_json_1_0(value: UpdateArchiveRequest) -> dict:
         import capo_mailmanager.types.archive_retention
 
         out["Retention"] = (
-            capo_mailmanager.types.archive_retention.serialize_aws_json_1_0(
+            capo_mailmanager.types.archive_retention._serialize_aws_json_1_0(
                 value["retention"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: UpdateArchiveRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateArchiveRequest) -> dict:
+def _serialize_cbor(value: UpdateArchiveRequest) -> dict:
     out: dict = {}
     out["ArchiveId"] = value["archive_id"]
     if "archive_name" in value:
@@ -47,7 +47,7 @@ def serialize_cbor(value: UpdateArchiveRequest) -> dict:
     if "retention" in value:
         import capo_mailmanager.types.archive_retention
 
-        out["Retention"] = capo_mailmanager.types.archive_retention.serialize_cbor(
+        out["Retention"] = capo_mailmanager.types.archive_retention._serialize_cbor(
             value["retention"]
         )
     return out

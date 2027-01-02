@@ -15,7 +15,7 @@ class DeleteLaunchActionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteLaunchActionRequest) -> dict:
+def _serialize_json(value: DeleteLaunchActionRequest) -> dict:
     out: dict = {}
     out["resourceId"] = value["resource_id"]
     out["actionId"] = value["action_id"]

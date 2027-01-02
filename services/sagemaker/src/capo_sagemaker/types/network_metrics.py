@@ -16,26 +16,26 @@ class NetworkMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NetworkMetrics) -> dict:
+def _serialize_aws_json_1_1(value: NetworkMetrics) -> dict:
     out: dict = {}
     if "metric_level" in value:
         import capo_sagemaker.types.network_metric_level
 
         out["MetricLevel"] = (
-            capo_sagemaker.types.network_metric_level.serialize_aws_json_1_1(
+            capo_sagemaker.types.network_metric_level._serialize_aws_json_1_1(
                 value["metric_level"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> NetworkMetrics:
+def _deserialize_aws_json_1_1(data: dict) -> NetworkMetrics:
     out: NetworkMetrics = {}  # type: ignore[typeddict-item]
     if data.get("MetricLevel") is not None:
         import capo_sagemaker.types.network_metric_level
 
         out["metric_level"] = (
-            capo_sagemaker.types.network_metric_level.deserialize_aws_json_1_1(
+            capo_sagemaker.types.network_metric_level._deserialize_aws_json_1_1(
                 data["MetricLevel"]
             )
         )

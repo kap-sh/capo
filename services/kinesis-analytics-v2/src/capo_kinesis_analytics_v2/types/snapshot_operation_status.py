@@ -11,9 +11,9 @@ SnapshotOperationStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnapshotOperationStatus) -> str:
+def _serialize_aws_json_1_1(value: SnapshotOperationStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SnapshotOperationStatus:
+def _deserialize_aws_json_1_1(data: str) -> SnapshotOperationStatus:
     return cast(SnapshotOperationStatus, data)

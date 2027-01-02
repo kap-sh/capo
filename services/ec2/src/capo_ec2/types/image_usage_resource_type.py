@@ -23,7 +23,7 @@ class ImageUsageResourceType(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ImageUsageResourceType:
+def _deserialize_ec2_query(el: Element) -> ImageUsageResourceType:
     out: ImageUsageResourceType = {}  # type: ignore[typeddict-item]
     child_resource_type = el.find("resourceType")
     if child_resource_type is not None:
@@ -33,7 +33,7 @@ def deserialize_ec2_query(el: Element) -> ImageUsageResourceType:
         import capo_ec2.types.image_usage_resource_type_option_list
 
         out["resource_type_options"] = (
-            capo_ec2.types.image_usage_resource_type_option_list.deserialize_ec2_query(
+            capo_ec2.types.image_usage_resource_type_option_list._deserialize_ec2_query(
                 child_resource_type_options
             )
         )

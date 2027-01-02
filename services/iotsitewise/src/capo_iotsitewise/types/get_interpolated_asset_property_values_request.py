@@ -57,6 +57,6 @@ class GetInterpolatedAssetPropertyValuesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInterpolatedAssetPropertyValuesRequest) -> dict:
+def _serialize_json(value: GetInterpolatedAssetPropertyValuesRequest) -> dict:
     out: dict = {}
     return out

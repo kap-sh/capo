@@ -39,7 +39,7 @@ class CreateIngestionJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateIngestionJobRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateIngestionJobRequest) -> dict:
     out: dict = {}
     out["collectionId"] = value["collection_id"]
     out["ingestionJobName"] = value["ingestion_job_name"]
@@ -49,14 +49,14 @@ def serialize_aws_json_1_0(value: CreateIngestionJobRequest) -> dict:
     import capo_opensearchserverless.types.ingestion_job_source
 
     out["source"] = (
-        capo_opensearchserverless.types.ingestion_job_source.serialize_aws_json_1_0(
+        capo_opensearchserverless.types.ingestion_job_source._serialize_aws_json_1_0(
             value["source"]
         )
     )
     if "tags" in value:
         import capo_opensearchserverless.types.tags
 
-        out["tags"] = capo_opensearchserverless.types.tags.serialize_aws_json_1_0(
+        out["tags"] = capo_opensearchserverless.types.tags._serialize_aws_json_1_0(
             value["tags"]
         )
     if "client_token" in value:

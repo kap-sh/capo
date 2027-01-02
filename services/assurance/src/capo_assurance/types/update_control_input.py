@@ -47,7 +47,7 @@ class UpdateControlInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateControlInput) -> dict:
+def _serialize_cbor(value: UpdateControlInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     out["framework"] = value["framework"]
@@ -62,7 +62,7 @@ def serialize_cbor(value: UpdateControlInput) -> dict:
     if "requirements" in value:
         import capo_assurance.types.requirement_list
 
-        out["requirements"] = capo_assurance.types.requirement_list.serialize_cbor(
+        out["requirements"] = capo_assurance.types.requirement_list._serialize_cbor(
             value["requirements"]
         )
     if "display_order" in value:
@@ -70,13 +70,15 @@ def serialize_cbor(value: UpdateControlInput) -> dict:
     if "control_intents" in value:
         import capo_assurance.types.control_intent_list
 
-        out["controlIntents"] = capo_assurance.types.control_intent_list.serialize_cbor(
-            value["control_intents"]
+        out["controlIntents"] = (
+            capo_assurance.types.control_intent_list._serialize_cbor(
+                value["control_intents"]
+            )
         )
     if "workflow_type" in value:
         import capo_assurance.types.workflow_type
 
-        out["workflowType"] = capo_assurance.types.workflow_type.serialize_cbor(
+        out["workflowType"] = capo_assurance.types.workflow_type._serialize_cbor(
             value["workflow_type"]
         )
     return out

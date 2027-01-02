@@ -9,21 +9,21 @@ TagList: TypeAlias = list["capo_sesv2.types.tag.Tag"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagList) -> list:
+def _serialize_json(value: TagList) -> list:
     import capo_sesv2.types.tag
 
     out: list = []
     for item in value:
-        out.append(capo_sesv2.types.tag.serialize_json(item))
+        out.append(capo_sesv2.types.tag._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> TagList:
+def _deserialize_json(data: list) -> TagList:
     import capo_sesv2.types.tag
 
     out: TagList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sesv2.types.tag.deserialize_json(item))
+        out.append(capo_sesv2.types.tag._deserialize_json(item))
     return out

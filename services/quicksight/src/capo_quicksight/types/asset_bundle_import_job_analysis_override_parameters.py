@@ -17,7 +17,7 @@ class AssetBundleImportJobAnalysisOverrideParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleImportJobAnalysisOverrideParameters) -> dict:
+def _serialize_json(value: AssetBundleImportJobAnalysisOverrideParameters) -> dict:
     out: dict = {}
     out["AnalysisId"] = value["analysis_id"]
     if "name" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: AssetBundleImportJobAnalysisOverrideParameters) -> dic
     return out
 
 
-def deserialize_json(data: dict) -> AssetBundleImportJobAnalysisOverrideParameters:
+def _deserialize_json(data: dict) -> AssetBundleImportJobAnalysisOverrideParameters:
     out: AssetBundleImportJobAnalysisOverrideParameters = {}  # type: ignore[typeddict-item]
     if data.get("AnalysisId") is not None:
         out["analysis_id"] = data["AnalysisId"]

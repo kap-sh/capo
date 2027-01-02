@@ -19,13 +19,13 @@ class ListUseCasesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListUseCasesResponse:
+def _deserialize_json(data: dict) -> ListUseCasesResponse:
     out: ListUseCasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("UseCaseSummaryList") is not None:
         import capo_connect.types.use_case_summary_list
 
         out["use_case_summary_list"] = (
-            capo_connect.types.use_case_summary_list.deserialize_json(
+            capo_connect.types.use_case_summary_list._deserialize_json(
                 data["UseCaseSummaryList"]
             )
         )

@@ -16,20 +16,20 @@ class GetProfileRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetProfileRecommendationsResponse:
+def _deserialize_json(data: dict) -> GetProfileRecommendationsResponse:
     out: GetProfileRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Recommendations") is not None:
         import capo_customer_profiles.types.recommendations
 
         out["recommendations"] = (
-            capo_customer_profiles.types.recommendations.deserialize_json(
+            capo_customer_profiles.types.recommendations._deserialize_json(
                 data["Recommendations"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetProfileRecommendationsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetProfileRecommendationsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "recommendations" in value:
         out["recommendations"] = "*** Sensitive Data Redacted ***"

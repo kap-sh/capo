@@ -44,7 +44,7 @@ class DBClusterGroupAutomatedBackupMember(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterGroupAutomatedBackupMember:
+def _deserialize_query(el: Element) -> DBClusterGroupAutomatedBackupMember:
     out: DBClusterGroupAutomatedBackupMember = {}  # type: ignore[typeddict-item]
     child_db_cluster_identifier = el.find("DBClusterIdentifier")
     if child_db_cluster_identifier is not None:
@@ -60,7 +60,7 @@ def deserialize_query(el: Element) -> DBClusterGroupAutomatedBackupMember:
         import capo_rds.types.storage_encryption_type
 
         out["storage_encryption_type"] = (
-            capo_rds.types.storage_encryption_type.deserialize_query(
+            capo_rds.types.storage_encryption_type._deserialize_query(
                 child_storage_encryption_type
             )
         )
@@ -79,7 +79,7 @@ def deserialize_query(el: Element) -> DBClusterGroupAutomatedBackupMember:
         import capo_rds.types.membership_interval
 
         out["membership_interval"] = (
-            capo_rds.types.membership_interval.deserialize_query(
+            capo_rds.types.membership_interval._deserialize_query(
                 child_membership_interval
             )
         )

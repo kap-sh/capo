@@ -19,13 +19,13 @@ class ListApplicationDPUSizesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListApplicationDPUSizesOutput:
+def _deserialize_json(data: dict) -> ListApplicationDPUSizesOutput:
     out: ListApplicationDPUSizesOutput = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationDPUSizes") is not None:
         import capo_athena.types.application_dpu_sizes_list
 
         out["application_dpu_sizes"] = (
-            capo_athena.types.application_dpu_sizes_list.deserialize_json(
+            capo_athena.types.application_dpu_sizes_list._deserialize_json(
                 data["ApplicationDPUSizes"]
             )
         )

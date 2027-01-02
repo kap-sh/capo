@@ -23,7 +23,7 @@ class DataLakeException(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataLakeException:
+def _deserialize_json(data: dict) -> DataLakeException:
     out: DataLakeException = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:
         out["region"] = data["region"]

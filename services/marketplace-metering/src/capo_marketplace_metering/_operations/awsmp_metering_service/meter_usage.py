@@ -44,47 +44,47 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "CustomerNotEntitledException":
-            raise capo_marketplace_metering.errors.customer_not_entitled_exception.CustomerNotEntitledException.from_aws_json_1_1(
+            raise capo_marketplace_metering.errors.customer_not_entitled_exception.CustomerNotEntitledException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DuplicateRequestException":
-            raise capo_marketplace_metering.errors.duplicate_request_exception.DuplicateRequestException.from_aws_json_1_1(
+            raise capo_marketplace_metering.errors.duplicate_request_exception.DuplicateRequestException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "IdempotencyConflictException":
-            raise capo_marketplace_metering.errors.idempotency_conflict_exception.IdempotencyConflictException.from_aws_json_1_1(
+            raise capo_marketplace_metering.errors.idempotency_conflict_exception.IdempotencyConflictException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServiceErrorException":
-            raise capo_marketplace_metering.errors.internal_service_error_exception.InternalServiceErrorException.from_aws_json_1_1(
+            raise capo_marketplace_metering.errors.internal_service_error_exception.InternalServiceErrorException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidEndpointRegionException":
-            raise capo_marketplace_metering.errors.invalid_endpoint_region_exception.InvalidEndpointRegionException.from_aws_json_1_1(
+            raise capo_marketplace_metering.errors.invalid_endpoint_region_exception.InvalidEndpointRegionException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidProductCodeException":
-            raise capo_marketplace_metering.errors.invalid_product_code_exception.InvalidProductCodeException.from_aws_json_1_1(
+            raise capo_marketplace_metering.errors.invalid_product_code_exception.InvalidProductCodeException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidTagException":
-            raise capo_marketplace_metering.errors.invalid_tag_exception.InvalidTagException.from_aws_json_1_1(
+            raise capo_marketplace_metering.errors.invalid_tag_exception.InvalidTagException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidUsageAllocationsException":
-            raise capo_marketplace_metering.errors.invalid_usage_allocations_exception.InvalidUsageAllocationsException.from_aws_json_1_1(
+            raise capo_marketplace_metering.errors.invalid_usage_allocations_exception.InvalidUsageAllocationsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidUsageDimensionException":
-            raise capo_marketplace_metering.errors.invalid_usage_dimension_exception.InvalidUsageDimensionException.from_aws_json_1_1(
+            raise capo_marketplace_metering.errors.invalid_usage_dimension_exception.InvalidUsageDimensionException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_marketplace_metering.errors.throttling_exception.ThrottlingException.from_aws_json_1_1(
+            raise capo_marketplace_metering.errors.throttling_exception.ThrottlingException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TimestampOutOfBoundsException":
-            raise capo_marketplace_metering.errors.timestamp_out_of_bounds_exception.TimestampOutOfBoundsException.from_aws_json_1_1(
+            raise capo_marketplace_metering.errors.timestamp_out_of_bounds_exception.TimestampOutOfBoundsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -95,7 +95,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_marketplace_metering.types.meter_usage_result.MeterUsageResult:
     out: capo_marketplace_metering.types.meter_usage_result.MeterUsageResult = (
-        capo_marketplace_metering.types.meter_usage_result.deserialize_aws_json_1_1(
+        capo_marketplace_metering.types.meter_usage_result._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -106,7 +106,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_marketplace_metering.types.meter_usage_result.MeterUsageResult:
     out: capo_marketplace_metering.types.meter_usage_result.MeterUsageResult = (
-        capo_marketplace_metering.types.meter_usage_result.deserialize_aws_json_1_1(
+        capo_marketplace_metering.types.meter_usage_result._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -160,7 +160,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSMPMeteringService.MeterUsage"
     body: bytes | None = json.dumps(
-        capo_marketplace_metering.types.meter_usage_request.serialize_aws_json_1_1(
+        capo_marketplace_metering.types.meter_usage_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

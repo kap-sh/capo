@@ -11,12 +11,12 @@ FolderReferenceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FolderReferenceList:
+def _deserialize_json(data: list) -> FolderReferenceList:
     import capo_amplifygen3.types.folder_reference
 
     out: FolderReferenceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_amplifygen3.types.folder_reference.deserialize_json(item))
+        out.append(capo_amplifygen3.types.folder_reference._deserialize_json(item))
     return out

@@ -19,12 +19,12 @@ class BatchGetFindingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetFindingsResponse:
+def _deserialize_json(data: dict) -> BatchGetFindingsResponse:
     out: BatchGetFindingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("findings") is not None:
         import capo_codeguru_security.types.findings
 
-        out["findings"] = capo_codeguru_security.types.findings.deserialize_json(
+        out["findings"] = capo_codeguru_security.types.findings._deserialize_json(
             data["findings"]
         )
     else:
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> BatchGetFindingsResponse:
         import capo_codeguru_security.types.batch_get_findings_errors
 
         out["failed_findings"] = (
-            capo_codeguru_security.types.batch_get_findings_errors.deserialize_json(
+            capo_codeguru_security.types.batch_get_findings_errors._deserialize_json(
                 data["failedFindings"]
             )
         )

@@ -11,20 +11,20 @@ LiveConnectorSinkList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LiveConnectorSinkList) -> list:
+def _serialize_json(value: LiveConnectorSinkList) -> list:
     import capo_chime_sdk_media_pipelines.types.live_connector_sink_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_chime_sdk_media_pipelines.types.live_connector_sink_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.live_connector_sink_configuration._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> LiveConnectorSinkList:
+def _deserialize_json(data: list) -> LiveConnectorSinkList:
     import capo_chime_sdk_media_pipelines.types.live_connector_sink_configuration
 
     out: LiveConnectorSinkList = []
@@ -32,18 +32,18 @@ def deserialize_json(data: list) -> LiveConnectorSinkList:
         if item is None:
             continue
         out.append(
-            capo_chime_sdk_media_pipelines.types.live_connector_sink_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.live_connector_sink_configuration._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: LiveConnectorSinkList) -> list[Any]:
+def _redact_sensitive(value: LiveConnectorSinkList) -> list[Any]:
     import capo_chime_sdk_media_pipelines.types.live_connector_sink_configuration
 
     return [
-        capo_chime_sdk_media_pipelines.types.live_connector_sink_configuration.redact_sensitive(
+        capo_chime_sdk_media_pipelines.types.live_connector_sink_configuration._redact_sensitive(
             item
         )
         for item in value

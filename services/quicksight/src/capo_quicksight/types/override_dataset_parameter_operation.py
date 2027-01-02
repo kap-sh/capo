@@ -23,7 +23,7 @@ class OverrideDatasetParameterOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OverrideDatasetParameterOperation) -> dict:
+def _serialize_json(value: OverrideDatasetParameterOperation) -> dict:
     out: dict = {}
     out["ParameterName"] = value["parameter_name"]
     if "new_parameter_name" in value:
@@ -32,14 +32,14 @@ def serialize_json(value: OverrideDatasetParameterOperation) -> dict:
         import capo_quicksight.types.new_default_values
 
         out["NewDefaultValues"] = (
-            capo_quicksight.types.new_default_values.serialize_json(
+            capo_quicksight.types.new_default_values._serialize_json(
                 value["new_default_values"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> OverrideDatasetParameterOperation:
+def _deserialize_json(data: dict) -> OverrideDatasetParameterOperation:
     out: OverrideDatasetParameterOperation = {}  # type: ignore[typeddict-item]
     if data.get("ParameterName") is not None:
         out["parameter_name"] = data["ParameterName"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> OverrideDatasetParameterOperation:
         import capo_quicksight.types.new_default_values
 
         out["new_default_values"] = (
-            capo_quicksight.types.new_default_values.deserialize_json(
+            capo_quicksight.types.new_default_values._deserialize_json(
                 data["NewDefaultValues"]
             )
         )

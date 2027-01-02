@@ -17,7 +17,7 @@ class DisassociateChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateChannelRequest) -> dict:
+def _serialize_json(value: DisassociateChannelRequest) -> dict:
     out: dict = {}
     out["notificationConfigurationArn"] = value["notification_configuration_arn"]
     return out

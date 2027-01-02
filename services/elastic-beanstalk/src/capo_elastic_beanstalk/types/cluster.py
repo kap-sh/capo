@@ -16,7 +16,7 @@ class Cluster(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Cluster:
+def _deserialize_query(el: Element) -> Cluster:
     out: Cluster = {}  # type: ignore[typeddict-item]
     child_cluster_arn = el.find("ClusterArn")
     if child_cluster_arn is not None:

@@ -22,7 +22,7 @@ class GetLFTagResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetLFTagResponse:
+def _deserialize_json(data: dict) -> GetLFTagResponse:
     out: GetLFTagResponse = {}  # type: ignore[typeddict-item]
     if data.get("CatalogId") is not None:
         out["catalog_id"] = data["CatalogId"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> GetLFTagResponse:
     if data.get("TagValues") is not None:
         import capo_lakeformation.types.tag_value_list
 
-        out["tag_values"] = capo_lakeformation.types.tag_value_list.deserialize_json(
+        out["tag_values"] = capo_lakeformation.types.tag_value_list._deserialize_json(
             data["TagValues"]
         )
     return out

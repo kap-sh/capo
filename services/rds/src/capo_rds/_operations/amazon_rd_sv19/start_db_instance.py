@@ -48,59 +48,59 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "AuthorizationNotFound":
-            raise capo_rds.errors.authorization_not_found_fault.AuthorizationNotFoundFault.from_query(
+            raise capo_rds.errors.authorization_not_found_fault.AuthorizationNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBCapacityReservationNotFound":
-            raise capo_rds.errors.db_capacity_reservation_not_found_fault.DBCapacityReservationNotFoundFault.from_query(
+            raise capo_rds.errors.db_capacity_reservation_not_found_fault.DBCapacityReservationNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterNotFoundFault":
-            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBInstanceNotFound":
-            raise capo_rds.errors.db_instance_not_found_fault.DBInstanceNotFoundFault.from_query(
+            raise capo_rds.errors.db_instance_not_found_fault.DBInstanceNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBSubnetGroupDoesNotCoverEnoughAZs":
-            raise capo_rds.errors.db_subnet_group_does_not_cover_enough_a_zs.DBSubnetGroupDoesNotCoverEnoughAZs.from_query(
+            raise capo_rds.errors.db_subnet_group_does_not_cover_enough_a_zs.DBSubnetGroupDoesNotCoverEnoughAZs._from_query(
                 error_el, message, response=response
             )
         case "DBSubnetGroupNotFoundFault":
-            raise capo_rds.errors.db_subnet_group_not_found_fault.DBSubnetGroupNotFoundFault.from_query(
+            raise capo_rds.errors.db_subnet_group_not_found_fault.DBSubnetGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InsufficientDBInstanceCapacity":
-            raise capo_rds.errors.insufficient_db_instance_capacity_fault.InsufficientDBInstanceCapacityFault.from_query(
+            raise capo_rds.errors.insufficient_db_instance_capacity_fault.InsufficientDBInstanceCapacityFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBCapacityReservationState":
-            raise capo_rds.errors.invalid_db_capacity_reservation_state_fault.InvalidDBCapacityReservationStateFault.from_query(
+            raise capo_rds.errors.invalid_db_capacity_reservation_state_fault.InvalidDBCapacityReservationStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBClusterStateFault":
-            raise capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault.from_query(
+            raise capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBInstanceState":
-            raise capo_rds.errors.invalid_db_instance_state_fault.InvalidDBInstanceStateFault.from_query(
+            raise capo_rds.errors.invalid_db_instance_state_fault.InvalidDBInstanceStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidSubnet":
-            raise capo_rds.errors.invalid_subnet.InvalidSubnet.from_query(
+            raise capo_rds.errors.invalid_subnet.InvalidSubnet._from_query(
                 error_el, message, response=response
             )
         case "InvalidVPCNetworkStateFault":
-            raise capo_rds.errors.invalid_vpc_network_state_fault.InvalidVPCNetworkStateFault.from_query(
+            raise capo_rds.errors.invalid_vpc_network_state_fault.InvalidVPCNetworkStateFault._from_query(
                 error_el, message, response=response
             )
         case "KMSKeyNotAccessibleFault":
-            raise capo_rds.errors.kms_key_not_accessible_fault.KMSKeyNotAccessibleFault.from_query(
+            raise capo_rds.errors.kms_key_not_accessible_fault.KMSKeyNotAccessibleFault._from_query(
                 error_el, message, response=response
             )
         case "VpcEncryptionControlViolationException":
-            raise capo_rds.errors.vpc_encryption_control_violation_exception.VpcEncryptionControlViolationException.from_query(
+            raise capo_rds.errors.vpc_encryption_control_violation_exception.VpcEncryptionControlViolationException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -113,7 +113,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("StartDBInstanceResult")
     out: capo_rds.types.start_db_instance_result.StartDBInstanceResult = (
-        capo_rds.types.start_db_instance_result.deserialize_query(
+        capo_rds.types.start_db_instance_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -126,7 +126,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("StartDBInstanceResult")
     out: capo_rds.types.start_db_instance_result.StartDBInstanceResult = (
-        capo_rds.types.start_db_instance_result.deserialize_query(
+        capo_rds.types.start_db_instance_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -179,7 +179,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "StartDBInstance"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.start_db_instance_message.serialize_query(input_, pairs, "")
+    capo_rds.types.start_db_instance_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

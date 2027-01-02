@@ -19,7 +19,7 @@ class GetEbsEncryptionByDefaultResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetEbsEncryptionByDefaultResult:
+def _deserialize_ec2_query(el: Element) -> GetEbsEncryptionByDefaultResult:
     out: GetEbsEncryptionByDefaultResult = {}  # type: ignore[typeddict-item]
     child_ebs_encryption_by_default = el.find("ebsEncryptionByDefault")
     if child_ebs_encryption_by_default is not None:
@@ -30,5 +30,5 @@ def deserialize_ec2_query(el: Element) -> GetEbsEncryptionByDefaultResult:
     if child_sse_type is not None:
         import capo_ec2.types.sse_type
 
-        out["sse_type"] = capo_ec2.types.sse_type.deserialize_ec2_query(child_sse_type)
+        out["sse_type"] = capo_ec2.types.sse_type._deserialize_ec2_query(child_sse_type)
     return out

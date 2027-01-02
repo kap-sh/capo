@@ -38,25 +38,25 @@ class Track(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Track:
+def _deserialize_json(data: dict) -> Track:
     out: Track = {}  # type: ignore[typeddict-item]
     if data.get("audioProperties") is not None:
         import capo_mediaconvert.types.audio_properties
 
         out["audio_properties"] = (
-            capo_mediaconvert.types.audio_properties.deserialize_json(
+            capo_mediaconvert.types.audio_properties._deserialize_json(
                 data["audioProperties"]
             )
         )
     if data.get("codec") is not None:
         import capo_mediaconvert.types.codec
 
-        out["codec"] = capo_mediaconvert.types.codec.deserialize_json(data["codec"])
+        out["codec"] = capo_mediaconvert.types.codec._deserialize_json(data["codec"])
     if data.get("dataProperties") is not None:
         import capo_mediaconvert.types.data_properties
 
         out["data_properties"] = (
-            capo_mediaconvert.types.data_properties.deserialize_json(
+            capo_mediaconvert.types.data_properties._deserialize_json(
                 data["dataProperties"]
             )
         )
@@ -67,14 +67,14 @@ def deserialize_json(data: dict) -> Track:
     if data.get("trackType") is not None:
         import capo_mediaconvert.types.track_type
 
-        out["track_type"] = capo_mediaconvert.types.track_type.deserialize_json(
+        out["track_type"] = capo_mediaconvert.types.track_type._deserialize_json(
             data["trackType"]
         )
     if data.get("videoProperties") is not None:
         import capo_mediaconvert.types.video_properties
 
         out["video_properties"] = (
-            capo_mediaconvert.types.video_properties.deserialize_json(
+            capo_mediaconvert.types.video_properties._deserialize_json(
                 data["videoProperties"]
             )
         )

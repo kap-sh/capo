@@ -30,12 +30,12 @@ OwnerPropertiesOutput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OwnerPropertiesOutput:
+def _deserialize_json(data: dict) -> OwnerPropertiesOutput:
     if data.get("user") is not None:
         import capo_datazone.types.owner_user_properties_output
 
         return {
-            "user": capo_datazone.types.owner_user_properties_output.deserialize_json(
+            "user": capo_datazone.types.owner_user_properties_output._deserialize_json(
                 data["user"]
             )
         }
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> OwnerPropertiesOutput:
         import capo_datazone.types.owner_group_properties_output
 
         return {
-            "group": capo_datazone.types.owner_group_properties_output.deserialize_json(
+            "group": capo_datazone.types.owner_group_properties_output._deserialize_json(
                 data["group"]
             )
         }

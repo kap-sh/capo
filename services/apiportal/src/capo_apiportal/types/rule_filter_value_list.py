@@ -11,9 +11,9 @@ RuleFilterValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleFilterValueList) -> list:
+def _serialize_json(value: RuleFilterValueList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> RuleFilterValueList:
+def _deserialize_json(data: list) -> RuleFilterValueList:
     return [item for item in data if item is not None]

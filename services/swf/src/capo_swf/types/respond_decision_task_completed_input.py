@@ -28,13 +28,13 @@ class RespondDecisionTaskCompletedInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RespondDecisionTaskCompletedInput) -> dict:
+def _serialize_aws_json_1_0(value: RespondDecisionTaskCompletedInput) -> dict:
     out: dict = {}
     out["taskToken"] = value["task_token"]
     if "decisions" in value:
         import capo_swf.types.decision_list
 
-        out["decisions"] = capo_swf.types.decision_list.serialize_aws_json_1_0(
+        out["decisions"] = capo_swf.types.decision_list._serialize_aws_json_1_0(
             value["decisions"]
         )
     if "execution_context" in value:
@@ -42,7 +42,7 @@ def serialize_aws_json_1_0(value: RespondDecisionTaskCompletedInput) -> dict:
     if "task_list" in value:
         import capo_swf.types.task_list
 
-        out["taskList"] = capo_swf.types.task_list.serialize_aws_json_1_0(
+        out["taskList"] = capo_swf.types.task_list._serialize_aws_json_1_0(
             value["task_list"]
         )
     if "task_list_schedule_to_start_timeout" in value:

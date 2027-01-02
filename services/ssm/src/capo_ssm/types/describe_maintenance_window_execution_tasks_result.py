@@ -19,7 +19,7 @@ class DescribeMaintenanceWindowExecutionTasksResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeMaintenanceWindowExecutionTasksResult:
     out: DescribeMaintenanceWindowExecutionTasksResult = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(
         import capo_ssm.types.maintenance_window_execution_task_identity_list
 
         out["window_execution_task_identities"] = (
-            capo_ssm.types.maintenance_window_execution_task_identity_list.deserialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_execution_task_identity_list._deserialize_aws_json_1_1(
                 data["WindowExecutionTaskIdentities"]
             )
         )

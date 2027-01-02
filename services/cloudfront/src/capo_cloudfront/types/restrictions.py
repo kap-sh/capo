@@ -17,22 +17,22 @@ class Restrictions(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Restrictions, parent: Element, tag: str) -> None:
+def _serialize_xml(value: Restrictions, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.geo_restriction
 
-    capo_cloudfront.types.geo_restriction.serialize_xml(
+    capo_cloudfront.types.geo_restriction._serialize_xml(
         value["geo_restriction"], el, "GeoRestriction"
     )
 
 
-def deserialize_xml(el: Element) -> Restrictions:
+def _deserialize_xml(el: Element) -> Restrictions:
     out: Restrictions = {}  # type: ignore[typeddict-item]
     child_geo_restriction = el.find("GeoRestriction")
     if child_geo_restriction is not None:
         import capo_cloudfront.types.geo_restriction
 
-        out["geo_restriction"] = capo_cloudfront.types.geo_restriction.deserialize_xml(
+        out["geo_restriction"] = capo_cloudfront.types.geo_restriction._deserialize_xml(
             child_geo_restriction
         )
     else:

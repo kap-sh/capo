@@ -11,7 +11,7 @@ AutonomousVirtualMachineList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> AutonomousVirtualMachineList:
+def _deserialize_aws_json_1_0(data: list) -> AutonomousVirtualMachineList:
     import capo_odb.types.autonomous_virtual_machine_summary
 
     out: AutonomousVirtualMachineList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> AutonomousVirtualMachineList:
         if item is None:
             continue
         out.append(
-            capo_odb.types.autonomous_virtual_machine_summary.deserialize_aws_json_1_0(
+            capo_odb.types.autonomous_virtual_machine_summary._deserialize_aws_json_1_0(
                 item
             )
         )

@@ -19,7 +19,7 @@ class ReportDeliveryChannel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReportDeliveryChannel) -> dict:
+def _serialize_json(value: ReportDeliveryChannel) -> dict:
     out: dict = {}
     out["S3BucketName"] = value["s3_bucket_name"]
     if "s3_key_prefix" in value:
@@ -27,11 +27,11 @@ def serialize_json(value: ReportDeliveryChannel) -> dict:
     if "formats" in value:
         import capo_backup.types.format_list
 
-        out["Formats"] = capo_backup.types.format_list.serialize_json(value["formats"])
+        out["Formats"] = capo_backup.types.format_list._serialize_json(value["formats"])
     return out
 
 
-def deserialize_json(data: dict) -> ReportDeliveryChannel:
+def _deserialize_json(data: dict) -> ReportDeliveryChannel:
     out: ReportDeliveryChannel = {}  # type: ignore[typeddict-item]
     if data.get("S3BucketName") is not None:
         out["s3_bucket_name"] = data["S3BucketName"]
@@ -42,5 +42,7 @@ def deserialize_json(data: dict) -> ReportDeliveryChannel:
     if data.get("Formats") is not None:
         import capo_backup.types.format_list
 
-        out["formats"] = capo_backup.types.format_list.deserialize_json(data["Formats"])
+        out["formats"] = capo_backup.types.format_list._deserialize_json(
+            data["Formats"]
+        )
     return out

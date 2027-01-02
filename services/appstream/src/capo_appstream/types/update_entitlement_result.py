@@ -14,24 +14,24 @@ class UpdateEntitlementResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateEntitlementResult:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateEntitlementResult:
     out: UpdateEntitlementResult = {}  # type: ignore[typeddict-item]
     if data.get("Entitlement") is not None:
         import capo_appstream.types.entitlement
 
-        out["entitlement"] = capo_appstream.types.entitlement.deserialize_aws_json_1_1(
+        out["entitlement"] = capo_appstream.types.entitlement._deserialize_aws_json_1_1(
             data["Entitlement"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateEntitlementResult:
+def _deserialize_cbor(data: dict) -> UpdateEntitlementResult:
     out: UpdateEntitlementResult = {}  # type: ignore[typeddict-item]
     if data.get("Entitlement") is not None:
         import capo_appstream.types.entitlement
 
-        out["entitlement"] = capo_appstream.types.entitlement.deserialize_cbor(
+        out["entitlement"] = capo_appstream.types.entitlement._deserialize_cbor(
             data["Entitlement"]
         )
     return out

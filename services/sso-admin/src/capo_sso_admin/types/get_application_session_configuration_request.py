@@ -14,7 +14,7 @@ class GetApplicationSessionConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetApplicationSessionConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetApplicationSessionConfigurationRequest) -> dict:
     out: dict = {}
     out["ApplicationArn"] = value["application_arn"]
     return out

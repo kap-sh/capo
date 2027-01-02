@@ -16,7 +16,7 @@ class LoggingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoggingConfiguration) -> dict:
+def _serialize_json(value: LoggingConfiguration) -> dict:
     out: dict = {}
     if "enable_sip_logs" in value:
         out["EnableSIPLogs"] = value["enable_sip_logs"]
@@ -25,7 +25,7 @@ def serialize_json(value: LoggingConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LoggingConfiguration:
+def _deserialize_json(data: dict) -> LoggingConfiguration:
     out: LoggingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("EnableSIPLogs") is not None:
         out["enable_sip_logs"] = data["EnableSIPLogs"]

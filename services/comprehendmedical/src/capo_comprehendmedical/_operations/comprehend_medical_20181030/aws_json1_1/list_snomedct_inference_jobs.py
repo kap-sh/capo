@@ -37,19 +37,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerException":
-            raise capo_comprehendmedical.errors.internal_server_exception.InternalServerException.from_aws_json_1_1(
+            raise capo_comprehendmedical.errors.internal_server_exception.InternalServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_comprehendmedical.errors.invalid_request_exception.InvalidRequestException.from_aws_json_1_1(
+            raise capo_comprehendmedical.errors.invalid_request_exception.InvalidRequestException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_comprehendmedical.errors.too_many_requests_exception.TooManyRequestsException.from_aws_json_1_1(
+            raise capo_comprehendmedical.errors.too_many_requests_exception.TooManyRequestsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_comprehendmedical.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_comprehendmedical.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -59,7 +59,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_comprehendmedical.types.list_snomedct_inference_jobs_response.ListSNOMEDCTInferenceJobsResponse:
-    out: capo_comprehendmedical.types.list_snomedct_inference_jobs_response.ListSNOMEDCTInferenceJobsResponse = capo_comprehendmedical.types.list_snomedct_inference_jobs_response.deserialize_aws_json_1_1(
+    out: capo_comprehendmedical.types.list_snomedct_inference_jobs_response.ListSNOMEDCTInferenceJobsResponse = capo_comprehendmedical.types.list_snomedct_inference_jobs_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -68,7 +68,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_comprehendmedical.types.list_snomedct_inference_jobs_response.ListSNOMEDCTInferenceJobsResponse:
-    out: capo_comprehendmedical.types.list_snomedct_inference_jobs_response.ListSNOMEDCTInferenceJobsResponse = capo_comprehendmedical.types.list_snomedct_inference_jobs_response.deserialize_aws_json_1_1(
+    out: capo_comprehendmedical.types.list_snomedct_inference_jobs_response.ListSNOMEDCTInferenceJobsResponse = capo_comprehendmedical.types.list_snomedct_inference_jobs_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -119,7 +119,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "ComprehendMedical_20181030.ListSNOMEDCTInferenceJobs"
     body: bytes | None = json.dumps(
-        capo_comprehendmedical.types.list_snomedct_inference_jobs_request.serialize_aws_json_1_1(
+        capo_comprehendmedical.types.list_snomedct_inference_jobs_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

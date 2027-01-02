@@ -11,7 +11,7 @@ GuardrailAutomatedReasoningRuleList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GuardrailAutomatedReasoningRuleList:
+def _deserialize_json(data: list) -> GuardrailAutomatedReasoningRuleList:
     import capo_bedrock_runtime.types.guardrail_automated_reasoning_rule
 
     out: GuardrailAutomatedReasoningRuleList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> GuardrailAutomatedReasoningRuleList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_rule.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_rule._deserialize_json(
                 item
             )
         )

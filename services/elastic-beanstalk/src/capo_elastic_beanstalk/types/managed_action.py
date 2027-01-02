@@ -27,7 +27,7 @@ class ManagedAction(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ManagedAction:
+def _deserialize_query(el: Element) -> ManagedAction:
     out: ManagedAction = {}  # type: ignore[typeddict-item]
     child_action_id = el.find("ActionId")
     if child_action_id is not None:
@@ -39,14 +39,16 @@ def deserialize_query(el: Element) -> ManagedAction:
     if child_action_type is not None:
         import capo_elastic_beanstalk.types.action_type
 
-        out["action_type"] = capo_elastic_beanstalk.types.action_type.deserialize_query(
-            child_action_type
+        out["action_type"] = (
+            capo_elastic_beanstalk.types.action_type._deserialize_query(
+                child_action_type
+            )
         )
     child_status = el.find("Status")
     if child_status is not None:
         import capo_elastic_beanstalk.types.action_status
 
-        out["status"] = capo_elastic_beanstalk.types.action_status.deserialize_query(
+        out["status"] = capo_elastic_beanstalk.types.action_status._deserialize_query(
             child_status
         )
     child_window_start_time = el.find("WindowStartTime")
@@ -54,7 +56,7 @@ def deserialize_query(el: Element) -> ManagedAction:
         import capo_elastic_beanstalk.types.timestamp
 
         out["window_start_time"] = (
-            capo_elastic_beanstalk.types.timestamp.deserialize_query(
+            capo_elastic_beanstalk.types.timestamp._deserialize_query(
                 child_window_start_time
             )
         )

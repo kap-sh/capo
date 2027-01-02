@@ -11,12 +11,12 @@ FlowAssociationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FlowAssociationSummaryList:
+def _deserialize_json(data: list) -> FlowAssociationSummaryList:
     import capo_connect.types.flow_association_summary
 
     out: FlowAssociationSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.flow_association_summary.deserialize_json(item))
+        out.append(capo_connect.types.flow_association_summary._deserialize_json(item))
     return out

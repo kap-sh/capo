@@ -19,13 +19,13 @@ class ListArtifactsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListArtifactsOutput:
+def _deserialize_json(data: dict) -> ListArtifactsOutput:
     out: ListArtifactsOutput = {}  # type: ignore[typeddict-item]
     if data.get("artifactSummaries") is not None:
         import capo_securityagent.types.artifact_summary_list
 
         out["artifact_summaries"] = (
-            capo_securityagent.types.artifact_summary_list.deserialize_json(
+            capo_securityagent.types.artifact_summary_list._deserialize_json(
                 data["artifactSummaries"]
             )
         )

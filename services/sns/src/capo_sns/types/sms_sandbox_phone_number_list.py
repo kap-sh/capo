@@ -13,27 +13,28 @@ SMSSandboxPhoneNumberList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SMSSandboxPhoneNumberList:
+def _deserialize_query(el: Element) -> SMSSandboxPhoneNumberList:
     import capo_sns.types.sms_sandbox_phone_number
 
     out: SMSSandboxPhoneNumberList = []
     for child in el.findall("member"):
-        out.append(capo_sns.types.sms_sandbox_phone_number.deserialize_query(child))
+        out.append(capo_sns.types.sms_sandbox_phone_number._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> SMSSandboxPhoneNumberList:
+def _deserialize_query_flat(parent: Element, tag: str) -> SMSSandboxPhoneNumberList:
     import capo_sns.types.sms_sandbox_phone_number
 
     out: SMSSandboxPhoneNumberList = []
     for child in parent.findall(tag):
-        out.append(capo_sns.types.sms_sandbox_phone_number.deserialize_query(child))
+        out.append(capo_sns.types.sms_sandbox_phone_number._deserialize_query(child))
     return out
 
 
-def redact_sensitive(value: SMSSandboxPhoneNumberList) -> list[Any]:
+def _redact_sensitive(value: SMSSandboxPhoneNumberList) -> list[Any]:
     import capo_sns.types.sms_sandbox_phone_number
 
     return [
-        capo_sns.types.sms_sandbox_phone_number.redact_sensitive(item) for item in value
+        capo_sns.types.sms_sandbox_phone_number._redact_sensitive(item)
+        for item in value
     ]

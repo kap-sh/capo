@@ -11,17 +11,17 @@ EndpointType: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: EndpointType) -> str:
+def _to_xml_text(value: EndpointType) -> str:
     return value
 
 
-def from_xml_text(text: str) -> EndpointType:
+def _from_xml_text(text: str) -> EndpointType:
     return cast(EndpointType, text)
 
 
-def serialize_xml(value: EndpointType, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: EndpointType, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> EndpointType:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> EndpointType:
+    return _from_xml_text(el.text or "")

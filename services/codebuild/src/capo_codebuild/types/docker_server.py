@@ -22,18 +22,18 @@ class DockerServer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DockerServer) -> dict:
+def _serialize_aws_json_1_1(value: DockerServer) -> dict:
     out: dict = {}
     import capo_codebuild.types.compute_type
 
-    out["computeType"] = capo_codebuild.types.compute_type.serialize_aws_json_1_1(
+    out["computeType"] = capo_codebuild.types.compute_type._serialize_aws_json_1_1(
         value["compute_type"]
     )
     if "security_group_ids" in value:
         import capo_codebuild.types.security_group_ids
 
         out["securityGroupIds"] = (
-            capo_codebuild.types.security_group_ids.serialize_aws_json_1_1(
+            capo_codebuild.types.security_group_ids._serialize_aws_json_1_1(
                 value["security_group_ids"]
             )
         )
@@ -41,20 +41,20 @@ def serialize_aws_json_1_1(value: DockerServer) -> dict:
         import capo_codebuild.types.docker_server_status
 
         out["status"] = (
-            capo_codebuild.types.docker_server_status.serialize_aws_json_1_1(
+            capo_codebuild.types.docker_server_status._serialize_aws_json_1_1(
                 value["status"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DockerServer:
+def _deserialize_aws_json_1_1(data: dict) -> DockerServer:
     out: DockerServer = {}  # type: ignore[typeddict-item]
     if data.get("computeType") is not None:
         import capo_codebuild.types.compute_type
 
         out["compute_type"] = (
-            capo_codebuild.types.compute_type.deserialize_aws_json_1_1(
+            capo_codebuild.types.compute_type._deserialize_aws_json_1_1(
                 data["computeType"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> DockerServer:
         import capo_codebuild.types.security_group_ids
 
         out["security_group_ids"] = (
-            capo_codebuild.types.security_group_ids.deserialize_aws_json_1_1(
+            capo_codebuild.types.security_group_ids._deserialize_aws_json_1_1(
                 data["securityGroupIds"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> DockerServer:
         import capo_codebuild.types.docker_server_status
 
         out["status"] = (
-            capo_codebuild.types.docker_server_status.deserialize_aws_json_1_1(
+            capo_codebuild.types.docker_server_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -84,36 +84,36 @@ def deserialize_aws_json_1_1(data: dict) -> DockerServer:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DockerServer) -> dict:
+def _serialize_cbor(value: DockerServer) -> dict:
     out: dict = {}
     import capo_codebuild.types.compute_type
 
-    out["computeType"] = capo_codebuild.types.compute_type.serialize_cbor(
+    out["computeType"] = capo_codebuild.types.compute_type._serialize_cbor(
         value["compute_type"]
     )
     if "security_group_ids" in value:
         import capo_codebuild.types.security_group_ids
 
         out["securityGroupIds"] = (
-            capo_codebuild.types.security_group_ids.serialize_cbor(
+            capo_codebuild.types.security_group_ids._serialize_cbor(
                 value["security_group_ids"]
             )
         )
     if "status" in value:
         import capo_codebuild.types.docker_server_status
 
-        out["status"] = capo_codebuild.types.docker_server_status.serialize_cbor(
+        out["status"] = capo_codebuild.types.docker_server_status._serialize_cbor(
             value["status"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> DockerServer:
+def _deserialize_cbor(data: dict) -> DockerServer:
     out: DockerServer = {}  # type: ignore[typeddict-item]
     if data.get("computeType") is not None:
         import capo_codebuild.types.compute_type
 
-        out["compute_type"] = capo_codebuild.types.compute_type.deserialize_cbor(
+        out["compute_type"] = capo_codebuild.types.compute_type._deserialize_cbor(
             data["computeType"]
         )
     else:
@@ -126,14 +126,14 @@ def deserialize_cbor(data: dict) -> DockerServer:
         import capo_codebuild.types.security_group_ids
 
         out["security_group_ids"] = (
-            capo_codebuild.types.security_group_ids.deserialize_cbor(
+            capo_codebuild.types.security_group_ids._deserialize_cbor(
                 data["securityGroupIds"]
             )
         )
     if data.get("status") is not None:
         import capo_codebuild.types.docker_server_status
 
-        out["status"] = capo_codebuild.types.docker_server_status.deserialize_cbor(
+        out["status"] = capo_codebuild.types.docker_server_status._deserialize_cbor(
             data["status"]
         )
     return out

@@ -22,7 +22,7 @@ class UpdateUserProfileRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateUserProfileRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateUserProfileRequest) -> dict:
     out: dict = {}
     if "domain_id" in value:
         out["DomainId"] = value["domain_id"]
@@ -31,7 +31,9 @@ def serialize_aws_json_1_1(value: UpdateUserProfileRequest) -> dict:
     if "user_settings" in value:
         import capo_sagemaker.types.user_settings
 
-        out["UserSettings"] = capo_sagemaker.types.user_settings.serialize_aws_json_1_1(
-            value["user_settings"]
+        out["UserSettings"] = (
+            capo_sagemaker.types.user_settings._serialize_aws_json_1_1(
+                value["user_settings"]
+            )
         )
     return out

@@ -65,14 +65,14 @@ class ImageRecipe(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImageRecipe:
+def _deserialize_json(data: dict) -> ImageRecipe:
     out: ImageRecipe = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("type") is not None:
         import capo_imagebuilder.types.image_type
 
-        out["type"] = capo_imagebuilder.types.image_type.deserialize_json(data["type"])
+        out["type"] = capo_imagebuilder.types.image_type._deserialize_json(data["type"])
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("description") is not None:
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> ImageRecipe:
     if data.get("platform") is not None:
         import capo_imagebuilder.types.platform
 
-        out["platform"] = capo_imagebuilder.types.platform.deserialize_json(
+        out["platform"] = capo_imagebuilder.types.platform._deserialize_json(
             data["platform"]
         )
     if data.get("owner") is not None:
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> ImageRecipe:
         import capo_imagebuilder.types.component_configuration_list
 
         out["components"] = (
-            capo_imagebuilder.types.component_configuration_list.deserialize_json(
+            capo_imagebuilder.types.component_configuration_list._deserialize_json(
                 data["components"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> ImageRecipe:
         import capo_imagebuilder.types.instance_block_device_mappings
 
         out["block_device_mappings"] = (
-            capo_imagebuilder.types.instance_block_device_mappings.deserialize_json(
+            capo_imagebuilder.types.instance_block_device_mappings._deserialize_json(
                 data["blockDeviceMappings"]
             )
         )
@@ -110,28 +110,28 @@ def deserialize_json(data: dict) -> ImageRecipe:
     if data.get("tags") is not None:
         import capo_imagebuilder.types.tag_map
 
-        out["tags"] = capo_imagebuilder.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_imagebuilder.types.tag_map._deserialize_json(data["tags"])
     if data.get("workingDirectory") is not None:
         out["working_directory"] = data["workingDirectory"]
     if data.get("additionalInstanceConfiguration") is not None:
         import capo_imagebuilder.types.additional_instance_configuration
 
         out["additional_instance_configuration"] = (
-            capo_imagebuilder.types.additional_instance_configuration.deserialize_json(
+            capo_imagebuilder.types.additional_instance_configuration._deserialize_json(
                 data["additionalInstanceConfiguration"]
             )
         )
     if data.get("amiTags") is not None:
         import capo_imagebuilder.types.tag_map
 
-        out["ami_tags"] = capo_imagebuilder.types.tag_map.deserialize_json(
+        out["ami_tags"] = capo_imagebuilder.types.tag_map._deserialize_json(
             data["amiTags"]
         )
     if data.get("amiWatermarks") is not None:
         import capo_imagebuilder.types.ami_watermarks_list
 
         out["ami_watermarks"] = (
-            capo_imagebuilder.types.ami_watermarks_list.deserialize_json(
+            capo_imagebuilder.types.ami_watermarks_list._deserialize_json(
                 data["amiWatermarks"]
             )
         )

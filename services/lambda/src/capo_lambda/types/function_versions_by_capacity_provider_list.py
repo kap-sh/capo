@@ -11,7 +11,7 @@ FunctionVersionsByCapacityProviderList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FunctionVersionsByCapacityProviderList:
+def _deserialize_json(data: list) -> FunctionVersionsByCapacityProviderList:
     import capo_lambda.types.function_versions_by_capacity_provider_list_item
 
     out: FunctionVersionsByCapacityProviderList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> FunctionVersionsByCapacityProviderList:
         if item is None:
             continue
         out.append(
-            capo_lambda.types.function_versions_by_capacity_provider_list_item.deserialize_json(
+            capo_lambda.types.function_versions_by_capacity_provider_list_item._deserialize_json(
                 item
             )
         )

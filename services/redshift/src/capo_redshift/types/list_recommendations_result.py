@@ -21,14 +21,14 @@ class ListRecommendationsResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListRecommendationsResult:
+def _deserialize_query(el: Element) -> ListRecommendationsResult:
     out: ListRecommendationsResult = {}  # type: ignore[typeddict-item]
     child_recommendations = el.find("Recommendations")
     if child_recommendations is not None:
         import capo_redshift.types.recommendation_list
 
         out["recommendations"] = (
-            capo_redshift.types.recommendation_list.deserialize_query(
+            capo_redshift.types.recommendation_list._deserialize_query(
                 child_recommendations
             )
         )

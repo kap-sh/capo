@@ -28,7 +28,7 @@ class CreateNodeRegistrationScriptRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNodeRegistrationScriptRequest) -> dict:
+def _serialize_json(value: CreateNodeRegistrationScriptRequest) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]
@@ -38,7 +38,7 @@ def serialize_json(value: CreateNodeRegistrationScriptRequest) -> dict:
         import capo_medialive.types.__list_of_node_interface_mapping
 
         out["nodeInterfaceMappings"] = (
-            capo_medialive.types.__list_of_node_interface_mapping.serialize_json(
+            capo_medialive.types.__list_of_node_interface_mapping._serialize_json(
                 value["node_interface_mappings"]
             )
         )
@@ -47,5 +47,5 @@ def serialize_json(value: CreateNodeRegistrationScriptRequest) -> dict:
     if "role" in value:
         import capo_medialive.types.node_role
 
-        out["role"] = capo_medialive.types.node_role.serialize_json(value["role"])
+        out["role"] = capo_medialive.types.node_role._serialize_json(value["role"])
     return out

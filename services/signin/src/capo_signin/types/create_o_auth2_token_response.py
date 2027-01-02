@@ -16,13 +16,13 @@ class CreateOAuth2TokenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateOAuth2TokenResponse:
+def _deserialize_json(data: dict) -> CreateOAuth2TokenResponse:
     out: CreateOAuth2TokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("tokenOutput") is not None:
         import capo_signin.types.create_o_auth2_token_response_body
 
         out["token_output"] = (
-            capo_signin.types.create_o_auth2_token_response_body.deserialize_json(
+            capo_signin.types.create_o_auth2_token_response_body._deserialize_json(
                 data["tokenOutput"]
             )
         )
@@ -31,13 +31,13 @@ def deserialize_json(data: dict) -> CreateOAuth2TokenResponse:
     return out
 
 
-def redact_sensitive(value: CreateOAuth2TokenResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateOAuth2TokenResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "token_output" in value:
         import capo_signin.types.create_o_auth2_token_response_body
 
         out["token_output"] = (
-            capo_signin.types.create_o_auth2_token_response_body.redact_sensitive(
+            capo_signin.types.create_o_auth2_token_response_body._redact_sensitive(
                 value["token_output"]
             )
         )

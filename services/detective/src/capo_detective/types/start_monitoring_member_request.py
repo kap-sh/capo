@@ -17,7 +17,7 @@ class StartMonitoringMemberRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartMonitoringMemberRequest) -> dict:
+def _serialize_json(value: StartMonitoringMemberRequest) -> dict:
     out: dict = {}
     out["GraphArn"] = value["graph_arn"]
     out["AccountId"] = value["account_id"]

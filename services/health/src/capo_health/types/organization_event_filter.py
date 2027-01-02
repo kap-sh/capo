@@ -58,13 +58,13 @@ class OrganizationEventFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OrganizationEventFilter) -> dict:
+def _serialize_aws_json_1_1(value: OrganizationEventFilter) -> dict:
     out: dict = {}
     if "actionabilities" in value:
         import capo_health.types.event_actionability_list
 
         out["actionabilities"] = (
-            capo_health.types.event_actionability_list.serialize_aws_json_1_1(
+            capo_health.types.event_actionability_list._serialize_aws_json_1_1(
                 value["actionabilities"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_aws_json_1_1(value: OrganizationEventFilter) -> dict:
         import capo_health.types.event_type_list2
 
         out["eventTypeCodes"] = (
-            capo_health.types.event_type_list2.serialize_aws_json_1_1(
+            capo_health.types.event_type_list2._serialize_aws_json_1_1(
                 value["event_type_codes"]
             )
         )
@@ -80,53 +80,53 @@ def serialize_aws_json_1_1(value: OrganizationEventFilter) -> dict:
         import capo_health.types.aws_account_ids_list
 
         out["awsAccountIds"] = (
-            capo_health.types.aws_account_ids_list.serialize_aws_json_1_1(
+            capo_health.types.aws_account_ids_list._serialize_aws_json_1_1(
                 value["aws_account_ids"]
             )
         )
     if "services" in value:
         import capo_health.types.service_list
 
-        out["services"] = capo_health.types.service_list.serialize_aws_json_1_1(
+        out["services"] = capo_health.types.service_list._serialize_aws_json_1_1(
             value["services"]
         )
     if "regions" in value:
         import capo_health.types.region_list
 
-        out["regions"] = capo_health.types.region_list.serialize_aws_json_1_1(
+        out["regions"] = capo_health.types.region_list._serialize_aws_json_1_1(
             value["regions"]
         )
     if "start_time" in value:
         import capo_health.types.date_time_range
 
-        out["startTime"] = capo_health.types.date_time_range.serialize_aws_json_1_1(
+        out["startTime"] = capo_health.types.date_time_range._serialize_aws_json_1_1(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_health.types.date_time_range
 
-        out["endTime"] = capo_health.types.date_time_range.serialize_aws_json_1_1(
+        out["endTime"] = capo_health.types.date_time_range._serialize_aws_json_1_1(
             value["end_time"]
         )
     if "last_updated_time" in value:
         import capo_health.types.date_time_range
 
         out["lastUpdatedTime"] = (
-            capo_health.types.date_time_range.serialize_aws_json_1_1(
+            capo_health.types.date_time_range._serialize_aws_json_1_1(
                 value["last_updated_time"]
             )
         )
     if "entity_arns" in value:
         import capo_health.types.entity_arn_list
 
-        out["entityArns"] = capo_health.types.entity_arn_list.serialize_aws_json_1_1(
+        out["entityArns"] = capo_health.types.entity_arn_list._serialize_aws_json_1_1(
             value["entity_arns"]
         )
     if "entity_values" in value:
         import capo_health.types.entity_value_list
 
         out["entityValues"] = (
-            capo_health.types.entity_value_list.serialize_aws_json_1_1(
+            capo_health.types.entity_value_list._serialize_aws_json_1_1(
                 value["entity_values"]
             )
         )
@@ -134,7 +134,7 @@ def serialize_aws_json_1_1(value: OrganizationEventFilter) -> dict:
         import capo_health.types.event_type_category_list2
 
         out["eventTypeCategories"] = (
-            capo_health.types.event_type_category_list2.serialize_aws_json_1_1(
+            capo_health.types.event_type_category_list2._serialize_aws_json_1_1(
                 value["event_type_categories"]
             )
         )
@@ -142,21 +142,21 @@ def serialize_aws_json_1_1(value: OrganizationEventFilter) -> dict:
         import capo_health.types.event_status_code_list
 
         out["eventStatusCodes"] = (
-            capo_health.types.event_status_code_list.serialize_aws_json_1_1(
+            capo_health.types.event_status_code_list._serialize_aws_json_1_1(
                 value["event_status_codes"]
             )
         )
     if "personas" in value:
         import capo_health.types.event_persona_list
 
-        out["personas"] = capo_health.types.event_persona_list.serialize_aws_json_1_1(
+        out["personas"] = capo_health.types.event_persona_list._serialize_aws_json_1_1(
             value["personas"]
         )
     if "tags" in value:
         import capo_health.types.organization_event_tag_filter
 
         out["tags"] = (
-            capo_health.types.organization_event_tag_filter.serialize_aws_json_1_1(
+            capo_health.types.organization_event_tag_filter._serialize_aws_json_1_1(
                 value["tags"]
             )
         )
@@ -164,73 +164,73 @@ def serialize_aws_json_1_1(value: OrganizationEventFilter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OrganizationEventFilter) -> dict:
+def _serialize_cbor(value: OrganizationEventFilter) -> dict:
     out: dict = {}
     if "actionabilities" in value:
         import capo_health.types.event_actionability_list
 
         out["actionabilities"] = (
-            capo_health.types.event_actionability_list.serialize_cbor(
+            capo_health.types.event_actionability_list._serialize_cbor(
                 value["actionabilities"]
             )
         )
     if "event_type_codes" in value:
         import capo_health.types.event_type_list2
 
-        out["eventTypeCodes"] = capo_health.types.event_type_list2.serialize_cbor(
+        out["eventTypeCodes"] = capo_health.types.event_type_list2._serialize_cbor(
             value["event_type_codes"]
         )
     if "aws_account_ids" in value:
         import capo_health.types.aws_account_ids_list
 
-        out["awsAccountIds"] = capo_health.types.aws_account_ids_list.serialize_cbor(
+        out["awsAccountIds"] = capo_health.types.aws_account_ids_list._serialize_cbor(
             value["aws_account_ids"]
         )
     if "services" in value:
         import capo_health.types.service_list
 
-        out["services"] = capo_health.types.service_list.serialize_cbor(
+        out["services"] = capo_health.types.service_list._serialize_cbor(
             value["services"]
         )
     if "regions" in value:
         import capo_health.types.region_list
 
-        out["regions"] = capo_health.types.region_list.serialize_cbor(value["regions"])
+        out["regions"] = capo_health.types.region_list._serialize_cbor(value["regions"])
     if "start_time" in value:
         import capo_health.types.date_time_range
 
-        out["startTime"] = capo_health.types.date_time_range.serialize_cbor(
+        out["startTime"] = capo_health.types.date_time_range._serialize_cbor(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_health.types.date_time_range
 
-        out["endTime"] = capo_health.types.date_time_range.serialize_cbor(
+        out["endTime"] = capo_health.types.date_time_range._serialize_cbor(
             value["end_time"]
         )
     if "last_updated_time" in value:
         import capo_health.types.date_time_range
 
-        out["lastUpdatedTime"] = capo_health.types.date_time_range.serialize_cbor(
+        out["lastUpdatedTime"] = capo_health.types.date_time_range._serialize_cbor(
             value["last_updated_time"]
         )
     if "entity_arns" in value:
         import capo_health.types.entity_arn_list
 
-        out["entityArns"] = capo_health.types.entity_arn_list.serialize_cbor(
+        out["entityArns"] = capo_health.types.entity_arn_list._serialize_cbor(
             value["entity_arns"]
         )
     if "entity_values" in value:
         import capo_health.types.entity_value_list
 
-        out["entityValues"] = capo_health.types.entity_value_list.serialize_cbor(
+        out["entityValues"] = capo_health.types.entity_value_list._serialize_cbor(
             value["entity_values"]
         )
     if "event_type_categories" in value:
         import capo_health.types.event_type_category_list2
 
         out["eventTypeCategories"] = (
-            capo_health.types.event_type_category_list2.serialize_cbor(
+            capo_health.types.event_type_category_list2._serialize_cbor(
                 value["event_type_categories"]
             )
         )
@@ -238,20 +238,20 @@ def serialize_cbor(value: OrganizationEventFilter) -> dict:
         import capo_health.types.event_status_code_list
 
         out["eventStatusCodes"] = (
-            capo_health.types.event_status_code_list.serialize_cbor(
+            capo_health.types.event_status_code_list._serialize_cbor(
                 value["event_status_codes"]
             )
         )
     if "personas" in value:
         import capo_health.types.event_persona_list
 
-        out["personas"] = capo_health.types.event_persona_list.serialize_cbor(
+        out["personas"] = capo_health.types.event_persona_list._serialize_cbor(
             value["personas"]
         )
     if "tags" in value:
         import capo_health.types.organization_event_tag_filter
 
-        out["tags"] = capo_health.types.organization_event_tag_filter.serialize_cbor(
+        out["tags"] = capo_health.types.organization_event_tag_filter._serialize_cbor(
             value["tags"]
         )
     return out

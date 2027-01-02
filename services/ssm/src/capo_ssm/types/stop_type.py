@@ -9,5 +9,5 @@ StopType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopType) -> str:
+def _serialize_aws_json_1_1(value: StopType) -> str:
     return value

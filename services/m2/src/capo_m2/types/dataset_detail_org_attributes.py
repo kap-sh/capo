@@ -40,27 +40,27 @@ DatasetDetailOrgAttributes: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DatasetDetailOrgAttributes:
+def _deserialize_json(data: dict) -> DatasetDetailOrgAttributes:
     if data.get("vsam") is not None:
         import capo_m2.types.vsam_detail_attributes
 
         return {
-            "vsam": capo_m2.types.vsam_detail_attributes.deserialize_json(data["vsam"])
+            "vsam": capo_m2.types.vsam_detail_attributes._deserialize_json(data["vsam"])
         }
     elif data.get("gdg") is not None:
         import capo_m2.types.gdg_detail_attributes
 
         return {
-            "gdg": capo_m2.types.gdg_detail_attributes.deserialize_json(data["gdg"])
+            "gdg": capo_m2.types.gdg_detail_attributes._deserialize_json(data["gdg"])
         }
     elif data.get("po") is not None:
         import capo_m2.types.po_detail_attributes
 
-        return {"po": capo_m2.types.po_detail_attributes.deserialize_json(data["po"])}
+        return {"po": capo_m2.types.po_detail_attributes._deserialize_json(data["po"])}
     elif data.get("ps") is not None:
         import capo_m2.types.ps_detail_attributes
 
-        return {"ps": capo_m2.types.ps_detail_attributes.deserialize_json(data["ps"])}
+        return {"ps": capo_m2.types.ps_detail_attributes._deserialize_json(data["ps"])}
     else:
         name = next(
             (k for k, v in data.items() if v is not None and k != "__type"), None

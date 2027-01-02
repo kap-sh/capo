@@ -32,7 +32,7 @@ class Destination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Destination:
+def _deserialize_json(data: dict) -> Destination:
     out: Destination = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -45,18 +45,20 @@ def deserialize_json(data: dict) -> Destination:
     if data.get("startTime") is not None:
         import capo_ivs_realtime.types.time
 
-        out["start_time"] = capo_ivs_realtime.types.time.deserialize_json(
+        out["start_time"] = capo_ivs_realtime.types.time._deserialize_json(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_ivs_realtime.types.time
 
-        out["end_time"] = capo_ivs_realtime.types.time.deserialize_json(data["endTime"])
+        out["end_time"] = capo_ivs_realtime.types.time._deserialize_json(
+            data["endTime"]
+        )
     if data.get("configuration") is not None:
         import capo_ivs_realtime.types.destination_configuration
 
         out["configuration"] = (
-            capo_ivs_realtime.types.destination_configuration.deserialize_json(
+            capo_ivs_realtime.types.destination_configuration._deserialize_json(
                 data["configuration"]
             )
         )
@@ -65,7 +67,7 @@ def deserialize_json(data: dict) -> Destination:
     if data.get("detail") is not None:
         import capo_ivs_realtime.types.destination_detail
 
-        out["detail"] = capo_ivs_realtime.types.destination_detail.deserialize_json(
+        out["detail"] = capo_ivs_realtime.types.destination_detail._deserialize_json(
             data["detail"]
         )
     return out

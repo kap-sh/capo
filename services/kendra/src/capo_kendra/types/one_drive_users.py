@@ -19,32 +19,32 @@ class OneDriveUsers(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OneDriveUsers) -> dict:
+def _serialize_aws_json_1_1(value: OneDriveUsers) -> dict:
     out: dict = {}
     if "one_drive_user_list" in value:
         import capo_kendra.types.one_drive_user_list
 
         out["OneDriveUserList"] = (
-            capo_kendra.types.one_drive_user_list.serialize_aws_json_1_1(
+            capo_kendra.types.one_drive_user_list._serialize_aws_json_1_1(
                 value["one_drive_user_list"]
             )
         )
     if "one_drive_user_s3_path" in value:
         import capo_kendra.types.s3_path
 
-        out["OneDriveUserS3Path"] = capo_kendra.types.s3_path.serialize_aws_json_1_1(
+        out["OneDriveUserS3Path"] = capo_kendra.types.s3_path._serialize_aws_json_1_1(
             value["one_drive_user_s3_path"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OneDriveUsers:
+def _deserialize_aws_json_1_1(data: dict) -> OneDriveUsers:
     out: OneDriveUsers = {}  # type: ignore[typeddict-item]
     if data.get("OneDriveUserList") is not None:
         import capo_kendra.types.one_drive_user_list
 
         out["one_drive_user_list"] = (
-            capo_kendra.types.one_drive_user_list.deserialize_aws_json_1_1(
+            capo_kendra.types.one_drive_user_list._deserialize_aws_json_1_1(
                 data["OneDriveUserList"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> OneDriveUsers:
         import capo_kendra.types.s3_path
 
         out["one_drive_user_s3_path"] = (
-            capo_kendra.types.s3_path.deserialize_aws_json_1_1(
+            capo_kendra.types.s3_path._deserialize_aws_json_1_1(
                 data["OneDriveUserS3Path"]
             )
         )

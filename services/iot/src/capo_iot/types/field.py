@@ -17,23 +17,23 @@ class Field(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Field) -> dict:
+def _serialize_json(value: Field) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     if "type" in value:
         import capo_iot.types.field_type
 
-        out["type"] = capo_iot.types.field_type.serialize_json(value["type"])
+        out["type"] = capo_iot.types.field_type._serialize_json(value["type"])
     return out
 
 
-def deserialize_json(data: dict) -> Field:
+def _deserialize_json(data: dict) -> Field:
     out: Field = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("type") is not None:
         import capo_iot.types.field_type
 
-        out["type"] = capo_iot.types.field_type.deserialize_json(data["type"])
+        out["type"] = capo_iot.types.field_type._deserialize_json(data["type"])
     return out

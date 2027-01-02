@@ -11,7 +11,7 @@ ComponentVersionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ComponentVersionList:
+def _deserialize_json(data: list) -> ComponentVersionList:
     import capo_greengrassv2.types.component_version_list_item
 
     out: ComponentVersionList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ComponentVersionList:
         if item is None:
             continue
         out.append(
-            capo_greengrassv2.types.component_version_list_item.deserialize_json(item)
+            capo_greengrassv2.types.component_version_list_item._deserialize_json(item)
         )
     return out

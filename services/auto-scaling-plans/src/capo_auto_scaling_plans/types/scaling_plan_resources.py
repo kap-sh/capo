@@ -11,7 +11,7 @@ ScalingPlanResources: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ScalingPlanResources:
+def _deserialize_aws_json_1_1(data: list) -> ScalingPlanResources:
     import capo_auto_scaling_plans.types.scaling_plan_resource
 
     out: ScalingPlanResources = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ScalingPlanResources:
         if item is None:
             continue
         out.append(
-            capo_auto_scaling_plans.types.scaling_plan_resource.deserialize_aws_json_1_1(
+            capo_auto_scaling_plans.types.scaling_plan_resource._deserialize_aws_json_1_1(
                 item
             )
         )

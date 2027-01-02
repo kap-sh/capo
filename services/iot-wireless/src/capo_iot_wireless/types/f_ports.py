@@ -21,7 +21,7 @@ class FPorts(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FPorts) -> dict:
+def _serialize_json(value: FPorts) -> dict:
     out: dict = {}
     if "fuota" in value:
         out["Fuota"] = value["fuota"]
@@ -32,19 +32,19 @@ def serialize_json(value: FPorts) -> dict:
     if "positioning" in value:
         import capo_iot_wireless.types.positioning
 
-        out["Positioning"] = capo_iot_wireless.types.positioning.serialize_json(
+        out["Positioning"] = capo_iot_wireless.types.positioning._serialize_json(
             value["positioning"]
         )
     if "applications" in value:
         import capo_iot_wireless.types.applications
 
-        out["Applications"] = capo_iot_wireless.types.applications.serialize_json(
+        out["Applications"] = capo_iot_wireless.types.applications._serialize_json(
             value["applications"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> FPorts:
+def _deserialize_json(data: dict) -> FPorts:
     out: FPorts = {}  # type: ignore[typeddict-item]
     if data.get("Fuota") is not None:
         out["fuota"] = data["Fuota"]
@@ -55,13 +55,13 @@ def deserialize_json(data: dict) -> FPorts:
     if data.get("Positioning") is not None:
         import capo_iot_wireless.types.positioning
 
-        out["positioning"] = capo_iot_wireless.types.positioning.deserialize_json(
+        out["positioning"] = capo_iot_wireless.types.positioning._deserialize_json(
             data["Positioning"]
         )
     if data.get("Applications") is not None:
         import capo_iot_wireless.types.applications
 
-        out["applications"] = capo_iot_wireless.types.applications.deserialize_json(
+        out["applications"] = capo_iot_wireless.types.applications._deserialize_json(
             data["Applications"]
         )
     return out

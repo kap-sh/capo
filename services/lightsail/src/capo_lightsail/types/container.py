@@ -23,51 +23,51 @@ class Container(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Container) -> dict:
+def _serialize_aws_json_1_1(value: Container) -> dict:
     out: dict = {}
     if "image" in value:
         out["image"] = value["image"]
     if "command" in value:
         import capo_lightsail.types.string_list
 
-        out["command"] = capo_lightsail.types.string_list.serialize_aws_json_1_1(
+        out["command"] = capo_lightsail.types.string_list._serialize_aws_json_1_1(
             value["command"]
         )
     if "environment" in value:
         import capo_lightsail.types.environment
 
-        out["environment"] = capo_lightsail.types.environment.serialize_aws_json_1_1(
+        out["environment"] = capo_lightsail.types.environment._serialize_aws_json_1_1(
             value["environment"]
         )
     if "ports" in value:
         import capo_lightsail.types.port_map
 
-        out["ports"] = capo_lightsail.types.port_map.serialize_aws_json_1_1(
+        out["ports"] = capo_lightsail.types.port_map._serialize_aws_json_1_1(
             value["ports"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Container:
+def _deserialize_aws_json_1_1(data: dict) -> Container:
     out: Container = {}  # type: ignore[typeddict-item]
     if data.get("image") is not None:
         out["image"] = data["image"]
     if data.get("command") is not None:
         import capo_lightsail.types.string_list
 
-        out["command"] = capo_lightsail.types.string_list.deserialize_aws_json_1_1(
+        out["command"] = capo_lightsail.types.string_list._deserialize_aws_json_1_1(
             data["command"]
         )
     if data.get("environment") is not None:
         import capo_lightsail.types.environment
 
-        out["environment"] = capo_lightsail.types.environment.deserialize_aws_json_1_1(
+        out["environment"] = capo_lightsail.types.environment._deserialize_aws_json_1_1(
             data["environment"]
         )
     if data.get("ports") is not None:
         import capo_lightsail.types.port_map
 
-        out["ports"] = capo_lightsail.types.port_map.deserialize_aws_json_1_1(
+        out["ports"] = capo_lightsail.types.port_map._deserialize_aws_json_1_1(
             data["ports"]
         )
     return out

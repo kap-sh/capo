@@ -373,7 +373,7 @@ class DynamoDBClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[DynamoDBClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -451,7 +451,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchExecuteStatement")
         )
         input_: capo_dynamodb.types.batch_execute_statement_input.BatchExecuteStatementInput = {
@@ -512,7 +512,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetItem")
         )
         input_: capo_dynamodb.types.batch_get_item_input.BatchGetItemInput = {
@@ -579,7 +579,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchWriteItem")
         )
         input_: capo_dynamodb.types.batch_write_item_input.BatchWriteItemInput = {
@@ -629,7 +629,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelBulkOperation")
         )
         input_: capo_dynamodb.types.cancel_bulk_operation_input.CancelBulkOperationInput = {
@@ -682,7 +682,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBackup")
         )
         input_: capo_dynamodb.types.create_backup_input.CreateBackupInput = {
@@ -734,7 +734,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGlobalTable")
         )
         input_: capo_dynamodb.types.create_global_table_input.CreateGlobalTableInput = {
@@ -843,7 +843,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTable")
         )
         input_: capo_dynamodb.types.create_table_input.CreateTableInput = {
@@ -928,7 +928,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBackup")
         )
         input_: capo_dynamodb.types.delete_backup_input.DeleteBackupInput = {
@@ -1023,7 +1023,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteItem")
         )
         input_: capo_dynamodb.types.delete_item_input.DeleteItemInput = {
@@ -1098,7 +1098,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_dynamodb.types.delete_resource_policy_input.DeleteResourcePolicyInput = {
@@ -1155,7 +1155,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTable")
         )
         input_: capo_dynamodb.types.delete_table_input.DeleteTableInput = {
@@ -1202,7 +1202,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBackup")
         )
         input_: capo_dynamodb.types.describe_backup_input.DescribeBackupInput = {
@@ -1250,7 +1250,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBulkOperation")
         )
         input_: capo_dynamodb.types.describe_bulk_operation_input.DescribeBulkOperationInput = {
@@ -1379,7 +1379,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeContinuousBackups")
         )
         input_: capo_dynamodb.types.describe_continuous_backups_input.DescribeContinuousBackupsInput = {
@@ -1427,7 +1427,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeContributorInsights")
         )
         input_: capo_dynamodb.types.describe_contributor_insights_input.DescribeContributorInsightsInput = {
@@ -1527,7 +1527,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEndpoints")
         )
         input_: capo_dynamodb.types.describe_endpoints_request.DescribeEndpointsRequest = {}
@@ -1572,7 +1572,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeExport")
         )
         input_: capo_dynamodb.types.describe_export_input.DescribeExportInput = {
@@ -1675,7 +1675,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeGlobalTable")
         )
         input_: capo_dynamodb.types.describe_global_table_input.DescribeGlobalTableInput = {
@@ -1722,7 +1722,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeGlobalTableSettings")
         )
         input_: capo_dynamodb.types.describe_global_table_settings_input.DescribeGlobalTableSettingsInput = {
@@ -1767,7 +1767,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeImport")
         )
         input_: capo_dynamodb.types.describe_import_input.DescribeImportInput = {
@@ -1879,7 +1879,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeKinesisStreamingDestination")
         )
         input_: capo_dynamodb.types.describe_kinesis_streaming_destination_input.DescribeKinesisStreamingDestinationInput = {
@@ -1988,7 +1988,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLimits")
         )
         input_: capo_dynamodb.types.describe_limits_input.DescribeLimitsInput = {}
@@ -2033,7 +2033,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTable")
         )
         input_: capo_dynamodb.types.describe_table_input.DescribeTableInput = {
@@ -2171,7 +2171,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTableReplicaAutoScaling")
         )
         input_: capo_dynamodb.types.describe_table_replica_auto_scaling_input.DescribeTableReplicaAutoScalingInput = {
@@ -2218,7 +2218,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTimeToLive")
         )
         input_: capo_dynamodb.types.describe_time_to_live_input.DescribeTimeToLiveInput = {
@@ -2273,7 +2273,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableKinesisStreamingDestination")
         )
         input_: capo_dynamodb.types.kinesis_streaming_destination_input.KinesisStreamingDestinationInput = {
@@ -2333,7 +2333,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableKinesisStreamingDestination")
         )
         input_: capo_dynamodb.types.kinesis_streaming_destination_input.KinesisStreamingDestinationInput = {
@@ -2414,7 +2414,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExecuteStatement")
         )
         input_: capo_dynamodb.types.execute_statement_input.ExecuteStatementInput = {
@@ -2488,7 +2488,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExecuteTransaction")
         )
         input_: capo_dynamodb.types.execute_transaction_input.ExecuteTransactionInput = {
@@ -2577,7 +2577,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExportTableToPointInTime")
         )
         input_: capo_dynamodb.types.export_table_to_point_in_time_input.ExportTableToPointInTimeInput = {
@@ -2676,7 +2676,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetItem")
         )
         input_: capo_dynamodb.types.get_item_input.GetItemInput = {
@@ -2735,7 +2735,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_dynamodb.types.get_resource_policy_input.GetResourcePolicyInput = {
@@ -2796,7 +2796,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportTable")
         )
         input_: capo_dynamodb.types.import_table_input.ImportTableInput = {
@@ -2871,7 +2871,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBackups")
         )
         input_: capo_dynamodb.types.list_backups_input.ListBackupsInput = {}
@@ -2932,7 +2932,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBulkOperations")
         )
         input_: capo_dynamodb.types.list_bulk_operations_input.ListBulkOperationsInput = {}
@@ -3014,7 +3014,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListContributorInsights")
         )
         input_: capo_dynamodb.types.list_contributor_insights_input.ListContributorInsightsInput = {}
@@ -3098,7 +3098,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExports")
         )
         input_: capo_dynamodb.types.list_exports_input.ListExportsInput = {}
@@ -3182,7 +3182,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGlobalTables")
         )
         input_: capo_dynamodb.types.list_global_tables_input.ListGlobalTablesInput = {}
@@ -3241,7 +3241,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListImports")
         )
         input_: capo_dynamodb.types.list_imports_input.ListImportsInput = {}
@@ -3329,7 +3329,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTables")
         )
         input_: capo_dynamodb.types.list_tables_input.ListTablesInput = {}
@@ -3408,7 +3408,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsOfResource")
         )
         input_: capo_dynamodb.types.list_tags_of_resource_input.ListTagsOfResourceInput = {
@@ -3503,7 +3503,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutItem")
         )
         input_: capo_dynamodb.types.put_item_input.PutItemInput = {
@@ -3584,7 +3584,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_dynamodb.types.put_resource_policy_input.PutResourcePolicyInput = {
@@ -3702,7 +3702,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("Query")
         )
         input_: capo_dynamodb.types.query_input.QueryInput = {"table_name": table_name}
@@ -3890,7 +3890,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreTableFromBackup")
         )
         input_: capo_dynamodb.types.restore_table_from_backup_input.RestoreTableFromBackupInput = {
@@ -3994,7 +3994,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreTableToPointInTime")
         )
         input_: capo_dynamodb.types.restore_table_to_point_in_time_input.RestoreTableToPointInTimeInput = {
@@ -4121,7 +4121,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("Scan")
         )
         input_: capo_dynamodb.types.scan_input.ScanInput = {"table_name": table_name}
@@ -4300,7 +4300,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchVectors")
         )
         input_: capo_dynamodb.types.search_vectors_input.SearchVectorsInput = {
@@ -4376,7 +4376,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartBulkPutItems")
         )
         input_: capo_dynamodb.types.start_bulk_put_items_input.StartBulkPutItemsInput = {
@@ -4434,7 +4434,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_dynamodb.types.tag_resource_input.TagResourceInput = {
@@ -4490,7 +4490,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TransactGetItems")
         )
         input_: capo_dynamodb.types.transact_get_items_input.TransactGetItemsInput = {
@@ -4556,7 +4556,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TransactWriteItems")
         )
         input_: capo_dynamodb.types.transact_write_items_input.TransactWriteItemsInput = {
@@ -4612,7 +4612,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_dynamodb.types.untag_resource_input.UntagResourceInput = {
@@ -4663,7 +4663,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateContinuousBackups")
         )
         input_: capo_dynamodb.types.update_continuous_backups_input.UpdateContinuousBackupsInput = {
@@ -4718,7 +4718,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateContributorInsights")
         )
         input_: capo_dynamodb.types.update_contributor_insights_input.UpdateContributorInsightsInput = {
@@ -4775,7 +4775,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGlobalTable")
         )
         input_: capo_dynamodb.types.update_global_table_input.UpdateGlobalTableInput = {
@@ -4847,7 +4847,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGlobalTableSettings")
         )
         input_: capo_dynamodb.types.update_global_table_settings_input.UpdateGlobalTableSettingsInput = {
@@ -4969,7 +4969,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateItem")
         )
         input_: capo_dynamodb.types.update_item_input.UpdateItemInput = {
@@ -5049,7 +5049,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateKinesisStreamingDestination")
         )
         input_: capo_dynamodb.types.update_kinesis_streaming_destination_input.UpdateKinesisStreamingDestinationInput = {
@@ -5177,7 +5177,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTable")
         )
         input_: capo_dynamodb.types.update_table_input.UpdateTableInput = {
@@ -5272,7 +5272,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTableReplicaAutoScaling")
         )
         input_: capo_dynamodb.types.update_table_replica_auto_scaling_input.UpdateTableReplicaAutoScalingInput = {
@@ -5331,7 +5331,7 @@ class DynamoDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTimeToLive")
         )
         input_: capo_dynamodb.types.update_time_to_live_input.UpdateTimeToLiveInput = {

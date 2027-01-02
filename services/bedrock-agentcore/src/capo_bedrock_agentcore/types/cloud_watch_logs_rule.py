@@ -16,26 +16,26 @@ class CloudWatchLogsRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudWatchLogsRule) -> dict:
+def _serialize_json(value: CloudWatchLogsRule) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_bedrock_agentcore.types.cloud_watch_logs_filter_list
 
         out["filters"] = (
-            capo_bedrock_agentcore.types.cloud_watch_logs_filter_list.serialize_json(
+            capo_bedrock_agentcore.types.cloud_watch_logs_filter_list._serialize_json(
                 value["filters"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CloudWatchLogsRule:
+def _deserialize_json(data: dict) -> CloudWatchLogsRule:
     out: CloudWatchLogsRule = {}  # type: ignore[typeddict-item]
     if data.get("filters") is not None:
         import capo_bedrock_agentcore.types.cloud_watch_logs_filter_list
 
         out["filters"] = (
-            capo_bedrock_agentcore.types.cloud_watch_logs_filter_list.deserialize_json(
+            capo_bedrock_agentcore.types.cloud_watch_logs_filter_list._deserialize_json(
                 data["filters"]
             )
         )

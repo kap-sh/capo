@@ -14,13 +14,13 @@ class OntologyMapping(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OntologyMapping) -> dict:
+def _serialize_cbor(value: OntologyMapping) -> dict:
     out: dict = {}
     out["ontologyId"] = value["ontology_id"]
     return out
 
 
-def deserialize_cbor(data: dict) -> OntologyMapping:
+def _deserialize_cbor(data: dict) -> OntologyMapping:
     out: OntologyMapping = {}  # type: ignore[typeddict-item]
     if data.get("ontologyId") is not None:
         out["ontology_id"] = data["ontologyId"]

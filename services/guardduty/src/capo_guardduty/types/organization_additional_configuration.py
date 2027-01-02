@@ -19,20 +19,20 @@ class OrganizationAdditionalConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationAdditionalConfiguration) -> dict:
+def _serialize_json(value: OrganizationAdditionalConfiguration) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_guardduty.types.org_feature_additional_configuration
 
         out["name"] = (
-            capo_guardduty.types.org_feature_additional_configuration.serialize_json(
+            capo_guardduty.types.org_feature_additional_configuration._serialize_json(
                 value["name"]
             )
         )
     if "auto_enable" in value:
         import capo_guardduty.types.org_feature_status
 
-        out["autoEnable"] = capo_guardduty.types.org_feature_status.serialize_json(
+        out["autoEnable"] = capo_guardduty.types.org_feature_status._serialize_json(
             value["auto_enable"]
         )
     return out

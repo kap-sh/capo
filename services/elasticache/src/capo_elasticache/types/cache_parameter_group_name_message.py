@@ -16,7 +16,7 @@ class CacheParameterGroupNameMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CacheParameterGroupNameMessage:
+def _deserialize_query(el: Element) -> CacheParameterGroupNameMessage:
     out: CacheParameterGroupNameMessage = {}  # type: ignore[typeddict-item]
     child_cache_parameter_group_name = el.find("CacheParameterGroupName")
     if child_cache_parameter_group_name is not None:

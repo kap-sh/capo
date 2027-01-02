@@ -32,7 +32,7 @@ class CreateHubContentReferenceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateHubContentReferenceRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateHubContentReferenceRequest) -> dict:
     out: dict = {}
     if "hub_name" in value:
         out["HubName"] = value["hub_name"]
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: CreateHubContentReferenceRequest) -> dict:
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

@@ -17,12 +17,12 @@ class GetOpsSummaryResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetOpsSummaryResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetOpsSummaryResult:
     out: GetOpsSummaryResult = {}  # type: ignore[typeddict-item]
     if data.get("Entities") is not None:
         import capo_ssm.types.ops_entity_list
 
-        out["entities"] = capo_ssm.types.ops_entity_list.deserialize_aws_json_1_1(
+        out["entities"] = capo_ssm.types.ops_entity_list._deserialize_aws_json_1_1(
             data["Entities"]
         )
     if data.get("NextToken") is not None:

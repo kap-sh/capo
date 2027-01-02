@@ -20,11 +20,11 @@ class ListMobileSdkReleasesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListMobileSdkReleasesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListMobileSdkReleasesRequest) -> dict:
     out: dict = {}
     import capo_wafv2.types.platform
 
-    out["Platform"] = capo_wafv2.types.platform.serialize_aws_json_1_1(
+    out["Platform"] = capo_wafv2.types.platform._serialize_aws_json_1_1(
         value["platform"]
     )
     if "next_marker" in value:

@@ -33,7 +33,7 @@ class UpdateAuthorizerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAuthorizerRequest) -> dict:
+def _serialize_json(value: UpdateAuthorizerRequest) -> dict:
     out: dict = {}
     if "authorizer_function_arn" in value:
         out["authorizerFunctionArn"] = value["authorizer_function_arn"]
@@ -42,13 +42,15 @@ def serialize_json(value: UpdateAuthorizerRequest) -> dict:
     if "token_signing_public_keys" in value:
         import capo_iot.types.public_key_map
 
-        out["tokenSigningPublicKeys"] = capo_iot.types.public_key_map.serialize_json(
+        out["tokenSigningPublicKeys"] = capo_iot.types.public_key_map._serialize_json(
             value["token_signing_public_keys"]
         )
     if "status" in value:
         import capo_iot.types.authorizer_status
 
-        out["status"] = capo_iot.types.authorizer_status.serialize_json(value["status"])
+        out["status"] = capo_iot.types.authorizer_status._serialize_json(
+            value["status"]
+        )
     if "enable_caching_for_http" in value:
         out["enableCachingForHttp"] = value["enable_caching_for_http"]
     return out

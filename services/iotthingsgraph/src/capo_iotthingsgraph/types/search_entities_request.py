@@ -26,18 +26,18 @@ class SearchEntitiesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchEntitiesRequest) -> dict:
+def _serialize_aws_json_1_1(value: SearchEntitiesRequest) -> dict:
     out: dict = {}
     import capo_iotthingsgraph.types.entity_types
 
-    out["entityTypes"] = capo_iotthingsgraph.types.entity_types.serialize_aws_json_1_1(
+    out["entityTypes"] = capo_iotthingsgraph.types.entity_types._serialize_aws_json_1_1(
         value["entity_types"]
     )
     if "filters" in value:
         import capo_iotthingsgraph.types.entity_filters
 
         out["filters"] = (
-            capo_iotthingsgraph.types.entity_filters.serialize_aws_json_1_1(
+            capo_iotthingsgraph.types.entity_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

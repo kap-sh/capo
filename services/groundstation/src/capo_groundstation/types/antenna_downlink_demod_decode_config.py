@@ -24,35 +24,35 @@ class AntennaDownlinkDemodDecodeConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AntennaDownlinkDemodDecodeConfig) -> dict:
+def _serialize_json(value: AntennaDownlinkDemodDecodeConfig) -> dict:
     out: dict = {}
     import capo_groundstation.types.spectrum_config
 
-    out["spectrumConfig"] = capo_groundstation.types.spectrum_config.serialize_json(
+    out["spectrumConfig"] = capo_groundstation.types.spectrum_config._serialize_json(
         value["spectrum_config"]
     )
     import capo_groundstation.types.demodulation_config
 
     out["demodulationConfig"] = (
-        capo_groundstation.types.demodulation_config.serialize_json(
+        capo_groundstation.types.demodulation_config._serialize_json(
             value["demodulation_config"]
         )
     )
     import capo_groundstation.types.decode_config
 
-    out["decodeConfig"] = capo_groundstation.types.decode_config.serialize_json(
+    out["decodeConfig"] = capo_groundstation.types.decode_config._serialize_json(
         value["decode_config"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> AntennaDownlinkDemodDecodeConfig:
+def _deserialize_json(data: dict) -> AntennaDownlinkDemodDecodeConfig:
     out: AntennaDownlinkDemodDecodeConfig = {}  # type: ignore[typeddict-item]
     if data.get("spectrumConfig") is not None:
         import capo_groundstation.types.spectrum_config
 
         out["spectrum_config"] = (
-            capo_groundstation.types.spectrum_config.deserialize_json(
+            capo_groundstation.types.spectrum_config._deserialize_json(
                 data["spectrumConfig"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> AntennaDownlinkDemodDecodeConfig:
         import capo_groundstation.types.demodulation_config
 
         out["demodulation_config"] = (
-            capo_groundstation.types.demodulation_config.deserialize_json(
+            capo_groundstation.types.demodulation_config._deserialize_json(
                 data["demodulationConfig"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> AntennaDownlinkDemodDecodeConfig:
     if data.get("decodeConfig") is not None:
         import capo_groundstation.types.decode_config
 
-        out["decode_config"] = capo_groundstation.types.decode_config.deserialize_json(
+        out["decode_config"] = capo_groundstation.types.decode_config._deserialize_json(
             data["decodeConfig"]
         )
     else:

@@ -24,7 +24,7 @@ class InstanceHealthSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceHealthSummary:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceHealthSummary:
     out: InstanceHealthSummary = {}  # type: ignore[typeddict-item]
     if data.get("instanceName") is not None:
         out["instance_name"] = data["instanceName"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceHealthSummary:
         import capo_lightsail.types.instance_health_state
 
         out["instance_health"] = (
-            capo_lightsail.types.instance_health_state.deserialize_aws_json_1_1(
+            capo_lightsail.types.instance_health_state._deserialize_aws_json_1_1(
                 data["instanceHealth"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceHealthSummary:
         import capo_lightsail.types.instance_health_reason
 
         out["instance_health_reason"] = (
-            capo_lightsail.types.instance_health_reason.deserialize_aws_json_1_1(
+            capo_lightsail.types.instance_health_reason._deserialize_aws_json_1_1(
                 data["instanceHealthReason"]
             )
         )

@@ -38,37 +38,39 @@ class ImportKeyMaterialRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportKeyMaterialRequest) -> dict:
+def _serialize_aws_json_1_1(value: ImportKeyMaterialRequest) -> dict:
     out: dict = {}
     out["KeyId"] = value["key_id"]
     import capo_kms.types.ciphertext_type
 
-    out["ImportToken"] = capo_kms.types.ciphertext_type.serialize_aws_json_1_1(
+    out["ImportToken"] = capo_kms.types.ciphertext_type._serialize_aws_json_1_1(
         value["import_token"]
     )
     import capo_kms.types.ciphertext_type
 
-    out["EncryptedKeyMaterial"] = capo_kms.types.ciphertext_type.serialize_aws_json_1_1(
-        value["encrypted_key_material"]
+    out["EncryptedKeyMaterial"] = (
+        capo_kms.types.ciphertext_type._serialize_aws_json_1_1(
+            value["encrypted_key_material"]
+        )
     )
     if "valid_to" in value:
         import capo_kms.types.date_type
 
-        out["ValidTo"] = capo_kms.types.date_type.serialize_aws_json_1_1(
+        out["ValidTo"] = capo_kms.types.date_type._serialize_aws_json_1_1(
             value["valid_to"]
         )
     if "expiration_model" in value:
         import capo_kms.types.expiration_model_type
 
         out["ExpirationModel"] = (
-            capo_kms.types.expiration_model_type.serialize_aws_json_1_1(
+            capo_kms.types.expiration_model_type._serialize_aws_json_1_1(
                 value["expiration_model"]
             )
         )
     if "import_type" in value:
         import capo_kms.types.import_type
 
-        out["ImportType"] = capo_kms.types.import_type.serialize_aws_json_1_1(
+        out["ImportType"] = capo_kms.types.import_type._serialize_aws_json_1_1(
             value["import_type"]
         )
     if "key_material_description" in value:

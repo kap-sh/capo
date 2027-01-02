@@ -11,9 +11,9 @@ EventTriggerValues: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventTriggerValues) -> list:
+def _serialize_json(value: EventTriggerValues) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> EventTriggerValues:
+def _deserialize_json(data: list) -> EventTriggerValues:
     return [item for item in data if item is not None]

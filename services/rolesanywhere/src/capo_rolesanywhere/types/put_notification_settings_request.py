@@ -19,13 +19,13 @@ class PutNotificationSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutNotificationSettingsRequest) -> dict:
+def _serialize_json(value: PutNotificationSettingsRequest) -> dict:
     out: dict = {}
     out["trustAnchorId"] = value["trust_anchor_id"]
     import capo_rolesanywhere.types.notification_settings
 
     out["notificationSettings"] = (
-        capo_rolesanywhere.types.notification_settings.serialize_json(
+        capo_rolesanywhere.types.notification_settings._serialize_json(
             value["notification_settings"]
         )
     )

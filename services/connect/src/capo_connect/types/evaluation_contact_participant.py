@@ -19,13 +19,13 @@ class EvaluationContactParticipant(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationContactParticipant) -> dict:
+def _serialize_json(value: EvaluationContactParticipant) -> dict:
     out: dict = {}
     if "contact_participant_role" in value:
         import capo_connect.types.contact_participant_role
 
         out["ContactParticipantRole"] = (
-            capo_connect.types.contact_participant_role.serialize_json(
+            capo_connect.types.contact_participant_role._serialize_json(
                 value["contact_participant_role"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: EvaluationContactParticipant) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EvaluationContactParticipant:
+def _deserialize_json(data: dict) -> EvaluationContactParticipant:
     out: EvaluationContactParticipant = {}  # type: ignore[typeddict-item]
     if data.get("ContactParticipantRole") is not None:
         import capo_connect.types.contact_participant_role
 
         out["contact_participant_role"] = (
-            capo_connect.types.contact_participant_role.deserialize_json(
+            capo_connect.types.contact_participant_role._deserialize_json(
                 data["ContactParticipantRole"]
             )
         )

@@ -11,7 +11,7 @@ AccountPolicies: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AccountPolicies:
+def _deserialize_aws_json_1_1(data: list) -> AccountPolicies:
     import capo_cloudwatch_logs.types.account_policy
 
     out: AccountPolicies = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> AccountPolicies:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_logs.types.account_policy.deserialize_aws_json_1_1(item)
+            capo_cloudwatch_logs.types.account_policy._deserialize_aws_json_1_1(item)
         )
     return out

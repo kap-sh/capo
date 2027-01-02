@@ -14,12 +14,12 @@ class GetDataRetrievalPolicyOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDataRetrievalPolicyOutput:
+def _deserialize_json(data: dict) -> GetDataRetrievalPolicyOutput:
     out: GetDataRetrievalPolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("Policy") is not None:
         import capo_glacier.types.data_retrieval_policy
 
-        out["policy"] = capo_glacier.types.data_retrieval_policy.deserialize_json(
+        out["policy"] = capo_glacier.types.data_retrieval_policy._deserialize_json(
             data["Policy"]
         )
     return out

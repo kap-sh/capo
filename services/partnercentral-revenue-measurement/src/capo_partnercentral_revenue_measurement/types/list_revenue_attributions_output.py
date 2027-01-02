@@ -21,13 +21,13 @@ class ListRevenueAttributionsOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListRevenueAttributionsOutput:
+def _deserialize_cbor(data: dict) -> ListRevenueAttributionsOutput:
     out: ListRevenueAttributionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("RevenueAttributionSummaries") is not None:
         import capo_partnercentral_revenue_measurement.types.revenue_attribution_summaries
 
         out["revenue_attribution_summaries"] = (
-            capo_partnercentral_revenue_measurement.types.revenue_attribution_summaries.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.revenue_attribution_summaries._deserialize_cbor(
                 data["RevenueAttributionSummaries"]
             )
         )

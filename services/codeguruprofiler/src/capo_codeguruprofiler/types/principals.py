@@ -9,5 +9,5 @@ Principals: TypeAlias = list["capo_codeguruprofiler.types.principal.Principal"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Principals) -> list:
+def _serialize_json(value: Principals) -> list:
     return list(value)

@@ -130,7 +130,7 @@ class MemoryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_memory_input
 
-            return capo_bedrock_agentcore_control.types.create_memory_input.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_memory_input._redact_sensitive(
                 input_
             )
 
@@ -139,11 +139,11 @@ class MemoryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_memory_output
 
-            return capo_bedrock_agentcore_control.types.create_memory_output.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_memory_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateMemory", redact_input=_redact_input, redact_output=_redact_output
@@ -224,13 +224,11 @@ class MemoryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_memory_output
 
-            return (
-                capo_bedrock_agentcore_control.types.get_memory_output.redact_sensitive(
-                    output
-                )
+            return capo_bedrock_agentcore_control.types.get_memory_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetMemory", redact_output=_redact_output),
         )
@@ -319,7 +317,7 @@ class MemoryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_memory_input
 
-            return capo_bedrock_agentcore_control.types.update_memory_input.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_memory_input._redact_sensitive(
                 input_
             )
 
@@ -328,11 +326,11 @@ class MemoryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_memory_output
 
-            return capo_bedrock_agentcore_control.types.update_memory_output.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_memory_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateMemory", redact_input=_redact_input, redact_output=_redact_output
@@ -406,7 +404,7 @@ class MemoryResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteMemory")
         )
         input_: capo_bedrock_agentcore_control.types.delete_memory_input.DeleteMemoryInput = {
@@ -460,7 +458,7 @@ class MemoryResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMemories")
         )
         input_: capo_bedrock_agentcore_control.types.list_memories_input.ListMemoriesInput = {}
@@ -560,7 +558,7 @@ class AsyncMemoryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_memory_input
 
-            return capo_bedrock_agentcore_control.types.create_memory_input.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_memory_input._redact_sensitive(
                 input_
             )
 
@@ -569,11 +567,11 @@ class AsyncMemoryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_memory_output
 
-            return capo_bedrock_agentcore_control.types.create_memory_output.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_memory_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateMemory", redact_input=_redact_input, redact_output=_redact_output
@@ -655,13 +653,11 @@ class AsyncMemoryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_memory_output
 
-            return (
-                capo_bedrock_agentcore_control.types.get_memory_output.redact_sensitive(
-                    output
-                )
+            return capo_bedrock_agentcore_control.types.get_memory_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetMemory", redact_output=_redact_output),
         )
@@ -751,7 +747,7 @@ class AsyncMemoryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_memory_input
 
-            return capo_bedrock_agentcore_control.types.update_memory_input.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_memory_input._redact_sensitive(
                 input_
             )
 
@@ -760,11 +756,11 @@ class AsyncMemoryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_memory_output
 
-            return capo_bedrock_agentcore_control.types.update_memory_output.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_memory_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateMemory", redact_input=_redact_input, redact_output=_redact_output
@@ -839,7 +835,7 @@ class AsyncMemoryResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteMemory")
         )
         input_: capo_bedrock_agentcore_control.types.delete_memory_input.DeleteMemoryInput = {
@@ -894,7 +890,7 @@ class AsyncMemoryResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMemories")
         )
         input_: capo_bedrock_agentcore_control.types.list_memories_input.ListMemoriesInput = {}

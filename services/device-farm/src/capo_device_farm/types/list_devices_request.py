@@ -20,7 +20,7 @@ class ListDevicesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDevicesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListDevicesRequest) -> dict:
     out: dict = {}
     if "arn" in value:
         out["arn"] = value["arn"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: ListDevicesRequest) -> dict:
     if "filters" in value:
         import capo_device_farm.types.device_filters
 
-        out["filters"] = capo_device_farm.types.device_filters.serialize_aws_json_1_1(
+        out["filters"] = capo_device_farm.types.device_filters._serialize_aws_json_1_1(
             value["filters"]
         )
     return out

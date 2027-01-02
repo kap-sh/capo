@@ -86,7 +86,7 @@ class GatewayResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateGateway")
         )
         input_: capo_mediaconnect.types.create_gateway_request.CreateGatewayRequest = {}
@@ -141,7 +141,7 @@ class GatewayResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeGateway")
         )
         input_: capo_mediaconnect.types.describe_gateway_request.DescribeGatewayRequest = {
@@ -192,7 +192,7 @@ class GatewayResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteGateway")
         )
         input_: capo_mediaconnect.types.delete_gateway_request.DeleteGatewayRequest = {
@@ -243,7 +243,7 @@ class GatewayResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListGateways")
         )
         input_: capo_mediaconnect.types.list_gateways_request.ListGatewaysRequest = {}
@@ -310,7 +310,7 @@ class AsyncGatewayResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateGateway")
         )
         input_: capo_mediaconnect.types.create_gateway_request.CreateGatewayRequest = {}
@@ -366,7 +366,7 @@ class AsyncGatewayResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeGateway")
         )
         input_: capo_mediaconnect.types.describe_gateway_request.DescribeGatewayRequest = {
@@ -418,7 +418,7 @@ class AsyncGatewayResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteGateway")
         )
         input_: capo_mediaconnect.types.delete_gateway_request.DeleteGatewayRequest = {
@@ -470,7 +470,7 @@ class AsyncGatewayResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListGateways")
         )
         input_: capo_mediaconnect.types.list_gateways_request.ListGatewaysRequest = {}

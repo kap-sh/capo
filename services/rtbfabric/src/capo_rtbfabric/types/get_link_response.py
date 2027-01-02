@@ -70,7 +70,7 @@ class GetLinkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetLinkResponse:
+def _deserialize_json(data: dict) -> GetLinkResponse:
     out: GetLinkResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayId") is not None:
         out["gateway_id"] = data["gatewayId"]
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> GetLinkResponse:
     if data.get("status") is not None:
         import capo_rtbfabric.types.link_status
 
-        out["status"] = capo_rtbfabric.types.link_status.deserialize_json(
+        out["status"] = capo_rtbfabric.types.link_status._deserialize_json(
             data["status"]
         )
     else:
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> GetLinkResponse:
     if data.get("createdAt") is not None:
         import capo_rtbfabric.types._prelude.timestamp
 
-        out["created_at"] = capo_rtbfabric.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_rtbfabric.types._prelude.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> GetLinkResponse:
     if data.get("updatedAt") is not None:
         import capo_rtbfabric.types._prelude.timestamp
 
-        out["updated_at"] = capo_rtbfabric.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_rtbfabric.types._prelude.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -113,14 +113,14 @@ def deserialize_json(data: dict) -> GetLinkResponse:
     if data.get("direction") is not None:
         import capo_rtbfabric.types.link_direction
 
-        out["direction"] = capo_rtbfabric.types.link_direction.deserialize_json(
+        out["direction"] = capo_rtbfabric.types.link_direction._deserialize_json(
             data["direction"]
         )
     if data.get("flowModules") is not None:
         import capo_rtbfabric.types.module_configuration_list
 
         out["flow_modules"] = (
-            capo_rtbfabric.types.module_configuration_list.deserialize_json(
+            capo_rtbfabric.types.module_configuration_list._deserialize_json(
                 data["flowModules"]
             )
         )
@@ -128,34 +128,34 @@ def deserialize_json(data: dict) -> GetLinkResponse:
         import capo_rtbfabric.types.module_configuration_list
 
         out["pending_flow_modules"] = (
-            capo_rtbfabric.types.module_configuration_list.deserialize_json(
+            capo_rtbfabric.types.module_configuration_list._deserialize_json(
                 data["pendingFlowModules"]
             )
         )
     if data.get("attributes") is not None:
         import capo_rtbfabric.types.link_attributes
 
-        out["attributes"] = capo_rtbfabric.types.link_attributes.deserialize_json(
+        out["attributes"] = capo_rtbfabric.types.link_attributes._deserialize_json(
             data["attributes"]
         )
     if data.get("logSettings") is not None:
         import capo_rtbfabric.types.link_log_settings
 
-        out["log_settings"] = capo_rtbfabric.types.link_log_settings.deserialize_json(
+        out["log_settings"] = capo_rtbfabric.types.link_log_settings._deserialize_json(
             data["logSettings"]
         )
     if data.get("connectivityType") is not None:
         import capo_rtbfabric.types.connectivity_type
 
         out["connectivity_type"] = (
-            capo_rtbfabric.types.connectivity_type.deserialize_json(
+            capo_rtbfabric.types.connectivity_type._deserialize_json(
                 data["connectivityType"]
             )
         )
     if data.get("errorDetails") is not None:
         import capo_rtbfabric.types.error_details
 
-        out["error_details"] = capo_rtbfabric.types.error_details.deserialize_json(
+        out["error_details"] = capo_rtbfabric.types.error_details._deserialize_json(
             data["errorDetails"]
         )
     if data.get("linkId") is not None:
@@ -165,7 +165,7 @@ def deserialize_json(data: dict) -> GetLinkResponse:
     if data.get("tags") is not None:
         import capo_rtbfabric.types.tags_map
 
-        out["tags"] = capo_rtbfabric.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_rtbfabric.types.tags_map._deserialize_json(data["tags"])
     if data.get("httpResponderAllowed") is not None:
         out["http_responder_allowed"] = data["httpResponderAllowed"]
     if data.get("timeoutInMillis") is not None:
@@ -175,5 +175,5 @@ def deserialize_json(data: dict) -> GetLinkResponse:
     if data.get("flows") is not None:
         import capo_rtbfabric.types.flow_list
 
-        out["flows"] = capo_rtbfabric.types.flow_list.deserialize_json(data["flows"])
+        out["flows"] = capo_rtbfabric.types.flow_list._deserialize_json(data["flows"])
     return out

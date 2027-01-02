@@ -16,13 +16,13 @@ class HumanLoopDataAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HumanLoopDataAttributes) -> dict:
+def _serialize_aws_json_1_1(value: HumanLoopDataAttributes) -> dict:
     out: dict = {}
     if "content_classifiers" in value:
         import capo_textract.types.content_classifiers
 
         out["ContentClassifiers"] = (
-            capo_textract.types.content_classifiers.serialize_aws_json_1_1(
+            capo_textract.types.content_classifiers._serialize_aws_json_1_1(
                 value["content_classifiers"]
             )
         )
@@ -30,13 +30,13 @@ def serialize_aws_json_1_1(value: HumanLoopDataAttributes) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: HumanLoopDataAttributes) -> dict:
+def _serialize_cbor(value: HumanLoopDataAttributes) -> dict:
     out: dict = {}
     if "content_classifiers" in value:
         import capo_textract.types.content_classifiers
 
         out["ContentClassifiers"] = (
-            capo_textract.types.content_classifiers.serialize_cbor(
+            capo_textract.types.content_classifiers._serialize_cbor(
                 value["content_classifiers"]
             )
         )

@@ -11,7 +11,7 @@ ClusterOperationScalingDetailsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ClusterOperationScalingDetailsList:
+def _deserialize_aws_json_1_1(data: list) -> ClusterOperationScalingDetailsList:
     import capo_sagemaker.types.cluster_operation_scaling_details
 
     out: ClusterOperationScalingDetailsList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ClusterOperationScalingDetailsList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.cluster_operation_scaling_details.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_operation_scaling_details._deserialize_aws_json_1_1(
                 item
             )
         )

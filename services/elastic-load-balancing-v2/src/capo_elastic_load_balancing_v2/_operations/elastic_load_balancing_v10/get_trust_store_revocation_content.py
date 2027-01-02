@@ -38,11 +38,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "RevocationIdNotFound":
-            raise capo_elastic_load_balancing_v2.errors.revocation_id_not_found_exception.RevocationIdNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.revocation_id_not_found_exception.RevocationIdNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "TrustStoreNotFound":
-            raise capo_elastic_load_balancing_v2.errors.trust_store_not_found_exception.TrustStoreNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.trust_store_not_found_exception.TrustStoreNotFoundException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -54,7 +54,7 @@ def handle_response(
 ) -> capo_elastic_load_balancing_v2.types.get_trust_store_revocation_content_output.GetTrustStoreRevocationContentOutput:
     root = fromstring(response.read())
     result = root.find("GetTrustStoreRevocationContentResult")
-    out: capo_elastic_load_balancing_v2.types.get_trust_store_revocation_content_output.GetTrustStoreRevocationContentOutput = capo_elastic_load_balancing_v2.types.get_trust_store_revocation_content_output.deserialize_query(
+    out: capo_elastic_load_balancing_v2.types.get_trust_store_revocation_content_output.GetTrustStoreRevocationContentOutput = capo_elastic_load_balancing_v2.types.get_trust_store_revocation_content_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -65,7 +65,7 @@ async def async_handle_response(
 ) -> capo_elastic_load_balancing_v2.types.get_trust_store_revocation_content_output.GetTrustStoreRevocationContentOutput:
     root = fromstring(await response.aread())
     result = root.find("GetTrustStoreRevocationContentResult")
-    out: capo_elastic_load_balancing_v2.types.get_trust_store_revocation_content_output.GetTrustStoreRevocationContentOutput = capo_elastic_load_balancing_v2.types.get_trust_store_revocation_content_output.deserialize_query(
+    out: capo_elastic_load_balancing_v2.types.get_trust_store_revocation_content_output.GetTrustStoreRevocationContentOutput = capo_elastic_load_balancing_v2.types.get_trust_store_revocation_content_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -119,7 +119,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "GetTrustStoreRevocationContent"))
     pairs.append(("Version", "2015-12-01"))
-    capo_elastic_load_balancing_v2.types.get_trust_store_revocation_content_input.serialize_query(
+    capo_elastic_load_balancing_v2.types.get_trust_store_revocation_content_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

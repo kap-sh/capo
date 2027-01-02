@@ -36,7 +36,7 @@ class DomainDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DomainDescription:
+def _deserialize_json(data: dict) -> DomainDescription:
     out: DomainDescription = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -47,13 +47,13 @@ def deserialize_json(data: dict) -> DomainDescription:
     if data.get("status") is not None:
         import capo_codeartifact.types.domain_status
 
-        out["status"] = capo_codeartifact.types.domain_status.deserialize_json(
+        out["status"] = capo_codeartifact.types.domain_status._deserialize_json(
             data["status"]
         )
     if data.get("createdTime") is not None:
         import capo_codeartifact.types.timestamp
 
-        out["created_time"] = capo_codeartifact.types.timestamp.deserialize_json(
+        out["created_time"] = capo_codeartifact.types.timestamp._deserialize_json(
             data["createdTime"]
         )
     if data.get("encryptionKey") is not None:

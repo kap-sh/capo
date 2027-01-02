@@ -9,9 +9,9 @@ ColorTheme: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColorTheme) -> str:
+def _serialize_json(value: ColorTheme) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ColorTheme:
+def _deserialize_json(data: str) -> ColorTheme:
     return cast(ColorTheme, data)

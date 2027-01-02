@@ -20,7 +20,7 @@ class VersionFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VersionFilter) -> dict:
+def _serialize_json(value: VersionFilter) -> dict:
     out: dict = {}
     if "branch_name" in value:
         out["branchName"] = value["branch_name"]

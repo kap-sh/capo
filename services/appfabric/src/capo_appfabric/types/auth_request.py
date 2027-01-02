@@ -17,14 +17,14 @@ class AuthRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthRequest) -> dict:
+def _serialize_json(value: AuthRequest) -> dict:
     out: dict = {}
     out["redirectUri"] = value["redirect_uri"]
     out["code"] = value["code"]
     return out
 
 
-def redact_sensitive(value: AuthRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AuthRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "code" in value:
         out["code"] = "*** Sensitive Data Redacted ***"

@@ -20,7 +20,7 @@ class DescribePrincipalMappingRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribePrincipalMappingRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribePrincipalMappingRequest) -> dict:
     out: dict = {}
     out["IndexId"] = value["index_id"]
     if "data_source_id" in value:

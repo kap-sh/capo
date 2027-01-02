@@ -29,18 +29,18 @@ class ConnectionMapping(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConnectionMapping) -> dict:
+def _serialize_cbor(value: ConnectionMapping) -> dict:
     out: dict = {}
     out["connectionId"] = value["connection_id"]
     import capo_context.types.ontology_mapping_list
 
-    out["ontologyMappings"] = capo_context.types.ontology_mapping_list.serialize_cbor(
+    out["ontologyMappings"] = capo_context.types.ontology_mapping_list._serialize_cbor(
         value["ontology_mappings"]
     )
     if "data_filter" in value:
         import capo_context.types.data_filter
 
-        out["dataFilter"] = capo_context.types.data_filter.serialize_cbor(
+        out["dataFilter"] = capo_context.types.data_filter._serialize_cbor(
             value["data_filter"]
         )
     if "extraction_depth" in value:
@@ -48,17 +48,17 @@ def serialize_cbor(value: ConnectionMapping) -> dict:
     if "path_segments" in value:
         import capo_context.types.path_segment_list
 
-        out["pathSegments"] = capo_context.types.path_segment_list.serialize_cbor(
+        out["pathSegments"] = capo_context.types.path_segment_list._serialize_cbor(
             value["path_segments"]
         )
     if "type" in value:
         import capo_context.types.connection_type
 
-        out["type"] = capo_context.types.connection_type.serialize_cbor(value["type"])
+        out["type"] = capo_context.types.connection_type._serialize_cbor(value["type"])
     return out
 
 
-def deserialize_cbor(data: dict) -> ConnectionMapping:
+def _deserialize_cbor(data: dict) -> ConnectionMapping:
     out: ConnectionMapping = {}  # type: ignore[typeddict-item]
     if data.get("connectionId") is not None:
         out["connection_id"] = data["connectionId"]
@@ -68,7 +68,7 @@ def deserialize_cbor(data: dict) -> ConnectionMapping:
         import capo_context.types.ontology_mapping_list
 
         out["ontology_mappings"] = (
-            capo_context.types.ontology_mapping_list.deserialize_cbor(
+            capo_context.types.ontology_mapping_list._deserialize_cbor(
                 data["ontologyMappings"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_cbor(data: dict) -> ConnectionMapping:
     if data.get("dataFilter") is not None:
         import capo_context.types.data_filter
 
-        out["data_filter"] = capo_context.types.data_filter.deserialize_cbor(
+        out["data_filter"] = capo_context.types.data_filter._deserialize_cbor(
             data["dataFilter"]
         )
     if data.get("extractionDepth") is not None:
@@ -85,11 +85,11 @@ def deserialize_cbor(data: dict) -> ConnectionMapping:
     if data.get("pathSegments") is not None:
         import capo_context.types.path_segment_list
 
-        out["path_segments"] = capo_context.types.path_segment_list.deserialize_cbor(
+        out["path_segments"] = capo_context.types.path_segment_list._deserialize_cbor(
             data["pathSegments"]
         )
     if data.get("type") is not None:
         import capo_context.types.connection_type
 
-        out["type"] = capo_context.types.connection_type.deserialize_cbor(data["type"])
+        out["type"] = capo_context.types.connection_type._deserialize_cbor(data["type"])
     return out

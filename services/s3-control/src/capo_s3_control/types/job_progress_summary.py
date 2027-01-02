@@ -31,7 +31,7 @@ class JobProgressSummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> JobProgressSummary:
+def _deserialize_xml(el: Element) -> JobProgressSummary:
     out: JobProgressSummary = {}  # type: ignore[typeddict-item]
     child_total_number_of_tasks = el.find("TotalNumberOfTasks")
     if child_total_number_of_tasks is not None:
@@ -48,5 +48,5 @@ def deserialize_xml(el: Element) -> JobProgressSummary:
     if child_timers is not None:
         import capo_s3_control.types.job_timers
 
-        out["timers"] = capo_s3_control.types.job_timers.deserialize_xml(child_timers)
+        out["timers"] = capo_s3_control.types.job_timers._deserialize_xml(child_timers)
     return out

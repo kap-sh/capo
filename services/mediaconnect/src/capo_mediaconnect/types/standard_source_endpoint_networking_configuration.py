@@ -28,7 +28,7 @@ StandardSourceEndpointNetworkingConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StandardSourceEndpointNetworkingConfiguration) -> dict:
+def _serialize_json(value: StandardSourceEndpointNetworkingConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"StandardSourceEndpointNetworkingConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: StandardSourceEndpointNetworkingConfiguration) -> dict
         import capo_mediaconnect.types.public_source_endpoint_networking_configuration
 
         return {
-            "public": capo_mediaconnect.types.public_source_endpoint_networking_configuration.serialize_json(
+            "public": capo_mediaconnect.types.public_source_endpoint_networking_configuration._serialize_json(
                 value["Public"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: StandardSourceEndpointNetworkingConfiguration) -> dict
         import capo_mediaconnect.types.vpc_source_endpoint_networking_configuration
 
         return {
-            "vpc": capo_mediaconnect.types.vpc_source_endpoint_networking_configuration.serialize_json(
+            "vpc": capo_mediaconnect.types.vpc_source_endpoint_networking_configuration._serialize_json(
                 value["Vpc"]
             )
         }
@@ -55,12 +55,12 @@ def serialize_json(value: StandardSourceEndpointNetworkingConfiguration) -> dict
         )
 
 
-def deserialize_json(data: dict) -> StandardSourceEndpointNetworkingConfiguration:
+def _deserialize_json(data: dict) -> StandardSourceEndpointNetworkingConfiguration:
     if data.get("public") is not None:
         import capo_mediaconnect.types.public_source_endpoint_networking_configuration
 
         return {
-            "Public": capo_mediaconnect.types.public_source_endpoint_networking_configuration.deserialize_json(
+            "Public": capo_mediaconnect.types.public_source_endpoint_networking_configuration._deserialize_json(
                 data["public"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> StandardSourceEndpointNetworkingConfiguratio
         import capo_mediaconnect.types.vpc_source_endpoint_networking_configuration
 
         return {
-            "Vpc": capo_mediaconnect.types.vpc_source_endpoint_networking_configuration.deserialize_json(
+            "Vpc": capo_mediaconnect.types.vpc_source_endpoint_networking_configuration._deserialize_json(
                 data["vpc"]
             )
         }

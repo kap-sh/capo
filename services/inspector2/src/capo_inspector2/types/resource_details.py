@@ -47,13 +47,13 @@ class ResourceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceDetails:
+def _deserialize_json(data: dict) -> ResourceDetails:
     out: ResourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("awsEc2Instance") is not None:
         import capo_inspector2.types.aws_ec2_instance_details
 
         out["aws_ec2_instance"] = (
-            capo_inspector2.types.aws_ec2_instance_details.deserialize_json(
+            capo_inspector2.types.aws_ec2_instance_details._deserialize_json(
                 data["awsEc2Instance"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> ResourceDetails:
         import capo_inspector2.types.aws_ecr_container_image_details
 
         out["aws_ecr_container_image"] = (
-            capo_inspector2.types.aws_ecr_container_image_details.deserialize_json(
+            capo_inspector2.types.aws_ecr_container_image_details._deserialize_json(
                 data["awsEcrContainerImage"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> ResourceDetails:
         import capo_inspector2.types.aws_lambda_function_details
 
         out["aws_lambda_function"] = (
-            capo_inspector2.types.aws_lambda_function_details.deserialize_json(
+            capo_inspector2.types.aws_lambda_function_details._deserialize_json(
                 data["awsLambdaFunction"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> ResourceDetails:
         import capo_inspector2.types.code_repository_details
 
         out["code_repository"] = (
-            capo_inspector2.types.code_repository_details.deserialize_json(
+            capo_inspector2.types.code_repository_details._deserialize_json(
                 data["codeRepository"]
             )
         )
@@ -85,23 +85,23 @@ def deserialize_json(data: dict) -> ResourceDetails:
         import capo_inspector2.types.machine_image_details
 
         out["machine_image"] = (
-            capo_inspector2.types.machine_image_details.deserialize_json(
+            capo_inspector2.types.machine_image_details._deserialize_json(
                 data["machineImage"]
             )
         )
     if data.get("vm") is not None:
         import capo_inspector2.types.vm
 
-        out["vm"] = capo_inspector2.types.vm.deserialize_json(data["vm"])
+        out["vm"] = capo_inspector2.types.vm._deserialize_json(data["vm"])
     if data.get("image") is not None:
         import capo_inspector2.types.image
 
-        out["image"] = capo_inspector2.types.image.deserialize_json(data["image"])
+        out["image"] = capo_inspector2.types.image._deserialize_json(data["image"])
     if data.get("serverlessFunction") is not None:
         import capo_inspector2.types.serverless_function
 
         out["serverless_function"] = (
-            capo_inspector2.types.serverless_function.deserialize_json(
+            capo_inspector2.types.serverless_function._deserialize_json(
                 data["serverlessFunction"]
             )
         )

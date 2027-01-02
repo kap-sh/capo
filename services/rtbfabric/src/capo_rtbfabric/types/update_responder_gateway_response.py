@@ -25,7 +25,7 @@ class UpdateResponderGatewayResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateResponderGatewayResponse:
+def _deserialize_json(data: dict) -> UpdateResponderGatewayResponse:
     out: UpdateResponderGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayId") is not None:
         out["gateway_id"] = data["gatewayId"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> UpdateResponderGatewayResponse:
     if data.get("status") is not None:
         import capo_rtbfabric.types.responder_gateway_status
 
-        out["status"] = capo_rtbfabric.types.responder_gateway_status.deserialize_json(
+        out["status"] = capo_rtbfabric.types.responder_gateway_status._deserialize_json(
             data["status"]
         )
     else:
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> UpdateResponderGatewayResponse:
         import capo_rtbfabric.types.client_routing_policy
 
         out["client_routing_policy"] = (
-            capo_rtbfabric.types.client_routing_policy.deserialize_json(
+            capo_rtbfabric.types.client_routing_policy._deserialize_json(
                 data["clientRoutingPolicy"]
             )
         )

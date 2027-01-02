@@ -17,7 +17,7 @@ class ProtectConfigurationRuleSetNumberOverrideFilterItem(TypedDict, closed=True
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
+def _serialize_aws_json_1_0(
     value: ProtectConfigurationRuleSetNumberOverrideFilterItem,
 ) -> dict:
     out: dict = {}
@@ -25,7 +25,7 @@ def serialize_aws_json_1_0(
     import capo_pinpoint_sms_voice_v2.types.filter_value_list
 
     out["Values"] = (
-        capo_pinpoint_sms_voice_v2.types.filter_value_list.serialize_aws_json_1_0(
+        capo_pinpoint_sms_voice_v2.types.filter_value_list._serialize_aws_json_1_0(
             value["values"]
         )
     )

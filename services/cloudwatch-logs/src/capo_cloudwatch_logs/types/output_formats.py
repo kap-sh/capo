@@ -9,7 +9,7 @@ OutputFormats: TypeAlias = list["capo_cloudwatch_logs.types.output_format.Output
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> OutputFormats:
+def _deserialize_aws_json_1_1(data: list) -> OutputFormats:
     import capo_cloudwatch_logs.types.output_format
 
     out: OutputFormats = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> OutputFormats:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_logs.types.output_format.deserialize_aws_json_1_1(item)
+            capo_cloudwatch_logs.types.output_format._deserialize_aws_json_1_1(item)
         )
     return out

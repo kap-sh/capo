@@ -11,13 +11,13 @@ DeletableCertificateBasedAuthPropertiesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeletableCertificateBasedAuthPropertiesList) -> list:
+def _serialize_aws_json_1_1(value: DeletableCertificateBasedAuthPropertiesList) -> list:
     import capo_workspaces.types.deletable_certificate_based_auth_property
 
     out: list = []
     for item in value:
         out.append(
-            capo_workspaces.types.deletable_certificate_based_auth_property.serialize_aws_json_1_1(
+            capo_workspaces.types.deletable_certificate_based_auth_property._serialize_aws_json_1_1(
                 item
             )
         )
@@ -25,13 +25,13 @@ def serialize_aws_json_1_1(value: DeletableCertificateBasedAuthPropertiesList) -
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeletableCertificateBasedAuthPropertiesList) -> list:
+def _serialize_cbor(value: DeletableCertificateBasedAuthPropertiesList) -> list:
     import capo_workspaces.types.deletable_certificate_based_auth_property
 
     out: list = []
     for item in value:
         out.append(
-            capo_workspaces.types.deletable_certificate_based_auth_property.serialize_cbor(
+            capo_workspaces.types.deletable_certificate_based_auth_property._serialize_cbor(
                 item
             )
         )

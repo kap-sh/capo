@@ -11,12 +11,12 @@ RegistryAliasList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RegistryAliasList:
+def _deserialize_aws_json_1_1(data: list) -> RegistryAliasList:
     import capo_ecr_public.types.registry_alias
 
     out: RegistryAliasList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ecr_public.types.registry_alias.deserialize_aws_json_1_1(item))
+        out.append(capo_ecr_public.types.registry_alias._deserialize_aws_json_1_1(item))
     return out

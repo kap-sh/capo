@@ -14,13 +14,13 @@ class ImageScanningConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImageScanningConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ImageScanningConfiguration) -> dict:
     out: dict = {}
     out["scanOnPush"] = value.get("scan_on_push", False)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ImageScanningConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ImageScanningConfiguration:
     out: ImageScanningConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("scanOnPush") is not None:
         out["scan_on_push"] = data["scanOnPush"]

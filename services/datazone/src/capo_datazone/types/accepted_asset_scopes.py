@@ -11,10 +11,10 @@ AcceptedAssetScopes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AcceptedAssetScopes) -> list:
+def _serialize_json(value: AcceptedAssetScopes) -> list:
     import capo_datazone.types.accepted_asset_scope
 
     out: list = []
     for item in value:
-        out.append(capo_datazone.types.accepted_asset_scope.serialize_json(item))
+        out.append(capo_datazone.types.accepted_asset_scope._serialize_json(item))
     return out

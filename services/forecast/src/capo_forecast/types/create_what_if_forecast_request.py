@@ -30,7 +30,7 @@ class CreateWhatIfForecastRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateWhatIfForecastRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateWhatIfForecastRequest) -> dict:
     out: dict = {}
     out["WhatIfForecastName"] = value["what_if_forecast_name"]
     out["WhatIfAnalysisArn"] = value["what_if_analysis_arn"]
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: CreateWhatIfForecastRequest) -> dict:
         import capo_forecast.types.time_series_transformations
 
         out["TimeSeriesTransformations"] = (
-            capo_forecast.types.time_series_transformations.serialize_aws_json_1_1(
+            capo_forecast.types.time_series_transformations._serialize_aws_json_1_1(
                 value["time_series_transformations"]
             )
         )
@@ -46,21 +46,21 @@ def serialize_aws_json_1_1(value: CreateWhatIfForecastRequest) -> dict:
         import capo_forecast.types.time_series_replacements_data_source
 
         out["TimeSeriesReplacementsDataSource"] = (
-            capo_forecast.types.time_series_replacements_data_source.serialize_aws_json_1_1(
+            capo_forecast.types.time_series_replacements_data_source._serialize_aws_json_1_1(
                 value["time_series_replacements_data_source"]
             )
         )
     if "tags" in value:
         import capo_forecast.types.tags
 
-        out["Tags"] = capo_forecast.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_forecast.types.tags._serialize_aws_json_1_1(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateWhatIfForecastRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateWhatIfForecastRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_forecast.types.tags
 
-        out["tags"] = capo_forecast.types.tags.redact_sensitive(value["tags"])
+        out["tags"] = capo_forecast.types.tags._redact_sensitive(value["tags"])
     return out

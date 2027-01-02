@@ -20,16 +20,16 @@ class EksMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksMetadata) -> dict:
+def _serialize_json(value: EksMetadata) -> dict:
     out: dict = {}
     if "labels" in value:
         import capo_batch.types.eks_labels_map
 
-        out["labels"] = capo_batch.types.eks_labels_map.serialize_json(value["labels"])
+        out["labels"] = capo_batch.types.eks_labels_map._serialize_json(value["labels"])
     if "annotations" in value:
         import capo_batch.types.eks_annotations_map
 
-        out["annotations"] = capo_batch.types.eks_annotations_map.serialize_json(
+        out["annotations"] = capo_batch.types.eks_annotations_map._serialize_json(
             value["annotations"]
         )
     if "namespace" in value:
@@ -37,16 +37,18 @@ def serialize_json(value: EksMetadata) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EksMetadata:
+def _deserialize_json(data: dict) -> EksMetadata:
     out: EksMetadata = {}  # type: ignore[typeddict-item]
     if data.get("labels") is not None:
         import capo_batch.types.eks_labels_map
 
-        out["labels"] = capo_batch.types.eks_labels_map.deserialize_json(data["labels"])
+        out["labels"] = capo_batch.types.eks_labels_map._deserialize_json(
+            data["labels"]
+        )
     if data.get("annotations") is not None:
         import capo_batch.types.eks_annotations_map
 
-        out["annotations"] = capo_batch.types.eks_annotations_map.deserialize_json(
+        out["annotations"] = capo_batch.types.eks_annotations_map._deserialize_json(
             data["annotations"]
         )
     if data.get("namespace") is not None:

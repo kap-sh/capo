@@ -37,7 +37,7 @@ class DescribeCodeCoveragesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeCodeCoveragesInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeCodeCoveragesInput) -> dict:
     out: dict = {}
     out["reportArn"] = value["report_arn"]
     if "next_token" in value:
@@ -47,14 +47,14 @@ def serialize_aws_json_1_1(value: DescribeCodeCoveragesInput) -> dict:
     if "sort_order" in value:
         import capo_codebuild.types.sort_order_type
 
-        out["sortOrder"] = capo_codebuild.types.sort_order_type.serialize_aws_json_1_1(
+        out["sortOrder"] = capo_codebuild.types.sort_order_type._serialize_aws_json_1_1(
             value["sort_order"]
         )
     if "sort_by" in value:
         import capo_codebuild.types.report_code_coverage_sort_by_type
 
         out["sortBy"] = (
-            capo_codebuild.types.report_code_coverage_sort_by_type.serialize_aws_json_1_1(
+            capo_codebuild.types.report_code_coverage_sort_by_type._serialize_aws_json_1_1(
                 value["sort_by"]
             )
         )
@@ -84,7 +84,7 @@ def serialize_aws_json_1_1(value: DescribeCodeCoveragesInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeCodeCoveragesInput) -> dict:
+def _serialize_cbor(value: DescribeCodeCoveragesInput) -> dict:
     out: dict = {}
     out["reportArn"] = value["report_arn"]
     if "next_token" in value:
@@ -94,14 +94,14 @@ def serialize_cbor(value: DescribeCodeCoveragesInput) -> dict:
     if "sort_order" in value:
         import capo_codebuild.types.sort_order_type
 
-        out["sortOrder"] = capo_codebuild.types.sort_order_type.serialize_cbor(
+        out["sortOrder"] = capo_codebuild.types.sort_order_type._serialize_cbor(
             value["sort_order"]
         )
     if "sort_by" in value:
         import capo_codebuild.types.report_code_coverage_sort_by_type
 
         out["sortBy"] = (
-            capo_codebuild.types.report_code_coverage_sort_by_type.serialize_cbor(
+            capo_codebuild.types.report_code_coverage_sort_by_type._serialize_cbor(
                 value["sort_by"]
             )
         )

@@ -18,7 +18,7 @@ class SsmControls(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SsmControls) -> dict:
+def _serialize_aws_json_1_1(value: SsmControls) -> dict:
     out: dict = {}
     if "concurrent_execution_rate_percentage" in value:
         out["ConcurrentExecutionRatePercentage"] = value[
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: SsmControls) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SsmControls:
+def _deserialize_aws_json_1_1(data: dict) -> SsmControls:
     out: SsmControls = {}  # type: ignore[typeddict-item]
     if data.get("ConcurrentExecutionRatePercentage") is not None:
         out["concurrent_execution_rate_percentage"] = data[

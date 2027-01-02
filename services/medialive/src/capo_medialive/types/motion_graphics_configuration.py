@@ -25,13 +25,13 @@ class MotionGraphicsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MotionGraphicsConfiguration) -> dict:
+def _serialize_json(value: MotionGraphicsConfiguration) -> dict:
     out: dict = {}
     if "motion_graphics_insertion" in value:
         import capo_medialive.types.motion_graphics_insertion
 
         out["motionGraphicsInsertion"] = (
-            capo_medialive.types.motion_graphics_insertion.serialize_json(
+            capo_medialive.types.motion_graphics_insertion._serialize_json(
                 value["motion_graphics_insertion"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_json(value: MotionGraphicsConfiguration) -> dict:
         import capo_medialive.types.motion_graphics_settings
 
         out["motionGraphicsSettings"] = (
-            capo_medialive.types.motion_graphics_settings.serialize_json(
+            capo_medialive.types.motion_graphics_settings._serialize_json(
                 value["motion_graphics_settings"]
             )
         )
@@ -47,20 +47,20 @@ def serialize_json(value: MotionGraphicsConfiguration) -> dict:
         import capo_medialive.types.__list_of_motion_graphics_overlay
 
         out["motionGraphicsOverlays"] = (
-            capo_medialive.types.__list_of_motion_graphics_overlay.serialize_json(
+            capo_medialive.types.__list_of_motion_graphics_overlay._serialize_json(
                 value["motion_graphics_overlays"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MotionGraphicsConfiguration:
+def _deserialize_json(data: dict) -> MotionGraphicsConfiguration:
     out: MotionGraphicsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("motionGraphicsInsertion") is not None:
         import capo_medialive.types.motion_graphics_insertion
 
         out["motion_graphics_insertion"] = (
-            capo_medialive.types.motion_graphics_insertion.deserialize_json(
+            capo_medialive.types.motion_graphics_insertion._deserialize_json(
                 data["motionGraphicsInsertion"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> MotionGraphicsConfiguration:
         import capo_medialive.types.motion_graphics_settings
 
         out["motion_graphics_settings"] = (
-            capo_medialive.types.motion_graphics_settings.deserialize_json(
+            capo_medialive.types.motion_graphics_settings._deserialize_json(
                 data["motionGraphicsSettings"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> MotionGraphicsConfiguration:
         import capo_medialive.types.__list_of_motion_graphics_overlay
 
         out["motion_graphics_overlays"] = (
-            capo_medialive.types.__list_of_motion_graphics_overlay.deserialize_json(
+            capo_medialive.types.__list_of_motion_graphics_overlay._deserialize_json(
                 data["motionGraphicsOverlays"]
             )
         )

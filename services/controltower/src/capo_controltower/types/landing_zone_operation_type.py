@@ -11,9 +11,9 @@ LandingZoneOperationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LandingZoneOperationType) -> str:
+def _serialize_json(value: LandingZoneOperationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> LandingZoneOperationType:
+def _deserialize_json(data: str) -> LandingZoneOperationType:
     return cast(LandingZoneOperationType, data)

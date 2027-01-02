@@ -19,14 +19,14 @@ class GetQueryStateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetQueryStateResponse:
+def _deserialize_json(data: dict) -> GetQueryStateResponse:
     out: GetQueryStateResponse = {}  # type: ignore[typeddict-item]
     if data.get("Error") is not None:
         out["error"] = data["Error"]
     if data.get("State") is not None:
         import capo_lakeformation.types.query_state_string
 
-        out["state"] = capo_lakeformation.types.query_state_string.deserialize_json(
+        out["state"] = capo_lakeformation.types.query_state_string._deserialize_json(
             data["State"]
         )
     else:

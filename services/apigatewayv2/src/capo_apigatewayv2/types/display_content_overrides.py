@@ -26,7 +26,7 @@ class DisplayContentOverrides(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisplayContentOverrides) -> dict:
+def _serialize_json(value: DisplayContentOverrides) -> dict:
     out: dict = {}
     if "body" in value:
         out["body"] = value["body"]

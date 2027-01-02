@@ -23,7 +23,7 @@ class ResponseHeadersPolicyXSSProtection(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ResponseHeadersPolicyXSSProtection, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -35,7 +35,7 @@ def serialize_xml(
         SubElement(el, "ReportUri").text = str(value["report_uri"])
 
 
-def deserialize_xml(el: Element) -> ResponseHeadersPolicyXSSProtection:
+def _deserialize_xml(el: Element) -> ResponseHeadersPolicyXSSProtection:
     out: ResponseHeadersPolicyXSSProtection = {}  # type: ignore[typeddict-item]
     child_override = el.find("Override")
     if child_override is not None:

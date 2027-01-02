@@ -17,7 +17,7 @@ class TooManyDistributionCNAMEs_(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> TooManyDistributionCNAMEs_:
+def _deserialize_xml(el: Element) -> TooManyDistributionCNAMEs_:
     out: TooManyDistributionCNAMEs_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("Message")
     if child_message is not None:
@@ -48,7 +48,7 @@ class TooManyDistributionCNAMEs(ServiceError):
         self.data = data
 
     @classmethod
-    def from_xml(
+    def _from_xml(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "TooManyDistributionCNAMEs":
-        return cls(deserialize_xml(el), message, response=response)
+        return cls(_deserialize_xml(el), message, response=response)

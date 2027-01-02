@@ -20,12 +20,12 @@ class ErrorEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ErrorEvent:
+def _deserialize_aws_json_1_0(data: dict) -> ErrorEvent:
     out: ErrorEvent = {}  # type: ignore[typeddict-item]
     if data.get("Error") is not None:
         import capo_healthlake.types.agent_error_type
 
-        out["error"] = capo_healthlake.types.agent_error_type.deserialize_aws_json_1_0(
+        out["error"] = capo_healthlake.types.agent_error_type._deserialize_aws_json_1_0(
             data["Error"]
         )
     else:
@@ -41,16 +41,16 @@ def deserialize_aws_json_1_0(data: dict) -> ErrorEvent:
     return out
 
 
-def deserialize_event_aws_json_1_0(message: Message) -> ErrorEvent:
+def _deserialize_event_aws_json_1_0(message: Message) -> ErrorEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: ErrorEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_aws_json_1_0(json.loads(payload))
+        out = _deserialize_aws_json_1_0(json.loads(payload))
     return out
 
 
-def redact_sensitive(value: ErrorEvent) -> dict[str, Any]:
+def _redact_sensitive(value: ErrorEvent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:
         out["message"] = "*** Sensitive Data Redacted ***"

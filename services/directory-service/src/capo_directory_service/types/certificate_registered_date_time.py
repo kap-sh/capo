@@ -7,12 +7,12 @@ CertificateRegisteredDateTime: TypeAlias = datetime.datetime
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: float) -> CertificateRegisteredDateTime:
+def _deserialize_aws_json_1_1(data: float) -> CertificateRegisteredDateTime:
     return datetime.datetime.fromtimestamp(float(data), tz=datetime.timezone.utc)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(
+def _deserialize_cbor(
     data: CertificateRegisteredDateTime,
 ) -> CertificateRegisteredDateTime:
     return data

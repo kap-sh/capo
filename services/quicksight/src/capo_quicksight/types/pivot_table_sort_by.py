@@ -20,54 +20,54 @@ class PivotTableSortBy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PivotTableSortBy) -> dict:
+def _serialize_json(value: PivotTableSortBy) -> dict:
     out: dict = {}
     if "field" in value:
         import capo_quicksight.types.field_sort
 
-        out["Field"] = capo_quicksight.types.field_sort.serialize_json(value["field"])
+        out["Field"] = capo_quicksight.types.field_sort._serialize_json(value["field"])
     if "column" in value:
         import capo_quicksight.types.column_sort
 
-        out["Column"] = capo_quicksight.types.column_sort.serialize_json(
+        out["Column"] = capo_quicksight.types.column_sort._serialize_json(
             value["column"]
         )
     if "data_path" in value:
         import capo_quicksight.types.data_path_sort
 
-        out["DataPath"] = capo_quicksight.types.data_path_sort.serialize_json(
+        out["DataPath"] = capo_quicksight.types.data_path_sort._serialize_json(
             value["data_path"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> PivotTableSortBy:
+def _deserialize_json(data: dict) -> PivotTableSortBy:
     out: PivotTableSortBy = {}  # type: ignore[typeddict-item]
     if data.get("Field") is not None:
         import capo_quicksight.types.field_sort
 
-        out["field"] = capo_quicksight.types.field_sort.deserialize_json(data["Field"])
+        out["field"] = capo_quicksight.types.field_sort._deserialize_json(data["Field"])
     if data.get("Column") is not None:
         import capo_quicksight.types.column_sort
 
-        out["column"] = capo_quicksight.types.column_sort.deserialize_json(
+        out["column"] = capo_quicksight.types.column_sort._deserialize_json(
             data["Column"]
         )
     if data.get("DataPath") is not None:
         import capo_quicksight.types.data_path_sort
 
-        out["data_path"] = capo_quicksight.types.data_path_sort.deserialize_json(
+        out["data_path"] = capo_quicksight.types.data_path_sort._deserialize_json(
             data["DataPath"]
         )
     return out
 
 
-def redact_sensitive(value: PivotTableSortBy) -> dict[str, Any]:
+def _redact_sensitive(value: PivotTableSortBy) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data_path" in value:
         import capo_quicksight.types.data_path_sort
 
-        out["data_path"] = capo_quicksight.types.data_path_sort.redact_sensitive(
+        out["data_path"] = capo_quicksight.types.data_path_sort._redact_sensitive(
             value["data_path"]
         )
     return out

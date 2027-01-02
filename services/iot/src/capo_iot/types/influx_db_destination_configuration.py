@@ -26,19 +26,19 @@ class InfluxDBDestinationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InfluxDBDestinationConfiguration) -> dict:
+def _serialize_json(value: InfluxDBDestinationConfiguration) -> dict:
     out: dict = {}
     out["endpoint"] = value["endpoint"]
     import capo_iot.types.influx_db_version
 
-    out["influxDBVersion"] = capo_iot.types.influx_db_version.serialize_json(
+    out["influxDBVersion"] = capo_iot.types.influx_db_version._serialize_json(
         value["influx_db_version"]
     )
     out["secretId"] = value["secret_id"]
     if "secret_type" in value:
         import capo_iot.types.influx_db_secret_type
 
-        out["secretType"] = capo_iot.types.influx_db_secret_type.serialize_json(
+        out["secretType"] = capo_iot.types.influx_db_secret_type._serialize_json(
             value["secret_type"]
         )
     if "secret_key" in value:

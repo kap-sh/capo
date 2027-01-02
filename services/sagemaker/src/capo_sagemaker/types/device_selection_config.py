@@ -25,13 +25,13 @@ class DeviceSelectionConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeviceSelectionConfig) -> dict:
+def _serialize_aws_json_1_1(value: DeviceSelectionConfig) -> dict:
     out: dict = {}
     if "device_subset_type" in value:
         import capo_sagemaker.types.device_subset_type
 
         out["DeviceSubsetType"] = (
-            capo_sagemaker.types.device_subset_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.device_subset_type._serialize_aws_json_1_1(
                 value["device_subset_type"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: DeviceSelectionConfig) -> dict:
     if "device_names" in value:
         import capo_sagemaker.types.device_names
 
-        out["DeviceNames"] = capo_sagemaker.types.device_names.serialize_aws_json_1_1(
+        out["DeviceNames"] = capo_sagemaker.types.device_names._serialize_aws_json_1_1(
             value["device_names"]
         )
     if "device_name_contains" in value:
@@ -48,13 +48,13 @@ def serialize_aws_json_1_1(value: DeviceSelectionConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeviceSelectionConfig:
+def _deserialize_aws_json_1_1(data: dict) -> DeviceSelectionConfig:
     out: DeviceSelectionConfig = {}  # type: ignore[typeddict-item]
     if data.get("DeviceSubsetType") is not None:
         import capo_sagemaker.types.device_subset_type
 
         out["device_subset_type"] = (
-            capo_sagemaker.types.device_subset_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.device_subset_type._deserialize_aws_json_1_1(
                 data["DeviceSubsetType"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeviceSelectionConfig:
         import capo_sagemaker.types.device_names
 
         out["device_names"] = (
-            capo_sagemaker.types.device_names.deserialize_aws_json_1_1(
+            capo_sagemaker.types.device_names._deserialize_aws_json_1_1(
                 data["DeviceNames"]
             )
         )

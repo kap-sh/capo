@@ -33,7 +33,7 @@ class SearchVocabulariesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchVocabulariesRequest) -> dict:
+def _serialize_json(value: SearchVocabulariesRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -42,7 +42,7 @@ def serialize_json(value: SearchVocabulariesRequest) -> dict:
     if "state" in value:
         import capo_connect.types.vocabulary_state
 
-        out["State"] = capo_connect.types.vocabulary_state.serialize_json(
+        out["State"] = capo_connect.types.vocabulary_state._serialize_json(
             value["state"]
         )
     if "name_starts_with" in value:
@@ -51,7 +51,7 @@ def serialize_json(value: SearchVocabulariesRequest) -> dict:
         import capo_connect.types.vocabulary_language_code
 
         out["LanguageCode"] = (
-            capo_connect.types.vocabulary_language_code.serialize_json(
+            capo_connect.types.vocabulary_language_code._serialize_json(
                 value["language_code"]
             )
         )

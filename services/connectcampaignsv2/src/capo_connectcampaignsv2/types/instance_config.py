@@ -23,7 +23,7 @@ class InstanceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InstanceConfig:
+def _deserialize_json(data: dict) -> InstanceConfig:
     out: InstanceConfig = {}  # type: ignore[typeddict-item]
     if data.get("connectInstanceId") is not None:
         out["connect_instance_id"] = data["connectInstanceId"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> InstanceConfig:
         import capo_connectcampaignsv2.types.encryption_config
 
         out["encryption_config"] = (
-            capo_connectcampaignsv2.types.encryption_config.deserialize_json(
+            capo_connectcampaignsv2.types.encryption_config._deserialize_json(
                 data["encryptionConfig"]
             )
         )

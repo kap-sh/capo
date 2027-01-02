@@ -17,14 +17,14 @@ class SignInDistribution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SignInDistribution) -> dict:
+def _serialize_json(value: SignInDistribution) -> dict:
     out: dict = {}
     out["Region"] = value["region"]
     out["Enabled"] = value.get("enabled", False)
     return out
 
 
-def deserialize_json(data: dict) -> SignInDistribution:
+def _deserialize_json(data: dict) -> SignInDistribution:
     out: SignInDistribution = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:
         out["region"] = data["Region"]

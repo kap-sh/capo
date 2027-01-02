@@ -36,13 +36,13 @@ class DolbyVision(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DolbyVision) -> dict:
+def _serialize_json(value: DolbyVision) -> dict:
     out: dict = {}
     if "compatibility" in value:
         import capo_mediaconvert.types.dolby_vision_compatibility
 
         out["compatibility"] = (
-            capo_mediaconvert.types.dolby_vision_compatibility.serialize_json(
+            capo_mediaconvert.types.dolby_vision_compatibility._serialize_json(
                 value["compatibility"]
             )
         )
@@ -50,38 +50,40 @@ def serialize_json(value: DolbyVision) -> dict:
         import capo_mediaconvert.types.dolby_vision_level6_metadata
 
         out["l6Metadata"] = (
-            capo_mediaconvert.types.dolby_vision_level6_metadata.serialize_json(
+            capo_mediaconvert.types.dolby_vision_level6_metadata._serialize_json(
                 value["l6_metadata"]
             )
         )
     if "l6_mode" in value:
         import capo_mediaconvert.types.dolby_vision_level6_mode
 
-        out["l6Mode"] = capo_mediaconvert.types.dolby_vision_level6_mode.serialize_json(
-            value["l6_mode"]
+        out["l6Mode"] = (
+            capo_mediaconvert.types.dolby_vision_level6_mode._serialize_json(
+                value["l6_mode"]
+            )
         )
     if "mapping" in value:
         import capo_mediaconvert.types.dolby_vision_mapping
 
-        out["mapping"] = capo_mediaconvert.types.dolby_vision_mapping.serialize_json(
+        out["mapping"] = capo_mediaconvert.types.dolby_vision_mapping._serialize_json(
             value["mapping"]
         )
     if "profile" in value:
         import capo_mediaconvert.types.dolby_vision_profile
 
-        out["profile"] = capo_mediaconvert.types.dolby_vision_profile.serialize_json(
+        out["profile"] = capo_mediaconvert.types.dolby_vision_profile._serialize_json(
             value["profile"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DolbyVision:
+def _deserialize_json(data: dict) -> DolbyVision:
     out: DolbyVision = {}  # type: ignore[typeddict-item]
     if data.get("compatibility") is not None:
         import capo_mediaconvert.types.dolby_vision_compatibility
 
         out["compatibility"] = (
-            capo_mediaconvert.types.dolby_vision_compatibility.deserialize_json(
+            capo_mediaconvert.types.dolby_vision_compatibility._deserialize_json(
                 data["compatibility"]
             )
         )
@@ -89,7 +91,7 @@ def deserialize_json(data: dict) -> DolbyVision:
         import capo_mediaconvert.types.dolby_vision_level6_metadata
 
         out["l6_metadata"] = (
-            capo_mediaconvert.types.dolby_vision_level6_metadata.deserialize_json(
+            capo_mediaconvert.types.dolby_vision_level6_metadata._deserialize_json(
                 data["l6Metadata"]
             )
         )
@@ -97,20 +99,20 @@ def deserialize_json(data: dict) -> DolbyVision:
         import capo_mediaconvert.types.dolby_vision_level6_mode
 
         out["l6_mode"] = (
-            capo_mediaconvert.types.dolby_vision_level6_mode.deserialize_json(
+            capo_mediaconvert.types.dolby_vision_level6_mode._deserialize_json(
                 data["l6Mode"]
             )
         )
     if data.get("mapping") is not None:
         import capo_mediaconvert.types.dolby_vision_mapping
 
-        out["mapping"] = capo_mediaconvert.types.dolby_vision_mapping.deserialize_json(
+        out["mapping"] = capo_mediaconvert.types.dolby_vision_mapping._deserialize_json(
             data["mapping"]
         )
     if data.get("profile") is not None:
         import capo_mediaconvert.types.dolby_vision_profile
 
-        out["profile"] = capo_mediaconvert.types.dolby_vision_profile.deserialize_json(
+        out["profile"] = capo_mediaconvert.types.dolby_vision_profile._deserialize_json(
             data["profile"]
         )
     return out

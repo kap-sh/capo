@@ -11,12 +11,12 @@ LifecyclePolicySummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LifecyclePolicySummaryList:
+def _deserialize_json(data: list) -> LifecyclePolicySummaryList:
     import capo_dlm.types.lifecycle_policy_summary
 
     out: LifecyclePolicySummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_dlm.types.lifecycle_policy_summary.deserialize_json(item))
+        out.append(capo_dlm.types.lifecycle_policy_summary._deserialize_json(item))
     return out

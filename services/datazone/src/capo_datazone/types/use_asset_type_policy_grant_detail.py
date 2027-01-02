@@ -14,14 +14,14 @@ class UseAssetTypePolicyGrantDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UseAssetTypePolicyGrantDetail) -> dict:
+def _serialize_json(value: UseAssetTypePolicyGrantDetail) -> dict:
     out: dict = {}
     if "domain_unit_id" in value:
         out["domainUnitId"] = value["domain_unit_id"]
     return out
 
 
-def deserialize_json(data: dict) -> UseAssetTypePolicyGrantDetail:
+def _deserialize_json(data: dict) -> UseAssetTypePolicyGrantDetail:
     out: UseAssetTypePolicyGrantDetail = {}  # type: ignore[typeddict-item]
     if data.get("domainUnitId") is not None:
         out["domain_unit_id"] = data["domainUnitId"]

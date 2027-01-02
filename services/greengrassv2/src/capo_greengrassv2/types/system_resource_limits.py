@@ -17,7 +17,7 @@ class SystemResourceLimits(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SystemResourceLimits) -> dict:
+def _serialize_json(value: SystemResourceLimits) -> dict:
     out: dict = {}
     out["memory"] = value.get("memory", 0)
     out["cpus"] = (
@@ -32,7 +32,7 @@ def serialize_json(value: SystemResourceLimits) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SystemResourceLimits:
+def _deserialize_json(data: dict) -> SystemResourceLimits:
     out: SystemResourceLimits = {}  # type: ignore[typeddict-item]
     if data.get("memory") is not None:
         out["memory"] = data["memory"]

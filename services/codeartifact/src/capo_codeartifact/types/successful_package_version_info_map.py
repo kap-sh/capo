@@ -13,7 +13,7 @@ SuccessfulPackageVersionInfoMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SuccessfulPackageVersionInfoMap:
+def _deserialize_json(data: dict) -> SuccessfulPackageVersionInfoMap:
     out: SuccessfulPackageVersionInfoMap = {}
     for key, value in data.items():
         if value is None:
@@ -21,7 +21,7 @@ def deserialize_json(data: dict) -> SuccessfulPackageVersionInfoMap:
         import capo_codeartifact.types.successful_package_version_info
 
         out[key] = (
-            capo_codeartifact.types.successful_package_version_info.deserialize_json(
+            capo_codeartifact.types.successful_package_version_info._deserialize_json(
                 value
             )
         )

@@ -38,7 +38,7 @@ PinVerificationAttributes: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PinVerificationAttributes) -> dict:
+def _serialize_json(value: PinVerificationAttributes) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PinVerificationAttributes: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -47,7 +47,7 @@ def serialize_json(value: PinVerificationAttributes) -> dict:
         import capo_payment_cryptography_data.types.visa_pin_verification
 
         return {
-            "VisaPin": capo_payment_cryptography_data.types.visa_pin_verification.serialize_json(
+            "VisaPin": capo_payment_cryptography_data.types.visa_pin_verification._serialize_json(
                 value["VisaPin"]
             )
         }
@@ -55,7 +55,7 @@ def serialize_json(value: PinVerificationAttributes) -> dict:
         import capo_payment_cryptography_data.types.ibm3624_pin_verification
 
         return {
-            "Ibm3624Pin": capo_payment_cryptography_data.types.ibm3624_pin_verification.serialize_json(
+            "Ibm3624Pin": capo_payment_cryptography_data.types.ibm3624_pin_verification._serialize_json(
                 value["Ibm3624Pin"]
             )
         }
@@ -63,7 +63,7 @@ def serialize_json(value: PinVerificationAttributes) -> dict:
         import capo_payment_cryptography_data.types.stored_pin_block_verification
 
         return {
-            "StoredPinBlock": capo_payment_cryptography_data.types.stored_pin_block_verification.serialize_json(
+            "StoredPinBlock": capo_payment_cryptography_data.types.stored_pin_block_verification._serialize_json(
                 value["StoredPinBlock"]
             )
         }
@@ -71,13 +71,13 @@ def serialize_json(value: PinVerificationAttributes) -> dict:
         raise SerializationError("PinVerificationAttributes: no variant present")
 
 
-def redact_sensitive(value: PinVerificationAttributes) -> dict[str, Any]:
+def _redact_sensitive(value: PinVerificationAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "VisaPin" in value:
         import capo_payment_cryptography_data.types.visa_pin_verification
 
         out["VisaPin"] = (
-            capo_payment_cryptography_data.types.visa_pin_verification.redact_sensitive(
+            capo_payment_cryptography_data.types.visa_pin_verification._redact_sensitive(
                 value["VisaPin"]
             )
         )
@@ -85,7 +85,7 @@ def redact_sensitive(value: PinVerificationAttributes) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.ibm3624_pin_verification
 
         out["Ibm3624Pin"] = (
-            capo_payment_cryptography_data.types.ibm3624_pin_verification.redact_sensitive(
+            capo_payment_cryptography_data.types.ibm3624_pin_verification._redact_sensitive(
                 value["Ibm3624Pin"]
             )
         )
@@ -93,7 +93,7 @@ def redact_sensitive(value: PinVerificationAttributes) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.stored_pin_block_verification
 
         out["StoredPinBlock"] = (
-            capo_payment_cryptography_data.types.stored_pin_block_verification.redact_sensitive(
+            capo_payment_cryptography_data.types.stored_pin_block_verification._redact_sensitive(
                 value["StoredPinBlock"]
             )
         )

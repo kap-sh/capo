@@ -114,7 +114,7 @@ class EKSAuthClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[EKSAuthClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -199,7 +199,7 @@ class EKSAuthClient:
         ) -> dict[str, Any]:
             import capo_eks_auth.types.assume_role_for_pod_identity_request
 
-            return capo_eks_auth.types.assume_role_for_pod_identity_request.redact_sensitive(
+            return capo_eks_auth.types.assume_role_for_pod_identity_request._redact_sensitive(
                 input_
             )
 
@@ -208,11 +208,11 @@ class EKSAuthClient:
         ) -> dict[str, Any]:
             import capo_eks_auth.types.assume_role_for_pod_identity_response
 
-            return capo_eks_auth.types.assume_role_for_pod_identity_response.redact_sensitive(
+            return capo_eks_auth.types.assume_role_for_pod_identity_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AssumeRoleForPodIdentity",

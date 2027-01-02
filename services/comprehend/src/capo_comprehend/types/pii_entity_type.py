@@ -44,18 +44,18 @@ PiiEntityType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PiiEntityType) -> str:
+def _serialize_aws_json_1_1(value: PiiEntityType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> PiiEntityType:
+def _deserialize_aws_json_1_1(data: str) -> PiiEntityType:
     return cast(PiiEntityType, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PiiEntityType) -> str:
+def _serialize_cbor(value: PiiEntityType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> PiiEntityType:
+def _deserialize_cbor(data: str) -> PiiEntityType:
     return cast(PiiEntityType, data)

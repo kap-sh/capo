@@ -14,7 +14,7 @@ class OutgoingTr31KeyBlock(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutgoingTr31KeyBlock) -> dict:
+def _serialize_json(value: OutgoingTr31KeyBlock) -> dict:
     out: dict = {}
     out["WrappingKeyIdentifier"] = value["wrapping_key_identifier"]
     return out

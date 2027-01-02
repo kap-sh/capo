@@ -14,7 +14,7 @@ class CostTrackingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CostTrackingConfiguration) -> dict:
+def _serialize_json(value: CostTrackingConfiguration) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     return out

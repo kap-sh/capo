@@ -25,14 +25,14 @@ class ScopeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScopeConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ScopeConfiguration) -> dict:
     out: dict = {}
     out["scopeType"] = value["scope_type"]
     if "scope_values" in value:
         import capo_config_service.types.scope_values
 
         out["scopeValues"] = (
-            capo_config_service.types.scope_values.serialize_aws_json_1_1(
+            capo_config_service.types.scope_values._serialize_aws_json_1_1(
                 value["scope_values"]
             )
         )
@@ -41,14 +41,14 @@ def serialize_aws_json_1_1(value: ScopeConfiguration) -> dict:
         import capo_config_service.types.included_regions
 
         out["includedRegions"] = (
-            capo_config_service.types.included_regions.serialize_aws_json_1_1(
+            capo_config_service.types.included_regions._serialize_aws_json_1_1(
                 value["included_regions"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ScopeConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ScopeConfiguration:
     out: ScopeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("scopeType") is not None:
         out["scope_type"] = data["scopeType"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScopeConfiguration:
         import capo_config_service.types.scope_values
 
         out["scope_values"] = (
-            capo_config_service.types.scope_values.deserialize_aws_json_1_1(
+            capo_config_service.types.scope_values._deserialize_aws_json_1_1(
                 data["scopeValues"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScopeConfiguration:
         import capo_config_service.types.included_regions
 
         out["included_regions"] = (
-            capo_config_service.types.included_regions.deserialize_aws_json_1_1(
+            capo_config_service.types.included_regions._deserialize_aws_json_1_1(
                 data["includedRegions"]
             )
         )

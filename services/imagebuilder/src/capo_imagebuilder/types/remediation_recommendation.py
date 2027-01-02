@@ -16,7 +16,7 @@ class RemediationRecommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RemediationRecommendation:
+def _deserialize_json(data: dict) -> RemediationRecommendation:
     out: RemediationRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:
         out["text"] = data["text"]

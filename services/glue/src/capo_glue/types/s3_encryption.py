@@ -19,13 +19,13 @@ class S3Encryption(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3Encryption) -> dict:
+def _serialize_aws_json_1_1(value: S3Encryption) -> dict:
     out: dict = {}
     if "s3_encryption_mode" in value:
         import capo_glue.types.s3_encryption_mode
 
         out["S3EncryptionMode"] = (
-            capo_glue.types.s3_encryption_mode.serialize_aws_json_1_1(
+            capo_glue.types.s3_encryption_mode._serialize_aws_json_1_1(
                 value["s3_encryption_mode"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_aws_json_1_1(value: S3Encryption) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3Encryption:
+def _deserialize_aws_json_1_1(data: dict) -> S3Encryption:
     out: S3Encryption = {}  # type: ignore[typeddict-item]
     if data.get("S3EncryptionMode") is not None:
         import capo_glue.types.s3_encryption_mode
 
         out["s3_encryption_mode"] = (
-            capo_glue.types.s3_encryption_mode.deserialize_aws_json_1_1(
+            capo_glue.types.s3_encryption_mode._deserialize_aws_json_1_1(
                 data["S3EncryptionMode"]
             )
         )

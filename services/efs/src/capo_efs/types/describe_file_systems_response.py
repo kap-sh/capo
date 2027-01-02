@@ -21,14 +21,14 @@ class DescribeFileSystemsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeFileSystemsResponse:
+def _deserialize_json(data: dict) -> DescribeFileSystemsResponse:
     out: DescribeFileSystemsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Marker") is not None:
         out["marker"] = data["Marker"]
     if data.get("FileSystems") is not None:
         import capo_efs.types.file_system_descriptions
 
-        out["file_systems"] = capo_efs.types.file_system_descriptions.deserialize_json(
+        out["file_systems"] = capo_efs.types.file_system_descriptions._deserialize_json(
             data["FileSystems"]
         )
     if data.get("NextMarker") is not None:

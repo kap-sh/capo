@@ -26,30 +26,30 @@ class GetSchemaVersionsDiffInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSchemaVersionsDiffInput) -> dict:
+def _serialize_aws_json_1_1(value: GetSchemaVersionsDiffInput) -> dict:
     out: dict = {}
     import capo_glue.types.schema_id
 
-    out["SchemaId"] = capo_glue.types.schema_id.serialize_aws_json_1_1(
+    out["SchemaId"] = capo_glue.types.schema_id._serialize_aws_json_1_1(
         value["schema_id"]
     )
     import capo_glue.types.schema_version_number
 
     out["FirstSchemaVersionNumber"] = (
-        capo_glue.types.schema_version_number.serialize_aws_json_1_1(
+        capo_glue.types.schema_version_number._serialize_aws_json_1_1(
             value["first_schema_version_number"]
         )
     )
     import capo_glue.types.schema_version_number
 
     out["SecondSchemaVersionNumber"] = (
-        capo_glue.types.schema_version_number.serialize_aws_json_1_1(
+        capo_glue.types.schema_version_number._serialize_aws_json_1_1(
             value["second_schema_version_number"]
         )
     )
     import capo_glue.types.schema_diff_type
 
-    out["SchemaDiffType"] = capo_glue.types.schema_diff_type.serialize_aws_json_1_1(
+    out["SchemaDiffType"] = capo_glue.types.schema_diff_type._serialize_aws_json_1_1(
         value["schema_diff_type"]
     )
     return out

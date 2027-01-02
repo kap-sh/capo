@@ -42,7 +42,7 @@ class ControlMappingSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlMappingSource) -> dict:
+def _serialize_json(value: ControlMappingSource) -> dict:
     out: dict = {}
     if "source_id" in value:
         out["sourceId"] = value["source_id"]
@@ -54,27 +54,27 @@ def serialize_json(value: ControlMappingSource) -> dict:
         import capo_auditmanager.types.source_set_up_option
 
         out["sourceSetUpOption"] = (
-            capo_auditmanager.types.source_set_up_option.serialize_json(
+            capo_auditmanager.types.source_set_up_option._serialize_json(
                 value["source_set_up_option"]
             )
         )
     if "source_type" in value:
         import capo_auditmanager.types.source_type
 
-        out["sourceType"] = capo_auditmanager.types.source_type.serialize_json(
+        out["sourceType"] = capo_auditmanager.types.source_type._serialize_json(
             value["source_type"]
         )
     if "source_keyword" in value:
         import capo_auditmanager.types.source_keyword
 
-        out["sourceKeyword"] = capo_auditmanager.types.source_keyword.serialize_json(
+        out["sourceKeyword"] = capo_auditmanager.types.source_keyword._serialize_json(
             value["source_keyword"]
         )
     if "source_frequency" in value:
         import capo_auditmanager.types.source_frequency
 
         out["sourceFrequency"] = (
-            capo_auditmanager.types.source_frequency.serialize_json(
+            capo_auditmanager.types.source_frequency._serialize_json(
                 value["source_frequency"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_json(value: ControlMappingSource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ControlMappingSource:
+def _deserialize_json(data: dict) -> ControlMappingSource:
     out: ControlMappingSource = {}  # type: ignore[typeddict-item]
     if data.get("sourceId") is not None:
         out["source_id"] = data["sourceId"]
@@ -95,27 +95,29 @@ def deserialize_json(data: dict) -> ControlMappingSource:
         import capo_auditmanager.types.source_set_up_option
 
         out["source_set_up_option"] = (
-            capo_auditmanager.types.source_set_up_option.deserialize_json(
+            capo_auditmanager.types.source_set_up_option._deserialize_json(
                 data["sourceSetUpOption"]
             )
         )
     if data.get("sourceType") is not None:
         import capo_auditmanager.types.source_type
 
-        out["source_type"] = capo_auditmanager.types.source_type.deserialize_json(
+        out["source_type"] = capo_auditmanager.types.source_type._deserialize_json(
             data["sourceType"]
         )
     if data.get("sourceKeyword") is not None:
         import capo_auditmanager.types.source_keyword
 
-        out["source_keyword"] = capo_auditmanager.types.source_keyword.deserialize_json(
-            data["sourceKeyword"]
+        out["source_keyword"] = (
+            capo_auditmanager.types.source_keyword._deserialize_json(
+                data["sourceKeyword"]
+            )
         )
     if data.get("sourceFrequency") is not None:
         import capo_auditmanager.types.source_frequency
 
         out["source_frequency"] = (
-            capo_auditmanager.types.source_frequency.deserialize_json(
+            capo_auditmanager.types.source_frequency._deserialize_json(
                 data["sourceFrequency"]
             )
         )
@@ -124,7 +126,7 @@ def deserialize_json(data: dict) -> ControlMappingSource:
     return out
 
 
-def redact_sensitive(value: ControlMappingSource) -> dict[str, Any]:
+def _redact_sensitive(value: ControlMappingSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "troubleshooting_text" in value:
         out["troubleshooting_text"] = "*** Sensitive Data Redacted ***"

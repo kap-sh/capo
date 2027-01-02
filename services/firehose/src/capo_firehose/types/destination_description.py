@@ -64,7 +64,7 @@ class DestinationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DestinationDescription:
+def _deserialize_aws_json_1_1(data: dict) -> DestinationDescription:
     out: DestinationDescription = {}  # type: ignore[typeddict-item]
     if data.get("DestinationId") is not None:
         out["destination_id"] = data["DestinationId"]
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> DestinationDescription:
         import capo_firehose.types.s3_destination_description
 
         out["s3_destination_description"] = (
-            capo_firehose.types.s3_destination_description.deserialize_aws_json_1_1(
+            capo_firehose.types.s3_destination_description._deserialize_aws_json_1_1(
                 data["S3DestinationDescription"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> DestinationDescription:
         import capo_firehose.types.extended_s3_destination_description
 
         out["extended_s3_destination_description"] = (
-            capo_firehose.types.extended_s3_destination_description.deserialize_aws_json_1_1(
+            capo_firehose.types.extended_s3_destination_description._deserialize_aws_json_1_1(
                 data["ExtendedS3DestinationDescription"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> DestinationDescription:
         import capo_firehose.types.redshift_destination_description
 
         out["redshift_destination_description"] = (
-            capo_firehose.types.redshift_destination_description.deserialize_aws_json_1_1(
+            capo_firehose.types.redshift_destination_description._deserialize_aws_json_1_1(
                 data["RedshiftDestinationDescription"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> DestinationDescription:
         import capo_firehose.types.elasticsearch_destination_description
 
         out["elasticsearch_destination_description"] = (
-            capo_firehose.types.elasticsearch_destination_description.deserialize_aws_json_1_1(
+            capo_firehose.types.elasticsearch_destination_description._deserialize_aws_json_1_1(
                 data["ElasticsearchDestinationDescription"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_1(data: dict) -> DestinationDescription:
         import capo_firehose.types.amazonopensearchservice_destination_description
 
         out["amazonopensearchservice_destination_description"] = (
-            capo_firehose.types.amazonopensearchservice_destination_description.deserialize_aws_json_1_1(
+            capo_firehose.types.amazonopensearchservice_destination_description._deserialize_aws_json_1_1(
                 data["AmazonopensearchserviceDestinationDescription"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_aws_json_1_1(data: dict) -> DestinationDescription:
         import capo_firehose.types.splunk_destination_description
 
         out["splunk_destination_description"] = (
-            capo_firehose.types.splunk_destination_description.deserialize_aws_json_1_1(
+            capo_firehose.types.splunk_destination_description._deserialize_aws_json_1_1(
                 data["SplunkDestinationDescription"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_aws_json_1_1(data: dict) -> DestinationDescription:
         import capo_firehose.types.http_endpoint_destination_description
 
         out["http_endpoint_destination_description"] = (
-            capo_firehose.types.http_endpoint_destination_description.deserialize_aws_json_1_1(
+            capo_firehose.types.http_endpoint_destination_description._deserialize_aws_json_1_1(
                 data["HttpEndpointDestinationDescription"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_aws_json_1_1(data: dict) -> DestinationDescription:
         import capo_firehose.types.snowflake_destination_description
 
         out["snowflake_destination_description"] = (
-            capo_firehose.types.snowflake_destination_description.deserialize_aws_json_1_1(
+            capo_firehose.types.snowflake_destination_description._deserialize_aws_json_1_1(
                 data["SnowflakeDestinationDescription"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_1(data: dict) -> DestinationDescription:
         import capo_firehose.types.amazon_open_search_serverless_destination_description
 
         out["amazon_open_search_serverless_destination_description"] = (
-            capo_firehose.types.amazon_open_search_serverless_destination_description.deserialize_aws_json_1_1(
+            capo_firehose.types.amazon_open_search_serverless_destination_description._deserialize_aws_json_1_1(
                 data["AmazonOpenSearchServerlessDestinationDescription"]
             )
         )
@@ -146,20 +146,20 @@ def deserialize_aws_json_1_1(data: dict) -> DestinationDescription:
         import capo_firehose.types.iceberg_destination_description
 
         out["iceberg_destination_description"] = (
-            capo_firehose.types.iceberg_destination_description.deserialize_aws_json_1_1(
+            capo_firehose.types.iceberg_destination_description._deserialize_aws_json_1_1(
                 data["IcebergDestinationDescription"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DestinationDescription) -> dict[str, Any]:
+def _redact_sensitive(value: DestinationDescription) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "redshift_destination_description" in value:
         import capo_firehose.types.redshift_destination_description
 
         out["redshift_destination_description"] = (
-            capo_firehose.types.redshift_destination_description.redact_sensitive(
+            capo_firehose.types.redshift_destination_description._redact_sensitive(
                 value["redshift_destination_description"]
             )
         )
@@ -167,7 +167,7 @@ def redact_sensitive(value: DestinationDescription) -> dict[str, Any]:
         import capo_firehose.types.http_endpoint_destination_description
 
         out["http_endpoint_destination_description"] = (
-            capo_firehose.types.http_endpoint_destination_description.redact_sensitive(
+            capo_firehose.types.http_endpoint_destination_description._redact_sensitive(
                 value["http_endpoint_destination_description"]
             )
         )
@@ -175,7 +175,7 @@ def redact_sensitive(value: DestinationDescription) -> dict[str, Any]:
         import capo_firehose.types.snowflake_destination_description
 
         out["snowflake_destination_description"] = (
-            capo_firehose.types.snowflake_destination_description.redact_sensitive(
+            capo_firehose.types.snowflake_destination_description._redact_sensitive(
                 value["snowflake_destination_description"]
             )
         )

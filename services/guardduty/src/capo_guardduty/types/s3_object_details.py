@@ -11,12 +11,12 @@ S3ObjectDetails: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> S3ObjectDetails:
+def _deserialize_json(data: list) -> S3ObjectDetails:
     import capo_guardduty.types.s3_object_detail
 
     out: S3ObjectDetails = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.s3_object_detail.deserialize_json(item))
+        out.append(capo_guardduty.types.s3_object_detail._deserialize_json(item))
     return out

@@ -70,7 +70,7 @@ class BaselineResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetBaseline")
         )
         input_: capo_controltower.types.get_baseline_input.GetBaselineInput = {
@@ -122,7 +122,7 @@ class BaselineResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListBaselines")
         )
         input_: capo_controltower.types.list_baselines_input.ListBaselinesInput = {}
@@ -179,7 +179,7 @@ class AsyncBaselineResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetBaseline")
         )
         input_: capo_controltower.types.get_baseline_input.GetBaselineInput = {
@@ -232,7 +232,7 @@ class AsyncBaselineResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListBaselines")
         )
         input_: capo_controltower.types.list_baselines_input.ListBaselinesInput = {}

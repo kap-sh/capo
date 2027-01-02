@@ -25,13 +25,13 @@ class Diagnostics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Diagnostics:
+def _deserialize_aws_json_1_1(data: dict) -> Diagnostics:
     out: Diagnostics = {}  # type: ignore[typeddict-item]
     if data.get("errorCode") is not None:
         import capo_codedeploy.types.lifecycle_error_code
 
         out["error_code"] = (
-            capo_codedeploy.types.lifecycle_error_code.deserialize_aws_json_1_1(
+            capo_codedeploy.types.lifecycle_error_code._deserialize_aws_json_1_1(
                 data["errorCode"]
             )
         )
@@ -45,13 +45,15 @@ def deserialize_aws_json_1_1(data: dict) -> Diagnostics:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Diagnostics:
+def _deserialize_cbor(data: dict) -> Diagnostics:
     out: Diagnostics = {}  # type: ignore[typeddict-item]
     if data.get("errorCode") is not None:
         import capo_codedeploy.types.lifecycle_error_code
 
-        out["error_code"] = capo_codedeploy.types.lifecycle_error_code.deserialize_cbor(
-            data["errorCode"]
+        out["error_code"] = (
+            capo_codedeploy.types.lifecycle_error_code._deserialize_cbor(
+                data["errorCode"]
+            )
         )
     if data.get("scriptName") is not None:
         out["script_name"] = data["scriptName"]

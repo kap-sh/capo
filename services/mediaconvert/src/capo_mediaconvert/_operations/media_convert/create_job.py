@@ -44,31 +44,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_mediaconvert.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_mediaconvert.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_mediaconvert.errors.conflict_exception.ConflictException.from_json(
+            raise capo_mediaconvert.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "ForbiddenException":
-            raise capo_mediaconvert.errors.forbidden_exception.ForbiddenException.from_json(
+            raise capo_mediaconvert.errors.forbidden_exception.ForbiddenException._from_json(
                 data, message, response=response
             )
         case "InternalServerErrorException":
-            raise capo_mediaconvert.errors.internal_server_error_exception.InternalServerErrorException.from_json(
+            raise capo_mediaconvert.errors.internal_server_error_exception.InternalServerErrorException._from_json(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_mediaconvert.errors.not_found_exception.NotFoundException.from_json(
+            raise capo_mediaconvert.errors.not_found_exception.NotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_mediaconvert.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_json(
+            raise capo_mediaconvert.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_mediaconvert.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_mediaconvert.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case _:
@@ -79,7 +79,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_mediaconvert.types.create_job_response.CreateJobResponse:
     out: capo_mediaconvert.types.create_job_response.CreateJobResponse = (
-        capo_mediaconvert.types.create_job_response.deserialize_json(
+        capo_mediaconvert.types.create_job_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -90,7 +90,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mediaconvert.types.create_job_response.CreateJobResponse:
     out: capo_mediaconvert.types.create_job_response.CreateJobResponse = (
-        capo_mediaconvert.types.create_job_response.deserialize_json(
+        capo_mediaconvert.types.create_job_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -141,7 +141,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_mediaconvert.types.create_job_request.serialize_json(input_),
+        capo_mediaconvert.types.create_job_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

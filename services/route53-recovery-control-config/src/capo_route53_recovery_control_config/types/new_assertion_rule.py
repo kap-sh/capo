@@ -36,13 +36,13 @@ class NewAssertionRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NewAssertionRule) -> dict:
+def _serialize_json(value: NewAssertionRule) -> dict:
     out: dict = {}
     if "asserted_controls" in value:
         import capo_route53_recovery_control_config.types.__list_of__string_min1_max256_pattern_a_za_z09
 
         out["AssertedControls"] = (
-            capo_route53_recovery_control_config.types.__list_of__string_min1_max256_pattern_a_za_z09.serialize_json(
+            capo_route53_recovery_control_config.types.__list_of__string_min1_max256_pattern_a_za_z09._serialize_json(
                 value["asserted_controls"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(value: NewAssertionRule) -> dict:
         import capo_route53_recovery_control_config.types.rule_config
 
         out["RuleConfig"] = (
-            capo_route53_recovery_control_config.types.rule_config.serialize_json(
+            capo_route53_recovery_control_config.types.rule_config._serialize_json(
                 value["rule_config"]
             )
         )

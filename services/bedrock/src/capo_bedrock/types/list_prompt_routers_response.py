@@ -19,13 +19,13 @@ class ListPromptRoutersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPromptRoutersResponse:
+def _deserialize_json(data: dict) -> ListPromptRoutersResponse:
     out: ListPromptRoutersResponse = {}  # type: ignore[typeddict-item]
     if data.get("promptRouterSummaries") is not None:
         import capo_bedrock.types.prompt_router_summaries
 
         out["prompt_router_summaries"] = (
-            capo_bedrock.types.prompt_router_summaries.deserialize_json(
+            capo_bedrock.types.prompt_router_summaries._deserialize_json(
                 data["promptRouterSummaries"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListPromptRoutersResponse:
     return out
 
 
-def redact_sensitive(value: ListPromptRoutersResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListPromptRoutersResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "prompt_router_summaries" in value:
         import capo_bedrock.types.prompt_router_summaries
 
         out["prompt_router_summaries"] = (
-            capo_bedrock.types.prompt_router_summaries.redact_sensitive(
+            capo_bedrock.types.prompt_router_summaries._redact_sensitive(
                 value["prompt_router_summaries"]
             )
         )

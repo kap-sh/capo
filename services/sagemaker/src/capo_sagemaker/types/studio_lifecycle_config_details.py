@@ -31,7 +31,7 @@ class StudioLifecycleConfigDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StudioLifecycleConfigDetails:
+def _deserialize_aws_json_1_1(data: dict) -> StudioLifecycleConfigDetails:
     out: StudioLifecycleConfigDetails = {}  # type: ignore[typeddict-item]
     if data.get("StudioLifecycleConfigArn") is not None:
         out["studio_lifecycle_config_arn"] = data["StudioLifecycleConfigArn"]
@@ -40,14 +40,14 @@ def deserialize_aws_json_1_1(data: dict) -> StudioLifecycleConfigDetails:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> StudioLifecycleConfigDetails:
         import capo_sagemaker.types.studio_lifecycle_config_app_type
 
         out["studio_lifecycle_config_app_type"] = (
-            capo_sagemaker.types.studio_lifecycle_config_app_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.studio_lifecycle_config_app_type._deserialize_aws_json_1_1(
                 data["StudioLifecycleConfigAppType"]
             )
         )

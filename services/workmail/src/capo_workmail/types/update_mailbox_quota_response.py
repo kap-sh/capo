@@ -8,6 +8,6 @@ class UpdateMailboxQuotaResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateMailboxQuotaResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateMailboxQuotaResponse:
     out: UpdateMailboxQuotaResponse = {}  # type: ignore[typeddict-item]
     return out

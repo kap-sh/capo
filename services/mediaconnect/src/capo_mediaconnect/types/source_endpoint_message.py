@@ -11,7 +11,7 @@ class SourceEndpointMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SourceEndpointMessage:
+def _deserialize_json(data: dict) -> SourceEndpointMessage:
     out: SourceEndpointMessage = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         out["code"] = data["code"]

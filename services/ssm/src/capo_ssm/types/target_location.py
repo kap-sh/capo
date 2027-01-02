@@ -49,18 +49,20 @@ class TargetLocation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetLocation) -> dict:
+def _serialize_aws_json_1_1(value: TargetLocation) -> dict:
     out: dict = {}
     if "accounts" in value:
         import capo_ssm.types.accounts
 
-        out["Accounts"] = capo_ssm.types.accounts.serialize_aws_json_1_1(
+        out["Accounts"] = capo_ssm.types.accounts._serialize_aws_json_1_1(
             value["accounts"]
         )
     if "regions" in value:
         import capo_ssm.types.regions
 
-        out["Regions"] = capo_ssm.types.regions.serialize_aws_json_1_1(value["regions"])
+        out["Regions"] = capo_ssm.types.regions._serialize_aws_json_1_1(
+            value["regions"]
+        )
     if "target_location_max_concurrency" in value:
         out["TargetLocationMaxConcurrency"] = value["target_location_max_concurrency"]
     if "target_location_max_errors" in value:
@@ -71,7 +73,7 @@ def serialize_aws_json_1_1(value: TargetLocation) -> dict:
         import capo_ssm.types.alarm_configuration
 
         out["TargetLocationAlarmConfiguration"] = (
-            capo_ssm.types.alarm_configuration.serialize_aws_json_1_1(
+            capo_ssm.types.alarm_configuration._serialize_aws_json_1_1(
                 value["target_location_alarm_configuration"]
             )
         )
@@ -81,13 +83,15 @@ def serialize_aws_json_1_1(value: TargetLocation) -> dict:
     if "exclude_accounts" in value:
         import capo_ssm.types.exclude_accounts
 
-        out["ExcludeAccounts"] = capo_ssm.types.exclude_accounts.serialize_aws_json_1_1(
-            value["exclude_accounts"]
+        out["ExcludeAccounts"] = (
+            capo_ssm.types.exclude_accounts._serialize_aws_json_1_1(
+                value["exclude_accounts"]
+            )
         )
     if "targets" in value:
         import capo_ssm.types.automation_targets
 
-        out["Targets"] = capo_ssm.types.automation_targets.serialize_aws_json_1_1(
+        out["Targets"] = capo_ssm.types.automation_targets._serialize_aws_json_1_1(
             value["targets"]
         )
     if "targets_max_concurrency" in value:
@@ -97,18 +101,18 @@ def serialize_aws_json_1_1(value: TargetLocation) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TargetLocation:
+def _deserialize_aws_json_1_1(data: dict) -> TargetLocation:
     out: TargetLocation = {}  # type: ignore[typeddict-item]
     if data.get("Accounts") is not None:
         import capo_ssm.types.accounts
 
-        out["accounts"] = capo_ssm.types.accounts.deserialize_aws_json_1_1(
+        out["accounts"] = capo_ssm.types.accounts._deserialize_aws_json_1_1(
             data["Accounts"]
         )
     if data.get("Regions") is not None:
         import capo_ssm.types.regions
 
-        out["regions"] = capo_ssm.types.regions.deserialize_aws_json_1_1(
+        out["regions"] = capo_ssm.types.regions._deserialize_aws_json_1_1(
             data["Regions"]
         )
     if data.get("TargetLocationMaxConcurrency") is not None:
@@ -121,7 +125,7 @@ def deserialize_aws_json_1_1(data: dict) -> TargetLocation:
         import capo_ssm.types.alarm_configuration
 
         out["target_location_alarm_configuration"] = (
-            capo_ssm.types.alarm_configuration.deserialize_aws_json_1_1(
+            capo_ssm.types.alarm_configuration._deserialize_aws_json_1_1(
                 data["TargetLocationAlarmConfiguration"]
             )
         )
@@ -133,14 +137,14 @@ def deserialize_aws_json_1_1(data: dict) -> TargetLocation:
         import capo_ssm.types.exclude_accounts
 
         out["exclude_accounts"] = (
-            capo_ssm.types.exclude_accounts.deserialize_aws_json_1_1(
+            capo_ssm.types.exclude_accounts._deserialize_aws_json_1_1(
                 data["ExcludeAccounts"]
             )
         )
     if data.get("Targets") is not None:
         import capo_ssm.types.automation_targets
 
-        out["targets"] = capo_ssm.types.automation_targets.deserialize_aws_json_1_1(
+        out["targets"] = capo_ssm.types.automation_targets._deserialize_aws_json_1_1(
             data["Targets"]
         )
     if data.get("TargetsMaxConcurrency") is not None:

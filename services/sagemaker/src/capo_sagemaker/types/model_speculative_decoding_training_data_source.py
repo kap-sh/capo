@@ -19,7 +19,7 @@ class ModelSpeculativeDecodingTrainingDataSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelSpeculativeDecodingTrainingDataSource) -> dict:
+def _serialize_aws_json_1_1(value: ModelSpeculativeDecodingTrainingDataSource) -> dict:
     out: dict = {}
     if "s3_uri" in value:
         out["S3Uri"] = value["s3_uri"]
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(value: ModelSpeculativeDecodingTrainingDataSource) ->
         import capo_sagemaker.types.model_speculative_decoding_s3_data_type
 
         out["S3DataType"] = (
-            capo_sagemaker.types.model_speculative_decoding_s3_data_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_speculative_decoding_s3_data_type._serialize_aws_json_1_1(
                 value["s3_data_type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ModelSpeculativeDecodingTrainingDataSource:
+def _deserialize_aws_json_1_1(data: dict) -> ModelSpeculativeDecodingTrainingDataSource:
     out: ModelSpeculativeDecodingTrainingDataSource = {}  # type: ignore[typeddict-item]
     if data.get("S3Uri") is not None:
         out["s3_uri"] = data["S3Uri"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelSpeculativeDecodingTrainingData
         import capo_sagemaker.types.model_speculative_decoding_s3_data_type
 
         out["s3_data_type"] = (
-            capo_sagemaker.types.model_speculative_decoding_s3_data_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_speculative_decoding_s3_data_type._deserialize_aws_json_1_1(
                 data["S3DataType"]
             )
         )

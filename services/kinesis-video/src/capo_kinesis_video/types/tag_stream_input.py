@@ -20,7 +20,7 @@ class TagStreamInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagStreamInput) -> dict:
+def _serialize_json(value: TagStreamInput) -> dict:
     out: dict = {}
     if "stream_arn" in value:
         out["StreamARN"] = value["stream_arn"]
@@ -28,5 +28,5 @@ def serialize_json(value: TagStreamInput) -> dict:
         out["StreamName"] = value["stream_name"]
     import capo_kinesis_video.types.resource_tags
 
-    out["Tags"] = capo_kinesis_video.types.resource_tags.serialize_json(value["tags"])
+    out["Tags"] = capo_kinesis_video.types.resource_tags._serialize_json(value["tags"])
     return out

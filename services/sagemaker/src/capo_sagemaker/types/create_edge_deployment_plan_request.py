@@ -29,7 +29,7 @@ class CreateEdgeDeploymentPlanRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateEdgeDeploymentPlanRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateEdgeDeploymentPlanRequest) -> dict:
     out: dict = {}
     if "edge_deployment_plan_name" in value:
         out["EdgeDeploymentPlanName"] = value["edge_deployment_plan_name"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: CreateEdgeDeploymentPlanRequest) -> dict:
         import capo_sagemaker.types.edge_deployment_model_configs
 
         out["ModelConfigs"] = (
-            capo_sagemaker.types.edge_deployment_model_configs.serialize_aws_json_1_1(
+            capo_sagemaker.types.edge_deployment_model_configs._serialize_aws_json_1_1(
                 value["model_configs"]
             )
         )
@@ -46,13 +46,13 @@ def serialize_aws_json_1_1(value: CreateEdgeDeploymentPlanRequest) -> dict:
     if "stages" in value:
         import capo_sagemaker.types.deployment_stages
 
-        out["Stages"] = capo_sagemaker.types.deployment_stages.serialize_aws_json_1_1(
+        out["Stages"] = capo_sagemaker.types.deployment_stages._serialize_aws_json_1_1(
             value["stages"]
         )
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

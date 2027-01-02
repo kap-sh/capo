@@ -38,7 +38,7 @@ class ListConfigurationHistoryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListConfigurationHistoryRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListConfigurationHistoryRequest) -> dict:
     out: dict = {}
     if "resource_group_name" in value:
         out["ResourceGroupName"] = value["resource_group_name"]
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: ListConfigurationHistoryRequest) -> dict:
         import capo_application_insights.types.start_time
 
         out["StartTime"] = (
-            capo_application_insights.types.start_time.serialize_aws_json_1_1(
+            capo_application_insights.types.start_time._serialize_aws_json_1_1(
                 value["start_time"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: ListConfigurationHistoryRequest) -> dict:
         import capo_application_insights.types.end_time
 
         out["EndTime"] = (
-            capo_application_insights.types.end_time.serialize_aws_json_1_1(
+            capo_application_insights.types.end_time._serialize_aws_json_1_1(
                 value["end_time"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: ListConfigurationHistoryRequest) -> dict:
         import capo_application_insights.types.configuration_event_status
 
         out["EventStatus"] = (
-            capo_application_insights.types.configuration_event_status.serialize_aws_json_1_1(
+            capo_application_insights.types.configuration_event_status._serialize_aws_json_1_1(
                 value["event_status"]
             )
         )
@@ -76,27 +76,27 @@ def serialize_aws_json_1_1(value: ListConfigurationHistoryRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListConfigurationHistoryRequest) -> dict:
+def _serialize_cbor(value: ListConfigurationHistoryRequest) -> dict:
     out: dict = {}
     if "resource_group_name" in value:
         out["ResourceGroupName"] = value["resource_group_name"]
     if "start_time" in value:
         import capo_application_insights.types.start_time
 
-        out["StartTime"] = capo_application_insights.types.start_time.serialize_cbor(
+        out["StartTime"] = capo_application_insights.types.start_time._serialize_cbor(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_application_insights.types.end_time
 
-        out["EndTime"] = capo_application_insights.types.end_time.serialize_cbor(
+        out["EndTime"] = capo_application_insights.types.end_time._serialize_cbor(
             value["end_time"]
         )
     if "event_status" in value:
         import capo_application_insights.types.configuration_event_status
 
         out["EventStatus"] = (
-            capo_application_insights.types.configuration_event_status.serialize_cbor(
+            capo_application_insights.types.configuration_event_status._serialize_cbor(
                 value["event_status"]
             )
         )

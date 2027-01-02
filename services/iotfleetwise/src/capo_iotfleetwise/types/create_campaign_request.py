@@ -77,7 +77,7 @@ class CreateCampaignRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateCampaignRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateCampaignRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -87,13 +87,13 @@ def serialize_aws_json_1_0(value: CreateCampaignRequest) -> dict:
     if "start_time" in value:
         import capo_iotfleetwise.types.timestamp
 
-        out["startTime"] = capo_iotfleetwise.types.timestamp.serialize_aws_json_1_0(
+        out["startTime"] = capo_iotfleetwise.types.timestamp._serialize_aws_json_1_0(
             value["start_time"]
         )
     if "expiry_time" in value:
         import capo_iotfleetwise.types.timestamp
 
-        out["expiryTime"] = capo_iotfleetwise.types.timestamp.serialize_aws_json_1_0(
+        out["expiryTime"] = capo_iotfleetwise.types.timestamp._serialize_aws_json_1_0(
             value["expiry_time"]
         )
     if "post_trigger_collection_duration" in value:
@@ -102,7 +102,7 @@ def serialize_aws_json_1_0(value: CreateCampaignRequest) -> dict:
         import capo_iotfleetwise.types.diagnostics_mode
 
         out["diagnosticsMode"] = (
-            capo_iotfleetwise.types.diagnostics_mode.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.diagnostics_mode._serialize_aws_json_1_0(
                 value["diagnostics_mode"]
             )
         )
@@ -110,15 +110,17 @@ def serialize_aws_json_1_0(value: CreateCampaignRequest) -> dict:
         import capo_iotfleetwise.types.spooling_mode
 
         out["spoolingMode"] = (
-            capo_iotfleetwise.types.spooling_mode.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.spooling_mode._serialize_aws_json_1_0(
                 value["spooling_mode"]
             )
         )
     if "compression" in value:
         import capo_iotfleetwise.types.compression
 
-        out["compression"] = capo_iotfleetwise.types.compression.serialize_aws_json_1_0(
-            value["compression"]
+        out["compression"] = (
+            capo_iotfleetwise.types.compression._serialize_aws_json_1_0(
+                value["compression"]
+            )
         )
     if "priority" in value:
         out["priority"] = value["priority"]
@@ -126,14 +128,14 @@ def serialize_aws_json_1_0(value: CreateCampaignRequest) -> dict:
         import capo_iotfleetwise.types.signal_information_list
 
         out["signalsToCollect"] = (
-            capo_iotfleetwise.types.signal_information_list.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.signal_information_list._serialize_aws_json_1_0(
                 value["signals_to_collect"]
             )
         )
     import capo_iotfleetwise.types.collection_scheme
 
     out["collectionScheme"] = (
-        capo_iotfleetwise.types.collection_scheme.serialize_aws_json_1_0(
+        capo_iotfleetwise.types.collection_scheme._serialize_aws_json_1_0(
             value["collection_scheme"]
         )
     )
@@ -141,21 +143,21 @@ def serialize_aws_json_1_0(value: CreateCampaignRequest) -> dict:
         import capo_iotfleetwise.types.data_extra_dimension_node_path_list
 
         out["dataExtraDimensions"] = (
-            capo_iotfleetwise.types.data_extra_dimension_node_path_list.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.data_extra_dimension_node_path_list._serialize_aws_json_1_0(
                 value["data_extra_dimensions"]
             )
         )
     if "tags" in value:
         import capo_iotfleetwise.types.tag_list
 
-        out["tags"] = capo_iotfleetwise.types.tag_list.serialize_aws_json_1_0(
+        out["tags"] = capo_iotfleetwise.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     if "data_destination_configs" in value:
         import capo_iotfleetwise.types.data_destination_configs
 
         out["dataDestinationConfigs"] = (
-            capo_iotfleetwise.types.data_destination_configs.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.data_destination_configs._serialize_aws_json_1_0(
                 value["data_destination_configs"]
             )
         )
@@ -163,7 +165,7 @@ def serialize_aws_json_1_0(value: CreateCampaignRequest) -> dict:
         import capo_iotfleetwise.types.data_partitions
 
         out["dataPartitions"] = (
-            capo_iotfleetwise.types.data_partitions.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.data_partitions._serialize_aws_json_1_0(
                 value["data_partitions"]
             )
         )
@@ -171,14 +173,14 @@ def serialize_aws_json_1_0(value: CreateCampaignRequest) -> dict:
         import capo_iotfleetwise.types.signal_fetch_information_list
 
         out["signalsToFetch"] = (
-            capo_iotfleetwise.types.signal_fetch_information_list.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.signal_fetch_information_list._serialize_aws_json_1_0(
                 value["signals_to_fetch"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateCampaignRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateCampaignRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "signals_to_collect" in value:
         out["signals_to_collect"] = "*** Sensitive Data Redacted ***"
@@ -186,7 +188,7 @@ def redact_sensitive(value: CreateCampaignRequest) -> dict[str, Any]:
         import capo_iotfleetwise.types.collection_scheme
 
         out["collection_scheme"] = (
-            capo_iotfleetwise.types.collection_scheme.redact_sensitive(
+            capo_iotfleetwise.types.collection_scheme._redact_sensitive(
                 value["collection_scheme"]
             )
         )
@@ -196,7 +198,7 @@ def redact_sensitive(value: CreateCampaignRequest) -> dict[str, Any]:
         import capo_iotfleetwise.types.data_partitions
 
         out["data_partitions"] = (
-            capo_iotfleetwise.types.data_partitions.redact_sensitive(
+            capo_iotfleetwise.types.data_partitions._redact_sensitive(
                 value["data_partitions"]
             )
         )

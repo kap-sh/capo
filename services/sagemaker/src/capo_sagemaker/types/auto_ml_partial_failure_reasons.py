@@ -11,7 +11,7 @@ AutoMLPartialFailureReasons: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AutoMLPartialFailureReasons:
+def _deserialize_aws_json_1_1(data: list) -> AutoMLPartialFailureReasons:
     import capo_sagemaker.types.auto_ml_partial_failure_reason
 
     out: AutoMLPartialFailureReasons = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> AutoMLPartialFailureReasons:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.auto_ml_partial_failure_reason.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_partial_failure_reason._deserialize_aws_json_1_1(
                 item
             )
         )

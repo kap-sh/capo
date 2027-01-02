@@ -17,7 +17,7 @@ class SortCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SortCriteria) -> dict:
+def _serialize_json(value: SortCriteria) -> dict:
     out: dict = {}
     out["field"] = value["field"]
     out["sortOrder"] = value["sort_order"]

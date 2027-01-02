@@ -42,7 +42,7 @@ class CreateFlowDefinitionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateFlowDefinitionRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateFlowDefinitionRequest) -> dict:
     out: dict = {}
     if "flow_definition_name" in value:
         out["FlowDefinitionName"] = value["flow_definition_name"]
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: CreateFlowDefinitionRequest) -> dict:
         import capo_sagemaker.types.human_loop_request_source
 
         out["HumanLoopRequestSource"] = (
-            capo_sagemaker.types.human_loop_request_source.serialize_aws_json_1_1(
+            capo_sagemaker.types.human_loop_request_source._serialize_aws_json_1_1(
                 value["human_loop_request_source"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: CreateFlowDefinitionRequest) -> dict:
         import capo_sagemaker.types.human_loop_activation_config
 
         out["HumanLoopActivationConfig"] = (
-            capo_sagemaker.types.human_loop_activation_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.human_loop_activation_config._serialize_aws_json_1_1(
                 value["human_loop_activation_config"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_aws_json_1_1(value: CreateFlowDefinitionRequest) -> dict:
         import capo_sagemaker.types.human_loop_config
 
         out["HumanLoopConfig"] = (
-            capo_sagemaker.types.human_loop_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.human_loop_config._serialize_aws_json_1_1(
                 value["human_loop_config"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_aws_json_1_1(value: CreateFlowDefinitionRequest) -> dict:
         import capo_sagemaker.types.flow_definition_output_config
 
         out["OutputConfig"] = (
-            capo_sagemaker.types.flow_definition_output_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.flow_definition_output_config._serialize_aws_json_1_1(
                 value["output_config"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_aws_json_1_1(value: CreateFlowDefinitionRequest) -> dict:
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

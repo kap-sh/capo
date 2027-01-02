@@ -14,12 +14,12 @@ class GetParticipantResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetParticipantResponse:
+def _deserialize_json(data: dict) -> GetParticipantResponse:
     out: GetParticipantResponse = {}  # type: ignore[typeddict-item]
     if data.get("participant") is not None:
         import capo_ivs_realtime.types.participant
 
-        out["participant"] = capo_ivs_realtime.types.participant.deserialize_json(
+        out["participant"] = capo_ivs_realtime.types.participant._deserialize_json(
             data["participant"]
         )
     return out

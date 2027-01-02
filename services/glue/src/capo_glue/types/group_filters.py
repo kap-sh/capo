@@ -20,25 +20,25 @@ class GroupFilters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GroupFilters) -> dict:
+def _serialize_aws_json_1_1(value: GroupFilters) -> dict:
     out: dict = {}
     out["GroupName"] = value["group_name"]
     import capo_glue.types.filter_expressions
 
-    out["Filters"] = capo_glue.types.filter_expressions.serialize_aws_json_1_1(
+    out["Filters"] = capo_glue.types.filter_expressions._serialize_aws_json_1_1(
         value["filters"]
     )
     import capo_glue.types.filter_logical_operator
 
     out["LogicalOperator"] = (
-        capo_glue.types.filter_logical_operator.serialize_aws_json_1_1(
+        capo_glue.types.filter_logical_operator._serialize_aws_json_1_1(
             value["logical_operator"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GroupFilters:
+def _deserialize_aws_json_1_1(data: dict) -> GroupFilters:
     out: GroupFilters = {}  # type: ignore[typeddict-item]
     if data.get("GroupName") is not None:
         out["group_name"] = data["GroupName"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> GroupFilters:
     if data.get("Filters") is not None:
         import capo_glue.types.filter_expressions
 
-        out["filters"] = capo_glue.types.filter_expressions.deserialize_aws_json_1_1(
+        out["filters"] = capo_glue.types.filter_expressions._deserialize_aws_json_1_1(
             data["Filters"]
         )
     else:
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> GroupFilters:
         import capo_glue.types.filter_logical_operator
 
         out["logical_operator"] = (
-            capo_glue.types.filter_logical_operator.deserialize_aws_json_1_1(
+            capo_glue.types.filter_logical_operator._deserialize_aws_json_1_1(
                 data["LogicalOperator"]
             )
         )

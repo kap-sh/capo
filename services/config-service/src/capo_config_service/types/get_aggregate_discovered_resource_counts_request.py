@@ -30,14 +30,14 @@ class GetAggregateDiscoveredResourceCountsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAggregateDiscoveredResourceCountsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetAggregateDiscoveredResourceCountsRequest) -> dict:
     out: dict = {}
     out["ConfigurationAggregatorName"] = value["configuration_aggregator_name"]
     if "filters" in value:
         import capo_config_service.types.resource_count_filters
 
         out["Filters"] = (
-            capo_config_service.types.resource_count_filters.serialize_aws_json_1_1(
+            capo_config_service.types.resource_count_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: GetAggregateDiscoveredResourceCountsRequest) -
         import capo_config_service.types.resource_count_group_key
 
         out["GroupByKey"] = (
-            capo_config_service.types.resource_count_group_key.serialize_aws_json_1_1(
+            capo_config_service.types.resource_count_group_key._serialize_aws_json_1_1(
                 value["group_by_key"]
             )
         )

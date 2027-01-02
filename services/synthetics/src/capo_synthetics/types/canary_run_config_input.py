@@ -34,7 +34,7 @@ class CanaryRunConfigInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CanaryRunConfigInput) -> dict:
+def _serialize_json(value: CanaryRunConfigInput) -> dict:
     out: dict = {}
     if "timeout_in_seconds" in value:
         out["TimeoutInSeconds"] = value["timeout_in_seconds"]
@@ -46,7 +46,7 @@ def serialize_json(value: CanaryRunConfigInput) -> dict:
         import capo_synthetics.types.environment_variables_map
 
         out["EnvironmentVariables"] = (
-            capo_synthetics.types.environment_variables_map.serialize_json(
+            capo_synthetics.types.environment_variables_map._serialize_json(
                 value["environment_variables"]
             )
         )

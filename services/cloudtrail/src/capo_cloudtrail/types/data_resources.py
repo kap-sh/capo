@@ -9,21 +9,21 @@ DataResources: TypeAlias = list["capo_cloudtrail.types.data_resource.DataResourc
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataResources) -> list:
+def _serialize_aws_json_1_1(value: DataResources) -> list:
     import capo_cloudtrail.types.data_resource
 
     out: list = []
     for item in value:
-        out.append(capo_cloudtrail.types.data_resource.serialize_aws_json_1_1(item))
+        out.append(capo_cloudtrail.types.data_resource._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> DataResources:
+def _deserialize_aws_json_1_1(data: list) -> DataResources:
     import capo_cloudtrail.types.data_resource
 
     out: DataResources = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudtrail.types.data_resource.deserialize_aws_json_1_1(item))
+        out.append(capo_cloudtrail.types.data_resource._deserialize_aws_json_1_1(item))
     return out

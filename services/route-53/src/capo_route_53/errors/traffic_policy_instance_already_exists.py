@@ -18,7 +18,7 @@ class TrafficPolicyInstanceAlreadyExists_(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> TrafficPolicyInstanceAlreadyExists_:
+def _deserialize_xml(el: Element) -> TrafficPolicyInstanceAlreadyExists_:
     out: TrafficPolicyInstanceAlreadyExists_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("message")
     if child_message is not None:
@@ -49,7 +49,7 @@ class TrafficPolicyInstanceAlreadyExists(ServiceError):
         self.data = data
 
     @classmethod
-    def from_xml(
+    def _from_xml(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "TrafficPolicyInstanceAlreadyExists":
-        return cls(deserialize_xml(el), message, response=response)
+        return cls(_deserialize_xml(el), message, response=response)

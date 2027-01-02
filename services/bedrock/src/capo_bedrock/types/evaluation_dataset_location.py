@@ -21,7 +21,7 @@ EvaluationDatasetLocation: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationDatasetLocation) -> dict:
+def _serialize_json(value: EvaluationDatasetLocation) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EvaluationDatasetLocation: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: EvaluationDatasetLocation) -> dict:
         raise SerializationError("EvaluationDatasetLocation: no variant present")
 
 
-def deserialize_json(data: dict) -> EvaluationDatasetLocation:
+def _deserialize_json(data: dict) -> EvaluationDatasetLocation:
     if data.get("s3Uri") is not None:
         return {"s3Uri": data["s3Uri"]}
     else:

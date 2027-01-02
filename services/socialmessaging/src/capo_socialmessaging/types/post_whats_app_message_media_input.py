@@ -24,27 +24,27 @@ class PostWhatsAppMessageMediaInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PostWhatsAppMessageMediaInput) -> dict:
+def _serialize_json(value: PostWhatsAppMessageMediaInput) -> dict:
     out: dict = {}
     out["originationPhoneNumberId"] = value["origination_phone_number_id"]
     if "source_s3_presigned_url" in value:
         import capo_socialmessaging.types.s3_presigned_url
 
         out["sourceS3PresignedUrl"] = (
-            capo_socialmessaging.types.s3_presigned_url.serialize_json(
+            capo_socialmessaging.types.s3_presigned_url._serialize_json(
                 value["source_s3_presigned_url"]
             )
         )
     if "source_s3_file" in value:
         import capo_socialmessaging.types.s3_file
 
-        out["sourceS3File"] = capo_socialmessaging.types.s3_file.serialize_json(
+        out["sourceS3File"] = capo_socialmessaging.types.s3_file._serialize_json(
             value["source_s3_file"]
         )
     return out
 
 
-def redact_sensitive(value: PostWhatsAppMessageMediaInput) -> dict[str, Any]:
+def _redact_sensitive(value: PostWhatsAppMessageMediaInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source_s3_presigned_url" in value:
         out["source_s3_presigned_url"] = "*** Sensitive Data Redacted ***"

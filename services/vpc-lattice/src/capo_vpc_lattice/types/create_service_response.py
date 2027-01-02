@@ -49,7 +49,7 @@ class CreateServiceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateServiceResponse:
+def _deserialize_json(data: dict) -> CreateServiceResponse:
     out: CreateServiceResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> CreateServiceResponse:
     if data.get("dnsEntry") is not None:
         import capo_vpc_lattice.types.dns_entry
 
-        out["dns_entry"] = capo_vpc_lattice.types.dns_entry.deserialize_json(
+        out["dns_entry"] = capo_vpc_lattice.types.dns_entry._deserialize_json(
             data["dnsEntry"]
         )
     return out

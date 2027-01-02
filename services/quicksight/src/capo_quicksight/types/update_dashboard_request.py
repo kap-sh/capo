@@ -53,21 +53,21 @@ class UpdateDashboardRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDashboardRequest) -> dict:
+def _serialize_json(value: UpdateDashboardRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "source_entity" in value:
         import capo_quicksight.types.dashboard_source_entity
 
         out["SourceEntity"] = (
-            capo_quicksight.types.dashboard_source_entity.serialize_json(
+            capo_quicksight.types.dashboard_source_entity._serialize_json(
                 value["source_entity"]
             )
         )
     if "parameters" in value:
         import capo_quicksight.types.parameters
 
-        out["Parameters"] = capo_quicksight.types.parameters.serialize_json(
+        out["Parameters"] = capo_quicksight.types.parameters._serialize_json(
             value["parameters"]
         )
     if "version_description" in value:
@@ -76,7 +76,7 @@ def serialize_json(value: UpdateDashboardRequest) -> dict:
         import capo_quicksight.types.dashboard_publish_options
 
         out["DashboardPublishOptions"] = (
-            capo_quicksight.types.dashboard_publish_options.serialize_json(
+            capo_quicksight.types.dashboard_publish_options._serialize_json(
                 value["dashboard_publish_options"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_json(value: UpdateDashboardRequest) -> dict:
         import capo_quicksight.types.dashboard_version_definition
 
         out["Definition"] = (
-            capo_quicksight.types.dashboard_version_definition.serialize_json(
+            capo_quicksight.types.dashboard_version_definition._serialize_json(
                 value["definition"]
             )
         )
@@ -94,26 +94,26 @@ def serialize_json(value: UpdateDashboardRequest) -> dict:
         import capo_quicksight.types.validation_strategy
 
         out["ValidationStrategy"] = (
-            capo_quicksight.types.validation_strategy.serialize_json(
+            capo_quicksight.types.validation_strategy._serialize_json(
                 value["validation_strategy"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateDashboardRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateDashboardRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:
         import capo_quicksight.types.parameters
 
-        out["parameters"] = capo_quicksight.types.parameters.redact_sensitive(
+        out["parameters"] = capo_quicksight.types.parameters._redact_sensitive(
             value["parameters"]
         )
     if "definition" in value:
         import capo_quicksight.types.dashboard_version_definition
 
         out["definition"] = (
-            capo_quicksight.types.dashboard_version_definition.redact_sensitive(
+            capo_quicksight.types.dashboard_version_definition._redact_sensitive(
                 value["definition"]
             )
         )

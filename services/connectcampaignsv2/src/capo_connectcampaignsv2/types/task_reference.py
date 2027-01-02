@@ -15,7 +15,7 @@ class TaskReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskReference) -> dict:
+def _serialize_json(value: TaskReference) -> dict:
     out: dict = {}
     out["value"] = value["value"]
     out["type"] = value["type"]

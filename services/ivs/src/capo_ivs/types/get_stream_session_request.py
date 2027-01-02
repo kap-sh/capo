@@ -17,7 +17,7 @@ class GetStreamSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetStreamSessionRequest) -> dict:
+def _serialize_json(value: GetStreamSessionRequest) -> dict:
     out: dict = {}
     out["channelArn"] = value["channel_arn"]
     if "stream_id" in value:

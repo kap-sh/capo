@@ -25,7 +25,7 @@ class CreateAddressListImportJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateAddressListImportJobRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateAddressListImportJobRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_0(value: CreateAddressListImportJobRequest) -> dict:
     import capo_mailmanager.types.import_data_format
 
     out["ImportDataFormat"] = (
-        capo_mailmanager.types.import_data_format.serialize_aws_json_1_0(
+        capo_mailmanager.types.import_data_format._serialize_aws_json_1_0(
             value["import_data_format"]
         )
     )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_0(value: CreateAddressListImportJobRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateAddressListImportJobRequest) -> dict:
+def _serialize_cbor(value: CreateAddressListImportJobRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
@@ -50,7 +50,7 @@ def serialize_cbor(value: CreateAddressListImportJobRequest) -> dict:
     out["Name"] = value["name"]
     import capo_mailmanager.types.import_data_format
 
-    out["ImportDataFormat"] = capo_mailmanager.types.import_data_format.serialize_cbor(
+    out["ImportDataFormat"] = capo_mailmanager.types.import_data_format._serialize_cbor(
         value["import_data_format"]
     )
     return out

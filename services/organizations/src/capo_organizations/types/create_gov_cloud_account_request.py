@@ -28,7 +28,7 @@ class CreateGovCloudAccountRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateGovCloudAccountRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateGovCloudAccountRequest) -> dict:
     out: dict = {}
     out["Email"] = value["email"]
     out["AccountName"] = value["account_name"]
@@ -38,20 +38,20 @@ def serialize_aws_json_1_1(value: CreateGovCloudAccountRequest) -> dict:
         import capo_organizations.types.iam_user_access_to_billing
 
         out["IamUserAccessToBilling"] = (
-            capo_organizations.types.iam_user_access_to_billing.serialize_aws_json_1_1(
+            capo_organizations.types.iam_user_access_to_billing._serialize_aws_json_1_1(
                 value["iam_user_access_to_billing"]
             )
         )
     if "tags" in value:
         import capo_organizations.types.tags
 
-        out["Tags"] = capo_organizations.types.tags.serialize_aws_json_1_1(
+        out["Tags"] = capo_organizations.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateGovCloudAccountRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateGovCloudAccountRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email" in value:
         out["email"] = "*** Sensitive Data Redacted ***"

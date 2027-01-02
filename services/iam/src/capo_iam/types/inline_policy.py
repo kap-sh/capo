@@ -19,7 +19,7 @@ class InlinePolicy(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> InlinePolicy:
+def _deserialize_query(el: Element) -> InlinePolicy:
     out: InlinePolicy = {}  # type: ignore[typeddict-item]
     child_policy_name = el.find("PolicyName")
     if child_policy_name is not None:

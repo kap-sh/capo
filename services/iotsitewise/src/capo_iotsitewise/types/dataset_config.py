@@ -14,23 +14,23 @@ class DatasetConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatasetConfig) -> dict:
+def _serialize_json(value: DatasetConfig) -> dict:
     out: dict = {}
     if "session" in value:
         import capo_iotsitewise.types.session_config
 
-        out["session"] = capo_iotsitewise.types.session_config.serialize_json(
+        out["session"] = capo_iotsitewise.types.session_config._serialize_json(
             value["session"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DatasetConfig:
+def _deserialize_json(data: dict) -> DatasetConfig:
     out: DatasetConfig = {}  # type: ignore[typeddict-item]
     if data.get("session") is not None:
         import capo_iotsitewise.types.session_config
 
-        out["session"] = capo_iotsitewise.types.session_config.deserialize_json(
+        out["session"] = capo_iotsitewise.types.session_config._deserialize_json(
             data["session"]
         )
     return out

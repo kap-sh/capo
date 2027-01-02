@@ -27,7 +27,7 @@ class SequenceStoreFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SequenceStoreFilter) -> dict:
+def _serialize_json(value: SequenceStoreFilter) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]

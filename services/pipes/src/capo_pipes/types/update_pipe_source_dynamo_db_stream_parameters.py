@@ -42,14 +42,14 @@ class UpdatePipeSourceDynamoDBStreamParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePipeSourceDynamoDBStreamParameters) -> dict:
+def _serialize_json(value: UpdatePipeSourceDynamoDBStreamParameters) -> dict:
     out: dict = {}
     if "batch_size" in value:
         out["BatchSize"] = value["batch_size"]
     if "dead_letter_config" in value:
         import capo_pipes.types.dead_letter_config
 
-        out["DeadLetterConfig"] = capo_pipes.types.dead_letter_config.serialize_json(
+        out["DeadLetterConfig"] = capo_pipes.types.dead_letter_config._serialize_json(
             value["dead_letter_config"]
         )
     if "on_partial_batch_item_failure" in value:

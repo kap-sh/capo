@@ -14,10 +14,10 @@ class CreateNodegroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateNodegroupResponse:
+def _deserialize_json(data: dict) -> CreateNodegroupResponse:
     out: CreateNodegroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("nodegroup") is not None:
         import capo_eks.types.nodegroup
 
-        out["nodegroup"] = capo_eks.types.nodegroup.deserialize_json(data["nodegroup"])
+        out["nodegroup"] = capo_eks.types.nodegroup._deserialize_json(data["nodegroup"])
     return out

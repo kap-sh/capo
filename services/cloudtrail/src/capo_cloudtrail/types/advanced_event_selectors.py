@@ -11,18 +11,18 @@ AdvancedEventSelectors: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdvancedEventSelectors) -> list:
+def _serialize_aws_json_1_1(value: AdvancedEventSelectors) -> list:
     import capo_cloudtrail.types.advanced_event_selector
 
     out: list = []
     for item in value:
         out.append(
-            capo_cloudtrail.types.advanced_event_selector.serialize_aws_json_1_1(item)
+            capo_cloudtrail.types.advanced_event_selector._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> AdvancedEventSelectors:
+def _deserialize_aws_json_1_1(data: list) -> AdvancedEventSelectors:
     import capo_cloudtrail.types.advanced_event_selector
 
     out: AdvancedEventSelectors = []
@@ -30,6 +30,8 @@ def deserialize_aws_json_1_1(data: list) -> AdvancedEventSelectors:
         if item is None:
             continue
         out.append(
-            capo_cloudtrail.types.advanced_event_selector.deserialize_aws_json_1_1(item)
+            capo_cloudtrail.types.advanced_event_selector._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

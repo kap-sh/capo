@@ -133,7 +133,7 @@ class AsyncCredentialBrokerClient:
         # resources
         self.credential_provider_pool = AsyncCredentialProviderPool(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncCredentialBrokerClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -204,7 +204,7 @@ class AsyncCredentialBrokerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CompleteOAuthSessionBinding")
         )
         input_: capo_credentialbroker.types.complete_o_auth_session_binding_request.CompleteOAuthSessionBindingRequest = {
@@ -259,11 +259,11 @@ class AsyncCredentialBrokerClient:
         ) -> dict[str, Any]:
             import capo_credentialbroker.types.get_api_key_response
 
-            return capo_credentialbroker.types.get_api_key_response.redact_sensitive(
+            return capo_credentialbroker.types.get_api_key_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetApiKey", redact_output=_redact_output),
         )
@@ -340,7 +340,7 @@ class AsyncCredentialBrokerClient:
             import capo_credentialbroker.types.get_o_auth_token_request
 
             return (
-                capo_credentialbroker.types.get_o_auth_token_request.redact_sensitive(
+                capo_credentialbroker.types.get_o_auth_token_request._redact_sensitive(
                     input_
                 )
             )
@@ -351,12 +351,12 @@ class AsyncCredentialBrokerClient:
             import capo_credentialbroker.types.get_o_auth_token_response
 
             return (
-                capo_credentialbroker.types.get_o_auth_token_response.redact_sensitive(
+                capo_credentialbroker.types.get_o_auth_token_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetOAuthToken",
@@ -446,7 +446,7 @@ class AsyncCredentialBrokerClient:
         ) -> dict[str, Any]:
             import capo_credentialbroker.types.start_o_auth_session_request
 
-            return capo_credentialbroker.types.start_o_auth_session_request.redact_sensitive(
+            return capo_credentialbroker.types.start_o_auth_session_request._redact_sensitive(
                 input_
             )
 
@@ -455,11 +455,11 @@ class AsyncCredentialBrokerClient:
         ) -> dict[str, Any]:
             import capo_credentialbroker.types.start_o_auth_session_response
 
-            return capo_credentialbroker.types.start_o_auth_session_response.redact_sensitive(
+            return capo_credentialbroker.types.start_o_auth_session_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartOAuthSession",

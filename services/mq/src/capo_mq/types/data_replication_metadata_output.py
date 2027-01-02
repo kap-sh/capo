@@ -19,13 +19,13 @@ class DataReplicationMetadataOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataReplicationMetadataOutput:
+def _deserialize_json(data: dict) -> DataReplicationMetadataOutput:
     out: DataReplicationMetadataOutput = {}  # type: ignore[typeddict-item]
     if data.get("dataReplicationCounterpart") is not None:
         import capo_mq.types.data_replication_counterpart
 
         out["data_replication_counterpart"] = (
-            capo_mq.types.data_replication_counterpart.deserialize_json(
+            capo_mq.types.data_replication_counterpart._deserialize_json(
                 data["dataReplicationCounterpart"]
             )
         )

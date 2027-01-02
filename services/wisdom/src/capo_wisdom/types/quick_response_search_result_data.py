@@ -77,7 +77,7 @@ class QuickResponseSearchResultData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QuickResponseSearchResultData:
+def _deserialize_json(data: dict) -> QuickResponseSearchResultData:
     out: QuickResponseSearchResultData = {}  # type: ignore[typeddict-item]
     if data.get("quickResponseArn") is not None:
         out["quick_response_arn"] = data["quickResponseArn"]
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> QuickResponseSearchResultData:
     if data.get("contents") is not None:
         import capo_wisdom.types.quick_response_contents
 
-        out["contents"] = capo_wisdom.types.quick_response_contents.deserialize_json(
+        out["contents"] = capo_wisdom.types.quick_response_contents._deserialize_json(
             data["contents"]
         )
     else:
@@ -149,7 +149,7 @@ def deserialize_json(data: dict) -> QuickResponseSearchResultData:
         import capo_wisdom.types.grouping_configuration
 
         out["grouping_configuration"] = (
-            capo_wisdom.types.grouping_configuration.deserialize_json(
+            capo_wisdom.types.grouping_configuration._deserialize_json(
                 data["groupingConfiguration"]
             )
         )
@@ -160,14 +160,14 @@ def deserialize_json(data: dict) -> QuickResponseSearchResultData:
     if data.get("channels") is not None:
         import capo_wisdom.types.channels
 
-        out["channels"] = capo_wisdom.types.channels.deserialize_json(data["channels"])
+        out["channels"] = capo_wisdom.types.channels._deserialize_json(data["channels"])
     if data.get("language") is not None:
         out["language"] = data["language"]
     if data.get("attributesNotInterpolated") is not None:
         import capo_wisdom.types.contact_attribute_keys
 
         out["attributes_not_interpolated"] = (
-            capo_wisdom.types.contact_attribute_keys.deserialize_json(
+            capo_wisdom.types.contact_attribute_keys._deserialize_json(
                 data["attributesNotInterpolated"]
             )
         )
@@ -175,37 +175,39 @@ def deserialize_json(data: dict) -> QuickResponseSearchResultData:
         import capo_wisdom.types.contact_attribute_keys
 
         out["attributes_interpolated"] = (
-            capo_wisdom.types.contact_attribute_keys.deserialize_json(
+            capo_wisdom.types.contact_attribute_keys._deserialize_json(
                 data["attributesInterpolated"]
             )
         )
     if data.get("tags") is not None:
         import capo_wisdom.types.tags
 
-        out["tags"] = capo_wisdom.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_wisdom.types.tags._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: QuickResponseSearchResultData) -> dict[str, Any]:
+def _redact_sensitive(value: QuickResponseSearchResultData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "contents" in value:
         import capo_wisdom.types.quick_response_contents
 
-        out["contents"] = capo_wisdom.types.quick_response_contents.redact_sensitive(
+        out["contents"] = capo_wisdom.types.quick_response_contents._redact_sensitive(
             value["contents"]
         )
     if "grouping_configuration" in value:
         import capo_wisdom.types.grouping_configuration
 
         out["grouping_configuration"] = (
-            capo_wisdom.types.grouping_configuration.redact_sensitive(
+            capo_wisdom.types.grouping_configuration._redact_sensitive(
                 value["grouping_configuration"]
             )
         )
     if "channels" in value:
         import capo_wisdom.types.channels
 
-        out["channels"] = capo_wisdom.types.channels.redact_sensitive(value["channels"])
+        out["channels"] = capo_wisdom.types.channels._redact_sensitive(
+            value["channels"]
+        )
     if "attributes_not_interpolated" in value:
         out["attributes_not_interpolated"] = "*** Sensitive Data Redacted ***"
     if "attributes_interpolated" in value:

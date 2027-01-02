@@ -23,7 +23,7 @@ class UpdateTarget(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> UpdateTarget:
+def _deserialize_query(el: Element) -> UpdateTarget:
     out: UpdateTarget = {}  # type: ignore[typeddict-item]
     child_maintenance_track_name = el.find("MaintenanceTrackName")
     if child_maintenance_track_name is not None:
@@ -36,7 +36,7 @@ def deserialize_query(el: Element) -> UpdateTarget:
         import capo_redshift.types.supported_operation_list
 
         out["supported_operations"] = (
-            capo_redshift.types.supported_operation_list.deserialize_query(
+            capo_redshift.types.supported_operation_list._deserialize_query(
                 child_supported_operations
             )
         )

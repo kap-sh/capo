@@ -17,27 +17,27 @@ class AwsElbLoadBalancerBackendServerDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsElbLoadBalancerBackendServerDescription) -> dict:
+def _serialize_json(value: AwsElbLoadBalancerBackendServerDescription) -> dict:
     out: dict = {}
     if "instance_port" in value:
         out["InstancePort"] = value["instance_port"]
     if "policy_names" in value:
         import capo_securityhub.types.string_list
 
-        out["PolicyNames"] = capo_securityhub.types.string_list.serialize_json(
+        out["PolicyNames"] = capo_securityhub.types.string_list._serialize_json(
             value["policy_names"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsElbLoadBalancerBackendServerDescription:
+def _deserialize_json(data: dict) -> AwsElbLoadBalancerBackendServerDescription:
     out: AwsElbLoadBalancerBackendServerDescription = {}  # type: ignore[typeddict-item]
     if data.get("InstancePort") is not None:
         out["instance_port"] = data["InstancePort"]
     if data.get("PolicyNames") is not None:
         import capo_securityhub.types.string_list
 
-        out["policy_names"] = capo_securityhub.types.string_list.deserialize_json(
+        out["policy_names"] = capo_securityhub.types.string_list._deserialize_json(
             data["PolicyNames"]
         )
     return out

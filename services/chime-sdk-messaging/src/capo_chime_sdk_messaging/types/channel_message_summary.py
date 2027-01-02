@@ -58,7 +58,7 @@ class ChannelMessageSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChannelMessageSummary:
+def _deserialize_json(data: dict) -> ChannelMessageSummary:
     out: ChannelMessageSummary = {}  # type: ignore[typeddict-item]
     if data.get("MessageId") is not None:
         out["message_id"] = data["MessageId"]
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> ChannelMessageSummary:
         import capo_chime_sdk_messaging.types.channel_message_type
 
         out["type"] = (
-            capo_chime_sdk_messaging.types.channel_message_type.deserialize_json(
+            capo_chime_sdk_messaging.types.channel_message_type._deserialize_json(
                 data["Type"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> ChannelMessageSummary:
         import capo_chime_sdk_messaging.types.timestamp
 
         out["created_timestamp"] = (
-            capo_chime_sdk_messaging.types.timestamp.deserialize_json(
+            capo_chime_sdk_messaging.types.timestamp._deserialize_json(
                 data["CreatedTimestamp"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> ChannelMessageSummary:
         import capo_chime_sdk_messaging.types.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_chime_sdk_messaging.types.timestamp.deserialize_json(
+            capo_chime_sdk_messaging.types.timestamp._deserialize_json(
                 data["LastUpdatedTimestamp"]
             )
         )
@@ -94,14 +94,14 @@ def deserialize_json(data: dict) -> ChannelMessageSummary:
         import capo_chime_sdk_messaging.types.timestamp
 
         out["last_edited_timestamp"] = (
-            capo_chime_sdk_messaging.types.timestamp.deserialize_json(
+            capo_chime_sdk_messaging.types.timestamp._deserialize_json(
                 data["LastEditedTimestamp"]
             )
         )
     if data.get("Sender") is not None:
         import capo_chime_sdk_messaging.types.identity
 
-        out["sender"] = capo_chime_sdk_messaging.types.identity.deserialize_json(
+        out["sender"] = capo_chime_sdk_messaging.types.identity._deserialize_json(
             data["Sender"]
         )
     if data.get("Redacted") is not None:
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> ChannelMessageSummary:
         import capo_chime_sdk_messaging.types.channel_message_status_structure
 
         out["status"] = (
-            capo_chime_sdk_messaging.types.channel_message_status_structure.deserialize_json(
+            capo_chime_sdk_messaging.types.channel_message_status_structure._deserialize_json(
                 data["Status"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> ChannelMessageSummary:
         import capo_chime_sdk_messaging.types.message_attribute_map
 
         out["message_attributes"] = (
-            capo_chime_sdk_messaging.types.message_attribute_map.deserialize_json(
+            capo_chime_sdk_messaging.types.message_attribute_map._deserialize_json(
                 data["MessageAttributes"]
             )
         )
@@ -129,13 +129,13 @@ def deserialize_json(data: dict) -> ChannelMessageSummary:
     if data.get("Target") is not None:
         import capo_chime_sdk_messaging.types.target_list
 
-        out["target"] = capo_chime_sdk_messaging.types.target_list.deserialize_json(
+        out["target"] = capo_chime_sdk_messaging.types.target_list._deserialize_json(
             data["Target"]
         )
     return out
 
 
-def redact_sensitive(value: ChannelMessageSummary) -> dict[str, Any]:
+def _redact_sensitive(value: ChannelMessageSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"
@@ -144,7 +144,7 @@ def redact_sensitive(value: ChannelMessageSummary) -> dict[str, Any]:
     if "sender" in value:
         import capo_chime_sdk_messaging.types.identity
 
-        out["sender"] = capo_chime_sdk_messaging.types.identity.redact_sensitive(
+        out["sender"] = capo_chime_sdk_messaging.types.identity._redact_sensitive(
             value["sender"]
         )
     if "message_attributes" in value:

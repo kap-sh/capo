@@ -16,26 +16,26 @@ class DataIntegrationFlowS3Options(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataIntegrationFlowS3Options) -> dict:
+def _serialize_json(value: DataIntegrationFlowS3Options) -> dict:
     out: dict = {}
     if "file_type" in value:
         import capo_supplychain.types.data_integration_flow_file_type
 
         out["fileType"] = (
-            capo_supplychain.types.data_integration_flow_file_type.serialize_json(
+            capo_supplychain.types.data_integration_flow_file_type._serialize_json(
                 value["file_type"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataIntegrationFlowS3Options:
+def _deserialize_json(data: dict) -> DataIntegrationFlowS3Options:
     out: DataIntegrationFlowS3Options = {}  # type: ignore[typeddict-item]
     if data.get("fileType") is not None:
         import capo_supplychain.types.data_integration_flow_file_type
 
         out["file_type"] = (
-            capo_supplychain.types.data_integration_flow_file_type.deserialize_json(
+            capo_supplychain.types.data_integration_flow_file_type._deserialize_json(
                 data["fileType"]
             )
         )

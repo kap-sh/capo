@@ -28,7 +28,7 @@ class CreateCloudWatchAlarmTemplateGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCloudWatchAlarmTemplateGroupRequest) -> dict:
+def _serialize_json(value: CreateCloudWatchAlarmTemplateGroupRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -37,7 +37,7 @@ def serialize_json(value: CreateCloudWatchAlarmTemplateGroupRequest) -> dict:
     if "tags" in value:
         import capo_medialive.types.tag_map
 
-        out["tags"] = capo_medialive.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_medialive.types.tag_map._serialize_json(value["tags"])
     if "request_id" in value:
         out["requestId"] = value["request_id"]
     return out

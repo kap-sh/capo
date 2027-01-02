@@ -19,13 +19,13 @@ class AccessControlConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccessControlConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: AccessControlConfiguration) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_sagemaker.types.access_control_status
 
         out["Status"] = (
-            capo_sagemaker.types.access_control_status.serialize_aws_json_1_1(
+            capo_sagemaker.types.access_control_status._serialize_aws_json_1_1(
                 value["status"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_aws_json_1_1(value: AccessControlConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AccessControlConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> AccessControlConfiguration:
     out: AccessControlConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_sagemaker.types.access_control_status
 
         out["status"] = (
-            capo_sagemaker.types.access_control_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.access_control_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

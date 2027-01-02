@@ -20,5 +20,5 @@ InstanceStorageResourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceStorageResourceType) -> str:
+def _serialize_json(value: InstanceStorageResourceType) -> str:
     return value

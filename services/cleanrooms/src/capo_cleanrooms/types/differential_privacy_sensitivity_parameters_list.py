@@ -11,7 +11,7 @@ DifferentialPrivacySensitivityParametersList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DifferentialPrivacySensitivityParametersList:
+def _deserialize_json(data: list) -> DifferentialPrivacySensitivityParametersList:
     import capo_cleanrooms.types.differential_privacy_sensitivity_parameters
 
     out: DifferentialPrivacySensitivityParametersList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> DifferentialPrivacySensitivityParametersList
         if item is None:
             continue
         out.append(
-            capo_cleanrooms.types.differential_privacy_sensitivity_parameters.deserialize_json(
+            capo_cleanrooms.types.differential_privacy_sensitivity_parameters._deserialize_json(
                 item
             )
         )

@@ -20,7 +20,7 @@ RedshiftScopeUnion: TypeAlias = RedshiftScopeUnionConnectMember | UnknownUnionMe
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RedshiftScopeUnion, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if "$unknown" in value:
@@ -30,19 +30,19 @@ def serialize_query(
     elif "Connect" in value:
         import capo_redshift.types.connect
 
-        capo_redshift.types.connect.serialize_query(
+        capo_redshift.types.connect._serialize_query(
             value["Connect"], pairs, f"{prefix}.Connect"
         )
     else:
         raise SerializationError("RedshiftScopeUnion: no variant present")
 
 
-def deserialize_query(el: Element) -> RedshiftScopeUnion:
+def _deserialize_query(el: Element) -> RedshiftScopeUnion:
     for child in el:
         if child.tag == "Connect":
             import capo_redshift.types.connect
 
-            return {"Connect": capo_redshift.types.connect.deserialize_query(child)}
+            return {"Connect": capo_redshift.types.connect._deserialize_query(child)}
         else:
             return {"$unknown": {"name": child.tag}}
     raise DeserializationError("RedshiftScopeUnion: no recognized variant element")

@@ -39,7 +39,7 @@ class CreateCompilationJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCompilationJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateCompilationJobRequest) -> dict:
     out: dict = {}
     if "compilation_job_name" in value:
         out["CompilationJobName"] = value["compilation_job_name"]
@@ -50,33 +50,35 @@ def serialize_aws_json_1_1(value: CreateCompilationJobRequest) -> dict:
     if "input_config" in value:
         import capo_sagemaker.types.input_config
 
-        out["InputConfig"] = capo_sagemaker.types.input_config.serialize_aws_json_1_1(
+        out["InputConfig"] = capo_sagemaker.types.input_config._serialize_aws_json_1_1(
             value["input_config"]
         )
     if "output_config" in value:
         import capo_sagemaker.types.output_config
 
-        out["OutputConfig"] = capo_sagemaker.types.output_config.serialize_aws_json_1_1(
-            value["output_config"]
+        out["OutputConfig"] = (
+            capo_sagemaker.types.output_config._serialize_aws_json_1_1(
+                value["output_config"]
+            )
         )
     if "vpc_config" in value:
         import capo_sagemaker.types.neo_vpc_config
 
-        out["VpcConfig"] = capo_sagemaker.types.neo_vpc_config.serialize_aws_json_1_1(
+        out["VpcConfig"] = capo_sagemaker.types.neo_vpc_config._serialize_aws_json_1_1(
             value["vpc_config"]
         )
     if "stopping_condition" in value:
         import capo_sagemaker.types.stopping_condition
 
         out["StoppingCondition"] = (
-            capo_sagemaker.types.stopping_condition.serialize_aws_json_1_1(
+            capo_sagemaker.types.stopping_condition._serialize_aws_json_1_1(
                 value["stopping_condition"]
             )
         )
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

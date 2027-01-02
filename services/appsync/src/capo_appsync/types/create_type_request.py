@@ -19,12 +19,12 @@ class CreateTypeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTypeRequest) -> dict:
+def _serialize_json(value: CreateTypeRequest) -> dict:
     out: dict = {}
     out["definition"] = value["definition"]
     import capo_appsync.types.type_definition_format
 
-    out["format"] = capo_appsync.types.type_definition_format.serialize_json(
+    out["format"] = capo_appsync.types.type_definition_format._serialize_json(
         value["format"]
     )
     return out

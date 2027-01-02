@@ -64,12 +64,12 @@ class SettlementRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SettlementRecord:
+def _deserialize_aws_json_1_1(data: dict) -> SettlementRecord:
     out: SettlementRecord = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:
         import capo_wafv2.types.timestamp
 
-        out["timestamp"] = capo_wafv2.types.timestamp.deserialize_aws_json_1_1(
+        out["timestamp"] = capo_wafv2.types.timestamp._deserialize_aws_json_1_1(
             data["Timestamp"]
         )
     else:
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> SettlementRecord:
     if data.get("Status") is not None:
         import capo_wafv2.types.settlement_status
 
-        out["status"] = capo_wafv2.types.settlement_status.deserialize_aws_json_1_1(
+        out["status"] = capo_wafv2.types.settlement_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     else:
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> SettlementRecord:
     if data.get("Currency") is not None:
         import capo_wafv2.types.currency
 
-        out["currency"] = capo_wafv2.types.currency.deserialize_aws_json_1_1(
+        out["currency"] = capo_wafv2.types.currency._deserialize_aws_json_1_1(
             data["Currency"]
         )
     if data.get("Network") is not None:
@@ -127,7 +127,7 @@ def deserialize_aws_json_1_1(data: dict) -> SettlementRecord:
     if data.get("RequestTimestamp") is not None:
         import capo_wafv2.types.timestamp
 
-        out["request_timestamp"] = capo_wafv2.types.timestamp.deserialize_aws_json_1_1(
+        out["request_timestamp"] = capo_wafv2.types.timestamp._deserialize_aws_json_1_1(
             data["RequestTimestamp"]
         )
     return out

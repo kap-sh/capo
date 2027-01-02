@@ -34,7 +34,7 @@ class PipeTargetEventBridgeEventBusParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipeTargetEventBridgeEventBusParameters) -> dict:
+def _serialize_json(value: PipeTargetEventBridgeEventBusParameters) -> dict:
     out: dict = {}
     if "endpoint_id" in value:
         out["EndpointId"] = value["endpoint_id"]
@@ -46,7 +46,7 @@ def serialize_json(value: PipeTargetEventBridgeEventBusParameters) -> dict:
         import capo_pipes.types.event_bridge_event_resource_list
 
         out["Resources"] = (
-            capo_pipes.types.event_bridge_event_resource_list.serialize_json(
+            capo_pipes.types.event_bridge_event_resource_list._serialize_json(
                 value["resources"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_json(value: PipeTargetEventBridgeEventBusParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PipeTargetEventBridgeEventBusParameters:
+def _deserialize_json(data: dict) -> PipeTargetEventBridgeEventBusParameters:
     out: PipeTargetEventBridgeEventBusParameters = {}  # type: ignore[typeddict-item]
     if data.get("EndpointId") is not None:
         out["endpoint_id"] = data["EndpointId"]
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> PipeTargetEventBridgeEventBusParameters:
         import capo_pipes.types.event_bridge_event_resource_list
 
         out["resources"] = (
-            capo_pipes.types.event_bridge_event_resource_list.deserialize_json(
+            capo_pipes.types.event_bridge_event_resource_list._deserialize_json(
                 data["Resources"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> PipeTargetEventBridgeEventBusParameters:
     return out
 
 
-def redact_sensitive(value: PipeTargetEventBridgeEventBusParameters) -> dict[str, Any]:
+def _redact_sensitive(value: PipeTargetEventBridgeEventBusParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "endpoint_id" in value:
         out["endpoint_id"] = "*** Sensitive Data Redacted ***"

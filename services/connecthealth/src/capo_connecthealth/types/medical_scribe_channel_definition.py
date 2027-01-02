@@ -19,20 +19,20 @@ class MedicalScribeChannelDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MedicalScribeChannelDefinition) -> dict:
+def _serialize_json(value: MedicalScribeChannelDefinition) -> dict:
     out: dict = {}
     out["channelId"] = value["channel_id"]
     import capo_connecthealth.types.medical_scribe_participant_role
 
     out["participantRole"] = (
-        capo_connecthealth.types.medical_scribe_participant_role.serialize_json(
+        capo_connecthealth.types.medical_scribe_participant_role._serialize_json(
             value["participant_role"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> MedicalScribeChannelDefinition:
+def _deserialize_json(data: dict) -> MedicalScribeChannelDefinition:
     out: MedicalScribeChannelDefinition = {}  # type: ignore[typeddict-item]
     if data.get("channelId") is not None:
         out["channel_id"] = data["channelId"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> MedicalScribeChannelDefinition:
         import capo_connecthealth.types.medical_scribe_participant_role
 
         out["participant_role"] = (
-            capo_connecthealth.types.medical_scribe_participant_role.deserialize_json(
+            capo_connecthealth.types.medical_scribe_participant_role._deserialize_json(
                 data["participantRole"]
             )
         )

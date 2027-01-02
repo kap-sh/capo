@@ -16,13 +16,13 @@ class GetCapabilityGrantOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetCapabilityGrantOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetCapabilityGrantOutput:
     out: GetCapabilityGrantOutput = {}  # type: ignore[typeddict-item]
     if data.get("CapabilityGrant") is not None:
         import capo_coda.types.capability_grant_detail
 
         out["capability_grant"] = (
-            capo_coda.types.capability_grant_detail.deserialize_aws_json_1_0(
+            capo_coda.types.capability_grant_detail._deserialize_aws_json_1_0(
                 data["CapabilityGrant"]
             )
         )
@@ -31,13 +31,13 @@ def deserialize_aws_json_1_0(data: dict) -> GetCapabilityGrantOutput:
     return out
 
 
-def redact_sensitive(value: GetCapabilityGrantOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetCapabilityGrantOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "capability_grant" in value:
         import capo_coda.types.capability_grant_detail
 
         out["capability_grant"] = (
-            capo_coda.types.capability_grant_detail.redact_sensitive(
+            capo_coda.types.capability_grant_detail._redact_sensitive(
                 value["capability_grant"]
             )
         )

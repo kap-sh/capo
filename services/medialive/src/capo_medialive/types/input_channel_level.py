@@ -21,7 +21,7 @@ class InputChannelLevel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputChannelLevel) -> dict:
+def _serialize_json(value: InputChannelLevel) -> dict:
     out: dict = {}
     if "gain" in value:
         out["gain"] = value["gain"]
@@ -30,7 +30,7 @@ def serialize_json(value: InputChannelLevel) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InputChannelLevel:
+def _deserialize_json(data: dict) -> InputChannelLevel:
     out: InputChannelLevel = {}  # type: ignore[typeddict-item]
     if data.get("gain") is not None:
         out["gain"] = data["gain"]

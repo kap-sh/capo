@@ -38,7 +38,7 @@ class ServiceScoreEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceScoreEvent:
+def _deserialize_json(data: dict) -> ServiceScoreEvent:
     out: ServiceScoreEvent = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:
         out["event_id"] = data["eventId"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> ServiceScoreEvent:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["timestamp"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["timestamp"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> ServiceScoreEvent:
         import capo_resiliencehubv2.types.service_score_event_type
 
         out["event_type"] = (
-            capo_resiliencehubv2.types.service_score_event_type.deserialize_json(
+            capo_resiliencehubv2.types.service_score_event_type._deserialize_json(
                 data["eventType"]
             )
         )
@@ -82,14 +82,14 @@ def deserialize_json(data: dict) -> ServiceScoreEvent:
     if data.get("band") is not None:
         import capo_resiliencehubv2.types.score_band
 
-        out["band"] = capo_resiliencehubv2.types.score_band.deserialize_json(
+        out["band"] = capo_resiliencehubv2.types.score_band._deserialize_json(
             data["band"]
         )
     if data.get("eventDetails") is not None:
         import capo_resiliencehubv2.types.service_score_event_details
 
         out["event_details"] = (
-            capo_resiliencehubv2.types.service_score_event_details.deserialize_json(
+            capo_resiliencehubv2.types.service_score_event_details._deserialize_json(
                 data["eventDetails"]
             )
         )

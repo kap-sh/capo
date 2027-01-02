@@ -14,7 +14,7 @@ class GetCapabilityRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetCapabilityRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetCapabilityRequest) -> dict:
     out: dict = {}
     out["capabilityId"] = value["capability_id"]
     return out

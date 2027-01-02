@@ -11,7 +11,7 @@ AdditionalResultAttributeList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AdditionalResultAttributeList:
+def _deserialize_aws_json_1_1(data: list) -> AdditionalResultAttributeList:
     import capo_kendra.types.additional_result_attribute
 
     out: AdditionalResultAttributeList = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> AdditionalResultAttributeList:
         if item is None:
             continue
         out.append(
-            capo_kendra.types.additional_result_attribute.deserialize_aws_json_1_1(item)
+            capo_kendra.types.additional_result_attribute._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

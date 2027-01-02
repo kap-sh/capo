@@ -23,7 +23,7 @@ class CreateSourceUploadResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSourceUploadResponse:
+def _deserialize_json(data: dict) -> CreateSourceUploadResponse:
     out: CreateSourceUploadResponse = {}  # type: ignore[typeddict-item]
     if data.get("SourceUploadId") is not None:
         out["source_upload_id"] = data["SourceUploadId"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> CreateSourceUploadResponse:
     if data.get("ZipUpload") is not None:
         import capo_amplifygen3.types.zip_upload
 
-        out["zip_upload"] = capo_amplifygen3.types.zip_upload.deserialize_json(
+        out["zip_upload"] = capo_amplifygen3.types.zip_upload._deserialize_json(
             data["ZipUpload"]
         )
     else:
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> CreateSourceUploadResponse:
         import capo_amplifygen3.types._prelude.timestamp
 
         out["upload_expires_at"] = (
-            capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+            capo_amplifygen3.types._prelude.timestamp._deserialize_json(
                 data["UploadExpiresAt"]
             )
         )
@@ -54,12 +54,12 @@ def deserialize_json(data: dict) -> CreateSourceUploadResponse:
     return out
 
 
-def redact_sensitive(value: CreateSourceUploadResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateSourceUploadResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "zip_upload" in value:
         import capo_amplifygen3.types.zip_upload
 
-        out["zip_upload"] = capo_amplifygen3.types.zip_upload.redact_sensitive(
+        out["zip_upload"] = capo_amplifygen3.types.zip_upload._redact_sensitive(
             value["zip_upload"]
         )
     return out

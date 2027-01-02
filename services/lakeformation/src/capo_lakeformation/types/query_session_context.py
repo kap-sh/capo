@@ -29,14 +29,14 @@ class QuerySessionContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuerySessionContext) -> dict:
+def _serialize_json(value: QuerySessionContext) -> dict:
     out: dict = {}
     if "query_id" in value:
         out["QueryId"] = value["query_id"]
     if "query_start_time" in value:
         import capo_lakeformation.types.timestamp
 
-        out["QueryStartTime"] = capo_lakeformation.types.timestamp.serialize_json(
+        out["QueryStartTime"] = capo_lakeformation.types.timestamp._serialize_json(
             value["query_start_time"]
         )
     if "cluster_id" in value:
@@ -47,7 +47,7 @@ def serialize_json(value: QuerySessionContext) -> dict:
         import capo_lakeformation.types.additional_context_map
 
         out["AdditionalContext"] = (
-            capo_lakeformation.types.additional_context_map.serialize_json(
+            capo_lakeformation.types.additional_context_map._serialize_json(
                 value["additional_context"]
             )
         )

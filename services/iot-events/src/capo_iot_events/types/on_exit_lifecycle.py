@@ -14,19 +14,19 @@ class OnExitLifecycle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OnExitLifecycle) -> dict:
+def _serialize_json(value: OnExitLifecycle) -> dict:
     out: dict = {}
     if "events" in value:
         import capo_iot_events.types.events
 
-        out["events"] = capo_iot_events.types.events.serialize_json(value["events"])
+        out["events"] = capo_iot_events.types.events._serialize_json(value["events"])
     return out
 
 
-def deserialize_json(data: dict) -> OnExitLifecycle:
+def _deserialize_json(data: dict) -> OnExitLifecycle:
     out: OnExitLifecycle = {}  # type: ignore[typeddict-item]
     if data.get("events") is not None:
         import capo_iot_events.types.events
 
-        out["events"] = capo_iot_events.types.events.deserialize_json(data["events"])
+        out["events"] = capo_iot_events.types.events._deserialize_json(data["events"])
     return out

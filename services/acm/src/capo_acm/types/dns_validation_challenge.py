@@ -14,13 +14,13 @@ class DnsValidationChallenge(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DnsValidationChallenge:
+def _deserialize_aws_json_1_1(data: dict) -> DnsValidationChallenge:
     out: DnsValidationChallenge = {}  # type: ignore[typeddict-item]
     if data.get("ResourceRecord") is not None:
         import capo_acm.types.resource_record
 
         out["resource_record"] = (
-            capo_acm.types.resource_record.deserialize_aws_json_1_1(
+            capo_acm.types.resource_record._deserialize_aws_json_1_1(
                 data["ResourceRecord"]
             )
         )

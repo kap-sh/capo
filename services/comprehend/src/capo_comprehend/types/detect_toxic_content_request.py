@@ -17,40 +17,40 @@ class DetectToxicContentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DetectToxicContentRequest) -> dict:
+def _serialize_aws_json_1_1(value: DetectToxicContentRequest) -> dict:
     out: dict = {}
     import capo_comprehend.types.list_of_text_segments
 
     out["TextSegments"] = (
-        capo_comprehend.types.list_of_text_segments.serialize_aws_json_1_1(
+        capo_comprehend.types.list_of_text_segments._serialize_aws_json_1_1(
             value["text_segments"]
         )
     )
     import capo_comprehend.types.language_code
 
-    out["LanguageCode"] = capo_comprehend.types.language_code.serialize_aws_json_1_1(
+    out["LanguageCode"] = capo_comprehend.types.language_code._serialize_aws_json_1_1(
         value["language_code"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DetectToxicContentRequest) -> dict:
+def _serialize_cbor(value: DetectToxicContentRequest) -> dict:
     out: dict = {}
     import capo_comprehend.types.list_of_text_segments
 
-    out["TextSegments"] = capo_comprehend.types.list_of_text_segments.serialize_cbor(
+    out["TextSegments"] = capo_comprehend.types.list_of_text_segments._serialize_cbor(
         value["text_segments"]
     )
     import capo_comprehend.types.language_code
 
-    out["LanguageCode"] = capo_comprehend.types.language_code.serialize_cbor(
+    out["LanguageCode"] = capo_comprehend.types.language_code._serialize_cbor(
         value["language_code"]
     )
     return out
 
 
-def redact_sensitive(value: DetectToxicContentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: DetectToxicContentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text_segments" in value:
         out["text_segments"] = "*** Sensitive Data Redacted ***"

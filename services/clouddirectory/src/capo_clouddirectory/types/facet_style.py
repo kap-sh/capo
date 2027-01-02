@@ -9,9 +9,9 @@ FacetStyle: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FacetStyle) -> str:
+def _serialize_json(value: FacetStyle) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FacetStyle:
+def _deserialize_json(data: str) -> FacetStyle:
     return cast(FacetStyle, data)

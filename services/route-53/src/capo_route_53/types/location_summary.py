@@ -18,7 +18,7 @@ class LocationSummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> LocationSummary:
+def _deserialize_xml(el: Element) -> LocationSummary:
     out: LocationSummary = {}  # type: ignore[typeddict-item]
     child_location_name = el.find("LocationName")
     if child_location_name is not None:

@@ -23,6 +23,6 @@ class ListObjectTypeAttributesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListObjectTypeAttributesRequest) -> dict:
+def _serialize_json(value: ListObjectTypeAttributesRequest) -> dict:
     out: dict = {}
     return out

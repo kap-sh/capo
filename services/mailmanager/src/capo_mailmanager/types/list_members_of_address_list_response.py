@@ -17,13 +17,13 @@ class ListMembersOfAddressListResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListMembersOfAddressListResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListMembersOfAddressListResponse:
     out: ListMembersOfAddressListResponse = {}  # type: ignore[typeddict-item]
     if data.get("Addresses") is not None:
         import capo_mailmanager.types.saved_addresses
 
         out["addresses"] = (
-            capo_mailmanager.types.saved_addresses.deserialize_aws_json_1_0(
+            capo_mailmanager.types.saved_addresses._deserialize_aws_json_1_0(
                 data["Addresses"]
             )
         )
@@ -35,12 +35,12 @@ def deserialize_aws_json_1_0(data: dict) -> ListMembersOfAddressListResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListMembersOfAddressListResponse:
+def _deserialize_cbor(data: dict) -> ListMembersOfAddressListResponse:
     out: ListMembersOfAddressListResponse = {}  # type: ignore[typeddict-item]
     if data.get("Addresses") is not None:
         import capo_mailmanager.types.saved_addresses
 
-        out["addresses"] = capo_mailmanager.types.saved_addresses.deserialize_cbor(
+        out["addresses"] = capo_mailmanager.types.saved_addresses._deserialize_cbor(
             data["Addresses"]
         )
     else:
@@ -50,12 +50,12 @@ def deserialize_cbor(data: dict) -> ListMembersOfAddressListResponse:
     return out
 
 
-def redact_sensitive(value: ListMembersOfAddressListResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListMembersOfAddressListResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "addresses" in value:
         import capo_mailmanager.types.saved_addresses
 
-        out["addresses"] = capo_mailmanager.types.saved_addresses.redact_sensitive(
+        out["addresses"] = capo_mailmanager.types.saved_addresses._redact_sensitive(
             value["addresses"]
         )
     return out

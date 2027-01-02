@@ -14,12 +14,12 @@ class DeleteDomainPermissionsPolicyResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteDomainPermissionsPolicyResult:
+def _deserialize_json(data: dict) -> DeleteDomainPermissionsPolicyResult:
     out: DeleteDomainPermissionsPolicyResult = {}  # type: ignore[typeddict-item]
     if data.get("policy") is not None:
         import capo_codeartifact.types.resource_policy
 
-        out["policy"] = capo_codeartifact.types.resource_policy.deserialize_json(
+        out["policy"] = capo_codeartifact.types.resource_policy._deserialize_json(
             data["policy"]
         )
     return out

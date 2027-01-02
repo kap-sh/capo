@@ -29,13 +29,13 @@ class InvestigationScope(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvestigationScope:
+def _deserialize_json(data: dict) -> InvestigationScope:
     out: InvestigationScope = {}  # type: ignore[typeddict-item]
     if data.get("investigationType") is not None:
         import capo_guardduty.types.investigation_type
 
         out["investigation_type"] = (
-            capo_guardduty.types.investigation_type.deserialize_json(
+            capo_guardduty.types.investigation_type._deserialize_json(
                 data["investigationType"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> InvestigationScope:
         import capo_guardduty.types.query_time_window
 
         out["query_time_window"] = (
-            capo_guardduty.types.query_time_window.deserialize_json(
+            capo_guardduty.types.query_time_window._deserialize_json(
                 data["queryTimeWindow"]
             )
         )

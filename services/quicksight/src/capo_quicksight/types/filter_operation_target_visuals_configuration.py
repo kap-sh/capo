@@ -16,26 +16,26 @@ class FilterOperationTargetVisualsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterOperationTargetVisualsConfiguration) -> dict:
+def _serialize_json(value: FilterOperationTargetVisualsConfiguration) -> dict:
     out: dict = {}
     if "same_sheet_target_visual_configuration" in value:
         import capo_quicksight.types.same_sheet_target_visual_configuration
 
         out["SameSheetTargetVisualConfiguration"] = (
-            capo_quicksight.types.same_sheet_target_visual_configuration.serialize_json(
+            capo_quicksight.types.same_sheet_target_visual_configuration._serialize_json(
                 value["same_sheet_target_visual_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FilterOperationTargetVisualsConfiguration:
+def _deserialize_json(data: dict) -> FilterOperationTargetVisualsConfiguration:
     out: FilterOperationTargetVisualsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SameSheetTargetVisualConfiguration") is not None:
         import capo_quicksight.types.same_sheet_target_visual_configuration
 
         out["same_sheet_target_visual_configuration"] = (
-            capo_quicksight.types.same_sheet_target_visual_configuration.deserialize_json(
+            capo_quicksight.types.same_sheet_target_visual_configuration._deserialize_json(
                 data["SameSheetTargetVisualConfiguration"]
             )
         )

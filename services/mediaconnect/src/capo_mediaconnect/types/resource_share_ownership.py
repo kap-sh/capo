@@ -9,5 +9,5 @@ ResourceShareOwnership: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ResourceShareOwnership:
+def _deserialize_json(data: str) -> ResourceShareOwnership:
     return cast(ResourceShareOwnership, data)

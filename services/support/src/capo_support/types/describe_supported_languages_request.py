@@ -25,7 +25,7 @@ class DescribeSupportedLanguagesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSupportedLanguagesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeSupportedLanguagesRequest) -> dict:
     out: dict = {}
     out["issueType"] = value["issue_type"]
     out["serviceCode"] = value["service_code"]

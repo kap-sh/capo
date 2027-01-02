@@ -33,7 +33,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_health.types.describe_tag_keys_response.DescribeTagKeysResponse:
     out: capo_health.types.describe_tag_keys_response.DescribeTagKeysResponse = (
-        capo_health.types.describe_tag_keys_response.deserialize_cbor(
+        capo_health.types.describe_tag_keys_response._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -44,7 +44,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_health.types.describe_tag_keys_response.DescribeTagKeysResponse:
     out: capo_health.types.describe_tag_keys_response.DescribeTagKeysResponse = (
-        capo_health.types.describe_tag_keys_response.deserialize_cbor(
+        capo_health.types.describe_tag_keys_response._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )

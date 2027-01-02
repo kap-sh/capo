@@ -21,7 +21,7 @@ class ListListenersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListListenersRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListListenersRequest) -> dict:
     out: dict = {}
     out["AcceleratorArn"] = value["accelerator_arn"]
     if "max_results" in value:

@@ -35,7 +35,7 @@ class DeleteStackInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DeleteStackInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -44,7 +44,7 @@ def serialize_query(
     if "retain_resources" in value:
         import capo_cloudformation.types.retain_resources
 
-        capo_cloudformation.types.retain_resources.serialize_query(
+        capo_cloudformation.types.retain_resources._serialize_query(
             value["retain_resources"], pairs, f"{key_prefix}RetainResources"
         )
     if "role_arn" in value:
@@ -56,12 +56,12 @@ def serialize_query(
     if "deletion_mode" in value:
         import capo_cloudformation.types.deletion_mode
 
-        capo_cloudformation.types.deletion_mode.serialize_query(
+        capo_cloudformation.types.deletion_mode._serialize_query(
             value["deletion_mode"], pairs, f"{key_prefix}DeletionMode"
         )
     if "deployment_config" in value:
         import capo_cloudformation.types.deployment_config
 
-        capo_cloudformation.types.deployment_config.serialize_query(
+        capo_cloudformation.types.deployment_config._serialize_query(
             value["deployment_config"], pairs, f"{key_prefix}DeploymentConfig"
         )

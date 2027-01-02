@@ -17,7 +17,7 @@ class WorkspaceSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkspaceSettings) -> dict:
+def _serialize_aws_json_1_1(value: WorkspaceSettings) -> dict:
     out: dict = {}
     if "s3_artifact_path" in value:
         out["S3ArtifactPath"] = value["s3_artifact_path"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: WorkspaceSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> WorkspaceSettings:
+def _deserialize_aws_json_1_1(data: dict) -> WorkspaceSettings:
     out: WorkspaceSettings = {}  # type: ignore[typeddict-item]
     if data.get("S3ArtifactPath") is not None:
         out["s3_artifact_path"] = data["S3ArtifactPath"]

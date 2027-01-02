@@ -25,13 +25,13 @@ class DescribeSnapmirrorPoliciesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSnapmirrorPoliciesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeSnapmirrorPoliciesRequest) -> dict:
     out: dict = {}
     if "snapmirror_policy_ids" in value:
         import capo_fsx.types.snapmirror_policy_ids
 
         out["SnapmirrorPolicyIds"] = (
-            capo_fsx.types.snapmirror_policy_ids.serialize_aws_json_1_1(
+            capo_fsx.types.snapmirror_policy_ids._serialize_aws_json_1_1(
                 value["snapmirror_policy_ids"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: DescribeSnapmirrorPoliciesRequest) -> dict:
         import capo_fsx.types.snapmirror_policy_filters
 
         out["Filters"] = (
-            capo_fsx.types.snapmirror_policy_filters.serialize_aws_json_1_1(
+            capo_fsx.types.snapmirror_policy_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

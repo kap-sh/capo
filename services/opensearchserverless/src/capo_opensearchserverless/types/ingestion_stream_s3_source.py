@@ -19,21 +19,21 @@ class IngestionStreamS3Source(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IngestionStreamS3Source) -> dict:
+def _serialize_aws_json_1_0(value: IngestionStreamS3Source) -> dict:
     out: dict = {}
     out["sqsArn"] = value["sqs_arn"]
     if "buckets" in value:
         import capo_opensearchserverless.types.stream_bucket_configs
 
         out["buckets"] = (
-            capo_opensearchserverless.types.stream_bucket_configs.serialize_aws_json_1_0(
+            capo_opensearchserverless.types.stream_bucket_configs._serialize_aws_json_1_0(
                 value["buckets"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> IngestionStreamS3Source:
+def _deserialize_aws_json_1_0(data: dict) -> IngestionStreamS3Source:
     out: IngestionStreamS3Source = {}  # type: ignore[typeddict-item]
     if data.get("sqsArn") is not None:
         out["sqs_arn"] = data["sqsArn"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_0(data: dict) -> IngestionStreamS3Source:
         import capo_opensearchserverless.types.stream_bucket_configs
 
         out["buckets"] = (
-            capo_opensearchserverless.types.stream_bucket_configs.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.stream_bucket_configs._deserialize_aws_json_1_0(
                 data["buckets"]
             )
         )

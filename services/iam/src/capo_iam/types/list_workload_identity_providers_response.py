@@ -22,14 +22,14 @@ class ListWorkloadIdentityProvidersResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListWorkloadIdentityProvidersResponse:
+def _deserialize_query(el: Element) -> ListWorkloadIdentityProvidersResponse:
     out: ListWorkloadIdentityProvidersResponse = {}  # type: ignore[typeddict-item]
     child_workload_identity_providers = el.find("WorkloadIdentityProviders")
     if child_workload_identity_providers is not None:
         import capo_iam.types.workload_identity_provider_list_type
 
         out["workload_identity_providers"] = (
-            capo_iam.types.workload_identity_provider_list_type.deserialize_query(
+            capo_iam.types.workload_identity_provider_list_type._deserialize_query(
                 child_workload_identity_providers
             )
         )

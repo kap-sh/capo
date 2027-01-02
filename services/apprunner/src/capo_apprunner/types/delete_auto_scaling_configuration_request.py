@@ -19,7 +19,7 @@ class DeleteAutoScalingConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteAutoScalingConfigurationRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteAutoScalingConfigurationRequest) -> dict:
     out: dict = {}
     out["AutoScalingConfigurationArn"] = value["auto_scaling_configuration_arn"]
     if "delete_all_revisions" in value:

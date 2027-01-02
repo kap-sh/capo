@@ -9,5 +9,5 @@ StatementEffect: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StatementEffect) -> str:
+def _serialize_json(value: StatementEffect) -> str:
     return value

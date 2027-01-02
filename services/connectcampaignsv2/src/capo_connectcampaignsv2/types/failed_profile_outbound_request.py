@@ -21,7 +21,7 @@ class FailedProfileOutboundRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FailedProfileOutboundRequest:
+def _deserialize_json(data: dict) -> FailedProfileOutboundRequest:
     out: FailedProfileOutboundRequest = {}  # type: ignore[typeddict-item]
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]

@@ -11,7 +11,7 @@ InputDescriptions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> InputDescriptions:
+def _deserialize_aws_json_1_1(data: list) -> InputDescriptions:
     import capo_kinesis_analytics.types.input_description
 
     out: InputDescriptions = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> InputDescriptions:
         if item is None:
             continue
         out.append(
-            capo_kinesis_analytics.types.input_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics.types.input_description._deserialize_aws_json_1_1(
                 item
             )
         )

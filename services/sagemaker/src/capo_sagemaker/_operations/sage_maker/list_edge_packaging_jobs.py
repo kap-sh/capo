@@ -41,7 +41,7 @@ def handle_response(
 ) -> (
     capo_sagemaker.types.list_edge_packaging_jobs_response.ListEdgePackagingJobsResponse
 ):
-    out: capo_sagemaker.types.list_edge_packaging_jobs_response.ListEdgePackagingJobsResponse = capo_sagemaker.types.list_edge_packaging_jobs_response.deserialize_aws_json_1_1(
+    out: capo_sagemaker.types.list_edge_packaging_jobs_response.ListEdgePackagingJobsResponse = capo_sagemaker.types.list_edge_packaging_jobs_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -52,7 +52,7 @@ async def async_handle_response(
 ) -> (
     capo_sagemaker.types.list_edge_packaging_jobs_response.ListEdgePackagingJobsResponse
 ):
-    out: capo_sagemaker.types.list_edge_packaging_jobs_response.ListEdgePackagingJobsResponse = capo_sagemaker.types.list_edge_packaging_jobs_response.deserialize_aws_json_1_1(
+    out: capo_sagemaker.types.list_edge_packaging_jobs_response.ListEdgePackagingJobsResponse = capo_sagemaker.types.list_edge_packaging_jobs_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -103,7 +103,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "SageMaker.ListEdgePackagingJobs"
     body: bytes | None = json.dumps(
-        capo_sagemaker.types.list_edge_packaging_jobs_request.serialize_aws_json_1_1(
+        capo_sagemaker.types.list_edge_packaging_jobs_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

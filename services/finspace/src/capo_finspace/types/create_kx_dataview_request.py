@@ -50,12 +50,12 @@ class CreateKxDataviewRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateKxDataviewRequest) -> dict:
+def _serialize_json(value: CreateKxDataviewRequest) -> dict:
     out: dict = {}
     out["dataviewName"] = value["dataview_name"]
     import capo_finspace.types.kx_az_mode
 
-    out["azMode"] = capo_finspace.types.kx_az_mode.serialize_json(value["az_mode"])
+    out["azMode"] = capo_finspace.types.kx_az_mode._serialize_json(value["az_mode"])
     if "availability_zone_id" in value:
         out["availabilityZoneId"] = value["availability_zone_id"]
     if "changeset_id" in value:
@@ -64,7 +64,7 @@ def serialize_json(value: CreateKxDataviewRequest) -> dict:
         import capo_finspace.types.kx_dataview_segment_configuration_list
 
         out["segmentConfigurations"] = (
-            capo_finspace.types.kx_dataview_segment_configuration_list.serialize_json(
+            capo_finspace.types.kx_dataview_segment_configuration_list._serialize_json(
                 value["segment_configurations"]
             )
         )
@@ -77,6 +77,6 @@ def serialize_json(value: CreateKxDataviewRequest) -> dict:
     if "tags" in value:
         import capo_finspace.types.tag_map
 
-        out["tags"] = capo_finspace.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_finspace.types.tag_map._serialize_json(value["tags"])
     out["clientToken"] = value["client_token"]
     return out

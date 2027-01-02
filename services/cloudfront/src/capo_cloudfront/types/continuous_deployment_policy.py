@@ -22,7 +22,7 @@ class ContinuousDeploymentPolicy(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ContinuousDeploymentPolicy:
+def _deserialize_xml(el: Element) -> ContinuousDeploymentPolicy:
     out: ContinuousDeploymentPolicy = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -33,7 +33,7 @@ def deserialize_xml(el: Element) -> ContinuousDeploymentPolicy:
     if child_last_modified_time is not None:
         import capo_cloudfront.types.timestamp
 
-        out["last_modified_time"] = capo_cloudfront.types.timestamp.deserialize_xml(
+        out["last_modified_time"] = capo_cloudfront.types.timestamp._deserialize_xml(
             child_last_modified_time
         )
     else:
@@ -49,7 +49,7 @@ def deserialize_xml(el: Element) -> ContinuousDeploymentPolicy:
         import capo_cloudfront.types.continuous_deployment_policy_config
 
         out["continuous_deployment_policy_config"] = (
-            capo_cloudfront.types.continuous_deployment_policy_config.deserialize_xml(
+            capo_cloudfront.types.continuous_deployment_policy_config._deserialize_xml(
                 child_continuous_deployment_policy_config
             )
         )

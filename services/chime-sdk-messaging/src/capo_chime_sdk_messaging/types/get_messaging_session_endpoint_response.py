@@ -16,13 +16,13 @@ class GetMessagingSessionEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMessagingSessionEndpointResponse:
+def _deserialize_json(data: dict) -> GetMessagingSessionEndpointResponse:
     out: GetMessagingSessionEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("Endpoint") is not None:
         import capo_chime_sdk_messaging.types.messaging_session_endpoint
 
         out["endpoint"] = (
-            capo_chime_sdk_messaging.types.messaging_session_endpoint.deserialize_json(
+            capo_chime_sdk_messaging.types.messaging_session_endpoint._deserialize_json(
                 data["Endpoint"]
             )
         )

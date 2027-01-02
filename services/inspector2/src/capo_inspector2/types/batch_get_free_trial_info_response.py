@@ -21,13 +21,13 @@ class BatchGetFreeTrialInfoResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetFreeTrialInfoResponse:
+def _deserialize_json(data: dict) -> BatchGetFreeTrialInfoResponse:
     out: BatchGetFreeTrialInfoResponse = {}  # type: ignore[typeddict-item]
     if data.get("accounts") is not None:
         import capo_inspector2.types.free_trial_account_info_list
 
         out["accounts"] = (
-            capo_inspector2.types.free_trial_account_info_list.deserialize_json(
+            capo_inspector2.types.free_trial_account_info_list._deserialize_json(
                 data["accounts"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> BatchGetFreeTrialInfoResponse:
         import capo_inspector2.types.free_trial_info_error_list
 
         out["failed_accounts"] = (
-            capo_inspector2.types.free_trial_info_error_list.deserialize_json(
+            capo_inspector2.types.free_trial_info_error_list._deserialize_json(
                 data["failedAccounts"]
             )
         )

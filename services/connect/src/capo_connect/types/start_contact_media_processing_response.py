@@ -8,6 +8,6 @@ class StartContactMediaProcessingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartContactMediaProcessingResponse:
+def _deserialize_json(data: dict) -> StartContactMediaProcessingResponse:
     out: StartContactMediaProcessingResponse = {}  # type: ignore[typeddict-item]
     return out

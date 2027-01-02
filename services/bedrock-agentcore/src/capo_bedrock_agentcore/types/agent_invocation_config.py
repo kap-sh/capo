@@ -21,7 +21,7 @@ AgentInvocationConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentInvocationConfig) -> dict:
+def _serialize_json(value: AgentInvocationConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AgentInvocationConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: AgentInvocationConfig) -> dict:
         import capo_bedrock_agentcore.types.agent_core_runtime_invocation
 
         return {
-            "agentCoreRuntime": capo_bedrock_agentcore.types.agent_core_runtime_invocation.serialize_json(
+            "agentCoreRuntime": capo_bedrock_agentcore.types.agent_core_runtime_invocation._serialize_json(
                 value["agentCoreRuntime"]
             )
         }

@@ -30,7 +30,7 @@ class EndpointConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EndpointConfigurationResponse:
+def _deserialize_json(data: dict) -> EndpointConfigurationResponse:
     out: EndpointConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("certificateArn") is not None:
         out["certificate_arn"] = data["certificateArn"]

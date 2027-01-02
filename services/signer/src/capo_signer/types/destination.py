@@ -14,10 +14,10 @@ class Destination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Destination) -> dict:
+def _serialize_json(value: Destination) -> dict:
     out: dict = {}
     if "s3" in value:
         import capo_signer.types.s3_destination
 
-        out["s3"] = capo_signer.types.s3_destination.serialize_json(value["s3"])
+        out["s3"] = capo_signer.types.s3_destination._serialize_json(value["s3"])
     return out

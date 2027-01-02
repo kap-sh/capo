@@ -10,9 +10,9 @@ DvbSubtitlingType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DvbSubtitlingType) -> str:
+def _serialize_json(value: DvbSubtitlingType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DvbSubtitlingType:
+def _deserialize_json(data: str) -> DvbSubtitlingType:
     return cast(DvbSubtitlingType, data)

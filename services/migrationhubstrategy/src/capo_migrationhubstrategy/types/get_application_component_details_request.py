@@ -14,6 +14,6 @@ class GetApplicationComponentDetailsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetApplicationComponentDetailsRequest) -> dict:
+def _serialize_json(value: GetApplicationComponentDetailsRequest) -> dict:
     out: dict = {}
     return out

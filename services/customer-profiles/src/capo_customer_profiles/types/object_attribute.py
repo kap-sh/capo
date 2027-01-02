@@ -25,7 +25,7 @@ class ObjectAttribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ObjectAttribute) -> dict:
+def _serialize_json(value: ObjectAttribute) -> dict:
     out: dict = {}
     if "source" in value:
         out["Source"] = value["source"]
@@ -34,19 +34,19 @@ def serialize_json(value: ObjectAttribute) -> dict:
     import capo_customer_profiles.types.comparison_operator
 
     out["ComparisonOperator"] = (
-        capo_customer_profiles.types.comparison_operator.serialize_json(
+        capo_customer_profiles.types.comparison_operator._serialize_json(
             value["comparison_operator"]
         )
     )
     import capo_customer_profiles.types.event_trigger_values
 
-    out["Values"] = capo_customer_profiles.types.event_trigger_values.serialize_json(
+    out["Values"] = capo_customer_profiles.types.event_trigger_values._serialize_json(
         value["values"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> ObjectAttribute:
+def _deserialize_json(data: dict) -> ObjectAttribute:
     out: ObjectAttribute = {}  # type: ignore[typeddict-item]
     if data.get("Source") is not None:
         out["source"] = data["Source"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> ObjectAttribute:
         import capo_customer_profiles.types.comparison_operator
 
         out["comparison_operator"] = (
-            capo_customer_profiles.types.comparison_operator.deserialize_json(
+            capo_customer_profiles.types.comparison_operator._deserialize_json(
                 data["ComparisonOperator"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> ObjectAttribute:
         import capo_customer_profiles.types.event_trigger_values
 
         out["values"] = (
-            capo_customer_profiles.types.event_trigger_values.deserialize_json(
+            capo_customer_profiles.types.event_trigger_values._deserialize_json(
                 data["Values"]
             )
         )

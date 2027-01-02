@@ -19,45 +19,47 @@ class EksLabelSelector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksLabelSelector) -> dict:
+def _serialize_json(value: EksLabelSelector) -> dict:
     out: dict = {}
     if "match_labels" in value:
         import capo_resiliencehubv2.types.eks_label_map
 
-        out["matchLabels"] = capo_resiliencehubv2.types.eks_label_map.serialize_json(
+        out["matchLabels"] = capo_resiliencehubv2.types.eks_label_map._serialize_json(
             value["match_labels"]
         )
     if "match_expressions" in value:
         import capo_resiliencehubv2.types.eks_label_selector_requirement_list
 
         out["matchExpressions"] = (
-            capo_resiliencehubv2.types.eks_label_selector_requirement_list.serialize_json(
+            capo_resiliencehubv2.types.eks_label_selector_requirement_list._serialize_json(
                 value["match_expressions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EksLabelSelector:
+def _deserialize_json(data: dict) -> EksLabelSelector:
     out: EksLabelSelector = {}  # type: ignore[typeddict-item]
     if data.get("matchLabels") is not None:
         import capo_resiliencehubv2.types.eks_label_map
 
-        out["match_labels"] = capo_resiliencehubv2.types.eks_label_map.deserialize_json(
-            data["matchLabels"]
+        out["match_labels"] = (
+            capo_resiliencehubv2.types.eks_label_map._deserialize_json(
+                data["matchLabels"]
+            )
         )
     if data.get("matchExpressions") is not None:
         import capo_resiliencehubv2.types.eks_label_selector_requirement_list
 
         out["match_expressions"] = (
-            capo_resiliencehubv2.types.eks_label_selector_requirement_list.deserialize_json(
+            capo_resiliencehubv2.types.eks_label_selector_requirement_list._deserialize_json(
                 data["matchExpressions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: EksLabelSelector) -> dict[str, Any]:
+def _redact_sensitive(value: EksLabelSelector) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "match_labels" in value:
         out["match_labels"] = "*** Sensitive Data Redacted ***"

@@ -65,7 +65,7 @@ class GetRetrievalInstructionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRetrievalInstructionResponse:
+def _deserialize_json(data: dict) -> GetRetrievalInstructionResponse:
     out: GetRetrievalInstructionResponse = {}  # type: ignore[typeddict-item]
     if data.get("retrievalInstructionId") is not None:
         out["retrieval_instruction_id"] = data["retrievalInstructionId"]
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> GetRetrievalInstructionResponse:
         import capo_bedrock_agent.types.retrieval_instruction_status
 
         out["status"] = (
-            capo_bedrock_agent.types.retrieval_instruction_status.deserialize_json(
+            capo_bedrock_agent.types.retrieval_instruction_status._deserialize_json(
                 data["status"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> GetRetrievalInstructionResponse:
         import capo_bedrock_agent.types.retrieval_instruction_last_transition_status
 
         out["last_transition_status"] = (
-            capo_bedrock_agent.types.retrieval_instruction_last_transition_status.deserialize_json(
+            capo_bedrock_agent.types.retrieval_instruction_last_transition_status._deserialize_json(
                 data["lastTransitionStatus"]
             )
         )
@@ -113,14 +113,14 @@ def deserialize_json(data: dict) -> GetRetrievalInstructionResponse:
         import capo_bedrock_agent.types.retrieval_instruction_content
 
         out["instruction"] = (
-            capo_bedrock_agent.types.retrieval_instruction_content.deserialize_json(
+            capo_bedrock_agent.types.retrieval_instruction_content._deserialize_json(
                 data["instruction"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["created_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["created_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> GetRetrievalInstructionResponse:
     if data.get("updatedAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["updated_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -145,7 +145,7 @@ def deserialize_json(data: dict) -> GetRetrievalInstructionResponse:
         import capo_bedrock_agent.types.retrieval_instruction_failure_reasons
 
         out["last_transition_status_reasons"] = (
-            capo_bedrock_agent.types.retrieval_instruction_failure_reasons.deserialize_json(
+            capo_bedrock_agent.types.retrieval_instruction_failure_reasons._deserialize_json(
                 data["lastTransitionStatusReasons"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_json(data: dict) -> GetRetrievalInstructionResponse:
     return out
 
 
-def redact_sensitive(value: GetRetrievalInstructionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetRetrievalInstructionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

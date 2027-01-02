@@ -23,7 +23,7 @@ class AwsEcsTaskDefinitionContainerDefinitionsMountPointsDetails(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsEcsTaskDefinitionContainerDefinitionsMountPointsDetails,
 ) -> dict:
     out: dict = {}
@@ -36,7 +36,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsEcsTaskDefinitionContainerDefinitionsMountPointsDetails:
     out: AwsEcsTaskDefinitionContainerDefinitionsMountPointsDetails = {}  # type: ignore[typeddict-item]

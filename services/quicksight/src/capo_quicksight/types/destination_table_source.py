@@ -16,13 +16,13 @@ class DestinationTableSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationTableSource) -> dict:
+def _serialize_json(value: DestinationTableSource) -> dict:
     out: dict = {}
     out["TransformOperationId"] = value["transform_operation_id"]
     return out
 
 
-def deserialize_json(data: dict) -> DestinationTableSource:
+def _deserialize_json(data: dict) -> DestinationTableSource:
     out: DestinationTableSource = {}  # type: ignore[typeddict-item]
     if data.get("TransformOperationId") is not None:
         out["transform_operation_id"] = data["TransformOperationId"]

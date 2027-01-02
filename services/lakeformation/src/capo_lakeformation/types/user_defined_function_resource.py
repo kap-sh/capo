@@ -26,7 +26,7 @@ class UserDefinedFunctionResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserDefinedFunctionResource) -> dict:
+def _serialize_json(value: UserDefinedFunctionResource) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -37,14 +37,14 @@ def serialize_json(value: UserDefinedFunctionResource) -> dict:
         import capo_lakeformation.types.user_defined_function_wildcard
 
         out["UserDefinedFunctionWildcard"] = (
-            capo_lakeformation.types.user_defined_function_wildcard.serialize_json(
+            capo_lakeformation.types.user_defined_function_wildcard._serialize_json(
                 value["user_defined_function_wildcard"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> UserDefinedFunctionResource:
+def _deserialize_json(data: dict) -> UserDefinedFunctionResource:
     out: UserDefinedFunctionResource = {}  # type: ignore[typeddict-item]
     if data.get("CatalogId") is not None:
         out["catalog_id"] = data["CatalogId"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> UserDefinedFunctionResource:
         import capo_lakeformation.types.user_defined_function_wildcard
 
         out["user_defined_function_wildcard"] = (
-            capo_lakeformation.types.user_defined_function_wildcard.deserialize_json(
+            capo_lakeformation.types.user_defined_function_wildcard._deserialize_json(
                 data["UserDefinedFunctionWildcard"]
             )
         )

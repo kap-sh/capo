@@ -19,18 +19,18 @@ class StepFailedDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StepFailedDetails:
+def _deserialize_json(data: dict) -> StepFailedDetails:
     out: StepFailedDetails = {}  # type: ignore[typeddict-item]
     if data.get("Error") is not None:
         import capo_lambda.types.event_error
 
-        out["error"] = capo_lambda.types.event_error.deserialize_json(data["Error"])
+        out["error"] = capo_lambda.types.event_error._deserialize_json(data["Error"])
     else:
         raise DeserializationError("StepFailedDetails.error required")
     if data.get("RetryDetails") is not None:
         import capo_lambda.types.retry_details
 
-        out["retry_details"] = capo_lambda.types.retry_details.deserialize_json(
+        out["retry_details"] = capo_lambda.types.retry_details._deserialize_json(
             data["RetryDetails"]
         )
     else:
@@ -38,10 +38,10 @@ def deserialize_json(data: dict) -> StepFailedDetails:
     return out
 
 
-def redact_sensitive(value: StepFailedDetails) -> dict[str, Any]:
+def _redact_sensitive(value: StepFailedDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "error" in value:
         import capo_lambda.types.event_error
 
-        out["error"] = capo_lambda.types.event_error.redact_sensitive(value["error"])
+        out["error"] = capo_lambda.types.event_error._redact_sensitive(value["error"])
     return out

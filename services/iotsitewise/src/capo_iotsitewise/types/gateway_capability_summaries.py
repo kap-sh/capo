@@ -11,7 +11,7 @@ GatewayCapabilitySummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GatewayCapabilitySummaries:
+def _deserialize_json(data: list) -> GatewayCapabilitySummaries:
     import capo_iotsitewise.types.gateway_capability_summary
 
     out: GatewayCapabilitySummaries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> GatewayCapabilitySummaries:
         if item is None:
             continue
         out.append(
-            capo_iotsitewise.types.gateway_capability_summary.deserialize_json(item)
+            capo_iotsitewise.types.gateway_capability_summary._deserialize_json(item)
         )
     return out

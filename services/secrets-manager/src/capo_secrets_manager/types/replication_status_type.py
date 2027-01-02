@@ -30,7 +30,7 @@ class ReplicationStatusType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReplicationStatusType:
+def _deserialize_aws_json_1_1(data: dict) -> ReplicationStatusType:
     out: ReplicationStatusType = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:
         out["region"] = data["Region"]
@@ -39,8 +39,10 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationStatusType:
     if data.get("Status") is not None:
         import capo_secrets_manager.types.status_type
 
-        out["status"] = capo_secrets_manager.types.status_type.deserialize_aws_json_1_1(
-            data["Status"]
+        out["status"] = (
+            capo_secrets_manager.types.status_type._deserialize_aws_json_1_1(
+                data["Status"]
+            )
         )
     if data.get("StatusMessage") is not None:
         out["status_message"] = data["StatusMessage"]
@@ -48,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationStatusType:
         import capo_secrets_manager.types.last_accessed_date_type
 
         out["last_accessed_date"] = (
-            capo_secrets_manager.types.last_accessed_date_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.last_accessed_date_type._deserialize_aws_json_1_1(
                 data["LastAccessedDate"]
             )
         )

@@ -14,7 +14,7 @@ class DescribeDomainInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeDomainInput) -> dict:
+def _serialize_aws_json_1_0(value: DescribeDomainInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     return out

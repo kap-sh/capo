@@ -97,7 +97,7 @@ class TaskDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TaskDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> TaskDefinition:
     out: TaskDefinition = {}  # type: ignore[typeddict-item]
     if data.get("taskDefinitionArn") is not None:
         out["task_definition_arn"] = data["taskDefinitionArn"]
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_1(data: dict) -> TaskDefinition:
         import capo_ecs.types.container_definitions
 
         out["container_definitions"] = (
-            capo_ecs.types.container_definitions.deserialize_aws_json_1_1(
+            capo_ecs.types.container_definitions._deserialize_aws_json_1_1(
                 data["containerDefinitions"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_aws_json_1_1(data: dict) -> TaskDefinition:
     if data.get("networkMode") is not None:
         import capo_ecs.types.network_mode
 
-        out["network_mode"] = capo_ecs.types.network_mode.deserialize_aws_json_1_1(
+        out["network_mode"] = capo_ecs.types.network_mode._deserialize_aws_json_1_1(
             data["networkMode"]
         )
     if data.get("revision") is not None:
@@ -128,20 +128,20 @@ def deserialize_aws_json_1_1(data: dict) -> TaskDefinition:
     if data.get("volumes") is not None:
         import capo_ecs.types.volume_list
 
-        out["volumes"] = capo_ecs.types.volume_list.deserialize_aws_json_1_1(
+        out["volumes"] = capo_ecs.types.volume_list._deserialize_aws_json_1_1(
             data["volumes"]
         )
     if data.get("status") is not None:
         import capo_ecs.types.task_definition_status
 
-        out["status"] = capo_ecs.types.task_definition_status.deserialize_aws_json_1_1(
+        out["status"] = capo_ecs.types.task_definition_status._deserialize_aws_json_1_1(
             data["status"]
         )
     if data.get("requiresAttributes") is not None:
         import capo_ecs.types.requires_attributes
 
         out["requires_attributes"] = (
-            capo_ecs.types.requires_attributes.deserialize_aws_json_1_1(
+            capo_ecs.types.requires_attributes._deserialize_aws_json_1_1(
                 data["requiresAttributes"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_aws_json_1_1(data: dict) -> TaskDefinition:
         import capo_ecs.types.task_definition_placement_constraints
 
         out["placement_constraints"] = (
-            capo_ecs.types.task_definition_placement_constraints.deserialize_aws_json_1_1(
+            capo_ecs.types.task_definition_placement_constraints._deserialize_aws_json_1_1(
                 data["placementConstraints"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_aws_json_1_1(data: dict) -> TaskDefinition:
         import capo_ecs.types.compatibility_list
 
         out["compatibilities"] = (
-            capo_ecs.types.compatibility_list.deserialize_aws_json_1_1(
+            capo_ecs.types.compatibility_list._deserialize_aws_json_1_1(
                 data["compatibilities"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_aws_json_1_1(data: dict) -> TaskDefinition:
         import capo_ecs.types.runtime_platform
 
         out["runtime_platform"] = (
-            capo_ecs.types.runtime_platform.deserialize_aws_json_1_1(
+            capo_ecs.types.runtime_platform._deserialize_aws_json_1_1(
                 data["runtimePlatform"]
             )
         )
@@ -173,7 +173,7 @@ def deserialize_aws_json_1_1(data: dict) -> TaskDefinition:
         import capo_ecs.types.compatibility_list
 
         out["requires_compatibilities"] = (
-            capo_ecs.types.compatibility_list.deserialize_aws_json_1_1(
+            capo_ecs.types.compatibility_list._deserialize_aws_json_1_1(
                 data["requiresCompatibilities"]
             )
         )
@@ -185,46 +185,46 @@ def deserialize_aws_json_1_1(data: dict) -> TaskDefinition:
         import capo_ecs.types.inference_accelerators
 
         out["inference_accelerators"] = (
-            capo_ecs.types.inference_accelerators.deserialize_aws_json_1_1(
+            capo_ecs.types.inference_accelerators._deserialize_aws_json_1_1(
                 data["inferenceAccelerators"]
             )
         )
     if data.get("pidMode") is not None:
         import capo_ecs.types.pid_mode
 
-        out["pid_mode"] = capo_ecs.types.pid_mode.deserialize_aws_json_1_1(
+        out["pid_mode"] = capo_ecs.types.pid_mode._deserialize_aws_json_1_1(
             data["pidMode"]
         )
     if data.get("ipcMode") is not None:
         import capo_ecs.types.ipc_mode
 
-        out["ipc_mode"] = capo_ecs.types.ipc_mode.deserialize_aws_json_1_1(
+        out["ipc_mode"] = capo_ecs.types.ipc_mode._deserialize_aws_json_1_1(
             data["ipcMode"]
         )
     if data.get("proxyConfiguration") is not None:
         import capo_ecs.types.proxy_configuration
 
         out["proxy_configuration"] = (
-            capo_ecs.types.proxy_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.proxy_configuration._deserialize_aws_json_1_1(
                 data["proxyConfiguration"]
             )
         )
     if data.get("registeredAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["registered_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["registered_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["registeredAt"]
         )
     if data.get("deregisteredAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["deregistered_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["deregistered_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["deregisteredAt"]
         )
     if data.get("deleteRequestedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["delete_requested_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["delete_requested_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["deleteRequestedAt"]
         )
     if data.get("registeredBy") is not None:
@@ -233,7 +233,7 @@ def deserialize_aws_json_1_1(data: dict) -> TaskDefinition:
         import capo_ecs.types.ephemeral_storage
 
         out["ephemeral_storage"] = (
-            capo_ecs.types.ephemeral_storage.deserialize_aws_json_1_1(
+            capo_ecs.types.ephemeral_storage._deserialize_aws_json_1_1(
                 data["ephemeralStorage"]
             )
         )
@@ -243,20 +243,20 @@ def deserialize_aws_json_1_1(data: dict) -> TaskDefinition:
         import capo_ecs.types.trusted_execution_configuration
 
         out["trusted_execution_configuration"] = (
-            capo_ecs.types.trusted_execution_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.trusted_execution_configuration._deserialize_aws_json_1_1(
                 data["trustedExecutionConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TaskDefinition) -> dict[str, Any]:
+def _redact_sensitive(value: TaskDefinition) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "container_definitions" in value:
         import capo_ecs.types.container_definitions
 
         out["container_definitions"] = (
-            capo_ecs.types.container_definitions.redact_sensitive(
+            capo_ecs.types.container_definitions._redact_sensitive(
                 value["container_definitions"]
             )
         )

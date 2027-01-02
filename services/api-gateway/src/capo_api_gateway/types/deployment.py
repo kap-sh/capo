@@ -24,7 +24,7 @@ class Deployment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Deployment:
+def _deserialize_json(data: dict) -> Deployment:
     out: Deployment = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -33,14 +33,14 @@ def deserialize_json(data: dict) -> Deployment:
     if data.get("createdDate") is not None:
         import capo_api_gateway.types.timestamp
 
-        out["created_date"] = capo_api_gateway.types.timestamp.deserialize_json(
+        out["created_date"] = capo_api_gateway.types.timestamp._deserialize_json(
             data["createdDate"]
         )
     if data.get("apiSummary") is not None:
         import capo_api_gateway.types.path_to_map_of_method_snapshot
 
         out["api_summary"] = (
-            capo_api_gateway.types.path_to_map_of_method_snapshot.deserialize_json(
+            capo_api_gateway.types.path_to_map_of_method_snapshot._deserialize_json(
                 data["apiSummary"]
             )
         )

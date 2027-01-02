@@ -17,13 +17,13 @@ class GetAccountActivityRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetAccountActivityRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetAccountActivityRequest) -> dict:
     out: dict = {}
     out["activityId"] = value["activity_id"]
     if "language_code" in value:
         import capo_freetier.types.language_code
 
-        out["languageCode"] = capo_freetier.types.language_code.serialize_aws_json_1_0(
+        out["languageCode"] = capo_freetier.types.language_code._serialize_aws_json_1_0(
             value["language_code"]
         )
     return out

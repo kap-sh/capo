@@ -21,7 +21,7 @@ class AliasICPRecordal(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> AliasICPRecordal:
+def _deserialize_xml(el: Element) -> AliasICPRecordal:
     out: AliasICPRecordal = {}  # type: ignore[typeddict-item]
     child_cname = el.find("CNAME")
     if child_cname is not None:
@@ -31,7 +31,7 @@ def deserialize_xml(el: Element) -> AliasICPRecordal:
         import capo_cloudfront.types.icp_recordal_status
 
         out["icp_recordal_status"] = (
-            capo_cloudfront.types.icp_recordal_status.deserialize_xml(
+            capo_cloudfront.types.icp_recordal_status._deserialize_xml(
                 child_icp_recordal_status
             )
         )

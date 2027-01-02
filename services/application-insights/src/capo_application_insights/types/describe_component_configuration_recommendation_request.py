@@ -32,7 +32,7 @@ class DescribeComponentConfigurationRecommendationRequest(TypedDict, closed=True
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: DescribeComponentConfigurationRecommendationRequest,
 ) -> dict:
     out: dict = {}
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(
     out["ComponentName"] = value["component_name"]
     import capo_application_insights.types.tier
 
-    out["Tier"] = capo_application_insights.types.tier.serialize_aws_json_1_1(
+    out["Tier"] = capo_application_insights.types.tier._serialize_aws_json_1_1(
         value["tier"]
     )
     if "workload_name" in value:
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(
         import capo_application_insights.types.recommendation_type
 
         out["RecommendationType"] = (
-            capo_application_insights.types.recommendation_type.serialize_aws_json_1_1(
+            capo_application_insights.types.recommendation_type._serialize_aws_json_1_1(
                 value["recommendation_type"]
             )
         )
@@ -57,20 +57,20 @@ def serialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeComponentConfigurationRecommendationRequest) -> dict:
+def _serialize_cbor(value: DescribeComponentConfigurationRecommendationRequest) -> dict:
     out: dict = {}
     out["ResourceGroupName"] = value["resource_group_name"]
     out["ComponentName"] = value["component_name"]
     import capo_application_insights.types.tier
 
-    out["Tier"] = capo_application_insights.types.tier.serialize_cbor(value["tier"])
+    out["Tier"] = capo_application_insights.types.tier._serialize_cbor(value["tier"])
     if "workload_name" in value:
         out["WorkloadName"] = value["workload_name"]
     if "recommendation_type" in value:
         import capo_application_insights.types.recommendation_type
 
         out["RecommendationType"] = (
-            capo_application_insights.types.recommendation_type.serialize_cbor(
+            capo_application_insights.types.recommendation_type._serialize_cbor(
                 value["recommendation_type"]
             )
         )

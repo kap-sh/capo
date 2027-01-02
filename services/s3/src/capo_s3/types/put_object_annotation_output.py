@@ -69,7 +69,7 @@ class PutObjectAnnotationOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> PutObjectAnnotationOutput:
+def _deserialize_xml(el: Element) -> PutObjectAnnotationOutput:
     out: PutObjectAnnotationOutput = {}  # type: ignore[typeddict-item]
     child_key = el.find("Key")
     if child_key is not None:

@@ -53,14 +53,14 @@ class VolumeStatusItem(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VolumeStatusItem:
+def _deserialize_ec2_query(el: Element) -> VolumeStatusItem:
     out: VolumeStatusItem = {}  # type: ignore[typeddict-item]
     child_actions = el.find("actionsSet")
     if child_actions is not None:
         import capo_ec2.types.volume_status_actions_list
 
         out["actions"] = (
-            capo_ec2.types.volume_status_actions_list.deserialize_ec2_query(
+            capo_ec2.types.volume_status_actions_list._deserialize_ec2_query(
                 child_actions
             )
         )
@@ -74,7 +74,7 @@ def deserialize_ec2_query(el: Element) -> VolumeStatusItem:
     if child_events is not None:
         import capo_ec2.types.volume_status_events_list
 
-        out["events"] = capo_ec2.types.volume_status_events_list.deserialize_ec2_query(
+        out["events"] = capo_ec2.types.volume_status_events_list._deserialize_ec2_query(
             child_events
         )
     child_volume_id = el.find("volumeId")
@@ -84,7 +84,7 @@ def deserialize_ec2_query(el: Element) -> VolumeStatusItem:
     if child_volume_status is not None:
         import capo_ec2.types.volume_status_info
 
-        out["volume_status"] = capo_ec2.types.volume_status_info.deserialize_ec2_query(
+        out["volume_status"] = capo_ec2.types.volume_status_info._deserialize_ec2_query(
             child_volume_status
         )
     child_attachment_statuses = el.find("attachmentStatuses")
@@ -92,7 +92,7 @@ def deserialize_ec2_query(el: Element) -> VolumeStatusItem:
         import capo_ec2.types.volume_status_attachment_status_list
 
         out["attachment_statuses"] = (
-            capo_ec2.types.volume_status_attachment_status_list.deserialize_ec2_query(
+            capo_ec2.types.volume_status_attachment_status_list._deserialize_ec2_query(
                 child_attachment_statuses
             )
         )
@@ -101,7 +101,7 @@ def deserialize_ec2_query(el: Element) -> VolumeStatusItem:
         import capo_ec2.types.initialization_status_details
 
         out["initialization_status_details"] = (
-            capo_ec2.types.initialization_status_details.deserialize_ec2_query(
+            capo_ec2.types.initialization_status_details._deserialize_ec2_query(
                 child_initialization_status_details
             )
         )
@@ -112,7 +112,7 @@ def deserialize_ec2_query(el: Element) -> VolumeStatusItem:
     if child_operator is not None:
         import capo_ec2.types.operator_response
 
-        out["operator"] = capo_ec2.types.operator_response.deserialize_ec2_query(
+        out["operator"] = capo_ec2.types.operator_response._deserialize_ec2_query(
             child_operator
         )
     child_multi_availability_zone_status_details = el.find(
@@ -122,7 +122,7 @@ def deserialize_ec2_query(el: Element) -> VolumeStatusItem:
         import capo_ec2.types.multi_availability_zone_status_details
 
         out["multi_availability_zone_status_details"] = (
-            capo_ec2.types.multi_availability_zone_status_details.deserialize_ec2_query(
+            capo_ec2.types.multi_availability_zone_status_details._deserialize_ec2_query(
                 child_multi_availability_zone_status_details
             )
         )

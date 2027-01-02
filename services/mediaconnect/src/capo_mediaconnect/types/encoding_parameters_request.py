@@ -18,7 +18,7 @@ class EncodingParametersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncodingParametersRequest) -> dict:
+def _serialize_json(value: EncodingParametersRequest) -> dict:
     out: dict = {}
     if "compression_factor" in value:
         out["compressionFactor"] = (
@@ -33,7 +33,7 @@ def serialize_json(value: EncodingParametersRequest) -> dict:
     if "encoder_profile" in value:
         import capo_mediaconnect.types.encoder_profile
 
-        out["encoderProfile"] = capo_mediaconnect.types.encoder_profile.serialize_json(
+        out["encoderProfile"] = capo_mediaconnect.types.encoder_profile._serialize_json(
             value["encoder_profile"]
         )
     return out

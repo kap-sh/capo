@@ -22,18 +22,18 @@ class AddPermissionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AddPermissionRequest) -> dict:
+def _serialize_aws_json_1_0(value: AddPermissionRequest) -> dict:
     out: dict = {}
     out["QueueUrl"] = value["queue_url"]
     out["Label"] = value["label"]
     import capo_sqs.types.aws_account_id_list
 
-    out["AWSAccountIds"] = capo_sqs.types.aws_account_id_list.serialize_aws_json_1_0(
+    out["AWSAccountIds"] = capo_sqs.types.aws_account_id_list._serialize_aws_json_1_0(
         value["aws_account_ids"]
     )
     import capo_sqs.types.action_name_list
 
-    out["Actions"] = capo_sqs.types.action_name_list.serialize_aws_json_1_0(
+    out["Actions"] = capo_sqs.types.action_name_list._serialize_aws_json_1_0(
         value["actions"]
     )
     return out

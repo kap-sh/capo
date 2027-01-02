@@ -13,7 +13,7 @@ class MessageBody(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> MessageBody:
+def _deserialize_aws_json_1_0(data: dict) -> MessageBody:
     out: MessageBody = {}  # type: ignore[typeddict-item]
     if data.get("Text") is not None:
         out["text"] = data["Text"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_0(data: dict) -> MessageBody:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> MessageBody:
+def _deserialize_cbor(data: dict) -> MessageBody:
     out: MessageBody = {}  # type: ignore[typeddict-item]
     if data.get("Text") is not None:
         out["text"] = data["Text"]

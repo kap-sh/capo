@@ -16,13 +16,13 @@ class UpdateWorkspaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateWorkspaceResponse:
+def _deserialize_json(data: dict) -> UpdateWorkspaceResponse:
     out: UpdateWorkspaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("workspaceStatus") is not None:
         import capo_iotsitewise.types.workspace_status
 
         out["workspace_status"] = (
-            capo_iotsitewise.types.workspace_status.deserialize_json(
+            capo_iotsitewise.types.workspace_status._deserialize_json(
                 data["workspaceStatus"]
             )
         )

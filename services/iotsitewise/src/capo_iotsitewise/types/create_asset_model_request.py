@@ -53,13 +53,13 @@ class CreateAssetModelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAssetModelRequest) -> dict:
+def _serialize_json(value: CreateAssetModelRequest) -> dict:
     out: dict = {}
     out["assetModelName"] = value["asset_model_name"]
     if "asset_model_type" in value:
         import capo_iotsitewise.types.asset_model_type
 
-        out["assetModelType"] = capo_iotsitewise.types.asset_model_type.serialize_json(
+        out["assetModelType"] = capo_iotsitewise.types.asset_model_type._serialize_json(
             value["asset_model_type"]
         )
     if "asset_model_id" in value:
@@ -72,7 +72,7 @@ def serialize_json(value: CreateAssetModelRequest) -> dict:
         import capo_iotsitewise.types.asset_model_property_definitions
 
         out["assetModelProperties"] = (
-            capo_iotsitewise.types.asset_model_property_definitions.serialize_json(
+            capo_iotsitewise.types.asset_model_property_definitions._serialize_json(
                 value["asset_model_properties"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_json(value: CreateAssetModelRequest) -> dict:
         import capo_iotsitewise.types.asset_model_hierarchy_definitions
 
         out["assetModelHierarchies"] = (
-            capo_iotsitewise.types.asset_model_hierarchy_definitions.serialize_json(
+            capo_iotsitewise.types.asset_model_hierarchy_definitions._serialize_json(
                 value["asset_model_hierarchies"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_json(value: CreateAssetModelRequest) -> dict:
         import capo_iotsitewise.types.asset_model_composite_model_definitions
 
         out["assetModelCompositeModels"] = (
-            capo_iotsitewise.types.asset_model_composite_model_definitions.serialize_json(
+            capo_iotsitewise.types.asset_model_composite_model_definitions._serialize_json(
                 value["asset_model_composite_models"]
             )
         )
@@ -97,5 +97,5 @@ def serialize_json(value: CreateAssetModelRequest) -> dict:
     if "tags" in value:
         import capo_iotsitewise.types.tag_map
 
-        out["tags"] = capo_iotsitewise.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_iotsitewise.types.tag_map._serialize_json(value["tags"])
     return out

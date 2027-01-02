@@ -14,7 +14,7 @@ class DeleteNotificationRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteNotificationRuleRequest) -> dict:
+def _serialize_json(value: DeleteNotificationRuleRequest) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     return out

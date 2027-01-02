@@ -23,12 +23,12 @@ ProviderEndpointConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProviderEndpointConfiguration:
+def _deserialize_json(data: dict) -> ProviderEndpointConfiguration:
     if data.get("marketplaceConfiguration") is not None:
         import capo_entityresolution.types.provider_marketplace_configuration
 
         return {
-            "marketplaceConfiguration": capo_entityresolution.types.provider_marketplace_configuration.deserialize_json(
+            "marketplaceConfiguration": capo_entityresolution.types.provider_marketplace_configuration._deserialize_json(
                 data["marketplaceConfiguration"]
             )
         }

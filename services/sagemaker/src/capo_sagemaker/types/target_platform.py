@@ -22,44 +22,44 @@ class TargetPlatform(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetPlatform) -> dict:
+def _serialize_aws_json_1_1(value: TargetPlatform) -> dict:
     out: dict = {}
     if "os" in value:
         import capo_sagemaker.types.target_platform_os
 
-        out["Os"] = capo_sagemaker.types.target_platform_os.serialize_aws_json_1_1(
+        out["Os"] = capo_sagemaker.types.target_platform_os._serialize_aws_json_1_1(
             value["os"]
         )
     if "arch" in value:
         import capo_sagemaker.types.target_platform_arch
 
-        out["Arch"] = capo_sagemaker.types.target_platform_arch.serialize_aws_json_1_1(
+        out["Arch"] = capo_sagemaker.types.target_platform_arch._serialize_aws_json_1_1(
             value["arch"]
         )
     if "accelerator" in value:
         import capo_sagemaker.types.target_platform_accelerator
 
         out["Accelerator"] = (
-            capo_sagemaker.types.target_platform_accelerator.serialize_aws_json_1_1(
+            capo_sagemaker.types.target_platform_accelerator._serialize_aws_json_1_1(
                 value["accelerator"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TargetPlatform:
+def _deserialize_aws_json_1_1(data: dict) -> TargetPlatform:
     out: TargetPlatform = {}  # type: ignore[typeddict-item]
     if data.get("Os") is not None:
         import capo_sagemaker.types.target_platform_os
 
-        out["os"] = capo_sagemaker.types.target_platform_os.deserialize_aws_json_1_1(
+        out["os"] = capo_sagemaker.types.target_platform_os._deserialize_aws_json_1_1(
             data["Os"]
         )
     if data.get("Arch") is not None:
         import capo_sagemaker.types.target_platform_arch
 
         out["arch"] = (
-            capo_sagemaker.types.target_platform_arch.deserialize_aws_json_1_1(
+            capo_sagemaker.types.target_platform_arch._deserialize_aws_json_1_1(
                 data["Arch"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> TargetPlatform:
         import capo_sagemaker.types.target_platform_accelerator
 
         out["accelerator"] = (
-            capo_sagemaker.types.target_platform_accelerator.deserialize_aws_json_1_1(
+            capo_sagemaker.types.target_platform_accelerator._deserialize_aws_json_1_1(
                 data["Accelerator"]
             )
         )

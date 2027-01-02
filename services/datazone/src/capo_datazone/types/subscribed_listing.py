@@ -31,7 +31,7 @@ class SubscribedListing(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SubscribedListing:
+def _deserialize_json(data: dict) -> SubscribedListing:
     out: SubscribedListing = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> SubscribedListing:
     if data.get("item") is not None:
         import capo_datazone.types.subscribed_listing_item
 
-        out["item"] = capo_datazone.types.subscribed_listing_item.deserialize_json(
+        out["item"] = capo_datazone.types.subscribed_listing_item._deserialize_json(
             data["item"]
         )
     else:
@@ -64,14 +64,14 @@ def deserialize_json(data: dict) -> SubscribedListing:
     return out
 
 
-def redact_sensitive(value: SubscribedListing) -> dict[str, Any]:
+def _redact_sensitive(value: SubscribedListing) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
     if "item" in value:
         import capo_datazone.types.subscribed_listing_item
 
-        out["item"] = capo_datazone.types.subscribed_listing_item.redact_sensitive(
+        out["item"] = capo_datazone.types.subscribed_listing_item._redact_sensitive(
             value["item"]
         )
     return out

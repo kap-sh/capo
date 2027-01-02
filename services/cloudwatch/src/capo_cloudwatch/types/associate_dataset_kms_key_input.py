@@ -19,7 +19,7 @@ class AssociateDatasetKmsKeyInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AssociateDatasetKmsKeyInput) -> dict:
+def _serialize_aws_json_1_0(value: AssociateDatasetKmsKeyInput) -> dict:
     out: dict = {}
     if "dataset_identifier" in value:
         out["DatasetIdentifier"] = value["dataset_identifier"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_0(value: AssociateDatasetKmsKeyInput) -> dict:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AssociateDatasetKmsKeyInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -42,7 +42,7 @@ def serialize_query(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssociateDatasetKmsKeyInput) -> dict:
+def _serialize_cbor(value: AssociateDatasetKmsKeyInput) -> dict:
     out: dict = {}
     if "dataset_identifier" in value:
         out["DatasetIdentifier"] = value["dataset_identifier"]

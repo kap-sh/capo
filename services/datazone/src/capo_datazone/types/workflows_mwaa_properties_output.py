@@ -9,7 +9,7 @@ class WorkflowsMwaaPropertiesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkflowsMwaaPropertiesOutput:
+def _deserialize_json(data: dict) -> WorkflowsMwaaPropertiesOutput:
     out: WorkflowsMwaaPropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("mwaaEnvironmentName") is not None:
         out["mwaa_environment_name"] = data["mwaaEnvironmentName"]

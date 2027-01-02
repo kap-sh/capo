@@ -19,7 +19,7 @@ class ListRestoreAccessBackupVaultsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRestoreAccessBackupVaultsOutput:
+def _deserialize_json(data: dict) -> ListRestoreAccessBackupVaultsOutput:
     out: ListRestoreAccessBackupVaultsOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListRestoreAccessBackupVaultsOutput:
         import capo_backup.types.restore_access_backup_vault_list
 
         out["restore_access_backup_vaults"] = (
-            capo_backup.types.restore_access_backup_vault_list.deserialize_json(
+            capo_backup.types.restore_access_backup_vault_list._deserialize_json(
                 data["RestoreAccessBackupVaults"]
             )
         )

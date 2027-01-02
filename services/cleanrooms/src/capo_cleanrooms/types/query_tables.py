@@ -9,9 +9,9 @@ QueryTables: TypeAlias = list["capo_cleanrooms.types.table_alias.TableAlias"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryTables) -> list:
+def _serialize_json(value: QueryTables) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> QueryTables:
+def _deserialize_json(data: list) -> QueryTables:
     return [item for item in data if item is not None]

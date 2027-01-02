@@ -187,7 +187,7 @@ class AsyncAmplifyBackendClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncAmplifyBackendClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -264,7 +264,7 @@ class AsyncAmplifyBackendClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CloneBackend")
         )
         input_: capo_amplifybackend.types.clone_backend_request.CloneBackendRequest = {
@@ -328,7 +328,7 @@ class AsyncAmplifyBackendClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBackend")
         )
         input_: capo_amplifybackend.types.create_backend_request.CreateBackendRequest = {}
@@ -397,7 +397,7 @@ class AsyncAmplifyBackendClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBackendAPI")
         )
         input_: capo_amplifybackend.types.create_backend_api_request.CreateBackendAPIRequest = {
@@ -468,12 +468,12 @@ class AsyncAmplifyBackendClient:
             import capo_amplifybackend.types.create_backend_auth_request
 
             return (
-                capo_amplifybackend.types.create_backend_auth_request.redact_sensitive(
+                capo_amplifybackend.types.create_backend_auth_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateBackendAuth", redact_input=_redact_input),
         )
@@ -533,7 +533,7 @@ class AsyncAmplifyBackendClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBackendConfig")
         )
         input_: capo_amplifybackend.types.create_backend_config_request.CreateBackendConfigRequest = {
@@ -594,7 +594,7 @@ class AsyncAmplifyBackendClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBackendStorage")
         )
         input_: capo_amplifybackend.types.create_backend_storage_request.CreateBackendStorageRequest = {
@@ -649,7 +649,7 @@ class AsyncAmplifyBackendClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateToken")
         )
         input_: capo_amplifybackend.types.create_token_request.CreateTokenRequest = {
@@ -700,7 +700,7 @@ class AsyncAmplifyBackendClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBackend")
         )
         input_: capo_amplifybackend.types.delete_backend_request.DeleteBackendRequest = {
@@ -760,7 +760,7 @@ class AsyncAmplifyBackendClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBackendAPI")
         )
         input_: capo_amplifybackend.types.delete_backend_api_request.DeleteBackendAPIRequest = {
@@ -818,7 +818,7 @@ class AsyncAmplifyBackendClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBackendAuth")
         )
         input_: capo_amplifybackend.types.delete_backend_auth_request.DeleteBackendAuthRequest = {
@@ -878,7 +878,7 @@ class AsyncAmplifyBackendClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBackendStorage")
         )
         input_: capo_amplifybackend.types.delete_backend_storage_request.DeleteBackendStorageRequest = {
@@ -934,7 +934,7 @@ class AsyncAmplifyBackendClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteToken")
         )
         input_: capo_amplifybackend.types.delete_token_request.DeleteTokenRequest = {
@@ -988,7 +988,7 @@ class AsyncAmplifyBackendClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GenerateBackendAPIModels")
         )
         input_: capo_amplifybackend.types.generate_backend_api_models_request.GenerateBackendAPIModelsRequest = {
@@ -1044,7 +1044,7 @@ class AsyncAmplifyBackendClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBackend")
         )
         input_: capo_amplifybackend.types.get_backend_request.GetBackendRequest = {
@@ -1103,7 +1103,7 @@ class AsyncAmplifyBackendClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBackendAPI")
         )
         input_: capo_amplifybackend.types.get_backend_api_request.GetBackendAPIRequest = {
@@ -1161,7 +1161,7 @@ class AsyncAmplifyBackendClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBackendAPIModels")
         )
         input_: capo_amplifybackend.types.get_backend_api_models_request.GetBackendAPIModelsRequest = {
@@ -1222,11 +1222,13 @@ class AsyncAmplifyBackendClient:
         ) -> dict[str, Any]:
             import capo_amplifybackend.types.get_backend_auth_response
 
-            return capo_amplifybackend.types.get_backend_auth_response.redact_sensitive(
-                output
+            return (
+                capo_amplifybackend.types.get_backend_auth_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetBackendAuth", redact_output=_redact_output),
         )
@@ -1283,7 +1285,7 @@ class AsyncAmplifyBackendClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBackendJob")
         )
         input_: capo_amplifybackend.types.get_backend_job_request.GetBackendJobRequest = {
@@ -1338,7 +1340,7 @@ class AsyncAmplifyBackendClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBackendStorage")
         )
         input_: capo_amplifybackend.types.get_backend_storage_request.GetBackendStorageRequest = {
@@ -1392,7 +1394,7 @@ class AsyncAmplifyBackendClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetToken")
         )
         input_: capo_amplifybackend.types.get_token_request.GetTokenRequest = {
@@ -1456,7 +1458,7 @@ class AsyncAmplifyBackendClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportBackendAuth")
         )
         input_: capo_amplifybackend.types.import_backend_auth_request.ImportBackendAuthRequest = {
@@ -1522,7 +1524,7 @@ class AsyncAmplifyBackendClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportBackendStorage")
         )
         input_: capo_amplifybackend.types.import_backend_storage_request.ImportBackendStorageRequest = {
@@ -1590,7 +1592,7 @@ class AsyncAmplifyBackendClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBackendJobs")
         )
         input_: capo_amplifybackend.types.list_backend_jobs_request.ListBackendJobsRequest = {
@@ -1650,7 +1652,7 @@ class AsyncAmplifyBackendClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListS3Buckets")
         )
         input_: capo_amplifybackend.types.list_s3_buckets_request.ListS3BucketsRequest = {}
@@ -1703,7 +1705,7 @@ class AsyncAmplifyBackendClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveAllBackends")
         )
         input_: capo_amplifybackend.types.remove_all_backends_request.RemoveAllBackendsRequest = {
@@ -1754,7 +1756,7 @@ class AsyncAmplifyBackendClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveBackendConfig")
         )
         input_: capo_amplifybackend.types.remove_backend_config_request.RemoveBackendConfigRequest = {
@@ -1813,7 +1815,7 @@ class AsyncAmplifyBackendClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBackendAPI")
         )
         input_: capo_amplifybackend.types.update_backend_api_request.UpdateBackendAPIRequest = {
@@ -1881,12 +1883,12 @@ class AsyncAmplifyBackendClient:
             import capo_amplifybackend.types.update_backend_auth_request
 
             return (
-                capo_amplifybackend.types.update_backend_auth_request.redact_sensitive(
+                capo_amplifybackend.types.update_backend_auth_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateBackendAuth", redact_input=_redact_input),
         )
@@ -1945,7 +1947,7 @@ class AsyncAmplifyBackendClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBackendConfig")
         )
         input_: capo_amplifybackend.types.update_backend_config_request.UpdateBackendConfigRequest = {
@@ -2006,7 +2008,7 @@ class AsyncAmplifyBackendClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBackendJob")
         )
         input_: capo_amplifybackend.types.update_backend_job_request.UpdateBackendJobRequest = {
@@ -2069,7 +2071,7 @@ class AsyncAmplifyBackendClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBackendStorage")
         )
         input_: capo_amplifybackend.types.update_backend_storage_request.UpdateBackendStorageRequest = {

@@ -22,7 +22,7 @@ class ClusterFsxLustreConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterFsxLustreConfig) -> dict:
+def _serialize_aws_json_1_1(value: ClusterFsxLustreConfig) -> dict:
     out: dict = {}
     out["DnsName"] = value["dns_name"]
     out["MountName"] = value["mount_name"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: ClusterFsxLustreConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ClusterFsxLustreConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterFsxLustreConfig:
     out: ClusterFsxLustreConfig = {}  # type: ignore[typeddict-item]
     if data.get("DnsName") is not None:
         out["dns_name"] = data["DnsName"]

@@ -14,14 +14,14 @@ class AgentDescriptor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentDescriptor) -> dict:
+def _serialize_json(value: AgentDescriptor) -> dict:
     out: dict = {}
     if "alias_arn" in value:
         out["aliasArn"] = value["alias_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> AgentDescriptor:
+def _deserialize_json(data: dict) -> AgentDescriptor:
     out: AgentDescriptor = {}  # type: ignore[typeddict-item]
     if data.get("aliasArn") is not None:
         out["alias_arn"] = data["aliasArn"]

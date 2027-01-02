@@ -31,12 +31,12 @@ class CreateIAMPolicyAssignmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIAMPolicyAssignmentRequest) -> dict:
+def _serialize_json(value: CreateIAMPolicyAssignmentRequest) -> dict:
     out: dict = {}
     out["AssignmentName"] = value["assignment_name"]
     import capo_quicksight.types.assignment_status
 
-    out["AssignmentStatus"] = capo_quicksight.types.assignment_status.serialize_json(
+    out["AssignmentStatus"] = capo_quicksight.types.assignment_status._serialize_json(
         value["assignment_status"]
     )
     if "policy_arn" in value:
@@ -44,7 +44,7 @@ def serialize_json(value: CreateIAMPolicyAssignmentRequest) -> dict:
     if "identities" in value:
         import capo_quicksight.types.identity_map
 
-        out["Identities"] = capo_quicksight.types.identity_map.serialize_json(
+        out["Identities"] = capo_quicksight.types.identity_map._serialize_json(
             value["identities"]
         )
     return out

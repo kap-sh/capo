@@ -31,7 +31,7 @@ class NexGuardFileMarkerSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NexGuardFileMarkerSettings) -> dict:
+def _serialize_json(value: NexGuardFileMarkerSettings) -> dict:
     out: dict = {}
     if "license" in value:
         out["license"] = value["license"]
@@ -42,13 +42,13 @@ def serialize_json(value: NexGuardFileMarkerSettings) -> dict:
     if "strength" in value:
         import capo_mediaconvert.types.watermarking_strength
 
-        out["strength"] = capo_mediaconvert.types.watermarking_strength.serialize_json(
+        out["strength"] = capo_mediaconvert.types.watermarking_strength._serialize_json(
             value["strength"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> NexGuardFileMarkerSettings:
+def _deserialize_json(data: dict) -> NexGuardFileMarkerSettings:
     out: NexGuardFileMarkerSettings = {}  # type: ignore[typeddict-item]
     if data.get("license") is not None:
         out["license"] = data["license"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> NexGuardFileMarkerSettings:
         import capo_mediaconvert.types.watermarking_strength
 
         out["strength"] = (
-            capo_mediaconvert.types.watermarking_strength.deserialize_json(
+            capo_mediaconvert.types.watermarking_strength._deserialize_json(
                 data["strength"]
             )
         )

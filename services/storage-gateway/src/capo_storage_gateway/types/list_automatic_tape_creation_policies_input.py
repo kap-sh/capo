@@ -13,7 +13,7 @@ class ListAutomaticTapeCreationPoliciesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAutomaticTapeCreationPoliciesInput) -> dict:
+def _serialize_aws_json_1_1(value: ListAutomaticTapeCreationPoliciesInput) -> dict:
     out: dict = {}
     if "gateway_arn" in value:
         out["GatewayARN"] = value["gateway_arn"]

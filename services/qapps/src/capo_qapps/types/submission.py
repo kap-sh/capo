@@ -19,7 +19,7 @@ class Submission(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Submission:
+def _deserialize_json(data: dict) -> Submission:
     out: Submission = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> Submission:
     if data.get("timestamp") is not None:
         import capo_qapps.types.q_apps_timestamp
 
-        out["timestamp"] = capo_qapps.types.q_apps_timestamp.deserialize_json(
+        out["timestamp"] = capo_qapps.types.q_apps_timestamp._deserialize_json(
             data["timestamp"]
         )
     return out

@@ -36,7 +36,7 @@ class ShareDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ShareDetails:
+def _deserialize_json(data: dict) -> ShareDetails:
     out: ShareDetails = {}  # type: ignore[typeddict-item]
     if data.get("shareId") is not None:
         out["share_id"] = data["shareId"]
@@ -57,13 +57,13 @@ def deserialize_json(data: dict) -> ShareDetails:
     if data.get("creationTime") is not None:
         import capo_omics.types.creation_time
 
-        out["creation_time"] = capo_omics.types.creation_time.deserialize_json(
+        out["creation_time"] = capo_omics.types.creation_time._deserialize_json(
             data["creationTime"]
         )
     if data.get("updateTime") is not None:
         import capo_omics.types.update_time
 
-        out["update_time"] = capo_omics.types.update_time.deserialize_json(
+        out["update_time"] = capo_omics.types.update_time._deserialize_json(
             data["updateTime"]
         )
     return out

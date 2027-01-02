@@ -35,7 +35,7 @@ class CreateIdentityProviderRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIdentityProviderRequest) -> dict:
+def _serialize_json(value: CreateIdentityProviderRequest) -> dict:
     out: dict = {}
     out["portalArn"] = value["portal_arn"]
     out["identityProviderName"] = value["identity_provider_name"]
@@ -43,7 +43,7 @@ def serialize_json(value: CreateIdentityProviderRequest) -> dict:
     import capo_workspaces_web.types.identity_provider_details
 
     out["identityProviderDetails"] = (
-        capo_workspaces_web.types.identity_provider_details.serialize_json(
+        capo_workspaces_web.types.identity_provider_details._serialize_json(
             value["identity_provider_details"]
         )
     )
@@ -52,11 +52,11 @@ def serialize_json(value: CreateIdentityProviderRequest) -> dict:
     if "tags" in value:
         import capo_workspaces_web.types.tag_list
 
-        out["tags"] = capo_workspaces_web.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_workspaces_web.types.tag_list._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateIdentityProviderRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateIdentityProviderRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "identity_provider_name" in value:
         out["identity_provider_name"] = "*** Sensitive Data Redacted ***"
@@ -65,5 +65,7 @@ def redact_sensitive(value: CreateIdentityProviderRequest) -> dict[str, Any]:
     if "tags" in value:
         import capo_workspaces_web.types.tag_list
 
-        out["tags"] = capo_workspaces_web.types.tag_list.redact_sensitive(value["tags"])
+        out["tags"] = capo_workspaces_web.types.tag_list._redact_sensitive(
+            value["tags"]
+        )
     return out

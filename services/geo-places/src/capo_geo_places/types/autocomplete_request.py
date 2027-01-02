@@ -46,7 +46,7 @@ class AutocompleteRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutocompleteRequest) -> dict:
+def _serialize_json(value: AutocompleteRequest) -> dict:
     out: dict = {}
     out["QueryText"] = value["query_text"]
     if "max_results" in value:
@@ -54,26 +54,26 @@ def serialize_json(value: AutocompleteRequest) -> dict:
     if "bias_position" in value:
         import capo_geo_places.types.position
 
-        out["BiasPosition"] = capo_geo_places.types.position.serialize_json(
+        out["BiasPosition"] = capo_geo_places.types.position._serialize_json(
             value["bias_position"]
         )
     if "filter" in value:
         import capo_geo_places.types.autocomplete_filter
 
-        out["Filter"] = capo_geo_places.types.autocomplete_filter.serialize_json(
+        out["Filter"] = capo_geo_places.types.autocomplete_filter._serialize_json(
             value["filter"]
         )
     if "postal_code_mode" in value:
         import capo_geo_places.types.postal_code_mode
 
-        out["PostalCodeMode"] = capo_geo_places.types.postal_code_mode.serialize_json(
+        out["PostalCodeMode"] = capo_geo_places.types.postal_code_mode._serialize_json(
             value["postal_code_mode"]
         )
     if "additional_features" in value:
         import capo_geo_places.types.autocomplete_additional_feature_list
 
         out["AdditionalFeatures"] = (
-            capo_geo_places.types.autocomplete_additional_feature_list.serialize_json(
+            capo_geo_places.types.autocomplete_additional_feature_list._serialize_json(
                 value["additional_features"]
             )
         )
@@ -85,14 +85,14 @@ def serialize_json(value: AutocompleteRequest) -> dict:
         import capo_geo_places.types.autocomplete_intended_use
 
         out["IntendedUse"] = (
-            capo_geo_places.types.autocomplete_intended_use.serialize_json(
+            capo_geo_places.types.autocomplete_intended_use._serialize_json(
                 value["intended_use"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AutocompleteRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AutocompleteRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_text" in value:
         out["query_text"] = "*** Sensitive Data Redacted ***"
@@ -101,7 +101,7 @@ def redact_sensitive(value: AutocompleteRequest) -> dict[str, Any]:
     if "filter" in value:
         import capo_geo_places.types.autocomplete_filter
 
-        out["filter"] = capo_geo_places.types.autocomplete_filter.redact_sensitive(
+        out["filter"] = capo_geo_places.types.autocomplete_filter._redact_sensitive(
             value["filter"]
         )
     if "political_view" in value:

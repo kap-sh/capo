@@ -9,7 +9,7 @@ SnapshotList: TypeAlias = list["capo_redshift_serverless.types.snapshot.Snapshot
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SnapshotList:
+def _deserialize_aws_json_1_1(data: list) -> SnapshotList:
     import capo_redshift_serverless.types.snapshot
 
     out: SnapshotList = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> SnapshotList:
         if item is None:
             continue
         out.append(
-            capo_redshift_serverless.types.snapshot.deserialize_aws_json_1_1(item)
+            capo_redshift_serverless.types.snapshot._deserialize_aws_json_1_1(item)
         )
     return out

@@ -11,12 +11,12 @@ SuggestedFixes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SuggestedFixes:
+def _deserialize_json(data: list) -> SuggestedFixes:
     import capo_codeguru_security.types.suggested_fix
 
     out: SuggestedFixes = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codeguru_security.types.suggested_fix.deserialize_json(item))
+        out.append(capo_codeguru_security.types.suggested_fix._deserialize_json(item))
     return out

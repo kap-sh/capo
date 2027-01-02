@@ -24,12 +24,12 @@ class SearchActionConnectorsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchActionConnectorsRequest) -> dict:
+def _serialize_json(value: SearchActionConnectorsRequest) -> dict:
     out: dict = {}
     import capo_quicksight.types.action_connector_search_filter_list
 
     out["Filters"] = (
-        capo_quicksight.types.action_connector_search_filter_list.serialize_json(
+        capo_quicksight.types.action_connector_search_filter_list._serialize_json(
             value["filters"]
         )
     )

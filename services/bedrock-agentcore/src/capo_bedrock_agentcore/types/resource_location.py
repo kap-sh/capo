@@ -19,7 +19,7 @@ ResourceLocation: TypeAlias = ResourceLocationS3Member | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceLocation) -> dict:
+def _serialize_json(value: ResourceLocation) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ResourceLocation: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,18 +28,18 @@ def serialize_json(value: ResourceLocation) -> dict:
         import capo_bedrock_agentcore.types.s3_location
 
         return {
-            "s3": capo_bedrock_agentcore.types.s3_location.serialize_json(value["s3"])
+            "s3": capo_bedrock_agentcore.types.s3_location._serialize_json(value["s3"])
         }
     else:
         raise SerializationError("ResourceLocation: no variant present")
 
 
-def deserialize_json(data: dict) -> ResourceLocation:
+def _deserialize_json(data: dict) -> ResourceLocation:
     if data.get("s3") is not None:
         import capo_bedrock_agentcore.types.s3_location
 
         return {
-            "s3": capo_bedrock_agentcore.types.s3_location.deserialize_json(data["s3"])
+            "s3": capo_bedrock_agentcore.types.s3_location._deserialize_json(data["s3"])
         }
     else:
         name = next(

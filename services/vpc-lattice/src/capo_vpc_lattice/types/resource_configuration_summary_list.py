@@ -11,7 +11,7 @@ ResourceConfigurationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResourceConfigurationSummaryList:
+def _deserialize_json(data: list) -> ResourceConfigurationSummaryList:
     import capo_vpc_lattice.types.resource_configuration_summary
 
     out: ResourceConfigurationSummaryList = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> ResourceConfigurationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_vpc_lattice.types.resource_configuration_summary.deserialize_json(item)
+            capo_vpc_lattice.types.resource_configuration_summary._deserialize_json(
+                item
+            )
         )
     return out

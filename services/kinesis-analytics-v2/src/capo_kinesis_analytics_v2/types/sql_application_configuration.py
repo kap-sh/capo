@@ -22,25 +22,27 @@ class SqlApplicationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SqlApplicationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SqlApplicationConfiguration) -> dict:
     out: dict = {}
     if "inputs" in value:
         import capo_kinesis_analytics_v2.types.inputs
 
-        out["Inputs"] = capo_kinesis_analytics_v2.types.inputs.serialize_aws_json_1_1(
+        out["Inputs"] = capo_kinesis_analytics_v2.types.inputs._serialize_aws_json_1_1(
             value["inputs"]
         )
     if "outputs" in value:
         import capo_kinesis_analytics_v2.types.outputs
 
-        out["Outputs"] = capo_kinesis_analytics_v2.types.outputs.serialize_aws_json_1_1(
-            value["outputs"]
+        out["Outputs"] = (
+            capo_kinesis_analytics_v2.types.outputs._serialize_aws_json_1_1(
+                value["outputs"]
+            )
         )
     if "reference_data_sources" in value:
         import capo_kinesis_analytics_v2.types.reference_data_sources
 
         out["ReferenceDataSources"] = (
-            capo_kinesis_analytics_v2.types.reference_data_sources.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.reference_data_sources._serialize_aws_json_1_1(
                 value["reference_data_sources"]
             )
         )

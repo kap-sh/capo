@@ -335,7 +335,7 @@ class DevOpsAgentClient:
         self.service_resource = ServiceResource(self)
         self.trigger_resource = TriggerResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -415,7 +415,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAsset")
         )
         input_: capo_devops_agent.types.create_asset_request.CreateAssetRequest = {
@@ -485,7 +485,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAssetFile")
         )
         input_: capo_devops_agent.types.create_asset_file_request.CreateAssetFileRequest = {
@@ -564,7 +564,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBacklogTask")
         )
         input_: capo_devops_agent.types.create_backlog_task_request.CreateBacklogTaskRequest = {
@@ -631,7 +631,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateChat")
         )
         input_: capo_devops_agent.types.create_chat_request.CreateChatRequest = {
@@ -698,7 +698,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTrigger")
         )
         input_: capo_devops_agent.types.create_trigger_request.CreateTriggerRequest = {
@@ -761,7 +761,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAsset")
         )
         input_: capo_devops_agent.types.delete_asset_request.DeleteAssetRequest = {
@@ -819,7 +819,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAssetFile")
         )
         input_: capo_devops_agent.types.delete_asset_file_request.DeleteAssetFileRequest = {
@@ -876,7 +876,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTrigger")
         )
         input_: capo_devops_agent.types.delete_trigger_request.DeleteTriggerRequest = {
@@ -924,7 +924,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccountUsage")
         )
         input_: capo_devops_agent.types.get_account_usage_input.GetAccountUsageInput = {}
@@ -979,7 +979,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAsset")
         )
         input_: capo_devops_agent.types.get_asset_request.GetAssetRequest = {
@@ -1039,7 +1039,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAssetContent")
         )
         input_: capo_devops_agent.types.get_asset_content_request.GetAssetContentRequest = {
@@ -1101,7 +1101,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAssetFile")
         )
         input_: capo_devops_agent.types.get_asset_file_request.GetAssetFileRequest = {
@@ -1160,7 +1160,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBacklogTask")
         )
         input_: capo_devops_agent.types.get_backlog_task_request.GetBacklogTaskRequest = {
@@ -1216,7 +1216,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetChat")
         )
         input_: capo_devops_agent.types.get_chat_request.GetChatRequest = {
@@ -1276,7 +1276,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRecommendation")
         )
         input_: capo_devops_agent.types.get_recommendation_request.GetRecommendationRequest = {
@@ -1334,7 +1334,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTrigger")
         )
         input_: capo_devops_agent.types.get_trigger_request.GetTriggerRequest = {
@@ -1396,7 +1396,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssetFiles")
         )
         input_: capo_devops_agent.types.list_asset_files_request.ListAssetFilesRequest = {
@@ -1494,7 +1494,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssets")
         )
         input_: capo_devops_agent.types.list_assets_request.ListAssetsRequest = {
@@ -1589,7 +1589,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssetTypes")
         )
         input_: capo_devops_agent.types.list_asset_types_request.ListAssetTypesRequest = {}
@@ -1674,7 +1674,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssetVersions")
         )
         input_: capo_devops_agent.types.list_asset_versions_request.ListAssetVersionsRequest = {
@@ -1772,7 +1772,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBacklogTasks")
         )
         input_: capo_devops_agent.types.list_backlog_tasks_request.ListBacklogTasksRequest = {
@@ -1877,7 +1877,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListChats")
         )
         input_: capo_devops_agent.types.list_chats_request.ListChatsRequest = {
@@ -1944,7 +1944,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExecutions")
         )
         input_: capo_devops_agent.types.list_executions_request.ListExecutionsRequest = {
@@ -2036,7 +2036,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGoals")
         )
         input_: capo_devops_agent.types.list_goals_request.ListGoalsRequest = {
@@ -2135,7 +2135,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListJournalRecords")
         )
         input_: capo_devops_agent.types.list_journal_records_request.ListJournalRecordsRequest = {
@@ -2228,7 +2228,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPendingMessages")
         )
         input_: capo_devops_agent.types.list_pending_messages_request.ListPendingMessagesRequest = {
@@ -2298,7 +2298,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecommendations")
         )
         input_: capo_devops_agent.types.list_recommendations_request.ListRecommendationsRequest = {
@@ -2363,7 +2363,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_devops_agent.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -2422,7 +2422,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTriggers")
         )
         input_: capo_devops_agent.types.list_triggers_request.ListTriggersRequest = {
@@ -2528,11 +2528,11 @@ class DevOpsAgentClient:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.send_message_response
 
-            return capo_devops_agent.types.send_message_response.redact_sensitive(
+            return capo_devops_agent.types.send_message_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SendMessage", redact_output=_redact_output),
         )
@@ -2600,7 +2600,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_devops_agent.types.tag_resource_request.TagResourceRequest = {
@@ -2656,7 +2656,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_devops_agent.types.untag_resource_request.UntagResourceRequest = {
@@ -2726,7 +2726,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApprovalAction")
         )
         input_: capo_devops_agent.types.update_approval_action_request.UpdateApprovalActionRequest = {
@@ -2797,7 +2797,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAsset")
         )
         input_: capo_devops_agent.types.update_asset_request.UpdateAssetRequest = {
@@ -2870,7 +2870,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAssetFile")
         )
         input_: capo_devops_agent.types.update_asset_file_request.UpdateAssetFileRequest = {
@@ -2940,7 +2940,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBacklogTask")
         )
         input_: capo_devops_agent.types.update_backlog_task_request.UpdateBacklogTaskRequest = {
@@ -3009,7 +3009,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateChat")
         )
         input_: capo_devops_agent.types.update_chat_request.UpdateChatRequest = {
@@ -3078,7 +3078,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGoal")
         )
         input_: capo_devops_agent.types.update_goal_request.UpdateGoalRequest = {
@@ -3147,7 +3147,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRecommendation")
         )
         input_: capo_devops_agent.types.update_recommendation_request.UpdateRecommendationRequest = {
@@ -3214,7 +3214,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTrigger")
         )
         input_: capo_devops_agent.types.update_trigger_request.UpdateTriggerRequest = {
@@ -3296,7 +3296,7 @@ class DevOpsAgentClient:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.create_agent_space_input
 
-            return capo_devops_agent.types.create_agent_space_input.redact_sensitive(
+            return capo_devops_agent.types.create_agent_space_input._redact_sensitive(
                 input_
             )
 
@@ -3305,11 +3305,11 @@ class DevOpsAgentClient:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.create_agent_space_output
 
-            return capo_devops_agent.types.create_agent_space_output.redact_sensitive(
+            return capo_devops_agent.types.create_agent_space_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAgentSpace",
@@ -3391,11 +3391,11 @@ class DevOpsAgentClient:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.get_agent_space_output
 
-            return capo_devops_agent.types.get_agent_space_output.redact_sensitive(
+            return capo_devops_agent.types.get_agent_space_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAgentSpace", redact_output=_redact_output),
         )
@@ -3472,7 +3472,7 @@ class DevOpsAgentClient:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.update_agent_space_input
 
-            return capo_devops_agent.types.update_agent_space_input.redact_sensitive(
+            return capo_devops_agent.types.update_agent_space_input._redact_sensitive(
                 input_
             )
 
@@ -3481,11 +3481,11 @@ class DevOpsAgentClient:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.update_agent_space_output
 
-            return capo_devops_agent.types.update_agent_space_output.redact_sensitive(
+            return capo_devops_agent.types.update_agent_space_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAgentSpace",
@@ -3553,7 +3553,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAgentSpace")
         )
         input_: capo_devops_agent.types.delete_agent_space_input.DeleteAgentSpaceInput = {
@@ -3607,7 +3607,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableOperatorApp")
         )
         input_: capo_devops_agent.types.disable_operator_app_input.DisableOperatorAppInput = {
@@ -3686,11 +3686,11 @@ class DevOpsAgentClient:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.enable_operator_app_input
 
-            return capo_devops_agent.types.enable_operator_app_input.redact_sensitive(
+            return capo_devops_agent.types.enable_operator_app_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("EnableOperatorApp", redact_input=_redact_input),
         )
@@ -3756,7 +3756,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOperatorApp")
         )
         input_: capo_devops_agent.types.get_operator_app_input.GetOperatorAppInput = {
@@ -3818,11 +3818,11 @@ class DevOpsAgentClient:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.update_operator_app_idp_config_input
 
-            return capo_devops_agent.types.update_operator_app_idp_config_input.redact_sensitive(
+            return capo_devops_agent.types.update_operator_app_idp_config_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateOperatorAppIdpConfig", redact_input=_redact_input),
         )
@@ -3889,11 +3889,11 @@ class DevOpsAgentClient:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.list_agent_spaces_output
 
-            return capo_devops_agent.types.list_agent_spaces_output.redact_sensitive(
+            return capo_devops_agent.types.list_agent_spaces_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAgentSpaces", redact_output=_redact_output),
         )
@@ -3994,7 +3994,7 @@ class DevOpsAgentClient:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.associate_service_input
 
-            return capo_devops_agent.types.associate_service_input.redact_sensitive(
+            return capo_devops_agent.types.associate_service_input._redact_sensitive(
                 input_
             )
 
@@ -4003,11 +4003,11 @@ class DevOpsAgentClient:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.associate_service_output
 
-            return capo_devops_agent.types.associate_service_output.redact_sensitive(
+            return capo_devops_agent.types.associate_service_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AssociateService",
@@ -4078,11 +4078,11 @@ class DevOpsAgentClient:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.get_association_output
 
-            return capo_devops_agent.types.get_association_output.redact_sensitive(
+            return capo_devops_agent.types.get_association_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAssociation", redact_output=_redact_output),
         )
@@ -4154,7 +4154,7 @@ class DevOpsAgentClient:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.update_association_input
 
-            return capo_devops_agent.types.update_association_input.redact_sensitive(
+            return capo_devops_agent.types.update_association_input._redact_sensitive(
                 input_
             )
 
@@ -4163,11 +4163,11 @@ class DevOpsAgentClient:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.update_association_output
 
-            return capo_devops_agent.types.update_association_output.redact_sensitive(
+            return capo_devops_agent.types.update_association_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAssociation",
@@ -4235,7 +4235,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateService")
         )
         input_: capo_devops_agent.types.disassociate_service_input.DisassociateServiceInput = {
@@ -4291,7 +4291,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWebhooks")
         )
         input_: capo_devops_agent.types.list_webhooks_input.ListWebhooksInput = {
@@ -4356,11 +4356,11 @@ class DevOpsAgentClient:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.list_associations_output
 
-            return capo_devops_agent.types.list_associations_output.redact_sensitive(
+            return capo_devops_agent.types.list_associations_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAssociations", redact_output=_redact_output),
         )
@@ -4446,7 +4446,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ValidateAwsAssociations")
         )
         input_: capo_devops_agent.types.validate_aws_associations_input.ValidateAwsAssociationsInput = {
@@ -4503,7 +4503,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePrivateConnection")
         )
         input_: capo_devops_agent.types.create_private_connection_input.CreatePrivateConnectionInput = {
@@ -4559,7 +4559,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePrivateConnection")
         )
         input_: capo_devops_agent.types.describe_private_connection_input.DescribePrivateConnectionInput = {
@@ -4612,7 +4612,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePrivateConnection")
         )
         input_: capo_devops_agent.types.delete_private_connection_input.DeletePrivateConnectionInput = {
@@ -4659,7 +4659,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPrivateConnections")
         )
         input_: capo_devops_agent.types.list_private_connections_input.ListPrivateConnectionsInput = {}
@@ -4712,7 +4712,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePrivateConnectionCertificate")
         )
         input_: capo_devops_agent.types.update_private_connection_certificate_input.UpdatePrivateConnectionCertificateInput = {
@@ -4792,11 +4792,11 @@ class DevOpsAgentClient:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.register_service_input
 
-            return capo_devops_agent.types.register_service_input.redact_sensitive(
+            return capo_devops_agent.types.register_service_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RegisterService", redact_input=_redact_input),
         )
@@ -4872,9 +4872,9 @@ class DevOpsAgentClient:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.get_service_output
 
-            return capo_devops_agent.types.get_service_output.redact_sensitive(output)
+            return capo_devops_agent.types.get_service_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetService", redact_output=_redact_output),
         )
@@ -4928,7 +4928,7 @@ class DevOpsAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterService")
         )
         input_: capo_devops_agent.types.deregister_service_input.DeregisterServiceInput = {
@@ -4990,9 +4990,11 @@ class DevOpsAgentClient:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.list_services_output
 
-            return capo_devops_agent.types.list_services_output.redact_sensitive(output)
+            return capo_devops_agent.types.list_services_output._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListServices", redact_output=_redact_output),
         )

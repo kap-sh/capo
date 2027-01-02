@@ -9,12 +9,12 @@ TableList: TypeAlias = list["capo_timestream_write.types.table.Table"]
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> TableList:
+def _deserialize_aws_json_1_0(data: list) -> TableList:
     import capo_timestream_write.types.table
 
     out: TableList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_timestream_write.types.table.deserialize_aws_json_1_0(item))
+        out.append(capo_timestream_write.types.table._deserialize_aws_json_1_0(item))
     return out

@@ -17,11 +17,11 @@ class DescribeEventDetailsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEventDetailsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeEventDetailsRequest) -> dict:
     out: dict = {}
     import capo_health.types.event_arn_list
 
-    out["eventArns"] = capo_health.types.event_arn_list.serialize_aws_json_1_1(
+    out["eventArns"] = capo_health.types.event_arn_list._serialize_aws_json_1_1(
         value["event_arns"]
     )
     if "locale" in value:
@@ -30,11 +30,11 @@ def serialize_aws_json_1_1(value: DescribeEventDetailsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeEventDetailsRequest) -> dict:
+def _serialize_cbor(value: DescribeEventDetailsRequest) -> dict:
     out: dict = {}
     import capo_health.types.event_arn_list
 
-    out["eventArns"] = capo_health.types.event_arn_list.serialize_cbor(
+    out["eventArns"] = capo_health.types.event_arn_list._serialize_cbor(
         value["event_arns"]
     )
     if "locale" in value:

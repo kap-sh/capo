@@ -8,6 +8,6 @@ class DeletePaymentCredentialProviderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeletePaymentCredentialProviderResponse:
+def _deserialize_json(data: dict) -> DeletePaymentCredentialProviderResponse:
     out: DeletePaymentCredentialProviderResponse = {}  # type: ignore[typeddict-item]
     return out

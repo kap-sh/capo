@@ -11,13 +11,13 @@ RevenueShareProductAccountIdList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RevenueShareProductAccountIdList) -> list:
+def _serialize_cbor(value: RevenueShareProductAccountIdList) -> list:
     return list(value)
 
 
-def deserialize_cbor(data: list) -> RevenueShareProductAccountIdList:
+def _deserialize_cbor(data: list) -> RevenueShareProductAccountIdList:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: RevenueShareProductAccountIdList) -> list[Any]:
+def _redact_sensitive(value: RevenueShareProductAccountIdList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

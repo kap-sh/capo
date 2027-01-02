@@ -42,7 +42,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.list_directory_buckets_output.ListDirectoryBucketsOutput:
     out: capo_s3.types.list_directory_buckets_output.ListDirectoryBucketsOutput = (
-        capo_s3.types.list_directory_buckets_output.deserialize_xml(
+        capo_s3.types.list_directory_buckets_output._deserialize_xml(
             fromstring(response.read())
         )
     )
@@ -53,7 +53,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.list_directory_buckets_output.ListDirectoryBucketsOutput:
     out: capo_s3.types.list_directory_buckets_output.ListDirectoryBucketsOutput = (
-        capo_s3.types.list_directory_buckets_output.deserialize_xml(
+        capo_s3.types.list_directory_buckets_output._deserialize_xml(
             fromstring(await response.aread())
         )
     )

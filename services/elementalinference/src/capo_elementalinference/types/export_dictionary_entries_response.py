@@ -16,7 +16,7 @@ class ExportDictionaryEntriesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExportDictionaryEntriesResponse:
+def _deserialize_json(data: dict) -> ExportDictionaryEntriesResponse:
     out: ExportDictionaryEntriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("entries") is not None:
         out["entries"] = data["entries"]

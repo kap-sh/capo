@@ -18,14 +18,14 @@ class DeletePlatformVersionResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeletePlatformVersionResult:
+def _deserialize_query(el: Element) -> DeletePlatformVersionResult:
     out: DeletePlatformVersionResult = {}  # type: ignore[typeddict-item]
     child_platform_summary = el.find("PlatformSummary")
     if child_platform_summary is not None:
         import capo_elastic_beanstalk.types.platform_summary
 
         out["platform_summary"] = (
-            capo_elastic_beanstalk.types.platform_summary.deserialize_query(
+            capo_elastic_beanstalk.types.platform_summary._deserialize_query(
                 child_platform_summary
             )
         )

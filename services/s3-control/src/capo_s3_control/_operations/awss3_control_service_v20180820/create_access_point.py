@@ -48,7 +48,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_s3_control.types.create_access_point_result.CreateAccessPointResult:
     out: capo_s3_control.types.create_access_point_result.CreateAccessPointResult = (
-        capo_s3_control.types.create_access_point_result.deserialize_xml(
+        capo_s3_control.types.create_access_point_result._deserialize_xml(
             fromstring(response.read())
         )
     )
@@ -59,7 +59,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3_control.types.create_access_point_result.CreateAccessPointResult:
     out: capo_s3_control.types.create_access_point_result.CreateAccessPointResult = (
-        capo_s3_control.types.create_access_point_result.deserialize_xml(
+        capo_s3_control.types.create_access_point_result._deserialize_xml(
             fromstring(await response.aread())
         )
     )
@@ -129,11 +129,11 @@ def build_request(
     if "bucket" in input_:
         SubElement(root, "Bucket").text = input_["bucket"]
     if "vpc_configuration" in input_:
-        capo_s3_control.types.vpc_configuration.serialize_xml(
+        capo_s3_control.types.vpc_configuration._serialize_xml(
             input_["vpc_configuration"], root, "VpcConfiguration"
         )
     if "public_access_block_configuration" in input_:
-        capo_s3_control.types.public_access_block_configuration.serialize_xml(
+        capo_s3_control.types.public_access_block_configuration._serialize_xml(
             input_["public_access_block_configuration"],
             root,
             "PublicAccessBlockConfiguration",
@@ -141,9 +141,9 @@ def build_request(
     if "bucket_account_id" in input_:
         SubElement(root, "BucketAccountId").text = input_["bucket_account_id"]
     if "scope" in input_:
-        capo_s3_control.types.scope.serialize_xml(input_["scope"], root, "Scope")
+        capo_s3_control.types.scope._serialize_xml(input_["scope"], root, "Scope")
     if "tags" in input_:
-        capo_s3_control.types.tag_list.serialize_xml(input_["tags"], root, "Tags")
+        capo_s3_control.types.tag_list._serialize_xml(input_["tags"], root, "Tags")
     body: bytes | None = tostring(root)
     headers["content-type"] = "application/xml"
     signer = (

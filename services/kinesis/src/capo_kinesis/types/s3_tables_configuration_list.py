@@ -11,18 +11,18 @@ S3TablesConfigurationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3TablesConfigurationList) -> list:
+def _serialize_aws_json_1_1(value: S3TablesConfigurationList) -> list:
     import capo_kinesis.types.s3_tables_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_kinesis.types.s3_tables_configuration.serialize_aws_json_1_1(item)
+            capo_kinesis.types.s3_tables_configuration._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> S3TablesConfigurationList:
+def _deserialize_aws_json_1_1(data: list) -> S3TablesConfigurationList:
     import capo_kinesis.types.s3_tables_configuration
 
     out: S3TablesConfigurationList = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> S3TablesConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_kinesis.types.s3_tables_configuration.deserialize_aws_json_1_1(item)
+            capo_kinesis.types.s3_tables_configuration._deserialize_aws_json_1_1(item)
         )
     return out

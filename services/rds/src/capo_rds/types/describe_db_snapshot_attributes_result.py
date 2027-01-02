@@ -17,14 +17,14 @@ class DescribeDBSnapshotAttributesResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeDBSnapshotAttributesResult:
+def _deserialize_query(el: Element) -> DescribeDBSnapshotAttributesResult:
     out: DescribeDBSnapshotAttributesResult = {}  # type: ignore[typeddict-item]
     child_db_snapshot_attributes_result = el.find("DBSnapshotAttributesResult")
     if child_db_snapshot_attributes_result is not None:
         import capo_rds.types.db_snapshot_attributes_result
 
         out["db_snapshot_attributes_result"] = (
-            capo_rds.types.db_snapshot_attributes_result.deserialize_query(
+            capo_rds.types.db_snapshot_attributes_result._deserialize_query(
                 child_db_snapshot_attributes_result
             )
         )

@@ -14,12 +14,12 @@ class BatchUnsuspendUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchUnsuspendUserResponse:
+def _deserialize_json(data: dict) -> BatchUnsuspendUserResponse:
     out: BatchUnsuspendUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserErrors") is not None:
         import capo_chime.types.user_error_list
 
-        out["user_errors"] = capo_chime.types.user_error_list.deserialize_json(
+        out["user_errors"] = capo_chime.types.user_error_list._deserialize_json(
             data["UserErrors"]
         )
     return out

@@ -11,7 +11,7 @@ NetworkConnectorVersionsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> NetworkConnectorVersionsList:
+def _deserialize_json(data: list) -> NetworkConnectorVersionsList:
     import capo_lambda_core.types.network_connector_version_summary
 
     out: NetworkConnectorVersionsList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> NetworkConnectorVersionsList:
         if item is None:
             continue
         out.append(
-            capo_lambda_core.types.network_connector_version_summary.deserialize_json(
+            capo_lambda_core.types.network_connector_version_summary._deserialize_json(
                 item
             )
         )

@@ -21,7 +21,7 @@ class AwsRoute53HostedZoneObjectDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRoute53HostedZoneObjectDetails) -> dict:
+def _serialize_json(value: AwsRoute53HostedZoneObjectDetails) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]
@@ -31,14 +31,14 @@ def serialize_json(value: AwsRoute53HostedZoneObjectDetails) -> dict:
         import capo_securityhub.types.aws_route53_hosted_zone_config_details
 
         out["Config"] = (
-            capo_securityhub.types.aws_route53_hosted_zone_config_details.serialize_json(
+            capo_securityhub.types.aws_route53_hosted_zone_config_details._serialize_json(
                 value["config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsRoute53HostedZoneObjectDetails:
+def _deserialize_json(data: dict) -> AwsRoute53HostedZoneObjectDetails:
     out: AwsRoute53HostedZoneObjectDetails = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> AwsRoute53HostedZoneObjectDetails:
         import capo_securityhub.types.aws_route53_hosted_zone_config_details
 
         out["config"] = (
-            capo_securityhub.types.aws_route53_hosted_zone_config_details.deserialize_json(
+            capo_securityhub.types.aws_route53_hosted_zone_config_details._deserialize_json(
                 data["Config"]
             )
         )

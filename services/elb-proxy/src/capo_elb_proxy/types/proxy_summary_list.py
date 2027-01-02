@@ -9,12 +9,12 @@ ProxySummaryList: TypeAlias = list["capo_elb_proxy.types.proxy_summary.ProxySumm
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ProxySummaryList:
+def _deserialize_cbor(data: list) -> ProxySummaryList:
     import capo_elb_proxy.types.proxy_summary
 
     out: ProxySummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_elb_proxy.types.proxy_summary.deserialize_cbor(item))
+        out.append(capo_elb_proxy.types.proxy_summary._deserialize_cbor(item))
     return out

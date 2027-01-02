@@ -16,13 +16,13 @@ class GetContainerImagesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetContainerImagesResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetContainerImagesResult:
     out: GetContainerImagesResult = {}  # type: ignore[typeddict-item]
     if data.get("containerImages") is not None:
         import capo_lightsail.types.container_image_list
 
         out["container_images"] = (
-            capo_lightsail.types.container_image_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.container_image_list._deserialize_aws_json_1_1(
                 data["containerImages"]
             )
         )

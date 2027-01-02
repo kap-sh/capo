@@ -14,23 +14,25 @@ class AudioArtifactsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioArtifactsConfiguration) -> dict:
+def _serialize_json(value: AudioArtifactsConfiguration) -> dict:
     out: dict = {}
     import capo_chime_sdk_media_pipelines.types.audio_mux_type
 
-    out["MuxType"] = capo_chime_sdk_media_pipelines.types.audio_mux_type.serialize_json(
-        value["mux_type"]
+    out["MuxType"] = (
+        capo_chime_sdk_media_pipelines.types.audio_mux_type._serialize_json(
+            value["mux_type"]
+        )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AudioArtifactsConfiguration:
+def _deserialize_json(data: dict) -> AudioArtifactsConfiguration:
     out: AudioArtifactsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("MuxType") is not None:
         import capo_chime_sdk_media_pipelines.types.audio_mux_type
 
         out["mux_type"] = (
-            capo_chime_sdk_media_pipelines.types.audio_mux_type.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.audio_mux_type._deserialize_json(
                 data["MuxType"]
             )
         )

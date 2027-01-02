@@ -22,7 +22,7 @@ class LastUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> LastUpdate:
+def _deserialize_aws_json_1_0(data: dict) -> LastUpdate:
     out: LastUpdate = {}  # type: ignore[typeddict-item]
     if data.get("TargetQueryTCU") is not None:
         out["target_query_tcu"] = data["TargetQueryTCU"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_0(data: dict) -> LastUpdate:
         import capo_timestream_query.types.last_update_status
 
         out["status"] = (
-            capo_timestream_query.types.last_update_status.deserialize_aws_json_1_0(
+            capo_timestream_query.types.last_update_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )

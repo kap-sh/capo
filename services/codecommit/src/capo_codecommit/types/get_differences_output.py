@@ -17,13 +17,13 @@ class GetDifferencesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDifferencesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetDifferencesOutput:
     out: GetDifferencesOutput = {}  # type: ignore[typeddict-item]
     if data.get("differences") is not None:
         import capo_codecommit.types.difference_list
 
         out["differences"] = (
-            capo_codecommit.types.difference_list.deserialize_aws_json_1_1(
+            capo_codecommit.types.difference_list._deserialize_aws_json_1_1(
                 data["differences"]
             )
         )

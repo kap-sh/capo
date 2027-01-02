@@ -17,12 +17,12 @@ class BatchGetFieldResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetFieldResponse:
+def _deserialize_json(data: dict) -> BatchGetFieldResponse:
     out: BatchGetFieldResponse = {}  # type: ignore[typeddict-item]
     if data.get("fields") is not None:
         import capo_connectcases.types.batch_get_field_list
 
-        out["fields"] = capo_connectcases.types.batch_get_field_list.deserialize_json(
+        out["fields"] = capo_connectcases.types.batch_get_field_list._deserialize_json(
             data["fields"]
         )
     else:
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> BatchGetFieldResponse:
         import capo_connectcases.types.batch_get_field_error_list
 
         out["errors"] = (
-            capo_connectcases.types.batch_get_field_error_list.deserialize_json(
+            capo_connectcases.types.batch_get_field_error_list._deserialize_json(
                 data["errors"]
             )
         )

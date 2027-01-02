@@ -21,13 +21,13 @@ class DefaultInteractiveLayoutConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultInteractiveLayoutConfiguration) -> dict:
+def _serialize_json(value: DefaultInteractiveLayoutConfiguration) -> dict:
     out: dict = {}
     if "grid" in value:
         import capo_quicksight.types.default_grid_layout_configuration
 
         out["Grid"] = (
-            capo_quicksight.types.default_grid_layout_configuration.serialize_json(
+            capo_quicksight.types.default_grid_layout_configuration._serialize_json(
                 value["grid"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: DefaultInteractiveLayoutConfiguration) -> dict:
         import capo_quicksight.types.default_free_form_layout_configuration
 
         out["FreeForm"] = (
-            capo_quicksight.types.default_free_form_layout_configuration.serialize_json(
+            capo_quicksight.types.default_free_form_layout_configuration._serialize_json(
                 value["free_form"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DefaultInteractiveLayoutConfiguration:
+def _deserialize_json(data: dict) -> DefaultInteractiveLayoutConfiguration:
     out: DefaultInteractiveLayoutConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Grid") is not None:
         import capo_quicksight.types.default_grid_layout_configuration
 
         out["grid"] = (
-            capo_quicksight.types.default_grid_layout_configuration.deserialize_json(
+            capo_quicksight.types.default_grid_layout_configuration._deserialize_json(
                 data["Grid"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> DefaultInteractiveLayoutConfiguration:
         import capo_quicksight.types.default_free_form_layout_configuration
 
         out["free_form"] = (
-            capo_quicksight.types.default_free_form_layout_configuration.deserialize_json(
+            capo_quicksight.types.default_free_form_layout_configuration._deserialize_json(
                 data["FreeForm"]
             )
         )

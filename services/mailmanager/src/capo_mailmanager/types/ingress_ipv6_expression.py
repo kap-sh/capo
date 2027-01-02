@@ -20,35 +20,37 @@ class IngressIpv6Expression(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IngressIpv6Expression) -> dict:
+def _serialize_aws_json_1_0(value: IngressIpv6Expression) -> dict:
     out: dict = {}
     import capo_mailmanager.types.ingress_ipv6_to_evaluate
 
     out["Evaluate"] = (
-        capo_mailmanager.types.ingress_ipv6_to_evaluate.serialize_aws_json_1_0(
+        capo_mailmanager.types.ingress_ipv6_to_evaluate._serialize_aws_json_1_0(
             value["evaluate"]
         )
     )
     import capo_mailmanager.types.ingress_ip_operator
 
-    out["Operator"] = capo_mailmanager.types.ingress_ip_operator.serialize_aws_json_1_0(
-        value["operator"]
+    out["Operator"] = (
+        capo_mailmanager.types.ingress_ip_operator._serialize_aws_json_1_0(
+            value["operator"]
+        )
     )
     import capo_mailmanager.types.ipv6_cidrs
 
-    out["Values"] = capo_mailmanager.types.ipv6_cidrs.serialize_aws_json_1_0(
+    out["Values"] = capo_mailmanager.types.ipv6_cidrs._serialize_aws_json_1_0(
         value["values"]
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> IngressIpv6Expression:
+def _deserialize_aws_json_1_0(data: dict) -> IngressIpv6Expression:
     out: IngressIpv6Expression = {}  # type: ignore[typeddict-item]
     if data.get("Evaluate") is not None:
         import capo_mailmanager.types.ingress_ipv6_to_evaluate
 
         out["evaluate"] = (
-            capo_mailmanager.types.ingress_ipv6_to_evaluate.deserialize_aws_json_1_0(
+            capo_mailmanager.types.ingress_ipv6_to_evaluate._deserialize_aws_json_1_0(
                 data["Evaluate"]
             )
         )
@@ -58,7 +60,7 @@ def deserialize_aws_json_1_0(data: dict) -> IngressIpv6Expression:
         import capo_mailmanager.types.ingress_ip_operator
 
         out["operator"] = (
-            capo_mailmanager.types.ingress_ip_operator.deserialize_aws_json_1_0(
+            capo_mailmanager.types.ingress_ip_operator._deserialize_aws_json_1_0(
                 data["Operator"]
             )
         )
@@ -71,7 +73,7 @@ def deserialize_aws_json_1_0(data: dict) -> IngressIpv6Expression:
     if data.get("Values") is not None:
         import capo_mailmanager.types.ipv6_cidrs
 
-        out["values"] = capo_mailmanager.types.ipv6_cidrs.deserialize_aws_json_1_0(
+        out["values"] = capo_mailmanager.types.ipv6_cidrs._deserialize_aws_json_1_0(
             data["Values"]
         )
     else:
@@ -80,31 +82,31 @@ def deserialize_aws_json_1_0(data: dict) -> IngressIpv6Expression:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IngressIpv6Expression) -> dict:
+def _serialize_cbor(value: IngressIpv6Expression) -> dict:
     out: dict = {}
     import capo_mailmanager.types.ingress_ipv6_to_evaluate
 
-    out["Evaluate"] = capo_mailmanager.types.ingress_ipv6_to_evaluate.serialize_cbor(
+    out["Evaluate"] = capo_mailmanager.types.ingress_ipv6_to_evaluate._serialize_cbor(
         value["evaluate"]
     )
     import capo_mailmanager.types.ingress_ip_operator
 
-    out["Operator"] = capo_mailmanager.types.ingress_ip_operator.serialize_cbor(
+    out["Operator"] = capo_mailmanager.types.ingress_ip_operator._serialize_cbor(
         value["operator"]
     )
     import capo_mailmanager.types.ipv6_cidrs
 
-    out["Values"] = capo_mailmanager.types.ipv6_cidrs.serialize_cbor(value["values"])
+    out["Values"] = capo_mailmanager.types.ipv6_cidrs._serialize_cbor(value["values"])
     return out
 
 
-def deserialize_cbor(data: dict) -> IngressIpv6Expression:
+def _deserialize_cbor(data: dict) -> IngressIpv6Expression:
     out: IngressIpv6Expression = {}  # type: ignore[typeddict-item]
     if data.get("Evaluate") is not None:
         import capo_mailmanager.types.ingress_ipv6_to_evaluate
 
         out["evaluate"] = (
-            capo_mailmanager.types.ingress_ipv6_to_evaluate.deserialize_cbor(
+            capo_mailmanager.types.ingress_ipv6_to_evaluate._deserialize_cbor(
                 data["Evaluate"]
             )
         )
@@ -113,7 +115,7 @@ def deserialize_cbor(data: dict) -> IngressIpv6Expression:
     if data.get("Operator") is not None:
         import capo_mailmanager.types.ingress_ip_operator
 
-        out["operator"] = capo_mailmanager.types.ingress_ip_operator.deserialize_cbor(
+        out["operator"] = capo_mailmanager.types.ingress_ip_operator._deserialize_cbor(
             data["Operator"]
         )
     else:
@@ -125,7 +127,7 @@ def deserialize_cbor(data: dict) -> IngressIpv6Expression:
     if data.get("Values") is not None:
         import capo_mailmanager.types.ipv6_cidrs
 
-        out["values"] = capo_mailmanager.types.ipv6_cidrs.deserialize_cbor(
+        out["values"] = capo_mailmanager.types.ipv6_cidrs._deserialize_cbor(
             data["Values"]
         )
     else:

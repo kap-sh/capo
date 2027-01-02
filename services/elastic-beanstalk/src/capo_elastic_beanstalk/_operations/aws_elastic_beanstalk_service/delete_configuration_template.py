@@ -36,7 +36,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "OperationInProgressFailure":
-            raise capo_elastic_beanstalk.errors.operation_in_progress_exception.OperationInProgressException.from_query(
+            raise capo_elastic_beanstalk.errors.operation_in_progress_exception.OperationInProgressException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -89,7 +89,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteConfigurationTemplate"))
     pairs.append(("Version", "2010-12-01"))
-    capo_elastic_beanstalk.types.delete_configuration_template_message.serialize_query(
+    capo_elastic_beanstalk.types.delete_configuration_template_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

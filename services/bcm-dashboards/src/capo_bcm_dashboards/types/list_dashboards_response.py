@@ -19,13 +19,13 @@ class ListDashboardsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListDashboardsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListDashboardsResponse:
     out: ListDashboardsResponse = {}  # type: ignore[typeddict-item]
     if data.get("dashboards") is not None:
         import capo_bcm_dashboards.types.dashboard_reference_list
 
         out["dashboards"] = (
-            capo_bcm_dashboards.types.dashboard_reference_list.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.dashboard_reference_list._deserialize_aws_json_1_0(
                 data["dashboards"]
             )
         )

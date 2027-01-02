@@ -26,7 +26,7 @@ class GetQueryResultStreamOutput(TypedDict, closed=True):
     """<p>Indicates the server accepts byte-range requests. Value: <code>bytes</code>.</p>"""
 
 
-def redact_sensitive(value: GetQueryResultStreamOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetQueryResultStreamOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Streaming Data Redacted ***"

@@ -9,5 +9,5 @@ RegionList: TypeAlias = list["capo_ssm.types.region.Region"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RegionList:
+def _deserialize_aws_json_1_1(data: list) -> RegionList:
     return [item for item in data if item is not None]

@@ -17,12 +17,12 @@ class Gender(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Gender:
+def _deserialize_aws_json_1_1(data: dict) -> Gender:
     out: Gender = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         import capo_rekognition.types.gender_type
 
-        out["value"] = capo_rekognition.types.gender_type.deserialize_aws_json_1_1(
+        out["value"] = capo_rekognition.types.gender_type._deserialize_aws_json_1_1(
             data["Value"]
         )
     if data.get("Confidence") is not None:

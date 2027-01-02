@@ -27,7 +27,7 @@ class NodeConfigurationOption(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> NodeConfigurationOption:
+def _deserialize_query(el: Element) -> NodeConfigurationOption:
     out: NodeConfigurationOption = {}  # type: ignore[typeddict-item]
     child_node_type = el.find("NodeType")
     if child_node_type is not None:
@@ -46,5 +46,5 @@ def deserialize_query(el: Element) -> NodeConfigurationOption:
     if child_mode is not None:
         import capo_redshift.types.mode
 
-        out["mode"] = capo_redshift.types.mode.deserialize_query(child_mode)
+        out["mode"] = capo_redshift.types.mode._deserialize_query(child_mode)
     return out

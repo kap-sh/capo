@@ -17,26 +17,26 @@ class DatasetEntityRecognizerDocuments(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatasetEntityRecognizerDocuments) -> dict:
+def _serialize_aws_json_1_1(value: DatasetEntityRecognizerDocuments) -> dict:
     out: dict = {}
     out["S3Uri"] = value["s3_uri"]
     if "input_format" in value:
         import capo_comprehend.types.input_format
 
-        out["InputFormat"] = capo_comprehend.types.input_format.serialize_aws_json_1_1(
+        out["InputFormat"] = capo_comprehend.types.input_format._serialize_aws_json_1_1(
             value["input_format"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DatasetEntityRecognizerDocuments) -> dict:
+def _serialize_cbor(value: DatasetEntityRecognizerDocuments) -> dict:
     out: dict = {}
     out["S3Uri"] = value["s3_uri"]
     if "input_format" in value:
         import capo_comprehend.types.input_format
 
-        out["InputFormat"] = capo_comprehend.types.input_format.serialize_cbor(
+        out["InputFormat"] = capo_comprehend.types.input_format._serialize_cbor(
             value["input_format"]
         )
     return out

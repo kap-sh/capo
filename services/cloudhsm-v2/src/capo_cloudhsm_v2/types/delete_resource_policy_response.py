@@ -17,7 +17,7 @@ class DeleteResourcePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteResourcePolicyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteResourcePolicyResponse:
     out: DeleteResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteResourcePolicyResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteResourcePolicyResponse:
+def _deserialize_cbor(data: dict) -> DeleteResourcePolicyResponse:
     out: DeleteResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]

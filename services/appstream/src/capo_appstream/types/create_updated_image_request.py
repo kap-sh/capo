@@ -28,7 +28,7 @@ class CreateUpdatedImageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateUpdatedImageRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateUpdatedImageRequest) -> dict:
     out: dict = {}
     if "existing_image_name" in value:
         out["existingImageName"] = value["existing_image_name"]
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: CreateUpdatedImageRequest) -> dict:
     if "new_image_tags" in value:
         import capo_appstream.types.tags
 
-        out["newImageTags"] = capo_appstream.types.tags.serialize_aws_json_1_1(
+        out["newImageTags"] = capo_appstream.types.tags._serialize_aws_json_1_1(
             value["new_image_tags"]
         )
     if "dry_run" in value:
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: CreateUpdatedImageRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateUpdatedImageRequest) -> dict:
+def _serialize_cbor(value: CreateUpdatedImageRequest) -> dict:
     out: dict = {}
     if "existing_image_name" in value:
         out["existingImageName"] = value["existing_image_name"]
@@ -63,7 +63,7 @@ def serialize_cbor(value: CreateUpdatedImageRequest) -> dict:
     if "new_image_tags" in value:
         import capo_appstream.types.tags
 
-        out["newImageTags"] = capo_appstream.types.tags.serialize_cbor(
+        out["newImageTags"] = capo_appstream.types.tags._serialize_cbor(
             value["new_image_tags"]
         )
     if "dry_run" in value:

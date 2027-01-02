@@ -19,12 +19,12 @@ class BatchWriteRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchWriteRequest) -> dict:
+def _serialize_json(value: BatchWriteRequest) -> dict:
     out: dict = {}
     import capo_clouddirectory.types.batch_write_operation_list
 
     out["Operations"] = (
-        capo_clouddirectory.types.batch_write_operation_list.serialize_json(
+        capo_clouddirectory.types.batch_write_operation_list._serialize_json(
             value["operations"]
         )
     )

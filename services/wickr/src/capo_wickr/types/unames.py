@@ -9,5 +9,5 @@ Unames: TypeAlias = list["capo_wickr.types.generic_string.GenericString"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Unames) -> list:
+def _serialize_json(value: Unames) -> list:
     return list(value)

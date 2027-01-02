@@ -19,19 +19,19 @@ ComputeObjectChecksumAlgorithm: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: ComputeObjectChecksumAlgorithm) -> str:
+def _to_xml_text(value: ComputeObjectChecksumAlgorithm) -> str:
     return value
 
 
-def from_xml_text(text: str) -> ComputeObjectChecksumAlgorithm:
+def _from_xml_text(text: str) -> ComputeObjectChecksumAlgorithm:
     return cast(ComputeObjectChecksumAlgorithm, text)
 
 
-def serialize_xml(
+def _serialize_xml(
     value: ComputeObjectChecksumAlgorithm, parent: Element, tag: str
 ) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> ComputeObjectChecksumAlgorithm:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> ComputeObjectChecksumAlgorithm:
+    return _from_xml_text(el.text or "")

@@ -21,7 +21,7 @@ class CreateAuthenticationProfileResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateAuthenticationProfileResult:
+def _deserialize_query(el: Element) -> CreateAuthenticationProfileResult:
     out: CreateAuthenticationProfileResult = {}  # type: ignore[typeddict-item]
     child_authentication_profile_name = el.find("AuthenticationProfileName")
     if child_authentication_profile_name is not None:

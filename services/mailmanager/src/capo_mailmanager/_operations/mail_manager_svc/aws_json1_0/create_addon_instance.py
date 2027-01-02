@@ -33,19 +33,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConflictException":
-            raise capo_mailmanager.errors.conflict_exception.ConflictException.from_aws_json_1_0(
+            raise capo_mailmanager.errors.conflict_exception.ConflictException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_mailmanager.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_0(
+            raise capo_mailmanager.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_mailmanager.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_aws_json_1_0(
+            raise capo_mailmanager.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_mailmanager.errors.validation_exception.ValidationException.from_aws_json_1_0(
+            raise capo_mailmanager.errors.validation_exception.ValidationException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -55,7 +55,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_mailmanager.types.create_addon_instance_response.CreateAddonInstanceResponse:
-    out: capo_mailmanager.types.create_addon_instance_response.CreateAddonInstanceResponse = capo_mailmanager.types.create_addon_instance_response.deserialize_aws_json_1_0(
+    out: capo_mailmanager.types.create_addon_instance_response.CreateAddonInstanceResponse = capo_mailmanager.types.create_addon_instance_response._deserialize_aws_json_1_0(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -64,7 +64,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mailmanager.types.create_addon_instance_response.CreateAddonInstanceResponse:
-    out: capo_mailmanager.types.create_addon_instance_response.CreateAddonInstanceResponse = capo_mailmanager.types.create_addon_instance_response.deserialize_aws_json_1_0(
+    out: capo_mailmanager.types.create_addon_instance_response.CreateAddonInstanceResponse = capo_mailmanager.types.create_addon_instance_response._deserialize_aws_json_1_0(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -115,7 +115,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "MailManagerSvc.CreateAddonInstance"
     body: bytes | None = json.dumps(
-        capo_mailmanager.types.create_addon_instance_request.serialize_aws_json_1_0(
+        capo_mailmanager.types.create_addon_instance_request._serialize_aws_json_1_0(
             input_
         ),
         allow_nan=False,

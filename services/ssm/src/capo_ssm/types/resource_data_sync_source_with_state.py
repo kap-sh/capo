@@ -35,7 +35,7 @@ class ResourceDataSyncSourceWithState(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncSourceWithState:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncSourceWithState:
     out: ResourceDataSyncSourceWithState = {}  # type: ignore[typeddict-item]
     if data.get("SourceType") is not None:
         out["source_type"] = data["SourceType"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncSourceWithState:
         import capo_ssm.types.resource_data_sync_aws_organizations_source
 
         out["aws_organizations_source"] = (
-            capo_ssm.types.resource_data_sync_aws_organizations_source.deserialize_aws_json_1_1(
+            capo_ssm.types.resource_data_sync_aws_organizations_source._deserialize_aws_json_1_1(
                 data["AwsOrganizationsSource"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncSourceWithState:
         import capo_ssm.types.resource_data_sync_source_region_list
 
         out["source_regions"] = (
-            capo_ssm.types.resource_data_sync_source_region_list.deserialize_aws_json_1_1(
+            capo_ssm.types.resource_data_sync_source_region_list._deserialize_aws_json_1_1(
                 data["SourceRegions"]
             )
         )

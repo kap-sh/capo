@@ -238,7 +238,7 @@ class AsyncVerifiedPermissionsClient:
         self.policy_store = AsyncPolicyStore(self)
         self.policy_store_alias = AsyncPolicyStoreAlias(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -316,7 +316,7 @@ class AsyncVerifiedPermissionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_verifiedpermissions.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -375,7 +375,7 @@ class AsyncVerifiedPermissionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_verifiedpermissions.types.tag_resource_input.TagResourceInput = {
@@ -434,7 +434,7 @@ class AsyncVerifiedPermissionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_verifiedpermissions.types.untag_resource_input.UntagResourceInput = {
@@ -519,11 +519,11 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.create_policy_store_input
 
-            return capo_verifiedpermissions.types.create_policy_store_input.redact_sensitive(
+            return capo_verifiedpermissions.types.create_policy_store_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreatePolicyStore", redact_input=_redact_input),
         )
@@ -602,13 +602,11 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.get_policy_store_output
 
-            return (
-                capo_verifiedpermissions.types.get_policy_store_output.redact_sensitive(
-                    output
-                )
+            return capo_verifiedpermissions.types.get_policy_store_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetPolicyStore", redact_output=_redact_output),
         )
@@ -683,11 +681,11 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.update_policy_store_input
 
-            return capo_verifiedpermissions.types.update_policy_store_input.redact_sensitive(
+            return capo_verifiedpermissions.types.update_policy_store_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdatePolicyStore", redact_input=_redact_input),
         )
@@ -749,7 +747,7 @@ class AsyncVerifiedPermissionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePolicyStore")
         )
         input_: capo_verifiedpermissions.types.delete_policy_store_input.DeletePolicyStoreInput = {
@@ -815,11 +813,11 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.list_policy_stores_output
 
-            return capo_verifiedpermissions.types.list_policy_stores_output.redact_sensitive(
+            return capo_verifiedpermissions.types.list_policy_stores_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListPolicyStores", redact_output=_redact_output),
         )
@@ -915,7 +913,7 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.batch_is_authorized_input
 
-            return capo_verifiedpermissions.types.batch_is_authorized_input.redact_sensitive(
+            return capo_verifiedpermissions.types.batch_is_authorized_input._redact_sensitive(
                 input_
             )
 
@@ -924,11 +922,11 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.batch_is_authorized_output
 
-            return capo_verifiedpermissions.types.batch_is_authorized_output.redact_sensitive(
+            return capo_verifiedpermissions.types.batch_is_authorized_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchIsAuthorized",
@@ -1007,7 +1005,7 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.batch_is_authorized_with_token_input
 
-            return capo_verifiedpermissions.types.batch_is_authorized_with_token_input.redact_sensitive(
+            return capo_verifiedpermissions.types.batch_is_authorized_with_token_input._redact_sensitive(
                 input_
             )
 
@@ -1016,11 +1014,11 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.batch_is_authorized_with_token_output
 
-            return capo_verifiedpermissions.types.batch_is_authorized_with_token_output.redact_sensitive(
+            return capo_verifiedpermissions.types.batch_is_authorized_with_token_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchIsAuthorizedWithToken",
@@ -1098,11 +1096,11 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.get_schema_output
 
-            return capo_verifiedpermissions.types.get_schema_output.redact_sensitive(
+            return capo_verifiedpermissions.types.get_schema_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSchema", redact_output=_redact_output),
         )
@@ -1190,7 +1188,7 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.is_authorized_input
 
-            return capo_verifiedpermissions.types.is_authorized_input.redact_sensitive(
+            return capo_verifiedpermissions.types.is_authorized_input._redact_sensitive(
                 input_
             )
 
@@ -1199,11 +1197,13 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.is_authorized_output
 
-            return capo_verifiedpermissions.types.is_authorized_output.redact_sensitive(
-                output
+            return (
+                capo_verifiedpermissions.types.is_authorized_output._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "IsAuthorized", redact_input=_redact_input, redact_output=_redact_output
@@ -1303,7 +1303,7 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.is_authorized_with_token_input
 
-            return capo_verifiedpermissions.types.is_authorized_with_token_input.redact_sensitive(
+            return capo_verifiedpermissions.types.is_authorized_with_token_input._redact_sensitive(
                 input_
             )
 
@@ -1312,11 +1312,11 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.is_authorized_with_token_output
 
-            return capo_verifiedpermissions.types.is_authorized_with_token_output.redact_sensitive(
+            return capo_verifiedpermissions.types.is_authorized_with_token_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "IsAuthorizedWithToken",
@@ -1403,7 +1403,7 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.put_schema_input
 
-            return capo_verifiedpermissions.types.put_schema_input.redact_sensitive(
+            return capo_verifiedpermissions.types.put_schema_input._redact_sensitive(
                 input_
             )
 
@@ -1412,11 +1412,11 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.put_schema_output
 
-            return capo_verifiedpermissions.types.put_schema_output.redact_sensitive(
+            return capo_verifiedpermissions.types.put_schema_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PutSchema", redact_input=_redact_input, redact_output=_redact_output
@@ -1484,13 +1484,11 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.batch_get_policy_output
 
-            return (
-                capo_verifiedpermissions.types.batch_get_policy_output.redact_sensitive(
-                    output
-                )
+            return capo_verifiedpermissions.types.batch_get_policy_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetPolicy", redact_output=_redact_output),
         )
@@ -1564,11 +1562,11 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.create_identity_source_input
 
-            return capo_verifiedpermissions.types.create_identity_source_input.redact_sensitive(
+            return capo_verifiedpermissions.types.create_identity_source_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateIdentitySource", redact_input=_redact_input),
         )
@@ -1638,11 +1636,11 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.get_identity_source_output
 
-            return capo_verifiedpermissions.types.get_identity_source_output.redact_sensitive(
+            return capo_verifiedpermissions.types.get_identity_source_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetIdentitySource", redact_output=_redact_output),
         )
@@ -1714,11 +1712,11 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.update_identity_source_input
 
-            return capo_verifiedpermissions.types.update_identity_source_input.redact_sensitive(
+            return capo_verifiedpermissions.types.update_identity_source_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateIdentitySource", redact_input=_redact_input),
         )
@@ -1782,7 +1780,7 @@ class AsyncVerifiedPermissionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIdentitySource")
         )
         input_: capo_verifiedpermissions.types.delete_identity_source_input.DeleteIdentitySourceInput = {
@@ -1856,7 +1854,7 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.list_identity_sources_input
 
-            return capo_verifiedpermissions.types.list_identity_sources_input.redact_sensitive(
+            return capo_verifiedpermissions.types.list_identity_sources_input._redact_sensitive(
                 input_
             )
 
@@ -1865,11 +1863,11 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.list_identity_sources_output
 
-            return capo_verifiedpermissions.types.list_identity_sources_output.redact_sensitive(
+            return capo_verifiedpermissions.types.list_identity_sources_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListIdentitySources",
@@ -1987,7 +1985,7 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.create_policy_input
 
-            return capo_verifiedpermissions.types.create_policy_input.redact_sensitive(
+            return capo_verifiedpermissions.types.create_policy_input._redact_sensitive(
                 input_
             )
 
@@ -1996,11 +1994,13 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.create_policy_output
 
-            return capo_verifiedpermissions.types.create_policy_output.redact_sensitive(
-                output
+            return (
+                capo_verifiedpermissions.types.create_policy_output._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreatePolicy", redact_input=_redact_input, redact_output=_redact_output
@@ -2076,11 +2076,11 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.get_policy_output
 
-            return capo_verifiedpermissions.types.get_policy_output.redact_sensitive(
+            return capo_verifiedpermissions.types.get_policy_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetPolicy", redact_output=_redact_output),
         )
@@ -2153,7 +2153,7 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.update_policy_input
 
-            return capo_verifiedpermissions.types.update_policy_input.redact_sensitive(
+            return capo_verifiedpermissions.types.update_policy_input._redact_sensitive(
                 input_
             )
 
@@ -2162,11 +2162,13 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.update_policy_output
 
-            return capo_verifiedpermissions.types.update_policy_output.redact_sensitive(
-                output
+            return (
+                capo_verifiedpermissions.types.update_policy_output._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdatePolicy", redact_input=_redact_input, redact_output=_redact_output
@@ -2233,7 +2235,7 @@ class AsyncVerifiedPermissionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePolicy")
         )
         input_: capo_verifiedpermissions.types.delete_policy_input.DeletePolicyInput = {
@@ -2315,7 +2317,7 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.list_policies_input
 
-            return capo_verifiedpermissions.types.list_policies_input.redact_sensitive(
+            return capo_verifiedpermissions.types.list_policies_input._redact_sensitive(
                 input_
             )
 
@@ -2324,11 +2326,13 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.list_policies_output
 
-            return capo_verifiedpermissions.types.list_policies_output.redact_sensitive(
-                output
+            return (
+                capo_verifiedpermissions.types.list_policies_output._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListPolicies", redact_input=_redact_input, redact_output=_redact_output
@@ -2446,11 +2450,11 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.create_policy_template_input
 
-            return capo_verifiedpermissions.types.create_policy_template_input.redact_sensitive(
+            return capo_verifiedpermissions.types.create_policy_template_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreatePolicyTemplate", redact_input=_redact_input),
         )
@@ -2526,11 +2530,11 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.get_policy_template_output
 
-            return capo_verifiedpermissions.types.get_policy_template_output.redact_sensitive(
+            return capo_verifiedpermissions.types.get_policy_template_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetPolicyTemplate", redact_output=_redact_output),
         )
@@ -2611,11 +2615,11 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.update_policy_template_input
 
-            return capo_verifiedpermissions.types.update_policy_template_input.redact_sensitive(
+            return capo_verifiedpermissions.types.update_policy_template_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdatePolicyTemplate", redact_input=_redact_input),
         )
@@ -2681,7 +2685,7 @@ class AsyncVerifiedPermissionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePolicyTemplate")
         )
         input_: capo_verifiedpermissions.types.delete_policy_template_input.DeletePolicyTemplateInput = {
@@ -2751,11 +2755,11 @@ class AsyncVerifiedPermissionsClient:
         ) -> dict[str, Any]:
             import capo_verifiedpermissions.types.list_policy_templates_output
 
-            return capo_verifiedpermissions.types.list_policy_templates_output.redact_sensitive(
+            return capo_verifiedpermissions.types.list_policy_templates_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListPolicyTemplates", redact_output=_redact_output),
         )
@@ -2848,7 +2852,7 @@ class AsyncVerifiedPermissionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePolicyStoreAlias")
         )
         input_: capo_verifiedpermissions.types.create_policy_store_alias_input.CreatePolicyStoreAliasInput = {
@@ -2905,7 +2909,7 @@ class AsyncVerifiedPermissionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPolicyStoreAlias")
         )
         input_: capo_verifiedpermissions.types.get_policy_store_alias_input.GetPolicyStoreAliasInput = {
@@ -2969,7 +2973,7 @@ class AsyncVerifiedPermissionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePolicyStoreAlias")
         )
         input_: capo_verifiedpermissions.types.delete_policy_store_alias_input.DeletePolicyStoreAliasInput = {
@@ -3040,7 +3044,7 @@ class AsyncVerifiedPermissionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPolicyStoreAliases")
         )
         input_: capo_verifiedpermissions.types.list_policy_store_aliases_input.ListPolicyStoreAliasesInput = {}

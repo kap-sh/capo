@@ -45,12 +45,12 @@ class StartCallAnalyticsJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartCallAnalyticsJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartCallAnalyticsJobRequest) -> dict:
     out: dict = {}
     out["CallAnalyticsJobName"] = value["call_analytics_job_name"]
     import capo_transcribe.types.media
 
-    out["Media"] = capo_transcribe.types.media.serialize_aws_json_1_1(value["media"])
+    out["Media"] = capo_transcribe.types.media._serialize_aws_json_1_1(value["media"])
     if "output_location" in value:
         out["OutputLocation"] = value["output_location"]
     if "output_encryption_kms_key_id" in value:
@@ -61,21 +61,21 @@ def serialize_aws_json_1_1(value: StartCallAnalyticsJobRequest) -> dict:
         import capo_transcribe.types.call_analytics_job_settings
 
         out["Settings"] = (
-            capo_transcribe.types.call_analytics_job_settings.serialize_aws_json_1_1(
+            capo_transcribe.types.call_analytics_job_settings._serialize_aws_json_1_1(
                 value["settings"]
             )
         )
     if "tags" in value:
         import capo_transcribe.types.tag_list
 
-        out["Tags"] = capo_transcribe.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_transcribe.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "channel_definitions" in value:
         import capo_transcribe.types.channel_definitions
 
         out["ChannelDefinitions"] = (
-            capo_transcribe.types.channel_definitions.serialize_aws_json_1_1(
+            capo_transcribe.types.channel_definitions._serialize_aws_json_1_1(
                 value["channel_definitions"]
             )
         )
@@ -83,12 +83,12 @@ def serialize_aws_json_1_1(value: StartCallAnalyticsJobRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartCallAnalyticsJobRequest) -> dict:
+def _serialize_cbor(value: StartCallAnalyticsJobRequest) -> dict:
     out: dict = {}
     out["CallAnalyticsJobName"] = value["call_analytics_job_name"]
     import capo_transcribe.types.media
 
-    out["Media"] = capo_transcribe.types.media.serialize_cbor(value["media"])
+    out["Media"] = capo_transcribe.types.media._serialize_cbor(value["media"])
     if "output_location" in value:
         out["OutputLocation"] = value["output_location"]
     if "output_encryption_kms_key_id" in value:
@@ -99,19 +99,19 @@ def serialize_cbor(value: StartCallAnalyticsJobRequest) -> dict:
         import capo_transcribe.types.call_analytics_job_settings
 
         out["Settings"] = (
-            capo_transcribe.types.call_analytics_job_settings.serialize_cbor(
+            capo_transcribe.types.call_analytics_job_settings._serialize_cbor(
                 value["settings"]
             )
         )
     if "tags" in value:
         import capo_transcribe.types.tag_list
 
-        out["Tags"] = capo_transcribe.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_transcribe.types.tag_list._serialize_cbor(value["tags"])
     if "channel_definitions" in value:
         import capo_transcribe.types.channel_definitions
 
         out["ChannelDefinitions"] = (
-            capo_transcribe.types.channel_definitions.serialize_cbor(
+            capo_transcribe.types.channel_definitions._serialize_cbor(
                 value["channel_definitions"]
             )
         )

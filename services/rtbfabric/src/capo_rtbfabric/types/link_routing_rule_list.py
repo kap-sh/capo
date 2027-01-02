@@ -11,7 +11,7 @@ LinkRoutingRuleList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LinkRoutingRuleList:
+def _deserialize_json(data: list) -> LinkRoutingRuleList:
     import capo_rtbfabric.types.link_routing_rule_summary
 
     out: LinkRoutingRuleList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> LinkRoutingRuleList:
         if item is None:
             continue
         out.append(
-            capo_rtbfabric.types.link_routing_rule_summary.deserialize_json(item)
+            capo_rtbfabric.types.link_routing_rule_summary._deserialize_json(item)
         )
     return out

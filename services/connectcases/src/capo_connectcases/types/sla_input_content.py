@@ -23,7 +23,7 @@ SlaInputContent: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlaInputContent) -> dict:
+def _serialize_json(value: SlaInputContent) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SlaInputContent: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: SlaInputContent) -> dict:
         import capo_connectcases.types.sla_input_configuration
 
         return {
-            "slaInputConfiguration": capo_connectcases.types.sla_input_configuration.serialize_json(
+            "slaInputConfiguration": capo_connectcases.types.sla_input_configuration._serialize_json(
                 value["slaInputConfiguration"]
             )
         }
@@ -40,13 +40,13 @@ def serialize_json(value: SlaInputContent) -> dict:
         raise SerializationError("SlaInputContent: no variant present")
 
 
-def redact_sensitive(value: SlaInputContent) -> dict[str, Any]:
+def _redact_sensitive(value: SlaInputContent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "slaInputConfiguration" in value:
         import capo_connectcases.types.sla_input_configuration
 
         out["slaInputConfiguration"] = (
-            capo_connectcases.types.sla_input_configuration.redact_sensitive(
+            capo_connectcases.types.sla_input_configuration._redact_sensitive(
                 value["slaInputConfiguration"]
             )
         )

@@ -19,13 +19,13 @@ class ListFindingAggregatorsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListFindingAggregatorsResponse:
+def _deserialize_json(data: dict) -> ListFindingAggregatorsResponse:
     out: ListFindingAggregatorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FindingAggregators") is not None:
         import capo_securityhub.types.finding_aggregator_list
 
         out["finding_aggregators"] = (
-            capo_securityhub.types.finding_aggregator_list.deserialize_json(
+            capo_securityhub.types.finding_aggregator_list._deserialize_json(
                 data["FindingAggregators"]
             )
         )

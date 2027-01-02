@@ -16,7 +16,7 @@ class MemberAccountEc2DeepInspectionStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemberAccountEc2DeepInspectionStatus) -> dict:
+def _serialize_json(value: MemberAccountEc2DeepInspectionStatus) -> dict:
     out: dict = {}
     out["accountId"] = value["account_id"]
     out["activateDeepInspection"] = value["activate_deep_inspection"]

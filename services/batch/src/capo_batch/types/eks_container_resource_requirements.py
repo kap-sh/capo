@@ -17,31 +17,31 @@ class EksContainerResourceRequirements(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksContainerResourceRequirements) -> dict:
+def _serialize_json(value: EksContainerResourceRequirements) -> dict:
     out: dict = {}
     if "limits" in value:
         import capo_batch.types.eks_limits
 
-        out["limits"] = capo_batch.types.eks_limits.serialize_json(value["limits"])
+        out["limits"] = capo_batch.types.eks_limits._serialize_json(value["limits"])
     if "requests" in value:
         import capo_batch.types.eks_requests
 
-        out["requests"] = capo_batch.types.eks_requests.serialize_json(
+        out["requests"] = capo_batch.types.eks_requests._serialize_json(
             value["requests"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> EksContainerResourceRequirements:
+def _deserialize_json(data: dict) -> EksContainerResourceRequirements:
     out: EksContainerResourceRequirements = {}  # type: ignore[typeddict-item]
     if data.get("limits") is not None:
         import capo_batch.types.eks_limits
 
-        out["limits"] = capo_batch.types.eks_limits.deserialize_json(data["limits"])
+        out["limits"] = capo_batch.types.eks_limits._deserialize_json(data["limits"])
     if data.get("requests") is not None:
         import capo_batch.types.eks_requests
 
-        out["requests"] = capo_batch.types.eks_requests.deserialize_json(
+        out["requests"] = capo_batch.types.eks_requests._deserialize_json(
             data["requests"]
         )
     return out

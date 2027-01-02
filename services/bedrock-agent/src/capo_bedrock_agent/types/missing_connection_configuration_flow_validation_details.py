@@ -14,7 +14,9 @@ class MissingConnectionConfigurationFlowValidationDetails(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MissingConnectionConfigurationFlowValidationDetails:
+def _deserialize_json(
+    data: dict,
+) -> MissingConnectionConfigurationFlowValidationDetails:
     out: MissingConnectionConfigurationFlowValidationDetails = {}  # type: ignore[typeddict-item]
     if data.get("connection") is not None:
         out["connection"] = data["connection"]

@@ -24,7 +24,7 @@ class StreamBucketConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StreamBucketConfig) -> dict:
+def _serialize_aws_json_1_0(value: StreamBucketConfig) -> dict:
     out: dict = {}
     out["bucket"] = value["bucket"]
     if "bucket_owner_account_id" in value:
@@ -34,7 +34,7 @@ def serialize_aws_json_1_0(value: StreamBucketConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> StreamBucketConfig:
+def _deserialize_aws_json_1_0(data: dict) -> StreamBucketConfig:
     out: StreamBucketConfig = {}  # type: ignore[typeddict-item]
     if data.get("bucket") is not None:
         out["bucket"] = data["bucket"]

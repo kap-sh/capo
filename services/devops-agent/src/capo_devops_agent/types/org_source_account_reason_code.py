@@ -14,9 +14,9 @@ OrgSourceAccountReasonCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrgSourceAccountReasonCode) -> str:
+def _serialize_json(value: OrgSourceAccountReasonCode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OrgSourceAccountReasonCode:
+def _deserialize_json(data: str) -> OrgSourceAccountReasonCode:
     return cast(OrgSourceAccountReasonCode, data)

@@ -11,7 +11,7 @@ AnalyticsIntentStageMetricResults: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AnalyticsIntentStageMetricResults:
+def _deserialize_json(data: list) -> AnalyticsIntentStageMetricResults:
     import capo_lex_models_v2.types.analytics_intent_stage_metric_result
 
     out: AnalyticsIntentStageMetricResults = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AnalyticsIntentStageMetricResults:
         if item is None:
             continue
         out.append(
-            capo_lex_models_v2.types.analytics_intent_stage_metric_result.deserialize_json(
+            capo_lex_models_v2.types.analytics_intent_stage_metric_result._deserialize_json(
                 item
             )
         )

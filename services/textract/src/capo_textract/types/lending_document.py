@@ -21,13 +21,13 @@ class LendingDocument(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LendingDocument:
+def _deserialize_aws_json_1_1(data: dict) -> LendingDocument:
     out: LendingDocument = {}  # type: ignore[typeddict-item]
     if data.get("LendingFields") is not None:
         import capo_textract.types.lending_field_list
 
         out["lending_fields"] = (
-            capo_textract.types.lending_field_list.deserialize_aws_json_1_1(
+            capo_textract.types.lending_field_list._deserialize_aws_json_1_1(
                 data["LendingFields"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> LendingDocument:
         import capo_textract.types.signature_detection_list
 
         out["signature_detections"] = (
-            capo_textract.types.signature_detection_list.deserialize_aws_json_1_1(
+            capo_textract.types.signature_detection_list._deserialize_aws_json_1_1(
                 data["SignatureDetections"]
             )
         )
@@ -43,19 +43,21 @@ def deserialize_aws_json_1_1(data: dict) -> LendingDocument:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LendingDocument:
+def _deserialize_cbor(data: dict) -> LendingDocument:
     out: LendingDocument = {}  # type: ignore[typeddict-item]
     if data.get("LendingFields") is not None:
         import capo_textract.types.lending_field_list
 
-        out["lending_fields"] = capo_textract.types.lending_field_list.deserialize_cbor(
-            data["LendingFields"]
+        out["lending_fields"] = (
+            capo_textract.types.lending_field_list._deserialize_cbor(
+                data["LendingFields"]
+            )
         )
     if data.get("SignatureDetections") is not None:
         import capo_textract.types.signature_detection_list
 
         out["signature_detections"] = (
-            capo_textract.types.signature_detection_list.deserialize_cbor(
+            capo_textract.types.signature_detection_list._deserialize_cbor(
                 data["SignatureDetections"]
             )
         )

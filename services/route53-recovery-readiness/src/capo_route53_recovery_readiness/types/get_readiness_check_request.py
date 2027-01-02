@@ -14,6 +14,6 @@ class GetReadinessCheckRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetReadinessCheckRequest) -> dict:
+def _serialize_json(value: GetReadinessCheckRequest) -> dict:
     out: dict = {}
     return out

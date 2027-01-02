@@ -11,7 +11,7 @@ TrialComponentSources: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TrialComponentSources:
+def _deserialize_aws_json_1_1(data: list) -> TrialComponentSources:
     import capo_sagemaker.types.trial_component_source
 
     out: TrialComponentSources = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> TrialComponentSources:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.trial_component_source.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.trial_component_source._deserialize_aws_json_1_1(item)
         )
     return out

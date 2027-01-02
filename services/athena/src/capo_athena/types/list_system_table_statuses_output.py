@@ -17,12 +17,12 @@ class ListSystemTableStatusesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSystemTableStatusesOutput:
+def _deserialize_json(data: dict) -> ListSystemTableStatusesOutput:
     out: ListSystemTableStatusesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_athena.types.system_table_status_list
 
-        out["items"] = capo_athena.types.system_table_status_list.deserialize_json(
+        out["items"] = capo_athena.types.system_table_status_list._deserialize_json(
             data["Items"]
         )
     else:

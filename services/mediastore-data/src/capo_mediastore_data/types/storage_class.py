@@ -6,9 +6,9 @@ StorageClass: TypeAlias = Literal["TEMPORAL",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StorageClass) -> str:
+def _serialize_json(value: StorageClass) -> str:
     return value
 
 
-def deserialize_json(data: str) -> StorageClass:
+def _deserialize_json(data: str) -> StorageClass:
     return cast(StorageClass, data)

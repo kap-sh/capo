@@ -13,14 +13,14 @@ MapOfMapOfEndpointMessageResult: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MapOfMapOfEndpointMessageResult:
+def _deserialize_json(data: dict) -> MapOfMapOfEndpointMessageResult:
     out: MapOfMapOfEndpointMessageResult = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_pinpoint.types.map_of_endpoint_message_result
 
-        out[key] = capo_pinpoint.types.map_of_endpoint_message_result.deserialize_json(
+        out[key] = capo_pinpoint.types.map_of_endpoint_message_result._deserialize_json(
             value
         )
     return out

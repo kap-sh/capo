@@ -19,13 +19,13 @@ class DescribeByoipCidrsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeByoipCidrsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeByoipCidrsResult:
     out: DescribeByoipCidrsResult = {}  # type: ignore[typeddict-item]
     child_byoip_cidrs = el.find("byoipCidrSet")
     if child_byoip_cidrs is not None:
         import capo_ec2.types.byoip_cidr_set
 
-        out["byoip_cidrs"] = capo_ec2.types.byoip_cidr_set.deserialize_ec2_query(
+        out["byoip_cidrs"] = capo_ec2.types.byoip_cidr_set._deserialize_ec2_query(
             child_byoip_cidrs
         )
     child_next_token = el.find("nextToken")

@@ -57,7 +57,7 @@ class GetMedicalCodingJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMedicalCodingJobResponse:
+def _deserialize_json(data: dict) -> GetMedicalCodingJobResponse:
     out: GetMedicalCodingJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:
         out["job_id"] = data["jobId"]
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> GetMedicalCodingJobResponse:
     if data.get("jobStatus") is not None:
         import capo_connecthealth.types.job_status
 
-        out["job_status"] = capo_connecthealth.types.job_status.deserialize_json(
+        out["job_status"] = capo_connecthealth.types.job_status._deserialize_json(
             data["jobStatus"]
         )
     else:
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> GetMedicalCodingJobResponse:
         import capo_connecthealth.types.medical_codes_patient_context
 
         out["patient_context"] = (
-            capo_connecthealth.types.medical_codes_patient_context.deserialize_json(
+            capo_connecthealth.types.medical_codes_patient_context._deserialize_json(
                 data["patientContext"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> GetMedicalCodingJobResponse:
         import capo_connecthealth.types.medical_codes_encounter_context
 
         out["encounter_context"] = (
-            capo_connecthealth.types.medical_codes_encounter_context.deserialize_json(
+            capo_connecthealth.types.medical_codes_encounter_context._deserialize_json(
                 data["encounterContext"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> GetMedicalCodingJobResponse:
         import capo_connecthealth.types.medical_coding_output_data_config
 
         out["output_data_config"] = (
-            capo_connecthealth.types.medical_coding_output_data_config.deserialize_json(
+            capo_connecthealth.types.medical_coding_output_data_config._deserialize_json(
                 data["outputDataConfig"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_json(data: dict) -> GetMedicalCodingJobResponse:
         import capo_connecthealth.types.medical_coding_output
 
         out["medical_coding_output"] = (
-            capo_connecthealth.types.medical_coding_output.deserialize_json(
+            capo_connecthealth.types.medical_coding_output._deserialize_json(
                 data["medicalCodingOutput"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> GetMedicalCodingJobResponse:
     return out
 
 
-def redact_sensitive(value: GetMedicalCodingJobResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetMedicalCodingJobResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"
@@ -146,7 +146,7 @@ def redact_sensitive(value: GetMedicalCodingJobResponse) -> dict[str, Any]:
         import capo_connecthealth.types.medical_codes_patient_context
 
         out["patient_context"] = (
-            capo_connecthealth.types.medical_codes_patient_context.redact_sensitive(
+            capo_connecthealth.types.medical_codes_patient_context._redact_sensitive(
                 value["patient_context"]
             )
         )
@@ -154,7 +154,7 @@ def redact_sensitive(value: GetMedicalCodingJobResponse) -> dict[str, Any]:
         import capo_connecthealth.types.medical_codes_encounter_context
 
         out["encounter_context"] = (
-            capo_connecthealth.types.medical_codes_encounter_context.redact_sensitive(
+            capo_connecthealth.types.medical_codes_encounter_context._redact_sensitive(
                 value["encounter_context"]
             )
         )

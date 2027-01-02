@@ -11,19 +11,19 @@ PhoneNumberList: TypeAlias = list["capo_sns.types.phone_number.PhoneNumber"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PhoneNumberList:
+def _deserialize_query(el: Element) -> PhoneNumberList:
     out: PhoneNumberList = []
     for child in el.findall("member"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> PhoneNumberList:
+def _deserialize_query_flat(parent: Element, tag: str) -> PhoneNumberList:
     out: PhoneNumberList = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))
     return out
 
 
-def redact_sensitive(value: PhoneNumberList) -> list[Any]:
+def _redact_sensitive(value: PhoneNumberList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

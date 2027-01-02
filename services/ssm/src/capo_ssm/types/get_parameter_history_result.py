@@ -19,13 +19,13 @@ class GetParameterHistoryResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetParameterHistoryResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetParameterHistoryResult:
     out: GetParameterHistoryResult = {}  # type: ignore[typeddict-item]
     if data.get("Parameters") is not None:
         import capo_ssm.types.parameter_history_list
 
         out["parameters"] = (
-            capo_ssm.types.parameter_history_list.deserialize_aws_json_1_1(
+            capo_ssm.types.parameter_history_list._deserialize_aws_json_1_1(
                 data["Parameters"]
             )
         )
@@ -34,12 +34,12 @@ def deserialize_aws_json_1_1(data: dict) -> GetParameterHistoryResult:
     return out
 
 
-def redact_sensitive(value: GetParameterHistoryResult) -> dict[str, Any]:
+def _redact_sensitive(value: GetParameterHistoryResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:
         import capo_ssm.types.parameter_history_list
 
-        out["parameters"] = capo_ssm.types.parameter_history_list.redact_sensitive(
+        out["parameters"] = capo_ssm.types.parameter_history_list._redact_sensitive(
             value["parameters"]
         )
     return out

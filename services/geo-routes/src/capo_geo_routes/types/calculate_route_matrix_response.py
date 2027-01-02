@@ -23,7 +23,7 @@ class CalculateRouteMatrixResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CalculateRouteMatrixResponse:
+def _deserialize_json(data: dict) -> CalculateRouteMatrixResponse:
     out: CalculateRouteMatrixResponse = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCount") is not None:
         out["error_count"] = data["ErrorCount"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> CalculateRouteMatrixResponse:
     if data.get("RouteMatrix") is not None:
         import capo_geo_routes.types.route_matrix
 
-        out["route_matrix"] = capo_geo_routes.types.route_matrix.deserialize_json(
+        out["route_matrix"] = capo_geo_routes.types.route_matrix._deserialize_json(
             data["RouteMatrix"]
         )
     else:
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> CalculateRouteMatrixResponse:
         import capo_geo_routes.types.route_matrix_boundary
 
         out["routing_boundary"] = (
-            capo_geo_routes.types.route_matrix_boundary.deserialize_json(
+            capo_geo_routes.types.route_matrix_boundary._deserialize_json(
                 data["RoutingBoundary"]
             )
         )
@@ -52,19 +52,19 @@ def deserialize_json(data: dict) -> CalculateRouteMatrixResponse:
     return out
 
 
-def redact_sensitive(value: CalculateRouteMatrixResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CalculateRouteMatrixResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "route_matrix" in value:
         import capo_geo_routes.types.route_matrix
 
-        out["route_matrix"] = capo_geo_routes.types.route_matrix.redact_sensitive(
+        out["route_matrix"] = capo_geo_routes.types.route_matrix._redact_sensitive(
             value["route_matrix"]
         )
     if "routing_boundary" in value:
         import capo_geo_routes.types.route_matrix_boundary
 
         out["routing_boundary"] = (
-            capo_geo_routes.types.route_matrix_boundary.redact_sensitive(
+            capo_geo_routes.types.route_matrix_boundary._redact_sensitive(
                 value["routing_boundary"]
             )
         )

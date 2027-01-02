@@ -17,19 +17,19 @@ class EncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EncryptionConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: EncryptionConfiguration) -> dict:
     out: dict = {}
     if "key_id" in value:
         out["KeyId"] = value["key_id"]
     import capo_network_firewall.types.encryption_type
 
-    out["Type"] = capo_network_firewall.types.encryption_type.serialize_aws_json_1_0(
+    out["Type"] = capo_network_firewall.types.encryption_type._serialize_aws_json_1_0(
         value["type"]
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> EncryptionConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> EncryptionConfiguration:
     out: EncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("KeyId") is not None:
         out["key_id"] = data["KeyId"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> EncryptionConfiguration:
         import capo_network_firewall.types.encryption_type
 
         out["type"] = (
-            capo_network_firewall.types.encryption_type.deserialize_aws_json_1_0(
+            capo_network_firewall.types.encryption_type._deserialize_aws_json_1_0(
                 data["Type"]
             )
         )
@@ -51,26 +51,26 @@ def deserialize_aws_json_1_0(data: dict) -> EncryptionConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EncryptionConfiguration) -> dict:
+def _serialize_cbor(value: EncryptionConfiguration) -> dict:
     out: dict = {}
     if "key_id" in value:
         out["KeyId"] = value["key_id"]
     import capo_network_firewall.types.encryption_type
 
-    out["Type"] = capo_network_firewall.types.encryption_type.serialize_cbor(
+    out["Type"] = capo_network_firewall.types.encryption_type._serialize_cbor(
         value["type"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> EncryptionConfiguration:
+def _deserialize_cbor(data: dict) -> EncryptionConfiguration:
     out: EncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("KeyId") is not None:
         out["key_id"] = data["KeyId"]
     if data.get("Type") is not None:
         import capo_network_firewall.types.encryption_type
 
-        out["type"] = capo_network_firewall.types.encryption_type.deserialize_cbor(
+        out["type"] = capo_network_firewall.types.encryption_type._deserialize_cbor(
             data["Type"]
         )
     else:

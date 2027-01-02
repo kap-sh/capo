@@ -17,7 +17,7 @@ class WindowsFsrmConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WindowsFsrmConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: WindowsFsrmConfiguration) -> dict:
     out: dict = {}
     if "fsrm_service_enabled" in value:
         out["FsrmServiceEnabled"] = value["fsrm_service_enabled"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: WindowsFsrmConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> WindowsFsrmConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> WindowsFsrmConfiguration:
     out: WindowsFsrmConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("FsrmServiceEnabled") is not None:
         out["fsrm_service_enabled"] = data["FsrmServiceEnabled"]

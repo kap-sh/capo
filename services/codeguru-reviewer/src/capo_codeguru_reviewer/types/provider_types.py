@@ -11,10 +11,10 @@ ProviderTypes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProviderTypes) -> list:
+def _serialize_json(value: ProviderTypes) -> list:
     import capo_codeguru_reviewer.types.provider_type
 
     out: list = []
     for item in value:
-        out.append(capo_codeguru_reviewer.types.provider_type.serialize_json(item))
+        out.append(capo_codeguru_reviewer.types.provider_type._serialize_json(item))
     return out

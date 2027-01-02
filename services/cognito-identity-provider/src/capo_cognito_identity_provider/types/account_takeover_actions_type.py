@@ -24,13 +24,13 @@ class AccountTakeoverActionsType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccountTakeoverActionsType) -> dict:
+def _serialize_aws_json_1_1(value: AccountTakeoverActionsType) -> dict:
     out: dict = {}
     if "low_action" in value:
         import capo_cognito_identity_provider.types.account_takeover_action_type
 
         out["LowAction"] = (
-            capo_cognito_identity_provider.types.account_takeover_action_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.account_takeover_action_type._serialize_aws_json_1_1(
                 value["low_action"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: AccountTakeoverActionsType) -> dict:
         import capo_cognito_identity_provider.types.account_takeover_action_type
 
         out["MediumAction"] = (
-            capo_cognito_identity_provider.types.account_takeover_action_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.account_takeover_action_type._serialize_aws_json_1_1(
                 value["medium_action"]
             )
         )
@@ -46,20 +46,20 @@ def serialize_aws_json_1_1(value: AccountTakeoverActionsType) -> dict:
         import capo_cognito_identity_provider.types.account_takeover_action_type
 
         out["HighAction"] = (
-            capo_cognito_identity_provider.types.account_takeover_action_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.account_takeover_action_type._serialize_aws_json_1_1(
                 value["high_action"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AccountTakeoverActionsType:
+def _deserialize_aws_json_1_1(data: dict) -> AccountTakeoverActionsType:
     out: AccountTakeoverActionsType = {}  # type: ignore[typeddict-item]
     if data.get("LowAction") is not None:
         import capo_cognito_identity_provider.types.account_takeover_action_type
 
         out["low_action"] = (
-            capo_cognito_identity_provider.types.account_takeover_action_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.account_takeover_action_type._deserialize_aws_json_1_1(
                 data["LowAction"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> AccountTakeoverActionsType:
         import capo_cognito_identity_provider.types.account_takeover_action_type
 
         out["medium_action"] = (
-            capo_cognito_identity_provider.types.account_takeover_action_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.account_takeover_action_type._deserialize_aws_json_1_1(
                 data["MediumAction"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> AccountTakeoverActionsType:
         import capo_cognito_identity_provider.types.account_takeover_action_type
 
         out["high_action"] = (
-            capo_cognito_identity_provider.types.account_takeover_action_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.account_takeover_action_type._deserialize_aws_json_1_1(
                 data["HighAction"]
             )
         )

@@ -22,7 +22,7 @@ class UploadArchiveInput(TypedDict, closed=True):
     """<p>The data to upload.</p>"""
 
 
-def redact_sensitive(value: UploadArchiveInput) -> dict[str, Any]:
+def _redact_sensitive(value: UploadArchiveInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Streaming Data Redacted ***"

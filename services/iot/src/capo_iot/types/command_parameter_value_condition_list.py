@@ -11,18 +11,18 @@ CommandParameterValueConditionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommandParameterValueConditionList) -> list:
+def _serialize_json(value: CommandParameterValueConditionList) -> list:
     import capo_iot.types.command_parameter_value_condition
 
     out: list = []
     for item in value:
         out.append(
-            capo_iot.types.command_parameter_value_condition.serialize_json(item)
+            capo_iot.types.command_parameter_value_condition._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> CommandParameterValueConditionList:
+def _deserialize_json(data: list) -> CommandParameterValueConditionList:
     import capo_iot.types.command_parameter_value_condition
 
     out: CommandParameterValueConditionList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> CommandParameterValueConditionList:
         if item is None:
             continue
         out.append(
-            capo_iot.types.command_parameter_value_condition.deserialize_json(item)
+            capo_iot.types.command_parameter_value_condition._deserialize_json(item)
         )
     return out

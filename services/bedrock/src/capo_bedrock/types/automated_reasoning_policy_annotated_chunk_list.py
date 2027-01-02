@@ -11,7 +11,7 @@ AutomatedReasoningPolicyAnnotatedChunkList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AutomatedReasoningPolicyAnnotatedChunkList:
+def _deserialize_json(data: list) -> AutomatedReasoningPolicyAnnotatedChunkList:
     import capo_bedrock.types.automated_reasoning_policy_annotated_chunk
 
     out: AutomatedReasoningPolicyAnnotatedChunkList = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> AutomatedReasoningPolicyAnnotatedChunkList:
         if item is None:
             continue
         out.append(
-            capo_bedrock.types.automated_reasoning_policy_annotated_chunk.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_annotated_chunk._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningPolicyAnnotatedChunkList) -> list[Any]:
+def _redact_sensitive(value: AutomatedReasoningPolicyAnnotatedChunkList) -> list[Any]:
     import capo_bedrock.types.automated_reasoning_policy_annotated_chunk
 
     return [
-        capo_bedrock.types.automated_reasoning_policy_annotated_chunk.redact_sensitive(
+        capo_bedrock.types.automated_reasoning_policy_annotated_chunk._redact_sensitive(
             item
         )
         for item in value

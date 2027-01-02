@@ -90,7 +90,7 @@ class TunnelOption(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TunnelOption:
+def _deserialize_ec2_query(el: Element) -> TunnelOption:
     out: TunnelOption = {}  # type: ignore[typeddict-item]
     child_outside_ip_address = el.find("outsideIpAddress")
     if child_outside_ip_address is not None:
@@ -132,7 +132,7 @@ def deserialize_ec2_query(el: Element) -> TunnelOption:
         import capo_ec2.types.phase1_encryption_algorithms_list
 
         out["phase1_encryption_algorithms"] = (
-            capo_ec2.types.phase1_encryption_algorithms_list.deserialize_ec2_query(
+            capo_ec2.types.phase1_encryption_algorithms_list._deserialize_ec2_query(
                 child_phase1_encryption_algorithms
             )
         )
@@ -141,7 +141,7 @@ def deserialize_ec2_query(el: Element) -> TunnelOption:
         import capo_ec2.types.phase2_encryption_algorithms_list
 
         out["phase2_encryption_algorithms"] = (
-            capo_ec2.types.phase2_encryption_algorithms_list.deserialize_ec2_query(
+            capo_ec2.types.phase2_encryption_algorithms_list._deserialize_ec2_query(
                 child_phase2_encryption_algorithms
             )
         )
@@ -150,7 +150,7 @@ def deserialize_ec2_query(el: Element) -> TunnelOption:
         import capo_ec2.types.phase1_integrity_algorithms_list
 
         out["phase1_integrity_algorithms"] = (
-            capo_ec2.types.phase1_integrity_algorithms_list.deserialize_ec2_query(
+            capo_ec2.types.phase1_integrity_algorithms_list._deserialize_ec2_query(
                 child_phase1_integrity_algorithms
             )
         )
@@ -159,7 +159,7 @@ def deserialize_ec2_query(el: Element) -> TunnelOption:
         import capo_ec2.types.phase2_integrity_algorithms_list
 
         out["phase2_integrity_algorithms"] = (
-            capo_ec2.types.phase2_integrity_algorithms_list.deserialize_ec2_query(
+            capo_ec2.types.phase2_integrity_algorithms_list._deserialize_ec2_query(
                 child_phase2_integrity_algorithms
             )
         )
@@ -168,7 +168,7 @@ def deserialize_ec2_query(el: Element) -> TunnelOption:
         import capo_ec2.types.phase1_dh_group_numbers_list
 
         out["phase1_dh_group_numbers"] = (
-            capo_ec2.types.phase1_dh_group_numbers_list.deserialize_ec2_query(
+            capo_ec2.types.phase1_dh_group_numbers_list._deserialize_ec2_query(
                 child_phase1_dh_group_numbers
             )
         )
@@ -177,7 +177,7 @@ def deserialize_ec2_query(el: Element) -> TunnelOption:
         import capo_ec2.types.phase2_dh_group_numbers_list
 
         out["phase2_dh_group_numbers"] = (
-            capo_ec2.types.phase2_dh_group_numbers_list.deserialize_ec2_query(
+            capo_ec2.types.phase2_dh_group_numbers_list._deserialize_ec2_query(
                 child_phase2_dh_group_numbers
             )
         )
@@ -185,7 +185,7 @@ def deserialize_ec2_query(el: Element) -> TunnelOption:
     if child_ike_versions is not None:
         import capo_ec2.types.ike_versions_list
 
-        out["ike_versions"] = capo_ec2.types.ike_versions_list.deserialize_ec2_query(
+        out["ike_versions"] = capo_ec2.types.ike_versions_list._deserialize_ec2_query(
             child_ike_versions
         )
     child_startup_action = el.find("startupAction")
@@ -196,7 +196,7 @@ def deserialize_ec2_query(el: Element) -> TunnelOption:
         import capo_ec2.types.vpn_tunnel_log_options
 
         out["log_options"] = (
-            capo_ec2.types.vpn_tunnel_log_options.deserialize_ec2_query(
+            capo_ec2.types.vpn_tunnel_log_options._deserialize_ec2_query(
                 child_log_options
             )
         )
@@ -210,7 +210,7 @@ def deserialize_ec2_query(el: Element) -> TunnelOption:
         import capo_ec2.types.additional_key_exchanges_list
 
         out["phase1_additional_key_exchanges"] = (
-            capo_ec2.types.additional_key_exchanges_list.deserialize_ec2_query(
+            capo_ec2.types.additional_key_exchanges_list._deserialize_ec2_query(
                 child_phase1_additional_key_exchanges
             )
         )
@@ -219,14 +219,14 @@ def deserialize_ec2_query(el: Element) -> TunnelOption:
         import capo_ec2.types.additional_key_exchanges_list
 
         out["phase2_additional_key_exchanges"] = (
-            capo_ec2.types.additional_key_exchanges_list.deserialize_ec2_query(
+            capo_ec2.types.additional_key_exchanges_list._deserialize_ec2_query(
                 child_phase2_additional_key_exchanges
             )
         )
     return out
 
 
-def redact_sensitive(value: TunnelOption) -> dict[str, Any]:
+def _redact_sensitive(value: TunnelOption) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pre_shared_key" in value:
         out["pre_shared_key"] = "*** Sensitive Data Redacted ***"

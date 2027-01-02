@@ -25,7 +25,7 @@ class TestConnectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TestConnectionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> TestConnectionResponse:
     out: TestConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConnectorId") is not None:
         out["connector_id"] = data["ConnectorId"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> TestConnectionResponse:
         import capo_transfer.types.sftp_connector_connection_details
 
         out["sftp_connection_details"] = (
-            capo_transfer.types.sftp_connector_connection_details.deserialize_aws_json_1_1(
+            capo_transfer.types.sftp_connector_connection_details._deserialize_aws_json_1_1(
                 data["SftpConnectionDetails"]
             )
         )

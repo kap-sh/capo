@@ -25,30 +25,30 @@ class ServiceInsertionAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceInsertionAction:
+def _deserialize_json(data: dict) -> ServiceInsertionAction:
     out: ServiceInsertionAction = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_networkmanager.types.segment_action_service_insertion
 
         out["action"] = (
-            capo_networkmanager.types.segment_action_service_insertion.deserialize_json(
+            capo_networkmanager.types.segment_action_service_insertion._deserialize_json(
                 data["Action"]
             )
         )
     if data.get("Mode") is not None:
         import capo_networkmanager.types.send_via_mode
 
-        out["mode"] = capo_networkmanager.types.send_via_mode.deserialize_json(
+        out["mode"] = capo_networkmanager.types.send_via_mode._deserialize_json(
             data["Mode"]
         )
     if data.get("WhenSentTo") is not None:
         import capo_networkmanager.types.when_sent_to
 
-        out["when_sent_to"] = capo_networkmanager.types.when_sent_to.deserialize_json(
+        out["when_sent_to"] = capo_networkmanager.types.when_sent_to._deserialize_json(
             data["WhenSentTo"]
         )
     if data.get("Via") is not None:
         import capo_networkmanager.types.via
 
-        out["via"] = capo_networkmanager.types.via.deserialize_json(data["Via"])
+        out["via"] = capo_networkmanager.types.via._deserialize_json(data["Via"])
     return out

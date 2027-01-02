@@ -11,12 +11,14 @@ FilterLifeCycleReviewStatus: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FilterLifeCycleReviewStatus) -> list:
+def _serialize_aws_json_1_0(value: FilterLifeCycleReviewStatus) -> list:
     import capo_partnercentral_selling.types.review_status
 
     out: list = []
     for item in value:
         out.append(
-            capo_partnercentral_selling.types.review_status.serialize_aws_json_1_0(item)
+            capo_partnercentral_selling.types.review_status._serialize_aws_json_1_0(
+                item
+            )
         )
     return out

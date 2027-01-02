@@ -20,7 +20,7 @@ class BundleInstanceRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: BundleInstanceRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -29,17 +29,17 @@ def serialize_ec2_query(
     if "storage" in value:
         import capo_ec2.types.storage
 
-        capo_ec2.types.storage.serialize_ec2_query(
+        capo_ec2.types.storage._serialize_ec2_query(
             value["storage"], pairs, f"{key_prefix}Storage"
         )
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
 
 
-def redact_sensitive(value: BundleInstanceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: BundleInstanceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "storage" in value:
         import capo_ec2.types.storage
 
-        out["storage"] = capo_ec2.types.storage.redact_sensitive(value["storage"])
+        out["storage"] = capo_ec2.types.storage._redact_sensitive(value["storage"])
     return out

@@ -19,13 +19,13 @@ class ListHumanLoopsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListHumanLoopsResponse:
+def _deserialize_json(data: dict) -> ListHumanLoopsResponse:
     out: ListHumanLoopsResponse = {}  # type: ignore[typeddict-item]
     if data.get("HumanLoopSummaries") is not None:
         import capo_sagemaker_a2i_runtime.types.human_loop_summaries
 
         out["human_loop_summaries"] = (
-            capo_sagemaker_a2i_runtime.types.human_loop_summaries.deserialize_json(
+            capo_sagemaker_a2i_runtime.types.human_loop_summaries._deserialize_json(
                 data["HumanLoopSummaries"]
             )
         )

@@ -27,7 +27,7 @@ class KxNode(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KxNode:
+def _deserialize_json(data: dict) -> KxNode:
     out: KxNode = {}  # type: ignore[typeddict-item]
     if data.get("nodeId") is not None:
         out["node_id"] = data["nodeId"]
@@ -36,13 +36,13 @@ def deserialize_json(data: dict) -> KxNode:
     if data.get("launchTime") is not None:
         import capo_finspace.types.timestamp
 
-        out["launch_time"] = capo_finspace.types.timestamp.deserialize_json(
+        out["launch_time"] = capo_finspace.types.timestamp._deserialize_json(
             data["launchTime"]
         )
     if data.get("status") is not None:
         import capo_finspace.types.kx_node_status
 
-        out["status"] = capo_finspace.types.kx_node_status.deserialize_json(
+        out["status"] = capo_finspace.types.kx_node_status._deserialize_json(
             data["status"]
         )
     return out

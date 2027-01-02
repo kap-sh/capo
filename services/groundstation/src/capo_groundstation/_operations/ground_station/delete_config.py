@@ -33,15 +33,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "DependencyException":
-            raise capo_groundstation.errors.dependency_exception.DependencyException.from_json(
+            raise capo_groundstation.errors.dependency_exception.DependencyException._from_json(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_groundstation.errors.invalid_parameter_exception.InvalidParameterException.from_json(
+            raise capo_groundstation.errors.invalid_parameter_exception.InvalidParameterException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_groundstation.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_groundstation.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case _:
@@ -52,7 +52,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_groundstation.types.config_id_response.ConfigIdResponse:
     out: capo_groundstation.types.config_id_response.ConfigIdResponse = (
-        capo_groundstation.types.config_id_response.deserialize_json(
+        capo_groundstation.types.config_id_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -63,7 +63,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_groundstation.types.config_id_response.ConfigIdResponse:
     out: capo_groundstation.types.config_id_response.ConfigIdResponse = (
-        capo_groundstation.types.config_id_response.deserialize_json(
+        capo_groundstation.types.config_id_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -117,7 +117,7 @@ def build_request(
     url = url.replace(
         "{configType}",
         quote(
-            capo_groundstation.types.config_capability_type.serialize_json(
+            capo_groundstation.types.config_capability_type._serialize_json(
                 input_["config_type"]
             ),
             safe="",

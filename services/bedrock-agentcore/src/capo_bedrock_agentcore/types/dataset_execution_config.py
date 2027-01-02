@@ -19,17 +19,17 @@ class DatasetExecutionConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatasetExecutionConfig) -> dict:
+def _serialize_json(value: DatasetExecutionConfig) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.dataset_source
 
-    out["dataset"] = capo_bedrock_agentcore.types.dataset_source.serialize_json(
+    out["dataset"] = capo_bedrock_agentcore.types.dataset_source._serialize_json(
         value["dataset"]
     )
     import capo_bedrock_agentcore.types.agent_invocation_config
 
     out["agentInvocation"] = (
-        capo_bedrock_agentcore.types.agent_invocation_config.serialize_json(
+        capo_bedrock_agentcore.types.agent_invocation_config._serialize_json(
             value["agent_invocation"]
         )
     )

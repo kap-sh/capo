@@ -13,18 +13,18 @@ IpamDiscoveredPublicAddressSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamDiscoveredPublicAddressSet:
+def _deserialize_ec2_query(el: Element) -> IpamDiscoveredPublicAddressSet:
     import capo_ec2.types.ipam_discovered_public_address
 
     out: IpamDiscoveredPublicAddressSet = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.ipam_discovered_public_address.deserialize_ec2_query(child)
+            capo_ec2.types.ipam_discovered_public_address._deserialize_ec2_query(child)
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> IpamDiscoveredPublicAddressSet:
     import capo_ec2.types.ipam_discovered_public_address
@@ -32,6 +32,6 @@ def deserialize_ec2_query_flat(
     out: IpamDiscoveredPublicAddressSet = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.ipam_discovered_public_address.deserialize_ec2_query(child)
+            capo_ec2.types.ipam_discovered_public_address._deserialize_ec2_query(child)
         )
     return out

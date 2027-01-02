@@ -18,18 +18,20 @@ class RestoreWindow(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RestoreWindow:
+def _deserialize_query(el: Element) -> RestoreWindow:
     out: RestoreWindow = {}  # type: ignore[typeddict-item]
     child_earliest_time = el.find("EarliestTime")
     if child_earliest_time is not None:
         import capo_rds.types.t_stamp
 
-        out["earliest_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["earliest_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_earliest_time
         )
     child_latest_time = el.find("LatestTime")
     if child_latest_time is not None:
         import capo_rds.types.t_stamp
 
-        out["latest_time"] = capo_rds.types.t_stamp.deserialize_query(child_latest_time)
+        out["latest_time"] = capo_rds.types.t_stamp._deserialize_query(
+            child_latest_time
+        )
     return out

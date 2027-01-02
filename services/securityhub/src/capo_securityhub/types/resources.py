@@ -9,12 +9,12 @@ Resources: TypeAlias = list["capo_securityhub.types.resource_result.ResourceResu
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Resources:
+def _deserialize_json(data: list) -> Resources:
     import capo_securityhub.types.resource_result
 
     out: Resources = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.resource_result.deserialize_json(item))
+        out.append(capo_securityhub.types.resource_result._deserialize_json(item))
     return out

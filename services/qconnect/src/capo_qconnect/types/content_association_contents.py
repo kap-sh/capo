@@ -23,7 +23,7 @@ ContentAssociationContents: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentAssociationContents) -> dict:
+def _serialize_json(value: ContentAssociationContents) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ContentAssociationContents: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: ContentAssociationContents) -> dict:
         import capo_qconnect.types.amazon_connect_guide_association_data
 
         return {
-            "amazonConnectGuideAssociation": capo_qconnect.types.amazon_connect_guide_association_data.serialize_json(
+            "amazonConnectGuideAssociation": capo_qconnect.types.amazon_connect_guide_association_data._serialize_json(
                 value["amazonConnectGuideAssociation"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_json(value: ContentAssociationContents) -> dict:
         raise SerializationError("ContentAssociationContents: no variant present")
 
 
-def deserialize_json(data: dict) -> ContentAssociationContents:
+def _deserialize_json(data: dict) -> ContentAssociationContents:
     if data.get("amazonConnectGuideAssociation") is not None:
         import capo_qconnect.types.amazon_connect_guide_association_data
 
         return {
-            "amazonConnectGuideAssociation": capo_qconnect.types.amazon_connect_guide_association_data.deserialize_json(
+            "amazonConnectGuideAssociation": capo_qconnect.types.amazon_connect_guide_association_data._deserialize_json(
                 data["amazonConnectGuideAssociation"]
             )
         }

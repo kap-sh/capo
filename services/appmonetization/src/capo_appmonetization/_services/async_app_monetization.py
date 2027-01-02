@@ -298,7 +298,7 @@ class AsyncAppMonetizationClient:
         # resources
         self.app_resource = AsyncAppResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -373,7 +373,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ArchiveMetric")
         )
         input_: capo_appmonetization.types.archive_metric_request.ArchiveMetricRequest = {
@@ -430,7 +430,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ArchivePlan")
         )
         input_: capo_appmonetization.types.archive_plan_request.ArchivePlanRequest = {
@@ -488,7 +488,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelSubscription")
         )
         input_: capo_appmonetization.types.cancel_subscription_request.CancelSubscriptionRequest = {
@@ -557,7 +557,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApp")
         )
         input_: capo_appmonetization.types.create_app_request.CreateAppRequest = {
@@ -666,11 +666,11 @@ class AsyncAppMonetizationClient:
         ) -> dict[str, Any]:
             import capo_appmonetization.types.create_app_payment_registration_request
 
-            return capo_appmonetization.types.create_app_payment_registration_request.redact_sensitive(
+            return capo_appmonetization.types.create_app_payment_registration_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAppPaymentRegistration", redact_input=_redact_input
@@ -770,11 +770,11 @@ class AsyncAppMonetizationClient:
         ) -> dict[str, Any]:
             import capo_appmonetization.types.create_billing_portal_session_response
 
-            return capo_appmonetization.types.create_billing_portal_session_response.redact_sensitive(
+            return capo_appmonetization.types.create_billing_portal_session_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateBillingPortalSession", redact_output=_redact_output
@@ -857,7 +857,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMetric")
         )
         input_: capo_appmonetization.types.create_metric_request.CreateMetricRequest = {
@@ -931,7 +931,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateOneTimeCheckoutSession")
         )
         input_: capo_appmonetization.types.create_one_time_checkout_session_request.CreateOneTimeCheckoutSessionRequest = {
@@ -1001,7 +1001,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateOneTimePrice")
         )
         input_: capo_appmonetization.types.create_one_time_price_request.CreateOneTimePriceRequest = {
@@ -1070,7 +1070,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePlan")
         )
         input_: capo_appmonetization.types.create_plan_request.CreatePlanRequest = {
@@ -1151,11 +1151,11 @@ class AsyncAppMonetizationClient:
         ) -> dict[str, Any]:
             import capo_appmonetization.types.create_subscription_checkout_session_response
 
-            return capo_appmonetization.types.create_subscription_checkout_session_response.redact_sensitive(
+            return capo_appmonetization.types.create_subscription_checkout_session_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateSubscriptionCheckoutSession", redact_output=_redact_output
@@ -1226,7 +1226,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApp")
         )
         input_: capo_appmonetization.types.delete_app_request.DeleteAppRequest = {
@@ -1290,7 +1290,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOneTimePrice")
         )
         input_: capo_appmonetization.types.delete_one_time_price_request.DeleteOneTimePriceRequest = {
@@ -1345,7 +1345,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteThirdPartyCost")
         )
         input_: capo_appmonetization.types.delete_third_party_cost_request.DeleteThirdPartyCostRequest = {
@@ -1402,7 +1402,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApp")
         )
         input_: capo_appmonetization.types.get_app_request.GetAppRequest = {
@@ -1472,7 +1472,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAppInfraCostSummary")
         )
         input_: capo_appmonetization.types.get_app_infra_cost_summary_request.GetAppInfraCostSummaryRequest = {
@@ -1537,11 +1537,11 @@ class AsyncAppMonetizationClient:
         ) -> dict[str, Any]:
             import capo_appmonetization.types.get_app_payment_registration_response
 
-            return capo_appmonetization.types.get_app_payment_registration_response.redact_sensitive(
+            return capo_appmonetization.types.get_app_payment_registration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAppPaymentRegistration", redact_output=_redact_output),
         )
@@ -1607,7 +1607,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAppRevenueSummary")
         )
         input_: capo_appmonetization.types.get_app_revenue_summary_request.GetAppRevenueSummaryRequest = {
@@ -1674,7 +1674,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAppSubscriptionSummary")
         )
         input_: capo_appmonetization.types.get_app_subscription_summary_request.GetAppSubscriptionSummaryRequest = {
@@ -1743,7 +1743,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAppUsageSummary")
         )
         input_: capo_appmonetization.types.get_app_usage_summary_request.GetAppUsageSummaryRequest = {
@@ -1812,7 +1812,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEntitlementDecision")
         )
         input_: capo_appmonetization.types.get_entitlement_decision_request.GetEntitlementDecisionRequest = {
@@ -1874,7 +1874,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMetric")
         )
         input_: capo_appmonetization.types.get_metric_request.GetMetricRequest = {
@@ -1942,7 +1942,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMetricUsage")
         )
         input_: capo_appmonetization.types.get_metric_usage_request.GetMetricUsageRequest = {
@@ -2040,7 +2040,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOneTimePrice")
         )
         input_: capo_appmonetization.types.get_one_time_price_request.GetOneTimePriceRequest = {
@@ -2098,7 +2098,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPlan")
         )
         input_: capo_appmonetization.types.get_plan_request.GetPlanRequest = {
@@ -2196,7 +2196,7 @@ class AsyncAppMonetizationClient:
         ) -> dict[str, Any]:
             import capo_appmonetization.types.get_plan_recommendation_request
 
-            return capo_appmonetization.types.get_plan_recommendation_request.redact_sensitive(
+            return capo_appmonetization.types.get_plan_recommendation_request._redact_sensitive(
                 input_
             )
 
@@ -2205,11 +2205,11 @@ class AsyncAppMonetizationClient:
         ) -> dict[str, Any]:
             import capo_appmonetization.types.get_plan_recommendation_response
 
-            return capo_appmonetization.types.get_plan_recommendation_response.redact_sensitive(
+            return capo_appmonetization.types.get_plan_recommendation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetPlanRecommendation",
@@ -2290,7 +2290,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSubscription")
         )
         input_: capo_appmonetization.types.get_subscription_request.GetSubscriptionRequest = {
@@ -2359,7 +2359,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSubscriptionHistory")
         )
         input_: capo_appmonetization.types.get_subscription_history_request.GetSubscriptionHistoryRequest = {
@@ -2459,7 +2459,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetThirdPartyCost")
         )
         input_: capo_appmonetization.types.get_third_party_cost_request.GetThirdPartyCostRequest = {
@@ -2513,7 +2513,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApps")
         )
         input_: capo_appmonetization.types.list_apps_request.ListAppsRequest = {}
@@ -2599,7 +2599,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMetrics")
         )
         input_: capo_appmonetization.types.list_metrics_request.ListMetricsRequest = {
@@ -2694,7 +2694,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOneTimePrices")
         )
         input_: capo_appmonetization.types.list_one_time_prices_request.ListOneTimePricesRequest = {
@@ -2789,7 +2789,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPlans")
         )
         input_: capo_appmonetization.types.list_plans_request.ListPlansRequest = {
@@ -2883,7 +2883,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSubscriptions")
         )
         input_: capo_appmonetization.types.list_subscriptions_request.ListSubscriptionsRequest = {
@@ -2966,7 +2966,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_appmonetization.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -3022,7 +3022,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListThirdPartyCosts")
         )
         input_: capo_appmonetization.types.list_third_party_costs_request.ListThirdPartyCostsRequest = {
@@ -3105,7 +3105,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PublishDraft")
         )
         input_: capo_appmonetization.types.publish_draft_request.PublishDraftRequest = {
@@ -3178,7 +3178,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAwsServiceEvent")
         )
         input_: capo_appmonetization.types.put_aws_service_event_request.PutAwsServiceEventRequest = {
@@ -3250,7 +3250,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutCustomCharges")
         )
         input_: capo_appmonetization.types.put_custom_charges_request.PutCustomChargesRequest = {
@@ -3321,7 +3321,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutEvent")
         )
         input_: capo_appmonetization.types.put_event_request.PutEventRequest = {
@@ -3412,7 +3412,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutThirdPartyCost")
         )
         input_: capo_appmonetization.types.put_third_party_cost_request.PutThirdPartyCostRequest = {
@@ -3482,7 +3482,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_appmonetization.types.tag_resource_request.TagResourceRequest = {
@@ -3536,7 +3536,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_appmonetization.types.untag_resource_request.UntagResourceRequest = {
@@ -3604,7 +3604,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApp")
         )
         input_: capo_appmonetization.types.update_app_request.UpdateAppRequest = {
@@ -3706,7 +3706,7 @@ class AsyncAppMonetizationClient:
         ) -> dict[str, Any]:
             import capo_appmonetization.types.update_app_payment_registration_request
 
-            return capo_appmonetization.types.update_app_payment_registration_request.redact_sensitive(
+            return capo_appmonetization.types.update_app_payment_registration_request._redact_sensitive(
                 input_
             )
 
@@ -3715,11 +3715,11 @@ class AsyncAppMonetizationClient:
         ) -> dict[str, Any]:
             import capo_appmonetization.types.update_app_payment_registration_response
 
-            return capo_appmonetization.types.update_app_payment_registration_response.redact_sensitive(
+            return capo_appmonetization.types.update_app_payment_registration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAppPaymentRegistration",
@@ -3819,7 +3819,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMetric")
         )
         input_: capo_appmonetization.types.update_metric_request.UpdateMetricRequest = {
@@ -3893,7 +3893,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateOneTimePrice")
         )
         input_: capo_appmonetization.types.update_one_time_price_request.UpdateOneTimePriceRequest = {
@@ -3956,7 +3956,7 @@ class AsyncAppMonetizationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePlan")
         )
         input_: capo_appmonetization.types.update_plan_request.UpdatePlanRequest = {

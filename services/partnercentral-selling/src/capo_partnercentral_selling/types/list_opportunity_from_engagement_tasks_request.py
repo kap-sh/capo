@@ -48,7 +48,7 @@ class ListOpportunityFromEngagementTasksRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListOpportunityFromEngagementTasksRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListOpportunityFromEngagementTasksRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -58,7 +58,7 @@ def serialize_aws_json_1_0(value: ListOpportunityFromEngagementTasksRequest) -> 
         import capo_partnercentral_selling.types.list_tasks_sort_base
 
         out["Sort"] = (
-            capo_partnercentral_selling.types.list_tasks_sort_base.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.list_tasks_sort_base._serialize_aws_json_1_0(
                 value["sort"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_aws_json_1_0(value: ListOpportunityFromEngagementTasksRequest) -> 
         import capo_partnercentral_selling.types.task_statuses
 
         out["TaskStatus"] = (
-            capo_partnercentral_selling.types.task_statuses.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.task_statuses._serialize_aws_json_1_0(
                 value["task_status"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_aws_json_1_0(value: ListOpportunityFromEngagementTasksRequest) -> 
         import capo_partnercentral_selling.types.task_identifiers
 
         out["TaskIdentifier"] = (
-            capo_partnercentral_selling.types.task_identifiers.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.task_identifiers._serialize_aws_json_1_0(
                 value["task_identifier"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_aws_json_1_0(value: ListOpportunityFromEngagementTasksRequest) -> 
         import capo_partnercentral_selling.types.opportunity_identifiers
 
         out["OpportunityIdentifier"] = (
-            capo_partnercentral_selling.types.opportunity_identifiers.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.opportunity_identifiers._serialize_aws_json_1_0(
                 value["opportunity_identifier"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_aws_json_1_0(value: ListOpportunityFromEngagementTasksRequest) -> 
         import capo_partnercentral_selling.types.engagement_identifiers
 
         out["EngagementIdentifier"] = (
-            capo_partnercentral_selling.types.engagement_identifiers.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_identifiers._serialize_aws_json_1_0(
                 value["engagement_identifier"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_aws_json_1_0(value: ListOpportunityFromEngagementTasksRequest) -> 
         import capo_partnercentral_selling.types.context_identifiers
 
         out["ContextIdentifier"] = (
-            capo_partnercentral_selling.types.context_identifiers.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.context_identifiers._serialize_aws_json_1_0(
                 value["context_identifier"]
             )
         )

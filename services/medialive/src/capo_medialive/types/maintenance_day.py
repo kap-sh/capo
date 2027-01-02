@@ -15,9 +15,9 @@ MaintenanceDay: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MaintenanceDay) -> str:
+def _serialize_json(value: MaintenanceDay) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MaintenanceDay:
+def _deserialize_json(data: str) -> MaintenanceDay:
     return cast(MaintenanceDay, data)

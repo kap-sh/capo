@@ -13,21 +13,23 @@ ChallengeJavascriptSdkInjection: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: ChallengeJavascriptSdkInjection) -> dict:
+def _serialize_aws_json_1_1(
+    input_to_serialize: ChallengeJavascriptSdkInjection,
+) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_wafv2.types.associated_resource_type
         import capo_wafv2.types.challenge_javascript_sdk_injection_config
 
-        out[capo_wafv2.types.associated_resource_type.serialize_aws_json_1_1(key)] = (
-            capo_wafv2.types.challenge_javascript_sdk_injection_config.serialize_aws_json_1_1(
+        out[capo_wafv2.types.associated_resource_type._serialize_aws_json_1_1(key)] = (
+            capo_wafv2.types.challenge_javascript_sdk_injection_config._serialize_aws_json_1_1(
                 value
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ChallengeJavascriptSdkInjection:
+def _deserialize_aws_json_1_1(data: dict) -> ChallengeJavascriptSdkInjection:
     out: ChallengeJavascriptSdkInjection = {}
     for key, value in data.items():
         import capo_wafv2.types.associated_resource_type
@@ -36,9 +38,9 @@ def deserialize_aws_json_1_1(data: dict) -> ChallengeJavascriptSdkInjection:
             continue
         import capo_wafv2.types.challenge_javascript_sdk_injection_config
 
-        out[capo_wafv2.types.associated_resource_type.deserialize_aws_json_1_1(key)] = (
-            capo_wafv2.types.challenge_javascript_sdk_injection_config.deserialize_aws_json_1_1(
-                value
-            )
+        out[
+            capo_wafv2.types.associated_resource_type._deserialize_aws_json_1_1(key)
+        ] = capo_wafv2.types.challenge_javascript_sdk_injection_config._deserialize_aws_json_1_1(
+            value
         )
     return out

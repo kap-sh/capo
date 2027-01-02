@@ -19,13 +19,13 @@ class ListAdminAccountsForOrganizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAdminAccountsForOrganizationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListAdminAccountsForOrganizationResponse:
     out: ListAdminAccountsForOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("AdminAccounts") is not None:
         import capo_fms.types.admin_account_summary_list
 
         out["admin_accounts"] = (
-            capo_fms.types.admin_account_summary_list.deserialize_aws_json_1_1(
+            capo_fms.types.admin_account_summary_list._deserialize_aws_json_1_1(
                 data["AdminAccounts"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListAdminAccountsForOrganizationResp
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAdminAccountsForOrganizationResponse:
+def _deserialize_cbor(data: dict) -> ListAdminAccountsForOrganizationResponse:
     out: ListAdminAccountsForOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("AdminAccounts") is not None:
         import capo_fms.types.admin_account_summary_list
 
         out["admin_accounts"] = (
-            capo_fms.types.admin_account_summary_list.deserialize_cbor(
+            capo_fms.types.admin_account_summary_list._deserialize_cbor(
                 data["AdminAccounts"]
             )
         )

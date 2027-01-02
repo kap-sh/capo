@@ -23,6 +23,6 @@ class ListAdvancedPromptOptimizationJobsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAdvancedPromptOptimizationJobsRequest) -> dict:
+def _serialize_json(value: ListAdvancedPromptOptimizationJobsRequest) -> dict:
     out: dict = {}
     return out

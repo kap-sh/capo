@@ -40,23 +40,23 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "CacheSecurityGroupAlreadyExists":
-            raise capo_elasticache.errors.cache_security_group_already_exists_fault.CacheSecurityGroupAlreadyExistsFault.from_query(
+            raise capo_elasticache.errors.cache_security_group_already_exists_fault.CacheSecurityGroupAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "QuotaExceeded.CacheSecurityGroup":
-            raise capo_elasticache.errors.cache_security_group_quota_exceeded_fault.CacheSecurityGroupQuotaExceededFault.from_query(
+            raise capo_elasticache.errors.cache_security_group_quota_exceeded_fault.CacheSecurityGroupQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameterCombination":
-            raise capo_elasticache.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameterValue":
-            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_query(
                 error_el, message, response=response
             )
         case "TagQuotaPerResourceExceeded":
-            raise capo_elasticache.errors.tag_quota_per_resource_exceeded.TagQuotaPerResourceExceeded.from_query(
+            raise capo_elasticache.errors.tag_quota_per_resource_exceeded.TagQuotaPerResourceExceeded._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -68,7 +68,7 @@ def handle_response(
 ) -> capo_elasticache.types.create_cache_security_group_result.CreateCacheSecurityGroupResult:
     root = fromstring(response.read())
     result = root.find("CreateCacheSecurityGroupResult")
-    out: capo_elasticache.types.create_cache_security_group_result.CreateCacheSecurityGroupResult = capo_elasticache.types.create_cache_security_group_result.deserialize_query(
+    out: capo_elasticache.types.create_cache_security_group_result.CreateCacheSecurityGroupResult = capo_elasticache.types.create_cache_security_group_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -79,7 +79,7 @@ async def async_handle_response(
 ) -> capo_elasticache.types.create_cache_security_group_result.CreateCacheSecurityGroupResult:
     root = fromstring(await response.aread())
     result = root.find("CreateCacheSecurityGroupResult")
-    out: capo_elasticache.types.create_cache_security_group_result.CreateCacheSecurityGroupResult = capo_elasticache.types.create_cache_security_group_result.deserialize_query(
+    out: capo_elasticache.types.create_cache_security_group_result.CreateCacheSecurityGroupResult = capo_elasticache.types.create_cache_security_group_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -131,7 +131,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateCacheSecurityGroup"))
     pairs.append(("Version", "2015-02-02"))
-    capo_elasticache.types.create_cache_security_group_message.serialize_query(
+    capo_elasticache.types.create_cache_security_group_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

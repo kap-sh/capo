@@ -14,9 +14,9 @@ DictionaryLanguage: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DictionaryLanguage) -> str:
+def _serialize_json(value: DictionaryLanguage) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DictionaryLanguage:
+def _deserialize_json(data: str) -> DictionaryLanguage:
     return cast(DictionaryLanguage, data)

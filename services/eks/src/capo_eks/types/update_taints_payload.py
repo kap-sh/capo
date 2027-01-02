@@ -16,18 +16,18 @@ class UpdateTaintsPayload(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTaintsPayload) -> dict:
+def _serialize_json(value: UpdateTaintsPayload) -> dict:
     out: dict = {}
     if "add_or_update_taints" in value:
         import capo_eks.types.taints_list
 
-        out["addOrUpdateTaints"] = capo_eks.types.taints_list.serialize_json(
+        out["addOrUpdateTaints"] = capo_eks.types.taints_list._serialize_json(
             value["add_or_update_taints"]
         )
     if "remove_taints" in value:
         import capo_eks.types.taints_list
 
-        out["removeTaints"] = capo_eks.types.taints_list.serialize_json(
+        out["removeTaints"] = capo_eks.types.taints_list._serialize_json(
             value["remove_taints"]
         )
     return out

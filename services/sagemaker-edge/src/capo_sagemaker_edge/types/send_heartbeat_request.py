@@ -33,18 +33,20 @@ class SendHeartbeatRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendHeartbeatRequest) -> dict:
+def _serialize_json(value: SendHeartbeatRequest) -> dict:
     out: dict = {}
     if "agent_metrics" in value:
         import capo_sagemaker_edge.types.edge_metrics
 
-        out["AgentMetrics"] = capo_sagemaker_edge.types.edge_metrics.serialize_json(
+        out["AgentMetrics"] = capo_sagemaker_edge.types.edge_metrics._serialize_json(
             value["agent_metrics"]
         )
     if "models" in value:
         import capo_sagemaker_edge.types.models
 
-        out["Models"] = capo_sagemaker_edge.types.models.serialize_json(value["models"])
+        out["Models"] = capo_sagemaker_edge.types.models._serialize_json(
+            value["models"]
+        )
     if "agent_version" in value:
         out["AgentVersion"] = value["agent_version"]
     if "device_name" in value:
@@ -55,7 +57,7 @@ def serialize_json(value: SendHeartbeatRequest) -> dict:
         import capo_sagemaker_edge.types.deployment_result
 
         out["DeploymentResult"] = (
-            capo_sagemaker_edge.types.deployment_result.serialize_json(
+            capo_sagemaker_edge.types.deployment_result._serialize_json(
                 value["deployment_result"]
             )
         )

@@ -27,38 +27,38 @@ class PartitionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PartitionInput) -> dict:
+def _serialize_aws_json_1_1(value: PartitionInput) -> dict:
     out: dict = {}
     if "values" in value:
         import capo_glue.types.value_string_list
 
-        out["Values"] = capo_glue.types.value_string_list.serialize_aws_json_1_1(
+        out["Values"] = capo_glue.types.value_string_list._serialize_aws_json_1_1(
             value["values"]
         )
     if "last_access_time" in value:
         import capo_glue.types.timestamp
 
-        out["LastAccessTime"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["LastAccessTime"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["last_access_time"]
         )
     if "storage_descriptor" in value:
         import capo_glue.types.storage_descriptor
 
         out["StorageDescriptor"] = (
-            capo_glue.types.storage_descriptor.serialize_aws_json_1_1(
+            capo_glue.types.storage_descriptor._serialize_aws_json_1_1(
                 value["storage_descriptor"]
             )
         )
     if "parameters" in value:
         import capo_glue.types.parameters_map
 
-        out["Parameters"] = capo_glue.types.parameters_map.serialize_aws_json_1_1(
+        out["Parameters"] = capo_glue.types.parameters_map._serialize_aws_json_1_1(
             value["parameters"]
         )
     if "last_analyzed_time" in value:
         import capo_glue.types.timestamp
 
-        out["LastAnalyzedTime"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["LastAnalyzedTime"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["last_analyzed_time"]
         )
     return out

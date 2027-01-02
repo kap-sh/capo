@@ -16,13 +16,13 @@ class SAPODataParallelismConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SAPODataParallelismConfig) -> dict:
+def _serialize_json(value: SAPODataParallelismConfig) -> dict:
     out: dict = {}
     out["maxParallelism"] = value["max_parallelism"]
     return out
 
 
-def deserialize_json(data: dict) -> SAPODataParallelismConfig:
+def _deserialize_json(data: dict) -> SAPODataParallelismConfig:
     out: SAPODataParallelismConfig = {}  # type: ignore[typeddict-item]
     if data.get("maxParallelism") is not None:
         out["max_parallelism"] = data["maxParallelism"]

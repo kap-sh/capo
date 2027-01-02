@@ -9,18 +9,18 @@ EnvironmentList: TypeAlias = list["capo_cloud9.types.environment.Environment"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EnvironmentList:
+def _deserialize_aws_json_1_1(data: list) -> EnvironmentList:
     import capo_cloud9.types.environment
 
     out: EnvironmentList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloud9.types.environment.deserialize_aws_json_1_1(item))
+        out.append(capo_cloud9.types.environment._deserialize_aws_json_1_1(item))
     return out
 
 
-def redact_sensitive(value: EnvironmentList) -> list[Any]:
+def _redact_sensitive(value: EnvironmentList) -> list[Any]:
     import capo_cloud9.types.environment
 
-    return [capo_cloud9.types.environment.redact_sensitive(item) for item in value]
+    return [capo_cloud9.types.environment._redact_sensitive(item) for item in value]

@@ -11,27 +11,27 @@ EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(
+def _to_query_text(
     value: EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum,
 ) -> str:
     return value
 
 
-def from_query_text(
+def _from_query_text(
     text: str,
 ) -> EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum:
     return cast(EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum,
     pairs: list[tuple[str, str]],
     prefix: str,
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(
+def _deserialize_query(
     el: Element,
 ) -> EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum:
-    return from_query_text(el.text or "")
+    return _from_query_text(el.text or "")

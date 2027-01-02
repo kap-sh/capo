@@ -18,14 +18,14 @@ class ApplicationDescriptionsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ApplicationDescriptionsMessage:
+def _deserialize_query(el: Element) -> ApplicationDescriptionsMessage:
     out: ApplicationDescriptionsMessage = {}  # type: ignore[typeddict-item]
     child_applications = el.find("Applications")
     if child_applications is not None:
         import capo_elastic_beanstalk.types.application_description_list
 
         out["applications"] = (
-            capo_elastic_beanstalk.types.application_description_list.deserialize_query(
+            capo_elastic_beanstalk.types.application_description_list._deserialize_query(
                 child_applications
             )
         )

@@ -38,7 +38,7 @@ class DeviceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeviceSummary:
+def _deserialize_aws_json_1_1(data: dict) -> DeviceSummary:
     out: DeviceSummary = {}  # type: ignore[typeddict-item]
     if data.get("DeviceName") is not None:
         out["device_name"] = data["DeviceName"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeviceSummary:
         import capo_sagemaker.types.timestamp
 
         out["registration_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["RegistrationTime"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeviceSummary:
         import capo_sagemaker.types.timestamp
 
         out["latest_heartbeat"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LatestHeartbeat"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeviceSummary:
         import capo_sagemaker.types.edge_model_summaries
 
         out["models"] = (
-            capo_sagemaker.types.edge_model_summaries.deserialize_aws_json_1_1(
+            capo_sagemaker.types.edge_model_summaries._deserialize_aws_json_1_1(
                 data["Models"]
             )
         )

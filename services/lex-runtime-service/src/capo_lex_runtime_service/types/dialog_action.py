@@ -36,11 +36,11 @@ class DialogAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DialogAction) -> dict:
+def _serialize_json(value: DialogAction) -> dict:
     out: dict = {}
     import capo_lex_runtime_service.types.dialog_action_type
 
-    out["type"] = capo_lex_runtime_service.types.dialog_action_type.serialize_json(
+    out["type"] = capo_lex_runtime_service.types.dialog_action_type._serialize_json(
         value["type"]
     )
     if "intent_name" in value:
@@ -48,7 +48,7 @@ def serialize_json(value: DialogAction) -> dict:
     if "slots" in value:
         import capo_lex_runtime_service.types.string_map
 
-        out["slots"] = capo_lex_runtime_service.types.string_map.serialize_json(
+        out["slots"] = capo_lex_runtime_service.types.string_map._serialize_json(
             value["slots"]
         )
     if "slot_to_elicit" in value:
@@ -57,7 +57,7 @@ def serialize_json(value: DialogAction) -> dict:
         import capo_lex_runtime_service.types.fulfillment_state
 
         out["fulfillmentState"] = (
-            capo_lex_runtime_service.types.fulfillment_state.serialize_json(
+            capo_lex_runtime_service.types.fulfillment_state._serialize_json(
                 value["fulfillment_state"]
             )
         )
@@ -67,20 +67,20 @@ def serialize_json(value: DialogAction) -> dict:
         import capo_lex_runtime_service.types.message_format_type
 
         out["messageFormat"] = (
-            capo_lex_runtime_service.types.message_format_type.serialize_json(
+            capo_lex_runtime_service.types.message_format_type._serialize_json(
                 value["message_format"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DialogAction:
+def _deserialize_json(data: dict) -> DialogAction:
     out: DialogAction = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_lex_runtime_service.types.dialog_action_type
 
         out["type"] = (
-            capo_lex_runtime_service.types.dialog_action_type.deserialize_json(
+            capo_lex_runtime_service.types.dialog_action_type._deserialize_json(
                 data["type"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> DialogAction:
     if data.get("slots") is not None:
         import capo_lex_runtime_service.types.string_map
 
-        out["slots"] = capo_lex_runtime_service.types.string_map.deserialize_json(
+        out["slots"] = capo_lex_runtime_service.types.string_map._deserialize_json(
             data["slots"]
         )
     if data.get("slotToElicit") is not None:
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> DialogAction:
         import capo_lex_runtime_service.types.fulfillment_state
 
         out["fulfillment_state"] = (
-            capo_lex_runtime_service.types.fulfillment_state.deserialize_json(
+            capo_lex_runtime_service.types.fulfillment_state._deserialize_json(
                 data["fulfillmentState"]
             )
         )
@@ -114,14 +114,14 @@ def deserialize_json(data: dict) -> DialogAction:
         import capo_lex_runtime_service.types.message_format_type
 
         out["message_format"] = (
-            capo_lex_runtime_service.types.message_format_type.deserialize_json(
+            capo_lex_runtime_service.types.message_format_type._deserialize_json(
                 data["messageFormat"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DialogAction) -> dict[str, Any]:
+def _redact_sensitive(value: DialogAction) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "slots" in value:
         out["slots"] = "*** Sensitive Data Redacted ***"

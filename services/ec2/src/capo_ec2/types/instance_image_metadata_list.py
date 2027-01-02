@@ -13,19 +13,19 @@ InstanceImageMetadataList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceImageMetadataList:
+def _deserialize_ec2_query(el: Element) -> InstanceImageMetadataList:
     import capo_ec2.types.instance_image_metadata
 
     out: InstanceImageMetadataList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.instance_image_metadata.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.instance_image_metadata._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> InstanceImageMetadataList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> InstanceImageMetadataList:
     import capo_ec2.types.instance_image_metadata
 
     out: InstanceImageMetadataList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.instance_image_metadata.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.instance_image_metadata._deserialize_ec2_query(child))
     return out

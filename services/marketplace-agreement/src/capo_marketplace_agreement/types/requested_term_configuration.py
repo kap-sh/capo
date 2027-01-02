@@ -38,7 +38,7 @@ RequestedTermConfiguration: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RequestedTermConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: RequestedTermConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RequestedTermConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: RequestedTermConfiguration) -> dict:
         import capo_marketplace_agreement.types.configurable_upfront_pricing_term_configuration
 
         return {
-            "configurableUpfrontPricingTermConfiguration": capo_marketplace_agreement.types.configurable_upfront_pricing_term_configuration.serialize_aws_json_1_0(
+            "configurableUpfrontPricingTermConfiguration": capo_marketplace_agreement.types.configurable_upfront_pricing_term_configuration._serialize_aws_json_1_0(
                 value["configurableUpfrontPricingTermConfiguration"]
             )
         }
@@ -55,7 +55,7 @@ def serialize_aws_json_1_0(value: RequestedTermConfiguration) -> dict:
         import capo_marketplace_agreement.types.renewal_term_configuration
 
         return {
-            "renewalTermConfiguration": capo_marketplace_agreement.types.renewal_term_configuration.serialize_aws_json_1_0(
+            "renewalTermConfiguration": capo_marketplace_agreement.types.renewal_term_configuration._serialize_aws_json_1_0(
                 value["renewalTermConfiguration"]
             )
         }
@@ -63,7 +63,7 @@ def serialize_aws_json_1_0(value: RequestedTermConfiguration) -> dict:
         import capo_marketplace_agreement.types.variable_payment_term_configuration
 
         return {
-            "variablePaymentTermConfiguration": capo_marketplace_agreement.types.variable_payment_term_configuration.serialize_aws_json_1_0(
+            "variablePaymentTermConfiguration": capo_marketplace_agreement.types.variable_payment_term_configuration._serialize_aws_json_1_0(
                 value["variablePaymentTermConfiguration"]
             )
         }
@@ -72,7 +72,7 @@ def serialize_aws_json_1_0(value: RequestedTermConfiguration) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RequestedTermConfiguration) -> dict:
+def _serialize_cbor(value: RequestedTermConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RequestedTermConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -81,7 +81,7 @@ def serialize_cbor(value: RequestedTermConfiguration) -> dict:
         import capo_marketplace_agreement.types.configurable_upfront_pricing_term_configuration
 
         return {
-            "configurableUpfrontPricingTermConfiguration": capo_marketplace_agreement.types.configurable_upfront_pricing_term_configuration.serialize_cbor(
+            "configurableUpfrontPricingTermConfiguration": capo_marketplace_agreement.types.configurable_upfront_pricing_term_configuration._serialize_cbor(
                 value["configurableUpfrontPricingTermConfiguration"]
             )
         }
@@ -89,7 +89,7 @@ def serialize_cbor(value: RequestedTermConfiguration) -> dict:
         import capo_marketplace_agreement.types.renewal_term_configuration
 
         return {
-            "renewalTermConfiguration": capo_marketplace_agreement.types.renewal_term_configuration.serialize_cbor(
+            "renewalTermConfiguration": capo_marketplace_agreement.types.renewal_term_configuration._serialize_cbor(
                 value["renewalTermConfiguration"]
             )
         }
@@ -97,7 +97,7 @@ def serialize_cbor(value: RequestedTermConfiguration) -> dict:
         import capo_marketplace_agreement.types.variable_payment_term_configuration
 
         return {
-            "variablePaymentTermConfiguration": capo_marketplace_agreement.types.variable_payment_term_configuration.serialize_cbor(
+            "variablePaymentTermConfiguration": capo_marketplace_agreement.types.variable_payment_term_configuration._serialize_cbor(
                 value["variablePaymentTermConfiguration"]
             )
         }

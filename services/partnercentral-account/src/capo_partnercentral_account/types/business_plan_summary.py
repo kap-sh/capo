@@ -38,7 +38,7 @@ class BusinessPlanSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BusinessPlanSummary:
+def _deserialize_aws_json_1_0(data: dict) -> BusinessPlanSummary:
     out: BusinessPlanSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessPlanSummary:
         import capo_partnercentral_account.types.business_plan_status
 
         out["status"] = (
-            capo_partnercentral_account.types.business_plan_status.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_plan_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessPlanSummary:
         import capo_partnercentral_account.types.business_plan_location
 
         out["location"] = (
-            capo_partnercentral_account.types.business_plan_location.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_plan_location._deserialize_aws_json_1_0(
                 data["Location"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessPlanSummary:
         import capo_partnercentral_account.types.date_time
 
         out["ended_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._deserialize_aws_json_1_0(
                 data["EndedAt"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessPlanSummary:
         import capo_partnercentral_account.types.date_time
 
         out["created_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessPlanSummary:
         import capo_partnercentral_account.types.date_time
 
         out["updated_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._deserialize_aws_json_1_0(
                 data["UpdatedAt"]
             )
         )

@@ -66,47 +66,47 @@ class EventFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventFilter) -> dict:
+def _serialize_aws_json_1_1(value: EventFilter) -> dict:
     out: dict = {}
     if "actionabilities" in value:
         import capo_health.types.event_actionability_list
 
         out["actionabilities"] = (
-            capo_health.types.event_actionability_list.serialize_aws_json_1_1(
+            capo_health.types.event_actionability_list._serialize_aws_json_1_1(
                 value["actionabilities"]
             )
         )
     if "event_arns" in value:
         import capo_health.types.event_arn_list
 
-        out["eventArns"] = capo_health.types.event_arn_list.serialize_aws_json_1_1(
+        out["eventArns"] = capo_health.types.event_arn_list._serialize_aws_json_1_1(
             value["event_arns"]
         )
     if "event_type_codes" in value:
         import capo_health.types.event_type_list2
 
         out["eventTypeCodes"] = (
-            capo_health.types.event_type_list2.serialize_aws_json_1_1(
+            capo_health.types.event_type_list2._serialize_aws_json_1_1(
                 value["event_type_codes"]
             )
         )
     if "services" in value:
         import capo_health.types.service_list
 
-        out["services"] = capo_health.types.service_list.serialize_aws_json_1_1(
+        out["services"] = capo_health.types.service_list._serialize_aws_json_1_1(
             value["services"]
         )
     if "regions" in value:
         import capo_health.types.region_list
 
-        out["regions"] = capo_health.types.region_list.serialize_aws_json_1_1(
+        out["regions"] = capo_health.types.region_list._serialize_aws_json_1_1(
             value["regions"]
         )
     if "availability_zones" in value:
         import capo_health.types.availability_zones
 
         out["availabilityZones"] = (
-            capo_health.types.availability_zones.serialize_aws_json_1_1(
+            capo_health.types.availability_zones._serialize_aws_json_1_1(
                 value["availability_zones"]
             )
         )
@@ -114,35 +114,37 @@ def serialize_aws_json_1_1(value: EventFilter) -> dict:
         import capo_health.types.date_time_range_list
 
         out["startTimes"] = (
-            capo_health.types.date_time_range_list.serialize_aws_json_1_1(
+            capo_health.types.date_time_range_list._serialize_aws_json_1_1(
                 value["start_times"]
             )
         )
     if "end_times" in value:
         import capo_health.types.date_time_range_list
 
-        out["endTimes"] = capo_health.types.date_time_range_list.serialize_aws_json_1_1(
-            value["end_times"]
+        out["endTimes"] = (
+            capo_health.types.date_time_range_list._serialize_aws_json_1_1(
+                value["end_times"]
+            )
         )
     if "last_updated_times" in value:
         import capo_health.types.date_time_range_list
 
         out["lastUpdatedTimes"] = (
-            capo_health.types.date_time_range_list.serialize_aws_json_1_1(
+            capo_health.types.date_time_range_list._serialize_aws_json_1_1(
                 value["last_updated_times"]
             )
         )
     if "entity_arns" in value:
         import capo_health.types.entity_arn_list
 
-        out["entityArns"] = capo_health.types.entity_arn_list.serialize_aws_json_1_1(
+        out["entityArns"] = capo_health.types.entity_arn_list._serialize_aws_json_1_1(
             value["entity_arns"]
         )
     if "entity_values" in value:
         import capo_health.types.entity_value_list
 
         out["entityValues"] = (
-            capo_health.types.entity_value_list.serialize_aws_json_1_1(
+            capo_health.types.entity_value_list._serialize_aws_json_1_1(
                 value["entity_values"]
             )
         )
@@ -150,7 +152,7 @@ def serialize_aws_json_1_1(value: EventFilter) -> dict:
         import capo_health.types.event_type_category_list2
 
         out["eventTypeCategories"] = (
-            capo_health.types.event_type_category_list2.serialize_aws_json_1_1(
+            capo_health.types.event_type_category_list2._serialize_aws_json_1_1(
                 value["event_type_categories"]
             )
         )
@@ -158,7 +160,7 @@ def serialize_aws_json_1_1(value: EventFilter) -> dict:
         import capo_health.types.describe_events_tag_filter
 
         out["tags"] = (
-            capo_health.types.describe_events_tag_filter.serialize_aws_json_1_1(
+            capo_health.types.describe_events_tag_filter._serialize_aws_json_1_1(
                 value["tags"]
             )
         )
@@ -166,114 +168,116 @@ def serialize_aws_json_1_1(value: EventFilter) -> dict:
         import capo_health.types.event_status_code_list
 
         out["eventStatusCodes"] = (
-            capo_health.types.event_status_code_list.serialize_aws_json_1_1(
+            capo_health.types.event_status_code_list._serialize_aws_json_1_1(
                 value["event_status_codes"]
             )
         )
     if "personas" in value:
         import capo_health.types.event_persona_list
 
-        out["personas"] = capo_health.types.event_persona_list.serialize_aws_json_1_1(
+        out["personas"] = capo_health.types.event_persona_list._serialize_aws_json_1_1(
             value["personas"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EventFilter) -> dict:
+def _serialize_cbor(value: EventFilter) -> dict:
     out: dict = {}
     if "actionabilities" in value:
         import capo_health.types.event_actionability_list
 
         out["actionabilities"] = (
-            capo_health.types.event_actionability_list.serialize_cbor(
+            capo_health.types.event_actionability_list._serialize_cbor(
                 value["actionabilities"]
             )
         )
     if "event_arns" in value:
         import capo_health.types.event_arn_list
 
-        out["eventArns"] = capo_health.types.event_arn_list.serialize_cbor(
+        out["eventArns"] = capo_health.types.event_arn_list._serialize_cbor(
             value["event_arns"]
         )
     if "event_type_codes" in value:
         import capo_health.types.event_type_list2
 
-        out["eventTypeCodes"] = capo_health.types.event_type_list2.serialize_cbor(
+        out["eventTypeCodes"] = capo_health.types.event_type_list2._serialize_cbor(
             value["event_type_codes"]
         )
     if "services" in value:
         import capo_health.types.service_list
 
-        out["services"] = capo_health.types.service_list.serialize_cbor(
+        out["services"] = capo_health.types.service_list._serialize_cbor(
             value["services"]
         )
     if "regions" in value:
         import capo_health.types.region_list
 
-        out["regions"] = capo_health.types.region_list.serialize_cbor(value["regions"])
+        out["regions"] = capo_health.types.region_list._serialize_cbor(value["regions"])
     if "availability_zones" in value:
         import capo_health.types.availability_zones
 
-        out["availabilityZones"] = capo_health.types.availability_zones.serialize_cbor(
+        out["availabilityZones"] = capo_health.types.availability_zones._serialize_cbor(
             value["availability_zones"]
         )
     if "start_times" in value:
         import capo_health.types.date_time_range_list
 
-        out["startTimes"] = capo_health.types.date_time_range_list.serialize_cbor(
+        out["startTimes"] = capo_health.types.date_time_range_list._serialize_cbor(
             value["start_times"]
         )
     if "end_times" in value:
         import capo_health.types.date_time_range_list
 
-        out["endTimes"] = capo_health.types.date_time_range_list.serialize_cbor(
+        out["endTimes"] = capo_health.types.date_time_range_list._serialize_cbor(
             value["end_times"]
         )
     if "last_updated_times" in value:
         import capo_health.types.date_time_range_list
 
-        out["lastUpdatedTimes"] = capo_health.types.date_time_range_list.serialize_cbor(
-            value["last_updated_times"]
+        out["lastUpdatedTimes"] = (
+            capo_health.types.date_time_range_list._serialize_cbor(
+                value["last_updated_times"]
+            )
         )
     if "entity_arns" in value:
         import capo_health.types.entity_arn_list
 
-        out["entityArns"] = capo_health.types.entity_arn_list.serialize_cbor(
+        out["entityArns"] = capo_health.types.entity_arn_list._serialize_cbor(
             value["entity_arns"]
         )
     if "entity_values" in value:
         import capo_health.types.entity_value_list
 
-        out["entityValues"] = capo_health.types.entity_value_list.serialize_cbor(
+        out["entityValues"] = capo_health.types.entity_value_list._serialize_cbor(
             value["entity_values"]
         )
     if "event_type_categories" in value:
         import capo_health.types.event_type_category_list2
 
         out["eventTypeCategories"] = (
-            capo_health.types.event_type_category_list2.serialize_cbor(
+            capo_health.types.event_type_category_list2._serialize_cbor(
                 value["event_type_categories"]
             )
         )
     if "tags" in value:
         import capo_health.types.describe_events_tag_filter
 
-        out["tags"] = capo_health.types.describe_events_tag_filter.serialize_cbor(
+        out["tags"] = capo_health.types.describe_events_tag_filter._serialize_cbor(
             value["tags"]
         )
     if "event_status_codes" in value:
         import capo_health.types.event_status_code_list
 
         out["eventStatusCodes"] = (
-            capo_health.types.event_status_code_list.serialize_cbor(
+            capo_health.types.event_status_code_list._serialize_cbor(
                 value["event_status_codes"]
             )
         )
     if "personas" in value:
         import capo_health.types.event_persona_list
 
-        out["personas"] = capo_health.types.event_persona_list.serialize_cbor(
+        out["personas"] = capo_health.types.event_persona_list._serialize_cbor(
             value["personas"]
         )
     return out

@@ -13,12 +13,12 @@ class DeleteVoiceTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteVoiceTemplateResponse:
+def _deserialize_json(data: dict) -> DeleteVoiceTemplateResponse:
     out: DeleteVoiceTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("MessageBody") is not None:
         import capo_pinpoint.types.message_body
 
-        out["message_body"] = capo_pinpoint.types.message_body.deserialize_json(
+        out["message_body"] = capo_pinpoint.types.message_body._deserialize_json(
             data["MessageBody"]
         )
     return out

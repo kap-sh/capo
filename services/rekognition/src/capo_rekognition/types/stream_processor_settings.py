@@ -20,13 +20,13 @@ class StreamProcessorSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StreamProcessorSettings) -> dict:
+def _serialize_aws_json_1_1(value: StreamProcessorSettings) -> dict:
     out: dict = {}
     if "face_search" in value:
         import capo_rekognition.types.face_search_settings
 
         out["FaceSearch"] = (
-            capo_rekognition.types.face_search_settings.serialize_aws_json_1_1(
+            capo_rekognition.types.face_search_settings._serialize_aws_json_1_1(
                 value["face_search"]
             )
         )
@@ -34,20 +34,20 @@ def serialize_aws_json_1_1(value: StreamProcessorSettings) -> dict:
         import capo_rekognition.types.connected_home_settings
 
         out["ConnectedHome"] = (
-            capo_rekognition.types.connected_home_settings.serialize_aws_json_1_1(
+            capo_rekognition.types.connected_home_settings._serialize_aws_json_1_1(
                 value["connected_home"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StreamProcessorSettings:
+def _deserialize_aws_json_1_1(data: dict) -> StreamProcessorSettings:
     out: StreamProcessorSettings = {}  # type: ignore[typeddict-item]
     if data.get("FaceSearch") is not None:
         import capo_rekognition.types.face_search_settings
 
         out["face_search"] = (
-            capo_rekognition.types.face_search_settings.deserialize_aws_json_1_1(
+            capo_rekognition.types.face_search_settings._deserialize_aws_json_1_1(
                 data["FaceSearch"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> StreamProcessorSettings:
         import capo_rekognition.types.connected_home_settings
 
         out["connected_home"] = (
-            capo_rekognition.types.connected_home_settings.deserialize_aws_json_1_1(
+            capo_rekognition.types.connected_home_settings._deserialize_aws_json_1_1(
                 data["ConnectedHome"]
             )
         )

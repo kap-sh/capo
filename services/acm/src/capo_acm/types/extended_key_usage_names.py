@@ -11,7 +11,7 @@ ExtendedKeyUsageNames: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ExtendedKeyUsageNames:
+def _deserialize_aws_json_1_1(data: list) -> ExtendedKeyUsageNames:
     import capo_acm.types.extended_key_usage_name
 
     out: ExtendedKeyUsageNames = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ExtendedKeyUsageNames:
         if item is None:
             continue
         out.append(
-            capo_acm.types.extended_key_usage_name.deserialize_aws_json_1_1(item)
+            capo_acm.types.extended_key_usage_name._deserialize_aws_json_1_1(item)
         )
     return out

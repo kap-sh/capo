@@ -42,31 +42,31 @@ class CreateTimeOffRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTimeOffRequest) -> dict:
+def _serialize_json(value: CreateTimeOffRequest) -> dict:
     out: dict = {}
     out["ShiftActivityId"] = value["shift_activity_id"]
     import capo_connectscheduling.types._prelude.timestamp
 
-    out["StartAt"] = capo_connectscheduling.types._prelude.timestamp.serialize_json(
+    out["StartAt"] = capo_connectscheduling.types._prelude.timestamp._serialize_json(
         value["start_at"]
     )
     import capo_connectscheduling.types._prelude.timestamp
 
-    out["EndAt"] = capo_connectscheduling.types._prelude.timestamp.serialize_json(
+    out["EndAt"] = capo_connectscheduling.types._prelude.timestamp._serialize_json(
         value["end_at"]
     )
     if "description" in value:
         out["Description"] = value["description"]
     import capo_connectscheduling.types.approval_type
 
-    out["ApprovalType"] = capo_connectscheduling.types.approval_type.serialize_json(
+    out["ApprovalType"] = capo_connectscheduling.types.approval_type._serialize_json(
         value["approval_type"]
     )
     if "rule_failure_action" in value:
         import capo_connectscheduling.types.rule_failure_action
 
         out["RuleFailureAction"] = (
-            capo_connectscheduling.types.rule_failure_action.serialize_json(
+            capo_connectscheduling.types.rule_failure_action._serialize_json(
                 value["rule_failure_action"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: CreateTimeOffRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateTimeOffRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateTimeOffRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

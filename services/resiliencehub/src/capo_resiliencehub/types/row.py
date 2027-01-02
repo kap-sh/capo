@@ -9,5 +9,5 @@ Row: TypeAlias = list["capo_resiliencehub.types.string255.String255"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Row:
+def _deserialize_json(data: list) -> Row:
     return [item for item in data if item is not None]

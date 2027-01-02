@@ -16,13 +16,13 @@ class GetIncidentRecordOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetIncidentRecordOutput:
+def _deserialize_json(data: dict) -> GetIncidentRecordOutput:
     out: GetIncidentRecordOutput = {}  # type: ignore[typeddict-item]
     if data.get("incidentRecord") is not None:
         import capo_ssm_incidents.types.incident_record
 
         out["incident_record"] = (
-            capo_ssm_incidents.types.incident_record.deserialize_json(
+            capo_ssm_incidents.types.incident_record._deserialize_json(
                 data["incidentRecord"]
             )
         )

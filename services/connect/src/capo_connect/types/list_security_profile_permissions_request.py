@@ -23,6 +23,6 @@ class ListSecurityProfilePermissionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSecurityProfilePermissionsRequest) -> dict:
+def _serialize_json(value: ListSecurityProfilePermissionsRequest) -> dict:
     out: dict = {}
     return out

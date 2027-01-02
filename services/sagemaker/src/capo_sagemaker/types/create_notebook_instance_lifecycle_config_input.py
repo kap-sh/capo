@@ -28,7 +28,7 @@ class CreateNotebookInstanceLifecycleConfigInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateNotebookInstanceLifecycleConfigInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateNotebookInstanceLifecycleConfigInput) -> dict:
     out: dict = {}
     if "notebook_instance_lifecycle_config_name" in value:
         out["NotebookInstanceLifecycleConfigName"] = value[
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: CreateNotebookInstanceLifecycleConfigInput) ->
         import capo_sagemaker.types.notebook_instance_lifecycle_config_list
 
         out["OnCreate"] = (
-            capo_sagemaker.types.notebook_instance_lifecycle_config_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.notebook_instance_lifecycle_config_list._serialize_aws_json_1_1(
                 value["on_create"]
             )
         )
@@ -46,14 +46,14 @@ def serialize_aws_json_1_1(value: CreateNotebookInstanceLifecycleConfigInput) ->
         import capo_sagemaker.types.notebook_instance_lifecycle_config_list
 
         out["OnStart"] = (
-            capo_sagemaker.types.notebook_instance_lifecycle_config_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.notebook_instance_lifecycle_config_list._serialize_aws_json_1_1(
                 value["on_start"]
             )
         )
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

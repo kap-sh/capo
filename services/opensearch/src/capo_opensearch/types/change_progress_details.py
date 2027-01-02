@@ -32,7 +32,7 @@ class ChangeProgressDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChangeProgressDetails:
+def _deserialize_json(data: dict) -> ChangeProgressDetails:
     out: ChangeProgressDetails = {}  # type: ignore[typeddict-item]
     if data.get("ChangeId") is not None:
         out["change_id"] = data["ChangeId"]
@@ -42,27 +42,27 @@ def deserialize_json(data: dict) -> ChangeProgressDetails:
         import capo_opensearch.types.config_change_status
 
         out["config_change_status"] = (
-            capo_opensearch.types.config_change_status.deserialize_json(
+            capo_opensearch.types.config_change_status._deserialize_json(
                 data["ConfigChangeStatus"]
             )
         )
     if data.get("InitiatedBy") is not None:
         import capo_opensearch.types.initiated_by
 
-        out["initiated_by"] = capo_opensearch.types.initiated_by.deserialize_json(
+        out["initiated_by"] = capo_opensearch.types.initiated_by._deserialize_json(
             data["InitiatedBy"]
         )
     if data.get("StartTime") is not None:
         import capo_opensearch.types.update_timestamp
 
-        out["start_time"] = capo_opensearch.types.update_timestamp.deserialize_json(
+        out["start_time"] = capo_opensearch.types.update_timestamp._deserialize_json(
             data["StartTime"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_opensearch.types.update_timestamp
 
         out["last_updated_time"] = (
-            capo_opensearch.types.update_timestamp.deserialize_json(
+            capo_opensearch.types.update_timestamp._deserialize_json(
                 data["LastUpdatedTime"]
             )
         )

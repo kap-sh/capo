@@ -14,7 +14,7 @@ class CreateAssessmentFrameworkControl(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAssessmentFrameworkControl) -> dict:
+def _serialize_json(value: CreateAssessmentFrameworkControl) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     return out

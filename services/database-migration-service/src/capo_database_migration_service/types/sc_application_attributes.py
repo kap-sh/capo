@@ -18,7 +18,7 @@ class SCApplicationAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SCApplicationAttributes) -> dict:
+def _serialize_aws_json_1_1(value: SCApplicationAttributes) -> dict:
     out: dict = {}
     if "s3_bucket_path" in value:
         out["S3BucketPath"] = value["s3_bucket_path"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: SCApplicationAttributes) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SCApplicationAttributes:
+def _deserialize_aws_json_1_1(data: dict) -> SCApplicationAttributes:
     out: SCApplicationAttributes = {}  # type: ignore[typeddict-item]
     if data.get("S3BucketPath") is not None:
         out["s3_bucket_path"] = data["S3BucketPath"]

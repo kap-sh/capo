@@ -19,12 +19,12 @@ ScalingPolicy: TypeAlias = ScalingPolicyTargetTrackingMember | UnknownUnionMembe
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ScalingPolicy:
+def _deserialize_aws_json_1_1(data: dict) -> ScalingPolicy:
     if data.get("TargetTracking") is not None:
         import capo_sagemaker.types.target_tracking_scaling_policy_configuration
 
         return {
-            "TargetTracking": capo_sagemaker.types.target_tracking_scaling_policy_configuration.deserialize_aws_json_1_1(
+            "TargetTracking": capo_sagemaker.types.target_tracking_scaling_policy_configuration._deserialize_aws_json_1_1(
                 data["TargetTracking"]
             )
         }

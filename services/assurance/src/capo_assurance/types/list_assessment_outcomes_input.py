@@ -58,7 +58,7 @@ class ListAssessmentOutcomesInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAssessmentOutcomesInput) -> dict:
+def _serialize_cbor(value: ListAssessmentOutcomesInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     out["project"] = value["project"]
@@ -71,31 +71,33 @@ def serialize_cbor(value: ListAssessmentOutcomesInput) -> dict:
     if "aggregation_level" in value:
         import capo_assurance.types.aggregation_level
 
-        out["aggregationLevel"] = capo_assurance.types.aggregation_level.serialize_cbor(
-            value["aggregation_level"]
+        out["aggregationLevel"] = (
+            capo_assurance.types.aggregation_level._serialize_cbor(
+                value["aggregation_level"]
+            )
         )
     if "start_time" in value:
         import capo_assurance.types._prelude.timestamp
 
-        out["startTime"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
+        out["startTime"] = capo_assurance.types._prelude.timestamp._serialize_cbor(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_assurance.types._prelude.timestamp
 
-        out["endTime"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
+        out["endTime"] = capo_assurance.types._prelude.timestamp._serialize_cbor(
             value["end_time"]
         )
     if "period" in value:
         import capo_assurance.types.assessment_outcome_period
 
-        out["period"] = capo_assurance.types.assessment_outcome_period.serialize_cbor(
+        out["period"] = capo_assurance.types.assessment_outcome_period._serialize_cbor(
             value["period"]
         )
     if "statistic" in value:
         import capo_assurance.types.assessment_outcome_stat
 
-        out["statistic"] = capo_assurance.types.assessment_outcome_stat.serialize_cbor(
+        out["statistic"] = capo_assurance.types.assessment_outcome_stat._serialize_cbor(
             value["statistic"]
         )
     if "max_results" in value:

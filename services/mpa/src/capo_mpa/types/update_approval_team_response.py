@@ -14,7 +14,7 @@ class UpdateApprovalTeamResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateApprovalTeamResponse:
+def _deserialize_json(data: dict) -> UpdateApprovalTeamResponse:
     out: UpdateApprovalTeamResponse = {}  # type: ignore[typeddict-item]
     if data.get("VersionId") is not None:
         out["version_id"] = data["VersionId"]

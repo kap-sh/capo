@@ -9,7 +9,7 @@ class EnaSrdUdpSpecificationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EnaSrdUdpSpecificationRequest) -> dict:
+def _serialize_aws_json_1_0(value: EnaSrdUdpSpecificationRequest) -> dict:
     out: dict = {}
     if "ena_srd_udp_enabled" in value:
         out["EnaSrdUdpEnabled"] = value["ena_srd_udp_enabled"]
@@ -17,7 +17,7 @@ def serialize_aws_json_1_0(value: EnaSrdUdpSpecificationRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EnaSrdUdpSpecificationRequest) -> dict:
+def _serialize_cbor(value: EnaSrdUdpSpecificationRequest) -> dict:
     out: dict = {}
     if "ena_srd_udp_enabled" in value:
         out["EnaSrdUdpEnabled"] = value["ena_srd_udp_enabled"]

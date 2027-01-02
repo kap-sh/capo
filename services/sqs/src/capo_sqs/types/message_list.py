@@ -9,12 +9,12 @@ MessageList: TypeAlias = list["capo_sqs.types.message.Message"]
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> MessageList:
+def _deserialize_aws_json_1_0(data: list) -> MessageList:
     import capo_sqs.types.message
 
     out: MessageList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sqs.types.message.deserialize_aws_json_1_0(item))
+        out.append(capo_sqs.types.message._deserialize_aws_json_1_0(item))
     return out

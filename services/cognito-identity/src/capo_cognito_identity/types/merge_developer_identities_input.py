@@ -28,7 +28,7 @@ class MergeDeveloperIdentitiesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MergeDeveloperIdentitiesInput) -> dict:
+def _serialize_aws_json_1_1(value: MergeDeveloperIdentitiesInput) -> dict:
     out: dict = {}
     out["SourceUserIdentifier"] = value["source_user_identifier"]
     out["DestinationUserIdentifier"] = value["destination_user_identifier"]

@@ -21,7 +21,7 @@ QuickResponseContentProvider: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QuickResponseContentProvider:
+def _deserialize_json(data: dict) -> QuickResponseContentProvider:
     if data.get("content") is not None:
         return {"content": data["content"]}
     else:
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> QuickResponseContentProvider:
         )
 
 
-def redact_sensitive(value: QuickResponseContentProvider) -> dict[str, Any]:
+def _redact_sensitive(value: QuickResponseContentProvider) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

@@ -11,12 +11,12 @@ SubjectStructures: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SubjectStructures:
+def _deserialize_json(data: list) -> SubjectStructures:
     import capo_neptunedata.types.subject_structure
 
     out: SubjectStructures = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_neptunedata.types.subject_structure.deserialize_json(item))
+        out.append(capo_neptunedata.types.subject_structure._deserialize_json(item))
     return out

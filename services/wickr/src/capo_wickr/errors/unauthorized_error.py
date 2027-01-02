@@ -17,7 +17,7 @@ class UnauthorizedError_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UnauthorizedError_:
+def _deserialize_json(data: dict) -> UnauthorizedError_:
     out: UnauthorizedError_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -47,7 +47,7 @@ class UnauthorizedError(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "UnauthorizedError":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

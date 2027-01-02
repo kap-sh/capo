@@ -16,7 +16,7 @@ class DescribeActionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeActionRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeActionRequest) -> dict:
     out: dict = {}
     if "action_name" in value:
         out["ActionName"] = value["action_name"]

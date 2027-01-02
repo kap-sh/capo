@@ -25,7 +25,7 @@ class HlsInputSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsInputSettings) -> dict:
+def _serialize_json(value: HlsInputSettings) -> dict:
     out: dict = {}
     if "bandwidth" in value:
         out["bandwidth"] = value["bandwidth"]
@@ -39,14 +39,14 @@ def serialize_json(value: HlsInputSettings) -> dict:
         import capo_medialive.types.hls_scte35_source_type
 
         out["scte35Source"] = (
-            capo_medialive.types.hls_scte35_source_type.serialize_json(
+            capo_medialive.types.hls_scte35_source_type._serialize_json(
                 value["scte35_source"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> HlsInputSettings:
+def _deserialize_json(data: dict) -> HlsInputSettings:
     out: HlsInputSettings = {}  # type: ignore[typeddict-item]
     if data.get("bandwidth") is not None:
         out["bandwidth"] = data["bandwidth"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> HlsInputSettings:
         import capo_medialive.types.hls_scte35_source_type
 
         out["scte35_source"] = (
-            capo_medialive.types.hls_scte35_source_type.deserialize_json(
+            capo_medialive.types.hls_scte35_source_type._deserialize_json(
                 data["scte35Source"]
             )
         )

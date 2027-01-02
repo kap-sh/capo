@@ -20,7 +20,7 @@ class RecoveryPointDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecoveryPointDetails:
+def _deserialize_json(data: dict) -> RecoveryPointDetails:
     out: RecoveryPointDetails = {}  # type: ignore[typeddict-item]
     if data.get("recoveryPointArn") is not None:
         out["recovery_point_arn"] = data["recoveryPointArn"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> RecoveryPointDetails:
         import capo_guardduty.types.scan_configuration_continuous_scan_details
 
         out["continuous_scan_details"] = (
-            capo_guardduty.types.scan_configuration_continuous_scan_details.deserialize_json(
+            capo_guardduty.types.scan_configuration_continuous_scan_details._deserialize_json(
                 data["continuousScanDetails"]
             )
         )

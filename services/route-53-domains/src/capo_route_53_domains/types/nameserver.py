@@ -17,21 +17,21 @@ class Nameserver(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Nameserver) -> dict:
+def _serialize_aws_json_1_1(value: Nameserver) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "glue_ips" in value:
         import capo_route_53_domains.types.glue_ip_list
 
         out["GlueIps"] = (
-            capo_route_53_domains.types.glue_ip_list.serialize_aws_json_1_1(
+            capo_route_53_domains.types.glue_ip_list._serialize_aws_json_1_1(
                 value["glue_ips"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Nameserver:
+def _deserialize_aws_json_1_1(data: dict) -> Nameserver:
     out: Nameserver = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> Nameserver:
         import capo_route_53_domains.types.glue_ip_list
 
         out["glue_ips"] = (
-            capo_route_53_domains.types.glue_ip_list.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.glue_ip_list._deserialize_aws_json_1_1(
                 data["GlueIps"]
             )
         )
@@ -49,19 +49,19 @@ def deserialize_aws_json_1_1(data: dict) -> Nameserver:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Nameserver) -> dict:
+def _serialize_cbor(value: Nameserver) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "glue_ips" in value:
         import capo_route_53_domains.types.glue_ip_list
 
-        out["GlueIps"] = capo_route_53_domains.types.glue_ip_list.serialize_cbor(
+        out["GlueIps"] = capo_route_53_domains.types.glue_ip_list._serialize_cbor(
             value["glue_ips"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> Nameserver:
+def _deserialize_cbor(data: dict) -> Nameserver:
     out: Nameserver = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -70,7 +70,7 @@ def deserialize_cbor(data: dict) -> Nameserver:
     if data.get("GlueIps") is not None:
         import capo_route_53_domains.types.glue_ip_list
 
-        out["glue_ips"] = capo_route_53_domains.types.glue_ip_list.deserialize_cbor(
+        out["glue_ips"] = capo_route_53_domains.types.glue_ip_list._deserialize_cbor(
             data["GlueIps"]
         )
     return out

@@ -19,12 +19,12 @@ class SimpleScalingPolicyConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SimpleScalingPolicyConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SimpleScalingPolicyConfiguration) -> dict:
     out: dict = {}
     if "adjustment_type" in value:
         import capo_emr.types.adjustment_type
 
-        out["AdjustmentType"] = capo_emr.types.adjustment_type.serialize_aws_json_1_1(
+        out["AdjustmentType"] = capo_emr.types.adjustment_type._serialize_aws_json_1_1(
             value["adjustment_type"]
         )
     if "scaling_adjustment" in value:
@@ -34,13 +34,13 @@ def serialize_aws_json_1_1(value: SimpleScalingPolicyConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SimpleScalingPolicyConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> SimpleScalingPolicyConfiguration:
     out: SimpleScalingPolicyConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AdjustmentType") is not None:
         import capo_emr.types.adjustment_type
 
         out["adjustment_type"] = (
-            capo_emr.types.adjustment_type.deserialize_aws_json_1_1(
+            capo_emr.types.adjustment_type._deserialize_aws_json_1_1(
                 data["AdjustmentType"]
             )
         )

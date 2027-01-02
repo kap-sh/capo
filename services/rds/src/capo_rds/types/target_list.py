@@ -11,19 +11,19 @@ TargetList: TypeAlias = list["capo_rds.types.db_proxy_target.DBProxyTarget"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TargetList:
+def _deserialize_query(el: Element) -> TargetList:
     import capo_rds.types.db_proxy_target
 
     out: TargetList = []
     for child in el.findall("member"):
-        out.append(capo_rds.types.db_proxy_target.deserialize_query(child))
+        out.append(capo_rds.types.db_proxy_target._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> TargetList:
+def _deserialize_query_flat(parent: Element, tag: str) -> TargetList:
     import capo_rds.types.db_proxy_target
 
     out: TargetList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.db_proxy_target.deserialize_query(child))
+        out.append(capo_rds.types.db_proxy_target._deserialize_query(child))
     return out

@@ -23,13 +23,13 @@ class ForecastGeofenceEventsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ForecastGeofenceEventsResponse:
+def _deserialize_json(data: dict) -> ForecastGeofenceEventsResponse:
     out: ForecastGeofenceEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ForecastedEvents") is not None:
         import capo_location.types.forecasted_events_list
 
         out["forecasted_events"] = (
-            capo_location.types.forecasted_events_list.deserialize_json(
+            capo_location.types.forecasted_events_list._deserialize_json(
                 data["ForecastedEvents"]
             )
         )
@@ -48,13 +48,13 @@ def deserialize_json(data: dict) -> ForecastGeofenceEventsResponse:
     return out
 
 
-def redact_sensitive(value: ForecastGeofenceEventsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ForecastGeofenceEventsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "forecasted_events" in value:
         import capo_location.types.forecasted_events_list
 
         out["forecasted_events"] = (
-            capo_location.types.forecasted_events_list.redact_sensitive(
+            capo_location.types.forecasted_events_list._redact_sensitive(
                 value["forecasted_events"]
             )
         )

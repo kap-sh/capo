@@ -9,12 +9,12 @@ Timestamps: TypeAlias = list["capo_iotsitewise.types.time_in_nanos.TimeInNanos"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Timestamps:
+def _deserialize_json(data: list) -> Timestamps:
     import capo_iotsitewise.types.time_in_nanos
 
     out: Timestamps = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iotsitewise.types.time_in_nanos.deserialize_json(item))
+        out.append(capo_iotsitewise.types.time_in_nanos._deserialize_json(item))
     return out

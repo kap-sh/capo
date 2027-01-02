@@ -41,7 +41,7 @@ class CreateDomainUnitOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDomainUnitOutput:
+def _deserialize_json(data: dict) -> CreateDomainUnitOutput:
     out: CreateDomainUnitOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> CreateDomainUnitOutput:
     if data.get("owners") is not None:
         import capo_datazone.types.domain_unit_owners
 
-        out["owners"] = capo_datazone.types.domain_unit_owners.deserialize_json(
+        out["owners"] = capo_datazone.types.domain_unit_owners._deserialize_json(
             data["owners"]
         )
     else:
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> CreateDomainUnitOutput:
         import capo_datazone.types.domain_unit_ids
 
         out["ancestor_domain_unit_ids"] = (
-            capo_datazone.types.domain_unit_ids.deserialize_json(
+            capo_datazone.types.domain_unit_ids._deserialize_json(
                 data["ancestorDomainUnitIds"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> CreateDomainUnitOutput:
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     if data.get("createdBy") is not None:
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> CreateDomainUnitOutput:
     return out
 
 
-def redact_sensitive(value: CreateDomainUnitOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDomainUnitOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

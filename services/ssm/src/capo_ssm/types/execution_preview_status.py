@@ -11,5 +11,5 @@ ExecutionPreviewStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> ExecutionPreviewStatus:
+def _deserialize_aws_json_1_1(data: str) -> ExecutionPreviewStatus:
     return cast(ExecutionPreviewStatus, data)

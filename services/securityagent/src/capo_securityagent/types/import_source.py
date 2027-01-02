@@ -19,7 +19,7 @@ ImportSource: TypeAlias = ImportSourceDocumentsMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportSource) -> dict:
+def _serialize_json(value: ImportSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ImportSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: ImportSource) -> dict:
         import capo_securityagent.types.security_requirement_artifact_list
 
         return {
-            "documents": capo_securityagent.types.security_requirement_artifact_list.serialize_json(
+            "documents": capo_securityagent.types.security_requirement_artifact_list._serialize_json(
                 value["documents"]
             )
         }
@@ -36,13 +36,13 @@ def serialize_json(value: ImportSource) -> dict:
         raise SerializationError("ImportSource: no variant present")
 
 
-def redact_sensitive(value: ImportSource) -> dict[str, Any]:
+def _redact_sensitive(value: ImportSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "documents" in value:
         import capo_securityagent.types.security_requirement_artifact_list
 
         out["documents"] = (
-            capo_securityagent.types.security_requirement_artifact_list.redact_sensitive(
+            capo_securityagent.types.security_requirement_artifact_list._redact_sensitive(
                 value["documents"]
             )
         )

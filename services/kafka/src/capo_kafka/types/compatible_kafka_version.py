@@ -17,14 +17,14 @@ class CompatibleKafkaVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CompatibleKafkaVersion:
+def _deserialize_json(data: dict) -> CompatibleKafkaVersion:
     out: CompatibleKafkaVersion = {}  # type: ignore[typeddict-item]
     if data.get("sourceVersion") is not None:
         out["source_version"] = data["sourceVersion"]
     if data.get("targetVersions") is not None:
         import capo_kafka.types.__list_of__string
 
-        out["target_versions"] = capo_kafka.types.__list_of__string.deserialize_json(
+        out["target_versions"] = capo_kafka.types.__list_of__string._deserialize_json(
             data["targetVersions"]
         )
     return out

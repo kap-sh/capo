@@ -36,12 +36,12 @@ ContentBlockStart: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContentBlockStart:
+def _deserialize_json(data: dict) -> ContentBlockStart:
     if data.get("toolUse") is not None:
         import capo_bedrock_runtime.types.tool_use_block_start
 
         return {
-            "toolUse": capo_bedrock_runtime.types.tool_use_block_start.deserialize_json(
+            "toolUse": capo_bedrock_runtime.types.tool_use_block_start._deserialize_json(
                 data["toolUse"]
             )
         }
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> ContentBlockStart:
         import capo_bedrock_runtime.types.tool_result_block_start
 
         return {
-            "toolResult": capo_bedrock_runtime.types.tool_result_block_start.deserialize_json(
+            "toolResult": capo_bedrock_runtime.types.tool_result_block_start._deserialize_json(
                 data["toolResult"]
             )
         }
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> ContentBlockStart:
         import capo_bedrock_runtime.types.image_block_start
 
         return {
-            "image": capo_bedrock_runtime.types.image_block_start.deserialize_json(
+            "image": capo_bedrock_runtime.types.image_block_start._deserialize_json(
                 data["image"]
             )
         }

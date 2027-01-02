@@ -16,13 +16,13 @@ class ProbeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProbeRequest) -> dict:
+def _serialize_json(value: ProbeRequest) -> dict:
     out: dict = {}
     if "input_files" in value:
         import capo_mediaconvert.types.__list_of_probe_input_file
 
         out["inputFiles"] = (
-            capo_mediaconvert.types.__list_of_probe_input_file.serialize_json(
+            capo_mediaconvert.types.__list_of_probe_input_file._serialize_json(
                 value["input_files"]
             )
         )

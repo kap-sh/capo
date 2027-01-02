@@ -19,13 +19,13 @@ class TargetTrackingScalingConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetTrackingScalingConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: TargetTrackingScalingConfiguration) -> dict:
     out: dict = {}
     if "metric_type" in value:
         import capo_codebuild.types.fleet_scaling_metric_type
 
         out["metricType"] = (
-            capo_codebuild.types.fleet_scaling_metric_type.serialize_aws_json_1_1(
+            capo_codebuild.types.fleet_scaling_metric_type._serialize_aws_json_1_1(
                 value["metric_type"]
             )
         )
@@ -42,13 +42,13 @@ def serialize_aws_json_1_1(value: TargetTrackingScalingConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TargetTrackingScalingConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> TargetTrackingScalingConfiguration:
     out: TargetTrackingScalingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("metricType") is not None:
         import capo_codebuild.types.fleet_scaling_metric_type
 
         out["metric_type"] = (
-            capo_codebuild.types.fleet_scaling_metric_type.deserialize_aws_json_1_1(
+            capo_codebuild.types.fleet_scaling_metric_type._deserialize_aws_json_1_1(
                 data["metricType"]
             )
         )
@@ -58,13 +58,13 @@ def deserialize_aws_json_1_1(data: dict) -> TargetTrackingScalingConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TargetTrackingScalingConfiguration) -> dict:
+def _serialize_cbor(value: TargetTrackingScalingConfiguration) -> dict:
     out: dict = {}
     if "metric_type" in value:
         import capo_codebuild.types.fleet_scaling_metric_type
 
         out["metricType"] = (
-            capo_codebuild.types.fleet_scaling_metric_type.serialize_cbor(
+            capo_codebuild.types.fleet_scaling_metric_type._serialize_cbor(
                 value["metric_type"]
             )
         )
@@ -73,13 +73,13 @@ def serialize_cbor(value: TargetTrackingScalingConfiguration) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> TargetTrackingScalingConfiguration:
+def _deserialize_cbor(data: dict) -> TargetTrackingScalingConfiguration:
     out: TargetTrackingScalingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("metricType") is not None:
         import capo_codebuild.types.fleet_scaling_metric_type
 
         out["metric_type"] = (
-            capo_codebuild.types.fleet_scaling_metric_type.deserialize_cbor(
+            capo_codebuild.types.fleet_scaling_metric_type._deserialize_cbor(
                 data["metricType"]
             )
         )

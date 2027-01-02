@@ -9,18 +9,18 @@ EndpointEncryptionMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EndpointEncryptionMode) -> str:
+def _serialize_aws_json_1_1(value: EndpointEncryptionMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> EndpointEncryptionMode:
+def _deserialize_aws_json_1_1(data: str) -> EndpointEncryptionMode:
     return cast(EndpointEncryptionMode, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EndpointEncryptionMode) -> str:
+def _serialize_cbor(value: EndpointEncryptionMode) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> EndpointEncryptionMode:
+def _deserialize_cbor(data: str) -> EndpointEncryptionMode:
     return cast(EndpointEncryptionMode, data)

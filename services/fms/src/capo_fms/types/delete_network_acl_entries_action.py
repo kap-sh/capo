@@ -25,21 +25,21 @@ class DeleteNetworkAclEntriesAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteNetworkAclEntriesAction:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteNetworkAclEntriesAction:
     out: DeleteNetworkAclEntriesAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
     if data.get("NetworkAclId") is not None:
         import capo_fms.types.action_target
 
-        out["network_acl_id"] = capo_fms.types.action_target.deserialize_aws_json_1_1(
+        out["network_acl_id"] = capo_fms.types.action_target._deserialize_aws_json_1_1(
             data["NetworkAclId"]
         )
     if data.get("NetworkAclEntriesToBeDeleted") is not None:
         import capo_fms.types.entries_description
 
         out["network_acl_entries_to_be_deleted"] = (
-            capo_fms.types.entries_description.deserialize_aws_json_1_1(
+            capo_fms.types.entries_description._deserialize_aws_json_1_1(
                 data["NetworkAclEntriesToBeDeleted"]
             )
         )
@@ -51,21 +51,21 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteNetworkAclEntriesAction:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteNetworkAclEntriesAction:
+def _deserialize_cbor(data: dict) -> DeleteNetworkAclEntriesAction:
     out: DeleteNetworkAclEntriesAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
     if data.get("NetworkAclId") is not None:
         import capo_fms.types.action_target
 
-        out["network_acl_id"] = capo_fms.types.action_target.deserialize_cbor(
+        out["network_acl_id"] = capo_fms.types.action_target._deserialize_cbor(
             data["NetworkAclId"]
         )
     if data.get("NetworkAclEntriesToBeDeleted") is not None:
         import capo_fms.types.entries_description
 
         out["network_acl_entries_to_be_deleted"] = (
-            capo_fms.types.entries_description.deserialize_cbor(
+            capo_fms.types.entries_description._deserialize_cbor(
                 data["NetworkAclEntriesToBeDeleted"]
             )
         )

@@ -16,13 +16,13 @@ class GetManagedScalingPolicyOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetManagedScalingPolicyOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetManagedScalingPolicyOutput:
     out: GetManagedScalingPolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("ManagedScalingPolicy") is not None:
         import capo_emr.types.managed_scaling_policy
 
         out["managed_scaling_policy"] = (
-            capo_emr.types.managed_scaling_policy.deserialize_aws_json_1_1(
+            capo_emr.types.managed_scaling_policy._deserialize_aws_json_1_1(
                 data["ManagedScalingPolicy"]
             )
         )

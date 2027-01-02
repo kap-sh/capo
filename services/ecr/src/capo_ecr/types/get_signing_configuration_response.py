@@ -19,7 +19,7 @@ class GetSigningConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetSigningConfigurationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetSigningConfigurationResponse:
     out: GetSigningConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:
         out["registry_id"] = data["registryId"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetSigningConfigurationResponse:
         import capo_ecr.types.signing_configuration
 
         out["signing_configuration"] = (
-            capo_ecr.types.signing_configuration.deserialize_aws_json_1_1(
+            capo_ecr.types.signing_configuration._deserialize_aws_json_1_1(
                 data["signingConfiguration"]
             )
         )

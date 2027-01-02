@@ -6,5 +6,5 @@ UpdateOutboundEmailMessageSourceType: TypeAlias = Literal["RAW",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateOutboundEmailMessageSourceType) -> str:
+def _serialize_json(value: UpdateOutboundEmailMessageSourceType) -> str:
     return value

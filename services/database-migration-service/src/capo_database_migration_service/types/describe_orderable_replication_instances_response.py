@@ -19,7 +19,7 @@ class DescribeOrderableReplicationInstancesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeOrderableReplicationInstancesResponse:
     out: DescribeOrderableReplicationInstancesResponse = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(
         import capo_database_migration_service.types.orderable_replication_instance_list
 
         out["orderable_replication_instances"] = (
-            capo_database_migration_service.types.orderable_replication_instance_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.orderable_replication_instance_list._deserialize_aws_json_1_1(
                 data["OrderableReplicationInstances"]
             )
         )

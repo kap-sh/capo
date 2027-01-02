@@ -11,12 +11,12 @@ CertificateAssociationList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> CertificateAssociationList:
+def _deserialize_cbor(data: list) -> CertificateAssociationList:
     import capo_elb_proxy.types.certificate_association
 
     out: CertificateAssociationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_elb_proxy.types.certificate_association.deserialize_cbor(item))
+        out.append(capo_elb_proxy.types.certificate_association._deserialize_cbor(item))
     return out

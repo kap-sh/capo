@@ -52,7 +52,7 @@ class EnableFastSnapshotRestoreSuccessItem(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> EnableFastSnapshotRestoreSuccessItem:
+def _deserialize_ec2_query(el: Element) -> EnableFastSnapshotRestoreSuccessItem:
     out: EnableFastSnapshotRestoreSuccessItem = {}  # type: ignore[typeddict-item]
     child_snapshot_id = el.find("snapshotId")
     if child_snapshot_id is not None:
@@ -68,7 +68,7 @@ def deserialize_ec2_query(el: Element) -> EnableFastSnapshotRestoreSuccessItem:
         import capo_ec2.types.fast_snapshot_restore_state_code
 
         out["state"] = (
-            capo_ec2.types.fast_snapshot_restore_state_code.deserialize_ec2_query(
+            capo_ec2.types.fast_snapshot_restore_state_code._deserialize_ec2_query(
                 child_state
             )
         )
@@ -86,7 +86,7 @@ def deserialize_ec2_query(el: Element) -> EnableFastSnapshotRestoreSuccessItem:
         import capo_ec2.types.millisecond_date_time
 
         out["enabling_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_enabling_time
             )
         )
@@ -95,7 +95,7 @@ def deserialize_ec2_query(el: Element) -> EnableFastSnapshotRestoreSuccessItem:
         import capo_ec2.types.millisecond_date_time
 
         out["optimizing_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_optimizing_time
             )
         )
@@ -104,7 +104,7 @@ def deserialize_ec2_query(el: Element) -> EnableFastSnapshotRestoreSuccessItem:
         import capo_ec2.types.millisecond_date_time
 
         out["enabled_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_enabled_time
             )
         )
@@ -113,7 +113,7 @@ def deserialize_ec2_query(el: Element) -> EnableFastSnapshotRestoreSuccessItem:
         import capo_ec2.types.millisecond_date_time
 
         out["disabling_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_disabling_time
             )
         )
@@ -122,7 +122,7 @@ def deserialize_ec2_query(el: Element) -> EnableFastSnapshotRestoreSuccessItem:
         import capo_ec2.types.millisecond_date_time
 
         out["disabled_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_disabled_time
             )
         )

@@ -8,6 +8,6 @@ class DisableSecurityHubRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisableSecurityHubRequest) -> dict:
+def _serialize_json(value: DisableSecurityHubRequest) -> dict:
     out: dict = {}
     return out

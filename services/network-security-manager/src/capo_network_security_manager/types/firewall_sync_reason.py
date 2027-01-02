@@ -35,14 +35,14 @@ FirewallSyncReason: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FirewallSyncReason:
+def _deserialize_json(data: dict) -> FirewallSyncReason:
     if data.get("missingFirewall") is not None:
         return {"missingFirewall": data["missingFirewall"]}
     elif data.get("invalidFirewall") is not None:
         import capo_network_security_manager.types.invalid_firewall_reasons
 
         return {
-            "invalidFirewall": capo_network_security_manager.types.invalid_firewall_reasons.deserialize_json(
+            "invalidFirewall": capo_network_security_manager.types.invalid_firewall_reasons._deserialize_json(
                 data["invalidFirewall"]
             )
         }
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> FirewallSyncReason:
         import capo_network_security_manager.types.invalid_resources_by_type
 
         return {
-            "invalidResource": capo_network_security_manager.types.invalid_resources_by_type.deserialize_json(
+            "invalidResource": capo_network_security_manager.types.invalid_resources_by_type._deserialize_json(
                 data["invalidResource"]
             )
         }

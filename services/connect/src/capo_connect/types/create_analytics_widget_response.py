@@ -17,7 +17,7 @@ class CreateAnalyticsWidgetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAnalyticsWidgetResponse:
+def _deserialize_json(data: dict) -> CreateAnalyticsWidgetResponse:
     out: CreateAnalyticsWidgetResponse = {}  # type: ignore[typeddict-item]
     if data.get("WidgetArn") is not None:
         out["widget_arn"] = data["WidgetArn"]

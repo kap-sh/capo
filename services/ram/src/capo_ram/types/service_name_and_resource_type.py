@@ -21,7 +21,7 @@ class ServiceNameAndResourceType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceNameAndResourceType:
+def _deserialize_json(data: dict) -> ServiceNameAndResourceType:
     out: ServiceNameAndResourceType = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:
         out["resource_type"] = data["resourceType"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> ServiceNameAndResourceType:
         import capo_ram.types.resource_region_scope
 
         out["resource_region_scope"] = (
-            capo_ram.types.resource_region_scope.deserialize_json(
+            capo_ram.types.resource_region_scope._deserialize_json(
                 data["resourceRegionScope"]
             )
         )

@@ -21,14 +21,14 @@ class StreamingLoggingConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: StreamingLoggingConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(value: StreamingLoggingConfig, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Enabled").text = "true" if value["enabled"] else "false"
     SubElement(el, "Bucket").text = str(value["bucket"])
     SubElement(el, "Prefix").text = str(value["prefix"])
 
 
-def deserialize_xml(el: Element) -> StreamingLoggingConfig:
+def _deserialize_xml(el: Element) -> StreamingLoggingConfig:
     out: StreamingLoggingConfig = {}  # type: ignore[typeddict-item]
     child_enabled = el.find("Enabled")
     if child_enabled is not None:

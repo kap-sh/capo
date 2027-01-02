@@ -23,7 +23,7 @@ class ResourceSyncEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ResourceSyncEvent:
+def _deserialize_aws_json_1_0(data: dict) -> ResourceSyncEvent:
     out: ResourceSyncEvent = {}  # type: ignore[typeddict-item]
     if data.get("Event") is not None:
         out["event"] = data["Event"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceSyncEvent:
     if data.get("Time") is not None:
         import capo_codeconnections.types.timestamp
 
-        out["time"] = capo_codeconnections.types.timestamp.deserialize_aws_json_1_0(
+        out["time"] = capo_codeconnections.types.timestamp._deserialize_aws_json_1_0(
             data["Time"]
         )
     else:
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceSyncEvent:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ResourceSyncEvent:
+def _deserialize_cbor(data: dict) -> ResourceSyncEvent:
     out: ResourceSyncEvent = {}  # type: ignore[typeddict-item]
     if data.get("Event") is not None:
         out["event"] = data["Event"]
@@ -60,7 +60,7 @@ def deserialize_cbor(data: dict) -> ResourceSyncEvent:
     if data.get("Time") is not None:
         import capo_codeconnections.types.timestamp
 
-        out["time"] = capo_codeconnections.types.timestamp.deserialize_cbor(
+        out["time"] = capo_codeconnections.types.timestamp._deserialize_cbor(
             data["Time"]
         )
     else:

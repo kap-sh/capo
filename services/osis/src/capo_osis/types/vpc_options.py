@@ -29,22 +29,22 @@ class VpcOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcOptions) -> dict:
+def _serialize_json(value: VpcOptions) -> dict:
     out: dict = {}
     import capo_osis.types.subnet_ids
 
-    out["SubnetIds"] = capo_osis.types.subnet_ids.serialize_json(value["subnet_ids"])
+    out["SubnetIds"] = capo_osis.types.subnet_ids._serialize_json(value["subnet_ids"])
     if "security_group_ids" in value:
         import capo_osis.types.security_group_ids
 
-        out["SecurityGroupIds"] = capo_osis.types.security_group_ids.serialize_json(
+        out["SecurityGroupIds"] = capo_osis.types.security_group_ids._serialize_json(
             value["security_group_ids"]
         )
     if "vpc_attachment_options" in value:
         import capo_osis.types.vpc_attachment_options
 
         out["VpcAttachmentOptions"] = (
-            capo_osis.types.vpc_attachment_options.serialize_json(
+            capo_osis.types.vpc_attachment_options._serialize_json(
                 value["vpc_attachment_options"]
             )
         )
@@ -52,19 +52,19 @@ def serialize_json(value: VpcOptions) -> dict:
         import capo_osis.types.vpc_endpoint_management
 
         out["VpcEndpointManagement"] = (
-            capo_osis.types.vpc_endpoint_management.serialize_json(
+            capo_osis.types.vpc_endpoint_management._serialize_json(
                 value["vpc_endpoint_management"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VpcOptions:
+def _deserialize_json(data: dict) -> VpcOptions:
     out: VpcOptions = {}  # type: ignore[typeddict-item]
     if data.get("SubnetIds") is not None:
         import capo_osis.types.subnet_ids
 
-        out["subnet_ids"] = capo_osis.types.subnet_ids.deserialize_json(
+        out["subnet_ids"] = capo_osis.types.subnet_ids._deserialize_json(
             data["SubnetIds"]
         )
     else:
@@ -72,14 +72,16 @@ def deserialize_json(data: dict) -> VpcOptions:
     if data.get("SecurityGroupIds") is not None:
         import capo_osis.types.security_group_ids
 
-        out["security_group_ids"] = capo_osis.types.security_group_ids.deserialize_json(
-            data["SecurityGroupIds"]
+        out["security_group_ids"] = (
+            capo_osis.types.security_group_ids._deserialize_json(
+                data["SecurityGroupIds"]
+            )
         )
     if data.get("VpcAttachmentOptions") is not None:
         import capo_osis.types.vpc_attachment_options
 
         out["vpc_attachment_options"] = (
-            capo_osis.types.vpc_attachment_options.deserialize_json(
+            capo_osis.types.vpc_attachment_options._deserialize_json(
                 data["VpcAttachmentOptions"]
             )
         )
@@ -87,7 +89,7 @@ def deserialize_json(data: dict) -> VpcOptions:
         import capo_osis.types.vpc_endpoint_management
 
         out["vpc_endpoint_management"] = (
-            capo_osis.types.vpc_endpoint_management.deserialize_json(
+            capo_osis.types.vpc_endpoint_management._deserialize_json(
                 data["VpcEndpointManagement"]
             )
         )

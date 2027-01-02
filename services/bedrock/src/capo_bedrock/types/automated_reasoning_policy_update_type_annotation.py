@@ -26,7 +26,7 @@ class AutomatedReasoningPolicyUpdateTypeAnnotation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyUpdateTypeAnnotation) -> dict:
+def _serialize_json(value: AutomatedReasoningPolicyUpdateTypeAnnotation) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "new_name" in value:
@@ -36,14 +36,14 @@ def serialize_json(value: AutomatedReasoningPolicyUpdateTypeAnnotation) -> dict:
     import capo_bedrock.types.automated_reasoning_policy_type_value_annotation_list
 
     out["values"] = (
-        capo_bedrock.types.automated_reasoning_policy_type_value_annotation_list.serialize_json(
+        capo_bedrock.types.automated_reasoning_policy_type_value_annotation_list._serialize_json(
             value["values"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyUpdateTypeAnnotation:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyUpdateTypeAnnotation:
     out: AutomatedReasoningPolicyUpdateTypeAnnotation = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyUpdateTypeAnnotation
         import capo_bedrock.types.automated_reasoning_policy_type_value_annotation_list
 
         out["values"] = (
-            capo_bedrock.types.automated_reasoning_policy_type_value_annotation_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_type_value_annotation_list._deserialize_json(
                 data["values"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyUpdateTypeAnnotation
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AutomatedReasoningPolicyUpdateTypeAnnotation,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -80,7 +80,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_type_value_annotation_list
 
         out["values"] = (
-            capo_bedrock.types.automated_reasoning_policy_type_value_annotation_list.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_type_value_annotation_list._redact_sensitive(
                 value["values"]
             )
         )

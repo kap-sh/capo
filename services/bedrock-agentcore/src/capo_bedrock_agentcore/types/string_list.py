@@ -9,5 +9,5 @@ StringList: TypeAlias = list["capo_bedrock_agentcore.types.max_len_string.MaxLen
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StringList) -> list:
+def _serialize_json(value: StringList) -> list:
     return list(value)

@@ -28,7 +28,7 @@ class TlsCertificateData(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TlsCertificateData:
+def _deserialize_aws_json_1_0(data: dict) -> TlsCertificateData:
     out: TlsCertificateData = {}  # type: ignore[typeddict-item]
     if data.get("CertificateArn") is not None:
         out["certificate_arn"] = data["CertificateArn"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> TlsCertificateData:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TlsCertificateData:
+def _deserialize_cbor(data: dict) -> TlsCertificateData:
     out: TlsCertificateData = {}  # type: ignore[typeddict-item]
     if data.get("CertificateArn") is not None:
         out["certificate_arn"] = data["CertificateArn"]

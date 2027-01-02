@@ -17,11 +17,11 @@ class CreateReplicationConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateReplicationConfigurationRequest) -> dict:
+def _serialize_json(value: CreateReplicationConfigurationRequest) -> dict:
     out: dict = {}
     import capo_efs.types.destinations_to_create
 
-    out["Destinations"] = capo_efs.types.destinations_to_create.serialize_json(
+    out["Destinations"] = capo_efs.types.destinations_to_create._serialize_json(
         value["destinations"]
     )
     return out

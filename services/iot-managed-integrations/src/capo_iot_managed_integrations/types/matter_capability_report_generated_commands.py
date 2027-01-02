@@ -11,5 +11,5 @@ MatterCapabilityReportGeneratedCommands: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatterCapabilityReportGeneratedCommands) -> list:
+def _serialize_json(value: MatterCapabilityReportGeneratedCommands) -> list:
     return list(value)

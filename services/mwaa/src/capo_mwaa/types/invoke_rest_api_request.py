@@ -25,7 +25,7 @@ class InvokeRestApiRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvokeRestApiRequest) -> dict:
+def _serialize_json(value: InvokeRestApiRequest) -> dict:
     out: dict = {}
     out["Path"] = value["path"]
     out["Method"] = value["method"]
@@ -36,7 +36,7 @@ def serialize_json(value: InvokeRestApiRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: InvokeRestApiRequest) -> dict[str, Any]:
+def _redact_sensitive(value: InvokeRestApiRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Sensitive Data Redacted ***"

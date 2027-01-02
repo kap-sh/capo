@@ -14,12 +14,12 @@ class GetQualificationScoreResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetQualificationScoreResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetQualificationScoreResponse:
     out: GetQualificationScoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("Qualification") is not None:
         import capo_mturk.types.qualification
 
-        out["qualification"] = capo_mturk.types.qualification.deserialize_aws_json_1_1(
+        out["qualification"] = capo_mturk.types.qualification._deserialize_aws_json_1_1(
             data["Qualification"]
         )
     return out

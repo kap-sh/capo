@@ -16,7 +16,7 @@ class MultiplexProgramChannelDestinationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiplexProgramChannelDestinationSettings) -> dict:
+def _serialize_json(value: MultiplexProgramChannelDestinationSettings) -> dict:
     out: dict = {}
     if "multiplex_id" in value:
         out["multiplexId"] = value["multiplex_id"]
@@ -25,7 +25,7 @@ def serialize_json(value: MultiplexProgramChannelDestinationSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MultiplexProgramChannelDestinationSettings:
+def _deserialize_json(data: dict) -> MultiplexProgramChannelDestinationSettings:
     out: MultiplexProgramChannelDestinationSettings = {}  # type: ignore[typeddict-item]
     if data.get("multiplexId") is not None:
         out["multiplex_id"] = data["multiplexId"]

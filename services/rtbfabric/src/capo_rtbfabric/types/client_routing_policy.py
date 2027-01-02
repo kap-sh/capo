@@ -9,9 +9,9 @@ ClientRoutingPolicy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientRoutingPolicy) -> str:
+def _serialize_json(value: ClientRoutingPolicy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ClientRoutingPolicy:
+def _deserialize_json(data: str) -> ClientRoutingPolicy:
     return cast(ClientRoutingPolicy, data)

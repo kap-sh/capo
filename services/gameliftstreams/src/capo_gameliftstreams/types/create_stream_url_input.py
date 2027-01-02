@@ -59,12 +59,12 @@ class CreateStreamUrlInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateStreamUrlInput) -> dict:
+def _serialize_json(value: CreateStreamUrlInput) -> dict:
     out: dict = {}
     out["ApplicationIdentifier"] = value["application_identifier"]
     import capo_gameliftstreams.types.protocol
 
-    out["Protocol"] = capo_gameliftstreams.types.protocol.serialize_json(
+    out["Protocol"] = capo_gameliftstreams.types.protocol._serialize_json(
         value["protocol"]
     )
     out["UrlExpiresAfterMinutes"] = value["url_expires_after_minutes"]
@@ -74,7 +74,7 @@ def serialize_json(value: CreateStreamUrlInput) -> dict:
         out["Description"] = value["description"]
     import capo_gameliftstreams.types.location_list
 
-    out["Locations"] = capo_gameliftstreams.types.location_list.serialize_json(
+    out["Locations"] = capo_gameliftstreams.types.location_list._serialize_json(
         value["locations"]
     )
     if "session_length_seconds" in value:
@@ -83,7 +83,7 @@ def serialize_json(value: CreateStreamUrlInput) -> dict:
         import capo_gameliftstreams.types.game_launch_arg_list
 
         out["AdditionalLaunchArgs"] = (
-            capo_gameliftstreams.types.game_launch_arg_list.serialize_json(
+            capo_gameliftstreams.types.game_launch_arg_list._serialize_json(
                 value["additional_launch_args"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_json(value: CreateStreamUrlInput) -> dict:
         import capo_gameliftstreams.types.environment_variables
 
         out["AdditionalEnvironmentVariables"] = (
-            capo_gameliftstreams.types.environment_variables.serialize_json(
+            capo_gameliftstreams.types.environment_variables._serialize_json(
                 value["additional_environment_variables"]
             )
         )
@@ -101,7 +101,7 @@ def serialize_json(value: CreateStreamUrlInput) -> dict:
         import capo_gameliftstreams.types.display_configuration
 
         out["DisplayConfiguration"] = (
-            capo_gameliftstreams.types.display_configuration.serialize_json(
+            capo_gameliftstreams.types.display_configuration._serialize_json(
                 value["display_configuration"]
             )
         )
@@ -110,7 +110,7 @@ def serialize_json(value: CreateStreamUrlInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateStreamUrlInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateStreamUrlInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "role_arn" in value:
         out["role_arn"] = "*** Sensitive Data Redacted ***"

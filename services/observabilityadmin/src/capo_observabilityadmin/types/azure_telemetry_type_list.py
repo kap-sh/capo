@@ -11,18 +11,18 @@ AzureTelemetryTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureTelemetryTypeList) -> list:
+def _serialize_json(value: AzureTelemetryTypeList) -> list:
     import capo_observabilityadmin.types.azure_telemetry_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_observabilityadmin.types.azure_telemetry_type.serialize_json(item)
+            capo_observabilityadmin.types.azure_telemetry_type._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> AzureTelemetryTypeList:
+def _deserialize_json(data: list) -> AzureTelemetryTypeList:
     import capo_observabilityadmin.types.azure_telemetry_type
 
     out: AzureTelemetryTypeList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> AzureTelemetryTypeList:
         if item is None:
             continue
         out.append(
-            capo_observabilityadmin.types.azure_telemetry_type.deserialize_json(item)
+            capo_observabilityadmin.types.azure_telemetry_type._deserialize_json(item)
         )
     return out

@@ -19,7 +19,7 @@ class DeleteUserPoolDomainRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteUserPoolDomainRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteUserPoolDomainRequest) -> dict:
     out: dict = {}
     out["Domain"] = value["domain"]
     out["UserPoolId"] = value["user_pool_id"]

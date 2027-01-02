@@ -8,6 +8,6 @@ class DescribeEventConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeEventConfigurationsRequest) -> dict:
+def _serialize_json(value: DescribeEventConfigurationsRequest) -> dict:
     out: dict = {}
     return out

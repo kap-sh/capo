@@ -20,7 +20,7 @@ class ListAttachedLinksItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAttachedLinksItem:
+def _deserialize_json(data: dict) -> ListAttachedLinksItem:
     out: ListAttachedLinksItem = {}  # type: ignore[typeddict-item]
     if data.get("Label") is not None:
         out["label"] = data["Label"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> ListAttachedLinksItem:
     if data.get("ResourceTypes") is not None:
         import capo_oam.types.resource_types_output
 
-        out["resource_types"] = capo_oam.types.resource_types_output.deserialize_json(
+        out["resource_types"] = capo_oam.types.resource_types_output._deserialize_json(
             data["ResourceTypes"]
         )
     return out

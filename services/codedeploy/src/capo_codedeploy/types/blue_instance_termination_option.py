@@ -17,12 +17,12 @@ class BlueInstanceTerminationOption(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BlueInstanceTerminationOption) -> dict:
+def _serialize_aws_json_1_1(value: BlueInstanceTerminationOption) -> dict:
     out: dict = {}
     if "action" in value:
         import capo_codedeploy.types.instance_action
 
-        out["action"] = capo_codedeploy.types.instance_action.serialize_aws_json_1_1(
+        out["action"] = capo_codedeploy.types.instance_action._serialize_aws_json_1_1(
             value["action"]
         )
     out["terminationWaitTimeInMinutes"] = value.get(
@@ -31,12 +31,12 @@ def serialize_aws_json_1_1(value: BlueInstanceTerminationOption) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BlueInstanceTerminationOption:
+def _deserialize_aws_json_1_1(data: dict) -> BlueInstanceTerminationOption:
     out: BlueInstanceTerminationOption = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:
         import capo_codedeploy.types.instance_action
 
-        out["action"] = capo_codedeploy.types.instance_action.deserialize_aws_json_1_1(
+        out["action"] = capo_codedeploy.types.instance_action._deserialize_aws_json_1_1(
             data["action"]
         )
     if data.get("terminationWaitTimeInMinutes") is not None:
@@ -47,12 +47,12 @@ def deserialize_aws_json_1_1(data: dict) -> BlueInstanceTerminationOption:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BlueInstanceTerminationOption) -> dict:
+def _serialize_cbor(value: BlueInstanceTerminationOption) -> dict:
     out: dict = {}
     if "action" in value:
         import capo_codedeploy.types.instance_action
 
-        out["action"] = capo_codedeploy.types.instance_action.serialize_cbor(
+        out["action"] = capo_codedeploy.types.instance_action._serialize_cbor(
             value["action"]
         )
     out["terminationWaitTimeInMinutes"] = value.get(
@@ -61,12 +61,12 @@ def serialize_cbor(value: BlueInstanceTerminationOption) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> BlueInstanceTerminationOption:
+def _deserialize_cbor(data: dict) -> BlueInstanceTerminationOption:
     out: BlueInstanceTerminationOption = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:
         import capo_codedeploy.types.instance_action
 
-        out["action"] = capo_codedeploy.types.instance_action.deserialize_cbor(
+        out["action"] = capo_codedeploy.types.instance_action._deserialize_cbor(
             data["action"]
         )
     if data.get("terminationWaitTimeInMinutes") is not None:

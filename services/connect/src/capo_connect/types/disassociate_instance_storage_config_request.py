@@ -25,6 +25,6 @@ class DisassociateInstanceStorageConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateInstanceStorageConfigRequest) -> dict:
+def _serialize_json(value: DisassociateInstanceStorageConfigRequest) -> dict:
     out: dict = {}
     return out

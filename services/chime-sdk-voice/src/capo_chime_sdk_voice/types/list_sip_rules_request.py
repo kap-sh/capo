@@ -24,6 +24,6 @@ class ListSipRulesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSipRulesRequest) -> dict:
+def _serialize_json(value: ListSipRulesRequest) -> dict:
     out: dict = {}
     return out

@@ -13,7 +13,7 @@ ImageUsageResourceTypeOptionValuesList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ImageUsageResourceTypeOptionValuesList,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -24,14 +24,14 @@ def serialize_ec2_query(
         pairs.append((f"{prefix}.{n}", str(item)))
 
 
-def deserialize_ec2_query(el: Element) -> ImageUsageResourceTypeOptionValuesList:
+def _deserialize_ec2_query(el: Element) -> ImageUsageResourceTypeOptionValuesList:
     out: ImageUsageResourceTypeOptionValuesList = []
     for child in el.findall("item"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> ImageUsageResourceTypeOptionValuesList:
     out: ImageUsageResourceTypeOptionValuesList = []

@@ -9,9 +9,9 @@ DeviceTypeList: TypeAlias = list["capo_workmail.types.device_type.DeviceType"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeviceTypeList) -> list:
+def _serialize_aws_json_1_1(value: DeviceTypeList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> DeviceTypeList:
+def _deserialize_aws_json_1_1(data: list) -> DeviceTypeList:
     return [item for item in data if item is not None]

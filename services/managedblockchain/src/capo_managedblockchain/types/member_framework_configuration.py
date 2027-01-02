@@ -16,26 +16,26 @@ class MemberFrameworkConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemberFrameworkConfiguration) -> dict:
+def _serialize_json(value: MemberFrameworkConfiguration) -> dict:
     out: dict = {}
     if "fabric" in value:
         import capo_managedblockchain.types.member_fabric_configuration
 
         out["Fabric"] = (
-            capo_managedblockchain.types.member_fabric_configuration.serialize_json(
+            capo_managedblockchain.types.member_fabric_configuration._serialize_json(
                 value["fabric"]
             )
         )
     return out
 
 
-def redact_sensitive(value: MemberFrameworkConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: MemberFrameworkConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "fabric" in value:
         import capo_managedblockchain.types.member_fabric_configuration
 
         out["fabric"] = (
-            capo_managedblockchain.types.member_fabric_configuration.redact_sensitive(
+            capo_managedblockchain.types.member_fabric_configuration._redact_sensitive(
                 value["fabric"]
             )
         )

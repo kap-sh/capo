@@ -11,12 +11,12 @@ FilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterList) -> list:
+def _serialize_json(value: FilterList) -> list:
     import capo_license_manager_linux_subscriptions.types.filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_license_manager_linux_subscriptions.types.filter.serialize_json(item)
+            capo_license_manager_linux_subscriptions.types.filter._serialize_json(item)
         )
     return out

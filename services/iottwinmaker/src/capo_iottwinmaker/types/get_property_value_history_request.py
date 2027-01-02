@@ -62,7 +62,7 @@ class GetPropertyValueHistoryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPropertyValueHistoryRequest) -> dict:
+def _serialize_json(value: GetPropertyValueHistoryRequest) -> dict:
     out: dict = {}
     if "entity_id" in value:
         out["entityId"] = value["entity_id"]
@@ -75,7 +75,7 @@ def serialize_json(value: GetPropertyValueHistoryRequest) -> dict:
     import capo_iottwinmaker.types.selected_property_list
 
     out["selectedProperties"] = (
-        capo_iottwinmaker.types.selected_property_list.serialize_json(
+        capo_iottwinmaker.types.selected_property_list._serialize_json(
             value["selected_properties"]
         )
     )
@@ -83,27 +83,27 @@ def serialize_json(value: GetPropertyValueHistoryRequest) -> dict:
         import capo_iottwinmaker.types.property_filters
 
         out["propertyFilters"] = (
-            capo_iottwinmaker.types.property_filters.serialize_json(
+            capo_iottwinmaker.types.property_filters._serialize_json(
                 value["property_filters"]
             )
         )
     if "start_date_time" in value:
         import capo_iottwinmaker.types.timestamp
 
-        out["startDateTime"] = capo_iottwinmaker.types.timestamp.serialize_json(
+        out["startDateTime"] = capo_iottwinmaker.types.timestamp._serialize_json(
             value["start_date_time"]
         )
     if "end_date_time" in value:
         import capo_iottwinmaker.types.timestamp
 
-        out["endDateTime"] = capo_iottwinmaker.types.timestamp.serialize_json(
+        out["endDateTime"] = capo_iottwinmaker.types.timestamp._serialize_json(
             value["end_date_time"]
         )
     if "interpolation" in value:
         import capo_iottwinmaker.types.interpolation_parameters
 
         out["interpolation"] = (
-            capo_iottwinmaker.types.interpolation_parameters.serialize_json(
+            capo_iottwinmaker.types.interpolation_parameters._serialize_json(
                 value["interpolation"]
             )
         )

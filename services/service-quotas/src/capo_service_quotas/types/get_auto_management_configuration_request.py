@@ -8,6 +8,6 @@ class GetAutoManagementConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAutoManagementConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetAutoManagementConfigurationRequest) -> dict:
     out: dict = {}
     return out

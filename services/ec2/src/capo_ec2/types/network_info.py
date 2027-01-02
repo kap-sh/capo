@@ -98,7 +98,7 @@ class NetworkInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NetworkInfo:
+def _deserialize_ec2_query(el: Element) -> NetworkInfo:
     out: NetworkInfo = {}  # type: ignore[typeddict-item]
     child_network_performance = el.find("networkPerformance")
     if child_network_performance is not None:
@@ -121,7 +121,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInfo:
         import capo_ec2.types.network_card_info_list
 
         out["network_cards"] = (
-            capo_ec2.types.network_card_info_list.deserialize_ec2_query(
+            capo_ec2.types.network_card_info_list._deserialize_ec2_query(
                 child_network_cards
             )
         )
@@ -142,7 +142,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInfo:
     if child_ena_support is not None:
         import capo_ec2.types.ena_support
 
-        out["ena_support"] = capo_ec2.types.ena_support.deserialize_ec2_query(
+        out["ena_support"] = capo_ec2.types.ena_support._deserialize_ec2_query(
             child_ena_support
         )
     child_efa_supported = el.find("efaSupported")
@@ -152,7 +152,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInfo:
     if child_efa_info is not None:
         import capo_ec2.types.efa_info
 
-        out["efa_info"] = capo_ec2.types.efa_info.deserialize_ec2_query(child_efa_info)
+        out["efa_info"] = capo_ec2.types.efa_info._deserialize_ec2_query(child_efa_info)
     child_encryption_in_transit_supported = el.find("encryptionInTransitSupported")
     if child_encryption_in_transit_supported is not None:
         out["encryption_in_transit_supported"] = (
@@ -168,7 +168,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInfo:
         import capo_ec2.types.bandwidth_weighting_type_list
 
         out["bandwidth_weightings"] = (
-            capo_ec2.types.bandwidth_weighting_type_list.deserialize_ec2_query(
+            capo_ec2.types.bandwidth_weighting_type_list._deserialize_ec2_query(
                 child_bandwidth_weightings
             )
         )
@@ -177,7 +177,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInfo:
         import capo_ec2.types.flexible_ena_queues_support
 
         out["flexible_ena_queues_support"] = (
-            capo_ec2.types.flexible_ena_queues_support.deserialize_ec2_query(
+            capo_ec2.types.flexible_ena_queues_support._deserialize_ec2_query(
                 child_flexible_ena_queues_support
             )
         )
@@ -186,7 +186,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInfo:
         import capo_ec2.types.default_connection_tracking_configuration
 
         out["connection_tracking_configuration"] = (
-            capo_ec2.types.default_connection_tracking_configuration.deserialize_ec2_query(
+            capo_ec2.types.default_connection_tracking_configuration._deserialize_ec2_query(
                 child_connection_tracking_configuration
             )
         )

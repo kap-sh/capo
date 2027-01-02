@@ -22,18 +22,18 @@ class DescribeFolderContentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeFolderContentsResponse:
+def _deserialize_json(data: dict) -> DescribeFolderContentsResponse:
     out: DescribeFolderContentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Folders") is not None:
         import capo_workdocs.types.folder_metadata_list
 
-        out["folders"] = capo_workdocs.types.folder_metadata_list.deserialize_json(
+        out["folders"] = capo_workdocs.types.folder_metadata_list._deserialize_json(
             data["Folders"]
         )
     if data.get("Documents") is not None:
         import capo_workdocs.types.document_metadata_list
 
-        out["documents"] = capo_workdocs.types.document_metadata_list.deserialize_json(
+        out["documents"] = capo_workdocs.types.document_metadata_list._deserialize_json(
             data["Documents"]
         )
     if data.get("Marker") is not None:
@@ -41,18 +41,18 @@ def deserialize_json(data: dict) -> DescribeFolderContentsResponse:
     return out
 
 
-def redact_sensitive(value: DescribeFolderContentsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeFolderContentsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "folders" in value:
         import capo_workdocs.types.folder_metadata_list
 
-        out["folders"] = capo_workdocs.types.folder_metadata_list.redact_sensitive(
+        out["folders"] = capo_workdocs.types.folder_metadata_list._redact_sensitive(
             value["folders"]
         )
     if "documents" in value:
         import capo_workdocs.types.document_metadata_list
 
-        out["documents"] = capo_workdocs.types.document_metadata_list.redact_sensitive(
+        out["documents"] = capo_workdocs.types.document_metadata_list._redact_sensitive(
             value["documents"]
         )
     return out

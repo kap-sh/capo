@@ -13,9 +13,9 @@ CloudWatchAlarmTemplateStatistic: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudWatchAlarmTemplateStatistic) -> str:
+def _serialize_json(value: CloudWatchAlarmTemplateStatistic) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CloudWatchAlarmTemplateStatistic:
+def _deserialize_json(data: str) -> CloudWatchAlarmTemplateStatistic:
     return cast(CloudWatchAlarmTemplateStatistic, data)

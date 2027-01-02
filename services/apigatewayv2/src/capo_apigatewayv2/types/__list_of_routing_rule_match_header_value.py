@@ -11,18 +11,20 @@ __listOfRoutingRuleMatchHeaderValue: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfRoutingRuleMatchHeaderValue) -> list:
+def _serialize_json(value: __listOfRoutingRuleMatchHeaderValue) -> list:
     import capo_apigatewayv2.types.routing_rule_match_header_value
 
     out: list = []
     for item in value:
         out.append(
-            capo_apigatewayv2.types.routing_rule_match_header_value.serialize_json(item)
+            capo_apigatewayv2.types.routing_rule_match_header_value._serialize_json(
+                item
+            )
         )
     return out
 
 
-def deserialize_json(data: list) -> __listOfRoutingRuleMatchHeaderValue:
+def _deserialize_json(data: list) -> __listOfRoutingRuleMatchHeaderValue:
     import capo_apigatewayv2.types.routing_rule_match_header_value
 
     out: __listOfRoutingRuleMatchHeaderValue = []
@@ -30,7 +32,7 @@ def deserialize_json(data: list) -> __listOfRoutingRuleMatchHeaderValue:
         if item is None:
             continue
         out.append(
-            capo_apigatewayv2.types.routing_rule_match_header_value.deserialize_json(
+            capo_apigatewayv2.types.routing_rule_match_header_value._deserialize_json(
                 item
             )
         )

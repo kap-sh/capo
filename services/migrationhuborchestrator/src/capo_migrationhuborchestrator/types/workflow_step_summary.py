@@ -43,7 +43,7 @@ class WorkflowStepSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkflowStepSummary:
+def _deserialize_json(data: dict) -> WorkflowStepSummary:
     out: WorkflowStepSummary = {}  # type: ignore[typeddict-item]
     if data.get("stepId") is not None:
         out["step_id"] = data["stepId"]
@@ -57,14 +57,14 @@ def deserialize_json(data: dict) -> WorkflowStepSummary:
         import capo_migrationhuborchestrator.types.string_list
 
         out["previous"] = (
-            capo_migrationhuborchestrator.types.string_list.deserialize_json(
+            capo_migrationhuborchestrator.types.string_list._deserialize_json(
                 data["previous"]
             )
         )
     if data.get("next") is not None:
         import capo_migrationhuborchestrator.types.string_list
 
-        out["next"] = capo_migrationhuborchestrator.types.string_list.deserialize_json(
+        out["next"] = capo_migrationhuborchestrator.types.string_list._deserialize_json(
             data["next"]
         )
     if data.get("status") is not None:

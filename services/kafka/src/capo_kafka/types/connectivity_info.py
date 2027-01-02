@@ -20,47 +20,47 @@ class ConnectivityInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectivityInfo) -> dict:
+def _serialize_json(value: ConnectivityInfo) -> dict:
     out: dict = {}
     if "public_access" in value:
         import capo_kafka.types.public_access
 
-        out["publicAccess"] = capo_kafka.types.public_access.serialize_json(
+        out["publicAccess"] = capo_kafka.types.public_access._serialize_json(
             value["public_access"]
         )
     if "vpc_connectivity" in value:
         import capo_kafka.types.vpc_connectivity
 
-        out["vpcConnectivity"] = capo_kafka.types.vpc_connectivity.serialize_json(
+        out["vpcConnectivity"] = capo_kafka.types.vpc_connectivity._serialize_json(
             value["vpc_connectivity"]
         )
     if "network_type" in value:
         import capo_kafka.types.network_type
 
-        out["networkType"] = capo_kafka.types.network_type.serialize_json(
+        out["networkType"] = capo_kafka.types.network_type._serialize_json(
             value["network_type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ConnectivityInfo:
+def _deserialize_json(data: dict) -> ConnectivityInfo:
     out: ConnectivityInfo = {}  # type: ignore[typeddict-item]
     if data.get("publicAccess") is not None:
         import capo_kafka.types.public_access
 
-        out["public_access"] = capo_kafka.types.public_access.deserialize_json(
+        out["public_access"] = capo_kafka.types.public_access._deserialize_json(
             data["publicAccess"]
         )
     if data.get("vpcConnectivity") is not None:
         import capo_kafka.types.vpc_connectivity
 
-        out["vpc_connectivity"] = capo_kafka.types.vpc_connectivity.deserialize_json(
+        out["vpc_connectivity"] = capo_kafka.types.vpc_connectivity._deserialize_json(
             data["vpcConnectivity"]
         )
     if data.get("networkType") is not None:
         import capo_kafka.types.network_type
 
-        out["network_type"] = capo_kafka.types.network_type.deserialize_json(
+        out["network_type"] = capo_kafka.types.network_type._deserialize_json(
             data["networkType"]
         )
     return out

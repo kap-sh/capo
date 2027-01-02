@@ -16,26 +16,26 @@ class AppInstanceRetentionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppInstanceRetentionSettings) -> dict:
+def _serialize_json(value: AppInstanceRetentionSettings) -> dict:
     out: dict = {}
     if "channel_retention_settings" in value:
         import capo_chime_sdk_identity.types.channel_retention_settings
 
         out["ChannelRetentionSettings"] = (
-            capo_chime_sdk_identity.types.channel_retention_settings.serialize_json(
+            capo_chime_sdk_identity.types.channel_retention_settings._serialize_json(
                 value["channel_retention_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AppInstanceRetentionSettings:
+def _deserialize_json(data: dict) -> AppInstanceRetentionSettings:
     out: AppInstanceRetentionSettings = {}  # type: ignore[typeddict-item]
     if data.get("ChannelRetentionSettings") is not None:
         import capo_chime_sdk_identity.types.channel_retention_settings
 
         out["channel_retention_settings"] = (
-            capo_chime_sdk_identity.types.channel_retention_settings.deserialize_json(
+            capo_chime_sdk_identity.types.channel_retention_settings._deserialize_json(
                 data["ChannelRetentionSettings"]
             )
         )

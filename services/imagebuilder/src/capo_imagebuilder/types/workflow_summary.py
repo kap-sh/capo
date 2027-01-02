@@ -43,7 +43,7 @@ class WorkflowSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkflowSummary:
+def _deserialize_json(data: dict) -> WorkflowSummary:
     out: WorkflowSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> WorkflowSummary:
     if data.get("type") is not None:
         import capo_imagebuilder.types.workflow_type
 
-        out["type"] = capo_imagebuilder.types.workflow_type.deserialize_json(
+        out["type"] = capo_imagebuilder.types.workflow_type._deserialize_json(
             data["type"]
         )
     if data.get("owner") is not None:
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> WorkflowSummary:
     if data.get("state") is not None:
         import capo_imagebuilder.types.workflow_state
 
-        out["state"] = capo_imagebuilder.types.workflow_state.deserialize_json(
+        out["state"] = capo_imagebuilder.types.workflow_state._deserialize_json(
             data["state"]
         )
     if data.get("dateCreated") is not None:
@@ -74,5 +74,5 @@ def deserialize_json(data: dict) -> WorkflowSummary:
     if data.get("tags") is not None:
         import capo_imagebuilder.types.tag_map
 
-        out["tags"] = capo_imagebuilder.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_imagebuilder.types.tag_map._deserialize_json(data["tags"])
     return out

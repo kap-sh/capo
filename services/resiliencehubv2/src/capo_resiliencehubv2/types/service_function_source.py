@@ -9,5 +9,5 @@ ServiceFunctionSource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ServiceFunctionSource:
+def _deserialize_json(data: str) -> ServiceFunctionSource:
     return cast(ServiceFunctionSource, data)

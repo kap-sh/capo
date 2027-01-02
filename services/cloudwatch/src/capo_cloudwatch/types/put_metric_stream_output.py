@@ -16,7 +16,7 @@ class PutMetricStreamOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PutMetricStreamOutput:
+def _deserialize_aws_json_1_0(data: dict) -> PutMetricStreamOutput:
     out: PutMetricStreamOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_0(data: dict) -> PutMetricStreamOutput:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PutMetricStreamOutput:
+def _deserialize_query(el: Element) -> PutMetricStreamOutput:
     out: PutMetricStreamOutput = {}  # type: ignore[typeddict-item]
     child_arn = el.find("Arn")
     if child_arn is not None:
@@ -33,7 +33,7 @@ def deserialize_query(el: Element) -> PutMetricStreamOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PutMetricStreamOutput:
+def _deserialize_cbor(data: dict) -> PutMetricStreamOutput:
     out: PutMetricStreamOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

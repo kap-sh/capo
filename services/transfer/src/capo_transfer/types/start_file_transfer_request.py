@@ -29,20 +29,20 @@ class StartFileTransferRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartFileTransferRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartFileTransferRequest) -> dict:
     out: dict = {}
     out["ConnectorId"] = value["connector_id"]
     if "send_file_paths" in value:
         import capo_transfer.types.file_paths
 
-        out["SendFilePaths"] = capo_transfer.types.file_paths.serialize_aws_json_1_1(
+        out["SendFilePaths"] = capo_transfer.types.file_paths._serialize_aws_json_1_1(
             value["send_file_paths"]
         )
     if "retrieve_file_paths" in value:
         import capo_transfer.types.file_paths
 
         out["RetrieveFilePaths"] = (
-            capo_transfer.types.file_paths.serialize_aws_json_1_1(
+            capo_transfer.types.file_paths._serialize_aws_json_1_1(
                 value["retrieve_file_paths"]
             )
         )
@@ -54,20 +54,20 @@ def serialize_aws_json_1_1(value: StartFileTransferRequest) -> dict:
         import capo_transfer.types.custom_http_headers
 
         out["CustomHttpHeaders"] = (
-            capo_transfer.types.custom_http_headers.serialize_aws_json_1_1(
+            capo_transfer.types.custom_http_headers._serialize_aws_json_1_1(
                 value["custom_http_headers"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StartFileTransferRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartFileTransferRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_http_headers" in value:
         import capo_transfer.types.custom_http_headers
 
         out["custom_http_headers"] = (
-            capo_transfer.types.custom_http_headers.redact_sensitive(
+            capo_transfer.types.custom_http_headers._redact_sensitive(
                 value["custom_http_headers"]
             )
         )

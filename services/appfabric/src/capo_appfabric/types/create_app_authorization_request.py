@@ -32,35 +32,35 @@ class CreateAppAuthorizationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAppAuthorizationRequest) -> dict:
+def _serialize_json(value: CreateAppAuthorizationRequest) -> dict:
     out: dict = {}
     out["app"] = value["app"]
     import capo_appfabric.types.credential
 
-    out["credential"] = capo_appfabric.types.credential.serialize_json(
+    out["credential"] = capo_appfabric.types.credential._serialize_json(
         value["credential"]
     )
     import capo_appfabric.types.tenant
 
-    out["tenant"] = capo_appfabric.types.tenant.serialize_json(value["tenant"])
+    out["tenant"] = capo_appfabric.types.tenant._serialize_json(value["tenant"])
     import capo_appfabric.types.auth_type
 
-    out["authType"] = capo_appfabric.types.auth_type.serialize_json(value["auth_type"])
+    out["authType"] = capo_appfabric.types.auth_type._serialize_json(value["auth_type"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     if "tags" in value:
         import capo_appfabric.types.tag_list
 
-        out["tags"] = capo_appfabric.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_appfabric.types.tag_list._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateAppAuthorizationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAppAuthorizationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credential" in value:
         import capo_appfabric.types.credential
 
-        out["credential"] = capo_appfabric.types.credential.redact_sensitive(
+        out["credential"] = capo_appfabric.types.credential._redact_sensitive(
             value["credential"]
         )
     return out

@@ -10,9 +10,9 @@ MsSmoothFragmentLengthControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MsSmoothFragmentLengthControl) -> str:
+def _serialize_json(value: MsSmoothFragmentLengthControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MsSmoothFragmentLengthControl:
+def _deserialize_json(data: str) -> MsSmoothFragmentLengthControl:
     return cast(MsSmoothFragmentLengthControl, data)

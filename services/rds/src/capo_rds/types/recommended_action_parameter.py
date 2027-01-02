@@ -18,7 +18,7 @@ class RecommendedActionParameter(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RecommendedActionParameter:
+def _deserialize_query(el: Element) -> RecommendedActionParameter:
     out: RecommendedActionParameter = {}  # type: ignore[typeddict-item]
     child_key = el.find("Key")
     if child_key is not None:

@@ -26,14 +26,14 @@ class DescribeTypeRegistrationOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeTypeRegistrationOutput:
+def _deserialize_query(el: Element) -> DescribeTypeRegistrationOutput:
     out: DescribeTypeRegistrationOutput = {}  # type: ignore[typeddict-item]
     child_progress_status = el.find("ProgressStatus")
     if child_progress_status is not None:
         import capo_cloudformation.types.registration_status
 
         out["progress_status"] = (
-            capo_cloudformation.types.registration_status.deserialize_query(
+            capo_cloudformation.types.registration_status._deserialize_query(
                 child_progress_status
             )
         )

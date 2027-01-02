@@ -9,12 +9,12 @@ HostList: TypeAlias = list["capo_evs.types.host.Host"]
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> HostList:
+def _deserialize_aws_json_1_0(data: list) -> HostList:
     import capo_evs.types.host
 
     out: HostList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_evs.types.host.deserialize_aws_json_1_0(item))
+        out.append(capo_evs.types.host._deserialize_aws_json_1_0(item))
     return out

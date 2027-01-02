@@ -27,7 +27,7 @@ class ProtectedResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProtectedResource:
+def _deserialize_json(data: dict) -> ProtectedResource:
     out: ProtectedResource = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> ProtectedResource:
     if data.get("LastBackupTime") is not None:
         import capo_backup.types.timestamp
 
-        out["last_backup_time"] = capo_backup.types.timestamp.deserialize_json(
+        out["last_backup_time"] = capo_backup.types.timestamp._deserialize_json(
             data["LastBackupTime"]
         )
     if data.get("ResourceName") is not None:

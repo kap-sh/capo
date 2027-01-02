@@ -11,20 +11,20 @@ StreamDeliveryResourcesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamDeliveryResourcesList) -> list:
+def _serialize_json(value: StreamDeliveryResourcesList) -> list:
     import capo_bedrock_agentcore_control.types.stream_delivery_resource
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.stream_delivery_resource.serialize_json(
+            capo_bedrock_agentcore_control.types.stream_delivery_resource._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> StreamDeliveryResourcesList:
+def _deserialize_json(data: list) -> StreamDeliveryResourcesList:
     import capo_bedrock_agentcore_control.types.stream_delivery_resource
 
     out: StreamDeliveryResourcesList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> StreamDeliveryResourcesList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.stream_delivery_resource.deserialize_json(
+            capo_bedrock_agentcore_control.types.stream_delivery_resource._deserialize_json(
                 item
             )
         )

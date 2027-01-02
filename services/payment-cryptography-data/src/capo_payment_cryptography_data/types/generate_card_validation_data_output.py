@@ -24,7 +24,7 @@ class GenerateCardValidationDataOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GenerateCardValidationDataOutput:
+def _deserialize_json(data: dict) -> GenerateCardValidationDataOutput:
     out: GenerateCardValidationDataOutput = {}  # type: ignore[typeddict-item]
     if data.get("KeyArn") is not None:
         out["key_arn"] = data["KeyArn"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> GenerateCardValidationDataOutput:
     return out
 
 
-def redact_sensitive(value: GenerateCardValidationDataOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GenerateCardValidationDataOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "validation_data" in value:
         out["validation_data"] = "*** Sensitive Data Redacted ***"

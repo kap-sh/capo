@@ -23,6 +23,6 @@ class ListWorkspacePagesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListWorkspacePagesRequest) -> dict:
+def _serialize_json(value: ListWorkspacePagesRequest) -> dict:
     out: dict = {}
     return out

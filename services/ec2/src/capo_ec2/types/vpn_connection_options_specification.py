@@ -47,7 +47,7 @@ class VpnConnectionOptionsSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: VpnConnectionOptionsSpecification, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -61,7 +61,7 @@ def serialize_ec2_query(
     if "tunnel_inside_ip_version" in value:
         import capo_ec2.types.tunnel_inside_ip_version
 
-        capo_ec2.types.tunnel_inside_ip_version.serialize_ec2_query(
+        capo_ec2.types.tunnel_inside_ip_version._serialize_ec2_query(
             value["tunnel_inside_ip_version"],
             pairs,
             f"{key_prefix}TunnelInsideIpVersion",
@@ -69,7 +69,7 @@ def serialize_ec2_query(
     if "tunnel_options" in value:
         import capo_ec2.types.vpn_tunnel_options_specifications_list
 
-        capo_ec2.types.vpn_tunnel_options_specifications_list.serialize_ec2_query(
+        capo_ec2.types.vpn_tunnel_options_specifications_list._serialize_ec2_query(
             value["tunnel_options"], pairs, f"{key_prefix}TunnelOptions"
         )
     if "local_ipv4_network_cidr" in value:
@@ -108,7 +108,7 @@ def serialize_ec2_query(
     if "tunnel_bandwidth" in value:
         import capo_ec2.types.vpn_tunnel_bandwidth
 
-        capo_ec2.types.vpn_tunnel_bandwidth.serialize_ec2_query(
+        capo_ec2.types.vpn_tunnel_bandwidth._serialize_ec2_query(
             value["tunnel_bandwidth"], pairs, f"{key_prefix}TunnelBandwidth"
         )
     if "static_routes_only" in value:
@@ -120,13 +120,13 @@ def serialize_ec2_query(
         )
 
 
-def redact_sensitive(value: VpnConnectionOptionsSpecification) -> dict[str, Any]:
+def _redact_sensitive(value: VpnConnectionOptionsSpecification) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tunnel_options" in value:
         import capo_ec2.types.vpn_tunnel_options_specifications_list
 
         out["tunnel_options"] = (
-            capo_ec2.types.vpn_tunnel_options_specifications_list.redact_sensitive(
+            capo_ec2.types.vpn_tunnel_options_specifications_list._redact_sensitive(
                 value["tunnel_options"]
             )
         )

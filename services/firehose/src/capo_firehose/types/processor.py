@@ -19,30 +19,30 @@ class Processor(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Processor) -> dict:
+def _serialize_aws_json_1_1(value: Processor) -> dict:
     out: dict = {}
     import capo_firehose.types.processor_type
 
-    out["Type"] = capo_firehose.types.processor_type.serialize_aws_json_1_1(
+    out["Type"] = capo_firehose.types.processor_type._serialize_aws_json_1_1(
         value["type"]
     )
     if "parameters" in value:
         import capo_firehose.types.processor_parameter_list
 
         out["Parameters"] = (
-            capo_firehose.types.processor_parameter_list.serialize_aws_json_1_1(
+            capo_firehose.types.processor_parameter_list._serialize_aws_json_1_1(
                 value["parameters"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Processor:
+def _deserialize_aws_json_1_1(data: dict) -> Processor:
     out: Processor = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_firehose.types.processor_type
 
-        out["type"] = capo_firehose.types.processor_type.deserialize_aws_json_1_1(
+        out["type"] = capo_firehose.types.processor_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     else:
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> Processor:
         import capo_firehose.types.processor_parameter_list
 
         out["parameters"] = (
-            capo_firehose.types.processor_parameter_list.deserialize_aws_json_1_1(
+            capo_firehose.types.processor_parameter_list._deserialize_aws_json_1_1(
                 data["Parameters"]
             )
         )

@@ -17,19 +17,19 @@ class GetSpaceCredentialsForOrganizationInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetSpaceCredentialsForOrganizationInput) -> dict:
+def _serialize_cbor(value: GetSpaceCredentialsForOrganizationInput) -> dict:
     out: dict = {}
     import capo_cloudwatchomni.types.space_credential_request_context
 
     out["context"] = (
-        capo_cloudwatchomni.types.space_credential_request_context.serialize_cbor(
+        capo_cloudwatchomni.types.space_credential_request_context._serialize_cbor(
             value["context"]
         )
     )
     import capo_cloudwatchomni.types.organization_credential_type
 
     out["credentialType"] = (
-        capo_cloudwatchomni.types.organization_credential_type.serialize_cbor(
+        capo_cloudwatchomni.types.organization_credential_type._serialize_cbor(
             value["credential_type"]
         )
     )

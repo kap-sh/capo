@@ -14,11 +14,11 @@ class BatchGetJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetJobRequest) -> dict:
+def _serialize_json(value: BatchGetJobRequest) -> dict:
     out: dict = {}
     import capo_deadline.types.batch_get_job_identifiers
 
-    out["identifiers"] = capo_deadline.types.batch_get_job_identifiers.serialize_json(
+    out["identifiers"] = capo_deadline.types.batch_get_job_identifiers._serialize_json(
         value["identifiers"]
     )
     return out

@@ -22,42 +22,42 @@ class GatewayElbNetworkConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GatewayElbNetworkConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: GatewayElbNetworkConfiguration) -> dict:
     out: dict = {}
     if "inbound_security_group" in value:
         out["inboundSecurityGroup"] = value["inbound_security_group"]
     if "subnets" in value:
         import capo_ecs.types.string_list
 
-        out["subnets"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
+        out["subnets"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
             value["subnets"]
         )
     if "ip_address_type" in value:
         import capo_ecs.types.gateway_elb_ip_address_type
 
         out["ipAddressType"] = (
-            capo_ecs.types.gateway_elb_ip_address_type.serialize_aws_json_1_1(
+            capo_ecs.types.gateway_elb_ip_address_type._serialize_aws_json_1_1(
                 value["ip_address_type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GatewayElbNetworkConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> GatewayElbNetworkConfiguration:
     out: GatewayElbNetworkConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("inboundSecurityGroup") is not None:
         out["inbound_security_group"] = data["inboundSecurityGroup"]
     if data.get("subnets") is not None:
         import capo_ecs.types.string_list
 
-        out["subnets"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
+        out["subnets"] = capo_ecs.types.string_list._deserialize_aws_json_1_1(
             data["subnets"]
         )
     if data.get("ipAddressType") is not None:
         import capo_ecs.types.gateway_elb_ip_address_type
 
         out["ip_address_type"] = (
-            capo_ecs.types.gateway_elb_ip_address_type.deserialize_aws_json_1_1(
+            capo_ecs.types.gateway_elb_ip_address_type._deserialize_aws_json_1_1(
                 data["ipAddressType"]
             )
         )

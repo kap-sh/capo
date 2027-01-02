@@ -24,15 +24,17 @@ class CreateTestSetDiscrepancyReportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateTestSetDiscrepancyReportResponse:
+def _deserialize_json(data: dict) -> CreateTestSetDiscrepancyReportResponse:
     out: CreateTestSetDiscrepancyReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("testSetDiscrepancyReportId") is not None:
         out["test_set_discrepancy_report_id"] = data["testSetDiscrepancyReportId"]
     if data.get("creationDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
-        out["creation_date_time"] = capo_lex_models_v2.types.timestamp.deserialize_json(
-            data["creationDateTime"]
+        out["creation_date_time"] = (
+            capo_lex_models_v2.types.timestamp._deserialize_json(
+                data["creationDateTime"]
+            )
         )
     if data.get("testSetId") is not None:
         out["test_set_id"] = data["testSetId"]
@@ -40,7 +42,7 @@ def deserialize_json(data: dict) -> CreateTestSetDiscrepancyReportResponse:
         import capo_lex_models_v2.types.test_set_discrepancy_report_resource_target
 
         out["target"] = (
-            capo_lex_models_v2.types.test_set_discrepancy_report_resource_target.deserialize_json(
+            capo_lex_models_v2.types.test_set_discrepancy_report_resource_target._deserialize_json(
                 data["target"]
             )
         )

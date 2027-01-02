@@ -31,6 +31,6 @@ class ListFindingsReportsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFindingsReportsRequest) -> dict:
+def _serialize_json(value: ListFindingsReportsRequest) -> dict:
     out: dict = {}
     return out

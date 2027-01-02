@@ -10,9 +10,9 @@ LineChartLineStyle: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LineChartLineStyle) -> str:
+def _serialize_json(value: LineChartLineStyle) -> str:
     return value
 
 
-def deserialize_json(data: str) -> LineChartLineStyle:
+def _deserialize_json(data: str) -> LineChartLineStyle:
     return cast(LineChartLineStyle, data)

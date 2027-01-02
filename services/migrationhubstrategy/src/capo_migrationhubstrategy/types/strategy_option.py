@@ -27,7 +27,7 @@ class StrategyOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StrategyOption) -> dict:
+def _serialize_json(value: StrategyOption) -> dict:
     out: dict = {}
     if "strategy" in value:
         out["strategy"] = value["strategy"]

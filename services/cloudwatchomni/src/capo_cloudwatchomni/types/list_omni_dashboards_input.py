@@ -21,7 +21,7 @@ class ListOmniDashboardsInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListOmniDashboardsInput) -> dict:
+def _serialize_cbor(value: ListOmniDashboardsInput) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     if "name_prefix" in value:

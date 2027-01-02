@@ -18,7 +18,7 @@ class BatchGetError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetError:
+def _deserialize_json(data: dict) -> BatchGetError:
     out: BatchGetError = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:
         out["identifier"] = data["identifier"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> BatchGetError:
         import capo_marketplace_discovery.types.batch_get_error_code
 
         out["code"] = (
-            capo_marketplace_discovery.types.batch_get_error_code.deserialize_json(
+            capo_marketplace_discovery.types.batch_get_error_code._deserialize_json(
                 data["code"]
             )
         )

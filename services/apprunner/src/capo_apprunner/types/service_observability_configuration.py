@@ -19,7 +19,7 @@ class ServiceObservabilityConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ServiceObservabilityConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: ServiceObservabilityConfiguration) -> dict:
     out: dict = {}
     out["ObservabilityEnabled"] = value.get("observability_enabled", False)
     if "observability_configuration_arn" in value:
@@ -27,7 +27,7 @@ def serialize_aws_json_1_0(value: ServiceObservabilityConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ServiceObservabilityConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> ServiceObservabilityConfiguration:
     out: ServiceObservabilityConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ObservabilityEnabled") is not None:
         out["observability_enabled"] = data["ObservabilityEnabled"]

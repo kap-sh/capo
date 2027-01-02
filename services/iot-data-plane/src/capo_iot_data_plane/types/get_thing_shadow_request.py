@@ -17,6 +17,6 @@ class GetThingShadowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetThingShadowRequest) -> dict:
+def _serialize_json(value: GetThingShadowRequest) -> dict:
     out: dict = {}
     return out

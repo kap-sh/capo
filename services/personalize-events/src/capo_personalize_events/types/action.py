@@ -19,7 +19,7 @@ class Action(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Action) -> dict:
+def _serialize_json(value: Action) -> dict:
     out: dict = {}
     out["actionId"] = value["action_id"]
     if "properties" in value:
@@ -27,7 +27,7 @@ def serialize_json(value: Action) -> dict:
     return out
 
 
-def redact_sensitive(value: Action) -> dict[str, Any]:
+def _redact_sensitive(value: Action) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "properties" in value:
         out["properties"] = "*** Sensitive Data Redacted ***"

@@ -16,13 +16,13 @@ class PipelineExecutionFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PipelineExecutionFilter) -> dict:
+def _serialize_aws_json_1_1(value: PipelineExecutionFilter) -> dict:
     out: dict = {}
     if "succeeded_in_stage" in value:
         import capo_codepipeline.types.succeeded_in_stage_filter
 
         out["succeededInStage"] = (
-            capo_codepipeline.types.succeeded_in_stage_filter.serialize_aws_json_1_1(
+            capo_codepipeline.types.succeeded_in_stage_filter._serialize_aws_json_1_1(
                 value["succeeded_in_stage"]
             )
         )
@@ -30,13 +30,13 @@ def serialize_aws_json_1_1(value: PipelineExecutionFilter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PipelineExecutionFilter) -> dict:
+def _serialize_cbor(value: PipelineExecutionFilter) -> dict:
     out: dict = {}
     if "succeeded_in_stage" in value:
         import capo_codepipeline.types.succeeded_in_stage_filter
 
         out["succeededInStage"] = (
-            capo_codepipeline.types.succeeded_in_stage_filter.serialize_cbor(
+            capo_codepipeline.types.succeeded_in_stage_filter._serialize_cbor(
                 value["succeeded_in_stage"]
             )
         )

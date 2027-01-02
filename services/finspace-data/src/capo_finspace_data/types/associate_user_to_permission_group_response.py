@@ -14,6 +14,6 @@ class AssociateUserToPermissionGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateUserToPermissionGroupResponse:
+def _deserialize_json(data: dict) -> AssociateUserToPermissionGroupResponse:
     out: AssociateUserToPermissionGroupResponse = {}  # type: ignore[typeddict-item]
     return out

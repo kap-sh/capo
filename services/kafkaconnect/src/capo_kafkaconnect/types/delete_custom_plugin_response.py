@@ -19,7 +19,7 @@ class DeleteCustomPluginResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteCustomPluginResponse:
+def _deserialize_json(data: dict) -> DeleteCustomPluginResponse:
     out: DeleteCustomPluginResponse = {}  # type: ignore[typeddict-item]
     if data.get("customPluginArn") is not None:
         out["custom_plugin_arn"] = data["customPluginArn"]

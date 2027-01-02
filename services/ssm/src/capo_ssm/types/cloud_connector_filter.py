@@ -21,13 +21,13 @@ class CloudConnectorFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CloudConnectorFilter) -> dict:
+def _serialize_aws_json_1_1(value: CloudConnectorFilter) -> dict:
     out: dict = {}
     if "filter_key" in value:
         import capo_ssm.types.cloud_connector_filter_key
 
         out["FilterKey"] = (
-            capo_ssm.types.cloud_connector_filter_key.serialize_aws_json_1_1(
+            capo_ssm.types.cloud_connector_filter_key._serialize_aws_json_1_1(
                 value["filter_key"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: CloudConnectorFilter) -> dict:
         import capo_ssm.types.cloud_connector_filter_values
 
         out["FilterValues"] = (
-            capo_ssm.types.cloud_connector_filter_values.serialize_aws_json_1_1(
+            capo_ssm.types.cloud_connector_filter_values._serialize_aws_json_1_1(
                 value["filter_values"]
             )
         )

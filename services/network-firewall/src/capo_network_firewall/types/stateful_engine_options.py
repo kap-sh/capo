@@ -22,13 +22,13 @@ class StatefulEngineOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StatefulEngineOptions) -> dict:
+def _serialize_aws_json_1_0(value: StatefulEngineOptions) -> dict:
     out: dict = {}
     if "rule_order" in value:
         import capo_network_firewall.types.rule_order
 
         out["RuleOrder"] = (
-            capo_network_firewall.types.rule_order.serialize_aws_json_1_0(
+            capo_network_firewall.types.rule_order._serialize_aws_json_1_0(
                 value["rule_order"]
             )
         )
@@ -36,7 +36,7 @@ def serialize_aws_json_1_0(value: StatefulEngineOptions) -> dict:
         import capo_network_firewall.types.stream_exception_policy
 
         out["StreamExceptionPolicy"] = (
-            capo_network_firewall.types.stream_exception_policy.serialize_aws_json_1_0(
+            capo_network_firewall.types.stream_exception_policy._serialize_aws_json_1_0(
                 value["stream_exception_policy"]
             )
         )
@@ -44,20 +44,20 @@ def serialize_aws_json_1_0(value: StatefulEngineOptions) -> dict:
         import capo_network_firewall.types.flow_timeouts
 
         out["FlowTimeouts"] = (
-            capo_network_firewall.types.flow_timeouts.serialize_aws_json_1_0(
+            capo_network_firewall.types.flow_timeouts._serialize_aws_json_1_0(
                 value["flow_timeouts"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> StatefulEngineOptions:
+def _deserialize_aws_json_1_0(data: dict) -> StatefulEngineOptions:
     out: StatefulEngineOptions = {}  # type: ignore[typeddict-item]
     if data.get("RuleOrder") is not None:
         import capo_network_firewall.types.rule_order
 
         out["rule_order"] = (
-            capo_network_firewall.types.rule_order.deserialize_aws_json_1_0(
+            capo_network_firewall.types.rule_order._deserialize_aws_json_1_0(
                 data["RuleOrder"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> StatefulEngineOptions:
         import capo_network_firewall.types.stream_exception_policy
 
         out["stream_exception_policy"] = (
-            capo_network_firewall.types.stream_exception_policy.deserialize_aws_json_1_0(
+            capo_network_firewall.types.stream_exception_policy._deserialize_aws_json_1_0(
                 data["StreamExceptionPolicy"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_0(data: dict) -> StatefulEngineOptions:
         import capo_network_firewall.types.flow_timeouts
 
         out["flow_timeouts"] = (
-            capo_network_firewall.types.flow_timeouts.deserialize_aws_json_1_0(
+            capo_network_firewall.types.flow_timeouts._deserialize_aws_json_1_0(
                 data["FlowTimeouts"]
             )
         )
@@ -81,44 +81,44 @@ def deserialize_aws_json_1_0(data: dict) -> StatefulEngineOptions:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StatefulEngineOptions) -> dict:
+def _serialize_cbor(value: StatefulEngineOptions) -> dict:
     out: dict = {}
     if "rule_order" in value:
         import capo_network_firewall.types.rule_order
 
-        out["RuleOrder"] = capo_network_firewall.types.rule_order.serialize_cbor(
+        out["RuleOrder"] = capo_network_firewall.types.rule_order._serialize_cbor(
             value["rule_order"]
         )
     if "stream_exception_policy" in value:
         import capo_network_firewall.types.stream_exception_policy
 
         out["StreamExceptionPolicy"] = (
-            capo_network_firewall.types.stream_exception_policy.serialize_cbor(
+            capo_network_firewall.types.stream_exception_policy._serialize_cbor(
                 value["stream_exception_policy"]
             )
         )
     if "flow_timeouts" in value:
         import capo_network_firewall.types.flow_timeouts
 
-        out["FlowTimeouts"] = capo_network_firewall.types.flow_timeouts.serialize_cbor(
+        out["FlowTimeouts"] = capo_network_firewall.types.flow_timeouts._serialize_cbor(
             value["flow_timeouts"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> StatefulEngineOptions:
+def _deserialize_cbor(data: dict) -> StatefulEngineOptions:
     out: StatefulEngineOptions = {}  # type: ignore[typeddict-item]
     if data.get("RuleOrder") is not None:
         import capo_network_firewall.types.rule_order
 
-        out["rule_order"] = capo_network_firewall.types.rule_order.deserialize_cbor(
+        out["rule_order"] = capo_network_firewall.types.rule_order._deserialize_cbor(
             data["RuleOrder"]
         )
     if data.get("StreamExceptionPolicy") is not None:
         import capo_network_firewall.types.stream_exception_policy
 
         out["stream_exception_policy"] = (
-            capo_network_firewall.types.stream_exception_policy.deserialize_cbor(
+            capo_network_firewall.types.stream_exception_policy._deserialize_cbor(
                 data["StreamExceptionPolicy"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_cbor(data: dict) -> StatefulEngineOptions:
         import capo_network_firewall.types.flow_timeouts
 
         out["flow_timeouts"] = (
-            capo_network_firewall.types.flow_timeouts.deserialize_cbor(
+            capo_network_firewall.types.flow_timeouts._deserialize_cbor(
                 data["FlowTimeouts"]
             )
         )

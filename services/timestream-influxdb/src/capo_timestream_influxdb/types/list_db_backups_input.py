@@ -22,7 +22,7 @@ class ListDbBackupsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListDbBackupsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListDbBackupsInput) -> dict:
     out: dict = {}
     if "db_resource_id" in value:
         out["dbResourceId"] = value["db_resource_id"]

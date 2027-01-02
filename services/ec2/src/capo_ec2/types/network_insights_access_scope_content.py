@@ -27,7 +27,7 @@ class NetworkInsightsAccessScopeContent(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NetworkInsightsAccessScopeContent:
+def _deserialize_ec2_query(el: Element) -> NetworkInsightsAccessScopeContent:
     out: NetworkInsightsAccessScopeContent = {}  # type: ignore[typeddict-item]
     child_network_insights_access_scope_id = el.find("networkInsightsAccessScopeId")
     if child_network_insights_access_scope_id is not None:
@@ -39,7 +39,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInsightsAccessScopeContent:
         import capo_ec2.types.access_scope_path_list
 
         out["match_paths"] = (
-            capo_ec2.types.access_scope_path_list.deserialize_ec2_query(
+            capo_ec2.types.access_scope_path_list._deserialize_ec2_query(
                 child_match_paths
             )
         )
@@ -48,7 +48,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInsightsAccessScopeContent:
         import capo_ec2.types.access_scope_path_list
 
         out["exclude_paths"] = (
-            capo_ec2.types.access_scope_path_list.deserialize_ec2_query(
+            capo_ec2.types.access_scope_path_list._deserialize_ec2_query(
                 child_exclude_paths
             )
         )

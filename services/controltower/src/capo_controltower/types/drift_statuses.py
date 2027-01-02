@@ -9,10 +9,10 @@ DriftStatuses: TypeAlias = list["capo_controltower.types.drift_status.DriftStatu
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DriftStatuses) -> list:
+def _serialize_json(value: DriftStatuses) -> list:
     import capo_controltower.types.drift_status
 
     out: list = []
     for item in value:
-        out.append(capo_controltower.types.drift_status.serialize_json(item))
+        out.append(capo_controltower.types.drift_status._serialize_json(item))
     return out

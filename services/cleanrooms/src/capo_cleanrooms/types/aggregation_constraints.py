@@ -11,21 +11,21 @@ AggregationConstraints: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AggregationConstraints) -> list:
+def _serialize_json(value: AggregationConstraints) -> list:
     import capo_cleanrooms.types.aggregation_constraint
 
     out: list = []
     for item in value:
-        out.append(capo_cleanrooms.types.aggregation_constraint.serialize_json(item))
+        out.append(capo_cleanrooms.types.aggregation_constraint._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> AggregationConstraints:
+def _deserialize_json(data: list) -> AggregationConstraints:
     import capo_cleanrooms.types.aggregation_constraint
 
     out: AggregationConstraints = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cleanrooms.types.aggregation_constraint.deserialize_json(item))
+        out.append(capo_cleanrooms.types.aggregation_constraint._deserialize_json(item))
     return out

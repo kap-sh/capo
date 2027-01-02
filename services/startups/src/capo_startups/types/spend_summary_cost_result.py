@@ -26,7 +26,7 @@ class SpendSummaryCostResult(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SpendSummaryCostResult:
+def _deserialize_cbor(data: dict) -> SpendSummaryCostResult:
     out: SpendSummaryCostResult = {}  # type: ignore[typeddict-item]
     if data.get("lastMonth") is not None:
         out["last_month"] = data["lastMonth"]
@@ -40,7 +40,7 @@ def deserialize_cbor(data: dict) -> SpendSummaryCostResult:
         import capo_startups.types.spend_summary_cost_breakdown_services
 
         out["last_thirty_day_service_breakdown"] = (
-            capo_startups.types.spend_summary_cost_breakdown_services.deserialize_cbor(
+            capo_startups.types.spend_summary_cost_breakdown_services._deserialize_cbor(
                 data["lastThirtyDayServiceBreakdown"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_cbor(data: dict) -> SpendSummaryCostResult:
         import capo_startups.types.spend_summary_cost_breakdown
 
         out["weekly_breakdown"] = (
-            capo_startups.types.spend_summary_cost_breakdown.deserialize_cbor(
+            capo_startups.types.spend_summary_cost_breakdown._deserialize_cbor(
                 data["weeklyBreakdown"]
             )
         )

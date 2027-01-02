@@ -20,7 +20,7 @@ class CustomLabel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CustomLabel:
+def _deserialize_aws_json_1_1(data: dict) -> CustomLabel:
     out: CustomLabel = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> CustomLabel:
     if data.get("Geometry") is not None:
         import capo_rekognition.types.geometry
 
-        out["geometry"] = capo_rekognition.types.geometry.deserialize_aws_json_1_1(
+        out["geometry"] = capo_rekognition.types.geometry._deserialize_aws_json_1_1(
             data["Geometry"]
         )
     return out

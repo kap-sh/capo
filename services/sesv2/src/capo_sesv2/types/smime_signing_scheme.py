@@ -14,23 +14,23 @@ class SmimeSigningScheme(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SmimeSigningScheme) -> dict:
+def _serialize_json(value: SmimeSigningScheme) -> dict:
     out: dict = {}
     if "signature_format" in value:
         import capo_sesv2.types.signature_format
 
-        out["SignatureFormat"] = capo_sesv2.types.signature_format.serialize_json(
+        out["SignatureFormat"] = capo_sesv2.types.signature_format._serialize_json(
             value["signature_format"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SmimeSigningScheme:
+def _deserialize_json(data: dict) -> SmimeSigningScheme:
     out: SmimeSigningScheme = {}  # type: ignore[typeddict-item]
     if data.get("SignatureFormat") is not None:
         import capo_sesv2.types.signature_format
 
-        out["signature_format"] = capo_sesv2.types.signature_format.deserialize_json(
+        out["signature_format"] = capo_sesv2.types.signature_format._deserialize_json(
             data["SignatureFormat"]
         )
     return out

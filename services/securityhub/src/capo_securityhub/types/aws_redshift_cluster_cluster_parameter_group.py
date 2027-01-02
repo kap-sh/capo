@@ -25,13 +25,13 @@ class AwsRedshiftClusterClusterParameterGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRedshiftClusterClusterParameterGroup) -> dict:
+def _serialize_json(value: AwsRedshiftClusterClusterParameterGroup) -> dict:
     out: dict = {}
     if "cluster_parameter_status_list" in value:
         import capo_securityhub.types.aws_redshift_cluster_cluster_parameter_status_list
 
         out["ClusterParameterStatusList"] = (
-            capo_securityhub.types.aws_redshift_cluster_cluster_parameter_status_list.serialize_json(
+            capo_securityhub.types.aws_redshift_cluster_cluster_parameter_status_list._serialize_json(
                 value["cluster_parameter_status_list"]
             )
         )
@@ -42,13 +42,13 @@ def serialize_json(value: AwsRedshiftClusterClusterParameterGroup) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsRedshiftClusterClusterParameterGroup:
+def _deserialize_json(data: dict) -> AwsRedshiftClusterClusterParameterGroup:
     out: AwsRedshiftClusterClusterParameterGroup = {}  # type: ignore[typeddict-item]
     if data.get("ClusterParameterStatusList") is not None:
         import capo_securityhub.types.aws_redshift_cluster_cluster_parameter_status_list
 
         out["cluster_parameter_status_list"] = (
-            capo_securityhub.types.aws_redshift_cluster_cluster_parameter_status_list.deserialize_json(
+            capo_securityhub.types.aws_redshift_cluster_cluster_parameter_status_list._deserialize_json(
                 data["ClusterParameterStatusList"]
             )
         )

@@ -18,7 +18,7 @@ class CreateStackInstancesOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateStackInstancesOutput:
+def _deserialize_query(el: Element) -> CreateStackInstancesOutput:
     out: CreateStackInstancesOutput = {}  # type: ignore[typeddict-item]
     child_operation_id = el.find("OperationId")
     if child_operation_id is not None:

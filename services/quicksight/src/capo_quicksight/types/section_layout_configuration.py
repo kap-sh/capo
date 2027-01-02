@@ -16,25 +16,25 @@ class SectionLayoutConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SectionLayoutConfiguration) -> dict:
+def _serialize_json(value: SectionLayoutConfiguration) -> dict:
     out: dict = {}
     import capo_quicksight.types.free_form_section_layout_configuration
 
     out["FreeFormLayout"] = (
-        capo_quicksight.types.free_form_section_layout_configuration.serialize_json(
+        capo_quicksight.types.free_form_section_layout_configuration._serialize_json(
             value["free_form_layout"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> SectionLayoutConfiguration:
+def _deserialize_json(data: dict) -> SectionLayoutConfiguration:
     out: SectionLayoutConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("FreeFormLayout") is not None:
         import capo_quicksight.types.free_form_section_layout_configuration
 
         out["free_form_layout"] = (
-            capo_quicksight.types.free_form_section_layout_configuration.deserialize_json(
+            capo_quicksight.types.free_form_section_layout_configuration._deserialize_json(
                 data["FreeFormLayout"]
             )
         )
@@ -45,13 +45,13 @@ def deserialize_json(data: dict) -> SectionLayoutConfiguration:
     return out
 
 
-def redact_sensitive(value: SectionLayoutConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: SectionLayoutConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "free_form_layout" in value:
         import capo_quicksight.types.free_form_section_layout_configuration
 
         out["free_form_layout"] = (
-            capo_quicksight.types.free_form_section_layout_configuration.redact_sensitive(
+            capo_quicksight.types.free_form_section_layout_configuration._redact_sensitive(
                 value["free_form_layout"]
             )
         )

@@ -11,21 +11,21 @@ UpdatePhoneNumberRequestItemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePhoneNumberRequestItemList) -> list:
+def _serialize_json(value: UpdatePhoneNumberRequestItemList) -> list:
     import capo_chime.types.update_phone_number_request_item
 
     out: list = []
     for item in value:
         out.append(
-            capo_chime.types.update_phone_number_request_item.serialize_json(item)
+            capo_chime.types.update_phone_number_request_item._serialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: UpdatePhoneNumberRequestItemList) -> list[Any]:
+def _redact_sensitive(value: UpdatePhoneNumberRequestItemList) -> list[Any]:
     import capo_chime.types.update_phone_number_request_item
 
     return [
-        capo_chime.types.update_phone_number_request_item.redact_sensitive(item)
+        capo_chime.types.update_phone_number_request_item._redact_sensitive(item)
         for item in value
     ]

@@ -24,13 +24,13 @@ class BucketLevelPermissions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BucketLevelPermissions:
+def _deserialize_json(data: dict) -> BucketLevelPermissions:
     out: BucketLevelPermissions = {}  # type: ignore[typeddict-item]
     if data.get("accessControlList") is not None:
         import capo_macie2.types.access_control_list
 
         out["access_control_list"] = (
-            capo_macie2.types.access_control_list.deserialize_json(
+            capo_macie2.types.access_control_list._deserialize_json(
                 data["accessControlList"]
             )
         )
@@ -38,14 +38,14 @@ def deserialize_json(data: dict) -> BucketLevelPermissions:
         import capo_macie2.types.block_public_access
 
         out["block_public_access"] = (
-            capo_macie2.types.block_public_access.deserialize_json(
+            capo_macie2.types.block_public_access._deserialize_json(
                 data["blockPublicAccess"]
             )
         )
     if data.get("bucketPolicy") is not None:
         import capo_macie2.types.bucket_policy
 
-        out["bucket_policy"] = capo_macie2.types.bucket_policy.deserialize_json(
+        out["bucket_policy"] = capo_macie2.types.bucket_policy._deserialize_json(
             data["bucketPolicy"]
         )
     return out

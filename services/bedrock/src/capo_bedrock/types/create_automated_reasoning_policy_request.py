@@ -35,7 +35,7 @@ class CreateAutomatedReasoningPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAutomatedReasoningPolicyRequest) -> dict:
+def _serialize_json(value: CreateAutomatedReasoningPolicyRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -46,7 +46,7 @@ def serialize_json(value: CreateAutomatedReasoningPolicyRequest) -> dict:
         import capo_bedrock.types.automated_reasoning_policy_definition
 
         out["policyDefinition"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition.serialize_json(
+            capo_bedrock.types.automated_reasoning_policy_definition._serialize_json(
                 value["policy_definition"]
             )
         )
@@ -55,11 +55,11 @@ def serialize_json(value: CreateAutomatedReasoningPolicyRequest) -> dict:
     if "tags" in value:
         import capo_bedrock.types.tag_list
 
-        out["tags"] = capo_bedrock.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_bedrock.types.tag_list._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateAutomatedReasoningPolicyRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAutomatedReasoningPolicyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -69,7 +69,7 @@ def redact_sensitive(value: CreateAutomatedReasoningPolicyRequest) -> dict[str, 
         import capo_bedrock.types.automated_reasoning_policy_definition
 
         out["policy_definition"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_definition._redact_sensitive(
                 value["policy_definition"]
             )
         )

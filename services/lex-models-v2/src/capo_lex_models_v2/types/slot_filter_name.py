@@ -6,5 +6,5 @@ SlotFilterName: TypeAlias = Literal["SlotName",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlotFilterName) -> str:
+def _serialize_json(value: SlotFilterName) -> str:
     return value

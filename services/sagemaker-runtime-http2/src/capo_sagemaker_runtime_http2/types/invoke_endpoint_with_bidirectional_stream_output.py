@@ -15,7 +15,7 @@ class InvokeEndpointWithBidirectionalStreamOutput(TypedDict, closed=True):
     """<p>The invoked production variant.</p>"""
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: InvokeEndpointWithBidirectionalStreamOutput,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

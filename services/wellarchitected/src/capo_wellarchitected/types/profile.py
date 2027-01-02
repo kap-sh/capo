@@ -48,7 +48,7 @@ class Profile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Profile:
+def _deserialize_json(data: dict) -> Profile:
     out: Profile = {}  # type: ignore[typeddict-item]
     if data.get("ProfileArn") is not None:
         out["profile_arn"] = data["ProfileArn"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> Profile:
         import capo_wellarchitected.types.profile_questions
 
         out["profile_questions"] = (
-            capo_wellarchitected.types.profile_questions.deserialize_json(
+            capo_wellarchitected.types.profile_questions._deserialize_json(
                 data["ProfileQuestions"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> Profile:
         import capo_wellarchitected.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_wellarchitected.types._prelude.timestamp.deserialize_json(
+            capo_wellarchitected.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> Profile:
         import capo_wellarchitected.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_wellarchitected.types._prelude.timestamp.deserialize_json(
+            capo_wellarchitected.types._prelude.timestamp._deserialize_json(
                 data["UpdatedAt"]
             )
         )
@@ -89,5 +89,5 @@ def deserialize_json(data: dict) -> Profile:
     if data.get("Tags") is not None:
         import capo_wellarchitected.types.tag_map
 
-        out["tags"] = capo_wellarchitected.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_wellarchitected.types.tag_map._deserialize_json(data["Tags"])
     return out

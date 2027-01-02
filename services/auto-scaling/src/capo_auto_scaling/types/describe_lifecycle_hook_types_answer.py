@@ -18,14 +18,14 @@ class DescribeLifecycleHookTypesAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeLifecycleHookTypesAnswer:
+def _deserialize_query(el: Element) -> DescribeLifecycleHookTypesAnswer:
     out: DescribeLifecycleHookTypesAnswer = {}  # type: ignore[typeddict-item]
     child_lifecycle_hook_types = el.find("LifecycleHookTypes")
     if child_lifecycle_hook_types is not None:
         import capo_auto_scaling.types.auto_scaling_notification_types
 
         out["lifecycle_hook_types"] = (
-            capo_auto_scaling.types.auto_scaling_notification_types.deserialize_query(
+            capo_auto_scaling.types.auto_scaling_notification_types._deserialize_query(
                 child_lifecycle_hook_types
             )
         )

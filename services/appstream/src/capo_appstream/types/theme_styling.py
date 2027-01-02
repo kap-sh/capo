@@ -11,18 +11,18 @@ ThemeStyling: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ThemeStyling) -> str:
+def _serialize_aws_json_1_1(value: ThemeStyling) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ThemeStyling:
+def _deserialize_aws_json_1_1(data: str) -> ThemeStyling:
     return cast(ThemeStyling, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ThemeStyling) -> str:
+def _serialize_cbor(value: ThemeStyling) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> ThemeStyling:
+def _deserialize_cbor(data: str) -> ThemeStyling:
     return cast(ThemeStyling, data)

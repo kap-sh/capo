@@ -21,7 +21,7 @@ AgenticRetrieveMemoryMetadataFilterLeft: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveMemoryMetadataFilterLeft) -> dict:
+def _serialize_json(value: AgenticRetrieveMemoryMetadataFilterLeft) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AgenticRetrieveMemoryMetadataFilterLeft: cannot serialize unknown variant {value['$unknown']['name']!r}"

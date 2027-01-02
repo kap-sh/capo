@@ -19,7 +19,7 @@ class CreateInvocationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateInvocationResponse:
+def _deserialize_json(data: dict) -> CreateInvocationResponse:
     out: CreateInvocationResponse = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:
         out["session_id"] = data["sessionId"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> CreateInvocationResponse:
         import capo_bedrock_agent_runtime.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agent_runtime.types.date_timestamp.deserialize_json(
+            capo_bedrock_agent_runtime.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )

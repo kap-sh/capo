@@ -11,7 +11,7 @@ PayerResponsibilityList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PayerResponsibilityList:
+def _deserialize_json(data: list) -> PayerResponsibilityList:
     import capo_vpc_lattice.types.payer_responsibility_entry
 
     out: PayerResponsibilityList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> PayerResponsibilityList:
         if item is None:
             continue
         out.append(
-            capo_vpc_lattice.types.payer_responsibility_entry.deserialize_json(item)
+            capo_vpc_lattice.types.payer_responsibility_entry._deserialize_json(item)
         )
     return out

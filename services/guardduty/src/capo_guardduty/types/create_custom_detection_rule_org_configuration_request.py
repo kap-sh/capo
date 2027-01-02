@@ -29,21 +29,21 @@ class CreateCustomDetectionRuleOrgConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCustomDetectionRuleOrgConfigurationRequest) -> dict:
+def _serialize_json(value: CreateCustomDetectionRuleOrgConfigurationRequest) -> dict:
     out: dict = {}
     if "rule_id" in value:
         out["ruleId"] = value["rule_id"]
     if "mode" in value:
         import capo_guardduty.types.association_mode
 
-        out["mode"] = capo_guardduty.types.association_mode.serialize_json(
+        out["mode"] = capo_guardduty.types.association_mode._serialize_json(
             value["mode"]
         )
     if "include_account_ids" in value:
         import capo_guardduty.types.detection_rule_account_ids
 
         out["includeAccountIds"] = (
-            capo_guardduty.types.detection_rule_account_ids.serialize_json(
+            capo_guardduty.types.detection_rule_account_ids._serialize_json(
                 value["include_account_ids"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: CreateCustomDetectionRuleOrgConfigurationRequest) -> d
         import capo_guardduty.types.detection_rule_account_ids
 
         out["excludeAccountIds"] = (
-            capo_guardduty.types.detection_rule_account_ids.serialize_json(
+            capo_guardduty.types.detection_rule_account_ids._serialize_json(
                 value["exclude_account_ids"]
             )
         )

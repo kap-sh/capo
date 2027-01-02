@@ -16,7 +16,7 @@ class ComputeConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComputeConfig) -> dict:
+def _serialize_json(value: ComputeConfig) -> dict:
     out: dict = {}
     if "instance_type" in value:
         out["instanceType"] = value["instance_type"]
@@ -25,7 +25,7 @@ def serialize_json(value: ComputeConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ComputeConfig:
+def _deserialize_json(data: dict) -> ComputeConfig:
     out: ComputeConfig = {}  # type: ignore[typeddict-item]
     if data.get("instanceType") is not None:
         out["instance_type"] = data["instanceType"]

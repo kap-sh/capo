@@ -42,7 +42,7 @@ class CoreNetworkSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CoreNetworkSummary:
+def _deserialize_json(data: dict) -> CoreNetworkSummary:
     out: CoreNetworkSummary = {}  # type: ignore[typeddict-item]
     if data.get("CoreNetworkId") is not None:
         out["core_network_id"] = data["CoreNetworkId"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> CoreNetworkSummary:
     if data.get("State") is not None:
         import capo_networkmanager.types.core_network_state
 
-        out["state"] = capo_networkmanager.types.core_network_state.deserialize_json(
+        out["state"] = capo_networkmanager.types.core_network_state._deserialize_json(
             data["State"]
         )
     if data.get("Description") is not None:
@@ -63,5 +63,5 @@ def deserialize_json(data: dict) -> CoreNetworkSummary:
     if data.get("Tags") is not None:
         import capo_networkmanager.types.tag_list
 
-        out["tags"] = capo_networkmanager.types.tag_list.deserialize_json(data["Tags"])
+        out["tags"] = capo_networkmanager.types.tag_list._deserialize_json(data["Tags"])
     return out

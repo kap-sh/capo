@@ -18,14 +18,14 @@ class ModifyLoadBalancerAttributesOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ModifyLoadBalancerAttributesOutput:
+def _deserialize_query(el: Element) -> ModifyLoadBalancerAttributesOutput:
     out: ModifyLoadBalancerAttributesOutput = {}  # type: ignore[typeddict-item]
     child_attributes = el.find("Attributes")
     if child_attributes is not None:
         import capo_elastic_load_balancing_v2.types.load_balancer_attributes
 
         out["attributes"] = (
-            capo_elastic_load_balancing_v2.types.load_balancer_attributes.deserialize_query(
+            capo_elastic_load_balancing_v2.types.load_balancer_attributes._deserialize_query(
                 child_attributes
             )
         )

@@ -16,14 +16,14 @@ class DynamodbStreamConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DynamodbStreamConfiguration) -> dict:
+def _serialize_json(value: DynamodbStreamConfiguration) -> dict:
     out: dict = {}
     if "stream_policy" in value:
         out["streamPolicy"] = value["stream_policy"]
     return out
 
 
-def deserialize_json(data: dict) -> DynamodbStreamConfiguration:
+def _deserialize_json(data: dict) -> DynamodbStreamConfiguration:
     out: DynamodbStreamConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("streamPolicy") is not None:
         out["stream_policy"] = data["streamPolicy"]

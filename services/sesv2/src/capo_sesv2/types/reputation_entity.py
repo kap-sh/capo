@@ -41,7 +41,7 @@ class ReputationEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReputationEntity:
+def _deserialize_json(data: dict) -> ReputationEntity:
     out: ReputationEntity = {}  # type: ignore[typeddict-item]
     if data.get("ReputationEntityReference") is not None:
         out["reputation_entity_reference"] = data["ReputationEntityReference"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> ReputationEntity:
         import capo_sesv2.types.reputation_entity_type
 
         out["reputation_entity_type"] = (
-            capo_sesv2.types.reputation_entity_type.deserialize_json(
+            capo_sesv2.types.reputation_entity_type._deserialize_json(
                 data["ReputationEntityType"]
             )
         )
@@ -59,21 +59,23 @@ def deserialize_json(data: dict) -> ReputationEntity:
         import capo_sesv2.types.status_record
 
         out["customer_managed_status"] = (
-            capo_sesv2.types.status_record.deserialize_json(
+            capo_sesv2.types.status_record._deserialize_json(
                 data["CustomerManagedStatus"]
             )
         )
     if data.get("AwsSesManagedStatus") is not None:
         import capo_sesv2.types.status_record
 
-        out["aws_ses_managed_status"] = capo_sesv2.types.status_record.deserialize_json(
-            data["AwsSesManagedStatus"]
+        out["aws_ses_managed_status"] = (
+            capo_sesv2.types.status_record._deserialize_json(
+                data["AwsSesManagedStatus"]
+            )
         )
     if data.get("SendingStatusAggregate") is not None:
         import capo_sesv2.types.sending_status
 
         out["sending_status_aggregate"] = (
-            capo_sesv2.types.sending_status.deserialize_json(
+            capo_sesv2.types.sending_status._deserialize_json(
                 data["SendingStatusAggregate"]
             )
         )
@@ -81,7 +83,7 @@ def deserialize_json(data: dict) -> ReputationEntity:
         import capo_sesv2.types.recommendation_impact
 
         out["reputation_impact"] = (
-            capo_sesv2.types.recommendation_impact.deserialize_json(
+            capo_sesv2.types.recommendation_impact._deserialize_json(
                 data["ReputationImpact"]
             )
         )

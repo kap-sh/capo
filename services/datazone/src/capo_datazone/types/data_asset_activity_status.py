@@ -15,9 +15,9 @@ DataAssetActivityStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataAssetActivityStatus) -> str:
+def _serialize_json(value: DataAssetActivityStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataAssetActivityStatus:
+def _deserialize_json(data: str) -> DataAssetActivityStatus:
     return cast(DataAssetActivityStatus, data)

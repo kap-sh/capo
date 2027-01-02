@@ -35,27 +35,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidActionDeclarationException":
-            raise capo_codepipeline.errors.invalid_action_declaration_exception.InvalidActionDeclarationException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.invalid_action_declaration_exception.InvalidActionDeclarationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidBlockerDeclarationException":
-            raise capo_codepipeline.errors.invalid_blocker_declaration_exception.InvalidBlockerDeclarationException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.invalid_blocker_declaration_exception.InvalidBlockerDeclarationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidStageDeclarationException":
-            raise capo_codepipeline.errors.invalid_stage_declaration_exception.InvalidStageDeclarationException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.invalid_stage_declaration_exception.InvalidStageDeclarationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidStructureException":
-            raise capo_codepipeline.errors.invalid_structure_exception.InvalidStructureException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.invalid_structure_exception.InvalidStructureException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_codepipeline.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_codepipeline.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -66,7 +66,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codepipeline.types.update_pipeline_output.UpdatePipelineOutput:
     out: capo_codepipeline.types.update_pipeline_output.UpdatePipelineOutput = (
-        capo_codepipeline.types.update_pipeline_output.deserialize_aws_json_1_1(
+        capo_codepipeline.types.update_pipeline_output._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -77,7 +77,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codepipeline.types.update_pipeline_output.UpdatePipelineOutput:
     out: capo_codepipeline.types.update_pipeline_output.UpdatePipelineOutput = (
-        capo_codepipeline.types.update_pipeline_output.deserialize_aws_json_1_1(
+        capo_codepipeline.types.update_pipeline_output._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -129,7 +129,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodePipeline_20150709.UpdatePipeline"
     body: bytes | None = json.dumps(
-        capo_codepipeline.types.update_pipeline_input.serialize_aws_json_1_1(input_),
+        capo_codepipeline.types.update_pipeline_input._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

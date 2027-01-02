@@ -42,7 +42,7 @@ class SubmitTaskStateChangeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SubmitTaskStateChangeRequest) -> dict:
+def _serialize_aws_json_1_1(value: SubmitTaskStateChangeRequest) -> dict:
     out: dict = {}
     if "cluster" in value:
         out["cluster"] = value["cluster"]
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: SubmitTaskStateChangeRequest) -> dict:
         import capo_ecs.types.container_state_changes
 
         out["containers"] = (
-            capo_ecs.types.container_state_changes.serialize_aws_json_1_1(
+            capo_ecs.types.container_state_changes._serialize_aws_json_1_1(
                 value["containers"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: SubmitTaskStateChangeRequest) -> dict:
         import capo_ecs.types.attachment_state_changes
 
         out["attachments"] = (
-            capo_ecs.types.attachment_state_changes.serialize_aws_json_1_1(
+            capo_ecs.types.attachment_state_changes._serialize_aws_json_1_1(
                 value["attachments"]
             )
         )
@@ -72,26 +72,26 @@ def serialize_aws_json_1_1(value: SubmitTaskStateChangeRequest) -> dict:
         import capo_ecs.types.managed_agent_state_changes
 
         out["managedAgents"] = (
-            capo_ecs.types.managed_agent_state_changes.serialize_aws_json_1_1(
+            capo_ecs.types.managed_agent_state_changes._serialize_aws_json_1_1(
                 value["managed_agents"]
             )
         )
     if "pull_started_at" in value:
         import capo_ecs.types.timestamp
 
-        out["pullStartedAt"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
+        out["pullStartedAt"] = capo_ecs.types.timestamp._serialize_aws_json_1_1(
             value["pull_started_at"]
         )
     if "pull_stopped_at" in value:
         import capo_ecs.types.timestamp
 
-        out["pullStoppedAt"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
+        out["pullStoppedAt"] = capo_ecs.types.timestamp._serialize_aws_json_1_1(
             value["pull_stopped_at"]
         )
     if "execution_stopped_at" in value:
         import capo_ecs.types.timestamp
 
-        out["executionStoppedAt"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
+        out["executionStoppedAt"] = capo_ecs.types.timestamp._serialize_aws_json_1_1(
             value["execution_stopped_at"]
         )
     return out

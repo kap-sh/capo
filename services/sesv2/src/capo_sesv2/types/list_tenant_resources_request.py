@@ -25,13 +25,13 @@ class ListTenantResourcesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTenantResourcesRequest) -> dict:
+def _serialize_json(value: ListTenantResourcesRequest) -> dict:
     out: dict = {}
     out["TenantName"] = value["tenant_name"]
     if "filter" in value:
         import capo_sesv2.types.list_tenant_resources_filter
 
-        out["Filter"] = capo_sesv2.types.list_tenant_resources_filter.serialize_json(
+        out["Filter"] = capo_sesv2.types.list_tenant_resources_filter._serialize_json(
             value["filter"]
         )
     if "page_size" in value:

@@ -22,21 +22,23 @@ class DescribeFirewallResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeFirewallResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeFirewallResponse:
     out: DescribeFirewallResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpdateToken") is not None:
         out["update_token"] = data["UpdateToken"]
     if data.get("Firewall") is not None:
         import capo_network_firewall.types.firewall
 
-        out["firewall"] = capo_network_firewall.types.firewall.deserialize_aws_json_1_0(
-            data["Firewall"]
+        out["firewall"] = (
+            capo_network_firewall.types.firewall._deserialize_aws_json_1_0(
+                data["Firewall"]
+            )
         )
     if data.get("FirewallStatus") is not None:
         import capo_network_firewall.types.firewall_status
 
         out["firewall_status"] = (
-            capo_network_firewall.types.firewall_status.deserialize_aws_json_1_0(
+            capo_network_firewall.types.firewall_status._deserialize_aws_json_1_0(
                 data["FirewallStatus"]
             )
         )
@@ -44,21 +46,21 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeFirewallResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeFirewallResponse:
+def _deserialize_cbor(data: dict) -> DescribeFirewallResponse:
     out: DescribeFirewallResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpdateToken") is not None:
         out["update_token"] = data["UpdateToken"]
     if data.get("Firewall") is not None:
         import capo_network_firewall.types.firewall
 
-        out["firewall"] = capo_network_firewall.types.firewall.deserialize_cbor(
+        out["firewall"] = capo_network_firewall.types.firewall._deserialize_cbor(
             data["Firewall"]
         )
     if data.get("FirewallStatus") is not None:
         import capo_network_firewall.types.firewall_status
 
         out["firewall_status"] = (
-            capo_network_firewall.types.firewall_status.deserialize_cbor(
+            capo_network_firewall.types.firewall_status._deserialize_cbor(
                 data["FirewallStatus"]
             )
         )

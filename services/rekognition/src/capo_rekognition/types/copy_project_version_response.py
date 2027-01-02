@@ -16,7 +16,7 @@ class CopyProjectVersionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CopyProjectVersionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CopyProjectVersionResponse:
     out: CopyProjectVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProjectVersionArn") is not None:
         out["project_version_arn"] = data["ProjectVersionArn"]

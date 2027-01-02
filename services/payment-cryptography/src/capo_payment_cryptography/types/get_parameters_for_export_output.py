@@ -31,7 +31,7 @@ class GetParametersForExportOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetParametersForExportOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetParametersForExportOutput:
     out: GetParametersForExportOutput = {}  # type: ignore[typeddict-item]
     if data.get("SigningKeyCertificate") is not None:
         out["signing_key_certificate"] = data["SigningKeyCertificate"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetParametersForExportOutput:
         import capo_payment_cryptography.types.key_algorithm
 
         out["signing_key_algorithm"] = (
-            capo_payment_cryptography.types.key_algorithm.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.key_algorithm._deserialize_aws_json_1_0(
                 data["SigningKeyAlgorithm"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetParametersForExportOutput:
         import capo_payment_cryptography.types.timestamp
 
         out["parameters_valid_until_timestamp"] = (
-            capo_payment_cryptography.types.timestamp.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.timestamp._deserialize_aws_json_1_0(
                 data["ParametersValidUntilTimestamp"]
             )
         )

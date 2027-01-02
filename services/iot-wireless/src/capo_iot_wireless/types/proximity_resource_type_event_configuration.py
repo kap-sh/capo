@@ -16,26 +16,26 @@ class ProximityResourceTypeEventConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProximityResourceTypeEventConfiguration) -> dict:
+def _serialize_json(value: ProximityResourceTypeEventConfiguration) -> dict:
     out: dict = {}
     if "sidewalk" in value:
         import capo_iot_wireless.types.sidewalk_resource_type_event_configuration
 
         out["Sidewalk"] = (
-            capo_iot_wireless.types.sidewalk_resource_type_event_configuration.serialize_json(
+            capo_iot_wireless.types.sidewalk_resource_type_event_configuration._serialize_json(
                 value["sidewalk"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ProximityResourceTypeEventConfiguration:
+def _deserialize_json(data: dict) -> ProximityResourceTypeEventConfiguration:
     out: ProximityResourceTypeEventConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Sidewalk") is not None:
         import capo_iot_wireless.types.sidewalk_resource_type_event_configuration
 
         out["sidewalk"] = (
-            capo_iot_wireless.types.sidewalk_resource_type_event_configuration.deserialize_json(
+            capo_iot_wireless.types.sidewalk_resource_type_event_configuration._deserialize_json(
                 data["Sidewalk"]
             )
         )

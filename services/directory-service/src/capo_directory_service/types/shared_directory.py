@@ -46,7 +46,7 @@ class SharedDirectory(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SharedDirectory:
+def _deserialize_aws_json_1_1(data: dict) -> SharedDirectory:
     out: SharedDirectory = {}  # type: ignore[typeddict-item]
     if data.get("OwnerAccountId") is not None:
         out["owner_account_id"] = data["OwnerAccountId"]
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> SharedDirectory:
         import capo_directory_service.types.share_method
 
         out["share_method"] = (
-            capo_directory_service.types.share_method.deserialize_aws_json_1_1(
+            capo_directory_service.types.share_method._deserialize_aws_json_1_1(
                 data["ShareMethod"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> SharedDirectory:
         import capo_directory_service.types.share_status
 
         out["share_status"] = (
-            capo_directory_service.types.share_status.deserialize_aws_json_1_1(
+            capo_directory_service.types.share_status._deserialize_aws_json_1_1(
                 data["ShareStatus"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> SharedDirectory:
         import capo_directory_service.types.created_date_time
 
         out["created_date_time"] = (
-            capo_directory_service.types.created_date_time.deserialize_aws_json_1_1(
+            capo_directory_service.types.created_date_time._deserialize_aws_json_1_1(
                 data["CreatedDateTime"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> SharedDirectory:
         import capo_directory_service.types.last_updated_date_time
 
         out["last_updated_date_time"] = (
-            capo_directory_service.types.last_updated_date_time.deserialize_aws_json_1_1(
+            capo_directory_service.types.last_updated_date_time._deserialize_aws_json_1_1(
                 data["LastUpdatedDateTime"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> SharedDirectory:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SharedDirectory:
+def _deserialize_cbor(data: dict) -> SharedDirectory:
     out: SharedDirectory = {}  # type: ignore[typeddict-item]
     if data.get("OwnerAccountId") is not None:
         out["owner_account_id"] = data["OwnerAccountId"]
@@ -104,7 +104,7 @@ def deserialize_cbor(data: dict) -> SharedDirectory:
         import capo_directory_service.types.share_method
 
         out["share_method"] = (
-            capo_directory_service.types.share_method.deserialize_cbor(
+            capo_directory_service.types.share_method._deserialize_cbor(
                 data["ShareMethod"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_cbor(data: dict) -> SharedDirectory:
         import capo_directory_service.types.share_status
 
         out["share_status"] = (
-            capo_directory_service.types.share_status.deserialize_cbor(
+            capo_directory_service.types.share_status._deserialize_cbor(
                 data["ShareStatus"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_cbor(data: dict) -> SharedDirectory:
         import capo_directory_service.types.created_date_time
 
         out["created_date_time"] = (
-            capo_directory_service.types.created_date_time.deserialize_cbor(
+            capo_directory_service.types.created_date_time._deserialize_cbor(
                 data["CreatedDateTime"]
             )
         )
@@ -134,14 +134,14 @@ def deserialize_cbor(data: dict) -> SharedDirectory:
         import capo_directory_service.types.last_updated_date_time
 
         out["last_updated_date_time"] = (
-            capo_directory_service.types.last_updated_date_time.deserialize_cbor(
+            capo_directory_service.types.last_updated_date_time._deserialize_cbor(
                 data["LastUpdatedDateTime"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SharedDirectory) -> dict[str, Any]:
+def _redact_sensitive(value: SharedDirectory) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "share_notes" in value:
         out["share_notes"] = "*** Sensitive Data Redacted ***"

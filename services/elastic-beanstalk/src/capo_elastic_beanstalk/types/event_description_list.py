@@ -13,23 +13,23 @@ EventDescriptionList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EventDescriptionList:
+def _deserialize_query(el: Element) -> EventDescriptionList:
     import capo_elastic_beanstalk.types.event_description
 
     out: EventDescriptionList = []
     for child in el.findall("member"):
         out.append(
-            capo_elastic_beanstalk.types.event_description.deserialize_query(child)
+            capo_elastic_beanstalk.types.event_description._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> EventDescriptionList:
+def _deserialize_query_flat(parent: Element, tag: str) -> EventDescriptionList:
     import capo_elastic_beanstalk.types.event_description
 
     out: EventDescriptionList = []
     for child in parent.findall(tag):
         out.append(
-            capo_elastic_beanstalk.types.event_description.deserialize_query(child)
+            capo_elastic_beanstalk.types.event_description._deserialize_query(child)
         )
     return out

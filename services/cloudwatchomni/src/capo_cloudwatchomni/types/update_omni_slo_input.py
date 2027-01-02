@@ -34,7 +34,7 @@ class UpdateOmniSloInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateOmniSloInput) -> dict:
+def _serialize_cbor(value: UpdateOmniSloInput) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     out["sloId"] = value["slo_id"]
@@ -46,18 +46,18 @@ def serialize_cbor(value: UpdateOmniSloInput) -> dict:
         import capo_cloudwatchomni.types.slo_service_attributes
 
         out["serviceAttributes"] = (
-            capo_cloudwatchomni.types.slo_service_attributes.serialize_cbor(
+            capo_cloudwatchomni.types.slo_service_attributes._serialize_cbor(
                 value["service_attributes"]
             )
         )
     if "sli" in value:
         import capo_cloudwatchomni.types.sli
 
-        out["sli"] = capo_cloudwatchomni.types.sli.serialize_cbor(value["sli"])
+        out["sli"] = capo_cloudwatchomni.types.sli._serialize_cbor(value["sli"])
     if "objective" in value:
         import capo_cloudwatchomni.types.slo_objective
 
-        out["objective"] = capo_cloudwatchomni.types.slo_objective.serialize_cbor(
+        out["objective"] = capo_cloudwatchomni.types.slo_objective._serialize_cbor(
             value["objective"]
         )
     return out

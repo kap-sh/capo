@@ -14,12 +14,12 @@ class StartSchemaCreationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartSchemaCreationResponse:
+def _deserialize_json(data: dict) -> StartSchemaCreationResponse:
     out: StartSchemaCreationResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_appsync.types.schema_status
 
-        out["status"] = capo_appsync.types.schema_status.deserialize_json(
+        out["status"] = capo_appsync.types.schema_status._deserialize_json(
             data["status"]
         )
     return out

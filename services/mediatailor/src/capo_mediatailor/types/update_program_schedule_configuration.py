@@ -19,20 +19,20 @@ class UpdateProgramScheduleConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProgramScheduleConfiguration) -> dict:
+def _serialize_json(value: UpdateProgramScheduleConfiguration) -> dict:
     out: dict = {}
     if "transition" in value:
         import capo_mediatailor.types.update_program_transition
 
         out["Transition"] = (
-            capo_mediatailor.types.update_program_transition.serialize_json(
+            capo_mediatailor.types.update_program_transition._serialize_json(
                 value["transition"]
             )
         )
     if "clip_range" in value:
         import capo_mediatailor.types.clip_range
 
-        out["ClipRange"] = capo_mediatailor.types.clip_range.serialize_json(
+        out["ClipRange"] = capo_mediatailor.types.clip_range._serialize_json(
             value["clip_range"]
         )
     return out

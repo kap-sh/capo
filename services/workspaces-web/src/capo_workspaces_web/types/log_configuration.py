@@ -14,34 +14,34 @@ class LogConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogConfiguration) -> dict:
+def _serialize_json(value: LogConfiguration) -> dict:
     out: dict = {}
     if "s3" in value:
         import capo_workspaces_web.types.s3_log_configuration
 
-        out["s3"] = capo_workspaces_web.types.s3_log_configuration.serialize_json(
+        out["s3"] = capo_workspaces_web.types.s3_log_configuration._serialize_json(
             value["s3"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> LogConfiguration:
+def _deserialize_json(data: dict) -> LogConfiguration:
     out: LogConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("s3") is not None:
         import capo_workspaces_web.types.s3_log_configuration
 
-        out["s3"] = capo_workspaces_web.types.s3_log_configuration.deserialize_json(
+        out["s3"] = capo_workspaces_web.types.s3_log_configuration._deserialize_json(
             data["s3"]
         )
     return out
 
 
-def redact_sensitive(value: LogConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: LogConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "s3" in value:
         import capo_workspaces_web.types.s3_log_configuration
 
-        out["s3"] = capo_workspaces_web.types.s3_log_configuration.redact_sensitive(
+        out["s3"] = capo_workspaces_web.types.s3_log_configuration._redact_sensitive(
             value["s3"]
         )
     return out

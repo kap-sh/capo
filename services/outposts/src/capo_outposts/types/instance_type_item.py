@@ -16,7 +16,7 @@ class InstanceTypeItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InstanceTypeItem:
+def _deserialize_json(data: dict) -> InstanceTypeItem:
     out: InstanceTypeItem = {}  # type: ignore[typeddict-item]
     if data.get("InstanceType") is not None:
         out["instance_type"] = data["InstanceType"]

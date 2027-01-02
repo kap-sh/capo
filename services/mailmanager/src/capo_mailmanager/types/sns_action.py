@@ -28,13 +28,13 @@ class SnsAction(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SnsAction) -> dict:
+def _serialize_aws_json_1_0(value: SnsAction) -> dict:
     out: dict = {}
     if "action_failure_policy" in value:
         import capo_mailmanager.types.action_failure_policy
 
         out["ActionFailurePolicy"] = (
-            capo_mailmanager.types.action_failure_policy.serialize_aws_json_1_0(
+            capo_mailmanager.types.action_failure_policy._serialize_aws_json_1_0(
                 value["action_failure_policy"]
             )
         )
@@ -43,27 +43,27 @@ def serialize_aws_json_1_0(value: SnsAction) -> dict:
     import capo_mailmanager.types.sns_notification_encoding
 
     out["Encoding"] = (
-        capo_mailmanager.types.sns_notification_encoding.serialize_aws_json_1_0(
+        capo_mailmanager.types.sns_notification_encoding._serialize_aws_json_1_0(
             value.get("encoding", "UTF-8")
         )
     )
     import capo_mailmanager.types.sns_notification_payload_type
 
     out["PayloadType"] = (
-        capo_mailmanager.types.sns_notification_payload_type.serialize_aws_json_1_0(
+        capo_mailmanager.types.sns_notification_payload_type._serialize_aws_json_1_0(
             value.get("payload_type", "CONTENT")
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SnsAction:
+def _deserialize_aws_json_1_0(data: dict) -> SnsAction:
     out: SnsAction = {}  # type: ignore[typeddict-item]
     if data.get("ActionFailurePolicy") is not None:
         import capo_mailmanager.types.action_failure_policy
 
         out["action_failure_policy"] = (
-            capo_mailmanager.types.action_failure_policy.deserialize_aws_json_1_0(
+            capo_mailmanager.types.action_failure_policy._deserialize_aws_json_1_0(
                 data["ActionFailurePolicy"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_0(data: dict) -> SnsAction:
         import capo_mailmanager.types.sns_notification_encoding
 
         out["encoding"] = (
-            capo_mailmanager.types.sns_notification_encoding.deserialize_aws_json_1_0(
+            capo_mailmanager.types.sns_notification_encoding._deserialize_aws_json_1_0(
                 data["Encoding"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_0(data: dict) -> SnsAction:
         import capo_mailmanager.types.sns_notification_payload_type
 
         out["payload_type"] = (
-            capo_mailmanager.types.sns_notification_payload_type.deserialize_aws_json_1_0(
+            capo_mailmanager.types.sns_notification_payload_type._deserialize_aws_json_1_0(
                 data["PayloadType"]
             )
         )
@@ -99,13 +99,13 @@ def deserialize_aws_json_1_0(data: dict) -> SnsAction:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SnsAction) -> dict:
+def _serialize_cbor(value: SnsAction) -> dict:
     out: dict = {}
     if "action_failure_policy" in value:
         import capo_mailmanager.types.action_failure_policy
 
         out["ActionFailurePolicy"] = (
-            capo_mailmanager.types.action_failure_policy.serialize_cbor(
+            capo_mailmanager.types.action_failure_policy._serialize_cbor(
                 value["action_failure_policy"]
             )
         )
@@ -113,26 +113,26 @@ def serialize_cbor(value: SnsAction) -> dict:
     out["RoleArn"] = value["role_arn"]
     import capo_mailmanager.types.sns_notification_encoding
 
-    out["Encoding"] = capo_mailmanager.types.sns_notification_encoding.serialize_cbor(
+    out["Encoding"] = capo_mailmanager.types.sns_notification_encoding._serialize_cbor(
         value.get("encoding", "UTF-8")
     )
     import capo_mailmanager.types.sns_notification_payload_type
 
     out["PayloadType"] = (
-        capo_mailmanager.types.sns_notification_payload_type.serialize_cbor(
+        capo_mailmanager.types.sns_notification_payload_type._serialize_cbor(
             value.get("payload_type", "CONTENT")
         )
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> SnsAction:
+def _deserialize_cbor(data: dict) -> SnsAction:
     out: SnsAction = {}  # type: ignore[typeddict-item]
     if data.get("ActionFailurePolicy") is not None:
         import capo_mailmanager.types.action_failure_policy
 
         out["action_failure_policy"] = (
-            capo_mailmanager.types.action_failure_policy.deserialize_cbor(
+            capo_mailmanager.types.action_failure_policy._deserialize_cbor(
                 data["ActionFailurePolicy"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_cbor(data: dict) -> SnsAction:
         import capo_mailmanager.types.sns_notification_encoding
 
         out["encoding"] = (
-            capo_mailmanager.types.sns_notification_encoding.deserialize_cbor(
+            capo_mailmanager.types.sns_notification_encoding._deserialize_cbor(
                 data["Encoding"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_cbor(data: dict) -> SnsAction:
         import capo_mailmanager.types.sns_notification_payload_type
 
         out["payload_type"] = (
-            capo_mailmanager.types.sns_notification_payload_type.deserialize_cbor(
+            capo_mailmanager.types.sns_notification_payload_type._deserialize_cbor(
                 data["PayloadType"]
             )
         )

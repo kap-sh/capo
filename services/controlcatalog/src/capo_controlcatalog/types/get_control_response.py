@@ -62,7 +62,7 @@ class GetControlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetControlResponse:
+def _deserialize_json(data: dict) -> GetControlResponse:
     out: GetControlResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> GetControlResponse:
     if data.get("Aliases") is not None:
         import capo_controlcatalog.types.control_aliases
 
-        out["aliases"] = capo_controlcatalog.types.control_aliases.deserialize_json(
+        out["aliases"] = capo_controlcatalog.types.control_aliases._deserialize_json(
             data["Aliases"]
         )
     if data.get("Name") is not None:
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> GetControlResponse:
     if data.get("Behavior") is not None:
         import capo_controlcatalog.types.control_behavior
 
-        out["behavior"] = capo_controlcatalog.types.control_behavior.deserialize_json(
+        out["behavior"] = capo_controlcatalog.types.control_behavior._deserialize_json(
             data["Behavior"]
         )
     else:
@@ -97,14 +97,14 @@ def deserialize_json(data: dict) -> GetControlResponse:
     if data.get("Severity") is not None:
         import capo_controlcatalog.types.control_severity
 
-        out["severity"] = capo_controlcatalog.types.control_severity.deserialize_json(
+        out["severity"] = capo_controlcatalog.types.control_severity._deserialize_json(
             data["Severity"]
         )
     if data.get("RegionConfiguration") is not None:
         import capo_controlcatalog.types.region_configuration
 
         out["region_configuration"] = (
-            capo_controlcatalog.types.region_configuration.deserialize_json(
+            capo_controlcatalog.types.region_configuration._deserialize_json(
                 data["RegionConfiguration"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> GetControlResponse:
         import capo_controlcatalog.types.implementation_details
 
         out["implementation"] = (
-            capo_controlcatalog.types.implementation_details.deserialize_json(
+            capo_controlcatalog.types.implementation_details._deserialize_json(
                 data["Implementation"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> GetControlResponse:
         import capo_controlcatalog.types.parameter_requirement_summary
 
         out["parameter_requirement_summary"] = (
-            capo_controlcatalog.types.parameter_requirement_summary.deserialize_json(
+            capo_controlcatalog.types.parameter_requirement_summary._deserialize_json(
                 data["ParameterRequirementSummary"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> GetControlResponse:
         import capo_controlcatalog.types.control_parameters
 
         out["parameters"] = (
-            capo_controlcatalog.types.control_parameters.deserialize_json(
+            capo_controlcatalog.types.control_parameters._deserialize_json(
                 data["Parameters"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> GetControlResponse:
         import capo_controlcatalog.types._prelude.timestamp
 
         out["create_time"] = (
-            capo_controlcatalog.types._prelude.timestamp.deserialize_json(
+            capo_controlcatalog.types._prelude.timestamp._deserialize_json(
                 data["CreateTime"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_json(data: dict) -> GetControlResponse:
         import capo_controlcatalog.types.governed_resources
 
         out["governed_resources"] = (
-            capo_controlcatalog.types.governed_resources.deserialize_json(
+            capo_controlcatalog.types.governed_resources._deserialize_json(
                 data["GovernedResources"]
             )
         )
@@ -154,7 +154,7 @@ def deserialize_json(data: dict) -> GetControlResponse:
         import capo_controlcatalog.types.governed_providers
 
         out["governed_providers"] = (
-            capo_controlcatalog.types.governed_providers.deserialize_json(
+            capo_controlcatalog.types.governed_providers._deserialize_json(
                 data["GovernedProviders"]
             )
         )

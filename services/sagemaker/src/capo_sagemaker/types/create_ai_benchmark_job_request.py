@@ -42,7 +42,7 @@ class CreateAIBenchmarkJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAIBenchmarkJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateAIBenchmarkJobRequest) -> dict:
     out: dict = {}
     if "ai_benchmark_job_name" in value:
         out["AIBenchmarkJobName"] = value["ai_benchmark_job_name"]
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: CreateAIBenchmarkJobRequest) -> dict:
         import capo_sagemaker.types.ai_benchmark_target
 
         out["BenchmarkTarget"] = (
-            capo_sagemaker.types.ai_benchmark_target.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_benchmark_target._serialize_aws_json_1_1(
                 value["benchmark_target"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: CreateAIBenchmarkJobRequest) -> dict:
         import capo_sagemaker.types.ai_benchmark_output_config
 
         out["OutputConfig"] = (
-            capo_sagemaker.types.ai_benchmark_output_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_benchmark_output_config._serialize_aws_json_1_1(
                 value["output_config"]
             )
         )
@@ -70,14 +70,14 @@ def serialize_aws_json_1_1(value: CreateAIBenchmarkJobRequest) -> dict:
         import capo_sagemaker.types.ai_benchmark_network_config
 
         out["NetworkConfig"] = (
-            capo_sagemaker.types.ai_benchmark_network_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_benchmark_network_config._serialize_aws_json_1_1(
                 value["network_config"]
             )
         )
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

@@ -13,19 +13,19 @@ AuditNotificationTargetConfigurations: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: AuditNotificationTargetConfigurations) -> dict:
+def _serialize_json(input_to_serialize: AuditNotificationTargetConfigurations) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_iot.types.audit_notification_target
         import capo_iot.types.audit_notification_type
 
-        out[capo_iot.types.audit_notification_type.serialize_json(key)] = (
-            capo_iot.types.audit_notification_target.serialize_json(value)
+        out[capo_iot.types.audit_notification_type._serialize_json(key)] = (
+            capo_iot.types.audit_notification_target._serialize_json(value)
         )
     return out
 
 
-def deserialize_json(data: dict) -> AuditNotificationTargetConfigurations:
+def _deserialize_json(data: dict) -> AuditNotificationTargetConfigurations:
     out: AuditNotificationTargetConfigurations = {}
     for key, value in data.items():
         import capo_iot.types.audit_notification_type
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> AuditNotificationTargetConfigurations:
             continue
         import capo_iot.types.audit_notification_target
 
-        out[capo_iot.types.audit_notification_type.deserialize_json(key)] = (
-            capo_iot.types.audit_notification_target.deserialize_json(value)
+        out[capo_iot.types.audit_notification_type._deserialize_json(key)] = (
+            capo_iot.types.audit_notification_target._deserialize_json(value)
         )
     return out

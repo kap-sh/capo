@@ -43,7 +43,7 @@ HarnessHook: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessHook) -> dict:
+def _serialize_json(value: HarnessHook) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"HarnessHook: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -52,7 +52,7 @@ def serialize_json(value: HarnessHook) -> dict:
         import capo_bedrock_agentcore_control.types.harness_before_invocation_hook
 
         return {
-            "beforeInvocation": capo_bedrock_agentcore_control.types.harness_before_invocation_hook.serialize_json(
+            "beforeInvocation": capo_bedrock_agentcore_control.types.harness_before_invocation_hook._serialize_json(
                 value["beforeInvocation"]
             )
         }
@@ -60,7 +60,7 @@ def serialize_json(value: HarnessHook) -> dict:
         import capo_bedrock_agentcore_control.types.harness_after_invocation_hook
 
         return {
-            "afterInvocation": capo_bedrock_agentcore_control.types.harness_after_invocation_hook.serialize_json(
+            "afterInvocation": capo_bedrock_agentcore_control.types.harness_after_invocation_hook._serialize_json(
                 value["afterInvocation"]
             )
         }
@@ -68,7 +68,7 @@ def serialize_json(value: HarnessHook) -> dict:
         import capo_bedrock_agentcore_control.types.harness_before_tool_call_hook
 
         return {
-            "beforeToolCall": capo_bedrock_agentcore_control.types.harness_before_tool_call_hook.serialize_json(
+            "beforeToolCall": capo_bedrock_agentcore_control.types.harness_before_tool_call_hook._serialize_json(
                 value["beforeToolCall"]
             )
         }
@@ -76,7 +76,7 @@ def serialize_json(value: HarnessHook) -> dict:
         import capo_bedrock_agentcore_control.types.harness_after_tool_call_hook
 
         return {
-            "afterToolCall": capo_bedrock_agentcore_control.types.harness_after_tool_call_hook.serialize_json(
+            "afterToolCall": capo_bedrock_agentcore_control.types.harness_after_tool_call_hook._serialize_json(
                 value["afterToolCall"]
             )
         }
@@ -84,12 +84,12 @@ def serialize_json(value: HarnessHook) -> dict:
         raise SerializationError("HarnessHook: no variant present")
 
 
-def deserialize_json(data: dict) -> HarnessHook:
+def _deserialize_json(data: dict) -> HarnessHook:
     if data.get("beforeInvocation") is not None:
         import capo_bedrock_agentcore_control.types.harness_before_invocation_hook
 
         return {
-            "beforeInvocation": capo_bedrock_agentcore_control.types.harness_before_invocation_hook.deserialize_json(
+            "beforeInvocation": capo_bedrock_agentcore_control.types.harness_before_invocation_hook._deserialize_json(
                 data["beforeInvocation"]
             )
         }
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> HarnessHook:
         import capo_bedrock_agentcore_control.types.harness_after_invocation_hook
 
         return {
-            "afterInvocation": capo_bedrock_agentcore_control.types.harness_after_invocation_hook.deserialize_json(
+            "afterInvocation": capo_bedrock_agentcore_control.types.harness_after_invocation_hook._deserialize_json(
                 data["afterInvocation"]
             )
         }
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> HarnessHook:
         import capo_bedrock_agentcore_control.types.harness_before_tool_call_hook
 
         return {
-            "beforeToolCall": capo_bedrock_agentcore_control.types.harness_before_tool_call_hook.deserialize_json(
+            "beforeToolCall": capo_bedrock_agentcore_control.types.harness_before_tool_call_hook._deserialize_json(
                 data["beforeToolCall"]
             )
         }
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> HarnessHook:
         import capo_bedrock_agentcore_control.types.harness_after_tool_call_hook
 
         return {
-            "afterToolCall": capo_bedrock_agentcore_control.types.harness_after_tool_call_hook.deserialize_json(
+            "afterToolCall": capo_bedrock_agentcore_control.types.harness_after_tool_call_hook._deserialize_json(
                 data["afterToolCall"]
             )
         }

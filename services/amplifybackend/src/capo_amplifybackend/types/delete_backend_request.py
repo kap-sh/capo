@@ -16,6 +16,6 @@ class DeleteBackendRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteBackendRequest) -> dict:
+def _serialize_json(value: DeleteBackendRequest) -> dict:
     out: dict = {}
     return out

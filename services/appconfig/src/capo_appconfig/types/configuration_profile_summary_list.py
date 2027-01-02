@@ -11,7 +11,7 @@ ConfigurationProfileSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConfigurationProfileSummaryList:
+def _deserialize_json(data: list) -> ConfigurationProfileSummaryList:
     import capo_appconfig.types.configuration_profile_summary
 
     out: ConfigurationProfileSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ConfigurationProfileSummaryList:
         if item is None:
             continue
         out.append(
-            capo_appconfig.types.configuration_profile_summary.deserialize_json(item)
+            capo_appconfig.types.configuration_profile_summary._deserialize_json(item)
         )
     return out

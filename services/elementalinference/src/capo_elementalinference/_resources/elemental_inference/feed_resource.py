@@ -110,7 +110,7 @@ class FeedResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateFeed")
         )
         input_: capo_elementalinference.types.create_feed_request.CreateFeedRequest = {
@@ -163,7 +163,7 @@ class FeedResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetFeed")
         )
         input_: capo_elementalinference.types.get_feed_request.GetFeedRequest = {
@@ -222,7 +222,7 @@ class FeedResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateFeed")
         )
         input_: capo_elementalinference.types.update_feed_request.UpdateFeedRequest = {
@@ -276,7 +276,7 @@ class FeedResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteFeed")
         )
         input_: capo_elementalinference.types.delete_feed_request.DeleteFeedRequest = {
@@ -327,7 +327,7 @@ class FeedResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListFeeds")
         )
         input_: capo_elementalinference.types.list_feeds_request.ListFeedsRequest = {}
@@ -388,7 +388,7 @@ class FeedResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateFeed")
         )
         input_: capo_elementalinference.types.associate_feed_request.AssociateFeedRequest = {
@@ -451,7 +451,7 @@ class FeedResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateScheduleAction")
         )
         input_: capo_elementalinference.types.create_schedule_action_request.CreateScheduleActionRequest = {
@@ -502,7 +502,7 @@ class FeedResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteFeedPolicy")
         )
         input_: capo_elementalinference.types.delete_feed_policy_request.DeleteFeedPolicyRequest = {
@@ -554,7 +554,7 @@ class FeedResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteScheduleAction")
         )
         input_: capo_elementalinference.types.delete_schedule_action_request.DeleteScheduleActionRequest = {
@@ -611,7 +611,7 @@ class FeedResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateFeed")
         )
         input_: capo_elementalinference.types.disassociate_feed_request.DisassociateFeedRequest = {
@@ -665,7 +665,7 @@ class FeedResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetFeedPolicy")
         )
         input_: capo_elementalinference.types.get_feed_policy_request.GetFeedPolicyRequest = {
@@ -718,7 +718,7 @@ class FeedResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListScheduleActions")
         )
         input_: capo_elementalinference.types.list_schedule_actions_request.ListScheduleActionsRequest = {
@@ -774,7 +774,7 @@ class FeedResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutFeedPolicy")
         )
         input_: capo_elementalinference.types.put_feed_policy_request.PutFeedPolicyRequest = {
@@ -839,7 +839,7 @@ class AsyncFeedResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateFeed")
         )
         input_: capo_elementalinference.types.create_feed_request.CreateFeedRequest = {
@@ -893,7 +893,7 @@ class AsyncFeedResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetFeed")
         )
         input_: capo_elementalinference.types.get_feed_request.GetFeedRequest = {
@@ -953,7 +953,7 @@ class AsyncFeedResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateFeed")
         )
         input_: capo_elementalinference.types.update_feed_request.UpdateFeedRequest = {
@@ -1008,7 +1008,7 @@ class AsyncFeedResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteFeed")
         )
         input_: capo_elementalinference.types.delete_feed_request.DeleteFeedRequest = {
@@ -1060,7 +1060,7 @@ class AsyncFeedResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListFeeds")
         )
         input_: capo_elementalinference.types.list_feeds_request.ListFeedsRequest = {}
@@ -1122,7 +1122,7 @@ class AsyncFeedResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateFeed")
         )
         input_: capo_elementalinference.types.associate_feed_request.AssociateFeedRequest = {
@@ -1186,7 +1186,7 @@ class AsyncFeedResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateScheduleAction")
         )
         input_: capo_elementalinference.types.create_schedule_action_request.CreateScheduleActionRequest = {
@@ -1238,7 +1238,7 @@ class AsyncFeedResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteFeedPolicy")
         )
         input_: capo_elementalinference.types.delete_feed_policy_request.DeleteFeedPolicyRequest = {
@@ -1291,7 +1291,7 @@ class AsyncFeedResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteScheduleAction")
         )
         input_: capo_elementalinference.types.delete_schedule_action_request.DeleteScheduleActionRequest = {
@@ -1349,7 +1349,7 @@ class AsyncFeedResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateFeed")
         )
         input_: capo_elementalinference.types.disassociate_feed_request.DisassociateFeedRequest = {
@@ -1404,7 +1404,7 @@ class AsyncFeedResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetFeedPolicy")
         )
         input_: capo_elementalinference.types.get_feed_policy_request.GetFeedPolicyRequest = {
@@ -1458,7 +1458,7 @@ class AsyncFeedResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListScheduleActions")
         )
         input_: capo_elementalinference.types.list_schedule_actions_request.ListScheduleActionsRequest = {
@@ -1515,7 +1515,7 @@ class AsyncFeedResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutFeedPolicy")
         )
         input_: capo_elementalinference.types.put_feed_policy_request.PutFeedPolicyRequest = {

@@ -22,7 +22,7 @@ class DeleteProxyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteProxyResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteProxyResponse:
     out: DeleteProxyResponse = {}  # type: ignore[typeddict-item]
     if data.get("NatGatewayId") is not None:
         out["nat_gateway_id"] = data["NatGatewayId"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteProxyResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteProxyResponse:
+def _deserialize_cbor(data: dict) -> DeleteProxyResponse:
     out: DeleteProxyResponse = {}  # type: ignore[typeddict-item]
     if data.get("NatGatewayId") is not None:
         out["nat_gateway_id"] = data["NatGatewayId"]

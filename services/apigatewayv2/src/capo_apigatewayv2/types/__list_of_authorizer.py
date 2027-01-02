@@ -9,12 +9,12 @@ __listOfAuthorizer: TypeAlias = list["capo_apigatewayv2.types.authorizer.Authori
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfAuthorizer:
+def _deserialize_json(data: list) -> __listOfAuthorizer:
     import capo_apigatewayv2.types.authorizer
 
     out: __listOfAuthorizer = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_apigatewayv2.types.authorizer.deserialize_json(item))
+        out.append(capo_apigatewayv2.types.authorizer._deserialize_json(item))
     return out

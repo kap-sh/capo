@@ -37,27 +37,27 @@ class DataSourceSyncJob(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DataSourceSyncJob:
+def _deserialize_aws_json_1_1(data: dict) -> DataSourceSyncJob:
     out: DataSourceSyncJob = {}  # type: ignore[typeddict-item]
     if data.get("ExecutionId") is not None:
         out["execution_id"] = data["ExecutionId"]
     if data.get("StartTime") is not None:
         import capo_kendra.types.timestamp
 
-        out["start_time"] = capo_kendra.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_kendra.types.timestamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_kendra.types.timestamp
 
-        out["end_time"] = capo_kendra.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_kendra.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("Status") is not None:
         import capo_kendra.types.data_source_sync_job_status
 
         out["status"] = (
-            capo_kendra.types.data_source_sync_job_status.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_sync_job_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataSourceSyncJob:
     if data.get("ErrorCode") is not None:
         import capo_kendra.types.error_code
 
-        out["error_code"] = capo_kendra.types.error_code.deserialize_aws_json_1_1(
+        out["error_code"] = capo_kendra.types.error_code._deserialize_aws_json_1_1(
             data["ErrorCode"]
         )
     if data.get("DataSourceErrorCode") is not None:
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataSourceSyncJob:
         import capo_kendra.types.data_source_sync_job_metrics
 
         out["metrics"] = (
-            capo_kendra.types.data_source_sync_job_metrics.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_sync_job_metrics._deserialize_aws_json_1_1(
                 data["Metrics"]
             )
         )

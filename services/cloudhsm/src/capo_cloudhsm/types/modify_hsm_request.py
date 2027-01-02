@@ -28,7 +28,7 @@ class ModifyHsmRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyHsmRequest) -> dict:
+def _serialize_aws_json_1_1(value: ModifyHsmRequest) -> dict:
     out: dict = {}
     out["HsmArn"] = value["hsm_arn"]
     if "subnet_id" in value:

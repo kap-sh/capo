@@ -11,7 +11,7 @@ UpdateTargetsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> UpdateTargetsList:
+def _deserialize_aws_json_1_1(data: list) -> UpdateTargetsList:
     import capo_redshift_serverless.types.update_target
 
     out: UpdateTargetsList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> UpdateTargetsList:
         if item is None:
             continue
         out.append(
-            capo_redshift_serverless.types.update_target.deserialize_aws_json_1_1(item)
+            capo_redshift_serverless.types.update_target._deserialize_aws_json_1_1(item)
         )
     return out

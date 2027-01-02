@@ -49,7 +49,7 @@ class UpdateComponentTypeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateComponentTypeRequest) -> dict:
+def _serialize_json(value: UpdateComponentTypeRequest) -> dict:
     out: dict = {}
     if "is_singleton" in value:
         out["isSingleton"] = value["is_singleton"]
@@ -59,27 +59,27 @@ def serialize_json(value: UpdateComponentTypeRequest) -> dict:
         import capo_iottwinmaker.types.property_definitions_request
 
         out["propertyDefinitions"] = (
-            capo_iottwinmaker.types.property_definitions_request.serialize_json(
+            capo_iottwinmaker.types.property_definitions_request._serialize_json(
                 value["property_definitions"]
             )
         )
     if "extends_from" in value:
         import capo_iottwinmaker.types.extends_from
 
-        out["extendsFrom"] = capo_iottwinmaker.types.extends_from.serialize_json(
+        out["extendsFrom"] = capo_iottwinmaker.types.extends_from._serialize_json(
             value["extends_from"]
         )
     if "functions" in value:
         import capo_iottwinmaker.types.functions_request
 
-        out["functions"] = capo_iottwinmaker.types.functions_request.serialize_json(
+        out["functions"] = capo_iottwinmaker.types.functions_request._serialize_json(
             value["functions"]
         )
     if "property_groups" in value:
         import capo_iottwinmaker.types.property_groups_request
 
         out["propertyGroups"] = (
-            capo_iottwinmaker.types.property_groups_request.serialize_json(
+            capo_iottwinmaker.types.property_groups_request._serialize_json(
                 value["property_groups"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_json(value: UpdateComponentTypeRequest) -> dict:
         import capo_iottwinmaker.types.composite_component_types_request
 
         out["compositeComponentTypes"] = (
-            capo_iottwinmaker.types.composite_component_types_request.serialize_json(
+            capo_iottwinmaker.types.composite_component_types_request._serialize_json(
                 value["composite_component_types"]
             )
         )

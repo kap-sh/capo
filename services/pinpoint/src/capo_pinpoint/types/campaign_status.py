@@ -14,5 +14,5 @@ CampaignStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> CampaignStatus:
+def _deserialize_json(data: str) -> CampaignStatus:
     return cast(CampaignStatus, data)

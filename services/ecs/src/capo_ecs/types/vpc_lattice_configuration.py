@@ -23,7 +23,7 @@ class VpcLatticeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VpcLatticeConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: VpcLatticeConfiguration) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     out["targetGroupArn"] = value["target_group_arn"]
@@ -32,14 +32,14 @@ def serialize_aws_json_1_1(value: VpcLatticeConfiguration) -> dict:
         import capo_ecs.types.vpc_lattice_advanced_configuration
 
         out["advancedConfiguration"] = (
-            capo_ecs.types.vpc_lattice_advanced_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.vpc_lattice_advanced_configuration._serialize_aws_json_1_1(
                 value["advanced_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> VpcLatticeConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> VpcLatticeConfiguration:
     out: VpcLatticeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> VpcLatticeConfiguration:
         import capo_ecs.types.vpc_lattice_advanced_configuration
 
         out["advanced_configuration"] = (
-            capo_ecs.types.vpc_lattice_advanced_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.vpc_lattice_advanced_configuration._deserialize_aws_json_1_1(
                 data["advancedConfiguration"]
             )
         )

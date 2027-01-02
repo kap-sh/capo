@@ -17,6 +17,6 @@ class ListOrganizationServiceAccessStatusRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOrganizationServiceAccessStatusRequest) -> dict:
+def _serialize_json(value: ListOrganizationServiceAccessStatusRequest) -> dict:
     out: dict = {}
     return out

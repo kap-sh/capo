@@ -26,7 +26,7 @@ class TimeoutSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TimeoutSettings) -> dict:
+def _serialize_aws_json_1_1(value: TimeoutSettings) -> dict:
     out: dict = {}
     if "disconnect_timeout_in_seconds" in value:
         out["DisconnectTimeoutInSeconds"] = value["disconnect_timeout_in_seconds"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: TimeoutSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TimeoutSettings:
+def _deserialize_aws_json_1_1(data: dict) -> TimeoutSettings:
     out: TimeoutSettings = {}  # type: ignore[typeddict-item]
     if data.get("DisconnectTimeoutInSeconds") is not None:
         out["disconnect_timeout_in_seconds"] = data["DisconnectTimeoutInSeconds"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> TimeoutSettings:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TimeoutSettings) -> dict:
+def _serialize_cbor(value: TimeoutSettings) -> dict:
     out: dict = {}
     if "disconnect_timeout_in_seconds" in value:
         out["DisconnectTimeoutInSeconds"] = value["disconnect_timeout_in_seconds"]
@@ -66,7 +66,7 @@ def serialize_cbor(value: TimeoutSettings) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> TimeoutSettings:
+def _deserialize_cbor(data: dict) -> TimeoutSettings:
     out: TimeoutSettings = {}  # type: ignore[typeddict-item]
     if data.get("DisconnectTimeoutInSeconds") is not None:
         out["disconnect_timeout_in_seconds"] = data["DisconnectTimeoutInSeconds"]

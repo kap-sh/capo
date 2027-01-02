@@ -23,7 +23,7 @@ class RequestMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RequestMetadata) -> dict:
+def _serialize_json(value: RequestMetadata) -> dict:
     out: dict = {}
     if "request_id" in value:
         out["RequestId"] = value["request_id"]
@@ -32,19 +32,19 @@ def serialize_json(value: RequestMetadata) -> dict:
     if "event_info" in value:
         import capo_codeguru_reviewer.types.event_info
 
-        out["EventInfo"] = capo_codeguru_reviewer.types.event_info.serialize_json(
+        out["EventInfo"] = capo_codeguru_reviewer.types.event_info._serialize_json(
             value["event_info"]
         )
     if "vendor_name" in value:
         import capo_codeguru_reviewer.types.vendor_name
 
-        out["VendorName"] = capo_codeguru_reviewer.types.vendor_name.serialize_json(
+        out["VendorName"] = capo_codeguru_reviewer.types.vendor_name._serialize_json(
             value["vendor_name"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> RequestMetadata:
+def _deserialize_json(data: dict) -> RequestMetadata:
     out: RequestMetadata = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:
         out["request_id"] = data["RequestId"]
@@ -53,13 +53,13 @@ def deserialize_json(data: dict) -> RequestMetadata:
     if data.get("EventInfo") is not None:
         import capo_codeguru_reviewer.types.event_info
 
-        out["event_info"] = capo_codeguru_reviewer.types.event_info.deserialize_json(
+        out["event_info"] = capo_codeguru_reviewer.types.event_info._deserialize_json(
             data["EventInfo"]
         )
     if data.get("VendorName") is not None:
         import capo_codeguru_reviewer.types.vendor_name
 
-        out["vendor_name"] = capo_codeguru_reviewer.types.vendor_name.deserialize_json(
+        out["vendor_name"] = capo_codeguru_reviewer.types.vendor_name._deserialize_json(
             data["VendorName"]
         )
     return out

@@ -21,7 +21,7 @@ DisassociateTrunkInterfaceResult = TypedDict(
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DisassociateTrunkInterfaceResult:
+def _deserialize_ec2_query(el: Element) -> DisassociateTrunkInterfaceResult:
     out: DisassociateTrunkInterfaceResult = {}  # type: ignore[typeddict-item]
     child_return = el.find("return")
     if child_return is not None:

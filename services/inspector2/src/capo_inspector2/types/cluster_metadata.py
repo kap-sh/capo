@@ -32,12 +32,12 @@ ClusterMetadata: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ClusterMetadata:
+def _deserialize_json(data: dict) -> ClusterMetadata:
     if data.get("awsEcsMetadataDetails") is not None:
         import capo_inspector2.types.aws_ecs_metadata_details
 
         return {
-            "awsEcsMetadataDetails": capo_inspector2.types.aws_ecs_metadata_details.deserialize_json(
+            "awsEcsMetadataDetails": capo_inspector2.types.aws_ecs_metadata_details._deserialize_json(
                 data["awsEcsMetadataDetails"]
             )
         }
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> ClusterMetadata:
         import capo_inspector2.types.aws_eks_metadata_details
 
         return {
-            "awsEksMetadataDetails": capo_inspector2.types.aws_eks_metadata_details.deserialize_json(
+            "awsEksMetadataDetails": capo_inspector2.types.aws_eks_metadata_details._deserialize_json(
                 data["awsEksMetadataDetails"]
             )
         }

@@ -26,7 +26,7 @@ class CreateExportImageTaskRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateExportImageTaskRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateExportImageTaskRequest) -> dict:
     out: dict = {}
     if "image_name" in value:
         out["ImageName"] = value["image_name"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: CreateExportImageTaskRequest) -> dict:
     if "tag_specifications" in value:
         import capo_appstream.types.tags
 
-        out["TagSpecifications"] = capo_appstream.types.tags.serialize_aws_json_1_1(
+        out["TagSpecifications"] = capo_appstream.types.tags._serialize_aws_json_1_1(
             value["tag_specifications"]
         )
     if "ami_description" in value:
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: CreateExportImageTaskRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateExportImageTaskRequest) -> dict:
+def _serialize_cbor(value: CreateExportImageTaskRequest) -> dict:
     out: dict = {}
     if "image_name" in value:
         out["ImageName"] = value["image_name"]
@@ -57,7 +57,7 @@ def serialize_cbor(value: CreateExportImageTaskRequest) -> dict:
     if "tag_specifications" in value:
         import capo_appstream.types.tags
 
-        out["TagSpecifications"] = capo_appstream.types.tags.serialize_cbor(
+        out["TagSpecifications"] = capo_appstream.types.tags._serialize_cbor(
             value["tag_specifications"]
         )
     if "ami_description" in value:

@@ -11,12 +11,12 @@ GuardrailPolicyResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GuardrailPolicyResultList:
+def _deserialize_json(data: list) -> GuardrailPolicyResultList:
     import capo_qconnect.types.guardrail_policy_result
 
     out: GuardrailPolicyResultList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qconnect.types.guardrail_policy_result.deserialize_json(item))
+        out.append(capo_qconnect.types.guardrail_policy_result._deserialize_json(item))
     return out

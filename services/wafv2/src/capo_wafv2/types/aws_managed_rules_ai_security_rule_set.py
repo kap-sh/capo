@@ -16,25 +16,25 @@ class AWSManagedRulesAISecurityRuleSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AWSManagedRulesAISecurityRuleSet) -> dict:
+def _serialize_aws_json_1_1(value: AWSManagedRulesAISecurityRuleSet) -> dict:
     out: dict = {}
     import capo_wafv2.types.bedrock_guardrails
 
     out["BedrockGuardrails"] = (
-        capo_wafv2.types.bedrock_guardrails.serialize_aws_json_1_1(
+        capo_wafv2.types.bedrock_guardrails._serialize_aws_json_1_1(
             value["bedrock_guardrails"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AWSManagedRulesAISecurityRuleSet:
+def _deserialize_aws_json_1_1(data: dict) -> AWSManagedRulesAISecurityRuleSet:
     out: AWSManagedRulesAISecurityRuleSet = {}  # type: ignore[typeddict-item]
     if data.get("BedrockGuardrails") is not None:
         import capo_wafv2.types.bedrock_guardrails
 
         out["bedrock_guardrails"] = (
-            capo_wafv2.types.bedrock_guardrails.deserialize_aws_json_1_1(
+            capo_wafv2.types.bedrock_guardrails._deserialize_aws_json_1_1(
                 data["BedrockGuardrails"]
             )
         )

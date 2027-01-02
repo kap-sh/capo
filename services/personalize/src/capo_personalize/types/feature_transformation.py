@@ -30,7 +30,7 @@ class FeatureTransformation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FeatureTransformation:
+def _deserialize_aws_json_1_1(data: dict) -> FeatureTransformation:
     out: FeatureTransformation = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> FeatureTransformation:
         import capo_personalize.types.featurization_parameters
 
         out["default_parameters"] = (
-            capo_personalize.types.featurization_parameters.deserialize_aws_json_1_1(
+            capo_personalize.types.featurization_parameters._deserialize_aws_json_1_1(
                 data["defaultParameters"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> FeatureTransformation:
         import capo_personalize.types.date
 
         out["creation_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["creationDateTime"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> FeatureTransformation:
         import capo_personalize.types.date
 
         out["last_updated_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["lastUpdatedDateTime"]
             )
         )

@@ -19,13 +19,13 @@ class ListDedicatedIpPoolsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDedicatedIpPoolsResponse:
+def _deserialize_json(data: dict) -> ListDedicatedIpPoolsResponse:
     out: ListDedicatedIpPoolsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DedicatedIpPools") is not None:
         import capo_sesv2.types.list_of_dedicated_ip_pools
 
         out["dedicated_ip_pools"] = (
-            capo_sesv2.types.list_of_dedicated_ip_pools.deserialize_json(
+            capo_sesv2.types.list_of_dedicated_ip_pools._deserialize_json(
                 data["DedicatedIpPools"]
             )
         )

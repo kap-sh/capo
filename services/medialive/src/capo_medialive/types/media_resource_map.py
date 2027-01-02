@@ -13,12 +13,12 @@ MediaResourceMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MediaResourceMap:
+def _deserialize_json(data: dict) -> MediaResourceMap:
     out: MediaResourceMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_medialive.types.media_resource
 
-        out[key] = capo_medialive.types.media_resource.deserialize_json(value)
+        out[key] = capo_medialive.types.media_resource._deserialize_json(value)
     return out

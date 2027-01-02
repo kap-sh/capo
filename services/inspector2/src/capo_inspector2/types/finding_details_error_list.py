@@ -11,12 +11,12 @@ FindingDetailsErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FindingDetailsErrorList:
+def _deserialize_json(data: list) -> FindingDetailsErrorList:
     import capo_inspector2.types.finding_details_error
 
     out: FindingDetailsErrorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_inspector2.types.finding_details_error.deserialize_json(item))
+        out.append(capo_inspector2.types.finding_details_error._deserialize_json(item))
     return out

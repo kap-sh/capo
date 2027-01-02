@@ -39,7 +39,7 @@ class LambdaFunctionRecipeSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaFunctionRecipeSource) -> dict:
+def _serialize_json(value: LambdaFunctionRecipeSource) -> dict:
     out: dict = {}
     out["lambdaArn"] = value["lambda_arn"]
     if "component_name" in value:
@@ -50,7 +50,7 @@ def serialize_json(value: LambdaFunctionRecipeSource) -> dict:
         import capo_greengrassv2.types.component_platform_list
 
         out["componentPlatforms"] = (
-            capo_greengrassv2.types.component_platform_list.serialize_json(
+            capo_greengrassv2.types.component_platform_list._serialize_json(
                 value["component_platforms"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: LambdaFunctionRecipeSource) -> dict:
         import capo_greengrassv2.types.component_dependency_map
 
         out["componentDependencies"] = (
-            capo_greengrassv2.types.component_dependency_map.serialize_json(
+            capo_greengrassv2.types.component_dependency_map._serialize_json(
                 value["component_dependencies"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_json(value: LambdaFunctionRecipeSource) -> dict:
         import capo_greengrassv2.types.lambda_execution_parameters
 
         out["componentLambdaParameters"] = (
-            capo_greengrassv2.types.lambda_execution_parameters.serialize_json(
+            capo_greengrassv2.types.lambda_execution_parameters._serialize_json(
                 value["component_lambda_parameters"]
             )
         )

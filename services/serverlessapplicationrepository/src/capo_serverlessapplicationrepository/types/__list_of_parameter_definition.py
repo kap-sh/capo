@@ -11,7 +11,7 @@ __listOfParameterDefinition: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfParameterDefinition:
+def _deserialize_json(data: list) -> __listOfParameterDefinition:
     import capo_serverlessapplicationrepository.types.parameter_definition
 
     out: __listOfParameterDefinition = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> __listOfParameterDefinition:
         if item is None:
             continue
         out.append(
-            capo_serverlessapplicationrepository.types.parameter_definition.deserialize_json(
+            capo_serverlessapplicationrepository.types.parameter_definition._deserialize_json(
                 item
             )
         )

@@ -24,12 +24,12 @@ class LogicalTableSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogicalTableSource) -> dict:
+def _serialize_json(value: LogicalTableSource) -> dict:
     out: dict = {}
     if "join_instruction" in value:
         import capo_quicksight.types.join_instruction
 
-        out["JoinInstruction"] = capo_quicksight.types.join_instruction.serialize_json(
+        out["JoinInstruction"] = capo_quicksight.types.join_instruction._serialize_json(
             value["join_instruction"]
         )
     if "physical_table_id" in value:
@@ -39,13 +39,13 @@ def serialize_json(value: LogicalTableSource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LogicalTableSource:
+def _deserialize_json(data: dict) -> LogicalTableSource:
     out: LogicalTableSource = {}  # type: ignore[typeddict-item]
     if data.get("JoinInstruction") is not None:
         import capo_quicksight.types.join_instruction
 
         out["join_instruction"] = (
-            capo_quicksight.types.join_instruction.deserialize_json(
+            capo_quicksight.types.join_instruction._deserialize_json(
                 data["JoinInstruction"]
             )
         )

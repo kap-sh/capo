@@ -39,26 +39,28 @@ class EntityRecognizerInputDataConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntityRecognizerInputDataConfig) -> dict:
+def _serialize_aws_json_1_1(value: EntityRecognizerInputDataConfig) -> dict:
     out: dict = {}
     if "data_format" in value:
         import capo_comprehend.types.entity_recognizer_data_format
 
         out["DataFormat"] = (
-            capo_comprehend.types.entity_recognizer_data_format.serialize_aws_json_1_1(
+            capo_comprehend.types.entity_recognizer_data_format._serialize_aws_json_1_1(
                 value["data_format"]
             )
         )
     import capo_comprehend.types.entity_types_list
 
-    out["EntityTypes"] = capo_comprehend.types.entity_types_list.serialize_aws_json_1_1(
-        value["entity_types"]
+    out["EntityTypes"] = (
+        capo_comprehend.types.entity_types_list._serialize_aws_json_1_1(
+            value["entity_types"]
+        )
     )
     if "documents" in value:
         import capo_comprehend.types.entity_recognizer_documents
 
         out["Documents"] = (
-            capo_comprehend.types.entity_recognizer_documents.serialize_aws_json_1_1(
+            capo_comprehend.types.entity_recognizer_documents._serialize_aws_json_1_1(
                 value["documents"]
             )
         )
@@ -66,7 +68,7 @@ def serialize_aws_json_1_1(value: EntityRecognizerInputDataConfig) -> dict:
         import capo_comprehend.types.entity_recognizer_annotations
 
         out["Annotations"] = (
-            capo_comprehend.types.entity_recognizer_annotations.serialize_aws_json_1_1(
+            capo_comprehend.types.entity_recognizer_annotations._serialize_aws_json_1_1(
                 value["annotations"]
             )
         )
@@ -74,7 +76,7 @@ def serialize_aws_json_1_1(value: EntityRecognizerInputDataConfig) -> dict:
         import capo_comprehend.types.entity_recognizer_entity_list
 
         out["EntityList"] = (
-            capo_comprehend.types.entity_recognizer_entity_list.serialize_aws_json_1_1(
+            capo_comprehend.types.entity_recognizer_entity_list._serialize_aws_json_1_1(
                 value["entity_list"]
             )
         )
@@ -82,20 +84,20 @@ def serialize_aws_json_1_1(value: EntityRecognizerInputDataConfig) -> dict:
         import capo_comprehend.types.entity_recognizer_augmented_manifests_list
 
         out["AugmentedManifests"] = (
-            capo_comprehend.types.entity_recognizer_augmented_manifests_list.serialize_aws_json_1_1(
+            capo_comprehend.types.entity_recognizer_augmented_manifests_list._serialize_aws_json_1_1(
                 value["augmented_manifests"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerInputDataConfig:
+def _deserialize_aws_json_1_1(data: dict) -> EntityRecognizerInputDataConfig:
     out: EntityRecognizerInputDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("DataFormat") is not None:
         import capo_comprehend.types.entity_recognizer_data_format
 
         out["data_format"] = (
-            capo_comprehend.types.entity_recognizer_data_format.deserialize_aws_json_1_1(
+            capo_comprehend.types.entity_recognizer_data_format._deserialize_aws_json_1_1(
                 data["DataFormat"]
             )
         )
@@ -103,7 +105,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerInputDataConfig:
         import capo_comprehend.types.entity_types_list
 
         out["entity_types"] = (
-            capo_comprehend.types.entity_types_list.deserialize_aws_json_1_1(
+            capo_comprehend.types.entity_types_list._deserialize_aws_json_1_1(
                 data["EntityTypes"]
             )
         )
@@ -113,7 +115,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerInputDataConfig:
         import capo_comprehend.types.entity_recognizer_documents
 
         out["documents"] = (
-            capo_comprehend.types.entity_recognizer_documents.deserialize_aws_json_1_1(
+            capo_comprehend.types.entity_recognizer_documents._deserialize_aws_json_1_1(
                 data["Documents"]
             )
         )
@@ -121,7 +123,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerInputDataConfig:
         import capo_comprehend.types.entity_recognizer_annotations
 
         out["annotations"] = (
-            capo_comprehend.types.entity_recognizer_annotations.deserialize_aws_json_1_1(
+            capo_comprehend.types.entity_recognizer_annotations._deserialize_aws_json_1_1(
                 data["Annotations"]
             )
         )
@@ -129,7 +131,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerInputDataConfig:
         import capo_comprehend.types.entity_recognizer_entity_list
 
         out["entity_list"] = (
-            capo_comprehend.types.entity_recognizer_entity_list.deserialize_aws_json_1_1(
+            capo_comprehend.types.entity_recognizer_entity_list._deserialize_aws_json_1_1(
                 data["EntityList"]
             )
         )
@@ -137,7 +139,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerInputDataConfig:
         import capo_comprehend.types.entity_recognizer_augmented_manifests_list
 
         out["augmented_manifests"] = (
-            capo_comprehend.types.entity_recognizer_augmented_manifests_list.deserialize_aws_json_1_1(
+            capo_comprehend.types.entity_recognizer_augmented_manifests_list._deserialize_aws_json_1_1(
                 data["AugmentedManifests"]
             )
         )
@@ -145,26 +147,26 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerInputDataConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EntityRecognizerInputDataConfig) -> dict:
+def _serialize_cbor(value: EntityRecognizerInputDataConfig) -> dict:
     out: dict = {}
     if "data_format" in value:
         import capo_comprehend.types.entity_recognizer_data_format
 
         out["DataFormat"] = (
-            capo_comprehend.types.entity_recognizer_data_format.serialize_cbor(
+            capo_comprehend.types.entity_recognizer_data_format._serialize_cbor(
                 value["data_format"]
             )
         )
     import capo_comprehend.types.entity_types_list
 
-    out["EntityTypes"] = capo_comprehend.types.entity_types_list.serialize_cbor(
+    out["EntityTypes"] = capo_comprehend.types.entity_types_list._serialize_cbor(
         value["entity_types"]
     )
     if "documents" in value:
         import capo_comprehend.types.entity_recognizer_documents
 
         out["Documents"] = (
-            capo_comprehend.types.entity_recognizer_documents.serialize_cbor(
+            capo_comprehend.types.entity_recognizer_documents._serialize_cbor(
                 value["documents"]
             )
         )
@@ -172,7 +174,7 @@ def serialize_cbor(value: EntityRecognizerInputDataConfig) -> dict:
         import capo_comprehend.types.entity_recognizer_annotations
 
         out["Annotations"] = (
-            capo_comprehend.types.entity_recognizer_annotations.serialize_cbor(
+            capo_comprehend.types.entity_recognizer_annotations._serialize_cbor(
                 value["annotations"]
             )
         )
@@ -180,7 +182,7 @@ def serialize_cbor(value: EntityRecognizerInputDataConfig) -> dict:
         import capo_comprehend.types.entity_recognizer_entity_list
 
         out["EntityList"] = (
-            capo_comprehend.types.entity_recognizer_entity_list.serialize_cbor(
+            capo_comprehend.types.entity_recognizer_entity_list._serialize_cbor(
                 value["entity_list"]
             )
         )
@@ -188,27 +190,27 @@ def serialize_cbor(value: EntityRecognizerInputDataConfig) -> dict:
         import capo_comprehend.types.entity_recognizer_augmented_manifests_list
 
         out["AugmentedManifests"] = (
-            capo_comprehend.types.entity_recognizer_augmented_manifests_list.serialize_cbor(
+            capo_comprehend.types.entity_recognizer_augmented_manifests_list._serialize_cbor(
                 value["augmented_manifests"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> EntityRecognizerInputDataConfig:
+def _deserialize_cbor(data: dict) -> EntityRecognizerInputDataConfig:
     out: EntityRecognizerInputDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("DataFormat") is not None:
         import capo_comprehend.types.entity_recognizer_data_format
 
         out["data_format"] = (
-            capo_comprehend.types.entity_recognizer_data_format.deserialize_cbor(
+            capo_comprehend.types.entity_recognizer_data_format._deserialize_cbor(
                 data["DataFormat"]
             )
         )
     if data.get("EntityTypes") is not None:
         import capo_comprehend.types.entity_types_list
 
-        out["entity_types"] = capo_comprehend.types.entity_types_list.deserialize_cbor(
+        out["entity_types"] = capo_comprehend.types.entity_types_list._deserialize_cbor(
             data["EntityTypes"]
         )
     else:
@@ -217,7 +219,7 @@ def deserialize_cbor(data: dict) -> EntityRecognizerInputDataConfig:
         import capo_comprehend.types.entity_recognizer_documents
 
         out["documents"] = (
-            capo_comprehend.types.entity_recognizer_documents.deserialize_cbor(
+            capo_comprehend.types.entity_recognizer_documents._deserialize_cbor(
                 data["Documents"]
             )
         )
@@ -225,7 +227,7 @@ def deserialize_cbor(data: dict) -> EntityRecognizerInputDataConfig:
         import capo_comprehend.types.entity_recognizer_annotations
 
         out["annotations"] = (
-            capo_comprehend.types.entity_recognizer_annotations.deserialize_cbor(
+            capo_comprehend.types.entity_recognizer_annotations._deserialize_cbor(
                 data["Annotations"]
             )
         )
@@ -233,7 +235,7 @@ def deserialize_cbor(data: dict) -> EntityRecognizerInputDataConfig:
         import capo_comprehend.types.entity_recognizer_entity_list
 
         out["entity_list"] = (
-            capo_comprehend.types.entity_recognizer_entity_list.deserialize_cbor(
+            capo_comprehend.types.entity_recognizer_entity_list._deserialize_cbor(
                 data["EntityList"]
             )
         )
@@ -241,7 +243,7 @@ def deserialize_cbor(data: dict) -> EntityRecognizerInputDataConfig:
         import capo_comprehend.types.entity_recognizer_augmented_manifests_list
 
         out["augmented_manifests"] = (
-            capo_comprehend.types.entity_recognizer_augmented_manifests_list.deserialize_cbor(
+            capo_comprehend.types.entity_recognizer_augmented_manifests_list._deserialize_cbor(
                 data["AugmentedManifests"]
             )
         )

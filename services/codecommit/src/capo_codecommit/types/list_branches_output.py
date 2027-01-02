@@ -17,13 +17,13 @@ class ListBranchesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListBranchesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListBranchesOutput:
     out: ListBranchesOutput = {}  # type: ignore[typeddict-item]
     if data.get("branches") is not None:
         import capo_codecommit.types.branch_name_list
 
         out["branches"] = (
-            capo_codecommit.types.branch_name_list.deserialize_aws_json_1_1(
+            capo_codecommit.types.branch_name_list._deserialize_aws_json_1_1(
                 data["branches"]
             )
         )

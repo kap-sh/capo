@@ -35,7 +35,7 @@ class ListAssessmentAnnotationsInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAssessmentAnnotationsInput) -> dict:
+def _serialize_cbor(value: ListAssessmentAnnotationsInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     out["project"] = value["project"]

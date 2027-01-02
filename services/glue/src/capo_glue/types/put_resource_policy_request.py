@@ -30,7 +30,7 @@ class PutResourcePolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutResourcePolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutResourcePolicyRequest) -> dict:
     out: dict = {}
     out["PolicyInJson"] = value["policy_in_json"]
     if "resource_arn" in value:
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: PutResourcePolicyRequest) -> dict:
         import capo_glue.types.exist_condition
 
         out["PolicyExistsCondition"] = (
-            capo_glue.types.exist_condition.serialize_aws_json_1_1(
+            capo_glue.types.exist_condition._serialize_aws_json_1_1(
                 value["policy_exists_condition"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: PutResourcePolicyRequest) -> dict:
         import capo_glue.types.enable_hybrid_values
 
         out["EnableHybrid"] = (
-            capo_glue.types.enable_hybrid_values.serialize_aws_json_1_1(
+            capo_glue.types.enable_hybrid_values._serialize_aws_json_1_1(
                 value["enable_hybrid"]
             )
         )

@@ -16,26 +16,26 @@ class ActionDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ActionDefinition) -> dict:
+def _serialize_aws_json_1_0(value: ActionDefinition) -> dict:
     out: dict = {}
     if "publish_metric_action" in value:
         import capo_network_firewall.types.publish_metric_action
 
         out["PublishMetricAction"] = (
-            capo_network_firewall.types.publish_metric_action.serialize_aws_json_1_0(
+            capo_network_firewall.types.publish_metric_action._serialize_aws_json_1_0(
                 value["publish_metric_action"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ActionDefinition:
+def _deserialize_aws_json_1_0(data: dict) -> ActionDefinition:
     out: ActionDefinition = {}  # type: ignore[typeddict-item]
     if data.get("PublishMetricAction") is not None:
         import capo_network_firewall.types.publish_metric_action
 
         out["publish_metric_action"] = (
-            capo_network_firewall.types.publish_metric_action.deserialize_aws_json_1_0(
+            capo_network_firewall.types.publish_metric_action._deserialize_aws_json_1_0(
                 data["PublishMetricAction"]
             )
         )
@@ -43,26 +43,26 @@ def deserialize_aws_json_1_0(data: dict) -> ActionDefinition:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ActionDefinition) -> dict:
+def _serialize_cbor(value: ActionDefinition) -> dict:
     out: dict = {}
     if "publish_metric_action" in value:
         import capo_network_firewall.types.publish_metric_action
 
         out["PublishMetricAction"] = (
-            capo_network_firewall.types.publish_metric_action.serialize_cbor(
+            capo_network_firewall.types.publish_metric_action._serialize_cbor(
                 value["publish_metric_action"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ActionDefinition:
+def _deserialize_cbor(data: dict) -> ActionDefinition:
     out: ActionDefinition = {}  # type: ignore[typeddict-item]
     if data.get("PublishMetricAction") is not None:
         import capo_network_firewall.types.publish_metric_action
 
         out["publish_metric_action"] = (
-            capo_network_firewall.types.publish_metric_action.deserialize_cbor(
+            capo_network_firewall.types.publish_metric_action._deserialize_cbor(
                 data["PublishMetricAction"]
             )
         )

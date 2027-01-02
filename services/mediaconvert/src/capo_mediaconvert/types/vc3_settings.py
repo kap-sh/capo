@@ -50,13 +50,13 @@ class Vc3Settings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Vc3Settings) -> dict:
+def _serialize_json(value: Vc3Settings) -> dict:
     out: dict = {}
     if "framerate_control" in value:
         import capo_mediaconvert.types.vc3_framerate_control
 
         out["framerateControl"] = (
-            capo_mediaconvert.types.vc3_framerate_control.serialize_json(
+            capo_mediaconvert.types.vc3_framerate_control._serialize_json(
                 value["framerate_control"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_json(value: Vc3Settings) -> dict:
         import capo_mediaconvert.types.vc3_framerate_conversion_algorithm
 
         out["framerateConversionAlgorithm"] = (
-            capo_mediaconvert.types.vc3_framerate_conversion_algorithm.serialize_json(
+            capo_mediaconvert.types.vc3_framerate_conversion_algorithm._serialize_json(
                 value["framerate_conversion_algorithm"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_json(value: Vc3Settings) -> dict:
         import capo_mediaconvert.types.vc3_interlace_mode
 
         out["interlaceMode"] = (
-            capo_mediaconvert.types.vc3_interlace_mode.serialize_json(
+            capo_mediaconvert.types.vc3_interlace_mode._serialize_json(
                 value["interlace_mode"]
             )
         )
@@ -84,38 +84,38 @@ def serialize_json(value: Vc3Settings) -> dict:
         import capo_mediaconvert.types.vc3_scan_type_conversion_mode
 
         out["scanTypeConversionMode"] = (
-            capo_mediaconvert.types.vc3_scan_type_conversion_mode.serialize_json(
+            capo_mediaconvert.types.vc3_scan_type_conversion_mode._serialize_json(
                 value["scan_type_conversion_mode"]
             )
         )
     if "slow_pal" in value:
         import capo_mediaconvert.types.vc3_slow_pal
 
-        out["slowPal"] = capo_mediaconvert.types.vc3_slow_pal.serialize_json(
+        out["slowPal"] = capo_mediaconvert.types.vc3_slow_pal._serialize_json(
             value["slow_pal"]
         )
     if "telecine" in value:
         import capo_mediaconvert.types.vc3_telecine
 
-        out["telecine"] = capo_mediaconvert.types.vc3_telecine.serialize_json(
+        out["telecine"] = capo_mediaconvert.types.vc3_telecine._serialize_json(
             value["telecine"]
         )
     if "vc3_class" in value:
         import capo_mediaconvert.types.vc3_class
 
-        out["vc3Class"] = capo_mediaconvert.types.vc3_class.serialize_json(
+        out["vc3Class"] = capo_mediaconvert.types.vc3_class._serialize_json(
             value["vc3_class"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Vc3Settings:
+def _deserialize_json(data: dict) -> Vc3Settings:
     out: Vc3Settings = {}  # type: ignore[typeddict-item]
     if data.get("framerateControl") is not None:
         import capo_mediaconvert.types.vc3_framerate_control
 
         out["framerate_control"] = (
-            capo_mediaconvert.types.vc3_framerate_control.deserialize_json(
+            capo_mediaconvert.types.vc3_framerate_control._deserialize_json(
                 data["framerateControl"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> Vc3Settings:
         import capo_mediaconvert.types.vc3_framerate_conversion_algorithm
 
         out["framerate_conversion_algorithm"] = (
-            capo_mediaconvert.types.vc3_framerate_conversion_algorithm.deserialize_json(
+            capo_mediaconvert.types.vc3_framerate_conversion_algorithm._deserialize_json(
                 data["framerateConversionAlgorithm"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_json(data: dict) -> Vc3Settings:
         import capo_mediaconvert.types.vc3_interlace_mode
 
         out["interlace_mode"] = (
-            capo_mediaconvert.types.vc3_interlace_mode.deserialize_json(
+            capo_mediaconvert.types.vc3_interlace_mode._deserialize_json(
                 data["interlaceMode"]
             )
         )
@@ -143,26 +143,26 @@ def deserialize_json(data: dict) -> Vc3Settings:
         import capo_mediaconvert.types.vc3_scan_type_conversion_mode
 
         out["scan_type_conversion_mode"] = (
-            capo_mediaconvert.types.vc3_scan_type_conversion_mode.deserialize_json(
+            capo_mediaconvert.types.vc3_scan_type_conversion_mode._deserialize_json(
                 data["scanTypeConversionMode"]
             )
         )
     if data.get("slowPal") is not None:
         import capo_mediaconvert.types.vc3_slow_pal
 
-        out["slow_pal"] = capo_mediaconvert.types.vc3_slow_pal.deserialize_json(
+        out["slow_pal"] = capo_mediaconvert.types.vc3_slow_pal._deserialize_json(
             data["slowPal"]
         )
     if data.get("telecine") is not None:
         import capo_mediaconvert.types.vc3_telecine
 
-        out["telecine"] = capo_mediaconvert.types.vc3_telecine.deserialize_json(
+        out["telecine"] = capo_mediaconvert.types.vc3_telecine._deserialize_json(
             data["telecine"]
         )
     if data.get("vc3Class") is not None:
         import capo_mediaconvert.types.vc3_class
 
-        out["vc3_class"] = capo_mediaconvert.types.vc3_class.deserialize_json(
+        out["vc3_class"] = capo_mediaconvert.types.vc3_class._deserialize_json(
             data["vc3Class"]
         )
     return out

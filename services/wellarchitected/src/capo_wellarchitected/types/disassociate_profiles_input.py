@@ -16,12 +16,12 @@ class DisassociateProfilesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateProfilesInput) -> dict:
+def _serialize_json(value: DisassociateProfilesInput) -> dict:
     out: dict = {}
     if "profile_arns" in value:
         import capo_wellarchitected.types.profile_arns
 
-        out["ProfileArns"] = capo_wellarchitected.types.profile_arns.serialize_json(
+        out["ProfileArns"] = capo_wellarchitected.types.profile_arns._serialize_json(
             value["profile_arns"]
         )
     return out

@@ -22,17 +22,17 @@ class ContentRedaction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContentRedaction) -> dict:
+def _serialize_aws_json_1_1(value: ContentRedaction) -> dict:
     out: dict = {}
     import capo_transcribe.types.redaction_type
 
-    out["RedactionType"] = capo_transcribe.types.redaction_type.serialize_aws_json_1_1(
+    out["RedactionType"] = capo_transcribe.types.redaction_type._serialize_aws_json_1_1(
         value["redaction_type"]
     )
     import capo_transcribe.types.redaction_output
 
     out["RedactionOutput"] = (
-        capo_transcribe.types.redaction_output.serialize_aws_json_1_1(
+        capo_transcribe.types.redaction_output._serialize_aws_json_1_1(
             value["redaction_output"]
         )
     )
@@ -40,20 +40,20 @@ def serialize_aws_json_1_1(value: ContentRedaction) -> dict:
         import capo_transcribe.types.pii_entity_types
 
         out["PiiEntityTypes"] = (
-            capo_transcribe.types.pii_entity_types.serialize_aws_json_1_1(
+            capo_transcribe.types.pii_entity_types._serialize_aws_json_1_1(
                 value["pii_entity_types"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ContentRedaction:
+def _deserialize_aws_json_1_1(data: dict) -> ContentRedaction:
     out: ContentRedaction = {}  # type: ignore[typeddict-item]
     if data.get("RedactionType") is not None:
         import capo_transcribe.types.redaction_type
 
         out["redaction_type"] = (
-            capo_transcribe.types.redaction_type.deserialize_aws_json_1_1(
+            capo_transcribe.types.redaction_type._deserialize_aws_json_1_1(
                 data["RedactionType"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContentRedaction:
         import capo_transcribe.types.redaction_output
 
         out["redaction_output"] = (
-            capo_transcribe.types.redaction_output.deserialize_aws_json_1_1(
+            capo_transcribe.types.redaction_output._deserialize_aws_json_1_1(
                 data["RedactionOutput"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContentRedaction:
         import capo_transcribe.types.pii_entity_types
 
         out["pii_entity_types"] = (
-            capo_transcribe.types.pii_entity_types.deserialize_aws_json_1_1(
+            capo_transcribe.types.pii_entity_types._deserialize_aws_json_1_1(
                 data["PiiEntityTypes"]
             )
         )
@@ -89,33 +89,33 @@ def deserialize_aws_json_1_1(data: dict) -> ContentRedaction:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ContentRedaction) -> dict:
+def _serialize_cbor(value: ContentRedaction) -> dict:
     out: dict = {}
     import capo_transcribe.types.redaction_type
 
-    out["RedactionType"] = capo_transcribe.types.redaction_type.serialize_cbor(
+    out["RedactionType"] = capo_transcribe.types.redaction_type._serialize_cbor(
         value["redaction_type"]
     )
     import capo_transcribe.types.redaction_output
 
-    out["RedactionOutput"] = capo_transcribe.types.redaction_output.serialize_cbor(
+    out["RedactionOutput"] = capo_transcribe.types.redaction_output._serialize_cbor(
         value["redaction_output"]
     )
     if "pii_entity_types" in value:
         import capo_transcribe.types.pii_entity_types
 
-        out["PiiEntityTypes"] = capo_transcribe.types.pii_entity_types.serialize_cbor(
+        out["PiiEntityTypes"] = capo_transcribe.types.pii_entity_types._serialize_cbor(
             value["pii_entity_types"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ContentRedaction:
+def _deserialize_cbor(data: dict) -> ContentRedaction:
     out: ContentRedaction = {}  # type: ignore[typeddict-item]
     if data.get("RedactionType") is not None:
         import capo_transcribe.types.redaction_type
 
-        out["redaction_type"] = capo_transcribe.types.redaction_type.deserialize_cbor(
+        out["redaction_type"] = capo_transcribe.types.redaction_type._deserialize_cbor(
             data["RedactionType"]
         )
     else:
@@ -128,7 +128,7 @@ def deserialize_cbor(data: dict) -> ContentRedaction:
         import capo_transcribe.types.redaction_output
 
         out["redaction_output"] = (
-            capo_transcribe.types.redaction_output.deserialize_cbor(
+            capo_transcribe.types.redaction_output._deserialize_cbor(
                 data["RedactionOutput"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_cbor(data: dict) -> ContentRedaction:
         import capo_transcribe.types.pii_entity_types
 
         out["pii_entity_types"] = (
-            capo_transcribe.types.pii_entity_types.deserialize_cbor(
+            capo_transcribe.types.pii_entity_types._deserialize_cbor(
                 data["PiiEntityTypes"]
             )
         )

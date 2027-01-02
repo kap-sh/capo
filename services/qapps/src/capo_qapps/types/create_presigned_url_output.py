@@ -21,7 +21,7 @@ class CreatePresignedUrlOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreatePresignedUrlOutput:
+def _deserialize_json(data: dict) -> CreatePresignedUrlOutput:
     out: CreatePresignedUrlOutput = {}  # type: ignore[typeddict-item]
     if data.get("fileId") is not None:
         out["file_id"] = data["fileId"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> CreatePresignedUrlOutput:
         import capo_qapps.types.presigned_url_fields
 
         out["presigned_url_fields"] = (
-            capo_qapps.types.presigned_url_fields.deserialize_json(
+            capo_qapps.types.presigned_url_fields._deserialize_json(
                 data["presignedUrlFields"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> CreatePresignedUrlOutput:
         import capo_qapps.types.q_apps_timestamp
 
         out["presigned_url_expiration"] = (
-            capo_qapps.types.q_apps_timestamp.deserialize_json(
+            capo_qapps.types.q_apps_timestamp._deserialize_json(
                 data["presignedUrlExpiration"]
             )
         )

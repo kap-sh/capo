@@ -14,12 +14,12 @@ class GetThingShadowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetThingShadowResponse:
+def _deserialize_json(data: dict) -> GetThingShadowResponse:
     out: GetThingShadowResponse = {}  # type: ignore[typeddict-item]
     if data.get("payload") is not None:
         import capo_iot_data_plane.types.json_document
 
-        out["payload"] = capo_iot_data_plane.types.json_document.deserialize_json(
+        out["payload"] = capo_iot_data_plane.types.json_document._deserialize_json(
             data["payload"]
         )
     return out

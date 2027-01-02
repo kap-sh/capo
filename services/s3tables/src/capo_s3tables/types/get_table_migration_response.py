@@ -72,7 +72,7 @@ class GetTableMigrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTableMigrationResponse:
+def _deserialize_json(data: dict) -> GetTableMigrationResponse:
     out: GetTableMigrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("migrationId") is not None:
         out["migration_id"] = data["migrationId"]
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> GetTableMigrationResponse:
     if data.get("type") is not None:
         import capo_s3tables.types.migration_type
 
-        out["type"] = capo_s3tables.types.migration_type.deserialize_json(data["type"])
+        out["type"] = capo_s3tables.types.migration_type._deserialize_json(data["type"])
     else:
         import typing
 
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> GetTableMigrationResponse:
     if data.get("state") is not None:
         import capo_s3tables.types.migration_state
 
-        out["state"] = capo_s3tables.types.migration_state.deserialize_json(
+        out["state"] = capo_s3tables.types.migration_state._deserialize_json(
             data["state"]
         )
     else:
@@ -150,27 +150,29 @@ def deserialize_json(data: dict) -> GetTableMigrationResponse:
         import capo_s3tables.types.migration_failure_reason
 
         out["failure_reason"] = (
-            capo_s3tables.types.migration_failure_reason.deserialize_json(
+            capo_s3tables.types.migration_failure_reason._deserialize_json(
                 data["failureReason"]
             )
         )
     if data.get("planningStats") is not None:
         import capo_s3tables.types.planning_stats
 
-        out["planning_stats"] = capo_s3tables.types.planning_stats.deserialize_json(
+        out["planning_stats"] = capo_s3tables.types.planning_stats._deserialize_json(
             data["planningStats"]
         )
     if data.get("migrationStats") is not None:
         import capo_s3tables.types.migration_stats
 
-        out["migration_stats"] = capo_s3tables.types.migration_stats.deserialize_json(
+        out["migration_stats"] = capo_s3tables.types.migration_stats._deserialize_json(
             data["migrationStats"]
         )
     if data.get("sourceType") is not None:
         import capo_s3tables.types.migration_source_type
 
-        out["source_type"] = capo_s3tables.types.migration_source_type.deserialize_json(
-            data["sourceType"]
+        out["source_type"] = (
+            capo_s3tables.types.migration_source_type._deserialize_json(
+                data["sourceType"]
+            )
         )
     else:
         import typing
@@ -181,7 +183,7 @@ def deserialize_json(data: dict) -> GetTableMigrationResponse:
     if data.get("source") is not None:
         import capo_s3tables.types.source_configuration
 
-        out["source"] = capo_s3tables.types.source_configuration.deserialize_json(
+        out["source"] = capo_s3tables.types.source_configuration._deserialize_json(
             data["source"]
         )
     else:
@@ -190,7 +192,7 @@ def deserialize_json(data: dict) -> GetTableMigrationResponse:
         import capo_s3tables.types.data_migration_overview
 
         out["data_migration"] = (
-            capo_s3tables.types.data_migration_overview.deserialize_json(
+            capo_s3tables.types.data_migration_overview._deserialize_json(
                 data["dataMigration"]
             )
         )
@@ -200,7 +202,7 @@ def deserialize_json(data: dict) -> GetTableMigrationResponse:
         import capo_s3tables.types.migration_output_overview
 
         out["migration_output"] = (
-            capo_s3tables.types.migration_output_overview.deserialize_json(
+            capo_s3tables.types.migration_output_overview._deserialize_json(
                 data["migrationOutput"]
             )
         )

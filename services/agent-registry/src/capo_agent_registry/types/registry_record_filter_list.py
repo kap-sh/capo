@@ -11,12 +11,12 @@ RegistryRecordFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegistryRecordFilterList) -> list:
+def _serialize_json(value: RegistryRecordFilterList) -> list:
     import capo_agent_registry.types.registry_record_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_agent_registry.types.registry_record_filter.serialize_json(item)
+            capo_agent_registry.types.registry_record_filter._serialize_json(item)
         )
     return out

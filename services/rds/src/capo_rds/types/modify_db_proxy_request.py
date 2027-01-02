@@ -38,7 +38,7 @@ class ModifyDBProxyRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyDBProxyRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -49,13 +49,13 @@ def serialize_query(
     if "default_auth_scheme" in value:
         import capo_rds.types.default_auth_scheme
 
-        capo_rds.types.default_auth_scheme.serialize_query(
+        capo_rds.types.default_auth_scheme._serialize_query(
             value["default_auth_scheme"], pairs, f"{key_prefix}DefaultAuthScheme"
         )
     if "auth" in value:
         import capo_rds.types.user_auth_config_list
 
-        capo_rds.types.user_auth_config_list.serialize_query(
+        capo_rds.types.user_auth_config_list._serialize_query(
             value["auth"], pairs, f"{key_prefix}Auth"
         )
     if "require_tls" in value:
@@ -75,6 +75,6 @@ def serialize_query(
     if "security_groups" in value:
         import capo_rds.types.string_list
 
-        capo_rds.types.string_list.serialize_query(
+        capo_rds.types.string_list._serialize_query(
             value["security_groups"], pairs, f"{key_prefix}SecurityGroups"
         )

@@ -35,13 +35,13 @@ class FirewallPolicyDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FirewallPolicyDetails) -> dict:
+def _serialize_json(value: FirewallPolicyDetails) -> dict:
     out: dict = {}
     if "stateful_rule_group_references" in value:
         import capo_securityhub.types.firewall_policy_stateful_rule_group_references_list
 
         out["StatefulRuleGroupReferences"] = (
-            capo_securityhub.types.firewall_policy_stateful_rule_group_references_list.serialize_json(
+            capo_securityhub.types.firewall_policy_stateful_rule_group_references_list._serialize_json(
                 value["stateful_rule_group_references"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: FirewallPolicyDetails) -> dict:
         import capo_securityhub.types.firewall_policy_stateless_custom_actions_list
 
         out["StatelessCustomActions"] = (
-            capo_securityhub.types.firewall_policy_stateless_custom_actions_list.serialize_json(
+            capo_securityhub.types.firewall_policy_stateless_custom_actions_list._serialize_json(
                 value["stateless_custom_actions"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_json(value: FirewallPolicyDetails) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["StatelessDefaultActions"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["stateless_default_actions"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_json(value: FirewallPolicyDetails) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["StatelessFragmentDefaultActions"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["stateless_fragment_default_actions"]
             )
         )
@@ -73,20 +73,20 @@ def serialize_json(value: FirewallPolicyDetails) -> dict:
         import capo_securityhub.types.firewall_policy_stateless_rule_group_references_list
 
         out["StatelessRuleGroupReferences"] = (
-            capo_securityhub.types.firewall_policy_stateless_rule_group_references_list.serialize_json(
+            capo_securityhub.types.firewall_policy_stateless_rule_group_references_list._serialize_json(
                 value["stateless_rule_group_references"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FirewallPolicyDetails:
+def _deserialize_json(data: dict) -> FirewallPolicyDetails:
     out: FirewallPolicyDetails = {}  # type: ignore[typeddict-item]
     if data.get("StatefulRuleGroupReferences") is not None:
         import capo_securityhub.types.firewall_policy_stateful_rule_group_references_list
 
         out["stateful_rule_group_references"] = (
-            capo_securityhub.types.firewall_policy_stateful_rule_group_references_list.deserialize_json(
+            capo_securityhub.types.firewall_policy_stateful_rule_group_references_list._deserialize_json(
                 data["StatefulRuleGroupReferences"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> FirewallPolicyDetails:
         import capo_securityhub.types.firewall_policy_stateless_custom_actions_list
 
         out["stateless_custom_actions"] = (
-            capo_securityhub.types.firewall_policy_stateless_custom_actions_list.deserialize_json(
+            capo_securityhub.types.firewall_policy_stateless_custom_actions_list._deserialize_json(
                 data["StatelessCustomActions"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> FirewallPolicyDetails:
         import capo_securityhub.types.non_empty_string_list
 
         out["stateless_default_actions"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["StatelessDefaultActions"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> FirewallPolicyDetails:
         import capo_securityhub.types.non_empty_string_list
 
         out["stateless_fragment_default_actions"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["StatelessFragmentDefaultActions"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> FirewallPolicyDetails:
         import capo_securityhub.types.firewall_policy_stateless_rule_group_references_list
 
         out["stateless_rule_group_references"] = (
-            capo_securityhub.types.firewall_policy_stateless_rule_group_references_list.deserialize_json(
+            capo_securityhub.types.firewall_policy_stateless_rule_group_references_list._deserialize_json(
                 data["StatelessRuleGroupReferences"]
             )
         )

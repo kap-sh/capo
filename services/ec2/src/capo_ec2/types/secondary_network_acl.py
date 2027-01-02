@@ -53,7 +53,7 @@ class SecondaryNetworkAcl(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SecondaryNetworkAcl:
+def _deserialize_ec2_query(el: Element) -> SecondaryNetworkAcl:
     out: SecondaryNetworkAcl = {}  # type: ignore[typeddict-item]
     child_secondary_network_acl_id = el.find("secondaryNetworkAclId")
     if child_secondary_network_acl_id is not None:
@@ -80,7 +80,7 @@ def deserialize_ec2_query(el: Element) -> SecondaryNetworkAcl:
         import capo_ec2.types.secondary_network_acl_address_type
 
         out["address_type"] = (
-            capo_ec2.types.secondary_network_acl_address_type.deserialize_ec2_query(
+            capo_ec2.types.secondary_network_acl_address_type._deserialize_ec2_query(
                 child_address_type
             )
         )
@@ -88,8 +88,10 @@ def deserialize_ec2_query(el: Element) -> SecondaryNetworkAcl:
     if child_state is not None:
         import capo_ec2.types.secondary_network_acl_state
 
-        out["state"] = capo_ec2.types.secondary_network_acl_state.deserialize_ec2_query(
-            child_state
+        out["state"] = (
+            capo_ec2.types.secondary_network_acl_state._deserialize_ec2_query(
+                child_state
+            )
         )
     child_state_reason = el.find("stateReason")
     if child_state_reason is not None:
@@ -98,5 +100,5 @@ def deserialize_ec2_query(el: Element) -> SecondaryNetworkAcl:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

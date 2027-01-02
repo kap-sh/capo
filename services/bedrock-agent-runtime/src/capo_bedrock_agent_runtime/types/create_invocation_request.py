@@ -24,7 +24,7 @@ class CreateInvocationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateInvocationRequest) -> dict:
+def _serialize_json(value: CreateInvocationRequest) -> dict:
     out: dict = {}
     if "invocation_id" in value:
         out["invocationId"] = value["invocation_id"]

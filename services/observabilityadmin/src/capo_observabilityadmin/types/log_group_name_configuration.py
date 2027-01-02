@@ -16,13 +16,13 @@ class LogGroupNameConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogGroupNameConfiguration) -> dict:
+def _serialize_json(value: LogGroupNameConfiguration) -> dict:
     out: dict = {}
     out["LogGroupNamePattern"] = value["log_group_name_pattern"]
     return out
 
 
-def deserialize_json(data: dict) -> LogGroupNameConfiguration:
+def _deserialize_json(data: dict) -> LogGroupNameConfiguration:
     out: LogGroupNameConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("LogGroupNamePattern") is not None:
         out["log_group_name_pattern"] = data["LogGroupNamePattern"]

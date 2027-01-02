@@ -17,14 +17,14 @@ class DivergentItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DivergentItem:
+def _deserialize_json(data: dict) -> DivergentItem:
     out: DivergentItem = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Fields") is not None:
         import capo_opensearch.types.divergent_field_list
 
-        out["fields"] = capo_opensearch.types.divergent_field_list.deserialize_json(
+        out["fields"] = capo_opensearch.types.divergent_field_list._deserialize_json(
             data["Fields"]
         )
     return out

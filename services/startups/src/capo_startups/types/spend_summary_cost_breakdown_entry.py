@@ -19,7 +19,7 @@ class SpendSummaryCostBreakdownEntry(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SpendSummaryCostBreakdownEntry:
+def _deserialize_cbor(data: dict) -> SpendSummaryCostBreakdownEntry:
     out: SpendSummaryCostBreakdownEntry = {}  # type: ignore[typeddict-item]
     if data.get("start") is not None:
         out["start"] = data["start"]
@@ -33,7 +33,7 @@ def deserialize_cbor(data: dict) -> SpendSummaryCostBreakdownEntry:
         import capo_startups.types.spend_summary_cost_breakdown_services
 
         out["services"] = (
-            capo_startups.types.spend_summary_cost_breakdown_services.deserialize_cbor(
+            capo_startups.types.spend_summary_cost_breakdown_services._deserialize_cbor(
                 data["services"]
             )
         )

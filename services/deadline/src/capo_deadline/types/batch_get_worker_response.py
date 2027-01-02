@@ -17,12 +17,12 @@ class BatchGetWorkerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetWorkerResponse:
+def _deserialize_json(data: dict) -> BatchGetWorkerResponse:
     out: BatchGetWorkerResponse = {}  # type: ignore[typeddict-item]
     if data.get("workers") is not None:
         import capo_deadline.types.batch_get_worker_items
 
-        out["workers"] = capo_deadline.types.batch_get_worker_items.deserialize_json(
+        out["workers"] = capo_deadline.types.batch_get_worker_items._deserialize_json(
             data["workers"]
         )
     else:
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> BatchGetWorkerResponse:
     if data.get("errors") is not None:
         import capo_deadline.types.batch_get_worker_errors
 
-        out["errors"] = capo_deadline.types.batch_get_worker_errors.deserialize_json(
+        out["errors"] = capo_deadline.types.batch_get_worker_errors._deserialize_json(
             data["errors"]
         )
     else:

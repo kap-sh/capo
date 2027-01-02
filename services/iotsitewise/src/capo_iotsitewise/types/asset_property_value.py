@@ -22,35 +22,37 @@ class AssetPropertyValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetPropertyValue) -> dict:
+def _serialize_json(value: AssetPropertyValue) -> dict:
     out: dict = {}
     import capo_iotsitewise.types.variant
 
-    out["value"] = capo_iotsitewise.types.variant.serialize_json(value["value"])
+    out["value"] = capo_iotsitewise.types.variant._serialize_json(value["value"])
     import capo_iotsitewise.types.time_in_nanos
 
-    out["timestamp"] = capo_iotsitewise.types.time_in_nanos.serialize_json(
+    out["timestamp"] = capo_iotsitewise.types.time_in_nanos._serialize_json(
         value["timestamp"]
     )
     if "quality" in value:
         import capo_iotsitewise.types.quality
 
-        out["quality"] = capo_iotsitewise.types.quality.serialize_json(value["quality"])
+        out["quality"] = capo_iotsitewise.types.quality._serialize_json(
+            value["quality"]
+        )
     return out
 
 
-def deserialize_json(data: dict) -> AssetPropertyValue:
+def _deserialize_json(data: dict) -> AssetPropertyValue:
     out: AssetPropertyValue = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         import capo_iotsitewise.types.variant
 
-        out["value"] = capo_iotsitewise.types.variant.deserialize_json(data["value"])
+        out["value"] = capo_iotsitewise.types.variant._deserialize_json(data["value"])
     else:
         raise DeserializationError("AssetPropertyValue.value required")
     if data.get("timestamp") is not None:
         import capo_iotsitewise.types.time_in_nanos
 
-        out["timestamp"] = capo_iotsitewise.types.time_in_nanos.deserialize_json(
+        out["timestamp"] = capo_iotsitewise.types.time_in_nanos._deserialize_json(
             data["timestamp"]
         )
     else:
@@ -58,7 +60,7 @@ def deserialize_json(data: dict) -> AssetPropertyValue:
     if data.get("quality") is not None:
         import capo_iotsitewise.types.quality
 
-        out["quality"] = capo_iotsitewise.types.quality.deserialize_json(
+        out["quality"] = capo_iotsitewise.types.quality._deserialize_json(
             data["quality"]
         )
     return out

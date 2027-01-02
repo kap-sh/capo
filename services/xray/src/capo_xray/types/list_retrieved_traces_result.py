@@ -23,24 +23,26 @@ class ListRetrievedTracesResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRetrievedTracesResult:
+def _deserialize_json(data: dict) -> ListRetrievedTracesResult:
     out: ListRetrievedTracesResult = {}  # type: ignore[typeddict-item]
     if data.get("RetrievalStatus") is not None:
         import capo_xray.types.retrieval_status
 
-        out["retrieval_status"] = capo_xray.types.retrieval_status.deserialize_json(
+        out["retrieval_status"] = capo_xray.types.retrieval_status._deserialize_json(
             data["RetrievalStatus"]
         )
     if data.get("TraceFormat") is not None:
         import capo_xray.types.trace_format_type
 
-        out["trace_format"] = capo_xray.types.trace_format_type.deserialize_json(
+        out["trace_format"] = capo_xray.types.trace_format_type._deserialize_json(
             data["TraceFormat"]
         )
     if data.get("Traces") is not None:
         import capo_xray.types.trace_span_list
 
-        out["traces"] = capo_xray.types.trace_span_list.deserialize_json(data["Traces"])
+        out["traces"] = capo_xray.types.trace_span_list._deserialize_json(
+            data["Traces"]
+        )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     return out

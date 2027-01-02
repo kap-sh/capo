@@ -7,9 +7,9 @@ JsonDocument: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JsonDocument) -> str:
+def _serialize_json(value: JsonDocument) -> str:
     return base64.b64encode(value).decode("ascii")
 
 
-def deserialize_json(data: str) -> JsonDocument:
+def _deserialize_json(data: str) -> JsonDocument:
     return base64.b64decode(data)

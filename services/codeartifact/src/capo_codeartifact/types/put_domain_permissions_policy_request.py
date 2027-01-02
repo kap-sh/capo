@@ -25,7 +25,7 @@ class PutDomainPermissionsPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutDomainPermissionsPolicyRequest) -> dict:
+def _serialize_json(value: PutDomainPermissionsPolicyRequest) -> dict:
     out: dict = {}
     out["domain"] = value["domain"]
     if "domain_owner" in value:

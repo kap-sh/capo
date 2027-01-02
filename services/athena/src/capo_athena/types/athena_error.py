@@ -23,7 +23,7 @@ class AthenaError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AthenaError:
+def _deserialize_json(data: dict) -> AthenaError:
     out: AthenaError = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCategory") is not None:
         out["error_category"] = data["ErrorCategory"]

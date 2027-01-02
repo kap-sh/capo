@@ -22,9 +22,9 @@ InforNexusConnectorOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InforNexusConnectorOperator) -> str:
+def _serialize_json(value: InforNexusConnectorOperator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InforNexusConnectorOperator:
+def _deserialize_json(data: str) -> InforNexusConnectorOperator:
     return cast(InforNexusConnectorOperator, data)

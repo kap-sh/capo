@@ -17,14 +17,14 @@ class MqttTopicConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MqttTopicConfig) -> dict:
+def _serialize_aws_json_1_0(value: MqttTopicConfig) -> dict:
     out: dict = {}
     out["mqttTopicArn"] = value["mqtt_topic_arn"]
     out["executionRoleArn"] = value["execution_role_arn"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> MqttTopicConfig:
+def _deserialize_aws_json_1_0(data: dict) -> MqttTopicConfig:
     out: MqttTopicConfig = {}  # type: ignore[typeddict-item]
     if data.get("mqttTopicArn") is not None:
         out["mqtt_topic_arn"] = data["mqttTopicArn"]

@@ -17,7 +17,7 @@ class InsufficientAvailableIPsInSubnetFault_(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> InsufficientAvailableIPsInSubnetFault_:
+def _deserialize_query(el: Element) -> InsufficientAvailableIPsInSubnetFault_:
     out: InsufficientAvailableIPsInSubnetFault_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("message")
     if child_message is not None:
@@ -48,7 +48,7 @@ class InsufficientAvailableIPsInSubnetFault(ServiceError):
         self.data = data
 
     @classmethod
-    def from_query(
+    def _from_query(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "InsufficientAvailableIPsInSubnetFault":
-        return cls(deserialize_query(el), message, response=response)
+        return cls(_deserialize_query(el), message, response=response)

@@ -13,7 +13,7 @@ class JobSubmitScriptSource(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: JobSubmitScriptSource) -> dict:
+def _serialize_aws_json_1_0(value: JobSubmitScriptSource) -> dict:
     out: dict = {}
     out["scriptLocation"] = value["script_location"]
     if "s3_version_id" in value:
@@ -23,7 +23,7 @@ def serialize_aws_json_1_0(value: JobSubmitScriptSource) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> JobSubmitScriptSource:
+def _deserialize_aws_json_1_0(data: dict) -> JobSubmitScriptSource:
     out: JobSubmitScriptSource = {}  # type: ignore[typeddict-item]
     if data.get("scriptLocation") is not None:
         out["script_location"] = data["scriptLocation"]

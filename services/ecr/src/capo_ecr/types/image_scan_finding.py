@@ -26,7 +26,7 @@ class ImageScanFinding(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ImageScanFinding:
+def _deserialize_aws_json_1_1(data: dict) -> ImageScanFinding:
     out: ImageScanFinding = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_1(data: dict) -> ImageScanFinding:
     if data.get("severity") is not None:
         import capo_ecr.types.finding_severity
 
-        out["severity"] = capo_ecr.types.finding_severity.deserialize_aws_json_1_1(
+        out["severity"] = capo_ecr.types.finding_severity._deserialize_aws_json_1_1(
             data["severity"]
         )
     if data.get("attributes") is not None:
         import capo_ecr.types.attribute_list
 
-        out["attributes"] = capo_ecr.types.attribute_list.deserialize_aws_json_1_1(
+        out["attributes"] = capo_ecr.types.attribute_list._deserialize_aws_json_1_1(
             data["attributes"]
         )
     return out

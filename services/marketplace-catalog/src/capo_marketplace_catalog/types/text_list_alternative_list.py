@@ -11,7 +11,7 @@ TextListAlternativeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TextListAlternativeList:
+def _deserialize_json(data: list) -> TextListAlternativeList:
     import capo_marketplace_catalog.types.text_list_alternative
 
     out: TextListAlternativeList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> TextListAlternativeList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_catalog.types.text_list_alternative.deserialize_json(item)
+            capo_marketplace_catalog.types.text_list_alternative._deserialize_json(item)
         )
     return out

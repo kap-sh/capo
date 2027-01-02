@@ -25,7 +25,7 @@ class VerifiedAccessEndpointTarget(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VerifiedAccessEndpointTarget:
+def _deserialize_ec2_query(el: Element) -> VerifiedAccessEndpointTarget:
     out: VerifiedAccessEndpointTarget = {}  # type: ignore[typeddict-item]
     child_verified_access_endpoint_id = el.find("verifiedAccessEndpointId")
     if child_verified_access_endpoint_id is not None:

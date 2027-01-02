@@ -23,7 +23,7 @@ class UpdateDashboardRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateDashboardRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateDashboardRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     out["name"] = value["name"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_0(value: UpdateDashboardRequest) -> dict:
     if "widgets" in value:
         import capo_bcm_dashboards.types.widget_list
 
-        out["widgets"] = capo_bcm_dashboards.types.widget_list.serialize_aws_json_1_0(
+        out["widgets"] = capo_bcm_dashboards.types.widget_list._serialize_aws_json_1_0(
             value["widgets"]
         )
     return out

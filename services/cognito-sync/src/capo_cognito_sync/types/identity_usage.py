@@ -28,7 +28,7 @@ class IdentityUsage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IdentityUsage:
+def _deserialize_json(data: dict) -> IdentityUsage:
     out: IdentityUsage = {}  # type: ignore[typeddict-item]
     if data.get("IdentityId") is not None:
         out["identity_id"] = data["IdentityId"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> IdentityUsage:
     if data.get("LastModifiedDate") is not None:
         import capo_cognito_sync.types.date
 
-        out["last_modified_date"] = capo_cognito_sync.types.date.deserialize_json(
+        out["last_modified_date"] = capo_cognito_sync.types.date._deserialize_json(
             data["LastModifiedDate"]
         )
     if data.get("DatasetCount") is not None:

@@ -15,26 +15,26 @@ class DataAutomationLibraryConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataAutomationLibraryConfiguration) -> dict:
+def _serialize_json(value: DataAutomationLibraryConfiguration) -> dict:
     out: dict = {}
     if "libraries" in value:
         import capo_bedrock_data_automation.types.data_automation_library_items
 
         out["libraries"] = (
-            capo_bedrock_data_automation.types.data_automation_library_items.serialize_json(
+            capo_bedrock_data_automation.types.data_automation_library_items._serialize_json(
                 value["libraries"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataAutomationLibraryConfiguration:
+def _deserialize_json(data: dict) -> DataAutomationLibraryConfiguration:
     out: DataAutomationLibraryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("libraries") is not None:
         import capo_bedrock_data_automation.types.data_automation_library_items
 
         out["libraries"] = (
-            capo_bedrock_data_automation.types.data_automation_library_items.deserialize_json(
+            capo_bedrock_data_automation.types.data_automation_library_items._deserialize_json(
                 data["libraries"]
             )
         )

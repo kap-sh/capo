@@ -19,7 +19,7 @@ TargetId: TypeAlias = TargetIdAccountIdMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetId) -> dict:
+def _serialize_json(value: TargetId) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TargetId: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: TargetId) -> dict:
         raise SerializationError("TargetId: no variant present")
 
 
-def deserialize_json(data: dict) -> TargetId:
+def _deserialize_json(data: dict) -> TargetId:
     if data.get("accountId") is not None:
         return {"accountId": data["accountId"]}
     else:

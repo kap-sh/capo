@@ -22,12 +22,12 @@ class ProductionVariantStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProductionVariantStatus:
+def _deserialize_aws_json_1_1(data: dict) -> ProductionVariantStatus:
     out: ProductionVariantStatus = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_sagemaker.types.variant_status
 
-        out["status"] = capo_sagemaker.types.variant_status.deserialize_aws_json_1_1(
+        out["status"] = capo_sagemaker.types.variant_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("StatusMessage") is not None:
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductionVariantStatus:
     if data.get("StartTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["start_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     return out

@@ -14,12 +14,12 @@ class LogsAnomalyDetectionIntegrationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogsAnomalyDetectionIntegrationConfig) -> dict:
+def _serialize_json(value: LogsAnomalyDetectionIntegrationConfig) -> dict:
     out: dict = {}
     if "opt_in_status" in value:
         import capo_devops_guru.types.opt_in_status
 
-        out["OptInStatus"] = capo_devops_guru.types.opt_in_status.serialize_json(
+        out["OptInStatus"] = capo_devops_guru.types.opt_in_status._serialize_json(
             value["opt_in_status"]
         )
     return out

@@ -34,7 +34,7 @@ class AttachNetworkInterfaceRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: AttachNetworkInterfaceRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -45,7 +45,7 @@ def serialize_ec2_query(
     if "ena_srd_specification" in value:
         import capo_ec2.types.ena_srd_specification
 
-        capo_ec2.types.ena_srd_specification.serialize_ec2_query(
+        capo_ec2.types.ena_srd_specification._serialize_ec2_query(
             value["ena_srd_specification"], pairs, f"{key_prefix}EnaSrdSpecification"
         )
     if "ena_queue_count" in value:

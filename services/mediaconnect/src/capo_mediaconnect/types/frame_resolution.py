@@ -11,7 +11,7 @@ class FrameResolution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FrameResolution:
+def _deserialize_json(data: dict) -> FrameResolution:
     out: FrameResolution = {}  # type: ignore[typeddict-item]
     if data.get("frameHeight") is not None:
         out["frame_height"] = data["frameHeight"]

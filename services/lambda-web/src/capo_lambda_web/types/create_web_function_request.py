@@ -23,34 +23,36 @@ class CreateWebFunctionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWebFunctionRequest) -> dict:
+def _serialize_json(value: CreateWebFunctionRequest) -> dict:
     out: dict = {}
     out["functionName"] = value["function_name"]
     if "revision_config" in value:
         import capo_lambda_web.types.revision_config
 
-        out["revisionConfig"] = capo_lambda_web.types.revision_config.serialize_json(
+        out["revisionConfig"] = capo_lambda_web.types.revision_config._serialize_json(
             value["revision_config"]
         )
     if "endpoint_config" in value:
         import capo_lambda_web.types.endpoint_config
 
-        out["endpointConfig"] = capo_lambda_web.types.endpoint_config.serialize_json(
+        out["endpointConfig"] = capo_lambda_web.types.endpoint_config._serialize_json(
             value["endpoint_config"]
         )
     if "tags" in value:
         import capo_lambda_web.types.tags
 
-        out["tags"] = capo_lambda_web.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_lambda_web.types.tags._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateWebFunctionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateWebFunctionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "revision_config" in value:
         import capo_lambda_web.types.revision_config
 
-        out["revision_config"] = capo_lambda_web.types.revision_config.redact_sensitive(
-            value["revision_config"]
+        out["revision_config"] = (
+            capo_lambda_web.types.revision_config._redact_sensitive(
+                value["revision_config"]
+            )
         )
     return out

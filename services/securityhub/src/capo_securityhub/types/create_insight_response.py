@@ -14,7 +14,7 @@ class CreateInsightResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateInsightResponse:
+def _deserialize_json(data: dict) -> CreateInsightResponse:
     out: CreateInsightResponse = {}  # type: ignore[typeddict-item]
     if data.get("InsightArn") is not None:
         out["insight_arn"] = data["InsightArn"]

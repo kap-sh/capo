@@ -34,7 +34,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_health.types.configure_tags_for_organization_response.ConfigureTagsForOrganizationResponse:
-    out: capo_health.types.configure_tags_for_organization_response.ConfigureTagsForOrganizationResponse = capo_health.types.configure_tags_for_organization_response.deserialize_cbor(
+    out: capo_health.types.configure_tags_for_organization_response.ConfigureTagsForOrganizationResponse = capo_health.types.configure_tags_for_organization_response._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -43,7 +43,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_health.types.configure_tags_for_organization_response.ConfigureTagsForOrganizationResponse:
-    out: capo_health.types.configure_tags_for_organization_response.ConfigureTagsForOrganizationResponse = capo_health.types.configure_tags_for_organization_response.deserialize_cbor(
+    out: capo_health.types.configure_tags_for_organization_response.ConfigureTagsForOrganizationResponse = capo_health.types.configure_tags_for_organization_response._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -98,7 +98,9 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_health.types.configure_tags_for_organization_request.serialize_cbor(input_)
+        capo_health.types.configure_tags_for_organization_request._serialize_cbor(
+            input_
+        )
     )
     headers["content-type"] = "application/cbor"
     signer = (

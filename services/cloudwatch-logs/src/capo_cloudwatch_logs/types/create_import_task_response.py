@@ -20,7 +20,7 @@ class CreateImportTaskResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateImportTaskResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateImportTaskResponse:
     out: CreateImportTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("importId") is not None:
         out["import_id"] = data["importId"]

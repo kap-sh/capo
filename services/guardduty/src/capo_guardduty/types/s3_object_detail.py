@@ -22,7 +22,7 @@ class S3ObjectDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> S3ObjectDetail:
+def _deserialize_json(data: dict) -> S3ObjectDetail:
     out: S3ObjectDetail = {}  # type: ignore[typeddict-item]
     if data.get("objectArn") is not None:
         out["object_arn"] = data["objectArn"]

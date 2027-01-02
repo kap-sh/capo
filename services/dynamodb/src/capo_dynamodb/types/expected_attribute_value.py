@@ -27,12 +27,12 @@ class ExpectedAttributeValue(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExpectedAttributeValue) -> dict:
+def _serialize_aws_json_1_0(value: ExpectedAttributeValue) -> dict:
     out: dict = {}
     if "value" in value:
         import capo_dynamodb.types.attribute_value
 
-        out["Value"] = capo_dynamodb.types.attribute_value.serialize_aws_json_1_0(
+        out["Value"] = capo_dynamodb.types.attribute_value._serialize_aws_json_1_0(
             value["value"]
         )
     if "exists" in value:
@@ -41,7 +41,7 @@ def serialize_aws_json_1_0(value: ExpectedAttributeValue) -> dict:
         import capo_dynamodb.types.comparison_operator
 
         out["ComparisonOperator"] = (
-            capo_dynamodb.types.comparison_operator.serialize_aws_json_1_0(
+            capo_dynamodb.types.comparison_operator._serialize_aws_json_1_0(
                 value["comparison_operator"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_0(value: ExpectedAttributeValue) -> dict:
         import capo_dynamodb.types.attribute_value_list
 
         out["AttributeValueList"] = (
-            capo_dynamodb.types.attribute_value_list.serialize_aws_json_1_0(
+            capo_dynamodb.types.attribute_value_list._serialize_aws_json_1_0(
                 value["attribute_value_list"]
             )
         )

@@ -29,7 +29,7 @@ class ThumbnailConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThumbnailConfiguration) -> dict:
+def _serialize_json(value: ThumbnailConfiguration) -> dict:
     out: dict = {}
     if "recording_mode" in value:
         out["recordingMode"] = value["recording_mode"]
@@ -39,7 +39,7 @@ def serialize_json(value: ThumbnailConfiguration) -> dict:
         import capo_ivs.types.thumbnail_configuration_resolution
 
         out["resolution"] = (
-            capo_ivs.types.thumbnail_configuration_resolution.serialize_json(
+            capo_ivs.types.thumbnail_configuration_resolution._serialize_json(
                 value["resolution"]
             )
         )
@@ -47,14 +47,14 @@ def serialize_json(value: ThumbnailConfiguration) -> dict:
         import capo_ivs.types.thumbnail_configuration_storage_list
 
         out["storage"] = (
-            capo_ivs.types.thumbnail_configuration_storage_list.serialize_json(
+            capo_ivs.types.thumbnail_configuration_storage_list._serialize_json(
                 value["storage"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ThumbnailConfiguration:
+def _deserialize_json(data: dict) -> ThumbnailConfiguration:
     out: ThumbnailConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("recordingMode") is not None:
         out["recording_mode"] = data["recordingMode"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> ThumbnailConfiguration:
         import capo_ivs.types.thumbnail_configuration_resolution
 
         out["resolution"] = (
-            capo_ivs.types.thumbnail_configuration_resolution.deserialize_json(
+            capo_ivs.types.thumbnail_configuration_resolution._deserialize_json(
                 data["resolution"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> ThumbnailConfiguration:
         import capo_ivs.types.thumbnail_configuration_storage_list
 
         out["storage"] = (
-            capo_ivs.types.thumbnail_configuration_storage_list.deserialize_json(
+            capo_ivs.types.thumbnail_configuration_storage_list._deserialize_json(
                 data["storage"]
             )
         )

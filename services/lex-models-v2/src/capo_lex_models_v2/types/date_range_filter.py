@@ -16,27 +16,27 @@ class DateRangeFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DateRangeFilter) -> dict:
+def _serialize_json(value: DateRangeFilter) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.timestamp
 
-    out["startDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
+    out["startDateTime"] = capo_lex_models_v2.types.timestamp._serialize_json(
         value["start_date_time"]
     )
     import capo_lex_models_v2.types.timestamp
 
-    out["endDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
+    out["endDateTime"] = capo_lex_models_v2.types.timestamp._serialize_json(
         value["end_date_time"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> DateRangeFilter:
+def _deserialize_json(data: dict) -> DateRangeFilter:
     out: DateRangeFilter = {}  # type: ignore[typeddict-item]
     if data.get("startDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
-        out["start_date_time"] = capo_lex_models_v2.types.timestamp.deserialize_json(
+        out["start_date_time"] = capo_lex_models_v2.types.timestamp._deserialize_json(
             data["startDateTime"]
         )
     else:
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> DateRangeFilter:
     if data.get("endDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
-        out["end_date_time"] = capo_lex_models_v2.types.timestamp.deserialize_json(
+        out["end_date_time"] = capo_lex_models_v2.types.timestamp._deserialize_json(
             data["endDateTime"]
         )
     else:

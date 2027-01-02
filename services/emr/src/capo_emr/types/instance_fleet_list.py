@@ -9,12 +9,12 @@ InstanceFleetList: TypeAlias = list["capo_emr.types.instance_fleet.InstanceFleet
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> InstanceFleetList:
+def _deserialize_aws_json_1_1(data: list) -> InstanceFleetList:
     import capo_emr.types.instance_fleet
 
     out: InstanceFleetList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_emr.types.instance_fleet.deserialize_aws_json_1_1(item))
+        out.append(capo_emr.types.instance_fleet._deserialize_aws_json_1_1(item))
     return out

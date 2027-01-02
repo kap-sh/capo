@@ -9,16 +9,18 @@ ItemList: TypeAlias = list["capo_personalize_events.types.item.Item"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ItemList) -> list:
+def _serialize_json(value: ItemList) -> list:
     import capo_personalize_events.types.item
 
     out: list = []
     for item in value:
-        out.append(capo_personalize_events.types.item.serialize_json(item))
+        out.append(capo_personalize_events.types.item._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: ItemList) -> list[Any]:
+def _redact_sensitive(value: ItemList) -> list[Any]:
     import capo_personalize_events.types.item
 
-    return [capo_personalize_events.types.item.redact_sensitive(item) for item in value]
+    return [
+        capo_personalize_events.types.item._redact_sensitive(item) for item in value
+    ]

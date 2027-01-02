@@ -34,7 +34,7 @@ class PackageDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PackageDetail:
+def _deserialize_aws_json_1_0(data: dict) -> PackageDetail:
     out: PackageDetail = {}  # type: ignore[typeddict-item]
     if data.get("PackageArn") is not None:
         out["package_arn"] = data["PackageArn"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_0(data: dict) -> PackageDetail:
     if data.get("OwnerType") is not None:
         import capo_coda.types.owner_type
 
-        out["owner_type"] = capo_coda.types.owner_type.deserialize_aws_json_1_0(
+        out["owner_type"] = capo_coda.types.owner_type._deserialize_aws_json_1_0(
             data["OwnerType"]
         )
     else:
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_0(data: dict) -> PackageDetail:
         import capo_coda.types.capability_arn_list
 
         out["capability_arns"] = (
-            capo_coda.types.capability_arn_list.deserialize_aws_json_1_0(
+            capo_coda.types.capability_arn_list._deserialize_aws_json_1_0(
                 data["CapabilityArns"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_0(data: dict) -> PackageDetail:
     if data.get("CreatedAt") is not None:
         import capo_coda.types.timestamp
 
-        out["created_at"] = capo_coda.types.timestamp.deserialize_aws_json_1_0(
+        out["created_at"] = capo_coda.types.timestamp._deserialize_aws_json_1_0(
             data["CreatedAt"]
         )
     else:
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_0(data: dict) -> PackageDetail:
     if data.get("UpdatedAt") is not None:
         import capo_coda.types.timestamp
 
-        out["updated_at"] = capo_coda.types.timestamp.deserialize_aws_json_1_0(
+        out["updated_at"] = capo_coda.types.timestamp._deserialize_aws_json_1_0(
             data["UpdatedAt"]
         )
     else:
@@ -89,5 +89,5 @@ def deserialize_aws_json_1_0(data: dict) -> PackageDetail:
     if data.get("Tags") is not None:
         import capo_coda.types.tag_map
 
-        out["tags"] = capo_coda.types.tag_map.deserialize_aws_json_1_0(data["Tags"])
+        out["tags"] = capo_coda.types.tag_map._deserialize_aws_json_1_0(data["Tags"])
     return out

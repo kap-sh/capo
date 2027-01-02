@@ -13,5 +13,5 @@ SessionKeyDerivationMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionKeyDerivationMode) -> str:
+def _serialize_json(value: SessionKeyDerivationMode) -> str:
     return value

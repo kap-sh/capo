@@ -22,7 +22,7 @@ class CreateEventBusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateEventBusRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateEventBusRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "event_source_name" in value:
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: CreateEventBusRequest) -> dict:
     if "tags" in value:
         import capo_cloudwatch_events.types.tag_list
 
-        out["Tags"] = capo_cloudwatch_events.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_cloudwatch_events.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

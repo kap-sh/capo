@@ -17,12 +17,12 @@ class DescribeJobQueuesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeJobQueuesResponse:
+def _deserialize_json(data: dict) -> DescribeJobQueuesResponse:
     out: DescribeJobQueuesResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobQueues") is not None:
         import capo_batch.types.job_queue_detail_list
 
-        out["job_queues"] = capo_batch.types.job_queue_detail_list.deserialize_json(
+        out["job_queues"] = capo_batch.types.job_queue_detail_list._deserialize_json(
             data["jobQueues"]
         )
     if data.get("nextToken") is not None:

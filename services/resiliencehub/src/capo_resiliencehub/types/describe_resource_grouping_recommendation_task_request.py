@@ -17,7 +17,7 @@ class DescribeResourceGroupingRecommendationTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeResourceGroupingRecommendationTaskRequest) -> dict:
+def _serialize_json(value: DescribeResourceGroupingRecommendationTaskRequest) -> dict:
     out: dict = {}
     out["appArn"] = value["app_arn"]
     if "grouping_id" in value:

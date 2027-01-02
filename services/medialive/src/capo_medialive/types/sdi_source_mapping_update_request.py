@@ -19,7 +19,7 @@ class SdiSourceMappingUpdateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SdiSourceMappingUpdateRequest) -> dict:
+def _serialize_json(value: SdiSourceMappingUpdateRequest) -> dict:
     out: dict = {}
     if "card_number" in value:
         out["cardNumber"] = value["card_number"]

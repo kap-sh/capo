@@ -27,14 +27,14 @@ class ListGameServersInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListGameServersInput) -> dict:
+def _serialize_aws_json_1_1(value: ListGameServersInput) -> dict:
     out: dict = {}
     if "game_server_group_name" in value:
         out["GameServerGroupName"] = value["game_server_group_name"]
     if "sort_order" in value:
         import capo_gamelift.types.sort_order
 
-        out["SortOrder"] = capo_gamelift.types.sort_order.serialize_aws_json_1_1(
+        out["SortOrder"] = capo_gamelift.types.sort_order._serialize_aws_json_1_1(
             value["sort_order"]
         )
     if "limit" in value:
@@ -45,14 +45,14 @@ def serialize_aws_json_1_1(value: ListGameServersInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListGameServersInput) -> dict:
+def _serialize_cbor(value: ListGameServersInput) -> dict:
     out: dict = {}
     if "game_server_group_name" in value:
         out["GameServerGroupName"] = value["game_server_group_name"]
     if "sort_order" in value:
         import capo_gamelift.types.sort_order
 
-        out["SortOrder"] = capo_gamelift.types.sort_order.serialize_cbor(
+        out["SortOrder"] = capo_gamelift.types.sort_order._serialize_cbor(
             value["sort_order"]
         )
     if "limit" in value:

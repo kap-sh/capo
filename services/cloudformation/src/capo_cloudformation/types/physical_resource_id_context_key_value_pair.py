@@ -19,7 +19,7 @@ class PhysicalResourceIdContextKeyValuePair(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PhysicalResourceIdContextKeyValuePair:
+def _deserialize_query(el: Element) -> PhysicalResourceIdContextKeyValuePair:
     out: PhysicalResourceIdContextKeyValuePair = {}  # type: ignore[typeddict-item]
     child_key = el.find("Key")
     if child_key is not None:

@@ -25,20 +25,20 @@ class ListSharedProjectsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSharedProjectsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListSharedProjectsInput) -> dict:
     out: dict = {}
     if "sort_by" in value:
         import capo_codebuild.types.shared_resource_sort_by_type
 
         out["sortBy"] = (
-            capo_codebuild.types.shared_resource_sort_by_type.serialize_aws_json_1_1(
+            capo_codebuild.types.shared_resource_sort_by_type._serialize_aws_json_1_1(
                 value["sort_by"]
             )
         )
     if "sort_order" in value:
         import capo_codebuild.types.sort_order_type
 
-        out["sortOrder"] = capo_codebuild.types.sort_order_type.serialize_aws_json_1_1(
+        out["sortOrder"] = capo_codebuild.types.sort_order_type._serialize_aws_json_1_1(
             value["sort_order"]
         )
     if "max_results" in value:
@@ -49,20 +49,20 @@ def serialize_aws_json_1_1(value: ListSharedProjectsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListSharedProjectsInput) -> dict:
+def _serialize_cbor(value: ListSharedProjectsInput) -> dict:
     out: dict = {}
     if "sort_by" in value:
         import capo_codebuild.types.shared_resource_sort_by_type
 
         out["sortBy"] = (
-            capo_codebuild.types.shared_resource_sort_by_type.serialize_cbor(
+            capo_codebuild.types.shared_resource_sort_by_type._serialize_cbor(
                 value["sort_by"]
             )
         )
     if "sort_order" in value:
         import capo_codebuild.types.sort_order_type
 
-        out["sortOrder"] = capo_codebuild.types.sort_order_type.serialize_cbor(
+        out["sortOrder"] = capo_codebuild.types.sort_order_type._serialize_cbor(
             value["sort_order"]
         )
     if "max_results" in value:

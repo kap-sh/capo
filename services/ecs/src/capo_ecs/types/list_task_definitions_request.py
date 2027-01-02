@@ -25,20 +25,20 @@ class ListTaskDefinitionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTaskDefinitionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListTaskDefinitionsRequest) -> dict:
     out: dict = {}
     if "family_prefix" in value:
         out["familyPrefix"] = value["family_prefix"]
     if "status" in value:
         import capo_ecs.types.task_definition_status
 
-        out["status"] = capo_ecs.types.task_definition_status.serialize_aws_json_1_1(
+        out["status"] = capo_ecs.types.task_definition_status._serialize_aws_json_1_1(
             value["status"]
         )
     if "sort" in value:
         import capo_ecs.types.sort_order
 
-        out["sort"] = capo_ecs.types.sort_order.serialize_aws_json_1_1(value["sort"])
+        out["sort"] = capo_ecs.types.sort_order._serialize_aws_json_1_1(value["sort"])
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     if "max_results" in value:

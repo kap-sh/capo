@@ -52,13 +52,13 @@ class FleetLaunchTemplateOverrides(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> FleetLaunchTemplateOverrides:
+def _deserialize_ec2_query(el: Element) -> FleetLaunchTemplateOverrides:
     out: FleetLaunchTemplateOverrides = {}  # type: ignore[typeddict-item]
     child_instance_type = el.find("instanceType")
     if child_instance_type is not None:
         import capo_ec2.types.instance_type
 
-        out["instance_type"] = capo_ec2.types.instance_type.deserialize_ec2_query(
+        out["instance_type"] = capo_ec2.types.instance_type._deserialize_ec2_query(
             child_instance_type
         )
     child_max_price = el.find("maxPrice")
@@ -80,7 +80,7 @@ def deserialize_ec2_query(el: Element) -> FleetLaunchTemplateOverrides:
     if child_placement is not None:
         import capo_ec2.types.placement_response
 
-        out["placement"] = capo_ec2.types.placement_response.deserialize_ec2_query(
+        out["placement"] = capo_ec2.types.placement_response._deserialize_ec2_query(
             child_placement
         )
     child_instance_requirements = el.find("instanceRequirements")
@@ -88,7 +88,7 @@ def deserialize_ec2_query(el: Element) -> FleetLaunchTemplateOverrides:
         import capo_ec2.types.instance_requirements
 
         out["instance_requirements"] = (
-            capo_ec2.types.instance_requirements.deserialize_ec2_query(
+            capo_ec2.types.instance_requirements._deserialize_ec2_query(
                 child_instance_requirements
             )
         )
@@ -100,7 +100,7 @@ def deserialize_ec2_query(el: Element) -> FleetLaunchTemplateOverrides:
         import capo_ec2.types.block_device_mapping_response_list
 
         out["block_device_mappings"] = (
-            capo_ec2.types.block_device_mapping_response_list.deserialize_ec2_query(
+            capo_ec2.types.block_device_mapping_response_list._deserialize_ec2_query(
                 child_block_device_mappings
             )
         )

@@ -8,11 +8,11 @@ class AnyToolChoice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnyToolChoice) -> dict:
+def _serialize_json(value: AnyToolChoice) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> AnyToolChoice:
+def _deserialize_json(data: dict) -> AnyToolChoice:
     out: AnyToolChoice = {}  # type: ignore[typeddict-item]
     return out

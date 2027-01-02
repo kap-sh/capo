@@ -17,18 +17,18 @@ class S3BucketAclGrantConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3BucketAclGrantConfiguration) -> dict:
+def _serialize_json(value: S3BucketAclGrantConfiguration) -> dict:
     out: dict = {}
     out["permission"] = value["permission"]
     import capo_accessanalyzer.types.acl_grantee
 
-    out["grantee"] = capo_accessanalyzer.types.acl_grantee.serialize_json(
+    out["grantee"] = capo_accessanalyzer.types.acl_grantee._serialize_json(
         value["grantee"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> S3BucketAclGrantConfiguration:
+def _deserialize_json(data: dict) -> S3BucketAclGrantConfiguration:
     out: S3BucketAclGrantConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("permission") is not None:
         out["permission"] = data["permission"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> S3BucketAclGrantConfiguration:
     if data.get("grantee") is not None:
         import capo_accessanalyzer.types.acl_grantee
 
-        out["grantee"] = capo_accessanalyzer.types.acl_grantee.deserialize_json(
+        out["grantee"] = capo_accessanalyzer.types.acl_grantee._deserialize_json(
             data["grantee"]
         )
     else:

@@ -24,7 +24,7 @@ class ModifyPrivateDnsNameOptionsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyPrivateDnsNameOptionsRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -35,7 +35,7 @@ def serialize_ec2_query(
     if "private_dns_hostname_type" in value:
         import capo_ec2.types.hostname_type
 
-        capo_ec2.types.hostname_type.serialize_ec2_query(
+        capo_ec2.types.hostname_type._serialize_ec2_query(
             value["private_dns_hostname_type"],
             pairs,
             f"{key_prefix}PrivateDnsHostnameType",

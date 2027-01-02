@@ -13,9 +13,9 @@ InputRotate: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputRotate) -> str:
+def _serialize_json(value: InputRotate) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InputRotate:
+def _deserialize_json(data: str) -> InputRotate:
     return cast(InputRotate, data)

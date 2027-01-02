@@ -25,14 +25,14 @@ class ScanResultThreat(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScanResultThreat:
+def _deserialize_json(data: dict) -> ScanResultThreat:
     out: ScanResultThreat = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("source") is not None:
         import capo_guardduty.types.detection_source
 
-        out["source"] = capo_guardduty.types.detection_source.deserialize_json(
+        out["source"] = capo_guardduty.types.detection_source._deserialize_json(
             data["source"]
         )
     if data.get("count") is not None:
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> ScanResultThreat:
     if data.get("itemDetails") is not None:
         import capo_guardduty.types.item_details_list
 
-        out["item_details"] = capo_guardduty.types.item_details_list.deserialize_json(
+        out["item_details"] = capo_guardduty.types.item_details_list._deserialize_json(
             data["itemDetails"]
         )
     return out

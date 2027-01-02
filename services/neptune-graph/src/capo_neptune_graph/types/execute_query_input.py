@@ -32,30 +32,32 @@ class ExecuteQueryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecuteQueryInput) -> dict:
+def _serialize_json(value: ExecuteQueryInput) -> dict:
     out: dict = {}
     out["query"] = value["query_string"]
     import capo_neptune_graph.types.query_language
 
-    out["language"] = capo_neptune_graph.types.query_language.serialize_json(
+    out["language"] = capo_neptune_graph.types.query_language._serialize_json(
         value["language"]
     )
     if "parameters" in value:
         import capo_neptune_graph.types.document_valued_map
 
-        out["parameters"] = capo_neptune_graph.types.document_valued_map.serialize_json(
-            value["parameters"]
+        out["parameters"] = (
+            capo_neptune_graph.types.document_valued_map._serialize_json(
+                value["parameters"]
+            )
         )
     if "plan_cache" in value:
         import capo_neptune_graph.types.plan_cache_type
 
-        out["planCache"] = capo_neptune_graph.types.plan_cache_type.serialize_json(
+        out["planCache"] = capo_neptune_graph.types.plan_cache_type._serialize_json(
             value["plan_cache"]
         )
     if "explain_mode" in value:
         import capo_neptune_graph.types.explain_mode
 
-        out["explain"] = capo_neptune_graph.types.explain_mode.serialize_json(
+        out["explain"] = capo_neptune_graph.types.explain_mode._serialize_json(
             value["explain_mode"]
         )
     if "query_timeout_milliseconds" in value:

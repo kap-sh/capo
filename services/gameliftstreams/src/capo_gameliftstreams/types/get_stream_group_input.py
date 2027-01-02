@@ -14,6 +14,6 @@ class GetStreamGroupInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetStreamGroupInput) -> dict:
+def _serialize_json(value: GetStreamGroupInput) -> dict:
     out: dict = {}
     return out

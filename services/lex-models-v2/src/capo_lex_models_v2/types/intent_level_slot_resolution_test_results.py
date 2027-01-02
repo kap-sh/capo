@@ -14,13 +14,13 @@ class IntentLevelSlotResolutionTestResults(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntentLevelSlotResolutionTestResults:
+def _deserialize_json(data: dict) -> IntentLevelSlotResolutionTestResults:
     out: IntentLevelSlotResolutionTestResults = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_lex_models_v2.types.intent_level_slot_resolution_test_result_item_list
 
         out["items"] = (
-            capo_lex_models_v2.types.intent_level_slot_resolution_test_result_item_list.deserialize_json(
+            capo_lex_models_v2.types.intent_level_slot_resolution_test_result_item_list._deserialize_json(
                 data["items"]
             )
         )

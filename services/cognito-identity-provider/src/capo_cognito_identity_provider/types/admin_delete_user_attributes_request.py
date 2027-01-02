@@ -22,21 +22,21 @@ class AdminDeleteUserAttributesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdminDeleteUserAttributesRequest) -> dict:
+def _serialize_aws_json_1_1(value: AdminDeleteUserAttributesRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     out["Username"] = value["username"]
     import capo_cognito_identity_provider.types.attribute_name_list_type
 
     out["UserAttributeNames"] = (
-        capo_cognito_identity_provider.types.attribute_name_list_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.attribute_name_list_type._serialize_aws_json_1_1(
             value["user_attribute_names"]
         )
     )
     return out
 
 
-def redact_sensitive(value: AdminDeleteUserAttributesRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AdminDeleteUserAttributesRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:
         out["username"] = "*** Sensitive Data Redacted ***"

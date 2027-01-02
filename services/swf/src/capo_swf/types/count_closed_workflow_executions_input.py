@@ -39,14 +39,14 @@ class CountClosedWorkflowExecutionsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CountClosedWorkflowExecutionsInput) -> dict:
+def _serialize_aws_json_1_0(value: CountClosedWorkflowExecutionsInput) -> dict:
     out: dict = {}
     out["domain"] = value["domain"]
     if "start_time_filter" in value:
         import capo_swf.types.execution_time_filter
 
         out["startTimeFilter"] = (
-            capo_swf.types.execution_time_filter.serialize_aws_json_1_0(
+            capo_swf.types.execution_time_filter._serialize_aws_json_1_0(
                 value["start_time_filter"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_0(value: CountClosedWorkflowExecutionsInput) -> dict:
         import capo_swf.types.execution_time_filter
 
         out["closeTimeFilter"] = (
-            capo_swf.types.execution_time_filter.serialize_aws_json_1_0(
+            capo_swf.types.execution_time_filter._serialize_aws_json_1_0(
                 value["close_time_filter"]
             )
         )
@@ -62,27 +62,27 @@ def serialize_aws_json_1_0(value: CountClosedWorkflowExecutionsInput) -> dict:
         import capo_swf.types.workflow_execution_filter
 
         out["executionFilter"] = (
-            capo_swf.types.workflow_execution_filter.serialize_aws_json_1_0(
+            capo_swf.types.workflow_execution_filter._serialize_aws_json_1_0(
                 value["execution_filter"]
             )
         )
     if "type_filter" in value:
         import capo_swf.types.workflow_type_filter
 
-        out["typeFilter"] = capo_swf.types.workflow_type_filter.serialize_aws_json_1_0(
+        out["typeFilter"] = capo_swf.types.workflow_type_filter._serialize_aws_json_1_0(
             value["type_filter"]
         )
     if "tag_filter" in value:
         import capo_swf.types.tag_filter
 
-        out["tagFilter"] = capo_swf.types.tag_filter.serialize_aws_json_1_0(
+        out["tagFilter"] = capo_swf.types.tag_filter._serialize_aws_json_1_0(
             value["tag_filter"]
         )
     if "close_status_filter" in value:
         import capo_swf.types.close_status_filter
 
         out["closeStatusFilter"] = (
-            capo_swf.types.close_status_filter.serialize_aws_json_1_0(
+            capo_swf.types.close_status_filter._serialize_aws_json_1_0(
                 value["close_status_filter"]
             )
         )

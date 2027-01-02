@@ -30,15 +30,15 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidNextTokenException":
-            raise capo_codedeploy.errors.invalid_next_token_exception.InvalidNextTokenException.from_cbor(
+            raise capo_codedeploy.errors.invalid_next_token_exception.InvalidNextTokenException._from_cbor(
                 data, message, response=response
             )
         case "OperationNotSupportedException":
-            raise capo_codedeploy.errors.operation_not_supported_exception.OperationNotSupportedException.from_cbor(
+            raise capo_codedeploy.errors.operation_not_supported_exception.OperationNotSupportedException._from_cbor(
                 data, message, response=response
             )
         case "ResourceValidationException":
-            raise capo_codedeploy.errors.resource_validation_exception.ResourceValidationException.from_cbor(
+            raise capo_codedeploy.errors.resource_validation_exception.ResourceValidationException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -48,7 +48,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.list_git_hub_account_token_names_output.ListGitHubAccountTokenNamesOutput:
-    out: capo_codedeploy.types.list_git_hub_account_token_names_output.ListGitHubAccountTokenNamesOutput = capo_codedeploy.types.list_git_hub_account_token_names_output.deserialize_cbor(
+    out: capo_codedeploy.types.list_git_hub_account_token_names_output.ListGitHubAccountTokenNamesOutput = capo_codedeploy.types.list_git_hub_account_token_names_output._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -57,7 +57,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.list_git_hub_account_token_names_output.ListGitHubAccountTokenNamesOutput:
-    out: capo_codedeploy.types.list_git_hub_account_token_names_output.ListGitHubAccountTokenNamesOutput = capo_codedeploy.types.list_git_hub_account_token_names_output.deserialize_cbor(
+    out: capo_codedeploy.types.list_git_hub_account_token_names_output.ListGitHubAccountTokenNamesOutput = capo_codedeploy.types.list_git_hub_account_token_names_output._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -112,7 +112,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codedeploy.types.list_git_hub_account_token_names_input.serialize_cbor(
+        capo_codedeploy.types.list_git_hub_account_token_names_input._serialize_cbor(
             input_
         )
     )

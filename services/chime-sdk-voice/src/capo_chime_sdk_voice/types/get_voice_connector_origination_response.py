@@ -14,12 +14,12 @@ class GetVoiceConnectorOriginationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetVoiceConnectorOriginationResponse:
+def _deserialize_json(data: dict) -> GetVoiceConnectorOriginationResponse:
     out: GetVoiceConnectorOriginationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Origination") is not None:
         import capo_chime_sdk_voice.types.origination
 
-        out["origination"] = capo_chime_sdk_voice.types.origination.deserialize_json(
+        out["origination"] = capo_chime_sdk_voice.types.origination._deserialize_json(
             data["Origination"]
         )
     return out

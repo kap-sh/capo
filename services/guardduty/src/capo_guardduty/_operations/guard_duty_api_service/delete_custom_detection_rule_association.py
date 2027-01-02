@@ -33,19 +33,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_guardduty.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_guardduty.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "BadRequestException":
-            raise capo_guardduty.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_guardduty.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "InternalServerErrorException":
-            raise capo_guardduty.errors.internal_server_error_exception.InternalServerErrorException.from_json(
+            raise capo_guardduty.errors.internal_server_error_exception.InternalServerErrorException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_guardduty.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_guardduty.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case _:

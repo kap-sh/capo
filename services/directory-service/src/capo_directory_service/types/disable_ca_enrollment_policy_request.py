@@ -14,14 +14,14 @@ class DisableCAEnrollmentPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisableCAEnrollmentPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: DisableCAEnrollmentPolicyRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DisableCAEnrollmentPolicyRequest) -> dict:
+def _serialize_cbor(value: DisableCAEnrollmentPolicyRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     return out

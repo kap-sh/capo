@@ -15,7 +15,7 @@ class RelatedItemsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelatedItemsConfiguration) -> dict:
+def _serialize_json(value: RelatedItemsConfiguration) -> dict:
     out: dict = {}
     if "comment" in value:
         out["comment"] = value["comment"]

@@ -16,13 +16,13 @@ class SnapshotProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SnapshotProperties:
+def _deserialize_aws_json_1_1(data: dict) -> SnapshotProperties:
     out: SnapshotProperties = {}  # type: ignore[typeddict-item]
     if data.get("PropertyDifferences") is not None:
         import capo_workspaces.types.snapshot_property_difference_list
 
         out["property_differences"] = (
-            capo_workspaces.types.snapshot_property_difference_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.snapshot_property_difference_list._deserialize_aws_json_1_1(
                 data["PropertyDifferences"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SnapshotProperties:
+def _deserialize_cbor(data: dict) -> SnapshotProperties:
     out: SnapshotProperties = {}  # type: ignore[typeddict-item]
     if data.get("PropertyDifferences") is not None:
         import capo_workspaces.types.snapshot_property_difference_list
 
         out["property_differences"] = (
-            capo_workspaces.types.snapshot_property_difference_list.deserialize_cbor(
+            capo_workspaces.types.snapshot_property_difference_list._deserialize_cbor(
                 data["PropertyDifferences"]
             )
         )

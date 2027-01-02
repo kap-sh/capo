@@ -9,13 +9,13 @@ class ExpirationDataRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExpirationDataRule) -> dict:
+def _serialize_json(value: ExpirationDataRule) -> dict:
     out: dict = {}
     out["daysAfterLastAccess"] = value["days_after_last_access"]
     return out
 
 
-def deserialize_json(data: dict) -> ExpirationDataRule:
+def _deserialize_json(data: dict) -> ExpirationDataRule:
     out: ExpirationDataRule = {}  # type: ignore[typeddict-item]
     if data.get("daysAfterLastAccess") is not None:
         out["days_after_last_access"] = data["daysAfterLastAccess"]

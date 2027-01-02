@@ -10,9 +10,9 @@ AntiAlias: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AntiAlias) -> str:
+def _serialize_json(value: AntiAlias) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AntiAlias:
+def _deserialize_json(data: str) -> AntiAlias:
     return cast(AntiAlias, data)

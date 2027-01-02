@@ -24,13 +24,13 @@ class GetArchitectureRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetArchitectureRecommendationsResponse:
+def _deserialize_json(data: dict) -> GetArchitectureRecommendationsResponse:
     out: GetArchitectureRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("lastAuditTimestamp") is not None:
         import capo_route53_recovery_readiness.types.last_audit_timestamp
 
         out["last_audit_timestamp"] = (
-            capo_route53_recovery_readiness.types.last_audit_timestamp.deserialize_json(
+            capo_route53_recovery_readiness.types.last_audit_timestamp._deserialize_json(
                 data["lastAuditTimestamp"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> GetArchitectureRecommendationsResponse:
         import capo_route53_recovery_readiness.types.__list_of_recommendation
 
         out["recommendations"] = (
-            capo_route53_recovery_readiness.types.__list_of_recommendation.deserialize_json(
+            capo_route53_recovery_readiness.types.__list_of_recommendation._deserialize_json(
                 data["recommendations"]
             )
         )

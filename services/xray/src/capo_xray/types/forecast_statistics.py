@@ -16,7 +16,7 @@ class ForecastStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ForecastStatistics:
+def _deserialize_json(data: dict) -> ForecastStatistics:
     out: ForecastStatistics = {}  # type: ignore[typeddict-item]
     if data.get("FaultCountHigh") is not None:
         out["fault_count_high"] = data["FaultCountHigh"]

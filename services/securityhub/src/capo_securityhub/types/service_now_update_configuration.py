@@ -14,7 +14,7 @@ class ServiceNowUpdateConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceNowUpdateConfiguration) -> dict:
+def _serialize_json(value: ServiceNowUpdateConfiguration) -> dict:
     out: dict = {}
     if "secret_arn" in value:
         out["SecretArn"] = value["secret_arn"]

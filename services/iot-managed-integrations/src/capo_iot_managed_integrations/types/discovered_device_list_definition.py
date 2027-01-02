@@ -11,7 +11,7 @@ DiscoveredDeviceListDefinition: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DiscoveredDeviceListDefinition:
+def _deserialize_json(data: list) -> DiscoveredDeviceListDefinition:
     import capo_iot_managed_integrations.types.discovered_device_summary
 
     out: DiscoveredDeviceListDefinition = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> DiscoveredDeviceListDefinition:
         if item is None:
             continue
         out.append(
-            capo_iot_managed_integrations.types.discovered_device_summary.deserialize_json(
+            capo_iot_managed_integrations.types.discovered_device_summary._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: DiscoveredDeviceListDefinition) -> list[Any]:
+def _redact_sensitive(value: DiscoveredDeviceListDefinition) -> list[Any]:
     import capo_iot_managed_integrations.types.discovered_device_summary
 
     return [
-        capo_iot_managed_integrations.types.discovered_device_summary.redact_sensitive(
+        capo_iot_managed_integrations.types.discovered_device_summary._redact_sensitive(
             item
         )
         for item in value

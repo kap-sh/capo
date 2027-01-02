@@ -16,26 +16,26 @@ class KbInferenceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KbInferenceConfig) -> dict:
+def _serialize_json(value: KbInferenceConfig) -> dict:
     out: dict = {}
     if "text_inference_config" in value:
         import capo_bedrock.types.text_inference_config
 
         out["textInferenceConfig"] = (
-            capo_bedrock.types.text_inference_config.serialize_json(
+            capo_bedrock.types.text_inference_config._serialize_json(
                 value["text_inference_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> KbInferenceConfig:
+def _deserialize_json(data: dict) -> KbInferenceConfig:
     out: KbInferenceConfig = {}  # type: ignore[typeddict-item]
     if data.get("textInferenceConfig") is not None:
         import capo_bedrock.types.text_inference_config
 
         out["text_inference_config"] = (
-            capo_bedrock.types.text_inference_config.deserialize_json(
+            capo_bedrock.types.text_inference_config._deserialize_json(
                 data["textInferenceConfig"]
             )
         )

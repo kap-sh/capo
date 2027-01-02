@@ -11,18 +11,18 @@ AccessControlAttributeList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccessControlAttributeList) -> list:
+def _serialize_aws_json_1_1(value: AccessControlAttributeList) -> list:
     import capo_sso_admin.types.access_control_attribute
 
     out: list = []
     for item in value:
         out.append(
-            capo_sso_admin.types.access_control_attribute.serialize_aws_json_1_1(item)
+            capo_sso_admin.types.access_control_attribute._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> AccessControlAttributeList:
+def _deserialize_aws_json_1_1(data: list) -> AccessControlAttributeList:
     import capo_sso_admin.types.access_control_attribute
 
     out: AccessControlAttributeList = []
@@ -30,6 +30,8 @@ def deserialize_aws_json_1_1(data: list) -> AccessControlAttributeList:
         if item is None:
             continue
         out.append(
-            capo_sso_admin.types.access_control_attribute.deserialize_aws_json_1_1(item)
+            capo_sso_admin.types.access_control_attribute._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

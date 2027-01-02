@@ -14,7 +14,7 @@ class CompleteOAuthSessionBindingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompleteOAuthSessionBindingRequest) -> dict:
+def _serialize_json(value: CompleteOAuthSessionBindingRequest) -> dict:
     out: dict = {}
     out["sessionUri"] = value["session_uri"]
     return out

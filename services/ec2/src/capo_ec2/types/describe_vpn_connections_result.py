@@ -16,26 +16,26 @@ class DescribeVpnConnectionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeVpnConnectionsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeVpnConnectionsResult:
     out: DescribeVpnConnectionsResult = {}  # type: ignore[typeddict-item]
     child_vpn_connections = el.find("vpnConnectionSet")
     if child_vpn_connections is not None:
         import capo_ec2.types.vpn_connection_list
 
         out["vpn_connections"] = (
-            capo_ec2.types.vpn_connection_list.deserialize_ec2_query(
+            capo_ec2.types.vpn_connection_list._deserialize_ec2_query(
                 child_vpn_connections
             )
         )
     return out
 
 
-def redact_sensitive(value: DescribeVpnConnectionsResult) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeVpnConnectionsResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "vpn_connections" in value:
         import capo_ec2.types.vpn_connection_list
 
-        out["vpn_connections"] = capo_ec2.types.vpn_connection_list.redact_sensitive(
+        out["vpn_connections"] = capo_ec2.types.vpn_connection_list._redact_sensitive(
             value["vpn_connections"]
         )
     return out

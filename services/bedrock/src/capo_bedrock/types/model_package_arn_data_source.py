@@ -14,7 +14,7 @@ class ModelPackageArnDataSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelPackageArnDataSource) -> dict:
+def _serialize_json(value: ModelPackageArnDataSource) -> dict:
     out: dict = {}
     out["modelPackageArn"] = value["model_package_arn"]
     return out

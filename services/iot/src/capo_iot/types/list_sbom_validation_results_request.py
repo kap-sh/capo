@@ -30,6 +30,6 @@ class ListSbomValidationResultsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSbomValidationResultsRequest) -> dict:
+def _serialize_json(value: ListSbomValidationResultsRequest) -> dict:
     out: dict = {}
     return out

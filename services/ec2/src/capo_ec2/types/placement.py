@@ -41,7 +41,7 @@ class Placement(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: Placement, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -60,7 +60,7 @@ def serialize_ec2_query(
     if "tenancy" in value:
         import capo_ec2.types.tenancy
 
-        capo_ec2.types.tenancy.serialize_ec2_query(
+        capo_ec2.types.tenancy._serialize_ec2_query(
             value["tenancy"], pairs, f"{key_prefix}Tenancy"
         )
     if "spread_domain" in value:
@@ -75,7 +75,7 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}AvailabilityZone", str(value["availability_zone"])))
 
 
-def deserialize_ec2_query(el: Element) -> Placement:
+def _deserialize_ec2_query(el: Element) -> Placement:
     out: Placement = {}  # type: ignore[typeddict-item]
     child_availability_zone_id = el.find("availabilityZoneId")
     if child_availability_zone_id is not None:
@@ -96,7 +96,7 @@ def deserialize_ec2_query(el: Element) -> Placement:
     if child_tenancy is not None:
         import capo_ec2.types.tenancy
 
-        out["tenancy"] = capo_ec2.types.tenancy.deserialize_ec2_query(child_tenancy)
+        out["tenancy"] = capo_ec2.types.tenancy._deserialize_ec2_query(child_tenancy)
     child_spread_domain = el.find("spreadDomain")
     if child_spread_domain is not None:
         out["spread_domain"] = str(child_spread_domain.text or "")

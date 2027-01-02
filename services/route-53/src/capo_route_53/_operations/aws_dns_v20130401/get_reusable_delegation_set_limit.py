@@ -46,11 +46,11 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchDelegationSet":
-            raise capo_route_53.errors.no_such_delegation_set.NoSuchDelegationSet.from_xml(
+            raise capo_route_53.errors.no_such_delegation_set.NoSuchDelegationSet._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -60,7 +60,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.get_reusable_delegation_set_limit_response.GetReusableDelegationSetLimitResponse:
-    out: capo_route_53.types.get_reusable_delegation_set_limit_response.GetReusableDelegationSetLimitResponse = capo_route_53.types.get_reusable_delegation_set_limit_response.deserialize_xml(
+    out: capo_route_53.types.get_reusable_delegation_set_limit_response.GetReusableDelegationSetLimitResponse = capo_route_53.types.get_reusable_delegation_set_limit_response._deserialize_xml(
         fromstring(response.read())
     )
     return out
@@ -69,7 +69,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.get_reusable_delegation_set_limit_response.GetReusableDelegationSetLimitResponse:
-    out: capo_route_53.types.get_reusable_delegation_set_limit_response.GetReusableDelegationSetLimitResponse = capo_route_53.types.get_reusable_delegation_set_limit_response.deserialize_xml(
+    out: capo_route_53.types.get_reusable_delegation_set_limit_response.GetReusableDelegationSetLimitResponse = capo_route_53.types.get_reusable_delegation_set_limit_response._deserialize_xml(
         fromstring(await response.aread())
     )
     return out
@@ -127,7 +127,7 @@ def build_request(
     url = url.replace(
         "{Type}",
         quote(
-            capo_route_53.types.reusable_delegation_set_limit_type.to_xml_text(
+            capo_route_53.types.reusable_delegation_set_limit_type._to_xml_text(
                 input_["type"]
             ),
             safe="",

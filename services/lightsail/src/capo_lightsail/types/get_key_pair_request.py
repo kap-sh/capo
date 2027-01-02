@@ -14,7 +14,7 @@ class GetKeyPairRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetKeyPairRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetKeyPairRequest) -> dict:
     out: dict = {}
     out["keyPairName"] = value["key_pair_name"]
     return out

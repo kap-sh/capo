@@ -19,23 +19,25 @@ class RevealConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RevealConfiguration) -> dict:
+def _serialize_json(value: RevealConfiguration) -> dict:
     out: dict = {}
     if "kms_key_id" in value:
         out["kmsKeyId"] = value["kms_key_id"]
     if "status" in value:
         import capo_macie2.types.reveal_status
 
-        out["status"] = capo_macie2.types.reveal_status.serialize_json(value["status"])
+        out["status"] = capo_macie2.types.reveal_status._serialize_json(value["status"])
     return out
 
 
-def deserialize_json(data: dict) -> RevealConfiguration:
+def _deserialize_json(data: dict) -> RevealConfiguration:
     out: RevealConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("kmsKeyId") is not None:
         out["kms_key_id"] = data["kmsKeyId"]
     if data.get("status") is not None:
         import capo_macie2.types.reveal_status
 
-        out["status"] = capo_macie2.types.reveal_status.deserialize_json(data["status"])
+        out["status"] = capo_macie2.types.reveal_status._deserialize_json(
+            data["status"]
+        )
     return out

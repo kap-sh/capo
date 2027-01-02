@@ -10,9 +10,9 @@ Mpeg2TimecodeInsertionBehavior: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mpeg2TimecodeInsertionBehavior) -> str:
+def _serialize_json(value: Mpeg2TimecodeInsertionBehavior) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Mpeg2TimecodeInsertionBehavior:
+def _deserialize_json(data: str) -> Mpeg2TimecodeInsertionBehavior:
     return cast(Mpeg2TimecodeInsertionBehavior, data)

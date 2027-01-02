@@ -14,7 +14,7 @@ class CreateFilterResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateFilterResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateFilterResponse:
     out: CreateFilterResponse = {}  # type: ignore[typeddict-item]
     if data.get("filterArn") is not None:
         out["filter_arn"] = data["filterArn"]

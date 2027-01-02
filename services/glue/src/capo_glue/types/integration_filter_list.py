@@ -11,10 +11,10 @@ IntegrationFilterList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IntegrationFilterList) -> list:
+def _serialize_aws_json_1_1(value: IntegrationFilterList) -> list:
     import capo_glue.types.integration_filter
 
     out: list = []
     for item in value:
-        out.append(capo_glue.types.integration_filter.serialize_aws_json_1_1(item))
+        out.append(capo_glue.types.integration_filter._serialize_aws_json_1_1(item))
     return out

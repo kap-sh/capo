@@ -26,7 +26,7 @@ class PartnerAppSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PartnerAppSummary:
+def _deserialize_aws_json_1_1(data: dict) -> PartnerAppSummary:
     out: PartnerAppSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -35,21 +35,21 @@ def deserialize_aws_json_1_1(data: dict) -> PartnerAppSummary:
     if data.get("Type") is not None:
         import capo_sagemaker.types.partner_app_type
 
-        out["type"] = capo_sagemaker.types.partner_app_type.deserialize_aws_json_1_1(
+        out["type"] = capo_sagemaker.types.partner_app_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("Status") is not None:
         import capo_sagemaker.types.partner_app_status
 
         out["status"] = (
-            capo_sagemaker.types.partner_app_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.partner_app_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     return out

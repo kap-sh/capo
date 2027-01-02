@@ -20,7 +20,7 @@ class S3Object(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3Object) -> dict:
+def _serialize_aws_json_1_1(value: S3Object) -> dict:
     out: dict = {}
     if "bucket" in value:
         out["Bucket"] = value["bucket"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: S3Object) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3Object:
+def _deserialize_aws_json_1_1(data: dict) -> S3Object:
     out: S3Object = {}  # type: ignore[typeddict-item]
     if data.get("Bucket") is not None:
         out["bucket"] = data["Bucket"]

@@ -23,7 +23,7 @@ class CreateKeysAndCertificateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateKeysAndCertificateResponse:
+def _deserialize_json(data: dict) -> CreateKeysAndCertificateResponse:
     out: CreateKeysAndCertificateResponse = {}  # type: ignore[typeddict-item]
     if data.get("certificateArn") is not None:
         out["certificate_arn"] = data["certificateArn"]
@@ -34,14 +34,14 @@ def deserialize_json(data: dict) -> CreateKeysAndCertificateResponse:
     if data.get("keyPair") is not None:
         import capo_iot.types.key_pair
 
-        out["key_pair"] = capo_iot.types.key_pair.deserialize_json(data["keyPair"])
+        out["key_pair"] = capo_iot.types.key_pair._deserialize_json(data["keyPair"])
     return out
 
 
-def redact_sensitive(value: CreateKeysAndCertificateResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateKeysAndCertificateResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key_pair" in value:
         import capo_iot.types.key_pair
 
-        out["key_pair"] = capo_iot.types.key_pair.redact_sensitive(value["key_pair"])
+        out["key_pair"] = capo_iot.types.key_pair._redact_sensitive(value["key_pair"])
     return out

@@ -34,13 +34,13 @@ class MetricDataQuery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricDataQuery) -> dict:
+def _serialize_json(value: MetricDataQuery) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     if "metric_stat" in value:
         import capo_application_signals.types.metric_stat
 
-        out["MetricStat"] = capo_application_signals.types.metric_stat.serialize_json(
+        out["MetricStat"] = capo_application_signals.types.metric_stat._serialize_json(
             value["metric_stat"]
         )
     if "expression" in value:
@@ -56,7 +56,7 @@ def serialize_json(value: MetricDataQuery) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MetricDataQuery:
+def _deserialize_json(data: dict) -> MetricDataQuery:
     out: MetricDataQuery = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> MetricDataQuery:
         import capo_application_signals.types.metric_stat
 
         out["metric_stat"] = (
-            capo_application_signals.types.metric_stat.deserialize_json(
+            capo_application_signals.types.metric_stat._deserialize_json(
                 data["MetricStat"]
             )
         )

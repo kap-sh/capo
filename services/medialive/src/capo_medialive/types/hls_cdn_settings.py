@@ -29,13 +29,13 @@ class HlsCdnSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsCdnSettings) -> dict:
+def _serialize_json(value: HlsCdnSettings) -> dict:
     out: dict = {}
     if "hls_akamai_settings" in value:
         import capo_medialive.types.hls_akamai_settings
 
         out["hlsAkamaiSettings"] = (
-            capo_medialive.types.hls_akamai_settings.serialize_json(
+            capo_medialive.types.hls_akamai_settings._serialize_json(
                 value["hls_akamai_settings"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_json(value: HlsCdnSettings) -> dict:
         import capo_medialive.types.hls_basic_put_settings
 
         out["hlsBasicPutSettings"] = (
-            capo_medialive.types.hls_basic_put_settings.serialize_json(
+            capo_medialive.types.hls_basic_put_settings._serialize_json(
                 value["hls_basic_put_settings"]
             )
         )
@@ -51,34 +51,34 @@ def serialize_json(value: HlsCdnSettings) -> dict:
         import capo_medialive.types.hls_media_store_settings
 
         out["hlsMediaStoreSettings"] = (
-            capo_medialive.types.hls_media_store_settings.serialize_json(
+            capo_medialive.types.hls_media_store_settings._serialize_json(
                 value["hls_media_store_settings"]
             )
         )
     if "hls_s3_settings" in value:
         import capo_medialive.types.hls_s3_settings
 
-        out["hlsS3Settings"] = capo_medialive.types.hls_s3_settings.serialize_json(
+        out["hlsS3Settings"] = capo_medialive.types.hls_s3_settings._serialize_json(
             value["hls_s3_settings"]
         )
     if "hls_webdav_settings" in value:
         import capo_medialive.types.hls_webdav_settings
 
         out["hlsWebdavSettings"] = (
-            capo_medialive.types.hls_webdav_settings.serialize_json(
+            capo_medialive.types.hls_webdav_settings._serialize_json(
                 value["hls_webdav_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> HlsCdnSettings:
+def _deserialize_json(data: dict) -> HlsCdnSettings:
     out: HlsCdnSettings = {}  # type: ignore[typeddict-item]
     if data.get("hlsAkamaiSettings") is not None:
         import capo_medialive.types.hls_akamai_settings
 
         out["hls_akamai_settings"] = (
-            capo_medialive.types.hls_akamai_settings.deserialize_json(
+            capo_medialive.types.hls_akamai_settings._deserialize_json(
                 data["hlsAkamaiSettings"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> HlsCdnSettings:
         import capo_medialive.types.hls_basic_put_settings
 
         out["hls_basic_put_settings"] = (
-            capo_medialive.types.hls_basic_put_settings.deserialize_json(
+            capo_medialive.types.hls_basic_put_settings._deserialize_json(
                 data["hlsBasicPutSettings"]
             )
         )
@@ -94,21 +94,21 @@ def deserialize_json(data: dict) -> HlsCdnSettings:
         import capo_medialive.types.hls_media_store_settings
 
         out["hls_media_store_settings"] = (
-            capo_medialive.types.hls_media_store_settings.deserialize_json(
+            capo_medialive.types.hls_media_store_settings._deserialize_json(
                 data["hlsMediaStoreSettings"]
             )
         )
     if data.get("hlsS3Settings") is not None:
         import capo_medialive.types.hls_s3_settings
 
-        out["hls_s3_settings"] = capo_medialive.types.hls_s3_settings.deserialize_json(
+        out["hls_s3_settings"] = capo_medialive.types.hls_s3_settings._deserialize_json(
             data["hlsS3Settings"]
         )
     if data.get("hlsWebdavSettings") is not None:
         import capo_medialive.types.hls_webdav_settings
 
         out["hls_webdav_settings"] = (
-            capo_medialive.types.hls_webdav_settings.deserialize_json(
+            capo_medialive.types.hls_webdav_settings._deserialize_json(
                 data["hlsWebdavSettings"]
             )
         )

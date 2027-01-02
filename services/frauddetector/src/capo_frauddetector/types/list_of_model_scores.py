@@ -9,12 +9,14 @@ ListOfModelScores: TypeAlias = list["capo_frauddetector.types.model_scores.Model
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ListOfModelScores:
+def _deserialize_aws_json_1_1(data: list) -> ListOfModelScores:
     import capo_frauddetector.types.model_scores
 
     out: ListOfModelScores = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_frauddetector.types.model_scores.deserialize_aws_json_1_1(item))
+        out.append(
+            capo_frauddetector.types.model_scores._deserialize_aws_json_1_1(item)
+        )
     return out

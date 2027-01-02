@@ -16,7 +16,7 @@ class PortRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PortRange) -> dict:
+def _serialize_json(value: PortRange) -> dict:
     out: dict = {}
     out["startPort"] = value["start_port"]
     out["endPort"] = value["end_port"]

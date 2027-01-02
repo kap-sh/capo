@@ -92,7 +92,7 @@ class GetNotebookRunOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetNotebookRunOutput:
+def _deserialize_json(data: dict) -> GetNotebookRunOutput:
     out: GetNotebookRunOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> GetNotebookRunOutput:
     if data.get("status") is not None:
         import capo_datazone.types.notebook_run_status
 
-        out["status"] = capo_datazone.types.notebook_run_status.deserialize_json(
+        out["status"] = capo_datazone.types.notebook_run_status._deserialize_json(
             data["status"]
         )
     else:
@@ -127,26 +127,26 @@ def deserialize_json(data: dict) -> GetNotebookRunOutput:
     if data.get("cellOrder") is not None:
         import capo_datazone.types.cell_order
 
-        out["cell_order"] = capo_datazone.types.cell_order.deserialize_json(
+        out["cell_order"] = capo_datazone.types.cell_order._deserialize_json(
             data["cellOrder"]
         )
     if data.get("metadata") is not None:
         import capo_datazone.types.metadata
 
-        out["metadata"] = capo_datazone.types.metadata.deserialize_json(
+        out["metadata"] = capo_datazone.types.metadata._deserialize_json(
             data["metadata"]
         )
     if data.get("parameters") is not None:
         import capo_datazone.types.parameters
 
-        out["parameters"] = capo_datazone.types.parameters.deserialize_json(
+        out["parameters"] = capo_datazone.types.parameters._deserialize_json(
             data["parameters"]
         )
     if data.get("computeConfiguration") is not None:
         import capo_datazone.types.compute_config
 
         out["compute_configuration"] = (
-            capo_datazone.types.compute_config.deserialize_json(
+            capo_datazone.types.compute_config._deserialize_json(
                 data["computeConfiguration"]
             )
         )
@@ -154,7 +154,7 @@ def deserialize_json(data: dict) -> GetNotebookRunOutput:
         import capo_datazone.types.network_config
 
         out["network_configuration"] = (
-            capo_datazone.types.network_config.deserialize_json(
+            capo_datazone.types.network_config._deserialize_json(
                 data["networkConfiguration"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_json(data: dict) -> GetNotebookRunOutput:
         import capo_datazone.types.timeout_config
 
         out["timeout_configuration"] = (
-            capo_datazone.types.timeout_config.deserialize_json(
+            capo_datazone.types.timeout_config._deserialize_json(
                 data["timeoutConfiguration"]
             )
         )
@@ -170,7 +170,7 @@ def deserialize_json(data: dict) -> GetNotebookRunOutput:
         import capo_datazone.types.environment_config
 
         out["environment_configuration"] = (
-            capo_datazone.types.environment_config.deserialize_json(
+            capo_datazone.types.environment_config._deserialize_json(
                 data["environmentConfiguration"]
             )
         )
@@ -178,7 +178,7 @@ def deserialize_json(data: dict) -> GetNotebookRunOutput:
         import capo_datazone.types.storage_config
 
         out["storage_configuration"] = (
-            capo_datazone.types.storage_config.deserialize_json(
+            capo_datazone.types.storage_config._deserialize_json(
                 data["storageConfiguration"]
             )
         )
@@ -186,26 +186,26 @@ def deserialize_json(data: dict) -> GetNotebookRunOutput:
         import capo_datazone.types.notification_config
 
         out["notification_configuration"] = (
-            capo_datazone.types.notification_config.deserialize_json(
+            capo_datazone.types.notification_config._deserialize_json(
                 data["notificationConfiguration"]
             )
         )
     if data.get("triggerSource") is not None:
         import capo_datazone.types.trigger_source
 
-        out["trigger_source"] = capo_datazone.types.trigger_source.deserialize_json(
+        out["trigger_source"] = capo_datazone.types.trigger_source._deserialize_json(
             data["triggerSource"]
         )
     if data.get("error") is not None:
         import capo_datazone.types.notebook_run_error
 
-        out["error"] = capo_datazone.types.notebook_run_error.deserialize_json(
+        out["error"] = capo_datazone.types.notebook_run_error._deserialize_json(
             data["error"]
         )
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     if data.get("createdBy") is not None:
@@ -213,7 +213,7 @@ def deserialize_json(data: dict) -> GetNotebookRunOutput:
     if data.get("updatedAt") is not None:
         import capo_datazone.types.updated_at
 
-        out["updated_at"] = capo_datazone.types.updated_at.deserialize_json(
+        out["updated_at"] = capo_datazone.types.updated_at._deserialize_json(
             data["updatedAt"]
         )
     if data.get("updatedBy") is not None:
@@ -221,24 +221,24 @@ def deserialize_json(data: dict) -> GetNotebookRunOutput:
     if data.get("startedAt") is not None:
         import capo_datazone.types._prelude.timestamp
 
-        out["started_at"] = capo_datazone.types._prelude.timestamp.deserialize_json(
+        out["started_at"] = capo_datazone.types._prelude.timestamp._deserialize_json(
             data["startedAt"]
         )
     if data.get("completedAt") is not None:
         import capo_datazone.types._prelude.timestamp
 
-        out["completed_at"] = capo_datazone.types._prelude.timestamp.deserialize_json(
+        out["completed_at"] = capo_datazone.types._prelude.timestamp._deserialize_json(
             data["completedAt"]
         )
     return out
 
 
-def redact_sensitive(value: GetNotebookRunOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetNotebookRunOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "metadata" in value:
         import capo_datazone.types.metadata
 
-        out["metadata"] = capo_datazone.types.metadata.redact_sensitive(
+        out["metadata"] = capo_datazone.types.metadata._redact_sensitive(
             value["metadata"]
         )
     if "parameters" in value:

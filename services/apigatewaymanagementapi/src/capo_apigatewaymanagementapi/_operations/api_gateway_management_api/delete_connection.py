@@ -34,15 +34,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ForbiddenException":
-            raise capo_apigatewaymanagementapi.errors.forbidden_exception.ForbiddenException.from_json(
+            raise capo_apigatewaymanagementapi.errors.forbidden_exception.ForbiddenException._from_json(
                 data, message, response=response
             )
         case "GoneException":
-            raise capo_apigatewaymanagementapi.errors.gone_exception.GoneException.from_json(
+            raise capo_apigatewaymanagementapi.errors.gone_exception.GoneException._from_json(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_apigatewaymanagementapi.errors.limit_exceeded_exception.LimitExceededException.from_json(
+            raise capo_apigatewaymanagementapi.errors.limit_exceeded_exception.LimitExceededException._from_json(
                 data, message, response=response
             )
         case _:

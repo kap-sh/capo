@@ -17,7 +17,7 @@ class CreateBackendAuthIdentityPoolConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBackendAuthIdentityPoolConfig) -> dict:
+def _serialize_json(value: CreateBackendAuthIdentityPoolConfig) -> dict:
     out: dict = {}
     if "identity_pool_name" in value:
         out["identityPoolName"] = value["identity_pool_name"]
@@ -26,7 +26,7 @@ def serialize_json(value: CreateBackendAuthIdentityPoolConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateBackendAuthIdentityPoolConfig:
+def _deserialize_json(data: dict) -> CreateBackendAuthIdentityPoolConfig:
     out: CreateBackendAuthIdentityPoolConfig = {}  # type: ignore[typeddict-item]
     if data.get("identityPoolName") is not None:
         out["identity_pool_name"] = data["identityPoolName"]

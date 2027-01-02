@@ -20,14 +20,14 @@ class StartAccessRequestRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartAccessRequestRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartAccessRequestRequest) -> dict:
     out: dict = {}
     out["Reason"] = value["reason"]
     import capo_ssm.types.targets
 
-    out["Targets"] = capo_ssm.types.targets.serialize_aws_json_1_1(value["targets"])
+    out["Targets"] = capo_ssm.types.targets._serialize_aws_json_1_1(value["targets"])
     if "tags" in value:
         import capo_ssm.types.tag_list
 
-        out["Tags"] = capo_ssm.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_ssm.types.tag_list._serialize_aws_json_1_1(value["tags"])
     return out

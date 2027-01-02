@@ -34,7 +34,7 @@ class UpdateGameServerGroupInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateGameServerGroupInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateGameServerGroupInput) -> dict:
     out: dict = {}
     if "game_server_group_name" in value:
         out["GameServerGroupName"] = value["game_server_group_name"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: UpdateGameServerGroupInput) -> dict:
         import capo_gamelift.types.instance_definitions
 
         out["InstanceDefinitions"] = (
-            capo_gamelift.types.instance_definitions.serialize_aws_json_1_1(
+            capo_gamelift.types.instance_definitions._serialize_aws_json_1_1(
                 value["instance_definitions"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: UpdateGameServerGroupInput) -> dict:
         import capo_gamelift.types.game_server_protection_policy
 
         out["GameServerProtectionPolicy"] = (
-            capo_gamelift.types.game_server_protection_policy.serialize_aws_json_1_1(
+            capo_gamelift.types.game_server_protection_policy._serialize_aws_json_1_1(
                 value["game_server_protection_policy"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: UpdateGameServerGroupInput) -> dict:
         import capo_gamelift.types.balancing_strategy
 
         out["BalancingStrategy"] = (
-            capo_gamelift.types.balancing_strategy.serialize_aws_json_1_1(
+            capo_gamelift.types.balancing_strategy._serialize_aws_json_1_1(
                 value["balancing_strategy"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: UpdateGameServerGroupInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateGameServerGroupInput) -> dict:
+def _serialize_cbor(value: UpdateGameServerGroupInput) -> dict:
     out: dict = {}
     if "game_server_group_name" in value:
         out["GameServerGroupName"] = value["game_server_group_name"]
@@ -78,7 +78,7 @@ def serialize_cbor(value: UpdateGameServerGroupInput) -> dict:
         import capo_gamelift.types.instance_definitions
 
         out["InstanceDefinitions"] = (
-            capo_gamelift.types.instance_definitions.serialize_cbor(
+            capo_gamelift.types.instance_definitions._serialize_cbor(
                 value["instance_definitions"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_cbor(value: UpdateGameServerGroupInput) -> dict:
         import capo_gamelift.types.game_server_protection_policy
 
         out["GameServerProtectionPolicy"] = (
-            capo_gamelift.types.game_server_protection_policy.serialize_cbor(
+            capo_gamelift.types.game_server_protection_policy._serialize_cbor(
                 value["game_server_protection_policy"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_cbor(value: UpdateGameServerGroupInput) -> dict:
         import capo_gamelift.types.balancing_strategy
 
         out["BalancingStrategy"] = (
-            capo_gamelift.types.balancing_strategy.serialize_cbor(
+            capo_gamelift.types.balancing_strategy._serialize_cbor(
                 value["balancing_strategy"]
             )
         )

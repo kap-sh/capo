@@ -14,14 +14,14 @@ class AwsEc2LaunchTemplateDataMaintenanceOptionsDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2LaunchTemplateDataMaintenanceOptionsDetails) -> dict:
+def _serialize_json(value: AwsEc2LaunchTemplateDataMaintenanceOptionsDetails) -> dict:
     out: dict = {}
     if "auto_recovery" in value:
         out["AutoRecovery"] = value["auto_recovery"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataMaintenanceOptionsDetails:
+def _deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataMaintenanceOptionsDetails:
     out: AwsEc2LaunchTemplateDataMaintenanceOptionsDetails = {}  # type: ignore[typeddict-item]
     if data.get("AutoRecovery") is not None:
         out["auto_recovery"] = data["AutoRecovery"]

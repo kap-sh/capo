@@ -21,7 +21,7 @@ CapabilityConfiguration: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CapabilityConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: CapabilityConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CapabilityConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_aws_json_1_0(value: CapabilityConfiguration) -> dict:
         import capo_b2bi.types.edi_configuration
 
         return {
-            "edi": capo_b2bi.types.edi_configuration.serialize_aws_json_1_0(
+            "edi": capo_b2bi.types.edi_configuration._serialize_aws_json_1_0(
                 value["edi"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_aws_json_1_0(value: CapabilityConfiguration) -> dict:
         raise SerializationError("CapabilityConfiguration: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> CapabilityConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> CapabilityConfiguration:
     if data.get("edi") is not None:
         import capo_b2bi.types.edi_configuration
 
         return {
-            "edi": capo_b2bi.types.edi_configuration.deserialize_aws_json_1_0(
+            "edi": capo_b2bi.types.edi_configuration._deserialize_aws_json_1_0(
                 data["edi"]
             )
         }

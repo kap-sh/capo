@@ -21,12 +21,12 @@ class RuleScope(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleScope) -> dict:
+def _serialize_json(value: RuleScope) -> dict:
     out: dict = {}
     if "asset_type" in value:
         import capo_datazone.types.asset_types_for_rule
 
-        out["assetType"] = capo_datazone.types.asset_types_for_rule.serialize_json(
+        out["assetType"] = capo_datazone.types.asset_types_for_rule._serialize_json(
             value["asset_type"]
         )
     if "data_product" in value:
@@ -34,18 +34,18 @@ def serialize_json(value: RuleScope) -> dict:
     if "project" in value:
         import capo_datazone.types.projects_for_rule
 
-        out["project"] = capo_datazone.types.projects_for_rule.serialize_json(
+        out["project"] = capo_datazone.types.projects_for_rule._serialize_json(
             value["project"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> RuleScope:
+def _deserialize_json(data: dict) -> RuleScope:
     out: RuleScope = {}  # type: ignore[typeddict-item]
     if data.get("assetType") is not None:
         import capo_datazone.types.asset_types_for_rule
 
-        out["asset_type"] = capo_datazone.types.asset_types_for_rule.deserialize_json(
+        out["asset_type"] = capo_datazone.types.asset_types_for_rule._deserialize_json(
             data["assetType"]
         )
     if data.get("dataProduct") is not None:
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> RuleScope:
     if data.get("project") is not None:
         import capo_datazone.types.projects_for_rule
 
-        out["project"] = capo_datazone.types.projects_for_rule.deserialize_json(
+        out["project"] = capo_datazone.types.projects_for_rule._deserialize_json(
             data["project"]
         )
     return out

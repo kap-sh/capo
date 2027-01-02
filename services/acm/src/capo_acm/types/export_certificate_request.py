@@ -17,18 +17,18 @@ class ExportCertificateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExportCertificateRequest) -> dict:
+def _serialize_aws_json_1_1(value: ExportCertificateRequest) -> dict:
     out: dict = {}
     out["CertificateArn"] = value["certificate_arn"]
     import capo_acm.types.passphrase_blob
 
-    out["Passphrase"] = capo_acm.types.passphrase_blob.serialize_aws_json_1_1(
+    out["Passphrase"] = capo_acm.types.passphrase_blob._serialize_aws_json_1_1(
         value["passphrase"]
     )
     return out
 
 
-def redact_sensitive(value: ExportCertificateRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ExportCertificateRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "passphrase" in value:
         out["passphrase"] = "*** Sensitive Data Redacted ***"

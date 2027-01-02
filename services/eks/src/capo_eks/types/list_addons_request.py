@@ -22,6 +22,6 @@ class ListAddonsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAddonsRequest) -> dict:
+def _serialize_json(value: ListAddonsRequest) -> dict:
     out: dict = {}
     return out

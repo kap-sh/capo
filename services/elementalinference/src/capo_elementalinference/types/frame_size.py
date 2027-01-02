@@ -11,14 +11,14 @@ class FrameSize(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FrameSize) -> dict:
+def _serialize_json(value: FrameSize) -> dict:
     out: dict = {}
     out["widthPixels"] = value["width_pixels"]
     out["heightPixels"] = value["height_pixels"]
     return out
 
 
-def deserialize_json(data: dict) -> FrameSize:
+def _deserialize_json(data: dict) -> FrameSize:
     out: FrameSize = {}  # type: ignore[typeddict-item]
     if data.get("widthPixels") is not None:
         out["width_pixels"] = data["widthPixels"]

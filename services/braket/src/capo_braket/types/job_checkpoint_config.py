@@ -17,7 +17,7 @@ class JobCheckpointConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobCheckpointConfig) -> dict:
+def _serialize_json(value: JobCheckpointConfig) -> dict:
     out: dict = {}
     if "local_path" in value:
         out["localPath"] = value["local_path"]
@@ -25,7 +25,7 @@ def serialize_json(value: JobCheckpointConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> JobCheckpointConfig:
+def _deserialize_json(data: dict) -> JobCheckpointConfig:
     out: JobCheckpointConfig = {}  # type: ignore[typeddict-item]
     if data.get("localPath") is not None:
         out["local_path"] = data["localPath"]

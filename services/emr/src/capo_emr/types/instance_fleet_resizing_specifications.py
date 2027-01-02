@@ -21,13 +21,13 @@ class InstanceFleetResizingSpecifications(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceFleetResizingSpecifications) -> dict:
+def _serialize_aws_json_1_1(value: InstanceFleetResizingSpecifications) -> dict:
     out: dict = {}
     if "spot_resize_specification" in value:
         import capo_emr.types.spot_resizing_specification
 
         out["SpotResizeSpecification"] = (
-            capo_emr.types.spot_resizing_specification.serialize_aws_json_1_1(
+            capo_emr.types.spot_resizing_specification._serialize_aws_json_1_1(
                 value["spot_resize_specification"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: InstanceFleetResizingSpecifications) -> dict:
         import capo_emr.types.on_demand_resizing_specification
 
         out["OnDemandResizeSpecification"] = (
-            capo_emr.types.on_demand_resizing_specification.serialize_aws_json_1_1(
+            capo_emr.types.on_demand_resizing_specification._serialize_aws_json_1_1(
                 value["on_demand_resize_specification"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InstanceFleetResizingSpecifications:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceFleetResizingSpecifications:
     out: InstanceFleetResizingSpecifications = {}  # type: ignore[typeddict-item]
     if data.get("SpotResizeSpecification") is not None:
         import capo_emr.types.spot_resizing_specification
 
         out["spot_resize_specification"] = (
-            capo_emr.types.spot_resizing_specification.deserialize_aws_json_1_1(
+            capo_emr.types.spot_resizing_specification._deserialize_aws_json_1_1(
                 data["SpotResizeSpecification"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceFleetResizingSpecifications:
         import capo_emr.types.on_demand_resizing_specification
 
         out["on_demand_resize_specification"] = (
-            capo_emr.types.on_demand_resizing_specification.deserialize_aws_json_1_1(
+            capo_emr.types.on_demand_resizing_specification._deserialize_aws_json_1_1(
                 data["OnDemandResizeSpecification"]
             )
         )

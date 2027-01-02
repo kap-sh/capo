@@ -25,20 +25,20 @@ class SampleTrainingSessionWithResponseStreamInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SampleTrainingSessionWithResponseStreamInput) -> dict:
+def _serialize_json(value: SampleTrainingSessionWithResponseStreamInput) -> dict:
     out: dict = {}
     if "body" in value:
         import capo_sagemakertrainingsessionruntime.types.inference_body
 
         out["body"] = (
-            capo_sagemakertrainingsessionruntime.types.inference_body.serialize_json(
+            capo_sagemakertrainingsessionruntime.types.inference_body._serialize_json(
                 value["body"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: SampleTrainingSessionWithResponseStreamInput,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

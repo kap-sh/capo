@@ -19,7 +19,7 @@ class DescribeReplicationTaskIndividualAssessmentsResponse(TypedDict, closed=Tru
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeReplicationTaskIndividualAssessmentsResponse:
     out: DescribeReplicationTaskIndividualAssessmentsResponse = {}  # type: ignore[typeddict-item]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(
         import capo_database_migration_service.types.replication_task_individual_assessment_list
 
         out["replication_task_individual_assessments"] = (
-            capo_database_migration_service.types.replication_task_individual_assessment_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.replication_task_individual_assessment_list._deserialize_aws_json_1_1(
                 data["ReplicationTaskIndividualAssessments"]
             )
         )

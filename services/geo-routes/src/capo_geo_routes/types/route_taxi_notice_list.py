@@ -11,12 +11,12 @@ RouteTaxiNoticeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RouteTaxiNoticeList:
+def _deserialize_json(data: list) -> RouteTaxiNoticeList:
     import capo_geo_routes.types.route_taxi_notice
 
     out: RouteTaxiNoticeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_geo_routes.types.route_taxi_notice.deserialize_json(item))
+        out.append(capo_geo_routes.types.route_taxi_notice._deserialize_json(item))
     return out

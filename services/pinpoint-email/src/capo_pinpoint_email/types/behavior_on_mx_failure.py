@@ -10,9 +10,9 @@ BehaviorOnMxFailure: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BehaviorOnMxFailure) -> str:
+def _serialize_json(value: BehaviorOnMxFailure) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BehaviorOnMxFailure:
+def _deserialize_json(data: str) -> BehaviorOnMxFailure:
     return cast(BehaviorOnMxFailure, data)

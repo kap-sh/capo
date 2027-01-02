@@ -14,22 +14,22 @@ class FleetSoftwareAddOn(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FleetSoftwareAddOn) -> dict:
+def _serialize_json(value: FleetSoftwareAddOn) -> dict:
     out: dict = {}
     import capo_deadline.types.fleet_software_add_on_name
 
-    out["name"] = capo_deadline.types.fleet_software_add_on_name.serialize_json(
+    out["name"] = capo_deadline.types.fleet_software_add_on_name._serialize_json(
         value["name"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> FleetSoftwareAddOn:
+def _deserialize_json(data: dict) -> FleetSoftwareAddOn:
     out: FleetSoftwareAddOn = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_deadline.types.fleet_software_add_on_name
 
-        out["name"] = capo_deadline.types.fleet_software_add_on_name.deserialize_json(
+        out["name"] = capo_deadline.types.fleet_software_add_on_name._deserialize_json(
             data["name"]
         )
     else:

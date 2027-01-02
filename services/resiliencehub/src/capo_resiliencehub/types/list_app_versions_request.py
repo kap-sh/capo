@@ -25,7 +25,7 @@ class ListAppVersionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAppVersionsRequest) -> dict:
+def _serialize_json(value: ListAppVersionsRequest) -> dict:
     out: dict = {}
     out["appArn"] = value["app_arn"]
     if "next_token" in value:
@@ -35,13 +35,13 @@ def serialize_json(value: ListAppVersionsRequest) -> dict:
     if "start_time" in value:
         import capo_resiliencehub.types.time_stamp
 
-        out["startTime"] = capo_resiliencehub.types.time_stamp.serialize_json(
+        out["startTime"] = capo_resiliencehub.types.time_stamp._serialize_json(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_resiliencehub.types.time_stamp
 
-        out["endTime"] = capo_resiliencehub.types.time_stamp.serialize_json(
+        out["endTime"] = capo_resiliencehub.types.time_stamp._serialize_json(
             value["end_time"]
         )
     return out

@@ -16,13 +16,13 @@ class ElasticGpuHealth(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ElasticGpuHealth:
+def _deserialize_ec2_query(el: Element) -> ElasticGpuHealth:
     out: ElasticGpuHealth = {}  # type: ignore[typeddict-item]
     child_status = el.find("status")
     if child_status is not None:
         import capo_ec2.types.elastic_gpu_status
 
-        out["status"] = capo_ec2.types.elastic_gpu_status.deserialize_ec2_query(
+        out["status"] = capo_ec2.types.elastic_gpu_status._deserialize_ec2_query(
             child_status
         )
     return out

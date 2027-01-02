@@ -29,7 +29,7 @@ class ListCustomLineItemsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCustomLineItemsInput) -> dict:
+def _serialize_json(value: ListCustomLineItemsInput) -> dict:
     out: dict = {}
     if "billing_period" in value:
         out["BillingPeriod"] = value["billing_period"]
@@ -41,20 +41,20 @@ def serialize_json(value: ListCustomLineItemsInput) -> dict:
         import capo_billingconductor.types.list_custom_line_items_filter
 
         out["Filters"] = (
-            capo_billingconductor.types.list_custom_line_items_filter.serialize_json(
+            capo_billingconductor.types.list_custom_line_items_filter._serialize_json(
                 value["filters"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ListCustomLineItemsInput) -> dict[str, Any]:
+def _redact_sensitive(value: ListCustomLineItemsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filters" in value:
         import capo_billingconductor.types.list_custom_line_items_filter
 
         out["filters"] = (
-            capo_billingconductor.types.list_custom_line_items_filter.redact_sensitive(
+            capo_billingconductor.types.list_custom_line_items_filter._redact_sensitive(
                 value["filters"]
             )
         )

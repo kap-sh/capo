@@ -16,7 +16,7 @@ class AzureSubscriptionsQuery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureSubscriptionsQuery) -> dict:
+def _serialize_json(value: AzureSubscriptionsQuery) -> dict:
     out: dict = {}
     if "management_group_id" in value:
         out["ManagementGroupId"] = value["management_group_id"]

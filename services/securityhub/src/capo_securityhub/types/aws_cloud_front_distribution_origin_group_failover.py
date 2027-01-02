@@ -16,26 +16,26 @@ class AwsCloudFrontDistributionOriginGroupFailover(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCloudFrontDistributionOriginGroupFailover) -> dict:
+def _serialize_json(value: AwsCloudFrontDistributionOriginGroupFailover) -> dict:
     out: dict = {}
     if "status_codes" in value:
         import capo_securityhub.types.aws_cloud_front_distribution_origin_group_failover_status_codes
 
         out["StatusCodes"] = (
-            capo_securityhub.types.aws_cloud_front_distribution_origin_group_failover_status_codes.serialize_json(
+            capo_securityhub.types.aws_cloud_front_distribution_origin_group_failover_status_codes._serialize_json(
                 value["status_codes"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsCloudFrontDistributionOriginGroupFailover:
+def _deserialize_json(data: dict) -> AwsCloudFrontDistributionOriginGroupFailover:
     out: AwsCloudFrontDistributionOriginGroupFailover = {}  # type: ignore[typeddict-item]
     if data.get("StatusCodes") is not None:
         import capo_securityhub.types.aws_cloud_front_distribution_origin_group_failover_status_codes
 
         out["status_codes"] = (
-            capo_securityhub.types.aws_cloud_front_distribution_origin_group_failover_status_codes.deserialize_json(
+            capo_securityhub.types.aws_cloud_front_distribution_origin_group_failover_status_codes._deserialize_json(
                 data["StatusCodes"]
             )
         )

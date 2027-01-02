@@ -25,20 +25,20 @@ class UpdateTypedLinkFacetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTypedLinkFacetRequest) -> dict:
+def _serialize_json(value: UpdateTypedLinkFacetRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_clouddirectory.types.typed_link_facet_attribute_update_list
 
     out["AttributeUpdates"] = (
-        capo_clouddirectory.types.typed_link_facet_attribute_update_list.serialize_json(
+        capo_clouddirectory.types.typed_link_facet_attribute_update_list._serialize_json(
             value["attribute_updates"]
         )
     )
     import capo_clouddirectory.types.attribute_name_list
 
     out["IdentityAttributeOrder"] = (
-        capo_clouddirectory.types.attribute_name_list.serialize_json(
+        capo_clouddirectory.types.attribute_name_list._serialize_json(
             value["identity_attribute_order"]
         )
     )

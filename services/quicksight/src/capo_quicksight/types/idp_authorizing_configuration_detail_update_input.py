@@ -32,7 +32,7 @@ IdpAuthorizingConfigurationDetailUpdateInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdpAuthorizingConfigurationDetailUpdateInput) -> dict:
+def _serialize_json(value: IdpAuthorizingConfigurationDetailUpdateInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IdpAuthorizingConfigurationDetailUpdateInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: IdpAuthorizingConfigurationDetailUpdateInput) -> dict:
         import capo_quicksight.types.external_idp_public_auth_code_authorizing_config
 
         return {
-            "ExternalIdpPublicAuthCode": capo_quicksight.types.external_idp_public_auth_code_authorizing_config.serialize_json(
+            "ExternalIdpPublicAuthCode": capo_quicksight.types.external_idp_public_auth_code_authorizing_config._serialize_json(
                 value["ExternalIdpPublicAuthCode"]
             )
         }
@@ -49,7 +49,7 @@ def serialize_json(value: IdpAuthorizingConfigurationDetailUpdateInput) -> dict:
         import capo_quicksight.types.external_idp_confidential_auth_code_authorizing_config_update_input
 
         return {
-            "ExternalIdpConfidentialAuthCode": capo_quicksight.types.external_idp_confidential_auth_code_authorizing_config_update_input.serialize_json(
+            "ExternalIdpConfidentialAuthCode": capo_quicksight.types.external_idp_confidential_auth_code_authorizing_config_update_input._serialize_json(
                 value["ExternalIdpConfidentialAuthCode"]
             )
         }

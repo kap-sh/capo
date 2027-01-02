@@ -16,13 +16,13 @@ class ListFailureModeFindingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListFailureModeFindingsResponse:
+def _deserialize_json(data: dict) -> ListFailureModeFindingsResponse:
     out: ListFailureModeFindingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("findingsSummary") is not None:
         import capo_resiliencehubv2.types.findings_list
 
         out["findings_summary"] = (
-            capo_resiliencehubv2.types.findings_list.deserialize_json(
+            capo_resiliencehubv2.types.findings_list._deserialize_json(
                 data["findingsSummary"]
             )
         )

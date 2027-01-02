@@ -40,7 +40,7 @@ class InvestigationSummaryData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvestigationSummaryData:
+def _deserialize_json(data: dict) -> InvestigationSummaryData:
     out: InvestigationSummaryData = {}  # type: ignore[typeddict-item]
     if data.get("findingType") is not None:
         out["finding_type"] = data["findingType"]
@@ -48,21 +48,21 @@ def deserialize_json(data: dict) -> InvestigationSummaryData:
         import capo_guardduty.types.threat_assessment
 
         out["threat_assessment"] = (
-            capo_guardduty.types.threat_assessment.deserialize_json(
+            capo_guardduty.types.threat_assessment._deserialize_json(
                 data["threatAssessment"]
             )
         )
     if data.get("countermeasures") is not None:
         import capo_guardduty.types.countermeasures
 
-        out["countermeasures"] = capo_guardduty.types.countermeasures.deserialize_json(
+        out["countermeasures"] = capo_guardduty.types.countermeasures._deserialize_json(
             data["countermeasures"]
         )
     if data.get("accountAnalysis") is not None:
         import capo_guardduty.types.account_analysis
 
         out["account_analysis"] = (
-            capo_guardduty.types.account_analysis.deserialize_json(
+            capo_guardduty.types.account_analysis._deserialize_json(
                 data["accountAnalysis"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> InvestigationSummaryData:
         import capo_guardduty.types.organization_analysis
 
         out["organization_analysis"] = (
-            capo_guardduty.types.organization_analysis.deserialize_json(
+            capo_guardduty.types.organization_analysis._deserialize_json(
                 data["organizationAnalysis"]
             )
         )
@@ -78,14 +78,14 @@ def deserialize_json(data: dict) -> InvestigationSummaryData:
         import capo_guardduty.types.key_observations
 
         out["key_observations"] = (
-            capo_guardduty.types.key_observations.deserialize_json(
+            capo_guardduty.types.key_observations._deserialize_json(
                 data["keyObservations"]
             )
         )
     if data.get("recommendations") is not None:
         import capo_guardduty.types.recommendations
 
-        out["recommendations"] = capo_guardduty.types.recommendations.deserialize_json(
+        out["recommendations"] = capo_guardduty.types.recommendations._deserialize_json(
             data["recommendations"]
         )
     return out

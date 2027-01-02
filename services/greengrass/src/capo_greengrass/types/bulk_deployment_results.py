@@ -11,12 +11,12 @@ BulkDeploymentResults: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BulkDeploymentResults:
+def _deserialize_json(data: list) -> BulkDeploymentResults:
     import capo_greengrass.types.bulk_deployment_result
 
     out: BulkDeploymentResults = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_greengrass.types.bulk_deployment_result.deserialize_json(item))
+        out.append(capo_greengrass.types.bulk_deployment_result._deserialize_json(item))
     return out

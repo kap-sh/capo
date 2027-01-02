@@ -17,35 +17,35 @@ class PropagateTags(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropagateTags) -> dict:
+def _serialize_json(value: PropagateTags) -> dict:
     out: dict = {}
     if "mode" in value:
         import capo_lambda.types.propagate_tags_mode
 
-        out["Mode"] = capo_lambda.types.propagate_tags_mode.serialize_json(
+        out["Mode"] = capo_lambda.types.propagate_tags_mode._serialize_json(
             value["mode"]
         )
     if "explicit_tags" in value:
         import capo_lambda.types.tags
 
-        out["ExplicitTags"] = capo_lambda.types.tags.serialize_json(
+        out["ExplicitTags"] = capo_lambda.types.tags._serialize_json(
             value["explicit_tags"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> PropagateTags:
+def _deserialize_json(data: dict) -> PropagateTags:
     out: PropagateTags = {}  # type: ignore[typeddict-item]
     if data.get("Mode") is not None:
         import capo_lambda.types.propagate_tags_mode
 
-        out["mode"] = capo_lambda.types.propagate_tags_mode.deserialize_json(
+        out["mode"] = capo_lambda.types.propagate_tags_mode._deserialize_json(
             data["Mode"]
         )
     if data.get("ExplicitTags") is not None:
         import capo_lambda.types.tags
 
-        out["explicit_tags"] = capo_lambda.types.tags.deserialize_json(
+        out["explicit_tags"] = capo_lambda.types.tags._deserialize_json(
             data["ExplicitTags"]
         )
     return out

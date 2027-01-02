@@ -34,7 +34,7 @@ class ControlAssessment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ControlAssessment:
+def _deserialize_json(data: dict) -> ControlAssessment:
     out: ControlAssessment = {}  # type: ignore[typeddict-item]
     if data.get("ControlId") is not None:
         out["control_id"] = data["ControlId"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> ControlAssessment:
         import capo_marketplace_catalog.types.control_assessment_result
 
         out["control_assessment_result"] = (
-            capo_marketplace_catalog.types.control_assessment_result.deserialize_json(
+            capo_marketplace_catalog.types.control_assessment_result._deserialize_json(
                 data["ControlAssessmentResult"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> ControlAssessment:
         import capo_marketplace_catalog.types.verification_source
 
         out["verification_source"] = (
-            capo_marketplace_catalog.types.verification_source.deserialize_json(
+            capo_marketplace_catalog.types.verification_source._deserialize_json(
                 data["VerificationSource"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> ControlAssessment:
         import capo_marketplace_catalog.types.control_error_list
 
         out["errors"] = (
-            capo_marketplace_catalog.types.control_error_list.deserialize_json(
+            capo_marketplace_catalog.types.control_error_list._deserialize_json(
                 data["Errors"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> ControlAssessment:
         import capo_marketplace_catalog.types.control_summary
 
         out["control_summary"] = (
-            capo_marketplace_catalog.types.control_summary.deserialize_json(
+            capo_marketplace_catalog.types.control_summary._deserialize_json(
                 data["ControlSummary"]
             )
         )

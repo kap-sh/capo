@@ -9,12 +9,12 @@ ScanFindings: TypeAlias = list["capo_backup.types.scan_finding.ScanFinding"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ScanFindings:
+def _deserialize_json(data: list) -> ScanFindings:
     import capo_backup.types.scan_finding
 
     out: ScanFindings = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_backup.types.scan_finding.deserialize_json(item))
+        out.append(capo_backup.types.scan_finding._deserialize_json(item))
     return out

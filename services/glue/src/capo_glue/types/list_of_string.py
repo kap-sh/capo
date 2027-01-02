@@ -6,9 +6,9 @@ ListOfString: TypeAlias = list["str"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListOfString) -> list:
+def _serialize_aws_json_1_1(value: ListOfString) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> ListOfString:
+def _deserialize_aws_json_1_1(data: list) -> ListOfString:
     return [item for item in data if item is not None]

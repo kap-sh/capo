@@ -14,7 +14,7 @@ class InsightImpactGraphEdge(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InsightImpactGraphEdge:
+def _deserialize_json(data: dict) -> InsightImpactGraphEdge:
     out: InsightImpactGraphEdge = {}  # type: ignore[typeddict-item]
     if data.get("ReferenceId") is not None:
         out["reference_id"] = data["ReferenceId"]

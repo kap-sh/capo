@@ -16,13 +16,13 @@ class UpdatedA2aDescriptor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedA2aDescriptor) -> dict:
+def _serialize_json(value: UpdatedA2aDescriptor) -> dict:
     out: dict = {}
     if "optional_value" in value:
         import capo_bedrock_agentcore_control.types.a2a_descriptor
 
         out["optionalValue"] = (
-            capo_bedrock_agentcore_control.types.a2a_descriptor.serialize_json(
+            capo_bedrock_agentcore_control.types.a2a_descriptor._serialize_json(
                 value["optional_value"]
             )
         )

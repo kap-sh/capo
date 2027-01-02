@@ -17,18 +17,18 @@ class SheetLayoutGroupMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SheetLayoutGroupMember) -> dict:
+def _serialize_json(value: SheetLayoutGroupMember) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     import capo_quicksight.types.sheet_layout_group_member_type
 
-    out["Type"] = capo_quicksight.types.sheet_layout_group_member_type.serialize_json(
+    out["Type"] = capo_quicksight.types.sheet_layout_group_member_type._serialize_json(
         value["type"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> SheetLayoutGroupMember:
+def _deserialize_json(data: dict) -> SheetLayoutGroupMember:
     out: SheetLayoutGroupMember = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> SheetLayoutGroupMember:
         import capo_quicksight.types.sheet_layout_group_member_type
 
         out["type"] = (
-            capo_quicksight.types.sheet_layout_group_member_type.deserialize_json(
+            capo_quicksight.types.sheet_layout_group_member_type._deserialize_json(
                 data["Type"]
             )
         )

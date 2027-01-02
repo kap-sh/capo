@@ -26,14 +26,14 @@ class NetworkInterfacePrivateIpAddress(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NetworkInterfacePrivateIpAddress:
+def _deserialize_ec2_query(el: Element) -> NetworkInterfacePrivateIpAddress:
     out: NetworkInterfacePrivateIpAddress = {}  # type: ignore[typeddict-item]
     child_association = el.find("association")
     if child_association is not None:
         import capo_ec2.types.network_interface_association
 
         out["association"] = (
-            capo_ec2.types.network_interface_association.deserialize_ec2_query(
+            capo_ec2.types.network_interface_association._deserialize_ec2_query(
                 child_association
             )
         )

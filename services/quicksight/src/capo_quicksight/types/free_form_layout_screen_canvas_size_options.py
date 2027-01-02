@@ -14,13 +14,13 @@ class FreeFormLayoutScreenCanvasSizeOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FreeFormLayoutScreenCanvasSizeOptions) -> dict:
+def _serialize_json(value: FreeFormLayoutScreenCanvasSizeOptions) -> dict:
     out: dict = {}
     out["OptimizedViewPortWidth"] = value["optimized_view_port_width"]
     return out
 
 
-def deserialize_json(data: dict) -> FreeFormLayoutScreenCanvasSizeOptions:
+def _deserialize_json(data: dict) -> FreeFormLayoutScreenCanvasSizeOptions:
     out: FreeFormLayoutScreenCanvasSizeOptions = {}  # type: ignore[typeddict-item]
     if data.get("OptimizedViewPortWidth") is not None:
         out["optimized_view_port_width"] = data["OptimizedViewPortWidth"]

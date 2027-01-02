@@ -21,7 +21,7 @@ class MigrationWorkspace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MigrationWorkspace) -> dict:
+def _serialize_json(value: MigrationWorkspace) -> dict:
     out: dict = {}
     if "workspace_id" in value:
         out["workspaceId"] = value["workspace_id"]

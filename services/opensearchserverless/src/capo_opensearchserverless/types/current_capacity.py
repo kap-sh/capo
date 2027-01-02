@@ -20,13 +20,13 @@ class CurrentCapacity(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CurrentCapacity:
+def _deserialize_aws_json_1_0(data: dict) -> CurrentCapacity:
     out: CurrentCapacity = {}  # type: ignore[typeddict-item]
     if data.get("search") is not None:
         import capo_opensearchserverless.types.capacity_details
 
         out["search"] = (
-            capo_opensearchserverless.types.capacity_details.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.capacity_details._deserialize_aws_json_1_0(
                 data["search"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> CurrentCapacity:
         import capo_opensearchserverless.types.capacity_details
 
         out["indexing"] = (
-            capo_opensearchserverless.types.capacity_details.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.capacity_details._deserialize_aws_json_1_0(
                 data["indexing"]
             )
         )

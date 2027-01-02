@@ -6,5 +6,5 @@ RoutePedestrianAfterTravelStepType: TypeAlias = Literal["Wait",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RoutePedestrianAfterTravelStepType:
+def _deserialize_json(data: str) -> RoutePedestrianAfterTravelStepType:
     return cast(RoutePedestrianAfterTravelStepType, data)

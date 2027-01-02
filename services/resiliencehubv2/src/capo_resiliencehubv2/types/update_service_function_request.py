@@ -27,7 +27,7 @@ class UpdateServiceFunctionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateServiceFunctionRequest) -> dict:
+def _serialize_json(value: UpdateServiceFunctionRequest) -> dict:
     out: dict = {}
     out["serviceArn"] = value["service_arn"]
     out["serviceFunctionId"] = value["service_function_id"]
@@ -39,7 +39,7 @@ def serialize_json(value: UpdateServiceFunctionRequest) -> dict:
         import capo_resiliencehubv2.types.service_function_criticality
 
         out["criticality"] = (
-            capo_resiliencehubv2.types.service_function_criticality.serialize_json(
+            capo_resiliencehubv2.types.service_function_criticality._serialize_json(
                 value["criticality"]
             )
         )

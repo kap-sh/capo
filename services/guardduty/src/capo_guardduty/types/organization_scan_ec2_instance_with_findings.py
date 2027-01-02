@@ -16,13 +16,13 @@ class OrganizationScanEc2InstanceWithFindings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationScanEc2InstanceWithFindings) -> dict:
+def _serialize_json(value: OrganizationScanEc2InstanceWithFindings) -> dict:
     out: dict = {}
     if "ebs_volumes" in value:
         import capo_guardduty.types.organization_ebs_volumes
 
         out["ebsVolumes"] = (
-            capo_guardduty.types.organization_ebs_volumes.serialize_json(
+            capo_guardduty.types.organization_ebs_volumes._serialize_json(
                 value["ebs_volumes"]
             )
         )

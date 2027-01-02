@@ -32,32 +32,32 @@ class StartTaskExecutionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartTaskExecutionRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartTaskExecutionRequest) -> dict:
     out: dict = {}
     out["TaskArn"] = value["task_arn"]
     if "override_options" in value:
         import capo_datasync.types.options
 
-        out["OverrideOptions"] = capo_datasync.types.options.serialize_aws_json_1_1(
+        out["OverrideOptions"] = capo_datasync.types.options._serialize_aws_json_1_1(
             value["override_options"]
         )
     if "includes" in value:
         import capo_datasync.types.filter_list
 
-        out["Includes"] = capo_datasync.types.filter_list.serialize_aws_json_1_1(
+        out["Includes"] = capo_datasync.types.filter_list._serialize_aws_json_1_1(
             value["includes"]
         )
     if "excludes" in value:
         import capo_datasync.types.filter_list
 
-        out["Excludes"] = capo_datasync.types.filter_list.serialize_aws_json_1_1(
+        out["Excludes"] = capo_datasync.types.filter_list._serialize_aws_json_1_1(
             value["excludes"]
         )
     if "manifest_config" in value:
         import capo_datasync.types.manifest_config
 
         out["ManifestConfig"] = (
-            capo_datasync.types.manifest_config.serialize_aws_json_1_1(
+            capo_datasync.types.manifest_config._serialize_aws_json_1_1(
                 value["manifest_config"]
             )
         )
@@ -65,55 +65,57 @@ def serialize_aws_json_1_1(value: StartTaskExecutionRequest) -> dict:
         import capo_datasync.types.task_report_config
 
         out["TaskReportConfig"] = (
-            capo_datasync.types.task_report_config.serialize_aws_json_1_1(
+            capo_datasync.types.task_report_config._serialize_aws_json_1_1(
                 value["task_report_config"]
             )
         )
     if "tags" in value:
         import capo_datasync.types.input_tag_list
 
-        out["Tags"] = capo_datasync.types.input_tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_datasync.types.input_tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartTaskExecutionRequest) -> dict:
+def _serialize_cbor(value: StartTaskExecutionRequest) -> dict:
     out: dict = {}
     out["TaskArn"] = value["task_arn"]
     if "override_options" in value:
         import capo_datasync.types.options
 
-        out["OverrideOptions"] = capo_datasync.types.options.serialize_cbor(
+        out["OverrideOptions"] = capo_datasync.types.options._serialize_cbor(
             value["override_options"]
         )
     if "includes" in value:
         import capo_datasync.types.filter_list
 
-        out["Includes"] = capo_datasync.types.filter_list.serialize_cbor(
+        out["Includes"] = capo_datasync.types.filter_list._serialize_cbor(
             value["includes"]
         )
     if "excludes" in value:
         import capo_datasync.types.filter_list
 
-        out["Excludes"] = capo_datasync.types.filter_list.serialize_cbor(
+        out["Excludes"] = capo_datasync.types.filter_list._serialize_cbor(
             value["excludes"]
         )
     if "manifest_config" in value:
         import capo_datasync.types.manifest_config
 
-        out["ManifestConfig"] = capo_datasync.types.manifest_config.serialize_cbor(
+        out["ManifestConfig"] = capo_datasync.types.manifest_config._serialize_cbor(
             value["manifest_config"]
         )
     if "task_report_config" in value:
         import capo_datasync.types.task_report_config
 
-        out["TaskReportConfig"] = capo_datasync.types.task_report_config.serialize_cbor(
-            value["task_report_config"]
+        out["TaskReportConfig"] = (
+            capo_datasync.types.task_report_config._serialize_cbor(
+                value["task_report_config"]
+            )
         )
     if "tags" in value:
         import capo_datasync.types.input_tag_list
 
-        out["Tags"] = capo_datasync.types.input_tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_datasync.types.input_tag_list._serialize_cbor(value["tags"])
     return out

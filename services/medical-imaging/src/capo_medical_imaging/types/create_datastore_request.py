@@ -35,7 +35,7 @@ class CreateDatastoreRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDatastoreRequest) -> dict:
+def _serialize_json(value: CreateDatastoreRequest) -> dict:
     out: dict = {}
     if "datastore_name" in value:
         out["datastoreName"] = value["datastore_name"]
@@ -43,7 +43,7 @@ def serialize_json(value: CreateDatastoreRequest) -> dict:
     if "tags" in value:
         import capo_medical_imaging.types.tag_map
 
-        out["tags"] = capo_medical_imaging.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_medical_imaging.types.tag_map._serialize_json(value["tags"])
     if "kms_key_arn" in value:
         out["kmsKeyArn"] = value["kms_key_arn"]
     if "lambda_authorizer_arn" in value:
@@ -52,7 +52,7 @@ def serialize_json(value: CreateDatastoreRequest) -> dict:
         import capo_medical_imaging.types.lossless_storage_format
 
         out["losslessStorageFormat"] = (
-            capo_medical_imaging.types.lossless_storage_format.serialize_json(
+            capo_medical_imaging.types.lossless_storage_format._serialize_json(
                 value["lossless_storage_format"]
             )
         )

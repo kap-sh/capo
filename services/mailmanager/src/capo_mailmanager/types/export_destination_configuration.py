@@ -21,7 +21,7 @@ ExportDestinationConfiguration: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExportDestinationConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: ExportDestinationConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ExportDestinationConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_aws_json_1_0(value: ExportDestinationConfiguration) -> dict:
         import capo_mailmanager.types.s3_export_destination_configuration
 
         return {
-            "S3": capo_mailmanager.types.s3_export_destination_configuration.serialize_aws_json_1_0(
+            "S3": capo_mailmanager.types.s3_export_destination_configuration._serialize_aws_json_1_0(
                 value["S3"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_aws_json_1_0(value: ExportDestinationConfiguration) -> dict:
         raise SerializationError("ExportDestinationConfiguration: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> ExportDestinationConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> ExportDestinationConfiguration:
     if data.get("S3") is not None:
         import capo_mailmanager.types.s3_export_destination_configuration
 
         return {
-            "S3": capo_mailmanager.types.s3_export_destination_configuration.deserialize_aws_json_1_0(
+            "S3": capo_mailmanager.types.s3_export_destination_configuration._deserialize_aws_json_1_0(
                 data["S3"]
             )
         }
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExportDestinationConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExportDestinationConfiguration) -> dict:
+def _serialize_cbor(value: ExportDestinationConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ExportDestinationConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -68,7 +68,7 @@ def serialize_cbor(value: ExportDestinationConfiguration) -> dict:
         import capo_mailmanager.types.s3_export_destination_configuration
 
         return {
-            "S3": capo_mailmanager.types.s3_export_destination_configuration.serialize_cbor(
+            "S3": capo_mailmanager.types.s3_export_destination_configuration._serialize_cbor(
                 value["S3"]
             )
         }
@@ -76,12 +76,12 @@ def serialize_cbor(value: ExportDestinationConfiguration) -> dict:
         raise SerializationError("ExportDestinationConfiguration: no variant present")
 
 
-def deserialize_cbor(data: dict) -> ExportDestinationConfiguration:
+def _deserialize_cbor(data: dict) -> ExportDestinationConfiguration:
     if data.get("S3") is not None:
         import capo_mailmanager.types.s3_export_destination_configuration
 
         return {
-            "S3": capo_mailmanager.types.s3_export_destination_configuration.deserialize_cbor(
+            "S3": capo_mailmanager.types.s3_export_destination_configuration._deserialize_cbor(
                 data["S3"]
             )
         }

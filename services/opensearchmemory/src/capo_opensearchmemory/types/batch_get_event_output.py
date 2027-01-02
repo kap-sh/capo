@@ -19,13 +19,15 @@ class BatchGetEventOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BatchGetEventOutput:
+def _deserialize_aws_json_1_0(data: dict) -> BatchGetEventOutput:
     out: BatchGetEventOutput = {}  # type: ignore[typeddict-item]
     if data.get("events") is not None:
         import capo_opensearchmemory.types.event_list
 
-        out["events"] = capo_opensearchmemory.types.event_list.deserialize_aws_json_1_0(
-            data["events"]
+        out["events"] = (
+            capo_opensearchmemory.types.event_list._deserialize_aws_json_1_0(
+                data["events"]
+            )
         )
     else:
         out["events"] = []
@@ -33,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchGetEventOutput:
         import capo_opensearchmemory.types.batch_get_event_error_list
 
         out["errors"] = (
-            capo_opensearchmemory.types.batch_get_event_error_list.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.batch_get_event_error_list._deserialize_aws_json_1_0(
                 data["errors"]
             )
         )
@@ -42,12 +44,12 @@ def deserialize_aws_json_1_0(data: dict) -> BatchGetEventOutput:
     return out
 
 
-def redact_sensitive(value: BatchGetEventOutput) -> dict[str, Any]:
+def _redact_sensitive(value: BatchGetEventOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "events" in value:
         import capo_opensearchmemory.types.event_list
 
-        out["events"] = capo_opensearchmemory.types.event_list.redact_sensitive(
+        out["events"] = capo_opensearchmemory.types.event_list._redact_sensitive(
             value["events"]
         )
     return out

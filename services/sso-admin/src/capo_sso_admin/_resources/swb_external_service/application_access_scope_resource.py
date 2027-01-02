@@ -75,7 +75,7 @@ class ApplicationAccessScopeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutApplicationAccessScope")
         )
         input_: capo_sso_admin.types.put_application_access_scope_request.PutApplicationAccessScopeRequest = {
@@ -129,7 +129,7 @@ class ApplicationAccessScopeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetApplicationAccessScope")
         )
         input_: capo_sso_admin.types.get_application_access_scope_request.GetApplicationAccessScopeRequest = {
@@ -180,7 +180,7 @@ class ApplicationAccessScopeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteApplicationAccessScope")
         )
         input_: capo_sso_admin.types.delete_application_access_scope_request.DeleteApplicationAccessScopeRequest = {
@@ -234,7 +234,7 @@ class ApplicationAccessScopeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListApplicationAccessScopes")
         )
         input_: capo_sso_admin.types.list_application_access_scopes_request.ListApplicationAccessScopesRequest = {
@@ -298,7 +298,7 @@ class AsyncApplicationAccessScopeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutApplicationAccessScope")
         )
         input_: capo_sso_admin.types.put_application_access_scope_request.PutApplicationAccessScopeRequest = {
@@ -353,7 +353,7 @@ class AsyncApplicationAccessScopeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetApplicationAccessScope")
         )
         input_: capo_sso_admin.types.get_application_access_scope_request.GetApplicationAccessScopeRequest = {
@@ -405,7 +405,7 @@ class AsyncApplicationAccessScopeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteApplicationAccessScope")
         )
         input_: capo_sso_admin.types.delete_application_access_scope_request.DeleteApplicationAccessScopeRequest = {
@@ -460,7 +460,7 @@ class AsyncApplicationAccessScopeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListApplicationAccessScopes")
         )
         input_: capo_sso_admin.types.list_application_access_scopes_request.ListApplicationAccessScopesRequest = {

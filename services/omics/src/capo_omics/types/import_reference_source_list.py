@@ -11,12 +11,14 @@ ImportReferenceSourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ImportReferenceSourceList:
+def _deserialize_json(data: list) -> ImportReferenceSourceList:
     import capo_omics.types.import_reference_source_item
 
     out: ImportReferenceSourceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_omics.types.import_reference_source_item.deserialize_json(item))
+        out.append(
+            capo_omics.types.import_reference_source_item._deserialize_json(item)
+        )
     return out

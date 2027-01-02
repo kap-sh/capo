@@ -37,7 +37,7 @@ class ModifyDBClusterEndpointOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ModifyDBClusterEndpointOutput:
+def _deserialize_query(el: Element) -> ModifyDBClusterEndpointOutput:
     out: ModifyDBClusterEndpointOutput = {}  # type: ignore[typeddict-item]
     child_db_cluster_endpoint_identifier = el.find("DBClusterEndpointIdentifier")
     if child_db_cluster_endpoint_identifier is not None:
@@ -70,14 +70,14 @@ def deserialize_query(el: Element) -> ModifyDBClusterEndpointOutput:
     if child_static_members is not None:
         import capo_neptune.types.string_list
 
-        out["static_members"] = capo_neptune.types.string_list.deserialize_query(
+        out["static_members"] = capo_neptune.types.string_list._deserialize_query(
             child_static_members
         )
     child_excluded_members = el.find("ExcludedMembers")
     if child_excluded_members is not None:
         import capo_neptune.types.string_list
 
-        out["excluded_members"] = capo_neptune.types.string_list.deserialize_query(
+        out["excluded_members"] = capo_neptune.types.string_list._deserialize_query(
             child_excluded_members
         )
     child_db_cluster_endpoint_arn = el.find("DBClusterEndpointArn")

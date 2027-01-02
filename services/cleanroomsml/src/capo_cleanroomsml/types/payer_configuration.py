@@ -20,7 +20,7 @@ class PayerConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PayerConfiguration) -> dict:
+def _serialize_json(value: PayerConfiguration) -> dict:
     out: dict = {}
     if "compute_payer_account_id" in value:
         out["computePayerAccountId"] = value["compute_payer_account_id"]
@@ -29,7 +29,7 @@ def serialize_json(value: PayerConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PayerConfiguration:
+def _deserialize_json(data: dict) -> PayerConfiguration:
     out: PayerConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("computePayerAccountId") is not None:
         out["compute_payer_account_id"] = data["computePayerAccountId"]

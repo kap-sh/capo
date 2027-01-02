@@ -40,7 +40,7 @@ class Table(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Table:
+def _deserialize_aws_json_1_0(data: dict) -> Table:
     out: Table = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_0(data: dict) -> Table:
         import capo_timestream_write.types.table_status
 
         out["table_status"] = (
-            capo_timestream_write.types.table_status.deserialize_aws_json_1_0(
+            capo_timestream_write.types.table_status._deserialize_aws_json_1_0(
                 data["TableStatus"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_0(data: dict) -> Table:
         import capo_timestream_write.types.retention_properties
 
         out["retention_properties"] = (
-            capo_timestream_write.types.retention_properties.deserialize_aws_json_1_0(
+            capo_timestream_write.types.retention_properties._deserialize_aws_json_1_0(
                 data["RetentionProperties"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_0(data: dict) -> Table:
         import capo_timestream_write.types.date
 
         out["creation_time"] = (
-            capo_timestream_write.types.date.deserialize_aws_json_1_0(
+            capo_timestream_write.types.date._deserialize_aws_json_1_0(
                 data["CreationTime"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_0(data: dict) -> Table:
         import capo_timestream_write.types.date
 
         out["last_updated_time"] = (
-            capo_timestream_write.types.date.deserialize_aws_json_1_0(
+            capo_timestream_write.types.date._deserialize_aws_json_1_0(
                 data["LastUpdatedTime"]
             )
         )
@@ -84,14 +84,14 @@ def deserialize_aws_json_1_0(data: dict) -> Table:
         import capo_timestream_write.types.magnetic_store_write_properties
 
         out["magnetic_store_write_properties"] = (
-            capo_timestream_write.types.magnetic_store_write_properties.deserialize_aws_json_1_0(
+            capo_timestream_write.types.magnetic_store_write_properties._deserialize_aws_json_1_0(
                 data["MagneticStoreWriteProperties"]
             )
         )
     if data.get("Schema") is not None:
         import capo_timestream_write.types.schema
 
-        out["schema"] = capo_timestream_write.types.schema.deserialize_aws_json_1_0(
+        out["schema"] = capo_timestream_write.types.schema._deserialize_aws_json_1_0(
             data["Schema"]
         )
     return out

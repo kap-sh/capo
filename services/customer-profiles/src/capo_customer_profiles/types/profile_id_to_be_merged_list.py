@@ -9,5 +9,5 @@ ProfileIdToBeMergedList: TypeAlias = list["capo_customer_profiles.types.uuid.uui
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileIdToBeMergedList) -> list:
+def _serialize_json(value: ProfileIdToBeMergedList) -> list:
     return list(value)

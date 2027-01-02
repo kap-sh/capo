@@ -13,19 +13,19 @@ ServiceUpdateList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ServiceUpdateList:
+def _deserialize_query(el: Element) -> ServiceUpdateList:
     import capo_elasticache.types.service_update
 
     out: ServiceUpdateList = []
     for child in el.findall("ServiceUpdate"):
-        out.append(capo_elasticache.types.service_update.deserialize_query(child))
+        out.append(capo_elasticache.types.service_update._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ServiceUpdateList:
+def _deserialize_query_flat(parent: Element, tag: str) -> ServiceUpdateList:
     import capo_elasticache.types.service_update
 
     out: ServiceUpdateList = []
     for child in parent.findall(tag):
-        out.append(capo_elasticache.types.service_update.deserialize_query(child))
+        out.append(capo_elasticache.types.service_update._deserialize_query(child))
     return out

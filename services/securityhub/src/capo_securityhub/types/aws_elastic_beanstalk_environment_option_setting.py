@@ -20,7 +20,7 @@ class AwsElasticBeanstalkEnvironmentOptionSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsElasticBeanstalkEnvironmentOptionSetting) -> dict:
+def _serialize_json(value: AwsElasticBeanstalkEnvironmentOptionSetting) -> dict:
     out: dict = {}
     if "namespace" in value:
         out["Namespace"] = value["namespace"]
@@ -33,7 +33,7 @@ def serialize_json(value: AwsElasticBeanstalkEnvironmentOptionSetting) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsElasticBeanstalkEnvironmentOptionSetting:
+def _deserialize_json(data: dict) -> AwsElasticBeanstalkEnvironmentOptionSetting:
     out: AwsElasticBeanstalkEnvironmentOptionSetting = {}  # type: ignore[typeddict-item]
     if data.get("Namespace") is not None:
         out["namespace"] = data["Namespace"]

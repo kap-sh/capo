@@ -11,18 +11,18 @@ FieldSelectors: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldSelectors) -> list:
+def _serialize_json(value: FieldSelectors) -> list:
     import capo_observabilityadmin.types.advanced_field_selector
 
     out: list = []
     for item in value:
         out.append(
-            capo_observabilityadmin.types.advanced_field_selector.serialize_json(item)
+            capo_observabilityadmin.types.advanced_field_selector._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> FieldSelectors:
+def _deserialize_json(data: list) -> FieldSelectors:
     import capo_observabilityadmin.types.advanced_field_selector
 
     out: FieldSelectors = []
@@ -30,6 +30,8 @@ def deserialize_json(data: list) -> FieldSelectors:
         if item is None:
             continue
         out.append(
-            capo_observabilityadmin.types.advanced_field_selector.deserialize_json(item)
+            capo_observabilityadmin.types.advanced_field_selector._deserialize_json(
+                item
+            )
         )
     return out

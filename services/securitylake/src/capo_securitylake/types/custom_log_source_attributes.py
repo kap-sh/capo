@@ -24,7 +24,7 @@ class CustomLogSourceAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomLogSourceAttributes) -> dict:
+def _serialize_json(value: CustomLogSourceAttributes) -> dict:
     out: dict = {}
     if "crawler_arn" in value:
         out["crawlerArn"] = value["crawler_arn"]
@@ -35,7 +35,7 @@ def serialize_json(value: CustomLogSourceAttributes) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CustomLogSourceAttributes:
+def _deserialize_json(data: dict) -> CustomLogSourceAttributes:
     out: CustomLogSourceAttributes = {}  # type: ignore[typeddict-item]
     if data.get("crawlerArn") is not None:
         out["crawler_arn"] = data["crawlerArn"]

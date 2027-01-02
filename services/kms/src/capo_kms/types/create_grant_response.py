@@ -17,7 +17,7 @@ class CreateGrantResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateGrantResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateGrantResponse:
     out: CreateGrantResponse = {}  # type: ignore[typeddict-item]
     if data.get("GrantToken") is not None:
         out["grant_token"] = data["GrantToken"]

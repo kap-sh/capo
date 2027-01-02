@@ -19,7 +19,7 @@ class UpdateRuntimeVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRuntimeVersionRequest) -> dict:
+def _serialize_json(value: UpdateRuntimeVersionRequest) -> dict:
     out: dict = {}
     out["ReleaseNotes"] = value["release_notes"]
     return out

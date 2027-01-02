@@ -26,11 +26,13 @@ class BatchPutDocumentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutDocumentRequest) -> dict:
+def _serialize_json(value: BatchPutDocumentRequest) -> dict:
     out: dict = {}
     import capo_qbusiness.types.documents
 
-    out["documents"] = capo_qbusiness.types.documents.serialize_json(value["documents"])
+    out["documents"] = capo_qbusiness.types.documents._serialize_json(
+        value["documents"]
+    )
     if "role_arn" in value:
         out["roleArn"] = value["role_arn"]
     if "data_source_sync_id" in value:

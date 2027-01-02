@@ -31,13 +31,13 @@ class PushMessageTemplateContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PushMessageTemplateContent) -> dict:
+def _serialize_json(value: PushMessageTemplateContent) -> dict:
     out: dict = {}
     if "adm" in value:
         import capo_qconnect.types.push_adm_message_template_content
 
         out["adm"] = (
-            capo_qconnect.types.push_adm_message_template_content.serialize_json(
+            capo_qconnect.types.push_adm_message_template_content._serialize_json(
                 value["adm"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: PushMessageTemplateContent) -> dict:
         import capo_qconnect.types.push_apns_message_template_content
 
         out["apns"] = (
-            capo_qconnect.types.push_apns_message_template_content.serialize_json(
+            capo_qconnect.types.push_apns_message_template_content._serialize_json(
                 value["apns"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: PushMessageTemplateContent) -> dict:
         import capo_qconnect.types.push_fcm_message_template_content
 
         out["fcm"] = (
-            capo_qconnect.types.push_fcm_message_template_content.serialize_json(
+            capo_qconnect.types.push_fcm_message_template_content._serialize_json(
                 value["fcm"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_json(value: PushMessageTemplateContent) -> dict:
         import capo_qconnect.types.push_baidu_message_template_content
 
         out["baidu"] = (
-            capo_qconnect.types.push_baidu_message_template_content.serialize_json(
+            capo_qconnect.types.push_baidu_message_template_content._serialize_json(
                 value["baidu"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PushMessageTemplateContent:
+def _deserialize_json(data: dict) -> PushMessageTemplateContent:
     out: PushMessageTemplateContent = {}  # type: ignore[typeddict-item]
     if data.get("adm") is not None:
         import capo_qconnect.types.push_adm_message_template_content
 
         out["adm"] = (
-            capo_qconnect.types.push_adm_message_template_content.deserialize_json(
+            capo_qconnect.types.push_adm_message_template_content._deserialize_json(
                 data["adm"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> PushMessageTemplateContent:
         import capo_qconnect.types.push_apns_message_template_content
 
         out["apns"] = (
-            capo_qconnect.types.push_apns_message_template_content.deserialize_json(
+            capo_qconnect.types.push_apns_message_template_content._deserialize_json(
                 data["apns"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> PushMessageTemplateContent:
         import capo_qconnect.types.push_fcm_message_template_content
 
         out["fcm"] = (
-            capo_qconnect.types.push_fcm_message_template_content.deserialize_json(
+            capo_qconnect.types.push_fcm_message_template_content._deserialize_json(
                 data["fcm"]
             )
         )
@@ -98,20 +98,20 @@ def deserialize_json(data: dict) -> PushMessageTemplateContent:
         import capo_qconnect.types.push_baidu_message_template_content
 
         out["baidu"] = (
-            capo_qconnect.types.push_baidu_message_template_content.deserialize_json(
+            capo_qconnect.types.push_baidu_message_template_content._deserialize_json(
                 data["baidu"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PushMessageTemplateContent) -> dict[str, Any]:
+def _redact_sensitive(value: PushMessageTemplateContent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "adm" in value:
         import capo_qconnect.types.push_adm_message_template_content
 
         out["adm"] = (
-            capo_qconnect.types.push_adm_message_template_content.redact_sensitive(
+            capo_qconnect.types.push_adm_message_template_content._redact_sensitive(
                 value["adm"]
             )
         )
@@ -119,7 +119,7 @@ def redact_sensitive(value: PushMessageTemplateContent) -> dict[str, Any]:
         import capo_qconnect.types.push_apns_message_template_content
 
         out["apns"] = (
-            capo_qconnect.types.push_apns_message_template_content.redact_sensitive(
+            capo_qconnect.types.push_apns_message_template_content._redact_sensitive(
                 value["apns"]
             )
         )
@@ -127,7 +127,7 @@ def redact_sensitive(value: PushMessageTemplateContent) -> dict[str, Any]:
         import capo_qconnect.types.push_fcm_message_template_content
 
         out["fcm"] = (
-            capo_qconnect.types.push_fcm_message_template_content.redact_sensitive(
+            capo_qconnect.types.push_fcm_message_template_content._redact_sensitive(
                 value["fcm"]
             )
         )
@@ -135,7 +135,7 @@ def redact_sensitive(value: PushMessageTemplateContent) -> dict[str, Any]:
         import capo_qconnect.types.push_baidu_message_template_content
 
         out["baidu"] = (
-            capo_qconnect.types.push_baidu_message_template_content.redact_sensitive(
+            capo_qconnect.types.push_baidu_message_template_content._redact_sensitive(
                 value["baidu"]
             )
         )

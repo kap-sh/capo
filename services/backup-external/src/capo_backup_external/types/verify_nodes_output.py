@@ -14,13 +14,13 @@ class VerifyNodesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VerifyNodesOutput:
+def _deserialize_json(data: dict) -> VerifyNodesOutput:
     out: VerifyNodesOutput = {}  # type: ignore[typeddict-item]
     if data.get("VerifiedNodes") is not None:
         import capo_backup_external.types.verified_appliance_node_list
 
         out["verified_nodes"] = (
-            capo_backup_external.types.verified_appliance_node_list.deserialize_json(
+            capo_backup_external.types.verified_appliance_node_list._deserialize_json(
                 data["VerifiedNodes"]
             )
         )

@@ -14,7 +14,7 @@ class ListCustomLineItemFlatChargeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCustomLineItemFlatChargeDetails:
+def _deserialize_json(data: dict) -> ListCustomLineItemFlatChargeDetails:
     out: ListCustomLineItemFlatChargeDetails = {}  # type: ignore[typeddict-item]
     if data.get("ChargeValue") is not None:
         out["charge_value"] = float(data["ChargeValue"])

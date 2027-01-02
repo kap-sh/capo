@@ -17,13 +17,13 @@ class AssociatePricingRulesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatePricingRulesInput) -> dict:
+def _serialize_json(value: AssociatePricingRulesInput) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     import capo_billingconductor.types.pricing_rule_arns_non_empty_input
 
     out["PricingRuleArns"] = (
-        capo_billingconductor.types.pricing_rule_arns_non_empty_input.serialize_json(
+        capo_billingconductor.types.pricing_rule_arns_non_empty_input._serialize_json(
             value["pricing_rule_arns"]
         )
     )

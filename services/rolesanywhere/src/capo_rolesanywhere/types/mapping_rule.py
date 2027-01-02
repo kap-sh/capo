@@ -9,13 +9,13 @@ class MappingRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MappingRule) -> dict:
+def _serialize_json(value: MappingRule) -> dict:
     out: dict = {}
     out["specifier"] = value["specifier"]
     return out
 
 
-def deserialize_json(data: dict) -> MappingRule:
+def _deserialize_json(data: dict) -> MappingRule:
     out: MappingRule = {}  # type: ignore[typeddict-item]
     if data.get("specifier") is not None:
         out["specifier"] = data["specifier"]

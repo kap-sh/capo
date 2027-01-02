@@ -28,13 +28,13 @@ class StorageConnector(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StorageConnector) -> dict:
+def _serialize_aws_json_1_1(value: StorageConnector) -> dict:
     out: dict = {}
     if "connector_type" in value:
         import capo_appstream.types.storage_connector_type
 
         out["ConnectorType"] = (
-            capo_appstream.types.storage_connector_type.serialize_aws_json_1_1(
+            capo_appstream.types.storage_connector_type._serialize_aws_json_1_1(
                 value["connector_type"]
             )
         )
@@ -43,27 +43,27 @@ def serialize_aws_json_1_1(value: StorageConnector) -> dict:
     if "domains" in value:
         import capo_appstream.types.domain_list
 
-        out["Domains"] = capo_appstream.types.domain_list.serialize_aws_json_1_1(
+        out["Domains"] = capo_appstream.types.domain_list._serialize_aws_json_1_1(
             value["domains"]
         )
     if "domains_require_admin_consent" in value:
         import capo_appstream.types.domain_list
 
         out["DomainsRequireAdminConsent"] = (
-            capo_appstream.types.domain_list.serialize_aws_json_1_1(
+            capo_appstream.types.domain_list._serialize_aws_json_1_1(
                 value["domains_require_admin_consent"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StorageConnector:
+def _deserialize_aws_json_1_1(data: dict) -> StorageConnector:
     out: StorageConnector = {}  # type: ignore[typeddict-item]
     if data.get("ConnectorType") is not None:
         import capo_appstream.types.storage_connector_type
 
         out["connector_type"] = (
-            capo_appstream.types.storage_connector_type.deserialize_aws_json_1_1(
+            capo_appstream.types.storage_connector_type._deserialize_aws_json_1_1(
                 data["ConnectorType"]
             )
         )
@@ -72,14 +72,14 @@ def deserialize_aws_json_1_1(data: dict) -> StorageConnector:
     if data.get("Domains") is not None:
         import capo_appstream.types.domain_list
 
-        out["domains"] = capo_appstream.types.domain_list.deserialize_aws_json_1_1(
+        out["domains"] = capo_appstream.types.domain_list._deserialize_aws_json_1_1(
             data["Domains"]
         )
     if data.get("DomainsRequireAdminConsent") is not None:
         import capo_appstream.types.domain_list
 
         out["domains_require_admin_consent"] = (
-            capo_appstream.types.domain_list.deserialize_aws_json_1_1(
+            capo_appstream.types.domain_list._deserialize_aws_json_1_1(
                 data["DomainsRequireAdminConsent"]
             )
         )
@@ -87,13 +87,13 @@ def deserialize_aws_json_1_1(data: dict) -> StorageConnector:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StorageConnector) -> dict:
+def _serialize_cbor(value: StorageConnector) -> dict:
     out: dict = {}
     if "connector_type" in value:
         import capo_appstream.types.storage_connector_type
 
         out["ConnectorType"] = (
-            capo_appstream.types.storage_connector_type.serialize_cbor(
+            capo_appstream.types.storage_connector_type._serialize_cbor(
                 value["connector_type"]
             )
         )
@@ -102,27 +102,27 @@ def serialize_cbor(value: StorageConnector) -> dict:
     if "domains" in value:
         import capo_appstream.types.domain_list
 
-        out["Domains"] = capo_appstream.types.domain_list.serialize_cbor(
+        out["Domains"] = capo_appstream.types.domain_list._serialize_cbor(
             value["domains"]
         )
     if "domains_require_admin_consent" in value:
         import capo_appstream.types.domain_list
 
         out["DomainsRequireAdminConsent"] = (
-            capo_appstream.types.domain_list.serialize_cbor(
+            capo_appstream.types.domain_list._serialize_cbor(
                 value["domains_require_admin_consent"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> StorageConnector:
+def _deserialize_cbor(data: dict) -> StorageConnector:
     out: StorageConnector = {}  # type: ignore[typeddict-item]
     if data.get("ConnectorType") is not None:
         import capo_appstream.types.storage_connector_type
 
         out["connector_type"] = (
-            capo_appstream.types.storage_connector_type.deserialize_cbor(
+            capo_appstream.types.storage_connector_type._deserialize_cbor(
                 data["ConnectorType"]
             )
         )
@@ -131,14 +131,14 @@ def deserialize_cbor(data: dict) -> StorageConnector:
     if data.get("Domains") is not None:
         import capo_appstream.types.domain_list
 
-        out["domains"] = capo_appstream.types.domain_list.deserialize_cbor(
+        out["domains"] = capo_appstream.types.domain_list._deserialize_cbor(
             data["Domains"]
         )
     if data.get("DomainsRequireAdminConsent") is not None:
         import capo_appstream.types.domain_list
 
         out["domains_require_admin_consent"] = (
-            capo_appstream.types.domain_list.deserialize_cbor(
+            capo_appstream.types.domain_list._deserialize_cbor(
                 data["DomainsRequireAdminConsent"]
             )
         )

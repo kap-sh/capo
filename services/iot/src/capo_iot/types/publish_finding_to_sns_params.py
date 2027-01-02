@@ -14,13 +14,13 @@ class PublishFindingToSnsParams(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublishFindingToSnsParams) -> dict:
+def _serialize_json(value: PublishFindingToSnsParams) -> dict:
     out: dict = {}
     out["topicArn"] = value["topic_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> PublishFindingToSnsParams:
+def _deserialize_json(data: dict) -> PublishFindingToSnsParams:
     out: PublishFindingToSnsParams = {}  # type: ignore[typeddict-item]
     if data.get("topicArn") is not None:
         out["topic_arn"] = data["topicArn"]

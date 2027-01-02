@@ -46,7 +46,7 @@ class DetectorModelVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DetectorModelVersionSummary:
+def _deserialize_json(data: dict) -> DetectorModelVersionSummary:
     out: DetectorModelVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("detectorModelName") is not None:
         out["detector_model_name"] = data["detectorModelName"]
@@ -59,20 +59,20 @@ def deserialize_json(data: dict) -> DetectorModelVersionSummary:
     if data.get("creationTime") is not None:
         import capo_iot_events.types.timestamp
 
-        out["creation_time"] = capo_iot_events.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_iot_events.types.timestamp._deserialize_json(
             data["creationTime"]
         )
     if data.get("lastUpdateTime") is not None:
         import capo_iot_events.types.timestamp
 
-        out["last_update_time"] = capo_iot_events.types.timestamp.deserialize_json(
+        out["last_update_time"] = capo_iot_events.types.timestamp._deserialize_json(
             data["lastUpdateTime"]
         )
     if data.get("status") is not None:
         import capo_iot_events.types.detector_model_version_status
 
         out["status"] = (
-            capo_iot_events.types.detector_model_version_status.deserialize_json(
+            capo_iot_events.types.detector_model_version_status._deserialize_json(
                 data["status"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> DetectorModelVersionSummary:
         import capo_iot_events.types.evaluation_method
 
         out["evaluation_method"] = (
-            capo_iot_events.types.evaluation_method.deserialize_json(
+            capo_iot_events.types.evaluation_method._deserialize_json(
                 data["evaluationMethod"]
             )
         )

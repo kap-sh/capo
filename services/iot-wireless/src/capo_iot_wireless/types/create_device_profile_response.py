@@ -17,7 +17,7 @@ class CreateDeviceProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDeviceProfileResponse:
+def _deserialize_json(data: dict) -> CreateDeviceProfileResponse:
     out: CreateDeviceProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

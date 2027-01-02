@@ -19,19 +19,19 @@ class HybridCustomerInstancesSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HybridCustomerInstancesSettings) -> dict:
+def _serialize_aws_json_1_1(value: HybridCustomerInstancesSettings) -> dict:
     out: dict = {}
     import capo_directory_service.types.customer_dns_ips
 
     out["CustomerDnsIps"] = (
-        capo_directory_service.types.customer_dns_ips.serialize_aws_json_1_1(
+        capo_directory_service.types.customer_dns_ips._serialize_aws_json_1_1(
             value["customer_dns_ips"]
         )
     )
     import capo_directory_service.types.assessment_instance_ids
 
     out["InstanceIds"] = (
-        capo_directory_service.types.assessment_instance_ids.serialize_aws_json_1_1(
+        capo_directory_service.types.assessment_instance_ids._serialize_aws_json_1_1(
             value["instance_ids"]
         )
     )
@@ -39,19 +39,19 @@ def serialize_aws_json_1_1(value: HybridCustomerInstancesSettings) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: HybridCustomerInstancesSettings) -> dict:
+def _serialize_cbor(value: HybridCustomerInstancesSettings) -> dict:
     out: dict = {}
     import capo_directory_service.types.customer_dns_ips
 
     out["CustomerDnsIps"] = (
-        capo_directory_service.types.customer_dns_ips.serialize_cbor(
+        capo_directory_service.types.customer_dns_ips._serialize_cbor(
             value["customer_dns_ips"]
         )
     )
     import capo_directory_service.types.assessment_instance_ids
 
     out["InstanceIds"] = (
-        capo_directory_service.types.assessment_instance_ids.serialize_cbor(
+        capo_directory_service.types.assessment_instance_ids._serialize_cbor(
             value["instance_ids"]
         )
     )

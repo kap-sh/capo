@@ -44,7 +44,7 @@ class InventoryDeletionStatusItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InventoryDeletionStatusItem:
+def _deserialize_aws_json_1_1(data: dict) -> InventoryDeletionStatusItem:
     out: InventoryDeletionStatusItem = {}  # type: ignore[typeddict-item]
     if data.get("DeletionId") is not None:
         out["deletion_id"] = data["DeletionId"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryDeletionStatusItem:
         import capo_ssm.types.inventory_deletion_start_time
 
         out["deletion_start_time"] = (
-            capo_ssm.types.inventory_deletion_start_time.deserialize_aws_json_1_1(
+            capo_ssm.types.inventory_deletion_start_time._deserialize_aws_json_1_1(
                 data["DeletionStartTime"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryDeletionStatusItem:
         import capo_ssm.types.inventory_deletion_status
 
         out["last_status"] = (
-            capo_ssm.types.inventory_deletion_status.deserialize_aws_json_1_1(
+            capo_ssm.types.inventory_deletion_status._deserialize_aws_json_1_1(
                 data["LastStatus"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryDeletionStatusItem:
         import capo_ssm.types.inventory_deletion_summary
 
         out["deletion_summary"] = (
-            capo_ssm.types.inventory_deletion_summary.deserialize_aws_json_1_1(
+            capo_ssm.types.inventory_deletion_summary._deserialize_aws_json_1_1(
                 data["DeletionSummary"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryDeletionStatusItem:
         import capo_ssm.types.inventory_deletion_last_status_update_time
 
         out["last_status_update_time"] = (
-            capo_ssm.types.inventory_deletion_last_status_update_time.deserialize_aws_json_1_1(
+            capo_ssm.types.inventory_deletion_last_status_update_time._deserialize_aws_json_1_1(
                 data["LastStatusUpdateTime"]
             )
         )

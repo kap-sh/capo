@@ -30,7 +30,7 @@ class SingleMetricAnomalyDetector(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SingleMetricAnomalyDetector) -> dict:
+def _serialize_aws_json_1_0(value: SingleMetricAnomalyDetector) -> dict:
     out: dict = {}
     if "account_id" in value:
         out["AccountId"] = value["account_id"]
@@ -41,7 +41,7 @@ def serialize_aws_json_1_0(value: SingleMetricAnomalyDetector) -> dict:
     if "dimensions" in value:
         import capo_cloudwatch.types.dimensions
 
-        out["Dimensions"] = capo_cloudwatch.types.dimensions.serialize_aws_json_1_0(
+        out["Dimensions"] = capo_cloudwatch.types.dimensions._serialize_aws_json_1_0(
             value["dimensions"]
         )
     if "stat" in value:
@@ -49,7 +49,7 @@ def serialize_aws_json_1_0(value: SingleMetricAnomalyDetector) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SingleMetricAnomalyDetector:
+def _deserialize_aws_json_1_0(data: dict) -> SingleMetricAnomalyDetector:
     out: SingleMetricAnomalyDetector = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_0(data: dict) -> SingleMetricAnomalyDetector:
     if data.get("Dimensions") is not None:
         import capo_cloudwatch.types.dimensions
 
-        out["dimensions"] = capo_cloudwatch.types.dimensions.deserialize_aws_json_1_0(
+        out["dimensions"] = capo_cloudwatch.types.dimensions._deserialize_aws_json_1_0(
             data["Dimensions"]
         )
     if data.get("Stat") is not None:
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_0(data: dict) -> SingleMetricAnomalyDetector:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: SingleMetricAnomalyDetector, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -82,14 +82,14 @@ def serialize_query(
     if "dimensions" in value:
         import capo_cloudwatch.types.dimensions
 
-        capo_cloudwatch.types.dimensions.serialize_query(
+        capo_cloudwatch.types.dimensions._serialize_query(
             value["dimensions"], pairs, f"{key_prefix}Dimensions"
         )
     if "stat" in value:
         pairs.append((f"{key_prefix}Stat", str(value["stat"])))
 
 
-def deserialize_query(el: Element) -> SingleMetricAnomalyDetector:
+def _deserialize_query(el: Element) -> SingleMetricAnomalyDetector:
     out: SingleMetricAnomalyDetector = {}  # type: ignore[typeddict-item]
     child_account_id = el.find("AccountId")
     if child_account_id is not None:
@@ -104,7 +104,7 @@ def deserialize_query(el: Element) -> SingleMetricAnomalyDetector:
     if child_dimensions is not None:
         import capo_cloudwatch.types.dimensions
 
-        out["dimensions"] = capo_cloudwatch.types.dimensions.deserialize_query(
+        out["dimensions"] = capo_cloudwatch.types.dimensions._deserialize_query(
             child_dimensions
         )
     child_stat = el.find("Stat")
@@ -114,7 +114,7 @@ def deserialize_query(el: Element) -> SingleMetricAnomalyDetector:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SingleMetricAnomalyDetector) -> dict:
+def _serialize_cbor(value: SingleMetricAnomalyDetector) -> dict:
     out: dict = {}
     if "account_id" in value:
         out["AccountId"] = value["account_id"]
@@ -125,7 +125,7 @@ def serialize_cbor(value: SingleMetricAnomalyDetector) -> dict:
     if "dimensions" in value:
         import capo_cloudwatch.types.dimensions
 
-        out["Dimensions"] = capo_cloudwatch.types.dimensions.serialize_cbor(
+        out["Dimensions"] = capo_cloudwatch.types.dimensions._serialize_cbor(
             value["dimensions"]
         )
     if "stat" in value:
@@ -133,7 +133,7 @@ def serialize_cbor(value: SingleMetricAnomalyDetector) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> SingleMetricAnomalyDetector:
+def _deserialize_cbor(data: dict) -> SingleMetricAnomalyDetector:
     out: SingleMetricAnomalyDetector = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
@@ -144,7 +144,7 @@ def deserialize_cbor(data: dict) -> SingleMetricAnomalyDetector:
     if data.get("Dimensions") is not None:
         import capo_cloudwatch.types.dimensions
 
-        out["dimensions"] = capo_cloudwatch.types.dimensions.deserialize_cbor(
+        out["dimensions"] = capo_cloudwatch.types.dimensions._deserialize_cbor(
             data["Dimensions"]
         )
     if data.get("Stat") is not None:

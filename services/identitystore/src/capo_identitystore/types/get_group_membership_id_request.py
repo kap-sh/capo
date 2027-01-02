@@ -20,13 +20,13 @@ class GetGroupMembershipIdRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetGroupMembershipIdRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetGroupMembershipIdRequest) -> dict:
     out: dict = {}
     out["IdentityStoreId"] = value["identity_store_id"]
     out["GroupId"] = value["group_id"]
     import capo_identitystore.types.member_id
 
-    out["MemberId"] = capo_identitystore.types.member_id.serialize_aws_json_1_1(
+    out["MemberId"] = capo_identitystore.types.member_id._serialize_aws_json_1_1(
         value["member_id"]
     )
     return out

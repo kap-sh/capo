@@ -11,20 +11,20 @@ __manifestServiceExcludeEventTypesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __manifestServiceExcludeEventTypesList) -> list:
+def _serialize_json(value: __manifestServiceExcludeEventTypesList) -> list:
     import capo_mediatailor.types.manifest_service_exclude_event_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediatailor.types.manifest_service_exclude_event_type.serialize_json(
+            capo_mediatailor.types.manifest_service_exclude_event_type._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> __manifestServiceExcludeEventTypesList:
+def _deserialize_json(data: list) -> __manifestServiceExcludeEventTypesList:
     import capo_mediatailor.types.manifest_service_exclude_event_type
 
     out: __manifestServiceExcludeEventTypesList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> __manifestServiceExcludeEventTypesList:
         if item is None:
             continue
         out.append(
-            capo_mediatailor.types.manifest_service_exclude_event_type.deserialize_json(
+            capo_mediatailor.types.manifest_service_exclude_event_type._deserialize_json(
                 item
             )
         )

@@ -13,12 +13,12 @@ class PutSolFunctionPackageContentMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutSolFunctionPackageContentMetadata:
+def _deserialize_json(data: dict) -> PutSolFunctionPackageContentMetadata:
     out: PutSolFunctionPackageContentMetadata = {}  # type: ignore[typeddict-item]
     if data.get("vnfd") is not None:
         import capo_tnb.types.function_artifact_meta
 
-        out["vnfd"] = capo_tnb.types.function_artifact_meta.deserialize_json(
+        out["vnfd"] = capo_tnb.types.function_artifact_meta._deserialize_json(
             data["vnfd"]
         )
     return out

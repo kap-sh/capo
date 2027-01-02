@@ -11,7 +11,7 @@ AuthorizedTargetsByServices: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AuthorizedTargetsByServices:
+def _deserialize_json(data: list) -> AuthorizedTargetsByServices:
     import capo_quicksight.types.authorized_targets_by_service
 
     out: AuthorizedTargetsByServices = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AuthorizedTargetsByServices:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.authorized_targets_by_service.deserialize_json(item)
+            capo_quicksight.types.authorized_targets_by_service._deserialize_json(item)
         )
     return out

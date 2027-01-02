@@ -19,7 +19,7 @@ class ActivitySucceededEventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ActivitySucceededEventDetails:
+def _deserialize_aws_json_1_0(data: dict) -> ActivitySucceededEventDetails:
     out: ActivitySucceededEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("output") is not None:
         out["output"] = data["output"]
@@ -27,14 +27,14 @@ def deserialize_aws_json_1_0(data: dict) -> ActivitySucceededEventDetails:
         import capo_sfn.types.history_event_execution_data_details
 
         out["output_details"] = (
-            capo_sfn.types.history_event_execution_data_details.deserialize_aws_json_1_0(
+            capo_sfn.types.history_event_execution_data_details._deserialize_aws_json_1_0(
                 data["outputDetails"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ActivitySucceededEventDetails) -> dict[str, Any]:
+def _redact_sensitive(value: ActivitySucceededEventDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "output" in value:
         out["output"] = "*** Sensitive Data Redacted ***"

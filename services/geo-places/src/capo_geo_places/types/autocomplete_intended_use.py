@@ -6,5 +6,5 @@ AutocompleteIntendedUse: TypeAlias = Literal["SingleUse",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutocompleteIntendedUse) -> str:
+def _serialize_json(value: AutocompleteIntendedUse) -> str:
     return value

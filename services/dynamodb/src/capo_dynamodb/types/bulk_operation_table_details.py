@@ -11,7 +11,7 @@ BulkOperationTableDetails: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> BulkOperationTableDetails:
+def _deserialize_aws_json_1_0(data: list) -> BulkOperationTableDetails:
     import capo_dynamodb.types.bulk_operation_table_detail
 
     out: BulkOperationTableDetails = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> BulkOperationTableDetails:
         if item is None:
             continue
         out.append(
-            capo_dynamodb.types.bulk_operation_table_detail.deserialize_aws_json_1_0(
+            capo_dynamodb.types.bulk_operation_table_detail._deserialize_aws_json_1_0(
                 item
             )
         )

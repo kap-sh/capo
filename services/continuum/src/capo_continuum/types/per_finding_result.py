@@ -33,7 +33,7 @@ class PerFindingResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PerFindingResult:
+def _deserialize_json(data: dict) -> PerFindingResult:
     out: PerFindingResult = {}  # type: ignore[typeddict-item]
     if data.get("findingId") is not None:
         out["finding_id"] = data["findingId"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> PerFindingResult:
         import capo_continuum.types.exploitability_verdict
 
         out["exploitable"] = (
-            capo_continuum.types.exploitability_verdict.deserialize_json(
+            capo_continuum.types.exploitability_verdict._deserialize_json(
                 data["exploitable"]
             )
         )
@@ -58,20 +58,20 @@ def deserialize_json(data: dict) -> PerFindingResult:
     if data.get("flowVerdicts") is not None:
         import capo_continuum.types.flow_verdicts
 
-        out["flow_verdicts"] = capo_continuum.types.flow_verdicts.deserialize_json(
+        out["flow_verdicts"] = capo_continuum.types.flow_verdicts._deserialize_json(
             data["flowVerdicts"]
         )
     if data.get("reasoningChain") is not None:
         import capo_continuum.types.reasoning_steps
 
-        out["reasoning_chain"] = capo_continuum.types.reasoning_steps.deserialize_json(
+        out["reasoning_chain"] = capo_continuum.types.reasoning_steps._deserialize_json(
             data["reasoningChain"]
         )
     if data.get("exploitArtifact") is not None:
         import capo_continuum.types.validation_exploit_artifact
 
         out["exploit_artifact"] = (
-            capo_continuum.types.validation_exploit_artifact.deserialize_json(
+            capo_continuum.types.validation_exploit_artifact._deserialize_json(
                 data["exploitArtifact"]
             )
         )

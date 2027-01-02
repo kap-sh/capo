@@ -16,26 +16,26 @@ class TimeSignalMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeSignalMessage) -> dict:
+def _serialize_json(value: TimeSignalMessage) -> dict:
     out: dict = {}
     if "segmentation_descriptors" in value:
         import capo_mediatailor.types.segmentation_descriptor_list
 
         out["SegmentationDescriptors"] = (
-            capo_mediatailor.types.segmentation_descriptor_list.serialize_json(
+            capo_mediatailor.types.segmentation_descriptor_list._serialize_json(
                 value["segmentation_descriptors"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TimeSignalMessage:
+def _deserialize_json(data: dict) -> TimeSignalMessage:
     out: TimeSignalMessage = {}  # type: ignore[typeddict-item]
     if data.get("SegmentationDescriptors") is not None:
         import capo_mediatailor.types.segmentation_descriptor_list
 
         out["segmentation_descriptors"] = (
-            capo_mediatailor.types.segmentation_descriptor_list.deserialize_json(
+            capo_mediatailor.types.segmentation_descriptor_list._deserialize_json(
                 data["SegmentationDescriptors"]
             )
         )

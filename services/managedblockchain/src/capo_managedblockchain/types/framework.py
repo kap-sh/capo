@@ -9,9 +9,9 @@ Framework: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Framework) -> str:
+def _serialize_json(value: Framework) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Framework:
+def _deserialize_json(data: str) -> Framework:
     return cast(Framework, data)

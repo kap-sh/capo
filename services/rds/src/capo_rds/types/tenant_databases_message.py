@@ -21,7 +21,7 @@ class TenantDatabasesMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TenantDatabasesMessage:
+def _deserialize_query(el: Element) -> TenantDatabasesMessage:
     out: TenantDatabasesMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -31,19 +31,21 @@ def deserialize_query(el: Element) -> TenantDatabasesMessage:
         import capo_rds.types.tenant_databases_list
 
         out["tenant_databases"] = (
-            capo_rds.types.tenant_databases_list.deserialize_query(
+            capo_rds.types.tenant_databases_list._deserialize_query(
                 child_tenant_databases
             )
         )
     return out
 
 
-def redact_sensitive(value: TenantDatabasesMessage) -> dict[str, Any]:
+def _redact_sensitive(value: TenantDatabasesMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tenant_databases" in value:
         import capo_rds.types.tenant_databases_list
 
-        out["tenant_databases"] = capo_rds.types.tenant_databases_list.redact_sensitive(
-            value["tenant_databases"]
+        out["tenant_databases"] = (
+            capo_rds.types.tenant_databases_list._redact_sensitive(
+                value["tenant_databases"]
+            )
         )
     return out

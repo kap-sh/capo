@@ -30,7 +30,7 @@ class StartQueryWorkloadInsightsTopContributorsDataInput(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartQueryWorkloadInsightsTopContributorsDataInput) -> dict:
+def _serialize_json(value: StartQueryWorkloadInsightsTopContributorsDataInput) -> dict:
     out: dict = {}
     import capo_networkflowmonitor._protocol.serialize
 
@@ -45,14 +45,14 @@ def serialize_json(value: StartQueryWorkloadInsightsTopContributorsDataInput) ->
     import capo_networkflowmonitor.types.workload_insights_metric
 
     out["metricName"] = (
-        capo_networkflowmonitor.types.workload_insights_metric.serialize_json(
+        capo_networkflowmonitor.types.workload_insights_metric._serialize_json(
             value["metric_name"]
         )
     )
     import capo_networkflowmonitor.types.destination_category
 
     out["destinationCategory"] = (
-        capo_networkflowmonitor.types.destination_category.serialize_json(
+        capo_networkflowmonitor.types.destination_category._serialize_json(
             value["destination_category"]
         )
     )

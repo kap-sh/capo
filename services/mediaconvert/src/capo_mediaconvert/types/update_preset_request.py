@@ -21,7 +21,7 @@ class UpdatePresetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePresetRequest) -> dict:
+def _serialize_json(value: UpdatePresetRequest) -> dict:
     out: dict = {}
     if "category" in value:
         out["category"] = value["category"]
@@ -30,7 +30,7 @@ def serialize_json(value: UpdatePresetRequest) -> dict:
     if "settings" in value:
         import capo_mediaconvert.types.preset_settings
 
-        out["settings"] = capo_mediaconvert.types.preset_settings.serialize_json(
+        out["settings"] = capo_mediaconvert.types.preset_settings._serialize_json(
             value["settings"]
         )
     return out

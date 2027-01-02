@@ -23,7 +23,7 @@ class MilestoneBasedInvestment(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> MilestoneBasedInvestment:
+def _deserialize_aws_json_1_0(data: dict) -> MilestoneBasedInvestment:
     out: MilestoneBasedInvestment = {}  # type: ignore[typeddict-item]
     if data.get("investmentId") is not None:
         out["investment_id"] = data["investmentId"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: dict) -> MilestoneBasedInvestment:
     if data.get("investmentValue") is not None:
         import capo_billing.types.amount
 
-        out["investment_value"] = capo_billing.types.amount.deserialize_aws_json_1_0(
+        out["investment_value"] = capo_billing.types.amount._deserialize_aws_json_1_0(
             data["investmentValue"]
         )
     else:
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> MilestoneBasedInvestment:
         import capo_billing.types._prelude.timestamp
 
         out["investment_disbursed_at"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_billing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["investmentDisbursedAt"]
             )
         )

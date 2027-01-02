@@ -19,28 +19,28 @@ class Exclude(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Exclude, parent: Element, tag: str) -> None:
+def _serialize_xml(value: Exclude, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "buckets" in value:
         import capo_s3_control.types.buckets
 
-        capo_s3_control.types.buckets.serialize_xml(value["buckets"], el, "Buckets")
+        capo_s3_control.types.buckets._serialize_xml(value["buckets"], el, "Buckets")
     if "regions" in value:
         import capo_s3_control.types.regions
 
-        capo_s3_control.types.regions.serialize_xml(value["regions"], el, "Regions")
+        capo_s3_control.types.regions._serialize_xml(value["regions"], el, "Regions")
 
 
-def deserialize_xml(el: Element) -> Exclude:
+def _deserialize_xml(el: Element) -> Exclude:
     out: Exclude = {}  # type: ignore[typeddict-item]
     child_buckets = el.find("Buckets")
     if child_buckets is not None:
         import capo_s3_control.types.buckets
 
-        out["buckets"] = capo_s3_control.types.buckets.deserialize_xml(child_buckets)
+        out["buckets"] = capo_s3_control.types.buckets._deserialize_xml(child_buckets)
     child_regions = el.find("Regions")
     if child_regions is not None:
         import capo_s3_control.types.regions
 
-        out["regions"] = capo_s3_control.types.regions.deserialize_xml(child_regions)
+        out["regions"] = capo_s3_control.types.regions._deserialize_xml(child_regions)
     return out

@@ -69,7 +69,7 @@ class SpaceData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SpaceData:
+def _deserialize_json(data: dict) -> SpaceData:
     out: SpaceData = {}  # type: ignore[typeddict-item]
     if data.get("spaceId") is not None:
         out["space_id"] = data["spaceId"]
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> SpaceData:
         import capo_repostspace.types.configuration_status
 
         out["configuration_status"] = (
-            capo_repostspace.types.configuration_status.deserialize_json(
+            capo_repostspace.types.configuration_status._deserialize_json(
                 data["configurationStatus"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> SpaceData:
         import capo_repostspace.types.vanity_domain_status
 
         out["vanity_domain_status"] = (
-            capo_repostspace.types.vanity_domain_status.deserialize_json(
+            capo_repostspace.types.vanity_domain_status._deserialize_json(
                 data["vanityDomainStatus"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> SpaceData:
     if data.get("tier") is not None:
         import capo_repostspace.types.tier_level
 
-        out["tier"] = capo_repostspace.types.tier_level.deserialize_json(data["tier"])
+        out["tier"] = capo_repostspace.types.tier_level._deserialize_json(data["tier"])
     else:
         import typing
 
@@ -165,14 +165,14 @@ def deserialize_json(data: dict) -> SpaceData:
         import capo_repostspace.types.supported_email_domains_status
 
         out["supported_email_domains"] = (
-            capo_repostspace.types.supported_email_domains_status.deserialize_json(
+            capo_repostspace.types.supported_email_domains_status._deserialize_json(
                 data["supportedEmailDomains"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SpaceData) -> dict[str, Any]:
+def _redact_sensitive(value: SpaceData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -182,7 +182,7 @@ def redact_sensitive(value: SpaceData) -> dict[str, Any]:
         import capo_repostspace.types.supported_email_domains_status
 
         out["supported_email_domains"] = (
-            capo_repostspace.types.supported_email_domains_status.redact_sensitive(
+            capo_repostspace.types.supported_email_domains_status._redact_sensitive(
                 value["supported_email_domains"]
             )
         )

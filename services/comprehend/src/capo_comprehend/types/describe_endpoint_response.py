@@ -16,13 +16,13 @@ class DescribeEndpointResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeEndpointResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeEndpointResponse:
     out: DescribeEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("EndpointProperties") is not None:
         import capo_comprehend.types.endpoint_properties
 
         out["endpoint_properties"] = (
-            capo_comprehend.types.endpoint_properties.deserialize_aws_json_1_1(
+            capo_comprehend.types.endpoint_properties._deserialize_aws_json_1_1(
                 data["EndpointProperties"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEndpointResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeEndpointResponse:
+def _deserialize_cbor(data: dict) -> DescribeEndpointResponse:
     out: DescribeEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("EndpointProperties") is not None:
         import capo_comprehend.types.endpoint_properties
 
         out["endpoint_properties"] = (
-            capo_comprehend.types.endpoint_properties.deserialize_cbor(
+            capo_comprehend.types.endpoint_properties._deserialize_cbor(
                 data["EndpointProperties"]
             )
         )

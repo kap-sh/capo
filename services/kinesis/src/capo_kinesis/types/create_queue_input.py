@@ -23,13 +23,13 @@ class CreateQueueInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateQueueInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateQueueInput) -> dict:
     out: dict = {}
     out["QueueName"] = value["queue_name"]
     import capo_kinesis.types.queue_stream_configuration_list
 
     out["StreamConfigurationList"] = (
-        capo_kinesis.types.queue_stream_configuration_list.serialize_aws_json_1_1(
+        capo_kinesis.types.queue_stream_configuration_list._serialize_aws_json_1_1(
             value["stream_configuration_list"]
         )
     )
@@ -37,12 +37,12 @@ def serialize_aws_json_1_1(value: CreateQueueInput) -> dict:
         import capo_kinesis.types.queue_attributes
 
         out["QueueAttributes"] = (
-            capo_kinesis.types.queue_attributes.serialize_aws_json_1_1(
+            capo_kinesis.types.queue_attributes._serialize_aws_json_1_1(
                 value["queue_attributes"]
             )
         )
     if "tags" in value:
         import capo_kinesis.types.tag_map
 
-        out["Tags"] = capo_kinesis.types.tag_map.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_kinesis.types.tag_map._serialize_aws_json_1_1(value["tags"])
     return out

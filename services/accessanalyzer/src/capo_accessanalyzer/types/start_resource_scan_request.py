@@ -19,7 +19,7 @@ class StartResourceScanRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartResourceScanRequest) -> dict:
+def _serialize_json(value: StartResourceScanRequest) -> dict:
     out: dict = {}
     out["analyzerArn"] = value["analyzer_arn"]
     out["resourceArn"] = value["resource_arn"]

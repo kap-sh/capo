@@ -55,7 +55,7 @@ class CoreNetwork(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CoreNetwork:
+def _deserialize_json(data: dict) -> CoreNetwork:
     out: CoreNetwork = {}  # type: ignore[typeddict-item]
     if data.get("GlobalNetworkId") is not None:
         out["global_network_id"] = data["GlobalNetworkId"]
@@ -68,20 +68,20 @@ def deserialize_json(data: dict) -> CoreNetwork:
     if data.get("CreatedAt") is not None:
         import capo_networkmanager.types.date_time
 
-        out["created_at"] = capo_networkmanager.types.date_time.deserialize_json(
+        out["created_at"] = capo_networkmanager.types.date_time._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("State") is not None:
         import capo_networkmanager.types.core_network_state
 
-        out["state"] = capo_networkmanager.types.core_network_state.deserialize_json(
+        out["state"] = capo_networkmanager.types.core_network_state._deserialize_json(
             data["State"]
         )
     if data.get("Segments") is not None:
         import capo_networkmanager.types.core_network_segment_list
 
         out["segments"] = (
-            capo_networkmanager.types.core_network_segment_list.deserialize_json(
+            capo_networkmanager.types.core_network_segment_list._deserialize_json(
                 data["Segments"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> CoreNetwork:
         import capo_networkmanager.types.core_network_network_function_group_list
 
         out["network_function_groups"] = (
-            capo_networkmanager.types.core_network_network_function_group_list.deserialize_json(
+            capo_networkmanager.types.core_network_network_function_group_list._deserialize_json(
                 data["NetworkFunctionGroups"]
             )
         )
@@ -97,12 +97,12 @@ def deserialize_json(data: dict) -> CoreNetwork:
         import capo_networkmanager.types.core_network_edge_list
 
         out["edges"] = (
-            capo_networkmanager.types.core_network_edge_list.deserialize_json(
+            capo_networkmanager.types.core_network_edge_list._deserialize_json(
                 data["Edges"]
             )
         )
     if data.get("Tags") is not None:
         import capo_networkmanager.types.tag_list
 
-        out["tags"] = capo_networkmanager.types.tag_list.deserialize_json(data["Tags"])
+        out["tags"] = capo_networkmanager.types.tag_list._deserialize_json(data["Tags"])
     return out

@@ -17,7 +17,7 @@ class UploadRange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UploadRange) -> dict:
+def _serialize_aws_json_1_1(value: UploadRange) -> dict:
     out: dict = {}
     out["startIndex"] = value["start_index"]
     if "end_index" in value:

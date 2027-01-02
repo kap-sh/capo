@@ -15,13 +15,13 @@ class GetInAppMessagesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetInAppMessagesResponse:
+def _deserialize_json(data: dict) -> GetInAppMessagesResponse:
     out: GetInAppMessagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("InAppMessagesResponse") is not None:
         import capo_pinpoint.types.in_app_messages_response
 
         out["in_app_messages_response"] = (
-            capo_pinpoint.types.in_app_messages_response.deserialize_json(
+            capo_pinpoint.types.in_app_messages_response._deserialize_json(
                 data["InAppMessagesResponse"]
             )
         )

@@ -14,6 +14,6 @@ class GetRouterInputSourceMetadataRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRouterInputSourceMetadataRequest) -> dict:
+def _serialize_json(value: GetRouterInputSourceMetadataRequest) -> dict:
     out: dict = {}
     return out

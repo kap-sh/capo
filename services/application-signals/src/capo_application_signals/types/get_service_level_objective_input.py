@@ -14,6 +14,6 @@ class GetServiceLevelObjectiveInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetServiceLevelObjectiveInput) -> dict:
+def _serialize_json(value: GetServiceLevelObjectiveInput) -> dict:
     out: dict = {}
     return out

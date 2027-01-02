@@ -14,7 +14,7 @@ class BudgetDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BudgetDetail:
+def _deserialize_aws_json_1_1(data: dict) -> BudgetDetail:
     out: BudgetDetail = {}  # type: ignore[typeddict-item]
     if data.get("BudgetName") is not None:
         out["budget_name"] = data["BudgetName"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> BudgetDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BudgetDetail:
+def _deserialize_cbor(data: dict) -> BudgetDetail:
     out: BudgetDetail = {}  # type: ignore[typeddict-item]
     if data.get("BudgetName") is not None:
         out["budget_name"] = data["BudgetName"]

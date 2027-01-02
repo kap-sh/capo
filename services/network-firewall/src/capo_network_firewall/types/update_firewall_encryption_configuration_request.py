@@ -27,7 +27,9 @@ class UpdateFirewallEncryptionConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateFirewallEncryptionConfigurationRequest) -> dict:
+def _serialize_aws_json_1_0(
+    value: UpdateFirewallEncryptionConfigurationRequest,
+) -> dict:
     out: dict = {}
     if "update_token" in value:
         out["UpdateToken"] = value["update_token"]
@@ -39,7 +41,7 @@ def serialize_aws_json_1_0(value: UpdateFirewallEncryptionConfigurationRequest) 
         import capo_network_firewall.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_network_firewall.types.encryption_configuration.serialize_aws_json_1_0(
+            capo_network_firewall.types.encryption_configuration._serialize_aws_json_1_0(
                 value["encryption_configuration"]
             )
         )
@@ -47,7 +49,7 @@ def serialize_aws_json_1_0(value: UpdateFirewallEncryptionConfigurationRequest) 
         import capo_network_firewall.types.firewall_type
 
         out["FirewallType"] = (
-            capo_network_firewall.types.firewall_type.serialize_aws_json_1_0(
+            capo_network_firewall.types.firewall_type._serialize_aws_json_1_0(
                 value["firewall_type"]
             )
         )
@@ -55,7 +57,7 @@ def serialize_aws_json_1_0(value: UpdateFirewallEncryptionConfigurationRequest) 
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateFirewallEncryptionConfigurationRequest) -> dict:
+def _serialize_cbor(value: UpdateFirewallEncryptionConfigurationRequest) -> dict:
     out: dict = {}
     if "update_token" in value:
         out["UpdateToken"] = value["update_token"]
@@ -67,14 +69,14 @@ def serialize_cbor(value: UpdateFirewallEncryptionConfigurationRequest) -> dict:
         import capo_network_firewall.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_network_firewall.types.encryption_configuration.serialize_cbor(
+            capo_network_firewall.types.encryption_configuration._serialize_cbor(
                 value["encryption_configuration"]
             )
         )
     if "firewall_type" in value:
         import capo_network_firewall.types.firewall_type
 
-        out["FirewallType"] = capo_network_firewall.types.firewall_type.serialize_cbor(
+        out["FirewallType"] = capo_network_firewall.types.firewall_type._serialize_cbor(
             value["firewall_type"]
         )
     return out

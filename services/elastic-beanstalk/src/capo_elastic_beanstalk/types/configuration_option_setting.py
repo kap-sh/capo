@@ -33,7 +33,7 @@ class ConfigurationOptionSetting(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ConfigurationOptionSetting, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -47,7 +47,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}Value", str(value["value"])))
 
 
-def deserialize_query(el: Element) -> ConfigurationOptionSetting:
+def _deserialize_query(el: Element) -> ConfigurationOptionSetting:
     out: ConfigurationOptionSetting = {}  # type: ignore[typeddict-item]
     child_resource_name = el.find("ResourceName")
     if child_resource_name is not None:

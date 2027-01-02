@@ -16,7 +16,7 @@ class ServiceRevisionLoadBalancer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ServiceRevisionLoadBalancer:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceRevisionLoadBalancer:
     out: ServiceRevisionLoadBalancer = {}  # type: ignore[typeddict-item]
     if data.get("targetGroupArn") is not None:
         out["target_group_arn"] = data["targetGroupArn"]

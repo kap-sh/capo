@@ -16,13 +16,13 @@ class GetProfileTemplateOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetProfileTemplateOutput:
+def _deserialize_json(data: dict) -> GetProfileTemplateOutput:
     out: GetProfileTemplateOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProfileTemplate") is not None:
         import capo_wellarchitected.types.profile_template
 
         out["profile_template"] = (
-            capo_wellarchitected.types.profile_template.deserialize_json(
+            capo_wellarchitected.types.profile_template._deserialize_json(
                 data["ProfileTemplate"]
             )
         )

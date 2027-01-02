@@ -6,9 +6,9 @@ ApplicableToType: TypeAlias = Literal["GROUP",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicableToType) -> str:
+def _serialize_json(value: ApplicableToType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ApplicableToType:
+def _deserialize_json(data: str) -> ApplicableToType:
     return cast(ApplicableToType, data)

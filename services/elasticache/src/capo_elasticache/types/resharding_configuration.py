@@ -21,7 +21,7 @@ class ReshardingConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ReshardingConfiguration, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -30,7 +30,7 @@ def serialize_query(
     if "preferred_availability_zones" in value:
         import capo_elasticache.types.availability_zones_list
 
-        capo_elasticache.types.availability_zones_list.serialize_query(
+        capo_elasticache.types.availability_zones_list._serialize_query(
             value["preferred_availability_zones"],
             pairs,
             f"{key_prefix}PreferredAvailabilityZones",

@@ -16,7 +16,7 @@ class OutputColumnNameOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputColumnNameOverride) -> dict:
+def _serialize_json(value: OutputColumnNameOverride) -> dict:
     out: dict = {}
     if "source_column_name" in value:
         out["SourceColumnName"] = value["source_column_name"]
@@ -24,7 +24,7 @@ def serialize_json(value: OutputColumnNameOverride) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OutputColumnNameOverride:
+def _deserialize_json(data: dict) -> OutputColumnNameOverride:
     out: OutputColumnNameOverride = {}  # type: ignore[typeddict-item]
     if data.get("SourceColumnName") is not None:
         out["source_column_name"] = data["SourceColumnName"]

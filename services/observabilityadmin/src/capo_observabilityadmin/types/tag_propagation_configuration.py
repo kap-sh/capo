@@ -19,21 +19,21 @@ class TagPropagationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagPropagationConfiguration) -> dict:
+def _serialize_json(value: TagPropagationConfiguration) -> dict:
     out: dict = {}
     out["DestinationRoleArn"] = value["destination_role_arn"]
     if "tag_conflict_resolution_strategy" in value:
         import capo_observabilityadmin.types.tag_conflict_resolution_strategy
 
         out["TagConflictResolutionStrategy"] = (
-            capo_observabilityadmin.types.tag_conflict_resolution_strategy.serialize_json(
+            capo_observabilityadmin.types.tag_conflict_resolution_strategy._serialize_json(
                 value["tag_conflict_resolution_strategy"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TagPropagationConfiguration:
+def _deserialize_json(data: dict) -> TagPropagationConfiguration:
     out: TagPropagationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DestinationRoleArn") is not None:
         out["destination_role_arn"] = data["DestinationRoleArn"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> TagPropagationConfiguration:
         import capo_observabilityadmin.types.tag_conflict_resolution_strategy
 
         out["tag_conflict_resolution_strategy"] = (
-            capo_observabilityadmin.types.tag_conflict_resolution_strategy.deserialize_json(
+            capo_observabilityadmin.types.tag_conflict_resolution_strategy._deserialize_json(
                 data["TagConflictResolutionStrategy"]
             )
         )

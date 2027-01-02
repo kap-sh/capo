@@ -8,5 +8,5 @@ InferenceResponseBody: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> InferenceResponseBody:
+def _deserialize_json(data: str) -> InferenceResponseBody:
     return base64.b64decode(data)

@@ -21,14 +21,14 @@ class IdentityFederationSetting(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: IdentityFederationSetting, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "mode" in value:
         import capo_redshift.types.identity_federation_value
 
-        capo_redshift.types.identity_federation_value.serialize_query(
+        capo_redshift.types.identity_federation_value._serialize_query(
             value["mode"], pairs, f"{key_prefix}Mode"
         )
     if "inherited" in value:
@@ -37,13 +37,13 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> IdentityFederationSetting:
+def _deserialize_query(el: Element) -> IdentityFederationSetting:
     out: IdentityFederationSetting = {}  # type: ignore[typeddict-item]
     child_mode = el.find("Mode")
     if child_mode is not None:
         import capo_redshift.types.identity_federation_value
 
-        out["mode"] = capo_redshift.types.identity_federation_value.deserialize_query(
+        out["mode"] = capo_redshift.types.identity_federation_value._deserialize_query(
             child_mode
         )
     child_inherited = el.find("Inherited")

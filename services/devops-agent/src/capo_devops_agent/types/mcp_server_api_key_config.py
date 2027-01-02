@@ -18,7 +18,7 @@ class MCPServerAPIKeyConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MCPServerAPIKeyConfig) -> dict:
+def _serialize_json(value: MCPServerAPIKeyConfig) -> dict:
     out: dict = {}
     out["apiKeyName"] = value["api_key_name"]
     out["apiKeyValue"] = value["api_key_value"]
@@ -26,7 +26,7 @@ def serialize_json(value: MCPServerAPIKeyConfig) -> dict:
     return out
 
 
-def redact_sensitive(value: MCPServerAPIKeyConfig) -> dict[str, Any]:
+def _redact_sensitive(value: MCPServerAPIKeyConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_key_value" in value:
         out["api_key_value"] = "*** Sensitive Data Redacted ***"

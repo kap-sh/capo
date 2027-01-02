@@ -17,25 +17,25 @@ class ExecuteSamplingOperationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecuteSamplingOperationInput) -> dict:
+def _serialize_json(value: ExecuteSamplingOperationInput) -> dict:
     out: dict = {}
     import capo_sagemakertrainingsessionruntime.types.sample_operation_config
 
     out["operationConfig"] = (
-        capo_sagemakertrainingsessionruntime.types.sample_operation_config.serialize_json(
+        capo_sagemakertrainingsessionruntime.types.sample_operation_config._serialize_json(
             value["operation_config"]
         )
     )
     return out
 
 
-def redact_sensitive(value: ExecuteSamplingOperationInput) -> dict[str, Any]:
+def _redact_sensitive(value: ExecuteSamplingOperationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "operation_config" in value:
         import capo_sagemakertrainingsessionruntime.types.sample_operation_config
 
         out["operation_config"] = (
-            capo_sagemakertrainingsessionruntime.types.sample_operation_config.redact_sensitive(
+            capo_sagemakertrainingsessionruntime.types.sample_operation_config._redact_sensitive(
                 value["operation_config"]
             )
         )

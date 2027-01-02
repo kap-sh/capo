@@ -18,13 +18,13 @@ class DescribeSnapmirrorRelationshipsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeSnapmirrorRelationshipsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeSnapmirrorRelationshipsResponse:
     out: DescribeSnapmirrorRelationshipsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SnapmirrorRelationships") is not None:
         import capo_fsx.types.snapmirror_relationships
 
         out["snapmirror_relationships"] = (
-            capo_fsx.types.snapmirror_relationships.deserialize_aws_json_1_1(
+            capo_fsx.types.snapmirror_relationships._deserialize_aws_json_1_1(
                 data["SnapmirrorRelationships"]
             )
         )

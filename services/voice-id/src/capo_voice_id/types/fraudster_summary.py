@@ -27,7 +27,7 @@ class FraudsterSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> FraudsterSummary:
+def _deserialize_aws_json_1_0(data: dict) -> FraudsterSummary:
     out: FraudsterSummary = {}  # type: ignore[typeddict-item]
     if data.get("DomainId") is not None:
         out["domain_id"] = data["DomainId"]
@@ -36,14 +36,14 @@ def deserialize_aws_json_1_0(data: dict) -> FraudsterSummary:
     if data.get("CreatedAt") is not None:
         import capo_voice_id.types.timestamp
 
-        out["created_at"] = capo_voice_id.types.timestamp.deserialize_aws_json_1_0(
+        out["created_at"] = capo_voice_id.types.timestamp._deserialize_aws_json_1_0(
             data["CreatedAt"]
         )
     if data.get("WatchlistIds") is not None:
         import capo_voice_id.types.response_watchlist_ids
 
         out["watchlist_ids"] = (
-            capo_voice_id.types.response_watchlist_ids.deserialize_aws_json_1_0(
+            capo_voice_id.types.response_watchlist_ids._deserialize_aws_json_1_0(
                 data["WatchlistIds"]
             )
         )

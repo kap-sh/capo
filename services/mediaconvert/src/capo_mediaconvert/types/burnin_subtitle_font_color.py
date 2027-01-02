@@ -16,9 +16,9 @@ BurninSubtitleFontColor: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BurninSubtitleFontColor) -> str:
+def _serialize_json(value: BurninSubtitleFontColor) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BurninSubtitleFontColor:
+def _deserialize_json(data: str) -> BurninSubtitleFontColor:
     return cast(BurninSubtitleFontColor, data)

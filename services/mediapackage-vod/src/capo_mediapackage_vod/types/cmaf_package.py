@@ -30,19 +30,19 @@ class CmafPackage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmafPackage) -> dict:
+def _serialize_json(value: CmafPackage) -> dict:
     out: dict = {}
     if "encryption" in value:
         import capo_mediapackage_vod.types.cmaf_encryption
 
-        out["encryption"] = capo_mediapackage_vod.types.cmaf_encryption.serialize_json(
+        out["encryption"] = capo_mediapackage_vod.types.cmaf_encryption._serialize_json(
             value["encryption"]
         )
     if "hls_manifests" in value:
         import capo_mediapackage_vod.types.__list_of_hls_manifest
 
         out["hlsManifests"] = (
-            capo_mediapackage_vod.types.__list_of_hls_manifest.serialize_json(
+            capo_mediapackage_vod.types.__list_of_hls_manifest._serialize_json(
                 value["hls_manifests"]
             )
         )
@@ -55,13 +55,13 @@ def serialize_json(value: CmafPackage) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CmafPackage:
+def _deserialize_json(data: dict) -> CmafPackage:
     out: CmafPackage = {}  # type: ignore[typeddict-item]
     if data.get("encryption") is not None:
         import capo_mediapackage_vod.types.cmaf_encryption
 
         out["encryption"] = (
-            capo_mediapackage_vod.types.cmaf_encryption.deserialize_json(
+            capo_mediapackage_vod.types.cmaf_encryption._deserialize_json(
                 data["encryption"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> CmafPackage:
         import capo_mediapackage_vod.types.__list_of_hls_manifest
 
         out["hls_manifests"] = (
-            capo_mediapackage_vod.types.__list_of_hls_manifest.deserialize_json(
+            capo_mediapackage_vod.types.__list_of_hls_manifest._deserialize_json(
                 data["hlsManifests"]
             )
         )

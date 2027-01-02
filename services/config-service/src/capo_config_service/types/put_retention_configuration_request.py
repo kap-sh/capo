@@ -16,7 +16,7 @@ class PutRetentionConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutRetentionConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutRetentionConfigurationRequest) -> dict:
     out: dict = {}
     out["RetentionPeriodInDays"] = value["retention_period_in_days"]
     return out

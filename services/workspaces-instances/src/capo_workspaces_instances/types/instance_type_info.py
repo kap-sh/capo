@@ -21,7 +21,7 @@ class InstanceTypeInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InstanceTypeInfo:
+def _deserialize_aws_json_1_0(data: dict) -> InstanceTypeInfo:
     out: InstanceTypeInfo = {}  # type: ignore[typeddict-item]
     if data.get("InstanceType") is not None:
         out["instance_type"] = data["InstanceType"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(data: dict) -> InstanceTypeInfo:
         import capo_workspaces_instances.types.supported_instance_configurations
 
         out["supported_instance_configurations"] = (
-            capo_workspaces_instances.types.supported_instance_configurations.deserialize_aws_json_1_0(
+            capo_workspaces_instances.types.supported_instance_configurations._deserialize_aws_json_1_0(
                 data["SupportedInstanceConfigurations"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> InstanceTypeInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> InstanceTypeInfo:
+def _deserialize_cbor(data: dict) -> InstanceTypeInfo:
     out: InstanceTypeInfo = {}  # type: ignore[typeddict-item]
     if data.get("InstanceType") is not None:
         out["instance_type"] = data["InstanceType"]
@@ -45,7 +45,7 @@ def deserialize_cbor(data: dict) -> InstanceTypeInfo:
         import capo_workspaces_instances.types.supported_instance_configurations
 
         out["supported_instance_configurations"] = (
-            capo_workspaces_instances.types.supported_instance_configurations.deserialize_cbor(
+            capo_workspaces_instances.types.supported_instance_configurations._deserialize_cbor(
                 data["SupportedInstanceConfigurations"]
             )
         )

@@ -9,9 +9,9 @@ DomainScopeOption: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DomainScopeOption) -> str:
+def _serialize_aws_json_1_1(value: DomainScopeOption) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> DomainScopeOption:
+def _deserialize_aws_json_1_1(data: str) -> DomainScopeOption:
     return cast(DomainScopeOption, data)

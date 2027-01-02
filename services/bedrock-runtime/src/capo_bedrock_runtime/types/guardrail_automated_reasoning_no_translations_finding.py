@@ -8,6 +8,6 @@ class GuardrailAutomatedReasoningNoTranslationsFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailAutomatedReasoningNoTranslationsFinding:
+def _deserialize_json(data: dict) -> GuardrailAutomatedReasoningNoTranslationsFinding:
     out: GuardrailAutomatedReasoningNoTranslationsFinding = {}  # type: ignore[typeddict-item]
     return out

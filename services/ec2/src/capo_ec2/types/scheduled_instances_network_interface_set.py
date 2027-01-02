@@ -11,7 +11,7 @@ ScheduledInstancesNetworkInterfaceSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ScheduledInstancesNetworkInterfaceSet,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -21,6 +21,6 @@ def serialize_ec2_query(
     for n, item in enumerate(value, 1):
         import capo_ec2.types.scheduled_instances_network_interface
 
-        capo_ec2.types.scheduled_instances_network_interface.serialize_ec2_query(
+        capo_ec2.types.scheduled_instances_network_interface._serialize_ec2_query(
             item, pairs, f"{prefix}.{n}"
         )

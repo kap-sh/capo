@@ -11,20 +11,20 @@ __listOfDashIsoImageBasedTrickPlayVariant: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfDashIsoImageBasedTrickPlayVariant) -> list:
+def _serialize_json(value: __listOfDashIsoImageBasedTrickPlayVariant) -> list:
     import capo_mediaconvert.types.dash_iso_image_based_trick_play_variant
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediaconvert.types.dash_iso_image_based_trick_play_variant.serialize_json(
+            capo_mediaconvert.types.dash_iso_image_based_trick_play_variant._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> __listOfDashIsoImageBasedTrickPlayVariant:
+def _deserialize_json(data: list) -> __listOfDashIsoImageBasedTrickPlayVariant:
     import capo_mediaconvert.types.dash_iso_image_based_trick_play_variant
 
     out: __listOfDashIsoImageBasedTrickPlayVariant = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> __listOfDashIsoImageBasedTrickPlayVariant:
         if item is None:
             continue
         out.append(
-            capo_mediaconvert.types.dash_iso_image_based_trick_play_variant.deserialize_json(
+            capo_mediaconvert.types.dash_iso_image_based_trick_play_variant._deserialize_json(
                 item
             )
         )

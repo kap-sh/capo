@@ -20,9 +20,9 @@ class UpdateSubscriptionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSubscriptionRequest) -> dict:
+def _serialize_json(value: UpdateSubscriptionRequest) -> dict:
     out: dict = {}
     import capo_qbusiness.types.subscription_type
 
-    out["type"] = capo_qbusiness.types.subscription_type.serialize_json(value["type"])
+    out["type"] = capo_qbusiness.types.subscription_type._serialize_json(value["type"])
     return out

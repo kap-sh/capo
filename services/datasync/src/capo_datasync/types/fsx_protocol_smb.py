@@ -37,7 +37,7 @@ class FsxProtocolSmb(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FsxProtocolSmb) -> dict:
+def _serialize_aws_json_1_1(value: FsxProtocolSmb) -> dict:
     out: dict = {}
     if "domain" in value:
         out["Domain"] = value["domain"]
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: FsxProtocolSmb) -> dict:
         import capo_datasync.types.smb_mount_options
 
         out["MountOptions"] = (
-            capo_datasync.types.smb_mount_options.serialize_aws_json_1_1(
+            capo_datasync.types.smb_mount_options._serialize_aws_json_1_1(
                 value["mount_options"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: FsxProtocolSmb) -> dict:
         import capo_datasync.types.managed_secret_config
 
         out["ManagedSecretConfig"] = (
-            capo_datasync.types.managed_secret_config.serialize_aws_json_1_1(
+            capo_datasync.types.managed_secret_config._serialize_aws_json_1_1(
                 value["managed_secret_config"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: FsxProtocolSmb) -> dict:
         import capo_datasync.types.cmk_secret_config
 
         out["CmkSecretConfig"] = (
-            capo_datasync.types.cmk_secret_config.serialize_aws_json_1_1(
+            capo_datasync.types.cmk_secret_config._serialize_aws_json_1_1(
                 value["cmk_secret_config"]
             )
         )
@@ -71,14 +71,14 @@ def serialize_aws_json_1_1(value: FsxProtocolSmb) -> dict:
         import capo_datasync.types.custom_secret_config
 
         out["CustomSecretConfig"] = (
-            capo_datasync.types.custom_secret_config.serialize_aws_json_1_1(
+            capo_datasync.types.custom_secret_config._serialize_aws_json_1_1(
                 value["custom_secret_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FsxProtocolSmb:
+def _deserialize_aws_json_1_1(data: dict) -> FsxProtocolSmb:
     out: FsxProtocolSmb = {}  # type: ignore[typeddict-item]
     if data.get("Domain") is not None:
         out["domain"] = data["Domain"]
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> FsxProtocolSmb:
         import capo_datasync.types.smb_mount_options
 
         out["mount_options"] = (
-            capo_datasync.types.smb_mount_options.deserialize_aws_json_1_1(
+            capo_datasync.types.smb_mount_options._deserialize_aws_json_1_1(
                 data["MountOptions"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> FsxProtocolSmb:
         import capo_datasync.types.managed_secret_config
 
         out["managed_secret_config"] = (
-            capo_datasync.types.managed_secret_config.deserialize_aws_json_1_1(
+            capo_datasync.types.managed_secret_config._deserialize_aws_json_1_1(
                 data["ManagedSecretConfig"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_1(data: dict) -> FsxProtocolSmb:
         import capo_datasync.types.cmk_secret_config
 
         out["cmk_secret_config"] = (
-            capo_datasync.types.cmk_secret_config.deserialize_aws_json_1_1(
+            capo_datasync.types.cmk_secret_config._deserialize_aws_json_1_1(
                 data["CmkSecretConfig"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_aws_json_1_1(data: dict) -> FsxProtocolSmb:
         import capo_datasync.types.custom_secret_config
 
         out["custom_secret_config"] = (
-            capo_datasync.types.custom_secret_config.deserialize_aws_json_1_1(
+            capo_datasync.types.custom_secret_config._deserialize_aws_json_1_1(
                 data["CustomSecretConfig"]
             )
         )
@@ -126,14 +126,14 @@ def deserialize_aws_json_1_1(data: dict) -> FsxProtocolSmb:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FsxProtocolSmb) -> dict:
+def _serialize_cbor(value: FsxProtocolSmb) -> dict:
     out: dict = {}
     if "domain" in value:
         out["Domain"] = value["domain"]
     if "mount_options" in value:
         import capo_datasync.types.smb_mount_options
 
-        out["MountOptions"] = capo_datasync.types.smb_mount_options.serialize_cbor(
+        out["MountOptions"] = capo_datasync.types.smb_mount_options._serialize_cbor(
             value["mount_options"]
         )
     out["Password"] = value.get("password", "")
@@ -142,35 +142,35 @@ def serialize_cbor(value: FsxProtocolSmb) -> dict:
         import capo_datasync.types.managed_secret_config
 
         out["ManagedSecretConfig"] = (
-            capo_datasync.types.managed_secret_config.serialize_cbor(
+            capo_datasync.types.managed_secret_config._serialize_cbor(
                 value["managed_secret_config"]
             )
         )
     if "cmk_secret_config" in value:
         import capo_datasync.types.cmk_secret_config
 
-        out["CmkSecretConfig"] = capo_datasync.types.cmk_secret_config.serialize_cbor(
+        out["CmkSecretConfig"] = capo_datasync.types.cmk_secret_config._serialize_cbor(
             value["cmk_secret_config"]
         )
     if "custom_secret_config" in value:
         import capo_datasync.types.custom_secret_config
 
         out["CustomSecretConfig"] = (
-            capo_datasync.types.custom_secret_config.serialize_cbor(
+            capo_datasync.types.custom_secret_config._serialize_cbor(
                 value["custom_secret_config"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> FsxProtocolSmb:
+def _deserialize_cbor(data: dict) -> FsxProtocolSmb:
     out: FsxProtocolSmb = {}  # type: ignore[typeddict-item]
     if data.get("Domain") is not None:
         out["domain"] = data["Domain"]
     if data.get("MountOptions") is not None:
         import capo_datasync.types.smb_mount_options
 
-        out["mount_options"] = capo_datasync.types.smb_mount_options.deserialize_cbor(
+        out["mount_options"] = capo_datasync.types.smb_mount_options._deserialize_cbor(
             data["MountOptions"]
         )
     if data.get("Password") is not None:
@@ -185,7 +185,7 @@ def deserialize_cbor(data: dict) -> FsxProtocolSmb:
         import capo_datasync.types.managed_secret_config
 
         out["managed_secret_config"] = (
-            capo_datasync.types.managed_secret_config.deserialize_cbor(
+            capo_datasync.types.managed_secret_config._deserialize_cbor(
                 data["ManagedSecretConfig"]
             )
         )
@@ -193,7 +193,7 @@ def deserialize_cbor(data: dict) -> FsxProtocolSmb:
         import capo_datasync.types.cmk_secret_config
 
         out["cmk_secret_config"] = (
-            capo_datasync.types.cmk_secret_config.deserialize_cbor(
+            capo_datasync.types.cmk_secret_config._deserialize_cbor(
                 data["CmkSecretConfig"]
             )
         )
@@ -201,14 +201,14 @@ def deserialize_cbor(data: dict) -> FsxProtocolSmb:
         import capo_datasync.types.custom_secret_config
 
         out["custom_secret_config"] = (
-            capo_datasync.types.custom_secret_config.deserialize_cbor(
+            capo_datasync.types.custom_secret_config._deserialize_cbor(
                 data["CustomSecretConfig"]
             )
         )
     return out
 
 
-def redact_sensitive(value: FsxProtocolSmb) -> dict[str, Any]:
+def _redact_sensitive(value: FsxProtocolSmb) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

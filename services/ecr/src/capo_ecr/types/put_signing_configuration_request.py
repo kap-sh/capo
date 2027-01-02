@@ -14,12 +14,12 @@ class PutSigningConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutSigningConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutSigningConfigurationRequest) -> dict:
     out: dict = {}
     import capo_ecr.types.signing_configuration
 
     out["signingConfiguration"] = (
-        capo_ecr.types.signing_configuration.serialize_aws_json_1_1(
+        capo_ecr.types.signing_configuration._serialize_aws_json_1_1(
             value["signing_configuration"]
         )
     )

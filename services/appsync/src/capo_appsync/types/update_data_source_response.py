@@ -14,12 +14,12 @@ class UpdateDataSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateDataSourceResponse:
+def _deserialize_json(data: dict) -> UpdateDataSourceResponse:
     out: UpdateDataSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataSource") is not None:
         import capo_appsync.types.data_source
 
-        out["data_source"] = capo_appsync.types.data_source.deserialize_json(
+        out["data_source"] = capo_appsync.types.data_source._deserialize_json(
             data["dataSource"]
         )
     return out

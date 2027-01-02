@@ -8,6 +8,6 @@ class DeleteSlackUserIdentityResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteSlackUserIdentityResult:
+def _deserialize_json(data: dict) -> DeleteSlackUserIdentityResult:
     out: DeleteSlackUserIdentityResult = {}  # type: ignore[typeddict-item]
     return out

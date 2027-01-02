@@ -32,7 +32,7 @@ class TestInvokeMethodResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestInvokeMethodResponse:
+def _deserialize_json(data: dict) -> TestInvokeMethodResponse:
     out: TestInvokeMethodResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> TestInvokeMethodResponse:
         import capo_api_gateway.types.map_of_string_to_string
 
         out["headers"] = (
-            capo_api_gateway.types.map_of_string_to_string.deserialize_json(
+            capo_api_gateway.types.map_of_string_to_string._deserialize_json(
                 data["headers"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> TestInvokeMethodResponse:
         import capo_api_gateway.types.map_of_string_to_list
 
         out["multi_value_headers"] = (
-            capo_api_gateway.types.map_of_string_to_list.deserialize_json(
+            capo_api_gateway.types.map_of_string_to_list._deserialize_json(
                 data["multiValueHeaders"]
             )
         )

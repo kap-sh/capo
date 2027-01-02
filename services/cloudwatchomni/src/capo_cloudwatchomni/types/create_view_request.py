@@ -27,7 +27,7 @@ class CreateViewRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateViewRequest) -> dict:
+def _serialize_cbor(value: CreateViewRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["definition"] = value["definition"]
@@ -36,7 +36,7 @@ def serialize_cbor(value: CreateViewRequest) -> dict:
     if "tags" in value:
         import capo_cloudwatchomni.types.tag_map
 
-        out["tags"] = capo_cloudwatchomni.types.tag_map.serialize_cbor(value["tags"])
+        out["tags"] = capo_cloudwatchomni.types.tag_map._serialize_cbor(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out

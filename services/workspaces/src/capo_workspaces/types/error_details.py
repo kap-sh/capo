@@ -19,13 +19,13 @@ class ErrorDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ErrorDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ErrorDetails:
     out: ErrorDetails = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
         import capo_workspaces.types.workspace_image_error_detail_code
 
         out["error_code"] = (
-            capo_workspaces.types.workspace_image_error_detail_code.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspace_image_error_detail_code._deserialize_aws_json_1_1(
                 data["ErrorCode"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ErrorDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ErrorDetails:
+def _deserialize_cbor(data: dict) -> ErrorDetails:
     out: ErrorDetails = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
         import capo_workspaces.types.workspace_image_error_detail_code
 
         out["error_code"] = (
-            capo_workspaces.types.workspace_image_error_detail_code.deserialize_cbor(
+            capo_workspaces.types.workspace_image_error_detail_code._deserialize_cbor(
                 data["ErrorCode"]
             )
         )

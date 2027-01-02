@@ -11,7 +11,7 @@ ResponsibilityTransfers: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ResponsibilityTransfers:
+def _deserialize_aws_json_1_1(data: list) -> ResponsibilityTransfers:
     import capo_organizations.types.responsibility_transfer
 
     out: ResponsibilityTransfers = []
@@ -19,17 +19,17 @@ def deserialize_aws_json_1_1(data: list) -> ResponsibilityTransfers:
         if item is None:
             continue
         out.append(
-            capo_organizations.types.responsibility_transfer.deserialize_aws_json_1_1(
+            capo_organizations.types.responsibility_transfer._deserialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: ResponsibilityTransfers) -> list[Any]:
+def _redact_sensitive(value: ResponsibilityTransfers) -> list[Any]:
     import capo_organizations.types.responsibility_transfer
 
     return [
-        capo_organizations.types.responsibility_transfer.redact_sensitive(item)
+        capo_organizations.types.responsibility_transfer._redact_sensitive(item)
         for item in value
     ]

@@ -21,7 +21,7 @@ class S3PropertiesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3PropertiesInput) -> dict:
+def _serialize_json(value: S3PropertiesInput) -> dict:
     out: dict = {}
     out["s3Uri"] = value["s3_uri"]
     if "s3_access_grant_location_id" in value:

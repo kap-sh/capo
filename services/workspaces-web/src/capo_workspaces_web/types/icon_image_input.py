@@ -26,7 +26,7 @@ IconImageInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IconImageInput) -> dict:
+def _serialize_json(value: IconImageInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IconImageInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_json(value: IconImageInput) -> dict:
         import capo_workspaces_web.types.icon_image
 
         return {
-            "blob": capo_workspaces_web.types.icon_image.serialize_json(value["blob"])
+            "blob": capo_workspaces_web.types.icon_image._serialize_json(value["blob"])
         }
     elif "s3Uri" in value:
         return {"s3Uri": value["s3Uri"]}

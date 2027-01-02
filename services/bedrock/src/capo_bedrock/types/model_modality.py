@@ -10,9 +10,9 @@ ModelModality: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelModality) -> str:
+def _serialize_json(value: ModelModality) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ModelModality:
+def _deserialize_json(data: str) -> ModelModality:
     return cast(ModelModality, data)

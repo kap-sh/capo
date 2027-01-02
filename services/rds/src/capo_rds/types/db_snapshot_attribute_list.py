@@ -13,19 +13,19 @@ DBSnapshotAttributeList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBSnapshotAttributeList:
+def _deserialize_query(el: Element) -> DBSnapshotAttributeList:
     import capo_rds.types.db_snapshot_attribute
 
     out: DBSnapshotAttributeList = []
     for child in el.findall("DBSnapshotAttribute"):
-        out.append(capo_rds.types.db_snapshot_attribute.deserialize_query(child))
+        out.append(capo_rds.types.db_snapshot_attribute._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DBSnapshotAttributeList:
+def _deserialize_query_flat(parent: Element, tag: str) -> DBSnapshotAttributeList:
     import capo_rds.types.db_snapshot_attribute
 
     out: DBSnapshotAttributeList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.db_snapshot_attribute.deserialize_query(child))
+        out.append(capo_rds.types.db_snapshot_attribute._deserialize_query(child))
     return out

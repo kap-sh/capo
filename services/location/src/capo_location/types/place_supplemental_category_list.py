@@ -11,9 +11,9 @@ PlaceSupplementalCategoryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PlaceSupplementalCategoryList:
+def _deserialize_json(data: list) -> PlaceSupplementalCategoryList:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: PlaceSupplementalCategoryList) -> list[Any]:
+def _redact_sensitive(value: PlaceSupplementalCategoryList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

@@ -22,6 +22,6 @@ class DeleteTemplateAliasRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteTemplateAliasRequest) -> dict:
+def _serialize_json(value: DeleteTemplateAliasRequest) -> dict:
     out: dict = {}
     return out

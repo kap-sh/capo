@@ -61,79 +61,79 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ALPNPolicyNotFound":
-            raise capo_elastic_load_balancing_v2.errors.alpn_policy_not_supported_exception.ALPNPolicyNotSupportedException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.alpn_policy_not_supported_exception.ALPNPolicyNotSupportedException._from_query(
                 error_el, message, response=response
             )
         case "CertificateNotFound":
-            raise capo_elastic_load_balancing_v2.errors.certificate_not_found_exception.CertificateNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.certificate_not_found_exception.CertificateNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "DuplicateListener":
-            raise capo_elastic_load_balancing_v2.errors.duplicate_listener_exception.DuplicateListenerException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.duplicate_listener_exception.DuplicateListenerException._from_query(
                 error_el, message, response=response
             )
         case "IncompatibleProtocols":
-            raise capo_elastic_load_balancing_v2.errors.incompatible_protocols_exception.IncompatibleProtocolsException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.incompatible_protocols_exception.IncompatibleProtocolsException._from_query(
                 error_el, message, response=response
             )
         case "InvalidConfigurationRequest":
-            raise capo_elastic_load_balancing_v2.errors.invalid_configuration_request_exception.InvalidConfigurationRequestException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.invalid_configuration_request_exception.InvalidConfigurationRequestException._from_query(
                 error_el, message, response=response
             )
         case "InvalidLoadBalancerAction":
-            raise capo_elastic_load_balancing_v2.errors.invalid_load_balancer_action_exception.InvalidLoadBalancerActionException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.invalid_load_balancer_action_exception.InvalidLoadBalancerActionException._from_query(
                 error_el, message, response=response
             )
         case "ListenerNotFound":
-            raise capo_elastic_load_balancing_v2.errors.listener_not_found_exception.ListenerNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.listener_not_found_exception.ListenerNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "SSLPolicyNotFound":
-            raise capo_elastic_load_balancing_v2.errors.ssl_policy_not_found_exception.SSLPolicyNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.ssl_policy_not_found_exception.SSLPolicyNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "TargetGroupAssociationLimit":
-            raise capo_elastic_load_balancing_v2.errors.target_group_association_limit_exception.TargetGroupAssociationLimitException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.target_group_association_limit_exception.TargetGroupAssociationLimitException._from_query(
                 error_el, message, response=response
             )
         case "TargetGroupNotFound":
-            raise capo_elastic_load_balancing_v2.errors.target_group_not_found_exception.TargetGroupNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.target_group_not_found_exception.TargetGroupNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "TooManyActions":
-            raise capo_elastic_load_balancing_v2.errors.too_many_actions_exception.TooManyActionsException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.too_many_actions_exception.TooManyActionsException._from_query(
                 error_el, message, response=response
             )
         case "TooManyCertificates":
-            raise capo_elastic_load_balancing_v2.errors.too_many_certificates_exception.TooManyCertificatesException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.too_many_certificates_exception.TooManyCertificatesException._from_query(
                 error_el, message, response=response
             )
         case "TooManyListeners":
-            raise capo_elastic_load_balancing_v2.errors.too_many_listeners_exception.TooManyListenersException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.too_many_listeners_exception.TooManyListenersException._from_query(
                 error_el, message, response=response
             )
         case "TooManyRegistrationsForTargetId":
-            raise capo_elastic_load_balancing_v2.errors.too_many_registrations_for_target_id_exception.TooManyRegistrationsForTargetIdException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.too_many_registrations_for_target_id_exception.TooManyRegistrationsForTargetIdException._from_query(
                 error_el, message, response=response
             )
         case "TooManyTargets":
-            raise capo_elastic_load_balancing_v2.errors.too_many_targets_exception.TooManyTargetsException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.too_many_targets_exception.TooManyTargetsException._from_query(
                 error_el, message, response=response
             )
         case "TooManyUniqueTargetGroupsPerLoadBalancer":
-            raise capo_elastic_load_balancing_v2.errors.too_many_unique_target_groups_per_load_balancer_exception.TooManyUniqueTargetGroupsPerLoadBalancerException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.too_many_unique_target_groups_per_load_balancer_exception.TooManyUniqueTargetGroupsPerLoadBalancerException._from_query(
                 error_el, message, response=response
             )
         case "TrustStoreNotFound":
-            raise capo_elastic_load_balancing_v2.errors.trust_store_not_found_exception.TrustStoreNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.trust_store_not_found_exception.TrustStoreNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "TrustStoreNotReady":
-            raise capo_elastic_load_balancing_v2.errors.trust_store_not_ready_exception.TrustStoreNotReadyException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.trust_store_not_ready_exception.TrustStoreNotReadyException._from_query(
                 error_el, message, response=response
             )
         case "UnsupportedProtocol":
-            raise capo_elastic_load_balancing_v2.errors.unsupported_protocol_exception.UnsupportedProtocolException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.unsupported_protocol_exception.UnsupportedProtocolException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -145,7 +145,7 @@ def handle_response(
 ) -> capo_elastic_load_balancing_v2.types.modify_listener_output.ModifyListenerOutput:
     root = fromstring(response.read())
     result = root.find("ModifyListenerResult")
-    out: capo_elastic_load_balancing_v2.types.modify_listener_output.ModifyListenerOutput = capo_elastic_load_balancing_v2.types.modify_listener_output.deserialize_query(
+    out: capo_elastic_load_balancing_v2.types.modify_listener_output.ModifyListenerOutput = capo_elastic_load_balancing_v2.types.modify_listener_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -156,7 +156,7 @@ async def async_handle_response(
 ) -> capo_elastic_load_balancing_v2.types.modify_listener_output.ModifyListenerOutput:
     root = fromstring(await response.aread())
     result = root.find("ModifyListenerResult")
-    out: capo_elastic_load_balancing_v2.types.modify_listener_output.ModifyListenerOutput = capo_elastic_load_balancing_v2.types.modify_listener_output.deserialize_query(
+    out: capo_elastic_load_balancing_v2.types.modify_listener_output.ModifyListenerOutput = capo_elastic_load_balancing_v2.types.modify_listener_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -210,7 +210,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ModifyListener"))
     pairs.append(("Version", "2015-12-01"))
-    capo_elastic_load_balancing_v2.types.modify_listener_input.serialize_query(
+    capo_elastic_load_balancing_v2.types.modify_listener_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

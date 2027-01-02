@@ -13,7 +13,7 @@ class SemanticChunkingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SemanticChunkingConfiguration) -> dict:
+def _serialize_json(value: SemanticChunkingConfiguration) -> dict:
     out: dict = {}
     out["maxTokens"] = value["max_tokens"]
     out["bufferSize"] = value["buffer_size"]
@@ -21,7 +21,7 @@ def serialize_json(value: SemanticChunkingConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SemanticChunkingConfiguration:
+def _deserialize_json(data: dict) -> SemanticChunkingConfiguration:
     out: SemanticChunkingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("maxTokens") is not None:
         out["max_tokens"] = data["maxTokens"]

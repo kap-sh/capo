@@ -26,7 +26,7 @@ class WorkloadShareSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkloadShareSummary:
+def _deserialize_json(data: dict) -> WorkloadShareSummary:
     out: WorkloadShareSummary = {}  # type: ignore[typeddict-item]
     if data.get("ShareId") is not None:
         out["share_id"] = data["ShareId"]
@@ -36,14 +36,14 @@ def deserialize_json(data: dict) -> WorkloadShareSummary:
         import capo_wellarchitected.types.permission_type
 
         out["permission_type"] = (
-            capo_wellarchitected.types.permission_type.deserialize_json(
+            capo_wellarchitected.types.permission_type._deserialize_json(
                 data["PermissionType"]
             )
         )
     if data.get("Status") is not None:
         import capo_wellarchitected.types.share_status
 
-        out["status"] = capo_wellarchitected.types.share_status.deserialize_json(
+        out["status"] = capo_wellarchitected.types.share_status._deserialize_json(
             data["Status"]
         )
     if data.get("StatusMessage") is not None:

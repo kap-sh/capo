@@ -19,21 +19,21 @@ class MagneticStoreWriteProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MagneticStoreWriteProperties) -> dict:
+def _serialize_aws_json_1_0(value: MagneticStoreWriteProperties) -> dict:
     out: dict = {}
     out["EnableMagneticStoreWrites"] = value["enable_magnetic_store_writes"]
     if "magnetic_store_rejected_data_location" in value:
         import capo_timestream_write.types.magnetic_store_rejected_data_location
 
         out["MagneticStoreRejectedDataLocation"] = (
-            capo_timestream_write.types.magnetic_store_rejected_data_location.serialize_aws_json_1_0(
+            capo_timestream_write.types.magnetic_store_rejected_data_location._serialize_aws_json_1_0(
                 value["magnetic_store_rejected_data_location"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> MagneticStoreWriteProperties:
+def _deserialize_aws_json_1_0(data: dict) -> MagneticStoreWriteProperties:
     out: MagneticStoreWriteProperties = {}  # type: ignore[typeddict-item]
     if data.get("EnableMagneticStoreWrites") is not None:
         out["enable_magnetic_store_writes"] = data["EnableMagneticStoreWrites"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_0(data: dict) -> MagneticStoreWriteProperties:
         import capo_timestream_write.types.magnetic_store_rejected_data_location
 
         out["magnetic_store_rejected_data_location"] = (
-            capo_timestream_write.types.magnetic_store_rejected_data_location.deserialize_aws_json_1_0(
+            capo_timestream_write.types.magnetic_store_rejected_data_location._deserialize_aws_json_1_0(
                 data["MagneticStoreRejectedDataLocation"]
             )
         )

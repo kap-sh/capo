@@ -10,9 +10,9 @@ FilterBehavior: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterBehavior) -> str:
+def _serialize_json(value: FilterBehavior) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FilterBehavior:
+def _deserialize_json(data: str) -> FilterBehavior:
     return cast(FilterBehavior, data)

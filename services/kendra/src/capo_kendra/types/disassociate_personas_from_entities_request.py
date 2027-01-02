@@ -20,13 +20,13 @@ class DisassociatePersonasFromEntitiesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisassociatePersonasFromEntitiesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DisassociatePersonasFromEntitiesRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     out["IndexId"] = value["index_id"]
     import capo_kendra.types.entity_ids_list
 
-    out["EntityIds"] = capo_kendra.types.entity_ids_list.serialize_aws_json_1_1(
+    out["EntityIds"] = capo_kendra.types.entity_ids_list._serialize_aws_json_1_1(
         value["entity_ids"]
     )
     return out

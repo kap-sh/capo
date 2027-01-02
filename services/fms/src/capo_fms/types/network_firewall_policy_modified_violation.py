@@ -23,7 +23,7 @@ class NetworkFirewallPolicyModifiedViolation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> NetworkFirewallPolicyModifiedViolation:
+def _deserialize_aws_json_1_1(data: dict) -> NetworkFirewallPolicyModifiedViolation:
     out: NetworkFirewallPolicyModifiedViolation = {}  # type: ignore[typeddict-item]
     if data.get("ViolationTarget") is not None:
         out["violation_target"] = data["ViolationTarget"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkFirewallPolicyModifiedViolati
         import capo_fms.types.network_firewall_policy_description
 
         out["current_policy_description"] = (
-            capo_fms.types.network_firewall_policy_description.deserialize_aws_json_1_1(
+            capo_fms.types.network_firewall_policy_description._deserialize_aws_json_1_1(
                 data["CurrentPolicyDescription"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkFirewallPolicyModifiedViolati
         import capo_fms.types.network_firewall_policy_description
 
         out["expected_policy_description"] = (
-            capo_fms.types.network_firewall_policy_description.deserialize_aws_json_1_1(
+            capo_fms.types.network_firewall_policy_description._deserialize_aws_json_1_1(
                 data["ExpectedPolicyDescription"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkFirewallPolicyModifiedViolati
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> NetworkFirewallPolicyModifiedViolation:
+def _deserialize_cbor(data: dict) -> NetworkFirewallPolicyModifiedViolation:
     out: NetworkFirewallPolicyModifiedViolation = {}  # type: ignore[typeddict-item]
     if data.get("ViolationTarget") is not None:
         out["violation_target"] = data["ViolationTarget"]
@@ -55,7 +55,7 @@ def deserialize_cbor(data: dict) -> NetworkFirewallPolicyModifiedViolation:
         import capo_fms.types.network_firewall_policy_description
 
         out["current_policy_description"] = (
-            capo_fms.types.network_firewall_policy_description.deserialize_cbor(
+            capo_fms.types.network_firewall_policy_description._deserialize_cbor(
                 data["CurrentPolicyDescription"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_cbor(data: dict) -> NetworkFirewallPolicyModifiedViolation:
         import capo_fms.types.network_firewall_policy_description
 
         out["expected_policy_description"] = (
-            capo_fms.types.network_firewall_policy_description.deserialize_cbor(
+            capo_fms.types.network_firewall_policy_description._deserialize_cbor(
                 data["ExpectedPolicyDescription"]
             )
         )

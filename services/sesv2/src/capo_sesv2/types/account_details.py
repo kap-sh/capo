@@ -33,18 +33,20 @@ class AccountDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountDetails:
+def _deserialize_json(data: dict) -> AccountDetails:
     out: AccountDetails = {}  # type: ignore[typeddict-item]
     if data.get("MailType") is not None:
         import capo_sesv2.types.mail_type
 
-        out["mail_type"] = capo_sesv2.types.mail_type.deserialize_json(data["MailType"])
+        out["mail_type"] = capo_sesv2.types.mail_type._deserialize_json(
+            data["MailType"]
+        )
     if data.get("WebsiteURL") is not None:
         out["website_url"] = data["WebsiteURL"]
     if data.get("ContactLanguage") is not None:
         import capo_sesv2.types.contact_language
 
-        out["contact_language"] = capo_sesv2.types.contact_language.deserialize_json(
+        out["contact_language"] = capo_sesv2.types.contact_language._deserialize_json(
             data["ContactLanguage"]
         )
     if data.get("UseCaseDescription") is not None:
@@ -53,20 +55,20 @@ def deserialize_json(data: dict) -> AccountDetails:
         import capo_sesv2.types.additional_contact_email_addresses
 
         out["additional_contact_email_addresses"] = (
-            capo_sesv2.types.additional_contact_email_addresses.deserialize_json(
+            capo_sesv2.types.additional_contact_email_addresses._deserialize_json(
                 data["AdditionalContactEmailAddresses"]
             )
         )
     if data.get("ReviewDetails") is not None:
         import capo_sesv2.types.review_details
 
-        out["review_details"] = capo_sesv2.types.review_details.deserialize_json(
+        out["review_details"] = capo_sesv2.types.review_details._deserialize_json(
             data["ReviewDetails"]
         )
     return out
 
 
-def redact_sensitive(value: AccountDetails) -> dict[str, Any]:
+def _redact_sensitive(value: AccountDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "website_url" in value:
         out["website_url"] = "*** Sensitive Data Redacted ***"

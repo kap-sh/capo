@@ -56,7 +56,7 @@ class Channel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Channel:
+def _deserialize_json(data: dict) -> Channel:
     out: Channel = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -65,14 +65,14 @@ def deserialize_json(data: dict) -> Channel:
     if data.get("Mode") is not None:
         import capo_chime_sdk_messaging.types.channel_mode
 
-        out["mode"] = capo_chime_sdk_messaging.types.channel_mode.deserialize_json(
+        out["mode"] = capo_chime_sdk_messaging.types.channel_mode._deserialize_json(
             data["Mode"]
         )
     if data.get("Privacy") is not None:
         import capo_chime_sdk_messaging.types.channel_privacy
 
         out["privacy"] = (
-            capo_chime_sdk_messaging.types.channel_privacy.deserialize_json(
+            capo_chime_sdk_messaging.types.channel_privacy._deserialize_json(
                 data["Privacy"]
             )
         )
@@ -81,14 +81,14 @@ def deserialize_json(data: dict) -> Channel:
     if data.get("CreatedBy") is not None:
         import capo_chime_sdk_messaging.types.identity
 
-        out["created_by"] = capo_chime_sdk_messaging.types.identity.deserialize_json(
+        out["created_by"] = capo_chime_sdk_messaging.types.identity._deserialize_json(
             data["CreatedBy"]
         )
     if data.get("CreatedTimestamp") is not None:
         import capo_chime_sdk_messaging.types.timestamp
 
         out["created_timestamp"] = (
-            capo_chime_sdk_messaging.types.timestamp.deserialize_json(
+            capo_chime_sdk_messaging.types.timestamp._deserialize_json(
                 data["CreatedTimestamp"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> Channel:
         import capo_chime_sdk_messaging.types.timestamp
 
         out["last_message_timestamp"] = (
-            capo_chime_sdk_messaging.types.timestamp.deserialize_json(
+            capo_chime_sdk_messaging.types.timestamp._deserialize_json(
                 data["LastMessageTimestamp"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> Channel:
         import capo_chime_sdk_messaging.types.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_chime_sdk_messaging.types.timestamp.deserialize_json(
+            capo_chime_sdk_messaging.types.timestamp._deserialize_json(
                 data["LastUpdatedTimestamp"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> Channel:
         import capo_chime_sdk_messaging.types.elastic_channel_configuration
 
         out["elastic_channel_configuration"] = (
-            capo_chime_sdk_messaging.types.elastic_channel_configuration.deserialize_json(
+            capo_chime_sdk_messaging.types.elastic_channel_configuration._deserialize_json(
                 data["ElasticChannelConfiguration"]
             )
         )
@@ -122,14 +122,14 @@ def deserialize_json(data: dict) -> Channel:
         import capo_chime_sdk_messaging.types.expiration_settings
 
         out["expiration_settings"] = (
-            capo_chime_sdk_messaging.types.expiration_settings.deserialize_json(
+            capo_chime_sdk_messaging.types.expiration_settings._deserialize_json(
                 data["ExpirationSettings"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Channel) -> dict[str, Any]:
+def _redact_sensitive(value: Channel) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -138,7 +138,7 @@ def redact_sensitive(value: Channel) -> dict[str, Any]:
     if "created_by" in value:
         import capo_chime_sdk_messaging.types.identity
 
-        out["created_by"] = capo_chime_sdk_messaging.types.identity.redact_sensitive(
+        out["created_by"] = capo_chime_sdk_messaging.types.identity._redact_sensitive(
             value["created_by"]
         )
     return out

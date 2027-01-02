@@ -41,7 +41,7 @@ class VirtualInterfaceTestHistory(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> VirtualInterfaceTestHistory:
+def _deserialize_aws_json_1_1(data: dict) -> VirtualInterfaceTestHistory:
     out: VirtualInterfaceTestHistory = {}  # type: ignore[typeddict-item]
     if data.get("testId") is not None:
         out["test_id"] = data["testId"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> VirtualInterfaceTestHistory:
         import capo_direct_connect.types.bgp_peer_id_list
 
         out["bgp_peers"] = (
-            capo_direct_connect.types.bgp_peer_id_list.deserialize_aws_json_1_1(
+            capo_direct_connect.types.bgp_peer_id_list._deserialize_aws_json_1_1(
                 data["bgpPeers"]
             )
         )
@@ -65,21 +65,21 @@ def deserialize_aws_json_1_1(data: dict) -> VirtualInterfaceTestHistory:
         import capo_direct_connect.types.start_time
 
         out["start_time"] = (
-            capo_direct_connect.types.start_time.deserialize_aws_json_1_1(
+            capo_direct_connect.types.start_time._deserialize_aws_json_1_1(
                 data["startTime"]
             )
         )
     if data.get("endTime") is not None:
         import capo_direct_connect.types.end_time
 
-        out["end_time"] = capo_direct_connect.types.end_time.deserialize_aws_json_1_1(
+        out["end_time"] = capo_direct_connect.types.end_time._deserialize_aws_json_1_1(
             data["endTime"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> VirtualInterfaceTestHistory:
+def _deserialize_cbor(data: dict) -> VirtualInterfaceTestHistory:
     out: VirtualInterfaceTestHistory = {}  # type: ignore[typeddict-item]
     if data.get("testId") is not None:
         out["test_id"] = data["testId"]
@@ -88,7 +88,7 @@ def deserialize_cbor(data: dict) -> VirtualInterfaceTestHistory:
     if data.get("bgpPeers") is not None:
         import capo_direct_connect.types.bgp_peer_id_list
 
-        out["bgp_peers"] = capo_direct_connect.types.bgp_peer_id_list.deserialize_cbor(
+        out["bgp_peers"] = capo_direct_connect.types.bgp_peer_id_list._deserialize_cbor(
             data["bgpPeers"]
         )
     if data.get("status") is not None:
@@ -100,13 +100,13 @@ def deserialize_cbor(data: dict) -> VirtualInterfaceTestHistory:
     if data.get("startTime") is not None:
         import capo_direct_connect.types.start_time
 
-        out["start_time"] = capo_direct_connect.types.start_time.deserialize_cbor(
+        out["start_time"] = capo_direct_connect.types.start_time._deserialize_cbor(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_direct_connect.types.end_time
 
-        out["end_time"] = capo_direct_connect.types.end_time.deserialize_cbor(
+        out["end_time"] = capo_direct_connect.types.end_time._deserialize_cbor(
             data["endTime"]
         )
     return out

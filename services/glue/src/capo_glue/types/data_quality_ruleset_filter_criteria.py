@@ -31,7 +31,7 @@ class DataQualityRulesetFilterCriteria(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataQualityRulesetFilterCriteria) -> dict:
+def _serialize_aws_json_1_1(value: DataQualityRulesetFilterCriteria) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -40,32 +40,32 @@ def serialize_aws_json_1_1(value: DataQualityRulesetFilterCriteria) -> dict:
     if "created_before" in value:
         import capo_glue.types.timestamp
 
-        out["CreatedBefore"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["CreatedBefore"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["created_before"]
         )
     if "created_after" in value:
         import capo_glue.types.timestamp
 
-        out["CreatedAfter"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["CreatedAfter"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["created_after"]
         )
     if "last_modified_before" in value:
         import capo_glue.types.timestamp
 
-        out["LastModifiedBefore"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["LastModifiedBefore"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["last_modified_before"]
         )
     if "last_modified_after" in value:
         import capo_glue.types.timestamp
 
-        out["LastModifiedAfter"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["LastModifiedAfter"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["last_modified_after"]
         )
     if "target_table" in value:
         import capo_glue.types.data_quality_target_table
 
         out["TargetTable"] = (
-            capo_glue.types.data_quality_target_table.serialize_aws_json_1_1(
+            capo_glue.types.data_quality_target_table._serialize_aws_json_1_1(
                 value["target_table"]
             )
         )

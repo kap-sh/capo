@@ -29,7 +29,7 @@ class CreateStudioLifecycleConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateStudioLifecycleConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateStudioLifecycleConfigRequest) -> dict:
     out: dict = {}
     if "studio_lifecycle_config_name" in value:
         out["StudioLifecycleConfigName"] = value["studio_lifecycle_config_name"]
@@ -39,14 +39,14 @@ def serialize_aws_json_1_1(value: CreateStudioLifecycleConfigRequest) -> dict:
         import capo_sagemaker.types.studio_lifecycle_config_app_type
 
         out["StudioLifecycleConfigAppType"] = (
-            capo_sagemaker.types.studio_lifecycle_config_app_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.studio_lifecycle_config_app_type._serialize_aws_json_1_1(
                 value["studio_lifecycle_config_app_type"]
             )
         )
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

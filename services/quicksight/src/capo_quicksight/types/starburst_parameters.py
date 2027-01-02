@@ -40,7 +40,7 @@ class StarburstParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StarburstParameters) -> dict:
+def _serialize_json(value: StarburstParameters) -> dict:
     out: dict = {}
     out["Host"] = value["host"]
     out["Port"] = value["port"]
@@ -49,7 +49,7 @@ def serialize_json(value: StarburstParameters) -> dict:
         import capo_quicksight.types.starburst_product_type
 
         out["ProductType"] = (
-            capo_quicksight.types.starburst_product_type.serialize_json(
+            capo_quicksight.types.starburst_product_type._serialize_json(
                 value["product_type"]
             )
         )
@@ -59,20 +59,22 @@ def serialize_json(value: StarburstParameters) -> dict:
         import capo_quicksight.types.authentication_type
 
         out["AuthenticationType"] = (
-            capo_quicksight.types.authentication_type.serialize_json(
+            capo_quicksight.types.authentication_type._serialize_json(
                 value["authentication_type"]
             )
         )
     if "o_auth_parameters" in value:
         import capo_quicksight.types.o_auth_parameters
 
-        out["OAuthParameters"] = capo_quicksight.types.o_auth_parameters.serialize_json(
-            value["o_auth_parameters"]
+        out["OAuthParameters"] = (
+            capo_quicksight.types.o_auth_parameters._serialize_json(
+                value["o_auth_parameters"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> StarburstParameters:
+def _deserialize_json(data: dict) -> StarburstParameters:
     out: StarburstParameters = {}  # type: ignore[typeddict-item]
     if data.get("Host") is not None:
         out["host"] = data["Host"]
@@ -90,7 +92,7 @@ def deserialize_json(data: dict) -> StarburstParameters:
         import capo_quicksight.types.starburst_product_type
 
         out["product_type"] = (
-            capo_quicksight.types.starburst_product_type.deserialize_json(
+            capo_quicksight.types.starburst_product_type._deserialize_json(
                 data["ProductType"]
             )
         )
@@ -100,7 +102,7 @@ def deserialize_json(data: dict) -> StarburstParameters:
         import capo_quicksight.types.authentication_type
 
         out["authentication_type"] = (
-            capo_quicksight.types.authentication_type.deserialize_json(
+            capo_quicksight.types.authentication_type._deserialize_json(
                 data["AuthenticationType"]
             )
         )
@@ -108,7 +110,7 @@ def deserialize_json(data: dict) -> StarburstParameters:
         import capo_quicksight.types.o_auth_parameters
 
         out["o_auth_parameters"] = (
-            capo_quicksight.types.o_auth_parameters.deserialize_json(
+            capo_quicksight.types.o_auth_parameters._deserialize_json(
                 data["OAuthParameters"]
             )
         )

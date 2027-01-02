@@ -42,7 +42,7 @@ class ListWorkflowStepExecutionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListWorkflowStepExecutionsResponse:
+def _deserialize_json(data: dict) -> ListWorkflowStepExecutionsResponse:
     out: ListWorkflowStepExecutionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:
         out["request_id"] = data["requestId"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> ListWorkflowStepExecutionsResponse:
         import capo_imagebuilder.types.workflow_step_executions_list
 
         out["steps"] = (
-            capo_imagebuilder.types.workflow_step_executions_list.deserialize_json(
+            capo_imagebuilder.types.workflow_step_executions_list._deserialize_json(
                 data["steps"]
             )
         )

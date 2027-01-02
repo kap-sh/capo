@@ -9,5 +9,5 @@ LimitValueList: TypeAlias = list["capo_opensearch.types.limit_value.LimitValue"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LimitValueList:
+def _deserialize_json(data: list) -> LimitValueList:
     return [item for item in data if item is not None]

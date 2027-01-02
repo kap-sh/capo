@@ -18,7 +18,7 @@ class DisableTransitGatewayRouteTablePropagationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> DisableTransitGatewayRouteTablePropagationResult:
     out: DisableTransitGatewayRouteTablePropagationResult = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.transit_gateway_propagation
 
         out["propagation"] = (
-            capo_ec2.types.transit_gateway_propagation.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_propagation._deserialize_ec2_query(
                 child_propagation
             )
         )

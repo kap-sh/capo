@@ -57,7 +57,7 @@ class TestRecommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestRecommendation:
+def _deserialize_json(data: dict) -> TestRecommendation:
     out: TestRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("recommendationId") is not None:
         out["recommendation_id"] = data["recommendationId"]
@@ -76,18 +76,18 @@ def deserialize_json(data: dict) -> TestRecommendation:
     if data.get("risk") is not None:
         import capo_resiliencehub.types.test_risk
 
-        out["risk"] = capo_resiliencehub.types.test_risk.deserialize_json(data["risk"])
+        out["risk"] = capo_resiliencehub.types.test_risk._deserialize_json(data["risk"])
     if data.get("type") is not None:
         import capo_resiliencehub.types.test_type
 
-        out["type"] = capo_resiliencehub.types.test_type.deserialize_json(data["type"])
+        out["type"] = capo_resiliencehub.types.test_type._deserialize_json(data["type"])
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("items") is not None:
         import capo_resiliencehub.types.recommendation_item_list
 
         out["items"] = (
-            capo_resiliencehub.types.recommendation_item_list.deserialize_json(
+            capo_resiliencehub.types.recommendation_item_list._deserialize_json(
                 data["items"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> TestRecommendation:
         import capo_resiliencehub.types.alarm_reference_id_list
 
         out["depends_on_alarms"] = (
-            capo_resiliencehub.types.alarm_reference_id_list.deserialize_json(
+            capo_resiliencehub.types.alarm_reference_id_list._deserialize_json(
                 data["dependsOnAlarms"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> TestRecommendation:
         import capo_resiliencehub.types.recommendation_status
 
         out["recommendation_status"] = (
-            capo_resiliencehub.types.recommendation_status.deserialize_json(
+            capo_resiliencehub.types.recommendation_status._deserialize_json(
                 data["recommendationStatus"]
             )
         )

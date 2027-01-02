@@ -25,18 +25,20 @@ class GetLatestConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetLatestConfigurationResponse:
+def _deserialize_json(data: dict) -> GetLatestConfigurationResponse:
     out: GetLatestConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Configuration") is not None:
         import capo_appconfigdata.types.sensitive_blob
 
-        out["configuration"] = capo_appconfigdata.types.sensitive_blob.deserialize_json(
-            data["Configuration"]
+        out["configuration"] = (
+            capo_appconfigdata.types.sensitive_blob._deserialize_json(
+                data["Configuration"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: GetLatestConfigurationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetLatestConfigurationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration" in value:
         out["configuration"] = "*** Sensitive Data Redacted ***"

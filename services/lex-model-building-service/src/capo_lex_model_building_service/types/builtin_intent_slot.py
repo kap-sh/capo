@@ -14,7 +14,7 @@ class BuiltinIntentSlot(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BuiltinIntentSlot:
+def _deserialize_json(data: dict) -> BuiltinIntentSlot:
     out: BuiltinIntentSlot = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

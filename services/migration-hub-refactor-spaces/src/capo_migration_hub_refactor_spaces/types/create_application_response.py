@@ -70,7 +70,7 @@ class CreateApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateApplicationResponse:
+def _deserialize_json(data: dict) -> CreateApplicationResponse:
     out: CreateApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> CreateApplicationResponse:
         import capo_migration_hub_refactor_spaces.types.api_gateway_proxy_input
 
         out["api_gateway_proxy"] = (
-            capo_migration_hub_refactor_spaces.types.api_gateway_proxy_input.deserialize_json(
+            capo_migration_hub_refactor_spaces.types.api_gateway_proxy_input._deserialize_json(
                 data["ApiGatewayProxy"]
             )
         )
@@ -101,14 +101,16 @@ def deserialize_json(data: dict) -> CreateApplicationResponse:
     if data.get("Tags") is not None:
         import capo_migration_hub_refactor_spaces.types.tag_map
 
-        out["tags"] = capo_migration_hub_refactor_spaces.types.tag_map.deserialize_json(
-            data["Tags"]
+        out["tags"] = (
+            capo_migration_hub_refactor_spaces.types.tag_map._deserialize_json(
+                data["Tags"]
+            )
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_migration_hub_refactor_spaces.types.timestamp
 
         out["last_updated_time"] = (
-            capo_migration_hub_refactor_spaces.types.timestamp.deserialize_json(
+            capo_migration_hub_refactor_spaces.types.timestamp._deserialize_json(
                 data["LastUpdatedTime"]
             )
         )
@@ -116,14 +118,14 @@ def deserialize_json(data: dict) -> CreateApplicationResponse:
         import capo_migration_hub_refactor_spaces.types.timestamp
 
         out["created_time"] = (
-            capo_migration_hub_refactor_spaces.types.timestamp.deserialize_json(
+            capo_migration_hub_refactor_spaces.types.timestamp._deserialize_json(
                 data["CreatedTime"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateApplicationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateApplicationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

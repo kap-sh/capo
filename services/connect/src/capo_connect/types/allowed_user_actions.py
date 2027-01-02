@@ -11,21 +11,21 @@ AllowedUserActions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AllowedUserActions) -> list:
+def _serialize_json(value: AllowedUserActions) -> list:
     import capo_connect.types.allowed_user_action
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.allowed_user_action.serialize_json(item))
+        out.append(capo_connect.types.allowed_user_action._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> AllowedUserActions:
+def _deserialize_json(data: list) -> AllowedUserActions:
     import capo_connect.types.allowed_user_action
 
     out: AllowedUserActions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.allowed_user_action.deserialize_json(item))
+        out.append(capo_connect.types.allowed_user_action._deserialize_json(item))
     return out

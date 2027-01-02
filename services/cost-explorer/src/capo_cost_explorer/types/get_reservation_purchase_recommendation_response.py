@@ -26,7 +26,7 @@ class GetReservationPurchaseRecommendationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> GetReservationPurchaseRecommendationResponse:
     out: GetReservationPurchaseRecommendationResponse = {}  # type: ignore[typeddict-item]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(
         import capo_cost_explorer.types.reservation_purchase_recommendation_metadata
 
         out["metadata"] = (
-            capo_cost_explorer.types.reservation_purchase_recommendation_metadata.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.reservation_purchase_recommendation_metadata._deserialize_aws_json_1_1(
                 data["Metadata"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(
         import capo_cost_explorer.types.reservation_purchase_recommendations
 
         out["recommendations"] = (
-            capo_cost_explorer.types.reservation_purchase_recommendations.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.reservation_purchase_recommendations._deserialize_aws_json_1_1(
                 data["Recommendations"]
             )
         )

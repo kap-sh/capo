@@ -17,12 +17,12 @@ class DescribeSessionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeSessionsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeSessionsResult:
     out: DescribeSessionsResult = {}  # type: ignore[typeddict-item]
     if data.get("Sessions") is not None:
         import capo_appstream.types.session_list
 
-        out["sessions"] = capo_appstream.types.session_list.deserialize_aws_json_1_1(
+        out["sessions"] = capo_appstream.types.session_list._deserialize_aws_json_1_1(
             data["Sessions"]
         )
     if data.get("NextToken") is not None:
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSessionsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeSessionsResult:
+def _deserialize_cbor(data: dict) -> DescribeSessionsResult:
     out: DescribeSessionsResult = {}  # type: ignore[typeddict-item]
     if data.get("Sessions") is not None:
         import capo_appstream.types.session_list
 
-        out["sessions"] = capo_appstream.types.session_list.deserialize_cbor(
+        out["sessions"] = capo_appstream.types.session_list._deserialize_cbor(
             data["Sessions"]
         )
     if data.get("NextToken") is not None:

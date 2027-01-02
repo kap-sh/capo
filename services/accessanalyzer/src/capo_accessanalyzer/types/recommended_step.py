@@ -21,12 +21,12 @@ RecommendedStep: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendedStep:
+def _deserialize_json(data: dict) -> RecommendedStep:
     if data.get("unusedPermissionsRecommendedStep") is not None:
         import capo_accessanalyzer.types.unused_permissions_recommended_step
 
         return {
-            "unusedPermissionsRecommendedStep": capo_accessanalyzer.types.unused_permissions_recommended_step.deserialize_json(
+            "unusedPermissionsRecommendedStep": capo_accessanalyzer.types.unused_permissions_recommended_step._deserialize_json(
                 data["unusedPermissionsRecommendedStep"]
             )
         }

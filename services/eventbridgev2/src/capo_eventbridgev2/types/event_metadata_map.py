@@ -13,12 +13,12 @@ EventMetadataMap: TypeAlias = dict[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(input_to_serialize: EventMetadataMap) -> dict:
+def _serialize_cbor(input_to_serialize: EventMetadataMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def redact_sensitive(value: EventMetadataMap) -> dict[str, Any]:
+def _redact_sensitive(value: EventMetadataMap) -> dict[str, Any]:
     return dict.fromkeys(value, "*** Sensitive Data Redacted ***")

@@ -9,9 +9,9 @@ KnowledgeBaseState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseState) -> str:
+def _serialize_json(value: KnowledgeBaseState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> KnowledgeBaseState:
+def _deserialize_json(data: str) -> KnowledgeBaseState:
     return cast(KnowledgeBaseState, data)

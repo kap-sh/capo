@@ -21,13 +21,13 @@ class SearchOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchOutput:
+def _deserialize_json(data: dict) -> SearchOutput:
     out: SearchOutput = {}  # type: ignore[typeddict-item]
     if data.get("Resources") is not None:
         import capo_resource_explorer_2.types.resource_list
 
         out["resources"] = (
-            capo_resource_explorer_2.types.resource_list.deserialize_json(
+            capo_resource_explorer_2.types.resource_list._deserialize_json(
                 data["Resources"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> SearchOutput:
     if data.get("Count") is not None:
         import capo_resource_explorer_2.types.resource_count
 
-        out["count"] = capo_resource_explorer_2.types.resource_count.deserialize_json(
+        out["count"] = capo_resource_explorer_2.types.resource_count._deserialize_json(
             data["Count"]
         )
     return out

@@ -24,13 +24,13 @@ class DetectEntitiesV2Response(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DetectEntitiesV2Response:
+def _deserialize_aws_json_1_1(data: dict) -> DetectEntitiesV2Response:
     out: DetectEntitiesV2Response = {}  # type: ignore[typeddict-item]
     if data.get("Entities") is not None:
         import capo_comprehendmedical.types.entity_list
 
         out["entities"] = (
-            capo_comprehendmedical.types.entity_list.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.entity_list._deserialize_aws_json_1_1(
                 data["Entities"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> DetectEntitiesV2Response:
         import capo_comprehendmedical.types.unmapped_attribute_list
 
         out["unmapped_attributes"] = (
-            capo_comprehendmedical.types.unmapped_attribute_list.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.unmapped_attribute_list._deserialize_aws_json_1_1(
                 data["UnmappedAttributes"]
             )
         )
@@ -54,12 +54,12 @@ def deserialize_aws_json_1_1(data: dict) -> DetectEntitiesV2Response:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DetectEntitiesV2Response:
+def _deserialize_cbor(data: dict) -> DetectEntitiesV2Response:
     out: DetectEntitiesV2Response = {}  # type: ignore[typeddict-item]
     if data.get("Entities") is not None:
         import capo_comprehendmedical.types.entity_list
 
-        out["entities"] = capo_comprehendmedical.types.entity_list.deserialize_cbor(
+        out["entities"] = capo_comprehendmedical.types.entity_list._deserialize_cbor(
             data["Entities"]
         )
     else:
@@ -68,7 +68,7 @@ def deserialize_cbor(data: dict) -> DetectEntitiesV2Response:
         import capo_comprehendmedical.types.unmapped_attribute_list
 
         out["unmapped_attributes"] = (
-            capo_comprehendmedical.types.unmapped_attribute_list.deserialize_cbor(
+            capo_comprehendmedical.types.unmapped_attribute_list._deserialize_cbor(
                 data["UnmappedAttributes"]
             )
         )

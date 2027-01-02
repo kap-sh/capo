@@ -82,7 +82,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteEnvironmentConfiguration"))
     pairs.append(("Version", "2010-12-01"))
-    capo_elastic_beanstalk.types.delete_environment_configuration_message.serialize_query(
+    capo_elastic_beanstalk.types.delete_environment_configuration_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

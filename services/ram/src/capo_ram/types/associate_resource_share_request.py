@@ -29,19 +29,19 @@ class AssociateResourceShareRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateResourceShareRequest) -> dict:
+def _serialize_json(value: AssociateResourceShareRequest) -> dict:
     out: dict = {}
     out["resourceShareArn"] = value["resource_share_arn"]
     if "resource_arns" in value:
         import capo_ram.types.resource_arn_list
 
-        out["resourceArns"] = capo_ram.types.resource_arn_list.serialize_json(
+        out["resourceArns"] = capo_ram.types.resource_arn_list._serialize_json(
             value["resource_arns"]
         )
     if "principals" in value:
         import capo_ram.types.principal_arn_or_id_list
 
-        out["principals"] = capo_ram.types.principal_arn_or_id_list.serialize_json(
+        out["principals"] = capo_ram.types.principal_arn_or_id_list._serialize_json(
             value["principals"]
         )
     if "client_token" in value:
@@ -49,7 +49,7 @@ def serialize_json(value: AssociateResourceShareRequest) -> dict:
     if "sources" in value:
         import capo_ram.types.source_arn_or_account_list
 
-        out["sources"] = capo_ram.types.source_arn_or_account_list.serialize_json(
+        out["sources"] = capo_ram.types.source_arn_or_account_list._serialize_json(
             value["sources"]
         )
     return out

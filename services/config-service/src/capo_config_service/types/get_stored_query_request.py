@@ -14,7 +14,7 @@ class GetStoredQueryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetStoredQueryRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetStoredQueryRequest) -> dict:
     out: dict = {}
     out["QueryName"] = value["query_name"]
     return out

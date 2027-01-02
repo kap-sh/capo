@@ -14,14 +14,14 @@ class DeleteWebhookInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteWebhookInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteWebhookInput) -> dict:
     out: dict = {}
     out["projectName"] = value["project_name"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteWebhookInput) -> dict:
+def _serialize_cbor(value: DeleteWebhookInput) -> dict:
     out: dict = {}
     out["projectName"] = value["project_name"]
     return out

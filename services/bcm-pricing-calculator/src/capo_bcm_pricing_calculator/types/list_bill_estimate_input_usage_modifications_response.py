@@ -21,7 +21,7 @@ class ListBillEstimateInputUsageModificationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> ListBillEstimateInputUsageModificationsResponse:
     out: ListBillEstimateInputUsageModificationsResponse = {}  # type: ignore[typeddict-item]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(
         import capo_bcm_pricing_calculator.types.bill_estimate_input_usage_modification_summaries
 
         out["items"] = (
-            capo_bcm_pricing_calculator.types.bill_estimate_input_usage_modification_summaries.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.bill_estimate_input_usage_modification_summaries._deserialize_aws_json_1_0(
                 data["items"]
             )
         )

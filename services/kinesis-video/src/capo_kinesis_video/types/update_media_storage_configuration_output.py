@@ -8,6 +8,6 @@ class UpdateMediaStorageConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateMediaStorageConfigurationOutput:
+def _deserialize_json(data: dict) -> UpdateMediaStorageConfigurationOutput:
     out: UpdateMediaStorageConfigurationOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -11,9 +11,9 @@ FeatureAdditionalConfiguration: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FeatureAdditionalConfiguration) -> str:
+def _serialize_json(value: FeatureAdditionalConfiguration) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FeatureAdditionalConfiguration:
+def _deserialize_json(data: str) -> FeatureAdditionalConfiguration:
     return cast(FeatureAdditionalConfiguration, data)

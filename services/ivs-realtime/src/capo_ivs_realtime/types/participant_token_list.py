@@ -11,21 +11,21 @@ ParticipantTokenList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ParticipantTokenList:
+def _deserialize_json(data: list) -> ParticipantTokenList:
     import capo_ivs_realtime.types.participant_token
 
     out: ParticipantTokenList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ivs_realtime.types.participant_token.deserialize_json(item))
+        out.append(capo_ivs_realtime.types.participant_token._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: ParticipantTokenList) -> list[Any]:
+def _redact_sensitive(value: ParticipantTokenList) -> list[Any]:
     import capo_ivs_realtime.types.participant_token
 
     return [
-        capo_ivs_realtime.types.participant_token.redact_sensitive(item)
+        capo_ivs_realtime.types.participant_token._redact_sensitive(item)
         for item in value
     ]

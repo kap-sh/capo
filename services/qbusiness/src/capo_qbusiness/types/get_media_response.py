@@ -17,12 +17,12 @@ class GetMediaResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMediaResponse:
+def _deserialize_json(data: dict) -> GetMediaResponse:
     out: GetMediaResponse = {}  # type: ignore[typeddict-item]
     if data.get("mediaBytes") is not None:
         import capo_qbusiness.types.blob
 
-        out["media_bytes"] = capo_qbusiness.types.blob.deserialize_json(
+        out["media_bytes"] = capo_qbusiness.types.blob._deserialize_json(
             data["mediaBytes"]
         )
     if data.get("mediaMimeType") is not None:

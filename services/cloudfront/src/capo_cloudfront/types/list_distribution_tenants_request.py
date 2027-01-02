@@ -23,14 +23,14 @@ class ListDistributionTenantsRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ListDistributionTenantsRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     if "association_filter" in value:
         import capo_cloudfront.types.distribution_tenant_association_filter
 
-        capo_cloudfront.types.distribution_tenant_association_filter.serialize_xml(
+        capo_cloudfront.types.distribution_tenant_association_filter._serialize_xml(
             value["association_filter"], el, "AssociationFilter"
         )
     if "marker" in value:

@@ -11,7 +11,7 @@ RealTimeContactAnalysisTranscriptItemsWithCharacterOffsets: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: list,
 ) -> RealTimeContactAnalysisTranscriptItemsWithCharacterOffsets:
     import capo_connect.types.real_time_contact_analysis_transcript_item_with_character_offsets
@@ -21,7 +21,7 @@ def deserialize_json(
         if item is None:
             continue
         out.append(
-            capo_connect.types.real_time_contact_analysis_transcript_item_with_character_offsets.deserialize_json(
+            capo_connect.types.real_time_contact_analysis_transcript_item_with_character_offsets._deserialize_json(
                 item
             )
         )

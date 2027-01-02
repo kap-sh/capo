@@ -10,5 +10,5 @@ ExposureImpact: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ExposureImpact:
+def _deserialize_json(data: str) -> ExposureImpact:
     return cast(ExposureImpact, data)

@@ -19,13 +19,13 @@ class SearchLocalGatewayRoutesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SearchLocalGatewayRoutesResult:
+def _deserialize_ec2_query(el: Element) -> SearchLocalGatewayRoutesResult:
     out: SearchLocalGatewayRoutesResult = {}  # type: ignore[typeddict-item]
     child_routes = el.find("routeSet")
     if child_routes is not None:
         import capo_ec2.types.local_gateway_route_list
 
-        out["routes"] = capo_ec2.types.local_gateway_route_list.deserialize_ec2_query(
+        out["routes"] = capo_ec2.types.local_gateway_route_list._deserialize_ec2_query(
             child_routes
         )
     child_next_token = el.find("nextToken")

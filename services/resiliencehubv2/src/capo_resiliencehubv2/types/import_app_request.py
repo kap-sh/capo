@@ -27,7 +27,7 @@ class ImportAppRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportAppRequest) -> dict:
+def _serialize_json(value: ImportAppRequest) -> dict:
     out: dict = {}
     out["v1AppArn"] = value["v1_app_arn"]
     if "policy_arn" in value:
@@ -40,20 +40,20 @@ def serialize_json(value: ImportAppRequest) -> dict:
         import capo_resiliencehubv2.types.associated_system_list
 
         out["associatedSystems"] = (
-            capo_resiliencehubv2.types.associated_system_list.serialize_json(
+            capo_resiliencehubv2.types.associated_system_list._serialize_json(
                 value["associated_systems"]
             )
         )
     if "tags" in value:
         import capo_resiliencehubv2.types.tag_map
 
-        out["tags"] = capo_resiliencehubv2.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_resiliencehubv2.types.tag_map._serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
 
 
-def redact_sensitive(value: ImportAppRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ImportAppRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

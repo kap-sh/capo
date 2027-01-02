@@ -33,14 +33,14 @@ class ClientVpnAuthentication(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ClientVpnAuthentication:
+def _deserialize_ec2_query(el: Element) -> ClientVpnAuthentication:
     out: ClientVpnAuthentication = {}  # type: ignore[typeddict-item]
     child_type = el.find("type")
     if child_type is not None:
         import capo_ec2.types.client_vpn_authentication_type
 
         out["type"] = (
-            capo_ec2.types.client_vpn_authentication_type.deserialize_ec2_query(
+            capo_ec2.types.client_vpn_authentication_type._deserialize_ec2_query(
                 child_type
             )
         )
@@ -49,7 +49,7 @@ def deserialize_ec2_query(el: Element) -> ClientVpnAuthentication:
         import capo_ec2.types.directory_service_authentication
 
         out["active_directory"] = (
-            capo_ec2.types.directory_service_authentication.deserialize_ec2_query(
+            capo_ec2.types.directory_service_authentication._deserialize_ec2_query(
                 child_active_directory
             )
         )
@@ -58,7 +58,7 @@ def deserialize_ec2_query(el: Element) -> ClientVpnAuthentication:
         import capo_ec2.types.certificate_authentication
 
         out["mutual_authentication"] = (
-            capo_ec2.types.certificate_authentication.deserialize_ec2_query(
+            capo_ec2.types.certificate_authentication._deserialize_ec2_query(
                 child_mutual_authentication
             )
         )
@@ -67,7 +67,7 @@ def deserialize_ec2_query(el: Element) -> ClientVpnAuthentication:
         import capo_ec2.types.federated_authentication
 
         out["federated_authentication"] = (
-            capo_ec2.types.federated_authentication.deserialize_ec2_query(
+            capo_ec2.types.federated_authentication._deserialize_ec2_query(
                 child_federated_authentication
             )
         )

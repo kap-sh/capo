@@ -17,13 +17,13 @@ class AvailableLimits(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AvailableLimits:
+def _deserialize_json(data: dict) -> AvailableLimits:
     out: AvailableLimits = {}  # type: ignore[typeddict-item]
     if data.get("availableSpendAmount") is not None:
         import capo_bedrock_agentcore.types.amount
 
         out["available_spend_amount"] = (
-            capo_bedrock_agentcore.types.amount.deserialize_json(
+            capo_bedrock_agentcore.types.amount._deserialize_json(
                 data["availableSpendAmount"]
             )
         )
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> AvailableLimits:
         import capo_bedrock_agentcore.types.date_timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

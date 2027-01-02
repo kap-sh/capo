@@ -16,20 +16,22 @@ class InventorySchedule(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: InventorySchedule, parent: Element, tag: str) -> None:
+def _serialize_xml(value: InventorySchedule, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.inventory_frequency
 
-    capo_s3.types.inventory_frequency.serialize_xml(value["frequency"], el, "Frequency")
+    capo_s3.types.inventory_frequency._serialize_xml(
+        value["frequency"], el, "Frequency"
+    )
 
 
-def deserialize_xml(el: Element) -> InventorySchedule:
+def _deserialize_xml(el: Element) -> InventorySchedule:
     out: InventorySchedule = {}  # type: ignore[typeddict-item]
     child_frequency = el.find("Frequency")
     if child_frequency is not None:
         import capo_s3.types.inventory_frequency
 
-        out["frequency"] = capo_s3.types.inventory_frequency.deserialize_xml(
+        out["frequency"] = capo_s3.types.inventory_frequency._deserialize_xml(
             child_frequency
         )
     else:

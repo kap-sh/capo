@@ -42,33 +42,35 @@ class CreateRuleGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateRuleGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateRuleGroupRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_wafv2.types.scope
 
-    out["Scope"] = capo_wafv2.types.scope.serialize_aws_json_1_1(value["scope"])
+    out["Scope"] = capo_wafv2.types.scope._serialize_aws_json_1_1(value["scope"])
     out["Capacity"] = value["capacity"]
     if "description" in value:
         out["Description"] = value["description"]
     if "rules" in value:
         import capo_wafv2.types.rules
 
-        out["Rules"] = capo_wafv2.types.rules.serialize_aws_json_1_1(value["rules"])
+        out["Rules"] = capo_wafv2.types.rules._serialize_aws_json_1_1(value["rules"])
     import capo_wafv2.types.visibility_config
 
-    out["VisibilityConfig"] = capo_wafv2.types.visibility_config.serialize_aws_json_1_1(
-        value["visibility_config"]
+    out["VisibilityConfig"] = (
+        capo_wafv2.types.visibility_config._serialize_aws_json_1_1(
+            value["visibility_config"]
+        )
     )
     if "tags" in value:
         import capo_wafv2.types.tag_list
 
-        out["Tags"] = capo_wafv2.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_wafv2.types.tag_list._serialize_aws_json_1_1(value["tags"])
     if "custom_response_bodies" in value:
         import capo_wafv2.types.custom_response_bodies
 
         out["CustomResponseBodies"] = (
-            capo_wafv2.types.custom_response_bodies.serialize_aws_json_1_1(
+            capo_wafv2.types.custom_response_bodies._serialize_aws_json_1_1(
                 value["custom_response_bodies"]
             )
         )
@@ -76,7 +78,7 @@ def serialize_aws_json_1_1(value: CreateRuleGroupRequest) -> dict:
         import capo_wafv2.types.monetization_config
 
         out["MonetizationConfig"] = (
-            capo_wafv2.types.monetization_config.serialize_aws_json_1_1(
+            capo_wafv2.types.monetization_config._serialize_aws_json_1_1(
                 value["monetization_config"]
             )
         )

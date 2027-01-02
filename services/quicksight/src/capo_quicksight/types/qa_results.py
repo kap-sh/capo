@@ -9,18 +9,18 @@ QAResults: TypeAlias = list["capo_quicksight.types.qa_result.QAResult"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> QAResults:
+def _deserialize_json(data: list) -> QAResults:
     import capo_quicksight.types.qa_result
 
     out: QAResults = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.qa_result.deserialize_json(item))
+        out.append(capo_quicksight.types.qa_result._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: QAResults) -> list[Any]:
+def _redact_sensitive(value: QAResults) -> list[Any]:
     import capo_quicksight.types.qa_result
 
-    return [capo_quicksight.types.qa_result.redact_sensitive(item) for item in value]
+    return [capo_quicksight.types.qa_result._redact_sensitive(item) for item in value]

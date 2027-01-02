@@ -11,12 +11,12 @@ ServiceEventList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ServiceEventList:
+def _deserialize_json(data: list) -> ServiceEventList:
     import capo_resiliencehubv2.types.service_event
 
     out: ServiceEventList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_resiliencehubv2.types.service_event.deserialize_json(item))
+        out.append(capo_resiliencehubv2.types.service_event._deserialize_json(item))
     return out

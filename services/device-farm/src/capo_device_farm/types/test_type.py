@@ -21,9 +21,9 @@ TestType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TestType) -> str:
+def _serialize_aws_json_1_1(value: TestType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> TestType:
+def _deserialize_aws_json_1_1(data: str) -> TestType:
     return cast(TestType, data)

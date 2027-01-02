@@ -33,7 +33,7 @@ class CodeSecurityIntegrationVpcConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeSecurityIntegrationVpcConfiguration) -> dict:
+def _serialize_json(value: CodeSecurityIntegrationVpcConfiguration) -> dict:
     out: dict = {}
     out["vpcId"] = value["vpc_id"]
     out["vpcEndpointId"] = value["vpc_endpoint_id"]
@@ -42,14 +42,14 @@ def serialize_json(value: CodeSecurityIntegrationVpcConfiguration) -> dict:
     if "subnet_ids" in value:
         import capo_inspector2.types.subnet_id_list
 
-        out["subnetIds"] = capo_inspector2.types.subnet_id_list.serialize_json(
+        out["subnetIds"] = capo_inspector2.types.subnet_id_list._serialize_json(
             value["subnet_ids"]
         )
     if "security_groups" in value:
         import capo_inspector2.types.security_group_id_list
 
         out["securityGroups"] = (
-            capo_inspector2.types.security_group_id_list.serialize_json(
+            capo_inspector2.types.security_group_id_list._serialize_json(
                 value["security_groups"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: CodeSecurityIntegrationVpcConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CodeSecurityIntegrationVpcConfiguration:
+def _deserialize_json(data: dict) -> CodeSecurityIntegrationVpcConfiguration:
     out: CodeSecurityIntegrationVpcConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("vpcId") is not None:
         out["vpc_id"] = data["vpcId"]
@@ -73,14 +73,14 @@ def deserialize_json(data: dict) -> CodeSecurityIntegrationVpcConfiguration:
     if data.get("subnetIds") is not None:
         import capo_inspector2.types.subnet_id_list
 
-        out["subnet_ids"] = capo_inspector2.types.subnet_id_list.deserialize_json(
+        out["subnet_ids"] = capo_inspector2.types.subnet_id_list._deserialize_json(
             data["subnetIds"]
         )
     if data.get("securityGroups") is not None:
         import capo_inspector2.types.security_group_id_list
 
         out["security_groups"] = (
-            capo_inspector2.types.security_group_id_list.deserialize_json(
+            capo_inspector2.types.security_group_id_list._deserialize_json(
                 data["securityGroups"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> CodeSecurityIntegrationVpcConfiguration:
     return out
 
 
-def redact_sensitive(value: CodeSecurityIntegrationVpcConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: CodeSecurityIntegrationVpcConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tls_certificate" in value:
         out["tls_certificate"] = "*** Sensitive Data Redacted ***"

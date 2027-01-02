@@ -8,6 +8,6 @@ class PutConfigurationSetSuppressionOptionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutConfigurationSetSuppressionOptionsResponse:
+def _deserialize_json(data: dict) -> PutConfigurationSetSuppressionOptionsResponse:
     out: PutConfigurationSetSuppressionOptionsResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -16,20 +16,20 @@ class CreateIndexInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIndexInput) -> dict:
+def _serialize_json(value: CreateIndexInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     if "tags" in value:
         import capo_resource_explorer_2.types.tag_map
 
-        out["Tags"] = capo_resource_explorer_2.types.tag_map.serialize_json(
+        out["Tags"] = capo_resource_explorer_2.types.tag_map._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateIndexInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateIndexInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

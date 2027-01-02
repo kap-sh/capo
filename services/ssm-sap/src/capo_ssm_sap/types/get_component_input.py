@@ -17,7 +17,7 @@ class GetComponentInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetComponentInput) -> dict:
+def _serialize_json(value: GetComponentInput) -> dict:
     out: dict = {}
     out["ApplicationId"] = value["application_id"]
     out["ComponentId"] = value["component_id"]

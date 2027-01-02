@@ -11,7 +11,7 @@ MobileDeviceAccessOverridesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> MobileDeviceAccessOverridesList:
+def _deserialize_aws_json_1_1(data: list) -> MobileDeviceAccessOverridesList:
     import capo_workmail.types.mobile_device_access_override
 
     out: MobileDeviceAccessOverridesList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> MobileDeviceAccessOverridesList:
         if item is None:
             continue
         out.append(
-            capo_workmail.types.mobile_device_access_override.deserialize_aws_json_1_1(
+            capo_workmail.types.mobile_device_access_override._deserialize_aws_json_1_1(
                 item
             )
         )

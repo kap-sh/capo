@@ -17,11 +17,11 @@ class Circle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Circle) -> dict:
+def _serialize_json(value: Circle) -> dict:
     out: dict = {}
     import capo_location.types.position
 
-    out["Center"] = capo_location.types.position.serialize_json(value["center"])
+    out["Center"] = capo_location.types.position._serialize_json(value["center"])
     out["Radius"] = (
         "NaN"
         if value["radius"] != value["radius"]
@@ -34,12 +34,12 @@ def serialize_json(value: Circle) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Circle:
+def _deserialize_json(data: dict) -> Circle:
     out: Circle = {}  # type: ignore[typeddict-item]
     if data.get("Center") is not None:
         import capo_location.types.position
 
-        out["center"] = capo_location.types.position.deserialize_json(data["Center"])
+        out["center"] = capo_location.types.position._deserialize_json(data["Center"])
     else:
         out["center"] = []
     if data.get("Radius") is not None:

@@ -23,13 +23,13 @@ class FoundationModelLifecycle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FoundationModelLifecycle:
+def _deserialize_json(data: dict) -> FoundationModelLifecycle:
     out: FoundationModelLifecycle = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_bedrock.types.foundation_model_lifecycle_status
 
         out["status"] = (
-            capo_bedrock.types.foundation_model_lifecycle_status.deserialize_json(
+            capo_bedrock.types.foundation_model_lifecycle_status._deserialize_json(
                 data["status"]
             )
         )
@@ -43,26 +43,26 @@ def deserialize_json(data: dict) -> FoundationModelLifecycle:
     if data.get("startOfLifeTime") is not None:
         import capo_bedrock.types.timestamp
 
-        out["start_of_life_time"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["start_of_life_time"] = capo_bedrock.types.timestamp._deserialize_json(
             data["startOfLifeTime"]
         )
     if data.get("endOfLifeTime") is not None:
         import capo_bedrock.types.timestamp
 
-        out["end_of_life_time"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["end_of_life_time"] = capo_bedrock.types.timestamp._deserialize_json(
             data["endOfLifeTime"]
         )
     if data.get("legacyTime") is not None:
         import capo_bedrock.types.timestamp
 
-        out["legacy_time"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["legacy_time"] = capo_bedrock.types.timestamp._deserialize_json(
             data["legacyTime"]
         )
     if data.get("publicExtendedAccessTime") is not None:
         import capo_bedrock.types.timestamp
 
         out["public_extended_access_time"] = (
-            capo_bedrock.types.timestamp.deserialize_json(
+            capo_bedrock.types.timestamp._deserialize_json(
                 data["publicExtendedAccessTime"]
             )
         )

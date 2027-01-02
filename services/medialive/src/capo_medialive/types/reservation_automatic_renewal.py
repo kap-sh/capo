@@ -11,9 +11,9 @@ ReservationAutomaticRenewal: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReservationAutomaticRenewal) -> str:
+def _serialize_json(value: ReservationAutomaticRenewal) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ReservationAutomaticRenewal:
+def _deserialize_json(data: str) -> ReservationAutomaticRenewal:
     return cast(ReservationAutomaticRenewal, data)

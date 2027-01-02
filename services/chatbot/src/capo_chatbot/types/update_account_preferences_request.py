@@ -20,7 +20,7 @@ class UpdateAccountPreferencesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAccountPreferencesRequest) -> dict:
+def _serialize_json(value: UpdateAccountPreferencesRequest) -> dict:
     out: dict = {}
     if "user_authorization_required" in value:
         out["UserAuthorizationRequired"] = value["user_authorization_required"]

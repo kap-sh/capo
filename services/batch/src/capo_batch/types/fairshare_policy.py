@@ -21,7 +21,7 @@ class FairsharePolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FairsharePolicy) -> dict:
+def _serialize_json(value: FairsharePolicy) -> dict:
     out: dict = {}
     if "share_decay_seconds" in value:
         out["shareDecaySeconds"] = value["share_decay_seconds"]
@@ -31,14 +31,14 @@ def serialize_json(value: FairsharePolicy) -> dict:
         import capo_batch.types.share_attributes_list
 
         out["shareDistribution"] = (
-            capo_batch.types.share_attributes_list.serialize_json(
+            capo_batch.types.share_attributes_list._serialize_json(
                 value["share_distribution"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FairsharePolicy:
+def _deserialize_json(data: dict) -> FairsharePolicy:
     out: FairsharePolicy = {}  # type: ignore[typeddict-item]
     if data.get("shareDecaySeconds") is not None:
         out["share_decay_seconds"] = data["shareDecaySeconds"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> FairsharePolicy:
         import capo_batch.types.share_attributes_list
 
         out["share_distribution"] = (
-            capo_batch.types.share_attributes_list.deserialize_json(
+            capo_batch.types.share_attributes_list._deserialize_json(
                 data["shareDistribution"]
             )
         )

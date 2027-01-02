@@ -6,5 +6,5 @@ SpecifierList: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpecifierList) -> list:
+def _serialize_json(value: SpecifierList) -> list:
     return list(value)

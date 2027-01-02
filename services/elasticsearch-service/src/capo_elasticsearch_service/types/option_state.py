@@ -11,5 +11,5 @@ OptionState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> OptionState:
+def _deserialize_json(data: str) -> OptionState:
     return cast(OptionState, data)

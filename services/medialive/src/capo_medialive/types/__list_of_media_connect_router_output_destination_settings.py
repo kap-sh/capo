@@ -11,20 +11,22 @@ __listOfMediaConnectRouterOutputDestinationSettings: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfMediaConnectRouterOutputDestinationSettings) -> list:
+def _serialize_json(value: __listOfMediaConnectRouterOutputDestinationSettings) -> list:
     import capo_medialive.types.media_connect_router_output_destination_settings
 
     out: list = []
     for item in value:
         out.append(
-            capo_medialive.types.media_connect_router_output_destination_settings.serialize_json(
+            capo_medialive.types.media_connect_router_output_destination_settings._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> __listOfMediaConnectRouterOutputDestinationSettings:
+def _deserialize_json(
+    data: list,
+) -> __listOfMediaConnectRouterOutputDestinationSettings:
     import capo_medialive.types.media_connect_router_output_destination_settings
 
     out: __listOfMediaConnectRouterOutputDestinationSettings = []
@@ -32,7 +34,7 @@ def deserialize_json(data: list) -> __listOfMediaConnectRouterOutputDestinationS
         if item is None:
             continue
         out.append(
-            capo_medialive.types.media_connect_router_output_destination_settings.deserialize_json(
+            capo_medialive.types.media_connect_router_output_destination_settings._deserialize_json(
                 item
             )
         )

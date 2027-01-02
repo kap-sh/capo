@@ -19,14 +19,14 @@ class PublishBatchInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PublishBatchInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}TopicArn", str(value["topic_arn"])))
     import capo_sns.types.publish_batch_request_entry_list
 
-    capo_sns.types.publish_batch_request_entry_list.serialize_query(
+    capo_sns.types.publish_batch_request_entry_list._serialize_query(
         value["publish_batch_request_entries"],
         pairs,
         f"{key_prefix}PublishBatchRequestEntries",

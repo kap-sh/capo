@@ -11,7 +11,7 @@ FindingsMetricList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FindingsMetricList:
+def _deserialize_json(data: list) -> FindingsMetricList:
     import capo_codeguru_security.types.account_findings_metric
 
     out: FindingsMetricList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> FindingsMetricList:
         if item is None:
             continue
         out.append(
-            capo_codeguru_security.types.account_findings_metric.deserialize_json(item)
+            capo_codeguru_security.types.account_findings_metric._deserialize_json(item)
         )
     return out

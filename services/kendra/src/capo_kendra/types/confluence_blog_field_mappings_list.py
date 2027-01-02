@@ -11,20 +11,20 @@ ConfluenceBlogFieldMappingsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfluenceBlogFieldMappingsList) -> list:
+def _serialize_aws_json_1_1(value: ConfluenceBlogFieldMappingsList) -> list:
     import capo_kendra.types.confluence_blog_to_index_field_mapping
 
     out: list = []
     for item in value:
         out.append(
-            capo_kendra.types.confluence_blog_to_index_field_mapping.serialize_aws_json_1_1(
+            capo_kendra.types.confluence_blog_to_index_field_mapping._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ConfluenceBlogFieldMappingsList:
+def _deserialize_aws_json_1_1(data: list) -> ConfluenceBlogFieldMappingsList:
     import capo_kendra.types.confluence_blog_to_index_field_mapping
 
     out: ConfluenceBlogFieldMappingsList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> ConfluenceBlogFieldMappingsList:
         if item is None:
             continue
         out.append(
-            capo_kendra.types.confluence_blog_to_index_field_mapping.deserialize_aws_json_1_1(
+            capo_kendra.types.confluence_blog_to_index_field_mapping._deserialize_aws_json_1_1(
                 item
             )
         )

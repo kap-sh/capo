@@ -46,7 +46,7 @@ class UpdateABTestRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateABTestRequest) -> dict:
+def _serialize_json(value: UpdateABTestRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -57,14 +57,14 @@ def serialize_json(value: UpdateABTestRequest) -> dict:
     if "variants" in value:
         import capo_bedrock_agentcore.types.variant_list
 
-        out["variants"] = capo_bedrock_agentcore.types.variant_list.serialize_json(
+        out["variants"] = capo_bedrock_agentcore.types.variant_list._serialize_json(
             value["variants"]
         )
     if "gateway_filter" in value:
         import capo_bedrock_agentcore.types.gateway_filter
 
         out["gatewayFilter"] = (
-            capo_bedrock_agentcore.types.gateway_filter.serialize_json(
+            capo_bedrock_agentcore.types.gateway_filter._serialize_json(
                 value["gateway_filter"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_json(value: UpdateABTestRequest) -> dict:
         import capo_bedrock_agentcore.types.ab_test_evaluation_config
 
         out["evaluationConfig"] = (
-            capo_bedrock_agentcore.types.ab_test_evaluation_config.serialize_json(
+            capo_bedrock_agentcore.types.ab_test_evaluation_config._serialize_json(
                 value["evaluation_config"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_json(value: UpdateABTestRequest) -> dict:
         import capo_bedrock_agentcore.types.ab_test_execution_status
 
         out["executionStatus"] = (
-            capo_bedrock_agentcore.types.ab_test_execution_status.serialize_json(
+            capo_bedrock_agentcore.types.ab_test_execution_status._serialize_json(
                 value["execution_status"]
             )
         )

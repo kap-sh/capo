@@ -16,14 +16,14 @@ class AncillarySourceSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AncillarySourceSettings) -> dict:
+def _serialize_json(value: AncillarySourceSettings) -> dict:
     out: dict = {}
     if "source_ancillary_channel_number" in value:
         out["sourceAncillaryChannelNumber"] = value["source_ancillary_channel_number"]
     return out
 
 
-def deserialize_json(data: dict) -> AncillarySourceSettings:
+def _deserialize_json(data: dict) -> AncillarySourceSettings:
     out: AncillarySourceSettings = {}  # type: ignore[typeddict-item]
     if data.get("sourceAncillaryChannelNumber") is not None:
         out["source_ancillary_channel_number"] = data["sourceAncillaryChannelNumber"]

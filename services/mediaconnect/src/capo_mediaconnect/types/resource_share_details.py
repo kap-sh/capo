@@ -30,12 +30,12 @@ ResourceShareDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceShareDetails:
+def _deserialize_json(data: dict) -> ResourceShareDetails:
     if data.get("owned") is not None:
         import capo_mediaconnect.types.owned_resource_share_details
 
         return {
-            "Owned": capo_mediaconnect.types.owned_resource_share_details.deserialize_json(
+            "Owned": capo_mediaconnect.types.owned_resource_share_details._deserialize_json(
                 data["owned"]
             )
         }
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> ResourceShareDetails:
         import capo_mediaconnect.types.consumed_resource_share_details
 
         return {
-            "Consumed": capo_mediaconnect.types.consumed_resource_share_details.deserialize_json(
+            "Consumed": capo_mediaconnect.types.consumed_resource_share_details._deserialize_json(
                 data["consumed"]
             )
         }

@@ -13,6 +13,6 @@ class GetMulticastGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMulticastGroupRequest) -> dict:
+def _serialize_json(value: GetMulticastGroupRequest) -> dict:
     out: dict = {}
     return out

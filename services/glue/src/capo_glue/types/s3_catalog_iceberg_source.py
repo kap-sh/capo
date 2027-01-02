@@ -27,7 +27,7 @@ class S3CatalogIcebergSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3CatalogIcebergSource) -> dict:
+def _serialize_aws_json_1_1(value: S3CatalogIcebergSource) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Database"] = value["database"]
@@ -36,20 +36,20 @@ def serialize_aws_json_1_1(value: S3CatalogIcebergSource) -> dict:
         import capo_glue.types.additional_options
 
         out["AdditionalIcebergOptions"] = (
-            capo_glue.types.additional_options.serialize_aws_json_1_1(
+            capo_glue.types.additional_options._serialize_aws_json_1_1(
                 value["additional_iceberg_options"]
             )
         )
     if "output_schemas" in value:
         import capo_glue.types.glue_schemas
 
-        out["OutputSchemas"] = capo_glue.types.glue_schemas.serialize_aws_json_1_1(
+        out["OutputSchemas"] = capo_glue.types.glue_schemas._serialize_aws_json_1_1(
             value["output_schemas"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3CatalogIcebergSource:
+def _deserialize_aws_json_1_1(data: dict) -> S3CatalogIcebergSource:
     out: S3CatalogIcebergSource = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -67,14 +67,14 @@ def deserialize_aws_json_1_1(data: dict) -> S3CatalogIcebergSource:
         import capo_glue.types.additional_options
 
         out["additional_iceberg_options"] = (
-            capo_glue.types.additional_options.deserialize_aws_json_1_1(
+            capo_glue.types.additional_options._deserialize_aws_json_1_1(
                 data["AdditionalIcebergOptions"]
             )
         )
     if data.get("OutputSchemas") is not None:
         import capo_glue.types.glue_schemas
 
-        out["output_schemas"] = capo_glue.types.glue_schemas.deserialize_aws_json_1_1(
+        out["output_schemas"] = capo_glue.types.glue_schemas._deserialize_aws_json_1_1(
             data["OutputSchemas"]
         )
     return out

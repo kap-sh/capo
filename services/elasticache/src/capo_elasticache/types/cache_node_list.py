@@ -11,19 +11,19 @@ CacheNodeList: TypeAlias = list["capo_elasticache.types.cache_node.CacheNode"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CacheNodeList:
+def _deserialize_query(el: Element) -> CacheNodeList:
     import capo_elasticache.types.cache_node
 
     out: CacheNodeList = []
     for child in el.findall("CacheNode"):
-        out.append(capo_elasticache.types.cache_node.deserialize_query(child))
+        out.append(capo_elasticache.types.cache_node._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> CacheNodeList:
+def _deserialize_query_flat(parent: Element, tag: str) -> CacheNodeList:
     import capo_elasticache.types.cache_node
 
     out: CacheNodeList = []
     for child in parent.findall(tag):
-        out.append(capo_elasticache.types.cache_node.deserialize_query(child))
+        out.append(capo_elasticache.types.cache_node._deserialize_query(child))
     return out

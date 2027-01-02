@@ -36,7 +36,7 @@ class JoinDomainInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JoinDomainInput) -> dict:
+def _serialize_aws_json_1_1(value: JoinDomainInput) -> dict:
     out: dict = {}
     out["GatewayARN"] = value["gateway_arn"]
     out["DomainName"] = value["domain_name"]
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: JoinDomainInput) -> dict:
         import capo_storage_gateway.types.hosts
 
         out["DomainControllers"] = (
-            capo_storage_gateway.types.hosts.serialize_aws_json_1_1(
+            capo_storage_gateway.types.hosts._serialize_aws_json_1_1(
                 value["domain_controllers"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: JoinDomainInput) -> dict:
     return out
 
 
-def redact_sensitive(value: JoinDomainInput) -> dict[str, Any]:
+def _redact_sensitive(value: JoinDomainInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

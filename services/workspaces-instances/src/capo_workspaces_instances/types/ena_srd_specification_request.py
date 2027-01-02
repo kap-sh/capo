@@ -18,7 +18,7 @@ class EnaSrdSpecificationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EnaSrdSpecificationRequest) -> dict:
+def _serialize_aws_json_1_0(value: EnaSrdSpecificationRequest) -> dict:
     out: dict = {}
     if "ena_srd_enabled" in value:
         out["EnaSrdEnabled"] = value["ena_srd_enabled"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_0(value: EnaSrdSpecificationRequest) -> dict:
         import capo_workspaces_instances.types.ena_srd_udp_specification_request
 
         out["EnaSrdUdpSpecification"] = (
-            capo_workspaces_instances.types.ena_srd_udp_specification_request.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.ena_srd_udp_specification_request._serialize_aws_json_1_0(
                 value["ena_srd_udp_specification"]
             )
         )
@@ -34,7 +34,7 @@ def serialize_aws_json_1_0(value: EnaSrdSpecificationRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EnaSrdSpecificationRequest) -> dict:
+def _serialize_cbor(value: EnaSrdSpecificationRequest) -> dict:
     out: dict = {}
     if "ena_srd_enabled" in value:
         out["EnaSrdEnabled"] = value["ena_srd_enabled"]
@@ -42,7 +42,7 @@ def serialize_cbor(value: EnaSrdSpecificationRequest) -> dict:
         import capo_workspaces_instances.types.ena_srd_udp_specification_request
 
         out["EnaSrdUdpSpecification"] = (
-            capo_workspaces_instances.types.ena_srd_udp_specification_request.serialize_cbor(
+            capo_workspaces_instances.types.ena_srd_udp_specification_request._serialize_cbor(
                 value["ena_srd_udp_specification"]
             )
         )

@@ -34,7 +34,7 @@ class FindingTypeDocumentation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingTypeDocumentation:
+def _deserialize_json(data: dict) -> FindingTypeDocumentation:
     out: FindingTypeDocumentation = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:
         out["description"] = data["description"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> FindingTypeDocumentation:
         import capo_guardduty.types.fetch_learn_more_links
 
         out["learn_more_links"] = (
-            capo_guardduty.types.fetch_learn_more_links.deserialize_json(
+            capo_guardduty.types.fetch_learn_more_links._deserialize_json(
                 data["learnMoreLinks"]
             )
         )

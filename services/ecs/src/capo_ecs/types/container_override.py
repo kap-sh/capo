@@ -37,21 +37,21 @@ class ContainerOverride(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerOverride) -> dict:
+def _serialize_aws_json_1_1(value: ContainerOverride) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     if "command" in value:
         import capo_ecs.types.string_list
 
-        out["command"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
+        out["command"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
             value["command"]
         )
     if "environment" in value:
         import capo_ecs.types.environment_variables
 
         out["environment"] = (
-            capo_ecs.types.environment_variables.serialize_aws_json_1_1(
+            capo_ecs.types.environment_variables._serialize_aws_json_1_1(
                 value["environment"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: ContainerOverride) -> dict:
         import capo_ecs.types.environment_files
 
         out["environmentFiles"] = (
-            capo_ecs.types.environment_files.serialize_aws_json_1_1(
+            capo_ecs.types.environment_files._serialize_aws_json_1_1(
                 value["environment_files"]
             )
         )
@@ -73,28 +73,28 @@ def serialize_aws_json_1_1(value: ContainerOverride) -> dict:
         import capo_ecs.types.resource_requirements
 
         out["resourceRequirements"] = (
-            capo_ecs.types.resource_requirements.serialize_aws_json_1_1(
+            capo_ecs.types.resource_requirements._serialize_aws_json_1_1(
                 value["resource_requirements"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ContainerOverride:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerOverride:
     out: ContainerOverride = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("command") is not None:
         import capo_ecs.types.string_list
 
-        out["command"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
+        out["command"] = capo_ecs.types.string_list._deserialize_aws_json_1_1(
             data["command"]
         )
     if data.get("environment") is not None:
         import capo_ecs.types.environment_variables
 
         out["environment"] = (
-            capo_ecs.types.environment_variables.deserialize_aws_json_1_1(
+            capo_ecs.types.environment_variables._deserialize_aws_json_1_1(
                 data["environment"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerOverride:
         import capo_ecs.types.environment_files
 
         out["environment_files"] = (
-            capo_ecs.types.environment_files.deserialize_aws_json_1_1(
+            capo_ecs.types.environment_files._deserialize_aws_json_1_1(
                 data["environmentFiles"]
             )
         )
@@ -116,14 +116,14 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerOverride:
         import capo_ecs.types.resource_requirements
 
         out["resource_requirements"] = (
-            capo_ecs.types.resource_requirements.deserialize_aws_json_1_1(
+            capo_ecs.types.resource_requirements._deserialize_aws_json_1_1(
                 data["resourceRequirements"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ContainerOverride) -> dict[str, Any]:
+def _redact_sensitive(value: ContainerOverride) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environment" in value:
         out["environment"] = "*** Sensitive Data Redacted ***"

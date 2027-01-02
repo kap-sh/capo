@@ -26,7 +26,7 @@ class GetSessionResponseApproverResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSessionResponseApproverResponse:
+def _deserialize_json(data: dict) -> GetSessionResponseApproverResponse:
     out: GetSessionResponseApproverResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApproverId") is not None:
         out["approver_id"] = data["ApproverId"]
@@ -37,13 +37,13 @@ def deserialize_json(data: dict) -> GetSessionResponseApproverResponse:
     if data.get("Response") is not None:
         import capo_mpa.types.session_response
 
-        out["response"] = capo_mpa.types.session_response.deserialize_json(
+        out["response"] = capo_mpa.types.session_response._deserialize_json(
             data["Response"]
         )
     if data.get("ResponseTime") is not None:
         import capo_mpa.types.iso_timestamp
 
-        out["response_time"] = capo_mpa.types.iso_timestamp.deserialize_json(
+        out["response_time"] = capo_mpa.types.iso_timestamp._deserialize_json(
             data["ResponseTime"]
         )
     return out

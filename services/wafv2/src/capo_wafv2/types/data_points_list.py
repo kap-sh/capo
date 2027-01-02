@@ -9,12 +9,12 @@ DataPointsList: TypeAlias = list["capo_wafv2.types.data_point_entry.DataPointEnt
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DataPointsList:
+def _deserialize_aws_json_1_1(data: list) -> DataPointsList:
     import capo_wafv2.types.data_point_entry
 
     out: DataPointsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wafv2.types.data_point_entry.deserialize_aws_json_1_1(item))
+        out.append(capo_wafv2.types.data_point_entry._deserialize_aws_json_1_1(item))
     return out

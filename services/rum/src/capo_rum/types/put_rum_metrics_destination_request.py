@@ -23,7 +23,7 @@ class PutRumMetricsDestinationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutRumMetricsDestinationRequest) -> dict:
+def _serialize_json(value: PutRumMetricsDestinationRequest) -> dict:
     out: dict = {}
     out["Destination"] = value["destination"]
     if "destination_arn" in value:

@@ -14,7 +14,7 @@ class GetContainerPolicyOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetContainerPolicyOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetContainerPolicyOutput:
     out: GetContainerPolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("Policy") is not None:
         out["policy"] = data["Policy"]

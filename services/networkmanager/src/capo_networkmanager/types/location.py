@@ -24,7 +24,7 @@ class Location(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Location) -> dict:
+def _serialize_json(value: Location) -> dict:
     out: dict = {}
     if "address" in value:
         out["Address"] = value["address"]
@@ -35,7 +35,7 @@ def serialize_json(value: Location) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Location:
+def _deserialize_json(data: dict) -> Location:
     out: Location = {}  # type: ignore[typeddict-item]
     if data.get("Address") is not None:
         out["address"] = data["Address"]

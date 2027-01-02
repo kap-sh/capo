@@ -22,14 +22,14 @@ class CreateConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConfigurationRequest) -> dict:
+def _serialize_json(value: CreateConfigurationRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     if "kafka_versions" in value:
         import capo_kafka.types.__list_of__string
 
-        out["kafkaVersions"] = capo_kafka.types.__list_of__string.serialize_json(
+        out["kafkaVersions"] = capo_kafka.types.__list_of__string._serialize_json(
             value["kafka_versions"]
         )
     if "name" in value:
@@ -37,7 +37,7 @@ def serialize_json(value: CreateConfigurationRequest) -> dict:
     if "server_properties" in value:
         import capo_kafka.types.__blob
 
-        out["serverProperties"] = capo_kafka.types.__blob.serialize_json(
+        out["serverProperties"] = capo_kafka.types.__blob._serialize_json(
             value["server_properties"]
         )
     return out

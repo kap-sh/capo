@@ -14,7 +14,7 @@ class RevokeResourceRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RevokeResourceRequest) -> dict:
+def _serialize_cbor(value: RevokeResourceRequest) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     return out

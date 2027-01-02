@@ -36,13 +36,13 @@ class GenerationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerationConfiguration) -> dict:
+def _serialize_json(value: GenerationConfiguration) -> dict:
     out: dict = {}
     if "prompt_template" in value:
         import capo_bedrock_agent_runtime.types.prompt_template
 
         out["promptTemplate"] = (
-            capo_bedrock_agent_runtime.types.prompt_template.serialize_json(
+            capo_bedrock_agent_runtime.types.prompt_template._serialize_json(
                 value["prompt_template"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: GenerationConfiguration) -> dict:
         import capo_bedrock_agent_runtime.types.guardrail_configuration
 
         out["guardrailConfiguration"] = (
-            capo_bedrock_agent_runtime.types.guardrail_configuration.serialize_json(
+            capo_bedrock_agent_runtime.types.guardrail_configuration._serialize_json(
                 value["guardrail_configuration"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: GenerationConfiguration) -> dict:
         import capo_bedrock_agent_runtime.types.inference_config
 
         out["inferenceConfig"] = (
-            capo_bedrock_agent_runtime.types.inference_config.serialize_json(
+            capo_bedrock_agent_runtime.types.inference_config._serialize_json(
                 value["inference_config"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_json(value: GenerationConfiguration) -> dict:
         import capo_bedrock_agent_runtime.types.additional_model_request_fields
 
         out["additionalModelRequestFields"] = (
-            capo_bedrock_agent_runtime.types.additional_model_request_fields.serialize_json(
+            capo_bedrock_agent_runtime.types.additional_model_request_fields._serialize_json(
                 value["additional_model_request_fields"]
             )
         )
@@ -74,20 +74,20 @@ def serialize_json(value: GenerationConfiguration) -> dict:
         import capo_bedrock_agent_runtime.types.performance_configuration
 
         out["performanceConfig"] = (
-            capo_bedrock_agent_runtime.types.performance_configuration.serialize_json(
+            capo_bedrock_agent_runtime.types.performance_configuration._serialize_json(
                 value["performance_config"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GenerationConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: GenerationConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "prompt_template" in value:
         import capo_bedrock_agent_runtime.types.prompt_template
 
         out["prompt_template"] = (
-            capo_bedrock_agent_runtime.types.prompt_template.redact_sensitive(
+            capo_bedrock_agent_runtime.types.prompt_template._redact_sensitive(
                 value["prompt_template"]
             )
         )

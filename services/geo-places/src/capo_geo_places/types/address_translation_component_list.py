@@ -11,12 +11,12 @@ AddressTranslationComponentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddressTranslationComponentList) -> list:
+def _serialize_json(value: AddressTranslationComponentList) -> list:
     import capo_geo_places.types.address_translation_component
 
     out: list = []
     for item in value:
         out.append(
-            capo_geo_places.types.address_translation_component.serialize_json(item)
+            capo_geo_places.types.address_translation_component._serialize_json(item)
         )
     return out

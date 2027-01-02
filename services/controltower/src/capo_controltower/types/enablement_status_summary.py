@@ -19,12 +19,12 @@ class EnablementStatusSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnablementStatusSummary:
+def _deserialize_json(data: dict) -> EnablementStatusSummary:
     out: EnablementStatusSummary = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_controltower.types.enablement_status
 
-        out["status"] = capo_controltower.types.enablement_status.deserialize_json(
+        out["status"] = capo_controltower.types.enablement_status._deserialize_json(
             data["status"]
         )
     if data.get("lastOperationIdentifier") is not None:

@@ -22,7 +22,7 @@ class CreateDeploymentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDeploymentRequest) -> dict:
+def _serialize_json(value: CreateDeploymentRequest) -> dict:
     out: dict = {}
     out["environmentId"] = value["environment_id"]
     out["applicationVersion"] = value["application_version"]

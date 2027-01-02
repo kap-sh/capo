@@ -16,26 +16,26 @@ class StartRemoteSourceActionJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartRemoteSourceActionJobResponse:
+def _deserialize_json(data: dict) -> StartRemoteSourceActionJobResponse:
     out: StartRemoteSourceActionJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("remoteSourceActionJob") is not None:
         import capo_mgn.types.remote_source_action_job
 
         out["remote_source_action_job"] = (
-            capo_mgn.types.remote_source_action_job.deserialize_json(
+            capo_mgn.types.remote_source_action_job._deserialize_json(
                 data["remoteSourceActionJob"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StartRemoteSourceActionJobResponse) -> dict[str, Any]:
+def _redact_sensitive(value: StartRemoteSourceActionJobResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "remote_source_action_job" in value:
         import capo_mgn.types.remote_source_action_job
 
         out["remote_source_action_job"] = (
-            capo_mgn.types.remote_source_action_job.redact_sensitive(
+            capo_mgn.types.remote_source_action_job._redact_sensitive(
                 value["remote_source_action_job"]
             )
         )

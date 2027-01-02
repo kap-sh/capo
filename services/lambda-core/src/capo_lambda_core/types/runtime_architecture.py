@@ -10,5 +10,5 @@ RuntimeArchitecture: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RuntimeArchitecture:
+def _deserialize_json(data: str) -> RuntimeArchitecture:
     return cast(RuntimeArchitecture, data)

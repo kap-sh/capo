@@ -19,13 +19,13 @@ class DecimalValueWhenUnsetConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DecimalValueWhenUnsetConfiguration) -> dict:
+def _serialize_json(value: DecimalValueWhenUnsetConfiguration) -> dict:
     out: dict = {}
     if "value_when_unset_option" in value:
         import capo_quicksight.types.value_when_unset_option
 
         out["ValueWhenUnsetOption"] = (
-            capo_quicksight.types.value_when_unset_option.serialize_json(
+            capo_quicksight.types.value_when_unset_option._serialize_json(
                 value["value_when_unset_option"]
             )
         )
@@ -42,13 +42,13 @@ def serialize_json(value: DecimalValueWhenUnsetConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DecimalValueWhenUnsetConfiguration:
+def _deserialize_json(data: dict) -> DecimalValueWhenUnsetConfiguration:
     out: DecimalValueWhenUnsetConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ValueWhenUnsetOption") is not None:
         import capo_quicksight.types.value_when_unset_option
 
         out["value_when_unset_option"] = (
-            capo_quicksight.types.value_when_unset_option.deserialize_json(
+            capo_quicksight.types.value_when_unset_option._deserialize_json(
                 data["ValueWhenUnsetOption"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> DecimalValueWhenUnsetConfiguration:
     return out
 
 
-def redact_sensitive(value: DecimalValueWhenUnsetConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: DecimalValueWhenUnsetConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_value" in value:
         out["custom_value"] = "*** Sensitive Data Redacted ***"

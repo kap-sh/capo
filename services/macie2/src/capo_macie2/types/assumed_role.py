@@ -23,7 +23,7 @@ class AssumedRole(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssumedRole:
+def _deserialize_json(data: dict) -> AssumedRole:
     out: AssumedRole = {}  # type: ignore[typeddict-item]
     if data.get("accessKeyId") is not None:
         out["access_key_id"] = data["accessKeyId"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> AssumedRole:
     if data.get("sessionContext") is not None:
         import capo_macie2.types.session_context
 
-        out["session_context"] = capo_macie2.types.session_context.deserialize_json(
+        out["session_context"] = capo_macie2.types.session_context._deserialize_json(
             data["sessionContext"]
         )
     return out

@@ -45,14 +45,14 @@ class CreateSpaceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateSpaceRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateSpaceRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "memory_strategies" in value:
         import capo_opensearchmemory.types.memory_strategy_list
 
         out["memoryStrategies"] = (
-            capo_opensearchmemory.types.memory_strategy_list.serialize_aws_json_1_0(
+            capo_opensearchmemory.types.memory_strategy_list._serialize_aws_json_1_0(
                 value["memory_strategies"]
             )
         )
@@ -66,14 +66,14 @@ def serialize_aws_json_1_0(value: CreateSpaceRequest) -> dict:
         import capo_opensearchmemory.types.encryption_configuration
 
         out["encryptionConfiguration"] = (
-            capo_opensearchmemory.types.encryption_configuration.serialize_aws_json_1_0(
+            capo_opensearchmemory.types.encryption_configuration._serialize_aws_json_1_0(
                 value["encryption_configuration"]
             )
         )
     if "tags" in value:
         import capo_opensearchmemory.types.tag_list
 
-        out["tags"] = capo_opensearchmemory.types.tag_list.serialize_aws_json_1_0(
+        out["tags"] = capo_opensearchmemory.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     if "client_token" in value:
@@ -81,13 +81,13 @@ def serialize_aws_json_1_0(value: CreateSpaceRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateSpaceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateSpaceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "memory_strategies" in value:
         import capo_opensearchmemory.types.memory_strategy_list
 
         out["memory_strategies"] = (
-            capo_opensearchmemory.types.memory_strategy_list.redact_sensitive(
+            capo_opensearchmemory.types.memory_strategy_list._redact_sensitive(
                 value["memory_strategies"]
             )
         )

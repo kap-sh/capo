@@ -9,9 +9,9 @@ ContactHandlingScope: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactHandlingScope) -> str:
+def _serialize_json(value: ContactHandlingScope) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ContactHandlingScope:
+def _deserialize_json(data: str) -> ContactHandlingScope:
     return cast(ContactHandlingScope, data)

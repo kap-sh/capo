@@ -17,14 +17,14 @@ class ApplicationEncryptionConfigurationUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApplicationEncryptionConfigurationUpdate) -> dict:
+def _serialize_aws_json_1_1(value: ApplicationEncryptionConfigurationUpdate) -> dict:
     out: dict = {}
     if "key_id_update" in value:
         out["KeyIdUpdate"] = value["key_id_update"]
     import capo_kinesis_analytics_v2.types.key_type
 
     out["KeyTypeUpdate"] = (
-        capo_kinesis_analytics_v2.types.key_type.serialize_aws_json_1_1(
+        capo_kinesis_analytics_v2.types.key_type._serialize_aws_json_1_1(
             value["key_type_update"]
         )
     )

@@ -32,7 +32,7 @@ class EngagementResourceAssociationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EngagementResourceAssociationSummary:
+def _deserialize_aws_json_1_0(data: dict) -> EngagementResourceAssociationSummary:
     out: EngagementResourceAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:
         out["catalog"] = data["Catalog"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> EngagementResourceAssociationSummary
         import capo_partnercentral_selling.types.resource_type
 
         out["resource_type"] = (
-            capo_partnercentral_selling.types.resource_type.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.resource_type._deserialize_aws_json_1_0(
                 data["ResourceType"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> EngagementResourceAssociationSummary
     return out
 
 
-def redact_sensitive(value: EngagementResourceAssociationSummary) -> dict[str, Any]:
+def _redact_sensitive(value: EngagementResourceAssociationSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "created_by" in value:
         out["created_by"] = "*** Sensitive Data Redacted ***"

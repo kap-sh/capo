@@ -14,7 +14,7 @@ class DeregisterApplicationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeregisterApplicationInput) -> dict:
+def _serialize_json(value: DeregisterApplicationInput) -> dict:
     out: dict = {}
     out["ApplicationId"] = value["application_id"]
     return out

@@ -24,13 +24,13 @@ class SearchPredefinedAttributesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchPredefinedAttributesResponse:
+def _deserialize_json(data: dict) -> SearchPredefinedAttributesResponse:
     out: SearchPredefinedAttributesResponse = {}  # type: ignore[typeddict-item]
     if data.get("PredefinedAttributes") is not None:
         import capo_connect.types.predefined_attribute_search_summary_list
 
         out["predefined_attributes"] = (
-            capo_connect.types.predefined_attribute_search_summary_list.deserialize_json(
+            capo_connect.types.predefined_attribute_search_summary_list._deserialize_json(
                 data["PredefinedAttributes"]
             )
         )

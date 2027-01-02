@@ -37,7 +37,7 @@ class AuthenticationResultType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AuthenticationResultType:
+def _deserialize_aws_json_1_1(data: dict) -> AuthenticationResultType:
     out: AuthenticationResultType = {}  # type: ignore[typeddict-item]
     if data.get("AccessToken") is not None:
         out["access_token"] = data["AccessToken"]
@@ -55,14 +55,14 @@ def deserialize_aws_json_1_1(data: dict) -> AuthenticationResultType:
         import capo_cognito_identity_provider.types.new_device_metadata_type
 
         out["new_device_metadata"] = (
-            capo_cognito_identity_provider.types.new_device_metadata_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.new_device_metadata_type._deserialize_aws_json_1_1(
                 data["NewDeviceMetadata"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AuthenticationResultType) -> dict[str, Any]:
+def _redact_sensitive(value: AuthenticationResultType) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:
         out["access_token"] = "*** Sensitive Data Redacted ***"

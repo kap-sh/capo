@@ -9,12 +9,12 @@ DedicatedIpList: TypeAlias = list["capo_pinpoint_email.types.dedicated_ip.Dedica
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DedicatedIpList:
+def _deserialize_json(data: list) -> DedicatedIpList:
     import capo_pinpoint_email.types.dedicated_ip
 
     out: DedicatedIpList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_pinpoint_email.types.dedicated_ip.deserialize_json(item))
+        out.append(capo_pinpoint_email.types.dedicated_ip._deserialize_json(item))
     return out

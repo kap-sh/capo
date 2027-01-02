@@ -22,21 +22,21 @@ class FilterV2(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterV2) -> dict:
+def _serialize_json(value: FilterV2) -> dict:
     out: dict = {}
     if "filter_key" in value:
         out["FilterKey"] = value["filter_key"]
     if "filter_values" in value:
         import capo_connect.types.filter_value_list
 
-        out["FilterValues"] = capo_connect.types.filter_value_list.serialize_json(
+        out["FilterValues"] = capo_connect.types.filter_value_list._serialize_json(
             value["filter_values"]
         )
     if "string_condition" in value:
         import capo_connect.types.filter_v2_string_condition
 
         out["StringCondition"] = (
-            capo_connect.types.filter_v2_string_condition.serialize_json(
+            capo_connect.types.filter_v2_string_condition._serialize_json(
                 value["string_condition"]
             )
         )

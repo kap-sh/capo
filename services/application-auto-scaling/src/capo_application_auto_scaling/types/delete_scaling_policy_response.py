@@ -8,6 +8,6 @@ class DeleteScalingPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteScalingPolicyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteScalingPolicyResponse:
     out: DeleteScalingPolicyResponse = {}  # type: ignore[typeddict-item]
     return out

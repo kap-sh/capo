@@ -9,7 +9,7 @@ class UserContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserContext) -> dict:
+def _serialize_json(value: UserContext) -> dict:
     out: dict = {}
     out["userId"] = value["user_id"]
     return out

@@ -47,13 +47,13 @@ class ValidationEvidenceBody(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ValidationEvidenceBody:
+def _deserialize_json(data: dict) -> ValidationEvidenceBody:
     out: ValidationEvidenceBody = {}  # type: ignore[typeddict-item]
     if data.get("exploitable") is not None:
         import capo_continuum.types.exploitability_verdict
 
         out["exploitable"] = (
-            capo_continuum.types.exploitability_verdict.deserialize_json(
+            capo_continuum.types.exploitability_verdict._deserialize_json(
                 data["exploitable"]
             )
         )
@@ -67,21 +67,21 @@ def deserialize_json(data: dict) -> ValidationEvidenceBody:
         import capo_continuum.types.validation_terminal_status
 
         out["terminal_status"] = (
-            capo_continuum.types.validation_terminal_status.deserialize_json(
+            capo_continuum.types.validation_terminal_status._deserialize_json(
                 data["terminalStatus"]
             )
         )
     if data.get("flowVerdicts") is not None:
         import capo_continuum.types.flow_verdicts
 
-        out["flow_verdicts"] = capo_continuum.types.flow_verdicts.deserialize_json(
+        out["flow_verdicts"] = capo_continuum.types.flow_verdicts._deserialize_json(
             data["flowVerdicts"]
         )
     if data.get("attackFlowsConfirmed") is not None:
         import capo_continuum.types.attack_flow_ids
 
         out["attack_flows_confirmed"] = (
-            capo_continuum.types.attack_flow_ids.deserialize_json(
+            capo_continuum.types.attack_flow_ids._deserialize_json(
                 data["attackFlowsConfirmed"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> ValidationEvidenceBody:
         import capo_continuum.types.validation_exploit_artifact
 
         out["exploit_artifact"] = (
-            capo_continuum.types.validation_exploit_artifact.deserialize_json(
+            capo_continuum.types.validation_exploit_artifact._deserialize_json(
                 data["exploitArtifact"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> ValidationEvidenceBody:
         import capo_continuum.types.validation_executed_proof
 
         out["executed_proof"] = (
-            capo_continuum.types.validation_executed_proof.deserialize_json(
+            capo_continuum.types.validation_executed_proof._deserialize_json(
                 data["executedProof"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> ValidationEvidenceBody:
         import capo_continuum.types.validation_source_analysis
 
         out["source_analysis"] = (
-            capo_continuum.types.validation_source_analysis.deserialize_json(
+            capo_continuum.types.validation_source_analysis._deserialize_json(
                 data["sourceAnalysis"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> ValidationEvidenceBody:
         import capo_continuum.types.per_finding_results
 
         out["per_finding_results"] = (
-            capo_continuum.types.per_finding_results.deserialize_json(
+            capo_continuum.types.per_finding_results._deserialize_json(
                 data["perFindingResults"]
             )
         )

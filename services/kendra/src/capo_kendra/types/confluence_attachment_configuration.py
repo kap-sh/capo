@@ -19,21 +19,21 @@ class ConfluenceAttachmentConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfluenceAttachmentConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ConfluenceAttachmentConfiguration) -> dict:
     out: dict = {}
     out["CrawlAttachments"] = value.get("crawl_attachments", False)
     if "attachment_field_mappings" in value:
         import capo_kendra.types.confluence_attachment_field_mappings_list
 
         out["AttachmentFieldMappings"] = (
-            capo_kendra.types.confluence_attachment_field_mappings_list.serialize_aws_json_1_1(
+            capo_kendra.types.confluence_attachment_field_mappings_list._serialize_aws_json_1_1(
                 value["attachment_field_mappings"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConfluenceAttachmentConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ConfluenceAttachmentConfiguration:
     out: ConfluenceAttachmentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CrawlAttachments") is not None:
         out["crawl_attachments"] = data["CrawlAttachments"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfluenceAttachmentConfiguration:
         import capo_kendra.types.confluence_attachment_field_mappings_list
 
         out["attachment_field_mappings"] = (
-            capo_kendra.types.confluence_attachment_field_mappings_list.deserialize_aws_json_1_1(
+            capo_kendra.types.confluence_attachment_field_mappings_list._deserialize_aws_json_1_1(
                 data["AttachmentFieldMappings"]
             )
         )

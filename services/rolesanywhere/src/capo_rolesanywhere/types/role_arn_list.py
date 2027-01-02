@@ -9,9 +9,9 @@ RoleArnList: TypeAlias = list["capo_rolesanywhere.types.role_arn.RoleArn"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoleArnList) -> list:
+def _serialize_json(value: RoleArnList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> RoleArnList:
+def _deserialize_json(data: list) -> RoleArnList:
     return [item for item in data if item is not None]

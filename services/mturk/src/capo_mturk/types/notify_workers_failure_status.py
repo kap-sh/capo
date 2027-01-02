@@ -22,13 +22,13 @@ class NotifyWorkersFailureStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> NotifyWorkersFailureStatus:
+def _deserialize_aws_json_1_1(data: dict) -> NotifyWorkersFailureStatus:
     out: NotifyWorkersFailureStatus = {}  # type: ignore[typeddict-item]
     if data.get("NotifyWorkersFailureCode") is not None:
         import capo_mturk.types.notify_workers_failure_code
 
         out["notify_workers_failure_code"] = (
-            capo_mturk.types.notify_workers_failure_code.deserialize_aws_json_1_1(
+            capo_mturk.types.notify_workers_failure_code._deserialize_aws_json_1_1(
                 data["NotifyWorkersFailureCode"]
             )
         )

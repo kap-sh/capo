@@ -18,7 +18,7 @@ class ResourceStateUpdateIncludeResources(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceStateUpdateIncludeResources) -> dict:
+def _serialize_json(value: ResourceStateUpdateIncludeResources) -> dict:
     out: dict = {}
     out["amis"] = value.get("amis", False)
     out["snapshots"] = value.get("snapshots", False)

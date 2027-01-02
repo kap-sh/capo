@@ -14,13 +14,13 @@ class BedrockGuardrailsRequestOnly(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BedrockGuardrailsRequestOnly) -> dict:
+def _serialize_aws_json_1_1(value: BedrockGuardrailsRequestOnly) -> dict:
     out: dict = {}
     out["RoleArn"] = value["role_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BedrockGuardrailsRequestOnly:
+def _deserialize_aws_json_1_1(data: dict) -> BedrockGuardrailsRequestOnly:
     out: BedrockGuardrailsRequestOnly = {}  # type: ignore[typeddict-item]
     if data.get("RoleArn") is not None:
         out["role_arn"] = data["RoleArn"]

@@ -32,7 +32,7 @@ AssetFilterConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetFilterConfiguration) -> dict:
+def _serialize_json(value: AssetFilterConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AssetFilterConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: AssetFilterConfiguration) -> dict:
         import capo_datazone.types.column_filter_configuration
 
         return {
-            "columnConfiguration": capo_datazone.types.column_filter_configuration.serialize_json(
+            "columnConfiguration": capo_datazone.types.column_filter_configuration._serialize_json(
                 value["columnConfiguration"]
             )
         }
@@ -49,7 +49,7 @@ def serialize_json(value: AssetFilterConfiguration) -> dict:
         import capo_datazone.types.row_filter_configuration
 
         return {
-            "rowConfiguration": capo_datazone.types.row_filter_configuration.serialize_json(
+            "rowConfiguration": capo_datazone.types.row_filter_configuration._serialize_json(
                 value["rowConfiguration"]
             )
         }
@@ -57,12 +57,12 @@ def serialize_json(value: AssetFilterConfiguration) -> dict:
         raise SerializationError("AssetFilterConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> AssetFilterConfiguration:
+def _deserialize_json(data: dict) -> AssetFilterConfiguration:
     if data.get("columnConfiguration") is not None:
         import capo_datazone.types.column_filter_configuration
 
         return {
-            "columnConfiguration": capo_datazone.types.column_filter_configuration.deserialize_json(
+            "columnConfiguration": capo_datazone.types.column_filter_configuration._deserialize_json(
                 data["columnConfiguration"]
             )
         }
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> AssetFilterConfiguration:
         import capo_datazone.types.row_filter_configuration
 
         return {
-            "rowConfiguration": capo_datazone.types.row_filter_configuration.deserialize_json(
+            "rowConfiguration": capo_datazone.types.row_filter_configuration._deserialize_json(
                 data["rowConfiguration"]
             )
         }

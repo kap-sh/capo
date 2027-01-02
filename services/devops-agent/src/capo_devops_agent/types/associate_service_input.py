@@ -30,19 +30,21 @@ class AssociateServiceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateServiceInput) -> dict:
+def _serialize_json(value: AssociateServiceInput) -> dict:
     out: dict = {}
     out["serviceId"] = value["service_id"]
     import capo_devops_agent.types.service_configuration
 
-    out["configuration"] = capo_devops_agent.types.service_configuration.serialize_json(
-        value["configuration"]
+    out["configuration"] = (
+        capo_devops_agent.types.service_configuration._serialize_json(
+            value["configuration"]
+        )
     )
     if "capabilities" in value:
         import capo_devops_agent.types.association_capabilities
 
         out["capabilities"] = (
-            capo_devops_agent.types.association_capabilities.serialize_json(
+            capo_devops_agent.types.association_capabilities._serialize_json(
                 value["capabilities"]
             )
         )
@@ -50,20 +52,20 @@ def serialize_json(value: AssociateServiceInput) -> dict:
         import capo_devops_agent.types.notification_policy
 
         out["notificationPolicy"] = (
-            capo_devops_agent.types.notification_policy.serialize_json(
+            capo_devops_agent.types.notification_policy._serialize_json(
                 value["notification_policy"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AssociateServiceInput) -> dict[str, Any]:
+def _redact_sensitive(value: AssociateServiceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration" in value:
         import capo_devops_agent.types.service_configuration
 
         out["configuration"] = (
-            capo_devops_agent.types.service_configuration.redact_sensitive(
+            capo_devops_agent.types.service_configuration._redact_sensitive(
                 value["configuration"]
             )
         )

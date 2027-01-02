@@ -20,13 +20,13 @@ class KeywordMatchConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KeywordMatchConfiguration) -> dict:
+def _serialize_json(value: KeywordMatchConfiguration) -> dict:
     out: dict = {}
     out["RuleName"] = value["rule_name"]
     import capo_chime_sdk_media_pipelines.types.keyword_match_word_list
 
     out["Keywords"] = (
-        capo_chime_sdk_media_pipelines.types.keyword_match_word_list.serialize_json(
+        capo_chime_sdk_media_pipelines.types.keyword_match_word_list._serialize_json(
             value["keywords"]
         )
     )
@@ -34,7 +34,7 @@ def serialize_json(value: KeywordMatchConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> KeywordMatchConfiguration:
+def _deserialize_json(data: dict) -> KeywordMatchConfiguration:
     out: KeywordMatchConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("RuleName") is not None:
         out["rule_name"] = data["RuleName"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> KeywordMatchConfiguration:
         import capo_chime_sdk_media_pipelines.types.keyword_match_word_list
 
         out["keywords"] = (
-            capo_chime_sdk_media_pipelines.types.keyword_match_word_list.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.keyword_match_word_list._deserialize_json(
                 data["Keywords"]
             )
         )

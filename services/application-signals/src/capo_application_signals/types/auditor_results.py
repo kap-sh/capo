@@ -11,12 +11,14 @@ AuditorResults: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AuditorResults:
+def _deserialize_json(data: list) -> AuditorResults:
     import capo_application_signals.types.auditor_result
 
     out: AuditorResults = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_application_signals.types.auditor_result.deserialize_json(item))
+        out.append(
+            capo_application_signals.types.auditor_result._deserialize_json(item)
+        )
     return out

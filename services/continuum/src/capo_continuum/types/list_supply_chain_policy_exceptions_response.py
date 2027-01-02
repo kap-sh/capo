@@ -19,13 +19,13 @@ class ListSupplyChainPolicyExceptionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSupplyChainPolicyExceptionsResponse:
+def _deserialize_json(data: dict) -> ListSupplyChainPolicyExceptionsResponse:
     out: ListSupplyChainPolicyExceptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("exceptions") is not None:
         import capo_continuum.types.policy_exception_summary_list
 
         out["exceptions"] = (
-            capo_continuum.types.policy_exception_summary_list.deserialize_json(
+            capo_continuum.types.policy_exception_summary_list._deserialize_json(
                 data["exceptions"]
             )
         )

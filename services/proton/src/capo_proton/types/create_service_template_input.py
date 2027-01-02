@@ -29,7 +29,7 @@ class CreateServiceTemplateInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateServiceTemplateInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateServiceTemplateInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "display_name" in value:
@@ -43,11 +43,11 @@ def serialize_aws_json_1_0(value: CreateServiceTemplateInput) -> dict:
     if "tags" in value:
         import capo_proton.types.tag_list
 
-        out["tags"] = capo_proton.types.tag_list.serialize_aws_json_1_0(value["tags"])
+        out["tags"] = capo_proton.types.tag_list._serialize_aws_json_1_0(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateServiceTemplateInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateServiceTemplateInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:
         out["display_name"] = "*** Sensitive Data Redacted ***"

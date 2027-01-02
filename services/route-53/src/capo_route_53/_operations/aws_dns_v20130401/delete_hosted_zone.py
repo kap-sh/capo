@@ -48,23 +48,23 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "HostedZoneNotEmpty":
-            raise capo_route_53.errors.hosted_zone_not_empty.HostedZoneNotEmpty.from_xml(
+            raise capo_route_53.errors.hosted_zone_not_empty.HostedZoneNotEmpty._from_xml(
                 error_el, message, response=response
             )
         case "InvalidDomainName":
-            raise capo_route_53.errors.invalid_domain_name.InvalidDomainName.from_xml(
+            raise capo_route_53.errors.invalid_domain_name.InvalidDomainName._from_xml(
                 error_el, message, response=response
             )
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchHostedZone":
-            raise capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone.from_xml(
+            raise capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone._from_xml(
                 error_el, message, response=response
             )
         case "PriorRequestNotComplete":
-            raise capo_route_53.errors.prior_request_not_complete.PriorRequestNotComplete.from_xml(
+            raise capo_route_53.errors.prior_request_not_complete.PriorRequestNotComplete._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -75,7 +75,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.delete_hosted_zone_response.DeleteHostedZoneResponse:
     out: capo_route_53.types.delete_hosted_zone_response.DeleteHostedZoneResponse = (
-        capo_route_53.types.delete_hosted_zone_response.deserialize_xml(
+        capo_route_53.types.delete_hosted_zone_response._deserialize_xml(
             fromstring(response.read())
         )
     )
@@ -86,7 +86,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.delete_hosted_zone_response.DeleteHostedZoneResponse:
     out: capo_route_53.types.delete_hosted_zone_response.DeleteHostedZoneResponse = (
-        capo_route_53.types.delete_hosted_zone_response.deserialize_xml(
+        capo_route_53.types.delete_hosted_zone_response._deserialize_xml(
             fromstring(await response.aread())
         )
     )

@@ -37,13 +37,13 @@ class DescribeClientBrandingResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeClientBrandingResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeClientBrandingResult:
     out: DescribeClientBrandingResult = {}  # type: ignore[typeddict-item]
     if data.get("DeviceTypeWindows") is not None:
         import capo_workspaces.types.default_client_branding_attributes
 
         out["device_type_windows"] = (
-            capo_workspaces.types.default_client_branding_attributes.deserialize_aws_json_1_1(
+            capo_workspaces.types.default_client_branding_attributes._deserialize_aws_json_1_1(
                 data["DeviceTypeWindows"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeClientBrandingResult:
         import capo_workspaces.types.default_client_branding_attributes
 
         out["device_type_osx"] = (
-            capo_workspaces.types.default_client_branding_attributes.deserialize_aws_json_1_1(
+            capo_workspaces.types.default_client_branding_attributes._deserialize_aws_json_1_1(
                 data["DeviceTypeOsx"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeClientBrandingResult:
         import capo_workspaces.types.default_client_branding_attributes
 
         out["device_type_android"] = (
-            capo_workspaces.types.default_client_branding_attributes.deserialize_aws_json_1_1(
+            capo_workspaces.types.default_client_branding_attributes._deserialize_aws_json_1_1(
                 data["DeviceTypeAndroid"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeClientBrandingResult:
         import capo_workspaces.types.ios_client_branding_attributes
 
         out["device_type_ios"] = (
-            capo_workspaces.types.ios_client_branding_attributes.deserialize_aws_json_1_1(
+            capo_workspaces.types.ios_client_branding_attributes._deserialize_aws_json_1_1(
                 data["DeviceTypeIos"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeClientBrandingResult:
         import capo_workspaces.types.default_client_branding_attributes
 
         out["device_type_linux"] = (
-            capo_workspaces.types.default_client_branding_attributes.deserialize_aws_json_1_1(
+            capo_workspaces.types.default_client_branding_attributes._deserialize_aws_json_1_1(
                 data["DeviceTypeLinux"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeClientBrandingResult:
         import capo_workspaces.types.default_client_branding_attributes
 
         out["device_type_web"] = (
-            capo_workspaces.types.default_client_branding_attributes.deserialize_aws_json_1_1(
+            capo_workspaces.types.default_client_branding_attributes._deserialize_aws_json_1_1(
                 data["DeviceTypeWeb"]
             )
         )
@@ -91,13 +91,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeClientBrandingResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeClientBrandingResult:
+def _deserialize_cbor(data: dict) -> DescribeClientBrandingResult:
     out: DescribeClientBrandingResult = {}  # type: ignore[typeddict-item]
     if data.get("DeviceTypeWindows") is not None:
         import capo_workspaces.types.default_client_branding_attributes
 
         out["device_type_windows"] = (
-            capo_workspaces.types.default_client_branding_attributes.deserialize_cbor(
+            capo_workspaces.types.default_client_branding_attributes._deserialize_cbor(
                 data["DeviceTypeWindows"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_cbor(data: dict) -> DescribeClientBrandingResult:
         import capo_workspaces.types.default_client_branding_attributes
 
         out["device_type_osx"] = (
-            capo_workspaces.types.default_client_branding_attributes.deserialize_cbor(
+            capo_workspaces.types.default_client_branding_attributes._deserialize_cbor(
                 data["DeviceTypeOsx"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_cbor(data: dict) -> DescribeClientBrandingResult:
         import capo_workspaces.types.default_client_branding_attributes
 
         out["device_type_android"] = (
-            capo_workspaces.types.default_client_branding_attributes.deserialize_cbor(
+            capo_workspaces.types.default_client_branding_attributes._deserialize_cbor(
                 data["DeviceTypeAndroid"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_cbor(data: dict) -> DescribeClientBrandingResult:
         import capo_workspaces.types.ios_client_branding_attributes
 
         out["device_type_ios"] = (
-            capo_workspaces.types.ios_client_branding_attributes.deserialize_cbor(
+            capo_workspaces.types.ios_client_branding_attributes._deserialize_cbor(
                 data["DeviceTypeIos"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_cbor(data: dict) -> DescribeClientBrandingResult:
         import capo_workspaces.types.default_client_branding_attributes
 
         out["device_type_linux"] = (
-            capo_workspaces.types.default_client_branding_attributes.deserialize_cbor(
+            capo_workspaces.types.default_client_branding_attributes._deserialize_cbor(
                 data["DeviceTypeLinux"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_cbor(data: dict) -> DescribeClientBrandingResult:
         import capo_workspaces.types.default_client_branding_attributes
 
         out["device_type_web"] = (
-            capo_workspaces.types.default_client_branding_attributes.deserialize_cbor(
+            capo_workspaces.types.default_client_branding_attributes._deserialize_cbor(
                 data["DeviceTypeWeb"]
             )
         )

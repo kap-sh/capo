@@ -11,16 +11,16 @@ WorkflowConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkflowConfigurationList) -> list:
+def _serialize_json(value: WorkflowConfigurationList) -> list:
     import capo_imagebuilder.types.workflow_configuration
 
     out: list = []
     for item in value:
-        out.append(capo_imagebuilder.types.workflow_configuration.serialize_json(item))
+        out.append(capo_imagebuilder.types.workflow_configuration._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> WorkflowConfigurationList:
+def _deserialize_json(data: list) -> WorkflowConfigurationList:
     import capo_imagebuilder.types.workflow_configuration
 
     out: WorkflowConfigurationList = []
@@ -28,6 +28,6 @@ def deserialize_json(data: list) -> WorkflowConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_imagebuilder.types.workflow_configuration.deserialize_json(item)
+            capo_imagebuilder.types.workflow_configuration._deserialize_json(item)
         )
     return out

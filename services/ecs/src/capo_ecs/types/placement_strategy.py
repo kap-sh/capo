@@ -17,12 +17,12 @@ class PlacementStrategy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PlacementStrategy) -> dict:
+def _serialize_aws_json_1_1(value: PlacementStrategy) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_ecs.types.placement_strategy_type
 
-        out["type"] = capo_ecs.types.placement_strategy_type.serialize_aws_json_1_1(
+        out["type"] = capo_ecs.types.placement_strategy_type._serialize_aws_json_1_1(
             value["type"]
         )
     if "field" in value:
@@ -30,12 +30,12 @@ def serialize_aws_json_1_1(value: PlacementStrategy) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PlacementStrategy:
+def _deserialize_aws_json_1_1(data: dict) -> PlacementStrategy:
     out: PlacementStrategy = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_ecs.types.placement_strategy_type
 
-        out["type"] = capo_ecs.types.placement_strategy_type.deserialize_aws_json_1_1(
+        out["type"] = capo_ecs.types.placement_strategy_type._deserialize_aws_json_1_1(
             data["type"]
         )
     if data.get("field") is not None:

@@ -23,7 +23,7 @@ class LoadBalancerTargetGroupState(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LoadBalancerTargetGroupState:
+def _deserialize_query(el: Element) -> LoadBalancerTargetGroupState:
     out: LoadBalancerTargetGroupState = {}  # type: ignore[typeddict-item]
     child_load_balancer_target_group_arn = el.find("LoadBalancerTargetGroupARN")
     if child_load_balancer_target_group_arn is not None:

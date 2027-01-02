@@ -23,13 +23,13 @@ class PayerResponsibilityEntry(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PayerResponsibilityEntry:
+def _deserialize_ec2_query(el: Element) -> PayerResponsibilityEntry:
     out: PayerResponsibilityEntry = {}  # type: ignore[typeddict-item]
     child_scope = el.find("scope")
     if child_scope is not None:
         import capo_ec2.types.payer_responsibility_scope
 
-        out["scope"] = capo_ec2.types.payer_responsibility_scope.deserialize_ec2_query(
+        out["scope"] = capo_ec2.types.payer_responsibility_scope._deserialize_ec2_query(
             child_scope
         )
     child_payer_responsibility_type = el.find("payerResponsibilityType")
@@ -37,7 +37,7 @@ def deserialize_ec2_query(el: Element) -> PayerResponsibilityEntry:
         import capo_ec2.types.payer_responsibility_type
 
         out["payer_responsibility_type"] = (
-            capo_ec2.types.payer_responsibility_type.deserialize_ec2_query(
+            capo_ec2.types.payer_responsibility_type._deserialize_ec2_query(
                 child_payer_responsibility_type
             )
         )

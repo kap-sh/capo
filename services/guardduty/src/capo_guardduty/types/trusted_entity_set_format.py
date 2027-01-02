@@ -13,9 +13,9 @@ TrustedEntitySetFormat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrustedEntitySetFormat) -> str:
+def _serialize_json(value: TrustedEntitySetFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TrustedEntitySetFormat:
+def _deserialize_json(data: str) -> TrustedEntitySetFormat:
     return cast(TrustedEntitySetFormat, data)

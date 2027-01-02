@@ -22,21 +22,21 @@ class SearchAttributeFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchAttributeFilter) -> dict:
+def _serialize_aws_json_1_1(value: SearchAttributeFilter) -> dict:
     out: dict = {}
     out["Attribute"] = value["attribute"]
     if "comparator" in value:
         import capo_glue.types.search_filter_comparator
 
         out["Comparator"] = (
-            capo_glue.types.search_filter_comparator.serialize_aws_json_1_1(
+            capo_glue.types.search_filter_comparator._serialize_aws_json_1_1(
                 value["comparator"]
             )
         )
     if "value" in value:
         import capo_glue.types.search_filter_value
 
-        out["Value"] = capo_glue.types.search_filter_value.serialize_aws_json_1_1(
+        out["Value"] = capo_glue.types.search_filter_value._serialize_aws_json_1_1(
             value["value"]
         )
     return out

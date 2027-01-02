@@ -36,7 +36,7 @@ PaymentInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaymentInput) -> dict:
+def _serialize_json(value: PaymentInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PaymentInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -45,7 +45,7 @@ def serialize_json(value: PaymentInput) -> dict:
         import capo_bedrock_agentcore.types.crypto_x402_payment_input
 
         return {
-            "cryptoX402": capo_bedrock_agentcore.types.crypto_x402_payment_input.serialize_json(
+            "cryptoX402": capo_bedrock_agentcore.types.crypto_x402_payment_input._serialize_json(
                 value["cryptoX402"]
             )
         }
@@ -53,7 +53,7 @@ def serialize_json(value: PaymentInput) -> dict:
         import capo_bedrock_agentcore.types.mpp_payment_input
 
         return {
-            "mpp": capo_bedrock_agentcore.types.mpp_payment_input.serialize_json(
+            "mpp": capo_bedrock_agentcore.types.mpp_payment_input._serialize_json(
                 value["mpp"]
             )
         }
@@ -61,7 +61,7 @@ def serialize_json(value: PaymentInput) -> dict:
         import capo_bedrock_agentcore.types.aws_billing_x402_payment_input
 
         return {
-            "awsBillingX402": capo_bedrock_agentcore.types.aws_billing_x402_payment_input.serialize_json(
+            "awsBillingX402": capo_bedrock_agentcore.types.aws_billing_x402_payment_input._serialize_json(
                 value["awsBillingX402"]
             )
         }
@@ -69,13 +69,13 @@ def serialize_json(value: PaymentInput) -> dict:
         raise SerializationError("PaymentInput: no variant present")
 
 
-def redact_sensitive(value: PaymentInput) -> dict[str, Any]:
+def _redact_sensitive(value: PaymentInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "cryptoX402" in value:
         import capo_bedrock_agentcore.types.crypto_x402_payment_input
 
         out["cryptoX402"] = (
-            capo_bedrock_agentcore.types.crypto_x402_payment_input.redact_sensitive(
+            capo_bedrock_agentcore.types.crypto_x402_payment_input._redact_sensitive(
                 value["cryptoX402"]
             )
         )
@@ -83,7 +83,7 @@ def redact_sensitive(value: PaymentInput) -> dict[str, Any]:
         import capo_bedrock_agentcore.types.aws_billing_x402_payment_input
 
         out["awsBillingX402"] = (
-            capo_bedrock_agentcore.types.aws_billing_x402_payment_input.redact_sensitive(
+            capo_bedrock_agentcore.types.aws_billing_x402_payment_input._redact_sensitive(
                 value["awsBillingX402"]
             )
         )

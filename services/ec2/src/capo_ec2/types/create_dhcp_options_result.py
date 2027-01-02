@@ -16,13 +16,13 @@ class CreateDhcpOptionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateDhcpOptionsResult:
+def _deserialize_ec2_query(el: Element) -> CreateDhcpOptionsResult:
     out: CreateDhcpOptionsResult = {}  # type: ignore[typeddict-item]
     child_dhcp_options = el.find("dhcpOptions")
     if child_dhcp_options is not None:
         import capo_ec2.types.dhcp_options
 
-        out["dhcp_options"] = capo_ec2.types.dhcp_options.deserialize_ec2_query(
+        out["dhcp_options"] = capo_ec2.types.dhcp_options._deserialize_ec2_query(
             child_dhcp_options
         )
     return out

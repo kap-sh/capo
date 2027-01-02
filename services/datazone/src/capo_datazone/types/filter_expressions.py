@@ -11,21 +11,21 @@ FilterExpressions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterExpressions) -> list:
+def _serialize_json(value: FilterExpressions) -> list:
     import capo_datazone.types.filter_expression
 
     out: list = []
     for item in value:
-        out.append(capo_datazone.types.filter_expression.serialize_json(item))
+        out.append(capo_datazone.types.filter_expression._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> FilterExpressions:
+def _deserialize_json(data: list) -> FilterExpressions:
     import capo_datazone.types.filter_expression
 
     out: FilterExpressions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.filter_expression.deserialize_json(item))
+        out.append(capo_datazone.types.filter_expression._deserialize_json(item))
     return out

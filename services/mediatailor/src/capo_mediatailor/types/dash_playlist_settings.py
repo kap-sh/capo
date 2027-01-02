@@ -22,7 +22,7 @@ class DashPlaylistSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashPlaylistSettings) -> dict:
+def _serialize_json(value: DashPlaylistSettings) -> dict:
     out: dict = {}
     if "manifest_window_seconds" in value:
         out["ManifestWindowSeconds"] = value["manifest_window_seconds"]
@@ -37,7 +37,7 @@ def serialize_json(value: DashPlaylistSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DashPlaylistSettings:
+def _deserialize_json(data: dict) -> DashPlaylistSettings:
     out: DashPlaylistSettings = {}  # type: ignore[typeddict-item]
     if data.get("ManifestWindowSeconds") is not None:
         out["manifest_window_seconds"] = data["ManifestWindowSeconds"]

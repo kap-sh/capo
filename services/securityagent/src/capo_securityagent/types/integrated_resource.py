@@ -56,7 +56,7 @@ IntegratedResource: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegratedResource) -> dict:
+def _serialize_json(value: IntegratedResource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IntegratedResource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -65,7 +65,7 @@ def serialize_json(value: IntegratedResource) -> dict:
         import capo_securityagent.types.git_hub_repository_resource
 
         return {
-            "githubRepository": capo_securityagent.types.git_hub_repository_resource.serialize_json(
+            "githubRepository": capo_securityagent.types.git_hub_repository_resource._serialize_json(
                 value["githubRepository"]
             )
         }
@@ -73,7 +73,7 @@ def serialize_json(value: IntegratedResource) -> dict:
         import capo_securityagent.types.git_lab_repository_resource
 
         return {
-            "gitlabRepository": capo_securityagent.types.git_lab_repository_resource.serialize_json(
+            "gitlabRepository": capo_securityagent.types.git_lab_repository_resource._serialize_json(
                 value["gitlabRepository"]
             )
         }
@@ -81,7 +81,7 @@ def serialize_json(value: IntegratedResource) -> dict:
         import capo_securityagent.types.bitbucket_repository_resource
 
         return {
-            "bitbucketRepository": capo_securityagent.types.bitbucket_repository_resource.serialize_json(
+            "bitbucketRepository": capo_securityagent.types.bitbucket_repository_resource._serialize_json(
                 value["bitbucketRepository"]
             )
         }
@@ -89,7 +89,7 @@ def serialize_json(value: IntegratedResource) -> dict:
         import capo_securityagent.types.confluence_document_resource
 
         return {
-            "confluenceDocument": capo_securityagent.types.confluence_document_resource.serialize_json(
+            "confluenceDocument": capo_securityagent.types.confluence_document_resource._serialize_json(
                 value["confluenceDocument"]
             )
         }
@@ -97,7 +97,7 @@ def serialize_json(value: IntegratedResource) -> dict:
         import capo_securityagent.types.azure_dev_ops_repository_resource
 
         return {
-            "azureDevOpsRepository": capo_securityagent.types.azure_dev_ops_repository_resource.serialize_json(
+            "azureDevOpsRepository": capo_securityagent.types.azure_dev_ops_repository_resource._serialize_json(
                 value["azureDevOpsRepository"]
             )
         }
@@ -105,7 +105,7 @@ def serialize_json(value: IntegratedResource) -> dict:
         import capo_securityagent.types.jira_project_resource
 
         return {
-            "jiraProject": capo_securityagent.types.jira_project_resource.serialize_json(
+            "jiraProject": capo_securityagent.types.jira_project_resource._serialize_json(
                 value["jiraProject"]
             )
         }

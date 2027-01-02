@@ -29,12 +29,12 @@ class LogsEncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogsEncryptionConfiguration) -> dict:
+def _serialize_json(value: LogsEncryptionConfiguration) -> dict:
     out: dict = {}
     import capo_observabilityadmin.types.encryption_strategy
 
     out["EncryptionStrategy"] = (
-        capo_observabilityadmin.types.encryption_strategy.serialize_json(
+        capo_observabilityadmin.types.encryption_strategy._serialize_json(
             value["encryption_strategy"]
         )
     )
@@ -44,7 +44,7 @@ def serialize_json(value: LogsEncryptionConfiguration) -> dict:
         import capo_observabilityadmin.types.encryption_conflict_resolution_strategy
 
         out["EncryptionConflictResolutionStrategy"] = (
-            capo_observabilityadmin.types.encryption_conflict_resolution_strategy.serialize_json(
+            capo_observabilityadmin.types.encryption_conflict_resolution_strategy._serialize_json(
                 value["encryption_conflict_resolution_strategy"]
             )
         )
@@ -52,20 +52,20 @@ def serialize_json(value: LogsEncryptionConfiguration) -> dict:
         import capo_observabilityadmin.types.encryption_scope
 
         out["EncryptionScope"] = (
-            capo_observabilityadmin.types.encryption_scope.serialize_json(
+            capo_observabilityadmin.types.encryption_scope._serialize_json(
                 value["encryption_scope"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LogsEncryptionConfiguration:
+def _deserialize_json(data: dict) -> LogsEncryptionConfiguration:
     out: LogsEncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("EncryptionStrategy") is not None:
         import capo_observabilityadmin.types.encryption_strategy
 
         out["encryption_strategy"] = (
-            capo_observabilityadmin.types.encryption_strategy.deserialize_json(
+            capo_observabilityadmin.types.encryption_strategy._deserialize_json(
                 data["EncryptionStrategy"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> LogsEncryptionConfiguration:
         import capo_observabilityadmin.types.encryption_conflict_resolution_strategy
 
         out["encryption_conflict_resolution_strategy"] = (
-            capo_observabilityadmin.types.encryption_conflict_resolution_strategy.deserialize_json(
+            capo_observabilityadmin.types.encryption_conflict_resolution_strategy._deserialize_json(
                 data["EncryptionConflictResolutionStrategy"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> LogsEncryptionConfiguration:
         import capo_observabilityadmin.types.encryption_scope
 
         out["encryption_scope"] = (
-            capo_observabilityadmin.types.encryption_scope.deserialize_json(
+            capo_observabilityadmin.types.encryption_scope._deserialize_json(
                 data["EncryptionScope"]
             )
         )

@@ -10,9 +10,9 @@ GenericDataRelationshipType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenericDataRelationshipType) -> str:
+def _serialize_json(value: GenericDataRelationshipType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GenericDataRelationshipType:
+def _deserialize_json(data: str) -> GenericDataRelationshipType:
     return cast(GenericDataRelationshipType, data)

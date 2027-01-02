@@ -28,13 +28,13 @@ class VersionLineageMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VersionLineageMetadata:
+def _deserialize_json(data: dict) -> VersionLineageMetadata:
     out: VersionLineageMetadata = {}  # type: ignore[typeddict-item]
     if data.get("parentVersionIds") is not None:
         import capo_bedrock_agentcore_control.types.configuration_bundle_version_list
 
         out["parent_version_ids"] = (
-            capo_bedrock_agentcore_control.types.configuration_bundle_version_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.configuration_bundle_version_list._deserialize_json(
                 data["parentVersionIds"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> VersionLineageMetadata:
         import capo_bedrock_agentcore_control.types.version_created_by_source
 
         out["created_by"] = (
-            capo_bedrock_agentcore_control.types.version_created_by_source.deserialize_json(
+            capo_bedrock_agentcore_control.types.version_created_by_source._deserialize_json(
                 data["createdBy"]
             )
         )

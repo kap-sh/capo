@@ -14,7 +14,7 @@ class GetIdentityPoolRolesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetIdentityPoolRolesInput) -> dict:
+def _serialize_aws_json_1_1(value: GetIdentityPoolRolesInput) -> dict:
     out: dict = {}
     out["IdentityPoolId"] = value["identity_pool_id"]
     return out

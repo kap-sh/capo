@@ -30,7 +30,7 @@ class IndexPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IndexPolicy:
+def _deserialize_aws_json_1_1(data: dict) -> IndexPolicy:
     out: IndexPolicy = {}  # type: ignore[typeddict-item]
     if data.get("logGroupIdentifier") is not None:
         out["log_group_identifier"] = data["logGroupIdentifier"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> IndexPolicy:
         import capo_cloudwatch_logs.types.index_source
 
         out["source"] = (
-            capo_cloudwatch_logs.types.index_source.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.index_source._deserialize_aws_json_1_1(
                 data["source"]
             )
         )

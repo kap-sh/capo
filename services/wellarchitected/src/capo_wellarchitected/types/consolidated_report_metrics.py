@@ -11,7 +11,7 @@ ConsolidatedReportMetrics: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConsolidatedReportMetrics:
+def _deserialize_json(data: list) -> ConsolidatedReportMetrics:
     import capo_wellarchitected.types.consolidated_report_metric
 
     out: ConsolidatedReportMetrics = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> ConsolidatedReportMetrics:
         if item is None:
             continue
         out.append(
-            capo_wellarchitected.types.consolidated_report_metric.deserialize_json(item)
+            capo_wellarchitected.types.consolidated_report_metric._deserialize_json(
+                item
+            )
         )
     return out

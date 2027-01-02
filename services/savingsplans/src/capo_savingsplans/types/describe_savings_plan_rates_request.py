@@ -25,14 +25,14 @@ class DescribeSavingsPlanRatesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeSavingsPlanRatesRequest) -> dict:
+def _serialize_json(value: DescribeSavingsPlanRatesRequest) -> dict:
     out: dict = {}
     out["savingsPlanId"] = value["savings_plan_id"]
     if "filters" in value:
         import capo_savingsplans.types.savings_plan_rate_filter_list
 
         out["filters"] = (
-            capo_savingsplans.types.savings_plan_rate_filter_list.serialize_json(
+            capo_savingsplans.types.savings_plan_rate_filter_list._serialize_json(
                 value["filters"]
             )
         )

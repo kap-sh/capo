@@ -25,7 +25,7 @@ class DocumentRequires(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentRequires) -> dict:
+def _serialize_aws_json_1_1(value: DocumentRequires) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "version" in value:
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: DocumentRequires) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DocumentRequires:
+def _deserialize_aws_json_1_1(data: dict) -> DocumentRequires:
     out: DocumentRequires = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

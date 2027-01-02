@@ -36,12 +36,12 @@ class CreateRecommenderConfigurationShape(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRecommenderConfigurationShape) -> dict:
+def _serialize_json(value: CreateRecommenderConfigurationShape) -> dict:
     out: dict = {}
     if "attributes" in value:
         import capo_pinpoint.types.map_of__string
 
-        out["Attributes"] = capo_pinpoint.types.map_of__string.serialize_json(
+        out["Attributes"] = capo_pinpoint.types.map_of__string._serialize_json(
             value["attributes"]
         )
     if "description" in value:

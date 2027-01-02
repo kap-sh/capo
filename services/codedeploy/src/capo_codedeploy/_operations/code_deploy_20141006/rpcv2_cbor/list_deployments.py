@@ -40,47 +40,47 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ApplicationDoesNotExistException":
-            raise capo_codedeploy.errors.application_does_not_exist_exception.ApplicationDoesNotExistException.from_cbor(
+            raise capo_codedeploy.errors.application_does_not_exist_exception.ApplicationDoesNotExistException._from_cbor(
                 data, message, response=response
             )
         case "ApplicationNameRequiredException":
-            raise capo_codedeploy.errors.application_name_required_exception.ApplicationNameRequiredException.from_cbor(
+            raise capo_codedeploy.errors.application_name_required_exception.ApplicationNameRequiredException._from_cbor(
                 data, message, response=response
             )
         case "DeploymentGroupDoesNotExistException":
-            raise capo_codedeploy.errors.deployment_group_does_not_exist_exception.DeploymentGroupDoesNotExistException.from_cbor(
+            raise capo_codedeploy.errors.deployment_group_does_not_exist_exception.DeploymentGroupDoesNotExistException._from_cbor(
                 data, message, response=response
             )
         case "DeploymentGroupNameRequiredException":
-            raise capo_codedeploy.errors.deployment_group_name_required_exception.DeploymentGroupNameRequiredException.from_cbor(
+            raise capo_codedeploy.errors.deployment_group_name_required_exception.DeploymentGroupNameRequiredException._from_cbor(
                 data, message, response=response
             )
         case "InvalidApplicationNameException":
-            raise capo_codedeploy.errors.invalid_application_name_exception.InvalidApplicationNameException.from_cbor(
+            raise capo_codedeploy.errors.invalid_application_name_exception.InvalidApplicationNameException._from_cbor(
                 data, message, response=response
             )
         case "InvalidDeploymentGroupNameException":
-            raise capo_codedeploy.errors.invalid_deployment_group_name_exception.InvalidDeploymentGroupNameException.from_cbor(
+            raise capo_codedeploy.errors.invalid_deployment_group_name_exception.InvalidDeploymentGroupNameException._from_cbor(
                 data, message, response=response
             )
         case "InvalidDeploymentStatusException":
-            raise capo_codedeploy.errors.invalid_deployment_status_exception.InvalidDeploymentStatusException.from_cbor(
+            raise capo_codedeploy.errors.invalid_deployment_status_exception.InvalidDeploymentStatusException._from_cbor(
                 data, message, response=response
             )
         case "InvalidExternalIdException":
-            raise capo_codedeploy.errors.invalid_external_id_exception.InvalidExternalIdException.from_cbor(
+            raise capo_codedeploy.errors.invalid_external_id_exception.InvalidExternalIdException._from_cbor(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_codedeploy.errors.invalid_input_exception.InvalidInputException.from_cbor(
+            raise capo_codedeploy.errors.invalid_input_exception.InvalidInputException._from_cbor(
                 data, message, response=response
             )
         case "InvalidNextTokenException":
-            raise capo_codedeploy.errors.invalid_next_token_exception.InvalidNextTokenException.from_cbor(
+            raise capo_codedeploy.errors.invalid_next_token_exception.InvalidNextTokenException._from_cbor(
                 data, message, response=response
             )
         case "InvalidTimeRangeException":
-            raise capo_codedeploy.errors.invalid_time_range_exception.InvalidTimeRangeException.from_cbor(
+            raise capo_codedeploy.errors.invalid_time_range_exception.InvalidTimeRangeException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -91,7 +91,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.list_deployments_output.ListDeploymentsOutput:
     out: capo_codedeploy.types.list_deployments_output.ListDeploymentsOutput = (
-        capo_codedeploy.types.list_deployments_output.deserialize_cbor(
+        capo_codedeploy.types.list_deployments_output._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -102,7 +102,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.list_deployments_output.ListDeploymentsOutput:
     out: capo_codedeploy.types.list_deployments_output.ListDeploymentsOutput = (
-        capo_codedeploy.types.list_deployments_output.deserialize_cbor(
+        capo_codedeploy.types.list_deployments_output._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -158,7 +158,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codedeploy.types.list_deployments_input.serialize_cbor(input_)
+        capo_codedeploy.types.list_deployments_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

@@ -86,7 +86,7 @@ class CreateDbInstanceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateDbInstanceInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateDbInstanceInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "username" in value:
@@ -99,21 +99,21 @@ def serialize_aws_json_1_0(value: CreateDbInstanceInput) -> dict:
     import capo_timestream_influxdb.types.db_instance_type
 
     out["dbInstanceType"] = (
-        capo_timestream_influxdb.types.db_instance_type.serialize_aws_json_1_0(
+        capo_timestream_influxdb.types.db_instance_type._serialize_aws_json_1_0(
             value["db_instance_type"]
         )
     )
     import capo_timestream_influxdb.types.vpc_subnet_id_list
 
     out["vpcSubnetIds"] = (
-        capo_timestream_influxdb.types.vpc_subnet_id_list.serialize_aws_json_1_0(
+        capo_timestream_influxdb.types.vpc_subnet_id_list._serialize_aws_json_1_0(
             value["vpc_subnet_ids"]
         )
     )
     import capo_timestream_influxdb.types.vpc_security_group_id_list
 
     out["vpcSecurityGroupIds"] = (
-        capo_timestream_influxdb.types.vpc_security_group_id_list.serialize_aws_json_1_0(
+        capo_timestream_influxdb.types.vpc_security_group_id_list._serialize_aws_json_1_0(
             value["vpc_security_group_ids"]
         )
     )
@@ -123,7 +123,7 @@ def serialize_aws_json_1_0(value: CreateDbInstanceInput) -> dict:
         import capo_timestream_influxdb.types.db_storage_type
 
         out["dbStorageType"] = (
-            capo_timestream_influxdb.types.db_storage_type.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.db_storage_type._serialize_aws_json_1_0(
                 value["db_storage_type"]
             )
         )
@@ -134,7 +134,7 @@ def serialize_aws_json_1_0(value: CreateDbInstanceInput) -> dict:
         import capo_timestream_influxdb.types.deployment_type
 
         out["deploymentType"] = (
-            capo_timestream_influxdb.types.deployment_type.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.deployment_type._serialize_aws_json_1_0(
                 value["deployment_type"]
             )
         )
@@ -142,7 +142,7 @@ def serialize_aws_json_1_0(value: CreateDbInstanceInput) -> dict:
         import capo_timestream_influxdb.types.log_delivery_configuration
 
         out["logDeliveryConfiguration"] = (
-            capo_timestream_influxdb.types.log_delivery_configuration.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.log_delivery_configuration._serialize_aws_json_1_0(
                 value["log_delivery_configuration"]
             )
         )
@@ -150,7 +150,7 @@ def serialize_aws_json_1_0(value: CreateDbInstanceInput) -> dict:
         import capo_timestream_influxdb.types.maintenance_schedule
 
         out["maintenanceSchedule"] = (
-            capo_timestream_influxdb.types.maintenance_schedule.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.maintenance_schedule._serialize_aws_json_1_0(
                 value["maintenance_schedule"]
             )
         )
@@ -158,7 +158,7 @@ def serialize_aws_json_1_0(value: CreateDbInstanceInput) -> dict:
         import capo_timestream_influxdb.types.request_tag_map
 
         out["tags"] = (
-            capo_timestream_influxdb.types.request_tag_map.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.request_tag_map._serialize_aws_json_1_0(
                 value["tags"]
             )
         )
@@ -168,7 +168,7 @@ def serialize_aws_json_1_0(value: CreateDbInstanceInput) -> dict:
         import capo_timestream_influxdb.types.network_type
 
         out["networkType"] = (
-            capo_timestream_influxdb.types.network_type.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.network_type._serialize_aws_json_1_0(
                 value["network_type"]
             )
         )
@@ -176,7 +176,7 @@ def serialize_aws_json_1_0(value: CreateDbInstanceInput) -> dict:
         import capo_timestream_influxdb.types.db_backup_configuration_input_list
 
         out["dbBackupConfigurations"] = (
-            capo_timestream_influxdb.types.db_backup_configuration_input_list.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.db_backup_configuration_input_list._serialize_aws_json_1_0(
                 value["db_backup_configurations"]
             )
         )
@@ -185,7 +185,7 @@ def serialize_aws_json_1_0(value: CreateDbInstanceInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateDbInstanceInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDbInstanceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:
         out["username"] = "*** Sensitive Data Redacted ***"

@@ -19,13 +19,13 @@ class GetInstanceSnapshotsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetInstanceSnapshotsResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetInstanceSnapshotsResult:
     out: GetInstanceSnapshotsResult = {}  # type: ignore[typeddict-item]
     if data.get("instanceSnapshots") is not None:
         import capo_lightsail.types.instance_snapshot_list
 
         out["instance_snapshots"] = (
-            capo_lightsail.types.instance_snapshot_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.instance_snapshot_list._deserialize_aws_json_1_1(
                 data["instanceSnapshots"]
             )
         )

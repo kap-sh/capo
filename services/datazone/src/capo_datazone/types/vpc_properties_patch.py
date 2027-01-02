@@ -24,7 +24,7 @@ class VpcPropertiesPatch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcPropertiesPatch) -> dict:
+def _serialize_json(value: VpcPropertiesPatch) -> dict:
     out: dict = {}
     if "vpc_id" in value:
         out["vpcId"] = value["vpc_id"]
@@ -32,7 +32,7 @@ def serialize_json(value: VpcPropertiesPatch) -> dict:
         import capo_datazone.types.vpc_connection_subnet_id_list
 
         out["subnetIds"] = (
-            capo_datazone.types.vpc_connection_subnet_id_list.serialize_json(
+            capo_datazone.types.vpc_connection_subnet_id_list._serialize_json(
                 value["subnet_ids"]
             )
         )

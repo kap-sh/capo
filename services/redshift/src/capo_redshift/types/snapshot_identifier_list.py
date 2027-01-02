@@ -11,7 +11,7 @@ SnapshotIdentifierList: TypeAlias = list["capo_redshift.types.string.String"]
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: SnapshotIdentifierList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -21,14 +21,14 @@ def serialize_query(
         pairs.append((f"{prefix}.String.{n}", str(item)))
 
 
-def deserialize_query(el: Element) -> SnapshotIdentifierList:
+def _deserialize_query(el: Element) -> SnapshotIdentifierList:
     out: SnapshotIdentifierList = []
     for child in el.findall("String"):
         out.append(str(child.text or ""))
     return out
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: SnapshotIdentifierList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -38,7 +38,7 @@ def serialize_query_flat(
         pairs.append((f"{prefix}.{n}", str(item)))
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> SnapshotIdentifierList:
+def _deserialize_query_flat(parent: Element, tag: str) -> SnapshotIdentifierList:
     out: SnapshotIdentifierList = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

@@ -16,25 +16,25 @@ class UserGroupResolutionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserGroupResolutionConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: UserGroupResolutionConfiguration) -> dict:
     out: dict = {}
     import capo_kendra.types.user_group_resolution_mode
 
     out["UserGroupResolutionMode"] = (
-        capo_kendra.types.user_group_resolution_mode.serialize_aws_json_1_1(
+        capo_kendra.types.user_group_resolution_mode._serialize_aws_json_1_1(
             value["user_group_resolution_mode"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UserGroupResolutionConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> UserGroupResolutionConfiguration:
     out: UserGroupResolutionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("UserGroupResolutionMode") is not None:
         import capo_kendra.types.user_group_resolution_mode
 
         out["user_group_resolution_mode"] = (
-            capo_kendra.types.user_group_resolution_mode.deserialize_aws_json_1_1(
+            capo_kendra.types.user_group_resolution_mode._deserialize_aws_json_1_1(
                 data["UserGroupResolutionMode"]
             )
         )

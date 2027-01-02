@@ -24,13 +24,13 @@ class ListCustomPermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCustomPermissionsResponse:
+def _deserialize_json(data: dict) -> ListCustomPermissionsResponse:
     out: ListCustomPermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("CustomPermissionsList") is not None:
         import capo_quicksight.types.custom_permissions_list
 
         out["custom_permissions_list"] = (
-            capo_quicksight.types.custom_permissions_list.deserialize_json(
+            capo_quicksight.types.custom_permissions_list._deserialize_json(
                 data["CustomPermissionsList"]
             )
         )

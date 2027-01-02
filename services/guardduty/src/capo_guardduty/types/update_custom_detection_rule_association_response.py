@@ -8,6 +8,6 @@ class UpdateCustomDetectionRuleAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateCustomDetectionRuleAssociationResponse:
+def _deserialize_json(data: dict) -> UpdateCustomDetectionRuleAssociationResponse:
     out: UpdateCustomDetectionRuleAssociationResponse = {}  # type: ignore[typeddict-item]
     return out

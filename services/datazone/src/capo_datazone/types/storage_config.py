@@ -17,7 +17,7 @@ class StorageConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StorageConfig:
+def _deserialize_json(data: dict) -> StorageConfig:
     out: StorageConfig = {}  # type: ignore[typeddict-item]
     if data.get("projectS3Path") is not None:
         out["project_s3_path"] = data["projectS3Path"]

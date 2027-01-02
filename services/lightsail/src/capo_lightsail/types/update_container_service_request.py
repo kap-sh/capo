@@ -37,14 +37,14 @@ class UpdateContainerServiceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateContainerServiceRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateContainerServiceRequest) -> dict:
     out: dict = {}
     out["serviceName"] = value["service_name"]
     if "power" in value:
         import capo_lightsail.types.container_service_power_name
 
         out["power"] = (
-            capo_lightsail.types.container_service_power_name.serialize_aws_json_1_1(
+            capo_lightsail.types.container_service_power_name._serialize_aws_json_1_1(
                 value["power"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: UpdateContainerServiceRequest) -> dict:
         import capo_lightsail.types.container_service_public_domains
 
         out["publicDomainNames"] = (
-            capo_lightsail.types.container_service_public_domains.serialize_aws_json_1_1(
+            capo_lightsail.types.container_service_public_domains._serialize_aws_json_1_1(
                 value["public_domain_names"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: UpdateContainerServiceRequest) -> dict:
         import capo_lightsail.types.private_registry_access_request
 
         out["privateRegistryAccess"] = (
-            capo_lightsail.types.private_registry_access_request.serialize_aws_json_1_1(
+            capo_lightsail.types.private_registry_access_request._serialize_aws_json_1_1(
                 value["private_registry_access"]
             )
         )

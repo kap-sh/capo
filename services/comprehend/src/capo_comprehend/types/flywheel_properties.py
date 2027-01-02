@@ -54,7 +54,7 @@ class FlywheelProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FlywheelProperties:
+def _deserialize_aws_json_1_1(data: dict) -> FlywheelProperties:
     out: FlywheelProperties = {}  # type: ignore[typeddict-item]
     if data.get("FlywheelArn") is not None:
         out["flywheel_arn"] = data["FlywheelArn"]
@@ -65,8 +65,10 @@ def deserialize_aws_json_1_1(data: dict) -> FlywheelProperties:
     if data.get("TaskConfig") is not None:
         import capo_comprehend.types.task_config
 
-        out["task_config"] = capo_comprehend.types.task_config.deserialize_aws_json_1_1(
-            data["TaskConfig"]
+        out["task_config"] = (
+            capo_comprehend.types.task_config._deserialize_aws_json_1_1(
+                data["TaskConfig"]
+            )
         )
     if data.get("DataLakeS3Uri") is not None:
         out["data_lake_s3_uri"] = data["DataLakeS3Uri"]
@@ -74,20 +76,20 @@ def deserialize_aws_json_1_1(data: dict) -> FlywheelProperties:
         import capo_comprehend.types.data_security_config
 
         out["data_security_config"] = (
-            capo_comprehend.types.data_security_config.deserialize_aws_json_1_1(
+            capo_comprehend.types.data_security_config._deserialize_aws_json_1_1(
                 data["DataSecurityConfig"]
             )
         )
     if data.get("Status") is not None:
         import capo_comprehend.types.flywheel_status
 
-        out["status"] = capo_comprehend.types.flywheel_status.deserialize_aws_json_1_1(
+        out["status"] = capo_comprehend.types.flywheel_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("ModelType") is not None:
         import capo_comprehend.types.model_type
 
-        out["model_type"] = capo_comprehend.types.model_type.deserialize_aws_json_1_1(
+        out["model_type"] = capo_comprehend.types.model_type._deserialize_aws_json_1_1(
             data["ModelType"]
         )
     if data.get("Message") is not None:
@@ -95,14 +97,16 @@ def deserialize_aws_json_1_1(data: dict) -> FlywheelProperties:
     if data.get("CreationTime") is not None:
         import capo_comprehend.types.timestamp
 
-        out["creation_time"] = capo_comprehend.types.timestamp.deserialize_aws_json_1_1(
-            data["CreationTime"]
+        out["creation_time"] = (
+            capo_comprehend.types.timestamp._deserialize_aws_json_1_1(
+                data["CreationTime"]
+            )
         )
     if data.get("LastModifiedTime") is not None:
         import capo_comprehend.types.timestamp
 
         out["last_modified_time"] = (
-            capo_comprehend.types.timestamp.deserialize_aws_json_1_1(
+            capo_comprehend.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -112,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> FlywheelProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> FlywheelProperties:
+def _deserialize_cbor(data: dict) -> FlywheelProperties:
     out: FlywheelProperties = {}  # type: ignore[typeddict-item]
     if data.get("FlywheelArn") is not None:
         out["flywheel_arn"] = data["FlywheelArn"]
@@ -123,7 +127,7 @@ def deserialize_cbor(data: dict) -> FlywheelProperties:
     if data.get("TaskConfig") is not None:
         import capo_comprehend.types.task_config
 
-        out["task_config"] = capo_comprehend.types.task_config.deserialize_cbor(
+        out["task_config"] = capo_comprehend.types.task_config._deserialize_cbor(
             data["TaskConfig"]
         )
     if data.get("DataLakeS3Uri") is not None:
@@ -132,20 +136,20 @@ def deserialize_cbor(data: dict) -> FlywheelProperties:
         import capo_comprehend.types.data_security_config
 
         out["data_security_config"] = (
-            capo_comprehend.types.data_security_config.deserialize_cbor(
+            capo_comprehend.types.data_security_config._deserialize_cbor(
                 data["DataSecurityConfig"]
             )
         )
     if data.get("Status") is not None:
         import capo_comprehend.types.flywheel_status
 
-        out["status"] = capo_comprehend.types.flywheel_status.deserialize_cbor(
+        out["status"] = capo_comprehend.types.flywheel_status._deserialize_cbor(
             data["Status"]
         )
     if data.get("ModelType") is not None:
         import capo_comprehend.types.model_type
 
-        out["model_type"] = capo_comprehend.types.model_type.deserialize_cbor(
+        out["model_type"] = capo_comprehend.types.model_type._deserialize_cbor(
             data["ModelType"]
         )
     if data.get("Message") is not None:
@@ -153,13 +157,13 @@ def deserialize_cbor(data: dict) -> FlywheelProperties:
     if data.get("CreationTime") is not None:
         import capo_comprehend.types.timestamp
 
-        out["creation_time"] = capo_comprehend.types.timestamp.deserialize_cbor(
+        out["creation_time"] = capo_comprehend.types.timestamp._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_comprehend.types.timestamp
 
-        out["last_modified_time"] = capo_comprehend.types.timestamp.deserialize_cbor(
+        out["last_modified_time"] = capo_comprehend.types.timestamp._deserialize_cbor(
             data["LastModifiedTime"]
         )
     if data.get("LatestFlywheelIteration") is not None:

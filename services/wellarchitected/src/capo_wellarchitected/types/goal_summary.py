@@ -37,7 +37,7 @@ class GoalSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GoalSummary:
+def _deserialize_json(data: dict) -> GoalSummary:
     out: GoalSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> GoalSummary:
     if data.get("pillars") is not None:
         import capo_wellarchitected.types.pillars
 
-        out["pillars"] = capo_wellarchitected.types.pillars.deserialize_json(
+        out["pillars"] = capo_wellarchitected.types.pillars._deserialize_json(
             data["pillars"]
         )
     else:
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> GoalSummary:
     return out
 
 
-def redact_sensitive(value: GoalSummary) -> dict[str, Any]:
+def _redact_sensitive(value: GoalSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:
         out["title"] = "*** Sensitive Data Redacted ***"

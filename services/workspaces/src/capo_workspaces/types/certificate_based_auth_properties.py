@@ -21,13 +21,13 @@ class CertificateBasedAuthProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CertificateBasedAuthProperties) -> dict:
+def _serialize_aws_json_1_1(value: CertificateBasedAuthProperties) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_workspaces.types.certificate_based_auth_status_enum
 
         out["Status"] = (
-            capo_workspaces.types.certificate_based_auth_status_enum.serialize_aws_json_1_1(
+            capo_workspaces.types.certificate_based_auth_status_enum._serialize_aws_json_1_1(
                 value["status"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_aws_json_1_1(value: CertificateBasedAuthProperties) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CertificateBasedAuthProperties:
+def _deserialize_aws_json_1_1(data: dict) -> CertificateBasedAuthProperties:
     out: CertificateBasedAuthProperties = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_workspaces.types.certificate_based_auth_status_enum
 
         out["status"] = (
-            capo_workspaces.types.certificate_based_auth_status_enum.deserialize_aws_json_1_1(
+            capo_workspaces.types.certificate_based_auth_status_enum._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -52,13 +52,13 @@ def deserialize_aws_json_1_1(data: dict) -> CertificateBasedAuthProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CertificateBasedAuthProperties) -> dict:
+def _serialize_cbor(value: CertificateBasedAuthProperties) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_workspaces.types.certificate_based_auth_status_enum
 
         out["Status"] = (
-            capo_workspaces.types.certificate_based_auth_status_enum.serialize_cbor(
+            capo_workspaces.types.certificate_based_auth_status_enum._serialize_cbor(
                 value["status"]
             )
         )
@@ -67,13 +67,13 @@ def serialize_cbor(value: CertificateBasedAuthProperties) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> CertificateBasedAuthProperties:
+def _deserialize_cbor(data: dict) -> CertificateBasedAuthProperties:
     out: CertificateBasedAuthProperties = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_workspaces.types.certificate_based_auth_status_enum
 
         out["status"] = (
-            capo_workspaces.types.certificate_based_auth_status_enum.deserialize_cbor(
+            capo_workspaces.types.certificate_based_auth_status_enum._deserialize_cbor(
                 data["Status"]
             )
         )

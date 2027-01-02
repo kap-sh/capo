@@ -17,7 +17,7 @@ class ResourceTargetMetadataForOracledbDatabase(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceTargetMetadataForOracledbDatabase:
+def _deserialize_json(data: dict) -> ResourceTargetMetadataForOracledbDatabase:
     out: ResourceTargetMetadataForOracledbDatabase = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseName") is not None:
         out["database_name"] = data["DatabaseName"]

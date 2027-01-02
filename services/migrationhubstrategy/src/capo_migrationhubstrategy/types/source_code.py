@@ -29,7 +29,7 @@ class SourceCode(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceCode) -> dict:
+def _serialize_json(value: SourceCode) -> dict:
     out: dict = {}
     if "version_control" in value:
         out["versionControl"] = value["version_control"]

@@ -11,7 +11,7 @@ DeviceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DeviceList:
+def _deserialize_json(data: list) -> DeviceList:
     import capo_workspaces_thin_client.types.device_summary
 
     out: DeviceList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> DeviceList:
         if item is None:
             continue
         out.append(
-            capo_workspaces_thin_client.types.device_summary.deserialize_json(item)
+            capo_workspaces_thin_client.types.device_summary._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: DeviceList) -> list[Any]:
+def _redact_sensitive(value: DeviceList) -> list[Any]:
     import capo_workspaces_thin_client.types.device_summary
 
     return [
-        capo_workspaces_thin_client.types.device_summary.redact_sensitive(item)
+        capo_workspaces_thin_client.types.device_summary._redact_sensitive(item)
         for item in value
     ]

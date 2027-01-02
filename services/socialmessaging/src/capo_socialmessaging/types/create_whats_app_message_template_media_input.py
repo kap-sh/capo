@@ -16,19 +16,19 @@ class CreateWhatsAppMessageTemplateMediaInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWhatsAppMessageTemplateMediaInput) -> dict:
+def _serialize_json(value: CreateWhatsAppMessageTemplateMediaInput) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     if "source_s3_file" in value:
         import capo_socialmessaging.types.s3_file
 
-        out["sourceS3File"] = capo_socialmessaging.types.s3_file.serialize_json(
+        out["sourceS3File"] = capo_socialmessaging.types.s3_file._serialize_json(
             value["source_s3_file"]
         )
     return out
 
 
-def redact_sensitive(value: CreateWhatsAppMessageTemplateMediaInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateWhatsAppMessageTemplateMediaInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source_s3_file" in value:
         out["source_s3_file"] = "*** Sensitive Data Redacted ***"

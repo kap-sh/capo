@@ -33,14 +33,14 @@ class ListExecutionsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListExecutionsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListExecutionsInput) -> dict:
     out: dict = {}
     if "state_machine_arn" in value:
         out["stateMachineArn"] = value["state_machine_arn"]
     if "status_filter" in value:
         import capo_sfn.types.execution_status
 
-        out["statusFilter"] = capo_sfn.types.execution_status.serialize_aws_json_1_0(
+        out["statusFilter"] = capo_sfn.types.execution_status._serialize_aws_json_1_0(
             value["status_filter"]
         )
     if "max_results" in value:
@@ -53,7 +53,7 @@ def serialize_aws_json_1_0(value: ListExecutionsInput) -> dict:
         import capo_sfn.types.execution_redrive_filter
 
         out["redriveFilter"] = (
-            capo_sfn.types.execution_redrive_filter.serialize_aws_json_1_0(
+            capo_sfn.types.execution_redrive_filter._serialize_aws_json_1_0(
                 value["redrive_filter"]
             )
         )

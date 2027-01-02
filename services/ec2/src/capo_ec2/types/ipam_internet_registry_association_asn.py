@@ -21,7 +21,7 @@ class IpamInternetRegistryAssociationAsn(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamInternetRegistryAssociationAsn:
+def _deserialize_ec2_query(el: Element) -> IpamInternetRegistryAssociationAsn:
     out: IpamInternetRegistryAssociationAsn = {}  # type: ignore[typeddict-item]
     child_asn = el.find("asn")
     if child_asn is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> IpamInternetRegistryAssociationAsn:
         import capo_ec2.types.millisecond_date_time
 
         out["last_observed_at"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_last_observed_at
             )
         )

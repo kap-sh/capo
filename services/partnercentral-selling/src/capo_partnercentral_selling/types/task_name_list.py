@@ -9,5 +9,5 @@ TaskNameList: TypeAlias = list["capo_partnercentral_selling.types.task_name.Task
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TaskNameList) -> list:
+def _serialize_aws_json_1_0(value: TaskNameList) -> list:
     return list(value)

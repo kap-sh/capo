@@ -22,7 +22,7 @@ class AbpV1_1(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AbpV1_1) -> dict:
+def _serialize_json(value: AbpV1_1) -> dict:
     out: dict = {}
     if "dev_addr" in value:
         out["DevAddr"] = value["dev_addr"]
@@ -30,7 +30,7 @@ def serialize_json(value: AbpV1_1) -> dict:
         import capo_iot_wireless.types.session_keys_abp_v1_1
 
         out["SessionKeys"] = (
-            capo_iot_wireless.types.session_keys_abp_v1_1.serialize_json(
+            capo_iot_wireless.types.session_keys_abp_v1_1._serialize_json(
                 value["session_keys"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_json(value: AbpV1_1) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AbpV1_1:
+def _deserialize_json(data: dict) -> AbpV1_1:
     out: AbpV1_1 = {}  # type: ignore[typeddict-item]
     if data.get("DevAddr") is not None:
         out["dev_addr"] = data["DevAddr"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> AbpV1_1:
         import capo_iot_wireless.types.session_keys_abp_v1_1
 
         out["session_keys"] = (
-            capo_iot_wireless.types.session_keys_abp_v1_1.deserialize_json(
+            capo_iot_wireless.types.session_keys_abp_v1_1._deserialize_json(
                 data["SessionKeys"]
             )
         )

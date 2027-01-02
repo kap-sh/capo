@@ -19,6 +19,6 @@ class DeleteCustomLogSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCustomLogSourceRequest) -> dict:
+def _serialize_json(value: DeleteCustomLogSourceRequest) -> dict:
     out: dict = {}
     return out

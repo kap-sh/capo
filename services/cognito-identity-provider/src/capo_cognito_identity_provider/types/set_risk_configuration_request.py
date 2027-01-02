@@ -36,7 +36,7 @@ class SetRiskConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SetRiskConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: SetRiskConfigurationRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     if "client_id" in value:
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: SetRiskConfigurationRequest) -> dict:
         import capo_cognito_identity_provider.types.compromised_credentials_risk_configuration_type
 
         out["CompromisedCredentialsRiskConfiguration"] = (
-            capo_cognito_identity_provider.types.compromised_credentials_risk_configuration_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.compromised_credentials_risk_configuration_type._serialize_aws_json_1_1(
                 value["compromised_credentials_risk_configuration"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: SetRiskConfigurationRequest) -> dict:
         import capo_cognito_identity_provider.types.account_takeover_risk_configuration_type
 
         out["AccountTakeoverRiskConfiguration"] = (
-            capo_cognito_identity_provider.types.account_takeover_risk_configuration_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.account_takeover_risk_configuration_type._serialize_aws_json_1_1(
                 value["account_takeover_risk_configuration"]
             )
         )
@@ -61,14 +61,14 @@ def serialize_aws_json_1_1(value: SetRiskConfigurationRequest) -> dict:
         import capo_cognito_identity_provider.types.risk_exception_configuration_type
 
         out["RiskExceptionConfiguration"] = (
-            capo_cognito_identity_provider.types.risk_exception_configuration_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.risk_exception_configuration_type._serialize_aws_json_1_1(
                 value["risk_exception_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SetRiskConfigurationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SetRiskConfigurationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_id" in value:
         out["client_id"] = "*** Sensitive Data Redacted ***"

@@ -17,24 +17,24 @@ class OriginGroupFailoverCriteria(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: OriginGroupFailoverCriteria, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.status_codes
 
-    capo_cloudfront.types.status_codes.serialize_xml(
+    capo_cloudfront.types.status_codes._serialize_xml(
         value["status_codes"], el, "StatusCodes"
     )
 
 
-def deserialize_xml(el: Element) -> OriginGroupFailoverCriteria:
+def _deserialize_xml(el: Element) -> OriginGroupFailoverCriteria:
     out: OriginGroupFailoverCriteria = {}  # type: ignore[typeddict-item]
     child_status_codes = el.find("StatusCodes")
     if child_status_codes is not None:
         import capo_cloudfront.types.status_codes
 
-        out["status_codes"] = capo_cloudfront.types.status_codes.deserialize_xml(
+        out["status_codes"] = capo_cloudfront.types.status_codes._deserialize_xml(
             child_status_codes
         )
     else:

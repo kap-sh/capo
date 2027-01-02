@@ -14,7 +14,7 @@ class RuntimeHintValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RuntimeHintValue:
+def _deserialize_json(data: dict) -> RuntimeHintValue:
     out: RuntimeHintValue = {}  # type: ignore[typeddict-item]
     if data.get("phrase") is not None:
         out["phrase"] = data["phrase"]

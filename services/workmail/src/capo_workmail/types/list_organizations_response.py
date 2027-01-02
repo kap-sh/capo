@@ -19,13 +19,13 @@ class ListOrganizationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListOrganizationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListOrganizationsResponse:
     out: ListOrganizationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationSummaries") is not None:
         import capo_workmail.types.organization_summaries
 
         out["organization_summaries"] = (
-            capo_workmail.types.organization_summaries.deserialize_aws_json_1_1(
+            capo_workmail.types.organization_summaries._deserialize_aws_json_1_1(
                 data["OrganizationSummaries"]
             )
         )

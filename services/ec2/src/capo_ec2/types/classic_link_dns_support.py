@@ -19,7 +19,7 @@ class ClassicLinkDnsSupport(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ClassicLinkDnsSupport:
+def _deserialize_ec2_query(el: Element) -> ClassicLinkDnsSupport:
     out: ClassicLinkDnsSupport = {}  # type: ignore[typeddict-item]
     child_classic_link_dns_supported = el.find("classicLinkDnsSupported")
     if child_classic_link_dns_supported is not None:

@@ -14,7 +14,7 @@ class EnableSecurityHubV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnableSecurityHubV2Response:
+def _deserialize_json(data: dict) -> EnableSecurityHubV2Response:
     out: EnableSecurityHubV2Response = {}  # type: ignore[typeddict-item]
     if data.get("HubV2Arn") is not None:
         out["hub_v2_arn"] = data["HubV2Arn"]

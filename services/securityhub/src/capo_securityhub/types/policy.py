@@ -19,7 +19,7 @@ Policy: TypeAlias = PolicySecurityHubMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Policy) -> dict:
+def _serialize_json(value: Policy) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Policy: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: Policy) -> dict:
         import capo_securityhub.types.security_hub_policy
 
         return {
-            "SecurityHub": capo_securityhub.types.security_hub_policy.serialize_json(
+            "SecurityHub": capo_securityhub.types.security_hub_policy._serialize_json(
                 value["SecurityHub"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: Policy) -> dict:
         raise SerializationError("Policy: no variant present")
 
 
-def deserialize_json(data: dict) -> Policy:
+def _deserialize_json(data: dict) -> Policy:
     if data.get("SecurityHub") is not None:
         import capo_securityhub.types.security_hub_policy
 
         return {
-            "SecurityHub": capo_securityhub.types.security_hub_policy.deserialize_json(
+            "SecurityHub": capo_securityhub.types.security_hub_policy._deserialize_json(
                 data["SecurityHub"]
             )
         }

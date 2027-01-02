@@ -20,17 +20,17 @@ class SampleWithResponseStreamRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SampleWithResponseStreamRequest) -> dict:
+def _serialize_json(value: SampleWithResponseStreamRequest) -> dict:
     out: dict = {}
     import capo_sagemakerjobruntime.types.inference_request_body
 
-    out["Body"] = capo_sagemakerjobruntime.types.inference_request_body.serialize_json(
+    out["Body"] = capo_sagemakerjobruntime.types.inference_request_body._serialize_json(
         value["body"]
     )
     return out
 
 
-def redact_sensitive(value: SampleWithResponseStreamRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SampleWithResponseStreamRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Sensitive Data Redacted ***"

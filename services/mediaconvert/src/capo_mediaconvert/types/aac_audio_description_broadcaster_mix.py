@@ -10,9 +10,9 @@ AacAudioDescriptionBroadcasterMix: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AacAudioDescriptionBroadcasterMix) -> str:
+def _serialize_json(value: AacAudioDescriptionBroadcasterMix) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AacAudioDescriptionBroadcasterMix:
+def _deserialize_json(data: str) -> AacAudioDescriptionBroadcasterMix:
     return cast(AacAudioDescriptionBroadcasterMix, data)

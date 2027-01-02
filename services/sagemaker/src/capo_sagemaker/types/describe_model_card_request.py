@@ -22,7 +22,7 @@ class DescribeModelCardRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeModelCardRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeModelCardRequest) -> dict:
     out: dict = {}
     if "model_card_name" in value:
         out["ModelCardName"] = value["model_card_name"]
@@ -31,7 +31,9 @@ def serialize_aws_json_1_1(value: DescribeModelCardRequest) -> dict:
     if "included_data" in value:
         import capo_sagemaker.types.included_data
 
-        out["IncludedData"] = capo_sagemaker.types.included_data.serialize_aws_json_1_1(
-            value["included_data"]
+        out["IncludedData"] = (
+            capo_sagemaker.types.included_data._serialize_aws_json_1_1(
+                value["included_data"]
+            )
         )
     return out

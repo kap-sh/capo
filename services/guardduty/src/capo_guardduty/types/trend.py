@@ -27,24 +27,24 @@ class Trend(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Trend:
+def _deserialize_json(data: dict) -> Trend:
     out: Trend = {}  # type: ignore[typeddict-item]
     if data.get("granularity") is not None:
         import capo_guardduty.types.time_granularity
 
-        out["granularity"] = capo_guardduty.types.time_granularity.deserialize_json(
+        out["granularity"] = capo_guardduty.types.time_granularity._deserialize_json(
             data["granularity"]
         )
     if data.get("startTime") is not None:
         import capo_guardduty.types.timestamp
 
-        out["started_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["started_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_guardduty.types.timestamp
 
-        out["ended_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["ended_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["endTime"]
         )
     if data.get("totalFindings") is not None:
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> Trend:
         import capo_guardduty.types.time_window_groups
 
         out["by_time_window"] = (
-            capo_guardduty.types.time_window_groups.deserialize_json(
+            capo_guardduty.types.time_window_groups._deserialize_json(
                 data["byTimeWindow"]
             )
         )

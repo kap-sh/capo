@@ -19,7 +19,7 @@ class FlowTraceNodeOutputNext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FlowTraceNodeOutputNext:
+def _deserialize_json(data: dict) -> FlowTraceNodeOutputNext:
     out: FlowTraceNodeOutputNext = {}  # type: ignore[typeddict-item]
     if data.get("nodeName") is not None:
         out["node_name"] = data["nodeName"]

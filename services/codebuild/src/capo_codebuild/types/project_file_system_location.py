@@ -23,12 +23,12 @@ class ProjectFileSystemLocation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProjectFileSystemLocation) -> dict:
+def _serialize_aws_json_1_1(value: ProjectFileSystemLocation) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_codebuild.types.file_system_type
 
-        out["type"] = capo_codebuild.types.file_system_type.serialize_aws_json_1_1(
+        out["type"] = capo_codebuild.types.file_system_type._serialize_aws_json_1_1(
             value["type"]
         )
     if "location" in value:
@@ -42,12 +42,12 @@ def serialize_aws_json_1_1(value: ProjectFileSystemLocation) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProjectFileSystemLocation:
+def _deserialize_aws_json_1_1(data: dict) -> ProjectFileSystemLocation:
     out: ProjectFileSystemLocation = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_codebuild.types.file_system_type
 
-        out["type"] = capo_codebuild.types.file_system_type.deserialize_aws_json_1_1(
+        out["type"] = capo_codebuild.types.file_system_type._deserialize_aws_json_1_1(
             data["type"]
         )
     if data.get("location") is not None:
@@ -62,12 +62,12 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectFileSystemLocation:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProjectFileSystemLocation) -> dict:
+def _serialize_cbor(value: ProjectFileSystemLocation) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_codebuild.types.file_system_type
 
-        out["type"] = capo_codebuild.types.file_system_type.serialize_cbor(
+        out["type"] = capo_codebuild.types.file_system_type._serialize_cbor(
             value["type"]
         )
     if "location" in value:
@@ -81,12 +81,12 @@ def serialize_cbor(value: ProjectFileSystemLocation) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ProjectFileSystemLocation:
+def _deserialize_cbor(data: dict) -> ProjectFileSystemLocation:
     out: ProjectFileSystemLocation = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_codebuild.types.file_system_type
 
-        out["type"] = capo_codebuild.types.file_system_type.deserialize_cbor(
+        out["type"] = capo_codebuild.types.file_system_type._deserialize_cbor(
             data["type"]
         )
     if data.get("location") is not None:

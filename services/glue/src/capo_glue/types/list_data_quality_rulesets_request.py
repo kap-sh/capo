@@ -25,7 +25,7 @@ class ListDataQualityRulesetsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDataQualityRulesetsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListDataQualityRulesetsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -35,12 +35,12 @@ def serialize_aws_json_1_1(value: ListDataQualityRulesetsRequest) -> dict:
         import capo_glue.types.data_quality_ruleset_filter_criteria
 
         out["Filter"] = (
-            capo_glue.types.data_quality_ruleset_filter_criteria.serialize_aws_json_1_1(
+            capo_glue.types.data_quality_ruleset_filter_criteria._serialize_aws_json_1_1(
                 value["filter"]
             )
         )
     if "tags" in value:
         import capo_glue.types.tags_map
 
-        out["Tags"] = capo_glue.types.tags_map.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_glue.types.tags_map._serialize_aws_json_1_1(value["tags"])
     return out

@@ -53,7 +53,7 @@ class ImportJobProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ImportJobProperties:
+def _deserialize_aws_json_1_0(data: dict) -> ImportJobProperties:
     out: ImportJobProperties = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_0(data: dict) -> ImportJobProperties:
     if data.get("JobStatus") is not None:
         import capo_healthlake.types.job_status
 
-        out["job_status"] = capo_healthlake.types.job_status.deserialize_aws_json_1_0(
+        out["job_status"] = capo_healthlake.types.job_status._deserialize_aws_json_1_0(
             data["JobStatus"]
         )
     else:
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_0(data: dict) -> ImportJobProperties:
         import capo_healthlake.types.health_lake_timestamp
 
         out["submit_time"] = (
-            capo_healthlake.types.health_lake_timestamp.deserialize_aws_json_1_0(
+            capo_healthlake.types.health_lake_timestamp._deserialize_aws_json_1_0(
                 data["SubmitTime"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_0(data: dict) -> ImportJobProperties:
         import capo_healthlake.types.health_lake_timestamp
 
         out["end_time"] = (
-            capo_healthlake.types.health_lake_timestamp.deserialize_aws_json_1_0(
+            capo_healthlake.types.health_lake_timestamp._deserialize_aws_json_1_0(
                 data["EndTime"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_0(data: dict) -> ImportJobProperties:
         import capo_healthlake.types.input_data_config
 
         out["input_data_config"] = (
-            capo_healthlake.types.input_data_config.deserialize_aws_json_1_0(
+            capo_healthlake.types.input_data_config._deserialize_aws_json_1_0(
                 data["InputDataConfig"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_0(data: dict) -> ImportJobProperties:
         import capo_healthlake.types.output_data_config
 
         out["job_output_data_config"] = (
-            capo_healthlake.types.output_data_config.deserialize_aws_json_1_0(
+            capo_healthlake.types.output_data_config._deserialize_aws_json_1_0(
                 data["JobOutputDataConfig"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_0(data: dict) -> ImportJobProperties:
         import capo_healthlake.types.job_progress_report
 
         out["job_progress_report"] = (
-            capo_healthlake.types.job_progress_report.deserialize_aws_json_1_0(
+            capo_healthlake.types.job_progress_report._deserialize_aws_json_1_0(
                 data["JobProgressReport"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_aws_json_1_0(data: dict) -> ImportJobProperties:
         import capo_healthlake.types.validation_level
 
         out["validation_level"] = (
-            capo_healthlake.types.validation_level.deserialize_aws_json_1_0(
+            capo_healthlake.types.validation_level._deserialize_aws_json_1_0(
                 data["ValidationLevel"]
             )
         )

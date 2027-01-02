@@ -9,9 +9,9 @@ ExcludeMimeTypesList: TypeAlias = list["capo_kendra.types.mime_type.MimeType"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExcludeMimeTypesList) -> list:
+def _serialize_aws_json_1_1(value: ExcludeMimeTypesList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> ExcludeMimeTypesList:
+def _deserialize_aws_json_1_1(data: list) -> ExcludeMimeTypesList:
     return [item for item in data if item is not None]

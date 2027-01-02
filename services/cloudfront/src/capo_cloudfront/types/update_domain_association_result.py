@@ -20,7 +20,7 @@ class UpdateDomainAssociationResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> UpdateDomainAssociationResult:
+def _deserialize_xml(el: Element) -> UpdateDomainAssociationResult:
     out: UpdateDomainAssociationResult = {}  # type: ignore[typeddict-item]
     child_domain = el.find("Domain")
     if child_domain is not None:

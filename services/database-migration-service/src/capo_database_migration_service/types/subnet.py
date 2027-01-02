@@ -23,7 +23,7 @@ class Subnet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Subnet:
+def _deserialize_aws_json_1_1(data: dict) -> Subnet:
     out: Subnet = {}  # type: ignore[typeddict-item]
     if data.get("SubnetIdentifier") is not None:
         out["subnet_identifier"] = data["SubnetIdentifier"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> Subnet:
         import capo_database_migration_service.types.availability_zone
 
         out["subnet_availability_zone"] = (
-            capo_database_migration_service.types.availability_zone.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.availability_zone._deserialize_aws_json_1_1(
                 data["SubnetAvailabilityZone"]
             )
         )

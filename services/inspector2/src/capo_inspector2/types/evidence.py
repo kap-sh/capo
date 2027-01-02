@@ -20,7 +20,7 @@ class Evidence(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Evidence:
+def _deserialize_json(data: dict) -> Evidence:
     out: Evidence = {}  # type: ignore[typeddict-item]
     if data.get("evidenceRule") is not None:
         out["evidence_rule"] = data["evidenceRule"]

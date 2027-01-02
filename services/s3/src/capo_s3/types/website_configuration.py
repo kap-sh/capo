@@ -27,29 +27,29 @@ class WebsiteConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: WebsiteConfiguration, parent: Element, tag: str) -> None:
+def _serialize_xml(value: WebsiteConfiguration, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "error_document" in value:
         import capo_s3.types.error_document
 
-        capo_s3.types.error_document.serialize_xml(
+        capo_s3.types.error_document._serialize_xml(
             value["error_document"], el, "ErrorDocument"
         )
     if "index_document" in value:
         import capo_s3.types.index_document
 
-        capo_s3.types.index_document.serialize_xml(
+        capo_s3.types.index_document._serialize_xml(
             value["index_document"], el, "IndexDocument"
         )
     if "redirect_all_requests_to" in value:
         import capo_s3.types.redirect_all_requests_to
 
-        capo_s3.types.redirect_all_requests_to.serialize_xml(
+        capo_s3.types.redirect_all_requests_to._serialize_xml(
             value["redirect_all_requests_to"], el, "RedirectAllRequestsTo"
         )
     if "routing_rules" in value:
         import capo_s3.types.routing_rules
 
-        capo_s3.types.routing_rules.serialize_xml(
+        capo_s3.types.routing_rules._serialize_xml(
             value["routing_rules"], el, "RoutingRules"
         )

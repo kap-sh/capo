@@ -26,7 +26,7 @@ class ThingTypeProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThingTypeProperties) -> dict:
+def _serialize_json(value: ThingTypeProperties) -> dict:
     out: dict = {}
     if "thing_type_description" in value:
         out["thingTypeDescription"] = value["thing_type_description"]
@@ -34,20 +34,20 @@ def serialize_json(value: ThingTypeProperties) -> dict:
         import capo_iot.types.searchable_attributes
 
         out["searchableAttributes"] = (
-            capo_iot.types.searchable_attributes.serialize_json(
+            capo_iot.types.searchable_attributes._serialize_json(
                 value["searchable_attributes"]
             )
         )
     if "mqtt5_configuration" in value:
         import capo_iot.types.mqtt5_configuration
 
-        out["mqtt5Configuration"] = capo_iot.types.mqtt5_configuration.serialize_json(
+        out["mqtt5Configuration"] = capo_iot.types.mqtt5_configuration._serialize_json(
             value["mqtt5_configuration"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ThingTypeProperties:
+def _deserialize_json(data: dict) -> ThingTypeProperties:
     out: ThingTypeProperties = {}  # type: ignore[typeddict-item]
     if data.get("thingTypeDescription") is not None:
         out["thing_type_description"] = data["thingTypeDescription"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> ThingTypeProperties:
         import capo_iot.types.searchable_attributes
 
         out["searchable_attributes"] = (
-            capo_iot.types.searchable_attributes.deserialize_json(
+            capo_iot.types.searchable_attributes._deserialize_json(
                 data["searchableAttributes"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> ThingTypeProperties:
         import capo_iot.types.mqtt5_configuration
 
         out["mqtt5_configuration"] = (
-            capo_iot.types.mqtt5_configuration.deserialize_json(
+            capo_iot.types.mqtt5_configuration._deserialize_json(
                 data["mqtt5Configuration"]
             )
         )

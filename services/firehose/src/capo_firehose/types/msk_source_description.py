@@ -32,7 +32,7 @@ class MSKSourceDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MSKSourceDescription:
+def _deserialize_aws_json_1_1(data: dict) -> MSKSourceDescription:
     out: MSKSourceDescription = {}  # type: ignore[typeddict-item]
     if data.get("MSKClusterARN") is not None:
         out["msk_cluster_arn"] = data["MSKClusterARN"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> MSKSourceDescription:
         import capo_firehose.types.authentication_configuration
 
         out["authentication_configuration"] = (
-            capo_firehose.types.authentication_configuration.deserialize_aws_json_1_1(
+            capo_firehose.types.authentication_configuration._deserialize_aws_json_1_1(
                 data["AuthenticationConfiguration"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> MSKSourceDescription:
         import capo_firehose.types.delivery_start_timestamp
 
         out["delivery_start_timestamp"] = (
-            capo_firehose.types.delivery_start_timestamp.deserialize_aws_json_1_1(
+            capo_firehose.types.delivery_start_timestamp._deserialize_aws_json_1_1(
                 data["DeliveryStartTimestamp"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> MSKSourceDescription:
         import capo_firehose.types.read_from_timestamp
 
         out["read_from_timestamp"] = (
-            capo_firehose.types.read_from_timestamp.deserialize_aws_json_1_1(
+            capo_firehose.types.read_from_timestamp._deserialize_aws_json_1_1(
                 data["ReadFromTimestamp"]
             )
         )

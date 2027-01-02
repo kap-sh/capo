@@ -33,7 +33,7 @@ class BaselineOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BaselineOperation:
+def _deserialize_json(data: dict) -> BaselineOperation:
     out: BaselineOperation = {}  # type: ignore[typeddict-item]
     if data.get("operationIdentifier") is not None:
         out["operation_identifier"] = data["operationIdentifier"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> BaselineOperation:
         import capo_controltower.types.baseline_operation_type
 
         out["operation_type"] = (
-            capo_controltower.types.baseline_operation_type.deserialize_json(
+            capo_controltower.types.baseline_operation_type._deserialize_json(
                 data["operationType"]
             )
         )
@@ -49,20 +49,20 @@ def deserialize_json(data: dict) -> BaselineOperation:
         import capo_controltower.types.baseline_operation_status
 
         out["status"] = (
-            capo_controltower.types.baseline_operation_status.deserialize_json(
+            capo_controltower.types.baseline_operation_status._deserialize_json(
                 data["status"]
             )
         )
     if data.get("startTime") is not None:
         import capo_controltower.types.timestamp
 
-        out["start_time"] = capo_controltower.types.timestamp.deserialize_json(
+        out["start_time"] = capo_controltower.types.timestamp._deserialize_json(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_controltower.types.timestamp
 
-        out["end_time"] = capo_controltower.types.timestamp.deserialize_json(
+        out["end_time"] = capo_controltower.types.timestamp._deserialize_json(
             data["endTime"]
         )
     if data.get("statusMessage") is not None:

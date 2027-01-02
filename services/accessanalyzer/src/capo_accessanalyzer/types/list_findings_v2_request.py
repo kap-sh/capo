@@ -26,13 +26,13 @@ class ListFindingsV2Request(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFindingsV2Request) -> dict:
+def _serialize_json(value: ListFindingsV2Request) -> dict:
     out: dict = {}
     out["analyzerArn"] = value["analyzer_arn"]
     if "filter" in value:
         import capo_accessanalyzer.types.filter_criteria_map
 
-        out["filter"] = capo_accessanalyzer.types.filter_criteria_map.serialize_json(
+        out["filter"] = capo_accessanalyzer.types.filter_criteria_map._serialize_json(
             value["filter"]
         )
     if "max_results" in value:
@@ -42,7 +42,7 @@ def serialize_json(value: ListFindingsV2Request) -> dict:
     if "sort" in value:
         import capo_accessanalyzer.types.sort_criteria
 
-        out["sort"] = capo_accessanalyzer.types.sort_criteria.serialize_json(
+        out["sort"] = capo_accessanalyzer.types.sort_criteria._serialize_json(
             value["sort"]
         )
     return out

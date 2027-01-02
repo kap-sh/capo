@@ -61,7 +61,7 @@ class DescribeDatasetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeDatasetResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeDatasetResponse:
     out: DescribeDatasetResponse = {}  # type: ignore[typeddict-item]
     if data.get("DatasetName") is not None:
         out["dataset_name"] = data["DatasetName"]
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeDatasetResponse:
         import capo_lookoutequipment.types.timestamp
 
         out["created_at"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeDatasetResponse:
         import capo_lookoutequipment.types.timestamp
 
         out["last_updated_at"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["LastUpdatedAt"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeDatasetResponse:
         import capo_lookoutequipment.types.dataset_status
 
         out["status"] = (
-            capo_lookoutequipment.types.dataset_status.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.dataset_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeDatasetResponse:
         import capo_lookoutequipment.types.ingestion_input_configuration
 
         out["ingestion_input_configuration"] = (
-            capo_lookoutequipment.types.ingestion_input_configuration.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.ingestion_input_configuration._deserialize_aws_json_1_0(
                 data["IngestionInputConfiguration"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeDatasetResponse:
         import capo_lookoutequipment.types.data_quality_summary
 
         out["data_quality_summary"] = (
-            capo_lookoutequipment.types.data_quality_summary.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.data_quality_summary._deserialize_aws_json_1_0(
                 data["DataQualitySummary"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeDatasetResponse:
         import capo_lookoutequipment.types.ingested_files_summary
 
         out["ingested_files_summary"] = (
-            capo_lookoutequipment.types.ingested_files_summary.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.ingested_files_summary._deserialize_aws_json_1_0(
                 data["IngestedFilesSummary"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeDatasetResponse:
         import capo_lookoutequipment.types.timestamp
 
         out["data_start_time"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["DataStartTime"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeDatasetResponse:
         import capo_lookoutequipment.types.timestamp
 
         out["data_end_time"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["DataEndTime"]
             )
         )

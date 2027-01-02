@@ -11,12 +11,12 @@ TriggeringPolicyList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> TriggeringPolicyList:
+def _deserialize_cbor(data: list) -> TriggeringPolicyList:
     import capo_context.types.triggering_policy
 
     out: TriggeringPolicyList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_context.types.triggering_policy.deserialize_cbor(item))
+        out.append(capo_context.types.triggering_policy._deserialize_cbor(item))
     return out

@@ -27,13 +27,13 @@ class DescribeAlarmsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeAlarmsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeAlarmsOutput:
     out: DescribeAlarmsOutput = {}  # type: ignore[typeddict-item]
     if data.get("CompositeAlarms") is not None:
         import capo_cloudwatch.types.composite_alarms
 
         out["composite_alarms"] = (
-            capo_cloudwatch.types.composite_alarms.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.composite_alarms._deserialize_aws_json_1_0(
                 data["CompositeAlarms"]
             )
         )
@@ -41,14 +41,14 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeAlarmsOutput:
         import capo_cloudwatch.types.metric_alarms
 
         out["metric_alarms"] = (
-            capo_cloudwatch.types.metric_alarms.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_alarms._deserialize_aws_json_1_0(
                 data["MetricAlarms"]
             )
         )
     if data.get("LogAlarms") is not None:
         import capo_cloudwatch.types.log_alarms
 
-        out["log_alarms"] = capo_cloudwatch.types.log_alarms.deserialize_aws_json_1_0(
+        out["log_alarms"] = capo_cloudwatch.types.log_alarms._deserialize_aws_json_1_0(
             data["LogAlarms"]
         )
     if data.get("NextToken") is not None:
@@ -57,14 +57,14 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeAlarmsOutput:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeAlarmsOutput:
+def _deserialize_query(el: Element) -> DescribeAlarmsOutput:
     out: DescribeAlarmsOutput = {}  # type: ignore[typeddict-item]
     child_composite_alarms = el.find("CompositeAlarms")
     if child_composite_alarms is not None:
         import capo_cloudwatch.types.composite_alarms
 
         out["composite_alarms"] = (
-            capo_cloudwatch.types.composite_alarms.deserialize_query(
+            capo_cloudwatch.types.composite_alarms._deserialize_query(
                 child_composite_alarms
             )
         )
@@ -72,14 +72,14 @@ def deserialize_query(el: Element) -> DescribeAlarmsOutput:
     if child_metric_alarms is not None:
         import capo_cloudwatch.types.metric_alarms
 
-        out["metric_alarms"] = capo_cloudwatch.types.metric_alarms.deserialize_query(
+        out["metric_alarms"] = capo_cloudwatch.types.metric_alarms._deserialize_query(
             child_metric_alarms
         )
     child_log_alarms = el.find("LogAlarms")
     if child_log_alarms is not None:
         import capo_cloudwatch.types.log_alarms
 
-        out["log_alarms"] = capo_cloudwatch.types.log_alarms.deserialize_query(
+        out["log_alarms"] = capo_cloudwatch.types.log_alarms._deserialize_query(
             child_log_alarms
         )
     child_next_token = el.find("NextToken")
@@ -89,26 +89,26 @@ def deserialize_query(el: Element) -> DescribeAlarmsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeAlarmsOutput:
+def _deserialize_cbor(data: dict) -> DescribeAlarmsOutput:
     out: DescribeAlarmsOutput = {}  # type: ignore[typeddict-item]
     if data.get("CompositeAlarms") is not None:
         import capo_cloudwatch.types.composite_alarms
 
         out["composite_alarms"] = (
-            capo_cloudwatch.types.composite_alarms.deserialize_cbor(
+            capo_cloudwatch.types.composite_alarms._deserialize_cbor(
                 data["CompositeAlarms"]
             )
         )
     if data.get("MetricAlarms") is not None:
         import capo_cloudwatch.types.metric_alarms
 
-        out["metric_alarms"] = capo_cloudwatch.types.metric_alarms.deserialize_cbor(
+        out["metric_alarms"] = capo_cloudwatch.types.metric_alarms._deserialize_cbor(
             data["MetricAlarms"]
         )
     if data.get("LogAlarms") is not None:
         import capo_cloudwatch.types.log_alarms
 
-        out["log_alarms"] = capo_cloudwatch.types.log_alarms.deserialize_cbor(
+        out["log_alarms"] = capo_cloudwatch.types.log_alarms._deserialize_cbor(
             data["LogAlarms"]
         )
     if data.get("NextToken") is not None:

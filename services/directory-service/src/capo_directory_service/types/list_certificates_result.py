@@ -19,7 +19,7 @@ class ListCertificatesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListCertificatesResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListCertificatesResult:
     out: ListCertificatesResult = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListCertificatesResult:
         import capo_directory_service.types.certificates_info
 
         out["certificates_info"] = (
-            capo_directory_service.types.certificates_info.deserialize_aws_json_1_1(
+            capo_directory_service.types.certificates_info._deserialize_aws_json_1_1(
                 data["CertificatesInfo"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListCertificatesResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListCertificatesResult:
+def _deserialize_cbor(data: dict) -> ListCertificatesResult:
     out: ListCertificatesResult = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> ListCertificatesResult:
         import capo_directory_service.types.certificates_info
 
         out["certificates_info"] = (
-            capo_directory_service.types.certificates_info.deserialize_cbor(
+            capo_directory_service.types.certificates_info._deserialize_cbor(
                 data["CertificatesInfo"]
             )
         )

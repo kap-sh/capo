@@ -15,13 +15,13 @@ class DeleteApnsVoipChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteApnsVoipChannelResponse:
+def _deserialize_json(data: dict) -> DeleteApnsVoipChannelResponse:
     out: DeleteApnsVoipChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("APNSVoipChannelResponse") is not None:
         import capo_pinpoint.types.apns_voip_channel_response
 
         out["apns_voip_channel_response"] = (
-            capo_pinpoint.types.apns_voip_channel_response.deserialize_json(
+            capo_pinpoint.types.apns_voip_channel_response._deserialize_json(
                 data["APNSVoipChannelResponse"]
             )
         )

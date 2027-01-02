@@ -17,12 +17,12 @@ class CodeInterpreterNetworkConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeInterpreterNetworkConfiguration) -> dict:
+def _serialize_json(value: CodeInterpreterNetworkConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.code_interpreter_network_mode
 
     out["networkMode"] = (
-        capo_bedrock_agentcore_control.types.code_interpreter_network_mode.serialize_json(
+        capo_bedrock_agentcore_control.types.code_interpreter_network_mode._serialize_json(
             value.get("network_mode", "SANDBOX")
         )
     )
@@ -30,20 +30,20 @@ def serialize_json(value: CodeInterpreterNetworkConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.vpc_config
 
         out["vpcConfig"] = (
-            capo_bedrock_agentcore_control.types.vpc_config.serialize_json(
+            capo_bedrock_agentcore_control.types.vpc_config._serialize_json(
                 value["vpc_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CodeInterpreterNetworkConfiguration:
+def _deserialize_json(data: dict) -> CodeInterpreterNetworkConfiguration:
     out: CodeInterpreterNetworkConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("networkMode") is not None:
         import capo_bedrock_agentcore_control.types.code_interpreter_network_mode
 
         out["network_mode"] = (
-            capo_bedrock_agentcore_control.types.code_interpreter_network_mode.deserialize_json(
+            capo_bedrock_agentcore_control.types.code_interpreter_network_mode._deserialize_json(
                 data["networkMode"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> CodeInterpreterNetworkConfiguration:
         import capo_bedrock_agentcore_control.types.vpc_config
 
         out["vpc_config"] = (
-            capo_bedrock_agentcore_control.types.vpc_config.deserialize_json(
+            capo_bedrock_agentcore_control.types.vpc_config._deserialize_json(
                 data["vpcConfig"]
             )
         )

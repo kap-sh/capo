@@ -9,7 +9,7 @@ class RetrieveAndGenerateOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RetrieveAndGenerateOutput:
+def _deserialize_json(data: dict) -> RetrieveAndGenerateOutput:
     out: RetrieveAndGenerateOutput = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:
         out["text"] = data["text"]

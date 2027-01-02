@@ -11,7 +11,7 @@ IterableFormListItemList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> IterableFormListItemList:
+def _deserialize_aws_json_1_1(data: list) -> IterableFormListItemList:
     import capo_glue.types.iterable_form_list_item
 
     out: IterableFormListItemList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> IterableFormListItemList:
         if item is None:
             continue
         out.append(
-            capo_glue.types.iterable_form_list_item.deserialize_aws_json_1_1(item)
+            capo_glue.types.iterable_form_list_item._deserialize_aws_json_1_1(item)
         )
     return out

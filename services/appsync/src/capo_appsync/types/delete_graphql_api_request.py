@@ -14,6 +14,6 @@ class DeleteGraphqlApiRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteGraphqlApiRequest) -> dict:
+def _serialize_json(value: DeleteGraphqlApiRequest) -> dict:
     out: dict = {}
     return out

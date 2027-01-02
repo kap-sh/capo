@@ -55,7 +55,7 @@ class QuickResponseSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QuickResponseSummary:
+def _deserialize_json(data: dict) -> QuickResponseSummary:
     out: QuickResponseSummary = {}  # type: ignore[typeddict-item]
     if data.get("quickResponseArn") is not None:
         out["quick_response_arn"] = data["quickResponseArn"]
@@ -120,22 +120,22 @@ def deserialize_json(data: dict) -> QuickResponseSummary:
     if data.get("channels") is not None:
         import capo_qconnect.types.channels
 
-        out["channels"] = capo_qconnect.types.channels.deserialize_json(
+        out["channels"] = capo_qconnect.types.channels._deserialize_json(
             data["channels"]
         )
     if data.get("tags") is not None:
         import capo_qconnect.types.tags
 
-        out["tags"] = capo_qconnect.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_qconnect.types.tags._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: QuickResponseSummary) -> dict[str, Any]:
+def _redact_sensitive(value: QuickResponseSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "channels" in value:
         import capo_qconnect.types.channels
 
-        out["channels"] = capo_qconnect.types.channels.redact_sensitive(
+        out["channels"] = capo_qconnect.types.channels._redact_sensitive(
             value["channels"]
         )
     return out

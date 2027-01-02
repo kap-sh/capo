@@ -16,13 +16,13 @@ class ListEntitlementsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEntitlementsResponse:
+def _deserialize_json(data: dict) -> ListEntitlementsResponse:
     out: ListEntitlementsResponse = {}  # type: ignore[typeddict-item]
     if data.get("entitlements") is not None:
         import capo_account_access.types.entitlements_list
 
         out["entitlements"] = (
-            capo_account_access.types.entitlements_list.deserialize_json(
+            capo_account_access.types.entitlements_list._deserialize_json(
                 data["entitlements"]
             )
         )

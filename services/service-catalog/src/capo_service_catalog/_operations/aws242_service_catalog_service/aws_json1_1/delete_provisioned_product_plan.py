@@ -30,11 +30,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParametersException":
-            raise capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException.from_aws_json_1_1(
+            raise capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_service_catalog.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_service_catalog.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -100,7 +100,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWS242ServiceCatalogService.DeleteProvisionedProductPlan"
     body: bytes | None = json.dumps(
-        capo_service_catalog.types.delete_provisioned_product_plan_input.serialize_aws_json_1_1(
+        capo_service_catalog.types.delete_provisioned_product_plan_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

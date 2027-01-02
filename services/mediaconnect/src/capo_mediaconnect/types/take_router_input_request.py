@@ -19,7 +19,7 @@ class TakeRouterInputRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TakeRouterInputRequest) -> dict:
+def _serialize_json(value: TakeRouterInputRequest) -> dict:
     out: dict = {}
     if "router_input_arn" in value:
         out["routerInputArn"] = value["router_input_arn"]

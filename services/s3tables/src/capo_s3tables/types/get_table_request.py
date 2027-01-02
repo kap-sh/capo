@@ -23,6 +23,6 @@ class GetTableRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTableRequest) -> dict:
+def _serialize_json(value: GetTableRequest) -> dict:
     out: dict = {}
     return out

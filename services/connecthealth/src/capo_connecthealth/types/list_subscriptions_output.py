@@ -16,13 +16,13 @@ class ListSubscriptionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSubscriptionsOutput:
+def _deserialize_json(data: dict) -> ListSubscriptionsOutput:
     out: ListSubscriptionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("subscriptions") is not None:
         import capo_connecthealth.types.subscription_list
 
         out["subscriptions"] = (
-            capo_connecthealth.types.subscription_list.deserialize_json(
+            capo_connecthealth.types.subscription_list._deserialize_json(
                 data["subscriptions"]
             )
         )

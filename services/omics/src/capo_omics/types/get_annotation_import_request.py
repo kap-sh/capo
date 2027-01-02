@@ -14,6 +14,6 @@ class GetAnnotationImportRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAnnotationImportRequest) -> dict:
+def _serialize_json(value: GetAnnotationImportRequest) -> dict:
     out: dict = {}
     return out

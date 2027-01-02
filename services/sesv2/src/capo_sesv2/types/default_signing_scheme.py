@@ -8,11 +8,11 @@ class DefaultSigningScheme(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultSigningScheme) -> dict:
+def _serialize_json(value: DefaultSigningScheme) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> DefaultSigningScheme:
+def _deserialize_json(data: dict) -> DefaultSigningScheme:
     out: DefaultSigningScheme = {}  # type: ignore[typeddict-item]
     return out

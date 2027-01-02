@@ -6,9 +6,9 @@ ContentIdentificationType: TypeAlias = Literal["PII",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentIdentificationType) -> str:
+def _serialize_json(value: ContentIdentificationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ContentIdentificationType:
+def _deserialize_json(data: str) -> ContentIdentificationType:
     return cast(ContentIdentificationType, data)

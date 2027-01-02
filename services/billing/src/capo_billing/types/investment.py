@@ -32,12 +32,12 @@ Investment: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Investment:
+def _deserialize_aws_json_1_0(data: dict) -> Investment:
     if data.get("milestoneBasedInvestment") is not None:
         import capo_billing.types.milestone_based_investment
 
         return {
-            "milestoneBasedInvestment": capo_billing.types.milestone_based_investment.deserialize_aws_json_1_0(
+            "milestoneBasedInvestment": capo_billing.types.milestone_based_investment._deserialize_aws_json_1_0(
                 data["milestoneBasedInvestment"]
             )
         }
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> Investment:
         import capo_billing.types.outcome_based_investment
 
         return {
-            "outcomeBasedInvestment": capo_billing.types.outcome_based_investment.deserialize_aws_json_1_0(
+            "outcomeBasedInvestment": capo_billing.types.outcome_based_investment._deserialize_aws_json_1_0(
                 data["outcomeBasedInvestment"]
             )
         }

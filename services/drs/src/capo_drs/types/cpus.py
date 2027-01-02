@@ -9,12 +9,12 @@ Cpus: TypeAlias = list["capo_drs.types.cpu.CPU"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Cpus:
+def _deserialize_json(data: list) -> Cpus:
     import capo_drs.types.cpu
 
     out: Cpus = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_drs.types.cpu.deserialize_json(item))
+        out.append(capo_drs.types.cpu._deserialize_json(item))
     return out

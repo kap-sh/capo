@@ -16,7 +16,7 @@ class OnDemandThroughput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OnDemandThroughput) -> dict:
+def _serialize_aws_json_1_0(value: OnDemandThroughput) -> dict:
     out: dict = {}
     if "max_read_request_units" in value:
         out["MaxReadRequestUnits"] = value["max_read_request_units"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_0(value: OnDemandThroughput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> OnDemandThroughput:
+def _deserialize_aws_json_1_0(data: dict) -> OnDemandThroughput:
     out: OnDemandThroughput = {}  # type: ignore[typeddict-item]
     if data.get("MaxReadRequestUnits") is not None:
         out["max_read_request_units"] = data["MaxReadRequestUnits"]

@@ -17,6 +17,6 @@ class GetSamplingOperationResultInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSamplingOperationResultInput) -> dict:
+def _serialize_json(value: GetSamplingOperationResultInput) -> dict:
     out: dict = {}
     return out

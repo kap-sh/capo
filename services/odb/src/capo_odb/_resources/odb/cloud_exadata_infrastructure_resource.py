@@ -124,11 +124,11 @@ class CloudExadataInfrastructureResource:
         ) -> dict[str, Any]:
             import capo_odb.types.create_cloud_exadata_infrastructure_input
 
-            return capo_odb.types.create_cloud_exadata_infrastructure_input.redact_sensitive(
+            return capo_odb.types.create_cloud_exadata_infrastructure_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateCloudExadataInfrastructure", redact_input=_redact_input
@@ -207,13 +207,11 @@ class CloudExadataInfrastructureResource:
         ) -> dict[str, Any]:
             import capo_odb.types.get_cloud_exadata_infrastructure_output
 
-            return (
-                capo_odb.types.get_cloud_exadata_infrastructure_output.redact_sensitive(
-                    output
-                )
+            return capo_odb.types.get_cloud_exadata_infrastructure_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetCloudExadataInfrastructure", redact_output=_redact_output
@@ -278,7 +276,7 @@ class CloudExadataInfrastructureResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCloudExadataInfrastructure")
         )
         input_: capo_odb.types.update_cloud_exadata_infrastructure_input.UpdateCloudExadataInfrastructureInput = {
@@ -336,7 +334,7 @@ class CloudExadataInfrastructureResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCloudExadataInfrastructure")
         )
         input_: capo_odb.types.delete_cloud_exadata_infrastructure_input.DeleteCloudExadataInfrastructureInput = {
@@ -391,11 +389,11 @@ class CloudExadataInfrastructureResource:
         ) -> dict[str, Any]:
             import capo_odb.types.list_cloud_exadata_infrastructures_output
 
-            return capo_odb.types.list_cloud_exadata_infrastructures_output.redact_sensitive(
+            return capo_odb.types.list_cloud_exadata_infrastructures_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListCloudExadataInfrastructures", redact_output=_redact_output
@@ -451,7 +449,7 @@ class CloudExadataInfrastructureResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetCloudExadataInfrastructureUnallocatedResources"),
         )
@@ -503,7 +501,7 @@ class CloudExadataInfrastructureResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDbServer")
         )
         input_: capo_odb.types.get_db_server_input.GetDbServerInput = {
@@ -557,7 +555,7 @@ class CloudExadataInfrastructureResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDbServers")
         )
         input_: capo_odb.types.list_db_servers_input.ListDbServersInput = {
@@ -611,7 +609,7 @@ class CloudExadataInfrastructureResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateCloudExadataInfrastructureStorageCapacity"),
         )
@@ -666,7 +664,7 @@ class CloudExadataInfrastructureResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateExascaleCloudExadataInfrastructure"),
         )
@@ -763,11 +761,11 @@ class AsyncCloudExadataInfrastructureResource:
         ) -> dict[str, Any]:
             import capo_odb.types.create_cloud_exadata_infrastructure_input
 
-            return capo_odb.types.create_cloud_exadata_infrastructure_input.redact_sensitive(
+            return capo_odb.types.create_cloud_exadata_infrastructure_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateCloudExadataInfrastructure", redact_input=_redact_input
@@ -847,13 +845,11 @@ class AsyncCloudExadataInfrastructureResource:
         ) -> dict[str, Any]:
             import capo_odb.types.get_cloud_exadata_infrastructure_output
 
-            return (
-                capo_odb.types.get_cloud_exadata_infrastructure_output.redact_sensitive(
-                    output
-                )
+            return capo_odb.types.get_cloud_exadata_infrastructure_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetCloudExadataInfrastructure", redact_output=_redact_output
@@ -919,7 +915,7 @@ class AsyncCloudExadataInfrastructureResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCloudExadataInfrastructure")
         )
         input_: capo_odb.types.update_cloud_exadata_infrastructure_input.UpdateCloudExadataInfrastructureInput = {
@@ -978,7 +974,7 @@ class AsyncCloudExadataInfrastructureResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCloudExadataInfrastructure")
         )
         input_: capo_odb.types.delete_cloud_exadata_infrastructure_input.DeleteCloudExadataInfrastructureInput = {
@@ -1034,11 +1030,11 @@ class AsyncCloudExadataInfrastructureResource:
         ) -> dict[str, Any]:
             import capo_odb.types.list_cloud_exadata_infrastructures_output
 
-            return capo_odb.types.list_cloud_exadata_infrastructures_output.redact_sensitive(
+            return capo_odb.types.list_cloud_exadata_infrastructures_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListCloudExadataInfrastructures", redact_output=_redact_output
@@ -1095,7 +1091,7 @@ class AsyncCloudExadataInfrastructureResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetCloudExadataInfrastructureUnallocatedResources"),
         )
@@ -1150,7 +1146,7 @@ class AsyncCloudExadataInfrastructureResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDbServer")
         )
         input_: capo_odb.types.get_db_server_input.GetDbServerInput = {
@@ -1205,7 +1201,7 @@ class AsyncCloudExadataInfrastructureResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDbServers")
         )
         input_: capo_odb.types.list_db_servers_input.ListDbServersInput = {
@@ -1260,7 +1256,7 @@ class AsyncCloudExadataInfrastructureResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateCloudExadataInfrastructureStorageCapacity"),
         )
@@ -1316,7 +1312,7 @@ class AsyncCloudExadataInfrastructureResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateExascaleCloudExadataInfrastructure"),
         )

@@ -22,13 +22,13 @@ class ListTagSyncTasksInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTagSyncTasksInput) -> dict:
+def _serialize_json(value: ListTagSyncTasksInput) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_resource_groups.types.list_tag_sync_tasks_filter_list
 
         out["Filters"] = (
-            capo_resource_groups.types.list_tag_sync_tasks_filter_list.serialize_json(
+            capo_resource_groups.types.list_tag_sync_tasks_filter_list._serialize_json(
                 value["filters"]
             )
         )

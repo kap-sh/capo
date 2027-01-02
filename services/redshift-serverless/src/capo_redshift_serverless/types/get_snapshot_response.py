@@ -14,13 +14,13 @@ class GetSnapshotResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetSnapshotResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetSnapshotResponse:
     out: GetSnapshotResponse = {}  # type: ignore[typeddict-item]
     if data.get("snapshot") is not None:
         import capo_redshift_serverless.types.snapshot
 
         out["snapshot"] = (
-            capo_redshift_serverless.types.snapshot.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.snapshot._deserialize_aws_json_1_1(
                 data["snapshot"]
             )
         )

@@ -20,13 +20,13 @@ class SchedulePeriod(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SchedulePeriod) -> dict:
+def _serialize_aws_json_1_0(value: SchedulePeriod) -> dict:
     out: dict = {}
     if "start_time" in value:
         import capo_bcm_dashboards.types.generic_time_stamp
 
         out["startTime"] = (
-            capo_bcm_dashboards.types.generic_time_stamp.serialize_aws_json_1_0(
+            capo_bcm_dashboards.types.generic_time_stamp._serialize_aws_json_1_0(
                 value["start_time"]
             )
         )
@@ -34,20 +34,20 @@ def serialize_aws_json_1_0(value: SchedulePeriod) -> dict:
         import capo_bcm_dashboards.types.generic_time_stamp
 
         out["endTime"] = (
-            capo_bcm_dashboards.types.generic_time_stamp.serialize_aws_json_1_0(
+            capo_bcm_dashboards.types.generic_time_stamp._serialize_aws_json_1_0(
                 value["end_time"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SchedulePeriod:
+def _deserialize_aws_json_1_0(data: dict) -> SchedulePeriod:
     out: SchedulePeriod = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:
         import capo_bcm_dashboards.types.generic_time_stamp
 
         out["start_time"] = (
-            capo_bcm_dashboards.types.generic_time_stamp.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.generic_time_stamp._deserialize_aws_json_1_0(
                 data["startTime"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> SchedulePeriod:
         import capo_bcm_dashboards.types.generic_time_stamp
 
         out["end_time"] = (
-            capo_bcm_dashboards.types.generic_time_stamp.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.generic_time_stamp._deserialize_aws_json_1_0(
                 data["endTime"]
             )
         )

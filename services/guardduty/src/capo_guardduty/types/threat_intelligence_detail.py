@@ -19,14 +19,14 @@ class ThreatIntelligenceDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ThreatIntelligenceDetail:
+def _deserialize_json(data: dict) -> ThreatIntelligenceDetail:
     out: ThreatIntelligenceDetail = {}  # type: ignore[typeddict-item]
     if data.get("threatListName") is not None:
         out["threat_list_name"] = data["threatListName"]
     if data.get("threatNames") is not None:
         import capo_guardduty.types.threat_names
 
-        out["threat_names"] = capo_guardduty.types.threat_names.deserialize_json(
+        out["threat_names"] = capo_guardduty.types.threat_names._deserialize_json(
             data["threatNames"]
         )
     if data.get("threatFileSha256") is not None:

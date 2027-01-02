@@ -11,7 +11,7 @@ GroupOrderingIdSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> GroupOrderingIdSummaries:
+def _deserialize_aws_json_1_1(data: list) -> GroupOrderingIdSummaries:
     import capo_kendra.types.group_ordering_id_summary
 
     out: GroupOrderingIdSummaries = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> GroupOrderingIdSummaries:
         if item is None:
             continue
         out.append(
-            capo_kendra.types.group_ordering_id_summary.deserialize_aws_json_1_1(item)
+            capo_kendra.types.group_ordering_id_summary._deserialize_aws_json_1_1(item)
         )
     return out

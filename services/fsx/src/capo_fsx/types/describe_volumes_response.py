@@ -16,12 +16,12 @@ class DescribeVolumesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeVolumesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeVolumesResponse:
     out: DescribeVolumesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Volumes") is not None:
         import capo_fsx.types.volumes
 
-        out["volumes"] = capo_fsx.types.volumes.deserialize_aws_json_1_1(
+        out["volumes"] = capo_fsx.types.volumes._deserialize_aws_json_1_1(
             data["Volumes"]
         )
     if data.get("NextToken") is not None:
@@ -29,10 +29,10 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeVolumesResponse:
     return out
 
 
-def redact_sensitive(value: DescribeVolumesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeVolumesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "volumes" in value:
         import capo_fsx.types.volumes
 
-        out["volumes"] = capo_fsx.types.volumes.redact_sensitive(value["volumes"])
+        out["volumes"] = capo_fsx.types.volumes._redact_sensitive(value["volumes"])
     return out

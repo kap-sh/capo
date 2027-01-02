@@ -33,7 +33,7 @@ class GetCellResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCellResponse:
+def _deserialize_json(data: dict) -> GetCellResponse:
     out: GetCellResponse = {}  # type: ignore[typeddict-item]
     if data.get("cellArn") is not None:
         out["cell_arn"] = data["cellArn"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> GetCellResponse:
         import capo_route53_recovery_readiness.types.__list_of__string
 
         out["cells"] = (
-            capo_route53_recovery_readiness.types.__list_of__string.deserialize_json(
+            capo_route53_recovery_readiness.types.__list_of__string._deserialize_json(
                 data["cells"]
             )
         )
@@ -51,14 +51,14 @@ def deserialize_json(data: dict) -> GetCellResponse:
         import capo_route53_recovery_readiness.types.__list_of__string
 
         out["parent_readiness_scopes"] = (
-            capo_route53_recovery_readiness.types.__list_of__string.deserialize_json(
+            capo_route53_recovery_readiness.types.__list_of__string._deserialize_json(
                 data["parentReadinessScopes"]
             )
         )
     if data.get("tags") is not None:
         import capo_route53_recovery_readiness.types.tags
 
-        out["tags"] = capo_route53_recovery_readiness.types.tags.deserialize_json(
+        out["tags"] = capo_route53_recovery_readiness.types.tags._deserialize_json(
             data["tags"]
         )
     return out

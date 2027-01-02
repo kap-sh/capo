@@ -10,5 +10,5 @@ CanaryRunTestResult: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> CanaryRunTestResult:
+def _deserialize_json(data: str) -> CanaryRunTestResult:
     return cast(CanaryRunTestResult, data)

@@ -44,7 +44,7 @@ class DataIntegrationFlowExecution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataIntegrationFlowExecution:
+def _deserialize_json(data: dict) -> DataIntegrationFlowExecution:
     out: DataIntegrationFlowExecution = {}  # type: ignore[typeddict-item]
     if data.get("instanceId") is not None:
         out["instance_id"] = data["instanceId"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> DataIntegrationFlowExecution:
         import capo_supplychain.types.data_integration_flow_execution_status
 
         out["status"] = (
-            capo_supplychain.types.data_integration_flow_execution_status.deserialize_json(
+            capo_supplychain.types.data_integration_flow_execution_status._deserialize_json(
                 data["status"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> DataIntegrationFlowExecution:
         import capo_supplychain.types.data_integration_flow_execution_source_info
 
         out["source_info"] = (
-            capo_supplychain.types.data_integration_flow_execution_source_info.deserialize_json(
+            capo_supplychain.types.data_integration_flow_execution_source_info._deserialize_json(
                 data["sourceInfo"]
             )
         )
@@ -79,20 +79,20 @@ def deserialize_json(data: dict) -> DataIntegrationFlowExecution:
     if data.get("startTime") is not None:
         import capo_supplychain.types._prelude.timestamp
 
-        out["start_time"] = capo_supplychain.types._prelude.timestamp.deserialize_json(
+        out["start_time"] = capo_supplychain.types._prelude.timestamp._deserialize_json(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_supplychain.types._prelude.timestamp
 
-        out["end_time"] = capo_supplychain.types._prelude.timestamp.deserialize_json(
+        out["end_time"] = capo_supplychain.types._prelude.timestamp._deserialize_json(
             data["endTime"]
         )
     if data.get("outputMetadata") is not None:
         import capo_supplychain.types.data_integration_flow_execution_output_metadata
 
         out["output_metadata"] = (
-            capo_supplychain.types.data_integration_flow_execution_output_metadata.deserialize_json(
+            capo_supplychain.types.data_integration_flow_execution_output_metadata._deserialize_json(
                 data["outputMetadata"]
             )
         )

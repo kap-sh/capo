@@ -6,5 +6,5 @@ AwsServiceFilterList: TypeAlias = list["str"]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AwsServiceFilterList) -> list:
+def _serialize_cbor(value: AwsServiceFilterList) -> list:
     return list(value)

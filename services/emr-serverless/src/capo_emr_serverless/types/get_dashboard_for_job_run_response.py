@@ -14,7 +14,7 @@ class GetDashboardForJobRunResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDashboardForJobRunResponse:
+def _deserialize_json(data: dict) -> GetDashboardForJobRunResponse:
     out: GetDashboardForJobRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("url") is not None:
         out["url"] = data["url"]

@@ -44,7 +44,7 @@ class AlertSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AlertSummary:
+def _deserialize_cbor(data: dict) -> AlertSummary:
     out: AlertSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -62,14 +62,14 @@ def deserialize_cbor(data: dict) -> AlertSummary:
         import capo_cloudwatchomni.types.notification_status
 
         out["notification_status"] = (
-            capo_cloudwatchomni.types.notification_status.deserialize_cbor(
+            capo_cloudwatchomni.types.notification_status._deserialize_cbor(
                 data["notificationStatus"]
             )
         )
     if data.get("state") is not None:
         import capo_cloudwatchomni.types.alert_state_info
 
-        out["state"] = capo_cloudwatchomni.types.alert_state_info.deserialize_cbor(
+        out["state"] = capo_cloudwatchomni.types.alert_state_info._deserialize_cbor(
             data["state"]
         )
     else:
@@ -78,7 +78,7 @@ def deserialize_cbor(data: dict) -> AlertSummary:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["createdAt"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_cbor(data: dict) -> AlertSummary:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["updatedAt"]
             )
         )

@@ -16,7 +16,7 @@ class PlatformScriptKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlatformScriptKey) -> dict:
+def _serialize_json(value: PlatformScriptKey) -> dict:
     out: dict = {}
     if "linux" in value:
         out["linux"] = value["linux"]
@@ -25,7 +25,7 @@ def serialize_json(value: PlatformScriptKey) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PlatformScriptKey:
+def _deserialize_json(data: dict) -> PlatformScriptKey:
     out: PlatformScriptKey = {}  # type: ignore[typeddict-item]
     if data.get("linux") is not None:
         out["linux"] = data["linux"]

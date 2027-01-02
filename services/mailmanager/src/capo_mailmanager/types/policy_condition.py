@@ -52,7 +52,7 @@ PolicyCondition: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PolicyCondition) -> dict:
+def _serialize_aws_json_1_0(value: PolicyCondition) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PolicyCondition: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -61,7 +61,7 @@ def serialize_aws_json_1_0(value: PolicyCondition) -> dict:
         import capo_mailmanager.types.ingress_string_expression
 
         return {
-            "StringExpression": capo_mailmanager.types.ingress_string_expression.serialize_aws_json_1_0(
+            "StringExpression": capo_mailmanager.types.ingress_string_expression._serialize_aws_json_1_0(
                 value["StringExpression"]
             )
         }
@@ -69,7 +69,7 @@ def serialize_aws_json_1_0(value: PolicyCondition) -> dict:
         import capo_mailmanager.types.ingress_ipv4_expression
 
         return {
-            "IpExpression": capo_mailmanager.types.ingress_ipv4_expression.serialize_aws_json_1_0(
+            "IpExpression": capo_mailmanager.types.ingress_ipv4_expression._serialize_aws_json_1_0(
                 value["IpExpression"]
             )
         }
@@ -77,7 +77,7 @@ def serialize_aws_json_1_0(value: PolicyCondition) -> dict:
         import capo_mailmanager.types.ingress_ipv6_expression
 
         return {
-            "Ipv6Expression": capo_mailmanager.types.ingress_ipv6_expression.serialize_aws_json_1_0(
+            "Ipv6Expression": capo_mailmanager.types.ingress_ipv6_expression._serialize_aws_json_1_0(
                 value["Ipv6Expression"]
             )
         }
@@ -85,7 +85,7 @@ def serialize_aws_json_1_0(value: PolicyCondition) -> dict:
         import capo_mailmanager.types.ingress_tls_protocol_expression
 
         return {
-            "TlsExpression": capo_mailmanager.types.ingress_tls_protocol_expression.serialize_aws_json_1_0(
+            "TlsExpression": capo_mailmanager.types.ingress_tls_protocol_expression._serialize_aws_json_1_0(
                 value["TlsExpression"]
             )
         }
@@ -93,7 +93,7 @@ def serialize_aws_json_1_0(value: PolicyCondition) -> dict:
         import capo_mailmanager.types.ingress_boolean_expression
 
         return {
-            "BooleanExpression": capo_mailmanager.types.ingress_boolean_expression.serialize_aws_json_1_0(
+            "BooleanExpression": capo_mailmanager.types.ingress_boolean_expression._serialize_aws_json_1_0(
                 value["BooleanExpression"]
             )
         }
@@ -101,12 +101,12 @@ def serialize_aws_json_1_0(value: PolicyCondition) -> dict:
         raise SerializationError("PolicyCondition: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> PolicyCondition:
+def _deserialize_aws_json_1_0(data: dict) -> PolicyCondition:
     if data.get("StringExpression") is not None:
         import capo_mailmanager.types.ingress_string_expression
 
         return {
-            "StringExpression": capo_mailmanager.types.ingress_string_expression.deserialize_aws_json_1_0(
+            "StringExpression": capo_mailmanager.types.ingress_string_expression._deserialize_aws_json_1_0(
                 data["StringExpression"]
             )
         }
@@ -114,7 +114,7 @@ def deserialize_aws_json_1_0(data: dict) -> PolicyCondition:
         import capo_mailmanager.types.ingress_ipv4_expression
 
         return {
-            "IpExpression": capo_mailmanager.types.ingress_ipv4_expression.deserialize_aws_json_1_0(
+            "IpExpression": capo_mailmanager.types.ingress_ipv4_expression._deserialize_aws_json_1_0(
                 data["IpExpression"]
             )
         }
@@ -122,7 +122,7 @@ def deserialize_aws_json_1_0(data: dict) -> PolicyCondition:
         import capo_mailmanager.types.ingress_ipv6_expression
 
         return {
-            "Ipv6Expression": capo_mailmanager.types.ingress_ipv6_expression.deserialize_aws_json_1_0(
+            "Ipv6Expression": capo_mailmanager.types.ingress_ipv6_expression._deserialize_aws_json_1_0(
                 data["Ipv6Expression"]
             )
         }
@@ -130,7 +130,7 @@ def deserialize_aws_json_1_0(data: dict) -> PolicyCondition:
         import capo_mailmanager.types.ingress_tls_protocol_expression
 
         return {
-            "TlsExpression": capo_mailmanager.types.ingress_tls_protocol_expression.deserialize_aws_json_1_0(
+            "TlsExpression": capo_mailmanager.types.ingress_tls_protocol_expression._deserialize_aws_json_1_0(
                 data["TlsExpression"]
             )
         }
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_0(data: dict) -> PolicyCondition:
         import capo_mailmanager.types.ingress_boolean_expression
 
         return {
-            "BooleanExpression": capo_mailmanager.types.ingress_boolean_expression.deserialize_aws_json_1_0(
+            "BooleanExpression": capo_mailmanager.types.ingress_boolean_expression._deserialize_aws_json_1_0(
                 data["BooleanExpression"]
             )
         }
@@ -152,7 +152,7 @@ def deserialize_aws_json_1_0(data: dict) -> PolicyCondition:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PolicyCondition) -> dict:
+def _serialize_cbor(value: PolicyCondition) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PolicyCondition: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -161,7 +161,7 @@ def serialize_cbor(value: PolicyCondition) -> dict:
         import capo_mailmanager.types.ingress_string_expression
 
         return {
-            "StringExpression": capo_mailmanager.types.ingress_string_expression.serialize_cbor(
+            "StringExpression": capo_mailmanager.types.ingress_string_expression._serialize_cbor(
                 value["StringExpression"]
             )
         }
@@ -169,7 +169,7 @@ def serialize_cbor(value: PolicyCondition) -> dict:
         import capo_mailmanager.types.ingress_ipv4_expression
 
         return {
-            "IpExpression": capo_mailmanager.types.ingress_ipv4_expression.serialize_cbor(
+            "IpExpression": capo_mailmanager.types.ingress_ipv4_expression._serialize_cbor(
                 value["IpExpression"]
             )
         }
@@ -177,7 +177,7 @@ def serialize_cbor(value: PolicyCondition) -> dict:
         import capo_mailmanager.types.ingress_ipv6_expression
 
         return {
-            "Ipv6Expression": capo_mailmanager.types.ingress_ipv6_expression.serialize_cbor(
+            "Ipv6Expression": capo_mailmanager.types.ingress_ipv6_expression._serialize_cbor(
                 value["Ipv6Expression"]
             )
         }
@@ -185,7 +185,7 @@ def serialize_cbor(value: PolicyCondition) -> dict:
         import capo_mailmanager.types.ingress_tls_protocol_expression
 
         return {
-            "TlsExpression": capo_mailmanager.types.ingress_tls_protocol_expression.serialize_cbor(
+            "TlsExpression": capo_mailmanager.types.ingress_tls_protocol_expression._serialize_cbor(
                 value["TlsExpression"]
             )
         }
@@ -193,7 +193,7 @@ def serialize_cbor(value: PolicyCondition) -> dict:
         import capo_mailmanager.types.ingress_boolean_expression
 
         return {
-            "BooleanExpression": capo_mailmanager.types.ingress_boolean_expression.serialize_cbor(
+            "BooleanExpression": capo_mailmanager.types.ingress_boolean_expression._serialize_cbor(
                 value["BooleanExpression"]
             )
         }
@@ -201,12 +201,12 @@ def serialize_cbor(value: PolicyCondition) -> dict:
         raise SerializationError("PolicyCondition: no variant present")
 
 
-def deserialize_cbor(data: dict) -> PolicyCondition:
+def _deserialize_cbor(data: dict) -> PolicyCondition:
     if data.get("StringExpression") is not None:
         import capo_mailmanager.types.ingress_string_expression
 
         return {
-            "StringExpression": capo_mailmanager.types.ingress_string_expression.deserialize_cbor(
+            "StringExpression": capo_mailmanager.types.ingress_string_expression._deserialize_cbor(
                 data["StringExpression"]
             )
         }
@@ -214,7 +214,7 @@ def deserialize_cbor(data: dict) -> PolicyCondition:
         import capo_mailmanager.types.ingress_ipv4_expression
 
         return {
-            "IpExpression": capo_mailmanager.types.ingress_ipv4_expression.deserialize_cbor(
+            "IpExpression": capo_mailmanager.types.ingress_ipv4_expression._deserialize_cbor(
                 data["IpExpression"]
             )
         }
@@ -222,7 +222,7 @@ def deserialize_cbor(data: dict) -> PolicyCondition:
         import capo_mailmanager.types.ingress_ipv6_expression
 
         return {
-            "Ipv6Expression": capo_mailmanager.types.ingress_ipv6_expression.deserialize_cbor(
+            "Ipv6Expression": capo_mailmanager.types.ingress_ipv6_expression._deserialize_cbor(
                 data["Ipv6Expression"]
             )
         }
@@ -230,7 +230,7 @@ def deserialize_cbor(data: dict) -> PolicyCondition:
         import capo_mailmanager.types.ingress_tls_protocol_expression
 
         return {
-            "TlsExpression": capo_mailmanager.types.ingress_tls_protocol_expression.deserialize_cbor(
+            "TlsExpression": capo_mailmanager.types.ingress_tls_protocol_expression._deserialize_cbor(
                 data["TlsExpression"]
             )
         }
@@ -238,7 +238,7 @@ def deserialize_cbor(data: dict) -> PolicyCondition:
         import capo_mailmanager.types.ingress_boolean_expression
 
         return {
-            "BooleanExpression": capo_mailmanager.types.ingress_boolean_expression.deserialize_cbor(
+            "BooleanExpression": capo_mailmanager.types.ingress_boolean_expression._deserialize_cbor(
                 data["BooleanExpression"]
             )
         }

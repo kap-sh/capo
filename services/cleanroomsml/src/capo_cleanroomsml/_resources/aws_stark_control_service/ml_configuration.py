@@ -67,7 +67,7 @@ class MLConfiguration:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutMLConfiguration")
         )
         input_: capo_cleanroomsml.types.put_ml_configuration_request.PutMLConfigurationRequest = {
@@ -116,7 +116,7 @@ class MLConfiguration:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetMLConfiguration")
         )
         input_: capo_cleanroomsml.types.get_ml_configuration_request.GetMLConfigurationRequest = {
@@ -162,7 +162,7 @@ class MLConfiguration:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteMLConfiguration")
         )
         input_: capo_cleanroomsml.types.delete_ml_configuration_request.DeleteMLConfigurationRequest = {
@@ -215,7 +215,7 @@ class AsyncMLConfiguration:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutMLConfiguration")
         )
         input_: capo_cleanroomsml.types.put_ml_configuration_request.PutMLConfigurationRequest = {
@@ -265,7 +265,7 @@ class AsyncMLConfiguration:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetMLConfiguration")
         )
         input_: capo_cleanroomsml.types.get_ml_configuration_request.GetMLConfigurationRequest = {
@@ -312,7 +312,7 @@ class AsyncMLConfiguration:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteMLConfiguration")
         )
         input_: capo_cleanroomsml.types.delete_ml_configuration_request.DeleteMLConfigurationRequest = {

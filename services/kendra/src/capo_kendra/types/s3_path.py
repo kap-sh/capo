@@ -17,14 +17,14 @@ class S3Path(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3Path) -> dict:
+def _serialize_aws_json_1_1(value: S3Path) -> dict:
     out: dict = {}
     out["Bucket"] = value["bucket"]
     out["Key"] = value["key"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3Path:
+def _deserialize_aws_json_1_1(data: dict) -> S3Path:
     out: S3Path = {}  # type: ignore[typeddict-item]
     if data.get("Bucket") is not None:
         out["bucket"] = data["Bucket"]

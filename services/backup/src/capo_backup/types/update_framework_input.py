@@ -27,14 +27,14 @@ class UpdateFrameworkInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFrameworkInput) -> dict:
+def _serialize_json(value: UpdateFrameworkInput) -> dict:
     out: dict = {}
     if "framework_description" in value:
         out["FrameworkDescription"] = value["framework_description"]
     if "framework_controls" in value:
         import capo_backup.types.framework_controls
 
-        out["FrameworkControls"] = capo_backup.types.framework_controls.serialize_json(
+        out["FrameworkControls"] = capo_backup.types.framework_controls._serialize_json(
             value["framework_controls"]
         )
     if "idempotency_token" in value:

@@ -16,13 +16,13 @@ class GetFindingStatisticsV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFindingStatisticsV2Response:
+def _deserialize_json(data: dict) -> GetFindingStatisticsV2Response:
     out: GetFindingStatisticsV2Response = {}  # type: ignore[typeddict-item]
     if data.get("GroupByResults") is not None:
         import capo_securityhub.types.group_by_results
 
         out["group_by_results"] = (
-            capo_securityhub.types.group_by_results.deserialize_json(
+            capo_securityhub.types.group_by_results._deserialize_json(
                 data["GroupByResults"]
             )
         )

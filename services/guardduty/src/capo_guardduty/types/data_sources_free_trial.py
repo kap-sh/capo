@@ -38,39 +38,41 @@ class DataSourcesFreeTrial(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataSourcesFreeTrial:
+def _deserialize_json(data: dict) -> DataSourcesFreeTrial:
     out: DataSourcesFreeTrial = {}  # type: ignore[typeddict-item]
     if data.get("cloudTrail") is not None:
         import capo_guardduty.types.data_source_free_trial
 
         out["cloud_trail"] = (
-            capo_guardduty.types.data_source_free_trial.deserialize_json(
+            capo_guardduty.types.data_source_free_trial._deserialize_json(
                 data["cloudTrail"]
             )
         )
     if data.get("dnsLogs") is not None:
         import capo_guardduty.types.data_source_free_trial
 
-        out["dns_logs"] = capo_guardduty.types.data_source_free_trial.deserialize_json(
+        out["dns_logs"] = capo_guardduty.types.data_source_free_trial._deserialize_json(
             data["dnsLogs"]
         )
     if data.get("flowLogs") is not None:
         import capo_guardduty.types.data_source_free_trial
 
-        out["flow_logs"] = capo_guardduty.types.data_source_free_trial.deserialize_json(
-            data["flowLogs"]
+        out["flow_logs"] = (
+            capo_guardduty.types.data_source_free_trial._deserialize_json(
+                data["flowLogs"]
+            )
         )
     if data.get("s3Logs") is not None:
         import capo_guardduty.types.data_source_free_trial
 
-        out["s3_logs"] = capo_guardduty.types.data_source_free_trial.deserialize_json(
+        out["s3_logs"] = capo_guardduty.types.data_source_free_trial._deserialize_json(
             data["s3Logs"]
         )
     if data.get("kubernetes") is not None:
         import capo_guardduty.types.kubernetes_data_source_free_trial
 
         out["kubernetes"] = (
-            capo_guardduty.types.kubernetes_data_source_free_trial.deserialize_json(
+            capo_guardduty.types.kubernetes_data_source_free_trial._deserialize_json(
                 data["kubernetes"]
             )
         )
@@ -78,7 +80,7 @@ def deserialize_json(data: dict) -> DataSourcesFreeTrial:
         import capo_guardduty.types.malware_protection_data_source_free_trial
 
         out["malware_protection"] = (
-            capo_guardduty.types.malware_protection_data_source_free_trial.deserialize_json(
+            capo_guardduty.types.malware_protection_data_source_free_trial._deserialize_json(
                 data["malwareProtection"]
             )
         )

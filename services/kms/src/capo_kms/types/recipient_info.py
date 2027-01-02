@@ -21,13 +21,13 @@ class RecipientInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecipientInfo) -> dict:
+def _serialize_aws_json_1_1(value: RecipientInfo) -> dict:
     out: dict = {}
     if "key_encryption_algorithm" in value:
         import capo_kms.types.key_encryption_mechanism
 
         out["KeyEncryptionAlgorithm"] = (
-            capo_kms.types.key_encryption_mechanism.serialize_aws_json_1_1(
+            capo_kms.types.key_encryption_mechanism._serialize_aws_json_1_1(
                 value["key_encryption_algorithm"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: RecipientInfo) -> dict:
         import capo_kms.types.attestation_document_type
 
         out["AttestationDocument"] = (
-            capo_kms.types.attestation_document_type.serialize_aws_json_1_1(
+            capo_kms.types.attestation_document_type._serialize_aws_json_1_1(
                 value["attestation_document"]
             )
         )

@@ -32,28 +32,28 @@ class RegistryRecordOAuthCredentialProvider(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegistryRecordOAuthCredentialProvider) -> dict:
+def _serialize_json(value: RegistryRecordOAuthCredentialProvider) -> dict:
     out: dict = {}
     out["providerArn"] = value["provider_arn"]
     if "grant_type" in value:
         import capo_agent_registry_control.types.registry_record_o_auth_grant_type
 
         out["grantType"] = (
-            capo_agent_registry_control.types.registry_record_o_auth_grant_type.serialize_json(
+            capo_agent_registry_control.types.registry_record_o_auth_grant_type._serialize_json(
                 value["grant_type"]
             )
         )
     if "scopes" in value:
         import capo_agent_registry_control.types.scope_list
 
-        out["scopes"] = capo_agent_registry_control.types.scope_list.serialize_json(
+        out["scopes"] = capo_agent_registry_control.types.scope_list._serialize_json(
             value["scopes"]
         )
     if "custom_parameters" in value:
         import capo_agent_registry_control.types.custom_parameter_map
 
         out["customParameters"] = (
-            capo_agent_registry_control.types.custom_parameter_map.serialize_json(
+            capo_agent_registry_control.types.custom_parameter_map._serialize_json(
                 value["custom_parameters"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_json(value: RegistryRecordOAuthCredentialProvider) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RegistryRecordOAuthCredentialProvider:
+def _deserialize_json(data: dict) -> RegistryRecordOAuthCredentialProvider:
     out: RegistryRecordOAuthCredentialProvider = {}  # type: ignore[typeddict-item]
     if data.get("providerArn") is not None:
         out["provider_arn"] = data["providerArn"]
@@ -72,21 +72,21 @@ def deserialize_json(data: dict) -> RegistryRecordOAuthCredentialProvider:
         import capo_agent_registry_control.types.registry_record_o_auth_grant_type
 
         out["grant_type"] = (
-            capo_agent_registry_control.types.registry_record_o_auth_grant_type.deserialize_json(
+            capo_agent_registry_control.types.registry_record_o_auth_grant_type._deserialize_json(
                 data["grantType"]
             )
         )
     if data.get("scopes") is not None:
         import capo_agent_registry_control.types.scope_list
 
-        out["scopes"] = capo_agent_registry_control.types.scope_list.deserialize_json(
+        out["scopes"] = capo_agent_registry_control.types.scope_list._deserialize_json(
             data["scopes"]
         )
     if data.get("customParameters") is not None:
         import capo_agent_registry_control.types.custom_parameter_map
 
         out["custom_parameters"] = (
-            capo_agent_registry_control.types.custom_parameter_map.deserialize_json(
+            capo_agent_registry_control.types.custom_parameter_map._deserialize_json(
                 data["customParameters"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> RegistryRecordOAuthCredentialProvider:
     return out
 
 
-def redact_sensitive(value: RegistryRecordOAuthCredentialProvider) -> dict[str, Any]:
+def _redact_sensitive(value: RegistryRecordOAuthCredentialProvider) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_parameters" in value:
         out["custom_parameters"] = "*** Sensitive Data Redacted ***"

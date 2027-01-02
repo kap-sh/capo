@@ -18,13 +18,13 @@ class ListIngestionJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListIngestionJobsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListIngestionJobsResponse:
     out: ListIngestionJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ingestionJobSummaries") is not None:
         import capo_opensearchserverless.types.ingestion_job_summaries
 
         out["ingestion_job_summaries"] = (
-            capo_opensearchserverless.types.ingestion_job_summaries.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.ingestion_job_summaries._deserialize_aws_json_1_0(
                 data["ingestionJobSummaries"]
             )
         )

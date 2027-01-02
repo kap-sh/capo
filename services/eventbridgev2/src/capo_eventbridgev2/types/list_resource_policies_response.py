@@ -19,13 +19,13 @@ class ListResourcePoliciesResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListResourcePoliciesResponse:
+def _deserialize_cbor(data: dict) -> ListResourcePoliciesResponse:
     out: ListResourcePoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("PolicySummaries") is not None:
         import capo_eventbridgev2.types.resource_policy_summary_list
 
         out["policy_summaries"] = (
-            capo_eventbridgev2.types.resource_policy_summary_list.deserialize_cbor(
+            capo_eventbridgev2.types.resource_policy_summary_list._deserialize_cbor(
                 data["PolicySummaries"]
             )
         )

@@ -20,7 +20,7 @@ class APIKeyConnectionMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: APIKeyConnectionMetadata) -> dict:
+def _serialize_json(value: APIKeyConnectionMetadata) -> dict:
     out: dict = {}
     out["BaseEndpoint"] = value["base_endpoint"]
     out["ApiKey"] = value["api_key"]
@@ -29,7 +29,7 @@ def serialize_json(value: APIKeyConnectionMetadata) -> dict:
     return out
 
 
-def redact_sensitive(value: APIKeyConnectionMetadata) -> dict[str, Any]:
+def _redact_sensitive(value: APIKeyConnectionMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_key" in value:
         out["api_key"] = "*** Sensitive Data Redacted ***"

@@ -38,7 +38,7 @@ CustomFileSystemConfig: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomFileSystemConfig) -> dict:
+def _serialize_aws_json_1_1(value: CustomFileSystemConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CustomFileSystemConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: CustomFileSystemConfig) -> dict:
         import capo_sagemaker.types.efs_file_system_config
 
         return {
-            "EFSFileSystemConfig": capo_sagemaker.types.efs_file_system_config.serialize_aws_json_1_1(
+            "EFSFileSystemConfig": capo_sagemaker.types.efs_file_system_config._serialize_aws_json_1_1(
                 value["EFSFileSystemConfig"]
             )
         }
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: CustomFileSystemConfig) -> dict:
         import capo_sagemaker.types.f_sx_lustre_file_system_config
 
         return {
-            "FSxLustreFileSystemConfig": capo_sagemaker.types.f_sx_lustre_file_system_config.serialize_aws_json_1_1(
+            "FSxLustreFileSystemConfig": capo_sagemaker.types.f_sx_lustre_file_system_config._serialize_aws_json_1_1(
                 value["FSxLustreFileSystemConfig"]
             )
         }
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: CustomFileSystemConfig) -> dict:
         import capo_sagemaker.types.s3_file_system_config
 
         return {
-            "S3FileSystemConfig": capo_sagemaker.types.s3_file_system_config.serialize_aws_json_1_1(
+            "S3FileSystemConfig": capo_sagemaker.types.s3_file_system_config._serialize_aws_json_1_1(
                 value["S3FileSystemConfig"]
             )
         }
@@ -71,12 +71,12 @@ def serialize_aws_json_1_1(value: CustomFileSystemConfig) -> dict:
         raise SerializationError("CustomFileSystemConfig: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> CustomFileSystemConfig:
+def _deserialize_aws_json_1_1(data: dict) -> CustomFileSystemConfig:
     if data.get("EFSFileSystemConfig") is not None:
         import capo_sagemaker.types.efs_file_system_config
 
         return {
-            "EFSFileSystemConfig": capo_sagemaker.types.efs_file_system_config.deserialize_aws_json_1_1(
+            "EFSFileSystemConfig": capo_sagemaker.types.efs_file_system_config._deserialize_aws_json_1_1(
                 data["EFSFileSystemConfig"]
             )
         }
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> CustomFileSystemConfig:
         import capo_sagemaker.types.f_sx_lustre_file_system_config
 
         return {
-            "FSxLustreFileSystemConfig": capo_sagemaker.types.f_sx_lustre_file_system_config.deserialize_aws_json_1_1(
+            "FSxLustreFileSystemConfig": capo_sagemaker.types.f_sx_lustre_file_system_config._deserialize_aws_json_1_1(
                 data["FSxLustreFileSystemConfig"]
             )
         }
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> CustomFileSystemConfig:
         import capo_sagemaker.types.s3_file_system_config
 
         return {
-            "S3FileSystemConfig": capo_sagemaker.types.s3_file_system_config.deserialize_aws_json_1_1(
+            "S3FileSystemConfig": capo_sagemaker.types.s3_file_system_config._deserialize_aws_json_1_1(
                 data["S3FileSystemConfig"]
             )
         }

@@ -43,13 +43,13 @@ class CreateApplicationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateApplicationInput) -> dict:
+def _serialize_json(value: CreateApplicationInput) -> dict:
     out: dict = {}
     out["Description"] = value["description"]
     import capo_gameliftstreams.types.runtime_environment
 
     out["RuntimeEnvironment"] = (
-        capo_gameliftstreams.types.runtime_environment.serialize_json(
+        capo_gameliftstreams.types.runtime_environment._serialize_json(
             value["runtime_environment"]
         )
     )
@@ -59,7 +59,7 @@ def serialize_json(value: CreateApplicationInput) -> dict:
         import capo_gameliftstreams.types.file_paths
 
         out["ApplicationLogPaths"] = (
-            capo_gameliftstreams.types.file_paths.serialize_json(
+            capo_gameliftstreams.types.file_paths._serialize_json(
                 value["application_log_paths"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_json(value: CreateApplicationInput) -> dict:
     if "tags" in value:
         import capo_gameliftstreams.types.tags
 
-        out["Tags"] = capo_gameliftstreams.types.tags.serialize_json(value["tags"])
+        out["Tags"] = capo_gameliftstreams.types.tags._serialize_json(value["tags"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out

@@ -29,17 +29,17 @@ class GuardrailPiiEntityConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailPiiEntityConfig) -> dict:
+def _serialize_json(value: GuardrailPiiEntityConfig) -> dict:
     out: dict = {}
     import capo_bedrock.types.guardrail_pii_entity_type
 
-    out["type"] = capo_bedrock.types.guardrail_pii_entity_type.serialize_json(
+    out["type"] = capo_bedrock.types.guardrail_pii_entity_type._serialize_json(
         value["type"]
     )
     import capo_bedrock.types.guardrail_sensitive_information_action
 
     out["action"] = (
-        capo_bedrock.types.guardrail_sensitive_information_action.serialize_json(
+        capo_bedrock.types.guardrail_sensitive_information_action._serialize_json(
             value["action"]
         )
     )
@@ -47,7 +47,7 @@ def serialize_json(value: GuardrailPiiEntityConfig) -> dict:
         import capo_bedrock.types.guardrail_sensitive_information_action
 
         out["inputAction"] = (
-            capo_bedrock.types.guardrail_sensitive_information_action.serialize_json(
+            capo_bedrock.types.guardrail_sensitive_information_action._serialize_json(
                 value["input_action"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_json(value: GuardrailPiiEntityConfig) -> dict:
         import capo_bedrock.types.guardrail_sensitive_information_action
 
         out["outputAction"] = (
-            capo_bedrock.types.guardrail_sensitive_information_action.serialize_json(
+            capo_bedrock.types.guardrail_sensitive_information_action._serialize_json(
                 value["output_action"]
             )
         )

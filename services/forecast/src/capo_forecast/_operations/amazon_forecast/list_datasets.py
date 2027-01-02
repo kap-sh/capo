@@ -30,7 +30,7 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidNextTokenException":
-            raise capo_forecast.errors.invalid_next_token_exception.InvalidNextTokenException.from_aws_json_1_1(
+            raise capo_forecast.errors.invalid_next_token_exception.InvalidNextTokenException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -41,7 +41,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_forecast.types.list_datasets_response.ListDatasetsResponse:
     out: capo_forecast.types.list_datasets_response.ListDatasetsResponse = (
-        capo_forecast.types.list_datasets_response.deserialize_aws_json_1_1(
+        capo_forecast.types.list_datasets_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -52,7 +52,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_forecast.types.list_datasets_response.ListDatasetsResponse:
     out: capo_forecast.types.list_datasets_response.ListDatasetsResponse = (
-        capo_forecast.types.list_datasets_response.deserialize_aws_json_1_1(
+        capo_forecast.types.list_datasets_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -104,7 +104,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonForecast.ListDatasets"
     body: bytes | None = json.dumps(
-        capo_forecast.types.list_datasets_request.serialize_aws_json_1_1(input_),
+        capo_forecast.types.list_datasets_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

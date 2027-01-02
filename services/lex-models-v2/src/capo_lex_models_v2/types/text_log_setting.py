@@ -23,12 +23,12 @@ class TextLogSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextLogSetting) -> dict:
+def _serialize_json(value: TextLogSetting) -> dict:
     out: dict = {}
     out["enabled"] = value.get("enabled", False)
     import capo_lex_models_v2.types.text_log_destination
 
-    out["destination"] = capo_lex_models_v2.types.text_log_destination.serialize_json(
+    out["destination"] = capo_lex_models_v2.types.text_log_destination._serialize_json(
         value["destination"]
     )
     if "selective_logging_enabled" in value:
@@ -36,7 +36,7 @@ def serialize_json(value: TextLogSetting) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TextLogSetting:
+def _deserialize_json(data: dict) -> TextLogSetting:
     out: TextLogSetting = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> TextLogSetting:
         import capo_lex_models_v2.types.text_log_destination
 
         out["destination"] = (
-            capo_lex_models_v2.types.text_log_destination.deserialize_json(
+            capo_lex_models_v2.types.text_log_destination._deserialize_json(
                 data["destination"]
             )
         )

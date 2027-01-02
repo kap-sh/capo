@@ -14,7 +14,7 @@ class StartRemoteMoveResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartRemoteMoveResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartRemoteMoveResponse:
     out: StartRemoteMoveResponse = {}  # type: ignore[typeddict-item]
     if data.get("MoveId") is not None:
         out["move_id"] = data["MoveId"]

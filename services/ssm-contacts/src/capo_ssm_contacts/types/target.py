@@ -21,13 +21,13 @@ class Target(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Target) -> dict:
+def _serialize_aws_json_1_1(value: Target) -> dict:
     out: dict = {}
     if "channel_target_info" in value:
         import capo_ssm_contacts.types.channel_target_info
 
         out["ChannelTargetInfo"] = (
-            capo_ssm_contacts.types.channel_target_info.serialize_aws_json_1_1(
+            capo_ssm_contacts.types.channel_target_info._serialize_aws_json_1_1(
                 value["channel_target_info"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: Target) -> dict:
         import capo_ssm_contacts.types.contact_target_info
 
         out["ContactTargetInfo"] = (
-            capo_ssm_contacts.types.contact_target_info.serialize_aws_json_1_1(
+            capo_ssm_contacts.types.contact_target_info._serialize_aws_json_1_1(
                 value["contact_target_info"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Target:
+def _deserialize_aws_json_1_1(data: dict) -> Target:
     out: Target = {}  # type: ignore[typeddict-item]
     if data.get("ChannelTargetInfo") is not None:
         import capo_ssm_contacts.types.channel_target_info
 
         out["channel_target_info"] = (
-            capo_ssm_contacts.types.channel_target_info.deserialize_aws_json_1_1(
+            capo_ssm_contacts.types.channel_target_info._deserialize_aws_json_1_1(
                 data["ChannelTargetInfo"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> Target:
         import capo_ssm_contacts.types.contact_target_info
 
         out["contact_target_info"] = (
-            capo_ssm_contacts.types.contact_target_info.deserialize_aws_json_1_1(
+            capo_ssm_contacts.types.contact_target_info._deserialize_aws_json_1_1(
                 data["ContactTargetInfo"]
             )
         )

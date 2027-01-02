@@ -9,5 +9,5 @@ KnowledgeBaseSortByField: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseSortByField) -> str:
+def _serialize_json(value: KnowledgeBaseSortByField) -> str:
     return value

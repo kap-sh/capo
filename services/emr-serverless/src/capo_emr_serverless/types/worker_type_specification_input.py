@@ -16,13 +16,13 @@ class WorkerTypeSpecificationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkerTypeSpecificationInput) -> dict:
+def _serialize_json(value: WorkerTypeSpecificationInput) -> dict:
     out: dict = {}
     if "image_configuration" in value:
         import capo_emr_serverless.types.image_configuration_input
 
         out["imageConfiguration"] = (
-            capo_emr_serverless.types.image_configuration_input.serialize_json(
+            capo_emr_serverless.types.image_configuration_input._serialize_json(
                 value["image_configuration"]
             )
         )

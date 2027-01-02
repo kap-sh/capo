@@ -16,13 +16,13 @@ class BatchDeleteDocumentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDeleteDocumentResponse:
+def _deserialize_json(data: dict) -> BatchDeleteDocumentResponse:
     out: BatchDeleteDocumentResponse = {}  # type: ignore[typeddict-item]
     if data.get("failedDocuments") is not None:
         import capo_qbusiness.types.failed_documents
 
         out["failed_documents"] = (
-            capo_qbusiness.types.failed_documents.deserialize_json(
+            capo_qbusiness.types.failed_documents._deserialize_json(
                 data["failedDocuments"]
             )
         )

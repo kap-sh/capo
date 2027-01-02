@@ -22,13 +22,13 @@ class DescribeSourceNetworksRequestFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeSourceNetworksRequestFilters) -> dict:
+def _serialize_json(value: DescribeSourceNetworksRequestFilters) -> dict:
     out: dict = {}
     if "source_network_i_ds" in value:
         import capo_drs.types.describe_source_networks_request_filters_i_ds
 
         out["sourceNetworkIDs"] = (
-            capo_drs.types.describe_source_networks_request_filters_i_ds.serialize_json(
+            capo_drs.types.describe_source_networks_request_filters_i_ds._serialize_json(
                 value["source_network_i_ds"]
             )
         )

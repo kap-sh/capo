@@ -16,7 +16,7 @@ class BatchItemError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchItemError:
+def _deserialize_json(data: dict) -> BatchItemError:
     out: BatchItemError = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         out["code"] = data["Code"]

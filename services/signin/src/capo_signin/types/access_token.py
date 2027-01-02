@@ -13,7 +13,7 @@ class AccessToken(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccessToken:
+def _deserialize_json(data: dict) -> AccessToken:
     out: AccessToken = {}  # type: ignore[typeddict-item]
     if data.get("accessKeyId") is not None:
         out["access_key_id"] = data["accessKeyId"]

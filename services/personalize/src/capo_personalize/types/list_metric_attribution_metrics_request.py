@@ -20,7 +20,7 @@ class ListMetricAttributionMetricsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListMetricAttributionMetricsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListMetricAttributionMetricsRequest) -> dict:
     out: dict = {}
     if "metric_attribution_arn" in value:
         out["metricAttributionArn"] = value["metric_attribution_arn"]

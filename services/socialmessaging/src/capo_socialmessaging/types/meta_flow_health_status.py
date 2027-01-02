@@ -19,7 +19,7 @@ class MetaFlowHealthStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MetaFlowHealthStatus:
+def _deserialize_json(data: dict) -> MetaFlowHealthStatus:
     out: MetaFlowHealthStatus = {}  # type: ignore[typeddict-item]
     if data.get("canSendMessage") is not None:
         out["can_send_message"] = data["canSendMessage"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> MetaFlowHealthStatus:
         import capo_socialmessaging.types.meta_flow_health_entity_list
 
         out["entities"] = (
-            capo_socialmessaging.types.meta_flow_health_entity_list.deserialize_json(
+            capo_socialmessaging.types.meta_flow_health_entity_list._deserialize_json(
                 data["entities"]
             )
         )

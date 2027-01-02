@@ -39,40 +39,40 @@ class StreamingDistributionConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: StreamingDistributionConfig, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "CallerReference").text = str(value["caller_reference"])
     import capo_cloudfront.types.s3_origin
 
-    capo_cloudfront.types.s3_origin.serialize_xml(value["s3_origin"], el, "S3Origin")
+    capo_cloudfront.types.s3_origin._serialize_xml(value["s3_origin"], el, "S3Origin")
     if "aliases" in value:
         import capo_cloudfront.types.aliases
 
-        capo_cloudfront.types.aliases.serialize_xml(value["aliases"], el, "Aliases")
+        capo_cloudfront.types.aliases._serialize_xml(value["aliases"], el, "Aliases")
     SubElement(el, "Comment").text = str(value["comment"])
     if "logging" in value:
         import capo_cloudfront.types.streaming_logging_config
 
-        capo_cloudfront.types.streaming_logging_config.serialize_xml(
+        capo_cloudfront.types.streaming_logging_config._serialize_xml(
             value["logging"], el, "Logging"
         )
     import capo_cloudfront.types.trusted_signers
 
-    capo_cloudfront.types.trusted_signers.serialize_xml(
+    capo_cloudfront.types.trusted_signers._serialize_xml(
         value["trusted_signers"], el, "TrustedSigners"
     )
     if "price_class" in value:
         import capo_cloudfront.types.price_class
 
-        capo_cloudfront.types.price_class.serialize_xml(
+        capo_cloudfront.types.price_class._serialize_xml(
             value["price_class"], el, "PriceClass"
         )
     SubElement(el, "Enabled").text = "true" if value["enabled"] else "false"
 
 
-def deserialize_xml(el: Element) -> StreamingDistributionConfig:
+def _deserialize_xml(el: Element) -> StreamingDistributionConfig:
     out: StreamingDistributionConfig = {}  # type: ignore[typeddict-item]
     child_caller_reference = el.find("CallerReference")
     if child_caller_reference is not None:
@@ -83,7 +83,7 @@ def deserialize_xml(el: Element) -> StreamingDistributionConfig:
     if child_s3_origin is not None:
         import capo_cloudfront.types.s3_origin
 
-        out["s3_origin"] = capo_cloudfront.types.s3_origin.deserialize_xml(
+        out["s3_origin"] = capo_cloudfront.types.s3_origin._deserialize_xml(
             child_s3_origin
         )
     else:
@@ -92,7 +92,7 @@ def deserialize_xml(el: Element) -> StreamingDistributionConfig:
     if child_aliases is not None:
         import capo_cloudfront.types.aliases
 
-        out["aliases"] = capo_cloudfront.types.aliases.deserialize_xml(child_aliases)
+        out["aliases"] = capo_cloudfront.types.aliases._deserialize_xml(child_aliases)
     child_comment = el.find("Comment")
     if child_comment is not None:
         out["comment"] = str(child_comment.text or "")
@@ -102,14 +102,16 @@ def deserialize_xml(el: Element) -> StreamingDistributionConfig:
     if child_logging is not None:
         import capo_cloudfront.types.streaming_logging_config
 
-        out["logging"] = capo_cloudfront.types.streaming_logging_config.deserialize_xml(
-            child_logging
+        out["logging"] = (
+            capo_cloudfront.types.streaming_logging_config._deserialize_xml(
+                child_logging
+            )
         )
     child_trusted_signers = el.find("TrustedSigners")
     if child_trusted_signers is not None:
         import capo_cloudfront.types.trusted_signers
 
-        out["trusted_signers"] = capo_cloudfront.types.trusted_signers.deserialize_xml(
+        out["trusted_signers"] = capo_cloudfront.types.trusted_signers._deserialize_xml(
             child_trusted_signers
         )
     else:
@@ -120,7 +122,7 @@ def deserialize_xml(el: Element) -> StreamingDistributionConfig:
     if child_price_class is not None:
         import capo_cloudfront.types.price_class
 
-        out["price_class"] = capo_cloudfront.types.price_class.deserialize_xml(
+        out["price_class"] = capo_cloudfront.types.price_class._deserialize_xml(
             child_price_class
         )
     child_enabled = el.find("Enabled")

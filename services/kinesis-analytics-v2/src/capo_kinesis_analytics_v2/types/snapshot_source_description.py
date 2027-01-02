@@ -21,13 +21,13 @@ class SnapshotSourceDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SnapshotSourceDescription:
+def _deserialize_aws_json_1_1(data: dict) -> SnapshotSourceDescription:
     out: SnapshotSourceDescription = {}  # type: ignore[typeddict-item]
     if data.get("S3PrefixLocation") is not None:
         import capo_kinesis_analytics_v2.types.s3_prefix_location
 
         out["s3_prefix_location"] = (
-            capo_kinesis_analytics_v2.types.s3_prefix_location.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.s3_prefix_location._deserialize_aws_json_1_1(
                 data["S3PrefixLocation"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotSourceDescription:
         import capo_kinesis_analytics_v2.types.source_application_description
 
         out["source_application_description"] = (
-            capo_kinesis_analytics_v2.types.source_application_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.source_application_description._deserialize_aws_json_1_1(
                 data["SourceApplicationDescription"]
             )
         )

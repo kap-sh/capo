@@ -18,7 +18,7 @@ class DeadLetterQueueS3(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeadLetterQueueS3) -> dict:
+def _serialize_json(value: DeadLetterQueueS3) -> dict:
     out: dict = {}
     if "bucket_arn" in value:
         out["bucketArn"] = value["bucket_arn"]
@@ -29,7 +29,7 @@ def serialize_json(value: DeadLetterQueueS3) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DeadLetterQueueS3:
+def _deserialize_json(data: dict) -> DeadLetterQueueS3:
     out: DeadLetterQueueS3 = {}  # type: ignore[typeddict-item]
     if data.get("bucketArn") is not None:
         out["bucket_arn"] = data["bucketArn"]

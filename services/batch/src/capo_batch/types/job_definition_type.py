@@ -9,5 +9,5 @@ JobDefinitionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobDefinitionType) -> str:
+def _serialize_json(value: JobDefinitionType) -> str:
     return value

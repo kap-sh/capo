@@ -170,7 +170,7 @@ class AsyncMediaPackageClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncMediaPackageClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -254,11 +254,11 @@ class AsyncMediaPackageClient:
         ) -> dict[str, Any]:
             import capo_mediapackage.types.configure_logs_response
 
-            return capo_mediapackage.types.configure_logs_response.redact_sensitive(
+            return capo_mediapackage.types.configure_logs_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ConfigureLogs", redact_output=_redact_output),
         )
@@ -322,11 +322,11 @@ class AsyncMediaPackageClient:
         ) -> dict[str, Any]:
             import capo_mediapackage.types.create_channel_response
 
-            return capo_mediapackage.types.create_channel_response.redact_sensitive(
+            return capo_mediapackage.types.create_channel_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateChannel", redact_output=_redact_output),
         )
@@ -393,7 +393,7 @@ class AsyncMediaPackageClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateHarvestJob")
         )
         input_: capo_mediapackage.types.create_harvest_job_request.CreateHarvestJobRequest = {}
@@ -484,7 +484,7 @@ class AsyncMediaPackageClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateOriginEndpoint")
         )
         input_: capo_mediapackage.types.create_origin_endpoint_request.CreateOriginEndpointRequest = {}
@@ -561,7 +561,7 @@ class AsyncMediaPackageClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteChannel")
         )
         input_: capo_mediapackage.types.delete_channel_request.DeleteChannelRequest = {
@@ -612,7 +612,7 @@ class AsyncMediaPackageClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOriginEndpoint")
         )
         input_: capo_mediapackage.types.delete_origin_endpoint_request.DeleteOriginEndpointRequest = {
@@ -668,11 +668,11 @@ class AsyncMediaPackageClient:
         ) -> dict[str, Any]:
             import capo_mediapackage.types.describe_channel_response
 
-            return capo_mediapackage.types.describe_channel_response.redact_sensitive(
+            return capo_mediapackage.types.describe_channel_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeChannel", redact_output=_redact_output),
         )
@@ -724,7 +724,7 @@ class AsyncMediaPackageClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeHarvestJob")
         )
         input_: capo_mediapackage.types.describe_harvest_job_request.DescribeHarvestJobRequest = {
@@ -775,7 +775,7 @@ class AsyncMediaPackageClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeOriginEndpoint")
         )
         input_: capo_mediapackage.types.describe_origin_endpoint_request.DescribeOriginEndpointRequest = {
@@ -833,11 +833,11 @@ class AsyncMediaPackageClient:
         ) -> dict[str, Any]:
             import capo_mediapackage.types.list_channels_response
 
-            return capo_mediapackage.types.list_channels_response.redact_sensitive(
+            return capo_mediapackage.types.list_channels_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListChannels", redact_output=_redact_output),
         )
@@ -921,7 +921,7 @@ class AsyncMediaPackageClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListHarvestJobs")
         )
         input_: capo_mediapackage.types.list_harvest_jobs_request.ListHarvestJobsRequest = {}
@@ -1010,7 +1010,7 @@ class AsyncMediaPackageClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOriginEndpoints")
         )
         input_: capo_mediapackage.types.list_origin_endpoints_request.ListOriginEndpointsRequest = {}
@@ -1074,7 +1074,7 @@ class AsyncMediaPackageClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_mediapackage.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1130,11 +1130,11 @@ class AsyncMediaPackageClient:
         ) -> dict[str, Any]:
             import capo_mediapackage.types.rotate_channel_credentials_response
 
-            return capo_mediapackage.types.rotate_channel_credentials_response.redact_sensitive(
+            return capo_mediapackage.types.rotate_channel_credentials_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RotateChannelCredentials", redact_output=_redact_output),
         )
@@ -1193,11 +1193,11 @@ class AsyncMediaPackageClient:
         ) -> dict[str, Any]:
             import capo_mediapackage.types.rotate_ingest_endpoint_credentials_response
 
-            return capo_mediapackage.types.rotate_ingest_endpoint_credentials_response.redact_sensitive(
+            return capo_mediapackage.types.rotate_ingest_endpoint_credentials_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RotateIngestEndpointCredentials", redact_output=_redact_output
@@ -1238,7 +1238,7 @@ class AsyncMediaPackageClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_mediapackage.types.tag_resource_request.TagResourceRequest = {
@@ -1286,7 +1286,7 @@ class AsyncMediaPackageClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_mediapackage.types.untag_resource_request.UntagResourceRequest = {
@@ -1346,11 +1346,11 @@ class AsyncMediaPackageClient:
         ) -> dict[str, Any]:
             import capo_mediapackage.types.update_channel_response
 
-            return capo_mediapackage.types.update_channel_response.redact_sensitive(
+            return capo_mediapackage.types.update_channel_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateChannel", redact_output=_redact_output),
         )
@@ -1433,7 +1433,7 @@ class AsyncMediaPackageClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateOriginEndpoint")
         )
         input_: capo_mediapackage.types.update_origin_endpoint_request.UpdateOriginEndpointRequest = {

@@ -34,20 +34,20 @@ class DescribeClusterSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeClusterSummary:
+def _deserialize_json(data: dict) -> DescribeClusterSummary:
     out: DescribeClusterSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("channelIds") is not None:
         import capo_medialive.types.__list_of__string
 
-        out["channel_ids"] = capo_medialive.types.__list_of__string.deserialize_json(
+        out["channel_ids"] = capo_medialive.types.__list_of__string._deserialize_json(
             data["channelIds"]
         )
     if data.get("clusterType") is not None:
         import capo_medialive.types.cluster_type
 
-        out["cluster_type"] = capo_medialive.types.cluster_type.deserialize_json(
+        out["cluster_type"] = capo_medialive.types.cluster_type._deserialize_json(
             data["clusterType"]
         )
     if data.get("id") is not None:
@@ -60,14 +60,14 @@ def deserialize_json(data: dict) -> DescribeClusterSummary:
         import capo_medialive.types.cluster_network_settings
 
         out["network_settings"] = (
-            capo_medialive.types.cluster_network_settings.deserialize_json(
+            capo_medialive.types.cluster_network_settings._deserialize_json(
                 data["networkSettings"]
             )
         )
     if data.get("state") is not None:
         import capo_medialive.types.cluster_state
 
-        out["state"] = capo_medialive.types.cluster_state.deserialize_json(
+        out["state"] = capo_medialive.types.cluster_state._deserialize_json(
             data["state"]
         )
     return out

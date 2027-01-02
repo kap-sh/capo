@@ -20,13 +20,13 @@ class UpdateEnvironmentMembershipRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateEnvironmentMembershipRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateEnvironmentMembershipRequest) -> dict:
     out: dict = {}
     out["environmentId"] = value["environment_id"]
     out["userArn"] = value["user_arn"]
     import capo_cloud9.types.member_permissions
 
-    out["permissions"] = capo_cloud9.types.member_permissions.serialize_aws_json_1_1(
+    out["permissions"] = capo_cloud9.types.member_permissions._serialize_aws_json_1_1(
         value["permissions"]
     )
     return out

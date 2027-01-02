@@ -204,7 +204,7 @@ class AsyncS3VectorsClient:
         # resources
         self.vector_bucket_resource = AsyncVectorBucketResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncS3VectorsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -275,7 +275,7 @@ class AsyncS3VectorsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_s3vectors.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -330,7 +330,7 @@ class AsyncS3VectorsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_s3vectors.types.tag_resource_input.TagResourceInput = {
@@ -386,7 +386,7 @@ class AsyncS3VectorsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_s3vectors.types.untag_resource_input.UntagResourceInput = {
@@ -446,7 +446,7 @@ class AsyncS3VectorsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVectorBucket")
         )
         input_: capo_s3vectors.types.create_vector_bucket_input.CreateVectorBucketInput = {
@@ -509,7 +509,7 @@ class AsyncS3VectorsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVectorBucket")
         )
         input_: capo_s3vectors.types.delete_vector_bucket_input.DeleteVectorBucketInput = {}
@@ -569,7 +569,7 @@ class AsyncS3VectorsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVectorBucketPolicy")
         )
         input_: capo_s3vectors.types.delete_vector_bucket_policy_input.DeleteVectorBucketPolicyInput = {}
@@ -629,7 +629,7 @@ class AsyncS3VectorsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVectorBucket")
         )
         input_: capo_s3vectors.types.get_vector_bucket_input.GetVectorBucketInput = {}
@@ -689,7 +689,7 @@ class AsyncS3VectorsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVectorBucketLogging")
         )
         input_: capo_s3vectors.types.get_vector_bucket_logging_input.GetVectorBucketLoggingInput = {}
@@ -749,7 +749,7 @@ class AsyncS3VectorsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVectorBucketPolicy")
         )
         input_: capo_s3vectors.types.get_vector_bucket_policy_input.GetVectorBucketPolicyInput = {}
@@ -812,7 +812,7 @@ class AsyncS3VectorsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVectorBuckets")
         )
         input_: capo_s3vectors.types.list_vector_buckets_input.ListVectorBucketsInput = {}
@@ -908,7 +908,7 @@ class AsyncS3VectorsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutVectorBucketDefaultIndexMode")
         )
         input_: capo_s3vectors.types.put_vector_bucket_default_index_mode_input.PutVectorBucketDefaultIndexModeInput = {
@@ -973,7 +973,7 @@ class AsyncS3VectorsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutVectorBucketLogging")
         )
         input_: capo_s3vectors.types.put_vector_bucket_logging_input.PutVectorBucketLoggingInput = {
@@ -1037,7 +1037,7 @@ class AsyncS3VectorsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutVectorBucketPolicy")
         )
         input_: capo_s3vectors.types.put_vector_bucket_policy_input.PutVectorBucketPolicyInput = {
@@ -1119,7 +1119,7 @@ class AsyncS3VectorsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIndex")
         )
         input_: capo_s3vectors.types.create_index_input.CreateIndexInput = {
@@ -1190,7 +1190,7 @@ class AsyncS3VectorsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIndex")
         )
         input_: capo_s3vectors.types.delete_index_input.DeleteIndexInput = {}
@@ -1252,7 +1252,7 @@ class AsyncS3VectorsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIndex")
         )
         input_: capo_s3vectors.types.get_index_input.GetIndexInput = {}
@@ -1326,7 +1326,7 @@ class AsyncS3VectorsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIndexes")
         )
         input_: capo_s3vectors.types.list_indexes_input.ListIndexesInput = {}
@@ -1432,7 +1432,7 @@ class AsyncS3VectorsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIndexMode")
         )
         input_: capo_s3vectors.types.update_index_mode_input.UpdateIndexModeInput = {
@@ -1505,7 +1505,7 @@ class AsyncS3VectorsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMetadataConfiguration")
         )
         input_: capo_s3vectors.types.update_metadata_configuration_input.UpdateMetadataConfigurationInput = {}
@@ -1577,7 +1577,7 @@ class AsyncS3VectorsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVectors")
         )
         input_: capo_s3vectors.types.delete_vectors_input.DeleteVectorsInput = {
@@ -1651,7 +1651,7 @@ class AsyncS3VectorsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVectors")
         )
         input_: capo_s3vectors.types.get_vectors_input.GetVectorsInput = {"keys": keys}
@@ -1737,7 +1737,7 @@ class AsyncS3VectorsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVectors")
         )
         input_: capo_s3vectors.types.list_vectors_input.ListVectorsInput = {}
@@ -1864,7 +1864,7 @@ class AsyncS3VectorsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutVectors")
         )
         input_: capo_s3vectors.types.put_vectors_input.PutVectorsInput = {
@@ -1959,9 +1959,9 @@ class AsyncS3VectorsClient:
         ) -> dict[str, Any]:
             import capo_s3vectors.types.query_vectors_input
 
-            return capo_s3vectors.types.query_vectors_input.redact_sensitive(input_)
+            return capo_s3vectors.types.query_vectors_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("QueryVectors", redact_input=_redact_input),
         )

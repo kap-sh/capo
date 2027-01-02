@@ -11,5 +11,5 @@ AssociateSourceServersRequestSourceServerIDs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateSourceServersRequestSourceServerIDs) -> list:
+def _serialize_json(value: AssociateSourceServersRequestSourceServerIDs) -> list:
     return list(value)

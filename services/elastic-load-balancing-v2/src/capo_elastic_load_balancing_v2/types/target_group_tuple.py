@@ -23,7 +23,7 @@ class TargetGroupTuple(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: TargetGroupTuple, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -33,7 +33,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}Weight", str(value["weight"])))
 
 
-def deserialize_query(el: Element) -> TargetGroupTuple:
+def _deserialize_query(el: Element) -> TargetGroupTuple:
     out: TargetGroupTuple = {}  # type: ignore[typeddict-item]
     child_target_group_arn = el.find("TargetGroupArn")
     if child_target_group_arn is not None:

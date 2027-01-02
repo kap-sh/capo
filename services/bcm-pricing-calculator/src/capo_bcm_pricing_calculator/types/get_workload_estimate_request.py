@@ -14,7 +14,7 @@ class GetWorkloadEstimateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetWorkloadEstimateRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetWorkloadEstimateRequest) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     return out

@@ -43,7 +43,7 @@ class VolumeFailoverInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VolumeFailoverInfo:
+def _deserialize_ec2_query(el: Element) -> VolumeFailoverInfo:
     out: VolumeFailoverInfo = {}  # type: ignore[typeddict-item]
     child_volume_id = el.find("volumeId")
     if child_volume_id is not None:
@@ -65,7 +65,7 @@ def deserialize_ec2_query(el: Element) -> VolumeFailoverInfo:
         import capo_ec2.types.failover_availability_zone_list
 
         out["source_standby_availability_zones"] = (
-            capo_ec2.types.failover_availability_zone_list.deserialize_ec2_query(
+            capo_ec2.types.failover_availability_zone_list._deserialize_ec2_query(
                 child_source_standby_availability_zones
             )
         )
@@ -86,7 +86,7 @@ def deserialize_ec2_query(el: Element) -> VolumeFailoverInfo:
         import capo_ec2.types.failover_availability_zone_list
 
         out["target_standby_availability_zones"] = (
-            capo_ec2.types.failover_availability_zone_list.deserialize_ec2_query(
+            capo_ec2.types.failover_availability_zone_list._deserialize_ec2_query(
                 child_target_standby_availability_zones
             )
         )

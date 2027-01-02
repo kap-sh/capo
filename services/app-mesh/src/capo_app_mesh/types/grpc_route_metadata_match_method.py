@@ -43,7 +43,7 @@ GrpcRouteMetadataMatchMethod: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GrpcRouteMetadataMatchMethod) -> dict:
+def _serialize_json(value: GrpcRouteMetadataMatchMethod) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"GrpcRouteMetadataMatchMethod: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -55,7 +55,9 @@ def serialize_json(value: GrpcRouteMetadataMatchMethod) -> dict:
     elif "range" in value:
         import capo_app_mesh.types.match_range
 
-        return {"range": capo_app_mesh.types.match_range.serialize_json(value["range"])}
+        return {
+            "range": capo_app_mesh.types.match_range._serialize_json(value["range"])
+        }
     elif "prefix" in value:
         return {"prefix": value["prefix"]}
     elif "suffix" in value:
@@ -64,7 +66,7 @@ def serialize_json(value: GrpcRouteMetadataMatchMethod) -> dict:
         raise SerializationError("GrpcRouteMetadataMatchMethod: no variant present")
 
 
-def deserialize_json(data: dict) -> GrpcRouteMetadataMatchMethod:
+def _deserialize_json(data: dict) -> GrpcRouteMetadataMatchMethod:
     if data.get("exact") is not None:
         return {"exact": data["exact"]}
     elif data.get("regex") is not None:
@@ -73,7 +75,7 @@ def deserialize_json(data: dict) -> GrpcRouteMetadataMatchMethod:
         import capo_app_mesh.types.match_range
 
         return {
-            "range": capo_app_mesh.types.match_range.deserialize_json(data["range"])
+            "range": capo_app_mesh.types.match_range._deserialize_json(data["range"])
         }
     elif data.get("prefix") is not None:
         return {"prefix": data["prefix"]}

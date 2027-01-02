@@ -11,7 +11,7 @@ MemorySummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MemorySummaryList:
+def _deserialize_json(data: list) -> MemorySummaryList:
     import capo_bedrock_agentcore_control.types.memory_summary
 
     out: MemorySummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> MemorySummaryList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.memory_summary.deserialize_json(item)
+            capo_bedrock_agentcore_control.types.memory_summary._deserialize_json(item)
         )
     return out

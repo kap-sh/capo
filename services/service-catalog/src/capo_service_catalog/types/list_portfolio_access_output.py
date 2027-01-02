@@ -17,13 +17,13 @@ class ListPortfolioAccessOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListPortfolioAccessOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListPortfolioAccessOutput:
     out: ListPortfolioAccessOutput = {}  # type: ignore[typeddict-item]
     if data.get("AccountIds") is not None:
         import capo_service_catalog.types.account_ids
 
         out["account_ids"] = (
-            capo_service_catalog.types.account_ids.deserialize_aws_json_1_1(
+            capo_service_catalog.types.account_ids._deserialize_aws_json_1_1(
                 data["AccountIds"]
             )
         )
@@ -33,12 +33,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListPortfolioAccessOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListPortfolioAccessOutput:
+def _deserialize_cbor(data: dict) -> ListPortfolioAccessOutput:
     out: ListPortfolioAccessOutput = {}  # type: ignore[typeddict-item]
     if data.get("AccountIds") is not None:
         import capo_service_catalog.types.account_ids
 
-        out["account_ids"] = capo_service_catalog.types.account_ids.deserialize_cbor(
+        out["account_ids"] = capo_service_catalog.types.account_ids._deserialize_cbor(
             data["AccountIds"]
         )
     if data.get("NextPageToken") is not None:

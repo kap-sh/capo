@@ -16,7 +16,7 @@ class GetAssociationForServiceQuotaTemplateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> GetAssociationForServiceQuotaTemplateResponse:
     out: GetAssociationForServiceQuotaTemplateResponse = {}  # type: ignore[typeddict-item]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(
         import capo_service_quotas.types.service_quota_template_association_status
 
         out["service_quota_template_association_status"] = (
-            capo_service_quotas.types.service_quota_template_association_status.deserialize_aws_json_1_1(
+            capo_service_quotas.types.service_quota_template_association_status._deserialize_aws_json_1_1(
                 data["ServiceQuotaTemplateAssociationStatus"]
             )
         )

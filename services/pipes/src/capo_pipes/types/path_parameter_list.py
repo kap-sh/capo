@@ -9,13 +9,13 @@ PathParameterList: TypeAlias = list["capo_pipes.types.path_parameter.PathParamet
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PathParameterList) -> list:
+def _serialize_json(value: PathParameterList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> PathParameterList:
+def _deserialize_json(data: list) -> PathParameterList:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: PathParameterList) -> list[Any]:
+def _redact_sensitive(value: PathParameterList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

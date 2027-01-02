@@ -22,18 +22,18 @@ class DataTableDeleteValueIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataTableDeleteValueIdentifier) -> dict:
+def _serialize_json(value: DataTableDeleteValueIdentifier) -> dict:
     out: dict = {}
     if "primary_values" in value:
         import capo_connect.types.primary_values_set
 
-        out["PrimaryValues"] = capo_connect.types.primary_values_set.serialize_json(
+        out["PrimaryValues"] = capo_connect.types.primary_values_set._serialize_json(
             value["primary_values"]
         )
     out["AttributeName"] = value["attribute_name"]
     import capo_connect.types.data_table_lock_version
 
-    out["LockVersion"] = capo_connect.types.data_table_lock_version.serialize_json(
+    out["LockVersion"] = capo_connect.types.data_table_lock_version._serialize_json(
         value["lock_version"]
     )
     return out

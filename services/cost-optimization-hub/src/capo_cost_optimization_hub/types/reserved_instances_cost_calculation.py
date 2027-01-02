@@ -16,13 +16,13 @@ class ReservedInstancesCostCalculation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ReservedInstancesCostCalculation:
+def _deserialize_aws_json_1_0(data: dict) -> ReservedInstancesCostCalculation:
     out: ReservedInstancesCostCalculation = {}  # type: ignore[typeddict-item]
     if data.get("pricing") is not None:
         import capo_cost_optimization_hub.types.reserved_instances_pricing
 
         out["pricing"] = (
-            capo_cost_optimization_hub.types.reserved_instances_pricing.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.reserved_instances_pricing._deserialize_aws_json_1_0(
                 data["pricing"]
             )
         )

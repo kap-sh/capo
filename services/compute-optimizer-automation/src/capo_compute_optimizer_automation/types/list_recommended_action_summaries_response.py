@@ -21,13 +21,13 @@ class ListRecommendedActionSummariesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListRecommendedActionSummariesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListRecommendedActionSummariesResponse:
     out: ListRecommendedActionSummariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("recommendedActionSummaries") is not None:
         import capo_compute_optimizer_automation.types.recommended_action_summaries
 
         out["recommended_action_summaries"] = (
-            capo_compute_optimizer_automation.types.recommended_action_summaries.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.recommended_action_summaries._deserialize_aws_json_1_0(
                 data["recommendedActionSummaries"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListRecommendedActionSummariesRespon
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListRecommendedActionSummariesResponse:
+def _deserialize_cbor(data: dict) -> ListRecommendedActionSummariesResponse:
     out: ListRecommendedActionSummariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("recommendedActionSummaries") is not None:
         import capo_compute_optimizer_automation.types.recommended_action_summaries
 
         out["recommended_action_summaries"] = (
-            capo_compute_optimizer_automation.types.recommended_action_summaries.deserialize_cbor(
+            capo_compute_optimizer_automation.types.recommended_action_summaries._deserialize_cbor(
                 data["recommendedActionSummaries"]
             )
         )

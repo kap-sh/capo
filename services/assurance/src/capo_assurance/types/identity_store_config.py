@@ -19,7 +19,7 @@ class IdentityStoreConfig(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IdentityStoreConfig) -> dict:
+def _serialize_cbor(value: IdentityStoreConfig) -> dict:
     out: dict = {}
     out["instanceArn"] = value["instance_arn"]
     out["identityCenterRole"] = value["identity_center_role"]

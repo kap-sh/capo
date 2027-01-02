@@ -16,13 +16,13 @@ class ModifyRecommendationDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ModifyRecommendationDetail:
+def _deserialize_aws_json_1_1(data: dict) -> ModifyRecommendationDetail:
     out: ModifyRecommendationDetail = {}  # type: ignore[typeddict-item]
     if data.get("TargetInstances") is not None:
         import capo_cost_explorer.types.target_instances_list
 
         out["target_instances"] = (
-            capo_cost_explorer.types.target_instances_list.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.target_instances_list._deserialize_aws_json_1_1(
                 data["TargetInstances"]
             )
         )

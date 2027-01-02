@@ -19,13 +19,13 @@ class ListManagedJobTemplatesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListManagedJobTemplatesResponse:
+def _deserialize_json(data: dict) -> ListManagedJobTemplatesResponse:
     out: ListManagedJobTemplatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("managedJobTemplates") is not None:
         import capo_iot.types.managed_job_templates_summary_list
 
         out["managed_job_templates"] = (
-            capo_iot.types.managed_job_templates_summary_list.deserialize_json(
+            capo_iot.types.managed_job_templates_summary_list._deserialize_json(
                 data["managedJobTemplates"]
             )
         )

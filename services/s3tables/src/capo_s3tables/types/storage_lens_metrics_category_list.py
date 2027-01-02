@@ -11,18 +11,18 @@ StorageLensMetricsCategoryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StorageLensMetricsCategoryList) -> list:
+def _serialize_json(value: StorageLensMetricsCategoryList) -> list:
     import capo_s3tables.types.storage_lens_metrics_category_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_s3tables.types.storage_lens_metrics_category_type.serialize_json(item)
+            capo_s3tables.types.storage_lens_metrics_category_type._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> StorageLensMetricsCategoryList:
+def _deserialize_json(data: list) -> StorageLensMetricsCategoryList:
     import capo_s3tables.types.storage_lens_metrics_category_type
 
     out: StorageLensMetricsCategoryList = []
@@ -30,7 +30,7 @@ def deserialize_json(data: list) -> StorageLensMetricsCategoryList:
         if item is None:
             continue
         out.append(
-            capo_s3tables.types.storage_lens_metrics_category_type.deserialize_json(
+            capo_s3tables.types.storage_lens_metrics_category_type._deserialize_json(
                 item
             )
         )

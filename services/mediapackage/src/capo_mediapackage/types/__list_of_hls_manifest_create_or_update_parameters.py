@@ -11,13 +11,13 @@ __listOfHlsManifestCreateOrUpdateParameters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfHlsManifestCreateOrUpdateParameters) -> list:
+def _serialize_json(value: __listOfHlsManifestCreateOrUpdateParameters) -> list:
     import capo_mediapackage.types.hls_manifest_create_or_update_parameters
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediapackage.types.hls_manifest_create_or_update_parameters.serialize_json(
+            capo_mediapackage.types.hls_manifest_create_or_update_parameters._serialize_json(
                 item
             )
         )

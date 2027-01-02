@@ -17,32 +17,32 @@ class WafConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WafConfig) -> dict:
+def _serialize_json(value: WafConfig) -> dict:
     out: dict = {}
     import capo_network_security_manager.types.existing_customer_web_acl_resolution
 
     out["existingCustomerWebACLResolution"] = (
-        capo_network_security_manager.types.existing_customer_web_acl_resolution.serialize_json(
+        capo_network_security_manager.types.existing_customer_web_acl_resolution._serialize_json(
             value["existing_customer_web_acl_resolution"]
         )
     )
     import capo_network_security_manager.types.waf_conflict_resolution_options
 
     out["conflictResolution"] = (
-        capo_network_security_manager.types.waf_conflict_resolution_options.serialize_json(
+        capo_network_security_manager.types.waf_conflict_resolution_options._serialize_json(
             value["conflict_resolution"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> WafConfig:
+def _deserialize_json(data: dict) -> WafConfig:
     out: WafConfig = {}  # type: ignore[typeddict-item]
     if data.get("existingCustomerWebACLResolution") is not None:
         import capo_network_security_manager.types.existing_customer_web_acl_resolution
 
         out["existing_customer_web_acl_resolution"] = (
-            capo_network_security_manager.types.existing_customer_web_acl_resolution.deserialize_json(
+            capo_network_security_manager.types.existing_customer_web_acl_resolution._deserialize_json(
                 data["existingCustomerWebACLResolution"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> WafConfig:
         import capo_network_security_manager.types.waf_conflict_resolution_options
 
         out["conflict_resolution"] = (
-            capo_network_security_manager.types.waf_conflict_resolution_options.deserialize_json(
+            capo_network_security_manager.types.waf_conflict_resolution_options._deserialize_json(
                 data["conflictResolution"]
             )
         )

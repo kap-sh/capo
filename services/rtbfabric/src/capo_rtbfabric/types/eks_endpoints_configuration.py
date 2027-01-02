@@ -30,7 +30,7 @@ class EksEndpointsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksEndpointsConfiguration) -> dict:
+def _serialize_json(value: EksEndpointsConfiguration) -> dict:
     out: dict = {}
     out["endpointsResourceName"] = value["endpoints_resource_name"]
     out["endpointsResourceNamespace"] = value["endpoints_resource_namespace"]
@@ -43,7 +43,7 @@ def serialize_json(value: EksEndpointsConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EksEndpointsConfiguration:
+def _deserialize_json(data: dict) -> EksEndpointsConfiguration:
     out: EksEndpointsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("endpointsResourceName") is not None:
         out["endpoints_resource_name"] = data["endpointsResourceName"]
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> EksEndpointsConfiguration:
     return out
 
 
-def redact_sensitive(value: EksEndpointsConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: EksEndpointsConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "cluster_api_server_ca_certificate_chain" in value:
         out["cluster_api_server_ca_certificate_chain"] = (

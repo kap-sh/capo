@@ -16,7 +16,7 @@ class FastLaunchSnapshotConfigurationResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> FastLaunchSnapshotConfigurationResponse:
+def _deserialize_ec2_query(el: Element) -> FastLaunchSnapshotConfigurationResponse:
     out: FastLaunchSnapshotConfigurationResponse = {}  # type: ignore[typeddict-item]
     child_target_resource_count = el.find("targetResourceCount")
     if child_target_resource_count is not None:

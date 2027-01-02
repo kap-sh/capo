@@ -20,11 +20,11 @@ class AssociateUserProficienciesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateUserProficienciesRequest) -> dict:
+def _serialize_json(value: AssociateUserProficienciesRequest) -> dict:
     out: dict = {}
     import capo_connect.types.user_proficiency_list
 
-    out["UserProficiencies"] = capo_connect.types.user_proficiency_list.serialize_json(
+    out["UserProficiencies"] = capo_connect.types.user_proficiency_list._serialize_json(
         value["user_proficiencies"]
     )
     return out

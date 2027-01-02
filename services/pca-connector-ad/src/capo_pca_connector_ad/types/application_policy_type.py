@@ -74,9 +74,9 @@ ApplicationPolicyType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationPolicyType) -> str:
+def _serialize_json(value: ApplicationPolicyType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ApplicationPolicyType:
+def _deserialize_json(data: str) -> ApplicationPolicyType:
     return cast(ApplicationPolicyType, data)

@@ -21,33 +21,33 @@ class AutoExportRevisionToS3RequestDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoExportRevisionToS3RequestDetails) -> dict:
+def _serialize_json(value: AutoExportRevisionToS3RequestDetails) -> dict:
     out: dict = {}
     if "encryption" in value:
         import capo_dataexchange.types.export_server_side_encryption
 
         out["Encryption"] = (
-            capo_dataexchange.types.export_server_side_encryption.serialize_json(
+            capo_dataexchange.types.export_server_side_encryption._serialize_json(
                 value["encryption"]
             )
         )
     import capo_dataexchange.types.auto_export_revision_destination_entry
 
     out["RevisionDestination"] = (
-        capo_dataexchange.types.auto_export_revision_destination_entry.serialize_json(
+        capo_dataexchange.types.auto_export_revision_destination_entry._serialize_json(
             value["revision_destination"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AutoExportRevisionToS3RequestDetails:
+def _deserialize_json(data: dict) -> AutoExportRevisionToS3RequestDetails:
     out: AutoExportRevisionToS3RequestDetails = {}  # type: ignore[typeddict-item]
     if data.get("Encryption") is not None:
         import capo_dataexchange.types.export_server_side_encryption
 
         out["encryption"] = (
-            capo_dataexchange.types.export_server_side_encryption.deserialize_json(
+            capo_dataexchange.types.export_server_side_encryption._deserialize_json(
                 data["Encryption"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> AutoExportRevisionToS3RequestDetails:
         import capo_dataexchange.types.auto_export_revision_destination_entry
 
         out["revision_destination"] = (
-            capo_dataexchange.types.auto_export_revision_destination_entry.deserialize_json(
+            capo_dataexchange.types.auto_export_revision_destination_entry._deserialize_json(
                 data["RevisionDestination"]
             )
         )

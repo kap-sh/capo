@@ -17,7 +17,7 @@ class AssociateHealthCheckRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateHealthCheckRequest) -> dict:
+def _serialize_aws_json_1_1(value: AssociateHealthCheckRequest) -> dict:
     out: dict = {}
     out["ProtectionId"] = value["protection_id"]
     out["HealthCheckArn"] = value["health_check_arn"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: AssociateHealthCheckRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssociateHealthCheckRequest) -> dict:
+def _serialize_cbor(value: AssociateHealthCheckRequest) -> dict:
     out: dict = {}
     out["ProtectionId"] = value["protection_id"]
     out["HealthCheckArn"] = value["health_check_arn"]

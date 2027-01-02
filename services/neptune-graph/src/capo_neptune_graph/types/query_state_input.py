@@ -11,5 +11,5 @@ QueryStateInput: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryStateInput) -> str:
+def _serialize_json(value: QueryStateInput) -> str:
     return value

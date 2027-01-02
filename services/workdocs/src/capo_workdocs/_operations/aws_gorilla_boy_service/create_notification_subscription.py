@@ -36,19 +36,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidArgumentException":
-            raise capo_workdocs.errors.invalid_argument_exception.InvalidArgumentException.from_json(
+            raise capo_workdocs.errors.invalid_argument_exception.InvalidArgumentException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_workdocs.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_workdocs.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case "TooManySubscriptionsException":
-            raise capo_workdocs.errors.too_many_subscriptions_exception.TooManySubscriptionsException.from_json(
+            raise capo_workdocs.errors.too_many_subscriptions_exception.TooManySubscriptionsException._from_json(
                 data, message, response=response
             )
         case "UnauthorizedResourceAccessException":
-            raise capo_workdocs.errors.unauthorized_resource_access_exception.UnauthorizedResourceAccessException.from_json(
+            raise capo_workdocs.errors.unauthorized_resource_access_exception.UnauthorizedResourceAccessException._from_json(
                 data, message, response=response
             )
         case _:
@@ -58,7 +58,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_workdocs.types.create_notification_subscription_response.CreateNotificationSubscriptionResponse:
-    out: capo_workdocs.types.create_notification_subscription_response.CreateNotificationSubscriptionResponse = capo_workdocs.types.create_notification_subscription_response.deserialize_json(
+    out: capo_workdocs.types.create_notification_subscription_response.CreateNotificationSubscriptionResponse = capo_workdocs.types.create_notification_subscription_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -67,7 +67,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_workdocs.types.create_notification_subscription_response.CreateNotificationSubscriptionResponse:
-    out: capo_workdocs.types.create_notification_subscription_response.CreateNotificationSubscriptionResponse = capo_workdocs.types.create_notification_subscription_response.deserialize_json(
+    out: capo_workdocs.types.create_notification_subscription_response.CreateNotificationSubscriptionResponse = capo_workdocs.types.create_notification_subscription_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -121,7 +121,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_workdocs.types.create_notification_subscription_request.serialize_json(
+        capo_workdocs.types.create_notification_subscription_request._serialize_json(
             input_
         ),
         allow_nan=False,

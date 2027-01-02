@@ -14,7 +14,7 @@ class StartOrganizationServiceAccessUpdateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartOrganizationServiceAccessUpdateRequest) -> dict:
+def _serialize_json(value: StartOrganizationServiceAccessUpdateRequest) -> dict:
     out: dict = {}
     out["Action"] = value["action"]
     return out

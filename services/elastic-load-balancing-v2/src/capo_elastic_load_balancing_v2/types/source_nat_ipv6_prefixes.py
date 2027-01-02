@@ -13,14 +13,14 @@ SourceNatIpv6Prefixes: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SourceNatIpv6Prefixes:
+def _deserialize_query(el: Element) -> SourceNatIpv6Prefixes:
     out: SourceNatIpv6Prefixes = []
     for child in el.findall("member"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> SourceNatIpv6Prefixes:
+def _deserialize_query_flat(parent: Element, tag: str) -> SourceNatIpv6Prefixes:
     out: SourceNatIpv6Prefixes = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

@@ -14,7 +14,7 @@ class InputWhitelistRuleCidr(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputWhitelistRuleCidr) -> dict:
+def _serialize_json(value: InputWhitelistRuleCidr) -> dict:
     out: dict = {}
     if "cidr" in value:
         out["cidr"] = value["cidr"]

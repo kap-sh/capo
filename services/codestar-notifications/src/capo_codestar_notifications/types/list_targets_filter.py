@@ -17,12 +17,12 @@ class ListTargetsFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTargetsFilter) -> dict:
+def _serialize_json(value: ListTargetsFilter) -> dict:
     out: dict = {}
     import capo_codestar_notifications.types.list_targets_filter_name
 
     out["Name"] = (
-        capo_codestar_notifications.types.list_targets_filter_name.serialize_json(
+        capo_codestar_notifications.types.list_targets_filter_name._serialize_json(
             value["name"]
         )
     )

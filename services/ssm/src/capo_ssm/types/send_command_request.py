@@ -73,18 +73,20 @@ class SendCommandRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SendCommandRequest) -> dict:
+def _serialize_aws_json_1_1(value: SendCommandRequest) -> dict:
     out: dict = {}
     if "instance_ids" in value:
         import capo_ssm.types.instance_id_list
 
-        out["InstanceIds"] = capo_ssm.types.instance_id_list.serialize_aws_json_1_1(
+        out["InstanceIds"] = capo_ssm.types.instance_id_list._serialize_aws_json_1_1(
             value["instance_ids"]
         )
     if "targets" in value:
         import capo_ssm.types.targets
 
-        out["Targets"] = capo_ssm.types.targets.serialize_aws_json_1_1(value["targets"])
+        out["Targets"] = capo_ssm.types.targets._serialize_aws_json_1_1(
+            value["targets"]
+        )
     out["DocumentName"] = value["document_name"]
     if "document_version" in value:
         out["DocumentVersion"] = value["document_version"]
@@ -94,7 +96,7 @@ def serialize_aws_json_1_1(value: SendCommandRequest) -> dict:
         import capo_ssm.types.document_hash_type
 
         out["DocumentHashType"] = (
-            capo_ssm.types.document_hash_type.serialize_aws_json_1_1(
+            capo_ssm.types.document_hash_type._serialize_aws_json_1_1(
                 value["document_hash_type"]
             )
         )
@@ -105,7 +107,7 @@ def serialize_aws_json_1_1(value: SendCommandRequest) -> dict:
     if "parameters" in value:
         import capo_ssm.types.parameters
 
-        out["Parameters"] = capo_ssm.types.parameters.serialize_aws_json_1_1(
+        out["Parameters"] = capo_ssm.types.parameters._serialize_aws_json_1_1(
             value["parameters"]
         )
     if "output_s3_region" in value:
@@ -124,7 +126,7 @@ def serialize_aws_json_1_1(value: SendCommandRequest) -> dict:
         import capo_ssm.types.notification_config
 
         out["NotificationConfig"] = (
-            capo_ssm.types.notification_config.serialize_aws_json_1_1(
+            capo_ssm.types.notification_config._serialize_aws_json_1_1(
                 value["notification_config"]
             )
         )
@@ -132,7 +134,7 @@ def serialize_aws_json_1_1(value: SendCommandRequest) -> dict:
         import capo_ssm.types.cloud_watch_output_config
 
         out["CloudWatchOutputConfig"] = (
-            capo_ssm.types.cloud_watch_output_config.serialize_aws_json_1_1(
+            capo_ssm.types.cloud_watch_output_config._serialize_aws_json_1_1(
                 value["cloud_watch_output_config"]
             )
         )
@@ -140,14 +142,14 @@ def serialize_aws_json_1_1(value: SendCommandRequest) -> dict:
         import capo_ssm.types.alarm_configuration
 
         out["AlarmConfiguration"] = (
-            capo_ssm.types.alarm_configuration.serialize_aws_json_1_1(
+            capo_ssm.types.alarm_configuration._serialize_aws_json_1_1(
                 value["alarm_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SendCommandRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SendCommandRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:
         out["parameters"] = "*** Sensitive Data Redacted ***"

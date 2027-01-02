@@ -36,7 +36,7 @@ class InstanceProfile(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> InstanceProfile:
+def _deserialize_query(el: Element) -> InstanceProfile:
     out: InstanceProfile = {}  # type: ignore[typeddict-item]
     child_path = el.find("Path")
     if child_path is not None:
@@ -62,7 +62,7 @@ def deserialize_query(el: Element) -> InstanceProfile:
     if child_create_date is not None:
         import capo_iam.types.date_type
 
-        out["create_date"] = capo_iam.types.date_type.deserialize_query(
+        out["create_date"] = capo_iam.types.date_type._deserialize_query(
             child_create_date
         )
     else:
@@ -75,12 +75,12 @@ def deserialize_query(el: Element) -> InstanceProfile:
     if child_roles is not None:
         import capo_iam.types.role_list_type
 
-        out["roles"] = capo_iam.types.role_list_type.deserialize_query(child_roles)
+        out["roles"] = capo_iam.types.role_list_type._deserialize_query(child_roles)
     else:
         out["roles"] = []
     child_tags = el.find("Tags")
     if child_tags is not None:
         import capo_iam.types.tag_list_type
 
-        out["tags"] = capo_iam.types.tag_list_type.deserialize_query(child_tags)
+        out["tags"] = capo_iam.types.tag_list_type._deserialize_query(child_tags)
     return out

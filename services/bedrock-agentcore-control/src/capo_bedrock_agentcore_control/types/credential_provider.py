@@ -43,7 +43,7 @@ CredentialProvider: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CredentialProvider) -> dict:
+def _serialize_json(value: CredentialProvider) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CredentialProvider: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -52,7 +52,7 @@ def serialize_json(value: CredentialProvider) -> dict:
         import capo_bedrock_agentcore_control.types.o_auth_credential_provider
 
         return {
-            "oauthCredentialProvider": capo_bedrock_agentcore_control.types.o_auth_credential_provider.serialize_json(
+            "oauthCredentialProvider": capo_bedrock_agentcore_control.types.o_auth_credential_provider._serialize_json(
                 value["oauthCredentialProvider"]
             )
         }
@@ -60,7 +60,7 @@ def serialize_json(value: CredentialProvider) -> dict:
         import capo_bedrock_agentcore_control.types.gateway_api_key_credential_provider
 
         return {
-            "apiKeyCredentialProvider": capo_bedrock_agentcore_control.types.gateway_api_key_credential_provider.serialize_json(
+            "apiKeyCredentialProvider": capo_bedrock_agentcore_control.types.gateway_api_key_credential_provider._serialize_json(
                 value["apiKeyCredentialProvider"]
             )
         }
@@ -68,7 +68,7 @@ def serialize_json(value: CredentialProvider) -> dict:
         import capo_bedrock_agentcore_control.types.iam_credential_provider
 
         return {
-            "iamCredentialProvider": capo_bedrock_agentcore_control.types.iam_credential_provider.serialize_json(
+            "iamCredentialProvider": capo_bedrock_agentcore_control.types.iam_credential_provider._serialize_json(
                 value["iamCredentialProvider"]
             )
         }
@@ -76,7 +76,7 @@ def serialize_json(value: CredentialProvider) -> dict:
         import capo_bedrock_agentcore_control.types.svid_credential_provider
 
         return {
-            "svidCredentialProvider": capo_bedrock_agentcore_control.types.svid_credential_provider.serialize_json(
+            "svidCredentialProvider": capo_bedrock_agentcore_control.types.svid_credential_provider._serialize_json(
                 value["svidCredentialProvider"]
             )
         }
@@ -84,12 +84,12 @@ def serialize_json(value: CredentialProvider) -> dict:
         raise SerializationError("CredentialProvider: no variant present")
 
 
-def deserialize_json(data: dict) -> CredentialProvider:
+def _deserialize_json(data: dict) -> CredentialProvider:
     if data.get("oauthCredentialProvider") is not None:
         import capo_bedrock_agentcore_control.types.o_auth_credential_provider
 
         return {
-            "oauthCredentialProvider": capo_bedrock_agentcore_control.types.o_auth_credential_provider.deserialize_json(
+            "oauthCredentialProvider": capo_bedrock_agentcore_control.types.o_auth_credential_provider._deserialize_json(
                 data["oauthCredentialProvider"]
             )
         }
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> CredentialProvider:
         import capo_bedrock_agentcore_control.types.gateway_api_key_credential_provider
 
         return {
-            "apiKeyCredentialProvider": capo_bedrock_agentcore_control.types.gateway_api_key_credential_provider.deserialize_json(
+            "apiKeyCredentialProvider": capo_bedrock_agentcore_control.types.gateway_api_key_credential_provider._deserialize_json(
                 data["apiKeyCredentialProvider"]
             )
         }
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> CredentialProvider:
         import capo_bedrock_agentcore_control.types.iam_credential_provider
 
         return {
-            "iamCredentialProvider": capo_bedrock_agentcore_control.types.iam_credential_provider.deserialize_json(
+            "iamCredentialProvider": capo_bedrock_agentcore_control.types.iam_credential_provider._deserialize_json(
                 data["iamCredentialProvider"]
             )
         }
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> CredentialProvider:
         import capo_bedrock_agentcore_control.types.svid_credential_provider
 
         return {
-            "svidCredentialProvider": capo_bedrock_agentcore_control.types.svid_credential_provider.deserialize_json(
+            "svidCredentialProvider": capo_bedrock_agentcore_control.types.svid_credential_provider._deserialize_json(
                 data["svidCredentialProvider"]
             )
         }
@@ -126,13 +126,13 @@ def deserialize_json(data: dict) -> CredentialProvider:
         raise DeserializationError("CredentialProvider: no recognized variant key")
 
 
-def redact_sensitive(value: CredentialProvider) -> dict[str, Any]:
+def _redact_sensitive(value: CredentialProvider) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "oauthCredentialProvider" in value:
         import capo_bedrock_agentcore_control.types.o_auth_credential_provider
 
         out["oauthCredentialProvider"] = (
-            capo_bedrock_agentcore_control.types.o_auth_credential_provider.redact_sensitive(
+            capo_bedrock_agentcore_control.types.o_auth_credential_provider._redact_sensitive(
                 value["oauthCredentialProvider"]
             )
         )

@@ -42,7 +42,7 @@ class CostCategory(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CostCategory:
+def _deserialize_aws_json_1_1(data: dict) -> CostCategory:
     out: CostCategory = {}  # type: ignore[typeddict-item]
     if data.get("CostCategoryArn") is not None:
         out["cost_category_arn"] = data["CostCategoryArn"]
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> CostCategory:
         import capo_cost_explorer.types.cost_category_rule_version
 
         out["rule_version"] = (
-            capo_cost_explorer.types.cost_category_rule_version.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_category_rule_version._deserialize_aws_json_1_1(
                 data["RuleVersion"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> CostCategory:
         import capo_cost_explorer.types.cost_category_rules_list
 
         out["rules"] = (
-            capo_cost_explorer.types.cost_category_rules_list.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_category_rules_list._deserialize_aws_json_1_1(
                 data["Rules"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> CostCategory:
         import capo_cost_explorer.types.cost_category_split_charge_rules_list
 
         out["split_charge_rules"] = (
-            capo_cost_explorer.types.cost_category_split_charge_rules_list.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_category_split_charge_rules_list._deserialize_aws_json_1_1(
                 data["SplitChargeRules"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> CostCategory:
         import capo_cost_explorer.types.cost_category_processing_status_list
 
         out["processing_status"] = (
-            capo_cost_explorer.types.cost_category_processing_status_list.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_category_processing_status_list._deserialize_aws_json_1_1(
                 data["ProcessingStatus"]
             )
         )

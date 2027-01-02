@@ -19,7 +19,7 @@ class FilterCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterCondition) -> dict:
+def _serialize_json(value: FilterCondition) -> dict:
     out: dict = {}
     if "equals_value" in value:
         out["equalsValue"] = value["equals_value"]

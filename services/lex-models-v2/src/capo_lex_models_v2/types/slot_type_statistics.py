@@ -14,7 +14,7 @@ class SlotTypeStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SlotTypeStatistics:
+def _deserialize_json(data: dict) -> SlotTypeStatistics:
     out: SlotTypeStatistics = {}  # type: ignore[typeddict-item]
     if data.get("discoveredSlotTypeCount") is not None:
         out["discovered_slot_type_count"] = data["discoveredSlotTypeCount"]

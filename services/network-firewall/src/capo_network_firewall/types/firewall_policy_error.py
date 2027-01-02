@@ -24,13 +24,13 @@ class FirewallPolicyError(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> FirewallPolicyError:
+def _deserialize_aws_json_1_0(data: dict) -> FirewallPolicyError:
     out: FirewallPolicyError = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         import capo_network_firewall.types.firewall_policy_error_code
 
         out["code"] = (
-            capo_network_firewall.types.firewall_policy_error_code.deserialize_aws_json_1_0(
+            capo_network_firewall.types.firewall_policy_error_code._deserialize_aws_json_1_0(
                 data["Code"]
             )
         )
@@ -51,13 +51,13 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallPolicyError:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> FirewallPolicyError:
+def _deserialize_cbor(data: dict) -> FirewallPolicyError:
     out: FirewallPolicyError = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         import capo_network_firewall.types.firewall_policy_error_code
 
         out["code"] = (
-            capo_network_firewall.types.firewall_policy_error_code.deserialize_cbor(
+            capo_network_firewall.types.firewall_policy_error_code._deserialize_cbor(
                 data["Code"]
             )
         )

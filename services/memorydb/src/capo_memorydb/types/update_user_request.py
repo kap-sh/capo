@@ -22,14 +22,14 @@ class UpdateUserRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateUserRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateUserRequest) -> dict:
     out: dict = {}
     out["UserName"] = value["user_name"]
     if "authentication_mode" in value:
         import capo_memorydb.types.authentication_mode
 
         out["AuthenticationMode"] = (
-            capo_memorydb.types.authentication_mode.serialize_aws_json_1_1(
+            capo_memorydb.types.authentication_mode._serialize_aws_json_1_1(
                 value["authentication_mode"]
             )
         )
@@ -39,14 +39,14 @@ def serialize_aws_json_1_1(value: UpdateUserRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateUserRequest) -> dict:
+def _serialize_cbor(value: UpdateUserRequest) -> dict:
     out: dict = {}
     out["UserName"] = value["user_name"]
     if "authentication_mode" in value:
         import capo_memorydb.types.authentication_mode
 
         out["AuthenticationMode"] = (
-            capo_memorydb.types.authentication_mode.serialize_cbor(
+            capo_memorydb.types.authentication_mode._serialize_cbor(
                 value["authentication_mode"]
             )
         )

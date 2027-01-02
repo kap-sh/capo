@@ -20,7 +20,7 @@ class ListPartnerEventSourcesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPartnerEventSourcesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListPartnerEventSourcesRequest) -> dict:
     out: dict = {}
     out["NamePrefix"] = value["name_prefix"]
     if "next_token" in value:

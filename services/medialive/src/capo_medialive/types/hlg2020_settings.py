@@ -8,11 +8,11 @@ class Hlg2020Settings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Hlg2020Settings) -> dict:
+def _serialize_json(value: Hlg2020Settings) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> Hlg2020Settings:
+def _deserialize_json(data: dict) -> Hlg2020Settings:
     out: Hlg2020Settings = {}  # type: ignore[typeddict-item]
     return out

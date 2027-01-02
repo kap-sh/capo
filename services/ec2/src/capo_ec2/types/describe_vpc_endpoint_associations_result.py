@@ -21,14 +21,14 @@ class DescribeVpcEndpointAssociationsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeVpcEndpointAssociationsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeVpcEndpointAssociationsResult:
     out: DescribeVpcEndpointAssociationsResult = {}  # type: ignore[typeddict-item]
     child_vpc_endpoint_associations = el.find("vpcEndpointAssociationSet")
     if child_vpc_endpoint_associations is not None:
         import capo_ec2.types.vpc_endpoint_association_set
 
         out["vpc_endpoint_associations"] = (
-            capo_ec2.types.vpc_endpoint_association_set.deserialize_ec2_query(
+            capo_ec2.types.vpc_endpoint_association_set._deserialize_ec2_query(
                 child_vpc_endpoint_associations
             )
         )

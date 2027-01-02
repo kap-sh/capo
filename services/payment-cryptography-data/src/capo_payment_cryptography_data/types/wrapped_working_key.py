@@ -24,7 +24,7 @@ class WrappedWorkingKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WrappedWorkingKey:
+def _deserialize_json(data: dict) -> WrappedWorkingKey:
     out: WrappedWorkingKey = {}  # type: ignore[typeddict-item]
     if data.get("WrappedKeyMaterial") is not None:
         out["wrapped_key_material"] = data["WrappedKeyMaterial"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> WrappedWorkingKey:
         import capo_payment_cryptography_data.types.wrapped_key_material_format
 
         out["wrapped_key_material_format"] = (
-            capo_payment_cryptography_data.types.wrapped_key_material_format.deserialize_json(
+            capo_payment_cryptography_data.types.wrapped_key_material_format._deserialize_json(
                 data["WrappedKeyMaterialFormat"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> WrappedWorkingKey:
     return out
 
 
-def redact_sensitive(value: WrappedWorkingKey) -> dict[str, Any]:
+def _redact_sensitive(value: WrappedWorkingKey) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "wrapped_key_material" in value:
         out["wrapped_key_material"] = "*** Sensitive Data Redacted ***"

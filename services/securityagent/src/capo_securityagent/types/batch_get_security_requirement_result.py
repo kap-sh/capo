@@ -31,7 +31,7 @@ class BatchGetSecurityRequirementResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetSecurityRequirementResult:
+def _deserialize_json(data: dict) -> BatchGetSecurityRequirementResult:
     out: BatchGetSecurityRequirementResult = {}  # type: ignore[typeddict-item]
     if data.get("packId") is not None:
         out["pack_id"] = data["packId"]

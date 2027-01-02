@@ -41,6 +41,6 @@ class ListCustomModelDeploymentsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCustomModelDeploymentsRequest) -> dict:
+def _serialize_json(value: ListCustomModelDeploymentsRequest) -> dict:
     out: dict = {}
     return out

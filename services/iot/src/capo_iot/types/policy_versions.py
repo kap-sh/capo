@@ -9,12 +9,12 @@ PolicyVersions: TypeAlias = list["capo_iot.types.policy_version.PolicyVersion"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PolicyVersions:
+def _deserialize_json(data: list) -> PolicyVersions:
     import capo_iot.types.policy_version
 
     out: PolicyVersions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.policy_version.deserialize_json(item))
+        out.append(capo_iot.types.policy_version._deserialize_json(item))
     return out

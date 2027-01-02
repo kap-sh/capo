@@ -15,7 +15,7 @@ class SubscribeToShardOutput(TypedDict, closed=True):
     """<p>The event stream that your consumer can use to read records from the shard.</p>"""
 
 
-def redact_sensitive(value: SubscribeToShardOutput) -> dict[str, Any]:
+def _redact_sensitive(value: SubscribeToShardOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "event_stream" in value:
         out["event_stream"] = "*** Streaming Data Redacted ***"

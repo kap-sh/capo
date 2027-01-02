@@ -40,13 +40,13 @@ class UpdateDataAutomationProjectRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDataAutomationProjectRequest) -> dict:
+def _serialize_json(value: UpdateDataAutomationProjectRequest) -> dict:
     out: dict = {}
     if "project_stage" in value:
         import capo_bedrock_data_automation.types.data_automation_project_stage
 
         out["projectStage"] = (
-            capo_bedrock_data_automation.types.data_automation_project_stage.serialize_json(
+            capo_bedrock_data_automation.types.data_automation_project_stage._serialize_json(
                 value["project_stage"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_json(value: UpdateDataAutomationProjectRequest) -> dict:
     import capo_bedrock_data_automation.types.standard_output_configuration
 
     out["standardOutputConfiguration"] = (
-        capo_bedrock_data_automation.types.standard_output_configuration.serialize_json(
+        capo_bedrock_data_automation.types.standard_output_configuration._serialize_json(
             value["standard_output_configuration"]
         )
     )
@@ -63,7 +63,7 @@ def serialize_json(value: UpdateDataAutomationProjectRequest) -> dict:
         import capo_bedrock_data_automation.types.custom_output_configuration
 
         out["customOutputConfiguration"] = (
-            capo_bedrock_data_automation.types.custom_output_configuration.serialize_json(
+            capo_bedrock_data_automation.types.custom_output_configuration._serialize_json(
                 value["custom_output_configuration"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: UpdateDataAutomationProjectRequest) -> dict:
         import capo_bedrock_data_automation.types.override_configuration
 
         out["overrideConfiguration"] = (
-            capo_bedrock_data_automation.types.override_configuration.serialize_json(
+            capo_bedrock_data_automation.types.override_configuration._serialize_json(
                 value["override_configuration"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_json(value: UpdateDataAutomationProjectRequest) -> dict:
         import capo_bedrock_data_automation.types.data_automation_library_configuration
 
         out["dataAutomationLibraryConfiguration"] = (
-            capo_bedrock_data_automation.types.data_automation_library_configuration.serialize_json(
+            capo_bedrock_data_automation.types.data_automation_library_configuration._serialize_json(
                 value["data_automation_library_configuration"]
             )
         )
@@ -87,14 +87,14 @@ def serialize_json(value: UpdateDataAutomationProjectRequest) -> dict:
         import capo_bedrock_data_automation.types.encryption_configuration
 
         out["encryptionConfiguration"] = (
-            capo_bedrock_data_automation.types.encryption_configuration.serialize_json(
+            capo_bedrock_data_automation.types.encryption_configuration._serialize_json(
                 value["encryption_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateDataAutomationProjectRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateDataAutomationProjectRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "project_description" in value:
         out["project_description"] = "*** Sensitive Data Redacted ***"

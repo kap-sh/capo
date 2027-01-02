@@ -11,7 +11,7 @@ ApplicationOperationInfoList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ApplicationOperationInfoList:
+def _deserialize_aws_json_1_1(data: list) -> ApplicationOperationInfoList:
     import capo_kinesis_analytics_v2.types.application_operation_info
 
     out: ApplicationOperationInfoList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ApplicationOperationInfoList:
         if item is None:
             continue
         out.append(
-            capo_kinesis_analytics_v2.types.application_operation_info.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_operation_info._deserialize_aws_json_1_1(
                 item
             )
         )

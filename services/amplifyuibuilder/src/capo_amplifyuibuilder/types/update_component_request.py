@@ -25,12 +25,12 @@ class UpdateComponentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateComponentRequest) -> dict:
+def _serialize_json(value: UpdateComponentRequest) -> dict:
     out: dict = {}
     import capo_amplifyuibuilder.types.update_component_data
 
     out["updatedComponent"] = (
-        capo_amplifyuibuilder.types.update_component_data.serialize_json(
+        capo_amplifyuibuilder.types.update_component_data._serialize_json(
             value["updated_component"]
         )
     )

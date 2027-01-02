@@ -16,13 +16,13 @@ class EmailAddressInsightsVerdict(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EmailAddressInsightsVerdict:
+def _deserialize_json(data: dict) -> EmailAddressInsightsVerdict:
     out: EmailAddressInsightsVerdict = {}  # type: ignore[typeddict-item]
     if data.get("ConfidenceVerdict") is not None:
         import capo_sesv2.types.email_address_insights_confidence_verdict
 
         out["confidence_verdict"] = (
-            capo_sesv2.types.email_address_insights_confidence_verdict.deserialize_json(
+            capo_sesv2.types.email_address_insights_confidence_verdict._deserialize_json(
                 data["ConfidenceVerdict"]
             )
         )

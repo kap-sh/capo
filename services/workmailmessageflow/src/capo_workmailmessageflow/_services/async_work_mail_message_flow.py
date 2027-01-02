@@ -122,7 +122,7 @@ class AsyncWorkMailMessageFlowClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncWorkMailMessageFlowClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -196,11 +196,11 @@ class AsyncWorkMailMessageFlowClient:
         ) -> dict[str, Any]:
             import capo_workmailmessageflow.types.get_raw_message_content_response
 
-            return capo_workmailmessageflow.types.get_raw_message_content_response.redact_sensitive(
+            return capo_workmailmessageflow.types.get_raw_message_content_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetRawMessageContent", redact_output=_redact_output),
         )
@@ -254,7 +254,7 @@ class AsyncWorkMailMessageFlowClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutRawMessageContent")
         )
         input_: capo_workmailmessageflow.types.put_raw_message_content_request.PutRawMessageContentRequest = {

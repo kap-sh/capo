@@ -14,7 +14,7 @@ class ModelArtifacts(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ModelArtifacts:
+def _deserialize_aws_json_1_1(data: dict) -> ModelArtifacts:
     out: ModelArtifacts = {}  # type: ignore[typeddict-item]
     if data.get("S3ModelArtifacts") is not None:
         out["s3_model_artifacts"] = data["S3ModelArtifacts"]

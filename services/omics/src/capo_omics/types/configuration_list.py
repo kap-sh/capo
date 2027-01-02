@@ -11,12 +11,12 @@ ConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConfigurationList:
+def _deserialize_json(data: list) -> ConfigurationList:
     import capo_omics.types.configuration_list_item
 
     out: ConfigurationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_omics.types.configuration_list_item.deserialize_json(item))
+        out.append(capo_omics.types.configuration_list_item._deserialize_json(item))
     return out

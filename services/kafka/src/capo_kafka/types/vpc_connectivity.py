@@ -16,26 +16,26 @@ class VpcConnectivity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcConnectivity) -> dict:
+def _serialize_json(value: VpcConnectivity) -> dict:
     out: dict = {}
     if "client_authentication" in value:
         import capo_kafka.types.vpc_connectivity_client_authentication
 
         out["clientAuthentication"] = (
-            capo_kafka.types.vpc_connectivity_client_authentication.serialize_json(
+            capo_kafka.types.vpc_connectivity_client_authentication._serialize_json(
                 value["client_authentication"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VpcConnectivity:
+def _deserialize_json(data: dict) -> VpcConnectivity:
     out: VpcConnectivity = {}  # type: ignore[typeddict-item]
     if data.get("clientAuthentication") is not None:
         import capo_kafka.types.vpc_connectivity_client_authentication
 
         out["client_authentication"] = (
-            capo_kafka.types.vpc_connectivity_client_authentication.deserialize_json(
+            capo_kafka.types.vpc_connectivity_client_authentication._deserialize_json(
                 data["clientAuthentication"]
             )
         )

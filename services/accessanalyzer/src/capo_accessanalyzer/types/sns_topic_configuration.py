@@ -16,14 +16,14 @@ class SnsTopicConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnsTopicConfiguration) -> dict:
+def _serialize_json(value: SnsTopicConfiguration) -> dict:
     out: dict = {}
     if "topic_policy" in value:
         out["topicPolicy"] = value["topic_policy"]
     return out
 
 
-def deserialize_json(data: dict) -> SnsTopicConfiguration:
+def _deserialize_json(data: dict) -> SnsTopicConfiguration:
     out: SnsTopicConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("topicPolicy") is not None:
         out["topic_policy"] = data["topicPolicy"]

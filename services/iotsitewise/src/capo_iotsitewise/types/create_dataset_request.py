@@ -43,7 +43,7 @@ class CreateDatasetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDatasetRequest) -> dict:
+def _serialize_json(value: CreateDatasetRequest) -> dict:
     out: dict = {}
     if "dataset_id" in value:
         out["datasetId"] = value["dataset_id"]
@@ -53,13 +53,13 @@ def serialize_json(value: CreateDatasetRequest) -> dict:
     if "dataset_type" in value:
         import capo_iotsitewise.types.dataset_type_enum
 
-        out["datasetType"] = capo_iotsitewise.types.dataset_type_enum.serialize_json(
+        out["datasetType"] = capo_iotsitewise.types.dataset_type_enum._serialize_json(
             value["dataset_type"]
         )
     if "dataset_config" in value:
         import capo_iotsitewise.types.dataset_config
 
-        out["datasetConfig"] = capo_iotsitewise.types.dataset_config.serialize_json(
+        out["datasetConfig"] = capo_iotsitewise.types.dataset_config._serialize_json(
             value["dataset_config"]
         )
     if "workspace_name" in value:
@@ -67,12 +67,12 @@ def serialize_json(value: CreateDatasetRequest) -> dict:
     if "metadata" in value:
         import capo_iotsitewise.types.metadata
 
-        out["metadata"] = capo_iotsitewise.types.metadata.serialize_json(
+        out["metadata"] = capo_iotsitewise.types.metadata._serialize_json(
             value["metadata"]
         )
     import capo_iotsitewise.types.dataset_source
 
-    out["datasetSource"] = capo_iotsitewise.types.dataset_source.serialize_json(
+    out["datasetSource"] = capo_iotsitewise.types.dataset_source._serialize_json(
         value["dataset_source"]
     )
     if "client_token" in value:
@@ -80,5 +80,5 @@ def serialize_json(value: CreateDatasetRequest) -> dict:
     if "tags" in value:
         import capo_iotsitewise.types.tag_map
 
-        out["tags"] = capo_iotsitewise.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_iotsitewise.types.tag_map._serialize_json(value["tags"])
     return out

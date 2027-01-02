@@ -11,5 +11,5 @@ DiscoveryStatusValue: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DiscoveryStatusValue:
+def _deserialize_json(data: str) -> DiscoveryStatusValue:
     return cast(DiscoveryStatusValue, data)

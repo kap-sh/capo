@@ -20,19 +20,19 @@ class LogEventConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogEventConfiguration) -> dict:
+def _serialize_json(value: LogEventConfiguration) -> dict:
     out: dict = {}
     out["eventType"] = value["event_type"]
     if "log_level" in value:
         import capo_iot.types.log_level
 
-        out["logLevel"] = capo_iot.types.log_level.serialize_json(value["log_level"])
+        out["logLevel"] = capo_iot.types.log_level._serialize_json(value["log_level"])
     if "log_destination" in value:
         out["logDestination"] = value["log_destination"]
     return out
 
 
-def deserialize_json(data: dict) -> LogEventConfiguration:
+def _deserialize_json(data: dict) -> LogEventConfiguration:
     out: LogEventConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("eventType") is not None:
         out["event_type"] = data["eventType"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> LogEventConfiguration:
     if data.get("logLevel") is not None:
         import capo_iot.types.log_level
 
-        out["log_level"] = capo_iot.types.log_level.deserialize_json(data["logLevel"])
+        out["log_level"] = capo_iot.types.log_level._deserialize_json(data["logLevel"])
     if data.get("logDestination") is not None:
         out["log_destination"] = data["logDestination"]
     return out

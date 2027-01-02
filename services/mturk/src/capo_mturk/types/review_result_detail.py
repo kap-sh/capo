@@ -25,7 +25,7 @@ class ReviewResultDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReviewResultDetail:
+def _deserialize_aws_json_1_1(data: dict) -> ReviewResultDetail:
     out: ReviewResultDetail = {}  # type: ignore[typeddict-item]
     if data.get("ActionId") is not None:
         out["action_id"] = data["ActionId"]

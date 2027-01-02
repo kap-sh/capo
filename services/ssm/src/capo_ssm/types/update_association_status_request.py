@@ -20,13 +20,15 @@ class UpdateAssociationStatusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateAssociationStatusRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateAssociationStatusRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["InstanceId"] = value["instance_id"]
     import capo_ssm.types.association_status
 
-    out["AssociationStatus"] = capo_ssm.types.association_status.serialize_aws_json_1_1(
-        value["association_status"]
+    out["AssociationStatus"] = (
+        capo_ssm.types.association_status._serialize_aws_json_1_1(
+            value["association_status"]
+        )
     )
     return out

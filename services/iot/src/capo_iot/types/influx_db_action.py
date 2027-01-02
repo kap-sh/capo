@@ -40,7 +40,7 @@ class InfluxDBAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InfluxDBAction) -> dict:
+def _serialize_json(value: InfluxDBAction) -> dict:
     out: dict = {}
     out["destinationArn"] = value["destination_arn"]
     out["roleArn"] = value["role_arn"]
@@ -51,23 +51,23 @@ def serialize_json(value: InfluxDBAction) -> dict:
     if "tags" in value:
         import capo_iot.types.influx_db_tag_map
 
-        out["tags"] = capo_iot.types.influx_db_tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_iot.types.influx_db_tag_map._serialize_json(value["tags"])
     if "timestamp_unit" in value:
         import capo_iot.types.influx_db_timestamp_unit
 
-        out["timestampUnit"] = capo_iot.types.influx_db_timestamp_unit.serialize_json(
+        out["timestampUnit"] = capo_iot.types.influx_db_timestamp_unit._serialize_json(
             value["timestamp_unit"]
         )
     if "batch_config" in value:
         import capo_iot.types.influx_db_batch_config
 
-        out["batchConfig"] = capo_iot.types.influx_db_batch_config.serialize_json(
+        out["batchConfig"] = capo_iot.types.influx_db_batch_config._serialize_json(
             value["batch_config"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> InfluxDBAction:
+def _deserialize_json(data: dict) -> InfluxDBAction:
     out: InfluxDBAction = {}  # type: ignore[typeddict-item]
     if data.get("destinationArn") is not None:
         out["destination_arn"] = data["destinationArn"]
@@ -90,19 +90,19 @@ def deserialize_json(data: dict) -> InfluxDBAction:
     if data.get("tags") is not None:
         import capo_iot.types.influx_db_tag_map
 
-        out["tags"] = capo_iot.types.influx_db_tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_iot.types.influx_db_tag_map._deserialize_json(data["tags"])
     if data.get("timestampUnit") is not None:
         import capo_iot.types.influx_db_timestamp_unit
 
         out["timestamp_unit"] = (
-            capo_iot.types.influx_db_timestamp_unit.deserialize_json(
+            capo_iot.types.influx_db_timestamp_unit._deserialize_json(
                 data["timestampUnit"]
             )
         )
     if data.get("batchConfig") is not None:
         import capo_iot.types.influx_db_batch_config
 
-        out["batch_config"] = capo_iot.types.influx_db_batch_config.deserialize_json(
+        out["batch_config"] = capo_iot.types.influx_db_batch_config._deserialize_json(
             data["batchConfig"]
         )
     return out

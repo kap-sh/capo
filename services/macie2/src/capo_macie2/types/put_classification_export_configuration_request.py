@@ -16,13 +16,13 @@ class PutClassificationExportConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutClassificationExportConfigurationRequest) -> dict:
+def _serialize_json(value: PutClassificationExportConfigurationRequest) -> dict:
     out: dict = {}
     if "configuration" in value:
         import capo_macie2.types.classification_export_configuration
 
         out["configuration"] = (
-            capo_macie2.types.classification_export_configuration.serialize_json(
+            capo_macie2.types.classification_export_configuration._serialize_json(
                 value["configuration"]
             )
         )

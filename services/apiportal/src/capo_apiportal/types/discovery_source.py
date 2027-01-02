@@ -11,9 +11,9 @@ DiscoverySource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DiscoverySource) -> str:
+def _serialize_json(value: DiscoverySource) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DiscoverySource:
+def _deserialize_json(data: str) -> DiscoverySource:
     return cast(DiscoverySource, data)

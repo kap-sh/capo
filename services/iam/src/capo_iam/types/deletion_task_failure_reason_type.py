@@ -21,7 +21,7 @@ class DeletionTaskFailureReasonType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeletionTaskFailureReasonType:
+def _deserialize_query(el: Element) -> DeletionTaskFailureReasonType:
     out: DeletionTaskFailureReasonType = {}  # type: ignore[typeddict-item]
     child_reason = el.find("Reason")
     if child_reason is not None:
@@ -30,7 +30,7 @@ def deserialize_query(el: Element) -> DeletionTaskFailureReasonType:
     if child_role_usage_list is not None:
         import capo_iam.types.role_usage_list_type
 
-        out["role_usage_list"] = capo_iam.types.role_usage_list_type.deserialize_query(
+        out["role_usage_list"] = capo_iam.types.role_usage_list_type._deserialize_query(
             child_role_usage_list
         )
     return out

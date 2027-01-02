@@ -33,7 +33,7 @@ class FormInputCard(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FormInputCard:
+def _deserialize_json(data: dict) -> FormInputCard:
     out: FormInputCard = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> FormInputCard:
     if data.get("dependencies") is not None:
         import capo_qapps.types.dependency_list
 
-        out["dependencies"] = capo_qapps.types.dependency_list.deserialize_json(
+        out["dependencies"] = capo_qapps.types.dependency_list._deserialize_json(
             data["dependencies"]
         )
     else:
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> FormInputCard:
     if data.get("type") is not None:
         import capo_qapps.types.card_type
 
-        out["type"] = capo_qapps.types.card_type.deserialize_json(data["type"])
+        out["type"] = capo_qapps.types.card_type._deserialize_json(data["type"])
     else:
         import typing
 
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> FormInputCard:
     if data.get("metadata") is not None:
         import capo_qapps.types.form_input_card_metadata
 
-        out["metadata"] = capo_qapps.types.form_input_card_metadata.deserialize_json(
+        out["metadata"] = capo_qapps.types.form_input_card_metadata._deserialize_json(
             data["metadata"]
         )
     else:
@@ -70,7 +70,9 @@ def deserialize_json(data: dict) -> FormInputCard:
     if data.get("computeMode") is not None:
         import capo_qapps.types.input_card_compute_mode
 
-        out["compute_mode"] = capo_qapps.types.input_card_compute_mode.deserialize_json(
-            data["computeMode"]
+        out["compute_mode"] = (
+            capo_qapps.types.input_card_compute_mode._deserialize_json(
+                data["computeMode"]
+            )
         )
     return out

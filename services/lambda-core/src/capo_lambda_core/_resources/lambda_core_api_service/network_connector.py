@@ -101,7 +101,7 @@ class NetworkConnector:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateNetworkConnector")
         )
         input_: capo_lambda_core.types.create_network_connector_request.CreateNetworkConnectorRequest = {
@@ -157,7 +157,7 @@ class NetworkConnector:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetNetworkConnector")
         )
         input_: capo_lambda_core.types.get_network_connector_request.GetNetworkConnectorRequest = {
@@ -219,7 +219,7 @@ class NetworkConnector:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateNetworkConnector")
         )
         input_: capo_lambda_core.types.update_network_connector_request.UpdateNetworkConnectorRequest = {
@@ -275,7 +275,7 @@ class NetworkConnector:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteNetworkConnector")
         )
         input_: capo_lambda_core.types.delete_network_connector_request.DeleteNetworkConnectorRequest = {
@@ -332,7 +332,7 @@ class NetworkConnector:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNetworkConnectors")
         )
         input_: capo_lambda_core.types.list_network_connectors_request.ListNetworkConnectorsRequest = {}
@@ -396,7 +396,7 @@ class NetworkConnector:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNetworkConnectorVersions")
         )
         input_: capo_lambda_core.types.list_network_connector_versions_request.ListNetworkConnectorVersionsRequest = {
@@ -471,7 +471,7 @@ class AsyncNetworkConnector:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateNetworkConnector")
         )
         input_: capo_lambda_core.types.create_network_connector_request.CreateNetworkConnectorRequest = {
@@ -528,7 +528,7 @@ class AsyncNetworkConnector:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetNetworkConnector")
         )
         input_: capo_lambda_core.types.get_network_connector_request.GetNetworkConnectorRequest = {
@@ -591,7 +591,7 @@ class AsyncNetworkConnector:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateNetworkConnector")
         )
         input_: capo_lambda_core.types.update_network_connector_request.UpdateNetworkConnectorRequest = {
@@ -648,7 +648,7 @@ class AsyncNetworkConnector:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteNetworkConnector")
         )
         input_: capo_lambda_core.types.delete_network_connector_request.DeleteNetworkConnectorRequest = {
@@ -706,7 +706,7 @@ class AsyncNetworkConnector:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNetworkConnectors")
         )
         input_: capo_lambda_core.types.list_network_connectors_request.ListNetworkConnectorsRequest = {}
@@ -771,7 +771,7 @@ class AsyncNetworkConnector:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNetworkConnectorVersions")
         )
         input_: capo_lambda_core.types.list_network_connector_versions_request.ListNetworkConnectorVersionsRequest = {

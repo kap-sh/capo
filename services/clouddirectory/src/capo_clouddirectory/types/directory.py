@@ -23,7 +23,7 @@ class Directory(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Directory:
+def _deserialize_json(data: dict) -> Directory:
     out: Directory = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -32,13 +32,13 @@ def deserialize_json(data: dict) -> Directory:
     if data.get("State") is not None:
         import capo_clouddirectory.types.directory_state
 
-        out["state"] = capo_clouddirectory.types.directory_state.deserialize_json(
+        out["state"] = capo_clouddirectory.types.directory_state._deserialize_json(
             data["State"]
         )
     if data.get("CreationDateTime") is not None:
         import capo_clouddirectory.types.date
 
-        out["creation_date_time"] = capo_clouddirectory.types.date.deserialize_json(
+        out["creation_date_time"] = capo_clouddirectory.types.date._deserialize_json(
             data["CreationDateTime"]
         )
     return out

@@ -19,14 +19,14 @@ class AttributeMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AttributeMapping:
+def _deserialize_json(data: dict) -> AttributeMapping:
     out: AttributeMapping = {}  # type: ignore[typeddict-item]
     if data.get("certificateField") is not None:
         out["certificate_field"] = data["certificateField"]
     if data.get("mappingRules") is not None:
         import capo_rolesanywhere.types.mapping_rules
 
-        out["mapping_rules"] = capo_rolesanywhere.types.mapping_rules.deserialize_json(
+        out["mapping_rules"] = capo_rolesanywhere.types.mapping_rules._deserialize_json(
             data["mappingRules"]
         )
     return out

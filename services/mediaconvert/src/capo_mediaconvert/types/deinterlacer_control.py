@@ -10,9 +10,9 @@ DeinterlacerControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeinterlacerControl) -> str:
+def _serialize_json(value: DeinterlacerControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DeinterlacerControl:
+def _deserialize_json(data: str) -> DeinterlacerControl:
     return cast(DeinterlacerControl, data)

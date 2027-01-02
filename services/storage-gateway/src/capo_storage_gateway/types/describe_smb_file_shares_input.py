@@ -16,12 +16,12 @@ class DescribeSMBFileSharesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSMBFileSharesInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeSMBFileSharesInput) -> dict:
     out: dict = {}
     import capo_storage_gateway.types.file_share_arn_list
 
     out["FileShareARNList"] = (
-        capo_storage_gateway.types.file_share_arn_list.serialize_aws_json_1_1(
+        capo_storage_gateway.types.file_share_arn_list._serialize_aws_json_1_1(
             value["file_share_arn_list"]
         )
     )

@@ -24,7 +24,7 @@ class DeletePaymentSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePaymentSessionRequest) -> dict:
+def _serialize_json(value: DeletePaymentSessionRequest) -> dict:
     out: dict = {}
     out["paymentManagerArn"] = value["payment_manager_arn"]
     out["paymentSessionId"] = value["payment_session_id"]

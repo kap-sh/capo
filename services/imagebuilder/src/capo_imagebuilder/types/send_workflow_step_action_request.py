@@ -30,13 +30,13 @@ class SendWorkflowStepActionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendWorkflowStepActionRequest) -> dict:
+def _serialize_json(value: SendWorkflowStepActionRequest) -> dict:
     out: dict = {}
     out["stepExecutionId"] = value["step_execution_id"]
     out["imageBuildVersionArn"] = value["image_build_version_arn"]
     import capo_imagebuilder.types.workflow_step_action_type
 
-    out["action"] = capo_imagebuilder.types.workflow_step_action_type.serialize_json(
+    out["action"] = capo_imagebuilder.types.workflow_step_action_type._serialize_json(
         value["action"]
     )
     if "reason" in value:

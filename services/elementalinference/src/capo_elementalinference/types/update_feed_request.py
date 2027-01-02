@@ -25,14 +25,14 @@ class UpdateFeedRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFeedRequest) -> dict:
+def _serialize_json(value: UpdateFeedRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "access_role_arn" in value:
         out["accessRoleArn"] = value["access_role_arn"]
     import capo_elementalinference.types.update_output_list
 
-    out["outputs"] = capo_elementalinference.types.update_output_list.serialize_json(
+    out["outputs"] = capo_elementalinference.types.update_output_list._serialize_json(
         value["outputs"]
     )
     return out

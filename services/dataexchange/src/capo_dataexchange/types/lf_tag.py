@@ -16,18 +16,18 @@ class LFTag(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LFTag) -> dict:
+def _serialize_json(value: LFTag) -> dict:
     out: dict = {}
     out["TagKey"] = value["tag_key"]
     import capo_dataexchange.types.list_of_lf_tag_values
 
-    out["TagValues"] = capo_dataexchange.types.list_of_lf_tag_values.serialize_json(
+    out["TagValues"] = capo_dataexchange.types.list_of_lf_tag_values._serialize_json(
         value["tag_values"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> LFTag:
+def _deserialize_json(data: dict) -> LFTag:
     out: LFTag = {}  # type: ignore[typeddict-item]
     if data.get("TagKey") is not None:
         out["tag_key"] = data["TagKey"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> LFTag:
         import capo_dataexchange.types.list_of_lf_tag_values
 
         out["tag_values"] = (
-            capo_dataexchange.types.list_of_lf_tag_values.deserialize_json(
+            capo_dataexchange.types.list_of_lf_tag_values._deserialize_json(
                 data["TagValues"]
             )
         )

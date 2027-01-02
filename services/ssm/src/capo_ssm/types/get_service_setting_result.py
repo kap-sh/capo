@@ -14,13 +14,13 @@ class GetServiceSettingResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetServiceSettingResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetServiceSettingResult:
     out: GetServiceSettingResult = {}  # type: ignore[typeddict-item]
     if data.get("ServiceSetting") is not None:
         import capo_ssm.types.service_setting
 
         out["service_setting"] = (
-            capo_ssm.types.service_setting.deserialize_aws_json_1_1(
+            capo_ssm.types.service_setting._deserialize_aws_json_1_1(
                 data["ServiceSetting"]
             )
         )

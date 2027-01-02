@@ -33,15 +33,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerException":
-            raise capo_athena.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_athena.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_athena.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_athena.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_athena.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_athena.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case _:
@@ -108,7 +108,7 @@ def build_request(
     url = url.replace(
         "{TableName}",
         quote(
-            capo_athena.types.system_table_name.serialize_json(input_["table_name"]),
+            capo_athena.types.system_table_name._serialize_json(input_["table_name"]),
             safe="",
         ),
     )

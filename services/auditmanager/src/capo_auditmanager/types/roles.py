@@ -9,21 +9,21 @@ Roles: TypeAlias = list["capo_auditmanager.types.role.Role"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Roles) -> list:
+def _serialize_json(value: Roles) -> list:
     import capo_auditmanager.types.role
 
     out: list = []
     for item in value:
-        out.append(capo_auditmanager.types.role.serialize_json(item))
+        out.append(capo_auditmanager.types.role._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> Roles:
+def _deserialize_json(data: list) -> Roles:
     import capo_auditmanager.types.role
 
     out: Roles = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_auditmanager.types.role.deserialize_json(item))
+        out.append(capo_auditmanager.types.role._deserialize_json(item))
     return out

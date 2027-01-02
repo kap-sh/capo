@@ -20,7 +20,7 @@ class AssociateEntityToThingRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateEntityToThingRequest) -> dict:
+def _serialize_aws_json_1_1(value: AssociateEntityToThingRequest) -> dict:
     out: dict = {}
     out["thingName"] = value["thing_name"]
     out["entityId"] = value["entity_id"]

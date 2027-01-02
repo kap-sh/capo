@@ -11,20 +11,20 @@ PermissionTemplateParameterDeclarationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PermissionTemplateParameterDeclarationList) -> list:
+def _serialize_json(value: PermissionTemplateParameterDeclarationList) -> list:
     import capo_ram.types.permission_template_parameter_declaration
 
     out: list = []
     for item in value:
         out.append(
-            capo_ram.types.permission_template_parameter_declaration.serialize_json(
+            capo_ram.types.permission_template_parameter_declaration._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> PermissionTemplateParameterDeclarationList:
+def _deserialize_json(data: list) -> PermissionTemplateParameterDeclarationList:
     import capo_ram.types.permission_template_parameter_declaration
 
     out: PermissionTemplateParameterDeclarationList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> PermissionTemplateParameterDeclarationList:
         if item is None:
             continue
         out.append(
-            capo_ram.types.permission_template_parameter_declaration.deserialize_json(
+            capo_ram.types.permission_template_parameter_declaration._deserialize_json(
                 item
             )
         )

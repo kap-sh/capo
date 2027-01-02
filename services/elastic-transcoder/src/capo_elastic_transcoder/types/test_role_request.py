@@ -22,14 +22,14 @@ class TestRoleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestRoleRequest) -> dict:
+def _serialize_json(value: TestRoleRequest) -> dict:
     out: dict = {}
     out["Role"] = value["role"]
     out["InputBucket"] = value["input_bucket"]
     out["OutputBucket"] = value["output_bucket"]
     import capo_elastic_transcoder.types.sns_topics
 
-    out["Topics"] = capo_elastic_transcoder.types.sns_topics.serialize_json(
+    out["Topics"] = capo_elastic_transcoder.types.sns_topics._serialize_json(
         value["topics"]
     )
     return out

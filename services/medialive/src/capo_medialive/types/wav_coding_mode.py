@@ -12,9 +12,9 @@ WavCodingMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WavCodingMode) -> str:
+def _serialize_json(value: WavCodingMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> WavCodingMode:
+def _deserialize_json(data: str) -> WavCodingMode:
     return cast(WavCodingMode, data)

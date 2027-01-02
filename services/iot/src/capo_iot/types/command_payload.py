@@ -17,12 +17,12 @@ class CommandPayload(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommandPayload) -> dict:
+def _serialize_json(value: CommandPayload) -> dict:
     out: dict = {}
     if "content" in value:
         import capo_iot.types.command_payload_blob
 
-        out["content"] = capo_iot.types.command_payload_blob.serialize_json(
+        out["content"] = capo_iot.types.command_payload_blob._serialize_json(
             value["content"]
         )
     if "content_type" in value:
@@ -30,12 +30,12 @@ def serialize_json(value: CommandPayload) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CommandPayload:
+def _deserialize_json(data: dict) -> CommandPayload:
     out: CommandPayload = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:
         import capo_iot.types.command_payload_blob
 
-        out["content"] = capo_iot.types.command_payload_blob.deserialize_json(
+        out["content"] = capo_iot.types.command_payload_blob._deserialize_json(
             data["content"]
         )
     if data.get("contentType") is not None:

@@ -19,13 +19,13 @@ class DefaultExportDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultExportDestination) -> dict:
+def _serialize_json(value: DefaultExportDestination) -> dict:
     out: dict = {}
     if "destination_type" in value:
         import capo_auditmanager.types.export_destination_type
 
         out["destinationType"] = (
-            capo_auditmanager.types.export_destination_type.serialize_json(
+            capo_auditmanager.types.export_destination_type._serialize_json(
                 value["destination_type"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: DefaultExportDestination) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DefaultExportDestination:
+def _deserialize_json(data: dict) -> DefaultExportDestination:
     out: DefaultExportDestination = {}  # type: ignore[typeddict-item]
     if data.get("destinationType") is not None:
         import capo_auditmanager.types.export_destination_type
 
         out["destination_type"] = (
-            capo_auditmanager.types.export_destination_type.deserialize_json(
+            capo_auditmanager.types.export_destination_type._deserialize_json(
                 data["destinationType"]
             )
         )

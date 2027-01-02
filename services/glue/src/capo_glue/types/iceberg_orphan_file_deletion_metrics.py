@@ -23,7 +23,7 @@ class IcebergOrphanFileDeletionMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IcebergOrphanFileDeletionMetrics:
+def _deserialize_aws_json_1_1(data: dict) -> IcebergOrphanFileDeletionMetrics:
     out: IcebergOrphanFileDeletionMetrics = {}  # type: ignore[typeddict-item]
     if data.get("NumberOfOrphanFilesDeleted") is not None:
         out["number_of_orphan_files_deleted"] = data["NumberOfOrphanFilesDeleted"]

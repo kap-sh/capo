@@ -14,7 +14,7 @@ class GetXssMatchSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetXssMatchSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetXssMatchSetRequest) -> dict:
     out: dict = {}
     out["XssMatchSetId"] = value["xss_match_set_id"]
     return out

@@ -33,14 +33,14 @@ class ListTrafficPolicyInstancesByHostedZoneResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListTrafficPolicyInstancesByHostedZoneResponse:
+def _deserialize_xml(el: Element) -> ListTrafficPolicyInstancesByHostedZoneResponse:
     out: ListTrafficPolicyInstancesByHostedZoneResponse = {}  # type: ignore[typeddict-item]
     child_traffic_policy_instances = el.find("TrafficPolicyInstances")
     if child_traffic_policy_instances is not None:
         import capo_route_53.types.traffic_policy_instances
 
         out["traffic_policy_instances"] = (
-            capo_route_53.types.traffic_policy_instances.deserialize_xml(
+            capo_route_53.types.traffic_policy_instances._deserialize_xml(
                 child_traffic_policy_instances
             )
         )
@@ -60,7 +60,7 @@ def deserialize_xml(el: Element) -> ListTrafficPolicyInstancesByHostedZoneRespon
         import capo_route_53.types.rr_type
 
         out["traffic_policy_instance_type_marker"] = (
-            capo_route_53.types.rr_type.deserialize_xml(
+            capo_route_53.types.rr_type._deserialize_xml(
                 child_traffic_policy_instance_type_marker
             )
         )

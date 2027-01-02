@@ -16,7 +16,7 @@ class HubContentStepMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> HubContentStepMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> HubContentStepMetadata:
     out: HubContentStepMetadata = {}  # type: ignore[typeddict-item]
     if data.get("HubArn") is not None:
         out["hub_arn"] = data["HubArn"]

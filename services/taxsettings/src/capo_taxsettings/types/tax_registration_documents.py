@@ -11,12 +11,12 @@ TaxRegistrationDocuments: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaxRegistrationDocuments) -> list:
+def _serialize_json(value: TaxRegistrationDocuments) -> list:
     import capo_taxsettings.types.tax_registration_document
 
     out: list = []
     for item in value:
         out.append(
-            capo_taxsettings.types.tax_registration_document.serialize_json(item)
+            capo_taxsettings.types.tax_registration_document._serialize_json(item)
         )
     return out

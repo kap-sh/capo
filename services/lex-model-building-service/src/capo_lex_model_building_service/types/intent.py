@@ -17,14 +17,14 @@ class Intent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Intent) -> dict:
+def _serialize_json(value: Intent) -> dict:
     out: dict = {}
     out["intentName"] = value["intent_name"]
     out["intentVersion"] = value["intent_version"]
     return out
 
 
-def deserialize_json(data: dict) -> Intent:
+def _deserialize_json(data: dict) -> Intent:
     out: Intent = {}  # type: ignore[typeddict-item]
     if data.get("intentName") is not None:
         out["intent_name"] = data["intentName"]

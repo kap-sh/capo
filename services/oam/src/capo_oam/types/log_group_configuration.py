@@ -14,13 +14,13 @@ class LogGroupConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogGroupConfiguration) -> dict:
+def _serialize_json(value: LogGroupConfiguration) -> dict:
     out: dict = {}
     out["Filter"] = value["filter"]
     return out
 
 
-def deserialize_json(data: dict) -> LogGroupConfiguration:
+def _deserialize_json(data: dict) -> LogGroupConfiguration:
     out: LogGroupConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Filter") is not None:
         out["filter"] = data["Filter"]

@@ -31,7 +31,7 @@ class ImageSetsMetadataSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImageSetsMetadataSummary:
+def _deserialize_json(data: dict) -> ImageSetsMetadataSummary:
     out: ImageSetsMetadataSummary = {}  # type: ignore[typeddict-item]
     if data.get("imageSetId") is not None:
         out["image_set_id"] = data["imageSetId"]
@@ -42,31 +42,31 @@ def deserialize_json(data: dict) -> ImageSetsMetadataSummary:
     if data.get("createdAt") is not None:
         import capo_medical_imaging.types.date
 
-        out["created_at"] = capo_medical_imaging.types.date.deserialize_json(
+        out["created_at"] = capo_medical_imaging.types.date._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_medical_imaging.types.date
 
-        out["updated_at"] = capo_medical_imaging.types.date.deserialize_json(
+        out["updated_at"] = capo_medical_imaging.types.date._deserialize_json(
             data["updatedAt"]
         )
     if data.get("lastAccessedAt") is not None:
         import capo_medical_imaging.types.date
 
-        out["last_accessed_at"] = capo_medical_imaging.types.date.deserialize_json(
+        out["last_accessed_at"] = capo_medical_imaging.types.date._deserialize_json(
             data["lastAccessedAt"]
         )
     if data.get("storageTier") is not None:
         import capo_medical_imaging.types.storage_tier
 
-        out["storage_tier"] = capo_medical_imaging.types.storage_tier.deserialize_json(
+        out["storage_tier"] = capo_medical_imaging.types.storage_tier._deserialize_json(
             data["storageTier"]
         )
     if data.get("DICOMTags") is not None:
         import capo_medical_imaging.types.dicom_tags
 
-        out["dicom_tags"] = capo_medical_imaging.types.dicom_tags.deserialize_json(
+        out["dicom_tags"] = capo_medical_imaging.types.dicom_tags._deserialize_json(
             data["DICOMTags"]
         )
     if data.get("isPrimary") is not None:
@@ -74,12 +74,12 @@ def deserialize_json(data: dict) -> ImageSetsMetadataSummary:
     return out
 
 
-def redact_sensitive(value: ImageSetsMetadataSummary) -> dict[str, Any]:
+def _redact_sensitive(value: ImageSetsMetadataSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "dicom_tags" in value:
         import capo_medical_imaging.types.dicom_tags
 
-        out["dicom_tags"] = capo_medical_imaging.types.dicom_tags.redact_sensitive(
+        out["dicom_tags"] = capo_medical_imaging.types.dicom_tags._redact_sensitive(
             value["dicom_tags"]
         )
     return out

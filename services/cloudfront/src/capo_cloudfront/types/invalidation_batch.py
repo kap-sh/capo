@@ -20,21 +20,21 @@ class InvalidationBatch(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: InvalidationBatch, parent: Element, tag: str) -> None:
+def _serialize_xml(value: InvalidationBatch, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.paths
 
-    capo_cloudfront.types.paths.serialize_xml(value["paths"], el, "Paths")
+    capo_cloudfront.types.paths._serialize_xml(value["paths"], el, "Paths")
     SubElement(el, "CallerReference").text = str(value["caller_reference"])
 
 
-def deserialize_xml(el: Element) -> InvalidationBatch:
+def _deserialize_xml(el: Element) -> InvalidationBatch:
     out: InvalidationBatch = {}  # type: ignore[typeddict-item]
     child_paths = el.find("Paths")
     if child_paths is not None:
         import capo_cloudfront.types.paths
 
-        out["paths"] = capo_cloudfront.types.paths.deserialize_xml(child_paths)
+        out["paths"] = capo_cloudfront.types.paths._deserialize_xml(child_paths)
     else:
         raise DeserializationError("InvalidationBatch.paths required")
     child_caller_reference = el.find("CallerReference")

@@ -11,7 +11,7 @@ RuleExecutionDetailList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RuleExecutionDetailList:
+def _deserialize_aws_json_1_1(data: list) -> RuleExecutionDetailList:
     import capo_codepipeline.types.rule_execution_detail
 
     out: RuleExecutionDetailList = []
@@ -19,18 +19,22 @@ def deserialize_aws_json_1_1(data: list) -> RuleExecutionDetailList:
         if item is None:
             continue
         out.append(
-            capo_codepipeline.types.rule_execution_detail.deserialize_aws_json_1_1(item)
+            capo_codepipeline.types.rule_execution_detail._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> RuleExecutionDetailList:
+def _deserialize_cbor(data: list) -> RuleExecutionDetailList:
     import capo_codepipeline.types.rule_execution_detail
 
     out: RuleExecutionDetailList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codepipeline.types.rule_execution_detail.deserialize_cbor(item))
+        out.append(
+            capo_codepipeline.types.rule_execution_detail._deserialize_cbor(item)
+        )
     return out

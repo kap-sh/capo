@@ -9,7 +9,7 @@ class PersistentStorage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PersistentStorage:
+def _deserialize_json(data: dict) -> PersistentStorage:
     out: PersistentStorage = {}  # type: ignore[typeddict-item]
     if data.get("sizeInGiB") is not None:
         out["size_in_gi_b"] = data["sizeInGiB"]

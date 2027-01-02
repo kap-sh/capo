@@ -68,40 +68,40 @@ class MediaPackageV2GroupSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaPackageV2GroupSettings) -> dict:
+def _serialize_json(value: MediaPackageV2GroupSettings) -> dict:
     out: dict = {}
     if "caption_language_mappings" in value:
         import capo_medialive.types.__list_of_caption_language_mapping
 
         out["captionLanguageMappings"] = (
-            capo_medialive.types.__list_of_caption_language_mapping.serialize_json(
+            capo_medialive.types.__list_of_caption_language_mapping._serialize_json(
                 value["caption_language_mappings"]
             )
         )
     if "id3_behavior" in value:
         import capo_medialive.types.cmaf_id3_behavior
 
-        out["id3Behavior"] = capo_medialive.types.cmaf_id3_behavior.serialize_json(
+        out["id3Behavior"] = capo_medialive.types.cmaf_id3_behavior._serialize_json(
             value["id3_behavior"]
         )
     if "klv_behavior" in value:
         import capo_medialive.types.cmaf_klv_behavior
 
-        out["klvBehavior"] = capo_medialive.types.cmaf_klv_behavior.serialize_json(
+        out["klvBehavior"] = capo_medialive.types.cmaf_klv_behavior._serialize_json(
             value["klv_behavior"]
         )
     if "nielsen_id3_behavior" in value:
         import capo_medialive.types.cmaf_nielsen_id3_behavior
 
         out["nielsenId3Behavior"] = (
-            capo_medialive.types.cmaf_nielsen_id3_behavior.serialize_json(
+            capo_medialive.types.cmaf_nielsen_id3_behavior._serialize_json(
                 value["nielsen_id3_behavior"]
             )
         )
     if "scte35_type" in value:
         import capo_medialive.types.scte35_type
 
-        out["scte35Type"] = capo_medialive.types.scte35_type.serialize_json(
+        out["scte35Type"] = capo_medialive.types.scte35_type._serialize_json(
             value["scte35_type"]
         )
     if "segment_length" in value:
@@ -110,7 +110,7 @@ def serialize_json(value: MediaPackageV2GroupSettings) -> dict:
         import capo_medialive.types.cmaf_ingest_segment_length_units
 
         out["segmentLengthUnits"] = (
-            capo_medialive.types.cmaf_ingest_segment_length_units.serialize_json(
+            capo_medialive.types.cmaf_ingest_segment_length_units._serialize_json(
                 value["segment_length_units"]
             )
         )
@@ -118,7 +118,7 @@ def serialize_json(value: MediaPackageV2GroupSettings) -> dict:
         import capo_medialive.types.cmaf_timed_metadata_id3_frame
 
         out["timedMetadataId3Frame"] = (
-            capo_medialive.types.cmaf_timed_metadata_id3_frame.serialize_json(
+            capo_medialive.types.cmaf_timed_metadata_id3_frame._serialize_json(
                 value["timed_metadata_id3_frame"]
             )
         )
@@ -128,7 +128,7 @@ def serialize_json(value: MediaPackageV2GroupSettings) -> dict:
         import capo_medialive.types.cmaf_timed_metadata_passthrough
 
         out["timedMetadataPassthrough"] = (
-            capo_medialive.types.cmaf_timed_metadata_passthrough.serialize_json(
+            capo_medialive.types.cmaf_timed_metadata_passthrough._serialize_json(
                 value["timed_metadata_passthrough"]
             )
         )
@@ -136,7 +136,7 @@ def serialize_json(value: MediaPackageV2GroupSettings) -> dict:
         import capo_medialive.types.__list_of_media_package_additional_destinations
 
         out["additionalDestinations"] = (
-            capo_medialive.types.__list_of_media_package_additional_destinations.serialize_json(
+            capo_medialive.types.__list_of_media_package_additional_destinations._serialize_json(
                 value["additional_destinations"]
             )
         )
@@ -144,7 +144,7 @@ def serialize_json(value: MediaPackageV2GroupSettings) -> dict:
         import capo_medialive.types.media_package_v2_watermarking_settings
 
         out["watermarkingSettings"] = (
-            capo_medialive.types.media_package_v2_watermarking_settings.serialize_json(
+            capo_medialive.types.media_package_v2_watermarking_settings._serialize_json(
                 value["watermarking_settings"]
             )
         )
@@ -152,47 +152,47 @@ def serialize_json(value: MediaPackageV2GroupSettings) -> dict:
         import capo_medialive.types.media_package_v2_caption_language_setting
 
         out["captionLanguageSetting"] = (
-            capo_medialive.types.media_package_v2_caption_language_setting.serialize_json(
+            capo_medialive.types.media_package_v2_caption_language_setting._serialize_json(
                 value["caption_language_setting"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MediaPackageV2GroupSettings:
+def _deserialize_json(data: dict) -> MediaPackageV2GroupSettings:
     out: MediaPackageV2GroupSettings = {}  # type: ignore[typeddict-item]
     if data.get("captionLanguageMappings") is not None:
         import capo_medialive.types.__list_of_caption_language_mapping
 
         out["caption_language_mappings"] = (
-            capo_medialive.types.__list_of_caption_language_mapping.deserialize_json(
+            capo_medialive.types.__list_of_caption_language_mapping._deserialize_json(
                 data["captionLanguageMappings"]
             )
         )
     if data.get("id3Behavior") is not None:
         import capo_medialive.types.cmaf_id3_behavior
 
-        out["id3_behavior"] = capo_medialive.types.cmaf_id3_behavior.deserialize_json(
+        out["id3_behavior"] = capo_medialive.types.cmaf_id3_behavior._deserialize_json(
             data["id3Behavior"]
         )
     if data.get("klvBehavior") is not None:
         import capo_medialive.types.cmaf_klv_behavior
 
-        out["klv_behavior"] = capo_medialive.types.cmaf_klv_behavior.deserialize_json(
+        out["klv_behavior"] = capo_medialive.types.cmaf_klv_behavior._deserialize_json(
             data["klvBehavior"]
         )
     if data.get("nielsenId3Behavior") is not None:
         import capo_medialive.types.cmaf_nielsen_id3_behavior
 
         out["nielsen_id3_behavior"] = (
-            capo_medialive.types.cmaf_nielsen_id3_behavior.deserialize_json(
+            capo_medialive.types.cmaf_nielsen_id3_behavior._deserialize_json(
                 data["nielsenId3Behavior"]
             )
         )
     if data.get("scte35Type") is not None:
         import capo_medialive.types.scte35_type
 
-        out["scte35_type"] = capo_medialive.types.scte35_type.deserialize_json(
+        out["scte35_type"] = capo_medialive.types.scte35_type._deserialize_json(
             data["scte35Type"]
         )
     if data.get("segmentLength") is not None:
@@ -201,7 +201,7 @@ def deserialize_json(data: dict) -> MediaPackageV2GroupSettings:
         import capo_medialive.types.cmaf_ingest_segment_length_units
 
         out["segment_length_units"] = (
-            capo_medialive.types.cmaf_ingest_segment_length_units.deserialize_json(
+            capo_medialive.types.cmaf_ingest_segment_length_units._deserialize_json(
                 data["segmentLengthUnits"]
             )
         )
@@ -209,7 +209,7 @@ def deserialize_json(data: dict) -> MediaPackageV2GroupSettings:
         import capo_medialive.types.cmaf_timed_metadata_id3_frame
 
         out["timed_metadata_id3_frame"] = (
-            capo_medialive.types.cmaf_timed_metadata_id3_frame.deserialize_json(
+            capo_medialive.types.cmaf_timed_metadata_id3_frame._deserialize_json(
                 data["timedMetadataId3Frame"]
             )
         )
@@ -219,7 +219,7 @@ def deserialize_json(data: dict) -> MediaPackageV2GroupSettings:
         import capo_medialive.types.cmaf_timed_metadata_passthrough
 
         out["timed_metadata_passthrough"] = (
-            capo_medialive.types.cmaf_timed_metadata_passthrough.deserialize_json(
+            capo_medialive.types.cmaf_timed_metadata_passthrough._deserialize_json(
                 data["timedMetadataPassthrough"]
             )
         )
@@ -227,7 +227,7 @@ def deserialize_json(data: dict) -> MediaPackageV2GroupSettings:
         import capo_medialive.types.__list_of_media_package_additional_destinations
 
         out["additional_destinations"] = (
-            capo_medialive.types.__list_of_media_package_additional_destinations.deserialize_json(
+            capo_medialive.types.__list_of_media_package_additional_destinations._deserialize_json(
                 data["additionalDestinations"]
             )
         )
@@ -235,7 +235,7 @@ def deserialize_json(data: dict) -> MediaPackageV2GroupSettings:
         import capo_medialive.types.media_package_v2_watermarking_settings
 
         out["watermarking_settings"] = (
-            capo_medialive.types.media_package_v2_watermarking_settings.deserialize_json(
+            capo_medialive.types.media_package_v2_watermarking_settings._deserialize_json(
                 data["watermarkingSettings"]
             )
         )
@@ -243,7 +243,7 @@ def deserialize_json(data: dict) -> MediaPackageV2GroupSettings:
         import capo_medialive.types.media_package_v2_caption_language_setting
 
         out["caption_language_setting"] = (
-            capo_medialive.types.media_package_v2_caption_language_setting.deserialize_json(
+            capo_medialive.types.media_package_v2_caption_language_setting._deserialize_json(
                 data["captionLanguageSetting"]
             )
         )

@@ -9,12 +9,12 @@ JobLogs: TypeAlias = list["capo_drs.types.job_log.JobLog"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> JobLogs:
+def _deserialize_json(data: list) -> JobLogs:
     import capo_drs.types.job_log
 
     out: JobLogs = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_drs.types.job_log.deserialize_json(item))
+        out.append(capo_drs.types.job_log._deserialize_json(item))
     return out

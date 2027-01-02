@@ -16,7 +16,7 @@ class Media(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Media) -> dict:
+def _serialize_aws_json_1_1(value: Media) -> dict:
     out: dict = {}
     if "media_file_uri" in value:
         out["MediaFileUri"] = value["media_file_uri"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: Media) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Media:
+def _deserialize_aws_json_1_1(data: dict) -> Media:
     out: Media = {}  # type: ignore[typeddict-item]
     if data.get("MediaFileUri") is not None:
         out["media_file_uri"] = data["MediaFileUri"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> Media:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Media) -> dict:
+def _serialize_cbor(value: Media) -> dict:
     out: dict = {}
     if "media_file_uri" in value:
         out["MediaFileUri"] = value["media_file_uri"]
@@ -44,7 +44,7 @@ def serialize_cbor(value: Media) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> Media:
+def _deserialize_cbor(data: dict) -> Media:
     out: Media = {}  # type: ignore[typeddict-item]
     if data.get("MediaFileUri") is not None:
         out["media_file_uri"] = data["MediaFileUri"]

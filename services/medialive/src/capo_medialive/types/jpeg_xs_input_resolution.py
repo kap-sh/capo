@@ -7,9 +7,9 @@ JpegXsInputResolution: TypeAlias = Literal["HD",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JpegXsInputResolution) -> str:
+def _serialize_json(value: JpegXsInputResolution) -> str:
     return value
 
 
-def deserialize_json(data: str) -> JpegXsInputResolution:
+def _deserialize_json(data: str) -> JpegXsInputResolution:
     return cast(JpegXsInputResolution, data)

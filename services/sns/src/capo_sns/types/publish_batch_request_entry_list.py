@@ -11,7 +11,7 @@ PublishBatchRequestEntryList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PublishBatchRequestEntryList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_sns.types.publish_batch_request_entry
@@ -20,12 +20,12 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_sns.types.publish_batch_request_entry.serialize_query(
+        capo_sns.types.publish_batch_request_entry._serialize_query(
             item, pairs, f"{prefix}.member.{n}"
         )
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: PublishBatchRequestEntryList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_sns.types.publish_batch_request_entry
@@ -34,6 +34,6 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_sns.types.publish_batch_request_entry.serialize_query(
+        capo_sns.types.publish_batch_request_entry._serialize_query(
             item, pairs, f"{prefix}.{n}"
         )

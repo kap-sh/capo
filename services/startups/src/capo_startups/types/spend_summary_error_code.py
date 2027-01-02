@@ -12,5 +12,5 @@ SpendSummaryErrorCode: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> SpendSummaryErrorCode:
+def _deserialize_cbor(data: str) -> SpendSummaryErrorCode:
     return cast(SpendSummaryErrorCode, data)

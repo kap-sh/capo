@@ -18,7 +18,7 @@ class GetProxyConfigurationContentsRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetProxyConfigurationContentsRequest) -> dict:
+def _serialize_cbor(value: GetProxyConfigurationContentsRequest) -> dict:
     out: dict = {}
     out["proxyIdentifier"] = value["proxy_identifier"]
     if "include_config_file" in value:

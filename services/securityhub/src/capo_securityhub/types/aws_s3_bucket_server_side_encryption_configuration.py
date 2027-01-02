@@ -16,26 +16,26 @@ class AwsS3BucketServerSideEncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsS3BucketServerSideEncryptionConfiguration) -> dict:
+def _serialize_json(value: AwsS3BucketServerSideEncryptionConfiguration) -> dict:
     out: dict = {}
     if "rules" in value:
         import capo_securityhub.types.aws_s3_bucket_server_side_encryption_rules
 
         out["Rules"] = (
-            capo_securityhub.types.aws_s3_bucket_server_side_encryption_rules.serialize_json(
+            capo_securityhub.types.aws_s3_bucket_server_side_encryption_rules._serialize_json(
                 value["rules"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsS3BucketServerSideEncryptionConfiguration:
+def _deserialize_json(data: dict) -> AwsS3BucketServerSideEncryptionConfiguration:
     out: AwsS3BucketServerSideEncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Rules") is not None:
         import capo_securityhub.types.aws_s3_bucket_server_side_encryption_rules
 
         out["rules"] = (
-            capo_securityhub.types.aws_s3_bucket_server_side_encryption_rules.deserialize_json(
+            capo_securityhub.types.aws_s3_bucket_server_side_encryption_rules._deserialize_json(
                 data["Rules"]
             )
         )

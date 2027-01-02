@@ -20,12 +20,12 @@ class PutTableBucketReplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutTableBucketReplicationRequest) -> dict:
+def _serialize_json(value: PutTableBucketReplicationRequest) -> dict:
     out: dict = {}
     import capo_s3tables.types.table_bucket_replication_configuration
 
     out["configuration"] = (
-        capo_s3tables.types.table_bucket_replication_configuration.serialize_json(
+        capo_s3tables.types.table_bucket_replication_configuration._serialize_json(
             value["configuration"]
         )
     )

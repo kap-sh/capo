@@ -19,13 +19,13 @@ class DescribeOutpostLagsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeOutpostLagsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeOutpostLagsResult:
     out: DescribeOutpostLagsResult = {}  # type: ignore[typeddict-item]
     child_outpost_lags = el.find("outpostLagSet")
     if child_outpost_lags is not None:
         import capo_ec2.types.outpost_lag_set
 
-        out["outpost_lags"] = capo_ec2.types.outpost_lag_set.deserialize_ec2_query(
+        out["outpost_lags"] = capo_ec2.types.outpost_lag_set._deserialize_ec2_query(
             child_outpost_lags
         )
     child_next_token = el.find("nextToken")

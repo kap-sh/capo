@@ -81,7 +81,7 @@ class CreateResourceConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateResourceConfigurationResponse:
+def _deserialize_json(data: dict) -> CreateResourceConfigurationResponse:
     out: CreateResourceConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -97,20 +97,20 @@ def deserialize_json(data: dict) -> CreateResourceConfigurationResponse:
         import capo_vpc_lattice.types.resource_configuration_type
 
         out["type"] = (
-            capo_vpc_lattice.types.resource_configuration_type.deserialize_json(
+            capo_vpc_lattice.types.resource_configuration_type._deserialize_json(
                 data["type"]
             )
         )
     if data.get("portRanges") is not None:
         import capo_vpc_lattice.types.port_range_list
 
-        out["port_ranges"] = capo_vpc_lattice.types.port_range_list.deserialize_json(
+        out["port_ranges"] = capo_vpc_lattice.types.port_range_list._deserialize_json(
             data["portRanges"]
         )
     if data.get("protocol") is not None:
         import capo_vpc_lattice.types.protocol_type
 
-        out["protocol"] = capo_vpc_lattice.types.protocol_type.deserialize_json(
+        out["protocol"] = capo_vpc_lattice.types.protocol_type._deserialize_json(
             data["protocol"]
         )
     if data.get("status") is not None:
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> CreateResourceConfigurationResponse:
         import capo_vpc_lattice.types.resource_configuration_definition
 
         out["resource_configuration_definition"] = (
-            capo_vpc_lattice.types.resource_configuration_definition.deserialize_json(
+            capo_vpc_lattice.types.resource_configuration_definition._deserialize_json(
                 data["resourceConfigurationDefinition"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> CreateResourceConfigurationResponse:
     if data.get("createdAt") is not None:
         import capo_vpc_lattice.types.timestamp
 
-        out["created_at"] = capo_vpc_lattice.types.timestamp.deserialize_json(
+        out["created_at"] = capo_vpc_lattice.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("failureReason") is not None:

@@ -11,18 +11,18 @@ RegionalJobAttachmentSettings: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegionalJobAttachmentSettings) -> list:
+def _serialize_json(value: RegionalJobAttachmentSettings) -> list:
     import capo_deadline.types.regional_job_attachment_setting
 
     out: list = []
     for item in value:
         out.append(
-            capo_deadline.types.regional_job_attachment_setting.serialize_json(item)
+            capo_deadline.types.regional_job_attachment_setting._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> RegionalJobAttachmentSettings:
+def _deserialize_json(data: list) -> RegionalJobAttachmentSettings:
     import capo_deadline.types.regional_job_attachment_setting
 
     out: RegionalJobAttachmentSettings = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> RegionalJobAttachmentSettings:
         if item is None:
             continue
         out.append(
-            capo_deadline.types.regional_job_attachment_setting.deserialize_json(item)
+            capo_deadline.types.regional_job_attachment_setting._deserialize_json(item)
         )
     return out

@@ -386,7 +386,7 @@ class AsyncAmplifyGen3Client:
         self.network_connector = AsyncNetworkConnector(self)
         self.source_upload = AsyncSourceUpload(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncAmplifyGen3ClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -454,7 +454,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGitConnection")
         )
         input_: capo_amplifygen3.types.delete_git_connection_request.DeleteGitConnectionRequest = {
@@ -506,7 +506,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIdentityProviderConfig")
         )
         input_: capo_amplifygen3.types.delete_identity_provider_config_request.DeleteIdentityProviderConfigRequest = {
@@ -559,7 +559,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableAccessControl")
         )
         input_: capo_amplifygen3.types.disable_access_control_request.DisableAccessControlRequest = {
@@ -626,7 +626,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableAccessControl")
         )
         input_: capo_amplifygen3.types.enable_access_control_request.EnableAccessControlRequest = {
@@ -685,7 +685,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccessControl")
         )
         input_: capo_amplifygen3.types.get_access_control_request.GetAccessControlRequest = {
@@ -743,9 +743,9 @@ class AsyncAmplifyGen3Client:
         ) -> dict[str, Any]:
             import capo_amplifygen3.types.get_api_key_response
 
-            return capo_amplifygen3.types.get_api_key_response.redact_sensitive(output)
+            return capo_amplifygen3.types.get_api_key_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetApiKey", redact_output=_redact_output),
         )
@@ -809,7 +809,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFile")
         )
         input_: capo_amplifygen3.types.get_file_request.GetFileRequest = {
@@ -877,7 +877,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFolder")
         )
         input_: capo_amplifygen3.types.get_folder_request.GetFolderRequest = {
@@ -933,7 +933,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIdentityProviderConfig")
         )
         input_: capo_amplifygen3.types.get_identity_provider_config_request.GetIdentityProviderConfigRequest = {
@@ -983,7 +983,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRestoreWindow")
         )
         input_: capo_amplifygen3.types.get_restore_window_request.GetRestoreWindowRequest = {
@@ -1037,7 +1037,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccessControls")
         )
         input_: capo_amplifygen3.types.list_access_controls_request.ListAccessControlsRequest = {
@@ -1121,7 +1121,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApiKeys")
         )
         input_: capo_amplifygen3.types.list_api_keys_request.ListApiKeysRequest = {
@@ -1204,7 +1204,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDomainAssociationsForAccount")
         )
         input_: capo_amplifygen3.types.list_domain_associations_for_account_request.ListDomainAssociationsForAccountRequest = {}
@@ -1290,7 +1290,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGitBranches")
         )
         input_: capo_amplifygen3.types.list_git_branches_request.ListGitBranchesRequest = {
@@ -1381,7 +1381,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGitConnections")
         )
         input_: capo_amplifygen3.types.list_git_connections_request.ListGitConnectionsRequest = {}
@@ -1456,7 +1456,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIntegrationTypes")
         )
         input_: capo_amplifygen3.types.list_integration_types_request.ListIntegrationTypesRequest = {}
@@ -1533,7 +1533,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPlanViolations")
         )
         input_: capo_amplifygen3.types.list_plan_violations_request.ListPlanViolationsRequest = {
@@ -1617,7 +1617,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRepositories")
         )
         input_: capo_amplifygen3.types.list_repositories_request.ListRepositoriesRequest = {
@@ -1698,7 +1698,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_amplifygen3.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1762,11 +1762,11 @@ class AsyncAmplifyGen3Client:
         ) -> dict[str, Any]:
             import capo_amplifygen3.types.put_identity_provider_config_request
 
-            return capo_amplifygen3.types.put_identity_provider_config_request.redact_sensitive(
+            return capo_amplifygen3.types.put_identity_provider_config_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutIdentityProviderConfig", redact_input=_redact_input),
         )
@@ -1827,7 +1827,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetCache")
         )
         input_: capo_amplifygen3.types.reset_cache_input.ResetCacheInput = {
@@ -1884,7 +1884,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreBranch")
         )
         input_: capo_amplifygen3.types.restore_branch_request.RestoreBranchRequest = {
@@ -1937,7 +1937,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokeApiKey")
         )
         input_: capo_amplifygen3.types.revoke_api_key_request.RevokeApiKeyRequest = {
@@ -1995,11 +1995,11 @@ class AsyncAmplifyGen3Client:
         ) -> dict[str, Any]:
             import capo_amplifygen3.types.rotate_identity_provider_secret_request
 
-            return capo_amplifygen3.types.rotate_identity_provider_secret_request.redact_sensitive(
+            return capo_amplifygen3.types.rotate_identity_provider_secret_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RotateIdentityProviderSecret", redact_input=_redact_input
@@ -2054,7 +2054,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartAuthorizationFlow")
         )
         input_: capo_amplifygen3.types.start_authorization_flow_request.StartAuthorizationFlowRequest = {
@@ -2115,7 +2115,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartCacheRevalidation")
         )
         input_: capo_amplifygen3.types.start_cache_revalidation_input.StartCacheRevalidationInput = {
@@ -2172,7 +2172,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_amplifygen3.types.tag_resource_request.TagResourceRequest = {
@@ -2225,7 +2225,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_amplifygen3.types.untag_resource_request.UntagResourceRequest = {
@@ -2291,7 +2291,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccessControl")
         )
         input_: capo_amplifygen3.types.update_access_control_request.UpdateAccessControlRequest = {
@@ -2347,7 +2347,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApp")
         )
         input_: capo_amplifygen3.types.get_app_request.GetAppRequest = {
@@ -2411,7 +2411,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApp")
         )
         input_: capo_amplifygen3.types.update_app_request.UpdateAppRequest = {
@@ -2467,7 +2467,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApp")
         )
         input_: capo_amplifygen3.types.delete_app_request.DeleteAppRequest = {
@@ -2518,7 +2518,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApps")
         )
         input_: capo_amplifygen3.types.list_apps_request.ListAppsRequest = {}
@@ -2600,7 +2600,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptForkPullRequestDeployment")
         )
         input_: capo_amplifygen3.types.accept_fork_pull_request_deployment_request.AcceptForkPullRequestDeploymentRequest = {
@@ -2671,7 +2671,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApp")
         )
         input_: capo_amplifygen3.types.create_app_request.CreateAppRequest = {
@@ -2731,7 +2731,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBackendFromApp")
         )
         input_: capo_amplifygen3.types.delete_backend_from_app_request.DeleteBackendFromAppRequest = {
@@ -2785,7 +2785,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDeploymentsForApp")
         )
         input_: capo_amplifygen3.types.list_deployments_for_app_request.ListDeploymentsForAppRequest = {
@@ -2865,7 +2865,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResumeBackend")
         )
         input_: capo_amplifygen3.types.resume_backend_request.ResumeBackendRequest = {
@@ -2917,7 +2917,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDomainAssociation")
         )
         input_: capo_amplifygen3.types.get_domain_association_request.GetDomainAssociationRequest = {
@@ -2973,7 +2973,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDomainAssociation")
         )
         input_: capo_amplifygen3.types.update_domain_association_request.UpdateDomainAssociationRequest = {
@@ -3029,7 +3029,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDomainAssociation")
         )
         input_: capo_amplifygen3.types.delete_domain_association_request.DeleteDomainAssociationRequest = {
@@ -3084,7 +3084,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDomainAssociationsForApp")
         )
         input_: capo_amplifygen3.types.list_domain_associations_for_app_request.ListDomainAssociationsForAppRequest = {
@@ -3172,7 +3172,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDomainAssociation")
         )
         input_: capo_amplifygen3.types.create_domain_association_request.CreateDomainAssociationRequest = {
@@ -3233,7 +3233,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDomainConnectUrl")
         )
         input_: capo_amplifygen3.types.get_domain_connect_url_request.GetDomainConnectUrlRequest = {
@@ -3288,7 +3288,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEnvironment")
         )
         input_: capo_amplifygen3.types.get_environment_request.GetEnvironmentRequest = {
@@ -3375,7 +3375,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEnvironment")
         )
         input_: capo_amplifygen3.types.update_environment_request.UpdateEnvironmentRequest = {
@@ -3447,7 +3447,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEnvironment")
         )
         input_: capo_amplifygen3.types.delete_environment_request.DeleteEnvironmentRequest = {
@@ -3502,7 +3502,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEnvironments")
         )
         input_: capo_amplifygen3.types.list_environments_request.ListEnvironmentsRequest = {
@@ -3612,7 +3612,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEnvironment")
         )
         input_: capo_amplifygen3.types.create_environment_request.CreateEnvironmentRequest = {
@@ -3685,7 +3685,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEnvironmentVariables")
         )
         input_: capo_amplifygen3.types.delete_environment_variables_request.DeleteEnvironmentVariablesRequest = {
@@ -3743,7 +3743,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDeploymentsForEnvironment")
         )
         input_: capo_amplifygen3.types.list_deployments_for_environment_request.ListDeploymentsForEnvironmentRequest = {
@@ -3835,11 +3835,11 @@ class AsyncAmplifyGen3Client:
         ) -> dict[str, Any]:
             import capo_amplifygen3.types.list_environment_variables_response
 
-            return capo_amplifygen3.types.list_environment_variables_response.redact_sensitive(
+            return capo_amplifygen3.types.list_environment_variables_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListEnvironmentVariables", redact_output=_redact_output),
         )
@@ -3931,11 +3931,11 @@ class AsyncAmplifyGen3Client:
         ) -> dict[str, Any]:
             import capo_amplifygen3.types.put_environment_variables_request
 
-            return capo_amplifygen3.types.put_environment_variables_request.redact_sensitive(
+            return capo_amplifygen3.types.put_environment_variables_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutEnvironmentVariables", redact_input=_redact_input),
         )
@@ -3992,7 +3992,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAlias")
         )
         input_: capo_amplifygen3.types.get_alias_request.GetAliasRequest = {
@@ -4055,7 +4055,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAliasRouting")
         )
         input_: capo_amplifygen3.types.update_alias_routing_request.UpdateAliasRoutingRequest = {
@@ -4115,7 +4115,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAlias")
         )
         input_: capo_amplifygen3.types.delete_alias_request.DeleteAliasRequest = {
@@ -4173,7 +4173,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAliases")
         )
         input_: capo_amplifygen3.types.list_aliases_request.ListAliasesRequest = {
@@ -4259,7 +4259,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelGradualRollout")
         )
         input_: capo_amplifygen3.types.cancel_gradual_rollout_request.CancelGradualRolloutRequest = {
@@ -4315,7 +4315,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBranch")
         )
         input_: capo_amplifygen3.types.get_branch_request.GetBranchRequest = {
@@ -4372,7 +4372,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBranch")
         )
         input_: capo_amplifygen3.types.delete_branch_request.DeleteBranchRequest = {
@@ -4430,7 +4430,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBranches")
         )
         input_: capo_amplifygen3.types.list_branches_request.ListBranchesRequest = {
@@ -4529,7 +4529,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDeployment")
         )
         input_: capo_amplifygen3.types.create_deployment_request.CreateDeploymentRequest = {
@@ -4599,11 +4599,11 @@ class AsyncAmplifyGen3Client:
         ) -> dict[str, Any]:
             import capo_amplifygen3.types.get_deployment_response
 
-            return capo_amplifygen3.types.get_deployment_response.redact_sensitive(
+            return capo_amplifygen3.types.get_deployment_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDeployment", redact_output=_redact_output),
         )
@@ -4661,7 +4661,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDeployment")
         )
         input_: capo_amplifygen3.types.delete_deployment_request.DeleteDeploymentRequest = {
@@ -4731,11 +4731,11 @@ class AsyncAmplifyGen3Client:
         ) -> dict[str, Any]:
             import capo_amplifygen3.types.create_integration_configuration_request
 
-            return capo_amplifygen3.types.create_integration_configuration_request.redact_sensitive(
+            return capo_amplifygen3.types.create_integration_configuration_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateIntegrationConfiguration", redact_input=_redact_input
@@ -4800,11 +4800,11 @@ class AsyncAmplifyGen3Client:
         ) -> dict[str, Any]:
             import capo_amplifygen3.types.get_integration_configuration_response
 
-            return capo_amplifygen3.types.get_integration_configuration_response.redact_sensitive(
+            return capo_amplifygen3.types.get_integration_configuration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetIntegrationConfiguration", redact_output=_redact_output
@@ -4878,11 +4878,11 @@ class AsyncAmplifyGen3Client:
         ) -> dict[str, Any]:
             import capo_amplifygen3.types.update_integration_configuration_request
 
-            return capo_amplifygen3.types.update_integration_configuration_request.redact_sensitive(
+            return capo_amplifygen3.types.update_integration_configuration_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateIntegrationConfiguration", redact_input=_redact_input
@@ -4946,7 +4946,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIntegrationConfiguration")
         )
         input_: capo_amplifygen3.types.delete_integration_configuration_request.DeleteIntegrationConfigurationRequest = {
@@ -5002,11 +5002,11 @@ class AsyncAmplifyGen3Client:
         ) -> dict[str, Any]:
             import capo_amplifygen3.types.list_integration_configurations_response
 
-            return capo_amplifygen3.types.list_integration_configurations_response.redact_sensitive(
+            return capo_amplifygen3.types.list_integration_configurations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListIntegrationConfigurations", redact_output=_redact_output
@@ -5086,7 +5086,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIntegrationConnection")
         )
         input_: capo_amplifygen3.types.create_integration_connection_request.CreateIntegrationConnectionRequest = {
@@ -5137,7 +5137,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIntegrationConnection")
         )
         input_: capo_amplifygen3.types.get_integration_connection_request.GetIntegrationConnectionRequest = {
@@ -5187,7 +5187,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIntegrationConnection")
         )
         input_: capo_amplifygen3.types.delete_integration_connection_request.DeleteIntegrationConnectionRequest = {
@@ -5246,7 +5246,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIntegrationConnections")
         )
         input_: capo_amplifygen3.types.list_integration_connections_request.ListIntegrationConnectionsRequest = {}
@@ -5332,7 +5332,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetNetworkConnector")
         )
         input_: capo_amplifygen3.types.get_network_connector_request.GetNetworkConnectorRequest = {
@@ -5395,7 +5395,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateNetworkConnector")
         )
         input_: capo_amplifygen3.types.update_network_connector_request.UpdateNetworkConnectorRequest = {
@@ -5452,7 +5452,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNetworkConnector")
         )
         input_: capo_amplifygen3.types.delete_network_connector_request.DeleteNetworkConnectorRequest = {
@@ -5507,7 +5507,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNetworkConnectors")
         )
         input_: capo_amplifygen3.types.list_network_connectors_request.ListNetworkConnectorsRequest = {}
@@ -5596,7 +5596,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateNetworkConnector")
         )
         input_: capo_amplifygen3.types.create_network_connector_request.CreateNetworkConnectorRequest = {
@@ -5655,7 +5655,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEnvironmentsForNetworkConnector")
         )
         input_: capo_amplifygen3.types.get_environments_for_network_connector_request.GetEnvironmentsForNetworkConnectorRequest = {
@@ -5738,12 +5738,12 @@ class AsyncAmplifyGen3Client:
             import capo_amplifygen3.types.create_source_upload_response
 
             return (
-                capo_amplifygen3.types.create_source_upload_response.redact_sensitive(
+                capo_amplifygen3.types.create_source_upload_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateSourceUpload", redact_output=_redact_output),
         )
@@ -5799,11 +5799,11 @@ class AsyncAmplifyGen3Client:
         ) -> dict[str, Any]:
             import capo_amplifygen3.types.get_source_upload_response
 
-            return capo_amplifygen3.types.get_source_upload_response.redact_sensitive(
+            return capo_amplifygen3.types.get_source_upload_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSourceUpload", redact_output=_redact_output),
         )
@@ -5852,7 +5852,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSourceUpload")
         )
         input_: capo_amplifygen3.types.delete_source_upload_request.DeleteSourceUploadRequest = {
@@ -5905,7 +5905,7 @@ class AsyncAmplifyGen3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSourceUploads")
         )
         input_: capo_amplifygen3.types.list_source_uploads_request.ListSourceUploadsRequest = {}

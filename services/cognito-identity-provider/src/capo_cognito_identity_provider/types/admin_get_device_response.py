@@ -16,13 +16,13 @@ class AdminGetDeviceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AdminGetDeviceResponse:
+def _deserialize_aws_json_1_1(data: dict) -> AdminGetDeviceResponse:
     out: AdminGetDeviceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Device") is not None:
         import capo_cognito_identity_provider.types.device_type
 
         out["device"] = (
-            capo_cognito_identity_provider.types.device_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.device_type._deserialize_aws_json_1_1(
                 data["Device"]
             )
         )
@@ -31,13 +31,13 @@ def deserialize_aws_json_1_1(data: dict) -> AdminGetDeviceResponse:
     return out
 
 
-def redact_sensitive(value: AdminGetDeviceResponse) -> dict[str, Any]:
+def _redact_sensitive(value: AdminGetDeviceResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "device" in value:
         import capo_cognito_identity_provider.types.device_type
 
         out["device"] = (
-            capo_cognito_identity_provider.types.device_type.redact_sensitive(
+            capo_cognito_identity_provider.types.device_type._redact_sensitive(
                 value["device"]
             )
         )

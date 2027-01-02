@@ -120,7 +120,7 @@ class AnalysisTemplateResource:
             import capo_cleanrooms.types.create_analysis_template_input
 
             return (
-                capo_cleanrooms.types.create_analysis_template_input.redact_sensitive(
+                capo_cleanrooms.types.create_analysis_template_input._redact_sensitive(
                     input_
                 )
             )
@@ -131,12 +131,12 @@ class AnalysisTemplateResource:
             import capo_cleanrooms.types.create_analysis_template_output
 
             return (
-                capo_cleanrooms.types.create_analysis_template_output.redact_sensitive(
+                capo_cleanrooms.types.create_analysis_template_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAnalysisTemplate",
@@ -212,11 +212,11 @@ class AnalysisTemplateResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.get_analysis_template_output
 
-            return capo_cleanrooms.types.get_analysis_template_output.redact_sensitive(
+            return capo_cleanrooms.types.get_analysis_template_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetAnalysisTemplate", redact_output=_redact_output),
         )
@@ -279,12 +279,12 @@ class AnalysisTemplateResource:
             import capo_cleanrooms.types.update_analysis_template_output
 
             return (
-                capo_cleanrooms.types.update_analysis_template_output.redact_sensitive(
+                capo_cleanrooms.types.update_analysis_template_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateAnalysisTemplate", redact_output=_redact_output),
         )
@@ -339,7 +339,7 @@ class AnalysisTemplateResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAnalysisTemplate")
         )
         input_: capo_cleanrooms.types.delete_analysis_template_input.DeleteAnalysisTemplateInput = {
@@ -395,7 +395,7 @@ class AnalysisTemplateResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAnalysisTemplates")
         )
         input_: capo_cleanrooms.types.list_analysis_templates_input.ListAnalysisTemplatesInput = {
@@ -487,7 +487,7 @@ class AsyncAnalysisTemplateResource:
             import capo_cleanrooms.types.create_analysis_template_input
 
             return (
-                capo_cleanrooms.types.create_analysis_template_input.redact_sensitive(
+                capo_cleanrooms.types.create_analysis_template_input._redact_sensitive(
                     input_
                 )
             )
@@ -498,12 +498,12 @@ class AsyncAnalysisTemplateResource:
             import capo_cleanrooms.types.create_analysis_template_output
 
             return (
-                capo_cleanrooms.types.create_analysis_template_output.redact_sensitive(
+                capo_cleanrooms.types.create_analysis_template_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAnalysisTemplate",
@@ -580,11 +580,11 @@ class AsyncAnalysisTemplateResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.get_analysis_template_output
 
-            return capo_cleanrooms.types.get_analysis_template_output.redact_sensitive(
+            return capo_cleanrooms.types.get_analysis_template_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetAnalysisTemplate", redact_output=_redact_output),
         )
@@ -648,12 +648,12 @@ class AsyncAnalysisTemplateResource:
             import capo_cleanrooms.types.update_analysis_template_output
 
             return (
-                capo_cleanrooms.types.update_analysis_template_output.redact_sensitive(
+                capo_cleanrooms.types.update_analysis_template_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateAnalysisTemplate", redact_output=_redact_output),
         )
@@ -709,7 +709,7 @@ class AsyncAnalysisTemplateResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAnalysisTemplate")
         )
         input_: capo_cleanrooms.types.delete_analysis_template_input.DeleteAnalysisTemplateInput = {
@@ -766,7 +766,7 @@ class AsyncAnalysisTemplateResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAnalysisTemplates")
         )
         input_: capo_cleanrooms.types.list_analysis_templates_input.ListAnalysisTemplatesInput = {

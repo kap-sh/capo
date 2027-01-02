@@ -18,13 +18,13 @@ class IamPolicyConstraints(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IamPolicyConstraints) -> dict:
+def _serialize_aws_json_1_1(value: IamPolicyConstraints) -> dict:
     out: dict = {}
     if "source_ip" in value:
         import capo_sagemaker.types.enabled_or_disabled
 
         out["SourceIp"] = (
-            capo_sagemaker.types.enabled_or_disabled.serialize_aws_json_1_1(
+            capo_sagemaker.types.enabled_or_disabled._serialize_aws_json_1_1(
                 value["source_ip"]
             )
         )
@@ -32,20 +32,20 @@ def serialize_aws_json_1_1(value: IamPolicyConstraints) -> dict:
         import capo_sagemaker.types.enabled_or_disabled
 
         out["VpcSourceIp"] = (
-            capo_sagemaker.types.enabled_or_disabled.serialize_aws_json_1_1(
+            capo_sagemaker.types.enabled_or_disabled._serialize_aws_json_1_1(
                 value["vpc_source_ip"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IamPolicyConstraints:
+def _deserialize_aws_json_1_1(data: dict) -> IamPolicyConstraints:
     out: IamPolicyConstraints = {}  # type: ignore[typeddict-item]
     if data.get("SourceIp") is not None:
         import capo_sagemaker.types.enabled_or_disabled
 
         out["source_ip"] = (
-            capo_sagemaker.types.enabled_or_disabled.deserialize_aws_json_1_1(
+            capo_sagemaker.types.enabled_or_disabled._deserialize_aws_json_1_1(
                 data["SourceIp"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> IamPolicyConstraints:
         import capo_sagemaker.types.enabled_or_disabled
 
         out["vpc_source_ip"] = (
-            capo_sagemaker.types.enabled_or_disabled.deserialize_aws_json_1_1(
+            capo_sagemaker.types.enabled_or_disabled._deserialize_aws_json_1_1(
                 data["VpcSourceIp"]
             )
         )

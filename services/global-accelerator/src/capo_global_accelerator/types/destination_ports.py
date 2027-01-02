@@ -11,5 +11,5 @@ DestinationPorts: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DestinationPorts) -> list:
+def _serialize_aws_json_1_1(value: DestinationPorts) -> list:
     return list(value)

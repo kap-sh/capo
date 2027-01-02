@@ -9,9 +9,9 @@ ActionSubType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActionSubType) -> str:
+def _serialize_aws_json_1_1(value: ActionSubType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ActionSubType:
+def _deserialize_aws_json_1_1(data: str) -> ActionSubType:
     return cast(ActionSubType, data)

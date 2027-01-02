@@ -13,23 +13,23 @@ DBClusterParameterGroupList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterParameterGroupList:
+def _deserialize_query(el: Element) -> DBClusterParameterGroupList:
     import capo_neptune.types.db_cluster_parameter_group
 
     out: DBClusterParameterGroupList = []
     for child in el.findall("DBClusterParameterGroup"):
         out.append(
-            capo_neptune.types.db_cluster_parameter_group.deserialize_query(child)
+            capo_neptune.types.db_cluster_parameter_group._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DBClusterParameterGroupList:
+def _deserialize_query_flat(parent: Element, tag: str) -> DBClusterParameterGroupList:
     import capo_neptune.types.db_cluster_parameter_group
 
     out: DBClusterParameterGroupList = []
     for child in parent.findall(tag):
         out.append(
-            capo_neptune.types.db_cluster_parameter_group.deserialize_query(child)
+            capo_neptune.types.db_cluster_parameter_group._deserialize_query(child)
         )
     return out

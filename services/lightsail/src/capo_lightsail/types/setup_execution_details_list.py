@@ -11,7 +11,7 @@ SetupExecutionDetailsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SetupExecutionDetailsList:
+def _deserialize_aws_json_1_1(data: list) -> SetupExecutionDetailsList:
     import capo_lightsail.types.setup_execution_details
 
     out: SetupExecutionDetailsList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> SetupExecutionDetailsList:
         if item is None:
             continue
         out.append(
-            capo_lightsail.types.setup_execution_details.deserialize_aws_json_1_1(item)
+            capo_lightsail.types.setup_execution_details._deserialize_aws_json_1_1(item)
         )
     return out

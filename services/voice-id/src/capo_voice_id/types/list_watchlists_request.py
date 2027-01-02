@@ -22,7 +22,7 @@ class ListWatchlistsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListWatchlistsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListWatchlistsRequest) -> dict:
     out: dict = {}
     out["DomainId"] = value["domain_id"]
     if "max_results" in value:

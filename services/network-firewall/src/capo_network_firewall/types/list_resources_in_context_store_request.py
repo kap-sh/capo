@@ -27,14 +27,14 @@ class ListResourcesInContextStoreRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListResourcesInContextStoreRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListResourcesInContextStoreRequest) -> dict:
     out: dict = {}
     out["ContextStoreId"] = value["context_store_id"]
     if "filters" in value:
         import capo_network_firewall.types.context_filters
 
         out["Filters"] = (
-            capo_network_firewall.types.context_filters.serialize_aws_json_1_0(
+            capo_network_firewall.types.context_filters._serialize_aws_json_1_0(
                 value["filters"]
             )
         )
@@ -46,13 +46,13 @@ def serialize_aws_json_1_0(value: ListResourcesInContextStoreRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListResourcesInContextStoreRequest) -> dict:
+def _serialize_cbor(value: ListResourcesInContextStoreRequest) -> dict:
     out: dict = {}
     out["ContextStoreId"] = value["context_store_id"]
     if "filters" in value:
         import capo_network_firewall.types.context_filters
 
-        out["Filters"] = capo_network_firewall.types.context_filters.serialize_cbor(
+        out["Filters"] = capo_network_firewall.types.context_filters._serialize_cbor(
             value["filters"]
         )
     if "max_results" in value:

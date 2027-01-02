@@ -16,13 +16,13 @@ class ListSystemsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSystemsResponse:
+def _deserialize_json(data: dict) -> ListSystemsResponse:
     out: ListSystemsResponse = {}  # type: ignore[typeddict-item]
     if data.get("systemSummaries") is not None:
         import capo_resiliencehubv2.types.system_summary_list
 
         out["system_summaries"] = (
-            capo_resiliencehubv2.types.system_summary_list.deserialize_json(
+            capo_resiliencehubv2.types.system_summary_list._deserialize_json(
                 data["systemSummaries"]
             )
         )

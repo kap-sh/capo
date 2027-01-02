@@ -38,7 +38,7 @@ class ListJobsByConsumableResourceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListJobsByConsumableResourceSummary:
+def _deserialize_json(data: dict) -> ListJobsByConsumableResourceSummary:
     out: ListJobsByConsumableResourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:
         out["job_arn"] = data["jobArn"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> ListJobsByConsumableResourceSummary:
         import capo_batch.types.consumable_resource_properties
 
         out["consumable_resource_properties"] = (
-            capo_batch.types.consumable_resource_properties.deserialize_json(
+            capo_batch.types.consumable_resource_properties._deserialize_json(
                 data["consumableResourceProperties"]
             )
         )

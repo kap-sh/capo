@@ -38,7 +38,7 @@ class NotifyProvisionProductEngineWorkflowResultInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: NotifyProvisionProductEngineWorkflowResultInput,
 ) -> dict:
     out: dict = {}
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(
     import capo_service_catalog.types.engine_workflow_status
 
     out["Status"] = (
-        capo_service_catalog.types.engine_workflow_status.serialize_aws_json_1_1(
+        capo_service_catalog.types.engine_workflow_status._serialize_aws_json_1_1(
             value["status"]
         )
     )
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(
         import capo_service_catalog.types.engine_workflow_resource_identifier
 
         out["ResourceIdentifier"] = (
-            capo_service_catalog.types.engine_workflow_resource_identifier.serialize_aws_json_1_1(
+            capo_service_catalog.types.engine_workflow_resource_identifier._serialize_aws_json_1_1(
                 value["resource_identifier"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(
         import capo_service_catalog.types.record_outputs
 
         out["Outputs"] = (
-            capo_service_catalog.types.record_outputs.serialize_aws_json_1_1(
+            capo_service_catalog.types.record_outputs._serialize_aws_json_1_1(
                 value["outputs"]
             )
         )
@@ -74,13 +74,13 @@ def serialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NotifyProvisionProductEngineWorkflowResultInput) -> dict:
+def _serialize_cbor(value: NotifyProvisionProductEngineWorkflowResultInput) -> dict:
     out: dict = {}
     out["WorkflowToken"] = value["workflow_token"]
     out["RecordId"] = value["record_id"]
     import capo_service_catalog.types.engine_workflow_status
 
-    out["Status"] = capo_service_catalog.types.engine_workflow_status.serialize_cbor(
+    out["Status"] = capo_service_catalog.types.engine_workflow_status._serialize_cbor(
         value["status"]
     )
     if "failure_reason" in value:
@@ -89,14 +89,14 @@ def serialize_cbor(value: NotifyProvisionProductEngineWorkflowResultInput) -> di
         import capo_service_catalog.types.engine_workflow_resource_identifier
 
         out["ResourceIdentifier"] = (
-            capo_service_catalog.types.engine_workflow_resource_identifier.serialize_cbor(
+            capo_service_catalog.types.engine_workflow_resource_identifier._serialize_cbor(
                 value["resource_identifier"]
             )
         )
     if "outputs" in value:
         import capo_service_catalog.types.record_outputs
 
-        out["Outputs"] = capo_service_catalog.types.record_outputs.serialize_cbor(
+        out["Outputs"] = capo_service_catalog.types.record_outputs._serialize_cbor(
             value["outputs"]
         )
     out["IdempotencyToken"] = value["idempotency_token"]

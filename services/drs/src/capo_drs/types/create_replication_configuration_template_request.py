@@ -60,7 +60,7 @@ class CreateReplicationConfigurationTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateReplicationConfigurationTemplateRequest) -> dict:
+def _serialize_json(value: CreateReplicationConfigurationTemplateRequest) -> dict:
     out: dict = {}
     out["stagingAreaSubnetId"] = value["staging_area_subnet_id"]
     if "associate_default_security_group" in value:
@@ -68,7 +68,7 @@ def serialize_json(value: CreateReplicationConfigurationTemplateRequest) -> dict
     import capo_drs.types.replication_servers_security_groups_i_ds
 
     out["replicationServersSecurityGroupsIDs"] = (
-        capo_drs.types.replication_servers_security_groups_i_ds.serialize_json(
+        capo_drs.types.replication_servers_security_groups_i_ds._serialize_json(
             value["replication_servers_security_groups_i_ds"]
         )
     )
@@ -88,16 +88,16 @@ def serialize_json(value: CreateReplicationConfigurationTemplateRequest) -> dict
         out["createPublicIP"] = value["create_public_ip"]
     import capo_drs.types.tags_map
 
-    out["stagingAreaTags"] = capo_drs.types.tags_map.serialize_json(
+    out["stagingAreaTags"] = capo_drs.types.tags_map._serialize_json(
         value["staging_area_tags"]
     )
     import capo_drs.types.pit_policy
 
-    out["pitPolicy"] = capo_drs.types.pit_policy.serialize_json(value["pit_policy"])
+    out["pitPolicy"] = capo_drs.types.pit_policy._serialize_json(value["pit_policy"])
     if "tags" in value:
         import capo_drs.types.tags_map
 
-        out["tags"] = capo_drs.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_drs.types.tags_map._serialize_json(value["tags"])
     if "auto_replicate_new_disks" in value:
         out["autoReplicateNewDisks"] = value["auto_replicate_new_disks"]
     if "internet_protocol" in value:
@@ -105,7 +105,7 @@ def serialize_json(value: CreateReplicationConfigurationTemplateRequest) -> dict
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: CreateReplicationConfigurationTemplateRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

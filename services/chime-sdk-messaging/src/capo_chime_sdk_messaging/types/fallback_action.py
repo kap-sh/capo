@@ -9,9 +9,9 @@ FallbackAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FallbackAction) -> str:
+def _serialize_json(value: FallbackAction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FallbackAction:
+def _deserialize_json(data: str) -> FallbackAction:
     return cast(FallbackAction, data)

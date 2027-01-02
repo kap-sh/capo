@@ -117,16 +117,16 @@ class EnvironmentResource:
         ) -> dict[str, Any]:
             import capo_proton.types.create_environment_input
 
-            return capo_proton.types.create_environment_input.redact_sensitive(input_)
+            return capo_proton.types.create_environment_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_proton.types.create_environment_output.CreateEnvironmentOutput",
         ) -> dict[str, Any]:
             import capo_proton.types.create_environment_output
 
-            return capo_proton.types.create_environment_output.redact_sensitive(output)
+            return capo_proton.types.create_environment_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateEnvironment",
@@ -206,9 +206,9 @@ class EnvironmentResource:
         ) -> dict[str, Any]:
             import capo_proton.types.get_environment_output
 
-            return capo_proton.types.get_environment_output.redact_sensitive(output)
+            return capo_proton.types.get_environment_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetEnvironment", redact_output=_redact_output),
         )
@@ -292,16 +292,16 @@ class EnvironmentResource:
         ) -> dict[str, Any]:
             import capo_proton.types.update_environment_input
 
-            return capo_proton.types.update_environment_input.redact_sensitive(input_)
+            return capo_proton.types.update_environment_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_proton.types.update_environment_output.UpdateEnvironmentOutput",
         ) -> dict[str, Any]:
             import capo_proton.types.update_environment_output
 
-            return capo_proton.types.update_environment_output.redact_sensitive(output)
+            return capo_proton.types.update_environment_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateEnvironment",
@@ -382,9 +382,9 @@ class EnvironmentResource:
         ) -> dict[str, Any]:
             import capo_proton.types.delete_environment_output
 
-            return capo_proton.types.delete_environment_output.redact_sensitive(output)
+            return capo_proton.types.delete_environment_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteEnvironment", redact_output=_redact_output),
         )
@@ -447,9 +447,9 @@ class EnvironmentResource:
         ) -> dict[str, Any]:
             import capo_proton.types.list_environments_output
 
-            return capo_proton.types.list_environments_output.redact_sensitive(output)
+            return capo_proton.types.list_environments_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListEnvironments", redact_output=_redact_output),
         )
@@ -544,16 +544,16 @@ class AsyncEnvironmentResource:
         ) -> dict[str, Any]:
             import capo_proton.types.create_environment_input
 
-            return capo_proton.types.create_environment_input.redact_sensitive(input_)
+            return capo_proton.types.create_environment_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_proton.types.create_environment_output.CreateEnvironmentOutput",
         ) -> dict[str, Any]:
             import capo_proton.types.create_environment_output
 
-            return capo_proton.types.create_environment_output.redact_sensitive(output)
+            return capo_proton.types.create_environment_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateEnvironment",
@@ -634,9 +634,9 @@ class AsyncEnvironmentResource:
         ) -> dict[str, Any]:
             import capo_proton.types.get_environment_output
 
-            return capo_proton.types.get_environment_output.redact_sensitive(output)
+            return capo_proton.types.get_environment_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetEnvironment", redact_output=_redact_output),
         )
@@ -721,16 +721,16 @@ class AsyncEnvironmentResource:
         ) -> dict[str, Any]:
             import capo_proton.types.update_environment_input
 
-            return capo_proton.types.update_environment_input.redact_sensitive(input_)
+            return capo_proton.types.update_environment_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_proton.types.update_environment_output.UpdateEnvironmentOutput",
         ) -> dict[str, Any]:
             import capo_proton.types.update_environment_output
 
-            return capo_proton.types.update_environment_output.redact_sensitive(output)
+            return capo_proton.types.update_environment_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateEnvironment",
@@ -812,9 +812,9 @@ class AsyncEnvironmentResource:
         ) -> dict[str, Any]:
             import capo_proton.types.delete_environment_output
 
-            return capo_proton.types.delete_environment_output.redact_sensitive(output)
+            return capo_proton.types.delete_environment_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteEnvironment", redact_output=_redact_output),
         )
@@ -878,9 +878,9 @@ class AsyncEnvironmentResource:
         ) -> dict[str, Any]:
             import capo_proton.types.list_environments_output
 
-            return capo_proton.types.list_environments_output.redact_sensitive(output)
+            return capo_proton.types.list_environments_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListEnvironments", redact_output=_redact_output),
         )

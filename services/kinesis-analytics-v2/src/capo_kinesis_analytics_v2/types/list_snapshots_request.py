@@ -37,7 +37,7 @@ class ListSnapshotsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSnapshotsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListSnapshotsRequest) -> dict:
     out: dict = {}
     if "source_application_name" in value:
         out["SourceApplicationName"] = value["source_application_name"]
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: ListSnapshotsRequest) -> dict:
         import capo_kinesis_analytics_v2.types.snapshot_initiator
 
         out["SnapshotInitiator"] = (
-            capo_kinesis_analytics_v2.types.snapshot_initiator.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.snapshot_initiator._serialize_aws_json_1_1(
                 value["snapshot_initiator"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: ListSnapshotsRequest) -> dict:
         import capo_kinesis_analytics_v2.types.snapshot_initiator_operation
 
         out["SnapshotInitiatorOperation"] = (
-            capo_kinesis_analytics_v2.types.snapshot_initiator_operation.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.snapshot_initiator_operation._serialize_aws_json_1_1(
                 value["snapshot_initiator_operation"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: ListSnapshotsRequest) -> dict:
         import capo_kinesis_analytics_v2.types.snapshot_status
 
         out["SnapshotStatus"] = (
-            capo_kinesis_analytics_v2.types.snapshot_status.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.snapshot_status._serialize_aws_json_1_1(
                 value["snapshot_status"]
             )
         )

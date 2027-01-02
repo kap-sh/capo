@@ -19,13 +19,13 @@ class ListAgentVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAgentVersionsResponse:
+def _deserialize_json(data: dict) -> ListAgentVersionsResponse:
     out: ListAgentVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentVersionSummaries") is not None:
         import capo_bedrock_agent.types.agent_version_summaries
 
         out["agent_version_summaries"] = (
-            capo_bedrock_agent.types.agent_version_summaries.deserialize_json(
+            capo_bedrock_agent.types.agent_version_summaries._deserialize_json(
                 data["agentVersionSummaries"]
             )
         )

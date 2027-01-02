@@ -9,5 +9,5 @@ AssetIDs: TypeAlias = list["capo_iotsitewise.types.id.ID"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssetIDs:
+def _deserialize_json(data: list) -> AssetIDs:
     return [item for item in data if item is not None]

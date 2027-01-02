@@ -16,13 +16,13 @@ class CreateOrganizationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateOrganizationRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateOrganizationRequest) -> dict:
     out: dict = {}
     if "feature_set" in value:
         import capo_organizations.types.organization_feature_set
 
         out["FeatureSet"] = (
-            capo_organizations.types.organization_feature_set.serialize_aws_json_1_1(
+            capo_organizations.types.organization_feature_set._serialize_aws_json_1_1(
                 value["feature_set"]
             )
         )

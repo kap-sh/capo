@@ -51,7 +51,7 @@ class BatchCreateBillScenarioUsageModificationItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> BatchCreateBillScenarioUsageModificationItem:
     out: BatchCreateBillScenarioUsageModificationItem = {}  # type: ignore[typeddict-item]
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_0(
         import capo_bcm_pricing_calculator.types.usage_quantities
 
         out["quantities"] = (
-            capo_bcm_pricing_calculator.types.usage_quantities.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.usage_quantities._deserialize_aws_json_1_0(
                 data["quantities"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_0(
         import capo_bcm_pricing_calculator.types.historical_usage_entity
 
         out["historical_usage"] = (
-            capo_bcm_pricing_calculator.types.historical_usage_entity.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.historical_usage_entity._deserialize_aws_json_1_0(
                 data["historicalUsage"]
             )
         )

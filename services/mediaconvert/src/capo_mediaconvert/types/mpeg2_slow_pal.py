@@ -10,9 +10,9 @@ Mpeg2SlowPal: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mpeg2SlowPal) -> str:
+def _serialize_json(value: Mpeg2SlowPal) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Mpeg2SlowPal:
+def _deserialize_json(data: str) -> Mpeg2SlowPal:
     return cast(Mpeg2SlowPal, data)

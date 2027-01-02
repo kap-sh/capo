@@ -17,12 +17,12 @@ class DescribeEventDetailsForOrganizationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEventDetailsForOrganizationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeEventDetailsForOrganizationRequest) -> dict:
     out: dict = {}
     import capo_health.types.organization_event_detail_filters_list
 
     out["organizationEventDetailFilters"] = (
-        capo_health.types.organization_event_detail_filters_list.serialize_aws_json_1_1(
+        capo_health.types.organization_event_detail_filters_list._serialize_aws_json_1_1(
             value["organization_event_detail_filters"]
         )
     )
@@ -32,12 +32,12 @@ def serialize_aws_json_1_1(value: DescribeEventDetailsForOrganizationRequest) ->
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeEventDetailsForOrganizationRequest) -> dict:
+def _serialize_cbor(value: DescribeEventDetailsForOrganizationRequest) -> dict:
     out: dict = {}
     import capo_health.types.organization_event_detail_filters_list
 
     out["organizationEventDetailFilters"] = (
-        capo_health.types.organization_event_detail_filters_list.serialize_cbor(
+        capo_health.types.organization_event_detail_filters_list._serialize_cbor(
             value["organization_event_detail_filters"]
         )
     )

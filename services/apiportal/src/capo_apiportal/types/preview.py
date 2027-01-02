@@ -20,12 +20,12 @@ class Preview(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Preview:
+def _deserialize_json(data: dict) -> Preview:
     out: Preview = {}  # type: ignore[typeddict-item]
     if data.get("previewStatus") is not None:
         import capo_apiportal.types.preview_status
 
-        out["preview_status"] = capo_apiportal.types.preview_status.deserialize_json(
+        out["preview_status"] = capo_apiportal.types.preview_status._deserialize_json(
             data["previewStatus"]
         )
     else:
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> Preview:
         import capo_apiportal.types.portal_status_exception
 
         out["status_exception"] = (
-            capo_apiportal.types.portal_status_exception.deserialize_json(
+            capo_apiportal.types.portal_status_exception._deserialize_json(
                 data["statusException"]
             )
         )

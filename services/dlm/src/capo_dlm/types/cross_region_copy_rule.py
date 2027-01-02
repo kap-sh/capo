@@ -36,7 +36,7 @@ class CrossRegionCopyRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CrossRegionCopyRule) -> dict:
+def _serialize_json(value: CrossRegionCopyRule) -> dict:
     out: dict = {}
     if "target_region" in value:
         out["TargetRegion"] = value["target_region"]
@@ -51,21 +51,23 @@ def serialize_json(value: CrossRegionCopyRule) -> dict:
     if "retain_rule" in value:
         import capo_dlm.types.cross_region_copy_retain_rule
 
-        out["RetainRule"] = capo_dlm.types.cross_region_copy_retain_rule.serialize_json(
-            value["retain_rule"]
+        out["RetainRule"] = (
+            capo_dlm.types.cross_region_copy_retain_rule._serialize_json(
+                value["retain_rule"]
+            )
         )
     if "deprecate_rule" in value:
         import capo_dlm.types.cross_region_copy_deprecate_rule
 
         out["DeprecateRule"] = (
-            capo_dlm.types.cross_region_copy_deprecate_rule.serialize_json(
+            capo_dlm.types.cross_region_copy_deprecate_rule._serialize_json(
                 value["deprecate_rule"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CrossRegionCopyRule:
+def _deserialize_json(data: dict) -> CrossRegionCopyRule:
     out: CrossRegionCopyRule = {}  # type: ignore[typeddict-item]
     if data.get("TargetRegion") is not None:
         out["target_region"] = data["TargetRegion"]
@@ -81,7 +83,7 @@ def deserialize_json(data: dict) -> CrossRegionCopyRule:
         import capo_dlm.types.cross_region_copy_retain_rule
 
         out["retain_rule"] = (
-            capo_dlm.types.cross_region_copy_retain_rule.deserialize_json(
+            capo_dlm.types.cross_region_copy_retain_rule._deserialize_json(
                 data["RetainRule"]
             )
         )
@@ -89,7 +91,7 @@ def deserialize_json(data: dict) -> CrossRegionCopyRule:
         import capo_dlm.types.cross_region_copy_deprecate_rule
 
         out["deprecate_rule"] = (
-            capo_dlm.types.cross_region_copy_deprecate_rule.deserialize_json(
+            capo_dlm.types.cross_region_copy_deprecate_rule._deserialize_json(
                 data["DeprecateRule"]
             )
         )

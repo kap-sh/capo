@@ -9,10 +9,10 @@ MatchOptions: TypeAlias = list["capo_freetier.types.match_option.MatchOption"]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MatchOptions) -> list:
+def _serialize_aws_json_1_0(value: MatchOptions) -> list:
     import capo_freetier.types.match_option
 
     out: list = []
     for item in value:
-        out.append(capo_freetier.types.match_option.serialize_aws_json_1_0(item))
+        out.append(capo_freetier.types.match_option._serialize_aws_json_1_0(item))
     return out

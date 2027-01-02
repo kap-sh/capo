@@ -26,13 +26,13 @@ class ListRemoteSourceActionInvocationsRequestFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRemoteSourceActionInvocationsRequestFilters) -> dict:
+def _serialize_json(value: ListRemoteSourceActionInvocationsRequestFilters) -> dict:
     out: dict = {}
     if "source_server_arns" in value:
         import capo_mgn.types.source_server_arns_filter
 
         out["sourceServerArns"] = (
-            capo_mgn.types.source_server_arns_filter.serialize_json(
+            capo_mgn.types.source_server_arns_filter._serialize_json(
                 value["source_server_arns"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: ListRemoteSourceActionInvocationsRequestFilters) -> di
         import capo_mgn.types.remote_source_action_arns_filter
 
         out["remoteSourceActionArns"] = (
-            capo_mgn.types.remote_source_action_arns_filter.serialize_json(
+            capo_mgn.types.remote_source_action_arns_filter._serialize_json(
                 value["remote_source_action_arns"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: ListRemoteSourceActionInvocationsRequestFilters) -> di
         import capo_mgn.types.remote_source_action_invocation_statuses_filter
 
         out["statuses"] = (
-            capo_mgn.types.remote_source_action_invocation_statuses_filter.serialize_json(
+            capo_mgn.types.remote_source_action_invocation_statuses_filter._serialize_json(
                 value["statuses"]
             )
         )

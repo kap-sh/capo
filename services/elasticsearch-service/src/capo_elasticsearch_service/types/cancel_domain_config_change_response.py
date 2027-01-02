@@ -24,7 +24,7 @@ class CancelDomainConfigChangeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CancelDomainConfigChangeResponse:
+def _deserialize_json(data: dict) -> CancelDomainConfigChangeResponse:
     out: CancelDomainConfigChangeResponse = {}  # type: ignore[typeddict-item]
     if data.get("DryRun") is not None:
         out["dry_run"] = data["DryRun"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> CancelDomainConfigChangeResponse:
         import capo_elasticsearch_service.types.guid_list
 
         out["cancelled_change_ids"] = (
-            capo_elasticsearch_service.types.guid_list.deserialize_json(
+            capo_elasticsearch_service.types.guid_list._deserialize_json(
                 data["CancelledChangeIds"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> CancelDomainConfigChangeResponse:
         import capo_elasticsearch_service.types.cancelled_change_property_list
 
         out["cancelled_change_properties"] = (
-            capo_elasticsearch_service.types.cancelled_change_property_list.deserialize_json(
+            capo_elasticsearch_service.types.cancelled_change_property_list._deserialize_json(
                 data["CancelledChangeProperties"]
             )
         )

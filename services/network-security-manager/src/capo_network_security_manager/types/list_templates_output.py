@@ -19,7 +19,7 @@ class ListTemplatesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTemplatesOutput:
+def _deserialize_json(data: dict) -> ListTemplatesOutput:
     out: ListTemplatesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListTemplatesOutput:
         import capo_network_security_manager.types.template_summary_list
 
         out["templates"] = (
-            capo_network_security_manager.types.template_summary_list.deserialize_json(
+            capo_network_security_manager.types.template_summary_list._deserialize_json(
                 data["templates"]
             )
         )

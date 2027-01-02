@@ -25,7 +25,7 @@ class PlayerConnectionDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PlayerConnectionDetail:
+def _deserialize_aws_json_1_1(data: dict) -> PlayerConnectionDetail:
     out: PlayerConnectionDetail = {}  # type: ignore[typeddict-item]
     if data.get("PlayerId") is not None:
         out["player_id"] = data["PlayerId"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> PlayerConnectionDetail:
         import capo_gamelift.types.player_connection_endpoint_list
 
         out["endpoints"] = (
-            capo_gamelift.types.player_connection_endpoint_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.player_connection_endpoint_list._deserialize_aws_json_1_1(
                 data["Endpoints"]
             )
         )
@@ -42,14 +42,14 @@ def deserialize_aws_json_1_1(data: dict) -> PlayerConnectionDetail:
     if data.get("Expiration") is not None:
         import capo_gamelift.types.timestamp
 
-        out["expiration"] = capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
+        out["expiration"] = capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
             data["Expiration"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PlayerConnectionDetail:
+def _deserialize_cbor(data: dict) -> PlayerConnectionDetail:
     out: PlayerConnectionDetail = {}  # type: ignore[typeddict-item]
     if data.get("PlayerId") is not None:
         out["player_id"] = data["PlayerId"]
@@ -57,7 +57,7 @@ def deserialize_cbor(data: dict) -> PlayerConnectionDetail:
         import capo_gamelift.types.player_connection_endpoint_list
 
         out["endpoints"] = (
-            capo_gamelift.types.player_connection_endpoint_list.deserialize_cbor(
+            capo_gamelift.types.player_connection_endpoint_list._deserialize_cbor(
                 data["Endpoints"]
             )
         )
@@ -66,13 +66,13 @@ def deserialize_cbor(data: dict) -> PlayerConnectionDetail:
     if data.get("Expiration") is not None:
         import capo_gamelift.types.timestamp
 
-        out["expiration"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["expiration"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["Expiration"]
         )
     return out
 
 
-def redact_sensitive(value: PlayerConnectionDetail) -> dict[str, Any]:
+def _redact_sensitive(value: PlayerConnectionDetail) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "player_id" in value:
         out["player_id"] = "*** Sensitive Data Redacted ***"
@@ -80,7 +80,7 @@ def redact_sensitive(value: PlayerConnectionDetail) -> dict[str, Any]:
         import capo_gamelift.types.player_connection_endpoint_list
 
         out["endpoints"] = (
-            capo_gamelift.types.player_connection_endpoint_list.redact_sensitive(
+            capo_gamelift.types.player_connection_endpoint_list._redact_sensitive(
                 value["endpoints"]
             )
         )

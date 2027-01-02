@@ -14,7 +14,7 @@ class VaultLockPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VaultLockPolicy) -> dict:
+def _serialize_json(value: VaultLockPolicy) -> dict:
     out: dict = {}
     if "policy" in value:
         out["Policy"] = value["policy"]

@@ -29,13 +29,13 @@ class GetAccuracyMetricsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetAccuracyMetricsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetAccuracyMetricsResponse:
     out: GetAccuracyMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("PredictorEvaluationResults") is not None:
         import capo_forecast.types.predictor_evaluation_results
 
         out["predictor_evaluation_results"] = (
-            capo_forecast.types.predictor_evaluation_results.deserialize_aws_json_1_1(
+            capo_forecast.types.predictor_evaluation_results._deserialize_aws_json_1_1(
                 data["PredictorEvaluationResults"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetAccuracyMetricsResponse:
         import capo_forecast.types.auto_ml_override_strategy
 
         out["auto_ml_override_strategy"] = (
-            capo_forecast.types.auto_ml_override_strategy.deserialize_aws_json_1_1(
+            capo_forecast.types.auto_ml_override_strategy._deserialize_aws_json_1_1(
                 data["AutoMLOverrideStrategy"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetAccuracyMetricsResponse:
         import capo_forecast.types.optimization_metric
 
         out["optimization_metric"] = (
-            capo_forecast.types.optimization_metric.deserialize_aws_json_1_1(
+            capo_forecast.types.optimization_metric._deserialize_aws_json_1_1(
                 data["OptimizationMetric"]
             )
         )

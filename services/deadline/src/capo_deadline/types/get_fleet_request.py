@@ -17,6 +17,6 @@ class GetFleetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFleetRequest) -> dict:
+def _serialize_json(value: GetFleetRequest) -> dict:
     out: dict = {}
     return out

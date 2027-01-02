@@ -14,10 +14,10 @@ class DescribeQueueResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeQueueResponse:
+def _deserialize_json(data: dict) -> DescribeQueueResponse:
     out: DescribeQueueResponse = {}  # type: ignore[typeddict-item]
     if data.get("Queue") is not None:
         import capo_connect.types.queue
 
-        out["queue"] = capo_connect.types.queue.deserialize_json(data["Queue"])
+        out["queue"] = capo_connect.types.queue._deserialize_json(data["Queue"])
     return out

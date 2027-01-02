@@ -11,7 +11,7 @@ ReplicationDestinationStatuses: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ReplicationDestinationStatuses:
+def _deserialize_json(data: list) -> ReplicationDestinationStatuses:
     import capo_s3tables.types.replication_destination_status_model
 
     out: ReplicationDestinationStatuses = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ReplicationDestinationStatuses:
         if item is None:
             continue
         out.append(
-            capo_s3tables.types.replication_destination_status_model.deserialize_json(
+            capo_s3tables.types.replication_destination_status_model._deserialize_json(
                 item
             )
         )

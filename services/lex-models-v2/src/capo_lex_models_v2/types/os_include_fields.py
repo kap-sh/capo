@@ -9,9 +9,9 @@ OSIncludeFields: TypeAlias = list["capo_lex_models_v2.types.include_field.Includ
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OSIncludeFields) -> list:
+def _serialize_json(value: OSIncludeFields) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> OSIncludeFields:
+def _deserialize_json(data: list) -> OSIncludeFields:
     return [item for item in data if item is not None]

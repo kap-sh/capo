@@ -19,7 +19,9 @@ class ListServiceInstanceProvisionedResourcesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListServiceInstanceProvisionedResourcesInput) -> dict:
+def _serialize_aws_json_1_0(
+    value: ListServiceInstanceProvisionedResourcesInput,
+) -> dict:
     out: dict = {}
     out["serviceName"] = value["service_name"]
     out["serviceInstanceName"] = value["service_instance_name"]

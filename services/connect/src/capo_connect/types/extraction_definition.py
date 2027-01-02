@@ -44,7 +44,7 @@ class ExtractionDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExtractionDefinition:
+def _deserialize_json(data: dict) -> ExtractionDefinition:
     out: ExtractionDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> ExtractionDefinition:
         import capo_connect.types.extraction_configuration
 
         out["extraction_configuration"] = (
-            capo_connect.types.extraction_configuration.deserialize_json(
+            capo_connect.types.extraction_configuration._deserialize_json(
                 data["ExtractionConfiguration"]
             )
         )
@@ -74,14 +74,14 @@ def deserialize_json(data: dict) -> ExtractionDefinition:
         import capo_connect.types.extraction_definition_display
 
         out["display"] = (
-            capo_connect.types.extraction_definition_display.deserialize_json(
+            capo_connect.types.extraction_definition_display._deserialize_json(
                 data["Display"]
             )
         )
     if data.get("CreatedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["created_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["created_time"] = capo_connect.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     else:
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> ExtractionDefinition:
     if data.get("LastUpdatedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_updated_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_updated_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastUpdatedTime"]
         )
     else:
@@ -109,5 +109,5 @@ def deserialize_json(data: dict) -> ExtractionDefinition:
     if data.get("Tags") is not None:
         import capo_connect.types.tag_map
 
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_connect.types.tag_map._deserialize_json(data["Tags"])
     return out

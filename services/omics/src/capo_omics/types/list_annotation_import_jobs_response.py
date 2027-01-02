@@ -18,13 +18,13 @@ class ListAnnotationImportJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAnnotationImportJobsResponse:
+def _deserialize_json(data: dict) -> ListAnnotationImportJobsResponse:
     out: ListAnnotationImportJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("annotationImportJobs") is not None:
         import capo_omics.types.annotation_import_job_items
 
         out["annotation_import_jobs"] = (
-            capo_omics.types.annotation_import_job_items.deserialize_json(
+            capo_omics.types.annotation_import_job_items._deserialize_json(
                 data["annotationImportJobs"]
             )
         )

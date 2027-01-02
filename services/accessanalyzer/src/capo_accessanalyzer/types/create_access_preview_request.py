@@ -19,13 +19,15 @@ class CreateAccessPreviewRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAccessPreviewRequest) -> dict:
+def _serialize_json(value: CreateAccessPreviewRequest) -> dict:
     out: dict = {}
     out["analyzerArn"] = value["analyzer_arn"]
     import capo_accessanalyzer.types.configurations_map
 
-    out["configurations"] = capo_accessanalyzer.types.configurations_map.serialize_json(
-        value["configurations"]
+    out["configurations"] = (
+        capo_accessanalyzer.types.configurations_map._serialize_json(
+            value["configurations"]
+        )
     )
     if "client_token" in value:
         out["clientToken"] = value["client_token"]

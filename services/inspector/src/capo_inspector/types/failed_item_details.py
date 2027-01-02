@@ -17,13 +17,13 @@ class FailedItemDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FailedItemDetails:
+def _deserialize_aws_json_1_1(data: dict) -> FailedItemDetails:
     out: FailedItemDetails = {}  # type: ignore[typeddict-item]
     if data.get("failureCode") is not None:
         import capo_inspector.types.failed_item_error_code
 
         out["failure_code"] = (
-            capo_inspector.types.failed_item_error_code.deserialize_aws_json_1_1(
+            capo_inspector.types.failed_item_error_code._deserialize_aws_json_1_1(
                 data["failureCode"]
             )
         )

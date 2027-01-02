@@ -19,39 +19,39 @@ class ForecastConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ForecastConfiguration) -> dict:
+def _serialize_json(value: ForecastConfiguration) -> dict:
     out: dict = {}
     if "forecast_properties" in value:
         import capo_quicksight.types.time_based_forecast_properties
 
         out["ForecastProperties"] = (
-            capo_quicksight.types.time_based_forecast_properties.serialize_json(
+            capo_quicksight.types.time_based_forecast_properties._serialize_json(
                 value["forecast_properties"]
             )
         )
     if "scenario" in value:
         import capo_quicksight.types.forecast_scenario
 
-        out["Scenario"] = capo_quicksight.types.forecast_scenario.serialize_json(
+        out["Scenario"] = capo_quicksight.types.forecast_scenario._serialize_json(
             value["scenario"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ForecastConfiguration:
+def _deserialize_json(data: dict) -> ForecastConfiguration:
     out: ForecastConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ForecastProperties") is not None:
         import capo_quicksight.types.time_based_forecast_properties
 
         out["forecast_properties"] = (
-            capo_quicksight.types.time_based_forecast_properties.deserialize_json(
+            capo_quicksight.types.time_based_forecast_properties._deserialize_json(
                 data["ForecastProperties"]
             )
         )
     if data.get("Scenario") is not None:
         import capo_quicksight.types.forecast_scenario
 
-        out["scenario"] = capo_quicksight.types.forecast_scenario.deserialize_json(
+        out["scenario"] = capo_quicksight.types.forecast_scenario._deserialize_json(
             data["Scenario"]
         )
     return out

@@ -20,7 +20,7 @@ class PrestoParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrestoParameters) -> dict:
+def _serialize_json(value: PrestoParameters) -> dict:
     out: dict = {}
     out["Host"] = value["host"]
     out["Port"] = value["port"]
@@ -28,7 +28,7 @@ def serialize_json(value: PrestoParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PrestoParameters:
+def _deserialize_json(data: dict) -> PrestoParameters:
     out: PrestoParameters = {}  # type: ignore[typeddict-item]
     if data.get("Host") is not None:
         out["host"] = data["Host"]

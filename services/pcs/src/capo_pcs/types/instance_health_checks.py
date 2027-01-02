@@ -19,13 +19,13 @@ class InstanceHealthChecks(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InstanceHealthChecks:
+def _deserialize_aws_json_1_0(data: dict) -> InstanceHealthChecks:
     out: InstanceHealthChecks = {}  # type: ignore[typeddict-item]
     if data.get("healthMonitoring") is not None:
         import capo_pcs.types.health_monitoring
 
         out["health_monitoring"] = (
-            capo_pcs.types.health_monitoring.deserialize_aws_json_1_0(
+            capo_pcs.types.health_monitoring._deserialize_aws_json_1_0(
                 data["healthMonitoring"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_0(data: dict) -> InstanceHealthChecks:
         import capo_pcs.types.deep_health_checks
 
         out["deep_health_checks"] = (
-            capo_pcs.types.deep_health_checks.deserialize_aws_json_1_0(
+            capo_pcs.types.deep_health_checks._deserialize_aws_json_1_0(
                 data["deepHealthChecks"]
             )
         )

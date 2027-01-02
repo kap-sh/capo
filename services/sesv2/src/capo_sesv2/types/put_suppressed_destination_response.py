@@ -8,6 +8,6 @@ class PutSuppressedDestinationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutSuppressedDestinationResponse:
+def _deserialize_json(data: dict) -> PutSuppressedDestinationResponse:
     out: PutSuppressedDestinationResponse = {}  # type: ignore[typeddict-item]
     return out

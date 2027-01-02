@@ -27,23 +27,25 @@ class ListIntentPathsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIntentPathsRequest) -> dict:
+def _serialize_json(value: ListIntentPathsRequest) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.timestamp
 
-    out["startDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
+    out["startDateTime"] = capo_lex_models_v2.types.timestamp._serialize_json(
         value["start_date_time"]
     )
     import capo_lex_models_v2.types.timestamp
 
-    out["endDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
+    out["endDateTime"] = capo_lex_models_v2.types.timestamp._serialize_json(
         value["end_date_time"]
     )
     out["intentPath"] = value["intent_path"]
     if "filters" in value:
         import capo_lex_models_v2.types.analytics_path_filters
 
-        out["filters"] = capo_lex_models_v2.types.analytics_path_filters.serialize_json(
-            value["filters"]
+        out["filters"] = (
+            capo_lex_models_v2.types.analytics_path_filters._serialize_json(
+                value["filters"]
+            )
         )
     return out

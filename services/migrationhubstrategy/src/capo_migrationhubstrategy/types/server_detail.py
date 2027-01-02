@@ -72,7 +72,7 @@ class ServerDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServerDetail:
+def _deserialize_json(data: dict) -> ServerDetail:
     out: ServerDetail = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> ServerDetail:
         import capo_migrationhubstrategy.types.recommendation_set
 
         out["recommendation_set"] = (
-            capo_migrationhubstrategy.types.recommendation_set.deserialize_json(
+            capo_migrationhubstrategy.types.recommendation_set._deserialize_json(
                 data["recommendationSet"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> ServerDetail:
         import capo_migrationhubstrategy.types.list_antipattern_severity_summary
 
         out["list_antipattern_severity_summary"] = (
-            capo_migrationhubstrategy.types.list_antipattern_severity_summary.deserialize_json(
+            capo_migrationhubstrategy.types.list_antipattern_severity_summary._deserialize_json(
                 data["listAntipatternSeveritySummary"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> ServerDetail:
         import capo_migrationhubstrategy.types.system_info
 
         out["system_info"] = (
-            capo_migrationhubstrategy.types.system_info.deserialize_json(
+            capo_migrationhubstrategy.types.system_info._deserialize_json(
                 data["systemInfo"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> ServerDetail:
         import capo_migrationhubstrategy.types.list_strategy_summary
 
         out["application_component_strategy_summary"] = (
-            capo_migrationhubstrategy.types.list_strategy_summary.deserialize_json(
+            capo_migrationhubstrategy.types.list_strategy_summary._deserialize_json(
                 data["applicationComponentStrategySummary"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> ServerDetail:
         import capo_migrationhubstrategy.types.s3_object
 
         out["antipattern_report_s3_object"] = (
-            capo_migrationhubstrategy.types.s3_object.deserialize_json(
+            capo_migrationhubstrategy.types.s3_object._deserialize_json(
                 data["antipatternReportS3Object"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_json(data: dict) -> ServerDetail:
         import capo_migrationhubstrategy.types.time_stamp
 
         out["last_analyzed_timestamp"] = (
-            capo_migrationhubstrategy.types.time_stamp.deserialize_json(
+            capo_migrationhubstrategy.types.time_stamp._deserialize_json(
                 data["lastAnalyzedTimestamp"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_json(data: dict) -> ServerDetail:
         import capo_migrationhubstrategy.types.server_error
 
         out["server_error"] = (
-            capo_migrationhubstrategy.types.server_error.deserialize_json(
+            capo_migrationhubstrategy.types.server_error._deserialize_json(
                 data["serverError"]
             )
         )

@@ -11,9 +11,9 @@ ObjectLambdaAccessPointAliasStatus: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def from_xml_text(text: str) -> ObjectLambdaAccessPointAliasStatus:
+def _from_xml_text(text: str) -> ObjectLambdaAccessPointAliasStatus:
     return cast(ObjectLambdaAccessPointAliasStatus, text)
 
 
-def deserialize_xml(el: Element) -> ObjectLambdaAccessPointAliasStatus:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> ObjectLambdaAccessPointAliasStatus:
+    return _from_xml_text(el.text or "")

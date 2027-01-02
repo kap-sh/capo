@@ -8,6 +8,6 @@ class ResetAllResourceLogLevelsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResetAllResourceLogLevelsResponse:
+def _deserialize_json(data: dict) -> ResetAllResourceLogLevelsResponse:
     out: ResetAllResourceLogLevelsResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -29,7 +29,7 @@ class ListManagedLoginBrandingAssociationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListManagedLoginBrandingAssociationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListManagedLoginBrandingAssociationsRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     out["ManagedLoginBrandingId"] = value["managed_login_branding_id"]

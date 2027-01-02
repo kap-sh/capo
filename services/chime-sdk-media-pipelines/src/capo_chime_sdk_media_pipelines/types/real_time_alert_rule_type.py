@@ -10,9 +10,9 @@ RealTimeAlertRuleType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RealTimeAlertRuleType) -> str:
+def _serialize_json(value: RealTimeAlertRuleType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RealTimeAlertRuleType:
+def _deserialize_json(data: str) -> RealTimeAlertRuleType:
     return cast(RealTimeAlertRuleType, data)

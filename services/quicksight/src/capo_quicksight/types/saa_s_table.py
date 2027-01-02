@@ -20,23 +20,23 @@ class SaaSTable(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SaaSTable) -> dict:
+def _serialize_json(value: SaaSTable) -> dict:
     out: dict = {}
     out["DataSourceArn"] = value["data_source_arn"]
     import capo_quicksight.types.table_path_element_list
 
-    out["TablePath"] = capo_quicksight.types.table_path_element_list.serialize_json(
+    out["TablePath"] = capo_quicksight.types.table_path_element_list._serialize_json(
         value["table_path"]
     )
     import capo_quicksight.types.input_column_list
 
-    out["InputColumns"] = capo_quicksight.types.input_column_list.serialize_json(
+    out["InputColumns"] = capo_quicksight.types.input_column_list._serialize_json(
         value["input_columns"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> SaaSTable:
+def _deserialize_json(data: dict) -> SaaSTable:
     out: SaaSTable = {}  # type: ignore[typeddict-item]
     if data.get("DataSourceArn") is not None:
         out["data_source_arn"] = data["DataSourceArn"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> SaaSTable:
         import capo_quicksight.types.table_path_element_list
 
         out["table_path"] = (
-            capo_quicksight.types.table_path_element_list.deserialize_json(
+            capo_quicksight.types.table_path_element_list._deserialize_json(
                 data["TablePath"]
             )
         )
@@ -55,8 +55,10 @@ def deserialize_json(data: dict) -> SaaSTable:
     if data.get("InputColumns") is not None:
         import capo_quicksight.types.input_column_list
 
-        out["input_columns"] = capo_quicksight.types.input_column_list.deserialize_json(
-            data["InputColumns"]
+        out["input_columns"] = (
+            capo_quicksight.types.input_column_list._deserialize_json(
+                data["InputColumns"]
+            )
         )
     else:
         out["input_columns"] = []

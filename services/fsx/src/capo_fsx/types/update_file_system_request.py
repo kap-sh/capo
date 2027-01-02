@@ -50,7 +50,7 @@ class UpdateFileSystemRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateFileSystemRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateFileSystemRequest) -> dict:
     out: dict = {}
     if "file_system_id" in value:
         out["FileSystemId"] = value["file_system_id"]
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: UpdateFileSystemRequest) -> dict:
         import capo_fsx.types.update_file_system_windows_configuration
 
         out["WindowsConfiguration"] = (
-            capo_fsx.types.update_file_system_windows_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.update_file_system_windows_configuration._serialize_aws_json_1_1(
                 value["windows_configuration"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_aws_json_1_1(value: UpdateFileSystemRequest) -> dict:
         import capo_fsx.types.update_file_system_lustre_configuration
 
         out["LustreConfiguration"] = (
-            capo_fsx.types.update_file_system_lustre_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.update_file_system_lustre_configuration._serialize_aws_json_1_1(
                 value["lustre_configuration"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_aws_json_1_1(value: UpdateFileSystemRequest) -> dict:
         import capo_fsx.types.update_file_system_ontap_configuration
 
         out["OntapConfiguration"] = (
-            capo_fsx.types.update_file_system_ontap_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.update_file_system_ontap_configuration._serialize_aws_json_1_1(
                 value["ontap_configuration"]
             )
         )
@@ -86,14 +86,14 @@ def serialize_aws_json_1_1(value: UpdateFileSystemRequest) -> dict:
         import capo_fsx.types.update_file_system_open_zfs_configuration
 
         out["OpenZFSConfiguration"] = (
-            capo_fsx.types.update_file_system_open_zfs_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.update_file_system_open_zfs_configuration._serialize_aws_json_1_1(
                 value["open_zfs_configuration"]
             )
         )
     if "storage_type" in value:
         import capo_fsx.types.storage_type
 
-        out["StorageType"] = capo_fsx.types.storage_type.serialize_aws_json_1_1(
+        out["StorageType"] = capo_fsx.types.storage_type._serialize_aws_json_1_1(
             value["storage_type"]
         )
     if "file_system_type_version" in value:
@@ -101,19 +101,19 @@ def serialize_aws_json_1_1(value: UpdateFileSystemRequest) -> dict:
     if "network_type" in value:
         import capo_fsx.types.network_type
 
-        out["NetworkType"] = capo_fsx.types.network_type.serialize_aws_json_1_1(
+        out["NetworkType"] = capo_fsx.types.network_type._serialize_aws_json_1_1(
             value["network_type"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateFileSystemRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateFileSystemRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "windows_configuration" in value:
         import capo_fsx.types.update_file_system_windows_configuration
 
         out["windows_configuration"] = (
-            capo_fsx.types.update_file_system_windows_configuration.redact_sensitive(
+            capo_fsx.types.update_file_system_windows_configuration._redact_sensitive(
                 value["windows_configuration"]
             )
         )
@@ -121,7 +121,7 @@ def redact_sensitive(value: UpdateFileSystemRequest) -> dict[str, Any]:
         import capo_fsx.types.update_file_system_ontap_configuration
 
         out["ontap_configuration"] = (
-            capo_fsx.types.update_file_system_ontap_configuration.redact_sensitive(
+            capo_fsx.types.update_file_system_ontap_configuration._redact_sensitive(
                 value["ontap_configuration"]
             )
         )

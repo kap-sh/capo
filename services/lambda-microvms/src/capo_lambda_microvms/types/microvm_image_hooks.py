@@ -20,29 +20,29 @@ class MicrovmImageHooks(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MicrovmImageHooks) -> dict:
+def _serialize_json(value: MicrovmImageHooks) -> dict:
     out: dict = {}
     import capo_lambda_microvms.types.hook_state
 
-    out["ready"] = capo_lambda_microvms.types.hook_state.serialize_json(
+    out["ready"] = capo_lambda_microvms.types.hook_state._serialize_json(
         value.get("ready", "DISABLED")
     )
     out["readyTimeoutInSeconds"] = value.get("ready_timeout_in_seconds", 30)
     import capo_lambda_microvms.types.hook_state
 
-    out["validate"] = capo_lambda_microvms.types.hook_state.serialize_json(
+    out["validate"] = capo_lambda_microvms.types.hook_state._serialize_json(
         value.get("validate", "DISABLED")
     )
     out["validateTimeoutInSeconds"] = value.get("validate_timeout_in_seconds", 30)
     return out
 
 
-def deserialize_json(data: dict) -> MicrovmImageHooks:
+def _deserialize_json(data: dict) -> MicrovmImageHooks:
     out: MicrovmImageHooks = {}  # type: ignore[typeddict-item]
     if data.get("ready") is not None:
         import capo_lambda_microvms.types.hook_state
 
-        out["ready"] = capo_lambda_microvms.types.hook_state.deserialize_json(
+        out["ready"] = capo_lambda_microvms.types.hook_state._deserialize_json(
             data["ready"]
         )
     else:
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> MicrovmImageHooks:
     if data.get("validate") is not None:
         import capo_lambda_microvms.types.hook_state
 
-        out["validate"] = capo_lambda_microvms.types.hook_state.deserialize_json(
+        out["validate"] = capo_lambda_microvms.types.hook_state._deserialize_json(
             data["validate"]
         )
     else:

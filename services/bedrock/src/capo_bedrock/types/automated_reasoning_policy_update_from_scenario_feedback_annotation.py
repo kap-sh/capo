@@ -26,7 +26,7 @@ class AutomatedReasoningPolicyUpdateFromScenarioFeedbackAnnotation(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AutomatedReasoningPolicyUpdateFromScenarioFeedbackAnnotation,
 ) -> dict:
     out: dict = {}
@@ -34,7 +34,7 @@ def serialize_json(
         import capo_bedrock.types.automated_reasoning_policy_definition_rule_id_list
 
         out["ruleIds"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_rule_id_list.serialize_json(
+            capo_bedrock.types.automated_reasoning_policy_definition_rule_id_list._serialize_json(
                 value["rule_ids"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AutomatedReasoningPolicyUpdateFromScenarioFeedbackAnnotation:
     out: AutomatedReasoningPolicyUpdateFromScenarioFeedbackAnnotation = {}  # type: ignore[typeddict-item]
@@ -52,7 +52,7 @@ def deserialize_json(
         import capo_bedrock.types.automated_reasoning_policy_definition_rule_id_list
 
         out["rule_ids"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_rule_id_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_definition_rule_id_list._deserialize_json(
                 data["ruleIds"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AutomatedReasoningPolicyUpdateFromScenarioFeedbackAnnotation,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

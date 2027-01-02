@@ -11,12 +11,14 @@ UserDefinedFunctionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> UserDefinedFunctionList:
+def _deserialize_aws_json_1_1(data: list) -> UserDefinedFunctionList:
     import capo_glue.types.user_defined_function
 
     out: UserDefinedFunctionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.user_defined_function.deserialize_aws_json_1_1(item))
+        out.append(
+            capo_glue.types.user_defined_function._deserialize_aws_json_1_1(item)
+        )
     return out

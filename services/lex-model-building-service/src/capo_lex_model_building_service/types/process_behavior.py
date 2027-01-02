@@ -9,5 +9,5 @@ ProcessBehavior: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProcessBehavior) -> str:
+def _serialize_json(value: ProcessBehavior) -> str:
     return value

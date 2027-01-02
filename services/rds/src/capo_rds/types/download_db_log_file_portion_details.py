@@ -22,7 +22,7 @@ class DownloadDBLogFilePortionDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DownloadDBLogFilePortionDetails:
+def _deserialize_query(el: Element) -> DownloadDBLogFilePortionDetails:
     out: DownloadDBLogFilePortionDetails = {}  # type: ignore[typeddict-item]
     child_log_file_data = el.find("LogFileData")
     if child_log_file_data is not None:
@@ -38,7 +38,7 @@ def deserialize_query(el: Element) -> DownloadDBLogFilePortionDetails:
     return out
 
 
-def redact_sensitive(value: DownloadDBLogFilePortionDetails) -> dict[str, Any]:
+def _redact_sensitive(value: DownloadDBLogFilePortionDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "log_file_data" in value:
         out["log_file_data"] = "*** Sensitive Data Redacted ***"

@@ -20,11 +20,11 @@ class UpdateListenerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateListenerRequest) -> dict:
+def _serialize_json(value: UpdateListenerRequest) -> dict:
     out: dict = {}
     import capo_vpc_lattice.types.rule_action
 
-    out["defaultAction"] = capo_vpc_lattice.types.rule_action.serialize_json(
+    out["defaultAction"] = capo_vpc_lattice.types.rule_action._serialize_json(
         value["default_action"]
     )
     return out

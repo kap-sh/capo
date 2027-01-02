@@ -16,7 +16,7 @@ class PipelineRollbackMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PipelineRollbackMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> PipelineRollbackMetadata:
     out: PipelineRollbackMetadata = {}  # type: ignore[typeddict-item]
     if data.get("rollbackTargetPipelineExecutionId") is not None:
         out["rollback_target_pipeline_execution_id"] = data[
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineRollbackMetadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PipelineRollbackMetadata:
+def _deserialize_cbor(data: dict) -> PipelineRollbackMetadata:
     out: PipelineRollbackMetadata = {}  # type: ignore[typeddict-item]
     if data.get("rollbackTargetPipelineExecutionId") is not None:
         out["rollback_target_pipeline_execution_id"] = data[

@@ -9,7 +9,7 @@ class AvailabilitySlo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AvailabilitySlo) -> dict:
+def _serialize_json(value: AvailabilitySlo) -> dict:
     out: dict = {}
     if "target" in value:
         out["target"] = (
@@ -24,7 +24,7 @@ def serialize_json(value: AvailabilitySlo) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AvailabilitySlo:
+def _deserialize_json(data: dict) -> AvailabilitySlo:
     out: AvailabilitySlo = {}  # type: ignore[typeddict-item]
     if data.get("target") is not None:
         out["target"] = float(data["target"])

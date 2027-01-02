@@ -11,9 +11,9 @@ FindingPublishingFrequency: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingPublishingFrequency) -> str:
+def _serialize_json(value: FindingPublishingFrequency) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FindingPublishingFrequency:
+def _deserialize_json(data: str) -> FindingPublishingFrequency:
     return cast(FindingPublishingFrequency, data)

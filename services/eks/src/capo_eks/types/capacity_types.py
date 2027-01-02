@@ -10,9 +10,9 @@ CapacityTypes: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityTypes) -> str:
+def _serialize_json(value: CapacityTypes) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CapacityTypes:
+def _deserialize_json(data: str) -> CapacityTypes:
     return cast(CapacityTypes, data)

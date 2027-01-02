@@ -19,32 +19,32 @@ class ToolDescriptionRecommendationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolDescriptionRecommendationConfig) -> dict:
+def _serialize_json(value: ToolDescriptionRecommendationConfig) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.tool_description_source
 
     out["toolDescription"] = (
-        capo_bedrock_agentcore.types.tool_description_source.serialize_json(
+        capo_bedrock_agentcore.types.tool_description_source._serialize_json(
             value["tool_description"]
         )
     )
     import capo_bedrock_agentcore.types.agent_traces_config
 
     out["agentTraces"] = (
-        capo_bedrock_agentcore.types.agent_traces_config.serialize_json(
+        capo_bedrock_agentcore.types.agent_traces_config._serialize_json(
             value["agent_traces"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ToolDescriptionRecommendationConfig:
+def _deserialize_json(data: dict) -> ToolDescriptionRecommendationConfig:
     out: ToolDescriptionRecommendationConfig = {}  # type: ignore[typeddict-item]
     if data.get("toolDescription") is not None:
         import capo_bedrock_agentcore.types.tool_description_source
 
         out["tool_description"] = (
-            capo_bedrock_agentcore.types.tool_description_source.deserialize_json(
+            capo_bedrock_agentcore.types.tool_description_source._deserialize_json(
                 data["toolDescription"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> ToolDescriptionRecommendationConfig:
         import capo_bedrock_agentcore.types.agent_traces_config
 
         out["agent_traces"] = (
-            capo_bedrock_agentcore.types.agent_traces_config.deserialize_json(
+            capo_bedrock_agentcore.types.agent_traces_config._deserialize_json(
                 data["agentTraces"]
             )
         )
@@ -63,13 +63,13 @@ def deserialize_json(data: dict) -> ToolDescriptionRecommendationConfig:
     return out
 
 
-def redact_sensitive(value: ToolDescriptionRecommendationConfig) -> dict[str, Any]:
+def _redact_sensitive(value: ToolDescriptionRecommendationConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tool_description" in value:
         import capo_bedrock_agentcore.types.tool_description_source
 
         out["tool_description"] = (
-            capo_bedrock_agentcore.types.tool_description_source.redact_sensitive(
+            capo_bedrock_agentcore.types.tool_description_source._redact_sensitive(
                 value["tool_description"]
             )
         )
@@ -77,7 +77,7 @@ def redact_sensitive(value: ToolDescriptionRecommendationConfig) -> dict[str, An
         import capo_bedrock_agentcore.types.agent_traces_config
 
         out["agent_traces"] = (
-            capo_bedrock_agentcore.types.agent_traces_config.redact_sensitive(
+            capo_bedrock_agentcore.types.agent_traces_config._redact_sensitive(
                 value["agent_traces"]
             )
         )

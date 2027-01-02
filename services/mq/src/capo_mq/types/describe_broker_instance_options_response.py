@@ -22,13 +22,13 @@ class DescribeBrokerInstanceOptionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeBrokerInstanceOptionsResponse:
+def _deserialize_json(data: dict) -> DescribeBrokerInstanceOptionsResponse:
     out: DescribeBrokerInstanceOptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("brokerInstanceOptions") is not None:
         import capo_mq.types.__list_of_broker_instance_option
 
         out["broker_instance_options"] = (
-            capo_mq.types.__list_of_broker_instance_option.deserialize_json(
+            capo_mq.types.__list_of_broker_instance_option._deserialize_json(
                 data["brokerInstanceOptions"]
             )
         )

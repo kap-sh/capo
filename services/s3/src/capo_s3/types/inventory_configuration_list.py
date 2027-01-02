@@ -13,27 +13,27 @@ InventoryConfigurationList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> InventoryConfigurationList:
+def _deserialize_xml(el: Element) -> InventoryConfigurationList:
     import capo_s3.types.inventory_configuration
 
     out: InventoryConfigurationList = []
     for child in el.findall("member"):
-        out.append(capo_s3.types.inventory_configuration.deserialize_xml(child))
+        out.append(capo_s3.types.inventory_configuration._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> InventoryConfigurationList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> InventoryConfigurationList:
     import capo_s3.types.inventory_configuration
 
     out: InventoryConfigurationList = []
     for child in parent.findall(tag):
-        out.append(capo_s3.types.inventory_configuration.deserialize_xml(child))
+        out.append(capo_s3.types.inventory_configuration._deserialize_xml(child))
     return out
 
 
-def redact_sensitive(value: InventoryConfigurationList) -> list[Any]:
+def _redact_sensitive(value: InventoryConfigurationList) -> list[Any]:
     import capo_s3.types.inventory_configuration
 
     return [
-        capo_s3.types.inventory_configuration.redact_sensitive(item) for item in value
+        capo_s3.types.inventory_configuration._redact_sensitive(item) for item in value
     ]

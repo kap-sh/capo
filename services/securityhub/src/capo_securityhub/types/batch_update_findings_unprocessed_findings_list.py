@@ -11,7 +11,7 @@ BatchUpdateFindingsUnprocessedFindingsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchUpdateFindingsUnprocessedFindingsList:
+def _deserialize_json(data: list) -> BatchUpdateFindingsUnprocessedFindingsList:
     import capo_securityhub.types.batch_update_findings_unprocessed_finding
 
     out: BatchUpdateFindingsUnprocessedFindingsList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchUpdateFindingsUnprocessedFindingsList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.batch_update_findings_unprocessed_finding.deserialize_json(
+            capo_securityhub.types.batch_update_findings_unprocessed_finding._deserialize_json(
                 item
             )
         )

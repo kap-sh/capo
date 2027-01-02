@@ -33,7 +33,7 @@ class CreateApplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateApplicationRequest) -> dict:
+def _serialize_json(value: CreateApplicationRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -41,27 +41,27 @@ def serialize_json(value: CreateApplicationRequest) -> dict:
     if "data_sources" in value:
         import capo_opensearch.types.data_sources
 
-        out["dataSources"] = capo_opensearch.types.data_sources.serialize_json(
+        out["dataSources"] = capo_opensearch.types.data_sources._serialize_json(
             value["data_sources"]
         )
     if "iam_identity_center_options" in value:
         import capo_opensearch.types.iam_identity_center_options_input
 
         out["iamIdentityCenterOptions"] = (
-            capo_opensearch.types.iam_identity_center_options_input.serialize_json(
+            capo_opensearch.types.iam_identity_center_options_input._serialize_json(
                 value["iam_identity_center_options"]
             )
         )
     if "app_configs" in value:
         import capo_opensearch.types.app_configs
 
-        out["appConfigs"] = capo_opensearch.types.app_configs.serialize_json(
+        out["appConfigs"] = capo_opensearch.types.app_configs._serialize_json(
             value["app_configs"]
         )
     if "tag_list" in value:
         import capo_opensearch.types.tag_list
 
-        out["tagList"] = capo_opensearch.types.tag_list.serialize_json(
+        out["tagList"] = capo_opensearch.types.tag_list._serialize_json(
             value["tag_list"]
         )
     if "kms_key_arn" in value:

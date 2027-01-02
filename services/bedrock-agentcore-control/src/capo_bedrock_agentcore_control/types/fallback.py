@@ -28,13 +28,13 @@ class Fallback(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Fallback) -> dict:
+def _serialize_json(value: Fallback) -> dict:
     out: dict = {}
     if "trigger_on" in value:
         import capo_bedrock_agentcore_control.types.fallback_triggers
 
         out["triggerOn"] = (
-            capo_bedrock_agentcore_control.types.fallback_triggers.serialize_json(
+            capo_bedrock_agentcore_control.types.fallback_triggers._serialize_json(
                 value["trigger_on"]
             )
         )
@@ -44,27 +44,27 @@ def serialize_json(value: Fallback) -> dict:
         import capo_bedrock_agentcore_control.types.circuit_breaker_configuration
 
         out["circuitBreaker"] = (
-            capo_bedrock_agentcore_control.types.circuit_breaker_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.circuit_breaker_configuration._serialize_json(
                 value["circuit_breaker"]
             )
         )
     import capo_bedrock_agentcore_control.types.target_fallbacks
 
     out["targetFallback"] = (
-        capo_bedrock_agentcore_control.types.target_fallbacks.serialize_json(
+        capo_bedrock_agentcore_control.types.target_fallbacks._serialize_json(
             value["target_fallback"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> Fallback:
+def _deserialize_json(data: dict) -> Fallback:
     out: Fallback = {}  # type: ignore[typeddict-item]
     if data.get("triggerOn") is not None:
         import capo_bedrock_agentcore_control.types.fallback_triggers
 
         out["trigger_on"] = (
-            capo_bedrock_agentcore_control.types.fallback_triggers.deserialize_json(
+            capo_bedrock_agentcore_control.types.fallback_triggers._deserialize_json(
                 data["triggerOn"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> Fallback:
         import capo_bedrock_agentcore_control.types.circuit_breaker_configuration
 
         out["circuit_breaker"] = (
-            capo_bedrock_agentcore_control.types.circuit_breaker_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.circuit_breaker_configuration._deserialize_json(
                 data["circuitBreaker"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> Fallback:
         import capo_bedrock_agentcore_control.types.target_fallbacks
 
         out["target_fallback"] = (
-            capo_bedrock_agentcore_control.types.target_fallbacks.deserialize_json(
+            capo_bedrock_agentcore_control.types.target_fallbacks._deserialize_json(
                 data["targetFallback"]
             )
         )
@@ -91,13 +91,13 @@ def deserialize_json(data: dict) -> Fallback:
     return out
 
 
-def redact_sensitive(value: Fallback) -> dict[str, Any]:
+def _redact_sensitive(value: Fallback) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "target_fallback" in value:
         import capo_bedrock_agentcore_control.types.target_fallbacks
 
         out["target_fallback"] = (
-            capo_bedrock_agentcore_control.types.target_fallbacks.redact_sensitive(
+            capo_bedrock_agentcore_control.types.target_fallbacks._redact_sensitive(
                 value["target_fallback"]
             )
         )

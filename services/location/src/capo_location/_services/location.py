@@ -337,7 +337,7 @@ class LocationClient:
         self.route_calculator_resource = RouteCalculatorResource(self)
         self.tracker_resource = TrackerResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[LocationClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -426,16 +426,16 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.create_key_request
 
-            return capo_location.types.create_key_request.redact_sensitive(input_)
+            return capo_location.types.create_key_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_location.types.create_key_response.CreateKeyResponse",
         ) -> dict[str, Any]:
             import capo_location.types.create_key_response
 
-            return capo_location.types.create_key_response.redact_sensitive(output)
+            return capo_location.types.create_key_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateKey", redact_input=_redact_input, redact_output=_redact_output
@@ -501,9 +501,9 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.describe_key_response
 
-            return capo_location.types.describe_key_response.redact_sensitive(output)
+            return capo_location.types.describe_key_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeKey", redact_output=_redact_output),
         )
@@ -572,16 +572,16 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.update_key_request
 
-            return capo_location.types.update_key_request.redact_sensitive(input_)
+            return capo_location.types.update_key_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_location.types.update_key_response.UpdateKeyResponse",
         ) -> dict[str, Any]:
             import capo_location.types.update_key_response
 
-            return capo_location.types.update_key_response.redact_sensitive(output)
+            return capo_location.types.update_key_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateKey", redact_input=_redact_input, redact_output=_redact_output
@@ -645,7 +645,7 @@ class LocationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteKey")
         )
         input_: capo_location.types.delete_key_request.DeleteKeyRequest = {
@@ -704,9 +704,9 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.list_keys_response
 
-            return capo_location.types.list_keys_response.redact_sensitive(output)
+            return capo_location.types.list_keys_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListKeys", redact_output=_redact_output)
         )
         input_: capo_location.types.list_keys_request.ListKeysRequest = {}
@@ -783,7 +783,7 @@ class LocationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_location.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -834,7 +834,7 @@ class LocationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_location.types.tag_resource_request.TagResourceRequest = {
@@ -886,7 +886,7 @@ class LocationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_location.types.untag_resource_request.UntagResourceRequest = {
@@ -954,11 +954,11 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.create_geofence_collection_response
 
-            return capo_location.types.create_geofence_collection_response.redact_sensitive(
+            return capo_location.types.create_geofence_collection_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateGeofenceCollection", redact_output=_redact_output),
         )
@@ -1023,11 +1023,11 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.describe_geofence_collection_response
 
-            return capo_location.types.describe_geofence_collection_response.redact_sensitive(
+            return capo_location.types.describe_geofence_collection_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeGeofenceCollection", redact_output=_redact_output
@@ -1092,11 +1092,11 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.update_geofence_collection_response
 
-            return capo_location.types.update_geofence_collection_response.redact_sensitive(
+            return capo_location.types.update_geofence_collection_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateGeofenceCollection", redact_output=_redact_output),
         )
@@ -1152,7 +1152,7 @@ class LocationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGeofenceCollection")
         )
         input_: capo_location.types.delete_geofence_collection_request.DeleteGeofenceCollectionRequest = {
@@ -1207,13 +1207,11 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.list_geofence_collections_response
 
-            return (
-                capo_location.types.list_geofence_collections_response.redact_sensitive(
-                    output
-                )
+            return capo_location.types.list_geofence_collections_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListGeofenceCollections", redact_output=_redact_output),
         )
@@ -1291,7 +1289,7 @@ class LocationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteGeofence")
         )
         input_: capo_location.types.batch_delete_geofence_request.BatchDeleteGeofenceRequest = {
@@ -1349,7 +1347,7 @@ class LocationClient:
             import capo_location.types.batch_evaluate_geofences_request
 
             return (
-                capo_location.types.batch_evaluate_geofences_request.redact_sensitive(
+                capo_location.types.batch_evaluate_geofences_request._redact_sensitive(
                     input_
                 )
             )
@@ -1360,12 +1358,12 @@ class LocationClient:
             import capo_location.types.batch_evaluate_geofences_response
 
             return (
-                capo_location.types.batch_evaluate_geofences_response.redact_sensitive(
+                capo_location.types.batch_evaluate_geofences_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchEvaluateGeofences",
@@ -1427,7 +1425,7 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.batch_put_geofence_request
 
-            return capo_location.types.batch_put_geofence_request.redact_sensitive(
+            return capo_location.types.batch_put_geofence_request._redact_sensitive(
                 input_
             )
 
@@ -1436,11 +1434,11 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.batch_put_geofence_response
 
-            return capo_location.types.batch_put_geofence_response.redact_sensitive(
+            return capo_location.types.batch_put_geofence_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchPutGeofence",
@@ -1515,7 +1513,7 @@ class LocationClient:
             import capo_location.types.forecast_geofence_events_request
 
             return (
-                capo_location.types.forecast_geofence_events_request.redact_sensitive(
+                capo_location.types.forecast_geofence_events_request._redact_sensitive(
                     input_
                 )
             )
@@ -1526,12 +1524,12 @@ class LocationClient:
             import capo_location.types.forecast_geofence_events_response
 
             return (
-                capo_location.types.forecast_geofence_events_response.redact_sensitive(
+                capo_location.types.forecast_geofence_events_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ForecastGeofenceEvents",
@@ -1637,9 +1635,9 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.get_geofence_response
 
-            return capo_location.types.get_geofence_response.redact_sensitive(output)
+            return capo_location.types.get_geofence_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetGeofence", redact_output=_redact_output),
         )
@@ -1699,9 +1697,9 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.list_geofences_response
 
-            return capo_location.types.list_geofences_response.redact_sensitive(output)
+            return capo_location.types.list_geofences_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListGeofences", redact_output=_redact_output),
         )
@@ -1793,16 +1791,16 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.put_geofence_request
 
-            return capo_location.types.put_geofence_request.redact_sensitive(input_)
+            return capo_location.types.put_geofence_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_location.types.put_geofence_response.PutGeofenceResponse",
         ) -> dict[str, Any]:
             import capo_location.types.put_geofence_response
 
-            return capo_location.types.put_geofence_response.redact_sensitive(output)
+            return capo_location.types.put_geofence_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PutGeofence", redact_input=_redact_input, redact_output=_redact_output
@@ -1878,9 +1876,9 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.start_job_response
 
-            return capo_location.types.start_job_response.redact_sensitive(output)
+            return capo_location.types.start_job_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartJob", redact_output=_redact_output)
         )
         input_: capo_location.types.start_job_request.StartJobRequest = {
@@ -1944,9 +1942,9 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.get_job_response
 
-            return capo_location.types.get_job_response.redact_sensitive(output)
+            return capo_location.types.get_job_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetJob", redact_output=_redact_output)
         )
         input_: capo_location.types.get_job_request.GetJobRequest = {"job_id": job_id}
@@ -2061,9 +2059,9 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.list_jobs_response
 
-            return capo_location.types.list_jobs_response.redact_sensitive(output)
+            return capo_location.types.list_jobs_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListJobs", redact_output=_redact_output)
         )
         input_: capo_location.types.list_jobs_request.ListJobsRequest = {}
@@ -2139,7 +2137,7 @@ class LocationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelJob")
         )
         input_: capo_location.types.cancel_job_request.CancelJobRequest = {
@@ -2204,16 +2202,16 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.create_map_request
 
-            return capo_location.types.create_map_request.redact_sensitive(input_)
+            return capo_location.types.create_map_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_location.types.create_map_response.CreateMapResponse",
         ) -> dict[str, Any]:
             import capo_location.types.create_map_response
 
-            return capo_location.types.create_map_response.redact_sensitive(output)
+            return capo_location.types.create_map_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateMap", redact_input=_redact_input, redact_output=_redact_output
@@ -2277,9 +2275,9 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.describe_map_response
 
-            return capo_location.types.describe_map_response.redact_sensitive(output)
+            return capo_location.types.describe_map_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeMap", redact_output=_redact_output),
         )
@@ -2344,16 +2342,16 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.update_map_request
 
-            return capo_location.types.update_map_request.redact_sensitive(input_)
+            return capo_location.types.update_map_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_location.types.update_map_response.UpdateMapResponse",
         ) -> dict[str, Any]:
             import capo_location.types.update_map_response
 
-            return capo_location.types.update_map_response.redact_sensitive(output)
+            return capo_location.types.update_map_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateMap", redact_input=_redact_input, redact_output=_redact_output
@@ -2411,7 +2409,7 @@ class LocationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMap")
         )
         input_: capo_location.types.delete_map_request.DeleteMapRequest = {
@@ -2466,9 +2464,9 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.list_maps_response
 
-            return capo_location.types.list_maps_response.redact_sensitive(output)
+            return capo_location.types.list_maps_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMaps", redact_output=_redact_output)
         )
         input_: capo_location.types.list_maps_request.ListMapsRequest = {}
@@ -2552,9 +2550,9 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.get_map_glyphs_request
 
-            return capo_location.types.get_map_glyphs_request.redact_sensitive(input_)
+            return capo_location.types.get_map_glyphs_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetMapGlyphs", redact_input=_redact_input),
         )
@@ -2617,9 +2615,9 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.get_map_sprites_request
 
-            return capo_location.types.get_map_sprites_request.redact_sensitive(input_)
+            return capo_location.types.get_map_sprites_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetMapSprites", redact_input=_redact_input),
         )
@@ -2680,12 +2678,12 @@ class LocationClient:
             import capo_location.types.get_map_style_descriptor_request
 
             return (
-                capo_location.types.get_map_style_descriptor_request.redact_sensitive(
+                capo_location.types.get_map_style_descriptor_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetMapStyleDescriptor", redact_input=_redact_input),
         )
@@ -2750,9 +2748,9 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.get_map_tile_request
 
-            return capo_location.types.get_map_tile_request.redact_sensitive(input_)
+            return capo_location.types.get_map_tile_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMapTile", redact_input=_redact_input)
         )
         input_: capo_location.types.get_map_tile_request.GetMapTileRequest = {
@@ -2826,11 +2824,11 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.create_place_index_response
 
-            return capo_location.types.create_place_index_response.redact_sensitive(
+            return capo_location.types.create_place_index_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreatePlaceIndex", redact_output=_redact_output),
         )
@@ -2894,11 +2892,11 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.describe_place_index_response
 
-            return capo_location.types.describe_place_index_response.redact_sensitive(
+            return capo_location.types.describe_place_index_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribePlaceIndex", redact_output=_redact_output),
         )
@@ -2963,11 +2961,11 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.update_place_index_response
 
-            return capo_location.types.update_place_index_response.redact_sensitive(
+            return capo_location.types.update_place_index_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdatePlaceIndex", redact_output=_redact_output),
         )
@@ -3023,7 +3021,7 @@ class LocationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePlaceIndex")
         )
         input_: capo_location.types.delete_place_index_request.DeletePlaceIndexRequest = {
@@ -3078,11 +3076,11 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.list_place_indexes_response
 
-            return capo_location.types.list_place_indexes_response.redact_sensitive(
+            return capo_location.types.list_place_indexes_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListPlaceIndexes", redact_output=_redact_output),
         )
@@ -3167,16 +3165,16 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.get_place_request
 
-            return capo_location.types.get_place_request.redact_sensitive(input_)
+            return capo_location.types.get_place_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_location.types.get_place_response.GetPlaceResponse",
         ) -> dict[str, Any]:
             import capo_location.types.get_place_response
 
-            return capo_location.types.get_place_response.redact_sensitive(output)
+            return capo_location.types.get_place_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetPlace", redact_input=_redact_input, redact_output=_redact_output
@@ -3248,7 +3246,7 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.search_place_index_for_position_request
 
-            return capo_location.types.search_place_index_for_position_request.redact_sensitive(
+            return capo_location.types.search_place_index_for_position_request._redact_sensitive(
                 input_
             )
 
@@ -3257,11 +3255,11 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.search_place_index_for_position_response
 
-            return capo_location.types.search_place_index_for_position_response.redact_sensitive(
+            return capo_location.types.search_place_index_for_position_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchPlaceIndexForPosition",
@@ -3347,7 +3345,7 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.search_place_index_for_suggestions_request
 
-            return capo_location.types.search_place_index_for_suggestions_request.redact_sensitive(
+            return capo_location.types.search_place_index_for_suggestions_request._redact_sensitive(
                 input_
             )
 
@@ -3356,11 +3354,11 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.search_place_index_for_suggestions_response
 
-            return capo_location.types.search_place_index_for_suggestions_response.redact_sensitive(
+            return capo_location.types.search_place_index_for_suggestions_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchPlaceIndexForSuggestions",
@@ -3456,7 +3454,7 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.search_place_index_for_text_request
 
-            return capo_location.types.search_place_index_for_text_request.redact_sensitive(
+            return capo_location.types.search_place_index_for_text_request._redact_sensitive(
                 input_
             )
 
@@ -3465,11 +3463,11 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.search_place_index_for_text_response
 
-            return capo_location.types.search_place_index_for_text_response.redact_sensitive(
+            return capo_location.types.search_place_index_for_text_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchPlaceIndexForText",
@@ -3555,12 +3553,12 @@ class LocationClient:
             import capo_location.types.create_route_calculator_response
 
             return (
-                capo_location.types.create_route_calculator_response.redact_sensitive(
+                capo_location.types.create_route_calculator_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateRouteCalculator", redact_output=_redact_output),
         )
@@ -3622,13 +3620,11 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.describe_route_calculator_response
 
-            return (
-                capo_location.types.describe_route_calculator_response.redact_sensitive(
-                    output
-                )
+            return capo_location.types.describe_route_calculator_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeRouteCalculator", redact_output=_redact_output),
         )
@@ -3690,12 +3686,12 @@ class LocationClient:
             import capo_location.types.update_route_calculator_response
 
             return (
-                capo_location.types.update_route_calculator_response.redact_sensitive(
+                capo_location.types.update_route_calculator_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateRouteCalculator", redact_output=_redact_output),
         )
@@ -3749,7 +3745,7 @@ class LocationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRouteCalculator")
         )
         input_: capo_location.types.delete_route_calculator_request.DeleteRouteCalculatorRequest = {
@@ -3804,11 +3800,13 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.list_route_calculators_response
 
-            return capo_location.types.list_route_calculators_response.redact_sensitive(
-                output
+            return (
+                capo_location.types.list_route_calculators_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListRouteCalculators", redact_output=_redact_output),
         )
@@ -3927,16 +3925,18 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.calculate_route_request
 
-            return capo_location.types.calculate_route_request.redact_sensitive(input_)
+            return capo_location.types.calculate_route_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_location.types.calculate_route_response.CalculateRouteResponse",
         ) -> dict[str, Any]:
             import capo_location.types.calculate_route_response
 
-            return capo_location.types.calculate_route_response.redact_sensitive(output)
+            return capo_location.types.calculate_route_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CalculateRoute",
@@ -4045,7 +4045,7 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.calculate_route_matrix_request
 
-            return capo_location.types.calculate_route_matrix_request.redact_sensitive(
+            return capo_location.types.calculate_route_matrix_request._redact_sensitive(
                 input_
             )
 
@@ -4054,11 +4054,13 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.calculate_route_matrix_response
 
-            return capo_location.types.calculate_route_matrix_response.redact_sensitive(
-                output
+            return (
+                capo_location.types.calculate_route_matrix_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CalculateRouteMatrix",
@@ -4154,9 +4156,9 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.create_tracker_response
 
-            return capo_location.types.create_tracker_response.redact_sensitive(output)
+            return capo_location.types.create_tracker_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateTracker", redact_output=_redact_output),
         )
@@ -4229,11 +4231,11 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.describe_tracker_response
 
-            return capo_location.types.describe_tracker_response.redact_sensitive(
+            return capo_location.types.describe_tracker_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeTracker", redact_output=_redact_output),
         )
@@ -4304,9 +4306,9 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.update_tracker_response
 
-            return capo_location.types.update_tracker_response.redact_sensitive(output)
+            return capo_location.types.update_tracker_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateTracker", redact_output=_redact_output),
         )
@@ -4370,7 +4372,7 @@ class LocationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTracker")
         )
         input_: capo_location.types.delete_tracker_request.DeleteTrackerRequest = {
@@ -4425,9 +4427,9 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.list_trackers_response
 
-            return capo_location.types.list_trackers_response.redact_sensitive(output)
+            return capo_location.types.list_trackers_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTrackers", redact_output=_redact_output),
         )
@@ -4505,7 +4507,7 @@ class LocationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateTrackerConsumer")
         )
         input_: capo_location.types.associate_tracker_consumer_request.AssociateTrackerConsumerRequest = {
@@ -4557,7 +4559,7 @@ class LocationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteDevicePositionHistory")
         )
         input_: capo_location.types.batch_delete_device_position_history_request.BatchDeleteDevicePositionHistoryRequest = {
@@ -4614,13 +4616,11 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.batch_get_device_position_response
 
-            return (
-                capo_location.types.batch_get_device_position_response.redact_sensitive(
-                    output
-                )
+            return capo_location.types.batch_get_device_position_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetDevicePosition", redact_output=_redact_output),
         )
@@ -4678,7 +4678,7 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.batch_update_device_position_request
 
-            return capo_location.types.batch_update_device_position_request.redact_sensitive(
+            return capo_location.types.batch_update_device_position_request._redact_sensitive(
                 input_
             )
 
@@ -4687,11 +4687,11 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.batch_update_device_position_response
 
-            return capo_location.types.batch_update_device_position_response.redact_sensitive(
+            return capo_location.types.batch_update_device_position_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchUpdateDevicePosition",
@@ -4748,7 +4748,7 @@ class LocationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateTrackerConsumer")
         )
         input_: capo_location.types.disassociate_tracker_consumer_request.DisassociateTrackerConsumerRequest = {
@@ -4805,11 +4805,11 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.get_device_position_response
 
-            return capo_location.types.get_device_position_response.redact_sensitive(
+            return capo_location.types.get_device_position_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDevicePosition", redact_output=_redact_output),
         )
@@ -4877,7 +4877,7 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.get_device_position_history_request
 
-            return capo_location.types.get_device_position_history_request.redact_sensitive(
+            return capo_location.types.get_device_position_history_request._redact_sensitive(
                 input_
             )
 
@@ -4886,11 +4886,11 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.get_device_position_history_response
 
-            return capo_location.types.get_device_position_history_response.redact_sensitive(
+            return capo_location.types.get_device_position_history_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetDevicePositionHistory",
@@ -4999,7 +4999,7 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.list_device_positions_request
 
-            return capo_location.types.list_device_positions_request.redact_sensitive(
+            return capo_location.types.list_device_positions_request._redact_sensitive(
                 input_
             )
 
@@ -5008,11 +5008,11 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.list_device_positions_response
 
-            return capo_location.types.list_device_positions_response.redact_sensitive(
+            return capo_location.types.list_device_positions_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListDevicePositions",
@@ -5104,7 +5104,7 @@ class LocationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTrackerConsumers")
         )
         input_: capo_location.types.list_tracker_consumers_request.ListTrackerConsumersRequest = {
@@ -5192,7 +5192,7 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.verify_device_position_request
 
-            return capo_location.types.verify_device_position_request.redact_sensitive(
+            return capo_location.types.verify_device_position_request._redact_sensitive(
                 input_
             )
 
@@ -5201,11 +5201,13 @@ class LocationClient:
         ) -> dict[str, Any]:
             import capo_location.types.verify_device_position_response
 
-            return capo_location.types.verify_device_position_response.redact_sensitive(
-                output
+            return (
+                capo_location.types.verify_device_position_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "VerifyDevicePosition",

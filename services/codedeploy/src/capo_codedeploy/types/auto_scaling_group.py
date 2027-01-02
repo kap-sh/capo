@@ -25,7 +25,7 @@ class AutoScalingGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AutoScalingGroup:
+def _deserialize_aws_json_1_1(data: dict) -> AutoScalingGroup:
     out: AutoScalingGroup = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutoScalingGroup:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AutoScalingGroup:
+def _deserialize_cbor(data: dict) -> AutoScalingGroup:
     out: AutoScalingGroup = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

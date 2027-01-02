@@ -14,7 +14,7 @@ class AcceptGroupingRecommendationEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AcceptGroupingRecommendationEntry) -> dict:
+def _serialize_json(value: AcceptGroupingRecommendationEntry) -> dict:
     out: dict = {}
     out["groupingRecommendationId"] = value["grouping_recommendation_id"]
     return out

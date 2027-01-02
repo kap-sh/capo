@@ -26,7 +26,7 @@ class Outpost(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Outpost:
+def _deserialize_json(data: dict) -> Outpost:
     out: Outpost = {}  # type: ignore[typeddict-item]
     if data.get("OutpostArn") is not None:
         out["outpost_arn"] = data["OutpostArn"]

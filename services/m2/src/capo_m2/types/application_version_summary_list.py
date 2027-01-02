@@ -11,12 +11,12 @@ ApplicationVersionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ApplicationVersionSummaryList:
+def _deserialize_json(data: list) -> ApplicationVersionSummaryList:
     import capo_m2.types.application_version_summary
 
     out: ApplicationVersionSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_m2.types.application_version_summary.deserialize_json(item))
+        out.append(capo_m2.types.application_version_summary._deserialize_json(item))
     return out

@@ -19,13 +19,13 @@ class BatchListObjectParentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchListObjectParentsResponse:
+def _deserialize_json(data: dict) -> BatchListObjectParentsResponse:
     out: BatchListObjectParentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ParentLinks") is not None:
         import capo_clouddirectory.types.object_identifier_and_link_name_list
 
         out["parent_links"] = (
-            capo_clouddirectory.types.object_identifier_and_link_name_list.deserialize_json(
+            capo_clouddirectory.types.object_identifier_and_link_name_list._deserialize_json(
                 data["ParentLinks"]
             )
         )

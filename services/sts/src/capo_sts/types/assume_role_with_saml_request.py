@@ -38,7 +38,7 @@ class AssumeRoleWithSAMLRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AssumeRoleWithSAMLRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -48,7 +48,7 @@ def serialize_query(
     if "policy_arns" in value:
         import capo_sts.types.policy_descriptor_list_type
 
-        capo_sts.types.policy_descriptor_list_type.serialize_query(
+        capo_sts.types.policy_descriptor_list_type._serialize_query(
             value["policy_arns"], pairs, f"{key_prefix}PolicyArns"
         )
     if "policy" in value:
@@ -64,7 +64,7 @@ def serialize_query(
         )
 
 
-def redact_sensitive(value: AssumeRoleWithSAMLRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AssumeRoleWithSAMLRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "saml_assertion" in value:
         out["saml_assertion"] = "*** Sensitive Data Redacted ***"

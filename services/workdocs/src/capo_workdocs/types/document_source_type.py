@@ -9,5 +9,5 @@ DocumentSourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DocumentSourceType:
+def _deserialize_json(data: str) -> DocumentSourceType:
     return cast(DocumentSourceType, data)

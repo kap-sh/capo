@@ -8,6 +8,6 @@ class DeregisterApplicationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeregisterApplicationOutput:
+def _deserialize_json(data: dict) -> DeregisterApplicationOutput:
     out: DeregisterApplicationOutput = {}  # type: ignore[typeddict-item]
     return out

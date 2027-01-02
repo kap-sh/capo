@@ -11,7 +11,7 @@ ImpersonationMatchedRuleList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ImpersonationMatchedRuleList:
+def _deserialize_aws_json_1_1(data: list) -> ImpersonationMatchedRuleList:
     import capo_workmail.types.impersonation_matched_rule
 
     out: ImpersonationMatchedRuleList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ImpersonationMatchedRuleList:
         if item is None:
             continue
         out.append(
-            capo_workmail.types.impersonation_matched_rule.deserialize_aws_json_1_1(
+            capo_workmail.types.impersonation_matched_rule._deserialize_aws_json_1_1(
                 item
             )
         )

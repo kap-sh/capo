@@ -16,7 +16,7 @@ class ChangeCidrCollectionResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ChangeCidrCollectionResponse:
+def _deserialize_xml(el: Element) -> ChangeCidrCollectionResponse:
     out: ChangeCidrCollectionResponse = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:

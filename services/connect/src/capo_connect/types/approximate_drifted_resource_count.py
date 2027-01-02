@@ -20,7 +20,7 @@ class ApproximateDriftedResourceCount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApproximateDriftedResourceCount:
+def _deserialize_json(data: dict) -> ApproximateDriftedResourceCount:
     out: ApproximateDriftedResourceCount = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:
         out["region"] = data["Region"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> ApproximateDriftedResourceCount:
     if data.get("Timestamp") is not None:
         import capo_connect.types.timestamp
 
-        out["timestamp"] = capo_connect.types.timestamp.deserialize_json(
+        out["timestamp"] = capo_connect.types.timestamp._deserialize_json(
             data["Timestamp"]
         )
     else:

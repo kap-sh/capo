@@ -14,13 +14,13 @@ class PipeTargetKinesisStreamParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipeTargetKinesisStreamParameters) -> dict:
+def _serialize_json(value: PipeTargetKinesisStreamParameters) -> dict:
     out: dict = {}
     out["PartitionKey"] = value["partition_key"]
     return out
 
 
-def deserialize_json(data: dict) -> PipeTargetKinesisStreamParameters:
+def _deserialize_json(data: dict) -> PipeTargetKinesisStreamParameters:
     out: PipeTargetKinesisStreamParameters = {}  # type: ignore[typeddict-item]
     if data.get("PartitionKey") is not None:
         out["partition_key"] = data["PartitionKey"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> PipeTargetKinesisStreamParameters:
     return out
 
 
-def redact_sensitive(value: PipeTargetKinesisStreamParameters) -> dict[str, Any]:
+def _redact_sensitive(value: PipeTargetKinesisStreamParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "partition_key" in value:
         out["partition_key"] = "*** Sensitive Data Redacted ***"

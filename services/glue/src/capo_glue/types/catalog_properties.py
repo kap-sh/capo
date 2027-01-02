@@ -24,13 +24,13 @@ class CatalogProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CatalogProperties) -> dict:
+def _serialize_aws_json_1_1(value: CatalogProperties) -> dict:
     out: dict = {}
     if "data_lake_access_properties" in value:
         import capo_glue.types.data_lake_access_properties
 
         out["DataLakeAccessProperties"] = (
-            capo_glue.types.data_lake_access_properties.serialize_aws_json_1_1(
+            capo_glue.types.data_lake_access_properties._serialize_aws_json_1_1(
                 value["data_lake_access_properties"]
             )
         )
@@ -38,14 +38,16 @@ def serialize_aws_json_1_1(value: CatalogProperties) -> dict:
         import capo_glue.types.iceberg_optimization_properties
 
         out["IcebergOptimizationProperties"] = (
-            capo_glue.types.iceberg_optimization_properties.serialize_aws_json_1_1(
+            capo_glue.types.iceberg_optimization_properties._serialize_aws_json_1_1(
                 value["iceberg_optimization_properties"]
             )
         )
     if "custom_properties" in value:
         import capo_glue.types.parameters_map
 
-        out["CustomProperties"] = capo_glue.types.parameters_map.serialize_aws_json_1_1(
-            value["custom_properties"]
+        out["CustomProperties"] = (
+            capo_glue.types.parameters_map._serialize_aws_json_1_1(
+                value["custom_properties"]
+            )
         )
     return out

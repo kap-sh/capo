@@ -25,12 +25,12 @@ class CreateKeyPairResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateKeyPairResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateKeyPairResult:
     out: CreateKeyPairResult = {}  # type: ignore[typeddict-item]
     if data.get("keyPair") is not None:
         import capo_lightsail.types.key_pair
 
-        out["key_pair"] = capo_lightsail.types.key_pair.deserialize_aws_json_1_1(
+        out["key_pair"] = capo_lightsail.types.key_pair._deserialize_aws_json_1_1(
             data["keyPair"]
         )
     if data.get("publicKeyBase64") is not None:
@@ -40,13 +40,13 @@ def deserialize_aws_json_1_1(data: dict) -> CreateKeyPairResult:
     if data.get("operation") is not None:
         import capo_lightsail.types.operation
 
-        out["operation"] = capo_lightsail.types.operation.deserialize_aws_json_1_1(
+        out["operation"] = capo_lightsail.types.operation._deserialize_aws_json_1_1(
             data["operation"]
         )
     return out
 
 
-def redact_sensitive(value: CreateKeyPairResult) -> dict[str, Any]:
+def _redact_sensitive(value: CreateKeyPairResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "private_key_base64" in value:
         out["private_key_base64"] = "*** Sensitive Data Redacted ***"

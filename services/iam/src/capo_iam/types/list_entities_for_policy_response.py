@@ -30,27 +30,27 @@ class ListEntitiesForPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListEntitiesForPolicyResponse:
+def _deserialize_query(el: Element) -> ListEntitiesForPolicyResponse:
     out: ListEntitiesForPolicyResponse = {}  # type: ignore[typeddict-item]
     child_policy_groups = el.find("PolicyGroups")
     if child_policy_groups is not None:
         import capo_iam.types.policy_group_list_type
 
-        out["policy_groups"] = capo_iam.types.policy_group_list_type.deserialize_query(
+        out["policy_groups"] = capo_iam.types.policy_group_list_type._deserialize_query(
             child_policy_groups
         )
     child_policy_users = el.find("PolicyUsers")
     if child_policy_users is not None:
         import capo_iam.types.policy_user_list_type
 
-        out["policy_users"] = capo_iam.types.policy_user_list_type.deserialize_query(
+        out["policy_users"] = capo_iam.types.policy_user_list_type._deserialize_query(
             child_policy_users
         )
     child_policy_roles = el.find("PolicyRoles")
     if child_policy_roles is not None:
         import capo_iam.types.policy_role_list_type
 
-        out["policy_roles"] = capo_iam.types.policy_role_list_type.deserialize_query(
+        out["policy_roles"] = capo_iam.types.policy_role_list_type._deserialize_query(
             child_policy_roles
         )
     child_is_truncated = el.find("IsTruncated")

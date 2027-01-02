@@ -16,26 +16,26 @@ class VirtualGatewayLogging(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualGatewayLogging) -> dict:
+def _serialize_json(value: VirtualGatewayLogging) -> dict:
     out: dict = {}
     if "access_log" in value:
         import capo_app_mesh.types.virtual_gateway_access_log
 
         out["accessLog"] = (
-            capo_app_mesh.types.virtual_gateway_access_log.serialize_json(
+            capo_app_mesh.types.virtual_gateway_access_log._serialize_json(
                 value["access_log"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VirtualGatewayLogging:
+def _deserialize_json(data: dict) -> VirtualGatewayLogging:
     out: VirtualGatewayLogging = {}  # type: ignore[typeddict-item]
     if data.get("accessLog") is not None:
         import capo_app_mesh.types.virtual_gateway_access_log
 
         out["access_log"] = (
-            capo_app_mesh.types.virtual_gateway_access_log.deserialize_json(
+            capo_app_mesh.types.virtual_gateway_access_log._deserialize_json(
                 data["accessLog"]
             )
         )

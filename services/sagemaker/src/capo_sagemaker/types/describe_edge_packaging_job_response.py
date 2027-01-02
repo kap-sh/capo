@@ -60,7 +60,7 @@ class DescribeEdgePackagingJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeEdgePackagingJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeEdgePackagingJobResponse:
     out: DescribeEdgePackagingJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("EdgePackagingJobArn") is not None:
         out["edge_packaging_job_arn"] = data["EdgePackagingJobArn"]
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEdgePackagingJobResponse:
         import capo_sagemaker.types.edge_output_config
 
         out["output_config"] = (
-            capo_sagemaker.types.edge_output_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.edge_output_config._deserialize_aws_json_1_1(
                 data["OutputConfig"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEdgePackagingJobResponse:
         import capo_sagemaker.types.edge_packaging_job_status
 
         out["edge_packaging_job_status"] = (
-            capo_sagemaker.types.edge_packaging_job_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.edge_packaging_job_status._deserialize_aws_json_1_1(
                 data["EdgePackagingJobStatus"]
             )
         )
@@ -97,14 +97,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEdgePackagingJobResponse:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEdgePackagingJobResponse:
         import capo_sagemaker.types.edge_preset_deployment_output
 
         out["preset_deployment_output"] = (
-            capo_sagemaker.types.edge_preset_deployment_output.deserialize_aws_json_1_1(
+            capo_sagemaker.types.edge_preset_deployment_output._deserialize_aws_json_1_1(
                 data["PresetDeploymentOutput"]
             )
         )

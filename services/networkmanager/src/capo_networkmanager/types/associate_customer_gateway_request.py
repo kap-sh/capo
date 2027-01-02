@@ -25,7 +25,7 @@ class AssociateCustomerGatewayRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateCustomerGatewayRequest) -> dict:
+def _serialize_json(value: AssociateCustomerGatewayRequest) -> dict:
     out: dict = {}
     out["CustomerGatewayArn"] = value["customer_gateway_arn"]
     out["DeviceId"] = value["device_id"]

@@ -21,13 +21,13 @@ class BatchDescribeModelPackageOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchDescribeModelPackageOutput:
+def _deserialize_aws_json_1_1(data: dict) -> BatchDescribeModelPackageOutput:
     out: BatchDescribeModelPackageOutput = {}  # type: ignore[typeddict-item]
     if data.get("ModelPackageSummaries") is not None:
         import capo_sagemaker.types.model_package_summaries
 
         out["model_package_summaries"] = (
-            capo_sagemaker.types.model_package_summaries.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_package_summaries._deserialize_aws_json_1_1(
                 data["ModelPackageSummaries"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDescribeModelPackageOutput:
         import capo_sagemaker.types.batch_describe_model_package_error_map
 
         out["batch_describe_model_package_error_map"] = (
-            capo_sagemaker.types.batch_describe_model_package_error_map.deserialize_aws_json_1_1(
+            capo_sagemaker.types.batch_describe_model_package_error_map._deserialize_aws_json_1_1(
                 data["BatchDescribeModelPackageErrorMap"]
             )
         )

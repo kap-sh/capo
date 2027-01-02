@@ -14,7 +14,7 @@ class DeleteSubnetGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteSubnetGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteSubnetGroupRequest) -> dict:
     out: dict = {}
     out["SubnetGroupName"] = value["subnet_group_name"]
     return out

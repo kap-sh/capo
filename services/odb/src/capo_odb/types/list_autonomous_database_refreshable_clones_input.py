@@ -18,7 +18,9 @@ class ListAutonomousDatabaseRefreshableClonesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAutonomousDatabaseRefreshableClonesInput) -> dict:
+def _serialize_aws_json_1_0(
+    value: ListAutonomousDatabaseRefreshableClonesInput,
+) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]

@@ -10,9 +10,9 @@ ScalarAttributeType: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ScalarAttributeType) -> str:
+def _serialize_aws_json_1_0(value: ScalarAttributeType) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> ScalarAttributeType:
+def _deserialize_aws_json_1_0(data: str) -> ScalarAttributeType:
     return cast(ScalarAttributeType, data)

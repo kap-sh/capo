@@ -18,21 +18,21 @@ class InterceptorInputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InterceptorInputConfiguration) -> dict:
+def _serialize_json(value: InterceptorInputConfiguration) -> dict:
     out: dict = {}
     out["passRequestHeaders"] = value["pass_request_headers"]
     if "payload_filter" in value:
         import capo_bedrock_agentcore_control.types.interceptor_payload_filter
 
         out["payloadFilter"] = (
-            capo_bedrock_agentcore_control.types.interceptor_payload_filter.serialize_json(
+            capo_bedrock_agentcore_control.types.interceptor_payload_filter._serialize_json(
                 value["payload_filter"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> InterceptorInputConfiguration:
+def _deserialize_json(data: dict) -> InterceptorInputConfiguration:
     out: InterceptorInputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("passRequestHeaders") is not None:
         out["pass_request_headers"] = data["passRequestHeaders"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> InterceptorInputConfiguration:
         import capo_bedrock_agentcore_control.types.interceptor_payload_filter
 
         out["payload_filter"] = (
-            capo_bedrock_agentcore_control.types.interceptor_payload_filter.deserialize_json(
+            capo_bedrock_agentcore_control.types.interceptor_payload_filter._deserialize_json(
                 data["payloadFilter"]
             )
         )

@@ -18,7 +18,7 @@ class GetVpnConnectionDeviceSampleConfigurationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> GetVpnConnectionDeviceSampleConfigurationResult:
     out: GetVpnConnectionDeviceSampleConfigurationResult = {}  # type: ignore[typeddict-item]
@@ -32,7 +32,7 @@ def deserialize_ec2_query(
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: GetVpnConnectionDeviceSampleConfigurationResult,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

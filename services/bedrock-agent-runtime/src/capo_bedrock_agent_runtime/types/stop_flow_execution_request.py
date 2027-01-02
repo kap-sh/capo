@@ -22,6 +22,6 @@ class StopFlowExecutionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopFlowExecutionRequest) -> dict:
+def _serialize_json(value: StopFlowExecutionRequest) -> dict:
     out: dict = {}
     return out

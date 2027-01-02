@@ -21,7 +21,7 @@ class DeleteSnapmirrorRelationshipResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteSnapmirrorRelationshipResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteSnapmirrorRelationshipResponse:
     out: DeleteSnapmirrorRelationshipResponse = {}  # type: ignore[typeddict-item]
     if data.get("SnapmirrorRelationshipId") is not None:
         out["snapmirror_relationship_id"] = data["SnapmirrorRelationshipId"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteSnapmirrorRelationshipResponse
         import capo_fsx.types.snapmirror_relationship_lifecycle
 
         out["lifecycle"] = (
-            capo_fsx.types.snapmirror_relationship_lifecycle.deserialize_aws_json_1_1(
+            capo_fsx.types.snapmirror_relationship_lifecycle._deserialize_aws_json_1_1(
                 data["Lifecycle"]
             )
         )

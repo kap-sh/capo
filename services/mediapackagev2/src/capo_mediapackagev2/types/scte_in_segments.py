@@ -10,9 +10,9 @@ ScteInSegments: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScteInSegments) -> str:
+def _serialize_json(value: ScteInSegments) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ScteInSegments:
+def _deserialize_json(data: str) -> ScteInSegments:
     return cast(ScteInSegments, data)

@@ -17,13 +17,13 @@ class EstimatedMonthlySavings(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EstimatedMonthlySavings:
+def _deserialize_aws_json_1_0(data: dict) -> EstimatedMonthlySavings:
     out: EstimatedMonthlySavings = {}  # type: ignore[typeddict-item]
     if data.get("currency") is not None:
         import capo_compute_optimizer.types.currency
 
         out["currency"] = (
-            capo_compute_optimizer.types.currency.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.currency._deserialize_aws_json_1_0(
                 data["currency"]
             )
         )
@@ -35,12 +35,12 @@ def deserialize_aws_json_1_0(data: dict) -> EstimatedMonthlySavings:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EstimatedMonthlySavings:
+def _deserialize_cbor(data: dict) -> EstimatedMonthlySavings:
     out: EstimatedMonthlySavings = {}  # type: ignore[typeddict-item]
     if data.get("currency") is not None:
         import capo_compute_optimizer.types.currency
 
-        out["currency"] = capo_compute_optimizer.types.currency.deserialize_cbor(
+        out["currency"] = capo_compute_optimizer.types.currency._deserialize_cbor(
             data["currency"]
         )
     if data.get("value") is not None:

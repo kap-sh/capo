@@ -24,7 +24,7 @@ class ZookeeperNodeInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ZookeeperNodeInfo:
+def _deserialize_json(data: dict) -> ZookeeperNodeInfo:
     out: ZookeeperNodeInfo = {}  # type: ignore[typeddict-item]
     if data.get("attachedENIId") is not None:
         out["attached_eni_id"] = data["attachedENIId"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> ZookeeperNodeInfo:
     if data.get("endpoints") is not None:
         import capo_kafka.types.__list_of__string
 
-        out["endpoints"] = capo_kafka.types.__list_of__string.deserialize_json(
+        out["endpoints"] = capo_kafka.types.__list_of__string._deserialize_json(
             data["endpoints"]
         )
     if data.get("zookeeperId") is not None:

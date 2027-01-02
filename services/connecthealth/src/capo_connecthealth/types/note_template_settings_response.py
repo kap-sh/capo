@@ -32,12 +32,12 @@ NoteTemplateSettingsResponse: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NoteTemplateSettingsResponse:
+def _deserialize_json(data: dict) -> NoteTemplateSettingsResponse:
     if data.get("managedTemplate") is not None:
         import capo_connecthealth.types.managed_template_response
 
         return {
-            "managedTemplate": capo_connecthealth.types.managed_template_response.deserialize_json(
+            "managedTemplate": capo_connecthealth.types.managed_template_response._deserialize_json(
                 data["managedTemplate"]
             )
         }
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> NoteTemplateSettingsResponse:
         import capo_connecthealth.types.custom_template_response
 
         return {
-            "customTemplate": capo_connecthealth.types.custom_template_response.deserialize_json(
+            "customTemplate": capo_connecthealth.types.custom_template_response._deserialize_json(
                 data["customTemplate"]
             )
         }

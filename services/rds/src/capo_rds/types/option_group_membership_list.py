@@ -13,19 +13,19 @@ OptionGroupMembershipList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> OptionGroupMembershipList:
+def _deserialize_query(el: Element) -> OptionGroupMembershipList:
     import capo_rds.types.option_group_membership
 
     out: OptionGroupMembershipList = []
     for child in el.findall("OptionGroupMembership"):
-        out.append(capo_rds.types.option_group_membership.deserialize_query(child))
+        out.append(capo_rds.types.option_group_membership._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> OptionGroupMembershipList:
+def _deserialize_query_flat(parent: Element, tag: str) -> OptionGroupMembershipList:
     import capo_rds.types.option_group_membership
 
     out: OptionGroupMembershipList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.option_group_membership.deserialize_query(child))
+        out.append(capo_rds.types.option_group_membership._deserialize_query(child))
     return out

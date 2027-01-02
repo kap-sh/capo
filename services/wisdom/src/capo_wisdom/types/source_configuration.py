@@ -23,7 +23,7 @@ SourceConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceConfiguration) -> dict:
+def _serialize_json(value: SourceConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SourceConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: SourceConfiguration) -> dict:
         import capo_wisdom.types.app_integrations_configuration
 
         return {
-            "appIntegrations": capo_wisdom.types.app_integrations_configuration.serialize_json(
+            "appIntegrations": capo_wisdom.types.app_integrations_configuration._serialize_json(
                 value["appIntegrations"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_json(value: SourceConfiguration) -> dict:
         raise SerializationError("SourceConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> SourceConfiguration:
+def _deserialize_json(data: dict) -> SourceConfiguration:
     if data.get("appIntegrations") is not None:
         import capo_wisdom.types.app_integrations_configuration
 
         return {
-            "appIntegrations": capo_wisdom.types.app_integrations_configuration.deserialize_json(
+            "appIntegrations": capo_wisdom.types.app_integrations_configuration._deserialize_json(
                 data["appIntegrations"]
             )
         }

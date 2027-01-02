@@ -30,7 +30,7 @@ class DBSubnetGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBSubnetGroup:
+def _deserialize_query(el: Element) -> DBSubnetGroup:
     out: DBSubnetGroup = {}  # type: ignore[typeddict-item]
     child_db_subnet_group_name = el.find("DBSubnetGroupName")
     if child_db_subnet_group_name is not None:
@@ -50,7 +50,9 @@ def deserialize_query(el: Element) -> DBSubnetGroup:
     if child_subnets is not None:
         import capo_neptune.types.subnet_list
 
-        out["subnets"] = capo_neptune.types.subnet_list.deserialize_query(child_subnets)
+        out["subnets"] = capo_neptune.types.subnet_list._deserialize_query(
+            child_subnets
+        )
     child_db_subnet_group_arn = el.find("DBSubnetGroupArn")
     if child_db_subnet_group_arn is not None:
         out["db_subnet_group_arn"] = str(child_db_subnet_group_arn.text or "")
@@ -59,7 +61,7 @@ def deserialize_query(el: Element) -> DBSubnetGroup:
         import capo_neptune.types.string_list
 
         out["supported_network_types"] = (
-            capo_neptune.types.string_list.deserialize_query(
+            capo_neptune.types.string_list._deserialize_query(
                 child_supported_network_types
             )
         )

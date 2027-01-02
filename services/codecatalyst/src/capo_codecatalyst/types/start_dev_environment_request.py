@@ -32,12 +32,12 @@ class StartDevEnvironmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartDevEnvironmentRequest) -> dict:
+def _serialize_json(value: StartDevEnvironmentRequest) -> dict:
     out: dict = {}
     if "ides" in value:
         import capo_codecatalyst.types.ide_configuration_list
 
-        out["ides"] = capo_codecatalyst.types.ide_configuration_list.serialize_json(
+        out["ides"] = capo_codecatalyst.types.ide_configuration_list._serialize_json(
             value["ides"]
         )
     if "instance_type" in value:

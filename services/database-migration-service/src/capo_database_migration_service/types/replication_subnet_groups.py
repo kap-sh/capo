@@ -11,7 +11,7 @@ ReplicationSubnetGroups: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ReplicationSubnetGroups:
+def _deserialize_aws_json_1_1(data: list) -> ReplicationSubnetGroups:
     import capo_database_migration_service.types.replication_subnet_group
 
     out: ReplicationSubnetGroups = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ReplicationSubnetGroups:
         if item is None:
             continue
         out.append(
-            capo_database_migration_service.types.replication_subnet_group.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.replication_subnet_group._deserialize_aws_json_1_1(
                 item
             )
         )

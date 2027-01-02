@@ -17,30 +17,30 @@ class ProfileTypeDimension(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileTypeDimension) -> dict:
+def _serialize_json(value: ProfileTypeDimension) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.profile_type_dimension_type
 
     out["DimensionType"] = (
-        capo_customer_profiles.types.profile_type_dimension_type.serialize_json(
+        capo_customer_profiles.types.profile_type_dimension_type._serialize_json(
             value["dimension_type"]
         )
     )
     import capo_customer_profiles.types.profile_type_values
 
-    out["Values"] = capo_customer_profiles.types.profile_type_values.serialize_json(
+    out["Values"] = capo_customer_profiles.types.profile_type_values._serialize_json(
         value["values"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> ProfileTypeDimension:
+def _deserialize_json(data: dict) -> ProfileTypeDimension:
     out: ProfileTypeDimension = {}  # type: ignore[typeddict-item]
     if data.get("DimensionType") is not None:
         import capo_customer_profiles.types.profile_type_dimension_type
 
         out["dimension_type"] = (
-            capo_customer_profiles.types.profile_type_dimension_type.deserialize_json(
+            capo_customer_profiles.types.profile_type_dimension_type._deserialize_json(
                 data["DimensionType"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> ProfileTypeDimension:
         import capo_customer_profiles.types.profile_type_values
 
         out["values"] = (
-            capo_customer_profiles.types.profile_type_values.deserialize_json(
+            capo_customer_profiles.types.profile_type_values._deserialize_json(
                 data["Values"]
             )
         )
@@ -64,13 +64,13 @@ def deserialize_json(data: dict) -> ProfileTypeDimension:
     return out
 
 
-def redact_sensitive(value: ProfileTypeDimension) -> dict[str, Any]:
+def _redact_sensitive(value: ProfileTypeDimension) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "values" in value:
         import capo_customer_profiles.types.profile_type_values
 
         out["values"] = (
-            capo_customer_profiles.types.profile_type_values.redact_sensitive(
+            capo_customer_profiles.types.profile_type_values._redact_sensitive(
                 value["values"]
             )
         )

@@ -346,7 +346,7 @@ class NetworkFirewallClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -430,7 +430,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AcceptNetworkFirewallTransitGatewayAttachment"),
         )
@@ -509,7 +509,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateAvailabilityZones")
         )
         input_: capo_network_firewall.types.associate_availability_zones_request.AssociateAvailabilityZonesRequest = {
@@ -594,7 +594,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateFirewallPolicy")
         )
         input_: capo_network_firewall.types.associate_firewall_policy_request.AssociateFirewallPolicyRequest = {
@@ -680,7 +680,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateSubnets")
         )
         input_: capo_network_firewall.types.associate_subnets_request.AssociateSubnetsRequest = {
@@ -758,7 +758,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateContainerAssociation")
         )
         input_: capo_network_firewall.types.create_container_association_request.CreateContainerAssociationRequest = {
@@ -891,7 +891,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFirewall")
         )
         input_: capo_network_firewall.types.create_firewall_request.CreateFirewallRequest = {
@@ -1005,7 +1005,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFirewallPolicy")
         )
         input_: capo_network_firewall.types.create_firewall_policy_request.CreateFirewallPolicyRequest = {
@@ -1089,7 +1089,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFirewallPolicyV2")
         )
         input_: capo_network_firewall.types.create_firewall_policy_v2_request.CreateFirewallPolicyV2Request = {
@@ -1200,7 +1200,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRuleGroup")
         )
         input_: capo_network_firewall.types.create_rule_group_request.CreateRuleGroupRequest = {
@@ -1295,7 +1295,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTLSInspectionConfiguration")
         )
         input_: capo_network_firewall.types.create_tls_inspection_configuration_request.CreateTLSInspectionConfigurationRequest = {
@@ -1373,7 +1373,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVpcEndpointAssociation")
         )
         input_: capo_network_firewall.types.create_vpc_endpoint_association_request.CreateVpcEndpointAssociationRequest = {
@@ -1445,7 +1445,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteContainerAssociation")
         )
         input_: capo_network_firewall.types.delete_container_association_request.DeleteContainerAssociationRequest = {}
@@ -1522,7 +1522,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFirewall")
         )
         input_: capo_network_firewall.types.delete_firewall_request.DeleteFirewallRequest = {}
@@ -1595,7 +1595,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFirewallPolicy")
         )
         input_: capo_network_firewall.types.delete_firewall_policy_request.DeleteFirewallPolicyRequest = {}
@@ -1664,7 +1664,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFirewallPolicyV2")
         )
         input_: capo_network_firewall.types.delete_firewall_policy_v2_request.DeleteFirewallPolicyV2Request = {}
@@ -1725,7 +1725,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteNetworkFirewallTransitGatewayAttachment"),
         )
@@ -1794,7 +1794,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProxy")
         )
         input_: capo_network_firewall.types.delete_proxy_request.DeleteProxyRequest = {
@@ -1858,7 +1858,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_network_firewall.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {
@@ -1931,7 +1931,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRuleGroup")
         )
         input_: capo_network_firewall.types.delete_rule_group_request.DeleteRuleGroupRequest = {}
@@ -2001,7 +2001,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTLSInspectionConfiguration")
         )
         input_: capo_network_firewall.types.delete_tls_inspection_configuration_request.DeleteTLSInspectionConfigurationRequest = {}
@@ -2067,7 +2067,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVpcEndpointAssociation")
         )
         input_: capo_network_firewall.types.delete_vpc_endpoint_association_request.DeleteVpcEndpointAssociationRequest = {
@@ -2132,7 +2132,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeContainerAssociation")
         )
         input_: capo_network_firewall.types.describe_container_association_request.DescribeContainerAssociationRequest = {}
@@ -2203,7 +2203,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFirewall")
         )
         input_: capo_network_firewall.types.describe_firewall_request.DescribeFirewallRequest = {}
@@ -2268,7 +2268,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFirewallMetadata")
         )
         input_: capo_network_firewall.types.describe_firewall_metadata_request.DescribeFirewallMetadataRequest = {}
@@ -2333,7 +2333,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFirewallPolicy")
         )
         input_: capo_network_firewall.types.describe_firewall_policy_request.DescribeFirewallPolicyRequest = {}
@@ -2472,7 +2472,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFirewallPolicyV2")
         )
         input_: capo_network_firewall.types.describe_firewall_policy_v2_request.DescribeFirewallPolicyV2Request = {}
@@ -2553,7 +2553,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFlowOperation")
         )
         input_: capo_network_firewall.types.describe_flow_operation_request.DescribeFlowOperationRequest = {
@@ -2631,7 +2631,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLoggingConfiguration")
         )
         input_: capo_network_firewall.types.describe_logging_configuration_request.DescribeLoggingConfigurationRequest = {}
@@ -2700,7 +2700,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeProxy")
         )
         input_: capo_network_firewall.types.describe_proxy_request.DescribeProxyRequest = {}
@@ -2761,7 +2761,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeResourcePolicy")
         )
         input_: capo_network_firewall.types.describe_resource_policy_request.DescribeResourcePolicyRequest = {
@@ -2838,7 +2838,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRuleGroup")
         )
         input_: capo_network_firewall.types.describe_rule_group_request.DescribeRuleGroupRequest = {}
@@ -2915,7 +2915,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRuleGroupMetadata")
         )
         input_: capo_network_firewall.types.describe_rule_group_metadata_request.DescribeRuleGroupMetadataRequest = {}
@@ -2988,7 +2988,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRuleGroupSummary")
         )
         input_: capo_network_firewall.types.describe_rule_group_summary_request.DescribeRuleGroupSummaryRequest = {}
@@ -3057,7 +3057,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTLSInspectionConfiguration")
         )
         input_: capo_network_firewall.types.describe_tls_inspection_configuration_request.DescribeTLSInspectionConfigurationRequest = {}
@@ -3122,7 +3122,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVpcEndpointAssociation")
         )
         input_: capo_network_firewall.types.describe_vpc_endpoint_association_request.DescribeVpcEndpointAssociationRequest = {
@@ -3199,7 +3199,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateAvailabilityZones")
         )
         input_: capo_network_firewall.types.disassociate_availability_zones_request.DisassociateAvailabilityZonesRequest = {
@@ -3280,7 +3280,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateSubnets")
         )
         input_: capo_network_firewall.types.disassociate_subnets_request.DisassociateSubnetsRequest = {
@@ -3361,7 +3361,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAnalysisReportResults")
         )
         input_: capo_network_firewall.types.get_analysis_report_results_request.GetAnalysisReportResultsRequest = {
@@ -3478,7 +3478,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAnalysisReports")
         )
         input_: capo_network_firewall.types.list_analysis_reports_request.ListAnalysisReportsRequest = {}
@@ -3582,7 +3582,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListContainerAssociations")
         )
         input_: capo_network_firewall.types.list_container_associations_request.ListContainerAssociationsRequest = {}
@@ -3674,7 +3674,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListContextStores")
         )
         input_: capo_network_firewall.types.list_context_stores_request.ListContextStoresRequest = {}
@@ -3766,7 +3766,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFirewallPolicies")
         )
         input_: capo_network_firewall.types.list_firewall_policies_request.ListFirewallPoliciesRequest = {}
@@ -3858,7 +3858,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFirewallPoliciesV2")
         )
         input_: capo_network_firewall.types.list_firewall_policies_v2_request.ListFirewallPoliciesV2Request = {}
@@ -3956,7 +3956,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFirewalls")
         )
         input_: capo_network_firewall.types.list_firewalls_request.ListFirewallsRequest = {}
@@ -4079,7 +4079,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFlowOperationResults")
         )
         input_: capo_network_firewall.types.list_flow_operation_results_request.ListFlowOperationResultsRequest = {
@@ -4225,7 +4225,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFlowOperations")
         )
         input_: capo_network_firewall.types.list_flow_operations_request.ListFlowOperationsRequest = {
@@ -4358,7 +4358,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourcesInContextStore")
         )
         input_: capo_network_firewall.types.list_resources_in_context_store_request.ListResourcesInContextStoreRequest = {
@@ -4476,7 +4476,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRuleGroups")
         )
         input_: capo_network_firewall.types.list_rule_groups_request.ListRuleGroupsRequest = {}
@@ -4595,7 +4595,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_network_firewall.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -4691,7 +4691,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTLSInspectionConfigurations")
         )
         input_: capo_network_firewall.types.list_tls_inspection_configurations_request.ListTLSInspectionConfigurationsRequest = {}
@@ -4787,7 +4787,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVpcEndpointAssociations")
         )
         input_: capo_network_firewall.types.list_vpc_endpoint_associations_request.ListVpcEndpointAssociationsRequest = {}
@@ -4883,7 +4883,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_network_firewall.types.put_resource_policy_request.PutResourcePolicyRequest = {
@@ -4943,7 +4943,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RejectNetworkFirewallTransitGatewayAttachment"),
         )
@@ -5011,7 +5011,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartAnalysisReport")
         )
         input_: capo_network_firewall.types.start_analysis_report_request.StartAnalysisReportRequest = {
@@ -5096,7 +5096,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartFlowCapture")
         )
         input_: capo_network_firewall.types.start_flow_capture_request.StartFlowCaptureRequest = {
@@ -5188,7 +5188,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartFlowFlush")
         )
         input_: capo_network_firewall.types.start_flow_flush_request.StartFlowFlushRequest = {
@@ -5260,7 +5260,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_network_firewall.types.tag_resource_request.TagResourceRequest = {
@@ -5322,7 +5322,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_network_firewall.types.untag_resource_request.UntagResourceRequest = {
@@ -5396,7 +5396,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAvailabilityZoneChangeProtection")
         )
         input_: capo_network_firewall.types.update_availability_zone_change_protection_request.UpdateAvailabilityZoneChangeProtectionRequest = {
@@ -5481,7 +5481,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateContainerAssociation")
         )
         input_: capo_network_firewall.types.update_container_association_request.UpdateContainerAssociationRequest = {
@@ -5569,7 +5569,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFirewallAnalysisSettings")
         )
         input_: capo_network_firewall.types.update_firewall_analysis_settings_request.UpdateFirewallAnalysisSettingsRequest = {}
@@ -5654,7 +5654,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFirewallDeleteProtection")
         )
         input_: capo_network_firewall.types.update_firewall_delete_protection_request.UpdateFirewallDeleteProtectionRequest = {
@@ -5740,7 +5740,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFirewallDescription")
         )
         input_: capo_network_firewall.types.update_firewall_description_request.UpdateFirewallDescriptionRequest = {}
@@ -5826,7 +5826,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFirewallEncryptionConfiguration")
         )
         input_: capo_network_firewall.types.update_firewall_encryption_configuration_request.UpdateFirewallEncryptionConfigurationRequest = {}
@@ -5915,7 +5915,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFirewallPolicy")
         )
         input_: capo_network_firewall.types.update_firewall_policy_request.UpdateFirewallPolicyRequest = {
@@ -6003,7 +6003,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFirewallPolicyChangeProtection")
         )
         input_: capo_network_firewall.types.update_firewall_policy_change_protection_request.UpdateFirewallPolicyChangeProtectionRequest = {
@@ -6092,7 +6092,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFirewallPolicyV2")
         )
         input_: capo_network_firewall.types.update_firewall_policy_v2_request.UpdateFirewallPolicyV2Request = {
@@ -6182,7 +6182,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLoggingConfiguration")
         )
         input_: capo_network_firewall.types.update_logging_configuration_request.UpdateLoggingConfigurationRequest = {}
@@ -6266,7 +6266,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProxySettings")
         )
         input_: capo_network_firewall.types.update_proxy_settings_request.UpdateProxySettingsRequest = {}
@@ -6380,7 +6380,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRuleGroup")
         )
         input_: capo_network_firewall.types.update_rule_group_request.UpdateRuleGroupRequest = {
@@ -6479,7 +6479,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSubnetChangeProtection")
         )
         input_: capo_network_firewall.types.update_subnet_change_protection_request.UpdateSubnetChangeProtectionRequest = {
@@ -6563,7 +6563,7 @@ class NetworkFirewallClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTLSInspectionConfiguration")
         )
         input_: capo_network_firewall.types.update_tls_inspection_configuration_request.UpdateTLSInspectionConfigurationRequest = {

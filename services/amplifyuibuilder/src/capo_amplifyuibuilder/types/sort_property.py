@@ -16,18 +16,18 @@ class SortProperty(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SortProperty) -> dict:
+def _serialize_json(value: SortProperty) -> dict:
     out: dict = {}
     out["field"] = value["field"]
     import capo_amplifyuibuilder.types.sort_direction
 
-    out["direction"] = capo_amplifyuibuilder.types.sort_direction.serialize_json(
+    out["direction"] = capo_amplifyuibuilder.types.sort_direction._serialize_json(
         value["direction"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> SortProperty:
+def _deserialize_json(data: dict) -> SortProperty:
     out: SortProperty = {}  # type: ignore[typeddict-item]
     if data.get("field") is not None:
         out["field"] = data["field"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> SortProperty:
     if data.get("direction") is not None:
         import capo_amplifyuibuilder.types.sort_direction
 
-        out["direction"] = capo_amplifyuibuilder.types.sort_direction.deserialize_json(
+        out["direction"] = capo_amplifyuibuilder.types.sort_direction._deserialize_json(
             data["direction"]
         )
     else:

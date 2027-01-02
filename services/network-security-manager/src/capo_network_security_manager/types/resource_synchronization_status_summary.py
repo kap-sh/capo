@@ -47,13 +47,13 @@ class ResourceSynchronizationStatusSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceSynchronizationStatusSummary:
+def _deserialize_json(data: dict) -> ResourceSynchronizationStatusSummary:
     out: ResourceSynchronizationStatusSummary = {}  # type: ignore[typeddict-item]
     if data.get("synchronizationStatus") is not None:
         import capo_network_security_manager.types.synchronization_status
 
         out["synchronization_status"] = (
-            capo_network_security_manager.types.synchronization_status.deserialize_json(
+            capo_network_security_manager.types.synchronization_status._deserialize_json(
                 data["synchronizationStatus"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> ResourceSynchronizationStatusSummary:
         import capo_network_security_manager.types.resource_type
 
         out["resource_type"] = (
-            capo_network_security_manager.types.resource_type.deserialize_json(
+            capo_network_security_manager.types.resource_type._deserialize_json(
                 data["resourceType"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> ResourceSynchronizationStatusSummary:
         import capo_network_security_manager.types.date_timestamp
 
         out["updated_at"] = (
-            capo_network_security_manager.types.date_timestamp.deserialize_json(
+            capo_network_security_manager.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> ResourceSynchronizationStatusSummary:
         import capo_network_security_manager.types.out_of_sync_reasons_view
 
         out["out_of_sync_reasons"] = (
-            capo_network_security_manager.types.out_of_sync_reasons_view.deserialize_json(
+            capo_network_security_manager.types.out_of_sync_reasons_view._deserialize_json(
                 data["outOfSyncReasons"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> ResourceSynchronizationStatusSummary:
         import capo_network_security_manager.types.remediation_issues_view
 
         out["remediation_issues"] = (
-            capo_network_security_manager.types.remediation_issues_view.deserialize_json(
+            capo_network_security_manager.types.remediation_issues_view._deserialize_json(
                 data["remediationIssues"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> ResourceSynchronizationStatusSummary:
         import capo_network_security_manager.types.date_timestamp
 
         out["evaluated_at"] = (
-            capo_network_security_manager.types.date_timestamp.deserialize_json(
+            capo_network_security_manager.types.date_timestamp._deserialize_json(
                 data["evaluatedAt"]
             )
         )

@@ -11,7 +11,7 @@ class ValidationExceptionDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ValidationExceptionDetail:
+def _deserialize_aws_json_1_0(data: dict) -> ValidationExceptionDetail:
     out: ValidationExceptionDetail = {}  # type: ignore[typeddict-item]
     if data.get("fieldName") is not None:
         out["field_name"] = data["fieldName"]

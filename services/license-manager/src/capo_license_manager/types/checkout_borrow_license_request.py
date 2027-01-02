@@ -33,20 +33,20 @@ class CheckoutBorrowLicenseRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CheckoutBorrowLicenseRequest) -> dict:
+def _serialize_aws_json_1_1(value: CheckoutBorrowLicenseRequest) -> dict:
     out: dict = {}
     out["LicenseArn"] = value["license_arn"]
     import capo_license_manager.types.entitlement_data_list
 
     out["Entitlements"] = (
-        capo_license_manager.types.entitlement_data_list.serialize_aws_json_1_1(
+        capo_license_manager.types.entitlement_data_list._serialize_aws_json_1_1(
             value["entitlements"]
         )
     )
     import capo_license_manager.types.digital_signature_method
 
     out["DigitalSignatureMethod"] = (
-        capo_license_manager.types.digital_signature_method.serialize_aws_json_1_1(
+        capo_license_manager.types.digital_signature_method._serialize_aws_json_1_1(
             value["digital_signature_method"]
         )
     )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: CheckoutBorrowLicenseRequest) -> dict:
         import capo_license_manager.types.metadata_list
 
         out["CheckoutMetadata"] = (
-            capo_license_manager.types.metadata_list.serialize_aws_json_1_1(
+            capo_license_manager.types.metadata_list._serialize_aws_json_1_1(
                 value["checkout_metadata"]
             )
         )

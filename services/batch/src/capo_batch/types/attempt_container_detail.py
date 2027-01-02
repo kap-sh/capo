@@ -28,7 +28,7 @@ class AttemptContainerDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AttemptContainerDetail:
+def _deserialize_json(data: dict) -> AttemptContainerDetail:
     out: AttemptContainerDetail = {}  # type: ignore[typeddict-item]
     if data.get("containerInstanceArn") is not None:
         out["container_instance_arn"] = data["containerInstanceArn"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> AttemptContainerDetail:
         import capo_batch.types.network_interface_list
 
         out["network_interfaces"] = (
-            capo_batch.types.network_interface_list.deserialize_json(
+            capo_batch.types.network_interface_list._deserialize_json(
                 data["networkInterfaces"]
             )
         )

@@ -19,7 +19,7 @@ class FoodType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FoodType:
+def _deserialize_json(data: dict) -> FoodType:
     out: FoodType = {}  # type: ignore[typeddict-item]
     if data.get("LocalizedName") is not None:
         out["localized_name"] = data["LocalizedName"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> FoodType:
     return out
 
 
-def redact_sensitive(value: FoodType) -> dict[str, Any]:
+def _redact_sensitive(value: FoodType) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "localized_name" in value:
         out["localized_name"] = "*** Sensitive Data Redacted ***"

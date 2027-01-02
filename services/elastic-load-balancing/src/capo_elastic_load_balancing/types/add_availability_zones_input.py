@@ -21,13 +21,13 @@ class AddAvailabilityZonesInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AddAvailabilityZonesInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}LoadBalancerName", str(value["load_balancer_name"])))
     import capo_elastic_load_balancing.types.availability_zones
 
-    capo_elastic_load_balancing.types.availability_zones.serialize_query(
+    capo_elastic_load_balancing.types.availability_zones._serialize_query(
         value["availability_zones"], pairs, f"{key_prefix}AvailabilityZones"
     )

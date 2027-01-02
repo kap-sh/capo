@@ -22,7 +22,7 @@ class BucketAccessLogConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BucketAccessLogConfig) -> dict:
+def _serialize_aws_json_1_1(value: BucketAccessLogConfig) -> dict:
     out: dict = {}
     out["enabled"] = value["enabled"]
     if "destination" in value:
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: BucketAccessLogConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BucketAccessLogConfig:
+def _deserialize_aws_json_1_1(data: dict) -> BucketAccessLogConfig:
     out: BucketAccessLogConfig = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

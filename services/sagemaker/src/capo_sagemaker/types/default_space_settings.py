@@ -44,7 +44,7 @@ class DefaultSpaceSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DefaultSpaceSettings) -> dict:
+def _serialize_aws_json_1_1(value: DefaultSpaceSettings) -> dict:
     out: dict = {}
     if "execution_role" in value:
         out["ExecutionRole"] = value["execution_role"]
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: DefaultSpaceSettings) -> dict:
         import capo_sagemaker.types.security_group_ids
 
         out["SecurityGroups"] = (
-            capo_sagemaker.types.security_group_ids.serialize_aws_json_1_1(
+            capo_sagemaker.types.security_group_ids._serialize_aws_json_1_1(
                 value["security_groups"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: DefaultSpaceSettings) -> dict:
         import capo_sagemaker.types.jupyter_server_app_settings
 
         out["JupyterServerAppSettings"] = (
-            capo_sagemaker.types.jupyter_server_app_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.jupyter_server_app_settings._serialize_aws_json_1_1(
                 value["jupyter_server_app_settings"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: DefaultSpaceSettings) -> dict:
         import capo_sagemaker.types.kernel_gateway_app_settings
 
         out["KernelGatewayAppSettings"] = (
-            capo_sagemaker.types.kernel_gateway_app_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.kernel_gateway_app_settings._serialize_aws_json_1_1(
                 value["kernel_gateway_app_settings"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_aws_json_1_1(value: DefaultSpaceSettings) -> dict:
         import capo_sagemaker.types.jupyter_lab_app_settings
 
         out["JupyterLabAppSettings"] = (
-            capo_sagemaker.types.jupyter_lab_app_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.jupyter_lab_app_settings._serialize_aws_json_1_1(
                 value["jupyter_lab_app_settings"]
             )
         )
@@ -84,7 +84,7 @@ def serialize_aws_json_1_1(value: DefaultSpaceSettings) -> dict:
         import capo_sagemaker.types.default_space_storage_settings
 
         out["SpaceStorageSettings"] = (
-            capo_sagemaker.types.default_space_storage_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.default_space_storage_settings._serialize_aws_json_1_1(
                 value["space_storage_settings"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_aws_json_1_1(value: DefaultSpaceSettings) -> dict:
         import capo_sagemaker.types.custom_posix_user_config
 
         out["CustomPosixUserConfig"] = (
-            capo_sagemaker.types.custom_posix_user_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.custom_posix_user_config._serialize_aws_json_1_1(
                 value["custom_posix_user_config"]
             )
         )
@@ -100,14 +100,14 @@ def serialize_aws_json_1_1(value: DefaultSpaceSettings) -> dict:
         import capo_sagemaker.types.custom_file_system_configs
 
         out["CustomFileSystemConfigs"] = (
-            capo_sagemaker.types.custom_file_system_configs.serialize_aws_json_1_1(
+            capo_sagemaker.types.custom_file_system_configs._serialize_aws_json_1_1(
                 value["custom_file_system_configs"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DefaultSpaceSettings:
+def _deserialize_aws_json_1_1(data: dict) -> DefaultSpaceSettings:
     out: DefaultSpaceSettings = {}  # type: ignore[typeddict-item]
     if data.get("ExecutionRole") is not None:
         out["execution_role"] = data["ExecutionRole"]
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_1(data: dict) -> DefaultSpaceSettings:
         import capo_sagemaker.types.security_group_ids
 
         out["security_groups"] = (
-            capo_sagemaker.types.security_group_ids.deserialize_aws_json_1_1(
+            capo_sagemaker.types.security_group_ids._deserialize_aws_json_1_1(
                 data["SecurityGroups"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_1(data: dict) -> DefaultSpaceSettings:
         import capo_sagemaker.types.jupyter_server_app_settings
 
         out["jupyter_server_app_settings"] = (
-            capo_sagemaker.types.jupyter_server_app_settings.deserialize_aws_json_1_1(
+            capo_sagemaker.types.jupyter_server_app_settings._deserialize_aws_json_1_1(
                 data["JupyterServerAppSettings"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_aws_json_1_1(data: dict) -> DefaultSpaceSettings:
         import capo_sagemaker.types.kernel_gateway_app_settings
 
         out["kernel_gateway_app_settings"] = (
-            capo_sagemaker.types.kernel_gateway_app_settings.deserialize_aws_json_1_1(
+            capo_sagemaker.types.kernel_gateway_app_settings._deserialize_aws_json_1_1(
                 data["KernelGatewayAppSettings"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_1(data: dict) -> DefaultSpaceSettings:
         import capo_sagemaker.types.jupyter_lab_app_settings
 
         out["jupyter_lab_app_settings"] = (
-            capo_sagemaker.types.jupyter_lab_app_settings.deserialize_aws_json_1_1(
+            capo_sagemaker.types.jupyter_lab_app_settings._deserialize_aws_json_1_1(
                 data["JupyterLabAppSettings"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_aws_json_1_1(data: dict) -> DefaultSpaceSettings:
         import capo_sagemaker.types.default_space_storage_settings
 
         out["space_storage_settings"] = (
-            capo_sagemaker.types.default_space_storage_settings.deserialize_aws_json_1_1(
+            capo_sagemaker.types.default_space_storage_settings._deserialize_aws_json_1_1(
                 data["SpaceStorageSettings"]
             )
         )
@@ -155,7 +155,7 @@ def deserialize_aws_json_1_1(data: dict) -> DefaultSpaceSettings:
         import capo_sagemaker.types.custom_posix_user_config
 
         out["custom_posix_user_config"] = (
-            capo_sagemaker.types.custom_posix_user_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.custom_posix_user_config._deserialize_aws_json_1_1(
                 data["CustomPosixUserConfig"]
             )
         )
@@ -163,7 +163,7 @@ def deserialize_aws_json_1_1(data: dict) -> DefaultSpaceSettings:
         import capo_sagemaker.types.custom_file_system_configs
 
         out["custom_file_system_configs"] = (
-            capo_sagemaker.types.custom_file_system_configs.deserialize_aws_json_1_1(
+            capo_sagemaker.types.custom_file_system_configs._deserialize_aws_json_1_1(
                 data["CustomFileSystemConfigs"]
             )
         )

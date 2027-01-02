@@ -20,7 +20,7 @@ class UserDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UserDetails:
+def _deserialize_aws_json_1_1(data: dict) -> UserDetails:
     out: UserDetails = {}  # type: ignore[typeddict-item]
     if data.get("UserName") is not None:
         out["user_name"] = data["UserName"]

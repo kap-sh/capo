@@ -21,7 +21,7 @@ class ModifyVpcEndpointPayerResponsibilityResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyVpcEndpointPayerResponsibilityResult:
+def _deserialize_ec2_query(el: Element) -> ModifyVpcEndpointPayerResponsibilityResult:
     out: ModifyVpcEndpointPayerResponsibilityResult = {}  # type: ignore[typeddict-item]
     child_vpc_endpoint_id = el.find("vpcEndpointId")
     if child_vpc_endpoint_id is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> ModifyVpcEndpointPayerResponsibilityRe
         import capo_ec2.types.payer_responsibility_set
 
         out["payer_responsibilities"] = (
-            capo_ec2.types.payer_responsibility_set.deserialize_ec2_query(
+            capo_ec2.types.payer_responsibility_set._deserialize_ec2_query(
                 child_payer_responsibilities
             )
         )

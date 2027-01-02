@@ -10,9 +10,9 @@ CaptionSourceUpconvertSTLToTeletext: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaptionSourceUpconvertSTLToTeletext) -> str:
+def _serialize_json(value: CaptionSourceUpconvertSTLToTeletext) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CaptionSourceUpconvertSTLToTeletext:
+def _deserialize_json(data: str) -> CaptionSourceUpconvertSTLToTeletext:
     return cast(CaptionSourceUpconvertSTLToTeletext, data)

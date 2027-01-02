@@ -16,23 +16,23 @@ class CdiInputSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CdiInputSpecification) -> dict:
+def _serialize_json(value: CdiInputSpecification) -> dict:
     out: dict = {}
     if "resolution" in value:
         import capo_medialive.types.cdi_input_resolution
 
-        out["resolution"] = capo_medialive.types.cdi_input_resolution.serialize_json(
+        out["resolution"] = capo_medialive.types.cdi_input_resolution._serialize_json(
             value["resolution"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CdiInputSpecification:
+def _deserialize_json(data: dict) -> CdiInputSpecification:
     out: CdiInputSpecification = {}  # type: ignore[typeddict-item]
     if data.get("resolution") is not None:
         import capo_medialive.types.cdi_input_resolution
 
-        out["resolution"] = capo_medialive.types.cdi_input_resolution.deserialize_json(
+        out["resolution"] = capo_medialive.types.cdi_input_resolution._deserialize_json(
             data["resolution"]
         )
     return out

@@ -60,12 +60,12 @@ class ListManagedThingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListManagedThingsRequest) -> dict:
+def _serialize_json(value: ListManagedThingsRequest) -> dict:
     out: dict = {}
     return out
 
 
-def redact_sensitive(value: ListManagedThingsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ListManagedThingsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "owner_filter" in value:
         out["owner_filter"] = "*** Sensitive Data Redacted ***"

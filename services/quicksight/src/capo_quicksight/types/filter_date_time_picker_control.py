@@ -41,7 +41,7 @@ class FilterDateTimePickerControl(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterDateTimePickerControl) -> dict:
+def _serialize_json(value: FilterDateTimePickerControl) -> dict:
     out: dict = {}
     out["FilterControlId"] = value["filter_control_id"]
     out["Title"] = value.get("title", "")
@@ -50,7 +50,7 @@ def serialize_json(value: FilterDateTimePickerControl) -> dict:
         import capo_quicksight.types.date_time_picker_control_display_options
 
         out["DisplayOptions"] = (
-            capo_quicksight.types.date_time_picker_control_display_options.serialize_json(
+            capo_quicksight.types.date_time_picker_control_display_options._serialize_json(
                 value["display_options"]
             )
         )
@@ -58,28 +58,28 @@ def serialize_json(value: FilterDateTimePickerControl) -> dict:
         import capo_quicksight.types.sheet_control_date_time_picker_type
 
         out["Type"] = (
-            capo_quicksight.types.sheet_control_date_time_picker_type.serialize_json(
+            capo_quicksight.types.sheet_control_date_time_picker_type._serialize_json(
                 value["type"]
             )
         )
     if "commit_mode" in value:
         import capo_quicksight.types.commit_mode
 
-        out["CommitMode"] = capo_quicksight.types.commit_mode.serialize_json(
+        out["CommitMode"] = capo_quicksight.types.commit_mode._serialize_json(
             value["commit_mode"]
         )
     if "control_title_format_text" in value:
         import capo_quicksight.types.control_title_format_text
 
         out["ControlTitleFormatText"] = (
-            capo_quicksight.types.control_title_format_text.serialize_json(
+            capo_quicksight.types.control_title_format_text._serialize_json(
                 value["control_title_format_text"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FilterDateTimePickerControl:
+def _deserialize_json(data: dict) -> FilterDateTimePickerControl:
     out: FilterDateTimePickerControl = {}  # type: ignore[typeddict-item]
     if data.get("FilterControlId") is not None:
         out["filter_control_id"] = data["FilterControlId"]
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> FilterDateTimePickerControl:
         import capo_quicksight.types.date_time_picker_control_display_options
 
         out["display_options"] = (
-            capo_quicksight.types.date_time_picker_control_display_options.deserialize_json(
+            capo_quicksight.types.date_time_picker_control_display_options._deserialize_json(
                 data["DisplayOptions"]
             )
         )
@@ -105,21 +105,21 @@ def deserialize_json(data: dict) -> FilterDateTimePickerControl:
         import capo_quicksight.types.sheet_control_date_time_picker_type
 
         out["type"] = (
-            capo_quicksight.types.sheet_control_date_time_picker_type.deserialize_json(
+            capo_quicksight.types.sheet_control_date_time_picker_type._deserialize_json(
                 data["Type"]
             )
         )
     if data.get("CommitMode") is not None:
         import capo_quicksight.types.commit_mode
 
-        out["commit_mode"] = capo_quicksight.types.commit_mode.deserialize_json(
+        out["commit_mode"] = capo_quicksight.types.commit_mode._deserialize_json(
             data["CommitMode"]
         )
     if data.get("ControlTitleFormatText") is not None:
         import capo_quicksight.types.control_title_format_text
 
         out["control_title_format_text"] = (
-            capo_quicksight.types.control_title_format_text.deserialize_json(
+            capo_quicksight.types.control_title_format_text._deserialize_json(
                 data["ControlTitleFormatText"]
             )
         )

@@ -32,7 +32,7 @@ class RegisterGameServerInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegisterGameServerInput) -> dict:
+def _serialize_aws_json_1_1(value: RegisterGameServerInput) -> dict:
     out: dict = {}
     if "game_server_group_name" in value:
         out["GameServerGroupName"] = value["game_server_group_name"]
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: RegisterGameServerInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RegisterGameServerInput) -> dict:
+def _serialize_cbor(value: RegisterGameServerInput) -> dict:
     out: dict = {}
     if "game_server_group_name" in value:
         out["GameServerGroupName"] = value["game_server_group_name"]
@@ -63,7 +63,7 @@ def serialize_cbor(value: RegisterGameServerInput) -> dict:
     return out
 
 
-def redact_sensitive(value: RegisterGameServerInput) -> dict[str, Any]:
+def _redact_sensitive(value: RegisterGameServerInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "game_server_data" in value:
         out["game_server_data"] = "*** Sensitive Data Redacted ***"

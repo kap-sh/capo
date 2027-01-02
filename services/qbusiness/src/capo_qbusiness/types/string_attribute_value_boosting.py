@@ -13,20 +13,20 @@ StringAttributeValueBoosting: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: StringAttributeValueBoosting) -> dict:
+def _serialize_json(input_to_serialize: StringAttributeValueBoosting) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_qbusiness.types.string_attribute_value_boosting_level
 
         out[key] = (
-            capo_qbusiness.types.string_attribute_value_boosting_level.serialize_json(
+            capo_qbusiness.types.string_attribute_value_boosting_level._serialize_json(
                 value
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> StringAttributeValueBoosting:
+def _deserialize_json(data: dict) -> StringAttributeValueBoosting:
     out: StringAttributeValueBoosting = {}
     for key, value in data.items():
         if value is None:
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> StringAttributeValueBoosting:
         import capo_qbusiness.types.string_attribute_value_boosting_level
 
         out[key] = (
-            capo_qbusiness.types.string_attribute_value_boosting_level.deserialize_json(
+            capo_qbusiness.types.string_attribute_value_boosting_level._deserialize_json(
                 value
             )
         )

@@ -16,7 +16,7 @@ class UpdateNsMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateNsMetadata:
+def _deserialize_json(data: dict) -> UpdateNsMetadata:
     out: UpdateNsMetadata = {}  # type: ignore[typeddict-item]
     if data.get("nsdInfoId") is not None:
         out["nsd_info_id"] = data["nsdInfoId"]

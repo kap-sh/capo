@@ -54,7 +54,7 @@ class ViewDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ViewDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> ViewDefinition:
     out: ViewDefinition = {}  # type: ignore[typeddict-item]
     if data.get("IsProtected") is not None:
         out["is_protected"] = data["IsProtected"]
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> ViewDefinition:
         import capo_glue.types.last_refresh_type
 
         out["last_refresh_type"] = (
-            capo_glue.types.last_refresh_type.deserialize_aws_json_1_1(
+            capo_glue.types.last_refresh_type._deserialize_aws_json_1_1(
                 data["LastRefreshType"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> ViewDefinition:
         import capo_glue.types.view_sub_objects_list
 
         out["sub_objects"] = (
-            capo_glue.types.view_sub_objects_list.deserialize_aws_json_1_1(
+            capo_glue.types.view_sub_objects_list._deserialize_aws_json_1_1(
                 data["SubObjects"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> ViewDefinition:
         import capo_glue.types.view_sub_object_version_ids_list
 
         out["sub_object_version_ids"] = (
-            capo_glue.types.view_sub_object_version_ids_list.deserialize_aws_json_1_1(
+            capo_glue.types.view_sub_object_version_ids_list._deserialize_aws_json_1_1(
                 data["SubObjectVersionIds"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> ViewDefinition:
         import capo_glue.types.sub_objects_statistics_list
 
         out["sub_objects_statistics"] = (
-            capo_glue.types.sub_objects_statistics_list.deserialize_aws_json_1_1(
+            capo_glue.types.sub_objects_statistics_list._deserialize_aws_json_1_1(
                 data["SubObjectsStatistics"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_1(data: dict) -> ViewDefinition:
         import capo_glue.types.view_representation_list
 
         out["representations"] = (
-            capo_glue.types.view_representation_list.deserialize_aws_json_1_1(
+            capo_glue.types.view_representation_list._deserialize_aws_json_1_1(
                 data["Representations"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_aws_json_1_1(data: dict) -> ViewDefinition:
         import capo_glue.types.spark_pipeline_info_map
 
         out["spark_pipeline_info"] = (
-            capo_glue.types.spark_pipeline_info_map.deserialize_aws_json_1_1(
+            capo_glue.types.spark_pipeline_info_map._deserialize_aws_json_1_1(
                 data["SparkPipelineInfo"]
             )
         )

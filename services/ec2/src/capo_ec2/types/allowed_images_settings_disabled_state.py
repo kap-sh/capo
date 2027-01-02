@@ -8,9 +8,9 @@ AllowedImagesSettingsDisabledState: TypeAlias = Literal["disabled",]
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> AllowedImagesSettingsDisabledState:
+def _from_ec2_query_text(text: str) -> AllowedImagesSettingsDisabledState:
     return cast(AllowedImagesSettingsDisabledState, text)
 
 
-def deserialize_ec2_query(el: Element) -> AllowedImagesSettingsDisabledState:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> AllowedImagesSettingsDisabledState:
+    return _from_ec2_query_text(el.text or "")

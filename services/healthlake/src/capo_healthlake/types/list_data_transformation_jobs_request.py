@@ -34,7 +34,7 @@ class ListDataTransformationJobsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListDataTransformationJobsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListDataTransformationJobsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_0(value: ListDataTransformationJobsRequest) -> dict:
         import capo_healthlake.types.transformation_job_status
 
         out["JobStatus"] = (
-            capo_healthlake.types.transformation_job_status.serialize_aws_json_1_0(
+            capo_healthlake.types.transformation_job_status._serialize_aws_json_1_0(
                 value["job_status"]
             )
         )
@@ -53,13 +53,15 @@ def serialize_aws_json_1_0(value: ListDataTransformationJobsRequest) -> dict:
     if "submitted_after" in value:
         import capo_healthlake.types.date_time
 
-        out["SubmittedAfter"] = capo_healthlake.types.date_time.serialize_aws_json_1_0(
+        out["SubmittedAfter"] = capo_healthlake.types.date_time._serialize_aws_json_1_0(
             value["submitted_after"]
         )
     if "submitted_before" in value:
         import capo_healthlake.types.date_time
 
-        out["SubmittedBefore"] = capo_healthlake.types.date_time.serialize_aws_json_1_0(
-            value["submitted_before"]
+        out["SubmittedBefore"] = (
+            capo_healthlake.types.date_time._serialize_aws_json_1_0(
+                value["submitted_before"]
+            )
         )
     return out

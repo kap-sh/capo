@@ -23,7 +23,7 @@ class ClassifierMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ClassifierMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> ClassifierMetadata:
     out: ClassifierMetadata = {}  # type: ignore[typeddict-item]
     if data.get("NumberOfLabels") is not None:
         out["number_of_labels"] = data["NumberOfLabels"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClassifierMetadata:
         import capo_comprehend.types.classifier_evaluation_metrics
 
         out["evaluation_metrics"] = (
-            capo_comprehend.types.classifier_evaluation_metrics.deserialize_aws_json_1_1(
+            capo_comprehend.types.classifier_evaluation_metrics._deserialize_aws_json_1_1(
                 data["EvaluationMetrics"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClassifierMetadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ClassifierMetadata:
+def _deserialize_cbor(data: dict) -> ClassifierMetadata:
     out: ClassifierMetadata = {}  # type: ignore[typeddict-item]
     if data.get("NumberOfLabels") is not None:
         out["number_of_labels"] = data["NumberOfLabels"]
@@ -55,7 +55,7 @@ def deserialize_cbor(data: dict) -> ClassifierMetadata:
         import capo_comprehend.types.classifier_evaluation_metrics
 
         out["evaluation_metrics"] = (
-            capo_comprehend.types.classifier_evaluation_metrics.deserialize_cbor(
+            capo_comprehend.types.classifier_evaluation_metrics._deserialize_cbor(
                 data["EvaluationMetrics"]
             )
         )

@@ -39,7 +39,7 @@ class CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest(
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -71,6 +71,6 @@ def serialize_ec2_query(
     if "types" in value:
         import capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_type_list
 
-        capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_type_list.serialize_ec2_query(
+        capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_type_list._serialize_ec2_query(
             value["types"], pairs, f"{key_prefix}Type"
         )

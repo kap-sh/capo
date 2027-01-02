@@ -17,11 +17,11 @@ class BudgetActionToRemove(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BudgetActionToRemove) -> dict:
+def _serialize_json(value: BudgetActionToRemove) -> dict:
     out: dict = {}
     import capo_deadline.types.budget_action_type
 
-    out["type"] = capo_deadline.types.budget_action_type.serialize_json(value["type"])
+    out["type"] = capo_deadline.types.budget_action_type._serialize_json(value["type"])
     out["thresholdPercentage"] = (
         "NaN"
         if value["threshold_percentage"] != value["threshold_percentage"]

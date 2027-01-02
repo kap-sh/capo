@@ -11,14 +11,14 @@ ReadReplicaDBClusterIdentifierList: TypeAlias = list["capo_rds.types.string.Stri
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ReadReplicaDBClusterIdentifierList:
+def _deserialize_query(el: Element) -> ReadReplicaDBClusterIdentifierList:
     out: ReadReplicaDBClusterIdentifierList = []
     for child in el.findall("ReadReplicaDBClusterIdentifier"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> ReadReplicaDBClusterIdentifierList:
     out: ReadReplicaDBClusterIdentifierList = []

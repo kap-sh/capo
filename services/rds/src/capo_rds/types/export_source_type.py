@@ -11,19 +11,19 @@ ExportSourceType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: ExportSourceType) -> str:
+def _to_query_text(value: ExportSourceType) -> str:
     return value
 
 
-def from_query_text(text: str) -> ExportSourceType:
+def _from_query_text(text: str) -> ExportSourceType:
     return cast(ExportSourceType, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: ExportSourceType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> ExportSourceType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> ExportSourceType:
+    return _from_query_text(el.text or "")

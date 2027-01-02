@@ -11,18 +11,18 @@ VpcLatticeConfigurations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VpcLatticeConfigurations) -> list:
+def _serialize_aws_json_1_1(value: VpcLatticeConfigurations) -> list:
     import capo_ecs.types.vpc_lattice_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_ecs.types.vpc_lattice_configuration.serialize_aws_json_1_1(item)
+            capo_ecs.types.vpc_lattice_configuration._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> VpcLatticeConfigurations:
+def _deserialize_aws_json_1_1(data: list) -> VpcLatticeConfigurations:
     import capo_ecs.types.vpc_lattice_configuration
 
     out: VpcLatticeConfigurations = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> VpcLatticeConfigurations:
         if item is None:
             continue
         out.append(
-            capo_ecs.types.vpc_lattice_configuration.deserialize_aws_json_1_1(item)
+            capo_ecs.types.vpc_lattice_configuration._deserialize_aws_json_1_1(item)
         )
     return out

@@ -58,7 +58,7 @@ class Trust(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Trust:
+def _deserialize_aws_json_1_1(data: dict) -> Trust:
     out: Trust = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> Trust:
         import capo_directory_service.types.trust_type
 
         out["trust_type"] = (
-            capo_directory_service.types.trust_type.deserialize_aws_json_1_1(
+            capo_directory_service.types.trust_type._deserialize_aws_json_1_1(
                 data["TrustType"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> Trust:
         import capo_directory_service.types.trust_direction
 
         out["trust_direction"] = (
-            capo_directory_service.types.trust_direction.deserialize_aws_json_1_1(
+            capo_directory_service.types.trust_direction._deserialize_aws_json_1_1(
                 data["TrustDirection"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> Trust:
         import capo_directory_service.types.trust_state
 
         out["trust_state"] = (
-            capo_directory_service.types.trust_state.deserialize_aws_json_1_1(
+            capo_directory_service.types.trust_state._deserialize_aws_json_1_1(
                 data["TrustState"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> Trust:
         import capo_directory_service.types.created_date_time
 
         out["created_date_time"] = (
-            capo_directory_service.types.created_date_time.deserialize_aws_json_1_1(
+            capo_directory_service.types.created_date_time._deserialize_aws_json_1_1(
                 data["CreatedDateTime"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> Trust:
         import capo_directory_service.types.last_updated_date_time
 
         out["last_updated_date_time"] = (
-            capo_directory_service.types.last_updated_date_time.deserialize_aws_json_1_1(
+            capo_directory_service.types.last_updated_date_time._deserialize_aws_json_1_1(
                 data["LastUpdatedDateTime"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_1(data: dict) -> Trust:
         import capo_directory_service.types.state_last_updated_date_time
 
         out["state_last_updated_date_time"] = (
-            capo_directory_service.types.state_last_updated_date_time.deserialize_aws_json_1_1(
+            capo_directory_service.types.state_last_updated_date_time._deserialize_aws_json_1_1(
                 data["StateLastUpdatedDateTime"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_aws_json_1_1(data: dict) -> Trust:
         import capo_directory_service.types.selective_auth
 
         out["selective_auth"] = (
-            capo_directory_service.types.selective_auth.deserialize_aws_json_1_1(
+            capo_directory_service.types.selective_auth._deserialize_aws_json_1_1(
                 data["SelectiveAuth"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_aws_json_1_1(data: dict) -> Trust:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Trust:
+def _deserialize_cbor(data: dict) -> Trust:
     out: Trust = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -139,28 +139,28 @@ def deserialize_cbor(data: dict) -> Trust:
     if data.get("TrustType") is not None:
         import capo_directory_service.types.trust_type
 
-        out["trust_type"] = capo_directory_service.types.trust_type.deserialize_cbor(
+        out["trust_type"] = capo_directory_service.types.trust_type._deserialize_cbor(
             data["TrustType"]
         )
     if data.get("TrustDirection") is not None:
         import capo_directory_service.types.trust_direction
 
         out["trust_direction"] = (
-            capo_directory_service.types.trust_direction.deserialize_cbor(
+            capo_directory_service.types.trust_direction._deserialize_cbor(
                 data["TrustDirection"]
             )
         )
     if data.get("TrustState") is not None:
         import capo_directory_service.types.trust_state
 
-        out["trust_state"] = capo_directory_service.types.trust_state.deserialize_cbor(
+        out["trust_state"] = capo_directory_service.types.trust_state._deserialize_cbor(
             data["TrustState"]
         )
     if data.get("CreatedDateTime") is not None:
         import capo_directory_service.types.created_date_time
 
         out["created_date_time"] = (
-            capo_directory_service.types.created_date_time.deserialize_cbor(
+            capo_directory_service.types.created_date_time._deserialize_cbor(
                 data["CreatedDateTime"]
             )
         )
@@ -168,7 +168,7 @@ def deserialize_cbor(data: dict) -> Trust:
         import capo_directory_service.types.last_updated_date_time
 
         out["last_updated_date_time"] = (
-            capo_directory_service.types.last_updated_date_time.deserialize_cbor(
+            capo_directory_service.types.last_updated_date_time._deserialize_cbor(
                 data["LastUpdatedDateTime"]
             )
         )
@@ -176,7 +176,7 @@ def deserialize_cbor(data: dict) -> Trust:
         import capo_directory_service.types.state_last_updated_date_time
 
         out["state_last_updated_date_time"] = (
-            capo_directory_service.types.state_last_updated_date_time.deserialize_cbor(
+            capo_directory_service.types.state_last_updated_date_time._deserialize_cbor(
                 data["StateLastUpdatedDateTime"]
             )
         )
@@ -186,7 +186,7 @@ def deserialize_cbor(data: dict) -> Trust:
         import capo_directory_service.types.selective_auth
 
         out["selective_auth"] = (
-            capo_directory_service.types.selective_auth.deserialize_cbor(
+            capo_directory_service.types.selective_auth._deserialize_cbor(
                 data["SelectiveAuth"]
             )
         )

@@ -29,13 +29,13 @@ class CreateRateBasedRuleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateRateBasedRuleRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateRateBasedRuleRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["MetricName"] = value["metric_name"]
     import capo_waf_regional.types.rate_key
 
-    out["RateKey"] = capo_waf_regional.types.rate_key.serialize_aws_json_1_1(
+    out["RateKey"] = capo_waf_regional.types.rate_key._serialize_aws_json_1_1(
         value["rate_key"]
     )
     out["RateLimit"] = value["rate_limit"]
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: CreateRateBasedRuleRequest) -> dict:
     if "tags" in value:
         import capo_waf_regional.types.tag_list
 
-        out["Tags"] = capo_waf_regional.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_waf_regional.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

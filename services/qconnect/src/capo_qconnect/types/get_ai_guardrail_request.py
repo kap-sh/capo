@@ -17,6 +17,6 @@ class GetAIGuardrailRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAIGuardrailRequest) -> dict:
+def _serialize_json(value: GetAIGuardrailRequest) -> dict:
     out: dict = {}
     return out

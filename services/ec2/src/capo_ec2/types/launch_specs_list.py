@@ -13,7 +13,7 @@ LaunchSpecsList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: LaunchSpecsList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -21,37 +21,37 @@ def serialize_ec2_query(
     for n, item in enumerate(value, 1):
         import capo_ec2.types.spot_fleet_launch_specification
 
-        capo_ec2.types.spot_fleet_launch_specification.serialize_ec2_query(
+        capo_ec2.types.spot_fleet_launch_specification._serialize_ec2_query(
             item, pairs, f"{prefix}.{n}"
         )
 
 
-def deserialize_ec2_query(el: Element) -> LaunchSpecsList:
+def _deserialize_ec2_query(el: Element) -> LaunchSpecsList:
     import capo_ec2.types.spot_fleet_launch_specification
 
     out: LaunchSpecsList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.spot_fleet_launch_specification.deserialize_ec2_query(child)
+            capo_ec2.types.spot_fleet_launch_specification._deserialize_ec2_query(child)
         )
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> LaunchSpecsList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> LaunchSpecsList:
     import capo_ec2.types.spot_fleet_launch_specification
 
     out: LaunchSpecsList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.spot_fleet_launch_specification.deserialize_ec2_query(child)
+            capo_ec2.types.spot_fleet_launch_specification._deserialize_ec2_query(child)
         )
     return out
 
 
-def redact_sensitive(value: LaunchSpecsList) -> list[Any]:
+def _redact_sensitive(value: LaunchSpecsList) -> list[Any]:
     import capo_ec2.types.spot_fleet_launch_specification
 
     return [
-        capo_ec2.types.spot_fleet_launch_specification.redact_sensitive(item)
+        capo_ec2.types.spot_fleet_launch_specification._redact_sensitive(item)
         for item in value
     ]

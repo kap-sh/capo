@@ -13,7 +13,7 @@ class OpenIdConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OpenIdConfiguration:
+def _deserialize_json(data: dict) -> OpenIdConfiguration:
     out: OpenIdConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Issuer") is not None:
         out["issuer"] = data["Issuer"]

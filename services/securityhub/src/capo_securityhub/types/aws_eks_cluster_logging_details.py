@@ -16,26 +16,26 @@ class AwsEksClusterLoggingDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEksClusterLoggingDetails) -> dict:
+def _serialize_json(value: AwsEksClusterLoggingDetails) -> dict:
     out: dict = {}
     if "cluster_logging" in value:
         import capo_securityhub.types.aws_eks_cluster_logging_cluster_logging_list
 
         out["ClusterLogging"] = (
-            capo_securityhub.types.aws_eks_cluster_logging_cluster_logging_list.serialize_json(
+            capo_securityhub.types.aws_eks_cluster_logging_cluster_logging_list._serialize_json(
                 value["cluster_logging"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsEksClusterLoggingDetails:
+def _deserialize_json(data: dict) -> AwsEksClusterLoggingDetails:
     out: AwsEksClusterLoggingDetails = {}  # type: ignore[typeddict-item]
     if data.get("ClusterLogging") is not None:
         import capo_securityhub.types.aws_eks_cluster_logging_cluster_logging_list
 
         out["cluster_logging"] = (
-            capo_securityhub.types.aws_eks_cluster_logging_cluster_logging_list.deserialize_json(
+            capo_securityhub.types.aws_eks_cluster_logging_cluster_logging_list._deserialize_json(
                 data["ClusterLogging"]
             )
         )

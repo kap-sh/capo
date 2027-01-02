@@ -27,13 +27,13 @@ class SampledSequence(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SampledSequence:
+def _deserialize_json(data: dict) -> SampledSequence:
     out: SampledSequence = {}  # type: ignore[typeddict-item]
     if data.get("stopReason") is not None:
         import capo_sagemakertrainingsessionruntime.types.stop_reason
 
         out["stop_reason"] = (
-            capo_sagemakertrainingsessionruntime.types.stop_reason.deserialize_json(
+            capo_sagemakertrainingsessionruntime.types.stop_reason._deserialize_json(
                 data["stopReason"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> SampledSequence:
         import capo_sagemakertrainingsessionruntime.types.integer_list
 
         out["tokens"] = (
-            capo_sagemakertrainingsessionruntime.types.integer_list.deserialize_json(
+            capo_sagemakertrainingsessionruntime.types.integer_list._deserialize_json(
                 data["tokens"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> SampledSequence:
         import capo_sagemakertrainingsessionruntime.types.double_list
 
         out["logprobs"] = (
-            capo_sagemakertrainingsessionruntime.types.double_list.deserialize_json(
+            capo_sagemakertrainingsessionruntime.types.double_list._deserialize_json(
                 data["logprobs"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> SampledSequence:
         import capo_sagemakertrainingsessionruntime.types.sample_token_usage
 
         out["token_usage"] = (
-            capo_sagemakertrainingsessionruntime.types.sample_token_usage.deserialize_json(
+            capo_sagemakertrainingsessionruntime.types.sample_token_usage._deserialize_json(
                 data["tokenUsage"]
             )
         )

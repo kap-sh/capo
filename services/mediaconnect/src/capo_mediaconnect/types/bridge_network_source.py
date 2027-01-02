@@ -27,7 +27,7 @@ class BridgeNetworkSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BridgeNetworkSource:
+def _deserialize_json(data: dict) -> BridgeNetworkSource:
     out: BridgeNetworkSource = {}  # type: ignore[typeddict-item]
     if data.get("multicastIp") is not None:
         out["multicast_ip"] = data["multicastIp"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> BridgeNetworkSource:
         import capo_mediaconnect.types.multicast_source_settings
 
         out["multicast_source_settings"] = (
-            capo_mediaconnect.types.multicast_source_settings.deserialize_json(
+            capo_mediaconnect.types.multicast_source_settings._deserialize_json(
                 data["multicastSourceSettings"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> BridgeNetworkSource:
     if data.get("protocol") is not None:
         import capo_mediaconnect.types.protocol
 
-        out["protocol"] = capo_mediaconnect.types.protocol.deserialize_json(
+        out["protocol"] = capo_mediaconnect.types.protocol._deserialize_json(
             data["protocol"]
         )
     return out

@@ -21,13 +21,13 @@ class ModifyAccountRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyAccountRequest) -> dict:
+def _serialize_aws_json_1_1(value: ModifyAccountRequest) -> dict:
     out: dict = {}
     if "dedicated_tenancy_support" in value:
         import capo_workspaces.types.dedicated_tenancy_support_enum
 
         out["DedicatedTenancySupport"] = (
-            capo_workspaces.types.dedicated_tenancy_support_enum.serialize_aws_json_1_1(
+            capo_workspaces.types.dedicated_tenancy_support_enum._serialize_aws_json_1_1(
                 value["dedicated_tenancy_support"]
             )
         )
@@ -39,13 +39,13 @@ def serialize_aws_json_1_1(value: ModifyAccountRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ModifyAccountRequest) -> dict:
+def _serialize_cbor(value: ModifyAccountRequest) -> dict:
     out: dict = {}
     if "dedicated_tenancy_support" in value:
         import capo_workspaces.types.dedicated_tenancy_support_enum
 
         out["DedicatedTenancySupport"] = (
-            capo_workspaces.types.dedicated_tenancy_support_enum.serialize_cbor(
+            capo_workspaces.types.dedicated_tenancy_support_enum._serialize_cbor(
                 value["dedicated_tenancy_support"]
             )
         )

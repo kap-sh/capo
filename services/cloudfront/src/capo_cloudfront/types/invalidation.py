@@ -25,7 +25,7 @@ class Invalidation(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> Invalidation:
+def _deserialize_xml(el: Element) -> Invalidation:
     out: Invalidation = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -41,7 +41,7 @@ def deserialize_xml(el: Element) -> Invalidation:
     if child_create_time is not None:
         import capo_cloudfront.types.timestamp
 
-        out["create_time"] = capo_cloudfront.types.timestamp.deserialize_xml(
+        out["create_time"] = capo_cloudfront.types.timestamp._deserialize_xml(
             child_create_time
         )
     else:
@@ -55,7 +55,7 @@ def deserialize_xml(el: Element) -> Invalidation:
         import capo_cloudfront.types.invalidation_batch
 
         out["invalidation_batch"] = (
-            capo_cloudfront.types.invalidation_batch.deserialize_xml(
+            capo_cloudfront.types.invalidation_batch._deserialize_xml(
                 child_invalidation_batch
             )
         )

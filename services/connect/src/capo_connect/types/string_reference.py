@@ -17,7 +17,7 @@ class StringReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StringReference:
+def _deserialize_json(data: dict) -> StringReference:
     out: StringReference = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

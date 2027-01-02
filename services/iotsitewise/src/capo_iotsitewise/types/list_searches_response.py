@@ -17,13 +17,13 @@ class ListSearchesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSearchesResponse:
+def _deserialize_json(data: dict) -> ListSearchesResponse:
     out: ListSearchesResponse = {}  # type: ignore[typeddict-item]
     if data.get("searchSummaries") is not None:
         import capo_iotsitewise.types.search_summaries
 
         out["search_summaries"] = (
-            capo_iotsitewise.types.search_summaries.deserialize_json(
+            capo_iotsitewise.types.search_summaries._deserialize_json(
                 data["searchSummaries"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListSearchesResponse:
     return out
 
 
-def redact_sensitive(value: ListSearchesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListSearchesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "search_summaries" in value:
         import capo_iotsitewise.types.search_summaries
 
         out["search_summaries"] = (
-            capo_iotsitewise.types.search_summaries.redact_sensitive(
+            capo_iotsitewise.types.search_summaries._redact_sensitive(
                 value["search_summaries"]
             )
         )

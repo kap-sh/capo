@@ -88,7 +88,7 @@ JobParameter: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobParameter) -> dict:
+def _serialize_json(value: JobParameter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"JobParameter: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -109,7 +109,7 @@ def serialize_json(value: JobParameter) -> dict:
         import capo_deadline.types.parameter_string_list
 
         return {
-            "stringList": capo_deadline.types.parameter_string_list.serialize_json(
+            "stringList": capo_deadline.types.parameter_string_list._serialize_json(
                 value["stringList"]
             )
         }
@@ -117,7 +117,7 @@ def serialize_json(value: JobParameter) -> dict:
         import capo_deadline.types.path_string_list
 
         return {
-            "pathList": capo_deadline.types.path_string_list.serialize_json(
+            "pathList": capo_deadline.types.path_string_list._serialize_json(
                 value["pathList"]
             )
         }
@@ -125,7 +125,7 @@ def serialize_json(value: JobParameter) -> dict:
         import capo_deadline.types.int_string_list
 
         return {
-            "intList": capo_deadline.types.int_string_list.serialize_json(
+            "intList": capo_deadline.types.int_string_list._serialize_json(
                 value["intList"]
             )
         }
@@ -133,7 +133,7 @@ def serialize_json(value: JobParameter) -> dict:
         import capo_deadline.types.float_string_list
 
         return {
-            "floatList": capo_deadline.types.float_string_list.serialize_json(
+            "floatList": capo_deadline.types.float_string_list._serialize_json(
                 value["floatList"]
             )
         }
@@ -141,7 +141,7 @@ def serialize_json(value: JobParameter) -> dict:
         import capo_deadline.types.boolean_string_list
 
         return {
-            "boolList": capo_deadline.types.boolean_string_list.serialize_json(
+            "boolList": capo_deadline.types.boolean_string_list._serialize_json(
                 value["boolList"]
             )
         }
@@ -149,7 +149,7 @@ def serialize_json(value: JobParameter) -> dict:
         import capo_deadline.types.int_string_list_list
 
         return {
-            "intListList": capo_deadline.types.int_string_list_list.serialize_json(
+            "intListList": capo_deadline.types.int_string_list_list._serialize_json(
                 value["intListList"]
             )
         }
@@ -157,7 +157,7 @@ def serialize_json(value: JobParameter) -> dict:
         raise SerializationError("JobParameter: no variant present")
 
 
-def deserialize_json(data: dict) -> JobParameter:
+def _deserialize_json(data: dict) -> JobParameter:
     if data.get("int") is not None:
         return {"int": data["int"]}
     elif data.get("float") is not None:
@@ -174,7 +174,7 @@ def deserialize_json(data: dict) -> JobParameter:
         import capo_deadline.types.parameter_string_list
 
         return {
-            "stringList": capo_deadline.types.parameter_string_list.deserialize_json(
+            "stringList": capo_deadline.types.parameter_string_list._deserialize_json(
                 data["stringList"]
             )
         }
@@ -182,7 +182,7 @@ def deserialize_json(data: dict) -> JobParameter:
         import capo_deadline.types.path_string_list
 
         return {
-            "pathList": capo_deadline.types.path_string_list.deserialize_json(
+            "pathList": capo_deadline.types.path_string_list._deserialize_json(
                 data["pathList"]
             )
         }
@@ -190,7 +190,7 @@ def deserialize_json(data: dict) -> JobParameter:
         import capo_deadline.types.int_string_list
 
         return {
-            "intList": capo_deadline.types.int_string_list.deserialize_json(
+            "intList": capo_deadline.types.int_string_list._deserialize_json(
                 data["intList"]
             )
         }
@@ -198,7 +198,7 @@ def deserialize_json(data: dict) -> JobParameter:
         import capo_deadline.types.float_string_list
 
         return {
-            "floatList": capo_deadline.types.float_string_list.deserialize_json(
+            "floatList": capo_deadline.types.float_string_list._deserialize_json(
                 data["floatList"]
             )
         }
@@ -206,7 +206,7 @@ def deserialize_json(data: dict) -> JobParameter:
         import capo_deadline.types.boolean_string_list
 
         return {
-            "boolList": capo_deadline.types.boolean_string_list.deserialize_json(
+            "boolList": capo_deadline.types.boolean_string_list._deserialize_json(
                 data["boolList"]
             )
         }
@@ -214,7 +214,7 @@ def deserialize_json(data: dict) -> JobParameter:
         import capo_deadline.types.int_string_list_list
 
         return {
-            "intListList": capo_deadline.types.int_string_list_list.deserialize_json(
+            "intListList": capo_deadline.types.int_string_list_list._deserialize_json(
                 data["intListList"]
             )
         }

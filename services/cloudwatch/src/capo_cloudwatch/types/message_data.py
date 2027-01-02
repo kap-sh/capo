@@ -19,7 +19,7 @@ class MessageData(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> MessageData:
+def _deserialize_aws_json_1_0(data: dict) -> MessageData:
     out: MessageData = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         out["code"] = data["Code"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(data: dict) -> MessageData:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> MessageData:
+def _deserialize_query(el: Element) -> MessageData:
     out: MessageData = {}  # type: ignore[typeddict-item]
     child_code = el.find("Code")
     if child_code is not None:
@@ -41,7 +41,7 @@ def deserialize_query(el: Element) -> MessageData:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> MessageData:
+def _deserialize_cbor(data: dict) -> MessageData:
     out: MessageData = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         out["code"] = data["Code"]

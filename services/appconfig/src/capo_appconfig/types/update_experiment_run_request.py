@@ -37,7 +37,7 @@ class UpdateExperimentRunRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateExperimentRunRequest) -> dict:
+def _serialize_json(value: UpdateExperimentRunRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -55,7 +55,7 @@ def serialize_json(value: UpdateExperimentRunRequest) -> dict:
         import capo_appconfig.types.treatment_overrides
 
         out["TreatmentOverrides"] = (
-            capo_appconfig.types.treatment_overrides.serialize_json(
+            capo_appconfig.types.treatment_overrides._serialize_json(
                 value["treatment_overrides"]
             )
         )
@@ -63,20 +63,20 @@ def serialize_json(value: UpdateExperimentRunRequest) -> dict:
         import capo_appconfig.types.deployment_parameters
 
         out["DeploymentParameters"] = (
-            capo_appconfig.types.deployment_parameters.serialize_json(
+            capo_appconfig.types.deployment_parameters._serialize_json(
                 value["deployment_parameters"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateExperimentRunRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateExperimentRunRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "deployment_parameters" in value:
         import capo_appconfig.types.deployment_parameters
 
         out["deployment_parameters"] = (
-            capo_appconfig.types.deployment_parameters.redact_sensitive(
+            capo_appconfig.types.deployment_parameters._redact_sensitive(
                 value["deployment_parameters"]
             )
         )

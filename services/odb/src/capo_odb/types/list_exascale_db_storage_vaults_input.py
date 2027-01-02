@@ -25,7 +25,7 @@ class ListExascaleDbStorageVaultsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListExascaleDbStorageVaultsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListExascaleDbStorageVaultsInput) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: ListExascaleDbStorageVaultsInput) -> dict:
         import capo_odb.types.exascale_db_storage_vault_type
 
         out["vaultType"] = (
-            capo_odb.types.exascale_db_storage_vault_type.serialize_aws_json_1_0(
+            capo_odb.types.exascale_db_storage_vault_type._serialize_aws_json_1_0(
                 value["vault_type"]
             )
         )

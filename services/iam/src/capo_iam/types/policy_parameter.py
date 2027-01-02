@@ -28,7 +28,7 @@ class PolicyParameter(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PolicyParameter, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -37,18 +37,18 @@ def serialize_query(
     if "values" in value:
         import capo_iam.types.policy_parameter_values_list_type
 
-        capo_iam.types.policy_parameter_values_list_type.serialize_query(
+        capo_iam.types.policy_parameter_values_list_type._serialize_query(
             value["values"], pairs, f"{key_prefix}Values"
         )
     if "type" in value:
         import capo_iam.types.policy_parameter_type_enum
 
-        capo_iam.types.policy_parameter_type_enum.serialize_query(
+        capo_iam.types.policy_parameter_type_enum._serialize_query(
             value["type"], pairs, f"{key_prefix}Type"
         )
 
 
-def deserialize_query(el: Element) -> PolicyParameter:
+def _deserialize_query(el: Element) -> PolicyParameter:
     out: PolicyParameter = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -58,7 +58,7 @@ def deserialize_query(el: Element) -> PolicyParameter:
         import capo_iam.types.policy_parameter_values_list_type
 
         out["values"] = (
-            capo_iam.types.policy_parameter_values_list_type.deserialize_query(
+            capo_iam.types.policy_parameter_values_list_type._deserialize_query(
                 child_values
             )
         )
@@ -66,7 +66,7 @@ def deserialize_query(el: Element) -> PolicyParameter:
     if child_type is not None:
         import capo_iam.types.policy_parameter_type_enum
 
-        out["type"] = capo_iam.types.policy_parameter_type_enum.deserialize_query(
+        out["type"] = capo_iam.types.policy_parameter_type_enum._deserialize_query(
             child_type
         )
     return out

@@ -7,5 +7,5 @@ Currency: TypeAlias = Literal["USD",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> Currency:
+def _deserialize_json(data: str) -> Currency:
     return cast(Currency, data)

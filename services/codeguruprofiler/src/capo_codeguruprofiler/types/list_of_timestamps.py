@@ -11,7 +11,7 @@ ListOfTimestamps: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListOfTimestamps:
+def _deserialize_json(data: list) -> ListOfTimestamps:
     import capo_codeguruprofiler.types.timestamp_structure
 
     out: ListOfTimestamps = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ListOfTimestamps:
         if item is None:
             continue
         out.append(
-            capo_codeguruprofiler.types.timestamp_structure.deserialize_json(item)
+            capo_codeguruprofiler.types.timestamp_structure._deserialize_json(item)
         )
     return out

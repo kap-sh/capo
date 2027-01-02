@@ -37,31 +37,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InsufficientCapacityException":
-            raise capo_glacier.errors.insufficient_capacity_exception.InsufficientCapacityException.from_json(
+            raise capo_glacier.errors.insufficient_capacity_exception.InsufficientCapacityException._from_json(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_glacier.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_json(
+            raise capo_glacier.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_json(
                 data, message, response=response
             )
         case "MissingParameterValueException":
-            raise capo_glacier.errors.missing_parameter_value_exception.MissingParameterValueException.from_json(
+            raise capo_glacier.errors.missing_parameter_value_exception.MissingParameterValueException._from_json(
                 data, message, response=response
             )
         case "NoLongerSupportedException":
-            raise capo_glacier.errors.no_longer_supported_exception.NoLongerSupportedException.from_json(
+            raise capo_glacier.errors.no_longer_supported_exception.NoLongerSupportedException._from_json(
                 data, message, response=response
             )
         case "PolicyEnforcedException":
-            raise capo_glacier.errors.policy_enforced_exception.PolicyEnforcedException.from_json(
+            raise capo_glacier.errors.policy_enforced_exception.PolicyEnforcedException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_glacier.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_glacier.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_glacier.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_glacier.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case _:
@@ -141,7 +141,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "job_parameters" in input_:
         body: bytes | None = json.dumps(
-            capo_glacier.types.job_parameters.serialize_json(input_["job_parameters"]),
+            capo_glacier.types.job_parameters._serialize_json(input_["job_parameters"]),
             allow_nan=False,
         ).encode()
         headers["content-type"] = "application/json"

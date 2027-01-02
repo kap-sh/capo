@@ -14,14 +14,14 @@ class GetAdapterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAdapterRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetAdapterRequest) -> dict:
     out: dict = {}
     out["AdapterId"] = value["adapter_id"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAdapterRequest) -> dict:
+def _serialize_cbor(value: GetAdapterRequest) -> dict:
     out: dict = {}
     out["AdapterId"] = value["adapter_id"]
     return out

@@ -37,7 +37,7 @@ class RegisteredInstance(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> RegisteredInstance:
+def _deserialize_ec2_query(el: Element) -> RegisteredInstance:
     out: RegisteredInstance = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")
     if child_instance_id is not None:
@@ -47,7 +47,7 @@ def deserialize_ec2_query(el: Element) -> RegisteredInstance:
         import capo_ec2.types.sql_server_license_usage
 
         out["sql_server_license_usage"] = (
-            capo_ec2.types.sql_server_license_usage.deserialize_ec2_query(
+            capo_ec2.types.sql_server_license_usage._deserialize_ec2_query(
                 child_sql_server_license_usage
             )
         )
@@ -55,7 +55,7 @@ def deserialize_ec2_query(el: Element) -> RegisteredInstance:
     if child_ha_status is not None:
         import capo_ec2.types.ha_status
 
-        out["ha_status"] = capo_ec2.types.ha_status.deserialize_ec2_query(
+        out["ha_status"] = capo_ec2.types.ha_status._deserialize_ec2_query(
             child_ha_status
         )
     child_processing_status = el.find("processingStatus")
@@ -66,7 +66,7 @@ def deserialize_ec2_query(el: Element) -> RegisteredInstance:
         import capo_ec2.types.millisecond_date_time
 
         out["last_updated_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_last_updated_time
             )
         )
@@ -77,5 +77,5 @@ def deserialize_ec2_query(el: Element) -> RegisteredInstance:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

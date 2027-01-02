@@ -26,13 +26,13 @@ class CategoryFilterConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CategoryFilterConfiguration) -> dict:
+def _serialize_json(value: CategoryFilterConfiguration) -> dict:
     out: dict = {}
     if "filter_list_configuration" in value:
         import capo_quicksight.types.filter_list_configuration
 
         out["FilterListConfiguration"] = (
-            capo_quicksight.types.filter_list_configuration.serialize_json(
+            capo_quicksight.types.filter_list_configuration._serialize_json(
                 value["filter_list_configuration"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: CategoryFilterConfiguration) -> dict:
         import capo_quicksight.types.custom_filter_list_configuration
 
         out["CustomFilterListConfiguration"] = (
-            capo_quicksight.types.custom_filter_list_configuration.serialize_json(
+            capo_quicksight.types.custom_filter_list_configuration._serialize_json(
                 value["custom_filter_list_configuration"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: CategoryFilterConfiguration) -> dict:
         import capo_quicksight.types.custom_filter_configuration
 
         out["CustomFilterConfiguration"] = (
-            capo_quicksight.types.custom_filter_configuration.serialize_json(
+            capo_quicksight.types.custom_filter_configuration._serialize_json(
                 value["custom_filter_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CategoryFilterConfiguration:
+def _deserialize_json(data: dict) -> CategoryFilterConfiguration:
     out: CategoryFilterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("FilterListConfiguration") is not None:
         import capo_quicksight.types.filter_list_configuration
 
         out["filter_list_configuration"] = (
-            capo_quicksight.types.filter_list_configuration.deserialize_json(
+            capo_quicksight.types.filter_list_configuration._deserialize_json(
                 data["FilterListConfiguration"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> CategoryFilterConfiguration:
         import capo_quicksight.types.custom_filter_list_configuration
 
         out["custom_filter_list_configuration"] = (
-            capo_quicksight.types.custom_filter_list_configuration.deserialize_json(
+            capo_quicksight.types.custom_filter_list_configuration._deserialize_json(
                 data["CustomFilterListConfiguration"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> CategoryFilterConfiguration:
         import capo_quicksight.types.custom_filter_configuration
 
         out["custom_filter_configuration"] = (
-            capo_quicksight.types.custom_filter_configuration.deserialize_json(
+            capo_quicksight.types.custom_filter_configuration._deserialize_json(
                 data["CustomFilterConfiguration"]
             )
         )

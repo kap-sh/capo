@@ -11,7 +11,7 @@ TrustedTokenIssuerList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TrustedTokenIssuerList:
+def _deserialize_aws_json_1_1(data: list) -> TrustedTokenIssuerList:
     import capo_sso_admin.types.trusted_token_issuer_metadata
 
     out: TrustedTokenIssuerList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> TrustedTokenIssuerList:
         if item is None:
             continue
         out.append(
-            capo_sso_admin.types.trusted_token_issuer_metadata.deserialize_aws_json_1_1(
+            capo_sso_admin.types.trusted_token_issuer_metadata._deserialize_aws_json_1_1(
                 item
             )
         )

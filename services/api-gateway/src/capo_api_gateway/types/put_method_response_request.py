@@ -31,13 +31,13 @@ class PutMethodResponseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutMethodResponseRequest) -> dict:
+def _serialize_json(value: PutMethodResponseRequest) -> dict:
     out: dict = {}
     if "response_parameters" in value:
         import capo_api_gateway.types.map_of_string_to_boolean
 
         out["responseParameters"] = (
-            capo_api_gateway.types.map_of_string_to_boolean.serialize_json(
+            capo_api_gateway.types.map_of_string_to_boolean._serialize_json(
                 value["response_parameters"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: PutMethodResponseRequest) -> dict:
         import capo_api_gateway.types.map_of_string_to_string
 
         out["responseModels"] = (
-            capo_api_gateway.types.map_of_string_to_string.serialize_json(
+            capo_api_gateway.types.map_of_string_to_string._serialize_json(
                 value["response_models"]
             )
         )

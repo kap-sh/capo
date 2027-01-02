@@ -11,20 +11,20 @@ AsyncNotificationTopicTypeList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AsyncNotificationTopicTypeList) -> list:
+def _serialize_aws_json_1_1(value: AsyncNotificationTopicTypeList) -> list:
     import capo_sagemaker.types.async_notification_topic_types
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.async_notification_topic_types.serialize_aws_json_1_1(
+            capo_sagemaker.types.async_notification_topic_types._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> AsyncNotificationTopicTypeList:
+def _deserialize_aws_json_1_1(data: list) -> AsyncNotificationTopicTypeList:
     import capo_sagemaker.types.async_notification_topic_types
 
     out: AsyncNotificationTopicTypeList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> AsyncNotificationTopicTypeList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.async_notification_topic_types.deserialize_aws_json_1_1(
+            capo_sagemaker.types.async_notification_topic_types._deserialize_aws_json_1_1(
                 item
             )
         )

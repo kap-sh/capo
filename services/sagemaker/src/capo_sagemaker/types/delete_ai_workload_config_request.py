@@ -16,7 +16,7 @@ class DeleteAIWorkloadConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteAIWorkloadConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteAIWorkloadConfigRequest) -> dict:
     out: dict = {}
     if "ai_workload_config_name" in value:
         out["AIWorkloadConfigName"] = value["ai_workload_config_name"]

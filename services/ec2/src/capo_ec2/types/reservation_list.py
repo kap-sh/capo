@@ -11,19 +11,19 @@ ReservationList: TypeAlias = list["capo_ec2.types.reservation.Reservation"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ReservationList:
+def _deserialize_ec2_query(el: Element) -> ReservationList:
     import capo_ec2.types.reservation
 
     out: ReservationList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.reservation.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.reservation._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> ReservationList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> ReservationList:
     import capo_ec2.types.reservation
 
     out: ReservationList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.reservation.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.reservation._deserialize_ec2_query(child))
     return out

@@ -14,12 +14,12 @@ class GetSpeechSynthesisTaskOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSpeechSynthesisTaskOutput:
+def _deserialize_json(data: dict) -> GetSpeechSynthesisTaskOutput:
     out: GetSpeechSynthesisTaskOutput = {}  # type: ignore[typeddict-item]
     if data.get("SynthesisTask") is not None:
         import capo_polly.types.synthesis_task
 
-        out["synthesis_task"] = capo_polly.types.synthesis_task.deserialize_json(
+        out["synthesis_task"] = capo_polly.types.synthesis_task._deserialize_json(
             data["SynthesisTask"]
         )
     return out

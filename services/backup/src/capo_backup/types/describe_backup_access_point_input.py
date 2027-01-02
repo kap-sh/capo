@@ -14,6 +14,6 @@ class DescribeBackupAccessPointInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeBackupAccessPointInput) -> dict:
+def _serialize_json(value: DescribeBackupAccessPointInput) -> dict:
     out: dict = {}
     return out

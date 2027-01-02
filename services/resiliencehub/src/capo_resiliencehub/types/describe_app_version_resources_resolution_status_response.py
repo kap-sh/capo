@@ -26,7 +26,9 @@ class DescribeAppVersionResourcesResolutionStatusResponse(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAppVersionResourcesResolutionStatusResponse:
+def _deserialize_json(
+    data: dict,
+) -> DescribeAppVersionResourcesResolutionStatusResponse:
     out: DescribeAppVersionResourcesResolutionStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("appArn") is not None:
         out["app_arn"] = data["appArn"]
@@ -44,7 +46,7 @@ def deserialize_json(data: dict) -> DescribeAppVersionResourcesResolutionStatusR
         import capo_resiliencehub.types.resource_resolution_status_type
 
         out["status"] = (
-            capo_resiliencehub.types.resource_resolution_status_type.deserialize_json(
+            capo_resiliencehub.types.resource_resolution_status_type._deserialize_json(
                 data["status"]
             )
         )

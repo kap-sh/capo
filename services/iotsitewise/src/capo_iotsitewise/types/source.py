@@ -17,14 +17,14 @@ class Source(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Source:
+def _deserialize_json(data: dict) -> Source:
     out: Source = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("location") is not None:
         import capo_iotsitewise.types.location
 
-        out["location"] = capo_iotsitewise.types.location.deserialize_json(
+        out["location"] = capo_iotsitewise.types.location._deserialize_json(
             data["location"]
         )
     return out

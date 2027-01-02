@@ -11,7 +11,7 @@ PositionConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PositionConfigurationList:
+def _deserialize_json(data: list) -> PositionConfigurationList:
     import capo_iot_wireless.types.position_configuration_item
 
     out: PositionConfigurationList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> PositionConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_iot_wireless.types.position_configuration_item.deserialize_json(item)
+            capo_iot_wireless.types.position_configuration_item._deserialize_json(item)
         )
     return out

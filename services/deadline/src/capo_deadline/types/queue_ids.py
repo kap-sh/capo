@@ -9,5 +9,5 @@ QueueIds: TypeAlias = list["capo_deadline.types.queue_id.QueueId"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueueIds) -> list:
+def _serialize_json(value: QueueIds) -> list:
     return list(value)

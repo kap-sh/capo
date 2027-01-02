@@ -37,7 +37,7 @@ class LeadCustomer(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LeadCustomer) -> dict:
+def _serialize_aws_json_1_0(value: LeadCustomer) -> dict:
     out: dict = {}
     if "industry" in value:
         out["Industry"] = value["industry"]
@@ -48,7 +48,7 @@ def serialize_aws_json_1_0(value: LeadCustomer) -> dict:
         import capo_partnercentral_selling.types.lead_address
 
         out["Address"] = (
-            capo_partnercentral_selling.types.lead_address.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.lead_address._serialize_aws_json_1_0(
                 value["address"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_0(value: LeadCustomer) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> LeadCustomer:
+def _deserialize_aws_json_1_0(data: dict) -> LeadCustomer:
     out: LeadCustomer = {}  # type: ignore[typeddict-item]
     if data.get("Industry") is not None:
         out["industry"] = data["Industry"]
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_0(data: dict) -> LeadCustomer:
         import capo_partnercentral_selling.types.lead_address
 
         out["address"] = (
-            capo_partnercentral_selling.types.lead_address.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.lead_address._deserialize_aws_json_1_0(
                 data["Address"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> LeadCustomer:
     return out
 
 
-def redact_sensitive(value: LeadCustomer) -> dict[str, Any]:
+def _redact_sensitive(value: LeadCustomer) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "company_name" in value:
         out["company_name"] = "*** Sensitive Data Redacted ***"
@@ -94,7 +94,7 @@ def redact_sensitive(value: LeadCustomer) -> dict[str, Any]:
         import capo_partnercentral_selling.types.lead_address
 
         out["address"] = (
-            capo_partnercentral_selling.types.lead_address.redact_sensitive(
+            capo_partnercentral_selling.types.lead_address._redact_sensitive(
                 value["address"]
             )
         )

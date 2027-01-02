@@ -33,28 +33,28 @@ class RateBasedStatement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RateBasedStatement) -> dict:
+def _serialize_aws_json_1_1(value: RateBasedStatement) -> dict:
     out: dict = {}
     out["Limit"] = value["limit"]
     out["EvaluationWindowSec"] = value.get("evaluation_window_sec", 0)
     import capo_wafv2.types.rate_based_statement_aggregate_key_type
 
     out["AggregateKeyType"] = (
-        capo_wafv2.types.rate_based_statement_aggregate_key_type.serialize_aws_json_1_1(
+        capo_wafv2.types.rate_based_statement_aggregate_key_type._serialize_aws_json_1_1(
             value["aggregate_key_type"]
         )
     )
     if "scope_down_statement" in value:
         import capo_wafv2.types.statement
 
-        out["ScopeDownStatement"] = capo_wafv2.types.statement.serialize_aws_json_1_1(
+        out["ScopeDownStatement"] = capo_wafv2.types.statement._serialize_aws_json_1_1(
             value["scope_down_statement"]
         )
     if "forwarded_ip_config" in value:
         import capo_wafv2.types.forwarded_ip_config
 
         out["ForwardedIPConfig"] = (
-            capo_wafv2.types.forwarded_ip_config.serialize_aws_json_1_1(
+            capo_wafv2.types.forwarded_ip_config._serialize_aws_json_1_1(
                 value["forwarded_ip_config"]
             )
         )
@@ -62,14 +62,14 @@ def serialize_aws_json_1_1(value: RateBasedStatement) -> dict:
         import capo_wafv2.types.rate_based_statement_custom_keys
 
         out["CustomKeys"] = (
-            capo_wafv2.types.rate_based_statement_custom_keys.serialize_aws_json_1_1(
+            capo_wafv2.types.rate_based_statement_custom_keys._serialize_aws_json_1_1(
                 value["custom_keys"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RateBasedStatement:
+def _deserialize_aws_json_1_1(data: dict) -> RateBasedStatement:
     out: RateBasedStatement = {}  # type: ignore[typeddict-item]
     if data.get("Limit") is not None:
         out["limit"] = data["Limit"]
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> RateBasedStatement:
         import capo_wafv2.types.rate_based_statement_aggregate_key_type
 
         out["aggregate_key_type"] = (
-            capo_wafv2.types.rate_based_statement_aggregate_key_type.deserialize_aws_json_1_1(
+            capo_wafv2.types.rate_based_statement_aggregate_key_type._deserialize_aws_json_1_1(
                 data["AggregateKeyType"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> RateBasedStatement:
         import capo_wafv2.types.statement
 
         out["scope_down_statement"] = (
-            capo_wafv2.types.statement.deserialize_aws_json_1_1(
+            capo_wafv2.types.statement._deserialize_aws_json_1_1(
                 data["ScopeDownStatement"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_1(data: dict) -> RateBasedStatement:
         import capo_wafv2.types.forwarded_ip_config
 
         out["forwarded_ip_config"] = (
-            capo_wafv2.types.forwarded_ip_config.deserialize_aws_json_1_1(
+            capo_wafv2.types.forwarded_ip_config._deserialize_aws_json_1_1(
                 data["ForwardedIPConfig"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_aws_json_1_1(data: dict) -> RateBasedStatement:
         import capo_wafv2.types.rate_based_statement_custom_keys
 
         out["custom_keys"] = (
-            capo_wafv2.types.rate_based_statement_custom_keys.deserialize_aws_json_1_1(
+            capo_wafv2.types.rate_based_statement_custom_keys._deserialize_aws_json_1_1(
                 data["CustomKeys"]
             )
         )

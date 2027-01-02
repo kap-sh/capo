@@ -22,27 +22,27 @@ class UpdateAppAuthorizationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAppAuthorizationRequest) -> dict:
+def _serialize_json(value: UpdateAppAuthorizationRequest) -> dict:
     out: dict = {}
     if "credential" in value:
         import capo_appfabric.types.credential
 
-        out["credential"] = capo_appfabric.types.credential.serialize_json(
+        out["credential"] = capo_appfabric.types.credential._serialize_json(
             value["credential"]
         )
     if "tenant" in value:
         import capo_appfabric.types.tenant
 
-        out["tenant"] = capo_appfabric.types.tenant.serialize_json(value["tenant"])
+        out["tenant"] = capo_appfabric.types.tenant._serialize_json(value["tenant"])
     return out
 
 
-def redact_sensitive(value: UpdateAppAuthorizationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateAppAuthorizationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credential" in value:
         import capo_appfabric.types.credential
 
-        out["credential"] = capo_appfabric.types.credential.redact_sensitive(
+        out["credential"] = capo_appfabric.types.credential._redact_sensitive(
             value["credential"]
         )
     return out

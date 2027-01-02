@@ -26,13 +26,13 @@ class AutomatedReasoningCheckImpossibleFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningCheckImpossibleFinding:
+def _deserialize_json(data: dict) -> AutomatedReasoningCheckImpossibleFinding:
     out: AutomatedReasoningCheckImpossibleFinding = {}  # type: ignore[typeddict-item]
     if data.get("translation") is not None:
         import capo_bedrock.types.automated_reasoning_check_translation
 
         out["translation"] = (
-            capo_bedrock.types.automated_reasoning_check_translation.deserialize_json(
+            capo_bedrock.types.automated_reasoning_check_translation._deserialize_json(
                 data["translation"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningCheckImpossibleFinding:
         import capo_bedrock.types.automated_reasoning_check_rule_list
 
         out["contradicting_rules"] = (
-            capo_bedrock.types.automated_reasoning_check_rule_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_check_rule_list._deserialize_json(
                 data["contradictingRules"]
             )
         )
@@ -48,20 +48,22 @@ def deserialize_json(data: dict) -> AutomatedReasoningCheckImpossibleFinding:
         import capo_bedrock.types.automated_reasoning_check_logic_warning
 
         out["logic_warning"] = (
-            capo_bedrock.types.automated_reasoning_check_logic_warning.deserialize_json(
+            capo_bedrock.types.automated_reasoning_check_logic_warning._deserialize_json(
                 data["logicWarning"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningCheckImpossibleFinding) -> dict[str, Any]:
+def _redact_sensitive(
+    value: AutomatedReasoningCheckImpossibleFinding,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "translation" in value:
         import capo_bedrock.types.automated_reasoning_check_translation
 
         out["translation"] = (
-            capo_bedrock.types.automated_reasoning_check_translation.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_check_translation._redact_sensitive(
                 value["translation"]
             )
         )
@@ -69,7 +71,7 @@ def redact_sensitive(value: AutomatedReasoningCheckImpossibleFinding) -> dict[st
         import capo_bedrock.types.automated_reasoning_check_logic_warning
 
         out["logic_warning"] = (
-            capo_bedrock.types.automated_reasoning_check_logic_warning.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_check_logic_warning._redact_sensitive(
                 value["logic_warning"]
             )
         )

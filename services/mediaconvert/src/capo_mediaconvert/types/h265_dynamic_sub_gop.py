@@ -10,9 +10,9 @@ H265DynamicSubGop: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H265DynamicSubGop) -> str:
+def _serialize_json(value: H265DynamicSubGop) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H265DynamicSubGop:
+def _deserialize_json(data: str) -> H265DynamicSubGop:
     return cast(H265DynamicSubGop, data)

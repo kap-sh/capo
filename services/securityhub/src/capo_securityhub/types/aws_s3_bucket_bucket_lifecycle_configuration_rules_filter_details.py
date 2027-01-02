@@ -16,7 +16,7 @@ class AwsS3BucketBucketLifecycleConfigurationRulesFilterDetails(TypedDict, close
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsS3BucketBucketLifecycleConfigurationRulesFilterDetails,
 ) -> dict:
     out: dict = {}
@@ -24,14 +24,14 @@ def serialize_json(
         import capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_filter_predicate_details
 
         out["Predicate"] = (
-            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_filter_predicate_details.serialize_json(
+            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_filter_predicate_details._serialize_json(
                 value["predicate"]
             )
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsS3BucketBucketLifecycleConfigurationRulesFilterDetails:
     out: AwsS3BucketBucketLifecycleConfigurationRulesFilterDetails = {}  # type: ignore[typeddict-item]
@@ -39,7 +39,7 @@ def deserialize_json(
         import capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_filter_predicate_details
 
         out["predicate"] = (
-            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_filter_predicate_details.deserialize_json(
+            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_filter_predicate_details._deserialize_json(
                 data["Predicate"]
             )
         )

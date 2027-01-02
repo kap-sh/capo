@@ -19,7 +19,7 @@ class DeleteNamespaceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteNamespaceResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteNamespaceResponse:
     out: DeleteNamespaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("namespaceArn") is not None:
         out["namespace_arn"] = data["namespaceArn"]

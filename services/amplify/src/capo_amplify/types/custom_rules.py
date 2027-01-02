@@ -9,21 +9,21 @@ CustomRules: TypeAlias = list["capo_amplify.types.custom_rule.CustomRule"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomRules) -> list:
+def _serialize_json(value: CustomRules) -> list:
     import capo_amplify.types.custom_rule
 
     out: list = []
     for item in value:
-        out.append(capo_amplify.types.custom_rule.serialize_json(item))
+        out.append(capo_amplify.types.custom_rule._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> CustomRules:
+def _deserialize_json(data: list) -> CustomRules:
     import capo_amplify.types.custom_rule
 
     out: CustomRules = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_amplify.types.custom_rule.deserialize_json(item))
+        out.append(capo_amplify.types.custom_rule._deserialize_json(item))
     return out

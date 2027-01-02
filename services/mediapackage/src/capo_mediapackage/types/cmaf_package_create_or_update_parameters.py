@@ -28,19 +28,19 @@ class CmafPackageCreateOrUpdateParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmafPackageCreateOrUpdateParameters) -> dict:
+def _serialize_json(value: CmafPackageCreateOrUpdateParameters) -> dict:
     out: dict = {}
     if "encryption" in value:
         import capo_mediapackage.types.cmaf_encryption
 
-        out["encryption"] = capo_mediapackage.types.cmaf_encryption.serialize_json(
+        out["encryption"] = capo_mediapackage.types.cmaf_encryption._serialize_json(
             value["encryption"]
         )
     if "hls_manifests" in value:
         import capo_mediapackage.types.__list_of_hls_manifest_create_or_update_parameters
 
         out["hlsManifests"] = (
-            capo_mediapackage.types.__list_of_hls_manifest_create_or_update_parameters.serialize_json(
+            capo_mediapackage.types.__list_of_hls_manifest_create_or_update_parameters._serialize_json(
                 value["hls_manifests"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_json(value: CmafPackageCreateOrUpdateParameters) -> dict:
         import capo_mediapackage.types.stream_selection
 
         out["streamSelection"] = (
-            capo_mediapackage.types.stream_selection.serialize_json(
+            capo_mediapackage.types.stream_selection._serialize_json(
                 value["stream_selection"]
             )
         )

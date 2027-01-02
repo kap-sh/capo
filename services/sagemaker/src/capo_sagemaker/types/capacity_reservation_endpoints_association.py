@@ -42,7 +42,7 @@ class CapacityReservationEndpointsAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CapacityReservationEndpointsAssociation:
+def _deserialize_aws_json_1_1(data: dict) -> CapacityReservationEndpointsAssociation:
     out: CapacityReservationEndpointsAssociation = {}  # type: ignore[typeddict-item]
     if data.get("MlReservationId") is not None:
         out["ml_reservation_id"] = data["MlReservationId"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> CapacityReservationEndpointsAssociat
         import capo_sagemaker.types.capacity_reservation_opt_in_status
 
         out["status"] = (
-            capo_sagemaker.types.capacity_reservation_opt_in_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.capacity_reservation_opt_in_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> CapacityReservationEndpointsAssociat
         import capo_sagemaker.types.capacity_reservation_match_criteria
 
         out["match_criteria"] = (
-            capo_sagemaker.types.capacity_reservation_match_criteria.deserialize_aws_json_1_1(
+            capo_sagemaker.types.capacity_reservation_match_criteria._deserialize_aws_json_1_1(
                 data["MatchCriteria"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> CapacityReservationEndpointsAssociat
         import capo_sagemaker.types.capacity_reservation_endpoint_sharing
 
         out["endpoint_sharing"] = (
-            capo_sagemaker.types.capacity_reservation_endpoint_sharing.deserialize_aws_json_1_1(
+            capo_sagemaker.types.capacity_reservation_endpoint_sharing._deserialize_aws_json_1_1(
                 data["EndpointSharing"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> CapacityReservationEndpointsAssociat
         import capo_sagemaker.types.timestamp
 
         out["associated_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["AssociatedTime"]
             )
         )

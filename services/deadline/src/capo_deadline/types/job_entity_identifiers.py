@@ -11,12 +11,12 @@ JobEntityIdentifiers: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobEntityIdentifiers) -> list:
+def _serialize_json(value: JobEntityIdentifiers) -> list:
     import capo_deadline.types.job_entity_identifiers_union
 
     out: list = []
     for item in value:
         out.append(
-            capo_deadline.types.job_entity_identifiers_union.serialize_json(item)
+            capo_deadline.types.job_entity_identifiers_union._serialize_json(item)
         )
     return out

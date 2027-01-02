@@ -14,25 +14,25 @@ class StorageFlowNodeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StorageFlowNodeConfiguration) -> dict:
+def _serialize_json(value: StorageFlowNodeConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.storage_flow_node_service_configuration
 
     out["serviceConfiguration"] = (
-        capo_bedrock_agent.types.storage_flow_node_service_configuration.serialize_json(
+        capo_bedrock_agent.types.storage_flow_node_service_configuration._serialize_json(
             value["service_configuration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> StorageFlowNodeConfiguration:
+def _deserialize_json(data: dict) -> StorageFlowNodeConfiguration:
     out: StorageFlowNodeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("serviceConfiguration") is not None:
         import capo_bedrock_agent.types.storage_flow_node_service_configuration
 
         out["service_configuration"] = (
-            capo_bedrock_agent.types.storage_flow_node_service_configuration.deserialize_json(
+            capo_bedrock_agent.types.storage_flow_node_service_configuration._deserialize_json(
                 data["serviceConfiguration"]
             )
         )

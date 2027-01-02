@@ -15,26 +15,26 @@ class MediaPackageV2WatermarkingSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaPackageV2WatermarkingSettings) -> dict:
+def _serialize_json(value: MediaPackageV2WatermarkingSettings) -> dict:
     out: dict = {}
     if "media_package_v2_ab_watermarker_irdeto_settings" in value:
         import capo_medialive.types.media_package_v2_ab_watermarker_irdeto_settings
 
         out["mediaPackageV2AbWatermarkerIrdetoSettings"] = (
-            capo_medialive.types.media_package_v2_ab_watermarker_irdeto_settings.serialize_json(
+            capo_medialive.types.media_package_v2_ab_watermarker_irdeto_settings._serialize_json(
                 value["media_package_v2_ab_watermarker_irdeto_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MediaPackageV2WatermarkingSettings:
+def _deserialize_json(data: dict) -> MediaPackageV2WatermarkingSettings:
     out: MediaPackageV2WatermarkingSettings = {}  # type: ignore[typeddict-item]
     if data.get("mediaPackageV2AbWatermarkerIrdetoSettings") is not None:
         import capo_medialive.types.media_package_v2_ab_watermarker_irdeto_settings
 
         out["media_package_v2_ab_watermarker_irdeto_settings"] = (
-            capo_medialive.types.media_package_v2_ab_watermarker_irdeto_settings.deserialize_json(
+            capo_medialive.types.media_package_v2_ab_watermarker_irdeto_settings._deserialize_json(
                 data["mediaPackageV2AbWatermarkerIrdetoSettings"]
             )
         )

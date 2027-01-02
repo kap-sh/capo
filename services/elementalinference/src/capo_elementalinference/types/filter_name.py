@@ -6,5 +6,5 @@ FilterName: TypeAlias = Literal["COMPETITOR",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterName) -> str:
+def _serialize_json(value: FilterName) -> str:
     return value

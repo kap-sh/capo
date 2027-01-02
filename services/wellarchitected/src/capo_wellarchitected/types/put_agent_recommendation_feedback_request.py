@@ -27,12 +27,12 @@ class PutAgentRecommendationFeedbackRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAgentRecommendationFeedbackRequest) -> dict:
+def _serialize_json(value: PutAgentRecommendationFeedbackRequest) -> dict:
     out: dict = {}
     import capo_wellarchitected.types.recommendation_feedback_type
 
     out["type"] = (
-        capo_wellarchitected.types.recommendation_feedback_type.serialize_json(
+        capo_wellarchitected.types.recommendation_feedback_type._serialize_json(
             value["type"]
         )
     )
@@ -40,7 +40,7 @@ def serialize_json(value: PutAgentRecommendationFeedbackRequest) -> dict:
         import capo_wellarchitected.types.feedback_category
 
         out["feedbackCategory"] = (
-            capo_wellarchitected.types.feedback_category.serialize_json(
+            capo_wellarchitected.types.feedback_category._serialize_json(
                 value["feedback_category"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: PutAgentRecommendationFeedbackRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: PutAgentRecommendationFeedbackRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutAgentRecommendationFeedbackRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "comments" in value:
         out["comments"] = "*** Sensitive Data Redacted ***"

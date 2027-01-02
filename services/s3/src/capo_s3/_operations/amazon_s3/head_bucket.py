@@ -44,7 +44,7 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "NotFound":
-            raise capo_s3.errors.not_found.NotFound.from_xml(
+            raise capo_s3.errors.not_found.NotFound._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -58,7 +58,7 @@ def handle_response(
     if "x-amz-bucket-arn" in response.headers:
         out["bucket_arn"] = response.headers["x-amz-bucket-arn"]
     if "x-amz-bucket-location-type" in response.headers:
-        out["bucket_location_type"] = capo_s3.types.location_type.from_xml_text(
+        out["bucket_location_type"] = capo_s3.types.location_type._from_xml_text(
             response.headers["x-amz-bucket-location-type"]
         )
     if "x-amz-bucket-location-name" in response.headers:
@@ -79,7 +79,7 @@ async def async_handle_response(
     if "x-amz-bucket-arn" in response.headers:
         out["bucket_arn"] = response.headers["x-amz-bucket-arn"]
     if "x-amz-bucket-location-type" in response.headers:
-        out["bucket_location_type"] = capo_s3.types.location_type.from_xml_text(
+        out["bucket_location_type"] = capo_s3.types.location_type._from_xml_text(
             response.headers["x-amz-bucket-location-type"]
         )
     if "x-amz-bucket-location-name" in response.headers:

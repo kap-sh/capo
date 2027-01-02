@@ -11,7 +11,7 @@ ComponentRecommendationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ComponentRecommendationList:
+def _deserialize_json(data: list) -> ComponentRecommendationList:
     import capo_resiliencehub.types.component_recommendation
 
     out: ComponentRecommendationList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ComponentRecommendationList:
         if item is None:
             continue
         out.append(
-            capo_resiliencehub.types.component_recommendation.deserialize_json(item)
+            capo_resiliencehub.types.component_recommendation._deserialize_json(item)
         )
     return out

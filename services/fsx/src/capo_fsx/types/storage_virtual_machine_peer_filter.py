@@ -21,13 +21,13 @@ class StorageVirtualMachinePeerFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StorageVirtualMachinePeerFilter) -> dict:
+def _serialize_aws_json_1_1(value: StorageVirtualMachinePeerFilter) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_fsx.types.storage_virtual_machine_peer_filter_name
 
         out["Name"] = (
-            capo_fsx.types.storage_virtual_machine_peer_filter_name.serialize_aws_json_1_1(
+            capo_fsx.types.storage_virtual_machine_peer_filter_name._serialize_aws_json_1_1(
                 value["name"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: StorageVirtualMachinePeerFilter) -> dict:
         import capo_fsx.types.storage_virtual_machine_peer_filter_values
 
         out["Values"] = (
-            capo_fsx.types.storage_virtual_machine_peer_filter_values.serialize_aws_json_1_1(
+            capo_fsx.types.storage_virtual_machine_peer_filter_values._serialize_aws_json_1_1(
                 value["values"]
             )
         )

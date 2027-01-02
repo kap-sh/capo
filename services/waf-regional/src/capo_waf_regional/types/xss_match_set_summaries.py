@@ -11,7 +11,7 @@ XssMatchSetSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> XssMatchSetSummaries:
+def _deserialize_aws_json_1_1(data: list) -> XssMatchSetSummaries:
     import capo_waf_regional.types.xss_match_set_summary
 
     out: XssMatchSetSummaries = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> XssMatchSetSummaries:
         if item is None:
             continue
         out.append(
-            capo_waf_regional.types.xss_match_set_summary.deserialize_aws_json_1_1(item)
+            capo_waf_regional.types.xss_match_set_summary._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

@@ -7,9 +7,9 @@ Commitment: TypeAlias = Literal["ONE_YEAR",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Commitment) -> str:
+def _serialize_json(value: Commitment) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Commitment:
+def _deserialize_json(data: str) -> Commitment:
     return cast(Commitment, data)

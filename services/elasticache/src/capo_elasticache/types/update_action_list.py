@@ -11,19 +11,19 @@ UpdateActionList: TypeAlias = list["capo_elasticache.types.update_action.UpdateA
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> UpdateActionList:
+def _deserialize_query(el: Element) -> UpdateActionList:
     import capo_elasticache.types.update_action
 
     out: UpdateActionList = []
     for child in el.findall("UpdateAction"):
-        out.append(capo_elasticache.types.update_action.deserialize_query(child))
+        out.append(capo_elasticache.types.update_action._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> UpdateActionList:
+def _deserialize_query_flat(parent: Element, tag: str) -> UpdateActionList:
     import capo_elasticache.types.update_action
 
     out: UpdateActionList = []
     for child in parent.findall(tag):
-        out.append(capo_elasticache.types.update_action.deserialize_query(child))
+        out.append(capo_elasticache.types.update_action._deserialize_query(child))
     return out

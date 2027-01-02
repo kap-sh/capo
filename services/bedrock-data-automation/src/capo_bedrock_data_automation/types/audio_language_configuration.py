@@ -21,13 +21,13 @@ class AudioLanguageConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioLanguageConfiguration) -> dict:
+def _serialize_json(value: AudioLanguageConfiguration) -> dict:
     out: dict = {}
     if "input_languages" in value:
         import capo_bedrock_data_automation.types.audio_input_languages
 
         out["inputLanguages"] = (
-            capo_bedrock_data_automation.types.audio_input_languages.serialize_json(
+            capo_bedrock_data_automation.types.audio_input_languages._serialize_json(
                 value["input_languages"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: AudioLanguageConfiguration) -> dict:
         import capo_bedrock_data_automation.types.audio_generative_output_language
 
         out["generativeOutputLanguage"] = (
-            capo_bedrock_data_automation.types.audio_generative_output_language.serialize_json(
+            capo_bedrock_data_automation.types.audio_generative_output_language._serialize_json(
                 value["generative_output_language"]
             )
         )
@@ -44,13 +44,13 @@ def serialize_json(value: AudioLanguageConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AudioLanguageConfiguration:
+def _deserialize_json(data: dict) -> AudioLanguageConfiguration:
     out: AudioLanguageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("inputLanguages") is not None:
         import capo_bedrock_data_automation.types.audio_input_languages
 
         out["input_languages"] = (
-            capo_bedrock_data_automation.types.audio_input_languages.deserialize_json(
+            capo_bedrock_data_automation.types.audio_input_languages._deserialize_json(
                 data["inputLanguages"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> AudioLanguageConfiguration:
         import capo_bedrock_data_automation.types.audio_generative_output_language
 
         out["generative_output_language"] = (
-            capo_bedrock_data_automation.types.audio_generative_output_language.deserialize_json(
+            capo_bedrock_data_automation.types.audio_generative_output_language._deserialize_json(
                 data["generativeOutputLanguage"]
             )
         )

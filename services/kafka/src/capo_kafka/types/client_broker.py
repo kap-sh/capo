@@ -11,9 +11,9 @@ ClientBroker: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientBroker) -> str:
+def _serialize_json(value: ClientBroker) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ClientBroker:
+def _deserialize_json(data: str) -> ClientBroker:
     return cast(ClientBroker, data)

@@ -11,12 +11,12 @@ StrategySelectorList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StrategySelectorList) -> list:
+def _serialize_aws_json_1_0(value: StrategySelectorList) -> list:
     import capo_opensearchmemory.types.strategy_selector
 
     out: list = []
     for item in value:
         out.append(
-            capo_opensearchmemory.types.strategy_selector.serialize_aws_json_1_0(item)
+            capo_opensearchmemory.types.strategy_selector._serialize_aws_json_1_0(item)
         )
     return out

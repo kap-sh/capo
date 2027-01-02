@@ -25,7 +25,7 @@ class ListDataQualityStatisticsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDataQualityStatisticsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListDataQualityStatisticsRequest) -> dict:
     out: dict = {}
     if "statistic_id" in value:
         out["StatisticId"] = value["statistic_id"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: ListDataQualityStatisticsRequest) -> dict:
         import capo_glue.types.timestamp_filter
 
         out["TimestampFilter"] = (
-            capo_glue.types.timestamp_filter.serialize_aws_json_1_1(
+            capo_glue.types.timestamp_filter._serialize_aws_json_1_1(
                 value["timestamp_filter"]
             )
         )

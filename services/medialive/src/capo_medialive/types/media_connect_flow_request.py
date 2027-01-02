@@ -14,7 +14,7 @@ class MediaConnectFlowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaConnectFlowRequest) -> dict:
+def _serialize_json(value: MediaConnectFlowRequest) -> dict:
     out: dict = {}
     if "flow_arn" in value:
         out["flowArn"] = value["flow_arn"]

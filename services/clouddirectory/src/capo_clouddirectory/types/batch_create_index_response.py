@@ -16,7 +16,7 @@ class BatchCreateIndexResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchCreateIndexResponse:
+def _deserialize_json(data: dict) -> BatchCreateIndexResponse:
     out: BatchCreateIndexResponse = {}  # type: ignore[typeddict-item]
     if data.get("ObjectIdentifier") is not None:
         out["object_identifier"] = data["ObjectIdentifier"]

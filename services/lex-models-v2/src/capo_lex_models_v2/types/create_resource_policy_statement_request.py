@@ -32,26 +32,26 @@ class CreateResourcePolicyStatementRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateResourcePolicyStatementRequest) -> dict:
+def _serialize_json(value: CreateResourcePolicyStatementRequest) -> dict:
     out: dict = {}
     out["statementId"] = value["statement_id"]
     import capo_lex_models_v2.types.effect
 
-    out["effect"] = capo_lex_models_v2.types.effect.serialize_json(value["effect"])
+    out["effect"] = capo_lex_models_v2.types.effect._serialize_json(value["effect"])
     import capo_lex_models_v2.types.principal_list
 
-    out["principal"] = capo_lex_models_v2.types.principal_list.serialize_json(
+    out["principal"] = capo_lex_models_v2.types.principal_list._serialize_json(
         value["principal"]
     )
     import capo_lex_models_v2.types.operation_list
 
-    out["action"] = capo_lex_models_v2.types.operation_list.serialize_json(
+    out["action"] = capo_lex_models_v2.types.operation_list._serialize_json(
         value["action"]
     )
     if "condition" in value:
         import capo_lex_models_v2.types.condition_map
 
-        out["condition"] = capo_lex_models_v2.types.condition_map.serialize_json(
+        out["condition"] = capo_lex_models_v2.types.condition_map._serialize_json(
             value["condition"]
         )
     return out

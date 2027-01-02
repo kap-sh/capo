@@ -27,7 +27,7 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidInputException":
-            raise capo_codebuild.errors.invalid_input_exception.InvalidInputException.from_cbor(
+            raise capo_codebuild.errors.invalid_input_exception.InvalidInputException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -96,7 +96,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codebuild.types.delete_report_input.serialize_cbor(input_)
+        capo_codebuild.types.delete_report_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

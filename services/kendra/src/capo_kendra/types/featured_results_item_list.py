@@ -11,7 +11,7 @@ FeaturedResultsItemList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FeaturedResultsItemList:
+def _deserialize_aws_json_1_1(data: list) -> FeaturedResultsItemList:
     import capo_kendra.types.featured_results_item
 
     out: FeaturedResultsItemList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> FeaturedResultsItemList:
         if item is None:
             continue
         out.append(
-            capo_kendra.types.featured_results_item.deserialize_aws_json_1_1(item)
+            capo_kendra.types.featured_results_item._deserialize_aws_json_1_1(item)
         )
     return out

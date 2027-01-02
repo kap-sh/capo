@@ -11,7 +11,7 @@ EvaluationFormSearchSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EvaluationFormSearchSummaryList:
+def _deserialize_json(data: list) -> EvaluationFormSearchSummaryList:
     import capo_connect.types.evaluation_form_search_summary
 
     out: EvaluationFormSearchSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> EvaluationFormSearchSummaryList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.evaluation_form_search_summary.deserialize_json(item)
+            capo_connect.types.evaluation_form_search_summary._deserialize_json(item)
         )
     return out

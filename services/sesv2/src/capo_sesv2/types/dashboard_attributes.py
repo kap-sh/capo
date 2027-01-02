@@ -14,23 +14,23 @@ class DashboardAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashboardAttributes) -> dict:
+def _serialize_json(value: DashboardAttributes) -> dict:
     out: dict = {}
     if "engagement_metrics" in value:
         import capo_sesv2.types.feature_status
 
-        out["EngagementMetrics"] = capo_sesv2.types.feature_status.serialize_json(
+        out["EngagementMetrics"] = capo_sesv2.types.feature_status._serialize_json(
             value["engagement_metrics"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DashboardAttributes:
+def _deserialize_json(data: dict) -> DashboardAttributes:
     out: DashboardAttributes = {}  # type: ignore[typeddict-item]
     if data.get("EngagementMetrics") is not None:
         import capo_sesv2.types.feature_status
 
-        out["engagement_metrics"] = capo_sesv2.types.feature_status.deserialize_json(
+        out["engagement_metrics"] = capo_sesv2.types.feature_status._deserialize_json(
             data["EngagementMetrics"]
         )
     return out

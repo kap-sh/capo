@@ -30,7 +30,7 @@ class KxDataviewActiveVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KxDataviewActiveVersion:
+def _deserialize_json(data: dict) -> KxDataviewActiveVersion:
     out: KxDataviewActiveVersion = {}  # type: ignore[typeddict-item]
     if data.get("changesetId") is not None:
         out["changeset_id"] = data["changesetId"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> KxDataviewActiveVersion:
         import capo_finspace.types.kx_dataview_segment_configuration_list
 
         out["segment_configurations"] = (
-            capo_finspace.types.kx_dataview_segment_configuration_list.deserialize_json(
+            capo_finspace.types.kx_dataview_segment_configuration_list._deserialize_json(
                 data["segmentConfigurations"]
             )
         )
@@ -46,14 +46,14 @@ def deserialize_json(data: dict) -> KxDataviewActiveVersion:
         import capo_finspace.types.attached_cluster_list
 
         out["attached_clusters"] = (
-            capo_finspace.types.attached_cluster_list.deserialize_json(
+            capo_finspace.types.attached_cluster_list._deserialize_json(
                 data["attachedClusters"]
             )
         )
     if data.get("createdTimestamp") is not None:
         import capo_finspace.types.timestamp
 
-        out["created_timestamp"] = capo_finspace.types.timestamp.deserialize_json(
+        out["created_timestamp"] = capo_finspace.types.timestamp._deserialize_json(
             data["createdTimestamp"]
         )
     if data.get("versionId") is not None:

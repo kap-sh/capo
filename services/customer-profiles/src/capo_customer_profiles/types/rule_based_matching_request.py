@@ -42,14 +42,14 @@ class RuleBasedMatchingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleBasedMatchingRequest) -> dict:
+def _serialize_json(value: RuleBasedMatchingRequest) -> dict:
     out: dict = {}
     out["Enabled"] = value["enabled"]
     if "matching_rules" in value:
         import capo_customer_profiles.types.matching_rules
 
         out["MatchingRules"] = (
-            capo_customer_profiles.types.matching_rules.serialize_json(
+            capo_customer_profiles.types.matching_rules._serialize_json(
                 value["matching_rules"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_json(value: RuleBasedMatchingRequest) -> dict:
         import capo_customer_profiles.types.attribute_types_selector
 
         out["AttributeTypesSelector"] = (
-            capo_customer_profiles.types.attribute_types_selector.serialize_json(
+            capo_customer_profiles.types.attribute_types_selector._serialize_json(
                 value["attribute_types_selector"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_json(value: RuleBasedMatchingRequest) -> dict:
         import capo_customer_profiles.types.conflict_resolution
 
         out["ConflictResolution"] = (
-            capo_customer_profiles.types.conflict_resolution.serialize_json(
+            capo_customer_profiles.types.conflict_resolution._serialize_json(
                 value["conflict_resolution"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_json(value: RuleBasedMatchingRequest) -> dict:
         import capo_customer_profiles.types.exporting_config
 
         out["ExportingConfig"] = (
-            capo_customer_profiles.types.exporting_config.serialize_json(
+            capo_customer_profiles.types.exporting_config._serialize_json(
                 value["exporting_config"]
             )
         )

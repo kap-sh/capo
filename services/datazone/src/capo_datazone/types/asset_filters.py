@@ -11,21 +11,21 @@ AssetFilters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssetFilters:
+def _deserialize_json(data: list) -> AssetFilters:
     import capo_datazone.types.asset_filter_summary
 
     out: AssetFilters = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.asset_filter_summary.deserialize_json(item))
+        out.append(capo_datazone.types.asset_filter_summary._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: AssetFilters) -> list[Any]:
+def _redact_sensitive(value: AssetFilters) -> list[Any]:
     import capo_datazone.types.asset_filter_summary
 
     return [
-        capo_datazone.types.asset_filter_summary.redact_sensitive(item)
+        capo_datazone.types.asset_filter_summary._redact_sensitive(item)
         for item in value
     ]

@@ -14,7 +14,7 @@ class GetLoggingConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLoggingConfigurationRequest) -> dict:
+def _serialize_json(value: GetLoggingConfigurationRequest) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     return out

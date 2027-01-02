@@ -13,21 +13,21 @@ TargetResourceTags: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: TargetResourceTags) -> dict:
+def _serialize_json(input_to_serialize: TargetResourceTags) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_inspector2.types.tag_value_list
 
-        out[key] = capo_inspector2.types.tag_value_list.serialize_json(value)
+        out[key] = capo_inspector2.types.tag_value_list._serialize_json(value)
     return out
 
 
-def deserialize_json(data: dict) -> TargetResourceTags:
+def _deserialize_json(data: dict) -> TargetResourceTags:
     out: TargetResourceTags = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_inspector2.types.tag_value_list
 
-        out[key] = capo_inspector2.types.tag_value_list.deserialize_json(value)
+        out[key] = capo_inspector2.types.tag_value_list._deserialize_json(value)
     return out

@@ -56,7 +56,7 @@ class DescribeTopicReassignmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeTopicReassignmentResponse:
+def _deserialize_json(data: dict) -> DescribeTopicReassignmentResponse:
     out: DescribeTopicReassignmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("clusterArn") is not None:
         out["cluster_arn"] = data["clusterArn"]
@@ -65,27 +65,29 @@ def deserialize_json(data: dict) -> DescribeTopicReassignmentResponse:
     if data.get("creationTime") is not None:
         import capo_kafka.types.__timestamp_iso8601
 
-        out["creation_time"] = capo_kafka.types.__timestamp_iso8601.deserialize_json(
+        out["creation_time"] = capo_kafka.types.__timestamp_iso8601._deserialize_json(
             data["creationTime"]
         )
     if data.get("errorInfo") is not None:
         import capo_kafka.types.error_info
 
-        out["error_info"] = capo_kafka.types.error_info.deserialize_json(
+        out["error_info"] = capo_kafka.types.error_info._deserialize_json(
             data["errorInfo"]
         )
     if data.get("lastUpdateTime") is not None:
         import capo_kafka.types.__timestamp_iso8601
 
-        out["last_update_time"] = capo_kafka.types.__timestamp_iso8601.deserialize_json(
-            data["lastUpdateTime"]
+        out["last_update_time"] = (
+            capo_kafka.types.__timestamp_iso8601._deserialize_json(
+                data["lastUpdateTime"]
+            )
         )
     if data.get("migratedPartitions") is not None:
         out["migrated_partitions"] = data["migratedPartitions"]
     if data.get("status") is not None:
         import capo_kafka.types.topic_reassignment_status
 
-        out["status"] = capo_kafka.types.topic_reassignment_status.deserialize_json(
+        out["status"] = capo_kafka.types.topic_reassignment_status._deserialize_json(
             data["status"]
         )
     if data.get("targetInstanceType") is not None:
@@ -95,13 +97,13 @@ def deserialize_json(data: dict) -> DescribeTopicReassignmentResponse:
     if data.get("topicsToExclude") is not None:
         import capo_kafka.types.__list_of__string
 
-        out["topics_to_exclude"] = capo_kafka.types.__list_of__string.deserialize_json(
+        out["topics_to_exclude"] = capo_kafka.types.__list_of__string._deserialize_json(
             data["topicsToExclude"]
         )
     if data.get("topicsToInclude") is not None:
         import capo_kafka.types.__list_of__string
 
-        out["topics_to_include"] = capo_kafka.types.__list_of__string.deserialize_json(
+        out["topics_to_include"] = capo_kafka.types.__list_of__string._deserialize_json(
             data["topicsToInclude"]
         )
     if data.get("totalPartitions") is not None:

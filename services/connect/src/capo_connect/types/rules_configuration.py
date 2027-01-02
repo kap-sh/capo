@@ -14,10 +14,10 @@ class RulesConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RulesConfiguration) -> dict:
+def _serialize_json(value: RulesConfiguration) -> dict:
     out: dict = {}
     if "behavior" in value:
         import capo_connect.types.behavior
 
-        out["Behavior"] = capo_connect.types.behavior.serialize_json(value["behavior"])
+        out["Behavior"] = capo_connect.types.behavior._serialize_json(value["behavior"])
     return out

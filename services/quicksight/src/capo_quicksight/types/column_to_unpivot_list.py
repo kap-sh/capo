@@ -11,21 +11,21 @@ ColumnToUnpivotList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnToUnpivotList) -> list:
+def _serialize_json(value: ColumnToUnpivotList) -> list:
     import capo_quicksight.types.column_to_unpivot
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.column_to_unpivot.serialize_json(item))
+        out.append(capo_quicksight.types.column_to_unpivot._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ColumnToUnpivotList:
+def _deserialize_json(data: list) -> ColumnToUnpivotList:
     import capo_quicksight.types.column_to_unpivot
 
     out: ColumnToUnpivotList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.column_to_unpivot.deserialize_json(item))
+        out.append(capo_quicksight.types.column_to_unpivot._deserialize_json(item))
     return out

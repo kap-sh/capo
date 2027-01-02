@@ -31,7 +31,7 @@ class UpdateThreatEntitySetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateThreatEntitySetRequest) -> dict:
+def _serialize_json(value: UpdateThreatEntitySetRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]

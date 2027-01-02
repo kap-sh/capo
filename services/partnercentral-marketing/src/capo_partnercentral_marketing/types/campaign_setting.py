@@ -14,5 +14,5 @@ CampaignSetting: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> CampaignSetting:
+def _deserialize_cbor(data: str) -> CampaignSetting:
     return cast(CampaignSetting, data)

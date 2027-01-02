@@ -26,19 +26,19 @@ class AssetItemAdditionalAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssetItemAdditionalAttributes:
+def _deserialize_json(data: dict) -> AssetItemAdditionalAttributes:
     out: AssetItemAdditionalAttributes = {}  # type: ignore[typeddict-item]
     if data.get("formsOutput") is not None:
         import capo_datazone.types.form_output_list
 
-        out["forms_output"] = capo_datazone.types.form_output_list.deserialize_json(
+        out["forms_output"] = capo_datazone.types.form_output_list._deserialize_json(
             data["formsOutput"]
         )
     if data.get("readOnlyFormsOutput") is not None:
         import capo_datazone.types.form_output_list
 
         out["read_only_forms_output"] = (
-            capo_datazone.types.form_output_list.deserialize_json(
+            capo_datazone.types.form_output_list._deserialize_json(
                 data["readOnlyFormsOutput"]
             )
         )
@@ -46,32 +46,32 @@ def deserialize_json(data: dict) -> AssetItemAdditionalAttributes:
         import capo_datazone.types.time_series_data_point_summary_form_output_list
 
         out["latest_time_series_data_point_forms_output"] = (
-            capo_datazone.types.time_series_data_point_summary_form_output_list.deserialize_json(
+            capo_datazone.types.time_series_data_point_summary_form_output_list._deserialize_json(
                 data["latestTimeSeriesDataPointFormsOutput"]
             )
         )
     if data.get("matchRationale") is not None:
         import capo_datazone.types.match_rationale
 
-        out["match_rationale"] = capo_datazone.types.match_rationale.deserialize_json(
+        out["match_rationale"] = capo_datazone.types.match_rationale._deserialize_json(
             data["matchRationale"]
         )
     return out
 
 
-def redact_sensitive(value: AssetItemAdditionalAttributes) -> dict[str, Any]:
+def _redact_sensitive(value: AssetItemAdditionalAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "forms_output" in value:
         import capo_datazone.types.form_output_list
 
-        out["forms_output"] = capo_datazone.types.form_output_list.redact_sensitive(
+        out["forms_output"] = capo_datazone.types.form_output_list._redact_sensitive(
             value["forms_output"]
         )
     if "read_only_forms_output" in value:
         import capo_datazone.types.form_output_list
 
         out["read_only_forms_output"] = (
-            capo_datazone.types.form_output_list.redact_sensitive(
+            capo_datazone.types.form_output_list._redact_sensitive(
                 value["read_only_forms_output"]
             )
         )

@@ -16,13 +16,13 @@ class ListProvisionedCapacityOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListProvisionedCapacityOutput:
+def _deserialize_json(data: dict) -> ListProvisionedCapacityOutput:
     out: ListProvisionedCapacityOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProvisionedCapacityList") is not None:
         import capo_glacier.types.provisioned_capacity_list
 
         out["provisioned_capacity_list"] = (
-            capo_glacier.types.provisioned_capacity_list.deserialize_json(
+            capo_glacier.types.provisioned_capacity_list._deserialize_json(
                 data["ProvisionedCapacityList"]
             )
         )

@@ -24,7 +24,7 @@ class ExecuteSqlRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecuteSqlRequest) -> dict:
+def _serialize_json(value: ExecuteSqlRequest) -> dict:
     out: dict = {}
     out["dbClusterOrInstanceArn"] = value["db_cluster_or_instance_arn"]
     out["awsSecretStoreArn"] = value["aws_secret_store_arn"]

@@ -12,9 +12,9 @@ Status: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> Status:
+def _from_ec2_query_text(text: str) -> Status:
     return cast(Status, text)
 
 
-def deserialize_ec2_query(el: Element) -> Status:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> Status:
+    return _from_ec2_query_text(el.text or "")

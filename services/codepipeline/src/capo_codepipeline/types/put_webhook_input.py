@@ -17,32 +17,32 @@ class PutWebhookInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutWebhookInput) -> dict:
+def _serialize_aws_json_1_1(value: PutWebhookInput) -> dict:
     out: dict = {}
     import capo_codepipeline.types.webhook_definition
 
-    out["webhook"] = capo_codepipeline.types.webhook_definition.serialize_aws_json_1_1(
+    out["webhook"] = capo_codepipeline.types.webhook_definition._serialize_aws_json_1_1(
         value["webhook"]
     )
     if "tags" in value:
         import capo_codepipeline.types.tag_list
 
-        out["tags"] = capo_codepipeline.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_codepipeline.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutWebhookInput) -> dict:
+def _serialize_cbor(value: PutWebhookInput) -> dict:
     out: dict = {}
     import capo_codepipeline.types.webhook_definition
 
-    out["webhook"] = capo_codepipeline.types.webhook_definition.serialize_cbor(
+    out["webhook"] = capo_codepipeline.types.webhook_definition._serialize_cbor(
         value["webhook"]
     )
     if "tags" in value:
         import capo_codepipeline.types.tag_list
 
-        out["tags"] = capo_codepipeline.types.tag_list.serialize_cbor(value["tags"])
+        out["tags"] = capo_codepipeline.types.tag_list._serialize_cbor(value["tags"])
     return out

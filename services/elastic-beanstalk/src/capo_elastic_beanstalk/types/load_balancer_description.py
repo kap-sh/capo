@@ -23,7 +23,7 @@ class LoadBalancerDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LoadBalancerDescription:
+def _deserialize_query(el: Element) -> LoadBalancerDescription:
     out: LoadBalancerDescription = {}  # type: ignore[typeddict-item]
     child_load_balancer_name = el.find("LoadBalancerName")
     if child_load_balancer_name is not None:
@@ -36,7 +36,7 @@ def deserialize_query(el: Element) -> LoadBalancerDescription:
         import capo_elastic_beanstalk.types.load_balancer_listeners_description
 
         out["listeners"] = (
-            capo_elastic_beanstalk.types.load_balancer_listeners_description.deserialize_query(
+            capo_elastic_beanstalk.types.load_balancer_listeners_description._deserialize_query(
                 child_listeners
             )
         )

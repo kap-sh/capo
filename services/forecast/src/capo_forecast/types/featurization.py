@@ -19,21 +19,21 @@ class Featurization(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Featurization) -> dict:
+def _serialize_aws_json_1_1(value: Featurization) -> dict:
     out: dict = {}
     out["AttributeName"] = value["attribute_name"]
     if "featurization_pipeline" in value:
         import capo_forecast.types.featurization_pipeline
 
         out["FeaturizationPipeline"] = (
-            capo_forecast.types.featurization_pipeline.serialize_aws_json_1_1(
+            capo_forecast.types.featurization_pipeline._serialize_aws_json_1_1(
                 value["featurization_pipeline"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Featurization:
+def _deserialize_aws_json_1_1(data: dict) -> Featurization:
     out: Featurization = {}  # type: ignore[typeddict-item]
     if data.get("AttributeName") is not None:
         out["attribute_name"] = data["AttributeName"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> Featurization:
         import capo_forecast.types.featurization_pipeline
 
         out["featurization_pipeline"] = (
-            capo_forecast.types.featurization_pipeline.deserialize_aws_json_1_1(
+            capo_forecast.types.featurization_pipeline._deserialize_aws_json_1_1(
                 data["FeaturizationPipeline"]
             )
         )

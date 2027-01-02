@@ -30,7 +30,7 @@ LogSourceResource: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogSourceResource) -> dict:
+def _serialize_json(value: LogSourceResource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"LogSourceResource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: LogSourceResource) -> dict:
         import capo_securitylake.types.aws_log_source_resource
 
         return {
-            "awsLogSource": capo_securitylake.types.aws_log_source_resource.serialize_json(
+            "awsLogSource": capo_securitylake.types.aws_log_source_resource._serialize_json(
                 value["awsLogSource"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_json(value: LogSourceResource) -> dict:
         import capo_securitylake.types.custom_log_source_resource
 
         return {
-            "customLogSource": capo_securitylake.types.custom_log_source_resource.serialize_json(
+            "customLogSource": capo_securitylake.types.custom_log_source_resource._serialize_json(
                 value["customLogSource"]
             )
         }
@@ -55,12 +55,12 @@ def serialize_json(value: LogSourceResource) -> dict:
         raise SerializationError("LogSourceResource: no variant present")
 
 
-def deserialize_json(data: dict) -> LogSourceResource:
+def _deserialize_json(data: dict) -> LogSourceResource:
     if data.get("awsLogSource") is not None:
         import capo_securitylake.types.aws_log_source_resource
 
         return {
-            "awsLogSource": capo_securitylake.types.aws_log_source_resource.deserialize_json(
+            "awsLogSource": capo_securitylake.types.aws_log_source_resource._deserialize_json(
                 data["awsLogSource"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> LogSourceResource:
         import capo_securitylake.types.custom_log_source_resource
 
         return {
-            "customLogSource": capo_securitylake.types.custom_log_source_resource.deserialize_json(
+            "customLogSource": capo_securitylake.types.custom_log_source_resource._deserialize_json(
                 data["customLogSource"]
             )
         }

@@ -11,12 +11,12 @@ SubscriptionErrors: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> SubscriptionErrors:
+def _deserialize_aws_json_1_0(data: list) -> SubscriptionErrors:
     import capo_odb.types.subscription_error
 
     out: SubscriptionErrors = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_odb.types.subscription_error.deserialize_aws_json_1_0(item))
+        out.append(capo_odb.types.subscription_error._deserialize_aws_json_1_0(item))
     return out

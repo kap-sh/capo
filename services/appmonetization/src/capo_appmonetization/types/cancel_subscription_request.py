@@ -23,11 +23,11 @@ class CancelSubscriptionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelSubscriptionRequest) -> dict:
+def _serialize_json(value: CancelSubscriptionRequest) -> dict:
     out: dict = {}
     import capo_appmonetization.types.timestamp
 
-    out["effectiveAt"] = capo_appmonetization.types.timestamp.serialize_json(
+    out["effectiveAt"] = capo_appmonetization.types.timestamp._serialize_json(
         value["effective_at"]
     )
     return out

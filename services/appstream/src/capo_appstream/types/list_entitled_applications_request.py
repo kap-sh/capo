@@ -22,7 +22,7 @@ class ListEntitledApplicationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListEntitledApplicationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListEntitledApplicationsRequest) -> dict:
     out: dict = {}
     if "stack_name" in value:
         out["StackName"] = value["stack_name"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: ListEntitledApplicationsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListEntitledApplicationsRequest) -> dict:
+def _serialize_cbor(value: ListEntitledApplicationsRequest) -> dict:
     out: dict = {}
     if "stack_name" in value:
         out["StackName"] = value["stack_name"]

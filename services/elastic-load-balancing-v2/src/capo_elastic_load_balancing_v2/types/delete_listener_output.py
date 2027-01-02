@@ -10,6 +10,6 @@ class DeleteListenerOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeleteListenerOutput:
+def _deserialize_query(el: Element) -> DeleteListenerOutput:
     out: DeleteListenerOutput = {}  # type: ignore[typeddict-item]
     return out

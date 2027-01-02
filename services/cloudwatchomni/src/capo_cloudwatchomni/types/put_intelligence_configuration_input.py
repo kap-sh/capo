@@ -33,7 +33,7 @@ class PutIntelligenceConfigurationInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutIntelligenceConfigurationInput) -> dict:
+def _serialize_cbor(value: PutIntelligenceConfigurationInput) -> dict:
     out: dict = {}
     if "intelligence_enabled" in value:
         out["intelligenceEnabled"] = value["intelligence_enabled"]
@@ -47,7 +47,7 @@ def serialize_cbor(value: PutIntelligenceConfigurationInput) -> dict:
         import capo_cloudwatchomni.types.intelligence_notification_target_list
 
         out["notificationTargets"] = (
-            capo_cloudwatchomni.types.intelligence_notification_target_list.serialize_cbor(
+            capo_cloudwatchomni.types.intelligence_notification_target_list._serialize_cbor(
                 value["notification_targets"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_cbor(value: PutIntelligenceConfigurationInput) -> dict:
         import capo_cloudwatchomni.types.auto_investigation_entry_list
 
         out["autoInvestigations"] = (
-            capo_cloudwatchomni.types.auto_investigation_entry_list.serialize_cbor(
+            capo_cloudwatchomni.types.auto_investigation_entry_list._serialize_cbor(
                 value["auto_investigations"]
             )
         )

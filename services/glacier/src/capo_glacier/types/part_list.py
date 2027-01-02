@@ -9,12 +9,12 @@ PartList: TypeAlias = list["capo_glacier.types.part_list_element.PartListElement
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PartList:
+def _deserialize_json(data: list) -> PartList:
     import capo_glacier.types.part_list_element
 
     out: PartList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glacier.types.part_list_element.deserialize_json(item))
+        out.append(capo_glacier.types.part_list_element._deserialize_json(item))
     return out

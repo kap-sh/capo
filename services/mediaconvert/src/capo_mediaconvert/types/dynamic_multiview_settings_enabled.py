@@ -10,9 +10,9 @@ DynamicMultiviewSettingsEnabled: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DynamicMultiviewSettingsEnabled) -> str:
+def _serialize_json(value: DynamicMultiviewSettingsEnabled) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DynamicMultiviewSettingsEnabled:
+def _deserialize_json(data: str) -> DynamicMultiviewSettingsEnabled:
     return cast(DynamicMultiviewSettingsEnabled, data)

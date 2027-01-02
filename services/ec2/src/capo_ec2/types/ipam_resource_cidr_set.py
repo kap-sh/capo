@@ -13,19 +13,19 @@ IpamResourceCidrSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamResourceCidrSet:
+def _deserialize_ec2_query(el: Element) -> IpamResourceCidrSet:
     import capo_ec2.types.ipam_resource_cidr
 
     out: IpamResourceCidrSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.ipam_resource_cidr.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.ipam_resource_cidr._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> IpamResourceCidrSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> IpamResourceCidrSet:
     import capo_ec2.types.ipam_resource_cidr
 
     out: IpamResourceCidrSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.ipam_resource_cidr.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.ipam_resource_cidr._deserialize_ec2_query(child))
     return out

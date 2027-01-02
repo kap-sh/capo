@@ -23,7 +23,7 @@ class DescribeAccessControlApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAccessControlApplicationResponse:
+def _deserialize_json(data: dict) -> DescribeAccessControlApplicationResponse:
     out: DescribeAccessControlApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:
         out["request_id"] = data["RequestId"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> DescribeAccessControlApplicationResponse:
         import capo_quicksight.types.access_control_application
 
         out["access_control_application"] = (
-            capo_quicksight.types.access_control_application.deserialize_json(
+            capo_quicksight.types.access_control_application._deserialize_json(
                 data["AccessControlApplication"]
             )
         )

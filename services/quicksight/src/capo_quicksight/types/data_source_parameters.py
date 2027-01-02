@@ -270,7 +270,7 @@ DataSourceParameters: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceParameters) -> dict:
+def _serialize_json(value: DataSourceParameters) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DataSourceParameters: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -279,7 +279,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.amazon_elasticsearch_parameters
 
         return {
-            "AmazonElasticsearchParameters": capo_quicksight.types.amazon_elasticsearch_parameters.serialize_json(
+            "AmazonElasticsearchParameters": capo_quicksight.types.amazon_elasticsearch_parameters._serialize_json(
                 value["AmazonElasticsearchParameters"]
             )
         }
@@ -287,7 +287,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.athena_parameters
 
         return {
-            "AthenaParameters": capo_quicksight.types.athena_parameters.serialize_json(
+            "AthenaParameters": capo_quicksight.types.athena_parameters._serialize_json(
                 value["AthenaParameters"]
             )
         }
@@ -295,7 +295,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.aurora_parameters
 
         return {
-            "AuroraParameters": capo_quicksight.types.aurora_parameters.serialize_json(
+            "AuroraParameters": capo_quicksight.types.aurora_parameters._serialize_json(
                 value["AuroraParameters"]
             )
         }
@@ -303,7 +303,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.aurora_postgre_sql_parameters
 
         return {
-            "AuroraPostgreSqlParameters": capo_quicksight.types.aurora_postgre_sql_parameters.serialize_json(
+            "AuroraPostgreSqlParameters": capo_quicksight.types.aurora_postgre_sql_parameters._serialize_json(
                 value["AuroraPostgreSqlParameters"]
             )
         }
@@ -311,7 +311,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.aws_iot_analytics_parameters
 
         return {
-            "AwsIotAnalyticsParameters": capo_quicksight.types.aws_iot_analytics_parameters.serialize_json(
+            "AwsIotAnalyticsParameters": capo_quicksight.types.aws_iot_analytics_parameters._serialize_json(
                 value["AwsIotAnalyticsParameters"]
             )
         }
@@ -319,7 +319,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.jira_parameters
 
         return {
-            "JiraParameters": capo_quicksight.types.jira_parameters.serialize_json(
+            "JiraParameters": capo_quicksight.types.jira_parameters._serialize_json(
                 value["JiraParameters"]
             )
         }
@@ -327,7 +327,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.maria_db_parameters
 
         return {
-            "MariaDbParameters": capo_quicksight.types.maria_db_parameters.serialize_json(
+            "MariaDbParameters": capo_quicksight.types.maria_db_parameters._serialize_json(
                 value["MariaDbParameters"]
             )
         }
@@ -335,7 +335,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.my_sql_parameters
 
         return {
-            "MySqlParameters": capo_quicksight.types.my_sql_parameters.serialize_json(
+            "MySqlParameters": capo_quicksight.types.my_sql_parameters._serialize_json(
                 value["MySqlParameters"]
             )
         }
@@ -343,7 +343,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.oracle_parameters
 
         return {
-            "OracleParameters": capo_quicksight.types.oracle_parameters.serialize_json(
+            "OracleParameters": capo_quicksight.types.oracle_parameters._serialize_json(
                 value["OracleParameters"]
             )
         }
@@ -351,7 +351,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.postgre_sql_parameters
 
         return {
-            "PostgreSqlParameters": capo_quicksight.types.postgre_sql_parameters.serialize_json(
+            "PostgreSqlParameters": capo_quicksight.types.postgre_sql_parameters._serialize_json(
                 value["PostgreSqlParameters"]
             )
         }
@@ -359,7 +359,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.presto_parameters
 
         return {
-            "PrestoParameters": capo_quicksight.types.presto_parameters.serialize_json(
+            "PrestoParameters": capo_quicksight.types.presto_parameters._serialize_json(
                 value["PrestoParameters"]
             )
         }
@@ -367,7 +367,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.rds_parameters
 
         return {
-            "RdsParameters": capo_quicksight.types.rds_parameters.serialize_json(
+            "RdsParameters": capo_quicksight.types.rds_parameters._serialize_json(
                 value["RdsParameters"]
             )
         }
@@ -375,7 +375,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.redshift_parameters
 
         return {
-            "RedshiftParameters": capo_quicksight.types.redshift_parameters.serialize_json(
+            "RedshiftParameters": capo_quicksight.types.redshift_parameters._serialize_json(
                 value["RedshiftParameters"]
             )
         }
@@ -383,7 +383,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.s3_parameters
 
         return {
-            "S3Parameters": capo_quicksight.types.s3_parameters.serialize_json(
+            "S3Parameters": capo_quicksight.types.s3_parameters._serialize_json(
                 value["S3Parameters"]
             )
         }
@@ -391,7 +391,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.s3_tables_parameters
 
         return {
-            "S3TablesParameters": capo_quicksight.types.s3_tables_parameters.serialize_json(
+            "S3TablesParameters": capo_quicksight.types.s3_tables_parameters._serialize_json(
                 value["S3TablesParameters"]
             )
         }
@@ -399,7 +399,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.s3_knowledge_base_parameters
 
         return {
-            "S3KnowledgeBaseParameters": capo_quicksight.types.s3_knowledge_base_parameters.serialize_json(
+            "S3KnowledgeBaseParameters": capo_quicksight.types.s3_knowledge_base_parameters._serialize_json(
                 value["S3KnowledgeBaseParameters"]
             )
         }
@@ -407,7 +407,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.service_now_parameters
 
         return {
-            "ServiceNowParameters": capo_quicksight.types.service_now_parameters.serialize_json(
+            "ServiceNowParameters": capo_quicksight.types.service_now_parameters._serialize_json(
                 value["ServiceNowParameters"]
             )
         }
@@ -415,7 +415,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.snowflake_parameters
 
         return {
-            "SnowflakeParameters": capo_quicksight.types.snowflake_parameters.serialize_json(
+            "SnowflakeParameters": capo_quicksight.types.snowflake_parameters._serialize_json(
                 value["SnowflakeParameters"]
             )
         }
@@ -423,7 +423,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.spark_parameters
 
         return {
-            "SparkParameters": capo_quicksight.types.spark_parameters.serialize_json(
+            "SparkParameters": capo_quicksight.types.spark_parameters._serialize_json(
                 value["SparkParameters"]
             )
         }
@@ -431,7 +431,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.sql_server_parameters
 
         return {
-            "SqlServerParameters": capo_quicksight.types.sql_server_parameters.serialize_json(
+            "SqlServerParameters": capo_quicksight.types.sql_server_parameters._serialize_json(
                 value["SqlServerParameters"]
             )
         }
@@ -439,7 +439,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.teradata_parameters
 
         return {
-            "TeradataParameters": capo_quicksight.types.teradata_parameters.serialize_json(
+            "TeradataParameters": capo_quicksight.types.teradata_parameters._serialize_json(
                 value["TeradataParameters"]
             )
         }
@@ -447,7 +447,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.twitter_parameters
 
         return {
-            "TwitterParameters": capo_quicksight.types.twitter_parameters.serialize_json(
+            "TwitterParameters": capo_quicksight.types.twitter_parameters._serialize_json(
                 value["TwitterParameters"]
             )
         }
@@ -455,7 +455,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.amazon_open_search_parameters
 
         return {
-            "AmazonOpenSearchParameters": capo_quicksight.types.amazon_open_search_parameters.serialize_json(
+            "AmazonOpenSearchParameters": capo_quicksight.types.amazon_open_search_parameters._serialize_json(
                 value["AmazonOpenSearchParameters"]
             )
         }
@@ -463,7 +463,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.exasol_parameters
 
         return {
-            "ExasolParameters": capo_quicksight.types.exasol_parameters.serialize_json(
+            "ExasolParameters": capo_quicksight.types.exasol_parameters._serialize_json(
                 value["ExasolParameters"]
             )
         }
@@ -471,7 +471,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.databricks_parameters
 
         return {
-            "DatabricksParameters": capo_quicksight.types.databricks_parameters.serialize_json(
+            "DatabricksParameters": capo_quicksight.types.databricks_parameters._serialize_json(
                 value["DatabricksParameters"]
             )
         }
@@ -479,7 +479,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.starburst_parameters
 
         return {
-            "StarburstParameters": capo_quicksight.types.starburst_parameters.serialize_json(
+            "StarburstParameters": capo_quicksight.types.starburst_parameters._serialize_json(
                 value["StarburstParameters"]
             )
         }
@@ -487,7 +487,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.trino_parameters
 
         return {
-            "TrinoParameters": capo_quicksight.types.trino_parameters.serialize_json(
+            "TrinoParameters": capo_quicksight.types.trino_parameters._serialize_json(
                 value["TrinoParameters"]
             )
         }
@@ -495,7 +495,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.big_query_parameters
 
         return {
-            "BigQueryParameters": capo_quicksight.types.big_query_parameters.serialize_json(
+            "BigQueryParameters": capo_quicksight.types.big_query_parameters._serialize_json(
                 value["BigQueryParameters"]
             )
         }
@@ -503,7 +503,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.impala_parameters
 
         return {
-            "ImpalaParameters": capo_quicksight.types.impala_parameters.serialize_json(
+            "ImpalaParameters": capo_quicksight.types.impala_parameters._serialize_json(
                 value["ImpalaParameters"]
             )
         }
@@ -511,7 +511,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.custom_connection_parameters
 
         return {
-            "CustomConnectionParameters": capo_quicksight.types.custom_connection_parameters.serialize_json(
+            "CustomConnectionParameters": capo_quicksight.types.custom_connection_parameters._serialize_json(
                 value["CustomConnectionParameters"]
             )
         }
@@ -519,7 +519,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.web_crawler_parameters
 
         return {
-            "WebCrawlerParameters": capo_quicksight.types.web_crawler_parameters.serialize_json(
+            "WebCrawlerParameters": capo_quicksight.types.web_crawler_parameters._serialize_json(
                 value["WebCrawlerParameters"]
             )
         }
@@ -527,7 +527,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.confluence_parameters
 
         return {
-            "ConfluenceParameters": capo_quicksight.types.confluence_parameters.serialize_json(
+            "ConfluenceParameters": capo_quicksight.types.confluence_parameters._serialize_json(
                 value["ConfluenceParameters"]
             )
         }
@@ -535,7 +535,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.q_business_parameters
 
         return {
-            "QBusinessParameters": capo_quicksight.types.q_business_parameters.serialize_json(
+            "QBusinessParameters": capo_quicksight.types.q_business_parameters._serialize_json(
                 value["QBusinessParameters"]
             )
         }
@@ -543,7 +543,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.share_point_parameters
 
         return {
-            "SharePointParameters": capo_quicksight.types.share_point_parameters.serialize_json(
+            "SharePointParameters": capo_quicksight.types.share_point_parameters._serialize_json(
                 value["SharePointParameters"]
             )
         }
@@ -551,7 +551,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.google_drive_parameters
 
         return {
-            "GoogleDriveParameters": capo_quicksight.types.google_drive_parameters.serialize_json(
+            "GoogleDriveParameters": capo_quicksight.types.google_drive_parameters._serialize_json(
                 value["GoogleDriveParameters"]
             )
         }
@@ -559,7 +559,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.one_drive_parameters
 
         return {
-            "OneDriveParameters": capo_quicksight.types.one_drive_parameters.serialize_json(
+            "OneDriveParameters": capo_quicksight.types.one_drive_parameters._serialize_json(
                 value["OneDriveParameters"]
             )
         }
@@ -567,7 +567,7 @@ def serialize_json(value: DataSourceParameters) -> dict:
         import capo_quicksight.types.fmkb_parameters
 
         return {
-            "FMKBParameters": capo_quicksight.types.fmkb_parameters.serialize_json(
+            "FMKBParameters": capo_quicksight.types.fmkb_parameters._serialize_json(
                 value["FMKBParameters"]
             )
         }
@@ -575,12 +575,12 @@ def serialize_json(value: DataSourceParameters) -> dict:
         raise SerializationError("DataSourceParameters: no variant present")
 
 
-def deserialize_json(data: dict) -> DataSourceParameters:
+def _deserialize_json(data: dict) -> DataSourceParameters:
     if data.get("AmazonElasticsearchParameters") is not None:
         import capo_quicksight.types.amazon_elasticsearch_parameters
 
         return {
-            "AmazonElasticsearchParameters": capo_quicksight.types.amazon_elasticsearch_parameters.deserialize_json(
+            "AmazonElasticsearchParameters": capo_quicksight.types.amazon_elasticsearch_parameters._deserialize_json(
                 data["AmazonElasticsearchParameters"]
             )
         }
@@ -588,7 +588,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.athena_parameters
 
         return {
-            "AthenaParameters": capo_quicksight.types.athena_parameters.deserialize_json(
+            "AthenaParameters": capo_quicksight.types.athena_parameters._deserialize_json(
                 data["AthenaParameters"]
             )
         }
@@ -596,7 +596,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.aurora_parameters
 
         return {
-            "AuroraParameters": capo_quicksight.types.aurora_parameters.deserialize_json(
+            "AuroraParameters": capo_quicksight.types.aurora_parameters._deserialize_json(
                 data["AuroraParameters"]
             )
         }
@@ -604,7 +604,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.aurora_postgre_sql_parameters
 
         return {
-            "AuroraPostgreSqlParameters": capo_quicksight.types.aurora_postgre_sql_parameters.deserialize_json(
+            "AuroraPostgreSqlParameters": capo_quicksight.types.aurora_postgre_sql_parameters._deserialize_json(
                 data["AuroraPostgreSqlParameters"]
             )
         }
@@ -612,7 +612,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.aws_iot_analytics_parameters
 
         return {
-            "AwsIotAnalyticsParameters": capo_quicksight.types.aws_iot_analytics_parameters.deserialize_json(
+            "AwsIotAnalyticsParameters": capo_quicksight.types.aws_iot_analytics_parameters._deserialize_json(
                 data["AwsIotAnalyticsParameters"]
             )
         }
@@ -620,7 +620,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.jira_parameters
 
         return {
-            "JiraParameters": capo_quicksight.types.jira_parameters.deserialize_json(
+            "JiraParameters": capo_quicksight.types.jira_parameters._deserialize_json(
                 data["JiraParameters"]
             )
         }
@@ -628,7 +628,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.maria_db_parameters
 
         return {
-            "MariaDbParameters": capo_quicksight.types.maria_db_parameters.deserialize_json(
+            "MariaDbParameters": capo_quicksight.types.maria_db_parameters._deserialize_json(
                 data["MariaDbParameters"]
             )
         }
@@ -636,7 +636,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.my_sql_parameters
 
         return {
-            "MySqlParameters": capo_quicksight.types.my_sql_parameters.deserialize_json(
+            "MySqlParameters": capo_quicksight.types.my_sql_parameters._deserialize_json(
                 data["MySqlParameters"]
             )
         }
@@ -644,7 +644,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.oracle_parameters
 
         return {
-            "OracleParameters": capo_quicksight.types.oracle_parameters.deserialize_json(
+            "OracleParameters": capo_quicksight.types.oracle_parameters._deserialize_json(
                 data["OracleParameters"]
             )
         }
@@ -652,7 +652,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.postgre_sql_parameters
 
         return {
-            "PostgreSqlParameters": capo_quicksight.types.postgre_sql_parameters.deserialize_json(
+            "PostgreSqlParameters": capo_quicksight.types.postgre_sql_parameters._deserialize_json(
                 data["PostgreSqlParameters"]
             )
         }
@@ -660,7 +660,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.presto_parameters
 
         return {
-            "PrestoParameters": capo_quicksight.types.presto_parameters.deserialize_json(
+            "PrestoParameters": capo_quicksight.types.presto_parameters._deserialize_json(
                 data["PrestoParameters"]
             )
         }
@@ -668,7 +668,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.rds_parameters
 
         return {
-            "RdsParameters": capo_quicksight.types.rds_parameters.deserialize_json(
+            "RdsParameters": capo_quicksight.types.rds_parameters._deserialize_json(
                 data["RdsParameters"]
             )
         }
@@ -676,7 +676,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.redshift_parameters
 
         return {
-            "RedshiftParameters": capo_quicksight.types.redshift_parameters.deserialize_json(
+            "RedshiftParameters": capo_quicksight.types.redshift_parameters._deserialize_json(
                 data["RedshiftParameters"]
             )
         }
@@ -684,7 +684,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.s3_parameters
 
         return {
-            "S3Parameters": capo_quicksight.types.s3_parameters.deserialize_json(
+            "S3Parameters": capo_quicksight.types.s3_parameters._deserialize_json(
                 data["S3Parameters"]
             )
         }
@@ -692,7 +692,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.s3_tables_parameters
 
         return {
-            "S3TablesParameters": capo_quicksight.types.s3_tables_parameters.deserialize_json(
+            "S3TablesParameters": capo_quicksight.types.s3_tables_parameters._deserialize_json(
                 data["S3TablesParameters"]
             )
         }
@@ -700,7 +700,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.s3_knowledge_base_parameters
 
         return {
-            "S3KnowledgeBaseParameters": capo_quicksight.types.s3_knowledge_base_parameters.deserialize_json(
+            "S3KnowledgeBaseParameters": capo_quicksight.types.s3_knowledge_base_parameters._deserialize_json(
                 data["S3KnowledgeBaseParameters"]
             )
         }
@@ -708,7 +708,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.service_now_parameters
 
         return {
-            "ServiceNowParameters": capo_quicksight.types.service_now_parameters.deserialize_json(
+            "ServiceNowParameters": capo_quicksight.types.service_now_parameters._deserialize_json(
                 data["ServiceNowParameters"]
             )
         }
@@ -716,7 +716,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.snowflake_parameters
 
         return {
-            "SnowflakeParameters": capo_quicksight.types.snowflake_parameters.deserialize_json(
+            "SnowflakeParameters": capo_quicksight.types.snowflake_parameters._deserialize_json(
                 data["SnowflakeParameters"]
             )
         }
@@ -724,7 +724,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.spark_parameters
 
         return {
-            "SparkParameters": capo_quicksight.types.spark_parameters.deserialize_json(
+            "SparkParameters": capo_quicksight.types.spark_parameters._deserialize_json(
                 data["SparkParameters"]
             )
         }
@@ -732,7 +732,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.sql_server_parameters
 
         return {
-            "SqlServerParameters": capo_quicksight.types.sql_server_parameters.deserialize_json(
+            "SqlServerParameters": capo_quicksight.types.sql_server_parameters._deserialize_json(
                 data["SqlServerParameters"]
             )
         }
@@ -740,7 +740,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.teradata_parameters
 
         return {
-            "TeradataParameters": capo_quicksight.types.teradata_parameters.deserialize_json(
+            "TeradataParameters": capo_quicksight.types.teradata_parameters._deserialize_json(
                 data["TeradataParameters"]
             )
         }
@@ -748,7 +748,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.twitter_parameters
 
         return {
-            "TwitterParameters": capo_quicksight.types.twitter_parameters.deserialize_json(
+            "TwitterParameters": capo_quicksight.types.twitter_parameters._deserialize_json(
                 data["TwitterParameters"]
             )
         }
@@ -756,7 +756,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.amazon_open_search_parameters
 
         return {
-            "AmazonOpenSearchParameters": capo_quicksight.types.amazon_open_search_parameters.deserialize_json(
+            "AmazonOpenSearchParameters": capo_quicksight.types.amazon_open_search_parameters._deserialize_json(
                 data["AmazonOpenSearchParameters"]
             )
         }
@@ -764,7 +764,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.exasol_parameters
 
         return {
-            "ExasolParameters": capo_quicksight.types.exasol_parameters.deserialize_json(
+            "ExasolParameters": capo_quicksight.types.exasol_parameters._deserialize_json(
                 data["ExasolParameters"]
             )
         }
@@ -772,7 +772,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.databricks_parameters
 
         return {
-            "DatabricksParameters": capo_quicksight.types.databricks_parameters.deserialize_json(
+            "DatabricksParameters": capo_quicksight.types.databricks_parameters._deserialize_json(
                 data["DatabricksParameters"]
             )
         }
@@ -780,7 +780,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.starburst_parameters
 
         return {
-            "StarburstParameters": capo_quicksight.types.starburst_parameters.deserialize_json(
+            "StarburstParameters": capo_quicksight.types.starburst_parameters._deserialize_json(
                 data["StarburstParameters"]
             )
         }
@@ -788,7 +788,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.trino_parameters
 
         return {
-            "TrinoParameters": capo_quicksight.types.trino_parameters.deserialize_json(
+            "TrinoParameters": capo_quicksight.types.trino_parameters._deserialize_json(
                 data["TrinoParameters"]
             )
         }
@@ -796,7 +796,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.big_query_parameters
 
         return {
-            "BigQueryParameters": capo_quicksight.types.big_query_parameters.deserialize_json(
+            "BigQueryParameters": capo_quicksight.types.big_query_parameters._deserialize_json(
                 data["BigQueryParameters"]
             )
         }
@@ -804,7 +804,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.impala_parameters
 
         return {
-            "ImpalaParameters": capo_quicksight.types.impala_parameters.deserialize_json(
+            "ImpalaParameters": capo_quicksight.types.impala_parameters._deserialize_json(
                 data["ImpalaParameters"]
             )
         }
@@ -812,7 +812,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.custom_connection_parameters
 
         return {
-            "CustomConnectionParameters": capo_quicksight.types.custom_connection_parameters.deserialize_json(
+            "CustomConnectionParameters": capo_quicksight.types.custom_connection_parameters._deserialize_json(
                 data["CustomConnectionParameters"]
             )
         }
@@ -820,7 +820,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.web_crawler_parameters
 
         return {
-            "WebCrawlerParameters": capo_quicksight.types.web_crawler_parameters.deserialize_json(
+            "WebCrawlerParameters": capo_quicksight.types.web_crawler_parameters._deserialize_json(
                 data["WebCrawlerParameters"]
             )
         }
@@ -828,7 +828,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.confluence_parameters
 
         return {
-            "ConfluenceParameters": capo_quicksight.types.confluence_parameters.deserialize_json(
+            "ConfluenceParameters": capo_quicksight.types.confluence_parameters._deserialize_json(
                 data["ConfluenceParameters"]
             )
         }
@@ -836,7 +836,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.q_business_parameters
 
         return {
-            "QBusinessParameters": capo_quicksight.types.q_business_parameters.deserialize_json(
+            "QBusinessParameters": capo_quicksight.types.q_business_parameters._deserialize_json(
                 data["QBusinessParameters"]
             )
         }
@@ -844,7 +844,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.share_point_parameters
 
         return {
-            "SharePointParameters": capo_quicksight.types.share_point_parameters.deserialize_json(
+            "SharePointParameters": capo_quicksight.types.share_point_parameters._deserialize_json(
                 data["SharePointParameters"]
             )
         }
@@ -852,7 +852,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.google_drive_parameters
 
         return {
-            "GoogleDriveParameters": capo_quicksight.types.google_drive_parameters.deserialize_json(
+            "GoogleDriveParameters": capo_quicksight.types.google_drive_parameters._deserialize_json(
                 data["GoogleDriveParameters"]
             )
         }
@@ -860,7 +860,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.one_drive_parameters
 
         return {
-            "OneDriveParameters": capo_quicksight.types.one_drive_parameters.deserialize_json(
+            "OneDriveParameters": capo_quicksight.types.one_drive_parameters._deserialize_json(
                 data["OneDriveParameters"]
             )
         }
@@ -868,7 +868,7 @@ def deserialize_json(data: dict) -> DataSourceParameters:
         import capo_quicksight.types.fmkb_parameters
 
         return {
-            "FMKBParameters": capo_quicksight.types.fmkb_parameters.deserialize_json(
+            "FMKBParameters": capo_quicksight.types.fmkb_parameters._deserialize_json(
                 data["FMKBParameters"]
             )
         }

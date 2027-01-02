@@ -14,13 +14,13 @@ class PresentationObject(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PresentationObject) -> dict:
+def _serialize_json(value: PresentationObject) -> dict:
     out: dict = {}
     out["Service"] = value["service"]
     return out
 
 
-def deserialize_json(data: dict) -> PresentationObject:
+def _deserialize_json(data: dict) -> PresentationObject:
     out: PresentationObject = {}  # type: ignore[typeddict-item]
     if data.get("Service") is not None:
         out["service"] = data["Service"]

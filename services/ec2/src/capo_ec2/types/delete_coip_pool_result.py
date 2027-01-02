@@ -16,13 +16,13 @@ class DeleteCoipPoolResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteCoipPoolResult:
+def _deserialize_ec2_query(el: Element) -> DeleteCoipPoolResult:
     out: DeleteCoipPoolResult = {}  # type: ignore[typeddict-item]
     child_coip_pool = el.find("coipPool")
     if child_coip_pool is not None:
         import capo_ec2.types.coip_pool
 
-        out["coip_pool"] = capo_ec2.types.coip_pool.deserialize_ec2_query(
+        out["coip_pool"] = capo_ec2.types.coip_pool._deserialize_ec2_query(
             child_coip_pool
         )
     return out

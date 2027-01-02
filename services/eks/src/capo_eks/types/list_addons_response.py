@@ -17,12 +17,12 @@ class ListAddonsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAddonsResponse:
+def _deserialize_json(data: dict) -> ListAddonsResponse:
     out: ListAddonsResponse = {}  # type: ignore[typeddict-item]
     if data.get("addons") is not None:
         import capo_eks.types.string_list
 
-        out["addons"] = capo_eks.types.string_list.deserialize_json(data["addons"])
+        out["addons"] = capo_eks.types.string_list._deserialize_json(data["addons"])
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     return out

@@ -54,7 +54,7 @@ class PremigrationAssessmentStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PremigrationAssessmentStatus:
+def _deserialize_aws_json_1_1(data: dict) -> PremigrationAssessmentStatus:
     out: PremigrationAssessmentStatus = {}  # type: ignore[typeddict-item]
     if data.get("PremigrationAssessmentRunArn") is not None:
         out["premigration_assessment_run_arn"] = data["PremigrationAssessmentRunArn"]
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> PremigrationAssessmentStatus:
         import capo_database_migration_service.types.t_stamp
 
         out["premigration_assessment_run_creation_date"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["PremigrationAssessmentRunCreationDate"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> PremigrationAssessmentStatus:
         import capo_database_migration_service.types.replication_task_assessment_run_progress
 
         out["assessment_progress"] = (
-            capo_database_migration_service.types.replication_task_assessment_run_progress.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.replication_task_assessment_run_progress._deserialize_aws_json_1_1(
                 data["AssessmentProgress"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> PremigrationAssessmentStatus:
         import capo_database_migration_service.types.replication_task_assessment_run_result_statistic
 
         out["result_statistic"] = (
-            capo_database_migration_service.types.replication_task_assessment_run_result_statistic.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.replication_task_assessment_run_result_statistic._deserialize_aws_json_1_1(
                 data["ResultStatistic"]
             )
         )

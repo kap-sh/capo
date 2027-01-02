@@ -16,7 +16,7 @@ class CreateProjectVersionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateProjectVersionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateProjectVersionResponse:
     out: CreateProjectVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProjectVersionArn") is not None:
         out["project_version_arn"] = data["ProjectVersionArn"]

@@ -11,7 +11,7 @@ PropertyValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PropertyValueList:
+def _deserialize_json(data: list) -> PropertyValueList:
     import capo_iottwinmaker.types.property_value_history
 
     out: PropertyValueList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> PropertyValueList:
         if item is None:
             continue
         out.append(
-            capo_iottwinmaker.types.property_value_history.deserialize_json(item)
+            capo_iottwinmaker.types.property_value_history._deserialize_json(item)
         )
     return out

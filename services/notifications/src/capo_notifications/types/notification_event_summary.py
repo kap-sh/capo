@@ -30,7 +30,7 @@ class NotificationEventSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NotificationEventSummary:
+def _deserialize_json(data: dict) -> NotificationEventSummary:
     out: NotificationEventSummary = {}  # type: ignore[typeddict-item]
     if data.get("schemaVersion") is not None:
         out["schema_version"] = data["schemaVersion"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> NotificationEventSummary:
         import capo_notifications.types.source_event_metadata_summary
 
         out["source_event_metadata"] = (
-            capo_notifications.types.source_event_metadata_summary.deserialize_json(
+            capo_notifications.types.source_event_metadata_summary._deserialize_json(
                 data["sourceEventMetadata"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> NotificationEventSummary:
         import capo_notifications.types.message_components_summary
 
         out["message_components"] = (
-            capo_notifications.types.message_components_summary.deserialize_json(
+            capo_notifications.types.message_components_summary._deserialize_json(
                 data["messageComponents"]
             )
         )

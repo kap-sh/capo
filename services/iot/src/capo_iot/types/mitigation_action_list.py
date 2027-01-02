@@ -11,12 +11,12 @@ MitigationActionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MitigationActionList:
+def _deserialize_json(data: list) -> MitigationActionList:
     import capo_iot.types.mitigation_action
 
     out: MitigationActionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.mitigation_action.deserialize_json(item))
+        out.append(capo_iot.types.mitigation_action._deserialize_json(item))
     return out

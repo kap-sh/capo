@@ -20,14 +20,14 @@ class AwsEncryptionKeyConfigurationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AwsEncryptionKeyConfigurationInput) -> dict:
+def _serialize_aws_json_1_0(value: AwsEncryptionKeyConfigurationInput) -> dict:
     out: dict = {}
     if "iam_role_arn" in value:
         out["iamRoleArn"] = value["iam_role_arn"]
     if "external_id_type" in value:
         import capo_odb.types.external_id_type
 
-        out["externalIdType"] = capo_odb.types.external_id_type.serialize_aws_json_1_0(
+        out["externalIdType"] = capo_odb.types.external_id_type._serialize_aws_json_1_0(
             value["external_id_type"]
         )
     if "kms_key_id" in value:

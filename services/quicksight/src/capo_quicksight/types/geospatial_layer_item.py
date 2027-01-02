@@ -46,20 +46,20 @@ class GeospatialLayerItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialLayerItem) -> dict:
+def _serialize_json(value: GeospatialLayerItem) -> dict:
     out: dict = {}
     out["LayerId"] = value["layer_id"]
     if "layer_type" in value:
         import capo_quicksight.types.geospatial_layer_type
 
-        out["LayerType"] = capo_quicksight.types.geospatial_layer_type.serialize_json(
+        out["LayerType"] = capo_quicksight.types.geospatial_layer_type._serialize_json(
             value["layer_type"]
         )
     if "data_source" in value:
         import capo_quicksight.types.geospatial_data_source_item
 
         out["DataSource"] = (
-            capo_quicksight.types.geospatial_data_source_item.serialize_json(
+            capo_quicksight.types.geospatial_data_source_item._serialize_json(
                 value["data_source"]
             )
         )
@@ -68,41 +68,41 @@ def serialize_json(value: GeospatialLayerItem) -> dict:
     if "visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["Visibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["Visibility"] = capo_quicksight.types.visibility._serialize_json(
             value["visibility"]
         )
     if "layer_definition" in value:
         import capo_quicksight.types.geospatial_layer_definition
 
         out["LayerDefinition"] = (
-            capo_quicksight.types.geospatial_layer_definition.serialize_json(
+            capo_quicksight.types.geospatial_layer_definition._serialize_json(
                 value["layer_definition"]
             )
         )
     if "tooltip" in value:
         import capo_quicksight.types.tooltip_options
 
-        out["Tooltip"] = capo_quicksight.types.tooltip_options.serialize_json(
+        out["Tooltip"] = capo_quicksight.types.tooltip_options._serialize_json(
             value["tooltip"]
         )
     if "join_definition" in value:
         import capo_quicksight.types.geospatial_layer_join_definition
 
         out["JoinDefinition"] = (
-            capo_quicksight.types.geospatial_layer_join_definition.serialize_json(
+            capo_quicksight.types.geospatial_layer_join_definition._serialize_json(
                 value["join_definition"]
             )
         )
     if "actions" in value:
         import capo_quicksight.types.layer_custom_action_list
 
-        out["Actions"] = capo_quicksight.types.layer_custom_action_list.serialize_json(
+        out["Actions"] = capo_quicksight.types.layer_custom_action_list._serialize_json(
             value["actions"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> GeospatialLayerItem:
+def _deserialize_json(data: dict) -> GeospatialLayerItem:
     out: GeospatialLayerItem = {}  # type: ignore[typeddict-item]
     if data.get("LayerId") is not None:
         out["layer_id"] = data["LayerId"]
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> GeospatialLayerItem:
         import capo_quicksight.types.geospatial_layer_type
 
         out["layer_type"] = (
-            capo_quicksight.types.geospatial_layer_type.deserialize_json(
+            capo_quicksight.types.geospatial_layer_type._deserialize_json(
                 data["LayerType"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> GeospatialLayerItem:
         import capo_quicksight.types.geospatial_data_source_item
 
         out["data_source"] = (
-            capo_quicksight.types.geospatial_data_source_item.deserialize_json(
+            capo_quicksight.types.geospatial_data_source_item._deserialize_json(
                 data["DataSource"]
             )
         )
@@ -129,28 +129,28 @@ def deserialize_json(data: dict) -> GeospatialLayerItem:
     if data.get("Visibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["Visibility"]
         )
     if data.get("LayerDefinition") is not None:
         import capo_quicksight.types.geospatial_layer_definition
 
         out["layer_definition"] = (
-            capo_quicksight.types.geospatial_layer_definition.deserialize_json(
+            capo_quicksight.types.geospatial_layer_definition._deserialize_json(
                 data["LayerDefinition"]
             )
         )
     if data.get("Tooltip") is not None:
         import capo_quicksight.types.tooltip_options
 
-        out["tooltip"] = capo_quicksight.types.tooltip_options.deserialize_json(
+        out["tooltip"] = capo_quicksight.types.tooltip_options._deserialize_json(
             data["Tooltip"]
         )
     if data.get("JoinDefinition") is not None:
         import capo_quicksight.types.geospatial_layer_join_definition
 
         out["join_definition"] = (
-            capo_quicksight.types.geospatial_layer_join_definition.deserialize_json(
+            capo_quicksight.types.geospatial_layer_join_definition._deserialize_json(
                 data["JoinDefinition"]
             )
         )
@@ -158,20 +158,20 @@ def deserialize_json(data: dict) -> GeospatialLayerItem:
         import capo_quicksight.types.layer_custom_action_list
 
         out["actions"] = (
-            capo_quicksight.types.layer_custom_action_list.deserialize_json(
+            capo_quicksight.types.layer_custom_action_list._deserialize_json(
                 data["Actions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GeospatialLayerItem) -> dict[str, Any]:
+def _redact_sensitive(value: GeospatialLayerItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "join_definition" in value:
         import capo_quicksight.types.geospatial_layer_join_definition
 
         out["join_definition"] = (
-            capo_quicksight.types.geospatial_layer_join_definition.redact_sensitive(
+            capo_quicksight.types.geospatial_layer_join_definition._redact_sensitive(
                 value["join_definition"]
             )
         )
@@ -179,7 +179,7 @@ def redact_sensitive(value: GeospatialLayerItem) -> dict[str, Any]:
         import capo_quicksight.types.layer_custom_action_list
 
         out["actions"] = (
-            capo_quicksight.types.layer_custom_action_list.redact_sensitive(
+            capo_quicksight.types.layer_custom_action_list._redact_sensitive(
                 value["actions"]
             )
         )

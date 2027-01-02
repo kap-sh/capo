@@ -11,7 +11,7 @@ LabelingJobSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> LabelingJobSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> LabelingJobSummaryList:
     import capo_sagemaker.types.labeling_job_summary
 
     out: LabelingJobSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> LabelingJobSummaryList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.labeling_job_summary.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.labeling_job_summary._deserialize_aws_json_1_1(item)
         )
     return out

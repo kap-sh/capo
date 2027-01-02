@@ -16,14 +16,14 @@ class ListDNSViewsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDNSViewsOutput:
+def _deserialize_json(data: dict) -> ListDNSViewsOutput:
     out: ListDNSViewsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("dnsViews") is not None:
         import capo_route53globalresolver.types.dns_views
 
-        out["dns_views"] = capo_route53globalresolver.types.dns_views.deserialize_json(
+        out["dns_views"] = capo_route53globalresolver.types.dns_views._deserialize_json(
             data["dnsViews"]
         )
     else:

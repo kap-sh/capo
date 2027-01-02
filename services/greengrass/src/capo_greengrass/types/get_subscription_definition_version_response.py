@@ -27,7 +27,7 @@ class GetSubscriptionDefinitionVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSubscriptionDefinitionVersionResponse:
+def _deserialize_json(data: dict) -> GetSubscriptionDefinitionVersionResponse:
     out: GetSubscriptionDefinitionVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> GetSubscriptionDefinitionVersionResponse:
         import capo_greengrass.types.subscription_definition_version
 
         out["definition"] = (
-            capo_greengrass.types.subscription_definition_version.deserialize_json(
+            capo_greengrass.types.subscription_definition_version._deserialize_json(
                 data["Definition"]
             )
         )

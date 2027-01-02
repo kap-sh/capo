@@ -25,21 +25,21 @@ class FeatureDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FeatureDefinition) -> dict:
+def _serialize_aws_json_1_1(value: FeatureDefinition) -> dict:
     out: dict = {}
     if "feature_name" in value:
         out["FeatureName"] = value["feature_name"]
     if "feature_type" in value:
         import capo_sagemaker.types.feature_type
 
-        out["FeatureType"] = capo_sagemaker.types.feature_type.serialize_aws_json_1_1(
+        out["FeatureType"] = capo_sagemaker.types.feature_type._serialize_aws_json_1_1(
             value["feature_type"]
         )
     if "collection_type" in value:
         import capo_sagemaker.types.collection_type
 
         out["CollectionType"] = (
-            capo_sagemaker.types.collection_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.collection_type._serialize_aws_json_1_1(
                 value["collection_type"]
             )
         )
@@ -47,14 +47,14 @@ def serialize_aws_json_1_1(value: FeatureDefinition) -> dict:
         import capo_sagemaker.types.collection_config
 
         out["CollectionConfig"] = (
-            capo_sagemaker.types.collection_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.collection_config._serialize_aws_json_1_1(
                 value["collection_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FeatureDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> FeatureDefinition:
     out: FeatureDefinition = {}  # type: ignore[typeddict-item]
     if data.get("FeatureName") is not None:
         out["feature_name"] = data["FeatureName"]
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> FeatureDefinition:
         import capo_sagemaker.types.feature_type
 
         out["feature_type"] = (
-            capo_sagemaker.types.feature_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.feature_type._deserialize_aws_json_1_1(
                 data["FeatureType"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> FeatureDefinition:
         import capo_sagemaker.types.collection_type
 
         out["collection_type"] = (
-            capo_sagemaker.types.collection_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.collection_type._deserialize_aws_json_1_1(
                 data["CollectionType"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> FeatureDefinition:
         import capo_sagemaker.types.collection_config
 
         out["collection_config"] = (
-            capo_sagemaker.types.collection_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.collection_config._deserialize_aws_json_1_1(
                 data["CollectionConfig"]
             )
         )

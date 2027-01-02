@@ -27,7 +27,7 @@ class PortMapping(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PortMapping) -> dict:
+def _serialize_aws_json_1_1(value: PortMapping) -> dict:
     out: dict = {}
     if "container_port" in value:
         out["containerPort"] = value["container_port"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: PortMapping) -> dict:
     if "protocol" in value:
         import capo_ecs.types.transport_protocol
 
-        out["protocol"] = capo_ecs.types.transport_protocol.serialize_aws_json_1_1(
+        out["protocol"] = capo_ecs.types.transport_protocol._serialize_aws_json_1_1(
             value["protocol"]
         )
     if "name" in value:
@@ -44,15 +44,17 @@ def serialize_aws_json_1_1(value: PortMapping) -> dict:
     if "app_protocol" in value:
         import capo_ecs.types.application_protocol
 
-        out["appProtocol"] = capo_ecs.types.application_protocol.serialize_aws_json_1_1(
-            value["app_protocol"]
+        out["appProtocol"] = (
+            capo_ecs.types.application_protocol._serialize_aws_json_1_1(
+                value["app_protocol"]
+            )
         )
     if "container_port_range" in value:
         out["containerPortRange"] = value["container_port_range"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PortMapping:
+def _deserialize_aws_json_1_1(data: dict) -> PortMapping:
     out: PortMapping = {}  # type: ignore[typeddict-item]
     if data.get("containerPort") is not None:
         out["container_port"] = data["containerPort"]
@@ -61,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> PortMapping:
     if data.get("protocol") is not None:
         import capo_ecs.types.transport_protocol
 
-        out["protocol"] = capo_ecs.types.transport_protocol.deserialize_aws_json_1_1(
+        out["protocol"] = capo_ecs.types.transport_protocol._deserialize_aws_json_1_1(
             data["protocol"]
         )
     if data.get("name") is not None:
@@ -70,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> PortMapping:
         import capo_ecs.types.application_protocol
 
         out["app_protocol"] = (
-            capo_ecs.types.application_protocol.deserialize_aws_json_1_1(
+            capo_ecs.types.application_protocol._deserialize_aws_json_1_1(
                 data["appProtocol"]
             )
         )

@@ -16,7 +16,7 @@ class DeleteMonitoringScheduleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteMonitoringScheduleRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteMonitoringScheduleRequest) -> dict:
     out: dict = {}
     if "monitoring_schedule_name" in value:
         out["MonitoringScheduleName"] = value["monitoring_schedule_name"]

@@ -26,7 +26,7 @@ class LambdaVolumeMount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaVolumeMount) -> dict:
+def _serialize_json(value: LambdaVolumeMount) -> dict:
     out: dict = {}
     out["sourcePath"] = value["source_path"]
     out["destinationPath"] = value["destination_path"]
@@ -34,7 +34,7 @@ def serialize_json(value: LambdaVolumeMount) -> dict:
         import capo_greengrassv2.types.lambda_filesystem_permission
 
         out["permission"] = (
-            capo_greengrassv2.types.lambda_filesystem_permission.serialize_json(
+            capo_greengrassv2.types.lambda_filesystem_permission._serialize_json(
                 value["permission"]
             )
         )

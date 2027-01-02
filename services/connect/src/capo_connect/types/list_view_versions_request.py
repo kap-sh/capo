@@ -23,6 +23,6 @@ class ListViewVersionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListViewVersionsRequest) -> dict:
+def _serialize_json(value: ListViewVersionsRequest) -> dict:
     out: dict = {}
     return out

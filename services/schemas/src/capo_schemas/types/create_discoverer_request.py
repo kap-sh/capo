@@ -27,7 +27,7 @@ class CreateDiscovererRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDiscovererRequest) -> dict:
+def _serialize_json(value: CreateDiscovererRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -38,5 +38,5 @@ def serialize_json(value: CreateDiscovererRequest) -> dict:
     if "tags" in value:
         import capo_schemas.types.tags
 
-        out["tags"] = capo_schemas.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_schemas.types.tags._serialize_json(value["tags"])
     return out

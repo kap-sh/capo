@@ -30,8 +30,8 @@ class PutBucketAbacRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: PutBucketAbacRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: PutBucketAbacRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.abac_status
 
-    capo_s3.types.abac_status.serialize_xml(value["abac_status"], el, "AbacStatus")
+    capo_s3.types.abac_status._serialize_xml(value["abac_status"], el, "AbacStatus")

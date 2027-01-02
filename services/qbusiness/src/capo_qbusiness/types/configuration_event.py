@@ -25,37 +25,37 @@ class ConfigurationEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationEvent) -> dict:
+def _serialize_json(value: ConfigurationEvent) -> dict:
     out: dict = {}
     if "chat_mode" in value:
         import capo_qbusiness.types.chat_mode
 
-        out["chatMode"] = capo_qbusiness.types.chat_mode.serialize_json(
+        out["chatMode"] = capo_qbusiness.types.chat_mode._serialize_json(
             value["chat_mode"]
         )
     if "chat_mode_configuration" in value:
         import capo_qbusiness.types.chat_mode_configuration
 
         out["chatModeConfiguration"] = (
-            capo_qbusiness.types.chat_mode_configuration.serialize_json(
+            capo_qbusiness.types.chat_mode_configuration._serialize_json(
                 value["chat_mode_configuration"]
             )
         )
     if "attribute_filter" in value:
         import capo_qbusiness.types.attribute_filter
 
-        out["attributeFilter"] = capo_qbusiness.types.attribute_filter.serialize_json(
+        out["attributeFilter"] = capo_qbusiness.types.attribute_filter._serialize_json(
             value["attribute_filter"]
         )
     return out
 
 
-def serialize_event_json(value: ConfigurationEvent) -> bytes:
+def _serialize_event_json(value: ConfigurationEvent) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
         ":event-type": "configurationEvent",
         ":content-type": "application/json",
     }
     payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
+    payload = json.dumps(_serialize_json(value)).encode("utf-8")
     return Message(headers=headers, payload=payload).encode()

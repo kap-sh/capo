@@ -11,5 +11,5 @@ TemplateStatusFilters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateStatusFilters) -> list:
+def _serialize_json(value: TemplateStatusFilters) -> list:
     return list(value)

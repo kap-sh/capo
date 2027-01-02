@@ -29,7 +29,7 @@ class DecreaseNodeGroupsInGlobalReplicationGroupMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DecreaseNodeGroupsInGlobalReplicationGroupMessage,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -47,7 +47,7 @@ def serialize_query(
     if "global_node_groups_to_remove" in value:
         import capo_elasticache.types.global_node_group_id_list
 
-        capo_elasticache.types.global_node_group_id_list.serialize_query(
+        capo_elasticache.types.global_node_group_id_list._serialize_query(
             value["global_node_groups_to_remove"],
             pairs,
             f"{key_prefix}GlobalNodeGroupsToRemove",
@@ -55,7 +55,7 @@ def serialize_query(
     if "global_node_groups_to_retain" in value:
         import capo_elasticache.types.global_node_group_id_list
 
-        capo_elasticache.types.global_node_group_id_list.serialize_query(
+        capo_elasticache.types.global_node_group_id_list._serialize_query(
             value["global_node_groups_to_retain"],
             pairs,
             f"{key_prefix}GlobalNodeGroupsToRetain",

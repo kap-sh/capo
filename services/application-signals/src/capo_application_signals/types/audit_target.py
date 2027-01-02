@@ -16,12 +16,12 @@ class AuditTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditTarget) -> dict:
+def _serialize_json(value: AuditTarget) -> dict:
     out: dict = {}
     out["Type"] = value["type"]
     import capo_application_signals.types.audit_target_entity
 
-    out["Data"] = capo_application_signals.types.audit_target_entity.serialize_json(
+    out["Data"] = capo_application_signals.types.audit_target_entity._serialize_json(
         value["data"]
     )
     return out

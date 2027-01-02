@@ -17,18 +17,18 @@ class FieldSort(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldSort) -> dict:
+def _serialize_json(value: FieldSort) -> dict:
     out: dict = {}
     out["FieldId"] = value["field_id"]
     import capo_quicksight.types.sort_direction
 
-    out["Direction"] = capo_quicksight.types.sort_direction.serialize_json(
+    out["Direction"] = capo_quicksight.types.sort_direction._serialize_json(
         value["direction"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> FieldSort:
+def _deserialize_json(data: dict) -> FieldSort:
     out: FieldSort = {}  # type: ignore[typeddict-item]
     if data.get("FieldId") is not None:
         out["field_id"] = data["FieldId"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> FieldSort:
     if data.get("Direction") is not None:
         import capo_quicksight.types.sort_direction
 
-        out["direction"] = capo_quicksight.types.sort_direction.deserialize_json(
+        out["direction"] = capo_quicksight.types.sort_direction._deserialize_json(
             data["Direction"]
         )
     else:

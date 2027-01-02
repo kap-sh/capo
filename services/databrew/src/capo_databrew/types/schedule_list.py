@@ -9,12 +9,12 @@ ScheduleList: TypeAlias = list["capo_databrew.types.schedule.Schedule"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ScheduleList:
+def _deserialize_json(data: list) -> ScheduleList:
     import capo_databrew.types.schedule
 
     out: ScheduleList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_databrew.types.schedule.deserialize_json(item))
+        out.append(capo_databrew.types.schedule._deserialize_json(item))
     return out

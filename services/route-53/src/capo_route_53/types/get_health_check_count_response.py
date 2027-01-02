@@ -16,7 +16,7 @@ class GetHealthCheckCountResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetHealthCheckCountResponse:
+def _deserialize_xml(el: Element) -> GetHealthCheckCountResponse:
     out: GetHealthCheckCountResponse = {}  # type: ignore[typeddict-item]
     child_health_check_count = el.find("HealthCheckCount")
     if child_health_check_count is not None:

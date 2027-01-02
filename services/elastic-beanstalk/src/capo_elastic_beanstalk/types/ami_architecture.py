@@ -11,9 +11,9 @@ AmiArchitecture: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> AmiArchitecture:
+def _from_query_text(text: str) -> AmiArchitecture:
     return cast(AmiArchitecture, text)
 
 
-def deserialize_query(el: Element) -> AmiArchitecture:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> AmiArchitecture:
+    return _from_query_text(el.text or "")

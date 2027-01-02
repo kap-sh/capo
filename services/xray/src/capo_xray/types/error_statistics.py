@@ -18,7 +18,7 @@ class ErrorStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ErrorStatistics:
+def _deserialize_json(data: dict) -> ErrorStatistics:
     out: ErrorStatistics = {}  # type: ignore[typeddict-item]
     if data.get("ThrottleCount") is not None:
         out["throttle_count"] = data["ThrottleCount"]

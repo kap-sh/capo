@@ -11,12 +11,12 @@ __listOfTransportStream: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfTransportStream:
+def _deserialize_json(data: list) -> __listOfTransportStream:
     import capo_mediaconnect.types.transport_stream
 
     out: __listOfTransportStream = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediaconnect.types.transport_stream.deserialize_json(item))
+        out.append(capo_mediaconnect.types.transport_stream._deserialize_json(item))
     return out

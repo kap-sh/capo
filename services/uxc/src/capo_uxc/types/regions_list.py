@@ -9,9 +9,9 @@ RegionsList: TypeAlias = list["capo_uxc.types.region.Region"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegionsList) -> list:
+def _serialize_json(value: RegionsList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> RegionsList:
+def _deserialize_json(data: list) -> RegionsList:
     return [item for item in data if item is not None]

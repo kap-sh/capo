@@ -19,12 +19,12 @@ class FrozenFramesConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FrozenFramesConfiguration) -> dict:
+def _serialize_json(value: FrozenFramesConfiguration) -> dict:
     out: dict = {}
     import capo_mediaconnect.types.content_quality_analysis_state
 
     out["state"] = (
-        capo_mediaconnect.types.content_quality_analysis_state.serialize_json(
+        capo_mediaconnect.types.content_quality_analysis_state._serialize_json(
             value["state"]
         )
     )
@@ -32,13 +32,13 @@ def serialize_json(value: FrozenFramesConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FrozenFramesConfiguration:
+def _deserialize_json(data: dict) -> FrozenFramesConfiguration:
     out: FrozenFramesConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:
         import capo_mediaconnect.types.content_quality_analysis_state
 
         out["state"] = (
-            capo_mediaconnect.types.content_quality_analysis_state.deserialize_json(
+            capo_mediaconnect.types.content_quality_analysis_state._deserialize_json(
                 data["state"]
             )
         )

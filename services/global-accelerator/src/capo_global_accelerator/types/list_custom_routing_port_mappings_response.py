@@ -21,13 +21,13 @@ class ListCustomRoutingPortMappingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListCustomRoutingPortMappingsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListCustomRoutingPortMappingsResponse:
     out: ListCustomRoutingPortMappingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("PortMappings") is not None:
         import capo_global_accelerator.types.port_mappings
 
         out["port_mappings"] = (
-            capo_global_accelerator.types.port_mappings.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.port_mappings._deserialize_aws_json_1_1(
                 data["PortMappings"]
             )
         )

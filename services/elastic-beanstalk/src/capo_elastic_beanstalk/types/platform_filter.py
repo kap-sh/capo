@@ -26,7 +26,7 @@ class PlatformFilter(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PlatformFilter, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -37,6 +37,6 @@ def serialize_query(
     if "values" in value:
         import capo_elastic_beanstalk.types.platform_filter_value_list
 
-        capo_elastic_beanstalk.types.platform_filter_value_list.serialize_query(
+        capo_elastic_beanstalk.types.platform_filter_value_list._serialize_query(
             value["values"], pairs, f"{key_prefix}Values"
         )

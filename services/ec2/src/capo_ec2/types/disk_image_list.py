@@ -9,7 +9,7 @@ DiskImageList: TypeAlias = list["capo_ec2.types.disk_image.DiskImage"]
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: DiskImageList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -17,10 +17,10 @@ def serialize_ec2_query(
     for n, item in enumerate(value, 1):
         import capo_ec2.types.disk_image
 
-        capo_ec2.types.disk_image.serialize_ec2_query(item, pairs, f"{prefix}.{n}")
+        capo_ec2.types.disk_image._serialize_ec2_query(item, pairs, f"{prefix}.{n}")
 
 
-def redact_sensitive(value: DiskImageList) -> list[Any]:
+def _redact_sensitive(value: DiskImageList) -> list[Any]:
     import capo_ec2.types.disk_image
 
-    return [capo_ec2.types.disk_image.redact_sensitive(item) for item in value]
+    return [capo_ec2.types.disk_image._redact_sensitive(item) for item in value]

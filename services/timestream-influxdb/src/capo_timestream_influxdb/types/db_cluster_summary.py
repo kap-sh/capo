@@ -56,7 +56,7 @@ class DbClusterSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DbClusterSummary:
+def _deserialize_aws_json_1_0(data: dict) -> DbClusterSummary:
     out: DbClusterSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_0(data: dict) -> DbClusterSummary:
         import capo_timestream_influxdb.types.cluster_status
 
         out["status"] = (
-            capo_timestream_influxdb.types.cluster_status.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.cluster_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_0(data: dict) -> DbClusterSummary:
         import capo_timestream_influxdb.types.cluster_deployment_type
 
         out["deployment_type"] = (
-            capo_timestream_influxdb.types.cluster_deployment_type.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.cluster_deployment_type._deserialize_aws_json_1_0(
                 data["deploymentType"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_0(data: dict) -> DbClusterSummary:
         import capo_timestream_influxdb.types.db_instance_type
 
         out["db_instance_type"] = (
-            capo_timestream_influxdb.types.db_instance_type.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.db_instance_type._deserialize_aws_json_1_0(
                 data["dbInstanceType"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_0(data: dict) -> DbClusterSummary:
         import capo_timestream_influxdb.types.network_type
 
         out["network_type"] = (
-            capo_timestream_influxdb.types.network_type.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.network_type._deserialize_aws_json_1_0(
                 data["networkType"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_aws_json_1_0(data: dict) -> DbClusterSummary:
         import capo_timestream_influxdb.types.db_storage_type
 
         out["db_storage_type"] = (
-            capo_timestream_influxdb.types.db_storage_type.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.db_storage_type._deserialize_aws_json_1_0(
                 data["dbStorageType"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_aws_json_1_0(data: dict) -> DbClusterSummary:
         import capo_timestream_influxdb.types.engine_type
 
         out["engine_type"] = (
-            capo_timestream_influxdb.types.engine_type.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.engine_type._deserialize_aws_json_1_0(
                 data["engineType"]
             )
         )

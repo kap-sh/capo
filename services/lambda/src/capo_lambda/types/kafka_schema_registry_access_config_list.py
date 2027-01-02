@@ -11,18 +11,18 @@ KafkaSchemaRegistryAccessConfigList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KafkaSchemaRegistryAccessConfigList) -> list:
+def _serialize_json(value: KafkaSchemaRegistryAccessConfigList) -> list:
     import capo_lambda.types.kafka_schema_registry_access_config
 
     out: list = []
     for item in value:
         out.append(
-            capo_lambda.types.kafka_schema_registry_access_config.serialize_json(item)
+            capo_lambda.types.kafka_schema_registry_access_config._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> KafkaSchemaRegistryAccessConfigList:
+def _deserialize_json(data: list) -> KafkaSchemaRegistryAccessConfigList:
     import capo_lambda.types.kafka_schema_registry_access_config
 
     out: KafkaSchemaRegistryAccessConfigList = []
@@ -30,6 +30,8 @@ def deserialize_json(data: list) -> KafkaSchemaRegistryAccessConfigList:
         if item is None:
             continue
         out.append(
-            capo_lambda.types.kafka_schema_registry_access_config.deserialize_json(item)
+            capo_lambda.types.kafka_schema_registry_access_config._deserialize_json(
+                item
+            )
         )
     return out

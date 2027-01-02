@@ -10,9 +10,9 @@ ListingFailureMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListingFailureMode) -> str:
+def _serialize_json(value: ListingFailureMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ListingFailureMode:
+def _deserialize_json(data: str) -> ListingFailureMode:
     return cast(ListingFailureMode, data)

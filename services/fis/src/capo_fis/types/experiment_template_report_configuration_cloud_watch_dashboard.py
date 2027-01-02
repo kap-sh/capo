@@ -16,7 +16,7 @@ class ExperimentTemplateReportConfigurationCloudWatchDashboard(TypedDict, closed
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> ExperimentTemplateReportConfigurationCloudWatchDashboard:
     out: ExperimentTemplateReportConfigurationCloudWatchDashboard = {}  # type: ignore[typeddict-item]

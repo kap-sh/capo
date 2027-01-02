@@ -54,7 +54,7 @@ class PutEnvironmentBlueprintConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutEnvironmentBlueprintConfigurationInput) -> dict:
+def _serialize_json(value: PutEnvironmentBlueprintConfigurationInput) -> dict:
     out: dict = {}
     if "provisioning_role_arn" in value:
         out["provisioningRoleArn"] = value["provisioning_role_arn"]
@@ -66,14 +66,14 @@ def serialize_json(value: PutEnvironmentBlueprintConfigurationInput) -> dict:
         ]
     import capo_datazone.types.enabled_region_list
 
-    out["enabledRegions"] = capo_datazone.types.enabled_region_list.serialize_json(
+    out["enabledRegions"] = capo_datazone.types.enabled_region_list._serialize_json(
         value["enabled_regions"]
     )
     if "regional_parameters" in value:
         import capo_datazone.types.regional_parameter_map
 
         out["regionalParameters"] = (
-            capo_datazone.types.regional_parameter_map.serialize_json(
+            capo_datazone.types.regional_parameter_map._serialize_json(
                 value["regional_parameters"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_json(value: PutEnvironmentBlueprintConfigurationInput) -> dict:
         import capo_datazone.types.put_resource_configurations
 
         out["resourceConfigurations"] = (
-            capo_datazone.types.put_resource_configurations.serialize_json(
+            capo_datazone.types.put_resource_configurations._serialize_json(
                 value["resource_configurations"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_json(value: PutEnvironmentBlueprintConfigurationInput) -> dict:
         import capo_datazone.types.global_parameter_map
 
         out["globalParameters"] = (
-            capo_datazone.types.global_parameter_map.serialize_json(
+            capo_datazone.types.global_parameter_map._serialize_json(
                 value["global_parameters"]
             )
         )
@@ -101,7 +101,7 @@ def serialize_json(value: PutEnvironmentBlueprintConfigurationInput) -> dict:
         import capo_datazone.types.provisioning_configuration_list
 
         out["provisioningConfigurations"] = (
-            capo_datazone.types.provisioning_configuration_list.serialize_json(
+            capo_datazone.types.provisioning_configuration_list._serialize_json(
                 value["provisioning_configurations"]
             )
         )

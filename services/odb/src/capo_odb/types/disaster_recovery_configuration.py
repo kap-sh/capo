@@ -24,13 +24,13 @@ class DisasterRecoveryConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DisasterRecoveryConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> DisasterRecoveryConfiguration:
     out: DisasterRecoveryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("disasterRecoveryType") is not None:
         import capo_odb.types.disaster_recovery_type
 
         out["disaster_recovery_type"] = (
-            capo_odb.types.disaster_recovery_type.deserialize_aws_json_1_0(
+            capo_odb.types.disaster_recovery_type._deserialize_aws_json_1_0(
                 data["disasterRecoveryType"]
             )
         )

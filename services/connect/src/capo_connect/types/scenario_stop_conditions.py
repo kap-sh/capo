@@ -14,14 +14,14 @@ class ScenarioStopConditions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScenarioStopConditions) -> dict:
+def _serialize_json(value: ScenarioStopConditions) -> dict:
     out: dict = {}
     if "max_turns" in value:
         out["MaxTurns"] = value["max_turns"]
     return out
 
 
-def deserialize_json(data: dict) -> ScenarioStopConditions:
+def _deserialize_json(data: dict) -> ScenarioStopConditions:
     out: ScenarioStopConditions = {}  # type: ignore[typeddict-item]
     if data.get("MaxTurns") is not None:
         out["max_turns"] = data["MaxTurns"]

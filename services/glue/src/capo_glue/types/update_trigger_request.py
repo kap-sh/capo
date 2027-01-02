@@ -17,12 +17,12 @@ class UpdateTriggerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateTriggerRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateTriggerRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_glue.types.trigger_update
 
-    out["TriggerUpdate"] = capo_glue.types.trigger_update.serialize_aws_json_1_1(
+    out["TriggerUpdate"] = capo_glue.types.trigger_update._serialize_aws_json_1_1(
         value["trigger_update"]
     )
     return out

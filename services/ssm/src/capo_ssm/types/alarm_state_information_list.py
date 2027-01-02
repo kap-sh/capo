@@ -11,7 +11,7 @@ AlarmStateInformationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AlarmStateInformationList:
+def _deserialize_aws_json_1_1(data: list) -> AlarmStateInformationList:
     import capo_ssm.types.alarm_state_information
 
     out: AlarmStateInformationList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> AlarmStateInformationList:
         if item is None:
             continue
         out.append(
-            capo_ssm.types.alarm_state_information.deserialize_aws_json_1_1(item)
+            capo_ssm.types.alarm_state_information._deserialize_aws_json_1_1(item)
         )
     return out

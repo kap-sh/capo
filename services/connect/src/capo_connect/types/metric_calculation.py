@@ -19,12 +19,12 @@ class MetricCalculation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricCalculation) -> dict:
+def _serialize_json(value: MetricCalculation) -> dict:
     out: dict = {}
     import capo_connect.types.calculation_component_list
 
     out["CalculationComponents"] = (
-        capo_connect.types.calculation_component_list.serialize_json(
+        capo_connect.types.calculation_component_list._serialize_json(
             value["calculation_components"]
         )
     )
@@ -32,13 +32,13 @@ def serialize_json(value: MetricCalculation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MetricCalculation:
+def _deserialize_json(data: dict) -> MetricCalculation:
     out: MetricCalculation = {}  # type: ignore[typeddict-item]
     if data.get("CalculationComponents") is not None:
         import capo_connect.types.calculation_component_list
 
         out["calculation_components"] = (
-            capo_connect.types.calculation_component_list.deserialize_json(
+            capo_connect.types.calculation_component_list._deserialize_json(
                 data["CalculationComponents"]
             )
         )

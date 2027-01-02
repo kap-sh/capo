@@ -14,13 +14,13 @@ class HostCpuOptionsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: HostCpuOptionsRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "amd_sev_snp" in value:
         import capo_ec2.types.amd_sev_snp
 
-        capo_ec2.types.amd_sev_snp.serialize_ec2_query(
+        capo_ec2.types.amd_sev_snp._serialize_ec2_query(
             value["amd_sev_snp"], pairs, f"{key_prefix}AmdSevSnp"
         )

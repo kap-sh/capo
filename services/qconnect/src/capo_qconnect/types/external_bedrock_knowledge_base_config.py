@@ -19,14 +19,14 @@ class ExternalBedrockKnowledgeBaseConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExternalBedrockKnowledgeBaseConfig) -> dict:
+def _serialize_json(value: ExternalBedrockKnowledgeBaseConfig) -> dict:
     out: dict = {}
     out["bedrockKnowledgeBaseArn"] = value["bedrock_knowledge_base_arn"]
     out["accessRoleArn"] = value["access_role_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> ExternalBedrockKnowledgeBaseConfig:
+def _deserialize_json(data: dict) -> ExternalBedrockKnowledgeBaseConfig:
     out: ExternalBedrockKnowledgeBaseConfig = {}  # type: ignore[typeddict-item]
     if data.get("bedrockKnowledgeBaseArn") is not None:
         out["bedrock_knowledge_base_arn"] = data["bedrockKnowledgeBaseArn"]

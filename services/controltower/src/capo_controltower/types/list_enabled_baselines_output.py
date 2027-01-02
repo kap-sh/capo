@@ -19,13 +19,13 @@ class ListEnabledBaselinesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEnabledBaselinesOutput:
+def _deserialize_json(data: dict) -> ListEnabledBaselinesOutput:
     out: ListEnabledBaselinesOutput = {}  # type: ignore[typeddict-item]
     if data.get("enabledBaselines") is not None:
         import capo_controltower.types.enabled_baselines
 
         out["enabled_baselines"] = (
-            capo_controltower.types.enabled_baselines.deserialize_json(
+            capo_controltower.types.enabled_baselines._deserialize_json(
                 data["enabledBaselines"]
             )
         )

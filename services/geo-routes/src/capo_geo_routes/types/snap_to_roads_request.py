@@ -37,13 +37,13 @@ class SnapToRoadsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnapToRoadsRequest) -> dict:
+def _serialize_json(value: SnapToRoadsRequest) -> dict:
     out: dict = {}
     if "snapped_geometry_format" in value:
         import capo_geo_routes.types.geometry_format
 
         out["SnappedGeometryFormat"] = (
-            capo_geo_routes.types.geometry_format.serialize_json(
+            capo_geo_routes.types.geometry_format._serialize_json(
                 value["snapped_geometry_format"]
             )
         )
@@ -52,28 +52,28 @@ def serialize_json(value: SnapToRoadsRequest) -> dict:
     import capo_geo_routes.types.road_snap_trace_point_list
 
     out["TracePoints"] = (
-        capo_geo_routes.types.road_snap_trace_point_list.serialize_json(
+        capo_geo_routes.types.road_snap_trace_point_list._serialize_json(
             value["trace_points"]
         )
     )
     if "travel_mode" in value:
         import capo_geo_routes.types.road_snap_travel_mode
 
-        out["TravelMode"] = capo_geo_routes.types.road_snap_travel_mode.serialize_json(
+        out["TravelMode"] = capo_geo_routes.types.road_snap_travel_mode._serialize_json(
             value["travel_mode"]
         )
     if "travel_mode_options" in value:
         import capo_geo_routes.types.road_snap_travel_mode_options
 
         out["TravelModeOptions"] = (
-            capo_geo_routes.types.road_snap_travel_mode_options.serialize_json(
+            capo_geo_routes.types.road_snap_travel_mode_options._serialize_json(
                 value["travel_mode_options"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SnapToRoadsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SnapToRoadsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key" in value:
         out["key"] = "*** Sensitive Data Redacted ***"
@@ -83,7 +83,7 @@ def redact_sensitive(value: SnapToRoadsRequest) -> dict[str, Any]:
         import capo_geo_routes.types.road_snap_trace_point_list
 
         out["trace_points"] = (
-            capo_geo_routes.types.road_snap_trace_point_list.redact_sensitive(
+            capo_geo_routes.types.road_snap_trace_point_list._redact_sensitive(
                 value["trace_points"]
             )
         )
@@ -91,7 +91,7 @@ def redact_sensitive(value: SnapToRoadsRequest) -> dict[str, Any]:
         import capo_geo_routes.types.road_snap_travel_mode_options
 
         out["travel_mode_options"] = (
-            capo_geo_routes.types.road_snap_travel_mode_options.redact_sensitive(
+            capo_geo_routes.types.road_snap_travel_mode_options._redact_sensitive(
                 value["travel_mode_options"]
             )
         )

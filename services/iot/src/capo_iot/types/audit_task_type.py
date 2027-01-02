@@ -9,9 +9,9 @@ AuditTaskType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditTaskType) -> str:
+def _serialize_json(value: AuditTaskType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AuditTaskType:
+def _deserialize_json(data: str) -> AuditTaskType:
     return cast(AuditTaskType, data)

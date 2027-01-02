@@ -30,7 +30,7 @@ class AutomatedReasoningPolicyBuildWorkflowSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildWorkflowSummary:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildWorkflowSummary:
     out: AutomatedReasoningPolicyBuildWorkflowSummary = {}  # type: ignore[typeddict-item]
     if data.get("policyArn") is not None:
         out["policy_arn"] = data["policyArn"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildWorkflowSummary
         import capo_bedrock.types.automated_reasoning_policy_build_workflow_status
 
         out["status"] = (
-            capo_bedrock.types.automated_reasoning_policy_build_workflow_status.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_build_workflow_status._deserialize_json(
                 data["status"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildWorkflowSummary
         import capo_bedrock.types.automated_reasoning_policy_build_workflow_type
 
         out["build_workflow_type"] = (
-            capo_bedrock.types.automated_reasoning_policy_build_workflow_type.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_build_workflow_type._deserialize_json(
                 data["buildWorkflowType"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildWorkflowSummary
     if data.get("createdAt") is not None:
         import capo_bedrock.types.timestamp
 
-        out["created_at"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["created_at"] = capo_bedrock.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildWorkflowSummary
     if data.get("updatedAt") is not None:
         import capo_bedrock.types.timestamp
 
-        out["updated_at"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:

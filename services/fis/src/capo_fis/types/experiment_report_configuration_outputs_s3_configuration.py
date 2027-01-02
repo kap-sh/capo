@@ -19,7 +19,9 @@ class ExperimentReportConfigurationOutputsS3Configuration(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExperimentReportConfigurationOutputsS3Configuration:
+def _deserialize_json(
+    data: dict,
+) -> ExperimentReportConfigurationOutputsS3Configuration:
     out: ExperimentReportConfigurationOutputsS3Configuration = {}  # type: ignore[typeddict-item]
     if data.get("bucketName") is not None:
         out["bucket_name"] = data["bucketName"]

@@ -14,13 +14,13 @@ class DeleteUsageLimitResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteUsageLimitResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteUsageLimitResponse:
     out: DeleteUsageLimitResponse = {}  # type: ignore[typeddict-item]
     if data.get("usageLimit") is not None:
         import capo_redshift_serverless.types.usage_limit
 
         out["usage_limit"] = (
-            capo_redshift_serverless.types.usage_limit.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.usage_limit._deserialize_aws_json_1_1(
                 data["usageLimit"]
             )
         )

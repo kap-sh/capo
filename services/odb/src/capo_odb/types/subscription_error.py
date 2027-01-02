@@ -9,7 +9,7 @@ class SubscriptionError(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SubscriptionError:
+def _deserialize_aws_json_1_0(data: dict) -> SubscriptionError:
     out: SubscriptionError = {}  # type: ignore[typeddict-item]
     if data.get("errorMessage") is not None:
         out["error_message"] = data["errorMessage"]

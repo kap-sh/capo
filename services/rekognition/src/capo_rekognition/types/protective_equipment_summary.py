@@ -24,13 +24,13 @@ class ProtectiveEquipmentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProtectiveEquipmentSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ProtectiveEquipmentSummary:
     out: ProtectiveEquipmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("PersonsWithRequiredEquipment") is not None:
         import capo_rekognition.types.protective_equipment_person_ids
 
         out["persons_with_required_equipment"] = (
-            capo_rekognition.types.protective_equipment_person_ids.deserialize_aws_json_1_1(
+            capo_rekognition.types.protective_equipment_person_ids._deserialize_aws_json_1_1(
                 data["PersonsWithRequiredEquipment"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProtectiveEquipmentSummary:
         import capo_rekognition.types.protective_equipment_person_ids
 
         out["persons_without_required_equipment"] = (
-            capo_rekognition.types.protective_equipment_person_ids.deserialize_aws_json_1_1(
+            capo_rekognition.types.protective_equipment_person_ids._deserialize_aws_json_1_1(
                 data["PersonsWithoutRequiredEquipment"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProtectiveEquipmentSummary:
         import capo_rekognition.types.protective_equipment_person_ids
 
         out["persons_indeterminate"] = (
-            capo_rekognition.types.protective_equipment_person_ids.deserialize_aws_json_1_1(
+            capo_rekognition.types.protective_equipment_person_ids._deserialize_aws_json_1_1(
                 data["PersonsIndeterminate"]
             )
         )

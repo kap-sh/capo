@@ -68,12 +68,12 @@ class Schema(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Schema:
+def _deserialize_json(data: dict) -> Schema:
     out: Schema = {}  # type: ignore[typeddict-item]
     if data.get("columns") is not None:
         import capo_cleanrooms.types.column_list
 
-        out["columns"] = capo_cleanrooms.types.column_list.deserialize_json(
+        out["columns"] = capo_cleanrooms.types.column_list._deserialize_json(
             data["columns"]
         )
     else:
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> Schema:
     if data.get("partitionKeys") is not None:
         import capo_cleanrooms.types.column_list
 
-        out["partition_keys"] = capo_cleanrooms.types.column_list.deserialize_json(
+        out["partition_keys"] = capo_cleanrooms.types.column_list._deserialize_json(
             data["partitionKeys"]
         )
     else:
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> Schema:
         import capo_cleanrooms.types.analysis_rule_type_list
 
         out["analysis_rule_types"] = (
-            capo_cleanrooms.types.analysis_rule_type_list.deserialize_json(
+            capo_cleanrooms.types.analysis_rule_type_list._deserialize_json(
                 data["analysisRuleTypes"]
             )
         )
@@ -99,14 +99,16 @@ def deserialize_json(data: dict) -> Schema:
     if data.get("analysisMethod") is not None:
         import capo_cleanrooms.types.analysis_method
 
-        out["analysis_method"] = capo_cleanrooms.types.analysis_method.deserialize_json(
-            data["analysisMethod"]
+        out["analysis_method"] = (
+            capo_cleanrooms.types.analysis_method._deserialize_json(
+                data["analysisMethod"]
+            )
         )
     if data.get("selectedAnalysisMethods") is not None:
         import capo_cleanrooms.types.selected_analysis_methods
 
         out["selected_analysis_methods"] = (
-            capo_cleanrooms.types.selected_analysis_methods.deserialize_json(
+            capo_cleanrooms.types.selected_analysis_methods._deserialize_json(
                 data["selectedAnalysisMethods"]
             )
         )
@@ -133,7 +135,7 @@ def deserialize_json(data: dict) -> Schema:
     if data.get("createTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["create_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["create_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["createTime"]
         )
     else:
@@ -145,7 +147,7 @@ def deserialize_json(data: dict) -> Schema:
     if data.get("updateTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["update_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["update_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["updateTime"]
         )
     else:
@@ -157,7 +159,7 @@ def deserialize_json(data: dict) -> Schema:
     if data.get("type") is not None:
         import capo_cleanrooms.types.schema_type
 
-        out["type"] = capo_cleanrooms.types.schema_type.deserialize_json(data["type"])
+        out["type"] = capo_cleanrooms.types.schema_type._deserialize_json(data["type"])
     else:
         import typing
 
@@ -166,7 +168,7 @@ def deserialize_json(data: dict) -> Schema:
         import capo_cleanrooms.types.schema_status_detail_list
 
         out["schema_status_details"] = (
-            capo_cleanrooms.types.schema_status_detail_list.deserialize_json(
+            capo_cleanrooms.types.schema_status_detail_list._deserialize_json(
                 data["schemaStatusDetails"]
             )
         )
@@ -178,7 +180,7 @@ def deserialize_json(data: dict) -> Schema:
         import capo_cleanrooms.types.schema_type_properties
 
         out["schema_type_properties"] = (
-            capo_cleanrooms.types.schema_type_properties.deserialize_json(
+            capo_cleanrooms.types.schema_type_properties._deserialize_json(
                 data["schemaTypeProperties"]
             )
         )

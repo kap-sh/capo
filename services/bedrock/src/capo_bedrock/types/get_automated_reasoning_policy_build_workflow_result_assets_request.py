@@ -29,7 +29,7 @@ class GetAutomatedReasoningPolicyBuildWorkflowResultAssetsRequest(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: GetAutomatedReasoningPolicyBuildWorkflowResultAssetsRequest,
 ) -> dict:
     out: dict = {}

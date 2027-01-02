@@ -50,19 +50,19 @@ class UpdateDomainConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDomainConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateDomainConfigurationRequest) -> dict:
     out: dict = {}
     if "authorizer_config" in value:
         import capo_iot.types.authorizer_config
 
-        out["authorizerConfig"] = capo_iot.types.authorizer_config.serialize_json(
+        out["authorizerConfig"] = capo_iot.types.authorizer_config._serialize_json(
             value["authorizer_config"]
         )
     if "domain_configuration_status" in value:
         import capo_iot.types.domain_configuration_status
 
         out["domainConfigurationStatus"] = (
-            capo_iot.types.domain_configuration_status.serialize_json(
+            capo_iot.types.domain_configuration_status._serialize_json(
                 value["domain_configuration_status"]
             )
         )
@@ -71,32 +71,36 @@ def serialize_json(value: UpdateDomainConfigurationRequest) -> dict:
     if "tls_config" in value:
         import capo_iot.types.tls_config
 
-        out["tlsConfig"] = capo_iot.types.tls_config.serialize_json(value["tls_config"])
+        out["tlsConfig"] = capo_iot.types.tls_config._serialize_json(
+            value["tls_config"]
+        )
     if "server_certificate_config" in value:
         import capo_iot.types.server_certificate_config
 
         out["serverCertificateConfig"] = (
-            capo_iot.types.server_certificate_config.serialize_json(
+            capo_iot.types.server_certificate_config._serialize_json(
                 value["server_certificate_config"]
             )
         )
     if "authentication_type" in value:
         import capo_iot.types.authentication_type
 
-        out["authenticationType"] = capo_iot.types.authentication_type.serialize_json(
+        out["authenticationType"] = capo_iot.types.authentication_type._serialize_json(
             value["authentication_type"]
         )
     if "application_protocol" in value:
         import capo_iot.types.application_protocol
 
-        out["applicationProtocol"] = capo_iot.types.application_protocol.serialize_json(
-            value["application_protocol"]
+        out["applicationProtocol"] = (
+            capo_iot.types.application_protocol._serialize_json(
+                value["application_protocol"]
+            )
         )
     if "client_certificate_config" in value:
         import capo_iot.types.client_certificate_config
 
         out["clientCertificateConfig"] = (
-            capo_iot.types.client_certificate_config.serialize_json(
+            capo_iot.types.client_certificate_config._serialize_json(
                 value["client_certificate_config"]
             )
         )

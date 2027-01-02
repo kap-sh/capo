@@ -28,20 +28,20 @@ class RemoteIpDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RemoteIpDetails:
+def _deserialize_json(data: dict) -> RemoteIpDetails:
     out: RemoteIpDetails = {}  # type: ignore[typeddict-item]
     if data.get("city") is not None:
         import capo_guardduty.types.city
 
-        out["city"] = capo_guardduty.types.city.deserialize_json(data["city"])
+        out["city"] = capo_guardduty.types.city._deserialize_json(data["city"])
     if data.get("country") is not None:
         import capo_guardduty.types.country
 
-        out["country"] = capo_guardduty.types.country.deserialize_json(data["country"])
+        out["country"] = capo_guardduty.types.country._deserialize_json(data["country"])
     if data.get("geoLocation") is not None:
         import capo_guardduty.types.geo_location
 
-        out["geo_location"] = capo_guardduty.types.geo_location.deserialize_json(
+        out["geo_location"] = capo_guardduty.types.geo_location._deserialize_json(
             data["geoLocation"]
         )
     if data.get("ipAddressV4") is not None:
@@ -51,13 +51,13 @@ def deserialize_json(data: dict) -> RemoteIpDetails:
     if data.get("organization") is not None:
         import capo_guardduty.types.organization
 
-        out["organization"] = capo_guardduty.types.organization.deserialize_json(
+        out["organization"] = capo_guardduty.types.organization._deserialize_json(
             data["organization"]
         )
     return out
 
 
-def redact_sensitive(value: RemoteIpDetails) -> dict[str, Any]:
+def _redact_sensitive(value: RemoteIpDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ip_address_v4" in value:
         out["ip_address_v4"] = "*** Sensitive Data Redacted ***"

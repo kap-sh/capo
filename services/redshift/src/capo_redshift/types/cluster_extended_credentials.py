@@ -24,7 +24,7 @@ class ClusterExtendedCredentials(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ClusterExtendedCredentials:
+def _deserialize_query(el: Element) -> ClusterExtendedCredentials:
     out: ClusterExtendedCredentials = {}  # type: ignore[typeddict-item]
     child_db_user = el.find("DbUser")
     if child_db_user is not None:
@@ -36,20 +36,20 @@ def deserialize_query(el: Element) -> ClusterExtendedCredentials:
     if child_expiration is not None:
         import capo_redshift.types.t_stamp
 
-        out["expiration"] = capo_redshift.types.t_stamp.deserialize_query(
+        out["expiration"] = capo_redshift.types.t_stamp._deserialize_query(
             child_expiration
         )
     child_next_refresh_time = el.find("NextRefreshTime")
     if child_next_refresh_time is not None:
         import capo_redshift.types.t_stamp
 
-        out["next_refresh_time"] = capo_redshift.types.t_stamp.deserialize_query(
+        out["next_refresh_time"] = capo_redshift.types.t_stamp._deserialize_query(
             child_next_refresh_time
         )
     return out
 
 
-def redact_sensitive(value: ClusterExtendedCredentials) -> dict[str, Any]:
+def _redact_sensitive(value: ClusterExtendedCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "db_password" in value:
         out["db_password"] = "*** Sensitive Data Redacted ***"

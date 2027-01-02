@@ -19,7 +19,7 @@ class MountPoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MountPoint) -> dict:
+def _serialize_aws_json_1_1(value: MountPoint) -> dict:
     out: dict = {}
     if "source_volume" in value:
         out["sourceVolume"] = value["source_volume"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: MountPoint) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MountPoint:
+def _deserialize_aws_json_1_1(data: dict) -> MountPoint:
     out: MountPoint = {}  # type: ignore[typeddict-item]
     if data.get("sourceVolume") is not None:
         out["source_volume"] = data["sourceVolume"]

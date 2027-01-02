@@ -11,7 +11,7 @@ class AnalysisLogExportError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnalysisLogExportError:
+def _deserialize_json(data: dict) -> AnalysisLogExportError:
     out: AnalysisLogExportError = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         out["code"] = data["code"]

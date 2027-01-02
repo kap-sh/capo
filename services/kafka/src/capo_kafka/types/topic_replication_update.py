@@ -29,7 +29,7 @@ class TopicReplicationUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicReplicationUpdate) -> dict:
+def _serialize_json(value: TopicReplicationUpdate) -> dict:
     out: dict = {}
     if "copy_access_control_lists_for_topics" in value:
         out["copyAccessControlListsForTopics"] = value[
@@ -43,7 +43,7 @@ def serialize_json(value: TopicReplicationUpdate) -> dict:
         import capo_kafka.types.__list_of__string_max249
 
         out["topicsToExclude"] = (
-            capo_kafka.types.__list_of__string_max249.serialize_json(
+            capo_kafka.types.__list_of__string_max249._serialize_json(
                 value["topics_to_exclude"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: TopicReplicationUpdate) -> dict:
         import capo_kafka.types.__list_of__string_max249
 
         out["topicsToReplicate"] = (
-            capo_kafka.types.__list_of__string_max249.serialize_json(
+            capo_kafka.types.__list_of__string_max249._serialize_json(
                 value["topics_to_replicate"]
             )
         )

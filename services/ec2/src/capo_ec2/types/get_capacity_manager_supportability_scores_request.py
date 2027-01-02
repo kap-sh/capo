@@ -40,7 +40,7 @@ class GetCapacityManagerSupportabilityScoresRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: GetCapacityManagerSupportabilityScoresRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -49,7 +49,7 @@ def serialize_ec2_query(
     if "market_type" in value:
         import capo_ec2.types.supportability_market_type
 
-        capo_ec2.types.supportability_market_type.serialize_ec2_query(
+        capo_ec2.types.supportability_market_type._serialize_ec2_query(
             value["market_type"], pairs, f"{key_prefix}MarketType"
         )
     if "capacity_amount" in value:
@@ -57,13 +57,13 @@ def serialize_ec2_query(
     if "capacity_unit" in value:
         import capo_ec2.types.capacity_unit
 
-        capo_ec2.types.capacity_unit.serialize_ec2_query(
+        capo_ec2.types.capacity_unit._serialize_ec2_query(
             value["capacity_unit"], pairs, f"{key_prefix}CapacityUnit"
         )
     if "capacity_availability_zone_ids" in value:
         import capo_ec2.types.capacity_availability_zone_id_list
 
-        capo_ec2.types.capacity_availability_zone_id_list.serialize_ec2_query(
+        capo_ec2.types.capacity_availability_zone_id_list._serialize_ec2_query(
             value["capacity_availability_zone_ids"],
             pairs,
             f"{key_prefix}CapacityAvailabilityZoneId",
@@ -71,13 +71,13 @@ def serialize_ec2_query(
     if "instance_types" in value:
         import capo_ec2.types.supportability_instance_type_list
 
-        capo_ec2.types.supportability_instance_type_list.serialize_ec2_query(
+        capo_ec2.types.supportability_instance_type_list._serialize_ec2_query(
             value["instance_types"], pairs, f"{key_prefix}InstanceType"
         )
     if "instance_requirements_with_metadata" in value:
         import capo_ec2.types.instance_requirements_with_metadata_request
 
-        capo_ec2.types.instance_requirements_with_metadata_request.serialize_ec2_query(
+        capo_ec2.types.instance_requirements_with_metadata_request._serialize_ec2_query(
             value["instance_requirements_with_metadata"],
             pairs,
             f"{key_prefix}InstanceRequirementsWithMetadata",

@@ -26,30 +26,30 @@ class UpdateTrafficDistributionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTrafficDistributionRequest) -> dict:
+def _serialize_json(value: UpdateTrafficDistributionRequest) -> dict:
     out: dict = {}
     if "telephony_config" in value:
         import capo_connect.types.telephony_config
 
-        out["TelephonyConfig"] = capo_connect.types.telephony_config.serialize_json(
+        out["TelephonyConfig"] = capo_connect.types.telephony_config._serialize_json(
             value["telephony_config"]
         )
     if "sign_in_config" in value:
         import capo_connect.types.sign_in_config
 
-        out["SignInConfig"] = capo_connect.types.sign_in_config.serialize_json(
+        out["SignInConfig"] = capo_connect.types.sign_in_config._serialize_json(
             value["sign_in_config"]
         )
     if "agent_config" in value:
         import capo_connect.types.agent_config
 
-        out["AgentConfig"] = capo_connect.types.agent_config.serialize_json(
+        out["AgentConfig"] = capo_connect.types.agent_config._serialize_json(
             value["agent_config"]
         )
     if "channels_config" in value:
         import capo_connect.types.channels_config
 
-        out["ChannelsConfig"] = capo_connect.types.channels_config.serialize_json(
+        out["ChannelsConfig"] = capo_connect.types.channels_config._serialize_json(
             value["channels_config"]
         )
     return out

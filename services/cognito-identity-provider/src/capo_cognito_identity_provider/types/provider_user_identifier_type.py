@@ -25,7 +25,7 @@ class ProviderUserIdentifierType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProviderUserIdentifierType) -> dict:
+def _serialize_aws_json_1_1(value: ProviderUserIdentifierType) -> dict:
     out: dict = {}
     if "provider_name" in value:
         out["ProviderName"] = value["provider_name"]

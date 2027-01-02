@@ -11,7 +11,7 @@ SegmentDetections: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SegmentDetections:
+def _deserialize_aws_json_1_1(data: list) -> SegmentDetections:
     import capo_rekognition.types.segment_detection
 
     out: SegmentDetections = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> SegmentDetections:
         if item is None:
             continue
         out.append(
-            capo_rekognition.types.segment_detection.deserialize_aws_json_1_1(item)
+            capo_rekognition.types.segment_detection._deserialize_aws_json_1_1(item)
         )
     return out

@@ -9,5 +9,5 @@ EndpointType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndpointType) -> str:
+def _serialize_json(value: EndpointType) -> str:
     return value

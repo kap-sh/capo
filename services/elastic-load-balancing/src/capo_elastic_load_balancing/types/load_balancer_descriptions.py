@@ -13,26 +13,26 @@ LoadBalancerDescriptions: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LoadBalancerDescriptions:
+def _deserialize_query(el: Element) -> LoadBalancerDescriptions:
     import capo_elastic_load_balancing.types.load_balancer_description
 
     out: LoadBalancerDescriptions = []
     for child in el.findall("member"):
         out.append(
-            capo_elastic_load_balancing.types.load_balancer_description.deserialize_query(
+            capo_elastic_load_balancing.types.load_balancer_description._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> LoadBalancerDescriptions:
+def _deserialize_query_flat(parent: Element, tag: str) -> LoadBalancerDescriptions:
     import capo_elastic_load_balancing.types.load_balancer_description
 
     out: LoadBalancerDescriptions = []
     for child in parent.findall(tag):
         out.append(
-            capo_elastic_load_balancing.types.load_balancer_description.deserialize_query(
+            capo_elastic_load_balancing.types.load_balancer_description._deserialize_query(
                 child
             )
         )

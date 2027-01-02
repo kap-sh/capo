@@ -15,9 +15,9 @@ NotifyOnState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotifyOnState) -> str:
+def _serialize_json(value: NotifyOnState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NotifyOnState:
+def _deserialize_json(data: str) -> NotifyOnState:
     return cast(NotifyOnState, data)

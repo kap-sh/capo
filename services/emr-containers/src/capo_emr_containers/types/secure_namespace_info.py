@@ -19,7 +19,7 @@ class SecureNamespaceInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecureNamespaceInfo) -> dict:
+def _serialize_json(value: SecureNamespaceInfo) -> dict:
     out: dict = {}
     if "cluster_id" in value:
         out["clusterId"] = value["cluster_id"]
@@ -28,7 +28,7 @@ def serialize_json(value: SecureNamespaceInfo) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SecureNamespaceInfo:
+def _deserialize_json(data: dict) -> SecureNamespaceInfo:
     out: SecureNamespaceInfo = {}  # type: ignore[typeddict-item]
     if data.get("clusterId") is not None:
         out["cluster_id"] = data["clusterId"]

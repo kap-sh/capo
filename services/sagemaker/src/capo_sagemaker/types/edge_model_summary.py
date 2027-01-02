@@ -17,7 +17,7 @@ class EdgeModelSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EdgeModelSummary:
+def _deserialize_aws_json_1_1(data: dict) -> EdgeModelSummary:
     out: EdgeModelSummary = {}  # type: ignore[typeddict-item]
     if data.get("ModelName") is not None:
         out["model_name"] = data["ModelName"]

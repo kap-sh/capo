@@ -21,13 +21,13 @@ class ManagedServicesAttestationTypeFilters(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ManagedServicesAttestationTypeFilters) -> dict:
+def _serialize_aws_json_1_0(value: ManagedServicesAttestationTypeFilters) -> dict:
     out: dict = {}
     if "relationship_identifiers" in value:
         import capo_partnercentral_channel.types.relationship_identifier_filter_list
 
         out["relationshipIdentifiers"] = (
-            capo_partnercentral_channel.types.relationship_identifier_filter_list.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.relationship_identifier_filter_list._serialize_aws_json_1_0(
                 value["relationship_identifiers"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_0(value: ManagedServicesAttestationTypeFilters) -> dict
         import capo_partnercentral_channel.types.channel_contract_legal_entity_name_filter_list
 
         out["legalEntityNames"] = (
-            capo_partnercentral_channel.types.channel_contract_legal_entity_name_filter_list.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.channel_contract_legal_entity_name_filter_list._serialize_aws_json_1_0(
                 value["legal_entity_names"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ManagedServicesAttestationTypeFilters) -> dict[str, Any]:
+def _redact_sensitive(value: ManagedServicesAttestationTypeFilters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "legal_entity_names" in value:
         import capo_partnercentral_channel.types.channel_contract_legal_entity_name_filter_list
 
         out["legal_entity_names"] = (
-            capo_partnercentral_channel.types.channel_contract_legal_entity_name_filter_list.redact_sensitive(
+            capo_partnercentral_channel.types.channel_contract_legal_entity_name_filter_list._redact_sensitive(
                 value["legal_entity_names"]
             )
         )

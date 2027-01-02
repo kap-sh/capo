@@ -14,12 +14,12 @@ class ScheduledQueryInsights(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ScheduledQueryInsights) -> dict:
+def _serialize_aws_json_1_0(value: ScheduledQueryInsights) -> dict:
     out: dict = {}
     import capo_timestream_query.types.scheduled_query_insights_mode
 
     out["Mode"] = (
-        capo_timestream_query.types.scheduled_query_insights_mode.serialize_aws_json_1_0(
+        capo_timestream_query.types.scheduled_query_insights_mode._serialize_aws_json_1_0(
             value["mode"]
         )
     )

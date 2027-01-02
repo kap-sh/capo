@@ -23,7 +23,7 @@ class UpdateBrowserStreamResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateBrowserStreamResponse:
+def _deserialize_json(data: dict) -> UpdateBrowserStreamResponse:
     out: UpdateBrowserStreamResponse = {}  # type: ignore[typeddict-item]
     if data.get("browserIdentifier") is not None:
         out["browser_identifier"] = data["browserIdentifier"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> UpdateBrowserStreamResponse:
         import capo_bedrock_agentcore.types.browser_session_stream
 
         out["streams"] = (
-            capo_bedrock_agentcore.types.browser_session_stream.deserialize_json(
+            capo_bedrock_agentcore.types.browser_session_stream._deserialize_json(
                 data["streams"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> UpdateBrowserStreamResponse:
         import capo_bedrock_agentcore.types.date_timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

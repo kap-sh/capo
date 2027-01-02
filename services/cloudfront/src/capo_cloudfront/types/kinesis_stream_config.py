@@ -18,13 +18,13 @@ class KinesisStreamConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: KinesisStreamConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(value: KinesisStreamConfig, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "RoleARN").text = str(value["role_arn"])
     SubElement(el, "StreamARN").text = str(value["stream_arn"])
 
 
-def deserialize_xml(el: Element) -> KinesisStreamConfig:
+def _deserialize_xml(el: Element) -> KinesisStreamConfig:
     out: KinesisStreamConfig = {}  # type: ignore[typeddict-item]
     child_role_arn = el.find("RoleARN")
     if child_role_arn is not None:

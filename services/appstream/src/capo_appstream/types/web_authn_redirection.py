@@ -19,7 +19,7 @@ class WebAuthnRedirection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WebAuthnRedirection) -> dict:
+def _serialize_aws_json_1_1(value: WebAuthnRedirection) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(value: WebAuthnRedirection) -> dict:
         import capo_appstream.types.process_compatibility_list
 
         out["ProcessCompatibilityList"] = (
-            capo_appstream.types.process_compatibility_list.serialize_aws_json_1_1(
+            capo_appstream.types.process_compatibility_list._serialize_aws_json_1_1(
                 value["process_compatibility_list"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> WebAuthnRedirection:
+def _deserialize_aws_json_1_1(data: dict) -> WebAuthnRedirection:
     out: WebAuthnRedirection = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> WebAuthnRedirection:
         import capo_appstream.types.process_compatibility_list
 
         out["process_compatibility_list"] = (
-            capo_appstream.types.process_compatibility_list.deserialize_aws_json_1_1(
+            capo_appstream.types.process_compatibility_list._deserialize_aws_json_1_1(
                 data["ProcessCompatibilityList"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> WebAuthnRedirection:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WebAuthnRedirection) -> dict:
+def _serialize_cbor(value: WebAuthnRedirection) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
@@ -58,14 +58,14 @@ def serialize_cbor(value: WebAuthnRedirection) -> dict:
         import capo_appstream.types.process_compatibility_list
 
         out["ProcessCompatibilityList"] = (
-            capo_appstream.types.process_compatibility_list.serialize_cbor(
+            capo_appstream.types.process_compatibility_list._serialize_cbor(
                 value["process_compatibility_list"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> WebAuthnRedirection:
+def _deserialize_cbor(data: dict) -> WebAuthnRedirection:
     out: WebAuthnRedirection = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
@@ -73,7 +73,7 @@ def deserialize_cbor(data: dict) -> WebAuthnRedirection:
         import capo_appstream.types.process_compatibility_list
 
         out["process_compatibility_list"] = (
-            capo_appstream.types.process_compatibility_list.deserialize_cbor(
+            capo_appstream.types.process_compatibility_list._deserialize_cbor(
                 data["ProcessCompatibilityList"]
             )
         )

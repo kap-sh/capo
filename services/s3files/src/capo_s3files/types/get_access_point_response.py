@@ -41,7 +41,7 @@ class GetAccessPointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAccessPointResponse:
+def _deserialize_json(data: dict) -> GetAccessPointResponse:
     out: GetAccessPointResponse = {}  # type: ignore[typeddict-item]
     if data.get("accessPointArn") is not None:
         out["access_point_arn"] = data["accessPointArn"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> GetAccessPointResponse:
     if data.get("status") is not None:
         import capo_s3files.types.life_cycle_state
 
-        out["status"] = capo_s3files.types.life_cycle_state.deserialize_json(
+        out["status"] = capo_s3files.types.life_cycle_state._deserialize_json(
             data["status"]
         )
     else:
@@ -78,19 +78,19 @@ def deserialize_json(data: dict) -> GetAccessPointResponse:
     if data.get("posixUser") is not None:
         import capo_s3files.types.posix_user
 
-        out["posix_user"] = capo_s3files.types.posix_user.deserialize_json(
+        out["posix_user"] = capo_s3files.types.posix_user._deserialize_json(
             data["posixUser"]
         )
     if data.get("rootDirectory") is not None:
         import capo_s3files.types.root_directory
 
-        out["root_directory"] = capo_s3files.types.root_directory.deserialize_json(
+        out["root_directory"] = capo_s3files.types.root_directory._deserialize_json(
             data["rootDirectory"]
         )
     if data.get("tags") is not None:
         import capo_s3files.types.tag_list
 
-        out["tags"] = capo_s3files.types.tag_list.deserialize_json(data["tags"])
+        out["tags"] = capo_s3files.types.tag_list._deserialize_json(data["tags"])
     if data.get("name") is not None:
         out["name"] = data["name"]
     return out

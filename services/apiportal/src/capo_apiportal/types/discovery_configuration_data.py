@@ -40,7 +40,7 @@ class DiscoveryConfigurationData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DiscoveryConfigurationData:
+def _deserialize_json(data: dict) -> DiscoveryConfigurationData:
     out: DiscoveryConfigurationData = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> DiscoveryConfigurationData:
         import capo_apiportal.types.discovery_configuration_status
 
         out["status"] = (
-            capo_apiportal.types.discovery_configuration_status.deserialize_json(
+            capo_apiportal.types.discovery_configuration_status._deserialize_json(
                 data["status"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> DiscoveryConfigurationData:
         import capo_apiportal.types.discovery_source_list
 
         out["discovery_sources"] = (
-            capo_apiportal.types.discovery_source_list.deserialize_json(
+            capo_apiportal.types.discovery_source_list._deserialize_json(
                 data["discoverySources"]
             )
         )
@@ -66,26 +66,26 @@ def deserialize_json(data: dict) -> DiscoveryConfigurationData:
         import capo_apiportal.types.resource_arn_list
 
         out["excluded_resources"] = (
-            capo_apiportal.types.resource_arn_list.deserialize_json(
+            capo_apiportal.types.resource_arn_list._deserialize_json(
                 data["excludedResources"]
             )
         )
     if data.get("features") is not None:
         import capo_apiportal.types.discovery_feature_list
 
-        out["features"] = capo_apiportal.types.discovery_feature_list.deserialize_json(
+        out["features"] = capo_apiportal.types.discovery_feature_list._deserialize_json(
             data["features"]
         )
     if data.get("createdAt") is not None:
         import capo_apiportal.types._prelude.timestamp
 
-        out["created_at"] = capo_apiportal.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_apiportal.types._prelude.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_apiportal.types._prelude.timestamp
 
-        out["updated_at"] = capo_apiportal.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_apiportal.types._prelude.timestamp._deserialize_json(
             data["updatedAt"]
         )
     return out

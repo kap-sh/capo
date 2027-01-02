@@ -7,5 +7,5 @@ Hdr10PlusPresence: TypeAlias = Literal["PRESENT",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> Hdr10PlusPresence:
+def _deserialize_json(data: str) -> Hdr10PlusPresence:
     return cast(Hdr10PlusPresence, data)

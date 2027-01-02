@@ -11,9 +11,9 @@ BlockchainChain: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BlockchainChain) -> str:
+def _serialize_aws_json_1_1(value: BlockchainChain) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> BlockchainChain:
+def _deserialize_aws_json_1_1(data: str) -> BlockchainChain:
     return cast(BlockchainChain, data)

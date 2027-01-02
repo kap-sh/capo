@@ -17,7 +17,7 @@ class DownloadUrl(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DownloadUrl:
+def _deserialize_aws_json_1_1(data: dict) -> DownloadUrl:
     out: DownloadUrl = {}  # type: ignore[typeddict-item]
     if data.get("url") is not None:
         out["url"] = data["url"]

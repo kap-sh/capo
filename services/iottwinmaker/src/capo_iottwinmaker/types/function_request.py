@@ -22,13 +22,13 @@ class FunctionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionRequest) -> dict:
+def _serialize_json(value: FunctionRequest) -> dict:
     out: dict = {}
     if "required_properties" in value:
         import capo_iottwinmaker.types.required_properties
 
         out["requiredProperties"] = (
-            capo_iottwinmaker.types.required_properties.serialize_json(
+            capo_iottwinmaker.types.required_properties._serialize_json(
                 value["required_properties"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_json(value: FunctionRequest) -> dict:
     if "implemented_by" in value:
         import capo_iottwinmaker.types.data_connector
 
-        out["implementedBy"] = capo_iottwinmaker.types.data_connector.serialize_json(
+        out["implementedBy"] = capo_iottwinmaker.types.data_connector._serialize_json(
             value["implemented_by"]
         )
     return out

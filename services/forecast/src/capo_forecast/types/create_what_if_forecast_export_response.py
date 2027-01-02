@@ -14,7 +14,7 @@ class CreateWhatIfForecastExportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateWhatIfForecastExportResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateWhatIfForecastExportResponse:
     out: CreateWhatIfForecastExportResponse = {}  # type: ignore[typeddict-item]
     if data.get("WhatIfForecastExportArn") is not None:
         out["what_if_forecast_export_arn"] = data["WhatIfForecastExportArn"]

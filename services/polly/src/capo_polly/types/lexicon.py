@@ -17,7 +17,7 @@ class Lexicon(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Lexicon:
+def _deserialize_json(data: dict) -> Lexicon:
     out: Lexicon = {}  # type: ignore[typeddict-item]
     if data.get("Content") is not None:
         out["content"] = data["Content"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> Lexicon:
     return out
 
 
-def redact_sensitive(value: Lexicon) -> dict[str, Any]:
+def _redact_sensitive(value: Lexicon) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

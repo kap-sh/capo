@@ -17,13 +17,13 @@ class ModifyWorkspaceStateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyWorkspaceStateRequest) -> dict:
+def _serialize_aws_json_1_1(value: ModifyWorkspaceStateRequest) -> dict:
     out: dict = {}
     out["WorkspaceId"] = value["workspace_id"]
     import capo_workspaces.types.target_workspace_state
 
     out["WorkspaceState"] = (
-        capo_workspaces.types.target_workspace_state.serialize_aws_json_1_1(
+        capo_workspaces.types.target_workspace_state._serialize_aws_json_1_1(
             value["workspace_state"]
         )
     )
@@ -31,12 +31,14 @@ def serialize_aws_json_1_1(value: ModifyWorkspaceStateRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ModifyWorkspaceStateRequest) -> dict:
+def _serialize_cbor(value: ModifyWorkspaceStateRequest) -> dict:
     out: dict = {}
     out["WorkspaceId"] = value["workspace_id"]
     import capo_workspaces.types.target_workspace_state
 
-    out["WorkspaceState"] = capo_workspaces.types.target_workspace_state.serialize_cbor(
-        value["workspace_state"]
+    out["WorkspaceState"] = (
+        capo_workspaces.types.target_workspace_state._serialize_cbor(
+            value["workspace_state"]
+        )
     )
     return out

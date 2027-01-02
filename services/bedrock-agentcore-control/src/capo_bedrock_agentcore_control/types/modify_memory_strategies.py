@@ -26,13 +26,13 @@ class ModifyMemoryStrategies(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModifyMemoryStrategies) -> dict:
+def _serialize_json(value: ModifyMemoryStrategies) -> dict:
     out: dict = {}
     if "add_memory_strategies" in value:
         import capo_bedrock_agentcore_control.types.memory_strategy_input_list
 
         out["addMemoryStrategies"] = (
-            capo_bedrock_agentcore_control.types.memory_strategy_input_list.serialize_json(
+            capo_bedrock_agentcore_control.types.memory_strategy_input_list._serialize_json(
                 value["add_memory_strategies"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: ModifyMemoryStrategies) -> dict:
         import capo_bedrock_agentcore_control.types.modify_memory_strategies_list
 
         out["modifyMemoryStrategies"] = (
-            capo_bedrock_agentcore_control.types.modify_memory_strategies_list.serialize_json(
+            capo_bedrock_agentcore_control.types.modify_memory_strategies_list._serialize_json(
                 value["modify_memory_strategies"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: ModifyMemoryStrategies) -> dict:
         import capo_bedrock_agentcore_control.types.delete_memory_strategies_list
 
         out["deleteMemoryStrategies"] = (
-            capo_bedrock_agentcore_control.types.delete_memory_strategies_list.serialize_json(
+            capo_bedrock_agentcore_control.types.delete_memory_strategies_list._serialize_json(
                 value["delete_memory_strategies"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ModifyMemoryStrategies) -> dict[str, Any]:
+def _redact_sensitive(value: ModifyMemoryStrategies) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "add_memory_strategies" in value:
         import capo_bedrock_agentcore_control.types.memory_strategy_input_list
 
         out["add_memory_strategies"] = (
-            capo_bedrock_agentcore_control.types.memory_strategy_input_list.redact_sensitive(
+            capo_bedrock_agentcore_control.types.memory_strategy_input_list._redact_sensitive(
                 value["add_memory_strategies"]
             )
         )
@@ -69,7 +69,7 @@ def redact_sensitive(value: ModifyMemoryStrategies) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.modify_memory_strategies_list
 
         out["modify_memory_strategies"] = (
-            capo_bedrock_agentcore_control.types.modify_memory_strategies_list.redact_sensitive(
+            capo_bedrock_agentcore_control.types.modify_memory_strategies_list._redact_sensitive(
                 value["modify_memory_strategies"]
             )
         )

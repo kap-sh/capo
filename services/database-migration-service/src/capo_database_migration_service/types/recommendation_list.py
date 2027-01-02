@@ -11,7 +11,7 @@ RecommendationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RecommendationList:
+def _deserialize_aws_json_1_1(data: list) -> RecommendationList:
     import capo_database_migration_service.types.recommendation
 
     out: RecommendationList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> RecommendationList:
         if item is None:
             continue
         out.append(
-            capo_database_migration_service.types.recommendation.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.recommendation._deserialize_aws_json_1_1(
                 item
             )
         )

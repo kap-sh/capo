@@ -23,7 +23,7 @@ class ListRecommendationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRecommendationsRequest) -> dict:
+def _serialize_json(value: ListRecommendationsRequest) -> dict:
     out: dict = {}
     out["InsightId"] = value["insight_id"]
     if "next_token" in value:
@@ -31,7 +31,7 @@ def serialize_json(value: ListRecommendationsRequest) -> dict:
     if "locale" in value:
         import capo_devops_guru.types.locale
 
-        out["Locale"] = capo_devops_guru.types.locale.serialize_json(value["locale"])
+        out["Locale"] = capo_devops_guru.types.locale._serialize_json(value["locale"])
     if "account_id" in value:
         out["AccountId"] = value["account_id"]
     return out

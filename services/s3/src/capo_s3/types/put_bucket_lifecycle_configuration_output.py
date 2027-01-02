@@ -18,6 +18,6 @@ class PutBucketLifecycleConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> PutBucketLifecycleConfigurationOutput:
+def _deserialize_xml(el: Element) -> PutBucketLifecycleConfigurationOutput:
     out: PutBucketLifecycleConfigurationOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -21,13 +21,13 @@ class ScoringSignals(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScoringSignals) -> dict:
+def _serialize_json(value: ScoringSignals) -> dict:
     out: dict = {}
     if "failure_mode_assessment" in value:
         import capo_resiliencehubv2.types.failure_mode_assessment_signals
 
         out["failureModeAssessment"] = (
-            capo_resiliencehubv2.types.failure_mode_assessment_signals.serialize_json(
+            capo_resiliencehubv2.types.failure_mode_assessment_signals._serialize_json(
                 value["failure_mode_assessment"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: ScoringSignals) -> dict:
         import capo_resiliencehubv2.types.resilience_testing_signals
 
         out["resilienceTesting"] = (
-            capo_resiliencehubv2.types.resilience_testing_signals.serialize_json(
+            capo_resiliencehubv2.types.resilience_testing_signals._serialize_json(
                 value["resilience_testing"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ScoringSignals:
+def _deserialize_json(data: dict) -> ScoringSignals:
     out: ScoringSignals = {}  # type: ignore[typeddict-item]
     if data.get("failureModeAssessment") is not None:
         import capo_resiliencehubv2.types.failure_mode_assessment_signals
 
         out["failure_mode_assessment"] = (
-            capo_resiliencehubv2.types.failure_mode_assessment_signals.deserialize_json(
+            capo_resiliencehubv2.types.failure_mode_assessment_signals._deserialize_json(
                 data["failureModeAssessment"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> ScoringSignals:
         import capo_resiliencehubv2.types.resilience_testing_signals
 
         out["resilience_testing"] = (
-            capo_resiliencehubv2.types.resilience_testing_signals.deserialize_json(
+            capo_resiliencehubv2.types.resilience_testing_signals._deserialize_json(
                 data["resilienceTesting"]
             )
         )

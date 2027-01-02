@@ -21,7 +21,7 @@ class DescribeImageReferencesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeImageReferencesResult:
+def _deserialize_ec2_query(el: Element) -> DescribeImageReferencesResult:
     out: DescribeImageReferencesResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")
     if child_next_token is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> DescribeImageReferencesResult:
         import capo_ec2.types.image_reference_list
 
         out["image_references"] = (
-            capo_ec2.types.image_reference_list.deserialize_ec2_query(
+            capo_ec2.types.image_reference_list._deserialize_ec2_query(
                 child_image_references
             )
         )

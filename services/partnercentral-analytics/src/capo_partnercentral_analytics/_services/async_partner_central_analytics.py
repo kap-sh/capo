@@ -143,7 +143,7 @@ class AsyncPartnerCentralAnalyticsClient:
         # resources
         self.data_subscription = AsyncDataSubscription(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncPartnerCentralAnalyticsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -220,7 +220,7 @@ class AsyncPartnerCentralAnalyticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_partnercentral_analytics.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -281,7 +281,7 @@ class AsyncPartnerCentralAnalyticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_partnercentral_analytics.types.tag_resource_input.TagResourceInput = {
@@ -345,7 +345,7 @@ class AsyncPartnerCentralAnalyticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_partnercentral_analytics.types.untag_resource_input.UntagResourceInput = {
@@ -425,7 +425,7 @@ class AsyncPartnerCentralAnalyticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataSubscription")
         )
         input_: capo_partnercentral_analytics.types.create_data_subscription_input.CreateDataSubscriptionInput = {
@@ -491,7 +491,7 @@ class AsyncPartnerCentralAnalyticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataSubscription")
         )
         input_: capo_partnercentral_analytics.types.get_data_subscription_input.GetDataSubscriptionInput = {
@@ -550,7 +550,7 @@ class AsyncPartnerCentralAnalyticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataSubscription")
         )
         input_: capo_partnercentral_analytics.types.delete_data_subscription_input.DeleteDataSubscriptionInput = {
@@ -612,7 +612,7 @@ class AsyncPartnerCentralAnalyticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataSubscriptions")
         )
         input_: capo_partnercentral_analytics.types.list_data_subscriptions_input.ListDataSubscriptionsInput = {

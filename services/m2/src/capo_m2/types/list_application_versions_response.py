@@ -19,13 +19,13 @@ class ListApplicationVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListApplicationVersionsResponse:
+def _deserialize_json(data: dict) -> ListApplicationVersionsResponse:
     out: ListApplicationVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationVersions") is not None:
         import capo_m2.types.application_version_summary_list
 
         out["application_versions"] = (
-            capo_m2.types.application_version_summary_list.deserialize_json(
+            capo_m2.types.application_version_summary_list._deserialize_json(
                 data["applicationVersions"]
             )
         )

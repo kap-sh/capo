@@ -47,7 +47,7 @@ class GetConfiguredModelAlgorithmResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetConfiguredModelAlgorithmResponse:
+def _deserialize_json(data: dict) -> GetConfiguredModelAlgorithmResponse:
     out: GetConfiguredModelAlgorithmResponse = {}  # type: ignore[typeddict-item]
     if data.get("createTime") is not None:
         import datetime
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> GetConfiguredModelAlgorithmResponse:
         import capo_cleanroomsml.types.container_config
 
         out["training_container_config"] = (
-            capo_cleanroomsml.types.container_config.deserialize_json(
+            capo_cleanroomsml.types.container_config._deserialize_json(
                 data["trainingContainerConfig"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> GetConfiguredModelAlgorithmResponse:
         import capo_cleanroomsml.types.inference_container_config
 
         out["inference_container_config"] = (
-            capo_cleanroomsml.types.inference_container_config.deserialize_json(
+            capo_cleanroomsml.types.inference_container_config._deserialize_json(
                 data["inferenceContainerConfig"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> GetConfiguredModelAlgorithmResponse:
     if data.get("tags") is not None:
         import capo_cleanroomsml.types.tag_map
 
-        out["tags"] = capo_cleanroomsml.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_cleanroomsml.types.tag_map._deserialize_json(data["tags"])
     if data.get("kmsKeyArn") is not None:
         out["kms_key_arn"] = data["kmsKeyArn"]
     return out

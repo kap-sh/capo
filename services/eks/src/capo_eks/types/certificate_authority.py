@@ -54,33 +54,35 @@ class CertificateAuthority(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CertificateAuthority:
+def _deserialize_json(data: dict) -> CertificateAuthority:
     out: CertificateAuthority = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
     if data.get("createdAt") is not None:
         import capo_eks.types.timestamp
 
-        out["created_at"] = capo_eks.types.timestamp.deserialize_json(data["createdAt"])
+        out["created_at"] = capo_eks.types.timestamp._deserialize_json(
+            data["createdAt"]
+        )
     if data.get("createdBy") is not None:
         import capo_eks.types.certificate_authority_created_by
 
         out["created_by"] = (
-            capo_eks.types.certificate_authority_created_by.deserialize_json(
+            capo_eks.types.certificate_authority_created_by._deserialize_json(
                 data["createdBy"]
             )
         )
     if data.get("activatedAt") is not None:
         import capo_eks.types.timestamp
 
-        out["activated_at"] = capo_eks.types.timestamp.deserialize_json(
+        out["activated_at"] = capo_eks.types.timestamp._deserialize_json(
             data["activatedAt"]
         )
     if data.get("activatedBy") is not None:
         import capo_eks.types.certificate_authority_activated_by
 
         out["activated_by"] = (
-            capo_eks.types.certificate_authority_activated_by.deserialize_json(
+            capo_eks.types.certificate_authority_activated_by._deserialize_json(
                 data["activatedBy"]
             )
         )
@@ -88,7 +90,7 @@ def deserialize_json(data: dict) -> CertificateAuthority:
         import capo_eks.types.certificate_authority_signing_status
 
         out["signing_status"] = (
-            capo_eks.types.certificate_authority_signing_status.deserialize_json(
+            capo_eks.types.certificate_authority_signing_status._deserialize_json(
                 data["signingStatus"]
             )
         )
@@ -96,7 +98,7 @@ def deserialize_json(data: dict) -> CertificateAuthority:
         import capo_eks.types.certificate_authority_distribution_status
 
         out["distribution_status"] = (
-            capo_eks.types.certificate_authority_distribution_status.deserialize_json(
+            capo_eks.types.certificate_authority_distribution_status._deserialize_json(
                 data["distributionStatus"]
             )
         )
@@ -104,7 +106,7 @@ def deserialize_json(data: dict) -> CertificateAuthority:
         import capo_eks.types.certificate_authority_validity
 
         out["validity"] = (
-            capo_eks.types.certificate_authority_validity.deserialize_json(
+            capo_eks.types.certificate_authority_validity._deserialize_json(
                 data["validity"]
             )
         )
@@ -112,7 +114,7 @@ def deserialize_json(data: dict) -> CertificateAuthority:
         import capo_eks.types.certificate_authority_scheduled_events
 
         out["scheduled_events"] = (
-            capo_eks.types.certificate_authority_scheduled_events.deserialize_json(
+            capo_eks.types.certificate_authority_scheduled_events._deserialize_json(
                 data["scheduledEvents"]
             )
         )

@@ -21,7 +21,7 @@ class InstanceStateChange(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceStateChange:
+def _deserialize_ec2_query(el: Element) -> InstanceStateChange:
     out: InstanceStateChange = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")
     if child_instance_id is not None:
@@ -30,14 +30,14 @@ def deserialize_ec2_query(el: Element) -> InstanceStateChange:
     if child_current_state is not None:
         import capo_ec2.types.instance_state
 
-        out["current_state"] = capo_ec2.types.instance_state.deserialize_ec2_query(
+        out["current_state"] = capo_ec2.types.instance_state._deserialize_ec2_query(
             child_current_state
         )
     child_previous_state = el.find("previousState")
     if child_previous_state is not None:
         import capo_ec2.types.instance_state
 
-        out["previous_state"] = capo_ec2.types.instance_state.deserialize_ec2_query(
+        out["previous_state"] = capo_ec2.types.instance_state._deserialize_ec2_query(
             child_previous_state
         )
     return out

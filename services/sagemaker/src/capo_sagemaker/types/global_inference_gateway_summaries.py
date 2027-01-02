@@ -11,7 +11,7 @@ GlobalInferenceGatewaySummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> GlobalInferenceGatewaySummaries:
+def _deserialize_aws_json_1_1(data: list) -> GlobalInferenceGatewaySummaries:
     import capo_sagemaker.types.global_inference_gateway_summary
 
     out: GlobalInferenceGatewaySummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> GlobalInferenceGatewaySummaries:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.global_inference_gateway_summary.deserialize_aws_json_1_1(
+            capo_sagemaker.types.global_inference_gateway_summary._deserialize_aws_json_1_1(
                 item
             )
         )

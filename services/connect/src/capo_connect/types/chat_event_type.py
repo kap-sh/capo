@@ -10,5 +10,5 @@ ChatEventType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChatEventType) -> str:
+def _serialize_json(value: ChatEventType) -> str:
     return value

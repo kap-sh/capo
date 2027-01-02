@@ -24,13 +24,13 @@ class NetworkConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: NetworkConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: NetworkConfiguration) -> dict:
     out: dict = {}
     if "egress_configuration" in value:
         import capo_apprunner.types.egress_configuration
 
         out["EgressConfiguration"] = (
-            capo_apprunner.types.egress_configuration.serialize_aws_json_1_0(
+            capo_apprunner.types.egress_configuration._serialize_aws_json_1_0(
                 value["egress_configuration"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_aws_json_1_0(value: NetworkConfiguration) -> dict:
         import capo_apprunner.types.ingress_configuration
 
         out["IngressConfiguration"] = (
-            capo_apprunner.types.ingress_configuration.serialize_aws_json_1_0(
+            capo_apprunner.types.ingress_configuration._serialize_aws_json_1_0(
                 value["ingress_configuration"]
             )
         )
@@ -46,20 +46,20 @@ def serialize_aws_json_1_0(value: NetworkConfiguration) -> dict:
         import capo_apprunner.types.ip_address_type
 
         out["IpAddressType"] = (
-            capo_apprunner.types.ip_address_type.serialize_aws_json_1_0(
+            capo_apprunner.types.ip_address_type._serialize_aws_json_1_0(
                 value["ip_address_type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> NetworkConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> NetworkConfiguration:
     out: NetworkConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("EgressConfiguration") is not None:
         import capo_apprunner.types.egress_configuration
 
         out["egress_configuration"] = (
-            capo_apprunner.types.egress_configuration.deserialize_aws_json_1_0(
+            capo_apprunner.types.egress_configuration._deserialize_aws_json_1_0(
                 data["EgressConfiguration"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> NetworkConfiguration:
         import capo_apprunner.types.ingress_configuration
 
         out["ingress_configuration"] = (
-            capo_apprunner.types.ingress_configuration.deserialize_aws_json_1_0(
+            capo_apprunner.types.ingress_configuration._deserialize_aws_json_1_0(
                 data["IngressConfiguration"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_0(data: dict) -> NetworkConfiguration:
         import capo_apprunner.types.ip_address_type
 
         out["ip_address_type"] = (
-            capo_apprunner.types.ip_address_type.deserialize_aws_json_1_0(
+            capo_apprunner.types.ip_address_type._deserialize_aws_json_1_0(
                 data["IpAddressType"]
             )
         )

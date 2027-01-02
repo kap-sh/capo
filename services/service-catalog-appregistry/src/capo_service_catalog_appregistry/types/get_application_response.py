@@ -56,7 +56,7 @@ class GetApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetApplicationResponse:
+def _deserialize_json(data: dict) -> GetApplicationResponse:
     out: GetApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
         import capo_service_catalog_appregistry.types.timestamp
 
         out["creation_time"] = (
-            capo_service_catalog_appregistry.types.timestamp.deserialize_json(
+            capo_service_catalog_appregistry.types.timestamp._deserialize_json(
                 data["creationTime"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
         import capo_service_catalog_appregistry.types.timestamp
 
         out["last_update_time"] = (
-            capo_service_catalog_appregistry.types.timestamp.deserialize_json(
+            capo_service_catalog_appregistry.types.timestamp._deserialize_json(
                 data["lastUpdateTime"]
             )
         )
@@ -89,14 +89,14 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
     if data.get("tags") is not None:
         import capo_service_catalog_appregistry.types.tags
 
-        out["tags"] = capo_service_catalog_appregistry.types.tags.deserialize_json(
+        out["tags"] = capo_service_catalog_appregistry.types.tags._deserialize_json(
             data["tags"]
         )
     if data.get("integrations") is not None:
         import capo_service_catalog_appregistry.types.integrations
 
         out["integrations"] = (
-            capo_service_catalog_appregistry.types.integrations.deserialize_json(
+            capo_service_catalog_appregistry.types.integrations._deserialize_json(
                 data["integrations"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
         import capo_service_catalog_appregistry.types.application_tag_definition
 
         out["application_tag"] = (
-            capo_service_catalog_appregistry.types.application_tag_definition.deserialize_json(
+            capo_service_catalog_appregistry.types.application_tag_definition._deserialize_json(
                 data["applicationTag"]
             )
         )

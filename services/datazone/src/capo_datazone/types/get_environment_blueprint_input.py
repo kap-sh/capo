@@ -17,6 +17,6 @@ class GetEnvironmentBlueprintInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEnvironmentBlueprintInput) -> dict:
+def _serialize_json(value: GetEnvironmentBlueprintInput) -> dict:
     out: dict = {}
     return out

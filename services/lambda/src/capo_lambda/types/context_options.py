@@ -14,7 +14,7 @@ class ContextOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContextOptions) -> dict:
+def _serialize_json(value: ContextOptions) -> dict:
     out: dict = {}
     if "replay_children" in value:
         out["ReplayChildren"] = value["replay_children"]

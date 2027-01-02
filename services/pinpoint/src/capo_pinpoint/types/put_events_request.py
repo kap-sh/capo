@@ -16,12 +16,12 @@ class PutEventsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutEventsRequest) -> dict:
+def _serialize_json(value: PutEventsRequest) -> dict:
     out: dict = {}
     if "events_request" in value:
         import capo_pinpoint.types.events_request
 
-        out["EventsRequest"] = capo_pinpoint.types.events_request.serialize_json(
+        out["EventsRequest"] = capo_pinpoint.types.events_request._serialize_json(
             value["events_request"]
         )
     return out

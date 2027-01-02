@@ -23,7 +23,7 @@ class PreviewConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PreviewConfig) -> dict:
+def _serialize_json(value: PreviewConfig) -> dict:
     out: dict = {}
     out["bandwidthAllocation"] = (
         "NaN"
@@ -36,21 +36,21 @@ def serialize_json(value: PreviewConfig) -> dict:
     )
     import capo_connectcampaignsv2.types.timeout_config
 
-    out["timeoutConfig"] = capo_connectcampaignsv2.types.timeout_config.serialize_json(
+    out["timeoutConfig"] = capo_connectcampaignsv2.types.timeout_config._serialize_json(
         value["timeout_config"]
     )
     if "agent_actions" in value:
         import capo_connectcampaignsv2.types.agent_actions
 
         out["agentActions"] = (
-            capo_connectcampaignsv2.types.agent_actions.serialize_json(
+            capo_connectcampaignsv2.types.agent_actions._serialize_json(
                 value["agent_actions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PreviewConfig:
+def _deserialize_json(data: dict) -> PreviewConfig:
     out: PreviewConfig = {}  # type: ignore[typeddict-item]
     if data.get("bandwidthAllocation") is not None:
         out["bandwidth_allocation"] = float(data["bandwidthAllocation"])
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> PreviewConfig:
         import capo_connectcampaignsv2.types.timeout_config
 
         out["timeout_config"] = (
-            capo_connectcampaignsv2.types.timeout_config.deserialize_json(
+            capo_connectcampaignsv2.types.timeout_config._deserialize_json(
                 data["timeoutConfig"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> PreviewConfig:
         import capo_connectcampaignsv2.types.agent_actions
 
         out["agent_actions"] = (
-            capo_connectcampaignsv2.types.agent_actions.deserialize_json(
+            capo_connectcampaignsv2.types.agent_actions._deserialize_json(
                 data["agentActions"]
             )
         )

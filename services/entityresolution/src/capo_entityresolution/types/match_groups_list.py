@@ -9,12 +9,12 @@ MatchGroupsList: TypeAlias = list["capo_entityresolution.types.match_group.Match
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MatchGroupsList:
+def _deserialize_json(data: list) -> MatchGroupsList:
     import capo_entityresolution.types.match_group
 
     out: MatchGroupsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_entityresolution.types.match_group.deserialize_json(item))
+        out.append(capo_entityresolution.types.match_group._deserialize_json(item))
     return out

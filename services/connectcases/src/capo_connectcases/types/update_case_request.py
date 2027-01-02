@@ -38,17 +38,17 @@ class UpdateCaseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCaseRequest) -> dict:
+def _serialize_json(value: UpdateCaseRequest) -> dict:
     out: dict = {}
     import capo_connectcases.types.field_value_list
 
-    out["fields"] = capo_connectcases.types.field_value_list.serialize_json(
+    out["fields"] = capo_connectcases.types.field_value_list._serialize_json(
         value.get("fields", [])
     )
     if "performed_by" in value:
         import capo_connectcases.types.user_union
 
-        out["performedBy"] = capo_connectcases.types.user_union.serialize_json(
+        out["performedBy"] = capo_connectcases.types.user_union._serialize_json(
             value["performed_by"]
         )
     if "customer_id" in value:
@@ -60,12 +60,12 @@ def serialize_json(value: UpdateCaseRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateCaseRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateCaseRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "performed_by" in value:
         import capo_connectcases.types.user_union
 
-        out["performed_by"] = capo_connectcases.types.user_union.redact_sensitive(
+        out["performed_by"] = capo_connectcases.types.user_union._redact_sensitive(
             value["performed_by"]
         )
     if "title" in value:

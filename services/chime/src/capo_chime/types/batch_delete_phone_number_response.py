@@ -16,13 +16,13 @@ class BatchDeletePhoneNumberResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDeletePhoneNumberResponse:
+def _deserialize_json(data: dict) -> BatchDeletePhoneNumberResponse:
     out: BatchDeletePhoneNumberResponse = {}  # type: ignore[typeddict-item]
     if data.get("PhoneNumberErrors") is not None:
         import capo_chime.types.phone_number_error_list
 
         out["phone_number_errors"] = (
-            capo_chime.types.phone_number_error_list.deserialize_json(
+            capo_chime.types.phone_number_error_list._deserialize_json(
                 data["PhoneNumberErrors"]
             )
         )

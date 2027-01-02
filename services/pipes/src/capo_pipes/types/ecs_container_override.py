@@ -38,19 +38,19 @@ class EcsContainerOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EcsContainerOverride) -> dict:
+def _serialize_json(value: EcsContainerOverride) -> dict:
     out: dict = {}
     if "command" in value:
         import capo_pipes.types.string_list
 
-        out["Command"] = capo_pipes.types.string_list.serialize_json(value["command"])
+        out["Command"] = capo_pipes.types.string_list._serialize_json(value["command"])
     if "cpu" in value:
         out["Cpu"] = value["cpu"]
     if "environment" in value:
         import capo_pipes.types.ecs_environment_variable_list
 
         out["Environment"] = (
-            capo_pipes.types.ecs_environment_variable_list.serialize_json(
+            capo_pipes.types.ecs_environment_variable_list._serialize_json(
                 value["environment"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: EcsContainerOverride) -> dict:
         import capo_pipes.types.ecs_environment_file_list
 
         out["EnvironmentFiles"] = (
-            capo_pipes.types.ecs_environment_file_list.serialize_json(
+            capo_pipes.types.ecs_environment_file_list._serialize_json(
                 value["environment_files"]
             )
         )
@@ -72,26 +72,26 @@ def serialize_json(value: EcsContainerOverride) -> dict:
         import capo_pipes.types.ecs_resource_requirements_list
 
         out["ResourceRequirements"] = (
-            capo_pipes.types.ecs_resource_requirements_list.serialize_json(
+            capo_pipes.types.ecs_resource_requirements_list._serialize_json(
                 value["resource_requirements"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EcsContainerOverride:
+def _deserialize_json(data: dict) -> EcsContainerOverride:
     out: EcsContainerOverride = {}  # type: ignore[typeddict-item]
     if data.get("Command") is not None:
         import capo_pipes.types.string_list
 
-        out["command"] = capo_pipes.types.string_list.deserialize_json(data["Command"])
+        out["command"] = capo_pipes.types.string_list._deserialize_json(data["Command"])
     if data.get("Cpu") is not None:
         out["cpu"] = data["Cpu"]
     if data.get("Environment") is not None:
         import capo_pipes.types.ecs_environment_variable_list
 
         out["environment"] = (
-            capo_pipes.types.ecs_environment_variable_list.deserialize_json(
+            capo_pipes.types.ecs_environment_variable_list._deserialize_json(
                 data["Environment"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> EcsContainerOverride:
         import capo_pipes.types.ecs_environment_file_list
 
         out["environment_files"] = (
-            capo_pipes.types.ecs_environment_file_list.deserialize_json(
+            capo_pipes.types.ecs_environment_file_list._deserialize_json(
                 data["EnvironmentFiles"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> EcsContainerOverride:
         import capo_pipes.types.ecs_resource_requirements_list
 
         out["resource_requirements"] = (
-            capo_pipes.types.ecs_resource_requirements_list.deserialize_json(
+            capo_pipes.types.ecs_resource_requirements_list._deserialize_json(
                 data["ResourceRequirements"]
             )
         )

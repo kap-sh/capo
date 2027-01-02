@@ -16,7 +16,7 @@ class SessionFilterConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionFilterConfig) -> dict:
+def _serialize_json(value: SessionFilterConfig) -> dict:
     out: dict = {}
     if "start_time" in value:
         import capo_bedrock_agentcore._protocol.serialize
@@ -33,7 +33,7 @@ def serialize_json(value: SessionFilterConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SessionFilterConfig:
+def _deserialize_json(data: dict) -> SessionFilterConfig:
     out: SessionFilterConfig = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:
         import datetime

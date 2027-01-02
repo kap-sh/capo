@@ -24,7 +24,7 @@ class RecordColumn(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecordColumn) -> dict:
+def _serialize_aws_json_1_1(value: RecordColumn) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "mapping" in value:
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: RecordColumn) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RecordColumn:
+def _deserialize_aws_json_1_1(data: dict) -> RecordColumn:
     out: RecordColumn = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

@@ -19,23 +19,23 @@ JobScopingBlock = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobScopingBlock) -> dict:
+def _serialize_json(value: JobScopingBlock) -> dict:
     out: dict = {}
     if "and" in value:
         import capo_macie2.types.__list_of_job_scope_term
 
-        out["and"] = capo_macie2.types.__list_of_job_scope_term.serialize_json(
+        out["and"] = capo_macie2.types.__list_of_job_scope_term._serialize_json(
             value["and"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> JobScopingBlock:
+def _deserialize_json(data: dict) -> JobScopingBlock:
     out: JobScopingBlock = {}  # type: ignore[typeddict-item]
     if data.get("and") is not None:
         import capo_macie2.types.__list_of_job_scope_term
 
-        out["and"] = capo_macie2.types.__list_of_job_scope_term.deserialize_json(
+        out["and"] = capo_macie2.types.__list_of_job_scope_term._deserialize_json(
             data["and"]
         )
     return out

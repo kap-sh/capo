@@ -34,7 +34,7 @@ class ServiceConnectConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceConnectConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ServiceConnectConfiguration) -> dict:
     out: dict = {}
     out["enabled"] = value.get("enabled", False)
     if "namespace" in value:
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: ServiceConnectConfiguration) -> dict:
         import capo_ecs.types.service_connect_service_list
 
         out["services"] = (
-            capo_ecs.types.service_connect_service_list.serialize_aws_json_1_1(
+            capo_ecs.types.service_connect_service_list._serialize_aws_json_1_1(
                 value["services"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: ServiceConnectConfiguration) -> dict:
         import capo_ecs.types.log_configuration
 
         out["logConfiguration"] = (
-            capo_ecs.types.log_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.log_configuration._serialize_aws_json_1_1(
                 value["log_configuration"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: ServiceConnectConfiguration) -> dict:
         import capo_ecs.types.service_connect_access_log_configuration
 
         out["accessLogConfiguration"] = (
-            capo_ecs.types.service_connect_access_log_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.service_connect_access_log_configuration._serialize_aws_json_1_1(
                 value["access_log_configuration"]
             )
         )
@@ -67,14 +67,14 @@ def serialize_aws_json_1_1(value: ServiceConnectConfiguration) -> dict:
         import capo_ecs.types.service_connect_container_configurations
 
         out["containerConfigurations"] = (
-            capo_ecs.types.service_connect_container_configurations.serialize_aws_json_1_1(
+            capo_ecs.types.service_connect_container_configurations._serialize_aws_json_1_1(
                 value["container_configurations"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ServiceConnectConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceConnectConfiguration:
     out: ServiceConnectConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceConnectConfiguration:
         import capo_ecs.types.service_connect_service_list
 
         out["services"] = (
-            capo_ecs.types.service_connect_service_list.deserialize_aws_json_1_1(
+            capo_ecs.types.service_connect_service_list._deserialize_aws_json_1_1(
                 data["services"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceConnectConfiguration:
         import capo_ecs.types.log_configuration
 
         out["log_configuration"] = (
-            capo_ecs.types.log_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.log_configuration._deserialize_aws_json_1_1(
                 data["logConfiguration"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceConnectConfiguration:
         import capo_ecs.types.service_connect_access_log_configuration
 
         out["access_log_configuration"] = (
-            capo_ecs.types.service_connect_access_log_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.service_connect_access_log_configuration._deserialize_aws_json_1_1(
                 data["accessLogConfiguration"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceConnectConfiguration:
         import capo_ecs.types.service_connect_container_configurations
 
         out["container_configurations"] = (
-            capo_ecs.types.service_connect_container_configurations.deserialize_aws_json_1_1(
+            capo_ecs.types.service_connect_container_configurations._deserialize_aws_json_1_1(
                 data["containerConfigurations"]
             )
         )

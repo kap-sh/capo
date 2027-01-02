@@ -13,25 +13,27 @@ class CancelResourceRequestOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CancelResourceRequestOutput:
+def _deserialize_aws_json_1_0(data: dict) -> CancelResourceRequestOutput:
     out: CancelResourceRequestOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProgressEvent") is not None:
         import capo_cloudcontrol.types.progress_event
 
         out["progress_event"] = (
-            capo_cloudcontrol.types.progress_event.deserialize_aws_json_1_0(
+            capo_cloudcontrol.types.progress_event._deserialize_aws_json_1_0(
                 data["ProgressEvent"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CancelResourceRequestOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CancelResourceRequestOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "progress_event" in value:
         import capo_cloudcontrol.types.progress_event
 
-        out["progress_event"] = capo_cloudcontrol.types.progress_event.redact_sensitive(
-            value["progress_event"]
+        out["progress_event"] = (
+            capo_cloudcontrol.types.progress_event._redact_sensitive(
+                value["progress_event"]
+            )
         )
     return out

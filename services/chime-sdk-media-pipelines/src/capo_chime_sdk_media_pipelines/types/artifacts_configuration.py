@@ -27,26 +27,26 @@ class ArtifactsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArtifactsConfiguration) -> dict:
+def _serialize_json(value: ArtifactsConfiguration) -> dict:
     out: dict = {}
     import capo_chime_sdk_media_pipelines.types.audio_artifacts_configuration
 
     out["Audio"] = (
-        capo_chime_sdk_media_pipelines.types.audio_artifacts_configuration.serialize_json(
+        capo_chime_sdk_media_pipelines.types.audio_artifacts_configuration._serialize_json(
             value["audio"]
         )
     )
     import capo_chime_sdk_media_pipelines.types.video_artifacts_configuration
 
     out["Video"] = (
-        capo_chime_sdk_media_pipelines.types.video_artifacts_configuration.serialize_json(
+        capo_chime_sdk_media_pipelines.types.video_artifacts_configuration._serialize_json(
             value["video"]
         )
     )
     import capo_chime_sdk_media_pipelines.types.content_artifacts_configuration
 
     out["Content"] = (
-        capo_chime_sdk_media_pipelines.types.content_artifacts_configuration.serialize_json(
+        capo_chime_sdk_media_pipelines.types.content_artifacts_configuration._serialize_json(
             value["content"]
         )
     )
@@ -54,20 +54,20 @@ def serialize_json(value: ArtifactsConfiguration) -> dict:
         import capo_chime_sdk_media_pipelines.types.composited_video_artifacts_configuration
 
         out["CompositedVideo"] = (
-            capo_chime_sdk_media_pipelines.types.composited_video_artifacts_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.composited_video_artifacts_configuration._serialize_json(
                 value["composited_video"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ArtifactsConfiguration:
+def _deserialize_json(data: dict) -> ArtifactsConfiguration:
     out: ArtifactsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Audio") is not None:
         import capo_chime_sdk_media_pipelines.types.audio_artifacts_configuration
 
         out["audio"] = (
-            capo_chime_sdk_media_pipelines.types.audio_artifacts_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.audio_artifacts_configuration._deserialize_json(
                 data["Audio"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> ArtifactsConfiguration:
         import capo_chime_sdk_media_pipelines.types.video_artifacts_configuration
 
         out["video"] = (
-            capo_chime_sdk_media_pipelines.types.video_artifacts_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.video_artifacts_configuration._deserialize_json(
                 data["Video"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> ArtifactsConfiguration:
         import capo_chime_sdk_media_pipelines.types.content_artifacts_configuration
 
         out["content"] = (
-            capo_chime_sdk_media_pipelines.types.content_artifacts_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.content_artifacts_configuration._deserialize_json(
                 data["Content"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> ArtifactsConfiguration:
         import capo_chime_sdk_media_pipelines.types.composited_video_artifacts_configuration
 
         out["composited_video"] = (
-            capo_chime_sdk_media_pipelines.types.composited_video_artifacts_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.composited_video_artifacts_configuration._deserialize_json(
                 data["CompositedVideo"]
             )
         )

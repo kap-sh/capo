@@ -19,13 +19,13 @@ class DescribeUserStackAssociationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeUserStackAssociationsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeUserStackAssociationsResult:
     out: DescribeUserStackAssociationsResult = {}  # type: ignore[typeddict-item]
     if data.get("UserStackAssociations") is not None:
         import capo_appstream.types.user_stack_association_list
 
         out["user_stack_associations"] = (
-            capo_appstream.types.user_stack_association_list.deserialize_aws_json_1_1(
+            capo_appstream.types.user_stack_association_list._deserialize_aws_json_1_1(
                 data["UserStackAssociations"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeUserStackAssociationsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeUserStackAssociationsResult:
+def _deserialize_cbor(data: dict) -> DescribeUserStackAssociationsResult:
     out: DescribeUserStackAssociationsResult = {}  # type: ignore[typeddict-item]
     if data.get("UserStackAssociations") is not None:
         import capo_appstream.types.user_stack_association_list
 
         out["user_stack_associations"] = (
-            capo_appstream.types.user_stack_association_list.deserialize_cbor(
+            capo_appstream.types.user_stack_association_list._deserialize_cbor(
                 data["UserStackAssociations"]
             )
         )
@@ -50,13 +50,13 @@ def deserialize_cbor(data: dict) -> DescribeUserStackAssociationsResult:
     return out
 
 
-def redact_sensitive(value: DescribeUserStackAssociationsResult) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeUserStackAssociationsResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_stack_associations" in value:
         import capo_appstream.types.user_stack_association_list
 
         out["user_stack_associations"] = (
-            capo_appstream.types.user_stack_association_list.redact_sensitive(
+            capo_appstream.types.user_stack_association_list._redact_sensitive(
                 value["user_stack_associations"]
             )
         )

@@ -71,7 +71,7 @@ class Ac4Settings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ac4Settings) -> dict:
+def _serialize_json(value: Ac4Settings) -> dict:
     out: dict = {}
     if "bitrate" in value:
         out["bitrate"] = (
@@ -98,7 +98,7 @@ def serialize_json(value: Ac4Settings) -> dict:
         import capo_medialive.types.ac4_drc_profile
 
         out["dynamicRangeCompressionFlatPanelTv"] = (
-            capo_medialive.types.ac4_drc_profile.serialize_json(
+            capo_medialive.types.ac4_drc_profile._serialize_json(
                 value["dynamic_range_compression_flat_panel_tv"]
             )
         )
@@ -106,7 +106,7 @@ def serialize_json(value: Ac4Settings) -> dict:
         import capo_medialive.types.ac4_drc_profile
 
         out["dynamicRangeCompressionHomeTheater"] = (
-            capo_medialive.types.ac4_drc_profile.serialize_json(
+            capo_medialive.types.ac4_drc_profile._serialize_json(
                 value["dynamic_range_compression_home_theater"]
             )
         )
@@ -114,7 +114,7 @@ def serialize_json(value: Ac4Settings) -> dict:
         import capo_medialive.types.ac4_drc_profile
 
         out["dynamicRangeCompressionPortableHeadphones"] = (
-            capo_medialive.types.ac4_drc_profile.serialize_json(
+            capo_medialive.types.ac4_drc_profile._serialize_json(
                 value["dynamic_range_compression_portable_headphones"]
             )
         )
@@ -122,7 +122,7 @@ def serialize_json(value: Ac4Settings) -> dict:
         import capo_medialive.types.ac4_drc_profile
 
         out["dynamicRangeCompressionPortableSpeakers"] = (
-            capo_medialive.types.ac4_drc_profile.serialize_json(
+            capo_medialive.types.ac4_drc_profile._serialize_json(
                 value["dynamic_range_compression_portable_speakers"]
             )
         )
@@ -130,7 +130,7 @@ def serialize_json(value: Ac4Settings) -> dict:
         import capo_medialive.types.ac4_height_downmix_gain
 
         out["heightDownmixGain"] = (
-            capo_medialive.types.ac4_height_downmix_gain.serialize_json(
+            capo_medialive.types.ac4_height_downmix_gain._serialize_json(
                 value["height_downmix_gain"]
             )
         )
@@ -138,7 +138,7 @@ def serialize_json(value: Ac4Settings) -> dict:
         import capo_medialive.types.ac4_height_downmix_target
 
         out["heightDownmixTarget"] = (
-            capo_medialive.types.ac4_height_downmix_target.serialize_json(
+            capo_medialive.types.ac4_height_downmix_target._serialize_json(
                 value["height_downmix_target"]
             )
         )
@@ -146,7 +146,7 @@ def serialize_json(value: Ac4Settings) -> dict:
         import capo_medialive.types.ac4_center_mix_level
 
         out["loRoCenterMixLevel"] = (
-            capo_medialive.types.ac4_center_mix_level.serialize_json(
+            capo_medialive.types.ac4_center_mix_level._serialize_json(
                 value["lo_ro_center_mix_level"]
             )
         )
@@ -154,7 +154,7 @@ def serialize_json(value: Ac4Settings) -> dict:
         import capo_medialive.types.ac4_surround_mix_level
 
         out["loRoSurroundMixLevel"] = (
-            capo_medialive.types.ac4_surround_mix_level.serialize_json(
+            capo_medialive.types.ac4_surround_mix_level._serialize_json(
                 value["lo_ro_surround_mix_level"]
             )
         )
@@ -162,7 +162,7 @@ def serialize_json(value: Ac4Settings) -> dict:
         import capo_medialive.types.ac4_center_mix_level
 
         out["ltRtCenterMixLevel"] = (
-            capo_medialive.types.ac4_center_mix_level.serialize_json(
+            capo_medialive.types.ac4_center_mix_level._serialize_json(
                 value["lt_rt_center_mix_level"]
             )
         )
@@ -170,7 +170,7 @@ def serialize_json(value: Ac4Settings) -> dict:
         import capo_medialive.types.ac4_surround_mix_level
 
         out["ltRtSurroundMixLevel"] = (
-            capo_medialive.types.ac4_surround_mix_level.serialize_json(
+            capo_medialive.types.ac4_surround_mix_level._serialize_json(
                 value["lt_rt_surround_mix_level"]
             )
         )
@@ -178,20 +178,20 @@ def serialize_json(value: Ac4Settings) -> dict:
         import capo_medialive.types.__list_of_ac4_presentation
 
         out["presentations"] = (
-            capo_medialive.types.__list_of_ac4_presentation.serialize_json(
+            capo_medialive.types.__list_of_ac4_presentation._serialize_json(
                 value["presentations"]
             )
         )
     if "stereo_downmix" in value:
         import capo_medialive.types.ac4_stereo_downmix
 
-        out["stereoDownmix"] = capo_medialive.types.ac4_stereo_downmix.serialize_json(
+        out["stereoDownmix"] = capo_medialive.types.ac4_stereo_downmix._serialize_json(
             value["stereo_downmix"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Ac4Settings:
+def _deserialize_json(data: dict) -> Ac4Settings:
     out: Ac4Settings = {}  # type: ignore[typeddict-item]
     if data.get("bitrate") is not None:
         out["bitrate"] = float(data["bitrate"])
@@ -201,7 +201,7 @@ def deserialize_json(data: dict) -> Ac4Settings:
         import capo_medialive.types.ac4_drc_profile
 
         out["dynamic_range_compression_flat_panel_tv"] = (
-            capo_medialive.types.ac4_drc_profile.deserialize_json(
+            capo_medialive.types.ac4_drc_profile._deserialize_json(
                 data["dynamicRangeCompressionFlatPanelTv"]
             )
         )
@@ -209,7 +209,7 @@ def deserialize_json(data: dict) -> Ac4Settings:
         import capo_medialive.types.ac4_drc_profile
 
         out["dynamic_range_compression_home_theater"] = (
-            capo_medialive.types.ac4_drc_profile.deserialize_json(
+            capo_medialive.types.ac4_drc_profile._deserialize_json(
                 data["dynamicRangeCompressionHomeTheater"]
             )
         )
@@ -217,7 +217,7 @@ def deserialize_json(data: dict) -> Ac4Settings:
         import capo_medialive.types.ac4_drc_profile
 
         out["dynamic_range_compression_portable_headphones"] = (
-            capo_medialive.types.ac4_drc_profile.deserialize_json(
+            capo_medialive.types.ac4_drc_profile._deserialize_json(
                 data["dynamicRangeCompressionPortableHeadphones"]
             )
         )
@@ -225,7 +225,7 @@ def deserialize_json(data: dict) -> Ac4Settings:
         import capo_medialive.types.ac4_drc_profile
 
         out["dynamic_range_compression_portable_speakers"] = (
-            capo_medialive.types.ac4_drc_profile.deserialize_json(
+            capo_medialive.types.ac4_drc_profile._deserialize_json(
                 data["dynamicRangeCompressionPortableSpeakers"]
             )
         )
@@ -233,7 +233,7 @@ def deserialize_json(data: dict) -> Ac4Settings:
         import capo_medialive.types.ac4_height_downmix_gain
 
         out["height_downmix_gain"] = (
-            capo_medialive.types.ac4_height_downmix_gain.deserialize_json(
+            capo_medialive.types.ac4_height_downmix_gain._deserialize_json(
                 data["heightDownmixGain"]
             )
         )
@@ -241,7 +241,7 @@ def deserialize_json(data: dict) -> Ac4Settings:
         import capo_medialive.types.ac4_height_downmix_target
 
         out["height_downmix_target"] = (
-            capo_medialive.types.ac4_height_downmix_target.deserialize_json(
+            capo_medialive.types.ac4_height_downmix_target._deserialize_json(
                 data["heightDownmixTarget"]
             )
         )
@@ -249,7 +249,7 @@ def deserialize_json(data: dict) -> Ac4Settings:
         import capo_medialive.types.ac4_center_mix_level
 
         out["lo_ro_center_mix_level"] = (
-            capo_medialive.types.ac4_center_mix_level.deserialize_json(
+            capo_medialive.types.ac4_center_mix_level._deserialize_json(
                 data["loRoCenterMixLevel"]
             )
         )
@@ -257,7 +257,7 @@ def deserialize_json(data: dict) -> Ac4Settings:
         import capo_medialive.types.ac4_surround_mix_level
 
         out["lo_ro_surround_mix_level"] = (
-            capo_medialive.types.ac4_surround_mix_level.deserialize_json(
+            capo_medialive.types.ac4_surround_mix_level._deserialize_json(
                 data["loRoSurroundMixLevel"]
             )
         )
@@ -265,7 +265,7 @@ def deserialize_json(data: dict) -> Ac4Settings:
         import capo_medialive.types.ac4_center_mix_level
 
         out["lt_rt_center_mix_level"] = (
-            capo_medialive.types.ac4_center_mix_level.deserialize_json(
+            capo_medialive.types.ac4_center_mix_level._deserialize_json(
                 data["ltRtCenterMixLevel"]
             )
         )
@@ -273,7 +273,7 @@ def deserialize_json(data: dict) -> Ac4Settings:
         import capo_medialive.types.ac4_surround_mix_level
 
         out["lt_rt_surround_mix_level"] = (
-            capo_medialive.types.ac4_surround_mix_level.deserialize_json(
+            capo_medialive.types.ac4_surround_mix_level._deserialize_json(
                 data["ltRtSurroundMixLevel"]
             )
         )
@@ -281,7 +281,7 @@ def deserialize_json(data: dict) -> Ac4Settings:
         import capo_medialive.types.__list_of_ac4_presentation
 
         out["presentations"] = (
-            capo_medialive.types.__list_of_ac4_presentation.deserialize_json(
+            capo_medialive.types.__list_of_ac4_presentation._deserialize_json(
                 data["presentations"]
             )
         )
@@ -289,7 +289,7 @@ def deserialize_json(data: dict) -> Ac4Settings:
         import capo_medialive.types.ac4_stereo_downmix
 
         out["stereo_downmix"] = (
-            capo_medialive.types.ac4_stereo_downmix.deserialize_json(
+            capo_medialive.types.ac4_stereo_downmix._deserialize_json(
                 data["stereoDownmix"]
             )
         )

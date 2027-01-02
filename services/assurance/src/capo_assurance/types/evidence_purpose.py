@@ -11,9 +11,9 @@ EvidencePurpose: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EvidencePurpose) -> str:
+def _serialize_cbor(value: EvidencePurpose) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> EvidencePurpose:
+def _deserialize_cbor(data: str) -> EvidencePurpose:
     return cast(EvidencePurpose, data)

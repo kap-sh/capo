@@ -24,7 +24,7 @@ class CreateCustomPluginResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateCustomPluginResponse:
+def _deserialize_json(data: dict) -> CreateCustomPluginResponse:
     out: CreateCustomPluginResponse = {}  # type: ignore[typeddict-item]
     if data.get("customPluginArn") is not None:
         out["custom_plugin_arn"] = data["customPluginArn"]

@@ -14,7 +14,7 @@ class CreateNamedQueryOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateNamedQueryOutput:
+def _deserialize_json(data: dict) -> CreateNamedQueryOutput:
     out: CreateNamedQueryOutput = {}  # type: ignore[typeddict-item]
     if data.get("NamedQueryId") is not None:
         out["named_query_id"] = data["NamedQueryId"]

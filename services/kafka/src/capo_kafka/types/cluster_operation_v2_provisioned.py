@@ -35,13 +35,13 @@ class ClusterOperationV2Provisioned(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ClusterOperationV2Provisioned:
+def _deserialize_json(data: dict) -> ClusterOperationV2Provisioned:
     out: ClusterOperationV2Provisioned = {}  # type: ignore[typeddict-item]
     if data.get("brokerTypeUpgradeInfo") is not None:
         import capo_kafka.types.broker_type_upgrade_info
 
         out["broker_type_upgrade_info"] = (
-            capo_kafka.types.broker_type_upgrade_info.deserialize_json(
+            capo_kafka.types.broker_type_upgrade_info._deserialize_json(
                 data["brokerTypeUpgradeInfo"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> ClusterOperationV2Provisioned:
         import capo_kafka.types.__list_of_cluster_operation_step
 
         out["operation_steps"] = (
-            capo_kafka.types.__list_of_cluster_operation_step.deserialize_json(
+            capo_kafka.types.__list_of_cluster_operation_step._deserialize_json(
                 data["operationSteps"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> ClusterOperationV2Provisioned:
         import capo_kafka.types.mutable_cluster_info
 
         out["source_cluster_info"] = (
-            capo_kafka.types.mutable_cluster_info.deserialize_json(
+            capo_kafka.types.mutable_cluster_info._deserialize_json(
                 data["sourceClusterInfo"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> ClusterOperationV2Provisioned:
         import capo_kafka.types.mutable_cluster_info
 
         out["target_cluster_info"] = (
-            capo_kafka.types.mutable_cluster_info.deserialize_json(
+            capo_kafka.types.mutable_cluster_info._deserialize_json(
                 data["targetClusterInfo"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> ClusterOperationV2Provisioned:
         import capo_kafka.types.vpc_connection_info
 
         out["vpc_connection_info"] = (
-            capo_kafka.types.vpc_connection_info.deserialize_json(
+            capo_kafka.types.vpc_connection_info._deserialize_json(
                 data["vpcConnectionInfo"]
             )
         )

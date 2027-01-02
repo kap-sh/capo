@@ -14,6 +14,6 @@ class GetManagedThingCapabilitiesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetManagedThingCapabilitiesRequest) -> dict:
+def _serialize_json(value: GetManagedThingCapabilitiesRequest) -> dict:
     out: dict = {}
     return out

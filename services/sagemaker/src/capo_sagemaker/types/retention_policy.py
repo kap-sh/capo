@@ -16,13 +16,13 @@ class RetentionPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RetentionPolicy) -> dict:
+def _serialize_aws_json_1_1(value: RetentionPolicy) -> dict:
     out: dict = {}
     if "home_efs_file_system" in value:
         import capo_sagemaker.types.retention_type
 
         out["HomeEfsFileSystem"] = (
-            capo_sagemaker.types.retention_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.retention_type._serialize_aws_json_1_1(
                 value["home_efs_file_system"]
             )
         )

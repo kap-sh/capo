@@ -9,9 +9,9 @@ SecondaryGids: TypeAlias = list["capo_transfer.types.posix_id.PosixId"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SecondaryGids) -> list:
+def _serialize_aws_json_1_1(value: SecondaryGids) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> SecondaryGids:
+def _deserialize_aws_json_1_1(data: list) -> SecondaryGids:
     return [item for item in data if item is not None]

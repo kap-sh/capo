@@ -27,6 +27,6 @@ class ListProxySessionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProxySessionsRequest) -> dict:
+def _serialize_json(value: ListProxySessionsRequest) -> dict:
     out: dict = {}
     return out

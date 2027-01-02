@@ -42,7 +42,7 @@ class ListResourceSnapshotsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListResourceSnapshotsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListResourceSnapshotsRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     if "max_results" in value:
@@ -54,7 +54,7 @@ def serialize_aws_json_1_0(value: ListResourceSnapshotsRequest) -> dict:
         import capo_partnercentral_selling.types.resource_type
 
         out["ResourceType"] = (
-            capo_partnercentral_selling.types.resource_type.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.resource_type._serialize_aws_json_1_0(
                 value["resource_type"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_0(value: ListResourceSnapshotsRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: ListResourceSnapshotsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ListResourceSnapshotsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "created_by" in value:
         out["created_by"] = "*** Sensitive Data Redacted ***"

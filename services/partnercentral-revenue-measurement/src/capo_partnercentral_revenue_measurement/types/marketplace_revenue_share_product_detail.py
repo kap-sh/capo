@@ -26,7 +26,7 @@ class MarketplaceRevenueShareProductDetail(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> MarketplaceRevenueShareProductDetail:
+def _deserialize_cbor(data: dict) -> MarketplaceRevenueShareProductDetail:
     out: MarketplaceRevenueShareProductDetail = {}  # type: ignore[typeddict-item]
     if data.get("ProductId") is not None:
         out["product_id"] = data["ProductId"]
@@ -40,20 +40,20 @@ def deserialize_cbor(data: dict) -> MarketplaceRevenueShareProductDetail:
         import capo_partnercentral_revenue_measurement.types.revenue_share_product_account_detail_list
 
         out["accounts"] = (
-            capo_partnercentral_revenue_measurement.types.revenue_share_product_account_detail_list.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.revenue_share_product_account_detail_list._deserialize_cbor(
                 data["Accounts"]
             )
         )
     return out
 
 
-def redact_sensitive(value: MarketplaceRevenueShareProductDetail) -> dict[str, Any]:
+def _redact_sensitive(value: MarketplaceRevenueShareProductDetail) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "accounts" in value:
         import capo_partnercentral_revenue_measurement.types.revenue_share_product_account_detail_list
 
         out["accounts"] = (
-            capo_partnercentral_revenue_measurement.types.revenue_share_product_account_detail_list.redact_sensitive(
+            capo_partnercentral_revenue_measurement.types.revenue_share_product_account_detail_list._redact_sensitive(
                 value["accounts"]
             )
         )

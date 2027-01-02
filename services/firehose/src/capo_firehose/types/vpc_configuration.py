@@ -20,18 +20,18 @@ class VpcConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VpcConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: VpcConfiguration) -> dict:
     out: dict = {}
     import capo_firehose.types.subnet_id_list
 
-    out["SubnetIds"] = capo_firehose.types.subnet_id_list.serialize_aws_json_1_1(
+    out["SubnetIds"] = capo_firehose.types.subnet_id_list._serialize_aws_json_1_1(
         value["subnet_ids"]
     )
     out["RoleARN"] = value["role_arn"]
     import capo_firehose.types.security_group_id_list
 
     out["SecurityGroupIds"] = (
-        capo_firehose.types.security_group_id_list.serialize_aws_json_1_1(
+        capo_firehose.types.security_group_id_list._serialize_aws_json_1_1(
             value["security_group_ids"]
         )
     )

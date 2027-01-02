@@ -34,7 +34,7 @@ class SsmDocumentConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SsmDocumentConfig) -> dict:
+def _serialize_aws_json_1_0(value: SsmDocumentConfig) -> dict:
     out: dict = {}
     if "cross_account_role" in value:
         out["crossAccountRole"] = value["cross_account_role"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_0(value: SsmDocumentConfig) -> dict:
     import capo_arc_region_switch.types.ssm_target_list
 
     out["targets"] = (
-        capo_arc_region_switch.types.ssm_target_list.serialize_aws_json_1_0(
+        capo_arc_region_switch.types.ssm_target_list._serialize_aws_json_1_0(
             value["targets"]
         )
     )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_0(value: SsmDocumentConfig) -> dict:
         import capo_arc_region_switch.types.ssm_document_parameters
 
         out["parameters"] = (
-            capo_arc_region_switch.types.ssm_document_parameters.serialize_aws_json_1_0(
+            capo_arc_region_switch.types.ssm_document_parameters._serialize_aws_json_1_0(
                 value["parameters"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_0(value: SsmDocumentConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SsmDocumentConfig:
+def _deserialize_aws_json_1_0(data: dict) -> SsmDocumentConfig:
     out: SsmDocumentConfig = {}  # type: ignore[typeddict-item]
     if data.get("crossAccountRole") is not None:
         out["cross_account_role"] = data["crossAccountRole"]
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_0(data: dict) -> SsmDocumentConfig:
         import capo_arc_region_switch.types.ssm_target_list
 
         out["targets"] = (
-            capo_arc_region_switch.types.ssm_target_list.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.ssm_target_list._deserialize_aws_json_1_0(
                 data["targets"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_0(data: dict) -> SsmDocumentConfig:
         import capo_arc_region_switch.types.ssm_document_parameters
 
         out["parameters"] = (
-            capo_arc_region_switch.types.ssm_document_parameters.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.ssm_document_parameters._deserialize_aws_json_1_0(
                 data["parameters"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_0(data: dict) -> SsmDocumentConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SsmDocumentConfig) -> dict:
+def _serialize_cbor(value: SsmDocumentConfig) -> dict:
     out: dict = {}
     if "cross_account_role" in value:
         out["crossAccountRole"] = value["cross_account_role"]
@@ -104,14 +104,14 @@ def serialize_cbor(value: SsmDocumentConfig) -> dict:
     out["documentArn"] = value["document_arn"]
     import capo_arc_region_switch.types.ssm_target_list
 
-    out["targets"] = capo_arc_region_switch.types.ssm_target_list.serialize_cbor(
+    out["targets"] = capo_arc_region_switch.types.ssm_target_list._serialize_cbor(
         value["targets"]
     )
     if "parameters" in value:
         import capo_arc_region_switch.types.ssm_document_parameters
 
         out["parameters"] = (
-            capo_arc_region_switch.types.ssm_document_parameters.serialize_cbor(
+            capo_arc_region_switch.types.ssm_document_parameters._serialize_cbor(
                 value["parameters"]
             )
         )
@@ -120,7 +120,7 @@ def serialize_cbor(value: SsmDocumentConfig) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> SsmDocumentConfig:
+def _deserialize_cbor(data: dict) -> SsmDocumentConfig:
     out: SsmDocumentConfig = {}  # type: ignore[typeddict-item]
     if data.get("crossAccountRole") is not None:
         out["cross_account_role"] = data["crossAccountRole"]
@@ -133,7 +133,7 @@ def deserialize_cbor(data: dict) -> SsmDocumentConfig:
     if data.get("targets") is not None:
         import capo_arc_region_switch.types.ssm_target_list
 
-        out["targets"] = capo_arc_region_switch.types.ssm_target_list.deserialize_cbor(
+        out["targets"] = capo_arc_region_switch.types.ssm_target_list._deserialize_cbor(
             data["targets"]
         )
     else:
@@ -142,7 +142,7 @@ def deserialize_cbor(data: dict) -> SsmDocumentConfig:
         import capo_arc_region_switch.types.ssm_document_parameters
 
         out["parameters"] = (
-            capo_arc_region_switch.types.ssm_document_parameters.deserialize_cbor(
+            capo_arc_region_switch.types.ssm_document_parameters._deserialize_cbor(
                 data["parameters"]
             )
         )

@@ -22,7 +22,7 @@ class EnvironmentResolvedAccount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentResolvedAccount) -> dict:
+def _serialize_json(value: EnvironmentResolvedAccount) -> dict:
     out: dict = {}
     out["awsAccountId"] = value["aws_account_id"]
     out["regionName"] = value["region_name"]
@@ -31,7 +31,7 @@ def serialize_json(value: EnvironmentResolvedAccount) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EnvironmentResolvedAccount:
+def _deserialize_json(data: dict) -> EnvironmentResolvedAccount:
     out: EnvironmentResolvedAccount = {}  # type: ignore[typeddict-item]
     if data.get("awsAccountId") is not None:
         out["aws_account_id"] = data["awsAccountId"]

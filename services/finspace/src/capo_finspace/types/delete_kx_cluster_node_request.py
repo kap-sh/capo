@@ -20,6 +20,6 @@ class DeleteKxClusterNodeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteKxClusterNodeRequest) -> dict:
+def _serialize_json(value: DeleteKxClusterNodeRequest) -> dict:
     out: dict = {}
     return out

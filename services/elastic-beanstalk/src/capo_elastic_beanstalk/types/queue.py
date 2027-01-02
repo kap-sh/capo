@@ -18,7 +18,7 @@ class Queue(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Queue:
+def _deserialize_query(el: Element) -> Queue:
     out: Queue = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:

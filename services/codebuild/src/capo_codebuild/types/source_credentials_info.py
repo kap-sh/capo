@@ -23,20 +23,20 @@ class SourceCredentialsInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SourceCredentialsInfo:
+def _deserialize_aws_json_1_1(data: dict) -> SourceCredentialsInfo:
     out: SourceCredentialsInfo = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("serverType") is not None:
         import capo_codebuild.types.server_type
 
-        out["server_type"] = capo_codebuild.types.server_type.deserialize_aws_json_1_1(
+        out["server_type"] = capo_codebuild.types.server_type._deserialize_aws_json_1_1(
             data["serverType"]
         )
     if data.get("authType") is not None:
         import capo_codebuild.types.auth_type
 
-        out["auth_type"] = capo_codebuild.types.auth_type.deserialize_aws_json_1_1(
+        out["auth_type"] = capo_codebuild.types.auth_type._deserialize_aws_json_1_1(
             data["authType"]
         )
     if data.get("resource") is not None:
@@ -45,20 +45,20 @@ def deserialize_aws_json_1_1(data: dict) -> SourceCredentialsInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SourceCredentialsInfo:
+def _deserialize_cbor(data: dict) -> SourceCredentialsInfo:
     out: SourceCredentialsInfo = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("serverType") is not None:
         import capo_codebuild.types.server_type
 
-        out["server_type"] = capo_codebuild.types.server_type.deserialize_cbor(
+        out["server_type"] = capo_codebuild.types.server_type._deserialize_cbor(
             data["serverType"]
         )
     if data.get("authType") is not None:
         import capo_codebuild.types.auth_type
 
-        out["auth_type"] = capo_codebuild.types.auth_type.deserialize_cbor(
+        out["auth_type"] = capo_codebuild.types.auth_type._deserialize_cbor(
             data["authType"]
         )
     if data.get("resource") is not None:

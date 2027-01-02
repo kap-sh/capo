@@ -36,7 +36,7 @@ class LambdaTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LambdaTarget:
+def _deserialize_aws_json_1_1(data: dict) -> LambdaTarget:
     out: LambdaTarget = {}  # type: ignore[typeddict-item]
     if data.get("deploymentId") is not None:
         out["deployment_id"] = data["deploymentId"]
@@ -47,20 +47,20 @@ def deserialize_aws_json_1_1(data: dict) -> LambdaTarget:
     if data.get("status") is not None:
         import capo_codedeploy.types.target_status
 
-        out["status"] = capo_codedeploy.types.target_status.deserialize_aws_json_1_1(
+        out["status"] = capo_codedeploy.types.target_status._deserialize_aws_json_1_1(
             data["status"]
         )
     if data.get("lastUpdatedAt") is not None:
         import capo_codedeploy.types.time
 
-        out["last_updated_at"] = capo_codedeploy.types.time.deserialize_aws_json_1_1(
+        out["last_updated_at"] = capo_codedeploy.types.time._deserialize_aws_json_1_1(
             data["lastUpdatedAt"]
         )
     if data.get("lifecycleEvents") is not None:
         import capo_codedeploy.types.lifecycle_event_list
 
         out["lifecycle_events"] = (
-            capo_codedeploy.types.lifecycle_event_list.deserialize_aws_json_1_1(
+            capo_codedeploy.types.lifecycle_event_list._deserialize_aws_json_1_1(
                 data["lifecycleEvents"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> LambdaTarget:
         import capo_codedeploy.types.lambda_function_info
 
         out["lambda_function_info"] = (
-            capo_codedeploy.types.lambda_function_info.deserialize_aws_json_1_1(
+            capo_codedeploy.types.lambda_function_info._deserialize_aws_json_1_1(
                 data["lambdaFunctionInfo"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> LambdaTarget:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LambdaTarget:
+def _deserialize_cbor(data: dict) -> LambdaTarget:
     out: LambdaTarget = {}  # type: ignore[typeddict-item]
     if data.get("deploymentId") is not None:
         out["deployment_id"] = data["deploymentId"]
@@ -87,20 +87,20 @@ def deserialize_cbor(data: dict) -> LambdaTarget:
     if data.get("status") is not None:
         import capo_codedeploy.types.target_status
 
-        out["status"] = capo_codedeploy.types.target_status.deserialize_cbor(
+        out["status"] = capo_codedeploy.types.target_status._deserialize_cbor(
             data["status"]
         )
     if data.get("lastUpdatedAt") is not None:
         import capo_codedeploy.types.time
 
-        out["last_updated_at"] = capo_codedeploy.types.time.deserialize_cbor(
+        out["last_updated_at"] = capo_codedeploy.types.time._deserialize_cbor(
             data["lastUpdatedAt"]
         )
     if data.get("lifecycleEvents") is not None:
         import capo_codedeploy.types.lifecycle_event_list
 
         out["lifecycle_events"] = (
-            capo_codedeploy.types.lifecycle_event_list.deserialize_cbor(
+            capo_codedeploy.types.lifecycle_event_list._deserialize_cbor(
                 data["lifecycleEvents"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_cbor(data: dict) -> LambdaTarget:
         import capo_codedeploy.types.lambda_function_info
 
         out["lambda_function_info"] = (
-            capo_codedeploy.types.lambda_function_info.deserialize_cbor(
+            capo_codedeploy.types.lambda_function_info._deserialize_cbor(
                 data["lambdaFunctionInfo"]
             )
         )

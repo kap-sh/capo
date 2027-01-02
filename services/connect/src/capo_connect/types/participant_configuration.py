@@ -14,12 +14,12 @@ class ParticipantConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParticipantConfiguration) -> dict:
+def _serialize_json(value: ParticipantConfiguration) -> dict:
     out: dict = {}
     if "response_mode" in value:
         import capo_connect.types.response_mode
 
-        out["ResponseMode"] = capo_connect.types.response_mode.serialize_json(
+        out["ResponseMode"] = capo_connect.types.response_mode._serialize_json(
             value["response_mode"]
         )
     return out

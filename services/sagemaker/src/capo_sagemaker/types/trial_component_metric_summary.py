@@ -36,7 +36,7 @@ class TrialComponentMetricSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TrialComponentMetricSummary:
+def _deserialize_aws_json_1_1(data: dict) -> TrialComponentMetricSummary:
     out: TrialComponentMetricSummary = {}  # type: ignore[typeddict-item]
     if data.get("MetricName") is not None:
         out["metric_name"] = data["MetricName"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrialComponentMetricSummary:
     if data.get("TimeStamp") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["time_stamp"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["time_stamp"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["TimeStamp"]
         )
     if data.get("Max") is not None:

@@ -16,7 +16,7 @@ class SipMediaApplicationLoggingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SipMediaApplicationLoggingConfiguration) -> dict:
+def _serialize_json(value: SipMediaApplicationLoggingConfiguration) -> dict:
     out: dict = {}
     if "enable_sip_media_application_message_logs" in value:
         out["EnableSipMediaApplicationMessageLogs"] = value[
@@ -25,7 +25,7 @@ def serialize_json(value: SipMediaApplicationLoggingConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SipMediaApplicationLoggingConfiguration:
+def _deserialize_json(data: dict) -> SipMediaApplicationLoggingConfiguration:
     out: SipMediaApplicationLoggingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("EnableSipMediaApplicationMessageLogs") is not None:
         out["enable_sip_media_application_message_logs"] = data[

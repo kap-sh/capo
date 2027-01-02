@@ -14,7 +14,7 @@ class SpellCorrectionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SpellCorrectionConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SpellCorrectionConfiguration) -> dict:
     out: dict = {}
     out["IncludeQuerySpellCheckSuggestions"] = value.get(
         "include_query_spell_check_suggestions", False

@@ -19,13 +19,13 @@ class ListForecastExportJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListForecastExportJobsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListForecastExportJobsResponse:
     out: ListForecastExportJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ForecastExportJobs") is not None:
         import capo_forecast.types.forecast_export_jobs
 
         out["forecast_export_jobs"] = (
-            capo_forecast.types.forecast_export_jobs.deserialize_aws_json_1_1(
+            capo_forecast.types.forecast_export_jobs._deserialize_aws_json_1_1(
                 data["ForecastExportJobs"]
             )
         )

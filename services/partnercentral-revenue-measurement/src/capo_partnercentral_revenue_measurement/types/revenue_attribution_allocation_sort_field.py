@@ -6,5 +6,5 @@ RevenueAttributionAllocationSortField: TypeAlias = Literal["EffectiveFrom",]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RevenueAttributionAllocationSortField) -> str:
+def _serialize_cbor(value: RevenueAttributionAllocationSortField) -> str:
     return value

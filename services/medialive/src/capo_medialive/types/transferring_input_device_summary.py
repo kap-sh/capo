@@ -23,7 +23,7 @@ class TransferringInputDeviceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TransferringInputDeviceSummary:
+def _deserialize_json(data: dict) -> TransferringInputDeviceSummary:
     out: TransferringInputDeviceSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> TransferringInputDeviceSummary:
         import capo_medialive.types.input_device_transfer_type
 
         out["transfer_type"] = (
-            capo_medialive.types.input_device_transfer_type.deserialize_json(
+            capo_medialive.types.input_device_transfer_type._deserialize_json(
                 data["transferType"]
             )
         )

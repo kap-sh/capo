@@ -16,14 +16,14 @@ class ProjectSourceVersion(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProjectSourceVersion) -> dict:
+def _serialize_aws_json_1_1(value: ProjectSourceVersion) -> dict:
     out: dict = {}
     out["sourceIdentifier"] = value["source_identifier"]
     out["sourceVersion"] = value["source_version"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProjectSourceVersion:
+def _deserialize_aws_json_1_1(data: dict) -> ProjectSourceVersion:
     out: ProjectSourceVersion = {}  # type: ignore[typeddict-item]
     if data.get("sourceIdentifier") is not None:
         out["source_identifier"] = data["sourceIdentifier"]
@@ -37,14 +37,14 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectSourceVersion:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProjectSourceVersion) -> dict:
+def _serialize_cbor(value: ProjectSourceVersion) -> dict:
     out: dict = {}
     out["sourceIdentifier"] = value["source_identifier"]
     out["sourceVersion"] = value["source_version"]
     return out
 
 
-def deserialize_cbor(data: dict) -> ProjectSourceVersion:
+def _deserialize_cbor(data: dict) -> ProjectSourceVersion:
     out: ProjectSourceVersion = {}  # type: ignore[typeddict-item]
     if data.get("sourceIdentifier") is not None:
         out["source_identifier"] = data["sourceIdentifier"]

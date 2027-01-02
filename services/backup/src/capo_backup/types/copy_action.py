@@ -16,24 +16,24 @@ class CopyAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CopyAction) -> dict:
+def _serialize_json(value: CopyAction) -> dict:
     out: dict = {}
     if "lifecycle" in value:
         import capo_backup.types.lifecycle
 
-        out["Lifecycle"] = capo_backup.types.lifecycle.serialize_json(
+        out["Lifecycle"] = capo_backup.types.lifecycle._serialize_json(
             value["lifecycle"]
         )
     out["DestinationBackupVaultArn"] = value["destination_backup_vault_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> CopyAction:
+def _deserialize_json(data: dict) -> CopyAction:
     out: CopyAction = {}  # type: ignore[typeddict-item]
     if data.get("Lifecycle") is not None:
         import capo_backup.types.lifecycle
 
-        out["lifecycle"] = capo_backup.types.lifecycle.deserialize_json(
+        out["lifecycle"] = capo_backup.types.lifecycle._deserialize_json(
             data["Lifecycle"]
         )
     if data.get("DestinationBackupVaultArn") is not None:

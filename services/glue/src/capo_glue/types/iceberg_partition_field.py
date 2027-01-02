@@ -22,7 +22,7 @@ class IcebergPartitionField(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IcebergPartitionField) -> dict:
+def _serialize_aws_json_1_1(value: IcebergPartitionField) -> dict:
     out: dict = {}
     out["SourceId"] = value.get("source_id", 0)
     out["Transform"] = value["transform"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: IcebergPartitionField) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IcebergPartitionField:
+def _deserialize_aws_json_1_1(data: dict) -> IcebergPartitionField:
     out: IcebergPartitionField = {}  # type: ignore[typeddict-item]
     if data.get("SourceId") is not None:
         out["source_id"] = data["SourceId"]

@@ -9,7 +9,7 @@ StatementList: TypeAlias = list["capo_redshift_data.types.statement_data.Stateme
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> StatementList:
+def _deserialize_aws_json_1_1(data: list) -> StatementList:
     import capo_redshift_data.types.statement_data
 
     out: StatementList = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> StatementList:
         if item is None:
             continue
         out.append(
-            capo_redshift_data.types.statement_data.deserialize_aws_json_1_1(item)
+            capo_redshift_data.types.statement_data._deserialize_aws_json_1_1(item)
         )
     return out

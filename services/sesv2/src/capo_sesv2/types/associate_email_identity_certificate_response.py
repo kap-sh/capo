@@ -8,6 +8,6 @@ class AssociateEmailIdentityCertificateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateEmailIdentityCertificateResponse:
+def _deserialize_json(data: dict) -> AssociateEmailIdentityCertificateResponse:
     out: AssociateEmailIdentityCertificateResponse = {}  # type: ignore[typeddict-item]
     return out

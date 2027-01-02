@@ -9,7 +9,7 @@ LaunchPaths: TypeAlias = list["capo_service_catalog.types.launch_path.LaunchPath
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> LaunchPaths:
+def _deserialize_aws_json_1_1(data: list) -> LaunchPaths:
     import capo_service_catalog.types.launch_path
 
     out: LaunchPaths = []
@@ -17,18 +17,18 @@ def deserialize_aws_json_1_1(data: list) -> LaunchPaths:
         if item is None:
             continue
         out.append(
-            capo_service_catalog.types.launch_path.deserialize_aws_json_1_1(item)
+            capo_service_catalog.types.launch_path._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> LaunchPaths:
+def _deserialize_cbor(data: list) -> LaunchPaths:
     import capo_service_catalog.types.launch_path
 
     out: LaunchPaths = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_service_catalog.types.launch_path.deserialize_cbor(item))
+        out.append(capo_service_catalog.types.launch_path._deserialize_cbor(item))
     return out

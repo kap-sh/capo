@@ -19,12 +19,12 @@ class ListReferenceStoresRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListReferenceStoresRequest) -> dict:
+def _serialize_json(value: ListReferenceStoresRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_omics.types.reference_store_filter
 
-        out["filter"] = capo_omics.types.reference_store_filter.serialize_json(
+        out["filter"] = capo_omics.types.reference_store_filter._serialize_json(
             value["filter"]
         )
     return out

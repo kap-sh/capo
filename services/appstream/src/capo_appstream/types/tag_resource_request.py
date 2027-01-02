@@ -17,24 +17,24 @@ class TagResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagResourceRequest) -> dict:
+def _serialize_aws_json_1_1(value: TagResourceRequest) -> dict:
     out: dict = {}
     if "resource_arn" in value:
         out["ResourceArn"] = value["resource_arn"]
     if "tags" in value:
         import capo_appstream.types.tags
 
-        out["Tags"] = capo_appstream.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_appstream.types.tags._serialize_aws_json_1_1(value["tags"])
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TagResourceRequest) -> dict:
+def _serialize_cbor(value: TagResourceRequest) -> dict:
     out: dict = {}
     if "resource_arn" in value:
         out["ResourceArn"] = value["resource_arn"]
     if "tags" in value:
         import capo_appstream.types.tags
 
-        out["Tags"] = capo_appstream.types.tags.serialize_cbor(value["tags"])
+        out["Tags"] = capo_appstream.types.tags._serialize_cbor(value["tags"])
     return out

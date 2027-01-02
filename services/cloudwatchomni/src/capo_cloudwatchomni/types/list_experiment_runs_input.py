@@ -19,7 +19,7 @@ class ListExperimentRunsInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListExperimentRunsInput) -> dict:
+def _serialize_cbor(value: ListExperimentRunsInput) -> dict:
     out: dict = {}
     out["experimentId"] = value["experiment_id"]
     if "max_results" in value:

@@ -19,7 +19,7 @@ class WeightedTargetGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WeightedTargetGroup) -> dict:
+def _serialize_json(value: WeightedTargetGroup) -> dict:
     out: dict = {}
     out["targetGroupIdentifier"] = value["target_group_identifier"]
     if "weight" in value:
@@ -27,7 +27,7 @@ def serialize_json(value: WeightedTargetGroup) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WeightedTargetGroup:
+def _deserialize_json(data: dict) -> WeightedTargetGroup:
     out: WeightedTargetGroup = {}  # type: ignore[typeddict-item]
     if data.get("targetGroupIdentifier") is not None:
         out["target_group_identifier"] = data["targetGroupIdentifier"]

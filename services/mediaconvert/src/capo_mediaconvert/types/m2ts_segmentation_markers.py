@@ -14,9 +14,9 @@ M2tsSegmentationMarkers: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: M2tsSegmentationMarkers) -> str:
+def _serialize_json(value: M2tsSegmentationMarkers) -> str:
     return value
 
 
-def deserialize_json(data: str) -> M2tsSegmentationMarkers:
+def _deserialize_json(data: str) -> M2tsSegmentationMarkers:
     return cast(M2tsSegmentationMarkers, data)

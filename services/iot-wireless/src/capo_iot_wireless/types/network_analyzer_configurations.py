@@ -20,7 +20,7 @@ class NetworkAnalyzerConfigurations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkAnalyzerConfigurations:
+def _deserialize_json(data: dict) -> NetworkAnalyzerConfigurations:
     out: NetworkAnalyzerConfigurations = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

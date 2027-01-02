@@ -11,21 +11,21 @@ __listOfOutputLocationRef: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfOutputLocationRef) -> list:
+def _serialize_json(value: __listOfOutputLocationRef) -> list:
     import capo_medialive.types.output_location_ref
 
     out: list = []
     for item in value:
-        out.append(capo_medialive.types.output_location_ref.serialize_json(item))
+        out.append(capo_medialive.types.output_location_ref._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfOutputLocationRef:
+def _deserialize_json(data: list) -> __listOfOutputLocationRef:
     import capo_medialive.types.output_location_ref
 
     out: __listOfOutputLocationRef = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_medialive.types.output_location_ref.deserialize_json(item))
+        out.append(capo_medialive.types.output_location_ref._deserialize_json(item))
     return out

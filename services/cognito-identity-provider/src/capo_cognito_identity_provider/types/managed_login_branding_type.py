@@ -48,7 +48,7 @@ class ManagedLoginBrandingType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ManagedLoginBrandingType:
+def _deserialize_aws_json_1_1(data: dict) -> ManagedLoginBrandingType:
     out: ManagedLoginBrandingType = {}  # type: ignore[typeddict-item]
     if data.get("ManagedLoginBrandingId") is not None:
         out["managed_login_branding_id"] = data["ManagedLoginBrandingId"]
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedLoginBrandingType:
         import capo_cognito_identity_provider.types.asset_list_type
 
         out["assets"] = (
-            capo_cognito_identity_provider.types.asset_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.asset_list_type._deserialize_aws_json_1_1(
                 data["Assets"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedLoginBrandingType:
         import capo_cognito_identity_provider.types.date_type
 
         out["creation_date"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.date_type._deserialize_aws_json_1_1(
                 data["CreationDate"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedLoginBrandingType:
         import capo_cognito_identity_provider.types.date_type
 
         out["last_modified_date"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.date_type._deserialize_aws_json_1_1(
                 data["LastModifiedDate"]
             )
         )

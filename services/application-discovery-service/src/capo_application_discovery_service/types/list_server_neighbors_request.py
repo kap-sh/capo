@@ -32,7 +32,7 @@ class ListServerNeighborsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListServerNeighborsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListServerNeighborsRequest) -> dict:
     out: dict = {}
     out["configurationId"] = value["configuration_id"]
     if "port_information_needed" in value:
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: ListServerNeighborsRequest) -> dict:
         import capo_application_discovery_service.types.configuration_id_list
 
         out["neighborConfigurationIds"] = (
-            capo_application_discovery_service.types.configuration_id_list.serialize_aws_json_1_1(
+            capo_application_discovery_service.types.configuration_id_list._serialize_aws_json_1_1(
                 value["neighbor_configuration_ids"]
             )
         )

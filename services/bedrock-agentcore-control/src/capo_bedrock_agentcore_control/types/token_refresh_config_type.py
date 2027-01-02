@@ -14,13 +14,13 @@ class TokenRefreshConfigType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TokenRefreshConfigType) -> dict:
+def _serialize_json(value: TokenRefreshConfigType) -> dict:
     out: dict = {}
     out["refreshBeforeExpirySeconds"] = value["refresh_before_expiry_seconds"]
     return out
 
 
-def deserialize_json(data: dict) -> TokenRefreshConfigType:
+def _deserialize_json(data: dict) -> TokenRefreshConfigType:
     out: TokenRefreshConfigType = {}  # type: ignore[typeddict-item]
     if data.get("refreshBeforeExpirySeconds") is not None:
         out["refresh_before_expiry_seconds"] = data["refreshBeforeExpirySeconds"]

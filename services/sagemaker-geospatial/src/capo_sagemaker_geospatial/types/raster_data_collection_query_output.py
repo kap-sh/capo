@@ -35,7 +35,7 @@ class RasterDataCollectionQueryOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RasterDataCollectionQueryOutput:
+def _deserialize_json(data: dict) -> RasterDataCollectionQueryOutput:
     out: RasterDataCollectionQueryOutput = {}  # type: ignore[typeddict-item]
     if data.get("RasterDataCollectionArn") is not None:
         out["raster_data_collection_arn"] = data["RasterDataCollectionArn"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> RasterDataCollectionQueryOutput:
         import capo_sagemaker_geospatial.types.time_range_filter_output
 
         out["time_range_filter"] = (
-            capo_sagemaker_geospatial.types.time_range_filter_output.deserialize_json(
+            capo_sagemaker_geospatial.types.time_range_filter_output._deserialize_json(
                 data["TimeRangeFilter"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> RasterDataCollectionQueryOutput:
         import capo_sagemaker_geospatial.types.area_of_interest
 
         out["area_of_interest"] = (
-            capo_sagemaker_geospatial.types.area_of_interest.deserialize_json(
+            capo_sagemaker_geospatial.types.area_of_interest._deserialize_json(
                 data["AreaOfInterest"]
             )
         )
@@ -69,14 +69,14 @@ def deserialize_json(data: dict) -> RasterDataCollectionQueryOutput:
         import capo_sagemaker_geospatial.types.property_filters
 
         out["property_filters"] = (
-            capo_sagemaker_geospatial.types.property_filters.deserialize_json(
+            capo_sagemaker_geospatial.types.property_filters._deserialize_json(
                 data["PropertyFilters"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RasterDataCollectionQueryOutput) -> dict[str, Any]:
+def _redact_sensitive(value: RasterDataCollectionQueryOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "time_range_filter" in value:
         out["time_range_filter"] = "*** Sensitive Data Redacted ***"
@@ -84,7 +84,7 @@ def redact_sensitive(value: RasterDataCollectionQueryOutput) -> dict[str, Any]:
         import capo_sagemaker_geospatial.types.area_of_interest
 
         out["area_of_interest"] = (
-            capo_sagemaker_geospatial.types.area_of_interest.redact_sensitive(
+            capo_sagemaker_geospatial.types.area_of_interest._redact_sensitive(
                 value["area_of_interest"]
             )
         )

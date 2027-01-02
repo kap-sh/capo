@@ -11,7 +11,7 @@ AssessmentFrameworkShareRequestList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssessmentFrameworkShareRequestList:
+def _deserialize_json(data: list) -> AssessmentFrameworkShareRequestList:
     import capo_auditmanager.types.assessment_framework_share_request
 
     out: AssessmentFrameworkShareRequestList = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> AssessmentFrameworkShareRequestList:
         if item is None:
             continue
         out.append(
-            capo_auditmanager.types.assessment_framework_share_request.deserialize_json(
+            capo_auditmanager.types.assessment_framework_share_request._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: AssessmentFrameworkShareRequestList) -> list[Any]:
+def _redact_sensitive(value: AssessmentFrameworkShareRequestList) -> list[Any]:
     import capo_auditmanager.types.assessment_framework_share_request
 
     return [
-        capo_auditmanager.types.assessment_framework_share_request.redact_sensitive(
+        capo_auditmanager.types.assessment_framework_share_request._redact_sensitive(
             item
         )
         for item in value

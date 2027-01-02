@@ -30,7 +30,7 @@ class ListModelsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListModelsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListModelsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -39,8 +39,10 @@ def serialize_aws_json_1_0(value: ListModelsRequest) -> dict:
     if "status" in value:
         import capo_lookoutequipment.types.model_status
 
-        out["Status"] = capo_lookoutequipment.types.model_status.serialize_aws_json_1_0(
-            value["status"]
+        out["Status"] = (
+            capo_lookoutequipment.types.model_status._serialize_aws_json_1_0(
+                value["status"]
+            )
         )
     if "model_name_begins_with" in value:
         out["ModelNameBeginsWith"] = value["model_name_begins_with"]

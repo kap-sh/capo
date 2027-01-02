@@ -25,7 +25,7 @@ class GetMLEndpointOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMLEndpointOutput:
+def _deserialize_json(data: dict) -> GetMLEndpointOutput:
     out: GetMLEndpointOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> GetMLEndpointOutput:
         import capo_neptunedata.types.ml_resource_definition
 
         out["endpoint"] = (
-            capo_neptunedata.types.ml_resource_definition.deserialize_json(
+            capo_neptunedata.types.ml_resource_definition._deserialize_json(
                 data["endpoint"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> GetMLEndpointOutput:
         import capo_neptunedata.types.ml_config_definition
 
         out["endpoint_config"] = (
-            capo_neptunedata.types.ml_config_definition.deserialize_json(
+            capo_neptunedata.types.ml_config_definition._deserialize_json(
                 data["endpointConfig"]
             )
         )

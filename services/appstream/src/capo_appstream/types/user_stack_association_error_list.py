@@ -11,7 +11,7 @@ UserStackAssociationErrorList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> UserStackAssociationErrorList:
+def _deserialize_aws_json_1_1(data: list) -> UserStackAssociationErrorList:
     import capo_appstream.types.user_stack_association_error
 
     out: UserStackAssociationErrorList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> UserStackAssociationErrorList:
         if item is None:
             continue
         out.append(
-            capo_appstream.types.user_stack_association_error.deserialize_aws_json_1_1(
+            capo_appstream.types.user_stack_association_error._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> UserStackAssociationErrorList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> UserStackAssociationErrorList:
+def _deserialize_cbor(data: list) -> UserStackAssociationErrorList:
     import capo_appstream.types.user_stack_association_error
 
     out: UserStackAssociationErrorList = []
@@ -35,15 +35,15 @@ def deserialize_cbor(data: list) -> UserStackAssociationErrorList:
         if item is None:
             continue
         out.append(
-            capo_appstream.types.user_stack_association_error.deserialize_cbor(item)
+            capo_appstream.types.user_stack_association_error._deserialize_cbor(item)
         )
     return out
 
 
-def redact_sensitive(value: UserStackAssociationErrorList) -> list[Any]:
+def _redact_sensitive(value: UserStackAssociationErrorList) -> list[Any]:
     import capo_appstream.types.user_stack_association_error
 
     return [
-        capo_appstream.types.user_stack_association_error.redact_sensitive(item)
+        capo_appstream.types.user_stack_association_error._redact_sensitive(item)
         for item in value
     ]

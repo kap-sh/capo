@@ -10,9 +10,9 @@ SrtStylePassthrough: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SrtStylePassthrough) -> str:
+def _serialize_json(value: SrtStylePassthrough) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SrtStylePassthrough:
+def _deserialize_json(data: str) -> SrtStylePassthrough:
     return cast(SrtStylePassthrough, data)

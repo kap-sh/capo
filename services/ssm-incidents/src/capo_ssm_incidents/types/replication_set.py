@@ -32,14 +32,14 @@ class ReplicationSet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReplicationSet:
+def _deserialize_json(data: dict) -> ReplicationSet:
     out: ReplicationSet = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("regionMap") is not None:
         import capo_ssm_incidents.types.region_info_map
 
-        out["region_map"] = capo_ssm_incidents.types.region_info_map.deserialize_json(
+        out["region_map"] = capo_ssm_incidents.types.region_info_map._deserialize_json(
             data["regionMap"]
         )
     else:
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> ReplicationSet:
         import capo_ssm_incidents.types._prelude.timestamp
 
         out["created_time"] = (
-            capo_ssm_incidents.types._prelude.timestamp.deserialize_json(
+            capo_ssm_incidents.types._prelude.timestamp._deserialize_json(
                 data["createdTime"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> ReplicationSet:
         import capo_ssm_incidents.types._prelude.timestamp
 
         out["last_modified_time"] = (
-            capo_ssm_incidents.types._prelude.timestamp.deserialize_json(
+            capo_ssm_incidents.types._prelude.timestamp._deserialize_json(
                 data["lastModifiedTime"]
             )
         )

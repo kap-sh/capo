@@ -150,7 +150,7 @@ class rbinClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[rbinClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -235,7 +235,7 @@ class rbinClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRule")
         )
         input_: capo_rbin.types.create_rule_request.CreateRuleRequest = {
@@ -294,7 +294,7 @@ class rbinClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRule")
         )
         input_: capo_rbin.types.delete_rule_request.DeleteRuleRequest = {
@@ -339,7 +339,7 @@ class rbinClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRule")
         )
         input_: capo_rbin.types.get_rule_request.GetRuleRequest = {
@@ -395,7 +395,7 @@ class rbinClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRules")
         )
         input_: capo_rbin.types.list_rules_request.ListRulesRequest = {
@@ -484,7 +484,7 @@ class rbinClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_rbin.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -532,7 +532,7 @@ class rbinClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("LockRule")
         )
         input_: capo_rbin.types.lock_rule_request.LockRuleRequest = {
@@ -583,7 +583,7 @@ class rbinClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_rbin.types.tag_resource_request.TagResourceRequest = {
@@ -632,7 +632,7 @@ class rbinClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UnlockRule")
         )
         input_: capo_rbin.types.unlock_rule_request.UnlockRuleRequest = {
@@ -681,7 +681,7 @@ class rbinClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_rbin.types.untag_resource_request.UntagResourceRequest = {
@@ -745,7 +745,7 @@ class rbinClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRule")
         )
         input_: capo_rbin.types.update_rule_request.UpdateRuleRequest = {

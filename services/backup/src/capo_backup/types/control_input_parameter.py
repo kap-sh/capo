@@ -17,7 +17,7 @@ class ControlInputParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlInputParameter) -> dict:
+def _serialize_json(value: ControlInputParameter) -> dict:
     out: dict = {}
     if "parameter_name" in value:
         out["ParameterName"] = value["parameter_name"]
@@ -26,7 +26,7 @@ def serialize_json(value: ControlInputParameter) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ControlInputParameter:
+def _deserialize_json(data: dict) -> ControlInputParameter:
     out: ControlInputParameter = {}  # type: ignore[typeddict-item]
     if data.get("ParameterName") is not None:
         out["parameter_name"] = data["ParameterName"]

@@ -36,7 +36,7 @@ class ModifyRedshiftIdcApplicationMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyRedshiftIdcApplicationMessage,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -60,7 +60,7 @@ def serialize_query(
     if "authorized_token_issuer_list" in value:
         import capo_redshift.types.authorized_token_issuer_list
 
-        capo_redshift.types.authorized_token_issuer_list.serialize_query(
+        capo_redshift.types.authorized_token_issuer_list._serialize_query(
             value["authorized_token_issuer_list"],
             pairs,
             f"{key_prefix}AuthorizedTokenIssuerList",
@@ -68,6 +68,6 @@ def serialize_query(
     if "service_integrations" in value:
         import capo_redshift.types.service_integration_list
 
-        capo_redshift.types.service_integration_list.serialize_query(
+        capo_redshift.types.service_integration_list._serialize_query(
             value["service_integrations"], pairs, f"{key_prefix}ServiceIntegrations"
         )

@@ -16,6 +16,6 @@ class GetCollaborationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCollaborationInput) -> dict:
+def _serialize_json(value: GetCollaborationInput) -> dict:
     out: dict = {}
     return out

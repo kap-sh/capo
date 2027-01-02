@@ -43,7 +43,7 @@ class VoiceConnectorGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VoiceConnectorGroup:
+def _deserialize_json(data: dict) -> VoiceConnectorGroup:
     out: VoiceConnectorGroup = {}  # type: ignore[typeddict-item]
     if data.get("VoiceConnectorGroupId") is not None:
         out["voice_connector_group_id"] = data["VoiceConnectorGroupId"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> VoiceConnectorGroup:
         import capo_chime_sdk_voice.types.voice_connector_item_list
 
         out["voice_connector_items"] = (
-            capo_chime_sdk_voice.types.voice_connector_item_list.deserialize_json(
+            capo_chime_sdk_voice.types.voice_connector_item_list._deserialize_json(
                 data["VoiceConnectorItems"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> VoiceConnectorGroup:
         import capo_chime_sdk_voice.types.iso8601_timestamp
 
         out["created_timestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_voice.types.iso8601_timestamp._deserialize_json(
                 data["CreatedTimestamp"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> VoiceConnectorGroup:
         import capo_chime_sdk_voice.types.iso8601_timestamp
 
         out["updated_timestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_voice.types.iso8601_timestamp._deserialize_json(
                 data["UpdatedTimestamp"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> VoiceConnectorGroup:
         import capo_chime_sdk_voice.types.call_distribution_type
 
         out["call_distribution_type"] = (
-            capo_chime_sdk_voice.types.call_distribution_type.deserialize_json(
+            capo_chime_sdk_voice.types.call_distribution_type._deserialize_json(
                 data["CallDistributionType"]
             )
         )

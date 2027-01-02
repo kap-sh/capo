@@ -27,7 +27,7 @@ class RouteTollPriceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteTollPriceSummary:
+def _deserialize_json(data: dict) -> RouteTollPriceSummary:
     out: RouteTollPriceSummary = {}  # type: ignore[typeddict-item]
     if data.get("Currency") is not None:
         out["currency"] = data["Currency"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> RouteTollPriceSummary:
         import capo_geo_routes.types.route_toll_price_value_range
 
         out["range_value"] = (
-            capo_geo_routes.types.route_toll_price_value_range.deserialize_json(
+            capo_geo_routes.types.route_toll_price_value_range._deserialize_json(
                 data["RangeValue"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> RouteTollPriceSummary:
     return out
 
 
-def redact_sensitive(value: RouteTollPriceSummary) -> dict[str, Any]:
+def _redact_sensitive(value: RouteTollPriceSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "estimate" in value:
         out["estimate"] = "*** Sensitive Data Redacted ***"
@@ -66,7 +66,7 @@ def redact_sensitive(value: RouteTollPriceSummary) -> dict[str, Any]:
         import capo_geo_routes.types.route_toll_price_value_range
 
         out["range_value"] = (
-            capo_geo_routes.types.route_toll_price_value_range.redact_sensitive(
+            capo_geo_routes.types.route_toll_price_value_range._redact_sensitive(
                 value["range_value"]
             )
         )

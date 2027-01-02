@@ -11,7 +11,7 @@ __listOfConnectorOperationSummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfConnectorOperationSummary:
+def _deserialize_json(data: list) -> __listOfConnectorOperationSummary:
     import capo_kafkaconnect.types.connector_operation_summary
 
     out: __listOfConnectorOperationSummary = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> __listOfConnectorOperationSummary:
         if item is None:
             continue
         out.append(
-            capo_kafkaconnect.types.connector_operation_summary.deserialize_json(item)
+            capo_kafkaconnect.types.connector_operation_summary._deserialize_json(item)
         )
     return out

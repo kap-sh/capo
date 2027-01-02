@@ -34,19 +34,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterException":
-            raise capo_eks.errors.invalid_parameter_exception.InvalidParameterException.from_json(
+            raise capo_eks.errors.invalid_parameter_exception.InvalidParameterException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_eks.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_eks.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_eks.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_eks.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ServerException":
-            raise capo_eks.errors.server_exception.ServerException.from_json(
+            raise capo_eks.errors.server_exception.ServerException._from_json(
                 data, message, response=response
             )
         case _:
@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_eks.types.describe_insight_response.DescribeInsightResponse:
     out: capo_eks.types.describe_insight_response.DescribeInsightResponse = (
-        capo_eks.types.describe_insight_response.deserialize_json(
+        capo_eks.types.describe_insight_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -68,7 +68,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_eks.types.describe_insight_response.DescribeInsightResponse:
     out: capo_eks.types.describe_insight_response.DescribeInsightResponse = (
-        capo_eks.types.describe_insight_response.deserialize_json(
+        capo_eks.types.describe_insight_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

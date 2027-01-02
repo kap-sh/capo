@@ -8,19 +8,19 @@ ProtocolValue: TypeAlias = Literal["gre",]
 
 
 # --- ec2Query ser/de ---
-def to_ec2_query_text(value: ProtocolValue) -> str:
+def _to_ec2_query_text(value: ProtocolValue) -> str:
     return value
 
 
-def from_ec2_query_text(text: str) -> ProtocolValue:
+def _from_ec2_query_text(text: str) -> ProtocolValue:
     return cast(ProtocolValue, text)
 
 
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ProtocolValue, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_ec2_query_text(value)))
+    pairs.append((prefix, _to_ec2_query_text(value)))
 
 
-def deserialize_ec2_query(el: Element) -> ProtocolValue:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> ProtocolValue:
+    return _from_ec2_query_text(el.text or "")

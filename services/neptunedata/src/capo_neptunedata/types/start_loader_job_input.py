@@ -45,35 +45,35 @@ class StartLoaderJobInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartLoaderJobInput) -> dict:
+def _serialize_json(value: StartLoaderJobInput) -> dict:
     out: dict = {}
     out["source"] = value["source"]
     import capo_neptunedata.types.format
 
-    out["format"] = capo_neptunedata.types.format.serialize_json(value["format"])
+    out["format"] = capo_neptunedata.types.format._serialize_json(value["format"])
     import capo_neptunedata.types.s3_bucket_region
 
-    out["region"] = capo_neptunedata.types.s3_bucket_region.serialize_json(
+    out["region"] = capo_neptunedata.types.s3_bucket_region._serialize_json(
         value["s3_bucket_region"]
     )
     out["iamRoleArn"] = value["iam_role_arn"]
     if "mode" in value:
         import capo_neptunedata.types.mode
 
-        out["mode"] = capo_neptunedata.types.mode.serialize_json(value["mode"])
+        out["mode"] = capo_neptunedata.types.mode._serialize_json(value["mode"])
     if "fail_on_error" in value:
         out["failOnError"] = value["fail_on_error"]
     if "parallelism" in value:
         import capo_neptunedata.types.parallelism
 
-        out["parallelism"] = capo_neptunedata.types.parallelism.serialize_json(
+        out["parallelism"] = capo_neptunedata.types.parallelism._serialize_json(
             value["parallelism"]
         )
     if "parser_configuration" in value:
         import capo_neptunedata.types.string_valued_map
 
         out["parserConfiguration"] = (
-            capo_neptunedata.types.string_valued_map.serialize_json(
+            capo_neptunedata.types.string_valued_map._serialize_json(
                 value["parser_configuration"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_json(value: StartLoaderJobInput) -> dict:
     if "dependencies" in value:
         import capo_neptunedata.types.string_list
 
-        out["dependencies"] = capo_neptunedata.types.string_list.serialize_json(
+        out["dependencies"] = capo_neptunedata.types.string_list._serialize_json(
             value["dependencies"]
         )
     if "user_provided_edge_ids" in value:

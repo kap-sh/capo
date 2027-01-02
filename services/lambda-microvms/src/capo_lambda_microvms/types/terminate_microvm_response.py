@@ -8,6 +8,6 @@ class TerminateMicrovmResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TerminateMicrovmResponse:
+def _deserialize_json(data: dict) -> TerminateMicrovmResponse:
     out: TerminateMicrovmResponse = {}  # type: ignore[typeddict-item]
     return out

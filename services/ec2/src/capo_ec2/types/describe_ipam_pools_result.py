@@ -19,7 +19,7 @@ class DescribeIpamPoolsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeIpamPoolsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeIpamPoolsResult:
     out: DescribeIpamPoolsResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")
     if child_next_token is not None:
@@ -28,7 +28,7 @@ def deserialize_ec2_query(el: Element) -> DescribeIpamPoolsResult:
     if child_ipam_pools is not None:
         import capo_ec2.types.ipam_pool_set
 
-        out["ipam_pools"] = capo_ec2.types.ipam_pool_set.deserialize_ec2_query(
+        out["ipam_pools"] = capo_ec2.types.ipam_pool_set._deserialize_ec2_query(
             child_ipam_pools
         )
     return out

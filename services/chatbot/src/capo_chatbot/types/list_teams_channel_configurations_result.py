@@ -19,7 +19,7 @@ class ListTeamsChannelConfigurationsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTeamsChannelConfigurationsResult:
+def _deserialize_json(data: dict) -> ListTeamsChannelConfigurationsResult:
     out: ListTeamsChannelConfigurationsResult = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,20 +27,20 @@ def deserialize_json(data: dict) -> ListTeamsChannelConfigurationsResult:
         import capo_chatbot.types.team_channel_configurations_list
 
         out["team_channel_configurations"] = (
-            capo_chatbot.types.team_channel_configurations_list.deserialize_json(
+            capo_chatbot.types.team_channel_configurations_list._deserialize_json(
                 data["TeamChannelConfigurations"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ListTeamsChannelConfigurationsResult) -> dict[str, Any]:
+def _redact_sensitive(value: ListTeamsChannelConfigurationsResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "team_channel_configurations" in value:
         import capo_chatbot.types.team_channel_configurations_list
 
         out["team_channel_configurations"] = (
-            capo_chatbot.types.team_channel_configurations_list.redact_sensitive(
+            capo_chatbot.types.team_channel_configurations_list._redact_sensitive(
                 value["team_channel_configurations"]
             )
         )

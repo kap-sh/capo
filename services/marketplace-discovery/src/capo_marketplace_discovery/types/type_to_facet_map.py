@@ -13,7 +13,7 @@ TypeToFacetMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TypeToFacetMap:
+def _deserialize_json(data: dict) -> TypeToFacetMap:
     out: TypeToFacetMap = {}
     for key, value in data.items():
         import capo_marketplace_discovery.types.search_facet_type
@@ -23,6 +23,6 @@ def deserialize_json(data: dict) -> TypeToFacetMap:
         import capo_marketplace_discovery.types.listing_facet_list
 
         out[
-            capo_marketplace_discovery.types.search_facet_type.deserialize_json(key)
-        ] = capo_marketplace_discovery.types.listing_facet_list.deserialize_json(value)
+            capo_marketplace_discovery.types.search_facet_type._deserialize_json(key)
+        ] = capo_marketplace_discovery.types.listing_facet_list._deserialize_json(value)
     return out

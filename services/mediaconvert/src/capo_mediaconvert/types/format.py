@@ -25,5 +25,5 @@ Format: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> Format:
+def _deserialize_json(data: str) -> Format:
     return cast(Format, data)

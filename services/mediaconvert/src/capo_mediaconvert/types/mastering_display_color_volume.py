@@ -33,7 +33,7 @@ class MasteringDisplayColorVolume(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MasteringDisplayColorVolume:
+def _deserialize_json(data: dict) -> MasteringDisplayColorVolume:
     out: MasteringDisplayColorVolume = {}  # type: ignore[typeddict-item]
     if data.get("bluePrimaryX") is not None:
         out["blue_primary_x"] = data["bluePrimaryX"]

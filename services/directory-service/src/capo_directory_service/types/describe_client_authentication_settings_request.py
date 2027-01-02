@@ -25,14 +25,14 @@ class DescribeClientAuthenticationSettingsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeClientAuthenticationSettingsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeClientAuthenticationSettingsRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     if "type" in value:
         import capo_directory_service.types.client_authentication_type
 
         out["Type"] = (
-            capo_directory_service.types.client_authentication_type.serialize_aws_json_1_1(
+            capo_directory_service.types.client_authentication_type._serialize_aws_json_1_1(
                 value["type"]
             )
         )
@@ -44,14 +44,14 @@ def serialize_aws_json_1_1(value: DescribeClientAuthenticationSettingsRequest) -
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeClientAuthenticationSettingsRequest) -> dict:
+def _serialize_cbor(value: DescribeClientAuthenticationSettingsRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     if "type" in value:
         import capo_directory_service.types.client_authentication_type
 
         out["Type"] = (
-            capo_directory_service.types.client_authentication_type.serialize_cbor(
+            capo_directory_service.types.client_authentication_type._serialize_cbor(
                 value["type"]
             )
         )

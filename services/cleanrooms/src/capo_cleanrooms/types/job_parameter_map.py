@@ -13,14 +13,14 @@ JobParameterMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: JobParameterMap) -> dict:
+def _serialize_json(input_to_serialize: JobParameterMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> JobParameterMap:
+def _deserialize_json(data: dict) -> JobParameterMap:
     out: JobParameterMap = {}
     for key, value in data.items():
         if value is None:

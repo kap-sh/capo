@@ -11,7 +11,7 @@ CloudConnectorSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CloudConnectorSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> CloudConnectorSummaryList:
     import capo_ssm.types.cloud_connector_summary
 
     out: CloudConnectorSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> CloudConnectorSummaryList:
         if item is None:
             continue
         out.append(
-            capo_ssm.types.cloud_connector_summary.deserialize_aws_json_1_1(item)
+            capo_ssm.types.cloud_connector_summary._deserialize_aws_json_1_1(item)
         )
     return out

@@ -22,7 +22,7 @@ class UpdateProfileResourceAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProfileResourceAssociationRequest) -> dict:
+def _serialize_json(value: UpdateProfileResourceAssociationRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]

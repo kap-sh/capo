@@ -21,12 +21,12 @@ class PutCapacityAssignmentConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutCapacityAssignmentConfigurationInput) -> dict:
+def _serialize_json(value: PutCapacityAssignmentConfigurationInput) -> dict:
     out: dict = {}
     import capo_athena.types.capacity_assignments_list
 
     out["CapacityAssignments"] = (
-        capo_athena.types.capacity_assignments_list.serialize_json(
+        capo_athena.types.capacity_assignments_list._serialize_json(
             value["capacity_assignments"]
         )
     )

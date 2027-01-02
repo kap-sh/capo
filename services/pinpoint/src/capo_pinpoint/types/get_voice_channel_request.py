@@ -14,6 +14,6 @@ class GetVoiceChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetVoiceChannelRequest) -> dict:
+def _serialize_json(value: GetVoiceChannelRequest) -> dict:
     out: dict = {}
     return out

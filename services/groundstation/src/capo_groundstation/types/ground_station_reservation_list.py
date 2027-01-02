@@ -11,7 +11,7 @@ GroundStationReservationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GroundStationReservationList:
+def _deserialize_json(data: list) -> GroundStationReservationList:
     import capo_groundstation.types.ground_station_reservation_list_item
 
     out: GroundStationReservationList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> GroundStationReservationList:
         if item is None:
             continue
         out.append(
-            capo_groundstation.types.ground_station_reservation_list_item.deserialize_json(
+            capo_groundstation.types.ground_station_reservation_list_item._deserialize_json(
                 item
             )
         )

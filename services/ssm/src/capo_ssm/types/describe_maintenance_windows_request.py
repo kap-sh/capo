@@ -24,13 +24,13 @@ class DescribeMaintenanceWindowsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeMaintenanceWindowsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeMaintenanceWindowsRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_ssm.types.maintenance_window_filter_list
 
         out["Filters"] = (
-            capo_ssm.types.maintenance_window_filter_list.serialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_filter_list._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

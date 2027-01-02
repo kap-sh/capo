@@ -14,7 +14,7 @@ class GetGovCloudAccountInformationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetGovCloudAccountInformationRequest) -> dict:
+def _serialize_json(value: GetGovCloudAccountInformationRequest) -> dict:
     out: dict = {}
     if "standard_account_id" in value:
         out["StandardAccountId"] = value["standard_account_id"]

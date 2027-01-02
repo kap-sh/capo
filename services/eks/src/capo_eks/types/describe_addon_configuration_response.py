@@ -23,7 +23,7 @@ class DescribeAddonConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAddonConfigurationResponse:
+def _deserialize_json(data: dict) -> DescribeAddonConfigurationResponse:
     out: DescribeAddonConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("addonName") is not None:
         out["addon_name"] = data["addonName"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> DescribeAddonConfigurationResponse:
         import capo_eks.types.addon_pod_identity_configuration_list
 
         out["pod_identity_configuration"] = (
-            capo_eks.types.addon_pod_identity_configuration_list.deserialize_json(
+            capo_eks.types.addon_pod_identity_configuration_list._deserialize_json(
                 data["podIdentityConfiguration"]
             )
         )

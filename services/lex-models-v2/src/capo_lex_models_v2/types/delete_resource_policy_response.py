@@ -19,7 +19,7 @@ class DeleteResourcePolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteResourcePolicyResponse:
+def _deserialize_json(data: dict) -> DeleteResourcePolicyResponse:
     out: DeleteResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:
         out["resource_arn"] = data["resourceArn"]

@@ -60,7 +60,7 @@ class MemoryStrategy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MemoryStrategy:
+def _deserialize_json(data: dict) -> MemoryStrategy:
     out: MemoryStrategy = {}  # type: ignore[typeddict-item]
     if data.get("strategyId") is not None:
         out["strategy_id"] = data["strategyId"]
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> MemoryStrategy:
         import capo_bedrock_agentcore_control.types.strategy_configuration
 
         out["configuration"] = (
-            capo_bedrock_agentcore_control.types.strategy_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.strategy_configuration._deserialize_json(
                 data["configuration"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> MemoryStrategy:
         import capo_bedrock_agentcore_control.types.memory_strategy_type
 
         out["type"] = (
-            capo_bedrock_agentcore_control.types.memory_strategy_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.memory_strategy_type._deserialize_json(
                 data["type"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> MemoryStrategy:
         import capo_bedrock_agentcore_control.types.namespaces_list
 
         out["namespaces"] = (
-            capo_bedrock_agentcore_control.types.namespaces_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.namespaces_list._deserialize_json(
                 data["namespaces"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> MemoryStrategy:
         import capo_bedrock_agentcore_control.types.namespaces_list
 
         out["namespace_templates"] = (
-            capo_bedrock_agentcore_control.types.namespaces_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.namespaces_list._deserialize_json(
                 data["namespaceTemplates"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> MemoryStrategy:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_json(data: dict) -> MemoryStrategy:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_json(data: dict) -> MemoryStrategy:
         import capo_bedrock_agentcore_control.types.memory_strategy_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.memory_strategy_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.memory_strategy_status._deserialize_json(
                 data["status"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_json(data: dict) -> MemoryStrategy:
         import capo_bedrock_agentcore_control.types.memory_record_schema
 
         out["memory_record_schema"] = (
-            capo_bedrock_agentcore_control.types.memory_record_schema.deserialize_json(
+            capo_bedrock_agentcore_control.types.memory_record_schema._deserialize_json(
                 data["memoryRecordSchema"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_json(data: dict) -> MemoryStrategy:
     return out
 
 
-def redact_sensitive(value: MemoryStrategy) -> dict[str, Any]:
+def _redact_sensitive(value: MemoryStrategy) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -160,7 +160,7 @@ def redact_sensitive(value: MemoryStrategy) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.strategy_configuration
 
         out["configuration"] = (
-            capo_bedrock_agentcore_control.types.strategy_configuration.redact_sensitive(
+            capo_bedrock_agentcore_control.types.strategy_configuration._redact_sensitive(
                 value["configuration"]
             )
         )
@@ -168,7 +168,7 @@ def redact_sensitive(value: MemoryStrategy) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.memory_record_schema
 
         out["memory_record_schema"] = (
-            capo_bedrock_agentcore_control.types.memory_record_schema.redact_sensitive(
+            capo_bedrock_agentcore_control.types.memory_record_schema._redact_sensitive(
                 value["memory_record_schema"]
             )
         )

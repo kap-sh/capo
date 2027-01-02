@@ -11,10 +11,10 @@ GeoMatchSetUpdates: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GeoMatchSetUpdates) -> list:
+def _serialize_aws_json_1_1(value: GeoMatchSetUpdates) -> list:
     import capo_waf.types.geo_match_set_update
 
     out: list = []
     for item in value:
-        out.append(capo_waf.types.geo_match_set_update.serialize_aws_json_1_1(item))
+        out.append(capo_waf.types.geo_match_set_update._serialize_aws_json_1_1(item))
     return out

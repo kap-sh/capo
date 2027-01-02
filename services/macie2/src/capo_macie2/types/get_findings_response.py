@@ -14,12 +14,12 @@ class GetFindingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFindingsResponse:
+def _deserialize_json(data: dict) -> GetFindingsResponse:
     out: GetFindingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("findings") is not None:
         import capo_macie2.types.__list_of_finding
 
-        out["findings"] = capo_macie2.types.__list_of_finding.deserialize_json(
+        out["findings"] = capo_macie2.types.__list_of_finding._deserialize_json(
             data["findings"]
         )
     return out

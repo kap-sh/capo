@@ -20,7 +20,7 @@ class CancelTimerFailedEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CancelTimerFailedEventAttributes:
+def _deserialize_aws_json_1_0(data: dict) -> CancelTimerFailedEventAttributes:
     out: CancelTimerFailedEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("timerId") is not None:
         out["timer_id"] = data["timerId"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_0(data: dict) -> CancelTimerFailedEventAttributes:
         import capo_swf.types.cancel_timer_failed_cause
 
         out["cause"] = (
-            capo_swf.types.cancel_timer_failed_cause.deserialize_aws_json_1_0(
+            capo_swf.types.cancel_timer_failed_cause._deserialize_aws_json_1_0(
                 data["cause"]
             )
         )

@@ -9,5 +9,5 @@ TokenUrlList: TypeAlias = list["capo_appflow.types.token_url.TokenUrl"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TokenUrlList:
+def _deserialize_json(data: list) -> TokenUrlList:
     return [item for item in data if item is not None]

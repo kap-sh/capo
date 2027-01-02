@@ -17,7 +17,7 @@ class StartRemediationExecutionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartRemediationExecutionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartRemediationExecutionResponse:
     out: StartRemediationExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("FailureMessage") is not None:
         out["failure_message"] = data["FailureMessage"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(data: dict) -> StartRemediationExecutionResponse:
         import capo_config_service.types.resource_keys
 
         out["failed_items"] = (
-            capo_config_service.types.resource_keys.deserialize_aws_json_1_1(
+            capo_config_service.types.resource_keys._deserialize_aws_json_1_1(
                 data["FailedItems"]
             )
         )

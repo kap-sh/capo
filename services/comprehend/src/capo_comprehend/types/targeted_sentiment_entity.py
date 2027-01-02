@@ -19,13 +19,13 @@ class TargetedSentimentEntity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TargetedSentimentEntity:
+def _deserialize_aws_json_1_1(data: dict) -> TargetedSentimentEntity:
     out: TargetedSentimentEntity = {}  # type: ignore[typeddict-item]
     if data.get("DescriptiveMentionIndex") is not None:
         import capo_comprehend.types.list_of_descriptive_mention_indices
 
         out["descriptive_mention_index"] = (
-            capo_comprehend.types.list_of_descriptive_mention_indices.deserialize_aws_json_1_1(
+            capo_comprehend.types.list_of_descriptive_mention_indices._deserialize_aws_json_1_1(
                 data["DescriptiveMentionIndex"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> TargetedSentimentEntity:
         import capo_comprehend.types.list_of_mentions
 
         out["mentions"] = (
-            capo_comprehend.types.list_of_mentions.deserialize_aws_json_1_1(
+            capo_comprehend.types.list_of_mentions._deserialize_aws_json_1_1(
                 data["Mentions"]
             )
         )
@@ -41,20 +41,20 @@ def deserialize_aws_json_1_1(data: dict) -> TargetedSentimentEntity:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TargetedSentimentEntity:
+def _deserialize_cbor(data: dict) -> TargetedSentimentEntity:
     out: TargetedSentimentEntity = {}  # type: ignore[typeddict-item]
     if data.get("DescriptiveMentionIndex") is not None:
         import capo_comprehend.types.list_of_descriptive_mention_indices
 
         out["descriptive_mention_index"] = (
-            capo_comprehend.types.list_of_descriptive_mention_indices.deserialize_cbor(
+            capo_comprehend.types.list_of_descriptive_mention_indices._deserialize_cbor(
                 data["DescriptiveMentionIndex"]
             )
         )
     if data.get("Mentions") is not None:
         import capo_comprehend.types.list_of_mentions
 
-        out["mentions"] = capo_comprehend.types.list_of_mentions.deserialize_cbor(
+        out["mentions"] = capo_comprehend.types.list_of_mentions._deserialize_cbor(
             data["Mentions"]
         )
     return out

@@ -13,7 +13,7 @@ AdditionalDetails: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AdditionalDetails:
+def _deserialize_json(data: dict) -> AdditionalDetails:
     out: AdditionalDetails = {}
     for key, value in data.items():
         if value is None:

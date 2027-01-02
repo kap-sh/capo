@@ -44,21 +44,21 @@ class PipelineExecutionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PipelineExecutionSummary:
+def _deserialize_aws_json_1_1(data: dict) -> PipelineExecutionSummary:
     out: PipelineExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("PipelineExecutionArn") is not None:
         out["pipeline_execution_arn"] = data["PipelineExecutionArn"]
     if data.get("StartTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["start_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("PipelineExecutionStatus") is not None:
         import capo_sagemaker.types.pipeline_execution_status
 
         out["pipeline_execution_status"] = (
-            capo_sagemaker.types.pipeline_execution_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.pipeline_execution_status._deserialize_aws_json_1_1(
                 data["PipelineExecutionStatus"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineExecutionSummary:
         import capo_sagemaker.types.pipeline_version_alias_list
 
         out["pipeline_version_aliases"] = (
-            capo_sagemaker.types.pipeline_version_alias_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.pipeline_version_alias_list._deserialize_aws_json_1_1(
                 data["PipelineVersionAliases"]
             )
         )

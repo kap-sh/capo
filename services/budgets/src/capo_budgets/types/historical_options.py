@@ -18,7 +18,7 @@ class HistoricalOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HistoricalOptions) -> dict:
+def _serialize_aws_json_1_1(value: HistoricalOptions) -> dict:
     out: dict = {}
     out["BudgetAdjustmentPeriod"] = value["budget_adjustment_period"]
     if "look_back_available_periods" in value:
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: HistoricalOptions) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HistoricalOptions:
+def _deserialize_aws_json_1_1(data: dict) -> HistoricalOptions:
     out: HistoricalOptions = {}  # type: ignore[typeddict-item]
     if data.get("BudgetAdjustmentPeriod") is not None:
         out["budget_adjustment_period"] = data["BudgetAdjustmentPeriod"]

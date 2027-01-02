@@ -58,7 +58,7 @@ class RunMicrovmResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RunMicrovmResponse:
+def _deserialize_json(data: dict) -> RunMicrovmResponse:
     out: RunMicrovmResponse = {}  # type: ignore[typeddict-item]
     if data.get("microvmId") is not None:
         out["microvm_id"] = data["microvmId"]
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> RunMicrovmResponse:
     if data.get("state") is not None:
         import capo_lambda_microvms.types.microvm_state
 
-        out["state"] = capo_lambda_microvms.types.microvm_state.deserialize_json(
+        out["state"] = capo_lambda_microvms.types.microvm_state._deserialize_json(
             data["state"]
         )
     else:
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> RunMicrovmResponse:
     if data.get("idlePolicy") is not None:
         import capo_lambda_microvms.types.idle_policy
 
-        out["idle_policy"] = capo_lambda_microvms.types.idle_policy.deserialize_json(
+        out["idle_policy"] = capo_lambda_microvms.types.idle_policy._deserialize_json(
             data["idlePolicy"]
         )
     if data.get("maximumDurationInSeconds") is not None:
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> RunMicrovmResponse:
         import capo_lambda_microvms.types._prelude.timestamp
 
         out["started_at"] = (
-            capo_lambda_microvms.types._prelude.timestamp.deserialize_json(
+            capo_lambda_microvms.types._prelude.timestamp._deserialize_json(
                 data["startedAt"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> RunMicrovmResponse:
         import capo_lambda_microvms.types._prelude.timestamp
 
         out["terminated_at"] = (
-            capo_lambda_microvms.types._prelude.timestamp.deserialize_json(
+            capo_lambda_microvms.types._prelude.timestamp._deserialize_json(
                 data["terminatedAt"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> RunMicrovmResponse:
         import capo_lambda_microvms.types.network_connector_list
 
         out["ingress_network_connectors"] = (
-            capo_lambda_microvms.types.network_connector_list.deserialize_json(
+            capo_lambda_microvms.types.network_connector_list._deserialize_json(
                 data["ingressNetworkConnectors"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_json(data: dict) -> RunMicrovmResponse:
         import capo_lambda_microvms.types.network_connector_list
 
         out["egress_network_connectors"] = (
-            capo_lambda_microvms.types.network_connector_list.deserialize_json(
+            capo_lambda_microvms.types.network_connector_list._deserialize_json(
                 data["egressNetworkConnectors"]
             )
         )

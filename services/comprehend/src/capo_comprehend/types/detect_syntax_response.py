@@ -16,13 +16,13 @@ class DetectSyntaxResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DetectSyntaxResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DetectSyntaxResponse:
     out: DetectSyntaxResponse = {}  # type: ignore[typeddict-item]
     if data.get("SyntaxTokens") is not None:
         import capo_comprehend.types.list_of_syntax_tokens
 
         out["syntax_tokens"] = (
-            capo_comprehend.types.list_of_syntax_tokens.deserialize_aws_json_1_1(
+            capo_comprehend.types.list_of_syntax_tokens._deserialize_aws_json_1_1(
                 data["SyntaxTokens"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> DetectSyntaxResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DetectSyntaxResponse:
+def _deserialize_cbor(data: dict) -> DetectSyntaxResponse:
     out: DetectSyntaxResponse = {}  # type: ignore[typeddict-item]
     if data.get("SyntaxTokens") is not None:
         import capo_comprehend.types.list_of_syntax_tokens
 
         out["syntax_tokens"] = (
-            capo_comprehend.types.list_of_syntax_tokens.deserialize_cbor(
+            capo_comprehend.types.list_of_syntax_tokens._deserialize_cbor(
                 data["SyntaxTokens"]
             )
         )

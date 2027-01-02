@@ -21,12 +21,12 @@ class SubscribeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscribeRequest) -> dict:
+def _serialize_json(value: SubscribeRequest) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     import capo_codestar_notifications.types.target
 
-    out["Target"] = capo_codestar_notifications.types.target.serialize_json(
+    out["Target"] = capo_codestar_notifications.types.target._serialize_json(
         value["target"]
     )
     if "client_request_token" in value:
@@ -34,12 +34,12 @@ def serialize_json(value: SubscribeRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: SubscribeRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SubscribeRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "target" in value:
         import capo_codestar_notifications.types.target
 
-        out["target"] = capo_codestar_notifications.types.target.redact_sensitive(
+        out["target"] = capo_codestar_notifications.types.target._redact_sensitive(
             value["target"]
         )
     return out

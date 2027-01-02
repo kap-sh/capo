@@ -24,31 +24,33 @@ class ComponentDataConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentDataConfiguration) -> dict:
+def _serialize_json(value: ComponentDataConfiguration) -> dict:
     out: dict = {}
     out["model"] = value["model"]
     if "sort" in value:
         import capo_amplifyuibuilder.types.sort_property_list
 
-        out["sort"] = capo_amplifyuibuilder.types.sort_property_list.serialize_json(
+        out["sort"] = capo_amplifyuibuilder.types.sort_property_list._serialize_json(
             value["sort"]
         )
     if "predicate" in value:
         import capo_amplifyuibuilder.types.predicate
 
-        out["predicate"] = capo_amplifyuibuilder.types.predicate.serialize_json(
+        out["predicate"] = capo_amplifyuibuilder.types.predicate._serialize_json(
             value["predicate"]
         )
     if "identifiers" in value:
         import capo_amplifyuibuilder.types.identifier_list
 
-        out["identifiers"] = capo_amplifyuibuilder.types.identifier_list.serialize_json(
-            value["identifiers"]
+        out["identifiers"] = (
+            capo_amplifyuibuilder.types.identifier_list._serialize_json(
+                value["identifiers"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ComponentDataConfiguration:
+def _deserialize_json(data: dict) -> ComponentDataConfiguration:
     out: ComponentDataConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("model") is not None:
         out["model"] = data["model"]
@@ -57,20 +59,20 @@ def deserialize_json(data: dict) -> ComponentDataConfiguration:
     if data.get("sort") is not None:
         import capo_amplifyuibuilder.types.sort_property_list
 
-        out["sort"] = capo_amplifyuibuilder.types.sort_property_list.deserialize_json(
+        out["sort"] = capo_amplifyuibuilder.types.sort_property_list._deserialize_json(
             data["sort"]
         )
     if data.get("predicate") is not None:
         import capo_amplifyuibuilder.types.predicate
 
-        out["predicate"] = capo_amplifyuibuilder.types.predicate.deserialize_json(
+        out["predicate"] = capo_amplifyuibuilder.types.predicate._deserialize_json(
             data["predicate"]
         )
     if data.get("identifiers") is not None:
         import capo_amplifyuibuilder.types.identifier_list
 
         out["identifiers"] = (
-            capo_amplifyuibuilder.types.identifier_list.deserialize_json(
+            capo_amplifyuibuilder.types.identifier_list._deserialize_json(
                 data["identifiers"]
             )
         )

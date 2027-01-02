@@ -10,13 +10,13 @@ FeatureActivationsOutputStaticImageOverlayScheduleActions: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: FeatureActivationsOutputStaticImageOverlayScheduleActions,
 ) -> str:
     return value
 
 
-def deserialize_json(
+def _deserialize_json(
     data: str,
 ) -> FeatureActivationsOutputStaticImageOverlayScheduleActions:
     return cast(FeatureActivationsOutputStaticImageOverlayScheduleActions, data)

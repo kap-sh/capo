@@ -18,7 +18,7 @@ class EstimatedInstallationTime(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EstimatedInstallationTime:
+def _deserialize_aws_json_1_0(data: dict) -> EstimatedInstallationTime:
     out: EstimatedInstallationTime = {}  # type: ignore[typeddict-item]
     if data.get("min") is not None:
         out["min"] = data["min"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: dict) -> EstimatedInstallationTime:
         import capo_interconnect.types.estimated_installation_time_unit
 
         out["unit"] = (
-            capo_interconnect.types.estimated_installation_time_unit.deserialize_aws_json_1_0(
+            capo_interconnect.types.estimated_installation_time_unit._deserialize_aws_json_1_0(
                 data["unit"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> EstimatedInstallationTime:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EstimatedInstallationTime:
+def _deserialize_cbor(data: dict) -> EstimatedInstallationTime:
     out: EstimatedInstallationTime = {}  # type: ignore[typeddict-item]
     if data.get("min") is not None:
         out["min"] = data["min"]
@@ -61,7 +61,7 @@ def deserialize_cbor(data: dict) -> EstimatedInstallationTime:
         import capo_interconnect.types.estimated_installation_time_unit
 
         out["unit"] = (
-            capo_interconnect.types.estimated_installation_time_unit.deserialize_cbor(
+            capo_interconnect.types.estimated_installation_time_unit._deserialize_cbor(
                 data["unit"]
             )
         )

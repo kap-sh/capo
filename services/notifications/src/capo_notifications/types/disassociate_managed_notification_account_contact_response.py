@@ -8,7 +8,7 @@ class DisassociateManagedNotificationAccountContactResponse(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> DisassociateManagedNotificationAccountContactResponse:
     out: DisassociateManagedNotificationAccountContactResponse = {}  # type: ignore[typeddict-item]

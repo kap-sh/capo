@@ -9,12 +9,12 @@ LensSummaries: TypeAlias = list["capo_wellarchitected.types.lens_summary.LensSum
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LensSummaries:
+def _deserialize_json(data: list) -> LensSummaries:
     import capo_wellarchitected.types.lens_summary
 
     out: LensSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wellarchitected.types.lens_summary.deserialize_json(item))
+        out.append(capo_wellarchitected.types.lens_summary._deserialize_json(item))
     return out

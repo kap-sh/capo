@@ -12,9 +12,9 @@ AuthenticationType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> AuthenticationType:
+def _from_query_text(text: str) -> AuthenticationType:
     return cast(AuthenticationType, text)
 
 
-def deserialize_query(el: Element) -> AuthenticationType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> AuthenticationType:
+    return _from_query_text(el.text or "")

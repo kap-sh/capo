@@ -18,13 +18,13 @@ class ModelExplainabilityJobInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelExplainabilityJobInput) -> dict:
+def _serialize_aws_json_1_1(value: ModelExplainabilityJobInput) -> dict:
     out: dict = {}
     if "endpoint_input" in value:
         import capo_sagemaker.types.endpoint_input
 
         out["EndpointInput"] = (
-            capo_sagemaker.types.endpoint_input.serialize_aws_json_1_1(
+            capo_sagemaker.types.endpoint_input._serialize_aws_json_1_1(
                 value["endpoint_input"]
             )
         )
@@ -32,20 +32,20 @@ def serialize_aws_json_1_1(value: ModelExplainabilityJobInput) -> dict:
         import capo_sagemaker.types.batch_transform_input
 
         out["BatchTransformInput"] = (
-            capo_sagemaker.types.batch_transform_input.serialize_aws_json_1_1(
+            capo_sagemaker.types.batch_transform_input._serialize_aws_json_1_1(
                 value["batch_transform_input"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ModelExplainabilityJobInput:
+def _deserialize_aws_json_1_1(data: dict) -> ModelExplainabilityJobInput:
     out: ModelExplainabilityJobInput = {}  # type: ignore[typeddict-item]
     if data.get("EndpointInput") is not None:
         import capo_sagemaker.types.endpoint_input
 
         out["endpoint_input"] = (
-            capo_sagemaker.types.endpoint_input.deserialize_aws_json_1_1(
+            capo_sagemaker.types.endpoint_input._deserialize_aws_json_1_1(
                 data["EndpointInput"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelExplainabilityJobInput:
         import capo_sagemaker.types.batch_transform_input
 
         out["batch_transform_input"] = (
-            capo_sagemaker.types.batch_transform_input.deserialize_aws_json_1_1(
+            capo_sagemaker.types.batch_transform_input._deserialize_aws_json_1_1(
                 data["BatchTransformInput"]
             )
         )

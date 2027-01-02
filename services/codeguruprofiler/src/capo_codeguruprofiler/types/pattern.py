@@ -28,7 +28,7 @@ class Pattern(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Pattern:
+def _deserialize_json(data: dict) -> Pattern:
     out: Pattern = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> Pattern:
         import capo_codeguruprofiler.types.target_frames
 
         out["target_frames"] = (
-            capo_codeguruprofiler.types.target_frames.deserialize_json(
+            capo_codeguruprofiler.types.target_frames._deserialize_json(
                 data["targetFrames"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> Pattern:
         import capo_codeguruprofiler.types.strings
 
         out["counters_to_aggregate"] = (
-            capo_codeguruprofiler.types.strings.deserialize_json(
+            capo_codeguruprofiler.types.strings._deserialize_json(
                 data["countersToAggregate"]
             )
         )

@@ -19,13 +19,13 @@ class StopCisSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopCisSessionRequest) -> dict:
+def _serialize_json(value: StopCisSessionRequest) -> dict:
     out: dict = {}
     out["scanJobId"] = value["scan_job_id"]
     out["sessionToken"] = value["session_token"]
     import capo_inspector2.types.stop_cis_session_message
 
-    out["message"] = capo_inspector2.types.stop_cis_session_message.serialize_json(
+    out["message"] = capo_inspector2.types.stop_cis_session_message._serialize_json(
         value["message"]
     )
     return out

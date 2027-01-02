@@ -16,13 +16,13 @@ class PutRemediationConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutRemediationConfigurationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutRemediationConfigurationsResponse:
     out: PutRemediationConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FailedBatches") is not None:
         import capo_config_service.types.failed_remediation_batches
 
         out["failed_batches"] = (
-            capo_config_service.types.failed_remediation_batches.deserialize_aws_json_1_1(
+            capo_config_service.types.failed_remediation_batches._deserialize_aws_json_1_1(
                 data["FailedBatches"]
             )
         )

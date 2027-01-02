@@ -17,7 +17,7 @@ class AssociateAppBlockBuilderAppBlockRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateAppBlockBuilderAppBlockRequest) -> dict:
+def _serialize_aws_json_1_1(value: AssociateAppBlockBuilderAppBlockRequest) -> dict:
     out: dict = {}
     if "app_block_arn" in value:
         out["AppBlockArn"] = value["app_block_arn"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: AssociateAppBlockBuilderAppBlockRequest) -> di
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssociateAppBlockBuilderAppBlockRequest) -> dict:
+def _serialize_cbor(value: AssociateAppBlockBuilderAppBlockRequest) -> dict:
     out: dict = {}
     if "app_block_arn" in value:
         out["AppBlockArn"] = value["app_block_arn"]

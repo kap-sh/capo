@@ -8,6 +8,6 @@ class ConfirmTopicRuleDestinationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfirmTopicRuleDestinationResponse:
+def _deserialize_json(data: dict) -> ConfirmTopicRuleDestinationResponse:
     out: ConfirmTopicRuleDestinationResponse = {}  # type: ignore[typeddict-item]
     return out

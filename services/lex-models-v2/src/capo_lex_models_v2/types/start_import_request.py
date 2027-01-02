@@ -25,19 +25,19 @@ class StartImportRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartImportRequest) -> dict:
+def _serialize_json(value: StartImportRequest) -> dict:
     out: dict = {}
     out["importId"] = value["import_id"]
     import capo_lex_models_v2.types.import_resource_specification
 
     out["resourceSpecification"] = (
-        capo_lex_models_v2.types.import_resource_specification.serialize_json(
+        capo_lex_models_v2.types.import_resource_specification._serialize_json(
             value["resource_specification"]
         )
     )
     import capo_lex_models_v2.types.merge_strategy
 
-    out["mergeStrategy"] = capo_lex_models_v2.types.merge_strategy.serialize_json(
+    out["mergeStrategy"] = capo_lex_models_v2.types.merge_strategy._serialize_json(
         value["merge_strategy"]
     )
     if "file_password" in value:
@@ -45,7 +45,7 @@ def serialize_json(value: StartImportRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: StartImportRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartImportRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "file_password" in value:
         out["file_password"] = "*** Sensitive Data Redacted ***"

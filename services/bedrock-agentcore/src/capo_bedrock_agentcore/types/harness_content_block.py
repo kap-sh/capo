@@ -42,7 +42,7 @@ HarnessContentBlock: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessContentBlock) -> dict:
+def _serialize_json(value: HarnessContentBlock) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"HarnessContentBlock: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -53,7 +53,7 @@ def serialize_json(value: HarnessContentBlock) -> dict:
         import capo_bedrock_agentcore.types.harness_tool_use_block
 
         return {
-            "toolUse": capo_bedrock_agentcore.types.harness_tool_use_block.serialize_json(
+            "toolUse": capo_bedrock_agentcore.types.harness_tool_use_block._serialize_json(
                 value["toolUse"]
             )
         }
@@ -61,7 +61,7 @@ def serialize_json(value: HarnessContentBlock) -> dict:
         import capo_bedrock_agentcore.types.harness_tool_result_block
 
         return {
-            "toolResult": capo_bedrock_agentcore.types.harness_tool_result_block.serialize_json(
+            "toolResult": capo_bedrock_agentcore.types.harness_tool_result_block._serialize_json(
                 value["toolResult"]
             )
         }
@@ -69,7 +69,7 @@ def serialize_json(value: HarnessContentBlock) -> dict:
         import capo_bedrock_agentcore.types.harness_reasoning_content_block
 
         return {
-            "reasoningContent": capo_bedrock_agentcore.types.harness_reasoning_content_block.serialize_json(
+            "reasoningContent": capo_bedrock_agentcore.types.harness_reasoning_content_block._serialize_json(
                 value["reasoningContent"]
             )
         }
@@ -77,7 +77,7 @@ def serialize_json(value: HarnessContentBlock) -> dict:
         raise SerializationError("HarnessContentBlock: no variant present")
 
 
-def redact_sensitive(value: HarnessContentBlock) -> dict[str, Any]:
+def _redact_sensitive(value: HarnessContentBlock) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"
@@ -85,7 +85,7 @@ def redact_sensitive(value: HarnessContentBlock) -> dict[str, Any]:
         import capo_bedrock_agentcore.types.harness_tool_use_block
 
         out["toolUse"] = (
-            capo_bedrock_agentcore.types.harness_tool_use_block.redact_sensitive(
+            capo_bedrock_agentcore.types.harness_tool_use_block._redact_sensitive(
                 value["toolUse"]
             )
         )
@@ -93,7 +93,7 @@ def redact_sensitive(value: HarnessContentBlock) -> dict[str, Any]:
         import capo_bedrock_agentcore.types.harness_tool_result_block
 
         out["toolResult"] = (
-            capo_bedrock_agentcore.types.harness_tool_result_block.redact_sensitive(
+            capo_bedrock_agentcore.types.harness_tool_result_block._redact_sensitive(
                 value["toolResult"]
             )
         )

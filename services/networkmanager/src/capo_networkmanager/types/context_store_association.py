@@ -29,7 +29,7 @@ class ContextStoreAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContextStoreAssociation:
+def _deserialize_json(data: dict) -> ContextStoreAssociation:
     out: ContextStoreAssociation = {}  # type: ignore[typeddict-item]
     if data.get("ContextStoreId") is not None:
         out["context_store_id"] = data["ContextStoreId"]
@@ -38,14 +38,14 @@ def deserialize_json(data: dict) -> ContextStoreAssociation:
     if data.get("CreatedAt") is not None:
         import capo_networkmanager.types.date_time
 
-        out["created_at"] = capo_networkmanager.types.date_time.deserialize_json(
+        out["created_at"] = capo_networkmanager.types.date_time._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("State") is not None:
         import capo_networkmanager.types.context_store_association_state
 
         out["state"] = (
-            capo_networkmanager.types.context_store_association_state.deserialize_json(
+            capo_networkmanager.types.context_store_association_state._deserialize_json(
                 data["State"]
             )
         )

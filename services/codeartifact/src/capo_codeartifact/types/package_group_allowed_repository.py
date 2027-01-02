@@ -21,7 +21,7 @@ class PackageGroupAllowedRepository(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageGroupAllowedRepository) -> dict:
+def _serialize_json(value: PackageGroupAllowedRepository) -> dict:
     out: dict = {}
     if "repository_name" in value:
         out["repositoryName"] = value["repository_name"]
@@ -29,7 +29,7 @@ def serialize_json(value: PackageGroupAllowedRepository) -> dict:
         import capo_codeartifact.types.package_group_origin_restriction_type
 
         out["originRestrictionType"] = (
-            capo_codeartifact.types.package_group_origin_restriction_type.serialize_json(
+            capo_codeartifact.types.package_group_origin_restriction_type._serialize_json(
                 value["origin_restriction_type"]
             )
         )

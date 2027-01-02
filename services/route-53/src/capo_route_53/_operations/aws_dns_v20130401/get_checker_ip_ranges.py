@@ -40,7 +40,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.get_checker_ip_ranges_response.GetCheckerIpRangesResponse:
-    out: capo_route_53.types.get_checker_ip_ranges_response.GetCheckerIpRangesResponse = capo_route_53.types.get_checker_ip_ranges_response.deserialize_xml(
+    out: capo_route_53.types.get_checker_ip_ranges_response.GetCheckerIpRangesResponse = capo_route_53.types.get_checker_ip_ranges_response._deserialize_xml(
         fromstring(response.read())
     )
     return out
@@ -49,7 +49,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.get_checker_ip_ranges_response.GetCheckerIpRangesResponse:
-    out: capo_route_53.types.get_checker_ip_ranges_response.GetCheckerIpRangesResponse = capo_route_53.types.get_checker_ip_ranges_response.deserialize_xml(
+    out: capo_route_53.types.get_checker_ip_ranges_response.GetCheckerIpRangesResponse = capo_route_53.types.get_checker_ip_ranges_response._deserialize_xml(
         fromstring(await response.aread())
     )
     return out

@@ -17,13 +17,15 @@ class ListParticipantsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListParticipantsResponse:
+def _deserialize_json(data: dict) -> ListParticipantsResponse:
     out: ListParticipantsResponse = {}  # type: ignore[typeddict-item]
     if data.get("participants") is not None:
         import capo_ivs_realtime.types.participant_list
 
-        out["participants"] = capo_ivs_realtime.types.participant_list.deserialize_json(
-            data["participants"]
+        out["participants"] = (
+            capo_ivs_realtime.types.participant_list._deserialize_json(
+                data["participants"]
+            )
         )
     else:
         out["participants"] = []

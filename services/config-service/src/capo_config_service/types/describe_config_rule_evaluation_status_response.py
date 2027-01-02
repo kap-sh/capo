@@ -19,13 +19,13 @@ class DescribeConfigRuleEvaluationStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeConfigRuleEvaluationStatusResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeConfigRuleEvaluationStatusResponse:
     out: DescribeConfigRuleEvaluationStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConfigRulesEvaluationStatus") is not None:
         import capo_config_service.types.config_rule_evaluation_status_list
 
         out["config_rules_evaluation_status"] = (
-            capo_config_service.types.config_rule_evaluation_status_list.deserialize_aws_json_1_1(
+            capo_config_service.types.config_rule_evaluation_status_list._deserialize_aws_json_1_1(
                 data["ConfigRulesEvaluationStatus"]
             )
         )

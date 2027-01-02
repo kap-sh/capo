@@ -30,7 +30,7 @@ FinancialRecordKey: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FinancialRecordKey) -> dict:
+def _serialize_aws_json_1_0(value: FinancialRecordKey) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"FinancialRecordKey: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_aws_json_1_0(value: FinancialRecordKey) -> dict:
         raise SerializationError("FinancialRecordKey: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> FinancialRecordKey:
+def _deserialize_aws_json_1_0(data: dict) -> FinancialRecordKey:
     if data.get("identifier") is not None:
         return {"identifier": data["identifier"]}
     elif data.get("invoiceIdentifier") is not None:

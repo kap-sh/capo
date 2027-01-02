@@ -33,28 +33,30 @@ class UpdateRelatedItemRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRelatedItemRequest) -> dict:
+def _serialize_json(value: UpdateRelatedItemRequest) -> dict:
     out: dict = {}
     import capo_connectcases.types.related_item_update_content
 
-    out["content"] = capo_connectcases.types.related_item_update_content.serialize_json(
-        value["content"]
+    out["content"] = (
+        capo_connectcases.types.related_item_update_content._serialize_json(
+            value["content"]
+        )
     )
     if "performed_by" in value:
         import capo_connectcases.types.user_union
 
-        out["performedBy"] = capo_connectcases.types.user_union.serialize_json(
+        out["performedBy"] = capo_connectcases.types.user_union._serialize_json(
             value["performed_by"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateRelatedItemRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateRelatedItemRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "performed_by" in value:
         import capo_connectcases.types.user_union
 
-        out["performed_by"] = capo_connectcases.types.user_union.redact_sensitive(
+        out["performed_by"] = capo_connectcases.types.user_union._redact_sensitive(
             value["performed_by"]
         )
     return out

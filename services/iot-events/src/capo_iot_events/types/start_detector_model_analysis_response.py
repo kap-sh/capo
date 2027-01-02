@@ -14,7 +14,7 @@ class StartDetectorModelAnalysisResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartDetectorModelAnalysisResponse:
+def _deserialize_json(data: dict) -> StartDetectorModelAnalysisResponse:
     out: StartDetectorModelAnalysisResponse = {}  # type: ignore[typeddict-item]
     if data.get("analysisId") is not None:
         out["analysis_id"] = data["analysisId"]

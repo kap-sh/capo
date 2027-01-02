@@ -44,7 +44,7 @@ class TestTemplateSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestTemplateSummary:
+def _deserialize_json(data: dict) -> TestTemplateSummary:
     out: TestTemplateSummary = {}  # type: ignore[typeddict-item]
     if data.get("testTemplateArn") is not None:
         out["test_template_arn"] = data["testTemplateArn"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> TestTemplateSummary:
         import capo_resiliencehubv2.types.test_template_test_boundary
 
         out["test_boundary"] = (
-            capo_resiliencehubv2.types.test_template_test_boundary.deserialize_json(
+            capo_resiliencehubv2.types.test_template_test_boundary._deserialize_json(
                 data["testBoundary"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> TestTemplateSummary:
         import capo_resiliencehubv2.types.test_template_source
 
         out["source"] = (
-            capo_resiliencehubv2.types.test_template_source.deserialize_json(
+            capo_resiliencehubv2.types.test_template_source._deserialize_json(
                 data["source"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> TestTemplateSummary:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )

@@ -17,7 +17,7 @@ class ResolveAliasOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResolveAliasOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ResolveAliasOutput:
     out: ResolveAliasOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResolveAliasOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ResolveAliasOutput:
+def _deserialize_cbor(data: dict) -> ResolveAliasOutput:
     out: ResolveAliasOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]

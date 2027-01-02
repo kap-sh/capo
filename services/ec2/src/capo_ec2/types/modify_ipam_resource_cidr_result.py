@@ -18,14 +18,14 @@ class ModifyIpamResourceCidrResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyIpamResourceCidrResult:
+def _deserialize_ec2_query(el: Element) -> ModifyIpamResourceCidrResult:
     out: ModifyIpamResourceCidrResult = {}  # type: ignore[typeddict-item]
     child_ipam_resource_cidr = el.find("ipamResourceCidr")
     if child_ipam_resource_cidr is not None:
         import capo_ec2.types.ipam_resource_cidr
 
         out["ipam_resource_cidr"] = (
-            capo_ec2.types.ipam_resource_cidr.deserialize_ec2_query(
+            capo_ec2.types.ipam_resource_cidr._deserialize_ec2_query(
                 child_ipam_resource_cidr
             )
         )

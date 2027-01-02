@@ -17,20 +17,22 @@ class UntagResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UntagResourceRequest) -> dict:
+def _serialize_aws_json_1_1(value: UntagResourceRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     import capo_datasync.types.tag_key_list
 
-    out["Keys"] = capo_datasync.types.tag_key_list.serialize_aws_json_1_1(value["keys"])
+    out["Keys"] = capo_datasync.types.tag_key_list._serialize_aws_json_1_1(
+        value["keys"]
+    )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UntagResourceRequest) -> dict:
+def _serialize_cbor(value: UntagResourceRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     import capo_datasync.types.tag_key_list
 
-    out["Keys"] = capo_datasync.types.tag_key_list.serialize_cbor(value["keys"])
+    out["Keys"] = capo_datasync.types.tag_key_list._serialize_cbor(value["keys"])
     return out

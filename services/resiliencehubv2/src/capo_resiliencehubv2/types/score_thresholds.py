@@ -11,7 +11,7 @@ class ScoreThresholds(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScoreThresholds) -> dict:
+def _serialize_json(value: ScoreThresholds) -> dict:
     out: dict = {}
     if "good" in value:
         out["good"] = value["good"]
@@ -20,7 +20,7 @@ def serialize_json(value: ScoreThresholds) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ScoreThresholds:
+def _deserialize_json(data: dict) -> ScoreThresholds:
     out: ScoreThresholds = {}  # type: ignore[typeddict-item]
     if data.get("good") is not None:
         out["good"] = data["good"]

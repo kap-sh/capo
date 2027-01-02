@@ -20,7 +20,7 @@ class DnsServiceDiscovery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DnsServiceDiscovery) -> dict:
+def _serialize_json(value: DnsServiceDiscovery) -> dict:
     out: dict = {}
     out["hostname"] = value["hostname"]
     if "response_type" in value:
@@ -30,7 +30,7 @@ def serialize_json(value: DnsServiceDiscovery) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DnsServiceDiscovery:
+def _deserialize_json(data: dict) -> DnsServiceDiscovery:
     out: DnsServiceDiscovery = {}  # type: ignore[typeddict-item]
     if data.get("hostname") is not None:
         out["hostname"] = data["hostname"]

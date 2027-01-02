@@ -44,7 +44,7 @@ class AwsEc2EipDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2EipDetails) -> dict:
+def _serialize_json(value: AwsEc2EipDetails) -> dict:
     out: dict = {}
     if "instance_id" in value:
         out["InstanceId"] = value["instance_id"]
@@ -69,7 +69,7 @@ def serialize_json(value: AwsEc2EipDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2EipDetails:
+def _deserialize_json(data: dict) -> AwsEc2EipDetails:
     out: AwsEc2EipDetails = {}  # type: ignore[typeddict-item]
     if data.get("InstanceId") is not None:
         out["instance_id"] = data["InstanceId"]

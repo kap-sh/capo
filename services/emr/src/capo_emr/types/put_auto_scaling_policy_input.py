@@ -22,7 +22,7 @@ class PutAutoScalingPolicyInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutAutoScalingPolicyInput) -> dict:
+def _serialize_aws_json_1_1(value: PutAutoScalingPolicyInput) -> dict:
     out: dict = {}
     if "cluster_id" in value:
         out["ClusterId"] = value["cluster_id"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: PutAutoScalingPolicyInput) -> dict:
         import capo_emr.types.auto_scaling_policy
 
         out["AutoScalingPolicy"] = (
-            capo_emr.types.auto_scaling_policy.serialize_aws_json_1_1(
+            capo_emr.types.auto_scaling_policy._serialize_aws_json_1_1(
                 value["auto_scaling_policy"]
             )
         )

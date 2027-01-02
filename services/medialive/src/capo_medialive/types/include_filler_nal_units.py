@@ -11,9 +11,9 @@ IncludeFillerNalUnits: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IncludeFillerNalUnits) -> str:
+def _serialize_json(value: IncludeFillerNalUnits) -> str:
     return value
 
 
-def deserialize_json(data: str) -> IncludeFillerNalUnits:
+def _deserialize_json(data: str) -> IncludeFillerNalUnits:
     return cast(IncludeFillerNalUnits, data)

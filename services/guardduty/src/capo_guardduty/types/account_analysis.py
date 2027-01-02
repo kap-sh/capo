@@ -26,27 +26,29 @@ class AccountAnalysis(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountAnalysis:
+def _deserialize_json(data: dict) -> AccountAnalysis:
     out: AccountAnalysis = {}  # type: ignore[typeddict-item]
     if data.get("findingsSummary") is not None:
         import capo_guardduty.types.findings_summary
 
         out["findings_summary"] = (
-            capo_guardduty.types.findings_summary.deserialize_json(
+            capo_guardduty.types.findings_summary._deserialize_json(
                 data["findingsSummary"]
             )
         )
     if data.get("tacticCoverage") is not None:
         import capo_guardduty.types.tactic_coverages
 
-        out["tactic_coverage"] = capo_guardduty.types.tactic_coverages.deserialize_json(
-            data["tacticCoverage"]
+        out["tactic_coverage"] = (
+            capo_guardduty.types.tactic_coverages._deserialize_json(
+                data["tacticCoverage"]
+            )
         )
     if data.get("affectedResources") is not None:
         import capo_guardduty.types.account_affected_resources
 
         out["affected_resources"] = (
-            capo_guardduty.types.account_affected_resources.deserialize_json(
+            capo_guardduty.types.account_affected_resources._deserialize_json(
                 data["affectedResources"]
             )
         )

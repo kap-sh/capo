@@ -36,7 +36,7 @@ class GeneratedAnswerResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GeneratedAnswerResult:
+def _deserialize_json(data: dict) -> GeneratedAnswerResult:
     out: GeneratedAnswerResult = {}  # type: ignore[typeddict-item]
     if data.get("QuestionText") is not None:
         out["question_text"] = data["QuestionText"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> GeneratedAnswerResult:
         import capo_quicksight.types.generated_answer_status
 
         out["answer_status"] = (
-            capo_quicksight.types.generated_answer_status.deserialize_json(
+            capo_quicksight.types.generated_answer_status._deserialize_json(
                 data["AnswerStatus"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> GeneratedAnswerResult:
     return out
 
 
-def redact_sensitive(value: GeneratedAnswerResult) -> dict[str, Any]:
+def _redact_sensitive(value: GeneratedAnswerResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "question_text" in value:
         out["question_text"] = "*** Sensitive Data Redacted ***"

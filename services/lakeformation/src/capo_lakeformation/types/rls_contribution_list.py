@@ -11,12 +11,12 @@ RLSContributionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RLSContributionList:
+def _deserialize_json(data: list) -> RLSContributionList:
     import capo_lakeformation.types.rls_contribution
 
     out: RLSContributionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lakeformation.types.rls_contribution.deserialize_json(item))
+        out.append(capo_lakeformation.types.rls_contribution._deserialize_json(item))
     return out

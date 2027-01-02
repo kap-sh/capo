@@ -19,13 +19,13 @@ class ListResourceComplianceSummariesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListResourceComplianceSummariesResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListResourceComplianceSummariesResult:
     out: ListResourceComplianceSummariesResult = {}  # type: ignore[typeddict-item]
     if data.get("ResourceComplianceSummaryItems") is not None:
         import capo_ssm.types.resource_compliance_summary_item_list
 
         out["resource_compliance_summary_items"] = (
-            capo_ssm.types.resource_compliance_summary_item_list.deserialize_aws_json_1_1(
+            capo_ssm.types.resource_compliance_summary_item_list._deserialize_aws_json_1_1(
                 data["ResourceComplianceSummaryItems"]
             )
         )

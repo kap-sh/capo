@@ -10,18 +10,18 @@ class DeleteMetricDataQueryDefinitionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteMetricDataQueryDefinitionOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteMetricDataQueryDefinitionOutput:
     out: DeleteMetricDataQueryDefinitionOutput = {}  # type: ignore[typeddict-item]
     return out
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeleteMetricDataQueryDefinitionOutput:
+def _deserialize_query(el: Element) -> DeleteMetricDataQueryDefinitionOutput:
     out: DeleteMetricDataQueryDefinitionOutput = {}  # type: ignore[typeddict-item]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteMetricDataQueryDefinitionOutput:
+def _deserialize_cbor(data: dict) -> DeleteMetricDataQueryDefinitionOutput:
     out: DeleteMetricDataQueryDefinitionOutput = {}  # type: ignore[typeddict-item]
     return out

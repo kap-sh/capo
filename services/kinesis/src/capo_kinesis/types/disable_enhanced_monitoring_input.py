@@ -23,14 +23,14 @@ class DisableEnhancedMonitoringInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisableEnhancedMonitoringInput) -> dict:
+def _serialize_aws_json_1_1(value: DisableEnhancedMonitoringInput) -> dict:
     out: dict = {}
     if "stream_name" in value:
         out["StreamName"] = value["stream_name"]
     import capo_kinesis.types.metrics_name_list
 
     out["ShardLevelMetrics"] = (
-        capo_kinesis.types.metrics_name_list.serialize_aws_json_1_1(
+        capo_kinesis.types.metrics_name_list._serialize_aws_json_1_1(
             value["shard_level_metrics"]
         )
     )

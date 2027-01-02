@@ -9,9 +9,9 @@ FilterVisualScope: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterVisualScope) -> str:
+def _serialize_json(value: FilterVisualScope) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FilterVisualScope:
+def _deserialize_json(data: str) -> FilterVisualScope:
     return cast(FilterVisualScope, data)

@@ -31,7 +31,7 @@ class UpdateFleetCapacityInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateFleetCapacityInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateFleetCapacityInput) -> dict:
     out: dict = {}
     if "fleet_id" in value:
         out["FleetId"] = value["fleet_id"]
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: UpdateFleetCapacityInput) -> dict:
         import capo_gamelift.types.managed_capacity_configuration
 
         out["ManagedCapacityConfiguration"] = (
-            capo_gamelift.types.managed_capacity_configuration.serialize_aws_json_1_1(
+            capo_gamelift.types.managed_capacity_configuration._serialize_aws_json_1_1(
                 value["managed_capacity_configuration"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: UpdateFleetCapacityInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateFleetCapacityInput) -> dict:
+def _serialize_cbor(value: UpdateFleetCapacityInput) -> dict:
     out: dict = {}
     if "fleet_id" in value:
         out["FleetId"] = value["fleet_id"]
@@ -71,7 +71,7 @@ def serialize_cbor(value: UpdateFleetCapacityInput) -> dict:
         import capo_gamelift.types.managed_capacity_configuration
 
         out["ManagedCapacityConfiguration"] = (
-            capo_gamelift.types.managed_capacity_configuration.serialize_cbor(
+            capo_gamelift.types.managed_capacity_configuration._serialize_cbor(
                 value["managed_capacity_configuration"]
             )
         )

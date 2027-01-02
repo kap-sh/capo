@@ -17,7 +17,7 @@ class CreateAddressListImportJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateAddressListImportJobResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateAddressListImportJobResponse:
     out: CreateAddressListImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateAddressListImportJobResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateAddressListImportJobResponse:
+def _deserialize_cbor(data: dict) -> CreateAddressListImportJobResponse:
     out: CreateAddressListImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -44,7 +44,7 @@ def deserialize_cbor(data: dict) -> CreateAddressListImportJobResponse:
     return out
 
 
-def redact_sensitive(value: CreateAddressListImportJobResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAddressListImportJobResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pre_signed_url" in value:
         out["pre_signed_url"] = "*** Sensitive Data Redacted ***"

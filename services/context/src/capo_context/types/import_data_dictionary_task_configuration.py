@@ -14,22 +14,22 @@ class ImportDataDictionaryTaskConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ImportDataDictionaryTaskConfiguration) -> dict:
+def _serialize_cbor(value: ImportDataDictionaryTaskConfiguration) -> dict:
     out: dict = {}
     import capo_context.types.input_document_list
 
-    out["documents"] = capo_context.types.input_document_list.serialize_cbor(
+    out["documents"] = capo_context.types.input_document_list._serialize_cbor(
         value["documents"]
     )
     return out
 
 
-def redact_sensitive(value: ImportDataDictionaryTaskConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ImportDataDictionaryTaskConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "documents" in value:
         import capo_context.types.input_document_list
 
-        out["documents"] = capo_context.types.input_document_list.redact_sensitive(
+        out["documents"] = capo_context.types.input_document_list._redact_sensitive(
             value["documents"]
         )
     return out

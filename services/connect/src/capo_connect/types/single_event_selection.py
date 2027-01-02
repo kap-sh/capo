@@ -19,11 +19,11 @@ class SingleEventSelection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SingleEventSelection) -> dict:
+def _serialize_json(value: SingleEventSelection) -> dict:
     out: dict = {}
     import capo_connect.types.event_position
 
-    out["SelectedPosition"] = capo_connect.types.event_position.serialize_json(
+    out["SelectedPosition"] = capo_connect.types.event_position._serialize_json(
         value["selected_position"]
     )
     if "position_attribute" in value:
@@ -31,12 +31,12 @@ def serialize_json(value: SingleEventSelection) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SingleEventSelection:
+def _deserialize_json(data: dict) -> SingleEventSelection:
     out: SingleEventSelection = {}  # type: ignore[typeddict-item]
     if data.get("SelectedPosition") is not None:
         import capo_connect.types.event_position
 
-        out["selected_position"] = capo_connect.types.event_position.deserialize_json(
+        out["selected_position"] = capo_connect.types.event_position._deserialize_json(
             data["SelectedPosition"]
         )
     else:

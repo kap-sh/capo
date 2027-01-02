@@ -9,9 +9,9 @@ RecordMatchingModel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecordMatchingModel) -> str:
+def _serialize_json(value: RecordMatchingModel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RecordMatchingModel:
+def _deserialize_json(data: str) -> RecordMatchingModel:
     return cast(RecordMatchingModel, data)

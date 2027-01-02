@@ -81,7 +81,7 @@ class StackSet(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StackSet:
+def _deserialize_query(el: Element) -> StackSet:
     out: StackSet = {}  # type: ignore[typeddict-item]
     child_stack_set_name = el.find("StackSetName")
     if child_stack_set_name is not None:
@@ -96,7 +96,7 @@ def deserialize_query(el: Element) -> StackSet:
     if child_status is not None:
         import capo_cloudformation.types.stack_set_status
 
-        out["status"] = capo_cloudformation.types.stack_set_status.deserialize_query(
+        out["status"] = capo_cloudformation.types.stack_set_status._deserialize_query(
             child_status
         )
     child_template_body = el.find("TemplateBody")
@@ -106,21 +106,21 @@ def deserialize_query(el: Element) -> StackSet:
     if child_parameters is not None:
         import capo_cloudformation.types.parameters
 
-        out["parameters"] = capo_cloudformation.types.parameters.deserialize_query(
+        out["parameters"] = capo_cloudformation.types.parameters._deserialize_query(
             child_parameters
         )
     child_capabilities = el.find("Capabilities")
     if child_capabilities is not None:
         import capo_cloudformation.types.capabilities
 
-        out["capabilities"] = capo_cloudformation.types.capabilities.deserialize_query(
+        out["capabilities"] = capo_cloudformation.types.capabilities._deserialize_query(
             child_capabilities
         )
     child_tags = el.find("Tags")
     if child_tags is not None:
         import capo_cloudformation.types.tags
 
-        out["tags"] = capo_cloudformation.types.tags.deserialize_query(child_tags)
+        out["tags"] = capo_cloudformation.types.tags._deserialize_query(child_tags)
     child_stack_set_arn = el.find("StackSetARN")
     if child_stack_set_arn is not None:
         out["stack_set_arn"] = str(child_stack_set_arn.text or "")
@@ -135,7 +135,7 @@ def deserialize_query(el: Element) -> StackSet:
         import capo_cloudformation.types.stack_set_drift_detection_details
 
         out["stack_set_drift_detection_details"] = (
-            capo_cloudformation.types.stack_set_drift_detection_details.deserialize_query(
+            capo_cloudformation.types.stack_set_drift_detection_details._deserialize_query(
                 child_stack_set_drift_detection_details
             )
         )
@@ -144,7 +144,7 @@ def deserialize_query(el: Element) -> StackSet:
         import capo_cloudformation.types.auto_deployment
 
         out["auto_deployment"] = (
-            capo_cloudformation.types.auto_deployment.deserialize_query(
+            capo_cloudformation.types.auto_deployment._deserialize_query(
                 child_auto_deployment
             )
         )
@@ -153,7 +153,7 @@ def deserialize_query(el: Element) -> StackSet:
         import capo_cloudformation.types.permission_models
 
         out["permission_model"] = (
-            capo_cloudformation.types.permission_models.deserialize_query(
+            capo_cloudformation.types.permission_models._deserialize_query(
                 child_permission_model
             )
         )
@@ -162,7 +162,7 @@ def deserialize_query(el: Element) -> StackSet:
         import capo_cloudformation.types.organizational_unit_id_list
 
         out["organizational_unit_ids"] = (
-            capo_cloudformation.types.organizational_unit_id_list.deserialize_query(
+            capo_cloudformation.types.organizational_unit_id_list._deserialize_query(
                 child_organizational_unit_ids
             )
         )
@@ -171,7 +171,7 @@ def deserialize_query(el: Element) -> StackSet:
         import capo_cloudformation.types.managed_execution
 
         out["managed_execution"] = (
-            capo_cloudformation.types.managed_execution.deserialize_query(
+            capo_cloudformation.types.managed_execution._deserialize_query(
                 child_managed_execution
             )
         )
@@ -179,7 +179,7 @@ def deserialize_query(el: Element) -> StackSet:
     if child_regions is not None:
         import capo_cloudformation.types.region_list
 
-        out["regions"] = capo_cloudformation.types.region_list.deserialize_query(
+        out["regions"] = capo_cloudformation.types.region_list._deserialize_query(
             child_regions
         )
     child_stack_set_output_bucket_path = el.find("StackSetOutputBucketPath")

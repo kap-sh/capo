@@ -10,9 +10,9 @@ CapacityOptionType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CapacityOptionType) -> str:
+def _serialize_aws_json_1_1(value: CapacityOptionType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> CapacityOptionType:
+def _deserialize_aws_json_1_1(data: str) -> CapacityOptionType:
     return cast(CapacityOptionType, data)

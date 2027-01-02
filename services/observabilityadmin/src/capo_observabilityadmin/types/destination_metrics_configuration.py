@@ -16,26 +16,26 @@ class DestinationMetricsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationMetricsConfiguration) -> dict:
+def _serialize_json(value: DestinationMetricsConfiguration) -> dict:
     out: dict = {}
     if "backup_configuration" in value:
         import capo_observabilityadmin.types.metrics_backup_configuration
 
         out["BackupConfiguration"] = (
-            capo_observabilityadmin.types.metrics_backup_configuration.serialize_json(
+            capo_observabilityadmin.types.metrics_backup_configuration._serialize_json(
                 value["backup_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DestinationMetricsConfiguration:
+def _deserialize_json(data: dict) -> DestinationMetricsConfiguration:
     out: DestinationMetricsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("BackupConfiguration") is not None:
         import capo_observabilityadmin.types.metrics_backup_configuration
 
         out["backup_configuration"] = (
-            capo_observabilityadmin.types.metrics_backup_configuration.deserialize_json(
+            capo_observabilityadmin.types.metrics_backup_configuration._deserialize_json(
                 data["BackupConfiguration"]
             )
         )

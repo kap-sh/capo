@@ -64,7 +64,7 @@ class GetDurableExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDurableExecutionResponse:
+def _deserialize_json(data: dict) -> GetDurableExecutionResponse:
     out: GetDurableExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("DurableExecutionArn") is not None:
         out["durable_execution_arn"] = data["DurableExecutionArn"]
@@ -85,12 +85,14 @@ def deserialize_json(data: dict) -> GetDurableExecutionResponse:
     if data.get("Error") is not None:
         import capo_lambda.types.error_object
 
-        out["error"] = capo_lambda.types.error_object.deserialize_json(data["Error"])
+        out["error"] = capo_lambda.types.error_object._deserialize_json(data["Error"])
     if data.get("StartTimestamp") is not None:
         import capo_lambda.types.execution_timestamp
 
-        out["start_timestamp"] = capo_lambda.types.execution_timestamp.deserialize_json(
-            data["StartTimestamp"]
+        out["start_timestamp"] = (
+            capo_lambda.types.execution_timestamp._deserialize_json(
+                data["StartTimestamp"]
+            )
         )
     else:
         import datetime
@@ -101,7 +103,7 @@ def deserialize_json(data: dict) -> GetDurableExecutionResponse:
     if data.get("Status") is not None:
         import capo_lambda.types.execution_status
 
-        out["status"] = capo_lambda.types.execution_status.deserialize_json(
+        out["status"] = capo_lambda.types.execution_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -113,7 +115,7 @@ def deserialize_json(data: dict) -> GetDurableExecutionResponse:
     if data.get("EndTimestamp") is not None:
         import capo_lambda.types.execution_timestamp
 
-        out["end_timestamp"] = capo_lambda.types.execution_timestamp.deserialize_json(
+        out["end_timestamp"] = capo_lambda.types.execution_timestamp._deserialize_json(
             data["EndTimestamp"]
         )
     if data.get("Version") is not None:
@@ -121,7 +123,7 @@ def deserialize_json(data: dict) -> GetDurableExecutionResponse:
     if data.get("TraceHeader") is not None:
         import capo_lambda.types.trace_header
 
-        out["trace_header"] = capo_lambda.types.trace_header.deserialize_json(
+        out["trace_header"] = capo_lambda.types.trace_header._deserialize_json(
             data["TraceHeader"]
         )
     if data.get("ExecutionDataIncluded") is not None:
@@ -129,27 +131,27 @@ def deserialize_json(data: dict) -> GetDurableExecutionResponse:
     if data.get("DurableConfig") is not None:
         import capo_lambda.types.durable_config
 
-        out["durable_config"] = capo_lambda.types.durable_config.deserialize_json(
+        out["durable_config"] = capo_lambda.types.durable_config._deserialize_json(
             data["DurableConfig"]
         )
     if data.get("PauseDetails") is not None:
         import capo_lambda.types.pause_details
 
-        out["pause_details"] = capo_lambda.types.pause_details.deserialize_json(
+        out["pause_details"] = capo_lambda.types.pause_details._deserialize_json(
             data["PauseDetails"]
         )
     if data.get("ExpectedExecutionTimeoutTimestamp") is not None:
         import capo_lambda.types.execution_timestamp
 
         out["expected_execution_timeout_timestamp"] = (
-            capo_lambda.types.execution_timestamp.deserialize_json(
+            capo_lambda.types.execution_timestamp._deserialize_json(
                 data["ExpectedExecutionTimeoutTimestamp"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetDurableExecutionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetDurableExecutionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_payload" in value:
         out["input_payload"] = "*** Sensitive Data Redacted ***"
@@ -158,11 +160,11 @@ def redact_sensitive(value: GetDurableExecutionResponse) -> dict[str, Any]:
     if "error" in value:
         import capo_lambda.types.error_object
 
-        out["error"] = capo_lambda.types.error_object.redact_sensitive(value["error"])
+        out["error"] = capo_lambda.types.error_object._redact_sensitive(value["error"])
     if "pause_details" in value:
         import capo_lambda.types.pause_details
 
-        out["pause_details"] = capo_lambda.types.pause_details.redact_sensitive(
+        out["pause_details"] = capo_lambda.types.pause_details._redact_sensitive(
             value["pause_details"]
         )
     return out

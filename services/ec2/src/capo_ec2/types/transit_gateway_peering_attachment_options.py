@@ -37,14 +37,14 @@ class TransitGatewayPeeringAttachmentOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayPeeringAttachmentOptions:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayPeeringAttachmentOptions:
     out: TransitGatewayPeeringAttachmentOptions = {}  # type: ignore[typeddict-item]
     child_dynamic_routing = el.find("dynamicRouting")
     if child_dynamic_routing is not None:
         import capo_ec2.types.dynamic_routing_value
 
         out["dynamic_routing"] = (
-            capo_ec2.types.dynamic_routing_value.deserialize_ec2_query(
+            capo_ec2.types.dynamic_routing_value._deserialize_ec2_query(
                 child_dynamic_routing
             )
         )
@@ -62,7 +62,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayPeeringAttachmentOptions
         import capo_ec2.types.transit_gateway_peering_attachment_multipath_resilience_mode
 
         out["requester_multipath_resilience_mode"] = (
-            capo_ec2.types.transit_gateway_peering_attachment_multipath_resilience_mode.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_peering_attachment_multipath_resilience_mode._deserialize_ec2_query(
                 child_requester_multipath_resilience_mode
             )
         )
@@ -80,7 +80,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayPeeringAttachmentOptions
         import capo_ec2.types.transit_gateway_peering_attachment_multipath_resilience_mode
 
         out["accepter_multipath_resilience_mode"] = (
-            capo_ec2.types.transit_gateway_peering_attachment_multipath_resilience_mode.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_peering_attachment_multipath_resilience_mode._deserialize_ec2_query(
                 child_accepter_multipath_resilience_mode
             )
         )
@@ -89,7 +89,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayPeeringAttachmentOptions
         import capo_ec2.types.transit_gateway_peering_attachment_multipath_resilience_status
 
         out["multipath_resilience_status"] = (
-            capo_ec2.types.transit_gateway_peering_attachment_multipath_resilience_status.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_peering_attachment_multipath_resilience_status._deserialize_ec2_query(
                 child_multipath_resilience_status
             )
         )

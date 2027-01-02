@@ -20,33 +20,33 @@ class ExperienceEntitiesSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExperienceEntitiesSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ExperienceEntitiesSummary:
     out: ExperienceEntitiesSummary = {}  # type: ignore[typeddict-item]
     if data.get("EntityId") is not None:
         out["entity_id"] = data["EntityId"]
     if data.get("EntityType") is not None:
         import capo_kendra.types.entity_type
 
-        out["entity_type"] = capo_kendra.types.entity_type.deserialize_aws_json_1_1(
+        out["entity_type"] = capo_kendra.types.entity_type._deserialize_aws_json_1_1(
             data["EntityType"]
         )
     if data.get("DisplayData") is not None:
         import capo_kendra.types.entity_display_data
 
         out["display_data"] = (
-            capo_kendra.types.entity_display_data.deserialize_aws_json_1_1(
+            capo_kendra.types.entity_display_data._deserialize_aws_json_1_1(
                 data["DisplayData"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ExperienceEntitiesSummary) -> dict[str, Any]:
+def _redact_sensitive(value: ExperienceEntitiesSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_data" in value:
         import capo_kendra.types.entity_display_data
 
-        out["display_data"] = capo_kendra.types.entity_display_data.redact_sensitive(
+        out["display_data"] = capo_kendra.types.entity_display_data._redact_sensitive(
             value["display_data"]
         )
     return out

@@ -10,9 +10,9 @@ Mpeg2ScanTypeConversionMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mpeg2ScanTypeConversionMode) -> str:
+def _serialize_json(value: Mpeg2ScanTypeConversionMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Mpeg2ScanTypeConversionMode:
+def _deserialize_json(data: str) -> Mpeg2ScanTypeConversionMode:
     return cast(Mpeg2ScanTypeConversionMode, data)

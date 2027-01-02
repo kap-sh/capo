@@ -14,6 +14,6 @@ class BatchGetSourceEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetSourceEndpointRequest) -> dict:
+def _serialize_json(value: BatchGetSourceEndpointRequest) -> dict:
     out: dict = {}
     return out

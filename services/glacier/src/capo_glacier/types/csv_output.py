@@ -23,12 +23,12 @@ class CSVOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CSVOutput) -> dict:
+def _serialize_json(value: CSVOutput) -> dict:
     out: dict = {}
     if "quote_fields" in value:
         import capo_glacier.types.quote_fields
 
-        out["QuoteFields"] = capo_glacier.types.quote_fields.serialize_json(
+        out["QuoteFields"] = capo_glacier.types.quote_fields._serialize_json(
             value["quote_fields"]
         )
     if "quote_escape_character" in value:
@@ -42,12 +42,12 @@ def serialize_json(value: CSVOutput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CSVOutput:
+def _deserialize_json(data: dict) -> CSVOutput:
     out: CSVOutput = {}  # type: ignore[typeddict-item]
     if data.get("QuoteFields") is not None:
         import capo_glacier.types.quote_fields
 
-        out["quote_fields"] = capo_glacier.types.quote_fields.deserialize_json(
+        out["quote_fields"] = capo_glacier.types.quote_fields._deserialize_json(
             data["QuoteFields"]
         )
     if data.get("QuoteEscapeCharacter") is not None:

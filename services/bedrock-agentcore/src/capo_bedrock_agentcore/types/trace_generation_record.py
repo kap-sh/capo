@@ -36,13 +36,13 @@ class TraceGenerationRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TraceGenerationRecord:
+def _deserialize_json(data: dict) -> TraceGenerationRecord:
     out: TraceGenerationRecord = {}  # type: ignore[typeddict-item]
     if data.get("sourceConfig") is not None:
         import capo_bedrock_agentcore.types.trace_source_config
 
         out["source_config"] = (
-            capo_bedrock_agentcore.types.trace_source_config.deserialize_json(
+            capo_bedrock_agentcore.types.trace_source_config._deserialize_json(
                 data["sourceConfig"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> TraceGenerationRecord:
         import capo_bedrock_agentcore.types.generation_selection_record
 
         out["selection"] = (
-            capo_bedrock_agentcore.types.generation_selection_record.deserialize_json(
+            capo_bedrock_agentcore.types.generation_selection_record._deserialize_json(
                 data["selection"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> TraceGenerationRecord:
         import capo_bedrock_agentcore.types.generation_sampling_config
 
         out["sampling"] = (
-            capo_bedrock_agentcore.types.generation_sampling_config.deserialize_json(
+            capo_bedrock_agentcore.types.generation_sampling_config._deserialize_json(
                 data["sampling"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> TraceGenerationRecord:
         import capo_bedrock_agentcore.types.ground_truth_config
 
         out["ground_truth"] = (
-            capo_bedrock_agentcore.types.ground_truth_config.deserialize_json(
+            capo_bedrock_agentcore.types.ground_truth_config._deserialize_json(
                 data["groundTruth"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> TraceGenerationRecord:
         import capo_bedrock_agentcore.types.redaction_configuration
 
         out["redaction_configuration"] = (
-            capo_bedrock_agentcore.types.redaction_configuration.deserialize_json(
+            capo_bedrock_agentcore.types.redaction_configuration._deserialize_json(
                 data["redactionConfiguration"]
             )
         )

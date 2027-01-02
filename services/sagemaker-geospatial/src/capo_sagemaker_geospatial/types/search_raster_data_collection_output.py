@@ -21,7 +21,7 @@ class SearchRasterDataCollectionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchRasterDataCollectionOutput:
+def _deserialize_json(data: dict) -> SearchRasterDataCollectionOutput:
     out: SearchRasterDataCollectionOutput = {}  # type: ignore[typeddict-item]
     if data.get("ApproximateResultCount") is not None:
         out["approximate_result_count"] = data["ApproximateResultCount"]
@@ -33,14 +33,14 @@ def deserialize_json(data: dict) -> SearchRasterDataCollectionOutput:
         import capo_sagemaker_geospatial.types.item_source_list
 
         out["items"] = (
-            capo_sagemaker_geospatial.types.item_source_list.deserialize_json(
+            capo_sagemaker_geospatial.types.item_source_list._deserialize_json(
                 data["Items"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SearchRasterDataCollectionOutput) -> dict[str, Any]:
+def _redact_sensitive(value: SearchRasterDataCollectionOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:
         out["next_token"] = "*** Sensitive Data Redacted ***"
@@ -48,7 +48,7 @@ def redact_sensitive(value: SearchRasterDataCollectionOutput) -> dict[str, Any]:
         import capo_sagemaker_geospatial.types.item_source_list
 
         out["items"] = (
-            capo_sagemaker_geospatial.types.item_source_list.redact_sensitive(
+            capo_sagemaker_geospatial.types.item_source_list._redact_sensitive(
                 value["items"]
             )
         )

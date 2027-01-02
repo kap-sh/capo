@@ -22,27 +22,27 @@ class ExperimentEvaluator(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExperimentEvaluator) -> dict:
+def _serialize_cbor(value: ExperimentEvaluator) -> dict:
     out: dict = {}
     out["evaluatorId"] = value["evaluator_id"]
     if "rating_scale" in value:
         import capo_cloudwatchomni.types.rating_scale
 
-        out["ratingScale"] = capo_cloudwatchomni.types.rating_scale.serialize_cbor(
+        out["ratingScale"] = capo_cloudwatchomni.types.rating_scale._serialize_cbor(
             value["rating_scale"]
         )
     if "score_direction" in value:
         import capo_cloudwatchomni.types.score_direction
 
         out["scoreDirection"] = (
-            capo_cloudwatchomni.types.score_direction.serialize_cbor(
+            capo_cloudwatchomni.types.score_direction._serialize_cbor(
                 value["score_direction"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ExperimentEvaluator:
+def _deserialize_cbor(data: dict) -> ExperimentEvaluator:
     out: ExperimentEvaluator = {}  # type: ignore[typeddict-item]
     if data.get("evaluatorId") is not None:
         out["evaluator_id"] = data["evaluatorId"]
@@ -51,14 +51,14 @@ def deserialize_cbor(data: dict) -> ExperimentEvaluator:
     if data.get("ratingScale") is not None:
         import capo_cloudwatchomni.types.rating_scale
 
-        out["rating_scale"] = capo_cloudwatchomni.types.rating_scale.deserialize_cbor(
+        out["rating_scale"] = capo_cloudwatchomni.types.rating_scale._deserialize_cbor(
             data["ratingScale"]
         )
     if data.get("scoreDirection") is not None:
         import capo_cloudwatchomni.types.score_direction
 
         out["score_direction"] = (
-            capo_cloudwatchomni.types.score_direction.deserialize_cbor(
+            capo_cloudwatchomni.types.score_direction._deserialize_cbor(
                 data["scoreDirection"]
             )
         )

@@ -20,17 +20,17 @@ class WebNotificationContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WebNotificationContent) -> dict:
+def _serialize_json(value: WebNotificationContent) -> dict:
     out: dict = {}
     import capo_connect.types.notification_type
 
-    out["Type"] = capo_connect.types.notification_type.serialize_json(value["type"])
+    out["Type"] = capo_connect.types.notification_type._serialize_json(value["type"])
     if "view_arn" in value:
         out["ViewArn"] = value["view_arn"]
     if "attributes" in value:
         import capo_connect.types.content_attributes
 
-        out["Attributes"] = capo_connect.types.content_attributes.serialize_json(
+        out["Attributes"] = capo_connect.types.content_attributes._serialize_json(
             value["attributes"]
         )
     return out

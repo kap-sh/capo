@@ -65,7 +65,7 @@ class CreateClusterOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateClusterOutput:
+def _deserialize_json(data: dict) -> CreateClusterOutput:
     out: CreateClusterOutput = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:
         out["identifier"] = data["identifier"]
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> CreateClusterOutput:
     if data.get("status") is not None:
         import capo_dsql.types.cluster_status
 
-        out["status"] = capo_dsql.types.cluster_status.deserialize_json(data["status"])
+        out["status"] = capo_dsql.types.cluster_status._deserialize_json(data["status"])
     else:
         import typing
 
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> CreateClusterOutput:
     if data.get("creationTime") is not None:
         import capo_dsql.types.cluster_creation_time
 
-        out["creation_time"] = capo_dsql.types.cluster_creation_time.deserialize_json(
+        out["creation_time"] = capo_dsql.types.cluster_creation_time._deserialize_json(
             data["creationTime"]
         )
     else:
@@ -99,15 +99,17 @@ def deserialize_json(data: dict) -> CreateClusterOutput:
         import capo_dsql.types.multi_region_properties
 
         out["multi_region_properties"] = (
-            capo_dsql.types.multi_region_properties.deserialize_json(
+            capo_dsql.types.multi_region_properties._deserialize_json(
                 data["multiRegionProperties"]
             )
         )
     if data.get("encryptionDetails") is not None:
         import capo_dsql.types.encryption_details
 
-        out["encryption_details"] = capo_dsql.types.encryption_details.deserialize_json(
-            data["encryptionDetails"]
+        out["encryption_details"] = (
+            capo_dsql.types.encryption_details._deserialize_json(
+                data["encryptionDetails"]
+            )
         )
     if data.get("deletionProtectionEnabled") is not None:
         out["deletion_protection_enabled"] = data["deletionProtectionEnabled"]
@@ -118,40 +120,40 @@ def deserialize_json(data: dict) -> CreateClusterOutput:
     if data.get("recoveryDetails") is not None:
         import capo_dsql.types.recovery_details
 
-        out["recovery_details"] = capo_dsql.types.recovery_details.deserialize_json(
+        out["recovery_details"] = capo_dsql.types.recovery_details._deserialize_json(
             data["recoveryDetails"]
         )
     if data.get("source") is not None:
         import capo_dsql.types.cluster_source_details
 
-        out["source"] = capo_dsql.types.cluster_source_details.deserialize_json(
+        out["source"] = capo_dsql.types.cluster_source_details._deserialize_json(
             data["source"]
         )
     if data.get("metricGroups") is not None:
         import capo_dsql.types.metric_group_response_list
 
         out["metric_groups"] = (
-            capo_dsql.types.metric_group_response_list.deserialize_json(
+            capo_dsql.types.metric_group_response_list._deserialize_json(
                 data["metricGroups"]
             )
         )
     if data.get("versions") is not None:
         import capo_dsql.types.version_entry_response_list
 
-        out["versions"] = capo_dsql.types.version_entry_response_list.deserialize_json(
+        out["versions"] = capo_dsql.types.version_entry_response_list._deserialize_json(
             data["versions"]
         )
     if data.get("ephemeral") is not None:
         import capo_dsql.types.ephemeral_details
 
-        out["ephemeral"] = capo_dsql.types.ephemeral_details.deserialize_json(
+        out["ephemeral"] = capo_dsql.types.ephemeral_details._deserialize_json(
             data["ephemeral"]
         )
     if data.get("earlyAccess") is not None:
         import capo_dsql.types.early_access_feature_list
 
         out["early_access"] = (
-            capo_dsql.types.early_access_feature_list.deserialize_json(
+            capo_dsql.types.early_access_feature_list._deserialize_json(
                 data["earlyAccess"]
             )
         )

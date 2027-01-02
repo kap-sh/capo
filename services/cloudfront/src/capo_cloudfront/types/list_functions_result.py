@@ -16,13 +16,13 @@ class ListFunctionsResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListFunctionsResult:
+def _deserialize_xml(el: Element) -> ListFunctionsResult:
     out: ListFunctionsResult = {}  # type: ignore[typeddict-item]
     child_function_list = el.find("FunctionList")
     if child_function_list is not None:
         import capo_cloudfront.types.function_list
 
-        out["function_list"] = capo_cloudfront.types.function_list.deserialize_xml(
+        out["function_list"] = capo_cloudfront.types.function_list._deserialize_xml(
             child_function_list
         )
     return out

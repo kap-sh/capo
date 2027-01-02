@@ -26,7 +26,7 @@ class StartSyncExecutionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartSyncExecutionInput) -> dict:
+def _serialize_aws_json_1_0(value: StartSyncExecutionInput) -> dict:
     out: dict = {}
     out["stateMachineArn"] = value["state_machine_arn"]
     if "name" in value:
@@ -38,13 +38,13 @@ def serialize_aws_json_1_0(value: StartSyncExecutionInput) -> dict:
     if "included_data" in value:
         import capo_sfn.types.included_data
 
-        out["includedData"] = capo_sfn.types.included_data.serialize_aws_json_1_0(
+        out["includedData"] = capo_sfn.types.included_data._serialize_aws_json_1_0(
             value["included_data"]
         )
     return out
 
 
-def redact_sensitive(value: StartSyncExecutionInput) -> dict[str, Any]:
+def _redact_sensitive(value: StartSyncExecutionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input" in value:
         out["input"] = "*** Sensitive Data Redacted ***"

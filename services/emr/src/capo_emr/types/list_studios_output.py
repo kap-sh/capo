@@ -17,12 +17,12 @@ class ListStudiosOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListStudiosOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListStudiosOutput:
     out: ListStudiosOutput = {}  # type: ignore[typeddict-item]
     if data.get("Studios") is not None:
         import capo_emr.types.studio_summary_list
 
-        out["studios"] = capo_emr.types.studio_summary_list.deserialize_aws_json_1_1(
+        out["studios"] = capo_emr.types.studio_summary_list._deserialize_aws_json_1_1(
             data["Studios"]
         )
     if data.get("Marker") is not None:

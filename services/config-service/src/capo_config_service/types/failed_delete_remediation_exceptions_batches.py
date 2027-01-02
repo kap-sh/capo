@@ -11,7 +11,7 @@ FailedDeleteRemediationExceptionsBatches: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FailedDeleteRemediationExceptionsBatches:
+def _deserialize_aws_json_1_1(data: list) -> FailedDeleteRemediationExceptionsBatches:
     import capo_config_service.types.failed_delete_remediation_exceptions_batch
 
     out: FailedDeleteRemediationExceptionsBatches = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> FailedDeleteRemediationExceptionsBat
         if item is None:
             continue
         out.append(
-            capo_config_service.types.failed_delete_remediation_exceptions_batch.deserialize_aws_json_1_1(
+            capo_config_service.types.failed_delete_remediation_exceptions_batch._deserialize_aws_json_1_1(
                 item
             )
         )

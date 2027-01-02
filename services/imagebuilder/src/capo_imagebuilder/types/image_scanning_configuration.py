@@ -31,7 +31,7 @@ class ImageScanningConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageScanningConfiguration) -> dict:
+def _serialize_json(value: ImageScanningConfiguration) -> dict:
     out: dict = {}
     if "image_scanning_enabled" in value:
         out["imageScanningEnabled"] = value["image_scanning_enabled"]
@@ -39,7 +39,7 @@ def serialize_json(value: ImageScanningConfiguration) -> dict:
         import capo_imagebuilder.types.ecr_configuration
 
         out["ecrConfiguration"] = (
-            capo_imagebuilder.types.ecr_configuration.serialize_json(
+            capo_imagebuilder.types.ecr_configuration._serialize_json(
                 value["ecr_configuration"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_json(value: ImageScanningConfiguration) -> dict:
         import capo_imagebuilder.types.image_scanning_type_list
 
         out["imageScanningTypes"] = (
-            capo_imagebuilder.types.image_scanning_type_list.serialize_json(
+            capo_imagebuilder.types.image_scanning_type_list._serialize_json(
                 value["image_scanning_types"]
             )
         )
@@ -55,14 +55,14 @@ def serialize_json(value: ImageScanningConfiguration) -> dict:
         import capo_imagebuilder.types.scan_result_condition
 
         out["scanResultCondition"] = (
-            capo_imagebuilder.types.scan_result_condition.serialize_json(
+            capo_imagebuilder.types.scan_result_condition._serialize_json(
                 value["scan_result_condition"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ImageScanningConfiguration:
+def _deserialize_json(data: dict) -> ImageScanningConfiguration:
     out: ImageScanningConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("imageScanningEnabled") is not None:
         out["image_scanning_enabled"] = data["imageScanningEnabled"]
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> ImageScanningConfiguration:
         import capo_imagebuilder.types.ecr_configuration
 
         out["ecr_configuration"] = (
-            capo_imagebuilder.types.ecr_configuration.deserialize_json(
+            capo_imagebuilder.types.ecr_configuration._deserialize_json(
                 data["ecrConfiguration"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> ImageScanningConfiguration:
         import capo_imagebuilder.types.image_scanning_type_list
 
         out["image_scanning_types"] = (
-            capo_imagebuilder.types.image_scanning_type_list.deserialize_json(
+            capo_imagebuilder.types.image_scanning_type_list._deserialize_json(
                 data["imageScanningTypes"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> ImageScanningConfiguration:
         import capo_imagebuilder.types.scan_result_condition
 
         out["scan_result_condition"] = (
-            capo_imagebuilder.types.scan_result_condition.deserialize_json(
+            capo_imagebuilder.types.scan_result_condition._deserialize_json(
                 data["scanResultCondition"]
             )
         )

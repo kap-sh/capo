@@ -24,7 +24,7 @@ class QueryStatisticsForDescribeQuery(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> QueryStatisticsForDescribeQuery:
+def _deserialize_aws_json_1_1(data: dict) -> QueryStatisticsForDescribeQuery:
     out: QueryStatisticsForDescribeQuery = {}  # type: ignore[typeddict-item]
     if data.get("EventsMatched") is not None:
         out["events_matched"] = data["EventsMatched"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> QueryStatisticsForDescribeQuery:
     if data.get("CreationTime") is not None:
         import capo_cloudtrail.types.date
 
-        out["creation_time"] = capo_cloudtrail.types.date.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_cloudtrail.types.date._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     return out

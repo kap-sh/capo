@@ -17,12 +17,12 @@ class ListDomainsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDomainsResponse:
+def _deserialize_json(data: dict) -> ListDomainsResponse:
     out: ListDomainsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_customer_profiles.types.domain_list
 
-        out["items"] = capo_customer_profiles.types.domain_list.deserialize_json(
+        out["items"] = capo_customer_profiles.types.domain_list._deserialize_json(
             data["Items"]
         )
     if data.get("NextToken") is not None:

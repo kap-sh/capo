@@ -19,7 +19,7 @@ class KinesisFirehoseInputUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: KinesisFirehoseInputUpdate) -> dict:
+def _serialize_aws_json_1_1(value: KinesisFirehoseInputUpdate) -> dict:
     out: dict = {}
     if "resource_arn_update" in value:
         out["ResourceARNUpdate"] = value["resource_arn_update"]

@@ -62,7 +62,7 @@ class OrganizationCustomPolicyRuleMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OrganizationCustomPolicyRuleMetadata) -> dict:
+def _serialize_aws_json_1_1(value: OrganizationCustomPolicyRuleMetadata) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -70,7 +70,7 @@ def serialize_aws_json_1_1(value: OrganizationCustomPolicyRuleMetadata) -> dict:
         import capo_config_service.types.organization_config_rule_trigger_type_no_s_ns
 
         out["OrganizationConfigRuleTriggerTypes"] = (
-            capo_config_service.types.organization_config_rule_trigger_type_no_s_ns.serialize_aws_json_1_1(
+            capo_config_service.types.organization_config_rule_trigger_type_no_s_ns._serialize_aws_json_1_1(
                 value["organization_config_rule_trigger_types"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_aws_json_1_1(value: OrganizationCustomPolicyRuleMetadata) -> dict:
         import capo_config_service.types.maximum_execution_frequency
 
         out["MaximumExecutionFrequency"] = (
-            capo_config_service.types.maximum_execution_frequency.serialize_aws_json_1_1(
+            capo_config_service.types.maximum_execution_frequency._serialize_aws_json_1_1(
                 value["maximum_execution_frequency"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_aws_json_1_1(value: OrganizationCustomPolicyRuleMetadata) -> dict:
         import capo_config_service.types.resource_types_scope
 
         out["ResourceTypesScope"] = (
-            capo_config_service.types.resource_types_scope.serialize_aws_json_1_1(
+            capo_config_service.types.resource_types_scope._serialize_aws_json_1_1(
                 value["resource_types_scope"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_aws_json_1_1(value: OrganizationCustomPolicyRuleMetadata) -> dict:
         import capo_config_service.types.debug_log_delivery_accounts
 
         out["DebugLogDeliveryAccounts"] = (
-            capo_config_service.types.debug_log_delivery_accounts.serialize_aws_json_1_1(
+            capo_config_service.types.debug_log_delivery_accounts._serialize_aws_json_1_1(
                 value["debug_log_delivery_accounts"]
             )
         )

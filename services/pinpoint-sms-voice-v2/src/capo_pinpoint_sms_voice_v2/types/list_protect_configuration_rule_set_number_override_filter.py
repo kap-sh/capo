@@ -11,7 +11,7 @@ ListProtectConfigurationRuleSetNumberOverrideFilter: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
+def _serialize_aws_json_1_0(
     value: ListProtectConfigurationRuleSetNumberOverrideFilter,
 ) -> list:
     import capo_pinpoint_sms_voice_v2.types.protect_configuration_rule_set_number_override_filter_item
@@ -19,7 +19,7 @@ def serialize_aws_json_1_0(
     out: list = []
     for item in value:
         out.append(
-            capo_pinpoint_sms_voice_v2.types.protect_configuration_rule_set_number_override_filter_item.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.protect_configuration_rule_set_number_override_filter_item._serialize_aws_json_1_0(
                 item
             )
         )

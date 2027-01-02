@@ -27,7 +27,7 @@ class DescribeOrganizationHealthResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeOrganizationHealthResponse:
+def _deserialize_json(data: dict) -> DescribeOrganizationHealthResponse:
     out: DescribeOrganizationHealthResponse = {}  # type: ignore[typeddict-item]
     if data.get("OpenReactiveInsights") is not None:
         out["open_reactive_insights"] = data["OpenReactiveInsights"]

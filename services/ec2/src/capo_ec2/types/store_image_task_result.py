@@ -32,7 +32,7 @@ class StoreImageTaskResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> StoreImageTaskResult:
+def _deserialize_ec2_query(el: Element) -> StoreImageTaskResult:
     out: StoreImageTaskResult = {}  # type: ignore[typeddict-item]
     child_ami_id = el.find("amiId")
     if child_ami_id is not None:
@@ -42,7 +42,7 @@ def deserialize_ec2_query(el: Element) -> StoreImageTaskResult:
         import capo_ec2.types.millisecond_date_time
 
         out["task_start_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_task_start_time
             )
         )

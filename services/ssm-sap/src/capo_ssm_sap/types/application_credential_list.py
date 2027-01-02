@@ -11,30 +11,30 @@ ApplicationCredentialList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationCredentialList) -> list:
+def _serialize_json(value: ApplicationCredentialList) -> list:
     import capo_ssm_sap.types.application_credential
 
     out: list = []
     for item in value:
-        out.append(capo_ssm_sap.types.application_credential.serialize_json(item))
+        out.append(capo_ssm_sap.types.application_credential._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ApplicationCredentialList:
+def _deserialize_json(data: list) -> ApplicationCredentialList:
     import capo_ssm_sap.types.application_credential
 
     out: ApplicationCredentialList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ssm_sap.types.application_credential.deserialize_json(item))
+        out.append(capo_ssm_sap.types.application_credential._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: ApplicationCredentialList) -> list[Any]:
+def _redact_sensitive(value: ApplicationCredentialList) -> list[Any]:
     import capo_ssm_sap.types.application_credential
 
     return [
-        capo_ssm_sap.types.application_credential.redact_sensitive(item)
+        capo_ssm_sap.types.application_credential._redact_sensitive(item)
         for item in value
     ]

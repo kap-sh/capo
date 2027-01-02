@@ -81,7 +81,7 @@ class LoadBalancerDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LoadBalancerDescription:
+def _deserialize_query(el: Element) -> LoadBalancerDescription:
     out: LoadBalancerDescription = {}  # type: ignore[typeddict-item]
     child_load_balancer_name = el.find("LoadBalancerName")
     if child_load_balancer_name is not None:
@@ -104,7 +104,7 @@ def deserialize_query(el: Element) -> LoadBalancerDescription:
         import capo_elastic_load_balancing.types.listener_descriptions
 
         out["listener_descriptions"] = (
-            capo_elastic_load_balancing.types.listener_descriptions.deserialize_query(
+            capo_elastic_load_balancing.types.listener_descriptions._deserialize_query(
                 child_listener_descriptions
             )
         )
@@ -112,7 +112,7 @@ def deserialize_query(el: Element) -> LoadBalancerDescription:
     if child_policies is not None:
         import capo_elastic_load_balancing.types.policies
 
-        out["policies"] = capo_elastic_load_balancing.types.policies.deserialize_query(
+        out["policies"] = capo_elastic_load_balancing.types.policies._deserialize_query(
             child_policies
         )
     child_backend_server_descriptions = el.find("BackendServerDescriptions")
@@ -120,7 +120,7 @@ def deserialize_query(el: Element) -> LoadBalancerDescription:
         import capo_elastic_load_balancing.types.backend_server_descriptions
 
         out["backend_server_descriptions"] = (
-            capo_elastic_load_balancing.types.backend_server_descriptions.deserialize_query(
+            capo_elastic_load_balancing.types.backend_server_descriptions._deserialize_query(
                 child_backend_server_descriptions
             )
         )
@@ -129,7 +129,7 @@ def deserialize_query(el: Element) -> LoadBalancerDescription:
         import capo_elastic_load_balancing.types.availability_zones
 
         out["availability_zones"] = (
-            capo_elastic_load_balancing.types.availability_zones.deserialize_query(
+            capo_elastic_load_balancing.types.availability_zones._deserialize_query(
                 child_availability_zones
             )
         )
@@ -137,7 +137,7 @@ def deserialize_query(el: Element) -> LoadBalancerDescription:
     if child_subnets is not None:
         import capo_elastic_load_balancing.types.subnets
 
-        out["subnets"] = capo_elastic_load_balancing.types.subnets.deserialize_query(
+        out["subnets"] = capo_elastic_load_balancing.types.subnets._deserialize_query(
             child_subnets
         )
     child_vpc_id = el.find("VPCId")
@@ -148,7 +148,7 @@ def deserialize_query(el: Element) -> LoadBalancerDescription:
         import capo_elastic_load_balancing.types.instances
 
         out["instances"] = (
-            capo_elastic_load_balancing.types.instances.deserialize_query(
+            capo_elastic_load_balancing.types.instances._deserialize_query(
                 child_instances
             )
         )
@@ -157,7 +157,7 @@ def deserialize_query(el: Element) -> LoadBalancerDescription:
         import capo_elastic_load_balancing.types.health_check
 
         out["health_check"] = (
-            capo_elastic_load_balancing.types.health_check.deserialize_query(
+            capo_elastic_load_balancing.types.health_check._deserialize_query(
                 child_health_check
             )
         )
@@ -166,7 +166,7 @@ def deserialize_query(el: Element) -> LoadBalancerDescription:
         import capo_elastic_load_balancing.types.source_security_group
 
         out["source_security_group"] = (
-            capo_elastic_load_balancing.types.source_security_group.deserialize_query(
+            capo_elastic_load_balancing.types.source_security_group._deserialize_query(
                 child_source_security_group
             )
         )
@@ -175,7 +175,7 @@ def deserialize_query(el: Element) -> LoadBalancerDescription:
         import capo_elastic_load_balancing.types.security_groups
 
         out["security_groups"] = (
-            capo_elastic_load_balancing.types.security_groups.deserialize_query(
+            capo_elastic_load_balancing.types.security_groups._deserialize_query(
                 child_security_groups
             )
         )
@@ -184,7 +184,7 @@ def deserialize_query(el: Element) -> LoadBalancerDescription:
         import capo_elastic_load_balancing.types.created_time
 
         out["created_time"] = (
-            capo_elastic_load_balancing.types.created_time.deserialize_query(
+            capo_elastic_load_balancing.types.created_time._deserialize_query(
                 child_created_time
             )
         )

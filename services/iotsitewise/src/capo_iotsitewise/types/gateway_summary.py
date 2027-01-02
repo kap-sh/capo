@@ -36,7 +36,7 @@ class GatewaySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GatewaySummary:
+def _deserialize_json(data: dict) -> GatewaySummary:
     out: GatewaySummary = {}  # type: ignore[typeddict-item]
     if data.get("gatewayId") is not None:
         out["gateway_id"] = data["gatewayId"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> GatewaySummary:
         import capo_iotsitewise.types.gateway_platform
 
         out["gateway_platform"] = (
-            capo_iotsitewise.types.gateway_platform.deserialize_json(
+            capo_iotsitewise.types.gateway_platform._deserialize_json(
                 data["gatewayPlatform"]
             )
         )
@@ -60,14 +60,14 @@ def deserialize_json(data: dict) -> GatewaySummary:
         import capo_iotsitewise.types.gateway_capability_summaries
 
         out["gateway_capability_summaries"] = (
-            capo_iotsitewise.types.gateway_capability_summaries.deserialize_json(
+            capo_iotsitewise.types.gateway_capability_summaries._deserialize_json(
                 data["gatewayCapabilitySummaries"]
             )
         )
     if data.get("creationDate") is not None:
         import capo_iotsitewise.types.timestamp
 
-        out["creation_date"] = capo_iotsitewise.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_iotsitewise.types.timestamp._deserialize_json(
             data["creationDate"]
         )
     else:
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> GatewaySummary:
     if data.get("lastUpdateDate") is not None:
         import capo_iotsitewise.types.timestamp
 
-        out["last_update_date"] = capo_iotsitewise.types.timestamp.deserialize_json(
+        out["last_update_date"] = capo_iotsitewise.types.timestamp._deserialize_json(
             data["lastUpdateDate"]
         )
     else:

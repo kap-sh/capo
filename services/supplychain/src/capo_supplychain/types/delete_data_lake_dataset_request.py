@@ -20,6 +20,6 @@ class DeleteDataLakeDatasetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteDataLakeDatasetRequest) -> dict:
+def _serialize_json(value: DeleteDataLakeDatasetRequest) -> dict:
     out: dict = {}
     return out

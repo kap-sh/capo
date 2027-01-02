@@ -21,14 +21,14 @@ class DescribeSecondaryNetworksResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeSecondaryNetworksResult:
+def _deserialize_ec2_query(el: Element) -> DescribeSecondaryNetworksResult:
     out: DescribeSecondaryNetworksResult = {}  # type: ignore[typeddict-item]
     child_secondary_networks = el.find("secondaryNetworkSet")
     if child_secondary_networks is not None:
         import capo_ec2.types.secondary_network_list
 
         out["secondary_networks"] = (
-            capo_ec2.types.secondary_network_list.deserialize_ec2_query(
+            capo_ec2.types.secondary_network_list._deserialize_ec2_query(
                 child_secondary_networks
             )
         )

@@ -31,12 +31,12 @@ class FreeTierOutcome(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FreeTierOutcome:
+def _deserialize_json(data: dict) -> FreeTierOutcome:
     out: FreeTierOutcome = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_appmonetization.types.free_tier_status
 
-        out["status"] = capo_appmonetization.types.free_tier_status.deserialize_json(
+        out["status"] = capo_appmonetization.types.free_tier_status._deserialize_json(
             data["status"]
         )
     else:
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> FreeTierOutcome:
         import capo_appmonetization.types.free_tier_status_source
 
         out["status_source"] = (
-            capo_appmonetization.types.free_tier_status_source.deserialize_json(
+            capo_appmonetization.types.free_tier_status_source._deserialize_json(
                 data["statusSource"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> FreeTierOutcome:
     if data.get("monthlyCost") is not None:
         import capo_appmonetization.types.price
 
-        out["monthly_cost"] = capo_appmonetization.types.price.deserialize_json(
+        out["monthly_cost"] = capo_appmonetization.types.price._deserialize_json(
             data["monthlyCost"]
         )
     return out

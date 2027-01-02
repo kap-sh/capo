@@ -19,13 +19,13 @@ class Coordinates(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Coordinates, parent: Element, tag: str) -> None:
+def _serialize_xml(value: Coordinates, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Latitude").text = str(value["latitude"])
     SubElement(el, "Longitude").text = str(value["longitude"])
 
 
-def deserialize_xml(el: Element) -> Coordinates:
+def _deserialize_xml(el: Element) -> Coordinates:
     out: Coordinates = {}  # type: ignore[typeddict-item]
     child_latitude = el.find("Latitude")
     if child_latitude is not None:

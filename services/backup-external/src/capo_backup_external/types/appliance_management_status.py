@@ -15,5 +15,5 @@ ApplianceManagementStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ApplianceManagementStatus:
+def _deserialize_json(data: str) -> ApplianceManagementStatus:
     return cast(ApplianceManagementStatus, data)

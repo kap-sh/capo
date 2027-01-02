@@ -21,7 +21,7 @@ ServiceIntegrationUnion: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceIntegrationUnion) -> dict:
+def _serialize_json(value: ServiceIntegrationUnion) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ServiceIntegrationUnion: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: ServiceIntegrationUnion) -> dict:
         import capo_lakeformation.types.redshift_service_integrations
 
         return {
-            "Redshift": capo_lakeformation.types.redshift_service_integrations.serialize_json(
+            "Redshift": capo_lakeformation.types.redshift_service_integrations._serialize_json(
                 value["Redshift"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: ServiceIntegrationUnion) -> dict:
         raise SerializationError("ServiceIntegrationUnion: no variant present")
 
 
-def deserialize_json(data: dict) -> ServiceIntegrationUnion:
+def _deserialize_json(data: dict) -> ServiceIntegrationUnion:
     if data.get("Redshift") is not None:
         import capo_lakeformation.types.redshift_service_integrations
 
         return {
-            "Redshift": capo_lakeformation.types.redshift_service_integrations.deserialize_json(
+            "Redshift": capo_lakeformation.types.redshift_service_integrations._deserialize_json(
                 data["Redshift"]
             )
         }

@@ -10,5 +10,5 @@ StreamErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> StreamErrorCode:
+def _deserialize_json(data: str) -> StreamErrorCode:
     return cast(StreamErrorCode, data)

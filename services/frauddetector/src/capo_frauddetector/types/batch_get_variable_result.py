@@ -19,13 +19,13 @@ class BatchGetVariableResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchGetVariableResult:
+def _deserialize_aws_json_1_1(data: dict) -> BatchGetVariableResult:
     out: BatchGetVariableResult = {}  # type: ignore[typeddict-item]
     if data.get("variables") is not None:
         import capo_frauddetector.types.variable_list
 
         out["variables"] = (
-            capo_frauddetector.types.variable_list.deserialize_aws_json_1_1(
+            capo_frauddetector.types.variable_list._deserialize_aws_json_1_1(
                 data["variables"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetVariableResult:
         import capo_frauddetector.types.batch_get_variable_error_list
 
         out["errors"] = (
-            capo_frauddetector.types.batch_get_variable_error_list.deserialize_aws_json_1_1(
+            capo_frauddetector.types.batch_get_variable_error_list._deserialize_aws_json_1_1(
                 data["errors"]
             )
         )

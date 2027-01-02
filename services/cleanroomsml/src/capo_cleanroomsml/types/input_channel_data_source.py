@@ -21,7 +21,7 @@ InputChannelDataSource: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputChannelDataSource) -> dict:
+def _serialize_json(value: InputChannelDataSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"InputChannelDataSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: InputChannelDataSource) -> dict:
         import capo_cleanroomsml.types.protected_query_input_parameters
 
         return {
-            "protectedQueryInputParameters": capo_cleanroomsml.types.protected_query_input_parameters.serialize_json(
+            "protectedQueryInputParameters": capo_cleanroomsml.types.protected_query_input_parameters._serialize_json(
                 value["protectedQueryInputParameters"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: InputChannelDataSource) -> dict:
         raise SerializationError("InputChannelDataSource: no variant present")
 
 
-def deserialize_json(data: dict) -> InputChannelDataSource:
+def _deserialize_json(data: dict) -> InputChannelDataSource:
     if data.get("protectedQueryInputParameters") is not None:
         import capo_cleanroomsml.types.protected_query_input_parameters
 
         return {
-            "protectedQueryInputParameters": capo_cleanroomsml.types.protected_query_input_parameters.deserialize_json(
+            "protectedQueryInputParameters": capo_cleanroomsml.types.protected_query_input_parameters._deserialize_json(
                 data["protectedQueryInputParameters"]
             )
         }
@@ -56,13 +56,13 @@ def deserialize_json(data: dict) -> InputChannelDataSource:
         raise DeserializationError("InputChannelDataSource: no recognized variant key")
 
 
-def redact_sensitive(value: InputChannelDataSource) -> dict[str, Any]:
+def _redact_sensitive(value: InputChannelDataSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "protectedQueryInputParameters" in value:
         import capo_cleanroomsml.types.protected_query_input_parameters
 
         out["protectedQueryInputParameters"] = (
-            capo_cleanroomsml.types.protected_query_input_parameters.redact_sensitive(
+            capo_cleanroomsml.types.protected_query_input_parameters._redact_sensitive(
                 value["protectedQueryInputParameters"]
             )
         )

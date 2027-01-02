@@ -20,7 +20,7 @@ class QueryConditionItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryConditionItem) -> dict:
+def _serialize_json(value: QueryConditionItem) -> dict:
     out: dict = {}
     out["field"] = value["field"]
     out["comparator"] = value["comparator"]

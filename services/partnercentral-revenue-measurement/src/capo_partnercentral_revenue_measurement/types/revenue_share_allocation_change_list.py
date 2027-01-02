@@ -11,24 +11,24 @@ RevenueShareAllocationChangeList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RevenueShareAllocationChangeList) -> list:
+def _serialize_cbor(value: RevenueShareAllocationChangeList) -> list:
     import capo_partnercentral_revenue_measurement.types.revenue_share_allocation
 
     out: list = []
     for item in value:
         out.append(
-            capo_partnercentral_revenue_measurement.types.revenue_share_allocation.serialize_cbor(
+            capo_partnercentral_revenue_measurement.types.revenue_share_allocation._serialize_cbor(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: RevenueShareAllocationChangeList) -> list[Any]:
+def _redact_sensitive(value: RevenueShareAllocationChangeList) -> list[Any]:
     import capo_partnercentral_revenue_measurement.types.revenue_share_allocation
 
     return [
-        capo_partnercentral_revenue_measurement.types.revenue_share_allocation.redact_sensitive(
+        capo_partnercentral_revenue_measurement.types.revenue_share_allocation._redact_sensitive(
             item
         )
         for item in value

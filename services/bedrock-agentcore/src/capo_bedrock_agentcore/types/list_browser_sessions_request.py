@@ -24,7 +24,7 @@ class ListBrowserSessionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBrowserSessionsRequest) -> dict:
+def _serialize_json(value: ListBrowserSessionsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -34,7 +34,7 @@ def serialize_json(value: ListBrowserSessionsRequest) -> dict:
         import capo_bedrock_agentcore.types.browser_session_status
 
         out["status"] = (
-            capo_bedrock_agentcore.types.browser_session_status.serialize_json(
+            capo_bedrock_agentcore.types.browser_session_status._serialize_json(
                 value["status"]
             )
         )

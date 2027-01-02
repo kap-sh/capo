@@ -28,7 +28,7 @@ class SeverityCounts(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SeverityCounts:
+def _deserialize_json(data: dict) -> SeverityCounts:
     out: SeverityCounts = {}  # type: ignore[typeddict-item]
     if data.get("all") is not None:
         out["all"] = data["all"]

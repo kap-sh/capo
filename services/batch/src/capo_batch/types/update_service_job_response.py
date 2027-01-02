@@ -18,7 +18,7 @@ class UpdateServiceJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateServiceJobResponse:
+def _deserialize_json(data: dict) -> UpdateServiceJobResponse:
     out: UpdateServiceJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:
         out["job_arn"] = data["jobArn"]

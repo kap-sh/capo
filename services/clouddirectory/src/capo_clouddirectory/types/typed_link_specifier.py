@@ -28,46 +28,46 @@ class TypedLinkSpecifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TypedLinkSpecifier) -> dict:
+def _serialize_json(value: TypedLinkSpecifier) -> dict:
     out: dict = {}
     import capo_clouddirectory.types.typed_link_schema_and_facet_name
 
     out["TypedLinkFacet"] = (
-        capo_clouddirectory.types.typed_link_schema_and_facet_name.serialize_json(
+        capo_clouddirectory.types.typed_link_schema_and_facet_name._serialize_json(
             value["typed_link_facet"]
         )
     )
     import capo_clouddirectory.types.object_reference
 
     out["SourceObjectReference"] = (
-        capo_clouddirectory.types.object_reference.serialize_json(
+        capo_clouddirectory.types.object_reference._serialize_json(
             value["source_object_reference"]
         )
     )
     import capo_clouddirectory.types.object_reference
 
     out["TargetObjectReference"] = (
-        capo_clouddirectory.types.object_reference.serialize_json(
+        capo_clouddirectory.types.object_reference._serialize_json(
             value["target_object_reference"]
         )
     )
     import capo_clouddirectory.types.attribute_name_and_value_list
 
     out["IdentityAttributeValues"] = (
-        capo_clouddirectory.types.attribute_name_and_value_list.serialize_json(
+        capo_clouddirectory.types.attribute_name_and_value_list._serialize_json(
             value["identity_attribute_values"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> TypedLinkSpecifier:
+def _deserialize_json(data: dict) -> TypedLinkSpecifier:
     out: TypedLinkSpecifier = {}  # type: ignore[typeddict-item]
     if data.get("TypedLinkFacet") is not None:
         import capo_clouddirectory.types.typed_link_schema_and_facet_name
 
         out["typed_link_facet"] = (
-            capo_clouddirectory.types.typed_link_schema_and_facet_name.deserialize_json(
+            capo_clouddirectory.types.typed_link_schema_and_facet_name._deserialize_json(
                 data["TypedLinkFacet"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> TypedLinkSpecifier:
         import capo_clouddirectory.types.object_reference
 
         out["source_object_reference"] = (
-            capo_clouddirectory.types.object_reference.deserialize_json(
+            capo_clouddirectory.types.object_reference._deserialize_json(
                 data["SourceObjectReference"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> TypedLinkSpecifier:
         import capo_clouddirectory.types.object_reference
 
         out["target_object_reference"] = (
-            capo_clouddirectory.types.object_reference.deserialize_json(
+            capo_clouddirectory.types.object_reference._deserialize_json(
                 data["TargetObjectReference"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> TypedLinkSpecifier:
         import capo_clouddirectory.types.attribute_name_and_value_list
 
         out["identity_attribute_values"] = (
-            capo_clouddirectory.types.attribute_name_and_value_list.deserialize_json(
+            capo_clouddirectory.types.attribute_name_and_value_list._deserialize_json(
                 data["IdentityAttributeValues"]
             )
         )

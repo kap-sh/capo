@@ -19,13 +19,13 @@ class ListCredentialProviderPoolsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCredentialProviderPoolsResponse:
+def _deserialize_json(data: dict) -> ListCredentialProviderPoolsResponse:
     out: ListCredentialProviderPoolsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_credentialbroker_control.types.credential_provider_pool_summaries
 
         out["items"] = (
-            capo_credentialbroker_control.types.credential_provider_pool_summaries.deserialize_json(
+            capo_credentialbroker_control.types.credential_provider_pool_summaries._deserialize_json(
                 data["items"]
             )
         )

@@ -40,7 +40,7 @@ class Schedule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Schedule:
+def _deserialize_json(data: dict) -> Schedule:
     out: Schedule = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
@@ -49,13 +49,13 @@ def deserialize_json(data: dict) -> Schedule:
     if data.get("CreateDate") is not None:
         import capo_databrew.types.date
 
-        out["create_date"] = capo_databrew.types.date.deserialize_json(
+        out["create_date"] = capo_databrew.types.date._deserialize_json(
             data["CreateDate"]
         )
     if data.get("JobNames") is not None:
         import capo_databrew.types.job_name_list
 
-        out["job_names"] = capo_databrew.types.job_name_list.deserialize_json(
+        out["job_names"] = capo_databrew.types.job_name_list._deserialize_json(
             data["JobNames"]
         )
     if data.get("LastModifiedBy") is not None:
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> Schedule:
     if data.get("LastModifiedDate") is not None:
         import capo_databrew.types.date
 
-        out["last_modified_date"] = capo_databrew.types.date.deserialize_json(
+        out["last_modified_date"] = capo_databrew.types.date._deserialize_json(
             data["LastModifiedDate"]
         )
     if data.get("ResourceArn") is not None:
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> Schedule:
     if data.get("Tags") is not None:
         import capo_databrew.types.tag_map
 
-        out["tags"] = capo_databrew.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_databrew.types.tag_map._deserialize_json(data["Tags"])
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     else:

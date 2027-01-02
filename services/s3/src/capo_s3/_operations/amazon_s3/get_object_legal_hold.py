@@ -46,7 +46,7 @@ def handle_response(
     payload = response.read()
     out: capo_s3.types.get_object_legal_hold_output.GetObjectLegalHoldOutput = {}  # type: ignore[typeddict-item]
     if payload:
-        out["legal_hold"] = capo_s3.types.object_lock_legal_hold.deserialize_xml(
+        out["legal_hold"] = capo_s3.types.object_lock_legal_hold._deserialize_xml(
             fromstring(payload)
         )
     return out
@@ -58,7 +58,7 @@ async def async_handle_response(
     payload = await response.aread()
     out: capo_s3.types.get_object_legal_hold_output.GetObjectLegalHoldOutput = {}  # type: ignore[typeddict-item]
     if payload:
-        out["legal_hold"] = capo_s3.types.object_lock_legal_hold.deserialize_xml(
+        out["legal_hold"] = capo_s3.types.object_lock_legal_hold._deserialize_xml(
             fromstring(payload)
         )
     return out
@@ -134,7 +134,7 @@ def build_request(
         params.append(("versionId", input_["version_id"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "request_payer" in input_:
-        headers["x-amz-request-payer"] = capo_s3.types.request_payer.to_xml_text(
+        headers["x-amz-request-payer"] = capo_s3.types.request_payer._to_xml_text(
             input_["request_payer"]
         )
     if "expected_bucket_owner" in input_:

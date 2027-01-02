@@ -11,13 +11,13 @@ ExportableECSServiceFields: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExportableECSServiceFields) -> list:
+def _serialize_aws_json_1_0(value: ExportableECSServiceFields) -> list:
     import capo_compute_optimizer.types.exportable_ecs_service_field
 
     out: list = []
     for item in value:
         out.append(
-            capo_compute_optimizer.types.exportable_ecs_service_field.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.exportable_ecs_service_field._serialize_aws_json_1_0(
                 item
             )
         )
@@ -25,13 +25,13 @@ def serialize_aws_json_1_0(value: ExportableECSServiceFields) -> list:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExportableECSServiceFields) -> list:
+def _serialize_cbor(value: ExportableECSServiceFields) -> list:
     import capo_compute_optimizer.types.exportable_ecs_service_field
 
     out: list = []
     for item in value:
         out.append(
-            capo_compute_optimizer.types.exportable_ecs_service_field.serialize_cbor(
+            capo_compute_optimizer.types.exportable_ecs_service_field._serialize_cbor(
                 item
             )
         )

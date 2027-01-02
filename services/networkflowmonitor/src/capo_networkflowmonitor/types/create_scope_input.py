@@ -20,11 +20,11 @@ class CreateScopeInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateScopeInput) -> dict:
+def _serialize_json(value: CreateScopeInput) -> dict:
     out: dict = {}
     import capo_networkflowmonitor.types.target_resource_list
 
-    out["targets"] = capo_networkflowmonitor.types.target_resource_list.serialize_json(
+    out["targets"] = capo_networkflowmonitor.types.target_resource_list._serialize_json(
         value["targets"]
     )
     if "client_token" in value:
@@ -32,7 +32,7 @@ def serialize_json(value: CreateScopeInput) -> dict:
     if "tags" in value:
         import capo_networkflowmonitor.types.tag_map
 
-        out["tags"] = capo_networkflowmonitor.types.tag_map.serialize_json(
+        out["tags"] = capo_networkflowmonitor.types.tag_map._serialize_json(
             value["tags"]
         )
     return out

@@ -19,7 +19,7 @@ LayoutContent: TypeAlias = LayoutContentBasicMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LayoutContent) -> dict:
+def _serialize_json(value: LayoutContent) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"LayoutContent: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,18 +28,20 @@ def serialize_json(value: LayoutContent) -> dict:
         import capo_connectcases.types.basic_layout
 
         return {
-            "basic": capo_connectcases.types.basic_layout.serialize_json(value["basic"])
+            "basic": capo_connectcases.types.basic_layout._serialize_json(
+                value["basic"]
+            )
         }
     else:
         raise SerializationError("LayoutContent: no variant present")
 
 
-def deserialize_json(data: dict) -> LayoutContent:
+def _deserialize_json(data: dict) -> LayoutContent:
     if data.get("basic") is not None:
         import capo_connectcases.types.basic_layout
 
         return {
-            "basic": capo_connectcases.types.basic_layout.deserialize_json(
+            "basic": capo_connectcases.types.basic_layout._deserialize_json(
                 data["basic"]
             )
         }

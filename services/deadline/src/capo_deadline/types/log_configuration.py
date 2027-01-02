@@ -23,7 +23,7 @@ class LogConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LogConfiguration:
+def _deserialize_json(data: dict) -> LogConfiguration:
     out: LogConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("logDriver") is not None:
         out["log_driver"] = data["logDriver"]
@@ -32,13 +32,13 @@ def deserialize_json(data: dict) -> LogConfiguration:
     if data.get("options") is not None:
         import capo_deadline.types.log_options
 
-        out["options"] = capo_deadline.types.log_options.deserialize_json(
+        out["options"] = capo_deadline.types.log_options._deserialize_json(
             data["options"]
         )
     if data.get("parameters") is not None:
         import capo_deadline.types.log_parameters
 
-        out["parameters"] = capo_deadline.types.log_parameters.deserialize_json(
+        out["parameters"] = capo_deadline.types.log_parameters._deserialize_json(
             data["parameters"]
         )
     if data.get("error") is not None:

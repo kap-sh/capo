@@ -11,12 +11,12 @@ __listOfCompatibleKafkaVersion: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfCompatibleKafkaVersion:
+def _deserialize_json(data: list) -> __listOfCompatibleKafkaVersion:
     import capo_kafka.types.compatible_kafka_version
 
     out: __listOfCompatibleKafkaVersion = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_kafka.types.compatible_kafka_version.deserialize_json(item))
+        out.append(capo_kafka.types.compatible_kafka_version._deserialize_json(item))
     return out

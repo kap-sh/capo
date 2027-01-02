@@ -14,6 +14,6 @@ class GetTableRecordExpirationJobStatusRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTableRecordExpirationJobStatusRequest) -> dict:
+def _serialize_json(value: GetTableRecordExpirationJobStatusRequest) -> dict:
     out: dict = {}
     return out

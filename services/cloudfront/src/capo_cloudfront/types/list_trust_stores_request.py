@@ -19,7 +19,7 @@ class ListTrustStoresRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ListTrustStoresRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ListTrustStoresRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "marker" in value:
         SubElement(el, "Marker").text = str(value["marker"])

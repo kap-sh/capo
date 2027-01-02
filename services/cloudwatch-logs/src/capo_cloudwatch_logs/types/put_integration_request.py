@@ -20,20 +20,20 @@ class PutIntegrationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutIntegrationRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutIntegrationRequest) -> dict:
     out: dict = {}
     out["integrationName"] = value["integration_name"]
     import capo_cloudwatch_logs.types.resource_config
 
     out["resourceConfig"] = (
-        capo_cloudwatch_logs.types.resource_config.serialize_aws_json_1_1(
+        capo_cloudwatch_logs.types.resource_config._serialize_aws_json_1_1(
             value["resource_config"]
         )
     )
     import capo_cloudwatch_logs.types.integration_type
 
     out["integrationType"] = (
-        capo_cloudwatch_logs.types.integration_type.serialize_aws_json_1_1(
+        capo_cloudwatch_logs.types.integration_type._serialize_aws_json_1_1(
             value["integration_type"]
         )
     )

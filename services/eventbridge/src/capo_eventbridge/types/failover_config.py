@@ -19,27 +19,27 @@ class FailoverConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FailoverConfig) -> dict:
+def _serialize_aws_json_1_1(value: FailoverConfig) -> dict:
     out: dict = {}
     import capo_eventbridge.types.primary
 
-    out["Primary"] = capo_eventbridge.types.primary.serialize_aws_json_1_1(
+    out["Primary"] = capo_eventbridge.types.primary._serialize_aws_json_1_1(
         value["primary"]
     )
     import capo_eventbridge.types.secondary
 
-    out["Secondary"] = capo_eventbridge.types.secondary.serialize_aws_json_1_1(
+    out["Secondary"] = capo_eventbridge.types.secondary._serialize_aws_json_1_1(
         value["secondary"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FailoverConfig:
+def _deserialize_aws_json_1_1(data: dict) -> FailoverConfig:
     out: FailoverConfig = {}  # type: ignore[typeddict-item]
     if data.get("Primary") is not None:
         import capo_eventbridge.types.primary
 
-        out["primary"] = capo_eventbridge.types.primary.deserialize_aws_json_1_1(
+        out["primary"] = capo_eventbridge.types.primary._deserialize_aws_json_1_1(
             data["Primary"]
         )
     else:
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> FailoverConfig:
     if data.get("Secondary") is not None:
         import capo_eventbridge.types.secondary
 
-        out["secondary"] = capo_eventbridge.types.secondary.deserialize_aws_json_1_1(
+        out["secondary"] = capo_eventbridge.types.secondary._deserialize_aws_json_1_1(
             data["Secondary"]
         )
     else:

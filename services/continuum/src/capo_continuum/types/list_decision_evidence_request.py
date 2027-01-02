@@ -19,6 +19,6 @@ class ListDecisionEvidenceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDecisionEvidenceRequest) -> dict:
+def _serialize_json(value: ListDecisionEvidenceRequest) -> dict:
     out: dict = {}
     return out

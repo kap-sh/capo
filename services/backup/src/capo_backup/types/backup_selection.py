@@ -28,38 +28,38 @@ class BackupSelection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackupSelection) -> dict:
+def _serialize_json(value: BackupSelection) -> dict:
     out: dict = {}
     out["SelectionName"] = value["selection_name"]
     out["IamRoleArn"] = value["iam_role_arn"]
     if "resources" in value:
         import capo_backup.types.resource_arns
 
-        out["Resources"] = capo_backup.types.resource_arns.serialize_json(
+        out["Resources"] = capo_backup.types.resource_arns._serialize_json(
             value["resources"]
         )
     if "list_of_tags" in value:
         import capo_backup.types.list_of_tags
 
-        out["ListOfTags"] = capo_backup.types.list_of_tags.serialize_json(
+        out["ListOfTags"] = capo_backup.types.list_of_tags._serialize_json(
             value["list_of_tags"]
         )
     if "not_resources" in value:
         import capo_backup.types.resource_arns
 
-        out["NotResources"] = capo_backup.types.resource_arns.serialize_json(
+        out["NotResources"] = capo_backup.types.resource_arns._serialize_json(
             value["not_resources"]
         )
     if "conditions" in value:
         import capo_backup.types.conditions
 
-        out["Conditions"] = capo_backup.types.conditions.serialize_json(
+        out["Conditions"] = capo_backup.types.conditions._serialize_json(
             value["conditions"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> BackupSelection:
+def _deserialize_json(data: dict) -> BackupSelection:
     out: BackupSelection = {}  # type: ignore[typeddict-item]
     if data.get("SelectionName") is not None:
         out["selection_name"] = data["SelectionName"]
@@ -72,25 +72,25 @@ def deserialize_json(data: dict) -> BackupSelection:
     if data.get("Resources") is not None:
         import capo_backup.types.resource_arns
 
-        out["resources"] = capo_backup.types.resource_arns.deserialize_json(
+        out["resources"] = capo_backup.types.resource_arns._deserialize_json(
             data["Resources"]
         )
     if data.get("ListOfTags") is not None:
         import capo_backup.types.list_of_tags
 
-        out["list_of_tags"] = capo_backup.types.list_of_tags.deserialize_json(
+        out["list_of_tags"] = capo_backup.types.list_of_tags._deserialize_json(
             data["ListOfTags"]
         )
     if data.get("NotResources") is not None:
         import capo_backup.types.resource_arns
 
-        out["not_resources"] = capo_backup.types.resource_arns.deserialize_json(
+        out["not_resources"] = capo_backup.types.resource_arns._deserialize_json(
             data["NotResources"]
         )
     if data.get("Conditions") is not None:
         import capo_backup.types.conditions
 
-        out["conditions"] = capo_backup.types.conditions.deserialize_json(
+        out["conditions"] = capo_backup.types.conditions._deserialize_json(
             data["Conditions"]
         )
     return out

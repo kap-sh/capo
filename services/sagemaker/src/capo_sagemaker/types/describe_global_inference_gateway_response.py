@@ -59,7 +59,7 @@ class DescribeGlobalInferenceGatewayResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeGlobalInferenceGatewayResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeGlobalInferenceGatewayResponse:
     out: DescribeGlobalInferenceGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeGlobalInferenceGatewayRespon
         import capo_sagemaker.types.global_inference_gateway_status
 
         out["status"] = (
-            capo_sagemaker.types.global_inference_gateway_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.global_inference_gateway_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -85,14 +85,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeGlobalInferenceGatewayRespon
         import capo_sagemaker.types.global_inference_gateway_routing
 
         out["routing"] = (
-            capo_sagemaker.types.global_inference_gateway_routing.deserialize_aws_json_1_1(
+            capo_sagemaker.types.global_inference_gateway_routing._deserialize_aws_json_1_1(
                 data["Routing"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("FailureReason") is not None:

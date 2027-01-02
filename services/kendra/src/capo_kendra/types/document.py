@@ -43,7 +43,7 @@ class Document(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Document) -> dict:
+def _serialize_aws_json_1_1(value: Document) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     if "title" in value:
@@ -51,18 +51,18 @@ def serialize_aws_json_1_1(value: Document) -> dict:
     if "blob" in value:
         import capo_kendra.types.blob
 
-        out["Blob"] = capo_kendra.types.blob.serialize_aws_json_1_1(value["blob"])
+        out["Blob"] = capo_kendra.types.blob._serialize_aws_json_1_1(value["blob"])
     if "s3_path" in value:
         import capo_kendra.types.s3_path
 
-        out["S3Path"] = capo_kendra.types.s3_path.serialize_aws_json_1_1(
+        out["S3Path"] = capo_kendra.types.s3_path._serialize_aws_json_1_1(
             value["s3_path"]
         )
     if "attributes" in value:
         import capo_kendra.types.document_attribute_list
 
         out["Attributes"] = (
-            capo_kendra.types.document_attribute_list.serialize_aws_json_1_1(
+            capo_kendra.types.document_attribute_list._serialize_aws_json_1_1(
                 value["attributes"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_aws_json_1_1(value: Document) -> dict:
         import capo_kendra.types.principal_list
 
         out["AccessControlList"] = (
-            capo_kendra.types.principal_list.serialize_aws_json_1_1(
+            capo_kendra.types.principal_list._serialize_aws_json_1_1(
                 value["access_control_list"]
             )
         )
@@ -78,14 +78,14 @@ def serialize_aws_json_1_1(value: Document) -> dict:
         import capo_kendra.types.hierarchical_principal_list
 
         out["HierarchicalAccessControlList"] = (
-            capo_kendra.types.hierarchical_principal_list.serialize_aws_json_1_1(
+            capo_kendra.types.hierarchical_principal_list._serialize_aws_json_1_1(
                 value["hierarchical_access_control_list"]
             )
         )
     if "content_type" in value:
         import capo_kendra.types.content_type
 
-        out["ContentType"] = capo_kendra.types.content_type.serialize_aws_json_1_1(
+        out["ContentType"] = capo_kendra.types.content_type._serialize_aws_json_1_1(
             value["content_type"]
         )
     if "access_control_configuration_id" in value:

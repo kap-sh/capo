@@ -21,13 +21,13 @@ class BatchUpdateFindingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchUpdateFindingsResponse:
+def _deserialize_json(data: dict) -> BatchUpdateFindingsResponse:
     out: BatchUpdateFindingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProcessedFindings") is not None:
         import capo_securityhub.types.aws_security_finding_identifier_list
 
         out["processed_findings"] = (
-            capo_securityhub.types.aws_security_finding_identifier_list.deserialize_json(
+            capo_securityhub.types.aws_security_finding_identifier_list._deserialize_json(
                 data["ProcessedFindings"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> BatchUpdateFindingsResponse:
         import capo_securityhub.types.batch_update_findings_unprocessed_findings_list
 
         out["unprocessed_findings"] = (
-            capo_securityhub.types.batch_update_findings_unprocessed_findings_list.deserialize_json(
+            capo_securityhub.types.batch_update_findings_unprocessed_findings_list._deserialize_json(
                 data["UnprocessedFindings"]
             )
         )

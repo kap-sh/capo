@@ -36,7 +36,7 @@ class ServiceLastAccessed(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ServiceLastAccessed:
+def _deserialize_query(el: Element) -> ServiceLastAccessed:
     out: ServiceLastAccessed = {}  # type: ignore[typeddict-item]
     child_service_name = el.find("ServiceName")
     if child_service_name is not None:
@@ -47,7 +47,7 @@ def deserialize_query(el: Element) -> ServiceLastAccessed:
     if child_last_authenticated is not None:
         import capo_iam.types.date_type
 
-        out["last_authenticated"] = capo_iam.types.date_type.deserialize_query(
+        out["last_authenticated"] = capo_iam.types.date_type._deserialize_query(
             child_last_authenticated
         )
     child_service_namespace = el.find("ServiceNamespace")
@@ -75,7 +75,7 @@ def deserialize_query(el: Element) -> ServiceLastAccessed:
         import capo_iam.types.tracked_actions_last_accessed
 
         out["tracked_actions_last_accessed"] = (
-            capo_iam.types.tracked_actions_last_accessed.deserialize_query(
+            capo_iam.types.tracked_actions_last_accessed._deserialize_query(
                 child_tracked_actions_last_accessed
             )
         )

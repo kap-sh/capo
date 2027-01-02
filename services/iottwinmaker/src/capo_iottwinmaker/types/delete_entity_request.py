@@ -20,6 +20,6 @@ class DeleteEntityRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteEntityRequest) -> dict:
+def _serialize_json(value: DeleteEntityRequest) -> dict:
     out: dict = {}
     return out

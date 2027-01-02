@@ -41,23 +41,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_api_gateway.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_api_gateway.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_api_gateway.errors.conflict_exception.ConflictException.from_json(
+            raise capo_api_gateway.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_api_gateway.errors.limit_exceeded_exception.LimitExceededException.from_json(
+            raise capo_api_gateway.errors.limit_exceeded_exception.LimitExceededException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_api_gateway.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_api_gateway.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case "UnauthorizedException":
-            raise capo_api_gateway.errors.unauthorized_exception.UnauthorizedException.from_json(
+            raise capo_api_gateway.errors.unauthorized_exception.UnauthorizedException._from_json(
                 data, message, response=response
             )
         case _:
@@ -68,7 +68,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_api_gateway.types.rest_api.RestApi:
     out: capo_api_gateway.types.rest_api.RestApi = (
-        capo_api_gateway.types.rest_api.deserialize_json(
+        capo_api_gateway.types.rest_api._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -79,7 +79,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_api_gateway.types.rest_api.RestApi:
     out: capo_api_gateway.types.rest_api.RestApi = (
-        capo_api_gateway.types.rest_api.deserialize_json(
+        capo_api_gateway.types.rest_api._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -131,7 +131,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["Accept"] = "application/json"
     body: bytes | None = json.dumps(
-        capo_api_gateway.types.create_rest_api_request.serialize_json(input_),
+        capo_api_gateway.types.create_rest_api_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

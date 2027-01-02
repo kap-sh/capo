@@ -16,7 +16,7 @@ class TrafficPercents(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TrafficPercents:
+def _deserialize_json(data: dict) -> TrafficPercents:
     out: TrafficPercents = {}  # type: ignore[typeddict-item]
     if data.get("PrimaryReadTrafficPercent") is not None:
         out["primary_read_traffic_percent"] = data["PrimaryReadTrafficPercent"]

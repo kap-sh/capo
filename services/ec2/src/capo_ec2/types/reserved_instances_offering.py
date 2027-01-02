@@ -67,14 +67,14 @@ class ReservedInstancesOffering(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ReservedInstancesOffering:
+def _deserialize_ec2_query(el: Element) -> ReservedInstancesOffering:
     out: ReservedInstancesOffering = {}  # type: ignore[typeddict-item]
     child_currency_code = el.find("currencyCode")
     if child_currency_code is not None:
         import capo_ec2.types.currency_code_values
 
         out["currency_code"] = (
-            capo_ec2.types.currency_code_values.deserialize_ec2_query(
+            capo_ec2.types.currency_code_values._deserialize_ec2_query(
                 child_currency_code
             )
         )
@@ -82,7 +82,7 @@ def deserialize_ec2_query(el: Element) -> ReservedInstancesOffering:
     if child_instance_tenancy is not None:
         import capo_ec2.types.tenancy
 
-        out["instance_tenancy"] = capo_ec2.types.tenancy.deserialize_ec2_query(
+        out["instance_tenancy"] = capo_ec2.types.tenancy._deserialize_ec2_query(
             child_instance_tenancy
         )
     child_marketplace = el.find("marketplace")
@@ -93,7 +93,7 @@ def deserialize_ec2_query(el: Element) -> ReservedInstancesOffering:
         import capo_ec2.types.offering_class_type
 
         out["offering_class"] = (
-            capo_ec2.types.offering_class_type.deserialize_ec2_query(
+            capo_ec2.types.offering_class_type._deserialize_ec2_query(
                 child_offering_class
             )
         )
@@ -102,7 +102,7 @@ def deserialize_ec2_query(el: Element) -> ReservedInstancesOffering:
         import capo_ec2.types.offering_type_values
 
         out["offering_type"] = (
-            capo_ec2.types.offering_type_values.deserialize_ec2_query(
+            capo_ec2.types.offering_type_values._deserialize_ec2_query(
                 child_offering_type
             )
         )
@@ -111,7 +111,7 @@ def deserialize_ec2_query(el: Element) -> ReservedInstancesOffering:
         import capo_ec2.types.pricing_details_list
 
         out["pricing_details"] = (
-            capo_ec2.types.pricing_details_list.deserialize_ec2_query(
+            capo_ec2.types.pricing_details_list._deserialize_ec2_query(
                 child_pricing_details
             )
         )
@@ -120,7 +120,7 @@ def deserialize_ec2_query(el: Element) -> ReservedInstancesOffering:
         import capo_ec2.types.recurring_charges_list
 
         out["recurring_charges"] = (
-            capo_ec2.types.recurring_charges_list.deserialize_ec2_query(
+            capo_ec2.types.recurring_charges_list._deserialize_ec2_query(
                 child_recurring_charges
             )
         )
@@ -128,7 +128,7 @@ def deserialize_ec2_query(el: Element) -> ReservedInstancesOffering:
     if child_scope is not None:
         import capo_ec2.types.scope
 
-        out["scope"] = capo_ec2.types.scope.deserialize_ec2_query(child_scope)
+        out["scope"] = capo_ec2.types.scope._deserialize_ec2_query(child_scope)
     child_availability_zone_id = el.find("availabilityZoneId")
     if child_availability_zone_id is not None:
         out["availability_zone_id"] = str(child_availability_zone_id.text or "")
@@ -141,7 +141,7 @@ def deserialize_ec2_query(el: Element) -> ReservedInstancesOffering:
     if child_instance_type is not None:
         import capo_ec2.types.instance_type
 
-        out["instance_type"] = capo_ec2.types.instance_type.deserialize_ec2_query(
+        out["instance_type"] = capo_ec2.types.instance_type._deserialize_ec2_query(
             child_instance_type
         )
     child_availability_zone = el.find("availabilityZone")
@@ -161,7 +161,7 @@ def deserialize_ec2_query(el: Element) -> ReservedInstancesOffering:
         import capo_ec2.types.ri_product_description
 
         out["product_description"] = (
-            capo_ec2.types.ri_product_description.deserialize_ec2_query(
+            capo_ec2.types.ri_product_description._deserialize_ec2_query(
                 child_product_description
             )
         )

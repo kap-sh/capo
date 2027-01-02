@@ -17,7 +17,7 @@ class GetMailboxDetailsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetMailboxDetailsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetMailboxDetailsResponse:
     out: GetMailboxDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("MailboxQuota") is not None:
         out["mailbox_quota"] = data["MailboxQuota"]

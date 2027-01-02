@@ -30,12 +30,12 @@ class CreateTriggerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTriggerRequest) -> dict:
+def _serialize_json(value: CreateTriggerRequest) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     import capo_devops_agent.types.trigger_condition
 
-    out["condition"] = capo_devops_agent.types.trigger_condition.serialize_json(
+    out["condition"] = capo_devops_agent.types.trigger_condition._serialize_json(
         value["condition"]
     )
     out["action"] = value["action"]

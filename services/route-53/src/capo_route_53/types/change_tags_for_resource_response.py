@@ -10,6 +10,6 @@ class ChangeTagsForResourceResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ChangeTagsForResourceResponse:
+def _deserialize_xml(el: Element) -> ChangeTagsForResourceResponse:
     out: ChangeTagsForResourceResponse = {}  # type: ignore[typeddict-item]
     return out

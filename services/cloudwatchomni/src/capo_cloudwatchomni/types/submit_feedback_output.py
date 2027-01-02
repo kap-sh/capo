@@ -8,6 +8,6 @@ class SubmitFeedbackOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SubmitFeedbackOutput:
+def _deserialize_cbor(data: dict) -> SubmitFeedbackOutput:
     out: SubmitFeedbackOutput = {}  # type: ignore[typeddict-item]
     return out

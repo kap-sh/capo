@@ -21,14 +21,14 @@ class DescribeInstanceRefreshesAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeInstanceRefreshesAnswer:
+def _deserialize_query(el: Element) -> DescribeInstanceRefreshesAnswer:
     out: DescribeInstanceRefreshesAnswer = {}  # type: ignore[typeddict-item]
     child_instance_refreshes = el.find("InstanceRefreshes")
     if child_instance_refreshes is not None:
         import capo_auto_scaling.types.instance_refreshes
 
         out["instance_refreshes"] = (
-            capo_auto_scaling.types.instance_refreshes.deserialize_query(
+            capo_auto_scaling.types.instance_refreshes._deserialize_query(
                 child_instance_refreshes
             )
         )

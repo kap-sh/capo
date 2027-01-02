@@ -22,7 +22,7 @@ class IamIdentityCenterOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IamIdentityCenterOptions:
+def _deserialize_json(data: dict) -> IamIdentityCenterOptions:
     out: IamIdentityCenterOptions = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

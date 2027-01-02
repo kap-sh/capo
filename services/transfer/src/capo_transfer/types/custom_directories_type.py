@@ -22,7 +22,7 @@ class CustomDirectoriesType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomDirectoriesType) -> dict:
+def _serialize_aws_json_1_1(value: CustomDirectoriesType) -> dict:
     out: dict = {}
     out["FailedFilesDirectory"] = value["failed_files_directory"]
     out["MdnFilesDirectory"] = value["mdn_files_directory"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: CustomDirectoriesType) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CustomDirectoriesType:
+def _deserialize_aws_json_1_1(data: dict) -> CustomDirectoriesType:
     out: CustomDirectoriesType = {}  # type: ignore[typeddict-item]
     if data.get("FailedFilesDirectory") is not None:
         out["failed_files_directory"] = data["FailedFilesDirectory"]

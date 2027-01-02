@@ -11,7 +11,7 @@ ComputationModelDataBindingUsageSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ComputationModelDataBindingUsageSummaries:
+def _deserialize_json(data: list) -> ComputationModelDataBindingUsageSummaries:
     import capo_iotsitewise.types.computation_model_data_binding_usage_summary
 
     out: ComputationModelDataBindingUsageSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ComputationModelDataBindingUsageSummaries:
         if item is None:
             continue
         out.append(
-            capo_iotsitewise.types.computation_model_data_binding_usage_summary.deserialize_json(
+            capo_iotsitewise.types.computation_model_data_binding_usage_summary._deserialize_json(
                 item
             )
         )

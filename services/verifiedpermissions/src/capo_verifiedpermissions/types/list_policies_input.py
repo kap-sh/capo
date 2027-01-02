@@ -23,7 +23,7 @@ class ListPoliciesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListPoliciesInput) -> dict:
+def _serialize_aws_json_1_0(value: ListPoliciesInput) -> dict:
     out: dict = {}
     out["policyStoreId"] = value["policy_store_id"]
     if "next_token" in value:
@@ -34,19 +34,19 @@ def serialize_aws_json_1_0(value: ListPoliciesInput) -> dict:
         import capo_verifiedpermissions.types.policy_filter
 
         out["filter"] = (
-            capo_verifiedpermissions.types.policy_filter.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.policy_filter._serialize_aws_json_1_0(
                 value["filter"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ListPoliciesInput) -> dict[str, Any]:
+def _redact_sensitive(value: ListPoliciesInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filter" in value:
         import capo_verifiedpermissions.types.policy_filter
 
-        out["filter"] = capo_verifiedpermissions.types.policy_filter.redact_sensitive(
+        out["filter"] = capo_verifiedpermissions.types.policy_filter._redact_sensitive(
             value["filter"]
         )
     return out

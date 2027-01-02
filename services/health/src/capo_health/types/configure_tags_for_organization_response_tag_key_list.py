@@ -11,7 +11,7 @@ ConfigureTagsForOrganizationResponseTagKeyList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: list,
 ) -> ConfigureTagsForOrganizationResponseTagKeyList:
     import capo_health.types.organization_tag_key
@@ -21,18 +21,18 @@ def deserialize_aws_json_1_1(
         if item is None:
             continue
         out.append(
-            capo_health.types.organization_tag_key.deserialize_aws_json_1_1(item)
+            capo_health.types.organization_tag_key._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ConfigureTagsForOrganizationResponseTagKeyList:
+def _deserialize_cbor(data: list) -> ConfigureTagsForOrganizationResponseTagKeyList:
     import capo_health.types.organization_tag_key
 
     out: ConfigureTagsForOrganizationResponseTagKeyList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_health.types.organization_tag_key.deserialize_cbor(item))
+        out.append(capo_health.types.organization_tag_key._deserialize_cbor(item))
     return out

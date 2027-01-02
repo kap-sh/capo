@@ -9,13 +9,13 @@ class CustomActionDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomActionDefinition) -> dict:
+def _serialize_json(value: CustomActionDefinition) -> dict:
     out: dict = {}
     out["CommandText"] = value["command_text"]
     return out
 
 
-def deserialize_json(data: dict) -> CustomActionDefinition:
+def _deserialize_json(data: dict) -> CustomActionDefinition:
     out: CustomActionDefinition = {}  # type: ignore[typeddict-item]
     if data.get("CommandText") is not None:
         out["command_text"] = data["CommandText"]

@@ -8,6 +8,6 @@ class DeleteIntegrationResourcePropertyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteIntegrationResourcePropertyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteIntegrationResourcePropertyResponse:
     out: DeleteIntegrationResourcePropertyResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -17,7 +17,7 @@ class CreateUseCaseResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateUseCaseResponse:
+def _deserialize_json(data: dict) -> CreateUseCaseResponse:
     out: CreateUseCaseResponse = {}  # type: ignore[typeddict-item]
     if data.get("UseCaseId") is not None:
         out["use_case_id"] = data["UseCaseId"]

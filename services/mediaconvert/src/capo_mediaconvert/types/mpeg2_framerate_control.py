@@ -10,9 +10,9 @@ Mpeg2FramerateControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mpeg2FramerateControl) -> str:
+def _serialize_json(value: Mpeg2FramerateControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Mpeg2FramerateControl:
+def _deserialize_json(data: str) -> Mpeg2FramerateControl:
     return cast(Mpeg2FramerateControl, data)

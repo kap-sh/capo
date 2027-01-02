@@ -11,12 +11,12 @@ CorrelatedFindings: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CorrelatedFindings:
+def _deserialize_json(data: list) -> CorrelatedFindings:
     import capo_guardduty.types.correlated_finding
 
     out: CorrelatedFindings = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.correlated_finding.deserialize_json(item))
+        out.append(capo_guardduty.types.correlated_finding._deserialize_json(item))
     return out

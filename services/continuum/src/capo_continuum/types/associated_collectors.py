@@ -11,12 +11,12 @@ AssociatedCollectors: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssociatedCollectors:
+def _deserialize_json(data: list) -> AssociatedCollectors:
     import capo_continuum.types.associated_collector
 
     out: AssociatedCollectors = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_continuum.types.associated_collector.deserialize_json(item))
+        out.append(capo_continuum.types.associated_collector._deserialize_json(item))
     return out

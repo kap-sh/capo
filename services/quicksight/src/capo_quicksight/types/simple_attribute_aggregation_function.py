@@ -6,9 +6,9 @@ SimpleAttributeAggregationFunction: TypeAlias = Literal["UNIQUE_VALUE",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SimpleAttributeAggregationFunction) -> str:
+def _serialize_json(value: SimpleAttributeAggregationFunction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SimpleAttributeAggregationFunction:
+def _deserialize_json(data: str) -> SimpleAttributeAggregationFunction:
     return cast(SimpleAttributeAggregationFunction, data)

@@ -19,14 +19,14 @@ class ListLayerVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListLayerVersionsResponse:
+def _deserialize_json(data: dict) -> ListLayerVersionsResponse:
     out: ListLayerVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextMarker") is not None:
         out["next_marker"] = data["NextMarker"]
     if data.get("LayerVersions") is not None:
         import capo_lambda.types.layer_versions_list
 
-        out["layer_versions"] = capo_lambda.types.layer_versions_list.deserialize_json(
+        out["layer_versions"] = capo_lambda.types.layer_versions_list._deserialize_json(
             data["LayerVersions"]
         )
     return out

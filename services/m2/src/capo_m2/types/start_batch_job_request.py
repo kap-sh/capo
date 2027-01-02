@@ -27,17 +27,17 @@ class StartBatchJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartBatchJobRequest) -> dict:
+def _serialize_json(value: StartBatchJobRequest) -> dict:
     out: dict = {}
     import capo_m2.types.batch_job_identifier
 
-    out["batchJobIdentifier"] = capo_m2.types.batch_job_identifier.serialize_json(
+    out["batchJobIdentifier"] = capo_m2.types.batch_job_identifier._serialize_json(
         value["batch_job_identifier"]
     )
     if "job_params" in value:
         import capo_m2.types.batch_job_parameters_map
 
-        out["jobParams"] = capo_m2.types.batch_job_parameters_map.serialize_json(
+        out["jobParams"] = capo_m2.types.batch_job_parameters_map._serialize_json(
             value["job_params"]
         )
     if "auth_secrets_manager_arn" in value:

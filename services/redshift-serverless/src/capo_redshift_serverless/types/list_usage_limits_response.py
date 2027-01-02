@@ -19,13 +19,13 @@ class ListUsageLimitsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListUsageLimitsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListUsageLimitsResponse:
     out: ListUsageLimitsResponse = {}  # type: ignore[typeddict-item]
     if data.get("usageLimits") is not None:
         import capo_redshift_serverless.types.usage_limits
 
         out["usage_limits"] = (
-            capo_redshift_serverless.types.usage_limits.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.usage_limits._deserialize_aws_json_1_1(
                 data["usageLimits"]
             )
         )

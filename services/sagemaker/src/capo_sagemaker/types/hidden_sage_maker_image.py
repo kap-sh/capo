@@ -21,13 +21,13 @@ class HiddenSageMakerImage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HiddenSageMakerImage) -> dict:
+def _serialize_aws_json_1_1(value: HiddenSageMakerImage) -> dict:
     out: dict = {}
     if "sage_maker_image_name" in value:
         import capo_sagemaker.types.sage_maker_image_name
 
         out["SageMakerImageName"] = (
-            capo_sagemaker.types.sage_maker_image_name.serialize_aws_json_1_1(
+            capo_sagemaker.types.sage_maker_image_name._serialize_aws_json_1_1(
                 value["sage_maker_image_name"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: HiddenSageMakerImage) -> dict:
         import capo_sagemaker.types.version_aliases_list
 
         out["VersionAliases"] = (
-            capo_sagemaker.types.version_aliases_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.version_aliases_list._serialize_aws_json_1_1(
                 value["version_aliases"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HiddenSageMakerImage:
+def _deserialize_aws_json_1_1(data: dict) -> HiddenSageMakerImage:
     out: HiddenSageMakerImage = {}  # type: ignore[typeddict-item]
     if data.get("SageMakerImageName") is not None:
         import capo_sagemaker.types.sage_maker_image_name
 
         out["sage_maker_image_name"] = (
-            capo_sagemaker.types.sage_maker_image_name.deserialize_aws_json_1_1(
+            capo_sagemaker.types.sage_maker_image_name._deserialize_aws_json_1_1(
                 data["SageMakerImageName"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> HiddenSageMakerImage:
         import capo_sagemaker.types.version_aliases_list
 
         out["version_aliases"] = (
-            capo_sagemaker.types.version_aliases_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.version_aliases_list._deserialize_aws_json_1_1(
                 data["VersionAliases"]
             )
         )

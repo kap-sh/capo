@@ -11,20 +11,20 @@ AwsEksClusterLoggingClusterLoggingList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEksClusterLoggingClusterLoggingList) -> list:
+def _serialize_json(value: AwsEksClusterLoggingClusterLoggingList) -> list:
     import capo_securityhub.types.aws_eks_cluster_logging_cluster_logging_details
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_eks_cluster_logging_cluster_logging_details.serialize_json(
+            capo_securityhub.types.aws_eks_cluster_logging_cluster_logging_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsEksClusterLoggingClusterLoggingList:
+def _deserialize_json(data: list) -> AwsEksClusterLoggingClusterLoggingList:
     import capo_securityhub.types.aws_eks_cluster_logging_cluster_logging_details
 
     out: AwsEksClusterLoggingClusterLoggingList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsEksClusterLoggingClusterLoggingList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_eks_cluster_logging_cluster_logging_details.deserialize_json(
+            capo_securityhub.types.aws_eks_cluster_logging_cluster_logging_details._deserialize_json(
                 item
             )
         )

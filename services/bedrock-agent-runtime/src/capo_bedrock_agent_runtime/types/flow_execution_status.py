@@ -12,5 +12,5 @@ FlowExecutionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> FlowExecutionStatus:
+def _deserialize_json(data: str) -> FlowExecutionStatus:
     return cast(FlowExecutionStatus, data)

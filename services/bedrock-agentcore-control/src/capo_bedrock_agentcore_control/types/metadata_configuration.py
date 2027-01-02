@@ -26,13 +26,13 @@ class MetadataConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataConfiguration) -> dict:
+def _serialize_json(value: MetadataConfiguration) -> dict:
     out: dict = {}
     if "allowed_request_headers" in value:
         import capo_bedrock_agentcore_control.types.allowed_request_headers
 
         out["allowedRequestHeaders"] = (
-            capo_bedrock_agentcore_control.types.allowed_request_headers.serialize_json(
+            capo_bedrock_agentcore_control.types.allowed_request_headers._serialize_json(
                 value["allowed_request_headers"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: MetadataConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.allowed_query_parameters
 
         out["allowedQueryParameters"] = (
-            capo_bedrock_agentcore_control.types.allowed_query_parameters.serialize_json(
+            capo_bedrock_agentcore_control.types.allowed_query_parameters._serialize_json(
                 value["allowed_query_parameters"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: MetadataConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.allowed_response_headers
 
         out["allowedResponseHeaders"] = (
-            capo_bedrock_agentcore_control.types.allowed_response_headers.serialize_json(
+            capo_bedrock_agentcore_control.types.allowed_response_headers._serialize_json(
                 value["allowed_response_headers"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MetadataConfiguration:
+def _deserialize_json(data: dict) -> MetadataConfiguration:
     out: MetadataConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("allowedRequestHeaders") is not None:
         import capo_bedrock_agentcore_control.types.allowed_request_headers
 
         out["allowed_request_headers"] = (
-            capo_bedrock_agentcore_control.types.allowed_request_headers.deserialize_json(
+            capo_bedrock_agentcore_control.types.allowed_request_headers._deserialize_json(
                 data["allowedRequestHeaders"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> MetadataConfiguration:
         import capo_bedrock_agentcore_control.types.allowed_query_parameters
 
         out["allowed_query_parameters"] = (
-            capo_bedrock_agentcore_control.types.allowed_query_parameters.deserialize_json(
+            capo_bedrock_agentcore_control.types.allowed_query_parameters._deserialize_json(
                 data["allowedQueryParameters"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> MetadataConfiguration:
         import capo_bedrock_agentcore_control.types.allowed_response_headers
 
         out["allowed_response_headers"] = (
-            capo_bedrock_agentcore_control.types.allowed_response_headers.deserialize_json(
+            capo_bedrock_agentcore_control.types.allowed_response_headers._deserialize_json(
                 data["allowedResponseHeaders"]
             )
         )

@@ -11,19 +11,19 @@ CacheClusterList: TypeAlias = list["capo_elasticache.types.cache_cluster.CacheCl
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CacheClusterList:
+def _deserialize_query(el: Element) -> CacheClusterList:
     import capo_elasticache.types.cache_cluster
 
     out: CacheClusterList = []
     for child in el.findall("CacheCluster"):
-        out.append(capo_elasticache.types.cache_cluster.deserialize_query(child))
+        out.append(capo_elasticache.types.cache_cluster._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> CacheClusterList:
+def _deserialize_query_flat(parent: Element, tag: str) -> CacheClusterList:
     import capo_elasticache.types.cache_cluster
 
     out: CacheClusterList = []
     for child in parent.findall(tag):
-        out.append(capo_elasticache.types.cache_cluster.deserialize_query(child))
+        out.append(capo_elasticache.types.cache_cluster._deserialize_query(child))
     return out

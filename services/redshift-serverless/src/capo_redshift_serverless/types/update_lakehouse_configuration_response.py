@@ -22,7 +22,7 @@ class UpdateLakehouseConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateLakehouseConfigurationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateLakehouseConfigurationResponse:
     out: UpdateLakehouseConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("namespaceName") is not None:
         out["namespace_name"] = data["namespaceName"]

@@ -6,7 +6,7 @@ TraceMetadataAttributeMap: TypeAlias = dict["str", "str"]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TraceMetadataAttributeMap:
+def _deserialize_cbor(data: dict) -> TraceMetadataAttributeMap:
     out: TraceMetadataAttributeMap = {}
     for key, value in data.items():
         if value is None:

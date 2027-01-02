@@ -15,5 +15,5 @@ BrokerState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> BrokerState:
+def _deserialize_json(data: str) -> BrokerState:
     return cast(BrokerState, data)

@@ -39,7 +39,7 @@ class AccountSetting(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AccountSetting:
+def _deserialize_query(el: Element) -> AccountSetting:
     out: AccountSetting = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -55,7 +55,7 @@ def deserialize_query(el: Element) -> AccountSetting:
         import capo_auto_scaling.types.timestamp_type
 
         out["enforcement_date"] = (
-            capo_auto_scaling.types.timestamp_type.deserialize_query(
+            capo_auto_scaling.types.timestamp_type._deserialize_query(
                 child_enforcement_date
             )
         )

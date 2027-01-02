@@ -72,7 +72,7 @@ TransformOperation: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransformOperation) -> dict:
+def _serialize_json(value: TransformOperation) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TransformOperation: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -81,7 +81,7 @@ def serialize_json(value: TransformOperation) -> dict:
         import capo_quicksight.types.project_operation
 
         return {
-            "ProjectOperation": capo_quicksight.types.project_operation.serialize_json(
+            "ProjectOperation": capo_quicksight.types.project_operation._serialize_json(
                 value["ProjectOperation"]
             )
         }
@@ -89,7 +89,7 @@ def serialize_json(value: TransformOperation) -> dict:
         import capo_quicksight.types.filter_operation
 
         return {
-            "FilterOperation": capo_quicksight.types.filter_operation.serialize_json(
+            "FilterOperation": capo_quicksight.types.filter_operation._serialize_json(
                 value["FilterOperation"]
             )
         }
@@ -97,7 +97,7 @@ def serialize_json(value: TransformOperation) -> dict:
         import capo_quicksight.types.create_columns_operation
 
         return {
-            "CreateColumnsOperation": capo_quicksight.types.create_columns_operation.serialize_json(
+            "CreateColumnsOperation": capo_quicksight.types.create_columns_operation._serialize_json(
                 value["CreateColumnsOperation"]
             )
         }
@@ -105,7 +105,7 @@ def serialize_json(value: TransformOperation) -> dict:
         import capo_quicksight.types.rename_column_operation
 
         return {
-            "RenameColumnOperation": capo_quicksight.types.rename_column_operation.serialize_json(
+            "RenameColumnOperation": capo_quicksight.types.rename_column_operation._serialize_json(
                 value["RenameColumnOperation"]
             )
         }
@@ -113,7 +113,7 @@ def serialize_json(value: TransformOperation) -> dict:
         import capo_quicksight.types.cast_column_type_operation
 
         return {
-            "CastColumnTypeOperation": capo_quicksight.types.cast_column_type_operation.serialize_json(
+            "CastColumnTypeOperation": capo_quicksight.types.cast_column_type_operation._serialize_json(
                 value["CastColumnTypeOperation"]
             )
         }
@@ -121,7 +121,7 @@ def serialize_json(value: TransformOperation) -> dict:
         import capo_quicksight.types.tag_column_operation
 
         return {
-            "TagColumnOperation": capo_quicksight.types.tag_column_operation.serialize_json(
+            "TagColumnOperation": capo_quicksight.types.tag_column_operation._serialize_json(
                 value["TagColumnOperation"]
             )
         }
@@ -129,7 +129,7 @@ def serialize_json(value: TransformOperation) -> dict:
         import capo_quicksight.types.untag_column_operation
 
         return {
-            "UntagColumnOperation": capo_quicksight.types.untag_column_operation.serialize_json(
+            "UntagColumnOperation": capo_quicksight.types.untag_column_operation._serialize_json(
                 value["UntagColumnOperation"]
             )
         }
@@ -137,7 +137,7 @@ def serialize_json(value: TransformOperation) -> dict:
         import capo_quicksight.types.override_dataset_parameter_operation
 
         return {
-            "OverrideDatasetParameterOperation": capo_quicksight.types.override_dataset_parameter_operation.serialize_json(
+            "OverrideDatasetParameterOperation": capo_quicksight.types.override_dataset_parameter_operation._serialize_json(
                 value["OverrideDatasetParameterOperation"]
             )
         }
@@ -145,12 +145,12 @@ def serialize_json(value: TransformOperation) -> dict:
         raise SerializationError("TransformOperation: no variant present")
 
 
-def deserialize_json(data: dict) -> TransformOperation:
+def _deserialize_json(data: dict) -> TransformOperation:
     if data.get("ProjectOperation") is not None:
         import capo_quicksight.types.project_operation
 
         return {
-            "ProjectOperation": capo_quicksight.types.project_operation.deserialize_json(
+            "ProjectOperation": capo_quicksight.types.project_operation._deserialize_json(
                 data["ProjectOperation"]
             )
         }
@@ -158,7 +158,7 @@ def deserialize_json(data: dict) -> TransformOperation:
         import capo_quicksight.types.filter_operation
 
         return {
-            "FilterOperation": capo_quicksight.types.filter_operation.deserialize_json(
+            "FilterOperation": capo_quicksight.types.filter_operation._deserialize_json(
                 data["FilterOperation"]
             )
         }
@@ -166,7 +166,7 @@ def deserialize_json(data: dict) -> TransformOperation:
         import capo_quicksight.types.create_columns_operation
 
         return {
-            "CreateColumnsOperation": capo_quicksight.types.create_columns_operation.deserialize_json(
+            "CreateColumnsOperation": capo_quicksight.types.create_columns_operation._deserialize_json(
                 data["CreateColumnsOperation"]
             )
         }
@@ -174,7 +174,7 @@ def deserialize_json(data: dict) -> TransformOperation:
         import capo_quicksight.types.rename_column_operation
 
         return {
-            "RenameColumnOperation": capo_quicksight.types.rename_column_operation.deserialize_json(
+            "RenameColumnOperation": capo_quicksight.types.rename_column_operation._deserialize_json(
                 data["RenameColumnOperation"]
             )
         }
@@ -182,7 +182,7 @@ def deserialize_json(data: dict) -> TransformOperation:
         import capo_quicksight.types.cast_column_type_operation
 
         return {
-            "CastColumnTypeOperation": capo_quicksight.types.cast_column_type_operation.deserialize_json(
+            "CastColumnTypeOperation": capo_quicksight.types.cast_column_type_operation._deserialize_json(
                 data["CastColumnTypeOperation"]
             )
         }
@@ -190,7 +190,7 @@ def deserialize_json(data: dict) -> TransformOperation:
         import capo_quicksight.types.tag_column_operation
 
         return {
-            "TagColumnOperation": capo_quicksight.types.tag_column_operation.deserialize_json(
+            "TagColumnOperation": capo_quicksight.types.tag_column_operation._deserialize_json(
                 data["TagColumnOperation"]
             )
         }
@@ -198,7 +198,7 @@ def deserialize_json(data: dict) -> TransformOperation:
         import capo_quicksight.types.untag_column_operation
 
         return {
-            "UntagColumnOperation": capo_quicksight.types.untag_column_operation.deserialize_json(
+            "UntagColumnOperation": capo_quicksight.types.untag_column_operation._deserialize_json(
                 data["UntagColumnOperation"]
             )
         }
@@ -206,7 +206,7 @@ def deserialize_json(data: dict) -> TransformOperation:
         import capo_quicksight.types.override_dataset_parameter_operation
 
         return {
-            "OverrideDatasetParameterOperation": capo_quicksight.types.override_dataset_parameter_operation.deserialize_json(
+            "OverrideDatasetParameterOperation": capo_quicksight.types.override_dataset_parameter_operation._deserialize_json(
                 data["OverrideDatasetParameterOperation"]
             )
         }
@@ -219,13 +219,13 @@ def deserialize_json(data: dict) -> TransformOperation:
         raise DeserializationError("TransformOperation: no recognized variant key")
 
 
-def redact_sensitive(value: TransformOperation) -> dict[str, Any]:
+def _redact_sensitive(value: TransformOperation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "FilterOperation" in value:
         import capo_quicksight.types.filter_operation
 
         out["FilterOperation"] = (
-            capo_quicksight.types.filter_operation.redact_sensitive(
+            capo_quicksight.types.filter_operation._redact_sensitive(
                 value["FilterOperation"]
             )
         )
@@ -233,7 +233,7 @@ def redact_sensitive(value: TransformOperation) -> dict[str, Any]:
         import capo_quicksight.types.create_columns_operation
 
         out["CreateColumnsOperation"] = (
-            capo_quicksight.types.create_columns_operation.redact_sensitive(
+            capo_quicksight.types.create_columns_operation._redact_sensitive(
                 value["CreateColumnsOperation"]
             )
         )
@@ -241,7 +241,7 @@ def redact_sensitive(value: TransformOperation) -> dict[str, Any]:
         import capo_quicksight.types.tag_column_operation
 
         out["TagColumnOperation"] = (
-            capo_quicksight.types.tag_column_operation.redact_sensitive(
+            capo_quicksight.types.tag_column_operation._redact_sensitive(
                 value["TagColumnOperation"]
             )
         )

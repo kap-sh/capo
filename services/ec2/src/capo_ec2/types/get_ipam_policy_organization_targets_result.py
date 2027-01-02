@@ -21,14 +21,14 @@ class GetIpamPolicyOrganizationTargetsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetIpamPolicyOrganizationTargetsResult:
+def _deserialize_ec2_query(el: Element) -> GetIpamPolicyOrganizationTargetsResult:
     out: GetIpamPolicyOrganizationTargetsResult = {}  # type: ignore[typeddict-item]
     child_organization_targets = el.find("organizationTargetSet")
     if child_organization_targets is not None:
         import capo_ec2.types.ipam_policy_organization_target_set
 
         out["organization_targets"] = (
-            capo_ec2.types.ipam_policy_organization_target_set.deserialize_ec2_query(
+            capo_ec2.types.ipam_policy_organization_target_set._deserialize_ec2_query(
                 child_organization_targets
             )
         )

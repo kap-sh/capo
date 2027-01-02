@@ -28,7 +28,7 @@ RAGConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RAGConfig) -> dict:
+def _serialize_json(value: RAGConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RAGConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: RAGConfig) -> dict:
         import capo_bedrock.types.knowledge_base_config
 
         return {
-            "knowledgeBaseConfig": capo_bedrock.types.knowledge_base_config.serialize_json(
+            "knowledgeBaseConfig": capo_bedrock.types.knowledge_base_config._serialize_json(
                 value["knowledgeBaseConfig"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: RAGConfig) -> dict:
         import capo_bedrock.types.evaluation_precomputed_rag_source_config
 
         return {
-            "precomputedRagSourceConfig": capo_bedrock.types.evaluation_precomputed_rag_source_config.serialize_json(
+            "precomputedRagSourceConfig": capo_bedrock.types.evaluation_precomputed_rag_source_config._serialize_json(
                 value["precomputedRagSourceConfig"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_json(value: RAGConfig) -> dict:
         raise SerializationError("RAGConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> RAGConfig:
+def _deserialize_json(data: dict) -> RAGConfig:
     if data.get("knowledgeBaseConfig") is not None:
         import capo_bedrock.types.knowledge_base_config
 
         return {
-            "knowledgeBaseConfig": capo_bedrock.types.knowledge_base_config.deserialize_json(
+            "knowledgeBaseConfig": capo_bedrock.types.knowledge_base_config._deserialize_json(
                 data["knowledgeBaseConfig"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> RAGConfig:
         import capo_bedrock.types.evaluation_precomputed_rag_source_config
 
         return {
-            "precomputedRagSourceConfig": capo_bedrock.types.evaluation_precomputed_rag_source_config.deserialize_json(
+            "precomputedRagSourceConfig": capo_bedrock.types.evaluation_precomputed_rag_source_config._deserialize_json(
                 data["precomputedRagSourceConfig"]
             )
         }
@@ -79,13 +79,13 @@ def deserialize_json(data: dict) -> RAGConfig:
         raise DeserializationError("RAGConfig: no recognized variant key")
 
 
-def redact_sensitive(value: RAGConfig) -> dict[str, Any]:
+def _redact_sensitive(value: RAGConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "knowledgeBaseConfig" in value:
         import capo_bedrock.types.knowledge_base_config
 
         out["knowledgeBaseConfig"] = (
-            capo_bedrock.types.knowledge_base_config.redact_sensitive(
+            capo_bedrock.types.knowledge_base_config._redact_sensitive(
                 value["knowledgeBaseConfig"]
             )
         )

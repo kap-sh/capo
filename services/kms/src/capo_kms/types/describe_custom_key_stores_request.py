@@ -27,7 +27,7 @@ class DescribeCustomKeyStoresRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeCustomKeyStoresRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeCustomKeyStoresRequest) -> dict:
     out: dict = {}
     if "custom_key_store_id" in value:
         out["CustomKeyStoreId"] = value["custom_key_store_id"]

@@ -11,12 +11,12 @@ FindingResourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FindingResourceList:
+def _deserialize_json(data: list) -> FindingResourceList:
     import capo_continuum.types.finding_resource
 
     out: FindingResourceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_continuum.types.finding_resource.deserialize_json(item))
+        out.append(capo_continuum.types.finding_resource._deserialize_json(item))
     return out

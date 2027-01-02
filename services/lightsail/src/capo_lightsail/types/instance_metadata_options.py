@@ -30,27 +30,27 @@ class InstanceMetadataOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceMetadataOptions:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceMetadataOptions:
     out: InstanceMetadataOptions = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:
         import capo_lightsail.types.instance_metadata_state
 
         out["state"] = (
-            capo_lightsail.types.instance_metadata_state.deserialize_aws_json_1_1(
+            capo_lightsail.types.instance_metadata_state._deserialize_aws_json_1_1(
                 data["state"]
             )
         )
     if data.get("httpTokens") is not None:
         import capo_lightsail.types.http_tokens
 
-        out["http_tokens"] = capo_lightsail.types.http_tokens.deserialize_aws_json_1_1(
+        out["http_tokens"] = capo_lightsail.types.http_tokens._deserialize_aws_json_1_1(
             data["httpTokens"]
         )
     if data.get("httpEndpoint") is not None:
         import capo_lightsail.types.http_endpoint
 
         out["http_endpoint"] = (
-            capo_lightsail.types.http_endpoint.deserialize_aws_json_1_1(
+            capo_lightsail.types.http_endpoint._deserialize_aws_json_1_1(
                 data["httpEndpoint"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceMetadataOptions:
         import capo_lightsail.types.http_protocol_ipv6
 
         out["http_protocol_ipv6"] = (
-            capo_lightsail.types.http_protocol_ipv6.deserialize_aws_json_1_1(
+            capo_lightsail.types.http_protocol_ipv6._deserialize_aws_json_1_1(
                 data["httpProtocolIpv6"]
             )
         )

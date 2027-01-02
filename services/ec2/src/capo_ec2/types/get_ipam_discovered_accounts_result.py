@@ -21,14 +21,14 @@ class GetIpamDiscoveredAccountsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetIpamDiscoveredAccountsResult:
+def _deserialize_ec2_query(el: Element) -> GetIpamDiscoveredAccountsResult:
     out: GetIpamDiscoveredAccountsResult = {}  # type: ignore[typeddict-item]
     child_ipam_discovered_accounts = el.find("ipamDiscoveredAccountSet")
     if child_ipam_discovered_accounts is not None:
         import capo_ec2.types.ipam_discovered_account_set
 
         out["ipam_discovered_accounts"] = (
-            capo_ec2.types.ipam_discovered_account_set.deserialize_ec2_query(
+            capo_ec2.types.ipam_discovered_account_set._deserialize_ec2_query(
                 child_ipam_discovered_accounts
             )
         )

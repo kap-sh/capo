@@ -11,5 +11,5 @@ BotAliasStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> BotAliasStatus:
+def _deserialize_json(data: str) -> BotAliasStatus:
     return cast(BotAliasStatus, data)

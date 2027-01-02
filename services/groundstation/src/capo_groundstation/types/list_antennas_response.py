@@ -17,12 +17,12 @@ class ListAntennasResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAntennasResponse:
+def _deserialize_json(data: dict) -> ListAntennasResponse:
     out: ListAntennasResponse = {}  # type: ignore[typeddict-item]
     if data.get("antennaList") is not None:
         import capo_groundstation.types.antenna_list
 
-        out["antenna_list"] = capo_groundstation.types.antenna_list.deserialize_json(
+        out["antenna_list"] = capo_groundstation.types.antenna_list._deserialize_json(
             data["antennaList"]
         )
     else:

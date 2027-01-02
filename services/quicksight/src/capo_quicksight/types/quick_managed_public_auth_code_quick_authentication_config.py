@@ -19,13 +19,17 @@ class QuickManagedPublicAuthCodeQuickAuthenticationConfig(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QuickManagedPublicAuthCodeQuickAuthenticationConfig:
+def _deserialize_json(
+    data: dict,
+) -> QuickManagedPublicAuthCodeQuickAuthenticationConfig:
     out: QuickManagedPublicAuthCodeQuickAuthenticationConfig = {}  # type: ignore[typeddict-item]
     if data.get("RedirectUris") is not None:
         import capo_quicksight.types.redirect_uri_list
 
-        out["redirect_uris"] = capo_quicksight.types.redirect_uri_list.deserialize_json(
-            data["RedirectUris"]
+        out["redirect_uris"] = (
+            capo_quicksight.types.redirect_uri_list._deserialize_json(
+                data["RedirectUris"]
+            )
         )
     else:
         out["redirect_uris"] = []

@@ -33,7 +33,7 @@ class EcsClusterDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EcsClusterDetails:
+def _deserialize_json(data: dict) -> EcsClusterDetails:
     out: EcsClusterDetails = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -52,11 +52,11 @@ def deserialize_json(data: dict) -> EcsClusterDetails:
     if data.get("tags") is not None:
         import capo_guardduty.types.tags
 
-        out["tags"] = capo_guardduty.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_guardduty.types.tags._deserialize_json(data["tags"])
     if data.get("taskDetails") is not None:
         import capo_guardduty.types.ecs_task_details
 
-        out["task_details"] = capo_guardduty.types.ecs_task_details.deserialize_json(
+        out["task_details"] = capo_guardduty.types.ecs_task_details._deserialize_json(
             data["taskDetails"]
         )
     return out

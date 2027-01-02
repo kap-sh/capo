@@ -62,7 +62,7 @@ class Collaborator(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Collaborator) -> dict:
+def _serialize_json(value: Collaborator) -> dict:
     out: dict = {}
     if "customer_encryption_key_arn" in value:
         out["customerEncryptionKeyArn"] = value["customer_encryption_key_arn"]
@@ -74,7 +74,7 @@ def serialize_json(value: Collaborator) -> dict:
         import capo_bedrock_agent_runtime.types.agent_action_groups
 
         out["actionGroups"] = (
-            capo_bedrock_agent_runtime.types.agent_action_groups.serialize_json(
+            capo_bedrock_agent_runtime.types.agent_action_groups._serialize_json(
                 value["action_groups"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_json(value: Collaborator) -> dict:
         import capo_bedrock_agent_runtime.types.knowledge_bases
 
         out["knowledgeBases"] = (
-            capo_bedrock_agent_runtime.types.knowledge_bases.serialize_json(
+            capo_bedrock_agent_runtime.types.knowledge_bases._serialize_json(
                 value["knowledge_bases"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_json(value: Collaborator) -> dict:
         import capo_bedrock_agent_runtime.types.guardrail_configuration_with_arn
 
         out["guardrailConfiguration"] = (
-            capo_bedrock_agent_runtime.types.guardrail_configuration_with_arn.serialize_json(
+            capo_bedrock_agent_runtime.types.guardrail_configuration_with_arn._serialize_json(
                 value["guardrail_configuration"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_json(value: Collaborator) -> dict:
         import capo_bedrock_agent_runtime.types.prompt_override_configuration
 
         out["promptOverrideConfiguration"] = (
-            capo_bedrock_agent_runtime.types.prompt_override_configuration.serialize_json(
+            capo_bedrock_agent_runtime.types.prompt_override_configuration._serialize_json(
                 value["prompt_override_configuration"]
             )
         )
@@ -106,7 +106,7 @@ def serialize_json(value: Collaborator) -> dict:
         import capo_bedrock_agent_runtime.types.agent_collaboration
 
         out["agentCollaboration"] = (
-            capo_bedrock_agent_runtime.types.agent_collaboration.serialize_json(
+            capo_bedrock_agent_runtime.types.agent_collaboration._serialize_json(
                 value["agent_collaboration"]
             )
         )
@@ -114,7 +114,7 @@ def serialize_json(value: Collaborator) -> dict:
         import capo_bedrock_agent_runtime.types.collaborator_configurations
 
         out["collaboratorConfigurations"] = (
-            capo_bedrock_agent_runtime.types.collaborator_configurations.serialize_json(
+            capo_bedrock_agent_runtime.types.collaborator_configurations._serialize_json(
                 value["collaborator_configurations"]
             )
         )
@@ -123,7 +123,7 @@ def serialize_json(value: Collaborator) -> dict:
     return out
 
 
-def redact_sensitive(value: Collaborator) -> dict[str, Any]:
+def _redact_sensitive(value: Collaborator) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "instruction" in value:
         out["instruction"] = "*** Sensitive Data Redacted ***"
@@ -131,7 +131,7 @@ def redact_sensitive(value: Collaborator) -> dict[str, Any]:
         import capo_bedrock_agent_runtime.types.agent_action_groups
 
         out["action_groups"] = (
-            capo_bedrock_agent_runtime.types.agent_action_groups.redact_sensitive(
+            capo_bedrock_agent_runtime.types.agent_action_groups._redact_sensitive(
                 value["action_groups"]
             )
         )
@@ -139,7 +139,7 @@ def redact_sensitive(value: Collaborator) -> dict[str, Any]:
         import capo_bedrock_agent_runtime.types.knowledge_bases
 
         out["knowledge_bases"] = (
-            capo_bedrock_agent_runtime.types.knowledge_bases.redact_sensitive(
+            capo_bedrock_agent_runtime.types.knowledge_bases._redact_sensitive(
                 value["knowledge_bases"]
             )
         )
@@ -149,7 +149,7 @@ def redact_sensitive(value: Collaborator) -> dict[str, Any]:
         import capo_bedrock_agent_runtime.types.collaborator_configurations
 
         out["collaborator_configurations"] = (
-            capo_bedrock_agent_runtime.types.collaborator_configurations.redact_sensitive(
+            capo_bedrock_agent_runtime.types.collaborator_configurations._redact_sensitive(
                 value["collaborator_configurations"]
             )
         )

@@ -34,20 +34,20 @@ class PutDeploymentParameterRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutDeploymentParameterRequest) -> dict:
+def _serialize_json(value: PutDeploymentParameterRequest) -> dict:
     out: dict = {}
     out["agreementId"] = value["agreement_id"]
     import capo_marketplace_deployment.types.deployment_parameter_input
 
     out["deploymentParameter"] = (
-        capo_marketplace_deployment.types.deployment_parameter_input.serialize_json(
+        capo_marketplace_deployment.types.deployment_parameter_input._serialize_json(
             value["deployment_parameter"]
         )
     )
     if "tags" in value:
         import capo_marketplace_deployment.types.tags_map
 
-        out["tags"] = capo_marketplace_deployment.types.tags_map.serialize_json(
+        out["tags"] = capo_marketplace_deployment.types.tags_map._serialize_json(
             value["tags"]
         )
     if "expiration_date" in value:
@@ -63,13 +63,13 @@ def serialize_json(value: PutDeploymentParameterRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: PutDeploymentParameterRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutDeploymentParameterRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "deployment_parameter" in value:
         import capo_marketplace_deployment.types.deployment_parameter_input
 
         out["deployment_parameter"] = (
-            capo_marketplace_deployment.types.deployment_parameter_input.redact_sensitive(
+            capo_marketplace_deployment.types.deployment_parameter_input._redact_sensitive(
                 value["deployment_parameter"]
             )
         )

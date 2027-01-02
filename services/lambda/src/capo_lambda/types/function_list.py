@@ -11,21 +11,21 @@ FunctionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FunctionList:
+def _deserialize_json(data: list) -> FunctionList:
     import capo_lambda.types.function_configuration
 
     out: FunctionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lambda.types.function_configuration.deserialize_json(item))
+        out.append(capo_lambda.types.function_configuration._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: FunctionList) -> list[Any]:
+def _redact_sensitive(value: FunctionList) -> list[Any]:
     import capo_lambda.types.function_configuration
 
     return [
-        capo_lambda.types.function_configuration.redact_sensitive(item)
+        capo_lambda.types.function_configuration._redact_sensitive(item)
         for item in value
     ]

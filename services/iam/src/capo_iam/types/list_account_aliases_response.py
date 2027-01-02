@@ -22,14 +22,14 @@ class ListAccountAliasesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListAccountAliasesResponse:
+def _deserialize_query(el: Element) -> ListAccountAliasesResponse:
     out: ListAccountAliasesResponse = {}  # type: ignore[typeddict-item]
     child_account_aliases = el.find("AccountAliases")
     if child_account_aliases is not None:
         import capo_iam.types.account_alias_list_type
 
         out["account_aliases"] = (
-            capo_iam.types.account_alias_list_type.deserialize_query(
+            capo_iam.types.account_alias_list_type._deserialize_query(
                 child_account_aliases
             )
         )

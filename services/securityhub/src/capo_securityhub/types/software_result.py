@@ -23,7 +23,7 @@ class SoftwareResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SoftwareResult:
+def _deserialize_json(data: dict) -> SoftwareResult:
     out: SoftwareResult = {}  # type: ignore[typeddict-item]
     if data.get("PackageName") is not None:
         out["package_name"] = data["PackageName"]

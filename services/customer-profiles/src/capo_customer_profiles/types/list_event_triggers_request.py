@@ -20,6 +20,6 @@ class ListEventTriggersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEventTriggersRequest) -> dict:
+def _serialize_json(value: ListEventTriggersRequest) -> dict:
     out: dict = {}
     return out

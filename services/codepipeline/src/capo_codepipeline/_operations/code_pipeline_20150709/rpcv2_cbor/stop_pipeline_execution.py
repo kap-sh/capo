@@ -31,23 +31,23 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ConflictException":
-            raise capo_codepipeline.errors.conflict_exception.ConflictException.from_cbor(
+            raise capo_codepipeline.errors.conflict_exception.ConflictException._from_cbor(
                 data, message, response=response
             )
         case "DuplicatedStopRequestException":
-            raise capo_codepipeline.errors.duplicated_stop_request_exception.DuplicatedStopRequestException.from_cbor(
+            raise capo_codepipeline.errors.duplicated_stop_request_exception.DuplicatedStopRequestException._from_cbor(
                 data, message, response=response
             )
         case "PipelineExecutionNotStoppableException":
-            raise capo_codepipeline.errors.pipeline_execution_not_stoppable_exception.PipelineExecutionNotStoppableException.from_cbor(
+            raise capo_codepipeline.errors.pipeline_execution_not_stoppable_exception.PipelineExecutionNotStoppableException._from_cbor(
                 data, message, response=response
             )
         case "PipelineNotFoundException":
-            raise capo_codepipeline.errors.pipeline_not_found_exception.PipelineNotFoundException.from_cbor(
+            raise capo_codepipeline.errors.pipeline_not_found_exception.PipelineNotFoundException._from_cbor(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_codepipeline.errors.validation_exception.ValidationException.from_cbor(
+            raise capo_codepipeline.errors.validation_exception.ValidationException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -57,7 +57,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_codepipeline.types.stop_pipeline_execution_output.StopPipelineExecutionOutput:
-    out: capo_codepipeline.types.stop_pipeline_execution_output.StopPipelineExecutionOutput = capo_codepipeline.types.stop_pipeline_execution_output.deserialize_cbor(
+    out: capo_codepipeline.types.stop_pipeline_execution_output.StopPipelineExecutionOutput = capo_codepipeline.types.stop_pipeline_execution_output._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -66,7 +66,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codepipeline.types.stop_pipeline_execution_output.StopPipelineExecutionOutput:
-    out: capo_codepipeline.types.stop_pipeline_execution_output.StopPipelineExecutionOutput = capo_codepipeline.types.stop_pipeline_execution_output.deserialize_cbor(
+    out: capo_codepipeline.types.stop_pipeline_execution_output.StopPipelineExecutionOutput = capo_codepipeline.types.stop_pipeline_execution_output._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -121,7 +121,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codepipeline.types.stop_pipeline_execution_input.serialize_cbor(input_)
+        capo_codepipeline.types.stop_pipeline_execution_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

@@ -16,26 +16,26 @@ class MedicalScribeContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MedicalScribeContext) -> dict:
+def _serialize_json(value: MedicalScribeContext) -> dict:
     out: dict = {}
     if "patient_context" in value:
         import capo_transcribe_streaming.types.medical_scribe_patient_context
 
         out["PatientContext"] = (
-            capo_transcribe_streaming.types.medical_scribe_patient_context.serialize_json(
+            capo_transcribe_streaming.types.medical_scribe_patient_context._serialize_json(
                 value["patient_context"]
             )
         )
     return out
 
 
-def redact_sensitive(value: MedicalScribeContext) -> dict[str, Any]:
+def _redact_sensitive(value: MedicalScribeContext) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "patient_context" in value:
         import capo_transcribe_streaming.types.medical_scribe_patient_context
 
         out["patient_context"] = (
-            capo_transcribe_streaming.types.medical_scribe_patient_context.redact_sensitive(
+            capo_transcribe_streaming.types.medical_scribe_patient_context._redact_sensitive(
                 value["patient_context"]
             )
         )

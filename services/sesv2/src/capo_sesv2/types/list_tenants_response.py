@@ -17,12 +17,12 @@ class ListTenantsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTenantsResponse:
+def _deserialize_json(data: dict) -> ListTenantsResponse:
     out: ListTenantsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Tenants") is not None:
         import capo_sesv2.types.tenant_info_list
 
-        out["tenants"] = capo_sesv2.types.tenant_info_list.deserialize_json(
+        out["tenants"] = capo_sesv2.types.tenant_info_list._deserialize_json(
             data["Tenants"]
         )
     if data.get("NextToken") is not None:

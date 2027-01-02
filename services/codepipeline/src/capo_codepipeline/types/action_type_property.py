@@ -28,7 +28,7 @@ class ActionTypeProperty(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActionTypeProperty) -> dict:
+def _serialize_aws_json_1_1(value: ActionTypeProperty) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["optional"] = value.get("optional", False)
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: ActionTypeProperty) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ActionTypeProperty:
+def _deserialize_aws_json_1_1(data: dict) -> ActionTypeProperty:
     out: ActionTypeProperty = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionTypeProperty:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ActionTypeProperty) -> dict:
+def _serialize_cbor(value: ActionTypeProperty) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["optional"] = value.get("optional", False)
@@ -80,7 +80,7 @@ def serialize_cbor(value: ActionTypeProperty) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ActionTypeProperty:
+def _deserialize_cbor(data: dict) -> ActionTypeProperty:
     out: ActionTypeProperty = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

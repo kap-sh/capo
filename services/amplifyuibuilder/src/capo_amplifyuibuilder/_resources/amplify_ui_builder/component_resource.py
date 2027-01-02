@@ -88,7 +88,7 @@ class ComponentResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateComponent")
         )
         input_: capo_amplifyuibuilder.types.create_component_request.CreateComponentRequest = {
@@ -144,7 +144,7 @@ class ComponentResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetComponent")
         )
         input_: capo_amplifyuibuilder.types.get_component_request.GetComponentRequest = {
@@ -203,7 +203,7 @@ class ComponentResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateComponent")
         )
         input_: capo_amplifyuibuilder.types.update_component_request.UpdateComponentRequest = {
@@ -258,7 +258,7 @@ class ComponentResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteComponent")
         )
         input_: capo_amplifyuibuilder.types.delete_component_request.DeleteComponentRequest = {
@@ -314,7 +314,7 @@ class ComponentResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListComponents")
         )
         input_: capo_amplifyuibuilder.types.list_components_request.ListComponentsRequest = {
@@ -369,7 +369,7 @@ class ComponentResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ExportComponents")
         )
         input_: capo_amplifyuibuilder.types.export_components_request.ExportComponentsRequest = {
@@ -434,7 +434,7 @@ class AsyncComponentResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateComponent")
         )
         input_: capo_amplifyuibuilder.types.create_component_request.CreateComponentRequest = {
@@ -491,7 +491,7 @@ class AsyncComponentResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetComponent")
         )
         input_: capo_amplifyuibuilder.types.get_component_request.GetComponentRequest = {
@@ -551,7 +551,7 @@ class AsyncComponentResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateComponent")
         )
         input_: capo_amplifyuibuilder.types.update_component_request.UpdateComponentRequest = {
@@ -607,7 +607,7 @@ class AsyncComponentResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteComponent")
         )
         input_: capo_amplifyuibuilder.types.delete_component_request.DeleteComponentRequest = {
@@ -664,7 +664,7 @@ class AsyncComponentResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListComponents")
         )
         input_: capo_amplifyuibuilder.types.list_components_request.ListComponentsRequest = {
@@ -720,7 +720,7 @@ class AsyncComponentResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ExportComponents")
         )
         input_: capo_amplifyuibuilder.types.export_components_request.ExportComponentsRequest = {

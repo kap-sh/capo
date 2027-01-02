@@ -9,18 +9,18 @@ AnomalyList: TypeAlias = list["capo_cloudwatchomni.types.anomaly.Anomaly"]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AnomalyList:
+def _deserialize_cbor(data: list) -> AnomalyList:
     import capo_cloudwatchomni.types.anomaly
 
     out: AnomalyList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatchomni.types.anomaly.deserialize_cbor(item))
+        out.append(capo_cloudwatchomni.types.anomaly._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: AnomalyList) -> list[Any]:
+def _redact_sensitive(value: AnomalyList) -> list[Any]:
     import capo_cloudwatchomni.types.anomaly
 
-    return [capo_cloudwatchomni.types.anomaly.redact_sensitive(item) for item in value]
+    return [capo_cloudwatchomni.types.anomaly._redact_sensitive(item) for item in value]

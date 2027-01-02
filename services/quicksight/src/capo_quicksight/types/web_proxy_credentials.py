@@ -17,7 +17,7 @@ class WebProxyCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WebProxyCredentials) -> dict:
+def _serialize_json(value: WebProxyCredentials) -> dict:
     out: dict = {}
     out["WebProxyUsername"] = value["web_proxy_username"]
     out["WebProxyPassword"] = value["web_proxy_password"]

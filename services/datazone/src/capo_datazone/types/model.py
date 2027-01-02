@@ -19,7 +19,7 @@ Model: TypeAlias = ModelSmithyMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Model) -> dict:
+def _serialize_json(value: Model) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Model: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: Model) -> dict:
         raise SerializationError("Model: no variant present")
 
 
-def deserialize_json(data: dict) -> Model:
+def _deserialize_json(data: dict) -> Model:
     if data.get("smithy") is not None:
         return {"smithy": data["smithy"]}
     else:

@@ -27,13 +27,13 @@ class IsAuthorizedWithTokenOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> IsAuthorizedWithTokenOutput:
+def _deserialize_aws_json_1_0(data: dict) -> IsAuthorizedWithTokenOutput:
     out: IsAuthorizedWithTokenOutput = {}  # type: ignore[typeddict-item]
     if data.get("decision") is not None:
         import capo_verifiedpermissions.types.decision
 
         out["decision"] = (
-            capo_verifiedpermissions.types.decision.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.decision._deserialize_aws_json_1_0(
                 data["decision"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> IsAuthorizedWithTokenOutput:
         import capo_verifiedpermissions.types.determining_policy_list
 
         out["determining_policies"] = (
-            capo_verifiedpermissions.types.determining_policy_list.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.determining_policy_list._deserialize_aws_json_1_0(
                 data["determiningPolicies"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_0(data: dict) -> IsAuthorizedWithTokenOutput:
         import capo_verifiedpermissions.types.evaluation_error_list
 
         out["errors"] = (
-            capo_verifiedpermissions.types.evaluation_error_list.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.evaluation_error_list._deserialize_aws_json_1_0(
                 data["errors"]
             )
         )
@@ -67,20 +67,20 @@ def deserialize_aws_json_1_0(data: dict) -> IsAuthorizedWithTokenOutput:
         import capo_verifiedpermissions.types.entity_identifier
 
         out["principal"] = (
-            capo_verifiedpermissions.types.entity_identifier.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.entity_identifier._deserialize_aws_json_1_0(
                 data["principal"]
             )
         )
     return out
 
 
-def redact_sensitive(value: IsAuthorizedWithTokenOutput) -> dict[str, Any]:
+def _redact_sensitive(value: IsAuthorizedWithTokenOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "errors" in value:
         import capo_verifiedpermissions.types.evaluation_error_list
 
         out["errors"] = (
-            capo_verifiedpermissions.types.evaluation_error_list.redact_sensitive(
+            capo_verifiedpermissions.types.evaluation_error_list._redact_sensitive(
                 value["errors"]
             )
         )
@@ -88,7 +88,7 @@ def redact_sensitive(value: IsAuthorizedWithTokenOutput) -> dict[str, Any]:
         import capo_verifiedpermissions.types.entity_identifier
 
         out["principal"] = (
-            capo_verifiedpermissions.types.entity_identifier.redact_sensitive(
+            capo_verifiedpermissions.types.entity_identifier._redact_sensitive(
                 value["principal"]
             )
         )

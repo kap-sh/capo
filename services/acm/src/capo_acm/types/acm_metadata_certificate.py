@@ -87,12 +87,12 @@ class AcmMetadataCertificate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AcmMetadataCertificate:
+def _deserialize_aws_json_1_1(data: dict) -> AcmMetadataCertificate:
     out: AcmMetadataCertificate = {}  # type: ignore[typeddict-item]
     if data.get("UpdatedAt") is not None:
         import capo_acm.types._prelude.timestamp
 
-        out["updated_at"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
             data["UpdatedAt"]
         )
     else:
@@ -106,19 +106,19 @@ def deserialize_aws_json_1_1(data: dict) -> AcmMetadataCertificate:
     if data.get("NotAfter") is not None:
         import capo_acm.types._prelude.timestamp
 
-        out["not_after"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+        out["not_after"] = capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
             data["NotAfter"]
         )
     if data.get("Status") is not None:
         import capo_acm.types.acm_certificate_status
 
-        out["status"] = capo_acm.types.acm_certificate_status.deserialize_aws_json_1_1(
+        out["status"] = capo_acm.types.acm_certificate_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("Type") is not None:
         import capo_acm.types.acm_certificate_type
 
-        out["type"] = capo_acm.types.acm_certificate_type.deserialize_aws_json_1_1(
+        out["type"] = capo_acm.types.acm_certificate_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("InUseByCount") is not None:
@@ -127,7 +127,7 @@ def deserialize_aws_json_1_1(data: dict) -> AcmMetadataCertificate:
         import capo_acm.types.acm_renewal_eligibility
 
         out["renewal_eligibility"] = (
-            capo_acm.types.acm_renewal_eligibility.deserialize_aws_json_1_1(
+            capo_acm.types.acm_renewal_eligibility._deserialize_aws_json_1_1(
                 data["RenewalEligibility"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_aws_json_1_1(data: dict) -> AcmMetadataCertificate:
         import capo_acm.types.acm_renewal_summary
 
         out["renewal_summary"] = (
-            capo_acm.types.acm_renewal_summary.deserialize_aws_json_1_1(
+            capo_acm.types.acm_renewal_summary._deserialize_aws_json_1_1(
                 data["RenewalSummary"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_aws_json_1_1(data: dict) -> AcmMetadataCertificate:
         import capo_acm.types.acm_metadata_certificate_options
 
         out["options"] = (
-            capo_acm.types.acm_metadata_certificate_options.deserialize_aws_json_1_1(
+            capo_acm.types.acm_metadata_certificate_options._deserialize_aws_json_1_1(
                 data["Options"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_aws_json_1_1(data: dict) -> AcmMetadataCertificate:
         import capo_acm.types.acm_update_summary
 
         out["update_summary"] = (
-            capo_acm.types.acm_update_summary.deserialize_aws_json_1_1(
+            capo_acm.types.acm_update_summary._deserialize_aws_json_1_1(
                 data["UpdateSummary"]
             )
         )
@@ -159,7 +159,7 @@ def deserialize_aws_json_1_1(data: dict) -> AcmMetadataCertificate:
         import capo_acm.types.acm_certificate_key_pair_origin
 
         out["certificate_key_pair_origin"] = (
-            capo_acm.types.acm_certificate_key_pair_origin.deserialize_aws_json_1_1(
+            capo_acm.types.acm_certificate_key_pair_origin._deserialize_aws_json_1_1(
                 data["CertificateKeyPairOrigin"]
             )
         )
@@ -167,39 +167,41 @@ def deserialize_aws_json_1_1(data: dict) -> AcmMetadataCertificate:
         import capo_acm.types.acm_certificate_managed_by
 
         out["managed_by"] = (
-            capo_acm.types.acm_certificate_managed_by.deserialize_aws_json_1_1(
+            capo_acm.types.acm_certificate_managed_by._deserialize_aws_json_1_1(
                 data["ManagedBy"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_acm.types._prelude.timestamp
 
-        out["created_at"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     if data.get("IssuedAt") is not None:
         import capo_acm.types._prelude.timestamp
 
-        out["issued_at"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+        out["issued_at"] = capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
             data["IssuedAt"]
         )
     if data.get("ImportedAt") is not None:
         import capo_acm.types._prelude.timestamp
 
-        out["imported_at"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
-            data["ImportedAt"]
+        out["imported_at"] = (
+            capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
+                data["ImportedAt"]
+            )
         )
     if data.get("RevokedAt") is not None:
         import capo_acm.types._prelude.timestamp
 
-        out["revoked_at"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+        out["revoked_at"] = capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
             data["RevokedAt"]
         )
     if data.get("RevocationReason") is not None:
         import capo_acm.types.acm_metadata_revocation_reason
 
         out["revocation_reason"] = (
-            capo_acm.types.acm_metadata_revocation_reason.deserialize_aws_json_1_1(
+            capo_acm.types.acm_metadata_revocation_reason._deserialize_aws_json_1_1(
                 data["RevocationReason"]
             )
         )

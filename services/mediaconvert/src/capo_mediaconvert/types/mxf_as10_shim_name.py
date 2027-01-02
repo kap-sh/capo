@@ -7,9 +7,9 @@ MxfAs10ShimName: TypeAlias = Literal["HIGH_HD_2014",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MxfAs10ShimName) -> str:
+def _serialize_json(value: MxfAs10ShimName) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MxfAs10ShimName:
+def _deserialize_json(data: str) -> MxfAs10ShimName:
     return cast(MxfAs10ShimName, data)

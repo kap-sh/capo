@@ -23,7 +23,7 @@ RuntimeSessionDataValue: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuntimeSessionDataValue) -> dict:
+def _serialize_json(value: RuntimeSessionDataValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RuntimeSessionDataValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -34,7 +34,7 @@ def serialize_json(value: RuntimeSessionDataValue) -> dict:
         raise SerializationError("RuntimeSessionDataValue: no variant present")
 
 
-def deserialize_json(data: dict) -> RuntimeSessionDataValue:
+def _deserialize_json(data: dict) -> RuntimeSessionDataValue:
     if data.get("stringValue") is not None:
         return {"stringValue": data["stringValue"]}
     else:
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> RuntimeSessionDataValue:
         raise DeserializationError("RuntimeSessionDataValue: no recognized variant key")
 
 
-def redact_sensitive(value: RuntimeSessionDataValue) -> dict[str, Any]:
+def _redact_sensitive(value: RuntimeSessionDataValue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "stringValue" in value:
         out["stringValue"] = "*** Sensitive Data Redacted ***"

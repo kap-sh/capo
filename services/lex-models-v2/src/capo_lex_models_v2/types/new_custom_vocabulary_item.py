@@ -19,7 +19,7 @@ class NewCustomVocabularyItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NewCustomVocabularyItem) -> dict:
+def _serialize_json(value: NewCustomVocabularyItem) -> dict:
     out: dict = {}
     out["phrase"] = value["phrase"]
     if "weight" in value:

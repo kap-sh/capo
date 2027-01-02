@@ -28,7 +28,7 @@ class StartAppInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAppInput) -> dict:
+def _serialize_json(value: StartAppInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
@@ -41,14 +41,14 @@ def serialize_json(value: StartAppInput) -> dict:
         import capo_simspaceweaver.types.launch_overrides
 
         out["LaunchOverrides"] = (
-            capo_simspaceweaver.types.launch_overrides.serialize_json(
+            capo_simspaceweaver.types.launch_overrides._serialize_json(
                 value["launch_overrides"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StartAppInput) -> dict[str, Any]:
+def _redact_sensitive(value: StartAppInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_token" in value:
         out["client_token"] = "*** Sensitive Data Redacted ***"

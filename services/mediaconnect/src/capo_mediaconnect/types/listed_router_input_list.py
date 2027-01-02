@@ -11,12 +11,12 @@ ListedRouterInputList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListedRouterInputList:
+def _deserialize_json(data: list) -> ListedRouterInputList:
     import capo_mediaconnect.types.listed_router_input
 
     out: ListedRouterInputList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediaconnect.types.listed_router_input.deserialize_json(item))
+        out.append(capo_mediaconnect.types.listed_router_input._deserialize_json(item))
     return out

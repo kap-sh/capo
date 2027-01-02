@@ -16,13 +16,13 @@ class BatchPutGatewayRateLimitsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchPutGatewayRateLimitsResponse:
+def _deserialize_json(data: dict) -> BatchPutGatewayRateLimitsResponse:
     out: BatchPutGatewayRateLimitsResponse = {}  # type: ignore[typeddict-item]
     if data.get("rateLimits") is not None:
         import capo_bedrock_agentcore_control.types.gateway_rate_limits
 
         out["rate_limits"] = (
-            capo_bedrock_agentcore_control.types.gateway_rate_limits.deserialize_json(
+            capo_bedrock_agentcore_control.types.gateway_rate_limits._deserialize_json(
                 data["rateLimits"]
             )
         )

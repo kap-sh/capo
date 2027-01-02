@@ -194,7 +194,7 @@ class AsyncsyntheticsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncsyntheticsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -268,7 +268,7 @@ class AsyncsyntheticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateResource")
         )
         input_: capo_synthetics.types.associate_resource_request.AssociateResourceRequest = {
@@ -367,7 +367,7 @@ class AsyncsyntheticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCanary")
         )
         input_: capo_synthetics.types.create_canary_request.CreateCanaryRequest = {
@@ -449,7 +449,7 @@ class AsyncsyntheticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGroup")
         )
         input_: capo_synthetics.types.create_group_request.CreateGroupRequest = {
@@ -502,7 +502,7 @@ class AsyncsyntheticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCanary")
         )
         input_: capo_synthetics.types.delete_canary_request.DeleteCanaryRequest = {
@@ -553,7 +553,7 @@ class AsyncsyntheticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGroup")
         )
         input_: capo_synthetics.types.delete_group_request.DeleteGroupRequest = {
@@ -608,7 +608,7 @@ class AsyncsyntheticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCanaries")
         )
         input_: capo_synthetics.types.describe_canaries_request.DescribeCanariesRequest = {}
@@ -693,7 +693,7 @@ class AsyncsyntheticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCanariesLastRun")
         )
         input_: capo_synthetics.types.describe_canaries_last_run_request.DescribeCanariesLastRunRequest = {}
@@ -774,7 +774,7 @@ class AsyncsyntheticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRuntimeVersions")
         )
         input_: capo_synthetics.types.describe_runtime_versions_request.DescribeRuntimeVersionsRequest = {}
@@ -847,7 +847,7 @@ class AsyncsyntheticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateResource")
         )
         input_: capo_synthetics.types.disassociate_resource_request.DisassociateResourceRequest = {
@@ -897,7 +897,7 @@ class AsyncsyntheticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCanary")
         )
         input_: capo_synthetics.types.get_canary_request.GetCanaryRequest = {
@@ -955,7 +955,7 @@ class AsyncsyntheticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCanaryRuns")
         )
         input_: capo_synthetics.types.get_canary_runs_request.GetCanaryRunsRequest = {
@@ -1038,7 +1038,7 @@ class AsyncsyntheticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGroup")
         )
         input_: capo_synthetics.types.get_group_request.GetGroupRequest = {
@@ -1094,7 +1094,7 @@ class AsyncsyntheticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssociatedGroups")
         )
         input_: capo_synthetics.types.list_associated_groups_request.ListAssociatedGroupsRequest = {
@@ -1183,7 +1183,7 @@ class AsyncsyntheticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGroupResources")
         )
         input_: capo_synthetics.types.list_group_resources_request.ListGroupResourcesRequest = {
@@ -1266,7 +1266,7 @@ class AsyncsyntheticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGroups")
         )
         input_: capo_synthetics.types.list_groups_request.ListGroupsRequest = {}
@@ -1342,7 +1342,7 @@ class AsyncsyntheticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_synthetics.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1391,7 +1391,7 @@ class AsyncsyntheticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartCanary")
         )
         input_: capo_synthetics.types.start_canary_request.StartCanaryRequest = {
@@ -1484,7 +1484,7 @@ class AsyncsyntheticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartCanaryDryRun")
         )
         input_: capo_synthetics.types.start_canary_dry_run_request.StartCanaryDryRunRequest = {
@@ -1563,7 +1563,7 @@ class AsyncsyntheticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopCanary")
         )
         input_: capo_synthetics.types.stop_canary_request.StopCanaryRequest = {
@@ -1615,7 +1615,7 @@ class AsyncsyntheticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_synthetics.types.tag_resource_request.TagResourceRequest = {
@@ -1668,7 +1668,7 @@ class AsyncsyntheticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_synthetics.types.untag_resource_request.UntagResourceRequest = {
@@ -1782,7 +1782,7 @@ class AsyncsyntheticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCanary")
         )
         input_: capo_synthetics.types.update_canary_request.UpdateCanaryRequest = {

@@ -18,13 +18,13 @@ class GetBucketOwnershipControlsOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetBucketOwnershipControlsOutput:
+def _deserialize_xml(el: Element) -> GetBucketOwnershipControlsOutput:
     out: GetBucketOwnershipControlsOutput = {}  # type: ignore[typeddict-item]
     child_ownership_controls = el.find("OwnershipControls")
     if child_ownership_controls is not None:
         import capo_s3.types.ownership_controls
 
-        out["ownership_controls"] = capo_s3.types.ownership_controls.deserialize_xml(
+        out["ownership_controls"] = capo_s3.types.ownership_controls._deserialize_xml(
             child_ownership_controls
         )
     return out

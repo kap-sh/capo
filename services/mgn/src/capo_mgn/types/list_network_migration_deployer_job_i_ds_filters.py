@@ -11,5 +11,5 @@ ListNetworkMigrationDeployerJobIDsFilters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNetworkMigrationDeployerJobIDsFilters) -> list:
+def _serialize_json(value: ListNetworkMigrationDeployerJobIDsFilters) -> list:
     return list(value)

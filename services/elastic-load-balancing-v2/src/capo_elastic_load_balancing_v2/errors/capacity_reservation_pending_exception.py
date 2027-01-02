@@ -19,7 +19,7 @@ class CapacityReservationPendingException_(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CapacityReservationPendingException_:
+def _deserialize_query(el: Element) -> CapacityReservationPendingException_:
     out: CapacityReservationPendingException_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("Message")
     if child_message is not None:
@@ -50,7 +50,7 @@ class CapacityReservationPendingException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_query(
+    def _from_query(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "CapacityReservationPendingException":
-        return cls(deserialize_query(el), message, response=response)
+        return cls(_deserialize_query(el), message, response=response)

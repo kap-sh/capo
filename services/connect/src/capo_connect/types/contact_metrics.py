@@ -11,10 +11,10 @@ ContactMetrics: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactMetrics) -> list:
+def _serialize_json(value: ContactMetrics) -> list:
     import capo_connect.types.contact_metric_info
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.contact_metric_info.serialize_json(item))
+        out.append(capo_connect.types.contact_metric_info._serialize_json(item))
     return out

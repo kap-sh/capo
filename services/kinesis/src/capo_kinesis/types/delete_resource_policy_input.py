@@ -17,7 +17,7 @@ class DeleteResourcePolicyInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteResourcePolicyInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteResourcePolicyInput) -> dict:
     out: dict = {}
     out["ResourceARN"] = value["resource_arn"]
     if "stream_id" in value:

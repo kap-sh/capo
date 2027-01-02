@@ -11,7 +11,7 @@ class WebLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WebLocation) -> dict:
+def _serialize_json(value: WebLocation) -> dict:
     out: dict = {}
     if "url" in value:
         out["url"] = value["url"]
@@ -20,7 +20,7 @@ def serialize_json(value: WebLocation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WebLocation:
+def _deserialize_json(data: dict) -> WebLocation:
     out: WebLocation = {}  # type: ignore[typeddict-item]
     if data.get("url") is not None:
         out["url"] = data["url"]

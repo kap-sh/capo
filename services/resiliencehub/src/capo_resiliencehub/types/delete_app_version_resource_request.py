@@ -34,7 +34,7 @@ class DeleteAppVersionResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAppVersionResourceRequest) -> dict:
+def _serialize_json(value: DeleteAppVersionResourceRequest) -> dict:
     out: dict = {}
     out["appArn"] = value["app_arn"]
     if "resource_name" in value:
@@ -43,7 +43,7 @@ def serialize_json(value: DeleteAppVersionResourceRequest) -> dict:
         import capo_resiliencehub.types.logical_resource_id
 
         out["logicalResourceId"] = (
-            capo_resiliencehub.types.logical_resource_id.serialize_json(
+            capo_resiliencehub.types.logical_resource_id._serialize_json(
                 value["logical_resource_id"]
             )
         )

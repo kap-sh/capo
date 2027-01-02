@@ -28,7 +28,7 @@ class GenerationErrorDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GenerationErrorDetail:
+def _deserialize_json(data: dict) -> GenerationErrorDetail:
     out: GenerationErrorDetail = {}  # type: ignore[typeddict-item]
     if data.get("errorCode") is not None:
         out["error_code"] = data["errorCode"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> GenerationErrorDetail:
         import capo_bedrock_agentcore.types.generation_error_session_id_list
 
         out["session_ids"] = (
-            capo_bedrock_agentcore.types.generation_error_session_id_list.deserialize_json(
+            capo_bedrock_agentcore.types.generation_error_session_id_list._deserialize_json(
                 data["sessionIds"]
             )
         )

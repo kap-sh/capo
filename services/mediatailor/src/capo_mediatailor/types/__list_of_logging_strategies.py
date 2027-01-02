@@ -11,21 +11,21 @@ __listOfLoggingStrategies: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfLoggingStrategies) -> list:
+def _serialize_json(value: __listOfLoggingStrategies) -> list:
     import capo_mediatailor.types.logging_strategy
 
     out: list = []
     for item in value:
-        out.append(capo_mediatailor.types.logging_strategy.serialize_json(item))
+        out.append(capo_mediatailor.types.logging_strategy._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfLoggingStrategies:
+def _deserialize_json(data: list) -> __listOfLoggingStrategies:
     import capo_mediatailor.types.logging_strategy
 
     out: __listOfLoggingStrategies = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediatailor.types.logging_strategy.deserialize_json(item))
+        out.append(capo_mediatailor.types.logging_strategy._deserialize_json(item))
     return out

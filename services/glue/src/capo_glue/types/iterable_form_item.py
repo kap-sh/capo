@@ -27,7 +27,7 @@ class IterableFormItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IterableFormItem:
+def _deserialize_aws_json_1_1(data: dict) -> IterableFormItem:
     out: IterableFormItem = {}  # type: ignore[typeddict-item]
     if data.get("ItemId") is not None:
         out["item_id"] = data["ItemId"]
@@ -37,20 +37,20 @@ def deserialize_aws_json_1_1(data: dict) -> IterableFormItem:
         import capo_glue.types.glossary_term_id_output_list
 
         out["glossary_terms"] = (
-            capo_glue.types.glossary_term_id_output_list.deserialize_aws_json_1_1(
+            capo_glue.types.glossary_term_id_output_list._deserialize_aws_json_1_1(
                 data["GlossaryTerms"]
             )
         )
     if data.get("Forms") is not None:
         import capo_glue.types.asset_form_map
 
-        out["forms"] = capo_glue.types.asset_form_map.deserialize_aws_json_1_1(
+        out["forms"] = capo_glue.types.asset_form_map._deserialize_aws_json_1_1(
             data["Forms"]
         )
     if data.get("Attachments") is not None:
         import capo_glue.types.asset_form_map
 
-        out["attachments"] = capo_glue.types.asset_form_map.deserialize_aws_json_1_1(
+        out["attachments"] = capo_glue.types.asset_form_map._deserialize_aws_json_1_1(
             data["Attachments"]
         )
     return out

@@ -13,7 +13,7 @@ InvalidResourcesByType: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvalidResourcesByType:
+def _deserialize_json(data: dict) -> InvalidResourcesByType:
     out: InvalidResourcesByType = {}
     for key, value in data.items():
         import capo_network_security_manager.types.scope_resource_type
@@ -23,10 +23,10 @@ def deserialize_json(data: dict) -> InvalidResourcesByType:
         import capo_network_security_manager.types.invalid_resource_issue_list
 
         out[
-            capo_network_security_manager.types.scope_resource_type.deserialize_json(
+            capo_network_security_manager.types.scope_resource_type._deserialize_json(
                 key
             )
-        ] = capo_network_security_manager.types.invalid_resource_issue_list.deserialize_json(
+        ] = capo_network_security_manager.types.invalid_resource_issue_list._deserialize_json(
             value
         )
     return out

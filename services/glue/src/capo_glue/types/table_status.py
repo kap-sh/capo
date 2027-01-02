@@ -33,7 +33,7 @@ class TableStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TableStatus:
+def _deserialize_aws_json_1_1(data: dict) -> TableStatus:
     out: TableStatus = {}  # type: ignore[typeddict-item]
     if data.get("RequestedBy") is not None:
         out["requested_by"] = data["RequestedBy"]
@@ -42,37 +42,37 @@ def deserialize_aws_json_1_1(data: dict) -> TableStatus:
     if data.get("RequestTime") is not None:
         import capo_glue.types.timestamp
 
-        out["request_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["request_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["RequestTime"]
         )
     if data.get("UpdateTime") is not None:
         import capo_glue.types.timestamp
 
-        out["update_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["update_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["UpdateTime"]
         )
     if data.get("Action") is not None:
         import capo_glue.types.resource_action
 
-        out["action"] = capo_glue.types.resource_action.deserialize_aws_json_1_1(
+        out["action"] = capo_glue.types.resource_action._deserialize_aws_json_1_1(
             data["Action"]
         )
     if data.get("State") is not None:
         import capo_glue.types.resource_state
 
-        out["state"] = capo_glue.types.resource_state.deserialize_aws_json_1_1(
+        out["state"] = capo_glue.types.resource_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("Error") is not None:
         import capo_glue.types.error_detail
 
-        out["error"] = capo_glue.types.error_detail.deserialize_aws_json_1_1(
+        out["error"] = capo_glue.types.error_detail._deserialize_aws_json_1_1(
             data["Error"]
         )
     if data.get("Details") is not None:
         import capo_glue.types.status_details
 
-        out["details"] = capo_glue.types.status_details.deserialize_aws_json_1_1(
+        out["details"] = capo_glue.types.status_details._deserialize_aws_json_1_1(
             data["Details"]
         )
     return out

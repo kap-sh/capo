@@ -14,13 +14,13 @@ class SentimentAnalysisSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SentimentAnalysisSettings) -> dict:
+def _serialize_json(value: SentimentAnalysisSettings) -> dict:
     out: dict = {}
     out["detectSentiment"] = value.get("detect_sentiment", False)
     return out
 
 
-def deserialize_json(data: dict) -> SentimentAnalysisSettings:
+def _deserialize_json(data: dict) -> SentimentAnalysisSettings:
     out: SentimentAnalysisSettings = {}  # type: ignore[typeddict-item]
     if data.get("detectSentiment") is not None:
         out["detect_sentiment"] = data["detectSentiment"]

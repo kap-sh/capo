@@ -19,32 +19,32 @@ class ConcatenationSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConcatenationSource) -> dict:
+def _serialize_json(value: ConcatenationSource) -> dict:
     out: dict = {}
     import capo_chime_sdk_media_pipelines.types.concatenation_source_type
 
     out["Type"] = (
-        capo_chime_sdk_media_pipelines.types.concatenation_source_type.serialize_json(
+        capo_chime_sdk_media_pipelines.types.concatenation_source_type._serialize_json(
             value["type"]
         )
     )
     import capo_chime_sdk_media_pipelines.types.media_capture_pipeline_source_configuration
 
     out["MediaCapturePipelineSourceConfiguration"] = (
-        capo_chime_sdk_media_pipelines.types.media_capture_pipeline_source_configuration.serialize_json(
+        capo_chime_sdk_media_pipelines.types.media_capture_pipeline_source_configuration._serialize_json(
             value["media_capture_pipeline_source_configuration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ConcatenationSource:
+def _deserialize_json(data: dict) -> ConcatenationSource:
     out: ConcatenationSource = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_chime_sdk_media_pipelines.types.concatenation_source_type
 
         out["type"] = (
-            capo_chime_sdk_media_pipelines.types.concatenation_source_type.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.concatenation_source_type._deserialize_json(
                 data["Type"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> ConcatenationSource:
         import capo_chime_sdk_media_pipelines.types.media_capture_pipeline_source_configuration
 
         out["media_capture_pipeline_source_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.media_capture_pipeline_source_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.media_capture_pipeline_source_configuration._deserialize_json(
                 data["MediaCapturePipelineSourceConfiguration"]
             )
         )
@@ -70,13 +70,13 @@ def deserialize_json(data: dict) -> ConcatenationSource:
     return out
 
 
-def redact_sensitive(value: ConcatenationSource) -> dict[str, Any]:
+def _redact_sensitive(value: ConcatenationSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "media_capture_pipeline_source_configuration" in value:
         import capo_chime_sdk_media_pipelines.types.media_capture_pipeline_source_configuration
 
         out["media_capture_pipeline_source_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.media_capture_pipeline_source_configuration.redact_sensitive(
+            capo_chime_sdk_media_pipelines.types.media_capture_pipeline_source_configuration._redact_sensitive(
                 value["media_capture_pipeline_source_configuration"]
             )
         )

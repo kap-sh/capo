@@ -16,7 +16,7 @@ class UploadDocumentsRequest(TypedDict, closed=True):
     """<p>The format of the batch you are uploading. Amazon CloudSearch supports two document batch formats:</p> <ul> <li>application/json</li> <li>application/xml</li> </ul>"""
 
 
-def redact_sensitive(value: UploadDocumentsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UploadDocumentsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "documents" in value:
         out["documents"] = "*** Streaming Data Redacted ***"

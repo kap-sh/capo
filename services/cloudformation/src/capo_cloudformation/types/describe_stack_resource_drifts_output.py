@@ -21,14 +21,14 @@ class DescribeStackResourceDriftsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeStackResourceDriftsOutput:
+def _deserialize_query(el: Element) -> DescribeStackResourceDriftsOutput:
     out: DescribeStackResourceDriftsOutput = {}  # type: ignore[typeddict-item]
     child_stack_resource_drifts = el.find("StackResourceDrifts")
     if child_stack_resource_drifts is not None:
         import capo_cloudformation.types.stack_resource_drifts
 
         out["stack_resource_drifts"] = (
-            capo_cloudformation.types.stack_resource_drifts.deserialize_query(
+            capo_cloudformation.types.stack_resource_drifts._deserialize_query(
                 child_stack_resource_drifts
             )
         )

@@ -16,13 +16,13 @@ class BatchGetApplicationsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchGetApplicationsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> BatchGetApplicationsOutput:
     out: BatchGetApplicationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("applicationsInfo") is not None:
         import capo_codedeploy.types.applications_info_list
 
         out["applications_info"] = (
-            capo_codedeploy.types.applications_info_list.deserialize_aws_json_1_1(
+            capo_codedeploy.types.applications_info_list._deserialize_aws_json_1_1(
                 data["applicationsInfo"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetApplicationsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchGetApplicationsOutput:
+def _deserialize_cbor(data: dict) -> BatchGetApplicationsOutput:
     out: BatchGetApplicationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("applicationsInfo") is not None:
         import capo_codedeploy.types.applications_info_list
 
         out["applications_info"] = (
-            capo_codedeploy.types.applications_info_list.deserialize_cbor(
+            capo_codedeploy.types.applications_info_list._deserialize_cbor(
                 data["applicationsInfo"]
             )
         )

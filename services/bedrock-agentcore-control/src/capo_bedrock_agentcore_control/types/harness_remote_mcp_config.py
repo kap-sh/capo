@@ -24,14 +24,14 @@ class HarnessRemoteMcpConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessRemoteMcpConfig) -> dict:
+def _serialize_json(value: HarnessRemoteMcpConfig) -> dict:
     out: dict = {}
     out["url"] = value["url"]
     if "headers" in value:
         import capo_bedrock_agentcore_control.types.http_headers_map
 
         out["headers"] = (
-            capo_bedrock_agentcore_control.types.http_headers_map.serialize_json(
+            capo_bedrock_agentcore_control.types.http_headers_map._serialize_json(
                 value["headers"]
             )
         )
@@ -39,14 +39,14 @@ def serialize_json(value: HarnessRemoteMcpConfig) -> dict:
         import capo_bedrock_agentcore_control.types.harness_remote_mcp_outbound_auth
 
         out["outboundAuth"] = (
-            capo_bedrock_agentcore_control.types.harness_remote_mcp_outbound_auth.serialize_json(
+            capo_bedrock_agentcore_control.types.harness_remote_mcp_outbound_auth._serialize_json(
                 value["outbound_auth"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> HarnessRemoteMcpConfig:
+def _deserialize_json(data: dict) -> HarnessRemoteMcpConfig:
     out: HarnessRemoteMcpConfig = {}  # type: ignore[typeddict-item]
     if data.get("url") is not None:
         out["url"] = data["url"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> HarnessRemoteMcpConfig:
         import capo_bedrock_agentcore_control.types.http_headers_map
 
         out["headers"] = (
-            capo_bedrock_agentcore_control.types.http_headers_map.deserialize_json(
+            capo_bedrock_agentcore_control.types.http_headers_map._deserialize_json(
                 data["headers"]
             )
         )
@@ -64,14 +64,14 @@ def deserialize_json(data: dict) -> HarnessRemoteMcpConfig:
         import capo_bedrock_agentcore_control.types.harness_remote_mcp_outbound_auth
 
         out["outbound_auth"] = (
-            capo_bedrock_agentcore_control.types.harness_remote_mcp_outbound_auth.deserialize_json(
+            capo_bedrock_agentcore_control.types.harness_remote_mcp_outbound_auth._deserialize_json(
                 data["outboundAuth"]
             )
         )
     return out
 
 
-def redact_sensitive(value: HarnessRemoteMcpConfig) -> dict[str, Any]:
+def _redact_sensitive(value: HarnessRemoteMcpConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "url" in value:
         out["url"] = "*** Sensitive Data Redacted ***"

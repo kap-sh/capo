@@ -68,12 +68,12 @@ ConfigurationOptions: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfigurationOptions:
+def _deserialize_json(data: dict) -> ConfigurationOptions:
     if data.get("Integer") is not None:
         import capo_securityhub.types.integer_configuration_options
 
         return {
-            "Integer": capo_securityhub.types.integer_configuration_options.deserialize_json(
+            "Integer": capo_securityhub.types.integer_configuration_options._deserialize_json(
                 data["Integer"]
             )
         }
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> ConfigurationOptions:
         import capo_securityhub.types.integer_list_configuration_options
 
         return {
-            "IntegerList": capo_securityhub.types.integer_list_configuration_options.deserialize_json(
+            "IntegerList": capo_securityhub.types.integer_list_configuration_options._deserialize_json(
                 data["IntegerList"]
             )
         }
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> ConfigurationOptions:
         import capo_securityhub.types.double_configuration_options
 
         return {
-            "Double": capo_securityhub.types.double_configuration_options.deserialize_json(
+            "Double": capo_securityhub.types.double_configuration_options._deserialize_json(
                 data["Double"]
             )
         }
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> ConfigurationOptions:
         import capo_securityhub.types.string_configuration_options
 
         return {
-            "String": capo_securityhub.types.string_configuration_options.deserialize_json(
+            "String": capo_securityhub.types.string_configuration_options._deserialize_json(
                 data["String"]
             )
         }
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> ConfigurationOptions:
         import capo_securityhub.types.string_list_configuration_options
 
         return {
-            "StringList": capo_securityhub.types.string_list_configuration_options.deserialize_json(
+            "StringList": capo_securityhub.types.string_list_configuration_options._deserialize_json(
                 data["StringList"]
             )
         }
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> ConfigurationOptions:
         import capo_securityhub.types.boolean_configuration_options
 
         return {
-            "Boolean": capo_securityhub.types.boolean_configuration_options.deserialize_json(
+            "Boolean": capo_securityhub.types.boolean_configuration_options._deserialize_json(
                 data["Boolean"]
             )
         }
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> ConfigurationOptions:
         import capo_securityhub.types.enum_configuration_options
 
         return {
-            "Enum": capo_securityhub.types.enum_configuration_options.deserialize_json(
+            "Enum": capo_securityhub.types.enum_configuration_options._deserialize_json(
                 data["Enum"]
             )
         }
@@ -129,7 +129,7 @@ def deserialize_json(data: dict) -> ConfigurationOptions:
         import capo_securityhub.types.enum_list_configuration_options
 
         return {
-            "EnumList": capo_securityhub.types.enum_list_configuration_options.deserialize_json(
+            "EnumList": capo_securityhub.types.enum_list_configuration_options._deserialize_json(
                 data["EnumList"]
             )
         }

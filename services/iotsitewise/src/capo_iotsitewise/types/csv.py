@@ -14,22 +14,22 @@ class Csv(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Csv) -> dict:
+def _serialize_json(value: Csv) -> dict:
     out: dict = {}
     import capo_iotsitewise.types.column_names
 
-    out["columnNames"] = capo_iotsitewise.types.column_names.serialize_json(
+    out["columnNames"] = capo_iotsitewise.types.column_names._serialize_json(
         value["column_names"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> Csv:
+def _deserialize_json(data: dict) -> Csv:
     out: Csv = {}  # type: ignore[typeddict-item]
     if data.get("columnNames") is not None:
         import capo_iotsitewise.types.column_names
 
-        out["column_names"] = capo_iotsitewise.types.column_names.deserialize_json(
+        out["column_names"] = capo_iotsitewise.types.column_names._deserialize_json(
             data["columnNames"]
         )
     else:

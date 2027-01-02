@@ -22,14 +22,14 @@ class GetTranscriptResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTranscriptResponse:
+def _deserialize_json(data: dict) -> GetTranscriptResponse:
     out: GetTranscriptResponse = {}  # type: ignore[typeddict-item]
     if data.get("InitialContactId") is not None:
         out["initial_contact_id"] = data["InitialContactId"]
     if data.get("Transcript") is not None:
         import capo_connectparticipant.types.transcript
 
-        out["transcript"] = capo_connectparticipant.types.transcript.deserialize_json(
+        out["transcript"] = capo_connectparticipant.types.transcript._deserialize_json(
             data["Transcript"]
         )
     if data.get("NextToken") is not None:

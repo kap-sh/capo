@@ -11,12 +11,14 @@ ReplicationStatuses: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ReplicationStatuses:
+def _deserialize_json(data: list) -> ReplicationStatuses:
     import capo_gameliftstreams.types.replication_status
 
     out: ReplicationStatuses = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_gameliftstreams.types.replication_status.deserialize_json(item))
+        out.append(
+            capo_gameliftstreams.types.replication_status._deserialize_json(item)
+        )
     return out

@@ -11,7 +11,7 @@ BatchGetSessionActionItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchGetSessionActionItems:
+def _deserialize_json(data: list) -> BatchGetSessionActionItems:
     import capo_deadline.types.batch_get_session_action_item
 
     out: BatchGetSessionActionItems = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> BatchGetSessionActionItems:
         if item is None:
             continue
         out.append(
-            capo_deadline.types.batch_get_session_action_item.deserialize_json(item)
+            capo_deadline.types.batch_get_session_action_item._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: BatchGetSessionActionItems) -> list[Any]:
+def _redact_sensitive(value: BatchGetSessionActionItems) -> list[Any]:
     import capo_deadline.types.batch_get_session_action_item
 
     return [
-        capo_deadline.types.batch_get_session_action_item.redact_sensitive(item)
+        capo_deadline.types.batch_get_session_action_item._redact_sensitive(item)
         for item in value
     ]

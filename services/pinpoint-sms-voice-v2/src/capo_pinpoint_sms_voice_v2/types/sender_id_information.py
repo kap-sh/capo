@@ -37,7 +37,7 @@ class SenderIdInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SenderIdInformation:
+def _deserialize_aws_json_1_0(data: dict) -> SenderIdInformation:
     out: SenderIdInformation = {}  # type: ignore[typeddict-item]
     if data.get("SenderIdArn") is not None:
         out["sender_id_arn"] = data["SenderIdArn"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> SenderIdInformation:
         import capo_pinpoint_sms_voice_v2.types.message_type_list
 
         out["message_types"] = (
-            capo_pinpoint_sms_voice_v2.types.message_type_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.message_type_list._deserialize_aws_json_1_0(
                 data["MessageTypes"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_0(data: dict) -> SenderIdInformation:
         import capo_pinpoint_sms_voice_v2.types.messaging_limits
 
         out["messaging_limits"] = (
-            capo_pinpoint_sms_voice_v2.types.messaging_limits.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.messaging_limits._deserialize_aws_json_1_0(
                 data["MessagingLimits"]
             )
         )

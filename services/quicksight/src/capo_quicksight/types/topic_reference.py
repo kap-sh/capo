@@ -17,7 +17,7 @@ class TopicReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicReference) -> dict:
+def _serialize_json(value: TopicReference) -> dict:
     out: dict = {}
     out["TopicPlaceholder"] = value["topic_placeholder"]
     out["TopicArn"] = value["topic_arn"]

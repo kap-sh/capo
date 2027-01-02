@@ -14,12 +14,12 @@ class EventChannelDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventChannelDetails) -> dict:
+def _serialize_json(value: EventChannelDetails) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_devops_agent.types.event_channel_type
 
-        out["type"] = capo_devops_agent.types.event_channel_type.serialize_json(
+        out["type"] = capo_devops_agent.types.event_channel_type._serialize_json(
             value["type"]
         )
     return out

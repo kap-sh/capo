@@ -12,9 +12,9 @@ TrustStoreStatus: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def from_xml_text(text: str) -> TrustStoreStatus:
+def _from_xml_text(text: str) -> TrustStoreStatus:
     return cast(TrustStoreStatus, text)
 
 
-def deserialize_xml(el: Element) -> TrustStoreStatus:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> TrustStoreStatus:
+    return _from_xml_text(el.text or "")

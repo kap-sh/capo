@@ -13,19 +13,23 @@ ParameterGroupList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ParameterGroupList:
+def _deserialize_query(el: Element) -> ParameterGroupList:
     import capo_redshift.types.cluster_parameter_group
 
     out: ParameterGroupList = []
     for child in el.findall("ClusterParameterGroup"):
-        out.append(capo_redshift.types.cluster_parameter_group.deserialize_query(child))
+        out.append(
+            capo_redshift.types.cluster_parameter_group._deserialize_query(child)
+        )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ParameterGroupList:
+def _deserialize_query_flat(parent: Element, tag: str) -> ParameterGroupList:
     import capo_redshift.types.cluster_parameter_group
 
     out: ParameterGroupList = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.cluster_parameter_group.deserialize_query(child))
+        out.append(
+            capo_redshift.types.cluster_parameter_group._deserialize_query(child)
+        )
     return out

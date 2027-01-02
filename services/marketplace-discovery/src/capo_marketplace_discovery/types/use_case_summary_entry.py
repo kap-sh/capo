@@ -16,13 +16,13 @@ class UseCaseSummaryEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UseCaseSummaryEntry:
+def _deserialize_json(data: dict) -> UseCaseSummaryEntry:
     out: UseCaseSummaryEntry = {}  # type: ignore[typeddict-item]
     if data.get("useCase") is not None:
         import capo_marketplace_discovery.types.use_case_information
 
         out["use_case"] = (
-            capo_marketplace_discovery.types.use_case_information.deserialize_json(
+            capo_marketplace_discovery.types.use_case_information._deserialize_json(
                 data["useCase"]
             )
         )

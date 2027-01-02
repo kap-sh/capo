@@ -17,12 +17,12 @@ class ListLimitsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListLimitsResponse:
+def _deserialize_json(data: dict) -> ListLimitsResponse:
     out: ListLimitsResponse = {}  # type: ignore[typeddict-item]
     if data.get("limits") is not None:
         import capo_deadline.types.limit_summaries
 
-        out["limits"] = capo_deadline.types.limit_summaries.deserialize_json(
+        out["limits"] = capo_deadline.types.limit_summaries._deserialize_json(
             data["limits"]
         )
     else:

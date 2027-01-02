@@ -20,7 +20,7 @@ class AccountPreferences(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountPreferences:
+def _deserialize_json(data: dict) -> AccountPreferences:
     out: AccountPreferences = {}  # type: ignore[typeddict-item]
     if data.get("UserAuthorizationRequired") is not None:
         out["user_authorization_required"] = data["UserAuthorizationRequired"]

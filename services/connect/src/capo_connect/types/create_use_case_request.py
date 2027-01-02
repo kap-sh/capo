@@ -25,15 +25,15 @@ class CreateUseCaseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateUseCaseRequest) -> dict:
+def _serialize_json(value: CreateUseCaseRequest) -> dict:
     out: dict = {}
     import capo_connect.types.use_case_type
 
-    out["UseCaseType"] = capo_connect.types.use_case_type.serialize_json(
+    out["UseCaseType"] = capo_connect.types.use_case_type._serialize_json(
         value["use_case_type"]
     )
     if "tags" in value:
         import capo_connect.types.tag_map
 
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_connect.types.tag_map._serialize_json(value["tags"])
     return out

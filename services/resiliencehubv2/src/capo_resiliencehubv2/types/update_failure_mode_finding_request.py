@@ -21,12 +21,12 @@ class UpdateFailureModeFindingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFailureModeFindingRequest) -> dict:
+def _serialize_json(value: UpdateFailureModeFindingRequest) -> dict:
     out: dict = {}
     out["findingId"] = value["finding_id"]
     import capo_resiliencehubv2.types.finding_status
 
-    out["status"] = capo_resiliencehubv2.types.finding_status.serialize_json(
+    out["status"] = capo_resiliencehubv2.types.finding_status._serialize_json(
         value["status"]
     )
     out["serviceArn"] = value["service_arn"]

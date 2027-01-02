@@ -14,22 +14,22 @@ class PublicNetworkConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PublicNetworkConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: PublicNetworkConfiguration) -> dict:
     out: dict = {}
     import capo_mailmanager.types.ip_type
 
-    out["IpType"] = capo_mailmanager.types.ip_type.serialize_aws_json_1_0(
+    out["IpType"] = capo_mailmanager.types.ip_type._serialize_aws_json_1_0(
         value.get("ip_type", "IPV4")
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> PublicNetworkConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> PublicNetworkConfiguration:
     out: PublicNetworkConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("IpType") is not None:
         import capo_mailmanager.types.ip_type
 
-        out["ip_type"] = capo_mailmanager.types.ip_type.deserialize_aws_json_1_0(
+        out["ip_type"] = capo_mailmanager.types.ip_type._deserialize_aws_json_1_0(
             data["IpType"]
         )
     else:
@@ -38,22 +38,24 @@ def deserialize_aws_json_1_0(data: dict) -> PublicNetworkConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PublicNetworkConfiguration) -> dict:
+def _serialize_cbor(value: PublicNetworkConfiguration) -> dict:
     out: dict = {}
     import capo_mailmanager.types.ip_type
 
-    out["IpType"] = capo_mailmanager.types.ip_type.serialize_cbor(
+    out["IpType"] = capo_mailmanager.types.ip_type._serialize_cbor(
         value.get("ip_type", "IPV4")
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> PublicNetworkConfiguration:
+def _deserialize_cbor(data: dict) -> PublicNetworkConfiguration:
     out: PublicNetworkConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("IpType") is not None:
         import capo_mailmanager.types.ip_type
 
-        out["ip_type"] = capo_mailmanager.types.ip_type.deserialize_cbor(data["IpType"])
+        out["ip_type"] = capo_mailmanager.types.ip_type._deserialize_cbor(
+            data["IpType"]
+        )
     else:
         out["ip_type"] = "IPV4"
     return out

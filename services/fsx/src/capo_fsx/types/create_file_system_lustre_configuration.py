@@ -84,7 +84,7 @@ class CreateFileSystemLustreConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateFileSystemLustreConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: CreateFileSystemLustreConfiguration) -> dict:
     out: dict = {}
     if "weekly_maintenance_start_time" in value:
         out["WeeklyMaintenanceStartTime"] = value["weekly_maintenance_start_time"]
@@ -98,7 +98,7 @@ def serialize_aws_json_1_1(value: CreateFileSystemLustreConfiguration) -> dict:
         import capo_fsx.types.lustre_deployment_type
 
         out["DeploymentType"] = (
-            capo_fsx.types.lustre_deployment_type.serialize_aws_json_1_1(
+            capo_fsx.types.lustre_deployment_type._serialize_aws_json_1_1(
                 value["deployment_type"]
             )
         )
@@ -106,7 +106,7 @@ def serialize_aws_json_1_1(value: CreateFileSystemLustreConfiguration) -> dict:
         import capo_fsx.types.auto_import_policy_type
 
         out["AutoImportPolicy"] = (
-            capo_fsx.types.auto_import_policy_type.serialize_aws_json_1_1(
+            capo_fsx.types.auto_import_policy_type._serialize_aws_json_1_1(
                 value["auto_import_policy"]
             )
         )
@@ -123,14 +123,14 @@ def serialize_aws_json_1_1(value: CreateFileSystemLustreConfiguration) -> dict:
     if "drive_cache_type" in value:
         import capo_fsx.types.drive_cache_type
 
-        out["DriveCacheType"] = capo_fsx.types.drive_cache_type.serialize_aws_json_1_1(
+        out["DriveCacheType"] = capo_fsx.types.drive_cache_type._serialize_aws_json_1_1(
             value["drive_cache_type"]
         )
     if "data_compression_type" in value:
         import capo_fsx.types.data_compression_type
 
         out["DataCompressionType"] = (
-            capo_fsx.types.data_compression_type.serialize_aws_json_1_1(
+            capo_fsx.types.data_compression_type._serialize_aws_json_1_1(
                 value["data_compression_type"]
             )
         )
@@ -140,7 +140,7 @@ def serialize_aws_json_1_1(value: CreateFileSystemLustreConfiguration) -> dict:
         import capo_fsx.types.lustre_log_create_configuration
 
         out["LogConfiguration"] = (
-            capo_fsx.types.lustre_log_create_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.lustre_log_create_configuration._serialize_aws_json_1_1(
                 value["log_configuration"]
             )
         )
@@ -148,7 +148,7 @@ def serialize_aws_json_1_1(value: CreateFileSystemLustreConfiguration) -> dict:
         import capo_fsx.types.lustre_root_squash_configuration
 
         out["RootSquashConfiguration"] = (
-            capo_fsx.types.lustre_root_squash_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.lustre_root_squash_configuration._serialize_aws_json_1_1(
                 value["root_squash_configuration"]
             )
         )
@@ -156,7 +156,7 @@ def serialize_aws_json_1_1(value: CreateFileSystemLustreConfiguration) -> dict:
         import capo_fsx.types.create_file_system_lustre_metadata_configuration
 
         out["MetadataConfiguration"] = (
-            capo_fsx.types.create_file_system_lustre_metadata_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.create_file_system_lustre_metadata_configuration._serialize_aws_json_1_1(
                 value["metadata_configuration"]
             )
         )
@@ -166,7 +166,7 @@ def serialize_aws_json_1_1(value: CreateFileSystemLustreConfiguration) -> dict:
         import capo_fsx.types.lustre_read_cache_configuration
 
         out["DataReadCacheConfiguration"] = (
-            capo_fsx.types.lustre_read_cache_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.lustre_read_cache_configuration._serialize_aws_json_1_1(
                 value["data_read_cache_configuration"]
             )
         )

@@ -26,21 +26,21 @@ class UpdateAccessPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAccessPolicyRequest) -> dict:
+def _serialize_json(value: UpdateAccessPolicyRequest) -> dict:
     out: dict = {}
     import capo_iotsitewise.types.identity
 
-    out["accessPolicyIdentity"] = capo_iotsitewise.types.identity.serialize_json(
+    out["accessPolicyIdentity"] = capo_iotsitewise.types.identity._serialize_json(
         value["access_policy_identity"]
     )
     import capo_iotsitewise.types.resource
 
-    out["accessPolicyResource"] = capo_iotsitewise.types.resource.serialize_json(
+    out["accessPolicyResource"] = capo_iotsitewise.types.resource._serialize_json(
         value["access_policy_resource"]
     )
     import capo_iotsitewise.types.permission
 
-    out["accessPolicyPermission"] = capo_iotsitewise.types.permission.serialize_json(
+    out["accessPolicyPermission"] = capo_iotsitewise.types.permission._serialize_json(
         value["access_policy_permission"]
     )
     if "client_token" in value:

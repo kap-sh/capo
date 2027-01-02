@@ -26,13 +26,13 @@ class UpdateRegionSettingsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRegionSettingsInput) -> dict:
+def _serialize_json(value: UpdateRegionSettingsInput) -> dict:
     out: dict = {}
     if "resource_type_opt_in_preference" in value:
         import capo_backup.types.resource_type_opt_in_preference
 
         out["ResourceTypeOptInPreference"] = (
-            capo_backup.types.resource_type_opt_in_preference.serialize_json(
+            capo_backup.types.resource_type_opt_in_preference._serialize_json(
                 value["resource_type_opt_in_preference"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: UpdateRegionSettingsInput) -> dict:
         import capo_backup.types.resource_type_management_preference
 
         out["ResourceTypeManagementPreference"] = (
-            capo_backup.types.resource_type_management_preference.serialize_json(
+            capo_backup.types.resource_type_management_preference._serialize_json(
                 value["resource_type_management_preference"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: UpdateRegionSettingsInput) -> dict:
         import capo_backup.types.resource_type_opt_in_incremental
 
         out["ResourceTypeOptInIncremental"] = (
-            capo_backup.types.resource_type_opt_in_incremental.serialize_json(
+            capo_backup.types.resource_type_opt_in_incremental._serialize_json(
                 value["resource_type_opt_in_incremental"]
             )
         )

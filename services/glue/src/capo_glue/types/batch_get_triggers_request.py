@@ -14,11 +14,11 @@ class BatchGetTriggersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetTriggersRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetTriggersRequest) -> dict:
     out: dict = {}
     import capo_glue.types.trigger_name_list
 
-    out["TriggerNames"] = capo_glue.types.trigger_name_list.serialize_aws_json_1_1(
+    out["TriggerNames"] = capo_glue.types.trigger_name_list._serialize_aws_json_1_1(
         value["trigger_names"]
     )
     return out

@@ -31,7 +31,7 @@ class ListApplicationComponentsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListApplicationComponentsRequest) -> dict:
+def _serialize_json(value: ListApplicationComponentsRequest) -> dict:
     out: dict = {}
     if "application_component_criteria" in value:
         out["applicationComponentCriteria"] = value["application_component_criteria"]
@@ -42,8 +42,10 @@ def serialize_json(value: ListApplicationComponentsRequest) -> dict:
     if "group_id_filter" in value:
         import capo_migrationhubstrategy.types.group_ids
 
-        out["groupIdFilter"] = capo_migrationhubstrategy.types.group_ids.serialize_json(
-            value["group_id_filter"]
+        out["groupIdFilter"] = (
+            capo_migrationhubstrategy.types.group_ids._serialize_json(
+                value["group_id_filter"]
+            )
         )
     if "next_token" in value:
         out["nextToken"] = value["next_token"]

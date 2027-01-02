@@ -32,7 +32,7 @@ class StartCommandExecutionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartCommandExecutionRequest) -> dict:
+def _serialize_json(value: StartCommandExecutionRequest) -> dict:
     out: dict = {}
     out["targetArn"] = value["target_arn"]
     out["commandArn"] = value["command_arn"]
@@ -40,7 +40,7 @@ def serialize_json(value: StartCommandExecutionRequest) -> dict:
         import capo_iot_jobs_data_plane.types.command_execution_parameter_map
 
         out["parameters"] = (
-            capo_iot_jobs_data_plane.types.command_execution_parameter_map.serialize_json(
+            capo_iot_jobs_data_plane.types.command_execution_parameter_map._serialize_json(
                 value["parameters"]
             )
         )

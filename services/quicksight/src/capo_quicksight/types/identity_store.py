@@ -6,9 +6,9 @@ IdentityStore: TypeAlias = Literal["QUICKSIGHT",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentityStore) -> str:
+def _serialize_json(value: IdentityStore) -> str:
     return value
 
 
-def deserialize_json(data: str) -> IdentityStore:
+def _deserialize_json(data: str) -> IdentityStore:
     return cast(IdentityStore, data)

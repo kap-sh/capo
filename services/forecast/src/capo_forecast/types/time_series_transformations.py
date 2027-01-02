@@ -11,18 +11,18 @@ TimeSeriesTransformations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TimeSeriesTransformations) -> list:
+def _serialize_aws_json_1_1(value: TimeSeriesTransformations) -> list:
     import capo_forecast.types.time_series_transformation
 
     out: list = []
     for item in value:
         out.append(
-            capo_forecast.types.time_series_transformation.serialize_aws_json_1_1(item)
+            capo_forecast.types.time_series_transformation._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> TimeSeriesTransformations:
+def _deserialize_aws_json_1_1(data: list) -> TimeSeriesTransformations:
     import capo_forecast.types.time_series_transformation
 
     out: TimeSeriesTransformations = []
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: list) -> TimeSeriesTransformations:
         if item is None:
             continue
         out.append(
-            capo_forecast.types.time_series_transformation.deserialize_aws_json_1_1(
+            capo_forecast.types.time_series_transformation._deserialize_aws_json_1_1(
                 item
             )
         )

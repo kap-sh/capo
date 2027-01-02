@@ -13,19 +13,19 @@ SupportedInstanceTypeSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SupportedInstanceTypeSet:
+def _deserialize_ec2_query(el: Element) -> SupportedInstanceTypeSet:
     import capo_ec2.types.instance_type_item
 
     out: SupportedInstanceTypeSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.instance_type_item.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.instance_type_item._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> SupportedInstanceTypeSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> SupportedInstanceTypeSet:
     import capo_ec2.types.instance_type_item
 
     out: SupportedInstanceTypeSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.instance_type_item.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.instance_type_item._deserialize_ec2_query(child))
     return out

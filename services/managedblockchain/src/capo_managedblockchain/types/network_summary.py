@@ -39,7 +39,7 @@ class NetworkSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkSummary:
+def _deserialize_json(data: dict) -> NetworkSummary:
     out: NetworkSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> NetworkSummary:
     if data.get("Framework") is not None:
         import capo_managedblockchain.types.framework
 
-        out["framework"] = capo_managedblockchain.types.framework.deserialize_json(
+        out["framework"] = capo_managedblockchain.types.framework._deserialize_json(
             data["Framework"]
         )
     if data.get("FrameworkVersion") is not None:
@@ -58,13 +58,13 @@ def deserialize_json(data: dict) -> NetworkSummary:
     if data.get("Status") is not None:
         import capo_managedblockchain.types.network_status
 
-        out["status"] = capo_managedblockchain.types.network_status.deserialize_json(
+        out["status"] = capo_managedblockchain.types.network_status._deserialize_json(
             data["Status"]
         )
     if data.get("CreationDate") is not None:
         import capo_managedblockchain.types.timestamp
 
-        out["creation_date"] = capo_managedblockchain.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_managedblockchain.types.timestamp._deserialize_json(
             data["CreationDate"]
         )
     if data.get("Arn") is not None:

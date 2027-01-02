@@ -20,32 +20,32 @@ class MSTeamsTransmissionTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MSTeamsTransmissionTarget) -> dict:
+def _serialize_json(value: MSTeamsTransmissionTarget) -> dict:
     out: dict = {}
     if "ops_oncall_target" in value:
         import capo_devops_agent.types.ms_teams_channel
 
         out["opsOncallTarget"] = (
-            capo_devops_agent.types.ms_teams_channel.serialize_json(
+            capo_devops_agent.types.ms_teams_channel._serialize_json(
                 value["ops_oncall_target"]
             )
         )
     if "ops_sre_target" in value:
         import capo_devops_agent.types.ms_teams_channel
 
-        out["opsSRETarget"] = capo_devops_agent.types.ms_teams_channel.serialize_json(
+        out["opsSRETarget"] = capo_devops_agent.types.ms_teams_channel._serialize_json(
             value["ops_sre_target"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> MSTeamsTransmissionTarget:
+def _deserialize_json(data: dict) -> MSTeamsTransmissionTarget:
     out: MSTeamsTransmissionTarget = {}  # type: ignore[typeddict-item]
     if data.get("opsOncallTarget") is not None:
         import capo_devops_agent.types.ms_teams_channel
 
         out["ops_oncall_target"] = (
-            capo_devops_agent.types.ms_teams_channel.deserialize_json(
+            capo_devops_agent.types.ms_teams_channel._deserialize_json(
                 data["opsOncallTarget"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> MSTeamsTransmissionTarget:
         import capo_devops_agent.types.ms_teams_channel
 
         out["ops_sre_target"] = (
-            capo_devops_agent.types.ms_teams_channel.deserialize_json(
+            capo_devops_agent.types.ms_teams_channel._deserialize_json(
                 data["opsSRETarget"]
             )
         )

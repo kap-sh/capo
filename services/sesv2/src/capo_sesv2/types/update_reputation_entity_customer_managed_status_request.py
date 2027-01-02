@@ -24,11 +24,11 @@ class UpdateReputationEntityCustomerManagedStatusRequest(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateReputationEntityCustomerManagedStatusRequest) -> dict:
+def _serialize_json(value: UpdateReputationEntityCustomerManagedStatusRequest) -> dict:
     out: dict = {}
     import capo_sesv2.types.sending_status
 
-    out["SendingStatus"] = capo_sesv2.types.sending_status.serialize_json(
+    out["SendingStatus"] = capo_sesv2.types.sending_status._serialize_json(
         value["sending_status"]
     )
     return out

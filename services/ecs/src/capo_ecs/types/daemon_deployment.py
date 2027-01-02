@@ -60,7 +60,7 @@ class DaemonDeployment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DaemonDeployment:
+def _deserialize_aws_json_1_1(data: dict) -> DaemonDeployment:
     out: DaemonDeployment = {}  # type: ignore[typeddict-item]
     if data.get("daemonDeploymentArn") is not None:
         out["daemon_deployment_arn"] = data["daemonDeploymentArn"]
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> DaemonDeployment:
         import capo_ecs.types.daemon_deployment_status
 
         out["status"] = (
-            capo_ecs.types.daemon_deployment_status.deserialize_aws_json_1_1(
+            capo_ecs.types.daemon_deployment_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> DaemonDeployment:
         import capo_ecs.types.daemon_deployment_revision_detail
 
         out["target_daemon_revision"] = (
-            capo_ecs.types.daemon_deployment_revision_detail.deserialize_aws_json_1_1(
+            capo_ecs.types.daemon_deployment_revision_detail._deserialize_aws_json_1_1(
                 data["targetDaemonRevision"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> DaemonDeployment:
         import capo_ecs.types.daemon_deployment_revision_detail_list
 
         out["source_daemon_revisions"] = (
-            capo_ecs.types.daemon_deployment_revision_detail_list.deserialize_aws_json_1_1(
+            capo_ecs.types.daemon_deployment_revision_detail_list._deserialize_aws_json_1_1(
                 data["sourceDaemonRevisions"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_1(data: dict) -> DaemonDeployment:
         import capo_ecs.types.daemon_circuit_breaker
 
         out["circuit_breaker"] = (
-            capo_ecs.types.daemon_circuit_breaker.deserialize_aws_json_1_1(
+            capo_ecs.types.daemon_circuit_breaker._deserialize_aws_json_1_1(
                 data["circuitBreaker"]
             )
         )
@@ -104,46 +104,46 @@ def deserialize_aws_json_1_1(data: dict) -> DaemonDeployment:
         import capo_ecs.types.daemon_deployment_alarms
 
         out["alarms"] = (
-            capo_ecs.types.daemon_deployment_alarms.deserialize_aws_json_1_1(
+            capo_ecs.types.daemon_deployment_alarms._deserialize_aws_json_1_1(
                 data["alarms"]
             )
         )
     if data.get("rollback") is not None:
         import capo_ecs.types.daemon_rollback
 
-        out["rollback"] = capo_ecs.types.daemon_rollback.deserialize_aws_json_1_1(
+        out["rollback"] = capo_ecs.types.daemon_rollback._deserialize_aws_json_1_1(
             data["rollback"]
         )
     if data.get("deploymentConfiguration") is not None:
         import capo_ecs.types.daemon_deployment_configuration
 
         out["deployment_configuration"] = (
-            capo_ecs.types.daemon_deployment_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.daemon_deployment_configuration._deserialize_aws_json_1_1(
                 data["deploymentConfiguration"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["created_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("startedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["started_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["started_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["startedAt"]
         )
     if data.get("stoppedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["stopped_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["stopped_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["stoppedAt"]
         )
     if data.get("finishedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["finished_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["finished_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["finishedAt"]
         )
     return out

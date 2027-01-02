@@ -35,7 +35,7 @@ class GetNextMessageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetNextMessageResponse:
+def _deserialize_json(data: dict) -> GetNextMessageResponse:
     out: GetNextMessageResponse = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> GetNextMessageResponse:
     if data.get("response") is not None:
         import capo_qconnect.types.message_output
 
-        out["response"] = capo_qconnect.types.message_output.deserialize_json(
+        out["response"] = capo_qconnect.types.message_output._deserialize_json(
             data["response"]
         )
     else:
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> GetNextMessageResponse:
         import capo_qconnect.types.conversation_state
 
         out["conversation_state"] = (
-            capo_qconnect.types.conversation_state.deserialize_json(
+            capo_qconnect.types.conversation_state._deserialize_json(
                 data["conversationState"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> GetNextMessageResponse:
         import capo_qconnect.types.runtime_session_data_list
 
         out["conversation_session_data"] = (
-            capo_qconnect.types.runtime_session_data_list.deserialize_json(
+            capo_qconnect.types.runtime_session_data_list._deserialize_json(
                 data["conversationSessionData"]
             )
         )
@@ -78,19 +78,19 @@ def deserialize_json(data: dict) -> GetNextMessageResponse:
     return out
 
 
-def redact_sensitive(value: GetNextMessageResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetNextMessageResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "response" in value:
         import capo_qconnect.types.message_output
 
-        out["response"] = capo_qconnect.types.message_output.redact_sensitive(
+        out["response"] = capo_qconnect.types.message_output._redact_sensitive(
             value["response"]
         )
     if "conversation_session_data" in value:
         import capo_qconnect.types.runtime_session_data_list
 
         out["conversation_session_data"] = (
-            capo_qconnect.types.runtime_session_data_list.redact_sensitive(
+            capo_qconnect.types.runtime_session_data_list._redact_sensitive(
                 value["conversation_session_data"]
             )
         )

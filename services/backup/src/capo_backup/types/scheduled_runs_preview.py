@@ -11,7 +11,7 @@ ScheduledRunsPreview: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ScheduledRunsPreview:
+def _deserialize_json(data: list) -> ScheduledRunsPreview:
     import capo_backup.types.scheduled_plan_execution_member
 
     out: ScheduledRunsPreview = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ScheduledRunsPreview:
         if item is None:
             continue
         out.append(
-            capo_backup.types.scheduled_plan_execution_member.deserialize_json(item)
+            capo_backup.types.scheduled_plan_execution_member._deserialize_json(item)
         )
     return out

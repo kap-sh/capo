@@ -9,12 +9,12 @@ LFTagErrors: TypeAlias = list["capo_lakeformation.types.lf_tag_error.LFTagError"
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LFTagErrors:
+def _deserialize_json(data: list) -> LFTagErrors:
     import capo_lakeformation.types.lf_tag_error
 
     out: LFTagErrors = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lakeformation.types.lf_tag_error.deserialize_json(item))
+        out.append(capo_lakeformation.types.lf_tag_error._deserialize_json(item))
     return out

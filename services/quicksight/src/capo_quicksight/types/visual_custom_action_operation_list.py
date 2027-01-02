@@ -11,18 +11,18 @@ VisualCustomActionOperationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VisualCustomActionOperationList) -> list:
+def _serialize_json(value: VisualCustomActionOperationList) -> list:
     import capo_quicksight.types.visual_custom_action_operation
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.visual_custom_action_operation.serialize_json(item)
+            capo_quicksight.types.visual_custom_action_operation._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> VisualCustomActionOperationList:
+def _deserialize_json(data: list) -> VisualCustomActionOperationList:
     import capo_quicksight.types.visual_custom_action_operation
 
     out: VisualCustomActionOperationList = []
@@ -30,15 +30,15 @@ def deserialize_json(data: list) -> VisualCustomActionOperationList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.visual_custom_action_operation.deserialize_json(item)
+            capo_quicksight.types.visual_custom_action_operation._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: VisualCustomActionOperationList) -> list[Any]:
+def _redact_sensitive(value: VisualCustomActionOperationList) -> list[Any]:
     import capo_quicksight.types.visual_custom_action_operation
 
     return [
-        capo_quicksight.types.visual_custom_action_operation.redact_sensitive(item)
+        capo_quicksight.types.visual_custom_action_operation._redact_sensitive(item)
         for item in value
     ]

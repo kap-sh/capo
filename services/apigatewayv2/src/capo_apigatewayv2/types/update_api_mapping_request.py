@@ -27,7 +27,7 @@ class UpdateApiMappingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateApiMappingRequest) -> dict:
+def _serialize_json(value: UpdateApiMappingRequest) -> dict:
     out: dict = {}
     if "api_id" in value:
         out["apiId"] = value["api_id"]

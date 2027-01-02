@@ -33,7 +33,7 @@ class CoverageResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CoverageResource:
+def _deserialize_json(data: dict) -> CoverageResource:
     out: CoverageResource = {}  # type: ignore[typeddict-item]
     if data.get("resourceId") is not None:
         out["resource_id"] = data["resourceId"]
@@ -45,14 +45,14 @@ def deserialize_json(data: dict) -> CoverageResource:
         import capo_guardduty.types.coverage_resource_details
 
         out["resource_details"] = (
-            capo_guardduty.types.coverage_resource_details.deserialize_json(
+            capo_guardduty.types.coverage_resource_details._deserialize_json(
                 data["resourceDetails"]
             )
         )
     if data.get("coverageStatus") is not None:
         import capo_guardduty.types.coverage_status
 
-        out["coverage_status"] = capo_guardduty.types.coverage_status.deserialize_json(
+        out["coverage_status"] = capo_guardduty.types.coverage_status._deserialize_json(
             data["coverageStatus"]
         )
     if data.get("issue") is not None:
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> CoverageResource:
     if data.get("updatedAt") is not None:
         import capo_guardduty.types.timestamp
 
-        out["updated_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     return out

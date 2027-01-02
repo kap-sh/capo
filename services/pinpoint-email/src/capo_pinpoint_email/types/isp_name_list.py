@@ -9,9 +9,9 @@ IspNameList: TypeAlias = list["capo_pinpoint_email.types.isp_name.IspName"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IspNameList) -> list:
+def _serialize_json(value: IspNameList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> IspNameList:
+def _deserialize_json(data: list) -> IspNameList:
     return [item for item in data if item is not None]

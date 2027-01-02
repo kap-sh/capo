@@ -11,12 +11,12 @@ __listOfMatchingResource: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfMatchingResource:
+def _deserialize_json(data: list) -> __listOfMatchingResource:
     import capo_macie2.types.matching_resource
 
     out: __listOfMatchingResource = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_macie2.types.matching_resource.deserialize_json(item))
+        out.append(capo_macie2.types.matching_resource._deserialize_json(item))
     return out

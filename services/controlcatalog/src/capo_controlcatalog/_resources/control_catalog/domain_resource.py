@@ -73,7 +73,7 @@ class DomainResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDomains")
         )
         input_: capo_controlcatalog.types.list_domains_request.ListDomainsRequest = {}
@@ -135,7 +135,7 @@ class AsyncDomainResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDomains")
         )
         input_: capo_controlcatalog.types.list_domains_request.ListDomainsRequest = {}

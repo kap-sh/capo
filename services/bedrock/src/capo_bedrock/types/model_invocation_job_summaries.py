@@ -11,7 +11,7 @@ ModelInvocationJobSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ModelInvocationJobSummaries:
+def _deserialize_json(data: list) -> ModelInvocationJobSummaries:
     import capo_bedrock.types.model_invocation_job_summary
 
     out: ModelInvocationJobSummaries = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> ModelInvocationJobSummaries:
         if item is None:
             continue
         out.append(
-            capo_bedrock.types.model_invocation_job_summary.deserialize_json(item)
+            capo_bedrock.types.model_invocation_job_summary._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: ModelInvocationJobSummaries) -> list[Any]:
+def _redact_sensitive(value: ModelInvocationJobSummaries) -> list[Any]:
     import capo_bedrock.types.model_invocation_job_summary
 
     return [
-        capo_bedrock.types.model_invocation_job_summary.redact_sensitive(item)
+        capo_bedrock.types.model_invocation_job_summary._redact_sensitive(item)
         for item in value
     ]

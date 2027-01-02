@@ -19,13 +19,13 @@ class ListAvailableResourceDimensionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAvailableResourceDimensionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListAvailableResourceDimensionsResponse:
     out: ListAvailableResourceDimensionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("MetricDimensions") is not None:
         import capo_pi.types.metric_dimensions_list
 
         out["metric_dimensions"] = (
-            capo_pi.types.metric_dimensions_list.deserialize_aws_json_1_1(
+            capo_pi.types.metric_dimensions_list._deserialize_aws_json_1_1(
                 data["MetricDimensions"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListAvailableResourceDimensionsRespo
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAvailableResourceDimensionsResponse:
+def _deserialize_cbor(data: dict) -> ListAvailableResourceDimensionsResponse:
     out: ListAvailableResourceDimensionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("MetricDimensions") is not None:
         import capo_pi.types.metric_dimensions_list
 
         out["metric_dimensions"] = (
-            capo_pi.types.metric_dimensions_list.deserialize_cbor(
+            capo_pi.types.metric_dimensions_list._deserialize_cbor(
                 data["MetricDimensions"]
             )
         )

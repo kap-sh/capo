@@ -16,14 +16,14 @@ class GetCallAnalyticsJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCallAnalyticsJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetCallAnalyticsJobRequest) -> dict:
     out: dict = {}
     out["CallAnalyticsJobName"] = value["call_analytics_job_name"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetCallAnalyticsJobRequest) -> dict:
+def _serialize_cbor(value: GetCallAnalyticsJobRequest) -> dict:
     out: dict = {}
     out["CallAnalyticsJobName"] = value["call_analytics_job_name"]
     return out

@@ -51,7 +51,7 @@ class GetReferenceMetadataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetReferenceMetadataResponse:
+def _deserialize_json(data: dict) -> GetReferenceMetadataResponse:
     out: GetReferenceMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> GetReferenceMetadataResponse:
     if data.get("files") is not None:
         import capo_omics.types.reference_files
 
-        out["files"] = capo_omics.types.reference_files.deserialize_json(data["files"])
+        out["files"] = capo_omics.types.reference_files._deserialize_json(data["files"])
     if data.get("creationType") is not None:
         out["creation_type"] = data["creationType"]
     if data.get("creationJobId") is not None:

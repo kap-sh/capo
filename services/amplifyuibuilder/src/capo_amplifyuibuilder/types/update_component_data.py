@@ -59,7 +59,7 @@ class UpdateComponentData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateComponentData) -> dict:
+def _serialize_json(value: UpdateComponentData) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]
@@ -73,7 +73,7 @@ def serialize_json(value: UpdateComponentData) -> dict:
         import capo_amplifyuibuilder.types.component_properties
 
         out["properties"] = (
-            capo_amplifyuibuilder.types.component_properties.serialize_json(
+            capo_amplifyuibuilder.types.component_properties._serialize_json(
                 value["properties"]
             )
         )
@@ -81,21 +81,23 @@ def serialize_json(value: UpdateComponentData) -> dict:
         import capo_amplifyuibuilder.types.component_child_list
 
         out["children"] = (
-            capo_amplifyuibuilder.types.component_child_list.serialize_json(
+            capo_amplifyuibuilder.types.component_child_list._serialize_json(
                 value["children"]
             )
         )
     if "variants" in value:
         import capo_amplifyuibuilder.types.component_variants
 
-        out["variants"] = capo_amplifyuibuilder.types.component_variants.serialize_json(
-            value["variants"]
+        out["variants"] = (
+            capo_amplifyuibuilder.types.component_variants._serialize_json(
+                value["variants"]
+            )
         )
     if "overrides" in value:
         import capo_amplifyuibuilder.types.component_overrides
 
         out["overrides"] = (
-            capo_amplifyuibuilder.types.component_overrides.serialize_json(
+            capo_amplifyuibuilder.types.component_overrides._serialize_json(
                 value["overrides"]
             )
         )
@@ -103,7 +105,7 @@ def serialize_json(value: UpdateComponentData) -> dict:
         import capo_amplifyuibuilder.types.component_binding_properties
 
         out["bindingProperties"] = (
-            capo_amplifyuibuilder.types.component_binding_properties.serialize_json(
+            capo_amplifyuibuilder.types.component_binding_properties._serialize_json(
                 value["binding_properties"]
             )
         )
@@ -111,14 +113,14 @@ def serialize_json(value: UpdateComponentData) -> dict:
         import capo_amplifyuibuilder.types.component_collection_properties
 
         out["collectionProperties"] = (
-            capo_amplifyuibuilder.types.component_collection_properties.serialize_json(
+            capo_amplifyuibuilder.types.component_collection_properties._serialize_json(
                 value["collection_properties"]
             )
         )
     if "events" in value:
         import capo_amplifyuibuilder.types.component_events
 
-        out["events"] = capo_amplifyuibuilder.types.component_events.serialize_json(
+        out["events"] = capo_amplifyuibuilder.types.component_events._serialize_json(
             value["events"]
         )
     if "schema_version" in value:

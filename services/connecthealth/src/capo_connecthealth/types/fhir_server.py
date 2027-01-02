@@ -19,7 +19,7 @@ class FHIRServer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FHIRServer) -> dict:
+def _serialize_json(value: FHIRServer) -> dict:
     out: dict = {}
     out["fhirEndpoint"] = value["fhir_endpoint"]
     if "oauth_token" in value:
@@ -27,7 +27,7 @@ def serialize_json(value: FHIRServer) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FHIRServer:
+def _deserialize_json(data: dict) -> FHIRServer:
     out: FHIRServer = {}  # type: ignore[typeddict-item]
     if data.get("fhirEndpoint") is not None:
         out["fhir_endpoint"] = data["fhirEndpoint"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> FHIRServer:
     return out
 
 
-def redact_sensitive(value: FHIRServer) -> dict[str, Any]:
+def _redact_sensitive(value: FHIRServer) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "oauth_token" in value:
         out["oauth_token"] = "*** Sensitive Data Redacted ***"

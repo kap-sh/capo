@@ -40,7 +40,7 @@ class ResolverQueryLogConfigAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResolverQueryLogConfigAssociation:
+def _deserialize_aws_json_1_1(data: dict) -> ResolverQueryLogConfigAssociation:
     out: ResolverQueryLogConfigAssociation = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResolverQueryLogConfigAssociation:
         import capo_route53resolver.types.resolver_query_log_config_association_status
 
         out["status"] = (
-            capo_route53resolver.types.resolver_query_log_config_association_status.deserialize_aws_json_1_1(
+            capo_route53resolver.types.resolver_query_log_config_association_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResolverQueryLogConfigAssociation:
         import capo_route53resolver.types.resolver_query_log_config_association_error
 
         out["error"] = (
-            capo_route53resolver.types.resolver_query_log_config_association_error.deserialize_aws_json_1_1(
+            capo_route53resolver.types.resolver_query_log_config_association_error._deserialize_aws_json_1_1(
                 data["Error"]
             )
         )

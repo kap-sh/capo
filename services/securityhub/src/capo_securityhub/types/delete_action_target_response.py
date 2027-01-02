@@ -16,7 +16,7 @@ class DeleteActionTargetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteActionTargetResponse:
+def _deserialize_json(data: dict) -> DeleteActionTargetResponse:
     out: DeleteActionTargetResponse = {}  # type: ignore[typeddict-item]
     if data.get("ActionTargetArn") is not None:
         out["action_target_arn"] = data["ActionTargetArn"]

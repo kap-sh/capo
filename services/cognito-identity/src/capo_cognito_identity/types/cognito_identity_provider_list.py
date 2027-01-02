@@ -11,20 +11,20 @@ CognitoIdentityProviderList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CognitoIdentityProviderList) -> list:
+def _serialize_aws_json_1_1(value: CognitoIdentityProviderList) -> list:
     import capo_cognito_identity.types.cognito_identity_provider
 
     out: list = []
     for item in value:
         out.append(
-            capo_cognito_identity.types.cognito_identity_provider.serialize_aws_json_1_1(
+            capo_cognito_identity.types.cognito_identity_provider._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> CognitoIdentityProviderList:
+def _deserialize_aws_json_1_1(data: list) -> CognitoIdentityProviderList:
     import capo_cognito_identity.types.cognito_identity_provider
 
     out: CognitoIdentityProviderList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> CognitoIdentityProviderList:
         if item is None:
             continue
         out.append(
-            capo_cognito_identity.types.cognito_identity_provider.deserialize_aws_json_1_1(
+            capo_cognito_identity.types.cognito_identity_provider._deserialize_aws_json_1_1(
                 item
             )
         )

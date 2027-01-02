@@ -26,7 +26,7 @@ class AwsDynamoDbTableLocalSecondaryIndex(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsDynamoDbTableLocalSecondaryIndex) -> dict:
+def _serialize_json(value: AwsDynamoDbTableLocalSecondaryIndex) -> dict:
     out: dict = {}
     if "index_arn" in value:
         out["IndexArn"] = value["index_arn"]
@@ -36,7 +36,7 @@ def serialize_json(value: AwsDynamoDbTableLocalSecondaryIndex) -> dict:
         import capo_securityhub.types.aws_dynamo_db_table_key_schema_list
 
         out["KeySchema"] = (
-            capo_securityhub.types.aws_dynamo_db_table_key_schema_list.serialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_key_schema_list._serialize_json(
                 value["key_schema"]
             )
         )
@@ -44,14 +44,14 @@ def serialize_json(value: AwsDynamoDbTableLocalSecondaryIndex) -> dict:
         import capo_securityhub.types.aws_dynamo_db_table_projection
 
         out["Projection"] = (
-            capo_securityhub.types.aws_dynamo_db_table_projection.serialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_projection._serialize_json(
                 value["projection"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsDynamoDbTableLocalSecondaryIndex:
+def _deserialize_json(data: dict) -> AwsDynamoDbTableLocalSecondaryIndex:
     out: AwsDynamoDbTableLocalSecondaryIndex = {}  # type: ignore[typeddict-item]
     if data.get("IndexArn") is not None:
         out["index_arn"] = data["IndexArn"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> AwsDynamoDbTableLocalSecondaryIndex:
         import capo_securityhub.types.aws_dynamo_db_table_key_schema_list
 
         out["key_schema"] = (
-            capo_securityhub.types.aws_dynamo_db_table_key_schema_list.deserialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_key_schema_list._deserialize_json(
                 data["KeySchema"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> AwsDynamoDbTableLocalSecondaryIndex:
         import capo_securityhub.types.aws_dynamo_db_table_projection
 
         out["projection"] = (
-            capo_securityhub.types.aws_dynamo_db_table_projection.deserialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_projection._deserialize_json(
                 data["Projection"]
             )
         )

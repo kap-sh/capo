@@ -16,26 +16,26 @@ class GatewayFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GatewayFilter) -> dict:
+def _serialize_json(value: GatewayFilter) -> dict:
     out: dict = {}
     if "target_paths" in value:
         import capo_bedrock_agentcore.types.target_path_list
 
         out["targetPaths"] = (
-            capo_bedrock_agentcore.types.target_path_list.serialize_json(
+            capo_bedrock_agentcore.types.target_path_list._serialize_json(
                 value["target_paths"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GatewayFilter:
+def _deserialize_json(data: dict) -> GatewayFilter:
     out: GatewayFilter = {}  # type: ignore[typeddict-item]
     if data.get("targetPaths") is not None:
         import capo_bedrock_agentcore.types.target_path_list
 
         out["target_paths"] = (
-            capo_bedrock_agentcore.types.target_path_list.deserialize_json(
+            capo_bedrock_agentcore.types.target_path_list._deserialize_json(
                 data["targetPaths"]
             )
         )

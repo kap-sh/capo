@@ -32,7 +32,7 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidInput":
-            raise capo_servicediscovery.errors.invalid_input.InvalidInput.from_cbor(
+            raise capo_servicediscovery.errors.invalid_input.InvalidInput._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -43,7 +43,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_servicediscovery.types.list_namespaces_response.ListNamespacesResponse:
     out: capo_servicediscovery.types.list_namespaces_response.ListNamespacesResponse = (
-        capo_servicediscovery.types.list_namespaces_response.deserialize_cbor(
+        capo_servicediscovery.types.list_namespaces_response._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -54,7 +54,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_servicediscovery.types.list_namespaces_response.ListNamespacesResponse:
     out: capo_servicediscovery.types.list_namespaces_response.ListNamespacesResponse = (
-        capo_servicediscovery.types.list_namespaces_response.deserialize_cbor(
+        capo_servicediscovery.types.list_namespaces_response._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -110,7 +110,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_servicediscovery.types.list_namespaces_request.serialize_cbor(input_)
+        capo_servicediscovery.types.list_namespaces_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

@@ -11,9 +11,9 @@ TemporalFilterPostFilterSharpening: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemporalFilterPostFilterSharpening) -> str:
+def _serialize_json(value: TemporalFilterPostFilterSharpening) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TemporalFilterPostFilterSharpening:
+def _deserialize_json(data: str) -> TemporalFilterPostFilterSharpening:
     return cast(TemporalFilterPostFilterSharpening, data)

@@ -37,7 +37,7 @@ class CustomPluginRevisionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CustomPluginRevisionSummary:
+def _deserialize_json(data: dict) -> CustomPluginRevisionSummary:
     out: CustomPluginRevisionSummary = {}  # type: ignore[typeddict-item]
     if data.get("contentType") is not None:
         out["content_type"] = data["contentType"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> CustomPluginRevisionSummary:
         import capo_kafkaconnect.types.__timestamp_iso8601
 
         out["creation_time"] = (
-            capo_kafkaconnect.types.__timestamp_iso8601.deserialize_json(
+            capo_kafkaconnect.types.__timestamp_iso8601._deserialize_json(
                 data["creationTime"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> CustomPluginRevisionSummary:
         import capo_kafkaconnect.types.custom_plugin_file_description
 
         out["file_description"] = (
-            capo_kafkaconnect.types.custom_plugin_file_description.deserialize_json(
+            capo_kafkaconnect.types.custom_plugin_file_description._deserialize_json(
                 data["fileDescription"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> CustomPluginRevisionSummary:
         import capo_kafkaconnect.types.custom_plugin_location_description
 
         out["location"] = (
-            capo_kafkaconnect.types.custom_plugin_location_description.deserialize_json(
+            capo_kafkaconnect.types.custom_plugin_location_description._deserialize_json(
                 data["location"]
             )
         )

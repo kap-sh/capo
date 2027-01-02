@@ -17,6 +17,6 @@ class GetResourcePositionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResourcePositionRequest) -> dict:
+def _serialize_json(value: GetResourcePositionRequest) -> dict:
     out: dict = {}
     return out

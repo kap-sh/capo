@@ -42,7 +42,7 @@ class SuiteDefinitionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuiteDefinitionConfiguration) -> dict:
+def _serialize_json(value: SuiteDefinitionConfiguration) -> dict:
     out: dict = {}
     if "suite_definition_name" in value:
         out["suiteDefinitionName"] = value["suite_definition_name"]
@@ -50,7 +50,7 @@ def serialize_json(value: SuiteDefinitionConfiguration) -> dict:
         import capo_iotdeviceadvisor.types.device_under_test_list
 
         out["devices"] = (
-            capo_iotdeviceadvisor.types.device_under_test_list.serialize_json(
+            capo_iotdeviceadvisor.types.device_under_test_list._serialize_json(
                 value["devices"]
             )
         )
@@ -65,13 +65,13 @@ def serialize_json(value: SuiteDefinitionConfiguration) -> dict:
     if "protocol" in value:
         import capo_iotdeviceadvisor.types.protocol
 
-        out["protocol"] = capo_iotdeviceadvisor.types.protocol.serialize_json(
+        out["protocol"] = capo_iotdeviceadvisor.types.protocol._serialize_json(
             value["protocol"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SuiteDefinitionConfiguration:
+def _deserialize_json(data: dict) -> SuiteDefinitionConfiguration:
     out: SuiteDefinitionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("suiteDefinitionName") is not None:
         out["suite_definition_name"] = data["suiteDefinitionName"]
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> SuiteDefinitionConfiguration:
         import capo_iotdeviceadvisor.types.device_under_test_list
 
         out["devices"] = (
-            capo_iotdeviceadvisor.types.device_under_test_list.deserialize_json(
+            capo_iotdeviceadvisor.types.device_under_test_list._deserialize_json(
                 data["devices"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> SuiteDefinitionConfiguration:
     if data.get("protocol") is not None:
         import capo_iotdeviceadvisor.types.protocol
 
-        out["protocol"] = capo_iotdeviceadvisor.types.protocol.deserialize_json(
+        out["protocol"] = capo_iotdeviceadvisor.types.protocol._deserialize_json(
             data["protocol"]
         )
     return out

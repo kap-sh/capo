@@ -7,9 +7,9 @@ AccessControlApplicationAuthenticationType: TypeAlias = Literal["OIDC",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessControlApplicationAuthenticationType) -> str:
+def _serialize_json(value: AccessControlApplicationAuthenticationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AccessControlApplicationAuthenticationType:
+def _deserialize_json(data: str) -> AccessControlApplicationAuthenticationType:
     return cast(AccessControlApplicationAuthenticationType, data)

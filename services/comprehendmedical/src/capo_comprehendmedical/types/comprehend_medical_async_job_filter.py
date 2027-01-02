@@ -22,7 +22,7 @@ class ComprehendMedicalAsyncJobFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ComprehendMedicalAsyncJobFilter) -> dict:
+def _serialize_aws_json_1_1(value: ComprehendMedicalAsyncJobFilter) -> dict:
     out: dict = {}
     if "job_name" in value:
         out["JobName"] = value["job_name"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: ComprehendMedicalAsyncJobFilter) -> dict:
         import capo_comprehendmedical.types.job_status
 
         out["JobStatus"] = (
-            capo_comprehendmedical.types.job_status.serialize_aws_json_1_1(
+            capo_comprehendmedical.types.job_status._serialize_aws_json_1_1(
                 value["job_status"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: ComprehendMedicalAsyncJobFilter) -> dict:
         import capo_comprehendmedical.types.timestamp
 
         out["SubmitTimeBefore"] = (
-            capo_comprehendmedical.types.timestamp.serialize_aws_json_1_1(
+            capo_comprehendmedical.types.timestamp._serialize_aws_json_1_1(
                 value["submit_time_before"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: ComprehendMedicalAsyncJobFilter) -> dict:
         import capo_comprehendmedical.types.timestamp
 
         out["SubmitTimeAfter"] = (
-            capo_comprehendmedical.types.timestamp.serialize_aws_json_1_1(
+            capo_comprehendmedical.types.timestamp._serialize_aws_json_1_1(
                 value["submit_time_after"]
             )
         )
@@ -54,26 +54,28 @@ def serialize_aws_json_1_1(value: ComprehendMedicalAsyncJobFilter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ComprehendMedicalAsyncJobFilter) -> dict:
+def _serialize_cbor(value: ComprehendMedicalAsyncJobFilter) -> dict:
     out: dict = {}
     if "job_name" in value:
         out["JobName"] = value["job_name"]
     if "job_status" in value:
         import capo_comprehendmedical.types.job_status
 
-        out["JobStatus"] = capo_comprehendmedical.types.job_status.serialize_cbor(
+        out["JobStatus"] = capo_comprehendmedical.types.job_status._serialize_cbor(
             value["job_status"]
         )
     if "submit_time_before" in value:
         import capo_comprehendmedical.types.timestamp
 
-        out["SubmitTimeBefore"] = capo_comprehendmedical.types.timestamp.serialize_cbor(
-            value["submit_time_before"]
+        out["SubmitTimeBefore"] = (
+            capo_comprehendmedical.types.timestamp._serialize_cbor(
+                value["submit_time_before"]
+            )
         )
     if "submit_time_after" in value:
         import capo_comprehendmedical.types.timestamp
 
-        out["SubmitTimeAfter"] = capo_comprehendmedical.types.timestamp.serialize_cbor(
+        out["SubmitTimeAfter"] = capo_comprehendmedical.types.timestamp._serialize_cbor(
             value["submit_time_after"]
         )
     return out

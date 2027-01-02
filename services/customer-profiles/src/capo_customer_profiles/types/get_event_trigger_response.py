@@ -47,7 +47,7 @@ class GetEventTriggerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetEventTriggerResponse:
+def _deserialize_json(data: dict) -> GetEventTriggerResponse:
     out: GetEventTriggerResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventTriggerName") is not None:
         out["event_trigger_name"] = data["EventTriggerName"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> GetEventTriggerResponse:
         import capo_customer_profiles.types.event_trigger_conditions
 
         out["event_trigger_conditions"] = (
-            capo_customer_profiles.types.event_trigger_conditions.deserialize_json(
+            capo_customer_profiles.types.event_trigger_conditions._deserialize_json(
                 data["EventTriggerConditions"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> GetEventTriggerResponse:
         import capo_customer_profiles.types.intent_filter_definition
 
         out["intent_filter_definition"] = (
-            capo_customer_profiles.types.intent_filter_definition.deserialize_json(
+            capo_customer_profiles.types.intent_filter_definition._deserialize_json(
                 data["IntentFilterDefinition"]
             )
         )
@@ -77,34 +77,34 @@ def deserialize_json(data: dict) -> GetEventTriggerResponse:
         import capo_customer_profiles.types.event_trigger_limits
 
         out["event_trigger_limits"] = (
-            capo_customer_profiles.types.event_trigger_limits.deserialize_json(
+            capo_customer_profiles.types.event_trigger_limits._deserialize_json(
                 data["EventTriggerLimits"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["created_at"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["created_at"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("LastUpdatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
         out["last_updated_at"] = (
-            capo_customer_profiles.types.timestamp.deserialize_json(
+            capo_customer_profiles.types.timestamp._deserialize_json(
                 data["LastUpdatedAt"]
             )
         )
     if data.get("Tags") is not None:
         import capo_customer_profiles.types.tag_map
 
-        out["tags"] = capo_customer_profiles.types.tag_map.deserialize_json(
+        out["tags"] = capo_customer_profiles.types.tag_map._deserialize_json(
             data["Tags"]
         )
     return out
 
 
-def redact_sensitive(value: GetEventTriggerResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetEventTriggerResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

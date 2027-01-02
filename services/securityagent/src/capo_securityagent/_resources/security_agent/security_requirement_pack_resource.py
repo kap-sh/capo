@@ -93,7 +93,7 @@ class SecurityRequirementPackResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateSecurityRequirementPack")
         )
         input_: capo_securityagent.types.create_security_requirement_pack_input.CreateSecurityRequirementPackInput = {
@@ -150,7 +150,7 @@ class SecurityRequirementPackResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSecurityRequirementPack")
         )
         input_: capo_securityagent.types.get_security_requirement_pack_input.GetSecurityRequirementPackInput = {
@@ -210,7 +210,7 @@ class SecurityRequirementPackResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateSecurityRequirementPack")
         )
         input_: capo_securityagent.types.update_security_requirement_pack_input.UpdateSecurityRequirementPackInput = {
@@ -266,7 +266,7 @@ class SecurityRequirementPackResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSecurityRequirementPack")
         )
         input_: capo_securityagent.types.delete_security_requirement_pack_input.DeleteSecurityRequirementPackInput = {
@@ -320,7 +320,7 @@ class SecurityRequirementPackResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSecurityRequirementPacks")
         )
         input_: capo_securityagent.types.list_security_requirement_packs_input.ListSecurityRequirementPacksInput = {}
@@ -390,7 +390,7 @@ class AsyncSecurityRequirementPackResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateSecurityRequirementPack")
         )
         input_: capo_securityagent.types.create_security_requirement_pack_input.CreateSecurityRequirementPackInput = {
@@ -448,7 +448,7 @@ class AsyncSecurityRequirementPackResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSecurityRequirementPack")
         )
         input_: capo_securityagent.types.get_security_requirement_pack_input.GetSecurityRequirementPackInput = {
@@ -509,7 +509,7 @@ class AsyncSecurityRequirementPackResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateSecurityRequirementPack")
         )
         input_: capo_securityagent.types.update_security_requirement_pack_input.UpdateSecurityRequirementPackInput = {
@@ -566,7 +566,7 @@ class AsyncSecurityRequirementPackResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSecurityRequirementPack")
         )
         input_: capo_securityagent.types.delete_security_requirement_pack_input.DeleteSecurityRequirementPackInput = {
@@ -621,7 +621,7 @@ class AsyncSecurityRequirementPackResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSecurityRequirementPacks")
         )
         input_: capo_securityagent.types.list_security_requirement_packs_input.ListSecurityRequirementPacksInput = {}

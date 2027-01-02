@@ -19,12 +19,12 @@ class UpdateRecommendationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRecommendationRequest) -> dict:
+def _serialize_json(value: UpdateRecommendationRequest) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_sesv2.types.recommendation_decision
 
-        out["Status"] = capo_sesv2.types.recommendation_decision.serialize_json(
+        out["Status"] = capo_sesv2.types.recommendation_decision._serialize_json(
             value["status"]
         )
     return out

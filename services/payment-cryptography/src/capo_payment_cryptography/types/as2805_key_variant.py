@@ -11,5 +11,5 @@ As2805KeyVariant: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: As2805KeyVariant) -> str:
+def _serialize_aws_json_1_0(value: As2805KeyVariant) -> str:
     return value

@@ -12,9 +12,9 @@ CmfcAudioTrackType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmfcAudioTrackType) -> str:
+def _serialize_json(value: CmfcAudioTrackType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CmfcAudioTrackType:
+def _deserialize_json(data: str) -> CmfcAudioTrackType:
     return cast(CmfcAudioTrackType, data)

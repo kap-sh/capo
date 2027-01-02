@@ -18,26 +18,26 @@ class SpotMaintenanceStrategies(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: SpotMaintenanceStrategies, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "capacity_rebalance" in value:
         import capo_ec2.types.spot_capacity_rebalance
 
-        capo_ec2.types.spot_capacity_rebalance.serialize_ec2_query(
+        capo_ec2.types.spot_capacity_rebalance._serialize_ec2_query(
             value["capacity_rebalance"], pairs, f"{key_prefix}CapacityRebalance"
         )
 
 
-def deserialize_ec2_query(el: Element) -> SpotMaintenanceStrategies:
+def _deserialize_ec2_query(el: Element) -> SpotMaintenanceStrategies:
     out: SpotMaintenanceStrategies = {}  # type: ignore[typeddict-item]
     child_capacity_rebalance = el.find("capacityRebalance")
     if child_capacity_rebalance is not None:
         import capo_ec2.types.spot_capacity_rebalance
 
         out["capacity_rebalance"] = (
-            capo_ec2.types.spot_capacity_rebalance.deserialize_ec2_query(
+            capo_ec2.types.spot_capacity_rebalance._deserialize_ec2_query(
                 child_capacity_rebalance
             )
         )

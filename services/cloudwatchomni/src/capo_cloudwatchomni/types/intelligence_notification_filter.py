@@ -21,13 +21,13 @@ class IntelligenceNotificationFilter(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IntelligenceNotificationFilter) -> dict:
+def _serialize_cbor(value: IntelligenceNotificationFilter) -> dict:
     out: dict = {}
     if "services" in value:
         import capo_cloudwatchomni.types.intelligence_notification_service_name_list
 
         out["services"] = (
-            capo_cloudwatchomni.types.intelligence_notification_service_name_list.serialize_cbor(
+            capo_cloudwatchomni.types.intelligence_notification_service_name_list._serialize_cbor(
                 value["services"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_cbor(value: IntelligenceNotificationFilter) -> dict:
         import capo_cloudwatchomni.types.observation_severity
 
         out["minimumSeverity"] = (
-            capo_cloudwatchomni.types.observation_severity.serialize_cbor(
+            capo_cloudwatchomni.types.observation_severity._serialize_cbor(
                 value["minimum_severity"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> IntelligenceNotificationFilter:
+def _deserialize_cbor(data: dict) -> IntelligenceNotificationFilter:
     out: IntelligenceNotificationFilter = {}  # type: ignore[typeddict-item]
     if data.get("services") is not None:
         import capo_cloudwatchomni.types.intelligence_notification_service_name_list
 
         out["services"] = (
-            capo_cloudwatchomni.types.intelligence_notification_service_name_list.deserialize_cbor(
+            capo_cloudwatchomni.types.intelligence_notification_service_name_list._deserialize_cbor(
                 data["services"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_cbor(data: dict) -> IntelligenceNotificationFilter:
         import capo_cloudwatchomni.types.observation_severity
 
         out["minimum_severity"] = (
-            capo_cloudwatchomni.types.observation_severity.deserialize_cbor(
+            capo_cloudwatchomni.types.observation_severity._deserialize_cbor(
                 data["minimumSeverity"]
             )
         )

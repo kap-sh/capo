@@ -41,27 +41,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AuthorizationErrorException":
-            raise capo_application_discovery_service.errors.authorization_error_exception.AuthorizationErrorException.from_aws_json_1_1(
+            raise capo_application_discovery_service.errors.authorization_error_exception.AuthorizationErrorException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "HomeRegionNotSetException":
-            raise capo_application_discovery_service.errors.home_region_not_set_exception.HomeRegionNotSetException.from_aws_json_1_1(
+            raise capo_application_discovery_service.errors.home_region_not_set_exception.HomeRegionNotSetException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_application_discovery_service.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_application_discovery_service.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_application_discovery_service.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_aws_json_1_1(
+            raise capo_application_discovery_service.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_application_discovery_service.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_application_discovery_service.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServerInternalErrorException":
-            raise capo_application_discovery_service.errors.server_internal_error_exception.ServerInternalErrorException.from_aws_json_1_1(
+            raise capo_application_discovery_service.errors.server_internal_error_exception.ServerInternalErrorException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -73,7 +73,7 @@ def handle_response(
 ) -> (
     capo_application_discovery_service.types.describe_tags_response.DescribeTagsResponse
 ):
-    out: capo_application_discovery_service.types.describe_tags_response.DescribeTagsResponse = capo_application_discovery_service.types.describe_tags_response.deserialize_aws_json_1_1(
+    out: capo_application_discovery_service.types.describe_tags_response.DescribeTagsResponse = capo_application_discovery_service.types.describe_tags_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -84,7 +84,7 @@ async def async_handle_response(
 ) -> (
     capo_application_discovery_service.types.describe_tags_response.DescribeTagsResponse
 ):
-    out: capo_application_discovery_service.types.describe_tags_response.DescribeTagsResponse = capo_application_discovery_service.types.describe_tags_response.deserialize_aws_json_1_1(
+    out: capo_application_discovery_service.types.describe_tags_response.DescribeTagsResponse = capo_application_discovery_service.types.describe_tags_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -137,7 +137,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSPoseidonService_V2015_11_01.DescribeTags"
     body: bytes | None = json.dumps(
-        capo_application_discovery_service.types.describe_tags_request.serialize_aws_json_1_1(
+        capo_application_discovery_service.types.describe_tags_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

@@ -34,7 +34,7 @@ CreateExportTaskRequest = TypedDict(
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateExportTaskRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateExportTaskRequest) -> dict:
     out: dict = {}
     if "task_name" in value:
         out["taskName"] = value["task_name"]

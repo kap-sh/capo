@@ -16,7 +16,7 @@ class ImportImageLicenseConfigurationResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ImportImageLicenseConfigurationResponse:
+def _deserialize_ec2_query(el: Element) -> ImportImageLicenseConfigurationResponse:
     out: ImportImageLicenseConfigurationResponse = {}  # type: ignore[typeddict-item]
     child_license_configuration_arn = el.find("licenseConfigurationArn")
     if child_license_configuration_arn is not None:

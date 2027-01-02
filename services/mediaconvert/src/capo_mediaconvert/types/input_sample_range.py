@@ -11,9 +11,9 @@ InputSampleRange: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputSampleRange) -> str:
+def _serialize_json(value: InputSampleRange) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InputSampleRange:
+def _deserialize_json(data: str) -> InputSampleRange:
     return cast(InputSampleRange, data)

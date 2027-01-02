@@ -14,7 +14,7 @@ class DeleteCostCategoryDefinitionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteCostCategoryDefinitionRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteCostCategoryDefinitionRequest) -> dict:
     out: dict = {}
     out["CostCategoryArn"] = value["cost_category_arn"]
     return out

@@ -11,21 +11,21 @@ __listOfCriteriaForJob: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfCriteriaForJob) -> list:
+def _serialize_json(value: __listOfCriteriaForJob) -> list:
     import capo_macie2.types.criteria_for_job
 
     out: list = []
     for item in value:
-        out.append(capo_macie2.types.criteria_for_job.serialize_json(item))
+        out.append(capo_macie2.types.criteria_for_job._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfCriteriaForJob:
+def _deserialize_json(data: list) -> __listOfCriteriaForJob:
     import capo_macie2.types.criteria_for_job
 
     out: __listOfCriteriaForJob = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_macie2.types.criteria_for_job.deserialize_json(item))
+        out.append(capo_macie2.types.criteria_for_job._deserialize_json(item))
     return out

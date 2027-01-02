@@ -11,10 +11,10 @@ MessageList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageList) -> list:
+def _serialize_json(value: MessageList) -> list:
     import capo_qapps.types.conversation_message
 
     out: list = []
     for item in value:
-        out.append(capo_qapps.types.conversation_message.serialize_json(item))
+        out.append(capo_qapps.types.conversation_message._serialize_json(item))
     return out

@@ -19,13 +19,13 @@ class DescribeAddressesAttributeResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeAddressesAttributeResult:
+def _deserialize_ec2_query(el: Element) -> DescribeAddressesAttributeResult:
     out: DescribeAddressesAttributeResult = {}  # type: ignore[typeddict-item]
     child_addresses = el.find("addressSet")
     if child_addresses is not None:
         import capo_ec2.types.address_set
 
-        out["addresses"] = capo_ec2.types.address_set.deserialize_ec2_query(
+        out["addresses"] = capo_ec2.types.address_set._deserialize_ec2_query(
             child_addresses
         )
     child_next_token = el.find("nextToken")

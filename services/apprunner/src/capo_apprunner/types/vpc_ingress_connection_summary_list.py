@@ -11,7 +11,7 @@ VpcIngressConnectionSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> VpcIngressConnectionSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> VpcIngressConnectionSummaryList:
     import capo_apprunner.types.vpc_ingress_connection_summary
 
     out: VpcIngressConnectionSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> VpcIngressConnectionSummaryList:
         if item is None:
             continue
         out.append(
-            capo_apprunner.types.vpc_ingress_connection_summary.deserialize_aws_json_1_0(
+            capo_apprunner.types.vpc_ingress_connection_summary._deserialize_aws_json_1_0(
                 item
             )
         )

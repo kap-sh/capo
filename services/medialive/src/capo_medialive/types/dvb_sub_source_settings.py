@@ -19,12 +19,12 @@ class DvbSubSourceSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DvbSubSourceSettings) -> dict:
+def _serialize_json(value: DvbSubSourceSettings) -> dict:
     out: dict = {}
     if "ocr_language" in value:
         import capo_medialive.types.dvb_sub_ocr_language
 
-        out["ocrLanguage"] = capo_medialive.types.dvb_sub_ocr_language.serialize_json(
+        out["ocrLanguage"] = capo_medialive.types.dvb_sub_ocr_language._serialize_json(
             value["ocr_language"]
         )
     if "pid" in value:
@@ -32,13 +32,13 @@ def serialize_json(value: DvbSubSourceSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DvbSubSourceSettings:
+def _deserialize_json(data: dict) -> DvbSubSourceSettings:
     out: DvbSubSourceSettings = {}  # type: ignore[typeddict-item]
     if data.get("ocrLanguage") is not None:
         import capo_medialive.types.dvb_sub_ocr_language
 
         out["ocr_language"] = (
-            capo_medialive.types.dvb_sub_ocr_language.deserialize_json(
+            capo_medialive.types.dvb_sub_ocr_language._deserialize_json(
                 data["ocrLanguage"]
             )
         )

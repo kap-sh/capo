@@ -9,9 +9,9 @@ ViewActions: TypeAlias = list["capo_connectparticipant.types.view_action.ViewAct
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ViewActions:
+def _deserialize_json(data: list) -> ViewActions:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: ViewActions) -> list[Any]:
+def _redact_sensitive(value: ViewActions) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

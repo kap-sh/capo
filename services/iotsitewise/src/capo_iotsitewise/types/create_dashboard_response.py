@@ -17,7 +17,7 @@ class CreateDashboardResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDashboardResponse:
+def _deserialize_json(data: dict) -> CreateDashboardResponse:
     out: CreateDashboardResponse = {}  # type: ignore[typeddict-item]
     if data.get("dashboardId") is not None:
         out["dashboard_id"] = data["dashboardId"]

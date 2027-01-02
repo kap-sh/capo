@@ -16,7 +16,7 @@ class ReservedInstancesId(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ReservedInstancesId:
+def _deserialize_ec2_query(el: Element) -> ReservedInstancesId:
     out: ReservedInstancesId = {}  # type: ignore[typeddict-item]
     child_reserved_instances_id = el.find("reservedInstancesId")
     if child_reserved_instances_id is not None:

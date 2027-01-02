@@ -14,22 +14,22 @@ class TrackingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrackingConfig) -> dict:
+def _serialize_json(value: TrackingConfig) -> dict:
     out: dict = {}
     import capo_groundstation.types.criticality
 
-    out["autotrack"] = capo_groundstation.types.criticality.serialize_json(
+    out["autotrack"] = capo_groundstation.types.criticality._serialize_json(
         value["autotrack"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> TrackingConfig:
+def _deserialize_json(data: dict) -> TrackingConfig:
     out: TrackingConfig = {}  # type: ignore[typeddict-item]
     if data.get("autotrack") is not None:
         import capo_groundstation.types.criticality
 
-        out["autotrack"] = capo_groundstation.types.criticality.deserialize_json(
+        out["autotrack"] = capo_groundstation.types.criticality._deserialize_json(
             data["autotrack"]
         )
     else:

@@ -26,14 +26,14 @@ class UpdateMemberCertificateAuthorityInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateMemberCertificateAuthorityInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateMemberCertificateAuthorityInput) -> dict:
     out: dict = {}
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
     if "status" in value:
         import capo_acm.types.private_ca_certificate_authority_status
 
         out["Status"] = (
-            capo_acm.types.private_ca_certificate_authority_status.serialize_aws_json_1_1(
+            capo_acm.types.private_ca_certificate_authority_status._serialize_aws_json_1_1(
                 value["status"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: UpdateMemberCertificateAuthorityInput) -> dict
         import capo_acm.types.private_ca_revocation_configuration
 
         out["RevocationConfiguration"] = (
-            capo_acm.types.private_ca_revocation_configuration.serialize_aws_json_1_1(
+            capo_acm.types.private_ca_revocation_configuration._serialize_aws_json_1_1(
                 value["revocation_configuration"]
             )
         )

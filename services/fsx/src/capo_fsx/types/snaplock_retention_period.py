@@ -18,13 +18,13 @@ class SnaplockRetentionPeriod(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnaplockRetentionPeriod) -> dict:
+def _serialize_aws_json_1_1(value: SnaplockRetentionPeriod) -> dict:
     out: dict = {}
     if "default_retention" in value:
         import capo_fsx.types.retention_period
 
         out["DefaultRetention"] = (
-            capo_fsx.types.retention_period.serialize_aws_json_1_1(
+            capo_fsx.types.retention_period._serialize_aws_json_1_1(
                 value["default_retention"]
             )
         )
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: SnaplockRetentionPeriod) -> dict:
         import capo_fsx.types.retention_period
 
         out["MinimumRetention"] = (
-            capo_fsx.types.retention_period.serialize_aws_json_1_1(
+            capo_fsx.types.retention_period._serialize_aws_json_1_1(
                 value["minimum_retention"]
             )
         )
@@ -40,20 +40,20 @@ def serialize_aws_json_1_1(value: SnaplockRetentionPeriod) -> dict:
         import capo_fsx.types.retention_period
 
         out["MaximumRetention"] = (
-            capo_fsx.types.retention_period.serialize_aws_json_1_1(
+            capo_fsx.types.retention_period._serialize_aws_json_1_1(
                 value["maximum_retention"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SnaplockRetentionPeriod:
+def _deserialize_aws_json_1_1(data: dict) -> SnaplockRetentionPeriod:
     out: SnaplockRetentionPeriod = {}  # type: ignore[typeddict-item]
     if data.get("DefaultRetention") is not None:
         import capo_fsx.types.retention_period
 
         out["default_retention"] = (
-            capo_fsx.types.retention_period.deserialize_aws_json_1_1(
+            capo_fsx.types.retention_period._deserialize_aws_json_1_1(
                 data["DefaultRetention"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnaplockRetentionPeriod:
         import capo_fsx.types.retention_period
 
         out["minimum_retention"] = (
-            capo_fsx.types.retention_period.deserialize_aws_json_1_1(
+            capo_fsx.types.retention_period._deserialize_aws_json_1_1(
                 data["MinimumRetention"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnaplockRetentionPeriod:
         import capo_fsx.types.retention_period
 
         out["maximum_retention"] = (
-            capo_fsx.types.retention_period.deserialize_aws_json_1_1(
+            capo_fsx.types.retention_period._deserialize_aws_json_1_1(
                 data["MaximumRetention"]
             )
         )

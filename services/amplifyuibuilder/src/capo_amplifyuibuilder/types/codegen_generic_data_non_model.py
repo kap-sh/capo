@@ -14,25 +14,25 @@ class CodegenGenericDataNonModel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodegenGenericDataNonModel) -> dict:
+def _serialize_json(value: CodegenGenericDataNonModel) -> dict:
     out: dict = {}
     import capo_amplifyuibuilder.types.codegen_generic_data_non_model_fields
 
     out["fields"] = (
-        capo_amplifyuibuilder.types.codegen_generic_data_non_model_fields.serialize_json(
+        capo_amplifyuibuilder.types.codegen_generic_data_non_model_fields._serialize_json(
             value["fields"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> CodegenGenericDataNonModel:
+def _deserialize_json(data: dict) -> CodegenGenericDataNonModel:
     out: CodegenGenericDataNonModel = {}  # type: ignore[typeddict-item]
     if data.get("fields") is not None:
         import capo_amplifyuibuilder.types.codegen_generic_data_non_model_fields
 
         out["fields"] = (
-            capo_amplifyuibuilder.types.codegen_generic_data_non_model_fields.deserialize_json(
+            capo_amplifyuibuilder.types.codegen_generic_data_non_model_fields._deserialize_json(
                 data["fields"]
             )
         )

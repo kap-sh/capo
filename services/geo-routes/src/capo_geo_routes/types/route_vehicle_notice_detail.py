@@ -19,7 +19,7 @@ class RouteVehicleNoticeDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteVehicleNoticeDetail:
+def _deserialize_json(data: dict) -> RouteVehicleNoticeDetail:
     out: RouteVehicleNoticeDetail = {}  # type: ignore[typeddict-item]
     if data.get("Title") is not None:
         out["title"] = data["Title"]
@@ -27,14 +27,14 @@ def deserialize_json(data: dict) -> RouteVehicleNoticeDetail:
         import capo_geo_routes.types.route_violated_constraints
 
         out["violated_constraints"] = (
-            capo_geo_routes.types.route_violated_constraints.deserialize_json(
+            capo_geo_routes.types.route_violated_constraints._deserialize_json(
                 data["ViolatedConstraints"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RouteVehicleNoticeDetail) -> dict[str, Any]:
+def _redact_sensitive(value: RouteVehicleNoticeDetail) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:
         out["title"] = "*** Sensitive Data Redacted ***"
@@ -42,7 +42,7 @@ def redact_sensitive(value: RouteVehicleNoticeDetail) -> dict[str, Any]:
         import capo_geo_routes.types.route_violated_constraints
 
         out["violated_constraints"] = (
-            capo_geo_routes.types.route_violated_constraints.redact_sensitive(
+            capo_geo_routes.types.route_violated_constraints._redact_sensitive(
                 value["violated_constraints"]
             )
         )

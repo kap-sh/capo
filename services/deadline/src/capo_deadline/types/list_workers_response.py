@@ -17,12 +17,12 @@ class ListWorkersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListWorkersResponse:
+def _deserialize_json(data: dict) -> ListWorkersResponse:
     out: ListWorkersResponse = {}  # type: ignore[typeddict-item]
     if data.get("workers") is not None:
         import capo_deadline.types.worker_summaries
 
-        out["workers"] = capo_deadline.types.worker_summaries.deserialize_json(
+        out["workers"] = capo_deadline.types.worker_summaries._deserialize_json(
             data["workers"]
         )
     else:

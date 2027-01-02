@@ -16,13 +16,13 @@ class DescribeMultiRegionAccessPointOperationResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DescribeMultiRegionAccessPointOperationResult:
+def _deserialize_xml(el: Element) -> DescribeMultiRegionAccessPointOperationResult:
     out: DescribeMultiRegionAccessPointOperationResult = {}  # type: ignore[typeddict-item]
     child_async_operation = el.find("AsyncOperation")
     if child_async_operation is not None:
         import capo_s3_control.types.async_operation
 
-        out["async_operation"] = capo_s3_control.types.async_operation.deserialize_xml(
+        out["async_operation"] = capo_s3_control.types.async_operation._deserialize_xml(
             child_async_operation
         )
     return out

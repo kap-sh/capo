@@ -16,26 +16,26 @@ class ApplicationPreferences(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationPreferences) -> dict:
+def _serialize_json(value: ApplicationPreferences) -> dict:
     out: dict = {}
     if "management_preference" in value:
         import capo_migrationhubstrategy.types.management_preference
 
         out["managementPreference"] = (
-            capo_migrationhubstrategy.types.management_preference.serialize_json(
+            capo_migrationhubstrategy.types.management_preference._serialize_json(
                 value["management_preference"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ApplicationPreferences:
+def _deserialize_json(data: dict) -> ApplicationPreferences:
     out: ApplicationPreferences = {}  # type: ignore[typeddict-item]
     if data.get("managementPreference") is not None:
         import capo_migrationhubstrategy.types.management_preference
 
         out["management_preference"] = (
-            capo_migrationhubstrategy.types.management_preference.deserialize_json(
+            capo_migrationhubstrategy.types.management_preference._deserialize_json(
                 data["managementPreference"]
             )
         )

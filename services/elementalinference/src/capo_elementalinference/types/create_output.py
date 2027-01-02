@@ -25,17 +25,17 @@ class CreateOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateOutput) -> dict:
+def _serialize_json(value: CreateOutput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_elementalinference.types.output_config
 
-    out["outputConfig"] = capo_elementalinference.types.output_config.serialize_json(
+    out["outputConfig"] = capo_elementalinference.types.output_config._serialize_json(
         value["output_config"]
     )
     import capo_elementalinference.types.output_status
 
-    out["status"] = capo_elementalinference.types.output_status.serialize_json(
+    out["status"] = capo_elementalinference.types.output_status._serialize_json(
         value["status"]
     )
     if "description" in value:

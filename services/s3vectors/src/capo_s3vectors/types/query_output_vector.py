@@ -22,14 +22,14 @@ class QueryOutputVector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QueryOutputVector:
+def _deserialize_json(data: dict) -> QueryOutputVector:
     out: QueryOutputVector = {}  # type: ignore[typeddict-item]
     if data.get("distance") is not None:
         out["distance"] = float(data["distance"])
     if data.get("scores") is not None:
         import capo_s3vectors.types.query_scores
 
-        out["scores"] = capo_s3vectors.types.query_scores.deserialize_json(
+        out["scores"] = capo_s3vectors.types.query_scores._deserialize_json(
             data["scores"]
         )
     if data.get("key") is not None:

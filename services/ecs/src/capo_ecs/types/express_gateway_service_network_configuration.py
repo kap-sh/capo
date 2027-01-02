@@ -16,35 +16,35 @@ class ExpressGatewayServiceNetworkConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExpressGatewayServiceNetworkConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ExpressGatewayServiceNetworkConfiguration) -> dict:
     out: dict = {}
     if "security_groups" in value:
         import capo_ecs.types.string_list
 
-        out["securityGroups"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
+        out["securityGroups"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
             value["security_groups"]
         )
     if "subnets" in value:
         import capo_ecs.types.string_list
 
-        out["subnets"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
+        out["subnets"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
             value["subnets"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ExpressGatewayServiceNetworkConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ExpressGatewayServiceNetworkConfiguration:
     out: ExpressGatewayServiceNetworkConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("securityGroups") is not None:
         import capo_ecs.types.string_list
 
-        out["security_groups"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
+        out["security_groups"] = capo_ecs.types.string_list._deserialize_aws_json_1_1(
             data["securityGroups"]
         )
     if data.get("subnets") is not None:
         import capo_ecs.types.string_list
 
-        out["subnets"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
+        out["subnets"] = capo_ecs.types.string_list._deserialize_aws_json_1_1(
             data["subnets"]
         )
     return out

@@ -26,7 +26,7 @@ class PardotConnectorProfileCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PardotConnectorProfileCredentials) -> dict:
+def _serialize_json(value: PardotConnectorProfileCredentials) -> dict:
     out: dict = {}
     if "access_token" in value:
         out["accessToken"] = value["access_token"]
@@ -36,7 +36,7 @@ def serialize_json(value: PardotConnectorProfileCredentials) -> dict:
         import capo_appflow.types.connector_o_auth_request
 
         out["oAuthRequest"] = (
-            capo_appflow.types.connector_o_auth_request.serialize_json(
+            capo_appflow.types.connector_o_auth_request._serialize_json(
                 value["o_auth_request"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: PardotConnectorProfileCredentials) -> dict:
     return out
 
 
-def redact_sensitive(value: PardotConnectorProfileCredentials) -> dict[str, Any]:
+def _redact_sensitive(value: PardotConnectorProfileCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:
         out["access_token"] = "*** Sensitive Data Redacted ***"
@@ -53,7 +53,7 @@ def redact_sensitive(value: PardotConnectorProfileCredentials) -> dict[str, Any]
         import capo_appflow.types.connector_o_auth_request
 
         out["o_auth_request"] = (
-            capo_appflow.types.connector_o_auth_request.redact_sensitive(
+            capo_appflow.types.connector_o_auth_request._redact_sensitive(
                 value["o_auth_request"]
             )
         )

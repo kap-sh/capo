@@ -22,42 +22,42 @@ class DomainDeliverabilityTrackingOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainDeliverabilityTrackingOption) -> dict:
+def _serialize_json(value: DomainDeliverabilityTrackingOption) -> dict:
     out: dict = {}
     if "domain" in value:
         out["Domain"] = value["domain"]
     if "subscription_start_date" in value:
         import capo_sesv2.types.timestamp
 
-        out["SubscriptionStartDate"] = capo_sesv2.types.timestamp.serialize_json(
+        out["SubscriptionStartDate"] = capo_sesv2.types.timestamp._serialize_json(
             value["subscription_start_date"]
         )
     if "inbox_placement_tracking_option" in value:
         import capo_sesv2.types.inbox_placement_tracking_option
 
         out["InboxPlacementTrackingOption"] = (
-            capo_sesv2.types.inbox_placement_tracking_option.serialize_json(
+            capo_sesv2.types.inbox_placement_tracking_option._serialize_json(
                 value["inbox_placement_tracking_option"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DomainDeliverabilityTrackingOption:
+def _deserialize_json(data: dict) -> DomainDeliverabilityTrackingOption:
     out: DomainDeliverabilityTrackingOption = {}  # type: ignore[typeddict-item]
     if data.get("Domain") is not None:
         out["domain"] = data["Domain"]
     if data.get("SubscriptionStartDate") is not None:
         import capo_sesv2.types.timestamp
 
-        out["subscription_start_date"] = capo_sesv2.types.timestamp.deserialize_json(
+        out["subscription_start_date"] = capo_sesv2.types.timestamp._deserialize_json(
             data["SubscriptionStartDate"]
         )
     if data.get("InboxPlacementTrackingOption") is not None:
         import capo_sesv2.types.inbox_placement_tracking_option
 
         out["inbox_placement_tracking_option"] = (
-            capo_sesv2.types.inbox_placement_tracking_option.deserialize_json(
+            capo_sesv2.types.inbox_placement_tracking_option._deserialize_json(
                 data["InboxPlacementTrackingOption"]
             )
         )

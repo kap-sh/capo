@@ -19,12 +19,12 @@ class AddEndpointsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddEndpointsRequest) -> dict:
+def _serialize_aws_json_1_1(value: AddEndpointsRequest) -> dict:
     out: dict = {}
     import capo_global_accelerator.types.endpoint_configurations
 
     out["EndpointConfigurations"] = (
-        capo_global_accelerator.types.endpoint_configurations.serialize_aws_json_1_1(
+        capo_global_accelerator.types.endpoint_configurations._serialize_aws_json_1_1(
             value["endpoint_configurations"]
         )
     )

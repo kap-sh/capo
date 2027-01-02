@@ -17,7 +17,7 @@ class CreateTableResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateTableResponse:
+def _deserialize_json(data: dict) -> CreateTableResponse:
     out: CreateTableResponse = {}  # type: ignore[typeddict-item]
     if data.get("tableARN") is not None:
         out["table_arn"] = data["tableARN"]

@@ -134,13 +134,13 @@ class AwsEc2LaunchTemplateDataDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2LaunchTemplateDataDetails) -> dict:
+def _serialize_json(value: AwsEc2LaunchTemplateDataDetails) -> dict:
     out: dict = {}
     if "block_device_mapping_set" in value:
         import capo_securityhub.types.aws_ec2_launch_template_data_block_device_mapping_set_list
 
         out["BlockDeviceMappingSet"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_block_device_mapping_set_list.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_block_device_mapping_set_list._serialize_json(
                 value["block_device_mapping_set"]
             )
         )
@@ -148,7 +148,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataDetails) -> dict:
         import capo_securityhub.types.aws_ec2_launch_template_data_capacity_reservation_specification_details
 
         out["CapacityReservationSpecification"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_capacity_reservation_specification_details.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_capacity_reservation_specification_details._serialize_json(
                 value["capacity_reservation_specification"]
             )
         )
@@ -156,7 +156,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataDetails) -> dict:
         import capo_securityhub.types.aws_ec2_launch_template_data_cpu_options_details
 
         out["CpuOptions"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_cpu_options_details.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_cpu_options_details._serialize_json(
                 value["cpu_options"]
             )
         )
@@ -164,7 +164,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataDetails) -> dict:
         import capo_securityhub.types.aws_ec2_launch_template_data_credit_specification_details
 
         out["CreditSpecification"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_credit_specification_details.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_credit_specification_details._serialize_json(
                 value["credit_specification"]
             )
         )
@@ -178,7 +178,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataDetails) -> dict:
         import capo_securityhub.types.aws_ec2_launch_template_data_elastic_gpu_specification_set_list
 
         out["ElasticGpuSpecificationSet"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_elastic_gpu_specification_set_list.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_elastic_gpu_specification_set_list._serialize_json(
                 value["elastic_gpu_specification_set"]
             )
         )
@@ -186,7 +186,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataDetails) -> dict:
         import capo_securityhub.types.aws_ec2_launch_template_data_elastic_inference_accelerator_set_list
 
         out["ElasticInferenceAcceleratorSet"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_elastic_inference_accelerator_set_list.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_elastic_inference_accelerator_set_list._serialize_json(
                 value["elastic_inference_accelerator_set"]
             )
         )
@@ -194,7 +194,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataDetails) -> dict:
         import capo_securityhub.types.aws_ec2_launch_template_data_enclave_options_details
 
         out["EnclaveOptions"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_enclave_options_details.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_enclave_options_details._serialize_json(
                 value["enclave_options"]
             )
         )
@@ -202,7 +202,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataDetails) -> dict:
         import capo_securityhub.types.aws_ec2_launch_template_data_hibernation_options_details
 
         out["HibernationOptions"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_hibernation_options_details.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_hibernation_options_details._serialize_json(
                 value["hibernation_options"]
             )
         )
@@ -210,7 +210,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataDetails) -> dict:
         import capo_securityhub.types.aws_ec2_launch_template_data_iam_instance_profile_details
 
         out["IamInstanceProfile"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_iam_instance_profile_details.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_iam_instance_profile_details._serialize_json(
                 value["iam_instance_profile"]
             )
         )
@@ -224,7 +224,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataDetails) -> dict:
         import capo_securityhub.types.aws_ec2_launch_template_data_instance_market_options_details
 
         out["InstanceMarketOptions"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_instance_market_options_details.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_instance_market_options_details._serialize_json(
                 value["instance_market_options"]
             )
         )
@@ -232,7 +232,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataDetails) -> dict:
         import capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_details
 
         out["InstanceRequirements"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_details.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_details._serialize_json(
                 value["instance_requirements"]
             )
         )
@@ -246,7 +246,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataDetails) -> dict:
         import capo_securityhub.types.aws_ec2_launch_template_data_license_set_list
 
         out["LicenseSet"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_license_set_list.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_license_set_list._serialize_json(
                 value["license_set"]
             )
         )
@@ -254,7 +254,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataDetails) -> dict:
         import capo_securityhub.types.aws_ec2_launch_template_data_maintenance_options_details
 
         out["MaintenanceOptions"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_maintenance_options_details.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_maintenance_options_details._serialize_json(
                 value["maintenance_options"]
             )
         )
@@ -262,7 +262,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataDetails) -> dict:
         import capo_securityhub.types.aws_ec2_launch_template_data_metadata_options_details
 
         out["MetadataOptions"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_metadata_options_details.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_metadata_options_details._serialize_json(
                 value["metadata_options"]
             )
         )
@@ -270,7 +270,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataDetails) -> dict:
         import capo_securityhub.types.aws_ec2_launch_template_data_monitoring_details
 
         out["Monitoring"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_monitoring_details.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_monitoring_details._serialize_json(
                 value["monitoring"]
             )
         )
@@ -278,7 +278,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataDetails) -> dict:
         import capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_list
 
         out["NetworkInterfaceSet"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_list.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_list._serialize_json(
                 value["network_interface_set"]
             )
         )
@@ -286,7 +286,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataDetails) -> dict:
         import capo_securityhub.types.aws_ec2_launch_template_data_placement_details
 
         out["Placement"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_placement_details.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_placement_details._serialize_json(
                 value["placement"]
             )
         )
@@ -294,7 +294,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataDetails) -> dict:
         import capo_securityhub.types.aws_ec2_launch_template_data_private_dns_name_options_details
 
         out["PrivateDnsNameOptions"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_private_dns_name_options_details.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_private_dns_name_options_details._serialize_json(
                 value["private_dns_name_options"]
             )
         )
@@ -304,7 +304,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataDetails) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["SecurityGroupIdSet"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["security_group_id_set"]
             )
         )
@@ -312,7 +312,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataDetails) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["SecurityGroupSet"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["security_group_set"]
             )
         )
@@ -321,13 +321,13 @@ def serialize_json(value: AwsEc2LaunchTemplateDataDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataDetails:
+def _deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataDetails:
     out: AwsEc2LaunchTemplateDataDetails = {}  # type: ignore[typeddict-item]
     if data.get("BlockDeviceMappingSet") is not None:
         import capo_securityhub.types.aws_ec2_launch_template_data_block_device_mapping_set_list
 
         out["block_device_mapping_set"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_block_device_mapping_set_list.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_block_device_mapping_set_list._deserialize_json(
                 data["BlockDeviceMappingSet"]
             )
         )
@@ -335,7 +335,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataDetails:
         import capo_securityhub.types.aws_ec2_launch_template_data_capacity_reservation_specification_details
 
         out["capacity_reservation_specification"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_capacity_reservation_specification_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_capacity_reservation_specification_details._deserialize_json(
                 data["CapacityReservationSpecification"]
             )
         )
@@ -343,7 +343,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataDetails:
         import capo_securityhub.types.aws_ec2_launch_template_data_cpu_options_details
 
         out["cpu_options"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_cpu_options_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_cpu_options_details._deserialize_json(
                 data["CpuOptions"]
             )
         )
@@ -351,7 +351,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataDetails:
         import capo_securityhub.types.aws_ec2_launch_template_data_credit_specification_details
 
         out["credit_specification"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_credit_specification_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_credit_specification_details._deserialize_json(
                 data["CreditSpecification"]
             )
         )
@@ -365,7 +365,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataDetails:
         import capo_securityhub.types.aws_ec2_launch_template_data_elastic_gpu_specification_set_list
 
         out["elastic_gpu_specification_set"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_elastic_gpu_specification_set_list.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_elastic_gpu_specification_set_list._deserialize_json(
                 data["ElasticGpuSpecificationSet"]
             )
         )
@@ -373,7 +373,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataDetails:
         import capo_securityhub.types.aws_ec2_launch_template_data_elastic_inference_accelerator_set_list
 
         out["elastic_inference_accelerator_set"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_elastic_inference_accelerator_set_list.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_elastic_inference_accelerator_set_list._deserialize_json(
                 data["ElasticInferenceAcceleratorSet"]
             )
         )
@@ -381,7 +381,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataDetails:
         import capo_securityhub.types.aws_ec2_launch_template_data_enclave_options_details
 
         out["enclave_options"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_enclave_options_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_enclave_options_details._deserialize_json(
                 data["EnclaveOptions"]
             )
         )
@@ -389,7 +389,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataDetails:
         import capo_securityhub.types.aws_ec2_launch_template_data_hibernation_options_details
 
         out["hibernation_options"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_hibernation_options_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_hibernation_options_details._deserialize_json(
                 data["HibernationOptions"]
             )
         )
@@ -397,7 +397,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataDetails:
         import capo_securityhub.types.aws_ec2_launch_template_data_iam_instance_profile_details
 
         out["iam_instance_profile"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_iam_instance_profile_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_iam_instance_profile_details._deserialize_json(
                 data["IamInstanceProfile"]
             )
         )
@@ -411,7 +411,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataDetails:
         import capo_securityhub.types.aws_ec2_launch_template_data_instance_market_options_details
 
         out["instance_market_options"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_instance_market_options_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_instance_market_options_details._deserialize_json(
                 data["InstanceMarketOptions"]
             )
         )
@@ -419,7 +419,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataDetails:
         import capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_details
 
         out["instance_requirements"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_details._deserialize_json(
                 data["InstanceRequirements"]
             )
         )
@@ -433,7 +433,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataDetails:
         import capo_securityhub.types.aws_ec2_launch_template_data_license_set_list
 
         out["license_set"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_license_set_list.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_license_set_list._deserialize_json(
                 data["LicenseSet"]
             )
         )
@@ -441,7 +441,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataDetails:
         import capo_securityhub.types.aws_ec2_launch_template_data_maintenance_options_details
 
         out["maintenance_options"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_maintenance_options_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_maintenance_options_details._deserialize_json(
                 data["MaintenanceOptions"]
             )
         )
@@ -449,7 +449,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataDetails:
         import capo_securityhub.types.aws_ec2_launch_template_data_metadata_options_details
 
         out["metadata_options"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_metadata_options_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_metadata_options_details._deserialize_json(
                 data["MetadataOptions"]
             )
         )
@@ -457,7 +457,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataDetails:
         import capo_securityhub.types.aws_ec2_launch_template_data_monitoring_details
 
         out["monitoring"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_monitoring_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_monitoring_details._deserialize_json(
                 data["Monitoring"]
             )
         )
@@ -465,7 +465,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataDetails:
         import capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_list
 
         out["network_interface_set"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_list.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_list._deserialize_json(
                 data["NetworkInterfaceSet"]
             )
         )
@@ -473,7 +473,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataDetails:
         import capo_securityhub.types.aws_ec2_launch_template_data_placement_details
 
         out["placement"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_placement_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_placement_details._deserialize_json(
                 data["Placement"]
             )
         )
@@ -481,7 +481,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataDetails:
         import capo_securityhub.types.aws_ec2_launch_template_data_private_dns_name_options_details
 
         out["private_dns_name_options"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_private_dns_name_options_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_private_dns_name_options_details._deserialize_json(
                 data["PrivateDnsNameOptions"]
             )
         )
@@ -491,7 +491,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataDetails:
         import capo_securityhub.types.non_empty_string_list
 
         out["security_group_id_set"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["SecurityGroupIdSet"]
             )
         )
@@ -499,7 +499,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataDetails:
         import capo_securityhub.types.non_empty_string_list
 
         out["security_group_set"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["SecurityGroupSet"]
             )
         )

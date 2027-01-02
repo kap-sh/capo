@@ -8,6 +8,6 @@ class AddCustomAttributesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AddCustomAttributesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> AddCustomAttributesResponse:
     out: AddCustomAttributesResponse = {}  # type: ignore[typeddict-item]
     return out

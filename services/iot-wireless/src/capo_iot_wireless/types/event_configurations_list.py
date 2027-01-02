@@ -11,7 +11,7 @@ EventConfigurationsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EventConfigurationsList:
+def _deserialize_json(data: list) -> EventConfigurationsList:
     import capo_iot_wireless.types.event_configuration_item
 
     out: EventConfigurationsList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> EventConfigurationsList:
         if item is None:
             continue
         out.append(
-            capo_iot_wireless.types.event_configuration_item.deserialize_json(item)
+            capo_iot_wireless.types.event_configuration_item._deserialize_json(item)
         )
     return out

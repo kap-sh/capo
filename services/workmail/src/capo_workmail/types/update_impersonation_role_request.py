@@ -33,21 +33,21 @@ class UpdateImpersonationRoleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateImpersonationRoleRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateImpersonationRoleRequest) -> dict:
     out: dict = {}
     out["OrganizationId"] = value["organization_id"]
     out["ImpersonationRoleId"] = value["impersonation_role_id"]
     out["Name"] = value["name"]
     import capo_workmail.types.impersonation_role_type
 
-    out["Type"] = capo_workmail.types.impersonation_role_type.serialize_aws_json_1_1(
+    out["Type"] = capo_workmail.types.impersonation_role_type._serialize_aws_json_1_1(
         value["type"]
     )
     if "description" in value:
         out["Description"] = value["description"]
     import capo_workmail.types.impersonation_rule_list
 
-    out["Rules"] = capo_workmail.types.impersonation_rule_list.serialize_aws_json_1_1(
+    out["Rules"] = capo_workmail.types.impersonation_rule_list._serialize_aws_json_1_1(
         value["rules"]
     )
     return out

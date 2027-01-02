@@ -50,7 +50,7 @@ class CreatePolicyInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePolicyInput) -> dict:
+def _serialize_json(value: CreatePolicyInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -62,21 +62,21 @@ def serialize_json(value: CreatePolicyInput) -> dict:
         import capo_network_security_manager.types.template_and_rule_reference_list
 
         out["associatedTemplateAndRuleList"] = (
-            capo_network_security_manager.types.template_and_rule_reference_list.serialize_json(
+            capo_network_security_manager.types.template_and_rule_reference_list._serialize_json(
                 value["associated_template_and_rule_list"]
             )
         )
     import capo_network_security_manager.types.policy_firewall_type
 
     out["firewallType"] = (
-        capo_network_security_manager.types.policy_firewall_type.serialize_json(
+        capo_network_security_manager.types.policy_firewall_type._serialize_json(
             value["firewall_type"]
         )
     )
     import capo_network_security_manager.types.policy_configuration
 
     out["policyConfiguration"] = (
-        capo_network_security_manager.types.policy_configuration.serialize_json(
+        capo_network_security_manager.types.policy_configuration._serialize_json(
             value["policy_configuration"]
         )
     )
@@ -85,7 +85,7 @@ def serialize_json(value: CreatePolicyInput) -> dict:
     if "tags" in value:
         import capo_network_security_manager.types.tag_map
 
-        out["tags"] = capo_network_security_manager.types.tag_map.serialize_json(
+        out["tags"] = capo_network_security_manager.types.tag_map._serialize_json(
             value["tags"]
         )
     return out

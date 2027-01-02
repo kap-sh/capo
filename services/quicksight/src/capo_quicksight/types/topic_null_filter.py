@@ -23,19 +23,19 @@ class TopicNullFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicNullFilter) -> dict:
+def _serialize_json(value: TopicNullFilter) -> dict:
     out: dict = {}
     if "null_filter_type" in value:
         import capo_quicksight.types.null_filter_type
 
-        out["NullFilterType"] = capo_quicksight.types.null_filter_type.serialize_json(
+        out["NullFilterType"] = capo_quicksight.types.null_filter_type._serialize_json(
             value["null_filter_type"]
         )
     if "constant" in value:
         import capo_quicksight.types.topic_singular_filter_constant
 
         out["Constant"] = (
-            capo_quicksight.types.topic_singular_filter_constant.serialize_json(
+            capo_quicksight.types.topic_singular_filter_constant._serialize_json(
                 value["constant"]
             )
         )
@@ -43,13 +43,13 @@ def serialize_json(value: TopicNullFilter) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TopicNullFilter:
+def _deserialize_json(data: dict) -> TopicNullFilter:
     out: TopicNullFilter = {}  # type: ignore[typeddict-item]
     if data.get("NullFilterType") is not None:
         import capo_quicksight.types.null_filter_type
 
         out["null_filter_type"] = (
-            capo_quicksight.types.null_filter_type.deserialize_json(
+            capo_quicksight.types.null_filter_type._deserialize_json(
                 data["NullFilterType"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> TopicNullFilter:
         import capo_quicksight.types.topic_singular_filter_constant
 
         out["constant"] = (
-            capo_quicksight.types.topic_singular_filter_constant.deserialize_json(
+            capo_quicksight.types.topic_singular_filter_constant._deserialize_json(
                 data["Constant"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> TopicNullFilter:
     return out
 
 
-def redact_sensitive(value: TopicNullFilter) -> dict[str, Any]:
+def _redact_sensitive(value: TopicNullFilter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "constant" in value:
         out["constant"] = "*** Sensitive Data Redacted ***"

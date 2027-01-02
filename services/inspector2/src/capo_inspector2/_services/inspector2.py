@@ -425,7 +425,7 @@ class Inspector2Client:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[Inspector2ClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -496,7 +496,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateMember")
         )
         input_: capo_inspector2.types.associate_member_request.AssociateMemberRequest = {
@@ -546,7 +546,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchAssociateCodeSecurityScanConfiguration"),
         )
@@ -597,7 +597,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchDisassociateCodeSecurityScanConfiguration"),
         )
@@ -649,7 +649,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetAccountStatus")
         )
         input_: capo_inspector2.types.batch_get_account_status_request.BatchGetAccountStatusRequest = {}
@@ -697,7 +697,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetCodeSnippet")
         )
         input_: capo_inspector2.types.batch_get_code_snippet_request.BatchGetCodeSnippetRequest = {
@@ -750,7 +750,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetFindingDetails")
         )
         input_: capo_inspector2.types.batch_get_finding_details_request.BatchGetFindingDetailsRequest = {
@@ -798,7 +798,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetFreeTrialInfo")
         )
         input_: capo_inspector2.types.batch_get_free_trial_info_request.BatchGetFreeTrialInfoRequest = {
@@ -848,7 +848,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetMemberEc2DeepInspectionStatus")
         )
         input_: capo_inspector2.types.batch_get_member_ec2_deep_inspection_status_request.BatchGetMemberEc2DeepInspectionStatusRequest = {}
@@ -896,7 +896,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchUpdateMemberEc2DeepInspectionStatus"),
         )
@@ -946,7 +946,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelFindingsReport")
         )
         input_: capo_inspector2.types.cancel_findings_report_request.CancelFindingsReportRequest = {
@@ -995,7 +995,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelSbomExport")
         )
         input_: capo_inspector2.types.cancel_sbom_export_request.CancelSbomExportRequest = {
@@ -1056,7 +1056,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCisScanConfiguration")
         )
         input_: capo_inspector2.types.create_cis_scan_configuration_request.CreateCisScanConfigurationRequest = {
@@ -1124,7 +1124,7 @@ class Inspector2Client:
         ) -> dict[str, Any]:
             import capo_inspector2.types.create_code_security_integration_request
 
-            return capo_inspector2.types.create_code_security_integration_request.redact_sensitive(
+            return capo_inspector2.types.create_code_security_integration_request._redact_sensitive(
                 input_
             )
 
@@ -1133,11 +1133,11 @@ class Inspector2Client:
         ) -> dict[str, Any]:
             import capo_inspector2.types.create_code_security_integration_response
 
-            return capo_inspector2.types.create_code_security_integration_response.redact_sensitive(
+            return capo_inspector2.types.create_code_security_integration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateCodeSecurityIntegration",
@@ -1207,7 +1207,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCodeSecurityScanConfiguration")
         )
         input_: capo_inspector2.types.create_code_security_scan_configuration_request.CreateCodeSecurityScanConfigurationRequest = {
@@ -1282,7 +1282,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConnector")
         )
         input_: capo_inspector2.types.create_connector_request.CreateConnectorRequest = {
@@ -1353,7 +1353,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFilter")
         )
         input_: capo_inspector2.types.create_filter_request.CreateFilterRequest = {
@@ -1416,7 +1416,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFindingsReport")
         )
         input_: capo_inspector2.types.create_findings_report_request.CreateFindingsReportRequest = {
@@ -1474,7 +1474,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSbomExport")
         )
         input_: capo_inspector2.types.create_sbom_export_request.CreateSbomExportRequest = {
@@ -1531,7 +1531,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCisScanConfiguration")
         )
         input_: capo_inspector2.types.delete_cis_scan_configuration_request.DeleteCisScanConfigurationRequest = {
@@ -1580,7 +1580,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCodeSecurityIntegration")
         )
         input_: capo_inspector2.types.delete_code_security_integration_request.DeleteCodeSecurityIntegrationRequest = {
@@ -1629,7 +1629,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCodeSecurityScanConfiguration")
         )
         input_: capo_inspector2.types.delete_code_security_scan_configuration_request.DeleteCodeSecurityScanConfigurationRequest = {
@@ -1684,7 +1684,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnector")
         )
         input_: capo_inspector2.types.delete_connector_request.DeleteConnectorRequest = {
@@ -1733,7 +1733,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFilter")
         )
         input_: capo_inspector2.types.delete_filter_request.DeleteFilterRequest = {
@@ -1775,7 +1775,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeOrganizationConfiguration")
         )
         input_: capo_inspector2.types.describe_organization_configuration_request.DescribeOrganizationConfigurationRequest = {}
@@ -1828,7 +1828,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("Disable")
         )
         input_: capo_inspector2.types.disable_request.DisableRequest = {}
@@ -1880,7 +1880,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableDelegatedAdminAccount")
         )
         input_: capo_inspector2.types.disable_delegated_admin_account_request.DisableDelegatedAdminAccountRequest = {
@@ -1930,7 +1930,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateMember")
         )
         input_: capo_inspector2.types.disassociate_member_request.DisassociateMemberRequest = {
@@ -1983,7 +1983,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("Enable")
         )
         input_: capo_inspector2.types.enable_request.EnableRequest = {
@@ -2040,7 +2040,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableDelegatedAdminAccount")
         )
         input_: capo_inspector2.types.enable_delegated_admin_account_request.EnableDelegatedAdminAccountRequest = {
@@ -2105,7 +2105,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCisScanReport")
         )
         input_: capo_inspector2.types.get_cis_scan_report_request.GetCisScanReportRequest = {
@@ -2184,7 +2184,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCisScanResultDetails")
         )
         input_: capo_inspector2.types.get_cis_scan_result_details_request.GetCisScanResultDetailsRequest = {
@@ -2292,7 +2292,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetClustersForImage")
         )
         input_: capo_inspector2.types.get_clusters_for_image_request.GetClustersForImageRequest = {
@@ -2378,11 +2378,11 @@ class Inspector2Client:
         ) -> dict[str, Any]:
             import capo_inspector2.types.get_code_security_integration_response
 
-            return capo_inspector2.types.get_code_security_integration_response.redact_sensitive(
+            return capo_inspector2.types.get_code_security_integration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetCodeSecurityIntegration", redact_output=_redact_output
@@ -2439,7 +2439,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCodeSecurityScan")
         )
         input_: capo_inspector2.types.get_code_security_scan_request.GetCodeSecurityScanRequest = {
@@ -2489,7 +2489,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCodeSecurityScanConfiguration")
         )
         input_: capo_inspector2.types.get_code_security_scan_configuration_request.GetCodeSecurityScanConfigurationRequest = {
@@ -2538,7 +2538,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConfiguration")
         )
         input_: capo_inspector2.types.get_configuration_request.GetConfigurationRequest = {}
@@ -2581,7 +2581,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDelegatedAdminAccount")
         )
         input_: capo_inspector2.types.get_delegated_admin_account_request.GetDelegatedAdminAccountRequest = {}
@@ -2621,7 +2621,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEc2DeepInspectionConfiguration")
         )
         input_: capo_inspector2.types.get_ec2_deep_inspection_configuration_request.GetEc2DeepInspectionConfigurationRequest = {}
@@ -2670,7 +2670,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEncryptionKey")
         )
         input_: capo_inspector2.types.get_encryption_key_request.GetEncryptionKeyRequest = {
@@ -2720,7 +2720,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFindingsReportStatus")
         )
         input_: capo_inspector2.types.get_findings_report_status_request.GetFindingsReportStatusRequest = {}
@@ -2769,7 +2769,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMember")
         )
         input_: capo_inspector2.types.get_member_request.GetMemberRequest = {
@@ -2822,7 +2822,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOnDemandScanStatus")
         )
         input_: capo_inspector2.types.get_on_demand_scan_status_request.GetOnDemandScanStatusRequest = {
@@ -2873,7 +2873,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSbomExport")
         )
         input_: capo_inspector2.types.get_sbom_export_request.GetSbomExportRequest = {
@@ -2927,7 +2927,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccountPermissions")
         )
         input_: capo_inspector2.types.list_account_permissions_request.ListAccountPermissionsRequest = {}
@@ -3026,7 +3026,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCisScanConfigurations")
         )
         input_: capo_inspector2.types.list_cis_scan_configurations_request.ListCisScanConfigurationsRequest = {}
@@ -3141,7 +3141,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCisScanResultsAggregatedByChecks")
         )
         input_: capo_inspector2.types.list_cis_scan_results_aggregated_by_checks_request.ListCisScanResultsAggregatedByChecksRequest = {
@@ -3260,7 +3260,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListCisScanResultsAggregatedByTargetResource"),
         )
@@ -3382,7 +3382,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCisScans")
         )
         input_: capo_inspector2.types.list_cis_scans_request.ListCisScansRequest = {}
@@ -3482,7 +3482,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCodeSecurityIntegrations")
         )
         input_: capo_inspector2.types.list_code_security_integrations_request.ListCodeSecurityIntegrationsRequest = {}
@@ -3537,7 +3537,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListCodeSecurityScanConfigurationAssociations"),
         )
@@ -3593,7 +3593,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCodeSecurityScanConfigurations")
         )
         input_: capo_inspector2.types.list_code_security_scan_configurations_request.ListCodeSecurityScanConfigurationsRequest = {}
@@ -3661,7 +3661,7 @@ class Inspector2Client:
         ) -> dict[str, Any]:
             import capo_inspector2.types.list_connectors_request
 
-            return capo_inspector2.types.list_connectors_request.redact_sensitive(
+            return capo_inspector2.types.list_connectors_request._redact_sensitive(
                 input_
             )
 
@@ -3670,11 +3670,11 @@ class Inspector2Client:
         ) -> dict[str, Any]:
             import capo_inspector2.types.list_connectors_response
 
-            return capo_inspector2.types.list_connectors_response.redact_sensitive(
+            return capo_inspector2.types.list_connectors_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListConnectors",
@@ -3998,7 +3998,7 @@ class Inspector2Client:
         ) -> dict[str, Any]:
             import capo_inspector2.types.list_connector_scan_configurations_request
 
-            return capo_inspector2.types.list_connector_scan_configurations_request.redact_sensitive(
+            return capo_inspector2.types.list_connector_scan_configurations_request._redact_sensitive(
                 input_
             )
 
@@ -4007,11 +4007,11 @@ class Inspector2Client:
         ) -> dict[str, Any]:
             import capo_inspector2.types.list_connector_scan_configurations_response
 
-            return capo_inspector2.types.list_connector_scan_configurations_response.redact_sensitive(
+            return capo_inspector2.types.list_connector_scan_configurations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListConnectorScanConfigurations",
@@ -4105,7 +4105,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCoverage")
         )
         input_: capo_inspector2.types.list_coverage_request.ListCoverageRequest = {}
@@ -4190,7 +4190,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCoverageStatistics")
         )
         input_: capo_inspector2.types.list_coverage_statistics_request.ListCoverageStatisticsRequest = {}
@@ -4272,7 +4272,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDelegatedAdminAccounts")
         )
         input_: capo_inspector2.types.list_delegated_admin_accounts_request.ListDelegatedAdminAccountsRequest = {}
@@ -4356,7 +4356,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFilters")
         )
         input_: capo_inspector2.types.list_filters_request.ListFiltersRequest = {}
@@ -4451,7 +4451,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFindingAggregations")
         )
         input_: capo_inspector2.types.list_finding_aggregations_request.ListFindingAggregationsRequest = {
@@ -4552,7 +4552,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFindings")
         )
         input_: capo_inspector2.types.list_findings_request.ListFindingsRequest = {}
@@ -4644,7 +4644,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMembers")
         )
         input_: capo_inspector2.types.list_members_request.ListMembersRequest = {}
@@ -4732,7 +4732,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOnDemandScans")
         )
         input_: capo_inspector2.types.list_on_demand_scans_request.ListOnDemandScansRequest = {
@@ -4813,7 +4813,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_inspector2.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -4871,7 +4871,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUsageTotals")
         )
         input_: capo_inspector2.types.list_usage_totals_request.ListUsageTotalsRequest = {}
@@ -4958,7 +4958,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetEncryptionKey")
         )
         input_: capo_inspector2.types.reset_encryption_key_request.ResetEncryptionKeyRequest = {
@@ -5009,7 +5009,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchVulnerabilities")
         )
         input_: capo_inspector2.types.search_vulnerabilities_request.SearchVulnerabilitiesRequest = {
@@ -5089,7 +5089,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendCisSessionHealth")
         )
         input_: capo_inspector2.types.send_cis_session_health_request.SendCisSessionHealthRequest = {
@@ -5148,7 +5148,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendCisSessionTelemetry")
         )
         input_: capo_inspector2.types.send_cis_session_telemetry_request.SendCisSessionTelemetryRequest = {
@@ -5206,7 +5206,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartCisSession")
         )
         input_: capo_inspector2.types.start_cis_session_request.StartCisSessionRequest = {
@@ -5261,7 +5261,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartCodeSecurityScan")
         )
         input_: capo_inspector2.types.start_code_security_scan_request.StartCodeSecurityScanRequest = {
@@ -5319,7 +5319,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartOnDemandScan")
         )
         input_: capo_inspector2.types.start_on_demand_scan_request.StartOnDemandScanRequest = {
@@ -5381,7 +5381,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopCisSession")
         )
         input_: capo_inspector2.types.stop_cis_session_request.StopCisSessionRequest = {
@@ -5434,7 +5434,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_inspector2.types.tag_resource_request.TagResourceRequest = {
@@ -5485,7 +5485,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_inspector2.types.untag_resource_request.UntagResourceRequest = {
@@ -5552,7 +5552,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCisScanConfiguration")
         )
         input_: capo_inspector2.types.update_cis_scan_configuration_request.UpdateCisScanConfigurationRequest = {
@@ -5617,11 +5617,11 @@ class Inspector2Client:
         ) -> dict[str, Any]:
             import capo_inspector2.types.update_code_security_integration_request
 
-            return capo_inspector2.types.update_code_security_integration_request.redact_sensitive(
+            return capo_inspector2.types.update_code_security_integration_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateCodeSecurityIntegration", redact_input=_redact_input
@@ -5677,7 +5677,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCodeSecurityScanConfiguration")
         )
         input_: capo_inspector2.types.update_code_security_scan_configuration_request.UpdateCodeSecurityScanConfigurationRequest = {
@@ -5743,7 +5743,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConfiguration")
         )
         input_: capo_inspector2.types.update_configuration_request.UpdateConfigurationRequest = {}
@@ -5816,7 +5816,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConnector")
         )
         input_: capo_inspector2.types.update_connector_request.UpdateConnectorRequest = {
@@ -5877,7 +5877,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConnectorScanConfiguration")
         )
         input_: capo_inspector2.types.update_connector_scan_configuration_request.UpdateConnectorScanConfigurationRequest = {
@@ -5928,7 +5928,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEc2DeepInspectionConfiguration")
         )
         input_: capo_inspector2.types.update_ec2_deep_inspection_configuration_request.UpdateEc2DeepInspectionConfigurationRequest = {}
@@ -5983,7 +5983,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEncryptionKey")
         )
         input_: capo_inspector2.types.update_encryption_key_request.UpdateEncryptionKeyRequest = {
@@ -6048,7 +6048,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFilter")
         )
         input_: capo_inspector2.types.update_filter_request.UpdateFilterRequest = {
@@ -6106,7 +6106,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateOrganizationConfiguration")
         )
         input_: capo_inspector2.types.update_organization_configuration_request.UpdateOrganizationConfigurationRequest = {
@@ -6154,7 +6154,7 @@ class Inspector2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateOrgEc2DeepInspectionConfiguration"),
         )

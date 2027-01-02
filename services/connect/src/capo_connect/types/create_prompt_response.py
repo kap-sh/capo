@@ -17,7 +17,7 @@ class CreatePromptResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreatePromptResponse:
+def _deserialize_json(data: dict) -> CreatePromptResponse:
     out: CreatePromptResponse = {}  # type: ignore[typeddict-item]
     if data.get("PromptARN") is not None:
         out["prompt_arn"] = data["PromptARN"]

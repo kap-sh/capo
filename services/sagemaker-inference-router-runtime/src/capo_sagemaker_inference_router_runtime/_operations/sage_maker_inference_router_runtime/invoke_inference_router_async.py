@@ -42,27 +42,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_sagemaker_inference_router_runtime.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_sagemaker_inference_router_runtime.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalFailure":
-            raise capo_sagemaker_inference_router_runtime.errors.internal_failure.InternalFailure.from_json(
+            raise capo_sagemaker_inference_router_runtime.errors.internal_failure.InternalFailure._from_json(
                 data, message, response=response
             )
         case "RequestTimeoutException":
-            raise capo_sagemaker_inference_router_runtime.errors.request_timeout_exception.RequestTimeoutException.from_json(
+            raise capo_sagemaker_inference_router_runtime.errors.request_timeout_exception.RequestTimeoutException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_sagemaker_inference_router_runtime.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_sagemaker_inference_router_runtime.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_sagemaker_inference_router_runtime.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_sagemaker_inference_router_runtime.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_sagemaker_inference_router_runtime.errors.validation_exception.ValidationException.from_json(
+            raise capo_sagemaker_inference_router_runtime.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -72,7 +72,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_sagemaker_inference_router_runtime.types.invoke_inference_router_async_output.InvokeInferenceRouterAsyncOutput:
-    out: capo_sagemaker_inference_router_runtime.types.invoke_inference_router_async_output.InvokeInferenceRouterAsyncOutput = capo_sagemaker_inference_router_runtime.types.invoke_inference_router_async_output.deserialize_json(
+    out: capo_sagemaker_inference_router_runtime.types.invoke_inference_router_async_output.InvokeInferenceRouterAsyncOutput = capo_sagemaker_inference_router_runtime.types.invoke_inference_router_async_output._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     if "X-Amzn-SageMaker-OutputLocation" in response.headers:
@@ -85,7 +85,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_sagemaker_inference_router_runtime.types.invoke_inference_router_async_output.InvokeInferenceRouterAsyncOutput:
-    out: capo_sagemaker_inference_router_runtime.types.invoke_inference_router_async_output.InvokeInferenceRouterAsyncOutput = capo_sagemaker_inference_router_runtime.types.invoke_inference_router_async_output.deserialize_json(
+    out: capo_sagemaker_inference_router_runtime.types.invoke_inference_router_async_output.InvokeInferenceRouterAsyncOutput = capo_sagemaker_inference_router_runtime.types.invoke_inference_router_async_output._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     if "X-Amzn-SageMaker-OutputLocation" in response.headers:

@@ -11,10 +11,10 @@ ContextAttributesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContextAttributesList) -> list:
+def _serialize_json(value: ContextAttributesList) -> list:
     import capo_lakeformation.types.context_attribute
 
     out: list = []
     for item in value:
-        out.append(capo_lakeformation.types.context_attribute.serialize_json(item))
+        out.append(capo_lakeformation.types.context_attribute._serialize_json(item))
     return out

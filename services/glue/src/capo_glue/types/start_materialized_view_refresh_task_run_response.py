@@ -14,7 +14,9 @@ class StartMaterializedViewRefreshTaskRunResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartMaterializedViewRefreshTaskRunResponse:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> StartMaterializedViewRefreshTaskRunResponse:
     out: StartMaterializedViewRefreshTaskRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("MaterializedViewRefreshTaskRunId") is not None:
         out["materialized_view_refresh_task_run_id"] = data[

@@ -14,25 +14,25 @@ class CreateOAuth2TokenRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateOAuth2TokenRequest) -> dict:
+def _serialize_json(value: CreateOAuth2TokenRequest) -> dict:
     out: dict = {}
     import capo_signin.types.create_o_auth2_token_request_body
 
     out["tokenInput"] = (
-        capo_signin.types.create_o_auth2_token_request_body.serialize_json(
+        capo_signin.types.create_o_auth2_token_request_body._serialize_json(
             value["token_input"]
         )
     )
     return out
 
 
-def redact_sensitive(value: CreateOAuth2TokenRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateOAuth2TokenRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "token_input" in value:
         import capo_signin.types.create_o_auth2_token_request_body
 
         out["token_input"] = (
-            capo_signin.types.create_o_auth2_token_request_body.redact_sensitive(
+            capo_signin.types.create_o_auth2_token_request_body._redact_sensitive(
                 value["token_input"]
             )
         )

@@ -41,31 +41,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_elasticsearch_service.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_elasticsearch_service.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "BaseException":
-            raise capo_elasticsearch_service.errors.base_exception.BaseException.from_json(
+            raise capo_elasticsearch_service.errors.base_exception.BaseException._from_json(
                 data, message, response=response
             )
         case "InternalException":
-            raise capo_elasticsearch_service.errors.internal_exception.InternalException.from_json(
+            raise capo_elasticsearch_service.errors.internal_exception.InternalException._from_json(
                 data, message, response=response
             )
         case "InvalidTypeException":
-            raise capo_elasticsearch_service.errors.invalid_type_exception.InvalidTypeException.from_json(
+            raise capo_elasticsearch_service.errors.invalid_type_exception.InvalidTypeException._from_json(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_elasticsearch_service.errors.limit_exceeded_exception.LimitExceededException.from_json(
+            raise capo_elasticsearch_service.errors.limit_exceeded_exception.LimitExceededException._from_json(
                 data, message, response=response
             )
         case "ResourceAlreadyExistsException":
-            raise capo_elasticsearch_service.errors.resource_already_exists_exception.ResourceAlreadyExistsException.from_json(
+            raise capo_elasticsearch_service.errors.resource_already_exists_exception.ResourceAlreadyExistsException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_elasticsearch_service.errors.validation_exception.ValidationException.from_json(
+            raise capo_elasticsearch_service.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -75,7 +75,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_elasticsearch_service.types.create_package_response.CreatePackageResponse:
-    out: capo_elasticsearch_service.types.create_package_response.CreatePackageResponse = capo_elasticsearch_service.types.create_package_response.deserialize_json(
+    out: capo_elasticsearch_service.types.create_package_response.CreatePackageResponse = capo_elasticsearch_service.types.create_package_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -84,7 +84,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_elasticsearch_service.types.create_package_response.CreatePackageResponse:
-    out: capo_elasticsearch_service.types.create_package_response.CreatePackageResponse = capo_elasticsearch_service.types.create_package_response.deserialize_json(
+    out: capo_elasticsearch_service.types.create_package_response.CreatePackageResponse = capo_elasticsearch_service.types.create_package_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -136,7 +136,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_elasticsearch_service.types.create_package_request.serialize_json(input_),
+        capo_elasticsearch_service.types.create_package_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

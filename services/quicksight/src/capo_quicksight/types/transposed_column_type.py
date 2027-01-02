@@ -9,9 +9,9 @@ TransposedColumnType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransposedColumnType) -> str:
+def _serialize_json(value: TransposedColumnType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TransposedColumnType:
+def _deserialize_json(data: str) -> TransposedColumnType:
     return cast(TransposedColumnType, data)

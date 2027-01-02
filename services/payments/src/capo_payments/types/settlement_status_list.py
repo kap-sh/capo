@@ -11,10 +11,10 @@ SettlementStatusList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SettlementStatusList) -> list:
+def _serialize_aws_json_1_0(value: SettlementStatusList) -> list:
     import capo_payments.types.settlement_status
 
     out: list = []
     for item in value:
-        out.append(capo_payments.types.settlement_status.serialize_aws_json_1_0(item))
+        out.append(capo_payments.types.settlement_status._serialize_aws_json_1_0(item))
     return out

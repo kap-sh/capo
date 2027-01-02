@@ -14,11 +14,11 @@ class AccessBudgetsPrivacyTemplateUpdateParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessBudgetsPrivacyTemplateUpdateParameters) -> dict:
+def _serialize_json(value: AccessBudgetsPrivacyTemplateUpdateParameters) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.budget_parameters
 
-    out["budgetParameters"] = capo_cleanrooms.types.budget_parameters.serialize_json(
+    out["budgetParameters"] = capo_cleanrooms.types.budget_parameters._serialize_json(
         value["budget_parameters"]
     )
     return out

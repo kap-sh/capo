@@ -9,9 +9,9 @@ ContentDataSourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentDataSourceType) -> str:
+def _serialize_json(value: ContentDataSourceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ContentDataSourceType:
+def _deserialize_json(data: str) -> ContentDataSourceType:
     return cast(ContentDataSourceType, data)

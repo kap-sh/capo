@@ -21,13 +21,13 @@ class DetachAndDeleteS3AccessPointResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DetachAndDeleteS3AccessPointResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DetachAndDeleteS3AccessPointResponse:
     out: DetachAndDeleteS3AccessPointResponse = {}  # type: ignore[typeddict-item]
     if data.get("Lifecycle") is not None:
         import capo_fsx.types.s3_access_point_attachment_lifecycle
 
         out["lifecycle"] = (
-            capo_fsx.types.s3_access_point_attachment_lifecycle.deserialize_aws_json_1_1(
+            capo_fsx.types.s3_access_point_attachment_lifecycle._deserialize_aws_json_1_1(
                 data["Lifecycle"]
             )
         )

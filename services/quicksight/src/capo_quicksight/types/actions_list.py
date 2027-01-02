@@ -11,9 +11,9 @@ ActionsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionsList) -> list:
+def _serialize_json(value: ActionsList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ActionsList:
+def _deserialize_json(data: list) -> ActionsList:
     return [item for item in data if item is not None]

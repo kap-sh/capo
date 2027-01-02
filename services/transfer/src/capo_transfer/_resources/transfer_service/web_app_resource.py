@@ -95,7 +95,7 @@ class WebAppResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateWebApp")
         )
         input_: capo_transfer.types.create_web_app_request.CreateWebAppRequest = {
@@ -154,7 +154,7 @@ class WebAppResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeWebApp")
         )
         input_: capo_transfer.types.describe_web_app_request.DescribeWebAppRequest = {
@@ -218,7 +218,7 @@ class WebAppResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateWebApp")
         )
         input_: capo_transfer.types.update_web_app_request.UpdateWebAppRequest = {
@@ -273,7 +273,7 @@ class WebAppResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteWebApp")
         )
         input_: capo_transfer.types.delete_web_app_request.DeleteWebAppRequest = {
@@ -323,7 +323,7 @@ class WebAppResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListWebApps")
         )
         input_: capo_transfer.types.list_web_apps_request.ListWebAppsRequest = {}
@@ -396,7 +396,7 @@ class AsyncWebAppResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateWebApp")
         )
         input_: capo_transfer.types.create_web_app_request.CreateWebAppRequest = {
@@ -456,7 +456,7 @@ class AsyncWebAppResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeWebApp")
         )
         input_: capo_transfer.types.describe_web_app_request.DescribeWebAppRequest = {
@@ -521,7 +521,7 @@ class AsyncWebAppResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateWebApp")
         )
         input_: capo_transfer.types.update_web_app_request.UpdateWebAppRequest = {
@@ -577,7 +577,7 @@ class AsyncWebAppResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteWebApp")
         )
         input_: capo_transfer.types.delete_web_app_request.DeleteWebAppRequest = {
@@ -628,7 +628,7 @@ class AsyncWebAppResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListWebApps")
         )
         input_: capo_transfer.types.list_web_apps_request.ListWebAppsRequest = {}

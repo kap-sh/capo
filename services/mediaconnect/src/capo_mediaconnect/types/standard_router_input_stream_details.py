@@ -18,7 +18,7 @@ class StandardRouterInputStreamDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StandardRouterInputStreamDetails:
+def _deserialize_json(data: dict) -> StandardRouterInputStreamDetails:
     out: StandardRouterInputStreamDetails = {}  # type: ignore[typeddict-item]
     if data.get("sourceIpAddress") is not None:
         out["source_ip_address"] = data["sourceIpAddress"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> StandardRouterInputStreamDetails:
         import capo_mediaconnect.types.rtmp_push_stream_details
 
         out["rtmp_push"] = (
-            capo_mediaconnect.types.rtmp_push_stream_details.deserialize_json(
+            capo_mediaconnect.types.rtmp_push_stream_details._deserialize_json(
                 data["rtmpPush"]
             )
         )

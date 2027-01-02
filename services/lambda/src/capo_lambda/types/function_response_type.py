@@ -6,9 +6,9 @@ FunctionResponseType: TypeAlias = Literal["ReportBatchItemFailures",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionResponseType) -> str:
+def _serialize_json(value: FunctionResponseType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FunctionResponseType:
+def _deserialize_json(data: str) -> FunctionResponseType:
     return cast(FunctionResponseType, data)

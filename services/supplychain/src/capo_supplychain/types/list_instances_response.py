@@ -19,12 +19,12 @@ class ListInstancesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListInstancesResponse:
+def _deserialize_json(data: dict) -> ListInstancesResponse:
     out: ListInstancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("instances") is not None:
         import capo_supplychain.types.instance_list
 
-        out["instances"] = capo_supplychain.types.instance_list.deserialize_json(
+        out["instances"] = capo_supplychain.types.instance_list._deserialize_json(
             data["instances"]
         )
     else:

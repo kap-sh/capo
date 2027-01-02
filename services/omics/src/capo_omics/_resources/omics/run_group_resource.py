@@ -92,7 +92,7 @@ class RunGroupResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateRunGroup")
         )
         input_: capo_omics.types.create_run_group_request.CreateRunGroupRequest = {
@@ -156,7 +156,7 @@ class RunGroupResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetRunGroup")
         )
         input_: capo_omics.types.get_run_group_request.GetRunGroupRequest = {"id": id}
@@ -214,7 +214,7 @@ class RunGroupResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateRunGroup")
         )
         input_: capo_omics.types.update_run_group_request.UpdateRunGroupRequest = {
@@ -274,7 +274,7 @@ class RunGroupResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRunGroup")
         )
         input_: capo_omics.types.delete_run_group_request.DeleteRunGroupRequest = {
@@ -332,7 +332,7 @@ class RunGroupResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRunGroups")
         )
         input_: capo_omics.types.list_run_groups_request.ListRunGroupsRequest = {}
@@ -408,7 +408,7 @@ class AsyncRunGroupResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateRunGroup")
         )
         input_: capo_omics.types.create_run_group_request.CreateRunGroupRequest = {
@@ -473,7 +473,7 @@ class AsyncRunGroupResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetRunGroup")
         )
         input_: capo_omics.types.get_run_group_request.GetRunGroupRequest = {"id": id}
@@ -532,7 +532,7 @@ class AsyncRunGroupResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateRunGroup")
         )
         input_: capo_omics.types.update_run_group_request.UpdateRunGroupRequest = {
@@ -593,7 +593,7 @@ class AsyncRunGroupResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRunGroup")
         )
         input_: capo_omics.types.delete_run_group_request.DeleteRunGroupRequest = {
@@ -652,7 +652,7 @@ class AsyncRunGroupResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRunGroups")
         )
         input_: capo_omics.types.list_run_groups_request.ListRunGroupsRequest = {}

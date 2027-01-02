@@ -32,7 +32,7 @@ KeyUsageProperty: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KeyUsageProperty) -> dict:
+def _serialize_json(value: KeyUsageProperty) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"KeyUsageProperty: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: KeyUsageProperty) -> dict:
         import capo_pca_connector_ad.types.key_usage_property_type
 
         return {
-            "PropertyType": capo_pca_connector_ad.types.key_usage_property_type.serialize_json(
+            "PropertyType": capo_pca_connector_ad.types.key_usage_property_type._serialize_json(
                 value["PropertyType"]
             )
         }
@@ -49,7 +49,7 @@ def serialize_json(value: KeyUsageProperty) -> dict:
         import capo_pca_connector_ad.types.key_usage_property_flags
 
         return {
-            "PropertyFlags": capo_pca_connector_ad.types.key_usage_property_flags.serialize_json(
+            "PropertyFlags": capo_pca_connector_ad.types.key_usage_property_flags._serialize_json(
                 value["PropertyFlags"]
             )
         }
@@ -57,12 +57,12 @@ def serialize_json(value: KeyUsageProperty) -> dict:
         raise SerializationError("KeyUsageProperty: no variant present")
 
 
-def deserialize_json(data: dict) -> KeyUsageProperty:
+def _deserialize_json(data: dict) -> KeyUsageProperty:
     if data.get("PropertyType") is not None:
         import capo_pca_connector_ad.types.key_usage_property_type
 
         return {
-            "PropertyType": capo_pca_connector_ad.types.key_usage_property_type.deserialize_json(
+            "PropertyType": capo_pca_connector_ad.types.key_usage_property_type._deserialize_json(
                 data["PropertyType"]
             )
         }
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> KeyUsageProperty:
         import capo_pca_connector_ad.types.key_usage_property_flags
 
         return {
-            "PropertyFlags": capo_pca_connector_ad.types.key_usage_property_flags.deserialize_json(
+            "PropertyFlags": capo_pca_connector_ad.types.key_usage_property_flags._deserialize_json(
                 data["PropertyFlags"]
             )
         }

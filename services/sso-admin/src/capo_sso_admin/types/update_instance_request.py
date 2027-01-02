@@ -29,7 +29,7 @@ class UpdateInstanceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateInstanceRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateInstanceRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: UpdateInstanceRequest) -> dict:
         import capo_sso_admin.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_sso_admin.types.encryption_configuration.serialize_aws_json_1_1(
+            capo_sso_admin.types.encryption_configuration._serialize_aws_json_1_1(
                 value["encryption_configuration"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: UpdateInstanceRequest) -> dict:
         import capo_sso_admin.types.network_configuration_info
 
         out["NetworkConfiguration"] = (
-            capo_sso_admin.types.network_configuration_info.serialize_aws_json_1_1(
+            capo_sso_admin.types.network_configuration_info._serialize_aws_json_1_1(
                 value["network_configuration"]
             )
         )

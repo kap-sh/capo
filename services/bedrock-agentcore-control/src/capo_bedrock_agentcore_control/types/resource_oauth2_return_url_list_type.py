@@ -11,9 +11,9 @@ ResourceOauth2ReturnUrlListType: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceOauth2ReturnUrlListType) -> list:
+def _serialize_json(value: ResourceOauth2ReturnUrlListType) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ResourceOauth2ReturnUrlListType:
+def _deserialize_json(data: list) -> ResourceOauth2ReturnUrlListType:
     return [item for item in data if item is not None]

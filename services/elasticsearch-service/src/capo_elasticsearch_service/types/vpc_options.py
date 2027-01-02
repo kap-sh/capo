@@ -18,19 +18,19 @@ class VPCOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VPCOptions) -> dict:
+def _serialize_json(value: VPCOptions) -> dict:
     out: dict = {}
     if "subnet_ids" in value:
         import capo_elasticsearch_service.types.string_list
 
-        out["SubnetIds"] = capo_elasticsearch_service.types.string_list.serialize_json(
+        out["SubnetIds"] = capo_elasticsearch_service.types.string_list._serialize_json(
             value["subnet_ids"]
         )
     if "security_group_ids" in value:
         import capo_elasticsearch_service.types.string_list
 
         out["SecurityGroupIds"] = (
-            capo_elasticsearch_service.types.string_list.serialize_json(
+            capo_elasticsearch_service.types.string_list._serialize_json(
                 value["security_group_ids"]
             )
         )

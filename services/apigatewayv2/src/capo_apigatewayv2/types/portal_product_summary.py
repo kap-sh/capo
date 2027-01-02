@@ -39,7 +39,7 @@ class PortalProductSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PortalProductSummary:
+def _deserialize_json(data: dict) -> PortalProductSummary:
     out: PortalProductSummary = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:
         out["description"] = data["description"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> PortalProductSummary:
         import capo_apigatewayv2.types.__timestamp_iso8601
 
         out["last_modified"] = (
-            capo_apigatewayv2.types.__timestamp_iso8601.deserialize_json(
+            capo_apigatewayv2.types.__timestamp_iso8601._deserialize_json(
                 data["lastModified"]
             )
         )
@@ -60,5 +60,5 @@ def deserialize_json(data: dict) -> PortalProductSummary:
     if data.get("tags") is not None:
         import capo_apigatewayv2.types.tags
 
-        out["tags"] = capo_apigatewayv2.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_apigatewayv2.types.tags._deserialize_json(data["tags"])
     return out

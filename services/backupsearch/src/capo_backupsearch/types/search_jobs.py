@@ -11,12 +11,12 @@ SearchJobs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SearchJobs:
+def _deserialize_json(data: list) -> SearchJobs:
     import capo_backupsearch.types.search_job_summary
 
     out: SearchJobs = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_backupsearch.types.search_job_summary.deserialize_json(item))
+        out.append(capo_backupsearch.types.search_job_summary._deserialize_json(item))
     return out

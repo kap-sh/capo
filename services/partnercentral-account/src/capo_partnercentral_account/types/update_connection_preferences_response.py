@@ -31,7 +31,7 @@ class UpdateConnectionPreferencesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateConnectionPreferencesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateConnectionPreferencesResponse:
     out: UpdateConnectionPreferencesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:
         out["catalog"] = data["Catalog"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateConnectionPreferencesResponse:
         import capo_partnercentral_account.types.access_type
 
         out["access_type"] = (
-            capo_partnercentral_account.types.access_type.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.access_type._deserialize_aws_json_1_0(
                 data["AccessType"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateConnectionPreferencesResponse:
         import capo_partnercentral_account.types.participant_identifier_list
 
         out["excluded_participant_ids"] = (
-            capo_partnercentral_account.types.participant_identifier_list.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.participant_identifier_list._deserialize_aws_json_1_0(
                 data["ExcludedParticipantIds"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateConnectionPreferencesResponse:
         import capo_partnercentral_account.types.date_time
 
         out["updated_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._deserialize_aws_json_1_0(
                 data["UpdatedAt"]
             )
         )

@@ -31,7 +31,7 @@ class UpdateFilterRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFilterRequest) -> dict:
+def _serialize_json(value: UpdateFilterRequest) -> dict:
     out: dict = {}
     if "action" in value:
         out["action"] = value["action"]
@@ -40,7 +40,7 @@ def serialize_json(value: UpdateFilterRequest) -> dict:
     if "filter_criteria" in value:
         import capo_inspector2.types.filter_criteria
 
-        out["filterCriteria"] = capo_inspector2.types.filter_criteria.serialize_json(
+        out["filterCriteria"] = capo_inspector2.types.filter_criteria._serialize_json(
             value["filter_criteria"]
         )
     if "name" in value:

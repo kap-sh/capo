@@ -17,7 +17,7 @@ class RegisteredCustomerManagedKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisteredCustomerManagedKey) -> dict:
+def _serialize_json(value: RegisteredCustomerManagedKey) -> dict:
     out: dict = {}
     if "key_arn" in value:
         out["KeyArn"] = value["key_arn"]
@@ -25,7 +25,7 @@ def serialize_json(value: RegisteredCustomerManagedKey) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RegisteredCustomerManagedKey:
+def _deserialize_json(data: dict) -> RegisteredCustomerManagedKey:
     out: RegisteredCustomerManagedKey = {}  # type: ignore[typeddict-item]
     if data.get("KeyArn") is not None:
         out["key_arn"] = data["KeyArn"]

@@ -18,14 +18,14 @@ class GetIdentityVerificationAttributesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetIdentityVerificationAttributesResponse:
+def _deserialize_query(el: Element) -> GetIdentityVerificationAttributesResponse:
     out: GetIdentityVerificationAttributesResponse = {}  # type: ignore[typeddict-item]
     child_verification_attributes = el.find("VerificationAttributes")
     if child_verification_attributes is not None:
         import capo_ses.types.verification_attributes
 
         out["verification_attributes"] = (
-            capo_ses.types.verification_attributes.deserialize_query(
+            capo_ses.types.verification_attributes._deserialize_query(
                 child_verification_attributes
             )
         )

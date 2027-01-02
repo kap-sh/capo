@@ -17,28 +17,28 @@ class CreateExportJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateExportJobRequest) -> dict:
+def _serialize_json(value: CreateExportJobRequest) -> dict:
     out: dict = {}
     import capo_sesv2.types.export_data_source
 
-    out["ExportDataSource"] = capo_sesv2.types.export_data_source.serialize_json(
+    out["ExportDataSource"] = capo_sesv2.types.export_data_source._serialize_json(
         value["export_data_source"]
     )
     import capo_sesv2.types.export_destination
 
-    out["ExportDestination"] = capo_sesv2.types.export_destination.serialize_json(
+    out["ExportDestination"] = capo_sesv2.types.export_destination._serialize_json(
         value["export_destination"]
     )
     return out
 
 
-def redact_sensitive(value: CreateExportJobRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateExportJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "export_data_source" in value:
         import capo_sesv2.types.export_data_source
 
         out["export_data_source"] = (
-            capo_sesv2.types.export_data_source.redact_sensitive(
+            capo_sesv2.types.export_data_source._redact_sensitive(
                 value["export_data_source"]
             )
         )

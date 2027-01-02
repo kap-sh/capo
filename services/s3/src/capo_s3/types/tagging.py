@@ -16,8 +16,8 @@ class Tagging(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Tagging, parent: Element, tag: str) -> None:
+def _serialize_xml(value: Tagging, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.tag_set
 
-    capo_s3.types.tag_set.serialize_xml(value["tag_set"], el, "TagSet")
+    capo_s3.types.tag_set._serialize_xml(value["tag_set"], el, "TagSet")

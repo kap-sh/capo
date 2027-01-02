@@ -19,29 +19,29 @@ class AggregationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AggregationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: AggregationConfiguration) -> dict:
     out: dict = {}
     import capo_cloudtrail.types.templates
 
-    out["Templates"] = capo_cloudtrail.types.templates.serialize_aws_json_1_1(
+    out["Templates"] = capo_cloudtrail.types.templates._serialize_aws_json_1_1(
         value["templates"]
     )
     import capo_cloudtrail.types.event_category_aggregation
 
     out["EventCategory"] = (
-        capo_cloudtrail.types.event_category_aggregation.serialize_aws_json_1_1(
+        capo_cloudtrail.types.event_category_aggregation._serialize_aws_json_1_1(
             value["event_category"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AggregationConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> AggregationConfiguration:
     out: AggregationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Templates") is not None:
         import capo_cloudtrail.types.templates
 
-        out["templates"] = capo_cloudtrail.types.templates.deserialize_aws_json_1_1(
+        out["templates"] = capo_cloudtrail.types.templates._deserialize_aws_json_1_1(
             data["Templates"]
         )
     else:
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> AggregationConfiguration:
         import capo_cloudtrail.types.event_category_aggregation
 
         out["event_category"] = (
-            capo_cloudtrail.types.event_category_aggregation.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.event_category_aggregation._deserialize_aws_json_1_1(
                 data["EventCategory"]
             )
         )

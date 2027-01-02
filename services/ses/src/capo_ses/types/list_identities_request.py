@@ -20,14 +20,14 @@ class ListIdentitiesRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ListIdentitiesRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "identity_type" in value:
         import capo_ses.types.identity_type
 
-        capo_ses.types.identity_type.serialize_query(
+        capo_ses.types.identity_type._serialize_query(
             value["identity_type"], pairs, f"{key_prefix}IdentityType"
         )
     if "next_token" in value:

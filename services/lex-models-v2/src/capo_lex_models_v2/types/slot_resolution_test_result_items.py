@@ -11,7 +11,7 @@ SlotResolutionTestResultItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SlotResolutionTestResultItems:
+def _deserialize_json(data: list) -> SlotResolutionTestResultItems:
     import capo_lex_models_v2.types.slot_resolution_test_result_item
 
     out: SlotResolutionTestResultItems = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> SlotResolutionTestResultItems:
         if item is None:
             continue
         out.append(
-            capo_lex_models_v2.types.slot_resolution_test_result_item.deserialize_json(
+            capo_lex_models_v2.types.slot_resolution_test_result_item._deserialize_json(
                 item
             )
         )

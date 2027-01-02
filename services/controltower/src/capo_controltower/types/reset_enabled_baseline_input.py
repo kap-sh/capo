@@ -14,7 +14,7 @@ class ResetEnabledBaselineInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResetEnabledBaselineInput) -> dict:
+def _serialize_json(value: ResetEnabledBaselineInput) -> dict:
     out: dict = {}
     out["enabledBaselineIdentifier"] = value["enabled_baseline_identifier"]
     return out

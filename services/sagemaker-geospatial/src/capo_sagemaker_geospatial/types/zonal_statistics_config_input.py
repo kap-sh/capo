@@ -27,13 +27,13 @@ class ZonalStatisticsConfigInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ZonalStatisticsConfigInput) -> dict:
+def _serialize_json(value: ZonalStatisticsConfigInput) -> dict:
     out: dict = {}
     out["ZoneS3Path"] = value["zone_s3_path"]
     import capo_sagemaker_geospatial.types.zonal_statistics_list_input
 
     out["Statistics"] = (
-        capo_sagemaker_geospatial.types.zonal_statistics_list_input.serialize_json(
+        capo_sagemaker_geospatial.types.zonal_statistics_list_input._serialize_json(
             value["statistics"]
         )
     )
@@ -41,7 +41,7 @@ def serialize_json(value: ZonalStatisticsConfigInput) -> dict:
         import capo_sagemaker_geospatial.types.string_list_input
 
         out["TargetBands"] = (
-            capo_sagemaker_geospatial.types.string_list_input.serialize_json(
+            capo_sagemaker_geospatial.types.string_list_input._serialize_json(
                 value["target_bands"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: ZonalStatisticsConfigInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ZonalStatisticsConfigInput:
+def _deserialize_json(data: dict) -> ZonalStatisticsConfigInput:
     out: ZonalStatisticsConfigInput = {}  # type: ignore[typeddict-item]
     if data.get("ZoneS3Path") is not None:
         out["zone_s3_path"] = data["ZoneS3Path"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> ZonalStatisticsConfigInput:
         import capo_sagemaker_geospatial.types.zonal_statistics_list_input
 
         out["statistics"] = (
-            capo_sagemaker_geospatial.types.zonal_statistics_list_input.deserialize_json(
+            capo_sagemaker_geospatial.types.zonal_statistics_list_input._deserialize_json(
                 data["Statistics"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> ZonalStatisticsConfigInput:
         import capo_sagemaker_geospatial.types.string_list_input
 
         out["target_bands"] = (
-            capo_sagemaker_geospatial.types.string_list_input.deserialize_json(
+            capo_sagemaker_geospatial.types.string_list_input._deserialize_json(
                 data["TargetBands"]
             )
         )

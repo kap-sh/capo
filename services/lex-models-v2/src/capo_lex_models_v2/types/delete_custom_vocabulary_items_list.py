@@ -11,12 +11,12 @@ DeleteCustomVocabularyItemsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCustomVocabularyItemsList) -> list:
+def _serialize_json(value: DeleteCustomVocabularyItemsList) -> list:
     import capo_lex_models_v2.types.custom_vocabulary_entry_id
 
     out: list = []
     for item in value:
         out.append(
-            capo_lex_models_v2.types.custom_vocabulary_entry_id.serialize_json(item)
+            capo_lex_models_v2.types.custom_vocabulary_entry_id._serialize_json(item)
         )
     return out

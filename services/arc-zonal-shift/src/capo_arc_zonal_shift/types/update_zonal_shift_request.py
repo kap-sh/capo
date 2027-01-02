@@ -22,7 +22,7 @@ class UpdateZonalShiftRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateZonalShiftRequest) -> dict:
+def _serialize_json(value: UpdateZonalShiftRequest) -> dict:
     out: dict = {}
     if "comment" in value:
         out["comment"] = value["comment"]

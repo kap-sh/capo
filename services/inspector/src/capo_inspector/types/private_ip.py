@@ -16,7 +16,7 @@ class PrivateIp(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PrivateIp:
+def _deserialize_aws_json_1_1(data: dict) -> PrivateIp:
     out: PrivateIp = {}  # type: ignore[typeddict-item]
     if data.get("privateDnsName") is not None:
         out["private_dns_name"] = data["privateDnsName"]

@@ -23,7 +23,7 @@ class StartOpportunityBulkJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartOpportunityBulkJobRequest) -> dict:
+def _serialize_aws_json_1_0(value: StartOpportunityBulkJobRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["ClientToken"] = value["client_token"]
@@ -31,14 +31,14 @@ def serialize_aws_json_1_0(value: StartOpportunityBulkJobRequest) -> dict:
     import capo_partnercentral_selling.types.bulk_file_format
 
     out["FileFormat"] = (
-        capo_partnercentral_selling.types.bulk_file_format.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.bulk_file_format._serialize_aws_json_1_0(
             value["file_format"]
         )
     )
     return out
 
 
-def redact_sensitive(value: StartOpportunityBulkJobRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartOpportunityBulkJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "file_uri" in value:
         out["file_uri"] = "*** Sensitive Data Redacted ***"

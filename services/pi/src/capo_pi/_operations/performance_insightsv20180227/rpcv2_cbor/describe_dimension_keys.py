@@ -36,15 +36,15 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InternalServiceError":
-            raise capo_pi.errors.internal_service_error.InternalServiceError.from_cbor(
+            raise capo_pi.errors.internal_service_error.InternalServiceError._from_cbor(
                 data, message, response=response
             )
         case "InvalidArgumentException":
-            raise capo_pi.errors.invalid_argument_exception.InvalidArgumentException.from_cbor(
+            raise capo_pi.errors.invalid_argument_exception.InvalidArgumentException._from_cbor(
                 data, message, response=response
             )
         case "NotAuthorizedException":
-            raise capo_pi.errors.not_authorized_exception.NotAuthorizedException.from_cbor(
+            raise capo_pi.errors.not_authorized_exception.NotAuthorizedException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -54,7 +54,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_pi.types.describe_dimension_keys_response.DescribeDimensionKeysResponse:
-    out: capo_pi.types.describe_dimension_keys_response.DescribeDimensionKeysResponse = capo_pi.types.describe_dimension_keys_response.deserialize_cbor(
+    out: capo_pi.types.describe_dimension_keys_response.DescribeDimensionKeysResponse = capo_pi.types.describe_dimension_keys_response._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -63,7 +63,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_pi.types.describe_dimension_keys_response.DescribeDimensionKeysResponse:
-    out: capo_pi.types.describe_dimension_keys_response.DescribeDimensionKeysResponse = capo_pi.types.describe_dimension_keys_response.deserialize_cbor(
+    out: capo_pi.types.describe_dimension_keys_response.DescribeDimensionKeysResponse = capo_pi.types.describe_dimension_keys_response._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -118,7 +118,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_pi.types.describe_dimension_keys_request.serialize_cbor(input_)
+        capo_pi.types.describe_dimension_keys_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

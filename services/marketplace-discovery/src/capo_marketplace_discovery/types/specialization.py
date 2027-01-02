@@ -33,7 +33,7 @@ class Specialization(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Specialization:
+def _deserialize_json(data: dict) -> Specialization:
     out: Specialization = {}  # type: ignore[typeddict-item]
     if data.get("specializationId") is not None:
         out["specialization_id"] = data["specializationId"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> Specialization:
         import capo_marketplace_discovery.types.specialization_type_list
 
         out["specialization_types"] = (
-            capo_marketplace_discovery.types.specialization_type_list.deserialize_json(
+            capo_marketplace_discovery.types.specialization_type_list._deserialize_json(
                 data["specializationTypes"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> Specialization:
         import capo_marketplace_discovery.types.case_study_id_list
 
         out["case_study_ids"] = (
-            capo_marketplace_discovery.types.case_study_id_list.deserialize_json(
+            capo_marketplace_discovery.types.case_study_id_list._deserialize_json(
                 data["caseStudyIds"]
             )
         )

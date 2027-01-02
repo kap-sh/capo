@@ -24,7 +24,7 @@ class StartDeploymentConfigurationJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartDeploymentConfigurationJobResponse:
+def _deserialize_json(data: dict) -> StartDeploymentConfigurationJobResponse:
     out: StartDeploymentConfigurationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:
         out["job_id"] = data["jobId"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> StartDeploymentConfigurationJobResponse:
         import capo_marketplace_deployment.types.deployment_configuration_detail
 
         out["configuration"] = (
-            capo_marketplace_deployment.types.deployment_configuration_detail.deserialize_json(
+            capo_marketplace_deployment.types.deployment_configuration_detail._deserialize_json(
                 data["configuration"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> StartDeploymentConfigurationJobResponse:
         import capo_marketplace_deployment.types.deployment_configuration_job_status
 
         out["status"] = (
-            capo_marketplace_deployment.types.deployment_configuration_job_status.deserialize_json(
+            capo_marketplace_deployment.types.deployment_configuration_job_status._deserialize_json(
                 data["status"]
             )
         )

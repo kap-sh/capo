@@ -16,7 +16,7 @@ class InterfaceMappingCreateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InterfaceMappingCreateRequest) -> dict:
+def _serialize_json(value: InterfaceMappingCreateRequest) -> dict:
     out: dict = {}
     if "logical_interface_name" in value:
         out["logicalInterfaceName"] = value["logical_interface_name"]

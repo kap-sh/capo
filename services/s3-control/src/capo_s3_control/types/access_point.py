@@ -46,7 +46,7 @@ class AccessPoint(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> AccessPoint:
+def _deserialize_xml(el: Element) -> AccessPoint:
     out: AccessPoint = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -57,7 +57,7 @@ def deserialize_xml(el: Element) -> AccessPoint:
     if child_network_origin is not None:
         import capo_s3_control.types.network_origin
 
-        out["network_origin"] = capo_s3_control.types.network_origin.deserialize_xml(
+        out["network_origin"] = capo_s3_control.types.network_origin._deserialize_xml(
             child_network_origin
         )
     else:
@@ -71,7 +71,7 @@ def deserialize_xml(el: Element) -> AccessPoint:
         import capo_s3_control.types.vpc_configuration
 
         out["vpc_configuration"] = (
-            capo_s3_control.types.vpc_configuration.deserialize_xml(
+            capo_s3_control.types.vpc_configuration._deserialize_xml(
                 child_vpc_configuration
             )
         )

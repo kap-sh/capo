@@ -9,12 +9,12 @@ class ExecuteOpenCypherExplainQueryOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExecuteOpenCypherExplainQueryOutput:
+def _deserialize_json(data: dict) -> ExecuteOpenCypherExplainQueryOutput:
     out: ExecuteOpenCypherExplainQueryOutput = {}  # type: ignore[typeddict-item]
     if data.get("results") is not None:
         import capo_neptunedata.types._prelude.blob
 
-        out["results"] = capo_neptunedata.types._prelude.blob.deserialize_json(
+        out["results"] = capo_neptunedata.types._prelude.blob._deserialize_json(
             data["results"]
         )
     else:

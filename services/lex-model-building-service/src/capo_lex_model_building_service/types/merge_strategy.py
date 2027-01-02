@@ -9,9 +9,9 @@ MergeStrategy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MergeStrategy) -> str:
+def _serialize_json(value: MergeStrategy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MergeStrategy:
+def _deserialize_json(data: str) -> MergeStrategy:
     return cast(MergeStrategy, data)

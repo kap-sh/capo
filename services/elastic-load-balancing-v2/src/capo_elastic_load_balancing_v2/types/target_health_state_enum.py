@@ -16,9 +16,9 @@ TargetHealthStateEnum: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> TargetHealthStateEnum:
+def _from_query_text(text: str) -> TargetHealthStateEnum:
     return cast(TargetHealthStateEnum, text)
 
 
-def deserialize_query(el: Element) -> TargetHealthStateEnum:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> TargetHealthStateEnum:
+    return _from_query_text(el.text or "")

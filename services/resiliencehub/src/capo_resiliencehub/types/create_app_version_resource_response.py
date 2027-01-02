@@ -22,7 +22,7 @@ class CreateAppVersionResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAppVersionResourceResponse:
+def _deserialize_json(data: dict) -> CreateAppVersionResourceResponse:
     out: CreateAppVersionResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("appArn") is not None:
         out["app_arn"] = data["appArn"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> CreateAppVersionResourceResponse:
         import capo_resiliencehub.types.physical_resource
 
         out["physical_resource"] = (
-            capo_resiliencehub.types.physical_resource.deserialize_json(
+            capo_resiliencehub.types.physical_resource._deserialize_json(
                 data["physicalResource"]
             )
         )

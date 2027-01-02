@@ -17,7 +17,7 @@ class AssociateTrackerConsumerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateTrackerConsumerRequest) -> dict:
+def _serialize_json(value: AssociateTrackerConsumerRequest) -> dict:
     out: dict = {}
     out["ConsumerArn"] = value["consumer_arn"]
     return out

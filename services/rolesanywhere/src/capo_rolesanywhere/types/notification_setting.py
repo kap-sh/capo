@@ -23,7 +23,7 @@ class NotificationSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationSetting) -> dict:
+def _serialize_json(value: NotificationSetting) -> dict:
     out: dict = {}
     out["enabled"] = value["enabled"]
     out["event"] = value["event"]

@@ -66,7 +66,7 @@ class ListedRouterOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListedRouterOutput:
+def _deserialize_json(data: dict) -> ListedRouterOutput:
     out: ListedRouterOutput = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> ListedRouterOutput:
         import capo_mediaconnect.types.router_output_type
 
         out["output_type"] = (
-            capo_mediaconnect.types.router_output_type.deserialize_json(
+            capo_mediaconnect.types.router_output_type._deserialize_json(
                 data["outputType"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> ListedRouterOutput:
     if data.get("state") is not None:
         import capo_mediaconnect.types.router_output_state
 
-        out["state"] = capo_mediaconnect.types.router_output_state.deserialize_json(
+        out["state"] = capo_mediaconnect.types.router_output_state._deserialize_json(
             data["state"]
         )
     else:
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> ListedRouterOutput:
         import capo_mediaconnect.types.router_output_routed_state
 
         out["routed_state"] = (
-            capo_mediaconnect.types.router_output_routed_state.deserialize_json(
+            capo_mediaconnect.types.router_output_routed_state._deserialize_json(
                 data["routedState"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_json(data: dict) -> ListedRouterOutput:
     if data.get("routingScope") is not None:
         import capo_mediaconnect.types.routing_scope
 
-        out["routing_scope"] = capo_mediaconnect.types.routing_scope.deserialize_json(
+        out["routing_scope"] = capo_mediaconnect.types.routing_scope._deserialize_json(
             data["routingScope"]
         )
     else:
@@ -177,7 +177,7 @@ def deserialize_json(data: dict) -> ListedRouterOutput:
         import capo_mediaconnect.types.maintenance_schedule_type
 
         out["maintenance_schedule_type"] = (
-            capo_mediaconnect.types.maintenance_schedule_type.deserialize_json(
+            capo_mediaconnect.types.maintenance_schedule_type._deserialize_json(
                 data["maintenanceScheduleType"]
             )
         )
@@ -185,7 +185,7 @@ def deserialize_json(data: dict) -> ListedRouterOutput:
         import capo_mediaconnect.types.maintenance_schedule
 
         out["maintenance_schedule"] = (
-            capo_mediaconnect.types.maintenance_schedule.deserialize_json(
+            capo_mediaconnect.types.maintenance_schedule._deserialize_json(
                 data["maintenanceSchedule"]
             )
         )

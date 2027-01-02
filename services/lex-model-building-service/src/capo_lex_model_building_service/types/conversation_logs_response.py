@@ -21,13 +21,13 @@ class ConversationLogsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConversationLogsResponse:
+def _deserialize_json(data: dict) -> ConversationLogsResponse:
     out: ConversationLogsResponse = {}  # type: ignore[typeddict-item]
     if data.get("logSettings") is not None:
         import capo_lex_model_building_service.types.log_settings_response_list
 
         out["log_settings"] = (
-            capo_lex_model_building_service.types.log_settings_response_list.deserialize_json(
+            capo_lex_model_building_service.types.log_settings_response_list._deserialize_json(
                 data["logSettings"]
             )
         )

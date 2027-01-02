@@ -11,13 +11,13 @@ MetaLibraryTemplateButtonInputs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetaLibraryTemplateButtonInputs) -> list:
+def _serialize_json(value: MetaLibraryTemplateButtonInputs) -> list:
     import capo_socialmessaging.types.library_template_button_input
 
     out: list = []
     for item in value:
         out.append(
-            capo_socialmessaging.types.library_template_button_input.serialize_json(
+            capo_socialmessaging.types.library_template_button_input._serialize_json(
                 item
             )
         )

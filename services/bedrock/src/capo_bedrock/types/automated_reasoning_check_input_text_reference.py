@@ -16,14 +16,14 @@ class AutomatedReasoningCheckInputTextReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningCheckInputTextReference:
+def _deserialize_json(data: dict) -> AutomatedReasoningCheckInputTextReference:
     out: AutomatedReasoningCheckInputTextReference = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:
         out["text"] = data["text"]
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AutomatedReasoningCheckInputTextReference,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

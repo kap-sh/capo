@@ -45,7 +45,7 @@ class GetImportJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetImportJobResponse:
+def _deserialize_json(data: dict) -> GetImportJobResponse:
     out: GetImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> GetImportJobResponse:
         import capo_sesv2.types.import_destination
 
         out["import_destination"] = (
-            capo_sesv2.types.import_destination.deserialize_json(
+            capo_sesv2.types.import_destination._deserialize_json(
                 data["ImportDestination"]
             )
         )
@@ -61,32 +61,32 @@ def deserialize_json(data: dict) -> GetImportJobResponse:
         import capo_sesv2.types.import_data_source
 
         out["import_data_source"] = (
-            capo_sesv2.types.import_data_source.deserialize_json(
+            capo_sesv2.types.import_data_source._deserialize_json(
                 data["ImportDataSource"]
             )
         )
     if data.get("FailureInfo") is not None:
         import capo_sesv2.types.failure_info
 
-        out["failure_info"] = capo_sesv2.types.failure_info.deserialize_json(
+        out["failure_info"] = capo_sesv2.types.failure_info._deserialize_json(
             data["FailureInfo"]
         )
     if data.get("JobStatus") is not None:
         import capo_sesv2.types.job_status
 
-        out["job_status"] = capo_sesv2.types.job_status.deserialize_json(
+        out["job_status"] = capo_sesv2.types.job_status._deserialize_json(
             data["JobStatus"]
         )
     if data.get("CreatedTimestamp") is not None:
         import capo_sesv2.types.timestamp
 
-        out["created_timestamp"] = capo_sesv2.types.timestamp.deserialize_json(
+        out["created_timestamp"] = capo_sesv2.types.timestamp._deserialize_json(
             data["CreatedTimestamp"]
         )
     if data.get("CompletedTimestamp") is not None:
         import capo_sesv2.types.timestamp
 
-        out["completed_timestamp"] = capo_sesv2.types.timestamp.deserialize_json(
+        out["completed_timestamp"] = capo_sesv2.types.timestamp._deserialize_json(
             data["CompletedTimestamp"]
         )
     if data.get("ProcessedRecordsCount") is not None:

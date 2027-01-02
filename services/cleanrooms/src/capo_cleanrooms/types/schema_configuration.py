@@ -6,5 +6,5 @@ SchemaConfiguration: TypeAlias = Literal["DIFFERENTIAL_PRIVACY",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SchemaConfiguration:
+def _deserialize_json(data: str) -> SchemaConfiguration:
     return cast(SchemaConfiguration, data)

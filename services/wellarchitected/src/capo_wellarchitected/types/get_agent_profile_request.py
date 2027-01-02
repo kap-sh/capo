@@ -14,6 +14,6 @@ class GetAgentProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAgentProfileRequest) -> dict:
+def _serialize_json(value: GetAgentProfileRequest) -> dict:
     out: dict = {}
     return out

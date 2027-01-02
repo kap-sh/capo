@@ -34,13 +34,13 @@ class AwsCorsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCorsConfiguration) -> dict:
+def _serialize_json(value: AwsCorsConfiguration) -> dict:
     out: dict = {}
     if "allow_origins" in value:
         import capo_securityhub.types.non_empty_string_list
 
         out["AllowOrigins"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["allow_origins"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: AwsCorsConfiguration) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["ExposeHeaders"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["expose_headers"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_json(value: AwsCorsConfiguration) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["AllowMethods"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["allow_methods"]
             )
         )
@@ -68,20 +68,20 @@ def serialize_json(value: AwsCorsConfiguration) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["AllowHeaders"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["allow_headers"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsCorsConfiguration:
+def _deserialize_json(data: dict) -> AwsCorsConfiguration:
     out: AwsCorsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AllowOrigins") is not None:
         import capo_securityhub.types.non_empty_string_list
 
         out["allow_origins"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["AllowOrigins"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> AwsCorsConfiguration:
         import capo_securityhub.types.non_empty_string_list
 
         out["expose_headers"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["ExposeHeaders"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> AwsCorsConfiguration:
         import capo_securityhub.types.non_empty_string_list
 
         out["allow_methods"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["AllowMethods"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> AwsCorsConfiguration:
         import capo_securityhub.types.non_empty_string_list
 
         out["allow_headers"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["AllowHeaders"]
             )
         )

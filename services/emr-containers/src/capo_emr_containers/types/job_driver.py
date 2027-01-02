@@ -21,13 +21,13 @@ class JobDriver(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobDriver) -> dict:
+def _serialize_json(value: JobDriver) -> dict:
     out: dict = {}
     if "spark_submit_job_driver" in value:
         import capo_emr_containers.types.spark_submit_job_driver
 
         out["sparkSubmitJobDriver"] = (
-            capo_emr_containers.types.spark_submit_job_driver.serialize_json(
+            capo_emr_containers.types.spark_submit_job_driver._serialize_json(
                 value["spark_submit_job_driver"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: JobDriver) -> dict:
         import capo_emr_containers.types.spark_sql_job_driver
 
         out["sparkSqlJobDriver"] = (
-            capo_emr_containers.types.spark_sql_job_driver.serialize_json(
+            capo_emr_containers.types.spark_sql_job_driver._serialize_json(
                 value["spark_sql_job_driver"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> JobDriver:
+def _deserialize_json(data: dict) -> JobDriver:
     out: JobDriver = {}  # type: ignore[typeddict-item]
     if data.get("sparkSubmitJobDriver") is not None:
         import capo_emr_containers.types.spark_submit_job_driver
 
         out["spark_submit_job_driver"] = (
-            capo_emr_containers.types.spark_submit_job_driver.deserialize_json(
+            capo_emr_containers.types.spark_submit_job_driver._deserialize_json(
                 data["sparkSubmitJobDriver"]
             )
         )
@@ -56,20 +56,20 @@ def deserialize_json(data: dict) -> JobDriver:
         import capo_emr_containers.types.spark_sql_job_driver
 
         out["spark_sql_job_driver"] = (
-            capo_emr_containers.types.spark_sql_job_driver.deserialize_json(
+            capo_emr_containers.types.spark_sql_job_driver._deserialize_json(
                 data["sparkSqlJobDriver"]
             )
         )
     return out
 
 
-def redact_sensitive(value: JobDriver) -> dict[str, Any]:
+def _redact_sensitive(value: JobDriver) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "spark_submit_job_driver" in value:
         import capo_emr_containers.types.spark_submit_job_driver
 
         out["spark_submit_job_driver"] = (
-            capo_emr_containers.types.spark_submit_job_driver.redact_sensitive(
+            capo_emr_containers.types.spark_submit_job_driver._redact_sensitive(
                 value["spark_submit_job_driver"]
             )
         )
@@ -77,7 +77,7 @@ def redact_sensitive(value: JobDriver) -> dict[str, Any]:
         import capo_emr_containers.types.spark_sql_job_driver
 
         out["spark_sql_job_driver"] = (
-            capo_emr_containers.types.spark_sql_job_driver.redact_sensitive(
+            capo_emr_containers.types.spark_sql_job_driver._redact_sensitive(
                 value["spark_sql_job_driver"]
             )
         )

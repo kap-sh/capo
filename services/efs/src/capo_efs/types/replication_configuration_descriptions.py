@@ -11,7 +11,7 @@ ReplicationConfigurationDescriptions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ReplicationConfigurationDescriptions:
+def _deserialize_json(data: list) -> ReplicationConfigurationDescriptions:
     import capo_efs.types.replication_configuration_description
 
     out: ReplicationConfigurationDescriptions = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ReplicationConfigurationDescriptions:
         if item is None:
             continue
         out.append(
-            capo_efs.types.replication_configuration_description.deserialize_json(item)
+            capo_efs.types.replication_configuration_description._deserialize_json(item)
         )
     return out

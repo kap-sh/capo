@@ -29,7 +29,7 @@ class DestinationTableConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DestinationTableConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DestinationTableConfiguration) -> dict:
     out: dict = {}
     out["DestinationTableName"] = value["destination_table_name"]
     out["DestinationDatabaseName"] = value["destination_database_name"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: DestinationTableConfiguration) -> dict:
         import capo_firehose.types.list_of_non_empty_strings_without_whitespace
 
         out["UniqueKeys"] = (
-            capo_firehose.types.list_of_non_empty_strings_without_whitespace.serialize_aws_json_1_1(
+            capo_firehose.types.list_of_non_empty_strings_without_whitespace._serialize_aws_json_1_1(
                 value["unique_keys"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: DestinationTableConfiguration) -> dict:
         import capo_firehose.types.partition_spec
 
         out["PartitionSpec"] = (
-            capo_firehose.types.partition_spec.serialize_aws_json_1_1(
+            capo_firehose.types.partition_spec._serialize_aws_json_1_1(
                 value["partition_spec"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: DestinationTableConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DestinationTableConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> DestinationTableConfiguration:
     out: DestinationTableConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DestinationTableName") is not None:
         out["destination_table_name"] = data["DestinationTableName"]
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> DestinationTableConfiguration:
         import capo_firehose.types.list_of_non_empty_strings_without_whitespace
 
         out["unique_keys"] = (
-            capo_firehose.types.list_of_non_empty_strings_without_whitespace.deserialize_aws_json_1_1(
+            capo_firehose.types.list_of_non_empty_strings_without_whitespace._deserialize_aws_json_1_1(
                 data["UniqueKeys"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> DestinationTableConfiguration:
         import capo_firehose.types.partition_spec
 
         out["partition_spec"] = (
-            capo_firehose.types.partition_spec.deserialize_aws_json_1_1(
+            capo_firehose.types.partition_spec._deserialize_aws_json_1_1(
                 data["PartitionSpec"]
             )
         )

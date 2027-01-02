@@ -9,5 +9,5 @@ ObservationNumbers: TypeAlias = list["capo_guardduty.types.long.Long"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ObservationNumbers:
+def _deserialize_json(data: list) -> ObservationNumbers:
     return [item for item in data if item is not None]

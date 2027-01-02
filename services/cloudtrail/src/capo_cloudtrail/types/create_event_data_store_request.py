@@ -46,14 +46,14 @@ class CreateEventDataStoreRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateEventDataStoreRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateEventDataStoreRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "advanced_event_selectors" in value:
         import capo_cloudtrail.types.advanced_event_selectors
 
         out["AdvancedEventSelectors"] = (
-            capo_cloudtrail.types.advanced_event_selectors.serialize_aws_json_1_1(
+            capo_cloudtrail.types.advanced_event_selectors._serialize_aws_json_1_1(
                 value["advanced_event_selectors"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: CreateEventDataStoreRequest) -> dict:
     if "tags_list" in value:
         import capo_cloudtrail.types.tags_list
 
-        out["TagsList"] = capo_cloudtrail.types.tags_list.serialize_aws_json_1_1(
+        out["TagsList"] = capo_cloudtrail.types.tags_list._serialize_aws_json_1_1(
             value["tags_list"]
         )
     if "kms_key_id" in value:
@@ -78,7 +78,7 @@ def serialize_aws_json_1_1(value: CreateEventDataStoreRequest) -> dict:
     if "billing_mode" in value:
         import capo_cloudtrail.types.billing_mode
 
-        out["BillingMode"] = capo_cloudtrail.types.billing_mode.serialize_aws_json_1_1(
+        out["BillingMode"] = capo_cloudtrail.types.billing_mode._serialize_aws_json_1_1(
             value["billing_mode"]
         )
     return out

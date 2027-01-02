@@ -86,7 +86,7 @@ class Layout:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateLayout")
         )
         input_: capo_connectcases.types.create_layout_request.CreateLayoutRequest = {
@@ -143,7 +143,7 @@ class Layout:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetLayout")
         )
         input_: capo_connectcases.types.get_layout_request.GetLayoutRequest = {
@@ -209,7 +209,7 @@ class Layout:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateLayout")
         )
         input_: capo_connectcases.types.update_layout_request.UpdateLayoutRequest = {
@@ -272,7 +272,7 @@ class Layout:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteLayout")
         )
         input_: capo_connectcases.types.delete_layout_request.DeleteLayoutRequest = {
@@ -328,7 +328,7 @@ class Layout:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListLayouts")
         )
         input_: capo_connectcases.types.list_layouts_request.ListLayoutsRequest = {
@@ -393,7 +393,7 @@ class AsyncLayout:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateLayout")
         )
         input_: capo_connectcases.types.create_layout_request.CreateLayoutRequest = {
@@ -451,7 +451,7 @@ class AsyncLayout:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetLayout")
         )
         input_: capo_connectcases.types.get_layout_request.GetLayoutRequest = {
@@ -518,7 +518,7 @@ class AsyncLayout:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateLayout")
         )
         input_: capo_connectcases.types.update_layout_request.UpdateLayoutRequest = {
@@ -582,7 +582,7 @@ class AsyncLayout:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteLayout")
         )
         input_: capo_connectcases.types.delete_layout_request.DeleteLayoutRequest = {
@@ -639,7 +639,7 @@ class AsyncLayout:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListLayouts")
         )
         input_: capo_connectcases.types.list_layouts_request.ListLayoutsRequest = {

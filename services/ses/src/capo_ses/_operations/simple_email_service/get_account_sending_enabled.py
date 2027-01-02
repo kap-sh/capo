@@ -40,7 +40,7 @@ def handle_response(
 ):
     root = fromstring(response.read())
     result = root.find("GetAccountSendingEnabledResult")
-    out: capo_ses.types.get_account_sending_enabled_response.GetAccountSendingEnabledResponse = capo_ses.types.get_account_sending_enabled_response.deserialize_query(
+    out: capo_ses.types.get_account_sending_enabled_response.GetAccountSendingEnabledResponse = capo_ses.types.get_account_sending_enabled_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -53,7 +53,7 @@ async def async_handle_response(
 ):
     root = fromstring(await response.aread())
     result = root.find("GetAccountSendingEnabledResult")
-    out: capo_ses.types.get_account_sending_enabled_response.GetAccountSendingEnabledResponse = capo_ses.types.get_account_sending_enabled_response.deserialize_query(
+    out: capo_ses.types.get_account_sending_enabled_response.GetAccountSendingEnabledResponse = capo_ses.types.get_account_sending_enabled_response._deserialize_query(
         result if result is not None else root
     )
     return out

@@ -17,7 +17,7 @@ class AIAdapterS3Entry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIAdapterS3Entry) -> dict:
+def _serialize_aws_json_1_1(value: AIAdapterS3Entry) -> dict:
     out: dict = {}
     if "adapter_id" in value:
         out["AdapterId"] = value["adapter_id"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: AIAdapterS3Entry) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AIAdapterS3Entry:
+def _deserialize_aws_json_1_1(data: dict) -> AIAdapterS3Entry:
     out: AIAdapterS3Entry = {}  # type: ignore[typeddict-item]
     if data.get("AdapterId") is not None:
         out["adapter_id"] = data["AdapterId"]

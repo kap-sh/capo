@@ -6,9 +6,9 @@ RecommendationStepType: TypeAlias = Literal["BENCHMARK",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecommendationStepType) -> str:
+def _serialize_aws_json_1_1(value: RecommendationStepType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> RecommendationStepType:
+def _deserialize_aws_json_1_1(data: str) -> RecommendationStepType:
     return cast(RecommendationStepType, data)

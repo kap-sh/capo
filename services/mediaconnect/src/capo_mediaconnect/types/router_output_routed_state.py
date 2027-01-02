@@ -10,5 +10,5 @@ RouterOutputRoutedState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RouterOutputRoutedState:
+def _deserialize_json(data: str) -> RouterOutputRoutedState:
     return cast(RouterOutputRoutedState, data)

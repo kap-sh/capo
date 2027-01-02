@@ -29,7 +29,7 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "OperationNotPermittedException":
-            raise capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException.from_cbor(
+            raise capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -39,7 +39,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_appstream.types.list_export_image_tasks_result.ListExportImageTasksResult:
-    out: capo_appstream.types.list_export_image_tasks_result.ListExportImageTasksResult = capo_appstream.types.list_export_image_tasks_result.deserialize_cbor(
+    out: capo_appstream.types.list_export_image_tasks_result.ListExportImageTasksResult = capo_appstream.types.list_export_image_tasks_result._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -48,7 +48,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_appstream.types.list_export_image_tasks_result.ListExportImageTasksResult:
-    out: capo_appstream.types.list_export_image_tasks_result.ListExportImageTasksResult = capo_appstream.types.list_export_image_tasks_result.deserialize_cbor(
+    out: capo_appstream.types.list_export_image_tasks_result.ListExportImageTasksResult = capo_appstream.types.list_export_image_tasks_result._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -103,7 +103,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_appstream.types.list_export_image_tasks_request.serialize_cbor(input_)
+        capo_appstream.types.list_export_image_tasks_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

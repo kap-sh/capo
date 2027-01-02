@@ -11,7 +11,7 @@ ProductCodeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProductCodeList:
+def _deserialize_json(data: list) -> ProductCodeList:
     import capo_imagebuilder.types.product_code_list_item
 
     out: ProductCodeList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ProductCodeList:
         if item is None:
             continue
         out.append(
-            capo_imagebuilder.types.product_code_list_item.deserialize_json(item)
+            capo_imagebuilder.types.product_code_list_item._deserialize_json(item)
         )
     return out

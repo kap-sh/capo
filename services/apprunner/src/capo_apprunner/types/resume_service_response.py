@@ -19,12 +19,12 @@ class ResumeServiceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ResumeServiceResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ResumeServiceResponse:
     out: ResumeServiceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Service") is not None:
         import capo_apprunner.types.service
 
-        out["service"] = capo_apprunner.types.service.deserialize_aws_json_1_0(
+        out["service"] = capo_apprunner.types.service._deserialize_aws_json_1_0(
             data["Service"]
         )
     else:
@@ -34,10 +34,12 @@ def deserialize_aws_json_1_0(data: dict) -> ResumeServiceResponse:
     return out
 
 
-def redact_sensitive(value: ResumeServiceResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ResumeServiceResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "service" in value:
         import capo_apprunner.types.service
 
-        out["service"] = capo_apprunner.types.service.redact_sensitive(value["service"])
+        out["service"] = capo_apprunner.types.service._redact_sensitive(
+            value["service"]
+        )
     return out

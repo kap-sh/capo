@@ -10,9 +10,9 @@ Av1SpatialAdaptiveQuantization: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Av1SpatialAdaptiveQuantization) -> str:
+def _serialize_json(value: Av1SpatialAdaptiveQuantization) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Av1SpatialAdaptiveQuantization:
+def _deserialize_json(data: str) -> Av1SpatialAdaptiveQuantization:
     return cast(Av1SpatialAdaptiveQuantization, data)

@@ -11,12 +11,12 @@ DomainIspPlacements: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DomainIspPlacements:
+def _deserialize_json(data: list) -> DomainIspPlacements:
     import capo_sesv2.types.domain_isp_placement
 
     out: DomainIspPlacements = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sesv2.types.domain_isp_placement.deserialize_json(item))
+        out.append(capo_sesv2.types.domain_isp_placement._deserialize_json(item))
     return out

@@ -38,7 +38,7 @@ class AwsEcsTaskDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcsTaskDetails) -> dict:
+def _serialize_json(value: AwsEcsTaskDetails) -> dict:
     out: dict = {}
     if "cluster_arn" in value:
         out["ClusterArn"] = value["cluster_arn"]
@@ -58,7 +58,7 @@ def serialize_json(value: AwsEcsTaskDetails) -> dict:
         import capo_securityhub.types.aws_ecs_task_volume_details_list
 
         out["Volumes"] = (
-            capo_securityhub.types.aws_ecs_task_volume_details_list.serialize_json(
+            capo_securityhub.types.aws_ecs_task_volume_details_list._serialize_json(
                 value["volumes"]
             )
         )
@@ -66,14 +66,14 @@ def serialize_json(value: AwsEcsTaskDetails) -> dict:
         import capo_securityhub.types.aws_ecs_container_details_list
 
         out["Containers"] = (
-            capo_securityhub.types.aws_ecs_container_details_list.serialize_json(
+            capo_securityhub.types.aws_ecs_container_details_list._serialize_json(
                 value["containers"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsEcsTaskDetails:
+def _deserialize_json(data: dict) -> AwsEcsTaskDetails:
     out: AwsEcsTaskDetails = {}  # type: ignore[typeddict-item]
     if data.get("ClusterArn") is not None:
         out["cluster_arn"] = data["ClusterArn"]
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> AwsEcsTaskDetails:
         import capo_securityhub.types.aws_ecs_task_volume_details_list
 
         out["volumes"] = (
-            capo_securityhub.types.aws_ecs_task_volume_details_list.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_volume_details_list._deserialize_json(
                 data["Volumes"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> AwsEcsTaskDetails:
         import capo_securityhub.types.aws_ecs_container_details_list
 
         out["containers"] = (
-            capo_securityhub.types.aws_ecs_container_details_list.deserialize_json(
+            capo_securityhub.types.aws_ecs_container_details_list._deserialize_json(
                 data["Containers"]
             )
         )

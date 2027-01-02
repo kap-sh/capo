@@ -34,30 +34,30 @@ class ColumnConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnConfiguration) -> dict:
+def _serialize_json(value: ColumnConfiguration) -> dict:
     out: dict = {}
     import capo_quicksight.types.column_identifier
 
-    out["Column"] = capo_quicksight.types.column_identifier.serialize_json(
+    out["Column"] = capo_quicksight.types.column_identifier._serialize_json(
         value["column"]
     )
     if "format_configuration" in value:
         import capo_quicksight.types.format_configuration
 
         out["FormatConfiguration"] = (
-            capo_quicksight.types.format_configuration.serialize_json(
+            capo_quicksight.types.format_configuration._serialize_json(
                 value["format_configuration"]
             )
         )
     if "role" in value:
         import capo_quicksight.types.column_role
 
-        out["Role"] = capo_quicksight.types.column_role.serialize_json(value["role"])
+        out["Role"] = capo_quicksight.types.column_role._serialize_json(value["role"])
     if "colors_configuration" in value:
         import capo_quicksight.types.colors_configuration
 
         out["ColorsConfiguration"] = (
-            capo_quicksight.types.colors_configuration.serialize_json(
+            capo_quicksight.types.colors_configuration._serialize_json(
                 value["colors_configuration"]
             )
         )
@@ -65,19 +65,19 @@ def serialize_json(value: ColumnConfiguration) -> dict:
         import capo_quicksight.types.decal_settings_configuration
 
         out["DecalSettingsConfiguration"] = (
-            capo_quicksight.types.decal_settings_configuration.serialize_json(
+            capo_quicksight.types.decal_settings_configuration._serialize_json(
                 value["decal_settings_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ColumnConfiguration:
+def _deserialize_json(data: dict) -> ColumnConfiguration:
     out: ColumnConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Column") is not None:
         import capo_quicksight.types.column_identifier
 
-        out["column"] = capo_quicksight.types.column_identifier.deserialize_json(
+        out["column"] = capo_quicksight.types.column_identifier._deserialize_json(
             data["Column"]
         )
     else:
@@ -86,19 +86,19 @@ def deserialize_json(data: dict) -> ColumnConfiguration:
         import capo_quicksight.types.format_configuration
 
         out["format_configuration"] = (
-            capo_quicksight.types.format_configuration.deserialize_json(
+            capo_quicksight.types.format_configuration._deserialize_json(
                 data["FormatConfiguration"]
             )
         )
     if data.get("Role") is not None:
         import capo_quicksight.types.column_role
 
-        out["role"] = capo_quicksight.types.column_role.deserialize_json(data["Role"])
+        out["role"] = capo_quicksight.types.column_role._deserialize_json(data["Role"])
     if data.get("ColorsConfiguration") is not None:
         import capo_quicksight.types.colors_configuration
 
         out["colors_configuration"] = (
-            capo_quicksight.types.colors_configuration.deserialize_json(
+            capo_quicksight.types.colors_configuration._deserialize_json(
                 data["ColorsConfiguration"]
             )
         )
@@ -106,20 +106,20 @@ def deserialize_json(data: dict) -> ColumnConfiguration:
         import capo_quicksight.types.decal_settings_configuration
 
         out["decal_settings_configuration"] = (
-            capo_quicksight.types.decal_settings_configuration.deserialize_json(
+            capo_quicksight.types.decal_settings_configuration._deserialize_json(
                 data["DecalSettingsConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ColumnConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ColumnConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "format_configuration" in value:
         import capo_quicksight.types.format_configuration
 
         out["format_configuration"] = (
-            capo_quicksight.types.format_configuration.redact_sensitive(
+            capo_quicksight.types.format_configuration._redact_sensitive(
                 value["format_configuration"]
             )
         )
@@ -127,7 +127,7 @@ def redact_sensitive(value: ColumnConfiguration) -> dict[str, Any]:
         import capo_quicksight.types.colors_configuration
 
         out["colors_configuration"] = (
-            capo_quicksight.types.colors_configuration.redact_sensitive(
+            capo_quicksight.types.colors_configuration._redact_sensitive(
                 value["colors_configuration"]
             )
         )

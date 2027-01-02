@@ -19,7 +19,7 @@ class UpdateSystemRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSystemRequest) -> dict:
+def _serialize_json(value: UpdateSystemRequest) -> dict:
     out: dict = {}
     out["systemArn"] = value["system_arn"]
     if "description" in value:

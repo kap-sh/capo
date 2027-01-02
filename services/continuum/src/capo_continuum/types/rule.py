@@ -24,23 +24,23 @@ class Rule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Rule) -> dict:
+def _serialize_json(value: Rule) -> dict:
     out: dict = {}
     out["ruleId"] = value["rule_id"]
     import capo_continuum.types.policy_enforcement_mode
 
     out["enforcementMode"] = (
-        capo_continuum.types.policy_enforcement_mode.serialize_json(
+        capo_continuum.types.policy_enforcement_mode._serialize_json(
             value["enforcement_mode"]
         )
     )
     import capo_continuum.types.deny_when
 
-    out["denyWhen"] = capo_continuum.types.deny_when.serialize_json(value["deny_when"])
+    out["denyWhen"] = capo_continuum.types.deny_when._serialize_json(value["deny_when"])
     return out
 
 
-def deserialize_json(data: dict) -> Rule:
+def _deserialize_json(data: dict) -> Rule:
     out: Rule = {}  # type: ignore[typeddict-item]
     if data.get("ruleId") is not None:
         out["rule_id"] = data["ruleId"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> Rule:
         import capo_continuum.types.policy_enforcement_mode
 
         out["enforcement_mode"] = (
-            capo_continuum.types.policy_enforcement_mode.deserialize_json(
+            capo_continuum.types.policy_enforcement_mode._deserialize_json(
                 data["enforcementMode"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> Rule:
     if data.get("denyWhen") is not None:
         import capo_continuum.types.deny_when
 
-        out["deny_when"] = capo_continuum.types.deny_when.deserialize_json(
+        out["deny_when"] = capo_continuum.types.deny_when._deserialize_json(
             data["denyWhen"]
         )
     else:

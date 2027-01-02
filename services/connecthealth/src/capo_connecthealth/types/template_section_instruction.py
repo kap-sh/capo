@@ -19,14 +19,14 @@ class TemplateSectionInstruction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateSectionInstruction) -> dict:
+def _serialize_json(value: TemplateSectionInstruction) -> dict:
     out: dict = {}
     out["sectionHeader"] = value["section_header"]
     out["sectionInstruction"] = value["section_instruction"]
     return out
 
 
-def redact_sensitive(value: TemplateSectionInstruction) -> dict[str, Any]:
+def _redact_sensitive(value: TemplateSectionInstruction) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "section_header" in value:
         out["section_header"] = "*** Sensitive Data Redacted ***"

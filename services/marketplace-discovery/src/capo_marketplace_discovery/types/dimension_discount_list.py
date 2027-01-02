@@ -11,7 +11,7 @@ DimensionDiscountList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DimensionDiscountList:
+def _deserialize_json(data: list) -> DimensionDiscountList:
     import capo_marketplace_discovery.types.dimension_discount
 
     out: DimensionDiscountList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> DimensionDiscountList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.dimension_discount.deserialize_json(item)
+            capo_marketplace_discovery.types.dimension_discount._deserialize_json(item)
         )
     return out

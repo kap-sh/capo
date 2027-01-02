@@ -9,12 +9,12 @@ Devices: TypeAlias = list["capo_wickr.types.basic_device_object.BasicDeviceObjec
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Devices:
+def _deserialize_json(data: list) -> Devices:
     import capo_wickr.types.basic_device_object
 
     out: Devices = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wickr.types.basic_device_object.deserialize_json(item))
+        out.append(capo_wickr.types.basic_device_object._deserialize_json(item))
     return out

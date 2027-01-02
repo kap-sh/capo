@@ -17,7 +17,7 @@ class ListEnvironmentTemplatesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListEnvironmentTemplatesOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListEnvironmentTemplatesOutput:
     out: ListEnvironmentTemplatesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListEnvironmentTemplatesOutput:
         import capo_proton.types.environment_template_summary_list
 
         out["templates"] = (
-            capo_proton.types.environment_template_summary_list.deserialize_aws_json_1_0(
+            capo_proton.types.environment_template_summary_list._deserialize_aws_json_1_0(
                 data["templates"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListEnvironmentTemplatesOutput:
     return out
 
 
-def redact_sensitive(value: ListEnvironmentTemplatesOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListEnvironmentTemplatesOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "templates" in value:
         import capo_proton.types.environment_template_summary_list
 
         out["templates"] = (
-            capo_proton.types.environment_template_summary_list.redact_sensitive(
+            capo_proton.types.environment_template_summary_list._redact_sensitive(
                 value["templates"]
             )
         )

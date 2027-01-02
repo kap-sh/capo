@@ -14,13 +14,13 @@ class DeleteAccountLinkInvitationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteAccountLinkInvitationResult:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteAccountLinkInvitationResult:
     out: DeleteAccountLinkInvitationResult = {}  # type: ignore[typeddict-item]
     if data.get("AccountLink") is not None:
         import capo_workspaces.types.account_link
 
         out["account_link"] = (
-            capo_workspaces.types.account_link.deserialize_aws_json_1_1(
+            capo_workspaces.types.account_link._deserialize_aws_json_1_1(
                 data["AccountLink"]
             )
         )
@@ -28,12 +28,12 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteAccountLinkInvitationResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteAccountLinkInvitationResult:
+def _deserialize_cbor(data: dict) -> DeleteAccountLinkInvitationResult:
     out: DeleteAccountLinkInvitationResult = {}  # type: ignore[typeddict-item]
     if data.get("AccountLink") is not None:
         import capo_workspaces.types.account_link
 
-        out["account_link"] = capo_workspaces.types.account_link.deserialize_cbor(
+        out["account_link"] = capo_workspaces.types.account_link._deserialize_cbor(
             data["AccountLink"]
         )
     return out

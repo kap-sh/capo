@@ -30,49 +30,49 @@ class Assessment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Assessment:
+def _deserialize_json(data: dict) -> Assessment:
     out: Assessment = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("awsAccount") is not None:
         import capo_auditmanager.types.aws_account
 
-        out["aws_account"] = capo_auditmanager.types.aws_account.deserialize_json(
+        out["aws_account"] = capo_auditmanager.types.aws_account._deserialize_json(
             data["awsAccount"]
         )
     if data.get("metadata") is not None:
         import capo_auditmanager.types.assessment_metadata
 
-        out["metadata"] = capo_auditmanager.types.assessment_metadata.deserialize_json(
+        out["metadata"] = capo_auditmanager.types.assessment_metadata._deserialize_json(
             data["metadata"]
         )
     if data.get("framework") is not None:
         import capo_auditmanager.types.assessment_framework
 
         out["framework"] = (
-            capo_auditmanager.types.assessment_framework.deserialize_json(
+            capo_auditmanager.types.assessment_framework._deserialize_json(
                 data["framework"]
             )
         )
     if data.get("tags") is not None:
         import capo_auditmanager.types.tag_map
 
-        out["tags"] = capo_auditmanager.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_auditmanager.types.tag_map._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: Assessment) -> dict[str, Any]:
+def _redact_sensitive(value: Assessment) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "aws_account" in value:
         import capo_auditmanager.types.aws_account
 
-        out["aws_account"] = capo_auditmanager.types.aws_account.redact_sensitive(
+        out["aws_account"] = capo_auditmanager.types.aws_account._redact_sensitive(
             value["aws_account"]
         )
     if "metadata" in value:
         import capo_auditmanager.types.assessment_metadata
 
-        out["metadata"] = capo_auditmanager.types.assessment_metadata.redact_sensitive(
+        out["metadata"] = capo_auditmanager.types.assessment_metadata._redact_sensitive(
             value["metadata"]
         )
     if "framework" in value:

@@ -10,5 +10,5 @@ ProductFailureReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ProductFailureReason:
+def _deserialize_json(data: str) -> ProductFailureReason:
     return cast(ProductFailureReason, data)

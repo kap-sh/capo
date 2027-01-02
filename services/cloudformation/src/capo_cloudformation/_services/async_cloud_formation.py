@@ -466,7 +466,7 @@ class AsyncCloudFormationClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncCloudFormationClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -529,7 +529,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ActivateOrganizationsAccess")
         )
         input_: capo_cloudformation.types.activate_organizations_access_input.ActivateOrganizationsAccessInput = {}
@@ -610,7 +610,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ActivateType")
         )
         input_: capo_cloudformation.types.activate_type_input.ActivateTypeInput = {}
@@ -677,7 +677,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDescribeTypeConfigurations")
         )
         input_: capo_cloudformation.types.batch_describe_type_configurations_input.BatchDescribeTypeConfigurationsInput = {}
@@ -725,7 +725,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelUpdateStack")
         )
         input_: capo_cloudformation.types.cancel_update_stack_input.CancelUpdateStackInput = {}
@@ -789,7 +789,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ContinueUpdateRollback")
         )
         input_: capo_cloudformation.types.continue_update_rollback_input.ContinueUpdateRollbackInput = {}
@@ -925,7 +925,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateChangeSet")
         )
         input_: capo_cloudformation.types.create_change_set_input.CreateChangeSetInput = {}
@@ -1033,7 +1033,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGeneratedTemplate")
         )
         input_: capo_cloudformation.types.create_generated_template_input.CreateGeneratedTemplateInput = {}
@@ -1156,7 +1156,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateStack")
         )
         input_: capo_cloudformation.types.create_stack_input.CreateStackInput = {}
@@ -1269,7 +1269,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateStackInstances")
         )
         input_: capo_cloudformation.types.create_stack_instances_input.CreateStackInstancesInput = {}
@@ -1343,7 +1343,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateStackRefactor")
         )
         input_: capo_cloudformation.types.create_stack_refactor_input.CreateStackRefactorInput = {}
@@ -1459,7 +1459,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateStackSet")
         )
         input_: capo_cloudformation.types.create_stack_set_input.CreateStackSetInput = {}
@@ -1535,7 +1535,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeactivateOrganizationsAccess")
         )
         input_: capo_cloudformation.types.deactivate_organizations_access_input.DeactivateOrganizationsAccessInput = {}
@@ -1588,7 +1588,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeactivateType")
         )
         input_: capo_cloudformation.types.deactivate_type_input.DeactivateTypeInput = {}
@@ -1644,7 +1644,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteChangeSet")
         )
         input_: capo_cloudformation.types.delete_change_set_input.DeleteChangeSetInput = {}
@@ -1699,7 +1699,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGeneratedTemplate")
         )
         input_: capo_cloudformation.types.delete_generated_template_input.DeleteGeneratedTemplateInput = {}
@@ -1761,7 +1761,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteStack")
         )
         input_: capo_cloudformation.types.delete_stack_input.DeleteStackInput = {}
@@ -1845,7 +1845,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteStackInstances")
         )
         input_: capo_cloudformation.types.delete_stack_instances_input.DeleteStackInstancesInput = {}
@@ -1911,7 +1911,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteStackSet")
         )
         input_: capo_cloudformation.types.delete_stack_set_input.DeleteStackSetInput = {}
@@ -1962,7 +1962,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTypePolicy")
         )
         input_: capo_cloudformation.types.delete_type_policy_input.DeleteTypePolicyInput = {}
@@ -2021,7 +2021,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterType")
         )
         input_: capo_cloudformation.types.deregister_type_input.DeregisterTypeInput = {}
@@ -2072,7 +2072,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccountLimits")
         )
         input_: capo_cloudformation.types.describe_account_limits_input.DescribeAccountLimitsInput = {}
@@ -2150,7 +2150,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeChangeSet")
         )
         input_: capo_cloudformation.types.describe_change_set_input.DescribeChangeSetInput = {}
@@ -2319,7 +2319,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeChangeSetHooks")
         )
         input_: capo_cloudformation.types.describe_change_set_hooks_input.DescribeChangeSetHooksInput = {}
@@ -2384,7 +2384,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEvents")
         )
         input_: capo_cloudformation.types.describe_events_input.DescribeEventsInput = {}
@@ -2474,7 +2474,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeGeneratedTemplate")
         )
         input_: capo_cloudformation.types.describe_generated_template_input.DescribeGeneratedTemplateInput = {}
@@ -2521,7 +2521,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeOrganizationsAccess")
         )
         input_: capo_cloudformation.types.describe_organizations_access_input.DescribeOrganizationsAccessInput = {}
@@ -2569,7 +2569,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePublisher")
         )
         input_: capo_cloudformation.types.describe_publisher_input.DescribePublisherInput = {}
@@ -2617,7 +2617,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeResourceScan")
         )
         input_: capo_cloudformation.types.describe_resource_scan_input.DescribeResourceScanInput = {}
@@ -2664,7 +2664,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeStackDriftDetectionStatus")
         )
         input_: capo_cloudformation.types.describe_stack_drift_detection_status_input.DescribeStackDriftDetectionStatusInput = {}
@@ -2711,7 +2711,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeStackEvents")
         )
         input_: capo_cloudformation.types.describe_stack_events_input.DescribeStackEventsInput = {}
@@ -2794,7 +2794,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeStackInstance")
         )
         input_: capo_cloudformation.types.describe_stack_instance_input.DescribeStackInstanceInput = {}
@@ -2848,7 +2848,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeStackRefactor")
         )
         input_: capo_cloudformation.types.describe_stack_refactor_input.DescribeStackRefactorInput = {}
@@ -3034,7 +3034,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeStackResource")
         )
         input_: capo_cloudformation.types.describe_stack_resource_input.DescribeStackResourceInput = {}
@@ -3093,7 +3093,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeStackResourceDrifts")
         )
         input_: capo_cloudformation.types.describe_stack_resource_drifts_input.DescribeStackResourceDriftsInput = {}
@@ -3184,7 +3184,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeStackResources")
         )
         input_: capo_cloudformation.types.describe_stack_resources_input.DescribeStackResourcesInput = {}
@@ -3235,7 +3235,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeStacks")
         )
         input_: capo_cloudformation.types.describe_stacks_input.DescribeStacksInput = {}
@@ -3887,7 +3887,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeStackSet")
         )
         input_: capo_cloudformation.types.describe_stack_set_input.DescribeStackSetInput = {}
@@ -3944,7 +3944,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeStackSetOperation")
         )
         input_: capo_cloudformation.types.describe_stack_set_operation_input.DescribeStackSetOperationInput = {}
@@ -4011,7 +4011,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeType")
         )
         input_: capo_cloudformation.types.describe_type_input.DescribeTypeInput = {}
@@ -4069,7 +4069,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTypeRegistration")
         )
         input_: capo_cloudformation.types.describe_type_registration_input.DescribeTypeRegistrationInput = {}
@@ -4177,7 +4177,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetectStackDrift")
         )
         input_: capo_cloudformation.types.detect_stack_drift_input.DetectStackDriftInput = {}
@@ -4230,7 +4230,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetectStackResourceDrift")
         )
         input_: capo_cloudformation.types.detect_stack_resource_drift_input.DetectStackResourceDriftInput = {}
@@ -4292,7 +4292,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetectStackSetDrift")
         )
         input_: capo_cloudformation.types.detect_stack_set_drift_input.DetectStackSetDriftInput = {}
@@ -4352,7 +4352,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EstimateTemplateCost")
         )
         input_: capo_cloudformation.types.estimate_template_cost_input.EstimateTemplateCostInput = {}
@@ -4423,7 +4423,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExecuteChangeSet")
         )
         input_: capo_cloudformation.types.execute_change_set_input.ExecuteChangeSetInput = {}
@@ -4476,7 +4476,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExecuteStackRefactor")
         )
         input_: capo_cloudformation.types.execute_stack_refactor_input.ExecuteStackRefactorInput = {}
@@ -4538,7 +4538,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGeneratedTemplate")
         )
         input_: capo_cloudformation.types.get_generated_template_input.GetGeneratedTemplateInput = {}
@@ -4588,7 +4588,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetHookResult")
         )
         input_: capo_cloudformation.types.get_hook_result_input.GetHookResultInput = {}
@@ -4633,7 +4633,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetStackPolicy")
         )
         input_: capo_cloudformation.types.get_stack_policy_input.GetStackPolicyInput = {}
@@ -4687,7 +4687,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTemplate")
         )
         input_: capo_cloudformation.types.get_template_input.GetTemplateInput = {}
@@ -4759,7 +4759,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTemplateSummary")
         )
         input_: capo_cloudformation.types.get_template_summary_input.GetTemplateSummaryInput = {}
@@ -4819,7 +4819,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTypePolicy")
         )
         input_: capo_cloudformation.types.get_type_policy_input.GetTypePolicyInput = {}
@@ -4897,7 +4897,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportStacksToStackSet")
         )
         input_: capo_cloudformation.types.import_stacks_to_stack_set_input.ImportStacksToStackSetInput = {}
@@ -4959,7 +4959,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListChangeSets")
         )
         input_: capo_cloudformation.types.list_change_sets_input.ListChangeSetsInput = {}
@@ -5030,7 +5030,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExports")
         )
         input_: capo_cloudformation.types.list_exports_input.ListExportsInput = {}
@@ -5099,7 +5099,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGeneratedTemplates")
         )
         input_: capo_cloudformation.types.list_generated_templates_input.ListGeneratedTemplatesInput = {}
@@ -5189,7 +5189,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListHookResults")
         )
         input_: capo_cloudformation.types.list_hook_results_input.ListHookResultsInput = {}
@@ -5248,7 +5248,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListImports")
         )
         input_: capo_cloudformation.types.list_imports_input.ListImportsInput = {}
@@ -5339,7 +5339,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceScanRelatedResources")
         )
         input_: capo_cloudformation.types.list_resource_scan_related_resources_input.ListResourceScanRelatedResourcesInput = {}
@@ -5454,7 +5454,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceScanResources")
         )
         input_: capo_cloudformation.types.list_resource_scan_resources_input.ListResourceScanResourcesInput = {}
@@ -5559,7 +5559,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceScans")
         )
         input_: capo_cloudformation.types.list_resource_scans_input.ListResourceScansInput = {}
@@ -5665,7 +5665,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStackInstanceResourceDrifts")
         )
         input_: capo_cloudformation.types.list_stack_instance_resource_drifts_input.ListStackInstanceResourceDriftsInput = {}
@@ -5751,7 +5751,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStackInstances")
         )
         input_: capo_cloudformation.types.list_stack_instances_input.ListStackInstancesInput = {}
@@ -5858,7 +5858,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStackRefactorActions")
         )
         input_: capo_cloudformation.types.list_stack_refactor_actions_input.ListStackRefactorActionsInput = {}
@@ -5945,7 +5945,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStackRefactors")
         )
         input_: capo_cloudformation.types.list_stack_refactors_input.ListStackRefactorsInput = {}
@@ -6026,7 +6026,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStackResources")
         )
         input_: capo_cloudformation.types.list_stack_resources_input.ListStackResourcesInput = {}
@@ -6099,7 +6099,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStacks")
         )
         input_: capo_cloudformation.types.list_stacks_input.ListStacksInput = {}
@@ -6181,7 +6181,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStackSetAutoDeploymentTargets")
         )
         input_: capo_cloudformation.types.list_stack_set_auto_deployment_targets_input.ListStackSetAutoDeploymentTargetsInput = {}
@@ -6252,7 +6252,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStackSetOperationResults")
         )
         input_: capo_cloudformation.types.list_stack_set_operation_results_input.ListStackSetOperationResultsInput = {}
@@ -6356,7 +6356,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStackSetOperations")
         )
         input_: capo_cloudformation.types.list_stack_set_operations_input.ListStackSetOperationsInput = {}
@@ -6447,7 +6447,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStackSets")
         )
         input_: capo_cloudformation.types.list_stack_sets_input.ListStackSetsInput = {}
@@ -6543,7 +6543,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTypeRegistrations")
         )
         input_: capo_cloudformation.types.list_type_registrations_input.ListTypeRegistrationsInput = {}
@@ -6649,7 +6649,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTypes")
         )
         input_: capo_cloudformation.types.list_types_input.ListTypesInput = {}
@@ -6763,7 +6763,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTypeVersions")
         )
         input_: capo_cloudformation.types.list_type_versions_input.ListTypeVersionsInput = {}
@@ -6870,7 +6870,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PublishType")
         )
         input_: capo_cloudformation.types.publish_type_input.PublishTypeInput = {}
@@ -6930,7 +6930,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutTypePolicy")
         )
         input_: capo_cloudformation.types.put_type_policy_input.PutTypePolicyInput = {}
@@ -7007,7 +7007,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RecordHandlerProgress")
         )
         input_: capo_cloudformation.types.record_handler_progress_input.RecordHandlerProgressInput = {}
@@ -7071,7 +7071,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterPublisher")
         )
         input_: capo_cloudformation.types.register_publisher_input.RegisterPublisherInput = {}
@@ -7137,7 +7137,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterType")
         )
         input_: capo_cloudformation.types.register_type_input.RegisterTypeInput = {}
@@ -7196,7 +7196,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveAlias")
         )
         input_: capo_cloudformation.types.remove_alias_input.RemoveAliasInput = {}
@@ -7258,7 +7258,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RollbackStack")
         )
         input_: capo_cloudformation.types.rollback_stack_input.RollbackStackInput = {}
@@ -7319,7 +7319,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetAlias")
         )
         input_: capo_cloudformation.types.set_alias_input.SetAliasInput = {}
@@ -7372,7 +7372,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetStackPolicy")
         )
         input_: capo_cloudformation.types.set_stack_policy_input.SetStackPolicyInput = {}
@@ -7437,7 +7437,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetTypeConfiguration")
         )
         input_: capo_cloudformation.types.set_type_configuration_input.SetTypeConfigurationInput = {}
@@ -7502,7 +7502,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetTypeDefaultVersion")
         )
         input_: capo_cloudformation.types.set_type_default_version_input.SetTypeDefaultVersionInput = {}
@@ -7565,7 +7565,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SignalResource")
         )
         input_: capo_cloudformation.types.signal_resource_input.SignalResourceInput = {}
@@ -7630,7 +7630,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartResourceScan")
         )
         input_: capo_cloudformation.types.start_resource_scan_input.StartResourceScanInput = {}
@@ -7688,7 +7688,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopStackSetOperation")
         )
         input_: capo_cloudformation.types.stop_stack_set_operation_input.StopStackSetOperationInput = {}
@@ -7753,7 +7753,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TestType")
         )
         input_: capo_cloudformation.types.test_type_input.TestTypeInput = {}
@@ -7845,7 +7845,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGeneratedTemplate")
         )
         input_: capo_cloudformation.types.update_generated_template_input.UpdateGeneratedTemplateInput = {}
@@ -7972,7 +7972,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateStack")
         )
         input_: capo_cloudformation.types.update_stack_input.UpdateStackInput = {}
@@ -8085,7 +8085,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateStackInstances")
         )
         input_: capo_cloudformation.types.update_stack_instances_input.UpdateStackInstancesInput = {}
@@ -8231,7 +8231,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateStackSet")
         )
         input_: capo_cloudformation.types.update_stack_set_input.UpdateStackSetInput = {}
@@ -8327,7 +8327,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTerminationProtection")
         )
         input_: capo_cloudformation.types.update_termination_protection_input.UpdateTerminationProtectionInput = {}
@@ -8380,7 +8380,7 @@ class AsyncCloudFormationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ValidateTemplate")
         )
         input_: capo_cloudformation.types.validate_template_input.ValidateTemplateInput = {}

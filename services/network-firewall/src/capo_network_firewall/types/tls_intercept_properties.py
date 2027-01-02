@@ -19,7 +19,7 @@ class TlsInterceptProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TlsInterceptProperties:
+def _deserialize_aws_json_1_0(data: dict) -> TlsInterceptProperties:
     out: TlsInterceptProperties = {}  # type: ignore[typeddict-item]
     if data.get("PcaArn") is not None:
         out["pca_arn"] = data["PcaArn"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> TlsInterceptProperties:
         import capo_network_firewall.types.tls_intercept_mode
 
         out["tls_intercept_mode"] = (
-            capo_network_firewall.types.tls_intercept_mode.deserialize_aws_json_1_0(
+            capo_network_firewall.types.tls_intercept_mode._deserialize_aws_json_1_0(
                 data["TlsInterceptMode"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> TlsInterceptProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TlsInterceptProperties:
+def _deserialize_cbor(data: dict) -> TlsInterceptProperties:
     out: TlsInterceptProperties = {}  # type: ignore[typeddict-item]
     if data.get("PcaArn") is not None:
         out["pca_arn"] = data["PcaArn"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> TlsInterceptProperties:
         import capo_network_firewall.types.tls_intercept_mode
 
         out["tls_intercept_mode"] = (
-            capo_network_firewall.types.tls_intercept_mode.deserialize_cbor(
+            capo_network_firewall.types.tls_intercept_mode._deserialize_cbor(
                 data["TlsInterceptMode"]
             )
         )

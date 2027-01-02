@@ -19,12 +19,12 @@ class DataIntegrationFlowDedupeStrategy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataIntegrationFlowDedupeStrategy) -> dict:
+def _serialize_json(value: DataIntegrationFlowDedupeStrategy) -> dict:
     out: dict = {}
     import capo_supplychain.types.data_integration_flow_dedupe_strategy_type
 
     out["type"] = (
-        capo_supplychain.types.data_integration_flow_dedupe_strategy_type.serialize_json(
+        capo_supplychain.types.data_integration_flow_dedupe_strategy_type._serialize_json(
             value["type"]
         )
     )
@@ -32,20 +32,20 @@ def serialize_json(value: DataIntegrationFlowDedupeStrategy) -> dict:
         import capo_supplychain.types.data_integration_flow_field_priority_dedupe_strategy_configuration
 
         out["fieldPriority"] = (
-            capo_supplychain.types.data_integration_flow_field_priority_dedupe_strategy_configuration.serialize_json(
+            capo_supplychain.types.data_integration_flow_field_priority_dedupe_strategy_configuration._serialize_json(
                 value["field_priority"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataIntegrationFlowDedupeStrategy:
+def _deserialize_json(data: dict) -> DataIntegrationFlowDedupeStrategy:
     out: DataIntegrationFlowDedupeStrategy = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_supplychain.types.data_integration_flow_dedupe_strategy_type
 
         out["type"] = (
-            capo_supplychain.types.data_integration_flow_dedupe_strategy_type.deserialize_json(
+            capo_supplychain.types.data_integration_flow_dedupe_strategy_type._deserialize_json(
                 data["type"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> DataIntegrationFlowDedupeStrategy:
         import capo_supplychain.types.data_integration_flow_field_priority_dedupe_strategy_configuration
 
         out["field_priority"] = (
-            capo_supplychain.types.data_integration_flow_field_priority_dedupe_strategy_configuration.deserialize_json(
+            capo_supplychain.types.data_integration_flow_field_priority_dedupe_strategy_configuration._deserialize_json(
                 data["fieldPriority"]
             )
         )

@@ -24,7 +24,7 @@ class Step(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Step) -> dict:
+def _serialize_aws_json_1_0(value: Step) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -32,21 +32,21 @@ def serialize_aws_json_1_0(value: Step) -> dict:
     import capo_arc_region_switch.types.execution_block_configuration
 
     out["executionBlockConfiguration"] = (
-        capo_arc_region_switch.types.execution_block_configuration.serialize_aws_json_1_0(
+        capo_arc_region_switch.types.execution_block_configuration._serialize_aws_json_1_0(
             value["execution_block_configuration"]
         )
     )
     import capo_arc_region_switch.types.execution_block_type
 
     out["executionBlockType"] = (
-        capo_arc_region_switch.types.execution_block_type.serialize_aws_json_1_0(
+        capo_arc_region_switch.types.execution_block_type._serialize_aws_json_1_0(
             value["execution_block_type"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Step:
+def _deserialize_aws_json_1_0(data: dict) -> Step:
     out: Step = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> Step:
         import capo_arc_region_switch.types.execution_block_configuration
 
         out["execution_block_configuration"] = (
-            capo_arc_region_switch.types.execution_block_configuration.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.execution_block_configuration._deserialize_aws_json_1_0(
                 data["executionBlockConfiguration"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_0(data: dict) -> Step:
         import capo_arc_region_switch.types.execution_block_type
 
         out["execution_block_type"] = (
-            capo_arc_region_switch.types.execution_block_type.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.execution_block_type._deserialize_aws_json_1_0(
                 data["executionBlockType"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_0(data: dict) -> Step:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Step) -> dict:
+def _serialize_cbor(value: Step) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -90,21 +90,21 @@ def serialize_cbor(value: Step) -> dict:
     import capo_arc_region_switch.types.execution_block_configuration
 
     out["executionBlockConfiguration"] = (
-        capo_arc_region_switch.types.execution_block_configuration.serialize_cbor(
+        capo_arc_region_switch.types.execution_block_configuration._serialize_cbor(
             value["execution_block_configuration"]
         )
     )
     import capo_arc_region_switch.types.execution_block_type
 
     out["executionBlockType"] = (
-        capo_arc_region_switch.types.execution_block_type.serialize_cbor(
+        capo_arc_region_switch.types.execution_block_type._serialize_cbor(
             value["execution_block_type"]
         )
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> Step:
+def _deserialize_cbor(data: dict) -> Step:
     out: Step = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -116,7 +116,7 @@ def deserialize_cbor(data: dict) -> Step:
         import capo_arc_region_switch.types.execution_block_configuration
 
         out["execution_block_configuration"] = (
-            capo_arc_region_switch.types.execution_block_configuration.deserialize_cbor(
+            capo_arc_region_switch.types.execution_block_configuration._deserialize_cbor(
                 data["executionBlockConfiguration"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_cbor(data: dict) -> Step:
         import capo_arc_region_switch.types.execution_block_type
 
         out["execution_block_type"] = (
-            capo_arc_region_switch.types.execution_block_type.deserialize_cbor(
+            capo_arc_region_switch.types.execution_block_type._deserialize_cbor(
                 data["executionBlockType"]
             )
         )
@@ -139,13 +139,13 @@ def deserialize_cbor(data: dict) -> Step:
     return out
 
 
-def redact_sensitive(value: Step) -> dict[str, Any]:
+def _redact_sensitive(value: Step) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "execution_block_configuration" in value:
         import capo_arc_region_switch.types.execution_block_configuration
 
         out["execution_block_configuration"] = (
-            capo_arc_region_switch.types.execution_block_configuration.redact_sensitive(
+            capo_arc_region_switch.types.execution_block_configuration._redact_sensitive(
                 value["execution_block_configuration"]
             )
         )

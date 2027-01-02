@@ -14,7 +14,7 @@ class CalculationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CalculationConfiguration) -> dict:
+def _serialize_json(value: CalculationConfiguration) -> dict:
     out: dict = {}
     if "code_block" in value:
         out["CodeBlock"] = value["code_block"]

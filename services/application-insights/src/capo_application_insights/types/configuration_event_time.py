@@ -7,10 +7,10 @@ ConfigurationEventTime: TypeAlias = datetime.datetime
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: float) -> ConfigurationEventTime:
+def _deserialize_aws_json_1_1(data: float) -> ConfigurationEventTime:
     return datetime.datetime.fromtimestamp(float(data), tz=datetime.timezone.utc)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: ConfigurationEventTime) -> ConfigurationEventTime:
+def _deserialize_cbor(data: ConfigurationEventTime) -> ConfigurationEventTime:
     return data

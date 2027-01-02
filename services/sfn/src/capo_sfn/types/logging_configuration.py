@@ -20,30 +20,30 @@ class LoggingConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LoggingConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: LoggingConfiguration) -> dict:
     out: dict = {}
     if "level" in value:
         import capo_sfn.types.log_level
 
-        out["level"] = capo_sfn.types.log_level.serialize_aws_json_1_0(value["level"])
+        out["level"] = capo_sfn.types.log_level._serialize_aws_json_1_0(value["level"])
     out["includeExecutionData"] = value.get("include_execution_data", False)
     if "destinations" in value:
         import capo_sfn.types.log_destination_list
 
         out["destinations"] = (
-            capo_sfn.types.log_destination_list.serialize_aws_json_1_0(
+            capo_sfn.types.log_destination_list._serialize_aws_json_1_0(
                 value["destinations"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> LoggingConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> LoggingConfiguration:
     out: LoggingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("level") is not None:
         import capo_sfn.types.log_level
 
-        out["level"] = capo_sfn.types.log_level.deserialize_aws_json_1_0(data["level"])
+        out["level"] = capo_sfn.types.log_level._deserialize_aws_json_1_0(data["level"])
     if data.get("includeExecutionData") is not None:
         out["include_execution_data"] = data["includeExecutionData"]
     else:
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_0(data: dict) -> LoggingConfiguration:
         import capo_sfn.types.log_destination_list
 
         out["destinations"] = (
-            capo_sfn.types.log_destination_list.deserialize_aws_json_1_0(
+            capo_sfn.types.log_destination_list._deserialize_aws_json_1_0(
                 data["destinations"]
             )
         )

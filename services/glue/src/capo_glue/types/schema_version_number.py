@@ -19,7 +19,7 @@ class SchemaVersionNumber(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SchemaVersionNumber) -> dict:
+def _serialize_aws_json_1_1(value: SchemaVersionNumber) -> dict:
     out: dict = {}
     out["LatestVersion"] = value.get("latest_version", False)
     if "version_number" in value:

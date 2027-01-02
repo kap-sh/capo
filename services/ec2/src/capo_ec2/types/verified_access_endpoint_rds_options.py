@@ -37,14 +37,14 @@ class VerifiedAccessEndpointRdsOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VerifiedAccessEndpointRdsOptions:
+def _deserialize_ec2_query(el: Element) -> VerifiedAccessEndpointRdsOptions:
     out: VerifiedAccessEndpointRdsOptions = {}  # type: ignore[typeddict-item]
     child_protocol = el.find("protocol")
     if child_protocol is not None:
         import capo_ec2.types.verified_access_endpoint_protocol
 
         out["protocol"] = (
-            capo_ec2.types.verified_access_endpoint_protocol.deserialize_ec2_query(
+            capo_ec2.types.verified_access_endpoint_protocol._deserialize_ec2_query(
                 child_protocol
             )
         )
@@ -68,7 +68,7 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessEndpointRdsOptions:
         import capo_ec2.types.verified_access_endpoint_subnet_id_list
 
         out["subnet_ids"] = (
-            capo_ec2.types.verified_access_endpoint_subnet_id_list.deserialize_ec2_query(
+            capo_ec2.types.verified_access_endpoint_subnet_id_list._deserialize_ec2_query(
                 child_subnet_ids
             )
         )

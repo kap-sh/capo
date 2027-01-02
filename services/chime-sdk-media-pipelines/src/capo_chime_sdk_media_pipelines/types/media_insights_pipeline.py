@@ -58,7 +58,7 @@ class MediaInsightsPipeline(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MediaInsightsPipeline:
+def _deserialize_json(data: dict) -> MediaInsightsPipeline:
     out: MediaInsightsPipeline = {}  # type: ignore[typeddict-item]
     if data.get("MediaPipelineId") is not None:
         out["media_pipeline_id"] = data["MediaPipelineId"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> MediaInsightsPipeline:
         import capo_chime_sdk_media_pipelines.types.media_pipeline_status
 
         out["status"] = (
-            capo_chime_sdk_media_pipelines.types.media_pipeline_status.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.media_pipeline_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> MediaInsightsPipeline:
         import capo_chime_sdk_media_pipelines.types.kinesis_video_stream_source_runtime_configuration
 
         out["kinesis_video_stream_source_runtime_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.kinesis_video_stream_source_runtime_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.kinesis_video_stream_source_runtime_configuration._deserialize_json(
                 data["KinesisVideoStreamSourceRuntimeConfiguration"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> MediaInsightsPipeline:
         import capo_chime_sdk_media_pipelines.types.media_insights_runtime_metadata
 
         out["media_insights_runtime_metadata"] = (
-            capo_chime_sdk_media_pipelines.types.media_insights_runtime_metadata.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.media_insights_runtime_metadata._deserialize_json(
                 data["MediaInsightsRuntimeMetadata"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> MediaInsightsPipeline:
         import capo_chime_sdk_media_pipelines.types.kinesis_video_stream_recording_source_runtime_configuration
 
         out["kinesis_video_stream_recording_source_runtime_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.kinesis_video_stream_recording_source_runtime_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.kinesis_video_stream_recording_source_runtime_configuration._deserialize_json(
                 data["KinesisVideoStreamRecordingSourceRuntimeConfiguration"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> MediaInsightsPipeline:
         import capo_chime_sdk_media_pipelines.types.s3_recording_sink_runtime_configuration
 
         out["s3_recording_sink_runtime_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.s3_recording_sink_runtime_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.s3_recording_sink_runtime_configuration._deserialize_json(
                 data["S3RecordingSinkRuntimeConfiguration"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> MediaInsightsPipeline:
         import capo_chime_sdk_media_pipelines.types.iso8601_timestamp
 
         out["created_timestamp"] = (
-            capo_chime_sdk_media_pipelines.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.iso8601_timestamp._deserialize_json(
                 data["CreatedTimestamp"]
             )
         )
@@ -120,14 +120,14 @@ def deserialize_json(data: dict) -> MediaInsightsPipeline:
         import capo_chime_sdk_media_pipelines.types.media_insights_pipeline_element_statuses
 
         out["element_statuses"] = (
-            capo_chime_sdk_media_pipelines.types.media_insights_pipeline_element_statuses.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.media_insights_pipeline_element_statuses._deserialize_json(
                 data["ElementStatuses"]
             )
         )
     return out
 
 
-def redact_sensitive(value: MediaInsightsPipeline) -> dict[str, Any]:
+def _redact_sensitive(value: MediaInsightsPipeline) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "media_pipeline_arn" in value:
         out["media_pipeline_arn"] = "*** Sensitive Data Redacted ***"
@@ -141,7 +141,7 @@ def redact_sensitive(value: MediaInsightsPipeline) -> dict[str, Any]:
         import capo_chime_sdk_media_pipelines.types.s3_recording_sink_runtime_configuration
 
         out["s3_recording_sink_runtime_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.s3_recording_sink_runtime_configuration.redact_sensitive(
+            capo_chime_sdk_media_pipelines.types.s3_recording_sink_runtime_configuration._redact_sensitive(
                 value["s3_recording_sink_runtime_configuration"]
             )
         )

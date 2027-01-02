@@ -11,14 +11,14 @@ class CodeReviewSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeReviewSettings) -> dict:
+def _serialize_json(value: CodeReviewSettings) -> dict:
     out: dict = {}
     out["controlsScanning"] = value["controls_scanning"]
     out["generalPurposeScanning"] = value["general_purpose_scanning"]
     return out
 
 
-def deserialize_json(data: dict) -> CodeReviewSettings:
+def _deserialize_json(data: dict) -> CodeReviewSettings:
     out: CodeReviewSettings = {}  # type: ignore[typeddict-item]
     if data.get("controlsScanning") is not None:
         out["controls_scanning"] = data["controlsScanning"]

@@ -21,12 +21,12 @@ Memory: TypeAlias = MemorySessionSummaryMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Memory:
+def _deserialize_json(data: dict) -> Memory:
     if data.get("sessionSummary") is not None:
         import capo_bedrock_agent_runtime.types.memory_session_summary
 
         return {
-            "sessionSummary": capo_bedrock_agent_runtime.types.memory_session_summary.deserialize_json(
+            "sessionSummary": capo_bedrock_agent_runtime.types.memory_session_summary._deserialize_json(
                 data["sessionSummary"]
             )
         }

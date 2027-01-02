@@ -25,6 +25,6 @@ class ExportApiRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportApiRequest) -> dict:
+def _serialize_json(value: ExportApiRequest) -> dict:
     out: dict = {}
     return out

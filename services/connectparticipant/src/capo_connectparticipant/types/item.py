@@ -56,7 +56,7 @@ class Item(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Item:
+def _deserialize_json(data: dict) -> Item:
     out: Item = {}  # type: ignore[typeddict-item]
     if data.get("AbsoluteTime") is not None:
         out["absolute_time"] = data["AbsoluteTime"]
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> Item:
     if data.get("Type") is not None:
         import capo_connectparticipant.types.chat_item_type
 
-        out["type"] = capo_connectparticipant.types.chat_item_type.deserialize_json(
+        out["type"] = capo_connectparticipant.types.chat_item_type._deserialize_json(
             data["Type"]
         )
     if data.get("ParticipantId") is not None:
@@ -80,21 +80,23 @@ def deserialize_json(data: dict) -> Item:
         import capo_connectparticipant.types.participant_role
 
         out["participant_role"] = (
-            capo_connectparticipant.types.participant_role.deserialize_json(
+            capo_connectparticipant.types.participant_role._deserialize_json(
                 data["ParticipantRole"]
             )
         )
     if data.get("Attachments") is not None:
         import capo_connectparticipant.types.attachments
 
-        out["attachments"] = capo_connectparticipant.types.attachments.deserialize_json(
-            data["Attachments"]
+        out["attachments"] = (
+            capo_connectparticipant.types.attachments._deserialize_json(
+                data["Attachments"]
+            )
         )
     if data.get("MessageMetadata") is not None:
         import capo_connectparticipant.types.message_metadata
 
         out["message_metadata"] = (
-            capo_connectparticipant.types.message_metadata.deserialize_json(
+            capo_connectparticipant.types.message_metadata._deserialize_json(
                 data["MessageMetadata"]
             )
         )

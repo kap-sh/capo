@@ -11,10 +11,10 @@ FeedbackReasonCodeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FeedbackReasonCodeList) -> list:
+def _serialize_json(value: FeedbackReasonCodeList) -> list:
     import capo_artifact.types.feedback_reason_code
 
     out: list = []
     for item in value:
-        out.append(capo_artifact.types.feedback_reason_code.serialize_json(item))
+        out.append(capo_artifact.types.feedback_reason_code._serialize_json(item))
     return out

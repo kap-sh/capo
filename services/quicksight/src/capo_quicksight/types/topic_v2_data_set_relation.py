@@ -18,32 +18,32 @@ class TopicV2DataSetRelation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicV2DataSetRelation) -> dict:
+def _serialize_json(value: TopicV2DataSetRelation) -> dict:
     out: dict = {}
     import capo_quicksight.types.topic_v2_data_set_relation_endpoint
 
     out["Left"] = (
-        capo_quicksight.types.topic_v2_data_set_relation_endpoint.serialize_json(
+        capo_quicksight.types.topic_v2_data_set_relation_endpoint._serialize_json(
             value["left"]
         )
     )
     import capo_quicksight.types.topic_v2_data_set_relation_endpoint
 
     out["Right"] = (
-        capo_quicksight.types.topic_v2_data_set_relation_endpoint.serialize_json(
+        capo_quicksight.types.topic_v2_data_set_relation_endpoint._serialize_json(
             value["right"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> TopicV2DataSetRelation:
+def _deserialize_json(data: dict) -> TopicV2DataSetRelation:
     out: TopicV2DataSetRelation = {}  # type: ignore[typeddict-item]
     if data.get("Left") is not None:
         import capo_quicksight.types.topic_v2_data_set_relation_endpoint
 
         out["left"] = (
-            capo_quicksight.types.topic_v2_data_set_relation_endpoint.deserialize_json(
+            capo_quicksight.types.topic_v2_data_set_relation_endpoint._deserialize_json(
                 data["Left"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> TopicV2DataSetRelation:
         import capo_quicksight.types.topic_v2_data_set_relation_endpoint
 
         out["right"] = (
-            capo_quicksight.types.topic_v2_data_set_relation_endpoint.deserialize_json(
+            capo_quicksight.types.topic_v2_data_set_relation_endpoint._deserialize_json(
                 data["Right"]
             )
         )

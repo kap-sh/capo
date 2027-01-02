@@ -11,12 +11,12 @@ __listOfChannelEgressEndpoint: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfChannelEgressEndpoint:
+def _deserialize_json(data: list) -> __listOfChannelEgressEndpoint:
     import capo_medialive.types.channel_egress_endpoint
 
     out: __listOfChannelEgressEndpoint = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_medialive.types.channel_egress_endpoint.deserialize_json(item))
+        out.append(capo_medialive.types.channel_egress_endpoint._deserialize_json(item))
     return out

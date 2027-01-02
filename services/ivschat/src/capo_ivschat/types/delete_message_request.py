@@ -20,7 +20,7 @@ class DeleteMessageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteMessageRequest) -> dict:
+def _serialize_json(value: DeleteMessageRequest) -> dict:
     out: dict = {}
     out["roomIdentifier"] = value["room_identifier"]
     out["id"] = value["id"]

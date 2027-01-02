@@ -24,7 +24,7 @@ class DatasetExperimentConfig(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DatasetExperimentConfig) -> dict:
+def _serialize_cbor(value: DatasetExperimentConfig) -> dict:
     out: dict = {}
     out["executionRoleArn"] = value["execution_role_arn"]
     out["resultsLogGroup"] = value["results_log_group"]
@@ -32,7 +32,7 @@ def serialize_cbor(value: DatasetExperimentConfig) -> dict:
         import capo_cloudwatchomni.types.trace_log_group_list
 
         out["traceLogGroups"] = (
-            capo_cloudwatchomni.types.trace_log_group_list.serialize_cbor(
+            capo_cloudwatchomni.types.trace_log_group_list._serialize_cbor(
                 value["trace_log_groups"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_cbor(value: DatasetExperimentConfig) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> DatasetExperimentConfig:
+def _deserialize_cbor(data: dict) -> DatasetExperimentConfig:
     out: DatasetExperimentConfig = {}  # type: ignore[typeddict-item]
     if data.get("executionRoleArn") is not None:
         out["execution_role_arn"] = data["executionRoleArn"]
@@ -55,7 +55,7 @@ def deserialize_cbor(data: dict) -> DatasetExperimentConfig:
         import capo_cloudwatchomni.types.trace_log_group_list
 
         out["trace_log_groups"] = (
-            capo_cloudwatchomni.types.trace_log_group_list.deserialize_cbor(
+            capo_cloudwatchomni.types.trace_log_group_list._deserialize_cbor(
                 data["traceLogGroups"]
             )
         )

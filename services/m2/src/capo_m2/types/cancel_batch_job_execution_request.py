@@ -21,7 +21,7 @@ class CancelBatchJobExecutionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelBatchJobExecutionRequest) -> dict:
+def _serialize_json(value: CancelBatchJobExecutionRequest) -> dict:
     out: dict = {}
     if "auth_secrets_manager_arn" in value:
         out["authSecretsManagerArn"] = value["auth_secrets_manager_arn"]

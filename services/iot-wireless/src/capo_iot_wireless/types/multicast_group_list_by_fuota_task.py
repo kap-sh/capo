@@ -11,7 +11,7 @@ MulticastGroupListByFuotaTask: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MulticastGroupListByFuotaTask:
+def _deserialize_json(data: list) -> MulticastGroupListByFuotaTask:
     import capo_iot_wireless.types.multicast_group_by_fuota_task
 
     out: MulticastGroupListByFuotaTask = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> MulticastGroupListByFuotaTask:
         if item is None:
             continue
         out.append(
-            capo_iot_wireless.types.multicast_group_by_fuota_task.deserialize_json(item)
+            capo_iot_wireless.types.multicast_group_by_fuota_task._deserialize_json(
+                item
+            )
         )
     return out

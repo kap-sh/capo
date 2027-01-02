@@ -40,7 +40,7 @@ ResourceConfigurationDefinition: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceConfigurationDefinition) -> dict:
+def _serialize_json(value: ResourceConfigurationDefinition) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ResourceConfigurationDefinition: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -49,7 +49,7 @@ def serialize_json(value: ResourceConfigurationDefinition) -> dict:
         import capo_vpc_lattice.types.dns_resource
 
         return {
-            "dnsResource": capo_vpc_lattice.types.dns_resource.serialize_json(
+            "dnsResource": capo_vpc_lattice.types.dns_resource._serialize_json(
                 value["dnsResource"]
             )
         }
@@ -57,7 +57,7 @@ def serialize_json(value: ResourceConfigurationDefinition) -> dict:
         import capo_vpc_lattice.types.ip_resource
 
         return {
-            "ipResource": capo_vpc_lattice.types.ip_resource.serialize_json(
+            "ipResource": capo_vpc_lattice.types.ip_resource._serialize_json(
                 value["ipResource"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_json(value: ResourceConfigurationDefinition) -> dict:
         import capo_vpc_lattice.types.arn_resource
 
         return {
-            "arnResource": capo_vpc_lattice.types.arn_resource.serialize_json(
+            "arnResource": capo_vpc_lattice.types.arn_resource._serialize_json(
                 value["arnResource"]
             )
         }
@@ -73,7 +73,7 @@ def serialize_json(value: ResourceConfigurationDefinition) -> dict:
         import capo_vpc_lattice.types.cidr_resource
 
         return {
-            "cidrResource": capo_vpc_lattice.types.cidr_resource.serialize_json(
+            "cidrResource": capo_vpc_lattice.types.cidr_resource._serialize_json(
                 value["cidrResource"]
             )
         }
@@ -81,12 +81,12 @@ def serialize_json(value: ResourceConfigurationDefinition) -> dict:
         raise SerializationError("ResourceConfigurationDefinition: no variant present")
 
 
-def deserialize_json(data: dict) -> ResourceConfigurationDefinition:
+def _deserialize_json(data: dict) -> ResourceConfigurationDefinition:
     if data.get("dnsResource") is not None:
         import capo_vpc_lattice.types.dns_resource
 
         return {
-            "dnsResource": capo_vpc_lattice.types.dns_resource.deserialize_json(
+            "dnsResource": capo_vpc_lattice.types.dns_resource._deserialize_json(
                 data["dnsResource"]
             )
         }
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> ResourceConfigurationDefinition:
         import capo_vpc_lattice.types.ip_resource
 
         return {
-            "ipResource": capo_vpc_lattice.types.ip_resource.deserialize_json(
+            "ipResource": capo_vpc_lattice.types.ip_resource._deserialize_json(
                 data["ipResource"]
             )
         }
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> ResourceConfigurationDefinition:
         import capo_vpc_lattice.types.arn_resource
 
         return {
-            "arnResource": capo_vpc_lattice.types.arn_resource.deserialize_json(
+            "arnResource": capo_vpc_lattice.types.arn_resource._deserialize_json(
                 data["arnResource"]
             )
         }
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> ResourceConfigurationDefinition:
         import capo_vpc_lattice.types.cidr_resource
 
         return {
-            "cidrResource": capo_vpc_lattice.types.cidr_resource.deserialize_json(
+            "cidrResource": capo_vpc_lattice.types.cidr_resource._deserialize_json(
                 data["cidrResource"]
             )
         }

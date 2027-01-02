@@ -14,7 +14,7 @@ class GetSchemaInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetSchemaInput) -> dict:
+def _serialize_aws_json_1_0(value: GetSchemaInput) -> dict:
     out: dict = {}
     out["policyStoreId"] = value["policy_store_id"]
     return out

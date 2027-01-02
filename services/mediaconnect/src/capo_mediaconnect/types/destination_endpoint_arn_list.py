@@ -11,9 +11,9 @@ DestinationEndpointArnList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationEndpointArnList) -> list:
+def _serialize_json(value: DestinationEndpointArnList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> DestinationEndpointArnList:
+def _deserialize_json(data: list) -> DestinationEndpointArnList:
     return [item for item in data if item is not None]

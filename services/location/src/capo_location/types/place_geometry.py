@@ -14,16 +14,16 @@ class PlaceGeometry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PlaceGeometry:
+def _deserialize_json(data: dict) -> PlaceGeometry:
     out: PlaceGeometry = {}  # type: ignore[typeddict-item]
     if data.get("Point") is not None:
         import capo_location.types.position
 
-        out["point"] = capo_location.types.position.deserialize_json(data["Point"])
+        out["point"] = capo_location.types.position._deserialize_json(data["Point"])
     return out
 
 
-def redact_sensitive(value: PlaceGeometry) -> dict[str, Any]:
+def _redact_sensitive(value: PlaceGeometry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "point" in value:
         out["point"] = "*** Sensitive Data Redacted ***"

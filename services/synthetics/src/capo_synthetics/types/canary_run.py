@@ -42,7 +42,7 @@ class CanaryRun(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CanaryRun:
+def _deserialize_json(data: dict) -> CanaryRun:
     out: CanaryRun = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -55,13 +55,13 @@ def deserialize_json(data: dict) -> CanaryRun:
     if data.get("Status") is not None:
         import capo_synthetics.types.canary_run_status
 
-        out["status"] = capo_synthetics.types.canary_run_status.deserialize_json(
+        out["status"] = capo_synthetics.types.canary_run_status._deserialize_json(
             data["Status"]
         )
     if data.get("Timeline") is not None:
         import capo_synthetics.types.canary_run_timeline
 
-        out["timeline"] = capo_synthetics.types.canary_run_timeline.deserialize_json(
+        out["timeline"] = capo_synthetics.types.canary_run_timeline._deserialize_json(
             data["Timeline"]
         )
     if data.get("ArtifactS3Location") is not None:
@@ -70,14 +70,14 @@ def deserialize_json(data: dict) -> CanaryRun:
         import capo_synthetics.types.canary_dry_run_config_output
 
         out["dry_run_config"] = (
-            capo_synthetics.types.canary_dry_run_config_output.deserialize_json(
+            capo_synthetics.types.canary_dry_run_config_output._deserialize_json(
                 data["DryRunConfig"]
             )
         )
     if data.get("BrowserType") is not None:
         import capo_synthetics.types.browser_type
 
-        out["browser_type"] = capo_synthetics.types.browser_type.deserialize_json(
+        out["browser_type"] = capo_synthetics.types.browser_type._deserialize_json(
             data["BrowserType"]
         )
     if data.get("Location") is not None:

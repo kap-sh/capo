@@ -112,7 +112,7 @@ class ConfiguredTableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateConfiguredTable")
         )
         input_: capo_cleanrooms.types.create_configured_table_input.CreateConfiguredTableInput = {
@@ -170,7 +170,7 @@ class ConfiguredTableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetConfiguredTable")
         )
         input_: capo_cleanrooms.types.get_configured_table_input.GetConfiguredTableInput = {
@@ -242,7 +242,7 @@ class ConfiguredTableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateConfiguredTable")
         )
         input_: capo_cleanrooms.types.update_configured_table_input.UpdateConfiguredTableInput = {
@@ -304,7 +304,7 @@ class ConfiguredTableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteConfiguredTable")
         )
         input_: capo_cleanrooms.types.delete_configured_table_input.DeleteConfiguredTableInput = {
@@ -358,7 +358,7 @@ class ConfiguredTableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListConfiguredTables")
         )
         input_: capo_cleanrooms.types.list_configured_tables_input.ListConfiguredTablesInput = {}
@@ -415,7 +415,7 @@ class ConfiguredTableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateConfiguredTableAnalysisRule")
         )
         input_: capo_cleanrooms.types.create_configured_table_analysis_rule_input.CreateConfiguredTableAnalysisRuleInput = {
@@ -469,7 +469,7 @@ class ConfiguredTableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteConfiguredTableAnalysisRule")
         )
         input_: capo_cleanrooms.types.delete_configured_table_analysis_rule_input.DeleteConfiguredTableAnalysisRuleInput = {
@@ -521,7 +521,7 @@ class ConfiguredTableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetConfiguredTableAnalysisRule")
         )
         input_: capo_cleanrooms.types.get_configured_table_analysis_rule_input.GetConfiguredTableAnalysisRuleInput = {
@@ -577,7 +577,7 @@ class ConfiguredTableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateConfiguredTableAnalysisRule")
         )
         input_: capo_cleanrooms.types.update_configured_table_analysis_rule_input.UpdateConfiguredTableAnalysisRuleInput = {
@@ -652,7 +652,7 @@ class AsyncConfiguredTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateConfiguredTable")
         )
         input_: capo_cleanrooms.types.create_configured_table_input.CreateConfiguredTableInput = {
@@ -711,7 +711,7 @@ class AsyncConfiguredTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetConfiguredTable")
         )
         input_: capo_cleanrooms.types.get_configured_table_input.GetConfiguredTableInput = {
@@ -784,7 +784,7 @@ class AsyncConfiguredTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateConfiguredTable")
         )
         input_: capo_cleanrooms.types.update_configured_table_input.UpdateConfiguredTableInput = {
@@ -847,7 +847,7 @@ class AsyncConfiguredTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteConfiguredTable")
         )
         input_: capo_cleanrooms.types.delete_configured_table_input.DeleteConfiguredTableInput = {
@@ -902,7 +902,7 @@ class AsyncConfiguredTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListConfiguredTables")
         )
         input_: capo_cleanrooms.types.list_configured_tables_input.ListConfiguredTablesInput = {}
@@ -960,7 +960,7 @@ class AsyncConfiguredTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateConfiguredTableAnalysisRule")
         )
         input_: capo_cleanrooms.types.create_configured_table_analysis_rule_input.CreateConfiguredTableAnalysisRuleInput = {
@@ -1015,7 +1015,7 @@ class AsyncConfiguredTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteConfiguredTableAnalysisRule")
         )
         input_: capo_cleanrooms.types.delete_configured_table_analysis_rule_input.DeleteConfiguredTableAnalysisRuleInput = {
@@ -1068,7 +1068,7 @@ class AsyncConfiguredTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetConfiguredTableAnalysisRule")
         )
         input_: capo_cleanrooms.types.get_configured_table_analysis_rule_input.GetConfiguredTableAnalysisRuleInput = {
@@ -1125,7 +1125,7 @@ class AsyncConfiguredTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateConfiguredTableAnalysisRule")
         )
         input_: capo_cleanrooms.types.update_configured_table_analysis_rule_input.UpdateConfiguredTableAnalysisRuleInput = {

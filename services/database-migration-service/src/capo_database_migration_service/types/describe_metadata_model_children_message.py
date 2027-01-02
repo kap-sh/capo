@@ -27,14 +27,14 @@ class DescribeMetadataModelChildrenMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeMetadataModelChildrenMessage) -> dict:
+def _serialize_aws_json_1_1(value: DescribeMetadataModelChildrenMessage) -> dict:
     out: dict = {}
     out["SelectionRules"] = value["selection_rules"]
     out["MigrationProjectIdentifier"] = value["migration_project_identifier"]
     import capo_database_migration_service.types.origin_type_value
 
     out["Origin"] = (
-        capo_database_migration_service.types.origin_type_value.serialize_aws_json_1_1(
+        capo_database_migration_service.types.origin_type_value._serialize_aws_json_1_1(
             value["origin"]
         )
     )

@@ -25,7 +25,7 @@ class DeploymentSpecificationsField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeploymentSpecificationsField:
+def _deserialize_json(data: dict) -> DeploymentSpecificationsField:
     out: DeploymentSpecificationsField = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> DeploymentSpecificationsField:
         import capo_launch_wizard.types.allowed_values
 
         out["allowed_values"] = (
-            capo_launch_wizard.types.allowed_values.deserialize_json(
+            capo_launch_wizard.types.allowed_values._deserialize_json(
                 data["allowedValues"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> DeploymentSpecificationsField:
         import capo_launch_wizard.types.specifications_conditional_data
 
         out["conditionals"] = (
-            capo_launch_wizard.types.specifications_conditional_data.deserialize_json(
+            capo_launch_wizard.types.specifications_conditional_data._deserialize_json(
                 data["conditionals"]
             )
         )

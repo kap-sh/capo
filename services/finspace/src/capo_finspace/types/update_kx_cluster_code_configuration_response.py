@@ -8,6 +8,6 @@ class UpdateKxClusterCodeConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateKxClusterCodeConfigurationResponse:
+def _deserialize_json(data: dict) -> UpdateKxClusterCodeConfigurationResponse:
     out: UpdateKxClusterCodeConfigurationResponse = {}  # type: ignore[typeddict-item]
     return out

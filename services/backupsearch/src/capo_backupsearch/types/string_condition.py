@@ -18,18 +18,18 @@ class StringCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StringCondition) -> dict:
+def _serialize_json(value: StringCondition) -> dict:
     out: dict = {}
     out["Value"] = value["value"]
     import capo_backupsearch.types.string_condition_operator
 
-    out["Operator"] = capo_backupsearch.types.string_condition_operator.serialize_json(
+    out["Operator"] = capo_backupsearch.types.string_condition_operator._serialize_json(
         value.get("operator", "EQUALS_TO")
     )
     return out
 
 
-def deserialize_json(data: dict) -> StringCondition:
+def _deserialize_json(data: dict) -> StringCondition:
     out: StringCondition = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> StringCondition:
         import capo_backupsearch.types.string_condition_operator
 
         out["operator"] = (
-            capo_backupsearch.types.string_condition_operator.deserialize_json(
+            capo_backupsearch.types.string_condition_operator._deserialize_json(
                 data["Operator"]
             )
         )

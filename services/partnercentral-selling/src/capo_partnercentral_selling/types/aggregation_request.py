@@ -14,12 +14,12 @@ class AggregationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AggregationRequest) -> dict:
+def _serialize_aws_json_1_0(value: AggregationRequest) -> dict:
     out: dict = {}
     import capo_partnercentral_selling.types.aggregatable_field_list
 
     out["GroupBy"] = (
-        capo_partnercentral_selling.types.aggregatable_field_list.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.aggregatable_field_list._serialize_aws_json_1_0(
             value["group_by"]
         )
     )

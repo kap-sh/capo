@@ -14,6 +14,6 @@ class GetManagedThingCertificateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetManagedThingCertificateRequest) -> dict:
+def _serialize_json(value: GetManagedThingCertificateRequest) -> dict:
     out: dict = {}
     return out

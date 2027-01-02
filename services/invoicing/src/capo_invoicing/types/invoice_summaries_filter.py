@@ -23,19 +23,21 @@ class InvoiceSummariesFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InvoiceSummariesFilter) -> dict:
+def _serialize_aws_json_1_0(value: InvoiceSummariesFilter) -> dict:
     out: dict = {}
     if "time_interval" in value:
         import capo_invoicing.types.date_interval
 
-        out["TimeInterval"] = capo_invoicing.types.date_interval.serialize_aws_json_1_0(
-            value["time_interval"]
+        out["TimeInterval"] = (
+            capo_invoicing.types.date_interval._serialize_aws_json_1_0(
+                value["time_interval"]
+            )
         )
     if "billing_period" in value:
         import capo_invoicing.types.billing_period
 
         out["BillingPeriod"] = (
-            capo_invoicing.types.billing_period.serialize_aws_json_1_0(
+            capo_invoicing.types.billing_period._serialize_aws_json_1_0(
                 value["billing_period"]
             )
         )
@@ -44,7 +46,9 @@ def serialize_aws_json_1_0(value: InvoiceSummariesFilter) -> dict:
     if "receiver_role" in value:
         import capo_invoicing.types.receiver_role
 
-        out["ReceiverRole"] = capo_invoicing.types.receiver_role.serialize_aws_json_1_0(
-            value["receiver_role"]
+        out["ReceiverRole"] = (
+            capo_invoicing.types.receiver_role._serialize_aws_json_1_0(
+                value["receiver_role"]
+            )
         )
     return out

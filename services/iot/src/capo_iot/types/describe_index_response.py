@@ -20,14 +20,14 @@ class DescribeIndexResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeIndexResponse:
+def _deserialize_json(data: dict) -> DescribeIndexResponse:
     out: DescribeIndexResponse = {}  # type: ignore[typeddict-item]
     if data.get("indexName") is not None:
         out["index_name"] = data["indexName"]
     if data.get("indexStatus") is not None:
         import capo_iot.types.index_status
 
-        out["index_status"] = capo_iot.types.index_status.deserialize_json(
+        out["index_status"] = capo_iot.types.index_status._deserialize_json(
             data["indexStatus"]
         )
     if data.get("schema") is not None:

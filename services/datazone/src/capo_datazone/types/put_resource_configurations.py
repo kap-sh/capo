@@ -11,10 +11,10 @@ PutResourceConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutResourceConfigurations) -> list:
+def _serialize_json(value: PutResourceConfigurations) -> list:
     import capo_datazone.types.put_resource_configuration
 
     out: list = []
     for item in value:
-        out.append(capo_datazone.types.put_resource_configuration.serialize_json(item))
+        out.append(capo_datazone.types.put_resource_configuration._serialize_json(item))
     return out

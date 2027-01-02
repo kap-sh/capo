@@ -16,13 +16,13 @@ class DescribeCachediSCSIVolumesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeCachediSCSIVolumesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeCachediSCSIVolumesOutput:
     out: DescribeCachediSCSIVolumesOutput = {}  # type: ignore[typeddict-item]
     if data.get("CachediSCSIVolumes") is not None:
         import capo_storage_gateway.types.cachedi_scsi_volumes
 
         out["cachedi_scsi_volumes"] = (
-            capo_storage_gateway.types.cachedi_scsi_volumes.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.cachedi_scsi_volumes._deserialize_aws_json_1_1(
                 data["CachediSCSIVolumes"]
             )
         )

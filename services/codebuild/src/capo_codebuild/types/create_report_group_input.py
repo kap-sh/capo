@@ -23,42 +23,44 @@ class CreateReportGroupInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateReportGroupInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateReportGroupInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_codebuild.types.report_type
 
-    out["type"] = capo_codebuild.types.report_type.serialize_aws_json_1_1(value["type"])
+    out["type"] = capo_codebuild.types.report_type._serialize_aws_json_1_1(
+        value["type"]
+    )
     import capo_codebuild.types.report_export_config
 
     out["exportConfig"] = (
-        capo_codebuild.types.report_export_config.serialize_aws_json_1_1(
+        capo_codebuild.types.report_export_config._serialize_aws_json_1_1(
             value["export_config"]
         )
     )
     if "tags" in value:
         import capo_codebuild.types.tag_list
 
-        out["tags"] = capo_codebuild.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_codebuild.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateReportGroupInput) -> dict:
+def _serialize_cbor(value: CreateReportGroupInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_codebuild.types.report_type
 
-    out["type"] = capo_codebuild.types.report_type.serialize_cbor(value["type"])
+    out["type"] = capo_codebuild.types.report_type._serialize_cbor(value["type"])
     import capo_codebuild.types.report_export_config
 
-    out["exportConfig"] = capo_codebuild.types.report_export_config.serialize_cbor(
+    out["exportConfig"] = capo_codebuild.types.report_export_config._serialize_cbor(
         value["export_config"]
     )
     if "tags" in value:
         import capo_codebuild.types.tag_list
 
-        out["tags"] = capo_codebuild.types.tag_list.serialize_cbor(value["tags"])
+        out["tags"] = capo_codebuild.types.tag_list._serialize_cbor(value["tags"])
     return out

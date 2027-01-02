@@ -22,7 +22,7 @@ class ScalingRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScalingRule) -> dict:
+def _serialize_aws_json_1_1(value: ScalingRule) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -31,19 +31,19 @@ def serialize_aws_json_1_1(value: ScalingRule) -> dict:
     if "action" in value:
         import capo_emr.types.scaling_action
 
-        out["Action"] = capo_emr.types.scaling_action.serialize_aws_json_1_1(
+        out["Action"] = capo_emr.types.scaling_action._serialize_aws_json_1_1(
             value["action"]
         )
     if "trigger" in value:
         import capo_emr.types.scaling_trigger
 
-        out["Trigger"] = capo_emr.types.scaling_trigger.serialize_aws_json_1_1(
+        out["Trigger"] = capo_emr.types.scaling_trigger._serialize_aws_json_1_1(
             value["trigger"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ScalingRule:
+def _deserialize_aws_json_1_1(data: dict) -> ScalingRule:
     out: ScalingRule = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -52,13 +52,13 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingRule:
     if data.get("Action") is not None:
         import capo_emr.types.scaling_action
 
-        out["action"] = capo_emr.types.scaling_action.deserialize_aws_json_1_1(
+        out["action"] = capo_emr.types.scaling_action._deserialize_aws_json_1_1(
             data["Action"]
         )
     if data.get("Trigger") is not None:
         import capo_emr.types.scaling_trigger
 
-        out["trigger"] = capo_emr.types.scaling_trigger.deserialize_aws_json_1_1(
+        out["trigger"] = capo_emr.types.scaling_trigger._deserialize_aws_json_1_1(
             data["Trigger"]
         )
     return out

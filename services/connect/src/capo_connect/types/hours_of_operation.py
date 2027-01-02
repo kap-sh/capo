@@ -49,7 +49,7 @@ class HoursOfOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HoursOfOperation:
+def _deserialize_json(data: dict) -> HoursOfOperation:
     out: HoursOfOperation = {}  # type: ignore[typeddict-item]
     if data.get("HoursOfOperationId") is not None:
         out["hours_of_operation_id"] = data["HoursOfOperationId"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> HoursOfOperation:
         import capo_connect.types.hours_of_operation_config_list
 
         out["config"] = (
-            capo_connect.types.hours_of_operation_config_list.deserialize_json(
+            capo_connect.types.hours_of_operation_config_list._deserialize_json(
                 data["Config"]
             )
         )
@@ -73,18 +73,18 @@ def deserialize_json(data: dict) -> HoursOfOperation:
         import capo_connect.types.parent_hours_of_operations_list
 
         out["parent_hours_of_operations"] = (
-            capo_connect.types.parent_hours_of_operations_list.deserialize_json(
+            capo_connect.types.parent_hours_of_operations_list._deserialize_json(
                 data["ParentHoursOfOperations"]
             )
         )
     if data.get("Tags") is not None:
         import capo_connect.types.tag_map
 
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_connect.types.tag_map._deserialize_json(data["Tags"])
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     if data.get("LastModifiedRegion") is not None:

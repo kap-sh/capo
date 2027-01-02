@@ -26,7 +26,7 @@ class ResourceIdentifierSummary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ResourceIdentifierSummary:
+def _deserialize_query(el: Element) -> ResourceIdentifierSummary:
     out: ResourceIdentifierSummary = {}  # type: ignore[typeddict-item]
     child_resource_type = el.find("ResourceType")
     if child_resource_type is not None:
@@ -36,7 +36,7 @@ def deserialize_query(el: Element) -> ResourceIdentifierSummary:
         import capo_cloudformation.types.logical_resource_ids
 
         out["logical_resource_ids"] = (
-            capo_cloudformation.types.logical_resource_ids.deserialize_query(
+            capo_cloudformation.types.logical_resource_ids._deserialize_query(
                 child_logical_resource_ids
             )
         )
@@ -45,7 +45,7 @@ def deserialize_query(el: Element) -> ResourceIdentifierSummary:
         import capo_cloudformation.types.resource_identifiers
 
         out["resource_identifiers"] = (
-            capo_cloudformation.types.resource_identifiers.deserialize_query(
+            capo_cloudformation.types.resource_identifiers._deserialize_query(
                 child_resource_identifiers
             )
         )

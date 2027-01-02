@@ -22,7 +22,7 @@ class CreateWorkloadIdentityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateWorkloadIdentityResponse:
+def _deserialize_json(data: dict) -> CreateWorkloadIdentityResponse:
     out: CreateWorkloadIdentityResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> CreateWorkloadIdentityResponse:
         import capo_bedrock_agentcore_control.types.resource_oauth2_return_url_list_type
 
         out["allowed_resource_oauth2_return_urls"] = (
-            capo_bedrock_agentcore_control.types.resource_oauth2_return_url_list_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.resource_oauth2_return_url_list_type._deserialize_json(
                 data["allowedResourceOauth2ReturnUrls"]
             )
         )

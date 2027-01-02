@@ -22,6 +22,6 @@ class ListPackageDecisionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPackageDecisionsRequest) -> dict:
+def _serialize_json(value: ListPackageDecisionsRequest) -> dict:
     out: dict = {}
     return out

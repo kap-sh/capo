@@ -11,7 +11,7 @@ CloudVmClusterList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> CloudVmClusterList:
+def _deserialize_aws_json_1_0(data: list) -> CloudVmClusterList:
     import capo_odb.types.cloud_vm_cluster_summary
 
     out: CloudVmClusterList = []
@@ -19,14 +19,15 @@ def deserialize_aws_json_1_0(data: list) -> CloudVmClusterList:
         if item is None:
             continue
         out.append(
-            capo_odb.types.cloud_vm_cluster_summary.deserialize_aws_json_1_0(item)
+            capo_odb.types.cloud_vm_cluster_summary._deserialize_aws_json_1_0(item)
         )
     return out
 
 
-def redact_sensitive(value: CloudVmClusterList) -> list[Any]:
+def _redact_sensitive(value: CloudVmClusterList) -> list[Any]:
     import capo_odb.types.cloud_vm_cluster_summary
 
     return [
-        capo_odb.types.cloud_vm_cluster_summary.redact_sensitive(item) for item in value
+        capo_odb.types.cloud_vm_cluster_summary._redact_sensitive(item)
+        for item in value
     ]

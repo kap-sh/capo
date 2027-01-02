@@ -17,12 +17,12 @@ class ListSigningPlatformsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSigningPlatformsResponse:
+def _deserialize_json(data: dict) -> ListSigningPlatformsResponse:
     out: ListSigningPlatformsResponse = {}  # type: ignore[typeddict-item]
     if data.get("platforms") is not None:
         import capo_signer.types.signing_platforms
 
-        out["platforms"] = capo_signer.types.signing_platforms.deserialize_json(
+        out["platforms"] = capo_signer.types.signing_platforms._deserialize_json(
             data["platforms"]
         )
     if data.get("nextToken") is not None:

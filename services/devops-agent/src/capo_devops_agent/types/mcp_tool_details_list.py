@@ -11,21 +11,21 @@ MCPToolDetailsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MCPToolDetailsList) -> list:
+def _serialize_json(value: MCPToolDetailsList) -> list:
     import capo_devops_agent.types.mcp_tool_detail
 
     out: list = []
     for item in value:
-        out.append(capo_devops_agent.types.mcp_tool_detail.serialize_json(item))
+        out.append(capo_devops_agent.types.mcp_tool_detail._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> MCPToolDetailsList:
+def _deserialize_json(data: list) -> MCPToolDetailsList:
     import capo_devops_agent.types.mcp_tool_detail
 
     out: MCPToolDetailsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_devops_agent.types.mcp_tool_detail.deserialize_json(item))
+        out.append(capo_devops_agent.types.mcp_tool_detail._deserialize_json(item))
     return out

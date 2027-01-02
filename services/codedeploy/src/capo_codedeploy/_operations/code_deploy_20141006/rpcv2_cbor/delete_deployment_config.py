@@ -29,19 +29,19 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "DeploymentConfigInUseException":
-            raise capo_codedeploy.errors.deployment_config_in_use_exception.DeploymentConfigInUseException.from_cbor(
+            raise capo_codedeploy.errors.deployment_config_in_use_exception.DeploymentConfigInUseException._from_cbor(
                 data, message, response=response
             )
         case "DeploymentConfigNameRequiredException":
-            raise capo_codedeploy.errors.deployment_config_name_required_exception.DeploymentConfigNameRequiredException.from_cbor(
+            raise capo_codedeploy.errors.deployment_config_name_required_exception.DeploymentConfigNameRequiredException._from_cbor(
                 data, message, response=response
             )
         case "InvalidDeploymentConfigNameException":
-            raise capo_codedeploy.errors.invalid_deployment_config_name_exception.InvalidDeploymentConfigNameException.from_cbor(
+            raise capo_codedeploy.errors.invalid_deployment_config_name_exception.InvalidDeploymentConfigNameException._from_cbor(
                 data, message, response=response
             )
         case "InvalidOperationException":
-            raise capo_codedeploy.errors.invalid_operation_exception.InvalidOperationException.from_cbor(
+            raise capo_codedeploy.errors.invalid_operation_exception.InvalidOperationException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -97,7 +97,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codedeploy.types.delete_deployment_config_input.serialize_cbor(input_)
+        capo_codedeploy.types.delete_deployment_config_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

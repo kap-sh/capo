@@ -36,7 +36,7 @@ class NetworkScopeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkScopeSummary:
+def _deserialize_json(data: dict) -> NetworkScopeSummary:
     out: NetworkScopeSummary = {}  # type: ignore[typeddict-item]
     if data.get("NetworkScopeId") is not None:
         out["network_scope_id"] = data["NetworkScopeId"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> NetworkScopeSummary:
         import capo_networkmanager.types.network_scope_access_mode
 
         out["access_mode"] = (
-            capo_networkmanager.types.network_scope_access_mode.deserialize_json(
+            capo_networkmanager.types.network_scope_access_mode._deserialize_json(
                 data["AccessMode"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> NetworkScopeSummary:
     if data.get("State") is not None:
         import capo_networkmanager.types.network_scope_state
 
-        out["state"] = capo_networkmanager.types.network_scope_state.deserialize_json(
+        out["state"] = capo_networkmanager.types.network_scope_state._deserialize_json(
             data["State"]
         )
     else:
@@ -81,14 +81,14 @@ def deserialize_json(data: dict) -> NetworkScopeSummary:
         import capo_networkmanager.types.network_scope_state_reason
 
         out["state_reason"] = (
-            capo_networkmanager.types.network_scope_state_reason.deserialize_json(
+            capo_networkmanager.types.network_scope_state_reason._deserialize_json(
                 data["StateReason"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_networkmanager.types.date_time
 
-        out["created_at"] = capo_networkmanager.types.date_time.deserialize_json(
+        out["created_at"] = capo_networkmanager.types.date_time._deserialize_json(
             data["CreatedAt"]
         )
     else:

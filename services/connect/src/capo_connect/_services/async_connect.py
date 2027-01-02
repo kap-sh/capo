@@ -1452,7 +1452,7 @@ class AsyncConnectClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -1528,7 +1528,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ActivateEvaluationForm")
         )
         input_: capo_connect.types.activate_evaluation_form_request.ActivateEvaluationFormRequest = {
@@ -1586,7 +1586,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateAnalyticsDataSet")
         )
         input_: capo_connect.types.associate_analytics_data_set_request.AssociateAnalyticsDataSetRequest = {
@@ -1643,7 +1643,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateApprovedOrigin")
         )
         input_: capo_connect.types.associate_approved_origin_request.AssociateApprovedOriginRequest = {
@@ -1702,7 +1702,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateBot")
         )
         input_: capo_connect.types.associate_bot_request.AssociateBotRequest = {
@@ -1764,7 +1764,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateContactWithUser")
         )
         input_: capo_connect.types.associate_contact_with_user_request.AssociateContactWithUserRequest = {
@@ -1820,7 +1820,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateDefaultVocabulary")
         )
         input_: capo_connect.types.associate_default_vocabulary_request.AssociateDefaultVocabularyRequest = {
@@ -1882,7 +1882,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateEmailAddressAlias")
         )
         input_: capo_connect.types.associate_email_address_alias_request.AssociateEmailAddressAliasRequest = {
@@ -1944,7 +1944,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateFlow")
         )
         input_: capo_connect.types.associate_flow_request.AssociateFlowRequest = {
@@ -2001,7 +2001,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateHoursOfOperations")
         )
         input_: capo_connect.types.associate_hours_of_operations_request.AssociateHoursOfOperationsRequest = {
@@ -2060,7 +2060,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateInstanceStorageConfig")
         )
         input_: capo_connect.types.associate_instance_storage_config_request.AssociateInstanceStorageConfigRequest = {
@@ -2119,7 +2119,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateLambdaFunction")
         )
         input_: capo_connect.types.associate_lambda_function_request.AssociateLambdaFunctionRequest = {
@@ -2177,7 +2177,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateLexBot")
         )
         input_: capo_connect.types.associate_lex_bot_request.AssociateLexBotRequest = {
@@ -2233,7 +2233,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociatePhoneNumberContactFlow")
         )
         input_: capo_connect.types.associate_phone_number_contact_flow_request.AssociatePhoneNumberContactFlowRequest = {
@@ -2291,7 +2291,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateQueueEmailAddresses")
         )
         input_: capo_connect.types.associate_queue_email_addresses_request.AssociateQueueEmailAddressesRequest = {
@@ -2349,7 +2349,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateQueueQuickConnects")
         )
         input_: capo_connect.types.associate_queue_quick_connects_request.AssociateQueueQuickConnectsRequest = {
@@ -2409,7 +2409,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateRoutingProfileQueues")
         )
         input_: capo_connect.types.associate_routing_profile_queues_request.AssociateRoutingProfileQueuesRequest = {
@@ -2470,7 +2470,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateSecurityKey")
         )
         input_: capo_connect.types.associate_security_key_request.AssociateSecurityKeyRequest = {
@@ -2530,7 +2530,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateSecurityProfiles")
         )
         input_: capo_connect.types.associate_security_profiles_request.AssociateSecurityProfilesRequest = {
@@ -2588,7 +2588,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateTrafficDistributionGroupUser")
         )
         input_: capo_connect.types.associate_traffic_distribution_group_user_request.AssociateTrafficDistributionGroupUserRequest = {
@@ -2642,7 +2642,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateUserProficiencies")
         )
         input_: capo_connect.types.associate_user_proficiencies_request.AssociateUserProficienciesRequest = {
@@ -2700,7 +2700,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateWorkspace")
         )
         input_: capo_connect.types.associate_workspace_request.AssociateWorkspaceRequest = {
@@ -2758,7 +2758,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchAssociateAnalyticsDataSet")
         )
         input_: capo_connect.types.batch_associate_analytics_data_set_request.BatchAssociateAnalyticsDataSetRequest = {
@@ -2819,7 +2819,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchCreateDataTableValue")
         )
         input_: capo_connect.types.batch_create_data_table_value_request.BatchCreateDataTableValueRequest = {
@@ -2877,7 +2877,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteDataTableValue")
         )
         input_: capo_connect.types.batch_delete_data_table_value_request.BatchDeleteDataTableValueRequest = {
@@ -2934,7 +2934,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDescribeDataTableValue")
         )
         input_: capo_connect.types.batch_describe_data_table_value_request.BatchDescribeDataTableValueRequest = {
@@ -2992,7 +2992,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDisassociateAnalyticsDataSet")
         )
         input_: capo_connect.types.batch_disassociate_analytics_data_set_request.BatchDisassociateAnalyticsDataSetRequest = {
@@ -3049,7 +3049,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetAttachedFileMetadata")
         )
         input_: capo_connect.types.batch_get_attached_file_metadata_request.BatchGetAttachedFileMetadataRequest = {
@@ -3108,7 +3108,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetFlowAssociation")
         )
         input_: capo_connect.types.batch_get_flow_association_request.BatchGetFlowAssociationRequest = {
@@ -3166,7 +3166,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchPutContact")
         )
         input_: capo_connect.types.batch_put_contact_request.BatchPutContactRequest = {
@@ -3226,7 +3226,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchUpdateDataTableValue")
         )
         input_: capo_connect.types.batch_update_data_table_value_request.BatchUpdateDataTableValueRequest = {
@@ -3291,7 +3291,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ClaimPhoneNumber")
         )
         input_: capo_connect.types.claim_phone_number_request.ClaimPhoneNumberRequest = {
@@ -3356,7 +3356,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CompleteAttachedFileUpload")
         )
         input_: capo_connect.types.complete_attached_file_upload_request.CompleteAttachedFileUploadRequest = {
@@ -3424,7 +3424,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAgentStatus")
         )
         input_: capo_connect.types.create_agent_status_request.CreateAgentStatusRequest = {
@@ -3525,7 +3525,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAnalyticsDashboard")
         )
         input_: capo_connect.types.create_analytics_dashboard_request.CreateAnalyticsDashboardRequest = {
@@ -3624,7 +3624,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAnalyticsWidget")
         )
         input_: capo_connect.types.create_analytics_widget_request.CreateAnalyticsWidgetRequest = {
@@ -3700,7 +3700,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAttachedFile")
         )
         input_: capo_connect.types.create_attached_file_request.CreateAttachedFileRequest = {
@@ -3772,9 +3772,11 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.create_auth_code_response
 
-            return capo_connect.types.create_auth_code_response.redact_sensitive(output)
+            return capo_connect.types.create_auth_code_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateAuthCode", redact_output=_redact_output),
         )
@@ -3870,9 +3872,9 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.create_contact_request
 
-            return capo_connect.types.create_contact_request.redact_sensitive(input_)
+            return capo_connect.types.create_contact_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateContact", redact_input=_redact_input),
         )
@@ -3967,7 +3969,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateContactFlow")
         )
         input_: capo_connect.types.create_contact_flow_request.CreateContactFlowRequest = {
@@ -4039,7 +4041,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateContactFlowAlias")
         )
         input_: capo_connect.types.create_contact_flow_alias_request.CreateContactFlowAliasRequest = {
@@ -4119,7 +4121,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateContactFlowModule")
         )
         input_: capo_connect.types.create_contact_flow_module_request.CreateContactFlowModuleRequest = {
@@ -4197,7 +4199,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateContactFlowModuleAlias")
         )
         input_: capo_connect.types.create_contact_flow_module_alias_request.CreateContactFlowModuleAliasRequest = {
@@ -4264,7 +4266,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateContactFlowModuleVersion")
         )
         input_: capo_connect.types.create_contact_flow_module_version_request.CreateContactFlowModuleVersionRequest = {
@@ -4341,7 +4343,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateContactFlowVersion")
         )
         input_: capo_connect.types.create_contact_flow_version_request.CreateContactFlowVersionRequest = {
@@ -4420,7 +4422,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataTable")
         )
         input_: capo_connect.types.create_data_table_request.CreateDataTableRequest = {
@@ -4496,7 +4498,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataTableAttribute")
         )
         input_: capo_connect.types.create_data_table_attribute_request.CreateDataTableAttributeRequest = {
@@ -4577,11 +4579,11 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.create_email_address_request
 
-            return capo_connect.types.create_email_address_request.redact_sensitive(
+            return capo_connect.types.create_email_address_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateEmailAddress", redact_input=_redact_input),
         )
@@ -4680,7 +4682,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEvaluationForm")
         )
         input_: capo_connect.types.create_evaluation_form_request.CreateEvaluationFormRequest = {
@@ -4767,7 +4769,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateExtractionDefinition")
         )
         input_: capo_connect.types.create_extraction_definition_request.CreateExtractionDefinitionRequest = {
@@ -4845,7 +4847,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateHoursOfOperation")
         )
         input_: capo_connect.types.create_hours_of_operation_request.CreateHoursOfOperationRequest = {
@@ -4928,7 +4930,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateHoursOfOperationOverride")
         )
         input_: capo_connect.types.create_hours_of_operation_override_request.CreateHoursOfOperationOverrideRequest = {
@@ -5008,9 +5010,9 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.create_instance_request
 
-            return capo_connect.types.create_instance_request.redact_sensitive(input_)
+            return capo_connect.types.create_instance_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateInstance", redact_input=_redact_input),
         )
@@ -5086,7 +5088,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIntegrationAssociation")
         )
         input_: capo_connect.types.create_integration_association_request.CreateIntegrationAssociationRequest = {
@@ -5177,7 +5179,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMetric")
         )
         input_: capo_connect.types.create_metric_request.CreateMetricRequest = {
@@ -5264,7 +5266,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateNotification")
         )
         input_: capo_connect.types.create_notification_request.CreateNotificationRequest = {
@@ -5334,7 +5336,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateParticipant")
         )
         input_: capo_connect.types.create_participant_request.CreateParticipantRequest = {
@@ -5398,7 +5400,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePersistentContactAssociation")
         )
         input_: capo_connect.types.create_persistent_contact_association_request.CreatePersistentContactAssociationRequest = {
@@ -5467,7 +5469,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePredefinedAttribute")
         )
         input_: capo_connect.types.create_predefined_attribute_request.CreatePredefinedAttributeRequest = {
@@ -5535,7 +5537,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePrompt")
         )
         input_: capo_connect.types.create_prompt_request.CreatePromptRequest = {
@@ -5602,7 +5604,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePushNotificationRegistration")
         )
         input_: capo_connect.types.create_push_notification_registration_request.CreatePushNotificationRegistrationRequest = {
@@ -5691,7 +5693,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateQueue")
         )
         input_: capo_connect.types.create_queue_request.CreateQueueRequest = {
@@ -5769,7 +5771,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateQuickConnect")
         )
         input_: capo_connect.types.create_quick_connect_request.CreateQuickConnectRequest = {
@@ -5849,7 +5851,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRoutingProfile")
         )
         input_: capo_connect.types.create_routing_profile_request.CreateRoutingProfileRequest = {
@@ -5931,7 +5933,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRule")
         )
         input_: capo_connect.types.create_rule_request.CreateRuleRequest = {
@@ -6037,7 +6039,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSecurityProfile")
         )
         input_: capo_connect.types.create_security_profile_request.CreateSecurityProfileRequest = {
@@ -6151,7 +6153,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTaskTemplate")
         )
         input_: capo_connect.types.create_task_template_request.CreateTaskTemplateRequest = {
@@ -6265,9 +6267,9 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.create_test_case_request
 
-            return capo_connect.types.create_test_case_request.redact_sensitive(input_)
+            return capo_connect.types.create_test_case_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateTestCase", redact_input=_redact_input),
         )
@@ -6353,7 +6355,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTrafficDistributionGroup")
         )
         input_: capo_connect.types.create_traffic_distribution_group_request.CreateTrafficDistributionGroupRequest = {
@@ -6417,7 +6419,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUseCase")
         )
         input_: capo_connect.types.create_use_case_request.CreateUseCaseRequest = {
@@ -6524,9 +6526,9 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.create_user_request
 
-            return capo_connect.types.create_user_request.redact_sensitive(input_)
+            return capo_connect.types.create_user_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUser", redact_input=_redact_input)
         )
         input_: capo_connect.types.create_user_request.CreateUserRequest = {
@@ -6611,7 +6613,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUserHierarchyGroup")
         )
         input_: capo_connect.types.create_user_hierarchy_group_request.CreateUserHierarchyGroupRequest = {
@@ -6691,16 +6693,16 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.create_view_request
 
-            return capo_connect.types.create_view_request.redact_sensitive(input_)
+            return capo_connect.types.create_view_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_connect.types.create_view_response.CreateViewResponse",
         ) -> dict[str, Any]:
             import capo_connect.types.create_view_response
 
-            return capo_connect.types.create_view_response.redact_sensitive(output)
+            return capo_connect.types.create_view_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateView", redact_input=_redact_input, redact_output=_redact_output
@@ -6780,11 +6782,11 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.create_view_version_response
 
-            return capo_connect.types.create_view_version_response.redact_sensitive(
+            return capo_connect.types.create_view_version_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateViewVersion", redact_output=_redact_output),
         )
@@ -6852,7 +6854,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVocabulary")
         )
         input_: capo_connect.types.create_vocabulary_request.CreateVocabularyRequest = {
@@ -6926,7 +6928,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorkspace")
         )
         input_: capo_connect.types.create_workspace_request.CreateWorkspaceRequest = {
@@ -7002,7 +7004,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorkspacePage")
         )
         input_: capo_connect.types.create_workspace_page_request.CreateWorkspacePageRequest = {
@@ -7063,7 +7065,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeactivateEvaluationForm")
         )
         input_: capo_connect.types.deactivate_evaluation_form_request.DeactivateEvaluationFormRequest = {
@@ -7120,7 +7122,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAllEntitySessions")
         )
         input_: capo_connect.types.delete_all_entity_sessions_request.DeleteAllEntitySessionsRequest = {
@@ -7176,7 +7178,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAnalyticsDashboard")
         )
         input_: capo_connect.types.delete_analytics_dashboard_request.DeleteAnalyticsDashboardRequest = {
@@ -7230,7 +7232,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAnalyticsWidget")
         )
         input_: capo_connect.types.delete_analytics_widget_request.DeleteAnalyticsWidgetRequest = {
@@ -7285,7 +7287,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAttachedFile")
         )
         input_: capo_connect.types.delete_attached_file_request.DeleteAttachedFileRequest = {
@@ -7342,7 +7344,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteContactData")
         )
         input_: capo_connect.types.delete_contact_data_request.DeleteContactDataRequest = {
@@ -7394,7 +7396,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteContactEvaluation")
         )
         input_: capo_connect.types.delete_contact_evaluation_request.DeleteContactEvaluationRequest = {
@@ -7448,7 +7450,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteContactFlow")
         )
         input_: capo_connect.types.delete_contact_flow_request.DeleteContactFlowRequest = {
@@ -7504,7 +7506,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteContactFlowAlias")
         )
         input_: capo_connect.types.delete_contact_flow_alias_request.DeleteContactFlowAliasRequest = {
@@ -7559,7 +7561,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteContactFlowModule")
         )
         input_: capo_connect.types.delete_contact_flow_module_request.DeleteContactFlowModuleRequest = {
@@ -7615,7 +7617,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteContactFlowModuleAlias")
         )
         input_: capo_connect.types.delete_contact_flow_module_alias_request.DeleteContactFlowModuleAliasRequest = {
@@ -7672,7 +7674,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteContactFlowModuleVersion")
         )
         input_: capo_connect.types.delete_contact_flow_module_version_request.DeleteContactFlowModuleVersionRequest = {
@@ -7729,7 +7731,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteContactFlowVersion")
         )
         input_: capo_connect.types.delete_contact_flow_version_request.DeleteContactFlowVersionRequest = {
@@ -7785,7 +7787,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataTable")
         )
         input_: capo_connect.types.delete_data_table_request.DeleteDataTableRequest = {
@@ -7842,7 +7844,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataTableAttribute")
         )
         input_: capo_connect.types.delete_data_table_attribute_request.DeleteDataTableAttributeRequest = {
@@ -7898,7 +7900,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEmailAddress")
         )
         input_: capo_connect.types.delete_email_address_request.DeleteEmailAddressRequest = {
@@ -7953,7 +7955,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEvaluationForm")
         )
         input_: capo_connect.types.delete_evaluation_form_request.DeleteEvaluationFormRequest = {
@@ -8008,7 +8010,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteExtractionDefinition")
         )
         input_: capo_connect.types.delete_extraction_definition_request.DeleteExtractionDefinitionRequest = {
@@ -8059,7 +8061,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteHoursOfOperation")
         )
         input_: capo_connect.types.delete_hours_of_operation_request.DeleteHoursOfOperationRequest = {
@@ -8112,7 +8114,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteHoursOfOperationOverride")
         )
         input_: capo_connect.types.delete_hours_of_operation_override_request.DeleteHoursOfOperationOverrideRequest = {
@@ -8162,7 +8164,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInstance")
         )
         input_: capo_connect.types.delete_instance_request.DeleteInstanceRequest = {
@@ -8214,7 +8216,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIntegrationAssociation")
         )
         input_: capo_connect.types.delete_integration_association_request.DeleteIntegrationAssociationRequest = {
@@ -8269,7 +8271,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMetric")
         )
         input_: capo_connect.types.delete_metric_request.DeleteMetricRequest = {
@@ -8323,7 +8325,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNotification")
         )
         input_: capo_connect.types.delete_notification_request.DeleteNotificationRequest = {
@@ -8375,7 +8377,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePredefinedAttribute")
         )
         input_: capo_connect.types.delete_predefined_attribute_request.DeletePredefinedAttributeRequest = {
@@ -8426,7 +8428,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePrompt")
         )
         input_: capo_connect.types.delete_prompt_request.DeletePromptRequest = {
@@ -8481,7 +8483,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePushNotificationRegistration")
         )
         input_: capo_connect.types.delete_push_notification_registration_request.DeletePushNotificationRegistrationRequest = {
@@ -8534,7 +8536,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteQueue")
         )
         input_: capo_connect.types.delete_queue_request.DeleteQueueRequest = {
@@ -8585,7 +8587,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteQuickConnect")
         )
         input_: capo_connect.types.delete_quick_connect_request.DeleteQuickConnectRequest = {
@@ -8637,7 +8639,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRoutingProfile")
         )
         input_: capo_connect.types.delete_routing_profile_request.DeleteRoutingProfileRequest = {
@@ -8688,7 +8690,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRule")
         )
         input_: capo_connect.types.delete_rule_request.DeleteRuleRequest = {
@@ -8741,7 +8743,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSecurityProfile")
         )
         input_: capo_connect.types.delete_security_profile_request.DeleteSecurityProfileRequest = {
@@ -8795,7 +8797,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSession")
         )
         input_: capo_connect.types.delete_session_request.DeleteSessionRequest = {
@@ -8848,7 +8850,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTaskTemplate")
         )
         input_: capo_connect.types.delete_task_template_request.DeleteTaskTemplateRequest = {
@@ -8902,7 +8904,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTestCase")
         )
         input_: capo_connect.types.delete_test_case_request.DeleteTestCaseRequest = {
@@ -8953,7 +8955,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTrafficDistributionGroup")
         )
         input_: capo_connect.types.delete_traffic_distribution_group_request.DeleteTrafficDistributionGroupRequest = {
@@ -9004,7 +9006,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUseCase")
         )
         input_: capo_connect.types.delete_use_case_request.DeleteUseCaseRequest = {
@@ -9056,7 +9058,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUser")
         )
         input_: capo_connect.types.delete_user_request.DeleteUserRequest = {
@@ -9108,7 +9110,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUserHierarchyGroup")
         )
         input_: capo_connect.types.delete_user_hierarchy_group_request.DeleteUserHierarchyGroupRequest = {
@@ -9163,7 +9165,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteView")
         )
         input_: capo_connect.types.delete_view_request.DeleteViewRequest = {
@@ -9220,7 +9222,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteViewVersion")
         )
         input_: capo_connect.types.delete_view_version_request.DeleteViewVersionRequest = {
@@ -9275,7 +9277,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVocabulary")
         )
         input_: capo_connect.types.delete_vocabulary_request.DeleteVocabularyRequest = {
@@ -9329,7 +9331,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkspace")
         )
         input_: capo_connect.types.delete_workspace_request.DeleteWorkspaceRequest = {
@@ -9384,7 +9386,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkspaceMedia")
         )
         input_: capo_connect.types.delete_workspace_media_request.DeleteWorkspaceMediaRequest = {
@@ -9444,7 +9446,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkspacePage")
         )
         input_: capo_connect.types.delete_workspace_page_request.DeleteWorkspacePageRequest = {
@@ -9500,7 +9502,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAgentStatus")
         )
         input_: capo_connect.types.describe_agent_status_request.DescribeAgentStatusRequest = {
@@ -9553,7 +9555,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAnalyticsDashboard")
         )
         input_: capo_connect.types.describe_analytics_dashboard_request.DescribeAnalyticsDashboardRequest = {
@@ -9606,7 +9608,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAnalyticsWidget")
         )
         input_: capo_connect.types.describe_analytics_widget_request.DescribeAnalyticsWidgetRequest = {
@@ -9659,7 +9661,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAttachedFilesConfiguration")
         )
         input_: capo_connect.types.describe_attached_files_configuration_request.DescribeAttachedFilesConfigurationRequest = {
@@ -9712,7 +9714,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAuthenticationProfile")
         )
         input_: capo_connect.types.describe_authentication_profile_request.DescribeAuthenticationProfileRequest = {
@@ -9770,9 +9772,11 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.describe_contact_response
 
-            return capo_connect.types.describe_contact_response.redact_sensitive(output)
+            return capo_connect.types.describe_contact_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeContact", redact_output=_redact_output),
         )
@@ -9825,7 +9829,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeContactEvaluation")
         )
         input_: capo_connect.types.describe_contact_evaluation_request.DescribeContactEvaluationRequest = {
@@ -9881,7 +9885,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeContactFlow")
         )
         input_: capo_connect.types.describe_contact_flow_request.DescribeContactFlowRequest = {
@@ -9937,7 +9941,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeContactFlowAlias")
         )
         input_: capo_connect.types.describe_contact_flow_alias_request.DescribeContactFlowAliasRequest = {
@@ -9992,7 +9996,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeContactFlowModule")
         )
         input_: capo_connect.types.describe_contact_flow_module_request.DescribeContactFlowModuleRequest = {
@@ -10048,7 +10052,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeContactFlowModuleAlias")
         )
         input_: capo_connect.types.describe_contact_flow_module_alias_request.DescribeContactFlowModuleAliasRequest = {
@@ -10103,7 +10107,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDataTable")
         )
         input_: capo_connect.types.describe_data_table_request.DescribeDataTableRequest = {
@@ -10159,7 +10163,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDataTableAttribute")
         )
         input_: capo_connect.types.describe_data_table_attribute_request.DescribeDataTableAttributeRequest = {
@@ -10219,11 +10223,11 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.describe_email_address_response
 
-            return capo_connect.types.describe_email_address_response.redact_sensitive(
+            return capo_connect.types.describe_email_address_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeEmailAddress", redact_output=_redact_output),
         )
@@ -10280,7 +10284,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEvaluationForm")
         )
         input_: capo_connect.types.describe_evaluation_form_request.DescribeEvaluationFormRequest = {
@@ -10335,7 +10339,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeExtractionDefinition")
         )
         input_: capo_connect.types.describe_extraction_definition_request.DescribeExtractionDefinitionRequest = {
@@ -10388,7 +10392,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeHoursOfOperation")
         )
         input_: capo_connect.types.describe_hours_of_operation_request.DescribeHoursOfOperationRequest = {
@@ -10443,7 +10447,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeHoursOfOperationOverride")
         )
         input_: capo_connect.types.describe_hours_of_operation_override_request.DescribeHoursOfOperationOverrideRequest = {
@@ -10498,11 +10502,11 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.describe_instance_response
 
-            return capo_connect.types.describe_instance_response.redact_sensitive(
+            return capo_connect.types.describe_instance_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeInstance", redact_output=_redact_output),
         )
@@ -10555,7 +10559,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInstanceAttribute")
         )
         input_: capo_connect.types.describe_instance_attribute_request.DescribeInstanceAttributeRequest = {
@@ -10610,7 +10614,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInstanceStorageConfig")
         )
         input_: capo_connect.types.describe_instance_storage_config_request.DescribeInstanceStorageConfigRequest = {
@@ -10665,7 +10669,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMetric")
         )
         input_: capo_connect.types.describe_metric_request.DescribeMetricRequest = {
@@ -10721,7 +10725,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeNotification")
         )
         input_: capo_connect.types.describe_notification_request.DescribeNotificationRequest = {
@@ -10774,7 +10778,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePhoneNumber")
         )
         input_: capo_connect.types.describe_phone_number_request.DescribePhoneNumberRequest = {
@@ -10826,7 +10830,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePredefinedAttribute")
         )
         input_: capo_connect.types.describe_predefined_attribute_request.DescribePredefinedAttributeRequest = {
@@ -10879,7 +10883,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePrompt")
         )
         input_: capo_connect.types.describe_prompt_request.DescribePromptRequest = {
@@ -10932,7 +10936,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeQueue")
         )
         input_: capo_connect.types.describe_queue_request.DescribeQueueRequest = {
@@ -10985,7 +10989,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeQuickConnect")
         )
         input_: capo_connect.types.describe_quick_connect_request.DescribeQuickConnectRequest = {
@@ -11038,7 +11042,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRoutingProfile")
         )
         input_: capo_connect.types.describe_routing_profile_request.DescribeRoutingProfileRequest = {
@@ -11091,7 +11095,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRule")
         )
         input_: capo_connect.types.describe_rule_request.DescribeRuleRequest = {
@@ -11144,7 +11148,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSecurityProfile")
         )
         input_: capo_connect.types.describe_security_profile_request.DescribeSecurityProfileRequest = {
@@ -11205,11 +11209,11 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.describe_test_case_response
 
-            return capo_connect.types.describe_test_case_response.redact_sensitive(
+            return capo_connect.types.describe_test_case_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeTestCase", redact_output=_redact_output),
         )
@@ -11263,7 +11267,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTrafficDistributionGroup")
         )
         input_: capo_connect.types.describe_traffic_distribution_group_request.DescribeTrafficDistributionGroupRequest = {
@@ -11320,9 +11324,9 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.describe_user_response
 
-            return capo_connect.types.describe_user_response.redact_sensitive(output)
+            return capo_connect.types.describe_user_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeUser", redact_output=_redact_output),
         )
@@ -11376,7 +11380,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeUserHierarchyGroup")
         )
         input_: capo_connect.types.describe_user_hierarchy_group_request.DescribeUserHierarchyGroupRequest = {
@@ -11427,7 +11431,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeUserHierarchyStructure")
         )
         input_: capo_connect.types.describe_user_hierarchy_structure_request.DescribeUserHierarchyStructureRequest = {
@@ -11485,9 +11489,9 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.describe_view_response
 
-            return capo_connect.types.describe_view_response.redact_sensitive(output)
+            return capo_connect.types.describe_view_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeView", redact_output=_redact_output),
         )
@@ -11541,7 +11545,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVocabulary")
         )
         input_: capo_connect.types.describe_vocabulary_request.DescribeVocabularyRequest = {
@@ -11595,7 +11599,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeWorkspace")
         )
         input_: capo_connect.types.describe_workspace_request.DescribeWorkspaceRequest = {
@@ -11650,7 +11654,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateAnalyticsDataSet")
         )
         input_: capo_connect.types.disassociate_analytics_data_set_request.DisassociateAnalyticsDataSetRequest = {
@@ -11705,7 +11709,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateApprovedOrigin")
         )
         input_: capo_connect.types.disassociate_approved_origin_request.DisassociateApprovedOriginRequest = {
@@ -11761,7 +11765,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateBot")
         )
         input_: capo_connect.types.disassociate_bot_request.DisassociateBotRequest = {
@@ -11826,7 +11830,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateEmailAddressAlias")
         )
         input_: capo_connect.types.disassociate_email_address_alias_request.DisassociateEmailAddressAliasRequest = {
@@ -11886,7 +11890,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateFlow")
         )
         input_: capo_connect.types.disassociate_flow_request.DisassociateFlowRequest = {
@@ -11941,7 +11945,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateHoursOfOperations")
         )
         input_: capo_connect.types.disassociate_hours_of_operations_request.DisassociateHoursOfOperationsRequest = {
@@ -11997,7 +12001,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateInstanceStorageConfig")
         )
         input_: capo_connect.types.disassociate_instance_storage_config_request.DisassociateInstanceStorageConfigRequest = {
@@ -12054,7 +12058,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateLambdaFunction")
         )
         input_: capo_connect.types.disassociate_lambda_function_request.DisassociateLambdaFunctionRequest = {
@@ -12112,7 +12116,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateLexBot")
         )
         input_: capo_connect.types.disassociate_lex_bot_request.DisassociateLexBotRequest = {
@@ -12167,7 +12171,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociatePhoneNumberContactFlow")
         )
         input_: capo_connect.types.disassociate_phone_number_contact_flow_request.DisassociatePhoneNumberContactFlowRequest = {
@@ -12223,7 +12227,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateQueueEmailAddresses")
         )
         input_: capo_connect.types.disassociate_queue_email_addresses_request.DisassociateQueueEmailAddressesRequest = {
@@ -12280,7 +12284,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateQueueQuickConnects")
         )
         input_: capo_connect.types.disassociate_queue_quick_connects_request.DisassociateQueueQuickConnectsRequest = {
@@ -12340,7 +12344,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateRoutingProfileQueues")
         )
         input_: capo_connect.types.disassociate_routing_profile_queues_request.DisassociateRoutingProfileQueuesRequest = {
@@ -12399,7 +12403,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateSecurityKey")
         )
         input_: capo_connect.types.disassociate_security_key_request.DisassociateSecurityKeyRequest = {
@@ -12459,7 +12463,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateSecurityProfiles")
         )
         input_: capo_connect.types.disassociate_security_profiles_request.DisassociateSecurityProfilesRequest = {
@@ -12517,7 +12521,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisassociateTrafficDistributionGroupUser"),
         )
@@ -12572,7 +12576,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateUserProficiencies")
         )
         input_: capo_connect.types.disassociate_user_proficiencies_request.DisassociateUserProficienciesRequest = {
@@ -12629,7 +12633,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateWorkspace")
         )
         input_: capo_connect.types.disassociate_workspace_request.DisassociateWorkspaceRequest = {
@@ -12686,7 +12690,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DismissUserContact")
         )
         input_: capo_connect.types.dismiss_user_contact_request.DismissUserContactRequest = {
@@ -12749,7 +12753,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EvaluateDataTableValues")
         )
         input_: capo_connect.types.evaluate_data_table_values_request.EvaluateDataTableValuesRequest = {
@@ -12847,7 +12851,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAttachedFile")
         )
         input_: capo_connect.types.get_attached_file_request.GetAttachedFileRequest = {
@@ -12903,7 +12907,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetContactAttributes")
         )
         input_: capo_connect.types.get_contact_attributes_request.GetContactAttributesRequest = {
@@ -12959,7 +12963,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetContactMetrics")
         )
         input_: capo_connect.types.get_contact_metrics_request.GetContactMetricsRequest = {
@@ -13011,7 +13015,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCrossRegionRouting")
         )
         input_: capo_connect.types.get_cross_region_routing_request.GetCrossRegionRoutingRequest = {
@@ -13075,7 +13079,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCurrentMetricData")
         )
         input_: capo_connect.types.get_current_metric_data_request.GetCurrentMetricDataRequest = {
@@ -13173,7 +13177,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCurrentUserData")
         )
         input_: capo_connect.types.get_current_user_data_request.GetCurrentUserDataRequest = {
@@ -13258,7 +13262,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEffectiveHoursOfOperations")
         )
         input_: capo_connect.types.get_effective_hours_of_operations_request.GetEffectiveHoursOfOperationsRequest = {
@@ -13316,7 +13320,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEvaluationFormValidation")
         )
         input_: capo_connect.types.get_evaluation_form_validation_request.GetEvaluationFormValidationRequest = {
@@ -13376,11 +13380,11 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.get_federation_token_response
 
-            return capo_connect.types.get_federation_token_response.redact_sensitive(
+            return capo_connect.types.get_federation_token_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetFederationToken", redact_output=_redact_output),
         )
@@ -13436,7 +13440,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFlowAssociation")
         )
         input_: capo_connect.types.get_flow_association_request.GetFlowAssociationRequest = {
@@ -13502,7 +13506,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMetricData")
         )
         input_: capo_connect.types.get_metric_data_request.GetMetricDataRequest = {
@@ -13616,7 +13620,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMetricDataV2")
         )
         input_: capo_connect.types.get_metric_data_v2_request.GetMetricDataV2Request = {
@@ -13724,7 +13728,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPromptFile")
         )
         input_: capo_connect.types.get_prompt_file_request.GetPromptFileRequest = {
@@ -13781,7 +13785,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTaskTemplate")
         )
         input_: capo_connect.types.get_task_template_request.GetTaskTemplateRequest = {
@@ -13839,7 +13843,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTestCaseExecutionSummary")
         )
         input_: capo_connect.types.get_test_case_execution_summary_request.GetTestCaseExecutionSummaryRequest = {
@@ -13891,7 +13895,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTrafficDistribution")
         )
         input_: capo_connect.types.get_traffic_distribution_request.GetTrafficDistributionRequest = {
@@ -13952,7 +13956,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportPhoneNumber")
         )
         input_: capo_connect.types.import_phone_number_request.ImportPhoneNumberRequest = {
@@ -14016,7 +14020,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportWorkspaceMedia")
         )
         input_: capo_connect.types.import_workspace_media_request.ImportWorkspaceMediaRequest = {
@@ -14077,7 +14081,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAgentStatuses")
         )
         input_: capo_connect.types.list_agent_status_request.ListAgentStatusRequest = {
@@ -14170,7 +14174,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAnalyticsDashboards")
         )
         input_: capo_connect.types.list_analytics_dashboards_request.ListAnalyticsDashboardsRequest = {
@@ -14260,7 +14264,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAnalyticsDataAssociations")
         )
         input_: capo_connect.types.list_analytics_data_associations_request.ListAnalyticsDataAssociationsRequest = {
@@ -14320,7 +14324,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAnalyticsDataLakeDataSets")
         )
         input_: capo_connect.types.list_analytics_data_lake_data_sets_request.ListAnalyticsDataLakeDataSetsRequest = {
@@ -14382,7 +14386,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAnalyticsWidgets")
         )
         input_: capo_connect.types.list_analytics_widgets_request.ListAnalyticsWidgetsRequest = {
@@ -14472,7 +14476,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApprovedOrigins")
         )
         input_: capo_connect.types.list_approved_origins_request.ListApprovedOriginsRequest = {
@@ -14558,7 +14562,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssociatedContacts")
         )
         input_: capo_connect.types.list_associated_contacts_request.ListAssociatedContactsRequest = {
@@ -14617,7 +14621,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAttachedFilesConfigurations")
         )
         input_: capo_connect.types.list_attached_files_configurations_request.ListAttachedFilesConfigurationsRequest = {
@@ -14699,7 +14703,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAuthenticationProfiles")
         )
         input_: capo_connect.types.list_authentication_profiles_request.ListAuthenticationProfilesRequest = {
@@ -14782,7 +14786,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBots")
         )
         input_: capo_connect.types.list_bots_request.ListBotsRequest = {
@@ -14869,7 +14873,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListChildHoursOfOperations")
         )
         input_: capo_connect.types.list_child_hours_of_operations_request.ListChildHoursOfOperationsRequest = {
@@ -14955,7 +14959,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListContactEvaluations")
         )
         input_: capo_connect.types.list_contact_evaluations_request.ListContactEvaluationsRequest = {
@@ -15039,7 +15043,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListContactFlowAliases")
         )
         input_: capo_connect.types.list_contact_flow_aliases_request.ListContactFlowAliasesRequest = {
@@ -15127,7 +15131,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListContactFlowModuleAliases")
         )
         input_: capo_connect.types.list_contact_flow_module_aliases_request.ListContactFlowModuleAliasesRequest = {
@@ -15219,7 +15223,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListContactFlowModules")
         )
         input_: capo_connect.types.list_contact_flow_modules_request.ListContactFlowModulesRequest = {
@@ -15310,7 +15314,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListContactFlowModuleVersions")
         )
         input_: capo_connect.types.list_contact_flow_module_versions_request.ListContactFlowModuleVersionsRequest = {
@@ -15401,7 +15405,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListContactFlows")
         )
         input_: capo_connect.types.list_contact_flows_request.ListContactFlowsRequest = {
@@ -15492,7 +15496,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListContactFlowVersions")
         )
         input_: capo_connect.types.list_contact_flow_versions_request.ListContactFlowVersionsRequest = {
@@ -15579,7 +15583,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListContactReferences")
         )
         input_: capo_connect.types.list_contact_references_request.ListContactReferencesRequest = {
@@ -15668,7 +15672,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataTableAttributes")
         )
         input_: capo_connect.types.list_data_table_attributes_request.ListDataTableAttributesRequest = {
@@ -15766,7 +15770,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataTablePrimaryValues")
         )
         input_: capo_connect.types.list_data_table_primary_values_request.ListDataTablePrimaryValuesRequest = {
@@ -15862,7 +15866,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataTables")
         )
         input_: capo_connect.types.list_data_tables_request.ListDataTablesRequest = {
@@ -15955,7 +15959,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataTableValues")
         )
         input_: capo_connect.types.list_data_table_values_request.ListDataTableValuesRequest = {
@@ -16055,7 +16059,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDefaultVocabularies")
         )
         input_: capo_connect.types.list_default_vocabularies_request.ListDefaultVocabulariesRequest = {
@@ -16149,7 +16153,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEntitySecurityProfiles")
         )
         input_: capo_connect.types.list_entity_security_profiles_request.ListEntitySecurityProfilesRequest = {
@@ -16238,7 +16242,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEvaluationFormAIVersions")
         )
         input_: capo_connect.types.list_evaluation_form_ai_versions_request.ListEvaluationFormAIVersionsRequest = {
@@ -16324,7 +16328,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEvaluationForms")
         )
         input_: capo_connect.types.list_evaluation_forms_request.ListEvaluationFormsRequest = {
@@ -16407,7 +16411,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEvaluationFormVersions")
         )
         input_: capo_connect.types.list_evaluation_form_versions_request.ListEvaluationFormVersionsRequest = {
@@ -16492,7 +16496,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExtractionDefinitions")
         )
         input_: capo_connect.types.list_extraction_definitions_request.ListExtractionDefinitionsRequest = {
@@ -16579,7 +16583,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFlowAssociations")
         )
         input_: capo_connect.types.list_flow_associations_request.ListFlowAssociationsRequest = {
@@ -16669,7 +16673,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListHoursOfOperationOverrides")
         )
         input_: capo_connect.types.list_hours_of_operation_overrides_request.ListHoursOfOperationOverridesRequest = {
@@ -16754,7 +16758,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListHoursOfOperations")
         )
         input_: capo_connect.types.list_hours_of_operations_request.ListHoursOfOperationsRequest = {
@@ -16836,7 +16840,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInstanceAttributes")
         )
         input_: capo_connect.types.list_instance_attributes_request.ListInstanceAttributesRequest = {
@@ -16918,9 +16922,9 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.list_instances_response
 
-            return capo_connect.types.list_instances_response.redact_sensitive(output)
+            return capo_connect.types.list_instances_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListInstances", redact_output=_redact_output),
         )
@@ -17001,7 +17005,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInstanceStorageConfigs")
         )
         input_: capo_connect.types.list_instance_storage_configs_request.ListInstanceStorageConfigsRequest = {
@@ -17091,7 +17095,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIntegrationAssociations")
         )
         input_: capo_connect.types.list_integration_associations_request.ListIntegrationAssociationsRequest = {
@@ -17185,7 +17189,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLambdaFunctions")
         )
         input_: capo_connect.types.list_lambda_functions_request.ListLambdaFunctionsRequest = {
@@ -17267,7 +17271,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLexBots")
         )
         input_: capo_connect.types.list_lex_bots_request.ListLexBotsRequest = {
@@ -17352,7 +17356,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMetrics")
         )
         input_: capo_connect.types.list_metrics_request.ListMetricsRequest = {
@@ -17439,7 +17443,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNotifications")
         )
         input_: capo_connect.types.list_notifications_request.ListNotificationsRequest = {
@@ -17505,7 +17509,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPhoneNumbers")
         )
         input_: capo_connect.types.list_phone_numbers_request.ListPhoneNumbersRequest = {
@@ -17615,7 +17619,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPhoneNumbersV2")
         )
         input_: capo_connect.types.list_phone_numbers_v2_request.ListPhoneNumbersV2Request = {}
@@ -17721,7 +17725,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPredefinedAttributes")
         )
         input_: capo_connect.types.list_predefined_attributes_request.ListPredefinedAttributesRequest = {
@@ -17803,7 +17807,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPrompts")
         )
         input_: capo_connect.types.list_prompts_request.ListPromptsRequest = {
@@ -17888,7 +17892,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQueueEmailAddresses")
         )
         input_: capo_connect.types.list_queue_email_addresses_request.ListQueueEmailAddressesRequest = {
@@ -17949,7 +17953,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQueueQuickConnects")
         )
         input_: capo_connect.types.list_queue_quick_connects_request.ListQueueQuickConnectsRequest = {
@@ -18036,7 +18040,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQueues")
         )
         input_: capo_connect.types.list_queues_request.ListQueuesRequest = {
@@ -18126,7 +18130,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQuickConnects")
         )
         input_: capo_connect.types.list_quick_connects_request.ListQuickConnectsRequest = {
@@ -18227,7 +18231,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRealtimeContactAnalysisSegmentsV2")
         )
         input_: capo_connect.types.list_realtime_contact_analysis_segments_v2_request.ListRealtimeContactAnalysisSegmentsV2Request = {
@@ -18328,7 +18332,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReplicationFindings")
         )
         input_: capo_connect.types.list_replication_findings_request.ListReplicationFindingsRequest = {
@@ -18417,7 +18421,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListRoutingProfileManualAssignmentQueues"),
         )
@@ -18508,7 +18512,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRoutingProfileQueues")
         )
         input_: capo_connect.types.list_routing_profile_queues_request.ListRoutingProfileQueuesRequest = {
@@ -18597,7 +18601,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRoutingProfiles")
         )
         input_: capo_connect.types.list_routing_profiles_request.ListRoutingProfilesRequest = {
@@ -18687,7 +18691,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRules")
         )
         input_: capo_connect.types.list_rules_request.ListRulesRequest = {
@@ -18781,7 +18785,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSecurityKeys")
         )
         input_: capo_connect.types.list_security_keys_request.ListSecurityKeysRequest = {
@@ -18865,7 +18869,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSecurityProfileAIAgents")
         )
         input_: capo_connect.types.list_security_profile_ai_agents_request.ListSecurityProfileAIAgentsRequest = {
@@ -18952,7 +18956,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSecurityProfileApplications")
         )
         input_: capo_connect.types.list_security_profile_applications_request.ListSecurityProfileApplicationsRequest = {
@@ -19039,7 +19043,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSecurityProfileFlowModules")
         )
         input_: capo_connect.types.list_security_profile_flow_modules_request.ListSecurityProfileFlowModulesRequest = {
@@ -19126,7 +19130,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSecurityProfilePermissions")
         )
         input_: capo_connect.types.list_security_profile_permissions_request.ListSecurityProfilePermissionsRequest = {
@@ -19211,7 +19215,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSecurityProfiles")
         )
         input_: capo_connect.types.list_security_profiles_request.ListSecurityProfilesRequest = {
@@ -19291,7 +19295,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_connect.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -19351,7 +19355,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTaskTemplates")
         )
         input_: capo_connect.types.list_task_templates_request.ListTaskTemplatesRequest = {
@@ -19454,7 +19458,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTestCaseExecutionRecords")
         )
         input_: capo_connect.types.list_test_case_execution_records_request.ListTestCaseExecutionRecordsRequest = {
@@ -19535,7 +19539,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTestCaseExecutions")
         )
         input_: capo_connect.types.list_test_case_executions_request.ListTestCaseExecutionsRequest = {
@@ -19604,7 +19608,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTestCases")
         )
         input_: capo_connect.types.list_test_cases_request.ListTestCasesRequest = {
@@ -19687,7 +19691,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTrafficDistributionGroups")
         )
         input_: capo_connect.types.list_traffic_distribution_groups_request.ListTrafficDistributionGroupsRequest = {}
@@ -19773,7 +19777,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTrafficDistributionGroupUsers")
         )
         input_: capo_connect.types.list_traffic_distribution_group_users_request.ListTrafficDistributionGroupUsersRequest = {
@@ -19858,7 +19862,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUseCases")
         )
         input_: capo_connect.types.list_use_cases_request.ListUseCasesRequest = {
@@ -19943,7 +19947,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUserHierarchyGroups")
         )
         input_: capo_connect.types.list_user_hierarchy_groups_request.ListUserHierarchyGroupsRequest = {
@@ -20028,7 +20032,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUserNotifications")
         )
         input_: capo_connect.types.list_user_notifications_request.ListUserNotificationsRequest = {
@@ -20089,7 +20093,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUserProficiencies")
         )
         input_: capo_connect.types.list_user_proficiencies_request.ListUserProficienciesRequest = {
@@ -20174,7 +20178,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUsers")
         )
         input_: capo_connect.types.list_users_request.ListUsersRequest = {
@@ -20266,9 +20270,9 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.list_views_response
 
-            return capo_connect.types.list_views_response.redact_sensitive(output)
+            return capo_connect.types.list_views_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListViews", redact_output=_redact_output),
         )
@@ -20367,11 +20371,11 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.list_view_versions_response
 
-            return capo_connect.types.list_view_versions_response.redact_sensitive(
+            return capo_connect.types.list_view_versions_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListViewVersions", redact_output=_redact_output),
         )
@@ -20458,7 +20462,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkspaceMedia")
         )
         input_: capo_connect.types.list_workspace_media_request.ListWorkspaceMediaRequest = {
@@ -20516,7 +20520,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkspacePages")
         )
         input_: capo_connect.types.list_workspace_pages_request.ListWorkspacePagesRequest = {
@@ -20602,7 +20606,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkspaces")
         )
         input_: capo_connect.types.list_workspaces_request.ListWorkspacesRequest = {
@@ -20692,7 +20696,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("MonitorContact")
         )
         input_: capo_connect.types.monitor_contact_request.MonitorContactRequest = {
@@ -20758,7 +20762,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PauseContact")
         )
         input_: capo_connect.types.pause_contact_request.PauseContactRequest = {
@@ -20816,7 +20820,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutUserStatus")
         )
         input_: capo_connect.types.put_user_status_request.PutUserStatusRequest = {
@@ -20870,7 +20874,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReleasePhoneNumber")
         )
         input_: capo_connect.types.release_phone_number_request.ReleasePhoneNumberRequest = {
@@ -20939,11 +20943,11 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.replicate_instance_request
 
-            return capo_connect.types.replicate_instance_request.redact_sensitive(
+            return capo_connect.types.replicate_instance_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ReplicateInstance", redact_input=_redact_input),
         )
@@ -21008,7 +21012,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResumeContact")
         )
         input_: capo_connect.types.resume_contact_request.ResumeContactRequest = {
@@ -21068,7 +21072,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResumeContactRecording")
         )
         input_: capo_connect.types.resume_contact_recording_request.ResumeContactRecordingRequest = {
@@ -21136,7 +21140,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchAgentStatuses")
         )
         input_: capo_connect.types.search_agent_statuses_request.SearchAgentStatusesRequest = {
@@ -21238,7 +21242,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchAnalyticsDashboards")
         )
         input_: capo_connect.types.search_analytics_dashboards_request.SearchAnalyticsDashboardsRequest = {
@@ -21340,7 +21344,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchAnalyticsWidgets")
         )
         input_: capo_connect.types.search_analytics_widgets_request.SearchAnalyticsWidgetsRequest = {
@@ -21445,7 +21449,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchAvailablePhoneNumbers")
         )
         input_: capo_connect.types.search_available_phone_numbers_request.SearchAvailablePhoneNumbersRequest = {
@@ -21554,7 +21558,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchContactEvaluations")
         )
         input_: capo_connect.types.search_contact_evaluations_request.SearchContactEvaluationsRequest = {
@@ -21624,7 +21628,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchContactFlowModules")
         )
         input_: capo_connect.types.search_contact_flow_modules_request.SearchContactFlowModulesRequest = {
@@ -21726,7 +21730,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchContactFlows")
         )
         input_: capo_connect.types.search_contact_flows_request.SearchContactFlowsRequest = {
@@ -21835,16 +21839,16 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.search_contacts_request
 
-            return capo_connect.types.search_contacts_request.redact_sensitive(input_)
+            return capo_connect.types.search_contacts_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_connect.types.search_contacts_response.SearchContactsResponse",
         ) -> dict[str, Any]:
             import capo_connect.types.search_contacts_response
 
-            return capo_connect.types.search_contacts_response.redact_sensitive(output)
+            return capo_connect.types.search_contacts_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchContacts",
@@ -21956,7 +21960,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchDataTables")
         )
         input_: capo_connect.types.search_data_tables_request.SearchDataTablesRequest = {
@@ -22064,11 +22068,11 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.search_email_addresses_response
 
-            return capo_connect.types.search_email_addresses_response.redact_sensitive(
+            return capo_connect.types.search_email_addresses_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SearchEmailAddresses", redact_output=_redact_output),
         )
@@ -22139,7 +22143,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchEvaluationForms")
         )
         input_: capo_connect.types.search_evaluation_forms_request.SearchEvaluationFormsRequest = {
@@ -22208,7 +22212,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchHoursOfOperationOverrides")
         )
         input_: capo_connect.types.search_hours_of_operation_overrides_request.SearchHoursOfOperationOverridesRequest = {
@@ -22310,7 +22314,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchHoursOfOperations")
         )
         input_: capo_connect.types.search_hours_of_operations_request.SearchHoursOfOperationsRequest = {
@@ -22413,7 +22417,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchMetrics")
         )
         input_: capo_connect.types.search_metrics_request.SearchMetricsRequest = {
@@ -22516,7 +22520,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchNotifications")
         )
         input_: capo_connect.types.search_notifications_request.SearchNotificationsRequest = {
@@ -22582,7 +22586,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchPredefinedAttributes")
         )
         input_: capo_connect.types.search_predefined_attributes_request.SearchPredefinedAttributesRequest = {
@@ -22678,7 +22682,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchPrompts")
         )
         input_: capo_connect.types.search_prompts_request.SearchPromptsRequest = {
@@ -22780,7 +22784,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchQueues")
         )
         input_: capo_connect.types.search_queues_request.SearchQueuesRequest = {
@@ -22884,7 +22888,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchQuickConnects")
         )
         input_: capo_connect.types.search_quick_connects_request.SearchQuickConnectsRequest = {
@@ -22987,7 +22991,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchResourceTags")
         )
         input_: capo_connect.types.search_resource_tags_request.SearchResourceTagsRequest = {
@@ -23089,7 +23093,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchRoutingProfiles")
         )
         input_: capo_connect.types.search_routing_profiles_request.SearchRoutingProfilesRequest = {
@@ -23198,7 +23202,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchRules")
         )
         input_: capo_connect.types.search_rules_request.SearchRulesRequest = {
@@ -23300,7 +23304,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchSecurityProfiles")
         )
         input_: capo_connect.types.search_security_profiles_request.SearchSecurityProfilesRequest = {
@@ -23411,7 +23415,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchTaskTemplates")
         )
         input_: capo_connect.types.search_task_templates_request.SearchTaskTemplatesRequest = {
@@ -23519,11 +23523,11 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.search_test_cases_response
 
-            return capo_connect.types.search_test_cases_response.redact_sensitive(
+            return capo_connect.types.search_test_cases_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SearchTestCases", redact_output=_redact_output),
         )
@@ -23626,7 +23630,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchUserHierarchyGroups")
         )
         input_: capo_connect.types.search_user_hierarchy_groups_request.SearchUserHierarchyGroupsRequest = {
@@ -23732,9 +23736,9 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.search_users_response
 
-            return capo_connect.types.search_users_response.redact_sensitive(output)
+            return capo_connect.types.search_users_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SearchUsers", redact_output=_redact_output),
         )
@@ -23843,9 +23847,9 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.search_views_response
 
-            return capo_connect.types.search_views_response.redact_sensitive(output)
+            return capo_connect.types.search_views_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SearchViews", redact_output=_redact_output),
         )
@@ -23951,7 +23955,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchVocabularies")
         )
         input_: capo_connect.types.search_vocabularies_request.SearchVocabulariesRequest = {
@@ -24060,7 +24064,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchWorkspaceAssociations")
         )
         input_: capo_connect.types.search_workspace_associations_request.SearchWorkspaceAssociationsRequest = {
@@ -24163,7 +24167,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchWorkspaces")
         )
         input_: capo_connect.types.search_workspaces_request.SearchWorkspacesRequest = {
@@ -24263,7 +24267,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendChatIntegrationEvent")
         )
         input_: capo_connect.types.send_chat_integration_event_request.SendChatIntegrationEventRequest = {
@@ -24344,11 +24348,11 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.send_outbound_email_request
 
-            return capo_connect.types.send_outbound_email_request.redact_sensitive(
+            return capo_connect.types.send_outbound_email_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SendOutboundEmail", redact_input=_redact_input),
         )
@@ -24424,7 +24428,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendOutboundWebNotification")
         )
         input_: capo_connect.types.send_outbound_web_notification_request.SendOutboundWebNotificationRequest = {
@@ -24501,7 +24505,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartAssistantContact")
         )
         input_: capo_connect.types.start_assistant_contact_request.StartAssistantContactRequest = {
@@ -24583,7 +24587,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartAttachedFileUpload")
         )
         input_: capo_connect.types.start_attached_file_upload_request.StartAttachedFileUploadRequest = {
@@ -24699,11 +24703,11 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.start_chat_contact_request
 
-            return capo_connect.types.start_chat_contact_request.redact_sensitive(
+            return capo_connect.types.start_chat_contact_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartChatContact", redact_input=_redact_input),
         )
@@ -24794,7 +24798,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartContactConversationalAnalyticsJob")
         )
         input_: capo_connect.types.start_contact_conversational_analytics_job_request.StartContactConversationalAnalyticsJobRequest = {
@@ -24866,7 +24870,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartContactEvaluation")
         )
         input_: capo_connect.types.start_contact_evaluation_request.StartContactEvaluationRequest = {
@@ -24937,7 +24941,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartContactMediaProcessing")
         )
         input_: capo_connect.types.start_contact_media_processing_request.StartContactMediaProcessingRequest = {}
@@ -24999,7 +25003,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartContactRecording")
         )
         input_: capo_connect.types.start_contact_recording_request.StartContactRecordingRequest = {
@@ -25058,7 +25062,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartContactStreaming")
         )
         input_: capo_connect.types.start_contact_streaming_request.StartContactStreamingRequest = {
@@ -25156,11 +25160,11 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.start_email_contact_request
 
-            return capo_connect.types.start_email_contact_request.redact_sensitive(
+            return capo_connect.types.start_email_contact_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartEmailContact", redact_input=_redact_input),
         )
@@ -25240,7 +25244,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartEvaluationFormValidation")
         )
         input_: capo_connect.types.start_evaluation_form_validation_request.StartEvaluationFormValidationRequest = {
@@ -25323,7 +25327,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartOutboundChatContact")
         )
         input_: capo_connect.types.start_outbound_chat_contact_request.StartOutboundChatContactRequest = {
@@ -25421,11 +25425,11 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.start_outbound_email_contact_request
 
-            return capo_connect.types.start_outbound_email_contact_request.redact_sensitive(
+            return capo_connect.types.start_outbound_email_contact_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartOutboundEmailContact", redact_input=_redact_input),
         )
@@ -25533,11 +25537,11 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.start_outbound_voice_contact_request
 
-            return capo_connect.types.start_outbound_voice_contact_request.redact_sensitive(
+            return capo_connect.types.start_outbound_voice_contact_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartOutboundVoiceContact", redact_input=_redact_input),
         )
@@ -25622,7 +25626,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartScreenSharing")
         )
         input_: capo_connect.types.start_screen_sharing_request.StartScreenSharingRequest = {
@@ -25720,11 +25724,11 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.start_task_contact_request
 
-            return capo_connect.types.start_task_contact_request.redact_sensitive(
+            return capo_connect.types.start_task_contact_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartTaskContact", redact_input=_redact_input),
         )
@@ -25807,7 +25811,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartTestCaseExecution")
         )
         input_: capo_connect.types.start_test_case_execution_request.StartTestCaseExecutionRequest = {
@@ -25890,7 +25894,7 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.start_web_rtc_contact_request
 
-            return capo_connect.types.start_web_rtc_contact_request.redact_sensitive(
+            return capo_connect.types.start_web_rtc_contact_request._redact_sensitive(
                 input_
             )
 
@@ -25899,11 +25903,11 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.start_web_rtc_contact_response
 
-            return capo_connect.types.start_web_rtc_contact_response.redact_sensitive(
+            return capo_connect.types.start_web_rtc_contact_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartWebRTCContact",
@@ -25982,7 +25986,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopContact")
         )
         input_: capo_connect.types.stop_contact_request.StopContactRequest = {
@@ -26038,7 +26042,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopContactMediaProcessing")
         )
         input_: capo_connect.types.stop_contact_media_processing_request.StopContactMediaProcessingRequest = {}
@@ -26097,7 +26101,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopContactRecording")
         )
         input_: capo_connect.types.stop_contact_recording_request.StopContactRecordingRequest = {
@@ -26154,7 +26158,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopContactStreaming")
         )
         input_: capo_connect.types.stop_contact_streaming_request.StopContactStreamingRequest = {
@@ -26213,7 +26217,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopTestCaseExecution")
         )
         input_: capo_connect.types.stop_test_case_execution_request.StopTestCaseExecutionRequest = {
@@ -26282,7 +26286,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SubmitContactEvaluation")
         )
         input_: capo_connect.types.submit_contact_evaluation_request.SubmitContactEvaluationRequest = {
@@ -26346,7 +26350,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SuspendContactRecording")
         )
         input_: capo_connect.types.suspend_contact_recording_request.SuspendContactRecordingRequest = {
@@ -26405,7 +26409,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagContact")
         )
         input_: capo_connect.types.tag_contact_request.TagContactRequest = {
@@ -26457,7 +26461,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_connect.types.tag_resource_request.TagResourceRequest = {
@@ -26522,7 +26526,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TransferContact")
         )
         input_: capo_connect.types.transfer_contact_request.TransferContactRequest = {
@@ -26586,7 +26590,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagContact")
         )
         input_: capo_connect.types.untag_contact_request.UntagContactRequest = {
@@ -26638,7 +26642,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_connect.types.untag_resource_request.UntagResourceRequest = {
@@ -26707,7 +26711,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAgentStatus")
         )
         input_: capo_connect.types.update_agent_status_request.UpdateAgentStatusRequest = {
@@ -26796,7 +26800,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAnalyticsDashboardContent")
         )
         input_: capo_connect.types.update_analytics_dashboard_content_request.UpdateAnalyticsDashboardContentRequest = {
@@ -26879,7 +26883,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAnalyticsDashboardMetadata")
         )
         input_: capo_connect.types.update_analytics_dashboard_metadata_request.UpdateAnalyticsDashboardMetadataRequest = {
@@ -26957,7 +26961,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAnalyticsWidgetContent")
         )
         input_: capo_connect.types.update_analytics_widget_content_request.UpdateAnalyticsWidgetContentRequest = {
@@ -27031,7 +27035,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAnalyticsWidgetMetadata")
         )
         input_: capo_connect.types.update_analytics_widget_metadata_request.UpdateAnalyticsWidgetMetadataRequest = {
@@ -27098,7 +27102,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAttachedFilesConfiguration")
         )
         input_: capo_connect.types.update_attached_files_configuration_request.UpdateAttachedFilesConfigurationRequest = {
@@ -27177,7 +27181,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAuthenticationProfile")
         )
         input_: capo_connect.types.update_authentication_profile_request.UpdateAuthenticationProfileRequest = {
@@ -27284,9 +27288,9 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.update_contact_request
 
-            return capo_connect.types.update_contact_request.redact_sensitive(input_)
+            return capo_connect.types.update_contact_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateContact", redact_input=_redact_input),
         )
@@ -27362,7 +27366,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateContactAttributes")
         )
         input_: capo_connect.types.update_contact_attributes_request.UpdateContactAttributesRequest = {
@@ -27428,7 +27432,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateContactEvaluation")
         )
         input_: capo_connect.types.update_contact_evaluation_request.UpdateContactEvaluationRequest = {
@@ -27502,7 +27506,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateContactFlowAlias")
         )
         input_: capo_connect.types.update_contact_flow_alias_request.UpdateContactFlowAliasRequest = {
@@ -27565,7 +27569,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateContactFlowContent")
         )
         input_: capo_connect.types.update_contact_flow_content_request.UpdateContactFlowContentRequest = {
@@ -27630,7 +27634,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateContactFlowMetadata")
         )
         input_: capo_connect.types.update_contact_flow_metadata_request.UpdateContactFlowMetadataRequest = {
@@ -27706,7 +27710,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateContactFlowModuleAlias")
         )
         input_: capo_connect.types.update_contact_flow_module_alias_request.UpdateContactFlowModuleAliasRequest = {
@@ -27775,7 +27779,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateContactFlowModuleContent")
         )
         input_: capo_connect.types.update_contact_flow_module_content_request.UpdateContactFlowModuleContentRequest = {
@@ -27846,7 +27850,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateContactFlowModuleMetadata")
         )
         input_: capo_connect.types.update_contact_flow_module_metadata_request.UpdateContactFlowModuleMetadataRequest = {
@@ -27912,7 +27916,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateContactFlowName")
         )
         input_: capo_connect.types.update_contact_flow_name_request.UpdateContactFlowNameRequest = {
@@ -27983,7 +27987,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateContactRoutingData")
         )
         input_: capo_connect.types.update_contact_routing_data_request.UpdateContactRoutingDataRequest = {
@@ -28045,7 +28049,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateContactSchedule")
         )
         input_: capo_connect.types.update_contact_schedule_request.UpdateContactScheduleRequest = {
@@ -28103,7 +28107,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateContactTaskTemplate")
         )
         input_: capo_connect.types.update_contact_task_template_request.UpdateContactTaskTemplateRequest = {
@@ -28158,7 +28162,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCrossRegionRouting")
         )
         input_: capo_connect.types.update_cross_region_routing_request.UpdateCrossRegionRoutingRequest = {
@@ -28229,7 +28233,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDataTableAttribute")
         )
         input_: capo_connect.types.update_data_table_attribute_request.UpdateDataTableAttributeRequest = {
@@ -28304,7 +28308,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDataTableMetadata")
         )
         input_: capo_connect.types.update_data_table_metadata_request.UpdateDataTableMetadataRequest = {
@@ -28370,7 +28374,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDataTablePrimaryValues")
         )
         input_: capo_connect.types.update_data_table_primary_values_request.UpdateDataTablePrimaryValuesRequest = {
@@ -28441,11 +28445,11 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.update_email_address_metadata_request
 
-            return capo_connect.types.update_email_address_metadata_request.redact_sensitive(
+            return capo_connect.types.update_email_address_metadata_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateEmailAddressMetadata", redact_input=_redact_input),
         )
@@ -28548,7 +28552,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEvaluationForm")
         )
         input_: capo_connect.types.update_evaluation_form_request.UpdateEvaluationFormRequest = {
@@ -28636,7 +28640,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateExtractionDefinition")
         )
         input_: capo_connect.types.update_extraction_definition_request.UpdateExtractionDefinitionRequest = {
@@ -28709,7 +28713,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateHoursOfOperation")
         )
         input_: capo_connect.types.update_hours_of_operation_request.UpdateHoursOfOperationRequest = {
@@ -28798,7 +28802,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateHoursOfOperationOverride")
         )
         input_: capo_connect.types.update_hours_of_operation_override_request.UpdateHoursOfOperationOverrideRequest = {
@@ -28868,7 +28872,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateInstanceAttribute")
         )
         input_: capo_connect.types.update_instance_attribute_request.UpdateInstanceAttributeRequest = {
@@ -28928,7 +28932,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateInstanceStorageConfig")
         )
         input_: capo_connect.types.update_instance_storage_config_request.UpdateInstanceStorageConfigRequest = {
@@ -29007,7 +29011,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMetricContent")
         )
         input_: capo_connect.types.update_metric_content_request.UpdateMetricContentRequest = {
@@ -29078,7 +29082,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMetricMetadata")
         )
         input_: capo_connect.types.update_metric_metadata_request.UpdateMetricMetadataRequest = {
@@ -29138,7 +29142,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateNotificationContent")
         )
         input_: capo_connect.types.update_notification_content_request.UpdateNotificationContentRequest = {
@@ -29200,11 +29204,11 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.update_outbound_email_contact_message_request
 
-            return capo_connect.types.update_outbound_email_contact_message_request.redact_sensitive(
+            return capo_connect.types.update_outbound_email_contact_message_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateOutboundEmailContactMessage", redact_input=_redact_input
@@ -29279,11 +29283,11 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.update_participant_authentication_request
 
-            return capo_connect.types.update_participant_authentication_request.redact_sensitive(
+            return capo_connect.types.update_participant_authentication_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateParticipantAuthentication", redact_input=_redact_input
@@ -29348,7 +29352,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateParticipantRoleConfig")
         )
         input_: capo_connect.types.update_participant_role_config_request.UpdateParticipantRoleConfigRequest = {
@@ -29408,7 +29412,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePhoneNumber")
         )
         input_: capo_connect.types.update_phone_number_request.UpdatePhoneNumberRequest = {
@@ -29472,7 +29476,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePhoneNumberMetadata")
         )
         input_: capo_connect.types.update_phone_number_metadata_request.UpdatePhoneNumberMetadataRequest = {
@@ -29539,7 +29543,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePredefinedAttribute")
         )
         input_: capo_connect.types.update_predefined_attribute_request.UpdatePredefinedAttributeRequest = {
@@ -29608,7 +29612,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePrompt")
         )
         input_: capo_connect.types.update_prompt_request.UpdatePromptRequest = {
@@ -29667,7 +29671,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateQueueHoursOfOperation")
         )
         input_: capo_connect.types.update_queue_hours_of_operation_request.UpdateQueueHoursOfOperationRequest = {
@@ -29723,7 +29727,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateQueueMaxContacts")
         )
         input_: capo_connect.types.update_queue_max_contacts_request.UpdateQueueMaxContactsRequest = {
@@ -29785,7 +29789,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateQueueName")
         )
         input_: capo_connect.types.update_queue_name_request.UpdateQueueNameRequest = {
@@ -29842,7 +29846,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateQueueOutboundCallerConfig")
         )
         input_: capo_connect.types.update_queue_outbound_caller_config_request.UpdateQueueOutboundCallerConfigRequest = {
@@ -29898,7 +29902,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateQueueOutboundEmailConfig")
         )
         input_: capo_connect.types.update_queue_outbound_email_config_request.UpdateQueueOutboundEmailConfigRequest = {
@@ -29952,7 +29956,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateQueueStatus")
         )
         input_: capo_connect.types.update_queue_status_request.UpdateQueueStatusRequest = {
@@ -30006,7 +30010,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateQuickConnectConfig")
         )
         input_: capo_connect.types.update_quick_connect_config_request.UpdateQuickConnectConfigRequest = {
@@ -30064,7 +30068,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateQuickConnectName")
         )
         input_: capo_connect.types.update_quick_connect_name_request.UpdateQuickConnectNameRequest = {
@@ -30121,7 +30125,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateRoutingProfileAgentAvailabilityTimer"),
         )
@@ -30176,7 +30180,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRoutingProfileConcurrency")
         )
         input_: capo_connect.types.update_routing_profile_concurrency_request.UpdateRoutingProfileConcurrencyRequest = {
@@ -30230,7 +30234,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateRoutingProfileDefaultOutboundQueue"),
         )
@@ -30292,7 +30296,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRoutingProfileName")
         )
         input_: capo_connect.types.update_routing_profile_name_request.UpdateRoutingProfileNameRequest = {
@@ -30349,7 +30353,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRoutingProfileQueues")
         )
         input_: capo_connect.types.update_routing_profile_queues_request.UpdateRoutingProfileQueuesRequest = {
@@ -30414,7 +30418,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRule")
         )
         input_: capo_connect.types.update_rule_request.UpdateRuleRequest = {
@@ -30509,7 +30513,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSecurityProfile")
         )
         input_: capo_connect.types.update_security_profile_request.UpdateSecurityProfileRequest = {
@@ -30621,7 +30625,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTaskTemplate")
         )
         input_: capo_connect.types.update_task_template_request.UpdateTaskTemplateRequest = {
@@ -30730,9 +30734,9 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.update_test_case_request
 
-            return capo_connect.types.update_test_case_request.redact_sensitive(input_)
+            return capo_connect.types.update_test_case_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateTestCase", redact_input=_redact_input),
         )
@@ -30819,7 +30823,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTrafficDistribution")
         )
         input_: capo_connect.types.update_traffic_distribution_request.UpdateTrafficDistributionRequest = {
@@ -30903,11 +30907,11 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.update_user_config_request
 
-            return capo_connect.types.update_user_config_request.redact_sensitive(
+            return capo_connect.types.update_user_config_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateUserConfig", redact_input=_redact_input),
         )
@@ -30973,7 +30977,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateUserHierarchy")
         )
         input_: capo_connect.types.update_user_hierarchy_request.UpdateUserHierarchyRequest = {
@@ -31029,7 +31033,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateUserHierarchyGroupName")
         )
         input_: capo_connect.types.update_user_hierarchy_group_name_request.UpdateUserHierarchyGroupNameRequest = {
@@ -31082,7 +31086,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateUserHierarchyStructure")
         )
         input_: capo_connect.types.update_user_hierarchy_structure_request.UpdateUserHierarchyStructureRequest = {
@@ -31141,12 +31145,12 @@ class AsyncConnectClient:
             import capo_connect.types.update_user_identity_info_request
 
             return (
-                capo_connect.types.update_user_identity_info_request.redact_sensitive(
+                capo_connect.types.update_user_identity_info_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateUserIdentityInfo", redact_input=_redact_input),
         )
@@ -31212,7 +31216,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateUserNotificationStatus")
         )
         input_: capo_connect.types.update_user_notification_status_request.UpdateUserNotificationStatusRequest = {
@@ -31276,11 +31280,13 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.update_user_phone_config_request
 
-            return capo_connect.types.update_user_phone_config_request.redact_sensitive(
-                input_
+            return (
+                capo_connect.types.update_user_phone_config_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateUserPhoneConfig", redact_input=_redact_input),
         )
@@ -31335,7 +31341,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateUserProficiencies")
         )
         input_: capo_connect.types.update_user_proficiencies_request.UpdateUserProficienciesRequest = {
@@ -31389,7 +31395,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateUserRoutingProfile")
         )
         input_: capo_connect.types.update_user_routing_profile_request.UpdateUserRoutingProfileRequest = {
@@ -31443,7 +31449,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateUserSecurityProfiles")
         )
         input_: capo_connect.types.update_user_security_profiles_request.UpdateUserSecurityProfilesRequest = {
@@ -31508,7 +31514,7 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.update_view_content_request
 
-            return capo_connect.types.update_view_content_request.redact_sensitive(
+            return capo_connect.types.update_view_content_request._redact_sensitive(
                 input_
             )
 
@@ -31517,11 +31523,11 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.update_view_content_response
 
-            return capo_connect.types.update_view_content_response.redact_sensitive(
+            return capo_connect.types.update_view_content_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateViewContent",
@@ -31595,11 +31601,11 @@ class AsyncConnectClient:
         ) -> dict[str, Any]:
             import capo_connect.types.update_view_metadata_request
 
-            return capo_connect.types.update_view_metadata_request.redact_sensitive(
+            return capo_connect.types.update_view_metadata_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateViewMetadata", redact_input=_redact_input),
         )
@@ -31667,7 +31673,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWorkspaceMetadata")
         )
         input_: capo_connect.types.update_workspace_metadata_request.UpdateWorkspaceMetadataRequest = {
@@ -31741,7 +31747,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWorkspacePage")
         )
         input_: capo_connect.types.update_workspace_page_request.UpdateWorkspacePageRequest = {
@@ -31806,7 +31812,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWorkspaceTheme")
         )
         input_: capo_connect.types.update_workspace_theme_request.UpdateWorkspaceThemeRequest = {
@@ -31864,7 +31870,7 @@ class AsyncConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWorkspaceVisibility")
         )
         input_: capo_connect.types.update_workspace_visibility_request.UpdateWorkspaceVisibilityRequest = {

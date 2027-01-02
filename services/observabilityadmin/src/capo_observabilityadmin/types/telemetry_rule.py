@@ -41,26 +41,26 @@ class TelemetryRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TelemetryRule) -> dict:
+def _serialize_json(value: TelemetryRule) -> dict:
     out: dict = {}
     if "resource_type" in value:
         import capo_observabilityadmin.types.resource_type
 
         out["ResourceType"] = (
-            capo_observabilityadmin.types.resource_type.serialize_json(
+            capo_observabilityadmin.types.resource_type._serialize_json(
                 value["resource_type"]
             )
         )
     import capo_observabilityadmin.types.telemetry_type
 
-    out["TelemetryType"] = capo_observabilityadmin.types.telemetry_type.serialize_json(
+    out["TelemetryType"] = capo_observabilityadmin.types.telemetry_type._serialize_json(
         value["telemetry_type"]
     )
     if "telemetry_source_types" in value:
         import capo_observabilityadmin.types.telemetry_source_types
 
         out["TelemetrySourceTypes"] = (
-            capo_observabilityadmin.types.telemetry_source_types.serialize_json(
+            capo_observabilityadmin.types.telemetry_source_types._serialize_json(
                 value["telemetry_source_types"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_json(value: TelemetryRule) -> dict:
         import capo_observabilityadmin.types.telemetry_destination_configuration
 
         out["DestinationConfiguration"] = (
-            capo_observabilityadmin.types.telemetry_destination_configuration.serialize_json(
+            capo_observabilityadmin.types.telemetry_destination_configuration._serialize_json(
                 value["destination_configuration"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_json(value: TelemetryRule) -> dict:
     if "regions" in value:
         import capo_observabilityadmin.types.regions
 
-        out["Regions"] = capo_observabilityadmin.types.regions.serialize_json(
+        out["Regions"] = capo_observabilityadmin.types.regions._serialize_json(
             value["regions"]
         )
     if "all_regions" in value:
@@ -89,13 +89,13 @@ def serialize_json(value: TelemetryRule) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TelemetryRule:
+def _deserialize_json(data: dict) -> TelemetryRule:
     out: TelemetryRule = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:
         import capo_observabilityadmin.types.resource_type
 
         out["resource_type"] = (
-            capo_observabilityadmin.types.resource_type.deserialize_json(
+            capo_observabilityadmin.types.resource_type._deserialize_json(
                 data["ResourceType"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> TelemetryRule:
         import capo_observabilityadmin.types.telemetry_type
 
         out["telemetry_type"] = (
-            capo_observabilityadmin.types.telemetry_type.deserialize_json(
+            capo_observabilityadmin.types.telemetry_type._deserialize_json(
                 data["TelemetryType"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> TelemetryRule:
         import capo_observabilityadmin.types.telemetry_source_types
 
         out["telemetry_source_types"] = (
-            capo_observabilityadmin.types.telemetry_source_types.deserialize_json(
+            capo_observabilityadmin.types.telemetry_source_types._deserialize_json(
                 data["TelemetrySourceTypes"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> TelemetryRule:
         import capo_observabilityadmin.types.telemetry_destination_configuration
 
         out["destination_configuration"] = (
-            capo_observabilityadmin.types.telemetry_destination_configuration.deserialize_json(
+            capo_observabilityadmin.types.telemetry_destination_configuration._deserialize_json(
                 data["DestinationConfiguration"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> TelemetryRule:
     if data.get("Regions") is not None:
         import capo_observabilityadmin.types.regions
 
-        out["regions"] = capo_observabilityadmin.types.regions.deserialize_json(
+        out["regions"] = capo_observabilityadmin.types.regions._deserialize_json(
             data["Regions"]
         )
     if data.get("AllRegions") is not None:

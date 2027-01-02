@@ -17,7 +17,7 @@ class ListReportGroupsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListReportGroupsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListReportGroupsOutput:
     out: ListReportGroupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListReportGroupsOutput:
         import capo_codebuild.types.report_group_arns
 
         out["report_groups"] = (
-            capo_codebuild.types.report_group_arns.deserialize_aws_json_1_1(
+            capo_codebuild.types.report_group_arns._deserialize_aws_json_1_1(
                 data["reportGroups"]
             )
         )
@@ -33,14 +33,14 @@ def deserialize_aws_json_1_1(data: dict) -> ListReportGroupsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListReportGroupsOutput:
+def _deserialize_cbor(data: dict) -> ListReportGroupsOutput:
     out: ListReportGroupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("reportGroups") is not None:
         import capo_codebuild.types.report_group_arns
 
-        out["report_groups"] = capo_codebuild.types.report_group_arns.deserialize_cbor(
+        out["report_groups"] = capo_codebuild.types.report_group_arns._deserialize_cbor(
             data["reportGroups"]
         )
     return out

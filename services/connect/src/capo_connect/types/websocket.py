@@ -21,7 +21,7 @@ class Websocket(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Websocket:
+def _deserialize_json(data: dict) -> Websocket:
     out: Websocket = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:
         out["url"] = data["Url"]

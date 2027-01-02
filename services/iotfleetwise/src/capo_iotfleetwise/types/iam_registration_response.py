@@ -22,7 +22,7 @@ class IamRegistrationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> IamRegistrationResponse:
+def _deserialize_aws_json_1_0(data: dict) -> IamRegistrationResponse:
     out: IamRegistrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: dict) -> IamRegistrationResponse:
         import capo_iotfleetwise.types.registration_status
 
         out["registration_status"] = (
-            capo_iotfleetwise.types.registration_status.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.registration_status._deserialize_aws_json_1_0(
                 data["registrationStatus"]
             )
         )

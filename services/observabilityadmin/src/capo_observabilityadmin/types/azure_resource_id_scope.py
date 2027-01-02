@@ -19,20 +19,20 @@ class AzureResourceIdScope(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureResourceIdScope) -> dict:
+def _serialize_json(value: AzureResourceIdScope) -> dict:
     out: dict = {}
     out["Region"] = value["region"]
     import capo_observabilityadmin.types.azure_resource_id_list
 
     out["ResourceIds"] = (
-        capo_observabilityadmin.types.azure_resource_id_list.serialize_json(
+        capo_observabilityadmin.types.azure_resource_id_list._serialize_json(
             value["resource_ids"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AzureResourceIdScope:
+def _deserialize_json(data: dict) -> AzureResourceIdScope:
     out: AzureResourceIdScope = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:
         out["region"] = data["Region"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> AzureResourceIdScope:
         import capo_observabilityadmin.types.azure_resource_id_list
 
         out["resource_ids"] = (
-            capo_observabilityadmin.types.azure_resource_id_list.deserialize_json(
+            capo_observabilityadmin.types.azure_resource_id_list._deserialize_json(
                 data["ResourceIds"]
             )
         )

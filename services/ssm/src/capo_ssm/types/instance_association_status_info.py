@@ -52,7 +52,7 @@ class InstanceAssociationStatusInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceAssociationStatusInfo:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceAssociationStatusInfo:
     out: InstanceAssociationStatusInfo = {}  # type: ignore[typeddict-item]
     if data.get("AssociationId") is not None:
         out["association_id"] = data["AssociationId"]
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceAssociationStatusInfo:
     if data.get("ExecutionDate") is not None:
         import capo_ssm.types.date_time
 
-        out["execution_date"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["execution_date"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["ExecutionDate"]
         )
     if data.get("Status") is not None:
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceAssociationStatusInfo:
         import capo_ssm.types.instance_association_output_url
 
         out["output_url"] = (
-            capo_ssm.types.instance_association_output_url.deserialize_aws_json_1_1(
+            capo_ssm.types.instance_association_output_url._deserialize_aws_json_1_1(
                 data["OutputUrl"]
             )
         )

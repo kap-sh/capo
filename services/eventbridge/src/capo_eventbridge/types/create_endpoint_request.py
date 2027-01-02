@@ -33,28 +33,30 @@ class CreateEndpointRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateEndpointRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateEndpointRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
         out["Description"] = value["description"]
     import capo_eventbridge.types.routing_config
 
-    out["RoutingConfig"] = capo_eventbridge.types.routing_config.serialize_aws_json_1_1(
-        value["routing_config"]
+    out["RoutingConfig"] = (
+        capo_eventbridge.types.routing_config._serialize_aws_json_1_1(
+            value["routing_config"]
+        )
     )
     if "replication_config" in value:
         import capo_eventbridge.types.replication_config
 
         out["ReplicationConfig"] = (
-            capo_eventbridge.types.replication_config.serialize_aws_json_1_1(
+            capo_eventbridge.types.replication_config._serialize_aws_json_1_1(
                 value["replication_config"]
             )
         )
     import capo_eventbridge.types.endpoint_event_bus_list
 
     out["EventBuses"] = (
-        capo_eventbridge.types.endpoint_event_bus_list.serialize_aws_json_1_1(
+        capo_eventbridge.types.endpoint_event_bus_list._serialize_aws_json_1_1(
             value["event_buses"]
         )
     )

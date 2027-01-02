@@ -14,7 +14,7 @@ class VertexSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> VertexSource:
+def _deserialize_aws_json_1_1(data: dict) -> VertexSource:
     out: VertexSource = {}  # type: ignore[typeddict-item]
     if data.get("SourceUri") is not None:
         out["source_uri"] = data["SourceUri"]

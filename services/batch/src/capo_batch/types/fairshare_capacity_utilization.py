@@ -19,7 +19,7 @@ class FairshareCapacityUtilization(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FairshareCapacityUtilization:
+def _deserialize_json(data: dict) -> FairshareCapacityUtilization:
     out: FairshareCapacityUtilization = {}  # type: ignore[typeddict-item]
     if data.get("shareIdentifier") is not None:
         out["share_identifier"] = data["shareIdentifier"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> FairshareCapacityUtilization:
         import capo_batch.types.fairshare_capacity_usage_list
 
         out["capacity_usage"] = (
-            capo_batch.types.fairshare_capacity_usage_list.deserialize_json(
+            capo_batch.types.fairshare_capacity_usage_list._deserialize_json(
                 data["capacityUsage"]
             )
         )

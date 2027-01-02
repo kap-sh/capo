@@ -17,10 +17,10 @@ class UpdateEventActionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEventActionRequest) -> dict:
+def _serialize_json(value: UpdateEventActionRequest) -> dict:
     out: dict = {}
     if "action" in value:
         import capo_dataexchange.types.action
 
-        out["Action"] = capo_dataexchange.types.action.serialize_json(value["action"])
+        out["Action"] = capo_dataexchange.types.action._serialize_json(value["action"])
     return out

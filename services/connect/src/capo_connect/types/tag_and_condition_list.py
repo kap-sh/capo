@@ -9,10 +9,10 @@ TagAndConditionList: TypeAlias = list["capo_connect.types.tag_condition.TagCondi
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagAndConditionList) -> list:
+def _serialize_json(value: TagAndConditionList) -> list:
     import capo_connect.types.tag_condition
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.tag_condition.serialize_json(item))
+        out.append(capo_connect.types.tag_condition._serialize_json(item))
     return out

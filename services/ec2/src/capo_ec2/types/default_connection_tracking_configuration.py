@@ -28,7 +28,7 @@ class DefaultConnectionTrackingConfiguration(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DefaultConnectionTrackingConfiguration:
+def _deserialize_ec2_query(el: Element) -> DefaultConnectionTrackingConfiguration:
     out: DefaultConnectionTrackingConfiguration = {}  # type: ignore[typeddict-item]
     child_default_tcp_established_timeout = el.find("defaultTcpEstablishedTimeout")
     if child_default_tcp_established_timeout is not None:

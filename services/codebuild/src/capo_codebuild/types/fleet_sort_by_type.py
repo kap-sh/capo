@@ -10,10 +10,10 @@ FleetSortByType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FleetSortByType) -> str:
+def _serialize_aws_json_1_1(value: FleetSortByType) -> str:
     return value
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FleetSortByType) -> str:
+def _serialize_cbor(value: FleetSortByType) -> str:
     return value

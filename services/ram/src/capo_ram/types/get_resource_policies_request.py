@@ -22,11 +22,11 @@ class GetResourcePoliciesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResourcePoliciesRequest) -> dict:
+def _serialize_json(value: GetResourcePoliciesRequest) -> dict:
     out: dict = {}
     import capo_ram.types.resource_arn_list
 
-    out["resourceArns"] = capo_ram.types.resource_arn_list.serialize_json(
+    out["resourceArns"] = capo_ram.types.resource_arn_list._serialize_json(
         value["resource_arns"]
     )
     if "principal" in value:

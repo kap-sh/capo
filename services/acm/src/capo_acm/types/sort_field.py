@@ -13,5 +13,5 @@ SortField: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SortField) -> str:
+def _serialize_aws_json_1_1(value: SortField) -> str:
     return value

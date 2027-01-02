@@ -20,12 +20,12 @@ class DescribeImageBuildersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeImageBuildersRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeImageBuildersRequest) -> dict:
     out: dict = {}
     if "names" in value:
         import capo_appstream.types.string_list
 
-        out["Names"] = capo_appstream.types.string_list.serialize_aws_json_1_1(
+        out["Names"] = capo_appstream.types.string_list._serialize_aws_json_1_1(
             value["names"]
         )
     if "max_results" in value:
@@ -36,12 +36,12 @@ def serialize_aws_json_1_1(value: DescribeImageBuildersRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeImageBuildersRequest) -> dict:
+def _serialize_cbor(value: DescribeImageBuildersRequest) -> dict:
     out: dict = {}
     if "names" in value:
         import capo_appstream.types.string_list
 
-        out["Names"] = capo_appstream.types.string_list.serialize_cbor(value["names"])
+        out["Names"] = capo_appstream.types.string_list._serialize_cbor(value["names"])
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:

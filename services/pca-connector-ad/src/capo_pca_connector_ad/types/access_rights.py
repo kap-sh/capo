@@ -16,35 +16,35 @@ class AccessRights(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessRights) -> dict:
+def _serialize_json(value: AccessRights) -> dict:
     out: dict = {}
     if "enroll" in value:
         import capo_pca_connector_ad.types.access_right
 
-        out["Enroll"] = capo_pca_connector_ad.types.access_right.serialize_json(
+        out["Enroll"] = capo_pca_connector_ad.types.access_right._serialize_json(
             value["enroll"]
         )
     if "auto_enroll" in value:
         import capo_pca_connector_ad.types.access_right
 
-        out["AutoEnroll"] = capo_pca_connector_ad.types.access_right.serialize_json(
+        out["AutoEnroll"] = capo_pca_connector_ad.types.access_right._serialize_json(
             value["auto_enroll"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AccessRights:
+def _deserialize_json(data: dict) -> AccessRights:
     out: AccessRights = {}  # type: ignore[typeddict-item]
     if data.get("Enroll") is not None:
         import capo_pca_connector_ad.types.access_right
 
-        out["enroll"] = capo_pca_connector_ad.types.access_right.deserialize_json(
+        out["enroll"] = capo_pca_connector_ad.types.access_right._deserialize_json(
             data["Enroll"]
         )
     if data.get("AutoEnroll") is not None:
         import capo_pca_connector_ad.types.access_right
 
-        out["auto_enroll"] = capo_pca_connector_ad.types.access_right.deserialize_json(
+        out["auto_enroll"] = capo_pca_connector_ad.types.access_right._deserialize_json(
             data["AutoEnroll"]
         )
     return out

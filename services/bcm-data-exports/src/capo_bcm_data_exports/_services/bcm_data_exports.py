@@ -154,7 +154,7 @@ class BCMDataExportsClient:
         # resources
         self.data_export = DataExport(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[BCMDataExportsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -223,7 +223,7 @@ class BCMDataExportsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetExecution")
         )
         input_: capo_bcm_data_exports.types.get_execution_request.GetExecutionRequest = {
@@ -275,7 +275,7 @@ class BCMDataExportsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTable")
         )
         input_: capo_bcm_data_exports.types.get_table_request.GetTableRequest = {
@@ -333,7 +333,7 @@ class BCMDataExportsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExecutions")
         )
         input_: capo_bcm_data_exports.types.list_executions_request.ListExecutionsRequest = {
@@ -418,7 +418,7 @@ class BCMDataExportsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTables")
         )
         input_: capo_bcm_data_exports.types.list_tables_request.ListTablesRequest = {}
@@ -503,7 +503,7 @@ class BCMDataExportsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_bcm_data_exports.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -558,7 +558,7 @@ class BCMDataExportsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_bcm_data_exports.types.tag_resource_request.TagResourceRequest = {
@@ -610,7 +610,7 @@ class BCMDataExportsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_bcm_data_exports.types.untag_resource_request.UntagResourceRequest = {
@@ -664,7 +664,7 @@ class BCMDataExportsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateExport")
         )
         input_: capo_bcm_data_exports.types.create_export_request.CreateExportRequest = {
@@ -714,7 +714,7 @@ class BCMDataExportsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetExport")
         )
         input_: capo_bcm_data_exports.types.get_export_request.GetExportRequest = {
@@ -764,7 +764,7 @@ class BCMDataExportsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateExport")
         )
         input_: capo_bcm_data_exports.types.update_export_request.UpdateExportRequest = {
@@ -813,7 +813,7 @@ class BCMDataExportsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteExport")
         )
         input_: capo_bcm_data_exports.types.delete_export_request.DeleteExportRequest = {
@@ -866,7 +866,7 @@ class BCMDataExportsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExports")
         )
         input_: capo_bcm_data_exports.types.list_exports_request.ListExportsRequest = {}

@@ -20,7 +20,7 @@ class ImportSshPublicKeyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportSshPublicKeyRequest) -> dict:
+def _serialize_aws_json_1_1(value: ImportSshPublicKeyRequest) -> dict:
     out: dict = {}
     out["ServerId"] = value["server_id"]
     out["SshPublicKeyBody"] = value["ssh_public_key_body"]

@@ -24,7 +24,7 @@ class CustomErrorResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CustomErrorResponse, parent: Element, tag: str) -> None:
+def _serialize_xml(value: CustomErrorResponse, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "ErrorCode").text = str(value["error_code"])
     if "response_page_path" in value:
@@ -35,7 +35,7 @@ def serialize_xml(value: CustomErrorResponse, parent: Element, tag: str) -> None
         SubElement(el, "ErrorCachingMinTTL").text = str(value["error_caching_min_ttl"])
 
 
-def deserialize_xml(el: Element) -> CustomErrorResponse:
+def _deserialize_xml(el: Element) -> CustomErrorResponse:
     out: CustomErrorResponse = {}  # type: ignore[typeddict-item]
     child_error_code = el.find("ErrorCode")
     if child_error_code is not None:

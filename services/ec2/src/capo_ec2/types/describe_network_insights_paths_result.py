@@ -21,14 +21,14 @@ class DescribeNetworkInsightsPathsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeNetworkInsightsPathsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeNetworkInsightsPathsResult:
     out: DescribeNetworkInsightsPathsResult = {}  # type: ignore[typeddict-item]
     child_network_insights_paths = el.find("networkInsightsPathSet")
     if child_network_insights_paths is not None:
         import capo_ec2.types.network_insights_path_list
 
         out["network_insights_paths"] = (
-            capo_ec2.types.network_insights_path_list.deserialize_ec2_query(
+            capo_ec2.types.network_insights_path_list._deserialize_ec2_query(
                 child_network_insights_paths
             )
         )

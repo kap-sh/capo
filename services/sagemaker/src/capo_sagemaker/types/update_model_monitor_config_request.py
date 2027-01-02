@@ -37,7 +37,7 @@ class UpdateModelMonitorConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateModelMonitorConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateModelMonitorConfigRequest) -> dict:
     out: dict = {}
     if "model_monitor_config_name_or_arn" in value:
         out["ModelMonitorConfigNameOrArn"] = value["model_monitor_config_name_or_arn"]
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: UpdateModelMonitorConfigRequest) -> dict:
         import capo_sagemaker.types.evaluation_config
 
         out["EvaluationConfig"] = (
-            capo_sagemaker.types.evaluation_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.evaluation_config._serialize_aws_json_1_1(
                 value["evaluation_config"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: UpdateModelMonitorConfigRequest) -> dict:
         import capo_sagemaker.types.model_monitor_schedule_config
 
         out["ScheduleConfig"] = (
-            capo_sagemaker.types.model_monitor_schedule_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_monitor_schedule_config._serialize_aws_json_1_1(
                 value["schedule_config"]
             )
         )

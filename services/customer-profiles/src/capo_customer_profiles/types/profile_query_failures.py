@@ -22,7 +22,7 @@ class ProfileQueryFailures(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProfileQueryFailures:
+def _deserialize_json(data: dict) -> ProfileQueryFailures:
     out: ProfileQueryFailures = {}  # type: ignore[typeddict-item]
     if data.get("ProfileId") is not None:
         out["profile_id"] = data["ProfileId"]

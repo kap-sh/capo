@@ -8,6 +8,6 @@ class StopSearchJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopSearchJobOutput:
+def _deserialize_json(data: dict) -> StopSearchJobOutput:
     out: StopSearchJobOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -11,7 +11,7 @@ class VersionCreatedBySource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VersionCreatedBySource) -> dict:
+def _serialize_json(value: VersionCreatedBySource) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "arn" in value:
@@ -19,7 +19,7 @@ def serialize_json(value: VersionCreatedBySource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VersionCreatedBySource:
+def _deserialize_json(data: dict) -> VersionCreatedBySource:
     out: VersionCreatedBySource = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

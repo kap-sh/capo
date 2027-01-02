@@ -20,20 +20,20 @@ class CreateCodeRepositoryInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCodeRepositoryInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateCodeRepositoryInput) -> dict:
     out: dict = {}
     if "code_repository_name" in value:
         out["CodeRepositoryName"] = value["code_repository_name"]
     if "git_config" in value:
         import capo_sagemaker.types.git_config
 
-        out["GitConfig"] = capo_sagemaker.types.git_config.serialize_aws_json_1_1(
+        out["GitConfig"] = capo_sagemaker.types.git_config._serialize_aws_json_1_1(
             value["git_config"]
         )
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

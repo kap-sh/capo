@@ -20,28 +20,28 @@ class RegisterApplicationRevisionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegisterApplicationRevisionInput) -> dict:
+def _serialize_aws_json_1_1(value: RegisterApplicationRevisionInput) -> dict:
     out: dict = {}
     out["applicationName"] = value["application_name"]
     if "description" in value:
         out["description"] = value["description"]
     import capo_codedeploy.types.revision_location
 
-    out["revision"] = capo_codedeploy.types.revision_location.serialize_aws_json_1_1(
+    out["revision"] = capo_codedeploy.types.revision_location._serialize_aws_json_1_1(
         value["revision"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RegisterApplicationRevisionInput) -> dict:
+def _serialize_cbor(value: RegisterApplicationRevisionInput) -> dict:
     out: dict = {}
     out["applicationName"] = value["application_name"]
     if "description" in value:
         out["description"] = value["description"]
     import capo_codedeploy.types.revision_location
 
-    out["revision"] = capo_codedeploy.types.revision_location.serialize_cbor(
+    out["revision"] = capo_codedeploy.types.revision_location._serialize_cbor(
         value["revision"]
     )
     return out

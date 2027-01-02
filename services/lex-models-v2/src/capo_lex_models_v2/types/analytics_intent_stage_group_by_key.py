@@ -21,13 +21,13 @@ class AnalyticsIntentStageGroupByKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnalyticsIntentStageGroupByKey:
+def _deserialize_json(data: dict) -> AnalyticsIntentStageGroupByKey:
     out: AnalyticsIntentStageGroupByKey = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_lex_models_v2.types.analytics_intent_stage_field
 
         out["name"] = (
-            capo_lex_models_v2.types.analytics_intent_stage_field.deserialize_json(
+            capo_lex_models_v2.types.analytics_intent_stage_field._deserialize_json(
                 data["name"]
             )
         )

@@ -53,7 +53,7 @@ class RegisterDomainRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegisterDomainRequest) -> dict:
+def _serialize_aws_json_1_1(value: RegisterDomainRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     if "idn_lang_code" in value:
@@ -64,21 +64,21 @@ def serialize_aws_json_1_1(value: RegisterDomainRequest) -> dict:
     import capo_route_53_domains.types.contact_detail
 
     out["AdminContact"] = (
-        capo_route_53_domains.types.contact_detail.serialize_aws_json_1_1(
+        capo_route_53_domains.types.contact_detail._serialize_aws_json_1_1(
             value["admin_contact"]
         )
     )
     import capo_route_53_domains.types.contact_detail
 
     out["RegistrantContact"] = (
-        capo_route_53_domains.types.contact_detail.serialize_aws_json_1_1(
+        capo_route_53_domains.types.contact_detail._serialize_aws_json_1_1(
             value["registrant_contact"]
         )
     )
     import capo_route_53_domains.types.contact_detail
 
     out["TechContact"] = (
-        capo_route_53_domains.types.contact_detail.serialize_aws_json_1_1(
+        capo_route_53_domains.types.contact_detail._serialize_aws_json_1_1(
             value["tech_contact"]
         )
     )
@@ -94,7 +94,7 @@ def serialize_aws_json_1_1(value: RegisterDomainRequest) -> dict:
         import capo_route_53_domains.types.contact_detail
 
         out["BillingContact"] = (
-            capo_route_53_domains.types.contact_detail.serialize_aws_json_1_1(
+            capo_route_53_domains.types.contact_detail._serialize_aws_json_1_1(
                 value["billing_contact"]
             )
         )
@@ -103,14 +103,14 @@ def serialize_aws_json_1_1(value: RegisterDomainRequest) -> dict:
     if "consent" in value:
         import capo_route_53_domains.types.consent
 
-        out["Consent"] = capo_route_53_domains.types.consent.serialize_aws_json_1_1(
+        out["Consent"] = capo_route_53_domains.types.consent._serialize_aws_json_1_1(
             value["consent"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RegisterDomainRequest) -> dict:
+def _serialize_cbor(value: RegisterDomainRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     if "idn_lang_code" in value:
@@ -120,19 +120,19 @@ def serialize_cbor(value: RegisterDomainRequest) -> dict:
         out["AutoRenew"] = value["auto_renew"]
     import capo_route_53_domains.types.contact_detail
 
-    out["AdminContact"] = capo_route_53_domains.types.contact_detail.serialize_cbor(
+    out["AdminContact"] = capo_route_53_domains.types.contact_detail._serialize_cbor(
         value["admin_contact"]
     )
     import capo_route_53_domains.types.contact_detail
 
     out["RegistrantContact"] = (
-        capo_route_53_domains.types.contact_detail.serialize_cbor(
+        capo_route_53_domains.types.contact_detail._serialize_cbor(
             value["registrant_contact"]
         )
     )
     import capo_route_53_domains.types.contact_detail
 
-    out["TechContact"] = capo_route_53_domains.types.contact_detail.serialize_cbor(
+    out["TechContact"] = capo_route_53_domains.types.contact_detail._serialize_cbor(
         value["tech_contact"]
     )
     if "privacy_protect_admin_contact" in value:
@@ -147,7 +147,7 @@ def serialize_cbor(value: RegisterDomainRequest) -> dict:
         import capo_route_53_domains.types.contact_detail
 
         out["BillingContact"] = (
-            capo_route_53_domains.types.contact_detail.serialize_cbor(
+            capo_route_53_domains.types.contact_detail._serialize_cbor(
                 value["billing_contact"]
             )
         )
@@ -156,13 +156,13 @@ def serialize_cbor(value: RegisterDomainRequest) -> dict:
     if "consent" in value:
         import capo_route_53_domains.types.consent
 
-        out["Consent"] = capo_route_53_domains.types.consent.serialize_cbor(
+        out["Consent"] = capo_route_53_domains.types.consent._serialize_cbor(
             value["consent"]
         )
     return out
 
 
-def redact_sensitive(value: RegisterDomainRequest) -> dict[str, Any]:
+def _redact_sensitive(value: RegisterDomainRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "admin_contact" in value:
         out["admin_contact"] = "*** Sensitive Data Redacted ***"

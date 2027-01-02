@@ -19,13 +19,13 @@ class ListCoreNetworkDryRunRoutesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCoreNetworkDryRunRoutesResponse:
+def _deserialize_json(data: dict) -> ListCoreNetworkDryRunRoutesResponse:
     out: ListCoreNetworkDryRunRoutesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NetworkRoutes") is not None:
         import capo_networkmanager.types.network_route_list
 
         out["network_routes"] = (
-            capo_networkmanager.types.network_route_list.deserialize_json(
+            capo_networkmanager.types.network_route_list._deserialize_json(
                 data["NetworkRoutes"]
             )
         )

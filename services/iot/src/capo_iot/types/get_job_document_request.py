@@ -19,6 +19,6 @@ class GetJobDocumentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetJobDocumentRequest) -> dict:
+def _serialize_json(value: GetJobDocumentRequest) -> dict:
     out: dict = {}
     return out

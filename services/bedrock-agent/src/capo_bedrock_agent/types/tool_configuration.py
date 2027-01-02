@@ -17,38 +17,38 @@ class ToolConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolConfiguration) -> dict:
+def _serialize_json(value: ToolConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.tools
 
-    out["tools"] = capo_bedrock_agent.types.tools.serialize_json(value["tools"])
+    out["tools"] = capo_bedrock_agent.types.tools._serialize_json(value["tools"])
     if "tool_choice" in value:
         import capo_bedrock_agent.types.tool_choice
 
-        out["toolChoice"] = capo_bedrock_agent.types.tool_choice.serialize_json(
+        out["toolChoice"] = capo_bedrock_agent.types.tool_choice._serialize_json(
             value["tool_choice"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ToolConfiguration:
+def _deserialize_json(data: dict) -> ToolConfiguration:
     out: ToolConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("tools") is not None:
         import capo_bedrock_agent.types.tools
 
-        out["tools"] = capo_bedrock_agent.types.tools.deserialize_json(data["tools"])
+        out["tools"] = capo_bedrock_agent.types.tools._deserialize_json(data["tools"])
     else:
         out["tools"] = []
     if data.get("toolChoice") is not None:
         import capo_bedrock_agent.types.tool_choice
 
-        out["tool_choice"] = capo_bedrock_agent.types.tool_choice.deserialize_json(
+        out["tool_choice"] = capo_bedrock_agent.types.tool_choice._deserialize_json(
             data["toolChoice"]
         )
     return out
 
 
-def redact_sensitive(value: ToolConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ToolConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tools" in value:
         out["tools"] = "*** Sensitive Data Redacted ***"

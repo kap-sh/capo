@@ -36,7 +36,7 @@ class AwsStepFunctionStateMachineDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsStepFunctionStateMachineDetails) -> dict:
+def _serialize_json(value: AwsStepFunctionStateMachineDetails) -> dict:
     out: dict = {}
     if "label" in value:
         out["Label"] = value["label"]
@@ -44,7 +44,7 @@ def serialize_json(value: AwsStepFunctionStateMachineDetails) -> dict:
         import capo_securityhub.types.aws_step_function_state_machine_logging_configuration_details
 
         out["LoggingConfiguration"] = (
-            capo_securityhub.types.aws_step_function_state_machine_logging_configuration_details.serialize_json(
+            capo_securityhub.types.aws_step_function_state_machine_logging_configuration_details._serialize_json(
                 value["logging_configuration"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_json(value: AwsStepFunctionStateMachineDetails) -> dict:
         import capo_securityhub.types.aws_step_function_state_machine_tracing_configuration_details
 
         out["TracingConfiguration"] = (
-            capo_securityhub.types.aws_step_function_state_machine_tracing_configuration_details.serialize_json(
+            capo_securityhub.types.aws_step_function_state_machine_tracing_configuration_details._serialize_json(
                 value["tracing_configuration"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_json(value: AwsStepFunctionStateMachineDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsStepFunctionStateMachineDetails:
+def _deserialize_json(data: dict) -> AwsStepFunctionStateMachineDetails:
     out: AwsStepFunctionStateMachineDetails = {}  # type: ignore[typeddict-item]
     if data.get("Label") is not None:
         out["label"] = data["Label"]
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> AwsStepFunctionStateMachineDetails:
         import capo_securityhub.types.aws_step_function_state_machine_logging_configuration_details
 
         out["logging_configuration"] = (
-            capo_securityhub.types.aws_step_function_state_machine_logging_configuration_details.deserialize_json(
+            capo_securityhub.types.aws_step_function_state_machine_logging_configuration_details._deserialize_json(
                 data["LoggingConfiguration"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> AwsStepFunctionStateMachineDetails:
         import capo_securityhub.types.aws_step_function_state_machine_tracing_configuration_details
 
         out["tracing_configuration"] = (
-            capo_securityhub.types.aws_step_function_state_machine_tracing_configuration_details.deserialize_json(
+            capo_securityhub.types.aws_step_function_state_machine_tracing_configuration_details._deserialize_json(
                 data["TracingConfiguration"]
             )
         )

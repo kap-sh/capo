@@ -48,25 +48,25 @@ class CreateResourceShareRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateResourceShareRequest) -> dict:
+def _serialize_json(value: CreateResourceShareRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "resource_arns" in value:
         import capo_ram.types.resource_arn_list
 
-        out["resourceArns"] = capo_ram.types.resource_arn_list.serialize_json(
+        out["resourceArns"] = capo_ram.types.resource_arn_list._serialize_json(
             value["resource_arns"]
         )
     if "principals" in value:
         import capo_ram.types.principal_arn_or_id_list
 
-        out["principals"] = capo_ram.types.principal_arn_or_id_list.serialize_json(
+        out["principals"] = capo_ram.types.principal_arn_or_id_list._serialize_json(
             value["principals"]
         )
     if "tags" in value:
         import capo_ram.types.tag_list
 
-        out["tags"] = capo_ram.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_ram.types.tag_list._serialize_json(value["tags"])
     if "allow_external_principals" in value:
         out["allowExternalPrincipals"] = value["allow_external_principals"]
     if "client_token" in value:
@@ -74,20 +74,20 @@ def serialize_json(value: CreateResourceShareRequest) -> dict:
     if "permission_arns" in value:
         import capo_ram.types.permission_arn_list
 
-        out["permissionArns"] = capo_ram.types.permission_arn_list.serialize_json(
+        out["permissionArns"] = capo_ram.types.permission_arn_list._serialize_json(
             value["permission_arns"]
         )
     if "sources" in value:
         import capo_ram.types.source_arn_or_account_list
 
-        out["sources"] = capo_ram.types.source_arn_or_account_list.serialize_json(
+        out["sources"] = capo_ram.types.source_arn_or_account_list._serialize_json(
             value["sources"]
         )
     if "permission_template_parameters" in value:
         import capo_ram.types.permission_arn_and_template_parameters_list
 
         out["permissionTemplateParameters"] = (
-            capo_ram.types.permission_arn_and_template_parameters_list.serialize_json(
+            capo_ram.types.permission_arn_and_template_parameters_list._serialize_json(
                 value["permission_template_parameters"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_json(value: CreateResourceShareRequest) -> dict:
         import capo_ram.types.resource_share_configuration
 
         out["resourceShareConfiguration"] = (
-            capo_ram.types.resource_share_configuration.serialize_json(
+            capo_ram.types.resource_share_configuration._serialize_json(
                 value["resource_share_configuration"]
             )
         )

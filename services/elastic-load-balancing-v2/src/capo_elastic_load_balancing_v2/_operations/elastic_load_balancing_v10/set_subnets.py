@@ -48,31 +48,31 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "AllocationIdNotFound":
-            raise capo_elastic_load_balancing_v2.errors.allocation_id_not_found_exception.AllocationIdNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.allocation_id_not_found_exception.AllocationIdNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "AvailabilityZoneNotSupported":
-            raise capo_elastic_load_balancing_v2.errors.availability_zone_not_supported_exception.AvailabilityZoneNotSupportedException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.availability_zone_not_supported_exception.AvailabilityZoneNotSupportedException._from_query(
                 error_el, message, response=response
             )
         case "CapacityReservationPending":
-            raise capo_elastic_load_balancing_v2.errors.capacity_reservation_pending_exception.CapacityReservationPendingException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.capacity_reservation_pending_exception.CapacityReservationPendingException._from_query(
                 error_el, message, response=response
             )
         case "InvalidConfigurationRequest":
-            raise capo_elastic_load_balancing_v2.errors.invalid_configuration_request_exception.InvalidConfigurationRequestException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.invalid_configuration_request_exception.InvalidConfigurationRequestException._from_query(
                 error_el, message, response=response
             )
         case "InvalidSubnet":
-            raise capo_elastic_load_balancing_v2.errors.invalid_subnet_exception.InvalidSubnetException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.invalid_subnet_exception.InvalidSubnetException._from_query(
                 error_el, message, response=response
             )
         case "LoadBalancerNotFound":
-            raise capo_elastic_load_balancing_v2.errors.load_balancer_not_found_exception.LoadBalancerNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.load_balancer_not_found_exception.LoadBalancerNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "SubnetNotFound":
-            raise capo_elastic_load_balancing_v2.errors.subnet_not_found_exception.SubnetNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.subnet_not_found_exception.SubnetNotFoundException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -85,7 +85,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("SetSubnetsResult")
     out: capo_elastic_load_balancing_v2.types.set_subnets_output.SetSubnetsOutput = (
-        capo_elastic_load_balancing_v2.types.set_subnets_output.deserialize_query(
+        capo_elastic_load_balancing_v2.types.set_subnets_output._deserialize_query(
             result if result is not None else root
         )
     )
@@ -98,7 +98,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("SetSubnetsResult")
     out: capo_elastic_load_balancing_v2.types.set_subnets_output.SetSubnetsOutput = (
-        capo_elastic_load_balancing_v2.types.set_subnets_output.deserialize_query(
+        capo_elastic_load_balancing_v2.types.set_subnets_output._deserialize_query(
             result if result is not None else root
         )
     )
@@ -153,7 +153,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "SetSubnets"))
     pairs.append(("Version", "2015-12-01"))
-    capo_elastic_load_balancing_v2.types.set_subnets_input.serialize_query(
+    capo_elastic_load_balancing_v2.types.set_subnets_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

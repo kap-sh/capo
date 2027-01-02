@@ -17,12 +17,12 @@ class ListThingPrincipalsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListThingPrincipalsResponse:
+def _deserialize_json(data: dict) -> ListThingPrincipalsResponse:
     out: ListThingPrincipalsResponse = {}  # type: ignore[typeddict-item]
     if data.get("principals") is not None:
         import capo_iot.types.principals
 
-        out["principals"] = capo_iot.types.principals.deserialize_json(
+        out["principals"] = capo_iot.types.principals._deserialize_json(
             data["principals"]
         )
     if data.get("nextToken") is not None:

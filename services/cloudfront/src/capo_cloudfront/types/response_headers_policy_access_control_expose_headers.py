@@ -21,7 +21,7 @@ class ResponseHeadersPolicyAccessControlExposeHeaders(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ResponseHeadersPolicyAccessControlExposeHeaders, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -29,12 +29,12 @@ def serialize_xml(
     if "items" in value:
         import capo_cloudfront.types.access_control_expose_headers_list
 
-        capo_cloudfront.types.access_control_expose_headers_list.serialize_xml(
+        capo_cloudfront.types.access_control_expose_headers_list._serialize_xml(
             value["items"], el, "Items"
         )
 
 
-def deserialize_xml(el: Element) -> ResponseHeadersPolicyAccessControlExposeHeaders:
+def _deserialize_xml(el: Element) -> ResponseHeadersPolicyAccessControlExposeHeaders:
     out: ResponseHeadersPolicyAccessControlExposeHeaders = {}  # type: ignore[typeddict-item]
     child_quantity = el.find("Quantity")
     if child_quantity is not None:
@@ -46,7 +46,7 @@ def deserialize_xml(el: Element) -> ResponseHeadersPolicyAccessControlExposeHead
         import capo_cloudfront.types.access_control_expose_headers_list
 
         out["items"] = (
-            capo_cloudfront.types.access_control_expose_headers_list.deserialize_xml(
+            capo_cloudfront.types.access_control_expose_headers_list._deserialize_xml(
                 child_items
             )
         )

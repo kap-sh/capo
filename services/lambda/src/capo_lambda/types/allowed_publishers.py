@@ -16,25 +16,25 @@ class AllowedPublishers(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AllowedPublishers) -> dict:
+def _serialize_json(value: AllowedPublishers) -> dict:
     out: dict = {}
     import capo_lambda.types.signing_profile_version_arns
 
     out["SigningProfileVersionArns"] = (
-        capo_lambda.types.signing_profile_version_arns.serialize_json(
+        capo_lambda.types.signing_profile_version_arns._serialize_json(
             value["signing_profile_version_arns"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AllowedPublishers:
+def _deserialize_json(data: dict) -> AllowedPublishers:
     out: AllowedPublishers = {}  # type: ignore[typeddict-item]
     if data.get("SigningProfileVersionArns") is not None:
         import capo_lambda.types.signing_profile_version_arns
 
         out["signing_profile_version_arns"] = (
-            capo_lambda.types.signing_profile_version_arns.deserialize_json(
+            capo_lambda.types.signing_profile_version_arns._deserialize_json(
                 data["SigningProfileVersionArns"]
             )
         )

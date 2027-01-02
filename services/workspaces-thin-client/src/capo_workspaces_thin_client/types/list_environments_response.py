@@ -21,13 +21,13 @@ class ListEnvironmentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEnvironmentsResponse:
+def _deserialize_json(data: dict) -> ListEnvironmentsResponse:
     out: ListEnvironmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("environments") is not None:
         import capo_workspaces_thin_client.types.environment_list
 
         out["environments"] = (
-            capo_workspaces_thin_client.types.environment_list.deserialize_json(
+            capo_workspaces_thin_client.types.environment_list._deserialize_json(
                 data["environments"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_json(data: dict) -> ListEnvironmentsResponse:
     return out
 
 
-def redact_sensitive(value: ListEnvironmentsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListEnvironmentsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environments" in value:
         import capo_workspaces_thin_client.types.environment_list
 
         out["environments"] = (
-            capo_workspaces_thin_client.types.environment_list.redact_sensitive(
+            capo_workspaces_thin_client.types.environment_list._redact_sensitive(
                 value["environments"]
             )
         )

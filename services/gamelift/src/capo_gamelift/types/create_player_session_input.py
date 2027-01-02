@@ -20,7 +20,7 @@ class CreatePlayerSessionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePlayerSessionInput) -> dict:
+def _serialize_aws_json_1_1(value: CreatePlayerSessionInput) -> dict:
     out: dict = {}
     if "game_session_id" in value:
         out["GameSessionId"] = value["game_session_id"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: CreatePlayerSessionInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreatePlayerSessionInput) -> dict:
+def _serialize_cbor(value: CreatePlayerSessionInput) -> dict:
     out: dict = {}
     if "game_session_id" in value:
         out["GameSessionId"] = value["game_session_id"]
@@ -43,7 +43,7 @@ def serialize_cbor(value: CreatePlayerSessionInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreatePlayerSessionInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePlayerSessionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "player_id" in value:
         out["player_id"] = "*** Sensitive Data Redacted ***"

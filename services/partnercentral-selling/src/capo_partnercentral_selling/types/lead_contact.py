@@ -27,7 +27,7 @@ class LeadContact(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LeadContact) -> dict:
+def _serialize_aws_json_1_0(value: LeadContact) -> dict:
     out: dict = {}
     out["BusinessTitle"] = value["business_title"]
     out["Email"] = value["email"]
@@ -38,7 +38,7 @@ def serialize_aws_json_1_0(value: LeadContact) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> LeadContact:
+def _deserialize_aws_json_1_0(data: dict) -> LeadContact:
     out: LeadContact = {}  # type: ignore[typeddict-item]
     if data.get("BusinessTitle") is not None:
         out["business_title"] = data["BusinessTitle"]
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_0(data: dict) -> LeadContact:
     return out
 
 
-def redact_sensitive(value: LeadContact) -> dict[str, Any]:
+def _redact_sensitive(value: LeadContact) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "business_title" in value:
         out["business_title"] = "*** Sensitive Data Redacted ***"

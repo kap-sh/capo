@@ -11,7 +11,7 @@ ContributorInsightsSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ContributorInsightsSummaries:
+def _deserialize_aws_json_1_0(data: list) -> ContributorInsightsSummaries:
     import capo_dynamodb.types.contributor_insights_summary
 
     out: ContributorInsightsSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> ContributorInsightsSummaries:
         if item is None:
             continue
         out.append(
-            capo_dynamodb.types.contributor_insights_summary.deserialize_aws_json_1_0(
+            capo_dynamodb.types.contributor_insights_summary._deserialize_aws_json_1_0(
                 item
             )
         )

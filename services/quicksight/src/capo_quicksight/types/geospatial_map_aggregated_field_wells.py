@@ -21,70 +21,74 @@ class GeospatialMapAggregatedFieldWells(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialMapAggregatedFieldWells) -> dict:
+def _serialize_json(value: GeospatialMapAggregatedFieldWells) -> dict:
     out: dict = {}
     if "geospatial" in value:
         import capo_quicksight.types.dimension_field_list
 
-        out["Geospatial"] = capo_quicksight.types.dimension_field_list.serialize_json(
+        out["Geospatial"] = capo_quicksight.types.dimension_field_list._serialize_json(
             value["geospatial"]
         )
     if "values" in value:
         import capo_quicksight.types.measure_field_list
 
-        out["Values"] = capo_quicksight.types.measure_field_list.serialize_json(
+        out["Values"] = capo_quicksight.types.measure_field_list._serialize_json(
             value["values"]
         )
     if "colors" in value:
         import capo_quicksight.types.dimension_field_list
 
-        out["Colors"] = capo_quicksight.types.dimension_field_list.serialize_json(
+        out["Colors"] = capo_quicksight.types.dimension_field_list._serialize_json(
             value["colors"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> GeospatialMapAggregatedFieldWells:
+def _deserialize_json(data: dict) -> GeospatialMapAggregatedFieldWells:
     out: GeospatialMapAggregatedFieldWells = {}  # type: ignore[typeddict-item]
     if data.get("Geospatial") is not None:
         import capo_quicksight.types.dimension_field_list
 
-        out["geospatial"] = capo_quicksight.types.dimension_field_list.deserialize_json(
-            data["Geospatial"]
+        out["geospatial"] = (
+            capo_quicksight.types.dimension_field_list._deserialize_json(
+                data["Geospatial"]
+            )
         )
     if data.get("Values") is not None:
         import capo_quicksight.types.measure_field_list
 
-        out["values"] = capo_quicksight.types.measure_field_list.deserialize_json(
+        out["values"] = capo_quicksight.types.measure_field_list._deserialize_json(
             data["Values"]
         )
     if data.get("Colors") is not None:
         import capo_quicksight.types.dimension_field_list
 
-        out["colors"] = capo_quicksight.types.dimension_field_list.deserialize_json(
+        out["colors"] = capo_quicksight.types.dimension_field_list._deserialize_json(
             data["Colors"]
         )
     return out
 
 
-def redact_sensitive(value: GeospatialMapAggregatedFieldWells) -> dict[str, Any]:
+def _redact_sensitive(value: GeospatialMapAggregatedFieldWells) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "geospatial" in value:
         import capo_quicksight.types.dimension_field_list
 
-        out["geospatial"] = capo_quicksight.types.dimension_field_list.redact_sensitive(
-            value["geospatial"]
+        out["geospatial"] = (
+            capo_quicksight.types.dimension_field_list._redact_sensitive(
+                value["geospatial"]
+            )
         )
     if "values" in value:
         import capo_quicksight.types.measure_field_list
 
-        out["values"] = capo_quicksight.types.measure_field_list.redact_sensitive(
+        out["values"] = capo_quicksight.types.measure_field_list._redact_sensitive(
             value["values"]
         )
     if "colors" in value:
         import capo_quicksight.types.dimension_field_list
 
-        out["colors"] = capo_quicksight.types.dimension_field_list.redact_sensitive(
+        out["colors"] = capo_quicksight.types.dimension_field_list._redact_sensitive(
             value["colors"]
         )
     return out

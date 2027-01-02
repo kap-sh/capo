@@ -19,13 +19,15 @@ class AccountLimit(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> AccountLimit:
+def _deserialize_xml(el: Element) -> AccountLimit:
     out: AccountLimit = {}  # type: ignore[typeddict-item]
     child_type = el.find("Type")
     if child_type is not None:
         import capo_route_53.types.account_limit_type
 
-        out["type"] = capo_route_53.types.account_limit_type.deserialize_xml(child_type)
+        out["type"] = capo_route_53.types.account_limit_type._deserialize_xml(
+            child_type
+        )
     else:
         import typing
 

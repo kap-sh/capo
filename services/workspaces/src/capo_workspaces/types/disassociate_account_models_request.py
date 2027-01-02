@@ -14,12 +14,12 @@ class DisassociateAccountModelsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisassociateAccountModelsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DisassociateAccountModelsRequest) -> dict:
     out: dict = {}
     import capo_workspaces.types.account_model_id_list
 
     out["ModelIds"] = (
-        capo_workspaces.types.account_model_id_list.serialize_aws_json_1_1(
+        capo_workspaces.types.account_model_id_list._serialize_aws_json_1_1(
             value["model_ids"]
         )
     )
@@ -27,11 +27,11 @@ def serialize_aws_json_1_1(value: DisassociateAccountModelsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DisassociateAccountModelsRequest) -> dict:
+def _serialize_cbor(value: DisassociateAccountModelsRequest) -> dict:
     out: dict = {}
     import capo_workspaces.types.account_model_id_list
 
-    out["ModelIds"] = capo_workspaces.types.account_model_id_list.serialize_cbor(
+    out["ModelIds"] = capo_workspaces.types.account_model_id_list._serialize_cbor(
         value["model_ids"]
     )
     return out

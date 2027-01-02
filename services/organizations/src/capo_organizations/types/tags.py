@@ -9,21 +9,21 @@ Tags: TypeAlias = list["capo_organizations.types.tag.Tag"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Tags) -> list:
+def _serialize_aws_json_1_1(value: Tags) -> list:
     import capo_organizations.types.tag
 
     out: list = []
     for item in value:
-        out.append(capo_organizations.types.tag.serialize_aws_json_1_1(item))
+        out.append(capo_organizations.types.tag._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> Tags:
+def _deserialize_aws_json_1_1(data: list) -> Tags:
     import capo_organizations.types.tag
 
     out: Tags = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_organizations.types.tag.deserialize_aws_json_1_1(item))
+        out.append(capo_organizations.types.tag._deserialize_aws_json_1_1(item))
     return out

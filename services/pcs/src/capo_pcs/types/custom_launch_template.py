@@ -11,14 +11,14 @@ class CustomLaunchTemplate(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CustomLaunchTemplate) -> dict:
+def _serialize_aws_json_1_0(value: CustomLaunchTemplate) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     out["version"] = value["version"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CustomLaunchTemplate:
+def _deserialize_aws_json_1_0(data: dict) -> CustomLaunchTemplate:
     out: CustomLaunchTemplate = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

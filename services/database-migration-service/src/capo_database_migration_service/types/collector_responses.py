@@ -11,7 +11,7 @@ CollectorResponses: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CollectorResponses:
+def _deserialize_aws_json_1_1(data: list) -> CollectorResponses:
     import capo_database_migration_service.types.collector_response
 
     out: CollectorResponses = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> CollectorResponses:
         if item is None:
             continue
         out.append(
-            capo_database_migration_service.types.collector_response.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.collector_response._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -17,7 +17,7 @@ class ExportEncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExportEncryptionConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ExportEncryptionConfiguration) -> dict:
     out: dict = {}
     if "sse_algorithm" in value:
         out["SseAlgorithm"] = value["sse_algorithm"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: ExportEncryptionConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ExportEncryptionConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ExportEncryptionConfiguration:
     out: ExportEncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SseAlgorithm") is not None:
         out["sse_algorithm"] = data["SseAlgorithm"]

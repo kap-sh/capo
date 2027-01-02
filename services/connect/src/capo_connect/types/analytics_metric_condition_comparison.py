@@ -14,9 +14,9 @@ AnalyticsMetricConditionComparison: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsMetricConditionComparison) -> str:
+def _serialize_json(value: AnalyticsMetricConditionComparison) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AnalyticsMetricConditionComparison:
+def _deserialize_json(data: str) -> AnalyticsMetricConditionComparison:
     return cast(AnalyticsMetricConditionComparison, data)

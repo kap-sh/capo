@@ -10,9 +10,9 @@ AggregationPeriod: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AggregationPeriod) -> str:
+def _serialize_json(value: AggregationPeriod) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AggregationPeriod:
+def _deserialize_json(data: str) -> AggregationPeriod:
     return cast(AggregationPeriod, data)

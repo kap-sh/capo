@@ -19,13 +19,13 @@ class ListLogSubscriptionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListLogSubscriptionsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListLogSubscriptionsResult:
     out: ListLogSubscriptionsResult = {}  # type: ignore[typeddict-item]
     if data.get("LogSubscriptions") is not None:
         import capo_directory_service.types.log_subscriptions
 
         out["log_subscriptions"] = (
-            capo_directory_service.types.log_subscriptions.deserialize_aws_json_1_1(
+            capo_directory_service.types.log_subscriptions._deserialize_aws_json_1_1(
                 data["LogSubscriptions"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListLogSubscriptionsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListLogSubscriptionsResult:
+def _deserialize_cbor(data: dict) -> ListLogSubscriptionsResult:
     out: ListLogSubscriptionsResult = {}  # type: ignore[typeddict-item]
     if data.get("LogSubscriptions") is not None:
         import capo_directory_service.types.log_subscriptions
 
         out["log_subscriptions"] = (
-            capo_directory_service.types.log_subscriptions.deserialize_cbor(
+            capo_directory_service.types.log_subscriptions._deserialize_cbor(
                 data["LogSubscriptions"]
             )
         )

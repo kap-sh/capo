@@ -20,7 +20,7 @@ class PublishStateMachineVersionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PublishStateMachineVersionInput) -> dict:
+def _serialize_aws_json_1_0(value: PublishStateMachineVersionInput) -> dict:
     out: dict = {}
     out["stateMachineArn"] = value["state_machine_arn"]
     if "revision_id" in value:
@@ -30,7 +30,7 @@ def serialize_aws_json_1_0(value: PublishStateMachineVersionInput) -> dict:
     return out
 
 
-def redact_sensitive(value: PublishStateMachineVersionInput) -> dict[str, Any]:
+def _redact_sensitive(value: PublishStateMachineVersionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

@@ -24,13 +24,13 @@ class PeriodontalReview(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PeriodontalReview:
+def _deserialize_json(data: dict) -> PeriodontalReview:
     out: PeriodontalReview = {}  # type: ignore[typeddict-item]
     if data.get("reason") is not None:
         import capo_connecthealth.types.periodontal_review_reason
 
         out["reason"] = (
-            capo_connecthealth.types.periodontal_review_reason.deserialize_json(
+            capo_connecthealth.types.periodontal_review_reason._deserialize_json(
                 data["reason"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> PeriodontalReview:
         import capo_connecthealth.types.periodontal_site_name_list
 
         out["sites"] = (
-            capo_connecthealth.types.periodontal_site_name_list.deserialize_json(
+            capo_connecthealth.types.periodontal_site_name_list._deserialize_json(
                 data["sites"]
             )
         )

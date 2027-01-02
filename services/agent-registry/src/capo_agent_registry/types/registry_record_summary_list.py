@@ -11,7 +11,7 @@ RegistryRecordSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RegistryRecordSummaryList:
+def _deserialize_json(data: list) -> RegistryRecordSummaryList:
     import capo_agent_registry.types.registry_record_summary
 
     out: RegistryRecordSummaryList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> RegistryRecordSummaryList:
         if item is None:
             continue
         out.append(
-            capo_agent_registry.types.registry_record_summary.deserialize_json(item)
+            capo_agent_registry.types.registry_record_summary._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: RegistryRecordSummaryList) -> list[Any]:
+def _redact_sensitive(value: RegistryRecordSummaryList) -> list[Any]:
     import capo_agent_registry.types.registry_record_summary
 
     return [
-        capo_agent_registry.types.registry_record_summary.redact_sensitive(item)
+        capo_agent_registry.types.registry_record_summary._redact_sensitive(item)
         for item in value
     ]

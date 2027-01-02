@@ -14,7 +14,7 @@ class DeleteQualificationTypeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteQualificationTypeRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteQualificationTypeRequest) -> dict:
     out: dict = {}
     out["QualificationTypeId"] = value["qualification_type_id"]
     return out

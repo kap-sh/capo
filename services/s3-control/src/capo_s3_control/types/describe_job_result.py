@@ -16,11 +16,11 @@ class DescribeJobResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DescribeJobResult:
+def _deserialize_xml(el: Element) -> DescribeJobResult:
     out: DescribeJobResult = {}  # type: ignore[typeddict-item]
     child_job = el.find("Job")
     if child_job is not None:
         import capo_s3_control.types.job_descriptor
 
-        out["job"] = capo_s3_control.types.job_descriptor.deserialize_xml(child_job)
+        out["job"] = capo_s3_control.types.job_descriptor._deserialize_xml(child_job)
     return out

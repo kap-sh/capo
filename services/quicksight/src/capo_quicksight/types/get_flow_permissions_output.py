@@ -25,7 +25,7 @@ class GetFlowPermissionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFlowPermissionsOutput:
+def _deserialize_json(data: dict) -> GetFlowPermissionsOutput:
     out: GetFlowPermissionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> GetFlowPermissionsOutput:
     if data.get("Permissions") is not None:
         import capo_quicksight.types.permissions_list
 
-        out["permissions"] = capo_quicksight.types.permissions_list.deserialize_json(
+        out["permissions"] = capo_quicksight.types.permissions_list._deserialize_json(
             data["Permissions"]
         )
     else:

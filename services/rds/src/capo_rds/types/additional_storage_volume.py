@@ -29,7 +29,7 @@ class AdditionalStorageVolume(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AdditionalStorageVolume, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -51,7 +51,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}StorageType", str(value["storage_type"])))
 
 
-def deserialize_query(el: Element) -> AdditionalStorageVolume:
+def _deserialize_query(el: Element) -> AdditionalStorageVolume:
     out: AdditionalStorageVolume = {}  # type: ignore[typeddict-item]
     child_volume_name = el.find("VolumeName")
     if child_volume_name is not None:

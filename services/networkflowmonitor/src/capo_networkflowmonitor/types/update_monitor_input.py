@@ -35,13 +35,13 @@ class UpdateMonitorInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMonitorInput) -> dict:
+def _serialize_json(value: UpdateMonitorInput) -> dict:
     out: dict = {}
     if "local_resources_to_add" in value:
         import capo_networkflowmonitor.types.monitor_local_resources
 
         out["localResourcesToAdd"] = (
-            capo_networkflowmonitor.types.monitor_local_resources.serialize_json(
+            capo_networkflowmonitor.types.monitor_local_resources._serialize_json(
                 value["local_resources_to_add"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: UpdateMonitorInput) -> dict:
         import capo_networkflowmonitor.types.monitor_local_resources
 
         out["localResourcesToRemove"] = (
-            capo_networkflowmonitor.types.monitor_local_resources.serialize_json(
+            capo_networkflowmonitor.types.monitor_local_resources._serialize_json(
                 value["local_resources_to_remove"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_json(value: UpdateMonitorInput) -> dict:
         import capo_networkflowmonitor.types.monitor_remote_resources
 
         out["remoteResourcesToAdd"] = (
-            capo_networkflowmonitor.types.monitor_remote_resources.serialize_json(
+            capo_networkflowmonitor.types.monitor_remote_resources._serialize_json(
                 value["remote_resources_to_add"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_json(value: UpdateMonitorInput) -> dict:
         import capo_networkflowmonitor.types.monitor_remote_resources
 
         out["remoteResourcesToRemove"] = (
-            capo_networkflowmonitor.types.monitor_remote_resources.serialize_json(
+            capo_networkflowmonitor.types.monitor_remote_resources._serialize_json(
                 value["remote_resources_to_remove"]
             )
         )

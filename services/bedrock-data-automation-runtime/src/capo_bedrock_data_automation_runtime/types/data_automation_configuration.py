@@ -19,14 +19,14 @@ class DataAutomationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataAutomationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DataAutomationConfiguration) -> dict:
     out: dict = {}
     out["dataAutomationProjectArn"] = value["data_automation_project_arn"]
     if "stage" in value:
         import capo_bedrock_data_automation_runtime.types.data_automation_stage
 
         out["stage"] = (
-            capo_bedrock_data_automation_runtime.types.data_automation_stage.serialize_aws_json_1_1(
+            capo_bedrock_data_automation_runtime.types.data_automation_stage._serialize_aws_json_1_1(
                 value["stage"]
             )
         )

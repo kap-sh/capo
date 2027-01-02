@@ -11,14 +11,14 @@ class WhatsAppTimeOfDay(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WhatsAppTimeOfDay) -> dict:
+def _serialize_json(value: WhatsAppTimeOfDay) -> dict:
     out: dict = {}
     out["hours"] = value["hours"]
     out["minutes"] = value["minutes"]
     return out
 
 
-def deserialize_json(data: dict) -> WhatsAppTimeOfDay:
+def _deserialize_json(data: dict) -> WhatsAppTimeOfDay:
     out: WhatsAppTimeOfDay = {}  # type: ignore[typeddict-item]
     if data.get("hours") is not None:
         out["hours"] = data["hours"]

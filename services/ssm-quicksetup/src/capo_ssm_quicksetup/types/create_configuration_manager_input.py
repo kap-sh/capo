@@ -21,7 +21,7 @@ class CreateConfigurationManagerInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConfigurationManagerInput) -> dict:
+def _serialize_json(value: CreateConfigurationManagerInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -30,18 +30,18 @@ def serialize_json(value: CreateConfigurationManagerInput) -> dict:
     import capo_ssm_quicksetup.types.configuration_definitions_input_list
 
     out["ConfigurationDefinitions"] = (
-        capo_ssm_quicksetup.types.configuration_definitions_input_list.serialize_json(
+        capo_ssm_quicksetup.types.configuration_definitions_input_list._serialize_json(
             value["configuration_definitions"]
         )
     )
     if "tags" in value:
         import capo_ssm_quicksetup.types.tags_map
 
-        out["Tags"] = capo_ssm_quicksetup.types.tags_map.serialize_json(value["tags"])
+        out["Tags"] = capo_ssm_quicksetup.types.tags_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateConfigurationManagerInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateConfigurationManagerInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

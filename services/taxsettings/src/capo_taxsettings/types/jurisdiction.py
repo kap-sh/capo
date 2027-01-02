@@ -17,7 +17,7 @@ class Jurisdiction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Jurisdiction:
+def _deserialize_json(data: dict) -> Jurisdiction:
     out: Jurisdiction = {}  # type: ignore[typeddict-item]
     if data.get("stateOrRegion") is not None:
         out["state_or_region"] = data["stateOrRegion"]

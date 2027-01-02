@@ -21,13 +21,13 @@ class FilterScopeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterScopeConfiguration) -> dict:
+def _serialize_json(value: FilterScopeConfiguration) -> dict:
     out: dict = {}
     if "selected_sheets" in value:
         import capo_quicksight.types.selected_sheets_filter_scope_configuration
 
         out["SelectedSheets"] = (
-            capo_quicksight.types.selected_sheets_filter_scope_configuration.serialize_json(
+            capo_quicksight.types.selected_sheets_filter_scope_configuration._serialize_json(
                 value["selected_sheets"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: FilterScopeConfiguration) -> dict:
         import capo_quicksight.types.all_sheets_filter_scope_configuration
 
         out["AllSheets"] = (
-            capo_quicksight.types.all_sheets_filter_scope_configuration.serialize_json(
+            capo_quicksight.types.all_sheets_filter_scope_configuration._serialize_json(
                 value["all_sheets"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FilterScopeConfiguration:
+def _deserialize_json(data: dict) -> FilterScopeConfiguration:
     out: FilterScopeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SelectedSheets") is not None:
         import capo_quicksight.types.selected_sheets_filter_scope_configuration
 
         out["selected_sheets"] = (
-            capo_quicksight.types.selected_sheets_filter_scope_configuration.deserialize_json(
+            capo_quicksight.types.selected_sheets_filter_scope_configuration._deserialize_json(
                 data["SelectedSheets"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> FilterScopeConfiguration:
         import capo_quicksight.types.all_sheets_filter_scope_configuration
 
         out["all_sheets"] = (
-            capo_quicksight.types.all_sheets_filter_scope_configuration.deserialize_json(
+            capo_quicksight.types.all_sheets_filter_scope_configuration._deserialize_json(
                 data["AllSheets"]
             )
         )

@@ -14,14 +14,14 @@ class AssociatedStandard(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatedStandard) -> dict:
+def _serialize_json(value: AssociatedStandard) -> dict:
     out: dict = {}
     if "standards_id" in value:
         out["StandardsId"] = value["standards_id"]
     return out
 
 
-def deserialize_json(data: dict) -> AssociatedStandard:
+def _deserialize_json(data: dict) -> AssociatedStandard:
     out: AssociatedStandard = {}  # type: ignore[typeddict-item]
     if data.get("StandardsId") is not None:
         out["standards_id"] = data["StandardsId"]

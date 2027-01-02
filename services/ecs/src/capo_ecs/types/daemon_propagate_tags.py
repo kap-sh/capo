@@ -9,9 +9,9 @@ DaemonPropagateTags: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DaemonPropagateTags) -> str:
+def _serialize_aws_json_1_1(value: DaemonPropagateTags) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> DaemonPropagateTags:
+def _deserialize_aws_json_1_1(data: str) -> DaemonPropagateTags:
     return cast(DaemonPropagateTags, data)

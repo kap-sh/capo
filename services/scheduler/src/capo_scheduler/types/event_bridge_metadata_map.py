@@ -13,14 +13,14 @@ EventBridgeMetadataMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: EventBridgeMetadataMap) -> dict:
+def _serialize_json(input_to_serialize: EventBridgeMetadataMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> EventBridgeMetadataMap:
+def _deserialize_json(data: dict) -> EventBridgeMetadataMap:
     out: EventBridgeMetadataMap = {}
     for key, value in data.items():
         if value is None:

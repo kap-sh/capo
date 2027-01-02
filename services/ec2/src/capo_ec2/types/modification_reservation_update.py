@@ -25,14 +25,14 @@ class ModificationReservationUpdate(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModificationReservationUpdate:
+def _deserialize_ec2_query(el: Element) -> ModificationReservationUpdate:
     out: ModificationReservationUpdate = {}  # type: ignore[typeddict-item]
     child_new_commitment_end_date = el.find("newCommitmentEndDate")
     if child_new_commitment_end_date is not None:
         import capo_ec2.types.millisecond_date_time
 
         out["new_commitment_end_date"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_new_commitment_end_date
             )
         )
@@ -41,7 +41,7 @@ def deserialize_ec2_query(el: Element) -> ModificationReservationUpdate:
         import capo_ec2.types.millisecond_date_time
 
         out["new_start_date"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_new_start_date
             )
         )

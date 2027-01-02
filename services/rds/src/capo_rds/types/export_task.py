@@ -50,7 +50,7 @@ class ExportTask(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ExportTask:
+def _deserialize_query(el: Element) -> ExportTask:
     out: ExportTask = {}  # type: ignore[typeddict-item]
     child_export_task_identifier = el.find("ExportTaskIdentifier")
     if child_export_task_identifier is not None:
@@ -62,28 +62,28 @@ def deserialize_query(el: Element) -> ExportTask:
     if child_export_only is not None:
         import capo_rds.types.string_list
 
-        out["export_only"] = capo_rds.types.string_list.deserialize_query(
+        out["export_only"] = capo_rds.types.string_list._deserialize_query(
             child_export_only
         )
     child_snapshot_time = el.find("SnapshotTime")
     if child_snapshot_time is not None:
         import capo_rds.types.t_stamp
 
-        out["snapshot_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["snapshot_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_snapshot_time
         )
     child_task_start_time = el.find("TaskStartTime")
     if child_task_start_time is not None:
         import capo_rds.types.t_stamp
 
-        out["task_start_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["task_start_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_task_start_time
         )
     child_task_end_time = el.find("TaskEndTime")
     if child_task_end_time is not None:
         import capo_rds.types.t_stamp
 
-        out["task_end_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["task_end_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_task_end_time
         )
     child_s3_bucket = el.find("S3Bucket")
@@ -119,7 +119,7 @@ def deserialize_query(el: Element) -> ExportTask:
     if child_source_type is not None:
         import capo_rds.types.export_source_type
 
-        out["source_type"] = capo_rds.types.export_source_type.deserialize_query(
+        out["source_type"] = capo_rds.types.export_source_type._deserialize_query(
             child_source_type
         )
     return out

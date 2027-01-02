@@ -47,7 +47,7 @@ class CreateAppVersionResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAppVersionResourceRequest) -> dict:
+def _serialize_json(value: CreateAppVersionResourceRequest) -> dict:
     out: dict = {}
     out["appArn"] = value["app_arn"]
     if "resource_name" in value:
@@ -55,7 +55,7 @@ def serialize_json(value: CreateAppVersionResourceRequest) -> dict:
     import capo_resiliencehub.types.logical_resource_id
 
     out["logicalResourceId"] = (
-        capo_resiliencehub.types.logical_resource_id.serialize_json(
+        capo_resiliencehub.types.logical_resource_id._serialize_json(
             value["logical_resource_id"]
         )
     )
@@ -68,7 +68,7 @@ def serialize_json(value: CreateAppVersionResourceRequest) -> dict:
     import capo_resiliencehub.types.app_component_name_list
 
     out["appComponents"] = (
-        capo_resiliencehub.types.app_component_name_list.serialize_json(
+        capo_resiliencehub.types.app_component_name_list._serialize_json(
             value["app_components"]
         )
     )
@@ -76,7 +76,7 @@ def serialize_json(value: CreateAppVersionResourceRequest) -> dict:
         import capo_resiliencehub.types.additional_info_map
 
         out["additionalInfo"] = (
-            capo_resiliencehub.types.additional_info_map.serialize_json(
+            capo_resiliencehub.types.additional_info_map._serialize_json(
                 value["additional_info"]
             )
         )

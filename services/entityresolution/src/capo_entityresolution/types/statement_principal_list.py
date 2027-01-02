@@ -11,5 +11,5 @@ StatementPrincipalList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StatementPrincipalList) -> list:
+def _serialize_json(value: StatementPrincipalList) -> list:
     return list(value)

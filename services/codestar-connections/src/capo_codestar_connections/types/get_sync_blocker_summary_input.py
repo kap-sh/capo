@@ -19,12 +19,12 @@ class GetSyncBlockerSummaryInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetSyncBlockerSummaryInput) -> dict:
+def _serialize_aws_json_1_0(value: GetSyncBlockerSummaryInput) -> dict:
     out: dict = {}
     import capo_codestar_connections.types.sync_configuration_type
 
     out["SyncType"] = (
-        capo_codestar_connections.types.sync_configuration_type.serialize_aws_json_1_0(
+        capo_codestar_connections.types.sync_configuration_type._serialize_aws_json_1_0(
             value["sync_type"]
         )
     )

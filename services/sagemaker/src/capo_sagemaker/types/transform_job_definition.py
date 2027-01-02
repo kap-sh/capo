@@ -42,7 +42,7 @@ class TransformJobDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TransformJobDefinition) -> dict:
+def _serialize_aws_json_1_1(value: TransformJobDefinition) -> dict:
     out: dict = {}
     if "max_concurrent_transforms" in value:
         out["MaxConcurrentTransforms"] = value["max_concurrent_transforms"]
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: TransformJobDefinition) -> dict:
         import capo_sagemaker.types.batch_strategy
 
         out["BatchStrategy"] = (
-            capo_sagemaker.types.batch_strategy.serialize_aws_json_1_1(
+            capo_sagemaker.types.batch_strategy._serialize_aws_json_1_1(
                 value["batch_strategy"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: TransformJobDefinition) -> dict:
         import capo_sagemaker.types.transform_environment_map
 
         out["Environment"] = (
-            capo_sagemaker.types.transform_environment_map.serialize_aws_json_1_1(
+            capo_sagemaker.types.transform_environment_map._serialize_aws_json_1_1(
                 value["environment"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: TransformJobDefinition) -> dict:
         import capo_sagemaker.types.transform_input
 
         out["TransformInput"] = (
-            capo_sagemaker.types.transform_input.serialize_aws_json_1_1(
+            capo_sagemaker.types.transform_input._serialize_aws_json_1_1(
                 value["transform_input"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_aws_json_1_1(value: TransformJobDefinition) -> dict:
         import capo_sagemaker.types.transform_output
 
         out["TransformOutput"] = (
-            capo_sagemaker.types.transform_output.serialize_aws_json_1_1(
+            capo_sagemaker.types.transform_output._serialize_aws_json_1_1(
                 value["transform_output"]
             )
         )
@@ -84,14 +84,14 @@ def serialize_aws_json_1_1(value: TransformJobDefinition) -> dict:
         import capo_sagemaker.types.transform_resources
 
         out["TransformResources"] = (
-            capo_sagemaker.types.transform_resources.serialize_aws_json_1_1(
+            capo_sagemaker.types.transform_resources._serialize_aws_json_1_1(
                 value["transform_resources"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TransformJobDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> TransformJobDefinition:
     out: TransformJobDefinition = {}  # type: ignore[typeddict-item]
     if data.get("MaxConcurrentTransforms") is not None:
         out["max_concurrent_transforms"] = data["MaxConcurrentTransforms"]
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_1(data: dict) -> TransformJobDefinition:
         import capo_sagemaker.types.batch_strategy
 
         out["batch_strategy"] = (
-            capo_sagemaker.types.batch_strategy.deserialize_aws_json_1_1(
+            capo_sagemaker.types.batch_strategy._deserialize_aws_json_1_1(
                 data["BatchStrategy"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_1(data: dict) -> TransformJobDefinition:
         import capo_sagemaker.types.transform_environment_map
 
         out["environment"] = (
-            capo_sagemaker.types.transform_environment_map.deserialize_aws_json_1_1(
+            capo_sagemaker.types.transform_environment_map._deserialize_aws_json_1_1(
                 data["Environment"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_1(data: dict) -> TransformJobDefinition:
         import capo_sagemaker.types.transform_input
 
         out["transform_input"] = (
-            capo_sagemaker.types.transform_input.deserialize_aws_json_1_1(
+            capo_sagemaker.types.transform_input._deserialize_aws_json_1_1(
                 data["TransformInput"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_aws_json_1_1(data: dict) -> TransformJobDefinition:
         import capo_sagemaker.types.transform_output
 
         out["transform_output"] = (
-            capo_sagemaker.types.transform_output.deserialize_aws_json_1_1(
+            capo_sagemaker.types.transform_output._deserialize_aws_json_1_1(
                 data["TransformOutput"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_aws_json_1_1(data: dict) -> TransformJobDefinition:
         import capo_sagemaker.types.transform_resources
 
         out["transform_resources"] = (
-            capo_sagemaker.types.transform_resources.deserialize_aws_json_1_1(
+            capo_sagemaker.types.transform_resources._deserialize_aws_json_1_1(
                 data["TransformResources"]
             )
         )

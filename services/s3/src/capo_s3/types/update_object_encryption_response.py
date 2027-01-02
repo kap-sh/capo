@@ -15,6 +15,6 @@ class UpdateObjectEncryptionResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> UpdateObjectEncryptionResponse:
+def _deserialize_xml(el: Element) -> UpdateObjectEncryptionResponse:
     out: UpdateObjectEncryptionResponse = {}  # type: ignore[typeddict-item]
     return out

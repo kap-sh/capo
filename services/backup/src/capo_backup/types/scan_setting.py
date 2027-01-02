@@ -20,18 +20,18 @@ class ScanSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScanSetting) -> dict:
+def _serialize_json(value: ScanSetting) -> dict:
     out: dict = {}
     if "malware_scanner" in value:
         import capo_backup.types.malware_scanner
 
-        out["MalwareScanner"] = capo_backup.types.malware_scanner.serialize_json(
+        out["MalwareScanner"] = capo_backup.types.malware_scanner._serialize_json(
             value["malware_scanner"]
         )
     if "resource_types" in value:
         import capo_backup.types.resource_types
 
-        out["ResourceTypes"] = capo_backup.types.resource_types.serialize_json(
+        out["ResourceTypes"] = capo_backup.types.resource_types._serialize_json(
             value["resource_types"]
         )
     if "scanner_role_arn" in value:
@@ -39,18 +39,18 @@ def serialize_json(value: ScanSetting) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ScanSetting:
+def _deserialize_json(data: dict) -> ScanSetting:
     out: ScanSetting = {}  # type: ignore[typeddict-item]
     if data.get("MalwareScanner") is not None:
         import capo_backup.types.malware_scanner
 
-        out["malware_scanner"] = capo_backup.types.malware_scanner.deserialize_json(
+        out["malware_scanner"] = capo_backup.types.malware_scanner._deserialize_json(
             data["MalwareScanner"]
         )
     if data.get("ResourceTypes") is not None:
         import capo_backup.types.resource_types
 
-        out["resource_types"] = capo_backup.types.resource_types.deserialize_json(
+        out["resource_types"] = capo_backup.types.resource_types._deserialize_json(
             data["ResourceTypes"]
         )
     if data.get("ScannerRoleArn") is not None:

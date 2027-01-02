@@ -104,7 +104,7 @@ class ReservationPurchaseRecommendationDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReservationPurchaseRecommendationDetail:
+def _deserialize_aws_json_1_1(data: dict) -> ReservationPurchaseRecommendationDetail:
     out: ReservationPurchaseRecommendationDetail = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
@@ -112,7 +112,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReservationPurchaseRecommendationDet
         import capo_cost_explorer.types.instance_details
 
         out["instance_details"] = (
-            capo_cost_explorer.types.instance_details.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.instance_details._deserialize_aws_json_1_1(
                 data["InstanceDetails"]
             )
         )
@@ -174,7 +174,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReservationPurchaseRecommendationDet
         import capo_cost_explorer.types.reserved_capacity_details
 
         out["reserved_capacity_details"] = (
-            capo_cost_explorer.types.reserved_capacity_details.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.reserved_capacity_details._deserialize_aws_json_1_1(
                 data["ReservedCapacityDetails"]
             )
         )

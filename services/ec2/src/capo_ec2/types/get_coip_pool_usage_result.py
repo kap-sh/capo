@@ -25,7 +25,7 @@ class GetCoipPoolUsageResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetCoipPoolUsageResult:
+def _deserialize_ec2_query(el: Element) -> GetCoipPoolUsageResult:
     out: GetCoipPoolUsageResult = {}  # type: ignore[typeddict-item]
     child_coip_pool_id = el.find("coipPoolId")
     if child_coip_pool_id is not None:
@@ -35,7 +35,7 @@ def deserialize_ec2_query(el: Element) -> GetCoipPoolUsageResult:
         import capo_ec2.types.coip_address_usage_set
 
         out["coip_address_usages"] = (
-            capo_ec2.types.coip_address_usage_set.deserialize_ec2_query(
+            capo_ec2.types.coip_address_usage_set._deserialize_ec2_query(
                 child_coip_address_usages
             )
         )

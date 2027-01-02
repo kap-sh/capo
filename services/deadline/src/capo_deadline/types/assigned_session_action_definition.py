@@ -42,12 +42,12 @@ AssignedSessionActionDefinition: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssignedSessionActionDefinition:
+def _deserialize_json(data: dict) -> AssignedSessionActionDefinition:
     if data.get("envEnter") is not None:
         import capo_deadline.types.assigned_environment_enter_session_action_definition
 
         return {
-            "envEnter": capo_deadline.types.assigned_environment_enter_session_action_definition.deserialize_json(
+            "envEnter": capo_deadline.types.assigned_environment_enter_session_action_definition._deserialize_json(
                 data["envEnter"]
             )
         }
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> AssignedSessionActionDefinition:
         import capo_deadline.types.assigned_environment_exit_session_action_definition
 
         return {
-            "envExit": capo_deadline.types.assigned_environment_exit_session_action_definition.deserialize_json(
+            "envExit": capo_deadline.types.assigned_environment_exit_session_action_definition._deserialize_json(
                 data["envExit"]
             )
         }
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> AssignedSessionActionDefinition:
         import capo_deadline.types.assigned_task_run_session_action_definition
 
         return {
-            "taskRun": capo_deadline.types.assigned_task_run_session_action_definition.deserialize_json(
+            "taskRun": capo_deadline.types.assigned_task_run_session_action_definition._deserialize_json(
                 data["taskRun"]
             )
         }
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> AssignedSessionActionDefinition:
         import capo_deadline.types.assigned_sync_input_job_attachments_session_action_definition
 
         return {
-            "syncInputJobAttachments": capo_deadline.types.assigned_sync_input_job_attachments_session_action_definition.deserialize_json(
+            "syncInputJobAttachments": capo_deadline.types.assigned_sync_input_job_attachments_session_action_definition._deserialize_json(
                 data["syncInputJobAttachments"]
             )
         }
@@ -86,13 +86,13 @@ def deserialize_json(data: dict) -> AssignedSessionActionDefinition:
         )
 
 
-def redact_sensitive(value: AssignedSessionActionDefinition) -> dict[str, Any]:
+def _redact_sensitive(value: AssignedSessionActionDefinition) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "taskRun" in value:
         import capo_deadline.types.assigned_task_run_session_action_definition
 
         out["taskRun"] = (
-            capo_deadline.types.assigned_task_run_session_action_definition.redact_sensitive(
+            capo_deadline.types.assigned_task_run_session_action_definition._redact_sensitive(
                 value["taskRun"]
             )
         )

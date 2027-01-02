@@ -25,7 +25,7 @@ class DomainConflict(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DomainConflict:
+def _deserialize_xml(el: Element) -> DomainConflict:
     out: DomainConflict = {}  # type: ignore[typeddict-item]
     child_domain = el.find("Domain")
     if child_domain is not None:
@@ -37,7 +37,7 @@ def deserialize_xml(el: Element) -> DomainConflict:
         import capo_cloudfront.types.distribution_resource_type
 
         out["resource_type"] = (
-            capo_cloudfront.types.distribution_resource_type.deserialize_xml(
+            capo_cloudfront.types.distribution_resource_type._deserialize_xml(
                 child_resource_type
             )
         )

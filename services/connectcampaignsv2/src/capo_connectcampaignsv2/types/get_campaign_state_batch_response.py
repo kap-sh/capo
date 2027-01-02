@@ -19,13 +19,13 @@ class GetCampaignStateBatchResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCampaignStateBatchResponse:
+def _deserialize_json(data: dict) -> GetCampaignStateBatchResponse:
     out: GetCampaignStateBatchResponse = {}  # type: ignore[typeddict-item]
     if data.get("successfulRequests") is not None:
         import capo_connectcampaignsv2.types.successful_campaign_state_response_list
 
         out["successful_requests"] = (
-            capo_connectcampaignsv2.types.successful_campaign_state_response_list.deserialize_json(
+            capo_connectcampaignsv2.types.successful_campaign_state_response_list._deserialize_json(
                 data["successfulRequests"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> GetCampaignStateBatchResponse:
         import capo_connectcampaignsv2.types.failed_campaign_state_response_list
 
         out["failed_requests"] = (
-            capo_connectcampaignsv2.types.failed_campaign_state_response_list.deserialize_json(
+            capo_connectcampaignsv2.types.failed_campaign_state_response_list._deserialize_json(
                 data["failedRequests"]
             )
         )

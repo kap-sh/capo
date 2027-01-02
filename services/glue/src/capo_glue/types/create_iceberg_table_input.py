@@ -28,32 +28,34 @@ class CreateIcebergTableInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateIcebergTableInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateIcebergTableInput) -> dict:
     out: dict = {}
     out["Location"] = value["location"]
     import capo_glue.types.iceberg_schema
 
-    out["Schema"] = capo_glue.types.iceberg_schema.serialize_aws_json_1_1(
+    out["Schema"] = capo_glue.types.iceberg_schema._serialize_aws_json_1_1(
         value["schema"]
     )
     if "partition_spec" in value:
         import capo_glue.types.iceberg_partition_spec
 
         out["PartitionSpec"] = (
-            capo_glue.types.iceberg_partition_spec.serialize_aws_json_1_1(
+            capo_glue.types.iceberg_partition_spec._serialize_aws_json_1_1(
                 value["partition_spec"]
             )
         )
     if "write_order" in value:
         import capo_glue.types.iceberg_sort_order
 
-        out["WriteOrder"] = capo_glue.types.iceberg_sort_order.serialize_aws_json_1_1(
+        out["WriteOrder"] = capo_glue.types.iceberg_sort_order._serialize_aws_json_1_1(
             value["write_order"]
         )
     if "properties" in value:
         import capo_glue.types.string_to_string_map
 
-        out["Properties"] = capo_glue.types.string_to_string_map.serialize_aws_json_1_1(
-            value["properties"]
+        out["Properties"] = (
+            capo_glue.types.string_to_string_map._serialize_aws_json_1_1(
+                value["properties"]
+            )
         )
     return out

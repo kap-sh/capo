@@ -18,6 +18,6 @@ class DeleteSchemaVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSchemaVersionRequest) -> dict:
+def _serialize_json(value: DeleteSchemaVersionRequest) -> dict:
     out: dict = {}
     return out

@@ -32,7 +32,7 @@ class ExperimentRunSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExperimentRunSummary:
+def _deserialize_json(data: dict) -> ExperimentRunSummary:
     out: ExperimentRunSummary = {}  # type: ignore[typeddict-item]
     if data.get("ExperimentDefinitionId") is not None:
         out["experiment_definition_id"] = data["ExperimentDefinitionId"]
@@ -45,25 +45,25 @@ def deserialize_json(data: dict) -> ExperimentRunSummary:
     if data.get("Status") is not None:
         import capo_appconfig.types.experiment_run_status
 
-        out["status"] = capo_appconfig.types.experiment_run_status.deserialize_json(
+        out["status"] = capo_appconfig.types.experiment_run_status._deserialize_json(
             data["Status"]
         )
     if data.get("StartedAt") is not None:
         import capo_appconfig.types.iso8601_date_time
 
-        out["started_at"] = capo_appconfig.types.iso8601_date_time.deserialize_json(
+        out["started_at"] = capo_appconfig.types.iso8601_date_time._deserialize_json(
             data["StartedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_appconfig.types.iso8601_date_time
 
-        out["updated_at"] = capo_appconfig.types.iso8601_date_time.deserialize_json(
+        out["updated_at"] = capo_appconfig.types.iso8601_date_time._deserialize_json(
             data["UpdatedAt"]
         )
     if data.get("EndedAt") is not None:
         import capo_appconfig.types.iso8601_date_time
 
-        out["ended_at"] = capo_appconfig.types.iso8601_date_time.deserialize_json(
+        out["ended_at"] = capo_appconfig.types.iso8601_date_time._deserialize_json(
             data["EndedAt"]
         )
     return out

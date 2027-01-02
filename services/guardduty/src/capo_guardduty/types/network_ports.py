@@ -25,7 +25,7 @@ class NetworkPorts(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkPorts:
+def _deserialize_json(data: dict) -> NetworkPorts:
     out: NetworkPorts = {}  # type: ignore[typeddict-item]
     if data.get("targetPort") is not None:
         out["target_port"] = data["targetPort"]

@@ -21,16 +21,16 @@ class StartTransformerJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartTransformerJobRequest) -> dict:
+def _serialize_aws_json_1_0(value: StartTransformerJobRequest) -> dict:
     out: dict = {}
     import capo_b2bi.types.s3_location
 
-    out["inputFile"] = capo_b2bi.types.s3_location.serialize_aws_json_1_0(
+    out["inputFile"] = capo_b2bi.types.s3_location._serialize_aws_json_1_0(
         value["input_file"]
     )
     import capo_b2bi.types.s3_location
 
-    out["outputLocation"] = capo_b2bi.types.s3_location.serialize_aws_json_1_0(
+    out["outputLocation"] = capo_b2bi.types.s3_location._serialize_aws_json_1_0(
         value["output_location"]
     )
     out["transformerId"] = value["transformer_id"]

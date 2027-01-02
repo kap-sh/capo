@@ -59,53 +59,57 @@ class FilterControl(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterControl) -> dict:
+def _serialize_json(value: FilterControl) -> dict:
     out: dict = {}
     if "date_time_picker" in value:
         import capo_quicksight.types.filter_date_time_picker_control
 
         out["DateTimePicker"] = (
-            capo_quicksight.types.filter_date_time_picker_control.serialize_json(
+            capo_quicksight.types.filter_date_time_picker_control._serialize_json(
                 value["date_time_picker"]
             )
         )
     if "list" in value:
         import capo_quicksight.types.filter_list_control
 
-        out["List"] = capo_quicksight.types.filter_list_control.serialize_json(
+        out["List"] = capo_quicksight.types.filter_list_control._serialize_json(
             value["list"]
         )
     if "dropdown" in value:
         import capo_quicksight.types.filter_drop_down_control
 
-        out["Dropdown"] = capo_quicksight.types.filter_drop_down_control.serialize_json(
-            value["dropdown"]
+        out["Dropdown"] = (
+            capo_quicksight.types.filter_drop_down_control._serialize_json(
+                value["dropdown"]
+            )
         )
     if "text_field" in value:
         import capo_quicksight.types.filter_text_field_control
 
         out["TextField"] = (
-            capo_quicksight.types.filter_text_field_control.serialize_json(
+            capo_quicksight.types.filter_text_field_control._serialize_json(
                 value["text_field"]
             )
         )
     if "text_area" in value:
         import capo_quicksight.types.filter_text_area_control
 
-        out["TextArea"] = capo_quicksight.types.filter_text_area_control.serialize_json(
-            value["text_area"]
+        out["TextArea"] = (
+            capo_quicksight.types.filter_text_area_control._serialize_json(
+                value["text_area"]
+            )
         )
     if "slider" in value:
         import capo_quicksight.types.filter_slider_control
 
-        out["Slider"] = capo_quicksight.types.filter_slider_control.serialize_json(
+        out["Slider"] = capo_quicksight.types.filter_slider_control._serialize_json(
             value["slider"]
         )
     if "relative_date_time" in value:
         import capo_quicksight.types.filter_relative_date_time_control
 
         out["RelativeDateTime"] = (
-            capo_quicksight.types.filter_relative_date_time_control.serialize_json(
+            capo_quicksight.types.filter_relative_date_time_control._serialize_json(
                 value["relative_date_time"]
             )
         )
@@ -113,7 +117,7 @@ def serialize_json(value: FilterControl) -> dict:
         import capo_quicksight.types.filter_cross_sheet_control
 
         out["CrossSheet"] = (
-            capo_quicksight.types.filter_cross_sheet_control.serialize_json(
+            capo_quicksight.types.filter_cross_sheet_control._serialize_json(
                 value["cross_sheet"]
             )
         )
@@ -121,7 +125,7 @@ def serialize_json(value: FilterControl) -> dict:
         import capo_quicksight.types.hierarchy_filter_list_control
 
         out["HierarchyList"] = (
-            capo_quicksight.types.hierarchy_filter_list_control.serialize_json(
+            capo_quicksight.types.hierarchy_filter_list_control._serialize_json(
                 value["hierarchy_list"]
             )
         )
@@ -129,34 +133,34 @@ def serialize_json(value: FilterControl) -> dict:
         import capo_quicksight.types.hierarchy_filter_drop_down_control
 
         out["HierarchyDropdown"] = (
-            capo_quicksight.types.hierarchy_filter_drop_down_control.serialize_json(
+            capo_quicksight.types.hierarchy_filter_drop_down_control._serialize_json(
                 value["hierarchy_dropdown"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FilterControl:
+def _deserialize_json(data: dict) -> FilterControl:
     out: FilterControl = {}  # type: ignore[typeddict-item]
     if data.get("DateTimePicker") is not None:
         import capo_quicksight.types.filter_date_time_picker_control
 
         out["date_time_picker"] = (
-            capo_quicksight.types.filter_date_time_picker_control.deserialize_json(
+            capo_quicksight.types.filter_date_time_picker_control._deserialize_json(
                 data["DateTimePicker"]
             )
         )
     if data.get("List") is not None:
         import capo_quicksight.types.filter_list_control
 
-        out["list"] = capo_quicksight.types.filter_list_control.deserialize_json(
+        out["list"] = capo_quicksight.types.filter_list_control._deserialize_json(
             data["List"]
         )
     if data.get("Dropdown") is not None:
         import capo_quicksight.types.filter_drop_down_control
 
         out["dropdown"] = (
-            capo_quicksight.types.filter_drop_down_control.deserialize_json(
+            capo_quicksight.types.filter_drop_down_control._deserialize_json(
                 data["Dropdown"]
             )
         )
@@ -164,7 +168,7 @@ def deserialize_json(data: dict) -> FilterControl:
         import capo_quicksight.types.filter_text_field_control
 
         out["text_field"] = (
-            capo_quicksight.types.filter_text_field_control.deserialize_json(
+            capo_quicksight.types.filter_text_field_control._deserialize_json(
                 data["TextField"]
             )
         )
@@ -172,21 +176,21 @@ def deserialize_json(data: dict) -> FilterControl:
         import capo_quicksight.types.filter_text_area_control
 
         out["text_area"] = (
-            capo_quicksight.types.filter_text_area_control.deserialize_json(
+            capo_quicksight.types.filter_text_area_control._deserialize_json(
                 data["TextArea"]
             )
         )
     if data.get("Slider") is not None:
         import capo_quicksight.types.filter_slider_control
 
-        out["slider"] = capo_quicksight.types.filter_slider_control.deserialize_json(
+        out["slider"] = capo_quicksight.types.filter_slider_control._deserialize_json(
             data["Slider"]
         )
     if data.get("RelativeDateTime") is not None:
         import capo_quicksight.types.filter_relative_date_time_control
 
         out["relative_date_time"] = (
-            capo_quicksight.types.filter_relative_date_time_control.deserialize_json(
+            capo_quicksight.types.filter_relative_date_time_control._deserialize_json(
                 data["RelativeDateTime"]
             )
         )
@@ -194,7 +198,7 @@ def deserialize_json(data: dict) -> FilterControl:
         import capo_quicksight.types.filter_cross_sheet_control
 
         out["cross_sheet"] = (
-            capo_quicksight.types.filter_cross_sheet_control.deserialize_json(
+            capo_quicksight.types.filter_cross_sheet_control._deserialize_json(
                 data["CrossSheet"]
             )
         )
@@ -202,7 +206,7 @@ def deserialize_json(data: dict) -> FilterControl:
         import capo_quicksight.types.hierarchy_filter_list_control
 
         out["hierarchy_list"] = (
-            capo_quicksight.types.hierarchy_filter_list_control.deserialize_json(
+            capo_quicksight.types.hierarchy_filter_list_control._deserialize_json(
                 data["HierarchyList"]
             )
         )
@@ -210,7 +214,7 @@ def deserialize_json(data: dict) -> FilterControl:
         import capo_quicksight.types.hierarchy_filter_drop_down_control
 
         out["hierarchy_dropdown"] = (
-            capo_quicksight.types.hierarchy_filter_drop_down_control.deserialize_json(
+            capo_quicksight.types.hierarchy_filter_drop_down_control._deserialize_json(
                 data["HierarchyDropdown"]
             )
         )

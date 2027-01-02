@@ -21,7 +21,7 @@ class KxCommandLineArgument(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KxCommandLineArgument) -> dict:
+def _serialize_json(value: KxCommandLineArgument) -> dict:
     out: dict = {}
     if "key" in value:
         out["key"] = value["key"]
@@ -30,7 +30,7 @@ def serialize_json(value: KxCommandLineArgument) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> KxCommandLineArgument:
+def _deserialize_json(data: dict) -> KxCommandLineArgument:
     out: KxCommandLineArgument = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]

@@ -22,7 +22,7 @@ class PredictAppDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PredictAppDefinition:
+def _deserialize_json(data: dict) -> PredictAppDefinition:
     out: PredictAppDefinition = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:
         out["title"] = data["title"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> PredictAppDefinition:
     if data.get("appDefinition") is not None:
         import capo_qapps.types.app_definition_input
 
-        out["app_definition"] = capo_qapps.types.app_definition_input.deserialize_json(
+        out["app_definition"] = capo_qapps.types.app_definition_input._deserialize_json(
             data["appDefinition"]
         )
     else:

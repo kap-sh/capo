@@ -11,5 +11,5 @@ EvaluatorModelIdentifiers: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EvaluatorModelIdentifiers:
+def _deserialize_json(data: list) -> EvaluatorModelIdentifiers:
     return [item for item in data if item is not None]

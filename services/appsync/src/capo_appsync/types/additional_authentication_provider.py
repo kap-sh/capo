@@ -31,13 +31,13 @@ class AdditionalAuthenticationProvider(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdditionalAuthenticationProvider) -> dict:
+def _serialize_json(value: AdditionalAuthenticationProvider) -> dict:
     out: dict = {}
     if "authentication_type" in value:
         import capo_appsync.types.authentication_type
 
         out["authenticationType"] = (
-            capo_appsync.types.authentication_type.serialize_json(
+            capo_appsync.types.authentication_type._serialize_json(
                 value["authentication_type"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: AdditionalAuthenticationProvider) -> dict:
         import capo_appsync.types.open_id_connect_config
 
         out["openIDConnectConfig"] = (
-            capo_appsync.types.open_id_connect_config.serialize_json(
+            capo_appsync.types.open_id_connect_config._serialize_json(
                 value["open_id_connect_config"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: AdditionalAuthenticationProvider) -> dict:
         import capo_appsync.types.cognito_user_pool_config
 
         out["userPoolConfig"] = (
-            capo_appsync.types.cognito_user_pool_config.serialize_json(
+            capo_appsync.types.cognito_user_pool_config._serialize_json(
                 value["user_pool_config"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_json(value: AdditionalAuthenticationProvider) -> dict:
         import capo_appsync.types.lambda_authorizer_config
 
         out["lambdaAuthorizerConfig"] = (
-            capo_appsync.types.lambda_authorizer_config.serialize_json(
+            capo_appsync.types.lambda_authorizer_config._serialize_json(
                 value["lambda_authorizer_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AdditionalAuthenticationProvider:
+def _deserialize_json(data: dict) -> AdditionalAuthenticationProvider:
     out: AdditionalAuthenticationProvider = {}  # type: ignore[typeddict-item]
     if data.get("authenticationType") is not None:
         import capo_appsync.types.authentication_type
 
         out["authentication_type"] = (
-            capo_appsync.types.authentication_type.deserialize_json(
+            capo_appsync.types.authentication_type._deserialize_json(
                 data["authenticationType"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> AdditionalAuthenticationProvider:
         import capo_appsync.types.open_id_connect_config
 
         out["open_id_connect_config"] = (
-            capo_appsync.types.open_id_connect_config.deserialize_json(
+            capo_appsync.types.open_id_connect_config._deserialize_json(
                 data["openIDConnectConfig"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> AdditionalAuthenticationProvider:
         import capo_appsync.types.cognito_user_pool_config
 
         out["user_pool_config"] = (
-            capo_appsync.types.cognito_user_pool_config.deserialize_json(
+            capo_appsync.types.cognito_user_pool_config._deserialize_json(
                 data["userPoolConfig"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> AdditionalAuthenticationProvider:
         import capo_appsync.types.lambda_authorizer_config
 
         out["lambda_authorizer_config"] = (
-            capo_appsync.types.lambda_authorizer_config.deserialize_json(
+            capo_appsync.types.lambda_authorizer_config._deserialize_json(
                 data["lambdaAuthorizerConfig"]
             )
         )

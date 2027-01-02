@@ -49,7 +49,7 @@ class ListAggregatedUtterancesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAggregatedUtterancesResponse:
+def _deserialize_json(data: dict) -> ListAggregatedUtterancesResponse:
     out: ListAggregatedUtterancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:
         out["bot_id"] = data["botId"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> ListAggregatedUtterancesResponse:
         import capo_lex_models_v2.types.utterance_aggregation_duration
 
         out["aggregation_duration"] = (
-            capo_lex_models_v2.types.utterance_aggregation_duration.deserialize_json(
+            capo_lex_models_v2.types.utterance_aggregation_duration._deserialize_json(
                 data["aggregationDuration"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> ListAggregatedUtterancesResponse:
         import capo_lex_models_v2.types.timestamp
 
         out["aggregation_window_start_time"] = (
-            capo_lex_models_v2.types.timestamp.deserialize_json(
+            capo_lex_models_v2.types.timestamp._deserialize_json(
                 data["aggregationWindowStartTime"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> ListAggregatedUtterancesResponse:
         import capo_lex_models_v2.types.timestamp
 
         out["aggregation_window_end_time"] = (
-            capo_lex_models_v2.types.timestamp.deserialize_json(
+            capo_lex_models_v2.types.timestamp._deserialize_json(
                 data["aggregationWindowEndTime"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> ListAggregatedUtterancesResponse:
         import capo_lex_models_v2.types.timestamp
 
         out["aggregation_last_refreshed_date_time"] = (
-            capo_lex_models_v2.types.timestamp.deserialize_json(
+            capo_lex_models_v2.types.timestamp._deserialize_json(
                 data["aggregationLastRefreshedDateTime"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> ListAggregatedUtterancesResponse:
         import capo_lex_models_v2.types.aggregated_utterances_summary_list
 
         out["aggregated_utterances_summaries"] = (
-            capo_lex_models_v2.types.aggregated_utterances_summary_list.deserialize_json(
+            capo_lex_models_v2.types.aggregated_utterances_summary_list._deserialize_json(
                 data["aggregatedUtterancesSummaries"]
             )
         )

@@ -25,12 +25,12 @@ class EstimatedCarbonEmissions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EstimatedCarbonEmissions:
+def _deserialize_json(data: dict) -> EstimatedCarbonEmissions:
     out: EstimatedCarbonEmissions = {}  # type: ignore[typeddict-item]
     if data.get("TimePeriod") is not None:
         import capo_sustainability.types.time_period
 
-        out["time_period"] = capo_sustainability.types.time_period.deserialize_json(
+        out["time_period"] = capo_sustainability.types.time_period._deserialize_json(
             data["TimePeriod"]
         )
     else:
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> EstimatedCarbonEmissions:
         import capo_sustainability.types.dimensions_map
 
         out["dimensions_values"] = (
-            capo_sustainability.types.dimensions_map.deserialize_json(
+            capo_sustainability.types.dimensions_map._deserialize_json(
                 data["DimensionsValues"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> EstimatedCarbonEmissions:
         import capo_sustainability.types.emissions_map
 
         out["emissions_values"] = (
-            capo_sustainability.types.emissions_map.deserialize_json(
+            capo_sustainability.types.emissions_map._deserialize_json(
                 data["EmissionsValues"]
             )
         )

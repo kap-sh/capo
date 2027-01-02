@@ -41,13 +41,13 @@ class DataSourceConfigurationsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataSourceConfigurationsResult:
+def _deserialize_json(data: dict) -> DataSourceConfigurationsResult:
     out: DataSourceConfigurationsResult = {}  # type: ignore[typeddict-item]
     if data.get("cloudTrail") is not None:
         import capo_guardduty.types.cloud_trail_configuration_result
 
         out["cloud_trail"] = (
-            capo_guardduty.types.cloud_trail_configuration_result.deserialize_json(
+            capo_guardduty.types.cloud_trail_configuration_result._deserialize_json(
                 data["cloudTrail"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> DataSourceConfigurationsResult:
         import capo_guardduty.types.dns_logs_configuration_result
 
         out["dns_logs"] = (
-            capo_guardduty.types.dns_logs_configuration_result.deserialize_json(
+            capo_guardduty.types.dns_logs_configuration_result._deserialize_json(
                 data["dnsLogs"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> DataSourceConfigurationsResult:
         import capo_guardduty.types.flow_logs_configuration_result
 
         out["flow_logs"] = (
-            capo_guardduty.types.flow_logs_configuration_result.deserialize_json(
+            capo_guardduty.types.flow_logs_configuration_result._deserialize_json(
                 data["flowLogs"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> DataSourceConfigurationsResult:
         import capo_guardduty.types.s3_logs_configuration_result
 
         out["s3_logs"] = (
-            capo_guardduty.types.s3_logs_configuration_result.deserialize_json(
+            capo_guardduty.types.s3_logs_configuration_result._deserialize_json(
                 data["s3Logs"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> DataSourceConfigurationsResult:
         import capo_guardduty.types.kubernetes_configuration_result
 
         out["kubernetes"] = (
-            capo_guardduty.types.kubernetes_configuration_result.deserialize_json(
+            capo_guardduty.types.kubernetes_configuration_result._deserialize_json(
                 data["kubernetes"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> DataSourceConfigurationsResult:
         import capo_guardduty.types.malware_protection_configuration_result
 
         out["malware_protection"] = (
-            capo_guardduty.types.malware_protection_configuration_result.deserialize_json(
+            capo_guardduty.types.malware_protection_configuration_result._deserialize_json(
                 data["malwareProtection"]
             )
         )

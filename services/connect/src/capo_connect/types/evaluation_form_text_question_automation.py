@@ -16,26 +16,26 @@ class EvaluationFormTextQuestionAutomation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormTextQuestionAutomation) -> dict:
+def _serialize_json(value: EvaluationFormTextQuestionAutomation) -> dict:
     out: dict = {}
     if "answer_source" in value:
         import capo_connect.types.evaluation_form_question_automation_answer_source
 
         out["AnswerSource"] = (
-            capo_connect.types.evaluation_form_question_automation_answer_source.serialize_json(
+            capo_connect.types.evaluation_form_question_automation_answer_source._serialize_json(
                 value["answer_source"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EvaluationFormTextQuestionAutomation:
+def _deserialize_json(data: dict) -> EvaluationFormTextQuestionAutomation:
     out: EvaluationFormTextQuestionAutomation = {}  # type: ignore[typeddict-item]
     if data.get("AnswerSource") is not None:
         import capo_connect.types.evaluation_form_question_automation_answer_source
 
         out["answer_source"] = (
-            capo_connect.types.evaluation_form_question_automation_answer_source.deserialize_json(
+            capo_connect.types.evaluation_form_question_automation_answer_source._deserialize_json(
                 data["AnswerSource"]
             )
         )

@@ -21,20 +21,20 @@ class SourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceConfiguration) -> dict:
+def _serialize_json(value: SourceConfiguration) -> dict:
     out: dict = {}
     out["sourceEnvironment"] = value["source_environment"]
     import capo_mgn.types.source_s3_configuration
 
     out["sourceS3Configuration"] = (
-        capo_mgn.types.source_s3_configuration.serialize_json(
+        capo_mgn.types.source_s3_configuration._serialize_json(
             value["source_s3_configuration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> SourceConfiguration:
+def _deserialize_json(data: dict) -> SourceConfiguration:
     out: SourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("sourceEnvironment") is not None:
         out["source_environment"] = data["sourceEnvironment"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> SourceConfiguration:
         import capo_mgn.types.source_s3_configuration
 
         out["source_s3_configuration"] = (
-            capo_mgn.types.source_s3_configuration.deserialize_json(
+            capo_mgn.types.source_s3_configuration._deserialize_json(
                 data["sourceS3Configuration"]
             )
         )

@@ -9,5 +9,5 @@ FilterValueList: TypeAlias = list["capo_config_service.types.string.String"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FilterValueList) -> list:
+def _serialize_aws_json_1_1(value: FilterValueList) -> list:
     return list(value)

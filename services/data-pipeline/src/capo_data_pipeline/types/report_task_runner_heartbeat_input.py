@@ -19,7 +19,7 @@ class ReportTaskRunnerHeartbeatInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReportTaskRunnerHeartbeatInput) -> dict:
+def _serialize_aws_json_1_1(value: ReportTaskRunnerHeartbeatInput) -> dict:
     out: dict = {}
     out["taskrunnerId"] = value["taskrunner_id"]
     if "worker_group" in value:

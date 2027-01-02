@@ -23,32 +23,32 @@ class TemplateConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: TemplateConfiguration, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "deletion_policy" in value:
         import capo_cloudformation.types.generated_template_deletion_policy
 
-        capo_cloudformation.types.generated_template_deletion_policy.serialize_query(
+        capo_cloudformation.types.generated_template_deletion_policy._serialize_query(
             value["deletion_policy"], pairs, f"{key_prefix}DeletionPolicy"
         )
     if "update_replace_policy" in value:
         import capo_cloudformation.types.generated_template_update_replace_policy
 
-        capo_cloudformation.types.generated_template_update_replace_policy.serialize_query(
+        capo_cloudformation.types.generated_template_update_replace_policy._serialize_query(
             value["update_replace_policy"], pairs, f"{key_prefix}UpdateReplacePolicy"
         )
 
 
-def deserialize_query(el: Element) -> TemplateConfiguration:
+def _deserialize_query(el: Element) -> TemplateConfiguration:
     out: TemplateConfiguration = {}  # type: ignore[typeddict-item]
     child_deletion_policy = el.find("DeletionPolicy")
     if child_deletion_policy is not None:
         import capo_cloudformation.types.generated_template_deletion_policy
 
         out["deletion_policy"] = (
-            capo_cloudformation.types.generated_template_deletion_policy.deserialize_query(
+            capo_cloudformation.types.generated_template_deletion_policy._deserialize_query(
                 child_deletion_policy
             )
         )
@@ -57,7 +57,7 @@ def deserialize_query(el: Element) -> TemplateConfiguration:
         import capo_cloudformation.types.generated_template_update_replace_policy
 
         out["update_replace_policy"] = (
-            capo_cloudformation.types.generated_template_update_replace_policy.deserialize_query(
+            capo_cloudformation.types.generated_template_update_replace_policy._deserialize_query(
                 child_update_replace_policy
             )
         )

@@ -11,12 +11,12 @@ NetworkEndpoints: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> NetworkEndpoints:
+def _deserialize_json(data: list) -> NetworkEndpoints:
     import capo_guardduty.types.network_endpoint
 
     out: NetworkEndpoints = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.network_endpoint.deserialize_json(item))
+        out.append(capo_guardduty.types.network_endpoint._deserialize_json(item))
     return out

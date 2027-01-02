@@ -22,7 +22,7 @@ class SymbolicLink(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SymbolicLink:
+def _deserialize_aws_json_1_1(data: dict) -> SymbolicLink:
     out: SymbolicLink = {}  # type: ignore[typeddict-item]
     if data.get("blobId") is not None:
         out["blob_id"] = data["blobId"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> SymbolicLink:
         import capo_codecommit.types.file_mode_type_enum
 
         out["file_mode"] = (
-            capo_codecommit.types.file_mode_type_enum.deserialize_aws_json_1_1(
+            capo_codecommit.types.file_mode_type_enum._deserialize_aws_json_1_1(
                 data["fileMode"]
             )
         )

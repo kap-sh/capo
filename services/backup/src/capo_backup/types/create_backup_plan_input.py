@@ -20,17 +20,17 @@ class CreateBackupPlanInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBackupPlanInput) -> dict:
+def _serialize_json(value: CreateBackupPlanInput) -> dict:
     out: dict = {}
     import capo_backup.types.backup_plan_input
 
-    out["BackupPlan"] = capo_backup.types.backup_plan_input.serialize_json(
+    out["BackupPlan"] = capo_backup.types.backup_plan_input._serialize_json(
         value["backup_plan"]
     )
     if "backup_plan_tags" in value:
         import capo_backup.types.tags
 
-        out["BackupPlanTags"] = capo_backup.types.tags.serialize_json(
+        out["BackupPlanTags"] = capo_backup.types.tags._serialize_json(
             value["backup_plan_tags"]
         )
     if "creator_request_id" in value:
@@ -38,12 +38,12 @@ def serialize_json(value: CreateBackupPlanInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateBackupPlanInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateBackupPlanInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "backup_plan" in value:
         import capo_backup.types.backup_plan_input
 
-        out["backup_plan"] = capo_backup.types.backup_plan_input.redact_sensitive(
+        out["backup_plan"] = capo_backup.types.backup_plan_input._redact_sensitive(
             value["backup_plan"]
         )
     if "backup_plan_tags" in value:

@@ -50,7 +50,7 @@ class SecondaryNetworkAclEntry(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SecondaryNetworkAclEntry:
+def _deserialize_ec2_query(el: Element) -> SecondaryNetworkAclEntry:
     out: SecondaryNetworkAclEntry = {}  # type: ignore[typeddict-item]
     child_secondary_network_acl_id = el.find("secondaryNetworkAclId")
     if child_secondary_network_acl_id is not None:
@@ -66,7 +66,7 @@ def deserialize_ec2_query(el: Element) -> SecondaryNetworkAclEntry:
         import capo_ec2.types.secondary_network_acl_entry_port_range
 
         out["port_range"] = (
-            capo_ec2.types.secondary_network_acl_entry_port_range.deserialize_ec2_query(
+            capo_ec2.types.secondary_network_acl_entry_port_range._deserialize_ec2_query(
                 child_port_range
             )
         )
@@ -75,7 +75,7 @@ def deserialize_ec2_query(el: Element) -> SecondaryNetworkAclEntry:
         import capo_ec2.types.secondary_network_acl_entry_icmp_type_code
 
         out["icmp_type_code"] = (
-            capo_ec2.types.secondary_network_acl_entry_icmp_type_code.deserialize_ec2_query(
+            capo_ec2.types.secondary_network_acl_entry_icmp_type_code._deserialize_ec2_query(
                 child_icmp_type_code
             )
         )
@@ -90,7 +90,7 @@ def deserialize_ec2_query(el: Element) -> SecondaryNetworkAclEntry:
         import capo_ec2.types.secondary_network_acl_entry_direction
 
         out["direction"] = (
-            capo_ec2.types.secondary_network_acl_entry_direction.deserialize_ec2_query(
+            capo_ec2.types.secondary_network_acl_entry_direction._deserialize_ec2_query(
                 child_direction
             )
         )
@@ -99,7 +99,7 @@ def deserialize_ec2_query(el: Element) -> SecondaryNetworkAclEntry:
         import capo_ec2.types.secondary_network_acl_entry_action
 
         out["action"] = (
-            capo_ec2.types.secondary_network_acl_entry_action.deserialize_ec2_query(
+            capo_ec2.types.secondary_network_acl_entry_action._deserialize_ec2_query(
                 child_action
             )
         )

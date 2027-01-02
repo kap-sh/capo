@@ -21,7 +21,7 @@ class Accuracy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Accuracy:
+def _deserialize_json(data: dict) -> Accuracy:
     out: Accuracy = {}  # type: ignore[typeddict-item]
     if data.get("HorizontalAccuracy") is not None:
         out["horizontal_accuracy"] = float(data["HorizontalAccuracy"])

@@ -17,7 +17,7 @@ class TextDetectionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TextDetectionResult:
+def _deserialize_aws_json_1_1(data: dict) -> TextDetectionResult:
     out: TextDetectionResult = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:
         out["timestamp"] = data["Timestamp"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> TextDetectionResult:
         import capo_rekognition.types.text_detection
 
         out["text_detection"] = (
-            capo_rekognition.types.text_detection.deserialize_aws_json_1_1(
+            capo_rekognition.types.text_detection._deserialize_aws_json_1_1(
                 data["TextDetection"]
             )
         )

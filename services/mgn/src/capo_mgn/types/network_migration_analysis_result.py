@@ -44,7 +44,7 @@ class NetworkMigrationAnalysisResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkMigrationAnalysisResult:
+def _deserialize_json(data: dict) -> NetworkMigrationAnalysisResult:
     out: NetworkMigrationAnalysisResult = {}  # type: ignore[typeddict-item]
     if data.get("jobID") is not None:
         out["job_id"] = data["jobID"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> NetworkMigrationAnalysisResult:
         import capo_mgn.types.network_migration_analysis_result_source
 
         out["source"] = (
-            capo_mgn.types.network_migration_analysis_result_source.deserialize_json(
+            capo_mgn.types.network_migration_analysis_result_source._deserialize_json(
                 data["source"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> NetworkMigrationAnalysisResult:
         import capo_mgn.types.network_migration_analysis_result_target
 
         out["target"] = (
-            capo_mgn.types.network_migration_analysis_result_target.deserialize_json(
+            capo_mgn.types.network_migration_analysis_result_target._deserialize_json(
                 data["target"]
             )
         )

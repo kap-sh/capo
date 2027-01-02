@@ -20,36 +20,40 @@ class LogoSetConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogoSetConfiguration) -> dict:
+def _serialize_json(value: LogoSetConfiguration) -> dict:
     out: dict = {}
     import capo_quicksight.types.image_set_configuration
 
-    out["Primary"] = capo_quicksight.types.image_set_configuration.serialize_json(
+    out["Primary"] = capo_quicksight.types.image_set_configuration._serialize_json(
         value["primary"]
     )
     if "favicon" in value:
         import capo_quicksight.types.image_set_configuration
 
-        out["Favicon"] = capo_quicksight.types.image_set_configuration.serialize_json(
+        out["Favicon"] = capo_quicksight.types.image_set_configuration._serialize_json(
             value["favicon"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> LogoSetConfiguration:
+def _deserialize_json(data: dict) -> LogoSetConfiguration:
     out: LogoSetConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Primary") is not None:
         import capo_quicksight.types.image_set_configuration
 
-        out["primary"] = capo_quicksight.types.image_set_configuration.deserialize_json(
-            data["Primary"]
+        out["primary"] = (
+            capo_quicksight.types.image_set_configuration._deserialize_json(
+                data["Primary"]
+            )
         )
     else:
         raise DeserializationError("LogoSetConfiguration.primary required")
     if data.get("Favicon") is not None:
         import capo_quicksight.types.image_set_configuration
 
-        out["favicon"] = capo_quicksight.types.image_set_configuration.deserialize_json(
-            data["Favicon"]
+        out["favicon"] = (
+            capo_quicksight.types.image_set_configuration._deserialize_json(
+                data["Favicon"]
+            )
         )
     return out

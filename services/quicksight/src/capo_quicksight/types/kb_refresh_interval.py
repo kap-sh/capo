@@ -12,9 +12,9 @@ KbRefreshInterval: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KbRefreshInterval) -> str:
+def _serialize_json(value: KbRefreshInterval) -> str:
     return value
 
 
-def deserialize_json(data: str) -> KbRefreshInterval:
+def _deserialize_json(data: str) -> KbRefreshInterval:
     return cast(KbRefreshInterval, data)

@@ -27,7 +27,7 @@ class NotScaledReason(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> NotScaledReason:
+def _deserialize_aws_json_1_1(data: dict) -> NotScaledReason:
     out: NotScaledReason = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         out["code"] = data["Code"]

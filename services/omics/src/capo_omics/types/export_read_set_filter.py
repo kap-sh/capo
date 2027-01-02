@@ -22,7 +22,7 @@ class ExportReadSetFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportReadSetFilter) -> dict:
+def _serialize_json(value: ExportReadSetFilter) -> dict:
     out: dict = {}
     if "status" in value:
         out["status"] = value["status"]

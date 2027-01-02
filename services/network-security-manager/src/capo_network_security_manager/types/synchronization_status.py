@@ -10,9 +10,9 @@ SynchronizationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SynchronizationStatus) -> str:
+def _serialize_json(value: SynchronizationStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SynchronizationStatus:
+def _deserialize_json(data: str) -> SynchronizationStatus:
     return cast(SynchronizationStatus, data)

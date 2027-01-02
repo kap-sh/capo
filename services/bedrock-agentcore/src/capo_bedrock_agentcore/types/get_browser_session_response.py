@@ -73,7 +73,7 @@ class GetBrowserSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBrowserSessionResponse:
+def _deserialize_json(data: dict) -> GetBrowserSessionResponse:
     out: GetBrowserSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("browserIdentifier") is not None:
         out["browser_identifier"] = data["browserIdentifier"]
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> GetBrowserSessionResponse:
         import capo_bedrock_agentcore.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -100,14 +100,14 @@ def deserialize_json(data: dict) -> GetBrowserSessionResponse:
     if data.get("viewPort") is not None:
         import capo_bedrock_agentcore.types.view_port
 
-        out["view_port"] = capo_bedrock_agentcore.types.view_port.deserialize_json(
+        out["view_port"] = capo_bedrock_agentcore.types.view_port._deserialize_json(
             data["viewPort"]
         )
     if data.get("extensions") is not None:
         import capo_bedrock_agentcore.types.browser_extensions
 
         out["extensions"] = (
-            capo_bedrock_agentcore.types.browser_extensions.deserialize_json(
+            capo_bedrock_agentcore.types.browser_extensions._deserialize_json(
                 data["extensions"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> GetBrowserSessionResponse:
         import capo_bedrock_agentcore.types.browser_enterprise_policies
 
         out["enterprise_policies"] = (
-            capo_bedrock_agentcore.types.browser_enterprise_policies.deserialize_json(
+            capo_bedrock_agentcore.types.browser_enterprise_policies._deserialize_json(
                 data["enterprisePolicies"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> GetBrowserSessionResponse:
         import capo_bedrock_agentcore.types.browser_profile_configuration
 
         out["profile_configuration"] = (
-            capo_bedrock_agentcore.types.browser_profile_configuration.deserialize_json(
+            capo_bedrock_agentcore.types.browser_profile_configuration._deserialize_json(
                 data["profileConfiguration"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_json(data: dict) -> GetBrowserSessionResponse:
         import capo_bedrock_agentcore.types.browser_session_status
 
         out["status"] = (
-            capo_bedrock_agentcore.types.browser_session_status.deserialize_json(
+            capo_bedrock_agentcore.types.browser_session_status._deserialize_json(
                 data["status"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> GetBrowserSessionResponse:
         import capo_bedrock_agentcore.types.browser_session_stream
 
         out["streams"] = (
-            capo_bedrock_agentcore.types.browser_session_stream.deserialize_json(
+            capo_bedrock_agentcore.types.browser_session_stream._deserialize_json(
                 data["streams"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_json(data: dict) -> GetBrowserSessionResponse:
         import capo_bedrock_agentcore.types.proxy_configuration
 
         out["proxy_configuration"] = (
-            capo_bedrock_agentcore.types.proxy_configuration.deserialize_json(
+            capo_bedrock_agentcore.types.proxy_configuration._deserialize_json(
                 data["proxyConfiguration"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_json(data: dict) -> GetBrowserSessionResponse:
         import capo_bedrock_agentcore.types.certificates
 
         out["certificates"] = (
-            capo_bedrock_agentcore.types.certificates.deserialize_json(
+            capo_bedrock_agentcore.types.certificates._deserialize_json(
                 data["certificates"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_json(data: dict) -> GetBrowserSessionResponse:
         import capo_bedrock_agentcore.types.tools_file_system_configurations
 
         out["filesystem_configurations"] = (
-            capo_bedrock_agentcore.types.tools_file_system_configurations.deserialize_json(
+            capo_bedrock_agentcore.types.tools_file_system_configurations._deserialize_json(
                 data["filesystemConfigurations"]
             )
         )
@@ -175,7 +175,7 @@ def deserialize_json(data: dict) -> GetBrowserSessionResponse:
         import capo_bedrock_agentcore.types.date_timestamp
 
         out["last_updated_at"] = (
-            capo_bedrock_agentcore.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore.types.date_timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )

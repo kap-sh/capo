@@ -11,7 +11,7 @@ PartnerEventSourceAccountList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PartnerEventSourceAccountList:
+def _deserialize_aws_json_1_1(data: list) -> PartnerEventSourceAccountList:
     import capo_cloudwatch_events.types.partner_event_source_account
 
     out: PartnerEventSourceAccountList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> PartnerEventSourceAccountList:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_events.types.partner_event_source_account.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.partner_event_source_account._deserialize_aws_json_1_1(
                 item
             )
         )

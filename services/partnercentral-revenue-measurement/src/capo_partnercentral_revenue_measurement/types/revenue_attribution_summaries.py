@@ -11,7 +11,7 @@ RevenueAttributionSummaries: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> RevenueAttributionSummaries:
+def _deserialize_cbor(data: list) -> RevenueAttributionSummaries:
     import capo_partnercentral_revenue_measurement.types.attribution_summary
 
     out: RevenueAttributionSummaries = []
@@ -19,7 +19,7 @@ def deserialize_cbor(data: list) -> RevenueAttributionSummaries:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_revenue_measurement.types.attribution_summary.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.attribution_summary._deserialize_cbor(
                 item
             )
         )

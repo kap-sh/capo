@@ -44,27 +44,27 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ListenerNotFound":
-            raise capo_elastic_load_balancing_v2.errors.listener_not_found_exception.ListenerNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.listener_not_found_exception.ListenerNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "LoadBalancerNotFound":
-            raise capo_elastic_load_balancing_v2.errors.load_balancer_not_found_exception.LoadBalancerNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.load_balancer_not_found_exception.LoadBalancerNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "RuleNotFound":
-            raise capo_elastic_load_balancing_v2.errors.rule_not_found_exception.RuleNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.rule_not_found_exception.RuleNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "TargetGroupNotFound":
-            raise capo_elastic_load_balancing_v2.errors.target_group_not_found_exception.TargetGroupNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.target_group_not_found_exception.TargetGroupNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "TooManyTags":
-            raise capo_elastic_load_balancing_v2.errors.too_many_tags_exception.TooManyTagsException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.too_many_tags_exception.TooManyTagsException._from_query(
                 error_el, message, response=response
             )
         case "TrustStoreNotFound":
-            raise capo_elastic_load_balancing_v2.errors.trust_store_not_found_exception.TrustStoreNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.trust_store_not_found_exception.TrustStoreNotFoundException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -135,7 +135,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "RemoveTags"))
     pairs.append(("Version", "2015-12-01"))
-    capo_elastic_load_balancing_v2.types.remove_tags_input.serialize_query(
+    capo_elastic_load_balancing_v2.types.remove_tags_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

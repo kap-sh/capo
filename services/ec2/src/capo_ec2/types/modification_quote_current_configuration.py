@@ -26,7 +26,7 @@ class ModificationQuoteCurrentConfiguration(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModificationQuoteCurrentConfiguration:
+def _deserialize_ec2_query(el: Element) -> ModificationQuoteCurrentConfiguration:
     out: ModificationQuoteCurrentConfiguration = {}  # type: ignore[typeddict-item]
     child_instance_count = el.find("instanceCount")
     if child_instance_count is not None:
@@ -38,7 +38,7 @@ def deserialize_ec2_query(el: Element) -> ModificationQuoteCurrentConfiguration:
     if child_start_date is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["start_date"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+        out["start_date"] = capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
             child_start_date
         )
     child_original_start_date = el.find("originalStartDate")
@@ -46,7 +46,7 @@ def deserialize_ec2_query(el: Element) -> ModificationQuoteCurrentConfiguration:
         import capo_ec2.types.millisecond_date_time
 
         out["original_start_date"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_original_start_date
             )
         )

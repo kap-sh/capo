@@ -19,14 +19,14 @@ class PutDataCatalogEncryptionSettingsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutDataCatalogEncryptionSettingsRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutDataCatalogEncryptionSettingsRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
     import capo_glue.types.data_catalog_encryption_settings
 
     out["DataCatalogEncryptionSettings"] = (
-        capo_glue.types.data_catalog_encryption_settings.serialize_aws_json_1_1(
+        capo_glue.types.data_catalog_encryption_settings._serialize_aws_json_1_1(
             value["data_catalog_encryption_settings"]
         )
     )

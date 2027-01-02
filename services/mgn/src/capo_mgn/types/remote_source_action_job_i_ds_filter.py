@@ -11,5 +11,5 @@ RemoteSourceActionJobIDsFilter: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoteSourceActionJobIDsFilter) -> list:
+def _serialize_json(value: RemoteSourceActionJobIDsFilter) -> list:
     return list(value)

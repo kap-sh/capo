@@ -9,9 +9,9 @@ Initiated: TypeAlias = datetime.datetime
 
 
 # --- restXml ser/de ---
-def from_xml_text(text: str) -> Initiated:
+def _from_xml_text(text: str) -> Initiated:
     return datetime.datetime.fromisoformat(text.replace("Z", "+00:00"))
 
 
-def deserialize_xml(el: Element) -> Initiated:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> Initiated:
+    return _from_xml_text(el.text or "")

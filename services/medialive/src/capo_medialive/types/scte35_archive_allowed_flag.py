@@ -10,9 +10,9 @@ Scte35ArchiveAllowedFlag: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scte35ArchiveAllowedFlag) -> str:
+def _serialize_json(value: Scte35ArchiveAllowedFlag) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Scte35ArchiveAllowedFlag:
+def _deserialize_json(data: str) -> Scte35ArchiveAllowedFlag:
     return cast(Scte35ArchiveAllowedFlag, data)

@@ -11,7 +11,7 @@ ReplicaDescriptionList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ReplicaDescriptionList:
+def _deserialize_aws_json_1_0(data: list) -> ReplicaDescriptionList:
     import capo_dynamodb.types.replica_description
 
     out: ReplicaDescriptionList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_0(data: list) -> ReplicaDescriptionList:
         if item is None:
             continue
         out.append(
-            capo_dynamodb.types.replica_description.deserialize_aws_json_1_0(item)
+            capo_dynamodb.types.replica_description._deserialize_aws_json_1_0(item)
         )
     return out

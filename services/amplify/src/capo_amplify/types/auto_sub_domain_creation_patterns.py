@@ -11,9 +11,9 @@ AutoSubDomainCreationPatterns: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoSubDomainCreationPatterns) -> list:
+def _serialize_json(value: AutoSubDomainCreationPatterns) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AutoSubDomainCreationPatterns:
+def _deserialize_json(data: list) -> AutoSubDomainCreationPatterns:
     return [item for item in data if item is not None]

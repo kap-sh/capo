@@ -21,14 +21,14 @@ class ListVolumesInRecycleBinResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ListVolumesInRecycleBinResult:
+def _deserialize_ec2_query(el: Element) -> ListVolumesInRecycleBinResult:
     out: ListVolumesInRecycleBinResult = {}  # type: ignore[typeddict-item]
     child_volumes = el.find("volumeSet")
     if child_volumes is not None:
         import capo_ec2.types.volume_recycle_bin_info_list
 
         out["volumes"] = (
-            capo_ec2.types.volume_recycle_bin_info_list.deserialize_ec2_query(
+            capo_ec2.types.volume_recycle_bin_info_list._deserialize_ec2_query(
                 child_volumes
             )
         )

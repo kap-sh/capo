@@ -27,7 +27,7 @@ class DescribeReservedNodesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeReservedNodesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeReservedNodesRequest) -> dict:
     out: dict = {}
     if "reservation_id" in value:
         out["ReservationId"] = value["reservation_id"]
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: DescribeReservedNodesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeReservedNodesRequest) -> dict:
+def _serialize_cbor(value: DescribeReservedNodesRequest) -> dict:
     out: dict = {}
     if "reservation_id" in value:
         out["ReservationId"] = value["reservation_id"]

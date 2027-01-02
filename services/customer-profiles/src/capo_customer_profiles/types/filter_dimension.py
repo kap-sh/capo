@@ -14,23 +14,25 @@ class FilterDimension(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterDimension) -> dict:
+def _serialize_json(value: FilterDimension) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.attribute_map
 
-    out["Attributes"] = capo_customer_profiles.types.attribute_map.serialize_json(
+    out["Attributes"] = capo_customer_profiles.types.attribute_map._serialize_json(
         value["attributes"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> FilterDimension:
+def _deserialize_json(data: dict) -> FilterDimension:
     out: FilterDimension = {}  # type: ignore[typeddict-item]
     if data.get("Attributes") is not None:
         import capo_customer_profiles.types.attribute_map
 
-        out["attributes"] = capo_customer_profiles.types.attribute_map.deserialize_json(
-            data["Attributes"]
+        out["attributes"] = (
+            capo_customer_profiles.types.attribute_map._deserialize_json(
+                data["Attributes"]
+            )
         )
     else:
         out["attributes"] = {}

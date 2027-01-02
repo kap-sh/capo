@@ -31,18 +31,18 @@ class GetTraceSummariesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTraceSummariesRequest) -> dict:
+def _serialize_json(value: GetTraceSummariesRequest) -> dict:
     out: dict = {}
     import capo_xray.types.timestamp
 
-    out["StartTime"] = capo_xray.types.timestamp.serialize_json(value["start_time"])
+    out["StartTime"] = capo_xray.types.timestamp._serialize_json(value["start_time"])
     import capo_xray.types.timestamp
 
-    out["EndTime"] = capo_xray.types.timestamp.serialize_json(value["end_time"])
+    out["EndTime"] = capo_xray.types.timestamp._serialize_json(value["end_time"])
     if "time_range_type" in value:
         import capo_xray.types.time_range_type
 
-        out["TimeRangeType"] = capo_xray.types.time_range_type.serialize_json(
+        out["TimeRangeType"] = capo_xray.types.time_range_type._serialize_json(
             value["time_range_type"]
         )
     if "sampling" in value:
@@ -50,7 +50,7 @@ def serialize_json(value: GetTraceSummariesRequest) -> dict:
     if "sampling_strategy" in value:
         import capo_xray.types.sampling_strategy
 
-        out["SamplingStrategy"] = capo_xray.types.sampling_strategy.serialize_json(
+        out["SamplingStrategy"] = capo_xray.types.sampling_strategy._serialize_json(
             value["sampling_strategy"]
         )
     if "filter_expression" in value:

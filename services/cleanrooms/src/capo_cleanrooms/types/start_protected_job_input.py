@@ -39,15 +39,17 @@ class StartProtectedJobInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartProtectedJobInput) -> dict:
+def _serialize_json(value: StartProtectedJobInput) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.protected_job_type
 
-    out["type"] = capo_cleanrooms.types.protected_job_type.serialize_json(value["type"])
+    out["type"] = capo_cleanrooms.types.protected_job_type._serialize_json(
+        value["type"]
+    )
     import capo_cleanrooms.types.protected_job_parameters
 
     out["jobParameters"] = (
-        capo_cleanrooms.types.protected_job_parameters.serialize_json(
+        capo_cleanrooms.types.protected_job_parameters._serialize_json(
             value["job_parameters"]
         )
     )
@@ -55,7 +57,7 @@ def serialize_json(value: StartProtectedJobInput) -> dict:
         import capo_cleanrooms.types.protected_job_result_configuration_input
 
         out["resultConfiguration"] = (
-            capo_cleanrooms.types.protected_job_result_configuration_input.serialize_json(
+            capo_cleanrooms.types.protected_job_result_configuration_input._serialize_json(
                 value["result_configuration"]
             )
         )
@@ -63,7 +65,7 @@ def serialize_json(value: StartProtectedJobInput) -> dict:
         import capo_cleanrooms.types.protected_job_compute_configuration
 
         out["computeConfiguration"] = (
-            capo_cleanrooms.types.protected_job_compute_configuration.serialize_json(
+            capo_cleanrooms.types.protected_job_compute_configuration._serialize_json(
                 value["compute_configuration"]
             )
         )
@@ -72,13 +74,13 @@ def serialize_json(value: StartProtectedJobInput) -> dict:
     return out
 
 
-def redact_sensitive(value: StartProtectedJobInput) -> dict[str, Any]:
+def _redact_sensitive(value: StartProtectedJobInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "job_parameters" in value:
         import capo_cleanrooms.types.protected_job_parameters
 
         out["job_parameters"] = (
-            capo_cleanrooms.types.protected_job_parameters.redact_sensitive(
+            capo_cleanrooms.types.protected_job_parameters._redact_sensitive(
                 value["job_parameters"]
             )
         )

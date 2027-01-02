@@ -19,9 +19,9 @@ ExtendedKeyUsageName: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExtendedKeyUsageName) -> str:
+def _serialize_aws_json_1_1(value: ExtendedKeyUsageName) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ExtendedKeyUsageName:
+def _deserialize_aws_json_1_1(data: str) -> ExtendedKeyUsageName:
     return cast(ExtendedKeyUsageName, data)

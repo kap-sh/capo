@@ -19,7 +19,7 @@ class Tag(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Tag) -> dict:
+def _serialize_aws_json_1_0(value: Tag) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_0(value: Tag) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Tag:
+def _deserialize_aws_json_1_0(data: dict) -> Tag:
     out: Tag = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_0(data: dict) -> Tag:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Tag, pairs: list[tuple[str, str]], prefix: str) -> None:
+def _serialize_query(value: Tag, pairs: list[tuple[str, str]], prefix: str) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "key" in value:
         pairs.append((f"{key_prefix}Key", str(value["key"])))
@@ -46,7 +46,7 @@ def serialize_query(value: Tag, pairs: list[tuple[str, str]], prefix: str) -> No
         pairs.append((f"{key_prefix}Value", str(value["value"])))
 
 
-def deserialize_query(el: Element) -> Tag:
+def _deserialize_query(el: Element) -> Tag:
     out: Tag = {}  # type: ignore[typeddict-item]
     child_key = el.find("Key")
     if child_key is not None:
@@ -58,7 +58,7 @@ def deserialize_query(el: Element) -> Tag:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Tag) -> dict:
+def _serialize_cbor(value: Tag) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
@@ -67,7 +67,7 @@ def serialize_cbor(value: Tag) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> Tag:
+def _deserialize_cbor(data: dict) -> Tag:
     out: Tag = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]

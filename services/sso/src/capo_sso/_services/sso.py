@@ -130,7 +130,7 @@ class SSOClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[SSOClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -209,16 +209,18 @@ class SSOClient:
         ) -> dict[str, Any]:
             import capo_sso.types.get_role_credentials_request
 
-            return capo_sso.types.get_role_credentials_request.redact_sensitive(input_)
+            return capo_sso.types.get_role_credentials_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_sso.types.get_role_credentials_response.GetRoleCredentialsResponse",
         ) -> dict[str, Any]:
             import capo_sso.types.get_role_credentials_response
 
-            return capo_sso.types.get_role_credentials_response.redact_sensitive(output)
+            return capo_sso.types.get_role_credentials_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetRoleCredentials",
@@ -284,9 +286,9 @@ class SSOClient:
         ) -> dict[str, Any]:
             import capo_sso.types.list_account_roles_request
 
-            return capo_sso.types.list_account_roles_request.redact_sensitive(input_)
+            return capo_sso.types.list_account_roles_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAccountRoles", redact_input=_redact_input),
         )
@@ -375,9 +377,9 @@ class SSOClient:
         ) -> dict[str, Any]:
             import capo_sso.types.list_accounts_request
 
-            return capo_sso.types.list_accounts_request.redact_sensitive(input_)
+            return capo_sso.types.list_accounts_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAccounts", redact_input=_redact_input),
         )
@@ -456,9 +458,9 @@ class SSOClient:
         ) -> dict[str, Any]:
             import capo_sso.types.logout_request
 
-            return capo_sso.types.logout_request.redact_sensitive(input_)
+            return capo_sso.types.logout_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("Logout", redact_input=_redact_input)
         )
         input_: capo_sso.types.logout_request.LogoutRequest = {

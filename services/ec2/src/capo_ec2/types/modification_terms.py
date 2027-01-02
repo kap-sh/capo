@@ -18,14 +18,14 @@ class ModificationTerms(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModificationTerms:
+def _deserialize_ec2_query(el: Element) -> ModificationTerms:
     out: ModificationTerms = {}  # type: ignore[typeddict-item]
     child_reservation_update = el.find("reservationUpdate")
     if child_reservation_update is not None:
         import capo_ec2.types.modification_reservation_update
 
         out["reservation_update"] = (
-            capo_ec2.types.modification_reservation_update.deserialize_ec2_query(
+            capo_ec2.types.modification_reservation_update._deserialize_ec2_query(
                 child_reservation_update
             )
         )

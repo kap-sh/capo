@@ -23,7 +23,7 @@ class DomainInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DomainInfo:
+def _deserialize_aws_json_1_0(data: dict) -> DomainInfo:
     out: DomainInfo = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: dict) -> DomainInfo:
     if data.get("status") is not None:
         import capo_swf.types.registration_status
 
-        out["status"] = capo_swf.types.registration_status.deserialize_aws_json_1_0(
+        out["status"] = capo_swf.types.registration_status._deserialize_aws_json_1_0(
             data["status"]
         )
     else:

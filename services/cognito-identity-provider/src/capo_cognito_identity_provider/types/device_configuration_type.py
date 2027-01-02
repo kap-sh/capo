@@ -20,7 +20,7 @@ class DeviceConfigurationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeviceConfigurationType) -> dict:
+def _serialize_aws_json_1_1(value: DeviceConfigurationType) -> dict:
     out: dict = {}
     out["ChallengeRequiredOnNewDevice"] = value.get(
         "challenge_required_on_new_device", False
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: DeviceConfigurationType) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeviceConfigurationType:
+def _deserialize_aws_json_1_1(data: dict) -> DeviceConfigurationType:
     out: DeviceConfigurationType = {}  # type: ignore[typeddict-item]
     if data.get("ChallengeRequiredOnNewDevice") is not None:
         out["challenge_required_on_new_device"] = data["ChallengeRequiredOnNewDevice"]

@@ -16,6 +16,6 @@ class ListAppliancesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAppliancesInput) -> dict:
+def _serialize_json(value: ListAppliancesInput) -> dict:
     out: dict = {}
     return out

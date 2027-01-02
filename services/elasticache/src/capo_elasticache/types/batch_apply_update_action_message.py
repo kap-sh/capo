@@ -24,20 +24,20 @@ class BatchApplyUpdateActionMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: BatchApplyUpdateActionMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "replication_group_ids" in value:
         import capo_elasticache.types.replication_group_id_list
 
-        capo_elasticache.types.replication_group_id_list.serialize_query(
+        capo_elasticache.types.replication_group_id_list._serialize_query(
             value["replication_group_ids"], pairs, f"{key_prefix}ReplicationGroupIds"
         )
     if "cache_cluster_ids" in value:
         import capo_elasticache.types.cache_cluster_id_list
 
-        capo_elasticache.types.cache_cluster_id_list.serialize_query(
+        capo_elasticache.types.cache_cluster_id_list._serialize_query(
             value["cache_cluster_ids"], pairs, f"{key_prefix}CacheClusterIds"
         )
     if "service_update_name" in value:

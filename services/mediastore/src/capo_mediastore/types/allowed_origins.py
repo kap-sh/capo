@@ -9,9 +9,9 @@ AllowedOrigins: TypeAlias = list["capo_mediastore.types.origin.Origin"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AllowedOrigins) -> list:
+def _serialize_aws_json_1_1(value: AllowedOrigins) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> AllowedOrigins:
+def _deserialize_aws_json_1_1(data: list) -> AllowedOrigins:
     return [item for item in data if item is not None]

@@ -11,7 +11,7 @@ AutomatedReasoningPolicyIterativeRefinementDocumentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AutomatedReasoningPolicyIterativeRefinementDocumentList,
 ) -> list:
     import capo_bedrock.types.automated_reasoning_policy_build_workflow_document
@@ -19,20 +19,20 @@ def serialize_json(
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock.types.automated_reasoning_policy_build_workflow_document.serialize_json(
+            capo_bedrock.types.automated_reasoning_policy_build_workflow_document._serialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AutomatedReasoningPolicyIterativeRefinementDocumentList,
 ) -> list[Any]:
     import capo_bedrock.types.automated_reasoning_policy_build_workflow_document
 
     return [
-        capo_bedrock.types.automated_reasoning_policy_build_workflow_document.redact_sensitive(
+        capo_bedrock.types.automated_reasoning_policy_build_workflow_document._redact_sensitive(
             item
         )
         for item in value

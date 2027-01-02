@@ -17,7 +17,7 @@ class FirewallPolicyStatelessRuleGroupReferencesDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FirewallPolicyStatelessRuleGroupReferencesDetails) -> dict:
+def _serialize_json(value: FirewallPolicyStatelessRuleGroupReferencesDetails) -> dict:
     out: dict = {}
     if "priority" in value:
         out["Priority"] = value["priority"]
@@ -26,7 +26,7 @@ def serialize_json(value: FirewallPolicyStatelessRuleGroupReferencesDetails) -> 
     return out
 
 
-def deserialize_json(data: dict) -> FirewallPolicyStatelessRuleGroupReferencesDetails:
+def _deserialize_json(data: dict) -> FirewallPolicyStatelessRuleGroupReferencesDetails:
     out: FirewallPolicyStatelessRuleGroupReferencesDetails = {}  # type: ignore[typeddict-item]
     if data.get("Priority") is not None:
         out["priority"] = data["Priority"]

@@ -11,7 +11,7 @@ TrainingSessionSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TrainingSessionSummaries:
+def _deserialize_aws_json_1_1(data: list) -> TrainingSessionSummaries:
     import capo_sagemaker.types.training_session_summary
 
     out: TrainingSessionSummaries = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> TrainingSessionSummaries:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.training_session_summary.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.training_session_summary._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

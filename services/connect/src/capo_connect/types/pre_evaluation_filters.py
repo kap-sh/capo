@@ -16,26 +16,26 @@ class PreEvaluationFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PreEvaluationFilters) -> dict:
+def _serialize_json(value: PreEvaluationFilters) -> dict:
     out: dict = {}
     if "and_conditions" in value:
         import capo_connect.types.pre_evaluation_filter_list
 
         out["AndConditions"] = (
-            capo_connect.types.pre_evaluation_filter_list.serialize_json(
+            capo_connect.types.pre_evaluation_filter_list._serialize_json(
                 value["and_conditions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PreEvaluationFilters:
+def _deserialize_json(data: dict) -> PreEvaluationFilters:
     out: PreEvaluationFilters = {}  # type: ignore[typeddict-item]
     if data.get("AndConditions") is not None:
         import capo_connect.types.pre_evaluation_filter_list
 
         out["and_conditions"] = (
-            capo_connect.types.pre_evaluation_filter_list.deserialize_json(
+            capo_connect.types.pre_evaluation_filter_list._deserialize_json(
                 data["AndConditions"]
             )
         )

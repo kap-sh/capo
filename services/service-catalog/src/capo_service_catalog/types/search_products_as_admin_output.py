@@ -19,13 +19,13 @@ class SearchProductsAsAdminOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SearchProductsAsAdminOutput:
+def _deserialize_aws_json_1_1(data: dict) -> SearchProductsAsAdminOutput:
     out: SearchProductsAsAdminOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProductViewDetails") is not None:
         import capo_service_catalog.types.product_view_details
 
         out["product_view_details"] = (
-            capo_service_catalog.types.product_view_details.deserialize_aws_json_1_1(
+            capo_service_catalog.types.product_view_details._deserialize_aws_json_1_1(
                 data["ProductViewDetails"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> SearchProductsAsAdminOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SearchProductsAsAdminOutput:
+def _deserialize_cbor(data: dict) -> SearchProductsAsAdminOutput:
     out: SearchProductsAsAdminOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProductViewDetails") is not None:
         import capo_service_catalog.types.product_view_details
 
         out["product_view_details"] = (
-            capo_service_catalog.types.product_view_details.deserialize_cbor(
+            capo_service_catalog.types.product_view_details._deserialize_cbor(
                 data["ProductViewDetails"]
             )
         )

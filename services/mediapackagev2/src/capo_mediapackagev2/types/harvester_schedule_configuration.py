@@ -16,28 +16,28 @@ class HarvesterScheduleConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarvesterScheduleConfiguration) -> dict:
+def _serialize_json(value: HarvesterScheduleConfiguration) -> dict:
     out: dict = {}
     import capo_mediapackagev2.types._prelude.timestamp
 
-    out["StartTime"] = capo_mediapackagev2.types._prelude.timestamp.serialize_json(
+    out["StartTime"] = capo_mediapackagev2.types._prelude.timestamp._serialize_json(
         value["start_time"]
     )
     import capo_mediapackagev2.types._prelude.timestamp
 
-    out["EndTime"] = capo_mediapackagev2.types._prelude.timestamp.serialize_json(
+    out["EndTime"] = capo_mediapackagev2.types._prelude.timestamp._serialize_json(
         value["end_time"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> HarvesterScheduleConfiguration:
+def _deserialize_json(data: dict) -> HarvesterScheduleConfiguration:
     out: HarvesterScheduleConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:
         import capo_mediapackagev2.types._prelude.timestamp
 
         out["start_time"] = (
-            capo_mediapackagev2.types._prelude.timestamp.deserialize_json(
+            capo_mediapackagev2.types._prelude.timestamp._deserialize_json(
                 data["StartTime"]
             )
         )
@@ -48,8 +48,10 @@ def deserialize_json(data: dict) -> HarvesterScheduleConfiguration:
     if data.get("EndTime") is not None:
         import capo_mediapackagev2.types._prelude.timestamp
 
-        out["end_time"] = capo_mediapackagev2.types._prelude.timestamp.deserialize_json(
-            data["EndTime"]
+        out["end_time"] = (
+            capo_mediapackagev2.types._prelude.timestamp._deserialize_json(
+                data["EndTime"]
+            )
         )
     else:
         import datetime

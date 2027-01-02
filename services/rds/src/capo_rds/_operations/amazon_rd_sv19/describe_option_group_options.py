@@ -42,7 +42,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("DescribeOptionGroupOptionsResult")
     out: capo_rds.types.option_group_options_message.OptionGroupOptionsMessage = (
-        capo_rds.types.option_group_options_message.deserialize_query(
+        capo_rds.types.option_group_options_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -55,7 +55,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("DescribeOptionGroupOptionsResult")
     out: capo_rds.types.option_group_options_message.OptionGroupOptionsMessage = (
-        capo_rds.types.option_group_options_message.deserialize_query(
+        capo_rds.types.option_group_options_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -108,7 +108,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeOptionGroupOptions"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.describe_option_group_options_message.serialize_query(
+    capo_rds.types.describe_option_group_options_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

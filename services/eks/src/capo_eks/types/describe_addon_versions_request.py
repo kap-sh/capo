@@ -30,6 +30,6 @@ class DescribeAddonVersionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAddonVersionsRequest) -> dict:
+def _serialize_json(value: DescribeAddonVersionsRequest) -> dict:
     out: dict = {}
     return out

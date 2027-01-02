@@ -16,26 +16,26 @@ class PivotTableConditionalFormattingScope(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PivotTableConditionalFormattingScope) -> dict:
+def _serialize_json(value: PivotTableConditionalFormattingScope) -> dict:
     out: dict = {}
     if "role" in value:
         import capo_quicksight.types.pivot_table_conditional_formatting_scope_role
 
         out["Role"] = (
-            capo_quicksight.types.pivot_table_conditional_formatting_scope_role.serialize_json(
+            capo_quicksight.types.pivot_table_conditional_formatting_scope_role._serialize_json(
                 value["role"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PivotTableConditionalFormattingScope:
+def _deserialize_json(data: dict) -> PivotTableConditionalFormattingScope:
     out: PivotTableConditionalFormattingScope = {}  # type: ignore[typeddict-item]
     if data.get("Role") is not None:
         import capo_quicksight.types.pivot_table_conditional_formatting_scope_role
 
         out["role"] = (
-            capo_quicksight.types.pivot_table_conditional_formatting_scope_role.deserialize_json(
+            capo_quicksight.types.pivot_table_conditional_formatting_scope_role._deserialize_json(
                 data["Role"]
             )
         )

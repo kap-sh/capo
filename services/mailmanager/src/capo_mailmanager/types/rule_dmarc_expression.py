@@ -17,28 +17,32 @@ class RuleDmarcExpression(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RuleDmarcExpression) -> dict:
+def _serialize_aws_json_1_0(value: RuleDmarcExpression) -> dict:
     out: dict = {}
     import capo_mailmanager.types.rule_dmarc_operator
 
-    out["Operator"] = capo_mailmanager.types.rule_dmarc_operator.serialize_aws_json_1_0(
-        value["operator"]
+    out["Operator"] = (
+        capo_mailmanager.types.rule_dmarc_operator._serialize_aws_json_1_0(
+            value["operator"]
+        )
     )
     import capo_mailmanager.types.rule_dmarc_value_list
 
-    out["Values"] = capo_mailmanager.types.rule_dmarc_value_list.serialize_aws_json_1_0(
-        value["values"]
+    out["Values"] = (
+        capo_mailmanager.types.rule_dmarc_value_list._serialize_aws_json_1_0(
+            value["values"]
+        )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> RuleDmarcExpression:
+def _deserialize_aws_json_1_0(data: dict) -> RuleDmarcExpression:
     out: RuleDmarcExpression = {}  # type: ignore[typeddict-item]
     if data.get("Operator") is not None:
         import capo_mailmanager.types.rule_dmarc_operator
 
         out["operator"] = (
-            capo_mailmanager.types.rule_dmarc_operator.deserialize_aws_json_1_0(
+            capo_mailmanager.types.rule_dmarc_operator._deserialize_aws_json_1_0(
                 data["Operator"]
             )
         )
@@ -52,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleDmarcExpression:
         import capo_mailmanager.types.rule_dmarc_value_list
 
         out["values"] = (
-            capo_mailmanager.types.rule_dmarc_value_list.deserialize_aws_json_1_0(
+            capo_mailmanager.types.rule_dmarc_value_list._deserialize_aws_json_1_0(
                 data["Values"]
             )
         )
@@ -62,27 +66,27 @@ def deserialize_aws_json_1_0(data: dict) -> RuleDmarcExpression:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleDmarcExpression) -> dict:
+def _serialize_cbor(value: RuleDmarcExpression) -> dict:
     out: dict = {}
     import capo_mailmanager.types.rule_dmarc_operator
 
-    out["Operator"] = capo_mailmanager.types.rule_dmarc_operator.serialize_cbor(
+    out["Operator"] = capo_mailmanager.types.rule_dmarc_operator._serialize_cbor(
         value["operator"]
     )
     import capo_mailmanager.types.rule_dmarc_value_list
 
-    out["Values"] = capo_mailmanager.types.rule_dmarc_value_list.serialize_cbor(
+    out["Values"] = capo_mailmanager.types.rule_dmarc_value_list._serialize_cbor(
         value["values"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> RuleDmarcExpression:
+def _deserialize_cbor(data: dict) -> RuleDmarcExpression:
     out: RuleDmarcExpression = {}  # type: ignore[typeddict-item]
     if data.get("Operator") is not None:
         import capo_mailmanager.types.rule_dmarc_operator
 
-        out["operator"] = capo_mailmanager.types.rule_dmarc_operator.deserialize_cbor(
+        out["operator"] = capo_mailmanager.types.rule_dmarc_operator._deserialize_cbor(
             data["Operator"]
         )
     else:
@@ -94,7 +98,7 @@ def deserialize_cbor(data: dict) -> RuleDmarcExpression:
     if data.get("Values") is not None:
         import capo_mailmanager.types.rule_dmarc_value_list
 
-        out["values"] = capo_mailmanager.types.rule_dmarc_value_list.deserialize_cbor(
+        out["values"] = capo_mailmanager.types.rule_dmarc_value_list._deserialize_cbor(
             data["Values"]
         )
     else:

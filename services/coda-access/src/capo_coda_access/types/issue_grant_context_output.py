@@ -16,13 +16,13 @@ class IssueGrantContextOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> IssueGrantContextOutput:
+def _deserialize_aws_json_1_0(data: dict) -> IssueGrantContextOutput:
     out: IssueGrantContextOutput = {}  # type: ignore[typeddict-item]
     if data.get("GrantContext") is not None:
         import capo_coda_access.types.grant_context
 
         out["grant_context"] = (
-            capo_coda_access.types.grant_context.deserialize_aws_json_1_0(
+            capo_coda_access.types.grant_context._deserialize_aws_json_1_0(
                 data["GrantContext"]
             )
         )
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_0(data: dict) -> IssueGrantContextOutput:
     return out
 
 
-def redact_sensitive(value: IssueGrantContextOutput) -> dict[str, Any]:
+def _redact_sensitive(value: IssueGrantContextOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "grant_context" in value:
         import capo_coda_access.types.grant_context
 
-        out["grant_context"] = capo_coda_access.types.grant_context.redact_sensitive(
+        out["grant_context"] = capo_coda_access.types.grant_context._redact_sensitive(
             value["grant_context"]
         )
     return out

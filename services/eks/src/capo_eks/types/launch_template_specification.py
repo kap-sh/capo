@@ -18,7 +18,7 @@ class LaunchTemplateSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LaunchTemplateSpecification) -> dict:
+def _serialize_json(value: LaunchTemplateSpecification) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -29,7 +29,7 @@ def serialize_json(value: LaunchTemplateSpecification) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LaunchTemplateSpecification:
+def _deserialize_json(data: dict) -> LaunchTemplateSpecification:
     out: LaunchTemplateSpecification = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

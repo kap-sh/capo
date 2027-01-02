@@ -13,12 +13,12 @@ class DescribeCampaignResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeCampaignResponse:
+def _deserialize_json(data: dict) -> DescribeCampaignResponse:
     out: DescribeCampaignResponse = {}  # type: ignore[typeddict-item]
     if data.get("campaign") is not None:
         import capo_connectcampaigns.types.campaign
 
-        out["campaign"] = capo_connectcampaigns.types.campaign.deserialize_json(
+        out["campaign"] = capo_connectcampaigns.types.campaign._deserialize_json(
             data["campaign"]
         )
     return out

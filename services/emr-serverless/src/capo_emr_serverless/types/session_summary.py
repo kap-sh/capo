@@ -45,7 +45,7 @@ class SessionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SessionSummary:
+def _deserialize_json(data: dict) -> SessionSummary:
     out: SessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:
         out["application_id"] = data["applicationId"]
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> SessionSummary:
     if data.get("createdAt") is not None:
         import capo_emr_serverless.types.date
 
-        out["created_at"] = capo_emr_serverless.types.date.deserialize_json(
+        out["created_at"] = capo_emr_serverless.types.date._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> SessionSummary:
     if data.get("updatedAt") is not None:
         import capo_emr_serverless.types.date
 
-        out["updated_at"] = capo_emr_serverless.types.date.deserialize_json(
+        out["updated_at"] = capo_emr_serverless.types.date._deserialize_json(
             data["updatedAt"]
         )
     else:

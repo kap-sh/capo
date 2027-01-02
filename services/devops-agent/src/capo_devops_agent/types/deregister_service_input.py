@@ -14,6 +14,6 @@ class DeregisterServiceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeregisterServiceInput) -> dict:
+def _serialize_json(value: DeregisterServiceInput) -> dict:
     out: dict = {}
     return out

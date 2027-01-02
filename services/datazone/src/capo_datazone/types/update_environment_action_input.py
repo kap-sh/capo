@@ -26,12 +26,12 @@ class UpdateEnvironmentActionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEnvironmentActionInput) -> dict:
+def _serialize_json(value: UpdateEnvironmentActionInput) -> dict:
     out: dict = {}
     if "parameters" in value:
         import capo_datazone.types.action_parameters
 
-        out["parameters"] = capo_datazone.types.action_parameters.serialize_json(
+        out["parameters"] = capo_datazone.types.action_parameters._serialize_json(
             value["parameters"]
         )
     if "name" in value:

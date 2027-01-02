@@ -29,14 +29,14 @@ class RelatedEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RelatedEvent:
+def _deserialize_aws_json_1_1(data: dict) -> RelatedEvent:
     out: RelatedEvent = {}  # type: ignore[typeddict-item]
     if data.get("EventId") is not None:
         out["event_id"] = data["EventId"]
     if data.get("StartTime") is not None:
         import capo_wafv2.types.timestamp
 
-        out["start_time"] = capo_wafv2.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_wafv2.types.timestamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("Label") is not None:
@@ -46,14 +46,14 @@ def deserialize_aws_json_1_1(data: dict) -> RelatedEvent:
     if data.get("Confidence") is not None:
         import capo_wafv2.types.confidence
 
-        out["confidence"] = capo_wafv2.types.confidence.deserialize_aws_json_1_1(
+        out["confidence"] = capo_wafv2.types.confidence._deserialize_aws_json_1_1(
             data["Confidence"]
         )
     if data.get("ApiPatterns") is not None:
         import capo_wafv2.types.api_pattern_list
 
         out["api_patterns"] = (
-            capo_wafv2.types.api_pattern_list.deserialize_aws_json_1_1(
+            capo_wafv2.types.api_pattern_list._deserialize_aws_json_1_1(
                 data["ApiPatterns"]
             )
         )

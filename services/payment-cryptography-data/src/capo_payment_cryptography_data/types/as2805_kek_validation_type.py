@@ -30,7 +30,7 @@ As2805KekValidationType: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: As2805KekValidationType) -> dict:
+def _serialize_json(value: As2805KekValidationType) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"As2805KekValidationType: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: As2805KekValidationType) -> dict:
         import capo_payment_cryptography_data.types.kek_validation_request
 
         return {
-            "KekValidationRequest": capo_payment_cryptography_data.types.kek_validation_request.serialize_json(
+            "KekValidationRequest": capo_payment_cryptography_data.types.kek_validation_request._serialize_json(
                 value["KekValidationRequest"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_json(value: As2805KekValidationType) -> dict:
         import capo_payment_cryptography_data.types.kek_validation_response
 
         return {
-            "KekValidationResponse": capo_payment_cryptography_data.types.kek_validation_response.serialize_json(
+            "KekValidationResponse": capo_payment_cryptography_data.types.kek_validation_response._serialize_json(
                 value["KekValidationResponse"]
             )
         }
@@ -55,13 +55,13 @@ def serialize_json(value: As2805KekValidationType) -> dict:
         raise SerializationError("As2805KekValidationType: no variant present")
 
 
-def redact_sensitive(value: As2805KekValidationType) -> dict[str, Any]:
+def _redact_sensitive(value: As2805KekValidationType) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "KekValidationResponse" in value:
         import capo_payment_cryptography_data.types.kek_validation_response
 
         out["KekValidationResponse"] = (
-            capo_payment_cryptography_data.types.kek_validation_response.redact_sensitive(
+            capo_payment_cryptography_data.types.kek_validation_response._redact_sensitive(
                 value["KekValidationResponse"]
             )
         )

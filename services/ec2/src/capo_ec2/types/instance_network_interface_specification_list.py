@@ -13,7 +13,7 @@ InstanceNetworkInterfaceSpecificationList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: InstanceNetworkInterfaceSpecificationList,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -23,25 +23,25 @@ def serialize_ec2_query(
     for n, item in enumerate(value, 1):
         import capo_ec2.types.instance_network_interface_specification
 
-        capo_ec2.types.instance_network_interface_specification.serialize_ec2_query(
+        capo_ec2.types.instance_network_interface_specification._serialize_ec2_query(
             item, pairs, f"{prefix}.{n}"
         )
 
 
-def deserialize_ec2_query(el: Element) -> InstanceNetworkInterfaceSpecificationList:
+def _deserialize_ec2_query(el: Element) -> InstanceNetworkInterfaceSpecificationList:
     import capo_ec2.types.instance_network_interface_specification
 
     out: InstanceNetworkInterfaceSpecificationList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.instance_network_interface_specification.deserialize_ec2_query(
+            capo_ec2.types.instance_network_interface_specification._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> InstanceNetworkInterfaceSpecificationList:
     import capo_ec2.types.instance_network_interface_specification
@@ -49,7 +49,7 @@ def deserialize_ec2_query_flat(
     out: InstanceNetworkInterfaceSpecificationList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.instance_network_interface_specification.deserialize_ec2_query(
+            capo_ec2.types.instance_network_interface_specification._deserialize_ec2_query(
                 child
             )
         )

@@ -21,7 +21,7 @@ AreaOfInterest: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AreaOfInterest) -> dict:
+def _serialize_json(value: AreaOfInterest) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AreaOfInterest: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: AreaOfInterest) -> dict:
         import capo_sagemaker_geospatial.types.area_of_interest_geometry
 
         return {
-            "AreaOfInterestGeometry": capo_sagemaker_geospatial.types.area_of_interest_geometry.serialize_json(
+            "AreaOfInterestGeometry": capo_sagemaker_geospatial.types.area_of_interest_geometry._serialize_json(
                 value["AreaOfInterestGeometry"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: AreaOfInterest) -> dict:
         raise SerializationError("AreaOfInterest: no variant present")
 
 
-def deserialize_json(data: dict) -> AreaOfInterest:
+def _deserialize_json(data: dict) -> AreaOfInterest:
     if data.get("AreaOfInterestGeometry") is not None:
         import capo_sagemaker_geospatial.types.area_of_interest_geometry
 
         return {
-            "AreaOfInterestGeometry": capo_sagemaker_geospatial.types.area_of_interest_geometry.deserialize_json(
+            "AreaOfInterestGeometry": capo_sagemaker_geospatial.types.area_of_interest_geometry._deserialize_json(
                 data["AreaOfInterestGeometry"]
             )
         }
@@ -56,13 +56,13 @@ def deserialize_json(data: dict) -> AreaOfInterest:
         raise DeserializationError("AreaOfInterest: no recognized variant key")
 
 
-def redact_sensitive(value: AreaOfInterest) -> dict[str, Any]:
+def _redact_sensitive(value: AreaOfInterest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "AreaOfInterestGeometry" in value:
         import capo_sagemaker_geospatial.types.area_of_interest_geometry
 
         out["AreaOfInterestGeometry"] = (
-            capo_sagemaker_geospatial.types.area_of_interest_geometry.redact_sensitive(
+            capo_sagemaker_geospatial.types.area_of_interest_geometry._redact_sensitive(
                 value["AreaOfInterestGeometry"]
             )
         )

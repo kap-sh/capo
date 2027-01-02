@@ -13,19 +13,19 @@ InferenceDeviceInfoList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InferenceDeviceInfoList:
+def _deserialize_ec2_query(el: Element) -> InferenceDeviceInfoList:
     import capo_ec2.types.inference_device_info
 
     out: InferenceDeviceInfoList = []
     for child in el.findall("member"):
-        out.append(capo_ec2.types.inference_device_info.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.inference_device_info._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> InferenceDeviceInfoList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> InferenceDeviceInfoList:
     import capo_ec2.types.inference_device_info
 
     out: InferenceDeviceInfoList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.inference_device_info.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.inference_device_info._deserialize_ec2_query(child))
     return out

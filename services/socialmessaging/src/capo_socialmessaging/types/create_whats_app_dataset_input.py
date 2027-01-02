@@ -14,7 +14,7 @@ class CreateWhatsAppDatasetInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWhatsAppDatasetInput) -> dict:
+def _serialize_json(value: CreateWhatsAppDatasetInput) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     return out

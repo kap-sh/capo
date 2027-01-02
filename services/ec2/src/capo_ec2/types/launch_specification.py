@@ -62,7 +62,7 @@ class LaunchSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LaunchSpecification:
+def _deserialize_ec2_query(el: Element) -> LaunchSpecification:
     out: LaunchSpecification = {}  # type: ignore[typeddict-item]
     child_user_data = el.find("userData")
     if child_user_data is not None:
@@ -75,7 +75,7 @@ def deserialize_ec2_query(el: Element) -> LaunchSpecification:
         import capo_ec2.types.block_device_mapping_list
 
         out["block_device_mappings"] = (
-            capo_ec2.types.block_device_mapping_list.deserialize_ec2_query(
+            capo_ec2.types.block_device_mapping_list._deserialize_ec2_query(
                 child_block_device_mappings
             )
         )
@@ -87,7 +87,7 @@ def deserialize_ec2_query(el: Element) -> LaunchSpecification:
         import capo_ec2.types.iam_instance_profile_specification
 
         out["iam_instance_profile"] = (
-            capo_ec2.types.iam_instance_profile_specification.deserialize_ec2_query(
+            capo_ec2.types.iam_instance_profile_specification._deserialize_ec2_query(
                 child_iam_instance_profile
             )
         )
@@ -98,7 +98,7 @@ def deserialize_ec2_query(el: Element) -> LaunchSpecification:
     if child_instance_type is not None:
         import capo_ec2.types.instance_type
 
-        out["instance_type"] = capo_ec2.types.instance_type.deserialize_ec2_query(
+        out["instance_type"] = capo_ec2.types.instance_type._deserialize_ec2_query(
             child_instance_type
         )
     child_kernel_id = el.find("kernelId")
@@ -112,7 +112,7 @@ def deserialize_ec2_query(el: Element) -> LaunchSpecification:
         import capo_ec2.types.instance_network_interface_specification_list
 
         out["network_interfaces"] = (
-            capo_ec2.types.instance_network_interface_specification_list.deserialize_ec2_query(
+            capo_ec2.types.instance_network_interface_specification_list._deserialize_ec2_query(
                 child_network_interfaces
             )
         )
@@ -120,7 +120,7 @@ def deserialize_ec2_query(el: Element) -> LaunchSpecification:
     if child_placement is not None:
         import capo_ec2.types.spot_placement
 
-        out["placement"] = capo_ec2.types.spot_placement.deserialize_ec2_query(
+        out["placement"] = capo_ec2.types.spot_placement._deserialize_ec2_query(
             child_placement
         )
     child_ramdisk_id = el.find("ramdiskId")
@@ -134,7 +134,7 @@ def deserialize_ec2_query(el: Element) -> LaunchSpecification:
         import capo_ec2.types.group_identifier_list
 
         out["security_groups"] = (
-            capo_ec2.types.group_identifier_list.deserialize_ec2_query(
+            capo_ec2.types.group_identifier_list._deserialize_ec2_query(
                 child_security_groups
             )
         )
@@ -143,14 +143,14 @@ def deserialize_ec2_query(el: Element) -> LaunchSpecification:
         import capo_ec2.types.run_instances_monitoring_enabled
 
         out["monitoring"] = (
-            capo_ec2.types.run_instances_monitoring_enabled.deserialize_ec2_query(
+            capo_ec2.types.run_instances_monitoring_enabled._deserialize_ec2_query(
                 child_monitoring
             )
         )
     return out
 
 
-def redact_sensitive(value: LaunchSpecification) -> dict[str, Any]:
+def _redact_sensitive(value: LaunchSpecification) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_data" in value:
         out["user_data"] = "*** Sensitive Data Redacted ***"

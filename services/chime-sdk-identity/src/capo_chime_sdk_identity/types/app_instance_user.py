@@ -34,7 +34,7 @@ class AppInstanceUser(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AppInstanceUser:
+def _deserialize_json(data: dict) -> AppInstanceUser:
     out: AppInstanceUser = {}  # type: ignore[typeddict-item]
     if data.get("AppInstanceUserArn") is not None:
         out["app_instance_user_arn"] = data["AppInstanceUserArn"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> AppInstanceUser:
         import capo_chime_sdk_identity.types.timestamp
 
         out["created_timestamp"] = (
-            capo_chime_sdk_identity.types.timestamp.deserialize_json(
+            capo_chime_sdk_identity.types.timestamp._deserialize_json(
                 data["CreatedTimestamp"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> AppInstanceUser:
         import capo_chime_sdk_identity.types.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_chime_sdk_identity.types.timestamp.deserialize_json(
+            capo_chime_sdk_identity.types.timestamp._deserialize_json(
                 data["LastUpdatedTimestamp"]
             )
         )
@@ -62,14 +62,14 @@ def deserialize_json(data: dict) -> AppInstanceUser:
         import capo_chime_sdk_identity.types.expiration_settings
 
         out["expiration_settings"] = (
-            capo_chime_sdk_identity.types.expiration_settings.deserialize_json(
+            capo_chime_sdk_identity.types.expiration_settings._deserialize_json(
                 data["ExpirationSettings"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AppInstanceUser) -> dict[str, Any]:
+def _redact_sensitive(value: AppInstanceUser) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

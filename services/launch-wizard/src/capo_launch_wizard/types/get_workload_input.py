@@ -14,7 +14,7 @@ class GetWorkloadInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWorkloadInput) -> dict:
+def _serialize_json(value: GetWorkloadInput) -> dict:
     out: dict = {}
     out["workloadName"] = value["workload_name"]
     return out

@@ -11,21 +11,21 @@ TaskContainerDependencyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskContainerDependencyList) -> list:
+def _serialize_json(value: TaskContainerDependencyList) -> list:
     import capo_batch.types.task_container_dependency
 
     out: list = []
     for item in value:
-        out.append(capo_batch.types.task_container_dependency.serialize_json(item))
+        out.append(capo_batch.types.task_container_dependency._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> TaskContainerDependencyList:
+def _deserialize_json(data: list) -> TaskContainerDependencyList:
     import capo_batch.types.task_container_dependency
 
     out: TaskContainerDependencyList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_batch.types.task_container_dependency.deserialize_json(item))
+        out.append(capo_batch.types.task_container_dependency._deserialize_json(item))
     return out

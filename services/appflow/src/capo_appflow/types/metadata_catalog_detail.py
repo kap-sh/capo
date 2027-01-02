@@ -26,12 +26,12 @@ class MetadataCatalogDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MetadataCatalogDetail:
+def _deserialize_json(data: dict) -> MetadataCatalogDetail:
     out: MetadataCatalogDetail = {}  # type: ignore[typeddict-item]
     if data.get("catalogType") is not None:
         import capo_appflow.types.catalog_type
 
-        out["catalog_type"] = capo_appflow.types.catalog_type.deserialize_json(
+        out["catalog_type"] = capo_appflow.types.catalog_type._deserialize_json(
             data["catalogType"]
         )
     if data.get("tableName") is not None:
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> MetadataCatalogDetail:
         import capo_appflow.types.registration_output
 
         out["table_registration_output"] = (
-            capo_appflow.types.registration_output.deserialize_json(
+            capo_appflow.types.registration_output._deserialize_json(
                 data["tableRegistrationOutput"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> MetadataCatalogDetail:
         import capo_appflow.types.registration_output
 
         out["partition_registration_output"] = (
-            capo_appflow.types.registration_output.deserialize_json(
+            capo_appflow.types.registration_output._deserialize_json(
                 data["partitionRegistrationOutput"]
             )
         )

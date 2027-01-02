@@ -25,31 +25,31 @@ class TypedAttributeValueRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TypedAttributeValueRange) -> dict:
+def _serialize_json(value: TypedAttributeValueRange) -> dict:
     out: dict = {}
     import capo_clouddirectory.types.range_mode
 
-    out["StartMode"] = capo_clouddirectory.types.range_mode.serialize_json(
+    out["StartMode"] = capo_clouddirectory.types.range_mode._serialize_json(
         value["start_mode"]
     )
     if "start_value" in value:
         import capo_clouddirectory.types.typed_attribute_value
 
         out["StartValue"] = (
-            capo_clouddirectory.types.typed_attribute_value.serialize_json(
+            capo_clouddirectory.types.typed_attribute_value._serialize_json(
                 value["start_value"]
             )
         )
     import capo_clouddirectory.types.range_mode
 
-    out["EndMode"] = capo_clouddirectory.types.range_mode.serialize_json(
+    out["EndMode"] = capo_clouddirectory.types.range_mode._serialize_json(
         value["end_mode"]
     )
     if "end_value" in value:
         import capo_clouddirectory.types.typed_attribute_value
 
         out["EndValue"] = (
-            capo_clouddirectory.types.typed_attribute_value.serialize_json(
+            capo_clouddirectory.types.typed_attribute_value._serialize_json(
                 value["end_value"]
             )
         )

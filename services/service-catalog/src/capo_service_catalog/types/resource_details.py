@@ -11,7 +11,7 @@ ResourceDetails: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ResourceDetails:
+def _deserialize_aws_json_1_1(data: list) -> ResourceDetails:
     import capo_service_catalog.types.resource_detail
 
     out: ResourceDetails = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> ResourceDetails:
         if item is None:
             continue
         out.append(
-            capo_service_catalog.types.resource_detail.deserialize_aws_json_1_1(item)
+            capo_service_catalog.types.resource_detail._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ResourceDetails:
+def _deserialize_cbor(data: list) -> ResourceDetails:
     import capo_service_catalog.types.resource_detail
 
     out: ResourceDetails = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_service_catalog.types.resource_detail.deserialize_cbor(item))
+        out.append(capo_service_catalog.types.resource_detail._deserialize_cbor(item))
     return out

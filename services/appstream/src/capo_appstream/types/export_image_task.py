@@ -42,7 +42,7 @@ class ExportImageTask(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExportImageTask:
+def _deserialize_aws_json_1_1(data: dict) -> ExportImageTask:
     out: ExportImageTask = {}  # type: ignore[typeddict-item]
     if data.get("TaskId") is not None:
         out["task_id"] = data["TaskId"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExportImageTask:
     if data.get("CreatedDate") is not None:
         import capo_appstream.types.timestamp
 
-        out["created_date"] = capo_appstream.types.timestamp.deserialize_aws_json_1_1(
+        out["created_date"] = capo_appstream.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedDate"]
         )
     if data.get("AmiDescription") is not None:
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExportImageTask:
         import capo_appstream.types.export_image_task_state
 
         out["state"] = (
-            capo_appstream.types.export_image_task_state.deserialize_aws_json_1_1(
+            capo_appstream.types.export_image_task_state._deserialize_aws_json_1_1(
                 data["State"]
             )
         )
@@ -71,14 +71,14 @@ def deserialize_aws_json_1_1(data: dict) -> ExportImageTask:
     if data.get("TagSpecifications") is not None:
         import capo_appstream.types.tags
 
-        out["tag_specifications"] = capo_appstream.types.tags.deserialize_aws_json_1_1(
+        out["tag_specifications"] = capo_appstream.types.tags._deserialize_aws_json_1_1(
             data["TagSpecifications"]
         )
     if data.get("ErrorDetails") is not None:
         import capo_appstream.types.error_details_list
 
         out["error_details"] = (
-            capo_appstream.types.error_details_list.deserialize_aws_json_1_1(
+            capo_appstream.types.error_details_list._deserialize_aws_json_1_1(
                 data["ErrorDetails"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExportImageTask:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ExportImageTask:
+def _deserialize_cbor(data: dict) -> ExportImageTask:
     out: ExportImageTask = {}  # type: ignore[typeddict-item]
     if data.get("TaskId") is not None:
         out["task_id"] = data["TaskId"]
@@ -97,7 +97,7 @@ def deserialize_cbor(data: dict) -> ExportImageTask:
     if data.get("CreatedDate") is not None:
         import capo_appstream.types.timestamp
 
-        out["created_date"] = capo_appstream.types.timestamp.deserialize_cbor(
+        out["created_date"] = capo_appstream.types.timestamp._deserialize_cbor(
             data["CreatedDate"]
         )
     if data.get("AmiDescription") is not None:
@@ -105,7 +105,7 @@ def deserialize_cbor(data: dict) -> ExportImageTask:
     if data.get("State") is not None:
         import capo_appstream.types.export_image_task_state
 
-        out["state"] = capo_appstream.types.export_image_task_state.deserialize_cbor(
+        out["state"] = capo_appstream.types.export_image_task_state._deserialize_cbor(
             data["State"]
         )
     if data.get("AmiId") is not None:
@@ -113,13 +113,15 @@ def deserialize_cbor(data: dict) -> ExportImageTask:
     if data.get("TagSpecifications") is not None:
         import capo_appstream.types.tags
 
-        out["tag_specifications"] = capo_appstream.types.tags.deserialize_cbor(
+        out["tag_specifications"] = capo_appstream.types.tags._deserialize_cbor(
             data["TagSpecifications"]
         )
     if data.get("ErrorDetails") is not None:
         import capo_appstream.types.error_details_list
 
-        out["error_details"] = capo_appstream.types.error_details_list.deserialize_cbor(
-            data["ErrorDetails"]
+        out["error_details"] = (
+            capo_appstream.types.error_details_list._deserialize_cbor(
+                data["ErrorDetails"]
+            )
         )
     return out

@@ -22,7 +22,7 @@ class EdgeModel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EdgeModel:
+def _deserialize_aws_json_1_1(data: dict) -> EdgeModel:
     out: EdgeModel = {}  # type: ignore[typeddict-item]
     if data.get("ModelName") is not None:
         out["model_name"] = data["ModelName"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> EdgeModel:
         import capo_sagemaker.types.timestamp
 
         out["latest_sample_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LatestSampleTime"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> EdgeModel:
         import capo_sagemaker.types.timestamp
 
         out["latest_inference"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LatestInference"]
             )
         )

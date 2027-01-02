@@ -51,19 +51,19 @@ class ConfigRecommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfigRecommendation:
+def _deserialize_json(data: dict) -> ConfigRecommendation:
     out: ConfigRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("cost") is not None:
         import capo_resiliencehub.types.cost
 
-        out["cost"] = capo_resiliencehub.types.cost.deserialize_json(data["cost"])
+        out["cost"] = capo_resiliencehub.types.cost._deserialize_json(data["cost"])
     if data.get("appComponentName") is not None:
         out["app_component_name"] = data["appComponentName"]
     if data.get("compliance") is not None:
         import capo_resiliencehub.types.assessment_compliance
 
         out["compliance"] = (
-            capo_resiliencehub.types.assessment_compliance.deserialize_json(
+            capo_resiliencehub.types.assessment_compliance._deserialize_json(
                 data["compliance"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> ConfigRecommendation:
         import capo_resiliencehub.types.recommendation_compliance
 
         out["recommendation_compliance"] = (
-            capo_resiliencehub.types.recommendation_compliance.deserialize_json(
+            capo_resiliencehub.types.recommendation_compliance._deserialize_json(
                 data["recommendationCompliance"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> ConfigRecommendation:
         import capo_resiliencehub.types.config_recommendation_optimization_type
 
         out["optimization_type"] = (
-            capo_resiliencehub.types.config_recommendation_optimization_type.deserialize_json(
+            capo_resiliencehub.types.config_recommendation_optimization_type._deserialize_json(
                 data["optimizationType"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> ConfigRecommendation:
         import capo_resiliencehub.types.suggested_changes_list
 
         out["suggested_changes"] = (
-            capo_resiliencehub.types.suggested_changes_list.deserialize_json(
+            capo_resiliencehub.types.suggested_changes_list._deserialize_json(
                 data["suggestedChanges"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> ConfigRecommendation:
         import capo_resiliencehub.types.ha_architecture
 
         out["ha_architecture"] = (
-            capo_resiliencehub.types.ha_architecture.deserialize_json(
+            capo_resiliencehub.types.ha_architecture._deserialize_json(
                 data["haArchitecture"]
             )
         )

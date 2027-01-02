@@ -74,7 +74,7 @@ class RegisterTaskDefinitionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegisterTaskDefinitionRequest) -> dict:
+def _serialize_aws_json_1_1(value: RegisterTaskDefinitionRequest) -> dict:
     out: dict = {}
     out["family"] = value["family"]
     if "task_role_arn" in value:
@@ -84,27 +84,27 @@ def serialize_aws_json_1_1(value: RegisterTaskDefinitionRequest) -> dict:
     if "network_mode" in value:
         import capo_ecs.types.network_mode
 
-        out["networkMode"] = capo_ecs.types.network_mode.serialize_aws_json_1_1(
+        out["networkMode"] = capo_ecs.types.network_mode._serialize_aws_json_1_1(
             value["network_mode"]
         )
     import capo_ecs.types.container_definitions
 
     out["containerDefinitions"] = (
-        capo_ecs.types.container_definitions.serialize_aws_json_1_1(
+        capo_ecs.types.container_definitions._serialize_aws_json_1_1(
             value["container_definitions"]
         )
     )
     if "volumes" in value:
         import capo_ecs.types.volume_list
 
-        out["volumes"] = capo_ecs.types.volume_list.serialize_aws_json_1_1(
+        out["volumes"] = capo_ecs.types.volume_list._serialize_aws_json_1_1(
             value["volumes"]
         )
     if "placement_constraints" in value:
         import capo_ecs.types.task_definition_placement_constraints
 
         out["placementConstraints"] = (
-            capo_ecs.types.task_definition_placement_constraints.serialize_aws_json_1_1(
+            capo_ecs.types.task_definition_placement_constraints._serialize_aws_json_1_1(
                 value["placement_constraints"]
             )
         )
@@ -112,7 +112,7 @@ def serialize_aws_json_1_1(value: RegisterTaskDefinitionRequest) -> dict:
         import capo_ecs.types.compatibility_list
 
         out["requiresCompatibilities"] = (
-            capo_ecs.types.compatibility_list.serialize_aws_json_1_1(
+            capo_ecs.types.compatibility_list._serialize_aws_json_1_1(
                 value["requires_compatibilities"]
             )
         )
@@ -123,24 +123,24 @@ def serialize_aws_json_1_1(value: RegisterTaskDefinitionRequest) -> dict:
     if "tags" in value:
         import capo_ecs.types.tags
 
-        out["tags"] = capo_ecs.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["tags"] = capo_ecs.types.tags._serialize_aws_json_1_1(value["tags"])
     if "pid_mode" in value:
         import capo_ecs.types.pid_mode
 
-        out["pidMode"] = capo_ecs.types.pid_mode.serialize_aws_json_1_1(
+        out["pidMode"] = capo_ecs.types.pid_mode._serialize_aws_json_1_1(
             value["pid_mode"]
         )
     if "ipc_mode" in value:
         import capo_ecs.types.ipc_mode
 
-        out["ipcMode"] = capo_ecs.types.ipc_mode.serialize_aws_json_1_1(
+        out["ipcMode"] = capo_ecs.types.ipc_mode._serialize_aws_json_1_1(
             value["ipc_mode"]
         )
     if "proxy_configuration" in value:
         import capo_ecs.types.proxy_configuration
 
         out["proxyConfiguration"] = (
-            capo_ecs.types.proxy_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.proxy_configuration._serialize_aws_json_1_1(
                 value["proxy_configuration"]
             )
         )
@@ -148,7 +148,7 @@ def serialize_aws_json_1_1(value: RegisterTaskDefinitionRequest) -> dict:
         import capo_ecs.types.inference_accelerators
 
         out["inferenceAccelerators"] = (
-            capo_ecs.types.inference_accelerators.serialize_aws_json_1_1(
+            capo_ecs.types.inference_accelerators._serialize_aws_json_1_1(
                 value["inference_accelerators"]
             )
         )
@@ -156,15 +156,17 @@ def serialize_aws_json_1_1(value: RegisterTaskDefinitionRequest) -> dict:
         import capo_ecs.types.ephemeral_storage
 
         out["ephemeralStorage"] = (
-            capo_ecs.types.ephemeral_storage.serialize_aws_json_1_1(
+            capo_ecs.types.ephemeral_storage._serialize_aws_json_1_1(
                 value["ephemeral_storage"]
             )
         )
     if "runtime_platform" in value:
         import capo_ecs.types.runtime_platform
 
-        out["runtimePlatform"] = capo_ecs.types.runtime_platform.serialize_aws_json_1_1(
-            value["runtime_platform"]
+        out["runtimePlatform"] = (
+            capo_ecs.types.runtime_platform._serialize_aws_json_1_1(
+                value["runtime_platform"]
+            )
         )
     if "enable_fault_injection" in value:
         out["enableFaultInjection"] = value["enable_fault_injection"]
@@ -172,20 +174,20 @@ def serialize_aws_json_1_1(value: RegisterTaskDefinitionRequest) -> dict:
         import capo_ecs.types.trusted_execution_configuration
 
         out["trustedExecutionConfiguration"] = (
-            capo_ecs.types.trusted_execution_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.trusted_execution_configuration._serialize_aws_json_1_1(
                 value["trusted_execution_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RegisterTaskDefinitionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: RegisterTaskDefinitionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "container_definitions" in value:
         import capo_ecs.types.container_definitions
 
         out["container_definitions"] = (
-            capo_ecs.types.container_definitions.redact_sensitive(
+            capo_ecs.types.container_definitions._redact_sensitive(
                 value["container_definitions"]
             )
         )

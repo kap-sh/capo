@@ -44,27 +44,27 @@ class EndpointDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndpointDetails) -> dict:
+def _serialize_json(value: EndpointDetails) -> dict:
     out: dict = {}
     if "security_details" in value:
         import capo_groundstation.types.security_details
 
         out["securityDetails"] = (
-            capo_groundstation.types.security_details.serialize_json(
+            capo_groundstation.types.security_details._serialize_json(
                 value["security_details"]
             )
         )
     if "endpoint" in value:
         import capo_groundstation.types.dataflow_endpoint
 
-        out["endpoint"] = capo_groundstation.types.dataflow_endpoint.serialize_json(
+        out["endpoint"] = capo_groundstation.types.dataflow_endpoint._serialize_json(
             value["endpoint"]
         )
     if "aws_ground_station_agent_endpoint" in value:
         import capo_groundstation.types.aws_ground_station_agent_endpoint
 
         out["awsGroundStationAgentEndpoint"] = (
-            capo_groundstation.types.aws_ground_station_agent_endpoint.serialize_json(
+            capo_groundstation.types.aws_ground_station_agent_endpoint._serialize_json(
                 value["aws_ground_station_agent_endpoint"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_json(value: EndpointDetails) -> dict:
         import capo_groundstation.types.uplink_aws_ground_station_agent_endpoint_details
 
         out["uplinkAwsGroundStationAgentEndpoint"] = (
-            capo_groundstation.types.uplink_aws_ground_station_agent_endpoint_details.serialize_json(
+            capo_groundstation.types.uplink_aws_ground_station_agent_endpoint_details._serialize_json(
                 value["uplink_aws_ground_station_agent_endpoint"]
             )
         )
@@ -80,48 +80,50 @@ def serialize_json(value: EndpointDetails) -> dict:
         import capo_groundstation.types.downlink_aws_ground_station_agent_endpoint_details
 
         out["downlinkAwsGroundStationAgentEndpoint"] = (
-            capo_groundstation.types.downlink_aws_ground_station_agent_endpoint_details.serialize_json(
+            capo_groundstation.types.downlink_aws_ground_station_agent_endpoint_details._serialize_json(
                 value["downlink_aws_ground_station_agent_endpoint"]
             )
         )
     if "health_status" in value:
         import capo_groundstation.types.capability_health
 
-        out["healthStatus"] = capo_groundstation.types.capability_health.serialize_json(
-            value["health_status"]
+        out["healthStatus"] = (
+            capo_groundstation.types.capability_health._serialize_json(
+                value["health_status"]
+            )
         )
     if "health_reasons" in value:
         import capo_groundstation.types.capability_health_reason_list
 
         out["healthReasons"] = (
-            capo_groundstation.types.capability_health_reason_list.serialize_json(
+            capo_groundstation.types.capability_health_reason_list._serialize_json(
                 value["health_reasons"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EndpointDetails:
+def _deserialize_json(data: dict) -> EndpointDetails:
     out: EndpointDetails = {}  # type: ignore[typeddict-item]
     if data.get("securityDetails") is not None:
         import capo_groundstation.types.security_details
 
         out["security_details"] = (
-            capo_groundstation.types.security_details.deserialize_json(
+            capo_groundstation.types.security_details._deserialize_json(
                 data["securityDetails"]
             )
         )
     if data.get("endpoint") is not None:
         import capo_groundstation.types.dataflow_endpoint
 
-        out["endpoint"] = capo_groundstation.types.dataflow_endpoint.deserialize_json(
+        out["endpoint"] = capo_groundstation.types.dataflow_endpoint._deserialize_json(
             data["endpoint"]
         )
     if data.get("awsGroundStationAgentEndpoint") is not None:
         import capo_groundstation.types.aws_ground_station_agent_endpoint
 
         out["aws_ground_station_agent_endpoint"] = (
-            capo_groundstation.types.aws_ground_station_agent_endpoint.deserialize_json(
+            capo_groundstation.types.aws_ground_station_agent_endpoint._deserialize_json(
                 data["awsGroundStationAgentEndpoint"]
             )
         )
@@ -129,7 +131,7 @@ def deserialize_json(data: dict) -> EndpointDetails:
         import capo_groundstation.types.uplink_aws_ground_station_agent_endpoint_details
 
         out["uplink_aws_ground_station_agent_endpoint"] = (
-            capo_groundstation.types.uplink_aws_ground_station_agent_endpoint_details.deserialize_json(
+            capo_groundstation.types.uplink_aws_ground_station_agent_endpoint_details._deserialize_json(
                 data["uplinkAwsGroundStationAgentEndpoint"]
             )
         )
@@ -137,7 +139,7 @@ def deserialize_json(data: dict) -> EndpointDetails:
         import capo_groundstation.types.downlink_aws_ground_station_agent_endpoint_details
 
         out["downlink_aws_ground_station_agent_endpoint"] = (
-            capo_groundstation.types.downlink_aws_ground_station_agent_endpoint_details.deserialize_json(
+            capo_groundstation.types.downlink_aws_ground_station_agent_endpoint_details._deserialize_json(
                 data["downlinkAwsGroundStationAgentEndpoint"]
             )
         )
@@ -145,7 +147,7 @@ def deserialize_json(data: dict) -> EndpointDetails:
         import capo_groundstation.types.capability_health
 
         out["health_status"] = (
-            capo_groundstation.types.capability_health.deserialize_json(
+            capo_groundstation.types.capability_health._deserialize_json(
                 data["healthStatus"]
             )
         )
@@ -153,7 +155,7 @@ def deserialize_json(data: dict) -> EndpointDetails:
         import capo_groundstation.types.capability_health_reason_list
 
         out["health_reasons"] = (
-            capo_groundstation.types.capability_health_reason_list.deserialize_json(
+            capo_groundstation.types.capability_health_reason_list._deserialize_json(
                 data["healthReasons"]
             )
         )

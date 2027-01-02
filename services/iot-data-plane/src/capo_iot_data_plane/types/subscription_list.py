@@ -11,7 +11,7 @@ SubscriptionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SubscriptionList:
+def _deserialize_json(data: list) -> SubscriptionList:
     import capo_iot_data_plane.types.subscription_summary
 
     out: SubscriptionList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> SubscriptionList:
         if item is None:
             continue
         out.append(
-            capo_iot_data_plane.types.subscription_summary.deserialize_json(item)
+            capo_iot_data_plane.types.subscription_summary._deserialize_json(item)
         )
     return out

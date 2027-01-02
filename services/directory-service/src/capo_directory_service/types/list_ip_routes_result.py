@@ -19,13 +19,13 @@ class ListIpRoutesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListIpRoutesResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListIpRoutesResult:
     out: ListIpRoutesResult = {}  # type: ignore[typeddict-item]
     if data.get("IpRoutesInfo") is not None:
         import capo_directory_service.types.ip_routes_info
 
         out["ip_routes_info"] = (
-            capo_directory_service.types.ip_routes_info.deserialize_aws_json_1_1(
+            capo_directory_service.types.ip_routes_info._deserialize_aws_json_1_1(
                 data["IpRoutesInfo"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListIpRoutesResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListIpRoutesResult:
+def _deserialize_cbor(data: dict) -> ListIpRoutesResult:
     out: ListIpRoutesResult = {}  # type: ignore[typeddict-item]
     if data.get("IpRoutesInfo") is not None:
         import capo_directory_service.types.ip_routes_info
 
         out["ip_routes_info"] = (
-            capo_directory_service.types.ip_routes_info.deserialize_cbor(
+            capo_directory_service.types.ip_routes_info._deserialize_cbor(
                 data["IpRoutesInfo"]
             )
         )

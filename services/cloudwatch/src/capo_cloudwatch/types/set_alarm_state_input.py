@@ -25,14 +25,14 @@ class SetAlarmStateInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SetAlarmStateInput) -> dict:
+def _serialize_aws_json_1_0(value: SetAlarmStateInput) -> dict:
     out: dict = {}
     if "alarm_name" in value:
         out["AlarmName"] = value["alarm_name"]
     if "state_value" in value:
         import capo_cloudwatch.types.state_value
 
-        out["StateValue"] = capo_cloudwatch.types.state_value.serialize_aws_json_1_0(
+        out["StateValue"] = capo_cloudwatch.types.state_value._serialize_aws_json_1_0(
             value["state_value"]
         )
     if "state_reason" in value:
@@ -43,7 +43,7 @@ def serialize_aws_json_1_0(value: SetAlarmStateInput) -> dict:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: SetAlarmStateInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -52,7 +52,7 @@ def serialize_query(
     if "state_value" in value:
         import capo_cloudwatch.types.state_value
 
-        capo_cloudwatch.types.state_value.serialize_query(
+        capo_cloudwatch.types.state_value._serialize_query(
             value["state_value"], pairs, f"{key_prefix}StateValue"
         )
     if "state_reason" in value:
@@ -62,14 +62,14 @@ def serialize_query(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SetAlarmStateInput) -> dict:
+def _serialize_cbor(value: SetAlarmStateInput) -> dict:
     out: dict = {}
     if "alarm_name" in value:
         out["AlarmName"] = value["alarm_name"]
     if "state_value" in value:
         import capo_cloudwatch.types.state_value
 
-        out["StateValue"] = capo_cloudwatch.types.state_value.serialize_cbor(
+        out["StateValue"] = capo_cloudwatch.types.state_value._serialize_cbor(
             value["state_value"]
         )
     if "state_reason" in value:

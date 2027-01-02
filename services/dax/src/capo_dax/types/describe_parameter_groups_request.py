@@ -22,13 +22,13 @@ class DescribeParameterGroupsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeParameterGroupsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeParameterGroupsRequest) -> dict:
     out: dict = {}
     if "parameter_group_names" in value:
         import capo_dax.types.parameter_group_name_list
 
         out["ParameterGroupNames"] = (
-            capo_dax.types.parameter_group_name_list.serialize_aws_json_1_1(
+            capo_dax.types.parameter_group_name_list._serialize_aws_json_1_1(
                 value["parameter_group_names"]
             )
         )

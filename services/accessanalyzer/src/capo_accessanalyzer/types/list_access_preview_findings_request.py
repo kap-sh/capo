@@ -27,13 +27,13 @@ class ListAccessPreviewFindingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAccessPreviewFindingsRequest) -> dict:
+def _serialize_json(value: ListAccessPreviewFindingsRequest) -> dict:
     out: dict = {}
     out["analyzerArn"] = value["analyzer_arn"]
     if "filter" in value:
         import capo_accessanalyzer.types.filter_criteria_map
 
-        out["filter"] = capo_accessanalyzer.types.filter_criteria_map.serialize_json(
+        out["filter"] = capo_accessanalyzer.types.filter_criteria_map._serialize_json(
             value["filter"]
         )
     if "next_token" in value:

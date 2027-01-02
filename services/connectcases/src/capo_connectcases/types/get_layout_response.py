@@ -37,7 +37,7 @@ class GetLayoutResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetLayoutResponse:
+def _deserialize_json(data: dict) -> GetLayoutResponse:
     out: GetLayoutResponse = {}  # type: ignore[typeddict-item]
     if data.get("layoutId") is not None:
         out["layout_id"] = data["layoutId"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> GetLayoutResponse:
     if data.get("content") is not None:
         import capo_connectcases.types.layout_content
 
-        out["content"] = capo_connectcases.types.layout_content.deserialize_json(
+        out["content"] = capo_connectcases.types.layout_content._deserialize_json(
             data["content"]
         )
     else:
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> GetLayoutResponse:
     if data.get("tags") is not None:
         import capo_connectcases.types.tags
 
-        out["tags"] = capo_connectcases.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_connectcases.types.tags._deserialize_json(data["tags"])
     if data.get("deleted") is not None:
         out["deleted"] = data["deleted"]
     else:
@@ -70,14 +70,14 @@ def deserialize_json(data: dict) -> GetLayoutResponse:
     if data.get("createdTime") is not None:
         import capo_connectcases.types.created_time
 
-        out["created_time"] = capo_connectcases.types.created_time.deserialize_json(
+        out["created_time"] = capo_connectcases.types.created_time._deserialize_json(
             data["createdTime"]
         )
     if data.get("lastModifiedTime") is not None:
         import capo_connectcases.types.last_modified_time
 
         out["last_modified_time"] = (
-            capo_connectcases.types.last_modified_time.deserialize_json(
+            capo_connectcases.types.last_modified_time._deserialize_json(
                 data["lastModifiedTime"]
             )
         )

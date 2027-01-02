@@ -25,7 +25,7 @@ class TestInvokeAuthorizerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestInvokeAuthorizerResponse:
+def _deserialize_json(data: dict) -> TestInvokeAuthorizerResponse:
     out: TestInvokeAuthorizerResponse = {}  # type: ignore[typeddict-item]
     if data.get("isAuthenticated") is not None:
         out["is_authenticated"] = data["isAuthenticated"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> TestInvokeAuthorizerResponse:
     if data.get("policyDocuments") is not None:
         import capo_iot.types.policy_documents
 
-        out["policy_documents"] = capo_iot.types.policy_documents.deserialize_json(
+        out["policy_documents"] = capo_iot.types.policy_documents._deserialize_json(
             data["policyDocuments"]
         )
     if data.get("refreshAfterInSeconds") is not None:

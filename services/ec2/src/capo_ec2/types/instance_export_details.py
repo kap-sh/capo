@@ -21,7 +21,7 @@ class InstanceExportDetails(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceExportDetails:
+def _deserialize_ec2_query(el: Element) -> InstanceExportDetails:
     out: InstanceExportDetails = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")
     if child_instance_id is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> InstanceExportDetails:
         import capo_ec2.types.export_environment
 
         out["target_environment"] = (
-            capo_ec2.types.export_environment.deserialize_ec2_query(
+            capo_ec2.types.export_environment._deserialize_ec2_query(
                 child_target_environment
             )
         )

@@ -38,14 +38,14 @@ class Parameter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Parameter:
+def _deserialize_aws_json_1_1(data: dict) -> Parameter:
     out: Parameter = {}  # type: ignore[typeddict-item]
     if data.get("ParameterName") is not None:
         out["parameter_name"] = data["ParameterName"]
     if data.get("ParameterType") is not None:
         import capo_dax.types.parameter_type
 
-        out["parameter_type"] = capo_dax.types.parameter_type.deserialize_aws_json_1_1(
+        out["parameter_type"] = capo_dax.types.parameter_type._deserialize_aws_json_1_1(
             data["ParameterType"]
         )
     if data.get("ParameterValue") is not None:
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> Parameter:
         import capo_dax.types.node_type_specific_value_list
 
         out["node_type_specific_values"] = (
-            capo_dax.types.node_type_specific_value_list.deserialize_aws_json_1_1(
+            capo_dax.types.node_type_specific_value_list._deserialize_aws_json_1_1(
                 data["NodeTypeSpecificValues"]
             )
         )
@@ -69,13 +69,13 @@ def deserialize_aws_json_1_1(data: dict) -> Parameter:
     if data.get("IsModifiable") is not None:
         import capo_dax.types.is_modifiable
 
-        out["is_modifiable"] = capo_dax.types.is_modifiable.deserialize_aws_json_1_1(
+        out["is_modifiable"] = capo_dax.types.is_modifiable._deserialize_aws_json_1_1(
             data["IsModifiable"]
         )
     if data.get("ChangeType") is not None:
         import capo_dax.types.change_type
 
-        out["change_type"] = capo_dax.types.change_type.deserialize_aws_json_1_1(
+        out["change_type"] = capo_dax.types.change_type._deserialize_aws_json_1_1(
             data["ChangeType"]
         )
     return out

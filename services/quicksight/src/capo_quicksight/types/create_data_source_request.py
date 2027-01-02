@@ -52,18 +52,18 @@ class CreateDataSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDataSourceRequest) -> dict:
+def _serialize_json(value: CreateDataSourceRequest) -> dict:
     out: dict = {}
     out["DataSourceId"] = value["data_source_id"]
     out["Name"] = value["name"]
     import capo_quicksight.types.data_source_type
 
-    out["Type"] = capo_quicksight.types.data_source_type.serialize_json(value["type"])
+    out["Type"] = capo_quicksight.types.data_source_type._serialize_json(value["type"])
     if "data_source_parameters" in value:
         import capo_quicksight.types.data_source_parameters
 
         out["DataSourceParameters"] = (
-            capo_quicksight.types.data_source_parameters.serialize_json(
+            capo_quicksight.types.data_source_parameters._serialize_json(
                 value["data_source_parameters"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: CreateDataSourceRequest) -> dict:
         import capo_quicksight.types.data_source_credentials
 
         out["Credentials"] = (
-            capo_quicksight.types.data_source_credentials.serialize_json(
+            capo_quicksight.types.data_source_credentials._serialize_json(
                 value["credentials"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_json(value: CreateDataSourceRequest) -> dict:
         import capo_quicksight.types.resource_permission_list
 
         out["Permissions"] = (
-            capo_quicksight.types.resource_permission_list.serialize_json(
+            capo_quicksight.types.resource_permission_list._serialize_json(
                 value["permissions"]
             )
         )
@@ -87,30 +87,30 @@ def serialize_json(value: CreateDataSourceRequest) -> dict:
         import capo_quicksight.types.vpc_connection_properties
 
         out["VpcConnectionProperties"] = (
-            capo_quicksight.types.vpc_connection_properties.serialize_json(
+            capo_quicksight.types.vpc_connection_properties._serialize_json(
                 value["vpc_connection_properties"]
             )
         )
     if "ssl_properties" in value:
         import capo_quicksight.types.ssl_properties
 
-        out["SslProperties"] = capo_quicksight.types.ssl_properties.serialize_json(
+        out["SslProperties"] = capo_quicksight.types.ssl_properties._serialize_json(
             value["ssl_properties"]
         )
     if "tags" in value:
         import capo_quicksight.types.tag_list
 
-        out["Tags"] = capo_quicksight.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_quicksight.types.tag_list._serialize_json(value["tags"])
     if "folder_arns" in value:
         import capo_quicksight.types.folder_arn_list
 
-        out["FolderArns"] = capo_quicksight.types.folder_arn_list.serialize_json(
+        out["FolderArns"] = capo_quicksight.types.folder_arn_list._serialize_json(
             value["folder_arns"]
         )
     return out
 
 
-def redact_sensitive(value: CreateDataSourceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDataSourceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials" in value:
         out["credentials"] = "*** Sensitive Data Redacted ***"

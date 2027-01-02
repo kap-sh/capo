@@ -12,5 +12,5 @@ LegalDocumentType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> LegalDocumentType:
+def _deserialize_json(data: str) -> LegalDocumentType:
     return cast(LegalDocumentType, data)

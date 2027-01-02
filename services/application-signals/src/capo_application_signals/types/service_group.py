@@ -23,7 +23,7 @@ class ServiceGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceGroup:
+def _deserialize_json(data: dict) -> ServiceGroup:
     out: ServiceGroup = {}  # type: ignore[typeddict-item]
     if data.get("GroupName") is not None:
         out["group_name"] = data["GroupName"]

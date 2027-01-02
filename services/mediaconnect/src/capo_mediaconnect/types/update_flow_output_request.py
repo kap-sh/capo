@@ -88,12 +88,12 @@ class UpdateFlowOutputRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFlowOutputRequest) -> dict:
+def _serialize_json(value: UpdateFlowOutputRequest) -> dict:
     out: dict = {}
     if "cidr_allow_list" in value:
         import capo_mediaconnect.types.__list_of_string
 
-        out["cidrAllowList"] = capo_mediaconnect.types.__list_of_string.serialize_json(
+        out["cidrAllowList"] = capo_mediaconnect.types.__list_of_string._serialize_json(
             value["cidr_allow_list"]
         )
     if "description" in value:
@@ -103,7 +103,7 @@ def serialize_json(value: UpdateFlowOutputRequest) -> dict:
     if "encryption" in value:
         import capo_mediaconnect.types.update_encryption
 
-        out["encryption"] = capo_mediaconnect.types.update_encryption.serialize_json(
+        out["encryption"] = capo_mediaconnect.types.update_encryption._serialize_json(
             value["encryption"]
         )
     if "max_latency" in value:
@@ -112,7 +112,7 @@ def serialize_json(value: UpdateFlowOutputRequest) -> dict:
         import capo_mediaconnect.types.__list_of_media_stream_output_configuration_request
 
         out["mediaStreamOutputConfigurations"] = (
-            capo_mediaconnect.types.__list_of_media_stream_output_configuration_request.serialize_json(
+            capo_mediaconnect.types.__list_of_media_stream_output_configuration_request._serialize_json(
                 value["media_stream_output_configurations"]
             )
         )
@@ -123,7 +123,7 @@ def serialize_json(value: UpdateFlowOutputRequest) -> dict:
     if "protocol" in value:
         import capo_mediaconnect.types.protocol
 
-        out["protocol"] = capo_mediaconnect.types.protocol.serialize_json(
+        out["protocol"] = capo_mediaconnect.types.protocol._serialize_json(
             value["protocol"]
         )
     if "remote_id" in value:
@@ -140,14 +140,14 @@ def serialize_json(value: UpdateFlowOutputRequest) -> dict:
         import capo_mediaconnect.types.vpc_interface_attachment
 
         out["vpcInterfaceAttachment"] = (
-            capo_mediaconnect.types.vpc_interface_attachment.serialize_json(
+            capo_mediaconnect.types.vpc_interface_attachment._serialize_json(
                 value["vpc_interface_attachment"]
             )
         )
     if "output_status" in value:
         import capo_mediaconnect.types.output_status
 
-        out["outputStatus"] = capo_mediaconnect.types.output_status.serialize_json(
+        out["outputStatus"] = capo_mediaconnect.types.output_status._serialize_json(
             value["output_status"]
         )
     if "ndi_program_name" in value:
@@ -157,14 +157,14 @@ def serialize_json(value: UpdateFlowOutputRequest) -> dict:
     if "router_integration_state" in value:
         import capo_mediaconnect.types.state
 
-        out["routerIntegrationState"] = capo_mediaconnect.types.state.serialize_json(
+        out["routerIntegrationState"] = capo_mediaconnect.types.state._serialize_json(
             value["router_integration_state"]
         )
     if "router_integration_transit_encryption" in value:
         import capo_mediaconnect.types.flow_transit_encryption
 
         out["routerIntegrationTransitEncryption"] = (
-            capo_mediaconnect.types.flow_transit_encryption.serialize_json(
+            capo_mediaconnect.types.flow_transit_encryption._serialize_json(
                 value["router_integration_transit_encryption"]
             )
         )
@@ -172,7 +172,7 @@ def serialize_json(value: UpdateFlowOutputRequest) -> dict:
         import capo_mediaconnect.types.ndi_output_timecode_source
 
         out["ndiOutputTimecodeSource"] = (
-            capo_mediaconnect.types.ndi_output_timecode_source.serialize_json(
+            capo_mediaconnect.types.ndi_output_timecode_source._serialize_json(
                 value["ndi_output_timecode_source"]
             )
         )
@@ -182,7 +182,7 @@ def serialize_json(value: UpdateFlowOutputRequest) -> dict:
         import capo_mediaconnect.types.rtmp_push_output_settings
 
         out["rtmpPushSettings"] = (
-            capo_mediaconnect.types.rtmp_push_output_settings.serialize_json(
+            capo_mediaconnect.types.rtmp_push_output_settings._serialize_json(
                 value["rtmp_push_settings"]
             )
         )

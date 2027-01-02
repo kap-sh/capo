@@ -24,25 +24,27 @@ class IngestKnowledgeBaseDocumentsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IngestKnowledgeBaseDocumentsRequest) -> dict:
+def _serialize_json(value: IngestKnowledgeBaseDocumentsRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     import capo_bedrock_agent.types.knowledge_base_documents
 
-    out["documents"] = capo_bedrock_agent.types.knowledge_base_documents.serialize_json(
-        value["documents"]
+    out["documents"] = (
+        capo_bedrock_agent.types.knowledge_base_documents._serialize_json(
+            value["documents"]
+        )
     )
     return out
 
 
-def redact_sensitive(value: IngestKnowledgeBaseDocumentsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: IngestKnowledgeBaseDocumentsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "documents" in value:
         import capo_bedrock_agent.types.knowledge_base_documents
 
         out["documents"] = (
-            capo_bedrock_agent.types.knowledge_base_documents.redact_sensitive(
+            capo_bedrock_agent.types.knowledge_base_documents._redact_sensitive(
                 value["documents"]
             )
         )

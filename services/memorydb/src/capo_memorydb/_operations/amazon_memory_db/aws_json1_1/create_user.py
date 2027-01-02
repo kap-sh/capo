@@ -37,27 +37,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "DuplicateUserNameFault":
-            raise capo_memorydb.errors.duplicate_user_name_fault.DuplicateUserNameFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.duplicate_user_name_fault.DuplicateUserNameFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterCombinationException":
-            raise capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_aws_json_1_1(
+            raise capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_memorydb.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_aws_json_1_1(
+            raise capo_memorydb.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TagQuotaPerResourceExceeded":
-            raise capo_memorydb.errors.tag_quota_per_resource_exceeded.TagQuotaPerResourceExceeded.from_aws_json_1_1(
+            raise capo_memorydb.errors.tag_quota_per_resource_exceeded.TagQuotaPerResourceExceeded._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UserAlreadyExistsFault":
-            raise capo_memorydb.errors.user_already_exists_fault.UserAlreadyExistsFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.user_already_exists_fault.UserAlreadyExistsFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UserQuotaExceededFault":
-            raise capo_memorydb.errors.user_quota_exceeded_fault.UserQuotaExceededFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.user_quota_exceeded_fault.UserQuotaExceededFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -68,7 +68,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.create_user_response.CreateUserResponse:
     out: capo_memorydb.types.create_user_response.CreateUserResponse = (
-        capo_memorydb.types.create_user_response.deserialize_aws_json_1_1(
+        capo_memorydb.types.create_user_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -79,7 +79,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.create_user_response.CreateUserResponse:
     out: capo_memorydb.types.create_user_response.CreateUserResponse = (
-        capo_memorydb.types.create_user_response.deserialize_aws_json_1_1(
+        capo_memorydb.types.create_user_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -131,7 +131,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonMemoryDB.CreateUser"
     body: bytes | None = json.dumps(
-        capo_memorydb.types.create_user_request.serialize_aws_json_1_1(input_),
+        capo_memorydb.types.create_user_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

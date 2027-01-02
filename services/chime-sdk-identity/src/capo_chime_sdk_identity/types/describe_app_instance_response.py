@@ -14,26 +14,26 @@ class DescribeAppInstanceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAppInstanceResponse:
+def _deserialize_json(data: dict) -> DescribeAppInstanceResponse:
     out: DescribeAppInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppInstance") is not None:
         import capo_chime_sdk_identity.types.app_instance
 
         out["app_instance"] = (
-            capo_chime_sdk_identity.types.app_instance.deserialize_json(
+            capo_chime_sdk_identity.types.app_instance._deserialize_json(
                 data["AppInstance"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DescribeAppInstanceResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeAppInstanceResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "app_instance" in value:
         import capo_chime_sdk_identity.types.app_instance
 
         out["app_instance"] = (
-            capo_chime_sdk_identity.types.app_instance.redact_sensitive(
+            capo_chime_sdk_identity.types.app_instance._redact_sensitive(
                 value["app_instance"]
             )
         )

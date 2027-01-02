@@ -54,14 +54,14 @@ class Signal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Signal:
+def _deserialize_json(data: dict) -> Signal:
     out: Signal = {}  # type: ignore[typeddict-item]
     if data.get("uid") is not None:
         out["uid"] = data["uid"]
     if data.get("type") is not None:
         import capo_guardduty.types.signal_type
 
-        out["type"] = capo_guardduty.types.signal_type.deserialize_json(data["type"])
+        out["type"] = capo_guardduty.types.signal_type._deserialize_json(data["type"])
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("name") is not None:
@@ -69,25 +69,25 @@ def deserialize_json(data: dict) -> Signal:
     if data.get("createdAt") is not None:
         import capo_guardduty.types.timestamp
 
-        out["created_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["created_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_guardduty.types.timestamp
 
-        out["updated_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     if data.get("firstSeenAt") is not None:
         import capo_guardduty.types.timestamp
 
-        out["first_seen_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["first_seen_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["firstSeenAt"]
         )
     if data.get("lastSeenAt") is not None:
         import capo_guardduty.types.timestamp
 
-        out["last_seen_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["last_seen_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["lastSeenAt"]
         )
     if data.get("severity") is not None:
@@ -97,31 +97,31 @@ def deserialize_json(data: dict) -> Signal:
     if data.get("resourceUids") is not None:
         import capo_guardduty.types.resource_uids
 
-        out["resource_uids"] = capo_guardduty.types.resource_uids.deserialize_json(
+        out["resource_uids"] = capo_guardduty.types.resource_uids._deserialize_json(
             data["resourceUids"]
         )
     if data.get("actorIds") is not None:
         import capo_guardduty.types.actor_ids
 
-        out["actor_ids"] = capo_guardduty.types.actor_ids.deserialize_json(
+        out["actor_ids"] = capo_guardduty.types.actor_ids._deserialize_json(
             data["actorIds"]
         )
     if data.get("endpointIds") is not None:
         import capo_guardduty.types.endpoint_ids
 
-        out["endpoint_ids"] = capo_guardduty.types.endpoint_ids.deserialize_json(
+        out["endpoint_ids"] = capo_guardduty.types.endpoint_ids._deserialize_json(
             data["endpointIds"]
         )
     if data.get("signalIndicators") is not None:
         import capo_guardduty.types.indicators
 
-        out["signal_indicators"] = capo_guardduty.types.indicators.deserialize_json(
+        out["signal_indicators"] = capo_guardduty.types.indicators._deserialize_json(
             data["signalIndicators"]
         )
     if data.get("activities") is not None:
         import capo_guardduty.types.activities
 
-        out["activities"] = capo_guardduty.types.activities.deserialize_json(
+        out["activities"] = capo_guardduty.types.activities._deserialize_json(
             data["activities"]
         )
     return out

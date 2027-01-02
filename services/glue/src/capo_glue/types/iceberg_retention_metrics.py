@@ -27,7 +27,7 @@ class IcebergRetentionMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IcebergRetentionMetrics:
+def _deserialize_aws_json_1_1(data: dict) -> IcebergRetentionMetrics:
     out: IcebergRetentionMetrics = {}  # type: ignore[typeddict-item]
     if data.get("NumberOfDataFilesDeleted") is not None:
         out["number_of_data_files_deleted"] = data["NumberOfDataFilesDeleted"]

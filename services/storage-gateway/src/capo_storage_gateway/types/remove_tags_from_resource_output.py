@@ -14,7 +14,7 @@ class RemoveTagsFromResourceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RemoveTagsFromResourceOutput:
+def _deserialize_aws_json_1_1(data: dict) -> RemoveTagsFromResourceOutput:
     out: RemoveTagsFromResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResourceARN") is not None:
         out["resource_arn"] = data["ResourceARN"]

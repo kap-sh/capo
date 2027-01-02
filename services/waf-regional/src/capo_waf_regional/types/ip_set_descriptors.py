@@ -11,7 +11,7 @@ IPSetDescriptors: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> IPSetDescriptors:
+def _deserialize_aws_json_1_1(data: list) -> IPSetDescriptors:
     import capo_waf_regional.types.ip_set_descriptor
 
     out: IPSetDescriptors = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> IPSetDescriptors:
         if item is None:
             continue
         out.append(
-            capo_waf_regional.types.ip_set_descriptor.deserialize_aws_json_1_1(item)
+            capo_waf_regional.types.ip_set_descriptor._deserialize_aws_json_1_1(item)
         )
     return out

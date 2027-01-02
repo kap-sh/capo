@@ -28,7 +28,7 @@ class ContextSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ContextSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ContextSummary:
     out: ContextSummary = {}  # type: ignore[typeddict-item]
     if data.get("ContextArn") is not None:
         out["context_arn"] = data["ContextArn"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContextSummary:
     if data.get("Source") is not None:
         import capo_sagemaker.types.context_source
 
-        out["source"] = capo_sagemaker.types.context_source.deserialize_aws_json_1_1(
+        out["source"] = capo_sagemaker.types.context_source._deserialize_aws_json_1_1(
             data["Source"]
         )
     if data.get("ContextType") is not None:
@@ -45,14 +45,14 @@ def deserialize_aws_json_1_1(data: dict) -> ContextSummary:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )

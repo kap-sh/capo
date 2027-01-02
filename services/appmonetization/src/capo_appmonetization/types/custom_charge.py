@@ -31,7 +31,7 @@ class CustomCharge(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomCharge) -> dict:
+def _serialize_json(value: CustomCharge) -> dict:
     out: dict = {}
     out["chargeId"] = value["charge_id"]
     out["description"] = value["description"]

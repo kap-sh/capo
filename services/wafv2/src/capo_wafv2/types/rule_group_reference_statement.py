@@ -22,27 +22,27 @@ class RuleGroupReferenceStatement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RuleGroupReferenceStatement) -> dict:
+def _serialize_aws_json_1_1(value: RuleGroupReferenceStatement) -> dict:
     out: dict = {}
     out["ARN"] = value["arn"]
     if "excluded_rules" in value:
         import capo_wafv2.types.excluded_rules
 
-        out["ExcludedRules"] = capo_wafv2.types.excluded_rules.serialize_aws_json_1_1(
+        out["ExcludedRules"] = capo_wafv2.types.excluded_rules._serialize_aws_json_1_1(
             value["excluded_rules"]
         )
     if "rule_action_overrides" in value:
         import capo_wafv2.types.rule_action_overrides
 
         out["RuleActionOverrides"] = (
-            capo_wafv2.types.rule_action_overrides.serialize_aws_json_1_1(
+            capo_wafv2.types.rule_action_overrides._serialize_aws_json_1_1(
                 value["rule_action_overrides"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RuleGroupReferenceStatement:
+def _deserialize_aws_json_1_1(data: dict) -> RuleGroupReferenceStatement:
     out: RuleGroupReferenceStatement = {}  # type: ignore[typeddict-item]
     if data.get("ARN") is not None:
         out["arn"] = data["ARN"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> RuleGroupReferenceStatement:
         import capo_wafv2.types.excluded_rules
 
         out["excluded_rules"] = (
-            capo_wafv2.types.excluded_rules.deserialize_aws_json_1_1(
+            capo_wafv2.types.excluded_rules._deserialize_aws_json_1_1(
                 data["ExcludedRules"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> RuleGroupReferenceStatement:
         import capo_wafv2.types.rule_action_overrides
 
         out["rule_action_overrides"] = (
-            capo_wafv2.types.rule_action_overrides.deserialize_aws_json_1_1(
+            capo_wafv2.types.rule_action_overrides._deserialize_aws_json_1_1(
                 data["RuleActionOverrides"]
             )
         )

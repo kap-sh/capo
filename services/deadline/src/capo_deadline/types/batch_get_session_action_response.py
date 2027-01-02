@@ -19,13 +19,13 @@ class BatchGetSessionActionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetSessionActionResponse:
+def _deserialize_json(data: dict) -> BatchGetSessionActionResponse:
     out: BatchGetSessionActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("sessionActions") is not None:
         import capo_deadline.types.batch_get_session_action_items
 
         out["session_actions"] = (
-            capo_deadline.types.batch_get_session_action_items.deserialize_json(
+            capo_deadline.types.batch_get_session_action_items._deserialize_json(
                 data["sessionActions"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> BatchGetSessionActionResponse:
         import capo_deadline.types.batch_get_session_action_errors
 
         out["errors"] = (
-            capo_deadline.types.batch_get_session_action_errors.deserialize_json(
+            capo_deadline.types.batch_get_session_action_errors._deserialize_json(
                 data["errors"]
             )
         )
@@ -44,13 +44,13 @@ def deserialize_json(data: dict) -> BatchGetSessionActionResponse:
     return out
 
 
-def redact_sensitive(value: BatchGetSessionActionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: BatchGetSessionActionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "session_actions" in value:
         import capo_deadline.types.batch_get_session_action_items
 
         out["session_actions"] = (
-            capo_deadline.types.batch_get_session_action_items.redact_sensitive(
+            capo_deadline.types.batch_get_session_action_items._redact_sensitive(
                 value["session_actions"]
             )
         )

@@ -11,25 +11,25 @@ DBInstanceList: TypeAlias = list["capo_rds.types.db_instance.DBInstance"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBInstanceList:
+def _deserialize_query(el: Element) -> DBInstanceList:
     import capo_rds.types.db_instance
 
     out: DBInstanceList = []
     for child in el.findall("DBInstance"):
-        out.append(capo_rds.types.db_instance.deserialize_query(child))
+        out.append(capo_rds.types.db_instance._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DBInstanceList:
+def _deserialize_query_flat(parent: Element, tag: str) -> DBInstanceList:
     import capo_rds.types.db_instance
 
     out: DBInstanceList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.db_instance.deserialize_query(child))
+        out.append(capo_rds.types.db_instance._deserialize_query(child))
     return out
 
 
-def redact_sensitive(value: DBInstanceList) -> list[Any]:
+def _redact_sensitive(value: DBInstanceList) -> list[Any]:
     import capo_rds.types.db_instance
 
-    return [capo_rds.types.db_instance.redact_sensitive(item) for item in value]
+    return [capo_rds.types.db_instance._redact_sensitive(item) for item in value]

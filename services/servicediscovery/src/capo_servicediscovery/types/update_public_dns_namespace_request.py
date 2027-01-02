@@ -22,7 +22,7 @@ class UpdatePublicDnsNamespaceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdatePublicDnsNamespaceRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdatePublicDnsNamespaceRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     if "updater_request_id" in value:
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: UpdatePublicDnsNamespaceRequest) -> dict:
     import capo_servicediscovery.types.public_dns_namespace_change
 
     out["Namespace"] = (
-        capo_servicediscovery.types.public_dns_namespace_change.serialize_aws_json_1_1(
+        capo_servicediscovery.types.public_dns_namespace_change._serialize_aws_json_1_1(
             value["namespace"]
         )
     )
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: UpdatePublicDnsNamespaceRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdatePublicDnsNamespaceRequest) -> dict:
+def _serialize_cbor(value: UpdatePublicDnsNamespaceRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     if "updater_request_id" in value:
@@ -46,7 +46,7 @@ def serialize_cbor(value: UpdatePublicDnsNamespaceRequest) -> dict:
     import capo_servicediscovery.types.public_dns_namespace_change
 
     out["Namespace"] = (
-        capo_servicediscovery.types.public_dns_namespace_change.serialize_cbor(
+        capo_servicediscovery.types.public_dns_namespace_change._serialize_cbor(
             value["namespace"]
         )
     )

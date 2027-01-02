@@ -49,7 +49,7 @@ class UpdateMissionProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMissionProfileRequest) -> dict:
+def _serialize_json(value: UpdateMissionProfileRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -69,7 +69,7 @@ def serialize_json(value: UpdateMissionProfileRequest) -> dict:
         import capo_groundstation.types.dataflow_edge_list
 
         out["dataflowEdges"] = (
-            capo_groundstation.types.dataflow_edge_list.serialize_json(
+            capo_groundstation.types.dataflow_edge_list._serialize_json(
                 value["dataflow_edges"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_json(value: UpdateMissionProfileRequest) -> dict:
     if "streams_kms_key" in value:
         import capo_groundstation.types.kms_key
 
-        out["streamsKmsKey"] = capo_groundstation.types.kms_key.serialize_json(
+        out["streamsKmsKey"] = capo_groundstation.types.kms_key._serialize_json(
             value["streams_kms_key"]
         )
     if "streams_kms_role" in value:

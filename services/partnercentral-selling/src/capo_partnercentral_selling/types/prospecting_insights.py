@@ -22,7 +22,7 @@ class ProspectingInsights(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ProspectingInsights) -> dict:
+def _serialize_aws_json_1_0(value: ProspectingInsights) -> dict:
     out: dict = {}
     if "marketplace_engagement_score" in value:
         out["MarketplaceEngagementScore"] = value["marketplace_engagement_score"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_0(value: ProspectingInsights) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ProspectingInsights:
+def _deserialize_aws_json_1_0(data: dict) -> ProspectingInsights:
     out: ProspectingInsights = {}  # type: ignore[typeddict-item]
     if data.get("MarketplaceEngagementScore") is not None:
         out["marketplace_engagement_score"] = data["MarketplaceEngagementScore"]

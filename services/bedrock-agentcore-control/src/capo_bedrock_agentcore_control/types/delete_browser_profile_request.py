@@ -21,6 +21,6 @@ class DeleteBrowserProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteBrowserProfileRequest) -> dict:
+def _serialize_json(value: DeleteBrowserProfileRequest) -> dict:
     out: dict = {}
     return out

@@ -19,33 +19,33 @@ class ApiGatewayToolConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiGatewayToolConfiguration) -> dict:
+def _serialize_json(value: ApiGatewayToolConfiguration) -> dict:
     out: dict = {}
     if "tool_overrides" in value:
         import capo_bedrock_agentcore_control.types.api_gateway_tool_overrides
 
         out["toolOverrides"] = (
-            capo_bedrock_agentcore_control.types.api_gateway_tool_overrides.serialize_json(
+            capo_bedrock_agentcore_control.types.api_gateway_tool_overrides._serialize_json(
                 value["tool_overrides"]
             )
         )
     import capo_bedrock_agentcore_control.types.api_gateway_tool_filters
 
     out["toolFilters"] = (
-        capo_bedrock_agentcore_control.types.api_gateway_tool_filters.serialize_json(
+        capo_bedrock_agentcore_control.types.api_gateway_tool_filters._serialize_json(
             value["tool_filters"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ApiGatewayToolConfiguration:
+def _deserialize_json(data: dict) -> ApiGatewayToolConfiguration:
     out: ApiGatewayToolConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("toolOverrides") is not None:
         import capo_bedrock_agentcore_control.types.api_gateway_tool_overrides
 
         out["tool_overrides"] = (
-            capo_bedrock_agentcore_control.types.api_gateway_tool_overrides.deserialize_json(
+            capo_bedrock_agentcore_control.types.api_gateway_tool_overrides._deserialize_json(
                 data["toolOverrides"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> ApiGatewayToolConfiguration:
         import capo_bedrock_agentcore_control.types.api_gateway_tool_filters
 
         out["tool_filters"] = (
-            capo_bedrock_agentcore_control.types.api_gateway_tool_filters.deserialize_json(
+            capo_bedrock_agentcore_control.types.api_gateway_tool_filters._deserialize_json(
                 data["toolFilters"]
             )
         )

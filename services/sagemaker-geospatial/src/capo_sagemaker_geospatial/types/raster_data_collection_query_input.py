@@ -31,13 +31,13 @@ class RasterDataCollectionQueryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RasterDataCollectionQueryInput) -> dict:
+def _serialize_json(value: RasterDataCollectionQueryInput) -> dict:
     out: dict = {}
     out["RasterDataCollectionArn"] = value["raster_data_collection_arn"]
     import capo_sagemaker_geospatial.types.time_range_filter_input
 
     out["TimeRangeFilter"] = (
-        capo_sagemaker_geospatial.types.time_range_filter_input.serialize_json(
+        capo_sagemaker_geospatial.types.time_range_filter_input._serialize_json(
             value["time_range_filter"]
         )
     )
@@ -45,7 +45,7 @@ def serialize_json(value: RasterDataCollectionQueryInput) -> dict:
         import capo_sagemaker_geospatial.types.area_of_interest
 
         out["AreaOfInterest"] = (
-            capo_sagemaker_geospatial.types.area_of_interest.serialize_json(
+            capo_sagemaker_geospatial.types.area_of_interest._serialize_json(
                 value["area_of_interest"]
             )
         )
@@ -53,14 +53,14 @@ def serialize_json(value: RasterDataCollectionQueryInput) -> dict:
         import capo_sagemaker_geospatial.types.property_filters
 
         out["PropertyFilters"] = (
-            capo_sagemaker_geospatial.types.property_filters.serialize_json(
+            capo_sagemaker_geospatial.types.property_filters._serialize_json(
                 value["property_filters"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RasterDataCollectionQueryInput) -> dict[str, Any]:
+def _redact_sensitive(value: RasterDataCollectionQueryInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "time_range_filter" in value:
         out["time_range_filter"] = "*** Sensitive Data Redacted ***"
@@ -68,7 +68,7 @@ def redact_sensitive(value: RasterDataCollectionQueryInput) -> dict[str, Any]:
         import capo_sagemaker_geospatial.types.area_of_interest
 
         out["area_of_interest"] = (
-            capo_sagemaker_geospatial.types.area_of_interest.redact_sensitive(
+            capo_sagemaker_geospatial.types.area_of_interest._redact_sensitive(
                 value["area_of_interest"]
             )
         )

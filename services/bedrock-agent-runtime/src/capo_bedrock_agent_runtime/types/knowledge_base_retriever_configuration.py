@@ -21,27 +21,27 @@ class KnowledgeBaseRetrieverConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseRetrieverConfiguration) -> dict:
+def _serialize_json(value: KnowledgeBaseRetrieverConfiguration) -> dict:
     out: dict = {}
     out["knowledgeBaseId"] = value["knowledge_base_id"]
     if "retrieval_overrides" in value:
         import capo_bedrock_agent_runtime.types.retrieval_overrides
 
         out["retrievalOverrides"] = (
-            capo_bedrock_agent_runtime.types.retrieval_overrides.serialize_json(
+            capo_bedrock_agent_runtime.types.retrieval_overrides._serialize_json(
                 value["retrieval_overrides"]
             )
         )
     return out
 
 
-def redact_sensitive(value: KnowledgeBaseRetrieverConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: KnowledgeBaseRetrieverConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "retrieval_overrides" in value:
         import capo_bedrock_agent_runtime.types.retrieval_overrides
 
         out["retrieval_overrides"] = (
-            capo_bedrock_agent_runtime.types.retrieval_overrides.redact_sensitive(
+            capo_bedrock_agent_runtime.types.retrieval_overrides._redact_sensitive(
                 value["retrieval_overrides"]
             )
         )

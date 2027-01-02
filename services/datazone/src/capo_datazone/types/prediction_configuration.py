@@ -16,26 +16,26 @@ class PredictionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PredictionConfiguration) -> dict:
+def _serialize_json(value: PredictionConfiguration) -> dict:
     out: dict = {}
     if "business_name_generation" in value:
         import capo_datazone.types.business_name_generation_configuration
 
         out["businessNameGeneration"] = (
-            capo_datazone.types.business_name_generation_configuration.serialize_json(
+            capo_datazone.types.business_name_generation_configuration._serialize_json(
                 value["business_name_generation"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PredictionConfiguration:
+def _deserialize_json(data: dict) -> PredictionConfiguration:
     out: PredictionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("businessNameGeneration") is not None:
         import capo_datazone.types.business_name_generation_configuration
 
         out["business_name_generation"] = (
-            capo_datazone.types.business_name_generation_configuration.deserialize_json(
+            capo_datazone.types.business_name_generation_configuration._deserialize_json(
                 data["businessNameGeneration"]
             )
         )

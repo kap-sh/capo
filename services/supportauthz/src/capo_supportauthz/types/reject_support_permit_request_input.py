@@ -14,6 +14,6 @@ class RejectSupportPermitRequestInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RejectSupportPermitRequestInput) -> dict:
+def _serialize_json(value: RejectSupportPermitRequestInput) -> dict:
     out: dict = {}
     return out

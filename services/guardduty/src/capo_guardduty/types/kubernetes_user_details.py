@@ -27,7 +27,7 @@ class KubernetesUserDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KubernetesUserDetails:
+def _deserialize_json(data: dict) -> KubernetesUserDetails:
     out: KubernetesUserDetails = {}  # type: ignore[typeddict-item]
     if data.get("username") is not None:
         out["username"] = data["username"]
@@ -36,18 +36,18 @@ def deserialize_json(data: dict) -> KubernetesUserDetails:
     if data.get("groups") is not None:
         import capo_guardduty.types.groups
 
-        out["groups"] = capo_guardduty.types.groups.deserialize_json(data["groups"])
+        out["groups"] = capo_guardduty.types.groups._deserialize_json(data["groups"])
     if data.get("sessionName") is not None:
         import capo_guardduty.types.session_name_list
 
-        out["session_name"] = capo_guardduty.types.session_name_list.deserialize_json(
+        out["session_name"] = capo_guardduty.types.session_name_list._deserialize_json(
             data["sessionName"]
         )
     if data.get("impersonatedUser") is not None:
         import capo_guardduty.types.impersonated_user
 
         out["impersonated_user"] = (
-            capo_guardduty.types.impersonated_user.deserialize_json(
+            capo_guardduty.types.impersonated_user._deserialize_json(
                 data["impersonatedUser"]
             )
         )

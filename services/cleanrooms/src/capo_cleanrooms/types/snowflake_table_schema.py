@@ -19,7 +19,7 @@ SnowflakeTableSchema: TypeAlias = SnowflakeTableSchemaV1Member | UnknownUnionMem
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnowflakeTableSchema) -> dict:
+def _serialize_json(value: SnowflakeTableSchema) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SnowflakeTableSchema: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: SnowflakeTableSchema) -> dict:
         import capo_cleanrooms.types.snowflake_table_schema_list
 
         return {
-            "v1": capo_cleanrooms.types.snowflake_table_schema_list.serialize_json(
+            "v1": capo_cleanrooms.types.snowflake_table_schema_list._serialize_json(
                 value["v1"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: SnowflakeTableSchema) -> dict:
         raise SerializationError("SnowflakeTableSchema: no variant present")
 
 
-def deserialize_json(data: dict) -> SnowflakeTableSchema:
+def _deserialize_json(data: dict) -> SnowflakeTableSchema:
     if data.get("v1") is not None:
         import capo_cleanrooms.types.snowflake_table_schema_list
 
         return {
-            "v1": capo_cleanrooms.types.snowflake_table_schema_list.deserialize_json(
+            "v1": capo_cleanrooms.types.snowflake_table_schema_list._deserialize_json(
                 data["v1"]
             )
         }

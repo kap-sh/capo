@@ -9,16 +9,16 @@ WeeklySettings: TypeAlias = list["capo_ssm_contacts.types.weekly_setting.WeeklyS
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WeeklySettings) -> list:
+def _serialize_aws_json_1_1(value: WeeklySettings) -> list:
     import capo_ssm_contacts.types.weekly_setting
 
     out: list = []
     for item in value:
-        out.append(capo_ssm_contacts.types.weekly_setting.serialize_aws_json_1_1(item))
+        out.append(capo_ssm_contacts.types.weekly_setting._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> WeeklySettings:
+def _deserialize_aws_json_1_1(data: list) -> WeeklySettings:
     import capo_ssm_contacts.types.weekly_setting
 
     out: WeeklySettings = []
@@ -26,6 +26,6 @@ def deserialize_aws_json_1_1(data: list) -> WeeklySettings:
         if item is None:
             continue
         out.append(
-            capo_ssm_contacts.types.weekly_setting.deserialize_aws_json_1_1(item)
+            capo_ssm_contacts.types.weekly_setting._deserialize_aws_json_1_1(item)
         )
     return out

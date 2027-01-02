@@ -11,24 +11,26 @@ AnalysisReportSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AnalysisReportSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> AnalysisReportSummaryList:
     import capo_pi.types.analysis_report_summary
 
     out: AnalysisReportSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_pi.types.analysis_report_summary.deserialize_aws_json_1_1(item))
+        out.append(
+            capo_pi.types.analysis_report_summary._deserialize_aws_json_1_1(item)
+        )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AnalysisReportSummaryList:
+def _deserialize_cbor(data: list) -> AnalysisReportSummaryList:
     import capo_pi.types.analysis_report_summary
 
     out: AnalysisReportSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_pi.types.analysis_report_summary.deserialize_cbor(item))
+        out.append(capo_pi.types.analysis_report_summary._deserialize_cbor(item))
     return out

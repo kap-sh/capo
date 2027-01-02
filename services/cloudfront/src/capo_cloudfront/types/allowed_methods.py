@@ -21,21 +21,21 @@ class AllowedMethods(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: AllowedMethods, parent: Element, tag: str) -> None:
+def _serialize_xml(value: AllowedMethods, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Quantity").text = str(value["quantity"])
     import capo_cloudfront.types.methods_list
 
-    capo_cloudfront.types.methods_list.serialize_xml(value["items"], el, "Items")
+    capo_cloudfront.types.methods_list._serialize_xml(value["items"], el, "Items")
     if "cached_methods" in value:
         import capo_cloudfront.types.cached_methods
 
-        capo_cloudfront.types.cached_methods.serialize_xml(
+        capo_cloudfront.types.cached_methods._serialize_xml(
             value["cached_methods"], el, "CachedMethods"
         )
 
 
-def deserialize_xml(el: Element) -> AllowedMethods:
+def _deserialize_xml(el: Element) -> AllowedMethods:
     out: AllowedMethods = {}  # type: ignore[typeddict-item]
     child_quantity = el.find("Quantity")
     if child_quantity is not None:
@@ -46,14 +46,14 @@ def deserialize_xml(el: Element) -> AllowedMethods:
     if child_items is not None:
         import capo_cloudfront.types.methods_list
 
-        out["items"] = capo_cloudfront.types.methods_list.deserialize_xml(child_items)
+        out["items"] = capo_cloudfront.types.methods_list._deserialize_xml(child_items)
     else:
         out["items"] = []
     child_cached_methods = el.find("CachedMethods")
     if child_cached_methods is not None:
         import capo_cloudfront.types.cached_methods
 
-        out["cached_methods"] = capo_cloudfront.types.cached_methods.deserialize_xml(
+        out["cached_methods"] = capo_cloudfront.types.cached_methods._deserialize_xml(
             child_cached_methods
         )
     return out

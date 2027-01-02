@@ -16,26 +16,26 @@ class LineageConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LineageConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: LineageConfiguration) -> dict:
     out: dict = {}
     if "crawler_lineage_settings" in value:
         import capo_glue.types.crawler_lineage_settings
 
         out["CrawlerLineageSettings"] = (
-            capo_glue.types.crawler_lineage_settings.serialize_aws_json_1_1(
+            capo_glue.types.crawler_lineage_settings._serialize_aws_json_1_1(
                 value["crawler_lineage_settings"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LineageConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> LineageConfiguration:
     out: LineageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CrawlerLineageSettings") is not None:
         import capo_glue.types.crawler_lineage_settings
 
         out["crawler_lineage_settings"] = (
-            capo_glue.types.crawler_lineage_settings.deserialize_aws_json_1_1(
+            capo_glue.types.crawler_lineage_settings._deserialize_aws_json_1_1(
                 data["CrawlerLineageSettings"]
             )
         )

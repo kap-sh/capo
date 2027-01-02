@@ -11,19 +11,19 @@ ImageCriterionList: TypeAlias = list["capo_ec2.types.image_criterion.ImageCriter
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ImageCriterionList:
+def _deserialize_ec2_query(el: Element) -> ImageCriterionList:
     import capo_ec2.types.image_criterion
 
     out: ImageCriterionList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.image_criterion.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.image_criterion._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> ImageCriterionList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> ImageCriterionList:
     import capo_ec2.types.image_criterion
 
     out: ImageCriterionList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.image_criterion.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.image_criterion._deserialize_ec2_query(child))
     return out

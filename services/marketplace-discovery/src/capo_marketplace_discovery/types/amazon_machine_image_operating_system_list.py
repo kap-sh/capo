@@ -11,7 +11,7 @@ AmazonMachineImageOperatingSystemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AmazonMachineImageOperatingSystemList:
+def _deserialize_json(data: list) -> AmazonMachineImageOperatingSystemList:
     import capo_marketplace_discovery.types.amazon_machine_image_operating_system
 
     out: AmazonMachineImageOperatingSystemList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AmazonMachineImageOperatingSystemList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.amazon_machine_image_operating_system.deserialize_json(
+            capo_marketplace_discovery.types.amazon_machine_image_operating_system._deserialize_json(
                 item
             )
         )

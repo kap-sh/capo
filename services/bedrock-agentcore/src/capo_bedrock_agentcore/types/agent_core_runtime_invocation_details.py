@@ -24,7 +24,7 @@ class AgentCoreRuntimeInvocationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentCoreRuntimeInvocationDetails:
+def _deserialize_json(data: dict) -> AgentCoreRuntimeInvocationDetails:
     out: AgentCoreRuntimeInvocationDetails = {}  # type: ignore[typeddict-item]
     if data.get("agentRuntimeEndpointArn") is not None:
         out["agent_runtime_endpoint_arn"] = data["agentRuntimeEndpointArn"]

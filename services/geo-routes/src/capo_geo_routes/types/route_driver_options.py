@@ -16,26 +16,26 @@ class RouteDriverOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteDriverOptions) -> dict:
+def _serialize_json(value: RouteDriverOptions) -> dict:
     out: dict = {}
     if "schedule" in value:
         import capo_geo_routes.types.route_driver_schedule_interval_list
 
         out["Schedule"] = (
-            capo_geo_routes.types.route_driver_schedule_interval_list.serialize_json(
+            capo_geo_routes.types.route_driver_schedule_interval_list._serialize_json(
                 value["schedule"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RouteDriverOptions) -> dict[str, Any]:
+def _redact_sensitive(value: RouteDriverOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "schedule" in value:
         import capo_geo_routes.types.route_driver_schedule_interval_list
 
         out["schedule"] = (
-            capo_geo_routes.types.route_driver_schedule_interval_list.redact_sensitive(
+            capo_geo_routes.types.route_driver_schedule_interval_list._redact_sensitive(
                 value["schedule"]
             )
         )

@@ -13,18 +13,18 @@ EgressOnlyInternetGatewayList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> EgressOnlyInternetGatewayList:
+def _deserialize_ec2_query(el: Element) -> EgressOnlyInternetGatewayList:
     import capo_ec2.types.egress_only_internet_gateway
 
     out: EgressOnlyInternetGatewayList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.egress_only_internet_gateway.deserialize_ec2_query(child)
+            capo_ec2.types.egress_only_internet_gateway._deserialize_ec2_query(child)
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> EgressOnlyInternetGatewayList:
     import capo_ec2.types.egress_only_internet_gateway
@@ -32,6 +32,6 @@ def deserialize_ec2_query_flat(
     out: EgressOnlyInternetGatewayList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.egress_only_internet_gateway.deserialize_ec2_query(child)
+            capo_ec2.types.egress_only_internet_gateway._deserialize_ec2_query(child)
         )
     return out

@@ -14,7 +14,7 @@ class ContactLensSentimentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContactLensSentimentConfiguration:
+def _deserialize_json(data: dict) -> ContactLensSentimentConfiguration:
     out: ContactLensSentimentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Behavior") is not None:
         out["behavior"] = data["Behavior"]

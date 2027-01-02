@@ -18,19 +18,19 @@ class ResourceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceConfig) -> dict:
+def _serialize_json(value: ResourceConfig) -> dict:
     out: dict = {}
     out["instanceCount"] = value.get("instance_count", 1)
     import capo_cleanroomsml.types.instance_type
 
-    out["instanceType"] = capo_cleanroomsml.types.instance_type.serialize_json(
+    out["instanceType"] = capo_cleanroomsml.types.instance_type._serialize_json(
         value["instance_type"]
     )
     out["volumeSizeInGB"] = value["volume_size_in_gb"]
     return out
 
 
-def deserialize_json(data: dict) -> ResourceConfig:
+def _deserialize_json(data: dict) -> ResourceConfig:
     out: ResourceConfig = {}  # type: ignore[typeddict-item]
     if data.get("instanceCount") is not None:
         out["instance_count"] = data["instanceCount"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> ResourceConfig:
     if data.get("instanceType") is not None:
         import capo_cleanroomsml.types.instance_type
 
-        out["instance_type"] = capo_cleanroomsml.types.instance_type.deserialize_json(
+        out["instance_type"] = capo_cleanroomsml.types.instance_type._deserialize_json(
             data["instanceType"]
         )
     else:

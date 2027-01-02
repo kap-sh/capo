@@ -108,7 +108,7 @@ class AgentCollaboratorResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.associate_agent_collaborator_request
 
-            return capo_bedrock_agent.types.associate_agent_collaborator_request.redact_sensitive(
+            return capo_bedrock_agent.types.associate_agent_collaborator_request._redact_sensitive(
                 input_
             )
 
@@ -117,11 +117,11 @@ class AgentCollaboratorResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.associate_agent_collaborator_response
 
-            return capo_bedrock_agent.types.associate_agent_collaborator_response.redact_sensitive(
+            return capo_bedrock_agent.types.associate_agent_collaborator_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "AssociateAgentCollaborator",
@@ -189,7 +189,7 @@ class AgentCollaboratorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateAgentCollaborator")
         )
         input_: capo_bedrock_agent.types.disassociate_agent_collaborator_request.DisassociateAgentCollaboratorRequest = {
@@ -249,11 +249,11 @@ class AgentCollaboratorResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.get_agent_collaborator_response
 
-            return capo_bedrock_agent.types.get_agent_collaborator_response.redact_sensitive(
+            return capo_bedrock_agent.types.get_agent_collaborator_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetAgentCollaborator", redact_output=_redact_output),
         )
@@ -316,11 +316,11 @@ class AgentCollaboratorResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.list_agent_collaborators_response
 
-            return capo_bedrock_agent.types.list_agent_collaborators_response.redact_sensitive(
+            return capo_bedrock_agent.types.list_agent_collaborators_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListAgentCollaborators", redact_output=_redact_output),
         )
@@ -396,7 +396,7 @@ class AgentCollaboratorResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.update_agent_collaborator_request
 
-            return capo_bedrock_agent.types.update_agent_collaborator_request.redact_sensitive(
+            return capo_bedrock_agent.types.update_agent_collaborator_request._redact_sensitive(
                 input_
             )
 
@@ -405,11 +405,11 @@ class AgentCollaboratorResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.update_agent_collaborator_response
 
-            return capo_bedrock_agent.types.update_agent_collaborator_response.redact_sensitive(
+            return capo_bedrock_agent.types.update_agent_collaborator_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAgentCollaborator",
@@ -499,7 +499,7 @@ class AsyncAgentCollaboratorResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.associate_agent_collaborator_request
 
-            return capo_bedrock_agent.types.associate_agent_collaborator_request.redact_sensitive(
+            return capo_bedrock_agent.types.associate_agent_collaborator_request._redact_sensitive(
                 input_
             )
 
@@ -508,11 +508,11 @@ class AsyncAgentCollaboratorResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.associate_agent_collaborator_response
 
-            return capo_bedrock_agent.types.associate_agent_collaborator_response.redact_sensitive(
+            return capo_bedrock_agent.types.associate_agent_collaborator_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "AssociateAgentCollaborator",
@@ -581,7 +581,7 @@ class AsyncAgentCollaboratorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateAgentCollaborator")
         )
         input_: capo_bedrock_agent.types.disassociate_agent_collaborator_request.DisassociateAgentCollaboratorRequest = {
@@ -642,11 +642,11 @@ class AsyncAgentCollaboratorResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.get_agent_collaborator_response
 
-            return capo_bedrock_agent.types.get_agent_collaborator_response.redact_sensitive(
+            return capo_bedrock_agent.types.get_agent_collaborator_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetAgentCollaborator", redact_output=_redact_output),
         )
@@ -710,11 +710,11 @@ class AsyncAgentCollaboratorResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.list_agent_collaborators_response
 
-            return capo_bedrock_agent.types.list_agent_collaborators_response.redact_sensitive(
+            return capo_bedrock_agent.types.list_agent_collaborators_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListAgentCollaborators", redact_output=_redact_output),
         )
@@ -791,7 +791,7 @@ class AsyncAgentCollaboratorResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.update_agent_collaborator_request
 
-            return capo_bedrock_agent.types.update_agent_collaborator_request.redact_sensitive(
+            return capo_bedrock_agent.types.update_agent_collaborator_request._redact_sensitive(
                 input_
             )
 
@@ -800,11 +800,11 @@ class AsyncAgentCollaboratorResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.update_agent_collaborator_response
 
-            return capo_bedrock_agent.types.update_agent_collaborator_response.redact_sensitive(
+            return capo_bedrock_agent.types.update_agent_collaborator_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAgentCollaborator",

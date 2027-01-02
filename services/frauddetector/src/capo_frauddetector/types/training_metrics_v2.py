@@ -26,13 +26,13 @@ class TrainingMetricsV2(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TrainingMetricsV2:
+def _deserialize_aws_json_1_1(data: dict) -> TrainingMetricsV2:
     out: TrainingMetricsV2 = {}  # type: ignore[typeddict-item]
     if data.get("ofi") is not None:
         import capo_frauddetector.types.ofi_training_metrics_value
 
         out["ofi"] = (
-            capo_frauddetector.types.ofi_training_metrics_value.deserialize_aws_json_1_1(
+            capo_frauddetector.types.ofi_training_metrics_value._deserialize_aws_json_1_1(
                 data["ofi"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingMetricsV2:
         import capo_frauddetector.types.tfi_training_metrics_value
 
         out["tfi"] = (
-            capo_frauddetector.types.tfi_training_metrics_value.deserialize_aws_json_1_1(
+            capo_frauddetector.types.tfi_training_metrics_value._deserialize_aws_json_1_1(
                 data["tfi"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingMetricsV2:
         import capo_frauddetector.types.ati_training_metrics_value
 
         out["ati"] = (
-            capo_frauddetector.types.ati_training_metrics_value.deserialize_aws_json_1_1(
+            capo_frauddetector.types.ati_training_metrics_value._deserialize_aws_json_1_1(
                 data["ati"]
             )
         )

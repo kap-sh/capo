@@ -13,19 +13,19 @@ inlinePolicyTemplateListType: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> inlinePolicyTemplateListType:
+def _deserialize_query(el: Element) -> inlinePolicyTemplateListType:
     import capo_iam.types.inline_policy
 
     out: inlinePolicyTemplateListType = []
     for child in el.findall("member"):
-        out.append(capo_iam.types.inline_policy.deserialize_query(child))
+        out.append(capo_iam.types.inline_policy._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> inlinePolicyTemplateListType:
+def _deserialize_query_flat(parent: Element, tag: str) -> inlinePolicyTemplateListType:
     import capo_iam.types.inline_policy
 
     out: inlinePolicyTemplateListType = []
     for child in parent.findall(tag):
-        out.append(capo_iam.types.inline_policy.deserialize_query(child))
+        out.append(capo_iam.types.inline_policy._deserialize_query(child))
     return out

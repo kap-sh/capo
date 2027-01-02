@@ -20,7 +20,7 @@ class ListFacetNamesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFacetNamesRequest) -> dict:
+def _serialize_json(value: ListFacetNamesRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]

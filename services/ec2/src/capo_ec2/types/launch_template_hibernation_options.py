@@ -16,7 +16,7 @@ class LaunchTemplateHibernationOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LaunchTemplateHibernationOptions:
+def _deserialize_ec2_query(el: Element) -> LaunchTemplateHibernationOptions:
     out: LaunchTemplateHibernationOptions = {}  # type: ignore[typeddict-item]
     child_configured = el.find("configured")
     if child_configured is not None:

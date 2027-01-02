@@ -14,13 +14,13 @@ class SpecificToolChoice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpecificToolChoice) -> dict:
+def _serialize_json(value: SpecificToolChoice) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     return out
 
 
-def deserialize_json(data: dict) -> SpecificToolChoice:
+def _deserialize_json(data: dict) -> SpecificToolChoice:
     out: SpecificToolChoice = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

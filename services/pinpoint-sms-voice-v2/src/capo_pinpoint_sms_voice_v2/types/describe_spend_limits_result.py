@@ -19,13 +19,13 @@ class DescribeSpendLimitsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeSpendLimitsResult:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeSpendLimitsResult:
     out: DescribeSpendLimitsResult = {}  # type: ignore[typeddict-item]
     if data.get("SpendLimits") is not None:
         import capo_pinpoint_sms_voice_v2.types.spend_limit_list
 
         out["spend_limits"] = (
-            capo_pinpoint_sms_voice_v2.types.spend_limit_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.spend_limit_list._deserialize_aws_json_1_0(
                 data["SpendLimits"]
             )
         )

@@ -11,7 +11,7 @@ DatasetPropertiesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DatasetPropertiesList:
+def _deserialize_aws_json_1_1(data: list) -> DatasetPropertiesList:
     import capo_comprehend.types.dataset_properties
 
     out: DatasetPropertiesList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> DatasetPropertiesList:
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.dataset_properties.deserialize_aws_json_1_1(item)
+            capo_comprehend.types.dataset_properties._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> DatasetPropertiesList:
+def _deserialize_cbor(data: list) -> DatasetPropertiesList:
     import capo_comprehend.types.dataset_properties
 
     out: DatasetPropertiesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_comprehend.types.dataset_properties.deserialize_cbor(item))
+        out.append(capo_comprehend.types.dataset_properties._deserialize_cbor(item))
     return out

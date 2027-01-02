@@ -16,20 +16,22 @@ class GetSpaceDataAccessOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetSpaceDataAccessOutput:
+def _deserialize_cbor(data: dict) -> GetSpaceDataAccessOutput:
     out: GetSpaceDataAccessOutput = {}  # type: ignore[typeddict-item]
     if data.get("credentials") is not None:
         import capo_cloudwatchomni.types.aws_credentials
 
-        out["credentials"] = capo_cloudwatchomni.types.aws_credentials.deserialize_cbor(
-            data["credentials"]
+        out["credentials"] = (
+            capo_cloudwatchomni.types.aws_credentials._deserialize_cbor(
+                data["credentials"]
+            )
         )
     else:
         raise DeserializationError("GetSpaceDataAccessOutput.credentials required")
     return out
 
 
-def redact_sensitive(value: GetSpaceDataAccessOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetSpaceDataAccessOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials" in value:
         out["credentials"] = "*** Sensitive Data Redacted ***"

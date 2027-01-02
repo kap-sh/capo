@@ -23,7 +23,7 @@ class ListIdentityProvidersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIdentityProvidersRequest) -> dict:
+def _serialize_json(value: ListIdentityProvidersRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -31,7 +31,7 @@ def serialize_json(value: ListIdentityProvidersRequest) -> dict:
         import capo_license_manager_user_subscriptions.types.filter_list
 
         out["Filters"] = (
-            capo_license_manager_user_subscriptions.types.filter_list.serialize_json(
+            capo_license_manager_user_subscriptions.types.filter_list._serialize_json(
                 value["filters"]
             )
         )

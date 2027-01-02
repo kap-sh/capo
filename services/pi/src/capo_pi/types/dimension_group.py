@@ -20,13 +20,13 @@ class DimensionGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DimensionGroup) -> dict:
+def _serialize_aws_json_1_1(value: DimensionGroup) -> dict:
     out: dict = {}
     out["Group"] = value["group"]
     if "dimensions" in value:
         import capo_pi.types.sanitized_string_list
 
-        out["Dimensions"] = capo_pi.types.sanitized_string_list.serialize_aws_json_1_1(
+        out["Dimensions"] = capo_pi.types.sanitized_string_list._serialize_aws_json_1_1(
             value["dimensions"]
         )
     if "limit" in value:
@@ -35,13 +35,13 @@ def serialize_aws_json_1_1(value: DimensionGroup) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DimensionGroup) -> dict:
+def _serialize_cbor(value: DimensionGroup) -> dict:
     out: dict = {}
     out["Group"] = value["group"]
     if "dimensions" in value:
         import capo_pi.types.sanitized_string_list
 
-        out["Dimensions"] = capo_pi.types.sanitized_string_list.serialize_cbor(
+        out["Dimensions"] = capo_pi.types.sanitized_string_list._serialize_cbor(
             value["dimensions"]
         )
     if "limit" in value:

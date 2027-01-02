@@ -32,7 +32,7 @@ class NetworkInterfacePermission(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NetworkInterfacePermission:
+def _deserialize_ec2_query(el: Element) -> NetworkInterfacePermission:
     out: NetworkInterfacePermission = {}  # type: ignore[typeddict-item]
     child_network_interface_permission_id = el.find("networkInterfacePermissionId")
     if child_network_interface_permission_id is not None:
@@ -53,7 +53,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInterfacePermission:
         import capo_ec2.types.interface_permission_type
 
         out["permission"] = (
-            capo_ec2.types.interface_permission_type.deserialize_ec2_query(
+            capo_ec2.types.interface_permission_type._deserialize_ec2_query(
                 child_permission
             )
         )
@@ -62,7 +62,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInterfacePermission:
         import capo_ec2.types.network_interface_permission_state
 
         out["permission_state"] = (
-            capo_ec2.types.network_interface_permission_state.deserialize_ec2_query(
+            capo_ec2.types.network_interface_permission_state._deserialize_ec2_query(
                 child_permission_state
             )
         )

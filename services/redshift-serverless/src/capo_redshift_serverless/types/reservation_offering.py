@@ -32,7 +32,7 @@ class ReservationOffering(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReservationOffering:
+def _deserialize_aws_json_1_1(data: dict) -> ReservationOffering:
     out: ReservationOffering = {}  # type: ignore[typeddict-item]
     if data.get("offeringId") is not None:
         out["offering_id"] = data["offeringId"]

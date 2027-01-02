@@ -46,13 +46,13 @@ class UpdateProvisioningPreferences(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateProvisioningPreferences) -> dict:
+def _serialize_aws_json_1_1(value: UpdateProvisioningPreferences) -> dict:
     out: dict = {}
     if "stack_set_accounts" in value:
         import capo_service_catalog.types.stack_set_accounts
 
         out["StackSetAccounts"] = (
-            capo_service_catalog.types.stack_set_accounts.serialize_aws_json_1_1(
+            capo_service_catalog.types.stack_set_accounts._serialize_aws_json_1_1(
                 value["stack_set_accounts"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: UpdateProvisioningPreferences) -> dict:
         import capo_service_catalog.types.stack_set_regions
 
         out["StackSetRegions"] = (
-            capo_service_catalog.types.stack_set_regions.serialize_aws_json_1_1(
+            capo_service_catalog.types.stack_set_regions._serialize_aws_json_1_1(
                 value["stack_set_regions"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_aws_json_1_1(value: UpdateProvisioningPreferences) -> dict:
         import capo_service_catalog.types.stack_set_operation_type
 
         out["StackSetOperationType"] = (
-            capo_service_catalog.types.stack_set_operation_type.serialize_aws_json_1_1(
+            capo_service_catalog.types.stack_set_operation_type._serialize_aws_json_1_1(
                 value["stack_set_operation_type"]
             )
         )
@@ -90,13 +90,13 @@ def serialize_aws_json_1_1(value: UpdateProvisioningPreferences) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateProvisioningPreferences) -> dict:
+def _serialize_cbor(value: UpdateProvisioningPreferences) -> dict:
     out: dict = {}
     if "stack_set_accounts" in value:
         import capo_service_catalog.types.stack_set_accounts
 
         out["StackSetAccounts"] = (
-            capo_service_catalog.types.stack_set_accounts.serialize_cbor(
+            capo_service_catalog.types.stack_set_accounts._serialize_cbor(
                 value["stack_set_accounts"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_cbor(value: UpdateProvisioningPreferences) -> dict:
         import capo_service_catalog.types.stack_set_regions
 
         out["StackSetRegions"] = (
-            capo_service_catalog.types.stack_set_regions.serialize_cbor(
+            capo_service_catalog.types.stack_set_regions._serialize_cbor(
                 value["stack_set_regions"]
             )
         )
@@ -126,7 +126,7 @@ def serialize_cbor(value: UpdateProvisioningPreferences) -> dict:
         import capo_service_catalog.types.stack_set_operation_type
 
         out["StackSetOperationType"] = (
-            capo_service_catalog.types.stack_set_operation_type.serialize_cbor(
+            capo_service_catalog.types.stack_set_operation_type._serialize_cbor(
                 value["stack_set_operation_type"]
             )
         )

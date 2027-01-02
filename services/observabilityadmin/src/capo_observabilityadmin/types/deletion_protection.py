@@ -7,9 +7,9 @@ DeletionProtection: TypeAlias = Literal["ENABLED",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletionProtection) -> str:
+def _serialize_json(value: DeletionProtection) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DeletionProtection:
+def _deserialize_json(data: str) -> DeletionProtection:
     return cast(DeletionProtection, data)

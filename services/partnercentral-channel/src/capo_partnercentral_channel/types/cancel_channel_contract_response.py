@@ -16,13 +16,13 @@ class CancelChannelContractResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CancelChannelContractResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CancelChannelContractResponse:
     out: CancelChannelContractResponse = {}  # type: ignore[typeddict-item]
     if data.get("channelContractDetail") is not None:
         import capo_partnercentral_channel.types.cancel_channel_contract_detail
 
         out["channel_contract_detail"] = (
-            capo_partnercentral_channel.types.cancel_channel_contract_detail.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.cancel_channel_contract_detail._deserialize_aws_json_1_0(
                 data["channelContractDetail"]
             )
         )

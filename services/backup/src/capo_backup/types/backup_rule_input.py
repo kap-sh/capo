@@ -58,7 +58,7 @@ class BackupRuleInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackupRuleInput) -> dict:
+def _serialize_json(value: BackupRuleInput) -> dict:
     out: dict = {}
     out["RuleName"] = value["rule_name"]
     out["TargetBackupVaultName"] = value["target_backup_vault_name"]
@@ -75,19 +75,19 @@ def serialize_json(value: BackupRuleInput) -> dict:
     if "lifecycle" in value:
         import capo_backup.types.lifecycle
 
-        out["Lifecycle"] = capo_backup.types.lifecycle.serialize_json(
+        out["Lifecycle"] = capo_backup.types.lifecycle._serialize_json(
             value["lifecycle"]
         )
     if "recovery_point_tags" in value:
         import capo_backup.types.tags
 
-        out["RecoveryPointTags"] = capo_backup.types.tags.serialize_json(
+        out["RecoveryPointTags"] = capo_backup.types.tags._serialize_json(
             value["recovery_point_tags"]
         )
     if "copy_actions" in value:
         import capo_backup.types.copy_actions
 
-        out["CopyActions"] = capo_backup.types.copy_actions.serialize_json(
+        out["CopyActions"] = capo_backup.types.copy_actions._serialize_json(
             value["copy_actions"]
         )
     if "enable_continuous_backup" in value:
@@ -97,27 +97,27 @@ def serialize_json(value: BackupRuleInput) -> dict:
     if "index_actions" in value:
         import capo_backup.types.index_actions
 
-        out["IndexActions"] = capo_backup.types.index_actions.serialize_json(
+        out["IndexActions"] = capo_backup.types.index_actions._serialize_json(
             value["index_actions"]
         )
     if "scan_actions" in value:
         import capo_backup.types.scan_actions
 
-        out["ScanActions"] = capo_backup.types.scan_actions.serialize_json(
+        out["ScanActions"] = capo_backup.types.scan_actions._serialize_json(
             value["scan_actions"]
         )
     if "local_backup_configuration" in value:
         import capo_backup.types.local_backup_configuration
 
         out["LocalBackupConfiguration"] = (
-            capo_backup.types.local_backup_configuration.serialize_json(
+            capo_backup.types.local_backup_configuration._serialize_json(
                 value["local_backup_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: BackupRuleInput) -> dict[str, Any]:
+def _redact_sensitive(value: BackupRuleInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "recovery_point_tags" in value:
         out["recovery_point_tags"] = "*** Sensitive Data Redacted ***"

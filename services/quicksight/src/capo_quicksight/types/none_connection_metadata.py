@@ -14,7 +14,7 @@ class NoneConnectionMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NoneConnectionMetadata) -> dict:
+def _serialize_json(value: NoneConnectionMetadata) -> dict:
     out: dict = {}
     out["BaseEndpoint"] = value["base_endpoint"]
     return out

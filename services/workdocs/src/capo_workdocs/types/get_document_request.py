@@ -22,12 +22,12 @@ class GetDocumentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDocumentRequest) -> dict:
+def _serialize_json(value: GetDocumentRequest) -> dict:
     out: dict = {}
     return out
 
 
-def redact_sensitive(value: GetDocumentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GetDocumentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:
         out["authentication_token"] = "*** Sensitive Data Redacted ***"

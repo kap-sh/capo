@@ -6,5 +6,5 @@ BotType: TypeAlias = Literal["ChatBot",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> BotType:
+def _deserialize_json(data: str) -> BotType:
     return cast(BotType, data)

@@ -10,5 +10,5 @@ FieldNameString: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldNameString) -> str:
+def _serialize_json(value: FieldNameString) -> str:
     return value

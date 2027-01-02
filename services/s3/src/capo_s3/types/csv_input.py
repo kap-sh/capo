@@ -38,12 +38,12 @@ class CSVInput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CSVInput, parent: Element, tag: str) -> None:
+def _serialize_xml(value: CSVInput, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "file_header_info" in value:
         import capo_s3.types.file_header_info
 
-        capo_s3.types.file_header_info.serialize_xml(
+        capo_s3.types.file_header_info._serialize_xml(
             value["file_header_info"], el, "FileHeaderInfo"
         )
     if "comments" in value:

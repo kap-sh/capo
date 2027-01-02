@@ -11,14 +11,14 @@ class InvoiceBillingPeriod(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InvoiceBillingPeriod) -> dict:
+def _serialize_aws_json_1_0(value: InvoiceBillingPeriod) -> dict:
     out: dict = {}
     out["month"] = value["month"]
     out["year"] = value["year"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> InvoiceBillingPeriod:
+def _deserialize_aws_json_1_0(data: dict) -> InvoiceBillingPeriod:
     out: InvoiceBillingPeriod = {}  # type: ignore[typeddict-item]
     if data.get("month") is not None:
         out["month"] = data["month"]
@@ -32,14 +32,14 @@ def deserialize_aws_json_1_0(data: dict) -> InvoiceBillingPeriod:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InvoiceBillingPeriod) -> dict:
+def _serialize_cbor(value: InvoiceBillingPeriod) -> dict:
     out: dict = {}
     out["month"] = value["month"]
     out["year"] = value["year"]
     return out
 
 
-def deserialize_cbor(data: dict) -> InvoiceBillingPeriod:
+def _deserialize_cbor(data: dict) -> InvoiceBillingPeriod:
     out: InvoiceBillingPeriod = {}  # type: ignore[typeddict-item]
     if data.get("month") is not None:
         out["month"] = data["month"]

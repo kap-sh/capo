@@ -86,7 +86,7 @@ class SecondaryInterface(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SecondaryInterface:
+def _deserialize_ec2_query(el: Element) -> SecondaryInterface:
     out: SecondaryInterface = {}  # type: ignore[typeddict-item]
     child_availability_zone = el.find("availabilityZone")
     if child_availability_zone is not None:
@@ -99,7 +99,7 @@ def deserialize_ec2_query(el: Element) -> SecondaryInterface:
         import capo_ec2.types.secondary_interface_attachment
 
         out["attachment"] = (
-            capo_ec2.types.secondary_interface_attachment.deserialize_ec2_query(
+            capo_ec2.types.secondary_interface_attachment._deserialize_ec2_query(
                 child_attachment
             )
         )
@@ -114,7 +114,7 @@ def deserialize_ec2_query(el: Element) -> SecondaryInterface:
         import capo_ec2.types.secondary_interface_ipv4_address_list
 
         out["private_ipv4_addresses"] = (
-            capo_ec2.types.secondary_interface_ipv4_address_list.deserialize_ec2_query(
+            capo_ec2.types.secondary_interface_ipv4_address_list._deserialize_ec2_query(
                 child_private_ipv4_addresses
             )
         )
@@ -129,7 +129,7 @@ def deserialize_ec2_query(el: Element) -> SecondaryInterface:
         import capo_ec2.types.secondary_interface_type
 
         out["secondary_interface_type"] = (
-            capo_ec2.types.secondary_interface_type.deserialize_ec2_query(
+            capo_ec2.types.secondary_interface_type._deserialize_ec2_query(
                 child_secondary_interface_type
             )
         )
@@ -144,7 +144,7 @@ def deserialize_ec2_query(el: Element) -> SecondaryInterface:
         import capo_ec2.types.secondary_network_type
 
         out["secondary_network_type"] = (
-            capo_ec2.types.secondary_network_type.deserialize_ec2_query(
+            capo_ec2.types.secondary_network_type._deserialize_ec2_query(
                 child_secondary_network_type
             )
         )
@@ -157,20 +157,22 @@ def deserialize_ec2_query(el: Element) -> SecondaryInterface:
     if child_status is not None:
         import capo_ec2.types.secondary_interface_status
 
-        out["status"] = capo_ec2.types.secondary_interface_status.deserialize_ec2_query(
-            child_status
+        out["status"] = (
+            capo_ec2.types.secondary_interface_status._deserialize_ec2_query(
+                child_status
+            )
         )
     child_tags = el.find("tagSet")
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_ipv6_addresses = el.find("ipv6AddressSet")
     if child_ipv6_addresses is not None:
         import capo_ec2.types.secondary_interface_ipv6_address_list
 
         out["ipv6_addresses"] = (
-            capo_ec2.types.secondary_interface_ipv6_address_list.deserialize_ec2_query(
+            capo_ec2.types.secondary_interface_ipv6_address_list._deserialize_ec2_query(
                 child_ipv6_addresses
             )
         )
@@ -179,7 +181,7 @@ def deserialize_ec2_query(el: Element) -> SecondaryInterface:
         import capo_ec2.types.secondary_interface_vlan_mode
 
         out["vlan_mode"] = (
-            capo_ec2.types.secondary_interface_vlan_mode.deserialize_ec2_query(
+            capo_ec2.types.secondary_interface_vlan_mode._deserialize_ec2_query(
                 child_vlan_mode
             )
         )

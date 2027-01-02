@@ -16,13 +16,13 @@ class AutomatedReasoningPolicyUpdateVariableMutation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyUpdateVariableMutation:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyUpdateVariableMutation:
     out: AutomatedReasoningPolicyUpdateVariableMutation = {}  # type: ignore[typeddict-item]
     if data.get("variable") is not None:
         import capo_bedrock.types.automated_reasoning_policy_definition_variable
 
         out["variable"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_variable.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_definition_variable._deserialize_json(
                 data["variable"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyUpdateVariableMutati
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AutomatedReasoningPolicyUpdateVariableMutation,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -41,7 +41,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_definition_variable
 
         out["variable"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_variable.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_definition_variable._redact_sensitive(
                 value["variable"]
             )
         )

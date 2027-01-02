@@ -21,14 +21,14 @@ class ServiceId(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceId:
+def _deserialize_json(data: dict) -> ServiceId:
     out: ServiceId = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Names") is not None:
         import capo_xray.types.service_names
 
-        out["names"] = capo_xray.types.service_names.deserialize_json(data["Names"])
+        out["names"] = capo_xray.types.service_names._deserialize_json(data["Names"])
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
     if data.get("Type") is not None:

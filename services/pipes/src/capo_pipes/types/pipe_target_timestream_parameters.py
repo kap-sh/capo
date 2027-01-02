@@ -39,7 +39,7 @@ class PipeTargetTimestreamParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipeTargetTimestreamParameters) -> dict:
+def _serialize_json(value: PipeTargetTimestreamParameters) -> dict:
     out: dict = {}
     out["TimeValue"] = value["time_value"]
     if "epoch_time_unit" in value:
@@ -51,14 +51,14 @@ def serialize_json(value: PipeTargetTimestreamParameters) -> dict:
     out["VersionValue"] = value["version_value"]
     import capo_pipes.types.dimension_mappings
 
-    out["DimensionMappings"] = capo_pipes.types.dimension_mappings.serialize_json(
+    out["DimensionMappings"] = capo_pipes.types.dimension_mappings._serialize_json(
         value["dimension_mappings"]
     )
     if "single_measure_mappings" in value:
         import capo_pipes.types.single_measure_mappings
 
         out["SingleMeasureMappings"] = (
-            capo_pipes.types.single_measure_mappings.serialize_json(
+            capo_pipes.types.single_measure_mappings._serialize_json(
                 value["single_measure_mappings"]
             )
         )
@@ -66,14 +66,14 @@ def serialize_json(value: PipeTargetTimestreamParameters) -> dict:
         import capo_pipes.types.multi_measure_mappings
 
         out["MultiMeasureMappings"] = (
-            capo_pipes.types.multi_measure_mappings.serialize_json(
+            capo_pipes.types.multi_measure_mappings._serialize_json(
                 value["multi_measure_mappings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PipeTargetTimestreamParameters:
+def _deserialize_json(data: dict) -> PipeTargetTimestreamParameters:
     out: PipeTargetTimestreamParameters = {}  # type: ignore[typeddict-item]
     if data.get("TimeValue") is not None:
         out["time_value"] = data["TimeValue"]
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> PipeTargetTimestreamParameters:
         import capo_pipes.types.dimension_mappings
 
         out["dimension_mappings"] = (
-            capo_pipes.types.dimension_mappings.deserialize_json(
+            capo_pipes.types.dimension_mappings._deserialize_json(
                 data["DimensionMappings"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> PipeTargetTimestreamParameters:
         import capo_pipes.types.single_measure_mappings
 
         out["single_measure_mappings"] = (
-            capo_pipes.types.single_measure_mappings.deserialize_json(
+            capo_pipes.types.single_measure_mappings._deserialize_json(
                 data["SingleMeasureMappings"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> PipeTargetTimestreamParameters:
         import capo_pipes.types.multi_measure_mappings
 
         out["multi_measure_mappings"] = (
-            capo_pipes.types.multi_measure_mappings.deserialize_json(
+            capo_pipes.types.multi_measure_mappings._deserialize_json(
                 data["MultiMeasureMappings"]
             )
         )

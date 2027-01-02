@@ -29,7 +29,7 @@ class SdiSourceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SdiSourceSummary:
+def _deserialize_json(data: dict) -> SdiSourceSummary:
     out: SdiSourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -38,13 +38,13 @@ def deserialize_json(data: dict) -> SdiSourceSummary:
     if data.get("inputs") is not None:
         import capo_medialive.types.__list_of__string
 
-        out["inputs"] = capo_medialive.types.__list_of__string.deserialize_json(
+        out["inputs"] = capo_medialive.types.__list_of__string._deserialize_json(
             data["inputs"]
         )
     if data.get("mode") is not None:
         import capo_medialive.types.sdi_source_mode
 
-        out["mode"] = capo_medialive.types.sdi_source_mode.deserialize_json(
+        out["mode"] = capo_medialive.types.sdi_source_mode._deserialize_json(
             data["mode"]
         )
     if data.get("name") is not None:
@@ -52,13 +52,13 @@ def deserialize_json(data: dict) -> SdiSourceSummary:
     if data.get("state") is not None:
         import capo_medialive.types.sdi_source_state
 
-        out["state"] = capo_medialive.types.sdi_source_state.deserialize_json(
+        out["state"] = capo_medialive.types.sdi_source_state._deserialize_json(
             data["state"]
         )
     if data.get("type") is not None:
         import capo_medialive.types.sdi_source_type
 
-        out["type"] = capo_medialive.types.sdi_source_type.deserialize_json(
+        out["type"] = capo_medialive.types.sdi_source_type._deserialize_json(
             data["type"]
         )
     return out

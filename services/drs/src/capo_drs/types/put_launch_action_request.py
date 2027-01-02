@@ -36,7 +36,7 @@ class PutLaunchActionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutLaunchActionRequest) -> dict:
+def _serialize_json(value: PutLaunchActionRequest) -> dict:
     out: dict = {}
     out["resourceId"] = value["resource_id"]
     out["actionCode"] = value["action_code"]
@@ -50,7 +50,7 @@ def serialize_json(value: PutLaunchActionRequest) -> dict:
     if "parameters" in value:
         import capo_drs.types.launch_action_parameters
 
-        out["parameters"] = capo_drs.types.launch_action_parameters.serialize_json(
+        out["parameters"] = capo_drs.types.launch_action_parameters._serialize_json(
             value["parameters"]
         )
     out["description"] = value["description"]

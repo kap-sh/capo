@@ -13,21 +13,21 @@ ParameterMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ParameterMap) -> dict:
+def _serialize_json(input_to_serialize: ParameterMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_bedrock_agent.types.parameter_detail
 
-        out[key] = capo_bedrock_agent.types.parameter_detail.serialize_json(value)
+        out[key] = capo_bedrock_agent.types.parameter_detail._serialize_json(value)
     return out
 
 
-def deserialize_json(data: dict) -> ParameterMap:
+def _deserialize_json(data: dict) -> ParameterMap:
     out: ParameterMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_bedrock_agent.types.parameter_detail
 
-        out[key] = capo_bedrock_agent.types.parameter_detail.deserialize_json(value)
+        out[key] = capo_bedrock_agent.types.parameter_detail._deserialize_json(value)
     return out

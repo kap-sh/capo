@@ -10,5 +10,5 @@ DataIntegrationFlowExecutionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DataIntegrationFlowExecutionStatus:
+def _deserialize_json(data: str) -> DataIntegrationFlowExecutionStatus:
     return cast(DataIntegrationFlowExecutionStatus, data)

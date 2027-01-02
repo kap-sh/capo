@@ -38,7 +38,7 @@ class RevenueAttributionAllocationErrorDetail(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RevenueAttributionAllocationErrorDetail:
+def _deserialize_cbor(data: dict) -> RevenueAttributionAllocationErrorDetail:
     out: RevenueAttributionAllocationErrorDetail = {}  # type: ignore[typeddict-item]
     if data.get("RevenueAttributionAllocationId") is not None:
         out["revenue_attribution_allocation_id"] = data[
@@ -48,7 +48,7 @@ def deserialize_cbor(data: dict) -> RevenueAttributionAllocationErrorDetail:
         import capo_partnercentral_revenue_measurement.types.entity_type
 
         out["entity_type"] = (
-            capo_partnercentral_revenue_measurement.types.entity_type.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.entity_type._deserialize_cbor(
                 data["EntityType"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_cbor(data: dict) -> RevenueAttributionAllocationErrorDetail:
         import capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_action
 
         out["action"] = (
-            capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_action.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_action._deserialize_cbor(
                 data["Action"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_cbor(data: dict) -> RevenueAttributionAllocationErrorDetail:
         import capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_error_code
 
         out["error_code"] = (
-            capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_error_code.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_error_code._deserialize_cbor(
                 data["ErrorCode"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_cbor(data: dict) -> RevenueAttributionAllocationErrorDetail:
     return out
 
 
-def redact_sensitive(value: RevenueAttributionAllocationErrorDetail) -> dict[str, Any]:
+def _redact_sensitive(value: RevenueAttributionAllocationErrorDetail) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customer_aws_account_id" in value:
         out["customer_aws_account_id"] = "*** Sensitive Data Redacted ***"

@@ -11,10 +11,10 @@ SearchFilterExpressions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchFilterExpressions) -> list:
+def _serialize_json(value: SearchFilterExpressions) -> list:
     import capo_deadline.types.search_filter_expression
 
     out: list = []
     for item in value:
-        out.append(capo_deadline.types.search_filter_expression.serialize_json(item))
+        out.append(capo_deadline.types.search_filter_expression._serialize_json(item))
     return out

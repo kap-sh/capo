@@ -19,7 +19,7 @@ class ListCoverageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCoverageResponse:
+def _deserialize_json(data: dict) -> ListCoverageResponse:
     out: ListCoverageResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListCoverageResponse:
         import capo_inspector2.types.covered_resources
 
         out["covered_resources"] = (
-            capo_inspector2.types.covered_resources.deserialize_json(
+            capo_inspector2.types.covered_resources._deserialize_json(
                 data["coveredResources"]
             )
         )

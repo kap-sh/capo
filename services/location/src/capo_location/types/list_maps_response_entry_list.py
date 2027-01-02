@@ -11,21 +11,21 @@ ListMapsResponseEntryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListMapsResponseEntryList:
+def _deserialize_json(data: list) -> ListMapsResponseEntryList:
     import capo_location.types.list_maps_response_entry
 
     out: ListMapsResponseEntryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_location.types.list_maps_response_entry.deserialize_json(item))
+        out.append(capo_location.types.list_maps_response_entry._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: ListMapsResponseEntryList) -> list[Any]:
+def _redact_sensitive(value: ListMapsResponseEntryList) -> list[Any]:
     import capo_location.types.list_maps_response_entry
 
     return [
-        capo_location.types.list_maps_response_entry.redact_sensitive(item)
+        capo_location.types.list_maps_response_entry._redact_sensitive(item)
         for item in value
     ]

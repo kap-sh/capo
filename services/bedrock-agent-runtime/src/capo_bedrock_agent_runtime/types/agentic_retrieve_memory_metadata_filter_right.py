@@ -23,7 +23,7 @@ AgenticRetrieveMemoryMetadataFilterRight: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveMemoryMetadataFilterRight) -> dict:
+def _serialize_json(value: AgenticRetrieveMemoryMetadataFilterRight) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AgenticRetrieveMemoryMetadataFilterRight: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: AgenticRetrieveMemoryMetadataFilterRight) -> dict:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_memory_metadata_value
 
         return {
-            "metadataValue": capo_bedrock_agent_runtime.types.agentic_retrieve_memory_metadata_value.serialize_json(
+            "metadataValue": capo_bedrock_agent_runtime.types.agentic_retrieve_memory_metadata_value._serialize_json(
                 value["metadataValue"]
             )
         }

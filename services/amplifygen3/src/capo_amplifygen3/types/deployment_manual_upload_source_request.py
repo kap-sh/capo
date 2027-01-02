@@ -17,12 +17,12 @@ class DeploymentManualUploadSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentManualUploadSourceRequest) -> dict:
+def _serialize_json(value: DeploymentManualUploadSourceRequest) -> dict:
     out: dict = {}
     out["SourceUploadId"] = value["source_upload_id"]
     import capo_amplifygen3.types.source_type
 
-    out["SourceType"] = capo_amplifygen3.types.source_type.serialize_json(
+    out["SourceType"] = capo_amplifygen3.types.source_type._serialize_json(
         value["source_type"]
     )
     return out

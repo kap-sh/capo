@@ -10,10 +10,10 @@ class SimplePrefix(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: SimplePrefix, parent: Element, tag: str) -> None:
+def _serialize_xml(value: SimplePrefix, parent: Element, tag: str) -> None:
     SubElement(parent, tag)
 
 
-def deserialize_xml(el: Element) -> SimplePrefix:
+def _deserialize_xml(el: Element) -> SimplePrefix:
     out: SimplePrefix = {}  # type: ignore[typeddict-item]
     return out

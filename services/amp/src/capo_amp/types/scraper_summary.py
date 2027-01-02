@@ -54,7 +54,7 @@ class ScraperSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScraperSummary:
+def _deserialize_json(data: dict) -> ScraperSummary:
     out: ScraperSummary = {}  # type: ignore[typeddict-item]
     if data.get("alias") is not None:
         out["alias"] = data["alias"]
@@ -73,13 +73,13 @@ def deserialize_json(data: dict) -> ScraperSummary:
     if data.get("status") is not None:
         import capo_amp.types.scraper_status
 
-        out["status"] = capo_amp.types.scraper_status.deserialize_json(data["status"])
+        out["status"] = capo_amp.types.scraper_status._deserialize_json(data["status"])
     else:
         raise DeserializationError("ScraperSummary.status required")
     if data.get("createdAt") is not None:
         import capo_amp.types._prelude.timestamp
 
-        out["created_at"] = capo_amp.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_amp.types._prelude.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> ScraperSummary:
     if data.get("lastModifiedAt") is not None:
         import capo_amp.types._prelude.timestamp
 
-        out["last_modified_at"] = capo_amp.types._prelude.timestamp.deserialize_json(
+        out["last_modified_at"] = capo_amp.types._prelude.timestamp._deserialize_json(
             data["lastModifiedAt"]
         )
     else:
@@ -101,19 +101,19 @@ def deserialize_json(data: dict) -> ScraperSummary:
     if data.get("tags") is not None:
         import capo_amp.types.tag_map
 
-        out["tags"] = capo_amp.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_amp.types.tag_map._deserialize_json(data["tags"])
     if data.get("statusReason") is not None:
         out["status_reason"] = data["statusReason"]
     if data.get("source") is not None:
         import capo_amp.types.source
 
-        out["source"] = capo_amp.types.source.deserialize_json(data["source"])
+        out["source"] = capo_amp.types.source._deserialize_json(data["source"])
     else:
         out["source"] = {"$unknown": {"name": ""}}
     if data.get("destination") is not None:
         import capo_amp.types.destination
 
-        out["destination"] = capo_amp.types.destination.deserialize_json(
+        out["destination"] = capo_amp.types.destination._deserialize_json(
             data["destination"]
         )
     else:
@@ -121,13 +121,13 @@ def deserialize_json(data: dict) -> ScraperSummary:
     if data.get("roleConfiguration") is not None:
         import capo_amp.types.role_configuration
 
-        out["role_configuration"] = capo_amp.types.role_configuration.deserialize_json(
+        out["role_configuration"] = capo_amp.types.role_configuration._deserialize_json(
             data["roleConfiguration"]
         )
     if data.get("exporters") is not None:
         import capo_amp.types.exporter_list
 
-        out["exporters"] = capo_amp.types.exporter_list.deserialize_json(
+        out["exporters"] = capo_amp.types.exporter_list._deserialize_json(
             data["exporters"]
         )
     return out

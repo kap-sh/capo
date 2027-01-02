@@ -11,5 +11,5 @@ PrivateConnectionSubnetIds: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivateConnectionSubnetIds) -> list:
+def _serialize_json(value: PrivateConnectionSubnetIds) -> list:
     return list(value)

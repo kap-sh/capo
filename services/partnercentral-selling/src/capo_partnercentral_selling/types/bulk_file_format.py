@@ -7,9 +7,9 @@ BulkFileFormat: TypeAlias = Literal["CSV",]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BulkFileFormat) -> str:
+def _serialize_aws_json_1_0(value: BulkFileFormat) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> BulkFileFormat:
+def _deserialize_aws_json_1_0(data: str) -> BulkFileFormat:
     return cast(BulkFileFormat, data)

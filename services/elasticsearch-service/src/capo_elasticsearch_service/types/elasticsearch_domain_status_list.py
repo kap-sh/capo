@@ -11,7 +11,7 @@ ElasticsearchDomainStatusList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ElasticsearchDomainStatusList:
+def _deserialize_json(data: list) -> ElasticsearchDomainStatusList:
     import capo_elasticsearch_service.types.elasticsearch_domain_status
 
     out: ElasticsearchDomainStatusList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ElasticsearchDomainStatusList:
         if item is None:
             continue
         out.append(
-            capo_elasticsearch_service.types.elasticsearch_domain_status.deserialize_json(
+            capo_elasticsearch_service.types.elasticsearch_domain_status._deserialize_json(
                 item
             )
         )

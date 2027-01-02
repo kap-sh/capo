@@ -16,26 +16,26 @@ class PluginVisualOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PluginVisualOptions) -> dict:
+def _serialize_json(value: PluginVisualOptions) -> dict:
     out: dict = {}
     if "visual_properties" in value:
         import capo_quicksight.types.plugin_visual_properties_list
 
         out["VisualProperties"] = (
-            capo_quicksight.types.plugin_visual_properties_list.serialize_json(
+            capo_quicksight.types.plugin_visual_properties_list._serialize_json(
                 value["visual_properties"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PluginVisualOptions:
+def _deserialize_json(data: dict) -> PluginVisualOptions:
     out: PluginVisualOptions = {}  # type: ignore[typeddict-item]
     if data.get("VisualProperties") is not None:
         import capo_quicksight.types.plugin_visual_properties_list
 
         out["visual_properties"] = (
-            capo_quicksight.types.plugin_visual_properties_list.deserialize_json(
+            capo_quicksight.types.plugin_visual_properties_list._deserialize_json(
                 data["VisualProperties"]
             )
         )

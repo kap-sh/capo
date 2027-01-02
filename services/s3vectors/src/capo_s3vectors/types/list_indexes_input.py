@@ -34,7 +34,7 @@ class ListIndexesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIndexesInput) -> dict:
+def _serialize_json(value: ListIndexesInput) -> dict:
     out: dict = {}
     if "vector_bucket_name" in value:
         out["vectorBucketName"] = value["vector_bucket_name"]

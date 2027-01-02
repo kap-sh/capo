@@ -22,40 +22,42 @@ class DateRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DateRange) -> dict:
+def _serialize_json(value: DateRange) -> dict:
     out: dict = {}
     if "value" in value:
         out["Value"] = value["value"]
     if "unit" in value:
         import capo_securityhub.types.date_range_unit
 
-        out["Unit"] = capo_securityhub.types.date_range_unit.serialize_json(
+        out["Unit"] = capo_securityhub.types.date_range_unit._serialize_json(
             value["unit"]
         )
     if "comparison" in value:
         import capo_securityhub.types.date_range_comparison
 
-        out["Comparison"] = capo_securityhub.types.date_range_comparison.serialize_json(
-            value["comparison"]
+        out["Comparison"] = (
+            capo_securityhub.types.date_range_comparison._serialize_json(
+                value["comparison"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DateRange:
+def _deserialize_json(data: dict) -> DateRange:
     out: DateRange = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]
     if data.get("Unit") is not None:
         import capo_securityhub.types.date_range_unit
 
-        out["unit"] = capo_securityhub.types.date_range_unit.deserialize_json(
+        out["unit"] = capo_securityhub.types.date_range_unit._deserialize_json(
             data["Unit"]
         )
     if data.get("Comparison") is not None:
         import capo_securityhub.types.date_range_comparison
 
         out["comparison"] = (
-            capo_securityhub.types.date_range_comparison.deserialize_json(
+            capo_securityhub.types.date_range_comparison._deserialize_json(
                 data["Comparison"]
             )
         )

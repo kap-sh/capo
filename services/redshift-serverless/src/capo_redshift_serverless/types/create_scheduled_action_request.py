@@ -37,19 +37,19 @@ class CreateScheduledActionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateScheduledActionRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateScheduledActionRequest) -> dict:
     out: dict = {}
     out["scheduledActionName"] = value["scheduled_action_name"]
     import capo_redshift_serverless.types.target_action
 
     out["targetAction"] = (
-        capo_redshift_serverless.types.target_action.serialize_aws_json_1_1(
+        capo_redshift_serverless.types.target_action._serialize_aws_json_1_1(
             value["target_action"]
         )
     )
     import capo_redshift_serverless.types.schedule
 
-    out["schedule"] = capo_redshift_serverless.types.schedule.serialize_aws_json_1_1(
+    out["schedule"] = capo_redshift_serverless.types.schedule._serialize_aws_json_1_1(
         value["schedule"]
     )
     out["roleArn"] = value["role_arn"]
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: CreateScheduledActionRequest) -> dict:
         import capo_redshift_serverless.types._prelude.timestamp
 
         out["startTime"] = (
-            capo_redshift_serverless.types._prelude.timestamp.serialize_aws_json_1_1(
+            capo_redshift_serverless.types._prelude.timestamp._serialize_aws_json_1_1(
                 value["start_time"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_aws_json_1_1(value: CreateScheduledActionRequest) -> dict:
         import capo_redshift_serverless.types._prelude.timestamp
 
         out["endTime"] = (
-            capo_redshift_serverless.types._prelude.timestamp.serialize_aws_json_1_1(
+            capo_redshift_serverless.types._prelude.timestamp._serialize_aws_json_1_1(
                 value["end_time"]
             )
         )

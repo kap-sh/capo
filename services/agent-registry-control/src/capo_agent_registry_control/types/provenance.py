@@ -25,12 +25,12 @@ class Provenance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Provenance) -> dict:
+def _serialize_json(value: Provenance) -> dict:
     out: dict = {}
     import capo_agent_registry_control.types.provenance_relation
 
     out["relation"] = (
-        capo_agent_registry_control.types.provenance_relation.serialize_json(
+        capo_agent_registry_control.types.provenance_relation._serialize_json(
             value["relation"]
         )
     )
@@ -39,7 +39,7 @@ def serialize_json(value: Provenance) -> dict:
         import capo_agent_registry_control.types.source_type
 
         out["sourceType"] = (
-            capo_agent_registry_control.types.source_type.serialize_json(
+            capo_agent_registry_control.types.source_type._serialize_json(
                 value["source_type"]
             )
         )
@@ -47,20 +47,20 @@ def serialize_json(value: Provenance) -> dict:
         import capo_agent_registry_control.types.source_details
 
         out["sourceDetails"] = (
-            capo_agent_registry_control.types.source_details.serialize_json(
+            capo_agent_registry_control.types.source_details._serialize_json(
                 value["source_details"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Provenance:
+def _deserialize_json(data: dict) -> Provenance:
     out: Provenance = {}  # type: ignore[typeddict-item]
     if data.get("relation") is not None:
         import capo_agent_registry_control.types.provenance_relation
 
         out["relation"] = (
-            capo_agent_registry_control.types.provenance_relation.deserialize_json(
+            capo_agent_registry_control.types.provenance_relation._deserialize_json(
                 data["relation"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> Provenance:
         import capo_agent_registry_control.types.source_type
 
         out["source_type"] = (
-            capo_agent_registry_control.types.source_type.deserialize_json(
+            capo_agent_registry_control.types.source_type._deserialize_json(
                 data["sourceType"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> Provenance:
         import capo_agent_registry_control.types.source_details
 
         out["source_details"] = (
-            capo_agent_registry_control.types.source_details.deserialize_json(
+            capo_agent_registry_control.types.source_details._deserialize_json(
                 data["sourceDetails"]
             )
         )

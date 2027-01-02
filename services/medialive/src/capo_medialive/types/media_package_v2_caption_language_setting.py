@@ -10,9 +10,9 @@ MediaPackageV2CaptionLanguageSetting: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaPackageV2CaptionLanguageSetting) -> str:
+def _serialize_json(value: MediaPackageV2CaptionLanguageSetting) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MediaPackageV2CaptionLanguageSetting:
+def _deserialize_json(data: str) -> MediaPackageV2CaptionLanguageSetting:
     return cast(MediaPackageV2CaptionLanguageSetting, data)

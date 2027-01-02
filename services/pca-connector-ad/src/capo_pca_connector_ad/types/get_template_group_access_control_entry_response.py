@@ -16,13 +16,13 @@ class GetTemplateGroupAccessControlEntryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTemplateGroupAccessControlEntryResponse:
+def _deserialize_json(data: dict) -> GetTemplateGroupAccessControlEntryResponse:
     out: GetTemplateGroupAccessControlEntryResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccessControlEntry") is not None:
         import capo_pca_connector_ad.types.access_control_entry
 
         out["access_control_entry"] = (
-            capo_pca_connector_ad.types.access_control_entry.deserialize_json(
+            capo_pca_connector_ad.types.access_control_entry._deserialize_json(
                 data["AccessControlEntry"]
             )
         )

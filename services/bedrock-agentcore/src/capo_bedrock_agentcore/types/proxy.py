@@ -19,7 +19,7 @@ Proxy: TypeAlias = ProxyExternalProxyMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Proxy) -> dict:
+def _serialize_json(value: Proxy) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Proxy: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: Proxy) -> dict:
         import capo_bedrock_agentcore.types.external_proxy
 
         return {
-            "externalProxy": capo_bedrock_agentcore.types.external_proxy.serialize_json(
+            "externalProxy": capo_bedrock_agentcore.types.external_proxy._serialize_json(
                 value["externalProxy"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: Proxy) -> dict:
         raise SerializationError("Proxy: no variant present")
 
 
-def deserialize_json(data: dict) -> Proxy:
+def _deserialize_json(data: dict) -> Proxy:
     if data.get("externalProxy") is not None:
         import capo_bedrock_agentcore.types.external_proxy
 
         return {
-            "externalProxy": capo_bedrock_agentcore.types.external_proxy.deserialize_json(
+            "externalProxy": capo_bedrock_agentcore.types.external_proxy._deserialize_json(
                 data["externalProxy"]
             )
         }

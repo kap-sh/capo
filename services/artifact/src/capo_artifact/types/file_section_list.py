@@ -11,5 +11,5 @@ FileSectionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FileSectionList) -> list:
+def _serialize_json(value: FileSectionList) -> list:
     return list(value)

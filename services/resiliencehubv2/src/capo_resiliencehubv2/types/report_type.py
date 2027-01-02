@@ -9,9 +9,9 @@ ReportType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReportType) -> str:
+def _serialize_json(value: ReportType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ReportType:
+def _deserialize_json(data: str) -> ReportType:
     return cast(ReportType, data)

@@ -22,7 +22,7 @@ class ConditionExpression(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConditionExpression) -> dict:
+def _serialize_aws_json_1_1(value: ConditionExpression) -> dict:
     out: dict = {}
     out["Condition"] = value["condition"]
     if "value" in value:
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: ConditionExpression) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConditionExpression:
+def _deserialize_aws_json_1_1(data: dict) -> ConditionExpression:
     out: ConditionExpression = {}  # type: ignore[typeddict-item]
     if data.get("Condition") is not None:
         out["condition"] = data["Condition"]

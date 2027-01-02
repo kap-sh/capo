@@ -23,14 +23,14 @@ class CancelSpotFleetRequestsResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CancelSpotFleetRequestsResponse:
+def _deserialize_ec2_query(el: Element) -> CancelSpotFleetRequestsResponse:
     out: CancelSpotFleetRequestsResponse = {}  # type: ignore[typeddict-item]
     child_successful_fleet_requests = el.find("successfulFleetRequestSet")
     if child_successful_fleet_requests is not None:
         import capo_ec2.types.cancel_spot_fleet_requests_success_set
 
         out["successful_fleet_requests"] = (
-            capo_ec2.types.cancel_spot_fleet_requests_success_set.deserialize_ec2_query(
+            capo_ec2.types.cancel_spot_fleet_requests_success_set._deserialize_ec2_query(
                 child_successful_fleet_requests
             )
         )
@@ -39,7 +39,7 @@ def deserialize_ec2_query(el: Element) -> CancelSpotFleetRequestsResponse:
         import capo_ec2.types.cancel_spot_fleet_requests_error_set
 
         out["unsuccessful_fleet_requests"] = (
-            capo_ec2.types.cancel_spot_fleet_requests_error_set.deserialize_ec2_query(
+            capo_ec2.types.cancel_spot_fleet_requests_error_set._deserialize_ec2_query(
                 child_unsuccessful_fleet_requests
             )
         )

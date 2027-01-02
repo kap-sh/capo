@@ -11,7 +11,7 @@ ClientMetadataURLListType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ClientMetadataURLListType:
+def _deserialize_aws_json_1_1(data: list) -> ClientMetadataURLListType:
     import capo_cognito_identity_provider.types.client_metadata_url_type
 
     out: ClientMetadataURLListType = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ClientMetadataURLListType:
         if item is None:
             continue
         out.append(
-            capo_cognito_identity_provider.types.client_metadata_url_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.client_metadata_url_type._deserialize_aws_json_1_1(
                 item
             )
         )

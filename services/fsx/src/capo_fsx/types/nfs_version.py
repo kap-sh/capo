@@ -6,9 +6,9 @@ NfsVersion: TypeAlias = Literal["NFS3",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NfsVersion) -> str:
+def _serialize_aws_json_1_1(value: NfsVersion) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> NfsVersion:
+def _deserialize_aws_json_1_1(data: str) -> NfsVersion:
     return cast(NfsVersion, data)

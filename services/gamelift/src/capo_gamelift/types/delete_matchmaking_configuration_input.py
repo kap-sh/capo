@@ -16,7 +16,7 @@ class DeleteMatchmakingConfigurationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteMatchmakingConfigurationInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteMatchmakingConfigurationInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -24,7 +24,7 @@ def serialize_aws_json_1_1(value: DeleteMatchmakingConfigurationInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteMatchmakingConfigurationInput) -> dict:
+def _serialize_cbor(value: DeleteMatchmakingConfigurationInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]

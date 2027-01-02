@@ -13,7 +13,7 @@ class ConfluenceResourceCapabilities(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfluenceResourceCapabilities) -> dict:
+def _serialize_json(value: ConfluenceResourceCapabilities) -> dict:
     out: dict = {}
     if "fetch_document" in value:
         out["fetchDocument"] = value["fetch_document"]
@@ -24,7 +24,7 @@ def serialize_json(value: ConfluenceResourceCapabilities) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ConfluenceResourceCapabilities:
+def _deserialize_json(data: dict) -> ConfluenceResourceCapabilities:
     out: ConfluenceResourceCapabilities = {}  # type: ignore[typeddict-item]
     if data.get("fetchDocument") is not None:
         out["fetch_document"] = data["fetchDocument"]

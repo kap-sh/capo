@@ -31,7 +31,7 @@ class MountSessionEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MountSessionEndpoint:
+def _deserialize_json(data: dict) -> MountSessionEndpoint:
     out: MountSessionEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("AvailabilityZoneId") is not None:
         out["availability_zone_id"] = data["AvailabilityZoneId"]
@@ -48,11 +48,11 @@ def deserialize_json(data: dict) -> MountSessionEndpoint:
     if data.get("IssuedAt") is not None:
         import capo_efs.types.timestamp
 
-        out["issued_at"] = capo_efs.types.timestamp.deserialize_json(data["IssuedAt"])
+        out["issued_at"] = capo_efs.types.timestamp._deserialize_json(data["IssuedAt"])
     return out
 
 
-def redact_sensitive(value: MountSessionEndpoint) -> dict[str, Any]:
+def _redact_sensitive(value: MountSessionEndpoint) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "mount_token" in value:
         out["mount_token"] = "*** Sensitive Data Redacted ***"

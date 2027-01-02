@@ -19,7 +19,7 @@ class DeleteCapacityProviderOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteCapacityProviderOutput:
+def _deserialize_json(data: dict) -> DeleteCapacityProviderOutput:
     out: DeleteCapacityProviderOutput = {}  # type: ignore[typeddict-item]
     if data.get("capacityProviderId") is not None:
         out["capacity_provider_id"] = data["capacityProviderId"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> DeleteCapacityProviderOutput:
         import capo_bedrock_agentcore_control.types.capacity_provider_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.capacity_provider_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.capacity_provider_status._deserialize_json(
                 data["status"]
             )
         )

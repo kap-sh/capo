@@ -17,13 +17,15 @@ class ListWebhooksOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListWebhooksOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListWebhooksOutput:
     out: ListWebhooksOutput = {}  # type: ignore[typeddict-item]
     if data.get("webhooks") is not None:
         import capo_codepipeline.types.webhook_list
 
-        out["webhooks"] = capo_codepipeline.types.webhook_list.deserialize_aws_json_1_1(
-            data["webhooks"]
+        out["webhooks"] = (
+            capo_codepipeline.types.webhook_list._deserialize_aws_json_1_1(
+                data["webhooks"]
+            )
         )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -31,12 +33,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListWebhooksOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListWebhooksOutput:
+def _deserialize_cbor(data: dict) -> ListWebhooksOutput:
     out: ListWebhooksOutput = {}  # type: ignore[typeddict-item]
     if data.get("webhooks") is not None:
         import capo_codepipeline.types.webhook_list
 
-        out["webhooks"] = capo_codepipeline.types.webhook_list.deserialize_cbor(
+        out["webhooks"] = capo_codepipeline.types.webhook_list._deserialize_cbor(
             data["webhooks"]
         )
     if data.get("NextToken") is not None:

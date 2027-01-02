@@ -38,12 +38,12 @@ CheckoutOutcome: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CheckoutOutcome:
+def _deserialize_json(data: dict) -> CheckoutOutcome:
     if data.get("paymentRequired") is not None:
         import capo_appmonetization.types.checkout_redirect
 
         return {
-            "paymentRequired": capo_appmonetization.types.checkout_redirect.deserialize_json(
+            "paymentRequired": capo_appmonetization.types.checkout_redirect._deserialize_json(
                 data["paymentRequired"]
             )
         }
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> CheckoutOutcome:
         import capo_appmonetization.types.subscription_change
 
         return {
-            "paymentNotRequired": capo_appmonetization.types.subscription_change.deserialize_json(
+            "paymentNotRequired": capo_appmonetization.types.subscription_change._deserialize_json(
                 data["paymentNotRequired"]
             )
         }
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> CheckoutOutcome:
         import capo_appmonetization.types.plan_selection_redirect
 
         return {
-            "planSelectionRequired": capo_appmonetization.types.plan_selection_redirect.deserialize_json(
+            "planSelectionRequired": capo_appmonetization.types.plan_selection_redirect._deserialize_json(
                 data["planSelectionRequired"]
             )
         }
@@ -72,13 +72,13 @@ def deserialize_json(data: dict) -> CheckoutOutcome:
         raise DeserializationError("CheckoutOutcome: no recognized variant key")
 
 
-def redact_sensitive(value: CheckoutOutcome) -> dict[str, Any]:
+def _redact_sensitive(value: CheckoutOutcome) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "planSelectionRequired" in value:
         import capo_appmonetization.types.plan_selection_redirect
 
         out["planSelectionRequired"] = (
-            capo_appmonetization.types.plan_selection_redirect.redact_sensitive(
+            capo_appmonetization.types.plan_selection_redirect._redact_sensitive(
                 value["planSelectionRequired"]
             )
         )

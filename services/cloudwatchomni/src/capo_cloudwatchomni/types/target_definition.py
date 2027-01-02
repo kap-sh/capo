@@ -35,7 +35,7 @@ TargetDefinition: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TargetDefinition) -> dict:
+def _serialize_cbor(value: TargetDefinition) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TargetDefinition: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -44,7 +44,7 @@ def serialize_cbor(value: TargetDefinition) -> dict:
         import capo_cloudwatchomni.types.agent_core_runtime_definition
 
         return {
-            "agentCoreRuntime": capo_cloudwatchomni.types.agent_core_runtime_definition.serialize_cbor(
+            "agentCoreRuntime": capo_cloudwatchomni.types.agent_core_runtime_definition._serialize_cbor(
                 value["agentCoreRuntime"]
             )
         }
@@ -52,7 +52,7 @@ def serialize_cbor(value: TargetDefinition) -> dict:
         import capo_cloudwatchomni.types.https_endpoint_definition
 
         return {
-            "httpsEndpoint": capo_cloudwatchomni.types.https_endpoint_definition.serialize_cbor(
+            "httpsEndpoint": capo_cloudwatchomni.types.https_endpoint_definition._serialize_cbor(
                 value["httpsEndpoint"]
             )
         }
@@ -62,12 +62,12 @@ def serialize_cbor(value: TargetDefinition) -> dict:
         raise SerializationError("TargetDefinition: no variant present")
 
 
-def deserialize_cbor(data: dict) -> TargetDefinition:
+def _deserialize_cbor(data: dict) -> TargetDefinition:
     if data.get("agentCoreRuntime") is not None:
         import capo_cloudwatchomni.types.agent_core_runtime_definition
 
         return {
-            "agentCoreRuntime": capo_cloudwatchomni.types.agent_core_runtime_definition.deserialize_cbor(
+            "agentCoreRuntime": capo_cloudwatchomni.types.agent_core_runtime_definition._deserialize_cbor(
                 data["agentCoreRuntime"]
             )
         }
@@ -75,7 +75,7 @@ def deserialize_cbor(data: dict) -> TargetDefinition:
         import capo_cloudwatchomni.types.https_endpoint_definition
 
         return {
-            "httpsEndpoint": capo_cloudwatchomni.types.https_endpoint_definition.deserialize_cbor(
+            "httpsEndpoint": capo_cloudwatchomni.types.https_endpoint_definition._deserialize_cbor(
                 data["httpsEndpoint"]
             )
         }

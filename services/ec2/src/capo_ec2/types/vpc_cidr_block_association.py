@@ -23,7 +23,7 @@ class VpcCidrBlockAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VpcCidrBlockAssociation:
+def _deserialize_ec2_query(el: Element) -> VpcCidrBlockAssociation:
     out: VpcCidrBlockAssociation = {}  # type: ignore[typeddict-item]
     child_association_id = el.find("associationId")
     if child_association_id is not None:
@@ -36,7 +36,7 @@ def deserialize_ec2_query(el: Element) -> VpcCidrBlockAssociation:
         import capo_ec2.types.vpc_cidr_block_state
 
         out["cidr_block_state"] = (
-            capo_ec2.types.vpc_cidr_block_state.deserialize_ec2_query(
+            capo_ec2.types.vpc_cidr_block_state._deserialize_ec2_query(
                 child_cidr_block_state
             )
         )

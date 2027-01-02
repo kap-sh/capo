@@ -29,7 +29,7 @@ class GetPaymentSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPaymentSessionRequest) -> dict:
+def _serialize_json(value: GetPaymentSessionRequest) -> dict:
     out: dict = {}
     out["paymentManagerArn"] = value["payment_manager_arn"]
     out["paymentSessionId"] = value["payment_session_id"]

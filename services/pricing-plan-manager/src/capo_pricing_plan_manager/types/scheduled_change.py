@@ -24,13 +24,13 @@ class ScheduledChange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScheduledChange:
+def _deserialize_json(data: dict) -> ScheduledChange:
     out: ScheduledChange = {}  # type: ignore[typeddict-item]
     if data.get("changeType") is not None:
         import capo_pricing_plan_manager.types.scheduled_change_type
 
         out["change_type"] = (
-            capo_pricing_plan_manager.types.scheduled_change_type.deserialize_json(
+            capo_pricing_plan_manager.types.scheduled_change_type._deserialize_json(
                 data["changeType"]
             )
         )

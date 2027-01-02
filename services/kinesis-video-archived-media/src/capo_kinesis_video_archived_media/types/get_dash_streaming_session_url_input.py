@@ -49,7 +49,7 @@ class GetDASHStreamingSessionURLInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDASHStreamingSessionURLInput) -> dict:
+def _serialize_json(value: GetDASHStreamingSessionURLInput) -> dict:
     out: dict = {}
     if "stream_name" in value:
         out["StreamName"] = value["stream_name"]
@@ -59,7 +59,7 @@ def serialize_json(value: GetDASHStreamingSessionURLInput) -> dict:
         import capo_kinesis_video_archived_media.types.dash_playback_mode
 
         out["PlaybackMode"] = (
-            capo_kinesis_video_archived_media.types.dash_playback_mode.serialize_json(
+            capo_kinesis_video_archived_media.types.dash_playback_mode._serialize_json(
                 value["playback_mode"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_json(value: GetDASHStreamingSessionURLInput) -> dict:
         import capo_kinesis_video_archived_media.types.dash_display_fragment_timestamp
 
         out["DisplayFragmentTimestamp"] = (
-            capo_kinesis_video_archived_media.types.dash_display_fragment_timestamp.serialize_json(
+            capo_kinesis_video_archived_media.types.dash_display_fragment_timestamp._serialize_json(
                 value["display_fragment_timestamp"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: GetDASHStreamingSessionURLInput) -> dict:
         import capo_kinesis_video_archived_media.types.dash_display_fragment_number
 
         out["DisplayFragmentNumber"] = (
-            capo_kinesis_video_archived_media.types.dash_display_fragment_number.serialize_json(
+            capo_kinesis_video_archived_media.types.dash_display_fragment_number._serialize_json(
                 value["display_fragment_number"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_json(value: GetDASHStreamingSessionURLInput) -> dict:
         import capo_kinesis_video_archived_media.types.dash_fragment_selector
 
         out["DASHFragmentSelector"] = (
-            capo_kinesis_video_archived_media.types.dash_fragment_selector.serialize_json(
+            capo_kinesis_video_archived_media.types.dash_fragment_selector._serialize_json(
                 value["dash_fragment_selector"]
             )
         )

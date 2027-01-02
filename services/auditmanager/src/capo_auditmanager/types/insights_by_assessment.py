@@ -35,7 +35,7 @@ class InsightsByAssessment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InsightsByAssessment:
+def _deserialize_json(data: dict) -> InsightsByAssessment:
     out: InsightsByAssessment = {}  # type: ignore[typeddict-item]
     if data.get("noncompliantEvidenceCount") is not None:
         out["noncompliant_evidence_count"] = data["noncompliantEvidenceCount"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> InsightsByAssessment:
     if data.get("lastUpdated") is not None:
         import capo_auditmanager.types.timestamp
 
-        out["last_updated"] = capo_auditmanager.types.timestamp.deserialize_json(
+        out["last_updated"] = capo_auditmanager.types.timestamp._deserialize_json(
             data["lastUpdated"]
         )
     return out

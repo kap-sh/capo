@@ -12,10 +12,10 @@ MapOfEvent: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: MapOfEvent) -> dict:
+def _serialize_json(input_to_serialize: MapOfEvent) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_pinpoint.types.event
 
-        out[key] = capo_pinpoint.types.event.serialize_json(value)
+        out[key] = capo_pinpoint.types.event._serialize_json(value)
     return out

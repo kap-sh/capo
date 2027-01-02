@@ -14,12 +14,12 @@ class LogConfigurationForChannel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LogConfigurationForChannel:
+def _deserialize_json(data: dict) -> LogConfigurationForChannel:
     out: LogConfigurationForChannel = {}  # type: ignore[typeddict-item]
     if data.get("LogTypes") is not None:
         import capo_mediatailor.types.log_types
 
-        out["log_types"] = capo_mediatailor.types.log_types.deserialize_json(
+        out["log_types"] = capo_mediatailor.types.log_types._deserialize_json(
             data["LogTypes"]
         )
     return out

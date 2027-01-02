@@ -116,7 +116,7 @@ class GetRegistryRecordResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRegistryRecordResponse:
+def _deserialize_json(data: dict) -> GetRegistryRecordResponse:
     out: GetRegistryRecordResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryArn") is not None:
         out["registry_arn"] = data["registryArn"]
@@ -142,7 +142,7 @@ def deserialize_json(data: dict) -> GetRegistryRecordResponse:
         import capo_agent_registry_control.types.record_type
 
         out["record_type"] = (
-            capo_agent_registry_control.types.record_type.deserialize_json(
+            capo_agent_registry_control.types.record_type._deserialize_json(
                 data["recordType"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_json(data: dict) -> GetRegistryRecordResponse:
         import capo_agent_registry_control.types.descriptors
 
         out["descriptors"] = (
-            capo_agent_registry_control.types.descriptors.deserialize_json(
+            capo_agent_registry_control.types.descriptors._deserialize_json(
                 data["descriptors"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_json(data: dict) -> GetRegistryRecordResponse:
         import capo_agent_registry_control.types.registry_record_status
 
         out["status"] = (
-            capo_agent_registry_control.types.registry_record_status.deserialize_json(
+            capo_agent_registry_control.types.registry_record_status._deserialize_json(
                 data["status"]
             )
         )
@@ -181,7 +181,7 @@ def deserialize_json(data: dict) -> GetRegistryRecordResponse:
         import capo_agent_registry_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_agent_registry_control.types.date_timestamp.deserialize_json(
+            capo_agent_registry_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -193,7 +193,7 @@ def deserialize_json(data: dict) -> GetRegistryRecordResponse:
         import capo_agent_registry_control.types.date_timestamp
 
         out["updated_at"] = (
-            capo_agent_registry_control.types.date_timestamp.deserialize_json(
+            capo_agent_registry_control.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -207,7 +207,7 @@ def deserialize_json(data: dict) -> GetRegistryRecordResponse:
         import capo_agent_registry_control.types.provenance_list
 
         out["provenance"] = (
-            capo_agent_registry_control.types.provenance_list.deserialize_json(
+            capo_agent_registry_control.types.provenance_list._deserialize_json(
                 data["provenance"]
             )
         )
@@ -221,7 +221,7 @@ def deserialize_json(data: dict) -> GetRegistryRecordResponse:
         import capo_agent_registry_control.types.custom_metadata_schema_compliance_status
 
         out["custom_metadata_schema_compliance_status"] = (
-            capo_agent_registry_control.types.custom_metadata_schema_compliance_status.deserialize_json(
+            capo_agent_registry_control.types.custom_metadata_schema_compliance_status._deserialize_json(
                 data["customMetadataSchemaComplianceStatus"]
             )
         )
@@ -229,7 +229,7 @@ def deserialize_json(data: dict) -> GetRegistryRecordResponse:
         import capo_agent_registry_control.types.quarantine_status
 
         out["quarantine_status"] = (
-            capo_agent_registry_control.types.quarantine_status.deserialize_json(
+            capo_agent_registry_control.types.quarantine_status._deserialize_json(
                 data["quarantineStatus"]
             )
         )
@@ -239,7 +239,7 @@ def deserialize_json(data: dict) -> GetRegistryRecordResponse:
         import capo_agent_registry_control.types.date_timestamp
 
         out["quarantined_at"] = (
-            capo_agent_registry_control.types.date_timestamp.deserialize_json(
+            capo_agent_registry_control.types.date_timestamp._deserialize_json(
                 data["quarantinedAt"]
             )
         )
@@ -249,7 +249,7 @@ def deserialize_json(data: dict) -> GetRegistryRecordResponse:
         import capo_agent_registry_control.types.registry_record_publisher_association
 
         out["publisher_association"] = (
-            capo_agent_registry_control.types.registry_record_publisher_association.deserialize_json(
+            capo_agent_registry_control.types.registry_record_publisher_association._deserialize_json(
                 data["publisherAssociation"]
             )
         )
@@ -257,7 +257,7 @@ def deserialize_json(data: dict) -> GetRegistryRecordResponse:
         import capo_agent_registry_control.types.registry_record_artifact_download
 
         out["artifact"] = (
-            capo_agent_registry_control.types.registry_record_artifact_download.deserialize_json(
+            capo_agent_registry_control.types.registry_record_artifact_download._deserialize_json(
                 data["artifact"]
             )
         )
@@ -265,14 +265,14 @@ def deserialize_json(data: dict) -> GetRegistryRecordResponse:
         import capo_agent_registry_control.types.registry_record_synchronized_source
 
         out["synchronized_source"] = (
-            capo_agent_registry_control.types.registry_record_synchronized_source.deserialize_json(
+            capo_agent_registry_control.types.registry_record_synchronized_source._deserialize_json(
                 data["synchronizedSource"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetRegistryRecordResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetRegistryRecordResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -280,7 +280,7 @@ def redact_sensitive(value: GetRegistryRecordResponse) -> dict[str, Any]:
         import capo_agent_registry_control.types.descriptors
 
         out["descriptors"] = (
-            capo_agent_registry_control.types.descriptors.redact_sensitive(
+            capo_agent_registry_control.types.descriptors._redact_sensitive(
                 value["descriptors"]
             )
         )
@@ -292,7 +292,7 @@ def redact_sensitive(value: GetRegistryRecordResponse) -> dict[str, Any]:
         import capo_agent_registry_control.types.registry_record_publisher_association
 
         out["publisher_association"] = (
-            capo_agent_registry_control.types.registry_record_publisher_association.redact_sensitive(
+            capo_agent_registry_control.types.registry_record_publisher_association._redact_sensitive(
                 value["publisher_association"]
             )
         )
@@ -300,7 +300,7 @@ def redact_sensitive(value: GetRegistryRecordResponse) -> dict[str, Any]:
         import capo_agent_registry_control.types.registry_record_artifact_download
 
         out["artifact"] = (
-            capo_agent_registry_control.types.registry_record_artifact_download.redact_sensitive(
+            capo_agent_registry_control.types.registry_record_artifact_download._redact_sensitive(
                 value["artifact"]
             )
         )
@@ -308,7 +308,7 @@ def redact_sensitive(value: GetRegistryRecordResponse) -> dict[str, Any]:
         import capo_agent_registry_control.types.registry_record_synchronized_source
 
         out["synchronized_source"] = (
-            capo_agent_registry_control.types.registry_record_synchronized_source.redact_sensitive(
+            capo_agent_registry_control.types.registry_record_synchronized_source._redact_sensitive(
                 value["synchronized_source"]
             )
         )

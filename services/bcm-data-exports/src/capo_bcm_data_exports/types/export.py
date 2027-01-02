@@ -31,7 +31,7 @@ class Export(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Export) -> dict:
+def _serialize_aws_json_1_1(value: Export) -> dict:
     out: dict = {}
     if "export_arn" in value:
         out["ExportArn"] = value["export_arn"]
@@ -40,27 +40,27 @@ def serialize_aws_json_1_1(value: Export) -> dict:
         out["Description"] = value["description"]
     import capo_bcm_data_exports.types.data_query
 
-    out["DataQuery"] = capo_bcm_data_exports.types.data_query.serialize_aws_json_1_1(
+    out["DataQuery"] = capo_bcm_data_exports.types.data_query._serialize_aws_json_1_1(
         value["data_query"]
     )
     import capo_bcm_data_exports.types.destination_configurations
 
     out["DestinationConfigurations"] = (
-        capo_bcm_data_exports.types.destination_configurations.serialize_aws_json_1_1(
+        capo_bcm_data_exports.types.destination_configurations._serialize_aws_json_1_1(
             value["destination_configurations"]
         )
     )
     import capo_bcm_data_exports.types.refresh_cadence
 
     out["RefreshCadence"] = (
-        capo_bcm_data_exports.types.refresh_cadence.serialize_aws_json_1_1(
+        capo_bcm_data_exports.types.refresh_cadence._serialize_aws_json_1_1(
             value["refresh_cadence"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Export:
+def _deserialize_aws_json_1_1(data: dict) -> Export:
     out: Export = {}  # type: ignore[typeddict-item]
     if data.get("ExportArn") is not None:
         out["export_arn"] = data["ExportArn"]
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> Export:
         import capo_bcm_data_exports.types.data_query
 
         out["data_query"] = (
-            capo_bcm_data_exports.types.data_query.deserialize_aws_json_1_1(
+            capo_bcm_data_exports.types.data_query._deserialize_aws_json_1_1(
                 data["DataQuery"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> Export:
         import capo_bcm_data_exports.types.destination_configurations
 
         out["destination_configurations"] = (
-            capo_bcm_data_exports.types.destination_configurations.deserialize_aws_json_1_1(
+            capo_bcm_data_exports.types.destination_configurations._deserialize_aws_json_1_1(
                 data["DestinationConfigurations"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> Export:
         import capo_bcm_data_exports.types.refresh_cadence
 
         out["refresh_cadence"] = (
-            capo_bcm_data_exports.types.refresh_cadence.deserialize_aws_json_1_1(
+            capo_bcm_data_exports.types.refresh_cadence._deserialize_aws_json_1_1(
                 data["RefreshCadence"]
             )
         )

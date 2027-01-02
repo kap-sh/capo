@@ -16,26 +16,26 @@ class AppRegistryConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppRegistryConfiguration) -> dict:
+def _serialize_json(value: AppRegistryConfiguration) -> dict:
     out: dict = {}
     if "tag_query_configuration" in value:
         import capo_service_catalog_appregistry.types.tag_query_configuration
 
         out["tagQueryConfiguration"] = (
-            capo_service_catalog_appregistry.types.tag_query_configuration.serialize_json(
+            capo_service_catalog_appregistry.types.tag_query_configuration._serialize_json(
                 value["tag_query_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AppRegistryConfiguration:
+def _deserialize_json(data: dict) -> AppRegistryConfiguration:
     out: AppRegistryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("tagQueryConfiguration") is not None:
         import capo_service_catalog_appregistry.types.tag_query_configuration
 
         out["tag_query_configuration"] = (
-            capo_service_catalog_appregistry.types.tag_query_configuration.deserialize_json(
+            capo_service_catalog_appregistry.types.tag_query_configuration._deserialize_json(
                 data["tagQueryConfiguration"]
             )
         )

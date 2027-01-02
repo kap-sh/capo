@@ -11,20 +11,20 @@ EntityRecognizerAugmentedManifestsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntityRecognizerAugmentedManifestsList) -> list:
+def _serialize_aws_json_1_1(value: EntityRecognizerAugmentedManifestsList) -> list:
     import capo_comprehend.types.augmented_manifests_list_item
 
     out: list = []
     for item in value:
         out.append(
-            capo_comprehend.types.augmented_manifests_list_item.serialize_aws_json_1_1(
+            capo_comprehend.types.augmented_manifests_list_item._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> EntityRecognizerAugmentedManifestsList:
+def _deserialize_aws_json_1_1(data: list) -> EntityRecognizerAugmentedManifestsList:
     import capo_comprehend.types.augmented_manifests_list_item
 
     out: EntityRecognizerAugmentedManifestsList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> EntityRecognizerAugmentedManifestsLi
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.augmented_manifests_list_item.deserialize_aws_json_1_1(
+            capo_comprehend.types.augmented_manifests_list_item._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -40,18 +40,18 @@ def deserialize_aws_json_1_1(data: list) -> EntityRecognizerAugmentedManifestsLi
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EntityRecognizerAugmentedManifestsList) -> list:
+def _serialize_cbor(value: EntityRecognizerAugmentedManifestsList) -> list:
     import capo_comprehend.types.augmented_manifests_list_item
 
     out: list = []
     for item in value:
         out.append(
-            capo_comprehend.types.augmented_manifests_list_item.serialize_cbor(item)
+            capo_comprehend.types.augmented_manifests_list_item._serialize_cbor(item)
         )
     return out
 
 
-def deserialize_cbor(data: list) -> EntityRecognizerAugmentedManifestsList:
+def _deserialize_cbor(data: list) -> EntityRecognizerAugmentedManifestsList:
     import capo_comprehend.types.augmented_manifests_list_item
 
     out: EntityRecognizerAugmentedManifestsList = []
@@ -59,6 +59,6 @@ def deserialize_cbor(data: list) -> EntityRecognizerAugmentedManifestsList:
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.augmented_manifests_list_item.deserialize_cbor(item)
+            capo_comprehend.types.augmented_manifests_list_item._deserialize_cbor(item)
         )
     return out

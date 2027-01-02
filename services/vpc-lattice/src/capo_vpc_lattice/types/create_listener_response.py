@@ -35,7 +35,7 @@ class CreateListenerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateListenerResponse:
+def _deserialize_json(data: dict) -> CreateListenerResponse:
     out: CreateListenerResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> CreateListenerResponse:
     if data.get("defaultAction") is not None:
         import capo_vpc_lattice.types.rule_action
 
-        out["default_action"] = capo_vpc_lattice.types.rule_action.deserialize_json(
+        out["default_action"] = capo_vpc_lattice.types.rule_action._deserialize_json(
             data["defaultAction"]
         )
     return out

@@ -21,7 +21,7 @@ PrevalidationOptions: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PrevalidationOptions) -> dict:
+def _serialize_aws_json_1_1(value: PrevalidationOptions) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PrevalidationOptions: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: PrevalidationOptions) -> dict:
         import capo_acm.types.dns_prevalidation_options
 
         return {
-            "DnsPrevalidation": capo_acm.types.dns_prevalidation_options.serialize_aws_json_1_1(
+            "DnsPrevalidation": capo_acm.types.dns_prevalidation_options._serialize_aws_json_1_1(
                 value["DnsPrevalidation"]
             )
         }

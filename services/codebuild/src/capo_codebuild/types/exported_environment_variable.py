@@ -17,7 +17,7 @@ class ExportedEnvironmentVariable(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExportedEnvironmentVariable:
+def _deserialize_aws_json_1_1(data: dict) -> ExportedEnvironmentVariable:
     out: ExportedEnvironmentVariable = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExportedEnvironmentVariable:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ExportedEnvironmentVariable:
+def _deserialize_cbor(data: dict) -> ExportedEnvironmentVariable:
     out: ExportedEnvironmentVariable = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

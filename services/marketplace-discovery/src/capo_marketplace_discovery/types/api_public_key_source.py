@@ -30,12 +30,12 @@ ApiPublicKeySource: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApiPublicKeySource:
+def _deserialize_json(data: dict) -> ApiPublicKeySource:
     if data.get("jwksKeySource") is not None:
         import capo_marketplace_discovery.types.api_jwks_key_source
 
         return {
-            "jwksKeySource": capo_marketplace_discovery.types.api_jwks_key_source.deserialize_json(
+            "jwksKeySource": capo_marketplace_discovery.types.api_jwks_key_source._deserialize_json(
                 data["jwksKeySource"]
             )
         }
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> ApiPublicKeySource:
         import capo_marketplace_discovery.types.api_kms_key_source
 
         return {
-            "kmsKeySource": capo_marketplace_discovery.types.api_kms_key_source.deserialize_json(
+            "kmsKeySource": capo_marketplace_discovery.types.api_kms_key_source._deserialize_json(
                 data["kmsKeySource"]
             )
         }

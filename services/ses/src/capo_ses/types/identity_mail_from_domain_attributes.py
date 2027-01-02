@@ -24,7 +24,7 @@ class IdentityMailFromDomainAttributes(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> IdentityMailFromDomainAttributes:
+def _deserialize_query(el: Element) -> IdentityMailFromDomainAttributes:
     out: IdentityMailFromDomainAttributes = {}  # type: ignore[typeddict-item]
     child_mail_from_domain = el.find("MailFromDomain")
     if child_mail_from_domain is not None:
@@ -36,7 +36,7 @@ def deserialize_query(el: Element) -> IdentityMailFromDomainAttributes:
         import capo_ses.types.custom_mail_from_status
 
         out["mail_from_domain_status"] = (
-            capo_ses.types.custom_mail_from_status.deserialize_query(
+            capo_ses.types.custom_mail_from_status._deserialize_query(
                 child_mail_from_domain_status
             )
         )
@@ -51,7 +51,7 @@ def deserialize_query(el: Element) -> IdentityMailFromDomainAttributes:
         import capo_ses.types.behavior_on_mx_failure
 
         out["behavior_on_mx_failure"] = (
-            capo_ses.types.behavior_on_mx_failure.deserialize_query(
+            capo_ses.types.behavior_on_mx_failure._deserialize_query(
                 child_behavior_on_mx_failure
             )
         )

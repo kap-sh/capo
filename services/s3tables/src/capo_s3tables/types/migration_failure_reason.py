@@ -19,12 +19,12 @@ class MigrationFailureReason(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MigrationFailureReason:
+def _deserialize_json(data: dict) -> MigrationFailureReason:
     out: MigrationFailureReason = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         import capo_s3tables.types.migration_failure_code
 
-        out["code"] = capo_s3tables.types.migration_failure_code.deserialize_json(
+        out["code"] = capo_s3tables.types.migration_failure_code._deserialize_json(
             data["code"]
         )
     else:

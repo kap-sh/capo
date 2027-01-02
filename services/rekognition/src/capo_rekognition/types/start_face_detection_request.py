@@ -32,18 +32,18 @@ class StartFaceDetectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartFaceDetectionRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartFaceDetectionRequest) -> dict:
     out: dict = {}
     import capo_rekognition.types.video
 
-    out["Video"] = capo_rekognition.types.video.serialize_aws_json_1_1(value["video"])
+    out["Video"] = capo_rekognition.types.video._serialize_aws_json_1_1(value["video"])
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     if "notification_channel" in value:
         import capo_rekognition.types.notification_channel
 
         out["NotificationChannel"] = (
-            capo_rekognition.types.notification_channel.serialize_aws_json_1_1(
+            capo_rekognition.types.notification_channel._serialize_aws_json_1_1(
                 value["notification_channel"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: StartFaceDetectionRequest) -> dict:
         import capo_rekognition.types.face_attributes
 
         out["FaceAttributes"] = (
-            capo_rekognition.types.face_attributes.serialize_aws_json_1_1(
+            capo_rekognition.types.face_attributes._serialize_aws_json_1_1(
                 value["face_attributes"]
             )
         )

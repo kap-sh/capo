@@ -16,7 +16,7 @@ class Term(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Term:
+def _deserialize_aws_json_1_1(data: dict) -> Term:
     out: Term = {}  # type: ignore[typeddict-item]
     if data.get("SourceText") is not None:
         out["source_text"] = data["SourceText"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_1(data: dict) -> Term:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Term:
+def _deserialize_cbor(data: dict) -> Term:
     out: Term = {}  # type: ignore[typeddict-item]
     if data.get("SourceText") is not None:
         out["source_text"] = data["SourceText"]

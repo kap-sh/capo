@@ -18,7 +18,7 @@ class BatchDeleteRumMetricDefinitionsError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDeleteRumMetricDefinitionsError:
+def _deserialize_json(data: dict) -> BatchDeleteRumMetricDefinitionsError:
     out: BatchDeleteRumMetricDefinitionsError = {}  # type: ignore[typeddict-item]
     if data.get("MetricDefinitionId") is not None:
         out["metric_definition_id"] = data["MetricDefinitionId"]

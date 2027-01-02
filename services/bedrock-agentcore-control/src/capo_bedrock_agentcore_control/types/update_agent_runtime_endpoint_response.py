@@ -36,7 +36,7 @@ class UpdateAgentRuntimeEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAgentRuntimeEndpointResponse:
+def _deserialize_json(data: dict) -> UpdateAgentRuntimeEndpointResponse:
     out: UpdateAgentRuntimeEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("liveVersion") is not None:
         out["live_version"] = data["liveVersion"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> UpdateAgentRuntimeEndpointResponse:
         import capo_bedrock_agentcore_control.types.agent_runtime_endpoint_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.agent_runtime_endpoint_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.agent_runtime_endpoint_status._deserialize_json(
                 data["status"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> UpdateAgentRuntimeEndpointResponse:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> UpdateAgentRuntimeEndpointResponse:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["last_updated_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )

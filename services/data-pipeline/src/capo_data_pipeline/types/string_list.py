@@ -9,5 +9,5 @@ stringList: TypeAlias = list["capo_data_pipeline.types.string.string"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: stringList) -> list:
+def _serialize_aws_json_1_1(value: stringList) -> list:
     return list(value)

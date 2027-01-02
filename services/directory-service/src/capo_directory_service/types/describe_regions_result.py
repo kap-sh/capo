@@ -19,13 +19,13 @@ class DescribeRegionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeRegionsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeRegionsResult:
     out: DescribeRegionsResult = {}  # type: ignore[typeddict-item]
     if data.get("RegionsDescription") is not None:
         import capo_directory_service.types.regions_description
 
         out["regions_description"] = (
-            capo_directory_service.types.regions_description.deserialize_aws_json_1_1(
+            capo_directory_service.types.regions_description._deserialize_aws_json_1_1(
                 data["RegionsDescription"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeRegionsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeRegionsResult:
+def _deserialize_cbor(data: dict) -> DescribeRegionsResult:
     out: DescribeRegionsResult = {}  # type: ignore[typeddict-item]
     if data.get("RegionsDescription") is not None:
         import capo_directory_service.types.regions_description
 
         out["regions_description"] = (
-            capo_directory_service.types.regions_description.deserialize_cbor(
+            capo_directory_service.types.regions_description._deserialize_cbor(
                 data["RegionsDescription"]
             )
         )

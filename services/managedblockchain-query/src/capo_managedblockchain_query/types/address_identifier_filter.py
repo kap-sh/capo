@@ -16,12 +16,12 @@ class AddressIdentifierFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddressIdentifierFilter) -> dict:
+def _serialize_json(value: AddressIdentifierFilter) -> dict:
     out: dict = {}
     import capo_managedblockchain_query.types.chain_addresses
 
     out["transactionEventToAddress"] = (
-        capo_managedblockchain_query.types.chain_addresses.serialize_json(
+        capo_managedblockchain_query.types.chain_addresses._serialize_json(
             value["transaction_event_to_address"]
         )
     )

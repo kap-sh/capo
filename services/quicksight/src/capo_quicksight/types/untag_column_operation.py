@@ -17,18 +17,18 @@ class UntagColumnOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UntagColumnOperation) -> dict:
+def _serialize_json(value: UntagColumnOperation) -> dict:
     out: dict = {}
     out["ColumnName"] = value["column_name"]
     import capo_quicksight.types.column_tag_names
 
-    out["TagNames"] = capo_quicksight.types.column_tag_names.serialize_json(
+    out["TagNames"] = capo_quicksight.types.column_tag_names._serialize_json(
         value["tag_names"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> UntagColumnOperation:
+def _deserialize_json(data: dict) -> UntagColumnOperation:
     out: UntagColumnOperation = {}  # type: ignore[typeddict-item]
     if data.get("ColumnName") is not None:
         out["column_name"] = data["ColumnName"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> UntagColumnOperation:
     if data.get("TagNames") is not None:
         import capo_quicksight.types.column_tag_names
 
-        out["tag_names"] = capo_quicksight.types.column_tag_names.deserialize_json(
+        out["tag_names"] = capo_quicksight.types.column_tag_names._deserialize_json(
             data["TagNames"]
         )
     else:

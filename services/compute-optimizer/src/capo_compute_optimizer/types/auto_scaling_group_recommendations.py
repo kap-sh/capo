@@ -11,7 +11,7 @@ AutoScalingGroupRecommendations: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> AutoScalingGroupRecommendations:
+def _deserialize_aws_json_1_0(data: list) -> AutoScalingGroupRecommendations:
     import capo_compute_optimizer.types.auto_scaling_group_recommendation
 
     out: AutoScalingGroupRecommendations = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> AutoScalingGroupRecommendations:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.auto_scaling_group_recommendation.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.auto_scaling_group_recommendation._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> AutoScalingGroupRecommendations:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AutoScalingGroupRecommendations:
+def _deserialize_cbor(data: list) -> AutoScalingGroupRecommendations:
     import capo_compute_optimizer.types.auto_scaling_group_recommendation
 
     out: AutoScalingGroupRecommendations = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> AutoScalingGroupRecommendations:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.auto_scaling_group_recommendation.deserialize_cbor(
+            capo_compute_optimizer.types.auto_scaling_group_recommendation._deserialize_cbor(
                 item
             )
         )

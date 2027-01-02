@@ -15,7 +15,7 @@ accountPropertiesMapType: TypeAlias = dict[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     input_to_serialize: accountPropertiesMapType,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -25,7 +25,7 @@ def serialize_query(
         pairs.append((f"{prefix}.entry.{n}.value", str(value)))
 
 
-def deserialize_query(el: Element) -> accountPropertiesMapType:
+def _deserialize_query(el: Element) -> accountPropertiesMapType:
     out: accountPropertiesMapType = {}
     for entry in el.findall("entry"):
         key_element = entry.find("key")
@@ -38,7 +38,7 @@ def deserialize_query(el: Element) -> accountPropertiesMapType:
     return out
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     input_to_serialize: accountPropertiesMapType,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -48,7 +48,7 @@ def serialize_query_flat(
         pairs.append((f"{prefix}.{n}.value", str(value)))
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> accountPropertiesMapType:
+def _deserialize_query_flat(parent: Element, tag: str) -> accountPropertiesMapType:
     out: accountPropertiesMapType = {}
     for entry in parent.findall(tag):
         key_element = entry.find("key")

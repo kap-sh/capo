@@ -11,17 +11,17 @@ S3GlacierJobTier: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: S3GlacierJobTier) -> str:
+def _to_xml_text(value: S3GlacierJobTier) -> str:
     return value
 
 
-def from_xml_text(text: str) -> S3GlacierJobTier:
+def _from_xml_text(text: str) -> S3GlacierJobTier:
     return cast(S3GlacierJobTier, text)
 
 
-def serialize_xml(value: S3GlacierJobTier, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: S3GlacierJobTier, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> S3GlacierJobTier:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> S3GlacierJobTier:
+    return _from_xml_text(el.text or "")

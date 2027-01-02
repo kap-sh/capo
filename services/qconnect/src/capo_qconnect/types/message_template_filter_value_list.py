@@ -11,5 +11,5 @@ MessageTemplateFilterValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageTemplateFilterValueList) -> list:
+def _serialize_json(value: MessageTemplateFilterValueList) -> list:
     return list(value)

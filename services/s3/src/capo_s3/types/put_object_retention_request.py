@@ -43,11 +43,11 @@ class PutObjectRetentionRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: PutObjectRetentionRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: PutObjectRetentionRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "retention" in value:
         import capo_s3.types.object_lock_retention
 
-        capo_s3.types.object_lock_retention.serialize_xml(
+        capo_s3.types.object_lock_retention._serialize_xml(
             value["retention"], el, "Retention"
         )

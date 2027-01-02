@@ -410,7 +410,7 @@ class AssuranceClient:
         # resources
         self.environment_resource = EnvironmentResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AssuranceClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -485,7 +485,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptInvitation")
         )
         input_: capo_assurance.types.accept_invitation_input.AcceptInvitationInput = {
@@ -551,7 +551,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssignPermissionSet")
         )
         input_: capo_assurance.types.assign_permission_set_input.AssignPermissionSetInput = {
@@ -620,11 +620,11 @@ class AssuranceClient:
         ) -> dict[str, Any]:
             import capo_assurance.types.batch_get_comment_output
 
-            return capo_assurance.types.batch_get_comment_output.redact_sensitive(
+            return capo_assurance.types.batch_get_comment_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetComment", redact_output=_redact_output),
         )
@@ -684,7 +684,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetControl")
         )
         input_: capo_assurance.types.batch_get_control_input.BatchGetControlInput = {
@@ -749,9 +749,9 @@ class AssuranceClient:
         ) -> dict[str, Any]:
             import capo_assurance.types.batch_get_task_output
 
-            return capo_assurance.types.batch_get_task_output.redact_sensitive(output)
+            return capo_assurance.types.batch_get_task_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetTask", redact_output=_redact_output),
         )
@@ -823,16 +823,16 @@ class AssuranceClient:
         ) -> dict[str, Any]:
             import capo_assurance.types.chat_input
 
-            return capo_assurance.types.chat_input.redact_sensitive(input_)
+            return capo_assurance.types.chat_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_assurance.types.chat_output.ChatOutput",
         ) -> dict[str, Any]:
             import capo_assurance.types.chat_output
 
-            return capo_assurance.types.chat_output.redact_sensitive(output)
+            return capo_assurance.types.chat_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "Chat", redact_input=_redact_input, redact_output=_redact_output
@@ -912,9 +912,9 @@ class AssuranceClient:
         ) -> dict[str, Any]:
             import capo_assurance.types.create_comment_input
 
-            return capo_assurance.types.create_comment_input.redact_sensitive(input_)
+            return capo_assurance.types.create_comment_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateComment", redact_input=_redact_input),
         )
@@ -1009,7 +1009,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateControl")
         )
         input_: capo_assurance.types.create_control_input.CreateControlInput = {
@@ -1096,7 +1096,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateControlGroup")
         )
         input_: capo_assurance.types.create_control_group_input.CreateControlGroupInput = {
@@ -1187,7 +1187,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEnvironment")
         )
         input_: capo_assurance.types.create_environment_input.CreateEnvironmentInput = {
@@ -1267,11 +1267,11 @@ class AssuranceClient:
         ) -> dict[str, Any]:
             import capo_assurance.types.create_environment_connection_output
 
-            return capo_assurance.types.create_environment_connection_output.redact_sensitive(
+            return capo_assurance.types.create_environment_connection_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateEnvironmentConnection", redact_output=_redact_output
@@ -1341,7 +1341,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFramework")
         )
         input_: capo_assurance.types.create_framework_input.CreateFrameworkInput = {
@@ -1405,7 +1405,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInvitation")
         )
         input_: capo_assurance.types.create_invitation_input.CreateInvitationInput = {
@@ -1470,7 +1470,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePermissionSet")
         )
         input_: capo_assurance.types.create_permission_set_input.CreatePermissionSetInput = {
@@ -1536,7 +1536,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProject")
         )
         input_: capo_assurance.types.create_project_input.CreateProjectInput = {
@@ -1604,7 +1604,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteComment")
         )
         input_: capo_assurance.types.delete_comment_input.DeleteCommentInput = {
@@ -1671,7 +1671,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteControl")
         )
         input_: capo_assurance.types.delete_control_input.DeleteControlInput = {
@@ -1736,7 +1736,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteControlGroup")
         )
         input_: capo_assurance.types.delete_control_group_input.DeleteControlGroupInput = {
@@ -1795,7 +1795,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEnvironment")
         )
         input_: capo_assurance.types.delete_environment_input.DeleteEnvironmentInput = {
@@ -1858,7 +1858,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEnvironmentConnection")
         )
         input_: capo_assurance.types.delete_environment_connection_input.DeleteEnvironmentConnectionInput = {
@@ -1921,7 +1921,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEvidence")
         )
         input_: capo_assurance.types.delete_evidence_input.DeleteEvidenceInput = {
@@ -1983,7 +1983,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFramework")
         )
         input_: capo_assurance.types.delete_framework_input.DeleteFrameworkInput = {
@@ -2042,7 +2042,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInvitation")
         )
         input_: capo_assurance.types.delete_invitation_input.DeleteInvitationInput = {
@@ -2101,7 +2101,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePermissionSet")
         )
         input_: capo_assurance.types.delete_permission_set_input.DeletePermissionSetInput = {
@@ -2159,7 +2159,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProject")
         )
         input_: capo_assurance.types.delete_project_input.DeleteProjectInput = {
@@ -2216,7 +2216,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterOrganizationDelegatedAdmin")
         )
         input_: capo_assurance.types.deregister_organization_delegated_admin_input.DeregisterOrganizationDelegatedAdminInput = {
@@ -2277,7 +2277,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableFramework")
         )
         input_: capo_assurance.types.disable_framework_input.DisableFrameworkInput = {
@@ -2348,7 +2348,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableFramework")
         )
         input_: capo_assurance.types.enable_framework_input.EnableFrameworkInput = {
@@ -2428,9 +2428,9 @@ class AssuranceClient:
         ) -> dict[str, Any]:
             import capo_assurance.types.get_annotation_output
 
-            return capo_assurance.types.get_annotation_output.redact_sensitive(output)
+            return capo_assurance.types.get_annotation_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAnnotation", redact_output=_redact_output),
         )
@@ -2508,9 +2508,9 @@ class AssuranceClient:
         ) -> dict[str, Any]:
             import capo_assurance.types.get_assessment_output
 
-            return capo_assurance.types.get_assessment_output.redact_sensitive(output)
+            return capo_assurance.types.get_assessment_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAssessment", redact_output=_redact_output),
         )
@@ -2579,11 +2579,11 @@ class AssuranceClient:
         ) -> dict[str, Any]:
             import capo_assurance.types.get_assessment_report_content_output
 
-            return capo_assurance.types.get_assessment_report_content_output.redact_sensitive(
+            return capo_assurance.types.get_assessment_report_content_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAssessmentReportContent", redact_output=_redact_output
@@ -2651,11 +2651,11 @@ class AssuranceClient:
         ) -> dict[str, Any]:
             import capo_assurance.types.get_assessment_report_export_output
 
-            return capo_assurance.types.get_assessment_report_export_output.redact_sensitive(
+            return capo_assurance.types.get_assessment_report_export_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAssessmentReportExport", redact_output=_redact_output),
         )
@@ -2726,11 +2726,11 @@ class AssuranceClient:
         ) -> dict[str, Any]:
             import capo_assurance.types.get_chat_messages_output
 
-            return capo_assurance.types.get_chat_messages_output.redact_sensitive(
+            return capo_assurance.types.get_chat_messages_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetChatMessages", redact_output=_redact_output),
         )
@@ -2834,9 +2834,9 @@ class AssuranceClient:
         ) -> dict[str, Any]:
             import capo_assurance.types.get_comment_output
 
-            return capo_assurance.types.get_comment_output.redact_sensitive(output)
+            return capo_assurance.types.get_comment_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetComment", redact_output=_redact_output),
         )
@@ -2903,7 +2903,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetControl")
         )
         input_: capo_assurance.types.get_control_input.GetControlInput = {
@@ -2967,7 +2967,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetControlGroup")
         )
         input_: capo_assurance.types.get_control_group_input.GetControlGroupInput = {
@@ -3033,11 +3033,11 @@ class AssuranceClient:
         ) -> dict[str, Any]:
             import capo_assurance.types.get_control_status_output
 
-            return capo_assurance.types.get_control_status_output.redact_sensitive(
+            return capo_assurance.types.get_control_status_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetControlStatus", redact_output=_redact_output),
         )
@@ -3097,7 +3097,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEnvironment")
         )
         input_: capo_assurance.types.get_environment_input.GetEnvironmentInput = {
@@ -3163,9 +3163,9 @@ class AssuranceClient:
         ) -> dict[str, Any]:
             import capo_assurance.types.get_evidence_output
 
-            return capo_assurance.types.get_evidence_output.redact_sensitive(output)
+            return capo_assurance.types.get_evidence_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetEvidence", redact_output=_redact_output),
         )
@@ -3237,11 +3237,11 @@ class AssuranceClient:
         ) -> dict[str, Any]:
             import capo_assurance.types.get_evidence_content_output
 
-            return capo_assurance.types.get_evidence_content_output.redact_sensitive(
+            return capo_assurance.types.get_evidence_content_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetEvidenceContent", redact_output=_redact_output),
         )
@@ -3305,7 +3305,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFramework")
         )
         input_: capo_assurance.types.get_framework_input.GetFrameworkInput = {
@@ -3366,7 +3366,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInvitation")
         )
         input_: capo_assurance.types.get_invitation_input.GetInvitationInput = {
@@ -3425,7 +3425,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPermissionSet")
         )
         input_: capo_assurance.types.get_permission_set_input.GetPermissionSetInput = {
@@ -3483,7 +3483,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProject")
         )
         input_: capo_assurance.types.get_project_input.GetProjectInput = {
@@ -3543,7 +3543,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourceActivitiesQueryResults")
         )
         input_: capo_assurance.types.get_resource_activities_query_results_input.GetResourceActivitiesQueryResultsInput = {
@@ -3647,9 +3647,9 @@ class AssuranceClient:
         ) -> dict[str, Any]:
             import capo_assurance.types.get_task_output
 
-            return capo_assurance.types.get_task_output.redact_sensitive(output)
+            return capo_assurance.types.get_task_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTask", redact_output=_redact_output)
         )
         input_: capo_assurance.types.get_task_input.GetTaskInput = {
@@ -3725,7 +3725,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssessmentAnnotations")
         )
         input_: capo_assurance.types.list_assessment_annotations_input.ListAssessmentAnnotationsInput = {
@@ -3841,7 +3841,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssessmentJournalRecords")
         )
         input_: capo_assurance.types.list_assessment_journal_records_input.ListAssessmentJournalRecordsInput = {
@@ -3979,7 +3979,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssessmentOutcomes")
         )
         input_: capo_assurance.types.list_assessment_outcomes_input.ListAssessmentOutcomesInput = {
@@ -4121,7 +4121,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssessments")
         )
         input_: capo_assurance.types.list_assessments_input.ListAssessmentsInput = {
@@ -4221,7 +4221,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListChatSessions")
         )
         input_: capo_assurance.types.list_chat_sessions_input.ListChatSessionsInput = {
@@ -4324,7 +4324,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListComments")
         )
         input_: capo_assurance.types.list_comments_input.ListCommentsInput = {
@@ -4450,7 +4450,7 @@ class AssuranceClient:
         ) -> dict[str, Any]:
             import capo_assurance.types.list_connection_items_input
 
-            return capo_assurance.types.list_connection_items_input.redact_sensitive(
+            return capo_assurance.types.list_connection_items_input._redact_sensitive(
                 input_
             )
 
@@ -4459,11 +4459,11 @@ class AssuranceClient:
         ) -> dict[str, Any]:
             import capo_assurance.types.list_connection_items_output
 
-            return capo_assurance.types.list_connection_items_output.redact_sensitive(
+            return capo_assurance.types.list_connection_items_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListConnectionItems",
@@ -4581,7 +4581,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListControlGroups")
         )
         input_: capo_assurance.types.list_control_groups_input.ListControlGroupsInput = {
@@ -4688,7 +4688,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListControlResources")
         )
         input_: capo_assurance.types.list_control_resources_input.ListControlResourcesInput = {
@@ -4798,7 +4798,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListControls")
         )
         input_: capo_assurance.types.list_controls_input.ListControlsInput = {
@@ -4902,7 +4902,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDiscoveredResources")
         )
         input_: capo_assurance.types.list_discovered_resources_input.ListDiscoveredResourcesInput = {
@@ -5007,7 +5007,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEnabledFrameworks")
         )
         input_: capo_assurance.types.list_enabled_frameworks_input.ListEnabledFrameworksInput = {
@@ -5116,7 +5116,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEnvironmentConnections")
         )
         input_: capo_assurance.types.list_environment_connections_input.ListEnvironmentConnectionsInput = {
@@ -5210,7 +5210,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEnvironments")
         )
         input_: capo_assurance.types.list_environments_input.ListEnvironmentsInput = {}
@@ -5308,9 +5308,9 @@ class AssuranceClient:
         ) -> dict[str, Any]:
             import capo_assurance.types.list_evidence_output
 
-            return capo_assurance.types.list_evidence_output.redact_sensitive(output)
+            return capo_assurance.types.list_evidence_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListEvidence", redact_output=_redact_output),
         )
@@ -5417,7 +5417,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEvidenceAnnotations")
         )
         input_: capo_assurance.types.list_evidence_annotations_input.ListEvidenceAnnotationsInput = {
@@ -5519,7 +5519,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFrameworks")
         )
         input_: capo_assurance.types.list_frameworks_input.ListFrameworksInput = {
@@ -5615,7 +5615,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInboundInvitations")
         )
         input_: capo_assurance.types.list_inbound_invitations_input.ListInboundInvitationsInput = {}
@@ -5712,7 +5712,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOutboundInvitations")
         )
         input_: capo_assurance.types.list_outbound_invitations_input.ListOutboundInvitationsInput = {
@@ -5809,7 +5809,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPermissionSetAssignments")
         )
         input_: capo_assurance.types.list_permission_set_assignments_input.ListPermissionSetAssignmentsInput = {
@@ -5900,7 +5900,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPermissionSets")
         )
         input_: capo_assurance.types.list_permission_sets_input.ListPermissionSetsInput = {
@@ -5991,7 +5991,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProjects")
         )
         input_: capo_assurance.types.list_projects_input.ListProjectsInput = {
@@ -6076,7 +6076,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_assurance.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -6152,11 +6152,11 @@ class AssuranceClient:
         ) -> dict[str, Any]:
             import capo_assurance.types.list_task_history_output
 
-            return capo_assurance.types.list_task_history_output.redact_sensitive(
+            return capo_assurance.types.list_task_history_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTaskHistory", redact_output=_redact_output),
         )
@@ -6269,7 +6269,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTasks")
         )
         input_: capo_assurance.types.list_tasks_input.ListTasksInput = {
@@ -6368,7 +6368,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PublishFramework")
         )
         input_: capo_assurance.types.publish_framework_input.PublishFrameworkInput = {
@@ -6443,10 +6443,8 @@ class AssuranceClient:
         ) -> dict[str, Any]:
             import capo_assurance.types.put_control_status_override_input
 
-            return (
-                capo_assurance.types.put_control_status_override_input.redact_sensitive(
-                    input_
-                )
+            return capo_assurance.types.put_control_status_override_input._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -6454,11 +6452,11 @@ class AssuranceClient:
         ) -> dict[str, Any]:
             import capo_assurance.types.put_control_status_override_output
 
-            return capo_assurance.types.put_control_status_override_output.redact_sensitive(
+            return capo_assurance.types.put_control_status_override_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PutControlStatusOverride",
@@ -6566,9 +6564,9 @@ class AssuranceClient:
         ) -> dict[str, Any]:
             import capo_assurance.types.put_evidence_input
 
-            return capo_assurance.types.put_evidence_input.redact_sensitive(input_)
+            return capo_assurance.types.put_evidence_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutEvidence", redact_input=_redact_input),
         )
@@ -6646,7 +6644,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterOrganizationDelegatedAdmin")
         )
         input_: capo_assurance.types.register_organization_delegated_admin_input.RegisterOrganizationDelegatedAdminInput = {
@@ -6702,7 +6700,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectInvitation")
         )
         input_: capo_assurance.types.reject_invitation_input.RejectInvitationInput = {
@@ -6760,7 +6758,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokePermissionSet")
         )
         input_: capo_assurance.types.revoke_permission_set_input.RevokePermissionSetInput = {
@@ -6826,7 +6824,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartAssessment")
         )
         input_: capo_assurance.types.start_assessment_input.StartAssessmentInput = {
@@ -6898,7 +6896,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartAssessmentReportExport")
         )
         input_: capo_assurance.types.start_assessment_report_export_input.StartAssessmentReportExportInput = {
@@ -6968,7 +6966,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartResourceActivitiesQuery")
         )
         input_: capo_assurance.types.start_resource_activities_query_input.StartResourceActivitiesQueryInput = {
@@ -7035,7 +7033,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_assurance.types.tag_resource_input.TagResourceInput = {
@@ -7093,7 +7091,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_assurance.types.untag_resource_input.UntagResourceInput = {
@@ -7167,9 +7165,9 @@ class AssuranceClient:
         ) -> dict[str, Any]:
             import capo_assurance.types.update_comment_input
 
-            return capo_assurance.types.update_comment_input.redact_sensitive(input_)
+            return capo_assurance.types.update_comment_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateComment", redact_input=_redact_input),
         )
@@ -7263,7 +7261,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateControl")
         )
         input_: capo_assurance.types.update_control_input.UpdateControlInput = {
@@ -7352,7 +7350,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateControlGroup")
         )
         input_: capo_assurance.types.update_control_group_input.UpdateControlGroupInput = {
@@ -7441,7 +7439,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEnvironment")
         )
         input_: capo_assurance.types.update_environment_input.UpdateEnvironmentInput = {
@@ -7536,9 +7534,9 @@ class AssuranceClient:
         ) -> dict[str, Any]:
             import capo_assurance.types.update_evidence_input
 
-            return capo_assurance.types.update_evidence_input.redact_sensitive(input_)
+            return capo_assurance.types.update_evidence_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateEvidence", redact_input=_redact_input),
         )
@@ -7617,7 +7615,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFramework")
         )
         input_: capo_assurance.types.update_framework_input.UpdateFrameworkInput = {
@@ -7693,7 +7691,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePermissionSet")
         )
         input_: capo_assurance.types.update_permission_set_input.UpdatePermissionSetInput = {
@@ -7761,7 +7759,7 @@ class AssuranceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProject")
         )
         input_: capo_assurance.types.update_project_input.UpdateProjectInput = {
@@ -7845,9 +7843,9 @@ class AssuranceClient:
         ) -> dict[str, Any]:
             import capo_assurance.types.update_task_output
 
-            return capo_assurance.types.update_task_output.redact_sensitive(output)
+            return capo_assurance.types.update_task_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateTask", redact_output=_redact_output),
         )

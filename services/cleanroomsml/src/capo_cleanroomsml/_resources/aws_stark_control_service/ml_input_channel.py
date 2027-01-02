@@ -110,11 +110,11 @@ class MLInputChannel:
         ) -> dict[str, Any]:
             import capo_cleanroomsml.types.create_ml_input_channel_request
 
-            return capo_cleanroomsml.types.create_ml_input_channel_request.redact_sensitive(
+            return capo_cleanroomsml.types.create_ml_input_channel_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateMLInputChannel", redact_input=_redact_input),
         )
@@ -183,12 +183,12 @@ class MLInputChannel:
             import capo_cleanroomsml.types.get_ml_input_channel_response
 
             return (
-                capo_cleanroomsml.types.get_ml_input_channel_response.redact_sensitive(
+                capo_cleanroomsml.types.get_ml_input_channel_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetMLInputChannel", redact_output=_redact_output),
         )
@@ -239,7 +239,7 @@ class MLInputChannel:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteMLInputChannelData")
         )
         input_: capo_cleanroomsml.types.delete_ml_input_channel_data_request.DeleteMLInputChannelDataRequest = {
@@ -291,7 +291,7 @@ class MLInputChannel:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMLInputChannels")
         )
         input_: capo_cleanroomsml.types.list_ml_input_channels_request.ListMLInputChannelsRequest = {
@@ -345,7 +345,7 @@ class MLInputChannel:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCollaborationMLInputChannel")
         )
         input_: capo_cleanroomsml.types.get_collaboration_ml_input_channel_request.GetCollaborationMLInputChannelRequest = {
@@ -427,11 +427,11 @@ class AsyncMLInputChannel:
         ) -> dict[str, Any]:
             import capo_cleanroomsml.types.create_ml_input_channel_request
 
-            return capo_cleanroomsml.types.create_ml_input_channel_request.redact_sensitive(
+            return capo_cleanroomsml.types.create_ml_input_channel_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateMLInputChannel", redact_input=_redact_input),
         )
@@ -501,12 +501,12 @@ class AsyncMLInputChannel:
             import capo_cleanroomsml.types.get_ml_input_channel_response
 
             return (
-                capo_cleanroomsml.types.get_ml_input_channel_response.redact_sensitive(
+                capo_cleanroomsml.types.get_ml_input_channel_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetMLInputChannel", redact_output=_redact_output),
         )
@@ -558,7 +558,7 @@ class AsyncMLInputChannel:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteMLInputChannelData")
         )
         input_: capo_cleanroomsml.types.delete_ml_input_channel_data_request.DeleteMLInputChannelDataRequest = {
@@ -611,7 +611,7 @@ class AsyncMLInputChannel:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMLInputChannels")
         )
         input_: capo_cleanroomsml.types.list_ml_input_channels_request.ListMLInputChannelsRequest = {
@@ -666,7 +666,7 @@ class AsyncMLInputChannel:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCollaborationMLInputChannel")
         )
         input_: capo_cleanroomsml.types.get_collaboration_ml_input_channel_request.GetCollaborationMLInputChannelRequest = {

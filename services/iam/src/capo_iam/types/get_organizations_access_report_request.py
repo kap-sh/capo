@@ -23,7 +23,7 @@ class GetOrganizationsAccessReportRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: GetOrganizationsAccessReportRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -37,6 +37,6 @@ def serialize_query(
     if "sort_key" in value:
         import capo_iam.types.sort_key_type
 
-        capo_iam.types.sort_key_type.serialize_query(
+        capo_iam.types.sort_key_type._serialize_query(
             value["sort_key"], pairs, f"{key_prefix}SortKey"
         )

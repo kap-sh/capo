@@ -6,7 +6,7 @@ MetricsMap: TypeAlias = dict["str", "float"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MetricsMap:
+def _deserialize_json(data: dict) -> MetricsMap:
     out: MetricsMap = {}
     for key, value in data.items():
         if value is None:

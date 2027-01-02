@@ -25,13 +25,13 @@ class UpdateMultiplexRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMultiplexRequest) -> dict:
+def _serialize_json(value: UpdateMultiplexRequest) -> dict:
     out: dict = {}
     if "multiplex_settings" in value:
         import capo_medialive.types.multiplex_settings
 
         out["multiplexSettings"] = (
-            capo_medialive.types.multiplex_settings.serialize_json(
+            capo_medialive.types.multiplex_settings._serialize_json(
                 value["multiplex_settings"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_json(value: UpdateMultiplexRequest) -> dict:
         import capo_medialive.types.multiplex_packet_identifiers_mapping
 
         out["packetIdentifiersMapping"] = (
-            capo_medialive.types.multiplex_packet_identifiers_mapping.serialize_json(
+            capo_medialive.types.multiplex_packet_identifiers_mapping._serialize_json(
                 value["packet_identifiers_mapping"]
             )
         )

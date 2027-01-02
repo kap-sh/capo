@@ -16,13 +16,13 @@ class ProbeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProbeResponse:
+def _deserialize_json(data: dict) -> ProbeResponse:
     out: ProbeResponse = {}  # type: ignore[typeddict-item]
     if data.get("probeResults") is not None:
         import capo_mediaconvert.types.__list_of_probe_result
 
         out["probe_results"] = (
-            capo_mediaconvert.types.__list_of_probe_result.deserialize_json(
+            capo_mediaconvert.types.__list_of_probe_result._deserialize_json(
                 data["probeResults"]
             )
         )

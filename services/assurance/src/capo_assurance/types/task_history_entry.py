@@ -20,7 +20,7 @@ class TaskHistoryEntry(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TaskHistoryEntry:
+def _deserialize_cbor(data: dict) -> TaskHistoryEntry:
     out: TaskHistoryEntry = {}  # type: ignore[typeddict-item]
     if data.get("comment") is not None:
         out["comment"] = data["comment"]
@@ -33,7 +33,7 @@ def deserialize_cbor(data: dict) -> TaskHistoryEntry:
     if data.get("updatedAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["updated_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["updatedAt"]
         )
     else:
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> TaskHistoryEntry:
     return out
 
 
-def redact_sensitive(value: TaskHistoryEntry) -> dict[str, Any]:
+def _redact_sensitive(value: TaskHistoryEntry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "comment" in value:
         out["comment"] = "*** Sensitive Data Redacted ***"

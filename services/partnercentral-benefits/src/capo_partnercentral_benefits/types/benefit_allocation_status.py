@@ -10,9 +10,9 @@ BenefitAllocationStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BenefitAllocationStatus) -> str:
+def _serialize_aws_json_1_0(value: BenefitAllocationStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> BenefitAllocationStatus:
+def _deserialize_aws_json_1_0(data: str) -> BenefitAllocationStatus:
     return cast(BenefitAllocationStatus, data)

@@ -11,9 +11,9 @@ ReplicationServersSecurityGroupsIDs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicationServersSecurityGroupsIDs) -> list:
+def _serialize_json(value: ReplicationServersSecurityGroupsIDs) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ReplicationServersSecurityGroupsIDs:
+def _deserialize_json(data: list) -> ReplicationServersSecurityGroupsIDs:
     return [item for item in data if item is not None]

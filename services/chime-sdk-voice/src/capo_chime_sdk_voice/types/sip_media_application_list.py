@@ -11,7 +11,7 @@ SipMediaApplicationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SipMediaApplicationList:
+def _deserialize_json(data: list) -> SipMediaApplicationList:
     import capo_chime_sdk_voice.types.sip_media_application
 
     out: SipMediaApplicationList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> SipMediaApplicationList:
         if item is None:
             continue
         out.append(
-            capo_chime_sdk_voice.types.sip_media_application.deserialize_json(item)
+            capo_chime_sdk_voice.types.sip_media_application._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: SipMediaApplicationList) -> list[Any]:
+def _redact_sensitive(value: SipMediaApplicationList) -> list[Any]:
     import capo_chime_sdk_voice.types.sip_media_application
 
     return [
-        capo_chime_sdk_voice.types.sip_media_application.redact_sensitive(item)
+        capo_chime_sdk_voice.types.sip_media_application._redact_sensitive(item)
         for item in value
     ]

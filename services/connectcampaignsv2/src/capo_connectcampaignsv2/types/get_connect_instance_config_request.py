@@ -13,6 +13,6 @@ class GetConnectInstanceConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConnectInstanceConfigRequest) -> dict:
+def _serialize_json(value: GetConnectInstanceConfigRequest) -> dict:
     out: dict = {}
     return out

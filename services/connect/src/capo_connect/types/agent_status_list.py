@@ -9,12 +9,12 @@ AgentStatusList: TypeAlias = list["capo_connect.types.agent_status.AgentStatus"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AgentStatusList:
+def _deserialize_json(data: list) -> AgentStatusList:
     import capo_connect.types.agent_status
 
     out: AgentStatusList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.agent_status.deserialize_json(item))
+        out.append(capo_connect.types.agent_status._deserialize_json(item))
     return out

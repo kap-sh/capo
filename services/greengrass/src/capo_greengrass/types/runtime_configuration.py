@@ -16,13 +16,13 @@ class RuntimeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RuntimeConfiguration:
+def _deserialize_json(data: dict) -> RuntimeConfiguration:
     out: RuntimeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("TelemetryConfiguration") is not None:
         import capo_greengrass.types.telemetry_configuration
 
         out["telemetry_configuration"] = (
-            capo_greengrass.types.telemetry_configuration.deserialize_json(
+            capo_greengrass.types.telemetry_configuration._deserialize_json(
                 data["TelemetryConfiguration"]
             )
         )

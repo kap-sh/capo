@@ -17,12 +17,12 @@ class StartInstanceOnboardingJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartInstanceOnboardingJobRequest) -> dict:
+def _serialize_json(value: StartInstanceOnboardingJobRequest) -> dict:
     out: dict = {}
     import capo_connectcampaignsv2.types.encryption_config
 
     out["encryptionConfig"] = (
-        capo_connectcampaignsv2.types.encryption_config.serialize_json(
+        capo_connectcampaignsv2.types.encryption_config._serialize_json(
             value["encryption_config"]
         )
     )

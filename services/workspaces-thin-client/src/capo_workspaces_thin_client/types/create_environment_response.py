@@ -16,26 +16,26 @@ class CreateEnvironmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateEnvironmentResponse:
+def _deserialize_json(data: dict) -> CreateEnvironmentResponse:
     out: CreateEnvironmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("environment") is not None:
         import capo_workspaces_thin_client.types.environment_summary
 
         out["environment"] = (
-            capo_workspaces_thin_client.types.environment_summary.deserialize_json(
+            capo_workspaces_thin_client.types.environment_summary._deserialize_json(
                 data["environment"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateEnvironmentResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateEnvironmentResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environment" in value:
         import capo_workspaces_thin_client.types.environment_summary
 
         out["environment"] = (
-            capo_workspaces_thin_client.types.environment_summary.redact_sensitive(
+            capo_workspaces_thin_client.types.environment_summary._redact_sensitive(
                 value["environment"]
             )
         )

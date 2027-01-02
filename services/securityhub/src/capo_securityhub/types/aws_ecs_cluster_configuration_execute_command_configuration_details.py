@@ -23,7 +23,7 @@ class AwsEcsClusterConfigurationExecuteCommandConfigurationDetails(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsEcsClusterConfigurationExecuteCommandConfigurationDetails,
 ) -> dict:
     out: dict = {}
@@ -33,7 +33,7 @@ def serialize_json(
         import capo_securityhub.types.aws_ecs_cluster_configuration_execute_command_configuration_log_configuration_details
 
         out["LogConfiguration"] = (
-            capo_securityhub.types.aws_ecs_cluster_configuration_execute_command_configuration_log_configuration_details.serialize_json(
+            capo_securityhub.types.aws_ecs_cluster_configuration_execute_command_configuration_log_configuration_details._serialize_json(
                 value["log_configuration"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsEcsClusterConfigurationExecuteCommandConfigurationDetails:
     out: AwsEcsClusterConfigurationExecuteCommandConfigurationDetails = {}  # type: ignore[typeddict-item]
@@ -52,7 +52,7 @@ def deserialize_json(
         import capo_securityhub.types.aws_ecs_cluster_configuration_execute_command_configuration_log_configuration_details
 
         out["log_configuration"] = (
-            capo_securityhub.types.aws_ecs_cluster_configuration_execute_command_configuration_log_configuration_details.deserialize_json(
+            capo_securityhub.types.aws_ecs_cluster_configuration_execute_command_configuration_log_configuration_details._deserialize_json(
                 data["LogConfiguration"]
             )
         )

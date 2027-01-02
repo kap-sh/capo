@@ -53,7 +53,7 @@ class ModifyTrafficMirrorFilterRuleRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyTrafficMirrorFilterRuleRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -69,7 +69,7 @@ def serialize_ec2_query(
     if "traffic_direction" in value:
         import capo_ec2.types.traffic_direction
 
-        capo_ec2.types.traffic_direction.serialize_ec2_query(
+        capo_ec2.types.traffic_direction._serialize_ec2_query(
             value["traffic_direction"], pairs, f"{key_prefix}TrafficDirection"
         )
     if "rule_number" in value:
@@ -77,19 +77,19 @@ def serialize_ec2_query(
     if "rule_action" in value:
         import capo_ec2.types.traffic_mirror_rule_action
 
-        capo_ec2.types.traffic_mirror_rule_action.serialize_ec2_query(
+        capo_ec2.types.traffic_mirror_rule_action._serialize_ec2_query(
             value["rule_action"], pairs, f"{key_prefix}RuleAction"
         )
     if "destination_port_range" in value:
         import capo_ec2.types.traffic_mirror_port_range_request
 
-        capo_ec2.types.traffic_mirror_port_range_request.serialize_ec2_query(
+        capo_ec2.types.traffic_mirror_port_range_request._serialize_ec2_query(
             value["destination_port_range"], pairs, f"{key_prefix}DestinationPortRange"
         )
     if "source_port_range" in value:
         import capo_ec2.types.traffic_mirror_port_range_request
 
-        capo_ec2.types.traffic_mirror_port_range_request.serialize_ec2_query(
+        capo_ec2.types.traffic_mirror_port_range_request._serialize_ec2_query(
             value["source_port_range"], pairs, f"{key_prefix}SourcePortRange"
         )
     if "protocol" in value:
@@ -105,7 +105,7 @@ def serialize_ec2_query(
     if "remove_fields" in value:
         import capo_ec2.types.traffic_mirror_filter_rule_field_list
 
-        capo_ec2.types.traffic_mirror_filter_rule_field_list.serialize_ec2_query(
+        capo_ec2.types.traffic_mirror_filter_rule_field_list._serialize_ec2_query(
             value["remove_fields"], pairs, f"{key_prefix}RemoveField"
         )
     if "dry_run" in value:

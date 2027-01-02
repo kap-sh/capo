@@ -19,13 +19,13 @@ class GetCommentReactionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetCommentReactionsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetCommentReactionsOutput:
     out: GetCommentReactionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("reactionsForComment") is not None:
         import capo_codecommit.types.reactions_for_comment_list
 
         out["reactions_for_comment"] = (
-            capo_codecommit.types.reactions_for_comment_list.deserialize_aws_json_1_1(
+            capo_codecommit.types.reactions_for_comment_list._deserialize_aws_json_1_1(
                 data["reactionsForComment"]
             )
         )

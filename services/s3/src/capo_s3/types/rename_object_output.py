@@ -10,6 +10,6 @@ class RenameObjectOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> RenameObjectOutput:
+def _deserialize_xml(el: Element) -> RenameObjectOutput:
     out: RenameObjectOutput = {}  # type: ignore[typeddict-item]
     return out

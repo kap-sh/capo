@@ -22,9 +22,9 @@ CapacityReservationState: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> CapacityReservationState:
+def _from_ec2_query_text(text: str) -> CapacityReservationState:
     return cast(CapacityReservationState, text)
 
 
-def deserialize_ec2_query(el: Element) -> CapacityReservationState:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> CapacityReservationState:
+    return _from_ec2_query_text(el.text or "")

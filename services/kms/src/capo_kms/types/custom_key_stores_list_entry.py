@@ -54,7 +54,7 @@ class CustomKeyStoresListEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CustomKeyStoresListEntry:
+def _deserialize_aws_json_1_1(data: dict) -> CustomKeyStoresListEntry:
     out: CustomKeyStoresListEntry = {}  # type: ignore[typeddict-item]
     if data.get("CustomKeyStoreId") is not None:
         out["custom_key_store_id"] = data["CustomKeyStoreId"]
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> CustomKeyStoresListEntry:
         import capo_kms.types.connection_state_type
 
         out["connection_state"] = (
-            capo_kms.types.connection_state_type.deserialize_aws_json_1_1(
+            capo_kms.types.connection_state_type._deserialize_aws_json_1_1(
                 data["ConnectionState"]
             )
         )
@@ -76,21 +76,21 @@ def deserialize_aws_json_1_1(data: dict) -> CustomKeyStoresListEntry:
         import capo_kms.types.connection_error_code_type
 
         out["connection_error_code"] = (
-            capo_kms.types.connection_error_code_type.deserialize_aws_json_1_1(
+            capo_kms.types.connection_error_code_type._deserialize_aws_json_1_1(
                 data["ConnectionErrorCode"]
             )
         )
     if data.get("CreationDate") is not None:
         import capo_kms.types.date_type
 
-        out["creation_date"] = capo_kms.types.date_type.deserialize_aws_json_1_1(
+        out["creation_date"] = capo_kms.types.date_type._deserialize_aws_json_1_1(
             data["CreationDate"]
         )
     if data.get("CustomKeyStoreType") is not None:
         import capo_kms.types.custom_key_store_type
 
         out["custom_key_store_type"] = (
-            capo_kms.types.custom_key_store_type.deserialize_aws_json_1_1(
+            capo_kms.types.custom_key_store_type._deserialize_aws_json_1_1(
                 data["CustomKeyStoreType"]
             )
         )
@@ -98,20 +98,20 @@ def deserialize_aws_json_1_1(data: dict) -> CustomKeyStoresListEntry:
         import capo_kms.types.xks_proxy_configuration_type
 
         out["xks_proxy_configuration"] = (
-            capo_kms.types.xks_proxy_configuration_type.deserialize_aws_json_1_1(
+            capo_kms.types.xks_proxy_configuration_type._deserialize_aws_json_1_1(
                 data["XksProxyConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CustomKeyStoresListEntry) -> dict[str, Any]:
+def _redact_sensitive(value: CustomKeyStoresListEntry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "xks_proxy_configuration" in value:
         import capo_kms.types.xks_proxy_configuration_type
 
         out["xks_proxy_configuration"] = (
-            capo_kms.types.xks_proxy_configuration_type.redact_sensitive(
+            capo_kms.types.xks_proxy_configuration_type._redact_sensitive(
                 value["xks_proxy_configuration"]
             )
         )

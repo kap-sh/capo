@@ -17,13 +17,13 @@ class DisassociateWorkspaceModelsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisassociateWorkspaceModelsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DisassociateWorkspaceModelsRequest) -> dict:
     out: dict = {}
     out["WorkspaceId"] = value["workspace_id"]
     import capo_workspaces.types.workspace_model_id_list
 
     out["ModelIds"] = (
-        capo_workspaces.types.workspace_model_id_list.serialize_aws_json_1_1(
+        capo_workspaces.types.workspace_model_id_list._serialize_aws_json_1_1(
             value["model_ids"]
         )
     )
@@ -31,12 +31,12 @@ def serialize_aws_json_1_1(value: DisassociateWorkspaceModelsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DisassociateWorkspaceModelsRequest) -> dict:
+def _serialize_cbor(value: DisassociateWorkspaceModelsRequest) -> dict:
     out: dict = {}
     out["WorkspaceId"] = value["workspace_id"]
     import capo_workspaces.types.workspace_model_id_list
 
-    out["ModelIds"] = capo_workspaces.types.workspace_model_id_list.serialize_cbor(
+    out["ModelIds"] = capo_workspaces.types.workspace_model_id_list._serialize_cbor(
         value["model_ids"]
     )
     return out

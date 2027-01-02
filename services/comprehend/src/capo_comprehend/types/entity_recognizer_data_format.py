@@ -9,18 +9,18 @@ EntityRecognizerDataFormat: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntityRecognizerDataFormat) -> str:
+def _serialize_aws_json_1_1(value: EntityRecognizerDataFormat) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> EntityRecognizerDataFormat:
+def _deserialize_aws_json_1_1(data: str) -> EntityRecognizerDataFormat:
     return cast(EntityRecognizerDataFormat, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EntityRecognizerDataFormat) -> str:
+def _serialize_cbor(value: EntityRecognizerDataFormat) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> EntityRecognizerDataFormat:
+def _deserialize_cbor(data: str) -> EntityRecognizerDataFormat:
     return cast(EntityRecognizerDataFormat, data)

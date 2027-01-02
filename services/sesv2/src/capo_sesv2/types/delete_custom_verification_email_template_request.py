@@ -14,6 +14,6 @@ class DeleteCustomVerificationEmailTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCustomVerificationEmailTemplateRequest) -> dict:
+def _serialize_json(value: DeleteCustomVerificationEmailTemplateRequest) -> dict:
     out: dict = {}
     return out

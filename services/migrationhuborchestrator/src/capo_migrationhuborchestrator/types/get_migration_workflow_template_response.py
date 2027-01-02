@@ -45,7 +45,7 @@ class GetMigrationWorkflowTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMigrationWorkflowTemplateResponse:
+def _deserialize_json(data: dict) -> GetMigrationWorkflowTemplateResponse:
     out: GetMigrationWorkflowTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -59,21 +59,21 @@ def deserialize_json(data: dict) -> GetMigrationWorkflowTemplateResponse:
         import capo_migrationhuborchestrator.types.template_input_list
 
         out["inputs"] = (
-            capo_migrationhuborchestrator.types.template_input_list.deserialize_json(
+            capo_migrationhuborchestrator.types.template_input_list._deserialize_json(
                 data["inputs"]
             )
         )
     if data.get("tools") is not None:
         import capo_migrationhuborchestrator.types.tools_list
 
-        out["tools"] = capo_migrationhuborchestrator.types.tools_list.deserialize_json(
+        out["tools"] = capo_migrationhuborchestrator.types.tools_list._deserialize_json(
             data["tools"]
         )
     if data.get("creationTime") is not None:
         import capo_migrationhuborchestrator.types._prelude.timestamp
 
         out["creation_time"] = (
-            capo_migrationhuborchestrator.types._prelude.timestamp.deserialize_json(
+            capo_migrationhuborchestrator.types._prelude.timestamp._deserialize_json(
                 data["creationTime"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> GetMigrationWorkflowTemplateResponse:
     if data.get("tags") is not None:
         import capo_migrationhuborchestrator.types.string_map
 
-        out["tags"] = capo_migrationhuborchestrator.types.string_map.deserialize_json(
+        out["tags"] = capo_migrationhuborchestrator.types.string_map._deserialize_json(
             data["tags"]
         )
     return out

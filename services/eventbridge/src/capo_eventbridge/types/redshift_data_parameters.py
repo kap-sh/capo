@@ -34,7 +34,7 @@ class RedshiftDataParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RedshiftDataParameters) -> dict:
+def _serialize_aws_json_1_1(value: RedshiftDataParameters) -> dict:
     out: dict = {}
     if "secret_manager_arn" in value:
         out["SecretManagerArn"] = value["secret_manager_arn"]
@@ -49,11 +49,11 @@ def serialize_aws_json_1_1(value: RedshiftDataParameters) -> dict:
     if "sqls" in value:
         import capo_eventbridge.types.sqls
 
-        out["Sqls"] = capo_eventbridge.types.sqls.serialize_aws_json_1_1(value["sqls"])
+        out["Sqls"] = capo_eventbridge.types.sqls._serialize_aws_json_1_1(value["sqls"])
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RedshiftDataParameters:
+def _deserialize_aws_json_1_1(data: dict) -> RedshiftDataParameters:
     out: RedshiftDataParameters = {}  # type: ignore[typeddict-item]
     if data.get("SecretManagerArn") is not None:
         out["secret_manager_arn"] = data["SecretManagerArn"]
@@ -74,11 +74,13 @@ def deserialize_aws_json_1_1(data: dict) -> RedshiftDataParameters:
     if data.get("Sqls") is not None:
         import capo_eventbridge.types.sqls
 
-        out["sqls"] = capo_eventbridge.types.sqls.deserialize_aws_json_1_1(data["Sqls"])
+        out["sqls"] = capo_eventbridge.types.sqls._deserialize_aws_json_1_1(
+            data["Sqls"]
+        )
     return out
 
 
-def redact_sensitive(value: RedshiftDataParameters) -> dict[str, Any]:
+def _redact_sensitive(value: RedshiftDataParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sql" in value:
         out["sql"] = "*** Sensitive Data Redacted ***"

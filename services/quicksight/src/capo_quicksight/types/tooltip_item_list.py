@@ -9,21 +9,21 @@ TooltipItemList: TypeAlias = list["capo_quicksight.types.tooltip_item.TooltipIte
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TooltipItemList) -> list:
+def _serialize_json(value: TooltipItemList) -> list:
     import capo_quicksight.types.tooltip_item
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.tooltip_item.serialize_json(item))
+        out.append(capo_quicksight.types.tooltip_item._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> TooltipItemList:
+def _deserialize_json(data: list) -> TooltipItemList:
     import capo_quicksight.types.tooltip_item
 
     out: TooltipItemList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.tooltip_item.deserialize_json(item))
+        out.append(capo_quicksight.types.tooltip_item._deserialize_json(item))
     return out

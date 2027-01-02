@@ -10,9 +10,9 @@ RebalancingStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RebalancingStatus) -> str:
+def _serialize_json(value: RebalancingStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RebalancingStatus:
+def _deserialize_json(data: str) -> RebalancingStatus:
     return cast(RebalancingStatus, data)

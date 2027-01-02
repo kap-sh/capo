@@ -11,7 +11,7 @@ class GetWhatsAppMessageMediaOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetWhatsAppMessageMediaOutput:
+def _deserialize_json(data: dict) -> GetWhatsAppMessageMediaOutput:
     out: GetWhatsAppMessageMediaOutput = {}  # type: ignore[typeddict-item]
     if data.get("mimeType") is not None:
         out["mime_type"] = data["mimeType"]

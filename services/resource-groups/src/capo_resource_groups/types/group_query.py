@@ -19,7 +19,7 @@ class GroupQuery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GroupQuery:
+def _deserialize_json(data: dict) -> GroupQuery:
     out: GroupQuery = {}  # type: ignore[typeddict-item]
     if data.get("GroupName") is not None:
         out["group_name"] = data["GroupName"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> GroupQuery:
         import capo_resource_groups.types.resource_query
 
         out["resource_query"] = (
-            capo_resource_groups.types.resource_query.deserialize_json(
+            capo_resource_groups.types.resource_query._deserialize_json(
                 data["ResourceQuery"]
             )
         )

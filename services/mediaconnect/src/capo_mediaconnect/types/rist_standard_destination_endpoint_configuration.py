@@ -11,14 +11,14 @@ class RistStandardDestinationEndpointConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RistStandardDestinationEndpointConfiguration) -> dict:
+def _serialize_json(value: RistStandardDestinationEndpointConfiguration) -> dict:
     out: dict = {}
     out["destinationAddress"] = value["destination_address"]
     out["destinationIngestPort"] = value["destination_ingest_port"]
     return out
 
 
-def deserialize_json(data: dict) -> RistStandardDestinationEndpointConfiguration:
+def _deserialize_json(data: dict) -> RistStandardDestinationEndpointConfiguration:
     out: RistStandardDestinationEndpointConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("destinationAddress") is not None:
         out["destination_address"] = data["destinationAddress"]

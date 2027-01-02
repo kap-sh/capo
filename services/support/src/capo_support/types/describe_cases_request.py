@@ -45,12 +45,12 @@ class DescribeCasesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeCasesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeCasesRequest) -> dict:
     out: dict = {}
     if "case_id_list" in value:
         import capo_support.types.case_id_list
 
-        out["caseIdList"] = capo_support.types.case_id_list.serialize_aws_json_1_1(
+        out["caseIdList"] = capo_support.types.case_id_list._serialize_aws_json_1_1(
             value["case_id_list"]
         )
     if "display_id" in value:

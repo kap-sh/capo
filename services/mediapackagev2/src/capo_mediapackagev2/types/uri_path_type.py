@@ -9,9 +9,9 @@ UriPathType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UriPathType) -> str:
+def _serialize_json(value: UriPathType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> UriPathType:
+def _deserialize_json(data: str) -> UriPathType:
     return cast(UriPathType, data)

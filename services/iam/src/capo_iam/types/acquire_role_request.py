@@ -22,7 +22,7 @@ class AcquireRoleRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AcquireRoleRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -34,6 +34,6 @@ def serialize_query(
     if "replacement_values" in value:
         import capo_iam.types.map_string_replacement_value_entry
 
-        capo_iam.types.map_string_replacement_value_entry.serialize_query(
+        capo_iam.types.map_string_replacement_value_entry._serialize_query(
             value["replacement_values"], pairs, f"{key_prefix}ReplacementValues"
         )

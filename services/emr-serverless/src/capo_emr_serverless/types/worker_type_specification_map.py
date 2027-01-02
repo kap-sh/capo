@@ -13,14 +13,14 @@ WorkerTypeSpecificationMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkerTypeSpecificationMap:
+def _deserialize_json(data: dict) -> WorkerTypeSpecificationMap:
     out: WorkerTypeSpecificationMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_emr_serverless.types.worker_type_specification
 
-        out[key] = capo_emr_serverless.types.worker_type_specification.deserialize_json(
-            value
+        out[key] = (
+            capo_emr_serverless.types.worker_type_specification._deserialize_json(value)
         )
     return out

@@ -23,6 +23,6 @@ class DescribeBrokerInstanceOptionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeBrokerInstanceOptionsRequest) -> dict:
+def _serialize_json(value: DescribeBrokerInstanceOptionsRequest) -> dict:
     out: dict = {}
     return out

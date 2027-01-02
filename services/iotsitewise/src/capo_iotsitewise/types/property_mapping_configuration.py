@@ -24,14 +24,14 @@ class PropertyMappingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropertyMappingConfiguration) -> dict:
+def _serialize_json(value: PropertyMappingConfiguration) -> dict:
     out: dict = {}
     out["matchByPropertyName"] = value.get("match_by_property_name", False)
     out["createMissingProperty"] = value.get("create_missing_property", False)
     if "overrides" in value:
         import capo_iotsitewise.types.property_mappings
 
-        out["overrides"] = capo_iotsitewise.types.property_mappings.serialize_json(
+        out["overrides"] = capo_iotsitewise.types.property_mappings._serialize_json(
             value["overrides"]
         )
     return out

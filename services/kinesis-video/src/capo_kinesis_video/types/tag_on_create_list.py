@@ -9,10 +9,10 @@ TagOnCreateList: TypeAlias = list["capo_kinesis_video.types.tag.Tag"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagOnCreateList) -> list:
+def _serialize_json(value: TagOnCreateList) -> list:
     import capo_kinesis_video.types.tag
 
     out: list = []
     for item in value:
-        out.append(capo_kinesis_video.types.tag.serialize_json(item))
+        out.append(capo_kinesis_video.types.tag._serialize_json(item))
     return out

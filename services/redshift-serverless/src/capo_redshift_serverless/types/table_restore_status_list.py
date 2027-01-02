@@ -11,7 +11,7 @@ TableRestoreStatusList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TableRestoreStatusList:
+def _deserialize_aws_json_1_1(data: list) -> TableRestoreStatusList:
     import capo_redshift_serverless.types.table_restore_status
 
     out: TableRestoreStatusList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> TableRestoreStatusList:
         if item is None:
             continue
         out.append(
-            capo_redshift_serverless.types.table_restore_status.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.table_restore_status._deserialize_aws_json_1_1(
                 item
             )
         )

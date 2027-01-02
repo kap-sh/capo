@@ -13,20 +13,20 @@ class AnalyzeExpenseRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AnalyzeExpenseRequest) -> dict:
+def _serialize_aws_json_1_1(value: AnalyzeExpenseRequest) -> dict:
     out: dict = {}
     import capo_textract.types.document
 
-    out["Document"] = capo_textract.types.document.serialize_aws_json_1_1(
+    out["Document"] = capo_textract.types.document._serialize_aws_json_1_1(
         value["document"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AnalyzeExpenseRequest) -> dict:
+def _serialize_cbor(value: AnalyzeExpenseRequest) -> dict:
     out: dict = {}
     import capo_textract.types.document
 
-    out["Document"] = capo_textract.types.document.serialize_cbor(value["document"])
+    out["Document"] = capo_textract.types.document._serialize_cbor(value["document"])
     return out

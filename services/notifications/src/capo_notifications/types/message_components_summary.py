@@ -9,7 +9,7 @@ class MessageComponentsSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MessageComponentsSummary:
+def _deserialize_json(data: dict) -> MessageComponentsSummary:
     out: MessageComponentsSummary = {}  # type: ignore[typeddict-item]
     if data.get("headline") is not None:
         out["headline"] = data["headline"]

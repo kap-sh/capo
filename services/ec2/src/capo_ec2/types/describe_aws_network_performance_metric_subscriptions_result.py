@@ -19,7 +19,7 @@ class DescribeAwsNetworkPerformanceMetricSubscriptionsResult(TypedDict, closed=T
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> DescribeAwsNetworkPerformanceMetricSubscriptionsResult:
     out: DescribeAwsNetworkPerformanceMetricSubscriptionsResult = {}  # type: ignore[typeddict-item]
@@ -30,7 +30,7 @@ def deserialize_ec2_query(
     if child_subscriptions is not None:
         import capo_ec2.types.subscription_list
 
-        out["subscriptions"] = capo_ec2.types.subscription_list.deserialize_ec2_query(
+        out["subscriptions"] = capo_ec2.types.subscription_list._deserialize_ec2_query(
             child_subscriptions
         )
     return out

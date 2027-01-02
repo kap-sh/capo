@@ -14,23 +14,23 @@ class LoggerDefinitionVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoggerDefinitionVersion) -> dict:
+def _serialize_json(value: LoggerDefinitionVersion) -> dict:
     out: dict = {}
     if "loggers" in value:
         import capo_greengrass.types.__list_of_logger
 
-        out["Loggers"] = capo_greengrass.types.__list_of_logger.serialize_json(
+        out["Loggers"] = capo_greengrass.types.__list_of_logger._serialize_json(
             value["loggers"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> LoggerDefinitionVersion:
+def _deserialize_json(data: dict) -> LoggerDefinitionVersion:
     out: LoggerDefinitionVersion = {}  # type: ignore[typeddict-item]
     if data.get("Loggers") is not None:
         import capo_greengrass.types.__list_of_logger
 
-        out["loggers"] = capo_greengrass.types.__list_of_logger.deserialize_json(
+        out["loggers"] = capo_greengrass.types.__list_of_logger._deserialize_json(
             data["Loggers"]
         )
     return out

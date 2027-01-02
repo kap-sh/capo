@@ -9,24 +9,24 @@ ScalingPolicyList: TypeAlias = list["capo_gamelift.types.scaling_policy.ScalingP
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ScalingPolicyList:
+def _deserialize_aws_json_1_1(data: list) -> ScalingPolicyList:
     import capo_gamelift.types.scaling_policy
 
     out: ScalingPolicyList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_gamelift.types.scaling_policy.deserialize_aws_json_1_1(item))
+        out.append(capo_gamelift.types.scaling_policy._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ScalingPolicyList:
+def _deserialize_cbor(data: list) -> ScalingPolicyList:
     import capo_gamelift.types.scaling_policy
 
     out: ScalingPolicyList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_gamelift.types.scaling_policy.deserialize_cbor(item))
+        out.append(capo_gamelift.types.scaling_policy._deserialize_cbor(item))
     return out

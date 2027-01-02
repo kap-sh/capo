@@ -22,9 +22,9 @@ InstanceAttributeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceAttributeType) -> str:
+def _serialize_json(value: InstanceAttributeType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InstanceAttributeType:
+def _deserialize_json(data: str) -> InstanceAttributeType:
     return cast(InstanceAttributeType, data)

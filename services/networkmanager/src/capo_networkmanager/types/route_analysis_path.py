@@ -19,20 +19,20 @@ class RouteAnalysisPath(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteAnalysisPath:
+def _deserialize_json(data: dict) -> RouteAnalysisPath:
     out: RouteAnalysisPath = {}  # type: ignore[typeddict-item]
     if data.get("CompletionStatus") is not None:
         import capo_networkmanager.types.route_analysis_completion
 
         out["completion_status"] = (
-            capo_networkmanager.types.route_analysis_completion.deserialize_json(
+            capo_networkmanager.types.route_analysis_completion._deserialize_json(
                 data["CompletionStatus"]
             )
         )
     if data.get("Path") is not None:
         import capo_networkmanager.types.path_component_list
 
-        out["path"] = capo_networkmanager.types.path_component_list.deserialize_json(
+        out["path"] = capo_networkmanager.types.path_component_list._deserialize_json(
             data["Path"]
         )
     return out

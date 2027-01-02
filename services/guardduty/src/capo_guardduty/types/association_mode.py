@@ -9,9 +9,9 @@ AssociationMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociationMode) -> str:
+def _serialize_json(value: AssociationMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AssociationMode:
+def _deserialize_json(data: str) -> AssociationMode:
     return cast(AssociationMode, data)

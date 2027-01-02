@@ -16,12 +16,12 @@ class ListTelemetryFieldsResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListTelemetryFieldsResponse:
+def _deserialize_cbor(data: dict) -> ListTelemetryFieldsResponse:
     out: ListTelemetryFieldsResponse = {}  # type: ignore[typeddict-item]
     if data.get("fields") is not None:
         import capo_cloudwatchomni.types.field_list
 
-        out["fields"] = capo_cloudwatchomni.types.field_list.deserialize_cbor(
+        out["fields"] = capo_cloudwatchomni.types.field_list._deserialize_cbor(
             data["fields"]
         )
     else:

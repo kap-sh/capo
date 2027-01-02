@@ -72,7 +72,7 @@ class CodeReviewJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CodeReviewJob:
+def _deserialize_json(data: dict) -> CodeReviewJob:
     out: CodeReviewJob = {}  # type: ignore[typeddict-item]
     if data.get("codeReviewJobId") is not None:
         out["code_review_job_id"] = data["codeReviewJobId"]
@@ -85,34 +85,34 @@ def deserialize_json(data: dict) -> CodeReviewJob:
     if data.get("status") is not None:
         import capo_securityagent.types.job_status
 
-        out["status"] = capo_securityagent.types.job_status.deserialize_json(
+        out["status"] = capo_securityagent.types.job_status._deserialize_json(
             data["status"]
         )
     if data.get("documents") is not None:
         import capo_securityagent.types.document_list
 
-        out["documents"] = capo_securityagent.types.document_list.deserialize_json(
+        out["documents"] = capo_securityagent.types.document_list._deserialize_json(
             data["documents"]
         )
     if data.get("sourceCode") is not None:
         import capo_securityagent.types.source_code_repository_list
 
         out["source_code"] = (
-            capo_securityagent.types.source_code_repository_list.deserialize_json(
+            capo_securityagent.types.source_code_repository_list._deserialize_json(
                 data["sourceCode"]
             )
         )
     if data.get("steps") is not None:
         import capo_securityagent.types.step_list
 
-        out["steps"] = capo_securityagent.types.step_list.deserialize_json(
+        out["steps"] = capo_securityagent.types.step_list._deserialize_json(
             data["steps"]
         )
     if data.get("executionContext") is not None:
         import capo_securityagent.types.execution_context_list
 
         out["execution_context"] = (
-            capo_securityagent.types.execution_context_list.deserialize_json(
+            capo_securityagent.types.execution_context_list._deserialize_json(
                 data["executionContext"]
             )
         )
@@ -121,14 +121,14 @@ def deserialize_json(data: dict) -> CodeReviewJob:
     if data.get("logConfig") is not None:
         import capo_securityagent.types.cloud_watch_log
 
-        out["log_config"] = capo_securityagent.types.cloud_watch_log.deserialize_json(
+        out["log_config"] = capo_securityagent.types.cloud_watch_log._deserialize_json(
             data["logConfig"]
         )
     if data.get("errorInformation") is not None:
         import capo_securityagent.types.error_information
 
         out["error_information"] = (
-            capo_securityagent.types.error_information.deserialize_json(
+            capo_securityagent.types.error_information._deserialize_json(
                 data["errorInformation"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_json(data: dict) -> CodeReviewJob:
         import capo_securityagent.types.integrated_repository_list
 
         out["integrated_repositories"] = (
-            capo_securityagent.types.integrated_repository_list.deserialize_json(
+            capo_securityagent.types.integrated_repository_list._deserialize_json(
                 data["integratedRepositories"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_json(data: dict) -> CodeReviewJob:
         import capo_securityagent.types.code_remediation_strategy
 
         out["code_remediation_strategy"] = (
-            capo_securityagent.types.code_remediation_strategy.deserialize_json(
+            capo_securityagent.types.code_remediation_strategy._deserialize_json(
                 data["codeRemediationStrategy"]
             )
         )
@@ -154,7 +154,7 @@ def deserialize_json(data: dict) -> CodeReviewJob:
         import capo_securityagent.types.report_destination
 
         out["report_destination"] = (
-            capo_securityagent.types.report_destination.deserialize_json(
+            capo_securityagent.types.report_destination._deserialize_json(
                 data["reportDestination"]
             )
         )

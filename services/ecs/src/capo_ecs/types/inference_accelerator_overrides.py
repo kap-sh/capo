@@ -11,18 +11,18 @@ InferenceAcceleratorOverrides: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InferenceAcceleratorOverrides) -> list:
+def _serialize_aws_json_1_1(value: InferenceAcceleratorOverrides) -> list:
     import capo_ecs.types.inference_accelerator_override
 
     out: list = []
     for item in value:
         out.append(
-            capo_ecs.types.inference_accelerator_override.serialize_aws_json_1_1(item)
+            capo_ecs.types.inference_accelerator_override._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> InferenceAcceleratorOverrides:
+def _deserialize_aws_json_1_1(data: list) -> InferenceAcceleratorOverrides:
     import capo_ecs.types.inference_accelerator_override
 
     out: InferenceAcceleratorOverrides = []
@@ -30,6 +30,8 @@ def deserialize_aws_json_1_1(data: list) -> InferenceAcceleratorOverrides:
         if item is None:
             continue
         out.append(
-            capo_ecs.types.inference_accelerator_override.deserialize_aws_json_1_1(item)
+            capo_ecs.types.inference_accelerator_override._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

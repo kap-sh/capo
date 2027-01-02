@@ -21,13 +21,13 @@ class TrialComponentStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrialComponentStatus) -> dict:
+def _serialize_aws_json_1_1(value: TrialComponentStatus) -> dict:
     out: dict = {}
     if "primary_status" in value:
         import capo_sagemaker.types.trial_component_primary_status
 
         out["PrimaryStatus"] = (
-            capo_sagemaker.types.trial_component_primary_status.serialize_aws_json_1_1(
+            capo_sagemaker.types.trial_component_primary_status._serialize_aws_json_1_1(
                 value["primary_status"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_aws_json_1_1(value: TrialComponentStatus) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TrialComponentStatus:
+def _deserialize_aws_json_1_1(data: dict) -> TrialComponentStatus:
     out: TrialComponentStatus = {}  # type: ignore[typeddict-item]
     if data.get("PrimaryStatus") is not None:
         import capo_sagemaker.types.trial_component_primary_status
 
         out["primary_status"] = (
-            capo_sagemaker.types.trial_component_primary_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.trial_component_primary_status._deserialize_aws_json_1_1(
                 data["PrimaryStatus"]
             )
         )

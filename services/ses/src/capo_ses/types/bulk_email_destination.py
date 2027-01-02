@@ -19,19 +19,19 @@ class BulkEmailDestination(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: BulkEmailDestination, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     import capo_ses.types.destination
 
-    capo_ses.types.destination.serialize_query(
+    capo_ses.types.destination._serialize_query(
         value["destination"], pairs, f"{key_prefix}Destination"
     )
     if "replacement_tags" in value:
         import capo_ses.types.message_tag_list
 
-        capo_ses.types.message_tag_list.serialize_query(
+        capo_ses.types.message_tag_list._serialize_query(
             value["replacement_tags"], pairs, f"{key_prefix}ReplacementTags"
         )
     if "replacement_template_data" in value:

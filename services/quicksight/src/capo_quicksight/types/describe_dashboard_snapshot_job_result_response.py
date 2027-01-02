@@ -38,39 +38,39 @@ class DescribeDashboardSnapshotJobResultResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeDashboardSnapshotJobResultResponse:
+def _deserialize_json(data: dict) -> DescribeDashboardSnapshotJobResultResponse:
     out: DescribeDashboardSnapshotJobResultResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
     if data.get("JobStatus") is not None:
         import capo_quicksight.types.snapshot_job_status
 
-        out["job_status"] = capo_quicksight.types.snapshot_job_status.deserialize_json(
+        out["job_status"] = capo_quicksight.types.snapshot_job_status._deserialize_json(
             data["JobStatus"]
         )
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["created_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["created_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["last_updated_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["last_updated_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["LastUpdatedTime"]
         )
     if data.get("Result") is not None:
         import capo_quicksight.types.snapshot_job_result
 
-        out["result"] = capo_quicksight.types.snapshot_job_result.deserialize_json(
+        out["result"] = capo_quicksight.types.snapshot_job_result._deserialize_json(
             data["Result"]
         )
     if data.get("ErrorInfo") is not None:
         import capo_quicksight.types.snapshot_job_error_info
 
         out["error_info"] = (
-            capo_quicksight.types.snapshot_job_error_info.deserialize_json(
+            capo_quicksight.types.snapshot_job_error_info._deserialize_json(
                 data["ErrorInfo"]
             )
         )
@@ -79,14 +79,14 @@ def deserialize_json(data: dict) -> DescribeDashboardSnapshotJobResultResponse:
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: DescribeDashboardSnapshotJobResultResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "result" in value:
         import capo_quicksight.types.snapshot_job_result
 
-        out["result"] = capo_quicksight.types.snapshot_job_result.redact_sensitive(
+        out["result"] = capo_quicksight.types.snapshot_job_result._redact_sensitive(
             value["result"]
         )
     return out

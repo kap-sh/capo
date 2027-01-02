@@ -11,18 +11,18 @@ FolderConfigurations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FolderConfigurations) -> list:
+def _serialize_aws_json_1_1(value: FolderConfigurations) -> list:
     import capo_workmail.types.folder_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_workmail.types.folder_configuration.serialize_aws_json_1_1(item)
+            capo_workmail.types.folder_configuration._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> FolderConfigurations:
+def _deserialize_aws_json_1_1(data: list) -> FolderConfigurations:
     import capo_workmail.types.folder_configuration
 
     out: FolderConfigurations = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> FolderConfigurations:
         if item is None:
             continue
         out.append(
-            capo_workmail.types.folder_configuration.deserialize_aws_json_1_1(item)
+            capo_workmail.types.folder_configuration._deserialize_aws_json_1_1(item)
         )
     return out

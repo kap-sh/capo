@@ -11,7 +11,7 @@ DeploymentResourceTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DeploymentResourceTypeList:
+def _deserialize_json(data: list) -> DeploymentResourceTypeList:
     import capo_network_security_manager.types.scope_resource_type
 
     out: DeploymentResourceTypeList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> DeploymentResourceTypeList:
         if item is None:
             continue
         out.append(
-            capo_network_security_manager.types.scope_resource_type.deserialize_json(
+            capo_network_security_manager.types.scope_resource_type._deserialize_json(
                 item
             )
         )

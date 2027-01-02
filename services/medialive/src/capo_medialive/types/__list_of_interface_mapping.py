@@ -11,12 +11,12 @@ __listOfInterfaceMapping: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfInterfaceMapping:
+def _deserialize_json(data: list) -> __listOfInterfaceMapping:
     import capo_medialive.types.interface_mapping
 
     out: __listOfInterfaceMapping = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_medialive.types.interface_mapping.deserialize_json(item))
+        out.append(capo_medialive.types.interface_mapping._deserialize_json(item))
     return out

@@ -17,16 +17,16 @@ class AlarmConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AlarmConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: AlarmConfiguration) -> dict:
     out: dict = {}
     out["IgnorePollAlarmFailure"] = value.get("ignore_poll_alarm_failure", False)
     import capo_ssm.types.alarm_list
 
-    out["Alarms"] = capo_ssm.types.alarm_list.serialize_aws_json_1_1(value["alarms"])
+    out["Alarms"] = capo_ssm.types.alarm_list._serialize_aws_json_1_1(value["alarms"])
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AlarmConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> AlarmConfiguration:
     out: AlarmConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("IgnorePollAlarmFailure") is not None:
         out["ignore_poll_alarm_failure"] = data["IgnorePollAlarmFailure"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> AlarmConfiguration:
     if data.get("Alarms") is not None:
         import capo_ssm.types.alarm_list
 
-        out["alarms"] = capo_ssm.types.alarm_list.deserialize_aws_json_1_1(
+        out["alarms"] = capo_ssm.types.alarm_list._deserialize_aws_json_1_1(
             data["Alarms"]
         )
     else:

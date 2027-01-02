@@ -16,13 +16,13 @@ class CreateAccessGroupOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateAccessGroupOutput:
+def _deserialize_aws_json_1_0(data: dict) -> CreateAccessGroupOutput:
     out: CreateAccessGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("AccessGroup") is not None:
         import capo_coda.types.access_group_detail
 
         out["access_group"] = (
-            capo_coda.types.access_group_detail.deserialize_aws_json_1_0(
+            capo_coda.types.access_group_detail._deserialize_aws_json_1_0(
                 data["AccessGroup"]
             )
         )

@@ -28,13 +28,13 @@ class ScheduledQueryInsightsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ScheduledQueryInsightsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ScheduledQueryInsightsResponse:
     out: ScheduledQueryInsightsResponse = {}  # type: ignore[typeddict-item]
     if data.get("QuerySpatialCoverage") is not None:
         import capo_timestream_query.types.query_spatial_coverage
 
         out["query_spatial_coverage"] = (
-            capo_timestream_query.types.query_spatial_coverage.deserialize_aws_json_1_0(
+            capo_timestream_query.types.query_spatial_coverage._deserialize_aws_json_1_0(
                 data["QuerySpatialCoverage"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduledQueryInsightsResponse:
         import capo_timestream_query.types.query_temporal_range
 
         out["query_temporal_range"] = (
-            capo_timestream_query.types.query_temporal_range.deserialize_aws_json_1_0(
+            capo_timestream_query.types.query_temporal_range._deserialize_aws_json_1_0(
                 data["QueryTemporalRange"]
             )
         )

@@ -19,13 +19,13 @@ class ListCompositionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCompositionsResponse:
+def _deserialize_json(data: dict) -> ListCompositionsResponse:
     out: ListCompositionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("compositions") is not None:
         import capo_ivs_realtime.types.composition_summary_list
 
         out["compositions"] = (
-            capo_ivs_realtime.types.composition_summary_list.deserialize_json(
+            capo_ivs_realtime.types.composition_summary_list._deserialize_json(
                 data["compositions"]
             )
         )

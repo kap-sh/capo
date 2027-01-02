@@ -11,12 +11,12 @@ ServiceProfileList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ServiceProfileList:
+def _deserialize_json(data: list) -> ServiceProfileList:
     import capo_iot_wireless.types.service_profile
 
     out: ServiceProfileList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot_wireless.types.service_profile.deserialize_json(item))
+        out.append(capo_iot_wireless.types.service_profile._deserialize_json(item))
     return out

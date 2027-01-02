@@ -31,32 +31,32 @@ class GenerateDataKeyPairRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GenerateDataKeyPairRequest) -> dict:
+def _serialize_aws_json_1_1(value: GenerateDataKeyPairRequest) -> dict:
     out: dict = {}
     if "encryption_context" in value:
         import capo_kms.types.encryption_context_type
 
         out["EncryptionContext"] = (
-            capo_kms.types.encryption_context_type.serialize_aws_json_1_1(
+            capo_kms.types.encryption_context_type._serialize_aws_json_1_1(
                 value["encryption_context"]
             )
         )
     out["KeyId"] = value["key_id"]
     import capo_kms.types.data_key_pair_spec
 
-    out["KeyPairSpec"] = capo_kms.types.data_key_pair_spec.serialize_aws_json_1_1(
+    out["KeyPairSpec"] = capo_kms.types.data_key_pair_spec._serialize_aws_json_1_1(
         value["key_pair_spec"]
     )
     if "grant_tokens" in value:
         import capo_kms.types.grant_token_list
 
-        out["GrantTokens"] = capo_kms.types.grant_token_list.serialize_aws_json_1_1(
+        out["GrantTokens"] = capo_kms.types.grant_token_list._serialize_aws_json_1_1(
             value["grant_tokens"]
         )
     if "recipient" in value:
         import capo_kms.types.recipient_info
 
-        out["Recipient"] = capo_kms.types.recipient_info.serialize_aws_json_1_1(
+        out["Recipient"] = capo_kms.types.recipient_info._serialize_aws_json_1_1(
             value["recipient"]
         )
     if "dry_run" in value:

@@ -19,13 +19,13 @@ class EmailValidationChallenge(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EmailValidationChallenge:
+def _deserialize_aws_json_1_1(data: dict) -> EmailValidationChallenge:
     out: EmailValidationChallenge = {}  # type: ignore[typeddict-item]
     if data.get("ValidationEmails") is not None:
         import capo_acm.types.validation_email_list
 
         out["validation_emails"] = (
-            capo_acm.types.validation_email_list.deserialize_aws_json_1_1(
+            capo_acm.types.validation_email_list._deserialize_aws_json_1_1(
                 data["ValidationEmails"]
             )
         )

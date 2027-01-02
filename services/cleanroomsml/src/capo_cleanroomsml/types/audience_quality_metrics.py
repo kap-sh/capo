@@ -16,13 +16,13 @@ class AudienceQualityMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AudienceQualityMetrics:
+def _deserialize_json(data: dict) -> AudienceQualityMetrics:
     out: AudienceQualityMetrics = {}  # type: ignore[typeddict-item]
     if data.get("relevanceMetrics") is not None:
         import capo_cleanroomsml.types.relevance_metrics
 
         out["relevance_metrics"] = (
-            capo_cleanroomsml.types.relevance_metrics.deserialize_json(
+            capo_cleanroomsml.types.relevance_metrics._deserialize_json(
                 data["relevanceMetrics"]
             )
         )

@@ -9,9 +9,9 @@ RecordState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecordState) -> str:
+def _serialize_json(value: RecordState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RecordState:
+def _deserialize_json(data: str) -> RecordState:
     return cast(RecordState, data)

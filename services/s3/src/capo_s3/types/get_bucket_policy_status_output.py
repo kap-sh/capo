@@ -16,13 +16,13 @@ class GetBucketPolicyStatusOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetBucketPolicyStatusOutput:
+def _deserialize_xml(el: Element) -> GetBucketPolicyStatusOutput:
     out: GetBucketPolicyStatusOutput = {}  # type: ignore[typeddict-item]
     child_policy_status = el.find("PolicyStatus")
     if child_policy_status is not None:
         import capo_s3.types.policy_status
 
-        out["policy_status"] = capo_s3.types.policy_status.deserialize_xml(
+        out["policy_status"] = capo_s3.types.policy_status._deserialize_xml(
             child_policy_status
         )
     return out

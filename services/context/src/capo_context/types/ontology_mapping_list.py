@@ -11,21 +11,21 @@ OntologyMappingList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OntologyMappingList) -> list:
+def _serialize_cbor(value: OntologyMappingList) -> list:
     import capo_context.types.ontology_mapping
 
     out: list = []
     for item in value:
-        out.append(capo_context.types.ontology_mapping.serialize_cbor(item))
+        out.append(capo_context.types.ontology_mapping._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> OntologyMappingList:
+def _deserialize_cbor(data: list) -> OntologyMappingList:
     import capo_context.types.ontology_mapping
 
     out: OntologyMappingList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_context.types.ontology_mapping.deserialize_cbor(item))
+        out.append(capo_context.types.ontology_mapping._deserialize_cbor(item))
     return out

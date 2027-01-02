@@ -88,7 +88,7 @@ class Interconnect(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Interconnect:
+def _deserialize_aws_json_1_1(data: dict) -> Interconnect:
     out: Interconnect = {}  # type: ignore[typeddict-item]
     if data.get("interconnectId") is not None:
         out["interconnect_id"] = data["interconnectId"]
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> Interconnect:
         import capo_direct_connect.types.interconnect_state
 
         out["interconnect_state"] = (
-            capo_direct_connect.types.interconnect_state.deserialize_aws_json_1_1(
+            capo_direct_connect.types.interconnect_state._deserialize_aws_json_1_1(
                 data["interconnectState"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_aws_json_1_1(data: dict) -> Interconnect:
         import capo_direct_connect.types.loa_issue_time
 
         out["loa_issue_time"] = (
-            capo_direct_connect.types.loa_issue_time.deserialize_aws_json_1_1(
+            capo_direct_connect.types.loa_issue_time._deserialize_aws_json_1_1(
                 data["loaIssueTime"]
             )
         )
@@ -130,14 +130,14 @@ def deserialize_aws_json_1_1(data: dict) -> Interconnect:
         import capo_direct_connect.types.has_logical_redundancy
 
         out["has_logical_redundancy"] = (
-            capo_direct_connect.types.has_logical_redundancy.deserialize_aws_json_1_1(
+            capo_direct_connect.types.has_logical_redundancy._deserialize_aws_json_1_1(
                 data["hasLogicalRedundancy"]
             )
         )
     if data.get("tags") is not None:
         import capo_direct_connect.types.tag_list
 
-        out["tags"] = capo_direct_connect.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_direct_connect.types.tag_list._deserialize_aws_json_1_1(
             data["tags"]
         )
     if data.get("providerName") is not None:
@@ -152,7 +152,7 @@ def deserialize_aws_json_1_1(data: dict) -> Interconnect:
         import capo_direct_connect.types.mac_sec_key_list
 
         out["mac_sec_keys"] = (
-            capo_direct_connect.types.mac_sec_key_list.deserialize_aws_json_1_1(
+            capo_direct_connect.types.mac_sec_key_list._deserialize_aws_json_1_1(
                 data["macSecKeys"]
             )
         )
@@ -160,7 +160,7 @@ def deserialize_aws_json_1_1(data: dict) -> Interconnect:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Interconnect:
+def _deserialize_cbor(data: dict) -> Interconnect:
     out: Interconnect = {}  # type: ignore[typeddict-item]
     if data.get("interconnectId") is not None:
         out["interconnect_id"] = data["interconnectId"]
@@ -170,7 +170,7 @@ def deserialize_cbor(data: dict) -> Interconnect:
         import capo_direct_connect.types.interconnect_state
 
         out["interconnect_state"] = (
-            capo_direct_connect.types.interconnect_state.deserialize_cbor(
+            capo_direct_connect.types.interconnect_state._deserialize_cbor(
                 data["interconnectState"]
             )
         )
@@ -184,7 +184,7 @@ def deserialize_cbor(data: dict) -> Interconnect:
         import capo_direct_connect.types.loa_issue_time
 
         out["loa_issue_time"] = (
-            capo_direct_connect.types.loa_issue_time.deserialize_cbor(
+            capo_direct_connect.types.loa_issue_time._deserialize_cbor(
                 data["loaIssueTime"]
             )
         )
@@ -202,14 +202,14 @@ def deserialize_cbor(data: dict) -> Interconnect:
         import capo_direct_connect.types.has_logical_redundancy
 
         out["has_logical_redundancy"] = (
-            capo_direct_connect.types.has_logical_redundancy.deserialize_cbor(
+            capo_direct_connect.types.has_logical_redundancy._deserialize_cbor(
                 data["hasLogicalRedundancy"]
             )
         )
     if data.get("tags") is not None:
         import capo_direct_connect.types.tag_list
 
-        out["tags"] = capo_direct_connect.types.tag_list.deserialize_cbor(data["tags"])
+        out["tags"] = capo_direct_connect.types.tag_list._deserialize_cbor(data["tags"])
     if data.get("providerName") is not None:
         out["provider_name"] = data["providerName"]
     if data.get("macSecCapable") is not None:
@@ -222,7 +222,7 @@ def deserialize_cbor(data: dict) -> Interconnect:
         import capo_direct_connect.types.mac_sec_key_list
 
         out["mac_sec_keys"] = (
-            capo_direct_connect.types.mac_sec_key_list.deserialize_cbor(
+            capo_direct_connect.types.mac_sec_key_list._deserialize_cbor(
                 data["macSecKeys"]
             )
         )

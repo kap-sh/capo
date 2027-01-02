@@ -6,9 +6,9 @@ BlockOverrideDnsQueryType: TypeAlias = Literal["CNAME",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BlockOverrideDnsQueryType) -> str:
+def _serialize_json(value: BlockOverrideDnsQueryType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BlockOverrideDnsQueryType:
+def _deserialize_json(data: str) -> BlockOverrideDnsQueryType:
     return cast(BlockOverrideDnsQueryType, data)

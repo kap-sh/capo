@@ -16,7 +16,7 @@ class Credential(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Credential) -> dict:
+def _serialize_json(value: Credential) -> dict:
     out: dict = {}
     if "username" in value:
         out["Username"] = value["username"]
@@ -25,7 +25,7 @@ def serialize_json(value: Credential) -> dict:
     return out
 
 
-def redact_sensitive(value: Credential) -> dict[str, Any]:
+def _redact_sensitive(value: Credential) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:
         out["username"] = "*** Sensitive Data Redacted ***"

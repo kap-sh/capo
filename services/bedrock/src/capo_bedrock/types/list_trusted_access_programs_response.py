@@ -17,13 +17,13 @@ class ListTrustedAccessProgramsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTrustedAccessProgramsResponse:
+def _deserialize_json(data: dict) -> ListTrustedAccessProgramsResponse:
     out: ListTrustedAccessProgramsResponse = {}  # type: ignore[typeddict-item]
     if data.get("programSummaries") is not None:
         import capo_bedrock.types.trusted_access_program_summaries
 
         out["program_summaries"] = (
-            capo_bedrock.types.trusted_access_program_summaries.deserialize_json(
+            capo_bedrock.types.trusted_access_program_summaries._deserialize_json(
                 data["programSummaries"]
             )
         )

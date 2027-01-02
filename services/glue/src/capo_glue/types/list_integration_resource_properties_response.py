@@ -19,13 +19,13 @@ class ListIntegrationResourcePropertiesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListIntegrationResourcePropertiesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListIntegrationResourcePropertiesResponse:
     out: ListIntegrationResourcePropertiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("IntegrationResourcePropertyList") is not None:
         import capo_glue.types.integration_resource_property_list
 
         out["integration_resource_property_list"] = (
-            capo_glue.types.integration_resource_property_list.deserialize_aws_json_1_1(
+            capo_glue.types.integration_resource_property_list._deserialize_aws_json_1_1(
                 data["IntegrationResourcePropertyList"]
             )
         )

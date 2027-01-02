@@ -17,12 +17,12 @@ class CheckCapacityRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CheckCapacityRequest) -> dict:
+def _serialize_aws_json_1_1(value: CheckCapacityRequest) -> dict:
     out: dict = {}
     import capo_wafv2.types.scope
 
-    out["Scope"] = capo_wafv2.types.scope.serialize_aws_json_1_1(value["scope"])
+    out["Scope"] = capo_wafv2.types.scope._serialize_aws_json_1_1(value["scope"])
     import capo_wafv2.types.rules
 
-    out["Rules"] = capo_wafv2.types.rules.serialize_aws_json_1_1(value["rules"])
+    out["Rules"] = capo_wafv2.types.rules._serialize_aws_json_1_1(value["rules"])
     return out

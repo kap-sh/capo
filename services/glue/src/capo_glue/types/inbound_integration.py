@@ -33,7 +33,7 @@ class InboundIntegration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InboundIntegration:
+def _deserialize_aws_json_1_1(data: dict) -> InboundIntegration:
     out: InboundIntegration = {}  # type: ignore[typeddict-item]
     if data.get("SourceArn") is not None:
         out["source_arn"] = data["SourceArn"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> InboundIntegration:
     if data.get("Status") is not None:
         import capo_glue.types.integration_status
 
-        out["status"] = capo_glue.types.integration_status.deserialize_aws_json_1_1(
+        out["status"] = capo_glue.types.integration_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     else:
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> InboundIntegration:
         import capo_glue.types.integration_timestamp
 
         out["create_time"] = (
-            capo_glue.types.integration_timestamp.deserialize_aws_json_1_1(
+            capo_glue.types.integration_timestamp._deserialize_aws_json_1_1(
                 data["CreateTime"]
             )
         )
@@ -77,14 +77,16 @@ def deserialize_aws_json_1_1(data: dict) -> InboundIntegration:
         import capo_glue.types.integration_config
 
         out["integration_config"] = (
-            capo_glue.types.integration_config.deserialize_aws_json_1_1(
+            capo_glue.types.integration_config._deserialize_aws_json_1_1(
                 data["IntegrationConfig"]
             )
         )
     if data.get("Errors") is not None:
         import capo_glue.types.integration_error_list
 
-        out["errors"] = capo_glue.types.integration_error_list.deserialize_aws_json_1_1(
-            data["Errors"]
+        out["errors"] = (
+            capo_glue.types.integration_error_list._deserialize_aws_json_1_1(
+                data["Errors"]
+            )
         )
     return out

@@ -24,13 +24,13 @@ class ListTemplateAliasesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTemplateAliasesResponse:
+def _deserialize_json(data: dict) -> ListTemplateAliasesResponse:
     out: ListTemplateAliasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("TemplateAliasList") is not None:
         import capo_quicksight.types.template_alias_list
 
         out["template_alias_list"] = (
-            capo_quicksight.types.template_alias_list.deserialize_json(
+            capo_quicksight.types.template_alias_list._deserialize_json(
                 data["TemplateAliasList"]
             )
         )

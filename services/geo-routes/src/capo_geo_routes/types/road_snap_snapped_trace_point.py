@@ -19,7 +19,7 @@ class RoadSnapSnappedTracePoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RoadSnapSnappedTracePoint:
+def _deserialize_json(data: dict) -> RoadSnapSnappedTracePoint:
     out: RoadSnapSnappedTracePoint = {}  # type: ignore[typeddict-item]
     if data.get("Confidence") is not None:
         out["confidence"] = float(data["Confidence"])
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> RoadSnapSnappedTracePoint:
     if data.get("OriginalPosition") is not None:
         import capo_geo_routes.types.position
 
-        out["original_position"] = capo_geo_routes.types.position.deserialize_json(
+        out["original_position"] = capo_geo_routes.types.position._deserialize_json(
             data["OriginalPosition"]
         )
     else:
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> RoadSnapSnappedTracePoint:
     if data.get("SnappedPosition") is not None:
         import capo_geo_routes.types.position
 
-        out["snapped_position"] = capo_geo_routes.types.position.deserialize_json(
+        out["snapped_position"] = capo_geo_routes.types.position._deserialize_json(
             data["SnappedPosition"]
         )
     else:
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> RoadSnapSnappedTracePoint:
     return out
 
 
-def redact_sensitive(value: RoadSnapSnappedTracePoint) -> dict[str, Any]:
+def _redact_sensitive(value: RoadSnapSnappedTracePoint) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "confidence" in value:
         out["confidence"] = "*** Sensitive Data Redacted ***"

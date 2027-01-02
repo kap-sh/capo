@@ -17,7 +17,7 @@ class ProvisionedThroughput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProvisionedThroughput) -> dict:
+def _serialize_json(value: ProvisionedThroughput) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["enabled"] = value["enabled"]
@@ -26,7 +26,7 @@ def serialize_json(value: ProvisionedThroughput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ProvisionedThroughput:
+def _deserialize_json(data: dict) -> ProvisionedThroughput:
     out: ProvisionedThroughput = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

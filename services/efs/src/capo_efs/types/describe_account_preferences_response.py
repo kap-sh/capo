@@ -19,13 +19,13 @@ class DescribeAccountPreferencesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAccountPreferencesResponse:
+def _deserialize_json(data: dict) -> DescribeAccountPreferencesResponse:
     out: DescribeAccountPreferencesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceIdPreference") is not None:
         import capo_efs.types.resource_id_preference
 
         out["resource_id_preference"] = (
-            capo_efs.types.resource_id_preference.deserialize_json(
+            capo_efs.types.resource_id_preference._deserialize_json(
                 data["ResourceIdPreference"]
             )
         )

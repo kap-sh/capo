@@ -14,7 +14,7 @@ class CreateTelemetryPipelineOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateTelemetryPipelineOutput:
+def _deserialize_json(data: dict) -> CreateTelemetryPipelineOutput:
     out: CreateTelemetryPipelineOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

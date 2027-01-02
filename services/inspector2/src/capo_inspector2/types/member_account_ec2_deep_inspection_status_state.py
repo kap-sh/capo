@@ -22,7 +22,7 @@ class MemberAccountEc2DeepInspectionStatusState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MemberAccountEc2DeepInspectionStatusState:
+def _deserialize_json(data: dict) -> MemberAccountEc2DeepInspectionStatusState:
     out: MemberAccountEc2DeepInspectionStatusState = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]

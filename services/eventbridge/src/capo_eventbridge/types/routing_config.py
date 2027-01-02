@@ -16,25 +16,25 @@ class RoutingConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RoutingConfig) -> dict:
+def _serialize_aws_json_1_1(value: RoutingConfig) -> dict:
     out: dict = {}
     import capo_eventbridge.types.failover_config
 
     out["FailoverConfig"] = (
-        capo_eventbridge.types.failover_config.serialize_aws_json_1_1(
+        capo_eventbridge.types.failover_config._serialize_aws_json_1_1(
             value["failover_config"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RoutingConfig:
+def _deserialize_aws_json_1_1(data: dict) -> RoutingConfig:
     out: RoutingConfig = {}  # type: ignore[typeddict-item]
     if data.get("FailoverConfig") is not None:
         import capo_eventbridge.types.failover_config
 
         out["failover_config"] = (
-            capo_eventbridge.types.failover_config.deserialize_aws_json_1_1(
+            capo_eventbridge.types.failover_config._deserialize_aws_json_1_1(
                 data["FailoverConfig"]
             )
         )

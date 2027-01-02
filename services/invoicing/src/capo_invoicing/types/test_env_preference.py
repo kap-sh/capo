@@ -43,13 +43,13 @@ class TestEnvPreference(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TestEnvPreference:
+def _deserialize_aws_json_1_0(data: dict) -> TestEnvPreference:
     out: TestEnvPreference = {}  # type: ignore[typeddict-item]
     if data.get("BuyerDomain") is not None:
         import capo_invoicing.types.buyer_domain
 
         out["buyer_domain"] = (
-            capo_invoicing.types.buyer_domain.deserialize_aws_json_1_0(
+            capo_invoicing.types.buyer_domain._deserialize_aws_json_1_0(
                 data["BuyerDomain"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> TestEnvPreference:
         import capo_invoicing.types.supplier_domain
 
         out["supplier_domain"] = (
-            capo_invoicing.types.supplier_domain.deserialize_aws_json_1_0(
+            capo_invoicing.types.supplier_domain._deserialize_aws_json_1_0(
                 data["SupplierDomain"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_0(data: dict) -> TestEnvPreference:
     return out
 
 
-def redact_sensitive(value: TestEnvPreference) -> dict[str, Any]:
+def _redact_sensitive(value: TestEnvPreference) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "einvoice_delivery_email" in value:
         out["einvoice_delivery_email"] = "*** Sensitive Data Redacted ***"

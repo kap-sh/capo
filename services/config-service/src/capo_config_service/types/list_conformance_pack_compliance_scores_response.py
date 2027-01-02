@@ -17,7 +17,9 @@ class ListConformancePackComplianceScoresResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListConformancePackComplianceScoresResponse:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> ListConformancePackComplianceScoresResponse:
     out: ListConformancePackComplianceScoresResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -25,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListConformancePackComplianceScoresR
         import capo_config_service.types.conformance_pack_compliance_scores
 
         out["conformance_pack_compliance_scores"] = (
-            capo_config_service.types.conformance_pack_compliance_scores.deserialize_aws_json_1_1(
+            capo_config_service.types.conformance_pack_compliance_scores._deserialize_aws_json_1_1(
                 data["ConformancePackComplianceScores"]
             )
         )

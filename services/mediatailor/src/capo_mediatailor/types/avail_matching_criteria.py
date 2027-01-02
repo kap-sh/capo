@@ -17,16 +17,16 @@ class AvailMatchingCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AvailMatchingCriteria) -> dict:
+def _serialize_json(value: AvailMatchingCriteria) -> dict:
     out: dict = {}
     out["DynamicVariable"] = value["dynamic_variable"]
     import capo_mediatailor.types.operator
 
-    out["Operator"] = capo_mediatailor.types.operator.serialize_json(value["operator"])
+    out["Operator"] = capo_mediatailor.types.operator._serialize_json(value["operator"])
     return out
 
 
-def deserialize_json(data: dict) -> AvailMatchingCriteria:
+def _deserialize_json(data: dict) -> AvailMatchingCriteria:
     out: AvailMatchingCriteria = {}  # type: ignore[typeddict-item]
     if data.get("DynamicVariable") is not None:
         out["dynamic_variable"] = data["DynamicVariable"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> AvailMatchingCriteria:
     if data.get("Operator") is not None:
         import capo_mediatailor.types.operator
 
-        out["operator"] = capo_mediatailor.types.operator.deserialize_json(
+        out["operator"] = capo_mediatailor.types.operator._deserialize_json(
             data["Operator"]
         )
     else:

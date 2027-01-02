@@ -19,7 +19,7 @@ class ListTrainingJobsForHyperParameterTuningJobResponse(TypedDict, closed=True)
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> ListTrainingJobsForHyperParameterTuningJobResponse:
     out: ListTrainingJobsForHyperParameterTuningJobResponse = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(
         import capo_sagemaker.types.hyper_parameter_training_job_summaries
 
         out["training_job_summaries"] = (
-            capo_sagemaker.types.hyper_parameter_training_job_summaries.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_training_job_summaries._deserialize_aws_json_1_1(
                 data["TrainingJobSummaries"]
             )
         )

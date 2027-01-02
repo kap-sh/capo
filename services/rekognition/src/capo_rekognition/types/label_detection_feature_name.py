@@ -6,5 +6,5 @@ LabelDetectionFeatureName: TypeAlias = Literal["GENERAL_LABELS",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LabelDetectionFeatureName) -> str:
+def _serialize_aws_json_1_1(value: LabelDetectionFeatureName) -> str:
     return value

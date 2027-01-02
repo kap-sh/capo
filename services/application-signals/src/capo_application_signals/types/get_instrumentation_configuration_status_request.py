@@ -44,12 +44,12 @@ class GetInstrumentationConfigurationStatusRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInstrumentationConfigurationStatusRequest) -> dict:
+def _serialize_json(value: GetInstrumentationConfigurationStatusRequest) -> dict:
     out: dict = {}
     import capo_application_signals.types.instrumentation_type
 
     out["InstrumentationType"] = (
-        capo_application_signals.types.instrumentation_type.serialize_json(
+        capo_application_signals.types.instrumentation_type._serialize_json(
             value["instrumentation_type"]
         )
     )
@@ -58,14 +58,14 @@ def serialize_json(value: GetInstrumentationConfigurationStatusRequest) -> dict:
     import capo_application_signals.types.dynamic_instrumentation_signal_type
 
     out["SignalType"] = (
-        capo_application_signals.types.dynamic_instrumentation_signal_type.serialize_json(
+        capo_application_signals.types.dynamic_instrumentation_signal_type._serialize_json(
             value["signal_type"]
         )
     )
     import capo_application_signals.types.location_identifier
 
     out["LocationIdentifier"] = (
-        capo_application_signals.types.location_identifier.serialize_json(
+        capo_application_signals.types.location_identifier._serialize_json(
             value["location_identifier"]
         )
     )
@@ -73,7 +73,7 @@ def serialize_json(value: GetInstrumentationConfigurationStatusRequest) -> dict:
         import capo_application_signals.types.instrumentation_configuration_status
 
         out["Status"] = (
-            capo_application_signals.types.instrumentation_configuration_status.serialize_json(
+            capo_application_signals.types.instrumentation_configuration_status._serialize_json(
                 value["status"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_json(value: GetInstrumentationConfigurationStatusRequest) -> dict:
         import capo_application_signals.types._prelude.timestamp
 
         out["StartTime"] = (
-            capo_application_signals.types._prelude.timestamp.serialize_json(
+            capo_application_signals.types._prelude.timestamp._serialize_json(
                 value["start_time"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_json(value: GetInstrumentationConfigurationStatusRequest) -> dict:
         import capo_application_signals.types._prelude.timestamp
 
         out["EndTime"] = (
-            capo_application_signals.types._prelude.timestamp.serialize_json(
+            capo_application_signals.types._prelude.timestamp._serialize_json(
                 value["end_time"]
             )
         )

@@ -34,7 +34,7 @@ class AwsNetworkFirewallRuleGroupDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsNetworkFirewallRuleGroupDetails) -> dict:
+def _serialize_json(value: AwsNetworkFirewallRuleGroupDetails) -> dict:
     out: dict = {}
     if "capacity" in value:
         out["Capacity"] = value["capacity"]
@@ -43,7 +43,7 @@ def serialize_json(value: AwsNetworkFirewallRuleGroupDetails) -> dict:
     if "rule_group" in value:
         import capo_securityhub.types.rule_group_details
 
-        out["RuleGroup"] = capo_securityhub.types.rule_group_details.serialize_json(
+        out["RuleGroup"] = capo_securityhub.types.rule_group_details._serialize_json(
             value["rule_group"]
         )
     if "rule_group_arn" in value:
@@ -57,7 +57,7 @@ def serialize_json(value: AwsNetworkFirewallRuleGroupDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsNetworkFirewallRuleGroupDetails:
+def _deserialize_json(data: dict) -> AwsNetworkFirewallRuleGroupDetails:
     out: AwsNetworkFirewallRuleGroupDetails = {}  # type: ignore[typeddict-item]
     if data.get("Capacity") is not None:
         out["capacity"] = data["Capacity"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> AwsNetworkFirewallRuleGroupDetails:
     if data.get("RuleGroup") is not None:
         import capo_securityhub.types.rule_group_details
 
-        out["rule_group"] = capo_securityhub.types.rule_group_details.deserialize_json(
+        out["rule_group"] = capo_securityhub.types.rule_group_details._deserialize_json(
             data["RuleGroup"]
         )
     if data.get("RuleGroupArn") is not None:

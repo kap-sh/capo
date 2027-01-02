@@ -16,13 +16,15 @@ class DescribeProfileResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeProfileResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeProfileResponse:
     out: DescribeProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("Profile") is not None:
         import capo_transfer.types.described_profile
 
-        out["profile"] = capo_transfer.types.described_profile.deserialize_aws_json_1_1(
-            data["Profile"]
+        out["profile"] = (
+            capo_transfer.types.described_profile._deserialize_aws_json_1_1(
+                data["Profile"]
+            )
         )
     else:
         raise DeserializationError("DescribeProfileResponse.profile required")

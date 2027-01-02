@@ -11,7 +11,7 @@ NotifyCountryInformationList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> NotifyCountryInformationList:
+def _deserialize_aws_json_1_0(data: list) -> NotifyCountryInformationList:
     import capo_pinpoint_sms_voice_v2.types.notify_country_information
 
     out: NotifyCountryInformationList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> NotifyCountryInformationList:
         if item is None:
             continue
         out.append(
-            capo_pinpoint_sms_voice_v2.types.notify_country_information.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.notify_country_information._deserialize_aws_json_1_0(
                 item
             )
         )

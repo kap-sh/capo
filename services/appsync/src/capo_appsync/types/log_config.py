@@ -20,11 +20,11 @@ class LogConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogConfig) -> dict:
+def _serialize_json(value: LogConfig) -> dict:
     out: dict = {}
     import capo_appsync.types.field_log_level
 
-    out["fieldLogLevel"] = capo_appsync.types.field_log_level.serialize_json(
+    out["fieldLogLevel"] = capo_appsync.types.field_log_level._serialize_json(
         value["field_log_level"]
     )
     out["cloudWatchLogsRoleArn"] = value["cloud_watch_logs_role_arn"]
@@ -32,12 +32,12 @@ def serialize_json(value: LogConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LogConfig:
+def _deserialize_json(data: dict) -> LogConfig:
     out: LogConfig = {}  # type: ignore[typeddict-item]
     if data.get("fieldLogLevel") is not None:
         import capo_appsync.types.field_log_level
 
-        out["field_log_level"] = capo_appsync.types.field_log_level.deserialize_json(
+        out["field_log_level"] = capo_appsync.types.field_log_level._deserialize_json(
             data["fieldLogLevel"]
         )
     else:

@@ -25,12 +25,12 @@ class PutProjectDataRetentionStorageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutProjectDataRetentionStorageRequest) -> dict:
+def _serialize_json(value: PutProjectDataRetentionStorageRequest) -> dict:
     out: dict = {}
     import capo_bedrock.types.data_retention_storage_destination
 
     out["storageDestination"] = (
-        capo_bedrock.types.data_retention_storage_destination.serialize_json(
+        capo_bedrock.types.data_retention_storage_destination._serialize_json(
             value["storage_destination"]
         )
     )
@@ -38,7 +38,7 @@ def serialize_json(value: PutProjectDataRetentionStorageRequest) -> dict:
         import capo_bedrock.types.data_retention_storage_configuration
 
         out["storageConfiguration"] = (
-            capo_bedrock.types.data_retention_storage_configuration.serialize_json(
+            capo_bedrock.types.data_retention_storage_configuration._serialize_json(
                 value["storage_configuration"]
             )
         )

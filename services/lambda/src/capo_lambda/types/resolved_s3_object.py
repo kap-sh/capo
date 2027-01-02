@@ -22,7 +22,7 @@ class ResolvedS3Object(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResolvedS3Object:
+def _deserialize_json(data: dict) -> ResolvedS3Object:
     out: ResolvedS3Object = {}  # type: ignore[typeddict-item]
     if data.get("S3Bucket") is not None:
         out["s3_bucket"] = data["S3Bucket"]

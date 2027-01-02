@@ -19,13 +19,13 @@ class HarnessMessageStartEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HarnessMessageStartEvent:
+def _deserialize_json(data: dict) -> HarnessMessageStartEvent:
     out: HarnessMessageStartEvent = {}  # type: ignore[typeddict-item]
     if data.get("role") is not None:
         import capo_bedrock_agentcore.types.harness_conversation_role
 
         out["role"] = (
-            capo_bedrock_agentcore.types.harness_conversation_role.deserialize_json(
+            capo_bedrock_agentcore.types.harness_conversation_role._deserialize_json(
                 data["role"]
             )
         )
@@ -39,10 +39,10 @@ def deserialize_json(data: dict) -> HarnessMessageStartEvent:
     return out
 
 
-def deserialize_event_json(message: Message) -> HarnessMessageStartEvent:
+def _deserialize_event_json(message: Message) -> HarnessMessageStartEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: HarnessMessageStartEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

@@ -13,5 +13,5 @@ MetricStatistic: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricStatistic) -> str:
+def _serialize_json(value: MetricStatistic) -> str:
     return value

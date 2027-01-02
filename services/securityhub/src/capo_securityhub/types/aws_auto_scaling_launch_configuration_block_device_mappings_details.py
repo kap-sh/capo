@@ -26,7 +26,7 @@ class AwsAutoScalingLaunchConfigurationBlockDeviceMappingsDetails(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsAutoScalingLaunchConfigurationBlockDeviceMappingsDetails,
 ) -> dict:
     out: dict = {}
@@ -36,7 +36,7 @@ def serialize_json(
         import capo_securityhub.types.aws_auto_scaling_launch_configuration_block_device_mappings_ebs_details
 
         out["Ebs"] = (
-            capo_securityhub.types.aws_auto_scaling_launch_configuration_block_device_mappings_ebs_details.serialize_json(
+            capo_securityhub.types.aws_auto_scaling_launch_configuration_block_device_mappings_ebs_details._serialize_json(
                 value["ebs"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsAutoScalingLaunchConfigurationBlockDeviceMappingsDetails:
     out: AwsAutoScalingLaunchConfigurationBlockDeviceMappingsDetails = {}  # type: ignore[typeddict-item]
@@ -57,7 +57,7 @@ def deserialize_json(
         import capo_securityhub.types.aws_auto_scaling_launch_configuration_block_device_mappings_ebs_details
 
         out["ebs"] = (
-            capo_securityhub.types.aws_auto_scaling_launch_configuration_block_device_mappings_ebs_details.deserialize_json(
+            capo_securityhub.types.aws_auto_scaling_launch_configuration_block_device_mappings_ebs_details._deserialize_json(
                 data["Ebs"]
             )
         )

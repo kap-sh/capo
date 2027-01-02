@@ -13,11 +13,11 @@ UnsuccessfulInstanceCreditSpecificationErrorCode: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> UnsuccessfulInstanceCreditSpecificationErrorCode:
+def _from_ec2_query_text(text: str) -> UnsuccessfulInstanceCreditSpecificationErrorCode:
     return cast(UnsuccessfulInstanceCreditSpecificationErrorCode, text)
 
 
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> UnsuccessfulInstanceCreditSpecificationErrorCode:
-    return from_ec2_query_text(el.text or "")
+    return _from_ec2_query_text(el.text or "")

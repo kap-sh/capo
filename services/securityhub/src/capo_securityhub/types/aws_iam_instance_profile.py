@@ -31,7 +31,7 @@ class AwsIamInstanceProfile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsIamInstanceProfile) -> dict:
+def _serialize_json(value: AwsIamInstanceProfile) -> dict:
     out: dict = {}
     if "arn" in value:
         out["Arn"] = value["arn"]
@@ -47,14 +47,14 @@ def serialize_json(value: AwsIamInstanceProfile) -> dict:
         import capo_securityhub.types.aws_iam_instance_profile_roles
 
         out["Roles"] = (
-            capo_securityhub.types.aws_iam_instance_profile_roles.serialize_json(
+            capo_securityhub.types.aws_iam_instance_profile_roles._serialize_json(
                 value["roles"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsIamInstanceProfile:
+def _deserialize_json(data: dict) -> AwsIamInstanceProfile:
     out: AwsIamInstanceProfile = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> AwsIamInstanceProfile:
         import capo_securityhub.types.aws_iam_instance_profile_roles
 
         out["roles"] = (
-            capo_securityhub.types.aws_iam_instance_profile_roles.deserialize_json(
+            capo_securityhub.types.aws_iam_instance_profile_roles._deserialize_json(
                 data["Roles"]
             )
         )

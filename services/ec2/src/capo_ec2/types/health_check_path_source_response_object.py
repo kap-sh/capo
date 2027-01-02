@@ -18,7 +18,7 @@ class HealthCheckPathSourceResponseObject(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> HealthCheckPathSourceResponseObject:
+def _deserialize_ec2_query(el: Element) -> HealthCheckPathSourceResponseObject:
     out: HealthCheckPathSourceResponseObject = {}  # type: ignore[typeddict-item]
     child_subnet_id = el.find("subnetId")
     if child_subnet_id is not None:

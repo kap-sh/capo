@@ -16,6 +16,6 @@ class GetInvestigationGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInvestigationGroupRequest) -> dict:
+def _serialize_json(value: GetInvestigationGroupRequest) -> dict:
     out: dict = {}
     return out

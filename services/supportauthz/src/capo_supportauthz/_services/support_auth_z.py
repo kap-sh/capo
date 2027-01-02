@@ -154,7 +154,7 @@ class SupportAuthZClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[SupportAuthZClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -241,7 +241,7 @@ class SupportAuthZClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSupportPermit")
         )
         input_: capo_supportauthz.types.create_support_permit_input.CreateSupportPermitInput = {
@@ -303,7 +303,7 @@ class SupportAuthZClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSupportPermit")
         )
         input_: capo_supportauthz.types.delete_support_permit_input.DeleteSupportPermitInput = {
@@ -352,7 +352,7 @@ class SupportAuthZClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAction")
         )
         input_: capo_supportauthz.types.get_action_input.GetActionInput = {
@@ -401,7 +401,7 @@ class SupportAuthZClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSupportPermit")
         )
         input_: capo_supportauthz.types.get_support_permit_input.GetSupportPermitInput = {
@@ -453,7 +453,7 @@ class SupportAuthZClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListActions")
         )
         input_: capo_supportauthz.types.list_actions_input.ListActionsInput = {
@@ -535,7 +535,7 @@ class SupportAuthZClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSupportPermitRequests")
         )
         input_: capo_supportauthz.types.list_support_permit_requests_input.ListSupportPermitRequestsInput = {}
@@ -621,7 +621,7 @@ class SupportAuthZClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSupportPermits")
         )
         input_: capo_supportauthz.types.list_support_permits_input.ListSupportPermitsInput = {}
@@ -702,7 +702,7 @@ class SupportAuthZClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_supportauthz.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -752,7 +752,7 @@ class SupportAuthZClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectSupportPermitRequest")
         )
         input_: capo_supportauthz.types.reject_support_permit_request_input.RejectSupportPermitRequestInput = {
@@ -803,7 +803,7 @@ class SupportAuthZClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_supportauthz.types.tag_resource_input.TagResourceInput = {
@@ -855,7 +855,7 @@ class SupportAuthZClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_supportauthz.types.untag_resource_input.UntagResourceInput = {

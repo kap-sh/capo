@@ -16,13 +16,13 @@ class StartDataCollectionByAgentIdsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartDataCollectionByAgentIdsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartDataCollectionByAgentIdsResponse:
     out: StartDataCollectionByAgentIdsResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentsConfigurationStatus") is not None:
         import capo_application_discovery_service.types.agent_configuration_status_list
 
         out["agents_configuration_status"] = (
-            capo_application_discovery_service.types.agent_configuration_status_list.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.agent_configuration_status_list._deserialize_aws_json_1_1(
                 data["agentsConfigurationStatus"]
             )
         )

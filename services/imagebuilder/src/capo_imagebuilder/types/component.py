@@ -72,7 +72,7 @@ class Component(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Component:
+def _deserialize_json(data: dict) -> Component:
     out: Component = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -87,34 +87,34 @@ def deserialize_json(data: dict) -> Component:
     if data.get("type") is not None:
         import capo_imagebuilder.types.component_type
 
-        out["type"] = capo_imagebuilder.types.component_type.deserialize_json(
+        out["type"] = capo_imagebuilder.types.component_type._deserialize_json(
             data["type"]
         )
     if data.get("platform") is not None:
         import capo_imagebuilder.types.platform
 
-        out["platform"] = capo_imagebuilder.types.platform.deserialize_json(
+        out["platform"] = capo_imagebuilder.types.platform._deserialize_json(
             data["platform"]
         )
     if data.get("supportedOsVersions") is not None:
         import capo_imagebuilder.types.os_version_list
 
         out["supported_os_versions"] = (
-            capo_imagebuilder.types.os_version_list.deserialize_json(
+            capo_imagebuilder.types.os_version_list._deserialize_json(
                 data["supportedOsVersions"]
             )
         )
     if data.get("state") is not None:
         import capo_imagebuilder.types.component_state
 
-        out["state"] = capo_imagebuilder.types.component_state.deserialize_json(
+        out["state"] = capo_imagebuilder.types.component_state._deserialize_json(
             data["state"]
         )
     if data.get("parameters") is not None:
         import capo_imagebuilder.types.component_parameter_detail_list
 
         out["parameters"] = (
-            capo_imagebuilder.types.component_parameter_detail_list.deserialize_json(
+            capo_imagebuilder.types.component_parameter_detail_list._deserialize_json(
                 data["parameters"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> Component:
     if data.get("tags") is not None:
         import capo_imagebuilder.types.tag_map
 
-        out["tags"] = capo_imagebuilder.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_imagebuilder.types.tag_map._deserialize_json(data["tags"])
     if data.get("publisher") is not None:
         out["publisher"] = data["publisher"]
     if data.get("obfuscate") is not None:
@@ -142,7 +142,7 @@ def deserialize_json(data: dict) -> Component:
         import capo_imagebuilder.types.product_code_list
 
         out["product_codes"] = (
-            capo_imagebuilder.types.product_code_list.deserialize_json(
+            capo_imagebuilder.types.product_code_list._deserialize_json(
                 data["productCodes"]
             )
         )

@@ -26,7 +26,7 @@ class RecommendationTrigger(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendationTrigger:
+def _deserialize_json(data: dict) -> RecommendationTrigger:
     out: RecommendationTrigger = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> RecommendationTrigger:
     if data.get("data") is not None:
         import capo_wisdom.types.recommendation_trigger_data
 
-        out["data"] = capo_wisdom.types.recommendation_trigger_data.deserialize_json(
+        out["data"] = capo_wisdom.types.recommendation_trigger_data._deserialize_json(
             data["data"]
         )
     else:
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> RecommendationTrigger:
         import capo_wisdom.types.recommendation_id_list
 
         out["recommendation_ids"] = (
-            capo_wisdom.types.recommendation_id_list.deserialize_json(
+            capo_wisdom.types.recommendation_id_list._deserialize_json(
                 data["recommendationIds"]
             )
         )
@@ -61,12 +61,12 @@ def deserialize_json(data: dict) -> RecommendationTrigger:
     return out
 
 
-def redact_sensitive(value: RecommendationTrigger) -> dict[str, Any]:
+def _redact_sensitive(value: RecommendationTrigger) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data" in value:
         import capo_wisdom.types.recommendation_trigger_data
 
-        out["data"] = capo_wisdom.types.recommendation_trigger_data.redact_sensitive(
+        out["data"] = capo_wisdom.types.recommendation_trigger_data._redact_sensitive(
             value["data"]
         )
     return out

@@ -16,13 +16,13 @@ class SampleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SampleResponse:
+def _deserialize_json(data: dict) -> SampleResponse:
     out: SampleResponse = {}  # type: ignore[typeddict-item]
     if data.get("Body") is not None:
         import capo_sagemakerjobruntime.types.inference_response_body
 
         out["body"] = (
-            capo_sagemakerjobruntime.types.inference_response_body.deserialize_json(
+            capo_sagemakerjobruntime.types.inference_response_body._deserialize_json(
                 data["Body"]
             )
         )
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> SampleResponse:
     return out
 
 
-def redact_sensitive(value: SampleResponse) -> dict[str, Any]:
+def _redact_sensitive(value: SampleResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Sensitive Data Redacted ***"

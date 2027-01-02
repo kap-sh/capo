@@ -17,12 +17,14 @@ class ListAppsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAppsResponse:
+def _deserialize_json(data: dict) -> ListAppsResponse:
     out: ListAppsResponse = {}  # type: ignore[typeddict-item]
     if data.get("apps") is not None:
         import capo_appmonetization.types.app_list
 
-        out["apps"] = capo_appmonetization.types.app_list.deserialize_json(data["apps"])
+        out["apps"] = capo_appmonetization.types.app_list._deserialize_json(
+            data["apps"]
+        )
     else:
         out["apps"] = []
     if data.get("nextToken") is not None:

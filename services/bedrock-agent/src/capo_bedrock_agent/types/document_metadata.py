@@ -29,45 +29,45 @@ class DocumentMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentMetadata) -> dict:
+def _serialize_json(value: DocumentMetadata) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.metadata_source_type
 
-    out["type"] = capo_bedrock_agent.types.metadata_source_type.serialize_json(
+    out["type"] = capo_bedrock_agent.types.metadata_source_type._serialize_json(
         value["type"]
     )
     if "inline_attributes" in value:
         import capo_bedrock_agent.types.metadata_attributes
 
         out["inlineAttributes"] = (
-            capo_bedrock_agent.types.metadata_attributes.serialize_json(
+            capo_bedrock_agent.types.metadata_attributes._serialize_json(
                 value["inline_attributes"]
             )
         )
     if "s3_location" in value:
         import capo_bedrock_agent.types.custom_s3_location
 
-        out["s3Location"] = capo_bedrock_agent.types.custom_s3_location.serialize_json(
+        out["s3Location"] = capo_bedrock_agent.types.custom_s3_location._serialize_json(
             value["s3_location"]
         )
     if "access_control_list" in value:
         import capo_bedrock_agent.types.document_access_control_list
 
         out["accessControlList"] = (
-            capo_bedrock_agent.types.document_access_control_list.serialize_json(
+            capo_bedrock_agent.types.document_access_control_list._serialize_json(
                 value["access_control_list"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DocumentMetadata) -> dict[str, Any]:
+def _redact_sensitive(value: DocumentMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inline_attributes" in value:
         import capo_bedrock_agent.types.metadata_attributes
 
         out["inline_attributes"] = (
-            capo_bedrock_agent.types.metadata_attributes.redact_sensitive(
+            capo_bedrock_agent.types.metadata_attributes._redact_sensitive(
                 value["inline_attributes"]
             )
         )
@@ -75,7 +75,7 @@ def redact_sensitive(value: DocumentMetadata) -> dict[str, Any]:
         import capo_bedrock_agent.types.document_access_control_list
 
         out["access_control_list"] = (
-            capo_bedrock_agent.types.document_access_control_list.redact_sensitive(
+            capo_bedrock_agent.types.document_access_control_list._redact_sensitive(
                 value["access_control_list"]
             )
         )

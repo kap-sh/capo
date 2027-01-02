@@ -9,7 +9,7 @@ class RouteMatrixVehicleLicensePlate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteMatrixVehicleLicensePlate) -> dict:
+def _serialize_json(value: RouteMatrixVehicleLicensePlate) -> dict:
     out: dict = {}
     if "last_character" in value:
         out["LastCharacter"] = value["last_character"]

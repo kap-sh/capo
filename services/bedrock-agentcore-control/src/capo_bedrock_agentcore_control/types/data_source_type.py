@@ -30,7 +30,7 @@ DataSourceType: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceType) -> dict:
+def _serialize_json(value: DataSourceType) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DataSourceType: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: DataSourceType) -> dict:
         import capo_bedrock_agentcore_control.types.inline_examples_source
 
         return {
-            "inlineExamples": capo_bedrock_agentcore_control.types.inline_examples_source.serialize_json(
+            "inlineExamples": capo_bedrock_agentcore_control.types.inline_examples_source._serialize_json(
                 value["inlineExamples"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_json(value: DataSourceType) -> dict:
         import capo_bedrock_agentcore_control.types.s3_source
 
         return {
-            "s3Source": capo_bedrock_agentcore_control.types.s3_source.serialize_json(
+            "s3Source": capo_bedrock_agentcore_control.types.s3_source._serialize_json(
                 value["s3Source"]
             )
         }
@@ -55,13 +55,13 @@ def serialize_json(value: DataSourceType) -> dict:
         raise SerializationError("DataSourceType: no variant present")
 
 
-def redact_sensitive(value: DataSourceType) -> dict[str, Any]:
+def _redact_sensitive(value: DataSourceType) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inlineExamples" in value:
         import capo_bedrock_agentcore_control.types.inline_examples_source
 
         out["inlineExamples"] = (
-            capo_bedrock_agentcore_control.types.inline_examples_source.redact_sensitive(
+            capo_bedrock_agentcore_control.types.inline_examples_source._redact_sensitive(
                 value["inlineExamples"]
             )
         )

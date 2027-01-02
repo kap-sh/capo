@@ -17,12 +17,12 @@ class ListContractsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListContractsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListContractsResponse:
     out: ListContractsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_billing.types.contract_summaries
 
-        out["items"] = capo_billing.types.contract_summaries.deserialize_aws_json_1_0(
+        out["items"] = capo_billing.types.contract_summaries._deserialize_aws_json_1_0(
             data["items"]
         )
     else:

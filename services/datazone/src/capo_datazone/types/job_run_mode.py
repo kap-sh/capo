@@ -9,5 +9,5 @@ JobRunMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> JobRunMode:
+def _deserialize_json(data: str) -> JobRunMode:
     return cast(JobRunMode, data)

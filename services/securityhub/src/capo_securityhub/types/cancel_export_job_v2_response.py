@@ -17,14 +17,14 @@ class CancelExportJobV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CancelExportJobV2Response:
+def _deserialize_json(data: dict) -> CancelExportJobV2Response:
     out: CancelExportJobV2Response = {}  # type: ignore[typeddict-item]
     if data.get("ExportJobId") is not None:
         out["export_job_id"] = data["ExportJobId"]
     if data.get("Status") is not None:
         import capo_securityhub.types.export_status
 
-        out["status"] = capo_securityhub.types.export_status.deserialize_json(
+        out["status"] = capo_securityhub.types.export_status._deserialize_json(
             data["Status"]
         )
     return out

@@ -21,7 +21,7 @@ class RecurringCharge(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> RecurringCharge:
+def _deserialize_ec2_query(el: Element) -> RecurringCharge:
     out: RecurringCharge = {}  # type: ignore[typeddict-item]
     child_amount = el.find("amount")
     if child_amount is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> RecurringCharge:
         import capo_ec2.types.recurring_charge_frequency
 
         out["frequency"] = (
-            capo_ec2.types.recurring_charge_frequency.deserialize_ec2_query(
+            capo_ec2.types.recurring_charge_frequency._deserialize_ec2_query(
                 child_frequency
             )
         )

@@ -34,7 +34,7 @@ class BedrockGuardrailDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BedrockGuardrailDetails:
+def _deserialize_json(data: dict) -> BedrockGuardrailDetails:
     out: BedrockGuardrailDetails = {}  # type: ignore[typeddict-item]
     if data.get("guardrailArn") is not None:
         out["guardrail_arn"] = data["guardrailArn"]
@@ -43,14 +43,14 @@ def deserialize_json(data: dict) -> BedrockGuardrailDetails:
     if data.get("guardrails") is not None:
         import capo_guardduty.types.bedrock_guardrails
 
-        out["guardrails"] = capo_guardduty.types.bedrock_guardrails.deserialize_json(
+        out["guardrails"] = capo_guardduty.types.bedrock_guardrails._deserialize_json(
             data["guardrails"]
         )
     if data.get("guardrailAction") is not None:
         import capo_guardduty.types.guardrail_action
 
         out["guardrail_action"] = (
-            capo_guardduty.types.guardrail_action.deserialize_json(
+            capo_guardduty.types.guardrail_action._deserialize_json(
                 data["guardrailAction"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> BedrockGuardrailDetails:
         import capo_guardduty.types.guardrail_source
 
         out["guardrail_source"] = (
-            capo_guardduty.types.guardrail_source.deserialize_json(
+            capo_guardduty.types.guardrail_source._deserialize_json(
                 data["guardrailSource"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> BedrockGuardrailDetails:
         import capo_guardduty.types.content_policy_filters
 
         out["content_policy_filters"] = (
-            capo_guardduty.types.content_policy_filters.deserialize_json(
+            capo_guardduty.types.content_policy_filters._deserialize_json(
                 data["contentPolicyFilters"]
             )
         )

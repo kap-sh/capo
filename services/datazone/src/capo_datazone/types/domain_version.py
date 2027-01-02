@@ -9,9 +9,9 @@ DomainVersion: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainVersion) -> str:
+def _serialize_json(value: DomainVersion) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DomainVersion:
+def _deserialize_json(data: str) -> DomainVersion:
     return cast(DomainVersion, data)

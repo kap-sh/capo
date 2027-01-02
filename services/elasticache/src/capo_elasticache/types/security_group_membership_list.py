@@ -13,23 +13,23 @@ SecurityGroupMembershipList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SecurityGroupMembershipList:
+def _deserialize_query(el: Element) -> SecurityGroupMembershipList:
     import capo_elasticache.types.security_group_membership
 
     out: SecurityGroupMembershipList = []
     for child in el.findall("member"):
         out.append(
-            capo_elasticache.types.security_group_membership.deserialize_query(child)
+            capo_elasticache.types.security_group_membership._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> SecurityGroupMembershipList:
+def _deserialize_query_flat(parent: Element, tag: str) -> SecurityGroupMembershipList:
     import capo_elasticache.types.security_group_membership
 
     out: SecurityGroupMembershipList = []
     for child in parent.findall(tag):
         out.append(
-            capo_elasticache.types.security_group_membership.deserialize_query(child)
+            capo_elasticache.types.security_group_membership._deserialize_query(child)
         )
     return out

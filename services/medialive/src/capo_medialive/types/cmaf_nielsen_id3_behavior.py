@@ -10,9 +10,9 @@ CmafNielsenId3Behavior: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmafNielsenId3Behavior) -> str:
+def _serialize_json(value: CmafNielsenId3Behavior) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CmafNielsenId3Behavior:
+def _deserialize_json(data: str) -> CmafNielsenId3Behavior:
     return cast(CmafNielsenId3Behavior, data)

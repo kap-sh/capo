@@ -9,12 +9,12 @@ PackageObjects: TypeAlias = list["capo_panorama.types.package_object.PackageObje
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PackageObjects:
+def _deserialize_json(data: list) -> PackageObjects:
     import capo_panorama.types.package_object
 
     out: PackageObjects = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_panorama.types.package_object.deserialize_json(item))
+        out.append(capo_panorama.types.package_object._deserialize_json(item))
     return out

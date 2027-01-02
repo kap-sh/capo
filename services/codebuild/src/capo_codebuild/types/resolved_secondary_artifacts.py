@@ -11,7 +11,7 @@ ResolvedSecondaryArtifacts: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ResolvedSecondaryArtifacts:
+def _deserialize_aws_json_1_1(data: list) -> ResolvedSecondaryArtifacts:
     import capo_codebuild.types.resolved_artifact
 
     out: ResolvedSecondaryArtifacts = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> ResolvedSecondaryArtifacts:
         if item is None:
             continue
         out.append(
-            capo_codebuild.types.resolved_artifact.deserialize_aws_json_1_1(item)
+            capo_codebuild.types.resolved_artifact._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ResolvedSecondaryArtifacts:
+def _deserialize_cbor(data: list) -> ResolvedSecondaryArtifacts:
     import capo_codebuild.types.resolved_artifact
 
     out: ResolvedSecondaryArtifacts = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codebuild.types.resolved_artifact.deserialize_cbor(item))
+        out.append(capo_codebuild.types.resolved_artifact._deserialize_cbor(item))
     return out

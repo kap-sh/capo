@@ -12,5 +12,5 @@ RemediationExecutionState: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> RemediationExecutionState:
+def _deserialize_aws_json_1_1(data: str) -> RemediationExecutionState:
     return cast(RemediationExecutionState, data)

@@ -9,21 +9,21 @@ PoliciesReferences: TypeAlias = list["capo_mpa.types.policy_reference.PolicyRefe
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PoliciesReferences) -> list:
+def _serialize_json(value: PoliciesReferences) -> list:
     import capo_mpa.types.policy_reference
 
     out: list = []
     for item in value:
-        out.append(capo_mpa.types.policy_reference.serialize_json(item))
+        out.append(capo_mpa.types.policy_reference._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> PoliciesReferences:
+def _deserialize_json(data: list) -> PoliciesReferences:
     import capo_mpa.types.policy_reference
 
     out: PoliciesReferences = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mpa.types.policy_reference.deserialize_json(item))
+        out.append(capo_mpa.types.policy_reference._deserialize_json(item))
     return out

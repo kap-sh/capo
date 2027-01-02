@@ -11,24 +11,24 @@ PutKeyRequestsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutKeyRequestsList) -> list:
+def _serialize_json(value: PutKeyRequestsList) -> list:
     import capo_cloudfront_keyvaluestore.types.put_key_request_list_item
 
     out: list = []
     for item in value:
         out.append(
-            capo_cloudfront_keyvaluestore.types.put_key_request_list_item.serialize_json(
+            capo_cloudfront_keyvaluestore.types.put_key_request_list_item._serialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: PutKeyRequestsList) -> list[Any]:
+def _redact_sensitive(value: PutKeyRequestsList) -> list[Any]:
     import capo_cloudfront_keyvaluestore.types.put_key_request_list_item
 
     return [
-        capo_cloudfront_keyvaluestore.types.put_key_request_list_item.redact_sensitive(
+        capo_cloudfront_keyvaluestore.types.put_key_request_list_item._redact_sensitive(
             item
         )
         for item in value

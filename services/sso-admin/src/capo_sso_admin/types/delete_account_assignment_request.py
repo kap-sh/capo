@@ -29,19 +29,19 @@ class DeleteAccountAssignmentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteAccountAssignmentRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteAccountAssignmentRequest) -> dict:
     out: dict = {}
     out["InstanceArn"] = value["instance_arn"]
     out["TargetId"] = value["target_id"]
     import capo_sso_admin.types.target_type
 
-    out["TargetType"] = capo_sso_admin.types.target_type.serialize_aws_json_1_1(
+    out["TargetType"] = capo_sso_admin.types.target_type._serialize_aws_json_1_1(
         value["target_type"]
     )
     out["PermissionSetArn"] = value["permission_set_arn"]
     import capo_sso_admin.types.principal_type
 
-    out["PrincipalType"] = capo_sso_admin.types.principal_type.serialize_aws_json_1_1(
+    out["PrincipalType"] = capo_sso_admin.types.principal_type._serialize_aws_json_1_1(
         value["principal_type"]
     )
     out["PrincipalId"] = value["principal_id"]

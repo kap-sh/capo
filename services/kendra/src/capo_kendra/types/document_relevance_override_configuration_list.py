@@ -11,13 +11,13 @@ DocumentRelevanceOverrideConfigurationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentRelevanceOverrideConfigurationList) -> list:
+def _serialize_aws_json_1_1(value: DocumentRelevanceOverrideConfigurationList) -> list:
     import capo_kendra.types.document_relevance_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_kendra.types.document_relevance_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.document_relevance_configuration._serialize_aws_json_1_1(
                 item
             )
         )

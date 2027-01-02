@@ -30,7 +30,7 @@ class EpisodicReflectionOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EpisodicReflectionOverride:
+def _deserialize_json(data: dict) -> EpisodicReflectionOverride:
     out: EpisodicReflectionOverride = {}  # type: ignore[typeddict-item]
     if data.get("appendToPrompt") is not None:
         out["append_to_prompt"] = data["appendToPrompt"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> EpisodicReflectionOverride:
         import capo_bedrock_agentcore_control.types.namespaces_list
 
         out["namespaces"] = (
-            capo_bedrock_agentcore_control.types.namespaces_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.namespaces_list._deserialize_json(
                 data["namespaces"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> EpisodicReflectionOverride:
         import capo_bedrock_agentcore_control.types.namespaces_list
 
         out["namespace_templates"] = (
-            capo_bedrock_agentcore_control.types.namespaces_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.namespaces_list._deserialize_json(
                 data["namespaceTemplates"]
             )
         )
@@ -60,14 +60,14 @@ def deserialize_json(data: dict) -> EpisodicReflectionOverride:
         import capo_bedrock_agentcore_control.types.memory_record_schema
 
         out["memory_record_schema"] = (
-            capo_bedrock_agentcore_control.types.memory_record_schema.deserialize_json(
+            capo_bedrock_agentcore_control.types.memory_record_schema._deserialize_json(
                 data["memoryRecordSchema"]
             )
         )
     return out
 
 
-def redact_sensitive(value: EpisodicReflectionOverride) -> dict[str, Any]:
+def _redact_sensitive(value: EpisodicReflectionOverride) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "append_to_prompt" in value:
         out["append_to_prompt"] = "*** Sensitive Data Redacted ***"
@@ -75,7 +75,7 @@ def redact_sensitive(value: EpisodicReflectionOverride) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.memory_record_schema
 
         out["memory_record_schema"] = (
-            capo_bedrock_agentcore_control.types.memory_record_schema.redact_sensitive(
+            capo_bedrock_agentcore_control.types.memory_record_schema._redact_sensitive(
                 value["memory_record_schema"]
             )
         )

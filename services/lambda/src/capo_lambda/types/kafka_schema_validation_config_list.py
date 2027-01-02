@@ -11,18 +11,18 @@ KafkaSchemaValidationConfigList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KafkaSchemaValidationConfigList) -> list:
+def _serialize_json(value: KafkaSchemaValidationConfigList) -> list:
     import capo_lambda.types.kafka_schema_validation_config
 
     out: list = []
     for item in value:
         out.append(
-            capo_lambda.types.kafka_schema_validation_config.serialize_json(item)
+            capo_lambda.types.kafka_schema_validation_config._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> KafkaSchemaValidationConfigList:
+def _deserialize_json(data: list) -> KafkaSchemaValidationConfigList:
     import capo_lambda.types.kafka_schema_validation_config
 
     out: KafkaSchemaValidationConfigList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> KafkaSchemaValidationConfigList:
         if item is None:
             continue
         out.append(
-            capo_lambda.types.kafka_schema_validation_config.deserialize_json(item)
+            capo_lambda.types.kafka_schema_validation_config._deserialize_json(item)
         )
     return out

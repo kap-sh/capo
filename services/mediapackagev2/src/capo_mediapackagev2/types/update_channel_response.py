@@ -66,13 +66,13 @@ class UpdateChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateChannelResponse:
+def _deserialize_json(data: dict) -> UpdateChannelResponse:
     out: UpdateChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("MultiviewConfiguration") is not None:
         import capo_mediapackagev2.types.multiview_configuration
 
         out["multiview_configuration"] = (
-            capo_mediapackagev2.types.multiview_configuration.deserialize_json(
+            capo_mediapackagev2.types.multiview_configuration._deserialize_json(
                 data["MultiviewConfiguration"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> UpdateChannelResponse:
         import capo_mediapackagev2.types.attached_multiview_channel_list
 
         out["attached_multiview_channels"] = (
-            capo_mediapackagev2.types.attached_multiview_channel_list.deserialize_json(
+            capo_mediapackagev2.types.attached_multiview_channel_list._deserialize_json(
                 data["AttachedMultiviewChannels"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> UpdateChannelResponse:
         import capo_mediapackagev2.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_mediapackagev2.types._prelude.timestamp.deserialize_json(
+            capo_mediapackagev2.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> UpdateChannelResponse:
         import capo_mediapackagev2.types._prelude.timestamp
 
         out["modified_at"] = (
-            capo_mediapackagev2.types._prelude.timestamp.deserialize_json(
+            capo_mediapackagev2.types._prelude.timestamp._deserialize_json(
                 data["ModifiedAt"]
             )
         )
@@ -128,14 +128,14 @@ def deserialize_json(data: dict) -> UpdateChannelResponse:
         import capo_mediapackagev2.types.ingest_endpoint_list
 
         out["ingest_endpoints"] = (
-            capo_mediapackagev2.types.ingest_endpoint_list.deserialize_json(
+            capo_mediapackagev2.types.ingest_endpoint_list._deserialize_json(
                 data["IngestEndpoints"]
             )
         )
     if data.get("InputType") is not None:
         import capo_mediapackagev2.types.input_type
 
-        out["input_type"] = capo_mediapackagev2.types.input_type.deserialize_json(
+        out["input_type"] = capo_mediapackagev2.types.input_type._deserialize_json(
             data["InputType"]
         )
     if data.get("ETag") is not None:
@@ -143,12 +143,12 @@ def deserialize_json(data: dict) -> UpdateChannelResponse:
     if data.get("tags") is not None:
         import capo_mediapackagev2.types.tag_map
 
-        out["tags"] = capo_mediapackagev2.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_mediapackagev2.types.tag_map._deserialize_json(data["tags"])
     if data.get("InputSwitchConfiguration") is not None:
         import capo_mediapackagev2.types.input_switch_configuration
 
         out["input_switch_configuration"] = (
-            capo_mediapackagev2.types.input_switch_configuration.deserialize_json(
+            capo_mediapackagev2.types.input_switch_configuration._deserialize_json(
                 data["InputSwitchConfiguration"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_json(data: dict) -> UpdateChannelResponse:
         import capo_mediapackagev2.types.output_header_configuration
 
         out["output_header_configuration"] = (
-            capo_mediapackagev2.types.output_header_configuration.deserialize_json(
+            capo_mediapackagev2.types.output_header_configuration._deserialize_json(
                 data["OutputHeaderConfiguration"]
             )
         )
@@ -164,7 +164,7 @@ def deserialize_json(data: dict) -> UpdateChannelResponse:
         import capo_mediapackagev2.types.output_locking_mode
 
         out["output_locking_mode"] = (
-            capo_mediapackagev2.types.output_locking_mode.deserialize_json(
+            capo_mediapackagev2.types.output_locking_mode._deserialize_json(
                 data["OutputLockingMode"]
             )
         )

@@ -14,6 +14,6 @@ class DeletePeeringRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePeeringRequest) -> dict:
+def _serialize_json(value: DeletePeeringRequest) -> dict:
     out: dict = {}
     return out

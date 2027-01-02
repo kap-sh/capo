@@ -40,23 +40,23 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBClusterGroupAlreadyExists":
-            raise capo_rds.errors.db_cluster_group_already_exists_fault.DBClusterGroupAlreadyExistsFault.from_query(
+            raise capo_rds.errors.db_cluster_group_already_exists_fault.DBClusterGroupAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterGroupNotFound":
-            raise capo_rds.errors.db_cluster_group_not_found_fault.DBClusterGroupNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_group_not_found_fault.DBClusterGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InsufficientAvailableIPsInSubnetFault":
-            raise capo_rds.errors.insufficient_available_i_ps_in_subnet_fault.InsufficientAvailableIPsInSubnetFault.from_query(
+            raise capo_rds.errors.insufficient_available_i_ps_in_subnet_fault.InsufficientAvailableIPsInSubnetFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBClusterGroupState":
-            raise capo_rds.errors.invalid_db_cluster_group_state_fault.InvalidDBClusterGroupStateFault.from_query(
+            raise capo_rds.errors.invalid_db_cluster_group_state_fault.InvalidDBClusterGroupStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidSubnet":
-            raise capo_rds.errors.invalid_subnet.InvalidSubnet.from_query(
+            raise capo_rds.errors.invalid_subnet.InvalidSubnet._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -69,7 +69,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("ModifyDBClusterGroupResult")
     out: capo_rds.types.modify_db_cluster_group_result.ModifyDBClusterGroupResult = (
-        capo_rds.types.modify_db_cluster_group_result.deserialize_query(
+        capo_rds.types.modify_db_cluster_group_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -82,7 +82,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("ModifyDBClusterGroupResult")
     out: capo_rds.types.modify_db_cluster_group_result.ModifyDBClusterGroupResult = (
-        capo_rds.types.modify_db_cluster_group_result.deserialize_query(
+        capo_rds.types.modify_db_cluster_group_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -135,7 +135,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ModifyDBClusterGroup"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.modify_db_cluster_group_message.serialize_query(input_, pairs, "")
+    capo_rds.types.modify_db_cluster_group_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

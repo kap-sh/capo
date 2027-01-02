@@ -60,7 +60,7 @@ class CreateRestApiRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRestApiRequest) -> dict:
+def _serialize_json(value: CreateRestApiRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -72,7 +72,7 @@ def serialize_json(value: CreateRestApiRequest) -> dict:
     if "binary_media_types" in value:
         import capo_api_gateway.types.list_of_string
 
-        out["binaryMediaTypes"] = capo_api_gateway.types.list_of_string.serialize_json(
+        out["binaryMediaTypes"] = capo_api_gateway.types.list_of_string._serialize_json(
             value["binary_media_types"]
         )
     if "minimum_compression_size" in value:
@@ -80,14 +80,16 @@ def serialize_json(value: CreateRestApiRequest) -> dict:
     if "api_key_source" in value:
         import capo_api_gateway.types.api_key_source_type
 
-        out["apiKeySource"] = capo_api_gateway.types.api_key_source_type.serialize_json(
-            value["api_key_source"]
+        out["apiKeySource"] = (
+            capo_api_gateway.types.api_key_source_type._serialize_json(
+                value["api_key_source"]
+            )
         )
     if "endpoint_configuration" in value:
         import capo_api_gateway.types.endpoint_configuration
 
         out["endpointConfiguration"] = (
-            capo_api_gateway.types.endpoint_configuration.serialize_json(
+            capo_api_gateway.types.endpoint_configuration._serialize_json(
                 value["endpoint_configuration"]
             )
         )
@@ -96,7 +98,7 @@ def serialize_json(value: CreateRestApiRequest) -> dict:
     if "tags" in value:
         import capo_api_gateway.types.map_of_string_to_string
 
-        out["tags"] = capo_api_gateway.types.map_of_string_to_string.serialize_json(
+        out["tags"] = capo_api_gateway.types.map_of_string_to_string._serialize_json(
             value["tags"]
         )
     if "disable_execute_api_endpoint" in value:
@@ -104,14 +106,14 @@ def serialize_json(value: CreateRestApiRequest) -> dict:
     if "security_policy" in value:
         import capo_api_gateway.types.security_policy
 
-        out["securityPolicy"] = capo_api_gateway.types.security_policy.serialize_json(
+        out["securityPolicy"] = capo_api_gateway.types.security_policy._serialize_json(
             value["security_policy"]
         )
     if "endpoint_access_mode" in value:
         import capo_api_gateway.types.endpoint_access_mode
 
         out["endpointAccessMode"] = (
-            capo_api_gateway.types.endpoint_access_mode.serialize_json(
+            capo_api_gateway.types.endpoint_access_mode._serialize_json(
                 value["endpoint_access_mode"]
             )
         )

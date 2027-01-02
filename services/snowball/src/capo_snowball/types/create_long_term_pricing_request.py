@@ -24,12 +24,12 @@ class CreateLongTermPricingRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLongTermPricingRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateLongTermPricingRequest) -> dict:
     out: dict = {}
     import capo_snowball.types.long_term_pricing_type
 
     out["LongTermPricingType"] = (
-        capo_snowball.types.long_term_pricing_type.serialize_aws_json_1_1(
+        capo_snowball.types.long_term_pricing_type._serialize_aws_json_1_1(
             value["long_term_pricing_type"]
         )
     )
@@ -37,19 +37,19 @@ def serialize_aws_json_1_1(value: CreateLongTermPricingRequest) -> dict:
         out["IsLongTermPricingAutoRenew"] = value["is_long_term_pricing_auto_renew"]
     import capo_snowball.types.snowball_type
 
-    out["SnowballType"] = capo_snowball.types.snowball_type.serialize_aws_json_1_1(
+    out["SnowballType"] = capo_snowball.types.snowball_type._serialize_aws_json_1_1(
         value["snowball_type"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateLongTermPricingRequest) -> dict:
+def _serialize_cbor(value: CreateLongTermPricingRequest) -> dict:
     out: dict = {}
     import capo_snowball.types.long_term_pricing_type
 
     out["LongTermPricingType"] = (
-        capo_snowball.types.long_term_pricing_type.serialize_cbor(
+        capo_snowball.types.long_term_pricing_type._serialize_cbor(
             value["long_term_pricing_type"]
         )
     )
@@ -57,7 +57,7 @@ def serialize_cbor(value: CreateLongTermPricingRequest) -> dict:
         out["IsLongTermPricingAutoRenew"] = value["is_long_term_pricing_auto_renew"]
     import capo_snowball.types.snowball_type
 
-    out["SnowballType"] = capo_snowball.types.snowball_type.serialize_cbor(
+    out["SnowballType"] = capo_snowball.types.snowball_type._serialize_cbor(
         value["snowball_type"]
     )
     return out

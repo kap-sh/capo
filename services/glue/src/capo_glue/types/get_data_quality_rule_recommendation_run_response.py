@@ -64,14 +64,16 @@ class GetDataQualityRuleRecommendationRunResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDataQualityRuleRecommendationRunResponse:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> GetDataQualityRuleRecommendationRunResponse:
     out: GetDataQualityRuleRecommendationRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("RunId") is not None:
         out["run_id"] = data["RunId"]
     if data.get("DataSource") is not None:
         import capo_glue.types.data_source
 
-        out["data_source"] = capo_glue.types.data_source.deserialize_aws_json_1_1(
+        out["data_source"] = capo_glue.types.data_source._deserialize_aws_json_1_1(
             data["DataSource"]
         )
     if data.get("Role") is not None:
@@ -83,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDataQualityRuleRecommendationRunR
     if data.get("Status") is not None:
         import capo_glue.types.task_status_type
 
-        out["status"] = capo_glue.types.task_status_type.deserialize_aws_json_1_1(
+        out["status"] = capo_glue.types.task_status_type._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("ErrorString") is not None:
@@ -91,19 +93,19 @@ def deserialize_aws_json_1_1(data: dict) -> GetDataQualityRuleRecommendationRunR
     if data.get("StartedOn") is not None:
         import capo_glue.types.timestamp
 
-        out["started_on"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["started_on"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["StartedOn"]
         )
     if data.get("LastModifiedOn") is not None:
         import capo_glue.types.timestamp
 
-        out["last_modified_on"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["last_modified_on"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["LastModifiedOn"]
         )
     if data.get("CompletedOn") is not None:
         import capo_glue.types.timestamp
 
-        out["completed_on"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["completed_on"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["CompletedOn"]
         )
     if data.get("ExecutionTime") is not None:
@@ -122,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDataQualityRuleRecommendationRunR
         import capo_glue.types.data_quality_rule_recommendation_run_additional_run_options
 
         out["additional_run_options"] = (
-            capo_glue.types.data_quality_rule_recommendation_run_additional_run_options.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_rule_recommendation_run_additional_run_options._deserialize_aws_json_1_1(
                 data["AdditionalRunOptions"]
             )
         )
@@ -130,7 +132,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDataQualityRuleRecommendationRunR
         import capo_glue.types.recommendation_mode
 
         out["recommendation_mode"] = (
-            capo_glue.types.recommendation_mode.deserialize_aws_json_1_1(
+            capo_glue.types.recommendation_mode._deserialize_aws_json_1_1(
                 data["RecommendationMode"]
             )
         )

@@ -30,7 +30,7 @@ class UpdateHostKeyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateHostKeyRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateHostKeyRequest) -> dict:
     out: dict = {}
     out["ServerId"] = value["server_id"]
     out["HostKeyId"] = value["host_key_id"]
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: UpdateHostKeyRequest) -> dict:
         import capo_transfer.types.host_key_storage_type
 
         out["StorageType"] = (
-            capo_transfer.types.host_key_storage_type.serialize_aws_json_1_1(
+            capo_transfer.types.host_key_storage_type._serialize_aws_json_1_1(
                 value["storage_type"]
             )
         )

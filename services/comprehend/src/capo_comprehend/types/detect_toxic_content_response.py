@@ -16,13 +16,13 @@ class DetectToxicContentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DetectToxicContentResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DetectToxicContentResponse:
     out: DetectToxicContentResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResultList") is not None:
         import capo_comprehend.types.list_of_toxic_labels
 
         out["result_list"] = (
-            capo_comprehend.types.list_of_toxic_labels.deserialize_aws_json_1_1(
+            capo_comprehend.types.list_of_toxic_labels._deserialize_aws_json_1_1(
                 data["ResultList"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> DetectToxicContentResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DetectToxicContentResponse:
+def _deserialize_cbor(data: dict) -> DetectToxicContentResponse:
     out: DetectToxicContentResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResultList") is not None:
         import capo_comprehend.types.list_of_toxic_labels
 
         out["result_list"] = (
-            capo_comprehend.types.list_of_toxic_labels.deserialize_cbor(
+            capo_comprehend.types.list_of_toxic_labels._deserialize_cbor(
                 data["ResultList"]
             )
         )

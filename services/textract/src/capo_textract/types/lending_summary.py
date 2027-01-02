@@ -21,13 +21,13 @@ class LendingSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LendingSummary:
+def _deserialize_aws_json_1_1(data: dict) -> LendingSummary:
     out: LendingSummary = {}  # type: ignore[typeddict-item]
     if data.get("DocumentGroups") is not None:
         import capo_textract.types.document_group_list
 
         out["document_groups"] = (
-            capo_textract.types.document_group_list.deserialize_aws_json_1_1(
+            capo_textract.types.document_group_list._deserialize_aws_json_1_1(
                 data["DocumentGroups"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> LendingSummary:
         import capo_textract.types.undetected_document_type_list
 
         out["undetected_document_types"] = (
-            capo_textract.types.undetected_document_type_list.deserialize_aws_json_1_1(
+            capo_textract.types.undetected_document_type_list._deserialize_aws_json_1_1(
                 data["UndetectedDocumentTypes"]
             )
         )
@@ -43,13 +43,13 @@ def deserialize_aws_json_1_1(data: dict) -> LendingSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LendingSummary:
+def _deserialize_cbor(data: dict) -> LendingSummary:
     out: LendingSummary = {}  # type: ignore[typeddict-item]
     if data.get("DocumentGroups") is not None:
         import capo_textract.types.document_group_list
 
         out["document_groups"] = (
-            capo_textract.types.document_group_list.deserialize_cbor(
+            capo_textract.types.document_group_list._deserialize_cbor(
                 data["DocumentGroups"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_cbor(data: dict) -> LendingSummary:
         import capo_textract.types.undetected_document_type_list
 
         out["undetected_document_types"] = (
-            capo_textract.types.undetected_document_type_list.deserialize_cbor(
+            capo_textract.types.undetected_document_type_list._deserialize_cbor(
                 data["UndetectedDocumentTypes"]
             )
         )

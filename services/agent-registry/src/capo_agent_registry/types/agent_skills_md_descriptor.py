@@ -22,7 +22,7 @@ class AgentSkillsMdDescriptor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentSkillsMdDescriptor:
+def _deserialize_json(data: dict) -> AgentSkillsMdDescriptor:
     out: AgentSkillsMdDescriptor = {}  # type: ignore[typeddict-item]
     if data.get("data") is not None:
         out["data"] = data["data"]
@@ -31,13 +31,13 @@ def deserialize_json(data: dict) -> AgentSkillsMdDescriptor:
     if data.get("source") is not None:
         import capo_agent_registry.types.descriptor_source
 
-        out["source"] = capo_agent_registry.types.descriptor_source.deserialize_json(
+        out["source"] = capo_agent_registry.types.descriptor_source._deserialize_json(
             data["source"]
         )
     return out
 
 
-def redact_sensitive(value: AgentSkillsMdDescriptor) -> dict[str, Any]:
+def _redact_sensitive(value: AgentSkillsMdDescriptor) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data" in value:
         out["data"] = "*** Sensitive Data Redacted ***"

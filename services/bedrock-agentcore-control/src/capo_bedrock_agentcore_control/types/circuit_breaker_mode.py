@@ -9,9 +9,9 @@ CircuitBreakerMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CircuitBreakerMode) -> str:
+def _serialize_json(value: CircuitBreakerMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CircuitBreakerMode:
+def _deserialize_json(data: str) -> CircuitBreakerMode:
     return cast(CircuitBreakerMode, data)

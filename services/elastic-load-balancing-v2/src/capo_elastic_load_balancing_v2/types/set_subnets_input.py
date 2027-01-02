@@ -34,7 +34,7 @@ class SetSubnetsInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: SetSubnetsInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -43,25 +43,25 @@ def serialize_query(
     if "subnets" in value:
         import capo_elastic_load_balancing_v2.types.subnets
 
-        capo_elastic_load_balancing_v2.types.subnets.serialize_query(
+        capo_elastic_load_balancing_v2.types.subnets._serialize_query(
             value["subnets"], pairs, f"{key_prefix}Subnets"
         )
     if "subnet_mappings" in value:
         import capo_elastic_load_balancing_v2.types.subnet_mappings
 
-        capo_elastic_load_balancing_v2.types.subnet_mappings.serialize_query(
+        capo_elastic_load_balancing_v2.types.subnet_mappings._serialize_query(
             value["subnet_mappings"], pairs, f"{key_prefix}SubnetMappings"
         )
     if "ip_address_type" in value:
         import capo_elastic_load_balancing_v2.types.ip_address_type
 
-        capo_elastic_load_balancing_v2.types.ip_address_type.serialize_query(
+        capo_elastic_load_balancing_v2.types.ip_address_type._serialize_query(
             value["ip_address_type"], pairs, f"{key_prefix}IpAddressType"
         )
     if "enable_prefix_for_ipv6_source_nat" in value:
         import capo_elastic_load_balancing_v2.types.enable_prefix_for_ipv6_source_nat_enum
 
-        capo_elastic_load_balancing_v2.types.enable_prefix_for_ipv6_source_nat_enum.serialize_query(
+        capo_elastic_load_balancing_v2.types.enable_prefix_for_ipv6_source_nat_enum._serialize_query(
             value["enable_prefix_for_ipv6_source_nat"],
             pairs,
             f"{key_prefix}EnablePrefixForIpv6SourceNat",

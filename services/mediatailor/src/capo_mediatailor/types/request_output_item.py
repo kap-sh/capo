@@ -26,13 +26,13 @@ class RequestOutputItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RequestOutputItem) -> dict:
+def _serialize_json(value: RequestOutputItem) -> dict:
     out: dict = {}
     if "dash_playlist_settings" in value:
         import capo_mediatailor.types.dash_playlist_settings
 
         out["DashPlaylistSettings"] = (
-            capo_mediatailor.types.dash_playlist_settings.serialize_json(
+            capo_mediatailor.types.dash_playlist_settings._serialize_json(
                 value["dash_playlist_settings"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: RequestOutputItem) -> dict:
         import capo_mediatailor.types.hls_playlist_settings
 
         out["HlsPlaylistSettings"] = (
-            capo_mediatailor.types.hls_playlist_settings.serialize_json(
+            capo_mediatailor.types.hls_playlist_settings._serialize_json(
                 value["hls_playlist_settings"]
             )
         )

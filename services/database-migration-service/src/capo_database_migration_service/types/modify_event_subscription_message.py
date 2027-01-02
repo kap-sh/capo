@@ -28,7 +28,7 @@ class ModifyEventSubscriptionMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyEventSubscriptionMessage) -> dict:
+def _serialize_aws_json_1_1(value: ModifyEventSubscriptionMessage) -> dict:
     out: dict = {}
     out["SubscriptionName"] = value["subscription_name"]
     if "sns_topic_arn" in value:
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: ModifyEventSubscriptionMessage) -> dict:
         import capo_database_migration_service.types.event_categories_list
 
         out["EventCategories"] = (
-            capo_database_migration_service.types.event_categories_list.serialize_aws_json_1_1(
+            capo_database_migration_service.types.event_categories_list._serialize_aws_json_1_1(
                 value["event_categories"]
             )
         )

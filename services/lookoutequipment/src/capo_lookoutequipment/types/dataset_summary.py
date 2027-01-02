@@ -23,7 +23,7 @@ class DatasetSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DatasetSummary:
+def _deserialize_aws_json_1_0(data: dict) -> DatasetSummary:
     out: DatasetSummary = {}  # type: ignore[typeddict-item]
     if data.get("DatasetName") is not None:
         out["dataset_name"] = data["DatasetName"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_0(data: dict) -> DatasetSummary:
         import capo_lookoutequipment.types.dataset_status
 
         out["status"] = (
-            capo_lookoutequipment.types.dataset_status.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.dataset_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> DatasetSummary:
         import capo_lookoutequipment.types.timestamp
 
         out["created_at"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )

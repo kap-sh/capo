@@ -19,21 +19,21 @@ class EnumerationValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnumerationValue) -> dict:
+def _serialize_json(value: EnumerationValue) -> dict:
     out: dict = {}
     out["value"] = value["value"]
     if "synonyms" in value:
         import capo_lex_model_building_service.types.synonym_list
 
         out["synonyms"] = (
-            capo_lex_model_building_service.types.synonym_list.serialize_json(
+            capo_lex_model_building_service.types.synonym_list._serialize_json(
                 value["synonyms"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EnumerationValue:
+def _deserialize_json(data: dict) -> EnumerationValue:
     out: EnumerationValue = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> EnumerationValue:
         import capo_lex_model_building_service.types.synonym_list
 
         out["synonyms"] = (
-            capo_lex_model_building_service.types.synonym_list.deserialize_json(
+            capo_lex_model_building_service.types.synonym_list._deserialize_json(
                 data["synonyms"]
             )
         )

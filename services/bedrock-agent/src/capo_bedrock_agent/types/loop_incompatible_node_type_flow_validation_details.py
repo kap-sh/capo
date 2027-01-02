@@ -21,7 +21,7 @@ class LoopIncompatibleNodeTypeFlowValidationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LoopIncompatibleNodeTypeFlowValidationDetails:
+def _deserialize_json(data: dict) -> LoopIncompatibleNodeTypeFlowValidationDetails:
     out: LoopIncompatibleNodeTypeFlowValidationDetails = {}  # type: ignore[typeddict-item]
     if data.get("node") is not None:
         out["node"] = data["node"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> LoopIncompatibleNodeTypeFlowValidationDetail
         import capo_bedrock_agent.types.incompatible_loop_node_type
 
         out["incompatible_node_type"] = (
-            capo_bedrock_agent.types.incompatible_loop_node_type.deserialize_json(
+            capo_bedrock_agent.types.incompatible_loop_node_type._deserialize_json(
                 data["incompatibleNodeType"]
             )
         )

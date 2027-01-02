@@ -33,16 +33,16 @@ class RemovePolicyGrantInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemovePolicyGrantInput) -> dict:
+def _serialize_json(value: RemovePolicyGrantInput) -> dict:
     out: dict = {}
     import capo_datazone.types.managed_policy_type
 
-    out["policyType"] = capo_datazone.types.managed_policy_type.serialize_json(
+    out["policyType"] = capo_datazone.types.managed_policy_type._serialize_json(
         value["policy_type"]
     )
     import capo_datazone.types.policy_grant_principal
 
-    out["principal"] = capo_datazone.types.policy_grant_principal.serialize_json(
+    out["principal"] = capo_datazone.types.policy_grant_principal._serialize_json(
         value["principal"]
     )
     if "grant_identifier" in value:

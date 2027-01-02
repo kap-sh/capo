@@ -75,7 +75,7 @@ class GetApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetApplicationResponse:
+def _deserialize_json(data: dict) -> GetApplicationResponse:
     out: GetApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
         import capo_migration_hub_refactor_spaces.types.api_gateway_proxy_config
 
         out["api_gateway_proxy"] = (
-            capo_migration_hub_refactor_spaces.types.api_gateway_proxy_config.deserialize_json(
+            capo_migration_hub_refactor_spaces.types.api_gateway_proxy_config._deserialize_json(
                 data["ApiGatewayProxy"]
             )
         )
@@ -106,14 +106,16 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
     if data.get("Tags") is not None:
         import capo_migration_hub_refactor_spaces.types.tag_map
 
-        out["tags"] = capo_migration_hub_refactor_spaces.types.tag_map.deserialize_json(
-            data["Tags"]
+        out["tags"] = (
+            capo_migration_hub_refactor_spaces.types.tag_map._deserialize_json(
+                data["Tags"]
+            )
         )
     if data.get("Error") is not None:
         import capo_migration_hub_refactor_spaces.types.error_response
 
         out["error"] = (
-            capo_migration_hub_refactor_spaces.types.error_response.deserialize_json(
+            capo_migration_hub_refactor_spaces.types.error_response._deserialize_json(
                 data["Error"]
             )
         )
@@ -121,7 +123,7 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
         import capo_migration_hub_refactor_spaces.types.timestamp
 
         out["last_updated_time"] = (
-            capo_migration_hub_refactor_spaces.types.timestamp.deserialize_json(
+            capo_migration_hub_refactor_spaces.types.timestamp._deserialize_json(
                 data["LastUpdatedTime"]
             )
         )
@@ -129,14 +131,14 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
         import capo_migration_hub_refactor_spaces.types.timestamp
 
         out["created_time"] = (
-            capo_migration_hub_refactor_spaces.types.timestamp.deserialize_json(
+            capo_migration_hub_refactor_spaces.types.timestamp._deserialize_json(
                 data["CreatedTime"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetApplicationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetApplicationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

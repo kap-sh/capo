@@ -62,7 +62,7 @@ class KxDataviewListEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KxDataviewListEntry:
+def _deserialize_json(data: dict) -> KxDataviewListEntry:
     out: KxDataviewListEntry = {}  # type: ignore[typeddict-item]
     if data.get("environmentId") is not None:
         out["environment_id"] = data["environmentId"]
@@ -73,7 +73,9 @@ def deserialize_json(data: dict) -> KxDataviewListEntry:
     if data.get("azMode") is not None:
         import capo_finspace.types.kx_az_mode
 
-        out["az_mode"] = capo_finspace.types.kx_az_mode.deserialize_json(data["azMode"])
+        out["az_mode"] = capo_finspace.types.kx_az_mode._deserialize_json(
+            data["azMode"]
+        )
     if data.get("availabilityZoneId") is not None:
         out["availability_zone_id"] = data["availabilityZoneId"]
     if data.get("changesetId") is not None:
@@ -82,7 +84,7 @@ def deserialize_json(data: dict) -> KxDataviewListEntry:
         import capo_finspace.types.kx_dataview_segment_configuration_list
 
         out["segment_configurations"] = (
-            capo_finspace.types.kx_dataview_segment_configuration_list.deserialize_json(
+            capo_finspace.types.kx_dataview_segment_configuration_list._deserialize_json(
                 data["segmentConfigurations"]
             )
         )
@@ -90,14 +92,14 @@ def deserialize_json(data: dict) -> KxDataviewListEntry:
         import capo_finspace.types.kx_dataview_active_version_list
 
         out["active_versions"] = (
-            capo_finspace.types.kx_dataview_active_version_list.deserialize_json(
+            capo_finspace.types.kx_dataview_active_version_list._deserialize_json(
                 data["activeVersions"]
             )
         )
     if data.get("status") is not None:
         import capo_finspace.types.kx_dataview_status
 
-        out["status"] = capo_finspace.types.kx_dataview_status.deserialize_json(
+        out["status"] = capo_finspace.types.kx_dataview_status._deserialize_json(
             data["status"]
         )
     if data.get("description") is not None:
@@ -113,14 +115,16 @@ def deserialize_json(data: dict) -> KxDataviewListEntry:
     if data.get("createdTimestamp") is not None:
         import capo_finspace.types.timestamp
 
-        out["created_timestamp"] = capo_finspace.types.timestamp.deserialize_json(
+        out["created_timestamp"] = capo_finspace.types.timestamp._deserialize_json(
             data["createdTimestamp"]
         )
     if data.get("lastModifiedTimestamp") is not None:
         import capo_finspace.types.timestamp
 
-        out["last_modified_timestamp"] = capo_finspace.types.timestamp.deserialize_json(
-            data["lastModifiedTimestamp"]
+        out["last_modified_timestamp"] = (
+            capo_finspace.types.timestamp._deserialize_json(
+                data["lastModifiedTimestamp"]
+            )
         )
     if data.get("statusReason") is not None:
         out["status_reason"] = data["statusReason"]

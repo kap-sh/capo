@@ -211,7 +211,7 @@ class AsyncSecurityLakeClient:
         self.data_lake = AsyncDataLake(self)
         self.subscriber = AsyncSubscriber(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncSecurityLakeClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -288,7 +288,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataLakeExceptionSubscription")
         )
         input_: capo_securitylake.types.create_data_lake_exception_subscription_request.CreateDataLakeExceptionSubscriptionRequest = {
@@ -336,7 +336,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataLakeExceptionSubscription")
         )
         input_: capo_securitylake.types.delete_data_lake_exception_subscription_request.DeleteDataLakeExceptionSubscriptionRequest = {}
@@ -379,7 +379,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeregisterDataLakeDelegatedAdministrator"),
         )
@@ -423,7 +423,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataLakeExceptionSubscription")
         )
         input_: capo_securitylake.types.get_data_lake_exception_subscription_request.GetDataLakeExceptionSubscriptionRequest = {}
@@ -476,7 +476,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataLakeExceptions")
         )
         input_: capo_securitylake.types.list_data_lake_exceptions_request.ListDataLakeExceptionsRequest = {}
@@ -555,7 +555,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_securitylake.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -606,7 +606,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterDataLakeDelegatedAdministrator")
         )
         input_: capo_securitylake.types.register_data_lake_delegated_administrator_request.RegisterDataLakeDelegatedAdministratorRequest = {
@@ -659,7 +659,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_securitylake.types.tag_resource_request.TagResourceRequest = {
@@ -713,7 +713,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_securitylake.types.untag_resource_request.UntagResourceRequest = {
@@ -769,7 +769,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDataLakeExceptionSubscription")
         )
         input_: capo_securitylake.types.update_data_lake_exception_subscription_request.UpdateDataLakeExceptionSubscriptionRequest = {
@@ -823,7 +823,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAwsLogSource")
         )
         input_: capo_securitylake.types.create_aws_log_source_request.CreateAwsLogSourceRequest = {
@@ -884,7 +884,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCustomLogSource")
         )
         input_: capo_securitylake.types.create_custom_log_source_request.CreateCustomLogSourceRequest = {
@@ -944,7 +944,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataLake")
         )
         input_: capo_securitylake.types.create_data_lake_request.CreateDataLakeRequest = {
@@ -1000,7 +1000,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateDataLakeOrganizationConfiguration"),
         )
@@ -1052,7 +1052,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAwsLogSource")
         )
         input_: capo_securitylake.types.delete_aws_log_source_request.DeleteAwsLogSourceRequest = {
@@ -1107,7 +1107,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCustomLogSource")
         )
         input_: capo_securitylake.types.delete_custom_log_source_request.DeleteCustomLogSourceRequest = {
@@ -1160,7 +1160,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataLake")
         )
         input_: capo_securitylake.types.delete_data_lake_request.DeleteDataLakeRequest = {
@@ -1213,7 +1213,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteDataLakeOrganizationConfiguration"),
         )
@@ -1259,7 +1259,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataLakeOrganizationConfiguration")
         )
         input_: capo_securitylake.types.get_data_lake_organization_configuration_request.GetDataLakeOrganizationConfigurationRequest = {}
@@ -1312,7 +1312,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataLakeSources")
         )
         input_: capo_securitylake.types.get_data_lake_sources_request.GetDataLakeSourcesRequest = {}
@@ -1391,7 +1391,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataLakes")
         )
         input_: capo_securitylake.types.list_data_lakes_request.ListDataLakesRequest = {}
@@ -1452,7 +1452,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLogSources")
         )
         input_: capo_securitylake.types.list_log_sources_request.ListLogSourcesRequest = {}
@@ -1545,7 +1545,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDataLake")
         )
         input_: capo_securitylake.types.update_data_lake_request.UpdateDataLakeRequest = {
@@ -1612,7 +1612,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSubscriber")
         )
         input_: capo_securitylake.types.create_subscriber_request.CreateSubscriberRequest = {
@@ -1671,7 +1671,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSubscriber")
         )
         input_: capo_securitylake.types.get_subscriber_request.GetSubscriberRequest = {
@@ -1738,7 +1738,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSubscriber")
         )
         input_: capo_securitylake.types.update_subscriber_request.UpdateSubscriberRequest = {
@@ -1797,7 +1797,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSubscriber")
         )
         input_: capo_securitylake.types.delete_subscriber_request.DeleteSubscriberRequest = {
@@ -1850,7 +1850,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSubscribers")
         )
         input_: capo_securitylake.types.list_subscribers_request.ListSubscribersRequest = {}
@@ -1929,7 +1929,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSubscriberNotification")
         )
         input_: capo_securitylake.types.create_subscriber_notification_request.CreateSubscriberNotificationRequest = {
@@ -1981,7 +1981,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSubscriberNotification")
         )
         input_: capo_securitylake.types.delete_subscriber_notification_request.DeleteSubscriberNotificationRequest = {
@@ -2034,7 +2034,7 @@ class AsyncSecurityLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSubscriberNotification")
         )
         input_: capo_securitylake.types.update_subscriber_notification_request.UpdateSubscriberNotificationRequest = {

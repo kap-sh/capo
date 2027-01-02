@@ -17,19 +17,19 @@ class DescribeFindingsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeFindingsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeFindingsRequest) -> dict:
     out: dict = {}
     import capo_inspector.types.batch_describe_arn_list
 
     out["findingArns"] = (
-        capo_inspector.types.batch_describe_arn_list.serialize_aws_json_1_1(
+        capo_inspector.types.batch_describe_arn_list._serialize_aws_json_1_1(
             value["finding_arns"]
         )
     )
     if "locale" in value:
         import capo_inspector.types.locale
 
-        out["locale"] = capo_inspector.types.locale.serialize_aws_json_1_1(
+        out["locale"] = capo_inspector.types.locale._serialize_aws_json_1_1(
             value["locale"]
         )
     return out

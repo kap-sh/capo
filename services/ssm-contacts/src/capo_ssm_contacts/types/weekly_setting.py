@@ -19,28 +19,28 @@ class WeeklySetting(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WeeklySetting) -> dict:
+def _serialize_aws_json_1_1(value: WeeklySetting) -> dict:
     out: dict = {}
     import capo_ssm_contacts.types.day_of_week
 
-    out["DayOfWeek"] = capo_ssm_contacts.types.day_of_week.serialize_aws_json_1_1(
+    out["DayOfWeek"] = capo_ssm_contacts.types.day_of_week._serialize_aws_json_1_1(
         value["day_of_week"]
     )
     import capo_ssm_contacts.types.hand_off_time
 
-    out["HandOffTime"] = capo_ssm_contacts.types.hand_off_time.serialize_aws_json_1_1(
+    out["HandOffTime"] = capo_ssm_contacts.types.hand_off_time._serialize_aws_json_1_1(
         value["hand_off_time"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> WeeklySetting:
+def _deserialize_aws_json_1_1(data: dict) -> WeeklySetting:
     out: WeeklySetting = {}  # type: ignore[typeddict-item]
     if data.get("DayOfWeek") is not None:
         import capo_ssm_contacts.types.day_of_week
 
         out["day_of_week"] = (
-            capo_ssm_contacts.types.day_of_week.deserialize_aws_json_1_1(
+            capo_ssm_contacts.types.day_of_week._deserialize_aws_json_1_1(
                 data["DayOfWeek"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> WeeklySetting:
         import capo_ssm_contacts.types.hand_off_time
 
         out["hand_off_time"] = (
-            capo_ssm_contacts.types.hand_off_time.deserialize_aws_json_1_1(
+            capo_ssm_contacts.types.hand_off_time._deserialize_aws_json_1_1(
                 data["HandOffTime"]
             )
         )

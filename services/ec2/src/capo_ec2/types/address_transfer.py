@@ -34,7 +34,7 @@ class AddressTransfer(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AddressTransfer:
+def _deserialize_ec2_query(el: Element) -> AddressTransfer:
     out: AddressTransfer = {}  # type: ignore[typeddict-item]
     child_public_ip = el.find("publicIp")
     if child_public_ip is not None:
@@ -52,7 +52,7 @@ def deserialize_ec2_query(el: Element) -> AddressTransfer:
         import capo_ec2.types.millisecond_date_time
 
         out["transfer_offer_expiration_timestamp"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_transfer_offer_expiration_timestamp
             )
         )
@@ -61,7 +61,7 @@ def deserialize_ec2_query(el: Element) -> AddressTransfer:
         import capo_ec2.types.millisecond_date_time
 
         out["transfer_offer_accepted_timestamp"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_transfer_offer_accepted_timestamp
             )
         )
@@ -70,7 +70,7 @@ def deserialize_ec2_query(el: Element) -> AddressTransfer:
         import capo_ec2.types.address_transfer_status
 
         out["address_transfer_status"] = (
-            capo_ec2.types.address_transfer_status.deserialize_ec2_query(
+            capo_ec2.types.address_transfer_status._deserialize_ec2_query(
                 child_address_transfer_status
             )
         )

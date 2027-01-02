@@ -9,13 +9,13 @@ class RelatedItemEventIncludedData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelatedItemEventIncludedData) -> dict:
+def _serialize_json(value: RelatedItemEventIncludedData) -> dict:
     out: dict = {}
     out["includeContent"] = value["include_content"]
     return out
 
 
-def deserialize_json(data: dict) -> RelatedItemEventIncludedData:
+def _deserialize_json(data: dict) -> RelatedItemEventIncludedData:
     out: RelatedItemEventIncludedData = {}  # type: ignore[typeddict-item]
     if data.get("includeContent") is not None:
         out["include_content"] = data["includeContent"]

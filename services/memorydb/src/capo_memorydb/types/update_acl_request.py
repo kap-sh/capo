@@ -23,14 +23,14 @@ class UpdateACLRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateACLRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateACLRequest) -> dict:
     out: dict = {}
     out["ACLName"] = value["acl_name"]
     if "user_names_to_add" in value:
         import capo_memorydb.types.user_name_list_input
 
         out["UserNamesToAdd"] = (
-            capo_memorydb.types.user_name_list_input.serialize_aws_json_1_1(
+            capo_memorydb.types.user_name_list_input._serialize_aws_json_1_1(
                 value["user_names_to_add"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: UpdateACLRequest) -> dict:
         import capo_memorydb.types.user_name_list_input
 
         out["UserNamesToRemove"] = (
-            capo_memorydb.types.user_name_list_input.serialize_aws_json_1_1(
+            capo_memorydb.types.user_name_list_input._serialize_aws_json_1_1(
                 value["user_names_to_remove"]
             )
         )
@@ -46,20 +46,22 @@ def serialize_aws_json_1_1(value: UpdateACLRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateACLRequest) -> dict:
+def _serialize_cbor(value: UpdateACLRequest) -> dict:
     out: dict = {}
     out["ACLName"] = value["acl_name"]
     if "user_names_to_add" in value:
         import capo_memorydb.types.user_name_list_input
 
-        out["UserNamesToAdd"] = capo_memorydb.types.user_name_list_input.serialize_cbor(
-            value["user_names_to_add"]
+        out["UserNamesToAdd"] = (
+            capo_memorydb.types.user_name_list_input._serialize_cbor(
+                value["user_names_to_add"]
+            )
         )
     if "user_names_to_remove" in value:
         import capo_memorydb.types.user_name_list_input
 
         out["UserNamesToRemove"] = (
-            capo_memorydb.types.user_name_list_input.serialize_cbor(
+            capo_memorydb.types.user_name_list_input._serialize_cbor(
                 value["user_names_to_remove"]
             )
         )

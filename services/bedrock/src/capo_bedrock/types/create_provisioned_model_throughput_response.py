@@ -16,7 +16,7 @@ class CreateProvisionedModelThroughputResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateProvisionedModelThroughputResponse:
+def _deserialize_json(data: dict) -> CreateProvisionedModelThroughputResponse:
     out: CreateProvisionedModelThroughputResponse = {}  # type: ignore[typeddict-item]
     if data.get("provisionedModelArn") is not None:
         out["provisioned_model_arn"] = data["provisionedModelArn"]

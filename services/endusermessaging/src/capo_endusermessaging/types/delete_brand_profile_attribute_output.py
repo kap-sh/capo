@@ -19,7 +19,7 @@ class DeleteBrandProfileAttributeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteBrandProfileAttributeOutput:
+def _deserialize_json(data: dict) -> DeleteBrandProfileAttributeOutput:
     out: DeleteBrandProfileAttributeOutput = {}  # type: ignore[typeddict-item]
     if data.get("brandProfileId") is not None:
         out["brand_profile_id"] = data["brandProfileId"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> DeleteBrandProfileAttributeOutput:
     return out
 
 
-def redact_sensitive(value: DeleteBrandProfileAttributeOutput) -> dict[str, Any]:
+def _redact_sensitive(value: DeleteBrandProfileAttributeOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attribute_name" in value:
         out["attribute_name"] = "*** Sensitive Data Redacted ***"

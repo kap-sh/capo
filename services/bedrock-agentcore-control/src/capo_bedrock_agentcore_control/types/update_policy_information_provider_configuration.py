@@ -21,13 +21,13 @@ class UpdatePolicyInformationProviderConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePolicyInformationProviderConfiguration) -> dict:
+def _serialize_json(value: UpdatePolicyInformationProviderConfiguration) -> dict:
     out: dict = {}
     if "credential_provider" in value:
         import capo_bedrock_agentcore_control.types.policy_information_provider_credential_provider
 
         out["credentialProvider"] = (
-            capo_bedrock_agentcore_control.types.policy_information_provider_credential_provider.serialize_json(
+            capo_bedrock_agentcore_control.types.policy_information_provider_credential_provider._serialize_json(
                 value["credential_provider"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: UpdatePolicyInformationProviderConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.updated_policy_information_provider_url
 
         out["url"] = (
-            capo_bedrock_agentcore_control.types.updated_policy_information_provider_url.serialize_json(
+            capo_bedrock_agentcore_control.types.updated_policy_information_provider_url._serialize_json(
                 value["url"]
             )
         )

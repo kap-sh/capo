@@ -30,7 +30,7 @@ class Entitlement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Entitlement:
+def _deserialize_json(data: dict) -> Entitlement:
     out: Entitlement = {}  # type: ignore[typeddict-item]
     if data.get("dataTransferSubscriberFeePercent") is not None:
         out["data_transfer_subscriber_fee_percent"] = data[
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> Entitlement:
     if data.get("encryption") is not None:
         import capo_mediaconnect.types.encryption
 
-        out["encryption"] = capo_mediaconnect.types.encryption.deserialize_json(
+        out["encryption"] = capo_mediaconnect.types.encryption._deserialize_json(
             data["encryption"]
         )
     if data.get("entitlementArn") is not None:
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> Entitlement:
         import capo_mediaconnect.types.entitlement_status
 
         out["entitlement_status"] = (
-            capo_mediaconnect.types.entitlement_status.deserialize_json(
+            capo_mediaconnect.types.entitlement_status._deserialize_json(
                 data["entitlementStatus"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> Entitlement:
     if data.get("subscribers") is not None:
         import capo_mediaconnect.types.__list_of_string
 
-        out["subscribers"] = capo_mediaconnect.types.__list_of_string.deserialize_json(
+        out["subscribers"] = capo_mediaconnect.types.__list_of_string._deserialize_json(
             data["subscribers"]
         )
     return out

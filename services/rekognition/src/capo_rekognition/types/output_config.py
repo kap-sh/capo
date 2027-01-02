@@ -17,7 +17,7 @@ class OutputConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OutputConfig) -> dict:
+def _serialize_aws_json_1_1(value: OutputConfig) -> dict:
     out: dict = {}
     if "s3_bucket" in value:
         out["S3Bucket"] = value["s3_bucket"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: OutputConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OutputConfig:
+def _deserialize_aws_json_1_1(data: dict) -> OutputConfig:
     out: OutputConfig = {}  # type: ignore[typeddict-item]
     if data.get("S3Bucket") is not None:
         out["s3_bucket"] = data["S3Bucket"]

@@ -18,7 +18,7 @@ class GetQueryResultsWorkloadInsightsTopContributorsOutput(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> GetQueryResultsWorkloadInsightsTopContributorsOutput:
     out: GetQueryResultsWorkloadInsightsTopContributorsOutput = {}  # type: ignore[typeddict-item]
@@ -26,7 +26,7 @@ def deserialize_json(
         import capo_networkflowmonitor.types.workload_insights_top_contributors_row_list
 
         out["top_contributors"] = (
-            capo_networkflowmonitor.types.workload_insights_top_contributors_row_list.deserialize_json(
+            capo_networkflowmonitor.types.workload_insights_top_contributors_row_list._deserialize_json(
                 data["topContributors"]
             )
         )

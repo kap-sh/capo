@@ -11,18 +11,18 @@ AwsEc2VolumeAttachmentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2VolumeAttachmentList) -> list:
+def _serialize_json(value: AwsEc2VolumeAttachmentList) -> list:
     import capo_securityhub.types.aws_ec2_volume_attachment
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_ec2_volume_attachment.serialize_json(item)
+            capo_securityhub.types.aws_ec2_volume_attachment._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsEc2VolumeAttachmentList:
+def _deserialize_json(data: list) -> AwsEc2VolumeAttachmentList:
     import capo_securityhub.types.aws_ec2_volume_attachment
 
     out: AwsEc2VolumeAttachmentList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> AwsEc2VolumeAttachmentList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_ec2_volume_attachment.deserialize_json(item)
+            capo_securityhub.types.aws_ec2_volume_attachment._deserialize_json(item)
         )
     return out

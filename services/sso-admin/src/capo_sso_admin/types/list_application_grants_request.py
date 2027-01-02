@@ -17,7 +17,7 @@ class ListApplicationGrantsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListApplicationGrantsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListApplicationGrantsRequest) -> dict:
     out: dict = {}
     out["ApplicationArn"] = value["application_arn"]
     if "next_token" in value:

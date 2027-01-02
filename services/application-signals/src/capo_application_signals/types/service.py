@@ -34,13 +34,13 @@ class Service(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Service:
+def _deserialize_json(data: dict) -> Service:
     out: Service = {}  # type: ignore[typeddict-item]
     if data.get("KeyAttributes") is not None:
         import capo_application_signals.types.attributes
 
         out["key_attributes"] = (
-            capo_application_signals.types.attributes.deserialize_json(
+            capo_application_signals.types.attributes._deserialize_json(
                 data["KeyAttributes"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> Service:
         import capo_application_signals.types.attribute_maps
 
         out["attribute_maps"] = (
-            capo_application_signals.types.attribute_maps.deserialize_json(
+            capo_application_signals.types.attribute_maps._deserialize_json(
                 data["AttributeMaps"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> Service:
         import capo_application_signals.types.service_groups
 
         out["service_groups"] = (
-            capo_application_signals.types.service_groups.deserialize_json(
+            capo_application_signals.types.service_groups._deserialize_json(
                 data["ServiceGroups"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> Service:
         import capo_application_signals.types.metric_references
 
         out["metric_references"] = (
-            capo_application_signals.types.metric_references.deserialize_json(
+            capo_application_signals.types.metric_references._deserialize_json(
                 data["MetricReferences"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> Service:
         import capo_application_signals.types.log_group_references
 
         out["log_group_references"] = (
-            capo_application_signals.types.log_group_references.deserialize_json(
+            capo_application_signals.types.log_group_references._deserialize_json(
                 data["LogGroupReferences"]
             )
         )

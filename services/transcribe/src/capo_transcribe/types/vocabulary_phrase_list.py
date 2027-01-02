@@ -11,20 +11,22 @@ VocabularyPhraseList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VocabularyPhraseList) -> list:
+def _serialize_aws_json_1_1(value: VocabularyPhraseList) -> list:
     import capo_transcribe.types.vocabulary_phrase
 
     out: list = []
     for item in value:
-        out.append(capo_transcribe.types.vocabulary_phrase.serialize_aws_json_1_1(item))
+        out.append(
+            capo_transcribe.types.vocabulary_phrase._serialize_aws_json_1_1(item)
+        )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: VocabularyPhraseList) -> list:
+def _serialize_cbor(value: VocabularyPhraseList) -> list:
     import capo_transcribe.types.vocabulary_phrase
 
     out: list = []
     for item in value:
-        out.append(capo_transcribe.types.vocabulary_phrase.serialize_cbor(item))
+        out.append(capo_transcribe.types.vocabulary_phrase._serialize_cbor(item))
     return out

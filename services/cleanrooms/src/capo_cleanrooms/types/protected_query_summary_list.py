@@ -11,12 +11,14 @@ ProtectedQuerySummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProtectedQuerySummaryList:
+def _deserialize_json(data: list) -> ProtectedQuerySummaryList:
     import capo_cleanrooms.types.protected_query_summary
 
     out: ProtectedQuerySummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cleanrooms.types.protected_query_summary.deserialize_json(item))
+        out.append(
+            capo_cleanrooms.types.protected_query_summary._deserialize_json(item)
+        )
     return out

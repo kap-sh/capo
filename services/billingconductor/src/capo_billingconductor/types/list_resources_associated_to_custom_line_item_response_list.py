@@ -11,7 +11,9 @@ ListResourcesAssociatedToCustomLineItemResponseList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListResourcesAssociatedToCustomLineItemResponseList:
+def _deserialize_json(
+    data: list,
+) -> ListResourcesAssociatedToCustomLineItemResponseList:
     import capo_billingconductor.types.list_resources_associated_to_custom_line_item_response_element
 
     out: ListResourcesAssociatedToCustomLineItemResponseList = []
@@ -19,7 +21,7 @@ def deserialize_json(data: list) -> ListResourcesAssociatedToCustomLineItemRespo
         if item is None:
             continue
         out.append(
-            capo_billingconductor.types.list_resources_associated_to_custom_line_item_response_element.deserialize_json(
+            capo_billingconductor.types.list_resources_associated_to_custom_line_item_response_element._deserialize_json(
                 item
             )
         )

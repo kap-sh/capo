@@ -44,63 +44,63 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ChannelARNInvalidException":
-            raise capo_cloudtrail.errors.channel_arn_invalid_exception.ChannelARNInvalidException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.channel_arn_invalid_exception.ChannelARNInvalidException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ChannelNotFoundException":
-            raise capo_cloudtrail.errors.channel_not_found_exception.ChannelNotFoundException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.channel_not_found_exception.ChannelNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "CloudTrailARNInvalidException":
-            raise capo_cloudtrail.errors.cloud_trail_arn_invalid_exception.CloudTrailARNInvalidException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.cloud_trail_arn_invalid_exception.CloudTrailARNInvalidException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_cloudtrail.errors.conflict_exception.ConflictException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.conflict_exception.ConflictException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EventDataStoreARNInvalidException":
-            raise capo_cloudtrail.errors.event_data_store_arn_invalid_exception.EventDataStoreARNInvalidException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.event_data_store_arn_invalid_exception.EventDataStoreARNInvalidException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EventDataStoreNotFoundException":
-            raise capo_cloudtrail.errors.event_data_store_not_found_exception.EventDataStoreNotFoundException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.event_data_store_not_found_exception.EventDataStoreNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InactiveEventDataStoreException":
-            raise capo_cloudtrail.errors.inactive_event_data_store_exception.InactiveEventDataStoreException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.inactive_event_data_store_exception.InactiveEventDataStoreException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidTagParameterException":
-            raise capo_cloudtrail.errors.invalid_tag_parameter_exception.InvalidTagParameterException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.invalid_tag_parameter_exception.InvalidTagParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidTrailNameException":
-            raise capo_cloudtrail.errors.invalid_trail_name_exception.InvalidTrailNameException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.invalid_trail_name_exception.InvalidTrailNameException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NoManagementAccountSLRExistsException":
-            raise capo_cloudtrail.errors.no_management_account_slr_exists_exception.NoManagementAccountSLRExistsException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.no_management_account_slr_exists_exception.NoManagementAccountSLRExistsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NotOrganizationMasterAccountException":
-            raise capo_cloudtrail.errors.not_organization_master_account_exception.NotOrganizationMasterAccountException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.not_organization_master_account_exception.NotOrganizationMasterAccountException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationNotPermittedException":
-            raise capo_cloudtrail.errors.operation_not_permitted_exception.OperationNotPermittedException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.operation_not_permitted_exception.OperationNotPermittedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_cloudtrail.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceTypeNotSupportedException":
-            raise capo_cloudtrail.errors.resource_type_not_supported_exception.ResourceTypeNotSupportedException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.resource_type_not_supported_exception.ResourceTypeNotSupportedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedOperationException":
-            raise capo_cloudtrail.errors.unsupported_operation_exception.UnsupportedOperationException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.unsupported_operation_exception.UnsupportedOperationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -166,7 +166,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CloudTrail_20131101.RemoveTags"
     body: bytes | None = json.dumps(
-        capo_cloudtrail.types.remove_tags_request.serialize_aws_json_1_1(input_),
+        capo_cloudtrail.types.remove_tags_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

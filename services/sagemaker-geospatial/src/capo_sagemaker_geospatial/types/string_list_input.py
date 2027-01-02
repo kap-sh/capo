@@ -6,9 +6,9 @@ StringListInput: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StringListInput) -> list:
+def _serialize_json(value: StringListInput) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> StringListInput:
+def _deserialize_json(data: list) -> StringListInput:
     return [item for item in data if item is not None]

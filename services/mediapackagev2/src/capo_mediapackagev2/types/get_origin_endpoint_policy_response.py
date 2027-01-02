@@ -26,7 +26,7 @@ class GetOriginEndpointPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetOriginEndpointPolicyResponse:
+def _deserialize_json(data: dict) -> GetOriginEndpointPolicyResponse:
     out: GetOriginEndpointPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChannelGroupName") is not None:
         out["channel_group_name"] = data["ChannelGroupName"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> GetOriginEndpointPolicyResponse:
         import capo_mediapackagev2.types.cdn_auth_configuration
 
         out["cdn_auth_configuration"] = (
-            capo_mediapackagev2.types.cdn_auth_configuration.deserialize_json(
+            capo_mediapackagev2.types.cdn_auth_configuration._deserialize_json(
                 data["CdnAuthConfiguration"]
             )
         )

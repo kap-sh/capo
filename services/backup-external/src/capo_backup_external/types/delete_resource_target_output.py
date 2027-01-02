@@ -8,6 +8,6 @@ class DeleteResourceTargetOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteResourceTargetOutput:
+def _deserialize_json(data: dict) -> DeleteResourceTargetOutput:
     out: DeleteResourceTargetOutput = {}  # type: ignore[typeddict-item]
     return out

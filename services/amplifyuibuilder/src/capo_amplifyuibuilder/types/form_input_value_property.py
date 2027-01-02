@@ -23,7 +23,7 @@ class FormInputValueProperty(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FormInputValueProperty) -> dict:
+def _serialize_json(value: FormInputValueProperty) -> dict:
     out: dict = {}
     if "value" in value:
         out["value"] = value["value"]
@@ -31,7 +31,7 @@ def serialize_json(value: FormInputValueProperty) -> dict:
         import capo_amplifyuibuilder.types.form_input_value_property_binding_properties
 
         out["bindingProperties"] = (
-            capo_amplifyuibuilder.types.form_input_value_property_binding_properties.serialize_json(
+            capo_amplifyuibuilder.types.form_input_value_property_binding_properties._serialize_json(
                 value["binding_properties"]
             )
         )
@@ -39,14 +39,14 @@ def serialize_json(value: FormInputValueProperty) -> dict:
         import capo_amplifyuibuilder.types.form_input_value_property_list
 
         out["concat"] = (
-            capo_amplifyuibuilder.types.form_input_value_property_list.serialize_json(
+            capo_amplifyuibuilder.types.form_input_value_property_list._serialize_json(
                 value["concat"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FormInputValueProperty:
+def _deserialize_json(data: dict) -> FormInputValueProperty:
     out: FormInputValueProperty = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> FormInputValueProperty:
         import capo_amplifyuibuilder.types.form_input_value_property_binding_properties
 
         out["binding_properties"] = (
-            capo_amplifyuibuilder.types.form_input_value_property_binding_properties.deserialize_json(
+            capo_amplifyuibuilder.types.form_input_value_property_binding_properties._deserialize_json(
                 data["bindingProperties"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> FormInputValueProperty:
         import capo_amplifyuibuilder.types.form_input_value_property_list
 
         out["concat"] = (
-            capo_amplifyuibuilder.types.form_input_value_property_list.deserialize_json(
+            capo_amplifyuibuilder.types.form_input_value_property_list._deserialize_json(
                 data["concat"]
             )
         )

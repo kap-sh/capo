@@ -35,7 +35,7 @@ class SolutionBase(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SolutionBase:
+def _deserialize_aws_json_1_0(data: dict) -> SolutionBase:
     out: SolutionBase = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:
         out["catalog"] = data["Catalog"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> SolutionBase:
         import capo_partnercentral_selling.types.solution_status
 
         out["status"] = (
-            capo_partnercentral_selling.types.solution_status.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.solution_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_0(data: dict) -> SolutionBase:
         import capo_partnercentral_selling.types.date_time
 
         out["created_date"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["CreatedDate"]
             )
         )

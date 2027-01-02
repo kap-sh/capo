@@ -11,5 +11,5 @@ AudiencesListType: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudiencesListType) -> list:
+def _serialize_json(value: AudiencesListType) -> list:
     return list(value)

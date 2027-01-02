@@ -11,9 +11,9 @@ RecommendationTemplateStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationTemplateStatus) -> str:
+def _serialize_json(value: RecommendationTemplateStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RecommendationTemplateStatus:
+def _deserialize_json(data: str) -> RecommendationTemplateStatus:
     return cast(RecommendationTemplateStatus, data)

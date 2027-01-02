@@ -6,18 +6,18 @@ AppBlockBuilderPlatformType: TypeAlias = Literal["WINDOWS_SERVER_2019",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AppBlockBuilderPlatformType) -> str:
+def _serialize_aws_json_1_1(value: AppBlockBuilderPlatformType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AppBlockBuilderPlatformType:
+def _deserialize_aws_json_1_1(data: str) -> AppBlockBuilderPlatformType:
     return cast(AppBlockBuilderPlatformType, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AppBlockBuilderPlatformType) -> str:
+def _serialize_cbor(value: AppBlockBuilderPlatformType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> AppBlockBuilderPlatformType:
+def _deserialize_cbor(data: str) -> AppBlockBuilderPlatformType:
     return cast(AppBlockBuilderPlatformType, data)

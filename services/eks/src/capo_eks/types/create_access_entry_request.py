@@ -28,19 +28,19 @@ class CreateAccessEntryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAccessEntryRequest) -> dict:
+def _serialize_json(value: CreateAccessEntryRequest) -> dict:
     out: dict = {}
     out["principalArn"] = value["principal_arn"]
     if "kubernetes_groups" in value:
         import capo_eks.types.string_list
 
-        out["kubernetesGroups"] = capo_eks.types.string_list.serialize_json(
+        out["kubernetesGroups"] = capo_eks.types.string_list._serialize_json(
             value["kubernetes_groups"]
         )
     if "tags" in value:
         import capo_eks.types.tag_map
 
-        out["tags"] = capo_eks.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_eks.types.tag_map._serialize_json(value["tags"])
     if "client_request_token" in value:
         out["clientRequestToken"] = value["client_request_token"]
     if "username" in value:

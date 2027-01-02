@@ -40,7 +40,7 @@ class ColumnMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ColumnMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> ColumnMetadata:
     out: ColumnMetadata = {}  # type: ignore[typeddict-item]
     if data.get("isCaseSensitive") is not None:
         out["is_case_sensitive"] = data["isCaseSensitive"]

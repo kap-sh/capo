@@ -40,7 +40,7 @@ class PutMetricFilterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutMetricFilterRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutMetricFilterRequest) -> dict:
     out: dict = {}
     out["logGroupName"] = value["log_group_name"]
     out["filterName"] = value["filter_name"]
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: PutMetricFilterRequest) -> dict:
     import capo_cloudwatch_logs.types.metric_transformations
 
     out["metricTransformations"] = (
-        capo_cloudwatch_logs.types.metric_transformations.serialize_aws_json_1_1(
+        capo_cloudwatch_logs.types.metric_transformations._serialize_aws_json_1_1(
             value["metric_transformations"]
         )
     )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: PutMetricFilterRequest) -> dict:
         import capo_cloudwatch_logs.types.emit_system_fields
 
         out["emitSystemFieldDimensions"] = (
-            capo_cloudwatch_logs.types.emit_system_fields.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.emit_system_fields._serialize_aws_json_1_1(
                 value["emit_system_field_dimensions"]
             )
         )

@@ -19,28 +19,32 @@ class Message(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Message) -> dict:
+def _serialize_aws_json_1_0(value: Message) -> dict:
     out: dict = {}
     import capo_opensearchmemory.types.message_role
 
-    out["role"] = capo_opensearchmemory.types.message_role.serialize_aws_json_1_0(
+    out["role"] = capo_opensearchmemory.types.message_role._serialize_aws_json_1_0(
         value["role"]
     )
     import capo_opensearchmemory.types.message_content
 
-    out["content"] = capo_opensearchmemory.types.message_content.serialize_aws_json_1_0(
-        value["content"]
+    out["content"] = (
+        capo_opensearchmemory.types.message_content._serialize_aws_json_1_0(
+            value["content"]
+        )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Message:
+def _deserialize_aws_json_1_0(data: dict) -> Message:
     out: Message = {}  # type: ignore[typeddict-item]
     if data.get("role") is not None:
         import capo_opensearchmemory.types.message_role
 
-        out["role"] = capo_opensearchmemory.types.message_role.deserialize_aws_json_1_0(
-            data["role"]
+        out["role"] = (
+            capo_opensearchmemory.types.message_role._deserialize_aws_json_1_0(
+                data["role"]
+            )
         )
     else:
         import typing
@@ -52,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> Message:
         import capo_opensearchmemory.types.message_content
 
         out["content"] = (
-            capo_opensearchmemory.types.message_content.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.message_content._deserialize_aws_json_1_0(
                 data["content"]
             )
         )
@@ -61,12 +65,12 @@ def deserialize_aws_json_1_0(data: dict) -> Message:
     return out
 
 
-def redact_sensitive(value: Message) -> dict[str, Any]:
+def _redact_sensitive(value: Message) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         import capo_opensearchmemory.types.message_content
 
-        out["content"] = capo_opensearchmemory.types.message_content.redact_sensitive(
+        out["content"] = capo_opensearchmemory.types.message_content._redact_sensitive(
             value["content"]
         )
     return out

@@ -19,7 +19,7 @@ class InitializeClusterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InitializeClusterRequest) -> dict:
+def _serialize_aws_json_1_1(value: InitializeClusterRequest) -> dict:
     out: dict = {}
     out["ClusterId"] = value["cluster_id"]
     out["SignedCert"] = value["signed_cert"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: InitializeClusterRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InitializeClusterRequest) -> dict:
+def _serialize_cbor(value: InitializeClusterRequest) -> dict:
     out: dict = {}
     out["ClusterId"] = value["cluster_id"]
     out["SignedCert"] = value["signed_cert"]

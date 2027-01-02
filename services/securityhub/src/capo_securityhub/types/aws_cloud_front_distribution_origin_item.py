@@ -28,7 +28,7 @@ class AwsCloudFrontDistributionOriginItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCloudFrontDistributionOriginItem) -> dict:
+def _serialize_json(value: AwsCloudFrontDistributionOriginItem) -> dict:
     out: dict = {}
     if "domain_name" in value:
         out["DomainName"] = value["domain_name"]
@@ -40,7 +40,7 @@ def serialize_json(value: AwsCloudFrontDistributionOriginItem) -> dict:
         import capo_securityhub.types.aws_cloud_front_distribution_origin_s3_origin_config
 
         out["S3OriginConfig"] = (
-            capo_securityhub.types.aws_cloud_front_distribution_origin_s3_origin_config.serialize_json(
+            capo_securityhub.types.aws_cloud_front_distribution_origin_s3_origin_config._serialize_json(
                 value["s3_origin_config"]
             )
         )
@@ -48,14 +48,14 @@ def serialize_json(value: AwsCloudFrontDistributionOriginItem) -> dict:
         import capo_securityhub.types.aws_cloud_front_distribution_origin_custom_origin_config
 
         out["CustomOriginConfig"] = (
-            capo_securityhub.types.aws_cloud_front_distribution_origin_custom_origin_config.serialize_json(
+            capo_securityhub.types.aws_cloud_front_distribution_origin_custom_origin_config._serialize_json(
                 value["custom_origin_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsCloudFrontDistributionOriginItem:
+def _deserialize_json(data: dict) -> AwsCloudFrontDistributionOriginItem:
     out: AwsCloudFrontDistributionOriginItem = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
         out["domain_name"] = data["DomainName"]
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> AwsCloudFrontDistributionOriginItem:
         import capo_securityhub.types.aws_cloud_front_distribution_origin_s3_origin_config
 
         out["s3_origin_config"] = (
-            capo_securityhub.types.aws_cloud_front_distribution_origin_s3_origin_config.deserialize_json(
+            capo_securityhub.types.aws_cloud_front_distribution_origin_s3_origin_config._deserialize_json(
                 data["S3OriginConfig"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> AwsCloudFrontDistributionOriginItem:
         import capo_securityhub.types.aws_cloud_front_distribution_origin_custom_origin_config
 
         out["custom_origin_config"] = (
-            capo_securityhub.types.aws_cloud_front_distribution_origin_custom_origin_config.deserialize_json(
+            capo_securityhub.types.aws_cloud_front_distribution_origin_custom_origin_config._deserialize_json(
                 data["CustomOriginConfig"]
             )
         )

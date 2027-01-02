@@ -17,7 +17,7 @@ class EnableFederationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EnableFederationRequest) -> dict:
+def _serialize_aws_json_1_1(value: EnableFederationRequest) -> dict:
     out: dict = {}
     out["EventDataStore"] = value["event_data_store"]
     out["FederationRoleArn"] = value["federation_role_arn"]

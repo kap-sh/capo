@@ -16,7 +16,7 @@ class RejectClientVpcConnectionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RejectClientVpcConnectionRequest) -> dict:
+def _serialize_json(value: RejectClientVpcConnectionRequest) -> dict:
     out: dict = {}
     if "vpc_connection_arn" in value:
         out["vpcConnectionArn"] = value["vpc_connection_arn"]

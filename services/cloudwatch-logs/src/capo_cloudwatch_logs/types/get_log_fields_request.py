@@ -17,7 +17,7 @@ class GetLogFieldsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetLogFieldsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetLogFieldsRequest) -> dict:
     out: dict = {}
     out["dataSourceName"] = value["data_source_name"]
     out["dataSourceType"] = value["data_source_type"]

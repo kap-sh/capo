@@ -14,7 +14,7 @@ class ReverseReplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReverseReplicationRequest) -> dict:
+def _serialize_json(value: ReverseReplicationRequest) -> dict:
     out: dict = {}
     out["recoveryInstanceID"] = value["recovery_instance_id"]
     return out

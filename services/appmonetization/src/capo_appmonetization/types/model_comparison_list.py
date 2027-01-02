@@ -11,12 +11,12 @@ ModelComparisonList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ModelComparisonList:
+def _deserialize_json(data: list) -> ModelComparisonList:
     import capo_appmonetization.types.model_comparison
 
     out: ModelComparisonList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appmonetization.types.model_comparison.deserialize_json(item))
+        out.append(capo_appmonetization.types.model_comparison._deserialize_json(item))
     return out

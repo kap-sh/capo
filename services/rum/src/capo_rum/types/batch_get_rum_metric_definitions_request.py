@@ -25,6 +25,6 @@ class BatchGetRumMetricDefinitionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetRumMetricDefinitionsRequest) -> dict:
+def _serialize_json(value: BatchGetRumMetricDefinitionsRequest) -> dict:
     out: dict = {}
     return out

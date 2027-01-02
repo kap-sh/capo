@@ -30,14 +30,14 @@ class DescribeRcsAgentCountryLaunchStatusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeRcsAgentCountryLaunchStatusRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeRcsAgentCountryLaunchStatusRequest) -> dict:
     out: dict = {}
     out["RcsAgentId"] = value["rcs_agent_id"]
     if "iso_country_codes" in value:
         import capo_pinpoint_sms_voice_v2.types.iso_country_code_list
 
         out["IsoCountryCodes"] = (
-            capo_pinpoint_sms_voice_v2.types.iso_country_code_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.iso_country_code_list._serialize_aws_json_1_0(
                 value["iso_country_codes"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: DescribeRcsAgentCountryLaunchStatusRequest) ->
         import capo_pinpoint_sms_voice_v2.types.country_launch_status_filter_list
 
         out["Filters"] = (
-            capo_pinpoint_sms_voice_v2.types.country_launch_status_filter_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.country_launch_status_filter_list._serialize_aws_json_1_0(
                 value["filters"]
             )
         )

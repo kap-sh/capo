@@ -11,12 +11,12 @@ ManagedApiFindingList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ManagedApiFindingList:
+def _deserialize_json(data: list) -> ManagedApiFindingList:
     import capo_apiportal.types.managed_api_finding
 
     out: ManagedApiFindingList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_apiportal.types.managed_api_finding.deserialize_json(item))
+        out.append(capo_apiportal.types.managed_api_finding._deserialize_json(item))
     return out

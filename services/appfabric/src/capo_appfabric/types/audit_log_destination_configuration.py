@@ -14,22 +14,22 @@ class AuditLogDestinationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditLogDestinationConfiguration) -> dict:
+def _serialize_json(value: AuditLogDestinationConfiguration) -> dict:
     out: dict = {}
     import capo_appfabric.types.destination
 
-    out["destination"] = capo_appfabric.types.destination.serialize_json(
+    out["destination"] = capo_appfabric.types.destination._serialize_json(
         value["destination"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> AuditLogDestinationConfiguration:
+def _deserialize_json(data: dict) -> AuditLogDestinationConfiguration:
     out: AuditLogDestinationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("destination") is not None:
         import capo_appfabric.types.destination
 
-        out["destination"] = capo_appfabric.types.destination.deserialize_json(
+        out["destination"] = capo_appfabric.types.destination._deserialize_json(
             data["destination"]
         )
     else:

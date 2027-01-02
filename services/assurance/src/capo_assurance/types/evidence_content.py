@@ -6,9 +6,9 @@ EvidenceContent: TypeAlias = bytes
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EvidenceContent) -> EvidenceContent:
+def _serialize_cbor(value: EvidenceContent) -> EvidenceContent:
     return value
 
 
-def deserialize_cbor(data: EvidenceContent) -> EvidenceContent:
+def _deserialize_cbor(data: EvidenceContent) -> EvidenceContent:
     return data

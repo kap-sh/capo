@@ -23,13 +23,13 @@ class UpdateBackendAuthRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBackendAuthRequest) -> dict:
+def _serialize_json(value: UpdateBackendAuthRequest) -> dict:
     out: dict = {}
     if "resource_config" in value:
         import capo_amplifybackend.types.update_backend_auth_resource_config
 
         out["resourceConfig"] = (
-            capo_amplifybackend.types.update_backend_auth_resource_config.serialize_json(
+            capo_amplifybackend.types.update_backend_auth_resource_config._serialize_json(
                 value["resource_config"]
             )
         )
@@ -38,13 +38,13 @@ def serialize_json(value: UpdateBackendAuthRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateBackendAuthRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateBackendAuthRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "resource_config" in value:
         import capo_amplifybackend.types.update_backend_auth_resource_config
 
         out["resource_config"] = (
-            capo_amplifybackend.types.update_backend_auth_resource_config.redact_sensitive(
+            capo_amplifybackend.types.update_backend_auth_resource_config._redact_sensitive(
                 value["resource_config"]
             )
         )

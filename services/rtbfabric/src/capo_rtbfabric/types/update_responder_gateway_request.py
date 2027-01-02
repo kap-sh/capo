@@ -44,25 +44,25 @@ class UpdateResponderGatewayRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateResponderGatewayRequest) -> dict:
+def _serialize_json(value: UpdateResponderGatewayRequest) -> dict:
     out: dict = {}
     if "domain_name" in value:
         out["domainName"] = value["domain_name"]
     out["port"] = value["port"]
     import capo_rtbfabric.types.protocol
 
-    out["protocol"] = capo_rtbfabric.types.protocol.serialize_json(value["protocol"])
+    out["protocol"] = capo_rtbfabric.types.protocol._serialize_json(value["protocol"])
     if "listener_config" in value:
         import capo_rtbfabric.types.listener_config
 
-        out["listenerConfig"] = capo_rtbfabric.types.listener_config.serialize_json(
+        out["listenerConfig"] = capo_rtbfabric.types.listener_config._serialize_json(
             value["listener_config"]
         )
     if "trust_store_configuration" in value:
         import capo_rtbfabric.types.trust_store_configuration
 
         out["trustStoreConfiguration"] = (
-            capo_rtbfabric.types.trust_store_configuration.serialize_json(
+            capo_rtbfabric.types.trust_store_configuration._serialize_json(
                 value["trust_store_configuration"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(value: UpdateResponderGatewayRequest) -> dict:
         import capo_rtbfabric.types.managed_endpoint_configuration
 
         out["managedEndpointConfiguration"] = (
-            capo_rtbfabric.types.managed_endpoint_configuration.serialize_json(
+            capo_rtbfabric.types.managed_endpoint_configuration._serialize_json(
                 value["managed_endpoint_configuration"]
             )
         )
@@ -81,20 +81,20 @@ def serialize_json(value: UpdateResponderGatewayRequest) -> dict:
         import capo_rtbfabric.types.client_routing_policy
 
         out["clientRoutingPolicy"] = (
-            capo_rtbfabric.types.client_routing_policy.serialize_json(
+            capo_rtbfabric.types.client_routing_policy._serialize_json(
                 value["client_routing_policy"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateResponderGatewayRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateResponderGatewayRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "trust_store_configuration" in value:
         import capo_rtbfabric.types.trust_store_configuration
 
         out["trust_store_configuration"] = (
-            capo_rtbfabric.types.trust_store_configuration.redact_sensitive(
+            capo_rtbfabric.types.trust_store_configuration._redact_sensitive(
                 value["trust_store_configuration"]
             )
         )
@@ -102,7 +102,7 @@ def redact_sensitive(value: UpdateResponderGatewayRequest) -> dict[str, Any]:
         import capo_rtbfabric.types.managed_endpoint_configuration
 
         out["managed_endpoint_configuration"] = (
-            capo_rtbfabric.types.managed_endpoint_configuration.redact_sensitive(
+            capo_rtbfabric.types.managed_endpoint_configuration._redact_sensitive(
                 value["managed_endpoint_configuration"]
             )
         )

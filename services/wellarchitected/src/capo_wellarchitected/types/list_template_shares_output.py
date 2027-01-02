@@ -21,7 +21,7 @@ class ListTemplateSharesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTemplateSharesOutput:
+def _deserialize_json(data: dict) -> ListTemplateSharesOutput:
     out: ListTemplateSharesOutput = {}  # type: ignore[typeddict-item]
     if data.get("TemplateArn") is not None:
         out["template_arn"] = data["TemplateArn"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> ListTemplateSharesOutput:
         import capo_wellarchitected.types.template_share_summaries
 
         out["template_share_summaries"] = (
-            capo_wellarchitected.types.template_share_summaries.deserialize_json(
+            capo_wellarchitected.types.template_share_summaries._deserialize_json(
                 data["TemplateShareSummaries"]
             )
         )

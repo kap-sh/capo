@@ -14,12 +14,12 @@ class AnalyticsUtteranceAttribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsUtteranceAttribute) -> dict:
+def _serialize_json(value: AnalyticsUtteranceAttribute) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.analytics_utterance_attribute_name
 
     out["name"] = (
-        capo_lex_models_v2.types.analytics_utterance_attribute_name.serialize_json(
+        capo_lex_models_v2.types.analytics_utterance_attribute_name._serialize_json(
             value["name"]
         )
     )

@@ -11,10 +11,10 @@ EndpointStates: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndpointStates) -> list:
+def _serialize_json(value: EndpointStates) -> list:
     import capo_emr_containers.types.endpoint_state
 
     out: list = []
     for item in value:
-        out.append(capo_emr_containers.types.endpoint_state.serialize_json(item))
+        out.append(capo_emr_containers.types.endpoint_state._serialize_json(item))
     return out

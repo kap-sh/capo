@@ -16,7 +16,7 @@ class GetCollaborationConfiguredAudienceModelAssociationOutput(TypedDict, closed
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> GetCollaborationConfiguredAudienceModelAssociationOutput:
     out: GetCollaborationConfiguredAudienceModelAssociationOutput = {}  # type: ignore[typeddict-item]
@@ -24,7 +24,7 @@ def deserialize_json(
         import capo_cleanrooms.types.collaboration_configured_audience_model_association
 
         out["collaboration_configured_audience_model_association"] = (
-            capo_cleanrooms.types.collaboration_configured_audience_model_association.deserialize_json(
+            capo_cleanrooms.types.collaboration_configured_audience_model_association._deserialize_json(
                 data["collaborationConfiguredAudienceModelAssociation"]
             )
         )

@@ -16,25 +16,25 @@ class NegativeValueConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NegativeValueConfiguration) -> dict:
+def _serialize_json(value: NegativeValueConfiguration) -> dict:
     out: dict = {}
     import capo_quicksight.types.negative_value_display_mode
 
     out["DisplayMode"] = (
-        capo_quicksight.types.negative_value_display_mode.serialize_json(
+        capo_quicksight.types.negative_value_display_mode._serialize_json(
             value["display_mode"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> NegativeValueConfiguration:
+def _deserialize_json(data: dict) -> NegativeValueConfiguration:
     out: NegativeValueConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DisplayMode") is not None:
         import capo_quicksight.types.negative_value_display_mode
 
         out["display_mode"] = (
-            capo_quicksight.types.negative_value_display_mode.deserialize_json(
+            capo_quicksight.types.negative_value_display_mode._deserialize_json(
                 data["DisplayMode"]
             )
         )

@@ -18,7 +18,7 @@ class AwsCodeBuildProjectEnvironmentRegistryCredential(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCodeBuildProjectEnvironmentRegistryCredential) -> dict:
+def _serialize_json(value: AwsCodeBuildProjectEnvironmentRegistryCredential) -> dict:
     out: dict = {}
     if "credential" in value:
         out["Credential"] = value["credential"]
@@ -27,7 +27,7 @@ def serialize_json(value: AwsCodeBuildProjectEnvironmentRegistryCredential) -> d
     return out
 
 
-def deserialize_json(data: dict) -> AwsCodeBuildProjectEnvironmentRegistryCredential:
+def _deserialize_json(data: dict) -> AwsCodeBuildProjectEnvironmentRegistryCredential:
     out: AwsCodeBuildProjectEnvironmentRegistryCredential = {}  # type: ignore[typeddict-item]
     if data.get("Credential") is not None:
         out["credential"] = data["Credential"]

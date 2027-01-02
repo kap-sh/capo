@@ -26,7 +26,7 @@ class PurchaseOrder(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PurchaseOrder) -> dict:
+def _serialize_aws_json_1_0(value: PurchaseOrder) -> dict:
     out: dict = {}
     out["chargeId"] = value["charge_id"]
     if "charge_revision" in value:
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: PurchaseOrder) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PurchaseOrder) -> dict:
+def _serialize_cbor(value: PurchaseOrder) -> dict:
     out: dict = {}
     out["chargeId"] = value["charge_id"]
     if "charge_revision" in value:

@@ -16,26 +16,26 @@ class GetVoiceProfileDomainResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetVoiceProfileDomainResponse:
+def _deserialize_json(data: dict) -> GetVoiceProfileDomainResponse:
     out: GetVoiceProfileDomainResponse = {}  # type: ignore[typeddict-item]
     if data.get("VoiceProfileDomain") is not None:
         import capo_chime_sdk_voice.types.voice_profile_domain
 
         out["voice_profile_domain"] = (
-            capo_chime_sdk_voice.types.voice_profile_domain.deserialize_json(
+            capo_chime_sdk_voice.types.voice_profile_domain._deserialize_json(
                 data["VoiceProfileDomain"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetVoiceProfileDomainResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetVoiceProfileDomainResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "voice_profile_domain" in value:
         import capo_chime_sdk_voice.types.voice_profile_domain
 
         out["voice_profile_domain"] = (
-            capo_chime_sdk_voice.types.voice_profile_domain.redact_sensitive(
+            capo_chime_sdk_voice.types.voice_profile_domain._redact_sensitive(
                 value["voice_profile_domain"]
             )
         )

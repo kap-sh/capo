@@ -11,13 +11,13 @@ UpdateRoutingControlStateEntries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateRoutingControlStateEntries) -> list:
+def _serialize_aws_json_1_0(value: UpdateRoutingControlStateEntries) -> list:
     import capo_route53_recovery_cluster.types.update_routing_control_state_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_route53_recovery_cluster.types.update_routing_control_state_entry.serialize_aws_json_1_0(
+            capo_route53_recovery_cluster.types.update_routing_control_state_entry._serialize_aws_json_1_0(
                 item
             )
         )

@@ -11,12 +11,12 @@ ActiveContextList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ActiveContextList:
+def _deserialize_json(data: list) -> ActiveContextList:
     import capo_lex_models_v2.types.active_context
 
     out: ActiveContextList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lex_models_v2.types.active_context.deserialize_json(item))
+        out.append(capo_lex_models_v2.types.active_context._deserialize_json(item))
     return out

@@ -20,7 +20,7 @@ class UpdateGroupQueryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateGroupQueryInput) -> dict:
+def _serialize_json(value: UpdateGroupQueryInput) -> dict:
     out: dict = {}
     if "group_name" in value:
         out["GroupName"] = value["group_name"]
@@ -28,7 +28,7 @@ def serialize_json(value: UpdateGroupQueryInput) -> dict:
         out["Group"] = value["group"]
     import capo_resource_groups.types.resource_query
 
-    out["ResourceQuery"] = capo_resource_groups.types.resource_query.serialize_json(
+    out["ResourceQuery"] = capo_resource_groups.types.resource_query._serialize_json(
         value["resource_query"]
     )
     return out

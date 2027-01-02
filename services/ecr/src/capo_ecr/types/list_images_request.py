@@ -26,7 +26,7 @@ class ListImagesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListImagesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListImagesRequest) -> dict:
     out: dict = {}
     if "registry_id" in value:
         out["registryId"] = value["registry_id"]
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: ListImagesRequest) -> dict:
     if "filter" in value:
         import capo_ecr.types.list_images_filter
 
-        out["filter"] = capo_ecr.types.list_images_filter.serialize_aws_json_1_1(
+        out["filter"] = capo_ecr.types.list_images_filter._serialize_aws_json_1_1(
             value["filter"]
         )
     return out

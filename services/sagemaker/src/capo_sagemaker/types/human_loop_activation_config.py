@@ -16,26 +16,26 @@ class HumanLoopActivationConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HumanLoopActivationConfig) -> dict:
+def _serialize_aws_json_1_1(value: HumanLoopActivationConfig) -> dict:
     out: dict = {}
     if "human_loop_activation_conditions_config" in value:
         import capo_sagemaker.types.human_loop_activation_conditions_config
 
         out["HumanLoopActivationConditionsConfig"] = (
-            capo_sagemaker.types.human_loop_activation_conditions_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.human_loop_activation_conditions_config._serialize_aws_json_1_1(
                 value["human_loop_activation_conditions_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HumanLoopActivationConfig:
+def _deserialize_aws_json_1_1(data: dict) -> HumanLoopActivationConfig:
     out: HumanLoopActivationConfig = {}  # type: ignore[typeddict-item]
     if data.get("HumanLoopActivationConditionsConfig") is not None:
         import capo_sagemaker.types.human_loop_activation_conditions_config
 
         out["human_loop_activation_conditions_config"] = (
-            capo_sagemaker.types.human_loop_activation_conditions_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.human_loop_activation_conditions_config._deserialize_aws_json_1_1(
                 data["HumanLoopActivationConditionsConfig"]
             )
         )

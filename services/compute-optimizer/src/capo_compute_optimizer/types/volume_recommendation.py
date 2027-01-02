@@ -58,7 +58,7 @@ class VolumeRecommendation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> VolumeRecommendation:
+def _deserialize_aws_json_1_0(data: dict) -> VolumeRecommendation:
     out: VolumeRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("volumeArn") is not None:
         out["volume_arn"] = data["volumeArn"]
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_0(data: dict) -> VolumeRecommendation:
         import capo_compute_optimizer.types.volume_configuration
 
         out["current_configuration"] = (
-            capo_compute_optimizer.types.volume_configuration.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.volume_configuration._deserialize_aws_json_1_0(
                 data["currentConfiguration"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_0(data: dict) -> VolumeRecommendation:
         import capo_compute_optimizer.types.ebs_finding
 
         out["finding"] = (
-            capo_compute_optimizer.types.ebs_finding.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.ebs_finding._deserialize_aws_json_1_0(
                 data["finding"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> VolumeRecommendation:
         import capo_compute_optimizer.types.ebs_utilization_metrics
 
         out["utilization_metrics"] = (
-            capo_compute_optimizer.types.ebs_utilization_metrics.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.ebs_utilization_metrics._deserialize_aws_json_1_0(
                 data["utilizationMetrics"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_0(data: dict) -> VolumeRecommendation:
         import capo_compute_optimizer.types.volume_recommendation_options
 
         out["volume_recommendation_options"] = (
-            capo_compute_optimizer.types.volume_recommendation_options.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.volume_recommendation_options._deserialize_aws_json_1_0(
                 data["volumeRecommendationOptions"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_0(data: dict) -> VolumeRecommendation:
         import capo_compute_optimizer.types.last_refresh_timestamp
 
         out["last_refresh_timestamp"] = (
-            capo_compute_optimizer.types.last_refresh_timestamp.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.last_refresh_timestamp._deserialize_aws_json_1_0(
                 data["lastRefreshTimestamp"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_aws_json_1_0(data: dict) -> VolumeRecommendation:
         import capo_compute_optimizer.types.current_performance_risk
 
         out["current_performance_risk"] = (
-            capo_compute_optimizer.types.current_performance_risk.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.current_performance_risk._deserialize_aws_json_1_0(
                 data["currentPerformanceRisk"]
             )
         )
@@ -120,21 +120,21 @@ def deserialize_aws_json_1_0(data: dict) -> VolumeRecommendation:
         import capo_compute_optimizer.types.ebs_effective_recommendation_preferences
 
         out["effective_recommendation_preferences"] = (
-            capo_compute_optimizer.types.ebs_effective_recommendation_preferences.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.ebs_effective_recommendation_preferences._deserialize_aws_json_1_0(
                 data["effectiveRecommendationPreferences"]
             )
         )
     if data.get("tags") is not None:
         import capo_compute_optimizer.types.tags
 
-        out["tags"] = capo_compute_optimizer.types.tags.deserialize_aws_json_1_0(
+        out["tags"] = capo_compute_optimizer.types.tags._deserialize_aws_json_1_0(
             data["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> VolumeRecommendation:
+def _deserialize_cbor(data: dict) -> VolumeRecommendation:
     out: VolumeRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("volumeArn") is not None:
         out["volume_arn"] = data["volumeArn"]
@@ -144,21 +144,21 @@ def deserialize_cbor(data: dict) -> VolumeRecommendation:
         import capo_compute_optimizer.types.volume_configuration
 
         out["current_configuration"] = (
-            capo_compute_optimizer.types.volume_configuration.deserialize_cbor(
+            capo_compute_optimizer.types.volume_configuration._deserialize_cbor(
                 data["currentConfiguration"]
             )
         )
     if data.get("finding") is not None:
         import capo_compute_optimizer.types.ebs_finding
 
-        out["finding"] = capo_compute_optimizer.types.ebs_finding.deserialize_cbor(
+        out["finding"] = capo_compute_optimizer.types.ebs_finding._deserialize_cbor(
             data["finding"]
         )
     if data.get("utilizationMetrics") is not None:
         import capo_compute_optimizer.types.ebs_utilization_metrics
 
         out["utilization_metrics"] = (
-            capo_compute_optimizer.types.ebs_utilization_metrics.deserialize_cbor(
+            capo_compute_optimizer.types.ebs_utilization_metrics._deserialize_cbor(
                 data["utilizationMetrics"]
             )
         )
@@ -170,7 +170,7 @@ def deserialize_cbor(data: dict) -> VolumeRecommendation:
         import capo_compute_optimizer.types.volume_recommendation_options
 
         out["volume_recommendation_options"] = (
-            capo_compute_optimizer.types.volume_recommendation_options.deserialize_cbor(
+            capo_compute_optimizer.types.volume_recommendation_options._deserialize_cbor(
                 data["volumeRecommendationOptions"]
             )
         )
@@ -178,7 +178,7 @@ def deserialize_cbor(data: dict) -> VolumeRecommendation:
         import capo_compute_optimizer.types.last_refresh_timestamp
 
         out["last_refresh_timestamp"] = (
-            capo_compute_optimizer.types.last_refresh_timestamp.deserialize_cbor(
+            capo_compute_optimizer.types.last_refresh_timestamp._deserialize_cbor(
                 data["lastRefreshTimestamp"]
             )
         )
@@ -186,7 +186,7 @@ def deserialize_cbor(data: dict) -> VolumeRecommendation:
         import capo_compute_optimizer.types.current_performance_risk
 
         out["current_performance_risk"] = (
-            capo_compute_optimizer.types.current_performance_risk.deserialize_cbor(
+            capo_compute_optimizer.types.current_performance_risk._deserialize_cbor(
                 data["currentPerformanceRisk"]
             )
         )
@@ -194,12 +194,12 @@ def deserialize_cbor(data: dict) -> VolumeRecommendation:
         import capo_compute_optimizer.types.ebs_effective_recommendation_preferences
 
         out["effective_recommendation_preferences"] = (
-            capo_compute_optimizer.types.ebs_effective_recommendation_preferences.deserialize_cbor(
+            capo_compute_optimizer.types.ebs_effective_recommendation_preferences._deserialize_cbor(
                 data["effectiveRecommendationPreferences"]
             )
         )
     if data.get("tags") is not None:
         import capo_compute_optimizer.types.tags
 
-        out["tags"] = capo_compute_optimizer.types.tags.deserialize_cbor(data["tags"])
+        out["tags"] = capo_compute_optimizer.types.tags._deserialize_cbor(data["tags"])
     return out

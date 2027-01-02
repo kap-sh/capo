@@ -24,14 +24,14 @@ class UpdateLandingZoneInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLandingZoneInput) -> dict:
+def _serialize_json(value: UpdateLandingZoneInput) -> dict:
     out: dict = {}
     out["version"] = value["version"]
     if "remediation_types" in value:
         import capo_controltower.types.remediation_types
 
         out["remediationTypes"] = (
-            capo_controltower.types.remediation_types.serialize_json(
+            capo_controltower.types.remediation_types._serialize_json(
                 value["remediation_types"]
             )
         )

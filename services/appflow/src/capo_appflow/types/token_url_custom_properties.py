@@ -13,14 +13,14 @@ TokenUrlCustomProperties: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: TokenUrlCustomProperties) -> dict:
+def _serialize_json(input_to_serialize: TokenUrlCustomProperties) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> TokenUrlCustomProperties:
+def _deserialize_json(data: dict) -> TokenUrlCustomProperties:
     out: TokenUrlCustomProperties = {}
     for key, value in data.items():
         if value is None:

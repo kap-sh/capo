@@ -11,20 +11,20 @@ BandwidthRateLimitIntervals: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BandwidthRateLimitIntervals) -> list:
+def _serialize_aws_json_1_0(value: BandwidthRateLimitIntervals) -> list:
     import capo_backup_gateway.types.bandwidth_rate_limit_interval
 
     out: list = []
     for item in value:
         out.append(
-            capo_backup_gateway.types.bandwidth_rate_limit_interval.serialize_aws_json_1_0(
+            capo_backup_gateway.types.bandwidth_rate_limit_interval._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> BandwidthRateLimitIntervals:
+def _deserialize_aws_json_1_0(data: list) -> BandwidthRateLimitIntervals:
     import capo_backup_gateway.types.bandwidth_rate_limit_interval
 
     out: BandwidthRateLimitIntervals = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> BandwidthRateLimitIntervals:
         if item is None:
             continue
         out.append(
-            capo_backup_gateway.types.bandwidth_rate_limit_interval.deserialize_aws_json_1_0(
+            capo_backup_gateway.types.bandwidth_rate_limit_interval._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -40,18 +40,20 @@ def deserialize_aws_json_1_0(data: list) -> BandwidthRateLimitIntervals:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BandwidthRateLimitIntervals) -> list:
+def _serialize_cbor(value: BandwidthRateLimitIntervals) -> list:
     import capo_backup_gateway.types.bandwidth_rate_limit_interval
 
     out: list = []
     for item in value:
         out.append(
-            capo_backup_gateway.types.bandwidth_rate_limit_interval.serialize_cbor(item)
+            capo_backup_gateway.types.bandwidth_rate_limit_interval._serialize_cbor(
+                item
+            )
         )
     return out
 
 
-def deserialize_cbor(data: list) -> BandwidthRateLimitIntervals:
+def _deserialize_cbor(data: list) -> BandwidthRateLimitIntervals:
     import capo_backup_gateway.types.bandwidth_rate_limit_interval
 
     out: BandwidthRateLimitIntervals = []
@@ -59,7 +61,7 @@ def deserialize_cbor(data: list) -> BandwidthRateLimitIntervals:
         if item is None:
             continue
         out.append(
-            capo_backup_gateway.types.bandwidth_rate_limit_interval.deserialize_cbor(
+            capo_backup_gateway.types.bandwidth_rate_limit_interval._deserialize_cbor(
                 item
             )
         )

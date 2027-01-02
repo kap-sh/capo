@@ -30,14 +30,14 @@ class WorkloadIdentityX509OutboundSignerDetail(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> WorkloadIdentityX509OutboundSignerDetail:
+def _deserialize_query(el: Element) -> WorkloadIdentityX509OutboundSignerDetail:
     out: WorkloadIdentityX509OutboundSignerDetail = {}  # type: ignore[typeddict-item]
     child_configuration = el.find("Configuration")
     if child_configuration is not None:
         import capo_iam.types.workload_identity_private_ca
 
         out["configuration"] = (
-            capo_iam.types.workload_identity_private_ca.deserialize_query(
+            capo_iam.types.workload_identity_private_ca._deserialize_query(
                 child_configuration
             )
         )
@@ -46,7 +46,7 @@ def deserialize_query(el: Element) -> WorkloadIdentityX509OutboundSignerDetail:
         import capo_iam.types.workload_identity_outbound_signer_status_type
 
         out["status"] = (
-            capo_iam.types.workload_identity_outbound_signer_status_type.deserialize_query(
+            capo_iam.types.workload_identity_outbound_signer_status_type._deserialize_query(
                 child_status
             )
         )
@@ -54,21 +54,21 @@ def deserialize_query(el: Element) -> WorkloadIdentityX509OutboundSignerDetail:
     if child_start_signing_time is not None:
         import capo_iam.types.date_type
 
-        out["start_signing_time"] = capo_iam.types.date_type.deserialize_query(
+        out["start_signing_time"] = capo_iam.types.date_type._deserialize_query(
             child_start_signing_time
         )
     child_end_signing_time = el.find("EndSigningTime")
     if child_end_signing_time is not None:
         import capo_iam.types.date_type
 
-        out["end_signing_time"] = capo_iam.types.date_type.deserialize_query(
+        out["end_signing_time"] = capo_iam.types.date_type._deserialize_query(
             child_end_signing_time
         )
     child_discovery_expiration_time = el.find("DiscoveryExpirationTime")
     if child_discovery_expiration_time is not None:
         import capo_iam.types.date_type
 
-        out["discovery_expiration_time"] = capo_iam.types.date_type.deserialize_query(
+        out["discovery_expiration_time"] = capo_iam.types.date_type._deserialize_query(
             child_discovery_expiration_time
         )
     return out

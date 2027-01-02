@@ -12,9 +12,9 @@ VolumeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VolumeType) -> str:
+def _serialize_json(value: VolumeType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VolumeType:
+def _deserialize_json(data: str) -> VolumeType:
     return cast(VolumeType, data)

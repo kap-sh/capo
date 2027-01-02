@@ -13,5 +13,5 @@ ServiceScoreEventType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ServiceScoreEventType:
+def _deserialize_json(data: str) -> ServiceScoreEventType:
     return cast(ServiceScoreEventType, data)

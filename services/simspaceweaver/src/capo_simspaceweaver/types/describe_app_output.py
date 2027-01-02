@@ -47,7 +47,7 @@ class DescribeAppOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAppOutput:
+def _deserialize_json(data: dict) -> DescribeAppOutput:
     out: DescribeAppOutput = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> DescribeAppOutput:
         import capo_simspaceweaver.types.launch_overrides
 
         out["launch_overrides"] = (
-            capo_simspaceweaver.types.launch_overrides.deserialize_json(
+            capo_simspaceweaver.types.launch_overrides._deserialize_json(
                 data["LaunchOverrides"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> DescribeAppOutput:
         import capo_simspaceweaver.types.simulation_app_endpoint_info
 
         out["endpoint_info"] = (
-            capo_simspaceweaver.types.simulation_app_endpoint_info.deserialize_json(
+            capo_simspaceweaver.types.simulation_app_endpoint_info._deserialize_json(
                 data["EndpointInfo"]
             )
         )

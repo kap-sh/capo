@@ -16,13 +16,13 @@ class ListBillingGroupCostReportsFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBillingGroupCostReportsFilter) -> dict:
+def _serialize_json(value: ListBillingGroupCostReportsFilter) -> dict:
     out: dict = {}
     if "billing_group_arns" in value:
         import capo_billingconductor.types.billing_group_arn_list
 
         out["BillingGroupArns"] = (
-            capo_billingconductor.types.billing_group_arn_list.serialize_json(
+            capo_billingconductor.types.billing_group_arn_list._serialize_json(
                 value["billing_group_arns"]
             )
         )

@@ -21,19 +21,19 @@ class S3ClassificationScopeExclusionUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3ClassificationScopeExclusionUpdate) -> dict:
+def _serialize_json(value: S3ClassificationScopeExclusionUpdate) -> dict:
     out: dict = {}
     if "bucket_names" in value:
         import capo_macie2.types.__list_of_s3_bucket_name
 
-        out["bucketNames"] = capo_macie2.types.__list_of_s3_bucket_name.serialize_json(
+        out["bucketNames"] = capo_macie2.types.__list_of_s3_bucket_name._serialize_json(
             value["bucket_names"]
         )
     if "operation" in value:
         import capo_macie2.types.classification_scope_update_operation
 
         out["operation"] = (
-            capo_macie2.types.classification_scope_update_operation.serialize_json(
+            capo_macie2.types.classification_scope_update_operation._serialize_json(
                 value["operation"]
             )
         )

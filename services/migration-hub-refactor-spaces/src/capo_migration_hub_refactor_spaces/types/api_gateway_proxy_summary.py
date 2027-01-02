@@ -40,7 +40,7 @@ class ApiGatewayProxySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApiGatewayProxySummary:
+def _deserialize_json(data: dict) -> ApiGatewayProxySummary:
     out: ApiGatewayProxySummary = {}  # type: ignore[typeddict-item]
     if data.get("ProxyUrl") is not None:
         out["proxy_url"] = data["ProxyUrl"]

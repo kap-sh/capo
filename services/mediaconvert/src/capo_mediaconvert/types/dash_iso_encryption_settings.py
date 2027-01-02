@@ -21,13 +21,13 @@ class DashIsoEncryptionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashIsoEncryptionSettings) -> dict:
+def _serialize_json(value: DashIsoEncryptionSettings) -> dict:
     out: dict = {}
     if "playback_device_compatibility" in value:
         import capo_mediaconvert.types.dash_iso_playback_device_compatibility
 
         out["playbackDeviceCompatibility"] = (
-            capo_mediaconvert.types.dash_iso_playback_device_compatibility.serialize_json(
+            capo_mediaconvert.types.dash_iso_playback_device_compatibility._serialize_json(
                 value["playback_device_compatibility"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: DashIsoEncryptionSettings) -> dict:
         import capo_mediaconvert.types.speke_key_provider
 
         out["spekeKeyProvider"] = (
-            capo_mediaconvert.types.speke_key_provider.serialize_json(
+            capo_mediaconvert.types.speke_key_provider._serialize_json(
                 value["speke_key_provider"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DashIsoEncryptionSettings:
+def _deserialize_json(data: dict) -> DashIsoEncryptionSettings:
     out: DashIsoEncryptionSettings = {}  # type: ignore[typeddict-item]
     if data.get("playbackDeviceCompatibility") is not None:
         import capo_mediaconvert.types.dash_iso_playback_device_compatibility
 
         out["playback_device_compatibility"] = (
-            capo_mediaconvert.types.dash_iso_playback_device_compatibility.deserialize_json(
+            capo_mediaconvert.types.dash_iso_playback_device_compatibility._deserialize_json(
                 data["playbackDeviceCompatibility"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> DashIsoEncryptionSettings:
         import capo_mediaconvert.types.speke_key_provider
 
         out["speke_key_provider"] = (
-            capo_mediaconvert.types.speke_key_provider.deserialize_json(
+            capo_mediaconvert.types.speke_key_provider._deserialize_json(
                 data["spekeKeyProvider"]
             )
         )

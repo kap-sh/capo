@@ -17,14 +17,14 @@ class SwitchoverReplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SwitchoverReplicationResponse:
+def _deserialize_json(data: dict) -> SwitchoverReplicationResponse:
     out: SwitchoverReplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainArn") is not None:
         out["domain_arn"] = data["DomainArn"]
     if data.get("Status") is not None:
         import capo_opensearch.types.replication_status
 
-        out["status"] = capo_opensearch.types.replication_status.deserialize_json(
+        out["status"] = capo_opensearch.types.replication_status._deserialize_json(
             data["Status"]
         )
     return out

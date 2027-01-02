@@ -24,20 +24,20 @@ class SearchImageSetsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchImageSetsRequest) -> dict:
+def _serialize_json(value: SearchImageSetsRequest) -> dict:
     out: dict = {}
     if "search_criteria" in value:
         import capo_medical_imaging.types.search_criteria
 
         out["searchCriteria"] = (
-            capo_medical_imaging.types.search_criteria.serialize_json(
+            capo_medical_imaging.types.search_criteria._serialize_json(
                 value["search_criteria"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SearchImageSetsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SearchImageSetsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "search_criteria" in value:
         out["search_criteria"] = "*** Sensitive Data Redacted ***"

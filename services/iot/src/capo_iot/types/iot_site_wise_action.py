@@ -17,12 +17,12 @@ class IotSiteWiseAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IotSiteWiseAction) -> dict:
+def _serialize_json(value: IotSiteWiseAction) -> dict:
     out: dict = {}
     import capo_iot.types.put_asset_property_value_entry_list
 
     out["putAssetPropertyValueEntries"] = (
-        capo_iot.types.put_asset_property_value_entry_list.serialize_json(
+        capo_iot.types.put_asset_property_value_entry_list._serialize_json(
             value["put_asset_property_value_entries"]
         )
     )
@@ -30,13 +30,13 @@ def serialize_json(value: IotSiteWiseAction) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IotSiteWiseAction:
+def _deserialize_json(data: dict) -> IotSiteWiseAction:
     out: IotSiteWiseAction = {}  # type: ignore[typeddict-item]
     if data.get("putAssetPropertyValueEntries") is not None:
         import capo_iot.types.put_asset_property_value_entry_list
 
         out["put_asset_property_value_entries"] = (
-            capo_iot.types.put_asset_property_value_entry_list.deserialize_json(
+            capo_iot.types.put_asset_property_value_entry_list._deserialize_json(
                 data["putAssetPropertyValueEntries"]
             )
         )

@@ -25,32 +25,32 @@ class KubernetesActivity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KubernetesActivity:
+def _deserialize_json(data: dict) -> KubernetesActivity:
     out: KubernetesActivity = {}  # type: ignore[typeddict-item]
     if data.get("apiCall") is not None:
         import capo_guardduty.types.kubernetes_api_call
 
-        out["api_call"] = capo_guardduty.types.kubernetes_api_call.deserialize_json(
+        out["api_call"] = capo_guardduty.types.kubernetes_api_call._deserialize_json(
             data["apiCall"]
         )
     if data.get("anomaly") is not None:
         import capo_guardduty.types.kubernetes_anomaly
 
-        out["anomaly"] = capo_guardduty.types.kubernetes_anomaly.deserialize_json(
+        out["anomaly"] = capo_guardduty.types.kubernetes_anomaly._deserialize_json(
             data["anomaly"]
         )
     if data.get("workload") is not None:
         import capo_guardduty.types.investigation_kubernetes_workload
 
         out["workload"] = (
-            capo_guardduty.types.investigation_kubernetes_workload.deserialize_json(
+            capo_guardduty.types.investigation_kubernetes_workload._deserialize_json(
                 data["workload"]
             )
         )
     if data.get("enrichment") is not None:
         import capo_guardduty.types.enrichment
 
-        out["enrichment"] = capo_guardduty.types.enrichment.deserialize_json(
+        out["enrichment"] = capo_guardduty.types.enrichment._deserialize_json(
             data["enrichment"]
         )
     return out

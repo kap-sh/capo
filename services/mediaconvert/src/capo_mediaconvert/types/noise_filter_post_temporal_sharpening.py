@@ -11,9 +11,9 @@ NoiseFilterPostTemporalSharpening: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NoiseFilterPostTemporalSharpening) -> str:
+def _serialize_json(value: NoiseFilterPostTemporalSharpening) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NoiseFilterPostTemporalSharpening:
+def _deserialize_json(data: str) -> NoiseFilterPostTemporalSharpening:
     return cast(NoiseFilterPostTemporalSharpening, data)

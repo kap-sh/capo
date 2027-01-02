@@ -8,11 +8,11 @@ class EmptyOperandValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmptyOperandValue) -> dict:
+def _serialize_json(value: EmptyOperandValue) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> EmptyOperandValue:
+def _deserialize_json(data: dict) -> EmptyOperandValue:
     out: EmptyOperandValue = {}  # type: ignore[typeddict-item]
     return out

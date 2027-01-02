@@ -30,17 +30,17 @@ class SearchInsightsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchInsightsRequest) -> dict:
+def _serialize_json(value: SearchInsightsRequest) -> dict:
     out: dict = {}
     import capo_devops_guru.types.start_time_range
 
-    out["StartTimeRange"] = capo_devops_guru.types.start_time_range.serialize_json(
+    out["StartTimeRange"] = capo_devops_guru.types.start_time_range._serialize_json(
         value["start_time_range"]
     )
     if "filters" in value:
         import capo_devops_guru.types.search_insights_filters
 
-        out["Filters"] = capo_devops_guru.types.search_insights_filters.serialize_json(
+        out["Filters"] = capo_devops_guru.types.search_insights_filters._serialize_json(
             value["filters"]
         )
     if "max_results" in value:
@@ -49,5 +49,5 @@ def serialize_json(value: SearchInsightsRequest) -> dict:
         out["NextToken"] = value["next_token"]
     import capo_devops_guru.types.insight_type
 
-    out["Type"] = capo_devops_guru.types.insight_type.serialize_json(value["type"])
+    out["Type"] = capo_devops_guru.types.insight_type._serialize_json(value["type"])
     return out

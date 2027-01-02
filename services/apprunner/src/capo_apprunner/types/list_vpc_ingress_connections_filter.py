@@ -19,7 +19,7 @@ class ListVpcIngressConnectionsFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListVpcIngressConnectionsFilter) -> dict:
+def _serialize_aws_json_1_0(value: ListVpcIngressConnectionsFilter) -> dict:
     out: dict = {}
     if "service_arn" in value:
         out["ServiceArn"] = value["service_arn"]

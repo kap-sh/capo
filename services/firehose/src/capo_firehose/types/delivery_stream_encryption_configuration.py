@@ -29,21 +29,21 @@ class DeliveryStreamEncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeliveryStreamEncryptionConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> DeliveryStreamEncryptionConfiguration:
     out: DeliveryStreamEncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("KeyARN") is not None:
         out["key_arn"] = data["KeyARN"]
     if data.get("KeyType") is not None:
         import capo_firehose.types.key_type
 
-        out["key_type"] = capo_firehose.types.key_type.deserialize_aws_json_1_1(
+        out["key_type"] = capo_firehose.types.key_type._deserialize_aws_json_1_1(
             data["KeyType"]
         )
     if data.get("Status") is not None:
         import capo_firehose.types.delivery_stream_encryption_status
 
         out["status"] = (
-            capo_firehose.types.delivery_stream_encryption_status.deserialize_aws_json_1_1(
+            capo_firehose.types.delivery_stream_encryption_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeliveryStreamEncryptionConfiguratio
         import capo_firehose.types.failure_description
 
         out["failure_description"] = (
-            capo_firehose.types.failure_description.deserialize_aws_json_1_1(
+            capo_firehose.types.failure_description._deserialize_aws_json_1_1(
                 data["FailureDescription"]
             )
         )

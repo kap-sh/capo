@@ -19,12 +19,12 @@ class ListMetadataGenerationRunsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListMetadataGenerationRunsOutput:
+def _deserialize_json(data: dict) -> ListMetadataGenerationRunsOutput:
     out: ListMetadataGenerationRunsOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_datazone.types.metadata_generation_runs
 
-        out["items"] = capo_datazone.types.metadata_generation_runs.deserialize_json(
+        out["items"] = capo_datazone.types.metadata_generation_runs._deserialize_json(
             data["items"]
         )
     if data.get("nextToken") is not None:

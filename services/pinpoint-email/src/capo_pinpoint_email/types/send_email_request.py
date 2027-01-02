@@ -39,20 +39,20 @@ class SendEmailRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendEmailRequest) -> dict:
+def _serialize_json(value: SendEmailRequest) -> dict:
     out: dict = {}
     if "from_email_address" in value:
         out["FromEmailAddress"] = value["from_email_address"]
     import capo_pinpoint_email.types.destination
 
-    out["Destination"] = capo_pinpoint_email.types.destination.serialize_json(
+    out["Destination"] = capo_pinpoint_email.types.destination._serialize_json(
         value["destination"]
     )
     if "reply_to_addresses" in value:
         import capo_pinpoint_email.types.email_address_list
 
         out["ReplyToAddresses"] = (
-            capo_pinpoint_email.types.email_address_list.serialize_json(
+            capo_pinpoint_email.types.email_address_list._serialize_json(
                 value["reply_to_addresses"]
             )
         )
@@ -62,13 +62,13 @@ def serialize_json(value: SendEmailRequest) -> dict:
         ]
     import capo_pinpoint_email.types.email_content
 
-    out["Content"] = capo_pinpoint_email.types.email_content.serialize_json(
+    out["Content"] = capo_pinpoint_email.types.email_content._serialize_json(
         value["content"]
     )
     if "email_tags" in value:
         import capo_pinpoint_email.types.message_tag_list
 
-        out["EmailTags"] = capo_pinpoint_email.types.message_tag_list.serialize_json(
+        out["EmailTags"] = capo_pinpoint_email.types.message_tag_list._serialize_json(
             value["email_tags"]
         )
     if "configuration_set_name" in value:

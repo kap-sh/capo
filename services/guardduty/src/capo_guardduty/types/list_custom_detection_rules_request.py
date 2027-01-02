@@ -24,7 +24,7 @@ class ListCustomDetectionRulesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCustomDetectionRulesRequest) -> dict:
+def _serialize_json(value: ListCustomDetectionRulesRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -33,7 +33,9 @@ def serialize_json(value: ListCustomDetectionRulesRequest) -> dict:
     if "filters" in value:
         import capo_guardduty.types.detection_rule_filter_list
 
-        out["filters"] = capo_guardduty.types.detection_rule_filter_list.serialize_json(
-            value["filters"]
+        out["filters"] = (
+            capo_guardduty.types.detection_rule_filter_list._serialize_json(
+                value["filters"]
+            )
         )
     return out

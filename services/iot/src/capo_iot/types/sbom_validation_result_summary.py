@@ -29,7 +29,7 @@ class SbomValidationResultSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SbomValidationResultSummary:
+def _deserialize_json(data: dict) -> SbomValidationResultSummary:
     out: SbomValidationResultSummary = {}  # type: ignore[typeddict-item]
     if data.get("fileName") is not None:
         out["file_name"] = data["fileName"]
@@ -37,14 +37,14 @@ def deserialize_json(data: dict) -> SbomValidationResultSummary:
         import capo_iot.types.sbom_validation_result
 
         out["validation_result"] = (
-            capo_iot.types.sbom_validation_result.deserialize_json(
+            capo_iot.types.sbom_validation_result._deserialize_json(
                 data["validationResult"]
             )
         )
     if data.get("errorCode") is not None:
         import capo_iot.types.sbom_validation_error_code
 
-        out["error_code"] = capo_iot.types.sbom_validation_error_code.deserialize_json(
+        out["error_code"] = capo_iot.types.sbom_validation_error_code._deserialize_json(
             data["errorCode"]
         )
     if data.get("errorMessage") is not None:

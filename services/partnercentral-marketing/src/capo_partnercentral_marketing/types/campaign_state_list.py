@@ -11,12 +11,12 @@ CampaignStateList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CampaignStateList) -> list:
+def _serialize_cbor(value: CampaignStateList) -> list:
     import capo_partnercentral_marketing.types.campaign_state
 
     out: list = []
     for item in value:
         out.append(
-            capo_partnercentral_marketing.types.campaign_state.serialize_cbor(item)
+            capo_partnercentral_marketing.types.campaign_state._serialize_cbor(item)
         )
     return out

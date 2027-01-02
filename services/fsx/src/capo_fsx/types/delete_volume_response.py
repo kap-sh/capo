@@ -22,21 +22,21 @@ class DeleteVolumeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteVolumeResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteVolumeResponse:
     out: DeleteVolumeResponse = {}  # type: ignore[typeddict-item]
     if data.get("VolumeId") is not None:
         out["volume_id"] = data["VolumeId"]
     if data.get("Lifecycle") is not None:
         import capo_fsx.types.volume_lifecycle
 
-        out["lifecycle"] = capo_fsx.types.volume_lifecycle.deserialize_aws_json_1_1(
+        out["lifecycle"] = capo_fsx.types.volume_lifecycle._deserialize_aws_json_1_1(
             data["Lifecycle"]
         )
     if data.get("OntapResponse") is not None:
         import capo_fsx.types.delete_volume_ontap_response
 
         out["ontap_response"] = (
-            capo_fsx.types.delete_volume_ontap_response.deserialize_aws_json_1_1(
+            capo_fsx.types.delete_volume_ontap_response._deserialize_aws_json_1_1(
                 data["OntapResponse"]
             )
         )

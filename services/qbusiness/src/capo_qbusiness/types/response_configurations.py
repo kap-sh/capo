@@ -13,19 +13,19 @@ ResponseConfigurations: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ResponseConfigurations) -> dict:
+def _serialize_json(input_to_serialize: ResponseConfigurations) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_qbusiness.types.response_configuration
         import capo_qbusiness.types.response_configuration_type
 
-        out[capo_qbusiness.types.response_configuration_type.serialize_json(key)] = (
-            capo_qbusiness.types.response_configuration.serialize_json(value)
+        out[capo_qbusiness.types.response_configuration_type._serialize_json(key)] = (
+            capo_qbusiness.types.response_configuration._serialize_json(value)
         )
     return out
 
 
-def deserialize_json(data: dict) -> ResponseConfigurations:
+def _deserialize_json(data: dict) -> ResponseConfigurations:
     out: ResponseConfigurations = {}
     for key, value in data.items():
         import capo_qbusiness.types.response_configuration_type
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> ResponseConfigurations:
             continue
         import capo_qbusiness.types.response_configuration
 
-        out[capo_qbusiness.types.response_configuration_type.deserialize_json(key)] = (
-            capo_qbusiness.types.response_configuration.deserialize_json(value)
+        out[capo_qbusiness.types.response_configuration_type._deserialize_json(key)] = (
+            capo_qbusiness.types.response_configuration._deserialize_json(value)
         )
     return out

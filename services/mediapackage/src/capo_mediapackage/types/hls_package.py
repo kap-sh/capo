@@ -49,32 +49,32 @@ class HlsPackage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsPackage) -> dict:
+def _serialize_json(value: HlsPackage) -> dict:
     out: dict = {}
     if "ad_markers" in value:
         import capo_mediapackage.types.ad_markers
 
-        out["adMarkers"] = capo_mediapackage.types.ad_markers.serialize_json(
+        out["adMarkers"] = capo_mediapackage.types.ad_markers._serialize_json(
             value["ad_markers"]
         )
     if "ad_triggers" in value:
         import capo_mediapackage.types.ad_triggers
 
-        out["adTriggers"] = capo_mediapackage.types.ad_triggers.serialize_json(
+        out["adTriggers"] = capo_mediapackage.types.ad_triggers._serialize_json(
             value["ad_triggers"]
         )
     if "ads_on_delivery_restrictions" in value:
         import capo_mediapackage.types.ads_on_delivery_restrictions
 
         out["adsOnDeliveryRestrictions"] = (
-            capo_mediapackage.types.ads_on_delivery_restrictions.serialize_json(
+            capo_mediapackage.types.ads_on_delivery_restrictions._serialize_json(
                 value["ads_on_delivery_restrictions"]
             )
         )
     if "encryption" in value:
         import capo_mediapackage.types.hls_encryption
 
-        out["encryption"] = capo_mediapackage.types.hls_encryption.serialize_json(
+        out["encryption"] = capo_mediapackage.types.hls_encryption._serialize_json(
             value["encryption"]
         )
     if "include_dvb_subtitles" in value:
@@ -84,7 +84,7 @@ def serialize_json(value: HlsPackage) -> dict:
     if "playlist_type" in value:
         import capo_mediapackage.types.playlist_type
 
-        out["playlistType"] = capo_mediapackage.types.playlist_type.serialize_json(
+        out["playlistType"] = capo_mediapackage.types.playlist_type._serialize_json(
             value["playlist_type"]
         )
     if "playlist_window_seconds" in value:
@@ -99,7 +99,7 @@ def serialize_json(value: HlsPackage) -> dict:
         import capo_mediapackage.types.stream_selection
 
         out["streamSelection"] = (
-            capo_mediapackage.types.stream_selection.serialize_json(
+            capo_mediapackage.types.stream_selection._serialize_json(
                 value["stream_selection"]
             )
         )
@@ -108,32 +108,32 @@ def serialize_json(value: HlsPackage) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HlsPackage:
+def _deserialize_json(data: dict) -> HlsPackage:
     out: HlsPackage = {}  # type: ignore[typeddict-item]
     if data.get("adMarkers") is not None:
         import capo_mediapackage.types.ad_markers
 
-        out["ad_markers"] = capo_mediapackage.types.ad_markers.deserialize_json(
+        out["ad_markers"] = capo_mediapackage.types.ad_markers._deserialize_json(
             data["adMarkers"]
         )
     if data.get("adTriggers") is not None:
         import capo_mediapackage.types.ad_triggers
 
-        out["ad_triggers"] = capo_mediapackage.types.ad_triggers.deserialize_json(
+        out["ad_triggers"] = capo_mediapackage.types.ad_triggers._deserialize_json(
             data["adTriggers"]
         )
     if data.get("adsOnDeliveryRestrictions") is not None:
         import capo_mediapackage.types.ads_on_delivery_restrictions
 
         out["ads_on_delivery_restrictions"] = (
-            capo_mediapackage.types.ads_on_delivery_restrictions.deserialize_json(
+            capo_mediapackage.types.ads_on_delivery_restrictions._deserialize_json(
                 data["adsOnDeliveryRestrictions"]
             )
         )
     if data.get("encryption") is not None:
         import capo_mediapackage.types.hls_encryption
 
-        out["encryption"] = capo_mediapackage.types.hls_encryption.deserialize_json(
+        out["encryption"] = capo_mediapackage.types.hls_encryption._deserialize_json(
             data["encryption"]
         )
     if data.get("includeDvbSubtitles") is not None:
@@ -143,7 +143,7 @@ def deserialize_json(data: dict) -> HlsPackage:
     if data.get("playlistType") is not None:
         import capo_mediapackage.types.playlist_type
 
-        out["playlist_type"] = capo_mediapackage.types.playlist_type.deserialize_json(
+        out["playlist_type"] = capo_mediapackage.types.playlist_type._deserialize_json(
             data["playlistType"]
         )
     if data.get("playlistWindowSeconds") is not None:
@@ -158,7 +158,7 @@ def deserialize_json(data: dict) -> HlsPackage:
         import capo_mediapackage.types.stream_selection
 
         out["stream_selection"] = (
-            capo_mediapackage.types.stream_selection.deserialize_json(
+            capo_mediapackage.types.stream_selection._deserialize_json(
                 data["streamSelection"]
             )
         )

@@ -31,7 +31,7 @@ class GatewayConnectionAlbResources(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GatewayConnectionAlbResources:
+def _deserialize_aws_json_1_1(data: dict) -> GatewayConnectionAlbResources:
     out: GatewayConnectionAlbResources = {}  # type: ignore[typeddict-item]
     if data.get("acmCertificateArn") is not None:
         out["acm_certificate_arn"] = data["acmCertificateArn"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> GatewayConnectionAlbResources:
         import capo_ecs.types.string_list
 
         out["load_balancer_security_group_arns"] = (
-            capo_ecs.types.string_list.deserialize_aws_json_1_1(
+            capo_ecs.types.string_list._deserialize_aws_json_1_1(
                 data["loadBalancerSecurityGroupArns"]
             )
         )

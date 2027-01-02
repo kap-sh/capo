@@ -18,7 +18,7 @@ class TransitGatewayPolicyRuleMetaData(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayPolicyRuleMetaData:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayPolicyRuleMetaData:
     out: TransitGatewayPolicyRuleMetaData = {}  # type: ignore[typeddict-item]
     child_meta_data_key = el.find("metaDataKey")
     if child_meta_data_key is not None:

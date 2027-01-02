@@ -11,7 +11,7 @@ ChoiceAnswerSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ChoiceAnswerSummaries:
+def _deserialize_json(data: list) -> ChoiceAnswerSummaries:
     import capo_wellarchitected.types.choice_answer_summary
 
     out: ChoiceAnswerSummaries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ChoiceAnswerSummaries:
         if item is None:
             continue
         out.append(
-            capo_wellarchitected.types.choice_answer_summary.deserialize_json(item)
+            capo_wellarchitected.types.choice_answer_summary._deserialize_json(item)
         )
     return out

@@ -45,7 +45,7 @@ class SuiteRunInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SuiteRunInformation:
+def _deserialize_json(data: dict) -> SuiteRunInformation:
     out: SuiteRunInformation = {}  # type: ignore[typeddict-item]
     if data.get("suiteDefinitionId") is not None:
         out["suite_definition_id"] = data["suiteDefinitionId"]
@@ -58,25 +58,25 @@ def deserialize_json(data: dict) -> SuiteRunInformation:
     if data.get("createdAt") is not None:
         import capo_iotdeviceadvisor.types.timestamp
 
-        out["created_at"] = capo_iotdeviceadvisor.types.timestamp.deserialize_json(
+        out["created_at"] = capo_iotdeviceadvisor.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("startedAt") is not None:
         import capo_iotdeviceadvisor.types.timestamp
 
-        out["started_at"] = capo_iotdeviceadvisor.types.timestamp.deserialize_json(
+        out["started_at"] = capo_iotdeviceadvisor.types.timestamp._deserialize_json(
             data["startedAt"]
         )
     if data.get("endAt") is not None:
         import capo_iotdeviceadvisor.types.timestamp
 
-        out["end_at"] = capo_iotdeviceadvisor.types.timestamp.deserialize_json(
+        out["end_at"] = capo_iotdeviceadvisor.types.timestamp._deserialize_json(
             data["endAt"]
         )
     if data.get("status") is not None:
         import capo_iotdeviceadvisor.types.suite_run_status
 
-        out["status"] = capo_iotdeviceadvisor.types.suite_run_status.deserialize_json(
+        out["status"] = capo_iotdeviceadvisor.types.suite_run_status._deserialize_json(
             data["status"]
         )
     if data.get("passed") is not None:

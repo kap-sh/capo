@@ -11,7 +11,7 @@ class RemoveFlowSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RemoveFlowSourceResponse:
+def _deserialize_json(data: dict) -> RemoveFlowSourceResponse:
     out: RemoveFlowSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("flowArn") is not None:
         out["flow_arn"] = data["flowArn"]

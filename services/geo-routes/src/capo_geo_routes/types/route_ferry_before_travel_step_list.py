@@ -11,7 +11,7 @@ RouteFerryBeforeTravelStepList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RouteFerryBeforeTravelStepList:
+def _deserialize_json(data: list) -> RouteFerryBeforeTravelStepList:
     import capo_geo_routes.types.route_ferry_before_travel_step
 
     out: RouteFerryBeforeTravelStepList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> RouteFerryBeforeTravelStepList:
         if item is None:
             continue
         out.append(
-            capo_geo_routes.types.route_ferry_before_travel_step.deserialize_json(item)
+            capo_geo_routes.types.route_ferry_before_travel_step._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: RouteFerryBeforeTravelStepList) -> list[Any]:
+def _redact_sensitive(value: RouteFerryBeforeTravelStepList) -> list[Any]:
     import capo_geo_routes.types.route_ferry_before_travel_step
 
     return [
-        capo_geo_routes.types.route_ferry_before_travel_step.redact_sensitive(item)
+        capo_geo_routes.types.route_ferry_before_travel_step._redact_sensitive(item)
         for item in value
     ]

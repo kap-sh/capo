@@ -25,25 +25,25 @@ class UpdateApplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateApplicationRequest) -> dict:
+def _serialize_json(value: UpdateApplicationRequest) -> dict:
     out: dict = {}
     if "data_sources" in value:
         import capo_opensearch.types.data_sources
 
-        out["dataSources"] = capo_opensearch.types.data_sources.serialize_json(
+        out["dataSources"] = capo_opensearch.types.data_sources._serialize_json(
             value["data_sources"]
         )
     if "app_configs" in value:
         import capo_opensearch.types.app_configs
 
-        out["appConfigs"] = capo_opensearch.types.app_configs.serialize_json(
+        out["appConfigs"] = capo_opensearch.types.app_configs._serialize_json(
             value["app_configs"]
         )
     if "iam_identity_center_options" in value:
         import capo_opensearch.types.iam_identity_center_options_input
 
         out["iamIdentityCenterOptions"] = (
-            capo_opensearch.types.iam_identity_center_options_input.serialize_json(
+            capo_opensearch.types.iam_identity_center_options_input._serialize_json(
                 value["iam_identity_center_options"]
             )
         )

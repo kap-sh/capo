@@ -20,7 +20,7 @@ class ListAnalyzableServersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAnalyzableServersRequest) -> dict:
+def _serialize_json(value: ListAnalyzableServersRequest) -> dict:
     out: dict = {}
     if "sort" in value:
         out["sort"] = value["sort"]

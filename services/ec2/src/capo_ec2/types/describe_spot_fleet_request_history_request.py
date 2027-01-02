@@ -33,7 +33,7 @@ class DescribeSpotFleetRequestHistoryRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: DescribeSpotFleetRequestHistoryRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -48,13 +48,13 @@ def serialize_ec2_query(
     if "event_type" in value:
         import capo_ec2.types.event_type
 
-        capo_ec2.types.event_type.serialize_ec2_query(
+        capo_ec2.types.event_type._serialize_ec2_query(
             value["event_type"], pairs, f"{key_prefix}EventType"
         )
     if "start_time" in value:
         import capo_ec2.types.date_time
 
-        capo_ec2.types.date_time.serialize_ec2_query(
+        capo_ec2.types.date_time._serialize_ec2_query(
             value["start_time"], pairs, f"{key_prefix}StartTime"
         )
     if "next_token" in value:

@@ -11,10 +11,10 @@ ResourceTypeFilters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceTypeFilters) -> list:
+def _serialize_json(value: ResourceTypeFilters) -> list:
     import capo_devops_guru.types.resource_type_filter
 
     out: list = []
     for item in value:
-        out.append(capo_devops_guru.types.resource_type_filter.serialize_json(item))
+        out.append(capo_devops_guru.types.resource_type_filter._serialize_json(item))
     return out

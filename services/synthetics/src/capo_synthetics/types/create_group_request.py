@@ -17,11 +17,11 @@ class CreateGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateGroupRequest) -> dict:
+def _serialize_json(value: CreateGroupRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "tags" in value:
         import capo_synthetics.types.tag_map
 
-        out["Tags"] = capo_synthetics.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_synthetics.types.tag_map._serialize_json(value["tags"])
     return out

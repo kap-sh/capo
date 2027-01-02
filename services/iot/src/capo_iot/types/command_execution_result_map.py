@@ -13,12 +13,12 @@ CommandExecutionResultMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CommandExecutionResultMap:
+def _deserialize_json(data: dict) -> CommandExecutionResultMap:
     out: CommandExecutionResultMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_iot.types.command_execution_result
 
-        out[key] = capo_iot.types.command_execution_result.deserialize_json(value)
+        out[key] = capo_iot.types.command_execution_result._deserialize_json(value)
     return out

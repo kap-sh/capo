@@ -103,7 +103,7 @@ class TargetGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TargetGroup:
+def _deserialize_query(el: Element) -> TargetGroup:
     out: TargetGroup = {}  # type: ignore[typeddict-item]
     child_target_group_arn = el.find("TargetGroupArn")
     if child_target_group_arn is not None:
@@ -116,7 +116,7 @@ def deserialize_query(el: Element) -> TargetGroup:
         import capo_elastic_load_balancing_v2.types.protocol_enum
 
         out["protocol"] = (
-            capo_elastic_load_balancing_v2.types.protocol_enum.deserialize_query(
+            capo_elastic_load_balancing_v2.types.protocol_enum._deserialize_query(
                 child_protocol
             )
         )
@@ -131,7 +131,7 @@ def deserialize_query(el: Element) -> TargetGroup:
         import capo_elastic_load_balancing_v2.types.protocol_enum
 
         out["health_check_protocol"] = (
-            capo_elastic_load_balancing_v2.types.protocol_enum.deserialize_query(
+            capo_elastic_load_balancing_v2.types.protocol_enum._deserialize_query(
                 child_health_check_protocol
             )
         )
@@ -168,15 +168,17 @@ def deserialize_query(el: Element) -> TargetGroup:
     if child_matcher is not None:
         import capo_elastic_load_balancing_v2.types.matcher
 
-        out["matcher"] = capo_elastic_load_balancing_v2.types.matcher.deserialize_query(
-            child_matcher
+        out["matcher"] = (
+            capo_elastic_load_balancing_v2.types.matcher._deserialize_query(
+                child_matcher
+            )
         )
     child_load_balancer_arns = el.find("LoadBalancerArns")
     if child_load_balancer_arns is not None:
         import capo_elastic_load_balancing_v2.types.load_balancer_arns
 
         out["load_balancer_arns"] = (
-            capo_elastic_load_balancing_v2.types.load_balancer_arns.deserialize_query(
+            capo_elastic_load_balancing_v2.types.load_balancer_arns._deserialize_query(
                 child_load_balancer_arns
             )
         )
@@ -185,7 +187,7 @@ def deserialize_query(el: Element) -> TargetGroup:
         import capo_elastic_load_balancing_v2.types.target_type_enum
 
         out["target_type"] = (
-            capo_elastic_load_balancing_v2.types.target_type_enum.deserialize_query(
+            capo_elastic_load_balancing_v2.types.target_type_enum._deserialize_query(
                 child_target_type
             )
         )
@@ -197,7 +199,7 @@ def deserialize_query(el: Element) -> TargetGroup:
         import capo_elastic_load_balancing_v2.types.target_group_ip_address_type_enum
 
         out["ip_address_type"] = (
-            capo_elastic_load_balancing_v2.types.target_group_ip_address_type_enum.deserialize_query(
+            capo_elastic_load_balancing_v2.types.target_group_ip_address_type_enum._deserialize_query(
                 child_ip_address_type
             )
         )
@@ -209,7 +211,7 @@ def deserialize_query(el: Element) -> TargetGroup:
         import capo_elastic_load_balancing_v2.types.quic_cid_encryption
 
         out["quic_cid_encryption"] = (
-            capo_elastic_load_balancing_v2.types.quic_cid_encryption.deserialize_query(
+            capo_elastic_load_balancing_v2.types.quic_cid_encryption._deserialize_query(
                 child_quic_cid_encryption
             )
         )

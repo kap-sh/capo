@@ -53,7 +53,7 @@ class CreateRepositoryCreationTemplateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateRepositoryCreationTemplateRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateRepositoryCreationTemplateRequest) -> dict:
     out: dict = {}
     out["prefix"] = value["prefix"]
     if "description" in value:
@@ -62,21 +62,21 @@ def serialize_aws_json_1_1(value: CreateRepositoryCreationTemplateRequest) -> di
         import capo_ecr.types.encryption_configuration_for_repository_creation_template
 
         out["encryptionConfiguration"] = (
-            capo_ecr.types.encryption_configuration_for_repository_creation_template.serialize_aws_json_1_1(
+            capo_ecr.types.encryption_configuration_for_repository_creation_template._serialize_aws_json_1_1(
                 value["encryption_configuration"]
             )
         )
     if "resource_tags" in value:
         import capo_ecr.types.tag_list
 
-        out["resourceTags"] = capo_ecr.types.tag_list.serialize_aws_json_1_1(
+        out["resourceTags"] = capo_ecr.types.tag_list._serialize_aws_json_1_1(
             value["resource_tags"]
         )
     if "image_tag_mutability" in value:
         import capo_ecr.types.image_tag_mutability
 
         out["imageTagMutability"] = (
-            capo_ecr.types.image_tag_mutability.serialize_aws_json_1_1(
+            capo_ecr.types.image_tag_mutability._serialize_aws_json_1_1(
                 value["image_tag_mutability"]
             )
         )
@@ -84,7 +84,7 @@ def serialize_aws_json_1_1(value: CreateRepositoryCreationTemplateRequest) -> di
         import capo_ecr.types.image_tag_mutability_exclusion_filters
 
         out["imageTagMutabilityExclusionFilters"] = (
-            capo_ecr.types.image_tag_mutability_exclusion_filters.serialize_aws_json_1_1(
+            capo_ecr.types.image_tag_mutability_exclusion_filters._serialize_aws_json_1_1(
                 value["image_tag_mutability_exclusion_filters"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_aws_json_1_1(value: CreateRepositoryCreationTemplateRequest) -> di
         out["lifecyclePolicy"] = value["lifecycle_policy"]
     import capo_ecr.types.rct_applied_for_list
 
-    out["appliedFor"] = capo_ecr.types.rct_applied_for_list.serialize_aws_json_1_1(
+    out["appliedFor"] = capo_ecr.types.rct_applied_for_list._serialize_aws_json_1_1(
         value["applied_for"]
     )
     if "custom_role_arn" in value:

@@ -19,7 +19,7 @@ class ProductionVariantCoreDumpConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProductionVariantCoreDumpConfig) -> dict:
+def _serialize_aws_json_1_1(value: ProductionVariantCoreDumpConfig) -> dict:
     out: dict = {}
     if "destination_s3_uri" in value:
         out["DestinationS3Uri"] = value["destination_s3_uri"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: ProductionVariantCoreDumpConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProductionVariantCoreDumpConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ProductionVariantCoreDumpConfig:
     out: ProductionVariantCoreDumpConfig = {}  # type: ignore[typeddict-item]
     if data.get("DestinationS3Uri") is not None:
         out["destination_s3_uri"] = data["DestinationS3Uri"]

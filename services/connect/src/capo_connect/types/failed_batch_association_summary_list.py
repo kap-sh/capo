@@ -11,7 +11,7 @@ FailedBatchAssociationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FailedBatchAssociationSummaryList:
+def _deserialize_json(data: list) -> FailedBatchAssociationSummaryList:
     import capo_connect.types.failed_batch_association_summary
 
     out: FailedBatchAssociationSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> FailedBatchAssociationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.failed_batch_association_summary.deserialize_json(item)
+            capo_connect.types.failed_batch_association_summary._deserialize_json(item)
         )
     return out

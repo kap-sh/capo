@@ -36,7 +36,7 @@ class StartContinuousExportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartContinuousExportResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartContinuousExportResponse:
     out: StartContinuousExportResponse = {}  # type: ignore[typeddict-item]
     if data.get("exportId") is not None:
         out["export_id"] = data["exportId"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> StartContinuousExportResponse:
         import capo_application_discovery_service.types.time_stamp
 
         out["start_time"] = (
-            capo_application_discovery_service.types.time_stamp.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.time_stamp._deserialize_aws_json_1_1(
                 data["startTime"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> StartContinuousExportResponse:
         import capo_application_discovery_service.types.data_source
 
         out["data_source"] = (
-            capo_application_discovery_service.types.data_source.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.data_source._deserialize_aws_json_1_1(
                 data["dataSource"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> StartContinuousExportResponse:
         import capo_application_discovery_service.types.schema_storage_config
 
         out["schema_storage_config"] = (
-            capo_application_discovery_service.types.schema_storage_config.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.schema_storage_config._deserialize_aws_json_1_1(
                 data["schemaStorageConfig"]
             )
         )

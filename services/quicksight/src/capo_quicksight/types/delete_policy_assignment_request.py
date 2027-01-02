@@ -23,6 +23,6 @@ class DeletePolicyAssignmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePolicyAssignmentRequest) -> dict:
+def _serialize_json(value: DeletePolicyAssignmentRequest) -> dict:
     out: dict = {}
     return out

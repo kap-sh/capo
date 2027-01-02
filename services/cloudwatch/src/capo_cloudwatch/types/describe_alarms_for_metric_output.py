@@ -16,13 +16,13 @@ class DescribeAlarmsForMetricOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeAlarmsForMetricOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeAlarmsForMetricOutput:
     out: DescribeAlarmsForMetricOutput = {}  # type: ignore[typeddict-item]
     if data.get("MetricAlarms") is not None:
         import capo_cloudwatch.types.metric_alarms
 
         out["metric_alarms"] = (
-            capo_cloudwatch.types.metric_alarms.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_alarms._deserialize_aws_json_1_0(
                 data["MetricAlarms"]
             )
         )
@@ -30,25 +30,25 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeAlarmsForMetricOutput:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeAlarmsForMetricOutput:
+def _deserialize_query(el: Element) -> DescribeAlarmsForMetricOutput:
     out: DescribeAlarmsForMetricOutput = {}  # type: ignore[typeddict-item]
     child_metric_alarms = el.find("MetricAlarms")
     if child_metric_alarms is not None:
         import capo_cloudwatch.types.metric_alarms
 
-        out["metric_alarms"] = capo_cloudwatch.types.metric_alarms.deserialize_query(
+        out["metric_alarms"] = capo_cloudwatch.types.metric_alarms._deserialize_query(
             child_metric_alarms
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeAlarmsForMetricOutput:
+def _deserialize_cbor(data: dict) -> DescribeAlarmsForMetricOutput:
     out: DescribeAlarmsForMetricOutput = {}  # type: ignore[typeddict-item]
     if data.get("MetricAlarms") is not None:
         import capo_cloudwatch.types.metric_alarms
 
-        out["metric_alarms"] = capo_cloudwatch.types.metric_alarms.deserialize_cbor(
+        out["metric_alarms"] = capo_cloudwatch.types.metric_alarms._deserialize_cbor(
             data["MetricAlarms"]
         )
     return out

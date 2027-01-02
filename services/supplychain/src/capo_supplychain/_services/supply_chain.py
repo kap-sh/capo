@@ -246,7 +246,7 @@ class SupplyChainClient:
         self.data_lake_namespace_resource = DataLakeNamespaceResource(self)
         self.instance_resource = InstanceResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[SupplyChainClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -326,7 +326,7 @@ class SupplyChainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataIntegrationEvent")
         )
         input_: capo_supplychain.types.get_data_integration_event_request.GetDataIntegrationEventRequest = {
@@ -390,7 +390,7 @@ class SupplyChainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataIntegrationFlowExecution")
         )
         input_: capo_supplychain.types.get_data_integration_flow_execution_request.GetDataIntegrationFlowExecutionRequest = {
@@ -460,7 +460,7 @@ class SupplyChainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataIntegrationEvents")
         )
         input_: capo_supplychain.types.list_data_integration_events_request.ListDataIntegrationEventsRequest = {
@@ -564,7 +564,7 @@ class SupplyChainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataIntegrationFlowExecutions")
         )
         input_: capo_supplychain.types.list_data_integration_flow_executions_request.ListDataIntegrationFlowExecutionsRequest = {
@@ -655,7 +655,7 @@ class SupplyChainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_supplychain.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -777,11 +777,11 @@ class SupplyChainClient:
         ) -> dict[str, Any]:
             import capo_supplychain.types.send_data_integration_event_request
 
-            return capo_supplychain.types.send_data_integration_event_request.redact_sensitive(
+            return capo_supplychain.types.send_data_integration_event_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SendDataIntegrationEvent", redact_input=_redact_input),
         )
@@ -850,7 +850,7 @@ class SupplyChainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_supplychain.types.tag_resource_request.TagResourceRequest = {
@@ -909,7 +909,7 @@ class SupplyChainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_supplychain.types.untag_resource_request.UntagResourceRequest = {
@@ -972,7 +972,7 @@ class SupplyChainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBillOfMaterialsImportJob")
         )
         input_: capo_supplychain.types.create_bill_of_materials_import_job_request.CreateBillOfMaterialsImportJobRequest = {
@@ -1037,7 +1037,7 @@ class SupplyChainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBillOfMaterialsImportJob")
         )
         input_: capo_supplychain.types.get_bill_of_materials_import_job_request.GetBillOfMaterialsImportJobRequest = {
@@ -1112,11 +1112,11 @@ class SupplyChainClient:
         ) -> dict[str, Any]:
             import capo_supplychain.types.create_data_integration_flow_request
 
-            return capo_supplychain.types.create_data_integration_flow_request.redact_sensitive(
+            return capo_supplychain.types.create_data_integration_flow_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateDataIntegrationFlow", redact_input=_redact_input),
         )
@@ -1186,11 +1186,11 @@ class SupplyChainClient:
         ) -> dict[str, Any]:
             import capo_supplychain.types.get_data_integration_flow_response
 
-            return capo_supplychain.types.get_data_integration_flow_response.redact_sensitive(
+            return capo_supplychain.types.get_data_integration_flow_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDataIntegrationFlow", redact_output=_redact_output),
         )
@@ -1270,7 +1270,7 @@ class SupplyChainClient:
         ) -> dict[str, Any]:
             import capo_supplychain.types.update_data_integration_flow_request
 
-            return capo_supplychain.types.update_data_integration_flow_request.redact_sensitive(
+            return capo_supplychain.types.update_data_integration_flow_request._redact_sensitive(
                 input_
             )
 
@@ -1279,11 +1279,11 @@ class SupplyChainClient:
         ) -> dict[str, Any]:
             import capo_supplychain.types.update_data_integration_flow_response
 
-            return capo_supplychain.types.update_data_integration_flow_response.redact_sensitive(
+            return capo_supplychain.types.update_data_integration_flow_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateDataIntegrationFlow",
@@ -1353,7 +1353,7 @@ class SupplyChainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataIntegrationFlow")
         )
         input_: capo_supplychain.types.delete_data_integration_flow_request.DeleteDataIntegrationFlowRequest = {
@@ -1423,11 +1423,11 @@ class SupplyChainClient:
         ) -> dict[str, Any]:
             import capo_supplychain.types.list_data_integration_flows_response
 
-            return capo_supplychain.types.list_data_integration_flows_response.redact_sensitive(
+            return capo_supplychain.types.list_data_integration_flows_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListDataIntegrationFlows", redact_output=_redact_output),
         )
@@ -1537,7 +1537,7 @@ class SupplyChainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataLakeDataset")
         )
         input_: capo_supplychain.types.create_data_lake_dataset_request.CreateDataLakeDatasetRequest = {
@@ -1610,7 +1610,7 @@ class SupplyChainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataLakeDataset")
         )
         input_: capo_supplychain.types.get_data_lake_dataset_request.GetDataLakeDatasetRequest = {
@@ -1679,7 +1679,7 @@ class SupplyChainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDataLakeDataset")
         )
         input_: capo_supplychain.types.update_data_lake_dataset_request.UpdateDataLakeDatasetRequest = {
@@ -1746,7 +1746,7 @@ class SupplyChainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataLakeDataset")
         )
         input_: capo_supplychain.types.delete_data_lake_dataset_request.DeleteDataLakeDatasetRequest = {
@@ -1817,7 +1817,7 @@ class SupplyChainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataLakeDatasets")
         )
         input_: capo_supplychain.types.list_data_lake_datasets_request.ListDataLakeDatasetsRequest = {
@@ -1916,7 +1916,7 @@ class SupplyChainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataLakeNamespace")
         )
         input_: capo_supplychain.types.create_data_lake_namespace_request.CreateDataLakeNamespaceRequest = {
@@ -1982,7 +1982,7 @@ class SupplyChainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataLakeNamespace")
         )
         input_: capo_supplychain.types.get_data_lake_namespace_request.GetDataLakeNamespaceRequest = {
@@ -2045,7 +2045,7 @@ class SupplyChainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDataLakeNamespace")
         )
         input_: capo_supplychain.types.update_data_lake_namespace_request.UpdateDataLakeNamespaceRequest = {
@@ -2106,7 +2106,7 @@ class SupplyChainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataLakeNamespace")
         )
         input_: capo_supplychain.types.delete_data_lake_namespace_request.DeleteDataLakeNamespaceRequest = {
@@ -2174,7 +2174,7 @@ class SupplyChainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataLakeNamespaces")
         )
         input_: capo_supplychain.types.list_data_lake_namespaces_request.ListDataLakeNamespacesRequest = {
@@ -2283,7 +2283,7 @@ class SupplyChainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInstance")
         )
         input_: capo_supplychain.types.create_instance_request.CreateInstanceRequest = {}
@@ -2353,7 +2353,7 @@ class SupplyChainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInstance")
         )
         input_: capo_supplychain.types.get_instance_request.GetInstanceRequest = {
@@ -2417,7 +2417,7 @@ class SupplyChainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateInstance")
         )
         input_: capo_supplychain.types.update_instance_request.UpdateInstanceRequest = {
@@ -2477,7 +2477,7 @@ class SupplyChainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInstance")
         )
         input_: capo_supplychain.types.delete_instance_request.DeleteInstanceRequest = {
@@ -2556,7 +2556,7 @@ class SupplyChainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInstances")
         )
         input_: capo_supplychain.types.list_instances_request.ListInstancesRequest = {}

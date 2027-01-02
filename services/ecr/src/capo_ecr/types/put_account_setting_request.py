@@ -17,7 +17,7 @@ class PutAccountSettingRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutAccountSettingRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutAccountSettingRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["value"] = value["value"]

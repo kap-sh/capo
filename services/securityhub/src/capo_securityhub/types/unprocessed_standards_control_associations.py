@@ -11,7 +11,7 @@ UnprocessedStandardsControlAssociations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UnprocessedStandardsControlAssociations:
+def _deserialize_json(data: list) -> UnprocessedStandardsControlAssociations:
     import capo_securityhub.types.unprocessed_standards_control_association
 
     out: UnprocessedStandardsControlAssociations = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> UnprocessedStandardsControlAssociations:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.unprocessed_standards_control_association.deserialize_json(
+            capo_securityhub.types.unprocessed_standards_control_association._deserialize_json(
                 item
             )
         )

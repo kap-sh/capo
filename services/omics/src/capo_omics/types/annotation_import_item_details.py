@@ -11,7 +11,7 @@ AnnotationImportItemDetails: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AnnotationImportItemDetails:
+def _deserialize_json(data: list) -> AnnotationImportItemDetails:
     import capo_omics.types.annotation_import_item_detail
 
     out: AnnotationImportItemDetails = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AnnotationImportItemDetails:
         if item is None:
             continue
         out.append(
-            capo_omics.types.annotation_import_item_detail.deserialize_json(item)
+            capo_omics.types.annotation_import_item_detail._deserialize_json(item)
         )
     return out

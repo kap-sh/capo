@@ -11,7 +11,7 @@ PerformanceInsightsMetricsDetails: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PerformanceInsightsMetricsDetails:
+def _deserialize_json(data: list) -> PerformanceInsightsMetricsDetails:
     import capo_devops_guru.types.performance_insights_metrics_detail
 
     out: PerformanceInsightsMetricsDetails = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> PerformanceInsightsMetricsDetails:
         if item is None:
             continue
         out.append(
-            capo_devops_guru.types.performance_insights_metrics_detail.deserialize_json(
+            capo_devops_guru.types.performance_insights_metrics_detail._deserialize_json(
                 item
             )
         )

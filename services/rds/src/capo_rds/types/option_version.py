@@ -19,7 +19,7 @@ class OptionVersion(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> OptionVersion:
+def _deserialize_query(el: Element) -> OptionVersion:
     out: OptionVersion = {}  # type: ignore[typeddict-item]
     child_version = el.find("Version")
     if child_version is not None:

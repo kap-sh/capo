@@ -42,7 +42,7 @@ class ActionInteraction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionInteraction) -> dict:
+def _serialize_json(value: ActionInteraction) -> dict:
     out: dict = {}
     out["actionId"] = value["action_id"]
     if "user_id" in value:
@@ -50,7 +50,7 @@ def serialize_json(value: ActionInteraction) -> dict:
     out["sessionId"] = value["session_id"]
     import capo_personalize_events.types.date
 
-    out["timestamp"] = capo_personalize_events.types.date.serialize_json(
+    out["timestamp"] = capo_personalize_events.types.date._serialize_json(
         value["timestamp"]
     )
     out["eventType"] = value["event_type"]
@@ -62,7 +62,7 @@ def serialize_json(value: ActionInteraction) -> dict:
         import capo_personalize_events.types.action_impression
 
         out["impression"] = (
-            capo_personalize_events.types.action_impression.serialize_json(
+            capo_personalize_events.types.action_impression._serialize_json(
                 value["impression"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: ActionInteraction) -> dict:
     return out
 
 
-def redact_sensitive(value: ActionInteraction) -> dict[str, Any]:
+def _redact_sensitive(value: ActionInteraction) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "action_id" in value:
         out["action_id"] = "*** Sensitive Data Redacted ***"
@@ -81,7 +81,7 @@ def redact_sensitive(value: ActionInteraction) -> dict[str, Any]:
         import capo_personalize_events.types.action_impression
 
         out["impression"] = (
-            capo_personalize_events.types.action_impression.redact_sensitive(
+            capo_personalize_events.types.action_impression._redact_sensitive(
                 value["impression"]
             )
         )

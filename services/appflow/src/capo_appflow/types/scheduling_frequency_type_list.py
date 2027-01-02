@@ -11,12 +11,12 @@ SchedulingFrequencyTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SchedulingFrequencyTypeList:
+def _deserialize_json(data: list) -> SchedulingFrequencyTypeList:
     import capo_appflow.types.schedule_frequency_type
 
     out: SchedulingFrequencyTypeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appflow.types.schedule_frequency_type.deserialize_json(item))
+        out.append(capo_appflow.types.schedule_frequency_type._deserialize_json(item))
     return out

@@ -22,7 +22,7 @@ class DeleteBackupPlanOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteBackupPlanOutput:
+def _deserialize_json(data: dict) -> DeleteBackupPlanOutput:
     out: DeleteBackupPlanOutput = {}  # type: ignore[typeddict-item]
     if data.get("BackupPlanId") is not None:
         out["backup_plan_id"] = data["BackupPlanId"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> DeleteBackupPlanOutput:
     if data.get("DeletionDate") is not None:
         import capo_backup.types.timestamp
 
-        out["deletion_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["deletion_date"] = capo_backup.types.timestamp._deserialize_json(
             data["DeletionDate"]
         )
     if data.get("VersionId") is not None:

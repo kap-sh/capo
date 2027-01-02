@@ -26,17 +26,17 @@ class GetSnapshotsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSnapshotsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetSnapshotsRequest) -> dict:
     out: dict = {}
     out["IndexId"] = value["index_id"]
     import capo_kendra.types.interval
 
-    out["Interval"] = capo_kendra.types.interval.serialize_aws_json_1_1(
+    out["Interval"] = capo_kendra.types.interval._serialize_aws_json_1_1(
         value["interval"]
     )
     import capo_kendra.types.metric_type
 
-    out["MetricType"] = capo_kendra.types.metric_type.serialize_aws_json_1_1(
+    out["MetricType"] = capo_kendra.types.metric_type._serialize_aws_json_1_1(
         value["metric_type"]
     )
     if "next_token" in value:

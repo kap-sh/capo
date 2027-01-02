@@ -12,5 +12,5 @@ KxDataviewStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> KxDataviewStatus:
+def _deserialize_json(data: str) -> KxDataviewStatus:
     return cast(KxDataviewStatus, data)

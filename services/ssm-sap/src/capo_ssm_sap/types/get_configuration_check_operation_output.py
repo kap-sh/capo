@@ -16,13 +16,13 @@ class GetConfigurationCheckOperationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetConfigurationCheckOperationOutput:
+def _deserialize_json(data: dict) -> GetConfigurationCheckOperationOutput:
     out: GetConfigurationCheckOperationOutput = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationCheckOperation") is not None:
         import capo_ssm_sap.types.configuration_check_operation
 
         out["configuration_check_operation"] = (
-            capo_ssm_sap.types.configuration_check_operation.deserialize_json(
+            capo_ssm_sap.types.configuration_check_operation._deserialize_json(
                 data["ConfigurationCheckOperation"]
             )
         )

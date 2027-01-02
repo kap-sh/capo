@@ -10,5 +10,5 @@ Trace: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Trace) -> str:
+def _serialize_json(value: Trace) -> str:
     return value

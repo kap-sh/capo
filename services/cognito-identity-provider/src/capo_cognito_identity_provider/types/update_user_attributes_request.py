@@ -24,12 +24,12 @@ class UpdateUserAttributesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateUserAttributesRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateUserAttributesRequest) -> dict:
     out: dict = {}
     import capo_cognito_identity_provider.types.attribute_list_type
 
     out["UserAttributes"] = (
-        capo_cognito_identity_provider.types.attribute_list_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.attribute_list_type._serialize_aws_json_1_1(
             value["user_attributes"]
         )
     )
@@ -38,20 +38,20 @@ def serialize_aws_json_1_1(value: UpdateUserAttributesRequest) -> dict:
         import capo_cognito_identity_provider.types.client_metadata_type
 
         out["ClientMetadata"] = (
-            capo_cognito_identity_provider.types.client_metadata_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.client_metadata_type._serialize_aws_json_1_1(
                 value["client_metadata"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateUserAttributesRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateUserAttributesRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_attributes" in value:
         import capo_cognito_identity_provider.types.attribute_list_type
 
         out["user_attributes"] = (
-            capo_cognito_identity_provider.types.attribute_list_type.redact_sensitive(
+            capo_cognito_identity_provider.types.attribute_list_type._redact_sensitive(
                 value["user_attributes"]
             )
         )

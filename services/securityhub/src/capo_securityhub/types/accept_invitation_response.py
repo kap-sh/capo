@@ -8,6 +8,6 @@ class AcceptInvitationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AcceptInvitationResponse:
+def _deserialize_json(data: dict) -> AcceptInvitationResponse:
     out: AcceptInvitationResponse = {}  # type: ignore[typeddict-item]
     return out

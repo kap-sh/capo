@@ -42,7 +42,7 @@ class CreateBotAliasRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBotAliasRequest) -> dict:
+def _serialize_json(value: CreateBotAliasRequest) -> dict:
     out: dict = {}
     out["botAliasName"] = value["bot_alias_name"]
     if "description" in value:
@@ -53,7 +53,7 @@ def serialize_json(value: CreateBotAliasRequest) -> dict:
         import capo_lex_models_v2.types.bot_alias_locale_settings_map
 
         out["botAliasLocaleSettings"] = (
-            capo_lex_models_v2.types.bot_alias_locale_settings_map.serialize_json(
+            capo_lex_models_v2.types.bot_alias_locale_settings_map._serialize_json(
                 value["bot_alias_locale_settings"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: CreateBotAliasRequest) -> dict:
         import capo_lex_models_v2.types.conversation_log_settings
 
         out["conversationLogSettings"] = (
-            capo_lex_models_v2.types.conversation_log_settings.serialize_json(
+            capo_lex_models_v2.types.conversation_log_settings._serialize_json(
                 value["conversation_log_settings"]
             )
         )
@@ -69,12 +69,12 @@ def serialize_json(value: CreateBotAliasRequest) -> dict:
         import capo_lex_models_v2.types.sentiment_analysis_settings
 
         out["sentimentAnalysisSettings"] = (
-            capo_lex_models_v2.types.sentiment_analysis_settings.serialize_json(
+            capo_lex_models_v2.types.sentiment_analysis_settings._serialize_json(
                 value["sentiment_analysis_settings"]
             )
         )
     if "tags" in value:
         import capo_lex_models_v2.types.tag_map
 
-        out["tags"] = capo_lex_models_v2.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_lex_models_v2.types.tag_map._serialize_json(value["tags"])
     return out

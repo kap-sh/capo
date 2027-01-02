@@ -17,16 +17,16 @@ class UsageDataSourceResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UsageDataSourceResult:
+def _deserialize_json(data: dict) -> UsageDataSourceResult:
     out: UsageDataSourceResult = {}  # type: ignore[typeddict-item]
     if data.get("dataSource") is not None:
         import capo_guardduty.types.data_source
 
-        out["data_source"] = capo_guardduty.types.data_source.deserialize_json(
+        out["data_source"] = capo_guardduty.types.data_source._deserialize_json(
             data["dataSource"]
         )
     if data.get("total") is not None:
         import capo_guardduty.types.total
 
-        out["total"] = capo_guardduty.types.total.deserialize_json(data["total"])
+        out["total"] = capo_guardduty.types.total._deserialize_json(data["total"])
     return out

@@ -11,9 +11,9 @@ SlackEntity: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SlackEntity) -> str:
+def _serialize_aws_json_1_1(value: SlackEntity) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SlackEntity:
+def _deserialize_aws_json_1_1(data: str) -> SlackEntity:
     return cast(SlackEntity, data)

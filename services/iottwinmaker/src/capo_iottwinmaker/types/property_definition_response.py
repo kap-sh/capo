@@ -42,12 +42,12 @@ class PropertyDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PropertyDefinitionResponse:
+def _deserialize_json(data: dict) -> PropertyDefinitionResponse:
     out: PropertyDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataType") is not None:
         import capo_iottwinmaker.types.data_type
 
-        out["data_type"] = capo_iottwinmaker.types.data_type.deserialize_json(
+        out["data_type"] = capo_iottwinmaker.types.data_type._deserialize_json(
             data["dataType"]
         )
     else:
@@ -83,13 +83,13 @@ def deserialize_json(data: dict) -> PropertyDefinitionResponse:
     if data.get("defaultValue") is not None:
         import capo_iottwinmaker.types.data_value
 
-        out["default_value"] = capo_iottwinmaker.types.data_value.deserialize_json(
+        out["default_value"] = capo_iottwinmaker.types.data_value._deserialize_json(
             data["defaultValue"]
         )
     if data.get("configuration") is not None:
         import capo_iottwinmaker.types.configuration
 
-        out["configuration"] = capo_iottwinmaker.types.configuration.deserialize_json(
+        out["configuration"] = capo_iottwinmaker.types.configuration._deserialize_json(
             data["configuration"]
         )
     if data.get("displayName") is not None:

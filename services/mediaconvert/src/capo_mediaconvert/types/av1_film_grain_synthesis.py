@@ -10,9 +10,9 @@ Av1FilmGrainSynthesis: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Av1FilmGrainSynthesis) -> str:
+def _serialize_json(value: Av1FilmGrainSynthesis) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Av1FilmGrainSynthesis:
+def _deserialize_json(data: str) -> Av1FilmGrainSynthesis:
     return cast(Av1FilmGrainSynthesis, data)

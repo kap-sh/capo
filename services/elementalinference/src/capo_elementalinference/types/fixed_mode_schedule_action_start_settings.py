@@ -14,25 +14,25 @@ class FixedModeScheduleActionStartSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FixedModeScheduleActionStartSettings) -> dict:
+def _serialize_json(value: FixedModeScheduleActionStartSettings) -> dict:
     out: dict = {}
     import capo_elementalinference.types._prelude.timestamp
 
     out["scheduledAt"] = (
-        capo_elementalinference.types._prelude.timestamp.serialize_json(
+        capo_elementalinference.types._prelude.timestamp._serialize_json(
             value["scheduled_at"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> FixedModeScheduleActionStartSettings:
+def _deserialize_json(data: dict) -> FixedModeScheduleActionStartSettings:
     out: FixedModeScheduleActionStartSettings = {}  # type: ignore[typeddict-item]
     if data.get("scheduledAt") is not None:
         import capo_elementalinference.types._prelude.timestamp
 
         out["scheduled_at"] = (
-            capo_elementalinference.types._prelude.timestamp.deserialize_json(
+            capo_elementalinference.types._prelude.timestamp._deserialize_json(
                 data["scheduledAt"]
             )
         )

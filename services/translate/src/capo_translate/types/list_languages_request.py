@@ -24,13 +24,13 @@ class ListLanguagesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListLanguagesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListLanguagesRequest) -> dict:
     out: dict = {}
     if "display_language_code" in value:
         import capo_translate.types.display_language_code
 
         out["DisplayLanguageCode"] = (
-            capo_translate.types.display_language_code.serialize_aws_json_1_1(
+            capo_translate.types.display_language_code._serialize_aws_json_1_1(
                 value["display_language_code"]
             )
         )
@@ -42,13 +42,13 @@ def serialize_aws_json_1_1(value: ListLanguagesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListLanguagesRequest) -> dict:
+def _serialize_cbor(value: ListLanguagesRequest) -> dict:
     out: dict = {}
     if "display_language_code" in value:
         import capo_translate.types.display_language_code
 
         out["DisplayLanguageCode"] = (
-            capo_translate.types.display_language_code.serialize_cbor(
+            capo_translate.types.display_language_code._serialize_cbor(
                 value["display_language_code"]
             )
         )

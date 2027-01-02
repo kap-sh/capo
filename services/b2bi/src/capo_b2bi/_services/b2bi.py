@@ -231,7 +231,7 @@ class b2biClient:
         self.profile = Profile(self)
         self.transformer = Transformer(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[b2biClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -312,7 +312,7 @@ class b2biClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateStarterMappingTemplate")
         )
         input_: capo_b2bi.types.create_starter_mapping_template_request.CreateStarterMappingTemplateRequest = {
@@ -372,7 +372,7 @@ class b2biClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GenerateMapping")
         )
         input_: capo_b2bi.types.generate_mapping_request.GenerateMappingRequest = {
@@ -430,7 +430,7 @@ class b2biClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTransformerJob")
         )
         input_: capo_b2bi.types.get_transformer_job_request.GetTransformerJobRequest = {
@@ -539,7 +539,7 @@ class b2biClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_b2bi.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -600,7 +600,7 @@ class b2biClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartTransformerJob")
         )
         input_: capo_b2bi.types.start_transformer_job_request.StartTransformerJobRequest = {
@@ -658,7 +658,7 @@ class b2biClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_b2bi.types.tag_resource_request.TagResourceRequest = {
@@ -715,7 +715,7 @@ class b2biClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TestConversion")
         )
         input_: capo_b2bi.types.test_conversion_request.TestConversionRequest = {
@@ -774,7 +774,7 @@ class b2biClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TestMapping")
         )
         input_: capo_b2bi.types.test_mapping_request.TestMappingRequest = {
@@ -847,7 +847,7 @@ class b2biClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TestParsing")
         )
         input_: capo_b2bi.types.test_parsing_request.TestParsingRequest = {
@@ -903,7 +903,7 @@ class b2biClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_b2bi.types.untag_resource_request.UntagResourceRequest = {
@@ -972,7 +972,7 @@ class b2biClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCapability")
         )
         input_: capo_b2bi.types.create_capability_request.CreateCapabilityRequest = {
@@ -1035,7 +1035,7 @@ class b2biClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCapability")
         )
         input_: capo_b2bi.types.get_capability_request.GetCapabilityRequest = {
@@ -1101,7 +1101,7 @@ class b2biClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCapability")
         )
         input_: capo_b2bi.types.update_capability_request.UpdateCapabilityRequest = {
@@ -1160,7 +1160,7 @@ class b2biClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCapability")
         )
         input_: capo_b2bi.types.delete_capability_request.DeleteCapabilityRequest = {
@@ -1215,7 +1215,7 @@ class b2biClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCapabilities")
         )
         input_: capo_b2bi.types.list_capabilities_request.ListCapabilitiesRequest = {}
@@ -1316,16 +1316,16 @@ class b2biClient:
         ) -> dict[str, Any]:
             import capo_b2bi.types.create_partnership_request
 
-            return capo_b2bi.types.create_partnership_request.redact_sensitive(input_)
+            return capo_b2bi.types.create_partnership_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_b2bi.types.create_partnership_response.CreatePartnershipResponse",
         ) -> dict[str, Any]:
             import capo_b2bi.types.create_partnership_response
 
-            return capo_b2bi.types.create_partnership_response.redact_sensitive(output)
+            return capo_b2bi.types.create_partnership_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreatePartnership",
@@ -1401,9 +1401,9 @@ class b2biClient:
         ) -> dict[str, Any]:
             import capo_b2bi.types.get_partnership_response
 
-            return capo_b2bi.types.get_partnership_response.redact_sensitive(output)
+            return capo_b2bi.types.get_partnership_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetPartnership", redact_output=_redact_output),
         )
@@ -1475,9 +1475,9 @@ class b2biClient:
         ) -> dict[str, Any]:
             import capo_b2bi.types.update_partnership_response
 
-            return capo_b2bi.types.update_partnership_response.redact_sensitive(output)
+            return capo_b2bi.types.update_partnership_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdatePartnership", redact_output=_redact_output),
         )
@@ -1537,7 +1537,7 @@ class b2biClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePartnership")
         )
         input_: capo_b2bi.types.delete_partnership_request.DeletePartnershipRequest = {
@@ -1595,7 +1595,7 @@ class b2biClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPartnerships")
         )
         input_: capo_b2bi.types.list_partnerships_request.ListPartnershipsRequest = {}
@@ -1696,16 +1696,16 @@ class b2biClient:
         ) -> dict[str, Any]:
             import capo_b2bi.types.create_profile_request
 
-            return capo_b2bi.types.create_profile_request.redact_sensitive(input_)
+            return capo_b2bi.types.create_profile_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_b2bi.types.create_profile_response.CreateProfileResponse",
         ) -> dict[str, Any]:
             import capo_b2bi.types.create_profile_response
 
-            return capo_b2bi.types.create_profile_response.redact_sensitive(output)
+            return capo_b2bi.types.create_profile_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateProfile",
@@ -1777,9 +1777,9 @@ class b2biClient:
         ) -> dict[str, Any]:
             import capo_b2bi.types.get_profile_response
 
-            return capo_b2bi.types.get_profile_response.redact_sensitive(output)
+            return capo_b2bi.types.get_profile_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetProfile", redact_output=_redact_output),
         )
@@ -1849,16 +1849,16 @@ class b2biClient:
         ) -> dict[str, Any]:
             import capo_b2bi.types.update_profile_request
 
-            return capo_b2bi.types.update_profile_request.redact_sensitive(input_)
+            return capo_b2bi.types.update_profile_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_b2bi.types.update_profile_response.UpdateProfileResponse",
         ) -> dict[str, Any]:
             import capo_b2bi.types.update_profile_response
 
-            return capo_b2bi.types.update_profile_response.redact_sensitive(output)
+            return capo_b2bi.types.update_profile_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateProfile",
@@ -1924,7 +1924,7 @@ class b2biClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProfile")
         )
         input_: capo_b2bi.types.delete_profile_request.DeleteProfileRequest = {
@@ -1979,7 +1979,7 @@ class b2biClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProfiles")
         )
         input_: capo_b2bi.types.list_profiles_request.ListProfilesRequest = {}
@@ -2087,7 +2087,7 @@ class b2biClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTransformer")
         )
         input_: capo_b2bi.types.create_transformer_request.CreateTransformerRequest = {
@@ -2162,7 +2162,7 @@ class b2biClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTransformer")
         )
         input_: capo_b2bi.types.get_transformer_request.GetTransformerRequest = {
@@ -2246,7 +2246,7 @@ class b2biClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTransformer")
         )
         input_: capo_b2bi.types.update_transformer_request.UpdateTransformerRequest = {
@@ -2319,7 +2319,7 @@ class b2biClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTransformer")
         )
         input_: capo_b2bi.types.delete_transformer_request.DeleteTransformerRequest = {
@@ -2374,7 +2374,7 @@ class b2biClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTransformers")
         )
         input_: capo_b2bi.types.list_transformers_request.ListTransformersRequest = {}

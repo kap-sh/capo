@@ -11,12 +11,14 @@ DependencyInsightsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DependencyInsightsList:
+def _deserialize_json(data: list) -> DependencyInsightsList:
     import capo_resiliencehubv2.types.dependency_insight
 
     out: DependencyInsightsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_resiliencehubv2.types.dependency_insight.deserialize_json(item))
+        out.append(
+            capo_resiliencehubv2.types.dependency_insight._deserialize_json(item)
+        )
     return out

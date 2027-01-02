@@ -42,7 +42,7 @@ class CreateBudgetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBudgetRequest) -> dict:
+def _serialize_json(value: CreateBudgetRequest) -> dict:
     out: dict = {}
     out["displayName"] = value["display_name"]
     if "description" in value:
@@ -50,7 +50,7 @@ def serialize_json(value: CreateBudgetRequest) -> dict:
     import capo_deadline.types.usage_tracking_resource
 
     out["usageTrackingResource"] = (
-        capo_deadline.types.usage_tracking_resource.serialize_json(
+        capo_deadline.types.usage_tracking_resource._serialize_json(
             value["usage_tracking_resource"]
         )
     )
@@ -65,29 +65,29 @@ def serialize_json(value: CreateBudgetRequest) -> dict:
     )
     import capo_deadline.types.budget_actions_to_add
 
-    out["actions"] = capo_deadline.types.budget_actions_to_add.serialize_json(
+    out["actions"] = capo_deadline.types.budget_actions_to_add._serialize_json(
         value["actions"]
     )
     import capo_deadline.types.budget_schedule
 
-    out["schedule"] = capo_deadline.types.budget_schedule.serialize_json(
+    out["schedule"] = capo_deadline.types.budget_schedule._serialize_json(
         value["schedule"]
     )
     if "tags" in value:
         import capo_deadline.types.tags
 
-        out["tags"] = capo_deadline.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_deadline.types.tags._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateBudgetRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateBudgetRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
     if "actions" in value:
         import capo_deadline.types.budget_actions_to_add
 
-        out["actions"] = capo_deadline.types.budget_actions_to_add.redact_sensitive(
+        out["actions"] = capo_deadline.types.budget_actions_to_add._redact_sensitive(
             value["actions"]
         )
     return out

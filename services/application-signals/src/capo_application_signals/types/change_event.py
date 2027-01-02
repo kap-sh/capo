@@ -34,13 +34,13 @@ class ChangeEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChangeEvent:
+def _deserialize_json(data: dict) -> ChangeEvent:
     out: ChangeEvent = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:
         import capo_application_signals.types._prelude.timestamp
 
         out["timestamp"] = (
-            capo_application_signals.types._prelude.timestamp.deserialize_json(
+            capo_application_signals.types._prelude.timestamp._deserialize_json(
                 data["Timestamp"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> ChangeEvent:
     if data.get("Entity") is not None:
         import capo_application_signals.types.attributes
 
-        out["entity"] = capo_application_signals.types.attributes.deserialize_json(
+        out["entity"] = capo_application_signals.types.attributes._deserialize_json(
             data["Entity"]
         )
     else:
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> ChangeEvent:
         import capo_application_signals.types.change_event_type
 
         out["change_event_type"] = (
-            capo_application_signals.types.change_event_type.deserialize_json(
+            capo_application_signals.types.change_event_type._deserialize_json(
                 data["ChangeEventType"]
             )
         )

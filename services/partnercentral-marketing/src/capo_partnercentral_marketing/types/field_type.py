@@ -46,12 +46,12 @@ FieldType: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> FieldType:
+def _deserialize_cbor(data: dict) -> FieldType:
     if data.get("Text") is not None:
         import capo_partnercentral_marketing.types.text_field_type
 
         return {
-            "Text": capo_partnercentral_marketing.types.text_field_type.deserialize_cbor(
+            "Text": capo_partnercentral_marketing.types.text_field_type._deserialize_cbor(
                 data["Text"]
             )
         }
@@ -59,7 +59,7 @@ def deserialize_cbor(data: dict) -> FieldType:
         import capo_partnercentral_marketing.types.rich_text_field_type
 
         return {
-            "RichText": capo_partnercentral_marketing.types.rich_text_field_type.deserialize_cbor(
+            "RichText": capo_partnercentral_marketing.types.rich_text_field_type._deserialize_cbor(
                 data["RichText"]
             )
         }
@@ -67,7 +67,7 @@ def deserialize_cbor(data: dict) -> FieldType:
         import capo_partnercentral_marketing.types.image_field_type
 
         return {
-            "Image": capo_partnercentral_marketing.types.image_field_type.deserialize_cbor(
+            "Image": capo_partnercentral_marketing.types.image_field_type._deserialize_cbor(
                 data["Image"]
             )
         }
@@ -75,7 +75,7 @@ def deserialize_cbor(data: dict) -> FieldType:
         import capo_partnercentral_marketing.types.asset_link_field_type
 
         return {
-            "AssetLink": capo_partnercentral_marketing.types.asset_link_field_type.deserialize_cbor(
+            "AssetLink": capo_partnercentral_marketing.types.asset_link_field_type._deserialize_cbor(
                 data["AssetLink"]
             )
         }
@@ -88,13 +88,13 @@ def deserialize_cbor(data: dict) -> FieldType:
         raise DeserializationError("FieldType: no recognized variant key")
 
 
-def redact_sensitive(value: FieldType) -> dict[str, Any]:
+def _redact_sensitive(value: FieldType) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "Text" in value:
         import capo_partnercentral_marketing.types.text_field_type
 
         out["Text"] = (
-            capo_partnercentral_marketing.types.text_field_type.redact_sensitive(
+            capo_partnercentral_marketing.types.text_field_type._redact_sensitive(
                 value["Text"]
             )
         )
@@ -102,7 +102,7 @@ def redact_sensitive(value: FieldType) -> dict[str, Any]:
         import capo_partnercentral_marketing.types.rich_text_field_type
 
         out["RichText"] = (
-            capo_partnercentral_marketing.types.rich_text_field_type.redact_sensitive(
+            capo_partnercentral_marketing.types.rich_text_field_type._redact_sensitive(
                 value["RichText"]
             )
         )

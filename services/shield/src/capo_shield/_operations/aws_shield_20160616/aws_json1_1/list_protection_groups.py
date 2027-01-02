@@ -33,15 +33,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalErrorException":
-            raise capo_shield.errors.internal_error_exception.InternalErrorException.from_aws_json_1_1(
+            raise capo_shield.errors.internal_error_exception.InternalErrorException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidPaginationTokenException":
-            raise capo_shield.errors.invalid_pagination_token_exception.InvalidPaginationTokenException.from_aws_json_1_1(
+            raise capo_shield.errors.invalid_pagination_token_exception.InvalidPaginationTokenException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_shield.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_shield.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_shield.types.list_protection_groups_response.ListProtectionGroupsResponse:
-    out: capo_shield.types.list_protection_groups_response.ListProtectionGroupsResponse = capo_shield.types.list_protection_groups_response.deserialize_aws_json_1_1(
+    out: capo_shield.types.list_protection_groups_response.ListProtectionGroupsResponse = capo_shield.types.list_protection_groups_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -60,7 +60,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_shield.types.list_protection_groups_response.ListProtectionGroupsResponse:
-    out: capo_shield.types.list_protection_groups_response.ListProtectionGroupsResponse = capo_shield.types.list_protection_groups_response.deserialize_aws_json_1_1(
+    out: capo_shield.types.list_protection_groups_response.ListProtectionGroupsResponse = capo_shield.types.list_protection_groups_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -111,7 +111,9 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSShield_20160616.ListProtectionGroups"
     body: bytes | None = json.dumps(
-        capo_shield.types.list_protection_groups_request.serialize_aws_json_1_1(input_),
+        capo_shield.types.list_protection_groups_request._serialize_aws_json_1_1(
+            input_
+        ),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

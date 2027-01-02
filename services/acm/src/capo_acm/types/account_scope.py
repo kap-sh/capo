@@ -22,36 +22,36 @@ class AccountScope(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccountScope) -> dict:
+def _serialize_aws_json_1_1(value: AccountScope) -> dict:
     out: dict = {}
     import capo_acm.types.account_scope_mode
 
-    out["Mode"] = capo_acm.types.account_scope_mode.serialize_aws_json_1_1(
+    out["Mode"] = capo_acm.types.account_scope_mode._serialize_aws_json_1_1(
         value["mode"]
     )
     if "organizational_unit_ids" in value:
         import capo_acm.types.organizational_unit_id_list
 
         out["OrganizationalUnitIds"] = (
-            capo_acm.types.organizational_unit_id_list.serialize_aws_json_1_1(
+            capo_acm.types.organizational_unit_id_list._serialize_aws_json_1_1(
                 value["organizational_unit_ids"]
             )
         )
     if "account_ids" in value:
         import capo_acm.types.account_id_list
 
-        out["AccountIds"] = capo_acm.types.account_id_list.serialize_aws_json_1_1(
+        out["AccountIds"] = capo_acm.types.account_id_list._serialize_aws_json_1_1(
             value["account_ids"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AccountScope:
+def _deserialize_aws_json_1_1(data: dict) -> AccountScope:
     out: AccountScope = {}  # type: ignore[typeddict-item]
     if data.get("Mode") is not None:
         import capo_acm.types.account_scope_mode
 
-        out["mode"] = capo_acm.types.account_scope_mode.deserialize_aws_json_1_1(
+        out["mode"] = capo_acm.types.account_scope_mode._deserialize_aws_json_1_1(
             data["Mode"]
         )
     else:
@@ -64,14 +64,14 @@ def deserialize_aws_json_1_1(data: dict) -> AccountScope:
         import capo_acm.types.organizational_unit_id_list
 
         out["organizational_unit_ids"] = (
-            capo_acm.types.organizational_unit_id_list.deserialize_aws_json_1_1(
+            capo_acm.types.organizational_unit_id_list._deserialize_aws_json_1_1(
                 data["OrganizationalUnitIds"]
             )
         )
     if data.get("AccountIds") is not None:
         import capo_acm.types.account_id_list
 
-        out["account_ids"] = capo_acm.types.account_id_list.deserialize_aws_json_1_1(
+        out["account_ids"] = capo_acm.types.account_id_list._deserialize_aws_json_1_1(
             data["AccountIds"]
         )
     return out

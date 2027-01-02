@@ -21,12 +21,12 @@ class TargetResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetResource) -> dict:
+def _serialize_json(value: TargetResource) -> dict:
     out: dict = {}
     import capo_networkflowmonitor.types.target_identifier
 
     out["targetIdentifier"] = (
-        capo_networkflowmonitor.types.target_identifier.serialize_json(
+        capo_networkflowmonitor.types.target_identifier._serialize_json(
             value["target_identifier"]
         )
     )
@@ -34,13 +34,13 @@ def serialize_json(value: TargetResource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TargetResource:
+def _deserialize_json(data: dict) -> TargetResource:
     out: TargetResource = {}  # type: ignore[typeddict-item]
     if data.get("targetIdentifier") is not None:
         import capo_networkflowmonitor.types.target_identifier
 
         out["target_identifier"] = (
-            capo_networkflowmonitor.types.target_identifier.deserialize_json(
+            capo_networkflowmonitor.types.target_identifier._deserialize_json(
                 data["targetIdentifier"]
             )
         )

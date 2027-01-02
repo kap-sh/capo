@@ -9,21 +9,21 @@ MemberAbilities: TypeAlias = list["capo_cleanrooms.types.member_ability.MemberAb
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemberAbilities) -> list:
+def _serialize_json(value: MemberAbilities) -> list:
     import capo_cleanrooms.types.member_ability
 
     out: list = []
     for item in value:
-        out.append(capo_cleanrooms.types.member_ability.serialize_json(item))
+        out.append(capo_cleanrooms.types.member_ability._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> MemberAbilities:
+def _deserialize_json(data: list) -> MemberAbilities:
     import capo_cleanrooms.types.member_ability
 
     out: MemberAbilities = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cleanrooms.types.member_ability.deserialize_json(item))
+        out.append(capo_cleanrooms.types.member_ability._deserialize_json(item))
     return out

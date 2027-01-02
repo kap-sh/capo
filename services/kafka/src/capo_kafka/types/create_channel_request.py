@@ -44,7 +44,7 @@ class CreateChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateChannelRequest) -> dict:
+def _serialize_json(value: CreateChannelRequest) -> dict:
     out: dict = {}
     if "channel_name" in value:
         out["channelName"] = value["channel_name"]
@@ -52,7 +52,7 @@ def serialize_json(value: CreateChannelRequest) -> dict:
         import capo_kafka.types.encryption_configuration
 
         out["encryptionConfiguration"] = (
-            capo_kafka.types.encryption_configuration.serialize_json(
+            capo_kafka.types.encryption_configuration._serialize_json(
                 value["encryption_configuration"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_json(value: CreateChannelRequest) -> dict:
         import capo_kafka.types.iceberg_destination_configuration
 
         out["icebergDestinationConfiguration"] = (
-            capo_kafka.types.iceberg_destination_configuration.serialize_json(
+            capo_kafka.types.iceberg_destination_configuration._serialize_json(
                 value["iceberg_destination_configuration"]
             )
         )
@@ -68,26 +68,26 @@ def serialize_json(value: CreateChannelRequest) -> dict:
         import capo_kafka.types.s3_destination_configuration
 
         out["s3DestinationConfiguration"] = (
-            capo_kafka.types.s3_destination_configuration.serialize_json(
+            capo_kafka.types.s3_destination_configuration._serialize_json(
                 value["s3_destination_configuration"]
             )
         )
     if "tags" in value:
         import capo_kafka.types.__map_of__string
 
-        out["tags"] = capo_kafka.types.__map_of__string.serialize_json(value["tags"])
+        out["tags"] = capo_kafka.types.__map_of__string._serialize_json(value["tags"])
     if "topic_configuration_list" in value:
         import capo_kafka.types.__list_of_topic_configuration
 
         out["topicConfigurationList"] = (
-            capo_kafka.types.__list_of_topic_configuration.serialize_json(
+            capo_kafka.types.__list_of_topic_configuration._serialize_json(
                 value["topic_configuration_list"]
             )
         )
     if "logging_info" in value:
         import capo_kafka.types.channel_logging_info
 
-        out["loggingInfo"] = capo_kafka.types.channel_logging_info.serialize_json(
+        out["loggingInfo"] = capo_kafka.types.channel_logging_info._serialize_json(
             value["logging_info"]
         )
     return out

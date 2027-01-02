@@ -24,7 +24,7 @@ class UpdateGatewayCapabilityConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateGatewayCapabilityConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateGatewayCapabilityConfigurationRequest) -> dict:
     out: dict = {}
     out["capabilityNamespace"] = value["capability_namespace"]
     out["capabilityConfiguration"] = value["capability_configuration"]

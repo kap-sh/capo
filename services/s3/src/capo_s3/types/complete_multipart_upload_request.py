@@ -91,19 +91,19 @@ class CompleteMultipartUploadRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: CompleteMultipartUploadRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     if "multipart_upload" in value:
         import capo_s3.types.completed_multipart_upload
 
-        capo_s3.types.completed_multipart_upload.serialize_xml(
+        capo_s3.types.completed_multipart_upload._serialize_xml(
             value["multipart_upload"], el, "CompleteMultipartUpload"
         )
 
 
-def redact_sensitive(value: CompleteMultipartUploadRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CompleteMultipartUploadRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sse_customer_key" in value:
         out["sse_customer_key"] = "*** Sensitive Data Redacted ***"

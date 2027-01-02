@@ -16,7 +16,7 @@ class DeleteAcmeExternalAccountBindingRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteAcmeExternalAccountBindingRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteAcmeExternalAccountBindingRequest) -> dict:
     out: dict = {}
     out["AcmeExternalAccountBindingArn"] = value["acme_external_account_binding_arn"]
     return out

@@ -34,25 +34,25 @@ class CreateLicenseManagerReportGeneratorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLicenseManagerReportGeneratorRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateLicenseManagerReportGeneratorRequest) -> dict:
     out: dict = {}
     out["ReportGeneratorName"] = value["report_generator_name"]
     import capo_license_manager.types.report_type_list
 
-    out["Type"] = capo_license_manager.types.report_type_list.serialize_aws_json_1_1(
+    out["Type"] = capo_license_manager.types.report_type_list._serialize_aws_json_1_1(
         value["type"]
     )
     import capo_license_manager.types.report_context
 
     out["ReportContext"] = (
-        capo_license_manager.types.report_context.serialize_aws_json_1_1(
+        capo_license_manager.types.report_context._serialize_aws_json_1_1(
             value["report_context"]
         )
     )
     import capo_license_manager.types.report_frequency
 
     out["ReportFrequency"] = (
-        capo_license_manager.types.report_frequency.serialize_aws_json_1_1(
+        capo_license_manager.types.report_frequency._serialize_aws_json_1_1(
             value["report_frequency"]
         )
     )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: CreateLicenseManagerReportGeneratorRequest) ->
     if "tags" in value:
         import capo_license_manager.types.tag_list
 
-        out["Tags"] = capo_license_manager.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_license_manager.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

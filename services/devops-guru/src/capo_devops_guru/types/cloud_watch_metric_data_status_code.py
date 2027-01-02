@@ -10,5 +10,5 @@ CloudWatchMetricDataStatusCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> CloudWatchMetricDataStatusCode:
+def _deserialize_json(data: str) -> CloudWatchMetricDataStatusCode:
     return cast(CloudWatchMetricDataStatusCode, data)

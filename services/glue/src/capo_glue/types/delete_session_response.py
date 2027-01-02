@@ -14,7 +14,7 @@ class DeleteSessionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteSessionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteSessionResponse:
     out: DeleteSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]

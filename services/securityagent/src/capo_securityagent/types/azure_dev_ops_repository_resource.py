@@ -20,7 +20,7 @@ class AzureDevOpsRepositoryResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureDevOpsRepositoryResource) -> dict:
+def _serialize_json(value: AzureDevOpsRepositoryResource) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["organization"] = value["organization"]

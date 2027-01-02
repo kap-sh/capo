@@ -38,7 +38,7 @@ class NeptuneSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NeptuneSettings) -> dict:
+def _serialize_aws_json_1_1(value: NeptuneSettings) -> dict:
     out: dict = {}
     if "service_access_role_arn" in value:
         out["ServiceAccessRoleArn"] = value["service_access_role_arn"]
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: NeptuneSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> NeptuneSettings:
+def _deserialize_aws_json_1_1(data: dict) -> NeptuneSettings:
     out: NeptuneSettings = {}  # type: ignore[typeddict-item]
     if data.get("ServiceAccessRoleArn") is not None:
         out["service_access_role_arn"] = data["ServiceAccessRoleArn"]

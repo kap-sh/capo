@@ -14,12 +14,12 @@ class SnowflakeMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SnowflakeMetadata:
+def _deserialize_json(data: dict) -> SnowflakeMetadata:
     out: SnowflakeMetadata = {}  # type: ignore[typeddict-item]
     if data.get("supportedRegions") is not None:
         import capo_appflow.types.region_list
 
-        out["supported_regions"] = capo_appflow.types.region_list.deserialize_json(
+        out["supported_regions"] = capo_appflow.types.region_list._deserialize_json(
             data["supportedRegions"]
         )
     return out

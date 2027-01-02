@@ -13,7 +13,7 @@ class ProviderIdNameSpaceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProviderIdNameSpaceConfiguration:
+def _deserialize_json(data: dict) -> ProviderIdNameSpaceConfiguration:
     out: ProviderIdNameSpaceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:
         out["description"] = data["description"]

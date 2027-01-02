@@ -6,18 +6,18 @@ GameServerGroupAction: TypeAlias = Literal["REPLACE_INSTANCE_TYPES",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GameServerGroupAction) -> str:
+def _serialize_aws_json_1_1(value: GameServerGroupAction) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> GameServerGroupAction:
+def _deserialize_aws_json_1_1(data: str) -> GameServerGroupAction:
     return cast(GameServerGroupAction, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GameServerGroupAction) -> str:
+def _serialize_cbor(value: GameServerGroupAction) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> GameServerGroupAction:
+def _deserialize_cbor(data: str) -> GameServerGroupAction:
     return cast(GameServerGroupAction, data)

@@ -16,13 +16,13 @@ class CreateConfiguredAudienceModelAssociationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateConfiguredAudienceModelAssociationOutput:
+def _deserialize_json(data: dict) -> CreateConfiguredAudienceModelAssociationOutput:
     out: CreateConfiguredAudienceModelAssociationOutput = {}  # type: ignore[typeddict-item]
     if data.get("configuredAudienceModelAssociation") is not None:
         import capo_cleanrooms.types.configured_audience_model_association
 
         out["configured_audience_model_association"] = (
-            capo_cleanrooms.types.configured_audience_model_association.deserialize_json(
+            capo_cleanrooms.types.configured_audience_model_association._deserialize_json(
                 data["configuredAudienceModelAssociation"]
             )
         )

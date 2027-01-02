@@ -33,6 +33,6 @@ class ListRecommendationResourcesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRecommendationResourcesRequest) -> dict:
+def _serialize_json(value: ListRecommendationResourcesRequest) -> dict:
     out: dict = {}
     return out

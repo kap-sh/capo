@@ -17,12 +17,12 @@ class ListRootsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListRootsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListRootsResponse:
     out: ListRootsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Roots") is not None:
         import capo_organizations.types.roots
 
-        out["roots"] = capo_organizations.types.roots.deserialize_aws_json_1_1(
+        out["roots"] = capo_organizations.types.roots._deserialize_aws_json_1_1(
             data["Roots"]
         )
     if data.get("NextToken") is not None:

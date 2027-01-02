@@ -53,7 +53,7 @@ class TaxRegistrationWithJurisdiction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TaxRegistrationWithJurisdiction:
+def _deserialize_json(data: dict) -> TaxRegistrationWithJurisdiction:
     out: TaxRegistrationWithJurisdiction = {}  # type: ignore[typeddict-item]
     if data.get("registrationId") is not None:
         out["registration_id"] = data["registrationId"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> TaxRegistrationWithJurisdiction:
         import capo_taxsettings.types.tax_registration_type
 
         out["registration_type"] = (
-            capo_taxsettings.types.tax_registration_type.deserialize_json(
+            capo_taxsettings.types.tax_registration_type._deserialize_json(
                 data["registrationType"]
             )
         )
@@ -80,8 +80,10 @@ def deserialize_json(data: dict) -> TaxRegistrationWithJurisdiction:
     if data.get("status") is not None:
         import capo_taxsettings.types.tax_registration_status
 
-        out["status"] = capo_taxsettings.types.tax_registration_status.deserialize_json(
-            data["status"]
+        out["status"] = (
+            capo_taxsettings.types.tax_registration_status._deserialize_json(
+                data["status"]
+            )
         )
     else:
         import typing
@@ -92,12 +94,12 @@ def deserialize_json(data: dict) -> TaxRegistrationWithJurisdiction:
     if data.get("sector") is not None:
         import capo_taxsettings.types.sector
 
-        out["sector"] = capo_taxsettings.types.sector.deserialize_json(data["sector"])
+        out["sector"] = capo_taxsettings.types.sector._deserialize_json(data["sector"])
     if data.get("taxDocumentMetadatas") is not None:
         import capo_taxsettings.types.tax_document_metadatas
 
         out["tax_document_metadatas"] = (
-            capo_taxsettings.types.tax_document_metadatas.deserialize_json(
+            capo_taxsettings.types.tax_document_metadatas._deserialize_json(
                 data["taxDocumentMetadatas"]
             )
         )
@@ -107,7 +109,7 @@ def deserialize_json(data: dict) -> TaxRegistrationWithJurisdiction:
         import capo_taxsettings.types.additional_info_response
 
         out["additional_tax_information"] = (
-            capo_taxsettings.types.additional_info_response.deserialize_json(
+            capo_taxsettings.types.additional_info_response._deserialize_json(
                 data["additionalTaxInformation"]
             )
         )
@@ -115,14 +117,14 @@ def deserialize_json(data: dict) -> TaxRegistrationWithJurisdiction:
         import capo_taxsettings.types.tax_registration_status_reason
 
         out["status_reason"] = (
-            capo_taxsettings.types.tax_registration_status_reason.deserialize_json(
+            capo_taxsettings.types.tax_registration_status_reason._deserialize_json(
                 data["statusReason"]
             )
         )
     if data.get("jurisdiction") is not None:
         import capo_taxsettings.types.jurisdiction
 
-        out["jurisdiction"] = capo_taxsettings.types.jurisdiction.deserialize_json(
+        out["jurisdiction"] = capo_taxsettings.types.jurisdiction._deserialize_json(
             data["jurisdiction"]
         )
     else:

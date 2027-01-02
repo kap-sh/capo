@@ -11,12 +11,12 @@ CapacityReservationsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CapacityReservationsList:
+def _deserialize_json(data: list) -> CapacityReservationsList:
     import capo_athena.types.capacity_reservation
 
     out: CapacityReservationsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_athena.types.capacity_reservation.deserialize_json(item))
+        out.append(capo_athena.types.capacity_reservation._deserialize_json(item))
     return out

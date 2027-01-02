@@ -74,7 +74,7 @@ class RcsAgentInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RcsAgentInformation:
+def _deserialize_aws_json_1_0(data: dict) -> RcsAgentInformation:
     out: RcsAgentInformation = {}  # type: ignore[typeddict-item]
     if data.get("RcsAgentArn") is not None:
         out["rcs_agent_arn"] = data["RcsAgentArn"]
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_0(data: dict) -> RcsAgentInformation:
         import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["CreatedTimestamp"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_0(data: dict) -> RcsAgentInformation:
         import capo_pinpoint_sms_voice_v2.types.rcs_event_type_list
 
         out["two_way_rcs_events_enabled"] = (
-            capo_pinpoint_sms_voice_v2.types.rcs_event_type_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.rcs_event_type_list._deserialize_aws_json_1_0(
                 data["TwoWayRcsEventsEnabled"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_aws_json_1_0(data: dict) -> RcsAgentInformation:
         import capo_pinpoint_sms_voice_v2.types.testing_agent_information
 
         out["testing_agent"] = (
-            capo_pinpoint_sms_voice_v2.types.testing_agent_information.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.testing_agent_information._deserialize_aws_json_1_0(
                 data["TestingAgent"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_aws_json_1_0(data: dict) -> RcsAgentInformation:
         import capo_pinpoint_sms_voice_v2.types.messaging_limits
 
         out["messaging_limits"] = (
-            capo_pinpoint_sms_voice_v2.types.messaging_limits.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.messaging_limits._deserialize_aws_json_1_0(
                 data["MessagingLimits"]
             )
         )

@@ -8,6 +8,6 @@ class ServiceInputSourcesUpdatedMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceInputSourcesUpdatedMetadata:
+def _deserialize_json(data: dict) -> ServiceInputSourcesUpdatedMetadata:
     out: ServiceInputSourcesUpdatedMetadata = {}  # type: ignore[typeddict-item]
     return out

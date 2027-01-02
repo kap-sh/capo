@@ -21,7 +21,7 @@ class ExtractedInformationValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExtractedInformationValue:
+def _deserialize_json(data: dict) -> ExtractedInformationValue:
     out: ExtractedInformationValue = {}  # type: ignore[typeddict-item]
     if data.get("Content") is not None:
         out["content"] = data["Content"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> ExtractedInformationValue:
         import capo_connect_contact_lens.types.points_of_interest
 
         out["points_of_interest"] = (
-            capo_connect_contact_lens.types.points_of_interest.deserialize_json(
+            capo_connect_contact_lens.types.points_of_interest._deserialize_json(
                 data["PointsOfInterest"]
             )
         )

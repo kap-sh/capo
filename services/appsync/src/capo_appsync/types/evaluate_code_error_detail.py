@@ -17,14 +17,14 @@ class EvaluateCodeErrorDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluateCodeErrorDetail:
+def _deserialize_json(data: dict) -> EvaluateCodeErrorDetail:
     out: EvaluateCodeErrorDetail = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
     if data.get("codeErrors") is not None:
         import capo_appsync.types.code_errors
 
-        out["code_errors"] = capo_appsync.types.code_errors.deserialize_json(
+        out["code_errors"] = capo_appsync.types.code_errors._deserialize_json(
             data["codeErrors"]
         )
     return out

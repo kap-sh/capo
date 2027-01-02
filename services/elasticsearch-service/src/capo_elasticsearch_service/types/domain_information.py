@@ -17,7 +17,7 @@ class DomainInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainInformation) -> dict:
+def _serialize_json(value: DomainInformation) -> dict:
     out: dict = {}
     if "owner_id" in value:
         out["OwnerId"] = value["owner_id"]
@@ -27,7 +27,7 @@ def serialize_json(value: DomainInformation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DomainInformation:
+def _deserialize_json(data: dict) -> DomainInformation:
     out: DomainInformation = {}  # type: ignore[typeddict-item]
     if data.get("OwnerId") is not None:
         out["owner_id"] = data["OwnerId"]

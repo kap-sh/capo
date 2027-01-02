@@ -14,7 +14,7 @@ class UpdateCustomActionResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateCustomActionResult:
+def _deserialize_json(data: dict) -> UpdateCustomActionResult:
     out: UpdateCustomActionResult = {}  # type: ignore[typeddict-item]
     if data.get("CustomActionArn") is not None:
         out["custom_action_arn"] = data["CustomActionArn"]

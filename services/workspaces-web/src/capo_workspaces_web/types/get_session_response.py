@@ -14,23 +14,23 @@ class GetSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSessionResponse:
+def _deserialize_json(data: dict) -> GetSessionResponse:
     out: GetSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("session") is not None:
         import capo_workspaces_web.types.session
 
-        out["session"] = capo_workspaces_web.types.session.deserialize_json(
+        out["session"] = capo_workspaces_web.types.session._deserialize_json(
             data["session"]
         )
     return out
 
 
-def redact_sensitive(value: GetSessionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetSessionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "session" in value:
         import capo_workspaces_web.types.session
 
-        out["session"] = capo_workspaces_web.types.session.redact_sensitive(
+        out["session"] = capo_workspaces_web.types.session._redact_sensitive(
             value["session"]
         )
     return out

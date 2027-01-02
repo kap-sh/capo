@@ -13,10 +13,12 @@ class GetDbNodeOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetDbNodeOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetDbNodeOutput:
     out: GetDbNodeOutput = {}  # type: ignore[typeddict-item]
     if data.get("dbNode") is not None:
         import capo_odb.types.db_node
 
-        out["db_node"] = capo_odb.types.db_node.deserialize_aws_json_1_0(data["dbNode"])
+        out["db_node"] = capo_odb.types.db_node._deserialize_aws_json_1_0(
+            data["dbNode"]
+        )
     return out

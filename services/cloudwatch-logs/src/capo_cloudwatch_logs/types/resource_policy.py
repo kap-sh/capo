@@ -33,7 +33,7 @@ class ResourcePolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResourcePolicy:
+def _deserialize_aws_json_1_1(data: dict) -> ResourcePolicy:
     out: ResourcePolicy = {}  # type: ignore[typeddict-item]
     if data.get("policyName") is not None:
         out["policy_name"] = data["policyName"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourcePolicy:
         import capo_cloudwatch_logs.types.policy_scope
 
         out["policy_scope"] = (
-            capo_cloudwatch_logs.types.policy_scope.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.policy_scope._deserialize_aws_json_1_1(
                 data["policyScope"]
             )
         )

@@ -25,7 +25,7 @@ class ProcessDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProcessDetails) -> dict:
+def _serialize_json(value: ProcessDetails) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -42,7 +42,7 @@ def serialize_json(value: ProcessDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ProcessDetails:
+def _deserialize_json(data: dict) -> ProcessDetails:
     out: ProcessDetails = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

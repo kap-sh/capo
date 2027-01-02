@@ -11,20 +11,22 @@ StandbyWorkspacesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StandbyWorkspacesList) -> list:
+def _serialize_aws_json_1_1(value: StandbyWorkspacesList) -> list:
     import capo_workspaces.types.standby_workspace
 
     out: list = []
     for item in value:
-        out.append(capo_workspaces.types.standby_workspace.serialize_aws_json_1_1(item))
+        out.append(
+            capo_workspaces.types.standby_workspace._serialize_aws_json_1_1(item)
+        )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StandbyWorkspacesList) -> list:
+def _serialize_cbor(value: StandbyWorkspacesList) -> list:
     import capo_workspaces.types.standby_workspace
 
     out: list = []
     for item in value:
-        out.append(capo_workspaces.types.standby_workspace.serialize_cbor(item))
+        out.append(capo_workspaces.types.standby_workspace._serialize_cbor(item))
     return out

@@ -29,7 +29,7 @@ class InvoicePDF(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InvoicePDF:
+def _deserialize_aws_json_1_0(data: dict) -> InvoicePDF:
     out: InvoicePDF = {}  # type: ignore[typeddict-item]
     if data.get("InvoiceId") is not None:
         out["invoice_id"] = data["InvoiceId"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvoicePDF:
         import capo_invoicing.types._prelude.timestamp
 
         out["document_url_expiration_date"] = (
-            capo_invoicing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_invoicing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["DocumentUrlExpirationDate"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvoicePDF:
         import capo_invoicing.types.supplemental_documents
 
         out["supplemental_documents"] = (
-            capo_invoicing.types.supplemental_documents.deserialize_aws_json_1_0(
+            capo_invoicing.types.supplemental_documents._deserialize_aws_json_1_0(
                 data["SupplementalDocuments"]
             )
         )

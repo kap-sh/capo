@@ -30,7 +30,7 @@ class GeocodeQueryComponents(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeocodeQueryComponents) -> dict:
+def _serialize_json(value: GeocodeQueryComponents) -> dict:
     out: dict = {}
     if "country" in value:
         out["Country"] = value["country"]
@@ -51,7 +51,7 @@ def serialize_json(value: GeocodeQueryComponents) -> dict:
     return out
 
 
-def redact_sensitive(value: GeocodeQueryComponents) -> dict[str, Any]:
+def _redact_sensitive(value: GeocodeQueryComponents) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "country" in value:
         out["country"] = "*** Sensitive Data Redacted ***"

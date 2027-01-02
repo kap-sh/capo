@@ -29,7 +29,7 @@ class BackendAPIAppSyncAuthSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackendAPIAppSyncAuthSettings) -> dict:
+def _serialize_json(value: BackendAPIAppSyncAuthSettings) -> dict:
     out: dict = {}
     if "cognito_user_pool_id" in value:
         out["cognitoUserPoolId"] = value["cognito_user_pool_id"]
@@ -58,7 +58,7 @@ def serialize_json(value: BackendAPIAppSyncAuthSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BackendAPIAppSyncAuthSettings:
+def _deserialize_json(data: dict) -> BackendAPIAppSyncAuthSettings:
     out: BackendAPIAppSyncAuthSettings = {}  # type: ignore[typeddict-item]
     if data.get("cognitoUserPoolId") is not None:
         out["cognito_user_pool_id"] = data["cognitoUserPoolId"]

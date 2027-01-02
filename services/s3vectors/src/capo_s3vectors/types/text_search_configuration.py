@@ -20,25 +20,25 @@ class TextSearchConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextSearchConfiguration) -> dict:
+def _serialize_json(value: TextSearchConfiguration) -> dict:
     out: dict = {}
     out["metadataKey"] = value["metadata_key"]
     if "language" in value:
         import capo_s3vectors.types.language_code
 
-        out["language"] = capo_s3vectors.types.language_code.serialize_json(
+        out["language"] = capo_s3vectors.types.language_code._serialize_json(
             value["language"]
         )
     if "status" in value:
         import capo_s3vectors.types.analyzer_status
 
-        out["status"] = capo_s3vectors.types.analyzer_status.serialize_json(
+        out["status"] = capo_s3vectors.types.analyzer_status._serialize_json(
             value["status"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TextSearchConfiguration:
+def _deserialize_json(data: dict) -> TextSearchConfiguration:
     out: TextSearchConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("metadataKey") is not None:
         out["metadata_key"] = data["metadataKey"]
@@ -47,13 +47,13 @@ def deserialize_json(data: dict) -> TextSearchConfiguration:
     if data.get("language") is not None:
         import capo_s3vectors.types.language_code
 
-        out["language"] = capo_s3vectors.types.language_code.deserialize_json(
+        out["language"] = capo_s3vectors.types.language_code._deserialize_json(
             data["language"]
         )
     if data.get("status") is not None:
         import capo_s3vectors.types.analyzer_status
 
-        out["status"] = capo_s3vectors.types.analyzer_status.deserialize_json(
+        out["status"] = capo_s3vectors.types.analyzer_status._deserialize_json(
             data["status"]
         )
     return out

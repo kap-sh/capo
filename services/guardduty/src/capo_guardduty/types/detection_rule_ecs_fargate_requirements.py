@@ -16,7 +16,7 @@ class DetectionRuleEcsFargateRequirements(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DetectionRuleEcsFargateRequirements:
+def _deserialize_json(data: dict) -> DetectionRuleEcsFargateRequirements:
     out: DetectionRuleEcsFargateRequirements = {}  # type: ignore[typeddict-item]
     if data.get("minAgentVersion") is not None:
         out["min_agent_version"] = data["minAgentVersion"]

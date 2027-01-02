@@ -14,13 +14,13 @@ class AutomatedReasoningPolicyDeleteTypeAnnotation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyDeleteTypeAnnotation) -> dict:
+def _serialize_json(value: AutomatedReasoningPolicyDeleteTypeAnnotation) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     return out
 
 
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyDeleteTypeAnnotation:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyDeleteTypeAnnotation:
     out: AutomatedReasoningPolicyDeleteTypeAnnotation = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyDeleteTypeAnnotation
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AutomatedReasoningPolicyDeleteTypeAnnotation,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

@@ -9,5 +9,5 @@ SearchNearbyIntendedUse: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchNearbyIntendedUse) -> str:
+def _serialize_json(value: SearchNearbyIntendedUse) -> str:
     return value

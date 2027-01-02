@@ -11,12 +11,14 @@ CompatibleVersionsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CompatibleVersionsList:
+def _deserialize_json(data: list) -> CompatibleVersionsList:
     import capo_opensearch.types.compatible_versions_map
 
     out: CompatibleVersionsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_opensearch.types.compatible_versions_map.deserialize_json(item))
+        out.append(
+            capo_opensearch.types.compatible_versions_map._deserialize_json(item)
+        )
     return out

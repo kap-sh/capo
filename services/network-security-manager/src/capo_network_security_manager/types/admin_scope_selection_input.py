@@ -21,13 +21,13 @@ class AdminScopeSelectionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdminScopeSelectionInput) -> dict:
+def _serialize_json(value: AdminScopeSelectionInput) -> dict:
     out: dict = {}
     if "accounts" in value:
         import capo_network_security_manager.types.account_id_list
 
         out["accounts"] = (
-            capo_network_security_manager.types.account_id_list.serialize_json(
+            capo_network_security_manager.types.account_id_list._serialize_json(
                 value["accounts"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: AdminScopeSelectionInput) -> dict:
         import capo_network_security_manager.types.organizational_unit_id_list
 
         out["organizationalUnits"] = (
-            capo_network_security_manager.types.organizational_unit_id_list.serialize_json(
+            capo_network_security_manager.types.organizational_unit_id_list._serialize_json(
                 value["organizational_units"]
             )
         )

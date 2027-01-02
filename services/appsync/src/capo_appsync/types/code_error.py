@@ -19,7 +19,7 @@ class CodeError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CodeError:
+def _deserialize_json(data: dict) -> CodeError:
     out: CodeError = {}  # type: ignore[typeddict-item]
     if data.get("errorType") is not None:
         out["error_type"] = data["errorType"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> CodeError:
     if data.get("location") is not None:
         import capo_appsync.types.code_error_location
 
-        out["location"] = capo_appsync.types.code_error_location.deserialize_json(
+        out["location"] = capo_appsync.types.code_error_location._deserialize_json(
             data["location"]
         )
     return out

@@ -17,7 +17,7 @@ class DeleteAgreementRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteAgreementRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteAgreementRequest) -> dict:
     out: dict = {}
     out["AgreementId"] = value["agreement_id"]
     out["ServerId"] = value["server_id"]

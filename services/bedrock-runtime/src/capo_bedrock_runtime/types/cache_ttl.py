@@ -10,9 +10,9 @@ CacheTTL: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CacheTTL) -> str:
+def _serialize_json(value: CacheTTL) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CacheTTL:
+def _deserialize_json(data: str) -> CacheTTL:
     return cast(CacheTTL, data)

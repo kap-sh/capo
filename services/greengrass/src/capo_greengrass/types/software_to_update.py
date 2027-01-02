@@ -10,5 +10,5 @@ SoftwareToUpdate: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SoftwareToUpdate) -> str:
+def _serialize_json(value: SoftwareToUpdate) -> str:
     return value

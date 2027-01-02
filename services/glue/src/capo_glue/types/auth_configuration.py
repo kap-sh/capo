@@ -29,12 +29,12 @@ class AuthConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AuthConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> AuthConfiguration:
     out: AuthConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AuthenticationType") is not None:
         import capo_glue.types.property
 
-        out["authentication_type"] = capo_glue.types.property.deserialize_aws_json_1_1(
+        out["authentication_type"] = capo_glue.types.property._deserialize_aws_json_1_1(
             data["AuthenticationType"]
         )
     else:
@@ -42,14 +42,14 @@ def deserialize_aws_json_1_1(data: dict) -> AuthConfiguration:
     if data.get("SecretArn") is not None:
         import capo_glue.types.property
 
-        out["secret_arn"] = capo_glue.types.property.deserialize_aws_json_1_1(
+        out["secret_arn"] = capo_glue.types.property._deserialize_aws_json_1_1(
             data["SecretArn"]
         )
     if data.get("OAuth2Properties") is not None:
         import capo_glue.types.properties_map
 
         out["o_auth2_properties"] = (
-            capo_glue.types.properties_map.deserialize_aws_json_1_1(
+            capo_glue.types.properties_map._deserialize_aws_json_1_1(
                 data["OAuth2Properties"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> AuthConfiguration:
         import capo_glue.types.properties_map
 
         out["basic_authentication_properties"] = (
-            capo_glue.types.properties_map.deserialize_aws_json_1_1(
+            capo_glue.types.properties_map._deserialize_aws_json_1_1(
                 data["BasicAuthenticationProperties"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> AuthConfiguration:
         import capo_glue.types.properties_map
 
         out["custom_authentication_properties"] = (
-            capo_glue.types.properties_map.deserialize_aws_json_1_1(
+            capo_glue.types.properties_map._deserialize_aws_json_1_1(
                 data["CustomAuthenticationProperties"]
             )
         )

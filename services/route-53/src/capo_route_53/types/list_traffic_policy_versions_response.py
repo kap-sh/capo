@@ -26,13 +26,13 @@ class ListTrafficPolicyVersionsResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListTrafficPolicyVersionsResponse:
+def _deserialize_xml(el: Element) -> ListTrafficPolicyVersionsResponse:
     out: ListTrafficPolicyVersionsResponse = {}  # type: ignore[typeddict-item]
     child_traffic_policies = el.find("TrafficPolicies")
     if child_traffic_policies is not None:
         import capo_route_53.types.traffic_policies
 
-        out["traffic_policies"] = capo_route_53.types.traffic_policies.deserialize_xml(
+        out["traffic_policies"] = capo_route_53.types.traffic_policies._deserialize_xml(
             child_traffic_policies
         )
     else:

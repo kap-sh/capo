@@ -14,7 +14,7 @@ class PutInvocationStepResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutInvocationStepResponse:
+def _deserialize_json(data: dict) -> PutInvocationStepResponse:
     out: PutInvocationStepResponse = {}  # type: ignore[typeddict-item]
     if data.get("invocationStepId") is not None:
         out["invocation_step_id"] = data["invocationStepId"]

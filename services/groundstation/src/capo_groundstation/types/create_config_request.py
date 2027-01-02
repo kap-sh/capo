@@ -20,16 +20,16 @@ class CreateConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConfigRequest) -> dict:
+def _serialize_json(value: CreateConfigRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_groundstation.types.config_type_data
 
-    out["configData"] = capo_groundstation.types.config_type_data.serialize_json(
+    out["configData"] = capo_groundstation.types.config_type_data._serialize_json(
         value["config_data"]
     )
     if "tags" in value:
         import capo_groundstation.types.tags_map
 
-        out["tags"] = capo_groundstation.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_groundstation.types.tags_map._serialize_json(value["tags"])
     return out

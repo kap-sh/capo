@@ -19,32 +19,32 @@ class CommandParameterValueCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommandParameterValueCondition) -> dict:
+def _serialize_json(value: CommandParameterValueCondition) -> dict:
     out: dict = {}
     import capo_iot.types.command_parameter_value_comparison_operator
 
     out["comparisonOperator"] = (
-        capo_iot.types.command_parameter_value_comparison_operator.serialize_json(
+        capo_iot.types.command_parameter_value_comparison_operator._serialize_json(
             value["comparison_operator"]
         )
     )
     import capo_iot.types.command_parameter_value_comparison_operand
 
     out["operand"] = (
-        capo_iot.types.command_parameter_value_comparison_operand.serialize_json(
+        capo_iot.types.command_parameter_value_comparison_operand._serialize_json(
             value["operand"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> CommandParameterValueCondition:
+def _deserialize_json(data: dict) -> CommandParameterValueCondition:
     out: CommandParameterValueCondition = {}  # type: ignore[typeddict-item]
     if data.get("comparisonOperator") is not None:
         import capo_iot.types.command_parameter_value_comparison_operator
 
         out["comparison_operator"] = (
-            capo_iot.types.command_parameter_value_comparison_operator.deserialize_json(
+            capo_iot.types.command_parameter_value_comparison_operator._deserialize_json(
                 data["comparisonOperator"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> CommandParameterValueCondition:
         import capo_iot.types.command_parameter_value_comparison_operand
 
         out["operand"] = (
-            capo_iot.types.command_parameter_value_comparison_operand.deserialize_json(
+            capo_iot.types.command_parameter_value_comparison_operand._deserialize_json(
                 data["operand"]
             )
         )

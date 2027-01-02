@@ -35,7 +35,7 @@ class TestCase(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TestCase:
+def _deserialize_aws_json_1_1(data: dict) -> TestCase:
     out: TestCase = {}  # type: ignore[typeddict-item]
     if data.get("reportArn") is not None:
         out["report_arn"] = data["reportArn"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> TestCase:
     if data.get("expired") is not None:
         import capo_codebuild.types.timestamp
 
-        out["expired"] = capo_codebuild.types.timestamp.deserialize_aws_json_1_1(
+        out["expired"] = capo_codebuild.types.timestamp._deserialize_aws_json_1_1(
             data["expired"]
         )
     if data.get("testSuiteName") is not None:
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> TestCase:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TestCase:
+def _deserialize_cbor(data: dict) -> TestCase:
     out: TestCase = {}  # type: ignore[typeddict-item]
     if data.get("reportArn") is not None:
         out["report_arn"] = data["reportArn"]
@@ -82,7 +82,7 @@ def deserialize_cbor(data: dict) -> TestCase:
     if data.get("expired") is not None:
         import capo_codebuild.types.timestamp
 
-        out["expired"] = capo_codebuild.types.timestamp.deserialize_cbor(
+        out["expired"] = capo_codebuild.types.timestamp._deserialize_cbor(
             data["expired"]
         )
     if data.get("testSuiteName") is not None:

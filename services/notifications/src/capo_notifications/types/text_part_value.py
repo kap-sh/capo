@@ -22,7 +22,7 @@ class TextPartValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TextPartValue:
+def _deserialize_json(data: dict) -> TextPartValue:
     out: TextPartValue = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> TextPartValue:
         import capo_notifications.types.text_by_locale
 
         out["text_by_locale"] = (
-            capo_notifications.types.text_by_locale.deserialize_json(
+            capo_notifications.types.text_by_locale._deserialize_json(
                 data["textByLocale"]
             )
         )

@@ -19,7 +19,7 @@ class ChatOutput(TypedDict, closed=True):
     """<p>The updated sequence number for this session. Pass this value as <code>expectedSequenceNumber</code> on your next call.</p>"""
 
 
-def redact_sensitive(value: ChatOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ChatOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "event_stream" in value:
         out["event_stream"] = "*** Streaming Data Redacted ***"

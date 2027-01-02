@@ -14,12 +14,12 @@ class ConfigureTagsForOrganizationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfigureTagsForOrganizationRequest) -> dict:
+def _serialize_aws_json_1_1(value: ConfigureTagsForOrganizationRequest) -> dict:
     out: dict = {}
     import capo_health.types.configure_tags_for_organization_tag_key_list
 
     out["tagKeys"] = (
-        capo_health.types.configure_tags_for_organization_tag_key_list.serialize_aws_json_1_1(
+        capo_health.types.configure_tags_for_organization_tag_key_list._serialize_aws_json_1_1(
             value["tag_keys"]
         )
     )
@@ -27,12 +27,12 @@ def serialize_aws_json_1_1(value: ConfigureTagsForOrganizationRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConfigureTagsForOrganizationRequest) -> dict:
+def _serialize_cbor(value: ConfigureTagsForOrganizationRequest) -> dict:
     out: dict = {}
     import capo_health.types.configure_tags_for_organization_tag_key_list
 
     out["tagKeys"] = (
-        capo_health.types.configure_tags_for_organization_tag_key_list.serialize_cbor(
+        capo_health.types.configure_tags_for_organization_tag_key_list._serialize_cbor(
             value["tag_keys"]
         )
     )

@@ -35,19 +35,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidRequestException":
-            raise capo_iot.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_iot.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_iot.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_iot.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_iot.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_iot.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_iot.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_iot.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case _:
@@ -59,7 +59,7 @@ def handle_response(
 ) -> (
     capo_iot.types.list_job_executions_for_job_response.ListJobExecutionsForJobResponse
 ):
-    out: capo_iot.types.list_job_executions_for_job_response.ListJobExecutionsForJobResponse = capo_iot.types.list_job_executions_for_job_response.deserialize_json(
+    out: capo_iot.types.list_job_executions_for_job_response.ListJobExecutionsForJobResponse = capo_iot.types.list_job_executions_for_job_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -70,7 +70,7 @@ async def async_handle_response(
 ) -> (
     capo_iot.types.list_job_executions_for_job_response.ListJobExecutionsForJobResponse
 ):
-    out: capo_iot.types.list_job_executions_for_job_response.ListJobExecutionsForJobResponse = capo_iot.types.list_job_executions_for_job_response.deserialize_json(
+    out: capo_iot.types.list_job_executions_for_job_response.ListJobExecutionsForJobResponse = capo_iot.types.list_job_executions_for_job_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -125,7 +125,7 @@ def build_request(
         params.append(
             (
                 "status",
-                capo_iot.types.job_execution_status.serialize_json(input_["status"]),
+                capo_iot.types.job_execution_status._serialize_json(input_["status"]),
             )
         )
     if "max_results" in input_:

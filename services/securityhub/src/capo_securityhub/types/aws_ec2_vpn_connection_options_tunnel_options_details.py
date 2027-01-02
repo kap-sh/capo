@@ -67,7 +67,7 @@ class AwsEc2VpnConnectionOptionsTunnelOptionsDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2VpnConnectionOptionsTunnelOptionsDetails) -> dict:
+def _serialize_json(value: AwsEc2VpnConnectionOptionsTunnelOptionsDetails) -> dict:
     out: dict = {}
     if "dpd_timeout_seconds" in value:
         out["DpdTimeoutSeconds"] = value["dpd_timeout_seconds"]
@@ -75,7 +75,7 @@ def serialize_json(value: AwsEc2VpnConnectionOptionsTunnelOptionsDetails) -> dic
         import capo_securityhub.types.non_empty_string_list
 
         out["IkeVersions"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["ike_versions"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_json(value: AwsEc2VpnConnectionOptionsTunnelOptionsDetails) -> dic
         import capo_securityhub.types.integer_list
 
         out["Phase1DhGroupNumbers"] = (
-            capo_securityhub.types.integer_list.serialize_json(
+            capo_securityhub.types.integer_list._serialize_json(
                 value["phase1_dh_group_numbers"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_json(value: AwsEc2VpnConnectionOptionsTunnelOptionsDetails) -> dic
         import capo_securityhub.types.non_empty_string_list
 
         out["Phase1EncryptionAlgorithms"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["phase1_encryption_algorithms"]
             )
         )
@@ -101,7 +101,7 @@ def serialize_json(value: AwsEc2VpnConnectionOptionsTunnelOptionsDetails) -> dic
         import capo_securityhub.types.non_empty_string_list
 
         out["Phase1IntegrityAlgorithms"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["phase1_integrity_algorithms"]
             )
         )
@@ -111,7 +111,7 @@ def serialize_json(value: AwsEc2VpnConnectionOptionsTunnelOptionsDetails) -> dic
         import capo_securityhub.types.integer_list
 
         out["Phase2DhGroupNumbers"] = (
-            capo_securityhub.types.integer_list.serialize_json(
+            capo_securityhub.types.integer_list._serialize_json(
                 value["phase2_dh_group_numbers"]
             )
         )
@@ -119,7 +119,7 @@ def serialize_json(value: AwsEc2VpnConnectionOptionsTunnelOptionsDetails) -> dic
         import capo_securityhub.types.non_empty_string_list
 
         out["Phase2EncryptionAlgorithms"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["phase2_encryption_algorithms"]
             )
         )
@@ -127,7 +127,7 @@ def serialize_json(value: AwsEc2VpnConnectionOptionsTunnelOptionsDetails) -> dic
         import capo_securityhub.types.non_empty_string_list
 
         out["Phase2IntegrityAlgorithms"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["phase2_integrity_algorithms"]
             )
         )
@@ -146,7 +146,7 @@ def serialize_json(value: AwsEc2VpnConnectionOptionsTunnelOptionsDetails) -> dic
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2VpnConnectionOptionsTunnelOptionsDetails:
+def _deserialize_json(data: dict) -> AwsEc2VpnConnectionOptionsTunnelOptionsDetails:
     out: AwsEc2VpnConnectionOptionsTunnelOptionsDetails = {}  # type: ignore[typeddict-item]
     if data.get("DpdTimeoutSeconds") is not None:
         out["dpd_timeout_seconds"] = data["DpdTimeoutSeconds"]
@@ -154,7 +154,7 @@ def deserialize_json(data: dict) -> AwsEc2VpnConnectionOptionsTunnelOptionsDetai
         import capo_securityhub.types.non_empty_string_list
 
         out["ike_versions"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["IkeVersions"]
             )
         )
@@ -164,7 +164,7 @@ def deserialize_json(data: dict) -> AwsEc2VpnConnectionOptionsTunnelOptionsDetai
         import capo_securityhub.types.integer_list
 
         out["phase1_dh_group_numbers"] = (
-            capo_securityhub.types.integer_list.deserialize_json(
+            capo_securityhub.types.integer_list._deserialize_json(
                 data["Phase1DhGroupNumbers"]
             )
         )
@@ -172,7 +172,7 @@ def deserialize_json(data: dict) -> AwsEc2VpnConnectionOptionsTunnelOptionsDetai
         import capo_securityhub.types.non_empty_string_list
 
         out["phase1_encryption_algorithms"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["Phase1EncryptionAlgorithms"]
             )
         )
@@ -180,7 +180,7 @@ def deserialize_json(data: dict) -> AwsEc2VpnConnectionOptionsTunnelOptionsDetai
         import capo_securityhub.types.non_empty_string_list
 
         out["phase1_integrity_algorithms"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["Phase1IntegrityAlgorithms"]
             )
         )
@@ -190,7 +190,7 @@ def deserialize_json(data: dict) -> AwsEc2VpnConnectionOptionsTunnelOptionsDetai
         import capo_securityhub.types.integer_list
 
         out["phase2_dh_group_numbers"] = (
-            capo_securityhub.types.integer_list.deserialize_json(
+            capo_securityhub.types.integer_list._deserialize_json(
                 data["Phase2DhGroupNumbers"]
             )
         )
@@ -198,7 +198,7 @@ def deserialize_json(data: dict) -> AwsEc2VpnConnectionOptionsTunnelOptionsDetai
         import capo_securityhub.types.non_empty_string_list
 
         out["phase2_encryption_algorithms"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["Phase2EncryptionAlgorithms"]
             )
         )
@@ -206,7 +206,7 @@ def deserialize_json(data: dict) -> AwsEc2VpnConnectionOptionsTunnelOptionsDetai
         import capo_securityhub.types.non_empty_string_list
 
         out["phase2_integrity_algorithms"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["Phase2IntegrityAlgorithms"]
             )
         )

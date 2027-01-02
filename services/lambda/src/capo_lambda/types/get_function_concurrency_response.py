@@ -16,7 +16,7 @@ class GetFunctionConcurrencyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFunctionConcurrencyResponse:
+def _deserialize_json(data: dict) -> GetFunctionConcurrencyResponse:
     out: GetFunctionConcurrencyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReservedConcurrentExecutions") is not None:
         out["reserved_concurrent_executions"] = data["ReservedConcurrentExecutions"]

@@ -17,14 +17,14 @@ class EksSourceClusterNamespace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksSourceClusterNamespace) -> dict:
+def _serialize_json(value: EksSourceClusterNamespace) -> dict:
     out: dict = {}
     out["eksClusterArn"] = value["eks_cluster_arn"]
     out["namespace"] = value["namespace"]
     return out
 
 
-def deserialize_json(data: dict) -> EksSourceClusterNamespace:
+def _deserialize_json(data: dict) -> EksSourceClusterNamespace:
     out: EksSourceClusterNamespace = {}  # type: ignore[typeddict-item]
     if data.get("eksClusterArn") is not None:
         out["eks_cluster_arn"] = data["eksClusterArn"]

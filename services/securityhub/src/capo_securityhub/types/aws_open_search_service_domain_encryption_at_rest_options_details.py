@@ -17,7 +17,7 @@ class AwsOpenSearchServiceDomainEncryptionAtRestOptionsDetails(TypedDict, closed
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsOpenSearchServiceDomainEncryptionAtRestOptionsDetails,
 ) -> dict:
     out: dict = {}
@@ -28,7 +28,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsOpenSearchServiceDomainEncryptionAtRestOptionsDetails:
     out: AwsOpenSearchServiceDomainEncryptionAtRestOptionsDetails = {}  # type: ignore[typeddict-item]

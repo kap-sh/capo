@@ -19,7 +19,7 @@ class CreateDetectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDetectorResponse:
+def _deserialize_json(data: dict) -> CreateDetectorResponse:
     out: CreateDetectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("detectorId") is not None:
         out["detector_id"] = data["detectorId"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> CreateDetectorResponse:
         import capo_guardduty.types.unprocessed_data_sources_result
 
         out["unprocessed_data_sources"] = (
-            capo_guardduty.types.unprocessed_data_sources_result.deserialize_json(
+            capo_guardduty.types.unprocessed_data_sources_result._deserialize_json(
                 data["unprocessedDataSources"]
             )
         )

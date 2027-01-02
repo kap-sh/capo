@@ -16,14 +16,14 @@ class TaskTemplateFieldIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskTemplateFieldIdentifier) -> dict:
+def _serialize_json(value: TaskTemplateFieldIdentifier) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     return out
 
 
-def deserialize_json(data: dict) -> TaskTemplateFieldIdentifier:
+def _deserialize_json(data: dict) -> TaskTemplateFieldIdentifier:
     out: TaskTemplateFieldIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

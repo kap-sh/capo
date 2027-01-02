@@ -9,9 +9,9 @@ CapabilityDirection: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CapabilityDirection) -> str:
+def _serialize_aws_json_1_0(value: CapabilityDirection) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> CapabilityDirection:
+def _deserialize_aws_json_1_0(data: str) -> CapabilityDirection:
     return cast(CapabilityDirection, data)

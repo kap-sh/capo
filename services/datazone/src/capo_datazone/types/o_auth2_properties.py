@@ -38,19 +38,19 @@ class OAuth2Properties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OAuth2Properties) -> dict:
+def _serialize_json(value: OAuth2Properties) -> dict:
     out: dict = {}
     if "o_auth2_grant_type" in value:
         import capo_datazone.types.o_auth2_grant_type
 
-        out["oAuth2GrantType"] = capo_datazone.types.o_auth2_grant_type.serialize_json(
+        out["oAuth2GrantType"] = capo_datazone.types.o_auth2_grant_type._serialize_json(
             value["o_auth2_grant_type"]
         )
     if "o_auth2_client_application" in value:
         import capo_datazone.types.o_auth2_client_application
 
         out["oAuth2ClientApplication"] = (
-            capo_datazone.types.o_auth2_client_application.serialize_json(
+            capo_datazone.types.o_auth2_client_application._serialize_json(
                 value["o_auth2_client_application"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_json(value: OAuth2Properties) -> dict:
         import capo_datazone.types.token_url_parameters_map
 
         out["tokenUrlParametersMap"] = (
-            capo_datazone.types.token_url_parameters_map.serialize_json(
+            capo_datazone.types.token_url_parameters_map._serialize_json(
                 value["token_url_parameters_map"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_json(value: OAuth2Properties) -> dict:
         import capo_datazone.types.authorization_code_properties
 
         out["authorizationCodeProperties"] = (
-            capo_datazone.types.authorization_code_properties.serialize_json(
+            capo_datazone.types.authorization_code_properties._serialize_json(
                 value["authorization_code_properties"]
             )
         )
@@ -76,20 +76,20 @@ def serialize_json(value: OAuth2Properties) -> dict:
         import capo_datazone.types.glue_o_auth2_credentials
 
         out["oAuth2Credentials"] = (
-            capo_datazone.types.glue_o_auth2_credentials.serialize_json(
+            capo_datazone.types.glue_o_auth2_credentials._serialize_json(
                 value["o_auth2_credentials"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> OAuth2Properties:
+def _deserialize_json(data: dict) -> OAuth2Properties:
     out: OAuth2Properties = {}  # type: ignore[typeddict-item]
     if data.get("oAuth2GrantType") is not None:
         import capo_datazone.types.o_auth2_grant_type
 
         out["o_auth2_grant_type"] = (
-            capo_datazone.types.o_auth2_grant_type.deserialize_json(
+            capo_datazone.types.o_auth2_grant_type._deserialize_json(
                 data["oAuth2GrantType"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> OAuth2Properties:
         import capo_datazone.types.o_auth2_client_application
 
         out["o_auth2_client_application"] = (
-            capo_datazone.types.o_auth2_client_application.deserialize_json(
+            capo_datazone.types.o_auth2_client_application._deserialize_json(
                 data["oAuth2ClientApplication"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> OAuth2Properties:
         import capo_datazone.types.token_url_parameters_map
 
         out["token_url_parameters_map"] = (
-            capo_datazone.types.token_url_parameters_map.deserialize_json(
+            capo_datazone.types.token_url_parameters_map._deserialize_json(
                 data["tokenUrlParametersMap"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> OAuth2Properties:
         import capo_datazone.types.authorization_code_properties
 
         out["authorization_code_properties"] = (
-            capo_datazone.types.authorization_code_properties.deserialize_json(
+            capo_datazone.types.authorization_code_properties._deserialize_json(
                 data["authorizationCodeProperties"]
             )
         )
@@ -123,14 +123,14 @@ def deserialize_json(data: dict) -> OAuth2Properties:
         import capo_datazone.types.glue_o_auth2_credentials
 
         out["o_auth2_credentials"] = (
-            capo_datazone.types.glue_o_auth2_credentials.deserialize_json(
+            capo_datazone.types.glue_o_auth2_credentials._deserialize_json(
                 data["oAuth2Credentials"]
             )
         )
     return out
 
 
-def redact_sensitive(value: OAuth2Properties) -> dict[str, Any]:
+def _redact_sensitive(value: OAuth2Properties) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "o_auth2_credentials" in value:
         out["o_auth2_credentials"] = "*** Sensitive Data Redacted ***"

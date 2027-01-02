@@ -9,12 +9,12 @@ ModelSummaryList: TypeAlias = list["capo_qconnect.types.model_summary.ModelSumma
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ModelSummaryList:
+def _deserialize_json(data: list) -> ModelSummaryList:
     import capo_qconnect.types.model_summary
 
     out: ModelSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qconnect.types.model_summary.deserialize_json(item))
+        out.append(capo_qconnect.types.model_summary._deserialize_json(item))
     return out

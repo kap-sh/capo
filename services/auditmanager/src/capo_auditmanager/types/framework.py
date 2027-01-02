@@ -60,7 +60,7 @@ class Framework(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Framework:
+def _deserialize_json(data: dict) -> Framework:
     out: Framework = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> Framework:
     if data.get("type") is not None:
         import capo_auditmanager.types.framework_type
 
-        out["type"] = capo_auditmanager.types.framework_type.deserialize_json(
+        out["type"] = capo_auditmanager.types.framework_type._deserialize_json(
             data["type"]
         )
     if data.get("complianceType") is not None:
@@ -85,19 +85,19 @@ def deserialize_json(data: dict) -> Framework:
     if data.get("controlSets") is not None:
         import capo_auditmanager.types.control_sets
 
-        out["control_sets"] = capo_auditmanager.types.control_sets.deserialize_json(
+        out["control_sets"] = capo_auditmanager.types.control_sets._deserialize_json(
             data["controlSets"]
         )
     if data.get("createdAt") is not None:
         import capo_auditmanager.types.timestamp
 
-        out["created_at"] = capo_auditmanager.types.timestamp.deserialize_json(
+        out["created_at"] = capo_auditmanager.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("lastUpdatedAt") is not None:
         import capo_auditmanager.types.timestamp
 
-        out["last_updated_at"] = capo_auditmanager.types.timestamp.deserialize_json(
+        out["last_updated_at"] = capo_auditmanager.types.timestamp._deserialize_json(
             data["lastUpdatedAt"]
         )
     if data.get("createdBy") is not None:
@@ -107,11 +107,11 @@ def deserialize_json(data: dict) -> Framework:
     if data.get("tags") is not None:
         import capo_auditmanager.types.tag_map
 
-        out["tags"] = capo_auditmanager.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_auditmanager.types.tag_map._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: Framework) -> dict[str, Any]:
+def _redact_sensitive(value: Framework) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "compliance_type" in value:
         out["compliance_type"] = "*** Sensitive Data Redacted ***"

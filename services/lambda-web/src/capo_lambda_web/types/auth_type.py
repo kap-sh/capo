@@ -10,9 +10,9 @@ AuthType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthType) -> str:
+def _serialize_json(value: AuthType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AuthType:
+def _deserialize_json(data: str) -> AuthType:
     return cast(AuthType, data)

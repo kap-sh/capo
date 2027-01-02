@@ -28,24 +28,26 @@ class SavingsPlansCoverageQuery(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SavingsPlansCoverageQuery) -> dict:
+def _serialize_aws_json_1_0(value: SavingsPlansCoverageQuery) -> dict:
     out: dict = {}
     import capo_bcm_dashboards.types.date_time_range
 
-    out["timeRange"] = capo_bcm_dashboards.types.date_time_range.serialize_aws_json_1_0(
-        value["time_range"]
+    out["timeRange"] = (
+        capo_bcm_dashboards.types.date_time_range._serialize_aws_json_1_0(
+            value["time_range"]
+        )
     )
     if "metrics" in value:
         import capo_bcm_dashboards.types.metric_names
 
-        out["metrics"] = capo_bcm_dashboards.types.metric_names.serialize_aws_json_1_0(
+        out["metrics"] = capo_bcm_dashboards.types.metric_names._serialize_aws_json_1_0(
             value["metrics"]
         )
     if "granularity" in value:
         import capo_bcm_dashboards.types.granularity
 
         out["granularity"] = (
-            capo_bcm_dashboards.types.granularity.serialize_aws_json_1_0(
+            capo_bcm_dashboards.types.granularity._serialize_aws_json_1_0(
                 value["granularity"]
             )
         )
@@ -53,26 +55,26 @@ def serialize_aws_json_1_0(value: SavingsPlansCoverageQuery) -> dict:
         import capo_bcm_dashboards.types.group_definitions
 
         out["groupBy"] = (
-            capo_bcm_dashboards.types.group_definitions.serialize_aws_json_1_0(
+            capo_bcm_dashboards.types.group_definitions._serialize_aws_json_1_0(
                 value["group_by"]
             )
         )
     if "filter" in value:
         import capo_bcm_dashboards.types.expression
 
-        out["filter"] = capo_bcm_dashboards.types.expression.serialize_aws_json_1_0(
+        out["filter"] = capo_bcm_dashboards.types.expression._serialize_aws_json_1_0(
             value["filter"]
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SavingsPlansCoverageQuery:
+def _deserialize_aws_json_1_0(data: dict) -> SavingsPlansCoverageQuery:
     out: SavingsPlansCoverageQuery = {}  # type: ignore[typeddict-item]
     if data.get("timeRange") is not None:
         import capo_bcm_dashboards.types.date_time_range
 
         out["time_range"] = (
-            capo_bcm_dashboards.types.date_time_range.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.date_time_range._deserialize_aws_json_1_0(
                 data["timeRange"]
             )
         )
@@ -82,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> SavingsPlansCoverageQuery:
         import capo_bcm_dashboards.types.metric_names
 
         out["metrics"] = (
-            capo_bcm_dashboards.types.metric_names.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.metric_names._deserialize_aws_json_1_0(
                 data["metrics"]
             )
         )
@@ -90,7 +92,7 @@ def deserialize_aws_json_1_0(data: dict) -> SavingsPlansCoverageQuery:
         import capo_bcm_dashboards.types.granularity
 
         out["granularity"] = (
-            capo_bcm_dashboards.types.granularity.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.granularity._deserialize_aws_json_1_0(
                 data["granularity"]
             )
         )
@@ -98,14 +100,14 @@ def deserialize_aws_json_1_0(data: dict) -> SavingsPlansCoverageQuery:
         import capo_bcm_dashboards.types.group_definitions
 
         out["group_by"] = (
-            capo_bcm_dashboards.types.group_definitions.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.group_definitions._deserialize_aws_json_1_0(
                 data["groupBy"]
             )
         )
     if data.get("filter") is not None:
         import capo_bcm_dashboards.types.expression
 
-        out["filter"] = capo_bcm_dashboards.types.expression.deserialize_aws_json_1_0(
+        out["filter"] = capo_bcm_dashboards.types.expression._deserialize_aws_json_1_0(
             data["filter"]
         )
     return out

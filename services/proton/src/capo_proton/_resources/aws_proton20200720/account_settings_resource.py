@@ -58,7 +58,7 @@ class AccountSettingsResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAccountSettings")
         )
         input_: capo_proton.types.get_account_settings_input.GetAccountSettingsInput = {}
@@ -117,7 +117,7 @@ class AccountSettingsResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAccountSettings")
         )
         input_: capo_proton.types.update_account_settings_input.UpdateAccountSettingsInput = {}
@@ -176,7 +176,7 @@ class AsyncAccountSettingsResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAccountSettings")
         )
         input_: capo_proton.types.get_account_settings_input.GetAccountSettingsInput = {}
@@ -236,7 +236,7 @@ class AsyncAccountSettingsResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAccountSettings")
         )
         input_: capo_proton.types.update_account_settings_input.UpdateAccountSettingsInput = {}

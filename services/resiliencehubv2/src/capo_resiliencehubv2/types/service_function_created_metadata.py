@@ -11,7 +11,7 @@ class ServiceFunctionCreatedMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceFunctionCreatedMetadata:
+def _deserialize_json(data: dict) -> ServiceFunctionCreatedMetadata:
     out: ServiceFunctionCreatedMetadata = {}  # type: ignore[typeddict-item]
     if data.get("serviceFunctionId") is not None:
         out["service_function_id"] = data["serviceFunctionId"]

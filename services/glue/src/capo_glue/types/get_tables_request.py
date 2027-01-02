@@ -54,7 +54,7 @@ class GetTablesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetTablesRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetTablesRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -70,20 +70,20 @@ def serialize_aws_json_1_1(value: GetTablesRequest) -> dict:
     if "query_as_of_time" in value:
         import capo_glue.types.timestamp
 
-        out["QueryAsOfTime"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["QueryAsOfTime"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["query_as_of_time"]
         )
     if "audit_context" in value:
         import capo_glue.types.audit_context
 
-        out["AuditContext"] = capo_glue.types.audit_context.serialize_aws_json_1_1(
+        out["AuditContext"] = capo_glue.types.audit_context._serialize_aws_json_1_1(
             value["audit_context"]
         )
     if "resource_share_type" in value:
         import capo_glue.types.table_resource_share_type
 
         out["ResourceShareType"] = (
-            capo_glue.types.table_resource_share_type.serialize_aws_json_1_1(
+            capo_glue.types.table_resource_share_type._serialize_aws_json_1_1(
                 value["resource_share_type"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_aws_json_1_1(value: GetTablesRequest) -> dict:
         import capo_glue.types.table_attributes_list
 
         out["AttributesToGet"] = (
-            capo_glue.types.table_attributes_list.serialize_aws_json_1_1(
+            capo_glue.types.table_attributes_list._serialize_aws_json_1_1(
                 value["attributes_to_get"]
             )
         )

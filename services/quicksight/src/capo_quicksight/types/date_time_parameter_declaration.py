@@ -33,28 +33,28 @@ class DateTimeParameterDeclaration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DateTimeParameterDeclaration) -> dict:
+def _serialize_json(value: DateTimeParameterDeclaration) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "default_values" in value:
         import capo_quicksight.types.date_time_default_values
 
         out["DefaultValues"] = (
-            capo_quicksight.types.date_time_default_values.serialize_json(
+            capo_quicksight.types.date_time_default_values._serialize_json(
                 value["default_values"]
             )
         )
     if "time_granularity" in value:
         import capo_quicksight.types.time_granularity
 
-        out["TimeGranularity"] = capo_quicksight.types.time_granularity.serialize_json(
+        out["TimeGranularity"] = capo_quicksight.types.time_granularity._serialize_json(
             value["time_granularity"]
         )
     if "value_when_unset" in value:
         import capo_quicksight.types.date_time_value_when_unset_configuration
 
         out["ValueWhenUnset"] = (
-            capo_quicksight.types.date_time_value_when_unset_configuration.serialize_json(
+            capo_quicksight.types.date_time_value_when_unset_configuration._serialize_json(
                 value["value_when_unset"]
             )
         )
@@ -62,14 +62,14 @@ def serialize_json(value: DateTimeParameterDeclaration) -> dict:
         import capo_quicksight.types.mapped_data_set_parameters
 
         out["MappedDataSetParameters"] = (
-            capo_quicksight.types.mapped_data_set_parameters.serialize_json(
+            capo_quicksight.types.mapped_data_set_parameters._serialize_json(
                 value["mapped_data_set_parameters"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DateTimeParameterDeclaration:
+def _deserialize_json(data: dict) -> DateTimeParameterDeclaration:
     out: DateTimeParameterDeclaration = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> DateTimeParameterDeclaration:
         import capo_quicksight.types.date_time_default_values
 
         out["default_values"] = (
-            capo_quicksight.types.date_time_default_values.deserialize_json(
+            capo_quicksight.types.date_time_default_values._deserialize_json(
                 data["DefaultValues"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> DateTimeParameterDeclaration:
         import capo_quicksight.types.time_granularity
 
         out["time_granularity"] = (
-            capo_quicksight.types.time_granularity.deserialize_json(
+            capo_quicksight.types.time_granularity._deserialize_json(
                 data["TimeGranularity"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> DateTimeParameterDeclaration:
         import capo_quicksight.types.date_time_value_when_unset_configuration
 
         out["value_when_unset"] = (
-            capo_quicksight.types.date_time_value_when_unset_configuration.deserialize_json(
+            capo_quicksight.types.date_time_value_when_unset_configuration._deserialize_json(
                 data["ValueWhenUnset"]
             )
         )
@@ -103,20 +103,20 @@ def deserialize_json(data: dict) -> DateTimeParameterDeclaration:
         import capo_quicksight.types.mapped_data_set_parameters
 
         out["mapped_data_set_parameters"] = (
-            capo_quicksight.types.mapped_data_set_parameters.deserialize_json(
+            capo_quicksight.types.mapped_data_set_parameters._deserialize_json(
                 data["MappedDataSetParameters"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DateTimeParameterDeclaration) -> dict[str, Any]:
+def _redact_sensitive(value: DateTimeParameterDeclaration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "default_values" in value:
         import capo_quicksight.types.date_time_default_values
 
         out["default_values"] = (
-            capo_quicksight.types.date_time_default_values.redact_sensitive(
+            capo_quicksight.types.date_time_default_values._redact_sensitive(
                 value["default_values"]
             )
         )
@@ -124,7 +124,7 @@ def redact_sensitive(value: DateTimeParameterDeclaration) -> dict[str, Any]:
         import capo_quicksight.types.date_time_value_when_unset_configuration
 
         out["value_when_unset"] = (
-            capo_quicksight.types.date_time_value_when_unset_configuration.redact_sensitive(
+            capo_quicksight.types.date_time_value_when_unset_configuration._redact_sensitive(
                 value["value_when_unset"]
             )
         )

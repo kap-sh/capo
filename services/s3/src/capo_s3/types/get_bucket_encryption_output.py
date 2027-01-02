@@ -17,7 +17,7 @@ class GetBucketEncryptionOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetBucketEncryptionOutput:
+def _deserialize_xml(el: Element) -> GetBucketEncryptionOutput:
     out: GetBucketEncryptionOutput = {}  # type: ignore[typeddict-item]
     child_server_side_encryption_configuration = el.find(
         "ServerSideEncryptionConfiguration"
@@ -26,20 +26,20 @@ def deserialize_xml(el: Element) -> GetBucketEncryptionOutput:
         import capo_s3.types.server_side_encryption_configuration
 
         out["server_side_encryption_configuration"] = (
-            capo_s3.types.server_side_encryption_configuration.deserialize_xml(
+            capo_s3.types.server_side_encryption_configuration._deserialize_xml(
                 child_server_side_encryption_configuration
             )
         )
     return out
 
 
-def redact_sensitive(value: GetBucketEncryptionOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetBucketEncryptionOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "server_side_encryption_configuration" in value:
         import capo_s3.types.server_side_encryption_configuration
 
         out["server_side_encryption_configuration"] = (
-            capo_s3.types.server_side_encryption_configuration.redact_sensitive(
+            capo_s3.types.server_side_encryption_configuration._redact_sensitive(
                 value["server_side_encryption_configuration"]
             )
         )

@@ -19,27 +19,27 @@ class HttpGatewayRoute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpGatewayRoute) -> dict:
+def _serialize_json(value: HttpGatewayRoute) -> dict:
     out: dict = {}
     import capo_app_mesh.types.http_gateway_route_match
 
-    out["match"] = capo_app_mesh.types.http_gateway_route_match.serialize_json(
+    out["match"] = capo_app_mesh.types.http_gateway_route_match._serialize_json(
         value["match"]
     )
     import capo_app_mesh.types.http_gateway_route_action
 
-    out["action"] = capo_app_mesh.types.http_gateway_route_action.serialize_json(
+    out["action"] = capo_app_mesh.types.http_gateway_route_action._serialize_json(
         value["action"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> HttpGatewayRoute:
+def _deserialize_json(data: dict) -> HttpGatewayRoute:
     out: HttpGatewayRoute = {}  # type: ignore[typeddict-item]
     if data.get("match") is not None:
         import capo_app_mesh.types.http_gateway_route_match
 
-        out["match"] = capo_app_mesh.types.http_gateway_route_match.deserialize_json(
+        out["match"] = capo_app_mesh.types.http_gateway_route_match._deserialize_json(
             data["match"]
         )
     else:
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> HttpGatewayRoute:
     if data.get("action") is not None:
         import capo_app_mesh.types.http_gateway_route_action
 
-        out["action"] = capo_app_mesh.types.http_gateway_route_action.deserialize_json(
+        out["action"] = capo_app_mesh.types.http_gateway_route_action._deserialize_json(
             data["action"]
         )
     else:

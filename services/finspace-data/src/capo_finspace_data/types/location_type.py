@@ -9,5 +9,5 @@ locationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: locationType) -> str:
+def _serialize_json(value: locationType) -> str:
     return value

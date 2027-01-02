@@ -14,24 +14,24 @@ class UpdateSubscriptionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateSubscriptionRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateSubscriptionRequest) -> dict:
     out: dict = {}
     if "auto_renew" in value:
         import capo_shield.types.auto_renew
 
-        out["AutoRenew"] = capo_shield.types.auto_renew.serialize_aws_json_1_1(
+        out["AutoRenew"] = capo_shield.types.auto_renew._serialize_aws_json_1_1(
             value["auto_renew"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateSubscriptionRequest) -> dict:
+def _serialize_cbor(value: UpdateSubscriptionRequest) -> dict:
     out: dict = {}
     if "auto_renew" in value:
         import capo_shield.types.auto_renew
 
-        out["AutoRenew"] = capo_shield.types.auto_renew.serialize_cbor(
+        out["AutoRenew"] = capo_shield.types.auto_renew._serialize_cbor(
             value["auto_renew"]
         )
     return out

@@ -12,9 +12,9 @@ CspmConnectorStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CspmConnectorStatus) -> str:
+def _serialize_json(value: CspmConnectorStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CspmConnectorStatus:
+def _deserialize_json(data: str) -> CspmConnectorStatus:
     return cast(CspmConnectorStatus, data)

@@ -22,25 +22,27 @@ class IngestionJobFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IngestionJobFilter) -> dict:
+def _serialize_json(value: IngestionJobFilter) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.ingestion_job_filter_attribute
 
     out["attribute"] = (
-        capo_bedrock_agent.types.ingestion_job_filter_attribute.serialize_json(
+        capo_bedrock_agent.types.ingestion_job_filter_attribute._serialize_json(
             value["attribute"]
         )
     )
     import capo_bedrock_agent.types.ingestion_job_filter_operator
 
     out["operator"] = (
-        capo_bedrock_agent.types.ingestion_job_filter_operator.serialize_json(
+        capo_bedrock_agent.types.ingestion_job_filter_operator._serialize_json(
             value["operator"]
         )
     )
     import capo_bedrock_agent.types.ingestion_job_filter_values
 
-    out["values"] = capo_bedrock_agent.types.ingestion_job_filter_values.serialize_json(
-        value["values"]
+    out["values"] = (
+        capo_bedrock_agent.types.ingestion_job_filter_values._serialize_json(
+            value["values"]
+        )
     )
     return out

@@ -20,7 +20,7 @@ class MulticastSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MulticastSource:
+def _deserialize_json(data: dict) -> MulticastSource:
     out: MulticastSource = {}  # type: ignore[typeddict-item]
     if data.get("sourceIp") is not None:
         out["source_ip"] = data["sourceIp"]

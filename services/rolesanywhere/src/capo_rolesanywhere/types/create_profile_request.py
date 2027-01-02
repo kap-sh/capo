@@ -43,7 +43,7 @@ class CreateProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProfileRequest) -> dict:
+def _serialize_json(value: CreateProfileRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "require_instance_properties" in value:
@@ -52,14 +52,14 @@ def serialize_json(value: CreateProfileRequest) -> dict:
         out["sessionPolicy"] = value["session_policy"]
     import capo_rolesanywhere.types.role_arn_list
 
-    out["roleArns"] = capo_rolesanywhere.types.role_arn_list.serialize_json(
+    out["roleArns"] = capo_rolesanywhere.types.role_arn_list._serialize_json(
         value["role_arns"]
     )
     if "managed_policy_arns" in value:
         import capo_rolesanywhere.types.managed_policy_list
 
         out["managedPolicyArns"] = (
-            capo_rolesanywhere.types.managed_policy_list.serialize_json(
+            capo_rolesanywhere.types.managed_policy_list._serialize_json(
                 value["managed_policy_arns"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(value: CreateProfileRequest) -> dict:
     if "tags" in value:
         import capo_rolesanywhere.types.tag_list
 
-        out["tags"] = capo_rolesanywhere.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_rolesanywhere.types.tag_list._serialize_json(value["tags"])
     if "accept_role_session_name" in value:
         out["acceptRoleSessionName"] = value["accept_role_session_name"]
     if "alias_name" in value:
@@ -79,17 +79,17 @@ def serialize_json(value: CreateProfileRequest) -> dict:
         import capo_rolesanywhere.types.tip_configuration
 
         out["tipConfiguration"] = (
-            capo_rolesanywhere.types.tip_configuration.serialize_json(
+            capo_rolesanywhere.types.tip_configuration._serialize_json(
                 value["tip_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateProfileRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_rolesanywhere.types.tag_list
 
-        out["tags"] = capo_rolesanywhere.types.tag_list.redact_sensitive(value["tags"])
+        out["tags"] = capo_rolesanywhere.types.tag_list._redact_sensitive(value["tags"])
     return out

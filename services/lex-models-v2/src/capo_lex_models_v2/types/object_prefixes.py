@@ -9,9 +9,9 @@ ObjectPrefixes: TypeAlias = list["capo_lex_models_v2.types.object_prefix.ObjectP
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ObjectPrefixes) -> list:
+def _serialize_json(value: ObjectPrefixes) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ObjectPrefixes:
+def _deserialize_json(data: list) -> ObjectPrefixes:
     return [item for item in data if item is not None]

@@ -11,9 +11,9 @@ MaximumSeverityLabel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MaximumSeverityLabel) -> str:
+def _serialize_json(value: MaximumSeverityLabel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MaximumSeverityLabel:
+def _deserialize_json(data: str) -> MaximumSeverityLabel:
     return cast(MaximumSeverityLabel, data)

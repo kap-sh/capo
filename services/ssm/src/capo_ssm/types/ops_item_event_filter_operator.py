@@ -6,5 +6,5 @@ OpsItemEventFilterOperator: TypeAlias = Literal["Equal",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpsItemEventFilterOperator) -> str:
+def _serialize_aws_json_1_1(value: OpsItemEventFilterOperator) -> str:
     return value

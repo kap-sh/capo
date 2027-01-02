@@ -43,13 +43,13 @@ class TaxRegistrationEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaxRegistrationEntry) -> dict:
+def _serialize_json(value: TaxRegistrationEntry) -> dict:
     out: dict = {}
     out["registrationId"] = value["registration_id"]
     import capo_taxsettings.types.tax_registration_type
 
     out["registrationType"] = (
-        capo_taxsettings.types.tax_registration_type.serialize_json(
+        capo_taxsettings.types.tax_registration_type._serialize_json(
             value["registration_type"]
         )
     )
@@ -58,18 +58,18 @@ def serialize_json(value: TaxRegistrationEntry) -> dict:
     if "legal_address" in value:
         import capo_taxsettings.types.address
 
-        out["legalAddress"] = capo_taxsettings.types.address.serialize_json(
+        out["legalAddress"] = capo_taxsettings.types.address._serialize_json(
             value["legal_address"]
         )
     if "sector" in value:
         import capo_taxsettings.types.sector
 
-        out["sector"] = capo_taxsettings.types.sector.serialize_json(value["sector"])
+        out["sector"] = capo_taxsettings.types.sector._serialize_json(value["sector"])
     if "additional_tax_information" in value:
         import capo_taxsettings.types.additional_info_request
 
         out["additionalTaxInformation"] = (
-            capo_taxsettings.types.additional_info_request.serialize_json(
+            capo_taxsettings.types.additional_info_request._serialize_json(
                 value["additional_tax_information"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_json(value: TaxRegistrationEntry) -> dict:
         import capo_taxsettings.types.verification_details
 
         out["verificationDetails"] = (
-            capo_taxsettings.types.verification_details.serialize_json(
+            capo_taxsettings.types.verification_details._serialize_json(
                 value["verification_details"]
             )
         )

@@ -10,9 +10,9 @@ H264FramerateControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H264FramerateControl) -> str:
+def _serialize_json(value: H264FramerateControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H264FramerateControl:
+def _deserialize_json(data: str) -> H264FramerateControl:
     return cast(H264FramerateControl, data)

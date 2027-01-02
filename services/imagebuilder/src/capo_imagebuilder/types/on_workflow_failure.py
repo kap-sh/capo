@@ -9,9 +9,9 @@ OnWorkflowFailure: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OnWorkflowFailure) -> str:
+def _serialize_json(value: OnWorkflowFailure) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OnWorkflowFailure:
+def _deserialize_json(data: str) -> OnWorkflowFailure:
     return cast(OnWorkflowFailure, data)

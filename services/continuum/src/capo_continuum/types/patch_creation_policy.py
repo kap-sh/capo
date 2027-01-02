@@ -10,9 +10,9 @@ PatchCreationPolicy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PatchCreationPolicy) -> str:
+def _serialize_json(value: PatchCreationPolicy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PatchCreationPolicy:
+def _deserialize_json(data: str) -> PatchCreationPolicy:
     return cast(PatchCreationPolicy, data)

@@ -11,12 +11,12 @@ AcmeEndpointList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AcmeEndpointList:
+def _deserialize_aws_json_1_1(data: list) -> AcmeEndpointList:
     import capo_acm.types.acme_endpoint_summary
 
     out: AcmeEndpointList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_acm.types.acme_endpoint_summary.deserialize_aws_json_1_1(item))
+        out.append(capo_acm.types.acme_endpoint_summary._deserialize_aws_json_1_1(item))
     return out

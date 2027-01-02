@@ -40,7 +40,7 @@ class ReservedInstanceOffering(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReservedInstanceOffering:
+def _deserialize_json(data: dict) -> ReservedInstanceOffering:
     out: ReservedInstanceOffering = {}  # type: ignore[typeddict-item]
     if data.get("ReservedInstanceOfferingId") is not None:
         out["reserved_instance_offering_id"] = data["ReservedInstanceOfferingId"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> ReservedInstanceOffering:
         import capo_opensearch.types.open_search_partition_instance_type
 
         out["instance_type"] = (
-            capo_opensearch.types.open_search_partition_instance_type.deserialize_json(
+            capo_opensearch.types.open_search_partition_instance_type._deserialize_json(
                 data["InstanceType"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> ReservedInstanceOffering:
         import capo_opensearch.types.reserved_instance_payment_option
 
         out["payment_option"] = (
-            capo_opensearch.types.reserved_instance_payment_option.deserialize_json(
+            capo_opensearch.types.reserved_instance_payment_option._deserialize_json(
                 data["PaymentOption"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> ReservedInstanceOffering:
         import capo_opensearch.types.recurring_charge_list
 
         out["recurring_charges"] = (
-            capo_opensearch.types.recurring_charge_list.deserialize_json(
+            capo_opensearch.types.recurring_charge_list._deserialize_json(
                 data["RecurringCharges"]
             )
         )

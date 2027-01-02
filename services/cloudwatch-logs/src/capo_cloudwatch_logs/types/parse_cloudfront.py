@@ -14,14 +14,14 @@ class ParseCloudfront(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ParseCloudfront) -> dict:
+def _serialize_aws_json_1_1(value: ParseCloudfront) -> dict:
     out: dict = {}
     if "source" in value:
         out["source"] = value["source"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ParseCloudfront:
+def _deserialize_aws_json_1_1(data: dict) -> ParseCloudfront:
     out: ParseCloudfront = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         out["source"] = data["source"]

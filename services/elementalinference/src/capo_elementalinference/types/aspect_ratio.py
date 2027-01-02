@@ -11,14 +11,14 @@ class AspectRatio(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AspectRatio) -> dict:
+def _serialize_json(value: AspectRatio) -> dict:
     out: dict = {}
     out["width"] = value["width"]
     out["height"] = value["height"]
     return out
 
 
-def deserialize_json(data: dict) -> AspectRatio:
+def _deserialize_json(data: dict) -> AspectRatio:
     out: AspectRatio = {}  # type: ignore[typeddict-item]
     if data.get("width") is not None:
         out["width"] = data["width"]

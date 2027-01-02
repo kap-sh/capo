@@ -21,7 +21,7 @@ class ImageAggregation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImageAggregation:
+def _deserialize_json(data: dict) -> ImageAggregation:
     out: ImageAggregation = {}  # type: ignore[typeddict-item]
     if data.get("imageBuildVersionArn") is not None:
         out["image_build_version_arn"] = data["imageBuildVersionArn"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> ImageAggregation:
         import capo_imagebuilder.types.severity_counts
 
         out["severity_counts"] = (
-            capo_imagebuilder.types.severity_counts.deserialize_json(
+            capo_imagebuilder.types.severity_counts._deserialize_json(
                 data["severityCounts"]
             )
         )

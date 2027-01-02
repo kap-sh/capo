@@ -19,19 +19,19 @@ class OrganizationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OrganizationDetails:
+def _deserialize_json(data: dict) -> OrganizationDetails:
     out: OrganizationDetails = {}  # type: ignore[typeddict-item]
     if data.get("updatedAt") is not None:
         import capo_guardduty.types.timestamp
 
-        out["updated_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     if data.get("organizationStatistics") is not None:
         import capo_guardduty.types.organization_statistics
 
         out["organization_statistics"] = (
-            capo_guardduty.types.organization_statistics.deserialize_json(
+            capo_guardduty.types.organization_statistics._deserialize_json(
                 data["organizationStatistics"]
             )
         )

@@ -13,9 +13,9 @@ CommandExecutionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommandExecutionStatus) -> str:
+def _serialize_json(value: CommandExecutionStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CommandExecutionStatus:
+def _deserialize_json(data: str) -> CommandExecutionStatus:
     return cast(CommandExecutionStatus, data)

@@ -24,7 +24,7 @@ class Invitation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Invitation:
+def _deserialize_json(data: dict) -> Invitation:
     out: Invitation = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -33,14 +33,14 @@ def deserialize_json(data: dict) -> Invitation:
     if data.get("invitedAt") is not None:
         import capo_macie2.types.__timestamp_iso8601
 
-        out["invited_at"] = capo_macie2.types.__timestamp_iso8601.deserialize_json(
+        out["invited_at"] = capo_macie2.types.__timestamp_iso8601._deserialize_json(
             data["invitedAt"]
         )
     if data.get("relationshipStatus") is not None:
         import capo_macie2.types.relationship_status
 
         out["relationship_status"] = (
-            capo_macie2.types.relationship_status.deserialize_json(
+            capo_macie2.types.relationship_status._deserialize_json(
                 data["relationshipStatus"]
             )
         )

@@ -27,13 +27,13 @@ class ListReplacePermissionAssociationsWorkRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListReplacePermissionAssociationsWorkRequest) -> dict:
+def _serialize_json(value: ListReplacePermissionAssociationsWorkRequest) -> dict:
     out: dict = {}
     if "work_ids" in value:
         import capo_ram.types.replace_permission_associations_work_id_list
 
         out["workIds"] = (
-            capo_ram.types.replace_permission_associations_work_id_list.serialize_json(
+            capo_ram.types.replace_permission_associations_work_id_list._serialize_json(
                 value["work_ids"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_json(value: ListReplacePermissionAssociationsWorkRequest) -> dict:
         import capo_ram.types.replace_permission_associations_work_status
 
         out["status"] = (
-            capo_ram.types.replace_permission_associations_work_status.serialize_json(
+            capo_ram.types.replace_permission_associations_work_status._serialize_json(
                 value["status"]
             )
         )

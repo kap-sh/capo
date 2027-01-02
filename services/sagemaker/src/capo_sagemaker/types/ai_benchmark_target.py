@@ -19,7 +19,7 @@ AIBenchmarkTarget: TypeAlias = AIBenchmarkTargetEndpointMember | UnknownUnionMem
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIBenchmarkTarget) -> dict:
+def _serialize_aws_json_1_1(value: AIBenchmarkTarget) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AIBenchmarkTarget: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: AIBenchmarkTarget) -> dict:
         import capo_sagemaker.types.ai_benchmark_endpoint
 
         return {
-            "Endpoint": capo_sagemaker.types.ai_benchmark_endpoint.serialize_aws_json_1_1(
+            "Endpoint": capo_sagemaker.types.ai_benchmark_endpoint._serialize_aws_json_1_1(
                 value["Endpoint"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_aws_json_1_1(value: AIBenchmarkTarget) -> dict:
         raise SerializationError("AIBenchmarkTarget: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> AIBenchmarkTarget:
+def _deserialize_aws_json_1_1(data: dict) -> AIBenchmarkTarget:
     if data.get("Endpoint") is not None:
         import capo_sagemaker.types.ai_benchmark_endpoint
 
         return {
-            "Endpoint": capo_sagemaker.types.ai_benchmark_endpoint.deserialize_aws_json_1_1(
+            "Endpoint": capo_sagemaker.types.ai_benchmark_endpoint._deserialize_aws_json_1_1(
                 data["Endpoint"]
             )
         }

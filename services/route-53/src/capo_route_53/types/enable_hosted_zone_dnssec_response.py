@@ -16,13 +16,13 @@ class EnableHostedZoneDNSSECResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> EnableHostedZoneDNSSECResponse:
+def _deserialize_xml(el: Element) -> EnableHostedZoneDNSSECResponse:
     out: EnableHostedZoneDNSSECResponse = {}  # type: ignore[typeddict-item]
     child_change_info = el.find("ChangeInfo")
     if child_change_info is not None:
         import capo_route_53.types.change_info
 
-        out["change_info"] = capo_route_53.types.change_info.deserialize_xml(
+        out["change_info"] = capo_route_53.types.change_info._deserialize_xml(
             child_change_info
         )
     else:

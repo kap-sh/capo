@@ -29,7 +29,7 @@ class DeploymentStageStatusSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeploymentStageStatusSummary:
+def _deserialize_aws_json_1_1(data: dict) -> DeploymentStageStatusSummary:
     out: DeploymentStageStatusSummary = {}  # type: ignore[typeddict-item]
     if data.get("StageName") is not None:
         out["stage_name"] = data["StageName"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentStageStatusSummary:
         import capo_sagemaker.types.device_selection_config
 
         out["device_selection_config"] = (
-            capo_sagemaker.types.device_selection_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.device_selection_config._deserialize_aws_json_1_1(
                 data["DeviceSelectionConfig"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentStageStatusSummary:
         import capo_sagemaker.types.edge_deployment_config
 
         out["deployment_config"] = (
-            capo_sagemaker.types.edge_deployment_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.edge_deployment_config._deserialize_aws_json_1_1(
                 data["DeploymentConfig"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentStageStatusSummary:
         import capo_sagemaker.types.edge_deployment_status
 
         out["deployment_status"] = (
-            capo_sagemaker.types.edge_deployment_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.edge_deployment_status._deserialize_aws_json_1_1(
                 data["DeploymentStatus"]
             )
         )

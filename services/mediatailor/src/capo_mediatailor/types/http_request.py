@@ -25,50 +25,50 @@ class HttpRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpRequest) -> dict:
+def _serialize_json(value: HttpRequest) -> dict:
     out: dict = {}
     if "method" in value:
         import capo_mediatailor.types.method
 
-        out["Method"] = capo_mediatailor.types.method.serialize_json(value["method"])
+        out["Method"] = capo_mediatailor.types.method._serialize_json(value["method"])
     if "body" in value:
         out["Body"] = value["body"]
     if "headers" in value:
         import capo_mediatailor.types.string_map
 
-        out["Headers"] = capo_mediatailor.types.string_map.serialize_json(
+        out["Headers"] = capo_mediatailor.types.string_map._serialize_json(
             value["headers"]
         )
     if "compress_request" in value:
         import capo_mediatailor.types.compression_method
 
         out["CompressRequest"] = (
-            capo_mediatailor.types.compression_method.serialize_json(
+            capo_mediatailor.types.compression_method._serialize_json(
                 value["compress_request"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> HttpRequest:
+def _deserialize_json(data: dict) -> HttpRequest:
     out: HttpRequest = {}  # type: ignore[typeddict-item]
     if data.get("Method") is not None:
         import capo_mediatailor.types.method
 
-        out["method"] = capo_mediatailor.types.method.deserialize_json(data["Method"])
+        out["method"] = capo_mediatailor.types.method._deserialize_json(data["Method"])
     if data.get("Body") is not None:
         out["body"] = data["Body"]
     if data.get("Headers") is not None:
         import capo_mediatailor.types.string_map
 
-        out["headers"] = capo_mediatailor.types.string_map.deserialize_json(
+        out["headers"] = capo_mediatailor.types.string_map._deserialize_json(
             data["Headers"]
         )
     if data.get("CompressRequest") is not None:
         import capo_mediatailor.types.compression_method
 
         out["compress_request"] = (
-            capo_mediatailor.types.compression_method.deserialize_json(
+            capo_mediatailor.types.compression_method._deserialize_json(
                 data["CompressRequest"]
             )
         )

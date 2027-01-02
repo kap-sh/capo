@@ -14,7 +14,7 @@ class ScaleOutPolicyDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScaleOutPolicyDescription:
+def _deserialize_json(data: dict) -> ScaleOutPolicyDescription:
     out: ScaleOutPolicyDescription = {}  # type: ignore[typeddict-item]
     if data.get("cpuUtilizationPercentage") is not None:
         out["cpu_utilization_percentage"] = data["cpuUtilizationPercentage"]

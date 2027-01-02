@@ -17,35 +17,35 @@ class CreateBackendAuthMFAConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBackendAuthMFAConfig) -> dict:
+def _serialize_json(value: CreateBackendAuthMFAConfig) -> dict:
     out: dict = {}
     if "mfa_mode" in value:
         import capo_amplifybackend.types.mfa_mode
 
-        out["MFAMode"] = capo_amplifybackend.types.mfa_mode.serialize_json(
+        out["MFAMode"] = capo_amplifybackend.types.mfa_mode._serialize_json(
             value["mfa_mode"]
         )
     if "settings" in value:
         import capo_amplifybackend.types.settings
 
-        out["settings"] = capo_amplifybackend.types.settings.serialize_json(
+        out["settings"] = capo_amplifybackend.types.settings._serialize_json(
             value["settings"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CreateBackendAuthMFAConfig:
+def _deserialize_json(data: dict) -> CreateBackendAuthMFAConfig:
     out: CreateBackendAuthMFAConfig = {}  # type: ignore[typeddict-item]
     if data.get("MFAMode") is not None:
         import capo_amplifybackend.types.mfa_mode
 
-        out["mfa_mode"] = capo_amplifybackend.types.mfa_mode.deserialize_json(
+        out["mfa_mode"] = capo_amplifybackend.types.mfa_mode._deserialize_json(
             data["MFAMode"]
         )
     if data.get("settings") is not None:
         import capo_amplifybackend.types.settings
 
-        out["settings"] = capo_amplifybackend.types.settings.deserialize_json(
+        out["settings"] = capo_amplifybackend.types.settings._deserialize_json(
             data["settings"]
         )
     return out

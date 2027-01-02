@@ -35,7 +35,7 @@ class GetIndexOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetIndexOutput:
+def _deserialize_json(data: dict) -> GetIndexOutput:
     out: GetIndexOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> GetIndexOutput:
         import capo_resource_explorer_2.types.region_list
 
         out["replicating_from"] = (
-            capo_resource_explorer_2.types.region_list.deserialize_json(
+            capo_resource_explorer_2.types.region_list._deserialize_json(
                 data["ReplicatingFrom"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> GetIndexOutput:
         import capo_resource_explorer_2.types.region_list
 
         out["replicating_to"] = (
-            capo_resource_explorer_2.types.region_list.deserialize_json(
+            capo_resource_explorer_2.types.region_list._deserialize_json(
                 data["ReplicatingTo"]
             )
         )
@@ -74,13 +74,13 @@ def deserialize_json(data: dict) -> GetIndexOutput:
     if data.get("Tags") is not None:
         import capo_resource_explorer_2.types.tag_map
 
-        out["tags"] = capo_resource_explorer_2.types.tag_map.deserialize_json(
+        out["tags"] = capo_resource_explorer_2.types.tag_map._deserialize_json(
             data["Tags"]
         )
     return out
 
 
-def redact_sensitive(value: GetIndexOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetIndexOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

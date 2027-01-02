@@ -18,13 +18,13 @@ class DescribeFHIRExportJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeFHIRExportJobResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeFHIRExportJobResponse:
     out: DescribeFHIRExportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("ExportJobProperties") is not None:
         import capo_healthlake.types.export_job_properties
 
         out["export_job_properties"] = (
-            capo_healthlake.types.export_job_properties.deserialize_aws_json_1_0(
+            capo_healthlake.types.export_job_properties._deserialize_aws_json_1_0(
                 data["ExportJobProperties"]
             )
         )

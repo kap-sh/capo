@@ -27,7 +27,7 @@ class UpdateProfileInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProfileInput) -> dict:
+def _serialize_json(value: UpdateProfileInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -37,20 +37,20 @@ def serialize_json(value: UpdateProfileInput) -> dict:
         import capo_cloudextensions.types.extension_defaults
 
         out["extensionDefaults"] = (
-            capo_cloudextensions.types.extension_defaults.serialize_json(
+            capo_cloudextensions.types.extension_defaults._serialize_json(
                 value["extension_defaults"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateProfileInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateProfileInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "extension_defaults" in value:
         import capo_cloudextensions.types.extension_defaults
 
         out["extension_defaults"] = (
-            capo_cloudextensions.types.extension_defaults.redact_sensitive(
+            capo_cloudextensions.types.extension_defaults._redact_sensitive(
                 value["extension_defaults"]
             )
         )

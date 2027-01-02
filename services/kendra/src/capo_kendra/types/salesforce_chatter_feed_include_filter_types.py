@@ -11,20 +11,20 @@ SalesforceChatterFeedIncludeFilterTypes: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SalesforceChatterFeedIncludeFilterTypes) -> list:
+def _serialize_aws_json_1_1(value: SalesforceChatterFeedIncludeFilterTypes) -> list:
     import capo_kendra.types.salesforce_chatter_feed_include_filter_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_kendra.types.salesforce_chatter_feed_include_filter_type.serialize_aws_json_1_1(
+            capo_kendra.types.salesforce_chatter_feed_include_filter_type._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> SalesforceChatterFeedIncludeFilterTypes:
+def _deserialize_aws_json_1_1(data: list) -> SalesforceChatterFeedIncludeFilterTypes:
     import capo_kendra.types.salesforce_chatter_feed_include_filter_type
 
     out: SalesforceChatterFeedIncludeFilterTypes = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> SalesforceChatterFeedIncludeFilterTy
         if item is None:
             continue
         out.append(
-            capo_kendra.types.salesforce_chatter_feed_include_filter_type.deserialize_aws_json_1_1(
+            capo_kendra.types.salesforce_chatter_feed_include_filter_type._deserialize_aws_json_1_1(
                 item
             )
         )

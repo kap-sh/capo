@@ -42,13 +42,13 @@ class CreateKxVolumeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateKxVolumeRequest) -> dict:
+def _serialize_json(value: CreateKxVolumeRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     import capo_finspace.types.kx_volume_type
 
-    out["volumeType"] = capo_finspace.types.kx_volume_type.serialize_json(
+    out["volumeType"] = capo_finspace.types.kx_volume_type._serialize_json(
         value["volume_type"]
     )
     out["volumeName"] = value["volume_name"]
@@ -58,22 +58,22 @@ def serialize_json(value: CreateKxVolumeRequest) -> dict:
         import capo_finspace.types.kx_nas1_configuration
 
         out["nas1Configuration"] = (
-            capo_finspace.types.kx_nas1_configuration.serialize_json(
+            capo_finspace.types.kx_nas1_configuration._serialize_json(
                 value["nas1_configuration"]
             )
         )
     import capo_finspace.types.kx_az_mode
 
-    out["azMode"] = capo_finspace.types.kx_az_mode.serialize_json(value["az_mode"])
+    out["azMode"] = capo_finspace.types.kx_az_mode._serialize_json(value["az_mode"])
     import capo_finspace.types.availability_zone_ids
 
     out["availabilityZoneIds"] = (
-        capo_finspace.types.availability_zone_ids.serialize_json(
+        capo_finspace.types.availability_zone_ids._serialize_json(
             value["availability_zone_ids"]
         )
     )
     if "tags" in value:
         import capo_finspace.types.tag_map
 
-        out["tags"] = capo_finspace.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_finspace.types.tag_map._serialize_json(value["tags"])
     return out

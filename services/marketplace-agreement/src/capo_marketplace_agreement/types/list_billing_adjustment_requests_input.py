@@ -40,7 +40,7 @@ class ListBillingAdjustmentRequestsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListBillingAdjustmentRequestsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListBillingAdjustmentRequestsInput) -> dict:
     out: dict = {}
     if "agreement_id" in value:
         out["agreementId"] = value["agreement_id"]
@@ -48,7 +48,7 @@ def serialize_aws_json_1_0(value: ListBillingAdjustmentRequestsInput) -> dict:
         import capo_marketplace_agreement.types.billing_adjustment_status
 
         out["status"] = (
-            capo_marketplace_agreement.types.billing_adjustment_status.serialize_aws_json_1_0(
+            capo_marketplace_agreement.types.billing_adjustment_status._serialize_aws_json_1_0(
                 value["status"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_0(value: ListBillingAdjustmentRequestsInput) -> dict:
         import capo_marketplace_agreement.types.timestamp
 
         out["createdAfter"] = (
-            capo_marketplace_agreement.types.timestamp.serialize_aws_json_1_0(
+            capo_marketplace_agreement.types.timestamp._serialize_aws_json_1_0(
                 value["created_after"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_0(value: ListBillingAdjustmentRequestsInput) -> dict:
         import capo_marketplace_agreement.types.timestamp
 
         out["createdBefore"] = (
-            capo_marketplace_agreement.types.timestamp.serialize_aws_json_1_0(
+            capo_marketplace_agreement.types.timestamp._serialize_aws_json_1_0(
                 value["created_before"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_aws_json_1_0(value: ListBillingAdjustmentRequestsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListBillingAdjustmentRequestsInput) -> dict:
+def _serialize_cbor(value: ListBillingAdjustmentRequestsInput) -> dict:
     out: dict = {}
     if "agreement_id" in value:
         out["agreementId"] = value["agreement_id"]
@@ -88,21 +88,23 @@ def serialize_cbor(value: ListBillingAdjustmentRequestsInput) -> dict:
         import capo_marketplace_agreement.types.billing_adjustment_status
 
         out["status"] = (
-            capo_marketplace_agreement.types.billing_adjustment_status.serialize_cbor(
+            capo_marketplace_agreement.types.billing_adjustment_status._serialize_cbor(
                 value["status"]
             )
         )
     if "created_after" in value:
         import capo_marketplace_agreement.types.timestamp
 
-        out["createdAfter"] = capo_marketplace_agreement.types.timestamp.serialize_cbor(
-            value["created_after"]
+        out["createdAfter"] = (
+            capo_marketplace_agreement.types.timestamp._serialize_cbor(
+                value["created_after"]
+            )
         )
     if "created_before" in value:
         import capo_marketplace_agreement.types.timestamp
 
         out["createdBefore"] = (
-            capo_marketplace_agreement.types.timestamp.serialize_cbor(
+            capo_marketplace_agreement.types.timestamp._serialize_cbor(
                 value["created_before"]
             )
         )

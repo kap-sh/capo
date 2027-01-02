@@ -23,7 +23,7 @@ class AssociateTransitGatewayConnectPeerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateTransitGatewayConnectPeerRequest) -> dict:
+def _serialize_json(value: AssociateTransitGatewayConnectPeerRequest) -> dict:
     out: dict = {}
     out["TransitGatewayConnectPeerArn"] = value["transit_gateway_connect_peer_arn"]
     out["DeviceId"] = value["device_id"]

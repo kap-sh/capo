@@ -16,7 +16,7 @@ class AgentNetworkInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AgentNetworkInfo:
+def _deserialize_aws_json_1_1(data: dict) -> AgentNetworkInfo:
     out: AgentNetworkInfo = {}  # type: ignore[typeddict-item]
     if data.get("ipAddress") is not None:
         out["ip_address"] = data["ipAddress"]

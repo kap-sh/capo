@@ -24,7 +24,7 @@ class ListingFacet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListingFacet:
+def _deserialize_json(data: dict) -> ListingFacet:
     out: ListingFacet = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]

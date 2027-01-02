@@ -11,21 +11,21 @@ CrossRegionCopyActionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CrossRegionCopyActionList) -> list:
+def _serialize_json(value: CrossRegionCopyActionList) -> list:
     import capo_dlm.types.cross_region_copy_action
 
     out: list = []
     for item in value:
-        out.append(capo_dlm.types.cross_region_copy_action.serialize_json(item))
+        out.append(capo_dlm.types.cross_region_copy_action._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> CrossRegionCopyActionList:
+def _deserialize_json(data: list) -> CrossRegionCopyActionList:
     import capo_dlm.types.cross_region_copy_action
 
     out: CrossRegionCopyActionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_dlm.types.cross_region_copy_action.deserialize_json(item))
+        out.append(capo_dlm.types.cross_region_copy_action._deserialize_json(item))
     return out

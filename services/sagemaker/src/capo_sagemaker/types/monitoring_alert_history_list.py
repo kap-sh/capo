@@ -11,7 +11,7 @@ MonitoringAlertHistoryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> MonitoringAlertHistoryList:
+def _deserialize_aws_json_1_1(data: list) -> MonitoringAlertHistoryList:
     import capo_sagemaker.types.monitoring_alert_history_summary
 
     out: MonitoringAlertHistoryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> MonitoringAlertHistoryList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.monitoring_alert_history_summary.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_alert_history_summary._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -14,7 +14,7 @@ class CreateScheduleGroupOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateScheduleGroupOutput:
+def _deserialize_json(data: dict) -> CreateScheduleGroupOutput:
     out: CreateScheduleGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("ScheduleGroupArn") is not None:
         out["schedule_group_arn"] = data["ScheduleGroupArn"]

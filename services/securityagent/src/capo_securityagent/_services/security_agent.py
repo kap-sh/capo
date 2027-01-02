@@ -439,7 +439,7 @@ class SecurityAgentClient:
         self.security_requirement_pack_resource = SecurityRequirementPackResource(self)
         self.target_domain_resource = TargetDomainResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[SecurityAgentClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -513,7 +513,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddArtifact")
         )
         input_: capo_securityagent.types.add_artifact_input.AddArtifactInput = {
@@ -569,7 +569,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchCreateSecurityRequirements")
         )
         input_: capo_securityagent.types.batch_create_security_requirements_input.BatchCreateSecurityRequirementsInput = {
@@ -616,7 +616,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteCodeReviews")
         )
         input_: capo_securityagent.types.batch_delete_code_reviews_input.BatchDeleteCodeReviewsInput = {
@@ -669,12 +669,12 @@ class SecurityAgentClient:
             import capo_securityagent.types.batch_delete_pentests_output
 
             return (
-                capo_securityagent.types.batch_delete_pentests_output.redact_sensitive(
+                capo_securityagent.types.batch_delete_pentests_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchDeletePentests", redact_output=_redact_output),
         )
@@ -728,7 +728,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteSecurityRequirements")
         )
         input_: capo_securityagent.types.batch_delete_security_requirements_input.BatchDeleteSecurityRequirementsInput = {
@@ -775,7 +775,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteThreatModels")
         )
         input_: capo_securityagent.types.batch_delete_threat_models_input.BatchDeleteThreatModelsInput = {
@@ -833,7 +833,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDisassociateFindingIssue")
         )
         input_: capo_securityagent.types.batch_disassociate_finding_issue_input.BatchDisassociateFindingIssueInput = {
@@ -897,7 +897,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchExportFindings")
         )
         input_: capo_securityagent.types.batch_export_findings_input.BatchExportFindingsInput = {
@@ -954,7 +954,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetArtifactMetadata")
         )
         input_: capo_securityagent.types.batch_get_artifact_metadata_input.BatchGetArtifactMetadataInput = {
@@ -1001,7 +1001,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetCodeReviewJobs")
         )
         input_: capo_securityagent.types.batch_get_code_review_jobs_input.BatchGetCodeReviewJobsInput = {
@@ -1048,7 +1048,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetCodeReviewJobTasks")
         )
         input_: capo_securityagent.types.batch_get_code_review_job_tasks_input.BatchGetCodeReviewJobTasksInput = {
@@ -1100,13 +1100,11 @@ class SecurityAgentClient:
         ) -> dict[str, Any]:
             import capo_securityagent.types.batch_get_code_reviews_output
 
-            return (
-                capo_securityagent.types.batch_get_code_reviews_output.redact_sensitive(
-                    output
-                )
+            return capo_securityagent.types.batch_get_code_reviews_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetCodeReviews", redact_output=_redact_output),
         )
@@ -1154,7 +1152,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetFindings")
         )
         input_: capo_securityagent.types.batch_get_findings_input.BatchGetFindingsInput = {
@@ -1206,13 +1204,11 @@ class SecurityAgentClient:
         ) -> dict[str, Any]:
             import capo_securityagent.types.batch_get_pentest_jobs_output
 
-            return (
-                capo_securityagent.types.batch_get_pentest_jobs_output.redact_sensitive(
-                    output
-                )
+            return capo_securityagent.types.batch_get_pentest_jobs_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetPentestJobs", redact_output=_redact_output),
         )
@@ -1260,7 +1256,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetPentestJobTasks")
         )
         input_: capo_securityagent.types.batch_get_pentest_job_tasks_input.BatchGetPentestJobTasksInput = {
@@ -1312,11 +1308,11 @@ class SecurityAgentClient:
         ) -> dict[str, Any]:
             import capo_securityagent.types.batch_get_pentests_output
 
-            return capo_securityagent.types.batch_get_pentests_output.redact_sensitive(
+            return capo_securityagent.types.batch_get_pentests_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetPentests", redact_output=_redact_output),
         )
@@ -1369,7 +1365,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetSecurityRequirements")
         )
         input_: capo_securityagent.types.batch_get_security_requirements_input.BatchGetSecurityRequirementsInput = {
@@ -1416,7 +1412,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetThreatModelJobs")
         )
         input_: capo_securityagent.types.batch_get_threat_model_jobs_input.BatchGetThreatModelJobsInput = {
@@ -1463,7 +1459,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetThreatModelJobTasks")
         )
         input_: capo_securityagent.types.batch_get_threat_model_job_tasks_input.BatchGetThreatModelJobTasksInput = {
@@ -1515,11 +1511,11 @@ class SecurityAgentClient:
         ) -> dict[str, Any]:
             import capo_securityagent.types.batch_get_threat_models_output
 
-            return capo_securityagent.types.batch_get_threat_models_output.redact_sensitive(
+            return capo_securityagent.types.batch_get_threat_models_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetThreatModels", redact_output=_redact_output),
         )
@@ -1567,7 +1563,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetThreats")
         )
         input_: capo_securityagent.types.batch_get_threats_input.BatchGetThreatsInput = {
@@ -1620,7 +1616,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchUpdateSecurityRequirements")
         )
         input_: capo_securityagent.types.batch_update_security_requirements_input.BatchUpdateSecurityRequirementsInput = {
@@ -1700,7 +1696,7 @@ class SecurityAgentClient:
         ) -> dict[str, Any]:
             import capo_securityagent.types.create_code_review_input
 
-            return capo_securityagent.types.create_code_review_input.redact_sensitive(
+            return capo_securityagent.types.create_code_review_input._redact_sensitive(
                 input_
             )
 
@@ -1709,11 +1705,11 @@ class SecurityAgentClient:
         ) -> dict[str, Any]:
             import capo_securityagent.types.create_code_review_output
 
-            return capo_securityagent.types.create_code_review_output.redact_sensitive(
+            return capo_securityagent.types.create_code_review_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateCodeReview",
@@ -1788,7 +1784,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMembership")
         )
         input_: capo_securityagent.types.create_membership_request.CreateMembershipRequest = {
@@ -1891,7 +1887,7 @@ class SecurityAgentClient:
         ) -> dict[str, Any]:
             import capo_securityagent.types.create_pentest_input
 
-            return capo_securityagent.types.create_pentest_input.redact_sensitive(
+            return capo_securityagent.types.create_pentest_input._redact_sensitive(
                 input_
             )
 
@@ -1900,11 +1896,11 @@ class SecurityAgentClient:
         ) -> dict[str, Any]:
             import capo_securityagent.types.create_pentest_output
 
-            return capo_securityagent.types.create_pentest_output.redact_sensitive(
+            return capo_securityagent.types.create_pentest_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreatePentest",
@@ -2024,7 +2020,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateThreat")
         )
         input_: capo_securityagent.types.create_threat_input.CreateThreatInput = {
@@ -2122,7 +2118,7 @@ class SecurityAgentClient:
         ) -> dict[str, Any]:
             import capo_securityagent.types.create_threat_model_input
 
-            return capo_securityagent.types.create_threat_model_input.redact_sensitive(
+            return capo_securityagent.types.create_threat_model_input._redact_sensitive(
                 input_
             )
 
@@ -2131,11 +2127,13 @@ class SecurityAgentClient:
         ) -> dict[str, Any]:
             import capo_securityagent.types.create_threat_model_output
 
-            return capo_securityagent.types.create_threat_model_output.redact_sensitive(
-                output
+            return (
+                capo_securityagent.types.create_threat_model_output._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateThreatModel",
@@ -2203,7 +2201,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteArtifact")
         )
         input_: capo_securityagent.types.delete_artifact_input.DeleteArtifactInput = {
@@ -2256,7 +2254,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMembership")
         )
         input_: capo_securityagent.types.delete_membership_request.DeleteMembershipRequest = {
@@ -2311,7 +2309,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetArtifact")
         )
         input_: capo_securityagent.types.get_artifact_input.GetArtifactInput = {
@@ -2370,11 +2368,11 @@ class SecurityAgentClient:
         ) -> dict[str, Any]:
             import capo_securityagent.types.import_security_requirements_input
 
-            return capo_securityagent.types.import_security_requirements_input.redact_sensitive(
+            return capo_securityagent.types.import_security_requirements_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ImportSecurityRequirements", redact_input=_redact_input),
         )
@@ -2441,11 +2439,11 @@ class SecurityAgentClient:
         ) -> dict[str, Any]:
             import capo_securityagent.types.initiate_provider_registration_input
 
-            return capo_securityagent.types.initiate_provider_registration_input.redact_sensitive(
+            return capo_securityagent.types.initiate_provider_registration_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "InitiateProviderRegistration", redact_input=_redact_input
@@ -2513,11 +2511,13 @@ class SecurityAgentClient:
         ) -> dict[str, Any]:
             import capo_securityagent.types.list_actor_messages_output
 
-            return capo_securityagent.types.list_actor_messages_output.redact_sensitive(
-                output
+            return (
+                capo_securityagent.types.list_actor_messages_output._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListActorMessages", redact_output=_redact_output),
         )
@@ -2605,7 +2605,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListArtifacts")
         )
         input_: capo_securityagent.types.list_artifacts_input.ListArtifactsInput = {
@@ -2683,7 +2683,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCodeReviewJobsForCodeReview")
         )
         input_: capo_securityagent.types.list_code_review_jobs_for_code_review_input.ListCodeReviewJobsForCodeReviewInput = {
@@ -2768,7 +2768,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCodeReviewJobTasks")
         )
         input_: capo_securityagent.types.list_code_review_job_tasks_input.ListCodeReviewJobTasksInput = {
@@ -2856,7 +2856,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCodeReviews")
         )
         input_: capo_securityagent.types.list_code_reviews_input.ListCodeReviewsInput = {
@@ -2936,7 +2936,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDiscoveredEndpoints")
         )
         input_: capo_securityagent.types.list_discovered_endpoints_input.ListDiscoveredEndpointsInput = {
@@ -3037,7 +3037,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFindings")
         )
         input_: capo_securityagent.types.list_findings_input.ListFindingsInput = {
@@ -3158,7 +3158,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIntegratedResources")
         )
         input_: capo_securityagent.types.list_integrated_resources_input.ListIntegratedResourcesInput = {
@@ -3252,7 +3252,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMemberships")
         )
         input_: capo_securityagent.types.list_memberships_request.ListMembershipsRequest = {
@@ -3341,7 +3341,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPentestJobsForPentest")
         )
         input_: capo_securityagent.types.list_pentest_jobs_for_pentest_input.ListPentestJobsForPentestInput = {
@@ -3430,7 +3430,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPentestJobTasks")
         )
         input_: capo_securityagent.types.list_pentest_job_tasks_input.ListPentestJobTasksInput = {
@@ -3518,7 +3518,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPentests")
         )
         input_: capo_securityagent.types.list_pentests_input.ListPentestsInput = {
@@ -3599,7 +3599,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSecurityRequirements")
         )
         input_: capo_securityagent.types.list_security_requirements_input.ListSecurityRequirementsInput = {
@@ -3671,7 +3671,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_securityagent.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -3721,7 +3721,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListThreatModelJobs")
         )
         input_: capo_securityagent.types.list_threat_model_jobs_input.ListThreatModelJobsInput = {
@@ -3802,7 +3802,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListThreatModelJobTasks")
         )
         input_: capo_securityagent.types.list_threat_model_job_tasks_input.ListThreatModelJobTasksInput = {
@@ -3881,7 +3881,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListThreatModels")
         )
         input_: capo_securityagent.types.list_threat_models_input.ListThreatModelsInput = {
@@ -3959,7 +3959,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListThreats")
         )
         input_: capo_securityagent.types.list_threats_input.ListThreatsInput = {
@@ -4053,11 +4053,11 @@ class SecurityAgentClient:
         ) -> dict[str, Any]:
             import capo_securityagent.types.resume_pentest_job_input
 
-            return capo_securityagent.types.resume_pentest_job_input.redact_sensitive(
+            return capo_securityagent.types.resume_pentest_job_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ResumePentestJob", redact_input=_redact_input),
         )
@@ -4120,7 +4120,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartCodeRemediation")
         )
         input_: capo_securityagent.types.start_code_remediation_input.StartCodeRemediationInput = {
@@ -4175,7 +4175,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartCodeReviewJob")
         )
         input_: capo_securityagent.types.start_code_review_job_input.StartCodeReviewJobInput = {
@@ -4234,7 +4234,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartPentestJob")
         )
         input_: capo_securityagent.types.start_pentest_job_input.StartPentestJobInput = {
@@ -4287,7 +4287,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartThreatModelJob")
         )
         input_: capo_securityagent.types.start_threat_model_job_input.StartThreatModelJobInput = {
@@ -4334,7 +4334,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopCodeReviewJob")
         )
         input_: capo_securityagent.types.stop_code_review_job_input.StopCodeReviewJobInput = {
@@ -4383,7 +4383,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopPentestJob")
         )
         input_: capo_securityagent.types.stop_pentest_job_input.StopPentestJobInput = {
@@ -4434,7 +4434,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopThreatModelJob")
         )
         input_: capo_securityagent.types.stop_threat_model_job_input.StopThreatModelJobInput = {
@@ -4481,7 +4481,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_securityagent.types.tag_resource_input.TagResourceInput = {
@@ -4528,7 +4528,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_securityagent.types.untag_resource_input.UntagResourceInput = {
@@ -4610,7 +4610,7 @@ class SecurityAgentClient:
         ) -> dict[str, Any]:
             import capo_securityagent.types.update_code_review_input
 
-            return capo_securityagent.types.update_code_review_input.redact_sensitive(
+            return capo_securityagent.types.update_code_review_input._redact_sensitive(
                 input_
             )
 
@@ -4619,11 +4619,11 @@ class SecurityAgentClient:
         ) -> dict[str, Any]:
             import capo_securityagent.types.update_code_review_output
 
-            return capo_securityagent.types.update_code_review_output.redact_sensitive(
+            return capo_securityagent.types.update_code_review_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateCodeReview",
@@ -4713,7 +4713,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFinding")
         )
         input_: capo_securityagent.types.update_finding_input.UpdateFindingInput = {
@@ -4786,7 +4786,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIntegratedResources")
         )
         input_: capo_securityagent.types.update_integrated_resources_input.UpdateIntegratedResourcesInput = {
@@ -4888,7 +4888,7 @@ class SecurityAgentClient:
         ) -> dict[str, Any]:
             import capo_securityagent.types.update_pentest_input
 
-            return capo_securityagent.types.update_pentest_input.redact_sensitive(
+            return capo_securityagent.types.update_pentest_input._redact_sensitive(
                 input_
             )
 
@@ -4897,11 +4897,11 @@ class SecurityAgentClient:
         ) -> dict[str, Any]:
             import capo_securityagent.types.update_pentest_output
 
-            return capo_securityagent.types.update_pentest_output.redact_sensitive(
+            return capo_securityagent.types.update_pentest_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdatePentest",
@@ -5021,7 +5021,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateThreat")
         )
         input_: capo_securityagent.types.update_threat_input.UpdateThreatInput = {
@@ -5123,7 +5123,7 @@ class SecurityAgentClient:
         ) -> dict[str, Any]:
             import capo_securityagent.types.update_threat_model_input
 
-            return capo_securityagent.types.update_threat_model_input.redact_sensitive(
+            return capo_securityagent.types.update_threat_model_input._redact_sensitive(
                 input_
             )
 
@@ -5132,11 +5132,13 @@ class SecurityAgentClient:
         ) -> dict[str, Any]:
             import capo_securityagent.types.update_threat_model_output
 
-            return capo_securityagent.types.update_threat_model_output.redact_sensitive(
-                output
+            return (
+                capo_securityagent.types.update_threat_model_output._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateThreatModel",
@@ -5202,7 +5204,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("VerifyTargetDomain")
         )
         input_: capo_securityagent.types.verify_target_domain_input.VerifyTargetDomainInput = {
@@ -5264,7 +5266,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAgentSpace")
         )
         input_: capo_securityagent.types.create_agent_space_input.CreateAgentSpaceInput = {
@@ -5336,7 +5338,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAgentSpace")
         )
         input_: capo_securityagent.types.update_agent_space_input.UpdateAgentSpaceInput = {
@@ -5390,7 +5392,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAgentSpace")
         )
         input_: capo_securityagent.types.delete_agent_space_input.DeleteAgentSpaceInput = {
@@ -5436,7 +5438,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAgentSpaces")
         )
         input_: capo_securityagent.types.list_agent_spaces_input.ListAgentSpacesInput = {}
@@ -5504,7 +5506,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetAgentSpaces")
         )
         input_: capo_securityagent.types.batch_get_agent_spaces_input.BatchGetAgentSpacesInput = {
@@ -5560,7 +5562,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApplication")
         )
         input_: capo_securityagent.types.create_application_request.CreateApplicationRequest = {}
@@ -5610,7 +5612,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApplication")
         )
         input_: capo_securityagent.types.get_application_request.GetApplicationRequest = {
@@ -5662,7 +5664,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApplication")
         )
         input_: capo_securityagent.types.update_application_request.UpdateApplicationRequest = {
@@ -5708,7 +5710,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplication")
         )
         input_: capo_securityagent.types.delete_application_request.DeleteApplicationRequest = {
@@ -5754,7 +5756,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplications")
         )
         input_: capo_securityagent.types.list_applications_request.ListApplicationsRequest = {}
@@ -5845,11 +5847,11 @@ class SecurityAgentClient:
         ) -> dict[str, Any]:
             import capo_securityagent.types.create_integration_input
 
-            return capo_securityagent.types.create_integration_input.redact_sensitive(
+            return capo_securityagent.types.create_integration_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateIntegration", redact_input=_redact_input),
         )
@@ -5907,7 +5909,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIntegration")
         )
         input_: capo_securityagent.types.get_integration_input.GetIntegrationInput = {
@@ -5964,11 +5966,11 @@ class SecurityAgentClient:
         ) -> dict[str, Any]:
             import capo_securityagent.types.update_integration_output
 
-            return capo_securityagent.types.update_integration_output.redact_sensitive(
+            return capo_securityagent.types.update_integration_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateIntegration", redact_output=_redact_output),
         )
@@ -6020,7 +6022,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIntegration")
         )
         input_: capo_securityagent.types.delete_integration_input.DeleteIntegrationInput = {
@@ -6075,7 +6077,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIntegrations")
         )
         input_: capo_securityagent.types.list_integrations_input.ListIntegrationsInput = {}
@@ -6154,7 +6156,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePrivateConnection")
         )
         input_: capo_securityagent.types.describe_private_connection_input.DescribePrivateConnectionInput = {
@@ -6204,7 +6206,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePrivateConnection")
         )
         input_: capo_securityagent.types.delete_private_connection_input.DeletePrivateConnectionInput = {
@@ -6254,7 +6256,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPrivateConnections")
         )
         input_: capo_securityagent.types.list_private_connections_input.ListPrivateConnectionsInput = {}
@@ -6337,11 +6339,11 @@ class SecurityAgentClient:
         ) -> dict[str, Any]:
             import capo_securityagent.types.create_private_connection_input
 
-            return capo_securityagent.types.create_private_connection_input.redact_sensitive(
+            return capo_securityagent.types.create_private_connection_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreatePrivateConnection", redact_input=_redact_input),
         )
@@ -6402,11 +6404,11 @@ class SecurityAgentClient:
         ) -> dict[str, Any]:
             import capo_securityagent.types.update_private_connection_certificate_input
 
-            return capo_securityagent.types.update_private_connection_certificate_input.redact_sensitive(
+            return capo_securityagent.types.update_private_connection_certificate_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdatePrivateConnectionCertificate", redact_input=_redact_input
@@ -6470,7 +6472,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSecurityRequirementPack")
         )
         input_: capo_securityagent.types.create_security_requirement_pack_input.CreateSecurityRequirementPackInput = {
@@ -6527,7 +6529,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSecurityRequirementPack")
         )
         input_: capo_securityagent.types.get_security_requirement_pack_input.GetSecurityRequirementPackInput = {
@@ -6587,7 +6589,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSecurityRequirementPack")
         )
         input_: capo_securityagent.types.update_security_requirement_pack_input.UpdateSecurityRequirementPackInput = {
@@ -6643,7 +6645,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSecurityRequirementPack")
         )
         input_: capo_securityagent.types.delete_security_requirement_pack_input.DeleteSecurityRequirementPackInput = {
@@ -6697,7 +6699,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSecurityRequirementPacks")
         )
         input_: capo_securityagent.types.list_security_requirement_packs_input.ListSecurityRequirementPacksInput = {}
@@ -6777,7 +6779,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTargetDomain")
         )
         input_: capo_securityagent.types.create_target_domain_input.CreateTargetDomainInput = {
@@ -6828,7 +6830,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTargetDomain")
         )
         input_: capo_securityagent.types.update_target_domain_input.UpdateTargetDomainInput = {
@@ -6875,7 +6877,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTargetDomain")
         )
         input_: capo_securityagent.types.delete_target_domain_input.DeleteTargetDomainInput = {
@@ -6921,7 +6923,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTargetDomains")
         )
         input_: capo_securityagent.types.list_target_domains_input.ListTargetDomainsInput = {}
@@ -6989,7 +6991,7 @@ class SecurityAgentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetTargetDomains")
         )
         input_: capo_securityagent.types.batch_get_target_domains_input.BatchGetTargetDomainsInput = {

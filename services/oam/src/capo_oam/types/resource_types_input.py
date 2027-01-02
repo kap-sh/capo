@@ -9,10 +9,10 @@ ResourceTypesInput: TypeAlias = list["capo_oam.types.resource_type.ResourceType"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceTypesInput) -> list:
+def _serialize_json(value: ResourceTypesInput) -> list:
     import capo_oam.types.resource_type
 
     out: list = []
     for item in value:
-        out.append(capo_oam.types.resource_type.serialize_json(item))
+        out.append(capo_oam.types.resource_type._serialize_json(item))
     return out

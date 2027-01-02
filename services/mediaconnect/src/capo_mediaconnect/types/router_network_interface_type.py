@@ -9,9 +9,9 @@ RouterNetworkInterfaceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouterNetworkInterfaceType) -> str:
+def _serialize_json(value: RouterNetworkInterfaceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RouterNetworkInterfaceType:
+def _deserialize_json(data: str) -> RouterNetworkInterfaceType:
     return cast(RouterNetworkInterfaceType, data)

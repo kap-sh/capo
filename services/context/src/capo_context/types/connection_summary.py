@@ -40,7 +40,7 @@ class ConnectionSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ConnectionSummary:
+def _deserialize_cbor(data: dict) -> ConnectionSummary:
     out: ConnectionSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -53,35 +53,35 @@ def deserialize_cbor(data: dict) -> ConnectionSummary:
     if data.get("type") is not None:
         import capo_context.types.connection_type
 
-        out["type"] = capo_context.types.connection_type.deserialize_cbor(data["type"])
+        out["type"] = capo_context.types.connection_type._deserialize_cbor(data["type"])
     if data.get("status") is not None:
         import capo_context.types.connection_status
 
-        out["status"] = capo_context.types.connection_status.deserialize_cbor(
+        out["status"] = capo_context.types.connection_status._deserialize_cbor(
             data["status"]
         )
     if data.get("createdAt") is not None:
         import capo_context.types._prelude.timestamp
 
-        out["created_at"] = capo_context.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_context.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_context.types._prelude.timestamp
 
-        out["updated_at"] = capo_context.types._prelude.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_context.types._prelude.timestamp._deserialize_cbor(
             data["updatedAt"]
         )
     if data.get("dataSource") is not None:
         import capo_context.types.data_source_reference
 
-        out["data_source"] = capo_context.types.data_source_reference.deserialize_cbor(
+        out["data_source"] = capo_context.types.data_source_reference._deserialize_cbor(
             data["dataSource"]
         )
     if data.get("scope") is not None:
         import capo_context.types.data_source_scope
 
-        out["scope"] = capo_context.types.data_source_scope.deserialize_cbor(
+        out["scope"] = capo_context.types.data_source_scope._deserialize_cbor(
             data["scope"]
         )
     return out

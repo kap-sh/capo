@@ -17,7 +17,7 @@ class NumericRangeFilterValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NumericRangeFilterValue) -> dict:
+def _serialize_json(value: NumericRangeFilterValue) -> dict:
     out: dict = {}
     if "static_value" in value:
         out["StaticValue"] = (
@@ -34,7 +34,7 @@ def serialize_json(value: NumericRangeFilterValue) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> NumericRangeFilterValue:
+def _deserialize_json(data: dict) -> NumericRangeFilterValue:
     out: NumericRangeFilterValue = {}  # type: ignore[typeddict-item]
     if data.get("StaticValue") is not None:
         out["static_value"] = float(data["StaticValue"])

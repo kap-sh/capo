@@ -22,13 +22,13 @@ class PutEventsRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutEventsRequest) -> dict:
+def _serialize_cbor(value: PutEventsRequest) -> dict:
     out: dict = {}
     out["EventBusArn"] = value["event_bus_arn"]
     import capo_eventbridgev2.types.put_events_request_entry_list
 
     out["Entries"] = (
-        capo_eventbridgev2.types.put_events_request_entry_list.serialize_cbor(
+        capo_eventbridgev2.types.put_events_request_entry_list._serialize_cbor(
             value["entries"]
         )
     )
@@ -36,20 +36,20 @@ def serialize_cbor(value: PutEventsRequest) -> dict:
         import capo_eventbridgev2.types.deduplication_configuration
 
         out["DeduplicationConfiguration"] = (
-            capo_eventbridgev2.types.deduplication_configuration.serialize_cbor(
+            capo_eventbridgev2.types.deduplication_configuration._serialize_cbor(
                 value["deduplication_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PutEventsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutEventsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "entries" in value:
         import capo_eventbridgev2.types.put_events_request_entry_list
 
         out["entries"] = (
-            capo_eventbridgev2.types.put_events_request_entry_list.redact_sensitive(
+            capo_eventbridgev2.types.put_events_request_entry_list._redact_sensitive(
                 value["entries"]
             )
         )

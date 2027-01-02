@@ -11,7 +11,7 @@ LogSettingsResponseList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LogSettingsResponseList:
+def _deserialize_json(data: list) -> LogSettingsResponseList:
     import capo_lex_model_building_service.types.log_settings_response
 
     out: LogSettingsResponseList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> LogSettingsResponseList:
         if item is None:
             continue
         out.append(
-            capo_lex_model_building_service.types.log_settings_response.deserialize_json(
+            capo_lex_model_building_service.types.log_settings_response._deserialize_json(
                 item
             )
         )

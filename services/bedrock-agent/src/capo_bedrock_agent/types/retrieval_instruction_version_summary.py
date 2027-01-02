@@ -17,7 +17,7 @@ class RetrievalInstructionVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RetrievalInstructionVersionSummary:
+def _deserialize_json(data: dict) -> RetrievalInstructionVersionSummary:
     out: RetrievalInstructionVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:
         out["version"] = data["version"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> RetrievalInstructionVersionSummary:
     if data.get("createdAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["created_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["created_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:

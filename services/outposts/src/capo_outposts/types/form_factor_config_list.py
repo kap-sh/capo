@@ -11,12 +11,12 @@ FormFactorConfigList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FormFactorConfigList:
+def _deserialize_json(data: list) -> FormFactorConfigList:
     import capo_outposts.types.form_factor_config
 
     out: FormFactorConfigList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_outposts.types.form_factor_config.deserialize_json(item))
+        out.append(capo_outposts.types.form_factor_config._deserialize_json(item))
     return out

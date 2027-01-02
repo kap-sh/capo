@@ -61,7 +61,7 @@ class GetOntologyInductionResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetOntologyInductionResponse:
+def _deserialize_cbor(data: dict) -> GetOntologyInductionResponse:
     out: GetOntologyInductionResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -74,7 +74,7 @@ def deserialize_cbor(data: dict) -> GetOntologyInductionResponse:
     if data.get("status") is not None:
         import capo_context.types.ontology_induction_status
 
-        out["status"] = capo_context.types.ontology_induction_status.deserialize_cbor(
+        out["status"] = capo_context.types.ontology_induction_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -86,8 +86,10 @@ def deserialize_cbor(data: dict) -> GetOntologyInductionResponse:
     if data.get("failure") is not None:
         import capo_context.types.ontology_induction_failure
 
-        out["failure"] = capo_context.types.ontology_induction_failure.deserialize_cbor(
-            data["failure"]
+        out["failure"] = (
+            capo_context.types.ontology_induction_failure._deserialize_cbor(
+                data["failure"]
+            )
         )
     if data.get("ontologyName") is not None:
         out["ontology_name"] = data["ontologyName"]
@@ -100,7 +102,7 @@ def deserialize_cbor(data: dict) -> GetOntologyInductionResponse:
     if data.get("createdAt") is not None:
         import capo_context.types._prelude.timestamp
 
-        out["created_at"] = capo_context.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_context.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     else:
@@ -110,7 +112,7 @@ def deserialize_cbor(data: dict) -> GetOntologyInductionResponse:
     if data.get("updatedAt") is not None:
         import capo_context.types._prelude.timestamp
 
-        out["updated_at"] = capo_context.types._prelude.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_context.types._prelude.timestamp._deserialize_cbor(
             data["updatedAt"]
         )
     else:
@@ -125,20 +127,22 @@ def deserialize_cbor(data: dict) -> GetOntologyInductionResponse:
         import capo_context.types.ontology_induction_input_config_summary
 
         out["input_config"] = (
-            capo_context.types.ontology_induction_input_config_summary.deserialize_cbor(
+            capo_context.types.ontology_induction_input_config_summary._deserialize_cbor(
                 data["inputConfig"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetOntologyInductionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetOntologyInductionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "failure" in value:
         import capo_context.types.ontology_induction_failure
 
-        out["failure"] = capo_context.types.ontology_induction_failure.redact_sensitive(
-            value["failure"]
+        out["failure"] = (
+            capo_context.types.ontology_induction_failure._redact_sensitive(
+                value["failure"]
+            )
         )
     if "prompt" in value:
         out["prompt"] = "*** Sensitive Data Redacted ***"
@@ -146,7 +150,7 @@ def redact_sensitive(value: GetOntologyInductionResponse) -> dict[str, Any]:
         import capo_context.types.ontology_induction_input_config_summary
 
         out["input_config"] = (
-            capo_context.types.ontology_induction_input_config_summary.redact_sensitive(
+            capo_context.types.ontology_induction_input_config_summary._redact_sensitive(
                 value["input_config"]
             )
         )

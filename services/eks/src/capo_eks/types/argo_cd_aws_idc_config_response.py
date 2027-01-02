@@ -18,7 +18,7 @@ class ArgoCdAwsIdcConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ArgoCdAwsIdcConfigResponse:
+def _deserialize_json(data: dict) -> ArgoCdAwsIdcConfigResponse:
     out: ArgoCdAwsIdcConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("idcInstanceArn") is not None:
         out["idc_instance_arn"] = data["idcInstanceArn"]

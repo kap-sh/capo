@@ -20,14 +20,14 @@ class PutThirdPartyJobFailureResultInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutThirdPartyJobFailureResultInput) -> dict:
+def _serialize_aws_json_1_1(value: PutThirdPartyJobFailureResultInput) -> dict:
     out: dict = {}
     out["jobId"] = value["job_id"]
     out["clientToken"] = value["client_token"]
     import capo_codepipeline.types.failure_details
 
     out["failureDetails"] = (
-        capo_codepipeline.types.failure_details.serialize_aws_json_1_1(
+        capo_codepipeline.types.failure_details._serialize_aws_json_1_1(
             value["failure_details"]
         )
     )
@@ -35,13 +35,13 @@ def serialize_aws_json_1_1(value: PutThirdPartyJobFailureResultInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutThirdPartyJobFailureResultInput) -> dict:
+def _serialize_cbor(value: PutThirdPartyJobFailureResultInput) -> dict:
     out: dict = {}
     out["jobId"] = value["job_id"]
     out["clientToken"] = value["client_token"]
     import capo_codepipeline.types.failure_details
 
-    out["failureDetails"] = capo_codepipeline.types.failure_details.serialize_cbor(
+    out["failureDetails"] = capo_codepipeline.types.failure_details._serialize_cbor(
         value["failure_details"]
     )
     return out

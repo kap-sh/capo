@@ -16,25 +16,25 @@ class LoggingConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LoggingConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: LoggingConfiguration) -> dict:
     out: dict = {}
     import capo_network_firewall.types.log_destination_configs
 
     out["LogDestinationConfigs"] = (
-        capo_network_firewall.types.log_destination_configs.serialize_aws_json_1_0(
+        capo_network_firewall.types.log_destination_configs._serialize_aws_json_1_0(
             value["log_destination_configs"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> LoggingConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> LoggingConfiguration:
     out: LoggingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("LogDestinationConfigs") is not None:
         import capo_network_firewall.types.log_destination_configs
 
         out["log_destination_configs"] = (
-            capo_network_firewall.types.log_destination_configs.deserialize_aws_json_1_0(
+            capo_network_firewall.types.log_destination_configs._deserialize_aws_json_1_0(
                 data["LogDestinationConfigs"]
             )
         )
@@ -44,25 +44,25 @@ def deserialize_aws_json_1_0(data: dict) -> LoggingConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LoggingConfiguration) -> dict:
+def _serialize_cbor(value: LoggingConfiguration) -> dict:
     out: dict = {}
     import capo_network_firewall.types.log_destination_configs
 
     out["LogDestinationConfigs"] = (
-        capo_network_firewall.types.log_destination_configs.serialize_cbor(
+        capo_network_firewall.types.log_destination_configs._serialize_cbor(
             value["log_destination_configs"]
         )
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> LoggingConfiguration:
+def _deserialize_cbor(data: dict) -> LoggingConfiguration:
     out: LoggingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("LogDestinationConfigs") is not None:
         import capo_network_firewall.types.log_destination_configs
 
         out["log_destination_configs"] = (
-            capo_network_firewall.types.log_destination_configs.deserialize_cbor(
+            capo_network_firewall.types.log_destination_configs._deserialize_cbor(
                 data["LogDestinationConfigs"]
             )
         )

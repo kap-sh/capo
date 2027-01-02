@@ -19,7 +19,7 @@ class GetCertificateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetCertificateResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetCertificateResponse:
     out: GetCertificateResponse = {}  # type: ignore[typeddict-item]
     if data.get("Certificate") is not None:
         out["certificate"] = data["Certificate"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetCertificateResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetCertificateResponse:
+def _deserialize_cbor(data: dict) -> GetCertificateResponse:
     out: GetCertificateResponse = {}  # type: ignore[typeddict-item]
     if data.get("Certificate") is not None:
         out["certificate"] = data["Certificate"]

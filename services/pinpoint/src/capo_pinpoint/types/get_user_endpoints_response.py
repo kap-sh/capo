@@ -15,13 +15,13 @@ class GetUserEndpointsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetUserEndpointsResponse:
+def _deserialize_json(data: dict) -> GetUserEndpointsResponse:
     out: GetUserEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EndpointsResponse") is not None:
         import capo_pinpoint.types.endpoints_response
 
         out["endpoints_response"] = (
-            capo_pinpoint.types.endpoints_response.deserialize_json(
+            capo_pinpoint.types.endpoints_response._deserialize_json(
                 data["EndpointsResponse"]
             )
         )

@@ -14,6 +14,6 @@ class DeleteContextStoreRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteContextStoreRequest) -> dict:
+def _serialize_json(value: DeleteContextStoreRequest) -> dict:
     out: dict = {}
     return out

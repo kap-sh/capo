@@ -33,13 +33,13 @@ class EdgeDeploymentStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EdgeDeploymentStatus:
+def _deserialize_aws_json_1_1(data: dict) -> EdgeDeploymentStatus:
     out: EdgeDeploymentStatus = {}  # type: ignore[typeddict-item]
     if data.get("StageStatus") is not None:
         import capo_sagemaker.types.stage_status
 
         out["stage_status"] = (
-            capo_sagemaker.types.stage_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.stage_status._deserialize_aws_json_1_1(
                 data["StageStatus"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> EdgeDeploymentStatus:
         import capo_sagemaker.types.timestamp
 
         out["edge_deployment_stage_start_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["EdgeDeploymentStageStartTime"]
             )
         )

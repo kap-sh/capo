@@ -9,5 +9,5 @@ TaskIds: TypeAlias = list["capo_fsx.types.task_id.TaskId"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TaskIds) -> list:
+def _serialize_aws_json_1_1(value: TaskIds) -> list:
     return list(value)

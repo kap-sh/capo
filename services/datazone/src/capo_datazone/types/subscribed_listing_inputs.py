@@ -11,10 +11,10 @@ SubscribedListingInputs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscribedListingInputs) -> list:
+def _serialize_json(value: SubscribedListingInputs) -> list:
     import capo_datazone.types.subscribed_listing_input
 
     out: list = []
     for item in value:
-        out.append(capo_datazone.types.subscribed_listing_input.serialize_json(item))
+        out.append(capo_datazone.types.subscribed_listing_input._serialize_json(item))
     return out

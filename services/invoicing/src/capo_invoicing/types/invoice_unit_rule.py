@@ -20,13 +20,13 @@ class InvoiceUnitRule(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InvoiceUnitRule) -> dict:
+def _serialize_aws_json_1_0(value: InvoiceUnitRule) -> dict:
     out: dict = {}
     if "linked_accounts" in value:
         import capo_invoicing.types.rule_account_id_list
 
         out["LinkedAccounts"] = (
-            capo_invoicing.types.rule_account_id_list.serialize_aws_json_1_0(
+            capo_invoicing.types.rule_account_id_list._serialize_aws_json_1_0(
                 value["linked_accounts"]
             )
         )
@@ -34,20 +34,20 @@ def serialize_aws_json_1_0(value: InvoiceUnitRule) -> dict:
         import capo_invoicing.types.rule_account_id_list
 
         out["BillSourceAccounts"] = (
-            capo_invoicing.types.rule_account_id_list.serialize_aws_json_1_0(
+            capo_invoicing.types.rule_account_id_list._serialize_aws_json_1_0(
                 value["bill_source_accounts"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> InvoiceUnitRule:
+def _deserialize_aws_json_1_0(data: dict) -> InvoiceUnitRule:
     out: InvoiceUnitRule = {}  # type: ignore[typeddict-item]
     if data.get("LinkedAccounts") is not None:
         import capo_invoicing.types.rule_account_id_list
 
         out["linked_accounts"] = (
-            capo_invoicing.types.rule_account_id_list.deserialize_aws_json_1_0(
+            capo_invoicing.types.rule_account_id_list._deserialize_aws_json_1_0(
                 data["LinkedAccounts"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvoiceUnitRule:
         import capo_invoicing.types.rule_account_id_list
 
         out["bill_source_accounts"] = (
-            capo_invoicing.types.rule_account_id_list.deserialize_aws_json_1_0(
+            capo_invoicing.types.rule_account_id_list._deserialize_aws_json_1_0(
                 data["BillSourceAccounts"]
             )
         )

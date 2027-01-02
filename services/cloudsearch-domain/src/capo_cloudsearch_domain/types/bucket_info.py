@@ -14,12 +14,12 @@ class BucketInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BucketInfo:
+def _deserialize_json(data: dict) -> BucketInfo:
     out: BucketInfo = {}  # type: ignore[typeddict-item]
     if data.get("buckets") is not None:
         import capo_cloudsearch_domain.types.bucket_list
 
-        out["buckets"] = capo_cloudsearch_domain.types.bucket_list.deserialize_json(
+        out["buckets"] = capo_cloudsearch_domain.types.bucket_list._deserialize_json(
             data["buckets"]
         )
     return out

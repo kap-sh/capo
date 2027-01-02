@@ -11,12 +11,12 @@ AnomalousServiceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AnomalousServiceList:
+def _deserialize_json(data: list) -> AnomalousServiceList:
     import capo_xray.types.anomalous_service
 
     out: AnomalousServiceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_xray.types.anomalous_service.deserialize_json(item))
+        out.append(capo_xray.types.anomalous_service._deserialize_json(item))
     return out

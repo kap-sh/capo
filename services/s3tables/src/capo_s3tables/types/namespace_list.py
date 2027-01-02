@@ -9,9 +9,9 @@ NamespaceList: TypeAlias = list["capo_s3tables.types.namespace_name.NamespaceNam
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NamespaceList) -> list:
+def _serialize_json(value: NamespaceList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> NamespaceList:
+def _deserialize_json(data: list) -> NamespaceList:
     return [item for item in data if item is not None]

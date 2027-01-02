@@ -20,7 +20,7 @@ class CreateDocumentationVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDocumentationVersionRequest) -> dict:
+def _serialize_json(value: CreateDocumentationVersionRequest) -> dict:
     out: dict = {}
     out["documentationVersion"] = value["documentation_version"]
     if "stage_name" in value:

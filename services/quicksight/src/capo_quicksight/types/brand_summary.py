@@ -34,7 +34,7 @@ class BrandSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BrandSummary:
+def _deserialize_json(data: dict) -> BrandSummary:
     out: BrandSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -47,20 +47,22 @@ def deserialize_json(data: dict) -> BrandSummary:
     if data.get("BrandStatus") is not None:
         import capo_quicksight.types.brand_status
 
-        out["brand_status"] = capo_quicksight.types.brand_status.deserialize_json(
+        out["brand_status"] = capo_quicksight.types.brand_status._deserialize_json(
             data["BrandStatus"]
         )
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types._prelude.timestamp
 
-        out["created_time"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
-            data["CreatedTime"]
+        out["created_time"] = (
+            capo_quicksight.types._prelude.timestamp._deserialize_json(
+                data["CreatedTime"]
+            )
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_quicksight.types._prelude.timestamp
 
         out["last_updated_time"] = (
-            capo_quicksight.types._prelude.timestamp.deserialize_json(
+            capo_quicksight.types._prelude.timestamp._deserialize_json(
                 data["LastUpdatedTime"]
             )
         )

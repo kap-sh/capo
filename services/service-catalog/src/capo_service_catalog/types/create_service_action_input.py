@@ -33,20 +33,20 @@ class CreateServiceActionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateServiceActionInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateServiceActionInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_service_catalog.types.service_action_definition_type
 
     out["DefinitionType"] = (
-        capo_service_catalog.types.service_action_definition_type.serialize_aws_json_1_1(
+        capo_service_catalog.types.service_action_definition_type._serialize_aws_json_1_1(
             value["definition_type"]
         )
     )
     import capo_service_catalog.types.service_action_definition_map
 
     out["Definition"] = (
-        capo_service_catalog.types.service_action_definition_map.serialize_aws_json_1_1(
+        capo_service_catalog.types.service_action_definition_map._serialize_aws_json_1_1(
             value["definition"]
         )
     )
@@ -59,20 +59,20 @@ def serialize_aws_json_1_1(value: CreateServiceActionInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateServiceActionInput) -> dict:
+def _serialize_cbor(value: CreateServiceActionInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_service_catalog.types.service_action_definition_type
 
     out["DefinitionType"] = (
-        capo_service_catalog.types.service_action_definition_type.serialize_cbor(
+        capo_service_catalog.types.service_action_definition_type._serialize_cbor(
             value["definition_type"]
         )
     )
     import capo_service_catalog.types.service_action_definition_map
 
     out["Definition"] = (
-        capo_service_catalog.types.service_action_definition_map.serialize_cbor(
+        capo_service_catalog.types.service_action_definition_map._serialize_cbor(
             value["definition"]
         )
     )

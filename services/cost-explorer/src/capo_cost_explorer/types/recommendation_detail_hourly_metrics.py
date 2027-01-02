@@ -30,7 +30,7 @@ class RecommendationDetailHourlyMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RecommendationDetailHourlyMetrics:
+def _deserialize_aws_json_1_1(data: dict) -> RecommendationDetailHourlyMetrics:
     out: RecommendationDetailHourlyMetrics = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:
         out["start_time"] = data["StartTime"]

@@ -8,22 +8,22 @@ class DropAction(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DropAction) -> dict:
+def _serialize_aws_json_1_0(value: DropAction) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DropAction:
+def _deserialize_aws_json_1_0(data: dict) -> DropAction:
     out: DropAction = {}  # type: ignore[typeddict-item]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DropAction) -> dict:
+def _serialize_cbor(value: DropAction) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_cbor(data: dict) -> DropAction:
+def _deserialize_cbor(data: dict) -> DropAction:
     out: DropAction = {}  # type: ignore[typeddict-item]
     return out

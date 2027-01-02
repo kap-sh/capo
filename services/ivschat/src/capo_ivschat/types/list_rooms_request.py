@@ -28,7 +28,7 @@ class ListRoomsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRoomsRequest) -> dict:
+def _serialize_json(value: ListRoomsRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]

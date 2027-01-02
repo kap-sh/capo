@@ -16,13 +16,13 @@ class StartCommandExecutionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartCommandExecutionOutput:
+def _deserialize_aws_json_1_1(data: dict) -> StartCommandExecutionOutput:
     out: StartCommandExecutionOutput = {}  # type: ignore[typeddict-item]
     if data.get("commandExecution") is not None:
         import capo_codebuild.types.command_execution
 
         out["command_execution"] = (
-            capo_codebuild.types.command_execution.deserialize_aws_json_1_1(
+            capo_codebuild.types.command_execution._deserialize_aws_json_1_1(
                 data["commandExecution"]
             )
         )
@@ -30,26 +30,26 @@ def deserialize_aws_json_1_1(data: dict) -> StartCommandExecutionOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StartCommandExecutionOutput:
+def _deserialize_cbor(data: dict) -> StartCommandExecutionOutput:
     out: StartCommandExecutionOutput = {}  # type: ignore[typeddict-item]
     if data.get("commandExecution") is not None:
         import capo_codebuild.types.command_execution
 
         out["command_execution"] = (
-            capo_codebuild.types.command_execution.deserialize_cbor(
+            capo_codebuild.types.command_execution._deserialize_cbor(
                 data["commandExecution"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StartCommandExecutionOutput) -> dict[str, Any]:
+def _redact_sensitive(value: StartCommandExecutionOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "command_execution" in value:
         import capo_codebuild.types.command_execution
 
         out["command_execution"] = (
-            capo_codebuild.types.command_execution.redact_sensitive(
+            capo_codebuild.types.command_execution._redact_sensitive(
                 value["command_execution"]
             )
         )

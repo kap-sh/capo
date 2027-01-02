@@ -18,14 +18,14 @@ class StartCodeReviewJobInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartCodeReviewJobInput) -> dict:
+def _serialize_json(value: StartCodeReviewJobInput) -> dict:
     out: dict = {}
     out["agentSpaceId"] = value["agent_space_id"]
     out["codeReviewId"] = value["code_review_id"]
     if "diff_source" in value:
         import capo_securityagent.types.diff_source
 
-        out["diffSource"] = capo_securityagent.types.diff_source.serialize_json(
+        out["diffSource"] = capo_securityagent.types.diff_source._serialize_json(
             value["diff_source"]
         )
     return out

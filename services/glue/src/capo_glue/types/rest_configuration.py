@@ -25,13 +25,13 @@ class RestConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RestConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: RestConfiguration) -> dict:
     out: dict = {}
     if "global_source_configuration" in value:
         import capo_glue.types.source_configuration
 
         out["GlobalSourceConfiguration"] = (
-            capo_glue.types.source_configuration.serialize_aws_json_1_1(
+            capo_glue.types.source_configuration._serialize_aws_json_1_1(
                 value["global_source_configuration"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: RestConfiguration) -> dict:
         import capo_glue.types.source_configuration
 
         out["ValidationEndpointConfiguration"] = (
-            capo_glue.types.source_configuration.serialize_aws_json_1_1(
+            capo_glue.types.source_configuration._serialize_aws_json_1_1(
                 value["validation_endpoint_configuration"]
             )
         )
@@ -47,20 +47,20 @@ def serialize_aws_json_1_1(value: RestConfiguration) -> dict:
         import capo_glue.types.entity_configuration_map
 
         out["EntityConfigurations"] = (
-            capo_glue.types.entity_configuration_map.serialize_aws_json_1_1(
+            capo_glue.types.entity_configuration_map._serialize_aws_json_1_1(
                 value["entity_configurations"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RestConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> RestConfiguration:
     out: RestConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("GlobalSourceConfiguration") is not None:
         import capo_glue.types.source_configuration
 
         out["global_source_configuration"] = (
-            capo_glue.types.source_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.source_configuration._deserialize_aws_json_1_1(
                 data["GlobalSourceConfiguration"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> RestConfiguration:
         import capo_glue.types.source_configuration
 
         out["validation_endpoint_configuration"] = (
-            capo_glue.types.source_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.source_configuration._deserialize_aws_json_1_1(
                 data["ValidationEndpointConfiguration"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> RestConfiguration:
         import capo_glue.types.entity_configuration_map
 
         out["entity_configurations"] = (
-            capo_glue.types.entity_configuration_map.deserialize_aws_json_1_1(
+            capo_glue.types.entity_configuration_map._deserialize_aws_json_1_1(
                 data["EntityConfigurations"]
             )
         )

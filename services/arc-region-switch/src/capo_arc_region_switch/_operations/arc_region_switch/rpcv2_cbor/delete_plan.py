@@ -31,11 +31,11 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "IllegalStateException":
-            raise capo_arc_region_switch.errors.illegal_state_exception.IllegalStateException.from_cbor(
+            raise capo_arc_region_switch.errors.illegal_state_exception.IllegalStateException._from_cbor(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_arc_region_switch.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+            raise capo_arc_region_switch.errors.resource_not_found_exception.ResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -102,7 +102,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_arc_region_switch.types.delete_plan_request.serialize_cbor(input_)
+        capo_arc_region_switch.types.delete_plan_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

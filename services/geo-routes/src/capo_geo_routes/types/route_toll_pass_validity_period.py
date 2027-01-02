@@ -19,13 +19,13 @@ class RouteTollPassValidityPeriod(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteTollPassValidityPeriod:
+def _deserialize_json(data: dict) -> RouteTollPassValidityPeriod:
     out: RouteTollPassValidityPeriod = {}  # type: ignore[typeddict-item]
     if data.get("Period") is not None:
         import capo_geo_routes.types.route_toll_pass_validity_period_type
 
         out["period"] = (
-            capo_geo_routes.types.route_toll_pass_validity_period_type.deserialize_json(
+            capo_geo_routes.types.route_toll_pass_validity_period_type._deserialize_json(
                 data["Period"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> RouteTollPassValidityPeriod:
     return out
 
 
-def redact_sensitive(value: RouteTollPassValidityPeriod) -> dict[str, Any]:
+def _redact_sensitive(value: RouteTollPassValidityPeriod) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "period" in value:
         out["period"] = "*** Sensitive Data Redacted ***"

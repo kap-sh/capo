@@ -17,13 +17,13 @@ class ListQueueFleetAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListQueueFleetAssociationsResponse:
+def _deserialize_json(data: dict) -> ListQueueFleetAssociationsResponse:
     out: ListQueueFleetAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("queueFleetAssociations") is not None:
         import capo_deadline.types.queue_fleet_association_summaries
 
         out["queue_fleet_associations"] = (
-            capo_deadline.types.queue_fleet_association_summaries.deserialize_json(
+            capo_deadline.types.queue_fleet_association_summaries._deserialize_json(
                 data["queueFleetAssociations"]
             )
         )

@@ -53,7 +53,7 @@ class ScalingPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ScalingPolicy:
+def _deserialize_aws_json_1_1(data: dict) -> ScalingPolicy:
     out: ScalingPolicy = {}  # type: ignore[typeddict-item]
     if data.get("PolicyARN") is not None:
         out["policy_arn"] = data["PolicyARN"]
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingPolicy:
         import capo_application_auto_scaling.types.service_namespace
 
         out["service_namespace"] = (
-            capo_application_auto_scaling.types.service_namespace.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.service_namespace._deserialize_aws_json_1_1(
                 data["ServiceNamespace"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingPolicy:
         import capo_application_auto_scaling.types.scalable_dimension
 
         out["scalable_dimension"] = (
-            capo_application_auto_scaling.types.scalable_dimension.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.scalable_dimension._deserialize_aws_json_1_1(
                 data["ScalableDimension"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingPolicy:
         import capo_application_auto_scaling.types.policy_type
 
         out["policy_type"] = (
-            capo_application_auto_scaling.types.policy_type.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.policy_type._deserialize_aws_json_1_1(
                 data["PolicyType"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingPolicy:
         import capo_application_auto_scaling.types.step_scaling_policy_configuration
 
         out["step_scaling_policy_configuration"] = (
-            capo_application_auto_scaling.types.step_scaling_policy_configuration.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.step_scaling_policy_configuration._deserialize_aws_json_1_1(
                 data["StepScalingPolicyConfiguration"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingPolicy:
         import capo_application_auto_scaling.types.target_tracking_scaling_policy_configuration
 
         out["target_tracking_scaling_policy_configuration"] = (
-            capo_application_auto_scaling.types.target_tracking_scaling_policy_configuration.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.target_tracking_scaling_policy_configuration._deserialize_aws_json_1_1(
                 data["TargetTrackingScalingPolicyConfiguration"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingPolicy:
         import capo_application_auto_scaling.types.predictive_scaling_policy_configuration
 
         out["predictive_scaling_policy_configuration"] = (
-            capo_application_auto_scaling.types.predictive_scaling_policy_configuration.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.predictive_scaling_policy_configuration._deserialize_aws_json_1_1(
                 data["PredictiveScalingPolicyConfiguration"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingPolicy:
         import capo_application_auto_scaling.types.alarms
 
         out["alarms"] = (
-            capo_application_auto_scaling.types.alarms.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.alarms._deserialize_aws_json_1_1(
                 data["Alarms"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingPolicy:
         import capo_application_auto_scaling.types.timestamp_type
 
         out["creation_time"] = (
-            capo_application_auto_scaling.types.timestamp_type.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.timestamp_type._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )

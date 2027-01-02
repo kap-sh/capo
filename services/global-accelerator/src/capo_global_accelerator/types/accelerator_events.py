@@ -11,7 +11,7 @@ AcceleratorEvents: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AcceleratorEvents:
+def _deserialize_aws_json_1_1(data: list) -> AcceleratorEvents:
     import capo_global_accelerator.types.accelerator_event
 
     out: AcceleratorEvents = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> AcceleratorEvents:
         if item is None:
             continue
         out.append(
-            capo_global_accelerator.types.accelerator_event.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.accelerator_event._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -11,7 +11,7 @@ StackInstanceFilters: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: StackInstanceFilters, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_cloudformation.types.stack_instance_filter
@@ -20,12 +20,12 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_cloudformation.types.stack_instance_filter.serialize_query(
+        capo_cloudformation.types.stack_instance_filter._serialize_query(
             item, pairs, f"{prefix}.member.{n}"
         )
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: StackInstanceFilters, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_cloudformation.types.stack_instance_filter
@@ -34,6 +34,6 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_cloudformation.types.stack_instance_filter.serialize_query(
+        capo_cloudformation.types.stack_instance_filter._serialize_query(
             item, pairs, f"{prefix}.{n}"
         )

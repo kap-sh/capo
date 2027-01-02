@@ -26,14 +26,14 @@ class DescribeEntityAggregatesForOrganizationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: DescribeEntityAggregatesForOrganizationRequest,
 ) -> dict:
     out: dict = {}
     import capo_health.types.organization_event_arns_list
 
     out["eventArns"] = (
-        capo_health.types.organization_event_arns_list.serialize_aws_json_1_1(
+        capo_health.types.organization_event_arns_list._serialize_aws_json_1_1(
             value["event_arns"]
         )
     )
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(
         import capo_health.types.organization_account_ids_list
 
         out["awsAccountIds"] = (
-            capo_health.types.organization_account_ids_list.serialize_aws_json_1_1(
+            capo_health.types.organization_account_ids_list._serialize_aws_json_1_1(
                 value["aws_account_ids"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(
         import capo_health.types.organization_entity_aggregate_filter
 
         out["filter"] = (
-            capo_health.types.organization_entity_aggregate_filter.serialize_aws_json_1_1(
+            capo_health.types.organization_entity_aggregate_filter._serialize_aws_json_1_1(
                 value["filter"]
             )
         )
@@ -57,18 +57,18 @@ def serialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeEntityAggregatesForOrganizationRequest) -> dict:
+def _serialize_cbor(value: DescribeEntityAggregatesForOrganizationRequest) -> dict:
     out: dict = {}
     import capo_health.types.organization_event_arns_list
 
-    out["eventArns"] = capo_health.types.organization_event_arns_list.serialize_cbor(
+    out["eventArns"] = capo_health.types.organization_event_arns_list._serialize_cbor(
         value["event_arns"]
     )
     if "aws_account_ids" in value:
         import capo_health.types.organization_account_ids_list
 
         out["awsAccountIds"] = (
-            capo_health.types.organization_account_ids_list.serialize_cbor(
+            capo_health.types.organization_account_ids_list._serialize_cbor(
                 value["aws_account_ids"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_cbor(value: DescribeEntityAggregatesForOrganizationRequest) -> dic
         import capo_health.types.organization_entity_aggregate_filter
 
         out["filter"] = (
-            capo_health.types.organization_entity_aggregate_filter.serialize_cbor(
+            capo_health.types.organization_entity_aggregate_filter._serialize_cbor(
                 value["filter"]
             )
         )

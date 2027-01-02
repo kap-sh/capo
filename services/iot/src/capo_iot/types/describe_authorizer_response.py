@@ -16,13 +16,13 @@ class DescribeAuthorizerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAuthorizerResponse:
+def _deserialize_json(data: dict) -> DescribeAuthorizerResponse:
     out: DescribeAuthorizerResponse = {}  # type: ignore[typeddict-item]
     if data.get("authorizerDescription") is not None:
         import capo_iot.types.authorizer_description
 
         out["authorizer_description"] = (
-            capo_iot.types.authorizer_description.deserialize_json(
+            capo_iot.types.authorizer_description._deserialize_json(
                 data["authorizerDescription"]
             )
         )

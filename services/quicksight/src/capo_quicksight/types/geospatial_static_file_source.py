@@ -16,13 +16,13 @@ class GeospatialStaticFileSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialStaticFileSource) -> dict:
+def _serialize_json(value: GeospatialStaticFileSource) -> dict:
     out: dict = {}
     out["StaticFileId"] = value["static_file_id"]
     return out
 
 
-def deserialize_json(data: dict) -> GeospatialStaticFileSource:
+def _deserialize_json(data: dict) -> GeospatialStaticFileSource:
     out: GeospatialStaticFileSource = {}  # type: ignore[typeddict-item]
     if data.get("StaticFileId") is not None:
         out["static_file_id"] = data["StaticFileId"]

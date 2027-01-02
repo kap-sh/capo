@@ -11,5 +11,5 @@ DeploymentFilterValues: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentFilterValues) -> list:
+def _serialize_json(value: DeploymentFilterValues) -> list:
     return list(value)

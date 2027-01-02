@@ -42,7 +42,7 @@ class InstanceTypeSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceTypeSpecification:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceTypeSpecification:
     out: InstanceTypeSpecification = {}  # type: ignore[typeddict-item]
     if data.get("InstanceType") is not None:
         out["instance_type"] = data["InstanceType"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceTypeSpecification:
         import capo_emr.types.configuration_list
 
         out["configurations"] = (
-            capo_emr.types.configuration_list.deserialize_aws_json_1_1(
+            capo_emr.types.configuration_list._deserialize_aws_json_1_1(
                 data["Configurations"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceTypeSpecification:
         import capo_emr.types.ebs_block_device_list
 
         out["ebs_block_devices"] = (
-            capo_emr.types.ebs_block_device_list.deserialize_aws_json_1_1(
+            capo_emr.types.ebs_block_device_list._deserialize_aws_json_1_1(
                 data["EbsBlockDevices"]
             )
         )

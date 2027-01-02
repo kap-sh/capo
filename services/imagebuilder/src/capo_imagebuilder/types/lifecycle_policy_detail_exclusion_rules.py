@@ -19,36 +19,38 @@ class LifecyclePolicyDetailExclusionRules(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifecyclePolicyDetailExclusionRules) -> dict:
+def _serialize_json(value: LifecyclePolicyDetailExclusionRules) -> dict:
     out: dict = {}
     if "tag_map" in value:
         import capo_imagebuilder.types.tag_map
 
-        out["tagMap"] = capo_imagebuilder.types.tag_map.serialize_json(value["tag_map"])
+        out["tagMap"] = capo_imagebuilder.types.tag_map._serialize_json(
+            value["tag_map"]
+        )
     if "amis" in value:
         import capo_imagebuilder.types.lifecycle_policy_detail_exclusion_rules_amis
 
         out["amis"] = (
-            capo_imagebuilder.types.lifecycle_policy_detail_exclusion_rules_amis.serialize_json(
+            capo_imagebuilder.types.lifecycle_policy_detail_exclusion_rules_amis._serialize_json(
                 value["amis"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LifecyclePolicyDetailExclusionRules:
+def _deserialize_json(data: dict) -> LifecyclePolicyDetailExclusionRules:
     out: LifecyclePolicyDetailExclusionRules = {}  # type: ignore[typeddict-item]
     if data.get("tagMap") is not None:
         import capo_imagebuilder.types.tag_map
 
-        out["tag_map"] = capo_imagebuilder.types.tag_map.deserialize_json(
+        out["tag_map"] = capo_imagebuilder.types.tag_map._deserialize_json(
             data["tagMap"]
         )
     if data.get("amis") is not None:
         import capo_imagebuilder.types.lifecycle_policy_detail_exclusion_rules_amis
 
         out["amis"] = (
-            capo_imagebuilder.types.lifecycle_policy_detail_exclusion_rules_amis.deserialize_json(
+            capo_imagebuilder.types.lifecycle_policy_detail_exclusion_rules_amis._deserialize_json(
                 data["amis"]
             )
         )

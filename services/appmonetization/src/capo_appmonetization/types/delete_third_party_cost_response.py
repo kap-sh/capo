@@ -8,6 +8,6 @@ class DeleteThirdPartyCostResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteThirdPartyCostResponse:
+def _deserialize_json(data: dict) -> DeleteThirdPartyCostResponse:
     out: DeleteThirdPartyCostResponse = {}  # type: ignore[typeddict-item]
     return out

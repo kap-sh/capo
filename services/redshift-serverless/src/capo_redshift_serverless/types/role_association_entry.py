@@ -19,7 +19,7 @@ class RoleAssociationEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RoleAssociationEntry:
+def _deserialize_aws_json_1_1(data: dict) -> RoleAssociationEntry:
     out: RoleAssociationEntry = {}  # type: ignore[typeddict-item]
     if data.get("roleType") is not None:
         out["role_type"] = data["roleType"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> RoleAssociationEntry:
         import capo_redshift_serverless.types.principal_output_list
 
         out["principals"] = (
-            capo_redshift_serverless.types.principal_output_list.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.principal_output_list._deserialize_aws_json_1_1(
                 data["principals"]
             )
         )

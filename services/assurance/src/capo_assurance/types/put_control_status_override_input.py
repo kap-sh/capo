@@ -35,7 +35,7 @@ class PutControlStatusOverrideInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutControlStatusOverrideInput) -> dict:
+def _serialize_cbor(value: PutControlStatusOverrideInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     out["project"] = value["project"]
@@ -46,7 +46,7 @@ def serialize_cbor(value: PutControlStatusOverrideInput) -> dict:
         out["requirementId"] = value["requirement_id"]
     import capo_assurance.types.status_override_type
 
-    out["type"] = capo_assurance.types.status_override_type.serialize_cbor(
+    out["type"] = capo_assurance.types.status_override_type._serialize_cbor(
         value["type"]
     )
     if "justification" in value:
@@ -54,7 +54,7 @@ def serialize_cbor(value: PutControlStatusOverrideInput) -> dict:
     return out
 
 
-def redact_sensitive(value: PutControlStatusOverrideInput) -> dict[str, Any]:
+def _redact_sensitive(value: PutControlStatusOverrideInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "justification" in value:
         out["justification"] = "*** Sensitive Data Redacted ***"

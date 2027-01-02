@@ -11,5 +11,5 @@ LicenseEndpointStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> LicenseEndpointStatus:
+def _deserialize_json(data: str) -> LicenseEndpointStatus:
     return cast(LicenseEndpointStatus, data)

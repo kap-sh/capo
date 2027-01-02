@@ -108,7 +108,7 @@ class UserResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateUser")
         )
         input_: capo_transfer.types.create_user_request.CreateUserRequest = {
@@ -174,7 +174,7 @@ class UserResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeUser")
         )
         input_: capo_transfer.types.describe_user_request.DescribeUserRequest = {
@@ -246,7 +246,7 @@ class UserResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateUser")
         )
         input_: capo_transfer.types.update_user_request.UpdateUserRequest = {
@@ -307,7 +307,7 @@ class UserResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteUser")
         )
         input_: capo_transfer.types.delete_user_request.DeleteUserRequest = {
@@ -361,7 +361,7 @@ class UserResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListUsers")
         )
         input_: capo_transfer.types.list_users_request.ListUsersRequest = {
@@ -448,7 +448,7 @@ class AsyncUserResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateUser")
         )
         input_: capo_transfer.types.create_user_request.CreateUserRequest = {
@@ -515,7 +515,7 @@ class AsyncUserResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeUser")
         )
         input_: capo_transfer.types.describe_user_request.DescribeUserRequest = {
@@ -588,7 +588,7 @@ class AsyncUserResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateUser")
         )
         input_: capo_transfer.types.update_user_request.UpdateUserRequest = {
@@ -650,7 +650,7 @@ class AsyncUserResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteUser")
         )
         input_: capo_transfer.types.delete_user_request.DeleteUserRequest = {
@@ -705,7 +705,7 @@ class AsyncUserResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListUsers")
         )
         input_: capo_transfer.types.list_users_request.ListUsersRequest = {

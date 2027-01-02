@@ -35,12 +35,12 @@ class ListAnomaliesForInsightRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAnomaliesForInsightRequest) -> dict:
+def _serialize_json(value: ListAnomaliesForInsightRequest) -> dict:
     out: dict = {}
     if "start_time_range" in value:
         import capo_devops_guru.types.start_time_range
 
-        out["StartTimeRange"] = capo_devops_guru.types.start_time_range.serialize_json(
+        out["StartTimeRange"] = capo_devops_guru.types.start_time_range._serialize_json(
             value["start_time_range"]
         )
     if "max_results" in value:
@@ -53,7 +53,7 @@ def serialize_json(value: ListAnomaliesForInsightRequest) -> dict:
         import capo_devops_guru.types.list_anomalies_for_insight_filters
 
         out["Filters"] = (
-            capo_devops_guru.types.list_anomalies_for_insight_filters.serialize_json(
+            capo_devops_guru.types.list_anomalies_for_insight_filters._serialize_json(
                 value["filters"]
             )
         )

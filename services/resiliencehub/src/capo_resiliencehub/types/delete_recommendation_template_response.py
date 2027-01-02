@@ -17,7 +17,7 @@ class DeleteRecommendationTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteRecommendationTemplateResponse:
+def _deserialize_json(data: dict) -> DeleteRecommendationTemplateResponse:
     out: DeleteRecommendationTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("recommendationTemplateArn") is not None:
         out["recommendation_template_arn"] = data["recommendationTemplateArn"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> DeleteRecommendationTemplateResponse:
         import capo_resiliencehub.types.recommendation_template_status
 
         out["status"] = (
-            capo_resiliencehub.types.recommendation_template_status.deserialize_json(
+            capo_resiliencehub.types.recommendation_template_status._deserialize_json(
                 data["status"]
             )
         )

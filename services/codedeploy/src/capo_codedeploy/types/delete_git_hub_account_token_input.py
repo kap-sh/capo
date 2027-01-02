@@ -16,7 +16,7 @@ class DeleteGitHubAccountTokenInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteGitHubAccountTokenInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteGitHubAccountTokenInput) -> dict:
     out: dict = {}
     if "token_name" in value:
         out["tokenName"] = value["token_name"]
@@ -24,7 +24,7 @@ def serialize_aws_json_1_1(value: DeleteGitHubAccountTokenInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteGitHubAccountTokenInput) -> dict:
+def _serialize_cbor(value: DeleteGitHubAccountTokenInput) -> dict:
     out: dict = {}
     if "token_name" in value:
         out["tokenName"] = value["token_name"]

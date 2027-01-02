@@ -8,6 +8,6 @@ class UpdateContactRoutingDataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateContactRoutingDataResponse:
+def _deserialize_json(data: dict) -> UpdateContactRoutingDataResponse:
     out: UpdateContactRoutingDataResponse = {}  # type: ignore[typeddict-item]
     return out

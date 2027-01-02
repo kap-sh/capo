@@ -22,7 +22,7 @@ class DeleteDetectorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteDetectorRequest) -> dict:
+def _serialize_json(value: DeleteDetectorRequest) -> dict:
     out: dict = {}
     out["messageId"] = value["message_id"]
     out["detectorModelName"] = value["detector_model_name"]

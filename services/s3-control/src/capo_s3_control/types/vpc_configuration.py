@@ -16,12 +16,12 @@ class VpcConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: VpcConfiguration, parent: Element, tag: str) -> None:
+def _serialize_xml(value: VpcConfiguration, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "VpcId").text = str(value["vpc_id"])
 
 
-def deserialize_xml(el: Element) -> VpcConfiguration:
+def _deserialize_xml(el: Element) -> VpcConfiguration:
     out: VpcConfiguration = {}  # type: ignore[typeddict-item]
     child_vpc_id = el.find("VpcId")
     if child_vpc_id is not None:

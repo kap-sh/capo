@@ -9,7 +9,7 @@ Listeners: TypeAlias = list["capo_global_accelerator.types.listener.Listener"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Listeners:
+def _deserialize_aws_json_1_1(data: list) -> Listeners:
     import capo_global_accelerator.types.listener
 
     out: Listeners = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> Listeners:
         if item is None:
             continue
         out.append(
-            capo_global_accelerator.types.listener.deserialize_aws_json_1_1(item)
+            capo_global_accelerator.types.listener._deserialize_aws_json_1_1(item)
         )
     return out

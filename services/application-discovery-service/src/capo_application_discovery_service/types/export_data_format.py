@@ -6,5 +6,5 @@ ExportDataFormat: TypeAlias = Literal["CSV",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExportDataFormat) -> str:
+def _serialize_aws_json_1_1(value: ExportDataFormat) -> str:
     return value

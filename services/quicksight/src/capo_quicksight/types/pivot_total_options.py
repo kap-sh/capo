@@ -45,25 +45,25 @@ class PivotTotalOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PivotTotalOptions) -> dict:
+def _serialize_json(value: PivotTotalOptions) -> dict:
     out: dict = {}
     if "totals_visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["TotalsVisibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["TotalsVisibility"] = capo_quicksight.types.visibility._serialize_json(
             value["totals_visibility"]
         )
     if "placement" in value:
         import capo_quicksight.types.table_totals_placement
 
-        out["Placement"] = capo_quicksight.types.table_totals_placement.serialize_json(
+        out["Placement"] = capo_quicksight.types.table_totals_placement._serialize_json(
             value["placement"]
         )
     if "scroll_status" in value:
         import capo_quicksight.types.table_totals_scroll_status
 
         out["ScrollStatus"] = (
-            capo_quicksight.types.table_totals_scroll_status.serialize_json(
+            capo_quicksight.types.table_totals_scroll_status._serialize_json(
                 value["scroll_status"]
             )
         )
@@ -72,20 +72,20 @@ def serialize_json(value: PivotTotalOptions) -> dict:
     if "total_cell_style" in value:
         import capo_quicksight.types.table_cell_style
 
-        out["TotalCellStyle"] = capo_quicksight.types.table_cell_style.serialize_json(
+        out["TotalCellStyle"] = capo_quicksight.types.table_cell_style._serialize_json(
             value["total_cell_style"]
         )
     if "value_cell_style" in value:
         import capo_quicksight.types.table_cell_style
 
-        out["ValueCellStyle"] = capo_quicksight.types.table_cell_style.serialize_json(
+        out["ValueCellStyle"] = capo_quicksight.types.table_cell_style._serialize_json(
             value["value_cell_style"]
         )
     if "metric_header_cell_style" in value:
         import capo_quicksight.types.table_cell_style
 
         out["MetricHeaderCellStyle"] = (
-            capo_quicksight.types.table_cell_style.serialize_json(
+            capo_quicksight.types.table_cell_style._serialize_json(
                 value["metric_header_cell_style"]
             )
         )
@@ -93,26 +93,26 @@ def serialize_json(value: PivotTotalOptions) -> dict:
         import capo_quicksight.types.total_aggregation_option_list
 
         out["TotalAggregationOptions"] = (
-            capo_quicksight.types.total_aggregation_option_list.serialize_json(
+            capo_quicksight.types.total_aggregation_option_list._serialize_json(
                 value["total_aggregation_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PivotTotalOptions:
+def _deserialize_json(data: dict) -> PivotTotalOptions:
     out: PivotTotalOptions = {}  # type: ignore[typeddict-item]
     if data.get("TotalsVisibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["totals_visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["totals_visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["TotalsVisibility"]
         )
     if data.get("Placement") is not None:
         import capo_quicksight.types.table_totals_placement
 
         out["placement"] = (
-            capo_quicksight.types.table_totals_placement.deserialize_json(
+            capo_quicksight.types.table_totals_placement._deserialize_json(
                 data["Placement"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> PivotTotalOptions:
         import capo_quicksight.types.table_totals_scroll_status
 
         out["scroll_status"] = (
-            capo_quicksight.types.table_totals_scroll_status.deserialize_json(
+            capo_quicksight.types.table_totals_scroll_status._deserialize_json(
                 data["ScrollStatus"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> PivotTotalOptions:
         import capo_quicksight.types.table_cell_style
 
         out["total_cell_style"] = (
-            capo_quicksight.types.table_cell_style.deserialize_json(
+            capo_quicksight.types.table_cell_style._deserialize_json(
                 data["TotalCellStyle"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> PivotTotalOptions:
         import capo_quicksight.types.table_cell_style
 
         out["value_cell_style"] = (
-            capo_quicksight.types.table_cell_style.deserialize_json(
+            capo_quicksight.types.table_cell_style._deserialize_json(
                 data["ValueCellStyle"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_json(data: dict) -> PivotTotalOptions:
         import capo_quicksight.types.table_cell_style
 
         out["metric_header_cell_style"] = (
-            capo_quicksight.types.table_cell_style.deserialize_json(
+            capo_quicksight.types.table_cell_style._deserialize_json(
                 data["MetricHeaderCellStyle"]
             )
         )
@@ -154,7 +154,7 @@ def deserialize_json(data: dict) -> PivotTotalOptions:
         import capo_quicksight.types.total_aggregation_option_list
 
         out["total_aggregation_options"] = (
-            capo_quicksight.types.total_aggregation_option_list.deserialize_json(
+            capo_quicksight.types.total_aggregation_option_list._deserialize_json(
                 data["TotalAggregationOptions"]
             )
         )

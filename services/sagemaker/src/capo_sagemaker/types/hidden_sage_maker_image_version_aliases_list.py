@@ -11,18 +11,18 @@ HiddenSageMakerImageVersionAliasesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HiddenSageMakerImageVersionAliasesList) -> list:
+def _serialize_aws_json_1_1(value: HiddenSageMakerImageVersionAliasesList) -> list:
     import capo_sagemaker.types.hidden_sage_maker_image
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.hidden_sage_maker_image.serialize_aws_json_1_1(item)
+            capo_sagemaker.types.hidden_sage_maker_image._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> HiddenSageMakerImageVersionAliasesList:
+def _deserialize_aws_json_1_1(data: list) -> HiddenSageMakerImageVersionAliasesList:
     import capo_sagemaker.types.hidden_sage_maker_image
 
     out: HiddenSageMakerImageVersionAliasesList = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> HiddenSageMakerImageVersionAliasesLi
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.hidden_sage_maker_image.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.hidden_sage_maker_image._deserialize_aws_json_1_1(item)
         )
     return out

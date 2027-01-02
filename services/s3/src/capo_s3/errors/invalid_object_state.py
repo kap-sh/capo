@@ -21,13 +21,13 @@ class InvalidObjectState_(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> InvalidObjectState_:
+def _deserialize_xml(el: Element) -> InvalidObjectState_:
     out: InvalidObjectState_ = {}  # type: ignore[typeddict-item]
     child_storage_class = el.find("StorageClass")
     if child_storage_class is not None:
         import capo_s3.types.storage_class
 
-        out["storage_class"] = capo_s3.types.storage_class.deserialize_xml(
+        out["storage_class"] = capo_s3.types.storage_class._deserialize_xml(
             child_storage_class
         )
     child_access_tier = el.find("AccessTier")
@@ -35,7 +35,7 @@ def deserialize_xml(el: Element) -> InvalidObjectState_:
         import capo_s3.types.intelligent_tiering_access_tier
 
         out["access_tier"] = (
-            capo_s3.types.intelligent_tiering_access_tier.deserialize_xml(
+            capo_s3.types.intelligent_tiering_access_tier._deserialize_xml(
                 child_access_tier
             )
         )
@@ -65,7 +65,7 @@ class InvalidObjectState(ServiceError):
         self.data = data
 
     @classmethod
-    def from_xml(
+    def _from_xml(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidObjectState":
-        return cls(deserialize_xml(el), message, response=response)
+        return cls(_deserialize_xml(el), message, response=response)

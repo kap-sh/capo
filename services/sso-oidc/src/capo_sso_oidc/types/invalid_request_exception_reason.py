@@ -11,5 +11,5 @@ InvalidRequestExceptionReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> InvalidRequestExceptionReason:
+def _deserialize_json(data: str) -> InvalidRequestExceptionReason:
     return cast(InvalidRequestExceptionReason, data)

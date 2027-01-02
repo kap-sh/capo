@@ -6,5 +6,5 @@ QuotePricingType: TypeAlias = Literal["SUBSCRIPTION",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> QuotePricingType:
+def _deserialize_json(data: str) -> QuotePricingType:
     return cast(QuotePricingType, data)

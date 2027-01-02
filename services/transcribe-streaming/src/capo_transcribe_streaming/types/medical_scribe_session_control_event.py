@@ -17,24 +17,24 @@ class MedicalScribeSessionControlEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MedicalScribeSessionControlEvent) -> dict:
+def _serialize_json(value: MedicalScribeSessionControlEvent) -> dict:
     out: dict = {}
     import capo_transcribe_streaming.types.medical_scribe_session_control_event_type
 
     out["Type"] = (
-        capo_transcribe_streaming.types.medical_scribe_session_control_event_type.serialize_json(
+        capo_transcribe_streaming.types.medical_scribe_session_control_event_type._serialize_json(
             value["type"]
         )
     )
     return out
 
 
-def serialize_event_json(value: MedicalScribeSessionControlEvent) -> bytes:
+def _serialize_event_json(value: MedicalScribeSessionControlEvent) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
         ":event-type": "SessionControlEvent",
         ":content-type": "application/json",
     }
     payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
+    payload = json.dumps(_serialize_json(value)).encode("utf-8")
     return Message(headers=headers, payload=payload).encode()

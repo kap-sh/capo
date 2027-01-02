@@ -24,7 +24,7 @@ class EvaluatorSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluatorSummary:
+def _deserialize_json(data: dict) -> EvaluatorSummary:
     out: EvaluatorSummary = {}  # type: ignore[typeddict-item]
     if data.get("evaluatorId") is not None:
         out["evaluator_id"] = data["evaluatorId"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> EvaluatorSummary:
         import capo_bedrock_agentcore.types.evaluator_statistics
 
         out["statistics"] = (
-            capo_bedrock_agentcore.types.evaluator_statistics.deserialize_json(
+            capo_bedrock_agentcore.types.evaluator_statistics._deserialize_json(
                 data["statistics"]
             )
         )

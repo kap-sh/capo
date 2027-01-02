@@ -36,14 +36,14 @@ class AccountVpcEncryptionControl(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AccountVpcEncryptionControl:
+def _deserialize_ec2_query(el: Element) -> AccountVpcEncryptionControl:
     out: AccountVpcEncryptionControl = {}  # type: ignore[typeddict-item]
     child_state = el.find("state")
     if child_state is not None:
         import capo_ec2.types.account_vpc_encryption_control_state
 
         out["state"] = (
-            capo_ec2.types.account_vpc_encryption_control_state.deserialize_ec2_query(
+            capo_ec2.types.account_vpc_encryption_control_state._deserialize_ec2_query(
                 child_state
             )
         )
@@ -52,7 +52,7 @@ def deserialize_ec2_query(el: Element) -> AccountVpcEncryptionControl:
         import capo_ec2.types.account_vpc_encryption_control_mode
 
         out["mode"] = (
-            capo_ec2.types.account_vpc_encryption_control_mode.deserialize_ec2_query(
+            capo_ec2.types.account_vpc_encryption_control_mode._deserialize_ec2_query(
                 child_mode
             )
         )
@@ -61,7 +61,7 @@ def deserialize_ec2_query(el: Element) -> AccountVpcEncryptionControl:
         import capo_ec2.types.account_vpc_encryption_control_exclusions
 
         out["exclusions"] = (
-            capo_ec2.types.account_vpc_encryption_control_exclusions.deserialize_ec2_query(
+            capo_ec2.types.account_vpc_encryption_control_exclusions._deserialize_ec2_query(
                 child_exclusions
             )
         )
@@ -69,7 +69,7 @@ def deserialize_ec2_query(el: Element) -> AccountVpcEncryptionControl:
     if child_managed_by is not None:
         import capo_ec2.types.managed_by
 
-        out["managed_by"] = capo_ec2.types.managed_by.deserialize_ec2_query(
+        out["managed_by"] = capo_ec2.types.managed_by._deserialize_ec2_query(
             child_managed_by
         )
     child_last_update_timestamp = el.find("lastUpdateTimestamp")
@@ -77,7 +77,7 @@ def deserialize_ec2_query(el: Element) -> AccountVpcEncryptionControl:
         import capo_ec2.types.millisecond_date_time
 
         out["last_update_timestamp"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_last_update_timestamp
             )
         )

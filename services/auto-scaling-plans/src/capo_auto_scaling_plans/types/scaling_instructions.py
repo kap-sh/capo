@@ -11,20 +11,20 @@ ScalingInstructions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScalingInstructions) -> list:
+def _serialize_aws_json_1_1(value: ScalingInstructions) -> list:
     import capo_auto_scaling_plans.types.scaling_instruction
 
     out: list = []
     for item in value:
         out.append(
-            capo_auto_scaling_plans.types.scaling_instruction.serialize_aws_json_1_1(
+            capo_auto_scaling_plans.types.scaling_instruction._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ScalingInstructions:
+def _deserialize_aws_json_1_1(data: list) -> ScalingInstructions:
     import capo_auto_scaling_plans.types.scaling_instruction
 
     out: ScalingInstructions = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> ScalingInstructions:
         if item is None:
             continue
         out.append(
-            capo_auto_scaling_plans.types.scaling_instruction.deserialize_aws_json_1_1(
+            capo_auto_scaling_plans.types.scaling_instruction._deserialize_aws_json_1_1(
                 item
             )
         )

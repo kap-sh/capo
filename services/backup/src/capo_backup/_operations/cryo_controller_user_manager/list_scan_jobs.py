@@ -35,11 +35,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterValueException":
-            raise capo_backup.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_json(
+            raise capo_backup.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_backup.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_backup.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case _:
@@ -50,7 +50,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_backup.types.list_scan_jobs_output.ListScanJobsOutput:
     out: capo_backup.types.list_scan_jobs_output.ListScanJobsOutput = (
-        capo_backup.types.list_scan_jobs_output.deserialize_json(
+        capo_backup.types.list_scan_jobs_output._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -61,7 +61,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_backup.types.list_scan_jobs_output.ListScanJobsOutput:
     out: capo_backup.types.list_scan_jobs_output.ListScanJobsOutput = (
-        capo_backup.types.list_scan_jobs_output.deserialize_json(
+        capo_backup.types.list_scan_jobs_output._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -142,7 +142,7 @@ def build_request(
         params.append(
             (
                 "ByMalwareScanner",
-                capo_backup.types.malware_scanner.serialize_json(
+                capo_backup.types.malware_scanner._serialize_json(
                     input_["by_malware_scanner"]
                 ),
             )
@@ -155,7 +155,7 @@ def build_request(
         params.append(
             (
                 "ByResourceType",
-                capo_backup.types.scan_resource_type.serialize_json(
+                capo_backup.types.scan_resource_type._serialize_json(
                     input_["by_resource_type"]
                 ),
             )
@@ -164,14 +164,17 @@ def build_request(
         params.append(
             (
                 "ByScanResultStatus",
-                capo_backup.types.scan_result_status.serialize_json(
+                capo_backup.types.scan_result_status._serialize_json(
                     input_["by_scan_result_status"]
                 ),
             )
         )
     if "by_state" in input_:
         params.append(
-            ("ByState", capo_backup.types.scan_state.serialize_json(input_["by_state"]))
+            (
+                "ByState",
+                capo_backup.types.scan_state._serialize_json(input_["by_state"]),
+            )
         )
     if "max_results" in input_:
         params.append(("MaxResults", str(input_["max_results"])))

@@ -14,7 +14,7 @@ class DeleteLabelRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteLabelRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteLabelRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     return out

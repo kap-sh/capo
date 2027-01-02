@@ -13,7 +13,7 @@ PerformanceFactorReferenceSetRequest: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: PerformanceFactorReferenceSetRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -23,25 +23,25 @@ def serialize_ec2_query(
     for n, item in enumerate(value, 1):
         import capo_ec2.types.performance_factor_reference_request
 
-        capo_ec2.types.performance_factor_reference_request.serialize_ec2_query(
+        capo_ec2.types.performance_factor_reference_request._serialize_ec2_query(
             item, pairs, f"{prefix}.{n}"
         )
 
 
-def deserialize_ec2_query(el: Element) -> PerformanceFactorReferenceSetRequest:
+def _deserialize_ec2_query(el: Element) -> PerformanceFactorReferenceSetRequest:
     import capo_ec2.types.performance_factor_reference_request
 
     out: PerformanceFactorReferenceSetRequest = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.performance_factor_reference_request.deserialize_ec2_query(
+            capo_ec2.types.performance_factor_reference_request._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> PerformanceFactorReferenceSetRequest:
     import capo_ec2.types.performance_factor_reference_request
@@ -49,7 +49,7 @@ def deserialize_ec2_query_flat(
     out: PerformanceFactorReferenceSetRequest = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.performance_factor_reference_request.deserialize_ec2_query(
+            capo_ec2.types.performance_factor_reference_request._deserialize_ec2_query(
                 child
             )
         )

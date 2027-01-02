@@ -14,6 +14,6 @@ class GetIntegrationConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIntegrationConfigurationRequest) -> dict:
+def _serialize_json(value: GetIntegrationConfigurationRequest) -> dict:
     out: dict = {}
     return out

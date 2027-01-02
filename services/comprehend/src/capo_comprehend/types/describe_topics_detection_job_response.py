@@ -16,13 +16,13 @@ class DescribeTopicsDetectionJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeTopicsDetectionJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeTopicsDetectionJobResponse:
     out: DescribeTopicsDetectionJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("TopicsDetectionJobProperties") is not None:
         import capo_comprehend.types.topics_detection_job_properties
 
         out["topics_detection_job_properties"] = (
-            capo_comprehend.types.topics_detection_job_properties.deserialize_aws_json_1_1(
+            capo_comprehend.types.topics_detection_job_properties._deserialize_aws_json_1_1(
                 data["TopicsDetectionJobProperties"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTopicsDetectionJobResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeTopicsDetectionJobResponse:
+def _deserialize_cbor(data: dict) -> DescribeTopicsDetectionJobResponse:
     out: DescribeTopicsDetectionJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("TopicsDetectionJobProperties") is not None:
         import capo_comprehend.types.topics_detection_job_properties
 
         out["topics_detection_job_properties"] = (
-            capo_comprehend.types.topics_detection_job_properties.deserialize_cbor(
+            capo_comprehend.types.topics_detection_job_properties._deserialize_cbor(
                 data["TopicsDetectionJobProperties"]
             )
         )

@@ -105,7 +105,7 @@ class CreateDeploymentGroupInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDeploymentGroupInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateDeploymentGroupInput) -> dict:
     out: dict = {}
     out["applicationName"] = value["application_name"]
     out["deploymentGroupName"] = value["deployment_group_name"]
@@ -115,7 +115,7 @@ def serialize_aws_json_1_1(value: CreateDeploymentGroupInput) -> dict:
         import capo_codedeploy.types.ec2_tag_filter_list
 
         out["ec2TagFilters"] = (
-            capo_codedeploy.types.ec2_tag_filter_list.serialize_aws_json_1_1(
+            capo_codedeploy.types.ec2_tag_filter_list._serialize_aws_json_1_1(
                 value["ec2_tag_filters"]
             )
         )
@@ -123,7 +123,7 @@ def serialize_aws_json_1_1(value: CreateDeploymentGroupInput) -> dict:
         import capo_codedeploy.types.tag_filter_list
 
         out["onPremisesInstanceTagFilters"] = (
-            capo_codedeploy.types.tag_filter_list.serialize_aws_json_1_1(
+            capo_codedeploy.types.tag_filter_list._serialize_aws_json_1_1(
                 value["on_premises_instance_tag_filters"]
             )
         )
@@ -131,7 +131,7 @@ def serialize_aws_json_1_1(value: CreateDeploymentGroupInput) -> dict:
         import capo_codedeploy.types.auto_scaling_group_name_list
 
         out["autoScalingGroups"] = (
-            capo_codedeploy.types.auto_scaling_group_name_list.serialize_aws_json_1_1(
+            capo_codedeploy.types.auto_scaling_group_name_list._serialize_aws_json_1_1(
                 value["auto_scaling_groups"]
             )
         )
@@ -140,7 +140,7 @@ def serialize_aws_json_1_1(value: CreateDeploymentGroupInput) -> dict:
         import capo_codedeploy.types.trigger_config_list
 
         out["triggerConfigurations"] = (
-            capo_codedeploy.types.trigger_config_list.serialize_aws_json_1_1(
+            capo_codedeploy.types.trigger_config_list._serialize_aws_json_1_1(
                 value["trigger_configurations"]
             )
         )
@@ -148,7 +148,7 @@ def serialize_aws_json_1_1(value: CreateDeploymentGroupInput) -> dict:
         import capo_codedeploy.types.alarm_configuration
 
         out["alarmConfiguration"] = (
-            capo_codedeploy.types.alarm_configuration.serialize_aws_json_1_1(
+            capo_codedeploy.types.alarm_configuration._serialize_aws_json_1_1(
                 value["alarm_configuration"]
             )
         )
@@ -156,7 +156,7 @@ def serialize_aws_json_1_1(value: CreateDeploymentGroupInput) -> dict:
         import capo_codedeploy.types.auto_rollback_configuration
 
         out["autoRollbackConfiguration"] = (
-            capo_codedeploy.types.auto_rollback_configuration.serialize_aws_json_1_1(
+            capo_codedeploy.types.auto_rollback_configuration._serialize_aws_json_1_1(
                 value["auto_rollback_configuration"]
             )
         )
@@ -164,7 +164,7 @@ def serialize_aws_json_1_1(value: CreateDeploymentGroupInput) -> dict:
         import capo_codedeploy.types.outdated_instances_strategy
 
         out["outdatedInstancesStrategy"] = (
-            capo_codedeploy.types.outdated_instances_strategy.serialize_aws_json_1_1(
+            capo_codedeploy.types.outdated_instances_strategy._serialize_aws_json_1_1(
                 value["outdated_instances_strategy"]
             )
         )
@@ -172,7 +172,7 @@ def serialize_aws_json_1_1(value: CreateDeploymentGroupInput) -> dict:
         import capo_codedeploy.types.deployment_style
 
         out["deploymentStyle"] = (
-            capo_codedeploy.types.deployment_style.serialize_aws_json_1_1(
+            capo_codedeploy.types.deployment_style._serialize_aws_json_1_1(
                 value["deployment_style"]
             )
         )
@@ -180,7 +180,7 @@ def serialize_aws_json_1_1(value: CreateDeploymentGroupInput) -> dict:
         import capo_codedeploy.types.blue_green_deployment_configuration
 
         out["blueGreenDeploymentConfiguration"] = (
-            capo_codedeploy.types.blue_green_deployment_configuration.serialize_aws_json_1_1(
+            capo_codedeploy.types.blue_green_deployment_configuration._serialize_aws_json_1_1(
                 value["blue_green_deployment_configuration"]
             )
         )
@@ -188,21 +188,21 @@ def serialize_aws_json_1_1(value: CreateDeploymentGroupInput) -> dict:
         import capo_codedeploy.types.load_balancer_info
 
         out["loadBalancerInfo"] = (
-            capo_codedeploy.types.load_balancer_info.serialize_aws_json_1_1(
+            capo_codedeploy.types.load_balancer_info._serialize_aws_json_1_1(
                 value["load_balancer_info"]
             )
         )
     if "ec2_tag_set" in value:
         import capo_codedeploy.types.ec2_tag_set
 
-        out["ec2TagSet"] = capo_codedeploy.types.ec2_tag_set.serialize_aws_json_1_1(
+        out["ec2TagSet"] = capo_codedeploy.types.ec2_tag_set._serialize_aws_json_1_1(
             value["ec2_tag_set"]
         )
     if "ecs_services" in value:
         import capo_codedeploy.types.ecs_service_list
 
         out["ecsServices"] = (
-            capo_codedeploy.types.ecs_service_list.serialize_aws_json_1_1(
+            capo_codedeploy.types.ecs_service_list._serialize_aws_json_1_1(
                 value["ecs_services"]
             )
         )
@@ -210,21 +210,21 @@ def serialize_aws_json_1_1(value: CreateDeploymentGroupInput) -> dict:
         import capo_codedeploy.types.on_premises_tag_set
 
         out["onPremisesTagSet"] = (
-            capo_codedeploy.types.on_premises_tag_set.serialize_aws_json_1_1(
+            capo_codedeploy.types.on_premises_tag_set._serialize_aws_json_1_1(
                 value["on_premises_tag_set"]
             )
         )
     if "tags" in value:
         import capo_codedeploy.types.tag_list
 
-        out["tags"] = capo_codedeploy.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_codedeploy.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "ec2_deployment_options" in value:
         import capo_codedeploy.types.ec2_deployment_options
 
         out["ec2DeploymentOptions"] = (
-            capo_codedeploy.types.ec2_deployment_options.serialize_aws_json_1_1(
+            capo_codedeploy.types.ec2_deployment_options._serialize_aws_json_1_1(
                 value["ec2_deployment_options"]
             )
         )
@@ -232,7 +232,7 @@ def serialize_aws_json_1_1(value: CreateDeploymentGroupInput) -> dict:
         import capo_codedeploy.types.deployment_queue
 
         out["deploymentQueue"] = (
-            capo_codedeploy.types.deployment_queue.serialize_aws_json_1_1(
+            capo_codedeploy.types.deployment_queue._serialize_aws_json_1_1(
                 value["deployment_queue"]
             )
         )
@@ -242,7 +242,7 @@ def serialize_aws_json_1_1(value: CreateDeploymentGroupInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateDeploymentGroupInput) -> dict:
+def _serialize_cbor(value: CreateDeploymentGroupInput) -> dict:
     out: dict = {}
     out["applicationName"] = value["application_name"]
     out["deploymentGroupName"] = value["deployment_group_name"]
@@ -251,14 +251,16 @@ def serialize_cbor(value: CreateDeploymentGroupInput) -> dict:
     if "ec2_tag_filters" in value:
         import capo_codedeploy.types.ec2_tag_filter_list
 
-        out["ec2TagFilters"] = capo_codedeploy.types.ec2_tag_filter_list.serialize_cbor(
-            value["ec2_tag_filters"]
+        out["ec2TagFilters"] = (
+            capo_codedeploy.types.ec2_tag_filter_list._serialize_cbor(
+                value["ec2_tag_filters"]
+            )
         )
     if "on_premises_instance_tag_filters" in value:
         import capo_codedeploy.types.tag_filter_list
 
         out["onPremisesInstanceTagFilters"] = (
-            capo_codedeploy.types.tag_filter_list.serialize_cbor(
+            capo_codedeploy.types.tag_filter_list._serialize_cbor(
                 value["on_premises_instance_tag_filters"]
             )
         )
@@ -266,7 +268,7 @@ def serialize_cbor(value: CreateDeploymentGroupInput) -> dict:
         import capo_codedeploy.types.auto_scaling_group_name_list
 
         out["autoScalingGroups"] = (
-            capo_codedeploy.types.auto_scaling_group_name_list.serialize_cbor(
+            capo_codedeploy.types.auto_scaling_group_name_list._serialize_cbor(
                 value["auto_scaling_groups"]
             )
         )
@@ -275,7 +277,7 @@ def serialize_cbor(value: CreateDeploymentGroupInput) -> dict:
         import capo_codedeploy.types.trigger_config_list
 
         out["triggerConfigurations"] = (
-            capo_codedeploy.types.trigger_config_list.serialize_cbor(
+            capo_codedeploy.types.trigger_config_list._serialize_cbor(
                 value["trigger_configurations"]
             )
         )
@@ -283,7 +285,7 @@ def serialize_cbor(value: CreateDeploymentGroupInput) -> dict:
         import capo_codedeploy.types.alarm_configuration
 
         out["alarmConfiguration"] = (
-            capo_codedeploy.types.alarm_configuration.serialize_cbor(
+            capo_codedeploy.types.alarm_configuration._serialize_cbor(
                 value["alarm_configuration"]
             )
         )
@@ -291,7 +293,7 @@ def serialize_cbor(value: CreateDeploymentGroupInput) -> dict:
         import capo_codedeploy.types.auto_rollback_configuration
 
         out["autoRollbackConfiguration"] = (
-            capo_codedeploy.types.auto_rollback_configuration.serialize_cbor(
+            capo_codedeploy.types.auto_rollback_configuration._serialize_cbor(
                 value["auto_rollback_configuration"]
             )
         )
@@ -299,21 +301,21 @@ def serialize_cbor(value: CreateDeploymentGroupInput) -> dict:
         import capo_codedeploy.types.outdated_instances_strategy
 
         out["outdatedInstancesStrategy"] = (
-            capo_codedeploy.types.outdated_instances_strategy.serialize_cbor(
+            capo_codedeploy.types.outdated_instances_strategy._serialize_cbor(
                 value["outdated_instances_strategy"]
             )
         )
     if "deployment_style" in value:
         import capo_codedeploy.types.deployment_style
 
-        out["deploymentStyle"] = capo_codedeploy.types.deployment_style.serialize_cbor(
+        out["deploymentStyle"] = capo_codedeploy.types.deployment_style._serialize_cbor(
             value["deployment_style"]
         )
     if "blue_green_deployment_configuration" in value:
         import capo_codedeploy.types.blue_green_deployment_configuration
 
         out["blueGreenDeploymentConfiguration"] = (
-            capo_codedeploy.types.blue_green_deployment_configuration.serialize_cbor(
+            capo_codedeploy.types.blue_green_deployment_configuration._serialize_cbor(
                 value["blue_green_deployment_configuration"]
             )
         )
@@ -321,46 +323,46 @@ def serialize_cbor(value: CreateDeploymentGroupInput) -> dict:
         import capo_codedeploy.types.load_balancer_info
 
         out["loadBalancerInfo"] = (
-            capo_codedeploy.types.load_balancer_info.serialize_cbor(
+            capo_codedeploy.types.load_balancer_info._serialize_cbor(
                 value["load_balancer_info"]
             )
         )
     if "ec2_tag_set" in value:
         import capo_codedeploy.types.ec2_tag_set
 
-        out["ec2TagSet"] = capo_codedeploy.types.ec2_tag_set.serialize_cbor(
+        out["ec2TagSet"] = capo_codedeploy.types.ec2_tag_set._serialize_cbor(
             value["ec2_tag_set"]
         )
     if "ecs_services" in value:
         import capo_codedeploy.types.ecs_service_list
 
-        out["ecsServices"] = capo_codedeploy.types.ecs_service_list.serialize_cbor(
+        out["ecsServices"] = capo_codedeploy.types.ecs_service_list._serialize_cbor(
             value["ecs_services"]
         )
     if "on_premises_tag_set" in value:
         import capo_codedeploy.types.on_premises_tag_set
 
         out["onPremisesTagSet"] = (
-            capo_codedeploy.types.on_premises_tag_set.serialize_cbor(
+            capo_codedeploy.types.on_premises_tag_set._serialize_cbor(
                 value["on_premises_tag_set"]
             )
         )
     if "tags" in value:
         import capo_codedeploy.types.tag_list
 
-        out["tags"] = capo_codedeploy.types.tag_list.serialize_cbor(value["tags"])
+        out["tags"] = capo_codedeploy.types.tag_list._serialize_cbor(value["tags"])
     if "ec2_deployment_options" in value:
         import capo_codedeploy.types.ec2_deployment_options
 
         out["ec2DeploymentOptions"] = (
-            capo_codedeploy.types.ec2_deployment_options.serialize_cbor(
+            capo_codedeploy.types.ec2_deployment_options._serialize_cbor(
                 value["ec2_deployment_options"]
             )
         )
     if "deployment_queue" in value:
         import capo_codedeploy.types.deployment_queue
 
-        out["deploymentQueue"] = capo_codedeploy.types.deployment_queue.serialize_cbor(
+        out["deploymentQueue"] = capo_codedeploy.types.deployment_queue._serialize_cbor(
             value["deployment_queue"]
         )
     if "termination_hook_enabled" in value:

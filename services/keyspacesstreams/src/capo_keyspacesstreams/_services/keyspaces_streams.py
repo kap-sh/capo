@@ -132,7 +132,7 @@ class KeyspacesStreamsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[KeyspacesStreamsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -202,7 +202,7 @@ class KeyspacesStreamsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRecords")
         )
         input_: capo_keyspacesstreams.types.get_records_input.GetRecordsInput = {
@@ -261,7 +261,7 @@ class KeyspacesStreamsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetShardIterator")
         )
         input_: capo_keyspacesstreams.types.get_shard_iterator_input.GetShardIteratorInput = {
@@ -324,7 +324,7 @@ class KeyspacesStreamsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetStream")
         )
         input_: capo_keyspacesstreams.types.get_stream_input.GetStreamInput = {
@@ -419,7 +419,7 @@ class KeyspacesStreamsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStreams")
         )
         input_: capo_keyspacesstreams.types.list_streams_input.ListStreamsInput = {}

@@ -44,7 +44,7 @@ class GetAccessTokenOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAccessTokenOutput:
+def _deserialize_json(data: dict) -> GetAccessTokenOutput:
     out: GetAccessTokenOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> GetAccessTokenOutput:
         import capo_route53globalresolver.types.iso8601_time_string
 
         out["created_at"] = (
-            capo_route53globalresolver.types.iso8601_time_string.deserialize_json(
+            capo_route53globalresolver.types.iso8601_time_string._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> GetAccessTokenOutput:
         import capo_route53globalresolver.types.iso8601_time_string
 
         out["expires_at"] = (
-            capo_route53globalresolver.types.iso8601_time_string.deserialize_json(
+            capo_route53globalresolver.types.iso8601_time_string._deserialize_json(
                 data["expiresAt"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> GetAccessTokenOutput:
     if data.get("status") is not None:
         import capo_route53globalresolver.types.token_status
 
-        out["status"] = capo_route53globalresolver.types.token_status.deserialize_json(
+        out["status"] = capo_route53globalresolver.types.token_status._deserialize_json(
             data["status"]
         )
     else:
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> GetAccessTokenOutput:
         import capo_route53globalresolver.types.iso8601_time_string
 
         out["updated_at"] = (
-            capo_route53globalresolver.types.iso8601_time_string.deserialize_json(
+            capo_route53globalresolver.types.iso8601_time_string._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> GetAccessTokenOutput:
     return out
 
 
-def redact_sensitive(value: GetAccessTokenOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetAccessTokenOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

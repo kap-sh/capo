@@ -16,13 +16,13 @@ class CreateSecurityPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateSecurityPolicyResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateSecurityPolicyResponse:
     out: CreateSecurityPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("securityPolicyDetail") is not None:
         import capo_opensearchserverless.types.security_policy_detail
 
         out["security_policy_detail"] = (
-            capo_opensearchserverless.types.security_policy_detail.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.security_policy_detail._deserialize_aws_json_1_0(
                 data["securityPolicyDetail"]
             )
         )

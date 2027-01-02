@@ -23,21 +23,21 @@ class AnalyticsConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: AnalyticsConfiguration, parent: Element, tag: str) -> None:
+def _serialize_xml(value: AnalyticsConfiguration, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Id").text = str(value["id"])
     if "filter" in value:
         import capo_s3.types.analytics_filter
 
-        capo_s3.types.analytics_filter.serialize_xml(value["filter"], el, "Filter")
+        capo_s3.types.analytics_filter._serialize_xml(value["filter"], el, "Filter")
     import capo_s3.types.storage_class_analysis
 
-    capo_s3.types.storage_class_analysis.serialize_xml(
+    capo_s3.types.storage_class_analysis._serialize_xml(
         value["storage_class_analysis"], el, "StorageClassAnalysis"
     )
 
 
-def deserialize_xml(el: Element) -> AnalyticsConfiguration:
+def _deserialize_xml(el: Element) -> AnalyticsConfiguration:
     out: AnalyticsConfiguration = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -48,13 +48,13 @@ def deserialize_xml(el: Element) -> AnalyticsConfiguration:
     if child_filter is not None:
         import capo_s3.types.analytics_filter
 
-        out["filter"] = capo_s3.types.analytics_filter.deserialize_xml(child_filter)
+        out["filter"] = capo_s3.types.analytics_filter._deserialize_xml(child_filter)
     child_storage_class_analysis = el.find("StorageClassAnalysis")
     if child_storage_class_analysis is not None:
         import capo_s3.types.storage_class_analysis
 
         out["storage_class_analysis"] = (
-            capo_s3.types.storage_class_analysis.deserialize_xml(
+            capo_s3.types.storage_class_analysis._deserialize_xml(
                 child_storage_class_analysis
             )
         )

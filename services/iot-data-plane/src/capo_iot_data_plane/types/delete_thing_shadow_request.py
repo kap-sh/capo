@@ -17,6 +17,6 @@ class DeleteThingShadowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteThingShadowRequest) -> dict:
+def _serialize_json(value: DeleteThingShadowRequest) -> dict:
     out: dict = {}
     return out

@@ -10,5 +10,5 @@ ClientMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClientMode) -> str:
+def _serialize_aws_json_1_1(value: ClientMode) -> str:
     return value

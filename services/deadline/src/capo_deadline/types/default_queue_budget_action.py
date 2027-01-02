@@ -10,9 +10,9 @@ DefaultQueueBudgetAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultQueueBudgetAction) -> str:
+def _serialize_json(value: DefaultQueueBudgetAction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DefaultQueueBudgetAction:
+def _deserialize_json(data: str) -> DefaultQueueBudgetAction:
     return cast(DefaultQueueBudgetAction, data)

@@ -17,7 +17,7 @@ class PutBackupVaultAccessPolicyInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutBackupVaultAccessPolicyInput) -> dict:
+def _serialize_json(value: PutBackupVaultAccessPolicyInput) -> dict:
     out: dict = {}
     if "policy" in value:
         out["Policy"] = value["policy"]

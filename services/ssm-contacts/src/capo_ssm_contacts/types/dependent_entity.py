@@ -19,7 +19,7 @@ class DependentEntity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DependentEntity:
+def _deserialize_aws_json_1_1(data: dict) -> DependentEntity:
     out: DependentEntity = {}  # type: ignore[typeddict-item]
     if data.get("RelationType") is not None:
         out["relation_type"] = data["RelationType"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> DependentEntity:
         import capo_ssm_contacts.types.ssm_contacts_arn_list
 
         out["dependent_resource_ids"] = (
-            capo_ssm_contacts.types.ssm_contacts_arn_list.deserialize_aws_json_1_1(
+            capo_ssm_contacts.types.ssm_contacts_arn_list._deserialize_aws_json_1_1(
                 data["DependentResourceIds"]
             )
         )

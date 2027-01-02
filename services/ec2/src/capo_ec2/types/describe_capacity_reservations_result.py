@@ -21,7 +21,7 @@ class DescribeCapacityReservationsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeCapacityReservationsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeCapacityReservationsResult:
     out: DescribeCapacityReservationsResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")
     if child_next_token is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> DescribeCapacityReservationsResult:
         import capo_ec2.types.capacity_reservation_set
 
         out["capacity_reservations"] = (
-            capo_ec2.types.capacity_reservation_set.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_set._deserialize_ec2_query(
                 child_capacity_reservations
             )
         )

@@ -13,7 +13,7 @@ class AzureDevOpsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureDevOpsConfiguration) -> dict:
+def _serialize_json(value: AzureDevOpsConfiguration) -> dict:
     out: dict = {}
     out["organizationName"] = value["organization_name"]
     out["projectId"] = value["project_id"]
@@ -21,7 +21,7 @@ def serialize_json(value: AzureDevOpsConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AzureDevOpsConfiguration:
+def _deserialize_json(data: dict) -> AzureDevOpsConfiguration:
     out: AzureDevOpsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("organizationName") is not None:
         out["organization_name"] = data["organizationName"]

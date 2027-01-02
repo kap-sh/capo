@@ -11,13 +11,13 @@ CloudWatchLoggingOptions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CloudWatchLoggingOptions) -> list:
+def _serialize_aws_json_1_1(value: CloudWatchLoggingOptions) -> list:
     import capo_kinesis_analytics_v2.types.cloud_watch_logging_option
 
     out: list = []
     for item in value:
         out.append(
-            capo_kinesis_analytics_v2.types.cloud_watch_logging_option.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.cloud_watch_logging_option._serialize_aws_json_1_1(
                 item
             )
         )

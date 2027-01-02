@@ -17,6 +17,6 @@ class ReleasePhoneNumberRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReleasePhoneNumberRequest) -> dict:
+def _serialize_json(value: ReleasePhoneNumberRequest) -> dict:
     out: dict = {}
     return out

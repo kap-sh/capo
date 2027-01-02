@@ -14,14 +14,14 @@ class StopArchiveSearchRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StopArchiveSearchRequest) -> dict:
+def _serialize_aws_json_1_0(value: StopArchiveSearchRequest) -> dict:
     out: dict = {}
     out["SearchId"] = value["search_id"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StopArchiveSearchRequest) -> dict:
+def _serialize_cbor(value: StopArchiveSearchRequest) -> dict:
     out: dict = {}
     out["SearchId"] = value["search_id"]
     return out

@@ -14,23 +14,23 @@ class CoreDefinitionVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoreDefinitionVersion) -> dict:
+def _serialize_json(value: CoreDefinitionVersion) -> dict:
     out: dict = {}
     if "cores" in value:
         import capo_greengrass.types.__list_of_core
 
-        out["Cores"] = capo_greengrass.types.__list_of_core.serialize_json(
+        out["Cores"] = capo_greengrass.types.__list_of_core._serialize_json(
             value["cores"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CoreDefinitionVersion:
+def _deserialize_json(data: dict) -> CoreDefinitionVersion:
     out: CoreDefinitionVersion = {}  # type: ignore[typeddict-item]
     if data.get("Cores") is not None:
         import capo_greengrass.types.__list_of_core
 
-        out["cores"] = capo_greengrass.types.__list_of_core.deserialize_json(
+        out["cores"] = capo_greengrass.types.__list_of_core._deserialize_json(
             data["Cores"]
         )
     return out

@@ -49,7 +49,7 @@ class LicenseServerEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LicenseServerEndpoint:
+def _deserialize_json(data: dict) -> LicenseServerEndpoint:
     out: LicenseServerEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("IdentityProviderArn") is not None:
         out["identity_provider_arn"] = data["IdentityProviderArn"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> LicenseServerEndpoint:
         import capo_license_manager_user_subscriptions.types.server_endpoint
 
         out["server_endpoint"] = (
-            capo_license_manager_user_subscriptions.types.server_endpoint.deserialize_json(
+            capo_license_manager_user_subscriptions.types.server_endpoint._deserialize_json(
                 data["ServerEndpoint"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> LicenseServerEndpoint:
         import capo_license_manager_user_subscriptions.types.license_server_list
 
         out["license_servers"] = (
-            capo_license_manager_user_subscriptions.types.license_server_list.deserialize_json(
+            capo_license_manager_user_subscriptions.types.license_server_list._deserialize_json(
                 data["LicenseServers"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> LicenseServerEndpoint:
         import capo_license_manager_user_subscriptions.types._prelude.timestamp
 
         out["creation_time"] = (
-            capo_license_manager_user_subscriptions.types._prelude.timestamp.deserialize_json(
+            capo_license_manager_user_subscriptions.types._prelude.timestamp._deserialize_json(
                 data["CreationTime"]
             )
         )

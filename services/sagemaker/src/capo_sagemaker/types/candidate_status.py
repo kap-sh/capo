@@ -12,9 +12,9 @@ CandidateStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CandidateStatus) -> str:
+def _serialize_aws_json_1_1(value: CandidateStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> CandidateStatus:
+def _deserialize_aws_json_1_1(data: str) -> CandidateStatus:
     return cast(CandidateStatus, data)

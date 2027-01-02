@@ -26,13 +26,13 @@ class DefaultNewSheetConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultNewSheetConfiguration) -> dict:
+def _serialize_json(value: DefaultNewSheetConfiguration) -> dict:
     out: dict = {}
     if "interactive_layout_configuration" in value:
         import capo_quicksight.types.default_interactive_layout_configuration
 
         out["InteractiveLayoutConfiguration"] = (
-            capo_quicksight.types.default_interactive_layout_configuration.serialize_json(
+            capo_quicksight.types.default_interactive_layout_configuration._serialize_json(
                 value["interactive_layout_configuration"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: DefaultNewSheetConfiguration) -> dict:
         import capo_quicksight.types.default_paginated_layout_configuration
 
         out["PaginatedLayoutConfiguration"] = (
-            capo_quicksight.types.default_paginated_layout_configuration.serialize_json(
+            capo_quicksight.types.default_paginated_layout_configuration._serialize_json(
                 value["paginated_layout_configuration"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: DefaultNewSheetConfiguration) -> dict:
         import capo_quicksight.types.sheet_content_type
 
         out["SheetContentType"] = (
-            capo_quicksight.types.sheet_content_type.serialize_json(
+            capo_quicksight.types.sheet_content_type._serialize_json(
                 value["sheet_content_type"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DefaultNewSheetConfiguration:
+def _deserialize_json(data: dict) -> DefaultNewSheetConfiguration:
     out: DefaultNewSheetConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("InteractiveLayoutConfiguration") is not None:
         import capo_quicksight.types.default_interactive_layout_configuration
 
         out["interactive_layout_configuration"] = (
-            capo_quicksight.types.default_interactive_layout_configuration.deserialize_json(
+            capo_quicksight.types.default_interactive_layout_configuration._deserialize_json(
                 data["InteractiveLayoutConfiguration"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> DefaultNewSheetConfiguration:
         import capo_quicksight.types.default_paginated_layout_configuration
 
         out["paginated_layout_configuration"] = (
-            capo_quicksight.types.default_paginated_layout_configuration.deserialize_json(
+            capo_quicksight.types.default_paginated_layout_configuration._deserialize_json(
                 data["PaginatedLayoutConfiguration"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> DefaultNewSheetConfiguration:
         import capo_quicksight.types.sheet_content_type
 
         out["sheet_content_type"] = (
-            capo_quicksight.types.sheet_content_type.deserialize_json(
+            capo_quicksight.types.sheet_content_type._deserialize_json(
                 data["SheetContentType"]
             )
         )

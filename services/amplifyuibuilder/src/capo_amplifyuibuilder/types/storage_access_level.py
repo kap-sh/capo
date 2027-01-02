@@ -10,9 +10,9 @@ StorageAccessLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StorageAccessLevel) -> str:
+def _serialize_json(value: StorageAccessLevel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> StorageAccessLevel:
+def _deserialize_json(data: str) -> StorageAccessLevel:
     return cast(StorageAccessLevel, data)

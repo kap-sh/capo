@@ -29,7 +29,7 @@ class TestTemplateActionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestTemplateActionInput) -> dict:
+def _serialize_json(value: TestTemplateActionInput) -> dict:
     out: dict = {}
     out["actionName"] = value["action_name"]
     out["actionId"] = value["action_id"]
@@ -37,7 +37,7 @@ def serialize_json(value: TestTemplateActionInput) -> dict:
         import capo_resiliencehubv2.types.test_template_action_parameters
 
         out["parameters"] = (
-            capo_resiliencehubv2.types.test_template_action_parameters.serialize_json(
+            capo_resiliencehubv2.types.test_template_action_parameters._serialize_json(
                 value["parameters"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: TestTemplateActionInput) -> dict:
         import capo_resiliencehubv2.types.test_template_action_start_after_list
 
         out["startAfter"] = (
-            capo_resiliencehubv2.types.test_template_action_start_after_list.serialize_json(
+            capo_resiliencehubv2.types.test_template_action_start_after_list._serialize_json(
                 value["start_after"]
             )
         )

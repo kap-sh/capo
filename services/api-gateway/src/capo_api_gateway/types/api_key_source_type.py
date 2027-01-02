@@ -9,9 +9,9 @@ ApiKeySourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiKeySourceType) -> str:
+def _serialize_json(value: ApiKeySourceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ApiKeySourceType:
+def _deserialize_json(data: str) -> ApiKeySourceType:
     return cast(ApiKeySourceType, data)

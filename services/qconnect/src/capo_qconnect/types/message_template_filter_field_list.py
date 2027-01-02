@@ -11,12 +11,12 @@ MessageTemplateFilterFieldList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageTemplateFilterFieldList) -> list:
+def _serialize_json(value: MessageTemplateFilterFieldList) -> list:
     import capo_qconnect.types.message_template_filter_field
 
     out: list = []
     for item in value:
         out.append(
-            capo_qconnect.types.message_template_filter_field.serialize_json(item)
+            capo_qconnect.types.message_template_filter_field._serialize_json(item)
         )
     return out

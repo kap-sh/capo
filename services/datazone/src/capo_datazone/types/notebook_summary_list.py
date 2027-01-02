@@ -11,20 +11,20 @@ NotebookSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> NotebookSummaryList:
+def _deserialize_json(data: list) -> NotebookSummaryList:
     import capo_datazone.types.notebook_summary
 
     out: NotebookSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.notebook_summary.deserialize_json(item))
+        out.append(capo_datazone.types.notebook_summary._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: NotebookSummaryList) -> list[Any]:
+def _redact_sensitive(value: NotebookSummaryList) -> list[Any]:
     import capo_datazone.types.notebook_summary
 
     return [
-        capo_datazone.types.notebook_summary.redact_sensitive(item) for item in value
+        capo_datazone.types.notebook_summary._redact_sensitive(item) for item in value
     ]

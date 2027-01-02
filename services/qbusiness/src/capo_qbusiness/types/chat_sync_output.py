@@ -40,7 +40,7 @@ class ChatSyncOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChatSyncOutput:
+def _deserialize_json(data: dict) -> ChatSyncOutput:
     out: ChatSyncOutput = {}  # type: ignore[typeddict-item]
     if data.get("conversationId") is not None:
         out["conversation_id"] = data["conversationId"]
@@ -53,14 +53,14 @@ def deserialize_json(data: dict) -> ChatSyncOutput:
     if data.get("actionReview") is not None:
         import capo_qbusiness.types.action_review
 
-        out["action_review"] = capo_qbusiness.types.action_review.deserialize_json(
+        out["action_review"] = capo_qbusiness.types.action_review._deserialize_json(
             data["actionReview"]
         )
     if data.get("authChallengeRequest") is not None:
         import capo_qbusiness.types.auth_challenge_request
 
         out["auth_challenge_request"] = (
-            capo_qbusiness.types.auth_challenge_request.deserialize_json(
+            capo_qbusiness.types.auth_challenge_request._deserialize_json(
                 data["authChallengeRequest"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> ChatSyncOutput:
         import capo_qbusiness.types.source_attributions
 
         out["source_attributions"] = (
-            capo_qbusiness.types.source_attributions.deserialize_json(
+            capo_qbusiness.types.source_attributions._deserialize_json(
                 data["sourceAttributions"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> ChatSyncOutput:
         import capo_qbusiness.types.attachments_output
 
         out["failed_attachments"] = (
-            capo_qbusiness.types.attachments_output.deserialize_json(
+            capo_qbusiness.types.attachments_output._deserialize_json(
                 data["failedAttachments"]
             )
         )

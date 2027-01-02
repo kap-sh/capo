@@ -19,13 +19,13 @@ class ListChangeSetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListChangeSetsResponse:
+def _deserialize_json(data: dict) -> ListChangeSetsResponse:
     out: ListChangeSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChangeSetSummaryList") is not None:
         import capo_marketplace_catalog.types.change_set_summary_list
 
         out["change_set_summary_list"] = (
-            capo_marketplace_catalog.types.change_set_summary_list.deserialize_json(
+            capo_marketplace_catalog.types.change_set_summary_list._deserialize_json(
                 data["ChangeSetSummaryList"]
             )
         )

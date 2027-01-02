@@ -17,14 +17,14 @@ class KxCacheStorageConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KxCacheStorageConfiguration) -> dict:
+def _serialize_json(value: KxCacheStorageConfiguration) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     out["size"] = value["size"]
     return out
 
 
-def deserialize_json(data: dict) -> KxCacheStorageConfiguration:
+def _deserialize_json(data: dict) -> KxCacheStorageConfiguration:
     out: KxCacheStorageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]

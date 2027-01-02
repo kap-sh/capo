@@ -19,13 +19,13 @@ class UntagResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UntagResourceRequest) -> dict:
+def _serialize_json(value: UntagResourceRequest) -> dict:
     out: dict = {}
     if "resource_share_arn" in value:
         out["resourceShareArn"] = value["resource_share_arn"]
     import capo_ram.types.tag_key_list
 
-    out["tagKeys"] = capo_ram.types.tag_key_list.serialize_json(value["tag_keys"])
+    out["tagKeys"] = capo_ram.types.tag_key_list._serialize_json(value["tag_keys"])
     if "resource_arn" in value:
         out["resourceArn"] = value["resource_arn"]
     return out

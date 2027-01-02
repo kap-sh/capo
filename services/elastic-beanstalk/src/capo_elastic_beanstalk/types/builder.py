@@ -16,7 +16,7 @@ class Builder(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Builder:
+def _deserialize_query(el: Element) -> Builder:
     out: Builder = {}  # type: ignore[typeddict-item]
     child_arn = el.find("ARN")
     if child_arn is not None:

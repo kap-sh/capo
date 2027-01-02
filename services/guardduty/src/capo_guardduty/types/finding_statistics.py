@@ -39,13 +39,13 @@ class FindingStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingStatistics:
+def _deserialize_json(data: dict) -> FindingStatistics:
     out: FindingStatistics = {}  # type: ignore[typeddict-item]
     if data.get("countBySeverity") is not None:
         import capo_guardduty.types.count_by_severity
 
         out["count_by_severity"] = (
-            capo_guardduty.types.count_by_severity.deserialize_json(
+            capo_guardduty.types.count_by_severity._deserialize_json(
                 data["countBySeverity"]
             )
         )
@@ -53,21 +53,21 @@ def deserialize_json(data: dict) -> FindingStatistics:
         import capo_guardduty.types.grouped_by_account
 
         out["grouped_by_account"] = (
-            capo_guardduty.types.grouped_by_account.deserialize_json(
+            capo_guardduty.types.grouped_by_account._deserialize_json(
                 data["groupedByAccount"]
             )
         )
     if data.get("groupedByDate") is not None:
         import capo_guardduty.types.grouped_by_date
 
-        out["grouped_by_date"] = capo_guardduty.types.grouped_by_date.deserialize_json(
+        out["grouped_by_date"] = capo_guardduty.types.grouped_by_date._deserialize_json(
             data["groupedByDate"]
         )
     if data.get("groupedByFindingType") is not None:
         import capo_guardduty.types.grouped_by_finding_type
 
         out["grouped_by_finding_type"] = (
-            capo_guardduty.types.grouped_by_finding_type.deserialize_json(
+            capo_guardduty.types.grouped_by_finding_type._deserialize_json(
                 data["groupedByFindingType"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> FindingStatistics:
         import capo_guardduty.types.grouped_by_resource
 
         out["grouped_by_resource"] = (
-            capo_guardduty.types.grouped_by_resource.deserialize_json(
+            capo_guardduty.types.grouped_by_resource._deserialize_json(
                 data["groupedByResource"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> FindingStatistics:
         import capo_guardduty.types.grouped_by_severity
 
         out["grouped_by_severity"] = (
-            capo_guardduty.types.grouped_by_severity.deserialize_json(
+            capo_guardduty.types.grouped_by_severity._deserialize_json(
                 data["groupedBySeverity"]
             )
         )

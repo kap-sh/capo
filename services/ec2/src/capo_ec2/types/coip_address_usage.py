@@ -22,7 +22,7 @@ class CoipAddressUsage(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CoipAddressUsage:
+def _deserialize_ec2_query(el: Element) -> CoipAddressUsage:
     out: CoipAddressUsage = {}  # type: ignore[typeddict-item]
     child_allocation_id = el.find("allocationId")
     if child_allocation_id is not None:

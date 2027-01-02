@@ -31,11 +31,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_appconfig.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_appconfig.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_appconfig.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_appconfig.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case _:
@@ -46,7 +46,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_appconfig.types.account_settings.AccountSettings:
     out: capo_appconfig.types.account_settings.AccountSettings = (
-        capo_appconfig.types.account_settings.deserialize_json(
+        capo_appconfig.types.account_settings._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -57,7 +57,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_appconfig.types.account_settings.AccountSettings:
     out: capo_appconfig.types.account_settings.AccountSettings = (
-        capo_appconfig.types.account_settings.deserialize_json(
+        capo_appconfig.types.account_settings._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

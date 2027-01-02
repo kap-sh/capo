@@ -9,5 +9,5 @@ ActorType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ActorType:
+def _deserialize_json(data: str) -> ActorType:
     return cast(ActorType, data)

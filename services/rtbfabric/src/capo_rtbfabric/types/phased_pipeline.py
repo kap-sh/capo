@@ -14,20 +14,22 @@ class PhasedPipeline(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PhasedPipeline) -> dict:
+def _serialize_json(value: PhasedPipeline) -> dict:
     out: dict = {}
     import capo_rtbfabric.types.flow_phase_list
 
-    out["phases"] = capo_rtbfabric.types.flow_phase_list.serialize_json(value["phases"])
+    out["phases"] = capo_rtbfabric.types.flow_phase_list._serialize_json(
+        value["phases"]
+    )
     return out
 
 
-def deserialize_json(data: dict) -> PhasedPipeline:
+def _deserialize_json(data: dict) -> PhasedPipeline:
     out: PhasedPipeline = {}  # type: ignore[typeddict-item]
     if data.get("phases") is not None:
         import capo_rtbfabric.types.flow_phase_list
 
-        out["phases"] = capo_rtbfabric.types.flow_phase_list.deserialize_json(
+        out["phases"] = capo_rtbfabric.types.flow_phase_list._deserialize_json(
             data["phases"]
         )
     else:

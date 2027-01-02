@@ -28,7 +28,7 @@ class Offering(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Offering:
+def _deserialize_aws_json_1_1(data: dict) -> Offering:
     out: Offering = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -37,14 +37,14 @@ def deserialize_aws_json_1_1(data: dict) -> Offering:
     if data.get("type") is not None:
         import capo_device_farm.types.offering_type
 
-        out["type"] = capo_device_farm.types.offering_type.deserialize_aws_json_1_1(
+        out["type"] = capo_device_farm.types.offering_type._deserialize_aws_json_1_1(
             data["type"]
         )
     if data.get("platform") is not None:
         import capo_device_farm.types.device_platform
 
         out["platform"] = (
-            capo_device_farm.types.device_platform.deserialize_aws_json_1_1(
+            capo_device_farm.types.device_platform._deserialize_aws_json_1_1(
                 data["platform"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> Offering:
         import capo_device_farm.types.recurring_charges
 
         out["recurring_charges"] = (
-            capo_device_farm.types.recurring_charges.deserialize_aws_json_1_1(
+            capo_device_farm.types.recurring_charges._deserialize_aws_json_1_1(
                 data["recurringCharges"]
             )
         )

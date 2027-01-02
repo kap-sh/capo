@@ -18,7 +18,7 @@ class ServiceFunctionResourcesRemovedMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceFunctionResourcesRemovedMetadata:
+def _deserialize_json(data: dict) -> ServiceFunctionResourcesRemovedMetadata:
     out: ServiceFunctionResourcesRemovedMetadata = {}  # type: ignore[typeddict-item]
     if data.get("serviceFunctionId") is not None:
         out["service_function_id"] = data["serviceFunctionId"]
@@ -27,7 +27,9 @@ def deserialize_json(data: dict) -> ServiceFunctionResourcesRemovedMetadata:
     if data.get("resourcesRemoved") is not None:
         import capo_resiliencehubv2.types.arn_list
 
-        out["resources_removed"] = capo_resiliencehubv2.types.arn_list.deserialize_json(
-            data["resourcesRemoved"]
+        out["resources_removed"] = (
+            capo_resiliencehubv2.types.arn_list._deserialize_json(
+                data["resourcesRemoved"]
+            )
         )
     return out

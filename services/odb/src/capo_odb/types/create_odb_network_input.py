@@ -53,7 +53,7 @@ class CreateOdbNetworkInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateOdbNetworkInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateOdbNetworkInput) -> dict:
     out: dict = {}
     out["displayName"] = value["display_name"]
     if "availability_zone" in value:
@@ -72,25 +72,25 @@ def serialize_aws_json_1_0(value: CreateOdbNetworkInput) -> dict:
     if "s3_access" in value:
         import capo_odb.types.access
 
-        out["s3Access"] = capo_odb.types.access.serialize_aws_json_1_0(
+        out["s3Access"] = capo_odb.types.access._serialize_aws_json_1_0(
             value["s3_access"]
         )
     if "zero_etl_access" in value:
         import capo_odb.types.access
 
-        out["zeroEtlAccess"] = capo_odb.types.access.serialize_aws_json_1_0(
+        out["zeroEtlAccess"] = capo_odb.types.access._serialize_aws_json_1_0(
             value["zero_etl_access"]
         )
     if "sts_access" in value:
         import capo_odb.types.access
 
-        out["stsAccess"] = capo_odb.types.access.serialize_aws_json_1_0(
+        out["stsAccess"] = capo_odb.types.access._serialize_aws_json_1_0(
             value["sts_access"]
         )
     if "kms_access" in value:
         import capo_odb.types.access
 
-        out["kmsAccess"] = capo_odb.types.access.serialize_aws_json_1_0(
+        out["kmsAccess"] = capo_odb.types.access._serialize_aws_json_1_0(
             value["kms_access"]
         )
     if "s3_policy_document" in value:
@@ -103,14 +103,14 @@ def serialize_aws_json_1_0(value: CreateOdbNetworkInput) -> dict:
         import capo_odb.types.string_list
 
         out["crossRegionS3RestoreSourcesToEnable"] = (
-            capo_odb.types.string_list.serialize_aws_json_1_0(
+            capo_odb.types.string_list._serialize_aws_json_1_0(
                 value["cross_region_s3_restore_sources_to_enable"]
             )
         )
     if "tags" in value:
         import capo_odb.types.request_tag_map
 
-        out["tags"] = capo_odb.types.request_tag_map.serialize_aws_json_1_0(
+        out["tags"] = capo_odb.types.request_tag_map._serialize_aws_json_1_0(
             value["tags"]
         )
     return out

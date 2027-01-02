@@ -23,7 +23,7 @@ class PutServerlessDataRetentionResourcesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutServerlessDataRetentionResourcesRequest) -> dict:
+def _serialize_json(value: PutServerlessDataRetentionResourcesRequest) -> dict:
     out: dict = {}
     out["s3BucketName"] = value["s3_bucket_name"]
     out["kmsKeyArn"] = value["kms_key_arn"]

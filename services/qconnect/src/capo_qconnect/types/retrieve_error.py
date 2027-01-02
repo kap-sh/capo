@@ -19,7 +19,7 @@ class RetrieveError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RetrieveError:
+def _deserialize_json(data: dict) -> RetrieveError:
     out: RetrieveError = {}  # type: ignore[typeddict-item]
     if data.get("associationId") is not None:
         out["association_id"] = data["associationId"]

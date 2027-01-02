@@ -11,7 +11,7 @@ PublishDataQualityResultDimensions: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     input_to_serialize: PublishDataQualityResultDimensions,
 ) -> dict:
     out: dict = {}
@@ -20,7 +20,7 @@ def serialize_aws_json_1_1(
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PublishDataQualityResultDimensions:
+def _deserialize_aws_json_1_1(data: dict) -> PublishDataQualityResultDimensions:
     out: PublishDataQualityResultDimensions = {}
     for key, value in data.items():
         if value is None:

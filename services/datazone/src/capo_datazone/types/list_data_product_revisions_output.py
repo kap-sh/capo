@@ -17,12 +17,12 @@ class ListDataProductRevisionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDataProductRevisionsOutput:
+def _deserialize_json(data: dict) -> ListDataProductRevisionsOutput:
     out: ListDataProductRevisionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_datazone.types.data_product_revisions
 
-        out["items"] = capo_datazone.types.data_product_revisions.deserialize_json(
+        out["items"] = capo_datazone.types.data_product_revisions._deserialize_json(
             data["items"]
         )
     else:

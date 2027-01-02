@@ -18,7 +18,7 @@ class OperationFailureDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OperationFailureDetails:
+def _deserialize_aws_json_1_1(data: dict) -> OperationFailureDetails:
     out: OperationFailureDetails = {}  # type: ignore[typeddict-item]
     if data.get("RollbackOperationId") is not None:
         out["rollback_operation_id"] = data["RollbackOperationId"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_1(data: dict) -> OperationFailureDetails:
         import capo_kinesis_analytics_v2.types.error_info
 
         out["error_info"] = (
-            capo_kinesis_analytics_v2.types.error_info.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.error_info._deserialize_aws_json_1_1(
                 data["ErrorInfo"]
             )
         )

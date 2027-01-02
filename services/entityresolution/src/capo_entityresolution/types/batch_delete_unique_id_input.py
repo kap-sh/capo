@@ -19,6 +19,6 @@ class BatchDeleteUniqueIdInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteUniqueIdInput) -> dict:
+def _serialize_json(value: BatchDeleteUniqueIdInput) -> dict:
     out: dict = {}
     return out

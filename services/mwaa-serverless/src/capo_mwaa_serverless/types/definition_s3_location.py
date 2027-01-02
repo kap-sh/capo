@@ -13,7 +13,7 @@ class DefinitionS3Location(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DefinitionS3Location) -> dict:
+def _serialize_aws_json_1_0(value: DefinitionS3Location) -> dict:
     out: dict = {}
     out["Bucket"] = value["bucket"]
     out["ObjectKey"] = value["object_key"]
@@ -22,7 +22,7 @@ def serialize_aws_json_1_0(value: DefinitionS3Location) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DefinitionS3Location:
+def _deserialize_aws_json_1_0(data: dict) -> DefinitionS3Location:
     out: DefinitionS3Location = {}  # type: ignore[typeddict-item]
     if data.get("Bucket") is not None:
         out["bucket"] = data["Bucket"]

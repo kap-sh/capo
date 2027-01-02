@@ -21,7 +21,7 @@ UpsertEntityInfo: TypeAlias = UpsertEntityInfoVocabularyMember | UnknownUnionMem
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpsertEntityInfo) -> dict:
+def _serialize_json(value: UpsertEntityInfo) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"UpsertEntityInfo: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: UpsertEntityInfo) -> dict:
         import capo_bedrock_data_automation.types.vocabulary_entity_info
 
         return {
-            "vocabulary": capo_bedrock_data_automation.types.vocabulary_entity_info.serialize_json(
+            "vocabulary": capo_bedrock_data_automation.types.vocabulary_entity_info._serialize_json(
                 value["vocabulary"]
             )
         }
@@ -38,13 +38,13 @@ def serialize_json(value: UpsertEntityInfo) -> dict:
         raise SerializationError("UpsertEntityInfo: no variant present")
 
 
-def redact_sensitive(value: UpsertEntityInfo) -> dict[str, Any]:
+def _redact_sensitive(value: UpsertEntityInfo) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "vocabulary" in value:
         import capo_bedrock_data_automation.types.vocabulary_entity_info
 
         out["vocabulary"] = (
-            capo_bedrock_data_automation.types.vocabulary_entity_info.redact_sensitive(
+            capo_bedrock_data_automation.types.vocabulary_entity_info._redact_sensitive(
                 value["vocabulary"]
             )
         )

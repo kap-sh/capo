@@ -31,7 +31,7 @@ class UpdateServiceSettingsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateServiceSettingsRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateServiceSettingsRequest) -> dict:
     out: dict = {}
     if "s3_bucket_arn" in value:
         out["S3BucketArn"] = value["s3_bucket_arn"]
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: UpdateServiceSettingsRequest) -> dict:
         import capo_license_manager.types.organization_configuration
 
         out["OrganizationConfiguration"] = (
-            capo_license_manager.types.organization_configuration.serialize_aws_json_1_1(
+            capo_license_manager.types.organization_configuration._serialize_aws_json_1_1(
                 value["organization_configuration"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: UpdateServiceSettingsRequest) -> dict:
         import capo_license_manager.types.string_list
 
         out["EnabledDiscoverySourceRegions"] = (
-            capo_license_manager.types.string_list.serialize_aws_json_1_1(
+            capo_license_manager.types.string_list._serialize_aws_json_1_1(
                 value["enabled_discovery_source_regions"]
             )
         )

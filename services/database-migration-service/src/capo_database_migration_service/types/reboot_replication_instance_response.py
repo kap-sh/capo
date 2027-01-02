@@ -16,13 +16,13 @@ class RebootReplicationInstanceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RebootReplicationInstanceResponse:
+def _deserialize_aws_json_1_1(data: dict) -> RebootReplicationInstanceResponse:
     out: RebootReplicationInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationInstance") is not None:
         import capo_database_migration_service.types.replication_instance
 
         out["replication_instance"] = (
-            capo_database_migration_service.types.replication_instance.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.replication_instance._deserialize_aws_json_1_1(
                 data["ReplicationInstance"]
             )
         )

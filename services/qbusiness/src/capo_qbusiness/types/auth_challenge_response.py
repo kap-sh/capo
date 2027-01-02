@@ -16,11 +16,13 @@ class AuthChallengeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthChallengeResponse) -> dict:
+def _serialize_json(value: AuthChallengeResponse) -> dict:
     out: dict = {}
     import capo_qbusiness.types.authorization_response_map
 
-    out["responseMap"] = capo_qbusiness.types.authorization_response_map.serialize_json(
-        value["response_map"]
+    out["responseMap"] = (
+        capo_qbusiness.types.authorization_response_map._serialize_json(
+            value["response_map"]
+        )
     )
     return out

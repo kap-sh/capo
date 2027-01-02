@@ -58,7 +58,7 @@ class StatisticSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StatisticSummary) -> dict:
+def _serialize_aws_json_1_1(value: StatisticSummary) -> dict:
     out: dict = {}
     if "statistic_id" in value:
         out["StatisticId"] = value["statistic_id"]
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: StatisticSummary) -> dict:
     if "run_identifier" in value:
         import capo_glue.types.run_identifier
 
-        out["RunIdentifier"] = capo_glue.types.run_identifier.serialize_aws_json_1_1(
+        out["RunIdentifier"] = capo_glue.types.run_identifier._serialize_aws_json_1_1(
             value["run_identifier"]
         )
     if "statistic_name" in value:
@@ -85,7 +85,7 @@ def serialize_aws_json_1_1(value: StatisticSummary) -> dict:
         import capo_glue.types.distribution_data
 
         out["DistributionValue"] = (
-            capo_glue.types.distribution_data.serialize_aws_json_1_1(
+            capo_glue.types.distribution_data._serialize_aws_json_1_1(
                 value["distribution_value"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_aws_json_1_1(value: StatisticSummary) -> dict:
         import capo_glue.types.statistic_evaluation_level
 
         out["EvaluationLevel"] = (
-            capo_glue.types.statistic_evaluation_level.serialize_aws_json_1_1(
+            capo_glue.types.statistic_evaluation_level._serialize_aws_json_1_1(
                 value["evaluation_level"]
             )
         )
@@ -101,7 +101,7 @@ def serialize_aws_json_1_1(value: StatisticSummary) -> dict:
         import capo_glue.types.column_name_list
 
         out["ColumnsReferenced"] = (
-            capo_glue.types.column_name_list.serialize_aws_json_1_1(
+            capo_glue.types.column_name_list._serialize_aws_json_1_1(
                 value["columns_referenced"]
             )
         )
@@ -109,7 +109,7 @@ def serialize_aws_json_1_1(value: StatisticSummary) -> dict:
         import capo_glue.types.reference_datasets_list
 
         out["ReferencedDatasets"] = (
-            capo_glue.types.reference_datasets_list.serialize_aws_json_1_1(
+            capo_glue.types.reference_datasets_list._serialize_aws_json_1_1(
                 value["referenced_datasets"]
             )
         )
@@ -117,28 +117,28 @@ def serialize_aws_json_1_1(value: StatisticSummary) -> dict:
         import capo_glue.types.statistic_properties_map
 
         out["StatisticProperties"] = (
-            capo_glue.types.statistic_properties_map.serialize_aws_json_1_1(
+            capo_glue.types.statistic_properties_map._serialize_aws_json_1_1(
                 value["statistic_properties"]
             )
         )
     if "recorded_on" in value:
         import capo_glue.types.timestamp
 
-        out["RecordedOn"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["RecordedOn"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["recorded_on"]
         )
     if "inclusion_annotation" in value:
         import capo_glue.types.timestamped_inclusion_annotation
 
         out["InclusionAnnotation"] = (
-            capo_glue.types.timestamped_inclusion_annotation.serialize_aws_json_1_1(
+            capo_glue.types.timestamped_inclusion_annotation._serialize_aws_json_1_1(
                 value["inclusion_annotation"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StatisticSummary:
+def _deserialize_aws_json_1_1(data: dict) -> StatisticSummary:
     out: StatisticSummary = {}  # type: ignore[typeddict-item]
     if data.get("StatisticId") is not None:
         out["statistic_id"] = data["StatisticId"]
@@ -147,8 +147,10 @@ def deserialize_aws_json_1_1(data: dict) -> StatisticSummary:
     if data.get("RunIdentifier") is not None:
         import capo_glue.types.run_identifier
 
-        out["run_identifier"] = capo_glue.types.run_identifier.deserialize_aws_json_1_1(
-            data["RunIdentifier"]
+        out["run_identifier"] = (
+            capo_glue.types.run_identifier._deserialize_aws_json_1_1(
+                data["RunIdentifier"]
+            )
         )
     if data.get("StatisticName") is not None:
         out["statistic_name"] = data["StatisticName"]
@@ -160,7 +162,7 @@ def deserialize_aws_json_1_1(data: dict) -> StatisticSummary:
         import capo_glue.types.distribution_data
 
         out["distribution_value"] = (
-            capo_glue.types.distribution_data.deserialize_aws_json_1_1(
+            capo_glue.types.distribution_data._deserialize_aws_json_1_1(
                 data["DistributionValue"]
             )
         )
@@ -168,7 +170,7 @@ def deserialize_aws_json_1_1(data: dict) -> StatisticSummary:
         import capo_glue.types.statistic_evaluation_level
 
         out["evaluation_level"] = (
-            capo_glue.types.statistic_evaluation_level.deserialize_aws_json_1_1(
+            capo_glue.types.statistic_evaluation_level._deserialize_aws_json_1_1(
                 data["EvaluationLevel"]
             )
         )
@@ -176,7 +178,7 @@ def deserialize_aws_json_1_1(data: dict) -> StatisticSummary:
         import capo_glue.types.column_name_list
 
         out["columns_referenced"] = (
-            capo_glue.types.column_name_list.deserialize_aws_json_1_1(
+            capo_glue.types.column_name_list._deserialize_aws_json_1_1(
                 data["ColumnsReferenced"]
             )
         )
@@ -184,7 +186,7 @@ def deserialize_aws_json_1_1(data: dict) -> StatisticSummary:
         import capo_glue.types.reference_datasets_list
 
         out["referenced_datasets"] = (
-            capo_glue.types.reference_datasets_list.deserialize_aws_json_1_1(
+            capo_glue.types.reference_datasets_list._deserialize_aws_json_1_1(
                 data["ReferencedDatasets"]
             )
         )
@@ -192,28 +194,28 @@ def deserialize_aws_json_1_1(data: dict) -> StatisticSummary:
         import capo_glue.types.statistic_properties_map
 
         out["statistic_properties"] = (
-            capo_glue.types.statistic_properties_map.deserialize_aws_json_1_1(
+            capo_glue.types.statistic_properties_map._deserialize_aws_json_1_1(
                 data["StatisticProperties"]
             )
         )
     if data.get("RecordedOn") is not None:
         import capo_glue.types.timestamp
 
-        out["recorded_on"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["recorded_on"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["RecordedOn"]
         )
     if data.get("InclusionAnnotation") is not None:
         import capo_glue.types.timestamped_inclusion_annotation
 
         out["inclusion_annotation"] = (
-            capo_glue.types.timestamped_inclusion_annotation.deserialize_aws_json_1_1(
+            capo_glue.types.timestamped_inclusion_annotation._deserialize_aws_json_1_1(
                 data["InclusionAnnotation"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StatisticSummary) -> dict[str, Any]:
+def _redact_sensitive(value: StatisticSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "statistic_properties" in value:
         out["statistic_properties"] = "*** Sensitive Data Redacted ***"

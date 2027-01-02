@@ -32,12 +32,12 @@ class Destination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Destination:
+def _deserialize_json(data: dict) -> Destination:
     out: Destination = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_efs.types.replication_status
 
-        out["status"] = capo_efs.types.replication_status.deserialize_json(
+        out["status"] = capo_efs.types.replication_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> Destination:
     if data.get("LastReplicatedTimestamp") is not None:
         import capo_efs.types.timestamp
 
-        out["last_replicated_timestamp"] = capo_efs.types.timestamp.deserialize_json(
+        out["last_replicated_timestamp"] = capo_efs.types.timestamp._deserialize_json(
             data["LastReplicatedTimestamp"]
         )
     if data.get("OwnerId") is not None:

@@ -25,7 +25,7 @@ class UpdateWorkspaceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWorkspaceRequest) -> dict:
+def _serialize_json(value: UpdateWorkspaceRequest) -> dict:
     out: dict = {}
     if "workspace_description" in value:
         out["workspaceDescription"] = value["workspace_description"]
@@ -33,7 +33,7 @@ def serialize_json(value: UpdateWorkspaceRequest) -> dict:
         import capo_iotsitewise.types.workspace_encryption_configuration
 
         out["encryptionConfiguration"] = (
-            capo_iotsitewise.types.workspace_encryption_configuration.serialize_json(
+            capo_iotsitewise.types.workspace_encryption_configuration._serialize_json(
                 value["encryption_configuration"]
             )
         )

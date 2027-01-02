@@ -11,9 +11,9 @@ DvbSubDestinationSubtitleRows: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DvbSubDestinationSubtitleRows) -> str:
+def _serialize_json(value: DvbSubDestinationSubtitleRows) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DvbSubDestinationSubtitleRows:
+def _deserialize_json(data: str) -> DvbSubDestinationSubtitleRows:
     return cast(DvbSubDestinationSubtitleRows, data)

@@ -22,7 +22,7 @@ class LFTagPolicyDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LFTagPolicyDetails:
+def _deserialize_json(data: dict) -> LFTagPolicyDetails:
     out: LFTagPolicyDetails = {}  # type: ignore[typeddict-item]
     if data.get("CatalogId") is not None:
         out["catalog_id"] = data["CatalogId"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> LFTagPolicyDetails:
         import capo_dataexchange.types.lf_resource_details
 
         out["resource_details"] = (
-            capo_dataexchange.types.lf_resource_details.deserialize_json(
+            capo_dataexchange.types.lf_resource_details._deserialize_json(
                 data["ResourceDetails"]
             )
         )

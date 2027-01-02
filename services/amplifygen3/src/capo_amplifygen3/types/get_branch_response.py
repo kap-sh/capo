@@ -38,7 +38,7 @@ class GetBranchResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBranchResponse:
+def _deserialize_json(data: dict) -> GetBranchResponse:
     out: GetBranchResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppName") is not None:
         out["app_name"] = data["AppName"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> GetBranchResponse:
     if data.get("CreatedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["created_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -71,14 +71,14 @@ def deserialize_json(data: dict) -> GetBranchResponse:
     if data.get("Backend") is not None:
         import capo_amplifygen3.types.branch_backend
 
-        out["backend"] = capo_amplifygen3.types.branch_backend.deserialize_json(
+        out["backend"] = capo_amplifygen3.types.branch_backend._deserialize_json(
             data["Backend"]
         )
     if data.get("SourceBranch") is not None:
         import capo_amplifygen3.types.restore_source_branch
 
         out["source_branch"] = (
-            capo_amplifygen3.types.restore_source_branch.deserialize_json(
+            capo_amplifygen3.types.restore_source_branch._deserialize_json(
                 data["SourceBranch"]
             )
         )

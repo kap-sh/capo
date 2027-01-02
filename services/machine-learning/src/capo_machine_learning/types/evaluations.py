@@ -9,7 +9,7 @@ Evaluations: TypeAlias = list["capo_machine_learning.types.evaluation.Evaluation
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Evaluations:
+def _deserialize_aws_json_1_1(data: list) -> Evaluations:
     import capo_machine_learning.types.evaluation
 
     out: Evaluations = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> Evaluations:
         if item is None:
             continue
         out.append(
-            capo_machine_learning.types.evaluation.deserialize_aws_json_1_1(item)
+            capo_machine_learning.types.evaluation._deserialize_aws_json_1_1(item)
         )
     return out

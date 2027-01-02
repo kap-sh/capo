@@ -9,12 +9,12 @@ VolumeMounts: TypeAlias = list["capo_guardduty.types.volume_mount.VolumeMount"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> VolumeMounts:
+def _deserialize_json(data: list) -> VolumeMounts:
     import capo_guardduty.types.volume_mount
 
     out: VolumeMounts = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.volume_mount.deserialize_json(item))
+        out.append(capo_guardduty.types.volume_mount._deserialize_json(item))
     return out

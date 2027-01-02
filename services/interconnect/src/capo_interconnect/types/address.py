@@ -19,7 +19,7 @@ class Address(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Address) -> dict:
+def _serialize_aws_json_1_0(value: Address) -> dict:
     out: dict = {}
     out["street"] = value["street"]
     if "address_number" in value:
@@ -31,7 +31,7 @@ def serialize_aws_json_1_0(value: Address) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Address:
+def _deserialize_aws_json_1_0(data: dict) -> Address:
     out: Address = {}  # type: ignore[typeddict-item]
     if data.get("street") is not None:
         out["street"] = data["street"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(data: dict) -> Address:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Address) -> dict:
+def _serialize_cbor(value: Address) -> dict:
     out: dict = {}
     out["street"] = value["street"]
     if "address_number" in value:
@@ -71,7 +71,7 @@ def serialize_cbor(value: Address) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> Address:
+def _deserialize_cbor(data: dict) -> Address:
     out: Address = {}  # type: ignore[typeddict-item]
     if data.get("street") is not None:
         out["street"] = data["street"]

@@ -9,7 +9,7 @@ class MlflowPropertiesPatch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MlflowPropertiesPatch) -> dict:
+def _serialize_json(value: MlflowPropertiesPatch) -> dict:
     out: dict = {}
     if "tracking_server_arn" in value:
         out["trackingServerArn"] = value["tracking_server_arn"]

@@ -14,7 +14,7 @@ class GetAutoSnapshotsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAutoSnapshotsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetAutoSnapshotsRequest) -> dict:
     out: dict = {}
     out["resourceName"] = value["resource_name"]
     return out

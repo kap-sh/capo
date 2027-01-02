@@ -22,7 +22,7 @@ class ListWorkloadDeploymentPatternsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListWorkloadDeploymentPatternsInput) -> dict:
+def _serialize_json(value: ListWorkloadDeploymentPatternsInput) -> dict:
     out: dict = {}
     out["workloadName"] = value["workload_name"]
     if "max_results" in value:

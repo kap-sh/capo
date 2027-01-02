@@ -18,7 +18,7 @@ class ListCoreNetworkEndpointsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCoreNetworkEndpointsOutput:
+def _deserialize_json(data: dict) -> ListCoreNetworkEndpointsOutput:
     out: ListCoreNetworkEndpointsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> ListCoreNetworkEndpointsOutput:
         import capo_route53globalresolver.types.core_network_endpoints
 
         out["core_network_endpoints"] = (
-            capo_route53globalresolver.types.core_network_endpoints.deserialize_json(
+            capo_route53globalresolver.types.core_network_endpoints._deserialize_json(
                 data["coreNetworkEndpoints"]
             )
         )

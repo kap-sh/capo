@@ -9,9 +9,9 @@ RegistryRecordCredentialProviderType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegistryRecordCredentialProviderType) -> str:
+def _serialize_json(value: RegistryRecordCredentialProviderType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RegistryRecordCredentialProviderType:
+def _deserialize_json(data: str) -> RegistryRecordCredentialProviderType:
     return cast(RegistryRecordCredentialProviderType, data)

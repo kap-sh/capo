@@ -11,12 +11,14 @@ AccessorSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AccessorSummaryList:
+def _deserialize_json(data: list) -> AccessorSummaryList:
     import capo_managedblockchain.types.accessor_summary
 
     out: AccessorSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_managedblockchain.types.accessor_summary.deserialize_json(item))
+        out.append(
+            capo_managedblockchain.types.accessor_summary._deserialize_json(item)
+        )
     return out

@@ -10,5 +10,5 @@ OpenCypherExplainMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OpenCypherExplainMode) -> str:
+def _serialize_json(value: OpenCypherExplainMode) -> str:
     return value

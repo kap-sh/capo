@@ -11,12 +11,12 @@ TrustManifestList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TrustManifestList:
+def _deserialize_json(data: list) -> TrustManifestList:
     import capo_agent_discovery.types.trust_manifest
 
     out: TrustManifestList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_agent_discovery.types.trust_manifest.deserialize_json(item))
+        out.append(capo_agent_discovery.types.trust_manifest._deserialize_json(item))
     return out

@@ -8,6 +8,6 @@ class UpdateCatalogResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateCatalogResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateCatalogResponse:
     out: UpdateCatalogResponse = {}  # type: ignore[typeddict-item]
     return out

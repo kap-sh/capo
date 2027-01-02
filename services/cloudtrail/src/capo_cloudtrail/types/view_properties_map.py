@@ -13,14 +13,14 @@ ViewPropertiesMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: ViewPropertiesMap) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: ViewPropertiesMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ViewPropertiesMap:
+def _deserialize_aws_json_1_1(data: dict) -> ViewPropertiesMap:
     out: ViewPropertiesMap = {}
     for key, value in data.items():
         if value is None:

@@ -46,7 +46,7 @@ class MetadataGenerationRunItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MetadataGenerationRunItem:
+def _deserialize_json(data: dict) -> MetadataGenerationRunItem:
     out: MetadataGenerationRunItem = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:
         out["domain_id"] = data["domainId"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> MetadataGenerationRunItem:
         import capo_datazone.types.metadata_generation_run_target
 
         out["target"] = (
-            capo_datazone.types.metadata_generation_run_target.deserialize_json(
+            capo_datazone.types.metadata_generation_run_target._deserialize_json(
                 data["target"]
             )
         )
@@ -68,28 +68,30 @@ def deserialize_json(data: dict) -> MetadataGenerationRunItem:
         import capo_datazone.types.metadata_generation_run_status
 
         out["status"] = (
-            capo_datazone.types.metadata_generation_run_status.deserialize_json(
+            capo_datazone.types.metadata_generation_run_status._deserialize_json(
                 data["status"]
             )
         )
     if data.get("type") is not None:
         import capo_datazone.types.metadata_generation_run_type
 
-        out["type"] = capo_datazone.types.metadata_generation_run_type.deserialize_json(
-            data["type"]
+        out["type"] = (
+            capo_datazone.types.metadata_generation_run_type._deserialize_json(
+                data["type"]
+            )
         )
     if data.get("types") is not None:
         import capo_datazone.types.metadata_generation_run_types
 
         out["types"] = (
-            capo_datazone.types.metadata_generation_run_types.deserialize_json(
+            capo_datazone.types.metadata_generation_run_types._deserialize_json(
                 data["types"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     if data.get("createdBy") is not None:

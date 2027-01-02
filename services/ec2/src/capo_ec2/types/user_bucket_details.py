@@ -18,7 +18,7 @@ class UserBucketDetails(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> UserBucketDetails:
+def _deserialize_ec2_query(el: Element) -> UserBucketDetails:
     out: UserBucketDetails = {}  # type: ignore[typeddict-item]
     child_s3_bucket = el.find("s3Bucket")
     if child_s3_bucket is not None:

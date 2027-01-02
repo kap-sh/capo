@@ -23,7 +23,7 @@ class ListDatabasesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDatabasesInput) -> dict:
+def _serialize_json(value: ListDatabasesInput) -> dict:
     out: dict = {}
     if "application_id" in value:
         out["ApplicationId"] = value["application_id"]

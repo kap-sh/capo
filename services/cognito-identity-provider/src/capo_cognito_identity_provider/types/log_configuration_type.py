@@ -34,19 +34,19 @@ class LogConfigurationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LogConfigurationType) -> dict:
+def _serialize_aws_json_1_1(value: LogConfigurationType) -> dict:
     out: dict = {}
     import capo_cognito_identity_provider.types.log_level
 
     out["LogLevel"] = (
-        capo_cognito_identity_provider.types.log_level.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.log_level._serialize_aws_json_1_1(
             value["log_level"]
         )
     )
     import capo_cognito_identity_provider.types.event_source_name
 
     out["EventSource"] = (
-        capo_cognito_identity_provider.types.event_source_name.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.event_source_name._serialize_aws_json_1_1(
             value["event_source"]
         )
     )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: LogConfigurationType) -> dict:
         import capo_cognito_identity_provider.types.cloud_watch_logs_configuration_type
 
         out["CloudWatchLogsConfiguration"] = (
-            capo_cognito_identity_provider.types.cloud_watch_logs_configuration_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.cloud_watch_logs_configuration_type._serialize_aws_json_1_1(
                 value["cloud_watch_logs_configuration"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: LogConfigurationType) -> dict:
         import capo_cognito_identity_provider.types.s3_configuration_type
 
         out["S3Configuration"] = (
-            capo_cognito_identity_provider.types.s3_configuration_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.s3_configuration_type._serialize_aws_json_1_1(
                 value["s3_configuration"]
             )
         )
@@ -70,20 +70,20 @@ def serialize_aws_json_1_1(value: LogConfigurationType) -> dict:
         import capo_cognito_identity_provider.types.firehose_configuration_type
 
         out["FirehoseConfiguration"] = (
-            capo_cognito_identity_provider.types.firehose_configuration_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.firehose_configuration_type._serialize_aws_json_1_1(
                 value["firehose_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LogConfigurationType:
+def _deserialize_aws_json_1_1(data: dict) -> LogConfigurationType:
     out: LogConfigurationType = {}  # type: ignore[typeddict-item]
     if data.get("LogLevel") is not None:
         import capo_cognito_identity_provider.types.log_level
 
         out["log_level"] = (
-            capo_cognito_identity_provider.types.log_level.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.log_level._deserialize_aws_json_1_1(
                 data["LogLevel"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> LogConfigurationType:
         import capo_cognito_identity_provider.types.event_source_name
 
         out["event_source"] = (
-            capo_cognito_identity_provider.types.event_source_name.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.event_source_name._deserialize_aws_json_1_1(
                 data["EventSource"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_1(data: dict) -> LogConfigurationType:
         import capo_cognito_identity_provider.types.cloud_watch_logs_configuration_type
 
         out["cloud_watch_logs_configuration"] = (
-            capo_cognito_identity_provider.types.cloud_watch_logs_configuration_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.cloud_watch_logs_configuration_type._deserialize_aws_json_1_1(
                 data["CloudWatchLogsConfiguration"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_1(data: dict) -> LogConfigurationType:
         import capo_cognito_identity_provider.types.s3_configuration_type
 
         out["s3_configuration"] = (
-            capo_cognito_identity_provider.types.s3_configuration_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.s3_configuration_type._deserialize_aws_json_1_1(
                 data["S3Configuration"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_aws_json_1_1(data: dict) -> LogConfigurationType:
         import capo_cognito_identity_provider.types.firehose_configuration_type
 
         out["firehose_configuration"] = (
-            capo_cognito_identity_provider.types.firehose_configuration_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.firehose_configuration_type._deserialize_aws_json_1_1(
                 data["FirehoseConfiguration"]
             )
         )

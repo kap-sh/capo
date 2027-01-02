@@ -17,7 +17,7 @@ class AccountNotManagementOrDelegatedAdministratorException_(TypedDict, closed=T
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(
+def _deserialize_query(
     el: Element,
 ) -> AccountNotManagementOrDelegatedAdministratorException_:
     out: AccountNotManagementOrDelegatedAdministratorException_ = {}  # type: ignore[typeddict-item]
@@ -50,7 +50,7 @@ class AccountNotManagementOrDelegatedAdministratorException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_query(
+    def _from_query(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "AccountNotManagementOrDelegatedAdministratorException":
-        return cls(deserialize_query(el), message, response=response)
+        return cls(_deserialize_query(el), message, response=response)

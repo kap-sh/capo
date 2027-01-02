@@ -31,7 +31,7 @@ class UserAuthConfigInfo(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> UserAuthConfigInfo:
+def _deserialize_query(el: Element) -> UserAuthConfigInfo:
     out: UserAuthConfigInfo = {}  # type: ignore[typeddict-item]
     child_description = el.find("Description")
     if child_description is not None:
@@ -43,7 +43,7 @@ def deserialize_query(el: Element) -> UserAuthConfigInfo:
     if child_auth_scheme is not None:
         import capo_rds.types.auth_scheme
 
-        out["auth_scheme"] = capo_rds.types.auth_scheme.deserialize_query(
+        out["auth_scheme"] = capo_rds.types.auth_scheme._deserialize_query(
             child_auth_scheme
         )
     child_secret_arn = el.find("SecretArn")
@@ -53,13 +53,15 @@ def deserialize_query(el: Element) -> UserAuthConfigInfo:
     if child_iam_auth is not None:
         import capo_rds.types.iam_auth_mode
 
-        out["iam_auth"] = capo_rds.types.iam_auth_mode.deserialize_query(child_iam_auth)
+        out["iam_auth"] = capo_rds.types.iam_auth_mode._deserialize_query(
+            child_iam_auth
+        )
     child_client_password_auth_type = el.find("ClientPasswordAuthType")
     if child_client_password_auth_type is not None:
         import capo_rds.types.client_password_auth_type
 
         out["client_password_auth_type"] = (
-            capo_rds.types.client_password_auth_type.deserialize_query(
+            capo_rds.types.client_password_auth_type._deserialize_query(
                 child_client_password_auth_type
             )
         )

@@ -17,13 +17,13 @@ class BatchDetectKeyPhrasesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchDetectKeyPhrasesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> BatchDetectKeyPhrasesResponse:
     out: BatchDetectKeyPhrasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResultList") is not None:
         import capo_comprehend.types.list_of_detect_key_phrases_result
 
         out["result_list"] = (
-            capo_comprehend.types.list_of_detect_key_phrases_result.deserialize_aws_json_1_1(
+            capo_comprehend.types.list_of_detect_key_phrases_result._deserialize_aws_json_1_1(
                 data["ResultList"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDetectKeyPhrasesResponse:
         import capo_comprehend.types.batch_item_error_list
 
         out["error_list"] = (
-            capo_comprehend.types.batch_item_error_list.deserialize_aws_json_1_1(
+            capo_comprehend.types.batch_item_error_list._deserialize_aws_json_1_1(
                 data["ErrorList"]
             )
         )
@@ -43,13 +43,13 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDetectKeyPhrasesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchDetectKeyPhrasesResponse:
+def _deserialize_cbor(data: dict) -> BatchDetectKeyPhrasesResponse:
     out: BatchDetectKeyPhrasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResultList") is not None:
         import capo_comprehend.types.list_of_detect_key_phrases_result
 
         out["result_list"] = (
-            capo_comprehend.types.list_of_detect_key_phrases_result.deserialize_cbor(
+            capo_comprehend.types.list_of_detect_key_phrases_result._deserialize_cbor(
                 data["ResultList"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_cbor(data: dict) -> BatchDetectKeyPhrasesResponse:
         import capo_comprehend.types.batch_item_error_list
 
         out["error_list"] = (
-            capo_comprehend.types.batch_item_error_list.deserialize_cbor(
+            capo_comprehend.types.batch_item_error_list._deserialize_cbor(
                 data["ErrorList"]
             )
         )

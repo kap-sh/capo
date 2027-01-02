@@ -21,7 +21,7 @@ class DefaultTextAreaControlOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultTextAreaControlOptions) -> dict:
+def _serialize_json(value: DefaultTextAreaControlOptions) -> dict:
     out: dict = {}
     if "delimiter" in value:
         out["Delimiter"] = value["delimiter"]
@@ -29,14 +29,14 @@ def serialize_json(value: DefaultTextAreaControlOptions) -> dict:
         import capo_quicksight.types.text_area_control_display_options
 
         out["DisplayOptions"] = (
-            capo_quicksight.types.text_area_control_display_options.serialize_json(
+            capo_quicksight.types.text_area_control_display_options._serialize_json(
                 value["display_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DefaultTextAreaControlOptions:
+def _deserialize_json(data: dict) -> DefaultTextAreaControlOptions:
     out: DefaultTextAreaControlOptions = {}  # type: ignore[typeddict-item]
     if data.get("Delimiter") is not None:
         out["delimiter"] = data["Delimiter"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> DefaultTextAreaControlOptions:
         import capo_quicksight.types.text_area_control_display_options
 
         out["display_options"] = (
-            capo_quicksight.types.text_area_control_display_options.deserialize_json(
+            capo_quicksight.types.text_area_control_display_options._deserialize_json(
                 data["DisplayOptions"]
             )
         )

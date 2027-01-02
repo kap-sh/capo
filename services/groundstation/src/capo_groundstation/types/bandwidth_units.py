@@ -10,9 +10,9 @@ BandwidthUnits: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BandwidthUnits) -> str:
+def _serialize_json(value: BandwidthUnits) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BandwidthUnits:
+def _deserialize_json(data: str) -> BandwidthUnits:
     return cast(BandwidthUnits, data)

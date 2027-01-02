@@ -19,13 +19,13 @@ class UpdateFileSystemProtectionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFileSystemProtectionRequest) -> dict:
+def _serialize_json(value: UpdateFileSystemProtectionRequest) -> dict:
     out: dict = {}
     if "replication_overwrite_protection" in value:
         import capo_efs.types.replication_overwrite_protection
 
         out["ReplicationOverwriteProtection"] = (
-            capo_efs.types.replication_overwrite_protection.serialize_json(
+            capo_efs.types.replication_overwrite_protection._serialize_json(
                 value["replication_overwrite_protection"]
             )
         )

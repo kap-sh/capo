@@ -21,13 +21,13 @@ class GroundTruthTurn(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroundTruthTurn) -> dict:
+def _serialize_json(value: GroundTruthTurn) -> dict:
     out: dict = {}
     if "input" in value:
         import capo_bedrock_agentcore.types.ground_truth_turn_input
 
         out["input"] = (
-            capo_bedrock_agentcore.types.ground_truth_turn_input.serialize_json(
+            capo_bedrock_agentcore.types.ground_truth_turn_input._serialize_json(
                 value["input"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: GroundTruthTurn) -> dict:
         import capo_bedrock_agentcore.types.evaluation_content
 
         out["expectedResponse"] = (
-            capo_bedrock_agentcore.types.evaluation_content.serialize_json(
+            capo_bedrock_agentcore.types.evaluation_content._serialize_json(
                 value["expected_response"]
             )
         )

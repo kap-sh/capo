@@ -27,13 +27,13 @@ class FileUploadCardInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FileUploadCardInput) -> dict:
+def _serialize_json(value: FileUploadCardInput) -> dict:
     out: dict = {}
     out["title"] = value["title"]
     out["id"] = value["id"]
     import capo_qapps.types.card_type
 
-    out["type"] = capo_qapps.types.card_type.serialize_json(
+    out["type"] = capo_qapps.types.card_type._serialize_json(
         value.get("type", "file-upload")
     )
     if "filename" in value:
@@ -45,7 +45,7 @@ def serialize_json(value: FileUploadCardInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FileUploadCardInput:
+def _deserialize_json(data: dict) -> FileUploadCardInput:
     out: FileUploadCardInput = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:
         out["title"] = data["title"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> FileUploadCardInput:
     if data.get("type") is not None:
         import capo_qapps.types.card_type
 
-        out["type"] = capo_qapps.types.card_type.deserialize_json(data["type"])
+        out["type"] = capo_qapps.types.card_type._deserialize_json(data["type"])
     else:
         out["type"] = "file-upload"
     if data.get("filename") is not None:

@@ -9,5 +9,5 @@ ConfigurationCheckOperationListingMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationCheckOperationListingMode) -> str:
+def _serialize_json(value: ConfigurationCheckOperationListingMode) -> str:
     return value

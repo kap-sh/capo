@@ -21,7 +21,7 @@ class ProvisionPublicIpv4PoolCidrResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ProvisionPublicIpv4PoolCidrResult:
+def _deserialize_ec2_query(el: Element) -> ProvisionPublicIpv4PoolCidrResult:
     out: ProvisionPublicIpv4PoolCidrResult = {}  # type: ignore[typeddict-item]
     child_pool_id = el.find("poolId")
     if child_pool_id is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> ProvisionPublicIpv4PoolCidrResult:
         import capo_ec2.types.public_ipv4_pool_range
 
         out["pool_address_range"] = (
-            capo_ec2.types.public_ipv4_pool_range.deserialize_ec2_query(
+            capo_ec2.types.public_ipv4_pool_range._deserialize_ec2_query(
                 child_pool_address_range
             )
         )

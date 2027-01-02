@@ -24,13 +24,13 @@ class CategoryEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CategoryEvent:
+def _deserialize_json(data: dict) -> CategoryEvent:
     out: CategoryEvent = {}  # type: ignore[typeddict-item]
     if data.get("MatchedCategories") is not None:
         import capo_transcribe_streaming.types.string_list
 
         out["matched_categories"] = (
-            capo_transcribe_streaming.types.string_list.deserialize_json(
+            capo_transcribe_streaming.types.string_list._deserialize_json(
                 data["MatchedCategories"]
             )
         )
@@ -38,17 +38,17 @@ def deserialize_json(data: dict) -> CategoryEvent:
         import capo_transcribe_streaming.types.matched_category_details
 
         out["matched_details"] = (
-            capo_transcribe_streaming.types.matched_category_details.deserialize_json(
+            capo_transcribe_streaming.types.matched_category_details._deserialize_json(
                 data["MatchedDetails"]
             )
         )
     return out
 
 
-def deserialize_event_json(message: Message) -> CategoryEvent:
+def _deserialize_event_json(message: Message) -> CategoryEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: CategoryEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

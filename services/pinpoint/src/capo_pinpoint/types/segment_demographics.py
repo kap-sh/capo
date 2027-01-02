@@ -24,75 +24,77 @@ class SegmentDemographics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SegmentDemographics) -> dict:
+def _serialize_json(value: SegmentDemographics) -> dict:
     out: dict = {}
     if "app_version" in value:
         import capo_pinpoint.types.set_dimension
 
-        out["AppVersion"] = capo_pinpoint.types.set_dimension.serialize_json(
+        out["AppVersion"] = capo_pinpoint.types.set_dimension._serialize_json(
             value["app_version"]
         )
     if "channel" in value:
         import capo_pinpoint.types.set_dimension
 
-        out["Channel"] = capo_pinpoint.types.set_dimension.serialize_json(
+        out["Channel"] = capo_pinpoint.types.set_dimension._serialize_json(
             value["channel"]
         )
     if "device_type" in value:
         import capo_pinpoint.types.set_dimension
 
-        out["DeviceType"] = capo_pinpoint.types.set_dimension.serialize_json(
+        out["DeviceType"] = capo_pinpoint.types.set_dimension._serialize_json(
             value["device_type"]
         )
     if "make" in value:
         import capo_pinpoint.types.set_dimension
 
-        out["Make"] = capo_pinpoint.types.set_dimension.serialize_json(value["make"])
+        out["Make"] = capo_pinpoint.types.set_dimension._serialize_json(value["make"])
     if "model" in value:
         import capo_pinpoint.types.set_dimension
 
-        out["Model"] = capo_pinpoint.types.set_dimension.serialize_json(value["model"])
+        out["Model"] = capo_pinpoint.types.set_dimension._serialize_json(value["model"])
     if "platform" in value:
         import capo_pinpoint.types.set_dimension
 
-        out["Platform"] = capo_pinpoint.types.set_dimension.serialize_json(
+        out["Platform"] = capo_pinpoint.types.set_dimension._serialize_json(
             value["platform"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SegmentDemographics:
+def _deserialize_json(data: dict) -> SegmentDemographics:
     out: SegmentDemographics = {}  # type: ignore[typeddict-item]
     if data.get("AppVersion") is not None:
         import capo_pinpoint.types.set_dimension
 
-        out["app_version"] = capo_pinpoint.types.set_dimension.deserialize_json(
+        out["app_version"] = capo_pinpoint.types.set_dimension._deserialize_json(
             data["AppVersion"]
         )
     if data.get("Channel") is not None:
         import capo_pinpoint.types.set_dimension
 
-        out["channel"] = capo_pinpoint.types.set_dimension.deserialize_json(
+        out["channel"] = capo_pinpoint.types.set_dimension._deserialize_json(
             data["Channel"]
         )
     if data.get("DeviceType") is not None:
         import capo_pinpoint.types.set_dimension
 
-        out["device_type"] = capo_pinpoint.types.set_dimension.deserialize_json(
+        out["device_type"] = capo_pinpoint.types.set_dimension._deserialize_json(
             data["DeviceType"]
         )
     if data.get("Make") is not None:
         import capo_pinpoint.types.set_dimension
 
-        out["make"] = capo_pinpoint.types.set_dimension.deserialize_json(data["Make"])
+        out["make"] = capo_pinpoint.types.set_dimension._deserialize_json(data["Make"])
     if data.get("Model") is not None:
         import capo_pinpoint.types.set_dimension
 
-        out["model"] = capo_pinpoint.types.set_dimension.deserialize_json(data["Model"])
+        out["model"] = capo_pinpoint.types.set_dimension._deserialize_json(
+            data["Model"]
+        )
     if data.get("Platform") is not None:
         import capo_pinpoint.types.set_dimension
 
-        out["platform"] = capo_pinpoint.types.set_dimension.deserialize_json(
+        out["platform"] = capo_pinpoint.types.set_dimension._deserialize_json(
             data["Platform"]
         )
     return out

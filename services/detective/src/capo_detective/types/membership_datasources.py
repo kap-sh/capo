@@ -22,7 +22,7 @@ class MembershipDatasources(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MembershipDatasources:
+def _deserialize_json(data: dict) -> MembershipDatasources:
     out: MembershipDatasources = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> MembershipDatasources:
         import capo_detective.types.datasource_package_ingest_history
 
         out["datasource_package_ingest_history"] = (
-            capo_detective.types.datasource_package_ingest_history.deserialize_json(
+            capo_detective.types.datasource_package_ingest_history._deserialize_json(
                 data["DatasourcePackageIngestHistory"]
             )
         )

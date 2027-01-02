@@ -9,9 +9,9 @@ RecordingFileFormat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecordingFileFormat) -> str:
+def _serialize_json(value: RecordingFileFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RecordingFileFormat:
+def _deserialize_json(data: str) -> RecordingFileFormat:
     return cast(RecordingFileFormat, data)

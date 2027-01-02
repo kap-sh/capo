@@ -23,7 +23,7 @@ class SyntheticDataColumnProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SyntheticDataColumnProperties:
+def _deserialize_json(data: dict) -> SyntheticDataColumnProperties:
     out: SyntheticDataColumnProperties = {}  # type: ignore[typeddict-item]
     if data.get("columnName") is not None:
         out["column_name"] = data["columnName"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> SyntheticDataColumnProperties:
         import capo_cleanroomsml.types.synthetic_data_column_type
 
         out["column_type"] = (
-            capo_cleanroomsml.types.synthetic_data_column_type.deserialize_json(
+            capo_cleanroomsml.types.synthetic_data_column_type._deserialize_json(
                 data["columnType"]
             )
         )

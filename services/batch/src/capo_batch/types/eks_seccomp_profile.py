@@ -19,12 +19,12 @@ class EksSeccompProfile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksSeccompProfile) -> dict:
+def _serialize_json(value: EksSeccompProfile) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_batch.types.eks_seccomp_profile_type
 
-        out["type"] = capo_batch.types.eks_seccomp_profile_type.serialize_json(
+        out["type"] = capo_batch.types.eks_seccomp_profile_type._serialize_json(
             value["type"]
         )
     if "localhost_profile" in value:
@@ -32,12 +32,12 @@ def serialize_json(value: EksSeccompProfile) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EksSeccompProfile:
+def _deserialize_json(data: dict) -> EksSeccompProfile:
     out: EksSeccompProfile = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_batch.types.eks_seccomp_profile_type
 
-        out["type"] = capo_batch.types.eks_seccomp_profile_type.deserialize_json(
+        out["type"] = capo_batch.types.eks_seccomp_profile_type._deserialize_json(
             data["type"]
         )
     if data.get("localhostProfile") is not None:

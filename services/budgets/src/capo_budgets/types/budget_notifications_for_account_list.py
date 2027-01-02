@@ -11,7 +11,7 @@ BudgetNotificationsForAccountList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BudgetNotificationsForAccountList:
+def _deserialize_aws_json_1_1(data: list) -> BudgetNotificationsForAccountList:
     import capo_budgets.types.budget_notifications_for_account
 
     out: BudgetNotificationsForAccountList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> BudgetNotificationsForAccountList:
         if item is None:
             continue
         out.append(
-            capo_budgets.types.budget_notifications_for_account.deserialize_aws_json_1_1(
+            capo_budgets.types.budget_notifications_for_account._deserialize_aws_json_1_1(
                 item
             )
         )

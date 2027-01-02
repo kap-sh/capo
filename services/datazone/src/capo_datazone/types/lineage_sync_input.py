@@ -21,12 +21,14 @@ class LineageSyncInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LineageSyncInput) -> dict:
+def _serialize_json(value: LineageSyncInput) -> dict:
     out: dict = {}
     if "timezone" in value:
         import capo_datazone.types.timezone
 
-        out["timezone"] = capo_datazone.types.timezone.serialize_json(value["timezone"])
+        out["timezone"] = capo_datazone.types.timezone._serialize_json(
+            value["timezone"]
+        )
     out["enabled"] = value["enabled"]
     if "schedule" in value:
         out["schedule"] = value["schedule"]

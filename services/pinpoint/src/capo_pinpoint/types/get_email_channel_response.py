@@ -15,13 +15,13 @@ class GetEmailChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetEmailChannelResponse:
+def _deserialize_json(data: dict) -> GetEmailChannelResponse:
     out: GetEmailChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("EmailChannelResponse") is not None:
         import capo_pinpoint.types.email_channel_response
 
         out["email_channel_response"] = (
-            capo_pinpoint.types.email_channel_response.deserialize_json(
+            capo_pinpoint.types.email_channel_response._deserialize_json(
                 data["EmailChannelResponse"]
             )
         )

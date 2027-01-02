@@ -16,26 +16,26 @@ class QuotaSharePreemptionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuotaSharePreemptionConfiguration) -> dict:
+def _serialize_json(value: QuotaSharePreemptionConfiguration) -> dict:
     out: dict = {}
     if "in_share_preemption" in value:
         import capo_batch.types.quota_share_in_share_preemption_state
 
         out["inSharePreemption"] = (
-            capo_batch.types.quota_share_in_share_preemption_state.serialize_json(
+            capo_batch.types.quota_share_in_share_preemption_state._serialize_json(
                 value["in_share_preemption"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> QuotaSharePreemptionConfiguration:
+def _deserialize_json(data: dict) -> QuotaSharePreemptionConfiguration:
     out: QuotaSharePreemptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("inSharePreemption") is not None:
         import capo_batch.types.quota_share_in_share_preemption_state
 
         out["in_share_preemption"] = (
-            capo_batch.types.quota_share_in_share_preemption_state.deserialize_json(
+            capo_batch.types.quota_share_in_share_preemption_state._deserialize_json(
                 data["inSharePreemption"]
             )
         )

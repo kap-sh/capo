@@ -31,7 +31,7 @@ class IncidentTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IncidentTemplate) -> dict:
+def _serialize_json(value: IncidentTemplate) -> dict:
     out: dict = {}
     out["title"] = value["title"]
     out["impact"] = value["impact"]
@@ -43,20 +43,20 @@ def serialize_json(value: IncidentTemplate) -> dict:
         import capo_ssm_incidents.types.notification_target_set
 
         out["notificationTargets"] = (
-            capo_ssm_incidents.types.notification_target_set.serialize_json(
+            capo_ssm_incidents.types.notification_target_set._serialize_json(
                 value["notification_targets"]
             )
         )
     if "incident_tags" in value:
         import capo_ssm_incidents.types.tag_map
 
-        out["incidentTags"] = capo_ssm_incidents.types.tag_map.serialize_json(
+        out["incidentTags"] = capo_ssm_incidents.types.tag_map._serialize_json(
             value["incident_tags"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> IncidentTemplate:
+def _deserialize_json(data: dict) -> IncidentTemplate:
     out: IncidentTemplate = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:
         out["title"] = data["title"]
@@ -74,14 +74,14 @@ def deserialize_json(data: dict) -> IncidentTemplate:
         import capo_ssm_incidents.types.notification_target_set
 
         out["notification_targets"] = (
-            capo_ssm_incidents.types.notification_target_set.deserialize_json(
+            capo_ssm_incidents.types.notification_target_set._deserialize_json(
                 data["notificationTargets"]
             )
         )
     if data.get("incidentTags") is not None:
         import capo_ssm_incidents.types.tag_map
 
-        out["incident_tags"] = capo_ssm_incidents.types.tag_map.deserialize_json(
+        out["incident_tags"] = capo_ssm_incidents.types.tag_map._deserialize_json(
             data["incidentTags"]
         )
     return out

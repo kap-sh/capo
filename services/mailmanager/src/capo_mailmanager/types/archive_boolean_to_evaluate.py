@@ -21,7 +21,7 @@ ArchiveBooleanToEvaluate: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ArchiveBooleanToEvaluate) -> dict:
+def _serialize_aws_json_1_0(value: ArchiveBooleanToEvaluate) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ArchiveBooleanToEvaluate: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_aws_json_1_0(value: ArchiveBooleanToEvaluate) -> dict:
         import capo_mailmanager.types.archive_boolean_email_attribute
 
         return {
-            "Attribute": capo_mailmanager.types.archive_boolean_email_attribute.serialize_aws_json_1_0(
+            "Attribute": capo_mailmanager.types.archive_boolean_email_attribute._serialize_aws_json_1_0(
                 value["Attribute"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_aws_json_1_0(value: ArchiveBooleanToEvaluate) -> dict:
         raise SerializationError("ArchiveBooleanToEvaluate: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> ArchiveBooleanToEvaluate:
+def _deserialize_aws_json_1_0(data: dict) -> ArchiveBooleanToEvaluate:
     if data.get("Attribute") is not None:
         import capo_mailmanager.types.archive_boolean_email_attribute
 
         return {
-            "Attribute": capo_mailmanager.types.archive_boolean_email_attribute.deserialize_aws_json_1_0(
+            "Attribute": capo_mailmanager.types.archive_boolean_email_attribute._deserialize_aws_json_1_0(
                 data["Attribute"]
             )
         }
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(data: dict) -> ArchiveBooleanToEvaluate:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ArchiveBooleanToEvaluate) -> dict:
+def _serialize_cbor(value: ArchiveBooleanToEvaluate) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ArchiveBooleanToEvaluate: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -68,7 +68,7 @@ def serialize_cbor(value: ArchiveBooleanToEvaluate) -> dict:
         import capo_mailmanager.types.archive_boolean_email_attribute
 
         return {
-            "Attribute": capo_mailmanager.types.archive_boolean_email_attribute.serialize_cbor(
+            "Attribute": capo_mailmanager.types.archive_boolean_email_attribute._serialize_cbor(
                 value["Attribute"]
             )
         }
@@ -76,12 +76,12 @@ def serialize_cbor(value: ArchiveBooleanToEvaluate) -> dict:
         raise SerializationError("ArchiveBooleanToEvaluate: no variant present")
 
 
-def deserialize_cbor(data: dict) -> ArchiveBooleanToEvaluate:
+def _deserialize_cbor(data: dict) -> ArchiveBooleanToEvaluate:
     if data.get("Attribute") is not None:
         import capo_mailmanager.types.archive_boolean_email_attribute
 
         return {
-            "Attribute": capo_mailmanager.types.archive_boolean_email_attribute.deserialize_cbor(
+            "Attribute": capo_mailmanager.types.archive_boolean_email_attribute._deserialize_cbor(
                 data["Attribute"]
             )
         }

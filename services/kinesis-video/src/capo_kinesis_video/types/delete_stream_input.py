@@ -17,7 +17,7 @@ class DeleteStreamInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteStreamInput) -> dict:
+def _serialize_json(value: DeleteStreamInput) -> dict:
     out: dict = {}
     out["StreamARN"] = value["stream_arn"]
     if "current_version" in value:

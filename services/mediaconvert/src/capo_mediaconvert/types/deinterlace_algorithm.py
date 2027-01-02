@@ -13,9 +13,9 @@ DeinterlaceAlgorithm: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeinterlaceAlgorithm) -> str:
+def _serialize_json(value: DeinterlaceAlgorithm) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DeinterlaceAlgorithm:
+def _deserialize_json(data: str) -> DeinterlaceAlgorithm:
     return cast(DeinterlaceAlgorithm, data)

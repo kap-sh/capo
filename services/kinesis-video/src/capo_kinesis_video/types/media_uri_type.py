@@ -9,9 +9,9 @@ MediaUriType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaUriType) -> str:
+def _serialize_json(value: MediaUriType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MediaUriType:
+def _deserialize_json(data: str) -> MediaUriType:
     return cast(MediaUriType, data)

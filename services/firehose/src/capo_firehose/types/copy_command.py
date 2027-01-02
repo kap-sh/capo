@@ -22,7 +22,7 @@ class CopyCommand(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CopyCommand) -> dict:
+def _serialize_aws_json_1_1(value: CopyCommand) -> dict:
     out: dict = {}
     out["DataTableName"] = value["data_table_name"]
     if "data_table_columns" in value:
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: CopyCommand) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CopyCommand:
+def _deserialize_aws_json_1_1(data: dict) -> CopyCommand:
     out: CopyCommand = {}  # type: ignore[typeddict-item]
     if data.get("DataTableName") is not None:
         out["data_table_name"] = data["DataTableName"]

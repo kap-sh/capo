@@ -17,14 +17,14 @@ class YesNoQuestion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: YesNoQuestion) -> dict:
+def _serialize_json(value: YesNoQuestion) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["question"] = value["question"]
     return out
 
 
-def deserialize_json(data: dict) -> YesNoQuestion:
+def _deserialize_json(data: dict) -> YesNoQuestion:
     out: YesNoQuestion = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

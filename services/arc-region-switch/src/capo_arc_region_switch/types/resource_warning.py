@@ -35,13 +35,13 @@ class ResourceWarning(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ResourceWarning:
+def _deserialize_aws_json_1_0(data: dict) -> ResourceWarning:
     out: ResourceWarning = {}  # type: ignore[typeddict-item]
     if data.get("workflow") is not None:
         import capo_arc_region_switch.types.minimal_workflow
 
         out["workflow"] = (
-            capo_arc_region_switch.types.minimal_workflow.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.minimal_workflow._deserialize_aws_json_1_0(
                 data["workflow"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceWarning:
         import capo_arc_region_switch.types.resource_warning_status
 
         out["warning_status"] = (
-            capo_arc_region_switch.types.resource_warning_status.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.resource_warning_status._deserialize_aws_json_1_0(
                 data["warningStatus"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceWarning:
         import capo_arc_region_switch.types._prelude.timestamp
 
         out["warning_updated_time"] = (
-            capo_arc_region_switch.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["warningUpdatedTime"]
             )
         )
@@ -90,13 +90,13 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceWarning:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ResourceWarning:
+def _deserialize_cbor(data: dict) -> ResourceWarning:
     out: ResourceWarning = {}  # type: ignore[typeddict-item]
     if data.get("workflow") is not None:
         import capo_arc_region_switch.types.minimal_workflow
 
         out["workflow"] = (
-            capo_arc_region_switch.types.minimal_workflow.deserialize_cbor(
+            capo_arc_region_switch.types.minimal_workflow._deserialize_cbor(
                 data["workflow"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_cbor(data: dict) -> ResourceWarning:
         import capo_arc_region_switch.types.resource_warning_status
 
         out["warning_status"] = (
-            capo_arc_region_switch.types.resource_warning_status.deserialize_cbor(
+            capo_arc_region_switch.types.resource_warning_status._deserialize_cbor(
                 data["warningStatus"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_cbor(data: dict) -> ResourceWarning:
         import capo_arc_region_switch.types._prelude.timestamp
 
         out["warning_updated_time"] = (
-            capo_arc_region_switch.types._prelude.timestamp.deserialize_cbor(
+            capo_arc_region_switch.types._prelude.timestamp._deserialize_cbor(
                 data["warningUpdatedTime"]
             )
         )

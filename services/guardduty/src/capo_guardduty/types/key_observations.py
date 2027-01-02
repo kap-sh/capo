@@ -21,7 +21,7 @@ class KeyObservations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KeyObservations:
+def _deserialize_json(data: dict) -> KeyObservations:
     out: KeyObservations = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:
         out["title"] = data["title"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> KeyObservations:
         import capo_guardduty.types.investigation_observations
 
         out["observations"] = (
-            capo_guardduty.types.investigation_observations.deserialize_json(
+            capo_guardduty.types.investigation_observations._deserialize_json(
                 data["observations"]
             )
         )

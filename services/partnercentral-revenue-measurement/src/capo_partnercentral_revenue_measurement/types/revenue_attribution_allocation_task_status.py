@@ -10,5 +10,5 @@ RevenueAttributionAllocationTaskStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> RevenueAttributionAllocationTaskStatus:
+def _deserialize_cbor(data: str) -> RevenueAttributionAllocationTaskStatus:
     return cast(RevenueAttributionAllocationTaskStatus, data)

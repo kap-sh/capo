@@ -9,18 +9,18 @@ PolicyType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PolicyType) -> str:
+def _serialize_aws_json_1_1(value: PolicyType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> PolicyType:
+def _deserialize_aws_json_1_1(data: str) -> PolicyType:
     return cast(PolicyType, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PolicyType) -> str:
+def _serialize_cbor(value: PolicyType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> PolicyType:
+def _deserialize_cbor(data: str) -> PolicyType:
     return cast(PolicyType, data)

@@ -11,10 +11,10 @@ RerankQueriesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RerankQueriesList) -> list:
+def _serialize_json(value: RerankQueriesList) -> list:
     import capo_bedrock_agent_runtime.types.rerank_query
 
     out: list = []
     for item in value:
-        out.append(capo_bedrock_agent_runtime.types.rerank_query.serialize_json(item))
+        out.append(capo_bedrock_agent_runtime.types.rerank_query._serialize_json(item))
     return out

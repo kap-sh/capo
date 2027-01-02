@@ -25,13 +25,13 @@ class RouterInputDestinationEndpointConnectionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouterInputDestinationEndpointConnectionDetails:
+def _deserialize_json(data: dict) -> RouterInputDestinationEndpointConnectionDetails:
     out: RouterInputDestinationEndpointConnectionDetails = {}  # type: ignore[typeddict-item]
     if data.get("sourceEncryptionType") is not None:
         import capo_mediaconnect.types.endpoint_encryption_type
 
         out["source_encryption_type"] = (
-            capo_mediaconnect.types.endpoint_encryption_type.deserialize_json(
+            capo_mediaconnect.types.endpoint_encryption_type._deserialize_json(
                 data["sourceEncryptionType"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> RouterInputDestinationEndpointConnectionDeta
         import capo_mediaconnect.types.endpoint_encryption_configuration
 
         out["source_encryption_configuration"] = (
-            capo_mediaconnect.types.endpoint_encryption_configuration.deserialize_json(
+            capo_mediaconnect.types.endpoint_encryption_configuration._deserialize_json(
                 data["sourceEncryptionConfiguration"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> RouterInputDestinationEndpointConnectionDeta
         import capo_mediaconnect.types.source_endpoint_type
 
         out["source_endpoint_type"] = (
-            capo_mediaconnect.types.source_endpoint_type.deserialize_json(
+            capo_mediaconnect.types.source_endpoint_type._deserialize_json(
                 data["sourceEndpointType"]
             )
         )

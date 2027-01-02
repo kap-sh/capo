@@ -27,18 +27,18 @@ class UpdateConnectorProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConnectorProfileRequest) -> dict:
+def _serialize_json(value: UpdateConnectorProfileRequest) -> dict:
     out: dict = {}
     out["connectorProfileName"] = value["connector_profile_name"]
     import capo_appflow.types.connection_mode
 
-    out["connectionMode"] = capo_appflow.types.connection_mode.serialize_json(
+    out["connectionMode"] = capo_appflow.types.connection_mode._serialize_json(
         value["connection_mode"]
     )
     import capo_appflow.types.connector_profile_config
 
     out["connectorProfileConfig"] = (
-        capo_appflow.types.connector_profile_config.serialize_json(
+        capo_appflow.types.connector_profile_config._serialize_json(
             value["connector_profile_config"]
         )
     )
@@ -47,13 +47,13 @@ def serialize_json(value: UpdateConnectorProfileRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateConnectorProfileRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateConnectorProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "connector_profile_config" in value:
         import capo_appflow.types.connector_profile_config
 
         out["connector_profile_config"] = (
-            capo_appflow.types.connector_profile_config.redact_sensitive(
+            capo_appflow.types.connector_profile_config._redact_sensitive(
                 value["connector_profile_config"]
             )
         )

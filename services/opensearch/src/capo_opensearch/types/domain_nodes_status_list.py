@@ -11,12 +11,12 @@ DomainNodesStatusList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DomainNodesStatusList:
+def _deserialize_json(data: list) -> DomainNodesStatusList:
     import capo_opensearch.types.domain_nodes_status
 
     out: DomainNodesStatusList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_opensearch.types.domain_nodes_status.deserialize_json(item))
+        out.append(capo_opensearch.types.domain_nodes_status._deserialize_json(item))
     return out

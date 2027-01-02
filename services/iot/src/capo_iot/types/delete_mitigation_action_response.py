@@ -8,6 +8,6 @@ class DeleteMitigationActionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteMitigationActionResponse:
+def _deserialize_json(data: dict) -> DeleteMitigationActionResponse:
     out: DeleteMitigationActionResponse = {}  # type: ignore[typeddict-item]
     return out

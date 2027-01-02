@@ -20,7 +20,7 @@ class IncrementalTrainingDataChannel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IncrementalTrainingDataChannel) -> dict:
+def _serialize_json(value: IncrementalTrainingDataChannel) -> dict:
     out: dict = {}
     out["trainedModelArn"] = value["trained_model_arn"]
     if "version_identifier" in value:

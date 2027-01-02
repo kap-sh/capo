@@ -34,7 +34,7 @@ class ShareInvitation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ShareInvitation:
+def _deserialize_json(data: dict) -> ShareInvitation:
     out: ShareInvitation = {}  # type: ignore[typeddict-item]
     if data.get("ShareInvitationId") is not None:
         out["share_invitation_id"] = data["ShareInvitationId"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> ShareInvitation:
         import capo_wellarchitected.types.share_resource_type
 
         out["share_resource_type"] = (
-            capo_wellarchitected.types.share_resource_type.deserialize_json(
+            capo_wellarchitected.types.share_resource_type._deserialize_json(
                 data["ShareResourceType"]
             )
         )

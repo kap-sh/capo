@@ -11,19 +11,19 @@ EndpointSet: TypeAlias = list["capo_ec2.types.client_vpn_endpoint.ClientVpnEndpo
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> EndpointSet:
+def _deserialize_ec2_query(el: Element) -> EndpointSet:
     import capo_ec2.types.client_vpn_endpoint
 
     out: EndpointSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.client_vpn_endpoint.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.client_vpn_endpoint._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> EndpointSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> EndpointSet:
     import capo_ec2.types.client_vpn_endpoint
 
     out: EndpointSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.client_vpn_endpoint.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.client_vpn_endpoint._deserialize_ec2_query(child))
     return out

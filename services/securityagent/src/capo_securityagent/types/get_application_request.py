@@ -14,7 +14,7 @@ class GetApplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetApplicationRequest) -> dict:
+def _serialize_json(value: GetApplicationRequest) -> dict:
     out: dict = {}
     out["applicationId"] = value["application_id"]
     return out

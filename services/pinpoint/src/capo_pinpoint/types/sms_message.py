@@ -34,7 +34,7 @@ class SMSMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SMSMessage) -> dict:
+def _serialize_json(value: SMSMessage) -> dict:
     out: dict = {}
     if "body" in value:
         out["Body"] = value["body"]
@@ -45,7 +45,7 @@ def serialize_json(value: SMSMessage) -> dict:
     if "message_type" in value:
         import capo_pinpoint.types.message_type
 
-        out["MessageType"] = capo_pinpoint.types.message_type.serialize_json(
+        out["MessageType"] = capo_pinpoint.types.message_type._serialize_json(
             value["message_type"]
         )
     if "origination_number" in value:
@@ -56,7 +56,7 @@ def serialize_json(value: SMSMessage) -> dict:
         import capo_pinpoint.types.map_of_list_of__string
 
         out["Substitutions"] = (
-            capo_pinpoint.types.map_of_list_of__string.serialize_json(
+            capo_pinpoint.types.map_of_list_of__string._serialize_json(
                 value["substitutions"]
             )
         )

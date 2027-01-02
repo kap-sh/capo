@@ -40,7 +40,7 @@ class CreateSegmentDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSegmentDefinitionRequest) -> dict:
+def _serialize_json(value: CreateSegmentDefinitionRequest) -> dict:
     out: dict = {}
     out["DisplayName"] = value["display_name"]
     if "description" in value:
@@ -49,7 +49,7 @@ def serialize_json(value: CreateSegmentDefinitionRequest) -> dict:
         import capo_customer_profiles.types.segment_group
 
         out["SegmentGroups"] = (
-            capo_customer_profiles.types.segment_group.serialize_json(
+            capo_customer_profiles.types.segment_group._serialize_json(
                 value["segment_groups"]
             )
         )
@@ -58,17 +58,19 @@ def serialize_json(value: CreateSegmentDefinitionRequest) -> dict:
     if "segment_sort" in value:
         import capo_customer_profiles.types.segment_sort
 
-        out["SegmentSort"] = capo_customer_profiles.types.segment_sort.serialize_json(
+        out["SegmentSort"] = capo_customer_profiles.types.segment_sort._serialize_json(
             value["segment_sort"]
         )
     if "tags" in value:
         import capo_customer_profiles.types.tag_map
 
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_customer_profiles.types.tag_map._serialize_json(
+            value["tags"]
+        )
     return out
 
 
-def redact_sensitive(value: CreateSegmentDefinitionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateSegmentDefinitionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

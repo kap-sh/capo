@@ -45,7 +45,7 @@ class GetAvailableModuleVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAvailableModuleVersionResponse:
+def _deserialize_json(data: dict) -> GetAvailableModuleVersionResponse:
     out: GetAvailableModuleVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("moduleId") is not None:
         out["module_id"] = data["moduleId"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> GetAvailableModuleVersionResponse:
     if data.get("status") is not None:
         import capo_rtbfabric.types.module_version_status
 
-        out["status"] = capo_rtbfabric.types.module_version_status.deserialize_json(
+        out["status"] = capo_rtbfabric.types.module_version_status._deserialize_json(
             data["status"]
         )
     else:
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> GetAvailableModuleVersionResponse:
         import capo_rtbfabric.types.module_permission_list
 
         out["permissions"] = (
-            capo_rtbfabric.types.module_permission_list.deserialize_json(
+            capo_rtbfabric.types.module_permission_list._deserialize_json(
                 data["permissions"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> GetAvailableModuleVersionResponse:
         import capo_rtbfabric.types.configurable_action_list
 
         out["configurable_actions"] = (
-            capo_rtbfabric.types.configurable_action_list.deserialize_json(
+            capo_rtbfabric.types.configurable_action_list._deserialize_json(
                 data["configurableActions"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> GetAvailableModuleVersionResponse:
     if data.get("createdAt") is not None:
         import capo_rtbfabric.types._prelude.timestamp
 
-        out["created_at"] = capo_rtbfabric.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_rtbfabric.types._prelude.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> GetAvailableModuleVersionResponse:
     if data.get("updatedAt") is not None:
         import capo_rtbfabric.types._prelude.timestamp
 
-        out["updated_at"] = capo_rtbfabric.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_rtbfabric.types._prelude.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:

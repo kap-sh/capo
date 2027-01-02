@@ -11,7 +11,7 @@ ConformancePackRuleEvaluationResultsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ConformancePackRuleEvaluationResultsList:
+def _deserialize_aws_json_1_1(data: list) -> ConformancePackRuleEvaluationResultsList:
     import capo_config_service.types.conformance_pack_evaluation_result
 
     out: ConformancePackRuleEvaluationResultsList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ConformancePackRuleEvaluationResults
         if item is None:
             continue
         out.append(
-            capo_config_service.types.conformance_pack_evaluation_result.deserialize_aws_json_1_1(
+            capo_config_service.types.conformance_pack_evaluation_result._deserialize_aws_json_1_1(
                 item
             )
         )

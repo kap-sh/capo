@@ -11,5 +11,5 @@ ActivityTaskTimeoutType: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: str) -> ActivityTaskTimeoutType:
+def _deserialize_aws_json_1_0(data: str) -> ActivityTaskTimeoutType:
     return cast(ActivityTaskTimeoutType, data)

@@ -14,7 +14,7 @@ class CreateAppResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAppResponse:
+def _deserialize_json(data: dict) -> CreateAppResponse:
     out: CreateAppResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppArn") is not None:
         out["app_arn"] = data["AppArn"]

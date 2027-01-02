@@ -25,48 +25,48 @@ class GetECSServiceRecommendationProjectedMetricsRequest(TypedDict, closed=True)
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
+def _serialize_aws_json_1_0(
     value: GetECSServiceRecommendationProjectedMetricsRequest,
 ) -> dict:
     out: dict = {}
     out["serviceArn"] = value["service_arn"]
     import capo_compute_optimizer.types.metric_statistic
 
-    out["stat"] = capo_compute_optimizer.types.metric_statistic.serialize_aws_json_1_0(
+    out["stat"] = capo_compute_optimizer.types.metric_statistic._serialize_aws_json_1_0(
         value["stat"]
     )
     out["period"] = value["period"]
     import capo_compute_optimizer.types.timestamp
 
-    out["startTime"] = capo_compute_optimizer.types.timestamp.serialize_aws_json_1_0(
+    out["startTime"] = capo_compute_optimizer.types.timestamp._serialize_aws_json_1_0(
         value["start_time"]
     )
     import capo_compute_optimizer.types.timestamp
 
-    out["endTime"] = capo_compute_optimizer.types.timestamp.serialize_aws_json_1_0(
+    out["endTime"] = capo_compute_optimizer.types.timestamp._serialize_aws_json_1_0(
         value["end_time"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetECSServiceRecommendationProjectedMetricsRequest) -> dict:
+def _serialize_cbor(value: GetECSServiceRecommendationProjectedMetricsRequest) -> dict:
     out: dict = {}
     out["serviceArn"] = value["service_arn"]
     import capo_compute_optimizer.types.metric_statistic
 
-    out["stat"] = capo_compute_optimizer.types.metric_statistic.serialize_cbor(
+    out["stat"] = capo_compute_optimizer.types.metric_statistic._serialize_cbor(
         value["stat"]
     )
     out["period"] = value["period"]
     import capo_compute_optimizer.types.timestamp
 
-    out["startTime"] = capo_compute_optimizer.types.timestamp.serialize_cbor(
+    out["startTime"] = capo_compute_optimizer.types.timestamp._serialize_cbor(
         value["start_time"]
     )
     import capo_compute_optimizer.types.timestamp
 
-    out["endTime"] = capo_compute_optimizer.types.timestamp.serialize_cbor(
+    out["endTime"] = capo_compute_optimizer.types.timestamp._serialize_cbor(
         value["end_time"]
     )
     return out

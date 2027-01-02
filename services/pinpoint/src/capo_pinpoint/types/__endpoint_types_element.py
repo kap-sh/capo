@@ -20,9 +20,9 @@ __EndpointTypesElement: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __EndpointTypesElement) -> str:
+def _serialize_json(value: __EndpointTypesElement) -> str:
     return value
 
 
-def deserialize_json(data: str) -> __EndpointTypesElement:
+def _deserialize_json(data: str) -> __EndpointTypesElement:
     return cast(__EndpointTypesElement, data)

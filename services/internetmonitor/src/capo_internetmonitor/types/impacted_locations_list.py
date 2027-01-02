@@ -11,12 +11,12 @@ ImpactedLocationsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ImpactedLocationsList:
+def _deserialize_json(data: list) -> ImpactedLocationsList:
     import capo_internetmonitor.types.impacted_location
 
     out: ImpactedLocationsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_internetmonitor.types.impacted_location.deserialize_json(item))
+        out.append(capo_internetmonitor.types.impacted_location._deserialize_json(item))
     return out

@@ -29,7 +29,7 @@ class CreateStackRefactorInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateStackRefactorInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -45,12 +45,12 @@ def serialize_query(
     if "resource_mappings" in value:
         import capo_cloudformation.types.resource_mappings
 
-        capo_cloudformation.types.resource_mappings.serialize_query(
+        capo_cloudformation.types.resource_mappings._serialize_query(
             value["resource_mappings"], pairs, f"{key_prefix}ResourceMappings"
         )
     if "stack_definitions" in value:
         import capo_cloudformation.types.stack_definitions
 
-        capo_cloudformation.types.stack_definitions.serialize_query(
+        capo_cloudformation.types.stack_definitions._serialize_query(
             value["stack_definitions"], pairs, f"{key_prefix}StackDefinitions"
         )

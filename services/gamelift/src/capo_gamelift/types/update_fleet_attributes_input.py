@@ -39,7 +39,7 @@ class UpdateFleetAttributesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateFleetAttributesInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateFleetAttributesInput) -> dict:
     out: dict = {}
     if "fleet_id" in value:
         out["FleetId"] = value["fleet_id"]
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: UpdateFleetAttributesInput) -> dict:
         import capo_gamelift.types.protection_policy
 
         out["NewGameSessionProtectionPolicy"] = (
-            capo_gamelift.types.protection_policy.serialize_aws_json_1_1(
+            capo_gamelift.types.protection_policy._serialize_aws_json_1_1(
                 value["new_game_session_protection_policy"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: UpdateFleetAttributesInput) -> dict:
         import capo_gamelift.types.resource_creation_limit_policy
 
         out["ResourceCreationLimitPolicy"] = (
-            capo_gamelift.types.resource_creation_limit_policy.serialize_aws_json_1_1(
+            capo_gamelift.types.resource_creation_limit_policy._serialize_aws_json_1_1(
                 value["resource_creation_limit_policy"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: UpdateFleetAttributesInput) -> dict:
         import capo_gamelift.types.metric_group_list
 
         out["MetricGroups"] = (
-            capo_gamelift.types.metric_group_list.serialize_aws_json_1_1(
+            capo_gamelift.types.metric_group_list._serialize_aws_json_1_1(
                 value["metric_groups"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_aws_json_1_1(value: UpdateFleetAttributesInput) -> dict:
         import capo_gamelift.types.anywhere_configuration
 
         out["AnywhereConfiguration"] = (
-            capo_gamelift.types.anywhere_configuration.serialize_aws_json_1_1(
+            capo_gamelift.types.anywhere_configuration._serialize_aws_json_1_1(
                 value["anywhere_configuration"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_aws_json_1_1(value: UpdateFleetAttributesInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateFleetAttributesInput) -> dict:
+def _serialize_cbor(value: UpdateFleetAttributesInput) -> dict:
     out: dict = {}
     if "fleet_id" in value:
         out["FleetId"] = value["fleet_id"]
@@ -95,7 +95,7 @@ def serialize_cbor(value: UpdateFleetAttributesInput) -> dict:
         import capo_gamelift.types.protection_policy
 
         out["NewGameSessionProtectionPolicy"] = (
-            capo_gamelift.types.protection_policy.serialize_cbor(
+            capo_gamelift.types.protection_policy._serialize_cbor(
                 value["new_game_session_protection_policy"]
             )
         )
@@ -103,21 +103,21 @@ def serialize_cbor(value: UpdateFleetAttributesInput) -> dict:
         import capo_gamelift.types.resource_creation_limit_policy
 
         out["ResourceCreationLimitPolicy"] = (
-            capo_gamelift.types.resource_creation_limit_policy.serialize_cbor(
+            capo_gamelift.types.resource_creation_limit_policy._serialize_cbor(
                 value["resource_creation_limit_policy"]
             )
         )
     if "metric_groups" in value:
         import capo_gamelift.types.metric_group_list
 
-        out["MetricGroups"] = capo_gamelift.types.metric_group_list.serialize_cbor(
+        out["MetricGroups"] = capo_gamelift.types.metric_group_list._serialize_cbor(
             value["metric_groups"]
         )
     if "anywhere_configuration" in value:
         import capo_gamelift.types.anywhere_configuration
 
         out["AnywhereConfiguration"] = (
-            capo_gamelift.types.anywhere_configuration.serialize_cbor(
+            capo_gamelift.types.anywhere_configuration._serialize_cbor(
                 value["anywhere_configuration"]
             )
         )

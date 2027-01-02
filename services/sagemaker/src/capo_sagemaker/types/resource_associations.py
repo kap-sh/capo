@@ -11,7 +11,7 @@ ResourceAssociations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ResourceAssociations:
+def _deserialize_aws_json_1_1(data: list) -> ResourceAssociations:
     import capo_sagemaker.types.resource_association
 
     out: ResourceAssociations = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ResourceAssociations:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.resource_association.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.resource_association._deserialize_aws_json_1_1(item)
         )
     return out

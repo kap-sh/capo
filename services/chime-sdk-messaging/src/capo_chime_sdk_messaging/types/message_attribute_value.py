@@ -16,39 +16,39 @@ class MessageAttributeValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageAttributeValue) -> dict:
+def _serialize_json(value: MessageAttributeValue) -> dict:
     out: dict = {}
     if "string_values" in value:
         import capo_chime_sdk_messaging.types.message_attribute_string_values
 
         out["StringValues"] = (
-            capo_chime_sdk_messaging.types.message_attribute_string_values.serialize_json(
+            capo_chime_sdk_messaging.types.message_attribute_string_values._serialize_json(
                 value["string_values"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MessageAttributeValue:
+def _deserialize_json(data: dict) -> MessageAttributeValue:
     out: MessageAttributeValue = {}  # type: ignore[typeddict-item]
     if data.get("StringValues") is not None:
         import capo_chime_sdk_messaging.types.message_attribute_string_values
 
         out["string_values"] = (
-            capo_chime_sdk_messaging.types.message_attribute_string_values.deserialize_json(
+            capo_chime_sdk_messaging.types.message_attribute_string_values._deserialize_json(
                 data["StringValues"]
             )
         )
     return out
 
 
-def redact_sensitive(value: MessageAttributeValue) -> dict[str, Any]:
+def _redact_sensitive(value: MessageAttributeValue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "string_values" in value:
         import capo_chime_sdk_messaging.types.message_attribute_string_values
 
         out["string_values"] = (
-            capo_chime_sdk_messaging.types.message_attribute_string_values.redact_sensitive(
+            capo_chime_sdk_messaging.types.message_attribute_string_values._redact_sensitive(
                 value["string_values"]
             )
         )

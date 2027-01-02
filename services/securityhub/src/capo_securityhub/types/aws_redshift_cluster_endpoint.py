@@ -17,7 +17,7 @@ class AwsRedshiftClusterEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRedshiftClusterEndpoint) -> dict:
+def _serialize_json(value: AwsRedshiftClusterEndpoint) -> dict:
     out: dict = {}
     if "address" in value:
         out["Address"] = value["address"]
@@ -26,7 +26,7 @@ def serialize_json(value: AwsRedshiftClusterEndpoint) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsRedshiftClusterEndpoint:
+def _deserialize_json(data: dict) -> AwsRedshiftClusterEndpoint:
     out: AwsRedshiftClusterEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("Address") is not None:
         out["address"] = data["Address"]

@@ -11,19 +11,19 @@ VpcList: TypeAlias = list["capo_ec2.types.vpc.Vpc"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VpcList:
+def _deserialize_ec2_query(el: Element) -> VpcList:
     import capo_ec2.types.vpc
 
     out: VpcList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.vpc.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.vpc._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> VpcList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> VpcList:
     import capo_ec2.types.vpc
 
     out: VpcList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.vpc.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.vpc._deserialize_ec2_query(child))
     return out

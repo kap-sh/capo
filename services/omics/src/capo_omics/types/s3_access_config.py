@@ -16,7 +16,7 @@ class S3AccessConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3AccessConfig) -> dict:
+def _serialize_json(value: S3AccessConfig) -> dict:
     out: dict = {}
     if "access_log_location" in value:
         out["accessLogLocation"] = value["access_log_location"]

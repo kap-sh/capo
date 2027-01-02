@@ -20,7 +20,7 @@ class Endpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Endpoint:
+def _deserialize_aws_json_1_1(data: dict) -> Endpoint:
     out: Endpoint = {}  # type: ignore[typeddict-item]
     if data.get("address") is not None:
         out["address"] = data["address"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> Endpoint:
         import capo_redshift_serverless.types.vpc_endpoint_list
 
         out["vpc_endpoints"] = (
-            capo_redshift_serverless.types.vpc_endpoint_list.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.vpc_endpoint_list._deserialize_aws_json_1_1(
                 data["vpcEndpoints"]
             )
         )

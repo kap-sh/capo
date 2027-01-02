@@ -11,7 +11,7 @@ GatewayConnectionAlbResourcesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> GatewayConnectionAlbResourcesList:
+def _deserialize_aws_json_1_1(data: list) -> GatewayConnectionAlbResourcesList:
     import capo_ecs.types.gateway_connection_alb_resources
 
     out: GatewayConnectionAlbResourcesList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> GatewayConnectionAlbResourcesList:
         if item is None:
             continue
         out.append(
-            capo_ecs.types.gateway_connection_alb_resources.deserialize_aws_json_1_1(
+            capo_ecs.types.gateway_connection_alb_resources._deserialize_aws_json_1_1(
                 item
             )
         )

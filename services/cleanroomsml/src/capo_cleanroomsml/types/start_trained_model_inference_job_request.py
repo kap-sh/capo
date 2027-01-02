@@ -66,7 +66,7 @@ class StartTrainedModelInferenceJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartTrainedModelInferenceJobRequest) -> dict:
+def _serialize_json(value: StartTrainedModelInferenceJobRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["trainedModelArn"] = value["trained_model_arn"]
@@ -79,21 +79,21 @@ def serialize_json(value: StartTrainedModelInferenceJobRequest) -> dict:
     import capo_cleanroomsml.types.inference_resource_config
 
     out["resourceConfig"] = (
-        capo_cleanroomsml.types.inference_resource_config.serialize_json(
+        capo_cleanroomsml.types.inference_resource_config._serialize_json(
             value["resource_config"]
         )
     )
     import capo_cleanroomsml.types.inference_output_configuration
 
     out["outputConfiguration"] = (
-        capo_cleanroomsml.types.inference_output_configuration.serialize_json(
+        capo_cleanroomsml.types.inference_output_configuration._serialize_json(
             value["output_configuration"]
         )
     )
     import capo_cleanroomsml.types.model_inference_data_source
 
     out["dataSource"] = (
-        capo_cleanroomsml.types.model_inference_data_source.serialize_json(
+        capo_cleanroomsml.types.model_inference_data_source._serialize_json(
             value["data_source"]
         )
     )
@@ -103,7 +103,7 @@ def serialize_json(value: StartTrainedModelInferenceJobRequest) -> dict:
         import capo_cleanroomsml.types.inference_container_execution_parameters
 
         out["containerExecutionParameters"] = (
-            capo_cleanroomsml.types.inference_container_execution_parameters.serialize_json(
+            capo_cleanroomsml.types.inference_container_execution_parameters._serialize_json(
                 value["container_execution_parameters"]
             )
         )
@@ -111,7 +111,7 @@ def serialize_json(value: StartTrainedModelInferenceJobRequest) -> dict:
         import capo_cleanroomsml.types.inference_environment_map
 
         out["environment"] = (
-            capo_cleanroomsml.types.inference_environment_map.serialize_json(
+            capo_cleanroomsml.types.inference_environment_map._serialize_json(
                 value["environment"]
             )
         )
@@ -120,7 +120,7 @@ def serialize_json(value: StartTrainedModelInferenceJobRequest) -> dict:
     if "tags" in value:
         import capo_cleanroomsml.types.tag_map
 
-        out["tags"] = capo_cleanroomsml.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_cleanroomsml.types.tag_map._serialize_json(value["tags"])
     if "ml_model_inference_payer_account_id" in value:
         out["mlModelInferencePayerAccountId"] = value[
             "ml_model_inference_payer_account_id"

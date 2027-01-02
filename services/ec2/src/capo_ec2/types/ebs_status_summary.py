@@ -19,20 +19,20 @@ class EbsStatusSummary(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> EbsStatusSummary:
+def _deserialize_ec2_query(el: Element) -> EbsStatusSummary:
     out: EbsStatusSummary = {}  # type: ignore[typeddict-item]
     child_details = el.find("details")
     if child_details is not None:
         import capo_ec2.types.ebs_status_details_list
 
-        out["details"] = capo_ec2.types.ebs_status_details_list.deserialize_ec2_query(
+        out["details"] = capo_ec2.types.ebs_status_details_list._deserialize_ec2_query(
             child_details
         )
     child_status = el.find("status")
     if child_status is not None:
         import capo_ec2.types.summary_status
 
-        out["status"] = capo_ec2.types.summary_status.deserialize_ec2_query(
+        out["status"] = capo_ec2.types.summary_status._deserialize_ec2_query(
             child_status
         )
     return out

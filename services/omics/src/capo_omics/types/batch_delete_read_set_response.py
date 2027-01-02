@@ -16,12 +16,12 @@ class BatchDeleteReadSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDeleteReadSetResponse:
+def _deserialize_json(data: dict) -> BatchDeleteReadSetResponse:
     out: BatchDeleteReadSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("errors") is not None:
         import capo_omics.types.read_set_batch_error_list
 
-        out["errors"] = capo_omics.types.read_set_batch_error_list.deserialize_json(
+        out["errors"] = capo_omics.types.read_set_batch_error_list._deserialize_json(
             data["errors"]
         )
     return out

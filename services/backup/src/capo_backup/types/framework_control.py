@@ -22,27 +22,27 @@ class FrameworkControl(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FrameworkControl) -> dict:
+def _serialize_json(value: FrameworkControl) -> dict:
     out: dict = {}
     out["ControlName"] = value["control_name"]
     if "control_input_parameters" in value:
         import capo_backup.types.control_input_parameters
 
         out["ControlInputParameters"] = (
-            capo_backup.types.control_input_parameters.serialize_json(
+            capo_backup.types.control_input_parameters._serialize_json(
                 value["control_input_parameters"]
             )
         )
     if "control_scope" in value:
         import capo_backup.types.control_scope
 
-        out["ControlScope"] = capo_backup.types.control_scope.serialize_json(
+        out["ControlScope"] = capo_backup.types.control_scope._serialize_json(
             value["control_scope"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> FrameworkControl:
+def _deserialize_json(data: dict) -> FrameworkControl:
     out: FrameworkControl = {}  # type: ignore[typeddict-item]
     if data.get("ControlName") is not None:
         out["control_name"] = data["ControlName"]
@@ -52,14 +52,14 @@ def deserialize_json(data: dict) -> FrameworkControl:
         import capo_backup.types.control_input_parameters
 
         out["control_input_parameters"] = (
-            capo_backup.types.control_input_parameters.deserialize_json(
+            capo_backup.types.control_input_parameters._deserialize_json(
                 data["ControlInputParameters"]
             )
         )
     if data.get("ControlScope") is not None:
         import capo_backup.types.control_scope
 
-        out["control_scope"] = capo_backup.types.control_scope.deserialize_json(
+        out["control_scope"] = capo_backup.types.control_scope._deserialize_json(
             data["ControlScope"]
         )
     return out

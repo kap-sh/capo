@@ -11,5 +11,5 @@ EffectiveDeploymentErrorTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EffectiveDeploymentErrorTypeList:
+def _deserialize_json(data: list) -> EffectiveDeploymentErrorTypeList:
     return [item for item in data if item is not None]

@@ -19,13 +19,13 @@ class MediaAnalysisJobFailureDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MediaAnalysisJobFailureDetails:
+def _deserialize_aws_json_1_1(data: dict) -> MediaAnalysisJobFailureDetails:
     out: MediaAnalysisJobFailureDetails = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         import capo_rekognition.types.media_analysis_job_failure_code
 
         out["code"] = (
-            capo_rekognition.types.media_analysis_job_failure_code.deserialize_aws_json_1_1(
+            capo_rekognition.types.media_analysis_job_failure_code._deserialize_aws_json_1_1(
                 data["Code"]
             )
         )

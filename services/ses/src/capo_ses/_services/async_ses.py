@@ -300,7 +300,7 @@ class AsyncSESClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncSESClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -378,7 +378,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CloneReceiptRuleSet")
         )
         input_: capo_ses.types.clone_receipt_rule_set_request.CloneReceiptRuleSetRequest = {
@@ -427,7 +427,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConfigurationSet")
         )
         input_: capo_ses.types.create_configuration_set_request.CreateConfigurationSetRequest = {
@@ -480,7 +480,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConfigurationSetEventDestination")
         )
         input_: capo_ses.types.create_configuration_set_event_destination_request.CreateConfigurationSetEventDestinationRequest = {
@@ -530,7 +530,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConfigurationSetTrackingOptions")
         )
         input_: capo_ses.types.create_configuration_set_tracking_options_request.CreateConfigurationSetTrackingOptionsRequest = {
@@ -588,7 +588,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCustomVerificationEmailTemplate")
         )
         input_: capo_ses.types.create_custom_verification_email_template_request.CreateCustomVerificationEmailTemplateRequest = {
@@ -646,7 +646,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateReceiptFilter")
         )
         input_: capo_ses.types.create_receipt_filter_request.CreateReceiptFilterRequest = {
@@ -708,7 +708,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateReceiptRule")
         )
         input_: capo_ses.types.create_receipt_rule_request.CreateReceiptRuleRequest = {
@@ -764,7 +764,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateReceiptRuleSet")
         )
         input_: capo_ses.types.create_receipt_rule_set_request.CreateReceiptRuleSetRequest = {
@@ -812,7 +812,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTemplate")
         )
         input_: capo_ses.types.create_template_request.CreateTemplateRequest = {
@@ -858,7 +858,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConfigurationSet")
         )
         input_: capo_ses.types.delete_configuration_set_request.DeleteConfigurationSetRequest = {
@@ -907,7 +907,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConfigurationSetEventDestination")
         )
         input_: capo_ses.types.delete_configuration_set_event_destination_request.DeleteConfigurationSetEventDestinationRequest = {
@@ -955,7 +955,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConfigurationSetTrackingOptions")
         )
         input_: capo_ses.types.delete_configuration_set_tracking_options_request.DeleteConfigurationSetTrackingOptionsRequest = {
@@ -998,7 +998,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCustomVerificationEmailTemplate")
         )
         input_: capo_ses.types.delete_custom_verification_email_template_request.DeleteCustomVerificationEmailTemplateRequest = {
@@ -1049,7 +1049,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIdentity")
         )
         input_: capo_ses.types.delete_identity_request.DeleteIdentityRequest = {
@@ -1102,7 +1102,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIdentityPolicy")
         )
         input_: capo_ses.types.delete_identity_policy_request.DeleteIdentityPolicyRequest = {
@@ -1154,7 +1154,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteReceiptFilter")
         )
         input_: capo_ses.types.delete_receipt_filter_request.DeleteReceiptFilterRequest = {
@@ -1208,7 +1208,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteReceiptRule")
         )
         input_: capo_ses.types.delete_receipt_rule_request.DeleteReceiptRuleRequest = {
@@ -1261,7 +1261,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteReceiptRuleSet")
         )
         input_: capo_ses.types.delete_receipt_rule_set_request.DeleteReceiptRuleSetRequest = {
@@ -1306,7 +1306,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTemplate")
         )
         input_: capo_ses.types.delete_template_request.DeleteTemplateRequest = {
@@ -1355,7 +1355,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVerifiedEmailAddress")
         )
         input_: capo_ses.types.delete_verified_email_address_request.DeleteVerifiedEmailAddressRequest = {
@@ -1400,7 +1400,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeActiveReceiptRuleSet")
         )
         input_: capo_ses.types.describe_active_receipt_rule_set_request.DescribeActiveReceiptRuleSetRequest = {}
@@ -1448,7 +1448,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConfigurationSet")
         )
         input_: capo_ses.types.describe_configuration_set_request.DescribeConfigurationSetRequest = {
@@ -1507,7 +1507,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReceiptRule")
         )
         input_: capo_ses.types.describe_receipt_rule_request.DescribeReceiptRuleRequest = {
@@ -1560,7 +1560,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReceiptRuleSet")
         )
         input_: capo_ses.types.describe_receipt_rule_set_request.DescribeReceiptRuleSetRequest = {
@@ -1605,7 +1605,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccountSendingEnabled")
         )
 
@@ -1648,7 +1648,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCustomVerificationEmailTemplate")
         )
         input_: capo_ses.types.get_custom_verification_email_template_request.GetCustomVerificationEmailTemplateRequest = {
@@ -1699,7 +1699,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIdentityDkimAttributes")
         )
         input_: capo_ses.types.get_identity_dkim_attributes_request.GetIdentityDkimAttributesRequest = {
@@ -1750,7 +1750,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIdentityMailFromDomainAttributes")
         )
         input_: capo_ses.types.get_identity_mail_from_domain_attributes_request.GetIdentityMailFromDomainAttributesRequest = {
@@ -1801,7 +1801,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIdentityNotificationAttributes")
         )
         input_: capo_ses.types.get_identity_notification_attributes_request.GetIdentityNotificationAttributesRequest = {
@@ -1854,7 +1854,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIdentityPolicies")
         )
         input_: capo_ses.types.get_identity_policies_request.GetIdentityPoliciesRequest = {
@@ -1906,7 +1906,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIdentityVerificationAttributes")
         )
         input_: capo_ses.types.get_identity_verification_attributes_request.GetIdentityVerificationAttributesRequest = {
@@ -2000,7 +2000,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSendQuota")
         )
 
@@ -2042,7 +2042,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSendStatistics")
         )
 
@@ -2085,7 +2085,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTemplate")
         )
         input_: capo_ses.types.get_template_request.GetTemplateRequest = {
@@ -2134,7 +2134,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConfigurationSets")
         )
         input_: capo_ses.types.list_configuration_sets_request.ListConfigurationSetsRequest = {}
@@ -2183,7 +2183,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCustomVerificationEmailTemplates")
         )
         input_: capo_ses.types.list_custom_verification_email_templates_request.ListCustomVerificationEmailTemplatesRequest = {}
@@ -2260,7 +2260,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIdentities")
         )
         input_: capo_ses.types.list_identities_request.ListIdentitiesRequest = {}
@@ -2339,7 +2339,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIdentityPolicies")
         )
         input_: capo_ses.types.list_identity_policies_request.ListIdentityPoliciesRequest = {
@@ -2384,7 +2384,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReceiptFilters")
         )
         input_: capo_ses.types.list_receipt_filters_request.ListReceiptFiltersRequest = {}
@@ -2433,7 +2433,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReceiptRuleSets")
         )
         input_: capo_ses.types.list_receipt_rule_sets_request.ListReceiptRuleSetsRequest = {}
@@ -2480,7 +2480,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTemplates")
         )
         input_: capo_ses.types.list_templates_request.ListTemplatesRequest = {}
@@ -2527,7 +2527,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVerifiedEmailAddresses")
         )
 
@@ -2575,7 +2575,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutConfigurationSetDeliveryOptions")
         )
         input_: capo_ses.types.put_configuration_set_delivery_options_request.PutConfigurationSetDeliveryOptionsRequest = {
@@ -2633,7 +2633,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutIdentityPolicy")
         )
         input_: capo_ses.types.put_identity_policy_request.PutIdentityPolicyRequest = {
@@ -2692,7 +2692,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReorderReceiptRuleSet")
         )
         input_: capo_ses.types.reorder_receipt_rule_set_request.ReorderReceiptRuleSetRequest = {
@@ -2751,7 +2751,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendBounce")
         )
         input_: capo_ses.types.send_bounce_request.SendBounceRequest = {
@@ -2838,7 +2838,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendBulkTemplatedEmail")
         )
         input_: capo_ses.types.send_bulk_templated_email_request.SendBulkTemplatedEmailRequest = {
@@ -2911,7 +2911,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendCustomVerificationEmail")
         )
         input_: capo_ses.types.send_custom_verification_email_request.SendCustomVerificationEmailRequest = {
@@ -2992,7 +2992,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendEmail")
         )
         input_: capo_ses.types.send_email_request.SendEmailRequest = {
@@ -3084,7 +3084,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendRawEmail")
         )
         input_: capo_ses.types.send_raw_email_request.SendRawEmailRequest = {
@@ -3177,7 +3177,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendTemplatedEmail")
         )
         input_: capo_ses.types.send_templated_email_request.SendTemplatedEmailRequest = {
@@ -3248,7 +3248,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetActiveReceiptRuleSet")
         )
         input_: capo_ses.types.set_active_receipt_rule_set_request.SetActiveReceiptRuleSetRequest = {}
@@ -3301,7 +3301,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetIdentityDkimEnabled")
         )
         input_: capo_ses.types.set_identity_dkim_enabled_request.SetIdentityDkimEnabledRequest = {
@@ -3355,7 +3355,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetIdentityFeedbackForwardingEnabled")
         )
         input_: capo_ses.types.set_identity_feedback_forwarding_enabled_request.SetIdentityFeedbackForwardingEnabledRequest = {
@@ -3411,7 +3411,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SetIdentityHeadersInNotificationsEnabled"),
         )
@@ -3473,7 +3473,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetIdentityMailFromDomain")
         )
         input_: capo_ses.types.set_identity_mail_from_domain_request.SetIdentityMailFromDomainRequest = {
@@ -3534,7 +3534,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetIdentityNotificationTopic")
         )
         input_: capo_ses.types.set_identity_notification_topic_request.SetIdentityNotificationTopicRequest = {
@@ -3594,7 +3594,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetReceiptRulePosition")
         )
         input_: capo_ses.types.set_receipt_rule_position_request.SetReceiptRulePositionRequest = {
@@ -3647,7 +3647,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TestRenderTemplate")
         )
         input_: capo_ses.types.test_render_template_request.TestRenderTemplateRequest = {
@@ -3697,7 +3697,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccountSendingEnabled")
         )
         input_: capo_ses.types.update_account_sending_enabled_request.UpdateAccountSendingEnabledRequest = {}
@@ -3749,7 +3749,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConfigurationSetEventDestination")
         )
         input_: capo_ses.types.update_configuration_set_event_destination_request.UpdateConfigurationSetEventDestinationRequest = {
@@ -3802,7 +3802,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateConfigurationSetReputationMetricsEnabled"),
         )
@@ -3856,7 +3856,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConfigurationSetSendingEnabled")
         )
         input_: capo_ses.types.update_configuration_set_sending_enabled_request.UpdateConfigurationSetSendingEnabledRequest = {
@@ -3906,7 +3906,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConfigurationSetTrackingOptions")
         )
         input_: capo_ses.types.update_configuration_set_tracking_options_request.UpdateConfigurationSetTrackingOptionsRequest = {
@@ -3969,7 +3969,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCustomVerificationEmailTemplate")
         )
         input_: capo_ses.types.update_custom_verification_email_template_request.UpdateCustomVerificationEmailTemplateRequest = {
@@ -4038,7 +4038,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateReceiptRule")
         )
         input_: capo_ses.types.update_receipt_rule_request.UpdateReceiptRuleRequest = {
@@ -4083,7 +4083,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTemplate")
         )
         input_: capo_ses.types.update_template_request.UpdateTemplateRequest = {
@@ -4134,7 +4134,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("VerifyDomainDkim")
         )
         input_: capo_ses.types.verify_domain_dkim_request.VerifyDomainDkimRequest = {
@@ -4185,7 +4185,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("VerifyDomainIdentity")
         )
         input_: capo_ses.types.verify_domain_identity_request.VerifyDomainIdentityRequest = {
@@ -4234,7 +4234,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("VerifyEmailAddress")
         )
         input_: capo_ses.types.verify_email_address_request.VerifyEmailAddressRequest = {
@@ -4285,7 +4285,7 @@ class AsyncSESClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("VerifyEmailIdentity")
         )
         input_: capo_ses.types.verify_email_identity_request.VerifyEmailIdentityRequest = {

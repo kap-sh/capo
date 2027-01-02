@@ -16,7 +16,7 @@ class RecordLength(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecordLength) -> dict:
+def _serialize_json(value: RecordLength) -> dict:
     out: dict = {}
     out["min"] = value.get("min", 0)
     out["max"] = value.get("max", 0)

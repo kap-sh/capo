@@ -16,7 +16,7 @@ class ReplacementTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplacementTemplate) -> dict:
+def _serialize_json(value: ReplacementTemplate) -> dict:
     out: dict = {}
     if "replacement_template_data" in value:
         out["ReplacementTemplateData"] = value["replacement_template_data"]

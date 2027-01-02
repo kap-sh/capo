@@ -45,7 +45,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.notification_configuration.NotificationConfiguration:
     out: capo_s3.types.notification_configuration.NotificationConfiguration = (
-        capo_s3.types.notification_configuration.deserialize_xml(
+        capo_s3.types.notification_configuration._deserialize_xml(
             fromstring(response.read())
         )
     )
@@ -56,7 +56,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.notification_configuration.NotificationConfiguration:
     out: capo_s3.types.notification_configuration.NotificationConfiguration = (
-        capo_s3.types.notification_configuration.deserialize_xml(
+        capo_s3.types.notification_configuration._deserialize_xml(
             fromstring(await response.aread())
         )
     )

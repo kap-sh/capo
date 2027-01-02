@@ -9,12 +9,12 @@ FormTypeItemList: TypeAlias = list["capo_glue.types.form_type_item.FormTypeItem"
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FormTypeItemList:
+def _deserialize_aws_json_1_1(data: list) -> FormTypeItemList:
     import capo_glue.types.form_type_item
 
     out: FormTypeItemList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.form_type_item.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.form_type_item._deserialize_aws_json_1_1(item))
     return out

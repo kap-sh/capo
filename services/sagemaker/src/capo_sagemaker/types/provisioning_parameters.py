@@ -11,18 +11,18 @@ ProvisioningParameters: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProvisioningParameters) -> list:
+def _serialize_aws_json_1_1(value: ProvisioningParameters) -> list:
     import capo_sagemaker.types.provisioning_parameter
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.provisioning_parameter.serialize_aws_json_1_1(item)
+            capo_sagemaker.types.provisioning_parameter._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ProvisioningParameters:
+def _deserialize_aws_json_1_1(data: list) -> ProvisioningParameters:
     import capo_sagemaker.types.provisioning_parameter
 
     out: ProvisioningParameters = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> ProvisioningParameters:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.provisioning_parameter.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.provisioning_parameter._deserialize_aws_json_1_1(item)
         )
     return out

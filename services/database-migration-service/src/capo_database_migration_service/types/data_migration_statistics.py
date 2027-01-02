@@ -36,7 +36,7 @@ class DataMigrationStatistics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DataMigrationStatistics:
+def _deserialize_aws_json_1_1(data: dict) -> DataMigrationStatistics:
     out: DataMigrationStatistics = {}  # type: ignore[typeddict-item]
     if data.get("TablesLoaded") is not None:
         out["tables_loaded"] = data["TablesLoaded"]
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataMigrationStatistics:
         import capo_database_migration_service.types.iso8601_date_time
 
         out["start_time"] = (
-            capo_database_migration_service.types.iso8601_date_time.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.iso8601_date_time._deserialize_aws_json_1_1(
                 data["StartTime"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataMigrationStatistics:
         import capo_database_migration_service.types.iso8601_date_time
 
         out["stop_time"] = (
-            capo_database_migration_service.types.iso8601_date_time.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.iso8601_date_time._deserialize_aws_json_1_1(
                 data["StopTime"]
             )
         )

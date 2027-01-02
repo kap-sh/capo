@@ -27,7 +27,7 @@ class RedshiftSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RedshiftSource) -> dict:
+def _serialize_aws_json_1_1(value: RedshiftSource) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Database"] = value["database"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: RedshiftSource) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RedshiftSource:
+def _deserialize_aws_json_1_1(data: dict) -> RedshiftSource:
     out: RedshiftSource = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

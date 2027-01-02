@@ -24,14 +24,14 @@ class GpuDevice(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GpuDevice:
+def _deserialize_aws_json_1_1(data: dict) -> GpuDevice:
     out: GpuDevice = {}  # type: ignore[typeddict-item]
     if data.get("gpuId") is not None:
         out["gpu_id"] = data["gpuId"]
     if data.get("sharingMode") is not None:
         import capo_ecs.types.gpu_sharing_mode
 
-        out["sharing_mode"] = capo_ecs.types.gpu_sharing_mode.deserialize_aws_json_1_1(
+        out["sharing_mode"] = capo_ecs.types.gpu_sharing_mode._deserialize_aws_json_1_1(
             data["sharingMode"]
         )
     if data.get("totalMemoryInMiB") is not None:

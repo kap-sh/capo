@@ -9,9 +9,9 @@ PositioningConfigStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PositioningConfigStatus) -> str:
+def _serialize_json(value: PositioningConfigStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PositioningConfigStatus:
+def _deserialize_json(data: str) -> PositioningConfigStatus:
     return cast(PositioningConfigStatus, data)

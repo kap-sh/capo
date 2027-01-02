@@ -9,9 +9,9 @@ EvaluationFormItemEnablementOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormItemEnablementOperator) -> str:
+def _serialize_json(value: EvaluationFormItemEnablementOperator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EvaluationFormItemEnablementOperator:
+def _deserialize_json(data: str) -> EvaluationFormItemEnablementOperator:
     return cast(EvaluationFormItemEnablementOperator, data)

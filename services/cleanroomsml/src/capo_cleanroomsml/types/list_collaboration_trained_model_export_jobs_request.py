@@ -25,6 +25,6 @@ class ListCollaborationTrainedModelExportJobsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCollaborationTrainedModelExportJobsRequest) -> dict:
+def _serialize_json(value: ListCollaborationTrainedModelExportJobsRequest) -> dict:
     out: dict = {}
     return out

@@ -10,9 +10,9 @@ MpdAccessibilityCaptionHints: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MpdAccessibilityCaptionHints) -> str:
+def _serialize_json(value: MpdAccessibilityCaptionHints) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MpdAccessibilityCaptionHints:
+def _deserialize_json(data: str) -> MpdAccessibilityCaptionHints:
     return cast(MpdAccessibilityCaptionHints, data)

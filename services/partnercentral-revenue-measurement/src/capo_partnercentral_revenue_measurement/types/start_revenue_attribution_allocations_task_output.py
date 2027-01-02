@@ -28,7 +28,7 @@ class StartRevenueAttributionAllocationsTaskOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StartRevenueAttributionAllocationsTaskOutput:
+def _deserialize_cbor(data: dict) -> StartRevenueAttributionAllocationsTaskOutput:
     out: StartRevenueAttributionAllocationsTaskOutput = {}  # type: ignore[typeddict-item]
     if data.get("TaskId") is not None:
         out["task_id"] = data["TaskId"]
@@ -38,7 +38,7 @@ def deserialize_cbor(data: dict) -> StartRevenueAttributionAllocationsTaskOutput
         import capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_task_status
 
         out["status"] = (
-            capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_task_status.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_task_status._deserialize_cbor(
                 data["Status"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_cbor(data: dict) -> StartRevenueAttributionAllocationsTaskOutput
         import capo_partnercentral_revenue_measurement.types.catalog_name
 
         out["catalog"] = (
-            capo_partnercentral_revenue_measurement.types.catalog_name.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.catalog_name._deserialize_cbor(
                 data["Catalog"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_cbor(data: dict) -> StartRevenueAttributionAllocationsTaskOutput
         import capo_partnercentral_revenue_measurement.types._prelude.timestamp
 
         out["started_at"] = (
-            capo_partnercentral_revenue_measurement.types._prelude.timestamp.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types._prelude.timestamp._deserialize_cbor(
                 data["StartedAt"]
             )
         )

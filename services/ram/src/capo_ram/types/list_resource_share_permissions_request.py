@@ -19,7 +19,7 @@ class ListResourceSharePermissionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListResourceSharePermissionsRequest) -> dict:
+def _serialize_json(value: ListResourceSharePermissionsRequest) -> dict:
     out: dict = {}
     out["resourceShareArn"] = value["resource_share_arn"]
     if "next_token" in value:

@@ -11,30 +11,32 @@ IntentSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentSummaryList) -> list:
+def _serialize_json(value: IntentSummaryList) -> list:
     import capo_lex_runtime_service.types.intent_summary
 
     out: list = []
     for item in value:
-        out.append(capo_lex_runtime_service.types.intent_summary.serialize_json(item))
+        out.append(capo_lex_runtime_service.types.intent_summary._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> IntentSummaryList:
+def _deserialize_json(data: list) -> IntentSummaryList:
     import capo_lex_runtime_service.types.intent_summary
 
     out: IntentSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lex_runtime_service.types.intent_summary.deserialize_json(item))
+        out.append(
+            capo_lex_runtime_service.types.intent_summary._deserialize_json(item)
+        )
     return out
 
 
-def redact_sensitive(value: IntentSummaryList) -> list[Any]:
+def _redact_sensitive(value: IntentSummaryList) -> list[Any]:
     import capo_lex_runtime_service.types.intent_summary
 
     return [
-        capo_lex_runtime_service.types.intent_summary.redact_sensitive(item)
+        capo_lex_runtime_service.types.intent_summary._redact_sensitive(item)
         for item in value
     ]

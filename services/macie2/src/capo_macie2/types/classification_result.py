@@ -33,7 +33,7 @@ class ClassificationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ClassificationResult:
+def _deserialize_json(data: dict) -> ClassificationResult:
     out: ClassificationResult = {}  # type: ignore[typeddict-item]
     if data.get("additionalOccurrences") is not None:
         out["additional_occurrences"] = data["additionalOccurrences"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> ClassificationResult:
         import capo_macie2.types.custom_data_identifiers
 
         out["custom_data_identifiers"] = (
-            capo_macie2.types.custom_data_identifiers.deserialize_json(
+            capo_macie2.types.custom_data_identifiers._deserialize_json(
                 data["customDataIdentifiers"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> ClassificationResult:
     if data.get("sensitiveData") is not None:
         import capo_macie2.types.sensitive_data
 
-        out["sensitive_data"] = capo_macie2.types.sensitive_data.deserialize_json(
+        out["sensitive_data"] = capo_macie2.types.sensitive_data._deserialize_json(
             data["sensitiveData"]
         )
     if data.get("sizeClassified") is not None:
@@ -58,7 +58,9 @@ def deserialize_json(data: dict) -> ClassificationResult:
     if data.get("status") is not None:
         import capo_macie2.types.classification_result_status
 
-        out["status"] = capo_macie2.types.classification_result_status.deserialize_json(
-            data["status"]
+        out["status"] = (
+            capo_macie2.types.classification_result_status._deserialize_json(
+                data["status"]
+            )
         )
     return out

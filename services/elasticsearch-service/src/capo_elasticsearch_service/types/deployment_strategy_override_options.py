@@ -19,12 +19,12 @@ class DeploymentStrategyOverrideOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentStrategyOverrideOptions) -> dict:
+def _serialize_json(value: DeploymentStrategyOverrideOptions) -> dict:
     out: dict = {}
     import capo_elasticsearch_service.types.deployment_strategy_override
 
     out["DeploymentStrategy"] = (
-        capo_elasticsearch_service.types.deployment_strategy_override.serialize_json(
+        capo_elasticsearch_service.types.deployment_strategy_override._serialize_json(
             value["deployment_strategy"]
         )
     )
@@ -32,20 +32,20 @@ def serialize_json(value: DeploymentStrategyOverrideOptions) -> dict:
         import capo_elasticsearch_service.types.cloned_blue_green_options
 
         out["ClonedBlueGreenOptions"] = (
-            capo_elasticsearch_service.types.cloned_blue_green_options.serialize_json(
+            capo_elasticsearch_service.types.cloned_blue_green_options._serialize_json(
                 value["cloned_blue_green_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DeploymentStrategyOverrideOptions:
+def _deserialize_json(data: dict) -> DeploymentStrategyOverrideOptions:
     out: DeploymentStrategyOverrideOptions = {}  # type: ignore[typeddict-item]
     if data.get("DeploymentStrategy") is not None:
         import capo_elasticsearch_service.types.deployment_strategy_override
 
         out["deployment_strategy"] = (
-            capo_elasticsearch_service.types.deployment_strategy_override.deserialize_json(
+            capo_elasticsearch_service.types.deployment_strategy_override._deserialize_json(
                 data["DeploymentStrategy"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> DeploymentStrategyOverrideOptions:
         import capo_elasticsearch_service.types.cloned_blue_green_options
 
         out["cloned_blue_green_options"] = (
-            capo_elasticsearch_service.types.cloned_blue_green_options.deserialize_json(
+            capo_elasticsearch_service.types.cloned_blue_green_options._deserialize_json(
                 data["ClonedBlueGreenOptions"]
             )
         )

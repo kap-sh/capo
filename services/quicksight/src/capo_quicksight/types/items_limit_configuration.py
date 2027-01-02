@@ -19,20 +19,20 @@ class ItemsLimitConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ItemsLimitConfiguration) -> dict:
+def _serialize_json(value: ItemsLimitConfiguration) -> dict:
     out: dict = {}
     if "items_limit" in value:
         out["ItemsLimit"] = value["items_limit"]
     if "other_categories" in value:
         import capo_quicksight.types.other_categories
 
-        out["OtherCategories"] = capo_quicksight.types.other_categories.serialize_json(
+        out["OtherCategories"] = capo_quicksight.types.other_categories._serialize_json(
             value["other_categories"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ItemsLimitConfiguration:
+def _deserialize_json(data: dict) -> ItemsLimitConfiguration:
     out: ItemsLimitConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ItemsLimit") is not None:
         out["items_limit"] = data["ItemsLimit"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> ItemsLimitConfiguration:
         import capo_quicksight.types.other_categories
 
         out["other_categories"] = (
-            capo_quicksight.types.other_categories.deserialize_json(
+            capo_quicksight.types.other_categories._deserialize_json(
                 data["OtherCategories"]
             )
         )

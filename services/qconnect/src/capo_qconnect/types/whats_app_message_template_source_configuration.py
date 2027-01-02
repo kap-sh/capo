@@ -26,7 +26,7 @@ class WhatsAppMessageTemplateSourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WhatsAppMessageTemplateSourceConfiguration) -> dict:
+def _serialize_json(value: WhatsAppMessageTemplateSourceConfiguration) -> dict:
     out: dict = {}
     out["businessAccountId"] = value["business_account_id"]
     out["templateId"] = value["template_id"]
@@ -34,14 +34,14 @@ def serialize_json(value: WhatsAppMessageTemplateSourceConfiguration) -> dict:
         import capo_qconnect.types.whats_app_message_template_components
 
         out["components"] = (
-            capo_qconnect.types.whats_app_message_template_components.serialize_json(
+            capo_qconnect.types.whats_app_message_template_components._serialize_json(
                 value["components"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> WhatsAppMessageTemplateSourceConfiguration:
+def _deserialize_json(data: dict) -> WhatsAppMessageTemplateSourceConfiguration:
     out: WhatsAppMessageTemplateSourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("businessAccountId") is not None:
         out["business_account_id"] = data["businessAccountId"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> WhatsAppMessageTemplateSourceConfiguration:
         import capo_qconnect.types.whats_app_message_template_components
 
         out["components"] = (
-            capo_qconnect.types.whats_app_message_template_components.deserialize_json(
+            capo_qconnect.types.whats_app_message_template_components._deserialize_json(
                 data["components"]
             )
         )

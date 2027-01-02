@@ -23,7 +23,7 @@ class ListTypedLinkFacetAttributesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTypedLinkFacetAttributesRequest) -> dict:
+def _serialize_json(value: ListTypedLinkFacetAttributesRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "next_token" in value:

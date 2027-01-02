@@ -19,12 +19,12 @@ class RemoveAllResourcePermissionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoveAllResourcePermissionsRequest) -> dict:
+def _serialize_json(value: RemoveAllResourcePermissionsRequest) -> dict:
     out: dict = {}
     return out
 
 
-def redact_sensitive(value: RemoveAllResourcePermissionsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: RemoveAllResourcePermissionsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:
         out["authentication_token"] = "*** Sensitive Data Redacted ***"

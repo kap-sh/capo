@@ -28,7 +28,7 @@ class SamplingTargetDocument(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SamplingTargetDocument:
+def _deserialize_json(data: dict) -> SamplingTargetDocument:
     out: SamplingTargetDocument = {}  # type: ignore[typeddict-item]
     if data.get("RuleName") is not None:
         out["rule_name"] = data["RuleName"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> SamplingTargetDocument:
     if data.get("ReservoirQuotaTTL") is not None:
         import capo_xray.types.timestamp
 
-        out["reservoir_quota_ttl"] = capo_xray.types.timestamp.deserialize_json(
+        out["reservoir_quota_ttl"] = capo_xray.types.timestamp._deserialize_json(
             data["ReservoirQuotaTTL"]
         )
     if data.get("Interval") is not None:
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> SamplingTargetDocument:
     if data.get("SamplingBoost") is not None:
         import capo_xray.types.sampling_boost
 
-        out["sampling_boost"] = capo_xray.types.sampling_boost.deserialize_json(
+        out["sampling_boost"] = capo_xray.types.sampling_boost._deserialize_json(
             data["SamplingBoost"]
         )
     return out

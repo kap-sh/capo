@@ -20,7 +20,7 @@ class HttpHeader(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HttpHeader) -> dict:
+def _serialize_aws_json_1_1(value: HttpHeader) -> dict:
     out: dict = {}
     if "header_name" in value:
         out["headerName"] = value["header_name"]

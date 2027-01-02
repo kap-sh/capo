@@ -9,5 +9,5 @@ AnalyticsNodeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AnalyticsNodeType:
+def _deserialize_json(data: str) -> AnalyticsNodeType:
     return cast(AnalyticsNodeType, data)

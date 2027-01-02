@@ -121,7 +121,7 @@ class AsyncSageMakerMetricsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncSageMakerMetricsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -190,7 +190,7 @@ class AsyncSageMakerMetricsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetMetrics")
         )
         input_: capo_sagemaker_metrics.types.batch_get_metrics_request.BatchGetMetricsRequest = {}
@@ -241,7 +241,7 @@ class AsyncSageMakerMetricsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchPutMetrics")
         )
         input_: capo_sagemaker_metrics.types.batch_put_metrics_request.BatchPutMetricsRequest = {}

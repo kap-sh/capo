@@ -28,7 +28,7 @@ class RoutingTargetAsyncInferenceOutputConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RoutingTargetAsyncInferenceOutputConfig) -> dict:
+def _serialize_aws_json_1_1(value: RoutingTargetAsyncInferenceOutputConfig) -> dict:
     out: dict = {}
     if "s3_output_path" in value:
         out["S3OutputPath"] = value["s3_output_path"]
@@ -40,14 +40,14 @@ def serialize_aws_json_1_1(value: RoutingTargetAsyncInferenceOutputConfig) -> di
         import capo_sagemaker.types.routing_target_async_inference_notification_config
 
         out["NotificationConfig"] = (
-            capo_sagemaker.types.routing_target_async_inference_notification_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.routing_target_async_inference_notification_config._serialize_aws_json_1_1(
                 value["notification_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RoutingTargetAsyncInferenceOutputConfig:
+def _deserialize_aws_json_1_1(data: dict) -> RoutingTargetAsyncInferenceOutputConfig:
     out: RoutingTargetAsyncInferenceOutputConfig = {}  # type: ignore[typeddict-item]
     if data.get("S3OutputPath") is not None:
         out["s3_output_path"] = data["S3OutputPath"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> RoutingTargetAsyncInferenceOutputCon
         import capo_sagemaker.types.routing_target_async_inference_notification_config
 
         out["notification_config"] = (
-            capo_sagemaker.types.routing_target_async_inference_notification_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.routing_target_async_inference_notification_config._deserialize_aws_json_1_1(
                 data["NotificationConfig"]
             )
         )

@@ -11,12 +11,14 @@ FindingComplianceCheckList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FindingComplianceCheckList:
+def _deserialize_json(data: list) -> FindingComplianceCheckList:
     import capo_continuum.types.finding_compliance_check
 
     out: FindingComplianceCheckList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_continuum.types.finding_compliance_check.deserialize_json(item))
+        out.append(
+            capo_continuum.types.finding_compliance_check._deserialize_json(item)
+        )
     return out

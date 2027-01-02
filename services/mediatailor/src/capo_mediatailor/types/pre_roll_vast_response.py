@@ -16,26 +16,26 @@ class PreRollVastResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PreRollVastResponse) -> dict:
+def _serialize_json(value: PreRollVastResponse) -> dict:
     out: dict = {}
     if "ad_sequencing_mode" in value:
         import capo_mediatailor.types.pre_roll_ad_sequencing_mode
 
         out["AdSequencingMode"] = (
-            capo_mediatailor.types.pre_roll_ad_sequencing_mode.serialize_json(
+            capo_mediatailor.types.pre_roll_ad_sequencing_mode._serialize_json(
                 value["ad_sequencing_mode"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PreRollVastResponse:
+def _deserialize_json(data: dict) -> PreRollVastResponse:
     out: PreRollVastResponse = {}  # type: ignore[typeddict-item]
     if data.get("AdSequencingMode") is not None:
         import capo_mediatailor.types.pre_roll_ad_sequencing_mode
 
         out["ad_sequencing_mode"] = (
-            capo_mediatailor.types.pre_roll_ad_sequencing_mode.deserialize_json(
+            capo_mediatailor.types.pre_roll_ad_sequencing_mode._deserialize_json(
                 data["AdSequencingMode"]
             )
         )

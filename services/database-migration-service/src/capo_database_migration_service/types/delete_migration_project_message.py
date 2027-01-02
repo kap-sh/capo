@@ -14,7 +14,7 @@ class DeleteMigrationProjectMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteMigrationProjectMessage) -> dict:
+def _serialize_aws_json_1_1(value: DeleteMigrationProjectMessage) -> dict:
     out: dict = {}
     out["MigrationProjectIdentifier"] = value["migration_project_identifier"]
     return out

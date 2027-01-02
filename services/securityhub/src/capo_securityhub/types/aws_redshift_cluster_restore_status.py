@@ -30,7 +30,7 @@ class AwsRedshiftClusterRestoreStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRedshiftClusterRestoreStatus) -> dict:
+def _serialize_json(value: AwsRedshiftClusterRestoreStatus) -> dict:
     out: dict = {}
     if "current_restore_rate_in_mega_bytes_per_second" in value:
         out["CurrentRestoreRateInMegaBytesPerSecond"] = (
@@ -58,7 +58,7 @@ def serialize_json(value: AwsRedshiftClusterRestoreStatus) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsRedshiftClusterRestoreStatus:
+def _deserialize_json(data: dict) -> AwsRedshiftClusterRestoreStatus:
     out: AwsRedshiftClusterRestoreStatus = {}  # type: ignore[typeddict-item]
     if data.get("CurrentRestoreRateInMegaBytesPerSecond") is not None:
         out["current_restore_rate_in_mega_bytes_per_second"] = float(

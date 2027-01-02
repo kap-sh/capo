@@ -33,7 +33,7 @@ class AgentVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentVersionSummary:
+def _deserialize_json(data: dict) -> AgentVersionSummary:
     out: AgentVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("agentName") is not None:
         out["agent_name"] = data["agentName"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> AgentVersionSummary:
     if data.get("agentStatus") is not None:
         import capo_bedrock_agent.types.agent_status
 
-        out["agent_status"] = capo_bedrock_agent.types.agent_status.deserialize_json(
+        out["agent_status"] = capo_bedrock_agent.types.agent_status._deserialize_json(
             data["agentStatus"]
         )
     else:
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> AgentVersionSummary:
     if data.get("createdAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["created_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["created_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> AgentVersionSummary:
     if data.get("updatedAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["updated_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> AgentVersionSummary:
         import capo_bedrock_agent.types.guardrail_configuration
 
         out["guardrail_configuration"] = (
-            capo_bedrock_agent.types.guardrail_configuration.deserialize_json(
+            capo_bedrock_agent.types.guardrail_configuration._deserialize_json(
                 data["guardrailConfiguration"]
             )
         )

@@ -30,12 +30,12 @@ CapacityReservationResourceAssociation: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CapacityReservationResourceAssociation:
+def _deserialize_aws_json_1_1(data: dict) -> CapacityReservationResourceAssociation:
     if data.get("HyperPodClusters") is not None:
         import capo_sagemaker.types.capacity_reservation_hyper_pod_clusters_association
 
         return {
-            "HyperPodClusters": capo_sagemaker.types.capacity_reservation_hyper_pod_clusters_association.deserialize_aws_json_1_1(
+            "HyperPodClusters": capo_sagemaker.types.capacity_reservation_hyper_pod_clusters_association._deserialize_aws_json_1_1(
                 data["HyperPodClusters"]
             )
         }
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> CapacityReservationResourceAssociati
         import capo_sagemaker.types.capacity_reservation_endpoints_association
 
         return {
-            "Endpoints": capo_sagemaker.types.capacity_reservation_endpoints_association.deserialize_aws_json_1_1(
+            "Endpoints": capo_sagemaker.types.capacity_reservation_endpoints_association._deserialize_aws_json_1_1(
                 data["Endpoints"]
             )
         }

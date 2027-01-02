@@ -41,7 +41,7 @@ class SAPODataConnectorProfileProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SAPODataConnectorProfileProperties) -> dict:
+def _serialize_json(value: SAPODataConnectorProfileProperties) -> dict:
     out: dict = {}
     out["applicationHostUrl"] = value["application_host_url"]
     out["applicationServicePath"] = value["application_service_path"]
@@ -54,14 +54,14 @@ def serialize_json(value: SAPODataConnectorProfileProperties) -> dict:
     if "o_auth_properties" in value:
         import capo_appflow.types.o_auth_properties
 
-        out["oAuthProperties"] = capo_appflow.types.o_auth_properties.serialize_json(
+        out["oAuthProperties"] = capo_appflow.types.o_auth_properties._serialize_json(
             value["o_auth_properties"]
         )
     out["disableSSO"] = value.get("disable_sso", False)
     return out
 
 
-def deserialize_json(data: dict) -> SAPODataConnectorProfileProperties:
+def _deserialize_json(data: dict) -> SAPODataConnectorProfileProperties:
     out: SAPODataConnectorProfileProperties = {}  # type: ignore[typeddict-item]
     if data.get("applicationHostUrl") is not None:
         out["application_host_url"] = data["applicationHostUrl"]
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> SAPODataConnectorProfileProperties:
         import capo_appflow.types.o_auth_properties
 
         out["o_auth_properties"] = (
-            capo_appflow.types.o_auth_properties.deserialize_json(
+            capo_appflow.types.o_auth_properties._deserialize_json(
                 data["oAuthProperties"]
             )
         )

@@ -9,12 +9,12 @@ ResourceList: TypeAlias = list["capo_marketplace_discovery.types.resource.Resour
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResourceList:
+def _deserialize_json(data: list) -> ResourceList:
     import capo_marketplace_discovery.types.resource
 
     out: ResourceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_marketplace_discovery.types.resource.deserialize_json(item))
+        out.append(capo_marketplace_discovery.types.resource._deserialize_json(item))
     return out

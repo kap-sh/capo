@@ -29,7 +29,7 @@ class DatabaseSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DatabaseSummary:
+def _deserialize_json(data: dict) -> DatabaseSummary:
     out: DatabaseSummary = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:
         out["application_id"] = data["ApplicationId"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> DatabaseSummary:
     if data.get("DatabaseType") is not None:
         import capo_ssm_sap.types.database_type
 
-        out["database_type"] = capo_ssm_sap.types.database_type.deserialize_json(
+        out["database_type"] = capo_ssm_sap.types.database_type._deserialize_json(
             data["DatabaseType"]
         )
     if data.get("Arn") is not None:
@@ -48,5 +48,5 @@ def deserialize_json(data: dict) -> DatabaseSummary:
     if data.get("Tags") is not None:
         import capo_ssm_sap.types.tag_map
 
-        out["tags"] = capo_ssm_sap.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_ssm_sap.types.tag_map._deserialize_json(data["Tags"])
     return out

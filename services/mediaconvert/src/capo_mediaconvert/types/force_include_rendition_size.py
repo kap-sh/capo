@@ -20,7 +20,7 @@ class ForceIncludeRenditionSize(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ForceIncludeRenditionSize) -> dict:
+def _serialize_json(value: ForceIncludeRenditionSize) -> dict:
     out: dict = {}
     if "height" in value:
         out["height"] = value["height"]
@@ -29,7 +29,7 @@ def serialize_json(value: ForceIncludeRenditionSize) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ForceIncludeRenditionSize:
+def _deserialize_json(data: dict) -> ForceIncludeRenditionSize:
     out: ForceIncludeRenditionSize = {}  # type: ignore[typeddict-item]
     if data.get("height") is not None:
         out["height"] = data["height"]

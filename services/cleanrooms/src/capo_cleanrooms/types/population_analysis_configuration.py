@@ -28,7 +28,7 @@ PopulationAnalysisConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PopulationAnalysisConfiguration) -> dict:
+def _serialize_json(value: PopulationAnalysisConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PopulationAnalysisConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: PopulationAnalysisConfiguration) -> dict:
         import capo_cleanrooms.types.population_analysis_sql_parameters
 
         return {
-            "sqlParameters": capo_cleanrooms.types.population_analysis_sql_parameters.serialize_json(
+            "sqlParameters": capo_cleanrooms.types.population_analysis_sql_parameters._serialize_json(
                 value["sqlParameters"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: PopulationAnalysisConfiguration) -> dict:
         import capo_cleanrooms.types.population_analysis_job_parameters
 
         return {
-            "jobParameters": capo_cleanrooms.types.population_analysis_job_parameters.serialize_json(
+            "jobParameters": capo_cleanrooms.types.population_analysis_job_parameters._serialize_json(
                 value["jobParameters"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_json(value: PopulationAnalysisConfiguration) -> dict:
         raise SerializationError("PopulationAnalysisConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> PopulationAnalysisConfiguration:
+def _deserialize_json(data: dict) -> PopulationAnalysisConfiguration:
     if data.get("sqlParameters") is not None:
         import capo_cleanrooms.types.population_analysis_sql_parameters
 
         return {
-            "sqlParameters": capo_cleanrooms.types.population_analysis_sql_parameters.deserialize_json(
+            "sqlParameters": capo_cleanrooms.types.population_analysis_sql_parameters._deserialize_json(
                 data["sqlParameters"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> PopulationAnalysisConfiguration:
         import capo_cleanrooms.types.population_analysis_job_parameters
 
         return {
-            "jobParameters": capo_cleanrooms.types.population_analysis_job_parameters.deserialize_json(
+            "jobParameters": capo_cleanrooms.types.population_analysis_job_parameters._deserialize_json(
                 data["jobParameters"]
             )
         }
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> PopulationAnalysisConfiguration:
         )
 
 
-def redact_sensitive(value: PopulationAnalysisConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: PopulationAnalysisConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sqlParameters" in value:
         out["sqlParameters"] = "*** Sensitive Data Redacted ***"

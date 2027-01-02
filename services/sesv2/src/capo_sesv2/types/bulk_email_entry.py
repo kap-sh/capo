@@ -27,31 +27,33 @@ class BulkEmailEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BulkEmailEntry) -> dict:
+def _serialize_json(value: BulkEmailEntry) -> dict:
     out: dict = {}
     import capo_sesv2.types.destination
 
-    out["Destination"] = capo_sesv2.types.destination.serialize_json(
+    out["Destination"] = capo_sesv2.types.destination._serialize_json(
         value["destination"]
     )
     if "replacement_tags" in value:
         import capo_sesv2.types.message_tag_list
 
-        out["ReplacementTags"] = capo_sesv2.types.message_tag_list.serialize_json(
+        out["ReplacementTags"] = capo_sesv2.types.message_tag_list._serialize_json(
             value["replacement_tags"]
         )
     if "replacement_email_content" in value:
         import capo_sesv2.types.replacement_email_content
 
         out["ReplacementEmailContent"] = (
-            capo_sesv2.types.replacement_email_content.serialize_json(
+            capo_sesv2.types.replacement_email_content._serialize_json(
                 value["replacement_email_content"]
             )
         )
     if "replacement_headers" in value:
         import capo_sesv2.types.message_header_list
 
-        out["ReplacementHeaders"] = capo_sesv2.types.message_header_list.serialize_json(
-            value["replacement_headers"]
+        out["ReplacementHeaders"] = (
+            capo_sesv2.types.message_header_list._serialize_json(
+                value["replacement_headers"]
+            )
         )
     return out

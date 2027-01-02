@@ -11,16 +11,18 @@ ProductionVariantList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProductionVariantList) -> list:
+def _serialize_aws_json_1_1(value: ProductionVariantList) -> list:
     import capo_sagemaker.types.production_variant
 
     out: list = []
     for item in value:
-        out.append(capo_sagemaker.types.production_variant.serialize_aws_json_1_1(item))
+        out.append(
+            capo_sagemaker.types.production_variant._serialize_aws_json_1_1(item)
+        )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ProductionVariantList:
+def _deserialize_aws_json_1_1(data: list) -> ProductionVariantList:
     import capo_sagemaker.types.production_variant
 
     out: ProductionVariantList = []
@@ -28,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> ProductionVariantList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.production_variant.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.production_variant._deserialize_aws_json_1_1(item)
         )
     return out

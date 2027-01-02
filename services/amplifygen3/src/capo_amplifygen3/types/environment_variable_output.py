@@ -37,7 +37,7 @@ class EnvironmentVariableOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnvironmentVariableOutput:
+def _deserialize_json(data: dict) -> EnvironmentVariableOutput:
     out: EnvironmentVariableOutput = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -48,8 +48,10 @@ def deserialize_json(data: dict) -> EnvironmentVariableOutput:
     if data.get("Type") is not None:
         import capo_amplifygen3.types.environment_variable_type
 
-        out["type"] = capo_amplifygen3.types.environment_variable_type.deserialize_json(
-            data["Type"]
+        out["type"] = (
+            capo_amplifygen3.types.environment_variable_type._deserialize_json(
+                data["Type"]
+            )
         )
     else:
         import typing
@@ -66,14 +68,14 @@ def deserialize_json(data: dict) -> EnvironmentVariableOutput:
         import capo_amplifygen3.types.environment_variable_scope
 
         out["scope"] = (
-            capo_amplifygen3.types.environment_variable_scope.deserialize_json(
+            capo_amplifygen3.types.environment_variable_scope._deserialize_json(
                 data["Scope"]
             )
         )
     return out
 
 
-def redact_sensitive(value: EnvironmentVariableOutput) -> dict[str, Any]:
+def _redact_sensitive(value: EnvironmentVariableOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

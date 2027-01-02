@@ -26,7 +26,7 @@ class BatchDeleteImportDataError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchDeleteImportDataError:
+def _deserialize_aws_json_1_1(data: dict) -> BatchDeleteImportDataError:
     out: BatchDeleteImportDataError = {}  # type: ignore[typeddict-item]
     if data.get("importTaskId") is not None:
         out["import_task_id"] = data["importTaskId"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDeleteImportDataError:
         import capo_application_discovery_service.types.batch_delete_import_data_error_code
 
         out["error_code"] = (
-            capo_application_discovery_service.types.batch_delete_import_data_error_code.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.batch_delete_import_data_error_code._deserialize_aws_json_1_1(
                 data["errorCode"]
             )
         )

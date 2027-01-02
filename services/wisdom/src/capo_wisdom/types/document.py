@@ -21,39 +21,41 @@ class Document(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Document:
+def _deserialize_json(data: dict) -> Document:
     out: Document = {}  # type: ignore[typeddict-item]
     if data.get("contentReference") is not None:
         import capo_wisdom.types.content_reference
 
-        out["content_reference"] = capo_wisdom.types.content_reference.deserialize_json(
-            data["contentReference"]
+        out["content_reference"] = (
+            capo_wisdom.types.content_reference._deserialize_json(
+                data["contentReference"]
+            )
         )
     else:
         raise DeserializationError("Document.content_reference required")
     if data.get("title") is not None:
         import capo_wisdom.types.document_text
 
-        out["title"] = capo_wisdom.types.document_text.deserialize_json(data["title"])
+        out["title"] = capo_wisdom.types.document_text._deserialize_json(data["title"])
     if data.get("excerpt") is not None:
         import capo_wisdom.types.document_text
 
-        out["excerpt"] = capo_wisdom.types.document_text.deserialize_json(
+        out["excerpt"] = capo_wisdom.types.document_text._deserialize_json(
             data["excerpt"]
         )
     return out
 
 
-def redact_sensitive(value: Document) -> dict[str, Any]:
+def _redact_sensitive(value: Document) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:
         import capo_wisdom.types.document_text
 
-        out["title"] = capo_wisdom.types.document_text.redact_sensitive(value["title"])
+        out["title"] = capo_wisdom.types.document_text._redact_sensitive(value["title"])
     if "excerpt" in value:
         import capo_wisdom.types.document_text
 
-        out["excerpt"] = capo_wisdom.types.document_text.redact_sensitive(
+        out["excerpt"] = capo_wisdom.types.document_text._redact_sensitive(
             value["excerpt"]
         )
     return out

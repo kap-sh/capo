@@ -18,14 +18,14 @@ class DescribeTerminationPolicyTypesAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeTerminationPolicyTypesAnswer:
+def _deserialize_query(el: Element) -> DescribeTerminationPolicyTypesAnswer:
     out: DescribeTerminationPolicyTypesAnswer = {}  # type: ignore[typeddict-item]
     child_termination_policy_types = el.find("TerminationPolicyTypes")
     if child_termination_policy_types is not None:
         import capo_auto_scaling.types.termination_policies
 
         out["termination_policy_types"] = (
-            capo_auto_scaling.types.termination_policies.deserialize_query(
+            capo_auto_scaling.types.termination_policies._deserialize_query(
                 child_termination_policy_types
             )
         )

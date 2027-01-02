@@ -22,13 +22,13 @@ class SearchSystemInstancesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchSystemInstancesRequest) -> dict:
+def _serialize_aws_json_1_1(value: SearchSystemInstancesRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_iotthingsgraph.types.system_instance_filters
 
         out["filters"] = (
-            capo_iotthingsgraph.types.system_instance_filters.serialize_aws_json_1_1(
+            capo_iotthingsgraph.types.system_instance_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

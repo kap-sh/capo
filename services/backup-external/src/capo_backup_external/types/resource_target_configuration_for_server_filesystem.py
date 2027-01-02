@@ -23,13 +23,13 @@ class ResourceTargetConfigurationForServerFilesystem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceTargetConfigurationForServerFilesystem) -> dict:
+def _serialize_json(value: ResourceTargetConfigurationForServerFilesystem) -> dict:
     out: dict = {}
     if "backup_consistency" in value:
         import capo_backup_external.types.server_filesystem_backup_consistency
 
         out["BackupConsistency"] = (
-            capo_backup_external.types.server_filesystem_backup_consistency.serialize_json(
+            capo_backup_external.types.server_filesystem_backup_consistency._serialize_json(
                 value["backup_consistency"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_json(value: ResourceTargetConfigurationForServerFilesystem) -> dic
         import capo_backup_external.types.server_filesystem_post_backup_script
 
         out["PostBackupScript"] = (
-            capo_backup_external.types.server_filesystem_post_backup_script.serialize_json(
+            capo_backup_external.types.server_filesystem_post_backup_script._serialize_json(
                 value["post_backup_script"]
             )
         )
@@ -45,20 +45,20 @@ def serialize_json(value: ResourceTargetConfigurationForServerFilesystem) -> dic
         import capo_backup_external.types.server_filesystem_pre_backup_script
 
         out["PreBackupScript"] = (
-            capo_backup_external.types.server_filesystem_pre_backup_script.serialize_json(
+            capo_backup_external.types.server_filesystem_pre_backup_script._serialize_json(
                 value["pre_backup_script"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ResourceTargetConfigurationForServerFilesystem:
+def _deserialize_json(data: dict) -> ResourceTargetConfigurationForServerFilesystem:
     out: ResourceTargetConfigurationForServerFilesystem = {}  # type: ignore[typeddict-item]
     if data.get("BackupConsistency") is not None:
         import capo_backup_external.types.server_filesystem_backup_consistency
 
         out["backup_consistency"] = (
-            capo_backup_external.types.server_filesystem_backup_consistency.deserialize_json(
+            capo_backup_external.types.server_filesystem_backup_consistency._deserialize_json(
                 data["BackupConsistency"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> ResourceTargetConfigurationForServerFilesyst
         import capo_backup_external.types.server_filesystem_post_backup_script
 
         out["post_backup_script"] = (
-            capo_backup_external.types.server_filesystem_post_backup_script.deserialize_json(
+            capo_backup_external.types.server_filesystem_post_backup_script._deserialize_json(
                 data["PostBackupScript"]
             )
         )
@@ -74,14 +74,14 @@ def deserialize_json(data: dict) -> ResourceTargetConfigurationForServerFilesyst
         import capo_backup_external.types.server_filesystem_pre_backup_script
 
         out["pre_backup_script"] = (
-            capo_backup_external.types.server_filesystem_pre_backup_script.deserialize_json(
+            capo_backup_external.types.server_filesystem_pre_backup_script._deserialize_json(
                 data["PreBackupScript"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: ResourceTargetConfigurationForServerFilesystem,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

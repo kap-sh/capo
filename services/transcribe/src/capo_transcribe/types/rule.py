@@ -40,7 +40,7 @@ Rule: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Rule) -> dict:
+def _serialize_aws_json_1_1(value: Rule) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Rule: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: Rule) -> dict:
         import capo_transcribe.types.non_talk_time_filter
 
         return {
-            "NonTalkTimeFilter": capo_transcribe.types.non_talk_time_filter.serialize_aws_json_1_1(
+            "NonTalkTimeFilter": capo_transcribe.types.non_talk_time_filter._serialize_aws_json_1_1(
                 value["NonTalkTimeFilter"]
             )
         }
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: Rule) -> dict:
         import capo_transcribe.types.interruption_filter
 
         return {
-            "InterruptionFilter": capo_transcribe.types.interruption_filter.serialize_aws_json_1_1(
+            "InterruptionFilter": capo_transcribe.types.interruption_filter._serialize_aws_json_1_1(
                 value["InterruptionFilter"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: Rule) -> dict:
         import capo_transcribe.types.transcript_filter
 
         return {
-            "TranscriptFilter": capo_transcribe.types.transcript_filter.serialize_aws_json_1_1(
+            "TranscriptFilter": capo_transcribe.types.transcript_filter._serialize_aws_json_1_1(
                 value["TranscriptFilter"]
             )
         }
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: Rule) -> dict:
         import capo_transcribe.types.sentiment_filter
 
         return {
-            "SentimentFilter": capo_transcribe.types.sentiment_filter.serialize_aws_json_1_1(
+            "SentimentFilter": capo_transcribe.types.sentiment_filter._serialize_aws_json_1_1(
                 value["SentimentFilter"]
             )
         }
@@ -81,12 +81,12 @@ def serialize_aws_json_1_1(value: Rule) -> dict:
         raise SerializationError("Rule: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> Rule:
+def _deserialize_aws_json_1_1(data: dict) -> Rule:
     if data.get("NonTalkTimeFilter") is not None:
         import capo_transcribe.types.non_talk_time_filter
 
         return {
-            "NonTalkTimeFilter": capo_transcribe.types.non_talk_time_filter.deserialize_aws_json_1_1(
+            "NonTalkTimeFilter": capo_transcribe.types.non_talk_time_filter._deserialize_aws_json_1_1(
                 data["NonTalkTimeFilter"]
             )
         }
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> Rule:
         import capo_transcribe.types.interruption_filter
 
         return {
-            "InterruptionFilter": capo_transcribe.types.interruption_filter.deserialize_aws_json_1_1(
+            "InterruptionFilter": capo_transcribe.types.interruption_filter._deserialize_aws_json_1_1(
                 data["InterruptionFilter"]
             )
         }
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> Rule:
         import capo_transcribe.types.transcript_filter
 
         return {
-            "TranscriptFilter": capo_transcribe.types.transcript_filter.deserialize_aws_json_1_1(
+            "TranscriptFilter": capo_transcribe.types.transcript_filter._deserialize_aws_json_1_1(
                 data["TranscriptFilter"]
             )
         }
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_1(data: dict) -> Rule:
         import capo_transcribe.types.sentiment_filter
 
         return {
-            "SentimentFilter": capo_transcribe.types.sentiment_filter.deserialize_aws_json_1_1(
+            "SentimentFilter": capo_transcribe.types.sentiment_filter._deserialize_aws_json_1_1(
                 data["SentimentFilter"]
             )
         }
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> Rule:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Rule) -> dict:
+def _serialize_cbor(value: Rule) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Rule: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -133,7 +133,7 @@ def serialize_cbor(value: Rule) -> dict:
         import capo_transcribe.types.non_talk_time_filter
 
         return {
-            "NonTalkTimeFilter": capo_transcribe.types.non_talk_time_filter.serialize_cbor(
+            "NonTalkTimeFilter": capo_transcribe.types.non_talk_time_filter._serialize_cbor(
                 value["NonTalkTimeFilter"]
             )
         }
@@ -141,7 +141,7 @@ def serialize_cbor(value: Rule) -> dict:
         import capo_transcribe.types.interruption_filter
 
         return {
-            "InterruptionFilter": capo_transcribe.types.interruption_filter.serialize_cbor(
+            "InterruptionFilter": capo_transcribe.types.interruption_filter._serialize_cbor(
                 value["InterruptionFilter"]
             )
         }
@@ -149,7 +149,7 @@ def serialize_cbor(value: Rule) -> dict:
         import capo_transcribe.types.transcript_filter
 
         return {
-            "TranscriptFilter": capo_transcribe.types.transcript_filter.serialize_cbor(
+            "TranscriptFilter": capo_transcribe.types.transcript_filter._serialize_cbor(
                 value["TranscriptFilter"]
             )
         }
@@ -157,7 +157,7 @@ def serialize_cbor(value: Rule) -> dict:
         import capo_transcribe.types.sentiment_filter
 
         return {
-            "SentimentFilter": capo_transcribe.types.sentiment_filter.serialize_cbor(
+            "SentimentFilter": capo_transcribe.types.sentiment_filter._serialize_cbor(
                 value["SentimentFilter"]
             )
         }
@@ -165,12 +165,12 @@ def serialize_cbor(value: Rule) -> dict:
         raise SerializationError("Rule: no variant present")
 
 
-def deserialize_cbor(data: dict) -> Rule:
+def _deserialize_cbor(data: dict) -> Rule:
     if data.get("NonTalkTimeFilter") is not None:
         import capo_transcribe.types.non_talk_time_filter
 
         return {
-            "NonTalkTimeFilter": capo_transcribe.types.non_talk_time_filter.deserialize_cbor(
+            "NonTalkTimeFilter": capo_transcribe.types.non_talk_time_filter._deserialize_cbor(
                 data["NonTalkTimeFilter"]
             )
         }
@@ -178,7 +178,7 @@ def deserialize_cbor(data: dict) -> Rule:
         import capo_transcribe.types.interruption_filter
 
         return {
-            "InterruptionFilter": capo_transcribe.types.interruption_filter.deserialize_cbor(
+            "InterruptionFilter": capo_transcribe.types.interruption_filter._deserialize_cbor(
                 data["InterruptionFilter"]
             )
         }
@@ -186,7 +186,7 @@ def deserialize_cbor(data: dict) -> Rule:
         import capo_transcribe.types.transcript_filter
 
         return {
-            "TranscriptFilter": capo_transcribe.types.transcript_filter.deserialize_cbor(
+            "TranscriptFilter": capo_transcribe.types.transcript_filter._deserialize_cbor(
                 data["TranscriptFilter"]
             )
         }
@@ -194,7 +194,7 @@ def deserialize_cbor(data: dict) -> Rule:
         import capo_transcribe.types.sentiment_filter
 
         return {
-            "SentimentFilter": capo_transcribe.types.sentiment_filter.deserialize_cbor(
+            "SentimentFilter": capo_transcribe.types.sentiment_filter._deserialize_cbor(
                 data["SentimentFilter"]
             )
         }

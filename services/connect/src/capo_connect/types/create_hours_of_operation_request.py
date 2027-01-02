@@ -38,7 +38,7 @@ class CreateHoursOfOperationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateHoursOfOperationRequest) -> dict:
+def _serialize_json(value: CreateHoursOfOperationRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -46,19 +46,19 @@ def serialize_json(value: CreateHoursOfOperationRequest) -> dict:
     out["TimeZone"] = value["time_zone"]
     import capo_connect.types.hours_of_operation_config_list
 
-    out["Config"] = capo_connect.types.hours_of_operation_config_list.serialize_json(
+    out["Config"] = capo_connect.types.hours_of_operation_config_list._serialize_json(
         value["config"]
     )
     if "parent_hours_of_operation_configs" in value:
         import capo_connect.types.parent_hours_of_operation_config_list
 
         out["ParentHoursOfOperationConfigs"] = (
-            capo_connect.types.parent_hours_of_operation_config_list.serialize_json(
+            capo_connect.types.parent_hours_of_operation_config_list._serialize_json(
                 value["parent_hours_of_operation_configs"]
             )
         )
     if "tags" in value:
         import capo_connect.types.tag_map
 
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_connect.types.tag_map._serialize_json(value["tags"])
     return out

@@ -27,7 +27,7 @@ class GetRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRecommendationsResponse:
+def _deserialize_json(data: dict) -> GetRecommendationsResponse:
     out: GetRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("profilingGroupName") is not None:
         out["profiling_group_name"] = data["profilingGroupName"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> GetRecommendationsResponse:
         import capo_codeguruprofiler.types.timestamp
 
         out["profile_start_time"] = (
-            capo_codeguruprofiler.types.timestamp.deserialize_json(
+            capo_codeguruprofiler.types.timestamp._deserialize_json(
                 data["profileStartTime"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> GetRecommendationsResponse:
         import capo_codeguruprofiler.types.timestamp
 
         out["profile_end_time"] = (
-            capo_codeguruprofiler.types.timestamp.deserialize_json(
+            capo_codeguruprofiler.types.timestamp._deserialize_json(
                 data["profileEndTime"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> GetRecommendationsResponse:
         import capo_codeguruprofiler.types.recommendations
 
         out["recommendations"] = (
-            capo_codeguruprofiler.types.recommendations.deserialize_json(
+            capo_codeguruprofiler.types.recommendations._deserialize_json(
                 data["recommendations"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> GetRecommendationsResponse:
     if data.get("anomalies") is not None:
         import capo_codeguruprofiler.types.anomalies
 
-        out["anomalies"] = capo_codeguruprofiler.types.anomalies.deserialize_json(
+        out["anomalies"] = capo_codeguruprofiler.types.anomalies._deserialize_json(
             data["anomalies"]
         )
     else:

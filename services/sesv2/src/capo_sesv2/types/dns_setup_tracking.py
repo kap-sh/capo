@@ -16,7 +16,7 @@ class DnsSetupTracking(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DnsSetupTracking) -> dict:
+def _serialize_json(value: DnsSetupTracking) -> dict:
     out: dict = {}
     out["SubdomainPrefix"] = value["subdomain_prefix"]
     return out

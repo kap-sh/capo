@@ -11,7 +11,7 @@ PlatformDifferences: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> PlatformDifferences:
+def _deserialize_aws_json_1_0(data: list) -> PlatformDifferences:
     import capo_compute_optimizer.types.platform_difference
 
     out: PlatformDifferences = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> PlatformDifferences:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.platform_difference.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.platform_difference._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> PlatformDifferences:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> PlatformDifferences:
+def _deserialize_cbor(data: list) -> PlatformDifferences:
     import capo_compute_optimizer.types.platform_difference
 
     out: PlatformDifferences = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> PlatformDifferences:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.platform_difference.deserialize_cbor(item)
+            capo_compute_optimizer.types.platform_difference._deserialize_cbor(item)
         )
     return out

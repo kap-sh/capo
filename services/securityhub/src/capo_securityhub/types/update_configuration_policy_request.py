@@ -25,7 +25,7 @@ class UpdateConfigurationPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConfigurationPolicyRequest) -> dict:
+def _serialize_json(value: UpdateConfigurationPolicyRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -36,7 +36,7 @@ def serialize_json(value: UpdateConfigurationPolicyRequest) -> dict:
     if "configuration_policy" in value:
         import capo_securityhub.types.policy
 
-        out["ConfigurationPolicy"] = capo_securityhub.types.policy.serialize_json(
+        out["ConfigurationPolicy"] = capo_securityhub.types.policy._serialize_json(
             value["configuration_policy"]
         )
     return out

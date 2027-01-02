@@ -62,7 +62,7 @@ class DescribeGeneratedTemplateOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeGeneratedTemplateOutput:
+def _deserialize_query(el: Element) -> DescribeGeneratedTemplateOutput:
     out: DescribeGeneratedTemplateOutput = {}  # type: ignore[typeddict-item]
     child_generated_template_id = el.find("GeneratedTemplateId")
     if child_generated_template_id is not None:
@@ -74,15 +74,17 @@ def deserialize_query(el: Element) -> DescribeGeneratedTemplateOutput:
     if child_resources is not None:
         import capo_cloudformation.types.resource_details
 
-        out["resources"] = capo_cloudformation.types.resource_details.deserialize_query(
-            child_resources
+        out["resources"] = (
+            capo_cloudformation.types.resource_details._deserialize_query(
+                child_resources
+            )
         )
     child_status = el.find("Status")
     if child_status is not None:
         import capo_cloudformation.types.generated_template_status
 
         out["status"] = (
-            capo_cloudformation.types.generated_template_status.deserialize_query(
+            capo_cloudformation.types.generated_template_status._deserialize_query(
                 child_status
             )
         )
@@ -94,7 +96,7 @@ def deserialize_query(el: Element) -> DescribeGeneratedTemplateOutput:
         import capo_cloudformation.types.creation_time
 
         out["creation_time"] = (
-            capo_cloudformation.types.creation_time.deserialize_query(
+            capo_cloudformation.types.creation_time._deserialize_query(
                 child_creation_time
             )
         )
@@ -103,7 +105,7 @@ def deserialize_query(el: Element) -> DescribeGeneratedTemplateOutput:
         import capo_cloudformation.types.last_updated_time
 
         out["last_updated_time"] = (
-            capo_cloudformation.types.last_updated_time.deserialize_query(
+            capo_cloudformation.types.last_updated_time._deserialize_query(
                 child_last_updated_time
             )
         )
@@ -111,8 +113,10 @@ def deserialize_query(el: Element) -> DescribeGeneratedTemplateOutput:
     if child_progress is not None:
         import capo_cloudformation.types.template_progress
 
-        out["progress"] = capo_cloudformation.types.template_progress.deserialize_query(
-            child_progress
+        out["progress"] = (
+            capo_cloudformation.types.template_progress._deserialize_query(
+                child_progress
+            )
         )
     child_stack_id = el.find("StackId")
     if child_stack_id is not None:
@@ -122,7 +126,7 @@ def deserialize_query(el: Element) -> DescribeGeneratedTemplateOutput:
         import capo_cloudformation.types.template_configuration
 
         out["template_configuration"] = (
-            capo_cloudformation.types.template_configuration.deserialize_query(
+            capo_cloudformation.types.template_configuration._deserialize_query(
                 child_template_configuration
             )
         )

@@ -21,14 +21,14 @@ class CustomRoutingDestinationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomRoutingDestinationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: CustomRoutingDestinationConfiguration) -> dict:
     out: dict = {}
     out["FromPort"] = value["from_port"]
     out["ToPort"] = value["to_port"]
     import capo_global_accelerator.types.custom_routing_protocols
 
     out["Protocols"] = (
-        capo_global_accelerator.types.custom_routing_protocols.serialize_aws_json_1_1(
+        capo_global_accelerator.types.custom_routing_protocols._serialize_aws_json_1_1(
             value["protocols"]
         )
     )

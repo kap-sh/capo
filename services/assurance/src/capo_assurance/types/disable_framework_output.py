@@ -20,7 +20,7 @@ class DisableFrameworkOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DisableFrameworkOutput:
+def _deserialize_cbor(data: dict) -> DisableFrameworkOutput:
     out: DisableFrameworkOutput = {}  # type: ignore[typeddict-item]
     if data.get("environment") is not None:
         out["environment"] = data["environment"]

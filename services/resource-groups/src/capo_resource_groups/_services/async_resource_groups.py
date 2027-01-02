@@ -189,7 +189,7 @@ class AsyncResourceGroupsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncResourceGroupsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -260,7 +260,7 @@ class AsyncResourceGroupsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelTagSyncTask")
         )
         input_: capo_resource_groups.types.cancel_tag_sync_task_input.CancelTagSyncTaskInput = {
@@ -334,7 +334,7 @@ class AsyncResourceGroupsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGroup")
         )
         input_: capo_resource_groups.types.create_group_input.CreateGroupInput = {
@@ -403,7 +403,7 @@ class AsyncResourceGroupsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGroup")
         )
         input_: capo_resource_groups.types.delete_group_input.DeleteGroupInput = {}
@@ -449,7 +449,7 @@ class AsyncResourceGroupsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccountSettings")
         )
 
@@ -501,7 +501,7 @@ class AsyncResourceGroupsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGroup")
         )
         input_: capo_resource_groups.types.get_group_input.GetGroupInput = {}
@@ -554,7 +554,7 @@ class AsyncResourceGroupsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGroupConfiguration")
         )
         input_: capo_resource_groups.types.get_group_configuration_input.GetGroupConfigurationInput = {}
@@ -607,7 +607,7 @@ class AsyncResourceGroupsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGroupQuery")
         )
         input_: capo_resource_groups.types.get_group_query_input.GetGroupQueryInput = {}
@@ -660,7 +660,7 @@ class AsyncResourceGroupsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTags")
         )
         input_: capo_resource_groups.types.get_tags_input.GetTagsInput = {"arn": arn}
@@ -710,7 +710,7 @@ class AsyncResourceGroupsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTagSyncTask")
         )
         input_: capo_resource_groups.types.get_tag_sync_task_input.GetTagSyncTaskInput = {
@@ -763,7 +763,7 @@ class AsyncResourceGroupsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GroupResources")
         )
         input_: capo_resource_groups.types.group_resources_input.GroupResourcesInput = {
@@ -824,7 +824,7 @@ class AsyncResourceGroupsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGroupingStatuses")
         )
         input_: capo_resource_groups.types.list_grouping_statuses_input.ListGroupingStatusesInput = {
@@ -926,7 +926,7 @@ class AsyncResourceGroupsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGroupResources")
         )
         input_: capo_resource_groups.types.list_group_resources_input.ListGroupResourcesInput = {}
@@ -1026,7 +1026,7 @@ class AsyncResourceGroupsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGroups")
         )
         input_: capo_resource_groups.types.list_groups_input.ListGroupsInput = {}
@@ -1117,7 +1117,7 @@ class AsyncResourceGroupsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagSyncTasks")
         )
         input_: capo_resource_groups.types.list_tag_sync_tasks_input.ListTagSyncTasksInput = {}
@@ -1204,7 +1204,7 @@ class AsyncResourceGroupsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutGroupConfiguration")
         )
         input_: capo_resource_groups.types.put_group_configuration_input.PutGroupConfigurationInput = {}
@@ -1263,7 +1263,7 @@ class AsyncResourceGroupsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchResources")
         )
         input_: capo_resource_groups.types.search_resources_input.SearchResourcesInput = {
@@ -1355,7 +1355,7 @@ class AsyncResourceGroupsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartTagSyncTask")
         )
         input_: capo_resource_groups.types.start_tag_sync_task_input.StartTagSyncTaskInput = {
@@ -1413,7 +1413,7 @@ class AsyncResourceGroupsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("Tag")
         )
         input_: capo_resource_groups.types.tag_input.TagInput = {
@@ -1467,7 +1467,7 @@ class AsyncResourceGroupsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UngroupResources")
         )
         input_: capo_resource_groups.types.ungroup_resources_input.UngroupResourcesInput = {
@@ -1521,7 +1521,7 @@ class AsyncResourceGroupsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("Untag")
         )
         input_: capo_resource_groups.types.untag_input.UntagInput = {
@@ -1574,7 +1574,7 @@ class AsyncResourceGroupsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccountSettings")
         )
         input_: capo_resource_groups.types.update_account_settings_input.UpdateAccountSettingsInput = {}
@@ -1645,7 +1645,7 @@ class AsyncResourceGroupsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGroup")
         )
         input_: capo_resource_groups.types.update_group_input.UpdateGroupInput = {}
@@ -1710,7 +1710,7 @@ class AsyncResourceGroupsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGroupQuery")
         )
         input_: capo_resource_groups.types.update_group_query_input.UpdateGroupQueryInput = {

@@ -56,35 +56,35 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "CannotDeleteEntityWhileInUse":
-            raise capo_cloudfront.errors.cannot_delete_entity_while_in_use.CannotDeleteEntityWhileInUse.from_xml(
+            raise capo_cloudfront.errors.cannot_delete_entity_while_in_use.CannotDeleteEntityWhileInUse._from_xml(
                 error_el, message, response=response
             )
         case "EntityNotFound":
-            raise capo_cloudfront.errors.entity_not_found.EntityNotFound.from_xml(
+            raise capo_cloudfront.errors.entity_not_found.EntityNotFound._from_xml(
                 error_el, message, response=response
             )
         case "IllegalDelete":
-            raise capo_cloudfront.errors.illegal_delete.IllegalDelete.from_xml(
+            raise capo_cloudfront.errors.illegal_delete.IllegalDelete._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "InvalidIfMatchVersion":
-            raise capo_cloudfront.errors.invalid_if_match_version.InvalidIfMatchVersion.from_xml(
+            raise capo_cloudfront.errors.invalid_if_match_version.InvalidIfMatchVersion._from_xml(
                 error_el, message, response=response
             )
         case "PreconditionFailed":
-            raise capo_cloudfront.errors.precondition_failed.PreconditionFailed.from_xml(
+            raise capo_cloudfront.errors.precondition_failed.PreconditionFailed._from_xml(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation.from_xml(
+            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -97,7 +97,7 @@ def handle_response(
     payload = response.read()
     out: capo_cloudfront.types.delete_vpc_origin_result.DeleteVpcOriginResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["vpc_origin"] = capo_cloudfront.types.vpc_origin.deserialize_xml(
+        out["vpc_origin"] = capo_cloudfront.types.vpc_origin._deserialize_xml(
             fromstring(payload)
         )
     if "ETag" in response.headers:
@@ -111,7 +111,7 @@ async def async_handle_response(
     payload = await response.aread()
     out: capo_cloudfront.types.delete_vpc_origin_result.DeleteVpcOriginResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["vpc_origin"] = capo_cloudfront.types.vpc_origin.deserialize_xml(
+        out["vpc_origin"] = capo_cloudfront.types.vpc_origin._deserialize_xml(
             fromstring(payload)
         )
     if "ETag" in response.headers:

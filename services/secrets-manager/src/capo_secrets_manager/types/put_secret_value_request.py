@@ -39,7 +39,7 @@ class PutSecretValueRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutSecretValueRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutSecretValueRequest) -> dict:
     out: dict = {}
     out["SecretId"] = value["secret_id"]
     if "client_request_token" in value:
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: PutSecretValueRequest) -> dict:
         import capo_secrets_manager.types.secret_binary_type
 
         out["SecretBinary"] = (
-            capo_secrets_manager.types.secret_binary_type.serialize_aws_json_1_1(
+            capo_secrets_manager.types.secret_binary_type._serialize_aws_json_1_1(
                 value["secret_binary"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: PutSecretValueRequest) -> dict:
         import capo_secrets_manager.types.secret_version_stages_type
 
         out["VersionStages"] = (
-            capo_secrets_manager.types.secret_version_stages_type.serialize_aws_json_1_1(
+            capo_secrets_manager.types.secret_version_stages_type._serialize_aws_json_1_1(
                 value["version_stages"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: PutSecretValueRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: PutSecretValueRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutSecretValueRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "secret_binary" in value:
         out["secret_binary"] = "*** Sensitive Data Redacted ***"

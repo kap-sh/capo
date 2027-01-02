@@ -22,7 +22,7 @@ class PeeringTgwInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PeeringTgwInfo:
+def _deserialize_ec2_query(el: Element) -> PeeringTgwInfo:
     out: PeeringTgwInfo = {}  # type: ignore[typeddict-item]
     child_transit_gateway_id = el.find("transitGatewayId")
     if child_transit_gateway_id is not None:

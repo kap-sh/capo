@@ -17,11 +17,11 @@ class UpdateQuickSightQSearchConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateQuickSightQSearchConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateQuickSightQSearchConfigurationRequest) -> dict:
     out: dict = {}
     import capo_quicksight.types.q_search_status
 
-    out["QSearchStatus"] = capo_quicksight.types.q_search_status.serialize_json(
+    out["QSearchStatus"] = capo_quicksight.types.q_search_status._serialize_json(
         value["q_search_status"]
     )
     return out

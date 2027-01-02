@@ -10,9 +10,9 @@ DnsThreatProtection: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DnsThreatProtection) -> str:
+def _serialize_aws_json_1_1(value: DnsThreatProtection) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> DnsThreatProtection:
+def _deserialize_aws_json_1_1(data: str) -> DnsThreatProtection:
     return cast(DnsThreatProtection, data)

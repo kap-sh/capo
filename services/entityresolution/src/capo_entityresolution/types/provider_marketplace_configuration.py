@@ -15,7 +15,7 @@ class ProviderMarketplaceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProviderMarketplaceConfiguration:
+def _deserialize_json(data: dict) -> ProviderMarketplaceConfiguration:
     out: ProviderMarketplaceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("dataSetId") is not None:
         out["data_set_id"] = data["dataSetId"]

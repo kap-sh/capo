@@ -21,6 +21,6 @@ class GetReputationEntityRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetReputationEntityRequest) -> dict:
+def _serialize_json(value: GetReputationEntityRequest) -> dict:
     out: dict = {}
     return out

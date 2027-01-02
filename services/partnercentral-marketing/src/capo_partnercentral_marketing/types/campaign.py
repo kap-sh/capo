@@ -102,7 +102,7 @@ class Campaign(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Campaign:
+def _deserialize_cbor(data: dict) -> Campaign:
     out: Campaign = {}  # type: ignore[typeddict-item]
     if data.get("CampaignId") is not None:
         out["campaign_id"] = data["CampaignId"]
@@ -120,7 +120,7 @@ def deserialize_cbor(data: dict) -> Campaign:
         import capo_partnercentral_marketing.types.campaign_state
 
         out["state"] = (
-            capo_partnercentral_marketing.types.campaign_state.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_state._deserialize_cbor(
                 data["State"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_cbor(data: dict) -> Campaign:
         import capo_partnercentral_marketing.types.asset_language
 
         out["language"] = (
-            capo_partnercentral_marketing.types.asset_language.deserialize_cbor(
+            capo_partnercentral_marketing.types.asset_language._deserialize_cbor(
                 data["Language"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_cbor(data: dict) -> Campaign:
         import capo_partnercentral_marketing.types.partner_profile_branding
 
         out["partner_profile"] = (
-            capo_partnercentral_marketing.types.partner_profile_branding.deserialize_cbor(
+            capo_partnercentral_marketing.types.partner_profile_branding._deserialize_cbor(
                 data["PartnerProfile"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_cbor(data: dict) -> Campaign:
         import capo_partnercentral_marketing.types.partner_badge_detail
 
         out["partner_badge"] = (
-            capo_partnercentral_marketing.types.partner_badge_detail.deserialize_cbor(
+            capo_partnercentral_marketing.types.partner_badge_detail._deserialize_cbor(
                 data["PartnerBadge"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_cbor(data: dict) -> Campaign:
         import capo_partnercentral_marketing.types.email_target_detail
 
         out["email_target"] = (
-            capo_partnercentral_marketing.types.email_target_detail.deserialize_cbor(
+            capo_partnercentral_marketing.types.email_target_detail._deserialize_cbor(
                 data["EmailTarget"]
             )
         )
@@ -174,7 +174,7 @@ def deserialize_cbor(data: dict) -> Campaign:
         import capo_partnercentral_marketing.types.engagement_group_id_list
 
         out["email_target_engagement_group_ids"] = (
-            capo_partnercentral_marketing.types.engagement_group_id_list.deserialize_cbor(
+            capo_partnercentral_marketing.types.engagement_group_id_list._deserialize_cbor(
                 data["EmailTargetEngagementGroupIds"]
             )
         )
@@ -182,7 +182,7 @@ def deserialize_cbor(data: dict) -> Campaign:
         import capo_partnercentral_marketing.types.campaign_social_connections
 
         out["social_connections"] = (
-            capo_partnercentral_marketing.types.campaign_social_connections.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_social_connections._deserialize_cbor(
                 data["SocialConnections"]
             )
         )
@@ -190,7 +190,7 @@ def deserialize_cbor(data: dict) -> Campaign:
         import capo_partnercentral_marketing.types.monetary_value
 
         out["estimated_budget"] = (
-            capo_partnercentral_marketing.types.monetary_value.deserialize_cbor(
+            capo_partnercentral_marketing.types.monetary_value._deserialize_cbor(
                 data["EstimatedBudget"]
             )
         )
@@ -198,7 +198,7 @@ def deserialize_cbor(data: dict) -> Campaign:
         import capo_partnercentral_marketing.types.monetary_value
 
         out["total_budget"] = (
-            capo_partnercentral_marketing.types.monetary_value.deserialize_cbor(
+            capo_partnercentral_marketing.types.monetary_value._deserialize_cbor(
                 data["TotalBudget"]
             )
         )
@@ -206,7 +206,7 @@ def deserialize_cbor(data: dict) -> Campaign:
         import capo_partnercentral_marketing.types.target_audience
 
         out["target_audience"] = (
-            capo_partnercentral_marketing.types.target_audience.deserialize_cbor(
+            capo_partnercentral_marketing.types.target_audience._deserialize_cbor(
                 data["TargetAudience"]
             )
         )
@@ -218,7 +218,7 @@ def deserialize_cbor(data: dict) -> Campaign:
         import capo_partnercentral_marketing.types.timestamp
 
         out["created_at"] = (
-            capo_partnercentral_marketing.types.timestamp.deserialize_cbor(
+            capo_partnercentral_marketing.types.timestamp._deserialize_cbor(
                 data["CreatedAt"]
             )
         )
@@ -226,7 +226,7 @@ def deserialize_cbor(data: dict) -> Campaign:
         import capo_partnercentral_marketing.types.timestamp
 
         out["updated_at"] = (
-            capo_partnercentral_marketing.types.timestamp.deserialize_cbor(
+            capo_partnercentral_marketing.types.timestamp._deserialize_cbor(
                 data["UpdatedAt"]
             )
         )
@@ -234,7 +234,7 @@ def deserialize_cbor(data: dict) -> Campaign:
         import capo_partnercentral_marketing.types.activation_issue_list
 
         out["activation_issues"] = (
-            capo_partnercentral_marketing.types.activation_issue_list.deserialize_cbor(
+            capo_partnercentral_marketing.types.activation_issue_list._deserialize_cbor(
                 data["ActivationIssues"]
             )
         )
@@ -243,7 +243,7 @@ def deserialize_cbor(data: dict) -> Campaign:
     return out
 
 
-def redact_sensitive(value: Campaign) -> dict[str, Any]:
+def _redact_sensitive(value: Campaign) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sender_email" in value:
         out["sender_email"] = "*** Sensitive Data Redacted ***"

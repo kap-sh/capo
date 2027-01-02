@@ -12,5 +12,5 @@ ListJobsFilterKey: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListJobsFilterKey) -> str:
+def _serialize_json(value: ListJobsFilterKey) -> str:
     return value

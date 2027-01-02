@@ -16,25 +16,25 @@ class InboundConnectorConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InboundConnectorConfig) -> dict:
+def _serialize_json(value: InboundConnectorConfig) -> dict:
     out: dict = {}
     import capo_quicksight.types.inbound_connector_type
 
     out["InboundConnectorType"] = (
-        capo_quicksight.types.inbound_connector_type.serialize_json(
+        capo_quicksight.types.inbound_connector_type._serialize_json(
             value["inbound_connector_type"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> InboundConnectorConfig:
+def _deserialize_json(data: dict) -> InboundConnectorConfig:
     out: InboundConnectorConfig = {}  # type: ignore[typeddict-item]
     if data.get("InboundConnectorType") is not None:
         import capo_quicksight.types.inbound_connector_type
 
         out["inbound_connector_type"] = (
-            capo_quicksight.types.inbound_connector_type.deserialize_json(
+            capo_quicksight.types.inbound_connector_type._deserialize_json(
                 data["InboundConnectorType"]
             )
         )

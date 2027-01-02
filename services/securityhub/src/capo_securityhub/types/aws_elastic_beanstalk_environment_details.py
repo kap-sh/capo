@@ -63,7 +63,7 @@ class AwsElasticBeanstalkEnvironmentDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsElasticBeanstalkEnvironmentDetails) -> dict:
+def _serialize_json(value: AwsElasticBeanstalkEnvironmentDetails) -> dict:
     out: dict = {}
     if "application_name" in value:
         out["ApplicationName"] = value["application_name"]
@@ -85,7 +85,7 @@ def serialize_json(value: AwsElasticBeanstalkEnvironmentDetails) -> dict:
         import capo_securityhub.types.aws_elastic_beanstalk_environment_environment_links
 
         out["EnvironmentLinks"] = (
-            capo_securityhub.types.aws_elastic_beanstalk_environment_environment_links.serialize_json(
+            capo_securityhub.types.aws_elastic_beanstalk_environment_environment_links._serialize_json(
                 value["environment_links"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_json(value: AwsElasticBeanstalkEnvironmentDetails) -> dict:
         import capo_securityhub.types.aws_elastic_beanstalk_environment_option_settings
 
         out["OptionSettings"] = (
-            capo_securityhub.types.aws_elastic_beanstalk_environment_option_settings.serialize_json(
+            capo_securityhub.types.aws_elastic_beanstalk_environment_option_settings._serialize_json(
                 value["option_settings"]
             )
         )
@@ -109,7 +109,7 @@ def serialize_json(value: AwsElasticBeanstalkEnvironmentDetails) -> dict:
         import capo_securityhub.types.aws_elastic_beanstalk_environment_tier
 
         out["Tier"] = (
-            capo_securityhub.types.aws_elastic_beanstalk_environment_tier.serialize_json(
+            capo_securityhub.types.aws_elastic_beanstalk_environment_tier._serialize_json(
                 value["tier"]
             )
         )
@@ -118,7 +118,7 @@ def serialize_json(value: AwsElasticBeanstalkEnvironmentDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsElasticBeanstalkEnvironmentDetails:
+def _deserialize_json(data: dict) -> AwsElasticBeanstalkEnvironmentDetails:
     out: AwsElasticBeanstalkEnvironmentDetails = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationName") is not None:
         out["application_name"] = data["ApplicationName"]
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> AwsElasticBeanstalkEnvironmentDetails:
         import capo_securityhub.types.aws_elastic_beanstalk_environment_environment_links
 
         out["environment_links"] = (
-            capo_securityhub.types.aws_elastic_beanstalk_environment_environment_links.deserialize_json(
+            capo_securityhub.types.aws_elastic_beanstalk_environment_environment_links._deserialize_json(
                 data["EnvironmentLinks"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_json(data: dict) -> AwsElasticBeanstalkEnvironmentDetails:
         import capo_securityhub.types.aws_elastic_beanstalk_environment_option_settings
 
         out["option_settings"] = (
-            capo_securityhub.types.aws_elastic_beanstalk_environment_option_settings.deserialize_json(
+            capo_securityhub.types.aws_elastic_beanstalk_environment_option_settings._deserialize_json(
                 data["OptionSettings"]
             )
         )
@@ -164,7 +164,7 @@ def deserialize_json(data: dict) -> AwsElasticBeanstalkEnvironmentDetails:
         import capo_securityhub.types.aws_elastic_beanstalk_environment_tier
 
         out["tier"] = (
-            capo_securityhub.types.aws_elastic_beanstalk_environment_tier.deserialize_json(
+            capo_securityhub.types.aws_elastic_beanstalk_environment_tier._deserialize_json(
                 data["Tier"]
             )
         )

@@ -26,13 +26,13 @@ class MetricEvidenceDetails(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> MetricEvidenceDetails:
+def _deserialize_cbor(data: dict) -> MetricEvidenceDetails:
     out: MetricEvidenceDetails = {}  # type: ignore[typeddict-item]
     if data.get("signalLoss") is not None:
         import capo_cloudwatchomni.types.metric_signal_loss
 
         out["signal_loss"] = (
-            capo_cloudwatchomni.types.metric_signal_loss.deserialize_cbor(
+            capo_cloudwatchomni.types.metric_signal_loss._deserialize_cbor(
                 data["signalLoss"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_cbor(data: dict) -> MetricEvidenceDetails:
         import capo_cloudwatchomni.types.metric_signal_onset
 
         out["signal_onset"] = (
-            capo_cloudwatchomni.types.metric_signal_onset.deserialize_cbor(
+            capo_cloudwatchomni.types.metric_signal_onset._deserialize_cbor(
                 data["signalOnset"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_cbor(data: dict) -> MetricEvidenceDetails:
         import capo_cloudwatchomni.types.metric_count_drop
 
         out["count_drop"] = (
-            capo_cloudwatchomni.types.metric_count_drop.deserialize_cbor(
+            capo_cloudwatchomni.types.metric_count_drop._deserialize_cbor(
                 data["countDrop"]
             )
         )

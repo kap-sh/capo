@@ -13,14 +13,14 @@ ActionReviewPayload: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ActionReviewPayload:
+def _deserialize_json(data: dict) -> ActionReviewPayload:
     out: ActionReviewPayload = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_qbusiness.types.action_review_payload_field
 
-        out[key] = capo_qbusiness.types.action_review_payload_field.deserialize_json(
+        out[key] = capo_qbusiness.types.action_review_payload_field._deserialize_json(
             value
         )
     return out

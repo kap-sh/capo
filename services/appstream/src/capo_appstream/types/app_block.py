@@ -47,7 +47,7 @@ class AppBlock(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AppBlock:
+def _deserialize_aws_json_1_1(data: dict) -> AppBlock:
     out: AppBlock = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> AppBlock:
         import capo_appstream.types.s3_location
 
         out["source_s3_location"] = (
-            capo_appstream.types.s3_location.deserialize_aws_json_1_1(
+            capo_appstream.types.s3_location._deserialize_aws_json_1_1(
                 data["SourceS3Location"]
             )
         )
@@ -69,21 +69,21 @@ def deserialize_aws_json_1_1(data: dict) -> AppBlock:
         import capo_appstream.types.script_details
 
         out["setup_script_details"] = (
-            capo_appstream.types.script_details.deserialize_aws_json_1_1(
+            capo_appstream.types.script_details._deserialize_aws_json_1_1(
                 data["SetupScriptDetails"]
             )
         )
     if data.get("CreatedTime") is not None:
         import capo_appstream.types.timestamp
 
-        out["created_time"] = capo_appstream.types.timestamp.deserialize_aws_json_1_1(
+        out["created_time"] = capo_appstream.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedTime"]
         )
     if data.get("PostSetupScriptDetails") is not None:
         import capo_appstream.types.script_details
 
         out["post_setup_script_details"] = (
-            capo_appstream.types.script_details.deserialize_aws_json_1_1(
+            capo_appstream.types.script_details._deserialize_aws_json_1_1(
                 data["PostSetupScriptDetails"]
             )
         )
@@ -91,21 +91,21 @@ def deserialize_aws_json_1_1(data: dict) -> AppBlock:
         import capo_appstream.types.packaging_type
 
         out["packaging_type"] = (
-            capo_appstream.types.packaging_type.deserialize_aws_json_1_1(
+            capo_appstream.types.packaging_type._deserialize_aws_json_1_1(
                 data["PackagingType"]
             )
         )
     if data.get("State") is not None:
         import capo_appstream.types.app_block_state
 
-        out["state"] = capo_appstream.types.app_block_state.deserialize_aws_json_1_1(
+        out["state"] = capo_appstream.types.app_block_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("AppBlockErrors") is not None:
         import capo_appstream.types.error_details_list
 
         out["app_block_errors"] = (
-            capo_appstream.types.error_details_list.deserialize_aws_json_1_1(
+            capo_appstream.types.error_details_list._deserialize_aws_json_1_1(
                 data["AppBlockErrors"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_1(data: dict) -> AppBlock:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AppBlock:
+def _deserialize_cbor(data: dict) -> AppBlock:
     out: AppBlock = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -126,48 +126,48 @@ def deserialize_cbor(data: dict) -> AppBlock:
     if data.get("SourceS3Location") is not None:
         import capo_appstream.types.s3_location
 
-        out["source_s3_location"] = capo_appstream.types.s3_location.deserialize_cbor(
+        out["source_s3_location"] = capo_appstream.types.s3_location._deserialize_cbor(
             data["SourceS3Location"]
         )
     if data.get("SetupScriptDetails") is not None:
         import capo_appstream.types.script_details
 
         out["setup_script_details"] = (
-            capo_appstream.types.script_details.deserialize_cbor(
+            capo_appstream.types.script_details._deserialize_cbor(
                 data["SetupScriptDetails"]
             )
         )
     if data.get("CreatedTime") is not None:
         import capo_appstream.types.timestamp
 
-        out["created_time"] = capo_appstream.types.timestamp.deserialize_cbor(
+        out["created_time"] = capo_appstream.types.timestamp._deserialize_cbor(
             data["CreatedTime"]
         )
     if data.get("PostSetupScriptDetails") is not None:
         import capo_appstream.types.script_details
 
         out["post_setup_script_details"] = (
-            capo_appstream.types.script_details.deserialize_cbor(
+            capo_appstream.types.script_details._deserialize_cbor(
                 data["PostSetupScriptDetails"]
             )
         )
     if data.get("PackagingType") is not None:
         import capo_appstream.types.packaging_type
 
-        out["packaging_type"] = capo_appstream.types.packaging_type.deserialize_cbor(
+        out["packaging_type"] = capo_appstream.types.packaging_type._deserialize_cbor(
             data["PackagingType"]
         )
     if data.get("State") is not None:
         import capo_appstream.types.app_block_state
 
-        out["state"] = capo_appstream.types.app_block_state.deserialize_cbor(
+        out["state"] = capo_appstream.types.app_block_state._deserialize_cbor(
             data["State"]
         )
     if data.get("AppBlockErrors") is not None:
         import capo_appstream.types.error_details_list
 
         out["app_block_errors"] = (
-            capo_appstream.types.error_details_list.deserialize_cbor(
+            capo_appstream.types.error_details_list._deserialize_cbor(
                 data["AppBlockErrors"]
             )
         )

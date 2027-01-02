@@ -65,7 +65,7 @@ class CreateFileSystemWindowsConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateFileSystemWindowsConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: CreateFileSystemWindowsConfiguration) -> dict:
     out: dict = {}
     if "active_directory_id" in value:
         out["ActiveDirectoryId"] = value["active_directory_id"]
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: CreateFileSystemWindowsConfiguration) -> dict:
         import capo_fsx.types.self_managed_active_directory_configuration
 
         out["SelfManagedActiveDirectoryConfiguration"] = (
-            capo_fsx.types.self_managed_active_directory_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.self_managed_active_directory_configuration._serialize_aws_json_1_1(
                 value["self_managed_active_directory_configuration"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_aws_json_1_1(value: CreateFileSystemWindowsConfiguration) -> dict:
         import capo_fsx.types.windows_deployment_type
 
         out["DeploymentType"] = (
-            capo_fsx.types.windows_deployment_type.serialize_aws_json_1_1(
+            capo_fsx.types.windows_deployment_type._serialize_aws_json_1_1(
                 value["deployment_type"]
             )
         )
@@ -102,14 +102,14 @@ def serialize_aws_json_1_1(value: CreateFileSystemWindowsConfiguration) -> dict:
     if "aliases" in value:
         import capo_fsx.types.alternate_dns_names
 
-        out["Aliases"] = capo_fsx.types.alternate_dns_names.serialize_aws_json_1_1(
+        out["Aliases"] = capo_fsx.types.alternate_dns_names._serialize_aws_json_1_1(
             value["aliases"]
         )
     if "audit_log_configuration" in value:
         import capo_fsx.types.windows_audit_log_create_configuration
 
         out["AuditLogConfiguration"] = (
-            capo_fsx.types.windows_audit_log_create_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.windows_audit_log_create_configuration._serialize_aws_json_1_1(
                 value["audit_log_configuration"]
             )
         )
@@ -117,7 +117,7 @@ def serialize_aws_json_1_1(value: CreateFileSystemWindowsConfiguration) -> dict:
         import capo_fsx.types.disk_iops_configuration
 
         out["DiskIopsConfiguration"] = (
-            capo_fsx.types.disk_iops_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.disk_iops_configuration._serialize_aws_json_1_1(
                 value["disk_iops_configuration"]
             )
         )
@@ -125,20 +125,20 @@ def serialize_aws_json_1_1(value: CreateFileSystemWindowsConfiguration) -> dict:
         import capo_fsx.types.windows_fsrm_configuration
 
         out["FsrmConfiguration"] = (
-            capo_fsx.types.windows_fsrm_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.windows_fsrm_configuration._serialize_aws_json_1_1(
                 value["fsrm_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateFileSystemWindowsConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: CreateFileSystemWindowsConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "self_managed_active_directory_configuration" in value:
         import capo_fsx.types.self_managed_active_directory_configuration
 
         out["self_managed_active_directory_configuration"] = (
-            capo_fsx.types.self_managed_active_directory_configuration.redact_sensitive(
+            capo_fsx.types.self_managed_active_directory_configuration._redact_sensitive(
                 value["self_managed_active_directory_configuration"]
             )
         )

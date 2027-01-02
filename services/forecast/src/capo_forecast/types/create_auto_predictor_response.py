@@ -14,7 +14,7 @@ class CreateAutoPredictorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateAutoPredictorResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateAutoPredictorResponse:
     out: CreateAutoPredictorResponse = {}  # type: ignore[typeddict-item]
     if data.get("PredictorArn") is not None:
         out["predictor_arn"] = data["PredictorArn"]

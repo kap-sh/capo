@@ -14,13 +14,13 @@ class GetInstanceAccessOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetInstanceAccessOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetInstanceAccessOutput:
     out: GetInstanceAccessOutput = {}  # type: ignore[typeddict-item]
     if data.get("InstanceAccess") is not None:
         import capo_gamelift.types.instance_access
 
         out["instance_access"] = (
-            capo_gamelift.types.instance_access.deserialize_aws_json_1_1(
+            capo_gamelift.types.instance_access._deserialize_aws_json_1_1(
                 data["InstanceAccess"]
             )
         )
@@ -28,23 +28,23 @@ def deserialize_aws_json_1_1(data: dict) -> GetInstanceAccessOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetInstanceAccessOutput:
+def _deserialize_cbor(data: dict) -> GetInstanceAccessOutput:
     out: GetInstanceAccessOutput = {}  # type: ignore[typeddict-item]
     if data.get("InstanceAccess") is not None:
         import capo_gamelift.types.instance_access
 
-        out["instance_access"] = capo_gamelift.types.instance_access.deserialize_cbor(
+        out["instance_access"] = capo_gamelift.types.instance_access._deserialize_cbor(
             data["InstanceAccess"]
         )
     return out
 
 
-def redact_sensitive(value: GetInstanceAccessOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetInstanceAccessOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "instance_access" in value:
         import capo_gamelift.types.instance_access
 
-        out["instance_access"] = capo_gamelift.types.instance_access.redact_sensitive(
+        out["instance_access"] = capo_gamelift.types.instance_access._redact_sensitive(
             value["instance_access"]
         )
     return out

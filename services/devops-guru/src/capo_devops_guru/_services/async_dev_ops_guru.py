@@ -220,7 +220,7 @@ class AsyncDevOpsGuruClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -294,7 +294,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddNotificationChannel")
         )
         input_: capo_devops_guru.types.add_notification_channel_request.AddNotificationChannelRequest = {
@@ -345,7 +345,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInsight")
         )
         input_: capo_devops_guru.types.delete_insight_request.DeleteInsightRequest = {
@@ -388,7 +388,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccountHealth")
         )
         input_: capo_devops_guru.types.describe_account_health_request.DescribeAccountHealthRequest = {}
@@ -437,7 +437,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccountOverview")
         )
         input_: capo_devops_guru.types.describe_account_overview_request.DescribeAccountOverviewRequest = {
@@ -493,7 +493,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAnomaly")
         )
         input_: capo_devops_guru.types.describe_anomaly_request.DescribeAnomalyRequest = {
@@ -538,7 +538,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEventSourcesConfig")
         )
         input_: capo_devops_guru.types.describe_event_sources_config_request.DescribeEventSourcesConfigRequest = {}
@@ -586,7 +586,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFeedback")
         )
         input_: capo_devops_guru.types.describe_feedback_request.DescribeFeedbackRequest = {}
@@ -640,7 +640,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInsight")
         )
         input_: capo_devops_guru.types.describe_insight_request.DescribeInsightRequest = {
@@ -697,7 +697,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeOrganizationHealth")
         )
         input_: capo_devops_guru.types.describe_organization_health_request.DescribeOrganizationHealthRequest = {}
@@ -758,7 +758,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeOrganizationOverview")
         )
         input_: capo_devops_guru.types.describe_organization_overview_request.DescribeOrganizationOverviewRequest = {
@@ -829,7 +829,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeOrganizationResourceCollectionHealth"),
         )
@@ -925,7 +925,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeResourceCollectionHealth")
         )
         input_: capo_devops_guru.types.describe_resource_collection_health_request.DescribeResourceCollectionHealthRequest = {
@@ -993,7 +993,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeServiceIntegration")
         )
         input_: capo_devops_guru.types.describe_service_integration_request.DescribeServiceIntegrationRequest = {}
@@ -1045,7 +1045,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCostEstimation")
         )
         input_: capo_devops_guru.types.get_cost_estimation_request.GetCostEstimationRequest = {}
@@ -1119,7 +1119,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourceCollection")
         )
         input_: capo_devops_guru.types.get_resource_collection_request.GetResourceCollectionRequest = {
@@ -1213,7 +1213,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAnomaliesForInsight")
         )
         input_: capo_devops_guru.types.list_anomalies_for_insight_request.ListAnomaliesForInsightRequest = {
@@ -1319,7 +1319,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAnomalousLogGroups")
         )
         input_: capo_devops_guru.types.list_anomalous_log_groups_request.ListAnomalousLogGroupsRequest = {
@@ -1411,7 +1411,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEvents")
         )
         input_: capo_devops_guru.types.list_events_request.ListEventsRequest = {
@@ -1506,7 +1506,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInsights")
         )
         input_: capo_devops_guru.types.list_insights_request.ListInsightsRequest = {
@@ -1595,7 +1595,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMonitoredResources")
         )
         input_: capo_devops_guru.types.list_monitored_resources_request.ListMonitoredResourcesRequest = {}
@@ -1678,7 +1678,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNotificationChannels")
         )
         input_: capo_devops_guru.types.list_notification_channels_request.ListNotificationChannelsRequest = {}
@@ -1766,7 +1766,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOrganizationInsights")
         )
         input_: capo_devops_guru.types.list_organization_insights_request.ListOrganizationInsightsRequest = {
@@ -1868,7 +1868,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecommendations")
         )
         input_: capo_devops_guru.types.list_recommendations_request.ListRecommendationsRequest = {
@@ -1957,7 +1957,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutFeedback")
         )
         input_: capo_devops_guru.types.put_feedback_request.PutFeedbackRequest = {}
@@ -2008,7 +2008,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveNotificationChannel")
         )
         input_: capo_devops_guru.types.remove_notification_channel_request.RemoveNotificationChannelRequest = {
@@ -2071,7 +2071,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchInsights")
         )
         input_: capo_devops_guru.types.search_insights_request.SearchInsightsRequest = {
@@ -2174,7 +2174,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchOrganizationInsights")
         )
         input_: capo_devops_guru.types.search_organization_insights_request.SearchOrganizationInsightsRequest = {
@@ -2271,7 +2271,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartCostEstimation")
         )
         input_: capo_devops_guru.types.start_cost_estimation_request.StartCostEstimationRequest = {
@@ -2325,7 +2325,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEventSourcesConfig")
         )
         input_: capo_devops_guru.types.update_event_sources_config_request.UpdateEventSourcesConfigRequest = {}
@@ -2376,7 +2376,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateResourceCollection")
         )
         input_: capo_devops_guru.types.update_resource_collection_request.UpdateResourceCollectionRequest = {
@@ -2427,7 +2427,7 @@ class AsyncDevOpsGuruClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateServiceIntegration")
         )
         input_: capo_devops_guru.types.update_service_integration_request.UpdateServiceIntegrationRequest = {

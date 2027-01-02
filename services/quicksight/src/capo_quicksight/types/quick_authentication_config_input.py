@@ -21,12 +21,12 @@ class QuickAuthenticationConfigInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuickAuthenticationConfigInput) -> dict:
+def _serialize_json(value: QuickAuthenticationConfigInput) -> dict:
     out: dict = {}
     import capo_quicksight.types.quick_authentication_type
 
     out["QuickAuthenticationType"] = (
-        capo_quicksight.types.quick_authentication_type.serialize_json(
+        capo_quicksight.types.quick_authentication_type._serialize_json(
             value["quick_authentication_type"]
         )
     )
@@ -34,7 +34,7 @@ def serialize_json(value: QuickAuthenticationConfigInput) -> dict:
         import capo_quicksight.types.quick_authentication_configuration_detail_input
 
         out["QuickAuthenticationConfigurationDetailInput"] = (
-            capo_quicksight.types.quick_authentication_configuration_detail_input.serialize_json(
+            capo_quicksight.types.quick_authentication_configuration_detail_input._serialize_json(
                 value["quick_authentication_configuration_detail_input"]
             )
         )

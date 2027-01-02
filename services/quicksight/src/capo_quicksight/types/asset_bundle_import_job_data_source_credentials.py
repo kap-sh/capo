@@ -19,13 +19,13 @@ class AssetBundleImportJobDataSourceCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleImportJobDataSourceCredentials) -> dict:
+def _serialize_json(value: AssetBundleImportJobDataSourceCredentials) -> dict:
     out: dict = {}
     if "credential_pair" in value:
         import capo_quicksight.types.asset_bundle_import_job_data_source_credential_pair
 
         out["CredentialPair"] = (
-            capo_quicksight.types.asset_bundle_import_job_data_source_credential_pair.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_data_source_credential_pair._serialize_json(
                 value["credential_pair"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: AssetBundleImportJobDataSourceCredentials) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AssetBundleImportJobDataSourceCredentials:
+def _deserialize_json(data: dict) -> AssetBundleImportJobDataSourceCredentials:
     out: AssetBundleImportJobDataSourceCredentials = {}  # type: ignore[typeddict-item]
     if data.get("CredentialPair") is not None:
         import capo_quicksight.types.asset_bundle_import_job_data_source_credential_pair
 
         out["credential_pair"] = (
-            capo_quicksight.types.asset_bundle_import_job_data_source_credential_pair.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_data_source_credential_pair._deserialize_json(
                 data["CredentialPair"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobDataSourceCredentials:
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AssetBundleImportJobDataSourceCredentials,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

@@ -33,23 +33,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_glue.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_glue.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_glue.errors.invalid_input_exception.InvalidInputException.from_aws_json_1_1(
+            raise capo_glue.errors.invalid_input_exception.InvalidInputException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "MaterializedViewRefreshTaskNotRunningException":
-            raise capo_glue.errors.materialized_view_refresh_task_not_running_exception.MaterializedViewRefreshTaskNotRunningException.from_aws_json_1_1(
+            raise capo_glue.errors.materialized_view_refresh_task_not_running_exception.MaterializedViewRefreshTaskNotRunningException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "MaterializedViewRefreshTaskStoppingException":
-            raise capo_glue.errors.materialized_view_refresh_task_stopping_exception.MaterializedViewRefreshTaskStoppingException.from_aws_json_1_1(
+            raise capo_glue.errors.materialized_view_refresh_task_stopping_exception.MaterializedViewRefreshTaskStoppingException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationTimeoutException":
-            raise capo_glue.errors.operation_timeout_exception.OperationTimeoutException.from_aws_json_1_1(
+            raise capo_glue.errors.operation_timeout_exception.OperationTimeoutException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -115,7 +115,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSGlue.StopMaterializedViewRefreshTaskRun"
     body: bytes | None = json.dumps(
-        capo_glue.types.stop_materialized_view_refresh_task_run_request.serialize_aws_json_1_1(
+        capo_glue.types.stop_materialized_view_refresh_task_run_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

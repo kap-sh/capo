@@ -35,7 +35,7 @@ class GetVocabularyFilterResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetVocabularyFilterResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetVocabularyFilterResponse:
     out: GetVocabularyFilterResponse = {}  # type: ignore[typeddict-item]
     if data.get("VocabularyFilterName") is not None:
         out["vocabulary_filter_name"] = data["VocabularyFilterName"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetVocabularyFilterResponse:
         import capo_transcribe.types.language_code
 
         out["language_code"] = (
-            capo_transcribe.types.language_code.deserialize_aws_json_1_1(
+            capo_transcribe.types.language_code._deserialize_aws_json_1_1(
                 data["LanguageCode"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetVocabularyFilterResponse:
         import capo_transcribe.types.date_time
 
         out["last_modified_time"] = (
-            capo_transcribe.types.date_time.deserialize_aws_json_1_1(
+            capo_transcribe.types.date_time._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetVocabularyFilterResponse:
         import capo_transcribe.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_transcribe.types.encryption_configuration.deserialize_aws_json_1_1(
+            capo_transcribe.types.encryption_configuration._deserialize_aws_json_1_1(
                 data["EncryptionConfiguration"]
             )
         )
@@ -71,20 +71,20 @@ def deserialize_aws_json_1_1(data: dict) -> GetVocabularyFilterResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetVocabularyFilterResponse:
+def _deserialize_cbor(data: dict) -> GetVocabularyFilterResponse:
     out: GetVocabularyFilterResponse = {}  # type: ignore[typeddict-item]
     if data.get("VocabularyFilterName") is not None:
         out["vocabulary_filter_name"] = data["VocabularyFilterName"]
     if data.get("LanguageCode") is not None:
         import capo_transcribe.types.language_code
 
-        out["language_code"] = capo_transcribe.types.language_code.deserialize_cbor(
+        out["language_code"] = capo_transcribe.types.language_code._deserialize_cbor(
             data["LanguageCode"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_transcribe.types.date_time
 
-        out["last_modified_time"] = capo_transcribe.types.date_time.deserialize_cbor(
+        out["last_modified_time"] = capo_transcribe.types.date_time._deserialize_cbor(
             data["LastModifiedTime"]
         )
     if data.get("DownloadUri") is not None:
@@ -95,7 +95,7 @@ def deserialize_cbor(data: dict) -> GetVocabularyFilterResponse:
         import capo_transcribe.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_transcribe.types.encryption_configuration.deserialize_cbor(
+            capo_transcribe.types.encryption_configuration._deserialize_cbor(
                 data["EncryptionConfiguration"]
             )
         )

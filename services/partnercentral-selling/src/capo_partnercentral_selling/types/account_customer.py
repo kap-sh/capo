@@ -29,7 +29,7 @@ class AccountCustomer(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AccountCustomer) -> dict:
+def _serialize_aws_json_1_0(value: AccountCustomer) -> dict:
     out: dict = {}
     if "industry" in value:
         out["Industry"] = value["industry"]
@@ -40,14 +40,14 @@ def serialize_aws_json_1_0(value: AccountCustomer) -> dict:
         import capo_partnercentral_selling.types.country_code
 
         out["CountryCode"] = (
-            capo_partnercentral_selling.types.country_code.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.country_code._serialize_aws_json_1_0(
                 value["country_code"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AccountCustomer:
+def _deserialize_aws_json_1_0(data: dict) -> AccountCustomer:
     out: AccountCustomer = {}  # type: ignore[typeddict-item]
     if data.get("Industry") is not None:
         out["industry"] = data["Industry"]
@@ -61,14 +61,14 @@ def deserialize_aws_json_1_0(data: dict) -> AccountCustomer:
         import capo_partnercentral_selling.types.country_code
 
         out["country_code"] = (
-            capo_partnercentral_selling.types.country_code.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.country_code._deserialize_aws_json_1_0(
                 data["CountryCode"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AccountCustomer) -> dict[str, Any]:
+def _redact_sensitive(value: AccountCustomer) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "company_name" in value:
         out["company_name"] = "*** Sensitive Data Redacted ***"

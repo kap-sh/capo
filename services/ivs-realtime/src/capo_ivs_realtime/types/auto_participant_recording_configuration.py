@@ -37,14 +37,14 @@ class AutoParticipantRecordingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoParticipantRecordingConfiguration) -> dict:
+def _serialize_json(value: AutoParticipantRecordingConfiguration) -> dict:
     out: dict = {}
     out["storageConfigurationArn"] = value["storage_configuration_arn"]
     if "media_types" in value:
         import capo_ivs_realtime.types.participant_recording_media_type_list
 
         out["mediaTypes"] = (
-            capo_ivs_realtime.types.participant_recording_media_type_list.serialize_json(
+            capo_ivs_realtime.types.participant_recording_media_type_list._serialize_json(
                 value["media_types"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_json(value: AutoParticipantRecordingConfiguration) -> dict:
         import capo_ivs_realtime.types.participant_thumbnail_configuration
 
         out["thumbnailConfiguration"] = (
-            capo_ivs_realtime.types.participant_thumbnail_configuration.serialize_json(
+            capo_ivs_realtime.types.participant_thumbnail_configuration._serialize_json(
                 value["thumbnail_configuration"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_json(value: AutoParticipantRecordingConfiguration) -> dict:
         import capo_ivs_realtime.types.participant_recording_hls_configuration
 
         out["hlsConfiguration"] = (
-            capo_ivs_realtime.types.participant_recording_hls_configuration.serialize_json(
+            capo_ivs_realtime.types.participant_recording_hls_configuration._serialize_json(
                 value["hls_configuration"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: AutoParticipantRecordingConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AutoParticipantRecordingConfiguration:
+def _deserialize_json(data: dict) -> AutoParticipantRecordingConfiguration:
     out: AutoParticipantRecordingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("storageConfigurationArn") is not None:
         out["storage_configuration_arn"] = data["storageConfigurationArn"]
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> AutoParticipantRecordingConfiguration:
         import capo_ivs_realtime.types.participant_recording_media_type_list
 
         out["media_types"] = (
-            capo_ivs_realtime.types.participant_recording_media_type_list.deserialize_json(
+            capo_ivs_realtime.types.participant_recording_media_type_list._deserialize_json(
                 data["mediaTypes"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> AutoParticipantRecordingConfiguration:
         import capo_ivs_realtime.types.participant_thumbnail_configuration
 
         out["thumbnail_configuration"] = (
-            capo_ivs_realtime.types.participant_thumbnail_configuration.deserialize_json(
+            capo_ivs_realtime.types.participant_thumbnail_configuration._deserialize_json(
                 data["thumbnailConfiguration"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> AutoParticipantRecordingConfiguration:
         import capo_ivs_realtime.types.participant_recording_hls_configuration
 
         out["hls_configuration"] = (
-            capo_ivs_realtime.types.participant_recording_hls_configuration.deserialize_json(
+            capo_ivs_realtime.types.participant_recording_hls_configuration._deserialize_json(
                 data["hlsConfiguration"]
             )
         )

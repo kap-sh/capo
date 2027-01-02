@@ -21,7 +21,7 @@ class LogFieldsListItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LogFieldsListItem:
+def _deserialize_aws_json_1_1(data: dict) -> LogFieldsListItem:
     out: LogFieldsListItem = {}  # type: ignore[typeddict-item]
     if data.get("logFieldName") is not None:
         out["log_field_name"] = data["logFieldName"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> LogFieldsListItem:
         import capo_cloudwatch_logs.types.log_field_type
 
         out["log_field_type"] = (
-            capo_cloudwatch_logs.types.log_field_type.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.log_field_type._deserialize_aws_json_1_1(
                 data["logFieldType"]
             )
         )

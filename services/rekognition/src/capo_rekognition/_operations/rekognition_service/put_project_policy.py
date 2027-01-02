@@ -39,47 +39,47 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_rekognition.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_rekognition.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_rekognition.errors.internal_server_error.InternalServerError.from_aws_json_1_1(
+            raise capo_rekognition.errors.internal_server_error.InternalServerError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_rekognition.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_rekognition.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidPolicyRevisionIdException":
-            raise capo_rekognition.errors.invalid_policy_revision_id_exception.InvalidPolicyRevisionIdException.from_aws_json_1_1(
+            raise capo_rekognition.errors.invalid_policy_revision_id_exception.InvalidPolicyRevisionIdException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_rekognition.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_rekognition.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "MalformedPolicyDocumentException":
-            raise capo_rekognition.errors.malformed_policy_document_exception.MalformedPolicyDocumentException.from_aws_json_1_1(
+            raise capo_rekognition.errors.malformed_policy_document_exception.MalformedPolicyDocumentException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ProvisionedThroughputExceededException":
-            raise capo_rekognition.errors.provisioned_throughput_exceeded_exception.ProvisionedThroughputExceededException.from_aws_json_1_1(
+            raise capo_rekognition.errors.provisioned_throughput_exceeded_exception.ProvisionedThroughputExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceAlreadyExistsException":
-            raise capo_rekognition.errors.resource_already_exists_exception.ResourceAlreadyExistsException.from_aws_json_1_1(
+            raise capo_rekognition.errors.resource_already_exists_exception.ResourceAlreadyExistsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_rekognition.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_rekognition.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_rekognition.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_aws_json_1_1(
+            raise capo_rekognition.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_rekognition.errors.throttling_exception.ThrottlingException.from_aws_json_1_1(
+            raise capo_rekognition.errors.throttling_exception.ThrottlingException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -90,7 +90,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_rekognition.types.put_project_policy_response.PutProjectPolicyResponse:
     out: capo_rekognition.types.put_project_policy_response.PutProjectPolicyResponse = (
-        capo_rekognition.types.put_project_policy_response.deserialize_aws_json_1_1(
+        capo_rekognition.types.put_project_policy_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -101,7 +101,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_rekognition.types.put_project_policy_response.PutProjectPolicyResponse:
     out: capo_rekognition.types.put_project_policy_response.PutProjectPolicyResponse = (
-        capo_rekognition.types.put_project_policy_response.deserialize_aws_json_1_1(
+        capo_rekognition.types.put_project_policy_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -153,7 +153,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "RekognitionService.PutProjectPolicy"
     body: bytes | None = json.dumps(
-        capo_rekognition.types.put_project_policy_request.serialize_aws_json_1_1(
+        capo_rekognition.types.put_project_policy_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

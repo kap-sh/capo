@@ -21,7 +21,7 @@ class GeoMosaicConfigInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeoMosaicConfigInput) -> dict:
+def _serialize_json(value: GeoMosaicConfigInput) -> dict:
     out: dict = {}
     if "algorithm_name" in value:
         out["AlgorithmName"] = value["algorithm_name"]
@@ -29,14 +29,14 @@ def serialize_json(value: GeoMosaicConfigInput) -> dict:
         import capo_sagemaker_geospatial.types.string_list_input
 
         out["TargetBands"] = (
-            capo_sagemaker_geospatial.types.string_list_input.serialize_json(
+            capo_sagemaker_geospatial.types.string_list_input._serialize_json(
                 value["target_bands"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GeoMosaicConfigInput:
+def _deserialize_json(data: dict) -> GeoMosaicConfigInput:
     out: GeoMosaicConfigInput = {}  # type: ignore[typeddict-item]
     if data.get("AlgorithmName") is not None:
         out["algorithm_name"] = data["AlgorithmName"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> GeoMosaicConfigInput:
         import capo_sagemaker_geospatial.types.string_list_input
 
         out["target_bands"] = (
-            capo_sagemaker_geospatial.types.string_list_input.deserialize_json(
+            capo_sagemaker_geospatial.types.string_list_input._deserialize_json(
                 data["TargetBands"]
             )
         )

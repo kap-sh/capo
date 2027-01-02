@@ -19,13 +19,13 @@ class ListSourceUploadsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSourceUploadsResponse:
+def _deserialize_json(data: dict) -> ListSourceUploadsResponse:
     out: ListSourceUploadsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SourceUploads") is not None:
         import capo_amplifygen3.types.source_upload_summary_list
 
         out["source_uploads"] = (
-            capo_amplifygen3.types.source_upload_summary_list.deserialize_json(
+            capo_amplifygen3.types.source_upload_summary_list._deserialize_json(
                 data["SourceUploads"]
             )
         )

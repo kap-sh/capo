@@ -9,5 +9,5 @@ Owners: TypeAlias = list["capo_codeguru_reviewer.types.owner.Owner"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Owners) -> list:
+def _serialize_json(value: Owners) -> list:
     return list(value)

@@ -25,7 +25,7 @@ class StartExperimentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartExperimentRequest) -> dict:
+def _serialize_json(value: StartExperimentRequest) -> dict:
     out: dict = {}
     out["clientToken"] = value["client_token"]
     out["experimentTemplateId"] = value["experiment_template_id"]
@@ -33,12 +33,12 @@ def serialize_json(value: StartExperimentRequest) -> dict:
         import capo_fis.types.start_experiment_experiment_options_input
 
         out["experimentOptions"] = (
-            capo_fis.types.start_experiment_experiment_options_input.serialize_json(
+            capo_fis.types.start_experiment_experiment_options_input._serialize_json(
                 value["experiment_options"]
             )
         )
     if "tags" in value:
         import capo_fis.types.tag_map
 
-        out["tags"] = capo_fis.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_fis.types.tag_map._serialize_json(value["tags"])
     return out

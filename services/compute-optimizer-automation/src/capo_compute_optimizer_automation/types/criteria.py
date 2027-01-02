@@ -47,13 +47,13 @@ class Criteria(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Criteria) -> dict:
+def _serialize_aws_json_1_0(value: Criteria) -> dict:
     out: dict = {}
     if "region" in value:
         import capo_compute_optimizer_automation.types.string_criteria_condition_list
 
         out["region"] = (
-            capo_compute_optimizer_automation.types.string_criteria_condition_list.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.string_criteria_condition_list._serialize_aws_json_1_0(
                 value["region"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_0(value: Criteria) -> dict:
         import capo_compute_optimizer_automation.types.string_criteria_condition_list
 
         out["resourceArn"] = (
-            capo_compute_optimizer_automation.types.string_criteria_condition_list.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.string_criteria_condition_list._serialize_aws_json_1_0(
                 value["resource_arn"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_0(value: Criteria) -> dict:
         import capo_compute_optimizer_automation.types.string_criteria_condition_list
 
         out["ebsVolumeType"] = (
-            capo_compute_optimizer_automation.types.string_criteria_condition_list.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.string_criteria_condition_list._serialize_aws_json_1_0(
                 value["ebs_volume_type"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_aws_json_1_0(value: Criteria) -> dict:
         import capo_compute_optimizer_automation.types.integer_criteria_condition_list
 
         out["ebsVolumeSizeInGib"] = (
-            capo_compute_optimizer_automation.types.integer_criteria_condition_list.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.integer_criteria_condition_list._serialize_aws_json_1_0(
                 value["ebs_volume_size_in_gib"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_aws_json_1_0(value: Criteria) -> dict:
         import capo_compute_optimizer_automation.types.double_criteria_condition_list
 
         out["estimatedMonthlySavings"] = (
-            capo_compute_optimizer_automation.types.double_criteria_condition_list.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.double_criteria_condition_list._serialize_aws_json_1_0(
                 value["estimated_monthly_savings"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_aws_json_1_0(value: Criteria) -> dict:
         import capo_compute_optimizer_automation.types.resource_tags_criteria_condition_list
 
         out["resourceTag"] = (
-            capo_compute_optimizer_automation.types.resource_tags_criteria_condition_list.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.resource_tags_criteria_condition_list._serialize_aws_json_1_0(
                 value["resource_tag"]
             )
         )
@@ -101,7 +101,7 @@ def serialize_aws_json_1_0(value: Criteria) -> dict:
         import capo_compute_optimizer_automation.types.integer_criteria_condition_list
 
         out["lookBackPeriodInDays"] = (
-            capo_compute_optimizer_automation.types.integer_criteria_condition_list.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.integer_criteria_condition_list._serialize_aws_json_1_0(
                 value["look_back_period_in_days"]
             )
         )
@@ -109,20 +109,20 @@ def serialize_aws_json_1_0(value: Criteria) -> dict:
         import capo_compute_optimizer_automation.types.string_criteria_condition_list
 
         out["restartNeeded"] = (
-            capo_compute_optimizer_automation.types.string_criteria_condition_list.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.string_criteria_condition_list._serialize_aws_json_1_0(
                 value["restart_needed"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Criteria:
+def _deserialize_aws_json_1_0(data: dict) -> Criteria:
     out: Criteria = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:
         import capo_compute_optimizer_automation.types.string_criteria_condition_list
 
         out["region"] = (
-            capo_compute_optimizer_automation.types.string_criteria_condition_list.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.string_criteria_condition_list._deserialize_aws_json_1_0(
                 data["region"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_aws_json_1_0(data: dict) -> Criteria:
         import capo_compute_optimizer_automation.types.string_criteria_condition_list
 
         out["resource_arn"] = (
-            capo_compute_optimizer_automation.types.string_criteria_condition_list.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.string_criteria_condition_list._deserialize_aws_json_1_0(
                 data["resourceArn"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_0(data: dict) -> Criteria:
         import capo_compute_optimizer_automation.types.string_criteria_condition_list
 
         out["ebs_volume_type"] = (
-            capo_compute_optimizer_automation.types.string_criteria_condition_list.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.string_criteria_condition_list._deserialize_aws_json_1_0(
                 data["ebsVolumeType"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_aws_json_1_0(data: dict) -> Criteria:
         import capo_compute_optimizer_automation.types.integer_criteria_condition_list
 
         out["ebs_volume_size_in_gib"] = (
-            capo_compute_optimizer_automation.types.integer_criteria_condition_list.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.integer_criteria_condition_list._deserialize_aws_json_1_0(
                 data["ebsVolumeSizeInGib"]
             )
         )
@@ -154,7 +154,7 @@ def deserialize_aws_json_1_0(data: dict) -> Criteria:
         import capo_compute_optimizer_automation.types.double_criteria_condition_list
 
         out["estimated_monthly_savings"] = (
-            capo_compute_optimizer_automation.types.double_criteria_condition_list.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.double_criteria_condition_list._deserialize_aws_json_1_0(
                 data["estimatedMonthlySavings"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_aws_json_1_0(data: dict) -> Criteria:
         import capo_compute_optimizer_automation.types.resource_tags_criteria_condition_list
 
         out["resource_tag"] = (
-            capo_compute_optimizer_automation.types.resource_tags_criteria_condition_list.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.resource_tags_criteria_condition_list._deserialize_aws_json_1_0(
                 data["resourceTag"]
             )
         )
@@ -170,7 +170,7 @@ def deserialize_aws_json_1_0(data: dict) -> Criteria:
         import capo_compute_optimizer_automation.types.integer_criteria_condition_list
 
         out["look_back_period_in_days"] = (
-            capo_compute_optimizer_automation.types.integer_criteria_condition_list.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.integer_criteria_condition_list._deserialize_aws_json_1_0(
                 data["lookBackPeriodInDays"]
             )
         )
@@ -178,7 +178,7 @@ def deserialize_aws_json_1_0(data: dict) -> Criteria:
         import capo_compute_optimizer_automation.types.string_criteria_condition_list
 
         out["restart_needed"] = (
-            capo_compute_optimizer_automation.types.string_criteria_condition_list.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.string_criteria_condition_list._deserialize_aws_json_1_0(
                 data["restartNeeded"]
             )
         )
@@ -186,13 +186,13 @@ def deserialize_aws_json_1_0(data: dict) -> Criteria:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Criteria) -> dict:
+def _serialize_cbor(value: Criteria) -> dict:
     out: dict = {}
     if "region" in value:
         import capo_compute_optimizer_automation.types.string_criteria_condition_list
 
         out["region"] = (
-            capo_compute_optimizer_automation.types.string_criteria_condition_list.serialize_cbor(
+            capo_compute_optimizer_automation.types.string_criteria_condition_list._serialize_cbor(
                 value["region"]
             )
         )
@@ -200,7 +200,7 @@ def serialize_cbor(value: Criteria) -> dict:
         import capo_compute_optimizer_automation.types.string_criteria_condition_list
 
         out["resourceArn"] = (
-            capo_compute_optimizer_automation.types.string_criteria_condition_list.serialize_cbor(
+            capo_compute_optimizer_automation.types.string_criteria_condition_list._serialize_cbor(
                 value["resource_arn"]
             )
         )
@@ -208,7 +208,7 @@ def serialize_cbor(value: Criteria) -> dict:
         import capo_compute_optimizer_automation.types.string_criteria_condition_list
 
         out["ebsVolumeType"] = (
-            capo_compute_optimizer_automation.types.string_criteria_condition_list.serialize_cbor(
+            capo_compute_optimizer_automation.types.string_criteria_condition_list._serialize_cbor(
                 value["ebs_volume_type"]
             )
         )
@@ -216,7 +216,7 @@ def serialize_cbor(value: Criteria) -> dict:
         import capo_compute_optimizer_automation.types.integer_criteria_condition_list
 
         out["ebsVolumeSizeInGib"] = (
-            capo_compute_optimizer_automation.types.integer_criteria_condition_list.serialize_cbor(
+            capo_compute_optimizer_automation.types.integer_criteria_condition_list._serialize_cbor(
                 value["ebs_volume_size_in_gib"]
             )
         )
@@ -224,7 +224,7 @@ def serialize_cbor(value: Criteria) -> dict:
         import capo_compute_optimizer_automation.types.double_criteria_condition_list
 
         out["estimatedMonthlySavings"] = (
-            capo_compute_optimizer_automation.types.double_criteria_condition_list.serialize_cbor(
+            capo_compute_optimizer_automation.types.double_criteria_condition_list._serialize_cbor(
                 value["estimated_monthly_savings"]
             )
         )
@@ -232,7 +232,7 @@ def serialize_cbor(value: Criteria) -> dict:
         import capo_compute_optimizer_automation.types.resource_tags_criteria_condition_list
 
         out["resourceTag"] = (
-            capo_compute_optimizer_automation.types.resource_tags_criteria_condition_list.serialize_cbor(
+            capo_compute_optimizer_automation.types.resource_tags_criteria_condition_list._serialize_cbor(
                 value["resource_tag"]
             )
         )
@@ -240,7 +240,7 @@ def serialize_cbor(value: Criteria) -> dict:
         import capo_compute_optimizer_automation.types.integer_criteria_condition_list
 
         out["lookBackPeriodInDays"] = (
-            capo_compute_optimizer_automation.types.integer_criteria_condition_list.serialize_cbor(
+            capo_compute_optimizer_automation.types.integer_criteria_condition_list._serialize_cbor(
                 value["look_back_period_in_days"]
             )
         )
@@ -248,20 +248,20 @@ def serialize_cbor(value: Criteria) -> dict:
         import capo_compute_optimizer_automation.types.string_criteria_condition_list
 
         out["restartNeeded"] = (
-            capo_compute_optimizer_automation.types.string_criteria_condition_list.serialize_cbor(
+            capo_compute_optimizer_automation.types.string_criteria_condition_list._serialize_cbor(
                 value["restart_needed"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> Criteria:
+def _deserialize_cbor(data: dict) -> Criteria:
     out: Criteria = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:
         import capo_compute_optimizer_automation.types.string_criteria_condition_list
 
         out["region"] = (
-            capo_compute_optimizer_automation.types.string_criteria_condition_list.deserialize_cbor(
+            capo_compute_optimizer_automation.types.string_criteria_condition_list._deserialize_cbor(
                 data["region"]
             )
         )
@@ -269,7 +269,7 @@ def deserialize_cbor(data: dict) -> Criteria:
         import capo_compute_optimizer_automation.types.string_criteria_condition_list
 
         out["resource_arn"] = (
-            capo_compute_optimizer_automation.types.string_criteria_condition_list.deserialize_cbor(
+            capo_compute_optimizer_automation.types.string_criteria_condition_list._deserialize_cbor(
                 data["resourceArn"]
             )
         )
@@ -277,7 +277,7 @@ def deserialize_cbor(data: dict) -> Criteria:
         import capo_compute_optimizer_automation.types.string_criteria_condition_list
 
         out["ebs_volume_type"] = (
-            capo_compute_optimizer_automation.types.string_criteria_condition_list.deserialize_cbor(
+            capo_compute_optimizer_automation.types.string_criteria_condition_list._deserialize_cbor(
                 data["ebsVolumeType"]
             )
         )
@@ -285,7 +285,7 @@ def deserialize_cbor(data: dict) -> Criteria:
         import capo_compute_optimizer_automation.types.integer_criteria_condition_list
 
         out["ebs_volume_size_in_gib"] = (
-            capo_compute_optimizer_automation.types.integer_criteria_condition_list.deserialize_cbor(
+            capo_compute_optimizer_automation.types.integer_criteria_condition_list._deserialize_cbor(
                 data["ebsVolumeSizeInGib"]
             )
         )
@@ -293,7 +293,7 @@ def deserialize_cbor(data: dict) -> Criteria:
         import capo_compute_optimizer_automation.types.double_criteria_condition_list
 
         out["estimated_monthly_savings"] = (
-            capo_compute_optimizer_automation.types.double_criteria_condition_list.deserialize_cbor(
+            capo_compute_optimizer_automation.types.double_criteria_condition_list._deserialize_cbor(
                 data["estimatedMonthlySavings"]
             )
         )
@@ -301,7 +301,7 @@ def deserialize_cbor(data: dict) -> Criteria:
         import capo_compute_optimizer_automation.types.resource_tags_criteria_condition_list
 
         out["resource_tag"] = (
-            capo_compute_optimizer_automation.types.resource_tags_criteria_condition_list.deserialize_cbor(
+            capo_compute_optimizer_automation.types.resource_tags_criteria_condition_list._deserialize_cbor(
                 data["resourceTag"]
             )
         )
@@ -309,7 +309,7 @@ def deserialize_cbor(data: dict) -> Criteria:
         import capo_compute_optimizer_automation.types.integer_criteria_condition_list
 
         out["look_back_period_in_days"] = (
-            capo_compute_optimizer_automation.types.integer_criteria_condition_list.deserialize_cbor(
+            capo_compute_optimizer_automation.types.integer_criteria_condition_list._deserialize_cbor(
                 data["lookBackPeriodInDays"]
             )
         )
@@ -317,7 +317,7 @@ def deserialize_cbor(data: dict) -> Criteria:
         import capo_compute_optimizer_automation.types.string_criteria_condition_list
 
         out["restart_needed"] = (
-            capo_compute_optimizer_automation.types.string_criteria_condition_list.deserialize_cbor(
+            capo_compute_optimizer_automation.types.string_criteria_condition_list._deserialize_cbor(
                 data["restartNeeded"]
             )
         )

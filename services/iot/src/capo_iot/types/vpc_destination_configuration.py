@@ -23,15 +23,17 @@ class VpcDestinationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcDestinationConfiguration) -> dict:
+def _serialize_json(value: VpcDestinationConfiguration) -> dict:
     out: dict = {}
     import capo_iot.types.subnet_id_list
 
-    out["subnetIds"] = capo_iot.types.subnet_id_list.serialize_json(value["subnet_ids"])
+    out["subnetIds"] = capo_iot.types.subnet_id_list._serialize_json(
+        value["subnet_ids"]
+    )
     if "security_groups" in value:
         import capo_iot.types.security_group_list
 
-        out["securityGroups"] = capo_iot.types.security_group_list.serialize_json(
+        out["securityGroups"] = capo_iot.types.security_group_list._serialize_json(
             value["security_groups"]
         )
     out["vpcId"] = value["vpc_id"]

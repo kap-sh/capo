@@ -10,9 +10,9 @@ AppInstanceUserEndpointType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppInstanceUserEndpointType) -> str:
+def _serialize_json(value: AppInstanceUserEndpointType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AppInstanceUserEndpointType:
+def _deserialize_json(data: str) -> AppInstanceUserEndpointType:
     return cast(AppInstanceUserEndpointType, data)

@@ -11,9 +11,9 @@ ColumnLevelPermissionRuleColumnNameList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnLevelPermissionRuleColumnNameList) -> list:
+def _serialize_json(value: ColumnLevelPermissionRuleColumnNameList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ColumnLevelPermissionRuleColumnNameList:
+def _deserialize_json(data: list) -> ColumnLevelPermissionRuleColumnNameList:
     return [item for item in data if item is not None]

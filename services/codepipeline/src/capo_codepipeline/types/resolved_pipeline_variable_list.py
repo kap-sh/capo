@@ -11,7 +11,7 @@ ResolvedPipelineVariableList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ResolvedPipelineVariableList:
+def _deserialize_aws_json_1_1(data: list) -> ResolvedPipelineVariableList:
     import capo_codepipeline.types.resolved_pipeline_variable
 
     out: ResolvedPipelineVariableList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ResolvedPipelineVariableList:
         if item is None:
             continue
         out.append(
-            capo_codepipeline.types.resolved_pipeline_variable.deserialize_aws_json_1_1(
+            capo_codepipeline.types.resolved_pipeline_variable._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> ResolvedPipelineVariableList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ResolvedPipelineVariableList:
+def _deserialize_cbor(data: list) -> ResolvedPipelineVariableList:
     import capo_codepipeline.types.resolved_pipeline_variable
 
     out: ResolvedPipelineVariableList = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> ResolvedPipelineVariableList:
         if item is None:
             continue
         out.append(
-            capo_codepipeline.types.resolved_pipeline_variable.deserialize_cbor(item)
+            capo_codepipeline.types.resolved_pipeline_variable._deserialize_cbor(item)
         )
     return out

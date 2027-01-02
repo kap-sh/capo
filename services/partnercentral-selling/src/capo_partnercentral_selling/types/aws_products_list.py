@@ -11,7 +11,7 @@ AwsProductsList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> AwsProductsList:
+def _deserialize_aws_json_1_0(data: list) -> AwsProductsList:
     import capo_partnercentral_selling.types.aws_product_details
 
     out: AwsProductsList = []
@@ -19,17 +19,17 @@ def deserialize_aws_json_1_0(data: list) -> AwsProductsList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_selling.types.aws_product_details.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aws_product_details._deserialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: AwsProductsList) -> list[Any]:
+def _redact_sensitive(value: AwsProductsList) -> list[Any]:
     import capo_partnercentral_selling.types.aws_product_details
 
     return [
-        capo_partnercentral_selling.types.aws_product_details.redact_sensitive(item)
+        capo_partnercentral_selling.types.aws_product_details._redact_sensitive(item)
         for item in value
     ]

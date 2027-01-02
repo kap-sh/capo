@@ -14,7 +14,7 @@ class GetSystemTableRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSystemTableRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetSystemTableRequest) -> dict:
     out: dict = {}
     out["SystemTableType"] = value["system_table_type"]
     return out

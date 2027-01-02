@@ -46,7 +46,7 @@ class DirectConnectGatewayAttachment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DirectConnectGatewayAttachment:
+def _deserialize_aws_json_1_1(data: dict) -> DirectConnectGatewayAttachment:
     out: DirectConnectGatewayAttachment = {}  # type: ignore[typeddict-item]
     if data.get("directConnectGatewayId") is not None:
         out["direct_connect_gateway_id"] = data["directConnectGatewayId"]
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> DirectConnectGatewayAttachment:
         import capo_direct_connect.types.direct_connect_gateway_attachment_state
 
         out["attachment_state"] = (
-            capo_direct_connect.types.direct_connect_gateway_attachment_state.deserialize_aws_json_1_1(
+            capo_direct_connect.types.direct_connect_gateway_attachment_state._deserialize_aws_json_1_1(
                 data["attachmentState"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> DirectConnectGatewayAttachment:
         import capo_direct_connect.types.direct_connect_gateway_attachment_type
 
         out["attachment_type"] = (
-            capo_direct_connect.types.direct_connect_gateway_attachment_type.deserialize_aws_json_1_1(
+            capo_direct_connect.types.direct_connect_gateway_attachment_type._deserialize_aws_json_1_1(
                 data["attachmentType"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> DirectConnectGatewayAttachment:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DirectConnectGatewayAttachment:
+def _deserialize_cbor(data: dict) -> DirectConnectGatewayAttachment:
     out: DirectConnectGatewayAttachment = {}  # type: ignore[typeddict-item]
     if data.get("directConnectGatewayId") is not None:
         out["direct_connect_gateway_id"] = data["directConnectGatewayId"]
@@ -92,7 +92,7 @@ def deserialize_cbor(data: dict) -> DirectConnectGatewayAttachment:
         import capo_direct_connect.types.direct_connect_gateway_attachment_state
 
         out["attachment_state"] = (
-            capo_direct_connect.types.direct_connect_gateway_attachment_state.deserialize_cbor(
+            capo_direct_connect.types.direct_connect_gateway_attachment_state._deserialize_cbor(
                 data["attachmentState"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_cbor(data: dict) -> DirectConnectGatewayAttachment:
         import capo_direct_connect.types.direct_connect_gateway_attachment_type
 
         out["attachment_type"] = (
-            capo_direct_connect.types.direct_connect_gateway_attachment_type.deserialize_cbor(
+            capo_direct_connect.types.direct_connect_gateway_attachment_type._deserialize_cbor(
                 data["attachmentType"]
             )
         )

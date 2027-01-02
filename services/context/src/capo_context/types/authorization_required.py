@@ -19,7 +19,7 @@ class AuthorizationRequired(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AuthorizationRequired:
+def _deserialize_cbor(data: dict) -> AuthorizationRequired:
     out: AuthorizationRequired = {}  # type: ignore[typeddict-item]
     if data.get("authorizationUrl") is not None:
         out["authorization_url"] = data["authorizationUrl"]
@@ -30,7 +30,7 @@ def deserialize_cbor(data: dict) -> AuthorizationRequired:
     return out
 
 
-def redact_sensitive(value: AuthorizationRequired) -> dict[str, Any]:
+def _redact_sensitive(value: AuthorizationRequired) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authorization_url" in value:
         out["authorization_url"] = "*** Sensitive Data Redacted ***"

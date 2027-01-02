@@ -9,7 +9,7 @@ class AntennaDemodDecodeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AntennaDemodDecodeDetails:
+def _deserialize_json(data: dict) -> AntennaDemodDecodeDetails:
     out: AntennaDemodDecodeDetails = {}  # type: ignore[typeddict-item]
     if data.get("outputNode") is not None:
         out["output_node"] = data["outputNode"]

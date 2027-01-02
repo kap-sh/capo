@@ -8,6 +8,6 @@ class DeleteEnvironmentBlueprintConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteEnvironmentBlueprintConfigurationOutput:
+def _deserialize_json(data: dict) -> DeleteEnvironmentBlueprintConfigurationOutput:
     out: DeleteEnvironmentBlueprintConfigurationOutput = {}  # type: ignore[typeddict-item]
     return out

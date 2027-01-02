@@ -23,6 +23,6 @@ class ListRoutingProfileQueuesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRoutingProfileQueuesRequest) -> dict:
+def _serialize_json(value: ListRoutingProfileQueuesRequest) -> dict:
     out: dict = {}
     return out

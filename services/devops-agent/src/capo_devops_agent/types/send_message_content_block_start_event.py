@@ -21,7 +21,7 @@ class SendMessageContentBlockStartEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SendMessageContentBlockStartEvent:
+def _deserialize_json(data: dict) -> SendMessageContentBlockStartEvent:
     out: SendMessageContentBlockStartEvent = {}  # type: ignore[typeddict-item]
     if data.get("index") is not None:
         out["index"] = data["index"]
@@ -36,10 +36,10 @@ def deserialize_json(data: dict) -> SendMessageContentBlockStartEvent:
     return out
 
 
-def deserialize_event_json(message: Message) -> SendMessageContentBlockStartEvent:
+def _deserialize_event_json(message: Message) -> SendMessageContentBlockStartEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: SendMessageContentBlockStartEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

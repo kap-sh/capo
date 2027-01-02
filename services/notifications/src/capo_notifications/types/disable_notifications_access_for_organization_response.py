@@ -8,6 +8,6 @@ class DisableNotificationsAccessForOrganizationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisableNotificationsAccessForOrganizationResponse:
+def _deserialize_json(data: dict) -> DisableNotificationsAccessForOrganizationResponse:
     out: DisableNotificationsAccessForOrganizationResponse = {}  # type: ignore[typeddict-item]
     return out

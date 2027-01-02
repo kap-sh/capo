@@ -11,19 +11,19 @@ ClusterNodesList: TypeAlias = list["capo_redshift.types.cluster_node.ClusterNode
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ClusterNodesList:
+def _deserialize_query(el: Element) -> ClusterNodesList:
     import capo_redshift.types.cluster_node
 
     out: ClusterNodesList = []
     for child in el.findall("member"):
-        out.append(capo_redshift.types.cluster_node.deserialize_query(child))
+        out.append(capo_redshift.types.cluster_node._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ClusterNodesList:
+def _deserialize_query_flat(parent: Element, tag: str) -> ClusterNodesList:
     import capo_redshift.types.cluster_node
 
     out: ClusterNodesList = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.cluster_node.deserialize_query(child))
+        out.append(capo_redshift.types.cluster_node._deserialize_query(child))
     return out

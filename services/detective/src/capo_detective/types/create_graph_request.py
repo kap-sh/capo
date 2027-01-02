@@ -14,10 +14,10 @@ class CreateGraphRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateGraphRequest) -> dict:
+def _serialize_json(value: CreateGraphRequest) -> dict:
     out: dict = {}
     if "tags" in value:
         import capo_detective.types.tag_map
 
-        out["Tags"] = capo_detective.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_detective.types.tag_map._serialize_json(value["tags"])
     return out

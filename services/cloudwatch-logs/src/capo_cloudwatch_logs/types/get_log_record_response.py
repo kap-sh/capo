@@ -14,13 +14,13 @@ class GetLogRecordResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetLogRecordResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetLogRecordResponse:
     out: GetLogRecordResponse = {}  # type: ignore[typeddict-item]
     if data.get("logRecord") is not None:
         import capo_cloudwatch_logs.types.log_record
 
         out["log_record"] = (
-            capo_cloudwatch_logs.types.log_record.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.log_record._deserialize_aws_json_1_1(
                 data["logRecord"]
             )
         )

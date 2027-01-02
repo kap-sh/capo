@@ -41,27 +41,27 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ConcurrentModification":
-            raise capo_iam.errors.concurrent_modification_exception.ConcurrentModificationException.from_query(
+            raise capo_iam.errors.concurrent_modification_exception.ConcurrentModificationException._from_query(
                 error_el, message, response=response
             )
         case "EntityAlreadyExists":
-            raise capo_iam.errors.entity_already_exists_exception.EntityAlreadyExistsException.from_query(
+            raise capo_iam.errors.entity_already_exists_exception.EntityAlreadyExistsException._from_query(
                 error_el, message, response=response
             )
         case "InvalidInput":
-            raise capo_iam.errors.invalid_input_exception.InvalidInputException.from_query(
+            raise capo_iam.errors.invalid_input_exception.InvalidInputException._from_query(
                 error_el, message, response=response
             )
         case "LimitExceeded":
-            raise capo_iam.errors.limit_exceeded_exception.LimitExceededException.from_query(
+            raise capo_iam.errors.limit_exceeded_exception.LimitExceededException._from_query(
                 error_el, message, response=response
             )
         case "MalformedPolicyDocument":
-            raise capo_iam.errors.malformed_policy_document_exception.MalformedPolicyDocumentException.from_query(
+            raise capo_iam.errors.malformed_policy_document_exception.MalformedPolicyDocumentException._from_query(
                 error_el, message, response=response
             )
         case "ServiceFailure":
-            raise capo_iam.errors.service_failure_exception.ServiceFailureException.from_query(
+            raise capo_iam.errors.service_failure_exception.ServiceFailureException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -74,7 +74,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("CreatePolicyResult")
     out: capo_iam.types.create_policy_response.CreatePolicyResponse = (
-        capo_iam.types.create_policy_response.deserialize_query(
+        capo_iam.types.create_policy_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -87,7 +87,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("CreatePolicyResult")
     out: capo_iam.types.create_policy_response.CreatePolicyResponse = (
-        capo_iam.types.create_policy_response.deserialize_query(
+        capo_iam.types.create_policy_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -140,7 +140,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreatePolicy"))
     pairs.append(("Version", "2010-05-08"))
-    capo_iam.types.create_policy_request.serialize_query(input_, pairs, "")
+    capo_iam.types.create_policy_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

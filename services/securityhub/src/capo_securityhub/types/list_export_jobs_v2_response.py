@@ -17,12 +17,12 @@ class ListExportJobsV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListExportJobsV2Response:
+def _deserialize_json(data: dict) -> ListExportJobsV2Response:
     out: ListExportJobsV2Response = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_securityhub.types.export_summary_list
 
-        out["items"] = capo_securityhub.types.export_summary_list.deserialize_json(
+        out["items"] = capo_securityhub.types.export_summary_list._deserialize_json(
             data["Items"]
         )
     if data.get("NextToken") is not None:

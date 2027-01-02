@@ -11,24 +11,24 @@ GuardrailContextualGroundingFiltersConfig: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailContextualGroundingFiltersConfig) -> list:
+def _serialize_json(value: GuardrailContextualGroundingFiltersConfig) -> list:
     import capo_bedrock.types.guardrail_contextual_grounding_filter_config
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock.types.guardrail_contextual_grounding_filter_config.serialize_json(
+            capo_bedrock.types.guardrail_contextual_grounding_filter_config._serialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: GuardrailContextualGroundingFiltersConfig) -> list[Any]:
+def _redact_sensitive(value: GuardrailContextualGroundingFiltersConfig) -> list[Any]:
     import capo_bedrock.types.guardrail_contextual_grounding_filter_config
 
     return [
-        capo_bedrock.types.guardrail_contextual_grounding_filter_config.redact_sensitive(
+        capo_bedrock.types.guardrail_contextual_grounding_filter_config._redact_sensitive(
             item
         )
         for item in value

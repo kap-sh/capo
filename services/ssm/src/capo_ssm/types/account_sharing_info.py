@@ -19,7 +19,7 @@ class AccountSharingInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AccountSharingInfo:
+def _deserialize_aws_json_1_1(data: dict) -> AccountSharingInfo:
     out: AccountSharingInfo = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]

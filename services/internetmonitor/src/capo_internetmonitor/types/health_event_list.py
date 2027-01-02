@@ -9,12 +9,12 @@ HealthEventList: TypeAlias = list["capo_internetmonitor.types.health_event.Healt
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> HealthEventList:
+def _deserialize_json(data: list) -> HealthEventList:
     import capo_internetmonitor.types.health_event
 
     out: HealthEventList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_internetmonitor.types.health_event.deserialize_json(item))
+        out.append(capo_internetmonitor.types.health_event._deserialize_json(item))
     return out

@@ -19,13 +19,13 @@ class ListConnectorsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListConnectorsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListConnectorsResponse:
     out: ListConnectorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConnectorSummaries") is not None:
         import capo_config_service.types.connector_summaries
 
         out["connector_summaries"] = (
-            capo_config_service.types.connector_summaries.deserialize_aws_json_1_1(
+            capo_config_service.types.connector_summaries._deserialize_aws_json_1_1(
                 data["ConnectorSummaries"]
             )
         )

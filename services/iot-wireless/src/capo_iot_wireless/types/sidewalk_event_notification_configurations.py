@@ -16,26 +16,26 @@ class SidewalkEventNotificationConfigurations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SidewalkEventNotificationConfigurations) -> dict:
+def _serialize_json(value: SidewalkEventNotificationConfigurations) -> dict:
     out: dict = {}
     if "amazon_id_event_topic" in value:
         import capo_iot_wireless.types.event_notification_topic_status
 
         out["AmazonIdEventTopic"] = (
-            capo_iot_wireless.types.event_notification_topic_status.serialize_json(
+            capo_iot_wireless.types.event_notification_topic_status._serialize_json(
                 value["amazon_id_event_topic"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SidewalkEventNotificationConfigurations:
+def _deserialize_json(data: dict) -> SidewalkEventNotificationConfigurations:
     out: SidewalkEventNotificationConfigurations = {}  # type: ignore[typeddict-item]
     if data.get("AmazonIdEventTopic") is not None:
         import capo_iot_wireless.types.event_notification_topic_status
 
         out["amazon_id_event_topic"] = (
-            capo_iot_wireless.types.event_notification_topic_status.deserialize_json(
+            capo_iot_wireless.types.event_notification_topic_status._deserialize_json(
                 data["AmazonIdEventTopic"]
             )
         )

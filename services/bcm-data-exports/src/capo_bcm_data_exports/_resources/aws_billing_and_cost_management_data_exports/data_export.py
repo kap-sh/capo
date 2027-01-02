@@ -81,7 +81,7 @@ class DataExport:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateExport")
         )
         input_: capo_bcm_data_exports.types.create_export_request.CreateExportRequest = {
@@ -131,7 +131,7 @@ class DataExport:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetExport")
         )
         input_: capo_bcm_data_exports.types.get_export_request.GetExportRequest = {
@@ -181,7 +181,7 @@ class DataExport:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateExport")
         )
         input_: capo_bcm_data_exports.types.update_export_request.UpdateExportRequest = {
@@ -230,7 +230,7 @@ class DataExport:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteExport")
         )
         input_: capo_bcm_data_exports.types.delete_export_request.DeleteExportRequest = {
@@ -283,7 +283,7 @@ class DataExport:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListExports")
         )
         input_: capo_bcm_data_exports.types.list_exports_request.ListExportsRequest = {}
@@ -344,7 +344,7 @@ class AsyncDataExport:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateExport")
         )
         input_: capo_bcm_data_exports.types.create_export_request.CreateExportRequest = {
@@ -395,7 +395,7 @@ class AsyncDataExport:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetExport")
         )
         input_: capo_bcm_data_exports.types.get_export_request.GetExportRequest = {
@@ -446,7 +446,7 @@ class AsyncDataExport:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateExport")
         )
         input_: capo_bcm_data_exports.types.update_export_request.UpdateExportRequest = {
@@ -496,7 +496,7 @@ class AsyncDataExport:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteExport")
         )
         input_: capo_bcm_data_exports.types.delete_export_request.DeleteExportRequest = {
@@ -550,7 +550,7 @@ class AsyncDataExport:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListExports")
         )
         input_: capo_bcm_data_exports.types.list_exports_request.ListExportsRequest = {}

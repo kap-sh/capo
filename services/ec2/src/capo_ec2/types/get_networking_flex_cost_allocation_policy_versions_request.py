@@ -24,7 +24,7 @@ class GetNetworkingFlexCostAllocationPolicyVersionsRequest(TypedDict, closed=Tru
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: GetNetworkingFlexCostAllocationPolicyVersionsRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -35,7 +35,7 @@ def serialize_ec2_query(
     if "versions_to_include" in value:
         import capo_ec2.types.flex_cost_allocation_versions_to_include_list
 
-        capo_ec2.types.flex_cost_allocation_versions_to_include_list.serialize_ec2_query(
+        capo_ec2.types.flex_cost_allocation_versions_to_include_list._serialize_ec2_query(
             value["versions_to_include"], pairs, f"{key_prefix}VersionsToInclude"
         )
     if "dry_run" in value:

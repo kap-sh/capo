@@ -16,13 +16,13 @@ class ListPerformanceMonitorsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPerformanceMonitorsOutput:
+def _deserialize_json(data: dict) -> ListPerformanceMonitorsOutput:
     out: ListPerformanceMonitorsOutput = {}  # type: ignore[typeddict-item]
     if data.get("monitors") is not None:
         import capo_networkflowmonitor.types.performance_monitor_summary_list
 
         out["monitors"] = (
-            capo_networkflowmonitor.types.performance_monitor_summary_list.deserialize_json(
+            capo_networkflowmonitor.types.performance_monitor_summary_list._deserialize_json(
                 data["monitors"]
             )
         )

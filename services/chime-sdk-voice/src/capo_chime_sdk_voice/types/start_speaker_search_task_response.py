@@ -16,13 +16,13 @@ class StartSpeakerSearchTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartSpeakerSearchTaskResponse:
+def _deserialize_json(data: dict) -> StartSpeakerSearchTaskResponse:
     out: StartSpeakerSearchTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("SpeakerSearchTask") is not None:
         import capo_chime_sdk_voice.types.speaker_search_task
 
         out["speaker_search_task"] = (
-            capo_chime_sdk_voice.types.speaker_search_task.deserialize_json(
+            capo_chime_sdk_voice.types.speaker_search_task._deserialize_json(
                 data["SpeakerSearchTask"]
             )
         )

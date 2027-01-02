@@ -56,14 +56,14 @@ Constraint: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Constraint:
+def _deserialize_aws_json_1_1(data: dict) -> Constraint:
     if data.get("required") is not None:
         return {"required": data["required"]}
     elif data.get("type") is not None:
         import capo_appconfigcloudextension.types.type_constraint
 
         return {
-            "type": capo_appconfigcloudextension.types.type_constraint.deserialize_aws_json_1_1(
+            "type": capo_appconfigcloudextension.types.type_constraint._deserialize_aws_json_1_1(
                 data["type"]
             )
         }
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> Constraint:
         import capo_appconfigcloudextension.types.length_constraint
 
         return {
-            "length": capo_appconfigcloudextension.types.length_constraint.deserialize_aws_json_1_1(
+            "length": capo_appconfigcloudextension.types.length_constraint._deserialize_aws_json_1_1(
                 data["length"]
             )
         }
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> Constraint:
         import capo_appconfigcloudextension.types.range_constraint
 
         return {
-            "range": capo_appconfigcloudextension.types.range_constraint.deserialize_aws_json_1_1(
+            "range": capo_appconfigcloudextension.types.range_constraint._deserialize_aws_json_1_1(
                 data["range"]
             )
         }
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> Constraint:
         import capo_appconfigcloudextension.types.pattern_constraint
 
         return {
-            "pattern": capo_appconfigcloudextension.types.pattern_constraint.deserialize_aws_json_1_1(
+            "pattern": capo_appconfigcloudextension.types.pattern_constraint._deserialize_aws_json_1_1(
                 data["pattern"]
             )
         }
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> Constraint:
         import capo_appconfigcloudextension.types.enum_constraint
 
         return {
-            "enum": capo_appconfigcloudextension.types.enum_constraint.deserialize_aws_json_1_1(
+            "enum": capo_appconfigcloudextension.types.enum_constraint._deserialize_aws_json_1_1(
                 data["enum"]
             )
         }

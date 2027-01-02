@@ -19,13 +19,13 @@ class DocumentItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DocumentItem:
+def _deserialize_json(data: dict) -> DocumentItem:
     out: DocumentItem = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_marketplace_discovery.types.legal_document_type
 
         out["type"] = (
-            capo_marketplace_discovery.types.legal_document_type.deserialize_json(
+            capo_marketplace_discovery.types.legal_document_type._deserialize_json(
                 data["type"]
             )
         )

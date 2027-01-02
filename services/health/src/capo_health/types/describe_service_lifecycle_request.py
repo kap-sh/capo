@@ -24,13 +24,13 @@ class DescribeServiceLifecycleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeServiceLifecycleRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeServiceLifecycleRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_health.types.service_lifecycle_filter
 
         out["filter"] = (
-            capo_health.types.service_lifecycle_filter.serialize_aws_json_1_1(
+            capo_health.types.service_lifecycle_filter._serialize_aws_json_1_1(
                 value["filter"]
             )
         )
@@ -42,12 +42,12 @@ def serialize_aws_json_1_1(value: DescribeServiceLifecycleRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeServiceLifecycleRequest) -> dict:
+def _serialize_cbor(value: DescribeServiceLifecycleRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_health.types.service_lifecycle_filter
 
-        out["filter"] = capo_health.types.service_lifecycle_filter.serialize_cbor(
+        out["filter"] = capo_health.types.service_lifecycle_filter._serialize_cbor(
             value["filter"]
         )
     if "next_token" in value:

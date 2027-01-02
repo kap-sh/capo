@@ -33,15 +33,15 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidInput":
-            raise capo_route_53_domains.errors.invalid_input.InvalidInput.from_cbor(
+            raise capo_route_53_domains.errors.invalid_input.InvalidInput._from_cbor(
                 data, message, response=response
             )
         case "OperationLimitExceeded":
-            raise capo_route_53_domains.errors.operation_limit_exceeded.OperationLimitExceeded.from_cbor(
+            raise capo_route_53_domains.errors.operation_limit_exceeded.OperationLimitExceeded._from_cbor(
                 data, message, response=response
             )
         case "UnsupportedTLD":
-            raise capo_route_53_domains.errors.unsupported_tld.UnsupportedTLD.from_cbor(
+            raise capo_route_53_domains.errors.unsupported_tld.UnsupportedTLD._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_route_53_domains.types.get_contact_reachability_status_response.GetContactReachabilityStatusResponse:
-    out: capo_route_53_domains.types.get_contact_reachability_status_response.GetContactReachabilityStatusResponse = capo_route_53_domains.types.get_contact_reachability_status_response.deserialize_cbor(
+    out: capo_route_53_domains.types.get_contact_reachability_status_response.GetContactReachabilityStatusResponse = capo_route_53_domains.types.get_contact_reachability_status_response._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -60,7 +60,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53_domains.types.get_contact_reachability_status_response.GetContactReachabilityStatusResponse:
-    out: capo_route_53_domains.types.get_contact_reachability_status_response.GetContactReachabilityStatusResponse = capo_route_53_domains.types.get_contact_reachability_status_response.deserialize_cbor(
+    out: capo_route_53_domains.types.get_contact_reachability_status_response.GetContactReachabilityStatusResponse = capo_route_53_domains.types.get_contact_reachability_status_response._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -115,7 +115,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_route_53_domains.types.get_contact_reachability_status_request.serialize_cbor(
+        capo_route_53_domains.types.get_contact_reachability_status_request._serialize_cbor(
             input_
         )
     )

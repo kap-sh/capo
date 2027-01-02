@@ -13,7 +13,7 @@ class GetTelemetryQueryResultsRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetTelemetryQueryResultsRequest) -> dict:
+def _serialize_cbor(value: GetTelemetryQueryResultsRequest) -> dict:
     out: dict = {}
     out["queryId"] = value["query_id"]
     if "next_token" in value:

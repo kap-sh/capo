@@ -27,7 +27,7 @@ class RandomCutForestConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RandomCutForestConfiguration) -> dict:
+def _serialize_json(value: RandomCutForestConfiguration) -> dict:
     out: dict = {}
     out["query"] = value["query"]
     out["shingleSize"] = value.get("shingle_size", 8)
@@ -36,7 +36,7 @@ def serialize_json(value: RandomCutForestConfiguration) -> dict:
         import capo_amp.types.ignore_near_expected
 
         out["ignoreNearExpectedFromAbove"] = (
-            capo_amp.types.ignore_near_expected.serialize_json(
+            capo_amp.types.ignore_near_expected._serialize_json(
                 value["ignore_near_expected_from_above"]
             )
         )
@@ -44,14 +44,14 @@ def serialize_json(value: RandomCutForestConfiguration) -> dict:
         import capo_amp.types.ignore_near_expected
 
         out["ignoreNearExpectedFromBelow"] = (
-            capo_amp.types.ignore_near_expected.serialize_json(
+            capo_amp.types.ignore_near_expected._serialize_json(
                 value["ignore_near_expected_from_below"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RandomCutForestConfiguration:
+def _deserialize_json(data: dict) -> RandomCutForestConfiguration:
     out: RandomCutForestConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("query") is not None:
         out["query"] = data["query"]
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> RandomCutForestConfiguration:
         import capo_amp.types.ignore_near_expected
 
         out["ignore_near_expected_from_above"] = (
-            capo_amp.types.ignore_near_expected.deserialize_json(
+            capo_amp.types.ignore_near_expected._deserialize_json(
                 data["ignoreNearExpectedFromAbove"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> RandomCutForestConfiguration:
         import capo_amp.types.ignore_near_expected
 
         out["ignore_near_expected_from_below"] = (
-            capo_amp.types.ignore_near_expected.deserialize_json(
+            capo_amp.types.ignore_near_expected._deserialize_json(
                 data["ignoreNearExpectedFromBelow"]
             )
         )

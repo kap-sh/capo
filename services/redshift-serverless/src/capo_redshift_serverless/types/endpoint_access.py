@@ -40,7 +40,7 @@ class EndpointAccess(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EndpointAccess:
+def _deserialize_aws_json_1_1(data: dict) -> EndpointAccess:
     out: EndpointAccess = {}  # type: ignore[typeddict-item]
     if data.get("endpointName") is not None:
         out["endpoint_name"] = data["endpointName"]
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> EndpointAccess:
         import capo_redshift_serverless.types.subnet_id_list
 
         out["subnet_ids"] = (
-            capo_redshift_serverless.types.subnet_id_list.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.subnet_id_list._deserialize_aws_json_1_1(
                 data["subnetIds"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> EndpointAccess:
         import capo_redshift_serverless.types.vpc_security_group_membership_list
 
         out["vpc_security_groups"] = (
-            capo_redshift_serverless.types.vpc_security_group_membership_list.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.vpc_security_group_membership_list._deserialize_aws_json_1_1(
                 data["vpcSecurityGroups"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> EndpointAccess:
         import capo_redshift_serverless.types.vpc_endpoint
 
         out["vpc_endpoint"] = (
-            capo_redshift_serverless.types.vpc_endpoint.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.vpc_endpoint._deserialize_aws_json_1_1(
                 data["vpcEndpoint"]
             )
         )

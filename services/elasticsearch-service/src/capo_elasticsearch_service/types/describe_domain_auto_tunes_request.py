@@ -20,6 +20,6 @@ class DescribeDomainAutoTunesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDomainAutoTunesRequest) -> dict:
+def _serialize_json(value: DescribeDomainAutoTunesRequest) -> dict:
     out: dict = {}
     return out

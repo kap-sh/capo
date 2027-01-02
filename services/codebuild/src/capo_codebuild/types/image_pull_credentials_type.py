@@ -9,18 +9,18 @@ ImagePullCredentialsType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImagePullCredentialsType) -> str:
+def _serialize_aws_json_1_1(value: ImagePullCredentialsType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ImagePullCredentialsType:
+def _deserialize_aws_json_1_1(data: str) -> ImagePullCredentialsType:
     return cast(ImagePullCredentialsType, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ImagePullCredentialsType) -> str:
+def _serialize_cbor(value: ImagePullCredentialsType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> ImagePullCredentialsType:
+def _deserialize_cbor(data: str) -> ImagePullCredentialsType:
     return cast(ImagePullCredentialsType, data)

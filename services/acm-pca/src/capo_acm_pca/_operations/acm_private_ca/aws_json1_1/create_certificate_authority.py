@@ -39,19 +39,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidArgsException":
-            raise capo_acm_pca.errors.invalid_args_exception.InvalidArgsException.from_aws_json_1_1(
+            raise capo_acm_pca.errors.invalid_args_exception.InvalidArgsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidPolicyException":
-            raise capo_acm_pca.errors.invalid_policy_exception.InvalidPolicyException.from_aws_json_1_1(
+            raise capo_acm_pca.errors.invalid_policy_exception.InvalidPolicyException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidTagException":
-            raise capo_acm_pca.errors.invalid_tag_exception.InvalidTagException.from_aws_json_1_1(
+            raise capo_acm_pca.errors.invalid_tag_exception.InvalidTagException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_acm_pca.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_acm_pca.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -61,7 +61,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_acm_pca.types.create_certificate_authority_response.CreateCertificateAuthorityResponse:
-    out: capo_acm_pca.types.create_certificate_authority_response.CreateCertificateAuthorityResponse = capo_acm_pca.types.create_certificate_authority_response.deserialize_aws_json_1_1(
+    out: capo_acm_pca.types.create_certificate_authority_response.CreateCertificateAuthorityResponse = capo_acm_pca.types.create_certificate_authority_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -70,7 +70,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_acm_pca.types.create_certificate_authority_response.CreateCertificateAuthorityResponse:
-    out: capo_acm_pca.types.create_certificate_authority_response.CreateCertificateAuthorityResponse = capo_acm_pca.types.create_certificate_authority_response.deserialize_aws_json_1_1(
+    out: capo_acm_pca.types.create_certificate_authority_response.CreateCertificateAuthorityResponse = capo_acm_pca.types.create_certificate_authority_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -121,7 +121,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "ACMPrivateCA.CreateCertificateAuthority"
     body: bytes | None = json.dumps(
-        capo_acm_pca.types.create_certificate_authority_request.serialize_aws_json_1_1(
+        capo_acm_pca.types.create_certificate_authority_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

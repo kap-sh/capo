@@ -54,18 +54,18 @@ class SendChannelMessageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendChannelMessageRequest) -> dict:
+def _serialize_json(value: SendChannelMessageRequest) -> dict:
     out: dict = {}
     out["Content"] = value["content"]
     import capo_chime_sdk_messaging.types.channel_message_type
 
-    out["Type"] = capo_chime_sdk_messaging.types.channel_message_type.serialize_json(
+    out["Type"] = capo_chime_sdk_messaging.types.channel_message_type._serialize_json(
         value["type"]
     )
     import capo_chime_sdk_messaging.types.channel_message_persistence_type
 
     out["Persistence"] = (
-        capo_chime_sdk_messaging.types.channel_message_persistence_type.serialize_json(
+        capo_chime_sdk_messaging.types.channel_message_persistence_type._serialize_json(
             value["persistence"]
         )
     )
@@ -76,7 +76,7 @@ def serialize_json(value: SendChannelMessageRequest) -> dict:
         import capo_chime_sdk_messaging.types.push_notification_configuration
 
         out["PushNotification"] = (
-            capo_chime_sdk_messaging.types.push_notification_configuration.serialize_json(
+            capo_chime_sdk_messaging.types.push_notification_configuration._serialize_json(
                 value["push_notification"]
             )
         )
@@ -84,7 +84,7 @@ def serialize_json(value: SendChannelMessageRequest) -> dict:
         import capo_chime_sdk_messaging.types.message_attribute_map
 
         out["MessageAttributes"] = (
-            capo_chime_sdk_messaging.types.message_attribute_map.serialize_json(
+            capo_chime_sdk_messaging.types.message_attribute_map._serialize_json(
                 value["message_attributes"]
             )
         )
@@ -95,13 +95,13 @@ def serialize_json(value: SendChannelMessageRequest) -> dict:
     if "target" in value:
         import capo_chime_sdk_messaging.types.target_list
 
-        out["Target"] = capo_chime_sdk_messaging.types.target_list.serialize_json(
+        out["Target"] = capo_chime_sdk_messaging.types.target_list._serialize_json(
             value["target"]
         )
     return out
 
 
-def redact_sensitive(value: SendChannelMessageRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SendChannelMessageRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"
@@ -113,7 +113,7 @@ def redact_sensitive(value: SendChannelMessageRequest) -> dict[str, Any]:
         import capo_chime_sdk_messaging.types.push_notification_configuration
 
         out["push_notification"] = (
-            capo_chime_sdk_messaging.types.push_notification_configuration.redact_sensitive(
+            capo_chime_sdk_messaging.types.push_notification_configuration._redact_sensitive(
                 value["push_notification"]
             )
         )

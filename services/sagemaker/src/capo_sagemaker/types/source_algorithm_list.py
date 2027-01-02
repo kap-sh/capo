@@ -11,21 +11,23 @@ SourceAlgorithmList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SourceAlgorithmList) -> list:
+def _serialize_aws_json_1_1(value: SourceAlgorithmList) -> list:
     import capo_sagemaker.types.source_algorithm
 
     out: list = []
     for item in value:
-        out.append(capo_sagemaker.types.source_algorithm.serialize_aws_json_1_1(item))
+        out.append(capo_sagemaker.types.source_algorithm._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> SourceAlgorithmList:
+def _deserialize_aws_json_1_1(data: list) -> SourceAlgorithmList:
     import capo_sagemaker.types.source_algorithm
 
     out: SourceAlgorithmList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sagemaker.types.source_algorithm.deserialize_aws_json_1_1(item))
+        out.append(
+            capo_sagemaker.types.source_algorithm._deserialize_aws_json_1_1(item)
+        )
     return out

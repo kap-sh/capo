@@ -108,9 +108,9 @@ RedactionIdentifier: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedactionIdentifier) -> str:
+def _serialize_json(value: RedactionIdentifier) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RedactionIdentifier:
+def _deserialize_json(data: str) -> RedactionIdentifier:
     return cast(RedactionIdentifier, data)

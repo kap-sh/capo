@@ -24,7 +24,7 @@ class Phase(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Phase) -> dict:
+def _serialize_aws_json_1_1(value: Phase) -> dict:
     out: dict = {}
     if "initial_number_of_users" in value:
         out["InitialNumberOfUsers"] = value["initial_number_of_users"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: Phase) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Phase:
+def _deserialize_aws_json_1_1(data: dict) -> Phase:
     out: Phase = {}  # type: ignore[typeddict-item]
     if data.get("InitialNumberOfUsers") is not None:
         out["initial_number_of_users"] = data["InitialNumberOfUsers"]

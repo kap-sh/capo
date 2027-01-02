@@ -11,16 +11,16 @@ GlossaryUsageRestrictions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GlossaryUsageRestrictions) -> list:
+def _serialize_json(value: GlossaryUsageRestrictions) -> list:
     import capo_datazone.types.glossary_usage_restriction
 
     out: list = []
     for item in value:
-        out.append(capo_datazone.types.glossary_usage_restriction.serialize_json(item))
+        out.append(capo_datazone.types.glossary_usage_restriction._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> GlossaryUsageRestrictions:
+def _deserialize_json(data: list) -> GlossaryUsageRestrictions:
     import capo_datazone.types.glossary_usage_restriction
 
     out: GlossaryUsageRestrictions = []
@@ -28,6 +28,6 @@ def deserialize_json(data: list) -> GlossaryUsageRestrictions:
         if item is None:
             continue
         out.append(
-            capo_datazone.types.glossary_usage_restriction.deserialize_json(item)
+            capo_datazone.types.glossary_usage_restriction._deserialize_json(item)
         )
     return out

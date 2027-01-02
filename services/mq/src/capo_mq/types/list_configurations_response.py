@@ -22,12 +22,12 @@ class ListConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListConfigurationsResponse:
+def _deserialize_json(data: dict) -> ListConfigurationsResponse:
     out: ListConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("configurations") is not None:
         import capo_mq.types.__list_of_configuration
 
-        out["configurations"] = capo_mq.types.__list_of_configuration.deserialize_json(
+        out["configurations"] = capo_mq.types.__list_of_configuration._deserialize_json(
             data["configurations"]
         )
     if data.get("maxResults") is not None:

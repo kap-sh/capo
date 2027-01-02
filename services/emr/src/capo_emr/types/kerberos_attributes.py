@@ -30,7 +30,7 @@ class KerberosAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: KerberosAttributes) -> dict:
+def _serialize_aws_json_1_1(value: KerberosAttributes) -> dict:
     out: dict = {}
     if "realm" in value:
         out["Realm"] = value["realm"]
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: KerberosAttributes) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> KerberosAttributes:
+def _deserialize_aws_json_1_1(data: dict) -> KerberosAttributes:
     out: KerberosAttributes = {}  # type: ignore[typeddict-item]
     if data.get("Realm") is not None:
         out["realm"] = data["Realm"]

@@ -13,7 +13,7 @@ OperationIdentifierSet: TypeAlias = dict[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> OperationIdentifierSet:
+def _deserialize_cbor(data: dict) -> OperationIdentifierSet:
     out: OperationIdentifierSet = {}
     for key, value in data.items():
         if value is None:

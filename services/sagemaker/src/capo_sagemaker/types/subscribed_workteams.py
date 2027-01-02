@@ -11,7 +11,7 @@ SubscribedWorkteams: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SubscribedWorkteams:
+def _deserialize_aws_json_1_1(data: list) -> SubscribedWorkteams:
     import capo_sagemaker.types.subscribed_workteam
 
     out: SubscribedWorkteams = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> SubscribedWorkteams:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.subscribed_workteam.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.subscribed_workteam._deserialize_aws_json_1_1(item)
         )
     return out

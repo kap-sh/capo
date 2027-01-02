@@ -30,15 +30,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "NoSuchOrganizationConfigRuleException":
-            raise capo_config_service.errors.no_such_organization_config_rule_exception.NoSuchOrganizationConfigRuleException.from_aws_json_1_1(
+            raise capo_config_service.errors.no_such_organization_config_rule_exception.NoSuchOrganizationConfigRuleException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OrganizationAccessDeniedException":
-            raise capo_config_service.errors.organization_access_denied_exception.OrganizationAccessDeniedException.from_aws_json_1_1(
+            raise capo_config_service.errors.organization_access_denied_exception.OrganizationAccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceInUseException":
-            raise capo_config_service.errors.resource_in_use_exception.ResourceInUseException.from_aws_json_1_1(
+            raise capo_config_service.errors.resource_in_use_exception.ResourceInUseException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -90,7 +90,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "StarlingDoveService.DeleteOrganizationConfigRule"
     body: bytes | None = json.dumps(
-        capo_config_service.types.delete_organization_config_rule_request.serialize_aws_json_1_1(
+        capo_config_service.types.delete_organization_config_rule_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

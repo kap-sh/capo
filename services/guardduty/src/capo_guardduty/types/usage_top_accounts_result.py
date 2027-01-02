@@ -19,19 +19,19 @@ class UsageTopAccountsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UsageTopAccountsResult:
+def _deserialize_json(data: dict) -> UsageTopAccountsResult:
     out: UsageTopAccountsResult = {}  # type: ignore[typeddict-item]
     if data.get("feature") is not None:
         import capo_guardduty.types.usage_feature
 
-        out["feature"] = capo_guardduty.types.usage_feature.deserialize_json(
+        out["feature"] = capo_guardduty.types.usage_feature._deserialize_json(
             data["feature"]
         )
     if data.get("accounts") is not None:
         import capo_guardduty.types.usage_top_accounts_by_feature_list
 
         out["accounts"] = (
-            capo_guardduty.types.usage_top_accounts_by_feature_list.deserialize_json(
+            capo_guardduty.types.usage_top_accounts_by_feature_list._deserialize_json(
                 data["accounts"]
             )
         )

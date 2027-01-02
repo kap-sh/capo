@@ -11,12 +11,12 @@ ListOfTreatmentResource: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListOfTreatmentResource:
+def _deserialize_json(data: list) -> ListOfTreatmentResource:
     import capo_pinpoint.types.treatment_resource
 
     out: ListOfTreatmentResource = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_pinpoint.types.treatment_resource.deserialize_json(item))
+        out.append(capo_pinpoint.types.treatment_resource._deserialize_json(item))
     return out

@@ -26,7 +26,7 @@ class CreateWorkflowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateWorkflowResponse:
+def _deserialize_json(data: dict) -> CreateWorkflowResponse:
     out: CreateWorkflowResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> CreateWorkflowResponse:
     if data.get("tags") is not None:
         import capo_omics.types.tag_map
 
-        out["tags"] = capo_omics.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_omics.types.tag_map._deserialize_json(data["tags"])
     if data.get("uuid") is not None:
         out["uuid"] = data["uuid"]
     return out

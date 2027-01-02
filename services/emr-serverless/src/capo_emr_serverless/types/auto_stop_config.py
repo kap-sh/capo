@@ -11,7 +11,7 @@ class AutoStopConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoStopConfig) -> dict:
+def _serialize_json(value: AutoStopConfig) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["enabled"] = value["enabled"]
@@ -20,7 +20,7 @@ def serialize_json(value: AutoStopConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AutoStopConfig:
+def _deserialize_json(data: dict) -> AutoStopConfig:
     out: AutoStopConfig = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

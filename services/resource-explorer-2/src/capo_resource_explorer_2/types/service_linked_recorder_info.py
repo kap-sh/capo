@@ -20,7 +20,7 @@ class ServiceLinkedRecorderInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceLinkedRecorderInfo:
+def _deserialize_json(data: dict) -> ServiceLinkedRecorderInfo:
     out: ServiceLinkedRecorderInfo = {}  # type: ignore[typeddict-item]
     if data.get("ServicePrincipal") is not None:
         out["service_principal"] = data["ServicePrincipal"]

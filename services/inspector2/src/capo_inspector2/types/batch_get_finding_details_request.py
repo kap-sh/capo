@@ -14,11 +14,11 @@ class BatchGetFindingDetailsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetFindingDetailsRequest) -> dict:
+def _serialize_json(value: BatchGetFindingDetailsRequest) -> dict:
     out: dict = {}
     import capo_inspector2.types.finding_arn_list
 
-    out["findingArns"] = capo_inspector2.types.finding_arn_list.serialize_json(
+    out["findingArns"] = capo_inspector2.types.finding_arn_list._serialize_json(
         value["finding_arns"]
     )
     return out

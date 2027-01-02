@@ -26,7 +26,7 @@ class SubnetGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SubnetGroup:
+def _deserialize_aws_json_1_1(data: dict) -> SubnetGroup:
     out: SubnetGroup = {}  # type: ignore[typeddict-item]
     if data.get("SubnetGroupName") is not None:
         out["subnet_group_name"] = data["SubnetGroupName"]
@@ -37,14 +37,14 @@ def deserialize_aws_json_1_1(data: dict) -> SubnetGroup:
     if data.get("Subnets") is not None:
         import capo_dax.types.subnet_list
 
-        out["subnets"] = capo_dax.types.subnet_list.deserialize_aws_json_1_1(
+        out["subnets"] = capo_dax.types.subnet_list._deserialize_aws_json_1_1(
             data["Subnets"]
         )
     if data.get("SupportedNetworkTypes") is not None:
         import capo_dax.types.network_type_list
 
         out["supported_network_types"] = (
-            capo_dax.types.network_type_list.deserialize_aws_json_1_1(
+            capo_dax.types.network_type_list._deserialize_aws_json_1_1(
                 data["SupportedNetworkTypes"]
             )
         )

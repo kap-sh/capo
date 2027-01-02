@@ -104,7 +104,7 @@ class JobRun(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> JobRun:
+def _deserialize_aws_json_1_1(data: dict) -> JobRun:
     out: JobRun = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_1(data: dict) -> JobRun:
     if data.get("JobMode") is not None:
         import capo_glue.types.job_mode
 
-        out["job_mode"] = capo_glue.types.job_mode.deserialize_aws_json_1_1(
+        out["job_mode"] = capo_glue.types.job_mode._deserialize_aws_json_1_1(
             data["JobMode"]
         )
     if data.get("JobRunQueuingEnabled") is not None:
@@ -129,33 +129,33 @@ def deserialize_aws_json_1_1(data: dict) -> JobRun:
     if data.get("StartedOn") is not None:
         import capo_glue.types.timestamp_value
 
-        out["started_on"] = capo_glue.types.timestamp_value.deserialize_aws_json_1_1(
+        out["started_on"] = capo_glue.types.timestamp_value._deserialize_aws_json_1_1(
             data["StartedOn"]
         )
     if data.get("LastModifiedOn") is not None:
         import capo_glue.types.timestamp_value
 
         out["last_modified_on"] = (
-            capo_glue.types.timestamp_value.deserialize_aws_json_1_1(
+            capo_glue.types.timestamp_value._deserialize_aws_json_1_1(
                 data["LastModifiedOn"]
             )
         )
     if data.get("CompletedOn") is not None:
         import capo_glue.types.timestamp_value
 
-        out["completed_on"] = capo_glue.types.timestamp_value.deserialize_aws_json_1_1(
+        out["completed_on"] = capo_glue.types.timestamp_value._deserialize_aws_json_1_1(
             data["CompletedOn"]
         )
     if data.get("JobRunState") is not None:
         import capo_glue.types.job_run_state
 
-        out["job_run_state"] = capo_glue.types.job_run_state.deserialize_aws_json_1_1(
+        out["job_run_state"] = capo_glue.types.job_run_state._deserialize_aws_json_1_1(
             data["JobRunState"]
         )
     if data.get("Arguments") is not None:
         import capo_glue.types.generic_map
 
-        out["arguments"] = capo_glue.types.generic_map.deserialize_aws_json_1_1(
+        out["arguments"] = capo_glue.types.generic_map._deserialize_aws_json_1_1(
             data["Arguments"]
         )
     if data.get("ErrorMessage") is not None:
@@ -164,7 +164,7 @@ def deserialize_aws_json_1_1(data: dict) -> JobRun:
         import capo_glue.types.predecessor_list
 
         out["predecessor_runs"] = (
-            capo_glue.types.predecessor_list.deserialize_aws_json_1_1(
+            capo_glue.types.predecessor_list._deserialize_aws_json_1_1(
                 data["PredecessorRuns"]
             )
         )
@@ -183,7 +183,7 @@ def deserialize_aws_json_1_1(data: dict) -> JobRun:
     if data.get("WorkerType") is not None:
         import capo_glue.types.worker_type
 
-        out["worker_type"] = capo_glue.types.worker_type.deserialize_aws_json_1_1(
+        out["worker_type"] = capo_glue.types.worker_type._deserialize_aws_json_1_1(
             data["WorkerType"]
         )
     if data.get("NumberOfWorkers") is not None:
@@ -196,7 +196,7 @@ def deserialize_aws_json_1_1(data: dict) -> JobRun:
         import capo_glue.types.notification_property
 
         out["notification_property"] = (
-            capo_glue.types.notification_property.deserialize_aws_json_1_1(
+            capo_glue.types.notification_property._deserialize_aws_json_1_1(
                 data["NotificationProperty"]
             )
         )
@@ -208,7 +208,7 @@ def deserialize_aws_json_1_1(data: dict) -> JobRun:
         import capo_glue.types.execution_class
 
         out["execution_class"] = (
-            capo_glue.types.execution_class.deserialize_aws_json_1_1(
+            capo_glue.types.execution_class._deserialize_aws_json_1_1(
                 data["ExecutionClass"]
             )
         )

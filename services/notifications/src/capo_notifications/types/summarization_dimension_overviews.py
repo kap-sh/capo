@@ -11,7 +11,7 @@ SummarizationDimensionOverviews: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SummarizationDimensionOverviews:
+def _deserialize_json(data: list) -> SummarizationDimensionOverviews:
     import capo_notifications.types.summarization_dimension_overview
 
     out: SummarizationDimensionOverviews = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> SummarizationDimensionOverviews:
         if item is None:
             continue
         out.append(
-            capo_notifications.types.summarization_dimension_overview.deserialize_json(
+            capo_notifications.types.summarization_dimension_overview._deserialize_json(
                 item
             )
         )

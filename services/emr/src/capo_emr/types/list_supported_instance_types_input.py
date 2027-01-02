@@ -16,7 +16,7 @@ class ListSupportedInstanceTypesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSupportedInstanceTypesInput) -> dict:
+def _serialize_aws_json_1_1(value: ListSupportedInstanceTypesInput) -> dict:
     out: dict = {}
     if "release_label" in value:
         out["ReleaseLabel"] = value["release_label"]

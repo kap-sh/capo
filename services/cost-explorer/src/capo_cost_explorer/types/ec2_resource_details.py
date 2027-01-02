@@ -34,7 +34,7 @@ class EC2ResourceDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EC2ResourceDetails:
+def _deserialize_aws_json_1_1(data: dict) -> EC2ResourceDetails:
     out: EC2ResourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("HourlyOnDemandRate") is not None:
         out["hourly_on_demand_rate"] = data["HourlyOnDemandRate"]

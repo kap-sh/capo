@@ -29,7 +29,7 @@ class UserPoolReplicaType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UserPoolReplicaType:
+def _deserialize_aws_json_1_1(data: dict) -> UserPoolReplicaType:
     out: UserPoolReplicaType = {}  # type: ignore[typeddict-item]
     if data.get("RegionName") is not None:
         out["region_name"] = data["RegionName"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolReplicaType:
         import capo_cognito_identity_provider.types.replica_status_type
 
         out["status"] = (
-            capo_cognito_identity_provider.types.replica_status_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.replica_status_type._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolReplicaType:
         import capo_cognito_identity_provider.types.replica_role_type
 
         out["role"] = (
-            capo_cognito_identity_provider.types.replica_role_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.replica_role_type._deserialize_aws_json_1_1(
                 data["Role"]
             )
         )

@@ -16,14 +16,14 @@ class RecordingStreamConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecordingStreamConfiguration) -> dict:
+def _serialize_json(value: RecordingStreamConfiguration) -> dict:
     out: dict = {}
     if "stream_arn" in value:
         out["StreamArn"] = value["stream_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> RecordingStreamConfiguration:
+def _deserialize_json(data: dict) -> RecordingStreamConfiguration:
     out: RecordingStreamConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("StreamArn") is not None:
         out["stream_arn"] = data["StreamArn"]

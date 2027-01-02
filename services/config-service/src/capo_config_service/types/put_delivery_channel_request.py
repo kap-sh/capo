@@ -14,12 +14,12 @@ class PutDeliveryChannelRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutDeliveryChannelRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutDeliveryChannelRequest) -> dict:
     out: dict = {}
     import capo_config_service.types.delivery_channel
 
     out["DeliveryChannel"] = (
-        capo_config_service.types.delivery_channel.serialize_aws_json_1_1(
+        capo_config_service.types.delivery_channel._serialize_aws_json_1_1(
             value["delivery_channel"]
         )
     )

@@ -11,18 +11,18 @@ RegionsOfInterest: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegionsOfInterest) -> list:
+def _serialize_aws_json_1_1(value: RegionsOfInterest) -> list:
     import capo_rekognition.types.region_of_interest
 
     out: list = []
     for item in value:
         out.append(
-            capo_rekognition.types.region_of_interest.serialize_aws_json_1_1(item)
+            capo_rekognition.types.region_of_interest._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> RegionsOfInterest:
+def _deserialize_aws_json_1_1(data: list) -> RegionsOfInterest:
     import capo_rekognition.types.region_of_interest
 
     out: RegionsOfInterest = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> RegionsOfInterest:
         if item is None:
             continue
         out.append(
-            capo_rekognition.types.region_of_interest.deserialize_aws_json_1_1(item)
+            capo_rekognition.types.region_of_interest._deserialize_aws_json_1_1(item)
         )
     return out

@@ -20,12 +20,12 @@ class BreakEvenRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BreakEvenRange:
+def _deserialize_json(data: dict) -> BreakEvenRange:
     out: BreakEvenRange = {}  # type: ignore[typeddict-item]
     if data.get("expected") is not None:
         import capo_appmonetization.types.break_even_point
 
-        out["expected"] = capo_appmonetization.types.break_even_point.deserialize_json(
+        out["expected"] = capo_appmonetization.types.break_even_point._deserialize_json(
             data["expected"]
         )
     else:
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> BreakEvenRange:
     if data.get("low") is not None:
         import capo_appmonetization.types.break_even_point
 
-        out["low"] = capo_appmonetization.types.break_even_point.deserialize_json(
+        out["low"] = capo_appmonetization.types.break_even_point._deserialize_json(
             data["low"]
         )
     else:
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> BreakEvenRange:
     if data.get("high") is not None:
         import capo_appmonetization.types.break_even_point
 
-        out["high"] = capo_appmonetization.types.break_even_point.deserialize_json(
+        out["high"] = capo_appmonetization.types.break_even_point._deserialize_json(
             data["high"]
         )
     else:

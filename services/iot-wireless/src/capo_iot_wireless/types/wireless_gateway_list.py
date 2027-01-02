@@ -11,9 +11,9 @@ WirelessGatewayList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WirelessGatewayList) -> list:
+def _serialize_json(value: WirelessGatewayList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> WirelessGatewayList:
+def _deserialize_json(data: list) -> WirelessGatewayList:
     return [item for item in data if item is not None]

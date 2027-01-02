@@ -37,7 +37,7 @@ class IdMappingJobMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IdMappingJobMetrics:
+def _deserialize_json(data: dict) -> IdMappingJobMetrics:
     out: IdMappingJobMetrics = {}  # type: ignore[typeddict-item]
     if data.get("inputRecords") is not None:
         out["input_records"] = data["inputRecords"]

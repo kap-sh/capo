@@ -21,14 +21,14 @@ class UpdateFieldLevelEncryptionProfileResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> UpdateFieldLevelEncryptionProfileResult:
+def _deserialize_xml(el: Element) -> UpdateFieldLevelEncryptionProfileResult:
     out: UpdateFieldLevelEncryptionProfileResult = {}  # type: ignore[typeddict-item]
     child_field_level_encryption_profile = el.find("FieldLevelEncryptionProfile")
     if child_field_level_encryption_profile is not None:
         import capo_cloudfront.types.field_level_encryption_profile
 
         out["field_level_encryption_profile"] = (
-            capo_cloudfront.types.field_level_encryption_profile.deserialize_xml(
+            capo_cloudfront.types.field_level_encryption_profile._deserialize_xml(
                 child_field_level_encryption_profile
             )
         )

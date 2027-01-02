@@ -12,9 +12,9 @@ UpgradeRolloutOrder: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> UpgradeRolloutOrder:
+def _from_query_text(text: str) -> UpgradeRolloutOrder:
     return cast(UpgradeRolloutOrder, text)
 
 
-def deserialize_query(el: Element) -> UpgradeRolloutOrder:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> UpgradeRolloutOrder:
+    return _from_query_text(el.text or "")

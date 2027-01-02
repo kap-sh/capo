@@ -17,6 +17,6 @@ class GetAnalyzedResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAnalyzedResourceRequest) -> dict:
+def _serialize_json(value: GetAnalyzedResourceRequest) -> dict:
     out: dict = {}
     return out

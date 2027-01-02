@@ -23,11 +23,11 @@ class SearchSessionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchSessionsRequest) -> dict:
+def _serialize_json(value: SearchSessionsRequest) -> dict:
     out: dict = {}
     import capo_qconnect.types.search_expression
 
-    out["searchExpression"] = capo_qconnect.types.search_expression.serialize_json(
+    out["searchExpression"] = capo_qconnect.types.search_expression._serialize_json(
         value["search_expression"]
     )
     return out

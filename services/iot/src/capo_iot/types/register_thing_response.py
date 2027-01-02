@@ -17,14 +17,14 @@ class RegisterThingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegisterThingResponse:
+def _deserialize_json(data: dict) -> RegisterThingResponse:
     out: RegisterThingResponse = {}  # type: ignore[typeddict-item]
     if data.get("certificatePem") is not None:
         out["certificate_pem"] = data["certificatePem"]
     if data.get("resourceArns") is not None:
         import capo_iot.types.resource_arns
 
-        out["resource_arns"] = capo_iot.types.resource_arns.deserialize_json(
+        out["resource_arns"] = capo_iot.types.resource_arns._deserialize_json(
             data["resourceArns"]
         )
     return out

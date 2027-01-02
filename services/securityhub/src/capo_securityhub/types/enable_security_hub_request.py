@@ -22,19 +22,19 @@ class EnableSecurityHubRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnableSecurityHubRequest) -> dict:
+def _serialize_json(value: EnableSecurityHubRequest) -> dict:
     out: dict = {}
     if "tags" in value:
         import capo_securityhub.types.tag_map
 
-        out["Tags"] = capo_securityhub.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_securityhub.types.tag_map._serialize_json(value["tags"])
     if "enable_default_standards" in value:
         out["EnableDefaultStandards"] = value["enable_default_standards"]
     if "control_finding_generator" in value:
         import capo_securityhub.types.control_finding_generator
 
         out["ControlFindingGenerator"] = (
-            capo_securityhub.types.control_finding_generator.serialize_json(
+            capo_securityhub.types.control_finding_generator._serialize_json(
                 value["control_finding_generator"]
             )
         )

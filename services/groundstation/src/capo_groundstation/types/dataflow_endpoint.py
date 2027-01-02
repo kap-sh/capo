@@ -22,20 +22,20 @@ class DataflowEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataflowEndpoint) -> dict:
+def _serialize_json(value: DataflowEndpoint) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     if "address" in value:
         import capo_groundstation.types.socket_address
 
-        out["address"] = capo_groundstation.types.socket_address.serialize_json(
+        out["address"] = capo_groundstation.types.socket_address._serialize_json(
             value["address"]
         )
     if "status" in value:
         import capo_groundstation.types.endpoint_status
 
-        out["status"] = capo_groundstation.types.endpoint_status.serialize_json(
+        out["status"] = capo_groundstation.types.endpoint_status._serialize_json(
             value["status"]
         )
     if "mtu" in value:
@@ -43,20 +43,20 @@ def serialize_json(value: DataflowEndpoint) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DataflowEndpoint:
+def _deserialize_json(data: dict) -> DataflowEndpoint:
     out: DataflowEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("address") is not None:
         import capo_groundstation.types.socket_address
 
-        out["address"] = capo_groundstation.types.socket_address.deserialize_json(
+        out["address"] = capo_groundstation.types.socket_address._deserialize_json(
             data["address"]
         )
     if data.get("status") is not None:
         import capo_groundstation.types.endpoint_status
 
-        out["status"] = capo_groundstation.types.endpoint_status.deserialize_json(
+        out["status"] = capo_groundstation.types.endpoint_status._deserialize_json(
             data["status"]
         )
     if data.get("mtu") is not None:

@@ -32,7 +32,7 @@ class ServiceConnectService(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceConnectService) -> dict:
+def _serialize_aws_json_1_1(value: ServiceConnectService) -> dict:
     out: dict = {}
     out["portName"] = value["port_name"]
     if "discovery_name" in value:
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: ServiceConnectService) -> dict:
         import capo_ecs.types.service_connect_client_alias_list
 
         out["clientAliases"] = (
-            capo_ecs.types.service_connect_client_alias_list.serialize_aws_json_1_1(
+            capo_ecs.types.service_connect_client_alias_list._serialize_aws_json_1_1(
                 value["client_aliases"]
             )
         )
@@ -50,21 +50,21 @@ def serialize_aws_json_1_1(value: ServiceConnectService) -> dict:
     if "timeout" in value:
         import capo_ecs.types.timeout_configuration
 
-        out["timeout"] = capo_ecs.types.timeout_configuration.serialize_aws_json_1_1(
+        out["timeout"] = capo_ecs.types.timeout_configuration._serialize_aws_json_1_1(
             value["timeout"]
         )
     if "tls" in value:
         import capo_ecs.types.service_connect_tls_configuration
 
         out["tls"] = (
-            capo_ecs.types.service_connect_tls_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.service_connect_tls_configuration._serialize_aws_json_1_1(
                 value["tls"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ServiceConnectService:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceConnectService:
     out: ServiceConnectService = {}  # type: ignore[typeddict-item]
     if data.get("portName") is not None:
         out["port_name"] = data["portName"]
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceConnectService:
         import capo_ecs.types.service_connect_client_alias_list
 
         out["client_aliases"] = (
-            capo_ecs.types.service_connect_client_alias_list.deserialize_aws_json_1_1(
+            capo_ecs.types.service_connect_client_alias_list._deserialize_aws_json_1_1(
                 data["clientAliases"]
             )
         )
@@ -85,14 +85,14 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceConnectService:
     if data.get("timeout") is not None:
         import capo_ecs.types.timeout_configuration
 
-        out["timeout"] = capo_ecs.types.timeout_configuration.deserialize_aws_json_1_1(
+        out["timeout"] = capo_ecs.types.timeout_configuration._deserialize_aws_json_1_1(
             data["timeout"]
         )
     if data.get("tls") is not None:
         import capo_ecs.types.service_connect_tls_configuration
 
         out["tls"] = (
-            capo_ecs.types.service_connect_tls_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.service_connect_tls_configuration._deserialize_aws_json_1_1(
                 data["tls"]
             )
         )

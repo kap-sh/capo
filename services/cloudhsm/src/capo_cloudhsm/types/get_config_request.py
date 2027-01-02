@@ -20,17 +20,17 @@ class GetConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetConfigRequest) -> dict:
     out: dict = {}
     out["ClientArn"] = value["client_arn"]
     import capo_cloudhsm.types.client_version
 
-    out["ClientVersion"] = capo_cloudhsm.types.client_version.serialize_aws_json_1_1(
+    out["ClientVersion"] = capo_cloudhsm.types.client_version._serialize_aws_json_1_1(
         value["client_version"]
     )
     import capo_cloudhsm.types.hapg_list
 
-    out["HapgList"] = capo_cloudhsm.types.hapg_list.serialize_aws_json_1_1(
+    out["HapgList"] = capo_cloudhsm.types.hapg_list._serialize_aws_json_1_1(
         value["hapg_list"]
     )
     return out

@@ -23,7 +23,7 @@ ServerSettings: TypeAlias = ServerSettingsRdsSalSettingsMember | UnknownUnionMem
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServerSettings) -> dict:
+def _serialize_json(value: ServerSettings) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ServerSettings: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: ServerSettings) -> dict:
         import capo_license_manager_user_subscriptions.types.rds_sal_settings
 
         return {
-            "RdsSalSettings": capo_license_manager_user_subscriptions.types.rds_sal_settings.serialize_json(
+            "RdsSalSettings": capo_license_manager_user_subscriptions.types.rds_sal_settings._serialize_json(
                 value["RdsSalSettings"]
             )
         }

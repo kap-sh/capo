@@ -11,7 +11,7 @@ BatchGetViewErrors: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchGetViewErrors:
+def _deserialize_json(data: list) -> BatchGetViewErrors:
     import capo_resource_explorer_2.types.batch_get_view_error
 
     out: BatchGetViewErrors = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> BatchGetViewErrors:
         if item is None:
             continue
         out.append(
-            capo_resource_explorer_2.types.batch_get_view_error.deserialize_json(item)
+            capo_resource_explorer_2.types.batch_get_view_error._deserialize_json(item)
         )
     return out

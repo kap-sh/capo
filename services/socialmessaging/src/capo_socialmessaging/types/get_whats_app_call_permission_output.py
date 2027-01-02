@@ -21,13 +21,13 @@ class GetWhatsAppCallPermissionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetWhatsAppCallPermissionOutput:
+def _deserialize_json(data: dict) -> GetWhatsAppCallPermissionOutput:
     out: GetWhatsAppCallPermissionOutput = {}  # type: ignore[typeddict-item]
     if data.get("permission") is not None:
         import capo_socialmessaging.types.whats_app_call_permission
 
         out["permission"] = (
-            capo_socialmessaging.types.whats_app_call_permission.deserialize_json(
+            capo_socialmessaging.types.whats_app_call_permission._deserialize_json(
                 data["permission"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> GetWhatsAppCallPermissionOutput:
         import capo_socialmessaging.types.whats_app_call_permission_action_list
 
         out["actions"] = (
-            capo_socialmessaging.types.whats_app_call_permission_action_list.deserialize_json(
+            capo_socialmessaging.types.whats_app_call_permission_action_list._deserialize_json(
                 data["actions"]
             )
         )

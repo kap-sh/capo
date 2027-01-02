@@ -19,7 +19,7 @@ class GetWorkflowRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetWorkflowRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetWorkflowRequest) -> dict:
     out: dict = {}
     out["WorkflowArn"] = value["workflow_arn"]
     if "workflow_version" in value:

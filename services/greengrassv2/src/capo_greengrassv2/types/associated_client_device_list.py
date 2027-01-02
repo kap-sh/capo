@@ -11,7 +11,7 @@ AssociatedClientDeviceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssociatedClientDeviceList:
+def _deserialize_json(data: list) -> AssociatedClientDeviceList:
     import capo_greengrassv2.types.associated_client_device
 
     out: AssociatedClientDeviceList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AssociatedClientDeviceList:
         if item is None:
             continue
         out.append(
-            capo_greengrassv2.types.associated_client_device.deserialize_json(item)
+            capo_greengrassv2.types.associated_client_device._deserialize_json(item)
         )
     return out

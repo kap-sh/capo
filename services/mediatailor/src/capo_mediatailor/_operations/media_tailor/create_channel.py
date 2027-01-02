@@ -46,7 +46,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_mediatailor.types.create_channel_response.CreateChannelResponse:
     out: capo_mediatailor.types.create_channel_response.CreateChannelResponse = (
-        capo_mediatailor.types.create_channel_response.deserialize_json(
+        capo_mediatailor.types.create_channel_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -57,7 +57,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mediatailor.types.create_channel_response.CreateChannelResponse:
     out: capo_mediatailor.types.create_channel_response.CreateChannelResponse = (
-        capo_mediatailor.types.create_channel_response.deserialize_json(
+        capo_mediatailor.types.create_channel_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -109,7 +109,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_mediatailor.types.create_channel_request.serialize_json(input_),
+        capo_mediatailor.types.create_channel_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

@@ -17,14 +17,14 @@ class TeamConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TeamConfig) -> dict:
+def _serialize_json(value: TeamConfig) -> dict:
     out: dict = {}
     out["SourceBucketArn"] = value["source_bucket_arn"]
     out["DagS3Path"] = value["dag_s3_path"]
     return out
 
 
-def deserialize_json(data: dict) -> TeamConfig:
+def _deserialize_json(data: dict) -> TeamConfig:
     out: TeamConfig = {}  # type: ignore[typeddict-item]
     if data.get("SourceBucketArn") is not None:
         out["source_bucket_arn"] = data["SourceBucketArn"]

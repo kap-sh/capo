@@ -27,11 +27,11 @@ class MetadataAttributeValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataAttributeValue) -> dict:
+def _serialize_json(value: MetadataAttributeValue) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.metadata_value_type
 
-    out["type"] = capo_bedrock_agent.types.metadata_value_type.serialize_json(
+    out["type"] = capo_bedrock_agent.types.metadata_value_type._serialize_json(
         value["type"]
     )
     if "number_value" in value:
@@ -52,14 +52,14 @@ def serialize_json(value: MetadataAttributeValue) -> dict:
         import capo_bedrock_agent.types.string_list_value
 
         out["stringListValue"] = (
-            capo_bedrock_agent.types.string_list_value.serialize_json(
+            capo_bedrock_agent.types.string_list_value._serialize_json(
                 value["string_list_value"]
             )
         )
     return out
 
 
-def redact_sensitive(value: MetadataAttributeValue) -> dict[str, Any]:
+def _redact_sensitive(value: MetadataAttributeValue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "number_value" in value:
         out["number_value"] = "*** Sensitive Data Redacted ***"
@@ -69,7 +69,7 @@ def redact_sensitive(value: MetadataAttributeValue) -> dict[str, Any]:
         import capo_bedrock_agent.types.string_list_value
 
         out["string_list_value"] = (
-            capo_bedrock_agent.types.string_list_value.redact_sensitive(
+            capo_bedrock_agent.types.string_list_value._redact_sensitive(
                 value["string_list_value"]
             )
         )

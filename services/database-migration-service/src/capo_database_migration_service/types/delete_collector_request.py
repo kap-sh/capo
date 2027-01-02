@@ -14,7 +14,7 @@ class DeleteCollectorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteCollectorRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteCollectorRequest) -> dict:
     out: dict = {}
     out["CollectorReferencedId"] = value["collector_referenced_id"]
     return out

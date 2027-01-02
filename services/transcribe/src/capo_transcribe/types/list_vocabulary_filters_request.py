@@ -22,7 +22,7 @@ class ListVocabularyFiltersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListVocabularyFiltersRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListVocabularyFiltersRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: ListVocabularyFiltersRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListVocabularyFiltersRequest) -> dict:
+def _serialize_cbor(value: ListVocabularyFiltersRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]

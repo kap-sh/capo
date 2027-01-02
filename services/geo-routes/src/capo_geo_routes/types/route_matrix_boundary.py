@@ -19,13 +19,13 @@ class RouteMatrixBoundary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteMatrixBoundary) -> dict:
+def _serialize_json(value: RouteMatrixBoundary) -> dict:
     out: dict = {}
     if "geometry" in value:
         import capo_geo_routes.types.route_matrix_boundary_geometry
 
         out["Geometry"] = (
-            capo_geo_routes.types.route_matrix_boundary_geometry.serialize_json(
+            capo_geo_routes.types.route_matrix_boundary_geometry._serialize_json(
                 value["geometry"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: RouteMatrixBoundary) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RouteMatrixBoundary:
+def _deserialize_json(data: dict) -> RouteMatrixBoundary:
     out: RouteMatrixBoundary = {}  # type: ignore[typeddict-item]
     if data.get("Geometry") is not None:
         import capo_geo_routes.types.route_matrix_boundary_geometry
 
         out["geometry"] = (
-            capo_geo_routes.types.route_matrix_boundary_geometry.deserialize_json(
+            capo_geo_routes.types.route_matrix_boundary_geometry._deserialize_json(
                 data["Geometry"]
             )
         )
@@ -49,13 +49,13 @@ def deserialize_json(data: dict) -> RouteMatrixBoundary:
     return out
 
 
-def redact_sensitive(value: RouteMatrixBoundary) -> dict[str, Any]:
+def _redact_sensitive(value: RouteMatrixBoundary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "geometry" in value:
         import capo_geo_routes.types.route_matrix_boundary_geometry
 
         out["geometry"] = (
-            capo_geo_routes.types.route_matrix_boundary_geometry.redact_sensitive(
+            capo_geo_routes.types.route_matrix_boundary_geometry._redact_sensitive(
                 value["geometry"]
             )
         )

@@ -29,7 +29,7 @@ class CreateTrainingPlanRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateTrainingPlanRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateTrainingPlanRequest) -> dict:
     out: dict = {}
     if "training_plan_name" in value:
         out["TrainingPlanName"] = value["training_plan_name"]
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: CreateTrainingPlanRequest) -> dict:
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

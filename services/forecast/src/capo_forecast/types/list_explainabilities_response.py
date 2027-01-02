@@ -19,13 +19,13 @@ class ListExplainabilitiesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListExplainabilitiesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListExplainabilitiesResponse:
     out: ListExplainabilitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Explainabilities") is not None:
         import capo_forecast.types.explainabilities
 
         out["explainabilities"] = (
-            capo_forecast.types.explainabilities.deserialize_aws_json_1_1(
+            capo_forecast.types.explainabilities._deserialize_aws_json_1_1(
                 data["Explainabilities"]
             )
         )

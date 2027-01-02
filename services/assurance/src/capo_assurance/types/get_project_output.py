@@ -19,7 +19,7 @@ class GetProjectOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetProjectOutput:
+def _deserialize_cbor(data: dict) -> GetProjectOutput:
     out: GetProjectOutput = {}  # type: ignore[typeddict-item]
     if data.get("project") is not None:
         out["project"] = data["project"]
@@ -27,7 +27,7 @@ def deserialize_cbor(data: dict) -> GetProjectOutput:
         import capo_assurance.types.resource_filters_list
 
         out["resource_filters"] = (
-            capo_assurance.types.resource_filters_list.deserialize_cbor(
+            capo_assurance.types.resource_filters_list._deserialize_cbor(
                 data["resourceFilters"]
             )
         )

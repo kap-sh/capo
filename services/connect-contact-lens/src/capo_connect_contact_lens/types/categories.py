@@ -26,13 +26,13 @@ class Categories(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Categories:
+def _deserialize_json(data: dict) -> Categories:
     out: Categories = {}  # type: ignore[typeddict-item]
     if data.get("MatchedCategories") is not None:
         import capo_connect_contact_lens.types.matched_categories
 
         out["matched_categories"] = (
-            capo_connect_contact_lens.types.matched_categories.deserialize_json(
+            capo_connect_contact_lens.types.matched_categories._deserialize_json(
                 data["MatchedCategories"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> Categories:
         import capo_connect_contact_lens.types.matched_details
 
         out["matched_details"] = (
-            capo_connect_contact_lens.types.matched_details.deserialize_json(
+            capo_connect_contact_lens.types.matched_details._deserialize_json(
                 data["MatchedDetails"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> Categories:
         import capo_connect_contact_lens.types.interaction_stage
 
         out["interaction_stage"] = (
-            capo_connect_contact_lens.types.interaction_stage.deserialize_json(
+            capo_connect_contact_lens.types.interaction_stage._deserialize_json(
                 data["InteractionStage"]
             )
         )

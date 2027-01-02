@@ -25,7 +25,7 @@ class DisassociateFacesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisassociateFacesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DisassociateFacesRequest) -> dict:
     out: dict = {}
     out["CollectionId"] = value["collection_id"]
     out["UserId"] = value["user_id"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: DisassociateFacesRequest) -> dict:
         out["ClientRequestToken"] = value["client_request_token"]
     import capo_rekognition.types.user_face_id_list
 
-    out["FaceIds"] = capo_rekognition.types.user_face_id_list.serialize_aws_json_1_1(
+    out["FaceIds"] = capo_rekognition.types.user_face_id_list._serialize_aws_json_1_1(
         value["face_ids"]
     )
     return out

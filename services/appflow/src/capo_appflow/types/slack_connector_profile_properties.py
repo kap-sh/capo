@@ -14,13 +14,13 @@ class SlackConnectorProfileProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlackConnectorProfileProperties) -> dict:
+def _serialize_json(value: SlackConnectorProfileProperties) -> dict:
     out: dict = {}
     out["instanceUrl"] = value["instance_url"]
     return out
 
 
-def deserialize_json(data: dict) -> SlackConnectorProfileProperties:
+def _deserialize_json(data: dict) -> SlackConnectorProfileProperties:
     out: SlackConnectorProfileProperties = {}  # type: ignore[typeddict-item]
     if data.get("instanceUrl") is not None:
         out["instance_url"] = data["instanceUrl"]

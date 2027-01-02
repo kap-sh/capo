@@ -22,18 +22,18 @@ class NotificationSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotificationSpecification) -> dict:
+def _serialize_aws_json_1_1(value: NotificationSpecification) -> dict:
     out: dict = {}
     out["Destination"] = value["destination"]
     import capo_mturk.types.notification_transport
 
-    out["Transport"] = capo_mturk.types.notification_transport.serialize_aws_json_1_1(
+    out["Transport"] = capo_mturk.types.notification_transport._serialize_aws_json_1_1(
         value["transport"]
     )
     out["Version"] = value["version"]
     import capo_mturk.types.event_type_list
 
-    out["EventTypes"] = capo_mturk.types.event_type_list.serialize_aws_json_1_1(
+    out["EventTypes"] = capo_mturk.types.event_type_list._serialize_aws_json_1_1(
         value["event_types"]
     )
     return out

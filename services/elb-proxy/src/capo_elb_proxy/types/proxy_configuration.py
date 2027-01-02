@@ -21,13 +21,13 @@ class ProxyConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProxyConfiguration) -> dict:
+def _serialize_cbor(value: ProxyConfiguration) -> dict:
     out: dict = {}
     if "configuration_file" in value:
         import capo_elb_proxy.types.configuration_file
 
         out["configurationFile"] = (
-            capo_elb_proxy.types.configuration_file.serialize_cbor(
+            capo_elb_proxy.types.configuration_file._serialize_cbor(
                 value["configuration_file"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_cbor(value: ProxyConfiguration) -> dict:
         import capo_elb_proxy.types.configuration_archive
 
         out["configurationArchive"] = (
-            capo_elb_proxy.types.configuration_archive.serialize_cbor(
+            capo_elb_proxy.types.configuration_archive._serialize_cbor(
                 value["configuration_archive"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ProxyConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ProxyConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration_file" in value:
         import capo_elb_proxy.types.configuration_file
 
         out["configuration_file"] = (
-            capo_elb_proxy.types.configuration_file.redact_sensitive(
+            capo_elb_proxy.types.configuration_file._redact_sensitive(
                 value["configuration_file"]
             )
         )
@@ -56,7 +56,7 @@ def redact_sensitive(value: ProxyConfiguration) -> dict[str, Any]:
         import capo_elb_proxy.types.configuration_archive
 
         out["configuration_archive"] = (
-            capo_elb_proxy.types.configuration_archive.redact_sensitive(
+            capo_elb_proxy.types.configuration_archive._redact_sensitive(
                 value["configuration_archive"]
             )
         )

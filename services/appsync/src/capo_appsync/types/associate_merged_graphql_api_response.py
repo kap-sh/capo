@@ -16,13 +16,13 @@ class AssociateMergedGraphqlApiResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateMergedGraphqlApiResponse:
+def _deserialize_json(data: dict) -> AssociateMergedGraphqlApiResponse:
     out: AssociateMergedGraphqlApiResponse = {}  # type: ignore[typeddict-item]
     if data.get("sourceApiAssociation") is not None:
         import capo_appsync.types.source_api_association
 
         out["source_api_association"] = (
-            capo_appsync.types.source_api_association.deserialize_json(
+            capo_appsync.types.source_api_association._deserialize_json(
                 data["sourceApiAssociation"]
             )
         )

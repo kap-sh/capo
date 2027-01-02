@@ -19,20 +19,20 @@ class SavingsPlanRateFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SavingsPlanRateFilter) -> dict:
+def _serialize_json(value: SavingsPlanRateFilter) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_savingsplans.types.savings_plan_rate_filter_name
 
         out["name"] = (
-            capo_savingsplans.types.savings_plan_rate_filter_name.serialize_json(
+            capo_savingsplans.types.savings_plan_rate_filter_name._serialize_json(
                 value["name"]
             )
         )
     if "values" in value:
         import capo_savingsplans.types.list_of_strings
 
-        out["values"] = capo_savingsplans.types.list_of_strings.serialize_json(
+        out["values"] = capo_savingsplans.types.list_of_strings._serialize_json(
             value["values"]
         )
     return out

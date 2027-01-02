@@ -29,7 +29,7 @@ class MediaDeviceInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> MediaDeviceInfo:
+def _deserialize_ec2_query(el: Element) -> MediaDeviceInfo:
     out: MediaDeviceInfo = {}  # type: ignore[typeddict-item]
     child_count = el.find("count")
     if child_count is not None:
@@ -45,7 +45,7 @@ def deserialize_ec2_query(el: Element) -> MediaDeviceInfo:
         import capo_ec2.types.media_device_memory_info
 
         out["memory_info"] = (
-            capo_ec2.types.media_device_memory_info.deserialize_ec2_query(
+            capo_ec2.types.media_device_memory_info._deserialize_ec2_query(
                 child_memory_info
             )
         )

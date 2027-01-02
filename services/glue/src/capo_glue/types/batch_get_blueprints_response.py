@@ -17,19 +17,19 @@ class BatchGetBlueprintsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchGetBlueprintsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> BatchGetBlueprintsResponse:
     out: BatchGetBlueprintsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Blueprints") is not None:
         import capo_glue.types.blueprints
 
-        out["blueprints"] = capo_glue.types.blueprints.deserialize_aws_json_1_1(
+        out["blueprints"] = capo_glue.types.blueprints._deserialize_aws_json_1_1(
             data["Blueprints"]
         )
     if data.get("MissingBlueprints") is not None:
         import capo_glue.types.blueprint_names
 
         out["missing_blueprints"] = (
-            capo_glue.types.blueprint_names.deserialize_aws_json_1_1(
+            capo_glue.types.blueprint_names._deserialize_aws_json_1_1(
                 data["MissingBlueprints"]
             )
         )

@@ -17,27 +17,27 @@ class Target(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Target) -> dict:
+def _serialize_aws_json_1_1(value: Target) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
     if "values" in value:
         import capo_ssm.types.target_values
 
-        out["Values"] = capo_ssm.types.target_values.serialize_aws_json_1_1(
+        out["Values"] = capo_ssm.types.target_values._serialize_aws_json_1_1(
             value["values"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Target:
+def _deserialize_aws_json_1_1(data: dict) -> Target:
     out: Target = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
     if data.get("Values") is not None:
         import capo_ssm.types.target_values
 
-        out["values"] = capo_ssm.types.target_values.deserialize_aws_json_1_1(
+        out["values"] = capo_ssm.types.target_values._deserialize_aws_json_1_1(
             data["Values"]
         )
     return out

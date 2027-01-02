@@ -48,7 +48,7 @@ class CreateServiceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateServiceRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateServiceRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "namespace_id" in value:
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: CreateServiceRequest) -> dict:
         import capo_servicediscovery.types.dns_config
 
         out["DnsConfig"] = (
-            capo_servicediscovery.types.dns_config.serialize_aws_json_1_1(
+            capo_servicediscovery.types.dns_config._serialize_aws_json_1_1(
                 value["dns_config"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_1(value: CreateServiceRequest) -> dict:
         import capo_servicediscovery.types.health_check_config
 
         out["HealthCheckConfig"] = (
-            capo_servicediscovery.types.health_check_config.serialize_aws_json_1_1(
+            capo_servicediscovery.types.health_check_config._serialize_aws_json_1_1(
                 value["health_check_config"]
             )
         )
@@ -77,21 +77,21 @@ def serialize_aws_json_1_1(value: CreateServiceRequest) -> dict:
         import capo_servicediscovery.types.health_check_custom_config
 
         out["HealthCheckCustomConfig"] = (
-            capo_servicediscovery.types.health_check_custom_config.serialize_aws_json_1_1(
+            capo_servicediscovery.types.health_check_custom_config._serialize_aws_json_1_1(
                 value["health_check_custom_config"]
             )
         )
     if "tags" in value:
         import capo_servicediscovery.types.tag_list
 
-        out["Tags"] = capo_servicediscovery.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_servicediscovery.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "type" in value:
         import capo_servicediscovery.types.service_type_option
 
         out["Type"] = (
-            capo_servicediscovery.types.service_type_option.serialize_aws_json_1_1(
+            capo_servicediscovery.types.service_type_option._serialize_aws_json_1_1(
                 value["type"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_aws_json_1_1(value: CreateServiceRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateServiceRequest) -> dict:
+def _serialize_cbor(value: CreateServiceRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "namespace_id" in value:
@@ -111,14 +111,14 @@ def serialize_cbor(value: CreateServiceRequest) -> dict:
     if "dns_config" in value:
         import capo_servicediscovery.types.dns_config
 
-        out["DnsConfig"] = capo_servicediscovery.types.dns_config.serialize_cbor(
+        out["DnsConfig"] = capo_servicediscovery.types.dns_config._serialize_cbor(
             value["dns_config"]
         )
     if "health_check_config" in value:
         import capo_servicediscovery.types.health_check_config
 
         out["HealthCheckConfig"] = (
-            capo_servicediscovery.types.health_check_config.serialize_cbor(
+            capo_servicediscovery.types.health_check_config._serialize_cbor(
                 value["health_check_config"]
             )
         )
@@ -126,18 +126,20 @@ def serialize_cbor(value: CreateServiceRequest) -> dict:
         import capo_servicediscovery.types.health_check_custom_config
 
         out["HealthCheckCustomConfig"] = (
-            capo_servicediscovery.types.health_check_custom_config.serialize_cbor(
+            capo_servicediscovery.types.health_check_custom_config._serialize_cbor(
                 value["health_check_custom_config"]
             )
         )
     if "tags" in value:
         import capo_servicediscovery.types.tag_list
 
-        out["Tags"] = capo_servicediscovery.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_servicediscovery.types.tag_list._serialize_cbor(
+            value["tags"]
+        )
     if "type" in value:
         import capo_servicediscovery.types.service_type_option
 
-        out["Type"] = capo_servicediscovery.types.service_type_option.serialize_cbor(
+        out["Type"] = capo_servicediscovery.types.service_type_option._serialize_cbor(
             value["type"]
         )
     return out

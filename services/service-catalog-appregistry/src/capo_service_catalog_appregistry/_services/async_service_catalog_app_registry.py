@@ -184,7 +184,7 @@ class AsyncServiceCatalogAppRegistryClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncServiceCatalogAppRegistryClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -258,7 +258,7 @@ class AsyncServiceCatalogAppRegistryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateAttributeGroup")
         )
         input_: capo_service_catalog_appregistry.types.associate_attribute_group_request.AssociateAttributeGroupRequest = {
@@ -318,7 +318,7 @@ class AsyncServiceCatalogAppRegistryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateResource")
         )
         input_: capo_service_catalog_appregistry.types.associate_resource_request.AssociateResourceRequest = {
@@ -382,7 +382,7 @@ class AsyncServiceCatalogAppRegistryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApplication")
         )
         input_: capo_service_catalog_appregistry.types.create_application_request.CreateApplicationRequest = {
@@ -450,7 +450,7 @@ class AsyncServiceCatalogAppRegistryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAttributeGroup")
         )
         input_: capo_service_catalog_appregistry.types.create_attribute_group_request.CreateAttributeGroupRequest = {
@@ -506,7 +506,7 @@ class AsyncServiceCatalogAppRegistryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplication")
         )
         input_: capo_service_catalog_appregistry.types.delete_application_request.DeleteApplicationRequest = {
@@ -554,7 +554,7 @@ class AsyncServiceCatalogAppRegistryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAttributeGroup")
         )
         input_: capo_service_catalog_appregistry.types.delete_attribute_group_request.DeleteAttributeGroupRequest = {
@@ -604,7 +604,7 @@ class AsyncServiceCatalogAppRegistryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateAttributeGroup")
         )
         input_: capo_service_catalog_appregistry.types.disassociate_attribute_group_request.DisassociateAttributeGroupRequest = {
@@ -658,7 +658,7 @@ class AsyncServiceCatalogAppRegistryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateResource")
         )
         input_: capo_service_catalog_appregistry.types.disassociate_resource_request.DisassociateResourceRequest = {
@@ -709,7 +709,7 @@ class AsyncServiceCatalogAppRegistryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApplication")
         )
         input_: capo_service_catalog_appregistry.types.get_application_request.GetApplicationRequest = {
@@ -773,7 +773,7 @@ class AsyncServiceCatalogAppRegistryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAssociatedResource")
         )
         input_: capo_service_catalog_appregistry.types.get_associated_resource_request.GetAssociatedResourceRequest = {
@@ -830,7 +830,7 @@ class AsyncServiceCatalogAppRegistryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAttributeGroup")
         )
         input_: capo_service_catalog_appregistry.types.get_attribute_group_request.GetAttributeGroupRequest = {
@@ -872,7 +872,7 @@ class AsyncServiceCatalogAppRegistryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConfiguration")
         )
 
@@ -922,7 +922,7 @@ class AsyncServiceCatalogAppRegistryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplications")
         )
         input_: capo_service_catalog_appregistry.types.list_applications_request.ListApplicationsRequest = {}
@@ -1006,7 +1006,7 @@ class AsyncServiceCatalogAppRegistryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssociatedAttributeGroups")
         )
         input_: capo_service_catalog_appregistry.types.list_associated_attribute_groups_request.ListAssociatedAttributeGroupsRequest = {
@@ -1094,7 +1094,7 @@ class AsyncServiceCatalogAppRegistryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssociatedResources")
         )
         input_: capo_service_catalog_appregistry.types.list_associated_resources_request.ListAssociatedResourcesRequest = {
@@ -1179,7 +1179,7 @@ class AsyncServiceCatalogAppRegistryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAttributeGroups")
         )
         input_: capo_service_catalog_appregistry.types.list_attribute_groups_request.ListAttributeGroupsRequest = {}
@@ -1263,7 +1263,7 @@ class AsyncServiceCatalogAppRegistryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAttributeGroupsForApplication")
         )
         input_: capo_service_catalog_appregistry.types.list_attribute_groups_for_application_request.ListAttributeGroupsForApplicationRequest = {
@@ -1343,7 +1343,7 @@ class AsyncServiceCatalogAppRegistryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_service_catalog_appregistry.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1389,7 +1389,7 @@ class AsyncServiceCatalogAppRegistryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutConfiguration")
         )
         input_: capo_service_catalog_appregistry.types.put_configuration_request.PutConfigurationRequest = {
@@ -1441,7 +1441,7 @@ class AsyncServiceCatalogAppRegistryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SyncResource")
         )
         input_: capo_service_catalog_appregistry.types.sync_resource_request.SyncResourceRequest = {
@@ -1492,7 +1492,7 @@ class AsyncServiceCatalogAppRegistryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_service_catalog_appregistry.types.tag_resource_request.TagResourceRequest = {
@@ -1543,7 +1543,7 @@ class AsyncServiceCatalogAppRegistryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_service_catalog_appregistry.types.untag_resource_request.UntagResourceRequest = {
@@ -1600,7 +1600,7 @@ class AsyncServiceCatalogAppRegistryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApplication")
         )
         input_: capo_service_catalog_appregistry.types.update_application_request.UpdateApplicationRequest = {
@@ -1663,7 +1663,7 @@ class AsyncServiceCatalogAppRegistryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAttributeGroup")
         )
         input_: capo_service_catalog_appregistry.types.update_attribute_group_request.UpdateAttributeGroupRequest = {

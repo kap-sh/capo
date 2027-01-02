@@ -10,9 +10,9 @@ Mpeg2QualityTuningLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mpeg2QualityTuningLevel) -> str:
+def _serialize_json(value: Mpeg2QualityTuningLevel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Mpeg2QualityTuningLevel:
+def _deserialize_json(data: str) -> Mpeg2QualityTuningLevel:
     return cast(Mpeg2QualityTuningLevel, data)

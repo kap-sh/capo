@@ -14,14 +14,14 @@ class StartTimecode(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartTimecode) -> dict:
+def _serialize_json(value: StartTimecode) -> dict:
     out: dict = {}
     if "timecode" in value:
         out["timecode"] = value["timecode"]
     return out
 
 
-def deserialize_json(data: dict) -> StartTimecode:
+def _deserialize_json(data: dict) -> StartTimecode:
     out: StartTimecode = {}  # type: ignore[typeddict-item]
     if data.get("timecode") is not None:
         out["timecode"] = data["timecode"]

@@ -196,7 +196,7 @@ class NetworkMigrationDefinitionResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.create_network_migration_definition_request
 
-            return capo_mgn.types.create_network_migration_definition_request.redact_sensitive(
+            return capo_mgn.types.create_network_migration_definition_request._redact_sensitive(
                 input_
             )
 
@@ -205,9 +205,9 @@ class NetworkMigrationDefinitionResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.network_migration_definition
 
-            return capo_mgn.types.network_migration_definition.redact_sensitive(output)
+            return capo_mgn.types.network_migration_definition._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateNetworkMigrationDefinition",
@@ -328,7 +328,7 @@ class NetworkMigrationDefinitionResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.update_network_migration_definition_request
 
-            return capo_mgn.types.update_network_migration_definition_request.redact_sensitive(
+            return capo_mgn.types.update_network_migration_definition_request._redact_sensitive(
                 input_
             )
 
@@ -337,9 +337,9 @@ class NetworkMigrationDefinitionResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.network_migration_definition
 
-            return capo_mgn.types.network_migration_definition.redact_sensitive(output)
+            return capo_mgn.types.network_migration_definition._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateNetworkMigrationDefinition",
@@ -416,7 +416,7 @@ class NetworkMigrationDefinitionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteNetworkMigrationDefinition")
         )
         input_: capo_mgn.types.delete_network_migration_definition_request.DeleteNetworkMigrationDefinitionRequest = {
@@ -477,11 +477,11 @@ class NetworkMigrationDefinitionResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.list_network_migration_definitions_response
 
-            return capo_mgn.types.list_network_migration_definitions_response.redact_sensitive(
+            return capo_mgn.types.list_network_migration_definitions_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListNetworkMigrationDefinitions", redact_output=_redact_output
@@ -544,9 +544,9 @@ class NetworkMigrationDefinitionResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.network_migration_definition
 
-            return capo_mgn.types.network_migration_definition.redact_sensitive(output)
+            return capo_mgn.types.network_migration_definition._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetNetworkMigrationDefinition", redact_output=_redact_output
@@ -607,7 +607,7 @@ class NetworkMigrationDefinitionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetNetworkMigrationMapperSegmentConstruct"),
         )
@@ -674,7 +674,7 @@ class NetworkMigrationDefinitionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNetworkMigrationAnalyses")
         )
         input_: capo_mgn.types.list_network_migration_analyses_request.ListNetworkMigrationAnalysesRequest = {
@@ -744,7 +744,7 @@ class NetworkMigrationDefinitionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNetworkMigrationAnalysisResults")
         )
         input_: capo_mgn.types.list_network_migration_analysis_results_request.ListNetworkMigrationAnalysisResultsRequest = {
@@ -814,7 +814,7 @@ class NetworkMigrationDefinitionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNetworkMigrationCodeGenerations")
         )
         input_: capo_mgn.types.list_network_migration_code_generations_request.ListNetworkMigrationCodeGenerationsRequest = {
@@ -884,7 +884,7 @@ class NetworkMigrationDefinitionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListNetworkMigrationCodeGenerationSegments"),
         )
@@ -951,7 +951,7 @@ class NetworkMigrationDefinitionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNetworkMigrationDeployedStacks")
         )
         input_: capo_mgn.types.list_network_migration_deployed_stacks_request.ListNetworkMigrationDeployedStacksRequest = {
@@ -1019,7 +1019,7 @@ class NetworkMigrationDefinitionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNetworkMigrationDeployments")
         )
         input_: capo_mgn.types.list_network_migration_deployments_request.ListNetworkMigrationDeploymentsRequest = {
@@ -1090,11 +1090,11 @@ class NetworkMigrationDefinitionResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.list_network_migration_executions_response
 
-            return capo_mgn.types.list_network_migration_executions_response.redact_sensitive(
+            return capo_mgn.types.list_network_migration_executions_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListNetworkMigrationExecutions", redact_output=_redact_output
@@ -1176,7 +1176,7 @@ class NetworkMigrationDefinitionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNetworkMigrationInsights")
         )
         input_: capo_mgn.types.list_network_migration_insights_request.ListNetworkMigrationInsightsRequest = {
@@ -1262,7 +1262,7 @@ class NetworkMigrationDefinitionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListNetworkMigrationMapperSegmentConstructs"),
         )
@@ -1343,11 +1343,11 @@ class NetworkMigrationDefinitionResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.list_network_migration_mapper_segments_response
 
-            return capo_mgn.types.list_network_migration_mapper_segments_response.redact_sensitive(
+            return capo_mgn.types.list_network_migration_mapper_segments_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListNetworkMigrationMapperSegments", redact_output=_redact_output
@@ -1420,7 +1420,7 @@ class NetworkMigrationDefinitionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNetworkMigrationMappings")
         )
         input_: capo_mgn.types.list_network_migration_mappings_request.ListNetworkMigrationMappingsRequest = {
@@ -1490,7 +1490,7 @@ class NetworkMigrationDefinitionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNetworkMigrationMappingUpdates")
         )
         input_: capo_mgn.types.list_network_migration_mapping_updates_request.ListNetworkMigrationMappingUpdatesRequest = {
@@ -1554,7 +1554,7 @@ class NetworkMigrationDefinitionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartNetworkMigrationAnalysis")
         )
         input_: capo_mgn.types.start_network_migration_analysis_request.StartNetworkMigrationAnalysisRequest = {
@@ -1616,7 +1616,7 @@ class NetworkMigrationDefinitionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartNetworkMigrationCodeGeneration")
         )
         input_: capo_mgn.types.start_network_migration_code_generation_request.StartNetworkMigrationCodeGenerationRequest = {
@@ -1678,7 +1678,7 @@ class NetworkMigrationDefinitionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartNetworkMigrationDeployment")
         )
         input_: capo_mgn.types.start_network_migration_deployment_request.StartNetworkMigrationDeploymentRequest = {
@@ -1740,7 +1740,7 @@ class NetworkMigrationDefinitionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartNetworkMigrationMapping")
         )
         input_: capo_mgn.types.start_network_migration_mapping_request.StartNetworkMigrationMappingRequest = {
@@ -1813,11 +1813,11 @@ class NetworkMigrationDefinitionResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.start_network_migration_mapping_update_request
 
-            return capo_mgn.types.start_network_migration_mapping_update_request.redact_sensitive(
+            return capo_mgn.types.start_network_migration_mapping_update_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartNetworkMigrationMappingUpdate", redact_input=_redact_input
@@ -1890,7 +1890,7 @@ class NetworkMigrationDefinitionResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.update_network_migration_mapper_segment_request
 
-            return capo_mgn.types.update_network_migration_mapper_segment_request.redact_sensitive(
+            return capo_mgn.types.update_network_migration_mapper_segment_request._redact_sensitive(
                 input_
             )
 
@@ -1899,11 +1899,11 @@ class NetworkMigrationDefinitionResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.network_migration_mapper_segment
 
-            return capo_mgn.types.network_migration_mapper_segment.redact_sensitive(
+            return capo_mgn.types.network_migration_mapper_segment._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateNetworkMigrationMapperSegment",
@@ -2010,7 +2010,7 @@ class AsyncNetworkMigrationDefinitionResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.create_network_migration_definition_request
 
-            return capo_mgn.types.create_network_migration_definition_request.redact_sensitive(
+            return capo_mgn.types.create_network_migration_definition_request._redact_sensitive(
                 input_
             )
 
@@ -2019,9 +2019,9 @@ class AsyncNetworkMigrationDefinitionResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.network_migration_definition
 
-            return capo_mgn.types.network_migration_definition.redact_sensitive(output)
+            return capo_mgn.types.network_migration_definition._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateNetworkMigrationDefinition",
@@ -2143,7 +2143,7 @@ class AsyncNetworkMigrationDefinitionResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.update_network_migration_definition_request
 
-            return capo_mgn.types.update_network_migration_definition_request.redact_sensitive(
+            return capo_mgn.types.update_network_migration_definition_request._redact_sensitive(
                 input_
             )
 
@@ -2152,9 +2152,9 @@ class AsyncNetworkMigrationDefinitionResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.network_migration_definition
 
-            return capo_mgn.types.network_migration_definition.redact_sensitive(output)
+            return capo_mgn.types.network_migration_definition._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateNetworkMigrationDefinition",
@@ -2232,7 +2232,7 @@ class AsyncNetworkMigrationDefinitionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteNetworkMigrationDefinition")
         )
         input_: capo_mgn.types.delete_network_migration_definition_request.DeleteNetworkMigrationDefinitionRequest = {
@@ -2294,11 +2294,11 @@ class AsyncNetworkMigrationDefinitionResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.list_network_migration_definitions_response
 
-            return capo_mgn.types.list_network_migration_definitions_response.redact_sensitive(
+            return capo_mgn.types.list_network_migration_definitions_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListNetworkMigrationDefinitions", redact_output=_redact_output
@@ -2362,9 +2362,9 @@ class AsyncNetworkMigrationDefinitionResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.network_migration_definition
 
-            return capo_mgn.types.network_migration_definition.redact_sensitive(output)
+            return capo_mgn.types.network_migration_definition._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetNetworkMigrationDefinition", redact_output=_redact_output
@@ -2426,7 +2426,7 @@ class AsyncNetworkMigrationDefinitionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetNetworkMigrationMapperSegmentConstruct"),
         )
@@ -2494,7 +2494,7 @@ class AsyncNetworkMigrationDefinitionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNetworkMigrationAnalyses")
         )
         input_: capo_mgn.types.list_network_migration_analyses_request.ListNetworkMigrationAnalysesRequest = {
@@ -2565,7 +2565,7 @@ class AsyncNetworkMigrationDefinitionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNetworkMigrationAnalysisResults")
         )
         input_: capo_mgn.types.list_network_migration_analysis_results_request.ListNetworkMigrationAnalysisResultsRequest = {
@@ -2636,7 +2636,7 @@ class AsyncNetworkMigrationDefinitionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNetworkMigrationCodeGenerations")
         )
         input_: capo_mgn.types.list_network_migration_code_generations_request.ListNetworkMigrationCodeGenerationsRequest = {
@@ -2707,7 +2707,7 @@ class AsyncNetworkMigrationDefinitionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListNetworkMigrationCodeGenerationSegments"),
         )
@@ -2775,7 +2775,7 @@ class AsyncNetworkMigrationDefinitionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNetworkMigrationDeployedStacks")
         )
         input_: capo_mgn.types.list_network_migration_deployed_stacks_request.ListNetworkMigrationDeployedStacksRequest = {
@@ -2844,7 +2844,7 @@ class AsyncNetworkMigrationDefinitionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNetworkMigrationDeployments")
         )
         input_: capo_mgn.types.list_network_migration_deployments_request.ListNetworkMigrationDeploymentsRequest = {
@@ -2916,11 +2916,11 @@ class AsyncNetworkMigrationDefinitionResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.list_network_migration_executions_response
 
-            return capo_mgn.types.list_network_migration_executions_response.redact_sensitive(
+            return capo_mgn.types.list_network_migration_executions_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListNetworkMigrationExecutions", redact_output=_redact_output
@@ -3003,7 +3003,7 @@ class AsyncNetworkMigrationDefinitionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNetworkMigrationInsights")
         )
         input_: capo_mgn.types.list_network_migration_insights_request.ListNetworkMigrationInsightsRequest = {
@@ -3090,7 +3090,7 @@ class AsyncNetworkMigrationDefinitionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListNetworkMigrationMapperSegmentConstructs"),
         )
@@ -3172,11 +3172,11 @@ class AsyncNetworkMigrationDefinitionResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.list_network_migration_mapper_segments_response
 
-            return capo_mgn.types.list_network_migration_mapper_segments_response.redact_sensitive(
+            return capo_mgn.types.list_network_migration_mapper_segments_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListNetworkMigrationMapperSegments", redact_output=_redact_output
@@ -3250,7 +3250,7 @@ class AsyncNetworkMigrationDefinitionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNetworkMigrationMappings")
         )
         input_: capo_mgn.types.list_network_migration_mappings_request.ListNetworkMigrationMappingsRequest = {
@@ -3321,7 +3321,7 @@ class AsyncNetworkMigrationDefinitionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNetworkMigrationMappingUpdates")
         )
         input_: capo_mgn.types.list_network_migration_mapping_updates_request.ListNetworkMigrationMappingUpdatesRequest = {
@@ -3386,7 +3386,7 @@ class AsyncNetworkMigrationDefinitionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartNetworkMigrationAnalysis")
         )
         input_: capo_mgn.types.start_network_migration_analysis_request.StartNetworkMigrationAnalysisRequest = {
@@ -3449,7 +3449,7 @@ class AsyncNetworkMigrationDefinitionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartNetworkMigrationCodeGeneration")
         )
         input_: capo_mgn.types.start_network_migration_code_generation_request.StartNetworkMigrationCodeGenerationRequest = {
@@ -3512,7 +3512,7 @@ class AsyncNetworkMigrationDefinitionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartNetworkMigrationDeployment")
         )
         input_: capo_mgn.types.start_network_migration_deployment_request.StartNetworkMigrationDeploymentRequest = {
@@ -3575,7 +3575,7 @@ class AsyncNetworkMigrationDefinitionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartNetworkMigrationMapping")
         )
         input_: capo_mgn.types.start_network_migration_mapping_request.StartNetworkMigrationMappingRequest = {
@@ -3649,11 +3649,11 @@ class AsyncNetworkMigrationDefinitionResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.start_network_migration_mapping_update_request
 
-            return capo_mgn.types.start_network_migration_mapping_update_request.redact_sensitive(
+            return capo_mgn.types.start_network_migration_mapping_update_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartNetworkMigrationMappingUpdate", redact_input=_redact_input
@@ -3727,7 +3727,7 @@ class AsyncNetworkMigrationDefinitionResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.update_network_migration_mapper_segment_request
 
-            return capo_mgn.types.update_network_migration_mapper_segment_request.redact_sensitive(
+            return capo_mgn.types.update_network_migration_mapper_segment_request._redact_sensitive(
                 input_
             )
 
@@ -3736,11 +3736,11 @@ class AsyncNetworkMigrationDefinitionResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.network_migration_mapper_segment
 
-            return capo_mgn.types.network_migration_mapper_segment.redact_sensitive(
+            return capo_mgn.types.network_migration_mapper_segment._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateNetworkMigrationMapperSegment",

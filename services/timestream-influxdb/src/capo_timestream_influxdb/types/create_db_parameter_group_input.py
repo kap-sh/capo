@@ -22,7 +22,7 @@ class CreateDbParameterGroupInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateDbParameterGroupInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateDbParameterGroupInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -31,7 +31,7 @@ def serialize_aws_json_1_0(value: CreateDbParameterGroupInput) -> dict:
         import capo_timestream_influxdb.types.parameters
 
         out["parameters"] = (
-            capo_timestream_influxdb.types.parameters.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.parameters._serialize_aws_json_1_0(
                 value["parameters"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: CreateDbParameterGroupInput) -> dict:
         import capo_timestream_influxdb.types.request_tag_map
 
         out["tags"] = (
-            capo_timestream_influxdb.types.request_tag_map.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.request_tag_map._serialize_aws_json_1_0(
                 value["tags"]
             )
         )

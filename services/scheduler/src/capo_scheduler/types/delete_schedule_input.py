@@ -22,6 +22,6 @@ class DeleteScheduleInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteScheduleInput) -> dict:
+def _serialize_json(value: DeleteScheduleInput) -> dict:
     out: dict = {}
     return out

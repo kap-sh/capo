@@ -46,7 +46,7 @@ class NotificationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NotificationOutput:
+def _deserialize_json(data: dict) -> NotificationOutput:
     out: NotificationOutput = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:
         out["identifier"] = data["identifier"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> NotificationOutput:
     if data.get("type") is not None:
         import capo_datazone.types.notification_type
 
-        out["type"] = capo_datazone.types.notification_type.deserialize_json(
+        out["type"] = capo_datazone.types.notification_type._deserialize_json(
             data["type"]
         )
     else:
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> NotificationOutput:
     if data.get("topic") is not None:
         import capo_datazone.types.topic
 
-        out["topic"] = capo_datazone.types.topic.deserialize_json(data["topic"])
+        out["topic"] = capo_datazone.types.topic._deserialize_json(data["topic"])
     else:
         raise DeserializationError("NotificationOutput.topic required")
     if data.get("title") is not None:
@@ -85,7 +85,9 @@ def deserialize_json(data: dict) -> NotificationOutput:
     if data.get("status") is not None:
         import capo_datazone.types.task_status
 
-        out["status"] = capo_datazone.types.task_status.deserialize_json(data["status"])
+        out["status"] = capo_datazone.types.task_status._deserialize_json(
+            data["status"]
+        )
     if data.get("actionLink") is not None:
         out["action_link"] = data["actionLink"]
     else:
@@ -94,7 +96,7 @@ def deserialize_json(data: dict) -> NotificationOutput:
         import capo_datazone.types._prelude.timestamp
 
         out["creation_timestamp"] = (
-            capo_datazone.types._prelude.timestamp.deserialize_json(
+            capo_datazone.types._prelude.timestamp._deserialize_json(
                 data["creationTimestamp"]
             )
         )
@@ -108,7 +110,7 @@ def deserialize_json(data: dict) -> NotificationOutput:
         import capo_datazone.types._prelude.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_datazone.types._prelude.timestamp.deserialize_json(
+            capo_datazone.types._prelude.timestamp._deserialize_json(
                 data["lastUpdatedTimestamp"]
             )
         )
@@ -121,13 +123,13 @@ def deserialize_json(data: dict) -> NotificationOutput:
     if data.get("metadata") is not None:
         import capo_datazone.types.metadata_map
 
-        out["metadata"] = capo_datazone.types.metadata_map.deserialize_json(
+        out["metadata"] = capo_datazone.types.metadata_map._deserialize_json(
             data["metadata"]
         )
     return out
 
 
-def redact_sensitive(value: NotificationOutput) -> dict[str, Any]:
+def _redact_sensitive(value: NotificationOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:
         out["title"] = "*** Sensitive Data Redacted ***"

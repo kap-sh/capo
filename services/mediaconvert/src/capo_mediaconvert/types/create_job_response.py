@@ -14,10 +14,10 @@ class CreateJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateJobResponse:
+def _deserialize_json(data: dict) -> CreateJobResponse:
     out: CreateJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("job") is not None:
         import capo_mediaconvert.types.job
 
-        out["job"] = capo_mediaconvert.types.job.deserialize_json(data["job"])
+        out["job"] = capo_mediaconvert.types.job._deserialize_json(data["job"])
     return out

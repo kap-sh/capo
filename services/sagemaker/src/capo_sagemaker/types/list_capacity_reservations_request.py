@@ -22,7 +22,7 @@ class ListCapacityReservationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCapacityReservationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListCapacityReservationsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: ListCapacityReservationsRequest) -> dict:
         import capo_sagemaker.types.capacity_reservation_filters
 
         out["Filters"] = (
-            capo_sagemaker.types.capacity_reservation_filters.serialize_aws_json_1_1(
+            capo_sagemaker.types.capacity_reservation_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

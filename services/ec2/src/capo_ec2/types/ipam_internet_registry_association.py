@@ -50,7 +50,7 @@ class IpamInternetRegistryAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamInternetRegistryAssociation:
+def _deserialize_ec2_query(el: Element) -> IpamInternetRegistryAssociation:
     out: IpamInternetRegistryAssociation = {}  # type: ignore[typeddict-item]
     child_owner_id = el.find("ownerId")
     if child_owner_id is not None:
@@ -79,7 +79,7 @@ def deserialize_ec2_query(el: Element) -> IpamInternetRegistryAssociation:
     if child_rir is not None:
         import capo_ec2.types.rir
 
-        out["rir"] = capo_ec2.types.rir.deserialize_ec2_query(child_rir)
+        out["rir"] = capo_ec2.types.rir._deserialize_ec2_query(child_rir)
     child_organization_handle = el.find("organizationHandle")
     if child_organization_handle is not None:
         out["organization_handle"] = str(child_organization_handle.text or "")
@@ -91,7 +91,7 @@ def deserialize_ec2_query(el: Element) -> IpamInternetRegistryAssociation:
         import capo_ec2.types.ipam_internet_registry_association_state
 
         out["state"] = (
-            capo_ec2.types.ipam_internet_registry_association_state.deserialize_ec2_query(
+            capo_ec2.types.ipam_internet_registry_association_state._deserialize_ec2_query(
                 child_state
             )
         )
@@ -105,5 +105,5 @@ def deserialize_ec2_query(el: Element) -> IpamInternetRegistryAssociation:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

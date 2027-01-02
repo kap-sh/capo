@@ -21,14 +21,14 @@ class DescribeVerifiedAccessTrustProvidersResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeVerifiedAccessTrustProvidersResult:
+def _deserialize_ec2_query(el: Element) -> DescribeVerifiedAccessTrustProvidersResult:
     out: DescribeVerifiedAccessTrustProvidersResult = {}  # type: ignore[typeddict-item]
     child_verified_access_trust_providers = el.find("verifiedAccessTrustProviderSet")
     if child_verified_access_trust_providers is not None:
         import capo_ec2.types.verified_access_trust_provider_list
 
         out["verified_access_trust_providers"] = (
-            capo_ec2.types.verified_access_trust_provider_list.deserialize_ec2_query(
+            capo_ec2.types.verified_access_trust_provider_list._deserialize_ec2_query(
                 child_verified_access_trust_providers
             )
         )
@@ -38,7 +38,7 @@ def deserialize_ec2_query(el: Element) -> DescribeVerifiedAccessTrustProvidersRe
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: DescribeVerifiedAccessTrustProvidersResult,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -46,7 +46,7 @@ def redact_sensitive(
         import capo_ec2.types.verified_access_trust_provider_list
 
         out["verified_access_trust_providers"] = (
-            capo_ec2.types.verified_access_trust_provider_list.redact_sensitive(
+            capo_ec2.types.verified_access_trust_provider_list._redact_sensitive(
                 value["verified_access_trust_providers"]
             )
         )

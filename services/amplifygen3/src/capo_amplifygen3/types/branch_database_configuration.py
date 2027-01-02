@@ -11,7 +11,7 @@ class BranchDatabaseConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BranchDatabaseConfiguration:
+def _deserialize_json(data: dict) -> BranchDatabaseConfiguration:
     out: BranchDatabaseConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("MaxBackendCapacityUnits") is not None:
         out["max_backend_capacity_units"] = data["MaxBackendCapacityUnits"]

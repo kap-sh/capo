@@ -22,13 +22,13 @@ class GetReservationCoverageResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetReservationCoverageResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetReservationCoverageResponse:
     out: GetReservationCoverageResponse = {}  # type: ignore[typeddict-item]
     if data.get("CoveragesByTime") is not None:
         import capo_cost_explorer.types.coverages_by_time
 
         out["coverages_by_time"] = (
-            capo_cost_explorer.types.coverages_by_time.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.coverages_by_time._deserialize_aws_json_1_1(
                 data["CoveragesByTime"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetReservationCoverageResponse:
     if data.get("Total") is not None:
         import capo_cost_explorer.types.coverage
 
-        out["total"] = capo_cost_explorer.types.coverage.deserialize_aws_json_1_1(
+        out["total"] = capo_cost_explorer.types.coverage._deserialize_aws_json_1_1(
             data["Total"]
         )
     if data.get("NextPageToken") is not None:

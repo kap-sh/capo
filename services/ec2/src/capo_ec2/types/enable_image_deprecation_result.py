@@ -19,7 +19,7 @@ EnableImageDeprecationResult = TypedDict(
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> EnableImageDeprecationResult:
+def _deserialize_ec2_query(el: Element) -> EnableImageDeprecationResult:
     out: EnableImageDeprecationResult = {}  # type: ignore[typeddict-item]
     child_return = el.find("return")
     if child_return is not None:

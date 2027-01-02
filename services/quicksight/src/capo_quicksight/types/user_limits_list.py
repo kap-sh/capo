@@ -9,12 +9,12 @@ UserLimitsList: TypeAlias = list["capo_quicksight.types.user_limits.UserLimits"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UserLimitsList:
+def _deserialize_json(data: list) -> UserLimitsList:
     import capo_quicksight.types.user_limits
 
     out: UserLimitsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.user_limits.deserialize_json(item))
+        out.append(capo_quicksight.types.user_limits._deserialize_json(item))
     return out

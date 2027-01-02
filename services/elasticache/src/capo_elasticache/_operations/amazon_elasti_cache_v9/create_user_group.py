@@ -47,35 +47,35 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DefaultUserRequired":
-            raise capo_elasticache.errors.default_user_required.DefaultUserRequired.from_query(
+            raise capo_elasticache.errors.default_user_required.DefaultUserRequired._from_query(
                 error_el, message, response=response
             )
         case "DuplicateUserName":
-            raise capo_elasticache.errors.duplicate_user_name_fault.DuplicateUserNameFault.from_query(
+            raise capo_elasticache.errors.duplicate_user_name_fault.DuplicateUserNameFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameterValue":
-            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_query(
                 error_el, message, response=response
             )
         case "ServiceLinkedRoleNotFoundFault":
-            raise capo_elasticache.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault.from_query(
+            raise capo_elasticache.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "TagQuotaPerResourceExceeded":
-            raise capo_elasticache.errors.tag_quota_per_resource_exceeded.TagQuotaPerResourceExceeded.from_query(
+            raise capo_elasticache.errors.tag_quota_per_resource_exceeded.TagQuotaPerResourceExceeded._from_query(
                 error_el, message, response=response
             )
         case "UserGroupAlreadyExists":
-            raise capo_elasticache.errors.user_group_already_exists_fault.UserGroupAlreadyExistsFault.from_query(
+            raise capo_elasticache.errors.user_group_already_exists_fault.UserGroupAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "UserGroupQuotaExceeded":
-            raise capo_elasticache.errors.user_group_quota_exceeded_fault.UserGroupQuotaExceededFault.from_query(
+            raise capo_elasticache.errors.user_group_quota_exceeded_fault.UserGroupQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "UserNotFound":
-            raise capo_elasticache.errors.user_not_found_fault.UserNotFoundFault.from_query(
+            raise capo_elasticache.errors.user_not_found_fault.UserNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -88,7 +88,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("CreateUserGroupResult")
     out: capo_elasticache.types.user_group.UserGroup = (
-        capo_elasticache.types.user_group.deserialize_query(
+        capo_elasticache.types.user_group._deserialize_query(
             result if result is not None else root
         )
     )
@@ -101,7 +101,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("CreateUserGroupResult")
     out: capo_elasticache.types.user_group.UserGroup = (
-        capo_elasticache.types.user_group.deserialize_query(
+        capo_elasticache.types.user_group._deserialize_query(
             result if result is not None else root
         )
     )
@@ -154,7 +154,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateUserGroup"))
     pairs.append(("Version", "2015-02-02"))
-    capo_elasticache.types.create_user_group_message.serialize_query(input_, pairs, "")
+    capo_elasticache.types.create_user_group_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

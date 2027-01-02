@@ -21,7 +21,7 @@ class CatalogTableConfigOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CatalogTableConfigOptions) -> dict:
+def _serialize_aws_json_1_1(value: CatalogTableConfigOptions) -> dict:
     out: dict = {}
     if "database_name" in value:
         out["DatabaseName"] = value["database_name"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: CatalogTableConfigOptions) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CatalogTableConfigOptions:
+def _deserialize_aws_json_1_1(data: dict) -> CatalogTableConfigOptions:
     out: CatalogTableConfigOptions = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseName") is not None:
         out["database_name"] = data["DatabaseName"]

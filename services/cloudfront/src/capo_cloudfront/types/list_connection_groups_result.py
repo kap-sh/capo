@@ -21,7 +21,7 @@ class ListConnectionGroupsResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListConnectionGroupsResult:
+def _deserialize_xml(el: Element) -> ListConnectionGroupsResult:
     out: ListConnectionGroupsResult = {}  # type: ignore[typeddict-item]
     child_next_marker = el.find("NextMarker")
     if child_next_marker is not None:
@@ -31,7 +31,7 @@ def deserialize_xml(el: Element) -> ListConnectionGroupsResult:
         import capo_cloudfront.types.connection_group_summary_list
 
         out["connection_groups"] = (
-            capo_cloudfront.types.connection_group_summary_list.deserialize_xml(
+            capo_cloudfront.types.connection_group_summary_list._deserialize_xml(
                 child_connection_groups
             )
         )

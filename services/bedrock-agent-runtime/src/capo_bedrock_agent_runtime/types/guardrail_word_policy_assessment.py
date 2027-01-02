@@ -21,13 +21,13 @@ class GuardrailWordPolicyAssessment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailWordPolicyAssessment:
+def _deserialize_json(data: dict) -> GuardrailWordPolicyAssessment:
     out: GuardrailWordPolicyAssessment = {}  # type: ignore[typeddict-item]
     if data.get("customWords") is not None:
         import capo_bedrock_agent_runtime.types.guardrail_custom_word_list
 
         out["custom_words"] = (
-            capo_bedrock_agent_runtime.types.guardrail_custom_word_list.deserialize_json(
+            capo_bedrock_agent_runtime.types.guardrail_custom_word_list._deserialize_json(
                 data["customWords"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> GuardrailWordPolicyAssessment:
         import capo_bedrock_agent_runtime.types.guardrail_managed_word_list
 
         out["managed_word_lists"] = (
-            capo_bedrock_agent_runtime.types.guardrail_managed_word_list.deserialize_json(
+            capo_bedrock_agent_runtime.types.guardrail_managed_word_list._deserialize_json(
                 data["managedWordLists"]
             )
         )

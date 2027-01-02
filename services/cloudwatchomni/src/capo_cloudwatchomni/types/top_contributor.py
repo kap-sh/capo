@@ -21,7 +21,7 @@ class TopContributor(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TopContributor:
+def _deserialize_cbor(data: dict) -> TopContributor:
     out: TopContributor = {}  # type: ignore[typeddict-item]
     if data.get("dimension") is not None:
         out["dimension"] = data["dimension"]
@@ -32,7 +32,7 @@ def deserialize_cbor(data: dict) -> TopContributor:
     return out
 
 
-def redact_sensitive(value: TopContributor) -> dict[str, Any]:
+def _redact_sensitive(value: TopContributor) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

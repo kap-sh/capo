@@ -31,7 +31,7 @@ class CapacityStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CapacityStatus:
+def _deserialize_aws_json_1_1(data: dict) -> CapacityStatus:
     out: CapacityStatus = {}  # type: ignore[typeddict-item]
     if data.get("AvailableUserSessions") is not None:
         out["available_user_sessions"] = data["AvailableUserSessions"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> CapacityStatus:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CapacityStatus:
+def _deserialize_cbor(data: dict) -> CapacityStatus:
     out: CapacityStatus = {}  # type: ignore[typeddict-item]
     if data.get("AvailableUserSessions") is not None:
         out["available_user_sessions"] = data["AvailableUserSessions"]

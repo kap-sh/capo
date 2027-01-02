@@ -27,20 +27,20 @@ class UpdateClusterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateClusterRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateClusterRequest) -> dict:
     out: dict = {}
     out["cluster"] = value["cluster"]
     if "settings" in value:
         import capo_ecs.types.cluster_settings
 
-        out["settings"] = capo_ecs.types.cluster_settings.serialize_aws_json_1_1(
+        out["settings"] = capo_ecs.types.cluster_settings._serialize_aws_json_1_1(
             value["settings"]
         )
     if "configuration" in value:
         import capo_ecs.types.cluster_configuration
 
         out["configuration"] = (
-            capo_ecs.types.cluster_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.cluster_configuration._serialize_aws_json_1_1(
                 value["configuration"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: UpdateClusterRequest) -> dict:
         import capo_ecs.types.cluster_service_connect_defaults_request
 
         out["serviceConnectDefaults"] = (
-            capo_ecs.types.cluster_service_connect_defaults_request.serialize_aws_json_1_1(
+            capo_ecs.types.cluster_service_connect_defaults_request._serialize_aws_json_1_1(
                 value["service_connect_defaults"]
             )
         )

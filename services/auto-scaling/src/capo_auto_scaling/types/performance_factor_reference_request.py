@@ -16,7 +16,7 @@ class PerformanceFactorReferenceRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PerformanceFactorReferenceRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -24,7 +24,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}InstanceFamily", str(value["instance_family"])))
 
 
-def deserialize_query(el: Element) -> PerformanceFactorReferenceRequest:
+def _deserialize_query(el: Element) -> PerformanceFactorReferenceRequest:
     out: PerformanceFactorReferenceRequest = {}  # type: ignore[typeddict-item]
     child_instance_family = el.find("InstanceFamily")
     if child_instance_family is not None:

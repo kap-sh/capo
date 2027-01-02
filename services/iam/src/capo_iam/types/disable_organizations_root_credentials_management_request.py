@@ -8,7 +8,7 @@ class DisableOrganizationsRootCredentialsManagementRequest(TypedDict, closed=Tru
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DisableOrganizationsRootCredentialsManagementRequest,
     pairs: list[tuple[str, str]],
     prefix: str,

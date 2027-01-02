@@ -109,7 +109,7 @@ class TargetGroup:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTargetGroup")
         )
         input_: capo_vpc_lattice.types.create_target_group_request.CreateTargetGroupRequest = {
@@ -166,7 +166,7 @@ class TargetGroup:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTargetGroup")
         )
         input_: capo_vpc_lattice.types.get_target_group_request.GetTargetGroupRequest = {
@@ -221,7 +221,7 @@ class TargetGroup:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTargetGroup")
         )
         input_: capo_vpc_lattice.types.update_target_group_request.UpdateTargetGroupRequest = {
@@ -273,7 +273,7 @@ class TargetGroup:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTargetGroup")
         )
         input_: capo_vpc_lattice.types.delete_target_group_request.DeleteTargetGroupRequest = {
@@ -329,7 +329,7 @@ class TargetGroup:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTargetGroups")
         )
         input_: capo_vpc_lattice.types.list_target_groups_request.ListTargetGroupsRequest = {}
@@ -387,7 +387,7 @@ class TargetGroup:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeregisterTargets")
         )
         input_: capo_vpc_lattice.types.deregister_targets_request.DeregisterTargetsRequest = {
@@ -443,7 +443,7 @@ class TargetGroup:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTargets")
         )
         input_: capo_vpc_lattice.types.list_targets_request.ListTargetsRequest = {
@@ -502,7 +502,7 @@ class TargetGroup:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RegisterTargets")
         )
         input_: capo_vpc_lattice.types.register_targets_request.RegisterTargetsRequest = {
@@ -574,7 +574,7 @@ class AsyncTargetGroup:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTargetGroup")
         )
         input_: capo_vpc_lattice.types.create_target_group_request.CreateTargetGroupRequest = {
@@ -632,7 +632,7 @@ class AsyncTargetGroup:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTargetGroup")
         )
         input_: capo_vpc_lattice.types.get_target_group_request.GetTargetGroupRequest = {
@@ -688,7 +688,7 @@ class AsyncTargetGroup:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTargetGroup")
         )
         input_: capo_vpc_lattice.types.update_target_group_request.UpdateTargetGroupRequest = {
@@ -741,7 +741,7 @@ class AsyncTargetGroup:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTargetGroup")
         )
         input_: capo_vpc_lattice.types.delete_target_group_request.DeleteTargetGroupRequest = {
@@ -798,7 +798,7 @@ class AsyncTargetGroup:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTargetGroups")
         )
         input_: capo_vpc_lattice.types.list_target_groups_request.ListTargetGroupsRequest = {}
@@ -857,7 +857,7 @@ class AsyncTargetGroup:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeregisterTargets")
         )
         input_: capo_vpc_lattice.types.deregister_targets_request.DeregisterTargetsRequest = {
@@ -914,7 +914,7 @@ class AsyncTargetGroup:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTargets")
         )
         input_: capo_vpc_lattice.types.list_targets_request.ListTargetsRequest = {
@@ -974,7 +974,7 @@ class AsyncTargetGroup:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RegisterTargets")
         )
         input_: capo_vpc_lattice.types.register_targets_request.RegisterTargetsRequest = {

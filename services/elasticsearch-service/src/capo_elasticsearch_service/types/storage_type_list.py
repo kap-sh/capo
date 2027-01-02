@@ -11,12 +11,14 @@ StorageTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> StorageTypeList:
+def _deserialize_json(data: list) -> StorageTypeList:
     import capo_elasticsearch_service.types.storage_type
 
     out: StorageTypeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_elasticsearch_service.types.storage_type.deserialize_json(item))
+        out.append(
+            capo_elasticsearch_service.types.storage_type._deserialize_json(item)
+        )
     return out

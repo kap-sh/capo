@@ -14,12 +14,12 @@ class CreateConnectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateConnectionResponse:
+def _deserialize_json(data: dict) -> CreateConnectionResponse:
     out: CreateConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Connection") is not None:
         import capo_networkmanager.types.connection
 
-        out["connection"] = capo_networkmanager.types.connection.deserialize_json(
+        out["connection"] = capo_networkmanager.types.connection._deserialize_json(
             data["Connection"]
         )
     return out

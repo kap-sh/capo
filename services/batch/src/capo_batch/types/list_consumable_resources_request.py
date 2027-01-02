@@ -22,13 +22,13 @@ class ListConsumableResourcesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListConsumableResourcesRequest) -> dict:
+def _serialize_json(value: ListConsumableResourcesRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_batch.types.list_consumable_resources_filter_list
 
         out["filters"] = (
-            capo_batch.types.list_consumable_resources_filter_list.serialize_json(
+            capo_batch.types.list_consumable_resources_filter_list._serialize_json(
                 value["filters"]
             )
         )

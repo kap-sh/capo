@@ -43,7 +43,7 @@ class CreatePrefetchScheduleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreatePrefetchScheduleResponse:
+def _deserialize_json(data: dict) -> CreatePrefetchScheduleResponse:
     out: CreatePrefetchScheduleResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> CreatePrefetchScheduleResponse:
         import capo_mediatailor.types.prefetch_consumption
 
         out["consumption"] = (
-            capo_mediatailor.types.prefetch_consumption.deserialize_json(
+            capo_mediatailor.types.prefetch_consumption._deserialize_json(
                 data["Consumption"]
             )
         )
@@ -62,14 +62,14 @@ def deserialize_json(data: dict) -> CreatePrefetchScheduleResponse:
     if data.get("Retrieval") is not None:
         import capo_mediatailor.types.prefetch_retrieval
 
-        out["retrieval"] = capo_mediatailor.types.prefetch_retrieval.deserialize_json(
+        out["retrieval"] = capo_mediatailor.types.prefetch_retrieval._deserialize_json(
             data["Retrieval"]
         )
     if data.get("RecurringPrefetchConfiguration") is not None:
         import capo_mediatailor.types.recurring_prefetch_configuration
 
         out["recurring_prefetch_configuration"] = (
-            capo_mediatailor.types.recurring_prefetch_configuration.deserialize_json(
+            capo_mediatailor.types.recurring_prefetch_configuration._deserialize_json(
                 data["RecurringPrefetchConfiguration"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> CreatePrefetchScheduleResponse:
         import capo_mediatailor.types.prefetch_schedule_type
 
         out["schedule_type"] = (
-            capo_mediatailor.types.prefetch_schedule_type.deserialize_json(
+            capo_mediatailor.types.prefetch_schedule_type._deserialize_json(
                 data["ScheduleType"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> CreatePrefetchScheduleResponse:
     if data.get("tags") is not None:
         import capo_mediatailor.types.__map_of__string
 
-        out["tags"] = capo_mediatailor.types.__map_of__string.deserialize_json(
+        out["tags"] = capo_mediatailor.types.__map_of__string._deserialize_json(
             data["tags"]
         )
     return out

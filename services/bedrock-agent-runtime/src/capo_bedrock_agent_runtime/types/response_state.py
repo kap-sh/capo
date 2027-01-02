@@ -9,9 +9,9 @@ ResponseState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResponseState) -> str:
+def _serialize_json(value: ResponseState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ResponseState:
+def _deserialize_json(data: str) -> ResponseState:
     return cast(ResponseState, data)

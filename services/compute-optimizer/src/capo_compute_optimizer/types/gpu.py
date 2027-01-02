@@ -19,7 +19,7 @@ class Gpu(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Gpu:
+def _deserialize_aws_json_1_0(data: dict) -> Gpu:
     out: Gpu = {}  # type: ignore[typeddict-item]
     if data.get("gpuCount") is not None:
         out["gpu_count"] = data["gpuCount"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_0(data: dict) -> Gpu:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Gpu:
+def _deserialize_cbor(data: dict) -> Gpu:
     out: Gpu = {}  # type: ignore[typeddict-item]
     if data.get("gpuCount") is not None:
         out["gpu_count"] = data["gpuCount"]

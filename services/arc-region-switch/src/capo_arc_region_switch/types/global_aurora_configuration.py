@@ -38,7 +38,7 @@ class GlobalAuroraConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GlobalAuroraConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: GlobalAuroraConfiguration) -> dict:
     out: dict = {}
     out["timeoutMinutes"] = value.get("timeout_minutes", 60)
     if "cross_account_role" in value:
@@ -48,7 +48,7 @@ def serialize_aws_json_1_0(value: GlobalAuroraConfiguration) -> dict:
     import capo_arc_region_switch.types.global_aurora_default_behavior
 
     out["behavior"] = (
-        capo_arc_region_switch.types.global_aurora_default_behavior.serialize_aws_json_1_0(
+        capo_arc_region_switch.types.global_aurora_default_behavior._serialize_aws_json_1_0(
             value.get("behavior", "switchoverOnly")
         )
     )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_0(value: GlobalAuroraConfiguration) -> dict:
         import capo_arc_region_switch.types.global_aurora_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.global_aurora_ungraceful.serialize_aws_json_1_0(
+            capo_arc_region_switch.types.global_aurora_ungraceful._serialize_aws_json_1_0(
                 value["ungraceful"]
             )
         )
@@ -64,14 +64,14 @@ def serialize_aws_json_1_0(value: GlobalAuroraConfiguration) -> dict:
     import capo_arc_region_switch.types.aurora_cluster_arns
 
     out["databaseClusterArns"] = (
-        capo_arc_region_switch.types.aurora_cluster_arns.serialize_aws_json_1_0(
+        capo_arc_region_switch.types.aurora_cluster_arns._serialize_aws_json_1_0(
             value["database_cluster_arns"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> GlobalAuroraConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> GlobalAuroraConfiguration:
     out: GlobalAuroraConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("timeoutMinutes") is not None:
         out["timeout_minutes"] = data["timeoutMinutes"]
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_0(data: dict) -> GlobalAuroraConfiguration:
         import capo_arc_region_switch.types.global_aurora_default_behavior
 
         out["behavior"] = (
-            capo_arc_region_switch.types.global_aurora_default_behavior.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.global_aurora_default_behavior._deserialize_aws_json_1_0(
                 data["behavior"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_0(data: dict) -> GlobalAuroraConfiguration:
         import capo_arc_region_switch.types.global_aurora_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.global_aurora_ungraceful.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.global_aurora_ungraceful._deserialize_aws_json_1_0(
                 data["ungraceful"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_0(data: dict) -> GlobalAuroraConfiguration:
         import capo_arc_region_switch.types.aurora_cluster_arns
 
         out["database_cluster_arns"] = (
-            capo_arc_region_switch.types.aurora_cluster_arns.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.aurora_cluster_arns._deserialize_aws_json_1_0(
                 data["databaseClusterArns"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_0(data: dict) -> GlobalAuroraConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GlobalAuroraConfiguration) -> dict:
+def _serialize_cbor(value: GlobalAuroraConfiguration) -> dict:
     out: dict = {}
     out["timeoutMinutes"] = value.get("timeout_minutes", 60)
     if "cross_account_role" in value:
@@ -127,7 +127,7 @@ def serialize_cbor(value: GlobalAuroraConfiguration) -> dict:
     import capo_arc_region_switch.types.global_aurora_default_behavior
 
     out["behavior"] = (
-        capo_arc_region_switch.types.global_aurora_default_behavior.serialize_cbor(
+        capo_arc_region_switch.types.global_aurora_default_behavior._serialize_cbor(
             value.get("behavior", "switchoverOnly")
         )
     )
@@ -135,7 +135,7 @@ def serialize_cbor(value: GlobalAuroraConfiguration) -> dict:
         import capo_arc_region_switch.types.global_aurora_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.global_aurora_ungraceful.serialize_cbor(
+            capo_arc_region_switch.types.global_aurora_ungraceful._serialize_cbor(
                 value["ungraceful"]
             )
         )
@@ -143,14 +143,14 @@ def serialize_cbor(value: GlobalAuroraConfiguration) -> dict:
     import capo_arc_region_switch.types.aurora_cluster_arns
 
     out["databaseClusterArns"] = (
-        capo_arc_region_switch.types.aurora_cluster_arns.serialize_cbor(
+        capo_arc_region_switch.types.aurora_cluster_arns._serialize_cbor(
             value["database_cluster_arns"]
         )
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> GlobalAuroraConfiguration:
+def _deserialize_cbor(data: dict) -> GlobalAuroraConfiguration:
     out: GlobalAuroraConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("timeoutMinutes") is not None:
         out["timeout_minutes"] = data["timeoutMinutes"]
@@ -164,7 +164,7 @@ def deserialize_cbor(data: dict) -> GlobalAuroraConfiguration:
         import capo_arc_region_switch.types.global_aurora_default_behavior
 
         out["behavior"] = (
-            capo_arc_region_switch.types.global_aurora_default_behavior.deserialize_cbor(
+            capo_arc_region_switch.types.global_aurora_default_behavior._deserialize_cbor(
                 data["behavior"]
             )
         )
@@ -174,7 +174,7 @@ def deserialize_cbor(data: dict) -> GlobalAuroraConfiguration:
         import capo_arc_region_switch.types.global_aurora_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.global_aurora_ungraceful.deserialize_cbor(
+            capo_arc_region_switch.types.global_aurora_ungraceful._deserialize_cbor(
                 data["ungraceful"]
             )
         )
@@ -186,7 +186,7 @@ def deserialize_cbor(data: dict) -> GlobalAuroraConfiguration:
         import capo_arc_region_switch.types.aurora_cluster_arns
 
         out["database_cluster_arns"] = (
-            capo_arc_region_switch.types.aurora_cluster_arns.deserialize_cbor(
+            capo_arc_region_switch.types.aurora_cluster_arns._deserialize_cbor(
                 data["databaseClusterArns"]
             )
         )

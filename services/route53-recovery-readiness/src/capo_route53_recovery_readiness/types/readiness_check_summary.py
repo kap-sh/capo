@@ -19,13 +19,13 @@ class ReadinessCheckSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReadinessCheckSummary:
+def _deserialize_json(data: dict) -> ReadinessCheckSummary:
     out: ReadinessCheckSummary = {}  # type: ignore[typeddict-item]
     if data.get("readiness") is not None:
         import capo_route53_recovery_readiness.types.readiness
 
         out["readiness"] = (
-            capo_route53_recovery_readiness.types.readiness.deserialize_json(
+            capo_route53_recovery_readiness.types.readiness._deserialize_json(
                 data["readiness"]
             )
         )

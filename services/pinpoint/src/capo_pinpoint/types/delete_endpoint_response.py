@@ -15,13 +15,13 @@ class DeleteEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteEndpointResponse:
+def _deserialize_json(data: dict) -> DeleteEndpointResponse:
     out: DeleteEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("EndpointResponse") is not None:
         import capo_pinpoint.types.endpoint_response
 
         out["endpoint_response"] = (
-            capo_pinpoint.types.endpoint_response.deserialize_json(
+            capo_pinpoint.types.endpoint_response._deserialize_json(
                 data["EndpointResponse"]
             )
         )

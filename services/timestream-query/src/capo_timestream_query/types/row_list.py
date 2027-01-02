@@ -9,12 +9,12 @@ RowList: TypeAlias = list["capo_timestream_query.types.row.Row"]
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> RowList:
+def _deserialize_aws_json_1_0(data: list) -> RowList:
     import capo_timestream_query.types.row
 
     out: RowList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_timestream_query.types.row.deserialize_aws_json_1_0(item))
+        out.append(capo_timestream_query.types.row._deserialize_aws_json_1_0(item))
     return out

@@ -11,9 +11,9 @@ CrossAccountRoleArnList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CrossAccountRoleArnList) -> list:
+def _serialize_json(value: CrossAccountRoleArnList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> CrossAccountRoleArnList:
+def _deserialize_json(data: list) -> CrossAccountRoleArnList:
     return [item for item in data if item is not None]

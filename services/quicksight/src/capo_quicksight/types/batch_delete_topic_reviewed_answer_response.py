@@ -33,7 +33,7 @@ class BatchDeleteTopicReviewedAnswerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDeleteTopicReviewedAnswerResponse:
+def _deserialize_json(data: dict) -> BatchDeleteTopicReviewedAnswerResponse:
     out: BatchDeleteTopicReviewedAnswerResponse = {}  # type: ignore[typeddict-item]
     if data.get("TopicId") is not None:
         out["topic_id"] = data["TopicId"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> BatchDeleteTopicReviewedAnswerResponse:
         import capo_quicksight.types.succeeded_topic_reviewed_answers
 
         out["succeeded_answers"] = (
-            capo_quicksight.types.succeeded_topic_reviewed_answers.deserialize_json(
+            capo_quicksight.types.succeeded_topic_reviewed_answers._deserialize_json(
                 data["SucceededAnswers"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> BatchDeleteTopicReviewedAnswerResponse:
         import capo_quicksight.types.invalid_topic_reviewed_answers
 
         out["invalid_answers"] = (
-            capo_quicksight.types.invalid_topic_reviewed_answers.deserialize_json(
+            capo_quicksight.types.invalid_topic_reviewed_answers._deserialize_json(
                 data["InvalidAnswers"]
             )
         )

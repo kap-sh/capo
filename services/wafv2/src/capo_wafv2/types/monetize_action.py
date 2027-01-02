@@ -14,14 +14,14 @@ class MonetizeAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonetizeAction) -> dict:
+def _serialize_aws_json_1_1(value: MonetizeAction) -> dict:
     out: dict = {}
     if "price_multiplier" in value:
         out["PriceMultiplier"] = value["price_multiplier"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MonetizeAction:
+def _deserialize_aws_json_1_1(data: dict) -> MonetizeAction:
     out: MonetizeAction = {}  # type: ignore[typeddict-item]
     if data.get("PriceMultiplier") is not None:
         out["price_multiplier"] = data["PriceMultiplier"]

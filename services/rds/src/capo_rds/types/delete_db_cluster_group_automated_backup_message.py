@@ -16,7 +16,7 @@ class DeleteDBClusterGroupAutomatedBackupMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DeleteDBClusterGroupAutomatedBackupMessage,
     pairs: list[tuple[str, str]],
     prefix: str,

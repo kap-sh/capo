@@ -11,21 +11,21 @@ SupportedStorageList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SupportedStorageList) -> list:
+def _serialize_json(value: SupportedStorageList) -> list:
     import capo_outposts.types.supported_storage_enum
 
     out: list = []
     for item in value:
-        out.append(capo_outposts.types.supported_storage_enum.serialize_json(item))
+        out.append(capo_outposts.types.supported_storage_enum._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> SupportedStorageList:
+def _deserialize_json(data: list) -> SupportedStorageList:
     import capo_outposts.types.supported_storage_enum
 
     out: SupportedStorageList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_outposts.types.supported_storage_enum.deserialize_json(item))
+        out.append(capo_outposts.types.supported_storage_enum._deserialize_json(item))
     return out

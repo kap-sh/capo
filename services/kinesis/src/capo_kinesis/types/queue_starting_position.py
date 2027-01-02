@@ -17,31 +17,31 @@ class QueueStartingPosition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueueStartingPosition) -> dict:
+def _serialize_aws_json_1_1(value: QueueStartingPosition) -> dict:
     out: dict = {}
     import capo_kinesis.types.queue_starting_position_type
 
     out["Type"] = (
-        capo_kinesis.types.queue_starting_position_type.serialize_aws_json_1_1(
+        capo_kinesis.types.queue_starting_position_type._serialize_aws_json_1_1(
             value["type"]
         )
     )
     if "timestamp" in value:
         import capo_kinesis.types.timestamp
 
-        out["Timestamp"] = capo_kinesis.types.timestamp.serialize_aws_json_1_1(
+        out["Timestamp"] = capo_kinesis.types.timestamp._serialize_aws_json_1_1(
             value["timestamp"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> QueueStartingPosition:
+def _deserialize_aws_json_1_1(data: dict) -> QueueStartingPosition:
     out: QueueStartingPosition = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_kinesis.types.queue_starting_position_type
 
         out["type"] = (
-            capo_kinesis.types.queue_starting_position_type.deserialize_aws_json_1_1(
+            capo_kinesis.types.queue_starting_position_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> QueueStartingPosition:
     if data.get("Timestamp") is not None:
         import capo_kinesis.types.timestamp
 
-        out["timestamp"] = capo_kinesis.types.timestamp.deserialize_aws_json_1_1(
+        out["timestamp"] = capo_kinesis.types.timestamp._deserialize_aws_json_1_1(
             data["Timestamp"]
         )
     return out

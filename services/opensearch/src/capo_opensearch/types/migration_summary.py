@@ -35,7 +35,7 @@ class MigrationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MigrationSummary:
+def _deserialize_json(data: dict) -> MigrationSummary:
     out: MigrationSummary = {}  # type: ignore[typeddict-item]
     if data.get("migrationId") is not None:
         out["migration_id"] = data["migrationId"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> MigrationSummary:
     if data.get("source") is not None:
         import capo_opensearch.types.migration_source
 
-        out["source"] = capo_opensearch.types.migration_source.deserialize_json(
+        out["source"] = capo_opensearch.types.migration_source._deserialize_json(
             data["source"]
         )
     if data.get("exportedCount") is not None:
@@ -60,19 +60,19 @@ def deserialize_json(data: dict) -> MigrationSummary:
     if data.get("error") is not None:
         import capo_opensearch.types.migration_error
 
-        out["error"] = capo_opensearch.types.migration_error.deserialize_json(
+        out["error"] = capo_opensearch.types.migration_error._deserialize_json(
             data["error"]
         )
     if data.get("createdAt") is not None:
         import capo_opensearch.types.update_timestamp
 
-        out["created_at"] = capo_opensearch.types.update_timestamp.deserialize_json(
+        out["created_at"] = capo_opensearch.types.update_timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_opensearch.types.update_timestamp
 
-        out["updated_at"] = capo_opensearch.types.update_timestamp.deserialize_json(
+        out["updated_at"] = capo_opensearch.types.update_timestamp._deserialize_json(
             data["updatedAt"]
         )
     return out

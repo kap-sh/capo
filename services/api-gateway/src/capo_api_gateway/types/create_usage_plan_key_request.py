@@ -18,7 +18,7 @@ class CreateUsagePlanKeyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateUsagePlanKeyRequest) -> dict:
+def _serialize_json(value: CreateUsagePlanKeyRequest) -> dict:
     out: dict = {}
     out["keyId"] = value["key_id"]
     out["keyType"] = value["key_type"]

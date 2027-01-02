@@ -13,14 +13,14 @@ DestinationCountryParameters: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: DestinationCountryParameters) -> dict:
+def _serialize_json(input_to_serialize: DestinationCountryParameters) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> DestinationCountryParameters:
+def _deserialize_json(data: dict) -> DestinationCountryParameters:
     out: DestinationCountryParameters = {}
     for key, value in data.items():
         if value is None:
@@ -29,5 +29,5 @@ def deserialize_json(data: dict) -> DestinationCountryParameters:
     return out
 
 
-def redact_sensitive(value: DestinationCountryParameters) -> dict[str, Any]:
+def _redact_sensitive(value: DestinationCountryParameters) -> dict[str, Any]:
     return dict.fromkeys(value, "*** Sensitive Data Redacted ***")

@@ -19,26 +19,26 @@ ConnectorProvisioningConfig = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorProvisioningConfig) -> dict:
+def _serialize_json(value: ConnectorProvisioningConfig) -> dict:
     out: dict = {}
     if "lambda" in value:
         import capo_appflow.types.lambda_connector_provisioning_config
 
         out["lambda"] = (
-            capo_appflow.types.lambda_connector_provisioning_config.serialize_json(
+            capo_appflow.types.lambda_connector_provisioning_config._serialize_json(
                 value["lambda"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ConnectorProvisioningConfig:
+def _deserialize_json(data: dict) -> ConnectorProvisioningConfig:
     out: ConnectorProvisioningConfig = {}  # type: ignore[typeddict-item]
     if data.get("lambda") is not None:
         import capo_appflow.types.lambda_connector_provisioning_config
 
         out["lambda"] = (
-            capo_appflow.types.lambda_connector_provisioning_config.deserialize_json(
+            capo_appflow.types.lambda_connector_provisioning_config._deserialize_json(
                 data["lambda"]
             )
         )

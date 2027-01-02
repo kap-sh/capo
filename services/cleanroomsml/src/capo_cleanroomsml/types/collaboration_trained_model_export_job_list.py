@@ -11,7 +11,7 @@ CollaborationTrainedModelExportJobList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CollaborationTrainedModelExportJobList:
+def _deserialize_json(data: list) -> CollaborationTrainedModelExportJobList:
     import capo_cleanroomsml.types.collaboration_trained_model_export_job_summary
 
     out: CollaborationTrainedModelExportJobList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> CollaborationTrainedModelExportJobList:
         if item is None:
             continue
         out.append(
-            capo_cleanroomsml.types.collaboration_trained_model_export_job_summary.deserialize_json(
+            capo_cleanroomsml.types.collaboration_trained_model_export_job_summary._deserialize_json(
                 item
             )
         )

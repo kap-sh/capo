@@ -14,7 +14,7 @@ class ImportStatistics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ImportStatistics:
+def _deserialize_aws_json_1_1(data: dict) -> ImportStatistics:
     out: ImportStatistics = {}  # type: ignore[typeddict-item]
     if data.get("bytesImported") is not None:
         out["bytes_imported"] = data["bytesImported"]

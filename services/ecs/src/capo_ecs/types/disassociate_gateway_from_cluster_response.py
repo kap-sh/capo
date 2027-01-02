@@ -21,7 +21,7 @@ class DisassociateGatewayFromClusterResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DisassociateGatewayFromClusterResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DisassociateGatewayFromClusterResponse:
     out: DisassociateGatewayFromClusterResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayArn") is not None:
         out["gateway_arn"] = data["gatewayArn"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> DisassociateGatewayFromClusterRespon
         import capo_ecs.types.gateway_cluster_association_status
 
         out["status"] = (
-            capo_ecs.types.gateway_cluster_association_status.deserialize_aws_json_1_1(
+            capo_ecs.types.gateway_cluster_association_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )

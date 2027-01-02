@@ -28,7 +28,7 @@ class EventPredictionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EventPredictionSummary:
+def _deserialize_aws_json_1_1(data: dict) -> EventPredictionSummary:
     out: EventPredictionSummary = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:
         out["event_id"] = data["eventId"]

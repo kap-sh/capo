@@ -26,7 +26,7 @@ class TransitGatewayNatRule(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayNatRule:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayNatRule:
     out: TransitGatewayNatRule = {}  # type: ignore[typeddict-item]
     child_rule_number = el.find("ruleNumber")
     if child_rule_number is not None:
@@ -42,7 +42,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayNatRule:
         import capo_ec2.types.transit_gateway_nat_rule_state
 
         out["state"] = (
-            capo_ec2.types.transit_gateway_nat_rule_state.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_nat_rule_state._deserialize_ec2_query(
                 child_state
             )
         )

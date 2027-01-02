@@ -17,7 +17,7 @@ class FirehoseLogDeliveryDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FirehoseLogDeliveryDescription:
+def _deserialize_json(data: dict) -> FirehoseLogDeliveryDescription:
     out: FirehoseLogDeliveryDescription = {}  # type: ignore[typeddict-item]
     if data.get("deliveryStream") is not None:
         out["delivery_stream"] = data["deliveryStream"]

@@ -11,10 +11,10 @@ InvalidRequestDetailReason: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> InvalidRequestDetailReason:
+def _deserialize_aws_json_1_1(data: str) -> InvalidRequestDetailReason:
     return cast(InvalidRequestDetailReason, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> InvalidRequestDetailReason:
+def _deserialize_cbor(data: str) -> InvalidRequestDetailReason:
     return cast(InvalidRequestDetailReason, data)

@@ -27,7 +27,7 @@ class UpdateConnectionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConnectionRequest) -> dict:
+def _serialize_json(value: UpdateConnectionRequest) -> dict:
     out: dict = {}
     if "link_id" in value:
         out["LinkId"] = value["link_id"]

@@ -11,9 +11,9 @@ TamsGapHandling: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TamsGapHandling) -> str:
+def _serialize_json(value: TamsGapHandling) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TamsGapHandling:
+def _deserialize_json(data: str) -> TamsGapHandling:
     return cast(TamsGapHandling, data)

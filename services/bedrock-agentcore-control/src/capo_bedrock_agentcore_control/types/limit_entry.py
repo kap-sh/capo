@@ -25,18 +25,18 @@ class LimitEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LimitEntry) -> dict:
+def _serialize_json(value: LimitEntry) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.dimensions
 
-    out["dimensions"] = capo_bedrock_agentcore_control.types.dimensions.serialize_json(
+    out["dimensions"] = capo_bedrock_agentcore_control.types.dimensions._serialize_json(
         value["dimensions"]
     )
     if "requests" in value:
         import capo_bedrock_agentcore_control.types.rate_configs
 
         out["requests"] = (
-            capo_bedrock_agentcore_control.types.rate_configs.serialize_json(
+            capo_bedrock_agentcore_control.types.rate_configs._serialize_json(
                 value["requests"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: LimitEntry) -> dict:
         import capo_bedrock_agentcore_control.types.rate_configs
 
         out["tokens"] = (
-            capo_bedrock_agentcore_control.types.rate_configs.serialize_json(
+            capo_bedrock_agentcore_control.types.rate_configs._serialize_json(
                 value["tokens"]
             )
         )
@@ -52,20 +52,20 @@ def serialize_json(value: LimitEntry) -> dict:
         import capo_bedrock_agentcore_control.types.rate_configs
 
         out["connections"] = (
-            capo_bedrock_agentcore_control.types.rate_configs.serialize_json(
+            capo_bedrock_agentcore_control.types.rate_configs._serialize_json(
                 value["connections"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LimitEntry:
+def _deserialize_json(data: dict) -> LimitEntry:
     out: LimitEntry = {}  # type: ignore[typeddict-item]
     if data.get("dimensions") is not None:
         import capo_bedrock_agentcore_control.types.dimensions
 
         out["dimensions"] = (
-            capo_bedrock_agentcore_control.types.dimensions.deserialize_json(
+            capo_bedrock_agentcore_control.types.dimensions._deserialize_json(
                 data["dimensions"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> LimitEntry:
         import capo_bedrock_agentcore_control.types.rate_configs
 
         out["requests"] = (
-            capo_bedrock_agentcore_control.types.rate_configs.deserialize_json(
+            capo_bedrock_agentcore_control.types.rate_configs._deserialize_json(
                 data["requests"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> LimitEntry:
         import capo_bedrock_agentcore_control.types.rate_configs
 
         out["tokens"] = (
-            capo_bedrock_agentcore_control.types.rate_configs.deserialize_json(
+            capo_bedrock_agentcore_control.types.rate_configs._deserialize_json(
                 data["tokens"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> LimitEntry:
         import capo_bedrock_agentcore_control.types.rate_configs
 
         out["connections"] = (
-            capo_bedrock_agentcore_control.types.rate_configs.deserialize_json(
+            capo_bedrock_agentcore_control.types.rate_configs._deserialize_json(
                 data["connections"]
             )
         )

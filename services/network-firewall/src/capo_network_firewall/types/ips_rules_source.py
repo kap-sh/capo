@@ -14,14 +14,14 @@ class IpsRulesSource(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IpsRulesSource) -> dict:
+def _serialize_aws_json_1_0(value: IpsRulesSource) -> dict:
     out: dict = {}
     if "rules_string" in value:
         out["RulesString"] = value["rules_string"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> IpsRulesSource:
+def _deserialize_aws_json_1_0(data: dict) -> IpsRulesSource:
     out: IpsRulesSource = {}  # type: ignore[typeddict-item]
     if data.get("RulesString") is not None:
         out["rules_string"] = data["RulesString"]
@@ -29,14 +29,14 @@ def deserialize_aws_json_1_0(data: dict) -> IpsRulesSource:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IpsRulesSource) -> dict:
+def _serialize_cbor(value: IpsRulesSource) -> dict:
     out: dict = {}
     if "rules_string" in value:
         out["RulesString"] = value["rules_string"]
     return out
 
 
-def deserialize_cbor(data: dict) -> IpsRulesSource:
+def _deserialize_cbor(data: dict) -> IpsRulesSource:
     out: IpsRulesSource = {}  # type: ignore[typeddict-item]
     if data.get("RulesString") is not None:
         out["rules_string"] = data["RulesString"]

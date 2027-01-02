@@ -26,12 +26,12 @@ class SubscribeToShardEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SubscribeToShardEvent:
+def _deserialize_aws_json_1_1(data: dict) -> SubscribeToShardEvent:
     out: SubscribeToShardEvent = {}  # type: ignore[typeddict-item]
     if data.get("Records") is not None:
         import capo_kinesis.types.record_list
 
-        out["records"] = capo_kinesis.types.record_list.deserialize_aws_json_1_1(
+        out["records"] = capo_kinesis.types.record_list._deserialize_aws_json_1_1(
             data["Records"]
         )
     else:
@@ -48,17 +48,17 @@ def deserialize_aws_json_1_1(data: dict) -> SubscribeToShardEvent:
         import capo_kinesis.types.child_shard_list
 
         out["child_shards"] = (
-            capo_kinesis.types.child_shard_list.deserialize_aws_json_1_1(
+            capo_kinesis.types.child_shard_list._deserialize_aws_json_1_1(
                 data["ChildShards"]
             )
         )
     return out
 
 
-def deserialize_event_aws_json_1_1(message: Message) -> SubscribeToShardEvent:
+def _deserialize_event_aws_json_1_1(message: Message) -> SubscribeToShardEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: SubscribeToShardEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_aws_json_1_1(json.loads(payload))
+        out = _deserialize_aws_json_1_1(json.loads(payload))
     return out

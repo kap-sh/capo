@@ -34,13 +34,13 @@ class CreateCloudConnectorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCloudConnectorRequest) -> dict:
+def _serialize_json(value: CreateCloudConnectorRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_iot_managed_integrations.types.endpoint_config
 
     out["EndpointConfig"] = (
-        capo_iot_managed_integrations.types.endpoint_config.serialize_json(
+        capo_iot_managed_integrations.types.endpoint_config._serialize_json(
             value["endpoint_config"]
         )
     )
@@ -50,7 +50,7 @@ def serialize_json(value: CreateCloudConnectorRequest) -> dict:
         import capo_iot_managed_integrations.types.endpoint_type
 
         out["EndpointType"] = (
-            capo_iot_managed_integrations.types.endpoint_type.serialize_json(
+            capo_iot_managed_integrations.types.endpoint_type._serialize_json(
                 value["endpoint_type"]
             )
         )

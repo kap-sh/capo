@@ -26,7 +26,7 @@ class TransformationTool(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TransformationTool:
+def _deserialize_json(data: dict) -> TransformationTool:
     out: TransformationTool = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

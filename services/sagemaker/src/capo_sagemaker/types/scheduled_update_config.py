@@ -21,7 +21,7 @@ class ScheduledUpdateConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScheduledUpdateConfig) -> dict:
+def _serialize_aws_json_1_1(value: ScheduledUpdateConfig) -> dict:
     out: dict = {}
     if "schedule_expression" in value:
         out["ScheduleExpression"] = value["schedule_expression"]
@@ -29,14 +29,14 @@ def serialize_aws_json_1_1(value: ScheduledUpdateConfig) -> dict:
         import capo_sagemaker.types.deployment_configuration
 
         out["DeploymentConfig"] = (
-            capo_sagemaker.types.deployment_configuration.serialize_aws_json_1_1(
+            capo_sagemaker.types.deployment_configuration._serialize_aws_json_1_1(
                 value["deployment_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ScheduledUpdateConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ScheduledUpdateConfig:
     out: ScheduledUpdateConfig = {}  # type: ignore[typeddict-item]
     if data.get("ScheduleExpression") is not None:
         out["schedule_expression"] = data["ScheduleExpression"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScheduledUpdateConfig:
         import capo_sagemaker.types.deployment_configuration
 
         out["deployment_config"] = (
-            capo_sagemaker.types.deployment_configuration.deserialize_aws_json_1_1(
+            capo_sagemaker.types.deployment_configuration._deserialize_aws_json_1_1(
                 data["DeploymentConfig"]
             )
         )

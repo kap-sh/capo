@@ -21,13 +21,13 @@ class ListManagedInsightRulesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListManagedInsightRulesOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListManagedInsightRulesOutput:
     out: ListManagedInsightRulesOutput = {}  # type: ignore[typeddict-item]
     if data.get("ManagedRules") is not None:
         import capo_cloudwatch.types.managed_rule_descriptions
 
         out["managed_rules"] = (
-            capo_cloudwatch.types.managed_rule_descriptions.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.managed_rule_descriptions._deserialize_aws_json_1_0(
                 data["ManagedRules"]
             )
         )
@@ -37,14 +37,14 @@ def deserialize_aws_json_1_0(data: dict) -> ListManagedInsightRulesOutput:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListManagedInsightRulesOutput:
+def _deserialize_query(el: Element) -> ListManagedInsightRulesOutput:
     out: ListManagedInsightRulesOutput = {}  # type: ignore[typeddict-item]
     child_managed_rules = el.find("ManagedRules")
     if child_managed_rules is not None:
         import capo_cloudwatch.types.managed_rule_descriptions
 
         out["managed_rules"] = (
-            capo_cloudwatch.types.managed_rule_descriptions.deserialize_query(
+            capo_cloudwatch.types.managed_rule_descriptions._deserialize_query(
                 child_managed_rules
             )
         )
@@ -55,13 +55,13 @@ def deserialize_query(el: Element) -> ListManagedInsightRulesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListManagedInsightRulesOutput:
+def _deserialize_cbor(data: dict) -> ListManagedInsightRulesOutput:
     out: ListManagedInsightRulesOutput = {}  # type: ignore[typeddict-item]
     if data.get("ManagedRules") is not None:
         import capo_cloudwatch.types.managed_rule_descriptions
 
         out["managed_rules"] = (
-            capo_cloudwatch.types.managed_rule_descriptions.deserialize_cbor(
+            capo_cloudwatch.types.managed_rule_descriptions._deserialize_cbor(
                 data["ManagedRules"]
             )
         )

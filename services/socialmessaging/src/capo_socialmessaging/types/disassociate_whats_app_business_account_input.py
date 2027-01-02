@@ -14,6 +14,6 @@ class DisassociateWhatsAppBusinessAccountInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateWhatsAppBusinessAccountInput) -> dict:
+def _serialize_json(value: DisassociateWhatsAppBusinessAccountInput) -> dict:
     out: dict = {}
     return out

@@ -17,13 +17,13 @@ class ListDatabasesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListDatabasesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListDatabasesResponse:
     out: ListDatabasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Databases") is not None:
         import capo_timestream_write.types.database_list
 
         out["databases"] = (
-            capo_timestream_write.types.database_list.deserialize_aws_json_1_0(
+            capo_timestream_write.types.database_list._deserialize_aws_json_1_0(
                 data["Databases"]
             )
         )

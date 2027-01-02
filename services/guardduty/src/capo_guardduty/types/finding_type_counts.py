@@ -11,12 +11,12 @@ FindingTypeCounts: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FindingTypeCounts:
+def _deserialize_json(data: list) -> FindingTypeCounts:
     import capo_guardduty.types.finding_type_count
 
     out: FindingTypeCounts = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.finding_type_count.deserialize_json(item))
+        out.append(capo_guardduty.types.finding_type_count._deserialize_json(item))
     return out

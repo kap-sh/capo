@@ -11,20 +11,22 @@ AwsS3BucketNotificationConfigurationS3KeyFilterRules: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsS3BucketNotificationConfigurationS3KeyFilterRules) -> list:
+def _serialize_json(
+    value: AwsS3BucketNotificationConfigurationS3KeyFilterRules,
+) -> list:
     import capo_securityhub.types.aws_s3_bucket_notification_configuration_s3_key_filter_rule
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_s3_bucket_notification_configuration_s3_key_filter_rule.serialize_json(
+            capo_securityhub.types.aws_s3_bucket_notification_configuration_s3_key_filter_rule._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: list,
 ) -> AwsS3BucketNotificationConfigurationS3KeyFilterRules:
     import capo_securityhub.types.aws_s3_bucket_notification_configuration_s3_key_filter_rule
@@ -34,7 +36,7 @@ def deserialize_json(
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_s3_bucket_notification_configuration_s3_key_filter_rule.deserialize_json(
+            capo_securityhub.types.aws_s3_bucket_notification_configuration_s3_key_filter_rule._deserialize_json(
                 item
             )
         )

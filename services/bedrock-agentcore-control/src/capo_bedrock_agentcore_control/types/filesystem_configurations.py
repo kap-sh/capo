@@ -11,20 +11,20 @@ FilesystemConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilesystemConfigurations) -> list:
+def _serialize_json(value: FilesystemConfigurations) -> list:
     import capo_bedrock_agentcore_control.types.filesystem_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.filesystem_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.filesystem_configuration._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> FilesystemConfigurations:
+def _deserialize_json(data: list) -> FilesystemConfigurations:
     import capo_bedrock_agentcore_control.types.filesystem_configuration
 
     out: FilesystemConfigurations = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> FilesystemConfigurations:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.filesystem_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.filesystem_configuration._deserialize_json(
                 item
             )
         )

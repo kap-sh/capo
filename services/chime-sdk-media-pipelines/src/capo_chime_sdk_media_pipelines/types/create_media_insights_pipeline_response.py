@@ -16,13 +16,13 @@ class CreateMediaInsightsPipelineResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateMediaInsightsPipelineResponse:
+def _deserialize_json(data: dict) -> CreateMediaInsightsPipelineResponse:
     out: CreateMediaInsightsPipelineResponse = {}  # type: ignore[typeddict-item]
     if data.get("MediaInsightsPipeline") is not None:
         import capo_chime_sdk_media_pipelines.types.media_insights_pipeline
 
         out["media_insights_pipeline"] = (
-            capo_chime_sdk_media_pipelines.types.media_insights_pipeline.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.media_insights_pipeline._deserialize_json(
                 data["MediaInsightsPipeline"]
             )
         )
@@ -33,13 +33,13 @@ def deserialize_json(data: dict) -> CreateMediaInsightsPipelineResponse:
     return out
 
 
-def redact_sensitive(value: CreateMediaInsightsPipelineResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateMediaInsightsPipelineResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "media_insights_pipeline" in value:
         import capo_chime_sdk_media_pipelines.types.media_insights_pipeline
 
         out["media_insights_pipeline"] = (
-            capo_chime_sdk_media_pipelines.types.media_insights_pipeline.redact_sensitive(
+            capo_chime_sdk_media_pipelines.types.media_insights_pipeline._redact_sensitive(
                 value["media_insights_pipeline"]
             )
         )

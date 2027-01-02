@@ -23,7 +23,9 @@ class ScheduleLambdaFunctionFailedEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ScheduleLambdaFunctionFailedEventAttributes:
+def _deserialize_aws_json_1_0(
+    data: dict,
+) -> ScheduleLambdaFunctionFailedEventAttributes:
     out: ScheduleLambdaFunctionFailedEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -37,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduleLambdaFunctionFailedEventAtt
         import capo_swf.types.schedule_lambda_function_failed_cause
 
         out["cause"] = (
-            capo_swf.types.schedule_lambda_function_failed_cause.deserialize_aws_json_1_0(
+            capo_swf.types.schedule_lambda_function_failed_cause._deserialize_aws_json_1_0(
                 data["cause"]
             )
         )

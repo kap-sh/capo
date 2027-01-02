@@ -16,6 +16,6 @@ class DeleteCapacityProviderRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCapacityProviderRequest) -> dict:
+def _serialize_json(value: DeleteCapacityProviderRequest) -> dict:
     out: dict = {}
     return out

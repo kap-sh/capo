@@ -35,14 +35,14 @@ class CreateConnectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateConnectionRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateConnectionRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     out["bandwidth"] = value["bandwidth"]
     import capo_interconnect.types.attach_point
 
-    out["attachPoint"] = capo_interconnect.types.attach_point.serialize_aws_json_1_0(
+    out["attachPoint"] = capo_interconnect.types.attach_point._serialize_aws_json_1_0(
         value["attach_point"]
     )
     out["environmentId"] = value["environment_id"]
@@ -50,14 +50,14 @@ def serialize_aws_json_1_0(value: CreateConnectionRequest) -> dict:
         import capo_interconnect.types.remote_account_identifier
 
         out["remoteAccount"] = (
-            capo_interconnect.types.remote_account_identifier.serialize_aws_json_1_0(
+            capo_interconnect.types.remote_account_identifier._serialize_aws_json_1_0(
                 value["remote_account"]
             )
         )
     if "tags" in value:
         import capo_interconnect.types.tag_map
 
-        out["tags"] = capo_interconnect.types.tag_map.serialize_aws_json_1_0(
+        out["tags"] = capo_interconnect.types.tag_map._serialize_aws_json_1_0(
             value["tags"]
         )
     if "client_token" in value:
@@ -66,14 +66,14 @@ def serialize_aws_json_1_0(value: CreateConnectionRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateConnectionRequest) -> dict:
+def _serialize_cbor(value: CreateConnectionRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     out["bandwidth"] = value["bandwidth"]
     import capo_interconnect.types.attach_point
 
-    out["attachPoint"] = capo_interconnect.types.attach_point.serialize_cbor(
+    out["attachPoint"] = capo_interconnect.types.attach_point._serialize_cbor(
         value["attach_point"]
     )
     out["environmentId"] = value["environment_id"]
@@ -81,14 +81,14 @@ def serialize_cbor(value: CreateConnectionRequest) -> dict:
         import capo_interconnect.types.remote_account_identifier
 
         out["remoteAccount"] = (
-            capo_interconnect.types.remote_account_identifier.serialize_cbor(
+            capo_interconnect.types.remote_account_identifier._serialize_cbor(
                 value["remote_account"]
             )
         )
     if "tags" in value:
         import capo_interconnect.types.tag_map
 
-        out["tags"] = capo_interconnect.types.tag_map.serialize_cbor(value["tags"])
+        out["tags"] = capo_interconnect.types.tag_map._serialize_cbor(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out

@@ -13,9 +13,9 @@ TypeTestsStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> TypeTestsStatus:
+def _from_query_text(text: str) -> TypeTestsStatus:
     return cast(TypeTestsStatus, text)
 
 
-def deserialize_query(el: Element) -> TypeTestsStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> TypeTestsStatus:
+    return _from_query_text(el.text or "")

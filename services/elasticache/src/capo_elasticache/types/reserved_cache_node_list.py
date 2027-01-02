@@ -13,19 +13,19 @@ ReservedCacheNodeList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ReservedCacheNodeList:
+def _deserialize_query(el: Element) -> ReservedCacheNodeList:
     import capo_elasticache.types.reserved_cache_node
 
     out: ReservedCacheNodeList = []
     for child in el.findall("ReservedCacheNode"):
-        out.append(capo_elasticache.types.reserved_cache_node.deserialize_query(child))
+        out.append(capo_elasticache.types.reserved_cache_node._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ReservedCacheNodeList:
+def _deserialize_query_flat(parent: Element, tag: str) -> ReservedCacheNodeList:
     import capo_elasticache.types.reserved_cache_node
 
     out: ReservedCacheNodeList = []
     for child in parent.findall(tag):
-        out.append(capo_elasticache.types.reserved_cache_node.deserialize_query(child))
+        out.append(capo_elasticache.types.reserved_cache_node._deserialize_query(child))
     return out

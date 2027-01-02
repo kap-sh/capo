@@ -11,13 +11,13 @@ SuggestedMessagesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuggestedMessagesList) -> list:
+def _serialize_json(value: SuggestedMessagesList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> SuggestedMessagesList:
+def _deserialize_json(data: list) -> SuggestedMessagesList:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: SuggestedMessagesList) -> list[Any]:
+def _redact_sensitive(value: SuggestedMessagesList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

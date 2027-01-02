@@ -19,13 +19,13 @@ class TrackListMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TrackListMessage:
+def _deserialize_query(el: Element) -> TrackListMessage:
     out: TrackListMessage = {}  # type: ignore[typeddict-item]
     child_maintenance_tracks = el.find("MaintenanceTracks")
     if child_maintenance_tracks is not None:
         import capo_redshift.types.track_list
 
-        out["maintenance_tracks"] = capo_redshift.types.track_list.deserialize_query(
+        out["maintenance_tracks"] = capo_redshift.types.track_list._deserialize_query(
             child_maintenance_tracks
         )
     child_marker = el.find("Marker")

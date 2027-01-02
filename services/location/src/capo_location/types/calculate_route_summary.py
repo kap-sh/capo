@@ -24,12 +24,12 @@ class CalculateRouteSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CalculateRouteSummary:
+def _deserialize_json(data: dict) -> CalculateRouteSummary:
     out: CalculateRouteSummary = {}  # type: ignore[typeddict-item]
     if data.get("RouteBBox") is not None:
         import capo_location.types.bounding_box
 
-        out["route_b_box"] = capo_location.types.bounding_box.deserialize_json(
+        out["route_b_box"] = capo_location.types.bounding_box._deserialize_json(
             data["RouteBBox"]
         )
     else:
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> CalculateRouteSummary:
     return out
 
 
-def redact_sensitive(value: CalculateRouteSummary) -> dict[str, Any]:
+def _redact_sensitive(value: CalculateRouteSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "route_b_box" in value:
         out["route_b_box"] = "*** Sensitive Data Redacted ***"

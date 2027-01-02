@@ -14,13 +14,13 @@ class ListTagsForResourceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListTagsForResourceResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListTagsForResourceResponse:
     out: ListTagsForResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceTags") is not None:
         import capo_arc_region_switch.types.tags
 
         out["resource_tags"] = (
-            capo_arc_region_switch.types.tags.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.tags._deserialize_aws_json_1_0(
                 data["resourceTags"]
             )
         )
@@ -28,12 +28,12 @@ def deserialize_aws_json_1_0(data: dict) -> ListTagsForResourceResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListTagsForResourceResponse:
+def _deserialize_cbor(data: dict) -> ListTagsForResourceResponse:
     out: ListTagsForResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceTags") is not None:
         import capo_arc_region_switch.types.tags
 
-        out["resource_tags"] = capo_arc_region_switch.types.tags.deserialize_cbor(
+        out["resource_tags"] = capo_arc_region_switch.types.tags._deserialize_cbor(
             data["resourceTags"]
         )
     return out

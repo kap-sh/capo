@@ -31,11 +31,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "OperationNotPermittedFault":
-            raise capo_swf.errors.operation_not_permitted_fault.OperationNotPermittedFault.from_aws_json_1_0(
+            raise capo_swf.errors.operation_not_permitted_fault.OperationNotPermittedFault._from_aws_json_1_0(
                 data, message, response=response
             )
         case "UnknownResourceFault":
-            raise capo_swf.errors.unknown_resource_fault.UnknownResourceFault.from_aws_json_1_0(
+            raise capo_swf.errors.unknown_resource_fault.UnknownResourceFault._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -87,7 +87,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "SimpleWorkflowService.RespondDecisionTaskCompleted"
     body: bytes | None = json.dumps(
-        capo_swf.types.respond_decision_task_completed_input.serialize_aws_json_1_0(
+        capo_swf.types.respond_decision_task_completed_input._serialize_aws_json_1_0(
             input_
         ),
         allow_nan=False,

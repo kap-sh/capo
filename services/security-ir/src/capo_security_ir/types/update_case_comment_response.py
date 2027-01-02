@@ -17,7 +17,7 @@ class UpdateCaseCommentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateCaseCommentResponse:
+def _deserialize_json(data: dict) -> UpdateCaseCommentResponse:
     out: UpdateCaseCommentResponse = {}  # type: ignore[typeddict-item]
     if data.get("commentId") is not None:
         out["comment_id"] = data["commentId"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> UpdateCaseCommentResponse:
     return out
 
 
-def redact_sensitive(value: UpdateCaseCommentResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateCaseCommentResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Sensitive Data Redacted ***"

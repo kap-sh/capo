@@ -166,7 +166,7 @@ class PlaybackConfigurationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutPlaybackConfiguration")
         )
         input_: capo_mediatailor.types.put_playback_configuration_request.PutPlaybackConfigurationRequest = {
@@ -258,7 +258,7 @@ class PlaybackConfigurationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetPlaybackConfiguration")
         )
         input_: capo_mediatailor.types.get_playback_configuration_request.GetPlaybackConfigurationRequest = {
@@ -302,7 +302,7 @@ class PlaybackConfigurationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePlaybackConfiguration")
         )
         input_: capo_mediatailor.types.delete_playback_configuration_request.DeletePlaybackConfigurationRequest = {
@@ -348,7 +348,7 @@ class PlaybackConfigurationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPlaybackConfigurations")
         )
         input_: capo_mediatailor.types.list_playback_configurations_request.ListPlaybackConfigurationsRequest = {}
@@ -480,7 +480,7 @@ class AsyncPlaybackConfigurationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutPlaybackConfiguration")
         )
         input_: capo_mediatailor.types.put_playback_configuration_request.PutPlaybackConfigurationRequest = {
@@ -573,7 +573,7 @@ class AsyncPlaybackConfigurationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetPlaybackConfiguration")
         )
         input_: capo_mediatailor.types.get_playback_configuration_request.GetPlaybackConfigurationRequest = {
@@ -618,7 +618,7 @@ class AsyncPlaybackConfigurationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePlaybackConfiguration")
         )
         input_: capo_mediatailor.types.delete_playback_configuration_request.DeletePlaybackConfigurationRequest = {
@@ -665,7 +665,7 @@ class AsyncPlaybackConfigurationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPlaybackConfigurations")
         )
         input_: capo_mediatailor.types.list_playback_configurations_request.ListPlaybackConfigurationsRequest = {}

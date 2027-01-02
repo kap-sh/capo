@@ -48,7 +48,7 @@ class AttachmentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AttachmentSummary:
+def _deserialize_aws_json_1_0(data: dict) -> AttachmentSummary:
     out: AttachmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("PlanId") is not None:
         out["plan_id"] = data["PlanId"]
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_0(data: dict) -> AttachmentSummary:
         import capo_partnercentral_account.types.attachment_source
 
         out["source"] = (
-            capo_partnercentral_account.types.attachment_source.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.attachment_source._deserialize_aws_json_1_0(
                 data["Source"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> AttachmentSummary:
         import capo_partnercentral_account.types.date_time
 
         out["created_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )

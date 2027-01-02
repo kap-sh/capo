@@ -22,23 +22,23 @@ class AutoAcceptConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoAcceptConfig) -> dict:
+def _serialize_json(value: AutoAcceptConfig) -> dict:
     out: dict = {}
     import capo_connect.types.channel
 
-    out["Channel"] = capo_connect.types.channel.serialize_json(value["channel"])
+    out["Channel"] = capo_connect.types.channel._serialize_json(value["channel"])
     out["AutoAccept"] = value.get("auto_accept", False)
     if "agent_first_callback_auto_accept" in value:
         out["AgentFirstCallbackAutoAccept"] = value["agent_first_callback_auto_accept"]
     return out
 
 
-def deserialize_json(data: dict) -> AutoAcceptConfig:
+def _deserialize_json(data: dict) -> AutoAcceptConfig:
     out: AutoAcceptConfig = {}  # type: ignore[typeddict-item]
     if data.get("Channel") is not None:
         import capo_connect.types.channel
 
-        out["channel"] = capo_connect.types.channel.deserialize_json(data["Channel"])
+        out["channel"] = capo_connect.types.channel._deserialize_json(data["Channel"])
     else:
         import typing
 

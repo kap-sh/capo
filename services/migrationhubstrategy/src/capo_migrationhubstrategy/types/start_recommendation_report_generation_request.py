@@ -19,14 +19,16 @@ class StartRecommendationReportGenerationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartRecommendationReportGenerationRequest) -> dict:
+def _serialize_json(value: StartRecommendationReportGenerationRequest) -> dict:
     out: dict = {}
     if "output_format" in value:
         out["outputFormat"] = value["output_format"]
     if "group_id_filter" in value:
         import capo_migrationhubstrategy.types.group_ids
 
-        out["groupIdFilter"] = capo_migrationhubstrategy.types.group_ids.serialize_json(
-            value["group_id_filter"]
+        out["groupIdFilter"] = (
+            capo_migrationhubstrategy.types.group_ids._serialize_json(
+                value["group_id_filter"]
+            )
         )
     return out

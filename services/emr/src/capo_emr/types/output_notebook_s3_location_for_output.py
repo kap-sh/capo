@@ -17,7 +17,7 @@ class OutputNotebookS3LocationForOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OutputNotebookS3LocationForOutput:
+def _deserialize_aws_json_1_1(data: dict) -> OutputNotebookS3LocationForOutput:
     out: OutputNotebookS3LocationForOutput = {}  # type: ignore[typeddict-item]
     if data.get("Bucket") is not None:
         out["bucket"] = data["Bucket"]

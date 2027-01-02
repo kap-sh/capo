@@ -13,7 +13,7 @@ class GlueTableSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GlueTableSource) -> dict:
+def _serialize_json(value: GlueTableSource) -> dict:
     out: dict = {}
     out["catalogId"] = value["catalog_id"]
     out["databaseName"] = value["database_name"]
@@ -21,7 +21,7 @@ def serialize_json(value: GlueTableSource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GlueTableSource:
+def _deserialize_json(data: dict) -> GlueTableSource:
     out: GlueTableSource = {}  # type: ignore[typeddict-item]
     if data.get("catalogId") is not None:
         out["catalog_id"] = data["catalogId"]

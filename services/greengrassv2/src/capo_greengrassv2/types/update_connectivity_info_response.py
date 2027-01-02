@@ -16,7 +16,7 @@ class UpdateConnectivityInfoResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateConnectivityInfoResponse:
+def _deserialize_json(data: dict) -> UpdateConnectivityInfoResponse:
     out: UpdateConnectivityInfoResponse = {}  # type: ignore[typeddict-item]
     if data.get("Version") is not None:
         out["version"] = data["Version"]

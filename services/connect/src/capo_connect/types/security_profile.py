@@ -67,7 +67,7 @@ class SecurityProfile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SecurityProfile:
+def _deserialize_json(data: dict) -> SecurityProfile:
     out: SecurityProfile = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -82,12 +82,12 @@ def deserialize_json(data: dict) -> SecurityProfile:
     if data.get("Tags") is not None:
         import capo_connect.types.tag_map
 
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_connect.types.tag_map._deserialize_json(data["Tags"])
     if data.get("AllowedAccessControlTags") is not None:
         import capo_connect.types.allowed_access_control_tags
 
         out["allowed_access_control_tags"] = (
-            capo_connect.types.allowed_access_control_tags.deserialize_json(
+            capo_connect.types.allowed_access_control_tags._deserialize_json(
                 data["AllowedAccessControlTags"]
             )
         )
@@ -95,14 +95,14 @@ def deserialize_json(data: dict) -> SecurityProfile:
         import capo_connect.types.tag_restricted_resource_list
 
         out["tag_restricted_resources"] = (
-            capo_connect.types.tag_restricted_resource_list.deserialize_json(
+            capo_connect.types.tag_restricted_resource_list._deserialize_json(
                 data["TagRestrictedResources"]
             )
         )
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     if data.get("LastModifiedRegion") is not None:
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> SecurityProfile:
         import capo_connect.types.hierarchy_restricted_resource_list
 
         out["hierarchy_restricted_resources"] = (
-            capo_connect.types.hierarchy_restricted_resource_list.deserialize_json(
+            capo_connect.types.hierarchy_restricted_resource_list._deserialize_json(
                 data["HierarchyRestrictedResources"]
             )
         )
@@ -123,14 +123,14 @@ def deserialize_json(data: dict) -> SecurityProfile:
         import capo_connect.types.granular_access_control_configuration
 
         out["granular_access_control_configuration"] = (
-            capo_connect.types.granular_access_control_configuration.deserialize_json(
+            capo_connect.types.granular_access_control_configuration._deserialize_json(
                 data["GranularAccessControlConfiguration"]
             )
         )
     if data.get("Type") is not None:
         import capo_connect.types.security_profile_type
 
-        out["type"] = capo_connect.types.security_profile_type.deserialize_json(
+        out["type"] = capo_connect.types.security_profile_type._deserialize_json(
             data["Type"]
         )
     return out

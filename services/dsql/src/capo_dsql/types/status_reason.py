@@ -18,12 +18,12 @@ class StatusReason(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StatusReason:
+def _deserialize_json(data: dict) -> StatusReason:
     out: StatusReason = {}  # type: ignore[typeddict-item]
     if data.get("error") is not None:
         import capo_dsql.types.stream_failure_error_code
 
-        out["error"] = capo_dsql.types.stream_failure_error_code.deserialize_json(
+        out["error"] = capo_dsql.types.stream_failure_error_code._deserialize_json(
             data["error"]
         )
     else:
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> StatusReason:
     if data.get("updatedAt") is not None:
         import capo_dsql.types._prelude.timestamp
 
-        out["updated_at"] = capo_dsql.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_dsql.types._prelude.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:

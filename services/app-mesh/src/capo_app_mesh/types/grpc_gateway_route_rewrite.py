@@ -16,26 +16,26 @@ class GrpcGatewayRouteRewrite(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GrpcGatewayRouteRewrite) -> dict:
+def _serialize_json(value: GrpcGatewayRouteRewrite) -> dict:
     out: dict = {}
     if "hostname" in value:
         import capo_app_mesh.types.gateway_route_hostname_rewrite
 
         out["hostname"] = (
-            capo_app_mesh.types.gateway_route_hostname_rewrite.serialize_json(
+            capo_app_mesh.types.gateway_route_hostname_rewrite._serialize_json(
                 value["hostname"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GrpcGatewayRouteRewrite:
+def _deserialize_json(data: dict) -> GrpcGatewayRouteRewrite:
     out: GrpcGatewayRouteRewrite = {}  # type: ignore[typeddict-item]
     if data.get("hostname") is not None:
         import capo_app_mesh.types.gateway_route_hostname_rewrite
 
         out["hostname"] = (
-            capo_app_mesh.types.gateway_route_hostname_rewrite.deserialize_json(
+            capo_app_mesh.types.gateway_route_hostname_rewrite._deserialize_json(
                 data["hostname"]
             )
         )

@@ -14,12 +14,12 @@ class CatalogConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CatalogConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: CatalogConfiguration) -> dict:
     out: dict = {}
     import capo_kinesis_analytics_v2.types.glue_data_catalog_configuration
 
     out["GlueDataCatalogConfiguration"] = (
-        capo_kinesis_analytics_v2.types.glue_data_catalog_configuration.serialize_aws_json_1_1(
+        capo_kinesis_analytics_v2.types.glue_data_catalog_configuration._serialize_aws_json_1_1(
             value["glue_data_catalog_configuration"]
         )
     )

@@ -11,19 +11,19 @@ ImageWatermarkList: TypeAlias = list["capo_ec2.types.image_watermark.ImageWaterm
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ImageWatermarkList:
+def _deserialize_ec2_query(el: Element) -> ImageWatermarkList:
     import capo_ec2.types.image_watermark
 
     out: ImageWatermarkList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.image_watermark.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.image_watermark._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> ImageWatermarkList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> ImageWatermarkList:
     import capo_ec2.types.image_watermark
 
     out: ImageWatermarkList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.image_watermark.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.image_watermark._deserialize_ec2_query(child))
     return out

@@ -38,7 +38,7 @@ class UpgradeDomainResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpgradeDomainResponse:
+def _deserialize_json(data: dict) -> UpgradeDomainResponse:
     out: UpgradeDomainResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpgradeId") is not None:
         out["upgrade_id"] = data["UpgradeId"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> UpgradeDomainResponse:
         import capo_opensearch.types.advanced_options
 
         out["advanced_options"] = (
-            capo_opensearch.types.advanced_options.deserialize_json(
+            capo_opensearch.types.advanced_options._deserialize_json(
                 data["AdvancedOptions"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> UpgradeDomainResponse:
         import capo_opensearch.types.deployment_strategy_override_options
 
         out["deployment_strategy_options"] = (
-            capo_opensearch.types.deployment_strategy_override_options.deserialize_json(
+            capo_opensearch.types.deployment_strategy_override_options._deserialize_json(
                 data["DeploymentStrategyOptions"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> UpgradeDomainResponse:
         import capo_opensearch.types.change_progress_details
 
         out["change_progress_details"] = (
-            capo_opensearch.types.change_progress_details.deserialize_json(
+            capo_opensearch.types.change_progress_details._deserialize_json(
                 data["ChangeProgressDetails"]
             )
         )

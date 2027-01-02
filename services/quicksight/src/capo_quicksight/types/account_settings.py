@@ -27,14 +27,16 @@ class AccountSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountSettings:
+def _deserialize_json(data: dict) -> AccountSettings:
     out: AccountSettings = {}  # type: ignore[typeddict-item]
     if data.get("AccountName") is not None:
         out["account_name"] = data["AccountName"]
     if data.get("Edition") is not None:
         import capo_quicksight.types.edition
 
-        out["edition"] = capo_quicksight.types.edition.deserialize_json(data["Edition"])
+        out["edition"] = capo_quicksight.types.edition._deserialize_json(
+            data["Edition"]
+        )
     if data.get("DefaultNamespace") is not None:
         out["default_namespace"] = data["DefaultNamespace"]
     if data.get("NotificationEmail") is not None:

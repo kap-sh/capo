@@ -10,9 +10,9 @@ DashIsoMpdProfile: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashIsoMpdProfile) -> str:
+def _serialize_json(value: DashIsoMpdProfile) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DashIsoMpdProfile:
+def _deserialize_json(data: str) -> DashIsoMpdProfile:
     return cast(DashIsoMpdProfile, data)

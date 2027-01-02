@@ -30,11 +30,11 @@ class GnssMultiFrame(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GnssMultiFrame) -> dict:
+def _serialize_json(value: GnssMultiFrame) -> dict:
     out: dict = {}
     import capo_iot_wireless.types.gnss_captures
 
-    out["Captures"] = capo_iot_wireless.types.gnss_captures.serialize_json(
+    out["Captures"] = capo_iot_wireless.types.gnss_captures._serialize_json(
         value["captures"]
     )
     if "capture_time_accuracy" in value:
@@ -50,7 +50,7 @@ def serialize_json(value: GnssMultiFrame) -> dict:
     if "assist_position" in value:
         import capo_iot_wireless.types.assist_position
 
-        out["AssistPosition"] = capo_iot_wireless.types.assist_position.serialize_json(
+        out["AssistPosition"] = capo_iot_wireless.types.assist_position._serialize_json(
             value["assist_position"]
         )
     if "assist_altitude" in value:

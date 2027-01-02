@@ -11,19 +11,19 @@ RealtimeMetricsSubscriptionStatus: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: RealtimeMetricsSubscriptionStatus) -> str:
+def _to_xml_text(value: RealtimeMetricsSubscriptionStatus) -> str:
     return value
 
 
-def from_xml_text(text: str) -> RealtimeMetricsSubscriptionStatus:
+def _from_xml_text(text: str) -> RealtimeMetricsSubscriptionStatus:
     return cast(RealtimeMetricsSubscriptionStatus, text)
 
 
-def serialize_xml(
+def _serialize_xml(
     value: RealtimeMetricsSubscriptionStatus, parent: Element, tag: str
 ) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> RealtimeMetricsSubscriptionStatus:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> RealtimeMetricsSubscriptionStatus:
+    return _from_xml_text(el.text or "")

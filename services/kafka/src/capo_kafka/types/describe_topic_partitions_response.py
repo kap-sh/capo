@@ -19,13 +19,13 @@ class DescribeTopicPartitionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeTopicPartitionsResponse:
+def _deserialize_json(data: dict) -> DescribeTopicPartitionsResponse:
     out: DescribeTopicPartitionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("partitions") is not None:
         import capo_kafka.types.__list_of_topic_partition_info
 
         out["partitions"] = (
-            capo_kafka.types.__list_of_topic_partition_info.deserialize_json(
+            capo_kafka.types.__list_of_topic_partition_info._deserialize_json(
                 data["partitions"]
             )
         )

@@ -41,11 +41,11 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InternalException":
-            raise capo_datasync.errors.internal_exception.InternalException.from_cbor(
+            raise capo_datasync.errors.internal_exception.InternalException._from_cbor(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_datasync.errors.invalid_request_exception.InvalidRequestException.from_cbor(
+            raise capo_datasync.errors.invalid_request_exception.InvalidRequestException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -55,7 +55,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_datasync.types.describe_task_execution_response.DescribeTaskExecutionResponse:
-    out: capo_datasync.types.describe_task_execution_response.DescribeTaskExecutionResponse = capo_datasync.types.describe_task_execution_response.deserialize_cbor(
+    out: capo_datasync.types.describe_task_execution_response.DescribeTaskExecutionResponse = capo_datasync.types.describe_task_execution_response._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -64,7 +64,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_datasync.types.describe_task_execution_response.DescribeTaskExecutionResponse:
-    out: capo_datasync.types.describe_task_execution_response.DescribeTaskExecutionResponse = capo_datasync.types.describe_task_execution_response.deserialize_cbor(
+    out: capo_datasync.types.describe_task_execution_response.DescribeTaskExecutionResponse = capo_datasync.types.describe_task_execution_response._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -119,7 +119,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_datasync.types.describe_task_execution_request.serialize_cbor(input_)
+        capo_datasync.types.describe_task_execution_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

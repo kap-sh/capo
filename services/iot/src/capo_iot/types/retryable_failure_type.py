@@ -10,9 +10,9 @@ RetryableFailureType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetryableFailureType) -> str:
+def _serialize_json(value: RetryableFailureType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RetryableFailureType:
+def _deserialize_json(data: str) -> RetryableFailureType:
     return cast(RetryableFailureType, data)

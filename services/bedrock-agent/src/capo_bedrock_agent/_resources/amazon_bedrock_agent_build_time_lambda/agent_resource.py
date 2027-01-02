@@ -155,7 +155,7 @@ class AgentResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_agent_request
 
-            return capo_bedrock_agent.types.create_agent_request.redact_sensitive(
+            return capo_bedrock_agent.types.create_agent_request._redact_sensitive(
                 input_
             )
 
@@ -164,11 +164,11 @@ class AgentResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_agent_response
 
-            return capo_bedrock_agent.types.create_agent_response.redact_sensitive(
+            return capo_bedrock_agent.types.create_agent_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAgent", redact_input=_redact_input, redact_output=_redact_output
@@ -252,7 +252,7 @@ class AgentResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAgent")
         )
         input_: capo_bedrock_agent.types.delete_agent_request.DeleteAgentRequest = {
@@ -308,9 +308,9 @@ class AgentResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.get_agent_response
 
-            return capo_bedrock_agent.types.get_agent_response.redact_sensitive(output)
+            return capo_bedrock_agent.types.get_agent_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAgent", redact_output=_redact_output)
         )
         input_: capo_bedrock_agent.types.get_agent_request.GetAgentRequest = {
@@ -360,7 +360,7 @@ class AgentResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAgents")
         )
         input_: capo_bedrock_agent.types.list_agents_request.ListAgentsRequest = {}
@@ -413,7 +413,7 @@ class AgentResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PrepareAgent")
         )
         input_: capo_bedrock_agent.types.prepare_agent_request.PrepareAgentRequest = {
@@ -517,7 +517,7 @@ class AgentResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.update_agent_request
 
-            return capo_bedrock_agent.types.update_agent_request.redact_sensitive(
+            return capo_bedrock_agent.types.update_agent_request._redact_sensitive(
                 input_
             )
 
@@ -526,11 +526,11 @@ class AgentResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.update_agent_response
 
-            return capo_bedrock_agent.types.update_agent_response.redact_sensitive(
+            return capo_bedrock_agent.types.update_agent_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAgent", redact_input=_redact_input, redact_output=_redact_output
@@ -672,7 +672,7 @@ class AsyncAgentResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_agent_request
 
-            return capo_bedrock_agent.types.create_agent_request.redact_sensitive(
+            return capo_bedrock_agent.types.create_agent_request._redact_sensitive(
                 input_
             )
 
@@ -681,11 +681,11 @@ class AsyncAgentResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_agent_response
 
-            return capo_bedrock_agent.types.create_agent_response.redact_sensitive(
+            return capo_bedrock_agent.types.create_agent_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAgent", redact_input=_redact_input, redact_output=_redact_output
@@ -770,7 +770,7 @@ class AsyncAgentResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAgent")
         )
         input_: capo_bedrock_agent.types.delete_agent_request.DeleteAgentRequest = {
@@ -827,9 +827,9 @@ class AsyncAgentResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.get_agent_response
 
-            return capo_bedrock_agent.types.get_agent_response.redact_sensitive(output)
+            return capo_bedrock_agent.types.get_agent_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAgent", redact_output=_redact_output)
         )
         input_: capo_bedrock_agent.types.get_agent_request.GetAgentRequest = {
@@ -880,7 +880,7 @@ class AsyncAgentResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAgents")
         )
         input_: capo_bedrock_agent.types.list_agents_request.ListAgentsRequest = {}
@@ -934,7 +934,7 @@ class AsyncAgentResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PrepareAgent")
         )
         input_: capo_bedrock_agent.types.prepare_agent_request.PrepareAgentRequest = {
@@ -1039,7 +1039,7 @@ class AsyncAgentResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.update_agent_request
 
-            return capo_bedrock_agent.types.update_agent_request.redact_sensitive(
+            return capo_bedrock_agent.types.update_agent_request._redact_sensitive(
                 input_
             )
 
@@ -1048,11 +1048,11 @@ class AsyncAgentResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.update_agent_response
 
-            return capo_bedrock_agent.types.update_agent_response.redact_sensitive(
+            return capo_bedrock_agent.types.update_agent_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAgent", redact_input=_redact_input, redact_output=_redact_output

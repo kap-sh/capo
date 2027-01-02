@@ -23,7 +23,7 @@ class AddPermissionInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AddPermissionInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -31,11 +31,11 @@ def serialize_query(
     pairs.append((f"{key_prefix}Label", str(value["label"])))
     import capo_sns.types.delegates_list
 
-    capo_sns.types.delegates_list.serialize_query(
+    capo_sns.types.delegates_list._serialize_query(
         value["aws_account_id"], pairs, f"{key_prefix}AWSAccountId"
     )
     import capo_sns.types.actions_list
 
-    capo_sns.types.actions_list.serialize_query(
+    capo_sns.types.actions_list._serialize_query(
         value["action_name"], pairs, f"{key_prefix}ActionName"
     )

@@ -30,7 +30,7 @@ NetworkConfiguration: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: NetworkConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: NetworkConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"NetworkConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: NetworkConfiguration) -> dict:
         import capo_mailmanager.types.public_network_configuration
 
         return {
-            "PublicNetworkConfiguration": capo_mailmanager.types.public_network_configuration.serialize_aws_json_1_0(
+            "PublicNetworkConfiguration": capo_mailmanager.types.public_network_configuration._serialize_aws_json_1_0(
                 value["PublicNetworkConfiguration"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: NetworkConfiguration) -> dict:
         import capo_mailmanager.types.private_network_configuration
 
         return {
-            "PrivateNetworkConfiguration": capo_mailmanager.types.private_network_configuration.serialize_aws_json_1_0(
+            "PrivateNetworkConfiguration": capo_mailmanager.types.private_network_configuration._serialize_aws_json_1_0(
                 value["PrivateNetworkConfiguration"]
             )
         }
@@ -55,12 +55,12 @@ def serialize_aws_json_1_0(value: NetworkConfiguration) -> dict:
         raise SerializationError("NetworkConfiguration: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> NetworkConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> NetworkConfiguration:
     if data.get("PublicNetworkConfiguration") is not None:
         import capo_mailmanager.types.public_network_configuration
 
         return {
-            "PublicNetworkConfiguration": capo_mailmanager.types.public_network_configuration.deserialize_aws_json_1_0(
+            "PublicNetworkConfiguration": capo_mailmanager.types.public_network_configuration._deserialize_aws_json_1_0(
                 data["PublicNetworkConfiguration"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_0(data: dict) -> NetworkConfiguration:
         import capo_mailmanager.types.private_network_configuration
 
         return {
-            "PrivateNetworkConfiguration": capo_mailmanager.types.private_network_configuration.deserialize_aws_json_1_0(
+            "PrivateNetworkConfiguration": capo_mailmanager.types.private_network_configuration._deserialize_aws_json_1_0(
                 data["PrivateNetworkConfiguration"]
             )
         }
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_0(data: dict) -> NetworkConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NetworkConfiguration) -> dict:
+def _serialize_cbor(value: NetworkConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"NetworkConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -91,7 +91,7 @@ def serialize_cbor(value: NetworkConfiguration) -> dict:
         import capo_mailmanager.types.public_network_configuration
 
         return {
-            "PublicNetworkConfiguration": capo_mailmanager.types.public_network_configuration.serialize_cbor(
+            "PublicNetworkConfiguration": capo_mailmanager.types.public_network_configuration._serialize_cbor(
                 value["PublicNetworkConfiguration"]
             )
         }
@@ -99,7 +99,7 @@ def serialize_cbor(value: NetworkConfiguration) -> dict:
         import capo_mailmanager.types.private_network_configuration
 
         return {
-            "PrivateNetworkConfiguration": capo_mailmanager.types.private_network_configuration.serialize_cbor(
+            "PrivateNetworkConfiguration": capo_mailmanager.types.private_network_configuration._serialize_cbor(
                 value["PrivateNetworkConfiguration"]
             )
         }
@@ -107,12 +107,12 @@ def serialize_cbor(value: NetworkConfiguration) -> dict:
         raise SerializationError("NetworkConfiguration: no variant present")
 
 
-def deserialize_cbor(data: dict) -> NetworkConfiguration:
+def _deserialize_cbor(data: dict) -> NetworkConfiguration:
     if data.get("PublicNetworkConfiguration") is not None:
         import capo_mailmanager.types.public_network_configuration
 
         return {
-            "PublicNetworkConfiguration": capo_mailmanager.types.public_network_configuration.deserialize_cbor(
+            "PublicNetworkConfiguration": capo_mailmanager.types.public_network_configuration._deserialize_cbor(
                 data["PublicNetworkConfiguration"]
             )
         }
@@ -120,7 +120,7 @@ def deserialize_cbor(data: dict) -> NetworkConfiguration:
         import capo_mailmanager.types.private_network_configuration
 
         return {
-            "PrivateNetworkConfiguration": capo_mailmanager.types.private_network_configuration.deserialize_cbor(
+            "PrivateNetworkConfiguration": capo_mailmanager.types.private_network_configuration._deserialize_cbor(
                 data["PrivateNetworkConfiguration"]
             )
         }

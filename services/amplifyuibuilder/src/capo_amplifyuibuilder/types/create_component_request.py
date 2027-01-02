@@ -22,12 +22,12 @@ class CreateComponentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateComponentRequest) -> dict:
+def _serialize_json(value: CreateComponentRequest) -> dict:
     out: dict = {}
     import capo_amplifyuibuilder.types.create_component_data
 
     out["componentToCreate"] = (
-        capo_amplifyuibuilder.types.create_component_data.serialize_json(
+        capo_amplifyuibuilder.types.create_component_data._serialize_json(
             value["component_to_create"]
         )
     )

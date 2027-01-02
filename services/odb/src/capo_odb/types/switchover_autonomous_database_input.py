@@ -17,7 +17,7 @@ class SwitchoverAutonomousDatabaseInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SwitchoverAutonomousDatabaseInput) -> dict:
+def _serialize_aws_json_1_0(value: SwitchoverAutonomousDatabaseInput) -> dict:
     out: dict = {}
     out["autonomousDatabaseId"] = value["autonomous_database_id"]
     if "peer_db_arn" in value:

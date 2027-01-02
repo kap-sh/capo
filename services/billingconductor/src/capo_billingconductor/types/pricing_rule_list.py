@@ -11,7 +11,7 @@ PricingRuleList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PricingRuleList:
+def _deserialize_json(data: list) -> PricingRuleList:
     import capo_billingconductor.types.pricing_rule_list_element
 
     out: PricingRuleList = []
@@ -19,15 +19,17 @@ def deserialize_json(data: list) -> PricingRuleList:
         if item is None:
             continue
         out.append(
-            capo_billingconductor.types.pricing_rule_list_element.deserialize_json(item)
+            capo_billingconductor.types.pricing_rule_list_element._deserialize_json(
+                item
+            )
         )
     return out
 
 
-def redact_sensitive(value: PricingRuleList) -> list[Any]:
+def _redact_sensitive(value: PricingRuleList) -> list[Any]:
     import capo_billingconductor.types.pricing_rule_list_element
 
     return [
-        capo_billingconductor.types.pricing_rule_list_element.redact_sensitive(item)
+        capo_billingconductor.types.pricing_rule_list_element._redact_sensitive(item)
         for item in value
     ]

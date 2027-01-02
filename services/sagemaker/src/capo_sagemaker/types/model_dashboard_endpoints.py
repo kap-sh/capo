@@ -11,7 +11,7 @@ ModelDashboardEndpoints: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ModelDashboardEndpoints:
+def _deserialize_aws_json_1_1(data: list) -> ModelDashboardEndpoints:
     import capo_sagemaker.types.model_dashboard_endpoint
 
     out: ModelDashboardEndpoints = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> ModelDashboardEndpoints:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.model_dashboard_endpoint.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.model_dashboard_endpoint._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

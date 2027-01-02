@@ -44,7 +44,7 @@ class AccountAssociationItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountAssociationItem:
+def _deserialize_json(data: dict) -> AccountAssociationItem:
     out: AccountAssociationItem = {}  # type: ignore[typeddict-item]
     if data.get("AccountAssociationId") is not None:
         out["account_association_id"] = data["AccountAssociationId"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> AccountAssociationItem:
         import capo_iot_managed_integrations.types.association_state
 
         out["association_state"] = (
-            capo_iot_managed_integrations.types.association_state.deserialize_json(
+            capo_iot_managed_integrations.types.association_state._deserialize_json(
                 data["AssociationState"]
             )
         )

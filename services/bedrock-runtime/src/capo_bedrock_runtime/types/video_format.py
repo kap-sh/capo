@@ -16,9 +16,9 @@ VideoFormat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoFormat) -> str:
+def _serialize_json(value: VideoFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VideoFormat:
+def _deserialize_json(data: str) -> VideoFormat:
     return cast(VideoFormat, data)

@@ -13,14 +13,14 @@ MetaData: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: MetaData) -> dict:
+def _serialize_json(input_to_serialize: MetaData) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> MetaData:
+def _deserialize_json(data: dict) -> MetaData:
     out: MetaData = {}
     for key, value in data.items():
         if value is None:

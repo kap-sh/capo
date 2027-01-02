@@ -19,7 +19,7 @@ class UpdateRegistryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateRegistryResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateRegistryResponse:
     out: UpdateRegistryResponse = {}  # type: ignore[typeddict-item]
     if data.get("RegistryName") is not None:
         out["registry_name"] = data["RegistryName"]

@@ -9,10 +9,10 @@ FilterValueList: TypeAlias = list["capo_memorydb.types.filter_value.FilterValue"
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FilterValueList) -> list:
+def _serialize_aws_json_1_1(value: FilterValueList) -> list:
     return list(value)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FilterValueList) -> list:
+def _serialize_cbor(value: FilterValueList) -> list:
     return list(value)

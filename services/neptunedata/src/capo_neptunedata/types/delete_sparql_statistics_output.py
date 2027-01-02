@@ -20,7 +20,7 @@ class DeleteSparqlStatisticsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteSparqlStatisticsOutput:
+def _deserialize_json(data: dict) -> DeleteSparqlStatisticsOutput:
     out: DeleteSparqlStatisticsOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> DeleteSparqlStatisticsOutput:
         import capo_neptunedata.types.delete_statistics_value_map
 
         out["payload"] = (
-            capo_neptunedata.types.delete_statistics_value_map.deserialize_json(
+            capo_neptunedata.types.delete_statistics_value_map._deserialize_json(
                 data["payload"]
             )
         )

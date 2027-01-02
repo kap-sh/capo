@@ -11,21 +11,21 @@ OnPartialUploadWorkflowDetails: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OnPartialUploadWorkflowDetails) -> list:
+def _serialize_aws_json_1_1(value: OnPartialUploadWorkflowDetails) -> list:
     import capo_transfer.types.workflow_detail
 
     out: list = []
     for item in value:
-        out.append(capo_transfer.types.workflow_detail.serialize_aws_json_1_1(item))
+        out.append(capo_transfer.types.workflow_detail._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> OnPartialUploadWorkflowDetails:
+def _deserialize_aws_json_1_1(data: list) -> OnPartialUploadWorkflowDetails:
     import capo_transfer.types.workflow_detail
 
     out: OnPartialUploadWorkflowDetails = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_transfer.types.workflow_detail.deserialize_aws_json_1_1(item))
+        out.append(capo_transfer.types.workflow_detail._deserialize_aws_json_1_1(item))
     return out

@@ -25,7 +25,7 @@ class Ibm3624PinFromOffset(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ibm3624PinFromOffset) -> dict:
+def _serialize_json(value: Ibm3624PinFromOffset) -> dict:
     out: dict = {}
     out["DecimalizationTable"] = value["decimalization_table"]
     out["PinValidationDataPadCharacter"] = value["pin_validation_data_pad_character"]
@@ -34,7 +34,7 @@ def serialize_json(value: Ibm3624PinFromOffset) -> dict:
     return out
 
 
-def redact_sensitive(value: Ibm3624PinFromOffset) -> dict[str, Any]:
+def _redact_sensitive(value: Ibm3624PinFromOffset) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "decimalization_table" in value:
         out["decimalization_table"] = "*** Sensitive Data Redacted ***"

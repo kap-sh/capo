@@ -25,7 +25,7 @@ class DeleteBusinessPlanAttachmentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteBusinessPlanAttachmentResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteBusinessPlanAttachmentResponse:
     out: DeleteBusinessPlanAttachmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteBusinessPlanAttachmentResponse
         import capo_partnercentral_account.types.attachment_summary
 
         out["attachment"] = (
-            capo_partnercentral_account.types.attachment_summary.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.attachment_summary._deserialize_aws_json_1_0(
                 data["Attachment"]
             )
         )

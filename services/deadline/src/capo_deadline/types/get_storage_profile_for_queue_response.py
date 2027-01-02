@@ -25,7 +25,7 @@ class GetStorageProfileForQueueResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetStorageProfileForQueueResponse:
+def _deserialize_json(data: dict) -> GetStorageProfileForQueueResponse:
     out: GetStorageProfileForQueueResponse = {}  # type: ignore[typeddict-item]
     if data.get("storageProfileId") is not None:
         out["storage_profile_id"] = data["storageProfileId"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> GetStorageProfileForQueueResponse:
         import capo_deadline.types.storage_profile_operating_system_family
 
         out["os_family"] = (
-            capo_deadline.types.storage_profile_operating_system_family.deserialize_json(
+            capo_deadline.types.storage_profile_operating_system_family._deserialize_json(
                 data["osFamily"]
             )
         )
@@ -54,20 +54,20 @@ def deserialize_json(data: dict) -> GetStorageProfileForQueueResponse:
         import capo_deadline.types.file_system_locations_list
 
         out["file_system_locations"] = (
-            capo_deadline.types.file_system_locations_list.deserialize_json(
+            capo_deadline.types.file_system_locations_list._deserialize_json(
                 data["fileSystemLocations"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetStorageProfileForQueueResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetStorageProfileForQueueResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "file_system_locations" in value:
         import capo_deadline.types.file_system_locations_list
 
         out["file_system_locations"] = (
-            capo_deadline.types.file_system_locations_list.redact_sensitive(
+            capo_deadline.types.file_system_locations_list._redact_sensitive(
                 value["file_system_locations"]
             )
         )

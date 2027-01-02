@@ -17,13 +17,13 @@ class ListNetworkConnectorsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListNetworkConnectorsResponse:
+def _deserialize_json(data: dict) -> ListNetworkConnectorsResponse:
     out: ListNetworkConnectorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NetworkConnectors") is not None:
         import capo_amplifygen3.types.network_connector_summary_list
 
         out["network_connectors"] = (
-            capo_amplifygen3.types.network_connector_summary_list.deserialize_json(
+            capo_amplifygen3.types.network_connector_summary_list._deserialize_json(
                 data["NetworkConnectors"]
             )
         )

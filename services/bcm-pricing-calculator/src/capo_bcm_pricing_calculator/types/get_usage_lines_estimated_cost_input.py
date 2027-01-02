@@ -26,7 +26,7 @@ class GetUsageLinesEstimatedCostInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetUsageLinesEstimatedCostInput) -> dict:
+def _serialize_aws_json_1_0(value: GetUsageLinesEstimatedCostInput) -> dict:
     out: dict = {}
     out["serviceCode"] = value["service_code"]
     out["usageType"] = value["usage_type"]

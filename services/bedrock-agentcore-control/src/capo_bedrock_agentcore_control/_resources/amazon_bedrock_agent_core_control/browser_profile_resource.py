@@ -96,11 +96,11 @@ class BrowserProfileResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_browser_profile_request
 
-            return capo_bedrock_agentcore_control.types.create_browser_profile_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_browser_profile_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateBrowserProfile", redact_input=_redact_input),
         )
@@ -162,11 +162,11 @@ class BrowserProfileResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_browser_profile_response
 
-            return capo_bedrock_agentcore_control.types.get_browser_profile_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_browser_profile_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetBrowserProfile", redact_output=_redact_output),
         )
@@ -221,7 +221,7 @@ class BrowserProfileResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteBrowserProfile")
         )
         input_: capo_bedrock_agentcore_control.types.delete_browser_profile_request.DeleteBrowserProfileRequest = {
@@ -287,11 +287,11 @@ class BrowserProfileResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_browser_profiles_response
 
-            return capo_bedrock_agentcore_control.types.list_browser_profiles_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_browser_profiles_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListBrowserProfiles", redact_output=_redact_output),
         )
@@ -367,11 +367,11 @@ class AsyncBrowserProfileResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_browser_profile_request
 
-            return capo_bedrock_agentcore_control.types.create_browser_profile_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_browser_profile_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateBrowserProfile", redact_input=_redact_input),
         )
@@ -434,11 +434,11 @@ class AsyncBrowserProfileResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_browser_profile_response
 
-            return capo_bedrock_agentcore_control.types.get_browser_profile_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_browser_profile_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetBrowserProfile", redact_output=_redact_output),
         )
@@ -494,7 +494,7 @@ class AsyncBrowserProfileResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteBrowserProfile")
         )
         input_: capo_bedrock_agentcore_control.types.delete_browser_profile_request.DeleteBrowserProfileRequest = {
@@ -561,11 +561,11 @@ class AsyncBrowserProfileResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_browser_profiles_response
 
-            return capo_bedrock_agentcore_control.types.list_browser_profiles_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_browser_profiles_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListBrowserProfiles", redact_output=_redact_output),
         )

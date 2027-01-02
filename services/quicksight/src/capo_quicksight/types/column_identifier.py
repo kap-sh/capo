@@ -22,7 +22,7 @@ class ColumnIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnIdentifier) -> dict:
+def _serialize_json(value: ColumnIdentifier) -> dict:
     out: dict = {}
     out["DataSetIdentifier"] = value.get("data_set_identifier", "")
     if "topic_identifier" in value:
@@ -31,7 +31,7 @@ def serialize_json(value: ColumnIdentifier) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ColumnIdentifier:
+def _deserialize_json(data: dict) -> ColumnIdentifier:
     out: ColumnIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("DataSetIdentifier") is not None:
         out["data_set_identifier"] = data["DataSetIdentifier"]

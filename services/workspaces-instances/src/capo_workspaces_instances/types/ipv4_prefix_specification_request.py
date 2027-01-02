@@ -14,7 +14,7 @@ class Ipv4PrefixSpecificationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Ipv4PrefixSpecificationRequest) -> dict:
+def _serialize_aws_json_1_0(value: Ipv4PrefixSpecificationRequest) -> dict:
     out: dict = {}
     if "ipv4_prefix" in value:
         out["Ipv4Prefix"] = value["ipv4_prefix"]
@@ -22,7 +22,7 @@ def serialize_aws_json_1_0(value: Ipv4PrefixSpecificationRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Ipv4PrefixSpecificationRequest) -> dict:
+def _serialize_cbor(value: Ipv4PrefixSpecificationRequest) -> dict:
     out: dict = {}
     if "ipv4_prefix" in value:
         out["Ipv4Prefix"] = value["ipv4_prefix"]

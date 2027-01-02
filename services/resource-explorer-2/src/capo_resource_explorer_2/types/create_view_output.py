@@ -14,21 +14,23 @@ class CreateViewOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateViewOutput:
+def _deserialize_json(data: dict) -> CreateViewOutput:
     out: CreateViewOutput = {}  # type: ignore[typeddict-item]
     if data.get("View") is not None:
         import capo_resource_explorer_2.types.view
 
-        out["view"] = capo_resource_explorer_2.types.view.deserialize_json(data["View"])
+        out["view"] = capo_resource_explorer_2.types.view._deserialize_json(
+            data["View"]
+        )
     return out
 
 
-def redact_sensitive(value: CreateViewOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateViewOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "view" in value:
         import capo_resource_explorer_2.types.view
 
-        out["view"] = capo_resource_explorer_2.types.view.redact_sensitive(
+        out["view"] = capo_resource_explorer_2.types.view._redact_sensitive(
             value["view"]
         )
     return out

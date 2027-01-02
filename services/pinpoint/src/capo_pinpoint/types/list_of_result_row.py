@@ -9,12 +9,12 @@ ListOfResultRow: TypeAlias = list["capo_pinpoint.types.result_row.ResultRow"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListOfResultRow:
+def _deserialize_json(data: list) -> ListOfResultRow:
     import capo_pinpoint.types.result_row
 
     out: ListOfResultRow = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_pinpoint.types.result_row.deserialize_json(item))
+        out.append(capo_pinpoint.types.result_row._deserialize_json(item))
     return out

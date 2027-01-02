@@ -19,20 +19,20 @@ class BatchPermissionsFailureEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchPermissionsFailureEntry:
+def _deserialize_json(data: dict) -> BatchPermissionsFailureEntry:
     out: BatchPermissionsFailureEntry = {}  # type: ignore[typeddict-item]
     if data.get("RequestEntry") is not None:
         import capo_lakeformation.types.batch_permissions_request_entry
 
         out["request_entry"] = (
-            capo_lakeformation.types.batch_permissions_request_entry.deserialize_json(
+            capo_lakeformation.types.batch_permissions_request_entry._deserialize_json(
                 data["RequestEntry"]
             )
         )
     if data.get("Error") is not None:
         import capo_lakeformation.types.error_detail
 
-        out["error"] = capo_lakeformation.types.error_detail.deserialize_json(
+        out["error"] = capo_lakeformation.types.error_detail._deserialize_json(
             data["Error"]
         )
     return out

@@ -66,7 +66,7 @@ class DataSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataSource:
+def _deserialize_json(data: dict) -> DataSource:
     out: DataSource = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -77,32 +77,32 @@ def deserialize_json(data: dict) -> DataSource:
     if data.get("Type") is not None:
         import capo_quicksight.types.data_source_type
 
-        out["type"] = capo_quicksight.types.data_source_type.deserialize_json(
+        out["type"] = capo_quicksight.types.data_source_type._deserialize_json(
             data["Type"]
         )
     if data.get("Status") is not None:
         import capo_quicksight.types.resource_status
 
-        out["status"] = capo_quicksight.types.resource_status.deserialize_json(
+        out["status"] = capo_quicksight.types.resource_status._deserialize_json(
             data["Status"]
         )
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["created_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["created_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["last_updated_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["last_updated_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["LastUpdatedTime"]
         )
     if data.get("DataSourceParameters") is not None:
         import capo_quicksight.types.data_source_parameters
 
         out["data_source_parameters"] = (
-            capo_quicksight.types.data_source_parameters.deserialize_json(
+            capo_quicksight.types.data_source_parameters._deserialize_json(
                 data["DataSourceParameters"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> DataSource:
         import capo_quicksight.types.data_source_parameters_list
 
         out["alternate_data_source_parameters"] = (
-            capo_quicksight.types.data_source_parameters_list.deserialize_json(
+            capo_quicksight.types.data_source_parameters_list._deserialize_json(
                 data["AlternateDataSourceParameters"]
             )
         )
@@ -118,21 +118,21 @@ def deserialize_json(data: dict) -> DataSource:
         import capo_quicksight.types.vpc_connection_properties
 
         out["vpc_connection_properties"] = (
-            capo_quicksight.types.vpc_connection_properties.deserialize_json(
+            capo_quicksight.types.vpc_connection_properties._deserialize_json(
                 data["VpcConnectionProperties"]
             )
         )
     if data.get("SslProperties") is not None:
         import capo_quicksight.types.ssl_properties
 
-        out["ssl_properties"] = capo_quicksight.types.ssl_properties.deserialize_json(
+        out["ssl_properties"] = capo_quicksight.types.ssl_properties._deserialize_json(
             data["SslProperties"]
         )
     if data.get("ErrorInfo") is not None:
         import capo_quicksight.types.data_source_error_info
 
         out["error_info"] = (
-            capo_quicksight.types.data_source_error_info.deserialize_json(
+            capo_quicksight.types.data_source_error_info._deserialize_json(
                 data["ErrorInfo"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_json(data: dict) -> DataSource:
         import capo_quicksight.types.credential_status
 
         out["credential_status"] = (
-            capo_quicksight.types.credential_status.deserialize_json(
+            capo_quicksight.types.credential_status._deserialize_json(
                 data["CredentialStatus"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_json(data: dict) -> DataSource:
         import capo_quicksight.types.timestamp
 
         out["last_credential_verified_at"] = (
-            capo_quicksight.types.timestamp.deserialize_json(
+            capo_quicksight.types.timestamp._deserialize_json(
                 data["LastCredentialVerifiedAt"]
             )
         )

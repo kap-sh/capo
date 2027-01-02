@@ -14,14 +14,14 @@ class ExpiryEventsConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExpiryEventsConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ExpiryEventsConfiguration) -> dict:
     out: dict = {}
     if "days_before_expiry" in value:
         out["DaysBeforeExpiry"] = value["days_before_expiry"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ExpiryEventsConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ExpiryEventsConfiguration:
     out: ExpiryEventsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DaysBeforeExpiry") is not None:
         out["days_before_expiry"] = data["DaysBeforeExpiry"]

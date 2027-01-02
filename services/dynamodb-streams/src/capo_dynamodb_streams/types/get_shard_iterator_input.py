@@ -30,14 +30,14 @@ class GetShardIteratorInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetShardIteratorInput) -> dict:
+def _serialize_aws_json_1_0(value: GetShardIteratorInput) -> dict:
     out: dict = {}
     out["StreamArn"] = value["stream_arn"]
     out["ShardId"] = value["shard_id"]
     import capo_dynamodb_streams.types.shard_iterator_type
 
     out["ShardIteratorType"] = (
-        capo_dynamodb_streams.types.shard_iterator_type.serialize_aws_json_1_0(
+        capo_dynamodb_streams.types.shard_iterator_type._serialize_aws_json_1_0(
             value["shard_iterator_type"]
         )
     )
@@ -46,7 +46,9 @@ def serialize_aws_json_1_0(value: GetShardIteratorInput) -> dict:
     if "timestamp" in value:
         import capo_dynamodb_streams.types.timestamp
 
-        out["Timestamp"] = capo_dynamodb_streams.types.timestamp.serialize_aws_json_1_0(
-            value["timestamp"]
+        out["Timestamp"] = (
+            capo_dynamodb_streams.types.timestamp._serialize_aws_json_1_0(
+                value["timestamp"]
+            )
         )
     return out

@@ -22,13 +22,13 @@ class ListWorkloadIdentityProviderTagsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListWorkloadIdentityProviderTagsResponse:
+def _deserialize_query(el: Element) -> ListWorkloadIdentityProviderTagsResponse:
     out: ListWorkloadIdentityProviderTagsResponse = {}  # type: ignore[typeddict-item]
     child_tags = el.find("Tags")
     if child_tags is not None:
         import capo_iam.types.tag_list_type
 
-        out["tags"] = capo_iam.types.tag_list_type.deserialize_query(child_tags)
+        out["tags"] = capo_iam.types.tag_list_type._deserialize_query(child_tags)
     else:
         out["tags"] = []
     child_is_truncated = el.find("IsTruncated")

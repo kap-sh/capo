@@ -21,13 +21,13 @@ class DataValidationMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DataValidationMetrics:
+def _deserialize_aws_json_1_1(data: dict) -> DataValidationMetrics:
     out: DataValidationMetrics = {}  # type: ignore[typeddict-item]
     if data.get("fileLevelMessages") is not None:
         import capo_frauddetector.types.file_validation_message_list
 
         out["file_level_messages"] = (
-            capo_frauddetector.types.file_validation_message_list.deserialize_aws_json_1_1(
+            capo_frauddetector.types.file_validation_message_list._deserialize_aws_json_1_1(
                 data["fileLevelMessages"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataValidationMetrics:
         import capo_frauddetector.types.field_validation_message_list
 
         out["field_level_messages"] = (
-            capo_frauddetector.types.field_validation_message_list.deserialize_aws_json_1_1(
+            capo_frauddetector.types.field_validation_message_list._deserialize_aws_json_1_1(
                 data["fieldLevelMessages"]
             )
         )

@@ -24,7 +24,7 @@ class GetAgentDownloadOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAgentDownloadOutput:
+def _deserialize_json(data: dict) -> GetAgentDownloadOutput:
     out: GetAgentDownloadOutput = {}  # type: ignore[typeddict-item]
     if data.get("AgentDownloadUrl") is not None:
         out["agent_download_url"] = data["AgentDownloadUrl"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> GetAgentDownloadOutput:
     return out
 
 
-def redact_sensitive(value: GetAgentDownloadOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetAgentDownloadOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "agent_download_url" in value:
         out["agent_download_url"] = "*** Sensitive Data Redacted ***"

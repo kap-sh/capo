@@ -11,20 +11,20 @@ LicenseAssetGroupConfigurationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LicenseAssetGroupConfigurationList) -> list:
+def _serialize_aws_json_1_1(value: LicenseAssetGroupConfigurationList) -> list:
     import capo_license_manager.types.license_asset_group_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_license_manager.types.license_asset_group_configuration.serialize_aws_json_1_1(
+            capo_license_manager.types.license_asset_group_configuration._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> LicenseAssetGroupConfigurationList:
+def _deserialize_aws_json_1_1(data: list) -> LicenseAssetGroupConfigurationList:
     import capo_license_manager.types.license_asset_group_configuration
 
     out: LicenseAssetGroupConfigurationList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> LicenseAssetGroupConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_license_manager.types.license_asset_group_configuration.deserialize_aws_json_1_1(
+            capo_license_manager.types.license_asset_group_configuration._deserialize_aws_json_1_1(
                 item
             )
         )

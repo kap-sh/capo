@@ -14,7 +14,7 @@ class TagFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TagFilter) -> dict:
+def _serialize_aws_json_1_0(value: TagFilter) -> dict:
     out: dict = {}
     out["tag"] = value["tag"]
     return out

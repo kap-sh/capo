@@ -25,43 +25,43 @@ class ByteMatchTuple(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ByteMatchTuple) -> dict:
+def _serialize_aws_json_1_1(value: ByteMatchTuple) -> dict:
     out: dict = {}
     import capo_waf.types.field_to_match
 
-    out["FieldToMatch"] = capo_waf.types.field_to_match.serialize_aws_json_1_1(
+    out["FieldToMatch"] = capo_waf.types.field_to_match._serialize_aws_json_1_1(
         value["field_to_match"]
     )
     import capo_waf.types.byte_match_target_string
 
     out["TargetString"] = (
-        capo_waf.types.byte_match_target_string.serialize_aws_json_1_1(
+        capo_waf.types.byte_match_target_string._serialize_aws_json_1_1(
             value["target_string"]
         )
     )
     import capo_waf.types.text_transformation
 
     out["TextTransformation"] = (
-        capo_waf.types.text_transformation.serialize_aws_json_1_1(
+        capo_waf.types.text_transformation._serialize_aws_json_1_1(
             value["text_transformation"]
         )
     )
     import capo_waf.types.positional_constraint
 
     out["PositionalConstraint"] = (
-        capo_waf.types.positional_constraint.serialize_aws_json_1_1(
+        capo_waf.types.positional_constraint._serialize_aws_json_1_1(
             value["positional_constraint"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ByteMatchTuple:
+def _deserialize_aws_json_1_1(data: dict) -> ByteMatchTuple:
     out: ByteMatchTuple = {}  # type: ignore[typeddict-item]
     if data.get("FieldToMatch") is not None:
         import capo_waf.types.field_to_match
 
-        out["field_to_match"] = capo_waf.types.field_to_match.deserialize_aws_json_1_1(
+        out["field_to_match"] = capo_waf.types.field_to_match._deserialize_aws_json_1_1(
             data["FieldToMatch"]
         )
     else:
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> ByteMatchTuple:
         import capo_waf.types.byte_match_target_string
 
         out["target_string"] = (
-            capo_waf.types.byte_match_target_string.deserialize_aws_json_1_1(
+            capo_waf.types.byte_match_target_string._deserialize_aws_json_1_1(
                 data["TargetString"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> ByteMatchTuple:
         import capo_waf.types.text_transformation
 
         out["text_transformation"] = (
-            capo_waf.types.text_transformation.deserialize_aws_json_1_1(
+            capo_waf.types.text_transformation._deserialize_aws_json_1_1(
                 data["TextTransformation"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> ByteMatchTuple:
         import capo_waf.types.positional_constraint
 
         out["positional_constraint"] = (
-            capo_waf.types.positional_constraint.deserialize_aws_json_1_1(
+            capo_waf.types.positional_constraint._deserialize_aws_json_1_1(
                 data["PositionalConstraint"]
             )
         )

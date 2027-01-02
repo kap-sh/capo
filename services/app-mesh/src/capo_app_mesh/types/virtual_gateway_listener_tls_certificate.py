@@ -34,7 +34,7 @@ VirtualGatewayListenerTlsCertificate: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualGatewayListenerTlsCertificate) -> dict:
+def _serialize_json(value: VirtualGatewayListenerTlsCertificate) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"VirtualGatewayListenerTlsCertificate: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: VirtualGatewayListenerTlsCertificate) -> dict:
         import capo_app_mesh.types.virtual_gateway_listener_tls_acm_certificate
 
         return {
-            "acm": capo_app_mesh.types.virtual_gateway_listener_tls_acm_certificate.serialize_json(
+            "acm": capo_app_mesh.types.virtual_gateway_listener_tls_acm_certificate._serialize_json(
                 value["acm"]
             )
         }
@@ -51,7 +51,7 @@ def serialize_json(value: VirtualGatewayListenerTlsCertificate) -> dict:
         import capo_app_mesh.types.virtual_gateway_listener_tls_file_certificate
 
         return {
-            "file": capo_app_mesh.types.virtual_gateway_listener_tls_file_certificate.serialize_json(
+            "file": capo_app_mesh.types.virtual_gateway_listener_tls_file_certificate._serialize_json(
                 value["file"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: VirtualGatewayListenerTlsCertificate) -> dict:
         import capo_app_mesh.types.virtual_gateway_listener_tls_sds_certificate
 
         return {
-            "sds": capo_app_mesh.types.virtual_gateway_listener_tls_sds_certificate.serialize_json(
+            "sds": capo_app_mesh.types.virtual_gateway_listener_tls_sds_certificate._serialize_json(
                 value["sds"]
             )
         }
@@ -69,12 +69,12 @@ def serialize_json(value: VirtualGatewayListenerTlsCertificate) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> VirtualGatewayListenerTlsCertificate:
+def _deserialize_json(data: dict) -> VirtualGatewayListenerTlsCertificate:
     if data.get("acm") is not None:
         import capo_app_mesh.types.virtual_gateway_listener_tls_acm_certificate
 
         return {
-            "acm": capo_app_mesh.types.virtual_gateway_listener_tls_acm_certificate.deserialize_json(
+            "acm": capo_app_mesh.types.virtual_gateway_listener_tls_acm_certificate._deserialize_json(
                 data["acm"]
             )
         }
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> VirtualGatewayListenerTlsCertificate:
         import capo_app_mesh.types.virtual_gateway_listener_tls_file_certificate
 
         return {
-            "file": capo_app_mesh.types.virtual_gateway_listener_tls_file_certificate.deserialize_json(
+            "file": capo_app_mesh.types.virtual_gateway_listener_tls_file_certificate._deserialize_json(
                 data["file"]
             )
         }
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> VirtualGatewayListenerTlsCertificate:
         import capo_app_mesh.types.virtual_gateway_listener_tls_sds_certificate
 
         return {
-            "sds": capo_app_mesh.types.virtual_gateway_listener_tls_sds_certificate.deserialize_json(
+            "sds": capo_app_mesh.types.virtual_gateway_listener_tls_sds_certificate._deserialize_json(
                 data["sds"]
             )
         }

@@ -21,7 +21,7 @@ class ListLogGroupsForQueryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListLogGroupsForQueryRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListLogGroupsForQueryRequest) -> dict:
     out: dict = {}
     out["queryId"] = value["query_id"]
     if "next_token" in value:

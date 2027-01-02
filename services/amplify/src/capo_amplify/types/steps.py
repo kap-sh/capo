@@ -9,12 +9,12 @@ Steps: TypeAlias = list["capo_amplify.types.step.Step"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Steps:
+def _deserialize_json(data: list) -> Steps:
     import capo_amplify.types.step
 
     out: Steps = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_amplify.types.step.deserialize_json(item))
+        out.append(capo_amplify.types.step._deserialize_json(item))
     return out

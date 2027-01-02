@@ -17,19 +17,19 @@ class SpaceResourceOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpaceResourceOperation) -> dict:
+def _serialize_json(value: SpaceResourceOperation) -> dict:
     out: dict = {}
     import capo_quicksight.types.space_quick_sight_resource_type
 
     out["ResourceType"] = (
-        capo_quicksight.types.space_quick_sight_resource_type.serialize_json(
+        capo_quicksight.types.space_quick_sight_resource_type._serialize_json(
             value["resource_type"]
         )
     )
     import capo_quicksight.types.space_quick_sight_resource_details
 
     out["ResourceDetails"] = (
-        capo_quicksight.types.space_quick_sight_resource_details.serialize_json(
+        capo_quicksight.types.space_quick_sight_resource_details._serialize_json(
             value["resource_details"]
         )
     )

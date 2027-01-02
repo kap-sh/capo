@@ -17,7 +17,7 @@ class UpdateDocumentDefaultVersionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDocumentDefaultVersionRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateDocumentDefaultVersionRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["DocumentVersion"] = value["document_version"]

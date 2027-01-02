@@ -11,12 +11,12 @@ DimensionEntryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DimensionEntryList:
+def _deserialize_json(data: list) -> DimensionEntryList:
     import capo_sustainability.types.dimension_entry
 
     out: DimensionEntryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sustainability.types.dimension_entry.deserialize_json(item))
+        out.append(capo_sustainability.types.dimension_entry._deserialize_json(item))
     return out

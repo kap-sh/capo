@@ -21,13 +21,13 @@ class ListConfigurationSetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListConfigurationSetsResponse:
+def _deserialize_json(data: dict) -> ListConfigurationSetsResponse:
     out: ListConfigurationSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationSets") is not None:
         import capo_pinpoint_sms_voice.types.configuration_sets
 
         out["configuration_sets"] = (
-            capo_pinpoint_sms_voice.types.configuration_sets.deserialize_json(
+            capo_pinpoint_sms_voice.types.configuration_sets._deserialize_json(
                 data["ConfigurationSets"]
             )
         )

@@ -21,7 +21,7 @@ class EmailOutboundConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailOutboundConfig) -> dict:
+def _serialize_json(value: EmailOutboundConfig) -> dict:
     out: dict = {}
     out["connectSourceEmailAddress"] = value["connect_source_email_address"]
     if "source_email_address_display_name" in value:
@@ -32,7 +32,7 @@ def serialize_json(value: EmailOutboundConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EmailOutboundConfig:
+def _deserialize_json(data: dict) -> EmailOutboundConfig:
     out: EmailOutboundConfig = {}  # type: ignore[typeddict-item]
     if data.get("connectSourceEmailAddress") is not None:
         out["connect_source_email_address"] = data["connectSourceEmailAddress"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> EmailOutboundConfig:
     return out
 
 
-def redact_sensitive(value: EmailOutboundConfig) -> dict[str, Any]:
+def _redact_sensitive(value: EmailOutboundConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "connect_source_email_address" in value:
         out["connect_source_email_address"] = "*** Sensitive Data Redacted ***"

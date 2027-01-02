@@ -11,5 +11,5 @@ SignalAccessLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SignalAccessLevel:
+def _deserialize_json(data: str) -> SignalAccessLevel:
     return cast(SignalAccessLevel, data)

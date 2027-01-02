@@ -14,12 +14,12 @@ class CreateConfigurationSetRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateConfigurationSetRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     import capo_ses.types.configuration_set
 
-    capo_ses.types.configuration_set.serialize_query(
+    capo_ses.types.configuration_set._serialize_query(
         value["configuration_set"], pairs, f"{key_prefix}ConfigurationSet"
     )

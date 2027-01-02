@@ -11,7 +11,7 @@ BatchExportFindingResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchExportFindingResultList:
+def _deserialize_json(data: list) -> BatchExportFindingResultList:
     import capo_securityagent.types.batch_export_finding_result
 
     out: BatchExportFindingResultList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> BatchExportFindingResultList:
         if item is None:
             continue
         out.append(
-            capo_securityagent.types.batch_export_finding_result.deserialize_json(item)
+            capo_securityagent.types.batch_export_finding_result._deserialize_json(item)
         )
     return out

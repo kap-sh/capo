@@ -19,13 +19,13 @@ class DescribeStackEventsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeStackEventsOutput:
+def _deserialize_query(el: Element) -> DescribeStackEventsOutput:
     out: DescribeStackEventsOutput = {}  # type: ignore[typeddict-item]
     child_stack_events = el.find("StackEvents")
     if child_stack_events is not None:
         import capo_cloudformation.types.stack_events
 
-        out["stack_events"] = capo_cloudformation.types.stack_events.deserialize_query(
+        out["stack_events"] = capo_cloudformation.types.stack_events._deserialize_query(
             child_stack_events
         )
     child_next_token = el.find("NextToken")

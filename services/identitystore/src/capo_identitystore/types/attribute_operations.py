@@ -11,12 +11,12 @@ AttributeOperations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttributeOperations) -> list:
+def _serialize_aws_json_1_1(value: AttributeOperations) -> list:
     import capo_identitystore.types.attribute_operation
 
     out: list = []
     for item in value:
         out.append(
-            capo_identitystore.types.attribute_operation.serialize_aws_json_1_1(item)
+            capo_identitystore.types.attribute_operation._serialize_aws_json_1_1(item)
         )
     return out

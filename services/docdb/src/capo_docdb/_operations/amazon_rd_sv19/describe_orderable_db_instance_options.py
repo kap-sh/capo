@@ -41,7 +41,7 @@ def handle_response(
 ) -> capo_docdb.types.orderable_db_instance_options_message.OrderableDBInstanceOptionsMessage:
     root = fromstring(response.read())
     result = root.find("DescribeOrderableDBInstanceOptionsResult")
-    out: capo_docdb.types.orderable_db_instance_options_message.OrderableDBInstanceOptionsMessage = capo_docdb.types.orderable_db_instance_options_message.deserialize_query(
+    out: capo_docdb.types.orderable_db_instance_options_message.OrderableDBInstanceOptionsMessage = capo_docdb.types.orderable_db_instance_options_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -52,7 +52,7 @@ async def async_handle_response(
 ) -> capo_docdb.types.orderable_db_instance_options_message.OrderableDBInstanceOptionsMessage:
     root = fromstring(await response.aread())
     result = root.find("DescribeOrderableDBInstanceOptionsResult")
-    out: capo_docdb.types.orderable_db_instance_options_message.OrderableDBInstanceOptionsMessage = capo_docdb.types.orderable_db_instance_options_message.deserialize_query(
+    out: capo_docdb.types.orderable_db_instance_options_message.OrderableDBInstanceOptionsMessage = capo_docdb.types.orderable_db_instance_options_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -104,7 +104,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeOrderableDBInstanceOptions"))
     pairs.append(("Version", "2014-10-31"))
-    capo_docdb.types.describe_orderable_db_instance_options_message.serialize_query(
+    capo_docdb.types.describe_orderable_db_instance_options_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

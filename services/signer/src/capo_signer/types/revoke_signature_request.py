@@ -20,7 +20,7 @@ class RevokeSignatureRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RevokeSignatureRequest) -> dict:
+def _serialize_json(value: RevokeSignatureRequest) -> dict:
     out: dict = {}
     if "job_owner" in value:
         out["jobOwner"] = value["job_owner"]

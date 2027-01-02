@@ -31,11 +31,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BackfillLimitExceededException":
-            raise capo_cost_explorer.errors.backfill_limit_exceeded_exception.BackfillLimitExceededException.from_aws_json_1_1(
+            raise capo_cost_explorer.errors.backfill_limit_exceeded_exception.BackfillLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_cost_explorer.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_cost_explorer.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -45,7 +45,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cost_explorer.types.start_cost_allocation_tag_backfill_response.StartCostAllocationTagBackfillResponse:
-    out: capo_cost_explorer.types.start_cost_allocation_tag_backfill_response.StartCostAllocationTagBackfillResponse = capo_cost_explorer.types.start_cost_allocation_tag_backfill_response.deserialize_aws_json_1_1(
+    out: capo_cost_explorer.types.start_cost_allocation_tag_backfill_response.StartCostAllocationTagBackfillResponse = capo_cost_explorer.types.start_cost_allocation_tag_backfill_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -54,7 +54,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cost_explorer.types.start_cost_allocation_tag_backfill_response.StartCostAllocationTagBackfillResponse:
-    out: capo_cost_explorer.types.start_cost_allocation_tag_backfill_response.StartCostAllocationTagBackfillResponse = capo_cost_explorer.types.start_cost_allocation_tag_backfill_response.deserialize_aws_json_1_1(
+    out: capo_cost_explorer.types.start_cost_allocation_tag_backfill_response.StartCostAllocationTagBackfillResponse = capo_cost_explorer.types.start_cost_allocation_tag_backfill_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -105,7 +105,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSInsightsIndexService.StartCostAllocationTagBackfill"
     body: bytes | None = json.dumps(
-        capo_cost_explorer.types.start_cost_allocation_tag_backfill_request.serialize_aws_json_1_1(
+        capo_cost_explorer.types.start_cost_allocation_tag_backfill_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

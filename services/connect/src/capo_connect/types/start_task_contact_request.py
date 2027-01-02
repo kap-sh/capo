@@ -54,7 +54,7 @@ class StartTaskContactRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartTaskContactRequest) -> dict:
+def _serialize_json(value: StartTaskContactRequest) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     if "previous_contact_id" in value:
@@ -64,14 +64,14 @@ def serialize_json(value: StartTaskContactRequest) -> dict:
     if "attributes" in value:
         import capo_connect.types.attributes
 
-        out["Attributes"] = capo_connect.types.attributes.serialize_json(
+        out["Attributes"] = capo_connect.types.attributes._serialize_json(
             value["attributes"]
         )
     out["Name"] = value["name"]
     if "references" in value:
         import capo_connect.types.contact_references
 
-        out["References"] = capo_connect.types.contact_references.serialize_json(
+        out["References"] = capo_connect.types.contact_references._serialize_json(
             value["references"]
         )
     if "description" in value:
@@ -81,7 +81,7 @@ def serialize_json(value: StartTaskContactRequest) -> dict:
     if "scheduled_time" in value:
         import capo_connect.types.timestamp
 
-        out["ScheduledTime"] = capo_connect.types.timestamp.serialize_json(
+        out["ScheduledTime"] = capo_connect.types.timestamp._serialize_json(
             value["scheduled_time"]
         )
     if "task_template_id" in value:
@@ -93,19 +93,21 @@ def serialize_json(value: StartTaskContactRequest) -> dict:
     if "segment_attributes" in value:
         import capo_connect.types.segment_attributes
 
-        out["SegmentAttributes"] = capo_connect.types.segment_attributes.serialize_json(
-            value["segment_attributes"]
+        out["SegmentAttributes"] = (
+            capo_connect.types.segment_attributes._serialize_json(
+                value["segment_attributes"]
+            )
         )
     if "attachments" in value:
         import capo_connect.types.task_attachments
 
-        out["Attachments"] = capo_connect.types.task_attachments.serialize_json(
+        out["Attachments"] = capo_connect.types.task_attachments._serialize_json(
             value["attachments"]
         )
     return out
 
 
-def redact_sensitive(value: StartTaskContactRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartTaskContactRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

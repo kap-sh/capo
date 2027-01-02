@@ -22,9 +22,9 @@ AutoMLAlgorithm: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoMLAlgorithm) -> str:
+def _serialize_aws_json_1_1(value: AutoMLAlgorithm) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AutoMLAlgorithm:
+def _deserialize_aws_json_1_1(data: str) -> AutoMLAlgorithm:
     return cast(AutoMLAlgorithm, data)

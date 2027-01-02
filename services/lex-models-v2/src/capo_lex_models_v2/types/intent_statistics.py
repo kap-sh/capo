@@ -14,7 +14,7 @@ class IntentStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntentStatistics:
+def _deserialize_json(data: dict) -> IntentStatistics:
     out: IntentStatistics = {}  # type: ignore[typeddict-item]
     if data.get("discoveredIntentCount") is not None:
         out["discovered_intent_count"] = data["discoveredIntentCount"]

@@ -14,21 +14,21 @@ class UpdateDomainResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateDomainResponse:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateDomainResponse:
     out: UpdateDomainResponse = {}  # type: ignore[typeddict-item]
     if data.get("Domain") is not None:
         import capo_voice_id.types.domain
 
-        out["domain"] = capo_voice_id.types.domain.deserialize_aws_json_1_0(
+        out["domain"] = capo_voice_id.types.domain._deserialize_aws_json_1_0(
             data["Domain"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateDomainResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateDomainResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "domain" in value:
         import capo_voice_id.types.domain
 
-        out["domain"] = capo_voice_id.types.domain.redact_sensitive(value["domain"])
+        out["domain"] = capo_voice_id.types.domain._redact_sensitive(value["domain"])
     return out

@@ -15,26 +15,26 @@ class Smpte2110ReceiverGroupSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Smpte2110ReceiverGroupSettings) -> dict:
+def _serialize_json(value: Smpte2110ReceiverGroupSettings) -> dict:
     out: dict = {}
     if "smpte2110_receiver_groups" in value:
         import capo_medialive.types.__list_of_smpte2110_receiver_group
 
         out["smpte2110ReceiverGroups"] = (
-            capo_medialive.types.__list_of_smpte2110_receiver_group.serialize_json(
+            capo_medialive.types.__list_of_smpte2110_receiver_group._serialize_json(
                 value["smpte2110_receiver_groups"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Smpte2110ReceiverGroupSettings:
+def _deserialize_json(data: dict) -> Smpte2110ReceiverGroupSettings:
     out: Smpte2110ReceiverGroupSettings = {}  # type: ignore[typeddict-item]
     if data.get("smpte2110ReceiverGroups") is not None:
         import capo_medialive.types.__list_of_smpte2110_receiver_group
 
         out["smpte2110_receiver_groups"] = (
-            capo_medialive.types.__list_of_smpte2110_receiver_group.deserialize_json(
+            capo_medialive.types.__list_of_smpte2110_receiver_group._deserialize_json(
                 data["smpte2110ReceiverGroups"]
             )
         )

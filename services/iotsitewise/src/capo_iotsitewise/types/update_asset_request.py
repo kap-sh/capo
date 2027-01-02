@@ -26,7 +26,7 @@ class UpdateAssetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAssetRequest) -> dict:
+def _serialize_json(value: UpdateAssetRequest) -> dict:
     out: dict = {}
     if "asset_external_id" in value:
         out["assetExternalId"] = value["asset_external_id"]

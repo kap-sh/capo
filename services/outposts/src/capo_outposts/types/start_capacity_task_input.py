@@ -38,7 +38,7 @@ class StartCapacityTaskInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartCapacityTaskInput) -> dict:
+def _serialize_json(value: StartCapacityTaskInput) -> dict:
     out: dict = {}
     if "order_id" in value:
         out["OrderId"] = value["order_id"]
@@ -46,14 +46,14 @@ def serialize_json(value: StartCapacityTaskInput) -> dict:
         out["AssetId"] = value["asset_id"]
     import capo_outposts.types.requested_instance_pools
 
-    out["InstancePools"] = capo_outposts.types.requested_instance_pools.serialize_json(
+    out["InstancePools"] = capo_outposts.types.requested_instance_pools._serialize_json(
         value["instance_pools"]
     )
     if "instances_to_exclude" in value:
         import capo_outposts.types.instances_to_exclude
 
         out["InstancesToExclude"] = (
-            capo_outposts.types.instances_to_exclude.serialize_json(
+            capo_outposts.types.instances_to_exclude._serialize_json(
                 value["instances_to_exclude"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_json(value: StartCapacityTaskInput) -> dict:
         import capo_outposts.types.task_action_on_blocking_instances
 
         out["TaskActionOnBlockingInstances"] = (
-            capo_outposts.types.task_action_on_blocking_instances.serialize_json(
+            capo_outposts.types.task_action_on_blocking_instances._serialize_json(
                 value["task_action_on_blocking_instances"]
             )
         )

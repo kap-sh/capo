@@ -17,7 +17,7 @@ class S3ReferenceDataSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3ReferenceDataSource) -> dict:
+def _serialize_aws_json_1_1(value: S3ReferenceDataSource) -> dict:
     out: dict = {}
     if "bucket_arn" in value:
         out["BucketARN"] = value["bucket_arn"]

@@ -31,7 +31,7 @@ class AwsEcrContainerImageDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcrContainerImageDetails) -> dict:
+def _serialize_json(value: AwsEcrContainerImageDetails) -> dict:
     out: dict = {}
     if "registry_id" in value:
         out["RegistryId"] = value["registry_id"]
@@ -44,7 +44,7 @@ def serialize_json(value: AwsEcrContainerImageDetails) -> dict:
     if "image_tags" in value:
         import capo_securityhub.types.non_empty_string_list
 
-        out["ImageTags"] = capo_securityhub.types.non_empty_string_list.serialize_json(
+        out["ImageTags"] = capo_securityhub.types.non_empty_string_list._serialize_json(
             value["image_tags"]
         )
     if "image_published_at" in value:
@@ -52,7 +52,7 @@ def serialize_json(value: AwsEcrContainerImageDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEcrContainerImageDetails:
+def _deserialize_json(data: dict) -> AwsEcrContainerImageDetails:
     out: AwsEcrContainerImageDetails = {}  # type: ignore[typeddict-item]
     if data.get("RegistryId") is not None:
         out["registry_id"] = data["RegistryId"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> AwsEcrContainerImageDetails:
         import capo_securityhub.types.non_empty_string_list
 
         out["image_tags"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["ImageTags"]
             )
         )

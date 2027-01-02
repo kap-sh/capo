@@ -21,6 +21,6 @@ class GetGatewayRateLimitRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetGatewayRateLimitRequest) -> dict:
+def _serialize_json(value: GetGatewayRateLimitRequest) -> dict:
     out: dict = {}
     return out

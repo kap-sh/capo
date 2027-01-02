@@ -20,7 +20,7 @@ class UpdateSSHPublicKeyRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: UpdateSSHPublicKeyRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -28,6 +28,6 @@ def serialize_query(
     pairs.append((f"{key_prefix}SSHPublicKeyId", str(value["ssh_public_key_id"])))
     import capo_iam.types.status_type
 
-    capo_iam.types.status_type.serialize_query(
+    capo_iam.types.status_type._serialize_query(
         value["status"], pairs, f"{key_prefix}Status"
     )

@@ -11,12 +11,12 @@ MatchedRecordsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MatchedRecordsList:
+def _deserialize_json(data: list) -> MatchedRecordsList:
     import capo_entityresolution.types.matched_record
 
     out: MatchedRecordsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_entityresolution.types.matched_record.deserialize_json(item))
+        out.append(capo_entityresolution.types.matched_record._deserialize_json(item))
     return out

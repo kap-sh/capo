@@ -30,7 +30,7 @@ class UpdateAssetPropertyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAssetPropertyRequest) -> dict:
+def _serialize_json(value: UpdateAssetPropertyRequest) -> dict:
     out: dict = {}
     if "property_alias" in value:
         out["propertyAlias"] = value["property_alias"]
@@ -38,7 +38,7 @@ def serialize_json(value: UpdateAssetPropertyRequest) -> dict:
         import capo_iotsitewise.types.property_notification_state
 
         out["propertyNotificationState"] = (
-            capo_iotsitewise.types.property_notification_state.serialize_json(
+            capo_iotsitewise.types.property_notification_state._serialize_json(
                 value["property_notification_state"]
             )
         )

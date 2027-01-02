@@ -19,7 +19,7 @@ class InstanceBlockDeviceMapping(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceBlockDeviceMapping:
+def _deserialize_ec2_query(el: Element) -> InstanceBlockDeviceMapping:
     out: InstanceBlockDeviceMapping = {}  # type: ignore[typeddict-item]
     child_device_name = el.find("deviceName")
     if child_device_name is not None:
@@ -28,7 +28,7 @@ def deserialize_ec2_query(el: Element) -> InstanceBlockDeviceMapping:
     if child_ebs is not None:
         import capo_ec2.types.ebs_instance_block_device
 
-        out["ebs"] = capo_ec2.types.ebs_instance_block_device.deserialize_ec2_query(
+        out["ebs"] = capo_ec2.types.ebs_instance_block_device._deserialize_ec2_query(
             child_ebs
         )
     return out

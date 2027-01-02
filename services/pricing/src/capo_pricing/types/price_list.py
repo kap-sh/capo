@@ -23,7 +23,7 @@ class PriceList(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PriceList:
+def _deserialize_aws_json_1_1(data: dict) -> PriceList:
     out: PriceList = {}  # type: ignore[typeddict-item]
     if data.get("PriceListArn") is not None:
         out["price_list_arn"] = data["PriceListArn"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> PriceList:
     if data.get("FileFormats") is not None:
         import capo_pricing.types.file_formats
 
-        out["file_formats"] = capo_pricing.types.file_formats.deserialize_aws_json_1_1(
+        out["file_formats"] = capo_pricing.types.file_formats._deserialize_aws_json_1_1(
             data["FileFormats"]
         )
     return out

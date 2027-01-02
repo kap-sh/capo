@@ -16,7 +16,7 @@ class GetAutomationExecutionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAutomationExecutionRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetAutomationExecutionRequest) -> dict:
     out: dict = {}
     out["AutomationExecutionId"] = value["automation_execution_id"]
     return out

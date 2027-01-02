@@ -11,7 +11,7 @@ ReplicationBackfillSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ReplicationBackfillSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> ReplicationBackfillSummaryList:
     import capo_ecr.types.replication_backfill_summary
 
     out: ReplicationBackfillSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ReplicationBackfillSummaryList:
         if item is None:
             continue
         out.append(
-            capo_ecr.types.replication_backfill_summary.deserialize_aws_json_1_1(item)
+            capo_ecr.types.replication_backfill_summary._deserialize_aws_json_1_1(item)
         )
     return out

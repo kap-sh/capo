@@ -17,12 +17,12 @@ class EncryptionConfig(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EncryptionConfig:
+def _deserialize_cbor(data: dict) -> EncryptionConfig:
     out: EncryptionConfig = {}  # type: ignore[typeddict-item]
     if data.get("encryptionMode") is not None:
         import capo_context.types.encryption_mode
 
-        out["encryption_mode"] = capo_context.types.encryption_mode.deserialize_cbor(
+        out["encryption_mode"] = capo_context.types.encryption_mode._deserialize_cbor(
             data["encryptionMode"]
         )
     else:

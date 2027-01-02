@@ -16,25 +16,25 @@ class AudioExtractionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioExtractionConfiguration) -> dict:
+def _serialize_json(value: AudioExtractionConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.enabled_or_disabled_state
 
     out["audioExtractionStatus"] = (
-        capo_bedrock_agent.types.enabled_or_disabled_state.serialize_json(
+        capo_bedrock_agent.types.enabled_or_disabled_state._serialize_json(
             value["audio_extraction_status"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AudioExtractionConfiguration:
+def _deserialize_json(data: dict) -> AudioExtractionConfiguration:
     out: AudioExtractionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("audioExtractionStatus") is not None:
         import capo_bedrock_agent.types.enabled_or_disabled_state
 
         out["audio_extraction_status"] = (
-            capo_bedrock_agent.types.enabled_or_disabled_state.deserialize_json(
+            capo_bedrock_agent.types.enabled_or_disabled_state._deserialize_json(
                 data["audioExtractionStatus"]
             )
         )

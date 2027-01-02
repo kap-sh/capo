@@ -17,7 +17,7 @@ class CreateInvitationInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateInvitationInput) -> dict:
+def _serialize_cbor(value: CreateInvitationInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     out["inviteeAccountId"] = value["invitee_account_id"]

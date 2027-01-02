@@ -35,7 +35,7 @@ class Member(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Member:
+def _deserialize_json(data: dict) -> Member:
     out: Member = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> Member:
     if data.get("invitedAt") is not None:
         import capo_macie2.types.__timestamp_iso8601
 
-        out["invited_at"] = capo_macie2.types.__timestamp_iso8601.deserialize_json(
+        out["invited_at"] = capo_macie2.types.__timestamp_iso8601._deserialize_json(
             data["invitedAt"]
         )
     if data.get("masterAccountId") is not None:
@@ -57,18 +57,18 @@ def deserialize_json(data: dict) -> Member:
         import capo_macie2.types.relationship_status
 
         out["relationship_status"] = (
-            capo_macie2.types.relationship_status.deserialize_json(
+            capo_macie2.types.relationship_status._deserialize_json(
                 data["relationshipStatus"]
             )
         )
     if data.get("tags") is not None:
         import capo_macie2.types.tag_map
 
-        out["tags"] = capo_macie2.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_macie2.types.tag_map._deserialize_json(data["tags"])
     if data.get("updatedAt") is not None:
         import capo_macie2.types.__timestamp_iso8601
 
-        out["updated_at"] = capo_macie2.types.__timestamp_iso8601.deserialize_json(
+        out["updated_at"] = capo_macie2.types.__timestamp_iso8601._deserialize_json(
             data["updatedAt"]
         )
     return out

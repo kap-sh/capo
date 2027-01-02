@@ -25,7 +25,7 @@ class S3ManifestConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3ManifestConfig) -> dict:
+def _serialize_aws_json_1_1(value: S3ManifestConfig) -> dict:
     out: dict = {}
     out["ManifestObjectPath"] = value["manifest_object_path"]
     out["BucketAccessRoleArn"] = value["bucket_access_role_arn"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: S3ManifestConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3ManifestConfig:
+def _deserialize_aws_json_1_1(data: dict) -> S3ManifestConfig:
     out: S3ManifestConfig = {}  # type: ignore[typeddict-item]
     if data.get("ManifestObjectPath") is not None:
         out["manifest_object_path"] = data["ManifestObjectPath"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3ManifestConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: S3ManifestConfig) -> dict:
+def _serialize_cbor(value: S3ManifestConfig) -> dict:
     out: dict = {}
     out["ManifestObjectPath"] = value["manifest_object_path"]
     out["BucketAccessRoleArn"] = value["bucket_access_role_arn"]
@@ -65,7 +65,7 @@ def serialize_cbor(value: S3ManifestConfig) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> S3ManifestConfig:
+def _deserialize_cbor(data: dict) -> S3ManifestConfig:
     out: S3ManifestConfig = {}  # type: ignore[typeddict-item]
     if data.get("ManifestObjectPath") is not None:
         out["manifest_object_path"] = data["ManifestObjectPath"]

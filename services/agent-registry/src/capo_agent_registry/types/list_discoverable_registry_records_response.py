@@ -16,13 +16,13 @@ class ListDiscoverableRegistryRecordsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDiscoverableRegistryRecordsResponse:
+def _deserialize_json(data: dict) -> ListDiscoverableRegistryRecordsResponse:
     out: ListDiscoverableRegistryRecordsResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryRecords") is not None:
         import capo_agent_registry.types.discoverable_registry_record_summary_list
 
         out["registry_records"] = (
-            capo_agent_registry.types.discoverable_registry_record_summary_list.deserialize_json(
+            capo_agent_registry.types.discoverable_registry_record_summary_list._deserialize_json(
                 data["registryRecords"]
             )
         )
@@ -33,13 +33,13 @@ def deserialize_json(data: dict) -> ListDiscoverableRegistryRecordsResponse:
     return out
 
 
-def redact_sensitive(value: ListDiscoverableRegistryRecordsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListDiscoverableRegistryRecordsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "registry_records" in value:
         import capo_agent_registry.types.discoverable_registry_record_summary_list
 
         out["registry_records"] = (
-            capo_agent_registry.types.discoverable_registry_record_summary_list.redact_sensitive(
+            capo_agent_registry.types.discoverable_registry_record_summary_list._redact_sensitive(
                 value["registry_records"]
             )
         )

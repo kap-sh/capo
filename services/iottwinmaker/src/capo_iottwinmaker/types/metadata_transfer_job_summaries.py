@@ -11,7 +11,7 @@ MetadataTransferJobSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MetadataTransferJobSummaries:
+def _deserialize_json(data: list) -> MetadataTransferJobSummaries:
     import capo_iottwinmaker.types.metadata_transfer_job_summary
 
     out: MetadataTransferJobSummaries = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> MetadataTransferJobSummaries:
         if item is None:
             continue
         out.append(
-            capo_iottwinmaker.types.metadata_transfer_job_summary.deserialize_json(item)
+            capo_iottwinmaker.types.metadata_transfer_job_summary._deserialize_json(
+                item
+            )
         )
     return out

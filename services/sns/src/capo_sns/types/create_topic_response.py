@@ -16,7 +16,7 @@ class CreateTopicResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateTopicResponse:
+def _deserialize_query(el: Element) -> CreateTopicResponse:
     out: CreateTopicResponse = {}  # type: ignore[typeddict-item]
     child_topic_arn = el.find("TopicArn")
     if child_topic_arn is not None:

@@ -9,18 +9,18 @@ ModelType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelType) -> str:
+def _serialize_aws_json_1_1(value: ModelType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ModelType:
+def _deserialize_aws_json_1_1(data: str) -> ModelType:
     return cast(ModelType, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ModelType) -> str:
+def _serialize_cbor(value: ModelType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> ModelType:
+def _deserialize_cbor(data: str) -> ModelType:
     return cast(ModelType, data)

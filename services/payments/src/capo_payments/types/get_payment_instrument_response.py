@@ -16,13 +16,13 @@ class GetPaymentInstrumentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetPaymentInstrumentResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetPaymentInstrumentResponse:
     out: GetPaymentInstrumentResponse = {}  # type: ignore[typeddict-item]
     if data.get("paymentInstrument") is not None:
         import capo_payments.types.payment_instrument
 
         out["payment_instrument"] = (
-            capo_payments.types.payment_instrument.deserialize_aws_json_1_0(
+            capo_payments.types.payment_instrument._deserialize_aws_json_1_0(
                 data["paymentInstrument"]
             )
         )
@@ -33,13 +33,13 @@ def deserialize_aws_json_1_0(data: dict) -> GetPaymentInstrumentResponse:
     return out
 
 
-def redact_sensitive(value: GetPaymentInstrumentResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetPaymentInstrumentResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payment_instrument" in value:
         import capo_payments.types.payment_instrument
 
         out["payment_instrument"] = (
-            capo_payments.types.payment_instrument.redact_sensitive(
+            capo_payments.types.payment_instrument._redact_sensitive(
                 value["payment_instrument"]
             )
         )

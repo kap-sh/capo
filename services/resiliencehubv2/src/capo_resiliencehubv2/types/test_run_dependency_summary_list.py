@@ -11,7 +11,7 @@ TestRunDependencySummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TestRunDependencySummaryList:
+def _deserialize_json(data: list) -> TestRunDependencySummaryList:
     import capo_resiliencehubv2.types.test_run_dependency_summary
 
     out: TestRunDependencySummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> TestRunDependencySummaryList:
         if item is None:
             continue
         out.append(
-            capo_resiliencehubv2.types.test_run_dependency_summary.deserialize_json(
+            capo_resiliencehubv2.types.test_run_dependency_summary._deserialize_json(
                 item
             )
         )

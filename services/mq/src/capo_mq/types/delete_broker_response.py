@@ -14,7 +14,7 @@ class DeleteBrokerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteBrokerResponse:
+def _deserialize_json(data: dict) -> DeleteBrokerResponse:
     out: DeleteBrokerResponse = {}  # type: ignore[typeddict-item]
     if data.get("brokerId") is not None:
         out["broker_id"] = data["brokerId"]

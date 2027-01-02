@@ -21,13 +21,13 @@ class PriorityConfigurationOverride(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PriorityConfigurationOverride) -> dict:
+def _serialize_aws_json_1_1(value: PriorityConfigurationOverride) -> dict:
     out: dict = {}
     if "placement_fallback_strategy" in value:
         import capo_gamelift.types.placement_fallback_strategy
 
         out["PlacementFallbackStrategy"] = (
-            capo_gamelift.types.placement_fallback_strategy.serialize_aws_json_1_1(
+            capo_gamelift.types.placement_fallback_strategy._serialize_aws_json_1_1(
                 value["placement_fallback_strategy"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: PriorityConfigurationOverride) -> dict:
         import capo_gamelift.types.location_order_override_list
 
         out["LocationOrder"] = (
-            capo_gamelift.types.location_order_override_list.serialize_aws_json_1_1(
+            capo_gamelift.types.location_order_override_list._serialize_aws_json_1_1(
                 value["location_order"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PriorityConfigurationOverride:
+def _deserialize_aws_json_1_1(data: dict) -> PriorityConfigurationOverride:
     out: PriorityConfigurationOverride = {}  # type: ignore[typeddict-item]
     if data.get("PlacementFallbackStrategy") is not None:
         import capo_gamelift.types.placement_fallback_strategy
 
         out["placement_fallback_strategy"] = (
-            capo_gamelift.types.placement_fallback_strategy.deserialize_aws_json_1_1(
+            capo_gamelift.types.placement_fallback_strategy._deserialize_aws_json_1_1(
                 data["PlacementFallbackStrategy"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> PriorityConfigurationOverride:
         import capo_gamelift.types.location_order_override_list
 
         out["location_order"] = (
-            capo_gamelift.types.location_order_override_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.location_order_override_list._deserialize_aws_json_1_1(
                 data["LocationOrder"]
             )
         )
@@ -64,13 +64,13 @@ def deserialize_aws_json_1_1(data: dict) -> PriorityConfigurationOverride:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PriorityConfigurationOverride) -> dict:
+def _serialize_cbor(value: PriorityConfigurationOverride) -> dict:
     out: dict = {}
     if "placement_fallback_strategy" in value:
         import capo_gamelift.types.placement_fallback_strategy
 
         out["PlacementFallbackStrategy"] = (
-            capo_gamelift.types.placement_fallback_strategy.serialize_cbor(
+            capo_gamelift.types.placement_fallback_strategy._serialize_cbor(
                 value["placement_fallback_strategy"]
             )
         )
@@ -78,20 +78,20 @@ def serialize_cbor(value: PriorityConfigurationOverride) -> dict:
         import capo_gamelift.types.location_order_override_list
 
         out["LocationOrder"] = (
-            capo_gamelift.types.location_order_override_list.serialize_cbor(
+            capo_gamelift.types.location_order_override_list._serialize_cbor(
                 value["location_order"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> PriorityConfigurationOverride:
+def _deserialize_cbor(data: dict) -> PriorityConfigurationOverride:
     out: PriorityConfigurationOverride = {}  # type: ignore[typeddict-item]
     if data.get("PlacementFallbackStrategy") is not None:
         import capo_gamelift.types.placement_fallback_strategy
 
         out["placement_fallback_strategy"] = (
-            capo_gamelift.types.placement_fallback_strategy.deserialize_cbor(
+            capo_gamelift.types.placement_fallback_strategy._deserialize_cbor(
                 data["PlacementFallbackStrategy"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_cbor(data: dict) -> PriorityConfigurationOverride:
         import capo_gamelift.types.location_order_override_list
 
         out["location_order"] = (
-            capo_gamelift.types.location_order_override_list.deserialize_cbor(
+            capo_gamelift.types.location_order_override_list._deserialize_cbor(
                 data["LocationOrder"]
             )
         )

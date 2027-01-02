@@ -35,7 +35,7 @@ class ClassificationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClassificationResult) -> dict:
+def _serialize_json(value: ClassificationResult) -> dict:
     out: dict = {}
     if "mime_type" in value:
         out["MimeType"] = value["mime_type"]
@@ -46,14 +46,14 @@ def serialize_json(value: ClassificationResult) -> dict:
     if "status" in value:
         import capo_securityhub.types.classification_status
 
-        out["Status"] = capo_securityhub.types.classification_status.serialize_json(
+        out["Status"] = capo_securityhub.types.classification_status._serialize_json(
             value["status"]
         )
     if "sensitive_data" in value:
         import capo_securityhub.types.sensitive_data_result_list
 
         out["SensitiveData"] = (
-            capo_securityhub.types.sensitive_data_result_list.serialize_json(
+            capo_securityhub.types.sensitive_data_result_list._serialize_json(
                 value["sensitive_data"]
             )
         )
@@ -61,14 +61,14 @@ def serialize_json(value: ClassificationResult) -> dict:
         import capo_securityhub.types.custom_data_identifiers_result
 
         out["CustomDataIdentifiers"] = (
-            capo_securityhub.types.custom_data_identifiers_result.serialize_json(
+            capo_securityhub.types.custom_data_identifiers_result._serialize_json(
                 value["custom_data_identifiers"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ClassificationResult:
+def _deserialize_json(data: dict) -> ClassificationResult:
     out: ClassificationResult = {}  # type: ignore[typeddict-item]
     if data.get("MimeType") is not None:
         out["mime_type"] = data["MimeType"]
@@ -79,14 +79,14 @@ def deserialize_json(data: dict) -> ClassificationResult:
     if data.get("Status") is not None:
         import capo_securityhub.types.classification_status
 
-        out["status"] = capo_securityhub.types.classification_status.deserialize_json(
+        out["status"] = capo_securityhub.types.classification_status._deserialize_json(
             data["Status"]
         )
     if data.get("SensitiveData") is not None:
         import capo_securityhub.types.sensitive_data_result_list
 
         out["sensitive_data"] = (
-            capo_securityhub.types.sensitive_data_result_list.deserialize_json(
+            capo_securityhub.types.sensitive_data_result_list._deserialize_json(
                 data["SensitiveData"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> ClassificationResult:
         import capo_securityhub.types.custom_data_identifiers_result
 
         out["custom_data_identifiers"] = (
-            capo_securityhub.types.custom_data_identifiers_result.deserialize_json(
+            capo_securityhub.types.custom_data_identifiers_result._deserialize_json(
                 data["CustomDataIdentifiers"]
             )
         )

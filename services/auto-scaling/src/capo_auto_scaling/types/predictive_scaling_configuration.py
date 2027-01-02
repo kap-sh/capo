@@ -38,20 +38,20 @@ class PredictiveScalingConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PredictiveScalingConfiguration, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "metric_specifications" in value:
         import capo_auto_scaling.types.predictive_scaling_metric_specifications
 
-        capo_auto_scaling.types.predictive_scaling_metric_specifications.serialize_query(
+        capo_auto_scaling.types.predictive_scaling_metric_specifications._serialize_query(
             value["metric_specifications"], pairs, f"{key_prefix}MetricSpecifications"
         )
     if "mode" in value:
         import capo_auto_scaling.types.predictive_scaling_mode
 
-        capo_auto_scaling.types.predictive_scaling_mode.serialize_query(
+        capo_auto_scaling.types.predictive_scaling_mode._serialize_query(
             value["mode"], pairs, f"{key_prefix}Mode"
         )
     if "scheduling_buffer_time" in value:
@@ -61,7 +61,7 @@ def serialize_query(
     if "max_capacity_breach_behavior" in value:
         import capo_auto_scaling.types.predictive_scaling_max_capacity_breach_behavior
 
-        capo_auto_scaling.types.predictive_scaling_max_capacity_breach_behavior.serialize_query(
+        capo_auto_scaling.types.predictive_scaling_max_capacity_breach_behavior._serialize_query(
             value["max_capacity_breach_behavior"],
             pairs,
             f"{key_prefix}MaxCapacityBreachBehavior",
@@ -72,14 +72,14 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> PredictiveScalingConfiguration:
+def _deserialize_query(el: Element) -> PredictiveScalingConfiguration:
     out: PredictiveScalingConfiguration = {}  # type: ignore[typeddict-item]
     child_metric_specifications = el.find("MetricSpecifications")
     if child_metric_specifications is not None:
         import capo_auto_scaling.types.predictive_scaling_metric_specifications
 
         out["metric_specifications"] = (
-            capo_auto_scaling.types.predictive_scaling_metric_specifications.deserialize_query(
+            capo_auto_scaling.types.predictive_scaling_metric_specifications._deserialize_query(
                 child_metric_specifications
             )
         )
@@ -87,8 +87,10 @@ def deserialize_query(el: Element) -> PredictiveScalingConfiguration:
     if child_mode is not None:
         import capo_auto_scaling.types.predictive_scaling_mode
 
-        out["mode"] = capo_auto_scaling.types.predictive_scaling_mode.deserialize_query(
-            child_mode
+        out["mode"] = (
+            capo_auto_scaling.types.predictive_scaling_mode._deserialize_query(
+                child_mode
+            )
         )
     child_scheduling_buffer_time = el.find("SchedulingBufferTime")
     if child_scheduling_buffer_time is not None:
@@ -98,7 +100,7 @@ def deserialize_query(el: Element) -> PredictiveScalingConfiguration:
         import capo_auto_scaling.types.predictive_scaling_max_capacity_breach_behavior
 
         out["max_capacity_breach_behavior"] = (
-            capo_auto_scaling.types.predictive_scaling_max_capacity_breach_behavior.deserialize_query(
+            capo_auto_scaling.types.predictive_scaling_max_capacity_breach_behavior._deserialize_query(
                 child_max_capacity_breach_behavior
             )
         )

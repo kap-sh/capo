@@ -16,26 +16,26 @@ class VirtualGatewayClientPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualGatewayClientPolicy) -> dict:
+def _serialize_json(value: VirtualGatewayClientPolicy) -> dict:
     out: dict = {}
     if "tls" in value:
         import capo_app_mesh.types.virtual_gateway_client_policy_tls
 
         out["tls"] = (
-            capo_app_mesh.types.virtual_gateway_client_policy_tls.serialize_json(
+            capo_app_mesh.types.virtual_gateway_client_policy_tls._serialize_json(
                 value["tls"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VirtualGatewayClientPolicy:
+def _deserialize_json(data: dict) -> VirtualGatewayClientPolicy:
     out: VirtualGatewayClientPolicy = {}  # type: ignore[typeddict-item]
     if data.get("tls") is not None:
         import capo_app_mesh.types.virtual_gateway_client_policy_tls
 
         out["tls"] = (
-            capo_app_mesh.types.virtual_gateway_client_policy_tls.deserialize_json(
+            capo_app_mesh.types.virtual_gateway_client_policy_tls._deserialize_json(
                 data["tls"]
             )
         )

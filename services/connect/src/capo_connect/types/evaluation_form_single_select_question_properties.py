@@ -24,12 +24,12 @@ class EvaluationFormSingleSelectQuestionProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormSingleSelectQuestionProperties) -> dict:
+def _serialize_json(value: EvaluationFormSingleSelectQuestionProperties) -> dict:
     out: dict = {}
     import capo_connect.types.evaluation_form_single_select_question_option_list
 
     out["Options"] = (
-        capo_connect.types.evaluation_form_single_select_question_option_list.serialize_json(
+        capo_connect.types.evaluation_form_single_select_question_option_list._serialize_json(
             value["options"]
         )
     )
@@ -37,7 +37,7 @@ def serialize_json(value: EvaluationFormSingleSelectQuestionProperties) -> dict:
         import capo_connect.types.evaluation_form_single_select_question_display_mode
 
         out["DisplayAs"] = (
-            capo_connect.types.evaluation_form_single_select_question_display_mode.serialize_json(
+            capo_connect.types.evaluation_form_single_select_question_display_mode._serialize_json(
                 value["display_as"]
             )
         )
@@ -45,20 +45,20 @@ def serialize_json(value: EvaluationFormSingleSelectQuestionProperties) -> dict:
         import capo_connect.types.evaluation_form_single_select_question_automation
 
         out["Automation"] = (
-            capo_connect.types.evaluation_form_single_select_question_automation.serialize_json(
+            capo_connect.types.evaluation_form_single_select_question_automation._serialize_json(
                 value["automation"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EvaluationFormSingleSelectQuestionProperties:
+def _deserialize_json(data: dict) -> EvaluationFormSingleSelectQuestionProperties:
     out: EvaluationFormSingleSelectQuestionProperties = {}  # type: ignore[typeddict-item]
     if data.get("Options") is not None:
         import capo_connect.types.evaluation_form_single_select_question_option_list
 
         out["options"] = (
-            capo_connect.types.evaluation_form_single_select_question_option_list.deserialize_json(
+            capo_connect.types.evaluation_form_single_select_question_option_list._deserialize_json(
                 data["Options"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> EvaluationFormSingleSelectQuestionProperties
         import capo_connect.types.evaluation_form_single_select_question_display_mode
 
         out["display_as"] = (
-            capo_connect.types.evaluation_form_single_select_question_display_mode.deserialize_json(
+            capo_connect.types.evaluation_form_single_select_question_display_mode._deserialize_json(
                 data["DisplayAs"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> EvaluationFormSingleSelectQuestionProperties
         import capo_connect.types.evaluation_form_single_select_question_automation
 
         out["automation"] = (
-            capo_connect.types.evaluation_form_single_select_question_automation.deserialize_json(
+            capo_connect.types.evaluation_form_single_select_question_automation._deserialize_json(
                 data["Automation"]
             )
         )

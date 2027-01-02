@@ -16,13 +16,15 @@ class ReshardingStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ReshardingStatus:
+def _deserialize_query(el: Element) -> ReshardingStatus:
     out: ReshardingStatus = {}  # type: ignore[typeddict-item]
     child_slot_migration = el.find("SlotMigration")
     if child_slot_migration is not None:
         import capo_elasticache.types.slot_migration
 
-        out["slot_migration"] = capo_elasticache.types.slot_migration.deserialize_query(
-            child_slot_migration
+        out["slot_migration"] = (
+            capo_elasticache.types.slot_migration._deserialize_query(
+                child_slot_migration
+            )
         )
     return out

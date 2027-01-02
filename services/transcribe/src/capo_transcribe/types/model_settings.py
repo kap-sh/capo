@@ -14,14 +14,14 @@ class ModelSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelSettings) -> dict:
+def _serialize_aws_json_1_1(value: ModelSettings) -> dict:
     out: dict = {}
     if "language_model_name" in value:
         out["LanguageModelName"] = value["language_model_name"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ModelSettings:
+def _deserialize_aws_json_1_1(data: dict) -> ModelSettings:
     out: ModelSettings = {}  # type: ignore[typeddict-item]
     if data.get("LanguageModelName") is not None:
         out["language_model_name"] = data["LanguageModelName"]
@@ -29,14 +29,14 @@ def deserialize_aws_json_1_1(data: dict) -> ModelSettings:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ModelSettings) -> dict:
+def _serialize_cbor(value: ModelSettings) -> dict:
     out: dict = {}
     if "language_model_name" in value:
         out["LanguageModelName"] = value["language_model_name"]
     return out
 
 
-def deserialize_cbor(data: dict) -> ModelSettings:
+def _deserialize_cbor(data: dict) -> ModelSettings:
     out: ModelSettings = {}  # type: ignore[typeddict-item]
     if data.get("LanguageModelName") is not None:
         out["language_model_name"] = data["LanguageModelName"]

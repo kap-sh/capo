@@ -44,11 +44,13 @@ class ProjectSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProjectSource) -> dict:
+def _serialize_aws_json_1_1(value: ProjectSource) -> dict:
     out: dict = {}
     import capo_codebuild.types.source_type
 
-    out["type"] = capo_codebuild.types.source_type.serialize_aws_json_1_1(value["type"])
+    out["type"] = capo_codebuild.types.source_type._serialize_aws_json_1_1(
+        value["type"]
+    )
     if "location" in value:
         out["location"] = value["location"]
     if "git_clone_depth" in value:
@@ -57,7 +59,7 @@ def serialize_aws_json_1_1(value: ProjectSource) -> dict:
         import capo_codebuild.types.git_submodules_config
 
         out["gitSubmodulesConfig"] = (
-            capo_codebuild.types.git_submodules_config.serialize_aws_json_1_1(
+            capo_codebuild.types.git_submodules_config._serialize_aws_json_1_1(
                 value["git_submodules_config"]
             )
         )
@@ -66,7 +68,7 @@ def serialize_aws_json_1_1(value: ProjectSource) -> dict:
     if "auth" in value:
         import capo_codebuild.types.source_auth
 
-        out["auth"] = capo_codebuild.types.source_auth.serialize_aws_json_1_1(
+        out["auth"] = capo_codebuild.types.source_auth._serialize_aws_json_1_1(
             value["auth"]
         )
     if "report_build_status" in value:
@@ -75,7 +77,7 @@ def serialize_aws_json_1_1(value: ProjectSource) -> dict:
         import capo_codebuild.types.build_status_config
 
         out["buildStatusConfig"] = (
-            capo_codebuild.types.build_status_config.serialize_aws_json_1_1(
+            capo_codebuild.types.build_status_config._serialize_aws_json_1_1(
                 value["build_status_config"]
             )
         )
@@ -86,12 +88,12 @@ def serialize_aws_json_1_1(value: ProjectSource) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProjectSource:
+def _deserialize_aws_json_1_1(data: dict) -> ProjectSource:
     out: ProjectSource = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_codebuild.types.source_type
 
-        out["type"] = capo_codebuild.types.source_type.deserialize_aws_json_1_1(
+        out["type"] = capo_codebuild.types.source_type._deserialize_aws_json_1_1(
             data["type"]
         )
     else:
@@ -106,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectSource:
         import capo_codebuild.types.git_submodules_config
 
         out["git_submodules_config"] = (
-            capo_codebuild.types.git_submodules_config.deserialize_aws_json_1_1(
+            capo_codebuild.types.git_submodules_config._deserialize_aws_json_1_1(
                 data["gitSubmodulesConfig"]
             )
         )
@@ -115,7 +117,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectSource:
     if data.get("auth") is not None:
         import capo_codebuild.types.source_auth
 
-        out["auth"] = capo_codebuild.types.source_auth.deserialize_aws_json_1_1(
+        out["auth"] = capo_codebuild.types.source_auth._deserialize_aws_json_1_1(
             data["auth"]
         )
     if data.get("reportBuildStatus") is not None:
@@ -124,7 +126,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectSource:
         import capo_codebuild.types.build_status_config
 
         out["build_status_config"] = (
-            capo_codebuild.types.build_status_config.deserialize_aws_json_1_1(
+            capo_codebuild.types.build_status_config._deserialize_aws_json_1_1(
                 data["buildStatusConfig"]
             )
         )
@@ -136,11 +138,11 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectSource:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProjectSource) -> dict:
+def _serialize_cbor(value: ProjectSource) -> dict:
     out: dict = {}
     import capo_codebuild.types.source_type
 
-    out["type"] = capo_codebuild.types.source_type.serialize_cbor(value["type"])
+    out["type"] = capo_codebuild.types.source_type._serialize_cbor(value["type"])
     if "location" in value:
         out["location"] = value["location"]
     if "git_clone_depth" in value:
@@ -149,7 +151,7 @@ def serialize_cbor(value: ProjectSource) -> dict:
         import capo_codebuild.types.git_submodules_config
 
         out["gitSubmodulesConfig"] = (
-            capo_codebuild.types.git_submodules_config.serialize_cbor(
+            capo_codebuild.types.git_submodules_config._serialize_cbor(
                 value["git_submodules_config"]
             )
         )
@@ -158,14 +160,14 @@ def serialize_cbor(value: ProjectSource) -> dict:
     if "auth" in value:
         import capo_codebuild.types.source_auth
 
-        out["auth"] = capo_codebuild.types.source_auth.serialize_cbor(value["auth"])
+        out["auth"] = capo_codebuild.types.source_auth._serialize_cbor(value["auth"])
     if "report_build_status" in value:
         out["reportBuildStatus"] = value["report_build_status"]
     if "build_status_config" in value:
         import capo_codebuild.types.build_status_config
 
         out["buildStatusConfig"] = (
-            capo_codebuild.types.build_status_config.serialize_cbor(
+            capo_codebuild.types.build_status_config._serialize_cbor(
                 value["build_status_config"]
             )
         )
@@ -176,12 +178,12 @@ def serialize_cbor(value: ProjectSource) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ProjectSource:
+def _deserialize_cbor(data: dict) -> ProjectSource:
     out: ProjectSource = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_codebuild.types.source_type
 
-        out["type"] = capo_codebuild.types.source_type.deserialize_cbor(data["type"])
+        out["type"] = capo_codebuild.types.source_type._deserialize_cbor(data["type"])
     else:
         import typing
 
@@ -194,7 +196,7 @@ def deserialize_cbor(data: dict) -> ProjectSource:
         import capo_codebuild.types.git_submodules_config
 
         out["git_submodules_config"] = (
-            capo_codebuild.types.git_submodules_config.deserialize_cbor(
+            capo_codebuild.types.git_submodules_config._deserialize_cbor(
                 data["gitSubmodulesConfig"]
             )
         )
@@ -203,14 +205,14 @@ def deserialize_cbor(data: dict) -> ProjectSource:
     if data.get("auth") is not None:
         import capo_codebuild.types.source_auth
 
-        out["auth"] = capo_codebuild.types.source_auth.deserialize_cbor(data["auth"])
+        out["auth"] = capo_codebuild.types.source_auth._deserialize_cbor(data["auth"])
     if data.get("reportBuildStatus") is not None:
         out["report_build_status"] = data["reportBuildStatus"]
     if data.get("buildStatusConfig") is not None:
         import capo_codebuild.types.build_status_config
 
         out["build_status_config"] = (
-            capo_codebuild.types.build_status_config.deserialize_cbor(
+            capo_codebuild.types.build_status_config._deserialize_cbor(
                 data["buildStatusConfig"]
             )
         )

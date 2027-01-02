@@ -11,7 +11,7 @@ PolicyTargets: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PolicyTargets:
+def _deserialize_aws_json_1_1(data: list) -> PolicyTargets:
     import capo_organizations.types.policy_target_summary
 
     out: PolicyTargets = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> PolicyTargets:
         if item is None:
             continue
         out.append(
-            capo_organizations.types.policy_target_summary.deserialize_aws_json_1_1(
+            capo_organizations.types.policy_target_summary._deserialize_aws_json_1_1(
                 item
             )
         )

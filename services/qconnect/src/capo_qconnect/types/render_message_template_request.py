@@ -22,23 +22,23 @@ class RenderMessageTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RenderMessageTemplateRequest) -> dict:
+def _serialize_json(value: RenderMessageTemplateRequest) -> dict:
     out: dict = {}
     import capo_qconnect.types.message_template_attributes
 
-    out["attributes"] = capo_qconnect.types.message_template_attributes.serialize_json(
+    out["attributes"] = capo_qconnect.types.message_template_attributes._serialize_json(
         value["attributes"]
     )
     return out
 
 
-def redact_sensitive(value: RenderMessageTemplateRequest) -> dict[str, Any]:
+def _redact_sensitive(value: RenderMessageTemplateRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attributes" in value:
         import capo_qconnect.types.message_template_attributes
 
         out["attributes"] = (
-            capo_qconnect.types.message_template_attributes.redact_sensitive(
+            capo_qconnect.types.message_template_attributes._redact_sensitive(
                 value["attributes"]
             )
         )

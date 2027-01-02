@@ -16,18 +16,18 @@ class EndTimeRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndTimeRange) -> dict:
+def _serialize_json(value: EndTimeRange) -> dict:
     out: dict = {}
     if "from_time" in value:
         import capo_devops_guru.types.timestamp
 
-        out["FromTime"] = capo_devops_guru.types.timestamp.serialize_json(
+        out["FromTime"] = capo_devops_guru.types.timestamp._serialize_json(
             value["from_time"]
         )
     if "to_time" in value:
         import capo_devops_guru.types.timestamp
 
-        out["ToTime"] = capo_devops_guru.types.timestamp.serialize_json(
+        out["ToTime"] = capo_devops_guru.types.timestamp._serialize_json(
             value["to_time"]
         )
     return out

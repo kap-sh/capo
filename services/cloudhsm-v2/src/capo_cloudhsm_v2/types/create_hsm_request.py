@@ -20,7 +20,7 @@ class CreateHsmRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateHsmRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateHsmRequest) -> dict:
     out: dict = {}
     out["ClusterId"] = value["cluster_id"]
     out["AvailabilityZone"] = value["availability_zone"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: CreateHsmRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateHsmRequest) -> dict:
+def _serialize_cbor(value: CreateHsmRequest) -> dict:
     out: dict = {}
     out["ClusterId"] = value["cluster_id"]
     out["AvailabilityZone"] = value["availability_zone"]

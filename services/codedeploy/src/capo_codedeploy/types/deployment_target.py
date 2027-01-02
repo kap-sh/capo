@@ -29,13 +29,13 @@ class DeploymentTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeploymentTarget:
+def _deserialize_aws_json_1_1(data: dict) -> DeploymentTarget:
     out: DeploymentTarget = {}  # type: ignore[typeddict-item]
     if data.get("deploymentTargetType") is not None:
         import capo_codedeploy.types.deployment_target_type
 
         out["deployment_target_type"] = (
-            capo_codedeploy.types.deployment_target_type.deserialize_aws_json_1_1(
+            capo_codedeploy.types.deployment_target_type._deserialize_aws_json_1_1(
                 data["deploymentTargetType"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentTarget:
         import capo_codedeploy.types.instance_target
 
         out["instance_target"] = (
-            capo_codedeploy.types.instance_target.deserialize_aws_json_1_1(
+            capo_codedeploy.types.instance_target._deserialize_aws_json_1_1(
                 data["instanceTarget"]
             )
         )
@@ -51,21 +51,21 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentTarget:
         import capo_codedeploy.types.lambda_target
 
         out["lambda_target"] = (
-            capo_codedeploy.types.lambda_target.deserialize_aws_json_1_1(
+            capo_codedeploy.types.lambda_target._deserialize_aws_json_1_1(
                 data["lambdaTarget"]
             )
         )
     if data.get("ecsTarget") is not None:
         import capo_codedeploy.types.ecs_target
 
-        out["ecs_target"] = capo_codedeploy.types.ecs_target.deserialize_aws_json_1_1(
+        out["ecs_target"] = capo_codedeploy.types.ecs_target._deserialize_aws_json_1_1(
             data["ecsTarget"]
         )
     if data.get("cloudFormationTarget") is not None:
         import capo_codedeploy.types.cloud_formation_target
 
         out["cloud_formation_target"] = (
-            capo_codedeploy.types.cloud_formation_target.deserialize_aws_json_1_1(
+            capo_codedeploy.types.cloud_formation_target._deserialize_aws_json_1_1(
                 data["cloudFormationTarget"]
             )
         )
@@ -73,39 +73,41 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentTarget:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeploymentTarget:
+def _deserialize_cbor(data: dict) -> DeploymentTarget:
     out: DeploymentTarget = {}  # type: ignore[typeddict-item]
     if data.get("deploymentTargetType") is not None:
         import capo_codedeploy.types.deployment_target_type
 
         out["deployment_target_type"] = (
-            capo_codedeploy.types.deployment_target_type.deserialize_cbor(
+            capo_codedeploy.types.deployment_target_type._deserialize_cbor(
                 data["deploymentTargetType"]
             )
         )
     if data.get("instanceTarget") is not None:
         import capo_codedeploy.types.instance_target
 
-        out["instance_target"] = capo_codedeploy.types.instance_target.deserialize_cbor(
-            data["instanceTarget"]
+        out["instance_target"] = (
+            capo_codedeploy.types.instance_target._deserialize_cbor(
+                data["instanceTarget"]
+            )
         )
     if data.get("lambdaTarget") is not None:
         import capo_codedeploy.types.lambda_target
 
-        out["lambda_target"] = capo_codedeploy.types.lambda_target.deserialize_cbor(
+        out["lambda_target"] = capo_codedeploy.types.lambda_target._deserialize_cbor(
             data["lambdaTarget"]
         )
     if data.get("ecsTarget") is not None:
         import capo_codedeploy.types.ecs_target
 
-        out["ecs_target"] = capo_codedeploy.types.ecs_target.deserialize_cbor(
+        out["ecs_target"] = capo_codedeploy.types.ecs_target._deserialize_cbor(
             data["ecsTarget"]
         )
     if data.get("cloudFormationTarget") is not None:
         import capo_codedeploy.types.cloud_formation_target
 
         out["cloud_formation_target"] = (
-            capo_codedeploy.types.cloud_formation_target.deserialize_cbor(
+            capo_codedeploy.types.cloud_formation_target._deserialize_cbor(
                 data["cloudFormationTarget"]
             )
         )

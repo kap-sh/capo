@@ -14,12 +14,12 @@ class RemoveLFTagsFromResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RemoveLFTagsFromResourceResponse:
+def _deserialize_json(data: dict) -> RemoveLFTagsFromResourceResponse:
     out: RemoveLFTagsFromResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Failures") is not None:
         import capo_lakeformation.types.lf_tag_errors
 
-        out["failures"] = capo_lakeformation.types.lf_tag_errors.deserialize_json(
+        out["failures"] = capo_lakeformation.types.lf_tag_errors._deserialize_json(
             data["Failures"]
         )
     return out

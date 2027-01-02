@@ -19,20 +19,20 @@ class ActionGroupInvocationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ActionGroupInvocationOutput:
+def _deserialize_json(data: dict) -> ActionGroupInvocationOutput:
     out: ActionGroupInvocationOutput = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:
         out["text"] = data["text"]
     if data.get("metadata") is not None:
         import capo_bedrock_agent_runtime.types.metadata
 
-        out["metadata"] = capo_bedrock_agent_runtime.types.metadata.deserialize_json(
+        out["metadata"] = capo_bedrock_agent_runtime.types.metadata._deserialize_json(
             data["metadata"]
         )
     return out
 
 
-def redact_sensitive(value: ActionGroupInvocationOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ActionGroupInvocationOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"

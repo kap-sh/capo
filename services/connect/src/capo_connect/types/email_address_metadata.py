@@ -35,7 +35,7 @@ class EmailAddressMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EmailAddressMetadata:
+def _deserialize_json(data: dict) -> EmailAddressMetadata:
     out: EmailAddressMetadata = {}  # type: ignore[typeddict-item]
     if data.get("EmailAddressId") is not None:
         out["email_address_id"] = data["EmailAddressId"]
@@ -51,14 +51,14 @@ def deserialize_json(data: dict) -> EmailAddressMetadata:
         import capo_connect.types.alias_configuration_list
 
         out["alias_configurations"] = (
-            capo_connect.types.alias_configuration_list.deserialize_json(
+            capo_connect.types.alias_configuration_list._deserialize_json(
                 data["AliasConfigurations"]
             )
         )
     return out
 
 
-def redact_sensitive(value: EmailAddressMetadata) -> dict[str, Any]:
+def _redact_sensitive(value: EmailAddressMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email_address" in value:
         out["email_address"] = "*** Sensitive Data Redacted ***"

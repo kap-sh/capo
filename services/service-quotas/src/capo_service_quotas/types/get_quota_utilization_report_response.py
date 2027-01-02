@@ -41,7 +41,7 @@ class GetQuotaUtilizationReportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetQuotaUtilizationReportResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetQuotaUtilizationReportResponse:
     out: GetQuotaUtilizationReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReportId") is not None:
         out["report_id"] = data["ReportId"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetQuotaUtilizationReportResponse:
         import capo_service_quotas.types.report_status
 
         out["status"] = (
-            capo_service_quotas.types.report_status.deserialize_aws_json_1_1(
+            capo_service_quotas.types.report_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetQuotaUtilizationReportResponse:
         import capo_service_quotas.types.date_time
 
         out["generated_at"] = (
-            capo_service_quotas.types.date_time.deserialize_aws_json_1_1(
+            capo_service_quotas.types.date_time._deserialize_aws_json_1_1(
                 data["GeneratedAt"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetQuotaUtilizationReportResponse:
         import capo_service_quotas.types.quota_utilization_info_list
 
         out["quotas"] = (
-            capo_service_quotas.types.quota_utilization_info_list.deserialize_aws_json_1_1(
+            capo_service_quotas.types.quota_utilization_info_list._deserialize_aws_json_1_1(
                 data["Quotas"]
             )
         )

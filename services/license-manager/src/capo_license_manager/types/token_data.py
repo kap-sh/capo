@@ -33,7 +33,7 @@ class TokenData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TokenData:
+def _deserialize_aws_json_1_1(data: dict) -> TokenData:
     out: TokenData = {}  # type: ignore[typeddict-item]
     if data.get("TokenId") is not None:
         out["token_id"] = data["TokenId"]
@@ -47,15 +47,17 @@ def deserialize_aws_json_1_1(data: dict) -> TokenData:
         import capo_license_manager.types.max_size3_string_list
 
         out["token_properties"] = (
-            capo_license_manager.types.max_size3_string_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.max_size3_string_list._deserialize_aws_json_1_1(
                 data["TokenProperties"]
             )
         )
     if data.get("RoleArns") is not None:
         import capo_license_manager.types.arn_list
 
-        out["role_arns"] = capo_license_manager.types.arn_list.deserialize_aws_json_1_1(
-            data["RoleArns"]
+        out["role_arns"] = (
+            capo_license_manager.types.arn_list._deserialize_aws_json_1_1(
+                data["RoleArns"]
+            )
         )
     if data.get("Status") is not None:
         out["status"] = data["Status"]

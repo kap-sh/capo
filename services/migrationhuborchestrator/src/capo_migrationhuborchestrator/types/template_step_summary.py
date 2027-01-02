@@ -37,7 +37,7 @@ class TemplateStepSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TemplateStepSummary:
+def _deserialize_json(data: dict) -> TemplateStepSummary:
     out: TemplateStepSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -57,14 +57,14 @@ def deserialize_json(data: dict) -> TemplateStepSummary:
         import capo_migrationhuborchestrator.types.string_list
 
         out["previous"] = (
-            capo_migrationhuborchestrator.types.string_list.deserialize_json(
+            capo_migrationhuborchestrator.types.string_list._deserialize_json(
                 data["previous"]
             )
         )
     if data.get("next") is not None:
         import capo_migrationhuborchestrator.types.string_list
 
-        out["next"] = capo_migrationhuborchestrator.types.string_list.deserialize_json(
+        out["next"] = capo_migrationhuborchestrator.types.string_list._deserialize_json(
             data["next"]
         )
     return out

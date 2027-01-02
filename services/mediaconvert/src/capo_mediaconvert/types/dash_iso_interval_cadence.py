@@ -11,9 +11,9 @@ DashIsoIntervalCadence: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashIsoIntervalCadence) -> str:
+def _serialize_json(value: DashIsoIntervalCadence) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DashIsoIntervalCadence:
+def _deserialize_json(data: str) -> DashIsoIntervalCadence:
     return cast(DashIsoIntervalCadence, data)

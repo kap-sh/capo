@@ -14,7 +14,7 @@ class DeleteEnvironmentInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteEnvironmentInput) -> dict:
+def _serialize_aws_json_1_0(value: DeleteEnvironmentInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     return out

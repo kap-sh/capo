@@ -11,7 +11,7 @@ IntegrationResourcePropertyList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> IntegrationResourcePropertyList:
+def _deserialize_aws_json_1_1(data: list) -> IntegrationResourcePropertyList:
     import capo_glue.types.integration_resource_property
 
     out: IntegrationResourcePropertyList = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> IntegrationResourcePropertyList:
         if item is None:
             continue
         out.append(
-            capo_glue.types.integration_resource_property.deserialize_aws_json_1_1(item)
+            capo_glue.types.integration_resource_property._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

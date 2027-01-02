@@ -21,13 +21,13 @@ class UpdateGatewayInstanceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateGatewayInstanceRequest) -> dict:
+def _serialize_json(value: UpdateGatewayInstanceRequest) -> dict:
     out: dict = {}
     if "bridge_placement" in value:
         import capo_mediaconnect.types.bridge_placement
 
         out["bridgePlacement"] = (
-            capo_mediaconnect.types.bridge_placement.serialize_json(
+            capo_mediaconnect.types.bridge_placement._serialize_json(
                 value["bridge_placement"]
             )
         )

@@ -19,7 +19,7 @@ class Folder(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Folder:
+def _deserialize_aws_json_1_1(data: dict) -> Folder:
     out: Folder = {}  # type: ignore[typeddict-item]
     if data.get("treeId") is not None:
         out["tree_id"] = data["treeId"]

@@ -19,18 +19,18 @@ class CisSecurityLevelFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CisSecurityLevelFilter) -> dict:
+def _serialize_json(value: CisSecurityLevelFilter) -> dict:
     out: dict = {}
     import capo_inspector2.types.cis_security_level_comparison
 
     out["comparison"] = (
-        capo_inspector2.types.cis_security_level_comparison.serialize_json(
+        capo_inspector2.types.cis_security_level_comparison._serialize_json(
             value["comparison"]
         )
     )
     import capo_inspector2.types.cis_security_level
 
-    out["value"] = capo_inspector2.types.cis_security_level.serialize_json(
+    out["value"] = capo_inspector2.types.cis_security_level._serialize_json(
         value["value"]
     )
     return out

@@ -27,7 +27,7 @@ class CreateChangeSetRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateChangeSetRequest) -> dict:
+def _serialize_cbor(value: CreateChangeSetRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -35,26 +35,26 @@ def serialize_cbor(value: CreateChangeSetRequest) -> dict:
         import capo_context.types.access_control_config
 
         out["accessControlConfig"] = (
-            capo_context.types.access_control_config.serialize_cbor(
+            capo_context.types.access_control_config._serialize_cbor(
                 value["access_control_config"]
             )
         )
     out["agentContextId"] = value["agent_context_id"]
     import capo_context.types.change_set_operation_list
 
-    out["operations"] = capo_context.types.change_set_operation_list.serialize_cbor(
+    out["operations"] = capo_context.types.change_set_operation_list._serialize_cbor(
         value["operations"]
     )
     return out
 
 
-def redact_sensitive(value: CreateChangeSetRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateChangeSetRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_control_config" in value:
         import capo_context.types.access_control_config
 
         out["access_control_config"] = (
-            capo_context.types.access_control_config.redact_sensitive(
+            capo_context.types.access_control_config._redact_sensitive(
                 value["access_control_config"]
             )
         )
@@ -62,7 +62,7 @@ def redact_sensitive(value: CreateChangeSetRequest) -> dict[str, Any]:
         import capo_context.types.change_set_operation_list
 
         out["operations"] = (
-            capo_context.types.change_set_operation_list.redact_sensitive(
+            capo_context.types.change_set_operation_list._redact_sensitive(
                 value["operations"]
             )
         )

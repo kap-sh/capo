@@ -21,13 +21,13 @@ class ListWorkloadsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListWorkloadsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListWorkloadsResponse:
     out: ListWorkloadsResponse = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadList") is not None:
         import capo_application_insights.types.workload_list
 
         out["workload_list"] = (
-            capo_application_insights.types.workload_list.deserialize_aws_json_1_1(
+            capo_application_insights.types.workload_list._deserialize_aws_json_1_1(
                 data["WorkloadList"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListWorkloadsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListWorkloadsResponse:
+def _deserialize_cbor(data: dict) -> ListWorkloadsResponse:
     out: ListWorkloadsResponse = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadList") is not None:
         import capo_application_insights.types.workload_list
 
         out["workload_list"] = (
-            capo_application_insights.types.workload_list.deserialize_cbor(
+            capo_application_insights.types.workload_list._deserialize_cbor(
                 data["WorkloadList"]
             )
         )

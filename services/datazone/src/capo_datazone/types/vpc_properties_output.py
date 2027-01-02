@@ -32,7 +32,7 @@ class VpcPropertiesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VpcPropertiesOutput:
+def _deserialize_json(data: dict) -> VpcPropertiesOutput:
     out: VpcPropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("vpcId") is not None:
         out["vpc_id"] = data["vpcId"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> VpcPropertiesOutput:
         import capo_datazone.types.vpc_connection_subnet_id_list
 
         out["subnet_ids"] = (
-            capo_datazone.types.vpc_connection_subnet_id_list.deserialize_json(
+            capo_datazone.types.vpc_connection_subnet_id_list._deserialize_json(
                 data["subnetIds"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> VpcPropertiesOutput:
     if data.get("status") is not None:
         import capo_datazone.types.connection_status
 
-        out["status"] = capo_datazone.types.connection_status.deserialize_json(
+        out["status"] = capo_datazone.types.connection_status._deserialize_json(
             data["status"]
         )
     else:
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> VpcPropertiesOutput:
         import capo_datazone.types.glue_connection_names
 
         out["glue_connection_names"] = (
-            capo_datazone.types.glue_connection_names.deserialize_json(
+            capo_datazone.types.glue_connection_names._deserialize_json(
                 data["glueConnectionNames"]
             )
         )

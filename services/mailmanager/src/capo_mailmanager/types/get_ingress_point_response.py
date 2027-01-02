@@ -62,7 +62,7 @@ class GetIngressPointResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetIngressPointResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetIngressPointResponse:
     out: GetIngressPointResponse = {}  # type: ignore[typeddict-item]
     if data.get("IngressPointId") is not None:
         out["ingress_point_id"] = data["IngressPointId"]
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetIngressPointResponse:
         import capo_mailmanager.types.ingress_point_status
 
         out["status"] = (
-            capo_mailmanager.types.ingress_point_status.deserialize_aws_json_1_0(
+            capo_mailmanager.types.ingress_point_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetIngressPointResponse:
         import capo_mailmanager.types.ingress_point_type
 
         out["type"] = (
-            capo_mailmanager.types.ingress_point_type.deserialize_aws_json_1_0(
+            capo_mailmanager.types.ingress_point_type._deserialize_aws_json_1_0(
                 data["Type"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetIngressPointResponse:
         import capo_mailmanager.types.ingress_point_auth_configuration
 
         out["ingress_point_auth_configuration"] = (
-            capo_mailmanager.types.ingress_point_auth_configuration.deserialize_aws_json_1_0(
+            capo_mailmanager.types.ingress_point_auth_configuration._deserialize_aws_json_1_0(
                 data["IngressPointAuthConfiguration"]
             )
         )
@@ -108,21 +108,21 @@ def deserialize_aws_json_1_0(data: dict) -> GetIngressPointResponse:
         import capo_mailmanager.types.network_configuration
 
         out["network_configuration"] = (
-            capo_mailmanager.types.network_configuration.deserialize_aws_json_1_0(
+            capo_mailmanager.types.network_configuration._deserialize_aws_json_1_0(
                 data["NetworkConfiguration"]
             )
         )
     if data.get("TlsPolicy") is not None:
         import capo_mailmanager.types.tls_policy
 
-        out["tls_policy"] = capo_mailmanager.types.tls_policy.deserialize_aws_json_1_0(
+        out["tls_policy"] = capo_mailmanager.types.tls_policy._deserialize_aws_json_1_0(
             data["TlsPolicy"]
         )
     if data.get("CreatedTimestamp") is not None:
         import capo_mailmanager.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_mailmanager.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["CreatedTimestamp"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetIngressPointResponse:
         import capo_mailmanager.types._prelude.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_mailmanager.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["LastUpdatedTimestamp"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetIngressPointResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetIngressPointResponse:
+def _deserialize_cbor(data: dict) -> GetIngressPointResponse:
     out: GetIngressPointResponse = {}  # type: ignore[typeddict-item]
     if data.get("IngressPointId") is not None:
         out["ingress_point_id"] = data["IngressPointId"]
@@ -153,13 +153,13 @@ def deserialize_cbor(data: dict) -> GetIngressPointResponse:
     if data.get("Status") is not None:
         import capo_mailmanager.types.ingress_point_status
 
-        out["status"] = capo_mailmanager.types.ingress_point_status.deserialize_cbor(
+        out["status"] = capo_mailmanager.types.ingress_point_status._deserialize_cbor(
             data["Status"]
         )
     if data.get("Type") is not None:
         import capo_mailmanager.types.ingress_point_type
 
-        out["type"] = capo_mailmanager.types.ingress_point_type.deserialize_cbor(
+        out["type"] = capo_mailmanager.types.ingress_point_type._deserialize_cbor(
             data["Type"]
         )
     if data.get("ARecord") is not None:
@@ -172,7 +172,7 @@ def deserialize_cbor(data: dict) -> GetIngressPointResponse:
         import capo_mailmanager.types.ingress_point_auth_configuration
 
         out["ingress_point_auth_configuration"] = (
-            capo_mailmanager.types.ingress_point_auth_configuration.deserialize_cbor(
+            capo_mailmanager.types.ingress_point_auth_configuration._deserialize_cbor(
                 data["IngressPointAuthConfiguration"]
             )
         )
@@ -180,21 +180,21 @@ def deserialize_cbor(data: dict) -> GetIngressPointResponse:
         import capo_mailmanager.types.network_configuration
 
         out["network_configuration"] = (
-            capo_mailmanager.types.network_configuration.deserialize_cbor(
+            capo_mailmanager.types.network_configuration._deserialize_cbor(
                 data["NetworkConfiguration"]
             )
         )
     if data.get("TlsPolicy") is not None:
         import capo_mailmanager.types.tls_policy
 
-        out["tls_policy"] = capo_mailmanager.types.tls_policy.deserialize_cbor(
+        out["tls_policy"] = capo_mailmanager.types.tls_policy._deserialize_cbor(
             data["TlsPolicy"]
         )
     if data.get("CreatedTimestamp") is not None:
         import capo_mailmanager.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_cbor(
+            capo_mailmanager.types._prelude.timestamp._deserialize_cbor(
                 data["CreatedTimestamp"]
             )
         )
@@ -202,20 +202,20 @@ def deserialize_cbor(data: dict) -> GetIngressPointResponse:
         import capo_mailmanager.types._prelude.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_cbor(
+            capo_mailmanager.types._prelude.timestamp._deserialize_cbor(
                 data["LastUpdatedTimestamp"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetIngressPointResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetIngressPointResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ingress_point_auth_configuration" in value:
         import capo_mailmanager.types.ingress_point_auth_configuration
 
         out["ingress_point_auth_configuration"] = (
-            capo_mailmanager.types.ingress_point_auth_configuration.redact_sensitive(
+            capo_mailmanager.types.ingress_point_auth_configuration._redact_sensitive(
                 value["ingress_point_auth_configuration"]
             )
         )

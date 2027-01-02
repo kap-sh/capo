@@ -19,13 +19,13 @@ class AwsEfsAccessPointRootDirectoryDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEfsAccessPointRootDirectoryDetails) -> dict:
+def _serialize_json(value: AwsEfsAccessPointRootDirectoryDetails) -> dict:
     out: dict = {}
     if "creation_info" in value:
         import capo_securityhub.types.aws_efs_access_point_root_directory_creation_info_details
 
         out["CreationInfo"] = (
-            capo_securityhub.types.aws_efs_access_point_root_directory_creation_info_details.serialize_json(
+            capo_securityhub.types.aws_efs_access_point_root_directory_creation_info_details._serialize_json(
                 value["creation_info"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: AwsEfsAccessPointRootDirectoryDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEfsAccessPointRootDirectoryDetails:
+def _deserialize_json(data: dict) -> AwsEfsAccessPointRootDirectoryDetails:
     out: AwsEfsAccessPointRootDirectoryDetails = {}  # type: ignore[typeddict-item]
     if data.get("CreationInfo") is not None:
         import capo_securityhub.types.aws_efs_access_point_root_directory_creation_info_details
 
         out["creation_info"] = (
-            capo_securityhub.types.aws_efs_access_point_root_directory_creation_info_details.deserialize_json(
+            capo_securityhub.types.aws_efs_access_point_root_directory_creation_info_details._deserialize_json(
                 data["CreationInfo"]
             )
         )

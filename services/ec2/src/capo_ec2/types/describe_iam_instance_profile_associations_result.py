@@ -21,7 +21,7 @@ class DescribeIamInstanceProfileAssociationsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeIamInstanceProfileAssociationsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeIamInstanceProfileAssociationsResult:
     out: DescribeIamInstanceProfileAssociationsResult = {}  # type: ignore[typeddict-item]
     child_iam_instance_profile_associations = el.find(
         "iamInstanceProfileAssociationSet"
@@ -30,7 +30,7 @@ def deserialize_ec2_query(el: Element) -> DescribeIamInstanceProfileAssociations
         import capo_ec2.types.iam_instance_profile_association_set
 
         out["iam_instance_profile_associations"] = (
-            capo_ec2.types.iam_instance_profile_association_set.deserialize_ec2_query(
+            capo_ec2.types.iam_instance_profile_association_set._deserialize_ec2_query(
                 child_iam_instance_profile_associations
             )
         )

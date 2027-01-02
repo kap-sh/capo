@@ -22,34 +22,34 @@ class CopySnapshotAndUpdateVolumeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CopySnapshotAndUpdateVolumeResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CopySnapshotAndUpdateVolumeResponse:
     out: CopySnapshotAndUpdateVolumeResponse = {}  # type: ignore[typeddict-item]
     if data.get("VolumeId") is not None:
         out["volume_id"] = data["VolumeId"]
     if data.get("Lifecycle") is not None:
         import capo_fsx.types.volume_lifecycle
 
-        out["lifecycle"] = capo_fsx.types.volume_lifecycle.deserialize_aws_json_1_1(
+        out["lifecycle"] = capo_fsx.types.volume_lifecycle._deserialize_aws_json_1_1(
             data["Lifecycle"]
         )
     if data.get("AdministrativeActions") is not None:
         import capo_fsx.types.administrative_actions
 
         out["administrative_actions"] = (
-            capo_fsx.types.administrative_actions.deserialize_aws_json_1_1(
+            capo_fsx.types.administrative_actions._deserialize_aws_json_1_1(
                 data["AdministrativeActions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CopySnapshotAndUpdateVolumeResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CopySnapshotAndUpdateVolumeResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "administrative_actions" in value:
         import capo_fsx.types.administrative_actions
 
         out["administrative_actions"] = (
-            capo_fsx.types.administrative_actions.redact_sensitive(
+            capo_fsx.types.administrative_actions._redact_sensitive(
                 value["administrative_actions"]
             )
         )

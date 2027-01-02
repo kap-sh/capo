@@ -114,7 +114,7 @@ class CODAAccessClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[CODAAccessClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -188,11 +188,11 @@ class CODAAccessClient:
         ) -> dict[str, Any]:
             import capo_coda_access.types.issue_grant_context_output
 
-            return capo_coda_access.types.issue_grant_context_output.redact_sensitive(
+            return capo_coda_access.types.issue_grant_context_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("IssueGrantContext", redact_output=_redact_output),
         )

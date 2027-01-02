@@ -8,5 +8,5 @@ Data: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Data) -> str:
+def _serialize_json(value: Data) -> str:
     return base64.b64encode(value).decode("ascii")

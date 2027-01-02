@@ -17,13 +17,15 @@ class DeleteEventSubscriptionResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeleteEventSubscriptionResult:
+def _deserialize_query(el: Element) -> DeleteEventSubscriptionResult:
     out: DeleteEventSubscriptionResult = {}  # type: ignore[typeddict-item]
     child_event_subscription = el.find("EventSubscription")
     if child_event_subscription is not None:
         import capo_rds.types.event_subscription
 
-        out["event_subscription"] = capo_rds.types.event_subscription.deserialize_query(
-            child_event_subscription
+        out["event_subscription"] = (
+            capo_rds.types.event_subscription._deserialize_query(
+                child_event_subscription
+            )
         )
     return out

@@ -11,7 +11,7 @@ ReplicationStatusListType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ReplicationStatusListType:
+def _deserialize_aws_json_1_1(data: list) -> ReplicationStatusListType:
     import capo_secrets_manager.types.replication_status_type
 
     out: ReplicationStatusListType = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ReplicationStatusListType:
         if item is None:
             continue
         out.append(
-            capo_secrets_manager.types.replication_status_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.replication_status_type._deserialize_aws_json_1_1(
                 item
             )
         )

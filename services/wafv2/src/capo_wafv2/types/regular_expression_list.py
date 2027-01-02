@@ -9,21 +9,21 @@ RegularExpressionList: TypeAlias = list["capo_wafv2.types.regex.Regex"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegularExpressionList) -> list:
+def _serialize_aws_json_1_1(value: RegularExpressionList) -> list:
     import capo_wafv2.types.regex
 
     out: list = []
     for item in value:
-        out.append(capo_wafv2.types.regex.serialize_aws_json_1_1(item))
+        out.append(capo_wafv2.types.regex._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> RegularExpressionList:
+def _deserialize_aws_json_1_1(data: list) -> RegularExpressionList:
     import capo_wafv2.types.regex
 
     out: RegularExpressionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wafv2.types.regex.deserialize_aws_json_1_1(item))
+        out.append(capo_wafv2.types.regex._deserialize_aws_json_1_1(item))
     return out

@@ -31,14 +31,14 @@ class PromptAttemptSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptAttemptSpecification) -> dict:
+def _serialize_json(value: PromptAttemptSpecification) -> dict:
     out: dict = {}
     if "allow_interrupt" in value:
         out["allowInterrupt"] = value["allow_interrupt"]
     import capo_lex_models_v2.types.allowed_input_types
 
     out["allowedInputTypes"] = (
-        capo_lex_models_v2.types.allowed_input_types.serialize_json(
+        capo_lex_models_v2.types.allowed_input_types._serialize_json(
             value["allowed_input_types"]
         )
     )
@@ -46,7 +46,7 @@ def serialize_json(value: PromptAttemptSpecification) -> dict:
         import capo_lex_models_v2.types.audio_and_dtmf_input_specification
 
         out["audioAndDTMFInputSpecification"] = (
-            capo_lex_models_v2.types.audio_and_dtmf_input_specification.serialize_json(
+            capo_lex_models_v2.types.audio_and_dtmf_input_specification._serialize_json(
                 value["audio_and_dtmf_input_specification"]
             )
         )
@@ -54,14 +54,14 @@ def serialize_json(value: PromptAttemptSpecification) -> dict:
         import capo_lex_models_v2.types.text_input_specification
 
         out["textInputSpecification"] = (
-            capo_lex_models_v2.types.text_input_specification.serialize_json(
+            capo_lex_models_v2.types.text_input_specification._serialize_json(
                 value["text_input_specification"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PromptAttemptSpecification:
+def _deserialize_json(data: dict) -> PromptAttemptSpecification:
     out: PromptAttemptSpecification = {}  # type: ignore[typeddict-item]
     if data.get("allowInterrupt") is not None:
         out["allow_interrupt"] = data["allowInterrupt"]
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> PromptAttemptSpecification:
         import capo_lex_models_v2.types.allowed_input_types
 
         out["allowed_input_types"] = (
-            capo_lex_models_v2.types.allowed_input_types.deserialize_json(
+            capo_lex_models_v2.types.allowed_input_types._deserialize_json(
                 data["allowedInputTypes"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> PromptAttemptSpecification:
         import capo_lex_models_v2.types.audio_and_dtmf_input_specification
 
         out["audio_and_dtmf_input_specification"] = (
-            capo_lex_models_v2.types.audio_and_dtmf_input_specification.deserialize_json(
+            capo_lex_models_v2.types.audio_and_dtmf_input_specification._deserialize_json(
                 data["audioAndDTMFInputSpecification"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> PromptAttemptSpecification:
         import capo_lex_models_v2.types.text_input_specification
 
         out["text_input_specification"] = (
-            capo_lex_models_v2.types.text_input_specification.deserialize_json(
+            capo_lex_models_v2.types.text_input_specification._deserialize_json(
                 data["textInputSpecification"]
             )
         )

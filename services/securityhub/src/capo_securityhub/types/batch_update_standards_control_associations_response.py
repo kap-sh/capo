@@ -16,13 +16,13 @@ class BatchUpdateStandardsControlAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchUpdateStandardsControlAssociationsResponse:
+def _deserialize_json(data: dict) -> BatchUpdateStandardsControlAssociationsResponse:
     out: BatchUpdateStandardsControlAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("UnprocessedAssociationUpdates") is not None:
         import capo_securityhub.types.unprocessed_standards_control_association_updates
 
         out["unprocessed_association_updates"] = (
-            capo_securityhub.types.unprocessed_standards_control_association_updates.deserialize_json(
+            capo_securityhub.types.unprocessed_standards_control_association_updates._deserialize_json(
                 data["UnprocessedAssociationUpdates"]
             )
         )

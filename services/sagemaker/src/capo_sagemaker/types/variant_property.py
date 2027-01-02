@@ -16,13 +16,13 @@ class VariantProperty(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VariantProperty) -> dict:
+def _serialize_aws_json_1_1(value: VariantProperty) -> dict:
     out: dict = {}
     if "variant_property_type" in value:
         import capo_sagemaker.types.variant_property_type
 
         out["VariantPropertyType"] = (
-            capo_sagemaker.types.variant_property_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.variant_property_type._serialize_aws_json_1_1(
                 value["variant_property_type"]
             )
         )

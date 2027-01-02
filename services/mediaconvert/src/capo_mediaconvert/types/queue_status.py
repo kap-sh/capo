@@ -10,9 +10,9 @@ QueueStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueueStatus) -> str:
+def _serialize_json(value: QueueStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> QueueStatus:
+def _deserialize_json(data: str) -> QueueStatus:
     return cast(QueueStatus, data)

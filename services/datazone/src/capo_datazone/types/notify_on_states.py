@@ -9,21 +9,21 @@ NotifyOnStates: TypeAlias = list["capo_datazone.types.notify_on_state.NotifyOnSt
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotifyOnStates) -> list:
+def _serialize_json(value: NotifyOnStates) -> list:
     import capo_datazone.types.notify_on_state
 
     out: list = []
     for item in value:
-        out.append(capo_datazone.types.notify_on_state.serialize_json(item))
+        out.append(capo_datazone.types.notify_on_state._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> NotifyOnStates:
+def _deserialize_json(data: list) -> NotifyOnStates:
     import capo_datazone.types.notify_on_state
 
     out: NotifyOnStates = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.notify_on_state.deserialize_json(item))
+        out.append(capo_datazone.types.notify_on_state._deserialize_json(item))
     return out

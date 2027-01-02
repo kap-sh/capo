@@ -14,19 +14,21 @@ class DescribeViewResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeViewResponse:
+def _deserialize_json(data: dict) -> DescribeViewResponse:
     out: DescribeViewResponse = {}  # type: ignore[typeddict-item]
     if data.get("View") is not None:
         import capo_connectparticipant.types.view
 
-        out["view"] = capo_connectparticipant.types.view.deserialize_json(data["View"])
+        out["view"] = capo_connectparticipant.types.view._deserialize_json(data["View"])
     return out
 
 
-def redact_sensitive(value: DescribeViewResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeViewResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "view" in value:
         import capo_connectparticipant.types.view
 
-        out["view"] = capo_connectparticipant.types.view.redact_sensitive(value["view"])
+        out["view"] = capo_connectparticipant.types.view._redact_sensitive(
+            value["view"]
+        )
     return out

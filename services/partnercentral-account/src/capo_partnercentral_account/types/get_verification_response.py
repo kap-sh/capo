@@ -34,13 +34,13 @@ class GetVerificationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetVerificationResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetVerificationResponse:
     out: GetVerificationResponse = {}  # type: ignore[typeddict-item]
     if data.get("VerificationType") is not None:
         import capo_partnercentral_account.types.verification_type
 
         out["verification_type"] = (
-            capo_partnercentral_account.types.verification_type.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.verification_type._deserialize_aws_json_1_0(
                 data["VerificationType"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetVerificationResponse:
         import capo_partnercentral_account.types.verification_status
 
         out["verification_status"] = (
-            capo_partnercentral_account.types.verification_status.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.verification_status._deserialize_aws_json_1_0(
                 data["VerificationStatus"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetVerificationResponse:
         import capo_partnercentral_account.types.verification_response_details
 
         out["verification_response_details"] = (
-            capo_partnercentral_account.types.verification_response_details.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.verification_response_details._deserialize_aws_json_1_0(
                 data["VerificationResponseDetails"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetVerificationResponse:
         import capo_partnercentral_account.types.date_time
 
         out["started_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._deserialize_aws_json_1_0(
                 data["StartedAt"]
             )
         )
@@ -93,20 +93,20 @@ def deserialize_aws_json_1_0(data: dict) -> GetVerificationResponse:
         import capo_partnercentral_account.types.date_time
 
         out["completed_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._deserialize_aws_json_1_0(
                 data["CompletedAt"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetVerificationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetVerificationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "verification_response_details" in value:
         import capo_partnercentral_account.types.verification_response_details
 
         out["verification_response_details"] = (
-            capo_partnercentral_account.types.verification_response_details.redact_sensitive(
+            capo_partnercentral_account.types.verification_response_details._redact_sensitive(
                 value["verification_response_details"]
             )
         )

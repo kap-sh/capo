@@ -16,13 +16,13 @@ class AgenticRetrievePolicyConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrievePolicyConfiguration) -> dict:
+def _serialize_json(value: AgenticRetrievePolicyConfiguration) -> dict:
     out: dict = {}
     if "bedrock_guardrail_configuration" in value:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_bedrock_guardrail_configuration
 
         out["bedrockGuardrailConfiguration"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_bedrock_guardrail_configuration.serialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_bedrock_guardrail_configuration._serialize_json(
                 value["bedrock_guardrail_configuration"]
             )
         )

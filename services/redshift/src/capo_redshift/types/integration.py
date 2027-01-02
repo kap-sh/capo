@@ -54,7 +54,7 @@ class Integration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Integration:
+def _deserialize_query(el: Element) -> Integration:
     out: Integration = {}  # type: ignore[typeddict-item]
     child_integration_arn = el.find("IntegrationArn")
     if child_integration_arn is not None:
@@ -73,7 +73,7 @@ def deserialize_query(el: Element) -> Integration:
         import capo_redshift.types.zero_etl_integration_status
 
         out["status"] = (
-            capo_redshift.types.zero_etl_integration_status.deserialize_query(
+            capo_redshift.types.zero_etl_integration_status._deserialize_query(
                 child_status
             )
         )
@@ -81,14 +81,14 @@ def deserialize_query(el: Element) -> Integration:
     if child_errors is not None:
         import capo_redshift.types.integration_error_list
 
-        out["errors"] = capo_redshift.types.integration_error_list.deserialize_query(
+        out["errors"] = capo_redshift.types.integration_error_list._deserialize_query(
             child_errors
         )
     child_create_time = el.find("CreateTime")
     if child_create_time is not None:
         import capo_redshift.types.t_stamp
 
-        out["create_time"] = capo_redshift.types.t_stamp.deserialize_query(
+        out["create_time"] = capo_redshift.types.t_stamp._deserialize_query(
             child_create_time
         )
     child_description = el.find("Description")
@@ -102,7 +102,7 @@ def deserialize_query(el: Element) -> Integration:
         import capo_redshift.types.encryption_context_map
 
         out["additional_encryption_context"] = (
-            capo_redshift.types.encryption_context_map.deserialize_query(
+            capo_redshift.types.encryption_context_map._deserialize_query(
                 child_additional_encryption_context
             )
         )
@@ -110,5 +110,5 @@ def deserialize_query(el: Element) -> Integration:
     if child_tags is not None:
         import capo_redshift.types.tag_list
 
-        out["tags"] = capo_redshift.types.tag_list.deserialize_query(child_tags)
+        out["tags"] = capo_redshift.types.tag_list._deserialize_query(child_tags)
     return out

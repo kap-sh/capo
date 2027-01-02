@@ -11,5 +11,5 @@ IPv6Addresses: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IPv6Addresses:
+def _deserialize_json(data: list) -> IPv6Addresses:
     return [item for item in data if item is not None]

@@ -16,7 +16,7 @@ class S3TablesDestinationUpdateInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3TablesDestinationUpdateInput) -> dict:
+def _serialize_aws_json_1_1(value: S3TablesDestinationUpdateInput) -> dict:
     out: dict = {}
     out["DataFreshnessInSeconds"] = value["data_freshness_in_seconds"]
     return out

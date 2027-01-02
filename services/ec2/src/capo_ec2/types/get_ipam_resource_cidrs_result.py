@@ -21,7 +21,7 @@ class GetIpamResourceCidrsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetIpamResourceCidrsResult:
+def _deserialize_ec2_query(el: Element) -> GetIpamResourceCidrsResult:
     out: GetIpamResourceCidrsResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")
     if child_next_token is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> GetIpamResourceCidrsResult:
         import capo_ec2.types.ipam_resource_cidr_set
 
         out["ipam_resource_cidrs"] = (
-            capo_ec2.types.ipam_resource_cidr_set.deserialize_ec2_query(
+            capo_ec2.types.ipam_resource_cidr_set._deserialize_ec2_query(
                 child_ipam_resource_cidrs
             )
         )

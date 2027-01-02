@@ -23,20 +23,20 @@ class ListStepsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListStepsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListStepsInput) -> dict:
     out: dict = {}
     if "cluster_id" in value:
         out["ClusterId"] = value["cluster_id"]
     if "step_states" in value:
         import capo_emr.types.step_state_list
 
-        out["StepStates"] = capo_emr.types.step_state_list.serialize_aws_json_1_1(
+        out["StepStates"] = capo_emr.types.step_state_list._serialize_aws_json_1_1(
             value["step_states"]
         )
     if "step_ids" in value:
         import capo_emr.types.xml_string_list
 
-        out["StepIds"] = capo_emr.types.xml_string_list.serialize_aws_json_1_1(
+        out["StepIds"] = capo_emr.types.xml_string_list._serialize_aws_json_1_1(
             value["step_ids"]
         )
     if "marker" in value:

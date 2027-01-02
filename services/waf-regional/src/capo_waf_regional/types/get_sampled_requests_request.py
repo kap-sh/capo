@@ -22,13 +22,13 @@ class GetSampledRequestsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSampledRequestsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetSampledRequestsRequest) -> dict:
     out: dict = {}
     out["WebAclId"] = value["web_acl_id"]
     out["RuleId"] = value["rule_id"]
     import capo_waf_regional.types.time_window
 
-    out["TimeWindow"] = capo_waf_regional.types.time_window.serialize_aws_json_1_1(
+    out["TimeWindow"] = capo_waf_regional.types.time_window._serialize_aws_json_1_1(
         value["time_window"]
     )
     out["MaxItems"] = value["max_items"]

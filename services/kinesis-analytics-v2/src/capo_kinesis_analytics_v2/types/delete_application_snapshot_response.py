@@ -8,6 +8,6 @@ class DeleteApplicationSnapshotResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteApplicationSnapshotResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteApplicationSnapshotResponse:
     out: DeleteApplicationSnapshotResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -22,7 +22,7 @@ class RuleRevision(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RuleRevision:
+def _deserialize_aws_json_1_1(data: dict) -> RuleRevision:
     out: RuleRevision = {}  # type: ignore[typeddict-item]
     if data.get("revisionId") is not None:
         out["revision_id"] = data["revisionId"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> RuleRevision:
     if data.get("created") is not None:
         import capo_codepipeline.types.timestamp
 
-        out["created"] = capo_codepipeline.types.timestamp.deserialize_aws_json_1_1(
+        out["created"] = capo_codepipeline.types.timestamp._deserialize_aws_json_1_1(
             data["created"]
         )
     else:
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> RuleRevision:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RuleRevision:
+def _deserialize_cbor(data: dict) -> RuleRevision:
     out: RuleRevision = {}  # type: ignore[typeddict-item]
     if data.get("revisionId") is not None:
         out["revision_id"] = data["revisionId"]
@@ -59,7 +59,7 @@ def deserialize_cbor(data: dict) -> RuleRevision:
     if data.get("created") is not None:
         import capo_codepipeline.types.timestamp
 
-        out["created"] = capo_codepipeline.types.timestamp.deserialize_cbor(
+        out["created"] = capo_codepipeline.types.timestamp._deserialize_cbor(
             data["created"]
         )
     else:

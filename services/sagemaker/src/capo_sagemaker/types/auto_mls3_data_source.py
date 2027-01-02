@@ -19,13 +19,13 @@ class AutoMLS3DataSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoMLS3DataSource) -> dict:
+def _serialize_aws_json_1_1(value: AutoMLS3DataSource) -> dict:
     out: dict = {}
     if "s3_data_type" in value:
         import capo_sagemaker.types.auto_mls3_data_type
 
         out["S3DataType"] = (
-            capo_sagemaker.types.auto_mls3_data_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.auto_mls3_data_type._serialize_aws_json_1_1(
                 value["s3_data_type"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_aws_json_1_1(value: AutoMLS3DataSource) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AutoMLS3DataSource:
+def _deserialize_aws_json_1_1(data: dict) -> AutoMLS3DataSource:
     out: AutoMLS3DataSource = {}  # type: ignore[typeddict-item]
     if data.get("S3DataType") is not None:
         import capo_sagemaker.types.auto_mls3_data_type
 
         out["s3_data_type"] = (
-            capo_sagemaker.types.auto_mls3_data_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_mls3_data_type._deserialize_aws_json_1_1(
                 data["S3DataType"]
             )
         )

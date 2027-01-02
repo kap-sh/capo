@@ -32,7 +32,7 @@ class NodeAdditionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> NodeAdditionResult:
+def _deserialize_aws_json_1_1(data: dict) -> NodeAdditionResult:
     out: NodeAdditionResult = {}  # type: ignore[typeddict-item]
     if data.get("NodeLogicalId") is not None:
         out["node_logical_id"] = data["NodeLogicalId"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> NodeAdditionResult:
         import capo_sagemaker.types.cluster_instance_status
 
         out["status"] = (
-            capo_sagemaker.types.cluster_instance_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_instance_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> NodeAdditionResult:
         import capo_sagemaker.types.cluster_availability_zones
 
         out["availability_zones"] = (
-            capo_sagemaker.types.cluster_availability_zones.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_availability_zones._deserialize_aws_json_1_1(
                 data["AvailabilityZones"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> NodeAdditionResult:
         import capo_sagemaker.types.cluster_instance_types
 
         out["instance_types"] = (
-            capo_sagemaker.types.cluster_instance_types.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_instance_types._deserialize_aws_json_1_1(
                 data["InstanceTypes"]
             )
         )

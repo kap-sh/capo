@@ -11,5 +11,5 @@ Period: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Period) -> str:
+def _serialize_json(value: Period) -> str:
     return value

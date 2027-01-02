@@ -19,13 +19,13 @@ class SetLogDeliveryConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SetLogDeliveryConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: SetLogDeliveryConfigurationRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     import capo_cognito_identity_provider.types.log_configuration_list_type
 
     out["LogConfigurations"] = (
-        capo_cognito_identity_provider.types.log_configuration_list_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.log_configuration_list_type._serialize_aws_json_1_1(
             value["log_configurations"]
         )
     )

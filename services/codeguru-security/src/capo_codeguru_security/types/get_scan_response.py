@@ -39,7 +39,7 @@ class GetScanResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetScanResponse:
+def _deserialize_json(data: dict) -> GetScanResponse:
     out: GetScanResponse = {}  # type: ignore[typeddict-item]
     if data.get("scanName") is not None:
         out["scan_name"] = data["scanName"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> GetScanResponse:
     if data.get("scanState") is not None:
         import capo_codeguru_security.types.scan_state
 
-        out["scan_state"] = capo_codeguru_security.types.scan_state.deserialize_json(
+        out["scan_state"] = capo_codeguru_security.types.scan_state._deserialize_json(
             data["scanState"]
         )
     else:
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> GetScanResponse:
         import capo_codeguru_security.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_codeguru_security.types._prelude.timestamp.deserialize_json(
+            capo_codeguru_security.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> GetScanResponse:
         import capo_codeguru_security.types.analysis_type
 
         out["analysis_type"] = (
-            capo_codeguru_security.types.analysis_type.deserialize_json(
+            capo_codeguru_security.types.analysis_type._deserialize_json(
                 data["analysisType"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> GetScanResponse:
         import capo_codeguru_security.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_codeguru_security.types._prelude.timestamp.deserialize_json(
+            capo_codeguru_security.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

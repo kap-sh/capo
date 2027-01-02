@@ -40,15 +40,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InsufficientPrivilegesException":
-            raise capo_elastic_beanstalk.errors.insufficient_privileges_exception.InsufficientPrivilegesException.from_query(
+            raise capo_elastic_beanstalk.errors.insufficient_privileges_exception.InsufficientPrivilegesException._from_query(
                 error_el, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_elastic_beanstalk.errors.resource_not_found_exception.ResourceNotFoundException.from_query(
+            raise capo_elastic_beanstalk.errors.resource_not_found_exception.ResourceNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "ResourceTypeNotSupportedException":
-            raise capo_elastic_beanstalk.errors.resource_type_not_supported_exception.ResourceTypeNotSupportedException.from_query(
+            raise capo_elastic_beanstalk.errors.resource_type_not_supported_exception.ResourceTypeNotSupportedException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -60,7 +60,7 @@ def handle_response(
 ) -> capo_elastic_beanstalk.types.resource_tags_description_message.ResourceTagsDescriptionMessage:
     root = fromstring(response.read())
     result = root.find("ListTagsForResourceResult")
-    out: capo_elastic_beanstalk.types.resource_tags_description_message.ResourceTagsDescriptionMessage = capo_elastic_beanstalk.types.resource_tags_description_message.deserialize_query(
+    out: capo_elastic_beanstalk.types.resource_tags_description_message.ResourceTagsDescriptionMessage = capo_elastic_beanstalk.types.resource_tags_description_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -71,7 +71,7 @@ async def async_handle_response(
 ) -> capo_elastic_beanstalk.types.resource_tags_description_message.ResourceTagsDescriptionMessage:
     root = fromstring(await response.aread())
     result = root.find("ListTagsForResourceResult")
-    out: capo_elastic_beanstalk.types.resource_tags_description_message.ResourceTagsDescriptionMessage = capo_elastic_beanstalk.types.resource_tags_description_message.deserialize_query(
+    out: capo_elastic_beanstalk.types.resource_tags_description_message.ResourceTagsDescriptionMessage = capo_elastic_beanstalk.types.resource_tags_description_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -123,7 +123,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ListTagsForResource"))
     pairs.append(("Version", "2010-12-01"))
-    capo_elastic_beanstalk.types.list_tags_for_resource_message.serialize_query(
+    capo_elastic_beanstalk.types.list_tags_for_resource_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

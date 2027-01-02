@@ -11,5 +11,5 @@ S3TableIntegrationSourceStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> S3TableIntegrationSourceStatus:
+def _deserialize_aws_json_1_1(data: str) -> S3TableIntegrationSourceStatus:
     return cast(S3TableIntegrationSourceStatus, data)

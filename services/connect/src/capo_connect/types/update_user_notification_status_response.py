@@ -8,6 +8,6 @@ class UpdateUserNotificationStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateUserNotificationStatusResponse:
+def _deserialize_json(data: dict) -> UpdateUserNotificationStatusResponse:
     out: UpdateUserNotificationStatusResponse = {}  # type: ignore[typeddict-item]
     return out

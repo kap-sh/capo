@@ -38,14 +38,14 @@ class EbsVolumeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EbsVolumeConfiguration) -> dict:
+def _serialize_json(value: EbsVolumeConfiguration) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["sizeGiB"] = value["size_gi_b"]
     import capo_bedrock_agentcore_control.types.ebs_volume_type
 
     out["volumeType"] = (
-        capo_bedrock_agentcore_control.types.ebs_volume_type.serialize_json(
+        capo_bedrock_agentcore_control.types.ebs_volume_type._serialize_json(
             value.get("volume_type", "gp3")
         )
     )
@@ -62,7 +62,7 @@ def serialize_json(value: EbsVolumeConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EbsVolumeConfiguration:
+def _deserialize_json(data: dict) -> EbsVolumeConfiguration:
     out: EbsVolumeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> EbsVolumeConfiguration:
         import capo_bedrock_agentcore_control.types.ebs_volume_type
 
         out["volume_type"] = (
-            capo_bedrock_agentcore_control.types.ebs_volume_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.ebs_volume_type._deserialize_json(
                 data["volumeType"]
             )
         )

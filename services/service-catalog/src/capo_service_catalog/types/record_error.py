@@ -19,7 +19,7 @@ class RecordError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RecordError:
+def _deserialize_aws_json_1_1(data: dict) -> RecordError:
     out: RecordError = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         out["code"] = data["Code"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecordError:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RecordError:
+def _deserialize_cbor(data: dict) -> RecordError:
     out: RecordError = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         out["code"] = data["Code"]

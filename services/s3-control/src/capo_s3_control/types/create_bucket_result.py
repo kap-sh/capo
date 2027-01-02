@@ -21,7 +21,7 @@ class CreateBucketResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CreateBucketResult:
+def _deserialize_xml(el: Element) -> CreateBucketResult:
     out: CreateBucketResult = {}  # type: ignore[typeddict-item]
     child_bucket_arn = el.find("BucketArn")
     if child_bucket_arn is not None:

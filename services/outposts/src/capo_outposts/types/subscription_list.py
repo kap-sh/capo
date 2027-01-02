@@ -9,12 +9,12 @@ SubscriptionList: TypeAlias = list["capo_outposts.types.subscription.Subscriptio
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SubscriptionList:
+def _deserialize_json(data: list) -> SubscriptionList:
     import capo_outposts.types.subscription
 
     out: SubscriptionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_outposts.types.subscription.deserialize_json(item))
+        out.append(capo_outposts.types.subscription._deserialize_json(item))
     return out

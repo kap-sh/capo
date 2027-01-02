@@ -14,6 +14,6 @@ class CreateKeysAndCertificateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateKeysAndCertificateRequest) -> dict:
+def _serialize_json(value: CreateKeysAndCertificateRequest) -> dict:
     out: dict = {}
     return out

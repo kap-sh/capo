@@ -29,13 +29,13 @@ class CreateResiliencyGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateResiliencyGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateResiliencyGroupRequest) -> dict:
     out: dict = {}
     out["resiliencyGroupName"] = value["resiliency_group_name"]
     import capo_direct_connect.types.resiliency_model
 
     out["intendedResiliencyModel"] = (
-        capo_direct_connect.types.resiliency_model.serialize_aws_json_1_1(
+        capo_direct_connect.types.resiliency_model._serialize_aws_json_1_1(
             value["intended_resiliency_model"]
         )
     )
@@ -44,20 +44,20 @@ def serialize_aws_json_1_1(value: CreateResiliencyGroupRequest) -> dict:
     if "tags" in value:
         import capo_direct_connect.types.tag_list
 
-        out["tags"] = capo_direct_connect.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_direct_connect.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateResiliencyGroupRequest) -> dict:
+def _serialize_cbor(value: CreateResiliencyGroupRequest) -> dict:
     out: dict = {}
     out["resiliencyGroupName"] = value["resiliency_group_name"]
     import capo_direct_connect.types.resiliency_model
 
     out["intendedResiliencyModel"] = (
-        capo_direct_connect.types.resiliency_model.serialize_cbor(
+        capo_direct_connect.types.resiliency_model._serialize_cbor(
             value["intended_resiliency_model"]
         )
     )
@@ -66,5 +66,5 @@ def serialize_cbor(value: CreateResiliencyGroupRequest) -> dict:
     if "tags" in value:
         import capo_direct_connect.types.tag_list
 
-        out["tags"] = capo_direct_connect.types.tag_list.serialize_cbor(value["tags"])
+        out["tags"] = capo_direct_connect.types.tag_list._serialize_cbor(value["tags"])
     return out

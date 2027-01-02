@@ -24,7 +24,7 @@ class SessionCloudWatchLoggingConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SessionCloudWatchLoggingConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SessionCloudWatchLoggingConfiguration) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
@@ -37,13 +37,13 @@ def serialize_aws_json_1_1(value: SessionCloudWatchLoggingConfiguration) -> dict
     if "log_types" in value:
         import capo_emr.types.log_types_map
 
-        out["LogTypes"] = capo_emr.types.log_types_map.serialize_aws_json_1_1(
+        out["LogTypes"] = capo_emr.types.log_types_map._serialize_aws_json_1_1(
             value["log_types"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SessionCloudWatchLoggingConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> SessionCloudWatchLoggingConfiguration:
     out: SessionCloudWatchLoggingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> SessionCloudWatchLoggingConfiguratio
     if data.get("LogTypes") is not None:
         import capo_emr.types.log_types_map
 
-        out["log_types"] = capo_emr.types.log_types_map.deserialize_aws_json_1_1(
+        out["log_types"] = capo_emr.types.log_types_map._deserialize_aws_json_1_1(
             data["LogTypes"]
         )
     return out

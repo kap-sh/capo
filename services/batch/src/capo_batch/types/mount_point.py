@@ -19,7 +19,7 @@ class MountPoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MountPoint) -> dict:
+def _serialize_json(value: MountPoint) -> dict:
     out: dict = {}
     if "container_path" in value:
         out["containerPath"] = value["container_path"]
@@ -30,7 +30,7 @@ def serialize_json(value: MountPoint) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MountPoint:
+def _deserialize_json(data: dict) -> MountPoint:
     out: MountPoint = {}  # type: ignore[typeddict-item]
     if data.get("containerPath") is not None:
         out["container_path"] = data["containerPath"]

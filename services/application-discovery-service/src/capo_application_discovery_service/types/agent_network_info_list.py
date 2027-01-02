@@ -11,7 +11,7 @@ AgentNetworkInfoList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AgentNetworkInfoList:
+def _deserialize_aws_json_1_1(data: list) -> AgentNetworkInfoList:
     import capo_application_discovery_service.types.agent_network_info
 
     out: AgentNetworkInfoList = []
@@ -19,12 +19,12 @@ def deserialize_aws_json_1_1(data: list) -> AgentNetworkInfoList:
         if item is None:
             continue
         out.append(
-            capo_application_discovery_service.types.agent_network_info.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.agent_network_info._deserialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: AgentNetworkInfoList) -> list[Any]:
+def _redact_sensitive(value: AgentNetworkInfoList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

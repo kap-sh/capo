@@ -37,7 +37,7 @@ class VideoOverlayPosition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoOverlayPosition) -> dict:
+def _serialize_json(value: VideoOverlayPosition) -> dict:
     out: dict = {}
     if "height" in value:
         out["height"] = value["height"]
@@ -46,7 +46,7 @@ def serialize_json(value: VideoOverlayPosition) -> dict:
     if "unit" in value:
         import capo_mediaconvert.types.video_overlay_unit
 
-        out["unit"] = capo_mediaconvert.types.video_overlay_unit.serialize_json(
+        out["unit"] = capo_mediaconvert.types.video_overlay_unit._serialize_json(
             value["unit"]
         )
     if "width" in value:
@@ -58,7 +58,7 @@ def serialize_json(value: VideoOverlayPosition) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VideoOverlayPosition:
+def _deserialize_json(data: dict) -> VideoOverlayPosition:
     out: VideoOverlayPosition = {}  # type: ignore[typeddict-item]
     if data.get("height") is not None:
         out["height"] = data["height"]
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> VideoOverlayPosition:
     if data.get("unit") is not None:
         import capo_mediaconvert.types.video_overlay_unit
 
-        out["unit"] = capo_mediaconvert.types.video_overlay_unit.deserialize_json(
+        out["unit"] = capo_mediaconvert.types.video_overlay_unit._deserialize_json(
             data["unit"]
         )
     if data.get("width") is not None:

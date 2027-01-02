@@ -18,14 +18,14 @@ class EnableAllowedImagesSettingsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> EnableAllowedImagesSettingsResult:
+def _deserialize_ec2_query(el: Element) -> EnableAllowedImagesSettingsResult:
     out: EnableAllowedImagesSettingsResult = {}  # type: ignore[typeddict-item]
     child_allowed_images_settings_state = el.find("allowedImagesSettingsState")
     if child_allowed_images_settings_state is not None:
         import capo_ec2.types.allowed_images_settings_enabled_state
 
         out["allowed_images_settings_state"] = (
-            capo_ec2.types.allowed_images_settings_enabled_state.deserialize_ec2_query(
+            capo_ec2.types.allowed_images_settings_enabled_state._deserialize_ec2_query(
                 child_allowed_images_settings_state
             )
         )

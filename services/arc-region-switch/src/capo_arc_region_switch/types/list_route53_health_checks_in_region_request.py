@@ -30,7 +30,7 @@ class ListRoute53HealthChecksInRegionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListRoute53HealthChecksInRegionRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListRoute53HealthChecksInRegionRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "hosted_zone_id" in value:
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: ListRoute53HealthChecksInRegionRequest) -> dic
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListRoute53HealthChecksInRegionRequest) -> dict:
+def _serialize_cbor(value: ListRoute53HealthChecksInRegionRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "hosted_zone_id" in value:

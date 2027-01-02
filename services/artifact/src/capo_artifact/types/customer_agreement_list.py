@@ -11,7 +11,7 @@ CustomerAgreementList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CustomerAgreementList:
+def _deserialize_json(data: list) -> CustomerAgreementList:
     import capo_artifact.types.customer_agreement_summary
 
     out: CustomerAgreementList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> CustomerAgreementList:
         if item is None:
             continue
         out.append(
-            capo_artifact.types.customer_agreement_summary.deserialize_json(item)
+            capo_artifact.types.customer_agreement_summary._deserialize_json(item)
         )
     return out

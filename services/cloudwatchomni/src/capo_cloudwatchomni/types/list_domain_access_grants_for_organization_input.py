@@ -32,7 +32,7 @@ class ListDomainAccessGrantsForOrganizationInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListDomainAccessGrantsForOrganizationInput) -> dict:
+def _serialize_cbor(value: ListDomainAccessGrantsForOrganizationInput) -> dict:
     out: dict = {}
     if "domain_id" in value:
         out["domainId"] = value["domain_id"]
@@ -42,7 +42,7 @@ def serialize_cbor(value: ListDomainAccessGrantsForOrganizationInput) -> dict:
         import capo_cloudwatchomni.types.organization_grant_principal_type
 
         out["principalType"] = (
-            capo_cloudwatchomni.types.organization_grant_principal_type.serialize_cbor(
+            capo_cloudwatchomni.types.organization_grant_principal_type._serialize_cbor(
                 value["principal_type"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_cbor(value: ListDomainAccessGrantsForOrganizationInput) -> dict:
         import capo_cloudwatchomni.types.organization_grant_permission
 
         out["permission"] = (
-            capo_cloudwatchomni.types.organization_grant_permission.serialize_cbor(
+            capo_cloudwatchomni.types.organization_grant_permission._serialize_cbor(
                 value["permission"]
             )
         )

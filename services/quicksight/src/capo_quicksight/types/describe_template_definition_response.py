@@ -39,7 +39,7 @@ class DescribeTemplateDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeTemplateDefinitionResponse:
+def _deserialize_json(data: dict) -> DescribeTemplateDefinitionResponse:
     out: DescribeTemplateDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -48,14 +48,16 @@ def deserialize_json(data: dict) -> DescribeTemplateDefinitionResponse:
     if data.get("Errors") is not None:
         import capo_quicksight.types.template_error_list
 
-        out["errors"] = capo_quicksight.types.template_error_list.deserialize_json(
+        out["errors"] = capo_quicksight.types.template_error_list._deserialize_json(
             data["Errors"]
         )
     if data.get("ResourceStatus") is not None:
         import capo_quicksight.types.resource_status
 
-        out["resource_status"] = capo_quicksight.types.resource_status.deserialize_json(
-            data["ResourceStatus"]
+        out["resource_status"] = (
+            capo_quicksight.types.resource_status._deserialize_json(
+                data["ResourceStatus"]
+            )
         )
     if data.get("ThemeArn") is not None:
         out["theme_arn"] = data["ThemeArn"]
@@ -63,7 +65,7 @@ def deserialize_json(data: dict) -> DescribeTemplateDefinitionResponse:
         import capo_quicksight.types.template_version_definition
 
         out["definition"] = (
-            capo_quicksight.types.template_version_definition.deserialize_json(
+            capo_quicksight.types.template_version_definition._deserialize_json(
                 data["Definition"]
             )
         )
@@ -72,13 +74,13 @@ def deserialize_json(data: dict) -> DescribeTemplateDefinitionResponse:
     return out
 
 
-def redact_sensitive(value: DescribeTemplateDefinitionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeTemplateDefinitionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "definition" in value:
         import capo_quicksight.types.template_version_definition
 
         out["definition"] = (
-            capo_quicksight.types.template_version_definition.redact_sensitive(
+            capo_quicksight.types.template_version_definition._redact_sensitive(
                 value["definition"]
             )
         )

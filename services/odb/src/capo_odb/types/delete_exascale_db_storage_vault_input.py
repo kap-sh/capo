@@ -14,7 +14,7 @@ class DeleteExascaleDbStorageVaultInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteExascaleDbStorageVaultInput) -> dict:
+def _serialize_aws_json_1_0(value: DeleteExascaleDbStorageVaultInput) -> dict:
     out: dict = {}
     out["exascaleDbStorageVaultId"] = value["exascale_db_storage_vault_id"]
     return out

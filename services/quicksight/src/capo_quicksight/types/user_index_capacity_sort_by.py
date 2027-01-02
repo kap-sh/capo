@@ -7,5 +7,5 @@ UserIndexCapacitySortBy: TypeAlias = Literal["TOTAL_CAPACITY_BYTES",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserIndexCapacitySortBy) -> str:
+def _serialize_json(value: UserIndexCapacitySortBy) -> str:
     return value

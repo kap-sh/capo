@@ -11,14 +11,14 @@ class FormBindingElement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FormBindingElement) -> dict:
+def _serialize_json(value: FormBindingElement) -> dict:
     out: dict = {}
     out["element"] = value["element"]
     out["property"] = value["property"]
     return out
 
 
-def deserialize_json(data: dict) -> FormBindingElement:
+def _deserialize_json(data: dict) -> FormBindingElement:
     out: FormBindingElement = {}  # type: ignore[typeddict-item]
     if data.get("element") is not None:
         out["element"] = data["element"]

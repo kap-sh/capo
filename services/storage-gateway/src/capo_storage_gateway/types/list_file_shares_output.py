@@ -21,7 +21,7 @@ class ListFileSharesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListFileSharesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListFileSharesOutput:
     out: ListFileSharesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Marker") is not None:
         out["marker"] = data["Marker"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListFileSharesOutput:
         import capo_storage_gateway.types.file_share_info_list
 
         out["file_share_info_list"] = (
-            capo_storage_gateway.types.file_share_info_list.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.file_share_info_list._deserialize_aws_json_1_1(
                 data["FileShareInfoList"]
             )
         )

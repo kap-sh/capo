@@ -22,7 +22,7 @@ class ModelError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ModelError:
+def _deserialize_aws_json_1_1(data: dict) -> ModelError:
     out: ModelError = {}  # type: ignore[typeddict-item]
     if data.get("ModelId") is not None:
         out["model_id"] = data["ModelId"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelError:
         import capo_workspaces.types.model_error_code
 
         out["error_code"] = (
-            capo_workspaces.types.model_error_code.deserialize_aws_json_1_1(
+            capo_workspaces.types.model_error_code._deserialize_aws_json_1_1(
                 data["ErrorCode"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelError:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ModelError:
+def _deserialize_cbor(data: dict) -> ModelError:
     out: ModelError = {}  # type: ignore[typeddict-item]
     if data.get("ModelId") is not None:
         out["model_id"] = data["ModelId"]
@@ -59,7 +59,7 @@ def deserialize_cbor(data: dict) -> ModelError:
     if data.get("ErrorCode") is not None:
         import capo_workspaces.types.model_error_code
 
-        out["error_code"] = capo_workspaces.types.model_error_code.deserialize_cbor(
+        out["error_code"] = capo_workspaces.types.model_error_code._deserialize_cbor(
             data["ErrorCode"]
         )
     else:

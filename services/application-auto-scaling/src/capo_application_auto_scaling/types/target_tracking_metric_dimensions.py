@@ -11,20 +11,20 @@ TargetTrackingMetricDimensions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetTrackingMetricDimensions) -> list:
+def _serialize_aws_json_1_1(value: TargetTrackingMetricDimensions) -> list:
     import capo_application_auto_scaling.types.target_tracking_metric_dimension
 
     out: list = []
     for item in value:
         out.append(
-            capo_application_auto_scaling.types.target_tracking_metric_dimension.serialize_aws_json_1_1(
+            capo_application_auto_scaling.types.target_tracking_metric_dimension._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> TargetTrackingMetricDimensions:
+def _deserialize_aws_json_1_1(data: list) -> TargetTrackingMetricDimensions:
     import capo_application_auto_scaling.types.target_tracking_metric_dimension
 
     out: TargetTrackingMetricDimensions = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> TargetTrackingMetricDimensions:
         if item is None:
             continue
         out.append(
-            capo_application_auto_scaling.types.target_tracking_metric_dimension.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.target_tracking_metric_dimension._deserialize_aws_json_1_1(
                 item
             )
         )

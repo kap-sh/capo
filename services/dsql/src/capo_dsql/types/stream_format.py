@@ -7,9 +7,9 @@ StreamFormat: TypeAlias = Literal["JSON",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamFormat) -> str:
+def _serialize_json(value: StreamFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> StreamFormat:
+def _deserialize_json(data: str) -> StreamFormat:
     return cast(StreamFormat, data)

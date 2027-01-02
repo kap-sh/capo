@@ -28,12 +28,12 @@ class CreateMapRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMapRequest) -> dict:
+def _serialize_json(value: CreateMapRequest) -> dict:
     out: dict = {}
     out["MapName"] = value["map_name"]
     import capo_location.types.map_configuration
 
-    out["Configuration"] = capo_location.types.map_configuration.serialize_json(
+    out["Configuration"] = capo_location.types.map_configuration._serialize_json(
         value["configuration"]
     )
     if "pricing_plan" in value:
@@ -43,16 +43,16 @@ def serialize_json(value: CreateMapRequest) -> dict:
     if "tags" in value:
         import capo_location.types.tag_map
 
-        out["Tags"] = capo_location.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_location.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateMapRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateMapRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration" in value:
         import capo_location.types.map_configuration
 
-        out["configuration"] = capo_location.types.map_configuration.redact_sensitive(
+        out["configuration"] = capo_location.types.map_configuration._redact_sensitive(
             value["configuration"]
         )
     return out

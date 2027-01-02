@@ -18,7 +18,7 @@ class OpeningHoursComponents(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OpeningHoursComponents:
+def _deserialize_json(data: dict) -> OpeningHoursComponents:
     out: OpeningHoursComponents = {}  # type: ignore[typeddict-item]
     if data.get("OpenTime") is not None:
         out["open_time"] = data["OpenTime"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> OpeningHoursComponents:
     return out
 
 
-def redact_sensitive(value: OpeningHoursComponents) -> dict[str, Any]:
+def _redact_sensitive(value: OpeningHoursComponents) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "open_time" in value:
         out["open_time"] = "*** Sensitive Data Redacted ***"

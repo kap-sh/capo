@@ -18,7 +18,7 @@ class BatchDeviceErrorResponseItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDeviceErrorResponseItem:
+def _deserialize_json(data: dict) -> BatchDeviceErrorResponseItem:
     out: BatchDeviceErrorResponseItem = {}  # type: ignore[typeddict-item]
     if data.get("field") is not None:
         out["field"] = data["field"]

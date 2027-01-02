@@ -55,7 +55,7 @@ _MedicalScribeOutputStream: TypeAlias = (
 MedicalScribeOutputStream: TypeAlias = AnyIterator[_MedicalScribeOutputStream]
 
 
-def deserialize_event_json(
+def _deserialize_event_json(
     message: Message, *, response: zapros.Response
 ) -> _MedicalScribeOutputStream:
     headers = message.headers
@@ -66,7 +66,7 @@ def deserialize_event_json(
             case "internalFailureException":
                 import capo_connecthealth.errors.internal_server_exception
 
-                data = capo_connecthealth.errors.internal_server_exception.deserialize_event_json(
+                data = capo_connecthealth.errors.internal_server_exception._deserialize_event_json(
                     message
                 )
                 raise capo_connecthealth.errors.internal_server_exception.InternalServerException(
@@ -75,7 +75,7 @@ def deserialize_event_json(
             case "validationException":
                 import capo_connecthealth.errors.validation_exception
 
-                data = capo_connecthealth.errors.validation_exception.deserialize_event_json(
+                data = capo_connecthealth.errors.validation_exception._deserialize_event_json(
                     message
                 )
                 raise capo_connecthealth.errors.validation_exception.ValidationException(
@@ -98,7 +98,7 @@ def deserialize_event_json(
             import capo_connecthealth.types.medical_scribe_transcript_event
 
             return {
-                "transcriptEvent": capo_connecthealth.types.medical_scribe_transcript_event.deserialize_event_json(
+                "transcriptEvent": capo_connecthealth.types.medical_scribe_transcript_event._deserialize_event_json(
                     message
                 )
             }
@@ -106,7 +106,7 @@ def deserialize_event_json(
             import capo_connecthealth.types.medical_scribe_periodontal_chart_event
 
             return {
-                "periodontalChartEvent": capo_connecthealth.types.medical_scribe_periodontal_chart_event.deserialize_event_json(
+                "periodontalChartEvent": capo_connecthealth.types.medical_scribe_periodontal_chart_event._deserialize_event_json(
                     message
                 )
             }
@@ -114,7 +114,7 @@ def deserialize_event_json(
             import capo_connecthealth.types.medical_scribe_checklist_event
 
             return {
-                "checklistEvent": capo_connecthealth.types.medical_scribe_checklist_event.deserialize_event_json(
+                "checklistEvent": capo_connecthealth.types.medical_scribe_checklist_event._deserialize_event_json(
                     message
                 )
             }

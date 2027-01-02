@@ -14,7 +14,7 @@ class GetAccessGrantInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAccessGrantInput) -> dict:
+def _serialize_cbor(value: GetAccessGrantInput) -> dict:
     out: dict = {}
     out["grantId"] = value["grant_id"]
     return out

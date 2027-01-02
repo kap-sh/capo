@@ -28,7 +28,7 @@ class CreateTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTemplateRequest) -> dict:
+def _serialize_json(value: CreateTemplateRequest) -> dict:
     out: dict = {}
     out["templateName"] = value["template_name"]
     if "template_description" in value:
@@ -36,7 +36,7 @@ def serialize_json(value: CreateTemplateRequest) -> dict:
     import capo_migrationhuborchestrator.types.template_source
 
     out["templateSource"] = (
-        capo_migrationhuborchestrator.types.template_source.serialize_json(
+        capo_migrationhuborchestrator.types.template_source._serialize_json(
             value["template_source"]
         )
     )
@@ -45,7 +45,7 @@ def serialize_json(value: CreateTemplateRequest) -> dict:
     if "tags" in value:
         import capo_migrationhuborchestrator.types.tag_map
 
-        out["tags"] = capo_migrationhuborchestrator.types.tag_map.serialize_json(
+        out["tags"] = capo_migrationhuborchestrator.types.tag_map._serialize_json(
             value["tags"]
         )
     return out

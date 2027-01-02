@@ -13,19 +13,19 @@ IpamResourceDiscoverySet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamResourceDiscoverySet:
+def _deserialize_ec2_query(el: Element) -> IpamResourceDiscoverySet:
     import capo_ec2.types.ipam_resource_discovery
 
     out: IpamResourceDiscoverySet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.ipam_resource_discovery.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.ipam_resource_discovery._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> IpamResourceDiscoverySet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> IpamResourceDiscoverySet:
     import capo_ec2.types.ipam_resource_discovery
 
     out: IpamResourceDiscoverySet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.ipam_resource_discovery.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.ipam_resource_discovery._deserialize_ec2_query(child))
     return out

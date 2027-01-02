@@ -19,7 +19,7 @@ class UpdateWorkloadResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateWorkloadResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateWorkloadResponse:
     out: UpdateWorkloadResponse = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadId") is not None:
         out["workload_id"] = data["WorkloadId"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateWorkloadResponse:
         import capo_application_insights.types.workload_configuration
 
         out["workload_configuration"] = (
-            capo_application_insights.types.workload_configuration.deserialize_aws_json_1_1(
+            capo_application_insights.types.workload_configuration._deserialize_aws_json_1_1(
                 data["WorkloadConfiguration"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateWorkloadResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateWorkloadResponse:
+def _deserialize_cbor(data: dict) -> UpdateWorkloadResponse:
     out: UpdateWorkloadResponse = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadId") is not None:
         out["workload_id"] = data["WorkloadId"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> UpdateWorkloadResponse:
         import capo_application_insights.types.workload_configuration
 
         out["workload_configuration"] = (
-            capo_application_insights.types.workload_configuration.deserialize_cbor(
+            capo_application_insights.types.workload_configuration._deserialize_cbor(
                 data["WorkloadConfiguration"]
             )
         )

@@ -19,13 +19,13 @@ class ListTelemetryRulesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTelemetryRulesOutput:
+def _deserialize_json(data: dict) -> ListTelemetryRulesOutput:
     out: ListTelemetryRulesOutput = {}  # type: ignore[typeddict-item]
     if data.get("TelemetryRuleSummaries") is not None:
         import capo_observabilityadmin.types.telemetry_rule_summaries
 
         out["telemetry_rule_summaries"] = (
-            capo_observabilityadmin.types.telemetry_rule_summaries.deserialize_json(
+            capo_observabilityadmin.types.telemetry_rule_summaries._deserialize_json(
                 data["TelemetryRuleSummaries"]
             )
         )

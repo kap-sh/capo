@@ -12,9 +12,9 @@ OutputSdt: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputSdt) -> str:
+def _serialize_json(value: OutputSdt) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OutputSdt:
+def _deserialize_json(data: str) -> OutputSdt:
     return cast(OutputSdt, data)

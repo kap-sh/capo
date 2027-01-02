@@ -18,14 +18,14 @@ class LaunchTemplateInstanceMaintenanceOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LaunchTemplateInstanceMaintenanceOptions:
+def _deserialize_ec2_query(el: Element) -> LaunchTemplateInstanceMaintenanceOptions:
     out: LaunchTemplateInstanceMaintenanceOptions = {}  # type: ignore[typeddict-item]
     child_auto_recovery = el.find("autoRecovery")
     if child_auto_recovery is not None:
         import capo_ec2.types.launch_template_auto_recovery_state
 
         out["auto_recovery"] = (
-            capo_ec2.types.launch_template_auto_recovery_state.deserialize_ec2_query(
+            capo_ec2.types.launch_template_auto_recovery_state._deserialize_ec2_query(
                 child_auto_recovery
             )
         )

@@ -14,12 +14,12 @@ class TestAuthorizationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestAuthorizationResponse:
+def _deserialize_json(data: dict) -> TestAuthorizationResponse:
     out: TestAuthorizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("authResults") is not None:
         import capo_iot.types.auth_results
 
-        out["auth_results"] = capo_iot.types.auth_results.deserialize_json(
+        out["auth_results"] = capo_iot.types.auth_results._deserialize_json(
             data["authResults"]
         )
     return out

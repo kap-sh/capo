@@ -9,9 +9,9 @@ RunAs: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RunAs) -> str:
+def _serialize_json(value: RunAs) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RunAs:
+def _deserialize_json(data: str) -> RunAs:
     return cast(RunAs, data)

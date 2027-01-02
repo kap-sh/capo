@@ -17,11 +17,13 @@ class MemberGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemberGroup) -> dict:
+def _serialize_json(value: MemberGroup) -> dict:
     out: dict = {}
     out["groupName"] = value["group_name"]
     if "type" in value:
         import capo_qbusiness.types.membership_type
 
-        out["type"] = capo_qbusiness.types.membership_type.serialize_json(value["type"])
+        out["type"] = capo_qbusiness.types.membership_type._serialize_json(
+            value["type"]
+        )
     return out

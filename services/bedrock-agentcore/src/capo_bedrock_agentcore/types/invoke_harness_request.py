@@ -64,18 +64,18 @@ class InvokeHarnessRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvokeHarnessRequest) -> dict:
+def _serialize_json(value: InvokeHarnessRequest) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.harness_messages
 
-    out["messages"] = capo_bedrock_agentcore.types.harness_messages.serialize_json(
+    out["messages"] = capo_bedrock_agentcore.types.harness_messages._serialize_json(
         value["messages"]
     )
     if "model" in value:
         import capo_bedrock_agentcore.types.harness_model_configuration
 
         out["model"] = (
-            capo_bedrock_agentcore.types.harness_model_configuration.serialize_json(
+            capo_bedrock_agentcore.types.harness_model_configuration._serialize_json(
                 value["model"]
             )
         )
@@ -83,27 +83,27 @@ def serialize_json(value: InvokeHarnessRequest) -> dict:
         import capo_bedrock_agentcore.types.harness_system_prompt
 
         out["systemPrompt"] = (
-            capo_bedrock_agentcore.types.harness_system_prompt.serialize_json(
+            capo_bedrock_agentcore.types.harness_system_prompt._serialize_json(
                 value["system_prompt"]
             )
         )
     if "tools" in value:
         import capo_bedrock_agentcore.types.harness_tools
 
-        out["tools"] = capo_bedrock_agentcore.types.harness_tools.serialize_json(
+        out["tools"] = capo_bedrock_agentcore.types.harness_tools._serialize_json(
             value["tools"]
         )
     if "skills" in value:
         import capo_bedrock_agentcore.types.harness_skills
 
-        out["skills"] = capo_bedrock_agentcore.types.harness_skills.serialize_json(
+        out["skills"] = capo_bedrock_agentcore.types.harness_skills._serialize_json(
             value["skills"]
         )
     if "allowed_tools" in value:
         import capo_bedrock_agentcore.types.harness_allowed_tools
 
         out["allowedTools"] = (
-            capo_bedrock_agentcore.types.harness_allowed_tools.serialize_json(
+            capo_bedrock_agentcore.types.harness_allowed_tools._serialize_json(
                 value["allowed_tools"]
             )
         )
@@ -118,13 +118,13 @@ def serialize_json(value: InvokeHarnessRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: InvokeHarnessRequest) -> dict[str, Any]:
+def _redact_sensitive(value: InvokeHarnessRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "messages" in value:
         import capo_bedrock_agentcore.types.harness_messages
 
         out["messages"] = (
-            capo_bedrock_agentcore.types.harness_messages.redact_sensitive(
+            capo_bedrock_agentcore.types.harness_messages._redact_sensitive(
                 value["messages"]
             )
         )
@@ -132,7 +132,7 @@ def redact_sensitive(value: InvokeHarnessRequest) -> dict[str, Any]:
         import capo_bedrock_agentcore.types.harness_model_configuration
 
         out["model"] = (
-            capo_bedrock_agentcore.types.harness_model_configuration.redact_sensitive(
+            capo_bedrock_agentcore.types.harness_model_configuration._redact_sensitive(
                 value["model"]
             )
         )
@@ -140,14 +140,14 @@ def redact_sensitive(value: InvokeHarnessRequest) -> dict[str, Any]:
         import capo_bedrock_agentcore.types.harness_system_prompt
 
         out["system_prompt"] = (
-            capo_bedrock_agentcore.types.harness_system_prompt.redact_sensitive(
+            capo_bedrock_agentcore.types.harness_system_prompt._redact_sensitive(
                 value["system_prompt"]
             )
         )
     if "tools" in value:
         import capo_bedrock_agentcore.types.harness_tools
 
-        out["tools"] = capo_bedrock_agentcore.types.harness_tools.redact_sensitive(
+        out["tools"] = capo_bedrock_agentcore.types.harness_tools._redact_sensitive(
             value["tools"]
         )
     return out

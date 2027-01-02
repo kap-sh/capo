@@ -11,20 +11,20 @@ AwsDmsReplicationInstanceVpcSecurityGroupsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsDmsReplicationInstanceVpcSecurityGroupsList) -> list:
+def _serialize_json(value: AwsDmsReplicationInstanceVpcSecurityGroupsList) -> list:
     import capo_securityhub.types.aws_dms_replication_instance_vpc_security_groups_details
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_dms_replication_instance_vpc_security_groups_details.serialize_json(
+            capo_securityhub.types.aws_dms_replication_instance_vpc_security_groups_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsDmsReplicationInstanceVpcSecurityGroupsList:
+def _deserialize_json(data: list) -> AwsDmsReplicationInstanceVpcSecurityGroupsList:
     import capo_securityhub.types.aws_dms_replication_instance_vpc_security_groups_details
 
     out: AwsDmsReplicationInstanceVpcSecurityGroupsList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsDmsReplicationInstanceVpcSecurityGroupsLi
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_dms_replication_instance_vpc_security_groups_details.deserialize_json(
+            capo_securityhub.types.aws_dms_replication_instance_vpc_security_groups_details._deserialize_json(
                 item
             )
         )

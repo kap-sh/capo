@@ -36,14 +36,14 @@ class ListUsersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListUsersRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListUsersRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     if "attributes_to_get" in value:
         import capo_cognito_identity_provider.types.searched_attribute_names_list_type
 
         out["AttributesToGet"] = (
-            capo_cognito_identity_provider.types.searched_attribute_names_list_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.searched_attribute_names_list_type._serialize_aws_json_1_1(
                 value["attributes_to_get"]
             )
         )

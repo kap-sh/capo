@@ -18,7 +18,7 @@ class CustomerManagedKeyUnavailableException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CustomerManagedKeyUnavailableException_:
+def _deserialize_json(data: dict) -> CustomerManagedKeyUnavailableException_:
     out: CustomerManagedKeyUnavailableException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -50,7 +50,7 @@ class CustomerManagedKeyUnavailableException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "CustomerManagedKeyUnavailableException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

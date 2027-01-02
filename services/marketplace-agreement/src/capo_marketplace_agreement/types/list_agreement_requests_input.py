@@ -28,7 +28,7 @@ class ListAgreementRequestsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAgreementRequestsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListAgreementRequestsInput) -> dict:
     out: dict = {}
     if "catalog" in value:
         out["catalog"] = value["catalog"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_0(value: ListAgreementRequestsInput) -> dict:
         import capo_marketplace_agreement.types.agreement_request_status
 
         out["status"] = (
-            capo_marketplace_agreement.types.agreement_request_status.serialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_request_status._serialize_aws_json_1_0(
                 value["status"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_0(value: ListAgreementRequestsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAgreementRequestsInput) -> dict:
+def _serialize_cbor(value: ListAgreementRequestsInput) -> dict:
     out: dict = {}
     if "catalog" in value:
         out["catalog"] = value["catalog"]
@@ -58,7 +58,7 @@ def serialize_cbor(value: ListAgreementRequestsInput) -> dict:
         import capo_marketplace_agreement.types.agreement_request_status
 
         out["status"] = (
-            capo_marketplace_agreement.types.agreement_request_status.serialize_cbor(
+            capo_marketplace_agreement.types.agreement_request_status._serialize_cbor(
                 value["status"]
             )
         )

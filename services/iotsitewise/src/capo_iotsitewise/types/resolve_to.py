@@ -14,13 +14,13 @@ class ResolveTo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResolveTo) -> dict:
+def _serialize_json(value: ResolveTo) -> dict:
     out: dict = {}
     out["assetId"] = value["asset_id"]
     return out
 
 
-def deserialize_json(data: dict) -> ResolveTo:
+def _deserialize_json(data: dict) -> ResolveTo:
     out: ResolveTo = {}  # type: ignore[typeddict-item]
     if data.get("assetId") is not None:
         out["asset_id"] = data["assetId"]

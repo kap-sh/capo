@@ -28,7 +28,7 @@ SignalFetchConfig: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SignalFetchConfig) -> dict:
+def _serialize_aws_json_1_0(value: SignalFetchConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SignalFetchConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: SignalFetchConfig) -> dict:
         import capo_iotfleetwise.types.time_based_signal_fetch_config
 
         return {
-            "timeBased": capo_iotfleetwise.types.time_based_signal_fetch_config.serialize_aws_json_1_0(
+            "timeBased": capo_iotfleetwise.types.time_based_signal_fetch_config._serialize_aws_json_1_0(
                 value["timeBased"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: SignalFetchConfig) -> dict:
         import capo_iotfleetwise.types.condition_based_signal_fetch_config
 
         return {
-            "conditionBased": capo_iotfleetwise.types.condition_based_signal_fetch_config.serialize_aws_json_1_0(
+            "conditionBased": capo_iotfleetwise.types.condition_based_signal_fetch_config._serialize_aws_json_1_0(
                 value["conditionBased"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_aws_json_1_0(value: SignalFetchConfig) -> dict:
         raise SerializationError("SignalFetchConfig: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> SignalFetchConfig:
+def _deserialize_aws_json_1_0(data: dict) -> SignalFetchConfig:
     if data.get("timeBased") is not None:
         import capo_iotfleetwise.types.time_based_signal_fetch_config
 
         return {
-            "timeBased": capo_iotfleetwise.types.time_based_signal_fetch_config.deserialize_aws_json_1_0(
+            "timeBased": capo_iotfleetwise.types.time_based_signal_fetch_config._deserialize_aws_json_1_0(
                 data["timeBased"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_0(data: dict) -> SignalFetchConfig:
         import capo_iotfleetwise.types.condition_based_signal_fetch_config
 
         return {
-            "conditionBased": capo_iotfleetwise.types.condition_based_signal_fetch_config.deserialize_aws_json_1_0(
+            "conditionBased": capo_iotfleetwise.types.condition_based_signal_fetch_config._deserialize_aws_json_1_0(
                 data["conditionBased"]
             )
         }
@@ -79,13 +79,13 @@ def deserialize_aws_json_1_0(data: dict) -> SignalFetchConfig:
         raise DeserializationError("SignalFetchConfig: no recognized variant key")
 
 
-def redact_sensitive(value: SignalFetchConfig) -> dict[str, Any]:
+def _redact_sensitive(value: SignalFetchConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "conditionBased" in value:
         import capo_iotfleetwise.types.condition_based_signal_fetch_config
 
         out["conditionBased"] = (
-            capo_iotfleetwise.types.condition_based_signal_fetch_config.redact_sensitive(
+            capo_iotfleetwise.types.condition_based_signal_fetch_config._redact_sensitive(
                 value["conditionBased"]
             )
         )

@@ -14,7 +14,7 @@ class IpPoolCreateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IpPoolCreateRequest) -> dict:
+def _serialize_json(value: IpPoolCreateRequest) -> dict:
     out: dict = {}
     if "cidr" in value:
         out["cidr"] = value["cidr"]

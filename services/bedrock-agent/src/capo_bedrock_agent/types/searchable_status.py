@@ -10,9 +10,9 @@ SearchableStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchableStatus) -> str:
+def _serialize_json(value: SearchableStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SearchableStatus:
+def _deserialize_json(data: str) -> SearchableStatus:
     return cast(SearchableStatus, data)

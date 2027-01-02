@@ -20,11 +20,11 @@ class ListManagedRuleSetsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListManagedRuleSetsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListManagedRuleSetsRequest) -> dict:
     out: dict = {}
     import capo_wafv2.types.scope
 
-    out["Scope"] = capo_wafv2.types.scope.serialize_aws_json_1_1(value["scope"])
+    out["Scope"] = capo_wafv2.types.scope._serialize_aws_json_1_1(value["scope"])
     if "next_marker" in value:
         out["NextMarker"] = value["next_marker"]
     if "limit" in value:

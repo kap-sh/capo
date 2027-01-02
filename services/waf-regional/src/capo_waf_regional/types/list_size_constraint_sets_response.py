@@ -19,7 +19,7 @@ class ListSizeConstraintSetsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListSizeConstraintSetsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListSizeConstraintSetsResponse:
     out: ListSizeConstraintSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextMarker") is not None:
         out["next_marker"] = data["NextMarker"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListSizeConstraintSetsResponse:
         import capo_waf_regional.types.size_constraint_set_summaries
 
         out["size_constraint_sets"] = (
-            capo_waf_regional.types.size_constraint_set_summaries.deserialize_aws_json_1_1(
+            capo_waf_regional.types.size_constraint_set_summaries._deserialize_aws_json_1_1(
                 data["SizeConstraintSets"]
             )
         )

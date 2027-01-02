@@ -115,7 +115,7 @@ class DescribeTypeOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeTypeOutput:
+def _deserialize_query(el: Element) -> DescribeTypeOutput:
     out: DescribeTypeOutput = {}  # type: ignore[typeddict-item]
     child_arn = el.find("Arn")
     if child_arn is not None:
@@ -124,7 +124,7 @@ def deserialize_query(el: Element) -> DescribeTypeOutput:
     if child_type is not None:
         import capo_cloudformation.types.registry_type
 
-        out["type"] = capo_cloudformation.types.registry_type.deserialize_query(
+        out["type"] = capo_cloudformation.types.registry_type._deserialize_query(
             child_type
         )
     child_type_name = el.find("TypeName")
@@ -143,7 +143,7 @@ def deserialize_query(el: Element) -> DescribeTypeOutput:
         import capo_cloudformation.types.type_tests_status
 
         out["type_tests_status"] = (
-            capo_cloudformation.types.type_tests_status.deserialize_query(
+            capo_cloudformation.types.type_tests_status._deserialize_query(
                 child_type_tests_status
             )
         )
@@ -163,7 +163,7 @@ def deserialize_query(el: Element) -> DescribeTypeOutput:
         import capo_cloudformation.types.provisioning_type
 
         out["provisioning_type"] = (
-            capo_cloudformation.types.provisioning_type.deserialize_query(
+            capo_cloudformation.types.provisioning_type._deserialize_query(
                 child_provisioning_type
             )
         )
@@ -172,7 +172,7 @@ def deserialize_query(el: Element) -> DescribeTypeOutput:
         import capo_cloudformation.types.deprecated_status
 
         out["deprecated_status"] = (
-            capo_cloudformation.types.deprecated_status.deserialize_query(
+            capo_cloudformation.types.deprecated_status._deserialize_query(
                 child_deprecated_status
             )
         )
@@ -181,7 +181,7 @@ def deserialize_query(el: Element) -> DescribeTypeOutput:
         import capo_cloudformation.types.logging_config
 
         out["logging_config"] = (
-            capo_cloudformation.types.logging_config.deserialize_query(
+            capo_cloudformation.types.logging_config._deserialize_query(
                 child_logging_config
             )
         )
@@ -190,7 +190,7 @@ def deserialize_query(el: Element) -> DescribeTypeOutput:
         import capo_cloudformation.types.required_activated_types
 
         out["required_activated_types"] = (
-            capo_cloudformation.types.required_activated_types.deserialize_query(
+            capo_cloudformation.types.required_activated_types._deserialize_query(
                 child_required_activated_types
             )
         )
@@ -201,7 +201,7 @@ def deserialize_query(el: Element) -> DescribeTypeOutput:
     if child_visibility is not None:
         import capo_cloudformation.types.visibility
 
-        out["visibility"] = capo_cloudformation.types.visibility.deserialize_query(
+        out["visibility"] = capo_cloudformation.types.visibility._deserialize_query(
             child_visibility
         )
     child_source_url = el.find("SourceUrl")
@@ -214,14 +214,14 @@ def deserialize_query(el: Element) -> DescribeTypeOutput:
     if child_last_updated is not None:
         import capo_cloudformation.types.timestamp
 
-        out["last_updated"] = capo_cloudformation.types.timestamp.deserialize_query(
+        out["last_updated"] = capo_cloudformation.types.timestamp._deserialize_query(
             child_last_updated
         )
     child_time_created = el.find("TimeCreated")
     if child_time_created is not None:
         import capo_cloudformation.types.timestamp
 
-        out["time_created"] = capo_cloudformation.types.timestamp.deserialize_query(
+        out["time_created"] = capo_cloudformation.types.timestamp._deserialize_query(
             child_time_created
         )
     child_configuration_schema = el.find("ConfigurationSchema")

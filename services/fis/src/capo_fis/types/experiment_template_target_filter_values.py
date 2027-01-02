@@ -11,9 +11,9 @@ ExperimentTemplateTargetFilterValues: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExperimentTemplateTargetFilterValues) -> list:
+def _serialize_json(value: ExperimentTemplateTargetFilterValues) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ExperimentTemplateTargetFilterValues:
+def _deserialize_json(data: list) -> ExperimentTemplateTargetFilterValues:
     return [item for item in data if item is not None]

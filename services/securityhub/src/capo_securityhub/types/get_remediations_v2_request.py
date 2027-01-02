@@ -39,7 +39,7 @@ class GetRemediationsV2Request(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRemediationsV2Request) -> dict:
+def _serialize_json(value: GetRemediationsV2Request) -> dict:
     out: dict = {}
     if "target_uid" in value:
         out["TargetUid"] = value["target_uid"]
@@ -48,7 +48,7 @@ def serialize_json(value: GetRemediationsV2Request) -> dict:
     if "filters" in value:
         import capo_securityhub.types.remediation_filters
 
-        out["Filters"] = capo_securityhub.types.remediation_filters.serialize_json(
+        out["Filters"] = capo_securityhub.types.remediation_filters._serialize_json(
             value["filters"]
         )
     if "show_guidance" in value:
@@ -56,7 +56,7 @@ def serialize_json(value: GetRemediationsV2Request) -> dict:
     if "guidance_format" in value:
         import capo_securityhub.types.guidance_format
 
-        out["GuidanceFormat"] = capo_securityhub.types.guidance_format.serialize_json(
+        out["GuidanceFormat"] = capo_securityhub.types.guidance_format._serialize_json(
             value["guidance_format"]
         )
     if "max_results" in value:

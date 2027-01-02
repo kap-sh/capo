@@ -41,7 +41,7 @@ class StartSessionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartSessionInput) -> dict:
+def _serialize_aws_json_1_1(value: StartSessionInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: StartSessionInput) -> dict:
         import capo_emr.types.configuration_list
 
         out["EngineConfigurations"] = (
-            capo_emr.types.configuration_list.serialize_aws_json_1_1(
+            capo_emr.types.configuration_list._serialize_aws_json_1_1(
                 value["engine_configurations"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: StartSessionInput) -> dict:
         import capo_emr.types.session_monitoring_configuration
 
         out["MonitoringConfiguration"] = (
-            capo_emr.types.session_monitoring_configuration.serialize_aws_json_1_1(
+            capo_emr.types.session_monitoring_configuration._serialize_aws_json_1_1(
                 value["monitoring_configuration"]
             )
         )
@@ -72,5 +72,5 @@ def serialize_aws_json_1_1(value: StartSessionInput) -> dict:
     if "tags" in value:
         import capo_emr.types.tag_list
 
-        out["Tags"] = capo_emr.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_emr.types.tag_list._serialize_aws_json_1_1(value["tags"])
     return out

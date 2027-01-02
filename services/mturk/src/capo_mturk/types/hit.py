@@ -63,7 +63,7 @@ class HIT(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> HIT:
+def _deserialize_aws_json_1_1(data: dict) -> HIT:
     out: HIT = {}  # type: ignore[typeddict-item]
     if data.get("HITId") is not None:
         out["hit_id"] = data["HITId"]
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> HIT:
     if data.get("CreationTime") is not None:
         import capo_mturk.types.timestamp
 
-        out["creation_time"] = capo_mturk.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_mturk.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("Title") is not None:
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> HIT:
     if data.get("HITStatus") is not None:
         import capo_mturk.types.hit_status
 
-        out["hit_status"] = capo_mturk.types.hit_status.deserialize_aws_json_1_1(
+        out["hit_status"] = capo_mturk.types.hit_status._deserialize_aws_json_1_1(
             data["HITStatus"]
         )
     if data.get("MaxAssignments") is not None:
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> HIT:
     if data.get("Expiration") is not None:
         import capo_mturk.types.timestamp
 
-        out["expiration"] = capo_mturk.types.timestamp.deserialize_aws_json_1_1(
+        out["expiration"] = capo_mturk.types.timestamp._deserialize_aws_json_1_1(
             data["Expiration"]
         )
     if data.get("AssignmentDurationInSeconds") is not None:
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_1(data: dict) -> HIT:
         import capo_mturk.types.qualification_requirement_list
 
         out["qualification_requirements"] = (
-            capo_mturk.types.qualification_requirement_list.deserialize_aws_json_1_1(
+            capo_mturk.types.qualification_requirement_list._deserialize_aws_json_1_1(
                 data["QualificationRequirements"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_1(data: dict) -> HIT:
         import capo_mturk.types.hit_review_status
 
         out["hit_review_status"] = (
-            capo_mturk.types.hit_review_status.deserialize_aws_json_1_1(
+            capo_mturk.types.hit_review_status._deserialize_aws_json_1_1(
                 data["HITReviewStatus"]
             )
         )

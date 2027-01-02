@@ -10,9 +10,9 @@ M3u8AudioDuration: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: M3u8AudioDuration) -> str:
+def _serialize_json(value: M3u8AudioDuration) -> str:
     return value
 
 
-def deserialize_json(data: str) -> M3u8AudioDuration:
+def _deserialize_json(data: str) -> M3u8AudioDuration:
     return cast(M3u8AudioDuration, data)

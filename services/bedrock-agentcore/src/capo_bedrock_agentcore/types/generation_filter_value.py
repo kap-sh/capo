@@ -32,7 +32,7 @@ GenerationFilterValue: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerationFilterValue) -> dict:
+def _serialize_json(value: GenerationFilterValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"GenerationFilterValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -57,7 +57,7 @@ def serialize_json(value: GenerationFilterValue) -> dict:
         raise SerializationError("GenerationFilterValue: no variant present")
 
 
-def deserialize_json(data: dict) -> GenerationFilterValue:
+def _deserialize_json(data: dict) -> GenerationFilterValue:
     if data.get("stringValue") is not None:
         return {"stringValue": data["stringValue"]}
     elif data.get("doubleValue") is not None:

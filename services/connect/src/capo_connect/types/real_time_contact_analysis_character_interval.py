@@ -16,7 +16,7 @@ class RealTimeContactAnalysisCharacterInterval(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RealTimeContactAnalysisCharacterInterval:
+def _deserialize_json(data: dict) -> RealTimeContactAnalysisCharacterInterval:
     out: RealTimeContactAnalysisCharacterInterval = {}  # type: ignore[typeddict-item]
     if data.get("BeginOffsetChar") is not None:
         out["begin_offset_char"] = data["BeginOffsetChar"]

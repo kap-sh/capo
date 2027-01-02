@@ -36,7 +36,7 @@ X12ValidationRule: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: X12ValidationRule) -> dict:
+def _serialize_aws_json_1_0(value: X12ValidationRule) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"X12ValidationRule: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: X12ValidationRule) -> dict:
         import capo_b2bi.types.x12_code_list_validation_rule
 
         return {
-            "codeListValidationRule": capo_b2bi.types.x12_code_list_validation_rule.serialize_aws_json_1_0(
+            "codeListValidationRule": capo_b2bi.types.x12_code_list_validation_rule._serialize_aws_json_1_0(
                 value["codeListValidationRule"]
             )
         }
@@ -53,7 +53,7 @@ def serialize_aws_json_1_0(value: X12ValidationRule) -> dict:
         import capo_b2bi.types.x12_element_length_validation_rule
 
         return {
-            "elementLengthValidationRule": capo_b2bi.types.x12_element_length_validation_rule.serialize_aws_json_1_0(
+            "elementLengthValidationRule": capo_b2bi.types.x12_element_length_validation_rule._serialize_aws_json_1_0(
                 value["elementLengthValidationRule"]
             )
         }
@@ -61,7 +61,7 @@ def serialize_aws_json_1_0(value: X12ValidationRule) -> dict:
         import capo_b2bi.types.x12_element_requirement_validation_rule
 
         return {
-            "elementRequirementValidationRule": capo_b2bi.types.x12_element_requirement_validation_rule.serialize_aws_json_1_0(
+            "elementRequirementValidationRule": capo_b2bi.types.x12_element_requirement_validation_rule._serialize_aws_json_1_0(
                 value["elementRequirementValidationRule"]
             )
         }
@@ -69,12 +69,12 @@ def serialize_aws_json_1_0(value: X12ValidationRule) -> dict:
         raise SerializationError("X12ValidationRule: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> X12ValidationRule:
+def _deserialize_aws_json_1_0(data: dict) -> X12ValidationRule:
     if data.get("codeListValidationRule") is not None:
         import capo_b2bi.types.x12_code_list_validation_rule
 
         return {
-            "codeListValidationRule": capo_b2bi.types.x12_code_list_validation_rule.deserialize_aws_json_1_0(
+            "codeListValidationRule": capo_b2bi.types.x12_code_list_validation_rule._deserialize_aws_json_1_0(
                 data["codeListValidationRule"]
             )
         }
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_0(data: dict) -> X12ValidationRule:
         import capo_b2bi.types.x12_element_length_validation_rule
 
         return {
-            "elementLengthValidationRule": capo_b2bi.types.x12_element_length_validation_rule.deserialize_aws_json_1_0(
+            "elementLengthValidationRule": capo_b2bi.types.x12_element_length_validation_rule._deserialize_aws_json_1_0(
                 data["elementLengthValidationRule"]
             )
         }
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_0(data: dict) -> X12ValidationRule:
         import capo_b2bi.types.x12_element_requirement_validation_rule
 
         return {
-            "elementRequirementValidationRule": capo_b2bi.types.x12_element_requirement_validation_rule.deserialize_aws_json_1_0(
+            "elementRequirementValidationRule": capo_b2bi.types.x12_element_requirement_validation_rule._deserialize_aws_json_1_0(
                 data["elementRequirementValidationRule"]
             )
         }

@@ -22,7 +22,7 @@ class Status(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Status:
+def _deserialize_aws_json_1_1(data: dict) -> Status:
     out: Status = {}  # type: ignore[typeddict-item]
     if data.get("DocumentId") is not None:
         out["document_id"] = data["DocumentId"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> Status:
         import capo_kendra.types.document_status
 
         out["document_status"] = (
-            capo_kendra.types.document_status.deserialize_aws_json_1_1(
+            capo_kendra.types.document_status._deserialize_aws_json_1_1(
                 data["DocumentStatus"]
             )
         )

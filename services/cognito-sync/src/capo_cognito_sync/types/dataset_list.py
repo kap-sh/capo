@@ -9,12 +9,12 @@ DatasetList: TypeAlias = list["capo_cognito_sync.types.dataset.Dataset"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DatasetList:
+def _deserialize_json(data: list) -> DatasetList:
     import capo_cognito_sync.types.dataset
 
     out: DatasetList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cognito_sync.types.dataset.deserialize_json(item))
+        out.append(capo_cognito_sync.types.dataset._deserialize_json(item))
     return out

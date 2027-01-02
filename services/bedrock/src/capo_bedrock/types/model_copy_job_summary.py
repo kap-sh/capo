@@ -47,7 +47,7 @@ class ModelCopyJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ModelCopyJobSummary:
+def _deserialize_json(data: dict) -> ModelCopyJobSummary:
     out: ModelCopyJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:
         out["job_arn"] = data["jobArn"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> ModelCopyJobSummary:
     if data.get("status") is not None:
         import capo_bedrock.types.model_copy_job_status
 
-        out["status"] = capo_bedrock.types.model_copy_job_status.deserialize_json(
+        out["status"] = capo_bedrock.types.model_copy_job_status._deserialize_json(
             data["status"]
         )
     else:
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> ModelCopyJobSummary:
     if data.get("creationTime") is not None:
         import capo_bedrock.types.timestamp
 
-        out["creation_time"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_bedrock.types.timestamp._deserialize_json(
             data["creationTime"]
         )
     else:
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> ModelCopyJobSummary:
     if data.get("targetModelTags") is not None:
         import capo_bedrock.types.tag_list
 
-        out["target_model_tags"] = capo_bedrock.types.tag_list.deserialize_json(
+        out["target_model_tags"] = capo_bedrock.types.tag_list._deserialize_json(
             data["targetModelTags"]
         )
     if data.get("failureMessage") is not None:

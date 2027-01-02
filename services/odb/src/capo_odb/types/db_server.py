@@ -60,14 +60,14 @@ class DbServer(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DbServer:
+def _deserialize_aws_json_1_0(data: dict) -> DbServer:
     out: DbServer = {}  # type: ignore[typeddict-item]
     if data.get("dbServerId") is not None:
         out["db_server_id"] = data["dbServerId"]
     if data.get("status") is not None:
         import capo_odb.types.resource_status
 
-        out["status"] = capo_odb.types.resource_status.deserialize_aws_json_1_0(
+        out["status"] = capo_odb.types.resource_status._deserialize_aws_json_1_0(
             data["status"]
         )
     if data.get("statusReason") is not None:
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_0(data: dict) -> DbServer:
         import capo_odb.types.db_server_patching_details
 
         out["db_server_patching_details"] = (
-            capo_odb.types.db_server_patching_details.deserialize_aws_json_1_0(
+            capo_odb.types.db_server_patching_details._deserialize_aws_json_1_0(
                 data["dbServerPatchingDetails"]
             )
         )
@@ -111,20 +111,20 @@ def deserialize_aws_json_1_0(data: dict) -> DbServer:
     if data.get("vmClusterIds") is not None:
         import capo_odb.types.string_list
 
-        out["vm_cluster_ids"] = capo_odb.types.string_list.deserialize_aws_json_1_0(
+        out["vm_cluster_ids"] = capo_odb.types.string_list._deserialize_aws_json_1_0(
             data["vmClusterIds"]
         )
     if data.get("computeModel") is not None:
         import capo_odb.types.compute_model
 
-        out["compute_model"] = capo_odb.types.compute_model.deserialize_aws_json_1_0(
+        out["compute_model"] = capo_odb.types.compute_model._deserialize_aws_json_1_0(
             data["computeModel"]
         )
     if data.get("autonomousVmClusterIds") is not None:
         import capo_odb.types.string_list
 
         out["autonomous_vm_cluster_ids"] = (
-            capo_odb.types.string_list.deserialize_aws_json_1_0(
+            capo_odb.types.string_list._deserialize_aws_json_1_0(
                 data["autonomousVmClusterIds"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_0(data: dict) -> DbServer:
         import capo_odb.types.string_list
 
         out["autonomous_virtual_machine_ids"] = (
-            capo_odb.types.string_list.deserialize_aws_json_1_0(
+            capo_odb.types.string_list._deserialize_aws_json_1_0(
                 data["autonomousVirtualMachineIds"]
             )
         )

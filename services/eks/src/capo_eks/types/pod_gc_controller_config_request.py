@@ -16,7 +16,7 @@ class PodGcControllerConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PodGcControllerConfigRequest) -> dict:
+def _serialize_json(value: PodGcControllerConfigRequest) -> dict:
     out: dict = {}
     if "terminated_pod_gc_threshold" in value:
         out["terminatedPodGcThreshold"] = value["terminated_pod_gc_threshold"]

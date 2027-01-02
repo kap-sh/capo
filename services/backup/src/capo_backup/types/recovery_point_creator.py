@@ -29,7 +29,7 @@ class RecoveryPointCreator(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecoveryPointCreator:
+def _deserialize_json(data: dict) -> RecoveryPointCreator:
     out: RecoveryPointCreator = {}  # type: ignore[typeddict-item]
     if data.get("BackupPlanId") is not None:
         out["backup_plan_id"] = data["BackupPlanId"]

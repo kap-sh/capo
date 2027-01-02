@@ -9,5 +9,5 @@ EntityIdList: TypeAlias = list["capo_bedrock_data_automation.types.entity_id.Ent
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntityIdList) -> list:
+def _serialize_json(value: EntityIdList) -> list:
     return list(value)

@@ -20,7 +20,7 @@ class EnvironmentTier(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: EnvironmentTier, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -32,7 +32,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}Version", str(value["version"])))
 
 
-def deserialize_query(el: Element) -> EnvironmentTier:
+def _deserialize_query(el: Element) -> EnvironmentTier:
     out: EnvironmentTier = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:

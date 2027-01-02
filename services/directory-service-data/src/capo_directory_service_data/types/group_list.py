@@ -9,20 +9,21 @@ GroupList: TypeAlias = list["capo_directory_service_data.types.group.Group"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GroupList:
+def _deserialize_json(data: list) -> GroupList:
     import capo_directory_service_data.types.group
 
     out: GroupList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_directory_service_data.types.group.deserialize_json(item))
+        out.append(capo_directory_service_data.types.group._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: GroupList) -> list[Any]:
+def _redact_sensitive(value: GroupList) -> list[Any]:
     import capo_directory_service_data.types.group
 
     return [
-        capo_directory_service_data.types.group.redact_sensitive(item) for item in value
+        capo_directory_service_data.types.group._redact_sensitive(item)
+        for item in value
     ]

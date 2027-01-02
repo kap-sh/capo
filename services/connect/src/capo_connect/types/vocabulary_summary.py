@@ -36,7 +36,7 @@ class VocabularySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VocabularySummary:
+def _deserialize_json(data: dict) -> VocabularySummary:
     out: VocabularySummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> VocabularySummary:
         import capo_connect.types.vocabulary_language_code
 
         out["language_code"] = (
-            capo_connect.types.vocabulary_language_code.deserialize_json(
+            capo_connect.types.vocabulary_language_code._deserialize_json(
                 data["LanguageCode"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> VocabularySummary:
     if data.get("State") is not None:
         import capo_connect.types.vocabulary_state
 
-        out["state"] = capo_connect.types.vocabulary_state.deserialize_json(
+        out["state"] = capo_connect.types.vocabulary_state._deserialize_json(
             data["State"]
         )
     else:
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> VocabularySummary:
         import capo_connect.types.vocabulary_last_modified_time
 
         out["last_modified_time"] = (
-            capo_connect.types.vocabulary_last_modified_time.deserialize_json(
+            capo_connect.types.vocabulary_last_modified_time._deserialize_json(
                 data["LastModifiedTime"]
             )
         )

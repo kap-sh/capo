@@ -71,7 +71,7 @@ class Device(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Device:
+def _deserialize_aws_json_1_1(data: dict) -> Device:
     out: Device = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> Device:
         import capo_device_farm.types.device_form_factor
 
         out["form_factor"] = (
-            capo_device_farm.types.device_form_factor.deserialize_aws_json_1_1(
+            capo_device_farm.types.device_form_factor._deserialize_aws_json_1_1(
                 data["formFactor"]
             )
         )
@@ -95,14 +95,14 @@ def deserialize_aws_json_1_1(data: dict) -> Device:
         import capo_device_farm.types.device_platform
 
         out["platform"] = (
-            capo_device_farm.types.device_platform.deserialize_aws_json_1_1(
+            capo_device_farm.types.device_platform._deserialize_aws_json_1_1(
                 data["platform"]
             )
         )
     if data.get("type") is not None:
         import capo_device_farm.types.device_type
 
-        out["type"] = capo_device_farm.types.device_type.deserialize_aws_json_1_1(
+        out["type"] = capo_device_farm.types.device_type._deserialize_aws_json_1_1(
             data["type"]
         )
     if data.get("os") is not None:
@@ -110,11 +110,11 @@ def deserialize_aws_json_1_1(data: dict) -> Device:
     if data.get("cpu") is not None:
         import capo_device_farm.types.cpu
 
-        out["cpu"] = capo_device_farm.types.cpu.deserialize_aws_json_1_1(data["cpu"])
+        out["cpu"] = capo_device_farm.types.cpu._deserialize_aws_json_1_1(data["cpu"])
     if data.get("resolution") is not None:
         import capo_device_farm.types.resolution
 
-        out["resolution"] = capo_device_farm.types.resolution.deserialize_aws_json_1_1(
+        out["resolution"] = capo_device_farm.types.resolution._deserialize_aws_json_1_1(
             data["resolution"]
         )
     if data.get("heapSize") is not None:
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_1(data: dict) -> Device:
         import capo_device_farm.types.device_instances
 
         out["instances"] = (
-            capo_device_farm.types.device_instances.deserialize_aws_json_1_1(
+            capo_device_farm.types.device_instances._deserialize_aws_json_1_1(
                 data["instances"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_aws_json_1_1(data: dict) -> Device:
         import capo_device_farm.types.device_availability
 
         out["availability"] = (
-            capo_device_farm.types.device_availability.deserialize_aws_json_1_1(
+            capo_device_farm.types.device_availability._deserialize_aws_json_1_1(
                 data["availability"]
             )
         )

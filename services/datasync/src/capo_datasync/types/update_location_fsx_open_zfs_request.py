@@ -19,13 +19,13 @@ class UpdateLocationFsxOpenZfsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateLocationFsxOpenZfsRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateLocationFsxOpenZfsRequest) -> dict:
     out: dict = {}
     out["LocationArn"] = value["location_arn"]
     if "protocol" in value:
         import capo_datasync.types.fsx_protocol
 
-        out["Protocol"] = capo_datasync.types.fsx_protocol.serialize_aws_json_1_1(
+        out["Protocol"] = capo_datasync.types.fsx_protocol._serialize_aws_json_1_1(
             value["protocol"]
         )
     if "subdirectory" in value:
@@ -34,13 +34,13 @@ def serialize_aws_json_1_1(value: UpdateLocationFsxOpenZfsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateLocationFsxOpenZfsRequest) -> dict:
+def _serialize_cbor(value: UpdateLocationFsxOpenZfsRequest) -> dict:
     out: dict = {}
     out["LocationArn"] = value["location_arn"]
     if "protocol" in value:
         import capo_datasync.types.fsx_protocol
 
-        out["Protocol"] = capo_datasync.types.fsx_protocol.serialize_cbor(
+        out["Protocol"] = capo_datasync.types.fsx_protocol._serialize_cbor(
             value["protocol"]
         )
     if "subdirectory" in value:
@@ -48,12 +48,12 @@ def serialize_cbor(value: UpdateLocationFsxOpenZfsRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateLocationFsxOpenZfsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateLocationFsxOpenZfsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "protocol" in value:
         import capo_datasync.types.fsx_protocol
 
-        out["protocol"] = capo_datasync.types.fsx_protocol.redact_sensitive(
+        out["protocol"] = capo_datasync.types.fsx_protocol._redact_sensitive(
             value["protocol"]
         )
     return out

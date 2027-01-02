@@ -20,12 +20,12 @@ class DisassociateUserProficienciesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateUserProficienciesRequest) -> dict:
+def _serialize_json(value: DisassociateUserProficienciesRequest) -> dict:
     out: dict = {}
     import capo_connect.types.user_proficiency_disassociate_list
 
     out["UserProficiencies"] = (
-        capo_connect.types.user_proficiency_disassociate_list.serialize_json(
+        capo_connect.types.user_proficiency_disassociate_list._serialize_json(
             value["user_proficiencies"]
         )
     )

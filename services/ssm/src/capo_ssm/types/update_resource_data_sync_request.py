@@ -20,13 +20,15 @@ class UpdateResourceDataSyncRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateResourceDataSyncRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateResourceDataSyncRequest) -> dict:
     out: dict = {}
     out["SyncName"] = value["sync_name"]
     out["SyncType"] = value["sync_type"]
     import capo_ssm.types.resource_data_sync_source
 
-    out["SyncSource"] = capo_ssm.types.resource_data_sync_source.serialize_aws_json_1_1(
-        value["sync_source"]
+    out["SyncSource"] = (
+        capo_ssm.types.resource_data_sync_source._serialize_aws_json_1_1(
+            value["sync_source"]
+        )
     )
     return out

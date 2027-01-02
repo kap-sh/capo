@@ -16,7 +16,7 @@ class ProfileNextStepsHistory(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ProfileNextStepsHistory:
+def _deserialize_aws_json_1_0(data: dict) -> ProfileNextStepsHistory:
     out: ProfileNextStepsHistory = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProfileNextStepsHistory:
         import capo_partnercentral_selling.types.date_time
 
         out["time"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["Time"]
             )
         )

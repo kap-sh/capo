@@ -22,7 +22,7 @@ class ExternalIdpConfidentialAuthCodeAuthorizingConfigInput(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: ExternalIdpConfidentialAuthCodeAuthorizingConfigInput,
 ) -> dict:
     out: dict = {}
@@ -30,7 +30,7 @@ def serialize_json(
     out["IssuerUrl"] = value["issuer_url"]
     import capo_quicksight.types.idp_client_secret_input
 
-    out["ClientSecret"] = capo_quicksight.types.idp_client_secret_input.serialize_json(
+    out["ClientSecret"] = capo_quicksight.types.idp_client_secret_input._serialize_json(
         value["client_secret"]
     )
     return out

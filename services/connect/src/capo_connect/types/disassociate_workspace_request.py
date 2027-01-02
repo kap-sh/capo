@@ -22,11 +22,13 @@ class DisassociateWorkspaceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateWorkspaceRequest) -> dict:
+def _serialize_json(value: DisassociateWorkspaceRequest) -> dict:
     out: dict = {}
     import capo_connect.types.workspace_resource_arn_list
 
-    out["ResourceArns"] = capo_connect.types.workspace_resource_arn_list.serialize_json(
-        value["resource_arns"]
+    out["ResourceArns"] = (
+        capo_connect.types.workspace_resource_arn_list._serialize_json(
+            value["resource_arns"]
+        )
     )
     return out

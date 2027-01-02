@@ -17,14 +17,14 @@ class ViewPort(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ViewPort) -> dict:
+def _serialize_json(value: ViewPort) -> dict:
     out: dict = {}
     out["width"] = value["width"]
     out["height"] = value["height"]
     return out
 
 
-def deserialize_json(data: dict) -> ViewPort:
+def _deserialize_json(data: dict) -> ViewPort:
     out: ViewPort = {}  # type: ignore[typeddict-item]
     if data.get("width") is not None:
         out["width"] = data["width"]

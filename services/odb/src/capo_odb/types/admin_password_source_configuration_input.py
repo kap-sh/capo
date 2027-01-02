@@ -24,7 +24,7 @@ AdminPasswordSourceConfigurationInput: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AdminPasswordSourceConfigurationInput) -> dict:
+def _serialize_aws_json_1_0(value: AdminPasswordSourceConfigurationInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AdminPasswordSourceConfigurationInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_aws_json_1_0(value: AdminPasswordSourceConfigurationInput) -> dict
         import capo_odb.types.customer_managed_aws_secret_configuration_input
 
         return {
-            "customerManagedAwsSecret": capo_odb.types.customer_managed_aws_secret_configuration_input.serialize_aws_json_1_0(
+            "customerManagedAwsSecret": capo_odb.types.customer_managed_aws_secret_configuration_input._serialize_aws_json_1_0(
                 value["customerManagedAwsSecret"]
             )
         }

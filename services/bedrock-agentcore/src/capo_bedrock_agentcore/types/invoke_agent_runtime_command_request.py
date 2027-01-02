@@ -38,12 +38,12 @@ class InvokeAgentRuntimeCommandRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvokeAgentRuntimeCommandRequest) -> dict:
+def _serialize_json(value: InvokeAgentRuntimeCommandRequest) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.invoke_agent_runtime_command_request_body
 
     out["body"] = (
-        capo_bedrock_agentcore.types.invoke_agent_runtime_command_request_body.serialize_json(
+        capo_bedrock_agentcore.types.invoke_agent_runtime_command_request_body._serialize_json(
             value["body"]
         )
     )

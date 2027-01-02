@@ -10,5 +10,5 @@ QueueListBy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueueListBy) -> str:
+def _serialize_json(value: QueueListBy) -> str:
     return value

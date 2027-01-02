@@ -24,12 +24,12 @@ class SamlProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SamlProperties) -> dict:
+def _serialize_aws_json_1_1(value: SamlProperties) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_workspaces.types.saml_status_enum
 
-        out["Status"] = capo_workspaces.types.saml_status_enum.serialize_aws_json_1_1(
+        out["Status"] = capo_workspaces.types.saml_status_enum._serialize_aws_json_1_1(
             value["status"]
         )
     if "user_access_url" in value:
@@ -39,13 +39,15 @@ def serialize_aws_json_1_1(value: SamlProperties) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SamlProperties:
+def _deserialize_aws_json_1_1(data: dict) -> SamlProperties:
     out: SamlProperties = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_workspaces.types.saml_status_enum
 
-        out["status"] = capo_workspaces.types.saml_status_enum.deserialize_aws_json_1_1(
-            data["Status"]
+        out["status"] = (
+            capo_workspaces.types.saml_status_enum._deserialize_aws_json_1_1(
+                data["Status"]
+            )
         )
     if data.get("UserAccessUrl") is not None:
         out["user_access_url"] = data["UserAccessUrl"]
@@ -55,12 +57,12 @@ def deserialize_aws_json_1_1(data: dict) -> SamlProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SamlProperties) -> dict:
+def _serialize_cbor(value: SamlProperties) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_workspaces.types.saml_status_enum
 
-        out["Status"] = capo_workspaces.types.saml_status_enum.serialize_cbor(
+        out["Status"] = capo_workspaces.types.saml_status_enum._serialize_cbor(
             value["status"]
         )
     if "user_access_url" in value:
@@ -70,12 +72,12 @@ def serialize_cbor(value: SamlProperties) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> SamlProperties:
+def _deserialize_cbor(data: dict) -> SamlProperties:
     out: SamlProperties = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_workspaces.types.saml_status_enum
 
-        out["status"] = capo_workspaces.types.saml_status_enum.deserialize_cbor(
+        out["status"] = capo_workspaces.types.saml_status_enum._deserialize_cbor(
             data["Status"]
         )
     if data.get("UserAccessUrl") is not None:

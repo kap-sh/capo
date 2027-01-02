@@ -23,7 +23,7 @@ class UpdateGuardrailResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateGuardrailResponse:
+def _deserialize_json(data: dict) -> UpdateGuardrailResponse:
     out: UpdateGuardrailResponse = {}  # type: ignore[typeddict-item]
     if data.get("guardrailId") is not None:
         out["guardrail_id"] = data["guardrailId"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> UpdateGuardrailResponse:
     if data.get("updatedAt") is not None:
         import capo_bedrock.types.timestamp
 
-        out["updated_at"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:

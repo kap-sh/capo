@@ -21,13 +21,13 @@ class LabelsInputConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LabelsInputConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: LabelsInputConfiguration) -> dict:
     out: dict = {}
     if "s3_input_configuration" in value:
         import capo_lookoutequipment.types.labels_s3_input_configuration
 
         out["S3InputConfiguration"] = (
-            capo_lookoutequipment.types.labels_s3_input_configuration.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.labels_s3_input_configuration._serialize_aws_json_1_0(
                 value["s3_input_configuration"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_aws_json_1_0(value: LabelsInputConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> LabelsInputConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> LabelsInputConfiguration:
     out: LabelsInputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("S3InputConfiguration") is not None:
         import capo_lookoutequipment.types.labels_s3_input_configuration
 
         out["s3_input_configuration"] = (
-            capo_lookoutequipment.types.labels_s3_input_configuration.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.labels_s3_input_configuration._deserialize_aws_json_1_0(
                 data["S3InputConfiguration"]
             )
         )

@@ -11,7 +11,7 @@ WeightedQuantileLosses: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> WeightedQuantileLosses:
+def _deserialize_aws_json_1_1(data: list) -> WeightedQuantileLosses:
     import capo_forecast.types.weighted_quantile_loss
 
     out: WeightedQuantileLosses = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> WeightedQuantileLosses:
         if item is None:
             continue
         out.append(
-            capo_forecast.types.weighted_quantile_loss.deserialize_aws_json_1_1(item)
+            capo_forecast.types.weighted_quantile_loss._deserialize_aws_json_1_1(item)
         )
     return out

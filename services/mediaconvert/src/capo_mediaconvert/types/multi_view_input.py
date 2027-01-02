@@ -16,14 +16,14 @@ class MultiViewInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiViewInput) -> dict:
+def _serialize_json(value: MultiViewInput) -> dict:
     out: dict = {}
     if "file_input" in value:
         out["fileInput"] = value["file_input"]
     return out
 
 
-def deserialize_json(data: dict) -> MultiViewInput:
+def _deserialize_json(data: dict) -> MultiViewInput:
     out: MultiViewInput = {}  # type: ignore[typeddict-item]
     if data.get("fileInput") is not None:
         out["file_input"] = data["fileInput"]

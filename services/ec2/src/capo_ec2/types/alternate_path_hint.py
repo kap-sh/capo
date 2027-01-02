@@ -18,7 +18,7 @@ class AlternatePathHint(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AlternatePathHint:
+def _deserialize_ec2_query(el: Element) -> AlternatePathHint:
     out: AlternatePathHint = {}  # type: ignore[typeddict-item]
     child_component_id = el.find("componentId")
     if child_component_id is not None:

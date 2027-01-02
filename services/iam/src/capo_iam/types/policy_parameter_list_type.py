@@ -13,7 +13,7 @@ policyParameterListType: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: policyParameterListType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_iam.types.policy_parameter
@@ -22,21 +22,21 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_iam.types.policy_parameter.serialize_query(
+        capo_iam.types.policy_parameter._serialize_query(
             item, pairs, f"{prefix}.member.{n}"
         )
 
 
-def deserialize_query(el: Element) -> policyParameterListType:
+def _deserialize_query(el: Element) -> policyParameterListType:
     import capo_iam.types.policy_parameter
 
     out: policyParameterListType = []
     for child in el.findall("member"):
-        out.append(capo_iam.types.policy_parameter.deserialize_query(child))
+        out.append(capo_iam.types.policy_parameter._deserialize_query(child))
     return out
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: policyParameterListType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_iam.types.policy_parameter
@@ -45,13 +45,13 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_iam.types.policy_parameter.serialize_query(item, pairs, f"{prefix}.{n}")
+        capo_iam.types.policy_parameter._serialize_query(item, pairs, f"{prefix}.{n}")
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> policyParameterListType:
+def _deserialize_query_flat(parent: Element, tag: str) -> policyParameterListType:
     import capo_iam.types.policy_parameter
 
     out: policyParameterListType = []
     for child in parent.findall(tag):
-        out.append(capo_iam.types.policy_parameter.deserialize_query(child))
+        out.append(capo_iam.types.policy_parameter._deserialize_query(child))
     return out

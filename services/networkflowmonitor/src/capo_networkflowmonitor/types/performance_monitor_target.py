@@ -16,12 +16,12 @@ class PerformanceMonitorTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PerformanceMonitorTarget) -> dict:
+def _serialize_json(value: PerformanceMonitorTarget) -> dict:
     out: dict = {}
     import capo_networkflowmonitor.types.performance_monitor_target_type
 
     out["type"] = (
-        capo_networkflowmonitor.types.performance_monitor_target_type.serialize_json(
+        capo_networkflowmonitor.types.performance_monitor_target_type._serialize_json(
             value["type"]
         )
     )
@@ -29,13 +29,13 @@ def serialize_json(value: PerformanceMonitorTarget) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PerformanceMonitorTarget:
+def _deserialize_json(data: dict) -> PerformanceMonitorTarget:
     out: PerformanceMonitorTarget = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_networkflowmonitor.types.performance_monitor_target_type
 
         out["type"] = (
-            capo_networkflowmonitor.types.performance_monitor_target_type.deserialize_json(
+            capo_networkflowmonitor.types.performance_monitor_target_type._deserialize_json(
                 data["type"]
             )
         )

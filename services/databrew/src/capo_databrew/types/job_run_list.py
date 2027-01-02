@@ -9,12 +9,12 @@ JobRunList: TypeAlias = list["capo_databrew.types.job_run.JobRun"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> JobRunList:
+def _deserialize_json(data: list) -> JobRunList:
     import capo_databrew.types.job_run
 
     out: JobRunList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_databrew.types.job_run.deserialize_json(item))
+        out.append(capo_databrew.types.job_run._deserialize_json(item))
     return out

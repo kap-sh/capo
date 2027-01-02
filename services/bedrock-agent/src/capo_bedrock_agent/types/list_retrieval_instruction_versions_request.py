@@ -24,6 +24,6 @@ class ListRetrievalInstructionVersionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRetrievalInstructionVersionsRequest) -> dict:
+def _serialize_json(value: ListRetrievalInstructionVersionsRequest) -> dict:
     out: dict = {}
     return out

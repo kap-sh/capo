@@ -19,13 +19,13 @@ class ListGroupsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListGroupsResponse:
+def _deserialize_json(data: dict) -> ListGroupsResponse:
     out: ListGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Groups") is not None:
         import capo_greengrass.types.__list_of_group_information
 
         out["groups"] = (
-            capo_greengrass.types.__list_of_group_information.deserialize_json(
+            capo_greengrass.types.__list_of_group_information._deserialize_json(
                 data["Groups"]
             )
         )

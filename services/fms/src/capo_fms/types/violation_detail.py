@@ -34,7 +34,7 @@ class ViolationDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ViolationDetail:
+def _deserialize_aws_json_1_1(data: dict) -> ViolationDetail:
     out: ViolationDetail = {}  # type: ignore[typeddict-item]
     if data.get("PolicyId") is not None:
         out["policy_id"] = data["PolicyId"]
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> ViolationDetail:
         import capo_fms.types.resource_violations
 
         out["resource_violations"] = (
-            capo_fms.types.resource_violations.deserialize_aws_json_1_1(
+            capo_fms.types.resource_violations._deserialize_aws_json_1_1(
                 data["ResourceViolations"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> ViolationDetail:
     if data.get("ResourceTags") is not None:
         import capo_fms.types.tag_list
 
-        out["resource_tags"] = capo_fms.types.tag_list.deserialize_aws_json_1_1(
+        out["resource_tags"] = capo_fms.types.tag_list._deserialize_aws_json_1_1(
             data["ResourceTags"]
         )
     if data.get("ResourceDescription") is not None:
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> ViolationDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ViolationDetail:
+def _deserialize_cbor(data: dict) -> ViolationDetail:
     out: ViolationDetail = {}  # type: ignore[typeddict-item]
     if data.get("PolicyId") is not None:
         out["policy_id"] = data["PolicyId"]
@@ -96,7 +96,7 @@ def deserialize_cbor(data: dict) -> ViolationDetail:
         import capo_fms.types.resource_violations
 
         out["resource_violations"] = (
-            capo_fms.types.resource_violations.deserialize_cbor(
+            capo_fms.types.resource_violations._deserialize_cbor(
                 data["ResourceViolations"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_cbor(data: dict) -> ViolationDetail:
     if data.get("ResourceTags") is not None:
         import capo_fms.types.tag_list
 
-        out["resource_tags"] = capo_fms.types.tag_list.deserialize_cbor(
+        out["resource_tags"] = capo_fms.types.tag_list._deserialize_cbor(
             data["ResourceTags"]
         )
     if data.get("ResourceDescription") is not None:

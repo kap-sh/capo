@@ -21,18 +21,18 @@ class DateColumnStatisticsData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DateColumnStatisticsData) -> dict:
+def _serialize_aws_json_1_1(value: DateColumnStatisticsData) -> dict:
     out: dict = {}
     if "minimum_value" in value:
         import capo_glue.types.timestamp
 
-        out["MinimumValue"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["MinimumValue"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["minimum_value"]
         )
     if "maximum_value" in value:
         import capo_glue.types.timestamp
 
-        out["MaximumValue"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["MaximumValue"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["maximum_value"]
         )
     out["NumberOfNulls"] = value.get("number_of_nulls", 0)
@@ -40,18 +40,18 @@ def serialize_aws_json_1_1(value: DateColumnStatisticsData) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DateColumnStatisticsData:
+def _deserialize_aws_json_1_1(data: dict) -> DateColumnStatisticsData:
     out: DateColumnStatisticsData = {}  # type: ignore[typeddict-item]
     if data.get("MinimumValue") is not None:
         import capo_glue.types.timestamp
 
-        out["minimum_value"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["minimum_value"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["MinimumValue"]
         )
     if data.get("MaximumValue") is not None:
         import capo_glue.types.timestamp
 
-        out["maximum_value"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["maximum_value"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["MaximumValue"]
         )
     if data.get("NumberOfNulls") is not None:

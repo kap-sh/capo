@@ -9,18 +9,18 @@ PIIRedactionMaskMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PIIRedactionMaskMode) -> str:
+def _serialize_aws_json_1_1(value: PIIRedactionMaskMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> PIIRedactionMaskMode:
+def _deserialize_aws_json_1_1(data: str) -> PIIRedactionMaskMode:
     return cast(PIIRedactionMaskMode, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PIIRedactionMaskMode) -> str:
+def _serialize_cbor(value: PIIRedactionMaskMode) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> PIIRedactionMaskMode:
+def _deserialize_cbor(data: str) -> PIIRedactionMaskMode:
     return cast(PIIRedactionMaskMode, data)

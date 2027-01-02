@@ -30,7 +30,7 @@ class ResourceNotFoundException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ResourceNotFoundException_:
+def _deserialize_aws_json_1_0(data: dict) -> ResourceNotFoundException_:
     out: ResourceNotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:
         out["request_id"] = data["requestId"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceNotFoundException_:
         import capo_marketplace_agreement.types.resource_type
 
         out["resource_type"] = (
-            capo_marketplace_agreement.types.resource_type.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.resource_type._deserialize_aws_json_1_0(
                 data["resourceType"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceNotFoundException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ResourceNotFoundException_:
+def _deserialize_cbor(data: dict) -> ResourceNotFoundException_:
     out: ResourceNotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:
         out["request_id"] = data["requestId"]
@@ -62,7 +62,7 @@ def deserialize_cbor(data: dict) -> ResourceNotFoundException_:
         import capo_marketplace_agreement.types.resource_type
 
         out["resource_type"] = (
-            capo_marketplace_agreement.types.resource_type.deserialize_cbor(
+            capo_marketplace_agreement.types.resource_type._deserialize_cbor(
                 data["resourceType"]
             )
         )
@@ -92,13 +92,13 @@ class ResourceNotFoundException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_0(
+    def _from_aws_json_1_0(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ResourceNotFoundException":
-        return cls(deserialize_aws_json_1_0(data), message, response=response)
+        return cls(_deserialize_aws_json_1_0(data), message, response=response)
 
     @classmethod
-    def from_cbor(
+    def _from_cbor(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ResourceNotFoundException":
-        return cls(deserialize_cbor(data), message, response=response)
+        return cls(_deserialize_cbor(data), message, response=response)

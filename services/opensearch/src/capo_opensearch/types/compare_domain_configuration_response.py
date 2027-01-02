@@ -21,7 +21,7 @@ class CompareDomainConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CompareDomainConfigurationResponse:
+def _deserialize_json(data: dict) -> CompareDomainConfigurationResponse:
     out: CompareDomainConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("SourceDomainArn") is not None:
         out["source_domain_arn"] = data["SourceDomainArn"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> CompareDomainConfigurationResponse:
         import capo_opensearch.types.compare_domain_configuration_category_map
 
         out["categories"] = (
-            capo_opensearch.types.compare_domain_configuration_category_map.deserialize_json(
+            capo_opensearch.types.compare_domain_configuration_category_map._deserialize_json(
                 data["Categories"]
             )
         )

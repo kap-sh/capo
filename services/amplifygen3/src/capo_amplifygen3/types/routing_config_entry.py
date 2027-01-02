@@ -16,14 +16,14 @@ class RoutingConfigEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutingConfigEntry) -> dict:
+def _serialize_json(value: RoutingConfigEntry) -> dict:
     out: dict = {}
     out["DeploymentId"] = value["deployment_id"]
     out["Weight"] = value["weight"]
     return out
 
 
-def deserialize_json(data: dict) -> RoutingConfigEntry:
+def _deserialize_json(data: dict) -> RoutingConfigEntry:
     out: RoutingConfigEntry = {}  # type: ignore[typeddict-item]
     if data.get("DeploymentId") is not None:
         out["deployment_id"] = data["DeploymentId"]

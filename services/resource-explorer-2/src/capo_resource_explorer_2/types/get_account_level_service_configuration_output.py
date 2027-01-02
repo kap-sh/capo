@@ -16,13 +16,13 @@ class GetAccountLevelServiceConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAccountLevelServiceConfigurationOutput:
+def _deserialize_json(data: dict) -> GetAccountLevelServiceConfigurationOutput:
     out: GetAccountLevelServiceConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("OrgConfiguration") is not None:
         import capo_resource_explorer_2.types.org_configuration
 
         out["org_configuration"] = (
-            capo_resource_explorer_2.types.org_configuration.deserialize_json(
+            capo_resource_explorer_2.types.org_configuration._deserialize_json(
                 data["OrgConfiguration"]
             )
         )

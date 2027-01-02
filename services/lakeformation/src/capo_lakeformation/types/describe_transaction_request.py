@@ -14,7 +14,7 @@ class DescribeTransactionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeTransactionRequest) -> dict:
+def _serialize_json(value: DescribeTransactionRequest) -> dict:
     out: dict = {}
     out["TransactionId"] = value["transaction_id"]
     return out

@@ -14,6 +14,6 @@ class GetSchemaAsJsonRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSchemaAsJsonRequest) -> dict:
+def _serialize_json(value: GetSchemaAsJsonRequest) -> dict:
     out: dict = {}
     return out

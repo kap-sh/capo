@@ -40,11 +40,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "LoadBalancerNotFound":
-            raise capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException.from_query(
+            raise capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "DependencyThrottle":
-            raise capo_elastic_load_balancing.errors.dependency_throttle_exception.DependencyThrottleException.from_query(
+            raise capo_elastic_load_balancing.errors.dependency_throttle_exception.DependencyThrottleException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_response(
 ) -> capo_elastic_load_balancing.types.describe_access_points_output.DescribeAccessPointsOutput:
     root = fromstring(response.read())
     result = root.find("DescribeLoadBalancersResult")
-    out: capo_elastic_load_balancing.types.describe_access_points_output.DescribeAccessPointsOutput = capo_elastic_load_balancing.types.describe_access_points_output.deserialize_query(
+    out: capo_elastic_load_balancing.types.describe_access_points_output.DescribeAccessPointsOutput = capo_elastic_load_balancing.types.describe_access_points_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -67,7 +67,7 @@ async def async_handle_response(
 ) -> capo_elastic_load_balancing.types.describe_access_points_output.DescribeAccessPointsOutput:
     root = fromstring(await response.aread())
     result = root.find("DescribeLoadBalancersResult")
-    out: capo_elastic_load_balancing.types.describe_access_points_output.DescribeAccessPointsOutput = capo_elastic_load_balancing.types.describe_access_points_output.deserialize_query(
+    out: capo_elastic_load_balancing.types.describe_access_points_output.DescribeAccessPointsOutput = capo_elastic_load_balancing.types.describe_access_points_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -121,7 +121,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeLoadBalancers"))
     pairs.append(("Version", "2012-06-01"))
-    capo_elastic_load_balancing.types.describe_access_points_input.serialize_query(
+    capo_elastic_load_balancing.types.describe_access_points_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

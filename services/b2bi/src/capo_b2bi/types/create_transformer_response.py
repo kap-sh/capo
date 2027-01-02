@@ -50,7 +50,7 @@ class CreateTransformerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateTransformerResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateTransformerResponse:
     out: CreateTransformerResponse = {}  # type: ignore[typeddict-item]
     if data.get("transformerId") is not None:
         out["transformer_id"] = data["transformerId"]
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateTransformerResponse:
     if data.get("status") is not None:
         import capo_b2bi.types.transformer_status
 
-        out["status"] = capo_b2bi.types.transformer_status.deserialize_aws_json_1_0(
+        out["status"] = capo_b2bi.types.transformer_status._deserialize_aws_json_1_0(
             data["status"]
         )
     else:
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateTransformerResponse:
     if data.get("createdAt") is not None:
         import capo_b2bi.types.created_date
 
-        out["created_at"] = capo_b2bi.types.created_date.deserialize_aws_json_1_0(
+        out["created_at"] = capo_b2bi.types.created_date._deserialize_aws_json_1_0(
             data["createdAt"]
         )
     else:
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateTransformerResponse:
     if data.get("fileFormat") is not None:
         import capo_b2bi.types.file_format
 
-        out["file_format"] = capo_b2bi.types.file_format.deserialize_aws_json_1_0(
+        out["file_format"] = capo_b2bi.types.file_format._deserialize_aws_json_1_0(
             data["fileFormat"]
         )
     else:
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateTransformerResponse:
     if data.get("ediType") is not None:
         import capo_b2bi.types.edi_type
 
-        out["edi_type"] = capo_b2bi.types.edi_type.deserialize_aws_json_1_0(
+        out["edi_type"] = capo_b2bi.types.edi_type._deserialize_aws_json_1_0(
             data["ediType"]
         )
     if data.get("sampleDocument") is not None:
@@ -110,21 +110,21 @@ def deserialize_aws_json_1_0(data: dict) -> CreateTransformerResponse:
         import capo_b2bi.types.input_conversion
 
         out["input_conversion"] = (
-            capo_b2bi.types.input_conversion.deserialize_aws_json_1_0(
+            capo_b2bi.types.input_conversion._deserialize_aws_json_1_0(
                 data["inputConversion"]
             )
         )
     if data.get("mapping") is not None:
         import capo_b2bi.types.mapping
 
-        out["mapping"] = capo_b2bi.types.mapping.deserialize_aws_json_1_0(
+        out["mapping"] = capo_b2bi.types.mapping._deserialize_aws_json_1_0(
             data["mapping"]
         )
     if data.get("outputConversion") is not None:
         import capo_b2bi.types.output_conversion
 
         out["output_conversion"] = (
-            capo_b2bi.types.output_conversion.deserialize_aws_json_1_0(
+            capo_b2bi.types.output_conversion._deserialize_aws_json_1_0(
                 data["outputConversion"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateTransformerResponse:
         import capo_b2bi.types.sample_documents
 
         out["sample_documents"] = (
-            capo_b2bi.types.sample_documents.deserialize_aws_json_1_0(
+            capo_b2bi.types.sample_documents._deserialize_aws_json_1_0(
                 data["sampleDocuments"]
             )
         )

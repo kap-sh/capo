@@ -22,6 +22,6 @@ class ListTargetAccountConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTargetAccountConfigurationsRequest) -> dict:
+def _serialize_json(value: ListTargetAccountConfigurationsRequest) -> dict:
     out: dict = {}
     return out

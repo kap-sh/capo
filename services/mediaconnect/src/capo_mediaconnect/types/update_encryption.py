@@ -31,12 +31,12 @@ class UpdateEncryption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEncryption) -> dict:
+def _serialize_json(value: UpdateEncryption) -> dict:
     out: dict = {}
     if "algorithm" in value:
         import capo_mediaconnect.types.algorithm
 
-        out["algorithm"] = capo_mediaconnect.types.algorithm.serialize_json(
+        out["algorithm"] = capo_mediaconnect.types.algorithm._serialize_json(
             value["algorithm"]
         )
     if "constant_initialization_vector" in value:
@@ -46,7 +46,7 @@ def serialize_json(value: UpdateEncryption) -> dict:
     if "key_type" in value:
         import capo_mediaconnect.types.key_type
 
-        out["keyType"] = capo_mediaconnect.types.key_type.serialize_json(
+        out["keyType"] = capo_mediaconnect.types.key_type._serialize_json(
             value["key_type"]
         )
     if "region" in value:

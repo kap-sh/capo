@@ -28,12 +28,12 @@ ValidationError: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ValidationError:
+def _deserialize_json(data: dict) -> ValidationError:
     if data.get("fieldConstraint") is not None:
         import capo_cloudextensions.types.field_constraint
 
         return {
-            "fieldConstraint": capo_cloudextensions.types.field_constraint.deserialize_json(
+            "fieldConstraint": capo_cloudextensions.types.field_constraint._deserialize_json(
                 data["fieldConstraint"]
             )
         }
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> ValidationError:
         import capo_cloudextensions.types.semantic_error
 
         return {
-            "semanticError": capo_cloudextensions.types.semantic_error.deserialize_json(
+            "semanticError": capo_cloudextensions.types.semantic_error._deserialize_json(
                 data["semanticError"]
             )
         }

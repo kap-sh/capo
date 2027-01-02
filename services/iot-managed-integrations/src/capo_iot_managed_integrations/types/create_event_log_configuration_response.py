@@ -16,7 +16,7 @@ class CreateEventLogConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateEventLogConfigurationResponse:
+def _deserialize_json(data: dict) -> CreateEventLogConfigurationResponse:
     out: CreateEventLogConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]

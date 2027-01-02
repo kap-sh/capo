@@ -19,7 +19,7 @@ class PricingDetail(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PricingDetail:
+def _deserialize_ec2_query(el: Element) -> PricingDetail:
     out: PricingDetail = {}  # type: ignore[typeddict-item]
     child_count = el.find("count")
     if child_count is not None:

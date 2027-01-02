@@ -10,5 +10,5 @@ HLSDiscontinuityMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HLSDiscontinuityMode) -> str:
+def _serialize_json(value: HLSDiscontinuityMode) -> str:
     return value

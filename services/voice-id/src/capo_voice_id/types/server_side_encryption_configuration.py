@@ -14,13 +14,13 @@ class ServerSideEncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ServerSideEncryptionConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: ServerSideEncryptionConfiguration) -> dict:
     out: dict = {}
     out["KmsKeyId"] = value["kms_key_id"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ServerSideEncryptionConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> ServerSideEncryptionConfiguration:
     out: ServerSideEncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("KmsKeyId") is not None:
         out["kms_key_id"] = data["KmsKeyId"]

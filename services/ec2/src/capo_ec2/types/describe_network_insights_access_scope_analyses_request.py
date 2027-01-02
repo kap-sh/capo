@@ -44,7 +44,7 @@ class DescribeNetworkInsightsAccessScopeAnalysesRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: DescribeNetworkInsightsAccessScopeAnalysesRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -53,7 +53,7 @@ def serialize_ec2_query(
     if "network_insights_access_scope_analysis_ids" in value:
         import capo_ec2.types.network_insights_access_scope_analysis_id_list
 
-        capo_ec2.types.network_insights_access_scope_analysis_id_list.serialize_ec2_query(
+        capo_ec2.types.network_insights_access_scope_analysis_id_list._serialize_ec2_query(
             value["network_insights_access_scope_analysis_ids"],
             pairs,
             f"{key_prefix}NetworkInsightsAccessScopeAnalysisId",
@@ -68,7 +68,7 @@ def serialize_ec2_query(
     if "analysis_start_time_begin" in value:
         import capo_ec2.types.millisecond_date_time
 
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
+        capo_ec2.types.millisecond_date_time._serialize_ec2_query(
             value["analysis_start_time_begin"],
             pairs,
             f"{key_prefix}AnalysisStartTimeBegin",
@@ -76,13 +76,13 @@ def serialize_ec2_query(
     if "analysis_start_time_end" in value:
         import capo_ec2.types.millisecond_date_time
 
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
+        capo_ec2.types.millisecond_date_time._serialize_ec2_query(
             value["analysis_start_time_end"], pairs, f"{key_prefix}AnalysisStartTimeEnd"
         )
     if "filters" in value:
         import capo_ec2.types.filter_list
 
-        capo_ec2.types.filter_list.serialize_ec2_query(
+        capo_ec2.types.filter_list._serialize_ec2_query(
             value["filters"], pairs, f"{key_prefix}Filter"
         )
     if "max_results" in value:

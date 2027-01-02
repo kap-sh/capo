@@ -29,20 +29,20 @@ class AnomalousLogGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnomalousLogGroup:
+def _deserialize_json(data: dict) -> AnomalousLogGroup:
     out: AnomalousLogGroup = {}  # type: ignore[typeddict-item]
     if data.get("LogGroupName") is not None:
         out["log_group_name"] = data["LogGroupName"]
     if data.get("ImpactStartTime") is not None:
         import capo_devops_guru.types.timestamp
 
-        out["impact_start_time"] = capo_devops_guru.types.timestamp.deserialize_json(
+        out["impact_start_time"] = capo_devops_guru.types.timestamp._deserialize_json(
             data["ImpactStartTime"]
         )
     if data.get("ImpactEndTime") is not None:
         import capo_devops_guru.types.timestamp
 
-        out["impact_end_time"] = capo_devops_guru.types.timestamp.deserialize_json(
+        out["impact_end_time"] = capo_devops_guru.types.timestamp._deserialize_json(
             data["ImpactEndTime"]
         )
     if data.get("NumberOfLogLinesScanned") is not None:
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> AnomalousLogGroup:
         import capo_devops_guru.types.log_anomaly_showcases
 
         out["log_anomaly_showcases"] = (
-            capo_devops_guru.types.log_anomaly_showcases.deserialize_json(
+            capo_devops_guru.types.log_anomaly_showcases._deserialize_json(
                 data["LogAnomalyShowcases"]
             )
         )

@@ -11,5 +11,5 @@ RegistrationTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegistrationTypeList) -> list:
+def _serialize_json(value: RegistrationTypeList) -> list:
     return list(value)

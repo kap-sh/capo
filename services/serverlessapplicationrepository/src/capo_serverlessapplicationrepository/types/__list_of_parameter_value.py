@@ -11,13 +11,13 @@ __listOfParameterValue: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfParameterValue) -> list:
+def _serialize_json(value: __listOfParameterValue) -> list:
     import capo_serverlessapplicationrepository.types.parameter_value
 
     out: list = []
     for item in value:
         out.append(
-            capo_serverlessapplicationrepository.types.parameter_value.serialize_json(
+            capo_serverlessapplicationrepository.types.parameter_value._serialize_json(
                 item
             )
         )

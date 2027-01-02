@@ -14,7 +14,7 @@ class GetRecordingConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRecordingConfigurationRequest) -> dict:
+def _serialize_json(value: GetRecordingConfigurationRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     return out

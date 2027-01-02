@@ -17,12 +17,12 @@ class ListManagedEndpointsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListManagedEndpointsResponse:
+def _deserialize_json(data: dict) -> ListManagedEndpointsResponse:
     out: ListManagedEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("endpoints") is not None:
         import capo_emr_containers.types.endpoints
 
-        out["endpoints"] = capo_emr_containers.types.endpoints.deserialize_json(
+        out["endpoints"] = capo_emr_containers.types.endpoints._deserialize_json(
             data["endpoints"]
         )
     if data.get("nextToken") is not None:
@@ -30,12 +30,12 @@ def deserialize_json(data: dict) -> ListManagedEndpointsResponse:
     return out
 
 
-def redact_sensitive(value: ListManagedEndpointsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListManagedEndpointsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "endpoints" in value:
         import capo_emr_containers.types.endpoints
 
-        out["endpoints"] = capo_emr_containers.types.endpoints.redact_sensitive(
+        out["endpoints"] = capo_emr_containers.types.endpoints._redact_sensitive(
             value["endpoints"]
         )
     return out

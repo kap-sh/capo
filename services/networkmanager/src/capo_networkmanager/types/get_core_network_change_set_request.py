@@ -23,6 +23,6 @@ class GetCoreNetworkChangeSetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCoreNetworkChangeSetRequest) -> dict:
+def _serialize_json(value: GetCoreNetworkChangeSetRequest) -> dict:
     out: dict = {}
     return out

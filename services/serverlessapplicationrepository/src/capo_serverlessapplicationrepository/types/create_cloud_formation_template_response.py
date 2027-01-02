@@ -39,7 +39,7 @@ class CreateCloudFormationTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateCloudFormationTemplateResponse:
+def _deserialize_json(data: dict) -> CreateCloudFormationTemplateResponse:
     out: CreateCloudFormationTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:
         out["application_id"] = data["applicationId"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> CreateCloudFormationTemplateResponse:
         import capo_serverlessapplicationrepository.types.status
 
         out["status"] = (
-            capo_serverlessapplicationrepository.types.status.deserialize_json(
+            capo_serverlessapplicationrepository.types.status._deserialize_json(
                 data["status"]
             )
         )

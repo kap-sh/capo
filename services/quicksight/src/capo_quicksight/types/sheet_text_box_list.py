@@ -9,21 +9,21 @@ SheetTextBoxList: TypeAlias = list["capo_quicksight.types.sheet_text_box.SheetTe
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SheetTextBoxList) -> list:
+def _serialize_json(value: SheetTextBoxList) -> list:
     import capo_quicksight.types.sheet_text_box
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.sheet_text_box.serialize_json(item))
+        out.append(capo_quicksight.types.sheet_text_box._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> SheetTextBoxList:
+def _deserialize_json(data: list) -> SheetTextBoxList:
     import capo_quicksight.types.sheet_text_box
 
     out: SheetTextBoxList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.sheet_text_box.deserialize_json(item))
+        out.append(capo_quicksight.types.sheet_text_box._deserialize_json(item))
     return out

@@ -17,7 +17,7 @@ class QueryExecutionContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryExecutionContext) -> dict:
+def _serialize_json(value: QueryExecutionContext) -> dict:
     out: dict = {}
     if "database" in value:
         out["Database"] = value["database"]
@@ -26,7 +26,7 @@ def serialize_json(value: QueryExecutionContext) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> QueryExecutionContext:
+def _deserialize_json(data: dict) -> QueryExecutionContext:
     out: QueryExecutionContext = {}  # type: ignore[typeddict-item]
     if data.get("Database") is not None:
         out["database"] = data["Database"]

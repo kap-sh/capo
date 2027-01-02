@@ -19,27 +19,27 @@ class CategoryDrillDownFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CategoryDrillDownFilter) -> dict:
+def _serialize_json(value: CategoryDrillDownFilter) -> dict:
     out: dict = {}
     import capo_quicksight.types.column_identifier
 
-    out["Column"] = capo_quicksight.types.column_identifier.serialize_json(
+    out["Column"] = capo_quicksight.types.column_identifier._serialize_json(
         value["column"]
     )
     import capo_quicksight.types.category_value_list
 
-    out["CategoryValues"] = capo_quicksight.types.category_value_list.serialize_json(
+    out["CategoryValues"] = capo_quicksight.types.category_value_list._serialize_json(
         value["category_values"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> CategoryDrillDownFilter:
+def _deserialize_json(data: dict) -> CategoryDrillDownFilter:
     out: CategoryDrillDownFilter = {}  # type: ignore[typeddict-item]
     if data.get("Column") is not None:
         import capo_quicksight.types.column_identifier
 
-        out["column"] = capo_quicksight.types.column_identifier.deserialize_json(
+        out["column"] = capo_quicksight.types.column_identifier._deserialize_json(
             data["Column"]
         )
     else:
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> CategoryDrillDownFilter:
         import capo_quicksight.types.category_value_list
 
         out["category_values"] = (
-            capo_quicksight.types.category_value_list.deserialize_json(
+            capo_quicksight.types.category_value_list._deserialize_json(
                 data["CategoryValues"]
             )
         )

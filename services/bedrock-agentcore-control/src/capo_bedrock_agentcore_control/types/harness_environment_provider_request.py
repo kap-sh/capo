@@ -26,7 +26,7 @@ HarnessEnvironmentProviderRequest: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessEnvironmentProviderRequest) -> dict:
+def _serialize_json(value: HarnessEnvironmentProviderRequest) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"HarnessEnvironmentProviderRequest: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_json(value: HarnessEnvironmentProviderRequest) -> dict:
         import capo_bedrock_agentcore_control.types.harness_agent_core_runtime_environment_request
 
         return {
-            "agentCoreRuntimeEnvironment": capo_bedrock_agentcore_control.types.harness_agent_core_runtime_environment_request.serialize_json(
+            "agentCoreRuntimeEnvironment": capo_bedrock_agentcore_control.types.harness_agent_core_runtime_environment_request._serialize_json(
                 value["agentCoreRuntimeEnvironment"]
             )
         }

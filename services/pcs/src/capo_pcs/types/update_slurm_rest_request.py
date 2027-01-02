@@ -14,12 +14,12 @@ class UpdateSlurmRestRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateSlurmRestRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateSlurmRestRequest) -> dict:
     out: dict = {}
     if "mode" in value:
         import capo_pcs.types.slurm_rest_mode
 
-        out["mode"] = capo_pcs.types.slurm_rest_mode.serialize_aws_json_1_0(
+        out["mode"] = capo_pcs.types.slurm_rest_mode._serialize_aws_json_1_0(
             value["mode"]
         )
     return out

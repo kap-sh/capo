@@ -32,13 +32,13 @@ class SearchJobsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchJobsRequest) -> dict:
+def _serialize_json(value: SearchJobsRequest) -> dict:
     out: dict = {}
     if "filter_expressions" in value:
         import capo_deadline.types.search_grouped_filter_expressions
 
         out["filterExpressions"] = (
-            capo_deadline.types.search_grouped_filter_expressions.serialize_json(
+            capo_deadline.types.search_grouped_filter_expressions._serialize_json(
                 value["filter_expressions"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_json(value: SearchJobsRequest) -> dict:
         import capo_deadline.types.search_sort_expressions
 
         out["sortExpressions"] = (
-            capo_deadline.types.search_sort_expressions.serialize_json(
+            capo_deadline.types.search_sort_expressions._serialize_json(
                 value["sort_expressions"]
             )
         )
@@ -55,5 +55,5 @@ def serialize_json(value: SearchJobsRequest) -> dict:
         out["pageSize"] = value["page_size"]
     import capo_deadline.types.queue_ids
 
-    out["queueIds"] = capo_deadline.types.queue_ids.serialize_json(value["queue_ids"])
+    out["queueIds"] = capo_deadline.types.queue_ids._serialize_json(value["queue_ids"])
     return out

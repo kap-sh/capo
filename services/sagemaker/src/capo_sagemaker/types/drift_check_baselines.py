@@ -29,19 +29,19 @@ class DriftCheckBaselines(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DriftCheckBaselines) -> dict:
+def _serialize_aws_json_1_1(value: DriftCheckBaselines) -> dict:
     out: dict = {}
     if "bias" in value:
         import capo_sagemaker.types.drift_check_bias
 
-        out["Bias"] = capo_sagemaker.types.drift_check_bias.serialize_aws_json_1_1(
+        out["Bias"] = capo_sagemaker.types.drift_check_bias._serialize_aws_json_1_1(
             value["bias"]
         )
     if "explainability" in value:
         import capo_sagemaker.types.drift_check_explainability
 
         out["Explainability"] = (
-            capo_sagemaker.types.drift_check_explainability.serialize_aws_json_1_1(
+            capo_sagemaker.types.drift_check_explainability._serialize_aws_json_1_1(
                 value["explainability"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: DriftCheckBaselines) -> dict:
         import capo_sagemaker.types.drift_check_model_quality
 
         out["ModelQuality"] = (
-            capo_sagemaker.types.drift_check_model_quality.serialize_aws_json_1_1(
+            capo_sagemaker.types.drift_check_model_quality._serialize_aws_json_1_1(
                 value["model_quality"]
             )
         )
@@ -57,26 +57,26 @@ def serialize_aws_json_1_1(value: DriftCheckBaselines) -> dict:
         import capo_sagemaker.types.drift_check_model_data_quality
 
         out["ModelDataQuality"] = (
-            capo_sagemaker.types.drift_check_model_data_quality.serialize_aws_json_1_1(
+            capo_sagemaker.types.drift_check_model_data_quality._serialize_aws_json_1_1(
                 value["model_data_quality"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DriftCheckBaselines:
+def _deserialize_aws_json_1_1(data: dict) -> DriftCheckBaselines:
     out: DriftCheckBaselines = {}  # type: ignore[typeddict-item]
     if data.get("Bias") is not None:
         import capo_sagemaker.types.drift_check_bias
 
-        out["bias"] = capo_sagemaker.types.drift_check_bias.deserialize_aws_json_1_1(
+        out["bias"] = capo_sagemaker.types.drift_check_bias._deserialize_aws_json_1_1(
             data["Bias"]
         )
     if data.get("Explainability") is not None:
         import capo_sagemaker.types.drift_check_explainability
 
         out["explainability"] = (
-            capo_sagemaker.types.drift_check_explainability.deserialize_aws_json_1_1(
+            capo_sagemaker.types.drift_check_explainability._deserialize_aws_json_1_1(
                 data["Explainability"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> DriftCheckBaselines:
         import capo_sagemaker.types.drift_check_model_quality
 
         out["model_quality"] = (
-            capo_sagemaker.types.drift_check_model_quality.deserialize_aws_json_1_1(
+            capo_sagemaker.types.drift_check_model_quality._deserialize_aws_json_1_1(
                 data["ModelQuality"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> DriftCheckBaselines:
         import capo_sagemaker.types.drift_check_model_data_quality
 
         out["model_data_quality"] = (
-            capo_sagemaker.types.drift_check_model_data_quality.deserialize_aws_json_1_1(
+            capo_sagemaker.types.drift_check_model_data_quality._deserialize_aws_json_1_1(
                 data["ModelDataQuality"]
             )
         )

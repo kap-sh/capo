@@ -23,7 +23,7 @@ class DataLakeAccessProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataLakeAccessProperties) -> dict:
+def _serialize_aws_json_1_1(value: DataLakeAccessProperties) -> dict:
     out: dict = {}
     out["DataLakeAccess"] = value.get("data_lake_access", False)
     if "data_transfer_role" in value:

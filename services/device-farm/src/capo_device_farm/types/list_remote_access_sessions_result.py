@@ -19,13 +19,13 @@ class ListRemoteAccessSessionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListRemoteAccessSessionsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListRemoteAccessSessionsResult:
     out: ListRemoteAccessSessionsResult = {}  # type: ignore[typeddict-item]
     if data.get("remoteAccessSessions") is not None:
         import capo_device_farm.types.remote_access_sessions
 
         out["remote_access_sessions"] = (
-            capo_device_farm.types.remote_access_sessions.deserialize_aws_json_1_1(
+            capo_device_farm.types.remote_access_sessions._deserialize_aws_json_1_1(
                 data["remoteAccessSessions"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListRemoteAccessSessionsResult:
     return out
 
 
-def redact_sensitive(value: ListRemoteAccessSessionsResult) -> dict[str, Any]:
+def _redact_sensitive(value: ListRemoteAccessSessionsResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "remote_access_sessions" in value:
         import capo_device_farm.types.remote_access_sessions
 
         out["remote_access_sessions"] = (
-            capo_device_farm.types.remote_access_sessions.redact_sensitive(
+            capo_device_farm.types.remote_access_sessions._redact_sensitive(
                 value["remote_access_sessions"]
             )
         )

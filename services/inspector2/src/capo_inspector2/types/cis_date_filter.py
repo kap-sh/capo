@@ -16,13 +16,13 @@ class CisDateFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CisDateFilter) -> dict:
+def _serialize_json(value: CisDateFilter) -> dict:
     out: dict = {}
     if "earliest_scan_start_time" in value:
         import capo_inspector2.types._prelude.timestamp
 
         out["earliestScanStartTime"] = (
-            capo_inspector2.types._prelude.timestamp.serialize_json(
+            capo_inspector2.types._prelude.timestamp._serialize_json(
                 value["earliest_scan_start_time"]
             )
         )
@@ -30,7 +30,7 @@ def serialize_json(value: CisDateFilter) -> dict:
         import capo_inspector2.types._prelude.timestamp
 
         out["latestScanStartTime"] = (
-            capo_inspector2.types._prelude.timestamp.serialize_json(
+            capo_inspector2.types._prelude.timestamp._serialize_json(
                 value["latest_scan_start_time"]
             )
         )

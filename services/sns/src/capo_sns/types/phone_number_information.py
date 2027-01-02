@@ -33,13 +33,15 @@ class PhoneNumberInformation(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PhoneNumberInformation:
+def _deserialize_query(el: Element) -> PhoneNumberInformation:
     out: PhoneNumberInformation = {}  # type: ignore[typeddict-item]
     child_created_at = el.find("CreatedAt")
     if child_created_at is not None:
         import capo_sns.types.timestamp
 
-        out["created_at"] = capo_sns.types.timestamp.deserialize_query(child_created_at)
+        out["created_at"] = capo_sns.types.timestamp._deserialize_query(
+            child_created_at
+        )
     child_phone_number = el.find("PhoneNumber")
     if child_phone_number is not None:
         out["phone_number"] = str(child_phone_number.text or "")
@@ -53,7 +55,7 @@ def deserialize_query(el: Element) -> PhoneNumberInformation:
     if child_route_type is not None:
         import capo_sns.types.route_type
 
-        out["route_type"] = capo_sns.types.route_type.deserialize_query(
+        out["route_type"] = capo_sns.types.route_type._deserialize_query(
             child_route_type
         )
     child_number_capabilities = el.find("NumberCapabilities")
@@ -61,14 +63,14 @@ def deserialize_query(el: Element) -> PhoneNumberInformation:
         import capo_sns.types.number_capability_list
 
         out["number_capabilities"] = (
-            capo_sns.types.number_capability_list.deserialize_query(
+            capo_sns.types.number_capability_list._deserialize_query(
                 child_number_capabilities
             )
         )
     return out
 
 
-def redact_sensitive(value: PhoneNumberInformation) -> dict[str, Any]:
+def _redact_sensitive(value: PhoneNumberInformation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "phone_number" in value:
         out["phone_number"] = "*** Sensitive Data Redacted ***"

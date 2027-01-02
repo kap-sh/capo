@@ -26,13 +26,13 @@ class HttpGatewayRouteRewrite(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpGatewayRouteRewrite) -> dict:
+def _serialize_json(value: HttpGatewayRouteRewrite) -> dict:
     out: dict = {}
     if "prefix" in value:
         import capo_app_mesh.types.http_gateway_route_prefix_rewrite
 
         out["prefix"] = (
-            capo_app_mesh.types.http_gateway_route_prefix_rewrite.serialize_json(
+            capo_app_mesh.types.http_gateway_route_prefix_rewrite._serialize_json(
                 value["prefix"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: HttpGatewayRouteRewrite) -> dict:
         import capo_app_mesh.types.http_gateway_route_path_rewrite
 
         out["path"] = (
-            capo_app_mesh.types.http_gateway_route_path_rewrite.serialize_json(
+            capo_app_mesh.types.http_gateway_route_path_rewrite._serialize_json(
                 value["path"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: HttpGatewayRouteRewrite) -> dict:
         import capo_app_mesh.types.gateway_route_hostname_rewrite
 
         out["hostname"] = (
-            capo_app_mesh.types.gateway_route_hostname_rewrite.serialize_json(
+            capo_app_mesh.types.gateway_route_hostname_rewrite._serialize_json(
                 value["hostname"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> HttpGatewayRouteRewrite:
+def _deserialize_json(data: dict) -> HttpGatewayRouteRewrite:
     out: HttpGatewayRouteRewrite = {}  # type: ignore[typeddict-item]
     if data.get("prefix") is not None:
         import capo_app_mesh.types.http_gateway_route_prefix_rewrite
 
         out["prefix"] = (
-            capo_app_mesh.types.http_gateway_route_prefix_rewrite.deserialize_json(
+            capo_app_mesh.types.http_gateway_route_prefix_rewrite._deserialize_json(
                 data["prefix"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> HttpGatewayRouteRewrite:
         import capo_app_mesh.types.http_gateway_route_path_rewrite
 
         out["path"] = (
-            capo_app_mesh.types.http_gateway_route_path_rewrite.deserialize_json(
+            capo_app_mesh.types.http_gateway_route_path_rewrite._deserialize_json(
                 data["path"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> HttpGatewayRouteRewrite:
         import capo_app_mesh.types.gateway_route_hostname_rewrite
 
         out["hostname"] = (
-            capo_app_mesh.types.gateway_route_hostname_rewrite.deserialize_json(
+            capo_app_mesh.types.gateway_route_hostname_rewrite._deserialize_json(
                 data["hostname"]
             )
         )

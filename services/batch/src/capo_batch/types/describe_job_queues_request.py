@@ -20,12 +20,12 @@ class DescribeJobQueuesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeJobQueuesRequest) -> dict:
+def _serialize_json(value: DescribeJobQueuesRequest) -> dict:
     out: dict = {}
     if "job_queues" in value:
         import capo_batch.types.string_list
 
-        out["jobQueues"] = capo_batch.types.string_list.serialize_json(
+        out["jobQueues"] = capo_batch.types.string_list._serialize_json(
             value["job_queues"]
         )
     if "max_results" in value:

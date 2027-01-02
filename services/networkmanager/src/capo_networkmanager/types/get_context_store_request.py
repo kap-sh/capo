@@ -14,6 +14,6 @@ class GetContextStoreRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetContextStoreRequest) -> dict:
+def _serialize_json(value: GetContextStoreRequest) -> dict:
     out: dict = {}
     return out

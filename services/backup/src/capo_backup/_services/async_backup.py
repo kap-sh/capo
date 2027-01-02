@@ -424,7 +424,7 @@ class AsyncBackupClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -505,11 +505,11 @@ class AsyncBackupClient:
         ) -> dict[str, Any]:
             import capo_backup.types.associate_backup_vault_mpa_approval_team_input
 
-            return capo_backup.types.associate_backup_vault_mpa_approval_team_input.redact_sensitive(
+            return capo_backup.types.associate_backup_vault_mpa_approval_team_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AssociateBackupVaultMpaApprovalTeam", redact_input=_redact_input
@@ -569,7 +569,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelLegalHold")
         )
         input_: capo_backup.types.cancel_legal_hold_input.CancelLegalHoldInput = {
@@ -643,12 +643,12 @@ class AsyncBackupClient:
             import capo_backup.types.create_backup_access_point_request
 
             return (
-                capo_backup.types.create_backup_access_point_request.redact_sensitive(
+                capo_backup.types.create_backup_access_point_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateBackupAccessPoint", redact_input=_redact_input),
         )
@@ -715,9 +715,9 @@ class AsyncBackupClient:
         ) -> dict[str, Any]:
             import capo_backup.types.create_backup_plan_input
 
-            return capo_backup.types.create_backup_plan_input.redact_sensitive(input_)
+            return capo_backup.types.create_backup_plan_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateBackupPlan", redact_input=_redact_input),
         )
@@ -777,7 +777,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBackupSelection")
         )
         input_: capo_backup.types.create_backup_selection_input.CreateBackupSelectionInput = {
@@ -842,9 +842,9 @@ class AsyncBackupClient:
         ) -> dict[str, Any]:
             import capo_backup.types.create_backup_vault_input
 
-            return capo_backup.types.create_backup_vault_input.redact_sensitive(input_)
+            return capo_backup.types.create_backup_vault_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateBackupVault", redact_input=_redact_input),
         )
@@ -912,7 +912,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFramework")
         )
         input_: capo_backup.types.create_framework_input.CreateFrameworkInput = {
@@ -984,9 +984,9 @@ class AsyncBackupClient:
         ) -> dict[str, Any]:
             import capo_backup.types.create_legal_hold_input
 
-            return capo_backup.types.create_legal_hold_input.redact_sensitive(input_)
+            return capo_backup.types.create_legal_hold_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateLegalHold", redact_input=_redact_input),
         )
@@ -1059,11 +1059,11 @@ class AsyncBackupClient:
         ) -> dict[str, Any]:
             import capo_backup.types.create_local_backup_vault_input
 
-            return capo_backup.types.create_local_backup_vault_input.redact_sensitive(
+            return capo_backup.types.create_local_backup_vault_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateLocalBackupVault", redact_input=_redact_input),
         )
@@ -1137,11 +1137,11 @@ class AsyncBackupClient:
         ) -> dict[str, Any]:
             import capo_backup.types.create_logically_air_gapped_backup_vault_input
 
-            return capo_backup.types.create_logically_air_gapped_backup_vault_input.redact_sensitive(
+            return capo_backup.types.create_logically_air_gapped_backup_vault_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateLogicallyAirGappedBackupVault", redact_input=_redact_input
@@ -1215,7 +1215,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateReportPlan")
         )
         input_: capo_backup.types.create_report_plan_input.CreateReportPlanInput = {
@@ -1293,11 +1293,11 @@ class AsyncBackupClient:
         ) -> dict[str, Any]:
             import capo_backup.types.create_restore_access_backup_vault_input
 
-            return capo_backup.types.create_restore_access_backup_vault_input.redact_sensitive(
+            return capo_backup.types.create_restore_access_backup_vault_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateRestoreAccessBackupVault", redact_input=_redact_input
@@ -1371,11 +1371,13 @@ class AsyncBackupClient:
         ) -> dict[str, Any]:
             import capo_backup.types.create_restore_testing_plan_input
 
-            return capo_backup.types.create_restore_testing_plan_input.redact_sensitive(
-                input_
+            return (
+                capo_backup.types.create_restore_testing_plan_input._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateRestoreTestingPlan", redact_input=_redact_input),
         )
@@ -1440,11 +1442,11 @@ class AsyncBackupClient:
         ) -> dict[str, Any]:
             import capo_backup.types.create_restore_testing_selection_input
 
-            return capo_backup.types.create_restore_testing_selection_input.redact_sensitive(
+            return capo_backup.types.create_restore_testing_selection_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateRestoreTestingSelection", redact_input=_redact_input
@@ -1513,12 +1515,12 @@ class AsyncBackupClient:
             import capo_backup.types.create_tiering_configuration_input
 
             return (
-                capo_backup.types.create_tiering_configuration_input.redact_sensitive(
+                capo_backup.types.create_tiering_configuration_input._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateTieringConfiguration", redact_input=_redact_input),
         )
@@ -1572,7 +1574,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBackupAccessPoint")
         )
         input_: capo_backup.types.delete_backup_access_point_input.DeleteBackupAccessPointInput = {
@@ -1622,7 +1624,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBackupPlan")
         )
         input_: capo_backup.types.delete_backup_plan_input.DeleteBackupPlanInput = {
@@ -1671,7 +1673,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBackupSelection")
         )
         input_: capo_backup.types.delete_backup_selection_input.DeleteBackupSelectionInput = {
@@ -1721,7 +1723,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBackupVault")
         )
         input_: capo_backup.types.delete_backup_vault_input.DeleteBackupVaultInput = {
@@ -1768,7 +1770,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBackupVaultAccessPolicy")
         )
         input_: capo_backup.types.delete_backup_vault_access_policy_input.DeleteBackupVaultAccessPolicyInput = {
@@ -1816,7 +1818,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBackupVaultLockConfiguration")
         )
         input_: capo_backup.types.delete_backup_vault_lock_configuration_input.DeleteBackupVaultLockConfigurationInput = {
@@ -1863,7 +1865,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBackupVaultNotifications")
         )
         input_: capo_backup.types.delete_backup_vault_notifications_input.DeleteBackupVaultNotificationsInput = {
@@ -1911,7 +1913,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFramework")
         )
         input_: capo_backup.types.delete_framework_input.DeleteFrameworkInput = {
@@ -1962,7 +1964,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRecoveryPoint")
         )
         input_: capo_backup.types.delete_recovery_point_input.DeleteRecoveryPointInput = {
@@ -2011,7 +2013,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteReportPlan")
         )
         input_: capo_backup.types.delete_report_plan_input.DeleteReportPlanInput = {
@@ -2056,7 +2058,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRestoreTestingPlan")
         )
         input_: capo_backup.types.delete_restore_testing_plan_input.DeleteRestoreTestingPlanInput = {
@@ -2103,7 +2105,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRestoreTestingSelection")
         )
         input_: capo_backup.types.delete_restore_testing_selection_input.DeleteRestoreTestingSelectionInput = {
@@ -2153,7 +2155,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTieringConfiguration")
         )
         input_: capo_backup.types.delete_tiering_configuration_input.DeleteTieringConfigurationInput = {
@@ -2208,11 +2210,11 @@ class AsyncBackupClient:
         ) -> dict[str, Any]:
             import capo_backup.types.describe_backup_access_point_response
 
-            return capo_backup.types.describe_backup_access_point_response.redact_sensitive(
+            return capo_backup.types.describe_backup_access_point_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeBackupAccessPoint", redact_output=_redact_output),
         )
@@ -2263,7 +2265,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBackupJob")
         )
         input_: capo_backup.types.describe_backup_job_input.DescribeBackupJobInput = {
@@ -2314,7 +2316,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBackupVault")
         )
         input_: capo_backup.types.describe_backup_vault_input.DescribeBackupVaultInput = {
@@ -2365,7 +2367,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCopyJob")
         )
         input_: capo_backup.types.describe_copy_job_input.DescribeCopyJobInput = {
@@ -2414,7 +2416,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFramework")
         )
         input_: capo_backup.types.describe_framework_input.DescribeFrameworkInput = {
@@ -2457,7 +2459,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeGlobalSettings")
         )
         input_: capo_backup.types.describe_global_settings_input.DescribeGlobalSettingsInput = {}
@@ -2504,7 +2506,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeProtectedResource")
         )
         input_: capo_backup.types.describe_protected_resource_input.DescribeProtectedResourceInput = {
@@ -2559,7 +2561,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRecoveryPoint")
         )
         input_: capo_backup.types.describe_recovery_point_input.DescribeRecoveryPointInput = {
@@ -2604,7 +2606,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRegionSettings")
         )
         input_: capo_backup.types.describe_region_settings_input.DescribeRegionSettingsInput = {}
@@ -2650,7 +2652,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReportJob")
         )
         input_: capo_backup.types.describe_report_job_input.DescribeReportJobInput = {
@@ -2699,7 +2701,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReportPlan")
         )
         input_: capo_backup.types.describe_report_plan_input.DescribeReportPlanInput = {
@@ -2749,7 +2751,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRestoreJob")
         )
         input_: capo_backup.types.describe_restore_job_input.DescribeRestoreJobInput = {
@@ -2798,7 +2800,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeScanJob")
         )
         input_: capo_backup.types.describe_scan_job_input.DescribeScanJobInput = {
@@ -2855,11 +2857,11 @@ class AsyncBackupClient:
         ) -> dict[str, Any]:
             import capo_backup.types.disassociate_backup_vault_mpa_approval_team_input
 
-            return capo_backup.types.disassociate_backup_vault_mpa_approval_team_input.redact_sensitive(
+            return capo_backup.types.disassociate_backup_vault_mpa_approval_team_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DisassociateBackupVaultMpaApprovalTeam", redact_input=_redact_input
@@ -2915,7 +2917,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateRecoveryPoint")
         )
         input_: capo_backup.types.disassociate_recovery_point_input.DisassociateRecoveryPointInput = {
@@ -2966,7 +2968,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateRecoveryPointFromParent")
         )
         input_: capo_backup.types.disassociate_recovery_point_from_parent_input.DisassociateRecoveryPointFromParentInput = {
@@ -3016,7 +3018,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExportBackupPlanTemplate")
         )
         input_: capo_backup.types.export_backup_plan_template_input.ExportBackupPlanTemplateInput = {
@@ -3076,9 +3078,9 @@ class AsyncBackupClient:
         ) -> dict[str, Any]:
             import capo_backup.types.get_backup_plan_output
 
-            return capo_backup.types.get_backup_plan_output.redact_sensitive(output)
+            return capo_backup.types.get_backup_plan_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetBackupPlan", redact_output=_redact_output),
         )
@@ -3140,11 +3142,11 @@ class AsyncBackupClient:
         ) -> dict[str, Any]:
             import capo_backup.types.get_backup_plan_from_json_output
 
-            return capo_backup.types.get_backup_plan_from_json_output.redact_sensitive(
+            return capo_backup.types.get_backup_plan_from_json_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetBackupPlanFromJSON", redact_output=_redact_output),
         )
@@ -3199,13 +3201,11 @@ class AsyncBackupClient:
         ) -> dict[str, Any]:
             import capo_backup.types.get_backup_plan_from_template_output
 
-            return (
-                capo_backup.types.get_backup_plan_from_template_output.redact_sensitive(
-                    output
-                )
+            return capo_backup.types.get_backup_plan_from_template_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetBackupPlanFromTemplate", redact_output=_redact_output),
         )
@@ -3257,7 +3257,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBackupSelection")
         )
         input_: capo_backup.types.get_backup_selection_input.GetBackupSelectionInput = {
@@ -3307,7 +3307,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBackupVaultAccessPolicy")
         )
         input_: capo_backup.types.get_backup_vault_access_policy_input.GetBackupVaultAccessPolicyInput = {
@@ -3356,7 +3356,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBackupVaultNotifications")
         )
         input_: capo_backup.types.get_backup_vault_notifications_input.GetBackupVaultNotificationsInput = {
@@ -3405,7 +3405,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLegalHold")
         )
         input_: capo_backup.types.get_legal_hold_input.GetLegalHoldInput = {
@@ -3460,7 +3460,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPITRMalwareScanResults")
         )
         input_: capo_backup.types.get_pitr_malware_scan_results_input.GetPITRMalwareScanResultsInput = {
@@ -3514,7 +3514,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRecoveryPointIndexDetails")
         )
         input_: capo_backup.types.get_recovery_point_index_details_input.GetRecoveryPointIndexDetailsInput = {
@@ -3575,11 +3575,11 @@ class AsyncBackupClient:
         ) -> dict[str, Any]:
             import capo_backup.types.get_recovery_point_restore_metadata_output
 
-            return capo_backup.types.get_recovery_point_restore_metadata_output.redact_sensitive(
+            return capo_backup.types.get_recovery_point_restore_metadata_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetRecoveryPointRestoreMetadata", redact_output=_redact_output
@@ -3641,11 +3641,11 @@ class AsyncBackupClient:
         ) -> dict[str, Any]:
             import capo_backup.types.get_restore_job_metadata_output
 
-            return capo_backup.types.get_restore_job_metadata_output.redact_sensitive(
+            return capo_backup.types.get_restore_job_metadata_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetRestoreJobMetadata", redact_output=_redact_output),
         )
@@ -3699,7 +3699,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRestoreTestingInferredMetadata")
         )
         input_: capo_backup.types.get_restore_testing_inferred_metadata_input.GetRestoreTestingInferredMetadataInput = {
@@ -3751,7 +3751,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRestoreTestingPlan")
         )
         input_: capo_backup.types.get_restore_testing_plan_input.GetRestoreTestingPlanInput = {
@@ -3805,13 +3805,11 @@ class AsyncBackupClient:
         ) -> dict[str, Any]:
             import capo_backup.types.get_restore_testing_selection_output
 
-            return (
-                capo_backup.types.get_restore_testing_selection_output.redact_sensitive(
-                    output
-                )
+            return capo_backup.types.get_restore_testing_selection_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetRestoreTestingSelection", redact_output=_redact_output
@@ -3855,7 +3853,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSupportedResourceTypes")
         )
 
@@ -3901,7 +3899,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTieringConfiguration")
         )
         input_: capo_backup.types.get_tiering_configuration_input.GetTieringConfigurationInput = {
@@ -3958,12 +3956,12 @@ class AsyncBackupClient:
             import capo_backup.types.list_backup_access_points_response
 
             return (
-                capo_backup.types.list_backup_access_points_response.redact_sensitive(
+                capo_backup.types.list_backup_access_points_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListBackupAccessPoints", redact_output=_redact_output),
         )
@@ -4048,11 +4046,11 @@ class AsyncBackupClient:
         ) -> dict[str, Any]:
             import capo_backup.types.list_backup_access_points_by_recovery_point_response
 
-            return capo_backup.types.list_backup_access_points_by_recovery_point_response.redact_sensitive(
+            return capo_backup.types.list_backup_access_points_by_recovery_point_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListBackupAccessPointsByRecoveryPoint", redact_output=_redact_output
@@ -4143,11 +4141,11 @@ class AsyncBackupClient:
         ) -> dict[str, Any]:
             import capo_backup.types.list_backup_access_points_by_resource_response
 
-            return capo_backup.types.list_backup_access_points_by_resource_response.redact_sensitive(
+            return capo_backup.types.list_backup_access_points_by_resource_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListBackupAccessPointsByResource", redact_output=_redact_output
@@ -4255,7 +4253,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBackupJobs")
         )
         input_: capo_backup.types.list_backup_jobs_input.ListBackupJobsInput = {}
@@ -4390,7 +4388,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBackupJobSummaries")
         )
         input_: capo_backup.types.list_backup_job_summaries_input.ListBackupJobSummariesInput = {}
@@ -4489,7 +4487,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBackupPlans")
         )
         input_: capo_backup.types.list_backup_plans_input.ListBackupPlansInput = {}
@@ -4568,7 +4566,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBackupPlanTemplates")
         )
         input_: capo_backup.types.list_backup_plan_templates_input.ListBackupPlanTemplatesInput = {}
@@ -4645,7 +4643,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBackupPlanVersions")
         )
         input_: capo_backup.types.list_backup_plan_versions_input.ListBackupPlanVersionsInput = {
@@ -4726,7 +4724,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBackupSelections")
         )
         input_: capo_backup.types.list_backup_selections_input.ListBackupSelectionsInput = {
@@ -4809,7 +4807,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBackupVaults")
         )
         input_: capo_backup.types.list_backup_vaults_input.ListBackupVaultsInput = {}
@@ -4918,7 +4916,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCopyJobs")
         )
         input_: capo_backup.types.list_copy_jobs_input.ListCopyJobsInput = {}
@@ -5057,7 +5055,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCopyJobSummaries")
         )
         input_: capo_backup.types.list_copy_job_summaries_input.ListCopyJobSummariesInput = {}
@@ -5154,7 +5152,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFrameworks")
         )
         input_: capo_backup.types.list_frameworks_input.ListFrameworksInput = {}
@@ -5238,7 +5236,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIndexedRecoveryPoints")
         )
         input_: capo_backup.types.list_indexed_recovery_points_input.ListIndexedRecoveryPointsInput = {}
@@ -5331,7 +5329,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLegalHolds")
         )
         input_: capo_backup.types.list_legal_holds_input.ListLegalHoldsInput = {}
@@ -5406,7 +5404,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProtectedResources")
         )
         input_: capo_backup.types.list_protected_resources_input.ListProtectedResourcesInput = {}
@@ -5486,7 +5484,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProtectedResourcesByBackupVault")
         )
         input_: capo_backup.types.list_protected_resources_by_backup_vault_input.ListProtectedResourcesByBackupVaultInput = {
@@ -5591,7 +5589,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecoveryPointsByBackupVault")
         )
         input_: capo_backup.types.list_recovery_points_by_backup_vault_input.ListRecoveryPointsByBackupVaultInput = {
@@ -5703,7 +5701,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecoveryPointsByLegalHold")
         )
         input_: capo_backup.types.list_recovery_points_by_legal_hold_input.ListRecoveryPointsByLegalHoldInput = {
@@ -5788,7 +5786,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecoveryPointsByResource")
         )
         input_: capo_backup.types.list_recovery_points_by_resource_input.ListRecoveryPointsByResourceInput = {
@@ -5882,7 +5880,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReportJobs")
         )
         input_: capo_backup.types.list_report_jobs_input.ListReportJobsInput = {}
@@ -5973,7 +5971,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReportPlans")
         )
         input_: capo_backup.types.list_report_plans_input.ListReportPlansInput = {}
@@ -6048,7 +6046,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRestoreAccessBackupVaults")
         )
         input_: capo_backup.types.list_restore_access_backup_vaults_input.ListRestoreAccessBackupVaultsInput = {
@@ -6149,7 +6147,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRestoreJobs")
         )
         input_: capo_backup.types.list_restore_jobs_input.ListRestoreJobsInput = {}
@@ -6278,7 +6276,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRestoreJobsByProtectedResource")
         )
         input_: capo_backup.types.list_restore_jobs_by_protected_resource_input.ListRestoreJobsByProtectedResourceInput = {
@@ -6387,7 +6385,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRestoreJobSummaries")
         )
         input_: capo_backup.types.list_restore_job_summaries_input.ListRestoreJobSummariesInput = {}
@@ -6478,7 +6476,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRestoreTestingPlans")
         )
         input_: capo_backup.types.list_restore_testing_plans_input.ListRestoreTestingPlansInput = {}
@@ -6558,7 +6556,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRestoreTestingSelections")
         )
         input_: capo_backup.types.list_restore_testing_selections_input.ListRestoreTestingSelectionsInput = {
@@ -6665,7 +6663,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListScanJobs")
         )
         input_: capo_backup.types.list_scan_jobs_input.ListScanJobsInput = {}
@@ -6804,7 +6802,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListScanJobSummaries")
         )
         input_: capo_backup.types.list_scan_job_summaries_input.ListScanJobSummariesInput = {}
@@ -6916,9 +6914,9 @@ class AsyncBackupClient:
         ) -> dict[str, Any]:
             import capo_backup.types.list_tags_output
 
-            return capo_backup.types.list_tags_output.redact_sensitive(output)
+            return capo_backup.types.list_tags_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTags", redact_output=_redact_output)
         )
         input_: capo_backup.types.list_tags_input.ListTagsInput = {
@@ -6993,7 +6991,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTieringConfigurations")
         )
         input_: capo_backup.types.list_tiering_configurations_input.ListTieringConfigurationsInput = {}
@@ -7066,7 +7064,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBackupVaultAccessPolicy")
         )
         input_: capo_backup.types.put_backup_vault_access_policy_input.PutBackupVaultAccessPolicyInput = {
@@ -7122,7 +7120,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBackupVaultLockConfiguration")
         )
         input_: capo_backup.types.put_backup_vault_lock_configuration_input.PutBackupVaultLockConfigurationInput = {
@@ -7183,7 +7181,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBackupVaultNotifications")
         )
         input_: capo_backup.types.put_backup_vault_notifications_input.PutBackupVaultNotificationsInput = {
@@ -7239,7 +7237,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutRestoreValidationResult")
         )
         input_: capo_backup.types.put_restore_validation_result_input.PutRestoreValidationResultInput = {
@@ -7301,11 +7299,11 @@ class AsyncBackupClient:
         ) -> dict[str, Any]:
             import capo_backup.types.revoke_restore_access_backup_vault_input
 
-            return capo_backup.types.revoke_restore_access_backup_vault_input.redact_sensitive(
+            return capo_backup.types.revoke_restore_access_backup_vault_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RevokeRestoreAccessBackupVault", redact_input=_redact_input
@@ -7395,9 +7393,9 @@ class AsyncBackupClient:
         ) -> dict[str, Any]:
             import capo_backup.types.start_backup_job_input
 
-            return capo_backup.types.start_backup_job_input.redact_sensitive(input_)
+            return capo_backup.types.start_backup_job_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartBackupJob", redact_input=_redact_input),
         )
@@ -7479,7 +7477,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartCopyJob")
         )
         input_: capo_backup.types.start_copy_job_input.StartCopyJobInput = {
@@ -7538,7 +7536,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartReportJob")
         )
         input_: capo_backup.types.start_report_job_input.StartReportJobInput = {
@@ -7608,9 +7606,9 @@ class AsyncBackupClient:
         ) -> dict[str, Any]:
             import capo_backup.types.start_restore_job_input
 
-            return capo_backup.types.start_restore_job_input.redact_sensitive(input_)
+            return capo_backup.types.start_restore_job_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartRestoreJob", redact_input=_redact_input),
         )
@@ -7690,7 +7688,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartScanJob")
         )
         input_: capo_backup.types.start_scan_job_input.StartScanJobInput = {
@@ -7749,7 +7747,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopBackupJob")
         )
         input_: capo_backup.types.stop_backup_job_input.StopBackupJobInput = {
@@ -7804,9 +7802,9 @@ class AsyncBackupClient:
         ) -> dict[str, Any]:
             import capo_backup.types.tag_resource_input
 
-            return capo_backup.types.tag_resource_input.redact_sensitive(input_)
+            return capo_backup.types.tag_resource_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("TagResource", redact_input=_redact_input),
         )
@@ -7862,9 +7860,9 @@ class AsyncBackupClient:
         ) -> dict[str, Any]:
             import capo_backup.types.untag_resource_input
 
-            return capo_backup.types.untag_resource_input.redact_sensitive(input_)
+            return capo_backup.types.untag_resource_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UntagResource", redact_input=_redact_input),
         )
@@ -7922,9 +7920,9 @@ class AsyncBackupClient:
         ) -> dict[str, Any]:
             import capo_backup.types.update_backup_plan_input
 
-            return capo_backup.types.update_backup_plan_input.redact_sensitive(input_)
+            return capo_backup.types.update_backup_plan_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateBackupPlan", redact_input=_redact_input),
         )
@@ -7988,7 +7986,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFramework")
         )
         input_: capo_backup.types.update_framework_input.UpdateFrameworkInput = {
@@ -8044,7 +8042,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGlobalSettings")
         )
         input_: capo_backup.types.update_global_settings_input.UpdateGlobalSettingsInput = {}
@@ -8100,7 +8098,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRecoveryPointIndexSettings")
         )
         input_: capo_backup.types.update_recovery_point_index_settings_input.UpdateRecoveryPointIndexSettingsInput = {
@@ -8158,7 +8156,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRecoveryPointLifecycle")
         )
         input_: capo_backup.types.update_recovery_point_lifecycle_input.UpdateRecoveryPointLifecycleInput = {
@@ -8217,7 +8215,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRegionSettings")
         )
         input_: capo_backup.types.update_region_settings_input.UpdateRegionSettingsInput = {}
@@ -8289,7 +8287,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateReportPlan")
         )
         input_: capo_backup.types.update_report_plan_input.UpdateReportPlanInput = {
@@ -8350,7 +8348,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRestoreTestingPlan")
         )
         input_: capo_backup.types.update_restore_testing_plan_input.UpdateRestoreTestingPlanInput = {
@@ -8410,11 +8408,11 @@ class AsyncBackupClient:
         ) -> dict[str, Any]:
             import capo_backup.types.update_restore_testing_selection_input
 
-            return capo_backup.types.update_restore_testing_selection_input.redact_sensitive(
+            return capo_backup.types.update_restore_testing_selection_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateRestoreTestingSelection", redact_input=_redact_input
@@ -8473,7 +8471,7 @@ class AsyncBackupClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTieringConfiguration")
         )
         input_: capo_backup.types.update_tiering_configuration_input.UpdateTieringConfigurationInput = {

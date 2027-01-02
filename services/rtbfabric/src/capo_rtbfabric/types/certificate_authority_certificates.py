@@ -11,13 +11,13 @@ CertificateAuthorityCertificates: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CertificateAuthorityCertificates) -> list:
+def _serialize_json(value: CertificateAuthorityCertificates) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> CertificateAuthorityCertificates:
+def _deserialize_json(data: list) -> CertificateAuthorityCertificates:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: CertificateAuthorityCertificates) -> list[Any]:
+def _redact_sensitive(value: CertificateAuthorityCertificates) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

@@ -17,19 +17,19 @@ class EnvironmentLanguage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EnvironmentLanguage:
+def _deserialize_aws_json_1_1(data: dict) -> EnvironmentLanguage:
     out: EnvironmentLanguage = {}  # type: ignore[typeddict-item]
     if data.get("language") is not None:
         import capo_codebuild.types.language_type
 
-        out["language"] = capo_codebuild.types.language_type.deserialize_aws_json_1_1(
+        out["language"] = capo_codebuild.types.language_type._deserialize_aws_json_1_1(
             data["language"]
         )
     if data.get("images") is not None:
         import capo_codebuild.types.environment_images
 
         out["images"] = (
-            capo_codebuild.types.environment_images.deserialize_aws_json_1_1(
+            capo_codebuild.types.environment_images._deserialize_aws_json_1_1(
                 data["images"]
             )
         )
@@ -37,18 +37,18 @@ def deserialize_aws_json_1_1(data: dict) -> EnvironmentLanguage:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EnvironmentLanguage:
+def _deserialize_cbor(data: dict) -> EnvironmentLanguage:
     out: EnvironmentLanguage = {}  # type: ignore[typeddict-item]
     if data.get("language") is not None:
         import capo_codebuild.types.language_type
 
-        out["language"] = capo_codebuild.types.language_type.deserialize_cbor(
+        out["language"] = capo_codebuild.types.language_type._deserialize_cbor(
             data["language"]
         )
     if data.get("images") is not None:
         import capo_codebuild.types.environment_images
 
-        out["images"] = capo_codebuild.types.environment_images.deserialize_cbor(
+        out["images"] = capo_codebuild.types.environment_images._deserialize_cbor(
             data["images"]
         )
     return out

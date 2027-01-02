@@ -19,13 +19,13 @@ class ListStreamsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListStreamsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListStreamsOutput:
     out: ListStreamsOutput = {}  # type: ignore[typeddict-item]
     if data.get("streams") is not None:
         import capo_keyspacesstreams.types.stream_list
 
         out["streams"] = (
-            capo_keyspacesstreams.types.stream_list.deserialize_aws_json_1_0(
+            capo_keyspacesstreams.types.stream_list._deserialize_aws_json_1_0(
                 data["streams"]
             )
         )

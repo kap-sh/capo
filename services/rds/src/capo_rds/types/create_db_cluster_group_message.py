@@ -55,7 +55,7 @@ class CreateDBClusterGroupMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateDBClusterGroupMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -111,7 +111,7 @@ def serialize_query(
     if "routing_endpoint_configuration" in value:
         import capo_rds.types.routing_endpoint_configuration
 
-        capo_rds.types.routing_endpoint_configuration.serialize_query(
+        capo_rds.types.routing_endpoint_configuration._serialize_query(
             value["routing_endpoint_configuration"],
             pairs,
             f"{key_prefix}RoutingEndpointConfiguration",
@@ -119,13 +119,13 @@ def serialize_query(
     if "tags" in value:
         import capo_rds.types.tag_list
 
-        capo_rds.types.tag_list.serialize_query(
+        capo_rds.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "tag_specifications" in value:
         import capo_rds.types.tag_specification_list
 
-        capo_rds.types.tag_specification_list.serialize_query(
+        capo_rds.types.tag_specification_list._serialize_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecifications"
         )
     if "admin_username" in value:
@@ -136,7 +136,7 @@ def serialize_query(
         )
 
 
-def redact_sensitive(value: CreateDBClusterGroupMessage) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDBClusterGroupMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "admin_user_password" in value:
         out["admin_user_password"] = "*** Sensitive Data Redacted ***"

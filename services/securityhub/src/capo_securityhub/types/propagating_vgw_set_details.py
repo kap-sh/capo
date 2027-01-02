@@ -14,14 +14,14 @@ class PropagatingVgwSetDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropagatingVgwSetDetails) -> dict:
+def _serialize_json(value: PropagatingVgwSetDetails) -> dict:
     out: dict = {}
     if "gateway_id" in value:
         out["GatewayId"] = value["gateway_id"]
     return out
 
 
-def deserialize_json(data: dict) -> PropagatingVgwSetDetails:
+def _deserialize_json(data: dict) -> PropagatingVgwSetDetails:
     out: PropagatingVgwSetDetails = {}  # type: ignore[typeddict-item]
     if data.get("GatewayId") is not None:
         out["gateway_id"] = data["GatewayId"]

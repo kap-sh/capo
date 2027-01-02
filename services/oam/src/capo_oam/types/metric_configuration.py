@@ -14,13 +14,13 @@ class MetricConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricConfiguration) -> dict:
+def _serialize_json(value: MetricConfiguration) -> dict:
     out: dict = {}
     out["Filter"] = value["filter"]
     return out
 
 
-def deserialize_json(data: dict) -> MetricConfiguration:
+def _deserialize_json(data: dict) -> MetricConfiguration:
     out: MetricConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Filter") is not None:
         out["filter"] = data["Filter"]

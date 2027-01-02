@@ -35,7 +35,7 @@ class NetworkInsightsAccessScope(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NetworkInsightsAccessScope:
+def _deserialize_ec2_query(el: Element) -> NetworkInsightsAccessScope:
     out: NetworkInsightsAccessScope = {}  # type: ignore[typeddict-item]
     child_network_insights_access_scope_id = el.find("networkInsightsAccessScopeId")
     if child_network_insights_access_scope_id is not None:
@@ -52,7 +52,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInsightsAccessScope:
         import capo_ec2.types.millisecond_date_time
 
         out["created_date"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_created_date
             )
         )
@@ -61,7 +61,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInsightsAccessScope:
         import capo_ec2.types.millisecond_date_time
 
         out["updated_date"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_updated_date
             )
         )
@@ -69,5 +69,5 @@ def deserialize_ec2_query(el: Element) -> NetworkInsightsAccessScope:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

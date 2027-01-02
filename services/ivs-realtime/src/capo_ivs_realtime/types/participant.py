@@ -102,7 +102,7 @@ class Participant(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Participant:
+def _deserialize_json(data: dict) -> Participant:
     out: Participant = {}  # type: ignore[typeddict-item]
     if data.get("participantId") is not None:
         out["participant_id"] = data["participantId"]
@@ -113,14 +113,14 @@ def deserialize_json(data: dict) -> Participant:
     if data.get("firstJoinTime") is not None:
         import capo_ivs_realtime.types.time
 
-        out["first_join_time"] = capo_ivs_realtime.types.time.deserialize_json(
+        out["first_join_time"] = capo_ivs_realtime.types.time._deserialize_json(
             data["firstJoinTime"]
         )
     if data.get("attributes") is not None:
         import capo_ivs_realtime.types.participant_attributes
 
         out["attributes"] = (
-            capo_ivs_realtime.types.participant_attributes.deserialize_json(
+            capo_ivs_realtime.types.participant_attributes._deserialize_json(
                 data["attributes"]
             )
         )
@@ -149,8 +149,10 @@ def deserialize_json(data: dict) -> Participant:
     if data.get("protocol") is not None:
         import capo_ivs_realtime.types.participant_protocol
 
-        out["protocol"] = capo_ivs_realtime.types.participant_protocol.deserialize_json(
-            data["protocol"]
+        out["protocol"] = (
+            capo_ivs_realtime.types.participant_protocol._deserialize_json(
+                data["protocol"]
+            )
         )
     if data.get("replicationType") is not None:
         out["replication_type"] = data["replicationType"]

@@ -9,10 +9,10 @@ __listOfFindingType: TypeAlias = list["capo_macie2.types.finding_type.FindingTyp
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfFindingType) -> list:
+def _serialize_json(value: __listOfFindingType) -> list:
     import capo_macie2.types.finding_type
 
     out: list = []
     for item in value:
-        out.append(capo_macie2.types.finding_type.serialize_json(item))
+        out.append(capo_macie2.types.finding_type._serialize_json(item))
     return out

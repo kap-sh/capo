@@ -11,20 +11,20 @@ DataAutomationLibraryItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataAutomationLibraryItems) -> list:
+def _serialize_json(value: DataAutomationLibraryItems) -> list:
     import capo_bedrock_data_automation.types.data_automation_library_item
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_data_automation.types.data_automation_library_item.serialize_json(
+            capo_bedrock_data_automation.types.data_automation_library_item._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> DataAutomationLibraryItems:
+def _deserialize_json(data: list) -> DataAutomationLibraryItems:
     import capo_bedrock_data_automation.types.data_automation_library_item
 
     out: DataAutomationLibraryItems = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> DataAutomationLibraryItems:
         if item is None:
             continue
         out.append(
-            capo_bedrock_data_automation.types.data_automation_library_item.deserialize_json(
+            capo_bedrock_data_automation.types.data_automation_library_item._deserialize_json(
                 item
             )
         )

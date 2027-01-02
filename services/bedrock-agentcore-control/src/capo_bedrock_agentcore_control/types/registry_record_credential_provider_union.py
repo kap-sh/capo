@@ -35,7 +35,7 @@ RegistryRecordCredentialProviderUnion: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegistryRecordCredentialProviderUnion) -> dict:
+def _serialize_json(value: RegistryRecordCredentialProviderUnion) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RegistryRecordCredentialProviderUnion: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -44,7 +44,7 @@ def serialize_json(value: RegistryRecordCredentialProviderUnion) -> dict:
         import capo_bedrock_agentcore_control.types.registry_record_o_auth_credential_provider
 
         return {
-            "oauthCredentialProvider": capo_bedrock_agentcore_control.types.registry_record_o_auth_credential_provider.serialize_json(
+            "oauthCredentialProvider": capo_bedrock_agentcore_control.types.registry_record_o_auth_credential_provider._serialize_json(
                 value["oauthCredentialProvider"]
             )
         }
@@ -52,7 +52,7 @@ def serialize_json(value: RegistryRecordCredentialProviderUnion) -> dict:
         import capo_bedrock_agentcore_control.types.registry_record_iam_credential_provider
 
         return {
-            "iamCredentialProvider": capo_bedrock_agentcore_control.types.registry_record_iam_credential_provider.serialize_json(
+            "iamCredentialProvider": capo_bedrock_agentcore_control.types.registry_record_iam_credential_provider._serialize_json(
                 value["iamCredentialProvider"]
             )
         }
@@ -62,12 +62,12 @@ def serialize_json(value: RegistryRecordCredentialProviderUnion) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> RegistryRecordCredentialProviderUnion:
+def _deserialize_json(data: dict) -> RegistryRecordCredentialProviderUnion:
     if data.get("oauthCredentialProvider") is not None:
         import capo_bedrock_agentcore_control.types.registry_record_o_auth_credential_provider
 
         return {
-            "oauthCredentialProvider": capo_bedrock_agentcore_control.types.registry_record_o_auth_credential_provider.deserialize_json(
+            "oauthCredentialProvider": capo_bedrock_agentcore_control.types.registry_record_o_auth_credential_provider._deserialize_json(
                 data["oauthCredentialProvider"]
             )
         }
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> RegistryRecordCredentialProviderUnion:
         import capo_bedrock_agentcore_control.types.registry_record_iam_credential_provider
 
         return {
-            "iamCredentialProvider": capo_bedrock_agentcore_control.types.registry_record_iam_credential_provider.deserialize_json(
+            "iamCredentialProvider": capo_bedrock_agentcore_control.types.registry_record_iam_credential_provider._deserialize_json(
                 data["iamCredentialProvider"]
             )
         }

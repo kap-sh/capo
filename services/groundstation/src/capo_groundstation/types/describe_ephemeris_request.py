@@ -14,6 +14,6 @@ class DescribeEphemerisRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeEphemerisRequest) -> dict:
+def _serialize_json(value: DescribeEphemerisRequest) -> dict:
     out: dict = {}
     return out

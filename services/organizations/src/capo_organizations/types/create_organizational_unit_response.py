@@ -16,13 +16,13 @@ class CreateOrganizationalUnitResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateOrganizationalUnitResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateOrganizationalUnitResponse:
     out: CreateOrganizationalUnitResponse = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationalUnit") is not None:
         import capo_organizations.types.organizational_unit
 
         out["organizational_unit"] = (
-            capo_organizations.types.organizational_unit.deserialize_aws_json_1_1(
+            capo_organizations.types.organizational_unit._deserialize_aws_json_1_1(
                 data["OrganizationalUnit"]
             )
         )

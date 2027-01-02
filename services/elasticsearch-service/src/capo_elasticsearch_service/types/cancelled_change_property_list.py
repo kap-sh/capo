@@ -11,7 +11,7 @@ CancelledChangePropertyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CancelledChangePropertyList:
+def _deserialize_json(data: list) -> CancelledChangePropertyList:
     import capo_elasticsearch_service.types.cancelled_change_property
 
     out: CancelledChangePropertyList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> CancelledChangePropertyList:
         if item is None:
             continue
         out.append(
-            capo_elasticsearch_service.types.cancelled_change_property.deserialize_json(
+            capo_elasticsearch_service.types.cancelled_change_property._deserialize_json(
                 item
             )
         )

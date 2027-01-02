@@ -16,13 +16,15 @@ class DeployAsApplicationConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeployAsApplicationConfigurationDescription:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> DeployAsApplicationConfigurationDescription:
     out: DeployAsApplicationConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("S3ContentLocationDescription") is not None:
         import capo_kinesis_analytics_v2.types.s3_content_base_location_description
 
         out["s3_content_location_description"] = (
-            capo_kinesis_analytics_v2.types.s3_content_base_location_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.s3_content_base_location_description._deserialize_aws_json_1_1(
                 data["S3ContentLocationDescription"]
             )
         )

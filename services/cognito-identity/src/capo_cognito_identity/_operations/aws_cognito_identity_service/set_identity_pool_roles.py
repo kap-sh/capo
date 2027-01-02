@@ -39,31 +39,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConcurrentModificationException":
-            raise capo_cognito_identity.errors.concurrent_modification_exception.ConcurrentModificationException.from_aws_json_1_1(
+            raise capo_cognito_identity.errors.concurrent_modification_exception.ConcurrentModificationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalErrorException":
-            raise capo_cognito_identity.errors.internal_error_exception.InternalErrorException.from_aws_json_1_1(
+            raise capo_cognito_identity.errors.internal_error_exception.InternalErrorException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_cognito_identity.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_cognito_identity.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NotAuthorizedException":
-            raise capo_cognito_identity.errors.not_authorized_exception.NotAuthorizedException.from_aws_json_1_1(
+            raise capo_cognito_identity.errors.not_authorized_exception.NotAuthorizedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceConflictException":
-            raise capo_cognito_identity.errors.resource_conflict_exception.ResourceConflictException.from_aws_json_1_1(
+            raise capo_cognito_identity.errors.resource_conflict_exception.ResourceConflictException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_cognito_identity.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_cognito_identity.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_cognito_identity.errors.too_many_requests_exception.TooManyRequestsException.from_aws_json_1_1(
+            raise capo_cognito_identity.errors.too_many_requests_exception.TooManyRequestsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -115,7 +115,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSCognitoIdentityService.SetIdentityPoolRoles"
     body: bytes | None = json.dumps(
-        capo_cognito_identity.types.set_identity_pool_roles_input.serialize_aws_json_1_1(
+        capo_cognito_identity.types.set_identity_pool_roles_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

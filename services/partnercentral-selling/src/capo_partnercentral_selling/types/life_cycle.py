@@ -39,19 +39,19 @@ class LifeCycle(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LifeCycle) -> dict:
+def _serialize_aws_json_1_0(value: LifeCycle) -> dict:
     out: dict = {}
     if "stage" in value:
         import capo_partnercentral_selling.types.stage
 
-        out["Stage"] = capo_partnercentral_selling.types.stage.serialize_aws_json_1_0(
+        out["Stage"] = capo_partnercentral_selling.types.stage._serialize_aws_json_1_0(
             value["stage"]
         )
     if "closed_lost_reason" in value:
         import capo_partnercentral_selling.types.closed_lost_reason
 
         out["ClosedLostReason"] = (
-            capo_partnercentral_selling.types.closed_lost_reason.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.closed_lost_reason._serialize_aws_json_1_0(
                 value["closed_lost_reason"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_aws_json_1_0(value: LifeCycle) -> dict:
         import capo_partnercentral_selling.types.review_status
 
         out["ReviewStatus"] = (
-            capo_partnercentral_selling.types.review_status.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.review_status._serialize_aws_json_1_0(
                 value["review_status"]
             )
         )
@@ -75,26 +75,28 @@ def serialize_aws_json_1_0(value: LifeCycle) -> dict:
         import capo_partnercentral_selling.types.next_steps_histories
 
         out["NextStepsHistory"] = (
-            capo_partnercentral_selling.types.next_steps_histories.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.next_steps_histories._serialize_aws_json_1_0(
                 value["next_steps_history"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> LifeCycle:
+def _deserialize_aws_json_1_0(data: dict) -> LifeCycle:
     out: LifeCycle = {}  # type: ignore[typeddict-item]
     if data.get("Stage") is not None:
         import capo_partnercentral_selling.types.stage
 
-        out["stage"] = capo_partnercentral_selling.types.stage.deserialize_aws_json_1_0(
-            data["Stage"]
+        out["stage"] = (
+            capo_partnercentral_selling.types.stage._deserialize_aws_json_1_0(
+                data["Stage"]
+            )
         )
     if data.get("ClosedLostReason") is not None:
         import capo_partnercentral_selling.types.closed_lost_reason
 
         out["closed_lost_reason"] = (
-            capo_partnercentral_selling.types.closed_lost_reason.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.closed_lost_reason._deserialize_aws_json_1_0(
                 data["ClosedLostReason"]
             )
         )
@@ -106,7 +108,7 @@ def deserialize_aws_json_1_0(data: dict) -> LifeCycle:
         import capo_partnercentral_selling.types.review_status
 
         out["review_status"] = (
-            capo_partnercentral_selling.types.review_status.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.review_status._deserialize_aws_json_1_0(
                 data["ReviewStatus"]
             )
         )
@@ -118,14 +120,14 @@ def deserialize_aws_json_1_0(data: dict) -> LifeCycle:
         import capo_partnercentral_selling.types.next_steps_histories
 
         out["next_steps_history"] = (
-            capo_partnercentral_selling.types.next_steps_histories.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.next_steps_histories._deserialize_aws_json_1_0(
                 data["NextStepsHistory"]
             )
         )
     return out
 
 
-def redact_sensitive(value: LifeCycle) -> dict[str, Any]:
+def _redact_sensitive(value: LifeCycle) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_steps" in value:
         out["next_steps"] = "*** Sensitive Data Redacted ***"

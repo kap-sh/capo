@@ -29,7 +29,7 @@ class InstanceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InstanceSummary:
+def _deserialize_json(data: dict) -> InstanceSummary:
     out: InstanceSummary = {}  # type: ignore[typeddict-item]
     if data.get("InstanceId") is not None:
         out["instance_id"] = data["InstanceId"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> InstanceSummary:
         import capo_license_manager_user_subscriptions.types.string_list
 
         out["products"] = (
-            capo_license_manager_user_subscriptions.types.string_list.deserialize_json(
+            capo_license_manager_user_subscriptions.types.string_list._deserialize_json(
                 data["Products"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> InstanceSummary:
         import capo_license_manager_user_subscriptions.types.identity_provider
 
         out["identity_provider"] = (
-            capo_license_manager_user_subscriptions.types.identity_provider.deserialize_json(
+            capo_license_manager_user_subscriptions.types.identity_provider._deserialize_json(
                 data["IdentityProvider"]
             )
         )

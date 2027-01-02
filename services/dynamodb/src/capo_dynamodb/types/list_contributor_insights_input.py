@@ -22,7 +22,7 @@ class ListContributorInsightsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListContributorInsightsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListContributorInsightsInput) -> dict:
     out: dict = {}
     if "table_name" in value:
         out["TableName"] = value["table_name"]

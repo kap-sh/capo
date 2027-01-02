@@ -19,13 +19,13 @@ class VideoOverrideConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoOverrideConfiguration) -> dict:
+def _serialize_json(value: VideoOverrideConfiguration) -> dict:
     out: dict = {}
     if "modality_processing" in value:
         import capo_bedrock_data_automation.types.modality_processing_configuration
 
         out["modalityProcessing"] = (
-            capo_bedrock_data_automation.types.modality_processing_configuration.serialize_json(
+            capo_bedrock_data_automation.types.modality_processing_configuration._serialize_json(
                 value["modality_processing"]
             )
         )
@@ -33,20 +33,20 @@ def serialize_json(value: VideoOverrideConfiguration) -> dict:
         import capo_bedrock_data_automation.types.sensitive_data_configuration
 
         out["sensitiveDataConfiguration"] = (
-            capo_bedrock_data_automation.types.sensitive_data_configuration.serialize_json(
+            capo_bedrock_data_automation.types.sensitive_data_configuration._serialize_json(
                 value["sensitive_data_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VideoOverrideConfiguration:
+def _deserialize_json(data: dict) -> VideoOverrideConfiguration:
     out: VideoOverrideConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("modalityProcessing") is not None:
         import capo_bedrock_data_automation.types.modality_processing_configuration
 
         out["modality_processing"] = (
-            capo_bedrock_data_automation.types.modality_processing_configuration.deserialize_json(
+            capo_bedrock_data_automation.types.modality_processing_configuration._deserialize_json(
                 data["modalityProcessing"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> VideoOverrideConfiguration:
         import capo_bedrock_data_automation.types.sensitive_data_configuration
 
         out["sensitive_data_configuration"] = (
-            capo_bedrock_data_automation.types.sensitive_data_configuration.deserialize_json(
+            capo_bedrock_data_automation.types.sensitive_data_configuration._deserialize_json(
                 data["sensitiveDataConfiguration"]
             )
         )

@@ -16,13 +16,13 @@ class DescribeLoggingOptionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeLoggingOptionsResponse:
+def _deserialize_json(data: dict) -> DescribeLoggingOptionsResponse:
     out: DescribeLoggingOptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("loggingOptions") is not None:
         import capo_iotsitewise.types.logging_options
 
         out["logging_options"] = (
-            capo_iotsitewise.types.logging_options.deserialize_json(
+            capo_iotsitewise.types.logging_options._deserialize_json(
                 data["loggingOptions"]
             )
         )

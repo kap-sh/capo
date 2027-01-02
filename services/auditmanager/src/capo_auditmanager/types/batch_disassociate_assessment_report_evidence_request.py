@@ -19,12 +19,12 @@ class BatchDisassociateAssessmentReportEvidenceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDisassociateAssessmentReportEvidenceRequest) -> dict:
+def _serialize_json(value: BatchDisassociateAssessmentReportEvidenceRequest) -> dict:
     out: dict = {}
     out["evidenceFolderId"] = value["evidence_folder_id"]
     import capo_auditmanager.types.evidence_ids
 
-    out["evidenceIds"] = capo_auditmanager.types.evidence_ids.serialize_json(
+    out["evidenceIds"] = capo_auditmanager.types.evidence_ids._serialize_json(
         value["evidence_ids"]
     )
     return out

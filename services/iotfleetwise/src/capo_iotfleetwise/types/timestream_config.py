@@ -19,14 +19,14 @@ class TimestreamConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TimestreamConfig) -> dict:
+def _serialize_aws_json_1_0(value: TimestreamConfig) -> dict:
     out: dict = {}
     out["timestreamTableArn"] = value["timestream_table_arn"]
     out["executionRoleArn"] = value["execution_role_arn"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> TimestreamConfig:
+def _deserialize_aws_json_1_0(data: dict) -> TimestreamConfig:
     out: TimestreamConfig = {}  # type: ignore[typeddict-item]
     if data.get("timestreamTableArn") is not None:
         out["timestream_table_arn"] = data["timestreamTableArn"]

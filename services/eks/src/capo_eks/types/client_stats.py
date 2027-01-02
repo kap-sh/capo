@@ -9,12 +9,12 @@ ClientStats: TypeAlias = list["capo_eks.types.client_stat.ClientStat"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ClientStats:
+def _deserialize_json(data: list) -> ClientStats:
     import capo_eks.types.client_stat
 
     out: ClientStats = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_eks.types.client_stat.deserialize_json(item))
+        out.append(capo_eks.types.client_stat._deserialize_json(item))
     return out

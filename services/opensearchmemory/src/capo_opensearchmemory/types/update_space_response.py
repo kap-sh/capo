@@ -17,7 +17,7 @@ class UpdateSpaceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateSpaceResponse:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateSpaceResponse:
     out: UpdateSpaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("spaceId") is not None:
         out["space_id"] = data["spaceId"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateSpaceResponse:
         import capo_opensearchmemory.types.space_status
 
         out["status"] = (
-            capo_opensearchmemory.types.space_status.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.space_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )

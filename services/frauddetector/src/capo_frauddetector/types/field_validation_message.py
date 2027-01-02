@@ -22,7 +22,7 @@ class FieldValidationMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FieldValidationMessage:
+def _deserialize_aws_json_1_1(data: dict) -> FieldValidationMessage:
     out: FieldValidationMessage = {}  # type: ignore[typeddict-item]
     if data.get("fieldName") is not None:
         out["field_name"] = data["fieldName"]

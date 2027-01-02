@@ -21,12 +21,12 @@ RealTimeContactAnalysisTimeData: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RealTimeContactAnalysisTimeData:
+def _deserialize_json(data: dict) -> RealTimeContactAnalysisTimeData:
     if data.get("AbsoluteTime") is not None:
         import capo_connect.types.real_time_contact_analysis_time_instant
 
         return {
-            "AbsoluteTime": capo_connect.types.real_time_contact_analysis_time_instant.deserialize_json(
+            "AbsoluteTime": capo_connect.types.real_time_contact_analysis_time_instant._deserialize_json(
                 data["AbsoluteTime"]
             )
         }

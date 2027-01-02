@@ -8,6 +8,6 @@ class DeleteConfiguredTableOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteConfiguredTableOutput:
+def _deserialize_json(data: dict) -> DeleteConfiguredTableOutput:
     out: DeleteConfiguredTableOutput = {}  # type: ignore[typeddict-item]
     return out

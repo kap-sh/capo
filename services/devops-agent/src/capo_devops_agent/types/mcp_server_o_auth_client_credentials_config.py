@@ -29,7 +29,7 @@ class MCPServerOAuthClientCredentialsConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MCPServerOAuthClientCredentialsConfig) -> dict:
+def _serialize_json(value: MCPServerOAuthClientCredentialsConfig) -> dict:
     out: dict = {}
     if "client_name" in value:
         out["clientName"] = value["client_name"]
@@ -38,7 +38,7 @@ def serialize_json(value: MCPServerOAuthClientCredentialsConfig) -> dict:
         import capo_devops_agent.types.exchange_parameters
 
         out["exchangeParameters"] = (
-            capo_devops_agent.types.exchange_parameters.serialize_json(
+            capo_devops_agent.types.exchange_parameters._serialize_json(
                 value["exchange_parameters"]
             )
         )
@@ -47,11 +47,11 @@ def serialize_json(value: MCPServerOAuthClientCredentialsConfig) -> dict:
     if "scopes" in value:
         import capo_devops_agent.types.scopes
 
-        out["scopes"] = capo_devops_agent.types.scopes.serialize_json(value["scopes"])
+        out["scopes"] = capo_devops_agent.types.scopes._serialize_json(value["scopes"])
     return out
 
 
-def redact_sensitive(value: MCPServerOAuthClientCredentialsConfig) -> dict[str, Any]:
+def _redact_sensitive(value: MCPServerOAuthClientCredentialsConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_id" in value:
         out["client_id"] = "*** Sensitive Data Redacted ***"
@@ -59,7 +59,7 @@ def redact_sensitive(value: MCPServerOAuthClientCredentialsConfig) -> dict[str, 
         import capo_devops_agent.types.exchange_parameters
 
         out["exchange_parameters"] = (
-            capo_devops_agent.types.exchange_parameters.redact_sensitive(
+            capo_devops_agent.types.exchange_parameters._redact_sensitive(
                 value["exchange_parameters"]
             )
         )

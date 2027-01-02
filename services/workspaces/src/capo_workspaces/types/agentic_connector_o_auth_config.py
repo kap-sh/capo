@@ -31,7 +31,7 @@ class AgenticConnectorOAuthConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AgenticConnectorOAuthConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AgenticConnectorOAuthConfig:
     out: AgenticConnectorOAuthConfig = {}  # type: ignore[typeddict-item]
     if data.get("ClientId") is not None:
         out["client_id"] = data["ClientId"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticConnectorOAuthConfig:
     if data.get("Scopes") is not None:
         import capo_workspaces.types.o_auth_scopes
 
-        out["scopes"] = capo_workspaces.types.o_auth_scopes.deserialize_aws_json_1_1(
+        out["scopes"] = capo_workspaces.types.o_auth_scopes._deserialize_aws_json_1_1(
             data["Scopes"]
         )
     if data.get("AuthorizationUrl") is not None:
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticConnectorOAuthConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AgenticConnectorOAuthConfig:
+def _deserialize_cbor(data: dict) -> AgenticConnectorOAuthConfig:
     out: AgenticConnectorOAuthConfig = {}  # type: ignore[typeddict-item]
     if data.get("ClientId") is not None:
         out["client_id"] = data["ClientId"]
@@ -60,7 +60,7 @@ def deserialize_cbor(data: dict) -> AgenticConnectorOAuthConfig:
     if data.get("Scopes") is not None:
         import capo_workspaces.types.o_auth_scopes
 
-        out["scopes"] = capo_workspaces.types.o_auth_scopes.deserialize_cbor(
+        out["scopes"] = capo_workspaces.types.o_auth_scopes._deserialize_cbor(
             data["Scopes"]
         )
     if data.get("AuthorizationUrl") is not None:

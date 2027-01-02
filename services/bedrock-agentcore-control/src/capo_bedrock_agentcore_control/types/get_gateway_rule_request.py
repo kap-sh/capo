@@ -19,6 +19,6 @@ class GetGatewayRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetGatewayRuleRequest) -> dict:
+def _serialize_json(value: GetGatewayRuleRequest) -> dict:
     out: dict = {}
     return out

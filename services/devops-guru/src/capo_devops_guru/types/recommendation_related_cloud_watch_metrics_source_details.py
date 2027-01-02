@@ -11,7 +11,9 @@ RecommendationRelatedCloudWatchMetricsSourceDetails: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RecommendationRelatedCloudWatchMetricsSourceDetails:
+def _deserialize_json(
+    data: list,
+) -> RecommendationRelatedCloudWatchMetricsSourceDetails:
     import capo_devops_guru.types.recommendation_related_cloud_watch_metrics_source_detail
 
     out: RecommendationRelatedCloudWatchMetricsSourceDetails = []
@@ -19,7 +21,7 @@ def deserialize_json(data: list) -> RecommendationRelatedCloudWatchMetricsSource
         if item is None:
             continue
         out.append(
-            capo_devops_guru.types.recommendation_related_cloud_watch_metrics_source_detail.deserialize_json(
+            capo_devops_guru.types.recommendation_related_cloud_watch_metrics_source_detail._deserialize_json(
                 item
             )
         )

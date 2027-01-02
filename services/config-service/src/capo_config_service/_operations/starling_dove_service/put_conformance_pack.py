@@ -38,23 +38,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConformancePackTemplateValidationException":
-            raise capo_config_service.errors.conformance_pack_template_validation_exception.ConformancePackTemplateValidationException.from_aws_json_1_1(
+            raise capo_config_service.errors.conformance_pack_template_validation_exception.ConformancePackTemplateValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InsufficientPermissionsException":
-            raise capo_config_service.errors.insufficient_permissions_exception.InsufficientPermissionsException.from_aws_json_1_1(
+            raise capo_config_service.errors.insufficient_permissions_exception.InsufficientPermissionsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_config_service.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_aws_json_1_1(
+            raise capo_config_service.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "MaxNumberOfConformancePacksExceededException":
-            raise capo_config_service.errors.max_number_of_conformance_packs_exceeded_exception.MaxNumberOfConformancePacksExceededException.from_aws_json_1_1(
+            raise capo_config_service.errors.max_number_of_conformance_packs_exceeded_exception.MaxNumberOfConformancePacksExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceInUseException":
-            raise capo_config_service.errors.resource_in_use_exception.ResourceInUseException.from_aws_json_1_1(
+            raise capo_config_service.errors.resource_in_use_exception.ResourceInUseException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -64,7 +64,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_config_service.types.put_conformance_pack_response.PutConformancePackResponse:
-    out: capo_config_service.types.put_conformance_pack_response.PutConformancePackResponse = capo_config_service.types.put_conformance_pack_response.deserialize_aws_json_1_1(
+    out: capo_config_service.types.put_conformance_pack_response.PutConformancePackResponse = capo_config_service.types.put_conformance_pack_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -73,7 +73,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_config_service.types.put_conformance_pack_response.PutConformancePackResponse:
-    out: capo_config_service.types.put_conformance_pack_response.PutConformancePackResponse = capo_config_service.types.put_conformance_pack_response.deserialize_aws_json_1_1(
+    out: capo_config_service.types.put_conformance_pack_response.PutConformancePackResponse = capo_config_service.types.put_conformance_pack_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -124,7 +124,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "StarlingDoveService.PutConformancePack"
     body: bytes | None = json.dumps(
-        capo_config_service.types.put_conformance_pack_request.serialize_aws_json_1_1(
+        capo_config_service.types.put_conformance_pack_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

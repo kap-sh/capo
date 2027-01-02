@@ -31,7 +31,7 @@ class CreateCoreNetworkEndpointInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCoreNetworkEndpointInput) -> dict:
+def _serialize_json(value: CreateCoreNetworkEndpointInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -40,7 +40,7 @@ def serialize_json(value: CreateCoreNetworkEndpointInput) -> dict:
     import capo_route53globalresolver.types.core_network_endpoint_dns_ip_input_items
 
     out["ipAddresses"] = (
-        capo_route53globalresolver.types.core_network_endpoint_dns_ip_input_items.serialize_json(
+        capo_route53globalresolver.types.core_network_endpoint_dns_ip_input_items._serialize_json(
             value["ip_addresses"]
         )
     )
@@ -49,7 +49,7 @@ def serialize_json(value: CreateCoreNetworkEndpointInput) -> dict:
     if "tags" in value:
         import capo_route53globalresolver.types.tags
 
-        out["tags"] = capo_route53globalresolver.types.tags.serialize_json(
+        out["tags"] = capo_route53globalresolver.types.tags._serialize_json(
             value["tags"]
         )
     return out

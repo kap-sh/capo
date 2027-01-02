@@ -40,7 +40,7 @@ class FleetCapacity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FleetCapacity:
+def _deserialize_aws_json_1_1(data: dict) -> FleetCapacity:
     out: FleetCapacity = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> FleetCapacity:
         import capo_gamelift.types.ec2_instance_type
 
         out["instance_type"] = (
-            capo_gamelift.types.ec2_instance_type.deserialize_aws_json_1_1(
+            capo_gamelift.types.ec2_instance_type._deserialize_aws_json_1_1(
                 data["InstanceType"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> FleetCapacity:
         import capo_gamelift.types.ec2_instance_counts
 
         out["instance_counts"] = (
-            capo_gamelift.types.ec2_instance_counts.deserialize_aws_json_1_1(
+            capo_gamelift.types.ec2_instance_counts._deserialize_aws_json_1_1(
                 data["InstanceCounts"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> FleetCapacity:
         import capo_gamelift.types.game_server_container_group_counts
 
         out["game_server_container_group_counts"] = (
-            capo_gamelift.types.game_server_container_group_counts.deserialize_aws_json_1_1(
+            capo_gamelift.types.game_server_container_group_counts._deserialize_aws_json_1_1(
                 data["GameServerContainerGroupCounts"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> FleetCapacity:
         import capo_gamelift.types.managed_capacity_configuration
 
         out["managed_capacity_configuration"] = (
-            capo_gamelift.types.managed_capacity_configuration.deserialize_aws_json_1_1(
+            capo_gamelift.types.managed_capacity_configuration._deserialize_aws_json_1_1(
                 data["ManagedCapacityConfiguration"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> FleetCapacity:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> FleetCapacity:
+def _deserialize_cbor(data: dict) -> FleetCapacity:
     out: FleetCapacity = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -93,14 +93,14 @@ def deserialize_cbor(data: dict) -> FleetCapacity:
     if data.get("InstanceType") is not None:
         import capo_gamelift.types.ec2_instance_type
 
-        out["instance_type"] = capo_gamelift.types.ec2_instance_type.deserialize_cbor(
+        out["instance_type"] = capo_gamelift.types.ec2_instance_type._deserialize_cbor(
             data["InstanceType"]
         )
     if data.get("InstanceCounts") is not None:
         import capo_gamelift.types.ec2_instance_counts
 
         out["instance_counts"] = (
-            capo_gamelift.types.ec2_instance_counts.deserialize_cbor(
+            capo_gamelift.types.ec2_instance_counts._deserialize_cbor(
                 data["InstanceCounts"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_cbor(data: dict) -> FleetCapacity:
         import capo_gamelift.types.game_server_container_group_counts
 
         out["game_server_container_group_counts"] = (
-            capo_gamelift.types.game_server_container_group_counts.deserialize_cbor(
+            capo_gamelift.types.game_server_container_group_counts._deserialize_cbor(
                 data["GameServerContainerGroupCounts"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_cbor(data: dict) -> FleetCapacity:
         import capo_gamelift.types.managed_capacity_configuration
 
         out["managed_capacity_configuration"] = (
-            capo_gamelift.types.managed_capacity_configuration.deserialize_cbor(
+            capo_gamelift.types.managed_capacity_configuration._deserialize_cbor(
                 data["ManagedCapacityConfiguration"]
             )
         )

@@ -31,13 +31,13 @@ class ConnectionOAuthResponseParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConnectionOAuthResponseParameters:
+def _deserialize_aws_json_1_1(data: dict) -> ConnectionOAuthResponseParameters:
     out: ConnectionOAuthResponseParameters = {}  # type: ignore[typeddict-item]
     if data.get("ClientParameters") is not None:
         import capo_cloudwatch_events.types.connection_o_auth_client_response_parameters
 
         out["client_parameters"] = (
-            capo_cloudwatch_events.types.connection_o_auth_client_response_parameters.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.connection_o_auth_client_response_parameters._deserialize_aws_json_1_1(
                 data["ClientParameters"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConnectionOAuthResponseParameters:
         import capo_cloudwatch_events.types.connection_o_auth_http_method
 
         out["http_method"] = (
-            capo_cloudwatch_events.types.connection_o_auth_http_method.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.connection_o_auth_http_method._deserialize_aws_json_1_1(
                 data["HttpMethod"]
             )
         )
@@ -55,20 +55,20 @@ def deserialize_aws_json_1_1(data: dict) -> ConnectionOAuthResponseParameters:
         import capo_cloudwatch_events.types.connection_http_parameters
 
         out["o_auth_http_parameters"] = (
-            capo_cloudwatch_events.types.connection_http_parameters.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.connection_http_parameters._deserialize_aws_json_1_1(
                 data["OAuthHttpParameters"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ConnectionOAuthResponseParameters) -> dict[str, Any]:
+def _redact_sensitive(value: ConnectionOAuthResponseParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "o_auth_http_parameters" in value:
         import capo_cloudwatch_events.types.connection_http_parameters
 
         out["o_auth_http_parameters"] = (
-            capo_cloudwatch_events.types.connection_http_parameters.redact_sensitive(
+            capo_cloudwatch_events.types.connection_http_parameters._redact_sensitive(
                 value["o_auth_http_parameters"]
             )
         )

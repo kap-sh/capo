@@ -26,7 +26,7 @@ class Association(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Association:
+def _deserialize_query(el: Element) -> Association:
     out: Association = {}  # type: ignore[typeddict-item]
     child_custom_domain_certificate_arn = el.find("CustomDomainCertificateArn")
     if child_custom_domain_certificate_arn is not None:
@@ -40,7 +40,7 @@ def deserialize_query(el: Element) -> Association:
         import capo_redshift.types.t_stamp
 
         out["custom_domain_certificate_expiry_date"] = (
-            capo_redshift.types.t_stamp.deserialize_query(
+            capo_redshift.types.t_stamp._deserialize_query(
                 child_custom_domain_certificate_expiry_date
             )
         )
@@ -49,7 +49,7 @@ def deserialize_query(el: Element) -> Association:
         import capo_redshift.types.certificate_association_list
 
         out["certificate_associations"] = (
-            capo_redshift.types.certificate_association_list.deserialize_query(
+            capo_redshift.types.certificate_association_list._deserialize_query(
                 child_certificate_associations
             )
         )

@@ -9,12 +9,14 @@ Predictors: TypeAlias = list["capo_forecast.types.predictor_summary.PredictorSum
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Predictors:
+def _deserialize_aws_json_1_1(data: list) -> Predictors:
     import capo_forecast.types.predictor_summary
 
     out: Predictors = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_forecast.types.predictor_summary.deserialize_aws_json_1_1(item))
+        out.append(
+            capo_forecast.types.predictor_summary._deserialize_aws_json_1_1(item)
+        )
     return out

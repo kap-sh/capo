@@ -25,7 +25,7 @@ class DeleteStreamInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteStreamInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteStreamInput) -> dict:
     out: dict = {}
     if "stream_name" in value:
         out["StreamName"] = value["stream_name"]

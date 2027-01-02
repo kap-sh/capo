@@ -22,14 +22,14 @@ class RetrievalConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RetrievalConfiguration:
+def _deserialize_json(data: dict) -> RetrievalConfiguration:
     out: RetrievalConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("externalId") is not None:
         out["external_id"] = data["externalId"]
     if data.get("retrievalMode") is not None:
         import capo_macie2.types.retrieval_mode
 
-        out["retrieval_mode"] = capo_macie2.types.retrieval_mode.deserialize_json(
+        out["retrieval_mode"] = capo_macie2.types.retrieval_mode._deserialize_json(
             data["retrievalMode"]
         )
     if data.get("roleName") is not None:

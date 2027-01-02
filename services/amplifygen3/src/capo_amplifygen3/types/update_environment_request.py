@@ -57,7 +57,7 @@ class UpdateEnvironmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEnvironmentRequest) -> dict:
+def _serialize_json(value: UpdateEnvironmentRequest) -> dict:
     out: dict = {}
     if "environment_role_arn" in value:
         out["EnvironmentRoleArn"] = value["environment_role_arn"]
@@ -65,7 +65,7 @@ def serialize_json(value: UpdateEnvironmentRequest) -> dict:
         import capo_amplifygen3.types.environment_role_permission_mode
 
         out["EnvironmentRolePermissionMode"] = (
-            capo_amplifygen3.types.environment_role_permission_mode.serialize_json(
+            capo_amplifygen3.types.environment_role_permission_mode._serialize_json(
                 value["environment_role_permission_mode"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_json(value: UpdateEnvironmentRequest) -> dict:
         import capo_amplifygen3.types.environment_update_source_config_request
 
         out["SourceConfig"] = (
-            capo_amplifygen3.types.environment_update_source_config_request.serialize_json(
+            capo_amplifygen3.types.environment_update_source_config_request._serialize_json(
                 value["source_config"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_json(value: UpdateEnvironmentRequest) -> dict:
         import capo_amplifygen3.types.waf_log_config_request_list
 
         out["WafLogConfigs"] = (
-            capo_amplifygen3.types.waf_log_config_request_list.serialize_json(
+            capo_amplifygen3.types.waf_log_config_request_list._serialize_json(
                 value["waf_log_configs"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_json(value: UpdateEnvironmentRequest) -> dict:
         import capo_amplifygen3.types.gradual_rollout_config
 
         out["GradualRolloutConfig"] = (
-            capo_amplifygen3.types.gradual_rollout_config.serialize_json(
+            capo_amplifygen3.types.gradual_rollout_config._serialize_json(
                 value["gradual_rollout_config"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_json(value: UpdateEnvironmentRequest) -> dict:
         import capo_amplifygen3.types.environment_update_web_config_request
 
         out["Web"] = (
-            capo_amplifygen3.types.environment_update_web_config_request.serialize_json(
+            capo_amplifygen3.types.environment_update_web_config_request._serialize_json(
                 value["web"]
             )
         )
@@ -105,7 +105,7 @@ def serialize_json(value: UpdateEnvironmentRequest) -> dict:
         import capo_amplifygen3.types.environment_update_backend_request
 
         out["Backend"] = (
-            capo_amplifygen3.types.environment_update_backend_request.serialize_json(
+            capo_amplifygen3.types.environment_update_backend_request._serialize_json(
                 value["backend"]
             )
         )
@@ -113,7 +113,7 @@ def serialize_json(value: UpdateEnvironmentRequest) -> dict:
         import capo_amplifygen3.types.environment_update_network_config_request
 
         out["NetworkConfig"] = (
-            capo_amplifygen3.types.environment_update_network_config_request.serialize_json(
+            capo_amplifygen3.types.environment_update_network_config_request._serialize_json(
                 value["network_config"]
             )
         )

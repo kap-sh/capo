@@ -16,26 +16,26 @@ class Governance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Governance) -> dict:
+def _serialize_json(value: Governance) -> dict:
     out: dict = {}
     if "default_category_effects" in value:
         import capo_quicksight.types.default_category_effects_map
 
         out["DefaultCategoryEffects"] = (
-            capo_quicksight.types.default_category_effects_map.serialize_json(
+            capo_quicksight.types.default_category_effects_map._serialize_json(
                 value["default_category_effects"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Governance:
+def _deserialize_json(data: dict) -> Governance:
     out: Governance = {}  # type: ignore[typeddict-item]
     if data.get("DefaultCategoryEffects") is not None:
         import capo_quicksight.types.default_category_effects_map
 
         out["default_category_effects"] = (
-            capo_quicksight.types.default_category_effects_map.deserialize_json(
+            capo_quicksight.types.default_category_effects_map._deserialize_json(
                 data["DefaultCategoryEffects"]
             )
         )

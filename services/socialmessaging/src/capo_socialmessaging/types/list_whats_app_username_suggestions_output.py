@@ -14,13 +14,13 @@ class ListWhatsAppUsernameSuggestionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListWhatsAppUsernameSuggestionsOutput:
+def _deserialize_json(data: dict) -> ListWhatsAppUsernameSuggestionsOutput:
     out: ListWhatsAppUsernameSuggestionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("metaUsernameSuggestions") is not None:
         import capo_socialmessaging.types.meta_whats_app_username_suggestion_list
 
         out["meta_username_suggestions"] = (
-            capo_socialmessaging.types.meta_whats_app_username_suggestion_list.deserialize_json(
+            capo_socialmessaging.types.meta_whats_app_username_suggestion_list._deserialize_json(
                 data["metaUsernameSuggestions"]
             )
         )

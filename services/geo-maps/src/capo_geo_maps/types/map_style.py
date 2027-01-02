@@ -11,5 +11,5 @@ MapStyle: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MapStyle) -> str:
+def _serialize_json(value: MapStyle) -> str:
     return value

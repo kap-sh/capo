@@ -45,13 +45,13 @@ class RadiusSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RadiusSettings) -> dict:
+def _serialize_aws_json_1_1(value: RadiusSettings) -> dict:
     out: dict = {}
     if "radius_servers" in value:
         import capo_directory_service.types.servers
 
         out["RadiusServers"] = (
-            capo_directory_service.types.servers.serialize_aws_json_1_1(
+            capo_directory_service.types.servers._serialize_aws_json_1_1(
                 value["radius_servers"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: RadiusSettings) -> dict:
         import capo_directory_service.types.servers
 
         out["RadiusServersIpv6"] = (
-            capo_directory_service.types.servers.serialize_aws_json_1_1(
+            capo_directory_service.types.servers._serialize_aws_json_1_1(
                 value["radius_servers_ipv6"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_aws_json_1_1(value: RadiusSettings) -> dict:
         import capo_directory_service.types.radius_authentication_protocol
 
         out["AuthenticationProtocol"] = (
-            capo_directory_service.types.radius_authentication_protocol.serialize_aws_json_1_1(
+            capo_directory_service.types.radius_authentication_protocol._serialize_aws_json_1_1(
                 value["authentication_protocol"]
             )
         )
@@ -84,13 +84,13 @@ def serialize_aws_json_1_1(value: RadiusSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RadiusSettings:
+def _deserialize_aws_json_1_1(data: dict) -> RadiusSettings:
     out: RadiusSettings = {}  # type: ignore[typeddict-item]
     if data.get("RadiusServers") is not None:
         import capo_directory_service.types.servers
 
         out["radius_servers"] = (
-            capo_directory_service.types.servers.deserialize_aws_json_1_1(
+            capo_directory_service.types.servers._deserialize_aws_json_1_1(
                 data["RadiusServers"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> RadiusSettings:
         import capo_directory_service.types.servers
 
         out["radius_servers_ipv6"] = (
-            capo_directory_service.types.servers.deserialize_aws_json_1_1(
+            capo_directory_service.types.servers._deserialize_aws_json_1_1(
                 data["RadiusServersIpv6"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> RadiusSettings:
         import capo_directory_service.types.radius_authentication_protocol
 
         out["authentication_protocol"] = (
-            capo_directory_service.types.radius_authentication_protocol.deserialize_aws_json_1_1(
+            capo_directory_service.types.radius_authentication_protocol._deserialize_aws_json_1_1(
                 data["AuthenticationProtocol"]
             )
         )
@@ -130,18 +130,18 @@ def deserialize_aws_json_1_1(data: dict) -> RadiusSettings:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RadiusSettings) -> dict:
+def _serialize_cbor(value: RadiusSettings) -> dict:
     out: dict = {}
     if "radius_servers" in value:
         import capo_directory_service.types.servers
 
-        out["RadiusServers"] = capo_directory_service.types.servers.serialize_cbor(
+        out["RadiusServers"] = capo_directory_service.types.servers._serialize_cbor(
             value["radius_servers"]
         )
     if "radius_servers_ipv6" in value:
         import capo_directory_service.types.servers
 
-        out["RadiusServersIpv6"] = capo_directory_service.types.servers.serialize_cbor(
+        out["RadiusServersIpv6"] = capo_directory_service.types.servers._serialize_cbor(
             value["radius_servers_ipv6"]
         )
     if "radius_port" in value:
@@ -155,7 +155,7 @@ def serialize_cbor(value: RadiusSettings) -> dict:
         import capo_directory_service.types.radius_authentication_protocol
 
         out["AuthenticationProtocol"] = (
-            capo_directory_service.types.radius_authentication_protocol.serialize_cbor(
+            capo_directory_service.types.radius_authentication_protocol._serialize_cbor(
                 value["authentication_protocol"]
             )
         )
@@ -165,19 +165,19 @@ def serialize_cbor(value: RadiusSettings) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> RadiusSettings:
+def _deserialize_cbor(data: dict) -> RadiusSettings:
     out: RadiusSettings = {}  # type: ignore[typeddict-item]
     if data.get("RadiusServers") is not None:
         import capo_directory_service.types.servers
 
-        out["radius_servers"] = capo_directory_service.types.servers.deserialize_cbor(
+        out["radius_servers"] = capo_directory_service.types.servers._deserialize_cbor(
             data["RadiusServers"]
         )
     if data.get("RadiusServersIpv6") is not None:
         import capo_directory_service.types.servers
 
         out["radius_servers_ipv6"] = (
-            capo_directory_service.types.servers.deserialize_cbor(
+            capo_directory_service.types.servers._deserialize_cbor(
                 data["RadiusServersIpv6"]
             )
         )
@@ -195,7 +195,7 @@ def deserialize_cbor(data: dict) -> RadiusSettings:
         import capo_directory_service.types.radius_authentication_protocol
 
         out["authentication_protocol"] = (
-            capo_directory_service.types.radius_authentication_protocol.deserialize_cbor(
+            capo_directory_service.types.radius_authentication_protocol._deserialize_cbor(
                 data["AuthenticationProtocol"]
             )
         )
@@ -208,7 +208,7 @@ def deserialize_cbor(data: dict) -> RadiusSettings:
     return out
 
 
-def redact_sensitive(value: RadiusSettings) -> dict[str, Any]:
+def _redact_sensitive(value: RadiusSettings) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "shared_secret" in value:
         out["shared_secret"] = "*** Sensitive Data Redacted ***"

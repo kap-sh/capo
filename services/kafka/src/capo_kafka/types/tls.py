@@ -19,13 +19,13 @@ class Tls(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Tls) -> dict:
+def _serialize_json(value: Tls) -> dict:
     out: dict = {}
     if "certificate_authority_arn_list" in value:
         import capo_kafka.types.__list_of__string
 
         out["certificateAuthorityArnList"] = (
-            capo_kafka.types.__list_of__string.serialize_json(
+            capo_kafka.types.__list_of__string._serialize_json(
                 value["certificate_authority_arn_list"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: Tls) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Tls:
+def _deserialize_json(data: dict) -> Tls:
     out: Tls = {}  # type: ignore[typeddict-item]
     if data.get("certificateAuthorityArnList") is not None:
         import capo_kafka.types.__list_of__string
 
         out["certificate_authority_arn_list"] = (
-            capo_kafka.types.__list_of__string.deserialize_json(
+            capo_kafka.types.__list_of__string._deserialize_json(
                 data["certificateAuthorityArnList"]
             )
         )

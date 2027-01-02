@@ -16,26 +16,26 @@ class SpeechModelConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpeechModelConfig) -> dict:
+def _serialize_json(value: SpeechModelConfig) -> dict:
     out: dict = {}
     if "deepgram_config" in value:
         import capo_lex_models_v2.types.deepgram_speech_model_config
 
         out["deepgramConfig"] = (
-            capo_lex_models_v2.types.deepgram_speech_model_config.serialize_json(
+            capo_lex_models_v2.types.deepgram_speech_model_config._serialize_json(
                 value["deepgram_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SpeechModelConfig:
+def _deserialize_json(data: dict) -> SpeechModelConfig:
     out: SpeechModelConfig = {}  # type: ignore[typeddict-item]
     if data.get("deepgramConfig") is not None:
         import capo_lex_models_v2.types.deepgram_speech_model_config
 
         out["deepgram_config"] = (
-            capo_lex_models_v2.types.deepgram_speech_model_config.deserialize_json(
+            capo_lex_models_v2.types.deepgram_speech_model_config._deserialize_json(
                 data["deepgramConfig"]
             )
         )

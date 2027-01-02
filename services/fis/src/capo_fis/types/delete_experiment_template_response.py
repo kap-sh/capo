@@ -16,13 +16,13 @@ class DeleteExperimentTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteExperimentTemplateResponse:
+def _deserialize_json(data: dict) -> DeleteExperimentTemplateResponse:
     out: DeleteExperimentTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("experimentTemplate") is not None:
         import capo_fis.types.experiment_template
 
         out["experiment_template"] = (
-            capo_fis.types.experiment_template.deserialize_json(
+            capo_fis.types.experiment_template._deserialize_json(
                 data["experimentTemplate"]
             )
         )

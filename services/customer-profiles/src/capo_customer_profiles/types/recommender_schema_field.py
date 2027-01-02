@@ -20,25 +20,25 @@ class RecommenderSchemaField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommenderSchemaField) -> dict:
+def _serialize_json(value: RecommenderSchemaField) -> dict:
     out: dict = {}
     out["TargetFieldName"] = value["target_field_name"]
     if "content_type" in value:
         import capo_customer_profiles.types.content_type
 
-        out["ContentType"] = capo_customer_profiles.types.content_type.serialize_json(
+        out["ContentType"] = capo_customer_profiles.types.content_type._serialize_json(
             value["content_type"]
         )
     if "feature_type" in value:
         import capo_customer_profiles.types.feature_type
 
-        out["FeatureType"] = capo_customer_profiles.types.feature_type.serialize_json(
+        out["FeatureType"] = capo_customer_profiles.types.feature_type._serialize_json(
             value["feature_type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> RecommenderSchemaField:
+def _deserialize_json(data: dict) -> RecommenderSchemaField:
     out: RecommenderSchemaField = {}  # type: ignore[typeddict-item]
     if data.get("TargetFieldName") is not None:
         out["target_field_name"] = data["TargetFieldName"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> RecommenderSchemaField:
         import capo_customer_profiles.types.content_type
 
         out["content_type"] = (
-            capo_customer_profiles.types.content_type.deserialize_json(
+            capo_customer_profiles.types.content_type._deserialize_json(
                 data["ContentType"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> RecommenderSchemaField:
         import capo_customer_profiles.types.feature_type
 
         out["feature_type"] = (
-            capo_customer_profiles.types.feature_type.deserialize_json(
+            capo_customer_profiles.types.feature_type._deserialize_json(
                 data["FeatureType"]
             )
         )

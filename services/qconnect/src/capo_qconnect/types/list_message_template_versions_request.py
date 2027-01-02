@@ -23,6 +23,6 @@ class ListMessageTemplateVersionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMessageTemplateVersionsRequest) -> dict:
+def _serialize_json(value: ListMessageTemplateVersionsRequest) -> dict:
     out: dict = {}
     return out

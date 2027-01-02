@@ -14,6 +14,6 @@ class GetBrowserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBrowserRequest) -> dict:
+def _serialize_json(value: GetBrowserRequest) -> dict:
     out: dict = {}
     return out

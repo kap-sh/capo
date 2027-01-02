@@ -84,7 +84,7 @@ class SearchNearbyResultItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchNearbyResultItem:
+def _deserialize_json(data: dict) -> SearchNearbyResultItem:
     out: SearchNearbyResultItem = {}  # type: ignore[typeddict-item]
     if data.get("PlaceId") is not None:
         out["place_id"] = data["PlaceId"]
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> SearchNearbyResultItem:
     if data.get("PlaceType") is not None:
         import capo_geo_places.types.place_type
 
-        out["place_type"] = capo_geo_places.types.place_type.deserialize_json(
+        out["place_type"] = capo_geo_places.types.place_type._deserialize_json(
             data["PlaceType"]
         )
     else:
@@ -109,13 +109,15 @@ def deserialize_json(data: dict) -> SearchNearbyResultItem:
     if data.get("Address") is not None:
         import capo_geo_places.types.address
 
-        out["address"] = capo_geo_places.types.address.deserialize_json(data["Address"])
+        out["address"] = capo_geo_places.types.address._deserialize_json(
+            data["Address"]
+        )
     if data.get("AddressNumberCorrected") is not None:
         out["address_number_corrected"] = data["AddressNumberCorrected"]
     if data.get("Position") is not None:
         import capo_geo_places.types.position
 
-        out["position"] = capo_geo_places.types.position.deserialize_json(
+        out["position"] = capo_geo_places.types.position._deserialize_json(
             data["Position"]
         )
     if data.get("Distance") is not None:
@@ -125,61 +127,63 @@ def deserialize_json(data: dict) -> SearchNearbyResultItem:
     if data.get("MapView") is not None:
         import capo_geo_places.types.bounding_box
 
-        out["map_view"] = capo_geo_places.types.bounding_box.deserialize_json(
+        out["map_view"] = capo_geo_places.types.bounding_box._deserialize_json(
             data["MapView"]
         )
     if data.get("Categories") is not None:
         import capo_geo_places.types.category_list
 
-        out["categories"] = capo_geo_places.types.category_list.deserialize_json(
+        out["categories"] = capo_geo_places.types.category_list._deserialize_json(
             data["Categories"]
         )
     if data.get("FoodTypes") is not None:
         import capo_geo_places.types.food_type_list
 
-        out["food_types"] = capo_geo_places.types.food_type_list.deserialize_json(
+        out["food_types"] = capo_geo_places.types.food_type_list._deserialize_json(
             data["FoodTypes"]
         )
     if data.get("BusinessChains") is not None:
         import capo_geo_places.types.business_chain_list
 
         out["business_chains"] = (
-            capo_geo_places.types.business_chain_list.deserialize_json(
+            capo_geo_places.types.business_chain_list._deserialize_json(
                 data["BusinessChains"]
             )
         )
     if data.get("Contacts") is not None:
         import capo_geo_places.types.contacts
 
-        out["contacts"] = capo_geo_places.types.contacts.deserialize_json(
+        out["contacts"] = capo_geo_places.types.contacts._deserialize_json(
             data["Contacts"]
         )
     if data.get("OpeningHours") is not None:
         import capo_geo_places.types.opening_hours_list
 
         out["opening_hours"] = (
-            capo_geo_places.types.opening_hours_list.deserialize_json(
+            capo_geo_places.types.opening_hours_list._deserialize_json(
                 data["OpeningHours"]
             )
         )
     if data.get("AccessPoints") is not None:
         import capo_geo_places.types.access_point_list
 
-        out["access_points"] = capo_geo_places.types.access_point_list.deserialize_json(
-            data["AccessPoints"]
+        out["access_points"] = (
+            capo_geo_places.types.access_point_list._deserialize_json(
+                data["AccessPoints"]
+            )
         )
     if data.get("AccessRestrictions") is not None:
         import capo_geo_places.types.access_restriction_list
 
         out["access_restrictions"] = (
-            capo_geo_places.types.access_restriction_list.deserialize_json(
+            capo_geo_places.types.access_restriction_list._deserialize_json(
                 data["AccessRestrictions"]
             )
         )
     if data.get("TimeZone") is not None:
         import capo_geo_places.types.time_zone
 
-        out["time_zone"] = capo_geo_places.types.time_zone.deserialize_json(
+        out["time_zone"] = capo_geo_places.types.time_zone._deserialize_json(
             data["TimeZone"]
         )
     if data.get("PoliticalView") is not None:
@@ -187,14 +191,14 @@ def deserialize_json(data: dict) -> SearchNearbyResultItem:
     if data.get("Phonemes") is not None:
         import capo_geo_places.types.phoneme_details
 
-        out["phonemes"] = capo_geo_places.types.phoneme_details.deserialize_json(
+        out["phonemes"] = capo_geo_places.types.phoneme_details._deserialize_json(
             data["Phonemes"]
         )
     if data.get("PlaceAttributes") is not None:
         import capo_geo_places.types.place_attribute_list
 
         out["place_attributes"] = (
-            capo_geo_places.types.place_attribute_list.deserialize_json(
+            capo_geo_places.types.place_attribute_list._deserialize_json(
                 data["PlaceAttributes"]
             )
         )
@@ -202,14 +206,14 @@ def deserialize_json(data: dict) -> SearchNearbyResultItem:
         import capo_geo_places.types.cross_reference_list
 
         out["cross_references"] = (
-            capo_geo_places.types.cross_reference_list.deserialize_json(
+            capo_geo_places.types.cross_reference_list._deserialize_json(
                 data["CrossReferences"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SearchNearbyResultItem) -> dict[str, Any]:
+def _redact_sensitive(value: SearchNearbyResultItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "place_id" in value:
         out["place_id"] = "*** Sensitive Data Redacted ***"
@@ -220,7 +224,7 @@ def redact_sensitive(value: SearchNearbyResultItem) -> dict[str, Any]:
     if "address" in value:
         import capo_geo_places.types.address
 
-        out["address"] = capo_geo_places.types.address.redact_sensitive(
+        out["address"] = capo_geo_places.types.address._redact_sensitive(
             value["address"]
         )
     if "address_number_corrected" in value:
@@ -234,55 +238,57 @@ def redact_sensitive(value: SearchNearbyResultItem) -> dict[str, Any]:
     if "categories" in value:
         import capo_geo_places.types.category_list
 
-        out["categories"] = capo_geo_places.types.category_list.redact_sensitive(
+        out["categories"] = capo_geo_places.types.category_list._redact_sensitive(
             value["categories"]
         )
     if "food_types" in value:
         import capo_geo_places.types.food_type_list
 
-        out["food_types"] = capo_geo_places.types.food_type_list.redact_sensitive(
+        out["food_types"] = capo_geo_places.types.food_type_list._redact_sensitive(
             value["food_types"]
         )
     if "business_chains" in value:
         import capo_geo_places.types.business_chain_list
 
         out["business_chains"] = (
-            capo_geo_places.types.business_chain_list.redact_sensitive(
+            capo_geo_places.types.business_chain_list._redact_sensitive(
                 value["business_chains"]
             )
         )
     if "contacts" in value:
         import capo_geo_places.types.contacts
 
-        out["contacts"] = capo_geo_places.types.contacts.redact_sensitive(
+        out["contacts"] = capo_geo_places.types.contacts._redact_sensitive(
             value["contacts"]
         )
     if "opening_hours" in value:
         import capo_geo_places.types.opening_hours_list
 
         out["opening_hours"] = (
-            capo_geo_places.types.opening_hours_list.redact_sensitive(
+            capo_geo_places.types.opening_hours_list._redact_sensitive(
                 value["opening_hours"]
             )
         )
     if "access_points" in value:
         import capo_geo_places.types.access_point_list
 
-        out["access_points"] = capo_geo_places.types.access_point_list.redact_sensitive(
-            value["access_points"]
+        out["access_points"] = (
+            capo_geo_places.types.access_point_list._redact_sensitive(
+                value["access_points"]
+            )
         )
     if "access_restrictions" in value:
         import capo_geo_places.types.access_restriction_list
 
         out["access_restrictions"] = (
-            capo_geo_places.types.access_restriction_list.redact_sensitive(
+            capo_geo_places.types.access_restriction_list._redact_sensitive(
                 value["access_restrictions"]
             )
         )
     if "time_zone" in value:
         import capo_geo_places.types.time_zone
 
-        out["time_zone"] = capo_geo_places.types.time_zone.redact_sensitive(
+        out["time_zone"] = capo_geo_places.types.time_zone._redact_sensitive(
             value["time_zone"]
         )
     if "political_view" in value:
@@ -290,14 +296,14 @@ def redact_sensitive(value: SearchNearbyResultItem) -> dict[str, Any]:
     if "phonemes" in value:
         import capo_geo_places.types.phoneme_details
 
-        out["phonemes"] = capo_geo_places.types.phoneme_details.redact_sensitive(
+        out["phonemes"] = capo_geo_places.types.phoneme_details._redact_sensitive(
             value["phonemes"]
         )
     if "place_attributes" in value:
         import capo_geo_places.types.place_attribute_list
 
         out["place_attributes"] = (
-            capo_geo_places.types.place_attribute_list.redact_sensitive(
+            capo_geo_places.types.place_attribute_list._redact_sensitive(
                 value["place_attributes"]
             )
         )
@@ -305,7 +311,7 @@ def redact_sensitive(value: SearchNearbyResultItem) -> dict[str, Any]:
         import capo_geo_places.types.cross_reference_list
 
         out["cross_references"] = (
-            capo_geo_places.types.cross_reference_list.redact_sensitive(
+            capo_geo_places.types.cross_reference_list._redact_sensitive(
                 value["cross_references"]
             )
         )

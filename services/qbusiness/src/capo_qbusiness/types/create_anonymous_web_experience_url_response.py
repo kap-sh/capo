@@ -14,7 +14,7 @@ class CreateAnonymousWebExperienceUrlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAnonymousWebExperienceUrlResponse:
+def _deserialize_json(data: dict) -> CreateAnonymousWebExperienceUrlResponse:
     out: CreateAnonymousWebExperienceUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("anonymousUrl") is not None:
         out["anonymous_url"] = data["anonymousUrl"]

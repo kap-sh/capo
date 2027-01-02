@@ -26,7 +26,7 @@ class ListIntegrationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListIntegrationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListIntegrationsRequest) -> dict:
     out: dict = {}
     if "integration_name_prefix" in value:
         out["integrationNamePrefix"] = value["integration_name_prefix"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: ListIntegrationsRequest) -> dict:
         import capo_cloudwatch_logs.types.integration_type
 
         out["integrationType"] = (
-            capo_cloudwatch_logs.types.integration_type.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.integration_type._serialize_aws_json_1_1(
                 value["integration_type"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: ListIntegrationsRequest) -> dict:
         import capo_cloudwatch_logs.types.integration_status
 
         out["integrationStatus"] = (
-            capo_cloudwatch_logs.types.integration_status.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.integration_status._serialize_aws_json_1_1(
                 value["integration_status"]
             )
         )

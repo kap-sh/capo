@@ -9,10 +9,10 @@ ParameterNameList: TypeAlias = list["capo_memorydb.types.string.String"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ParameterNameList) -> list:
+def _serialize_aws_json_1_1(value: ParameterNameList) -> list:
     return list(value)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ParameterNameList) -> list:
+def _serialize_cbor(value: ParameterNameList) -> list:
     return list(value)

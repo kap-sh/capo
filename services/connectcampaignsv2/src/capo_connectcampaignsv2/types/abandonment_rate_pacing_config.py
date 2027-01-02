@@ -25,7 +25,7 @@ class AbandonmentRatePacingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AbandonmentRatePacingConfig) -> dict:
+def _serialize_json(value: AbandonmentRatePacingConfig) -> dict:
     out: dict = {}
     out["targetRate"] = (
         "NaN"
@@ -42,7 +42,7 @@ def serialize_json(value: AbandonmentRatePacingConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AbandonmentRatePacingConfig:
+def _deserialize_json(data: dict) -> AbandonmentRatePacingConfig:
     out: AbandonmentRatePacingConfig = {}  # type: ignore[typeddict-item]
     if data.get("targetRate") is not None:
         out["target_rate"] = float(data["targetRate"])

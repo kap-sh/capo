@@ -18,7 +18,7 @@ class ClusterSecurityGroupMembership(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ClusterSecurityGroupMembership:
+def _deserialize_query(el: Element) -> ClusterSecurityGroupMembership:
     out: ClusterSecurityGroupMembership = {}  # type: ignore[typeddict-item]
     child_cluster_security_group_name = el.find("ClusterSecurityGroupName")
     if child_cluster_security_group_name is not None:

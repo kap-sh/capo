@@ -57,34 +57,34 @@ class ReportDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReportDefinition) -> dict:
+def _serialize_aws_json_1_1(value: ReportDefinition) -> dict:
     out: dict = {}
     out["ReportName"] = value["report_name"]
     import capo_cost_and_usage_report_service.types.time_unit
 
     out["TimeUnit"] = (
-        capo_cost_and_usage_report_service.types.time_unit.serialize_aws_json_1_1(
+        capo_cost_and_usage_report_service.types.time_unit._serialize_aws_json_1_1(
             value["time_unit"]
         )
     )
     import capo_cost_and_usage_report_service.types.report_format
 
     out["Format"] = (
-        capo_cost_and_usage_report_service.types.report_format.serialize_aws_json_1_1(
+        capo_cost_and_usage_report_service.types.report_format._serialize_aws_json_1_1(
             value["format"]
         )
     )
     import capo_cost_and_usage_report_service.types.compression_format
 
     out["Compression"] = (
-        capo_cost_and_usage_report_service.types.compression_format.serialize_aws_json_1_1(
+        capo_cost_and_usage_report_service.types.compression_format._serialize_aws_json_1_1(
             value["compression"]
         )
     )
     import capo_cost_and_usage_report_service.types.schema_element_list
 
     out["AdditionalSchemaElements"] = (
-        capo_cost_and_usage_report_service.types.schema_element_list.serialize_aws_json_1_1(
+        capo_cost_and_usage_report_service.types.schema_element_list._serialize_aws_json_1_1(
             value["additional_schema_elements"]
         )
     )
@@ -93,7 +93,7 @@ def serialize_aws_json_1_1(value: ReportDefinition) -> dict:
     import capo_cost_and_usage_report_service.types.aws_region
 
     out["S3Region"] = (
-        capo_cost_and_usage_report_service.types.aws_region.serialize_aws_json_1_1(
+        capo_cost_and_usage_report_service.types.aws_region._serialize_aws_json_1_1(
             value["s3_region"]
         )
     )
@@ -101,7 +101,7 @@ def serialize_aws_json_1_1(value: ReportDefinition) -> dict:
         import capo_cost_and_usage_report_service.types.additional_artifact_list
 
         out["AdditionalArtifacts"] = (
-            capo_cost_and_usage_report_service.types.additional_artifact_list.serialize_aws_json_1_1(
+            capo_cost_and_usage_report_service.types.additional_artifact_list._serialize_aws_json_1_1(
                 value["additional_artifacts"]
             )
         )
@@ -111,7 +111,7 @@ def serialize_aws_json_1_1(value: ReportDefinition) -> dict:
         import capo_cost_and_usage_report_service.types.report_versioning
 
         out["ReportVersioning"] = (
-            capo_cost_and_usage_report_service.types.report_versioning.serialize_aws_json_1_1(
+            capo_cost_and_usage_report_service.types.report_versioning._serialize_aws_json_1_1(
                 value["report_versioning"]
             )
         )
@@ -121,14 +121,14 @@ def serialize_aws_json_1_1(value: ReportDefinition) -> dict:
         import capo_cost_and_usage_report_service.types.report_status
 
         out["ReportStatus"] = (
-            capo_cost_and_usage_report_service.types.report_status.serialize_aws_json_1_1(
+            capo_cost_and_usage_report_service.types.report_status._serialize_aws_json_1_1(
                 value["report_status"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ReportDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> ReportDefinition:
     out: ReportDefinition = {}  # type: ignore[typeddict-item]
     if data.get("ReportName") is not None:
         out["report_name"] = data["ReportName"]
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReportDefinition:
         import capo_cost_and_usage_report_service.types.time_unit
 
         out["time_unit"] = (
-            capo_cost_and_usage_report_service.types.time_unit.deserialize_aws_json_1_1(
+            capo_cost_and_usage_report_service.types.time_unit._deserialize_aws_json_1_1(
                 data["TimeUnit"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReportDefinition:
         import capo_cost_and_usage_report_service.types.report_format
 
         out["format"] = (
-            capo_cost_and_usage_report_service.types.report_format.deserialize_aws_json_1_1(
+            capo_cost_and_usage_report_service.types.report_format._deserialize_aws_json_1_1(
                 data["Format"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReportDefinition:
         import capo_cost_and_usage_report_service.types.compression_format
 
         out["compression"] = (
-            capo_cost_and_usage_report_service.types.compression_format.deserialize_aws_json_1_1(
+            capo_cost_and_usage_report_service.types.compression_format._deserialize_aws_json_1_1(
                 data["Compression"]
             )
         )
@@ -181,7 +181,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReportDefinition:
         import capo_cost_and_usage_report_service.types.schema_element_list
 
         out["additional_schema_elements"] = (
-            capo_cost_and_usage_report_service.types.schema_element_list.deserialize_aws_json_1_1(
+            capo_cost_and_usage_report_service.types.schema_element_list._deserialize_aws_json_1_1(
                 data["AdditionalSchemaElements"]
             )
         )
@@ -199,7 +199,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReportDefinition:
         import capo_cost_and_usage_report_service.types.aws_region
 
         out["s3_region"] = (
-            capo_cost_and_usage_report_service.types.aws_region.deserialize_aws_json_1_1(
+            capo_cost_and_usage_report_service.types.aws_region._deserialize_aws_json_1_1(
                 data["S3Region"]
             )
         )
@@ -213,7 +213,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReportDefinition:
         import capo_cost_and_usage_report_service.types.additional_artifact_list
 
         out["additional_artifacts"] = (
-            capo_cost_and_usage_report_service.types.additional_artifact_list.deserialize_aws_json_1_1(
+            capo_cost_and_usage_report_service.types.additional_artifact_list._deserialize_aws_json_1_1(
                 data["AdditionalArtifacts"]
             )
         )
@@ -223,7 +223,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReportDefinition:
         import capo_cost_and_usage_report_service.types.report_versioning
 
         out["report_versioning"] = (
-            capo_cost_and_usage_report_service.types.report_versioning.deserialize_aws_json_1_1(
+            capo_cost_and_usage_report_service.types.report_versioning._deserialize_aws_json_1_1(
                 data["ReportVersioning"]
             )
         )
@@ -233,7 +233,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReportDefinition:
         import capo_cost_and_usage_report_service.types.report_status
 
         out["report_status"] = (
-            capo_cost_and_usage_report_service.types.report_status.deserialize_aws_json_1_1(
+            capo_cost_and_usage_report_service.types.report_status._deserialize_aws_json_1_1(
                 data["ReportStatus"]
             )
         )

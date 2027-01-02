@@ -16,13 +16,13 @@ class GetChannelNamespaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetChannelNamespaceResponse:
+def _deserialize_json(data: dict) -> GetChannelNamespaceResponse:
     out: GetChannelNamespaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("channelNamespace") is not None:
         import capo_appsync.types.channel_namespace
 
         out["channel_namespace"] = (
-            capo_appsync.types.channel_namespace.deserialize_json(
+            capo_appsync.types.channel_namespace._deserialize_json(
                 data["channelNamespace"]
             )
         )

@@ -17,7 +17,7 @@ class GetLogRecordRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetLogRecordRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetLogRecordRequest) -> dict:
     out: dict = {}
     out["logRecordPointer"] = value["log_record_pointer"]
     if "unmask" in value:

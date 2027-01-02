@@ -33,7 +33,7 @@ class UpdateProjectResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateProjectResponse:
+def _deserialize_json(data: dict) -> UpdateProjectResponse:
     out: UpdateProjectResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> UpdateProjectResponse:
     if data.get("status") is not None:
         import capo_bedrock.types.project_status
 
-        out["status"] = capo_bedrock.types.project_status.deserialize_json(
+        out["status"] = capo_bedrock.types.project_status._deserialize_json(
             data["status"]
         )
     else:
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> UpdateProjectResponse:
     if data.get("createdAt") is not None:
         import capo_bedrock.types.timestamp
 
-        out["created_at"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["created_at"] = capo_bedrock.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -72,14 +72,14 @@ def deserialize_json(data: dict) -> UpdateProjectResponse:
     if data.get("archivedAt") is not None:
         import capo_bedrock.types.timestamp
 
-        out["archived_at"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["archived_at"] = capo_bedrock.types.timestamp._deserialize_json(
             data["archivedAt"]
         )
     if data.get("dataRetention") is not None:
         import capo_bedrock.types.project_data_retention
 
         out["data_retention"] = (
-            capo_bedrock.types.project_data_retention.deserialize_json(
+            capo_bedrock.types.project_data_retention._deserialize_json(
                 data["dataRetention"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> UpdateProjectResponse:
     return out
 
 
-def redact_sensitive(value: UpdateProjectResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateProjectResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

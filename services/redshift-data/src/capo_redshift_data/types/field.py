@@ -51,7 +51,7 @@ Field: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Field:
+def _deserialize_aws_json_1_1(data: dict) -> Field:
     if data.get("isNull") is not None:
         return {"isNull": data["isNull"]}
     elif data.get("booleanValue") is not None:
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> Field:
         import capo_redshift_data.types.blob
 
         return {
-            "blobValue": capo_redshift_data.types.blob.deserialize_aws_json_1_1(
+            "blobValue": capo_redshift_data.types.blob._deserialize_aws_json_1_1(
                 data["blobValue"]
             )
         }

@@ -106,16 +106,16 @@ class ServiceResource:
         ) -> dict[str, Any]:
             import capo_proton.types.create_service_input
 
-            return capo_proton.types.create_service_input.redact_sensitive(input_)
+            return capo_proton.types.create_service_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_proton.types.create_service_output.CreateServiceOutput",
         ) -> dict[str, Any]:
             import capo_proton.types.create_service_output
 
-            return capo_proton.types.create_service_output.redact_sensitive(output)
+            return capo_proton.types.create_service_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateService",
@@ -187,9 +187,9 @@ class ServiceResource:
         ) -> dict[str, Any]:
             import capo_proton.types.get_service_output
 
-            return capo_proton.types.get_service_output.redact_sensitive(output)
+            return capo_proton.types.get_service_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetService", redact_output=_redact_output),
         )
@@ -248,16 +248,16 @@ class ServiceResource:
         ) -> dict[str, Any]:
             import capo_proton.types.update_service_input
 
-            return capo_proton.types.update_service_input.redact_sensitive(input_)
+            return capo_proton.types.update_service_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_proton.types.update_service_output.UpdateServiceOutput",
         ) -> dict[str, Any]:
             import capo_proton.types.update_service_output
 
-            return capo_proton.types.update_service_output.redact_sensitive(output)
+            return capo_proton.types.update_service_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateService",
@@ -321,9 +321,9 @@ class ServiceResource:
         ) -> dict[str, Any]:
             import capo_proton.types.delete_service_output
 
-            return capo_proton.types.delete_service_output.redact_sensitive(output)
+            return capo_proton.types.delete_service_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteService", redact_output=_redact_output),
         )
@@ -381,9 +381,9 @@ class ServiceResource:
         ) -> dict[str, Any]:
             import capo_proton.types.list_services_output
 
-            return capo_proton.types.list_services_output.redact_sensitive(output)
+            return capo_proton.types.list_services_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListServices", redact_output=_redact_output),
         )
@@ -468,16 +468,16 @@ class AsyncServiceResource:
         ) -> dict[str, Any]:
             import capo_proton.types.create_service_input
 
-            return capo_proton.types.create_service_input.redact_sensitive(input_)
+            return capo_proton.types.create_service_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_proton.types.create_service_output.CreateServiceOutput",
         ) -> dict[str, Any]:
             import capo_proton.types.create_service_output
 
-            return capo_proton.types.create_service_output.redact_sensitive(output)
+            return capo_proton.types.create_service_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateService",
@@ -552,9 +552,9 @@ class AsyncServiceResource:
         ) -> dict[str, Any]:
             import capo_proton.types.get_service_output
 
-            return capo_proton.types.get_service_output.redact_sensitive(output)
+            return capo_proton.types.get_service_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetService", redact_output=_redact_output),
         )
@@ -614,16 +614,16 @@ class AsyncServiceResource:
         ) -> dict[str, Any]:
             import capo_proton.types.update_service_input
 
-            return capo_proton.types.update_service_input.redact_sensitive(input_)
+            return capo_proton.types.update_service_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_proton.types.update_service_output.UpdateServiceOutput",
         ) -> dict[str, Any]:
             import capo_proton.types.update_service_output
 
-            return capo_proton.types.update_service_output.redact_sensitive(output)
+            return capo_proton.types.update_service_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateService",
@@ -688,9 +688,9 @@ class AsyncServiceResource:
         ) -> dict[str, Any]:
             import capo_proton.types.delete_service_output
 
-            return capo_proton.types.delete_service_output.redact_sensitive(output)
+            return capo_proton.types.delete_service_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteService", redact_output=_redact_output),
         )
@@ -749,9 +749,9 @@ class AsyncServiceResource:
         ) -> dict[str, Any]:
             import capo_proton.types.list_services_output
 
-            return capo_proton.types.list_services_output.redact_sensitive(output)
+            return capo_proton.types.list_services_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListServices", redact_output=_redact_output),
         )

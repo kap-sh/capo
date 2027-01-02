@@ -27,13 +27,13 @@ class UpdateWorkerScheduleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateWorkerScheduleResponse:
+def _deserialize_json(data: dict) -> UpdateWorkerScheduleResponse:
     out: UpdateWorkerScheduleResponse = {}  # type: ignore[typeddict-item]
     if data.get("assignedSessions") is not None:
         import capo_deadline.types.assigned_sessions
 
         out["assigned_sessions"] = (
-            capo_deadline.types.assigned_sessions.deserialize_json(
+            capo_deadline.types.assigned_sessions._deserialize_json(
                 data["assignedSessions"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> UpdateWorkerScheduleResponse:
         import capo_deadline.types.cancel_session_actions
 
         out["cancel_session_actions"] = (
-            capo_deadline.types.cancel_session_actions.deserialize_json(
+            capo_deadline.types.cancel_session_actions._deserialize_json(
                 data["cancelSessionActions"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> UpdateWorkerScheduleResponse:
         import capo_deadline.types.desired_worker_status
 
         out["desired_worker_status"] = (
-            capo_deadline.types.desired_worker_status.deserialize_json(
+            capo_deadline.types.desired_worker_status._deserialize_json(
                 data["desiredWorkerStatus"]
             )
         )
@@ -64,13 +64,13 @@ def deserialize_json(data: dict) -> UpdateWorkerScheduleResponse:
     return out
 
 
-def redact_sensitive(value: UpdateWorkerScheduleResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateWorkerScheduleResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "assigned_sessions" in value:
         import capo_deadline.types.assigned_sessions
 
         out["assigned_sessions"] = (
-            capo_deadline.types.assigned_sessions.redact_sensitive(
+            capo_deadline.types.assigned_sessions._redact_sensitive(
                 value["assigned_sessions"]
             )
         )

@@ -24,7 +24,7 @@ class CredentialBrokerProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CredentialBrokerProperties) -> dict:
+def _serialize_aws_json_1_1(value: CredentialBrokerProperties) -> dict:
     out: dict = {}
     if "credential_provider_arn" in value:
         out["CredentialProviderArn"] = value["credential_provider_arn"]
@@ -32,18 +32,18 @@ def serialize_aws_json_1_1(value: CredentialBrokerProperties) -> dict:
         import capo_glue.types.o_auth2_grant_type
 
         out["OAuth2GrantType"] = (
-            capo_glue.types.o_auth2_grant_type.serialize_aws_json_1_1(
+            capo_glue.types.o_auth2_grant_type._serialize_aws_json_1_1(
                 value["o_auth2_grant_type"]
             )
         )
     if "scopes" in value:
         import capo_glue.types.scopes
 
-        out["Scopes"] = capo_glue.types.scopes.serialize_aws_json_1_1(value["scopes"])
+        out["Scopes"] = capo_glue.types.scopes._serialize_aws_json_1_1(value["scopes"])
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CredentialBrokerProperties:
+def _deserialize_aws_json_1_1(data: dict) -> CredentialBrokerProperties:
     out: CredentialBrokerProperties = {}  # type: ignore[typeddict-item]
     if data.get("CredentialProviderArn") is not None:
         out["credential_provider_arn"] = data["CredentialProviderArn"]
@@ -51,12 +51,12 @@ def deserialize_aws_json_1_1(data: dict) -> CredentialBrokerProperties:
         import capo_glue.types.o_auth2_grant_type
 
         out["o_auth2_grant_type"] = (
-            capo_glue.types.o_auth2_grant_type.deserialize_aws_json_1_1(
+            capo_glue.types.o_auth2_grant_type._deserialize_aws_json_1_1(
                 data["OAuth2GrantType"]
             )
         )
     if data.get("Scopes") is not None:
         import capo_glue.types.scopes
 
-        out["scopes"] = capo_glue.types.scopes.deserialize_aws_json_1_1(data["Scopes"])
+        out["scopes"] = capo_glue.types.scopes._deserialize_aws_json_1_1(data["Scopes"])
     return out

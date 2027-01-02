@@ -25,12 +25,12 @@ class ListTargetsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTargetsRequest) -> dict:
+def _serialize_json(value: ListTargetsRequest) -> dict:
     out: dict = {}
     if "targets" in value:
         import capo_vpc_lattice.types.target_list
 
-        out["targets"] = capo_vpc_lattice.types.target_list.serialize_json(
+        out["targets"] = capo_vpc_lattice.types.target_list._serialize_json(
             value["targets"]
         )
     return out

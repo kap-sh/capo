@@ -16,13 +16,13 @@ class FileSystemProtectionDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FileSystemProtectionDescription:
+def _deserialize_json(data: dict) -> FileSystemProtectionDescription:
     out: FileSystemProtectionDescription = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationOverwriteProtection") is not None:
         import capo_efs.types.replication_overwrite_protection
 
         out["replication_overwrite_protection"] = (
-            capo_efs.types.replication_overwrite_protection.deserialize_json(
+            capo_efs.types.replication_overwrite_protection._deserialize_json(
                 data["ReplicationOverwriteProtection"]
             )
         )

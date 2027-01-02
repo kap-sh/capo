@@ -9,18 +9,18 @@ AccountDetails: TypeAlias = list["capo_guardduty.types.account_detail.AccountDet
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountDetails) -> list:
+def _serialize_json(value: AccountDetails) -> list:
     import capo_guardduty.types.account_detail
 
     out: list = []
     for item in value:
-        out.append(capo_guardduty.types.account_detail.serialize_json(item))
+        out.append(capo_guardduty.types.account_detail._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: AccountDetails) -> list[Any]:
+def _redact_sensitive(value: AccountDetails) -> list[Any]:
     import capo_guardduty.types.account_detail
 
     return [
-        capo_guardduty.types.account_detail.redact_sensitive(item) for item in value
+        capo_guardduty.types.account_detail._redact_sensitive(item) for item in value
     ]

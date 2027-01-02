@@ -79,26 +79,26 @@ class ModifyInstanceAttributeRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyInstanceAttributeRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "source_dest_check" in value:
         import capo_ec2.types.attribute_boolean_value
 
-        capo_ec2.types.attribute_boolean_value.serialize_ec2_query(
+        capo_ec2.types.attribute_boolean_value._serialize_ec2_query(
             value["source_dest_check"], pairs, f"{key_prefix}SourceDestCheck"
         )
     if "enclave_options" in value:
         import capo_ec2.types.enclave_options_request
 
-        capo_ec2.types.enclave_options_request.serialize_ec2_query(
+        capo_ec2.types.enclave_options_request._serialize_ec2_query(
             value["enclave_options"], pairs, f"{key_prefix}EnclaveOptions"
         )
     if "disable_api_stop" in value:
         import capo_ec2.types.attribute_boolean_value
 
-        capo_ec2.types.attribute_boolean_value.serialize_ec2_query(
+        capo_ec2.types.attribute_boolean_value._serialize_ec2_query(
             value["disable_api_stop"], pairs, f"{key_prefix}DisableApiStop"
         )
     if "dry_run" in value:
@@ -108,7 +108,7 @@ def serialize_ec2_query(
     if "attribute" in value:
         import capo_ec2.types.instance_attribute_name
 
-        capo_ec2.types.instance_attribute_name.serialize_ec2_query(
+        capo_ec2.types.instance_attribute_name._serialize_ec2_query(
             value["attribute"], pairs, f"{key_prefix}Attribute"
         )
     if "value" in value:
@@ -116,13 +116,13 @@ def serialize_ec2_query(
     if "block_device_mappings" in value:
         import capo_ec2.types.instance_block_device_mapping_specification_list
 
-        capo_ec2.types.instance_block_device_mapping_specification_list.serialize_ec2_query(
+        capo_ec2.types.instance_block_device_mapping_specification_list._serialize_ec2_query(
             value["block_device_mappings"], pairs, f"{key_prefix}BlockDeviceMapping"
         )
     if "disable_api_termination" in value:
         import capo_ec2.types.attribute_boolean_value
 
-        capo_ec2.types.attribute_boolean_value.serialize_ec2_query(
+        capo_ec2.types.attribute_boolean_value._serialize_ec2_query(
             value["disable_api_termination"],
             pairs,
             f"{key_prefix}DisableApiTermination",
@@ -130,31 +130,31 @@ def serialize_ec2_query(
     if "instance_type" in value:
         import capo_ec2.types.attribute_value
 
-        capo_ec2.types.attribute_value.serialize_ec2_query(
+        capo_ec2.types.attribute_value._serialize_ec2_query(
             value["instance_type"], pairs, f"{key_prefix}InstanceType"
         )
     if "kernel" in value:
         import capo_ec2.types.attribute_value
 
-        capo_ec2.types.attribute_value.serialize_ec2_query(
+        capo_ec2.types.attribute_value._serialize_ec2_query(
             value["kernel"], pairs, f"{key_prefix}Kernel"
         )
     if "ramdisk" in value:
         import capo_ec2.types.attribute_value
 
-        capo_ec2.types.attribute_value.serialize_ec2_query(
+        capo_ec2.types.attribute_value._serialize_ec2_query(
             value["ramdisk"], pairs, f"{key_prefix}Ramdisk"
         )
     if "user_data" in value:
         import capo_ec2.types.secure_blob_attribute_value
 
-        capo_ec2.types.secure_blob_attribute_value.serialize_ec2_query(
+        capo_ec2.types.secure_blob_attribute_value._serialize_ec2_query(
             value["user_data"], pairs, f"{key_prefix}UserData"
         )
     if "instance_initiated_shutdown_behavior" in value:
         import capo_ec2.types.attribute_value
 
-        capo_ec2.types.attribute_value.serialize_ec2_query(
+        capo_ec2.types.attribute_value._serialize_ec2_query(
             value["instance_initiated_shutdown_behavior"],
             pairs,
             f"{key_prefix}InstanceInitiatedShutdownBehavior",
@@ -162,37 +162,37 @@ def serialize_ec2_query(
     if "groups" in value:
         import capo_ec2.types.group_id_string_list
 
-        capo_ec2.types.group_id_string_list.serialize_ec2_query(
+        capo_ec2.types.group_id_string_list._serialize_ec2_query(
             value["groups"], pairs, f"{key_prefix}GroupId"
         )
     if "ebs_optimized" in value:
         import capo_ec2.types.attribute_boolean_value
 
-        capo_ec2.types.attribute_boolean_value.serialize_ec2_query(
+        capo_ec2.types.attribute_boolean_value._serialize_ec2_query(
             value["ebs_optimized"], pairs, f"{key_prefix}EbsOptimized"
         )
     if "sriov_net_support" in value:
         import capo_ec2.types.attribute_value
 
-        capo_ec2.types.attribute_value.serialize_ec2_query(
+        capo_ec2.types.attribute_value._serialize_ec2_query(
             value["sriov_net_support"], pairs, f"{key_prefix}SriovNetSupport"
         )
     if "ena_support" in value:
         import capo_ec2.types.attribute_boolean_value
 
-        capo_ec2.types.attribute_boolean_value.serialize_ec2_query(
+        capo_ec2.types.attribute_boolean_value._serialize_ec2_query(
             value["ena_support"], pairs, f"{key_prefix}EnaSupport"
         )
 
 
-def redact_sensitive(value: ModifyInstanceAttributeRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ModifyInstanceAttributeRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"
     if "user_data" in value:
         import capo_ec2.types.secure_blob_attribute_value
 
-        out["user_data"] = capo_ec2.types.secure_blob_attribute_value.redact_sensitive(
+        out["user_data"] = capo_ec2.types.secure_blob_attribute_value._redact_sensitive(
             value["user_data"]
         )
     return out

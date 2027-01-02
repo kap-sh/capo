@@ -36,12 +36,12 @@ class EinvoiceDeliveryPreference(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EinvoiceDeliveryPreference) -> dict:
+def _serialize_aws_json_1_0(value: EinvoiceDeliveryPreference) -> dict:
     out: dict = {}
     import capo_invoicing.types.einvoice_delivery_document_types
 
     out["EinvoiceDeliveryDocumentTypes"] = (
-        capo_invoicing.types.einvoice_delivery_document_types.serialize_aws_json_1_0(
+        capo_invoicing.types.einvoice_delivery_document_types._serialize_aws_json_1_0(
             value["einvoice_delivery_document_types"]
         )
     )
@@ -49,46 +49,46 @@ def serialize_aws_json_1_0(value: EinvoiceDeliveryPreference) -> dict:
         import capo_invoicing.types.einvoice_delivery_attachment_types
 
         out["EinvoiceDeliveryAttachmentTypes"] = (
-            capo_invoicing.types.einvoice_delivery_attachment_types.serialize_aws_json_1_0(
+            capo_invoicing.types.einvoice_delivery_attachment_types._serialize_aws_json_1_0(
                 value["einvoice_delivery_attachment_types"]
             )
         )
     import capo_invoicing.types.protocol
 
-    out["Protocol"] = capo_invoicing.types.protocol.serialize_aws_json_1_0(
+    out["Protocol"] = capo_invoicing.types.protocol._serialize_aws_json_1_0(
         value["protocol"]
     )
     import capo_invoicing.types.purchase_order_data_sources
 
     out["PurchaseOrderDataSources"] = (
-        capo_invoicing.types.purchase_order_data_sources.serialize_aws_json_1_0(
+        capo_invoicing.types.purchase_order_data_sources._serialize_aws_json_1_0(
             value["purchase_order_data_sources"]
         )
     )
     import capo_invoicing.types.connection_testing_method
 
     out["ConnectionTestingMethod"] = (
-        capo_invoicing.types.connection_testing_method.serialize_aws_json_1_0(
+        capo_invoicing.types.connection_testing_method._serialize_aws_json_1_0(
             value["connection_testing_method"]
         )
     )
     import capo_invoicing.types._prelude.timestamp
 
     out["EinvoiceDeliveryActivationDate"] = (
-        capo_invoicing.types._prelude.timestamp.serialize_aws_json_1_0(
+        capo_invoicing.types._prelude.timestamp._serialize_aws_json_1_0(
             value["einvoice_delivery_activation_date"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> EinvoiceDeliveryPreference:
+def _deserialize_aws_json_1_0(data: dict) -> EinvoiceDeliveryPreference:
     out: EinvoiceDeliveryPreference = {}  # type: ignore[typeddict-item]
     if data.get("EinvoiceDeliveryDocumentTypes") is not None:
         import capo_invoicing.types.einvoice_delivery_document_types
 
         out["einvoice_delivery_document_types"] = (
-            capo_invoicing.types.einvoice_delivery_document_types.deserialize_aws_json_1_0(
+            capo_invoicing.types.einvoice_delivery_document_types._deserialize_aws_json_1_0(
                 data["EinvoiceDeliveryDocumentTypes"]
             )
         )
@@ -98,14 +98,14 @@ def deserialize_aws_json_1_0(data: dict) -> EinvoiceDeliveryPreference:
         import capo_invoicing.types.einvoice_delivery_attachment_types
 
         out["einvoice_delivery_attachment_types"] = (
-            capo_invoicing.types.einvoice_delivery_attachment_types.deserialize_aws_json_1_0(
+            capo_invoicing.types.einvoice_delivery_attachment_types._deserialize_aws_json_1_0(
                 data["EinvoiceDeliveryAttachmentTypes"]
             )
         )
     if data.get("Protocol") is not None:
         import capo_invoicing.types.protocol
 
-        out["protocol"] = capo_invoicing.types.protocol.deserialize_aws_json_1_0(
+        out["protocol"] = capo_invoicing.types.protocol._deserialize_aws_json_1_0(
             data["Protocol"]
         )
     else:
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_0(data: dict) -> EinvoiceDeliveryPreference:
         import capo_invoicing.types.purchase_order_data_sources
 
         out["purchase_order_data_sources"] = (
-            capo_invoicing.types.purchase_order_data_sources.deserialize_aws_json_1_0(
+            capo_invoicing.types.purchase_order_data_sources._deserialize_aws_json_1_0(
                 data["PurchaseOrderDataSources"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_aws_json_1_0(data: dict) -> EinvoiceDeliveryPreference:
         import capo_invoicing.types.connection_testing_method
 
         out["connection_testing_method"] = (
-            capo_invoicing.types.connection_testing_method.deserialize_aws_json_1_0(
+            capo_invoicing.types.connection_testing_method._deserialize_aws_json_1_0(
                 data["ConnectionTestingMethod"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_aws_json_1_0(data: dict) -> EinvoiceDeliveryPreference:
         import capo_invoicing.types._prelude.timestamp
 
         out["einvoice_delivery_activation_date"] = (
-            capo_invoicing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_invoicing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["EinvoiceDeliveryActivationDate"]
             )
         )

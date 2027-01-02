@@ -66,7 +66,7 @@ class BillEstimateLineItemSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BillEstimateLineItemSummary:
+def _deserialize_aws_json_1_0(data: dict) -> BillEstimateLineItemSummary:
     out: BillEstimateLineItemSummary = {}  # type: ignore[typeddict-item]
     if data.get("serviceCode") is not None:
         out["service_code"] = data["serviceCode"]
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillEstimateLineItemSummary:
         import capo_bcm_pricing_calculator.types.usage_quantity_result
 
         out["estimated_usage_quantity"] = (
-            capo_bcm_pricing_calculator.types.usage_quantity_result.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.usage_quantity_result._deserialize_aws_json_1_0(
                 data["estimatedUsageQuantity"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillEstimateLineItemSummary:
         import capo_bcm_pricing_calculator.types.cost_amount
 
         out["estimated_cost"] = (
-            capo_bcm_pricing_calculator.types.cost_amount.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.cost_amount._deserialize_aws_json_1_0(
                 data["estimatedCost"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillEstimateLineItemSummary:
         import capo_bcm_pricing_calculator.types.usage_quantity_result
 
         out["historical_usage_quantity"] = (
-            capo_bcm_pricing_calculator.types.usage_quantity_result.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.usage_quantity_result._deserialize_aws_json_1_0(
                 data["historicalUsageQuantity"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillEstimateLineItemSummary:
         import capo_bcm_pricing_calculator.types.cost_amount
 
         out["historical_cost"] = (
-            capo_bcm_pricing_calculator.types.cost_amount.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.cost_amount._deserialize_aws_json_1_0(
                 data["historicalCost"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillEstimateLineItemSummary:
         import capo_bcm_pricing_calculator.types.savings_plan_arns
 
         out["savings_plan_arns"] = (
-            capo_bcm_pricing_calculator.types.savings_plan_arns.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.savings_plan_arns._deserialize_aws_json_1_0(
                 data["savingsPlanArns"]
             )
         )

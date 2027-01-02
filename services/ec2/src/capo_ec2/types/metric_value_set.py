@@ -11,19 +11,19 @@ MetricValueSet: TypeAlias = list["capo_ec2.types.metric_value.MetricValue"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> MetricValueSet:
+def _deserialize_ec2_query(el: Element) -> MetricValueSet:
     import capo_ec2.types.metric_value
 
     out: MetricValueSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.metric_value.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.metric_value._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> MetricValueSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> MetricValueSet:
     import capo_ec2.types.metric_value
 
     out: MetricValueSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.metric_value.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.metric_value._deserialize_ec2_query(child))
     return out

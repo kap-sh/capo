@@ -14,11 +14,11 @@ class BatchGetFinancialRecordRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchGetFinancialRecordRequest) -> dict:
+def _serialize_aws_json_1_0(value: BatchGetFinancialRecordRequest) -> dict:
     out: dict = {}
     import capo_payments.types.financial_record_key_list
 
-    out["keys"] = capo_payments.types.financial_record_key_list.serialize_aws_json_1_0(
+    out["keys"] = capo_payments.types.financial_record_key_list._serialize_aws_json_1_0(
         value["keys"]
     )
     return out

@@ -12,7 +12,7 @@ class TooManyParts_(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> TooManyParts_:
+def _deserialize_xml(el: Element) -> TooManyParts_:
     out: TooManyParts_ = {}  # type: ignore[typeddict-item]
     return out
 
@@ -40,7 +40,7 @@ class TooManyParts(ServiceError):
         self.data = data
 
     @classmethod
-    def from_xml(
+    def _from_xml(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "TooManyParts":
-        return cls(deserialize_xml(el), message, response=response)
+        return cls(_deserialize_xml(el), message, response=response)

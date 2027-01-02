@@ -19,7 +19,7 @@ class AttachNetworkInterfaceResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AttachNetworkInterfaceResult:
+def _deserialize_ec2_query(el: Element) -> AttachNetworkInterfaceResult:
     out: AttachNetworkInterfaceResult = {}  # type: ignore[typeddict-item]
     child_attachment_id = el.find("attachmentId")
     if child_attachment_id is not None:

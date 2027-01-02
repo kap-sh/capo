@@ -16,7 +16,7 @@ class SignalApplicationInstanceNodeInstancesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SignalApplicationInstanceNodeInstancesResponse:
+def _deserialize_json(data: dict) -> SignalApplicationInstanceNodeInstancesResponse:
     out: SignalApplicationInstanceNodeInstancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationInstanceId") is not None:
         out["application_instance_id"] = data["ApplicationInstanceId"]

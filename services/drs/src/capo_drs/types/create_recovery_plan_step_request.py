@@ -29,7 +29,7 @@ class CreateRecoveryPlanStepRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRecoveryPlanStepRequest) -> dict:
+def _serialize_json(value: CreateRecoveryPlanStepRequest) -> dict:
     out: dict = {}
     out["recoveryPlanArn"] = value["recovery_plan_arn"]
     out["stepName"] = value["step_name"]
@@ -38,7 +38,7 @@ def serialize_json(value: CreateRecoveryPlanStepRequest) -> dict:
     import capo_drs.types.recovery_plan_step_configuration
 
     out["configuration"] = (
-        capo_drs.types.recovery_plan_step_configuration.serialize_json(
+        capo_drs.types.recovery_plan_step_configuration._serialize_json(
             value["configuration"]
         )
     )

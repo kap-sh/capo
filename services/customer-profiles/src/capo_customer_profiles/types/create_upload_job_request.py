@@ -28,12 +28,12 @@ class CreateUploadJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateUploadJobRequest) -> dict:
+def _serialize_json(value: CreateUploadJobRequest) -> dict:
     out: dict = {}
     out["DisplayName"] = value["display_name"]
     import capo_customer_profiles.types.field_map
 
-    out["Fields"] = capo_customer_profiles.types.field_map.serialize_json(
+    out["Fields"] = capo_customer_profiles.types.field_map._serialize_json(
         value["fields"]
     )
     out["UniqueKey"] = value["unique_key"]
@@ -42,7 +42,7 @@ def serialize_json(value: CreateUploadJobRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateUploadJobRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateUploadJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "fields" in value:
         out["fields"] = "*** Sensitive Data Redacted ***"

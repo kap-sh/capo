@@ -76,7 +76,7 @@ class NotificationEventResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetNotificationEvent")
         )
         input_: capo_notifications.types.get_notification_event_request.GetNotificationEventRequest = {
@@ -146,7 +146,7 @@ class NotificationEventResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNotificationEvents")
         )
         input_: capo_notifications.types.list_notification_events_request.ListNotificationEventsRequest = {}
@@ -221,7 +221,7 @@ class AsyncNotificationEventResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetNotificationEvent")
         )
         input_: capo_notifications.types.get_notification_event_request.GetNotificationEventRequest = {
@@ -292,7 +292,7 @@ class AsyncNotificationEventResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNotificationEvents")
         )
         input_: capo_notifications.types.list_notification_events_request.ListNotificationEventsRequest = {}

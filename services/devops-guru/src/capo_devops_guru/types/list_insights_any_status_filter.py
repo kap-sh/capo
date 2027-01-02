@@ -17,14 +17,14 @@ class ListInsightsAnyStatusFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInsightsAnyStatusFilter) -> dict:
+def _serialize_json(value: ListInsightsAnyStatusFilter) -> dict:
     out: dict = {}
     import capo_devops_guru.types.insight_type
 
-    out["Type"] = capo_devops_guru.types.insight_type.serialize_json(value["type"])
+    out["Type"] = capo_devops_guru.types.insight_type._serialize_json(value["type"])
     import capo_devops_guru.types.start_time_range
 
-    out["StartTimeRange"] = capo_devops_guru.types.start_time_range.serialize_json(
+    out["StartTimeRange"] = capo_devops_guru.types.start_time_range._serialize_json(
         value["start_time_range"]
     )
     return out

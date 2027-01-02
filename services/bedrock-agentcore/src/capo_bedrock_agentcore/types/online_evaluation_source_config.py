@@ -20,7 +20,7 @@ class OnlineEvaluationSourceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OnlineEvaluationSourceConfig) -> dict:
+def _serialize_json(value: OnlineEvaluationSourceConfig) -> dict:
     out: dict = {}
     out["onlineEvaluationConfigArn"] = value["online_evaluation_config_arn"]
     if "start_time" in value:
@@ -38,7 +38,7 @@ def serialize_json(value: OnlineEvaluationSourceConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OnlineEvaluationSourceConfig:
+def _deserialize_json(data: dict) -> OnlineEvaluationSourceConfig:
     out: OnlineEvaluationSourceConfig = {}  # type: ignore[typeddict-item]
     if data.get("onlineEvaluationConfigArn") is not None:
         out["online_evaluation_config_arn"] = data["onlineEvaluationConfigArn"]

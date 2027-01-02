@@ -19,7 +19,7 @@ class AssociateResourceError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateResourceError:
+def _deserialize_json(data: dict) -> AssociateResourceError:
     out: AssociateResourceError = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> AssociateResourceError:
         import capo_billingconductor.types.associate_resource_error_reason
 
         out["reason"] = (
-            capo_billingconductor.types.associate_resource_error_reason.deserialize_json(
+            capo_billingconductor.types.associate_resource_error_reason._deserialize_json(
                 data["Reason"]
             )
         )

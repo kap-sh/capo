@@ -10,9 +10,9 @@ MxfUncompressedAudioWrapping: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MxfUncompressedAudioWrapping) -> str:
+def _serialize_json(value: MxfUncompressedAudioWrapping) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MxfUncompressedAudioWrapping:
+def _deserialize_json(data: str) -> MxfUncompressedAudioWrapping:
     return cast(MxfUncompressedAudioWrapping, data)

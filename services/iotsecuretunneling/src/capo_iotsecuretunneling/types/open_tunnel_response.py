@@ -26,7 +26,7 @@ class OpenTunnelResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OpenTunnelResponse:
+def _deserialize_aws_json_1_1(data: dict) -> OpenTunnelResponse:
     out: OpenTunnelResponse = {}  # type: ignore[typeddict-item]
     if data.get("tunnelId") is not None:
         out["tunnel_id"] = data["tunnelId"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> OpenTunnelResponse:
     return out
 
 
-def redact_sensitive(value: OpenTunnelResponse) -> dict[str, Any]:
+def _redact_sensitive(value: OpenTunnelResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source_access_token" in value:
         out["source_access_token"] = "*** Sensitive Data Redacted ***"

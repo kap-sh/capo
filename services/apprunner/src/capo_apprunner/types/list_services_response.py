@@ -17,13 +17,13 @@ class ListServicesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListServicesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListServicesResponse:
     out: ListServicesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ServiceSummaryList") is not None:
         import capo_apprunner.types.service_summary_list
 
         out["service_summary_list"] = (
-            capo_apprunner.types.service_summary_list.deserialize_aws_json_1_0(
+            capo_apprunner.types.service_summary_list._deserialize_aws_json_1_0(
                 data["ServiceSummaryList"]
             )
         )

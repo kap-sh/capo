@@ -9,7 +9,7 @@ tagListType: TypeAlias = list["capo_sts.types.tag.Tag"]
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: tagListType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_sts.types.tag
@@ -18,10 +18,10 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_sts.types.tag.serialize_query(item, pairs, f"{prefix}.member.{n}")
+        capo_sts.types.tag._serialize_query(item, pairs, f"{prefix}.member.{n}")
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: tagListType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_sts.types.tag
@@ -30,4 +30,4 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_sts.types.tag.serialize_query(item, pairs, f"{prefix}.{n}")
+        capo_sts.types.tag._serialize_query(item, pairs, f"{prefix}.{n}")

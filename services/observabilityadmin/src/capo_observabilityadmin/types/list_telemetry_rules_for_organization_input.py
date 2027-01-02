@@ -31,7 +31,7 @@ class ListTelemetryRulesForOrganizationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTelemetryRulesForOrganizationInput) -> dict:
+def _serialize_json(value: ListTelemetryRulesForOrganizationInput) -> dict:
     out: dict = {}
     if "rule_name_prefix" in value:
         out["RuleNamePrefix"] = value["rule_name_prefix"]
@@ -39,7 +39,7 @@ def serialize_json(value: ListTelemetryRulesForOrganizationInput) -> dict:
         import capo_observabilityadmin.types.account_identifiers
 
         out["SourceAccountIds"] = (
-            capo_observabilityadmin.types.account_identifiers.serialize_json(
+            capo_observabilityadmin.types.account_identifiers._serialize_json(
                 value["source_account_ids"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_json(value: ListTelemetryRulesForOrganizationInput) -> dict:
         import capo_observabilityadmin.types.organization_unit_identifiers
 
         out["SourceOrganizationUnitIds"] = (
-            capo_observabilityadmin.types.organization_unit_identifiers.serialize_json(
+            capo_observabilityadmin.types.organization_unit_identifiers._serialize_json(
                 value["source_organization_unit_ids"]
             )
         )

@@ -18,7 +18,7 @@ class Shard(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Shard:
+def _deserialize_json(data: dict) -> Shard:
     out: Shard = {}  # type: ignore[typeddict-item]
     if data.get("shardId") is not None:
         out["shard_id"] = data["shardId"]

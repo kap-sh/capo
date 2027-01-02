@@ -19,12 +19,12 @@ class UpdateWirelessDeviceImportTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWirelessDeviceImportTaskRequest) -> dict:
+def _serialize_json(value: UpdateWirelessDeviceImportTaskRequest) -> dict:
     out: dict = {}
     import capo_iot_wireless.types.sidewalk_update_import_info
 
     out["Sidewalk"] = (
-        capo_iot_wireless.types.sidewalk_update_import_info.serialize_json(
+        capo_iot_wireless.types.sidewalk_update_import_info._serialize_json(
             value["sidewalk"]
         )
     )

@@ -16,25 +16,25 @@ class SheetControlLayout(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SheetControlLayout) -> dict:
+def _serialize_json(value: SheetControlLayout) -> dict:
     out: dict = {}
     import capo_quicksight.types.sheet_control_layout_configuration
 
     out["Configuration"] = (
-        capo_quicksight.types.sheet_control_layout_configuration.serialize_json(
+        capo_quicksight.types.sheet_control_layout_configuration._serialize_json(
             value["configuration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> SheetControlLayout:
+def _deserialize_json(data: dict) -> SheetControlLayout:
     out: SheetControlLayout = {}  # type: ignore[typeddict-item]
     if data.get("Configuration") is not None:
         import capo_quicksight.types.sheet_control_layout_configuration
 
         out["configuration"] = (
-            capo_quicksight.types.sheet_control_layout_configuration.deserialize_json(
+            capo_quicksight.types.sheet_control_layout_configuration._deserialize_json(
                 data["Configuration"]
             )
         )

@@ -23,7 +23,7 @@ class AssumeRoleForPodIdentityRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssumeRoleForPodIdentityRequest) -> dict:
+def _serialize_json(value: AssumeRoleForPodIdentityRequest) -> dict:
     out: dict = {}
     out["token"] = value["token"]
     if "eks_node_name" in value:
@@ -35,7 +35,7 @@ def serialize_json(value: AssumeRoleForPodIdentityRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: AssumeRoleForPodIdentityRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AssumeRoleForPodIdentityRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "token" in value:
         out["token"] = "*** Sensitive Data Redacted ***"

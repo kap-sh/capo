@@ -56,7 +56,7 @@ class NetworkMigrationMapperSegmentConstruct(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkMigrationMapperSegmentConstruct:
+def _deserialize_json(data: dict) -> NetworkMigrationMapperSegmentConstruct:
     out: NetworkMigrationMapperSegmentConstruct = {}  # type: ignore[typeddict-item]
     if data.get("constructID") is not None:
         out["construct_id"] = data["constructID"]
@@ -73,26 +73,26 @@ def deserialize_json(data: dict) -> NetworkMigrationMapperSegmentConstruct:
     if data.get("createdAt") is not None:
         import capo_mgn.types._prelude.timestamp
 
-        out["created_at"] = capo_mgn.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_mgn.types._prelude.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_mgn.types._prelude.timestamp
 
-        out["updated_at"] = capo_mgn.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_mgn.types._prelude.timestamp._deserialize_json(
             data["updatedAt"]
         )
     if data.get("properties") is not None:
         import capo_mgn.types.construct_properties
 
-        out["properties"] = capo_mgn.types.construct_properties.deserialize_json(
+        out["properties"] = capo_mgn.types.construct_properties._deserialize_json(
             data["properties"]
         )
     if data.get("enrichedProperties") is not None:
         import capo_mgn.types.enriched_properties
 
         out["enriched_properties"] = (
-            capo_mgn.types.enriched_properties.deserialize_json(
+            capo_mgn.types.enriched_properties._deserialize_json(
                 data["enrichedProperties"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> NetworkMigrationMapperSegmentConstruct:
         import capo_mgn.types.operation_configuration_union
 
         out["configuration"] = (
-            capo_mgn.types.operation_configuration_union.deserialize_json(
+            capo_mgn.types.operation_configuration_union._deserialize_json(
                 data["configuration"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> NetworkMigrationMapperSegmentConstruct:
         import capo_mgn.types.resource_configuration
 
         out["resource_configuration"] = (
-            capo_mgn.types.resource_configuration.deserialize_json(
+            capo_mgn.types.resource_configuration._deserialize_json(
                 data["resourceConfiguration"]
             )
         )

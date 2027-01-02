@@ -38,13 +38,13 @@ class CloudWatchAlarmDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CloudWatchAlarmDefinition) -> dict:
+def _serialize_aws_json_1_1(value: CloudWatchAlarmDefinition) -> dict:
     out: dict = {}
     if "comparison_operator" in value:
         import capo_emr.types.comparison_operator
 
         out["ComparisonOperator"] = (
-            capo_emr.types.comparison_operator.serialize_aws_json_1_1(
+            capo_emr.types.comparison_operator._serialize_aws_json_1_1(
                 value["comparison_operator"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: CloudWatchAlarmDefinition) -> dict:
     if "statistic" in value:
         import capo_emr.types.statistic
 
-        out["Statistic"] = capo_emr.types.statistic.serialize_aws_json_1_1(
+        out["Statistic"] = capo_emr.types.statistic._serialize_aws_json_1_1(
             value["statistic"]
         )
     if "threshold" in value:
@@ -75,23 +75,25 @@ def serialize_aws_json_1_1(value: CloudWatchAlarmDefinition) -> dict:
     if "unit" in value:
         import capo_emr.types.unit
 
-        out["Unit"] = capo_emr.types.unit.serialize_aws_json_1_1(value["unit"])
+        out["Unit"] = capo_emr.types.unit._serialize_aws_json_1_1(value["unit"])
     if "dimensions" in value:
         import capo_emr.types.metric_dimension_list
 
-        out["Dimensions"] = capo_emr.types.metric_dimension_list.serialize_aws_json_1_1(
-            value["dimensions"]
+        out["Dimensions"] = (
+            capo_emr.types.metric_dimension_list._serialize_aws_json_1_1(
+                value["dimensions"]
+            )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CloudWatchAlarmDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> CloudWatchAlarmDefinition:
     out: CloudWatchAlarmDefinition = {}  # type: ignore[typeddict-item]
     if data.get("ComparisonOperator") is not None:
         import capo_emr.types.comparison_operator
 
         out["comparison_operator"] = (
-            capo_emr.types.comparison_operator.deserialize_aws_json_1_1(
+            capo_emr.types.comparison_operator._deserialize_aws_json_1_1(
                 data["ComparisonOperator"]
             )
         )
@@ -106,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> CloudWatchAlarmDefinition:
     if data.get("Statistic") is not None:
         import capo_emr.types.statistic
 
-        out["statistic"] = capo_emr.types.statistic.deserialize_aws_json_1_1(
+        out["statistic"] = capo_emr.types.statistic._deserialize_aws_json_1_1(
             data["Statistic"]
         )
     if data.get("Threshold") is not None:
@@ -114,12 +116,12 @@ def deserialize_aws_json_1_1(data: dict) -> CloudWatchAlarmDefinition:
     if data.get("Unit") is not None:
         import capo_emr.types.unit
 
-        out["unit"] = capo_emr.types.unit.deserialize_aws_json_1_1(data["Unit"])
+        out["unit"] = capo_emr.types.unit._deserialize_aws_json_1_1(data["Unit"])
     if data.get("Dimensions") is not None:
         import capo_emr.types.metric_dimension_list
 
         out["dimensions"] = (
-            capo_emr.types.metric_dimension_list.deserialize_aws_json_1_1(
+            capo_emr.types.metric_dimension_list._deserialize_aws_json_1_1(
                 data["Dimensions"]
             )
         )

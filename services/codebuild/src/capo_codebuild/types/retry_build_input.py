@@ -17,7 +17,7 @@ class RetryBuildInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RetryBuildInput) -> dict:
+def _serialize_aws_json_1_1(value: RetryBuildInput) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: RetryBuildInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RetryBuildInput) -> dict:
+def _serialize_cbor(value: RetryBuildInput) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]

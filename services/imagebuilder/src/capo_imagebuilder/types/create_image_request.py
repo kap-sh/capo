@@ -65,7 +65,7 @@ class CreateImageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateImageRequest) -> dict:
+def _serialize_json(value: CreateImageRequest) -> dict:
     out: dict = {}
     if "image_recipe_arn" in value:
         out["imageRecipeArn"] = value["image_recipe_arn"]
@@ -78,7 +78,7 @@ def serialize_json(value: CreateImageRequest) -> dict:
         import capo_imagebuilder.types.image_tests_configuration
 
         out["imageTestsConfiguration"] = (
-            capo_imagebuilder.types.image_tests_configuration.serialize_json(
+            capo_imagebuilder.types.image_tests_configuration._serialize_json(
                 value["image_tests_configuration"]
             )
         )
@@ -87,13 +87,13 @@ def serialize_json(value: CreateImageRequest) -> dict:
     if "tags" in value:
         import capo_imagebuilder.types.tag_map
 
-        out["tags"] = capo_imagebuilder.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_imagebuilder.types.tag_map._serialize_json(value["tags"])
     out["clientToken"] = value["client_token"]
     if "image_scanning_configuration" in value:
         import capo_imagebuilder.types.image_scanning_configuration
 
         out["imageScanningConfiguration"] = (
-            capo_imagebuilder.types.image_scanning_configuration.serialize_json(
+            capo_imagebuilder.types.image_scanning_configuration._serialize_json(
                 value["image_scanning_configuration"]
             )
         )
@@ -101,7 +101,7 @@ def serialize_json(value: CreateImageRequest) -> dict:
         import capo_imagebuilder.types.workflow_configuration_list
 
         out["workflows"] = (
-            capo_imagebuilder.types.workflow_configuration_list.serialize_json(
+            capo_imagebuilder.types.workflow_configuration_list._serialize_json(
                 value["workflows"]
             )
         )
@@ -111,7 +111,7 @@ def serialize_json(value: CreateImageRequest) -> dict:
         import capo_imagebuilder.types.image_logging_configuration
 
         out["loggingConfiguration"] = (
-            capo_imagebuilder.types.image_logging_configuration.serialize_json(
+            capo_imagebuilder.types.image_logging_configuration._serialize_json(
                 value["logging_configuration"]
             )
         )

@@ -33,14 +33,14 @@ class CreateProviderTenantRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProviderTenantRequest) -> dict:
+def _serialize_json(value: CreateProviderTenantRequest) -> dict:
     out: dict = {}
     if "product_id" in value:
         out["ProductId"] = value["product_id"]
     if "tenant_data" in value:
         import capo_securityhub.types.tenant_data_list
 
-        out["TenantData"] = capo_securityhub.types.tenant_data_list.serialize_json(
+        out["TenantData"] = capo_securityhub.types.tenant_data_list._serialize_json(
             value["tenant_data"]
         )
     if "kms_encryption_key_id" in value:
@@ -49,7 +49,7 @@ def serialize_json(value: CreateProviderTenantRequest) -> dict:
         import capo_securityhub.types.encryption_key_type
 
         out["EncryptionKeyType"] = (
-            capo_securityhub.types.encryption_key_type.serialize_json(
+            capo_securityhub.types.encryption_key_type._serialize_json(
                 value["encryption_key_type"]
             )
         )
@@ -58,16 +58,16 @@ def serialize_json(value: CreateProviderTenantRequest) -> dict:
     if "tags" in value:
         import capo_securityhub.types.tag_map
 
-        out["Tags"] = capo_securityhub.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_securityhub.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateProviderTenantRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateProviderTenantRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tenant_data" in value:
         import capo_securityhub.types.tenant_data_list
 
-        out["tenant_data"] = capo_securityhub.types.tenant_data_list.redact_sensitive(
+        out["tenant_data"] = capo_securityhub.types.tenant_data_list._redact_sensitive(
             value["tenant_data"]
         )
     return out

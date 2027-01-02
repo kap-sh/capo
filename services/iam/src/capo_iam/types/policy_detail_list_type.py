@@ -11,19 +11,19 @@ policyDetailListType: TypeAlias = list["capo_iam.types.policy_detail.PolicyDetai
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> policyDetailListType:
+def _deserialize_query(el: Element) -> policyDetailListType:
     import capo_iam.types.policy_detail
 
     out: policyDetailListType = []
     for child in el.findall("member"):
-        out.append(capo_iam.types.policy_detail.deserialize_query(child))
+        out.append(capo_iam.types.policy_detail._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> policyDetailListType:
+def _deserialize_query_flat(parent: Element, tag: str) -> policyDetailListType:
     import capo_iam.types.policy_detail
 
     out: policyDetailListType = []
     for child in parent.findall(tag):
-        out.append(capo_iam.types.policy_detail.deserialize_query(child))
+        out.append(capo_iam.types.policy_detail._deserialize_query(child))
     return out

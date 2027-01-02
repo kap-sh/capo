@@ -25,7 +25,7 @@ class AutonomousDatabaseConnectionUrls(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabaseConnectionUrls:
+def _deserialize_aws_json_1_0(data: dict) -> AutonomousDatabaseConnectionUrls:
     out: AutonomousDatabaseConnectionUrls = {}  # type: ignore[typeddict-item]
     if data.get("apexUrl") is not None:
         out["apex_url"] = data["apexUrl"]

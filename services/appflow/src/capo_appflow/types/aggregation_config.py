@@ -17,12 +17,12 @@ class AggregationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AggregationConfig) -> dict:
+def _serialize_json(value: AggregationConfig) -> dict:
     out: dict = {}
     if "aggregation_type" in value:
         import capo_appflow.types.aggregation_type
 
-        out["aggregationType"] = capo_appflow.types.aggregation_type.serialize_json(
+        out["aggregationType"] = capo_appflow.types.aggregation_type._serialize_json(
             value["aggregation_type"]
         )
     if "target_file_size" in value:
@@ -30,12 +30,12 @@ def serialize_json(value: AggregationConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AggregationConfig:
+def _deserialize_json(data: dict) -> AggregationConfig:
     out: AggregationConfig = {}  # type: ignore[typeddict-item]
     if data.get("aggregationType") is not None:
         import capo_appflow.types.aggregation_type
 
-        out["aggregation_type"] = capo_appflow.types.aggregation_type.deserialize_json(
+        out["aggregation_type"] = capo_appflow.types.aggregation_type._deserialize_json(
             data["aggregationType"]
         )
     if data.get("targetFileSize") is not None:

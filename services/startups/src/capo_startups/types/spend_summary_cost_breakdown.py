@@ -11,7 +11,7 @@ SpendSummaryCostBreakdown: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> SpendSummaryCostBreakdown:
+def _deserialize_cbor(data: list) -> SpendSummaryCostBreakdown:
     import capo_startups.types.spend_summary_cost_breakdown_entry
 
     out: SpendSummaryCostBreakdown = []
@@ -19,7 +19,7 @@ def deserialize_cbor(data: list) -> SpendSummaryCostBreakdown:
         if item is None:
             continue
         out.append(
-            capo_startups.types.spend_summary_cost_breakdown_entry.deserialize_cbor(
+            capo_startups.types.spend_summary_cost_breakdown_entry._deserialize_cbor(
                 item
             )
         )

@@ -14,7 +14,7 @@ class DeleteLoggingConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteLoggingConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteLoggingConfigurationRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     return out

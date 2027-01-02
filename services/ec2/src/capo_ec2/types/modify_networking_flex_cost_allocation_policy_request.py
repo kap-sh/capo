@@ -41,7 +41,7 @@ class ModifyNetworkingFlexCostAllocationPolicyRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyNetworkingFlexCostAllocationPolicyRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -52,13 +52,13 @@ def serialize_ec2_query(
     if "nat_fca_policy_document" in value:
         import capo_ec2.types.nat_flex_cost_allocation_policy_document
 
-        capo_ec2.types.nat_flex_cost_allocation_policy_document.serialize_ec2_query(
+        capo_ec2.types.nat_flex_cost_allocation_policy_document._serialize_ec2_query(
             value["nat_fca_policy_document"], pairs, f"{key_prefix}NatFcaPolicyDocument"
         )
     if "instance_fca_policy_document" in value:
         import capo_ec2.types.instance_flex_cost_allocation_policy_document
 
-        capo_ec2.types.instance_flex_cost_allocation_policy_document.serialize_ec2_query(
+        capo_ec2.types.instance_flex_cost_allocation_policy_document._serialize_ec2_query(
             value["instance_fca_policy_document"],
             pairs,
             f"{key_prefix}InstanceFcaPolicyDocument",
@@ -66,7 +66,7 @@ def serialize_ec2_query(
     if "pcx_fca_policy_document" in value:
         import capo_ec2.types.pcx_flex_cost_allocation_policy_document
 
-        capo_ec2.types.pcx_flex_cost_allocation_policy_document.serialize_ec2_query(
+        capo_ec2.types.pcx_flex_cost_allocation_policy_document._serialize_ec2_query(
             value["pcx_fca_policy_document"], pairs, f"{key_prefix}PcxFcaPolicyDocument"
         )
     if "show_back_enabled" in value:

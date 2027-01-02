@@ -14,6 +14,6 @@ class DescribeQPersonalizationConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeQPersonalizationConfigurationRequest) -> dict:
+def _serialize_json(value: DescribeQPersonalizationConfigurationRequest) -> dict:
     out: dict = {}
     return out

@@ -43,13 +43,13 @@ class EbsInstanceBlockDevice(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> EbsInstanceBlockDevice:
+def _deserialize_ec2_query(el: Element) -> EbsInstanceBlockDevice:
     out: EbsInstanceBlockDevice = {}  # type: ignore[typeddict-item]
     child_attach_time = el.find("attachTime")
     if child_attach_time is not None:
         import capo_ec2.types.date_time
 
-        out["attach_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["attach_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_attach_time
         )
     child_delete_on_termination = el.find("deleteOnTermination")
@@ -61,7 +61,7 @@ def deserialize_ec2_query(el: Element) -> EbsInstanceBlockDevice:
     if child_status is not None:
         import capo_ec2.types.attachment_status
 
-        out["status"] = capo_ec2.types.attachment_status.deserialize_ec2_query(
+        out["status"] = capo_ec2.types.attachment_status._deserialize_ec2_query(
             child_status
         )
     child_volume_id = el.find("volumeId")
@@ -77,7 +77,7 @@ def deserialize_ec2_query(el: Element) -> EbsInstanceBlockDevice:
     if child_operator is not None:
         import capo_ec2.types.operator_response
 
-        out["operator"] = capo_ec2.types.operator_response.deserialize_ec2_query(
+        out["operator"] = capo_ec2.types.operator_response._deserialize_ec2_query(
             child_operator
         )
     child_ebs_card_index = el.find("ebsCardIndex")
@@ -90,7 +90,7 @@ def deserialize_ec2_query(el: Element) -> EbsInstanceBlockDevice:
         import capo_ec2.types.multi_availability_zone_volume_configuration
 
         out["multi_availability_zone_configuration"] = (
-            capo_ec2.types.multi_availability_zone_volume_configuration.deserialize_ec2_query(
+            capo_ec2.types.multi_availability_zone_volume_configuration._deserialize_ec2_query(
                 child_multi_availability_zone_configuration
             )
         )
@@ -98,7 +98,7 @@ def deserialize_ec2_query(el: Element) -> EbsInstanceBlockDevice:
     if child_trim_state is not None:
         import capo_ec2.types.trim_state
 
-        out["trim_state"] = capo_ec2.types.trim_state.deserialize_ec2_query(
+        out["trim_state"] = capo_ec2.types.trim_state._deserialize_ec2_query(
             child_trim_state
         )
     return out

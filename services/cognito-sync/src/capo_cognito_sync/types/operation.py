@@ -9,5 +9,5 @@ Operation: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Operation) -> str:
+def _serialize_json(value: Operation) -> str:
     return value

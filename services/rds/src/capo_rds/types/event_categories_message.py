@@ -18,14 +18,14 @@ class EventCategoriesMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EventCategoriesMessage:
+def _deserialize_query(el: Element) -> EventCategoriesMessage:
     out: EventCategoriesMessage = {}  # type: ignore[typeddict-item]
     child_event_categories_map_list = el.find("EventCategoriesMapList")
     if child_event_categories_map_list is not None:
         import capo_rds.types.event_categories_map_list
 
         out["event_categories_map_list"] = (
-            capo_rds.types.event_categories_map_list.deserialize_query(
+            capo_rds.types.event_categories_map_list._deserialize_query(
                 child_event_categories_map_list
             )
         )

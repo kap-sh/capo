@@ -22,7 +22,7 @@ class ModifyClusterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyClusterRequest) -> dict:
+def _serialize_aws_json_1_1(value: ModifyClusterRequest) -> dict:
     out: dict = {}
     if "hsm_type" in value:
         out["HsmType"] = value["hsm_type"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: ModifyClusterRequest) -> dict:
         import capo_cloudhsm_v2.types.backup_retention_policy
 
         out["BackupRetentionPolicy"] = (
-            capo_cloudhsm_v2.types.backup_retention_policy.serialize_aws_json_1_1(
+            capo_cloudhsm_v2.types.backup_retention_policy._serialize_aws_json_1_1(
                 value["backup_retention_policy"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: ModifyClusterRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ModifyClusterRequest) -> dict:
+def _serialize_cbor(value: ModifyClusterRequest) -> dict:
     out: dict = {}
     if "hsm_type" in value:
         out["HsmType"] = value["hsm_type"]
@@ -47,7 +47,7 @@ def serialize_cbor(value: ModifyClusterRequest) -> dict:
         import capo_cloudhsm_v2.types.backup_retention_policy
 
         out["BackupRetentionPolicy"] = (
-            capo_cloudhsm_v2.types.backup_retention_policy.serialize_cbor(
+            capo_cloudhsm_v2.types.backup_retention_policy._serialize_cbor(
                 value["backup_retention_policy"]
             )
         )

@@ -31,7 +31,7 @@ class StreetComponents(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StreetComponents:
+def _deserialize_json(data: dict) -> StreetComponents:
     out: StreetComponents = {}  # type: ignore[typeddict-item]
     if data.get("BaseName") is not None:
         out["base_name"] = data["BaseName"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> StreetComponents:
     if data.get("TypePlacement") is not None:
         import capo_geo_places.types.type_placement
 
-        out["type_placement"] = capo_geo_places.types.type_placement.deserialize_json(
+        out["type_placement"] = capo_geo_places.types.type_placement._deserialize_json(
             data["TypePlacement"]
         )
     if data.get("TypeSeparator") is not None:
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> StreetComponents:
     return out
 
 
-def redact_sensitive(value: StreetComponents) -> dict[str, Any]:
+def _redact_sensitive(value: StreetComponents) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "base_name" in value:
         out["base_name"] = "*** Sensitive Data Redacted ***"

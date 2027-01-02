@@ -10,9 +10,9 @@ IntegrationStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IntegrationStatus) -> str:
+def _serialize_aws_json_1_1(value: IntegrationStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> IntegrationStatus:
+def _deserialize_aws_json_1_1(data: str) -> IntegrationStatus:
     return cast(IntegrationStatus, data)

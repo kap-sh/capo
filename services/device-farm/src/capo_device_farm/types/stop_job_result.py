@@ -14,19 +14,19 @@ class StopJobResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StopJobResult:
+def _deserialize_aws_json_1_1(data: dict) -> StopJobResult:
     out: StopJobResult = {}  # type: ignore[typeddict-item]
     if data.get("job") is not None:
         import capo_device_farm.types.job
 
-        out["job"] = capo_device_farm.types.job.deserialize_aws_json_1_1(data["job"])
+        out["job"] = capo_device_farm.types.job._deserialize_aws_json_1_1(data["job"])
     return out
 
 
-def redact_sensitive(value: StopJobResult) -> dict[str, Any]:
+def _redact_sensitive(value: StopJobResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "job" in value:
         import capo_device_farm.types.job
 
-        out["job"] = capo_device_farm.types.job.redact_sensitive(value["job"])
+        out["job"] = capo_device_farm.types.job._redact_sensitive(value["job"])
     return out

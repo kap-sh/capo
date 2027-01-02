@@ -27,7 +27,7 @@ class AwsEcsServiceNetworkConfigurationAwsVpcConfigurationDetails(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsEcsServiceNetworkConfigurationAwsVpcConfigurationDetails,
 ) -> dict:
     out: dict = {}
@@ -37,20 +37,20 @@ def serialize_json(
         import capo_securityhub.types.non_empty_string_list
 
         out["SecurityGroups"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["security_groups"]
             )
         )
     if "subnets" in value:
         import capo_securityhub.types.non_empty_string_list
 
-        out["Subnets"] = capo_securityhub.types.non_empty_string_list.serialize_json(
+        out["Subnets"] = capo_securityhub.types.non_empty_string_list._serialize_json(
             value["subnets"]
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsEcsServiceNetworkConfigurationAwsVpcConfigurationDetails:
     out: AwsEcsServiceNetworkConfigurationAwsVpcConfigurationDetails = {}  # type: ignore[typeddict-item]
@@ -60,14 +60,14 @@ def deserialize_json(
         import capo_securityhub.types.non_empty_string_list
 
         out["security_groups"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["SecurityGroups"]
             )
         )
     if data.get("Subnets") is not None:
         import capo_securityhub.types.non_empty_string_list
 
-        out["subnets"] = capo_securityhub.types.non_empty_string_list.deserialize_json(
+        out["subnets"] = capo_securityhub.types.non_empty_string_list._deserialize_json(
             data["Subnets"]
         )
     return out

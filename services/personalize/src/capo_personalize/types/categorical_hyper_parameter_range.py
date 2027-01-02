@@ -17,7 +17,7 @@ class CategoricalHyperParameterRange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CategoricalHyperParameterRange) -> dict:
+def _serialize_aws_json_1_1(value: CategoricalHyperParameterRange) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -25,14 +25,14 @@ def serialize_aws_json_1_1(value: CategoricalHyperParameterRange) -> dict:
         import capo_personalize.types.categorical_values
 
         out["values"] = (
-            capo_personalize.types.categorical_values.serialize_aws_json_1_1(
+            capo_personalize.types.categorical_values._serialize_aws_json_1_1(
                 value["values"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CategoricalHyperParameterRange:
+def _deserialize_aws_json_1_1(data: dict) -> CategoricalHyperParameterRange:
     out: CategoricalHyperParameterRange = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> CategoricalHyperParameterRange:
         import capo_personalize.types.categorical_values
 
         out["values"] = (
-            capo_personalize.types.categorical_values.deserialize_aws_json_1_1(
+            capo_personalize.types.categorical_values._deserialize_aws_json_1_1(
                 data["values"]
             )
         )

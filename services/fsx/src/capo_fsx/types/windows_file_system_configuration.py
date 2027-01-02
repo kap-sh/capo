@@ -77,7 +77,7 @@ class WindowsFileSystemConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> WindowsFileSystemConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> WindowsFileSystemConfiguration:
     out: WindowsFileSystemConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ActiveDirectoryId") is not None:
         out["active_directory_id"] = data["ActiveDirectoryId"]
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> WindowsFileSystemConfiguration:
         import capo_fsx.types.self_managed_active_directory_attributes
 
         out["self_managed_active_directory_configuration"] = (
-            capo_fsx.types.self_managed_active_directory_attributes.deserialize_aws_json_1_1(
+            capo_fsx.types.self_managed_active_directory_attributes._deserialize_aws_json_1_1(
                 data["SelfManagedActiveDirectoryConfiguration"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_1(data: dict) -> WindowsFileSystemConfiguration:
         import capo_fsx.types.windows_deployment_type
 
         out["deployment_type"] = (
-            capo_fsx.types.windows_deployment_type.deserialize_aws_json_1_1(
+            capo_fsx.types.windows_deployment_type._deserialize_aws_json_1_1(
                 data["DeploymentType"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_1(data: dict) -> WindowsFileSystemConfiguration:
         import capo_fsx.types.file_system_maintenance_operations
 
         out["maintenance_operations_in_progress"] = (
-            capo_fsx.types.file_system_maintenance_operations.deserialize_aws_json_1_1(
+            capo_fsx.types.file_system_maintenance_operations._deserialize_aws_json_1_1(
                 data["MaintenanceOperationsInProgress"]
             )
         )
@@ -124,14 +124,14 @@ def deserialize_aws_json_1_1(data: dict) -> WindowsFileSystemConfiguration:
     if data.get("Aliases") is not None:
         import capo_fsx.types.aliases
 
-        out["aliases"] = capo_fsx.types.aliases.deserialize_aws_json_1_1(
+        out["aliases"] = capo_fsx.types.aliases._deserialize_aws_json_1_1(
             data["Aliases"]
         )
     if data.get("AuditLogConfiguration") is not None:
         import capo_fsx.types.windows_audit_log_configuration
 
         out["audit_log_configuration"] = (
-            capo_fsx.types.windows_audit_log_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.windows_audit_log_configuration._deserialize_aws_json_1_1(
                 data["AuditLogConfiguration"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_1(data: dict) -> WindowsFileSystemConfiguration:
         import capo_fsx.types.disk_iops_configuration
 
         out["disk_iops_configuration"] = (
-            capo_fsx.types.disk_iops_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.disk_iops_configuration._deserialize_aws_json_1_1(
                 data["DiskIopsConfiguration"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_aws_json_1_1(data: dict) -> WindowsFileSystemConfiguration:
         import capo_fsx.types.windows_fsrm_configuration
 
         out["fsrm_configuration"] = (
-            capo_fsx.types.windows_fsrm_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.windows_fsrm_configuration._deserialize_aws_json_1_1(
                 data["FsrmConfiguration"]
             )
         )

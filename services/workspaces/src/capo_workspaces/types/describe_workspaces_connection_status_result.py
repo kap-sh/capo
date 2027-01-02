@@ -19,13 +19,13 @@ class DescribeWorkspacesConnectionStatusResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeWorkspacesConnectionStatusResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeWorkspacesConnectionStatusResult:
     out: DescribeWorkspacesConnectionStatusResult = {}  # type: ignore[typeddict-item]
     if data.get("WorkspacesConnectionStatus") is not None:
         import capo_workspaces.types.workspace_connection_status_list
 
         out["workspaces_connection_status"] = (
-            capo_workspaces.types.workspace_connection_status_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspace_connection_status_list._deserialize_aws_json_1_1(
                 data["WorkspacesConnectionStatus"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeWorkspacesConnectionStatusRe
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeWorkspacesConnectionStatusResult:
+def _deserialize_cbor(data: dict) -> DescribeWorkspacesConnectionStatusResult:
     out: DescribeWorkspacesConnectionStatusResult = {}  # type: ignore[typeddict-item]
     if data.get("WorkspacesConnectionStatus") is not None:
         import capo_workspaces.types.workspace_connection_status_list
 
         out["workspaces_connection_status"] = (
-            capo_workspaces.types.workspace_connection_status_list.deserialize_cbor(
+            capo_workspaces.types.workspace_connection_status_list._deserialize_cbor(
                 data["WorkspacesConnectionStatus"]
             )
         )

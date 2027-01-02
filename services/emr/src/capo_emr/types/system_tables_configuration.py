@@ -24,19 +24,19 @@ class SystemTablesConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SystemTablesConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SystemTablesConfiguration) -> dict:
     out: dict = {}
     if "platform" in value:
         import capo_emr.types.system_tables_platform
 
-        out["Platform"] = capo_emr.types.system_tables_platform.serialize_aws_json_1_1(
+        out["Platform"] = capo_emr.types.system_tables_platform._serialize_aws_json_1_1(
             value["platform"]
         )
     if "system_tables" in value:
         import capo_emr.types.system_tables_selection
 
         out["SystemTables"] = (
-            capo_emr.types.system_tables_selection.serialize_aws_json_1_1(
+            capo_emr.types.system_tables_selection._serialize_aws_json_1_1(
                 value["system_tables"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: SystemTablesConfiguration) -> dict:
         import capo_emr.types.system_tables_encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_emr.types.system_tables_encryption_configuration.serialize_aws_json_1_1(
+            capo_emr.types.system_tables_encryption_configuration._serialize_aws_json_1_1(
                 value["encryption_configuration"]
             )
         )

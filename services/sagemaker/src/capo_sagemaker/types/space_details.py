@@ -48,7 +48,7 @@ class SpaceDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SpaceDetails:
+def _deserialize_aws_json_1_1(data: dict) -> SpaceDetails:
     out: SpaceDetails = {}  # type: ignore[typeddict-item]
     if data.get("DomainId") is not None:
         out["domain_id"] = data["DomainId"]
@@ -57,14 +57,14 @@ def deserialize_aws_json_1_1(data: dict) -> SpaceDetails:
     if data.get("Status") is not None:
         import capo_sagemaker.types.space_status
 
-        out["status"] = capo_sagemaker.types.space_status.deserialize_aws_json_1_1(
+        out["status"] = capo_sagemaker.types.space_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.creation_time
 
         out["creation_time"] = (
-            capo_sagemaker.types.creation_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.creation_time._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> SpaceDetails:
         import capo_sagemaker.types.last_modified_time
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.last_modified_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.last_modified_time._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> SpaceDetails:
         import capo_sagemaker.types.space_settings_summary
 
         out["space_settings_summary"] = (
-            capo_sagemaker.types.space_settings_summary.deserialize_aws_json_1_1(
+            capo_sagemaker.types.space_settings_summary._deserialize_aws_json_1_1(
                 data["SpaceSettingsSummary"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> SpaceDetails:
         import capo_sagemaker.types.space_sharing_settings_summary
 
         out["space_sharing_settings_summary"] = (
-            capo_sagemaker.types.space_sharing_settings_summary.deserialize_aws_json_1_1(
+            capo_sagemaker.types.space_sharing_settings_summary._deserialize_aws_json_1_1(
                 data["SpaceSharingSettingsSummary"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_1(data: dict) -> SpaceDetails:
         import capo_sagemaker.types.ownership_settings_summary
 
         out["ownership_settings_summary"] = (
-            capo_sagemaker.types.ownership_settings_summary.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ownership_settings_summary._deserialize_aws_json_1_1(
                 data["OwnershipSettingsSummary"]
             )
         )

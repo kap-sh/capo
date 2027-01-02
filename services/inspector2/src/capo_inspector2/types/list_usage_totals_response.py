@@ -19,14 +19,14 @@ class ListUsageTotalsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListUsageTotalsResponse:
+def _deserialize_json(data: dict) -> ListUsageTotalsResponse:
     out: ListUsageTotalsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("totals") is not None:
         import capo_inspector2.types.usage_total_list
 
-        out["totals"] = capo_inspector2.types.usage_total_list.deserialize_json(
+        out["totals"] = capo_inspector2.types.usage_total_list._deserialize_json(
             data["totals"]
         )
     return out

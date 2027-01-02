@@ -45,7 +45,7 @@ class ScopeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScopeSummary:
+def _deserialize_json(data: dict) -> ScopeSummary:
     out: ScopeSummary = {}  # type: ignore[typeddict-item]
     if data.get("scopeId") is not None:
         out["scope_id"] = data["scopeId"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> ScopeSummary:
         import capo_network_security_manager.types.specialized_scope_type
 
         out["specialized_scope_type"] = (
-            capo_network_security_manager.types.specialized_scope_type.deserialize_json(
+            capo_network_security_manager.types.specialized_scope_type._deserialize_json(
                 data["specializedScopeType"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> ScopeSummary:
         import capo_network_security_manager.types.entity_status
 
         out["status"] = (
-            capo_network_security_manager.types.entity_status.deserialize_json(
+            capo_network_security_manager.types.entity_status._deserialize_json(
                 data["status"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> ScopeSummary:
         import capo_network_security_manager.types.date_timestamp
 
         out["updated_at"] = (
-            capo_network_security_manager.types.date_timestamp.deserialize_json(
+            capo_network_security_manager.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

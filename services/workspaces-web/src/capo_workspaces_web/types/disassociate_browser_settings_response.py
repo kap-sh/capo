@@ -8,6 +8,6 @@ class DisassociateBrowserSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateBrowserSettingsResponse:
+def _deserialize_json(data: dict) -> DisassociateBrowserSettingsResponse:
     out: DisassociateBrowserSettingsResponse = {}  # type: ignore[typeddict-item]
     return out

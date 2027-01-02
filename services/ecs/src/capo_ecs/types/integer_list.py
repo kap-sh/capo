@@ -9,9 +9,9 @@ IntegerList: TypeAlias = list["capo_ecs.types.boxed_integer.BoxedInteger"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IntegerList) -> list:
+def _serialize_aws_json_1_1(value: IntegerList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> IntegerList:
+def _deserialize_aws_json_1_1(data: list) -> IntegerList:
     return [item for item in data if item is not None]

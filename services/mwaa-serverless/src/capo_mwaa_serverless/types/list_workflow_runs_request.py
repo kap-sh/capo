@@ -21,7 +21,7 @@ class ListWorkflowRunsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListWorkflowRunsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListWorkflowRunsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]

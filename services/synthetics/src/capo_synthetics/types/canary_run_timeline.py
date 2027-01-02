@@ -20,25 +20,25 @@ class CanaryRunTimeline(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CanaryRunTimeline:
+def _deserialize_json(data: dict) -> CanaryRunTimeline:
     out: CanaryRunTimeline = {}  # type: ignore[typeddict-item]
     if data.get("Started") is not None:
         import capo_synthetics.types.timestamp
 
-        out["started"] = capo_synthetics.types.timestamp.deserialize_json(
+        out["started"] = capo_synthetics.types.timestamp._deserialize_json(
             data["Started"]
         )
     if data.get("Completed") is not None:
         import capo_synthetics.types.timestamp
 
-        out["completed"] = capo_synthetics.types.timestamp.deserialize_json(
+        out["completed"] = capo_synthetics.types.timestamp._deserialize_json(
             data["Completed"]
         )
     if data.get("MetricTimestampForRunAndRetries") is not None:
         import capo_synthetics.types.timestamp
 
         out["metric_timestamp_for_run_and_retries"] = (
-            capo_synthetics.types.timestamp.deserialize_json(
+            capo_synthetics.types.timestamp._deserialize_json(
                 data["MetricTimestampForRunAndRetries"]
             )
         )

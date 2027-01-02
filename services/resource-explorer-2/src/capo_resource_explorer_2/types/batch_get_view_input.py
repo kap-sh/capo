@@ -14,12 +14,12 @@ class BatchGetViewInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetViewInput) -> dict:
+def _serialize_json(value: BatchGetViewInput) -> dict:
     out: dict = {}
     if "view_arns" in value:
         import capo_resource_explorer_2.types.view_arn_list
 
-        out["ViewArns"] = capo_resource_explorer_2.types.view_arn_list.serialize_json(
+        out["ViewArns"] = capo_resource_explorer_2.types.view_arn_list._serialize_json(
             value["view_arns"]
         )
     return out

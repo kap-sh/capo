@@ -21,38 +21,38 @@ class FrameCaptureGroupSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FrameCaptureGroupSettings) -> dict:
+def _serialize_json(value: FrameCaptureGroupSettings) -> dict:
     out: dict = {}
     if "destination" in value:
         import capo_medialive.types.output_location_ref
 
-        out["destination"] = capo_medialive.types.output_location_ref.serialize_json(
+        out["destination"] = capo_medialive.types.output_location_ref._serialize_json(
             value["destination"]
         )
     if "frame_capture_cdn_settings" in value:
         import capo_medialive.types.frame_capture_cdn_settings
 
         out["frameCaptureCdnSettings"] = (
-            capo_medialive.types.frame_capture_cdn_settings.serialize_json(
+            capo_medialive.types.frame_capture_cdn_settings._serialize_json(
                 value["frame_capture_cdn_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FrameCaptureGroupSettings:
+def _deserialize_json(data: dict) -> FrameCaptureGroupSettings:
     out: FrameCaptureGroupSettings = {}  # type: ignore[typeddict-item]
     if data.get("destination") is not None:
         import capo_medialive.types.output_location_ref
 
-        out["destination"] = capo_medialive.types.output_location_ref.deserialize_json(
+        out["destination"] = capo_medialive.types.output_location_ref._deserialize_json(
             data["destination"]
         )
     if data.get("frameCaptureCdnSettings") is not None:
         import capo_medialive.types.frame_capture_cdn_settings
 
         out["frame_capture_cdn_settings"] = (
-            capo_medialive.types.frame_capture_cdn_settings.deserialize_json(
+            capo_medialive.types.frame_capture_cdn_settings._deserialize_json(
                 data["frameCaptureCdnSettings"]
             )
         )

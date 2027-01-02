@@ -22,14 +22,16 @@ class CreateCertificateAuthorityAuditReportRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCertificateAuthorityAuditReportRequest) -> dict:
+def _serialize_aws_json_1_1(
+    value: CreateCertificateAuthorityAuditReportRequest,
+) -> dict:
     out: dict = {}
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
     out["S3BucketName"] = value["s3_bucket_name"]
     import capo_acm_pca.types.audit_report_response_format
 
     out["AuditReportResponseFormat"] = (
-        capo_acm_pca.types.audit_report_response_format.serialize_aws_json_1_1(
+        capo_acm_pca.types.audit_report_response_format._serialize_aws_json_1_1(
             value["audit_report_response_format"]
         )
     )
@@ -37,14 +39,14 @@ def serialize_aws_json_1_1(value: CreateCertificateAuthorityAuditReportRequest) 
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateCertificateAuthorityAuditReportRequest) -> dict:
+def _serialize_cbor(value: CreateCertificateAuthorityAuditReportRequest) -> dict:
     out: dict = {}
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
     out["S3BucketName"] = value["s3_bucket_name"]
     import capo_acm_pca.types.audit_report_response_format
 
     out["AuditReportResponseFormat"] = (
-        capo_acm_pca.types.audit_report_response_format.serialize_cbor(
+        capo_acm_pca.types.audit_report_response_format._serialize_cbor(
             value["audit_report_response_format"]
         )
     )

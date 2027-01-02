@@ -24,12 +24,14 @@ class HarnessTool(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessTool) -> dict:
+def _serialize_json(value: HarnessTool) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.harness_tool_type
 
-    out["type"] = capo_bedrock_agentcore_control.types.harness_tool_type.serialize_json(
-        value["type"]
+    out["type"] = (
+        capo_bedrock_agentcore_control.types.harness_tool_type._serialize_json(
+            value["type"]
+        )
     )
     if "name" in value:
         out["name"] = value["name"]
@@ -37,20 +39,20 @@ def serialize_json(value: HarnessTool) -> dict:
         import capo_bedrock_agentcore_control.types.harness_tool_configuration
 
         out["config"] = (
-            capo_bedrock_agentcore_control.types.harness_tool_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.harness_tool_configuration._serialize_json(
                 value["config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> HarnessTool:
+def _deserialize_json(data: dict) -> HarnessTool:
     out: HarnessTool = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_agentcore_control.types.harness_tool_type
 
         out["type"] = (
-            capo_bedrock_agentcore_control.types.harness_tool_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.harness_tool_type._deserialize_json(
                 data["type"]
             )
         )
@@ -66,20 +68,20 @@ def deserialize_json(data: dict) -> HarnessTool:
         import capo_bedrock_agentcore_control.types.harness_tool_configuration
 
         out["config"] = (
-            capo_bedrock_agentcore_control.types.harness_tool_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.harness_tool_configuration._deserialize_json(
                 data["config"]
             )
         )
     return out
 
 
-def redact_sensitive(value: HarnessTool) -> dict[str, Any]:
+def _redact_sensitive(value: HarnessTool) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "config" in value:
         import capo_bedrock_agentcore_control.types.harness_tool_configuration
 
         out["config"] = (
-            capo_bedrock_agentcore_control.types.harness_tool_configuration.redact_sensitive(
+            capo_bedrock_agentcore_control.types.harness_tool_configuration._redact_sensitive(
                 value["config"]
             )
         )

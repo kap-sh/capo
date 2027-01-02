@@ -16,26 +16,26 @@ class HallucinationReductionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HallucinationReductionConfiguration) -> dict:
+def _serialize_json(value: HallucinationReductionConfiguration) -> dict:
     out: dict = {}
     if "hallucination_reduction_control" in value:
         import capo_qbusiness.types.hallucination_reduction_control
 
         out["hallucinationReductionControl"] = (
-            capo_qbusiness.types.hallucination_reduction_control.serialize_json(
+            capo_qbusiness.types.hallucination_reduction_control._serialize_json(
                 value["hallucination_reduction_control"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> HallucinationReductionConfiguration:
+def _deserialize_json(data: dict) -> HallucinationReductionConfiguration:
     out: HallucinationReductionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("hallucinationReductionControl") is not None:
         import capo_qbusiness.types.hallucination_reduction_control
 
         out["hallucination_reduction_control"] = (
-            capo_qbusiness.types.hallucination_reduction_control.deserialize_json(
+            capo_qbusiness.types.hallucination_reduction_control._deserialize_json(
                 data["hallucinationReductionControl"]
             )
         )

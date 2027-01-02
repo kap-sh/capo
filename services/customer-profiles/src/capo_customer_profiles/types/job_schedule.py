@@ -17,12 +17,12 @@ class JobSchedule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobSchedule) -> dict:
+def _serialize_json(value: JobSchedule) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.job_schedule_day_of_the_week
 
     out["DayOfTheWeek"] = (
-        capo_customer_profiles.types.job_schedule_day_of_the_week.serialize_json(
+        capo_customer_profiles.types.job_schedule_day_of_the_week._serialize_json(
             value["day_of_the_week"]
         )
     )
@@ -30,13 +30,13 @@ def serialize_json(value: JobSchedule) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> JobSchedule:
+def _deserialize_json(data: dict) -> JobSchedule:
     out: JobSchedule = {}  # type: ignore[typeddict-item]
     if data.get("DayOfTheWeek") is not None:
         import capo_customer_profiles.types.job_schedule_day_of_the_week
 
         out["day_of_the_week"] = (
-            capo_customer_profiles.types.job_schedule_day_of_the_week.deserialize_json(
+            capo_customer_profiles.types.job_schedule_day_of_the_week._deserialize_json(
                 data["DayOfTheWeek"]
             )
         )

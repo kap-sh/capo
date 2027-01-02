@@ -29,7 +29,7 @@ class FpgaDeviceInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> FpgaDeviceInfo:
+def _deserialize_ec2_query(el: Element) -> FpgaDeviceInfo:
     out: FpgaDeviceInfo = {}  # type: ignore[typeddict-item]
     child_name = el.find("name")
     if child_name is not None:
@@ -45,7 +45,7 @@ def deserialize_ec2_query(el: Element) -> FpgaDeviceInfo:
         import capo_ec2.types.fpga_device_memory_info
 
         out["memory_info"] = (
-            capo_ec2.types.fpga_device_memory_info.deserialize_ec2_query(
+            capo_ec2.types.fpga_device_memory_info._deserialize_ec2_query(
                 child_memory_info
             )
         )

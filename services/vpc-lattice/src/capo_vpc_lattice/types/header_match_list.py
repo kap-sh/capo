@@ -9,21 +9,21 @@ HeaderMatchList: TypeAlias = list["capo_vpc_lattice.types.header_match.HeaderMat
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HeaderMatchList) -> list:
+def _serialize_json(value: HeaderMatchList) -> list:
     import capo_vpc_lattice.types.header_match
 
     out: list = []
     for item in value:
-        out.append(capo_vpc_lattice.types.header_match.serialize_json(item))
+        out.append(capo_vpc_lattice.types.header_match._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> HeaderMatchList:
+def _deserialize_json(data: list) -> HeaderMatchList:
     import capo_vpc_lattice.types.header_match
 
     out: HeaderMatchList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_vpc_lattice.types.header_match.deserialize_json(item))
+        out.append(capo_vpc_lattice.types.header_match._deserialize_json(item))
     return out

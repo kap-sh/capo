@@ -21,7 +21,7 @@ class CreateAgentOrganizationalReportRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAgentOrganizationalReportRequest) -> dict:
+def _serialize_json(value: CreateAgentOrganizationalReportRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -31,7 +31,7 @@ def serialize_json(value: CreateAgentOrganizationalReportRequest) -> dict:
         import capo_wellarchitected.types.organizational_report_filters
 
         out["filters"] = (
-            capo_wellarchitected.types.organizational_report_filters.serialize_json(
+            capo_wellarchitected.types.organizational_report_filters._serialize_json(
                 value["filters"]
             )
         )

@@ -42,7 +42,7 @@ class IdentityCenterOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IdentityCenterOptions:
+def _deserialize_json(data: dict) -> IdentityCenterOptions:
     out: IdentityCenterOptions = {}  # type: ignore[typeddict-item]
     if data.get("EnabledAPIAccess") is not None:
         out["enabled_api_access"] = data["EnabledAPIAccess"]
@@ -54,15 +54,17 @@ def deserialize_json(data: dict) -> IdentityCenterOptions:
         import capo_opensearch.types.subject_key_id_c_option
 
         out["subject_key"] = (
-            capo_opensearch.types.subject_key_id_c_option.deserialize_json(
+            capo_opensearch.types.subject_key_id_c_option._deserialize_json(
                 data["SubjectKey"]
             )
         )
     if data.get("RolesKey") is not None:
         import capo_opensearch.types.roles_key_id_c_option
 
-        out["roles_key"] = capo_opensearch.types.roles_key_id_c_option.deserialize_json(
-            data["RolesKey"]
+        out["roles_key"] = (
+            capo_opensearch.types.roles_key_id_c_option._deserialize_json(
+                data["RolesKey"]
+            )
         )
     if data.get("IdentityCenterApplicationARN") is not None:
         out["identity_center_application_arn"] = data["IdentityCenterApplicationARN"]

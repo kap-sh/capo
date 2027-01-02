@@ -10,5 +10,5 @@ FolderContentType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FolderContentType) -> str:
+def _serialize_json(value: FolderContentType) -> str:
     return value

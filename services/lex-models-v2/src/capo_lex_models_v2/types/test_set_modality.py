@@ -9,9 +9,9 @@ TestSetModality: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestSetModality) -> str:
+def _serialize_json(value: TestSetModality) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TestSetModality:
+def _deserialize_json(data: str) -> TestSetModality:
     return cast(TestSetModality, data)

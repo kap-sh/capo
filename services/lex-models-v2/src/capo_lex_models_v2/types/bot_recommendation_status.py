@@ -16,5 +16,5 @@ BotRecommendationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> BotRecommendationStatus:
+def _deserialize_json(data: str) -> BotRecommendationStatus:
     return cast(BotRecommendationStatus, data)

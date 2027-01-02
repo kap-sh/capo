@@ -16,24 +16,24 @@ class EcsSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EcsSettings) -> dict:
+def _serialize_json(value: EcsSettings) -> dict:
     out: dict = {}
     if "container_insights" in value:
         import capo_batch.types.container_insights
 
-        out["containerInsights"] = capo_batch.types.container_insights.serialize_json(
+        out["containerInsights"] = capo_batch.types.container_insights._serialize_json(
             value["container_insights"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> EcsSettings:
+def _deserialize_json(data: dict) -> EcsSettings:
     out: EcsSettings = {}  # type: ignore[typeddict-item]
     if data.get("containerInsights") is not None:
         import capo_batch.types.container_insights
 
         out["container_insights"] = (
-            capo_batch.types.container_insights.deserialize_json(
+            capo_batch.types.container_insights._deserialize_json(
                 data["containerInsights"]
             )
         )

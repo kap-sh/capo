@@ -11,18 +11,18 @@ AwsIamAttachedManagedPolicyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsIamAttachedManagedPolicyList) -> list:
+def _serialize_json(value: AwsIamAttachedManagedPolicyList) -> list:
     import capo_securityhub.types.aws_iam_attached_managed_policy
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_iam_attached_managed_policy.serialize_json(item)
+            capo_securityhub.types.aws_iam_attached_managed_policy._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsIamAttachedManagedPolicyList:
+def _deserialize_json(data: list) -> AwsIamAttachedManagedPolicyList:
     import capo_securityhub.types.aws_iam_attached_managed_policy
 
     out: AwsIamAttachedManagedPolicyList = []
@@ -30,7 +30,7 @@ def deserialize_json(data: list) -> AwsIamAttachedManagedPolicyList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_iam_attached_managed_policy.deserialize_json(
+            capo_securityhub.types.aws_iam_attached_managed_policy._deserialize_json(
                 item
             )
         )

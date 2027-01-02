@@ -53,12 +53,12 @@ class CreateProgramResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateProgramResponse:
+def _deserialize_json(data: dict) -> CreateProgramResponse:
     out: CreateProgramResponse = {}  # type: ignore[typeddict-item]
     if data.get("AdBreaks") is not None:
         import capo_mediatailor.types.__list_of_ad_break
 
-        out["ad_breaks"] = capo_mediatailor.types.__list_of_ad_break.deserialize_json(
+        out["ad_breaks"] = capo_mediatailor.types.__list_of_ad_break._deserialize_json(
             data["AdBreaks"]
         )
     if data.get("Arn") is not None:
@@ -68,8 +68,10 @@ def deserialize_json(data: dict) -> CreateProgramResponse:
     if data.get("CreationTime") is not None:
         import capo_mediatailor.types.__timestamp_unix
 
-        out["creation_time"] = capo_mediatailor.types.__timestamp_unix.deserialize_json(
-            data["CreationTime"]
+        out["creation_time"] = (
+            capo_mediatailor.types.__timestamp_unix._deserialize_json(
+                data["CreationTime"]
+            )
         )
     if data.get("LiveSourceName") is not None:
         out["live_source_name"] = data["LiveSourceName"]
@@ -79,7 +81,7 @@ def deserialize_json(data: dict) -> CreateProgramResponse:
         import capo_mediatailor.types.__timestamp_unix
 
         out["scheduled_start_time"] = (
-            capo_mediatailor.types.__timestamp_unix.deserialize_json(
+            capo_mediatailor.types.__timestamp_unix._deserialize_json(
                 data["ScheduledStartTime"]
             )
         )
@@ -90,7 +92,7 @@ def deserialize_json(data: dict) -> CreateProgramResponse:
     if data.get("ClipRange") is not None:
         import capo_mediatailor.types.clip_range
 
-        out["clip_range"] = capo_mediatailor.types.clip_range.deserialize_json(
+        out["clip_range"] = capo_mediatailor.types.clip_range._deserialize_json(
             data["ClipRange"]
         )
     if data.get("DurationMillis") is not None:
@@ -99,20 +101,20 @@ def deserialize_json(data: dict) -> CreateProgramResponse:
         import capo_mediatailor.types.__list_of_audience_media
 
         out["audience_media"] = (
-            capo_mediatailor.types.__list_of_audience_media.deserialize_json(
+            capo_mediatailor.types.__list_of_audience_media._deserialize_json(
                 data["AudienceMedia"]
             )
         )
     if data.get("Scte35Markers") is not None:
         import capo_mediatailor.types.scte35_markers
 
-        out["scte35_markers"] = capo_mediatailor.types.scte35_markers.deserialize_json(
+        out["scte35_markers"] = capo_mediatailor.types.scte35_markers._deserialize_json(
             data["Scte35Markers"]
         )
     if data.get("tags") is not None:
         import capo_mediatailor.types.__map_of__string
 
-        out["tags"] = capo_mediatailor.types.__map_of__string.deserialize_json(
+        out["tags"] = capo_mediatailor.types.__map_of__string._deserialize_json(
             data["tags"]
         )
     return out

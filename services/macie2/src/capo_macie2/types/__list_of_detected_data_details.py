@@ -11,12 +11,12 @@ __listOfDetectedDataDetails: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfDetectedDataDetails:
+def _deserialize_json(data: list) -> __listOfDetectedDataDetails:
     import capo_macie2.types.detected_data_details
 
     out: __listOfDetectedDataDetails = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_macie2.types.detected_data_details.deserialize_json(item))
+        out.append(capo_macie2.types.detected_data_details._deserialize_json(item))
     return out

@@ -11,7 +11,7 @@ class PodIdentityAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PodIdentityAssociation:
+def _deserialize_json(data: dict) -> PodIdentityAssociation:
     out: PodIdentityAssociation = {}  # type: ignore[typeddict-item]
     if data.get("associationArn") is not None:
         out["association_arn"] = data["associationArn"]

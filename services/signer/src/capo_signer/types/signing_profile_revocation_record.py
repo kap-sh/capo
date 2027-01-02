@@ -19,18 +19,20 @@ class SigningProfileRevocationRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SigningProfileRevocationRecord:
+def _deserialize_json(data: dict) -> SigningProfileRevocationRecord:
     out: SigningProfileRevocationRecord = {}  # type: ignore[typeddict-item]
     if data.get("revocationEffectiveFrom") is not None:
         import capo_signer.types.timestamp
 
-        out["revocation_effective_from"] = capo_signer.types.timestamp.deserialize_json(
-            data["revocationEffectiveFrom"]
+        out["revocation_effective_from"] = (
+            capo_signer.types.timestamp._deserialize_json(
+                data["revocationEffectiveFrom"]
+            )
         )
     if data.get("revokedAt") is not None:
         import capo_signer.types.timestamp
 
-        out["revoked_at"] = capo_signer.types.timestamp.deserialize_json(
+        out["revoked_at"] = capo_signer.types.timestamp._deserialize_json(
             data["revokedAt"]
         )
     if data.get("revokedBy") is not None:

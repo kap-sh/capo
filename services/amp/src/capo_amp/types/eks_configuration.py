@@ -22,22 +22,22 @@ class EksConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksConfiguration) -> dict:
+def _serialize_json(value: EksConfiguration) -> dict:
     out: dict = {}
     out["clusterArn"] = value["cluster_arn"]
     if "security_group_ids" in value:
         import capo_amp.types.security_group_ids
 
-        out["securityGroupIds"] = capo_amp.types.security_group_ids.serialize_json(
+        out["securityGroupIds"] = capo_amp.types.security_group_ids._serialize_json(
             value["security_group_ids"]
         )
     import capo_amp.types.subnet_ids
 
-    out["subnetIds"] = capo_amp.types.subnet_ids.serialize_json(value["subnet_ids"])
+    out["subnetIds"] = capo_amp.types.subnet_ids._serialize_json(value["subnet_ids"])
     return out
 
 
-def deserialize_json(data: dict) -> EksConfiguration:
+def _deserialize_json(data: dict) -> EksConfiguration:
     out: EksConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("clusterArn") is not None:
         out["cluster_arn"] = data["clusterArn"]
@@ -46,13 +46,13 @@ def deserialize_json(data: dict) -> EksConfiguration:
     if data.get("securityGroupIds") is not None:
         import capo_amp.types.security_group_ids
 
-        out["security_group_ids"] = capo_amp.types.security_group_ids.deserialize_json(
+        out["security_group_ids"] = capo_amp.types.security_group_ids._deserialize_json(
             data["securityGroupIds"]
         )
     if data.get("subnetIds") is not None:
         import capo_amp.types.subnet_ids
 
-        out["subnet_ids"] = capo_amp.types.subnet_ids.deserialize_json(
+        out["subnet_ids"] = capo_amp.types.subnet_ids._deserialize_json(
             data["subnetIds"]
         )
     else:

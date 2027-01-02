@@ -9,10 +9,10 @@ MembershipItemList: TypeAlias = list["capo_chime.types.membership_item.Membershi
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MembershipItemList) -> list:
+def _serialize_json(value: MembershipItemList) -> list:
     import capo_chime.types.membership_item
 
     out: list = []
     for item in value:
-        out.append(capo_chime.types.membership_item.serialize_json(item))
+        out.append(capo_chime.types.membership_item._serialize_json(item))
     return out

@@ -17,19 +17,19 @@ class ValidationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidationConfiguration) -> dict:
+def _serialize_json(value: ValidationConfiguration) -> dict:
     out: dict = {}
     out["RulesetArn"] = value["ruleset_arn"]
     if "validation_mode" in value:
         import capo_databrew.types.validation_mode
 
-        out["ValidationMode"] = capo_databrew.types.validation_mode.serialize_json(
+        out["ValidationMode"] = capo_databrew.types.validation_mode._serialize_json(
             value["validation_mode"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ValidationConfiguration:
+def _deserialize_json(data: dict) -> ValidationConfiguration:
     out: ValidationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("RulesetArn") is not None:
         out["ruleset_arn"] = data["RulesetArn"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> ValidationConfiguration:
     if data.get("ValidationMode") is not None:
         import capo_databrew.types.validation_mode
 
-        out["validation_mode"] = capo_databrew.types.validation_mode.deserialize_json(
+        out["validation_mode"] = capo_databrew.types.validation_mode._deserialize_json(
             data["ValidationMode"]
         )
     return out

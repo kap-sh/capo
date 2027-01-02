@@ -29,31 +29,31 @@ class QQueryCardInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QQueryCardInput) -> dict:
+def _serialize_json(value: QQueryCardInput) -> dict:
     out: dict = {}
     out["title"] = value["title"]
     out["id"] = value["id"]
     import capo_qapps.types.card_type
 
-    out["type"] = capo_qapps.types.card_type.serialize_json(
+    out["type"] = capo_qapps.types.card_type._serialize_json(
         value.get("type", "q-query")
     )
     out["prompt"] = value["prompt"]
     import capo_qapps.types.card_output_source
 
-    out["outputSource"] = capo_qapps.types.card_output_source.serialize_json(
+    out["outputSource"] = capo_qapps.types.card_output_source._serialize_json(
         value.get("output_source", "approved-sources")
     )
     if "attribute_filter" in value:
         import capo_qapps.types.attribute_filter
 
-        out["attributeFilter"] = capo_qapps.types.attribute_filter.serialize_json(
+        out["attributeFilter"] = capo_qapps.types.attribute_filter._serialize_json(
             value["attribute_filter"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> QQueryCardInput:
+def _deserialize_json(data: dict) -> QQueryCardInput:
     out: QQueryCardInput = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:
         out["title"] = data["title"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> QQueryCardInput:
     if data.get("type") is not None:
         import capo_qapps.types.card_type
 
-        out["type"] = capo_qapps.types.card_type.deserialize_json(data["type"])
+        out["type"] = capo_qapps.types.card_type._deserialize_json(data["type"])
     else:
         out["type"] = "q-query"
     if data.get("prompt") is not None:
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> QQueryCardInput:
     if data.get("outputSource") is not None:
         import capo_qapps.types.card_output_source
 
-        out["output_source"] = capo_qapps.types.card_output_source.deserialize_json(
+        out["output_source"] = capo_qapps.types.card_output_source._deserialize_json(
             data["outputSource"]
         )
     else:
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> QQueryCardInput:
     if data.get("attributeFilter") is not None:
         import capo_qapps.types.attribute_filter
 
-        out["attribute_filter"] = capo_qapps.types.attribute_filter.deserialize_json(
+        out["attribute_filter"] = capo_qapps.types.attribute_filter._deserialize_json(
             data["attributeFilter"]
         )
     return out

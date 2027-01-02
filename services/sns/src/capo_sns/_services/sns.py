@@ -228,7 +228,7 @@ class SNSClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[SNSClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -302,7 +302,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddPermission")
         )
         input_: capo_sns.types.add_permission_input.AddPermissionInput = {
@@ -358,11 +358,11 @@ class SNSClient:
         ) -> dict[str, Any]:
             import capo_sns.types.check_if_phone_number_is_opted_out_input
 
-            return capo_sns.types.check_if_phone_number_is_opted_out_input.redact_sensitive(
+            return capo_sns.types.check_if_phone_number_is_opted_out_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CheckIfPhoneNumberIsOptedOut", redact_input=_redact_input
@@ -422,7 +422,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ConfirmSubscription")
         )
         input_: capo_sns.types.confirm_subscription_input.ConfirmSubscriptionInput = {
@@ -476,7 +476,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePlatformApplication")
         )
         input_: capo_sns.types.create_platform_application_input.CreatePlatformApplicationInput = {
@@ -534,7 +534,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePlatformEndpoint")
         )
         input_: capo_sns.types.create_platform_endpoint_input.CreatePlatformEndpointInput = {
@@ -599,12 +599,12 @@ class SNSClient:
             import capo_sns.types.create_sms_sandbox_phone_number_input
 
             return (
-                capo_sns.types.create_sms_sandbox_phone_number_input.redact_sensitive(
+                capo_sns.types.create_sms_sandbox_phone_number_input._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateSMSSandboxPhoneNumber", redact_input=_redact_input),
         )
@@ -670,7 +670,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTopic")
         )
         input_: capo_sns.types.create_topic_input.CreateTopicInput = {"name": name}
@@ -719,7 +719,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEndpoint")
         )
         input_: capo_sns.types.delete_endpoint_input.DeleteEndpointInput = {
@@ -764,7 +764,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePlatformApplication")
         )
         input_: capo_sns.types.delete_platform_application_input.DeletePlatformApplicationInput = {
@@ -820,12 +820,12 @@ class SNSClient:
             import capo_sns.types.delete_sms_sandbox_phone_number_input
 
             return (
-                capo_sns.types.delete_sms_sandbox_phone_number_input.redact_sensitive(
+                capo_sns.types.delete_sms_sandbox_phone_number_input._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteSMSSandboxPhoneNumber", redact_input=_redact_input),
         )
@@ -876,7 +876,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTopic")
         )
         input_: capo_sns.types.delete_topic_input.DeleteTopicInput = {
@@ -925,7 +925,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataProtectionPolicy")
         )
         input_: capo_sns.types.get_data_protection_policy_input.GetDataProtectionPolicyInput = {
@@ -975,7 +975,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEndpointAttributes")
         )
         input_: capo_sns.types.get_endpoint_attributes_input.GetEndpointAttributesInput = {
@@ -1023,7 +1023,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPlatformApplicationAttributes")
         )
         input_: capo_sns.types.get_platform_application_attributes_input.GetPlatformApplicationAttributesInput = {
@@ -1071,7 +1071,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSMSAttributes")
         )
         input_: capo_sns.types.get_sms_attributes_input.GetSMSAttributesInput = {}
@@ -1112,7 +1112,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSMSSandboxAccountStatus")
         )
         input_: capo_sns.types.get_sms_sandbox_account_status_input.GetSMSSandboxAccountStatusInput = {}
@@ -1158,7 +1158,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSubscriptionAttributes")
         )
         input_: capo_sns.types.get_subscription_attributes_input.GetSubscriptionAttributesInput = {
@@ -1207,7 +1207,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTopicAttributes")
         )
         input_: capo_sns.types.get_topic_attributes_input.GetTopicAttributesInput = {
@@ -1257,7 +1257,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEndpointsByPlatformApplication")
         )
         input_: capo_sns.types.list_endpoints_by_platform_application_input.ListEndpointsByPlatformApplicationInput = {
@@ -1339,11 +1339,11 @@ class SNSClient:
         ) -> dict[str, Any]:
             import capo_sns.types.list_origination_numbers_result
 
-            return capo_sns.types.list_origination_numbers_result.redact_sensitive(
+            return capo_sns.types.list_origination_numbers_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListOriginationNumbers", redact_output=_redact_output),
         )
@@ -1424,12 +1424,12 @@ class SNSClient:
             import capo_sns.types.list_phone_numbers_opted_out_response
 
             return (
-                capo_sns.types.list_phone_numbers_opted_out_response.redact_sensitive(
+                capo_sns.types.list_phone_numbers_opted_out_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListPhoneNumbersOptedOut", redact_output=_redact_output),
         )
@@ -1497,7 +1497,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPlatformApplications")
         )
         input_: capo_sns.types.list_platform_applications_input.ListPlatformApplicationsInput = {}
@@ -1574,12 +1574,12 @@ class SNSClient:
             import capo_sns.types.list_sms_sandbox_phone_numbers_result
 
             return (
-                capo_sns.types.list_sms_sandbox_phone_numbers_result.redact_sensitive(
+                capo_sns.types.list_sms_sandbox_phone_numbers_result._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListSMSSandboxPhoneNumbers", redact_output=_redact_output
@@ -1653,7 +1653,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSubscriptions")
         )
         input_: capo_sns.types.list_subscriptions_input.ListSubscriptionsInput = {}
@@ -1723,7 +1723,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSubscriptionsByTopic")
         )
         input_: capo_sns.types.list_subscriptions_by_topic_input.ListSubscriptionsByTopicInput = {
@@ -1796,7 +1796,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_sns.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1843,7 +1843,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTopics")
         )
         input_: capo_sns.types.list_topics_input.ListTopicsInput = {}
@@ -1916,9 +1916,9 @@ class SNSClient:
         ) -> dict[str, Any]:
             import capo_sns.types.opt_in_phone_number_input
 
-            return capo_sns.types.opt_in_phone_number_input.redact_sensitive(input_)
+            return capo_sns.types.opt_in_phone_number_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("OptInPhoneNumber", redact_input=_redact_input),
         )
@@ -2001,9 +2001,9 @@ class SNSClient:
         ) -> dict[str, Any]:
             import capo_sns.types.publish_input
 
-            return capo_sns.types.publish_input.redact_sensitive(input_)
+            return capo_sns.types.publish_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("Publish", redact_input=_redact_input)
         )
         input_: capo_sns.types.publish_input.PublishInput = {"message": message}
@@ -2083,7 +2083,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PublishBatch")
         )
         input_: capo_sns.types.publish_batch_input.PublishBatchInput = {
@@ -2133,7 +2133,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutDataProtectionPolicy")
         )
         input_: capo_sns.types.put_data_protection_policy_input.PutDataProtectionPolicyInput = {
@@ -2182,7 +2182,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemovePermission")
         )
         input_: capo_sns.types.remove_permission_input.RemovePermissionInput = {
@@ -2231,7 +2231,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetEndpointAttributes")
         )
         input_: capo_sns.types.set_endpoint_attributes_input.SetEndpointAttributesInput = {
@@ -2280,7 +2280,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetPlatformApplicationAttributes")
         )
         input_: capo_sns.types.set_platform_application_attributes_input.SetPlatformApplicationAttributesInput = {
@@ -2329,7 +2329,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetSMSAttributes")
         )
         input_: capo_sns.types.set_sms_attributes_input.SetSMSAttributesInput = {
@@ -2383,7 +2383,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetSubscriptionAttributes")
         )
         input_: capo_sns.types.set_subscription_attributes_input.SetSubscriptionAttributesInput = {
@@ -2439,7 +2439,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetTopicAttributes")
         )
         input_: capo_sns.types.set_topic_attributes_input.SetTopicAttributesInput = {
@@ -2502,7 +2502,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("Subscribe")
         )
         input_: capo_sns.types.subscribe_input.SubscribeInput = {
@@ -2562,7 +2562,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_sns.types.tag_resource_request.TagResourceRequest = {
@@ -2610,7 +2610,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("Unsubscribe")
         )
         input_: capo_sns.types.unsubscribe_input.UnsubscribeInput = {
@@ -2663,7 +2663,7 @@ class SNSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_sns.types.untag_resource_request.UntagResourceRequest = {
@@ -2722,12 +2722,12 @@ class SNSClient:
             import capo_sns.types.verify_sms_sandbox_phone_number_input
 
             return (
-                capo_sns.types.verify_sms_sandbox_phone_number_input.redact_sensitive(
+                capo_sns.types.verify_sms_sandbox_phone_number_input._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("VerifySMSSandboxPhoneNumber", redact_input=_redact_input),
         )

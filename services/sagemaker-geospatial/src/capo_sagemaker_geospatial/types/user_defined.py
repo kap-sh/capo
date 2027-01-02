@@ -16,7 +16,7 @@ class UserDefined(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserDefined) -> dict:
+def _serialize_json(value: UserDefined) -> dict:
     out: dict = {}
     out["Value"] = (
         "NaN"
@@ -31,7 +31,7 @@ def serialize_json(value: UserDefined) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UserDefined:
+def _deserialize_json(data: dict) -> UserDefined:
     out: UserDefined = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = float(data["Value"])

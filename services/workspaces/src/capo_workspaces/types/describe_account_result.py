@@ -29,13 +29,13 @@ class DescribeAccountResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeAccountResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeAccountResult:
     out: DescribeAccountResult = {}  # type: ignore[typeddict-item]
     if data.get("DedicatedTenancySupport") is not None:
         import capo_workspaces.types.dedicated_tenancy_support_result_enum
 
         out["dedicated_tenancy_support"] = (
-            capo_workspaces.types.dedicated_tenancy_support_result_enum.deserialize_aws_json_1_1(
+            capo_workspaces.types.dedicated_tenancy_support_result_enum._deserialize_aws_json_1_1(
                 data["DedicatedTenancySupport"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAccountResult:
         import capo_workspaces.types.dedicated_tenancy_account_type
 
         out["dedicated_tenancy_account_type"] = (
-            capo_workspaces.types.dedicated_tenancy_account_type.deserialize_aws_json_1_1(
+            capo_workspaces.types.dedicated_tenancy_account_type._deserialize_aws_json_1_1(
                 data["DedicatedTenancyAccountType"]
             )
         )
@@ -57,13 +57,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAccountResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeAccountResult:
+def _deserialize_cbor(data: dict) -> DescribeAccountResult:
     out: DescribeAccountResult = {}  # type: ignore[typeddict-item]
     if data.get("DedicatedTenancySupport") is not None:
         import capo_workspaces.types.dedicated_tenancy_support_result_enum
 
         out["dedicated_tenancy_support"] = (
-            capo_workspaces.types.dedicated_tenancy_support_result_enum.deserialize_cbor(
+            capo_workspaces.types.dedicated_tenancy_support_result_enum._deserialize_cbor(
                 data["DedicatedTenancySupport"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_cbor(data: dict) -> DescribeAccountResult:
         import capo_workspaces.types.dedicated_tenancy_account_type
 
         out["dedicated_tenancy_account_type"] = (
-            capo_workspaces.types.dedicated_tenancy_account_type.deserialize_cbor(
+            capo_workspaces.types.dedicated_tenancy_account_type._deserialize_cbor(
                 data["DedicatedTenancyAccountType"]
             )
         )

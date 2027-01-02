@@ -35,7 +35,7 @@ class RecommendationMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RecommendationMetrics:
+def _deserialize_aws_json_1_1(data: dict) -> RecommendationMetrics:
     out: RecommendationMetrics = {}  # type: ignore[typeddict-item]
     if data.get("CostPerHour") is not None:
         out["cost_per_hour"] = float(data["CostPerHour"])

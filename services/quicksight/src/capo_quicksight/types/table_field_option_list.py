@@ -11,21 +11,21 @@ TableFieldOptionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableFieldOptionList) -> list:
+def _serialize_json(value: TableFieldOptionList) -> list:
     import capo_quicksight.types.table_field_option
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.table_field_option.serialize_json(item))
+        out.append(capo_quicksight.types.table_field_option._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> TableFieldOptionList:
+def _deserialize_json(data: list) -> TableFieldOptionList:
     import capo_quicksight.types.table_field_option
 
     out: TableFieldOptionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.table_field_option.deserialize_json(item))
+        out.append(capo_quicksight.types.table_field_option._deserialize_json(item))
     return out

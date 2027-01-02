@@ -17,16 +17,16 @@ class EndpointConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndpointConfigurationRequest) -> dict:
+def _serialize_json(value: EndpointConfigurationRequest) -> dict:
     out: dict = {}
     if "acm_managed" in value:
         import capo_apigatewayv2.types.acm_managed
 
-        out["acmManaged"] = capo_apigatewayv2.types.acm_managed.serialize_json(
+        out["acmManaged"] = capo_apigatewayv2.types.acm_managed._serialize_json(
             value["acm_managed"]
         )
     if "none" in value:
         import capo_apigatewayv2.types.none
 
-        out["none"] = capo_apigatewayv2.types.none.serialize_json(value["none"])
+        out["none"] = capo_apigatewayv2.types.none._serialize_json(value["none"])
     return out

@@ -28,7 +28,7 @@ class SessionFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SessionFinding:
+def _deserialize_json(data: dict) -> SessionFinding:
     out: SessionFinding = {}  # type: ignore[typeddict-item]
     if data.get("targetId") is not None:
         out["target_id"] = data["targetId"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> SessionFinding:
         import capo_bedrock_agentcore.types.finding_target_type
 
         out["target_type"] = (
-            capo_bedrock_agentcore.types.finding_target_type.deserialize_json(
+            capo_bedrock_agentcore.types.finding_target_type._deserialize_json(
                 data["targetType"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> SessionFinding:
     return out
 
 
-def redact_sensitive(value: SessionFinding) -> dict[str, Any]:
+def _redact_sensitive(value: SessionFinding) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

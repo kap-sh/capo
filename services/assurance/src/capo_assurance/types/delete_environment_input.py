@@ -14,7 +14,7 @@ class DeleteEnvironmentInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteEnvironmentInput) -> dict:
+def _serialize_cbor(value: DeleteEnvironmentInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     return out

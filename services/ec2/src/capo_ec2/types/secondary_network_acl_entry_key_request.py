@@ -19,14 +19,14 @@ class SecondaryNetworkAclEntryKeyRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: SecondaryNetworkAclEntryKeyRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "direction" in value:
         import capo_ec2.types.secondary_network_acl_entry_direction
 
-        capo_ec2.types.secondary_network_acl_entry_direction.serialize_ec2_query(
+        capo_ec2.types.secondary_network_acl_entry_direction._serialize_ec2_query(
             value["direction"], pairs, f"{key_prefix}Direction"
         )
     if "rule_number" in value:

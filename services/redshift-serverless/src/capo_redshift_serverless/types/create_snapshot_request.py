@@ -20,7 +20,7 @@ class CreateSnapshotRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSnapshotRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateSnapshotRequest) -> dict:
     out: dict = {}
     out["namespaceName"] = value["namespace_name"]
     out["snapshotName"] = value["snapshot_name"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: CreateSnapshotRequest) -> dict:
     if "tags" in value:
         import capo_redshift_serverless.types.tag_list
 
-        out["tags"] = capo_redshift_serverless.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_redshift_serverless.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

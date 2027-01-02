@@ -19,13 +19,13 @@ class ImportDecoderManifestRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ImportDecoderManifestRequest) -> dict:
+def _serialize_aws_json_1_0(value: ImportDecoderManifestRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_iotfleetwise.types.network_file_definitions
 
     out["networkFileDefinitions"] = (
-        capo_iotfleetwise.types.network_file_definitions.serialize_aws_json_1_0(
+        capo_iotfleetwise.types.network_file_definitions._serialize_aws_json_1_0(
             value["network_file_definitions"]
         )
     )

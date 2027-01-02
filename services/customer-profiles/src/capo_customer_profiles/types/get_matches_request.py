@@ -20,6 +20,6 @@ class GetMatchesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMatchesRequest) -> dict:
+def _serialize_json(value: GetMatchesRequest) -> dict:
     out: dict = {}
     return out

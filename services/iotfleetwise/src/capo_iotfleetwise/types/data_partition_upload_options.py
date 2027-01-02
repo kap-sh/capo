@@ -19,7 +19,7 @@ class DataPartitionUploadOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DataPartitionUploadOptions) -> dict:
+def _serialize_aws_json_1_0(value: DataPartitionUploadOptions) -> dict:
     out: dict = {}
     out["expression"] = value["expression"]
     if "condition_language_version" in value:
@@ -27,7 +27,7 @@ def serialize_aws_json_1_0(value: DataPartitionUploadOptions) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DataPartitionUploadOptions:
+def _deserialize_aws_json_1_0(data: dict) -> DataPartitionUploadOptions:
     out: DataPartitionUploadOptions = {}  # type: ignore[typeddict-item]
     if data.get("expression") is not None:
         out["expression"] = data["expression"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_0(data: dict) -> DataPartitionUploadOptions:
     return out
 
 
-def redact_sensitive(value: DataPartitionUploadOptions) -> dict[str, Any]:
+def _redact_sensitive(value: DataPartitionUploadOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expression" in value:
         out["expression"] = "*** Sensitive Data Redacted ***"

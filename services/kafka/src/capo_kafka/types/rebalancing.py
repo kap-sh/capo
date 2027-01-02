@@ -14,23 +14,23 @@ class Rebalancing(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Rebalancing) -> dict:
+def _serialize_json(value: Rebalancing) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_kafka.types.rebalancing_status
 
-        out["status"] = capo_kafka.types.rebalancing_status.serialize_json(
+        out["status"] = capo_kafka.types.rebalancing_status._serialize_json(
             value["status"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Rebalancing:
+def _deserialize_json(data: dict) -> Rebalancing:
     out: Rebalancing = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_kafka.types.rebalancing_status
 
-        out["status"] = capo_kafka.types.rebalancing_status.deserialize_json(
+        out["status"] = capo_kafka.types.rebalancing_status._deserialize_json(
             data["status"]
         )
     return out

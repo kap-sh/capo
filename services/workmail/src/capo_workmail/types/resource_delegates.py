@@ -9,12 +9,12 @@ ResourceDelegates: TypeAlias = list["capo_workmail.types.delegate.Delegate"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ResourceDelegates:
+def _deserialize_aws_json_1_1(data: list) -> ResourceDelegates:
     import capo_workmail.types.delegate
 
     out: ResourceDelegates = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_workmail.types.delegate.deserialize_aws_json_1_1(item))
+        out.append(capo_workmail.types.delegate._deserialize_aws_json_1_1(item))
     return out

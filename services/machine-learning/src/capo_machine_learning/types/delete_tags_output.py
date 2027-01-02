@@ -19,7 +19,7 @@ class DeleteTagsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteTagsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteTagsOutput:
     out: DeleteTagsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResourceId") is not None:
         out["resource_id"] = data["ResourceId"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteTagsOutput:
         import capo_machine_learning.types.taggable_resource_type
 
         out["resource_type"] = (
-            capo_machine_learning.types.taggable_resource_type.deserialize_aws_json_1_1(
+            capo_machine_learning.types.taggable_resource_type._deserialize_aws_json_1_1(
                 data["ResourceType"]
             )
         )

@@ -11,20 +11,20 @@ DocumentMetadataConfigurationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentMetadataConfigurationList) -> list:
+def _serialize_aws_json_1_1(value: DocumentMetadataConfigurationList) -> list:
     import capo_kendra.types.document_metadata_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_kendra.types.document_metadata_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.document_metadata_configuration._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> DocumentMetadataConfigurationList:
+def _deserialize_aws_json_1_1(data: list) -> DocumentMetadataConfigurationList:
     import capo_kendra.types.document_metadata_configuration
 
     out: DocumentMetadataConfigurationList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> DocumentMetadataConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_kendra.types.document_metadata_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.document_metadata_configuration._deserialize_aws_json_1_1(
                 item
             )
         )

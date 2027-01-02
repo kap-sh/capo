@@ -14,13 +14,13 @@ class InputContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputContext) -> dict:
+def _serialize_json(value: InputContext) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     return out
 
 
-def deserialize_json(data: dict) -> InputContext:
+def _deserialize_json(data: dict) -> InputContext:
     out: InputContext = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

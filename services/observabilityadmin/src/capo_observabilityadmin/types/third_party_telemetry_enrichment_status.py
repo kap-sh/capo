@@ -12,9 +12,9 @@ ThirdPartyTelemetryEnrichmentStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThirdPartyTelemetryEnrichmentStatus) -> str:
+def _serialize_json(value: ThirdPartyTelemetryEnrichmentStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ThirdPartyTelemetryEnrichmentStatus:
+def _deserialize_json(data: str) -> ThirdPartyTelemetryEnrichmentStatus:
     return cast(ThirdPartyTelemetryEnrichmentStatus, data)

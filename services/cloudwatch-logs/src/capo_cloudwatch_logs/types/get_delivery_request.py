@@ -14,7 +14,7 @@ class GetDeliveryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDeliveryRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetDeliveryRequest) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     return out

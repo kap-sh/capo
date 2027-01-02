@@ -17,7 +17,7 @@ class ReadBasicAuthConnectionMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReadBasicAuthConnectionMetadata:
+def _deserialize_json(data: dict) -> ReadBasicAuthConnectionMetadata:
     out: ReadBasicAuthConnectionMetadata = {}  # type: ignore[typeddict-item]
     if data.get("BaseEndpoint") is not None:
         out["base_endpoint"] = data["BaseEndpoint"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> ReadBasicAuthConnectionMetadata:
     return out
 
 
-def redact_sensitive(value: ReadBasicAuthConnectionMetadata) -> dict[str, Any]:
+def _redact_sensitive(value: ReadBasicAuthConnectionMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:
         out["username"] = "*** Sensitive Data Redacted ***"

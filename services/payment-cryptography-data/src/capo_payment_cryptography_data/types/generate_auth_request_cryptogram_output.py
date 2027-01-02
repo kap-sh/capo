@@ -22,7 +22,7 @@ class GenerateAuthRequestCryptogramOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GenerateAuthRequestCryptogramOutput:
+def _deserialize_json(data: dict) -> GenerateAuthRequestCryptogramOutput:
     out: GenerateAuthRequestCryptogramOutput = {}  # type: ignore[typeddict-item]
     if data.get("KeyArn") is not None:
         out["key_arn"] = data["KeyArn"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> GenerateAuthRequestCryptogramOutput:
     return out
 
 
-def redact_sensitive(value: GenerateAuthRequestCryptogramOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GenerateAuthRequestCryptogramOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "auth_request_cryptogram" in value:
         out["auth_request_cryptogram"] = "*** Sensitive Data Redacted ***"

@@ -14,6 +14,6 @@ class DeleteMountTargetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteMountTargetRequest) -> dict:
+def _serialize_json(value: DeleteMountTargetRequest) -> dict:
     out: dict = {}
     return out

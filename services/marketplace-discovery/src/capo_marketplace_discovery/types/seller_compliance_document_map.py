@@ -13,7 +13,7 @@ SellerComplianceDocumentMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SellerComplianceDocumentMap:
+def _deserialize_json(data: dict) -> SellerComplianceDocumentMap:
     out: SellerComplianceDocumentMap = {}
     for key, value in data.items():
         if value is None:
@@ -21,7 +21,7 @@ def deserialize_json(data: dict) -> SellerComplianceDocumentMap:
         import capo_marketplace_discovery.types.seller_compliance_document_list
 
         out[key] = (
-            capo_marketplace_discovery.types.seller_compliance_document_list.deserialize_json(
+            capo_marketplace_discovery.types.seller_compliance_document_list._deserialize_json(
                 value
             )
         )

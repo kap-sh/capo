@@ -22,18 +22,18 @@ class EncryptionEntity(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: EncryptionEntity, parent: Element, tag: str) -> None:
+def _serialize_xml(value: EncryptionEntity, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "PublicKeyId").text = str(value["public_key_id"])
     SubElement(el, "ProviderId").text = str(value["provider_id"])
     import capo_cloudfront.types.field_patterns
 
-    capo_cloudfront.types.field_patterns.serialize_xml(
+    capo_cloudfront.types.field_patterns._serialize_xml(
         value["field_patterns"], el, "FieldPatterns"
     )
 
 
-def deserialize_xml(el: Element) -> EncryptionEntity:
+def _deserialize_xml(el: Element) -> EncryptionEntity:
     out: EncryptionEntity = {}  # type: ignore[typeddict-item]
     child_public_key_id = el.find("PublicKeyId")
     if child_public_key_id is not None:
@@ -49,7 +49,7 @@ def deserialize_xml(el: Element) -> EncryptionEntity:
     if child_field_patterns is not None:
         import capo_cloudfront.types.field_patterns
 
-        out["field_patterns"] = capo_cloudfront.types.field_patterns.deserialize_xml(
+        out["field_patterns"] = capo_cloudfront.types.field_patterns._deserialize_xml(
             child_field_patterns
         )
     else:

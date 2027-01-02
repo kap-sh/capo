@@ -41,7 +41,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.get_bucket_request_payment_output.GetBucketRequestPaymentOutput:
-    out: capo_s3.types.get_bucket_request_payment_output.GetBucketRequestPaymentOutput = capo_s3.types.get_bucket_request_payment_output.deserialize_xml(
+    out: capo_s3.types.get_bucket_request_payment_output.GetBucketRequestPaymentOutput = capo_s3.types.get_bucket_request_payment_output._deserialize_xml(
         fromstring(response.read())
     )
     return out
@@ -50,7 +50,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.get_bucket_request_payment_output.GetBucketRequestPaymentOutput:
-    out: capo_s3.types.get_bucket_request_payment_output.GetBucketRequestPaymentOutput = capo_s3.types.get_bucket_request_payment_output.deserialize_xml(
+    out: capo_s3.types.get_bucket_request_payment_output.GetBucketRequestPaymentOutput = capo_s3.types.get_bucket_request_payment_output._deserialize_xml(
         fromstring(await response.aread())
     )
     return out

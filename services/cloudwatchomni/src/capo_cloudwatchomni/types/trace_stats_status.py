@@ -11,5 +11,5 @@ TraceStatsStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> TraceStatsStatus:
+def _deserialize_cbor(data: str) -> TraceStatsStatus:
     return cast(TraceStatsStatus, data)

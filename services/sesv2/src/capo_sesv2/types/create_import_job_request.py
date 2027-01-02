@@ -17,16 +17,16 @@ class CreateImportJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateImportJobRequest) -> dict:
+def _serialize_json(value: CreateImportJobRequest) -> dict:
     out: dict = {}
     import capo_sesv2.types.import_destination
 
-    out["ImportDestination"] = capo_sesv2.types.import_destination.serialize_json(
+    out["ImportDestination"] = capo_sesv2.types.import_destination._serialize_json(
         value["import_destination"]
     )
     import capo_sesv2.types.import_data_source
 
-    out["ImportDataSource"] = capo_sesv2.types.import_data_source.serialize_json(
+    out["ImportDataSource"] = capo_sesv2.types.import_data_source._serialize_json(
         value["import_data_source"]
     )
     return out

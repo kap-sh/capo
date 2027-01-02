@@ -19,7 +19,7 @@ class AssessmentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssessmentSummary:
+def _deserialize_json(data: dict) -> AssessmentSummary:
     out: AssessmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("summary") is not None:
         out["summary"] = data["summary"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> AssessmentSummary:
         import capo_resiliencehub.types.assessment_risk_recommendation_list
 
         out["risk_recommendations"] = (
-            capo_resiliencehub.types.assessment_risk_recommendation_list.deserialize_json(
+            capo_resiliencehub.types.assessment_risk_recommendation_list._deserialize_json(
                 data["riskRecommendations"]
             )
         )

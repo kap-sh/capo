@@ -92,13 +92,13 @@ class XavcSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: XavcSettings) -> dict:
+def _serialize_json(value: XavcSettings) -> dict:
     out: dict = {}
     if "adaptive_quantization" in value:
         import capo_mediaconvert.types.xavc_adaptive_quantization
 
         out["adaptiveQuantization"] = (
-            capo_mediaconvert.types.xavc_adaptive_quantization.serialize_json(
+            capo_mediaconvert.types.xavc_adaptive_quantization._serialize_json(
                 value["adaptive_quantization"]
             )
         )
@@ -106,7 +106,7 @@ def serialize_json(value: XavcSettings) -> dict:
         import capo_mediaconvert.types.xavc_entropy_encoding
 
         out["entropyEncoding"] = (
-            capo_mediaconvert.types.xavc_entropy_encoding.serialize_json(
+            capo_mediaconvert.types.xavc_entropy_encoding._serialize_json(
                 value["entropy_encoding"]
             )
         )
@@ -114,7 +114,7 @@ def serialize_json(value: XavcSettings) -> dict:
         import capo_mediaconvert.types.xavc_framerate_control
 
         out["framerateControl"] = (
-            capo_mediaconvert.types.xavc_framerate_control.serialize_json(
+            capo_mediaconvert.types.xavc_framerate_control._serialize_json(
                 value["framerate_control"]
             )
         )
@@ -122,7 +122,7 @@ def serialize_json(value: XavcSettings) -> dict:
         import capo_mediaconvert.types.xavc_framerate_conversion_algorithm
 
         out["framerateConversionAlgorithm"] = (
-            capo_mediaconvert.types.xavc_framerate_conversion_algorithm.serialize_json(
+            capo_mediaconvert.types.xavc_framerate_conversion_algorithm._serialize_json(
                 value["framerate_conversion_algorithm"]
             )
         )
@@ -134,20 +134,20 @@ def serialize_json(value: XavcSettings) -> dict:
         import capo_mediaconvert.types.__list_of_frame_metric_type
 
         out["perFrameMetrics"] = (
-            capo_mediaconvert.types.__list_of_frame_metric_type.serialize_json(
+            capo_mediaconvert.types.__list_of_frame_metric_type._serialize_json(
                 value["per_frame_metrics"]
             )
         )
     if "profile" in value:
         import capo_mediaconvert.types.xavc_profile
 
-        out["profile"] = capo_mediaconvert.types.xavc_profile.serialize_json(
+        out["profile"] = capo_mediaconvert.types.xavc_profile._serialize_json(
             value["profile"]
         )
     if "slow_pal" in value:
         import capo_mediaconvert.types.xavc_slow_pal
 
-        out["slowPal"] = capo_mediaconvert.types.xavc_slow_pal.serialize_json(
+        out["slowPal"] = capo_mediaconvert.types.xavc_slow_pal._serialize_json(
             value["slow_pal"]
         )
     if "softness" in value:
@@ -156,7 +156,7 @@ def serialize_json(value: XavcSettings) -> dict:
         import capo_mediaconvert.types.xavc_spatial_adaptive_quantization
 
         out["spatialAdaptiveQuantization"] = (
-            capo_mediaconvert.types.xavc_spatial_adaptive_quantization.serialize_json(
+            capo_mediaconvert.types.xavc_spatial_adaptive_quantization._serialize_json(
                 value["spatial_adaptive_quantization"]
             )
         )
@@ -164,7 +164,7 @@ def serialize_json(value: XavcSettings) -> dict:
         import capo_mediaconvert.types.xavc_temporal_adaptive_quantization
 
         out["temporalAdaptiveQuantization"] = (
-            capo_mediaconvert.types.xavc_temporal_adaptive_quantization.serialize_json(
+            capo_mediaconvert.types.xavc_temporal_adaptive_quantization._serialize_json(
                 value["temporal_adaptive_quantization"]
             )
         )
@@ -172,7 +172,7 @@ def serialize_json(value: XavcSettings) -> dict:
         import capo_mediaconvert.types.xavc4k_intra_cbg_profile_settings
 
         out["xavc4kIntraCbgProfileSettings"] = (
-            capo_mediaconvert.types.xavc4k_intra_cbg_profile_settings.serialize_json(
+            capo_mediaconvert.types.xavc4k_intra_cbg_profile_settings._serialize_json(
                 value["xavc4k_intra_cbg_profile_settings"]
             )
         )
@@ -180,7 +180,7 @@ def serialize_json(value: XavcSettings) -> dict:
         import capo_mediaconvert.types.xavc4k_intra_vbr_profile_settings
 
         out["xavc4kIntraVbrProfileSettings"] = (
-            capo_mediaconvert.types.xavc4k_intra_vbr_profile_settings.serialize_json(
+            capo_mediaconvert.types.xavc4k_intra_vbr_profile_settings._serialize_json(
                 value["xavc4k_intra_vbr_profile_settings"]
             )
         )
@@ -188,7 +188,7 @@ def serialize_json(value: XavcSettings) -> dict:
         import capo_mediaconvert.types.xavc4k_profile_settings
 
         out["xavc4kProfileSettings"] = (
-            capo_mediaconvert.types.xavc4k_profile_settings.serialize_json(
+            capo_mediaconvert.types.xavc4k_profile_settings._serialize_json(
                 value["xavc4k_profile_settings"]
             )
         )
@@ -196,7 +196,7 @@ def serialize_json(value: XavcSettings) -> dict:
         import capo_mediaconvert.types.xavc_hd_intra_cbg_profile_settings
 
         out["xavcHdIntraCbgProfileSettings"] = (
-            capo_mediaconvert.types.xavc_hd_intra_cbg_profile_settings.serialize_json(
+            capo_mediaconvert.types.xavc_hd_intra_cbg_profile_settings._serialize_json(
                 value["xavc_hd_intra_cbg_profile_settings"]
             )
         )
@@ -204,20 +204,20 @@ def serialize_json(value: XavcSettings) -> dict:
         import capo_mediaconvert.types.xavc_hd_profile_settings
 
         out["xavcHdProfileSettings"] = (
-            capo_mediaconvert.types.xavc_hd_profile_settings.serialize_json(
+            capo_mediaconvert.types.xavc_hd_profile_settings._serialize_json(
                 value["xavc_hd_profile_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> XavcSettings:
+def _deserialize_json(data: dict) -> XavcSettings:
     out: XavcSettings = {}  # type: ignore[typeddict-item]
     if data.get("adaptiveQuantization") is not None:
         import capo_mediaconvert.types.xavc_adaptive_quantization
 
         out["adaptive_quantization"] = (
-            capo_mediaconvert.types.xavc_adaptive_quantization.deserialize_json(
+            capo_mediaconvert.types.xavc_adaptive_quantization._deserialize_json(
                 data["adaptiveQuantization"]
             )
         )
@@ -225,7 +225,7 @@ def deserialize_json(data: dict) -> XavcSettings:
         import capo_mediaconvert.types.xavc_entropy_encoding
 
         out["entropy_encoding"] = (
-            capo_mediaconvert.types.xavc_entropy_encoding.deserialize_json(
+            capo_mediaconvert.types.xavc_entropy_encoding._deserialize_json(
                 data["entropyEncoding"]
             )
         )
@@ -233,7 +233,7 @@ def deserialize_json(data: dict) -> XavcSettings:
         import capo_mediaconvert.types.xavc_framerate_control
 
         out["framerate_control"] = (
-            capo_mediaconvert.types.xavc_framerate_control.deserialize_json(
+            capo_mediaconvert.types.xavc_framerate_control._deserialize_json(
                 data["framerateControl"]
             )
         )
@@ -241,7 +241,7 @@ def deserialize_json(data: dict) -> XavcSettings:
         import capo_mediaconvert.types.xavc_framerate_conversion_algorithm
 
         out["framerate_conversion_algorithm"] = (
-            capo_mediaconvert.types.xavc_framerate_conversion_algorithm.deserialize_json(
+            capo_mediaconvert.types.xavc_framerate_conversion_algorithm._deserialize_json(
                 data["framerateConversionAlgorithm"]
             )
         )
@@ -253,20 +253,20 @@ def deserialize_json(data: dict) -> XavcSettings:
         import capo_mediaconvert.types.__list_of_frame_metric_type
 
         out["per_frame_metrics"] = (
-            capo_mediaconvert.types.__list_of_frame_metric_type.deserialize_json(
+            capo_mediaconvert.types.__list_of_frame_metric_type._deserialize_json(
                 data["perFrameMetrics"]
             )
         )
     if data.get("profile") is not None:
         import capo_mediaconvert.types.xavc_profile
 
-        out["profile"] = capo_mediaconvert.types.xavc_profile.deserialize_json(
+        out["profile"] = capo_mediaconvert.types.xavc_profile._deserialize_json(
             data["profile"]
         )
     if data.get("slowPal") is not None:
         import capo_mediaconvert.types.xavc_slow_pal
 
-        out["slow_pal"] = capo_mediaconvert.types.xavc_slow_pal.deserialize_json(
+        out["slow_pal"] = capo_mediaconvert.types.xavc_slow_pal._deserialize_json(
             data["slowPal"]
         )
     if data.get("softness") is not None:
@@ -275,7 +275,7 @@ def deserialize_json(data: dict) -> XavcSettings:
         import capo_mediaconvert.types.xavc_spatial_adaptive_quantization
 
         out["spatial_adaptive_quantization"] = (
-            capo_mediaconvert.types.xavc_spatial_adaptive_quantization.deserialize_json(
+            capo_mediaconvert.types.xavc_spatial_adaptive_quantization._deserialize_json(
                 data["spatialAdaptiveQuantization"]
             )
         )
@@ -283,7 +283,7 @@ def deserialize_json(data: dict) -> XavcSettings:
         import capo_mediaconvert.types.xavc_temporal_adaptive_quantization
 
         out["temporal_adaptive_quantization"] = (
-            capo_mediaconvert.types.xavc_temporal_adaptive_quantization.deserialize_json(
+            capo_mediaconvert.types.xavc_temporal_adaptive_quantization._deserialize_json(
                 data["temporalAdaptiveQuantization"]
             )
         )
@@ -291,7 +291,7 @@ def deserialize_json(data: dict) -> XavcSettings:
         import capo_mediaconvert.types.xavc4k_intra_cbg_profile_settings
 
         out["xavc4k_intra_cbg_profile_settings"] = (
-            capo_mediaconvert.types.xavc4k_intra_cbg_profile_settings.deserialize_json(
+            capo_mediaconvert.types.xavc4k_intra_cbg_profile_settings._deserialize_json(
                 data["xavc4kIntraCbgProfileSettings"]
             )
         )
@@ -299,7 +299,7 @@ def deserialize_json(data: dict) -> XavcSettings:
         import capo_mediaconvert.types.xavc4k_intra_vbr_profile_settings
 
         out["xavc4k_intra_vbr_profile_settings"] = (
-            capo_mediaconvert.types.xavc4k_intra_vbr_profile_settings.deserialize_json(
+            capo_mediaconvert.types.xavc4k_intra_vbr_profile_settings._deserialize_json(
                 data["xavc4kIntraVbrProfileSettings"]
             )
         )
@@ -307,7 +307,7 @@ def deserialize_json(data: dict) -> XavcSettings:
         import capo_mediaconvert.types.xavc4k_profile_settings
 
         out["xavc4k_profile_settings"] = (
-            capo_mediaconvert.types.xavc4k_profile_settings.deserialize_json(
+            capo_mediaconvert.types.xavc4k_profile_settings._deserialize_json(
                 data["xavc4kProfileSettings"]
             )
         )
@@ -315,7 +315,7 @@ def deserialize_json(data: dict) -> XavcSettings:
         import capo_mediaconvert.types.xavc_hd_intra_cbg_profile_settings
 
         out["xavc_hd_intra_cbg_profile_settings"] = (
-            capo_mediaconvert.types.xavc_hd_intra_cbg_profile_settings.deserialize_json(
+            capo_mediaconvert.types.xavc_hd_intra_cbg_profile_settings._deserialize_json(
                 data["xavcHdIntraCbgProfileSettings"]
             )
         )
@@ -323,7 +323,7 @@ def deserialize_json(data: dict) -> XavcSettings:
         import capo_mediaconvert.types.xavc_hd_profile_settings
 
         out["xavc_hd_profile_settings"] = (
-            capo_mediaconvert.types.xavc_hd_profile_settings.deserialize_json(
+            capo_mediaconvert.types.xavc_hd_profile_settings._deserialize_json(
                 data["xavcHdProfileSettings"]
             )
         )

@@ -23,7 +23,7 @@ class KafkaExporterConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KafkaExporterConfiguration) -> dict:
+def _serialize_json(value: KafkaExporterConfiguration) -> dict:
     out: dict = {}
     out["clusterArn"] = value["cluster_arn"]
     if "topic_filter" in value:
@@ -33,7 +33,7 @@ def serialize_json(value: KafkaExporterConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> KafkaExporterConfiguration:
+def _deserialize_json(data: dict) -> KafkaExporterConfiguration:
     out: KafkaExporterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("clusterArn") is not None:
         out["cluster_arn"] = data["clusterArn"]

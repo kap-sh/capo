@@ -20,7 +20,7 @@ class RegistrationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegistrationConfig) -> dict:
+def _serialize_json(value: RegistrationConfig) -> dict:
     out: dict = {}
     if "template_body" in value:
         out["templateBody"] = value["template_body"]
@@ -31,7 +31,7 @@ def serialize_json(value: RegistrationConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RegistrationConfig:
+def _deserialize_json(data: dict) -> RegistrationConfig:
     out: RegistrationConfig = {}  # type: ignore[typeddict-item]
     if data.get("templateBody") is not None:
         out["template_body"] = data["templateBody"]

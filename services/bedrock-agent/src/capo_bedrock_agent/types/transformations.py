@@ -11,21 +11,21 @@ Transformations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Transformations) -> list:
+def _serialize_json(value: Transformations) -> list:
     import capo_bedrock_agent.types.transformation
 
     out: list = []
     for item in value:
-        out.append(capo_bedrock_agent.types.transformation.serialize_json(item))
+        out.append(capo_bedrock_agent.types.transformation._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> Transformations:
+def _deserialize_json(data: list) -> Transformations:
     import capo_bedrock_agent.types.transformation
 
     out: Transformations = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock_agent.types.transformation.deserialize_json(item))
+        out.append(capo_bedrock_agent.types.transformation._deserialize_json(item))
     return out

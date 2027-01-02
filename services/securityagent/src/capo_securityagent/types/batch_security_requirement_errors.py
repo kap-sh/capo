@@ -11,7 +11,7 @@ BatchSecurityRequirementErrors: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchSecurityRequirementErrors:
+def _deserialize_json(data: list) -> BatchSecurityRequirementErrors:
     import capo_securityagent.types.batch_security_requirement_error
 
     out: BatchSecurityRequirementErrors = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchSecurityRequirementErrors:
         if item is None:
             continue
         out.append(
-            capo_securityagent.types.batch_security_requirement_error.deserialize_json(
+            capo_securityagent.types.batch_security_requirement_error._deserialize_json(
                 item
             )
         )

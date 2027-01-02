@@ -91,11 +91,11 @@ class HeadObjectRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: HeadObjectRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: HeadObjectRequest, parent: Element, tag: str) -> None:
     SubElement(parent, tag)
 
 
-def redact_sensitive(value: HeadObjectRequest) -> dict[str, Any]:
+def _redact_sensitive(value: HeadObjectRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sse_customer_key" in value:
         out["sse_customer_key"] = "*** Sensitive Data Redacted ***"

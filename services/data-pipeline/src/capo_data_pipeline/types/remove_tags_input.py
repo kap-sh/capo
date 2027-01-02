@@ -17,12 +17,12 @@ class RemoveTagsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemoveTagsInput) -> dict:
+def _serialize_aws_json_1_1(value: RemoveTagsInput) -> dict:
     out: dict = {}
     out["pipelineId"] = value["pipeline_id"]
     import capo_data_pipeline.types.string_list
 
-    out["tagKeys"] = capo_data_pipeline.types.string_list.serialize_aws_json_1_1(
+    out["tagKeys"] = capo_data_pipeline.types.string_list._serialize_aws_json_1_1(
         value["tag_keys"]
     )
     return out

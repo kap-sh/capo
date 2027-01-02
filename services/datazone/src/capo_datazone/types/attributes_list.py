@@ -11,5 +11,5 @@ AttributesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributesList) -> list:
+def _serialize_json(value: AttributesList) -> list:
     return list(value)

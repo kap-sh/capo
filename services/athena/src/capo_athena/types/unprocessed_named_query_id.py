@@ -20,7 +20,7 @@ class UnprocessedNamedQueryId(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UnprocessedNamedQueryId:
+def _deserialize_json(data: dict) -> UnprocessedNamedQueryId:
     out: UnprocessedNamedQueryId = {}  # type: ignore[typeddict-item]
     if data.get("NamedQueryId") is not None:
         out["named_query_id"] = data["NamedQueryId"]

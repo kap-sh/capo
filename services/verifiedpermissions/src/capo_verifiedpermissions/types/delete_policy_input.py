@@ -17,7 +17,7 @@ class DeletePolicyInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeletePolicyInput) -> dict:
+def _serialize_aws_json_1_0(value: DeletePolicyInput) -> dict:
     out: dict = {}
     out["policyStoreId"] = value["policy_store_id"]
     out["policyId"] = value["policy_id"]

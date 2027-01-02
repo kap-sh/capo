@@ -24,7 +24,7 @@ class ListResourcesAssociatedToCustomLineItemOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListResourcesAssociatedToCustomLineItemOutput:
+def _deserialize_json(data: dict) -> ListResourcesAssociatedToCustomLineItemOutput:
     out: ListResourcesAssociatedToCustomLineItemOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> ListResourcesAssociatedToCustomLineItemOutpu
         import capo_billingconductor.types.list_resources_associated_to_custom_line_item_response_list
 
         out["associated_resources"] = (
-            capo_billingconductor.types.list_resources_associated_to_custom_line_item_response_list.deserialize_json(
+            capo_billingconductor.types.list_resources_associated_to_custom_line_item_response_list._deserialize_json(
                 data["AssociatedResources"]
             )
         )

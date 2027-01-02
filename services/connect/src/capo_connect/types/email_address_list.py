@@ -11,21 +11,21 @@ EmailAddressList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EmailAddressList:
+def _deserialize_json(data: list) -> EmailAddressList:
     import capo_connect.types.email_address_metadata
 
     out: EmailAddressList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.email_address_metadata.deserialize_json(item))
+        out.append(capo_connect.types.email_address_metadata._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: EmailAddressList) -> list[Any]:
+def _redact_sensitive(value: EmailAddressList) -> list[Any]:
     import capo_connect.types.email_address_metadata
 
     return [
-        capo_connect.types.email_address_metadata.redact_sensitive(item)
+        capo_connect.types.email_address_metadata._redact_sensitive(item)
         for item in value
     ]

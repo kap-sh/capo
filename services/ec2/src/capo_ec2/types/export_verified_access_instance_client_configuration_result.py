@@ -35,7 +35,7 @@ class ExportVerifiedAccessInstanceClientConfigurationResult(TypedDict, closed=Tr
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> ExportVerifiedAccessInstanceClientConfigurationResult:
     out: ExportVerifiedAccessInstanceClientConfigurationResult = {}  # type: ignore[typeddict-item]
@@ -55,7 +55,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.device_trust_provider_type_list
 
         out["device_trust_providers"] = (
-            capo_ec2.types.device_trust_provider_type_list.deserialize_ec2_query(
+            capo_ec2.types.device_trust_provider_type_list._deserialize_ec2_query(
                 child_device_trust_providers
             )
         )
@@ -64,7 +64,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.verified_access_instance_user_trust_provider_client_configuration
 
         out["user_trust_provider"] = (
-            capo_ec2.types.verified_access_instance_user_trust_provider_client_configuration.deserialize_ec2_query(
+            capo_ec2.types.verified_access_instance_user_trust_provider_client_configuration._deserialize_ec2_query(
                 child_user_trust_provider
             )
         )
@@ -73,14 +73,14 @@ def deserialize_ec2_query(
         import capo_ec2.types.verified_access_instance_open_vpn_client_configuration_list
 
         out["open_vpn_configurations"] = (
-            capo_ec2.types.verified_access_instance_open_vpn_client_configuration_list.deserialize_ec2_query(
+            capo_ec2.types.verified_access_instance_open_vpn_client_configuration_list._deserialize_ec2_query(
                 child_open_vpn_configurations
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: ExportVerifiedAccessInstanceClientConfigurationResult,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -88,7 +88,7 @@ def redact_sensitive(
         import capo_ec2.types.verified_access_instance_user_trust_provider_client_configuration
 
         out["user_trust_provider"] = (
-            capo_ec2.types.verified_access_instance_user_trust_provider_client_configuration.redact_sensitive(
+            capo_ec2.types.verified_access_instance_user_trust_provider_client_configuration._redact_sensitive(
                 value["user_trust_provider"]
             )
         )

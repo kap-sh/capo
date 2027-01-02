@@ -14,23 +14,23 @@ class KPIVisualStandardLayout(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KPIVisualStandardLayout) -> dict:
+def _serialize_json(value: KPIVisualStandardLayout) -> dict:
     out: dict = {}
     import capo_quicksight.types.kpi_visual_standard_layout_type
 
-    out["Type"] = capo_quicksight.types.kpi_visual_standard_layout_type.serialize_json(
+    out["Type"] = capo_quicksight.types.kpi_visual_standard_layout_type._serialize_json(
         value["type"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> KPIVisualStandardLayout:
+def _deserialize_json(data: dict) -> KPIVisualStandardLayout:
     out: KPIVisualStandardLayout = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_quicksight.types.kpi_visual_standard_layout_type
 
         out["type"] = (
-            capo_quicksight.types.kpi_visual_standard_layout_type.deserialize_json(
+            capo_quicksight.types.kpi_visual_standard_layout_type._deserialize_json(
                 data["Type"]
             )
         )

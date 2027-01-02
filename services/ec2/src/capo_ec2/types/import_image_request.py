@@ -57,7 +57,7 @@ class ImportImageRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ImportImageRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -66,7 +66,7 @@ def serialize_ec2_query(
     if "client_data" in value:
         import capo_ec2.types.client_data
 
-        capo_ec2.types.client_data.serialize_ec2_query(
+        capo_ec2.types.client_data._serialize_ec2_query(
             value["client_data"], pairs, f"{key_prefix}ClientData"
         )
     if "client_token" in value:
@@ -76,7 +76,7 @@ def serialize_ec2_query(
     if "disk_containers" in value:
         import capo_ec2.types.image_disk_container_list
 
-        capo_ec2.types.image_disk_container_list.serialize_ec2_query(
+        capo_ec2.types.image_disk_container_list._serialize_ec2_query(
             value["disk_containers"], pairs, f"{key_prefix}DiskContainer"
         )
     if "dry_run" in value:
@@ -98,13 +98,13 @@ def serialize_ec2_query(
     if "license_specifications" in value:
         import capo_ec2.types.import_image_license_specification_list_request
 
-        capo_ec2.types.import_image_license_specification_list_request.serialize_ec2_query(
+        capo_ec2.types.import_image_license_specification_list_request._serialize_ec2_query(
             value["license_specifications"], pairs, f"{key_prefix}LicenseSpecifications"
         )
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
     if "usage_operation" in value:
@@ -112,18 +112,18 @@ def serialize_ec2_query(
     if "boot_mode" in value:
         import capo_ec2.types.boot_mode_values
 
-        capo_ec2.types.boot_mode_values.serialize_ec2_query(
+        capo_ec2.types.boot_mode_values._serialize_ec2_query(
             value["boot_mode"], pairs, f"{key_prefix}BootMode"
         )
 
 
-def redact_sensitive(value: ImportImageRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ImportImageRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "disk_containers" in value:
         import capo_ec2.types.image_disk_container_list
 
         out["disk_containers"] = (
-            capo_ec2.types.image_disk_container_list.redact_sensitive(
+            capo_ec2.types.image_disk_container_list._redact_sensitive(
                 value["disk_containers"]
             )
         )

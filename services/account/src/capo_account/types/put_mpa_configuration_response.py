@@ -20,7 +20,7 @@ class PutMpaConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutMpaConfigurationResponse:
+def _deserialize_json(data: dict) -> PutMpaConfigurationResponse:
     out: PutMpaConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("CurrentTeamSessionArn") is not None:
         out["current_team_session_arn"] = data["CurrentTeamSessionArn"]

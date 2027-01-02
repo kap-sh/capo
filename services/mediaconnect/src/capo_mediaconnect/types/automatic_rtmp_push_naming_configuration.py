@@ -8,11 +8,11 @@ class AutomaticRtmpPushNamingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomaticRtmpPushNamingConfiguration) -> dict:
+def _serialize_json(value: AutomaticRtmpPushNamingConfiguration) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> AutomaticRtmpPushNamingConfiguration:
+def _deserialize_json(data: dict) -> AutomaticRtmpPushNamingConfiguration:
     out: AutomaticRtmpPushNamingConfiguration = {}  # type: ignore[typeddict-item]
     return out

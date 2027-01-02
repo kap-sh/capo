@@ -11,21 +11,21 @@ SessionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SessionSummaryList:
+def _deserialize_json(data: list) -> SessionSummaryList:
     import capo_workspaces_web.types.session_summary
 
     out: SessionSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_workspaces_web.types.session_summary.deserialize_json(item))
+        out.append(capo_workspaces_web.types.session_summary._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: SessionSummaryList) -> list[Any]:
+def _redact_sensitive(value: SessionSummaryList) -> list[Any]:
     import capo_workspaces_web.types.session_summary
 
     return [
-        capo_workspaces_web.types.session_summary.redact_sensitive(item)
+        capo_workspaces_web.types.session_summary._redact_sensitive(item)
         for item in value
     ]

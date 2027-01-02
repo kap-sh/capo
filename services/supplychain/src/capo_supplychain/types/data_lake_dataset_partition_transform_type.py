@@ -12,9 +12,9 @@ DataLakeDatasetPartitionTransformType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLakeDatasetPartitionTransformType) -> str:
+def _serialize_json(value: DataLakeDatasetPartitionTransformType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataLakeDatasetPartitionTransformType:
+def _deserialize_json(data: str) -> DataLakeDatasetPartitionTransformType:
     return cast(DataLakeDatasetPartitionTransformType, data)

@@ -26,7 +26,7 @@ class InvalidParameterException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InvalidParameterException_:
+def _deserialize_aws_json_1_1(data: dict) -> InvalidParameterException_:
     out: InvalidParameterException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> InvalidParameterException_:
         import capo_shield.types.validation_exception_reason
 
         out["reason"] = (
-            capo_shield.types.validation_exception_reason.deserialize_aws_json_1_1(
+            capo_shield.types.validation_exception_reason._deserialize_aws_json_1_1(
                 data["reason"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> InvalidParameterException_:
         import capo_shield.types.validation_exception_field_list
 
         out["fields"] = (
-            capo_shield.types.validation_exception_field_list.deserialize_aws_json_1_1(
+            capo_shield.types.validation_exception_field_list._deserialize_aws_json_1_1(
                 data["fields"]
             )
         )
@@ -50,21 +50,21 @@ def deserialize_aws_json_1_1(data: dict) -> InvalidParameterException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> InvalidParameterException_:
+def _deserialize_cbor(data: dict) -> InvalidParameterException_:
     out: InvalidParameterException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
     if data.get("reason") is not None:
         import capo_shield.types.validation_exception_reason
 
-        out["reason"] = capo_shield.types.validation_exception_reason.deserialize_cbor(
+        out["reason"] = capo_shield.types.validation_exception_reason._deserialize_cbor(
             data["reason"]
         )
     if data.get("fields") is not None:
         import capo_shield.types.validation_exception_field_list
 
         out["fields"] = (
-            capo_shield.types.validation_exception_field_list.deserialize_cbor(
+            capo_shield.types.validation_exception_field_list._deserialize_cbor(
                 data["fields"]
             )
         )
@@ -94,13 +94,13 @@ class InvalidParameterException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidParameterException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)
 
     @classmethod
-    def from_cbor(
+    def _from_cbor(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidParameterException":
-        return cls(deserialize_cbor(data), message, response=response)
+        return cls(_deserialize_cbor(data), message, response=response)

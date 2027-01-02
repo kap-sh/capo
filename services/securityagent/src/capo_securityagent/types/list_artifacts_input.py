@@ -20,7 +20,7 @@ class ListArtifactsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListArtifactsInput) -> dict:
+def _serialize_json(value: ListArtifactsInput) -> dict:
     out: dict = {}
     out["agentSpaceId"] = value["agent_space_id"]
     if "next_token" in value:

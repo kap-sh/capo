@@ -17,11 +17,11 @@ class DeviceSelectionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeviceSelectionConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DeviceSelectionConfiguration) -> dict:
     out: dict = {}
     import capo_device_farm.types.device_filters
 
-    out["filters"] = capo_device_farm.types.device_filters.serialize_aws_json_1_1(
+    out["filters"] = capo_device_farm.types.device_filters._serialize_aws_json_1_1(
         value["filters"]
     )
     out["maxDevices"] = value["max_devices"]

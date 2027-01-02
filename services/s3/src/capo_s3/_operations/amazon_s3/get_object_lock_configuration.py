@@ -47,7 +47,9 @@ def handle_response(
     out: capo_s3.types.get_object_lock_configuration_output.GetObjectLockConfigurationOutput = {}  # type: ignore[typeddict-item]
     if payload:
         out["object_lock_configuration"] = (
-            capo_s3.types.object_lock_configuration.deserialize_xml(fromstring(payload))
+            capo_s3.types.object_lock_configuration._deserialize_xml(
+                fromstring(payload)
+            )
         )
     return out
 
@@ -61,7 +63,9 @@ async def async_handle_response(
     out: capo_s3.types.get_object_lock_configuration_output.GetObjectLockConfigurationOutput = {}  # type: ignore[typeddict-item]
     if payload:
         out["object_lock_configuration"] = (
-            capo_s3.types.object_lock_configuration.deserialize_xml(fromstring(payload))
+            capo_s3.types.object_lock_configuration._deserialize_xml(
+                fromstring(payload)
+            )
         )
     return out
 

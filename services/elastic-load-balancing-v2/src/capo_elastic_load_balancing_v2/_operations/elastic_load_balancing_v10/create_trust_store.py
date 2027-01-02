@@ -44,27 +44,27 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "CaCertificatesBundleNotFound":
-            raise capo_elastic_load_balancing_v2.errors.ca_certificates_bundle_not_found_exception.CaCertificatesBundleNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.ca_certificates_bundle_not_found_exception.CaCertificatesBundleNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "DuplicateTagKeys":
-            raise capo_elastic_load_balancing_v2.errors.duplicate_tag_keys_exception.DuplicateTagKeysException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.duplicate_tag_keys_exception.DuplicateTagKeysException._from_query(
                 error_el, message, response=response
             )
         case "DuplicateTrustStoreName":
-            raise capo_elastic_load_balancing_v2.errors.duplicate_trust_store_name_exception.DuplicateTrustStoreNameException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.duplicate_trust_store_name_exception.DuplicateTrustStoreNameException._from_query(
                 error_el, message, response=response
             )
         case "InvalidCaCertificatesBundle":
-            raise capo_elastic_load_balancing_v2.errors.invalid_ca_certificates_bundle_exception.InvalidCaCertificatesBundleException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.invalid_ca_certificates_bundle_exception.InvalidCaCertificatesBundleException._from_query(
                 error_el, message, response=response
             )
         case "TooManyTags":
-            raise capo_elastic_load_balancing_v2.errors.too_many_tags_exception.TooManyTagsException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.too_many_tags_exception.TooManyTagsException._from_query(
                 error_el, message, response=response
             )
         case "TooManyTrustStores":
-            raise capo_elastic_load_balancing_v2.errors.too_many_trust_stores_exception.TooManyTrustStoresException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.too_many_trust_stores_exception.TooManyTrustStoresException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -76,7 +76,7 @@ def handle_response(
 ) -> capo_elastic_load_balancing_v2.types.create_trust_store_output.CreateTrustStoreOutput:
     root = fromstring(response.read())
     result = root.find("CreateTrustStoreResult")
-    out: capo_elastic_load_balancing_v2.types.create_trust_store_output.CreateTrustStoreOutput = capo_elastic_load_balancing_v2.types.create_trust_store_output.deserialize_query(
+    out: capo_elastic_load_balancing_v2.types.create_trust_store_output.CreateTrustStoreOutput = capo_elastic_load_balancing_v2.types.create_trust_store_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -87,7 +87,7 @@ async def async_handle_response(
 ) -> capo_elastic_load_balancing_v2.types.create_trust_store_output.CreateTrustStoreOutput:
     root = fromstring(await response.aread())
     result = root.find("CreateTrustStoreResult")
-    out: capo_elastic_load_balancing_v2.types.create_trust_store_output.CreateTrustStoreOutput = capo_elastic_load_balancing_v2.types.create_trust_store_output.deserialize_query(
+    out: capo_elastic_load_balancing_v2.types.create_trust_store_output.CreateTrustStoreOutput = capo_elastic_load_balancing_v2.types.create_trust_store_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -141,7 +141,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateTrustStore"))
     pairs.append(("Version", "2015-12-01"))
-    capo_elastic_load_balancing_v2.types.create_trust_store_input.serialize_query(
+    capo_elastic_load_balancing_v2.types.create_trust_store_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

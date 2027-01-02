@@ -16,7 +16,7 @@ class OrgConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OrgConfiguration:
+def _deserialize_json(data: dict) -> OrgConfiguration:
     out: OrgConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AWSServiceAccessStatus") is not None:
         out["aws_service_access_status"] = data["AWSServiceAccessStatus"]

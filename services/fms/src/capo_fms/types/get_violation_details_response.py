@@ -14,13 +14,13 @@ class GetViolationDetailsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetViolationDetailsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetViolationDetailsResponse:
     out: GetViolationDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ViolationDetail") is not None:
         import capo_fms.types.violation_detail
 
         out["violation_detail"] = (
-            capo_fms.types.violation_detail.deserialize_aws_json_1_1(
+            capo_fms.types.violation_detail._deserialize_aws_json_1_1(
                 data["ViolationDetail"]
             )
         )
@@ -28,12 +28,12 @@ def deserialize_aws_json_1_1(data: dict) -> GetViolationDetailsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetViolationDetailsResponse:
+def _deserialize_cbor(data: dict) -> GetViolationDetailsResponse:
     out: GetViolationDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ViolationDetail") is not None:
         import capo_fms.types.violation_detail
 
-        out["violation_detail"] = capo_fms.types.violation_detail.deserialize_cbor(
+        out["violation_detail"] = capo_fms.types.violation_detail._deserialize_cbor(
             data["ViolationDetail"]
         )
     return out

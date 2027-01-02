@@ -8,6 +8,6 @@ class DeletePartitionIndexResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeletePartitionIndexResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeletePartitionIndexResponse:
     out: DeletePartitionIndexResponse = {}  # type: ignore[typeddict-item]
     return out

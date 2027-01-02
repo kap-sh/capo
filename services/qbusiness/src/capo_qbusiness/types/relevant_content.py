@@ -33,7 +33,7 @@ class RelevantContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RelevantContent:
+def _deserialize_json(data: dict) -> RelevantContent:
     out: RelevantContent = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:
         out["content"] = data["content"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> RelevantContent:
         import capo_qbusiness.types.document_attributes
 
         out["document_attributes"] = (
-            capo_qbusiness.types.document_attributes.deserialize_json(
+            capo_qbusiness.types.document_attributes._deserialize_json(
                 data["documentAttributes"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> RelevantContent:
         import capo_qbusiness.types.score_attributes
 
         out["score_attributes"] = (
-            capo_qbusiness.types.score_attributes.deserialize_json(
+            capo_qbusiness.types.score_attributes._deserialize_json(
                 data["scoreAttributes"]
             )
         )

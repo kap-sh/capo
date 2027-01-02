@@ -20,7 +20,7 @@ class UntagStreamInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UntagStreamInput) -> dict:
+def _serialize_json(value: UntagStreamInput) -> dict:
     out: dict = {}
     if "stream_arn" in value:
         out["StreamARN"] = value["stream_arn"]
@@ -28,7 +28,7 @@ def serialize_json(value: UntagStreamInput) -> dict:
         out["StreamName"] = value["stream_name"]
     import capo_kinesis_video.types.tag_key_list
 
-    out["TagKeyList"] = capo_kinesis_video.types.tag_key_list.serialize_json(
+    out["TagKeyList"] = capo_kinesis_video.types.tag_key_list._serialize_json(
         value["tag_key_list"]
     )
     return out

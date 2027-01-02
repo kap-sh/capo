@@ -40,7 +40,7 @@ class CreateAgentRuntimeEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAgentRuntimeEndpointResponse:
+def _deserialize_json(data: dict) -> CreateAgentRuntimeEndpointResponse:
     out: CreateAgentRuntimeEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("targetVersion") is not None:
         out["target_version"] = data["targetVersion"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> CreateAgentRuntimeEndpointResponse:
         import capo_bedrock_agentcore_control.types.agent_runtime_endpoint_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.agent_runtime_endpoint_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.agent_runtime_endpoint_status._deserialize_json(
                 data["status"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> CreateAgentRuntimeEndpointResponse:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> CreateAgentRuntimeEndpointResponse:
     return out
 
 
-def redact_sensitive(value: CreateAgentRuntimeEndpointResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAgentRuntimeEndpointResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "endpoint_name" in value:
         out["endpoint_name"] = "*** Sensitive Data Redacted ***"

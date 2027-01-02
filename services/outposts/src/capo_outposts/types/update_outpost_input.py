@@ -25,7 +25,7 @@ class UpdateOutpostInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateOutpostInput) -> dict:
+def _serialize_json(value: UpdateOutpostInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -35,7 +35,7 @@ def serialize_json(value: UpdateOutpostInput) -> dict:
         import capo_outposts.types.supported_hardware_type
 
         out["SupportedHardwareType"] = (
-            capo_outposts.types.supported_hardware_type.serialize_json(
+            capo_outposts.types.supported_hardware_type._serialize_json(
                 value["supported_hardware_type"]
             )
         )

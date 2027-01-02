@@ -28,7 +28,7 @@ class ClassifierEvaluationMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ClassifierEvaluationMetrics:
+def _deserialize_aws_json_1_1(data: dict) -> ClassifierEvaluationMetrics:
     out: ClassifierEvaluationMetrics = {}  # type: ignore[typeddict-item]
     if data.get("Accuracy") is not None:
         out["accuracy"] = float(data["Accuracy"])
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClassifierEvaluationMetrics:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ClassifierEvaluationMetrics:
+def _deserialize_cbor(data: dict) -> ClassifierEvaluationMetrics:
     out: ClassifierEvaluationMetrics = {}  # type: ignore[typeddict-item]
     if data.get("Accuracy") is not None:
         out["accuracy"] = float(data["Accuracy"])

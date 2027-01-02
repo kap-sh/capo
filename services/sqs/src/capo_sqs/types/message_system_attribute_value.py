@@ -25,26 +25,26 @@ class MessageSystemAttributeValue(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MessageSystemAttributeValue) -> dict:
+def _serialize_aws_json_1_0(value: MessageSystemAttributeValue) -> dict:
     out: dict = {}
     if "string_value" in value:
         out["StringValue"] = value["string_value"]
     if "binary_value" in value:
         import capo_sqs.types.binary
 
-        out["BinaryValue"] = capo_sqs.types.binary.serialize_aws_json_1_0(
+        out["BinaryValue"] = capo_sqs.types.binary._serialize_aws_json_1_0(
             value["binary_value"]
         )
     if "string_list_values" in value:
         import capo_sqs.types.string_list
 
-        out["StringListValues"] = capo_sqs.types.string_list.serialize_aws_json_1_0(
+        out["StringListValues"] = capo_sqs.types.string_list._serialize_aws_json_1_0(
             value["string_list_values"]
         )
     if "binary_list_values" in value:
         import capo_sqs.types.binary_list
 
-        out["BinaryListValues"] = capo_sqs.types.binary_list.serialize_aws_json_1_0(
+        out["BinaryListValues"] = capo_sqs.types.binary_list._serialize_aws_json_1_0(
             value["binary_list_values"]
         )
     out["DataType"] = value["data_type"]

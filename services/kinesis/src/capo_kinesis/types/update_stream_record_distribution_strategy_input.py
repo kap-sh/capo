@@ -22,7 +22,7 @@ class UpdateStreamRecordDistributionStrategyInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateStreamRecordDistributionStrategyInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateStreamRecordDistributionStrategyInput) -> dict:
     out: dict = {}
     out["StreamARN"] = value["stream_arn"]
     if "stream_id" in value:
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: UpdateStreamRecordDistributionStrategyInput) -
     import capo_kinesis.types.record_distribution_strategy
 
     out["RecordDistributionStrategy"] = (
-        capo_kinesis.types.record_distribution_strategy.serialize_aws_json_1_1(
+        capo_kinesis.types.record_distribution_strategy._serialize_aws_json_1_1(
             value["record_distribution_strategy"]
         )
     )

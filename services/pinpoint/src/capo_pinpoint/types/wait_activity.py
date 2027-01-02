@@ -17,27 +17,27 @@ class WaitActivity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaitActivity) -> dict:
+def _serialize_json(value: WaitActivity) -> dict:
     out: dict = {}
     if "next_activity" in value:
         out["NextActivity"] = value["next_activity"]
     if "wait_time" in value:
         import capo_pinpoint.types.wait_time
 
-        out["WaitTime"] = capo_pinpoint.types.wait_time.serialize_json(
+        out["WaitTime"] = capo_pinpoint.types.wait_time._serialize_json(
             value["wait_time"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> WaitActivity:
+def _deserialize_json(data: dict) -> WaitActivity:
     out: WaitActivity = {}  # type: ignore[typeddict-item]
     if data.get("NextActivity") is not None:
         out["next_activity"] = data["NextActivity"]
     if data.get("WaitTime") is not None:
         import capo_pinpoint.types.wait_time
 
-        out["wait_time"] = capo_pinpoint.types.wait_time.deserialize_json(
+        out["wait_time"] = capo_pinpoint.types.wait_time._deserialize_json(
             data["WaitTime"]
         )
     return out

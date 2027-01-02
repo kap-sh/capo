@@ -25,7 +25,7 @@ class Insight(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Insight:
+def _deserialize_json(data: dict) -> Insight:
     out: Insight = {}  # type: ignore[typeddict-item]
     if data.get("InsightArn") is not None:
         out["insight_arn"] = data["InsightArn"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> Insight:
         import capo_securityhub.types.aws_security_finding_filters
 
         out["filters"] = (
-            capo_securityhub.types.aws_security_finding_filters.deserialize_json(
+            capo_securityhub.types.aws_security_finding_filters._deserialize_json(
                 data["Filters"]
             )
         )

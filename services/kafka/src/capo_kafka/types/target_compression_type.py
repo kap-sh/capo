@@ -13,9 +13,9 @@ TargetCompressionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetCompressionType) -> str:
+def _serialize_json(value: TargetCompressionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TargetCompressionType:
+def _deserialize_json(data: str) -> TargetCompressionType:
     return cast(TargetCompressionType, data)

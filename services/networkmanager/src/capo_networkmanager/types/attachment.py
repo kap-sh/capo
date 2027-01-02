@@ -98,7 +98,7 @@ class Attachment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Attachment:
+def _deserialize_json(data: dict) -> Attachment:
     out: Attachment = {}  # type: ignore[typeddict-item]
     if data.get("CoreNetworkId") is not None:
         out["core_network_id"] = data["CoreNetworkId"]
@@ -112,14 +112,14 @@ def deserialize_json(data: dict) -> Attachment:
         import capo_networkmanager.types.attachment_type
 
         out["attachment_type"] = (
-            capo_networkmanager.types.attachment_type.deserialize_json(
+            capo_networkmanager.types.attachment_type._deserialize_json(
                 data["AttachmentType"]
             )
         )
     if data.get("State") is not None:
         import capo_networkmanager.types.attachment_state
 
-        out["state"] = capo_networkmanager.types.attachment_state.deserialize_json(
+        out["state"] = capo_networkmanager.types.attachment_state._deserialize_json(
             data["State"]
         )
     if data.get("EdgeLocation") is not None:
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> Attachment:
         import capo_networkmanager.types.external_region_code_list
 
         out["edge_locations"] = (
-            capo_networkmanager.types.external_region_code_list.deserialize_json(
+            capo_networkmanager.types.external_region_code_list._deserialize_json(
                 data["EdgeLocations"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_json(data: dict) -> Attachment:
         import capo_networkmanager.types.nat_gateway_support_state
 
         out["nat_gateway_support"] = (
-            capo_networkmanager.types.nat_gateway_support_state.deserialize_json(
+            capo_networkmanager.types.nat_gateway_support_state._deserialize_json(
                 data["NatGatewaySupport"]
             )
         )
@@ -153,12 +153,12 @@ def deserialize_json(data: dict) -> Attachment:
     if data.get("Tags") is not None:
         import capo_networkmanager.types.tag_list
 
-        out["tags"] = capo_networkmanager.types.tag_list.deserialize_json(data["Tags"])
+        out["tags"] = capo_networkmanager.types.tag_list._deserialize_json(data["Tags"])
     if data.get("ProposedSegmentChange") is not None:
         import capo_networkmanager.types.proposed_segment_change
 
         out["proposed_segment_change"] = (
-            capo_networkmanager.types.proposed_segment_change.deserialize_json(
+            capo_networkmanager.types.proposed_segment_change._deserialize_json(
                 data["ProposedSegmentChange"]
             )
         )
@@ -166,27 +166,27 @@ def deserialize_json(data: dict) -> Attachment:
         import capo_networkmanager.types.proposed_network_function_group_change
 
         out["proposed_network_function_group_change"] = (
-            capo_networkmanager.types.proposed_network_function_group_change.deserialize_json(
+            capo_networkmanager.types.proposed_network_function_group_change._deserialize_json(
                 data["ProposedNetworkFunctionGroupChange"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_networkmanager.types.date_time
 
-        out["created_at"] = capo_networkmanager.types.date_time.deserialize_json(
+        out["created_at"] = capo_networkmanager.types.date_time._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_networkmanager.types.date_time
 
-        out["updated_at"] = capo_networkmanager.types.date_time.deserialize_json(
+        out["updated_at"] = capo_networkmanager.types.date_time._deserialize_json(
             data["UpdatedAt"]
         )
     if data.get("LastModificationErrors") is not None:
         import capo_networkmanager.types.attachment_error_list
 
         out["last_modification_errors"] = (
-            capo_networkmanager.types.attachment_error_list.deserialize_json(
+            capo_networkmanager.types.attachment_error_list._deserialize_json(
                 data["LastModificationErrors"]
             )
         )

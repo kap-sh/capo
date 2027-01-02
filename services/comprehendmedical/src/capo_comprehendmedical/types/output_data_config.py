@@ -17,7 +17,7 @@ class OutputDataConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OutputDataConfig) -> dict:
+def _serialize_aws_json_1_1(value: OutputDataConfig) -> dict:
     out: dict = {}
     out["S3Bucket"] = value["s3_bucket"]
     if "s3_key" in value:
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: OutputDataConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OutputDataConfig:
+def _deserialize_aws_json_1_1(data: dict) -> OutputDataConfig:
     out: OutputDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("S3Bucket") is not None:
         out["s3_bucket"] = data["S3Bucket"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> OutputDataConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OutputDataConfig) -> dict:
+def _serialize_cbor(value: OutputDataConfig) -> dict:
     out: dict = {}
     out["S3Bucket"] = value["s3_bucket"]
     if "s3_key" in value:
@@ -45,7 +45,7 @@ def serialize_cbor(value: OutputDataConfig) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> OutputDataConfig:
+def _deserialize_cbor(data: dict) -> OutputDataConfig:
     out: OutputDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("S3Bucket") is not None:
         out["s3_bucket"] = data["S3Bucket"]

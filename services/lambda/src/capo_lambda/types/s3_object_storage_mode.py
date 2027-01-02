@@ -10,5 +10,5 @@ S3ObjectStorageMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3ObjectStorageMode) -> str:
+def _serialize_json(value: S3ObjectStorageMode) -> str:
     return value

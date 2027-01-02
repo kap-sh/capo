@@ -11,12 +11,12 @@ UsageResourceResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UsageResourceResultList:
+def _deserialize_json(data: list) -> UsageResourceResultList:
     import capo_guardduty.types.usage_resource_result
 
     out: UsageResourceResultList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.usage_resource_result.deserialize_json(item))
+        out.append(capo_guardduty.types.usage_resource_result._deserialize_json(item))
     return out

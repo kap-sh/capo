@@ -23,14 +23,14 @@ class LineageSyncOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LineageSyncOutput:
+def _deserialize_json(data: dict) -> LineageSyncOutput:
     out: LineageSyncOutput = {}  # type: ignore[typeddict-item]
     if data.get("lineageJobId") is not None:
         out["lineage_job_id"] = data["lineageJobId"]
     if data.get("timezone") is not None:
         import capo_datazone.types.timezone
 
-        out["timezone"] = capo_datazone.types.timezone.deserialize_json(
+        out["timezone"] = capo_datazone.types.timezone._deserialize_json(
             data["timezone"]
         )
     if data.get("enabled") is not None:

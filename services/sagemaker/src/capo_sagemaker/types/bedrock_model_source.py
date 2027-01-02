@@ -19,7 +19,7 @@ class BedrockModelSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BedrockModelSource) -> dict:
+def _serialize_aws_json_1_1(value: BedrockModelSource) -> dict:
     out: dict = {}
     if "model_id" in value:
         out["ModelId"] = value["model_id"]
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(value: BedrockModelSource) -> dict:
         import capo_sagemaker.types.bedrock_request_metadata
 
         out["RequestMetadata"] = (
-            capo_sagemaker.types.bedrock_request_metadata.serialize_aws_json_1_1(
+            capo_sagemaker.types.bedrock_request_metadata._serialize_aws_json_1_1(
                 value["request_metadata"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BedrockModelSource:
+def _deserialize_aws_json_1_1(data: dict) -> BedrockModelSource:
     out: BedrockModelSource = {}  # type: ignore[typeddict-item]
     if data.get("ModelId") is not None:
         out["model_id"] = data["ModelId"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> BedrockModelSource:
         import capo_sagemaker.types.bedrock_request_metadata
 
         out["request_metadata"] = (
-            capo_sagemaker.types.bedrock_request_metadata.deserialize_aws_json_1_1(
+            capo_sagemaker.types.bedrock_request_metadata._deserialize_aws_json_1_1(
                 data["RequestMetadata"]
             )
         )

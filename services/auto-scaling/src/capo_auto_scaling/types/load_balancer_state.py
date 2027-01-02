@@ -22,7 +22,7 @@ class LoadBalancerState(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LoadBalancerState:
+def _deserialize_query(el: Element) -> LoadBalancerState:
     out: LoadBalancerState = {}  # type: ignore[typeddict-item]
     child_load_balancer_name = el.find("LoadBalancerName")
     if child_load_balancer_name is not None:

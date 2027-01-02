@@ -23,14 +23,14 @@ class ListSecurityPoliciesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListSecurityPoliciesRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListSecurityPoliciesRequest) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     if "resource" in value:
         import capo_opensearchserverless.types.resource_filter
 
         out["resource"] = (
-            capo_opensearchserverless.types.resource_filter.serialize_aws_json_1_0(
+            capo_opensearchserverless.types.resource_filter._serialize_aws_json_1_0(
                 value["resource"]
             )
         )

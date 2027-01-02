@@ -26,7 +26,7 @@ SyncMedia: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SyncMedia) -> dict:
+def _serialize_aws_json_1_1(value: SyncMedia) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SyncMedia: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: SyncMedia) -> dict:
         import capo_transcribe.types.media_bytes_blob
 
         return {
-            "MediaBytes": capo_transcribe.types.media_bytes_blob.serialize_aws_json_1_1(
+            "MediaBytes": capo_transcribe.types.media_bytes_blob._serialize_aws_json_1_1(
                 value["MediaBytes"]
             )
         }
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: SyncMedia) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SyncMedia) -> dict:
+def _serialize_cbor(value: SyncMedia) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SyncMedia: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -55,7 +55,7 @@ def serialize_cbor(value: SyncMedia) -> dict:
         import capo_transcribe.types.media_bytes_blob
 
         return {
-            "MediaBytes": capo_transcribe.types.media_bytes_blob.serialize_cbor(
+            "MediaBytes": capo_transcribe.types.media_bytes_blob._serialize_cbor(
                 value["MediaBytes"]
             )
         }

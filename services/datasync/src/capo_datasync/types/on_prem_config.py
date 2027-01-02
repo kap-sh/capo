@@ -14,23 +14,25 @@ class OnPremConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OnPremConfig) -> dict:
+def _serialize_aws_json_1_1(value: OnPremConfig) -> dict:
     out: dict = {}
     import capo_datasync.types.agent_arn_list
 
-    out["AgentArns"] = capo_datasync.types.agent_arn_list.serialize_aws_json_1_1(
+    out["AgentArns"] = capo_datasync.types.agent_arn_list._serialize_aws_json_1_1(
         value["agent_arns"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OnPremConfig:
+def _deserialize_aws_json_1_1(data: dict) -> OnPremConfig:
     out: OnPremConfig = {}  # type: ignore[typeddict-item]
     if data.get("AgentArns") is not None:
         import capo_datasync.types.agent_arn_list
 
-        out["agent_arns"] = capo_datasync.types.agent_arn_list.deserialize_aws_json_1_1(
-            data["AgentArns"]
+        out["agent_arns"] = (
+            capo_datasync.types.agent_arn_list._deserialize_aws_json_1_1(
+                data["AgentArns"]
+            )
         )
     else:
         out["agent_arns"] = []
@@ -38,22 +40,22 @@ def deserialize_aws_json_1_1(data: dict) -> OnPremConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OnPremConfig) -> dict:
+def _serialize_cbor(value: OnPremConfig) -> dict:
     out: dict = {}
     import capo_datasync.types.agent_arn_list
 
-    out["AgentArns"] = capo_datasync.types.agent_arn_list.serialize_cbor(
+    out["AgentArns"] = capo_datasync.types.agent_arn_list._serialize_cbor(
         value["agent_arns"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> OnPremConfig:
+def _deserialize_cbor(data: dict) -> OnPremConfig:
     out: OnPremConfig = {}  # type: ignore[typeddict-item]
     if data.get("AgentArns") is not None:
         import capo_datasync.types.agent_arn_list
 
-        out["agent_arns"] = capo_datasync.types.agent_arn_list.deserialize_cbor(
+        out["agent_arns"] = capo_datasync.types.agent_arn_list._deserialize_cbor(
             data["AgentArns"]
         )
     else:

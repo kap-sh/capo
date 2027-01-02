@@ -17,7 +17,7 @@ class SizeConstraintSetSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SizeConstraintSetSummary:
+def _deserialize_aws_json_1_1(data: dict) -> SizeConstraintSetSummary:
     out: SizeConstraintSetSummary = {}  # type: ignore[typeddict-item]
     if data.get("SizeConstraintSetId") is not None:
         out["size_constraint_set_id"] = data["SizeConstraintSetId"]

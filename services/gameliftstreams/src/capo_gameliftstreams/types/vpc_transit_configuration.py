@@ -19,13 +19,13 @@ class VpcTransitConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcTransitConfiguration) -> dict:
+def _serialize_json(value: VpcTransitConfiguration) -> dict:
     out: dict = {}
     out["VpcId"] = value["vpc_id"]
     import capo_gameliftstreams.types.ipv4_cidr_block_list
 
     out["Ipv4CidrBlocks"] = (
-        capo_gameliftstreams.types.ipv4_cidr_block_list.serialize_json(
+        capo_gameliftstreams.types.ipv4_cidr_block_list._serialize_json(
             value["ipv4_cidr_blocks"]
         )
     )

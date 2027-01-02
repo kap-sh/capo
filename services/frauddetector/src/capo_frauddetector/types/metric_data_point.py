@@ -20,7 +20,7 @@ class MetricDataPoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MetricDataPoint:
+def _deserialize_aws_json_1_1(data: dict) -> MetricDataPoint:
     out: MetricDataPoint = {}  # type: ignore[typeddict-item]
     if data.get("fpr") is not None:
         out["fpr"] = float(data["fpr"])

@@ -19,6 +19,6 @@ class DescribeActionConnectorPermissionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeActionConnectorPermissionsRequest) -> dict:
+def _serialize_json(value: DescribeActionConnectorPermissionsRequest) -> dict:
     out: dict = {}
     return out

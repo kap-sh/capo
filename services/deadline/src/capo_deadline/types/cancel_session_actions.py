@@ -13,12 +13,12 @@ CancelSessionActions: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CancelSessionActions:
+def _deserialize_json(data: dict) -> CancelSessionActions:
     out: CancelSessionActions = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_deadline.types.session_action_id_list
 
-        out[key] = capo_deadline.types.session_action_id_list.deserialize_json(value)
+        out[key] = capo_deadline.types.session_action_id_list._deserialize_json(value)
     return out

@@ -11,7 +11,7 @@ PredictiveScalingForecastTimestamps: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PredictiveScalingForecastTimestamps:
+def _deserialize_aws_json_1_1(data: list) -> PredictiveScalingForecastTimestamps:
     import capo_application_auto_scaling.types.timestamp_type
 
     out: PredictiveScalingForecastTimestamps = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> PredictiveScalingForecastTimestamps:
         if item is None:
             continue
         out.append(
-            capo_application_auto_scaling.types.timestamp_type.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.timestamp_type._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -16,14 +16,14 @@ class GetRandomPasswordResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetRandomPasswordResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetRandomPasswordResponse:
     out: GetRandomPasswordResponse = {}  # type: ignore[typeddict-item]
     if data.get("RandomPassword") is not None:
         out["random_password"] = data["RandomPassword"]
     return out
 
 
-def redact_sensitive(value: GetRandomPasswordResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetRandomPasswordResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "random_password" in value:
         out["random_password"] = "*** Sensitive Data Redacted ***"

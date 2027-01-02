@@ -67,7 +67,7 @@ class AgentProfileSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentProfileSummary:
+def _deserialize_json(data: dict) -> AgentProfileSummary:
     out: AgentProfileSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> AgentProfileSummary:
     if data.get("pillars") is not None:
         import capo_wellarchitected.types.pillars
 
-        out["pillars"] = capo_wellarchitected.types.pillars.deserialize_json(
+        out["pillars"] = capo_wellarchitected.types.pillars._deserialize_json(
             data["pillars"]
         )
     if data.get("deletionProtection") is not None:
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> AgentProfileSummary:
     if data.get("profileType") is not None:
         import capo_wellarchitected.types.profile_type
 
-        out["profile_type"] = capo_wellarchitected.types.profile_type.deserialize_json(
+        out["profile_type"] = capo_wellarchitected.types.profile_type._deserialize_json(
             data["profileType"]
         )
     if data.get("executionRoleArn") is not None:
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> AgentProfileSummary:
         import capo_wellarchitected.types.aggregation_configurations
 
         out["aggregation_configuration"] = (
-            capo_wellarchitected.types.aggregation_configurations.deserialize_json(
+            capo_wellarchitected.types.aggregation_configurations._deserialize_json(
                 data["aggregationConfiguration"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> AgentProfileSummary:
     if data.get("fieldErrors") is not None:
         import capo_wellarchitected.types.field_errors
 
-        out["field_errors"] = capo_wellarchitected.types.field_errors.deserialize_json(
+        out["field_errors"] = capo_wellarchitected.types.field_errors._deserialize_json(
             data["fieldErrors"]
         )
     if data.get("createdBy") is not None:
@@ -149,14 +149,14 @@ def deserialize_json(data: dict) -> AgentProfileSummary:
         import capo_wellarchitected.types.organizational_aggregation_configuration
 
         out["organizational_aggregation_configuration"] = (
-            capo_wellarchitected.types.organizational_aggregation_configuration.deserialize_json(
+            capo_wellarchitected.types.organizational_aggregation_configuration._deserialize_json(
                 data["organizationalAggregationConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AgentProfileSummary) -> dict[str, Any]:
+def _redact_sensitive(value: AgentProfileSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:
         out["display_name"] = "*** Sensitive Data Redacted ***"

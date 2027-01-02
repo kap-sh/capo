@@ -14,14 +14,14 @@ class EncryptionConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncryptionConfig) -> dict:
+def _serialize_json(value: EncryptionConfig) -> dict:
     out: dict = {}
     if "kms_key_arn" in value:
         out["kmsKeyArn"] = value["kms_key_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> EncryptionConfig:
+def _deserialize_json(data: dict) -> EncryptionConfig:
     out: EncryptionConfig = {}  # type: ignore[typeddict-item]
     if data.get("kmsKeyArn") is not None:
         out["kms_key_arn"] = data["kmsKeyArn"]

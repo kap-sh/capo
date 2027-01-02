@@ -19,13 +19,13 @@ class ListProjectsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListProjectsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListProjectsResponse:
     out: ListProjectsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Projects") is not None:
         import capo_textract.types.project_summary_list
 
         out["projects"] = (
-            capo_textract.types.project_summary_list.deserialize_aws_json_1_1(
+            capo_textract.types.project_summary_list._deserialize_aws_json_1_1(
                 data["Projects"]
             )
         )
@@ -37,12 +37,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListProjectsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListProjectsResponse:
+def _deserialize_cbor(data: dict) -> ListProjectsResponse:
     out: ListProjectsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Projects") is not None:
         import capo_textract.types.project_summary_list
 
-        out["projects"] = capo_textract.types.project_summary_list.deserialize_cbor(
+        out["projects"] = capo_textract.types.project_summary_list._deserialize_cbor(
             data["Projects"]
         )
     else:

@@ -9,9 +9,9 @@ timestamp: TypeAlias = datetime.datetime
 
 
 # --- restXml ser/de ---
-def from_xml_text(text: str) -> timestamp:
+def _from_xml_text(text: str) -> timestamp:
     return datetime.datetime.fromisoformat(text.replace("Z", "+00:00"))
 
 
-def deserialize_xml(el: Element) -> timestamp:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> timestamp:
+    return _from_xml_text(el.text or "")

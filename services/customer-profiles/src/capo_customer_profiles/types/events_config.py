@@ -16,25 +16,25 @@ class EventsConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventsConfig) -> dict:
+def _serialize_json(value: EventsConfig) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.event_parameters_list
 
     out["EventParametersList"] = (
-        capo_customer_profiles.types.event_parameters_list.serialize_json(
+        capo_customer_profiles.types.event_parameters_list._serialize_json(
             value["event_parameters_list"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> EventsConfig:
+def _deserialize_json(data: dict) -> EventsConfig:
     out: EventsConfig = {}  # type: ignore[typeddict-item]
     if data.get("EventParametersList") is not None:
         import capo_customer_profiles.types.event_parameters_list
 
         out["event_parameters_list"] = (
-            capo_customer_profiles.types.event_parameters_list.deserialize_json(
+            capo_customer_profiles.types.event_parameters_list._deserialize_json(
                 data["EventParametersList"]
             )
         )

@@ -27,7 +27,7 @@ class ComponentParameterDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ComponentParameterDetail:
+def _deserialize_json(data: dict) -> ComponentParameterDetail:
     out: ComponentParameterDetail = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> ComponentParameterDetail:
         import capo_imagebuilder.types.component_parameter_value_list
 
         out["default_value"] = (
-            capo_imagebuilder.types.component_parameter_value_list.deserialize_json(
+            capo_imagebuilder.types.component_parameter_value_list._deserialize_json(
                 data["defaultValue"]
             )
         )

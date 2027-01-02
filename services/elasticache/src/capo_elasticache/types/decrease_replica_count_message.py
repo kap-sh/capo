@@ -32,7 +32,7 @@ class DecreaseReplicaCountMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DecreaseReplicaCountMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -45,13 +45,13 @@ def serialize_query(
     if "replica_configuration" in value:
         import capo_elasticache.types.replica_configuration_list
 
-        capo_elasticache.types.replica_configuration_list.serialize_query(
+        capo_elasticache.types.replica_configuration_list._serialize_query(
             value["replica_configuration"], pairs, f"{key_prefix}ReplicaConfiguration"
         )
     if "replicas_to_remove" in value:
         import capo_elasticache.types.remove_replicas_list
 
-        capo_elasticache.types.remove_replicas_list.serialize_query(
+        capo_elasticache.types.remove_replicas_list._serialize_query(
             value["replicas_to_remove"], pairs, f"{key_prefix}ReplicasToRemove"
         )
     if "apply_immediately" in value:

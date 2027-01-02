@@ -19,6 +19,6 @@ class DescribeDetectorModelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDetectorModelRequest) -> dict:
+def _serialize_json(value: DescribeDetectorModelRequest) -> dict:
     out: dict = {}
     return out

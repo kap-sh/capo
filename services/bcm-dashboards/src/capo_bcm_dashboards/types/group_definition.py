@@ -16,20 +16,20 @@ class GroupDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GroupDefinition) -> dict:
+def _serialize_aws_json_1_0(value: GroupDefinition) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     import capo_bcm_dashboards.types.group_definition_type
 
     out["type"] = (
-        capo_bcm_dashboards.types.group_definition_type.serialize_aws_json_1_0(
+        capo_bcm_dashboards.types.group_definition_type._serialize_aws_json_1_0(
             value.get("type", "DIMENSION")
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> GroupDefinition:
+def _deserialize_aws_json_1_0(data: dict) -> GroupDefinition:
     out: GroupDefinition = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> GroupDefinition:
         import capo_bcm_dashboards.types.group_definition_type
 
         out["type"] = (
-            capo_bcm_dashboards.types.group_definition_type.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.group_definition_type._deserialize_aws_json_1_0(
                 data["type"]
             )
         )

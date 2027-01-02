@@ -14,13 +14,13 @@ class JsonOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JsonOptions) -> dict:
+def _serialize_json(value: JsonOptions) -> dict:
     out: dict = {}
     out["MultiLine"] = value.get("multi_line", False)
     return out
 
 
-def deserialize_json(data: dict) -> JsonOptions:
+def _deserialize_json(data: dict) -> JsonOptions:
     out: JsonOptions = {}  # type: ignore[typeddict-item]
     if data.get("MultiLine") is not None:
         out["multi_line"] = data["MultiLine"]

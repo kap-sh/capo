@@ -229,7 +229,7 @@ class AsyncgrafanaClient:
         self.service_account_token = AsyncServiceAccountToken(self)
         self.workspace = AsyncWorkspace(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -303,7 +303,7 @@ class AsyncgrafanaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_grafana.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -359,7 +359,7 @@ class AsyncgrafanaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVersions")
         )
         input_: capo_grafana.types.list_versions_request.ListVersionsRequest = {}
@@ -441,7 +441,7 @@ class AsyncgrafanaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_grafana.types.tag_resource_request.TagResourceRequest = {
@@ -494,7 +494,7 @@ class AsyncgrafanaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_grafana.types.untag_resource_request.UntagResourceRequest = {
@@ -559,12 +559,12 @@ class AsyncgrafanaClient:
             import capo_grafana.types.create_workspace_api_key_response
 
             return (
-                capo_grafana.types.create_workspace_api_key_response.redact_sensitive(
+                capo_grafana.types.create_workspace_api_key_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateWorkspaceApiKey", redact_output=_redact_output),
         )
@@ -621,7 +621,7 @@ class AsyncgrafanaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkspaceApiKey")
         )
         input_: capo_grafana.types.delete_workspace_api_key_request.DeleteWorkspaceApiKeyRequest = {
@@ -678,11 +678,11 @@ class AsyncgrafanaClient:
         ) -> dict[str, Any]:
             import capo_grafana.types.describe_workspace_authentication_response
 
-            return capo_grafana.types.describe_workspace_authentication_response.redact_sensitive(
+            return capo_grafana.types.describe_workspace_authentication_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeWorkspaceAuthentication", redact_output=_redact_output
@@ -747,7 +747,7 @@ class AsyncgrafanaClient:
         ) -> dict[str, Any]:
             import capo_grafana.types.update_workspace_authentication_request
 
-            return capo_grafana.types.update_workspace_authentication_request.redact_sensitive(
+            return capo_grafana.types.update_workspace_authentication_request._redact_sensitive(
                 input_
             )
 
@@ -756,11 +756,11 @@ class AsyncgrafanaClient:
         ) -> dict[str, Any]:
             import capo_grafana.types.update_workspace_authentication_response
 
-            return capo_grafana.types.update_workspace_authentication_response.redact_sensitive(
+            return capo_grafana.types.update_workspace_authentication_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateWorkspaceAuthentication",
@@ -817,7 +817,7 @@ class AsyncgrafanaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeWorkspaceConfiguration")
         )
         input_: capo_grafana.types.describe_workspace_configuration_request.DescribeWorkspaceConfigurationRequest = {
@@ -874,7 +874,7 @@ class AsyncgrafanaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWorkspaceConfiguration")
         )
         input_: capo_grafana.types.update_workspace_configuration_request.UpdateWorkspaceConfigurationRequest = {
@@ -936,11 +936,11 @@ class AsyncgrafanaClient:
         ) -> dict[str, Any]:
             import capo_grafana.types.associate_license_response
 
-            return capo_grafana.types.associate_license_response.redact_sensitive(
+            return capo_grafana.types.associate_license_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AssociateLicense", redact_output=_redact_output),
         )
@@ -1001,11 +1001,11 @@ class AsyncgrafanaClient:
         ) -> dict[str, Any]:
             import capo_grafana.types.disassociate_license_response
 
-            return capo_grafana.types.disassociate_license_response.redact_sensitive(
+            return capo_grafana.types.disassociate_license_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisassociateLicense", redact_output=_redact_output),
         )
@@ -1069,7 +1069,7 @@ class AsyncgrafanaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPermissions")
         )
         input_: capo_grafana.types.list_permissions_request.ListPermissionsRequest = {
@@ -1163,7 +1163,7 @@ class AsyncgrafanaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePermissions")
         )
         input_: capo_grafana.types.update_permissions_request.UpdatePermissionsRequest = {
@@ -1220,7 +1220,7 @@ class AsyncgrafanaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorkspaceServiceAccount")
         )
         input_: capo_grafana.types.create_workspace_service_account_request.CreateWorkspaceServiceAccountRequest = {
@@ -1275,7 +1275,7 @@ class AsyncgrafanaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkspaceServiceAccount")
         )
         input_: capo_grafana.types.delete_workspace_service_account_request.DeleteWorkspaceServiceAccountRequest = {
@@ -1333,7 +1333,7 @@ class AsyncgrafanaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkspaceServiceAccounts")
         )
         input_: capo_grafana.types.list_workspace_service_accounts_request.ListWorkspaceServiceAccountsRequest = {
@@ -1426,11 +1426,11 @@ class AsyncgrafanaClient:
         ) -> dict[str, Any]:
             import capo_grafana.types.create_workspace_service_account_token_response
 
-            return capo_grafana.types.create_workspace_service_account_token_response.redact_sensitive(
+            return capo_grafana.types.create_workspace_service_account_token_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateWorkspaceServiceAccountToken", redact_output=_redact_output
@@ -1491,7 +1491,7 @@ class AsyncgrafanaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkspaceServiceAccountToken")
         )
         input_: capo_grafana.types.delete_workspace_service_account_token_request.DeleteWorkspaceServiceAccountTokenRequest = {
@@ -1552,7 +1552,7 @@ class AsyncgrafanaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkspaceServiceAccountTokens")
         )
         input_: capo_grafana.types.list_workspace_service_account_tokens_request.ListWorkspaceServiceAccountTokensRequest = {
@@ -1703,16 +1703,18 @@ class AsyncgrafanaClient:
         ) -> dict[str, Any]:
             import capo_grafana.types.create_workspace_request
 
-            return capo_grafana.types.create_workspace_request.redact_sensitive(input_)
+            return capo_grafana.types.create_workspace_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_grafana.types.create_workspace_response.CreateWorkspaceResponse",
         ) -> dict[str, Any]:
             import capo_grafana.types.create_workspace_response
 
-            return capo_grafana.types.create_workspace_response.redact_sensitive(output)
+            return capo_grafana.types.create_workspace_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateWorkspace",
@@ -1809,11 +1811,11 @@ class AsyncgrafanaClient:
         ) -> dict[str, Any]:
             import capo_grafana.types.describe_workspace_response
 
-            return capo_grafana.types.describe_workspace_response.redact_sensitive(
+            return capo_grafana.types.describe_workspace_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeWorkspace", redact_output=_redact_output),
         )
@@ -1926,16 +1928,18 @@ class AsyncgrafanaClient:
         ) -> dict[str, Any]:
             import capo_grafana.types.update_workspace_request
 
-            return capo_grafana.types.update_workspace_request.redact_sensitive(input_)
+            return capo_grafana.types.update_workspace_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_grafana.types.update_workspace_response.UpdateWorkspaceResponse",
         ) -> dict[str, Any]:
             import capo_grafana.types.update_workspace_response
 
-            return capo_grafana.types.update_workspace_response.redact_sensitive(output)
+            return capo_grafana.types.update_workspace_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateWorkspace",
@@ -2030,9 +2034,11 @@ class AsyncgrafanaClient:
         ) -> dict[str, Any]:
             import capo_grafana.types.delete_workspace_response
 
-            return capo_grafana.types.delete_workspace_response.redact_sensitive(output)
+            return capo_grafana.types.delete_workspace_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteWorkspace", redact_output=_redact_output),
         )
@@ -2090,9 +2096,9 @@ class AsyncgrafanaClient:
         ) -> dict[str, Any]:
             import capo_grafana.types.list_workspaces_response
 
-            return capo_grafana.types.list_workspaces_response.redact_sensitive(output)
+            return capo_grafana.types.list_workspaces_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListWorkspaces", redact_output=_redact_output),
         )

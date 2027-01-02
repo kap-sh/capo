@@ -9,5 +9,5 @@ GetVectorsInputList: TypeAlias = list["capo_s3vectors.types.vector_key.VectorKey
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetVectorsInputList) -> list:
+def _serialize_json(value: GetVectorsInputList) -> list:
     return list(value)

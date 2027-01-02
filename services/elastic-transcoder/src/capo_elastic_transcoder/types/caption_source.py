@@ -26,7 +26,7 @@ class CaptionSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaptionSource) -> dict:
+def _serialize_json(value: CaptionSource) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
@@ -39,13 +39,13 @@ def serialize_json(value: CaptionSource) -> dict:
     if "encryption" in value:
         import capo_elastic_transcoder.types.encryption
 
-        out["Encryption"] = capo_elastic_transcoder.types.encryption.serialize_json(
+        out["Encryption"] = capo_elastic_transcoder.types.encryption._serialize_json(
             value["encryption"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CaptionSource:
+def _deserialize_json(data: dict) -> CaptionSource:
     out: CaptionSource = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> CaptionSource:
     if data.get("Encryption") is not None:
         import capo_elastic_transcoder.types.encryption
 
-        out["encryption"] = capo_elastic_transcoder.types.encryption.deserialize_json(
+        out["encryption"] = capo_elastic_transcoder.types.encryption._deserialize_json(
             data["Encryption"]
         )
     return out

@@ -34,7 +34,7 @@ class UpdateMembershipRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMembershipRequest) -> dict:
+def _serialize_json(value: UpdateMembershipRequest) -> dict:
     out: dict = {}
     if "membership_name" in value:
         out["membershipName"] = value["membership_name"]
@@ -42,21 +42,21 @@ def serialize_json(value: UpdateMembershipRequest) -> dict:
         import capo_security_ir.types.incident_response_team
 
         out["incidentResponseTeam"] = (
-            capo_security_ir.types.incident_response_team.serialize_json(
+            capo_security_ir.types.incident_response_team._serialize_json(
                 value["incident_response_team"]
             )
         )
     if "opt_in_features" in value:
         import capo_security_ir.types.opt_in_features
 
-        out["optInFeatures"] = capo_security_ir.types.opt_in_features.serialize_json(
+        out["optInFeatures"] = capo_security_ir.types.opt_in_features._serialize_json(
             value["opt_in_features"]
         )
     if "membership_accounts_configurations_update" in value:
         import capo_security_ir.types.membership_accounts_configurations_update
 
         out["membershipAccountsConfigurationsUpdate"] = (
-            capo_security_ir.types.membership_accounts_configurations_update.serialize_json(
+            capo_security_ir.types.membership_accounts_configurations_update._serialize_json(
                 value["membership_accounts_configurations_update"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_json(value: UpdateMembershipRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateMembershipRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateMembershipRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "membership_name" in value:
         out["membership_name"] = "*** Sensitive Data Redacted ***"
@@ -73,7 +73,7 @@ def redact_sensitive(value: UpdateMembershipRequest) -> dict[str, Any]:
         import capo_security_ir.types.incident_response_team
 
         out["incident_response_team"] = (
-            capo_security_ir.types.incident_response_team.redact_sensitive(
+            capo_security_ir.types.incident_response_team._redact_sensitive(
                 value["incident_response_team"]
             )
         )

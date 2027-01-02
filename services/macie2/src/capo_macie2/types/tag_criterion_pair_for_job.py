@@ -16,7 +16,7 @@ class TagCriterionPairForJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagCriterionPairForJob) -> dict:
+def _serialize_json(value: TagCriterionPairForJob) -> dict:
     out: dict = {}
     if "key" in value:
         out["key"] = value["key"]
@@ -25,7 +25,7 @@ def serialize_json(value: TagCriterionPairForJob) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TagCriterionPairForJob:
+def _deserialize_json(data: dict) -> TagCriterionPairForJob:
     out: TagCriterionPairForJob = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]

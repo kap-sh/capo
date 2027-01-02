@@ -21,13 +21,13 @@ class DataSetRefreshProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetRefreshProperties) -> dict:
+def _serialize_json(value: DataSetRefreshProperties) -> dict:
     out: dict = {}
     if "refresh_configuration" in value:
         import capo_quicksight.types.refresh_configuration
 
         out["RefreshConfiguration"] = (
-            capo_quicksight.types.refresh_configuration.serialize_json(
+            capo_quicksight.types.refresh_configuration._serialize_json(
                 value["refresh_configuration"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: DataSetRefreshProperties) -> dict:
         import capo_quicksight.types.refresh_failure_configuration
 
         out["FailureConfiguration"] = (
-            capo_quicksight.types.refresh_failure_configuration.serialize_json(
+            capo_quicksight.types.refresh_failure_configuration._serialize_json(
                 value["failure_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataSetRefreshProperties:
+def _deserialize_json(data: dict) -> DataSetRefreshProperties:
     out: DataSetRefreshProperties = {}  # type: ignore[typeddict-item]
     if data.get("RefreshConfiguration") is not None:
         import capo_quicksight.types.refresh_configuration
 
         out["refresh_configuration"] = (
-            capo_quicksight.types.refresh_configuration.deserialize_json(
+            capo_quicksight.types.refresh_configuration._deserialize_json(
                 data["RefreshConfiguration"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> DataSetRefreshProperties:
         import capo_quicksight.types.refresh_failure_configuration
 
         out["failure_configuration"] = (
-            capo_quicksight.types.refresh_failure_configuration.deserialize_json(
+            capo_quicksight.types.refresh_failure_configuration._deserialize_json(
                 data["FailureConfiguration"]
             )
         )

@@ -20,7 +20,7 @@ class InputClipping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputClipping) -> dict:
+def _serialize_json(value: InputClipping) -> dict:
     out: dict = {}
     if "end_timecode" in value:
         out["endTimecode"] = value["end_timecode"]
@@ -29,7 +29,7 @@ def serialize_json(value: InputClipping) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InputClipping:
+def _deserialize_json(data: dict) -> InputClipping:
     out: InputClipping = {}  # type: ignore[typeddict-item]
     if data.get("endTimecode") is not None:
         out["end_timecode"] = data["endTimecode"]

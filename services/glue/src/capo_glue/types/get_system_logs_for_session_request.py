@@ -14,7 +14,7 @@ class GetSystemLogsForSessionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSystemLogsForSessionRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetSystemLogsForSessionRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     return out

@@ -10,5 +10,5 @@ BatchGetErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> BatchGetErrorCode:
+def _deserialize_json(data: str) -> BatchGetErrorCode:
     return cast(BatchGetErrorCode, data)

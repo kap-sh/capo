@@ -13,19 +13,19 @@ VpcOriginSummaryList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> VpcOriginSummaryList:
+def _deserialize_xml(el: Element) -> VpcOriginSummaryList:
     import capo_cloudfront.types.vpc_origin_summary
 
     out: VpcOriginSummaryList = []
     for child in el.findall("VpcOriginSummary"):
-        out.append(capo_cloudfront.types.vpc_origin_summary.deserialize_xml(child))
+        out.append(capo_cloudfront.types.vpc_origin_summary._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> VpcOriginSummaryList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> VpcOriginSummaryList:
     import capo_cloudfront.types.vpc_origin_summary
 
     out: VpcOriginSummaryList = []
     for child in parent.findall(tag):
-        out.append(capo_cloudfront.types.vpc_origin_summary.deserialize_xml(child))
+        out.append(capo_cloudfront.types.vpc_origin_summary._deserialize_xml(child))
     return out

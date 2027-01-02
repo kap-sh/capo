@@ -16,14 +16,14 @@ class Capacity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Capacity) -> dict:
+def _serialize_aws_json_1_1(value: Capacity) -> dict:
     out: dict = {}
     out["DesiredUserSessions"] = value["desired_user_sessions"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Capacity) -> dict:
+def _serialize_cbor(value: Capacity) -> dict:
     out: dict = {}
     out["DesiredUserSessions"] = value["desired_user_sessions"]
     return out

@@ -21,6 +21,6 @@ class DescribeGatewayRouteInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeGatewayRouteInput) -> dict:
+def _serialize_json(value: DescribeGatewayRouteInput) -> dict:
     out: dict = {}
     return out

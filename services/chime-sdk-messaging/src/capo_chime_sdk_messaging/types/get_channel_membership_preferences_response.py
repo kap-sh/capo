@@ -22,40 +22,40 @@ class GetChannelMembershipPreferencesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetChannelMembershipPreferencesResponse:
+def _deserialize_json(data: dict) -> GetChannelMembershipPreferencesResponse:
     out: GetChannelMembershipPreferencesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChannelArn") is not None:
         out["channel_arn"] = data["ChannelArn"]
     if data.get("Member") is not None:
         import capo_chime_sdk_messaging.types.identity
 
-        out["member"] = capo_chime_sdk_messaging.types.identity.deserialize_json(
+        out["member"] = capo_chime_sdk_messaging.types.identity._deserialize_json(
             data["Member"]
         )
     if data.get("Preferences") is not None:
         import capo_chime_sdk_messaging.types.channel_membership_preferences
 
         out["preferences"] = (
-            capo_chime_sdk_messaging.types.channel_membership_preferences.deserialize_json(
+            capo_chime_sdk_messaging.types.channel_membership_preferences._deserialize_json(
                 data["Preferences"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetChannelMembershipPreferencesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetChannelMembershipPreferencesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "member" in value:
         import capo_chime_sdk_messaging.types.identity
 
-        out["member"] = capo_chime_sdk_messaging.types.identity.redact_sensitive(
+        out["member"] = capo_chime_sdk_messaging.types.identity._redact_sensitive(
             value["member"]
         )
     if "preferences" in value:
         import capo_chime_sdk_messaging.types.channel_membership_preferences
 
         out["preferences"] = (
-            capo_chime_sdk_messaging.types.channel_membership_preferences.redact_sensitive(
+            capo_chime_sdk_messaging.types.channel_membership_preferences._redact_sensitive(
                 value["preferences"]
             )
         )

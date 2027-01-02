@@ -222,7 +222,7 @@ class AppRunnerClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AppRunnerClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -297,7 +297,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateCustomDomain")
         )
         input_: capo_apprunner.types.associate_custom_domain_request.AssociateCustomDomainRequest = {
@@ -361,7 +361,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAutoScalingConfiguration")
         )
         input_: capo_apprunner.types.create_auto_scaling_configuration_request.CreateAutoScalingConfigurationRequest = {
@@ -420,7 +420,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConnection")
         )
         input_: capo_apprunner.types.create_connection_request.CreateConnectionRequest = {
@@ -476,7 +476,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateObservabilityConfiguration")
         )
         input_: capo_apprunner.types.create_observability_configuration_request.CreateObservabilityConfigurationRequest = {
@@ -560,16 +560,18 @@ class AppRunnerClient:
         ) -> dict[str, Any]:
             import capo_apprunner.types.create_service_request
 
-            return capo_apprunner.types.create_service_request.redact_sensitive(input_)
+            return capo_apprunner.types.create_service_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_apprunner.types.create_service_response.CreateServiceResponse",
         ) -> dict[str, Any]:
             import capo_apprunner.types.create_service_response
 
-            return capo_apprunner.types.create_service_response.redact_sensitive(output)
+            return capo_apprunner.types.create_service_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateService",
@@ -644,7 +646,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVpcConnector")
         )
         input_: capo_apprunner.types.create_vpc_connector_request.CreateVpcConnectorRequest = {
@@ -703,7 +705,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVpcIngressConnection")
         )
         input_: capo_apprunner.types.create_vpc_ingress_connection_request.CreateVpcIngressConnectionRequest = {
@@ -756,7 +758,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAutoScalingConfiguration")
         )
         input_: capo_apprunner.types.delete_auto_scaling_configuration_request.DeleteAutoScalingConfigurationRequest = {
@@ -805,7 +807,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnection")
         )
         input_: capo_apprunner.types.delete_connection_request.DeleteConnectionRequest = {
@@ -852,7 +854,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteObservabilityConfiguration")
         )
         input_: capo_apprunner.types.delete_observability_configuration_request.DeleteObservabilityConfigurationRequest = {
@@ -905,9 +907,11 @@ class AppRunnerClient:
         ) -> dict[str, Any]:
             import capo_apprunner.types.delete_service_response
 
-            return capo_apprunner.types.delete_service_response.redact_sensitive(output)
+            return capo_apprunner.types.delete_service_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteService", redact_output=_redact_output),
         )
@@ -957,7 +961,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVpcConnector")
         )
         input_: capo_apprunner.types.delete_vpc_connector_request.DeleteVpcConnectorRequest = {
@@ -1005,7 +1009,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVpcIngressConnection")
         )
         input_: capo_apprunner.types.delete_vpc_ingress_connection_request.DeleteVpcIngressConnectionRequest = {
@@ -1052,7 +1056,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAutoScalingConfiguration")
         )
         input_: capo_apprunner.types.describe_auto_scaling_configuration_request.DescribeAutoScalingConfigurationRequest = {
@@ -1105,7 +1109,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCustomDomains")
         )
         input_: capo_apprunner.types.describe_custom_domains_request.DescribeCustomDomainsRequest = {
@@ -1180,7 +1184,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeObservabilityConfiguration")
         )
         input_: capo_apprunner.types.describe_observability_configuration_request.DescribeObservabilityConfigurationRequest = {
@@ -1232,11 +1236,11 @@ class AppRunnerClient:
         ) -> dict[str, Any]:
             import capo_apprunner.types.describe_service_response
 
-            return capo_apprunner.types.describe_service_response.redact_sensitive(
+            return capo_apprunner.types.describe_service_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeService", redact_output=_redact_output),
         )
@@ -1284,7 +1288,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVpcConnector")
         )
         input_: capo_apprunner.types.describe_vpc_connector_request.DescribeVpcConnectorRequest = {
@@ -1331,7 +1335,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVpcIngressConnection")
         )
         input_: capo_apprunner.types.describe_vpc_ingress_connection_request.DescribeVpcIngressConnectionRequest = {
@@ -1381,7 +1385,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateCustomDomain")
         )
         input_: capo_apprunner.types.disassociate_custom_domain_request.DisassociateCustomDomainRequest = {
@@ -1436,7 +1440,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAutoScalingConfigurations")
         )
         input_: capo_apprunner.types.list_auto_scaling_configurations_request.ListAutoScalingConfigurationsRequest = {}
@@ -1520,7 +1524,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConnections")
         )
         input_: capo_apprunner.types.list_connections_request.ListConnectionsRequest = {}
@@ -1602,7 +1606,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListObservabilityConfigurations")
         )
         input_: capo_apprunner.types.list_observability_configurations_request.ListObservabilityConfigurationsRequest = {}
@@ -1689,7 +1693,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOperations")
         )
         input_: capo_apprunner.types.list_operations_request.ListOperationsRequest = {
@@ -1769,7 +1773,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServices")
         )
         input_: capo_apprunner.types.list_services_request.ListServicesRequest = {}
@@ -1844,7 +1848,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListServicesForAutoScalingConfiguration"),
         )
@@ -1919,7 +1923,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_apprunner.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1967,7 +1971,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVpcConnectors")
         )
         input_: capo_apprunner.types.list_vpc_connectors_request.ListVpcConnectorsRequest = {}
@@ -2041,7 +2045,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVpcIngressConnections")
         )
         input_: capo_apprunner.types.list_vpc_ingress_connections_request.ListVpcIngressConnectionsRequest = {}
@@ -2122,9 +2126,9 @@ class AppRunnerClient:
         ) -> dict[str, Any]:
             import capo_apprunner.types.pause_service_response
 
-            return capo_apprunner.types.pause_service_response.redact_sensitive(output)
+            return capo_apprunner.types.pause_service_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PauseService", redact_output=_redact_output),
         )
@@ -2178,9 +2182,11 @@ class AppRunnerClient:
         ) -> dict[str, Any]:
             import capo_apprunner.types.resume_service_response
 
-            return capo_apprunner.types.resume_service_response.redact_sensitive(output)
+            return capo_apprunner.types.resume_service_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ResumeService", redact_output=_redact_output),
         )
@@ -2228,7 +2234,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDeployment")
         )
         input_: capo_apprunner.types.start_deployment_request.StartDeploymentRequest = {
@@ -2278,7 +2284,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_apprunner.types.tag_resource_request.TagResourceRequest = {
@@ -2329,7 +2335,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_apprunner.types.untag_resource_request.UntagResourceRequest = {
@@ -2377,7 +2383,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDefaultAutoScalingConfiguration")
         )
         input_: capo_apprunner.types.update_default_auto_scaling_configuration_request.UpdateDefaultAutoScalingConfigurationRequest = {
@@ -2454,16 +2460,18 @@ class AppRunnerClient:
         ) -> dict[str, Any]:
             import capo_apprunner.types.update_service_request
 
-            return capo_apprunner.types.update_service_request.redact_sensitive(input_)
+            return capo_apprunner.types.update_service_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_apprunner.types.update_service_response.UpdateServiceResponse",
         ) -> dict[str, Any]:
             import capo_apprunner.types.update_service_response
 
-            return capo_apprunner.types.update_service_response.redact_sensitive(output)
+            return capo_apprunner.types.update_service_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateService",
@@ -2530,7 +2538,7 @@ class AppRunnerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateVpcIngressConnection")
         )
         input_: capo_apprunner.types.update_vpc_ingress_connection_request.UpdateVpcIngressConnectionRequest = {

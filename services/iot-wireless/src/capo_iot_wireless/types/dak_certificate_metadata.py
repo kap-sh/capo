@@ -30,7 +30,7 @@ class DakCertificateMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DakCertificateMetadata:
+def _deserialize_json(data: dict) -> DakCertificateMetadata:
     out: DakCertificateMetadata = {}  # type: ignore[typeddict-item]
     if data.get("CertificateId") is not None:
         out["certificate_id"] = data["CertificateId"]

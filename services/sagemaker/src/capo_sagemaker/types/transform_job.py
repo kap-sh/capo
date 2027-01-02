@@ -92,7 +92,7 @@ class TransformJob(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TransformJob:
+def _deserialize_aws_json_1_1(data: dict) -> TransformJob:
     out: TransformJob = {}  # type: ignore[typeddict-item]
     if data.get("TransformJobName") is not None:
         out["transform_job_name"] = data["TransformJobName"]
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> TransformJob:
         import capo_sagemaker.types.transform_job_status
 
         out["transform_job_status"] = (
-            capo_sagemaker.types.transform_job_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.transform_job_status._deserialize_aws_json_1_1(
                 data["TransformJobStatus"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> TransformJob:
         import capo_sagemaker.types.model_client_config
 
         out["model_client_config"] = (
-            capo_sagemaker.types.model_client_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_client_config._deserialize_aws_json_1_1(
                 data["ModelClientConfig"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_aws_json_1_1(data: dict) -> TransformJob:
         import capo_sagemaker.types.batch_strategy
 
         out["batch_strategy"] = (
-            capo_sagemaker.types.batch_strategy.deserialize_aws_json_1_1(
+            capo_sagemaker.types.batch_strategy._deserialize_aws_json_1_1(
                 data["BatchStrategy"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_aws_json_1_1(data: dict) -> TransformJob:
         import capo_sagemaker.types.transform_environment_map
 
         out["environment"] = (
-            capo_sagemaker.types.transform_environment_map.deserialize_aws_json_1_1(
+            capo_sagemaker.types.transform_environment_map._deserialize_aws_json_1_1(
                 data["Environment"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_aws_json_1_1(data: dict) -> TransformJob:
         import capo_sagemaker.types.transform_input
 
         out["transform_input"] = (
-            capo_sagemaker.types.transform_input.deserialize_aws_json_1_1(
+            capo_sagemaker.types.transform_input._deserialize_aws_json_1_1(
                 data["TransformInput"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_aws_json_1_1(data: dict) -> TransformJob:
         import capo_sagemaker.types.transform_output
 
         out["transform_output"] = (
-            capo_sagemaker.types.transform_output.deserialize_aws_json_1_1(
+            capo_sagemaker.types.transform_output._deserialize_aws_json_1_1(
                 data["TransformOutput"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_aws_json_1_1(data: dict) -> TransformJob:
         import capo_sagemaker.types.batch_data_capture_config
 
         out["data_capture_config"] = (
-            capo_sagemaker.types.batch_data_capture_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.batch_data_capture_config._deserialize_aws_json_1_1(
                 data["DataCaptureConfig"]
             )
         )
@@ -166,21 +166,21 @@ def deserialize_aws_json_1_1(data: dict) -> TransformJob:
         import capo_sagemaker.types.transform_resources
 
         out["transform_resources"] = (
-            capo_sagemaker.types.transform_resources.deserialize_aws_json_1_1(
+            capo_sagemaker.types.transform_resources._deserialize_aws_json_1_1(
                 data["TransformResources"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("TransformStartTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["transform_start_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["TransformStartTime"]
             )
         )
@@ -188,7 +188,7 @@ def deserialize_aws_json_1_1(data: dict) -> TransformJob:
         import capo_sagemaker.types.timestamp
 
         out["transform_end_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["TransformEndTime"]
             )
         )
@@ -200,7 +200,7 @@ def deserialize_aws_json_1_1(data: dict) -> TransformJob:
         import capo_sagemaker.types.data_processing
 
         out["data_processing"] = (
-            capo_sagemaker.types.data_processing.deserialize_aws_json_1_1(
+            capo_sagemaker.types.data_processing._deserialize_aws_json_1_1(
                 data["DataProcessing"]
             )
         )
@@ -208,14 +208,14 @@ def deserialize_aws_json_1_1(data: dict) -> TransformJob:
         import capo_sagemaker.types.experiment_config
 
         out["experiment_config"] = (
-            capo_sagemaker.types.experiment_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.experiment_config._deserialize_aws_json_1_1(
                 data["ExperimentConfig"]
             )
         )
     if data.get("Tags") is not None:
         import capo_sagemaker.types.tag_list
 
-        out["tags"] = capo_sagemaker.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_sagemaker.types.tag_list._deserialize_aws_json_1_1(
             data["Tags"]
         )
     return out

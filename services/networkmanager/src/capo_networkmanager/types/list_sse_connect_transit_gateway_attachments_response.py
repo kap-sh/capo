@@ -17,13 +17,13 @@ class ListSseConnectTransitGatewayAttachmentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSseConnectTransitGatewayAttachmentsResponse:
+def _deserialize_json(data: dict) -> ListSseConnectTransitGatewayAttachmentsResponse:
     out: ListSseConnectTransitGatewayAttachmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SseConnectTransitGatewayAttachments") is not None:
         import capo_networkmanager.types.sse_connect_transit_gateway_attachment_list
 
         out["sse_connect_transit_gateway_attachments"] = (
-            capo_networkmanager.types.sse_connect_transit_gateway_attachment_list.deserialize_json(
+            capo_networkmanager.types.sse_connect_transit_gateway_attachment_list._deserialize_json(
                 data["SseConnectTransitGatewayAttachments"]
             )
         )

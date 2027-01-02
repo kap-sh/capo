@@ -18,13 +18,13 @@ class RecommenderRecipe(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommenderRecipe:
+def _deserialize_json(data: dict) -> RecommenderRecipe:
     out: RecommenderRecipe = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_customer_profiles.types.recommender_recipe_name
 
         out["name"] = (
-            capo_customer_profiles.types.recommender_recipe_name.deserialize_json(
+            capo_customer_profiles.types.recommender_recipe_name._deserialize_json(
                 data["name"]
             )
         )

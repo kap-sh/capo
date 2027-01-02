@@ -25,7 +25,7 @@ class ImageWatermarkFilterResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ImageWatermarkFilterResponse:
+def _deserialize_ec2_query(el: Element) -> ImageWatermarkFilterResponse:
     out: ImageWatermarkFilterResponse = {}  # type: ignore[typeddict-item]
     child_watermark_key = el.find("watermarkKey")
     if child_watermark_key is not None:

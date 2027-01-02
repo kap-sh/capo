@@ -29,7 +29,7 @@ class Revision(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Revision:
+def _deserialize_aws_json_1_0(data: dict) -> Revision:
     out: Revision = {}  # type: ignore[typeddict-item]
     if data.get("Branch") is not None:
         out["branch"] = data["Branch"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_0(data: dict) -> Revision:
         import capo_codestar_connections.types.provider_type
 
         out["provider_type"] = (
-            capo_codestar_connections.types.provider_type.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.provider_type._deserialize_aws_json_1_0(
                 data["ProviderType"]
             )
         )

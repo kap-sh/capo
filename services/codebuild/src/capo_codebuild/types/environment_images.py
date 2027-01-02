@@ -11,7 +11,7 @@ EnvironmentImages: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EnvironmentImages:
+def _deserialize_aws_json_1_1(data: list) -> EnvironmentImages:
     import capo_codebuild.types.environment_image
 
     out: EnvironmentImages = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> EnvironmentImages:
         if item is None:
             continue
         out.append(
-            capo_codebuild.types.environment_image.deserialize_aws_json_1_1(item)
+            capo_codebuild.types.environment_image._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> EnvironmentImages:
+def _deserialize_cbor(data: list) -> EnvironmentImages:
     import capo_codebuild.types.environment_image
 
     out: EnvironmentImages = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codebuild.types.environment_image.deserialize_cbor(item))
+        out.append(capo_codebuild.types.environment_image._deserialize_cbor(item))
     return out

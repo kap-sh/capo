@@ -12,10 +12,10 @@ RecordStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> RecordStatus:
+def _deserialize_aws_json_1_1(data: str) -> RecordStatus:
     return cast(RecordStatus, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> RecordStatus:
+def _deserialize_cbor(data: str) -> RecordStatus:
     return cast(RecordStatus, data)

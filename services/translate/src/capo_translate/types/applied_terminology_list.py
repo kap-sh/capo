@@ -11,7 +11,7 @@ AppliedTerminologyList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AppliedTerminologyList:
+def _deserialize_aws_json_1_1(data: list) -> AppliedTerminologyList:
     import capo_translate.types.applied_terminology
 
     out: AppliedTerminologyList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> AppliedTerminologyList:
         if item is None:
             continue
         out.append(
-            capo_translate.types.applied_terminology.deserialize_aws_json_1_1(item)
+            capo_translate.types.applied_terminology._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AppliedTerminologyList:
+def _deserialize_cbor(data: list) -> AppliedTerminologyList:
     import capo_translate.types.applied_terminology
 
     out: AppliedTerminologyList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_translate.types.applied_terminology.deserialize_cbor(item))
+        out.append(capo_translate.types.applied_terminology._deserialize_cbor(item))
     return out

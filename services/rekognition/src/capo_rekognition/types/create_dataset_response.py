@@ -14,7 +14,7 @@ class CreateDatasetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateDatasetResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateDatasetResponse:
     out: CreateDatasetResponse = {}  # type: ignore[typeddict-item]
     if data.get("DatasetArn") is not None:
         out["dataset_arn"] = data["DatasetArn"]

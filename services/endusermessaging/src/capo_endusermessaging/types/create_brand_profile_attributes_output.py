@@ -14,13 +14,13 @@ class CreateBrandProfileAttributesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateBrandProfileAttributesOutput:
+def _deserialize_json(data: dict) -> CreateBrandProfileAttributesOutput:
     out: CreateBrandProfileAttributesOutput = {}  # type: ignore[typeddict-item]
     if data.get("attributes") is not None:
         import capo_endusermessaging.types.brand_profile_attribute_output_list
 
         out["attributes"] = (
-            capo_endusermessaging.types.brand_profile_attribute_output_list.deserialize_json(
+            capo_endusermessaging.types.brand_profile_attribute_output_list._deserialize_json(
                 data["attributes"]
             )
         )
@@ -29,13 +29,13 @@ def deserialize_json(data: dict) -> CreateBrandProfileAttributesOutput:
     return out
 
 
-def redact_sensitive(value: CreateBrandProfileAttributesOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateBrandProfileAttributesOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attributes" in value:
         import capo_endusermessaging.types.brand_profile_attribute_output_list
 
         out["attributes"] = (
-            capo_endusermessaging.types.brand_profile_attribute_output_list.redact_sensitive(
+            capo_endusermessaging.types.brand_profile_attribute_output_list._redact_sensitive(
                 value["attributes"]
             )
         )

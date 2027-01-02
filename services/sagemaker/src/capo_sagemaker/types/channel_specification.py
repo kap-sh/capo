@@ -35,7 +35,7 @@ class ChannelSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ChannelSpecification) -> dict:
+def _serialize_aws_json_1_1(value: ChannelSpecification) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: ChannelSpecification) -> dict:
         import capo_sagemaker.types.content_types
 
         out["SupportedContentTypes"] = (
-            capo_sagemaker.types.content_types.serialize_aws_json_1_1(
+            capo_sagemaker.types.content_types._serialize_aws_json_1_1(
                 value["supported_content_types"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: ChannelSpecification) -> dict:
         import capo_sagemaker.types.compression_types
 
         out["SupportedCompressionTypes"] = (
-            capo_sagemaker.types.compression_types.serialize_aws_json_1_1(
+            capo_sagemaker.types.compression_types._serialize_aws_json_1_1(
                 value["supported_compression_types"]
             )
         )
@@ -63,14 +63,14 @@ def serialize_aws_json_1_1(value: ChannelSpecification) -> dict:
         import capo_sagemaker.types.input_modes
 
         out["SupportedInputModes"] = (
-            capo_sagemaker.types.input_modes.serialize_aws_json_1_1(
+            capo_sagemaker.types.input_modes._serialize_aws_json_1_1(
                 value["supported_input_modes"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ChannelSpecification:
+def _deserialize_aws_json_1_1(data: dict) -> ChannelSpecification:
     out: ChannelSpecification = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> ChannelSpecification:
         import capo_sagemaker.types.content_types
 
         out["supported_content_types"] = (
-            capo_sagemaker.types.content_types.deserialize_aws_json_1_1(
+            capo_sagemaker.types.content_types._deserialize_aws_json_1_1(
                 data["SupportedContentTypes"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> ChannelSpecification:
         import capo_sagemaker.types.compression_types
 
         out["supported_compression_types"] = (
-            capo_sagemaker.types.compression_types.deserialize_aws_json_1_1(
+            capo_sagemaker.types.compression_types._deserialize_aws_json_1_1(
                 data["SupportedCompressionTypes"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> ChannelSpecification:
         import capo_sagemaker.types.input_modes
 
         out["supported_input_modes"] = (
-            capo_sagemaker.types.input_modes.deserialize_aws_json_1_1(
+            capo_sagemaker.types.input_modes._deserialize_aws_json_1_1(
                 data["SupportedInputModes"]
             )
         )

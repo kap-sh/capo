@@ -28,7 +28,7 @@ class UpdateAnalysisResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAnalysisResponse:
+def _deserialize_json(data: dict) -> UpdateAnalysisResponse:
     out: UpdateAnalysisResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> UpdateAnalysisResponse:
     if data.get("UpdateStatus") is not None:
         import capo_quicksight.types.resource_status
 
-        out["update_status"] = capo_quicksight.types.resource_status.deserialize_json(
+        out["update_status"] = capo_quicksight.types.resource_status._deserialize_json(
             data["UpdateStatus"]
         )
     if data.get("RequestId") is not None:

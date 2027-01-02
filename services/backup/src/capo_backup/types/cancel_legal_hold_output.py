@@ -8,6 +8,6 @@ class CancelLegalHoldOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CancelLegalHoldOutput:
+def _deserialize_json(data: dict) -> CancelLegalHoldOutput:
     out: CancelLegalHoldOutput = {}  # type: ignore[typeddict-item]
     return out

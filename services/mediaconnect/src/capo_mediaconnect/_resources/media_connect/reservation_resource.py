@@ -77,7 +77,7 @@ class ReservationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PurchaseOffering")
         )
         input_: capo_mediaconnect.types.purchase_offering_request.PurchaseOfferingRequest = {
@@ -130,7 +130,7 @@ class ReservationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeReservation")
         )
         input_: capo_mediaconnect.types.describe_reservation_request.DescribeReservationRequest = {
@@ -180,7 +180,7 @@ class ReservationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListReservations")
         )
         input_: capo_mediaconnect.types.list_reservations_request.ListReservationsRequest = {}
@@ -242,7 +242,7 @@ class AsyncReservationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PurchaseOffering")
         )
         input_: capo_mediaconnect.types.purchase_offering_request.PurchaseOfferingRequest = {
@@ -296,7 +296,7 @@ class AsyncReservationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeReservation")
         )
         input_: capo_mediaconnect.types.describe_reservation_request.DescribeReservationRequest = {
@@ -347,7 +347,7 @@ class AsyncReservationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListReservations")
         )
         input_: capo_mediaconnect.types.list_reservations_request.ListReservationsRequest = {}

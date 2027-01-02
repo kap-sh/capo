@@ -18,7 +18,7 @@ class Range(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Range) -> dict:
+def _serialize_json(value: Range) -> dict:
     out: dict = {}
     if "start" in value:
         out["Start"] = value["start"]
@@ -29,7 +29,7 @@ def serialize_json(value: Range) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Range:
+def _deserialize_json(data: dict) -> Range:
     out: Range = {}  # type: ignore[typeddict-item]
     if data.get("Start") is not None:
         out["start"] = data["Start"]

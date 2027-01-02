@@ -41,7 +41,7 @@ class ComputationModelSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ComputationModelSummary:
+def _deserialize_json(data: dict) -> ComputationModelSummary:
     out: ComputationModelSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> ComputationModelSummary:
     if data.get("type") is not None:
         import capo_iotsitewise.types.computation_model_type
 
-        out["type"] = capo_iotsitewise.types.computation_model_type.deserialize_json(
+        out["type"] = capo_iotsitewise.types.computation_model_type._deserialize_json(
             data["type"]
         )
     else:
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> ComputationModelSummary:
     if data.get("creationDate") is not None:
         import capo_iotsitewise.types.timestamp
 
-        out["creation_date"] = capo_iotsitewise.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_iotsitewise.types.timestamp._deserialize_json(
             data["creationDate"]
         )
     else:
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> ComputationModelSummary:
     if data.get("lastUpdateDate") is not None:
         import capo_iotsitewise.types.timestamp
 
-        out["last_update_date"] = capo_iotsitewise.types.timestamp.deserialize_json(
+        out["last_update_date"] = capo_iotsitewise.types.timestamp._deserialize_json(
             data["lastUpdateDate"]
         )
     else:
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> ComputationModelSummary:
         import capo_iotsitewise.types.computation_model_status
 
         out["status"] = (
-            capo_iotsitewise.types.computation_model_status.deserialize_json(
+            capo_iotsitewise.types.computation_model_status._deserialize_json(
                 data["status"]
             )
         )

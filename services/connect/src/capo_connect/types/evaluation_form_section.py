@@ -41,7 +41,7 @@ class EvaluationFormSection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormSection) -> dict:
+def _serialize_json(value: EvaluationFormSection) -> dict:
     out: dict = {}
     out["Title"] = value["title"]
     out["RefId"] = value["ref_id"]
@@ -49,7 +49,7 @@ def serialize_json(value: EvaluationFormSection) -> dict:
         out["Instructions"] = value["instructions"]
     import capo_connect.types.evaluation_form_items_list
 
-    out["Items"] = capo_connect.types.evaluation_form_items_list.serialize_json(
+    out["Items"] = capo_connect.types.evaluation_form_items_list._serialize_json(
         value["items"]
     )
     out["Weight"] = (
@@ -66,7 +66,7 @@ def serialize_json(value: EvaluationFormSection) -> dict:
         import capo_connect.types.evaluation_form_score_threshold_list
 
         out["ScoreThresholds"] = (
-            capo_connect.types.evaluation_form_score_threshold_list.serialize_json(
+            capo_connect.types.evaluation_form_score_threshold_list._serialize_json(
                 value["score_thresholds"]
             )
         )
@@ -74,14 +74,14 @@ def serialize_json(value: EvaluationFormSection) -> dict:
         import capo_connect.types.evaluation_form_item_enablement_configuration
 
         out["Enablement"] = (
-            capo_connect.types.evaluation_form_item_enablement_configuration.serialize_json(
+            capo_connect.types.evaluation_form_item_enablement_configuration._serialize_json(
                 value["enablement"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EvaluationFormSection:
+def _deserialize_json(data: dict) -> EvaluationFormSection:
     out: EvaluationFormSection = {}  # type: ignore[typeddict-item]
     if data.get("Title") is not None:
         out["title"] = data["Title"]
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> EvaluationFormSection:
     if data.get("Items") is not None:
         import capo_connect.types.evaluation_form_items_list
 
-        out["items"] = capo_connect.types.evaluation_form_items_list.deserialize_json(
+        out["items"] = capo_connect.types.evaluation_form_items_list._deserialize_json(
             data["Items"]
         )
     else:
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> EvaluationFormSection:
         import capo_connect.types.evaluation_form_score_threshold_list
 
         out["score_thresholds"] = (
-            capo_connect.types.evaluation_form_score_threshold_list.deserialize_json(
+            capo_connect.types.evaluation_form_score_threshold_list._deserialize_json(
                 data["ScoreThresholds"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> EvaluationFormSection:
         import capo_connect.types.evaluation_form_item_enablement_configuration
 
         out["enablement"] = (
-            capo_connect.types.evaluation_form_item_enablement_configuration.deserialize_json(
+            capo_connect.types.evaluation_form_item_enablement_configuration._deserialize_json(
                 data["Enablement"]
             )
         )

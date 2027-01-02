@@ -36,7 +36,7 @@ class CreateEventInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateEventInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateEventInput) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     out["actorId"] = value["actor_id"]
@@ -46,20 +46,20 @@ def serialize_aws_json_1_0(value: CreateEventInput) -> dict:
         import capo_opensearchmemory.types.event_timestamp
 
         out["eventTimestamp"] = (
-            capo_opensearchmemory.types.event_timestamp.serialize_aws_json_1_0(
+            capo_opensearchmemory.types.event_timestamp._serialize_aws_json_1_0(
                 value["event_timestamp"]
             )
         )
     import capo_opensearchmemory.types.event_payload
 
-    out["payload"] = capo_opensearchmemory.types.event_payload.serialize_aws_json_1_0(
+    out["payload"] = capo_opensearchmemory.types.event_payload._serialize_aws_json_1_0(
         value["payload"]
     )
     if "metadata" in value:
         import capo_opensearchmemory.types.metadata_map
 
         out["metadata"] = (
-            capo_opensearchmemory.types.metadata_map.serialize_aws_json_1_0(
+            capo_opensearchmemory.types.metadata_map._serialize_aws_json_1_0(
                 value["metadata"]
             )
         )
@@ -70,12 +70,12 @@ def serialize_aws_json_1_0(value: CreateEventInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateEventInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateEventInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:
         import capo_opensearchmemory.types.event_payload
 
-        out["payload"] = capo_opensearchmemory.types.event_payload.redact_sensitive(
+        out["payload"] = capo_opensearchmemory.types.event_payload._redact_sensitive(
             value["payload"]
         )
     return out

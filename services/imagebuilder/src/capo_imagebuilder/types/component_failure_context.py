@@ -28,7 +28,7 @@ class ComponentFailureContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ComponentFailureContext:
+def _deserialize_json(data: dict) -> ComponentFailureContext:
     out: ComponentFailureContext = {}  # type: ignore[typeddict-item]
     if data.get("componentArn") is not None:
         out["component_arn"] = data["componentArn"]

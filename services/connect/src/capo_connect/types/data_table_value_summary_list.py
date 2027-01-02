@@ -11,12 +11,12 @@ DataTableValueSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DataTableValueSummaryList:
+def _deserialize_json(data: list) -> DataTableValueSummaryList:
     import capo_connect.types.data_table_value_summary
 
     out: DataTableValueSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.data_table_value_summary.deserialize_json(item))
+        out.append(capo_connect.types.data_table_value_summary._deserialize_json(item))
     return out

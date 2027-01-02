@@ -10,9 +10,9 @@ HlsOfflineEncrypted: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsOfflineEncrypted) -> str:
+def _serialize_json(value: HlsOfflineEncrypted) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsOfflineEncrypted:
+def _deserialize_json(data: str) -> HlsOfflineEncrypted:
     return cast(HlsOfflineEncrypted, data)

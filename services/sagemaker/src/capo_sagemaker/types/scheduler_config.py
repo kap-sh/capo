@@ -24,54 +24,54 @@ class SchedulerConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SchedulerConfig) -> dict:
+def _serialize_aws_json_1_1(value: SchedulerConfig) -> dict:
     out: dict = {}
     if "priority_classes" in value:
         import capo_sagemaker.types.priority_class_list
 
         out["PriorityClasses"] = (
-            capo_sagemaker.types.priority_class_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.priority_class_list._serialize_aws_json_1_1(
                 value["priority_classes"]
             )
         )
     if "fair_share" in value:
         import capo_sagemaker.types.fair_share
 
-        out["FairShare"] = capo_sagemaker.types.fair_share.serialize_aws_json_1_1(
+        out["FairShare"] = capo_sagemaker.types.fair_share._serialize_aws_json_1_1(
             value["fair_share"]
         )
     if "idle_resource_sharing" in value:
         import capo_sagemaker.types.idle_resource_sharing
 
         out["IdleResourceSharing"] = (
-            capo_sagemaker.types.idle_resource_sharing.serialize_aws_json_1_1(
+            capo_sagemaker.types.idle_resource_sharing._serialize_aws_json_1_1(
                 value["idle_resource_sharing"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SchedulerConfig:
+def _deserialize_aws_json_1_1(data: dict) -> SchedulerConfig:
     out: SchedulerConfig = {}  # type: ignore[typeddict-item]
     if data.get("PriorityClasses") is not None:
         import capo_sagemaker.types.priority_class_list
 
         out["priority_classes"] = (
-            capo_sagemaker.types.priority_class_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.priority_class_list._deserialize_aws_json_1_1(
                 data["PriorityClasses"]
             )
         )
     if data.get("FairShare") is not None:
         import capo_sagemaker.types.fair_share
 
-        out["fair_share"] = capo_sagemaker.types.fair_share.deserialize_aws_json_1_1(
+        out["fair_share"] = capo_sagemaker.types.fair_share._deserialize_aws_json_1_1(
             data["FairShare"]
         )
     if data.get("IdleResourceSharing") is not None:
         import capo_sagemaker.types.idle_resource_sharing
 
         out["idle_resource_sharing"] = (
-            capo_sagemaker.types.idle_resource_sharing.deserialize_aws_json_1_1(
+            capo_sagemaker.types.idle_resource_sharing._deserialize_aws_json_1_1(
                 data["IdleResourceSharing"]
             )
         )

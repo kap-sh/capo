@@ -11,7 +11,7 @@ OrganizationConfigRules: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> OrganizationConfigRules:
+def _deserialize_aws_json_1_1(data: list) -> OrganizationConfigRules:
     import capo_config_service.types.organization_config_rule
 
     out: OrganizationConfigRules = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> OrganizationConfigRules:
         if item is None:
             continue
         out.append(
-            capo_config_service.types.organization_config_rule.deserialize_aws_json_1_1(
+            capo_config_service.types.organization_config_rule._deserialize_aws_json_1_1(
                 item
             )
         )

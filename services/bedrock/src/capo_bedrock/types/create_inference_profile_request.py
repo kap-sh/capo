@@ -34,7 +34,7 @@ class CreateInferenceProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateInferenceProfileRequest) -> dict:
+def _serialize_json(value: CreateInferenceProfileRequest) -> dict:
     out: dict = {}
     out["inferenceProfileName"] = value["inference_profile_name"]
     if "description" in value:
@@ -44,18 +44,18 @@ def serialize_json(value: CreateInferenceProfileRequest) -> dict:
     import capo_bedrock.types.inference_profile_model_source
 
     out["modelSource"] = (
-        capo_bedrock.types.inference_profile_model_source.serialize_json(
+        capo_bedrock.types.inference_profile_model_source._serialize_json(
             value["model_source"]
         )
     )
     if "tags" in value:
         import capo_bedrock.types.tag_list
 
-        out["tags"] = capo_bedrock.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_bedrock.types.tag_list._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateInferenceProfileRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateInferenceProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

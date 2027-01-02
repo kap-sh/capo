@@ -11,20 +11,20 @@ __listOfCmafImageBasedTrickPlayVariant: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfCmafImageBasedTrickPlayVariant) -> list:
+def _serialize_json(value: __listOfCmafImageBasedTrickPlayVariant) -> list:
     import capo_mediaconvert.types.cmaf_image_based_trick_play_variant
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediaconvert.types.cmaf_image_based_trick_play_variant.serialize_json(
+            capo_mediaconvert.types.cmaf_image_based_trick_play_variant._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> __listOfCmafImageBasedTrickPlayVariant:
+def _deserialize_json(data: list) -> __listOfCmafImageBasedTrickPlayVariant:
     import capo_mediaconvert.types.cmaf_image_based_trick_play_variant
 
     out: __listOfCmafImageBasedTrickPlayVariant = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> __listOfCmafImageBasedTrickPlayVariant:
         if item is None:
             continue
         out.append(
-            capo_mediaconvert.types.cmaf_image_based_trick_play_variant.deserialize_json(
+            capo_mediaconvert.types.cmaf_image_based_trick_play_variant._deserialize_json(
                 item
             )
         )

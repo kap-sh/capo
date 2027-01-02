@@ -16,14 +16,14 @@ class ListDbNodesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListDbNodesOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListDbNodesOutput:
     out: ListDbNodesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("dbNodes") is not None:
         import capo_odb.types.db_node_list
 
-        out["db_nodes"] = capo_odb.types.db_node_list.deserialize_aws_json_1_0(
+        out["db_nodes"] = capo_odb.types.db_node_list._deserialize_aws_json_1_0(
             data["dbNodes"]
         )
     else:

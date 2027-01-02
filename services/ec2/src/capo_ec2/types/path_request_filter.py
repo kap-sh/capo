@@ -25,7 +25,7 @@ class PathRequestFilter(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: PathRequestFilter, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -34,7 +34,7 @@ def serialize_ec2_query(
     if "source_port_range" in value:
         import capo_ec2.types.request_filter_port_range
 
-        capo_ec2.types.request_filter_port_range.serialize_ec2_query(
+        capo_ec2.types.request_filter_port_range._serialize_ec2_query(
             value["source_port_range"], pairs, f"{key_prefix}SourcePortRange"
         )
     if "destination_address" in value:
@@ -44,6 +44,6 @@ def serialize_ec2_query(
     if "destination_port_range" in value:
         import capo_ec2.types.request_filter_port_range
 
-        capo_ec2.types.request_filter_port_range.serialize_ec2_query(
+        capo_ec2.types.request_filter_port_range._serialize_ec2_query(
             value["destination_port_range"], pairs, f"{key_prefix}DestinationPortRange"
         )

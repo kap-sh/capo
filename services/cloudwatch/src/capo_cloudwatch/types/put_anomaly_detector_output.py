@@ -18,7 +18,7 @@ class PutAnomalyDetectorOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PutAnomalyDetectorOutput:
+def _deserialize_aws_json_1_0(data: dict) -> PutAnomalyDetectorOutput:
     out: PutAnomalyDetectorOutput = {}  # type: ignore[typeddict-item]
     if data.get("AnomalyDetectorId") is not None:
         out["anomaly_detector_id"] = data["AnomalyDetectorId"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_0(data: dict) -> PutAnomalyDetectorOutput:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PutAnomalyDetectorOutput:
+def _deserialize_query(el: Element) -> PutAnomalyDetectorOutput:
     out: PutAnomalyDetectorOutput = {}  # type: ignore[typeddict-item]
     child_anomaly_detector_id = el.find("AnomalyDetectorId")
     if child_anomaly_detector_id is not None:
@@ -35,7 +35,7 @@ def deserialize_query(el: Element) -> PutAnomalyDetectorOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PutAnomalyDetectorOutput:
+def _deserialize_cbor(data: dict) -> PutAnomalyDetectorOutput:
     out: PutAnomalyDetectorOutput = {}  # type: ignore[typeddict-item]
     if data.get("AnomalyDetectorId") is not None:
         out["anomaly_detector_id"] = data["AnomalyDetectorId"]

@@ -16,7 +16,7 @@ class CompatibleImage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CompatibleImage:
+def _deserialize_aws_json_1_1(data: dict) -> CompatibleImage:
     out: CompatibleImage = {}  # type: ignore[typeddict-item]
     if data.get("AmiId") is not None:
         out["ami_id"] = data["AmiId"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_1(data: dict) -> CompatibleImage:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CompatibleImage:
+def _deserialize_cbor(data: dict) -> CompatibleImage:
     out: CompatibleImage = {}  # type: ignore[typeddict-item]
     if data.get("AmiId") is not None:
         out["ami_id"] = data["AmiId"]

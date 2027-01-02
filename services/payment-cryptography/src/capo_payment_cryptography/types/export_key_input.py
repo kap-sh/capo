@@ -26,12 +26,12 @@ class ExportKeyInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExportKeyInput) -> dict:
+def _serialize_aws_json_1_0(value: ExportKeyInput) -> dict:
     out: dict = {}
     import capo_payment_cryptography.types.export_key_material
 
     out["KeyMaterial"] = (
-        capo_payment_cryptography.types.export_key_material.serialize_aws_json_1_0(
+        capo_payment_cryptography.types.export_key_material._serialize_aws_json_1_0(
             value["key_material"]
         )
     )
@@ -40,20 +40,20 @@ def serialize_aws_json_1_0(value: ExportKeyInput) -> dict:
         import capo_payment_cryptography.types.export_attributes
 
         out["ExportAttributes"] = (
-            capo_payment_cryptography.types.export_attributes.serialize_aws_json_1_0(
+            capo_payment_cryptography.types.export_attributes._serialize_aws_json_1_0(
                 value["export_attributes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ExportKeyInput) -> dict[str, Any]:
+def _redact_sensitive(value: ExportKeyInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key_material" in value:
         import capo_payment_cryptography.types.export_key_material
 
         out["key_material"] = (
-            capo_payment_cryptography.types.export_key_material.redact_sensitive(
+            capo_payment_cryptography.types.export_key_material._redact_sensitive(
                 value["key_material"]
             )
         )

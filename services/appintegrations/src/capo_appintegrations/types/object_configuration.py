@@ -13,21 +13,21 @@ ObjectConfiguration: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ObjectConfiguration) -> dict:
+def _serialize_json(input_to_serialize: ObjectConfiguration) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_appintegrations.types.fields_map
 
-        out[key] = capo_appintegrations.types.fields_map.serialize_json(value)
+        out[key] = capo_appintegrations.types.fields_map._serialize_json(value)
     return out
 
 
-def deserialize_json(data: dict) -> ObjectConfiguration:
+def _deserialize_json(data: dict) -> ObjectConfiguration:
     out: ObjectConfiguration = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_appintegrations.types.fields_map
 
-        out[key] = capo_appintegrations.types.fields_map.deserialize_json(value)
+        out[key] = capo_appintegrations.types.fields_map._deserialize_json(value)
     return out

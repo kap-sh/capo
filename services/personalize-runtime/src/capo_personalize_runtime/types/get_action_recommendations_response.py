@@ -19,13 +19,13 @@ class GetActionRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetActionRecommendationsResponse:
+def _deserialize_json(data: dict) -> GetActionRecommendationsResponse:
     out: GetActionRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("actionList") is not None:
         import capo_personalize_runtime.types.action_list
 
         out["action_list"] = (
-            capo_personalize_runtime.types.action_list.deserialize_json(
+            capo_personalize_runtime.types.action_list._deserialize_json(
                 data["actionList"]
             )
         )

@@ -14,12 +14,12 @@ class CreateIPSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateIPSetResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateIPSetResponse:
     out: CreateIPSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("Summary") is not None:
         import capo_wafv2.types.ip_set_summary
 
-        out["summary"] = capo_wafv2.types.ip_set_summary.deserialize_aws_json_1_1(
+        out["summary"] = capo_wafv2.types.ip_set_summary._deserialize_aws_json_1_1(
             data["Summary"]
         )
     return out

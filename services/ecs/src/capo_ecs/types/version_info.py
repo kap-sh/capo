@@ -18,7 +18,7 @@ class VersionInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VersionInfo) -> dict:
+def _serialize_aws_json_1_1(value: VersionInfo) -> dict:
     out: dict = {}
     if "agent_version" in value:
         out["agentVersion"] = value["agent_version"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: VersionInfo) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> VersionInfo:
+def _deserialize_aws_json_1_1(data: dict) -> VersionInfo:
     out: VersionInfo = {}  # type: ignore[typeddict-item]
     if data.get("agentVersion") is not None:
         out["agent_version"] = data["agentVersion"]

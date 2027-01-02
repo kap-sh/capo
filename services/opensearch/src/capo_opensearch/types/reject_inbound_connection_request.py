@@ -14,6 +14,6 @@ class RejectInboundConnectionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RejectInboundConnectionRequest) -> dict:
+def _serialize_json(value: RejectInboundConnectionRequest) -> dict:
     out: dict = {}
     return out

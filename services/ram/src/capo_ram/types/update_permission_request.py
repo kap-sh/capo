@@ -19,12 +19,12 @@ class UpdatePermissionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePermissionRequest) -> dict:
+def _serialize_json(value: UpdatePermissionRequest) -> dict:
     out: dict = {}
     out["permissionArn"] = value["permission_arn"]
     import capo_ram.types.update_permission_status
 
-    out["status"] = capo_ram.types.update_permission_status.serialize_json(
+    out["status"] = capo_ram.types.update_permission_status._serialize_json(
         value["status"]
     )
     if "client_token" in value:

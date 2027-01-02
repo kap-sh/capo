@@ -11,7 +11,7 @@ ServiceRevisionsSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ServiceRevisionsSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> ServiceRevisionsSummaryList:
     import capo_ecs.types.service_revision_summary
 
     out: ServiceRevisionsSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ServiceRevisionsSummaryList:
         if item is None:
             continue
         out.append(
-            capo_ecs.types.service_revision_summary.deserialize_aws_json_1_1(item)
+            capo_ecs.types.service_revision_summary._deserialize_aws_json_1_1(item)
         )
     return out

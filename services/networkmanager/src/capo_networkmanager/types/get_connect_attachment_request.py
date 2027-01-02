@@ -14,6 +14,6 @@ class GetConnectAttachmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConnectAttachmentRequest) -> dict:
+def _serialize_json(value: GetConnectAttachmentRequest) -> dict:
     out: dict = {}
     return out

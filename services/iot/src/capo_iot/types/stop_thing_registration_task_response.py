@@ -8,6 +8,6 @@ class StopThingRegistrationTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopThingRegistrationTaskResponse:
+def _deserialize_json(data: dict) -> StopThingRegistrationTaskResponse:
     out: StopThingRegistrationTaskResponse = {}  # type: ignore[typeddict-item]
     return out

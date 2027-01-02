@@ -17,7 +17,7 @@ class GetCloudExadataInfrastructureUnallocatedResourcesInput(TypedDict, closed=T
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
+def _serialize_aws_json_1_0(
     value: GetCloudExadataInfrastructureUnallocatedResourcesInput,
 ) -> dict:
     out: dict = {}
@@ -25,7 +25,7 @@ def serialize_aws_json_1_0(
     if "db_servers" in value:
         import capo_odb.types.string_list
 
-        out["dbServers"] = capo_odb.types.string_list.serialize_aws_json_1_0(
+        out["dbServers"] = capo_odb.types.string_list._serialize_aws_json_1_0(
             value["db_servers"]
         )
     return out

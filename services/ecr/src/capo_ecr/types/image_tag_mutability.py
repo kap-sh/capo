@@ -11,9 +11,9 @@ ImageTagMutability: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImageTagMutability) -> str:
+def _serialize_aws_json_1_1(value: ImageTagMutability) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ImageTagMutability:
+def _deserialize_aws_json_1_1(data: str) -> ImageTagMutability:
     return cast(ImageTagMutability, data)

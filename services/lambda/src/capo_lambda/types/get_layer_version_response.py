@@ -46,13 +46,13 @@ class GetLayerVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetLayerVersionResponse:
+def _deserialize_json(data: dict) -> GetLayerVersionResponse:
     out: GetLayerVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Content") is not None:
         import capo_lambda.types.layer_version_content_output
 
         out["content"] = (
-            capo_lambda.types.layer_version_content_output.deserialize_json(
+            capo_lambda.types.layer_version_content_output._deserialize_json(
                 data["Content"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> GetLayerVersionResponse:
         import capo_lambda.types.compatible_architectures
 
         out["compatible_architectures"] = (
-            capo_lambda.types.compatible_architectures.deserialize_json(
+            capo_lambda.types.compatible_architectures._deserialize_json(
                 data["CompatibleArchitectures"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> GetLayerVersionResponse:
         import capo_lambda.types.compatible_runtimes
 
         out["compatible_runtimes"] = (
-            capo_lambda.types.compatible_runtimes.deserialize_json(
+            capo_lambda.types.compatible_runtimes._deserialize_json(
                 data["CompatibleRuntimes"]
             )
         )

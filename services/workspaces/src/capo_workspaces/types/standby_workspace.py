@@ -30,7 +30,7 @@ class StandbyWorkspace(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StandbyWorkspace) -> dict:
+def _serialize_aws_json_1_1(value: StandbyWorkspace) -> dict:
     out: dict = {}
     out["PrimaryWorkspaceId"] = value["primary_workspace_id"]
     if "volume_encryption_key" in value:
@@ -39,21 +39,21 @@ def serialize_aws_json_1_1(value: StandbyWorkspace) -> dict:
     if "tags" in value:
         import capo_workspaces.types.tag_list
 
-        out["Tags"] = capo_workspaces.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_workspaces.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "data_replication" in value:
         import capo_workspaces.types.data_replication
 
         out["DataReplication"] = (
-            capo_workspaces.types.data_replication.serialize_aws_json_1_1(
+            capo_workspaces.types.data_replication._serialize_aws_json_1_1(
                 value["data_replication"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StandbyWorkspace:
+def _deserialize_aws_json_1_1(data: dict) -> StandbyWorkspace:
     out: StandbyWorkspace = {}  # type: ignore[typeddict-item]
     if data.get("PrimaryWorkspaceId") is not None:
         out["primary_workspace_id"] = data["PrimaryWorkspaceId"]
@@ -68,14 +68,14 @@ def deserialize_aws_json_1_1(data: dict) -> StandbyWorkspace:
     if data.get("Tags") is not None:
         import capo_workspaces.types.tag_list
 
-        out["tags"] = capo_workspaces.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_workspaces.types.tag_list._deserialize_aws_json_1_1(
             data["Tags"]
         )
     if data.get("DataReplication") is not None:
         import capo_workspaces.types.data_replication
 
         out["data_replication"] = (
-            capo_workspaces.types.data_replication.deserialize_aws_json_1_1(
+            capo_workspaces.types.data_replication._deserialize_aws_json_1_1(
                 data["DataReplication"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> StandbyWorkspace:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StandbyWorkspace) -> dict:
+def _serialize_cbor(value: StandbyWorkspace) -> dict:
     out: dict = {}
     out["PrimaryWorkspaceId"] = value["primary_workspace_id"]
     if "volume_encryption_key" in value:
@@ -92,17 +92,17 @@ def serialize_cbor(value: StandbyWorkspace) -> dict:
     if "tags" in value:
         import capo_workspaces.types.tag_list
 
-        out["Tags"] = capo_workspaces.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_workspaces.types.tag_list._serialize_cbor(value["tags"])
     if "data_replication" in value:
         import capo_workspaces.types.data_replication
 
-        out["DataReplication"] = capo_workspaces.types.data_replication.serialize_cbor(
+        out["DataReplication"] = capo_workspaces.types.data_replication._serialize_cbor(
             value["data_replication"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> StandbyWorkspace:
+def _deserialize_cbor(data: dict) -> StandbyWorkspace:
     out: StandbyWorkspace = {}  # type: ignore[typeddict-item]
     if data.get("PrimaryWorkspaceId") is not None:
         out["primary_workspace_id"] = data["PrimaryWorkspaceId"]
@@ -117,12 +117,12 @@ def deserialize_cbor(data: dict) -> StandbyWorkspace:
     if data.get("Tags") is not None:
         import capo_workspaces.types.tag_list
 
-        out["tags"] = capo_workspaces.types.tag_list.deserialize_cbor(data["Tags"])
+        out["tags"] = capo_workspaces.types.tag_list._deserialize_cbor(data["Tags"])
     if data.get("DataReplication") is not None:
         import capo_workspaces.types.data_replication
 
         out["data_replication"] = (
-            capo_workspaces.types.data_replication.deserialize_cbor(
+            capo_workspaces.types.data_replication._deserialize_cbor(
                 data["DataReplication"]
             )
         )

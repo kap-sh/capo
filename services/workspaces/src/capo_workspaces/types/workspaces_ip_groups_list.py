@@ -11,7 +11,7 @@ WorkspacesIpGroupsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> WorkspacesIpGroupsList:
+def _deserialize_aws_json_1_1(data: list) -> WorkspacesIpGroupsList:
     import capo_workspaces.types.workspaces_ip_group
 
     out: WorkspacesIpGroupsList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> WorkspacesIpGroupsList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.workspaces_ip_group.deserialize_aws_json_1_1(item)
+            capo_workspaces.types.workspaces_ip_group._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> WorkspacesIpGroupsList:
+def _deserialize_cbor(data: list) -> WorkspacesIpGroupsList:
     import capo_workspaces.types.workspaces_ip_group
 
     out: WorkspacesIpGroupsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_workspaces.types.workspaces_ip_group.deserialize_cbor(item))
+        out.append(capo_workspaces.types.workspaces_ip_group._deserialize_cbor(item))
     return out

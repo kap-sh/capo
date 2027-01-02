@@ -16,25 +16,25 @@ class AccountSystemRolesFederation(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AccountSystemRolesFederation, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "roles" in value:
         import capo_redshift.types.system_role_name_list
 
-        capo_redshift.types.system_role_name_list.serialize_query(
+        capo_redshift.types.system_role_name_list._serialize_query(
             value["roles"], pairs, f"{key_prefix}Roles"
         )
 
 
-def deserialize_query(el: Element) -> AccountSystemRolesFederation:
+def _deserialize_query(el: Element) -> AccountSystemRolesFederation:
     out: AccountSystemRolesFederation = {}  # type: ignore[typeddict-item]
     child_roles = el.find("Roles")
     if child_roles is not None:
         import capo_redshift.types.system_role_name_list
 
-        out["roles"] = capo_redshift.types.system_role_name_list.deserialize_query(
+        out["roles"] = capo_redshift.types.system_role_name_list._deserialize_query(
             child_roles
         )
     return out

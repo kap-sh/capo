@@ -17,14 +17,14 @@ class HarnessInlineFunctionConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessInlineFunctionConfig) -> dict:
+def _serialize_json(value: HarnessInlineFunctionConfig) -> dict:
     out: dict = {}
     out["description"] = value["description"]
     out["inputSchema"] = value["input_schema"]
     return out
 
 
-def deserialize_json(data: dict) -> HarnessInlineFunctionConfig:
+def _deserialize_json(data: dict) -> HarnessInlineFunctionConfig:
     out: HarnessInlineFunctionConfig = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:
         out["description"] = data["description"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> HarnessInlineFunctionConfig:
     return out
 
 
-def redact_sensitive(value: HarnessInlineFunctionConfig) -> dict[str, Any]:
+def _redact_sensitive(value: HarnessInlineFunctionConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

@@ -17,7 +17,7 @@ class EnableUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnableUserRequest) -> dict:
+def _serialize_json(value: EnableUserRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]

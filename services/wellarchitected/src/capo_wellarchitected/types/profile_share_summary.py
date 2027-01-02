@@ -22,7 +22,7 @@ class ProfileShareSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProfileShareSummary:
+def _deserialize_json(data: dict) -> ProfileShareSummary:
     out: ProfileShareSummary = {}  # type: ignore[typeddict-item]
     if data.get("ShareId") is not None:
         out["share_id"] = data["ShareId"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> ProfileShareSummary:
     if data.get("Status") is not None:
         import capo_wellarchitected.types.share_status
 
-        out["status"] = capo_wellarchitected.types.share_status.deserialize_json(
+        out["status"] = capo_wellarchitected.types.share_status._deserialize_json(
             data["Status"]
         )
     if data.get("StatusMessage") is not None:

@@ -50,7 +50,7 @@ class DistinguishedName(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DistinguishedName:
+def _deserialize_aws_json_1_1(data: dict) -> DistinguishedName:
     out: DistinguishedName = {}  # type: ignore[typeddict-item]
     if data.get("CommonName") is not None:
         out["common_name"] = data["CommonName"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> DistinguishedName:
         import capo_acm.types.domain_component_list
 
         out["domain_components"] = (
-            capo_acm.types.domain_component_list.deserialize_aws_json_1_1(
+            capo_acm.types.domain_component_list._deserialize_aws_json_1_1(
                 data["DomainComponents"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> DistinguishedName:
         import capo_acm.types.custom_attribute_list
 
         out["custom_attributes"] = (
-            capo_acm.types.custom_attribute_list.deserialize_aws_json_1_1(
+            capo_acm.types.custom_attribute_list._deserialize_aws_json_1_1(
                 data["CustomAttributes"]
             )
         )

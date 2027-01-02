@@ -26,12 +26,12 @@ class ListUsageLimitsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListUsageLimitsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListUsageLimitsRequest) -> dict:
     out: dict = {}
     if "scope" in value:
         import capo_kiro_admin.types.usage_limit_scope
 
-        out["scope"] = capo_kiro_admin.types.usage_limit_scope.serialize_aws_json_1_0(
+        out["scope"] = capo_kiro_admin.types.usage_limit_scope._serialize_aws_json_1_0(
             value["scope"]
         )
     if "scope_id" in value:
@@ -40,7 +40,7 @@ def serialize_aws_json_1_0(value: ListUsageLimitsRequest) -> dict:
         import capo_kiro_admin.types.resource_type
 
         out["resourceType"] = (
-            capo_kiro_admin.types.resource_type.serialize_aws_json_1_0(
+            capo_kiro_admin.types.resource_type._serialize_aws_json_1_0(
                 value["resource_type"]
             )
         )
@@ -52,12 +52,12 @@ def serialize_aws_json_1_0(value: ListUsageLimitsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListUsageLimitsRequest) -> dict:
+def _serialize_cbor(value: ListUsageLimitsRequest) -> dict:
     out: dict = {}
     if "scope" in value:
         import capo_kiro_admin.types.usage_limit_scope
 
-        out["scope"] = capo_kiro_admin.types.usage_limit_scope.serialize_cbor(
+        out["scope"] = capo_kiro_admin.types.usage_limit_scope._serialize_cbor(
             value["scope"]
         )
     if "scope_id" in value:
@@ -65,7 +65,7 @@ def serialize_cbor(value: ListUsageLimitsRequest) -> dict:
     if "resource_type" in value:
         import capo_kiro_admin.types.resource_type
 
-        out["resourceType"] = capo_kiro_admin.types.resource_type.serialize_cbor(
+        out["resourceType"] = capo_kiro_admin.types.resource_type._serialize_cbor(
             value["resource_type"]
         )
     if "max_results" in value:

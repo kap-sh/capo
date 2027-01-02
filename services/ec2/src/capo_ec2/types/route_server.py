@@ -39,7 +39,7 @@ class RouteServer(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> RouteServer:
+def _deserialize_ec2_query(el: Element) -> RouteServer:
     out: RouteServer = {}  # type: ignore[typeddict-item]
     child_route_server_id = el.find("routeServerId")
     if child_route_server_id is not None:
@@ -51,20 +51,20 @@ def deserialize_ec2_query(el: Element) -> RouteServer:
     if child_state is not None:
         import capo_ec2.types.route_server_state
 
-        out["state"] = capo_ec2.types.route_server_state.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.route_server_state._deserialize_ec2_query(
             child_state
         )
     child_tags = el.find("tagSet")
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_persist_routes_state = el.find("persistRoutesState")
     if child_persist_routes_state is not None:
         import capo_ec2.types.route_server_persist_routes_state
 
         out["persist_routes_state"] = (
-            capo_ec2.types.route_server_persist_routes_state.deserialize_ec2_query(
+            capo_ec2.types.route_server_persist_routes_state._deserialize_ec2_query(
                 child_persist_routes_state
             )
         )

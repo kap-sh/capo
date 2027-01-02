@@ -17,15 +17,17 @@ class GeoMatchSetUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GeoMatchSetUpdate) -> dict:
+def _serialize_aws_json_1_1(value: GeoMatchSetUpdate) -> dict:
     out: dict = {}
     import capo_waf.types.change_action
 
-    out["Action"] = capo_waf.types.change_action.serialize_aws_json_1_1(value["action"])
+    out["Action"] = capo_waf.types.change_action._serialize_aws_json_1_1(
+        value["action"]
+    )
     import capo_waf.types.geo_match_constraint
 
     out["GeoMatchConstraint"] = (
-        capo_waf.types.geo_match_constraint.serialize_aws_json_1_1(
+        capo_waf.types.geo_match_constraint._serialize_aws_json_1_1(
             value["geo_match_constraint"]
         )
     )

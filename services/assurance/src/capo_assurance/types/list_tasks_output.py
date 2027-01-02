@@ -17,12 +17,12 @@ class ListTasksOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListTasksOutput:
+def _deserialize_cbor(data: dict) -> ListTasksOutput:
     out: ListTasksOutput = {}  # type: ignore[typeddict-item]
     if data.get("tasks") is not None:
         import capo_assurance.types.task_summary_list
 
-        out["tasks"] = capo_assurance.types.task_summary_list.deserialize_cbor(
+        out["tasks"] = capo_assurance.types.task_summary_list._deserialize_cbor(
             data["tasks"]
         )
     else:

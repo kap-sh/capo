@@ -11,9 +11,9 @@ InputFilter: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputFilter) -> str:
+def _serialize_json(value: InputFilter) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InputFilter:
+def _deserialize_json(data: str) -> InputFilter:
     return cast(InputFilter, data)

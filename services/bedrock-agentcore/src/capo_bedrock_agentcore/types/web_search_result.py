@@ -22,7 +22,7 @@ class WebSearchResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WebSearchResult:
+def _deserialize_json(data: dict) -> WebSearchResult:
     out: WebSearchResult = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:
         out["title"] = data["title"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> WebSearchResult:
         import capo_bedrock_agentcore.types.date_timestamp
 
         out["published_at"] = (
-            capo_bedrock_agentcore.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore.types.date_timestamp._deserialize_json(
                 data["publishedAt"]
             )
         )

@@ -27,7 +27,7 @@ class UpdateAcceleratorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateAcceleratorRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateAcceleratorRequest) -> dict:
     out: dict = {}
     out["AcceleratorArn"] = value["accelerator_arn"]
     if "name" in value:
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: UpdateAcceleratorRequest) -> dict:
         import capo_global_accelerator.types.ip_address_type
 
         out["IpAddressType"] = (
-            capo_global_accelerator.types.ip_address_type.serialize_aws_json_1_1(
+            capo_global_accelerator.types.ip_address_type._serialize_aws_json_1_1(
                 value["ip_address_type"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: UpdateAcceleratorRequest) -> dict:
         import capo_global_accelerator.types.ip_addresses
 
         out["IpAddresses"] = (
-            capo_global_accelerator.types.ip_addresses.serialize_aws_json_1_1(
+            capo_global_accelerator.types.ip_addresses._serialize_aws_json_1_1(
                 value["ip_addresses"]
             )
         )

@@ -23,7 +23,7 @@ class EncryptionSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncryptionSetting) -> dict:
+def _serialize_json(value: EncryptionSetting) -> dict:
     out: dict = {}
     if "kms_key_arn" in value:
         out["kmsKeyArn"] = value["kms_key_arn"]
@@ -34,7 +34,7 @@ def serialize_json(value: EncryptionSetting) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EncryptionSetting:
+def _deserialize_json(data: dict) -> EncryptionSetting:
     out: EncryptionSetting = {}  # type: ignore[typeddict-item]
     if data.get("kmsKeyArn") is not None:
         out["kms_key_arn"] = data["kmsKeyArn"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> EncryptionSetting:
     return out
 
 
-def redact_sensitive(value: EncryptionSetting) -> dict[str, Any]:
+def _redact_sensitive(value: EncryptionSetting) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "bot_locale_export_password" in value:
         out["bot_locale_export_password"] = "*** Sensitive Data Redacted ***"

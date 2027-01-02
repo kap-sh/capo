@@ -11,7 +11,7 @@ CustomerAccountSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> CustomerAccountSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> CustomerAccountSummaryList:
     import capo_partnercentral_selling.types.customer_account_summary
 
     out: CustomerAccountSummaryList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_0(data: list) -> CustomerAccountSummaryList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_selling.types.customer_account_summary.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.customer_account_summary._deserialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: CustomerAccountSummaryList) -> list[Any]:
+def _redact_sensitive(value: CustomerAccountSummaryList) -> list[Any]:
     import capo_partnercentral_selling.types.customer_account_summary
 
     return [
-        capo_partnercentral_selling.types.customer_account_summary.redact_sensitive(
+        capo_partnercentral_selling.types.customer_account_summary._redact_sensitive(
             item
         )
         for item in value

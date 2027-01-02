@@ -16,16 +16,16 @@ class TimeRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeRange) -> dict:
+def _serialize_json(value: TimeRange) -> dict:
     out: dict = {}
     import capo_groundstation.types._prelude.timestamp
 
-    out["startTime"] = capo_groundstation.types._prelude.timestamp.serialize_json(
+    out["startTime"] = capo_groundstation.types._prelude.timestamp._serialize_json(
         value["start_time"]
     )
     import capo_groundstation.types._prelude.timestamp
 
-    out["endTime"] = capo_groundstation.types._prelude.timestamp.serialize_json(
+    out["endTime"] = capo_groundstation.types._prelude.timestamp._serialize_json(
         value["end_time"]
     )
     return out

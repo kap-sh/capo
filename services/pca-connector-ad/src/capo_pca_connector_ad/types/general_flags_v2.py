@@ -11,7 +11,7 @@ class GeneralFlagsV2(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeneralFlagsV2) -> dict:
+def _serialize_json(value: GeneralFlagsV2) -> dict:
     out: dict = {}
     if "auto_enrollment" in value:
         out["AutoEnrollment"] = value["auto_enrollment"]
@@ -20,7 +20,7 @@ def serialize_json(value: GeneralFlagsV2) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GeneralFlagsV2:
+def _deserialize_json(data: dict) -> GeneralFlagsV2:
     out: GeneralFlagsV2 = {}  # type: ignore[typeddict-item]
     if data.get("AutoEnrollment") is not None:
         out["auto_enrollment"] = data["AutoEnrollment"]

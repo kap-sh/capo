@@ -50,7 +50,7 @@ class RecommendationJobContainerConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecommendationJobContainerConfig) -> dict:
+def _serialize_aws_json_1_1(value: RecommendationJobContainerConfig) -> dict:
     out: dict = {}
     if "domain" in value:
         out["Domain"] = value["domain"]
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: RecommendationJobContainerConfig) -> dict:
         import capo_sagemaker.types.recommendation_job_payload_config
 
         out["PayloadConfig"] = (
-            capo_sagemaker.types.recommendation_job_payload_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_payload_config._serialize_aws_json_1_1(
                 value["payload_config"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_aws_json_1_1(value: RecommendationJobContainerConfig) -> dict:
         import capo_sagemaker.types.recommendation_job_supported_instance_types
 
         out["SupportedInstanceTypes"] = (
-            capo_sagemaker.types.recommendation_job_supported_instance_types.serialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_supported_instance_types._serialize_aws_json_1_1(
                 value["supported_instance_types"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_aws_json_1_1(value: RecommendationJobContainerConfig) -> dict:
         import capo_sagemaker.types.recommendation_job_supported_endpoint_type
 
         out["SupportedEndpointType"] = (
-            capo_sagemaker.types.recommendation_job_supported_endpoint_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_supported_endpoint_type._serialize_aws_json_1_1(
                 value["supported_endpoint_type"]
             )
         )
@@ -92,14 +92,14 @@ def serialize_aws_json_1_1(value: RecommendationJobContainerConfig) -> dict:
         import capo_sagemaker.types.recommendation_job_supported_response_mime_types
 
         out["SupportedResponseMIMETypes"] = (
-            capo_sagemaker.types.recommendation_job_supported_response_mime_types.serialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_supported_response_mime_types._serialize_aws_json_1_1(
                 value["supported_response_mime_types"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RecommendationJobContainerConfig:
+def _deserialize_aws_json_1_1(data: dict) -> RecommendationJobContainerConfig:
     out: RecommendationJobContainerConfig = {}  # type: ignore[typeddict-item]
     if data.get("Domain") is not None:
         out["domain"] = data["Domain"]
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecommendationJobContainerConfig:
         import capo_sagemaker.types.recommendation_job_payload_config
 
         out["payload_config"] = (
-            capo_sagemaker.types.recommendation_job_payload_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_payload_config._deserialize_aws_json_1_1(
                 data["PayloadConfig"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecommendationJobContainerConfig:
         import capo_sagemaker.types.recommendation_job_supported_instance_types
 
         out["supported_instance_types"] = (
-            capo_sagemaker.types.recommendation_job_supported_instance_types.deserialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_supported_instance_types._deserialize_aws_json_1_1(
                 data["SupportedInstanceTypes"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecommendationJobContainerConfig:
         import capo_sagemaker.types.recommendation_job_supported_endpoint_type
 
         out["supported_endpoint_type"] = (
-            capo_sagemaker.types.recommendation_job_supported_endpoint_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_supported_endpoint_type._deserialize_aws_json_1_1(
                 data["SupportedEndpointType"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecommendationJobContainerConfig:
         import capo_sagemaker.types.recommendation_job_supported_response_mime_types
 
         out["supported_response_mime_types"] = (
-            capo_sagemaker.types.recommendation_job_supported_response_mime_types.deserialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_supported_response_mime_types._deserialize_aws_json_1_1(
                 data["SupportedResponseMIMETypes"]
             )
         )

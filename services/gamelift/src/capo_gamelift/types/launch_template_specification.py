@@ -26,7 +26,7 @@ class LaunchTemplateSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LaunchTemplateSpecification) -> dict:
+def _serialize_aws_json_1_1(value: LaunchTemplateSpecification) -> dict:
     out: dict = {}
     if "launch_template_id" in value:
         out["LaunchTemplateId"] = value["launch_template_id"]
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: LaunchTemplateSpecification) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LaunchTemplateSpecification) -> dict:
+def _serialize_cbor(value: LaunchTemplateSpecification) -> dict:
     out: dict = {}
     if "launch_template_id" in value:
         out["LaunchTemplateId"] = value["launch_template_id"]

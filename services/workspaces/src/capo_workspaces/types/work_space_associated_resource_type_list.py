@@ -11,13 +11,13 @@ WorkSpaceAssociatedResourceTypeList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkSpaceAssociatedResourceTypeList) -> list:
+def _serialize_aws_json_1_1(value: WorkSpaceAssociatedResourceTypeList) -> list:
     import capo_workspaces.types.work_space_associated_resource_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_workspaces.types.work_space_associated_resource_type.serialize_aws_json_1_1(
+            capo_workspaces.types.work_space_associated_resource_type._serialize_aws_json_1_1(
                 item
             )
         )
@@ -25,13 +25,13 @@ def serialize_aws_json_1_1(value: WorkSpaceAssociatedResourceTypeList) -> list:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WorkSpaceAssociatedResourceTypeList) -> list:
+def _serialize_cbor(value: WorkSpaceAssociatedResourceTypeList) -> list:
     import capo_workspaces.types.work_space_associated_resource_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_workspaces.types.work_space_associated_resource_type.serialize_cbor(
+            capo_workspaces.types.work_space_associated_resource_type._serialize_cbor(
                 item
             )
         )

@@ -24,7 +24,7 @@ class CreateMonitoringScheduleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateMonitoringScheduleRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateMonitoringScheduleRequest) -> dict:
     out: dict = {}
     if "monitoring_schedule_name" in value:
         out["MonitoringScheduleName"] = value["monitoring_schedule_name"]
@@ -32,14 +32,14 @@ def serialize_aws_json_1_1(value: CreateMonitoringScheduleRequest) -> dict:
         import capo_sagemaker.types.monitoring_schedule_config
 
         out["MonitoringScheduleConfig"] = (
-            capo_sagemaker.types.monitoring_schedule_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_schedule_config._serialize_aws_json_1_1(
                 value["monitoring_schedule_config"]
             )
         )
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

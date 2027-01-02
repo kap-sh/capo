@@ -20,13 +20,13 @@ class ListEnrollmentStatusesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListEnrollmentStatusesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListEnrollmentStatusesResponse:
     out: ListEnrollmentStatusesResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_cost_optimization_hub.types.account_enrollment_statuses
 
         out["items"] = (
-            capo_cost_optimization_hub.types.account_enrollment_statuses.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.account_enrollment_statuses._deserialize_aws_json_1_0(
                 data["items"]
             )
         )

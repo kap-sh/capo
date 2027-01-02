@@ -20,13 +20,13 @@ class AwsProductsSpendInsightsBySource(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AwsProductsSpendInsightsBySource:
+def _deserialize_aws_json_1_0(data: dict) -> AwsProductsSpendInsightsBySource:
     out: AwsProductsSpendInsightsBySource = {}  # type: ignore[typeddict-item]
     if data.get("Partner") is not None:
         import capo_partnercentral_selling.types.aws_product_insights
 
         out["partner"] = (
-            capo_partnercentral_selling.types.aws_product_insights.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aws_product_insights._deserialize_aws_json_1_0(
                 data["Partner"]
             )
         )
@@ -34,20 +34,20 @@ def deserialize_aws_json_1_0(data: dict) -> AwsProductsSpendInsightsBySource:
         import capo_partnercentral_selling.types.aws_product_insights
 
         out["aws"] = (
-            capo_partnercentral_selling.types.aws_product_insights.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aws_product_insights._deserialize_aws_json_1_0(
                 data["AWS"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AwsProductsSpendInsightsBySource) -> dict[str, Any]:
+def _redact_sensitive(value: AwsProductsSpendInsightsBySource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "partner" in value:
         import capo_partnercentral_selling.types.aws_product_insights
 
         out["partner"] = (
-            capo_partnercentral_selling.types.aws_product_insights.redact_sensitive(
+            capo_partnercentral_selling.types.aws_product_insights._redact_sensitive(
                 value["partner"]
             )
         )
@@ -55,7 +55,7 @@ def redact_sensitive(value: AwsProductsSpendInsightsBySource) -> dict[str, Any]:
         import capo_partnercentral_selling.types.aws_product_insights
 
         out["aws"] = (
-            capo_partnercentral_selling.types.aws_product_insights.redact_sensitive(
+            capo_partnercentral_selling.types.aws_product_insights._redact_sensitive(
                 value["aws"]
             )
         )

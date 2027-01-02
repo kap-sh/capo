@@ -17,21 +17,21 @@ class ListExportsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListExportsResponse:
+def _deserialize_json(data: dict) -> ListExportsResponse:
     out: ListExportsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_mgn.types.exports_list
 
-        out["items"] = capo_mgn.types.exports_list.deserialize_json(data["items"])
+        out["items"] = capo_mgn.types.exports_list._deserialize_json(data["items"])
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     return out
 
 
-def redact_sensitive(value: ListExportsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListExportsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_mgn.types.exports_list
 
-        out["items"] = capo_mgn.types.exports_list.redact_sensitive(value["items"])
+        out["items"] = capo_mgn.types.exports_list._redact_sensitive(value["items"])
     return out

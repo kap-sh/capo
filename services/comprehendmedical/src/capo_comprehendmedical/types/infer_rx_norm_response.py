@@ -19,13 +19,13 @@ class InferRxNormResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InferRxNormResponse:
+def _deserialize_aws_json_1_1(data: dict) -> InferRxNormResponse:
     out: InferRxNormResponse = {}  # type: ignore[typeddict-item]
     if data.get("Entities") is not None:
         import capo_comprehendmedical.types.rx_norm_entity_list
 
         out["entities"] = (
-            capo_comprehendmedical.types.rx_norm_entity_list.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.rx_norm_entity_list._deserialize_aws_json_1_1(
                 data["Entities"]
             )
         )
@@ -39,13 +39,13 @@ def deserialize_aws_json_1_1(data: dict) -> InferRxNormResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> InferRxNormResponse:
+def _deserialize_cbor(data: dict) -> InferRxNormResponse:
     out: InferRxNormResponse = {}  # type: ignore[typeddict-item]
     if data.get("Entities") is not None:
         import capo_comprehendmedical.types.rx_norm_entity_list
 
         out["entities"] = (
-            capo_comprehendmedical.types.rx_norm_entity_list.deserialize_cbor(
+            capo_comprehendmedical.types.rx_norm_entity_list._deserialize_cbor(
                 data["Entities"]
             )
         )

@@ -11,7 +11,7 @@ class TimePeriod(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TimePeriod) -> dict:
+def _serialize_aws_json_1_0(value: TimePeriod) -> dict:
     out: dict = {}
     out["start"] = value["start"]
     out["end"] = value["end"]

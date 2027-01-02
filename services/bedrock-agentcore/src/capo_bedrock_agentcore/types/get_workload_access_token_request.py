@@ -14,7 +14,7 @@ class GetWorkloadAccessTokenRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWorkloadAccessTokenRequest) -> dict:
+def _serialize_json(value: GetWorkloadAccessTokenRequest) -> dict:
     out: dict = {}
     out["workloadName"] = value["workload_name"]
     return out

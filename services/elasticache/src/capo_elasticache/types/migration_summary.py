@@ -21,7 +21,7 @@ class MigrationSummary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> MigrationSummary:
+def _deserialize_query(el: Element) -> MigrationSummary:
     out: MigrationSummary = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")
     if child_status is not None:
@@ -30,7 +30,7 @@ def deserialize_query(el: Element) -> MigrationSummary:
     if child_migration_endpoint is not None:
         import capo_elasticache.types.endpoint
 
-        out["migration_endpoint"] = capo_elasticache.types.endpoint.deserialize_query(
+        out["migration_endpoint"] = capo_elasticache.types.endpoint._deserialize_query(
             child_migration_endpoint
         )
     child_cutover_mode = el.find("CutoverMode")

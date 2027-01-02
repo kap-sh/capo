@@ -37,27 +37,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_deadline.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_deadline.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_deadline.errors.conflict_exception.ConflictException.from_json(
+            raise capo_deadline.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "InternalServerErrorException":
-            raise capo_deadline.errors.internal_server_error_exception.InternalServerErrorException.from_json(
+            raise capo_deadline.errors.internal_server_error_exception.InternalServerErrorException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_deadline.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_deadline.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_deadline.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_deadline.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_deadline.errors.validation_exception.ValidationException.from_json(
+            raise capo_deadline.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -132,7 +132,7 @@ def build_request(
     if "client_token" in input_:
         headers["X-Amz-Client-Token"] = input_["client_token"]
     body: bytes | None = json.dumps(
-        capo_deadline.types.update_step_request.serialize_json(input_), allow_nan=False
+        capo_deadline.types.update_step_request._serialize_json(input_), allow_nan=False
     ).encode()
     headers["content-type"] = "application/json"
     signer = (

@@ -14,6 +14,6 @@ class DeleteBackupPlanInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteBackupPlanInput) -> dict:
+def _serialize_json(value: DeleteBackupPlanInput) -> dict:
     out: dict = {}
     return out

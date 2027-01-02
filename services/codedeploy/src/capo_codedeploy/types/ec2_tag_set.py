@@ -16,26 +16,26 @@ class EC2TagSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EC2TagSet) -> dict:
+def _serialize_aws_json_1_1(value: EC2TagSet) -> dict:
     out: dict = {}
     if "ec2_tag_set_list" in value:
         import capo_codedeploy.types.ec2_tag_set_list
 
         out["ec2TagSetList"] = (
-            capo_codedeploy.types.ec2_tag_set_list.serialize_aws_json_1_1(
+            capo_codedeploy.types.ec2_tag_set_list._serialize_aws_json_1_1(
                 value["ec2_tag_set_list"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EC2TagSet:
+def _deserialize_aws_json_1_1(data: dict) -> EC2TagSet:
     out: EC2TagSet = {}  # type: ignore[typeddict-item]
     if data.get("ec2TagSetList") is not None:
         import capo_codedeploy.types.ec2_tag_set_list
 
         out["ec2_tag_set_list"] = (
-            capo_codedeploy.types.ec2_tag_set_list.deserialize_aws_json_1_1(
+            capo_codedeploy.types.ec2_tag_set_list._deserialize_aws_json_1_1(
                 data["ec2TagSetList"]
             )
         )
@@ -43,24 +43,24 @@ def deserialize_aws_json_1_1(data: dict) -> EC2TagSet:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EC2TagSet) -> dict:
+def _serialize_cbor(value: EC2TagSet) -> dict:
     out: dict = {}
     if "ec2_tag_set_list" in value:
         import capo_codedeploy.types.ec2_tag_set_list
 
-        out["ec2TagSetList"] = capo_codedeploy.types.ec2_tag_set_list.serialize_cbor(
+        out["ec2TagSetList"] = capo_codedeploy.types.ec2_tag_set_list._serialize_cbor(
             value["ec2_tag_set_list"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> EC2TagSet:
+def _deserialize_cbor(data: dict) -> EC2TagSet:
     out: EC2TagSet = {}  # type: ignore[typeddict-item]
     if data.get("ec2TagSetList") is not None:
         import capo_codedeploy.types.ec2_tag_set_list
 
         out["ec2_tag_set_list"] = (
-            capo_codedeploy.types.ec2_tag_set_list.deserialize_cbor(
+            capo_codedeploy.types.ec2_tag_set_list._deserialize_cbor(
                 data["ec2TagSetList"]
             )
         )

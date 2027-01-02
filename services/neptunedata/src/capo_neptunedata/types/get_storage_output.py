@@ -33,50 +33,54 @@ class GetStorageOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetStorageOutput:
+def _deserialize_json(data: dict) -> GetStorageOutput:
     out: GetStorageOutput = {}  # type: ignore[typeddict-item]
     if data.get("totalStorageBytesUsed") is not None:
         out["total_storage_bytes_used"] = data["totalStorageBytesUsed"]
     if data.get("quads") is not None:
         import capo_neptunedata.types.quads_indexes_info
 
-        out["quads"] = capo_neptunedata.types.quads_indexes_info.deserialize_json(
+        out["quads"] = capo_neptunedata.types.quads_indexes_info._deserialize_json(
             data["quads"]
         )
     if data.get("dictionaries") is not None:
         import capo_neptunedata.types.dictionaries_info
 
-        out["dictionaries"] = capo_neptunedata.types.dictionaries_info.deserialize_json(
-            data["dictionaries"]
+        out["dictionaries"] = (
+            capo_neptunedata.types.dictionaries_info._deserialize_json(
+                data["dictionaries"]
+            )
         )
     if data.get("undoLogs") is not None:
         import capo_neptunedata.types.undo_logs_metrics
 
-        out["undo_logs"] = capo_neptunedata.types.undo_logs_metrics.deserialize_json(
+        out["undo_logs"] = capo_neptunedata.types.undo_logs_metrics._deserialize_json(
             data["undoLogs"]
         )
     if data.get("streams") is not None:
         import capo_neptunedata.types.storage_metrics
 
-        out["streams"] = capo_neptunedata.types.storage_metrics.deserialize_json(
+        out["streams"] = capo_neptunedata.types.storage_metrics._deserialize_json(
             data["streams"]
         )
     if data.get("dfeStatistics") is not None:
         import capo_neptunedata.types.storage_metrics
 
-        out["dfe_statistics"] = capo_neptunedata.types.storage_metrics.deserialize_json(
-            data["dfeStatistics"]
+        out["dfe_statistics"] = (
+            capo_neptunedata.types.storage_metrics._deserialize_json(
+                data["dfeStatistics"]
+            )
         )
     if data.get("schema") is not None:
         import capo_neptunedata.types.storage_metrics
 
-        out["schema"] = capo_neptunedata.types.storage_metrics.deserialize_json(
+        out["schema"] = capo_neptunedata.types.storage_metrics._deserialize_json(
             data["schema"]
         )
     if data.get("internals") is not None:
         import capo_neptunedata.types.storage_metrics
 
-        out["internals"] = capo_neptunedata.types.storage_metrics.deserialize_json(
+        out["internals"] = capo_neptunedata.types.storage_metrics._deserialize_json(
             data["internals"]
         )
     return out

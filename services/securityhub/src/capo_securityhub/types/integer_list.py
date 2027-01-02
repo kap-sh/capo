@@ -9,9 +9,9 @@ IntegerList: TypeAlias = list["capo_securityhub.types.integer.Integer"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegerList) -> list:
+def _serialize_json(value: IntegerList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> IntegerList:
+def _deserialize_json(data: list) -> IntegerList:
     return [item for item in data if item is not None]

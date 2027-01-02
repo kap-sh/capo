@@ -153,7 +153,7 @@ class ClusterInstanceGroupDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ClusterInstanceGroupDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterInstanceGroupDetails:
     out: ClusterInstanceGroupDetails = {}  # type: ignore[typeddict-item]
     if data.get("CurrentCount") is not None:
         out["current_count"] = data["CurrentCount"]
@@ -167,7 +167,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterInstanceGroupDetails:
         import capo_sagemaker.types.cluster_instance_type
 
         out["instance_type"] = (
-            capo_sagemaker.types.cluster_instance_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_instance_type._deserialize_aws_json_1_1(
                 data["InstanceType"]
             )
         )
@@ -175,7 +175,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterInstanceGroupDetails:
         import capo_sagemaker.types.cluster_instance_requirement_details
 
         out["instance_requirements"] = (
-            capo_sagemaker.types.cluster_instance_requirement_details.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_instance_requirement_details._deserialize_aws_json_1_1(
                 data["InstanceRequirements"]
             )
         )
@@ -183,7 +183,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterInstanceGroupDetails:
         import capo_sagemaker.types.cluster_instance_type_details
 
         out["instance_type_details"] = (
-            capo_sagemaker.types.cluster_instance_type_details.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_instance_type_details._deserialize_aws_json_1_1(
                 data["InstanceTypeDetails"]
             )
         )
@@ -191,7 +191,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterInstanceGroupDetails:
         import capo_sagemaker.types.cluster_life_cycle_config
 
         out["life_cycle_config"] = (
-            capo_sagemaker.types.cluster_life_cycle_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_life_cycle_config._deserialize_aws_json_1_1(
                 data["LifeCycleConfig"]
             )
         )
@@ -203,7 +203,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterInstanceGroupDetails:
         import capo_sagemaker.types.cluster_instance_storage_configs
 
         out["instance_storage_configs"] = (
-            capo_sagemaker.types.cluster_instance_storage_configs.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_instance_storage_configs._deserialize_aws_json_1_1(
                 data["InstanceStorageConfigs"]
             )
         )
@@ -211,7 +211,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterInstanceGroupDetails:
         import capo_sagemaker.types.on_start_deep_health_checks
 
         out["on_start_deep_health_checks"] = (
-            capo_sagemaker.types.on_start_deep_health_checks.deserialize_aws_json_1_1(
+            capo_sagemaker.types.on_start_deep_health_checks._deserialize_aws_json_1_1(
                 data["OnStartDeepHealthChecks"]
             )
         )
@@ -219,7 +219,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterInstanceGroupDetails:
         import capo_sagemaker.types.instance_group_status
 
         out["status"] = (
-            capo_sagemaker.types.instance_group_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.instance_group_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -231,7 +231,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterInstanceGroupDetails:
         import capo_sagemaker.types.vpc_config
 
         out["override_vpc_config"] = (
-            capo_sagemaker.types.vpc_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.vpc_config._deserialize_aws_json_1_1(
                 data["OverrideVpcConfig"]
             )
         )
@@ -239,7 +239,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterInstanceGroupDetails:
         import capo_sagemaker.types.scheduled_update_config
 
         out["scheduled_update_config"] = (
-            capo_sagemaker.types.scheduled_update_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.scheduled_update_config._deserialize_aws_json_1_1(
                 data["ScheduledUpdateConfig"]
             )
         )
@@ -247,7 +247,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterInstanceGroupDetails:
         import capo_sagemaker.types.cluster_auto_patch_config_details
 
         out["auto_patch_config"] = (
-            capo_sagemaker.types.cluster_auto_patch_config_details.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_auto_patch_config_details._deserialize_aws_json_1_1(
                 data["AutoPatchConfig"]
             )
         )
@@ -263,7 +263,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterInstanceGroupDetails:
         import capo_sagemaker.types.cluster_image_version_status
 
         out["image_version_status"] = (
-            capo_sagemaker.types.cluster_image_version_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_image_version_status._deserialize_aws_json_1_1(
                 data["ImageVersionStatus"]
             )
         )
@@ -271,7 +271,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterInstanceGroupDetails:
         import capo_sagemaker.types.active_operations
 
         out["active_operations"] = (
-            capo_sagemaker.types.active_operations.deserialize_aws_json_1_1(
+            capo_sagemaker.types.active_operations._deserialize_aws_json_1_1(
                 data["ActiveOperations"]
             )
         )
@@ -279,7 +279,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterInstanceGroupDetails:
         import capo_sagemaker.types.cluster_kubernetes_config_details
 
         out["kubernetes_config"] = (
-            capo_sagemaker.types.cluster_kubernetes_config_details.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_kubernetes_config_details._deserialize_aws_json_1_1(
                 data["KubernetesConfig"]
             )
         )
@@ -287,7 +287,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterInstanceGroupDetails:
         import capo_sagemaker.types.cluster_capacity_requirements
 
         out["capacity_requirements"] = (
-            capo_sagemaker.types.cluster_capacity_requirements.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_capacity_requirements._deserialize_aws_json_1_1(
                 data["CapacityRequirements"]
             )
         )
@@ -297,7 +297,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterInstanceGroupDetails:
         import capo_sagemaker.types.software_update_status
 
         out["software_update_status"] = (
-            capo_sagemaker.types.software_update_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.software_update_status._deserialize_aws_json_1_1(
                 data["SoftwareUpdateStatus"]
             )
         )
@@ -305,7 +305,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterInstanceGroupDetails:
         import capo_sagemaker.types.deployment_configuration
 
         out["active_software_update_config"] = (
-            capo_sagemaker.types.deployment_configuration.deserialize_aws_json_1_1(
+            capo_sagemaker.types.deployment_configuration._deserialize_aws_json_1_1(
                 data["ActiveSoftwareUpdateConfig"]
             )
         )
@@ -313,7 +313,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterInstanceGroupDetails:
         import capo_sagemaker.types.cluster_slurm_config_details
 
         out["slurm_config"] = (
-            capo_sagemaker.types.cluster_slurm_config_details.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_slurm_config_details._deserialize_aws_json_1_1(
                 data["SlurmConfig"]
             )
         )
@@ -321,7 +321,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterInstanceGroupDetails:
         import capo_sagemaker.types.cluster_network_interface_details
 
         out["network_interface"] = (
-            capo_sagemaker.types.cluster_network_interface_details.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_network_interface_details._deserialize_aws_json_1_1(
                 data["NetworkInterface"]
             )
         )

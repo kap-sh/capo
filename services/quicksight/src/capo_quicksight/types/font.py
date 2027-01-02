@@ -14,14 +14,14 @@ class Font(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Font) -> dict:
+def _serialize_json(value: Font) -> dict:
     out: dict = {}
     if "font_family" in value:
         out["FontFamily"] = value["font_family"]
     return out
 
 
-def deserialize_json(data: dict) -> Font:
+def _deserialize_json(data: dict) -> Font:
     out: Font = {}  # type: ignore[typeddict-item]
     if data.get("FontFamily") is not None:
         out["font_family"] = data["FontFamily"]

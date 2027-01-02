@@ -8,6 +8,6 @@ class UpdateRootDomainUnitOwnerOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateRootDomainUnitOwnerOutput:
+def _deserialize_json(data: dict) -> UpdateRootDomainUnitOwnerOutput:
     out: UpdateRootDomainUnitOwnerOutput = {}  # type: ignore[typeddict-item]
     return out

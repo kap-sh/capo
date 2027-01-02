@@ -9,9 +9,9 @@ SortAttributeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SortAttributeType) -> str:
+def _serialize_json(value: SortAttributeType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SortAttributeType:
+def _deserialize_json(data: str) -> SortAttributeType:
     return cast(SortAttributeType, data)

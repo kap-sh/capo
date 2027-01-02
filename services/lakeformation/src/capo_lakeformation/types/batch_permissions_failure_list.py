@@ -11,7 +11,7 @@ BatchPermissionsFailureList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchPermissionsFailureList:
+def _deserialize_json(data: list) -> BatchPermissionsFailureList:
     import capo_lakeformation.types.batch_permissions_failure_entry
 
     out: BatchPermissionsFailureList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchPermissionsFailureList:
         if item is None:
             continue
         out.append(
-            capo_lakeformation.types.batch_permissions_failure_entry.deserialize_json(
+            capo_lakeformation.types.batch_permissions_failure_entry._deserialize_json(
                 item
             )
         )

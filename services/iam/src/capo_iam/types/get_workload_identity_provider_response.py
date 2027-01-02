@@ -49,7 +49,7 @@ class GetWorkloadIdentityProviderResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetWorkloadIdentityProviderResponse:
+def _deserialize_query(el: Element) -> GetWorkloadIdentityProviderResponse:
     out: GetWorkloadIdentityProviderResponse = {}  # type: ignore[typeddict-item]
     child_arn = el.find("Arn")
     if child_arn is not None:
@@ -61,7 +61,7 @@ def deserialize_query(el: Element) -> GetWorkloadIdentityProviderResponse:
         import capo_iam.types.workload_identity_provider_scope_type
 
         out["resource_scope"] = (
-            capo_iam.types.workload_identity_provider_scope_type.deserialize_query(
+            capo_iam.types.workload_identity_provider_scope_type._deserialize_query(
                 child_resource_scope
             )
         )
@@ -90,7 +90,7 @@ def deserialize_query(el: Element) -> GetWorkloadIdentityProviderResponse:
         import capo_iam.types.workload_identity_provider_scheme_type
 
         out["scheme"] = (
-            capo_iam.types.workload_identity_provider_scheme_type.deserialize_query(
+            capo_iam.types.workload_identity_provider_scheme_type._deserialize_query(
                 child_scheme
             )
         )
@@ -109,7 +109,7 @@ def deserialize_query(el: Element) -> GetWorkloadIdentityProviderResponse:
         import capo_iam.types.workload_identity_outbound_signers
 
         out["outbound_signers"] = (
-            capo_iam.types.workload_identity_outbound_signers.deserialize_query(
+            capo_iam.types.workload_identity_outbound_signers._deserialize_query(
                 child_outbound_signers
             )
         )
@@ -117,12 +117,12 @@ def deserialize_query(el: Element) -> GetWorkloadIdentityProviderResponse:
     if child_tags is not None:
         import capo_iam.types.tag_list_type
 
-        out["tags"] = capo_iam.types.tag_list_type.deserialize_query(child_tags)
+        out["tags"] = capo_iam.types.tag_list_type._deserialize_query(child_tags)
     child_create_date = el.find("CreateDate")
     if child_create_date is not None:
         import capo_iam.types.date_type
 
-        out["create_date"] = capo_iam.types.date_type.deserialize_query(
+        out["create_date"] = capo_iam.types.date_type._deserialize_query(
             child_create_date
         )
     else:

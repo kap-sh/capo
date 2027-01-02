@@ -26,7 +26,7 @@ class CompleteLayerUploadResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CompleteLayerUploadResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CompleteLayerUploadResponse:
     out: CompleteLayerUploadResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:
         out["registry_id"] = data["registryId"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> CompleteLayerUploadResponse:
         import capo_ecr_public.types.repository_type
 
         out["repository_type"] = (
-            capo_ecr_public.types.repository_type.deserialize_aws_json_1_1(
+            capo_ecr_public.types.repository_type._deserialize_aws_json_1_1(
                 data["repositoryType"]
             )
         )

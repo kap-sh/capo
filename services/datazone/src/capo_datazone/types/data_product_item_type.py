@@ -6,9 +6,9 @@ DataProductItemType: TypeAlias = Literal["ASSET",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataProductItemType) -> str:
+def _serialize_json(value: DataProductItemType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataProductItemType:
+def _deserialize_json(data: str) -> DataProductItemType:
     return cast(DataProductItemType, data)

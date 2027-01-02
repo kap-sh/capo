@@ -11,7 +11,7 @@ SearchInventoryResultItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SearchInventoryResultItems:
+def _deserialize_json(data: list) -> SearchInventoryResultItems:
     import capo_datazone.types.search_inventory_result_item
 
     out: SearchInventoryResultItems = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> SearchInventoryResultItems:
         if item is None:
             continue
         out.append(
-            capo_datazone.types.search_inventory_result_item.deserialize_json(item)
+            capo_datazone.types.search_inventory_result_item._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: SearchInventoryResultItems) -> list[Any]:
+def _redact_sensitive(value: SearchInventoryResultItems) -> list[Any]:
     import capo_datazone.types.search_inventory_result_item
 
     return [
-        capo_datazone.types.search_inventory_result_item.redact_sensitive(item)
+        capo_datazone.types.search_inventory_result_item._redact_sensitive(item)
         for item in value
     ]

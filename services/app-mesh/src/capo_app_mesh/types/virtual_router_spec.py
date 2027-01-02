@@ -16,24 +16,24 @@ class VirtualRouterSpec(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualRouterSpec) -> dict:
+def _serialize_json(value: VirtualRouterSpec) -> dict:
     out: dict = {}
     if "listeners" in value:
         import capo_app_mesh.types.virtual_router_listeners
 
-        out["listeners"] = capo_app_mesh.types.virtual_router_listeners.serialize_json(
+        out["listeners"] = capo_app_mesh.types.virtual_router_listeners._serialize_json(
             value["listeners"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> VirtualRouterSpec:
+def _deserialize_json(data: dict) -> VirtualRouterSpec:
     out: VirtualRouterSpec = {}  # type: ignore[typeddict-item]
     if data.get("listeners") is not None:
         import capo_app_mesh.types.virtual_router_listeners
 
         out["listeners"] = (
-            capo_app_mesh.types.virtual_router_listeners.deserialize_json(
+            capo_app_mesh.types.virtual_router_listeners._deserialize_json(
                 data["listeners"]
             )
         )

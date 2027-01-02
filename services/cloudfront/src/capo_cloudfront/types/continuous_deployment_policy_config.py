@@ -23,32 +23,32 @@ class ContinuousDeploymentPolicyConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ContinuousDeploymentPolicyConfig, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.staging_distribution_dns_names
 
-    capo_cloudfront.types.staging_distribution_dns_names.serialize_xml(
+    capo_cloudfront.types.staging_distribution_dns_names._serialize_xml(
         value["staging_distribution_dns_names"], el, "StagingDistributionDnsNames"
     )
     SubElement(el, "Enabled").text = "true" if value["enabled"] else "false"
     if "traffic_config" in value:
         import capo_cloudfront.types.traffic_config
 
-        capo_cloudfront.types.traffic_config.serialize_xml(
+        capo_cloudfront.types.traffic_config._serialize_xml(
             value["traffic_config"], el, "TrafficConfig"
         )
 
 
-def deserialize_xml(el: Element) -> ContinuousDeploymentPolicyConfig:
+def _deserialize_xml(el: Element) -> ContinuousDeploymentPolicyConfig:
     out: ContinuousDeploymentPolicyConfig = {}  # type: ignore[typeddict-item]
     child_staging_distribution_dns_names = el.find("StagingDistributionDnsNames")
     if child_staging_distribution_dns_names is not None:
         import capo_cloudfront.types.staging_distribution_dns_names
 
         out["staging_distribution_dns_names"] = (
-            capo_cloudfront.types.staging_distribution_dns_names.deserialize_xml(
+            capo_cloudfront.types.staging_distribution_dns_names._deserialize_xml(
                 child_staging_distribution_dns_names
             )
         )
@@ -65,7 +65,7 @@ def deserialize_xml(el: Element) -> ContinuousDeploymentPolicyConfig:
     if child_traffic_config is not None:
         import capo_cloudfront.types.traffic_config
 
-        out["traffic_config"] = capo_cloudfront.types.traffic_config.deserialize_xml(
+        out["traffic_config"] = capo_cloudfront.types.traffic_config._deserialize_xml(
             child_traffic_config
         )
     return out

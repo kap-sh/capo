@@ -42,16 +42,18 @@ class PipelineSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PipelineSummary:
+def _deserialize_json(data: dict) -> PipelineSummary:
     out: PipelineSummary = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_osis.types.pipeline_status
 
-        out["status"] = capo_osis.types.pipeline_status.deserialize_json(data["Status"])
+        out["status"] = capo_osis.types.pipeline_status._deserialize_json(
+            data["Status"]
+        )
     if data.get("StatusReason") is not None:
         import capo_osis.types.pipeline_status_reason
 
-        out["status_reason"] = capo_osis.types.pipeline_status_reason.deserialize_json(
+        out["status_reason"] = capo_osis.types.pipeline_status_reason._deserialize_json(
             data["StatusReason"]
         )
     if data.get("PipelineName") is not None:
@@ -65,25 +67,25 @@ def deserialize_json(data: dict) -> PipelineSummary:
     if data.get("CreatedAt") is not None:
         import capo_osis.types.timestamp
 
-        out["created_at"] = capo_osis.types.timestamp.deserialize_json(
+        out["created_at"] = capo_osis.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("LastUpdatedAt") is not None:
         import capo_osis.types.timestamp
 
-        out["last_updated_at"] = capo_osis.types.timestamp.deserialize_json(
+        out["last_updated_at"] = capo_osis.types.timestamp._deserialize_json(
             data["LastUpdatedAt"]
         )
     if data.get("Destinations") is not None:
         import capo_osis.types.pipeline_destination_list
 
         out["destinations"] = (
-            capo_osis.types.pipeline_destination_list.deserialize_json(
+            capo_osis.types.pipeline_destination_list._deserialize_json(
                 data["Destinations"]
             )
         )
     if data.get("Tags") is not None:
         import capo_osis.types.tag_list
 
-        out["tags"] = capo_osis.types.tag_list.deserialize_json(data["Tags"])
+        out["tags"] = capo_osis.types.tag_list._deserialize_json(data["Tags"])
     return out

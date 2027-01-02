@@ -11,7 +11,7 @@ ConfigurationCheckDefinitionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConfigurationCheckDefinitionList:
+def _deserialize_json(data: list) -> ConfigurationCheckDefinitionList:
     import capo_ssm_sap.types.configuration_check_definition
 
     out: ConfigurationCheckDefinitionList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ConfigurationCheckDefinitionList:
         if item is None:
             continue
         out.append(
-            capo_ssm_sap.types.configuration_check_definition.deserialize_json(item)
+            capo_ssm_sap.types.configuration_check_definition._deserialize_json(item)
         )
     return out

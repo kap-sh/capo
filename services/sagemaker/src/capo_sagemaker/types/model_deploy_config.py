@@ -19,7 +19,7 @@ class ModelDeployConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelDeployConfig) -> dict:
+def _serialize_aws_json_1_1(value: ModelDeployConfig) -> dict:
     out: dict = {}
     if "auto_generate_endpoint_name" in value:
         out["AutoGenerateEndpointName"] = value["auto_generate_endpoint_name"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: ModelDeployConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ModelDeployConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ModelDeployConfig:
     out: ModelDeployConfig = {}  # type: ignore[typeddict-item]
     if data.get("AutoGenerateEndpointName") is not None:
         out["auto_generate_endpoint_name"] = data["AutoGenerateEndpointName"]

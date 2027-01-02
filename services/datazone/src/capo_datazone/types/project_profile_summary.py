@@ -38,7 +38,7 @@ class ProjectProfileSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProjectProfileSummary:
+def _deserialize_json(data: dict) -> ProjectProfileSummary:
     out: ProjectProfileSummary = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:
         out["domain_id"] = data["domainId"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> ProjectProfileSummary:
     if data.get("status") is not None:
         import capo_datazone.types.status
 
-        out["status"] = capo_datazone.types.status.deserialize_json(data["status"])
+        out["status"] = capo_datazone.types.status._deserialize_json(data["status"])
     if data.get("createdBy") is not None:
         out["created_by"] = data["createdBy"]
     else:
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> ProjectProfileSummary:
     return out
 
 
-def redact_sensitive(value: ProjectProfileSummary) -> dict[str, Any]:
+def _redact_sensitive(value: ProjectProfileSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

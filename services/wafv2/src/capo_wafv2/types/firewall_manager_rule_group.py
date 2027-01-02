@@ -30,7 +30,7 @@ class FirewallManagerRuleGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FirewallManagerRuleGroup:
+def _deserialize_aws_json_1_1(data: dict) -> FirewallManagerRuleGroup:
     out: FirewallManagerRuleGroup = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> FirewallManagerRuleGroup:
         import capo_wafv2.types.firewall_manager_statement
 
         out["firewall_manager_statement"] = (
-            capo_wafv2.types.firewall_manager_statement.deserialize_aws_json_1_1(
+            capo_wafv2.types.firewall_manager_statement._deserialize_aws_json_1_1(
                 data["FirewallManagerStatement"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> FirewallManagerRuleGroup:
         import capo_wafv2.types.override_action
 
         out["override_action"] = (
-            capo_wafv2.types.override_action.deserialize_aws_json_1_1(
+            capo_wafv2.types.override_action._deserialize_aws_json_1_1(
                 data["OverrideAction"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> FirewallManagerRuleGroup:
         import capo_wafv2.types.visibility_config
 
         out["visibility_config"] = (
-            capo_wafv2.types.visibility_config.deserialize_aws_json_1_1(
+            capo_wafv2.types.visibility_config._deserialize_aws_json_1_1(
                 data["VisibilityConfig"]
             )
         )

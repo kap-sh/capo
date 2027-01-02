@@ -18,7 +18,7 @@ class LeadInsights(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LeadInsights) -> dict:
+def _serialize_aws_json_1_0(value: LeadInsights) -> dict:
     out: dict = {}
     if "lead_readiness_score" in value:
         out["LeadReadinessScore"] = value["lead_readiness_score"]
@@ -26,14 +26,14 @@ def serialize_aws_json_1_0(value: LeadInsights) -> dict:
         import capo_partnercentral_selling.types.channel_recommendation
 
         out["ChannelRecommendation"] = (
-            capo_partnercentral_selling.types.channel_recommendation.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.channel_recommendation._serialize_aws_json_1_0(
                 value["channel_recommendation"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> LeadInsights:
+def _deserialize_aws_json_1_0(data: dict) -> LeadInsights:
     out: LeadInsights = {}  # type: ignore[typeddict-item]
     if data.get("LeadReadinessScore") is not None:
         out["lead_readiness_score"] = data["LeadReadinessScore"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> LeadInsights:
         import capo_partnercentral_selling.types.channel_recommendation
 
         out["channel_recommendation"] = (
-            capo_partnercentral_selling.types.channel_recommendation.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.channel_recommendation._deserialize_aws_json_1_0(
                 data["ChannelRecommendation"]
             )
         )

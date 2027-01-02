@@ -14,6 +14,6 @@ class StartChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartChannelRequest) -> dict:
+def _serialize_json(value: StartChannelRequest) -> dict:
     out: dict = {}
     return out

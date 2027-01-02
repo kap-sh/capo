@@ -195,7 +195,7 @@ class FlowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateFlow")
         )
         input_: capo_mediaconnect.types.create_flow_request.CreateFlowRequest = {}
@@ -273,7 +273,7 @@ class FlowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeFlow")
         )
         input_: capo_mediaconnect.types.describe_flow_request.DescribeFlowRequest = {
@@ -342,7 +342,7 @@ class FlowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateFlow")
         )
         input_: capo_mediaconnect.types.update_flow_request.UpdateFlowRequest = {
@@ -404,7 +404,7 @@ class FlowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteFlow")
         )
         input_: capo_mediaconnect.types.delete_flow_request.DeleteFlowRequest = {
@@ -454,7 +454,7 @@ class FlowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListFlows")
         )
         input_: capo_mediaconnect.types.list_flows_request.ListFlowsRequest = {}
@@ -510,7 +510,7 @@ class FlowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AddFlowMediaStreams")
         )
         input_: capo_mediaconnect.types.add_flow_media_streams_request.AddFlowMediaStreamsRequest = {
@@ -567,7 +567,7 @@ class FlowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AddFlowOutputs")
         )
         input_: capo_mediaconnect.types.add_flow_outputs_request.AddFlowOutputsRequest = {
@@ -623,7 +623,7 @@ class FlowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AddFlowSources")
         )
         input_: capo_mediaconnect.types.add_flow_sources_request.AddFlowSourcesRequest = {
@@ -679,7 +679,7 @@ class FlowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AddFlowVpcInterfaces")
         )
         input_: capo_mediaconnect.types.add_flow_vpc_interfaces_request.AddFlowVpcInterfacesRequest = {
@@ -731,7 +731,7 @@ class FlowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeFlowSourceMetadata")
         )
         input_: capo_mediaconnect.types.describe_flow_source_metadata_request.DescribeFlowSourceMetadataRequest = {
@@ -781,7 +781,7 @@ class FlowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeFlowSourceThumbnail")
         )
         input_: capo_mediaconnect.types.describe_flow_source_thumbnail_request.DescribeFlowSourceThumbnailRequest = {
@@ -836,7 +836,7 @@ class FlowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GrantFlowEntitlements")
         )
         input_: capo_mediaconnect.types.grant_flow_entitlements_request.GrantFlowEntitlementsRequest = {
@@ -890,7 +890,7 @@ class FlowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RemoveFlowMediaStream")
         )
         input_: capo_mediaconnect.types.remove_flow_media_stream_request.RemoveFlowMediaStreamRequest = {
@@ -943,7 +943,7 @@ class FlowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RemoveFlowOutput")
         )
         input_: capo_mediaconnect.types.remove_flow_output_request.RemoveFlowOutputRequest = {
@@ -996,7 +996,7 @@ class FlowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RemoveFlowSource")
         )
         input_: capo_mediaconnect.types.remove_flow_source_request.RemoveFlowSourceRequest = {
@@ -1049,7 +1049,7 @@ class FlowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RemoveFlowVpcInterface")
         )
         input_: capo_mediaconnect.types.remove_flow_vpc_interface_request.RemoveFlowVpcInterfaceRequest = {
@@ -1102,7 +1102,7 @@ class FlowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RevokeFlowEntitlement")
         )
         input_: capo_mediaconnect.types.revoke_flow_entitlement_request.RevokeFlowEntitlementRequest = {
@@ -1153,7 +1153,7 @@ class FlowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartFlow")
         )
         input_: capo_mediaconnect.types.start_flow_request.StartFlowRequest = {
@@ -1203,7 +1203,7 @@ class FlowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopFlow")
         )
         input_: capo_mediaconnect.types.stop_flow_request.StopFlowRequest = {
@@ -1269,7 +1269,7 @@ class FlowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateFlowEntitlement")
         )
         input_: capo_mediaconnect.types.update_flow_entitlement_request.UpdateFlowEntitlementRequest = {
@@ -1344,7 +1344,7 @@ class FlowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateFlowMediaStream")
         )
         input_: capo_mediaconnect.types.update_flow_media_stream_request.UpdateFlowMediaStreamRequest = {
@@ -1472,7 +1472,7 @@ class FlowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateFlowOutput")
         )
         input_: capo_mediaconnect.types.update_flow_output_request.UpdateFlowOutputRequest = {
@@ -1633,7 +1633,7 @@ class FlowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateFlowSource")
         )
         input_: capo_mediaconnect.types.update_flow_source_request.UpdateFlowSourceRequest = {
@@ -1787,7 +1787,7 @@ class AsyncFlowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateFlow")
         )
         input_: capo_mediaconnect.types.create_flow_request.CreateFlowRequest = {}
@@ -1866,7 +1866,7 @@ class AsyncFlowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeFlow")
         )
         input_: capo_mediaconnect.types.describe_flow_request.DescribeFlowRequest = {
@@ -1936,7 +1936,7 @@ class AsyncFlowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateFlow")
         )
         input_: capo_mediaconnect.types.update_flow_request.UpdateFlowRequest = {
@@ -1999,7 +1999,7 @@ class AsyncFlowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteFlow")
         )
         input_: capo_mediaconnect.types.delete_flow_request.DeleteFlowRequest = {
@@ -2050,7 +2050,7 @@ class AsyncFlowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListFlows")
         )
         input_: capo_mediaconnect.types.list_flows_request.ListFlowsRequest = {}
@@ -2107,7 +2107,7 @@ class AsyncFlowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AddFlowMediaStreams")
         )
         input_: capo_mediaconnect.types.add_flow_media_streams_request.AddFlowMediaStreamsRequest = {
@@ -2165,7 +2165,7 @@ class AsyncFlowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AddFlowOutputs")
         )
         input_: capo_mediaconnect.types.add_flow_outputs_request.AddFlowOutputsRequest = {
@@ -2222,7 +2222,7 @@ class AsyncFlowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AddFlowSources")
         )
         input_: capo_mediaconnect.types.add_flow_sources_request.AddFlowSourcesRequest = {
@@ -2279,7 +2279,7 @@ class AsyncFlowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AddFlowVpcInterfaces")
         )
         input_: capo_mediaconnect.types.add_flow_vpc_interfaces_request.AddFlowVpcInterfacesRequest = {
@@ -2332,7 +2332,7 @@ class AsyncFlowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeFlowSourceMetadata")
         )
         input_: capo_mediaconnect.types.describe_flow_source_metadata_request.DescribeFlowSourceMetadataRequest = {
@@ -2383,7 +2383,7 @@ class AsyncFlowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeFlowSourceThumbnail")
         )
         input_: capo_mediaconnect.types.describe_flow_source_thumbnail_request.DescribeFlowSourceThumbnailRequest = {
@@ -2439,7 +2439,7 @@ class AsyncFlowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GrantFlowEntitlements")
         )
         input_: capo_mediaconnect.types.grant_flow_entitlements_request.GrantFlowEntitlementsRequest = {
@@ -2494,7 +2494,7 @@ class AsyncFlowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RemoveFlowMediaStream")
         )
         input_: capo_mediaconnect.types.remove_flow_media_stream_request.RemoveFlowMediaStreamRequest = {
@@ -2548,7 +2548,7 @@ class AsyncFlowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RemoveFlowOutput")
         )
         input_: capo_mediaconnect.types.remove_flow_output_request.RemoveFlowOutputRequest = {
@@ -2602,7 +2602,7 @@ class AsyncFlowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RemoveFlowSource")
         )
         input_: capo_mediaconnect.types.remove_flow_source_request.RemoveFlowSourceRequest = {
@@ -2656,7 +2656,7 @@ class AsyncFlowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RemoveFlowVpcInterface")
         )
         input_: capo_mediaconnect.types.remove_flow_vpc_interface_request.RemoveFlowVpcInterfaceRequest = {
@@ -2710,7 +2710,7 @@ class AsyncFlowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RevokeFlowEntitlement")
         )
         input_: capo_mediaconnect.types.revoke_flow_entitlement_request.RevokeFlowEntitlementRequest = {
@@ -2762,7 +2762,7 @@ class AsyncFlowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartFlow")
         )
         input_: capo_mediaconnect.types.start_flow_request.StartFlowRequest = {
@@ -2813,7 +2813,7 @@ class AsyncFlowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopFlow")
         )
         input_: capo_mediaconnect.types.stop_flow_request.StopFlowRequest = {
@@ -2880,7 +2880,7 @@ class AsyncFlowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateFlowEntitlement")
         )
         input_: capo_mediaconnect.types.update_flow_entitlement_request.UpdateFlowEntitlementRequest = {
@@ -2956,7 +2956,7 @@ class AsyncFlowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateFlowMediaStream")
         )
         input_: capo_mediaconnect.types.update_flow_media_stream_request.UpdateFlowMediaStreamRequest = {
@@ -3085,7 +3085,7 @@ class AsyncFlowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateFlowOutput")
         )
         input_: capo_mediaconnect.types.update_flow_output_request.UpdateFlowOutputRequest = {
@@ -3247,7 +3247,7 @@ class AsyncFlowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateFlowSource")
         )
         input_: capo_mediaconnect.types.update_flow_source_request.UpdateFlowSourceRequest = {

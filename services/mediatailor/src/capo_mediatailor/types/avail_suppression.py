@@ -20,35 +20,35 @@ class AvailSuppression(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AvailSuppression) -> dict:
+def _serialize_json(value: AvailSuppression) -> dict:
     out: dict = {}
     if "mode" in value:
         import capo_mediatailor.types.mode
 
-        out["Mode"] = capo_mediatailor.types.mode.serialize_json(value["mode"])
+        out["Mode"] = capo_mediatailor.types.mode._serialize_json(value["mode"])
     if "value" in value:
         out["Value"] = value["value"]
     if "fill_policy" in value:
         import capo_mediatailor.types.fill_policy
 
-        out["FillPolicy"] = capo_mediatailor.types.fill_policy.serialize_json(
+        out["FillPolicy"] = capo_mediatailor.types.fill_policy._serialize_json(
             value["fill_policy"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AvailSuppression:
+def _deserialize_json(data: dict) -> AvailSuppression:
     out: AvailSuppression = {}  # type: ignore[typeddict-item]
     if data.get("Mode") is not None:
         import capo_mediatailor.types.mode
 
-        out["mode"] = capo_mediatailor.types.mode.deserialize_json(data["Mode"])
+        out["mode"] = capo_mediatailor.types.mode._deserialize_json(data["Mode"])
     if data.get("Value") is not None:
         out["value"] = data["Value"]
     if data.get("FillPolicy") is not None:
         import capo_mediatailor.types.fill_policy
 
-        out["fill_policy"] = capo_mediatailor.types.fill_policy.deserialize_json(
+        out["fill_policy"] = capo_mediatailor.types.fill_policy._deserialize_json(
             data["FillPolicy"]
         )
     return out

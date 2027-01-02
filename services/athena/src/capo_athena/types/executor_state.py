@@ -13,9 +13,9 @@ ExecutorState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecutorState) -> str:
+def _serialize_json(value: ExecutorState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ExecutorState:
+def _deserialize_json(data: str) -> ExecutorState:
     return cast(ExecutorState, data)

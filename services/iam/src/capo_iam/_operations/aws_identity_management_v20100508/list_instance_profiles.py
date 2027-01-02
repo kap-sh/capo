@@ -35,7 +35,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ServiceFailure":
-            raise capo_iam.errors.service_failure_exception.ServiceFailureException.from_query(
+            raise capo_iam.errors.service_failure_exception.ServiceFailureException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -48,7 +48,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("ListInstanceProfilesResult")
     out: capo_iam.types.list_instance_profiles_response.ListInstanceProfilesResponse = (
-        capo_iam.types.list_instance_profiles_response.deserialize_query(
+        capo_iam.types.list_instance_profiles_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -61,7 +61,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("ListInstanceProfilesResult")
     out: capo_iam.types.list_instance_profiles_response.ListInstanceProfilesResponse = (
-        capo_iam.types.list_instance_profiles_response.deserialize_query(
+        capo_iam.types.list_instance_profiles_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -114,7 +114,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ListInstanceProfiles"))
     pairs.append(("Version", "2010-05-08"))
-    capo_iam.types.list_instance_profiles_request.serialize_query(input_, pairs, "")
+    capo_iam.types.list_instance_profiles_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

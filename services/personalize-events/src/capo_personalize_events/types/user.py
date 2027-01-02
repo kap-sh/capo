@@ -19,7 +19,7 @@ class User(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: User) -> dict:
+def _serialize_json(value: User) -> dict:
     out: dict = {}
     out["userId"] = value["user_id"]
     if "properties" in value:
@@ -27,7 +27,7 @@ def serialize_json(value: User) -> dict:
     return out
 
 
-def redact_sensitive(value: User) -> dict[str, Any]:
+def _redact_sensitive(value: User) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "properties" in value:
         out["properties"] = "*** Sensitive Data Redacted ***"

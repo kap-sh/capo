@@ -19,7 +19,7 @@ class CrossRegionCopyDeprecateRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CrossRegionCopyDeprecateRule) -> dict:
+def _serialize_json(value: CrossRegionCopyDeprecateRule) -> dict:
     out: dict = {}
     if "interval" in value:
         out["Interval"] = value["interval"]
@@ -27,14 +27,14 @@ def serialize_json(value: CrossRegionCopyDeprecateRule) -> dict:
         import capo_dlm.types.retention_interval_unit_values
 
         out["IntervalUnit"] = (
-            capo_dlm.types.retention_interval_unit_values.serialize_json(
+            capo_dlm.types.retention_interval_unit_values._serialize_json(
                 value["interval_unit"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CrossRegionCopyDeprecateRule:
+def _deserialize_json(data: dict) -> CrossRegionCopyDeprecateRule:
     out: CrossRegionCopyDeprecateRule = {}  # type: ignore[typeddict-item]
     if data.get("Interval") is not None:
         out["interval"] = data["Interval"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> CrossRegionCopyDeprecateRule:
         import capo_dlm.types.retention_interval_unit_values
 
         out["interval_unit"] = (
-            capo_dlm.types.retention_interval_unit_values.deserialize_json(
+            capo_dlm.types.retention_interval_unit_values._deserialize_json(
                 data["IntervalUnit"]
             )
         )

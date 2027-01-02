@@ -25,7 +25,7 @@ class FastLaunchLaunchTemplateSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FastLaunchLaunchTemplateSpecification) -> dict:
+def _serialize_json(value: FastLaunchLaunchTemplateSpecification) -> dict:
     out: dict = {}
     if "launch_template_id" in value:
         out["launchTemplateId"] = value["launch_template_id"]
@@ -36,7 +36,7 @@ def serialize_json(value: FastLaunchLaunchTemplateSpecification) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FastLaunchLaunchTemplateSpecification:
+def _deserialize_json(data: dict) -> FastLaunchLaunchTemplateSpecification:
     out: FastLaunchLaunchTemplateSpecification = {}  # type: ignore[typeddict-item]
     if data.get("launchTemplateId") is not None:
         out["launch_template_id"] = data["launchTemplateId"]

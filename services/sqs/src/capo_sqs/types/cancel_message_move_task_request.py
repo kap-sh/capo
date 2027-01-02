@@ -14,7 +14,7 @@ class CancelMessageMoveTaskRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CancelMessageMoveTaskRequest) -> dict:
+def _serialize_aws_json_1_0(value: CancelMessageMoveTaskRequest) -> dict:
     out: dict = {}
     out["TaskHandle"] = value["task_handle"]
     return out

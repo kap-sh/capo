@@ -19,13 +19,13 @@ class ListDocumentClassifiersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDocumentClassifiersResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListDocumentClassifiersResponse:
     out: ListDocumentClassifiersResponse = {}  # type: ignore[typeddict-item]
     if data.get("DocumentClassifierPropertiesList") is not None:
         import capo_comprehend.types.document_classifier_properties_list
 
         out["document_classifier_properties_list"] = (
-            capo_comprehend.types.document_classifier_properties_list.deserialize_aws_json_1_1(
+            capo_comprehend.types.document_classifier_properties_list._deserialize_aws_json_1_1(
                 data["DocumentClassifierPropertiesList"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListDocumentClassifiersResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListDocumentClassifiersResponse:
+def _deserialize_cbor(data: dict) -> ListDocumentClassifiersResponse:
     out: ListDocumentClassifiersResponse = {}  # type: ignore[typeddict-item]
     if data.get("DocumentClassifierPropertiesList") is not None:
         import capo_comprehend.types.document_classifier_properties_list
 
         out["document_classifier_properties_list"] = (
-            capo_comprehend.types.document_classifier_properties_list.deserialize_cbor(
+            capo_comprehend.types.document_classifier_properties_list._deserialize_cbor(
                 data["DocumentClassifierPropertiesList"]
             )
         )
@@ -50,13 +50,13 @@ def deserialize_cbor(data: dict) -> ListDocumentClassifiersResponse:
     return out
 
 
-def redact_sensitive(value: ListDocumentClassifiersResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListDocumentClassifiersResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "document_classifier_properties_list" in value:
         import capo_comprehend.types.document_classifier_properties_list
 
         out["document_classifier_properties_list"] = (
-            capo_comprehend.types.document_classifier_properties_list.redact_sensitive(
+            capo_comprehend.types.document_classifier_properties_list._redact_sensitive(
                 value["document_classifier_properties_list"]
             )
         )

@@ -16,7 +16,7 @@ class IngressVpcConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IngressVpcConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: IngressVpcConfiguration) -> dict:
     out: dict = {}
     if "vpc_id" in value:
         out["VpcId"] = value["vpc_id"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_0(value: IngressVpcConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> IngressVpcConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> IngressVpcConfiguration:
     out: IngressVpcConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("VpcId") is not None:
         out["vpc_id"] = data["VpcId"]

@@ -40,7 +40,7 @@ class VariantImportJobItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VariantImportJobItem:
+def _deserialize_json(data: dict) -> VariantImportJobItem:
     out: VariantImportJobItem = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> VariantImportJobItem:
     if data.get("creationTime") is not None:
         import capo_omics.types.creation_time
 
-        out["creation_time"] = capo_omics.types.creation_time.deserialize_json(
+        out["creation_time"] = capo_omics.types.creation_time._deserialize_json(
             data["creationTime"]
         )
     else:
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> VariantImportJobItem:
     if data.get("updateTime") is not None:
         import capo_omics.types.update_time
 
-        out["update_time"] = capo_omics.types.update_time.deserialize_json(
+        out["update_time"] = capo_omics.types.update_time._deserialize_json(
             data["updateTime"]
         )
     else:
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> VariantImportJobItem:
     if data.get("completionTime") is not None:
         import capo_omics.types.completion_time
 
-        out["completion_time"] = capo_omics.types.completion_time.deserialize_json(
+        out["completion_time"] = capo_omics.types.completion_time._deserialize_json(
             data["completionTime"]
         )
     if data.get("runLeftNormalization") is not None:
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> VariantImportJobItem:
         import capo_omics.types.annotation_field_map
 
         out["annotation_fields"] = (
-            capo_omics.types.annotation_field_map.deserialize_json(
+            capo_omics.types.annotation_field_map._deserialize_json(
                 data["annotationFields"]
             )
         )

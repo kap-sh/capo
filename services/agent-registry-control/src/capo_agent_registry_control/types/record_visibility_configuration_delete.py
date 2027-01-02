@@ -16,7 +16,7 @@ class RecordVisibilityConfigurationDelete(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecordVisibilityConfigurationDelete) -> dict:
+def _serialize_json(value: RecordVisibilityConfigurationDelete) -> dict:
     out: dict = {}
     if "revision" in value:
         out["revision"] = value["revision"]

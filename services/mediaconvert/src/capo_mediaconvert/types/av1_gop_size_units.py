@@ -10,9 +10,9 @@ Av1GopSizeUnits: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Av1GopSizeUnits) -> str:
+def _serialize_json(value: Av1GopSizeUnits) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Av1GopSizeUnits:
+def _deserialize_json(data: str) -> Av1GopSizeUnits:
     return cast(Av1GopSizeUnits, data)

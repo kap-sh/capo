@@ -23,7 +23,7 @@ class UpdateSyncBlockerOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateSyncBlockerOutput:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateSyncBlockerOutput:
     out: UpdateSyncBlockerOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResourceName") is not None:
         out["resource_name"] = data["ResourceName"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateSyncBlockerOutput:
         import capo_codestar_connections.types.sync_blocker
 
         out["sync_blocker"] = (
-            capo_codestar_connections.types.sync_blocker.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.sync_blocker._deserialize_aws_json_1_0(
                 data["SyncBlocker"]
             )
         )

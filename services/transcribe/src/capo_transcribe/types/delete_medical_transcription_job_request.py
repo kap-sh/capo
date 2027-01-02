@@ -16,14 +16,14 @@ class DeleteMedicalTranscriptionJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteMedicalTranscriptionJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteMedicalTranscriptionJobRequest) -> dict:
     out: dict = {}
     out["MedicalTranscriptionJobName"] = value["medical_transcription_job_name"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteMedicalTranscriptionJobRequest) -> dict:
+def _serialize_cbor(value: DeleteMedicalTranscriptionJobRequest) -> dict:
     out: dict = {}
     out["MedicalTranscriptionJobName"] = value["medical_transcription_job_name"]
     return out

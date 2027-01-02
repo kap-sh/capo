@@ -9,12 +9,12 @@ MeshList: TypeAlias = list["capo_app_mesh.types.mesh_ref.MeshRef"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MeshList:
+def _deserialize_json(data: list) -> MeshList:
     import capo_app_mesh.types.mesh_ref
 
     out: MeshList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_app_mesh.types.mesh_ref.deserialize_json(item))
+        out.append(capo_app_mesh.types.mesh_ref._deserialize_json(item))
     return out

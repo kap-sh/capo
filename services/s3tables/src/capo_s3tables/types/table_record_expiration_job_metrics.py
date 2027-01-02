@@ -13,7 +13,7 @@ class TableRecordExpirationJobMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TableRecordExpirationJobMetrics:
+def _deserialize_json(data: dict) -> TableRecordExpirationJobMetrics:
     out: TableRecordExpirationJobMetrics = {}  # type: ignore[typeddict-item]
     if data.get("deletedDataFiles") is not None:
         out["deleted_data_files"] = data["deletedDataFiles"]

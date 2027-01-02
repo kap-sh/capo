@@ -34,16 +34,16 @@ DestinationTarget: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DestinationTarget:
+def _deserialize_json(data: dict) -> DestinationTarget:
     if data.get("s3") is not None:
         import capo_continuum.types.s3_target
 
-        return {"s3": capo_continuum.types.s3_target.deserialize_json(data["s3"])}
+        return {"s3": capo_continuum.types.s3_target._deserialize_json(data["s3"])}
     elif data.get("github") is not None:
         import capo_continuum.types.git_hub_target
 
         return {
-            "github": capo_continuum.types.git_hub_target.deserialize_json(
+            "github": capo_continuum.types.git_hub_target._deserialize_json(
                 data["github"]
             )
         }
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> DestinationTarget:
         import capo_continuum.types.git_lab_target
 
         return {
-            "gitlab": capo_continuum.types.git_lab_target.deserialize_json(
+            "gitlab": capo_continuum.types.git_lab_target._deserialize_json(
                 data["gitlab"]
             )
         }

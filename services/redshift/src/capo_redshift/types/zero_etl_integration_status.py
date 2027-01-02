@@ -16,9 +16,9 @@ ZeroETLIntegrationStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> ZeroETLIntegrationStatus:
+def _from_query_text(text: str) -> ZeroETLIntegrationStatus:
     return cast(ZeroETLIntegrationStatus, text)
 
 
-def deserialize_query(el: Element) -> ZeroETLIntegrationStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> ZeroETLIntegrationStatus:
+    return _from_query_text(el.text or "")

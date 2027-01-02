@@ -14,7 +14,7 @@ class UpdateCampaignResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateCampaignResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateCampaignResponse:
     out: UpdateCampaignResponse = {}  # type: ignore[typeddict-item]
     if data.get("campaignArn") is not None:
         out["campaign_arn"] = data["campaignArn"]

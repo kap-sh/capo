@@ -19,11 +19,11 @@ class NotifyRecommendationsReceivedRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotifyRecommendationsReceivedRequest) -> dict:
+def _serialize_json(value: NotifyRecommendationsReceivedRequest) -> dict:
     out: dict = {}
     import capo_wisdom.types.recommendation_id_list
 
-    out["recommendationIds"] = capo_wisdom.types.recommendation_id_list.serialize_json(
+    out["recommendationIds"] = capo_wisdom.types.recommendation_id_list._serialize_json(
         value["recommendation_ids"]
     )
     return out

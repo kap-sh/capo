@@ -11,7 +11,7 @@ SpecificationsConditionalData: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SpecificationsConditionalData:
+def _deserialize_json(data: list) -> SpecificationsConditionalData:
     import capo_launch_wizard.types.deployment_conditional_field
 
     out: SpecificationsConditionalData = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> SpecificationsConditionalData:
         if item is None:
             continue
         out.append(
-            capo_launch_wizard.types.deployment_conditional_field.deserialize_json(item)
+            capo_launch_wizard.types.deployment_conditional_field._deserialize_json(
+                item
+            )
         )
     return out

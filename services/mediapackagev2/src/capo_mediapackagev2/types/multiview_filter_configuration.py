@@ -17,28 +17,28 @@ class MultiviewFilterConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiviewFilterConfiguration) -> dict:
+def _serialize_json(value: MultiviewFilterConfiguration) -> dict:
     out: dict = {}
     import capo_mediapackagev2.types.multiview_layout_type
 
-    out["Layout"] = capo_mediapackagev2.types.multiview_layout_type.serialize_json(
+    out["Layout"] = capo_mediapackagev2.types.multiview_layout_type._serialize_json(
         value["layout"]
     )
     import capo_mediapackagev2.types.multiview_source_list
 
-    out["Sources"] = capo_mediapackagev2.types.multiview_source_list.serialize_json(
+    out["Sources"] = capo_mediapackagev2.types.multiview_source_list._serialize_json(
         value["sources"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> MultiviewFilterConfiguration:
+def _deserialize_json(data: dict) -> MultiviewFilterConfiguration:
     out: MultiviewFilterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Layout") is not None:
         import capo_mediapackagev2.types.multiview_layout_type
 
         out["layout"] = (
-            capo_mediapackagev2.types.multiview_layout_type.deserialize_json(
+            capo_mediapackagev2.types.multiview_layout_type._deserialize_json(
                 data["Layout"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> MultiviewFilterConfiguration:
         import capo_mediapackagev2.types.multiview_source_list
 
         out["sources"] = (
-            capo_mediapackagev2.types.multiview_source_list.deserialize_json(
+            capo_mediapackagev2.types.multiview_source_list._deserialize_json(
                 data["Sources"]
             )
         )

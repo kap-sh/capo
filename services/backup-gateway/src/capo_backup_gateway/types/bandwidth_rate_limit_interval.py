@@ -29,7 +29,7 @@ class BandwidthRateLimitInterval(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BandwidthRateLimitInterval) -> dict:
+def _serialize_aws_json_1_0(value: BandwidthRateLimitInterval) -> dict:
     out: dict = {}
     if "average_upload_rate_limit_in_bits_per_sec" in value:
         out["AverageUploadRateLimitInBitsPerSec"] = value[
@@ -41,13 +41,13 @@ def serialize_aws_json_1_0(value: BandwidthRateLimitInterval) -> dict:
     out["EndMinuteOfHour"] = value["end_minute_of_hour"]
     import capo_backup_gateway.types.days_of_week
 
-    out["DaysOfWeek"] = capo_backup_gateway.types.days_of_week.serialize_aws_json_1_0(
+    out["DaysOfWeek"] = capo_backup_gateway.types.days_of_week._serialize_aws_json_1_0(
         value["days_of_week"]
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> BandwidthRateLimitInterval:
+def _deserialize_aws_json_1_0(data: dict) -> BandwidthRateLimitInterval:
     out: BandwidthRateLimitInterval = {}  # type: ignore[typeddict-item]
     if data.get("AverageUploadRateLimitInBitsPerSec") is not None:
         out["average_upload_rate_limit_in_bits_per_sec"] = data[
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_0(data: dict) -> BandwidthRateLimitInterval:
         import capo_backup_gateway.types.days_of_week
 
         out["days_of_week"] = (
-            capo_backup_gateway.types.days_of_week.deserialize_aws_json_1_0(
+            capo_backup_gateway.types.days_of_week._deserialize_aws_json_1_0(
                 data["DaysOfWeek"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_0(data: dict) -> BandwidthRateLimitInterval:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BandwidthRateLimitInterval) -> dict:
+def _serialize_cbor(value: BandwidthRateLimitInterval) -> dict:
     out: dict = {}
     if "average_upload_rate_limit_in_bits_per_sec" in value:
         out["AverageUploadRateLimitInBitsPerSec"] = value[
@@ -95,13 +95,13 @@ def serialize_cbor(value: BandwidthRateLimitInterval) -> dict:
     out["EndMinuteOfHour"] = value["end_minute_of_hour"]
     import capo_backup_gateway.types.days_of_week
 
-    out["DaysOfWeek"] = capo_backup_gateway.types.days_of_week.serialize_cbor(
+    out["DaysOfWeek"] = capo_backup_gateway.types.days_of_week._serialize_cbor(
         value["days_of_week"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> BandwidthRateLimitInterval:
+def _deserialize_cbor(data: dict) -> BandwidthRateLimitInterval:
     out: BandwidthRateLimitInterval = {}  # type: ignore[typeddict-item]
     if data.get("AverageUploadRateLimitInBitsPerSec") is not None:
         out["average_upload_rate_limit_in_bits_per_sec"] = data[
@@ -126,7 +126,7 @@ def deserialize_cbor(data: dict) -> BandwidthRateLimitInterval:
     if data.get("DaysOfWeek") is not None:
         import capo_backup_gateway.types.days_of_week
 
-        out["days_of_week"] = capo_backup_gateway.types.days_of_week.deserialize_cbor(
+        out["days_of_week"] = capo_backup_gateway.types.days_of_week._deserialize_cbor(
             data["DaysOfWeek"]
         )
     else:

@@ -21,12 +21,12 @@ class SharePointDataSourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SharePointDataSourceConfiguration) -> dict:
+def _serialize_json(value: SharePointDataSourceConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.share_point_source_configuration
 
     out["sourceConfiguration"] = (
-        capo_bedrock_agent.types.share_point_source_configuration.serialize_json(
+        capo_bedrock_agent.types.share_point_source_configuration._serialize_json(
             value["source_configuration"]
         )
     )
@@ -34,20 +34,20 @@ def serialize_json(value: SharePointDataSourceConfiguration) -> dict:
         import capo_bedrock_agent.types.share_point_crawler_configuration
 
         out["crawlerConfiguration"] = (
-            capo_bedrock_agent.types.share_point_crawler_configuration.serialize_json(
+            capo_bedrock_agent.types.share_point_crawler_configuration._serialize_json(
                 value["crawler_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SharePointDataSourceConfiguration:
+def _deserialize_json(data: dict) -> SharePointDataSourceConfiguration:
     out: SharePointDataSourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("sourceConfiguration") is not None:
         import capo_bedrock_agent.types.share_point_source_configuration
 
         out["source_configuration"] = (
-            capo_bedrock_agent.types.share_point_source_configuration.deserialize_json(
+            capo_bedrock_agent.types.share_point_source_configuration._deserialize_json(
                 data["sourceConfiguration"]
             )
         )
@@ -59,20 +59,20 @@ def deserialize_json(data: dict) -> SharePointDataSourceConfiguration:
         import capo_bedrock_agent.types.share_point_crawler_configuration
 
         out["crawler_configuration"] = (
-            capo_bedrock_agent.types.share_point_crawler_configuration.deserialize_json(
+            capo_bedrock_agent.types.share_point_crawler_configuration._deserialize_json(
                 data["crawlerConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SharePointDataSourceConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: SharePointDataSourceConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "crawler_configuration" in value:
         import capo_bedrock_agent.types.share_point_crawler_configuration
 
         out["crawler_configuration"] = (
-            capo_bedrock_agent.types.share_point_crawler_configuration.redact_sensitive(
+            capo_bedrock_agent.types.share_point_crawler_configuration._redact_sensitive(
                 value["crawler_configuration"]
             )
         )

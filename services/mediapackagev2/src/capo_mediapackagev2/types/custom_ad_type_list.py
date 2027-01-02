@@ -11,21 +11,21 @@ CustomAdTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomAdTypeList) -> list:
+def _serialize_json(value: CustomAdTypeList) -> list:
     import capo_mediapackagev2.types.custom_ad_type
 
     out: list = []
     for item in value:
-        out.append(capo_mediapackagev2.types.custom_ad_type.serialize_json(item))
+        out.append(capo_mediapackagev2.types.custom_ad_type._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> CustomAdTypeList:
+def _deserialize_json(data: list) -> CustomAdTypeList:
     import capo_mediapackagev2.types.custom_ad_type
 
     out: CustomAdTypeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediapackagev2.types.custom_ad_type.deserialize_json(item))
+        out.append(capo_mediapackagev2.types.custom_ad_type._deserialize_json(item))
     return out

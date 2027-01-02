@@ -16,7 +16,7 @@ class Region(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Region:
+def _deserialize_json(data: dict) -> Region:
     out: Region = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         out["code"] = data["Code"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> Region:
     return out
 
 
-def redact_sensitive(value: Region) -> dict[str, Any]:
+def _redact_sensitive(value: Region) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "code" in value:
         out["code"] = "*** Sensitive Data Redacted ***"

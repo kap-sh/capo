@@ -27,6 +27,6 @@ class ListIntegrationConnectionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIntegrationConnectionsRequest) -> dict:
+def _serialize_json(value: ListIntegrationConnectionsRequest) -> dict:
     out: dict = {}
     return out

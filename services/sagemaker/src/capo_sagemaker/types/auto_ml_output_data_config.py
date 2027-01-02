@@ -17,7 +17,7 @@ class AutoMLOutputDataConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoMLOutputDataConfig) -> dict:
+def _serialize_aws_json_1_1(value: AutoMLOutputDataConfig) -> dict:
     out: dict = {}
     if "kms_key_id" in value:
         out["KmsKeyId"] = value["kms_key_id"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: AutoMLOutputDataConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AutoMLOutputDataConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AutoMLOutputDataConfig:
     out: AutoMLOutputDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("KmsKeyId") is not None:
         out["kms_key_id"] = data["KmsKeyId"]

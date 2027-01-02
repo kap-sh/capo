@@ -16,7 +16,7 @@ class TargetTrackingConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetTrackingConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: TargetTrackingConfiguration) -> dict:
     out: dict = {}
     if "target_value" in value:
         out["TargetValue"] = (
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: TargetTrackingConfiguration) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TargetTrackingConfiguration) -> dict:
+def _serialize_cbor(value: TargetTrackingConfiguration) -> dict:
     out: dict = {}
     if "target_value" in value:
         out["TargetValue"] = value["target_value"]

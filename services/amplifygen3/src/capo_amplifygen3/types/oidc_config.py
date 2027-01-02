@@ -51,7 +51,7 @@ class OidcConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OidcConfig) -> dict:
+def _serialize_json(value: OidcConfig) -> dict:
     out: dict = {}
     out["IssuerUrl"] = value["issuer_url"]
     out["ClientId"] = value["client_id"]
@@ -60,7 +60,7 @@ def serialize_json(value: OidcConfig) -> dict:
         import capo_amplifygen3.types.access_control_token_type
 
         out["TokenType"] = (
-            capo_amplifygen3.types.access_control_token_type.serialize_json(
+            capo_amplifygen3.types.access_control_token_type._serialize_json(
                 value["token_type"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_json(value: OidcConfig) -> dict:
         import capo_amplifygen3.types.token_validation_list
 
         out["TokenValidations"] = (
-            capo_amplifygen3.types.token_validation_list.serialize_json(
+            capo_amplifygen3.types.token_validation_list._serialize_json(
                 value["token_validations"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_json(value: OidcConfig) -> dict:
         import capo_amplifygen3.types.access_control_grant_type
 
         out["GrantType"] = (
-            capo_amplifygen3.types.access_control_grant_type.serialize_json(
+            capo_amplifygen3.types.access_control_grant_type._serialize_json(
                 value["grant_type"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_json(value: OidcConfig) -> dict:
         import capo_amplifygen3.types.refresh_token_strategy
 
         out["RefreshTokenStrategy"] = (
-            capo_amplifygen3.types.refresh_token_strategy.serialize_json(
+            capo_amplifygen3.types.refresh_token_strategy._serialize_json(
                 value["refresh_token_strategy"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_json(value: OidcConfig) -> dict:
         import capo_amplifygen3.types.request_params_map
 
         out["AuthorizeRequestParams"] = (
-            capo_amplifygen3.types.request_params_map.serialize_json(
+            capo_amplifygen3.types.request_params_map._serialize_json(
                 value["authorize_request_params"]
             )
         )
@@ -104,14 +104,14 @@ def serialize_json(value: OidcConfig) -> dict:
         import capo_amplifygen3.types.request_params_map
 
         out["TokenRequestParams"] = (
-            capo_amplifygen3.types.request_params_map.serialize_json(
+            capo_amplifygen3.types.request_params_map._serialize_json(
                 value["token_request_params"]
             )
         )
     return out
 
 
-def redact_sensitive(value: OidcConfig) -> dict[str, Any]:
+def _redact_sensitive(value: OidcConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_secret" in value:
         out["client_secret"] = "*** Sensitive Data Redacted ***"

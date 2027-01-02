@@ -10,9 +10,9 @@ TelemetryState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TelemetryState) -> str:
+def _serialize_json(value: TelemetryState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TelemetryState:
+def _deserialize_json(data: str) -> TelemetryState:
     return cast(TelemetryState, data)

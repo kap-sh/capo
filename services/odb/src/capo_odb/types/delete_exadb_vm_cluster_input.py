@@ -14,7 +14,7 @@ class DeleteExadbVmClusterInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteExadbVmClusterInput) -> dict:
+def _serialize_aws_json_1_0(value: DeleteExadbVmClusterInput) -> dict:
     out: dict = {}
     out["exadbVmClusterId"] = value["exadb_vm_cluster_id"]
     return out

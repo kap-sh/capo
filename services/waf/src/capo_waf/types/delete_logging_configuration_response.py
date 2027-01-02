@@ -8,6 +8,6 @@ class DeleteLoggingConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteLoggingConfigurationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteLoggingConfigurationResponse:
     out: DeleteLoggingConfigurationResponse = {}  # type: ignore[typeddict-item]
     return out

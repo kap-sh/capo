@@ -14,9 +14,9 @@ ApplicationPermission: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationPermission) -> str:
+def _serialize_json(value: ApplicationPermission) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ApplicationPermission:
+def _deserialize_json(data: str) -> ApplicationPermission:
     return cast(ApplicationPermission, data)

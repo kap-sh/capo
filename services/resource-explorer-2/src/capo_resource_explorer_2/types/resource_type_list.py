@@ -11,7 +11,7 @@ ResourceTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResourceTypeList:
+def _deserialize_json(data: list) -> ResourceTypeList:
     import capo_resource_explorer_2.types.supported_resource_type
 
     out: ResourceTypeList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ResourceTypeList:
         if item is None:
             continue
         out.append(
-            capo_resource_explorer_2.types.supported_resource_type.deserialize_json(
+            capo_resource_explorer_2.types.supported_resource_type._deserialize_json(
                 item
             )
         )

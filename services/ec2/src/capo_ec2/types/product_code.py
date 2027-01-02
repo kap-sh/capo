@@ -21,7 +21,7 @@ class ProductCode(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ProductCode:
+def _deserialize_ec2_query(el: Element) -> ProductCode:
     out: ProductCode = {}  # type: ignore[typeddict-item]
     child_product_code_id = el.find("productCode")
     if child_product_code_id is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> ProductCode:
         import capo_ec2.types.product_code_values
 
         out["product_code_type"] = (
-            capo_ec2.types.product_code_values.deserialize_ec2_query(
+            capo_ec2.types.product_code_values._deserialize_ec2_query(
                 child_product_code_type
             )
         )

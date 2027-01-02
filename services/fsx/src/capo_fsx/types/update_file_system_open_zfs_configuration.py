@@ -50,7 +50,7 @@ class UpdateFileSystemOpenZFSConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateFileSystemOpenZFSConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: UpdateFileSystemOpenZFSConfiguration) -> dict:
     out: dict = {}
     if "automatic_backup_retention_days" in value:
         out["AutomaticBackupRetentionDays"] = value["automatic_backup_retention_days"]
@@ -70,21 +70,23 @@ def serialize_aws_json_1_1(value: UpdateFileSystemOpenZFSConfiguration) -> dict:
         import capo_fsx.types.disk_iops_configuration
 
         out["DiskIopsConfiguration"] = (
-            capo_fsx.types.disk_iops_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.disk_iops_configuration._serialize_aws_json_1_1(
                 value["disk_iops_configuration"]
             )
         )
     if "add_route_table_ids" in value:
         import capo_fsx.types.route_table_ids
 
-        out["AddRouteTableIds"] = capo_fsx.types.route_table_ids.serialize_aws_json_1_1(
-            value["add_route_table_ids"]
+        out["AddRouteTableIds"] = (
+            capo_fsx.types.route_table_ids._serialize_aws_json_1_1(
+                value["add_route_table_ids"]
+            )
         )
     if "remove_route_table_ids" in value:
         import capo_fsx.types.route_table_ids
 
         out["RemoveRouteTableIds"] = (
-            capo_fsx.types.route_table_ids.serialize_aws_json_1_1(
+            capo_fsx.types.route_table_ids._serialize_aws_json_1_1(
                 value["remove_route_table_ids"]
             )
         )
@@ -92,7 +94,7 @@ def serialize_aws_json_1_1(value: UpdateFileSystemOpenZFSConfiguration) -> dict:
         import capo_fsx.types.open_zfs_read_cache_configuration
 
         out["ReadCacheConfiguration"] = (
-            capo_fsx.types.open_zfs_read_cache_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.open_zfs_read_cache_configuration._serialize_aws_json_1_1(
                 value["read_cache_configuration"]
             )
         )

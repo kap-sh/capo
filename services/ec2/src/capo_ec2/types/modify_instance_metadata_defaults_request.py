@@ -39,7 +39,7 @@ class ModifyInstanceMetadataDefaultsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyInstanceMetadataDefaultsRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -48,7 +48,7 @@ def serialize_ec2_query(
     if "http_tokens" in value:
         import capo_ec2.types.metadata_default_http_tokens_state
 
-        capo_ec2.types.metadata_default_http_tokens_state.serialize_ec2_query(
+        capo_ec2.types.metadata_default_http_tokens_state._serialize_ec2_query(
             value["http_tokens"], pairs, f"{key_prefix}HttpTokens"
         )
     if "http_put_response_hop_limit" in value:
@@ -61,13 +61,13 @@ def serialize_ec2_query(
     if "http_endpoint" in value:
         import capo_ec2.types.default_instance_metadata_endpoint_state
 
-        capo_ec2.types.default_instance_metadata_endpoint_state.serialize_ec2_query(
+        capo_ec2.types.default_instance_metadata_endpoint_state._serialize_ec2_query(
             value["http_endpoint"], pairs, f"{key_prefix}HttpEndpoint"
         )
     if "instance_metadata_tags" in value:
         import capo_ec2.types.default_instance_metadata_tags_state
 
-        capo_ec2.types.default_instance_metadata_tags_state.serialize_ec2_query(
+        capo_ec2.types.default_instance_metadata_tags_state._serialize_ec2_query(
             value["instance_metadata_tags"], pairs, f"{key_prefix}InstanceMetadataTags"
         )
     if "dry_run" in value:
@@ -75,6 +75,6 @@ def serialize_ec2_query(
     if "http_tokens_enforced" in value:
         import capo_ec2.types.default_http_tokens_enforced_state
 
-        capo_ec2.types.default_http_tokens_enforced_state.serialize_ec2_query(
+        capo_ec2.types.default_http_tokens_enforced_state._serialize_ec2_query(
             value["http_tokens_enforced"], pairs, f"{key_prefix}HttpTokensEnforced"
         )

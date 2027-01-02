@@ -24,19 +24,19 @@ class CreateParticipantConnectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateParticipantConnectionResponse:
+def _deserialize_json(data: dict) -> CreateParticipantConnectionResponse:
     out: CreateParticipantConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Websocket") is not None:
         import capo_connectparticipant.types.websocket
 
-        out["websocket"] = capo_connectparticipant.types.websocket.deserialize_json(
+        out["websocket"] = capo_connectparticipant.types.websocket._deserialize_json(
             data["Websocket"]
         )
     if data.get("ConnectionCredentials") is not None:
         import capo_connectparticipant.types.connection_credentials
 
         out["connection_credentials"] = (
-            capo_connectparticipant.types.connection_credentials.deserialize_json(
+            capo_connectparticipant.types.connection_credentials._deserialize_json(
                 data["ConnectionCredentials"]
             )
         )
@@ -44,20 +44,20 @@ def deserialize_json(data: dict) -> CreateParticipantConnectionResponse:
         import capo_connectparticipant.types.web_rtc_connection
 
         out["web_rtc_connection"] = (
-            capo_connectparticipant.types.web_rtc_connection.deserialize_json(
+            capo_connectparticipant.types.web_rtc_connection._deserialize_json(
                 data["WebRTCConnection"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateParticipantConnectionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateParticipantConnectionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "web_rtc_connection" in value:
         import capo_connectparticipant.types.web_rtc_connection
 
         out["web_rtc_connection"] = (
-            capo_connectparticipant.types.web_rtc_connection.redact_sensitive(
+            capo_connectparticipant.types.web_rtc_connection._redact_sensitive(
                 value["web_rtc_connection"]
             )
         )

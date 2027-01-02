@@ -14,13 +14,13 @@ class AmpConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmpConfiguration) -> dict:
+def _serialize_json(value: AmpConfiguration) -> dict:
     out: dict = {}
     out["workspaceArn"] = value["workspace_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> AmpConfiguration:
+def _deserialize_json(data: dict) -> AmpConfiguration:
     out: AmpConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("workspaceArn") is not None:
         out["workspace_arn"] = data["workspaceArn"]

@@ -10,6 +10,6 @@ class UpdateRoleResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> UpdateRoleResponse:
+def _deserialize_query(el: Element) -> UpdateRoleResponse:
     out: UpdateRoleResponse = {}  # type: ignore[typeddict-item]
     return out

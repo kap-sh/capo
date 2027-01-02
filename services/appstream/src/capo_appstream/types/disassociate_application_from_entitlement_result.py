@@ -8,7 +8,7 @@ class DisassociateApplicationFromEntitlementResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DisassociateApplicationFromEntitlementResult:
     out: DisassociateApplicationFromEntitlementResult = {}  # type: ignore[typeddict-item]
@@ -16,6 +16,6 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DisassociateApplicationFromEntitlementResult:
+def _deserialize_cbor(data: dict) -> DisassociateApplicationFromEntitlementResult:
     out: DisassociateApplicationFromEntitlementResult = {}  # type: ignore[typeddict-item]
     return out

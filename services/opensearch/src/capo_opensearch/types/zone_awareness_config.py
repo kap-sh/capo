@@ -16,14 +16,14 @@ class ZoneAwarenessConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ZoneAwarenessConfig) -> dict:
+def _serialize_json(value: ZoneAwarenessConfig) -> dict:
     out: dict = {}
     if "availability_zone_count" in value:
         out["AvailabilityZoneCount"] = value["availability_zone_count"]
     return out
 
 
-def deserialize_json(data: dict) -> ZoneAwarenessConfig:
+def _deserialize_json(data: dict) -> ZoneAwarenessConfig:
     out: ZoneAwarenessConfig = {}  # type: ignore[typeddict-item]
     if data.get("AvailabilityZoneCount") is not None:
         out["availability_zone_count"] = data["AvailabilityZoneCount"]

@@ -26,7 +26,7 @@ class UpdateChapCredentialsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateChapCredentialsInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateChapCredentialsInput) -> dict:
     out: dict = {}
     out["TargetARN"] = value["target_arn"]
     out["SecretToAuthenticateInitiator"] = value["secret_to_authenticate_initiator"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: UpdateChapCredentialsInput) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateChapCredentialsInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateChapCredentialsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "secret_to_authenticate_initiator" in value:
         out["secret_to_authenticate_initiator"] = "*** Sensitive Data Redacted ***"

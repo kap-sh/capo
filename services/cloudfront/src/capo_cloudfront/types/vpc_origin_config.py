@@ -28,7 +28,7 @@ class VpcOriginConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: VpcOriginConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(value: VpcOriginConfig, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "VpcOriginId").text = str(value["vpc_origin_id"])
     if "owner_account_id" in value:
@@ -42,12 +42,12 @@ def serialize_xml(value: VpcOriginConfig, parent: Element, tag: str) -> None:
     if "origin_http_version" in value:
         import capo_cloudfront.types.origin_http_version
 
-        capo_cloudfront.types.origin_http_version.serialize_xml(
+        capo_cloudfront.types.origin_http_version._serialize_xml(
             value["origin_http_version"], el, "OriginHttpVersion"
         )
 
 
-def deserialize_xml(el: Element) -> VpcOriginConfig:
+def _deserialize_xml(el: Element) -> VpcOriginConfig:
     out: VpcOriginConfig = {}  # type: ignore[typeddict-item]
     child_vpc_origin_id = el.find("VpcOriginId")
     if child_vpc_origin_id is not None:
@@ -68,7 +68,7 @@ def deserialize_xml(el: Element) -> VpcOriginConfig:
         import capo_cloudfront.types.origin_http_version
 
         out["origin_http_version"] = (
-            capo_cloudfront.types.origin_http_version.deserialize_xml(
+            capo_cloudfront.types.origin_http_version._deserialize_xml(
                 child_origin_http_version
             )
         )

@@ -25,7 +25,7 @@ class QueryWhatIfForecastRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryWhatIfForecastRequest) -> dict:
+def _serialize_aws_json_1_1(value: QueryWhatIfForecastRequest) -> dict:
     out: dict = {}
     out["WhatIfForecastArn"] = value["what_if_forecast_arn"]
     if "start_date" in value:
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: QueryWhatIfForecastRequest) -> dict:
         out["EndDate"] = value["end_date"]
     import capo_forecastquery.types.filters
 
-    out["Filters"] = capo_forecastquery.types.filters.serialize_aws_json_1_1(
+    out["Filters"] = capo_forecastquery.types.filters._serialize_aws_json_1_1(
         value["filters"]
     )
     if "next_token" in value:

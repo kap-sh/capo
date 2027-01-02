@@ -11,9 +11,9 @@ JobExecutionFailureType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobExecutionFailureType) -> str:
+def _serialize_json(value: JobExecutionFailureType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> JobExecutionFailureType:
+def _deserialize_json(data: str) -> JobExecutionFailureType:
     return cast(JobExecutionFailureType, data)

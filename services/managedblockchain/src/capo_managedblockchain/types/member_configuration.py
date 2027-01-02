@@ -33,7 +33,7 @@ class MemberConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemberConfiguration) -> dict:
+def _serialize_json(value: MemberConfiguration) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -41,7 +41,7 @@ def serialize_json(value: MemberConfiguration) -> dict:
     import capo_managedblockchain.types.member_framework_configuration
 
     out["FrameworkConfiguration"] = (
-        capo_managedblockchain.types.member_framework_configuration.serialize_json(
+        capo_managedblockchain.types.member_framework_configuration._serialize_json(
             value["framework_configuration"]
         )
     )
@@ -49,14 +49,14 @@ def serialize_json(value: MemberConfiguration) -> dict:
         import capo_managedblockchain.types.member_log_publishing_configuration
 
         out["LogPublishingConfiguration"] = (
-            capo_managedblockchain.types.member_log_publishing_configuration.serialize_json(
+            capo_managedblockchain.types.member_log_publishing_configuration._serialize_json(
                 value["log_publishing_configuration"]
             )
         )
     if "tags" in value:
         import capo_managedblockchain.types.input_tag_map
 
-        out["Tags"] = capo_managedblockchain.types.input_tag_map.serialize_json(
+        out["Tags"] = capo_managedblockchain.types.input_tag_map._serialize_json(
             value["tags"]
         )
     if "kms_key_arn" in value:
@@ -64,13 +64,13 @@ def serialize_json(value: MemberConfiguration) -> dict:
     return out
 
 
-def redact_sensitive(value: MemberConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: MemberConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "framework_configuration" in value:
         import capo_managedblockchain.types.member_framework_configuration
 
         out["framework_configuration"] = (
-            capo_managedblockchain.types.member_framework_configuration.redact_sensitive(
+            capo_managedblockchain.types.member_framework_configuration._redact_sensitive(
                 value["framework_configuration"]
             )
         )

@@ -20,7 +20,7 @@ class Constraints(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Constraints:
+def _deserialize_aws_json_1_0(data: dict) -> Constraints:
     out: Constraints = {}  # type: ignore[typeddict-item]
     if data.get("multipleDimensionSelection") is not None:
         out["multiple_dimension_selection"] = data["multipleDimensionSelection"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_0(data: dict) -> Constraints:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Constraints:
+def _deserialize_cbor(data: dict) -> Constraints:
     out: Constraints = {}  # type: ignore[typeddict-item]
     if data.get("multipleDimensionSelection") is not None:
         out["multiple_dimension_selection"] = data["multipleDimensionSelection"]

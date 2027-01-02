@@ -6,9 +6,9 @@ IntentDomain: TypeAlias = Literal["DEFAULT",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentDomain) -> str:
+def _serialize_json(value: IntentDomain) -> str:
     return value
 
 
-def deserialize_json(data: str) -> IntentDomain:
+def _deserialize_json(data: str) -> IntentDomain:
     return cast(IntentDomain, data)

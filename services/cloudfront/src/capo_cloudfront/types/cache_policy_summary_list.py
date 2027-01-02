@@ -13,19 +13,19 @@ CachePolicySummaryList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CachePolicySummaryList:
+def _deserialize_xml(el: Element) -> CachePolicySummaryList:
     import capo_cloudfront.types.cache_policy_summary
 
     out: CachePolicySummaryList = []
     for child in el.findall("CachePolicySummary"):
-        out.append(capo_cloudfront.types.cache_policy_summary.deserialize_xml(child))
+        out.append(capo_cloudfront.types.cache_policy_summary._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> CachePolicySummaryList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> CachePolicySummaryList:
     import capo_cloudfront.types.cache_policy_summary
 
     out: CachePolicySummaryList = []
     for child in parent.findall(tag):
-        out.append(capo_cloudfront.types.cache_policy_summary.deserialize_xml(child))
+        out.append(capo_cloudfront.types.cache_policy_summary._deserialize_xml(child))
     return out

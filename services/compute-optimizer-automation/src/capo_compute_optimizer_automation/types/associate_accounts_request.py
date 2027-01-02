@@ -19,12 +19,12 @@ class AssociateAccountsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AssociateAccountsRequest) -> dict:
+def _serialize_aws_json_1_0(value: AssociateAccountsRequest) -> dict:
     out: dict = {}
     import capo_compute_optimizer_automation.types.account_id_list
 
     out["accountIds"] = (
-        capo_compute_optimizer_automation.types.account_id_list.serialize_aws_json_1_0(
+        capo_compute_optimizer_automation.types.account_id_list._serialize_aws_json_1_0(
             value["account_ids"]
         )
     )
@@ -34,12 +34,12 @@ def serialize_aws_json_1_0(value: AssociateAccountsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssociateAccountsRequest) -> dict:
+def _serialize_cbor(value: AssociateAccountsRequest) -> dict:
     out: dict = {}
     import capo_compute_optimizer_automation.types.account_id_list
 
     out["accountIds"] = (
-        capo_compute_optimizer_automation.types.account_id_list.serialize_cbor(
+        capo_compute_optimizer_automation.types.account_id_list._serialize_cbor(
             value["account_ids"]
         )
     )

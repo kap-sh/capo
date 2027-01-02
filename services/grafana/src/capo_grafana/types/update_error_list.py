@@ -9,12 +9,12 @@ UpdateErrorList: TypeAlias = list["capo_grafana.types.update_error.UpdateError"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UpdateErrorList:
+def _deserialize_json(data: list) -> UpdateErrorList:
     import capo_grafana.types.update_error
 
     out: UpdateErrorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_grafana.types.update_error.deserialize_json(item))
+        out.append(capo_grafana.types.update_error._deserialize_json(item))
     return out

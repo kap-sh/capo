@@ -11,7 +11,7 @@ EventTrackers: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EventTrackers:
+def _deserialize_aws_json_1_1(data: list) -> EventTrackers:
     import capo_personalize.types.event_tracker_summary
 
     out: EventTrackers = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> EventTrackers:
         if item is None:
             continue
         out.append(
-            capo_personalize.types.event_tracker_summary.deserialize_aws_json_1_1(item)
+            capo_personalize.types.event_tracker_summary._deserialize_aws_json_1_1(item)
         )
     return out

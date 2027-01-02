@@ -20,7 +20,7 @@ class IPSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IPSet:
+def _deserialize_aws_json_1_1(data: dict) -> IPSet:
     out: IPSet = {}  # type: ignore[typeddict-item]
     if data.get("IPSetId") is not None:
         out["ip_set_id"] = data["IPSetId"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> IPSet:
         import capo_waf_regional.types.ip_set_descriptors
 
         out["ip_set_descriptors"] = (
-            capo_waf_regional.types.ip_set_descriptors.deserialize_aws_json_1_1(
+            capo_waf_regional.types.ip_set_descriptors._deserialize_aws_json_1_1(
                 data["IPSetDescriptors"]
             )
         )

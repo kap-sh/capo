@@ -20,7 +20,7 @@ class GetFileInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetFileInput) -> dict:
+def _serialize_aws_json_1_1(value: GetFileInput) -> dict:
     out: dict = {}
     out["repositoryName"] = value["repository_name"]
     if "commit_specifier" in value:

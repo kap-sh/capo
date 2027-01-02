@@ -19,13 +19,13 @@ class UpdateConnectionAliasPermissionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateConnectionAliasPermissionRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateConnectionAliasPermissionRequest) -> dict:
     out: dict = {}
     out["AliasId"] = value["alias_id"]
     import capo_workspaces.types.connection_alias_permission
 
     out["ConnectionAliasPermission"] = (
-        capo_workspaces.types.connection_alias_permission.serialize_aws_json_1_1(
+        capo_workspaces.types.connection_alias_permission._serialize_aws_json_1_1(
             value["connection_alias_permission"]
         )
     )
@@ -33,13 +33,13 @@ def serialize_aws_json_1_1(value: UpdateConnectionAliasPermissionRequest) -> dic
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateConnectionAliasPermissionRequest) -> dict:
+def _serialize_cbor(value: UpdateConnectionAliasPermissionRequest) -> dict:
     out: dict = {}
     out["AliasId"] = value["alias_id"]
     import capo_workspaces.types.connection_alias_permission
 
     out["ConnectionAliasPermission"] = (
-        capo_workspaces.types.connection_alias_permission.serialize_cbor(
+        capo_workspaces.types.connection_alias_permission._serialize_cbor(
             value["connection_alias_permission"]
         )
     )

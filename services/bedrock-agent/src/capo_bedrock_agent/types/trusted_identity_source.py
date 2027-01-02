@@ -30,7 +30,7 @@ TrustedIdentitySource: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrustedIdentitySource) -> dict:
+def _serialize_json(value: TrustedIdentitySource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TrustedIdentitySource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: TrustedIdentitySource) -> dict:
         raise SerializationError("TrustedIdentitySource: no variant present")
 
 
-def deserialize_json(data: dict) -> TrustedIdentitySource:
+def _deserialize_json(data: dict) -> TrustedIdentitySource:
     if data.get("identityStoreArn") is not None:
         return {"identityStoreArn": data["identityStoreArn"]}
     elif data.get("identityProviderArn") is not None:

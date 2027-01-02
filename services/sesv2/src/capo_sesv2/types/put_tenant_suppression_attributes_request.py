@@ -24,14 +24,14 @@ class PutTenantSuppressionAttributesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutTenantSuppressionAttributesRequest) -> dict:
+def _serialize_json(value: PutTenantSuppressionAttributesRequest) -> dict:
     out: dict = {}
     out["TenantName"] = value["tenant_name"]
     if "suppressed_reasons" in value:
         import capo_sesv2.types.suppression_list_reasons
 
         out["SuppressedReasons"] = (
-            capo_sesv2.types.suppression_list_reasons.serialize_json(
+            capo_sesv2.types.suppression_list_reasons._serialize_json(
                 value["suppressed_reasons"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_json(value: PutTenantSuppressionAttributesRequest) -> dict:
         import capo_sesv2.types.suppression_list_scope
 
         out["SuppressionScope"] = (
-            capo_sesv2.types.suppression_list_scope.serialize_json(
+            capo_sesv2.types.suppression_list_scope._serialize_json(
                 value["suppression_scope"]
             )
         )

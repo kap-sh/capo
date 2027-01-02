@@ -41,7 +41,7 @@ class UpdateEventTriggerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEventTriggerRequest) -> dict:
+def _serialize_json(value: UpdateEventTriggerRequest) -> dict:
     out: dict = {}
     if "object_type_name" in value:
         out["ObjectTypeName"] = value["object_type_name"]
@@ -51,7 +51,7 @@ def serialize_json(value: UpdateEventTriggerRequest) -> dict:
         import capo_customer_profiles.types.event_trigger_conditions
 
         out["EventTriggerConditions"] = (
-            capo_customer_profiles.types.event_trigger_conditions.serialize_json(
+            capo_customer_profiles.types.event_trigger_conditions._serialize_json(
                 value["event_trigger_conditions"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: UpdateEventTriggerRequest) -> dict:
         import capo_customer_profiles.types.intent_filter_definition
 
         out["IntentFilterDefinition"] = (
-            capo_customer_profiles.types.intent_filter_definition.serialize_json(
+            capo_customer_profiles.types.intent_filter_definition._serialize_json(
                 value["intent_filter_definition"]
             )
         )
@@ -69,14 +69,14 @@ def serialize_json(value: UpdateEventTriggerRequest) -> dict:
         import capo_customer_profiles.types.event_trigger_limits
 
         out["EventTriggerLimits"] = (
-            capo_customer_profiles.types.event_trigger_limits.serialize_json(
+            capo_customer_profiles.types.event_trigger_limits._serialize_json(
                 value["event_trigger_limits"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateEventTriggerRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateEventTriggerRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

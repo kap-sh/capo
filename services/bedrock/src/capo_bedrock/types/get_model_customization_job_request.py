@@ -14,6 +14,6 @@ class GetModelCustomizationJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetModelCustomizationJobRequest) -> dict:
+def _serialize_json(value: GetModelCustomizationJobRequest) -> dict:
     out: dict = {}
     return out

@@ -24,20 +24,22 @@ class ListTokenBalancesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTokenBalancesInput) -> dict:
+def _serialize_json(value: ListTokenBalancesInput) -> dict:
     out: dict = {}
     if "owner_filter" in value:
         import capo_managedblockchain_query.types.owner_filter
 
         out["ownerFilter"] = (
-            capo_managedblockchain_query.types.owner_filter.serialize_json(
+            capo_managedblockchain_query.types.owner_filter._serialize_json(
                 value["owner_filter"]
             )
         )
     import capo_managedblockchain_query.types.token_filter
 
-    out["tokenFilter"] = capo_managedblockchain_query.types.token_filter.serialize_json(
-        value["token_filter"]
+    out["tokenFilter"] = (
+        capo_managedblockchain_query.types.token_filter._serialize_json(
+            value["token_filter"]
+        )
     )
     if "next_token" in value:
         out["nextToken"] = value["next_token"]

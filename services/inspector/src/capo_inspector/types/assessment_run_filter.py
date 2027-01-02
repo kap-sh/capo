@@ -38,7 +38,7 @@ class AssessmentRunFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssessmentRunFilter) -> dict:
+def _serialize_aws_json_1_1(value: AssessmentRunFilter) -> dict:
     out: dict = {}
     if "name_pattern" in value:
         out["namePattern"] = value["name_pattern"]
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: AssessmentRunFilter) -> dict:
         import capo_inspector.types.assessment_run_state_list
 
         out["states"] = (
-            capo_inspector.types.assessment_run_state_list.serialize_aws_json_1_1(
+            capo_inspector.types.assessment_run_state_list._serialize_aws_json_1_1(
                 value["states"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: AssessmentRunFilter) -> dict:
         import capo_inspector.types.duration_range
 
         out["durationRange"] = (
-            capo_inspector.types.duration_range.serialize_aws_json_1_1(
+            capo_inspector.types.duration_range._serialize_aws_json_1_1(
                 value["duration_range"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: AssessmentRunFilter) -> dict:
         import capo_inspector.types.filter_rules_package_arn_list
 
         out["rulesPackageArns"] = (
-            capo_inspector.types.filter_rules_package_arn_list.serialize_aws_json_1_1(
+            capo_inspector.types.filter_rules_package_arn_list._serialize_aws_json_1_1(
                 value["rules_package_arns"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_aws_json_1_1(value: AssessmentRunFilter) -> dict:
         import capo_inspector.types.timestamp_range
 
         out["startTimeRange"] = (
-            capo_inspector.types.timestamp_range.serialize_aws_json_1_1(
+            capo_inspector.types.timestamp_range._serialize_aws_json_1_1(
                 value["start_time_range"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_aws_json_1_1(value: AssessmentRunFilter) -> dict:
         import capo_inspector.types.timestamp_range
 
         out["completionTimeRange"] = (
-            capo_inspector.types.timestamp_range.serialize_aws_json_1_1(
+            capo_inspector.types.timestamp_range._serialize_aws_json_1_1(
                 value["completion_time_range"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_aws_json_1_1(value: AssessmentRunFilter) -> dict:
         import capo_inspector.types.timestamp_range
 
         out["stateChangeTimeRange"] = (
-            capo_inspector.types.timestamp_range.serialize_aws_json_1_1(
+            capo_inspector.types.timestamp_range._serialize_aws_json_1_1(
                 value["state_change_time_range"]
             )
         )

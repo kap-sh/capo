@@ -9,7 +9,7 @@ class GetManagedViewInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetManagedViewInput) -> dict:
+def _serialize_json(value: GetManagedViewInput) -> dict:
     out: dict = {}
     out["ManagedViewArn"] = value["managed_view_arn"]
     return out

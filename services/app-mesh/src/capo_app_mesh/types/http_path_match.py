@@ -17,7 +17,7 @@ class HttpPathMatch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpPathMatch) -> dict:
+def _serialize_json(value: HttpPathMatch) -> dict:
     out: dict = {}
     if "exact" in value:
         out["exact"] = value["exact"]
@@ -26,7 +26,7 @@ def serialize_json(value: HttpPathMatch) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HttpPathMatch:
+def _deserialize_json(data: dict) -> HttpPathMatch:
     out: HttpPathMatch = {}  # type: ignore[typeddict-item]
     if data.get("exact") is not None:
         out["exact"] = data["exact"]

@@ -17,13 +17,13 @@ class Datapoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Datapoint:
+def _deserialize_aws_json_1_1(data: dict) -> Datapoint:
     out: Datapoint = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:
         import capo_auto_scaling_plans.types.timestamp_type
 
         out["timestamp"] = (
-            capo_auto_scaling_plans.types.timestamp_type.deserialize_aws_json_1_1(
+            capo_auto_scaling_plans.types.timestamp_type._deserialize_aws_json_1_1(
                 data["Timestamp"]
             )
         )

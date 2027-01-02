@@ -14,7 +14,7 @@ class ApplicationMaintenanceConfigurationUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApplicationMaintenanceConfigurationUpdate) -> dict:
+def _serialize_aws_json_1_1(value: ApplicationMaintenanceConfigurationUpdate) -> dict:
     out: dict = {}
     out["ApplicationMaintenanceWindowStartTimeUpdate"] = value[
         "application_maintenance_window_start_time_update"

@@ -21,14 +21,14 @@ class DescribeLoadBalancersResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeLoadBalancersResponse:
+def _deserialize_query(el: Element) -> DescribeLoadBalancersResponse:
     out: DescribeLoadBalancersResponse = {}  # type: ignore[typeddict-item]
     child_load_balancers = el.find("LoadBalancers")
     if child_load_balancers is not None:
         import capo_auto_scaling.types.load_balancer_states
 
         out["load_balancers"] = (
-            capo_auto_scaling.types.load_balancer_states.deserialize_query(
+            capo_auto_scaling.types.load_balancer_states._deserialize_query(
                 child_load_balancers
             )
         )

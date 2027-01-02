@@ -16,7 +16,7 @@ class DBParameterGroupNameMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBParameterGroupNameMessage:
+def _deserialize_query(el: Element) -> DBParameterGroupNameMessage:
     out: DBParameterGroupNameMessage = {}  # type: ignore[typeddict-item]
     child_db_parameter_group_name = el.find("DBParameterGroupName")
     if child_db_parameter_group_name is not None:

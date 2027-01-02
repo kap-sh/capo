@@ -23,14 +23,14 @@ class CancelCapacityReservationFleetsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CancelCapacityReservationFleetsResult:
+def _deserialize_ec2_query(el: Element) -> CancelCapacityReservationFleetsResult:
     out: CancelCapacityReservationFleetsResult = {}  # type: ignore[typeddict-item]
     child_successful_fleet_cancellations = el.find("successfulFleetCancellationSet")
     if child_successful_fleet_cancellations is not None:
         import capo_ec2.types.capacity_reservation_fleet_cancellation_state_set
 
         out["successful_fleet_cancellations"] = (
-            capo_ec2.types.capacity_reservation_fleet_cancellation_state_set.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_fleet_cancellation_state_set._deserialize_ec2_query(
                 child_successful_fleet_cancellations
             )
         )
@@ -39,7 +39,7 @@ def deserialize_ec2_query(el: Element) -> CancelCapacityReservationFleetsResult:
         import capo_ec2.types.failed_capacity_reservation_fleet_cancellation_result_set
 
         out["failed_fleet_cancellations"] = (
-            capo_ec2.types.failed_capacity_reservation_fleet_cancellation_result_set.deserialize_ec2_query(
+            capo_ec2.types.failed_capacity_reservation_fleet_cancellation_result_set._deserialize_ec2_query(
                 child_failed_fleet_cancellations
             )
         )

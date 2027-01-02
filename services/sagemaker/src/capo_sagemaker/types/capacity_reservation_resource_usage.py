@@ -21,13 +21,13 @@ class CapacityReservationResourceUsage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CapacityReservationResourceUsage:
+def _deserialize_aws_json_1_1(data: dict) -> CapacityReservationResourceUsage:
     out: CapacityReservationResourceUsage = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:
         import capo_sagemaker.types.capacity_reservation_resource_type
 
         out["resource_type"] = (
-            capo_sagemaker.types.capacity_reservation_resource_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.capacity_reservation_resource_type._deserialize_aws_json_1_1(
                 data["ResourceType"]
             )
         )

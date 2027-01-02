@@ -38,7 +38,7 @@ class DomainSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DomainSummary:
+def _deserialize_json(data: dict) -> DomainSummary:
     out: DomainSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> DomainSummary:
     if data.get("status") is not None:
         import capo_datazone.types.domain_status
 
-        out["status"] = capo_datazone.types.domain_status.deserialize_json(
+        out["status"] = capo_datazone.types.domain_status._deserialize_json(
             data["status"]
         )
     else:
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> DomainSummary:
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -85,19 +85,19 @@ def deserialize_json(data: dict) -> DomainSummary:
     if data.get("lastUpdatedAt") is not None:
         import capo_datazone.types.updated_at
 
-        out["last_updated_at"] = capo_datazone.types.updated_at.deserialize_json(
+        out["last_updated_at"] = capo_datazone.types.updated_at._deserialize_json(
             data["lastUpdatedAt"]
         )
     if data.get("domainVersion") is not None:
         import capo_datazone.types.domain_version
 
-        out["domain_version"] = capo_datazone.types.domain_version.deserialize_json(
+        out["domain_version"] = capo_datazone.types.domain_version._deserialize_json(
             data["domainVersion"]
         )
     return out
 
 
-def redact_sensitive(value: DomainSummary) -> dict[str, Any]:
+def _redact_sensitive(value: DomainSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

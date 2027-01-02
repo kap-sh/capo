@@ -19,7 +19,9 @@ class AssociateManagedNotificationAdditionalChannelRequest(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateManagedNotificationAdditionalChannelRequest) -> dict:
+def _serialize_json(
+    value: AssociateManagedNotificationAdditionalChannelRequest,
+) -> dict:
     out: dict = {}
     out["managedNotificationConfigurationArn"] = value[
         "managed_notification_configuration_arn"

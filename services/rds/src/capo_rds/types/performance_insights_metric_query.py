@@ -21,14 +21,14 @@ class PerformanceInsightsMetricQuery(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PerformanceInsightsMetricQuery:
+def _deserialize_query(el: Element) -> PerformanceInsightsMetricQuery:
     out: PerformanceInsightsMetricQuery = {}  # type: ignore[typeddict-item]
     child_group_by = el.find("GroupBy")
     if child_group_by is not None:
         import capo_rds.types.performance_insights_metric_dimension_group
 
         out["group_by"] = (
-            capo_rds.types.performance_insights_metric_dimension_group.deserialize_query(
+            capo_rds.types.performance_insights_metric_dimension_group._deserialize_query(
                 child_group_by
             )
         )

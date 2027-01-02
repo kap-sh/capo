@@ -11,14 +11,14 @@ class KeyValuePair(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KeyValuePair) -> dict:
+def _serialize_json(value: KeyValuePair) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     out["Value"] = value["value"]
     return out
 
 
-def deserialize_json(data: dict) -> KeyValuePair:
+def _deserialize_json(data: dict) -> KeyValuePair:
     out: KeyValuePair = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]

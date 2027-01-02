@@ -11,7 +11,7 @@ MonitoredResourceIdentifiers: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MonitoredResourceIdentifiers:
+def _deserialize_json(data: list) -> MonitoredResourceIdentifiers:
     import capo_devops_guru.types.monitored_resource_identifier
 
     out: MonitoredResourceIdentifiers = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> MonitoredResourceIdentifiers:
         if item is None:
             continue
         out.append(
-            capo_devops_guru.types.monitored_resource_identifier.deserialize_json(item)
+            capo_devops_guru.types.monitored_resource_identifier._deserialize_json(item)
         )
     return out

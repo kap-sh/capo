@@ -25,13 +25,13 @@ class PutPositionConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutPositionConfigurationRequest) -> dict:
+def _serialize_json(value: PutPositionConfigurationRequest) -> dict:
     out: dict = {}
     if "solvers" in value:
         import capo_iot_wireless.types.position_solver_configurations
 
         out["Solvers"] = (
-            capo_iot_wireless.types.position_solver_configurations.serialize_json(
+            capo_iot_wireless.types.position_solver_configurations._serialize_json(
                 value["solvers"]
             )
         )

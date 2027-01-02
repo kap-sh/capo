@@ -9,9 +9,9 @@ InstanceIds: TypeAlias = list["capo_sagemaker.types.cluster_node_id.ClusterNodeI
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceIds) -> list:
+def _serialize_aws_json_1_1(value: InstanceIds) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> InstanceIds:
+def _deserialize_aws_json_1_1(data: list) -> InstanceIds:
     return [item for item in data if item is not None]

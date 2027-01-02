@@ -90,7 +90,7 @@ class ApplicationDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ApplicationDetail:
+def _deserialize_aws_json_1_1(data: dict) -> ApplicationDetail:
     out: ApplicationDetail = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationARN") is not None:
         out["application_arn"] = data["ApplicationARN"]
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationDetail:
         import capo_kinesis_analytics_v2.types.runtime_environment
 
         out["runtime_environment"] = (
-            capo_kinesis_analytics_v2.types.runtime_environment.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.runtime_environment._deserialize_aws_json_1_1(
                 data["RuntimeEnvironment"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationDetail:
         import capo_kinesis_analytics_v2.types.application_status
 
         out["application_status"] = (
-            capo_kinesis_analytics_v2.types.application_status.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_status._deserialize_aws_json_1_1(
                 data["ApplicationStatus"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationDetail:
         import capo_kinesis_analytics_v2.types.timestamp
 
         out["create_timestamp"] = (
-            capo_kinesis_analytics_v2.types.timestamp.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.timestamp._deserialize_aws_json_1_1(
                 data["CreateTimestamp"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationDetail:
         import capo_kinesis_analytics_v2.types.timestamp
 
         out["last_update_timestamp"] = (
-            capo_kinesis_analytics_v2.types.timestamp.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.timestamp._deserialize_aws_json_1_1(
                 data["LastUpdateTimestamp"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationDetail:
         import capo_kinesis_analytics_v2.types.application_configuration_description
 
         out["application_configuration_description"] = (
-            capo_kinesis_analytics_v2.types.application_configuration_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_configuration_description._deserialize_aws_json_1_1(
                 data["ApplicationConfigurationDescription"]
             )
         )
@@ -164,7 +164,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationDetail:
         import capo_kinesis_analytics_v2.types.cloud_watch_logging_option_descriptions
 
         out["cloud_watch_logging_option_descriptions"] = (
-            capo_kinesis_analytics_v2.types.cloud_watch_logging_option_descriptions.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.cloud_watch_logging_option_descriptions._deserialize_aws_json_1_1(
                 data["CloudWatchLoggingOptionDescriptions"]
             )
         )
@@ -172,7 +172,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationDetail:
         import capo_kinesis_analytics_v2.types.application_maintenance_configuration_description
 
         out["application_maintenance_configuration_description"] = (
-            capo_kinesis_analytics_v2.types.application_maintenance_configuration_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_maintenance_configuration_description._deserialize_aws_json_1_1(
                 data["ApplicationMaintenanceConfigurationDescription"]
             )
         )
@@ -186,7 +186,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationDetail:
         import capo_kinesis_analytics_v2.types.timestamp
 
         out["application_version_create_timestamp"] = (
-            capo_kinesis_analytics_v2.types.timestamp.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.timestamp._deserialize_aws_json_1_1(
                 data["ApplicationVersionCreateTimestamp"]
             )
         )
@@ -200,7 +200,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationDetail:
         import capo_kinesis_analytics_v2.types.application_mode
 
         out["application_mode"] = (
-            capo_kinesis_analytics_v2.types.application_mode.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_mode._deserialize_aws_json_1_1(
                 data["ApplicationMode"]
             )
         )

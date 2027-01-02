@@ -17,14 +17,14 @@ class GetSolutionMetricsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetSolutionMetricsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetSolutionMetricsResponse:
     out: GetSolutionMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("solutionVersionArn") is not None:
         out["solution_version_arn"] = data["solutionVersionArn"]
     if data.get("metrics") is not None:
         import capo_personalize.types.metrics
 
-        out["metrics"] = capo_personalize.types.metrics.deserialize_aws_json_1_1(
+        out["metrics"] = capo_personalize.types.metrics._deserialize_aws_json_1_1(
             data["metrics"]
         )
     return out

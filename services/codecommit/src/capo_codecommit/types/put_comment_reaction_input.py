@@ -17,7 +17,7 @@ class PutCommentReactionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutCommentReactionInput) -> dict:
+def _serialize_aws_json_1_1(value: PutCommentReactionInput) -> dict:
     out: dict = {}
     out["commentId"] = value["comment_id"]
     out["reactionValue"] = value["reaction_value"]

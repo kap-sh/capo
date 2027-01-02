@@ -14,7 +14,7 @@ class InputLambdaProcessor(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InputLambdaProcessor) -> dict:
+def _serialize_aws_json_1_1(value: InputLambdaProcessor) -> dict:
     out: dict = {}
     out["ResourceARN"] = value["resource_arn"]
     return out

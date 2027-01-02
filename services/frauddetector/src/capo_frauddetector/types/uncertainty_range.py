@@ -16,7 +16,7 @@ class UncertaintyRange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UncertaintyRange:
+def _deserialize_aws_json_1_1(data: dict) -> UncertaintyRange:
     out: UncertaintyRange = {}  # type: ignore[typeddict-item]
     if data.get("lowerBoundValue") is not None:
         out["lower_bound_value"] = float(data["lowerBoundValue"])

@@ -22,7 +22,7 @@ class UpdateRootDomainUnitOwnerInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRootDomainUnitOwnerInput) -> dict:
+def _serialize_json(value: UpdateRootDomainUnitOwnerInput) -> dict:
     out: dict = {}
     out["currentOwner"] = value["current_owner"]
     out["newOwner"] = value["new_owner"]

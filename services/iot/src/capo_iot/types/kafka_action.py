@@ -27,7 +27,7 @@ class KafkaAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KafkaAction) -> dict:
+def _serialize_json(value: KafkaAction) -> dict:
     out: dict = {}
     out["destinationArn"] = value["destination_arn"]
     out["topic"] = value["topic"]
@@ -37,17 +37,17 @@ def serialize_json(value: KafkaAction) -> dict:
         out["partition"] = value["partition"]
     import capo_iot.types.client_properties
 
-    out["clientProperties"] = capo_iot.types.client_properties.serialize_json(
+    out["clientProperties"] = capo_iot.types.client_properties._serialize_json(
         value["client_properties"]
     )
     if "headers" in value:
         import capo_iot.types.kafka_headers
 
-        out["headers"] = capo_iot.types.kafka_headers.serialize_json(value["headers"])
+        out["headers"] = capo_iot.types.kafka_headers._serialize_json(value["headers"])
     return out
 
 
-def deserialize_json(data: dict) -> KafkaAction:
+def _deserialize_json(data: dict) -> KafkaAction:
     out: KafkaAction = {}  # type: ignore[typeddict-item]
     if data.get("destinationArn") is not None:
         out["destination_arn"] = data["destinationArn"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> KafkaAction:
     if data.get("clientProperties") is not None:
         import capo_iot.types.client_properties
 
-        out["client_properties"] = capo_iot.types.client_properties.deserialize_json(
+        out["client_properties"] = capo_iot.types.client_properties._deserialize_json(
             data["clientProperties"]
         )
     else:
@@ -72,5 +72,5 @@ def deserialize_json(data: dict) -> KafkaAction:
     if data.get("headers") is not None:
         import capo_iot.types.kafka_headers
 
-        out["headers"] = capo_iot.types.kafka_headers.deserialize_json(data["headers"])
+        out["headers"] = capo_iot.types.kafka_headers._deserialize_json(data["headers"])
     return out

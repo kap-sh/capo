@@ -51,13 +51,13 @@ class DescribeDeviceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeDeviceOutput:
+def _deserialize_json(data: dict) -> DescribeDeviceOutput:
     out: DescribeDeviceOutput = {}  # type: ignore[typeddict-item]
     if data.get("lastReachedOutAt") is not None:
         import capo_snow_device_management.types._prelude.timestamp
 
         out["last_reached_out_at"] = (
-            capo_snow_device_management.types._prelude.timestamp.deserialize_json(
+            capo_snow_device_management.types._prelude.timestamp._deserialize_json(
                 data["lastReachedOutAt"]
             )
         )
@@ -65,14 +65,14 @@ def deserialize_json(data: dict) -> DescribeDeviceOutput:
         import capo_snow_device_management.types._prelude.timestamp
 
         out["last_updated_at"] = (
-            capo_snow_device_management.types._prelude.timestamp.deserialize_json(
+            capo_snow_device_management.types._prelude.timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )
     if data.get("tags") is not None:
         import capo_snow_device_management.types.tag_map
 
-        out["tags"] = capo_snow_device_management.types.tag_map.deserialize_json(
+        out["tags"] = capo_snow_device_management.types.tag_map._deserialize_json(
             data["tags"]
         )
     if data.get("managedDeviceId") is not None:
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> DescribeDeviceOutput:
         import capo_snow_device_management.types.physical_network_interface_list
 
         out["physical_network_interfaces"] = (
-            capo_snow_device_management.types.physical_network_interface_list.deserialize_json(
+            capo_snow_device_management.types.physical_network_interface_list._deserialize_json(
                 data["physicalNetworkInterfaces"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> DescribeDeviceOutput:
         import capo_snow_device_management.types.capacity_list
 
         out["device_capacities"] = (
-            capo_snow_device_management.types.capacity_list.deserialize_json(
+            capo_snow_device_management.types.capacity_list._deserialize_json(
                 data["deviceCapacities"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> DescribeDeviceOutput:
         import capo_snow_device_management.types.software_information
 
         out["software"] = (
-            capo_snow_device_management.types.software_information.deserialize_json(
+            capo_snow_device_management.types.software_information._deserialize_json(
                 data["software"]
             )
         )

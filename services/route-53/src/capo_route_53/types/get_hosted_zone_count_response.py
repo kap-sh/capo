@@ -16,7 +16,7 @@ class GetHostedZoneCountResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetHostedZoneCountResponse:
+def _deserialize_xml(el: Element) -> GetHostedZoneCountResponse:
     out: GetHostedZoneCountResponse = {}  # type: ignore[typeddict-item]
     child_hosted_zone_count = el.find("HostedZoneCount")
     if child_hosted_zone_count is not None:

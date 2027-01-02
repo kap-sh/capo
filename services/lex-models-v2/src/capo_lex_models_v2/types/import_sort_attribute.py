@@ -6,5 +6,5 @@ ImportSortAttribute: TypeAlias = Literal["LastUpdatedDateTime",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportSortAttribute) -> str:
+def _serialize_json(value: ImportSortAttribute) -> str:
     return value

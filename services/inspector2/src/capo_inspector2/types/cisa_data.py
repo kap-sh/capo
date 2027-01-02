@@ -20,18 +20,18 @@ class CisaData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CisaData:
+def _deserialize_json(data: dict) -> CisaData:
     out: CisaData = {}  # type: ignore[typeddict-item]
     if data.get("dateAdded") is not None:
         import capo_inspector2.types.cisa_date_added
 
-        out["date_added"] = capo_inspector2.types.cisa_date_added.deserialize_json(
+        out["date_added"] = capo_inspector2.types.cisa_date_added._deserialize_json(
             data["dateAdded"]
         )
     if data.get("dateDue") is not None:
         import capo_inspector2.types.cisa_date_due
 
-        out["date_due"] = capo_inspector2.types.cisa_date_due.deserialize_json(
+        out["date_due"] = capo_inspector2.types.cisa_date_due._deserialize_json(
             data["dateDue"]
         )
     if data.get("action") is not None:

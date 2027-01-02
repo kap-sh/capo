@@ -17,26 +17,28 @@ class ListCertificateAuthorityReplicasResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListCertificateAuthorityReplicasResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListCertificateAuthorityReplicasResponse:
     out: ListCertificateAuthorityReplicasResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("Replicas") is not None:
         import capo_acm_pca.types.replicas
 
-        out["replicas"] = capo_acm_pca.types.replicas.deserialize_aws_json_1_1(
+        out["replicas"] = capo_acm_pca.types.replicas._deserialize_aws_json_1_1(
             data["Replicas"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListCertificateAuthorityReplicasResponse:
+def _deserialize_cbor(data: dict) -> ListCertificateAuthorityReplicasResponse:
     out: ListCertificateAuthorityReplicasResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("Replicas") is not None:
         import capo_acm_pca.types.replicas
 
-        out["replicas"] = capo_acm_pca.types.replicas.deserialize_cbor(data["Replicas"])
+        out["replicas"] = capo_acm_pca.types.replicas._deserialize_cbor(
+            data["Replicas"]
+        )
     return out

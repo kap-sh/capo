@@ -80,7 +80,7 @@ class ListingSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListingSummary:
+def _deserialize_json(data: dict) -> ListingSummary:
     out: ListingSummary = {}  # type: ignore[typeddict-item]
     if data.get("listingId") is not None:
         out["listing_id"] = data["listingId"]
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> ListingSummary:
         import capo_marketplace_discovery.types.seller_information
 
         out["publisher"] = (
-            capo_marketplace_discovery.types.seller_information.deserialize_json(
+            capo_marketplace_discovery.types.seller_information._deserialize_json(
                 data["publisher"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> ListingSummary:
         import capo_marketplace_discovery.types.fulfillment_option_summary_list
 
         out["fulfillment_option_summaries"] = (
-            capo_marketplace_discovery.types.fulfillment_option_summary_list.deserialize_json(
+            capo_marketplace_discovery.types.fulfillment_option_summary_list._deserialize_json(
                 data["fulfillmentOptionSummaries"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_json(data: dict) -> ListingSummary:
         import capo_marketplace_discovery.types.category_list
 
         out["categories"] = (
-            capo_marketplace_discovery.types.category_list.deserialize_json(
+            capo_marketplace_discovery.types.category_list._deserialize_json(
                 data["categories"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_json(data: dict) -> ListingSummary:
         import capo_marketplace_discovery.types.listing_badge_list
 
         out["badges"] = (
-            capo_marketplace_discovery.types.listing_badge_list.deserialize_json(
+            capo_marketplace_discovery.types.listing_badge_list._deserialize_json(
                 data["badges"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_json(data: dict) -> ListingSummary:
         import capo_marketplace_discovery.types.review_summary
 
         out["review_summary"] = (
-            capo_marketplace_discovery.types.review_summary.deserialize_json(
+            capo_marketplace_discovery.types.review_summary._deserialize_json(
                 data["reviewSummary"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_json(data: dict) -> ListingSummary:
         import capo_marketplace_discovery.types.pricing_model_list
 
         out["pricing_models"] = (
-            capo_marketplace_discovery.types.pricing_model_list.deserialize_json(
+            capo_marketplace_discovery.types.pricing_model_list._deserialize_json(
                 data["pricingModels"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_json(data: dict) -> ListingSummary:
         import capo_marketplace_discovery.types.pricing_unit_list
 
         out["pricing_units"] = (
-            capo_marketplace_discovery.types.pricing_unit_list.deserialize_json(
+            capo_marketplace_discovery.types.pricing_unit_list._deserialize_json(
                 data["pricingUnits"]
             )
         )
@@ -176,7 +176,7 @@ def deserialize_json(data: dict) -> ListingSummary:
         import capo_marketplace_discovery.types.listing_summary_associated_entity_list
 
         out["associated_entities"] = (
-            capo_marketplace_discovery.types.listing_summary_associated_entity_list.deserialize_json(
+            capo_marketplace_discovery.types.listing_summary_associated_entity_list._deserialize_json(
                 data["associatedEntities"]
             )
         )
@@ -186,7 +186,7 @@ def deserialize_json(data: dict) -> ListingSummary:
         import capo_marketplace_discovery.types.trust_center_summary
 
         out["trust_center_summary"] = (
-            capo_marketplace_discovery.types.trust_center_summary.deserialize_json(
+            capo_marketplace_discovery.types.trust_center_summary._deserialize_json(
                 data["trustCenterSummary"]
             )
         )
@@ -194,7 +194,7 @@ def deserialize_json(data: dict) -> ListingSummary:
         import capo_marketplace_discovery.types.case_studies_summary
 
         out["case_studies_summary"] = (
-            capo_marketplace_discovery.types.case_studies_summary.deserialize_json(
+            capo_marketplace_discovery.types.case_studies_summary._deserialize_json(
                 data["caseStudiesSummary"]
             )
         )
@@ -202,7 +202,7 @@ def deserialize_json(data: dict) -> ListingSummary:
         import capo_marketplace_discovery.types.use_case_summary
 
         out["use_case_summary"] = (
-            capo_marketplace_discovery.types.use_case_summary.deserialize_json(
+            capo_marketplace_discovery.types.use_case_summary._deserialize_json(
                 data["useCaseSummary"]
             )
         )
@@ -210,7 +210,7 @@ def deserialize_json(data: dict) -> ListingSummary:
         import capo_marketplace_discovery.types.seller_engagement_list
 
         out["seller_engagements"] = (
-            capo_marketplace_discovery.types.seller_engagement_list.deserialize_json(
+            capo_marketplace_discovery.types.seller_engagement_list._deserialize_json(
                 data["sellerEngagements"]
             )
         )
@@ -218,7 +218,7 @@ def deserialize_json(data: dict) -> ListingSummary:
         import capo_marketplace_discovery.types.payment_protocol_list
 
         out["payment_protocols"] = (
-            capo_marketplace_discovery.types.payment_protocol_list.deserialize_json(
+            capo_marketplace_discovery.types.payment_protocol_list._deserialize_json(
                 data["paymentProtocols"]
             )
         )

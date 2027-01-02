@@ -22,7 +22,7 @@ class PerformanceMeasurement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PerformanceMeasurement:
+def _deserialize_json(data: dict) -> PerformanceMeasurement:
     out: PerformanceMeasurement = {}  # type: ignore[typeddict-item]
     if data.get("ExperienceScore") is not None:
         out["experience_score"] = float(data["ExperienceScore"])
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> PerformanceMeasurement:
         import capo_internetmonitor.types.round_trip_time
 
         out["round_trip_time"] = (
-            capo_internetmonitor.types.round_trip_time.deserialize_json(
+            capo_internetmonitor.types.round_trip_time._deserialize_json(
                 data["RoundTripTime"]
             )
         )

@@ -17,24 +17,24 @@ class AuthorizeIpRulesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AuthorizeIpRulesRequest) -> dict:
+def _serialize_aws_json_1_1(value: AuthorizeIpRulesRequest) -> dict:
     out: dict = {}
     out["GroupId"] = value["group_id"]
     import capo_workspaces.types.ip_rule_list
 
-    out["UserRules"] = capo_workspaces.types.ip_rule_list.serialize_aws_json_1_1(
+    out["UserRules"] = capo_workspaces.types.ip_rule_list._serialize_aws_json_1_1(
         value["user_rules"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AuthorizeIpRulesRequest) -> dict:
+def _serialize_cbor(value: AuthorizeIpRulesRequest) -> dict:
     out: dict = {}
     out["GroupId"] = value["group_id"]
     import capo_workspaces.types.ip_rule_list
 
-    out["UserRules"] = capo_workspaces.types.ip_rule_list.serialize_cbor(
+    out["UserRules"] = capo_workspaces.types.ip_rule_list._serialize_cbor(
         value["user_rules"]
     )
     return out

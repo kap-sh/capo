@@ -58,7 +58,7 @@ class TerminologyProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TerminologyProperties:
+def _deserialize_aws_json_1_1(data: dict) -> TerminologyProperties:
     out: TerminologyProperties = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> TerminologyProperties:
         import capo_translate.types.language_code_string_list
 
         out["target_language_codes"] = (
-            capo_translate.types.language_code_string_list.deserialize_aws_json_1_1(
+            capo_translate.types.language_code_string_list._deserialize_aws_json_1_1(
                 data["TargetLanguageCodes"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> TerminologyProperties:
         import capo_translate.types.encryption_key
 
         out["encryption_key"] = (
-            capo_translate.types.encryption_key.deserialize_aws_json_1_1(
+            capo_translate.types.encryption_key._deserialize_aws_json_1_1(
                 data["EncryptionKey"]
             )
         )
@@ -91,14 +91,14 @@ def deserialize_aws_json_1_1(data: dict) -> TerminologyProperties:
     if data.get("CreatedAt") is not None:
         import capo_translate.types.timestamp
 
-        out["created_at"] = capo_translate.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_translate.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     if data.get("LastUpdatedAt") is not None:
         import capo_translate.types.timestamp
 
         out["last_updated_at"] = (
-            capo_translate.types.timestamp.deserialize_aws_json_1_1(
+            capo_translate.types.timestamp._deserialize_aws_json_1_1(
                 data["LastUpdatedAt"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_1(data: dict) -> TerminologyProperties:
         import capo_translate.types.directionality
 
         out["directionality"] = (
-            capo_translate.types.directionality.deserialize_aws_json_1_1(
+            capo_translate.types.directionality._deserialize_aws_json_1_1(
                 data["Directionality"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_aws_json_1_1(data: dict) -> TerminologyProperties:
         import capo_translate.types.terminology_data_format
 
         out["format"] = (
-            capo_translate.types.terminology_data_format.deserialize_aws_json_1_1(
+            capo_translate.types.terminology_data_format._deserialize_aws_json_1_1(
                 data["Format"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_aws_json_1_1(data: dict) -> TerminologyProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TerminologyProperties:
+def _deserialize_cbor(data: dict) -> TerminologyProperties:
     out: TerminologyProperties = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -140,14 +140,14 @@ def deserialize_cbor(data: dict) -> TerminologyProperties:
         import capo_translate.types.language_code_string_list
 
         out["target_language_codes"] = (
-            capo_translate.types.language_code_string_list.deserialize_cbor(
+            capo_translate.types.language_code_string_list._deserialize_cbor(
                 data["TargetLanguageCodes"]
             )
         )
     if data.get("EncryptionKey") is not None:
         import capo_translate.types.encryption_key
 
-        out["encryption_key"] = capo_translate.types.encryption_key.deserialize_cbor(
+        out["encryption_key"] = capo_translate.types.encryption_key._deserialize_cbor(
             data["EncryptionKey"]
         )
     if data.get("SizeBytes") is not None:
@@ -157,19 +157,19 @@ def deserialize_cbor(data: dict) -> TerminologyProperties:
     if data.get("CreatedAt") is not None:
         import capo_translate.types.timestamp
 
-        out["created_at"] = capo_translate.types.timestamp.deserialize_cbor(
+        out["created_at"] = capo_translate.types.timestamp._deserialize_cbor(
             data["CreatedAt"]
         )
     if data.get("LastUpdatedAt") is not None:
         import capo_translate.types.timestamp
 
-        out["last_updated_at"] = capo_translate.types.timestamp.deserialize_cbor(
+        out["last_updated_at"] = capo_translate.types.timestamp._deserialize_cbor(
             data["LastUpdatedAt"]
         )
     if data.get("Directionality") is not None:
         import capo_translate.types.directionality
 
-        out["directionality"] = capo_translate.types.directionality.deserialize_cbor(
+        out["directionality"] = capo_translate.types.directionality._deserialize_cbor(
             data["Directionality"]
         )
     if data.get("Message") is not None:
@@ -179,7 +179,7 @@ def deserialize_cbor(data: dict) -> TerminologyProperties:
     if data.get("Format") is not None:
         import capo_translate.types.terminology_data_format
 
-        out["format"] = capo_translate.types.terminology_data_format.deserialize_cbor(
+        out["format"] = capo_translate.types.terminology_data_format._deserialize_cbor(
             data["Format"]
         )
     return out

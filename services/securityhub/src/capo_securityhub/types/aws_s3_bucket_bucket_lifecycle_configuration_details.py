@@ -16,26 +16,26 @@ class AwsS3BucketBucketLifecycleConfigurationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsS3BucketBucketLifecycleConfigurationDetails) -> dict:
+def _serialize_json(value: AwsS3BucketBucketLifecycleConfigurationDetails) -> dict:
     out: dict = {}
     if "rules" in value:
         import capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_list
 
         out["Rules"] = (
-            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_list.serialize_json(
+            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_list._serialize_json(
                 value["rules"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsS3BucketBucketLifecycleConfigurationDetails:
+def _deserialize_json(data: dict) -> AwsS3BucketBucketLifecycleConfigurationDetails:
     out: AwsS3BucketBucketLifecycleConfigurationDetails = {}  # type: ignore[typeddict-item]
     if data.get("Rules") is not None:
         import capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_list
 
         out["rules"] = (
-            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_list.deserialize_json(
+            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_list._deserialize_json(
                 data["Rules"]
             )
         )

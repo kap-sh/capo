@@ -24,20 +24,20 @@ class FailoverRouterInputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailoverRouterInputConfiguration) -> dict:
+def _serialize_json(value: FailoverRouterInputConfiguration) -> dict:
     out: dict = {}
     out["networkInterfaceArn"] = value["network_interface_arn"]
     import capo_mediaconnect.types.failover_router_input_protocol_configuration_list
 
     out["protocolConfigurations"] = (
-        capo_mediaconnect.types.failover_router_input_protocol_configuration_list.serialize_json(
+        capo_mediaconnect.types.failover_router_input_protocol_configuration_list._serialize_json(
             value["protocol_configurations"]
         )
     )
     import capo_mediaconnect.types.failover_input_source_priority_mode
 
     out["sourcePriorityMode"] = (
-        capo_mediaconnect.types.failover_input_source_priority_mode.serialize_json(
+        capo_mediaconnect.types.failover_input_source_priority_mode._serialize_json(
             value["source_priority_mode"]
         )
     )
@@ -46,7 +46,7 @@ def serialize_json(value: FailoverRouterInputConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FailoverRouterInputConfiguration:
+def _deserialize_json(data: dict) -> FailoverRouterInputConfiguration:
     out: FailoverRouterInputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("networkInterfaceArn") is not None:
         out["network_interface_arn"] = data["networkInterfaceArn"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> FailoverRouterInputConfiguration:
         import capo_mediaconnect.types.failover_router_input_protocol_configuration_list
 
         out["protocol_configurations"] = (
-            capo_mediaconnect.types.failover_router_input_protocol_configuration_list.deserialize_json(
+            capo_mediaconnect.types.failover_router_input_protocol_configuration_list._deserialize_json(
                 data["protocolConfigurations"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> FailoverRouterInputConfiguration:
         import capo_mediaconnect.types.failover_input_source_priority_mode
 
         out["source_priority_mode"] = (
-            capo_mediaconnect.types.failover_input_source_priority_mode.deserialize_json(
+            capo_mediaconnect.types.failover_input_source_priority_mode._deserialize_json(
                 data["sourcePriorityMode"]
             )
         )

@@ -13,6 +13,6 @@ class ResumeCampaignRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResumeCampaignRequest) -> dict:
+def _serialize_json(value: ResumeCampaignRequest) -> dict:
     out: dict = {}
     return out

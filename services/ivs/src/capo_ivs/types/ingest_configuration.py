@@ -17,18 +17,18 @@ class IngestConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IngestConfiguration:
+def _deserialize_json(data: dict) -> IngestConfiguration:
     out: IngestConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("video") is not None:
         import capo_ivs.types.video_configuration
 
-        out["video"] = capo_ivs.types.video_configuration.deserialize_json(
+        out["video"] = capo_ivs.types.video_configuration._deserialize_json(
             data["video"]
         )
     if data.get("audio") is not None:
         import capo_ivs.types.audio_configuration
 
-        out["audio"] = capo_ivs.types.audio_configuration.deserialize_json(
+        out["audio"] = capo_ivs.types.audio_configuration._deserialize_json(
             data["audio"]
         )
     return out

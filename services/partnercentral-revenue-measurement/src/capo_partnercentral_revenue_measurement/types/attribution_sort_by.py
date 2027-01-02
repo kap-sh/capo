@@ -6,5 +6,5 @@ AttributionSortBy: TypeAlias = Literal["LastModifiedDate",]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AttributionSortBy) -> str:
+def _serialize_cbor(value: AttributionSortBy) -> str:
     return value

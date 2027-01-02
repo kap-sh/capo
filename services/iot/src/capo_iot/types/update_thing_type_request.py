@@ -18,13 +18,13 @@ class UpdateThingTypeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateThingTypeRequest) -> dict:
+def _serialize_json(value: UpdateThingTypeRequest) -> dict:
     out: dict = {}
     if "thing_type_properties" in value:
         import capo_iot.types.thing_type_properties
 
         out["thingTypeProperties"] = (
-            capo_iot.types.thing_type_properties.serialize_json(
+            capo_iot.types.thing_type_properties._serialize_json(
                 value["thing_type_properties"]
             )
         )

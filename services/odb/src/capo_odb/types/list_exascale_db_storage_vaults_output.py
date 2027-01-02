@@ -18,7 +18,7 @@ class ListExascaleDbStorageVaultsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListExascaleDbStorageVaultsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListExascaleDbStorageVaultsOutput:
     out: ListExascaleDbStorageVaultsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListExascaleDbStorageVaultsOutput:
         import capo_odb.types.exascale_db_storage_vault_list
 
         out["exascale_db_storage_vaults"] = (
-            capo_odb.types.exascale_db_storage_vault_list.deserialize_aws_json_1_0(
+            capo_odb.types.exascale_db_storage_vault_list._deserialize_aws_json_1_0(
                 data["exascaleDbStorageVaults"]
             )
         )

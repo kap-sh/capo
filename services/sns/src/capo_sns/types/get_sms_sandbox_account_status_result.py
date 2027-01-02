@@ -16,7 +16,7 @@ class GetSMSSandboxAccountStatusResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetSMSSandboxAccountStatusResult:
+def _deserialize_query(el: Element) -> GetSMSSandboxAccountStatusResult:
     out: GetSMSSandboxAccountStatusResult = {}  # type: ignore[typeddict-item]
     child_is_in_sandbox = el.find("IsInSandbox")
     if child_is_in_sandbox is not None:

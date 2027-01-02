@@ -30,13 +30,13 @@ class PutBucketDefaultStorageClassRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: PutBucketDefaultStorageClassRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.default_storage_class_configuration
 
-    capo_s3.types.default_storage_class_configuration.serialize_xml(
+    capo_s3.types.default_storage_class_configuration._serialize_xml(
         value["default_storage_class_configuration"],
         el,
         "DefaultStorageClassConfiguration",

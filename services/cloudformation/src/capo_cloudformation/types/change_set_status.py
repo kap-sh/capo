@@ -17,9 +17,9 @@ ChangeSetStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> ChangeSetStatus:
+def _from_query_text(text: str) -> ChangeSetStatus:
     return cast(ChangeSetStatus, text)
 
 
-def deserialize_query(el: Element) -> ChangeSetStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> ChangeSetStatus:
+    return _from_query_text(el.text or "")

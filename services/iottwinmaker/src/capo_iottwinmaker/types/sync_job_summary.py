@@ -28,7 +28,7 @@ class SyncJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SyncJobSummary:
+def _deserialize_json(data: dict) -> SyncJobSummary:
     out: SyncJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -39,19 +39,19 @@ def deserialize_json(data: dict) -> SyncJobSummary:
     if data.get("status") is not None:
         import capo_iottwinmaker.types.sync_job_status
 
-        out["status"] = capo_iottwinmaker.types.sync_job_status.deserialize_json(
+        out["status"] = capo_iottwinmaker.types.sync_job_status._deserialize_json(
             data["status"]
         )
     if data.get("creationDateTime") is not None:
         import capo_iottwinmaker.types.timestamp
 
-        out["creation_date_time"] = capo_iottwinmaker.types.timestamp.deserialize_json(
+        out["creation_date_time"] = capo_iottwinmaker.types.timestamp._deserialize_json(
             data["creationDateTime"]
         )
     if data.get("updateDateTime") is not None:
         import capo_iottwinmaker.types.timestamp
 
-        out["update_date_time"] = capo_iottwinmaker.types.timestamp.deserialize_json(
+        out["update_date_time"] = capo_iottwinmaker.types.timestamp._deserialize_json(
             data["updateDateTime"]
         )
     return out

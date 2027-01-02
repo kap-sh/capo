@@ -9,12 +9,12 @@ SharedBehaviors: TypeAlias = list["capo_guardduty.types.shared_behavior.SharedBe
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SharedBehaviors:
+def _deserialize_json(data: list) -> SharedBehaviors:
     import capo_guardduty.types.shared_behavior
 
     out: SharedBehaviors = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.shared_behavior.deserialize_json(item))
+        out.append(capo_guardduty.types.shared_behavior._deserialize_json(item))
     return out

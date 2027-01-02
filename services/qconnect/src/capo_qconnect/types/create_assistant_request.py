@@ -31,7 +31,7 @@ class CreateAssistantRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAssistantRequest) -> dict:
+def _serialize_json(value: CreateAssistantRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -42,12 +42,12 @@ def serialize_json(value: CreateAssistantRequest) -> dict:
     if "tags" in value:
         import capo_qconnect.types.tags
 
-        out["tags"] = capo_qconnect.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_qconnect.types.tags._serialize_json(value["tags"])
     if "server_side_encryption_configuration" in value:
         import capo_qconnect.types.server_side_encryption_configuration
 
         out["serverSideEncryptionConfiguration"] = (
-            capo_qconnect.types.server_side_encryption_configuration.serialize_json(
+            capo_qconnect.types.server_side_encryption_configuration._serialize_json(
                 value["server_side_encryption_configuration"]
             )
         )

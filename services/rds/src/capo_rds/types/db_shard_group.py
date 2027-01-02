@@ -42,7 +42,7 @@ class DBShardGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBShardGroup:
+def _deserialize_query(el: Element) -> DBShardGroup:
     out: DBShardGroup = {}  # type: ignore[typeddict-item]
     child_db_shard_group_resource_id = el.find("DBShardGroupResourceId")
     if child_db_shard_group_resource_id is not None:
@@ -84,5 +84,5 @@ def deserialize_query(el: Element) -> DBShardGroup:
     if child_tag_list is not None:
         import capo_rds.types.tag_list
 
-        out["tag_list"] = capo_rds.types.tag_list.deserialize_query(child_tag_list)
+        out["tag_list"] = capo_rds.types.tag_list._deserialize_query(child_tag_list)
     return out

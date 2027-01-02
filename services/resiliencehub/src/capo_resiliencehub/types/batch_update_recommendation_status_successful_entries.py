@@ -11,7 +11,7 @@ BatchUpdateRecommendationStatusSuccessfulEntries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchUpdateRecommendationStatusSuccessfulEntries:
+def _deserialize_json(data: list) -> BatchUpdateRecommendationStatusSuccessfulEntries:
     import capo_resiliencehub.types.batch_update_recommendation_status_successful_entry
 
     out: BatchUpdateRecommendationStatusSuccessfulEntries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchUpdateRecommendationStatusSuccessfulEnt
         if item is None:
             continue
         out.append(
-            capo_resiliencehub.types.batch_update_recommendation_status_successful_entry.deserialize_json(
+            capo_resiliencehub.types.batch_update_recommendation_status_successful_entry._deserialize_json(
                 item
             )
         )

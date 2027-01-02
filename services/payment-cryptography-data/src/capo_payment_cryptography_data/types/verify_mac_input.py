@@ -32,7 +32,7 @@ class VerifyMacInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VerifyMacInput) -> dict:
+def _serialize_json(value: VerifyMacInput) -> dict:
     out: dict = {}
     out["KeyIdentifier"] = value["key_identifier"]
     out["MessageData"] = value["message_data"]
@@ -40,7 +40,7 @@ def serialize_json(value: VerifyMacInput) -> dict:
     import capo_payment_cryptography_data.types.mac_attributes
 
     out["VerificationAttributes"] = (
-        capo_payment_cryptography_data.types.mac_attributes.serialize_json(
+        capo_payment_cryptography_data.types.mac_attributes._serialize_json(
             value["verification_attributes"]
         )
     )
@@ -49,7 +49,7 @@ def serialize_json(value: VerifyMacInput) -> dict:
     return out
 
 
-def redact_sensitive(value: VerifyMacInput) -> dict[str, Any]:
+def _redact_sensitive(value: VerifyMacInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message_data" in value:
         out["message_data"] = "*** Sensitive Data Redacted ***"
@@ -59,7 +59,7 @@ def redact_sensitive(value: VerifyMacInput) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.mac_attributes
 
         out["verification_attributes"] = (
-            capo_payment_cryptography_data.types.mac_attributes.redact_sensitive(
+            capo_payment_cryptography_data.types.mac_attributes._redact_sensitive(
                 value["verification_attributes"]
             )
         )

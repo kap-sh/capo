@@ -21,14 +21,14 @@ class DescribeSecurityGroupVpcAssociationsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeSecurityGroupVpcAssociationsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeSecurityGroupVpcAssociationsResult:
     out: DescribeSecurityGroupVpcAssociationsResult = {}  # type: ignore[typeddict-item]
     child_security_group_vpc_associations = el.find("securityGroupVpcAssociationSet")
     if child_security_group_vpc_associations is not None:
         import capo_ec2.types.security_group_vpc_association_list
 
         out["security_group_vpc_associations"] = (
-            capo_ec2.types.security_group_vpc_association_list.deserialize_ec2_query(
+            capo_ec2.types.security_group_vpc_association_list._deserialize_ec2_query(
                 child_security_group_vpc_associations
             )
         )

@@ -19,14 +19,14 @@ class DescribeExpressGatewayServiceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeExpressGatewayServiceRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeExpressGatewayServiceRequest) -> dict:
     out: dict = {}
     out["serviceArn"] = value["service_arn"]
     if "include" in value:
         import capo_ecs.types.express_gateway_service_include_list
 
         out["include"] = (
-            capo_ecs.types.express_gateway_service_include_list.serialize_aws_json_1_1(
+            capo_ecs.types.express_gateway_service_include_list._serialize_aws_json_1_1(
                 value["include"]
             )
         )

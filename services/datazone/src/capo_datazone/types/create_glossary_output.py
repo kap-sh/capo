@@ -36,7 +36,7 @@ class CreateGlossaryOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateGlossaryOutput:
+def _deserialize_json(data: dict) -> CreateGlossaryOutput:
     out: CreateGlossaryOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:
         out["domain_id"] = data["domainId"]
@@ -59,21 +59,21 @@ def deserialize_json(data: dict) -> CreateGlossaryOutput:
     if data.get("status") is not None:
         import capo_datazone.types.glossary_status
 
-        out["status"] = capo_datazone.types.glossary_status.deserialize_json(
+        out["status"] = capo_datazone.types.glossary_status._deserialize_json(
             data["status"]
         )
     if data.get("usageRestrictions") is not None:
         import capo_datazone.types.glossary_usage_restrictions
 
         out["usage_restrictions"] = (
-            capo_datazone.types.glossary_usage_restrictions.deserialize_json(
+            capo_datazone.types.glossary_usage_restrictions._deserialize_json(
                 data["usageRestrictions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateGlossaryOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateGlossaryOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

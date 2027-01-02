@@ -20,18 +20,18 @@ class CreateResourceExplorerSetupInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateResourceExplorerSetupInput) -> dict:
+def _serialize_json(value: CreateResourceExplorerSetupInput) -> dict:
     out: dict = {}
     import capo_resource_explorer_2.types.region_list
 
-    out["RegionList"] = capo_resource_explorer_2.types.region_list.serialize_json(
+    out["RegionList"] = capo_resource_explorer_2.types.region_list._serialize_json(
         value["region_list"]
     )
     if "aggregator_regions" in value:
         import capo_resource_explorer_2.types.region_list
 
         out["AggregatorRegions"] = (
-            capo_resource_explorer_2.types.region_list.serialize_json(
+            capo_resource_explorer_2.types.region_list._serialize_json(
                 value["aggregator_regions"]
             )
         )

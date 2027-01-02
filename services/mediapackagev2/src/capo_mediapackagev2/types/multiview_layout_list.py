@@ -11,16 +11,18 @@ MultiviewLayoutList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiviewLayoutList) -> list:
+def _serialize_json(value: MultiviewLayoutList) -> list:
     import capo_mediapackagev2.types.multiview_layout_type
 
     out: list = []
     for item in value:
-        out.append(capo_mediapackagev2.types.multiview_layout_type.serialize_json(item))
+        out.append(
+            capo_mediapackagev2.types.multiview_layout_type._serialize_json(item)
+        )
     return out
 
 
-def deserialize_json(data: list) -> MultiviewLayoutList:
+def _deserialize_json(data: list) -> MultiviewLayoutList:
     import capo_mediapackagev2.types.multiview_layout_type
 
     out: MultiviewLayoutList = []
@@ -28,6 +30,6 @@ def deserialize_json(data: list) -> MultiviewLayoutList:
         if item is None:
             continue
         out.append(
-            capo_mediapackagev2.types.multiview_layout_type.deserialize_json(item)
+            capo_mediapackagev2.types.multiview_layout_type._deserialize_json(item)
         )
     return out

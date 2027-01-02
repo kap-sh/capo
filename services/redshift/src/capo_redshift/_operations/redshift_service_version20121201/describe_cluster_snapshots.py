@@ -42,19 +42,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ClusterNotFound":
-            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault.from_query(
+            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "ClusterSnapshotNotFound":
-            raise capo_redshift.errors.cluster_snapshot_not_found_fault.ClusterSnapshotNotFoundFault.from_query(
+            raise capo_redshift.errors.cluster_snapshot_not_found_fault.ClusterSnapshotNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidTagFault":
-            raise capo_redshift.errors.invalid_tag_fault.InvalidTagFault.from_query(
+            raise capo_redshift.errors.invalid_tag_fault.InvalidTagFault._from_query(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault.from_query(
+            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -67,7 +67,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("DescribeClusterSnapshotsResult")
     out: capo_redshift.types.snapshot_message.SnapshotMessage = (
-        capo_redshift.types.snapshot_message.deserialize_query(
+        capo_redshift.types.snapshot_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -80,7 +80,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("DescribeClusterSnapshotsResult")
     out: capo_redshift.types.snapshot_message.SnapshotMessage = (
-        capo_redshift.types.snapshot_message.deserialize_query(
+        capo_redshift.types.snapshot_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -133,7 +133,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeClusterSnapshots"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.describe_cluster_snapshots_message.serialize_query(
+    capo_redshift.types.describe_cluster_snapshots_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

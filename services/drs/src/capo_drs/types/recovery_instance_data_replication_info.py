@@ -48,7 +48,7 @@ class RecoveryInstanceDataReplicationInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecoveryInstanceDataReplicationInfo:
+def _deserialize_json(data: dict) -> RecoveryInstanceDataReplicationInfo:
     out: RecoveryInstanceDataReplicationInfo = {}  # type: ignore[typeddict-item]
     if data.get("lagDuration") is not None:
         out["lag_duration"] = data["lagDuration"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> RecoveryInstanceDataReplicationInfo:
         import capo_drs.types.recovery_instance_data_replication_info_replicated_disks
 
         out["replicated_disks"] = (
-            capo_drs.types.recovery_instance_data_replication_info_replicated_disks.deserialize_json(
+            capo_drs.types.recovery_instance_data_replication_info_replicated_disks._deserialize_json(
                 data["replicatedDisks"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> RecoveryInstanceDataReplicationInfo:
         import capo_drs.types.recovery_instance_data_replication_initiation
 
         out["data_replication_initiation"] = (
-            capo_drs.types.recovery_instance_data_replication_initiation.deserialize_json(
+            capo_drs.types.recovery_instance_data_replication_initiation._deserialize_json(
                 data["dataReplicationInitiation"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> RecoveryInstanceDataReplicationInfo:
         import capo_drs.types.recovery_instance_data_replication_error
 
         out["data_replication_error"] = (
-            capo_drs.types.recovery_instance_data_replication_error.deserialize_json(
+            capo_drs.types.recovery_instance_data_replication_error._deserialize_json(
                 data["dataReplicationError"]
             )
         )

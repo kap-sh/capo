@@ -11,7 +11,7 @@ AIGuardrailVersionSummariesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AIGuardrailVersionSummariesList:
+def _deserialize_json(data: list) -> AIGuardrailVersionSummariesList:
     import capo_qconnect.types.ai_guardrail_version_summary
 
     out: AIGuardrailVersionSummariesList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> AIGuardrailVersionSummariesList:
         if item is None:
             continue
         out.append(
-            capo_qconnect.types.ai_guardrail_version_summary.deserialize_json(item)
+            capo_qconnect.types.ai_guardrail_version_summary._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: AIGuardrailVersionSummariesList) -> list[Any]:
+def _redact_sensitive(value: AIGuardrailVersionSummariesList) -> list[Any]:
     import capo_qconnect.types.ai_guardrail_version_summary
 
     return [
-        capo_qconnect.types.ai_guardrail_version_summary.redact_sensitive(item)
+        capo_qconnect.types.ai_guardrail_version_summary._redact_sensitive(item)
         for item in value
     ]

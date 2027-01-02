@@ -13,14 +13,14 @@ EnvironmentVariableMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: EnvironmentVariableMap) -> dict:
+def _serialize_json(input_to_serialize: EnvironmentVariableMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> EnvironmentVariableMap:
+def _deserialize_json(data: dict) -> EnvironmentVariableMap:
     out: EnvironmentVariableMap = {}
     for key, value in data.items():
         if value is None:
@@ -29,5 +29,5 @@ def deserialize_json(data: dict) -> EnvironmentVariableMap:
     return out
 
 
-def redact_sensitive(value: EnvironmentVariableMap) -> dict[str, Any]:
+def _redact_sensitive(value: EnvironmentVariableMap) -> dict[str, Any]:
     return dict.fromkeys(value, "*** Sensitive Data Redacted ***")

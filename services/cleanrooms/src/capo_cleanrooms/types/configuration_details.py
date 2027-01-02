@@ -23,12 +23,12 @@ ConfigurationDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfigurationDetails:
+def _deserialize_json(data: dict) -> ConfigurationDetails:
     if data.get("directAnalysisConfigurationDetails") is not None:
         import capo_cleanrooms.types.direct_analysis_configuration_details
 
         return {
-            "directAnalysisConfigurationDetails": capo_cleanrooms.types.direct_analysis_configuration_details.deserialize_json(
+            "directAnalysisConfigurationDetails": capo_cleanrooms.types.direct_analysis_configuration_details._deserialize_json(
                 data["directAnalysisConfigurationDetails"]
             )
         }

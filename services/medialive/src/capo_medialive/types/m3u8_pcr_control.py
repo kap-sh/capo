@@ -10,9 +10,9 @@ M3u8PcrControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: M3u8PcrControl) -> str:
+def _serialize_json(value: M3u8PcrControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> M3u8PcrControl:
+def _deserialize_json(data: str) -> M3u8PcrControl:
     return cast(M3u8PcrControl, data)

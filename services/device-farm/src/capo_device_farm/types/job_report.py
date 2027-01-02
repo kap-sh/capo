@@ -20,7 +20,7 @@ class JobReport(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> JobReport:
+def _deserialize_aws_json_1_1(data: dict) -> JobReport:
     out: JobReport = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -28,7 +28,7 @@ def deserialize_aws_json_1_1(data: dict) -> JobReport:
         import capo_device_farm.types.job_report_metrics
 
         out["metrics"] = (
-            capo_device_farm.types.job_report_metrics.deserialize_aws_json_1_1(
+            capo_device_farm.types.job_report_metrics._deserialize_aws_json_1_1(
                 data["metrics"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> JobReport:
     return out
 
 
-def redact_sensitive(value: JobReport) -> dict[str, Any]:
+def _redact_sensitive(value: JobReport) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "job_details_url" in value:
         out["job_details_url"] = "*** Sensitive Data Redacted ***"

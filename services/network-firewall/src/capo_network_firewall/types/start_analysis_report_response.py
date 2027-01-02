@@ -16,7 +16,7 @@ class StartAnalysisReportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> StartAnalysisReportResponse:
+def _deserialize_aws_json_1_0(data: dict) -> StartAnalysisReportResponse:
     out: StartAnalysisReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("AnalysisReportId") is not None:
         out["analysis_report_id"] = data["AnalysisReportId"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_0(data: dict) -> StartAnalysisReportResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StartAnalysisReportResponse:
+def _deserialize_cbor(data: dict) -> StartAnalysisReportResponse:
     out: StartAnalysisReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("AnalysisReportId") is not None:
         out["analysis_report_id"] = data["AnalysisReportId"]

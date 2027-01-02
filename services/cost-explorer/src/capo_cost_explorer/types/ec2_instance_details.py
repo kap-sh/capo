@@ -31,7 +31,7 @@ class EC2InstanceDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EC2InstanceDetails:
+def _deserialize_aws_json_1_1(data: dict) -> EC2InstanceDetails:
     out: EC2InstanceDetails = {}  # type: ignore[typeddict-item]
     if data.get("Family") is not None:
         out["family"] = data["Family"]

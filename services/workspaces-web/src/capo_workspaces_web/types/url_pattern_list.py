@@ -9,13 +9,13 @@ UrlPatternList: TypeAlias = list["capo_workspaces_web.types.url_pattern.UrlPatte
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UrlPatternList) -> list:
+def _serialize_json(value: UrlPatternList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> UrlPatternList:
+def _deserialize_json(data: list) -> UrlPatternList:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: UrlPatternList) -> list[Any]:
+def _redact_sensitive(value: UrlPatternList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

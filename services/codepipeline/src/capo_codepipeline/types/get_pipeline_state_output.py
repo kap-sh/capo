@@ -27,7 +27,7 @@ class GetPipelineStateOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetPipelineStateOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetPipelineStateOutput:
     out: GetPipelineStateOutput = {}  # type: ignore[typeddict-item]
     if data.get("pipelineName") is not None:
         out["pipeline_name"] = data["pipelineName"]
@@ -37,27 +37,27 @@ def deserialize_aws_json_1_1(data: dict) -> GetPipelineStateOutput:
         import capo_codepipeline.types.stage_state_list
 
         out["stage_states"] = (
-            capo_codepipeline.types.stage_state_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.stage_state_list._deserialize_aws_json_1_1(
                 data["stageStates"]
             )
         )
     if data.get("created") is not None:
         import capo_codepipeline.types.timestamp
 
-        out["created"] = capo_codepipeline.types.timestamp.deserialize_aws_json_1_1(
+        out["created"] = capo_codepipeline.types.timestamp._deserialize_aws_json_1_1(
             data["created"]
         )
     if data.get("updated") is not None:
         import capo_codepipeline.types.timestamp
 
-        out["updated"] = capo_codepipeline.types.timestamp.deserialize_aws_json_1_1(
+        out["updated"] = capo_codepipeline.types.timestamp._deserialize_aws_json_1_1(
             data["updated"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetPipelineStateOutput:
+def _deserialize_cbor(data: dict) -> GetPipelineStateOutput:
     out: GetPipelineStateOutput = {}  # type: ignore[typeddict-item]
     if data.get("pipelineName") is not None:
         out["pipeline_name"] = data["pipelineName"]
@@ -66,19 +66,21 @@ def deserialize_cbor(data: dict) -> GetPipelineStateOutput:
     if data.get("stageStates") is not None:
         import capo_codepipeline.types.stage_state_list
 
-        out["stage_states"] = capo_codepipeline.types.stage_state_list.deserialize_cbor(
-            data["stageStates"]
+        out["stage_states"] = (
+            capo_codepipeline.types.stage_state_list._deserialize_cbor(
+                data["stageStates"]
+            )
         )
     if data.get("created") is not None:
         import capo_codepipeline.types.timestamp
 
-        out["created"] = capo_codepipeline.types.timestamp.deserialize_cbor(
+        out["created"] = capo_codepipeline.types.timestamp._deserialize_cbor(
             data["created"]
         )
     if data.get("updated") is not None:
         import capo_codepipeline.types.timestamp
 
-        out["updated"] = capo_codepipeline.types.timestamp.deserialize_cbor(
+        out["updated"] = capo_codepipeline.types.timestamp._deserialize_cbor(
             data["updated"]
         )
     return out

@@ -16,13 +16,13 @@ class GetDirectoryLimitsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDirectoryLimitsResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetDirectoryLimitsResult:
     out: GetDirectoryLimitsResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryLimits") is not None:
         import capo_directory_service.types.directory_limits
 
         out["directory_limits"] = (
-            capo_directory_service.types.directory_limits.deserialize_aws_json_1_1(
+            capo_directory_service.types.directory_limits._deserialize_aws_json_1_1(
                 data["DirectoryLimits"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> GetDirectoryLimitsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetDirectoryLimitsResult:
+def _deserialize_cbor(data: dict) -> GetDirectoryLimitsResult:
     out: GetDirectoryLimitsResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryLimits") is not None:
         import capo_directory_service.types.directory_limits
 
         out["directory_limits"] = (
-            capo_directory_service.types.directory_limits.deserialize_cbor(
+            capo_directory_service.types.directory_limits._deserialize_cbor(
                 data["DirectoryLimits"]
             )
         )

@@ -11,7 +11,7 @@ NotificationSettingDetails: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> NotificationSettingDetails:
+def _deserialize_json(data: list) -> NotificationSettingDetails:
     import capo_rolesanywhere.types.notification_setting_detail
 
     out: NotificationSettingDetails = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> NotificationSettingDetails:
         if item is None:
             continue
         out.append(
-            capo_rolesanywhere.types.notification_setting_detail.deserialize_json(item)
+            capo_rolesanywhere.types.notification_setting_detail._deserialize_json(item)
         )
     return out

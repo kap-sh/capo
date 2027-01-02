@@ -32,7 +32,7 @@ class ServerCertificateMetadata(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ServerCertificateMetadata:
+def _deserialize_query(el: Element) -> ServerCertificateMetadata:
     out: ServerCertificateMetadata = {}  # type: ignore[typeddict-item]
     child_path = el.find("Path")
     if child_path is not None:
@@ -58,12 +58,14 @@ def deserialize_query(el: Element) -> ServerCertificateMetadata:
     if child_upload_date is not None:
         import capo_iam.types.date_type
 
-        out["upload_date"] = capo_iam.types.date_type.deserialize_query(
+        out["upload_date"] = capo_iam.types.date_type._deserialize_query(
             child_upload_date
         )
     child_expiration = el.find("Expiration")
     if child_expiration is not None:
         import capo_iam.types.date_type
 
-        out["expiration"] = capo_iam.types.date_type.deserialize_query(child_expiration)
+        out["expiration"] = capo_iam.types.date_type._deserialize_query(
+            child_expiration
+        )
     return out

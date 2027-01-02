@@ -10,9 +10,9 @@ OrderingType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OrderingType) -> str:
+def _serialize_cbor(value: OrderingType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> OrderingType:
+def _deserialize_cbor(data: str) -> OrderingType:
     return cast(OrderingType, data)

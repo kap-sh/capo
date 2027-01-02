@@ -18,14 +18,14 @@ class EnvironmentResourceDescriptionsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EnvironmentResourceDescriptionsMessage:
+def _deserialize_query(el: Element) -> EnvironmentResourceDescriptionsMessage:
     out: EnvironmentResourceDescriptionsMessage = {}  # type: ignore[typeddict-item]
     child_environment_resources = el.find("EnvironmentResources")
     if child_environment_resources is not None:
         import capo_elastic_beanstalk.types.environment_resource_description
 
         out["environment_resources"] = (
-            capo_elastic_beanstalk.types.environment_resource_description.deserialize_query(
+            capo_elastic_beanstalk.types.environment_resource_description._deserialize_query(
                 child_environment_resources
             )
         )

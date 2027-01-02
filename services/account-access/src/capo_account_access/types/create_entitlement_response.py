@@ -9,7 +9,7 @@ class CreateEntitlementResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateEntitlementResponse:
+def _deserialize_json(data: dict) -> CreateEntitlementResponse:
     out: CreateEntitlementResponse = {}  # type: ignore[typeddict-item]
     if data.get("entitlementId") is not None:
         out["entitlement_id"] = data["entitlementId"]

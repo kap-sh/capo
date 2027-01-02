@@ -13,12 +13,12 @@ ConfigurationAliasesResponse: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfigurationAliasesResponse:
+def _deserialize_json(data: dict) -> ConfigurationAliasesResponse:
     out: ConfigurationAliasesResponse = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_mediatailor.types.__map_of__string
 
-        out[key] = capo_mediatailor.types.__map_of__string.deserialize_json(value)
+        out[key] = capo_mediatailor.types.__map_of__string._deserialize_json(value)
     return out

@@ -14,7 +14,7 @@ class CreateDataSubscriptionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDataSubscriptionOutput:
+def _deserialize_json(data: dict) -> CreateDataSubscriptionOutput:
     out: CreateDataSubscriptionOutput = {}  # type: ignore[typeddict-item]
     if data.get("dataSubscriptionIdentifier") is not None:
         out["data_subscription_identifier"] = data["dataSubscriptionIdentifier"]

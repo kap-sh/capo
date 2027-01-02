@@ -14,7 +14,7 @@ class DescribeAcmeEndpointRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAcmeEndpointRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeAcmeEndpointRequest) -> dict:
     out: dict = {}
     out["AcmeEndpointArn"] = value["acme_endpoint_arn"]
     return out

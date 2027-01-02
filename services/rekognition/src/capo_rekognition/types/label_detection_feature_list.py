@@ -11,13 +11,13 @@ LabelDetectionFeatureList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LabelDetectionFeatureList) -> list:
+def _serialize_aws_json_1_1(value: LabelDetectionFeatureList) -> list:
     import capo_rekognition.types.label_detection_feature_name
 
     out: list = []
     for item in value:
         out.append(
-            capo_rekognition.types.label_detection_feature_name.serialize_aws_json_1_1(
+            capo_rekognition.types.label_detection_feature_name._serialize_aws_json_1_1(
                 item
             )
         )

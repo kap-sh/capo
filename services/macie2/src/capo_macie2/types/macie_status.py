@@ -10,9 +10,9 @@ MacieStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MacieStatus) -> str:
+def _serialize_json(value: MacieStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MacieStatus:
+def _deserialize_json(data: str) -> MacieStatus:
     return cast(MacieStatus, data)

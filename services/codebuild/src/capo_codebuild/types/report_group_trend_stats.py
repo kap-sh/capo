@@ -18,7 +18,7 @@ class ReportGroupTrendStats(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReportGroupTrendStats:
+def _deserialize_aws_json_1_1(data: dict) -> ReportGroupTrendStats:
     out: ReportGroupTrendStats = {}  # type: ignore[typeddict-item]
     if data.get("average") is not None:
         out["average"] = data["average"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReportGroupTrendStats:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ReportGroupTrendStats:
+def _deserialize_cbor(data: dict) -> ReportGroupTrendStats:
     out: ReportGroupTrendStats = {}  # type: ignore[typeddict-item]
     if data.get("average") is not None:
         out["average"] = data["average"]

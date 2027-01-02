@@ -43,26 +43,26 @@ class CreatePackageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePackageRequest) -> dict:
+def _serialize_json(value: CreatePackageRequest) -> dict:
     out: dict = {}
     out["PackageName"] = value["package_name"]
     import capo_opensearch.types.package_type
 
-    out["PackageType"] = capo_opensearch.types.package_type.serialize_json(
+    out["PackageType"] = capo_opensearch.types.package_type._serialize_json(
         value["package_type"]
     )
     if "package_description" in value:
         out["PackageDescription"] = value["package_description"]
     import capo_opensearch.types.package_source
 
-    out["PackageSource"] = capo_opensearch.types.package_source.serialize_json(
+    out["PackageSource"] = capo_opensearch.types.package_source._serialize_json(
         value["package_source"]
     )
     if "package_configuration" in value:
         import capo_opensearch.types.package_configuration
 
         out["PackageConfiguration"] = (
-            capo_opensearch.types.package_configuration.serialize_json(
+            capo_opensearch.types.package_configuration._serialize_json(
                 value["package_configuration"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_json(value: CreatePackageRequest) -> dict:
         import capo_opensearch.types.package_vending_options
 
         out["PackageVendingOptions"] = (
-            capo_opensearch.types.package_vending_options.serialize_json(
+            capo_opensearch.types.package_vending_options._serialize_json(
                 value["package_vending_options"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_json(value: CreatePackageRequest) -> dict:
         import capo_opensearch.types.package_encryption_options
 
         out["PackageEncryptionOptions"] = (
-            capo_opensearch.types.package_encryption_options.serialize_json(
+            capo_opensearch.types.package_encryption_options._serialize_json(
                 value["package_encryption_options"]
             )
         )

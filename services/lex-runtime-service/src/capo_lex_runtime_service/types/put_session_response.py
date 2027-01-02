@@ -56,7 +56,7 @@ class PutSessionResponse(TypedDict, closed=True):
     """<p>A list of active contexts for the session.</p>"""
 
 
-def redact_sensitive(value: PutSessionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: PutSessionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:
         out["message"] = "*** Sensitive Data Redacted ***"

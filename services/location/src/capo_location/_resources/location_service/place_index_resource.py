@@ -114,11 +114,11 @@ class PlaceIndexResource:
         ) -> dict[str, Any]:
             import capo_location.types.create_place_index_response
 
-            return capo_location.types.create_place_index_response.redact_sensitive(
+            return capo_location.types.create_place_index_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreatePlaceIndex", redact_output=_redact_output),
         )
@@ -182,11 +182,11 @@ class PlaceIndexResource:
         ) -> dict[str, Any]:
             import capo_location.types.describe_place_index_response
 
-            return capo_location.types.describe_place_index_response.redact_sensitive(
+            return capo_location.types.describe_place_index_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribePlaceIndex", redact_output=_redact_output),
         )
@@ -251,11 +251,11 @@ class PlaceIndexResource:
         ) -> dict[str, Any]:
             import capo_location.types.update_place_index_response
 
-            return capo_location.types.update_place_index_response.redact_sensitive(
+            return capo_location.types.update_place_index_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdatePlaceIndex", redact_output=_redact_output),
         )
@@ -311,7 +311,7 @@ class PlaceIndexResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePlaceIndex")
         )
         input_: capo_location.types.delete_place_index_request.DeletePlaceIndexRequest = {
@@ -366,11 +366,11 @@ class PlaceIndexResource:
         ) -> dict[str, Any]:
             import capo_location.types.list_place_indexes_response
 
-            return capo_location.types.list_place_indexes_response.redact_sensitive(
+            return capo_location.types.list_place_indexes_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListPlaceIndexes", redact_output=_redact_output),
         )
@@ -433,16 +433,16 @@ class PlaceIndexResource:
         ) -> dict[str, Any]:
             import capo_location.types.get_place_request
 
-            return capo_location.types.get_place_request.redact_sensitive(input_)
+            return capo_location.types.get_place_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_location.types.get_place_response.GetPlaceResponse",
         ) -> dict[str, Any]:
             import capo_location.types.get_place_response
 
-            return capo_location.types.get_place_response.redact_sensitive(output)
+            return capo_location.types.get_place_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetPlace", redact_input=_redact_input, redact_output=_redact_output
@@ -514,7 +514,7 @@ class PlaceIndexResource:
         ) -> dict[str, Any]:
             import capo_location.types.search_place_index_for_position_request
 
-            return capo_location.types.search_place_index_for_position_request.redact_sensitive(
+            return capo_location.types.search_place_index_for_position_request._redact_sensitive(
                 input_
             )
 
@@ -523,11 +523,11 @@ class PlaceIndexResource:
         ) -> dict[str, Any]:
             import capo_location.types.search_place_index_for_position_response
 
-            return capo_location.types.search_place_index_for_position_response.redact_sensitive(
+            return capo_location.types.search_place_index_for_position_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchPlaceIndexForPosition",
@@ -613,7 +613,7 @@ class PlaceIndexResource:
         ) -> dict[str, Any]:
             import capo_location.types.search_place_index_for_suggestions_request
 
-            return capo_location.types.search_place_index_for_suggestions_request.redact_sensitive(
+            return capo_location.types.search_place_index_for_suggestions_request._redact_sensitive(
                 input_
             )
 
@@ -622,11 +622,11 @@ class PlaceIndexResource:
         ) -> dict[str, Any]:
             import capo_location.types.search_place_index_for_suggestions_response
 
-            return capo_location.types.search_place_index_for_suggestions_response.redact_sensitive(
+            return capo_location.types.search_place_index_for_suggestions_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchPlaceIndexForSuggestions",
@@ -722,7 +722,7 @@ class PlaceIndexResource:
         ) -> dict[str, Any]:
             import capo_location.types.search_place_index_for_text_request
 
-            return capo_location.types.search_place_index_for_text_request.redact_sensitive(
+            return capo_location.types.search_place_index_for_text_request._redact_sensitive(
                 input_
             )
 
@@ -731,11 +731,11 @@ class PlaceIndexResource:
         ) -> dict[str, Any]:
             import capo_location.types.search_place_index_for_text_response
 
-            return capo_location.types.search_place_index_for_text_response.redact_sensitive(
+            return capo_location.types.search_place_index_for_text_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchPlaceIndexForText",
@@ -830,11 +830,11 @@ class AsyncPlaceIndexResource:
         ) -> dict[str, Any]:
             import capo_location.types.create_place_index_response
 
-            return capo_location.types.create_place_index_response.redact_sensitive(
+            return capo_location.types.create_place_index_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreatePlaceIndex", redact_output=_redact_output),
         )
@@ -899,11 +899,11 @@ class AsyncPlaceIndexResource:
         ) -> dict[str, Any]:
             import capo_location.types.describe_place_index_response
 
-            return capo_location.types.describe_place_index_response.redact_sensitive(
+            return capo_location.types.describe_place_index_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribePlaceIndex", redact_output=_redact_output),
         )
@@ -969,11 +969,11 @@ class AsyncPlaceIndexResource:
         ) -> dict[str, Any]:
             import capo_location.types.update_place_index_response
 
-            return capo_location.types.update_place_index_response.redact_sensitive(
+            return capo_location.types.update_place_index_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdatePlaceIndex", redact_output=_redact_output),
         )
@@ -1030,7 +1030,7 @@ class AsyncPlaceIndexResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePlaceIndex")
         )
         input_: capo_location.types.delete_place_index_request.DeletePlaceIndexRequest = {
@@ -1086,11 +1086,11 @@ class AsyncPlaceIndexResource:
         ) -> dict[str, Any]:
             import capo_location.types.list_place_indexes_response
 
-            return capo_location.types.list_place_indexes_response.redact_sensitive(
+            return capo_location.types.list_place_indexes_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListPlaceIndexes", redact_output=_redact_output),
         )
@@ -1154,16 +1154,16 @@ class AsyncPlaceIndexResource:
         ) -> dict[str, Any]:
             import capo_location.types.get_place_request
 
-            return capo_location.types.get_place_request.redact_sensitive(input_)
+            return capo_location.types.get_place_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_location.types.get_place_response.GetPlaceResponse",
         ) -> dict[str, Any]:
             import capo_location.types.get_place_response
 
-            return capo_location.types.get_place_response.redact_sensitive(output)
+            return capo_location.types.get_place_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetPlace", redact_input=_redact_input, redact_output=_redact_output
@@ -1236,7 +1236,7 @@ class AsyncPlaceIndexResource:
         ) -> dict[str, Any]:
             import capo_location.types.search_place_index_for_position_request
 
-            return capo_location.types.search_place_index_for_position_request.redact_sensitive(
+            return capo_location.types.search_place_index_for_position_request._redact_sensitive(
                 input_
             )
 
@@ -1245,11 +1245,11 @@ class AsyncPlaceIndexResource:
         ) -> dict[str, Any]:
             import capo_location.types.search_place_index_for_position_response
 
-            return capo_location.types.search_place_index_for_position_response.redact_sensitive(
+            return capo_location.types.search_place_index_for_position_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchPlaceIndexForPosition",
@@ -1336,7 +1336,7 @@ class AsyncPlaceIndexResource:
         ) -> dict[str, Any]:
             import capo_location.types.search_place_index_for_suggestions_request
 
-            return capo_location.types.search_place_index_for_suggestions_request.redact_sensitive(
+            return capo_location.types.search_place_index_for_suggestions_request._redact_sensitive(
                 input_
             )
 
@@ -1345,11 +1345,11 @@ class AsyncPlaceIndexResource:
         ) -> dict[str, Any]:
             import capo_location.types.search_place_index_for_suggestions_response
 
-            return capo_location.types.search_place_index_for_suggestions_response.redact_sensitive(
+            return capo_location.types.search_place_index_for_suggestions_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchPlaceIndexForSuggestions",
@@ -1446,7 +1446,7 @@ class AsyncPlaceIndexResource:
         ) -> dict[str, Any]:
             import capo_location.types.search_place_index_for_text_request
 
-            return capo_location.types.search_place_index_for_text_request.redact_sensitive(
+            return capo_location.types.search_place_index_for_text_request._redact_sensitive(
                 input_
             )
 
@@ -1455,11 +1455,11 @@ class AsyncPlaceIndexResource:
         ) -> dict[str, Any]:
             import capo_location.types.search_place_index_for_text_response
 
-            return capo_location.types.search_place_index_for_text_response.redact_sensitive(
+            return capo_location.types.search_place_index_for_text_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchPlaceIndexForText",

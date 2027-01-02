@@ -31,49 +31,51 @@ class ClientCredentialsProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClientCredentialsProperties) -> dict:
+def _serialize_aws_json_1_1(value: ClientCredentialsProperties) -> dict:
     out: dict = {}
     if "token_url" in value:
         import capo_glue.types.connector_property
 
-        out["TokenUrl"] = capo_glue.types.connector_property.serialize_aws_json_1_1(
+        out["TokenUrl"] = capo_glue.types.connector_property._serialize_aws_json_1_1(
             value["token_url"]
         )
     if "request_method" in value:
         import capo_glue.types.http_method
 
-        out["RequestMethod"] = capo_glue.types.http_method.serialize_aws_json_1_1(
+        out["RequestMethod"] = capo_glue.types.http_method._serialize_aws_json_1_1(
             value["request_method"]
         )
     if "content_type" in value:
         import capo_glue.types.content_type
 
-        out["ContentType"] = capo_glue.types.content_type.serialize_aws_json_1_1(
+        out["ContentType"] = capo_glue.types.content_type._serialize_aws_json_1_1(
             value["content_type"]
         )
     if "client_id" in value:
         import capo_glue.types.connector_property
 
-        out["ClientId"] = capo_glue.types.connector_property.serialize_aws_json_1_1(
+        out["ClientId"] = capo_glue.types.connector_property._serialize_aws_json_1_1(
             value["client_id"]
         )
     if "client_secret" in value:
         import capo_glue.types.connector_property
 
-        out["ClientSecret"] = capo_glue.types.connector_property.serialize_aws_json_1_1(
-            value["client_secret"]
+        out["ClientSecret"] = (
+            capo_glue.types.connector_property._serialize_aws_json_1_1(
+                value["client_secret"]
+            )
         )
     if "scope" in value:
         import capo_glue.types.connector_property
 
-        out["Scope"] = capo_glue.types.connector_property.serialize_aws_json_1_1(
+        out["Scope"] = capo_glue.types.connector_property._serialize_aws_json_1_1(
             value["scope"]
         )
     if "token_url_parameters" in value:
         import capo_glue.types.connector_property_list
 
         out["TokenUrlParameters"] = (
-            capo_glue.types.connector_property_list.serialize_aws_json_1_1(
+            capo_glue.types.connector_property_list._serialize_aws_json_1_1(
                 value["token_url_parameters"]
             )
         )

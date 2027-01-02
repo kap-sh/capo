@@ -31,21 +31,21 @@ class AddPolicyGrantInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddPolicyGrantInput) -> dict:
+def _serialize_json(value: AddPolicyGrantInput) -> dict:
     out: dict = {}
     import capo_datazone.types.managed_policy_type
 
-    out["policyType"] = capo_datazone.types.managed_policy_type.serialize_json(
+    out["policyType"] = capo_datazone.types.managed_policy_type._serialize_json(
         value["policy_type"]
     )
     import capo_datazone.types.policy_grant_principal
 
-    out["principal"] = capo_datazone.types.policy_grant_principal.serialize_json(
+    out["principal"] = capo_datazone.types.policy_grant_principal._serialize_json(
         value["principal"]
     )
     import capo_datazone.types.policy_grant_detail
 
-    out["detail"] = capo_datazone.types.policy_grant_detail.serialize_json(
+    out["detail"] = capo_datazone.types.policy_grant_detail._serialize_json(
         value["detail"]
     )
     if "client_token" in value:

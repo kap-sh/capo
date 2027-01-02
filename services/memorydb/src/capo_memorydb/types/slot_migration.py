@@ -14,7 +14,7 @@ class SlotMigration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SlotMigration:
+def _deserialize_aws_json_1_1(data: dict) -> SlotMigration:
     out: SlotMigration = {}  # type: ignore[typeddict-item]
     if data.get("ProgressPercentage") is not None:
         out["progress_percentage"] = float(data["ProgressPercentage"])
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(data: dict) -> SlotMigration:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SlotMigration:
+def _deserialize_cbor(data: dict) -> SlotMigration:
     out: SlotMigration = {}  # type: ignore[typeddict-item]
     if data.get("ProgressPercentage") is not None:
         out["progress_percentage"] = float(data["ProgressPercentage"])

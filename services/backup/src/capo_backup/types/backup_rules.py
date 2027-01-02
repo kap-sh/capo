@@ -9,18 +9,18 @@ BackupRules: TypeAlias = list["capo_backup.types.backup_rule.BackupRule"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BackupRules:
+def _deserialize_json(data: list) -> BackupRules:
     import capo_backup.types.backup_rule
 
     out: BackupRules = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_backup.types.backup_rule.deserialize_json(item))
+        out.append(capo_backup.types.backup_rule._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: BackupRules) -> list[Any]:
+def _redact_sensitive(value: BackupRules) -> list[Any]:
     import capo_backup.types.backup_rule
 
-    return [capo_backup.types.backup_rule.redact_sensitive(item) for item in value]
+    return [capo_backup.types.backup_rule._redact_sensitive(item) for item in value]

@@ -20,7 +20,7 @@ class GetContinuousDeploymentPolicyConfigResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetContinuousDeploymentPolicyConfigResult:
+def _deserialize_xml(el: Element) -> GetContinuousDeploymentPolicyConfigResult:
     out: GetContinuousDeploymentPolicyConfigResult = {}  # type: ignore[typeddict-item]
     child_continuous_deployment_policy_config = el.find(
         "ContinuousDeploymentPolicyConfig"
@@ -29,7 +29,7 @@ def deserialize_xml(el: Element) -> GetContinuousDeploymentPolicyConfigResult:
         import capo_cloudfront.types.continuous_deployment_policy_config
 
         out["continuous_deployment_policy_config"] = (
-            capo_cloudfront.types.continuous_deployment_policy_config.deserialize_xml(
+            capo_cloudfront.types.continuous_deployment_policy_config._deserialize_xml(
                 child_continuous_deployment_policy_config
             )
         )

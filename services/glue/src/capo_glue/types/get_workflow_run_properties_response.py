@@ -16,13 +16,13 @@ class GetWorkflowRunPropertiesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetWorkflowRunPropertiesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetWorkflowRunPropertiesResponse:
     out: GetWorkflowRunPropertiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("RunProperties") is not None:
         import capo_glue.types.workflow_run_properties
 
         out["run_properties"] = (
-            capo_glue.types.workflow_run_properties.deserialize_aws_json_1_1(
+            capo_glue.types.workflow_run_properties._deserialize_aws_json_1_1(
                 data["RunProperties"]
             )
         )

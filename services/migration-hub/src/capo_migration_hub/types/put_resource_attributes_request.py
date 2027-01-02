@@ -29,14 +29,14 @@ class PutResourceAttributesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutResourceAttributesRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutResourceAttributesRequest) -> dict:
     out: dict = {}
     out["ProgressUpdateStream"] = value["progress_update_stream"]
     out["MigrationTaskName"] = value["migration_task_name"]
     import capo_migration_hub.types.resource_attribute_list
 
     out["ResourceAttributeList"] = (
-        capo_migration_hub.types.resource_attribute_list.serialize_aws_json_1_1(
+        capo_migration_hub.types.resource_attribute_list._serialize_aws_json_1_1(
             value["resource_attribute_list"]
         )
     )

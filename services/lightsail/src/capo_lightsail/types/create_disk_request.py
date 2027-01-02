@@ -26,7 +26,7 @@ class CreateDiskRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDiskRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateDiskRequest) -> dict:
     out: dict = {}
     out["diskName"] = value["disk_name"]
     out["availabilityZone"] = value["availability_zone"]
@@ -34,13 +34,15 @@ def serialize_aws_json_1_1(value: CreateDiskRequest) -> dict:
     if "tags" in value:
         import capo_lightsail.types.tag_list
 
-        out["tags"] = capo_lightsail.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_lightsail.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "add_ons" in value:
         import capo_lightsail.types.add_on_request_list
 
-        out["addOns"] = capo_lightsail.types.add_on_request_list.serialize_aws_json_1_1(
-            value["add_ons"]
+        out["addOns"] = (
+            capo_lightsail.types.add_on_request_list._serialize_aws_json_1_1(
+                value["add_ons"]
+            )
         )
     return out

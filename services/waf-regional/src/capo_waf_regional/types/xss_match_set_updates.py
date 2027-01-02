@@ -11,12 +11,12 @@ XssMatchSetUpdates: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: XssMatchSetUpdates) -> list:
+def _serialize_aws_json_1_1(value: XssMatchSetUpdates) -> list:
     import capo_waf_regional.types.xss_match_set_update
 
     out: list = []
     for item in value:
         out.append(
-            capo_waf_regional.types.xss_match_set_update.serialize_aws_json_1_1(item)
+            capo_waf_regional.types.xss_match_set_update._serialize_aws_json_1_1(item)
         )
     return out

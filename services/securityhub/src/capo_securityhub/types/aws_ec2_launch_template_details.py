@@ -28,7 +28,7 @@ class AwsEc2LaunchTemplateDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2LaunchTemplateDetails) -> dict:
+def _serialize_json(value: AwsEc2LaunchTemplateDetails) -> dict:
     out: dict = {}
     if "launch_template_name" in value:
         out["LaunchTemplateName"] = value["launch_template_name"]
@@ -38,7 +38,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDetails) -> dict:
         import capo_securityhub.types.aws_ec2_launch_template_data_details
 
         out["LaunchTemplateData"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_details.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_details._serialize_json(
                 value["launch_template_data"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDetails:
+def _deserialize_json(data: dict) -> AwsEc2LaunchTemplateDetails:
     out: AwsEc2LaunchTemplateDetails = {}  # type: ignore[typeddict-item]
     if data.get("LaunchTemplateName") is not None:
         out["launch_template_name"] = data["LaunchTemplateName"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDetails:
         import capo_securityhub.types.aws_ec2_launch_template_data_details
 
         out["launch_template_data"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_details._deserialize_json(
                 data["LaunchTemplateData"]
             )
         )

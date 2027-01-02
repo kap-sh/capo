@@ -9,10 +9,10 @@ FacetList: TypeAlias = list["capo_kendra.types.facet.Facet"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FacetList) -> list:
+def _serialize_aws_json_1_1(value: FacetList) -> list:
     import capo_kendra.types.facet
 
     out: list = []
     for item in value:
-        out.append(capo_kendra.types.facet.serialize_aws_json_1_1(item))
+        out.append(capo_kendra.types.facet._serialize_aws_json_1_1(item))
     return out

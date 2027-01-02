@@ -16,7 +16,7 @@ class WorkloadIdentityJwtSignerConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> WorkloadIdentityJwtSignerConfiguration:
+def _deserialize_query(el: Element) -> WorkloadIdentityJwtSignerConfiguration:
     out: WorkloadIdentityJwtSignerConfiguration = {}  # type: ignore[typeddict-item]
     child_key_algorithm = el.find("KeyAlgorithm")
     if child_key_algorithm is not None:

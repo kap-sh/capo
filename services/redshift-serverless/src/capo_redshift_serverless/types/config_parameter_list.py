@@ -11,18 +11,20 @@ ConfigParameterList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfigParameterList) -> list:
+def _serialize_aws_json_1_1(value: ConfigParameterList) -> list:
     import capo_redshift_serverless.types.config_parameter
 
     out: list = []
     for item in value:
         out.append(
-            capo_redshift_serverless.types.config_parameter.serialize_aws_json_1_1(item)
+            capo_redshift_serverless.types.config_parameter._serialize_aws_json_1_1(
+                item
+            )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ConfigParameterList:
+def _deserialize_aws_json_1_1(data: list) -> ConfigParameterList:
     import capo_redshift_serverless.types.config_parameter
 
     out: ConfigParameterList = []
@@ -30,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> ConfigParameterList:
         if item is None:
             continue
         out.append(
-            capo_redshift_serverless.types.config_parameter.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.config_parameter._deserialize_aws_json_1_1(
                 item
             )
         )

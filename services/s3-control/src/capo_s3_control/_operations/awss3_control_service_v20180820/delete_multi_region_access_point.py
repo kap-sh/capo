@@ -44,7 +44,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_s3_control.types.delete_multi_region_access_point_result.DeleteMultiRegionAccessPointResult:
-    out: capo_s3_control.types.delete_multi_region_access_point_result.DeleteMultiRegionAccessPointResult = capo_s3_control.types.delete_multi_region_access_point_result.deserialize_xml(
+    out: capo_s3_control.types.delete_multi_region_access_point_result.DeleteMultiRegionAccessPointResult = capo_s3_control.types.delete_multi_region_access_point_result._deserialize_xml(
         fromstring(response.read())
     )
     return out
@@ -53,7 +53,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3_control.types.delete_multi_region_access_point_result.DeleteMultiRegionAccessPointResult:
-    out: capo_s3_control.types.delete_multi_region_access_point_result.DeleteMultiRegionAccessPointResult = capo_s3_control.types.delete_multi_region_access_point_result.deserialize_xml(
+    out: capo_s3_control.types.delete_multi_region_access_point_result.DeleteMultiRegionAccessPointResult = capo_s3_control.types.delete_multi_region_access_point_result._deserialize_xml(
         fromstring(await response.aread())
     )
     return out
@@ -118,7 +118,7 @@ def build_request(
     if "client_token" in input_:
         SubElement(root, "ClientToken").text = input_["client_token"]
     if "details" in input_:
-        capo_s3_control.types.delete_multi_region_access_point_input.serialize_xml(
+        capo_s3_control.types.delete_multi_region_access_point_input._serialize_xml(
             input_["details"], root, "Details"
         )
     body: bytes | None = tostring(root)

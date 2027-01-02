@@ -28,12 +28,12 @@ class UpdateRecommendationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRecommendationRequest) -> dict:
+def _serialize_json(value: UpdateRecommendationRequest) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_devops_agent.types.recommendation_status
 
-        out["status"] = capo_devops_agent.types.recommendation_status.serialize_json(
+        out["status"] = capo_devops_agent.types.recommendation_status._serialize_json(
             value["status"]
         )
     if "additional_context" in value:

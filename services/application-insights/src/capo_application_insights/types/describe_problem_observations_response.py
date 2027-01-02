@@ -16,13 +16,13 @@ class DescribeProblemObservationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeProblemObservationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeProblemObservationsResponse:
     out: DescribeProblemObservationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("RelatedObservations") is not None:
         import capo_application_insights.types.related_observations
 
         out["related_observations"] = (
-            capo_application_insights.types.related_observations.deserialize_aws_json_1_1(
+            capo_application_insights.types.related_observations._deserialize_aws_json_1_1(
                 data["RelatedObservations"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeProblemObservationsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeProblemObservationsResponse:
+def _deserialize_cbor(data: dict) -> DescribeProblemObservationsResponse:
     out: DescribeProblemObservationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("RelatedObservations") is not None:
         import capo_application_insights.types.related_observations
 
         out["related_observations"] = (
-            capo_application_insights.types.related_observations.deserialize_cbor(
+            capo_application_insights.types.related_observations._deserialize_cbor(
                 data["RelatedObservations"]
             )
         )

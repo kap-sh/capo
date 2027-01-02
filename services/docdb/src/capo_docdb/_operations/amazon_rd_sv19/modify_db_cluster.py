@@ -49,51 +49,51 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBClusterAlreadyExistsFault":
-            raise capo_docdb.errors.db_cluster_already_exists_fault.DBClusterAlreadyExistsFault.from_query(
+            raise capo_docdb.errors.db_cluster_already_exists_fault.DBClusterAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterNotFoundFault":
-            raise capo_docdb.errors.db_cluster_not_found_fault.DBClusterNotFoundFault.from_query(
+            raise capo_docdb.errors.db_cluster_not_found_fault.DBClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterParameterGroupNotFound":
-            raise capo_docdb.errors.db_cluster_parameter_group_not_found_fault.DBClusterParameterGroupNotFoundFault.from_query(
+            raise capo_docdb.errors.db_cluster_parameter_group_not_found_fault.DBClusterParameterGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBSubnetGroupNotFoundFault":
-            raise capo_docdb.errors.db_subnet_group_not_found_fault.DBSubnetGroupNotFoundFault.from_query(
+            raise capo_docdb.errors.db_subnet_group_not_found_fault.DBSubnetGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBClusterStateFault":
-            raise capo_docdb.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault.from_query(
+            raise capo_docdb.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBInstanceState":
-            raise capo_docdb.errors.invalid_db_instance_state_fault.InvalidDBInstanceStateFault.from_query(
+            raise capo_docdb.errors.invalid_db_instance_state_fault.InvalidDBInstanceStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBSecurityGroupState":
-            raise capo_docdb.errors.invalid_db_security_group_state_fault.InvalidDBSecurityGroupStateFault.from_query(
+            raise capo_docdb.errors.invalid_db_security_group_state_fault.InvalidDBSecurityGroupStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBSubnetGroupStateFault":
-            raise capo_docdb.errors.invalid_db_subnet_group_state_fault.InvalidDBSubnetGroupStateFault.from_query(
+            raise capo_docdb.errors.invalid_db_subnet_group_state_fault.InvalidDBSubnetGroupStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidSubnet":
-            raise capo_docdb.errors.invalid_subnet.InvalidSubnet.from_query(
+            raise capo_docdb.errors.invalid_subnet.InvalidSubnet._from_query(
                 error_el, message, response=response
             )
         case "InvalidVPCNetworkStateFault":
-            raise capo_docdb.errors.invalid_vpc_network_state_fault.InvalidVPCNetworkStateFault.from_query(
+            raise capo_docdb.errors.invalid_vpc_network_state_fault.InvalidVPCNetworkStateFault._from_query(
                 error_el, message, response=response
             )
         case "NetworkTypeNotSupported":
-            raise capo_docdb.errors.network_type_not_supported.NetworkTypeNotSupported.from_query(
+            raise capo_docdb.errors.network_type_not_supported.NetworkTypeNotSupported._from_query(
                 error_el, message, response=response
             )
         case "StorageQuotaExceeded":
-            raise capo_docdb.errors.storage_quota_exceeded_fault.StorageQuotaExceededFault.from_query(
+            raise capo_docdb.errors.storage_quota_exceeded_fault.StorageQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -106,7 +106,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("ModifyDBClusterResult")
     out: capo_docdb.types.modify_db_cluster_result.ModifyDBClusterResult = (
-        capo_docdb.types.modify_db_cluster_result.deserialize_query(
+        capo_docdb.types.modify_db_cluster_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -119,7 +119,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("ModifyDBClusterResult")
     out: capo_docdb.types.modify_db_cluster_result.ModifyDBClusterResult = (
-        capo_docdb.types.modify_db_cluster_result.deserialize_query(
+        capo_docdb.types.modify_db_cluster_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -172,7 +172,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ModifyDBCluster"))
     pairs.append(("Version", "2014-10-31"))
-    capo_docdb.types.modify_db_cluster_message.serialize_query(input_, pairs, "")
+    capo_docdb.types.modify_db_cluster_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

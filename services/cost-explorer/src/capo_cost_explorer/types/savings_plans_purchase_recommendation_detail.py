@@ -74,13 +74,13 @@ class SavingsPlansPurchaseRecommendationDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SavingsPlansPurchaseRecommendationDetail:
+def _deserialize_aws_json_1_1(data: dict) -> SavingsPlansPurchaseRecommendationDetail:
     out: SavingsPlansPurchaseRecommendationDetail = {}  # type: ignore[typeddict-item]
     if data.get("SavingsPlansDetails") is not None:
         import capo_cost_explorer.types.savings_plans_details
 
         out["savings_plans_details"] = (
-            capo_cost_explorer.types.savings_plans_details.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.savings_plans_details._deserialize_aws_json_1_1(
                 data["SavingsPlansDetails"]
             )
         )

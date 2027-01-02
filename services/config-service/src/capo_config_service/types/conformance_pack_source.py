@@ -14,13 +14,13 @@ class ConformancePackSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConformancePackSource) -> dict:
+def _serialize_aws_json_1_1(value: ConformancePackSource) -> dict:
     out: dict = {}
     out["SourceIdentifier"] = value["source_identifier"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConformancePackSource:
+def _deserialize_aws_json_1_1(data: dict) -> ConformancePackSource:
     out: ConformancePackSource = {}  # type: ignore[typeddict-item]
     if data.get("SourceIdentifier") is not None:
         out["source_identifier"] = data["SourceIdentifier"]

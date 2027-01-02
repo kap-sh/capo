@@ -9,9 +9,9 @@ CustomMLMemberAbility: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomMLMemberAbility) -> str:
+def _serialize_json(value: CustomMLMemberAbility) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CustomMLMemberAbility:
+def _deserialize_json(data: str) -> CustomMLMemberAbility:
     return cast(CustomMLMemberAbility, data)

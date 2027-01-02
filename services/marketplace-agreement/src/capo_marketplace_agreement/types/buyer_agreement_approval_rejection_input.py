@@ -26,7 +26,7 @@ class BuyerAgreementApprovalRejectionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BuyerAgreementApprovalRejectionInput) -> dict:
+def _serialize_aws_json_1_0(value: BuyerAgreementApprovalRejectionInput) -> dict:
     out: dict = {}
     out["agreementApprovalId"] = value["agreement_approval_id"]
     out["note"] = value["note"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_0(value: BuyerAgreementApprovalRejectionInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BuyerAgreementApprovalRejectionInput) -> dict:
+def _serialize_cbor(value: BuyerAgreementApprovalRejectionInput) -> dict:
     out: dict = {}
     out["agreementApprovalId"] = value["agreement_approval_id"]
     out["note"] = value["note"]
@@ -45,7 +45,7 @@ def serialize_cbor(value: BuyerAgreementApprovalRejectionInput) -> dict:
     return out
 
 
-def redact_sensitive(value: BuyerAgreementApprovalRejectionInput) -> dict[str, Any]:
+def _redact_sensitive(value: BuyerAgreementApprovalRejectionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "note" in value:
         out["note"] = "*** Sensitive Data Redacted ***"

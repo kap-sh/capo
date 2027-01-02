@@ -17,12 +17,12 @@ class ListBatchResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListBatchResponse:
+def _deserialize_json(data: dict) -> ListBatchResponse:
     out: ListBatchResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_omics.types.batch_list
 
-        out["items"] = capo_omics.types.batch_list.deserialize_json(data["items"])
+        out["items"] = capo_omics.types.batch_list._deserialize_json(data["items"])
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     return out

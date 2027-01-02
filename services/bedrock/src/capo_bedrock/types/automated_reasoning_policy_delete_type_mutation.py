@@ -14,7 +14,7 @@ class AutomatedReasoningPolicyDeleteTypeMutation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyDeleteTypeMutation:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyDeleteTypeMutation:
     out: AutomatedReasoningPolicyDeleteTypeMutation = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -23,7 +23,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyDeleteTypeMutation:
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AutomatedReasoningPolicyDeleteTypeMutation,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

@@ -9,9 +9,9 @@ S3DataDistribution: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3DataDistribution) -> str:
+def _serialize_aws_json_1_1(value: S3DataDistribution) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> S3DataDistribution:
+def _deserialize_aws_json_1_1(data: str) -> S3DataDistribution:
     return cast(S3DataDistribution, data)

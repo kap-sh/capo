@@ -11,21 +11,21 @@ IntentResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IntentResultList:
+def _deserialize_json(data: list) -> IntentResultList:
     import capo_customer_profiles.types.intent_result
 
     out: IntentResultList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_customer_profiles.types.intent_result.deserialize_json(item))
+        out.append(capo_customer_profiles.types.intent_result._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: IntentResultList) -> list[Any]:
+def _redact_sensitive(value: IntentResultList) -> list[Any]:
     import capo_customer_profiles.types.intent_result
 
     return [
-        capo_customer_profiles.types.intent_result.redact_sensitive(item)
+        capo_customer_profiles.types.intent_result._redact_sensitive(item)
         for item in value
     ]

@@ -27,14 +27,14 @@ class QuerySessionContext(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QuerySessionContext) -> dict:
+def _serialize_aws_json_1_1(value: QuerySessionContext) -> dict:
     out: dict = {}
     if "query_id" in value:
         out["QueryId"] = value["query_id"]
     if "query_start_time" in value:
         import capo_glue.types.timestamp
 
-        out["QueryStartTime"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["QueryStartTime"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["query_start_time"]
         )
     if "cluster_id" in value:
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: QuerySessionContext) -> dict:
         import capo_glue.types.additional_context_map
 
         out["AdditionalContext"] = (
-            capo_glue.types.additional_context_map.serialize_aws_json_1_1(
+            capo_glue.types.additional_context_map._serialize_aws_json_1_1(
                 value["additional_context"]
             )
         )

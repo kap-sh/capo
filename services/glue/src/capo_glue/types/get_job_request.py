@@ -14,7 +14,7 @@ class GetJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetJobRequest) -> dict:
     out: dict = {}
     out["JobName"] = value["job_name"]
     return out

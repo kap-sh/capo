@@ -22,7 +22,7 @@ class CustomVocabularyItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomVocabularyItem) -> dict:
+def _serialize_json(value: CustomVocabularyItem) -> dict:
     out: dict = {}
     out["itemId"] = value["item_id"]
     out["phrase"] = value["phrase"]
@@ -33,7 +33,7 @@ def serialize_json(value: CustomVocabularyItem) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CustomVocabularyItem:
+def _deserialize_json(data: dict) -> CustomVocabularyItem:
     out: CustomVocabularyItem = {}  # type: ignore[typeddict-item]
     if data.get("itemId") is not None:
         out["item_id"] = data["itemId"]

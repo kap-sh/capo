@@ -11,7 +11,7 @@ VehicleStatusList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> VehicleStatusList:
+def _deserialize_aws_json_1_0(data: list) -> VehicleStatusList:
     import capo_iotfleetwise.types.vehicle_status
 
     out: VehicleStatusList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_0(data: list) -> VehicleStatusList:
         if item is None:
             continue
         out.append(
-            capo_iotfleetwise.types.vehicle_status.deserialize_aws_json_1_0(item)
+            capo_iotfleetwise.types.vehicle_status._deserialize_aws_json_1_0(item)
         )
     return out

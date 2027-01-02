@@ -14,7 +14,7 @@ class StopAssessmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopAssessmentRequest) -> dict:
+def _serialize_json(value: StopAssessmentRequest) -> dict:
     out: dict = {}
     out["assessmentId"] = value["assessment_id"]
     return out

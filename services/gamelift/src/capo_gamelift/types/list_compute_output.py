@@ -19,13 +19,15 @@ class ListComputeOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListComputeOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListComputeOutput:
     out: ListComputeOutput = {}  # type: ignore[typeddict-item]
     if data.get("ComputeList") is not None:
         import capo_gamelift.types.compute_list
 
-        out["compute_list"] = capo_gamelift.types.compute_list.deserialize_aws_json_1_1(
-            data["ComputeList"]
+        out["compute_list"] = (
+            capo_gamelift.types.compute_list._deserialize_aws_json_1_1(
+                data["ComputeList"]
+            )
         )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -33,12 +35,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListComputeOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListComputeOutput:
+def _deserialize_cbor(data: dict) -> ListComputeOutput:
     out: ListComputeOutput = {}  # type: ignore[typeddict-item]
     if data.get("ComputeList") is not None:
         import capo_gamelift.types.compute_list
 
-        out["compute_list"] = capo_gamelift.types.compute_list.deserialize_cbor(
+        out["compute_list"] = capo_gamelift.types.compute_list._deserialize_cbor(
             data["ComputeList"]
         )
     if data.get("NextToken") is not None:
@@ -46,12 +48,12 @@ def deserialize_cbor(data: dict) -> ListComputeOutput:
     return out
 
 
-def redact_sensitive(value: ListComputeOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListComputeOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "compute_list" in value:
         import capo_gamelift.types.compute_list
 
-        out["compute_list"] = capo_gamelift.types.compute_list.redact_sensitive(
+        out["compute_list"] = capo_gamelift.types.compute_list._redact_sensitive(
             value["compute_list"]
         )
     return out

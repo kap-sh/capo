@@ -22,7 +22,7 @@ class QuerySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QuerySummary:
+def _deserialize_json(data: dict) -> QuerySummary:
     out: QuerySummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> QuerySummary:
     if data.get("state") is not None:
         import capo_neptune_graph.types.query_state
 
-        out["state"] = capo_neptune_graph.types.query_state.deserialize_json(
+        out["state"] = capo_neptune_graph.types.query_state._deserialize_json(
             data["state"]
         )
     return out

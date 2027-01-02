@@ -23,7 +23,7 @@ class GetChatMessagesInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetChatMessagesInput) -> dict:
+def _serialize_cbor(value: GetChatMessagesInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     out["sessionId"] = value["session_id"]

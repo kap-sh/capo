@@ -19,7 +19,7 @@ class FailureInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FailureInfo:
+def _deserialize_json(data: dict) -> FailureInfo:
     out: FailureInfo = {}  # type: ignore[typeddict-item]
     if data.get("FailedRecordsS3Url") is not None:
         out["failed_records_s3_url"] = data["FailedRecordsS3Url"]

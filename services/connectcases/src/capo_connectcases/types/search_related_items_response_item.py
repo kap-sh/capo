@@ -29,7 +29,7 @@ class SearchRelatedItemsResponseItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchRelatedItemsResponseItem:
+def _deserialize_json(data: dict) -> SearchRelatedItemsResponseItem:
     out: SearchRelatedItemsResponseItem = {}  # type: ignore[typeddict-item]
     if data.get("relatedItemId") is not None:
         out["related_item_id"] = data["relatedItemId"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> SearchRelatedItemsResponseItem:
         import capo_connectcases.types.association_time
 
         out["association_time"] = (
-            capo_connectcases.types.association_time.deserialize_json(
+            capo_connectcases.types.association_time._deserialize_json(
                 data["associationTime"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> SearchRelatedItemsResponseItem:
     if data.get("content") is not None:
         import capo_connectcases.types.related_item_content
 
-        out["content"] = capo_connectcases.types.related_item_content.deserialize_json(
+        out["content"] = capo_connectcases.types.related_item_content._deserialize_json(
             data["content"]
         )
     else:
@@ -64,28 +64,28 @@ def deserialize_json(data: dict) -> SearchRelatedItemsResponseItem:
     if data.get("tags") is not None:
         import capo_connectcases.types.tags
 
-        out["tags"] = capo_connectcases.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_connectcases.types.tags._deserialize_json(data["tags"])
     if data.get("performedBy") is not None:
         import capo_connectcases.types.user_union
 
-        out["performed_by"] = capo_connectcases.types.user_union.deserialize_json(
+        out["performed_by"] = capo_connectcases.types.user_union._deserialize_json(
             data["performedBy"]
         )
     return out
 
 
-def redact_sensitive(value: SearchRelatedItemsResponseItem) -> dict[str, Any]:
+def _redact_sensitive(value: SearchRelatedItemsResponseItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         import capo_connectcases.types.related_item_content
 
-        out["content"] = capo_connectcases.types.related_item_content.redact_sensitive(
+        out["content"] = capo_connectcases.types.related_item_content._redact_sensitive(
             value["content"]
         )
     if "performed_by" in value:
         import capo_connectcases.types.user_union
 
-        out["performed_by"] = capo_connectcases.types.user_union.redact_sensitive(
+        out["performed_by"] = capo_connectcases.types.user_union._redact_sensitive(
             value["performed_by"]
         )
     return out

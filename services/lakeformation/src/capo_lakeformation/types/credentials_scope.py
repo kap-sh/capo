@@ -9,9 +9,9 @@ CredentialsScope: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CredentialsScope) -> str:
+def _serialize_json(value: CredentialsScope) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CredentialsScope:
+def _deserialize_json(data: str) -> CredentialsScope:
     return cast(CredentialsScope, data)

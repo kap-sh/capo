@@ -24,13 +24,13 @@ class Image(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Image:
+def _deserialize_json(data: dict) -> Image:
     out: Image = {}  # type: ignore[typeddict-item]
     if data.get("TimeStamp") is not None:
         import capo_kinesis_video_archived_media.types.timestamp
 
         out["time_stamp"] = (
-            capo_kinesis_video_archived_media.types.timestamp.deserialize_json(
+            capo_kinesis_video_archived_media.types.timestamp._deserialize_json(
                 data["TimeStamp"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> Image:
         import capo_kinesis_video_archived_media.types.image_error
 
         out["error"] = (
-            capo_kinesis_video_archived_media.types.image_error.deserialize_json(
+            capo_kinesis_video_archived_media.types.image_error._deserialize_json(
                 data["Error"]
             )
         )

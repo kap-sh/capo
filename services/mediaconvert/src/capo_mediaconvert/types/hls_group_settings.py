@@ -175,13 +175,13 @@ class HlsGroupSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsGroupSettings) -> dict:
+def _serialize_json(value: HlsGroupSettings) -> dict:
     out: dict = {}
     if "ad_markers" in value:
         import capo_mediaconvert.types.__list_of_hls_ad_markers
 
         out["adMarkers"] = (
-            capo_mediaconvert.types.__list_of_hls_ad_markers.serialize_json(
+            capo_mediaconvert.types.__list_of_hls_ad_markers._serialize_json(
                 value["ad_markers"]
             )
         )
@@ -189,7 +189,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_mediaconvert.types.__list_of_hls_additional_manifest
 
         out["additionalManifests"] = (
-            capo_mediaconvert.types.__list_of_hls_additional_manifest.serialize_json(
+            capo_mediaconvert.types.__list_of_hls_additional_manifest._serialize_json(
                 value["additional_manifests"]
             )
         )
@@ -197,7 +197,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_mediaconvert.types.hls_audio_only_header
 
         out["audioOnlyHeader"] = (
-            capo_mediaconvert.types.hls_audio_only_header.serialize_json(
+            capo_mediaconvert.types.hls_audio_only_header._serialize_json(
                 value["audio_only_header"]
             )
         )
@@ -207,7 +207,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_mediaconvert.types.__list_of_hls_caption_language_mapping
 
         out["captionLanguageMappings"] = (
-            capo_mediaconvert.types.__list_of_hls_caption_language_mapping.serialize_json(
+            capo_mediaconvert.types.__list_of_hls_caption_language_mapping._serialize_json(
                 value["caption_language_mappings"]
             )
         )
@@ -215,7 +215,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_mediaconvert.types.hls_caption_language_setting
 
         out["captionLanguageSetting"] = (
-            capo_mediaconvert.types.hls_caption_language_setting.serialize_json(
+            capo_mediaconvert.types.hls_caption_language_setting._serialize_json(
                 value["caption_language_setting"]
             )
         )
@@ -223,21 +223,21 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_mediaconvert.types.hls_caption_segment_length_control
 
         out["captionSegmentLengthControl"] = (
-            capo_mediaconvert.types.hls_caption_segment_length_control.serialize_json(
+            capo_mediaconvert.types.hls_caption_segment_length_control._serialize_json(
                 value["caption_segment_length_control"]
             )
         )
     if "client_cache" in value:
         import capo_mediaconvert.types.hls_client_cache
 
-        out["clientCache"] = capo_mediaconvert.types.hls_client_cache.serialize_json(
+        out["clientCache"] = capo_mediaconvert.types.hls_client_cache._serialize_json(
             value["client_cache"]
         )
     if "codec_specification" in value:
         import capo_mediaconvert.types.hls_codec_specification
 
         out["codecSpecification"] = (
-            capo_mediaconvert.types.hls_codec_specification.serialize_json(
+            capo_mediaconvert.types.hls_codec_specification._serialize_json(
                 value["codec_specification"]
             )
         )
@@ -247,7 +247,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_mediaconvert.types.destination_settings
 
         out["destinationSettings"] = (
-            capo_mediaconvert.types.destination_settings.serialize_json(
+            capo_mediaconvert.types.destination_settings._serialize_json(
                 value["destination_settings"]
             )
         )
@@ -255,7 +255,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_mediaconvert.types.hls_directory_structure
 
         out["directoryStructure"] = (
-            capo_mediaconvert.types.hls_directory_structure.serialize_json(
+            capo_mediaconvert.types.hls_directory_structure._serialize_json(
                 value["directory_structure"]
             )
         )
@@ -263,7 +263,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_mediaconvert.types.hls_encryption_settings
 
         out["encryption"] = (
-            capo_mediaconvert.types.hls_encryption_settings.serialize_json(
+            capo_mediaconvert.types.hls_encryption_settings._serialize_json(
                 value["encryption"]
             )
         )
@@ -271,7 +271,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_mediaconvert.types.hls_final_segment_fill
 
         out["finalSegmentFill"] = (
-            capo_mediaconvert.types.hls_final_segment_fill.serialize_json(
+            capo_mediaconvert.types.hls_final_segment_fill._serialize_json(
                 value["final_segment_fill"]
             )
         )
@@ -279,7 +279,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_mediaconvert.types.hls_image_based_trick_play
 
         out["imageBasedTrickPlay"] = (
-            capo_mediaconvert.types.hls_image_based_trick_play.serialize_json(
+            capo_mediaconvert.types.hls_image_based_trick_play._serialize_json(
                 value["image_based_trick_play"]
             )
         )
@@ -287,7 +287,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_mediaconvert.types.hls_image_based_trick_play_settings
 
         out["imageBasedTrickPlaySettings"] = (
-            capo_mediaconvert.types.hls_image_based_trick_play_settings.serialize_json(
+            capo_mediaconvert.types.hls_image_based_trick_play_settings._serialize_json(
                 value["image_based_trick_play_settings"]
             )
         )
@@ -295,7 +295,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_mediaconvert.types.__list_of_hls_image_based_trick_play_variant
 
         out["imageBasedTrickPlayVariants"] = (
-            capo_mediaconvert.types.__list_of_hls_image_based_trick_play_variant.serialize_json(
+            capo_mediaconvert.types.__list_of_hls_image_based_trick_play_variant._serialize_json(
                 value["image_based_trick_play_variants"]
             )
         )
@@ -303,7 +303,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_mediaconvert.types.hls_manifest_compression
 
         out["manifestCompression"] = (
-            capo_mediaconvert.types.hls_manifest_compression.serialize_json(
+            capo_mediaconvert.types.hls_manifest_compression._serialize_json(
                 value["manifest_compression"]
             )
         )
@@ -311,7 +311,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_mediaconvert.types.hls_manifest_duration_format
 
         out["manifestDurationFormat"] = (
-            capo_mediaconvert.types.hls_manifest_duration_format.serialize_json(
+            capo_mediaconvert.types.hls_manifest_duration_format._serialize_json(
                 value["manifest_duration_format"]
             )
         )
@@ -331,7 +331,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_mediaconvert.types.hls_output_selection
 
         out["outputSelection"] = (
-            capo_mediaconvert.types.hls_output_selection.serialize_json(
+            capo_mediaconvert.types.hls_output_selection._serialize_json(
                 value["output_selection"]
             )
         )
@@ -339,7 +339,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_mediaconvert.types.hls_program_date_time
 
         out["programDateTime"] = (
-            capo_mediaconvert.types.hls_program_date_time.serialize_json(
+            capo_mediaconvert.types.hls_program_date_time._serialize_json(
                 value["program_date_time"]
             )
         )
@@ -349,7 +349,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_mediaconvert.types.hls_progressive_write_hls_manifest
 
         out["progressiveWriteHlsManifest"] = (
-            capo_mediaconvert.types.hls_progressive_write_hls_manifest.serialize_json(
+            capo_mediaconvert.types.hls_progressive_write_hls_manifest._serialize_json(
                 value["progressive_write_hls_manifest"]
             )
         )
@@ -357,7 +357,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_mediaconvert.types.hls_segment_control
 
         out["segmentControl"] = (
-            capo_mediaconvert.types.hls_segment_control.serialize_json(
+            capo_mediaconvert.types.hls_segment_control._serialize_json(
                 value["segment_control"]
             )
         )
@@ -367,7 +367,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_mediaconvert.types.hls_segment_length_control
 
         out["segmentLengthControl"] = (
-            capo_mediaconvert.types.hls_segment_length_control.serialize_json(
+            capo_mediaconvert.types.hls_segment_length_control._serialize_json(
                 value["segment_length_control"]
             )
         )
@@ -377,7 +377,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_mediaconvert.types.hls_stream_inf_resolution
 
         out["streamInfResolution"] = (
-            capo_mediaconvert.types.hls_stream_inf_resolution.serialize_json(
+            capo_mediaconvert.types.hls_stream_inf_resolution._serialize_json(
                 value["stream_inf_resolution"]
             )
         )
@@ -385,7 +385,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_mediaconvert.types.hls_target_duration_compatibility_mode
 
         out["targetDurationCompatibilityMode"] = (
-            capo_mediaconvert.types.hls_target_duration_compatibility_mode.serialize_json(
+            capo_mediaconvert.types.hls_target_duration_compatibility_mode._serialize_json(
                 value["target_duration_compatibility_mode"]
             )
         )
@@ -393,7 +393,7 @@ def serialize_json(value: HlsGroupSettings) -> dict:
         import capo_mediaconvert.types.hls_timed_metadata_id3_frame
 
         out["timedMetadataId3Frame"] = (
-            capo_mediaconvert.types.hls_timed_metadata_id3_frame.serialize_json(
+            capo_mediaconvert.types.hls_timed_metadata_id3_frame._serialize_json(
                 value["timed_metadata_id3_frame"]
             )
         )
@@ -404,13 +404,13 @@ def serialize_json(value: HlsGroupSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HlsGroupSettings:
+def _deserialize_json(data: dict) -> HlsGroupSettings:
     out: HlsGroupSettings = {}  # type: ignore[typeddict-item]
     if data.get("adMarkers") is not None:
         import capo_mediaconvert.types.__list_of_hls_ad_markers
 
         out["ad_markers"] = (
-            capo_mediaconvert.types.__list_of_hls_ad_markers.deserialize_json(
+            capo_mediaconvert.types.__list_of_hls_ad_markers._deserialize_json(
                 data["adMarkers"]
             )
         )
@@ -418,7 +418,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_mediaconvert.types.__list_of_hls_additional_manifest
 
         out["additional_manifests"] = (
-            capo_mediaconvert.types.__list_of_hls_additional_manifest.deserialize_json(
+            capo_mediaconvert.types.__list_of_hls_additional_manifest._deserialize_json(
                 data["additionalManifests"]
             )
         )
@@ -426,7 +426,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_mediaconvert.types.hls_audio_only_header
 
         out["audio_only_header"] = (
-            capo_mediaconvert.types.hls_audio_only_header.deserialize_json(
+            capo_mediaconvert.types.hls_audio_only_header._deserialize_json(
                 data["audioOnlyHeader"]
             )
         )
@@ -436,7 +436,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_mediaconvert.types.__list_of_hls_caption_language_mapping
 
         out["caption_language_mappings"] = (
-            capo_mediaconvert.types.__list_of_hls_caption_language_mapping.deserialize_json(
+            capo_mediaconvert.types.__list_of_hls_caption_language_mapping._deserialize_json(
                 data["captionLanguageMappings"]
             )
         )
@@ -444,7 +444,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_mediaconvert.types.hls_caption_language_setting
 
         out["caption_language_setting"] = (
-            capo_mediaconvert.types.hls_caption_language_setting.deserialize_json(
+            capo_mediaconvert.types.hls_caption_language_setting._deserialize_json(
                 data["captionLanguageSetting"]
             )
         )
@@ -452,21 +452,23 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_mediaconvert.types.hls_caption_segment_length_control
 
         out["caption_segment_length_control"] = (
-            capo_mediaconvert.types.hls_caption_segment_length_control.deserialize_json(
+            capo_mediaconvert.types.hls_caption_segment_length_control._deserialize_json(
                 data["captionSegmentLengthControl"]
             )
         )
     if data.get("clientCache") is not None:
         import capo_mediaconvert.types.hls_client_cache
 
-        out["client_cache"] = capo_mediaconvert.types.hls_client_cache.deserialize_json(
-            data["clientCache"]
+        out["client_cache"] = (
+            capo_mediaconvert.types.hls_client_cache._deserialize_json(
+                data["clientCache"]
+            )
         )
     if data.get("codecSpecification") is not None:
         import capo_mediaconvert.types.hls_codec_specification
 
         out["codec_specification"] = (
-            capo_mediaconvert.types.hls_codec_specification.deserialize_json(
+            capo_mediaconvert.types.hls_codec_specification._deserialize_json(
                 data["codecSpecification"]
             )
         )
@@ -476,7 +478,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_mediaconvert.types.destination_settings
 
         out["destination_settings"] = (
-            capo_mediaconvert.types.destination_settings.deserialize_json(
+            capo_mediaconvert.types.destination_settings._deserialize_json(
                 data["destinationSettings"]
             )
         )
@@ -484,7 +486,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_mediaconvert.types.hls_directory_structure
 
         out["directory_structure"] = (
-            capo_mediaconvert.types.hls_directory_structure.deserialize_json(
+            capo_mediaconvert.types.hls_directory_structure._deserialize_json(
                 data["directoryStructure"]
             )
         )
@@ -492,7 +494,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_mediaconvert.types.hls_encryption_settings
 
         out["encryption"] = (
-            capo_mediaconvert.types.hls_encryption_settings.deserialize_json(
+            capo_mediaconvert.types.hls_encryption_settings._deserialize_json(
                 data["encryption"]
             )
         )
@@ -500,7 +502,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_mediaconvert.types.hls_final_segment_fill
 
         out["final_segment_fill"] = (
-            capo_mediaconvert.types.hls_final_segment_fill.deserialize_json(
+            capo_mediaconvert.types.hls_final_segment_fill._deserialize_json(
                 data["finalSegmentFill"]
             )
         )
@@ -508,7 +510,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_mediaconvert.types.hls_image_based_trick_play
 
         out["image_based_trick_play"] = (
-            capo_mediaconvert.types.hls_image_based_trick_play.deserialize_json(
+            capo_mediaconvert.types.hls_image_based_trick_play._deserialize_json(
                 data["imageBasedTrickPlay"]
             )
         )
@@ -516,7 +518,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_mediaconvert.types.hls_image_based_trick_play_settings
 
         out["image_based_trick_play_settings"] = (
-            capo_mediaconvert.types.hls_image_based_trick_play_settings.deserialize_json(
+            capo_mediaconvert.types.hls_image_based_trick_play_settings._deserialize_json(
                 data["imageBasedTrickPlaySettings"]
             )
         )
@@ -524,7 +526,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_mediaconvert.types.__list_of_hls_image_based_trick_play_variant
 
         out["image_based_trick_play_variants"] = (
-            capo_mediaconvert.types.__list_of_hls_image_based_trick_play_variant.deserialize_json(
+            capo_mediaconvert.types.__list_of_hls_image_based_trick_play_variant._deserialize_json(
                 data["imageBasedTrickPlayVariants"]
             )
         )
@@ -532,7 +534,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_mediaconvert.types.hls_manifest_compression
 
         out["manifest_compression"] = (
-            capo_mediaconvert.types.hls_manifest_compression.deserialize_json(
+            capo_mediaconvert.types.hls_manifest_compression._deserialize_json(
                 data["manifestCompression"]
             )
         )
@@ -540,7 +542,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_mediaconvert.types.hls_manifest_duration_format
 
         out["manifest_duration_format"] = (
-            capo_mediaconvert.types.hls_manifest_duration_format.deserialize_json(
+            capo_mediaconvert.types.hls_manifest_duration_format._deserialize_json(
                 data["manifestDurationFormat"]
             )
         )
@@ -552,7 +554,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_mediaconvert.types.hls_output_selection
 
         out["output_selection"] = (
-            capo_mediaconvert.types.hls_output_selection.deserialize_json(
+            capo_mediaconvert.types.hls_output_selection._deserialize_json(
                 data["outputSelection"]
             )
         )
@@ -560,7 +562,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_mediaconvert.types.hls_program_date_time
 
         out["program_date_time"] = (
-            capo_mediaconvert.types.hls_program_date_time.deserialize_json(
+            capo_mediaconvert.types.hls_program_date_time._deserialize_json(
                 data["programDateTime"]
             )
         )
@@ -570,7 +572,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_mediaconvert.types.hls_progressive_write_hls_manifest
 
         out["progressive_write_hls_manifest"] = (
-            capo_mediaconvert.types.hls_progressive_write_hls_manifest.deserialize_json(
+            capo_mediaconvert.types.hls_progressive_write_hls_manifest._deserialize_json(
                 data["progressiveWriteHlsManifest"]
             )
         )
@@ -578,7 +580,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_mediaconvert.types.hls_segment_control
 
         out["segment_control"] = (
-            capo_mediaconvert.types.hls_segment_control.deserialize_json(
+            capo_mediaconvert.types.hls_segment_control._deserialize_json(
                 data["segmentControl"]
             )
         )
@@ -588,7 +590,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_mediaconvert.types.hls_segment_length_control
 
         out["segment_length_control"] = (
-            capo_mediaconvert.types.hls_segment_length_control.deserialize_json(
+            capo_mediaconvert.types.hls_segment_length_control._deserialize_json(
                 data["segmentLengthControl"]
             )
         )
@@ -598,7 +600,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_mediaconvert.types.hls_stream_inf_resolution
 
         out["stream_inf_resolution"] = (
-            capo_mediaconvert.types.hls_stream_inf_resolution.deserialize_json(
+            capo_mediaconvert.types.hls_stream_inf_resolution._deserialize_json(
                 data["streamInfResolution"]
             )
         )
@@ -606,7 +608,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_mediaconvert.types.hls_target_duration_compatibility_mode
 
         out["target_duration_compatibility_mode"] = (
-            capo_mediaconvert.types.hls_target_duration_compatibility_mode.deserialize_json(
+            capo_mediaconvert.types.hls_target_duration_compatibility_mode._deserialize_json(
                 data["targetDurationCompatibilityMode"]
             )
         )
@@ -614,7 +616,7 @@ def deserialize_json(data: dict) -> HlsGroupSettings:
         import capo_mediaconvert.types.hls_timed_metadata_id3_frame
 
         out["timed_metadata_id3_frame"] = (
-            capo_mediaconvert.types.hls_timed_metadata_id3_frame.deserialize_json(
+            capo_mediaconvert.types.hls_timed_metadata_id3_frame._deserialize_json(
                 data["timedMetadataId3Frame"]
             )
         )

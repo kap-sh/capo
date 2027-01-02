@@ -19,12 +19,12 @@ class HarnessTruncationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessTruncationConfiguration) -> dict:
+def _serialize_json(value: HarnessTruncationConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.harness_truncation_strategy
 
     out["strategy"] = (
-        capo_bedrock_agentcore_control.types.harness_truncation_strategy.serialize_json(
+        capo_bedrock_agentcore_control.types.harness_truncation_strategy._serialize_json(
             value["strategy"]
         )
     )
@@ -32,20 +32,20 @@ def serialize_json(value: HarnessTruncationConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.harness_truncation_strategy_configuration
 
         out["config"] = (
-            capo_bedrock_agentcore_control.types.harness_truncation_strategy_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.harness_truncation_strategy_configuration._serialize_json(
                 value["config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> HarnessTruncationConfiguration:
+def _deserialize_json(data: dict) -> HarnessTruncationConfiguration:
     out: HarnessTruncationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("strategy") is not None:
         import capo_bedrock_agentcore_control.types.harness_truncation_strategy
 
         out["strategy"] = (
-            capo_bedrock_agentcore_control.types.harness_truncation_strategy.deserialize_json(
+            capo_bedrock_agentcore_control.types.harness_truncation_strategy._deserialize_json(
                 data["strategy"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> HarnessTruncationConfiguration:
         import capo_bedrock_agentcore_control.types.harness_truncation_strategy_configuration
 
         out["config"] = (
-            capo_bedrock_agentcore_control.types.harness_truncation_strategy_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.harness_truncation_strategy_configuration._deserialize_json(
                 data["config"]
             )
         )

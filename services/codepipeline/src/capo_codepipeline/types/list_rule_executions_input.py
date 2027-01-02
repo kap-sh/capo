@@ -25,14 +25,14 @@ class ListRuleExecutionsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListRuleExecutionsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListRuleExecutionsInput) -> dict:
     out: dict = {}
     out["pipelineName"] = value["pipeline_name"]
     if "filter" in value:
         import capo_codepipeline.types.rule_execution_filter
 
         out["filter"] = (
-            capo_codepipeline.types.rule_execution_filter.serialize_aws_json_1_1(
+            capo_codepipeline.types.rule_execution_filter._serialize_aws_json_1_1(
                 value["filter"]
             )
         )
@@ -44,13 +44,13 @@ def serialize_aws_json_1_1(value: ListRuleExecutionsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListRuleExecutionsInput) -> dict:
+def _serialize_cbor(value: ListRuleExecutionsInput) -> dict:
     out: dict = {}
     out["pipelineName"] = value["pipeline_name"]
     if "filter" in value:
         import capo_codepipeline.types.rule_execution_filter
 
-        out["filter"] = capo_codepipeline.types.rule_execution_filter.serialize_cbor(
+        out["filter"] = capo_codepipeline.types.rule_execution_filter._serialize_cbor(
             value["filter"]
         )
     if "max_results" in value:

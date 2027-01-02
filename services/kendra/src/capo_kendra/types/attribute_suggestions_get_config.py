@@ -26,13 +26,13 @@ class AttributeSuggestionsGetConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttributeSuggestionsGetConfig) -> dict:
+def _serialize_aws_json_1_1(value: AttributeSuggestionsGetConfig) -> dict:
     out: dict = {}
     if "suggestion_attributes" in value:
         import capo_kendra.types.document_attribute_key_list
 
         out["SuggestionAttributes"] = (
-            capo_kendra.types.document_attribute_key_list.serialize_aws_json_1_1(
+            capo_kendra.types.document_attribute_key_list._serialize_aws_json_1_1(
                 value["suggestion_attributes"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: AttributeSuggestionsGetConfig) -> dict:
         import capo_kendra.types.document_attribute_key_list
 
         out["AdditionalResponseAttributes"] = (
-            capo_kendra.types.document_attribute_key_list.serialize_aws_json_1_1(
+            capo_kendra.types.document_attribute_key_list._serialize_aws_json_1_1(
                 value["additional_response_attributes"]
             )
         )
@@ -48,14 +48,14 @@ def serialize_aws_json_1_1(value: AttributeSuggestionsGetConfig) -> dict:
         import capo_kendra.types.attribute_filter
 
         out["AttributeFilter"] = (
-            capo_kendra.types.attribute_filter.serialize_aws_json_1_1(
+            capo_kendra.types.attribute_filter._serialize_aws_json_1_1(
                 value["attribute_filter"]
             )
         )
     if "user_context" in value:
         import capo_kendra.types.user_context
 
-        out["UserContext"] = capo_kendra.types.user_context.serialize_aws_json_1_1(
+        out["UserContext"] = capo_kendra.types.user_context._serialize_aws_json_1_1(
             value["user_context"]
         )
     return out

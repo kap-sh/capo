@@ -20,12 +20,12 @@ class CreateScheduleGroupInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateScheduleGroupInput) -> dict:
+def _serialize_json(value: CreateScheduleGroupInput) -> dict:
     out: dict = {}
     if "tags" in value:
         import capo_scheduler.types.tag_list
 
-        out["Tags"] = capo_scheduler.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_scheduler.types.tag_list._serialize_json(value["tags"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out

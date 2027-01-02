@@ -31,7 +31,7 @@ class PluginSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PluginSummary:
+def _deserialize_json(data: dict) -> PluginSummary:
     out: PluginSummary = {}  # type: ignore[typeddict-item]
     if data.get("pluginId") is not None:
         out["plugin_id"] = data["pluginId"]

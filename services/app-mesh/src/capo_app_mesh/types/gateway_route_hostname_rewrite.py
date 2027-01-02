@@ -16,14 +16,14 @@ class GatewayRouteHostnameRewrite(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GatewayRouteHostnameRewrite) -> dict:
+def _serialize_json(value: GatewayRouteHostnameRewrite) -> dict:
     out: dict = {}
     if "default_target_hostname" in value:
         out["defaultTargetHostname"] = value["default_target_hostname"]
     return out
 
 
-def deserialize_json(data: dict) -> GatewayRouteHostnameRewrite:
+def _deserialize_json(data: dict) -> GatewayRouteHostnameRewrite:
     out: GatewayRouteHostnameRewrite = {}  # type: ignore[typeddict-item]
     if data.get("defaultTargetHostname") is not None:
         out["default_target_hostname"] = data["defaultTargetHostname"]

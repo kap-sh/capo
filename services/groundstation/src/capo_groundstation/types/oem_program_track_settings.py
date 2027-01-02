@@ -14,13 +14,13 @@ class OemProgramTrackSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OemProgramTrackSettings) -> dict:
+def _serialize_json(value: OemProgramTrackSettings) -> dict:
     out: dict = {}
     out["ephemerisId"] = value["ephemeris_id"]
     return out
 
 
-def deserialize_json(data: dict) -> OemProgramTrackSettings:
+def _deserialize_json(data: dict) -> OemProgramTrackSettings:
     out: OemProgramTrackSettings = {}  # type: ignore[typeddict-item]
     if data.get("ephemerisId") is not None:
         out["ephemeris_id"] = data["ephemerisId"]

@@ -24,14 +24,14 @@ class SetInstanceProtectionQuery(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: SetInstanceProtectionQuery, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "instance_ids" in value:
         import capo_auto_scaling.types.instance_ids
 
-        capo_auto_scaling.types.instance_ids.serialize_query(
+        capo_auto_scaling.types.instance_ids._serialize_query(
             value["instance_ids"], pairs, f"{key_prefix}InstanceIds"
         )
     if "auto_scaling_group_name" in value:

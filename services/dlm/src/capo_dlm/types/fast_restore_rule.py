@@ -32,7 +32,7 @@ class FastRestoreRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FastRestoreRule) -> dict:
+def _serialize_json(value: FastRestoreRule) -> dict:
     out: dict = {}
     if "count" in value:
         out["Count"] = value["count"]
@@ -42,28 +42,30 @@ def serialize_json(value: FastRestoreRule) -> dict:
         import capo_dlm.types.retention_interval_unit_values
 
         out["IntervalUnit"] = (
-            capo_dlm.types.retention_interval_unit_values.serialize_json(
+            capo_dlm.types.retention_interval_unit_values._serialize_json(
                 value["interval_unit"]
             )
         )
     if "availability_zones" in value:
         import capo_dlm.types.availability_zone_list
 
-        out["AvailabilityZones"] = capo_dlm.types.availability_zone_list.serialize_json(
-            value["availability_zones"]
+        out["AvailabilityZones"] = (
+            capo_dlm.types.availability_zone_list._serialize_json(
+                value["availability_zones"]
+            )
         )
     if "availability_zone_ids" in value:
         import capo_dlm.types.availability_zone_id_list
 
         out["AvailabilityZoneIds"] = (
-            capo_dlm.types.availability_zone_id_list.serialize_json(
+            capo_dlm.types.availability_zone_id_list._serialize_json(
                 value["availability_zone_ids"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FastRestoreRule:
+def _deserialize_json(data: dict) -> FastRestoreRule:
     out: FastRestoreRule = {}  # type: ignore[typeddict-item]
     if data.get("Count") is not None:
         out["count"] = data["Count"]
@@ -73,7 +75,7 @@ def deserialize_json(data: dict) -> FastRestoreRule:
         import capo_dlm.types.retention_interval_unit_values
 
         out["interval_unit"] = (
-            capo_dlm.types.retention_interval_unit_values.deserialize_json(
+            capo_dlm.types.retention_interval_unit_values._deserialize_json(
                 data["IntervalUnit"]
             )
         )
@@ -81,7 +83,7 @@ def deserialize_json(data: dict) -> FastRestoreRule:
         import capo_dlm.types.availability_zone_list
 
         out["availability_zones"] = (
-            capo_dlm.types.availability_zone_list.deserialize_json(
+            capo_dlm.types.availability_zone_list._deserialize_json(
                 data["AvailabilityZones"]
             )
         )
@@ -89,7 +91,7 @@ def deserialize_json(data: dict) -> FastRestoreRule:
         import capo_dlm.types.availability_zone_id_list
 
         out["availability_zone_ids"] = (
-            capo_dlm.types.availability_zone_id_list.deserialize_json(
+            capo_dlm.types.availability_zone_id_list._deserialize_json(
                 data["AvailabilityZoneIds"]
             )
         )

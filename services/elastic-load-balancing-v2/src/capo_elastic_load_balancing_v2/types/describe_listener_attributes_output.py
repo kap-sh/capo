@@ -18,14 +18,14 @@ class DescribeListenerAttributesOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeListenerAttributesOutput:
+def _deserialize_query(el: Element) -> DescribeListenerAttributesOutput:
     out: DescribeListenerAttributesOutput = {}  # type: ignore[typeddict-item]
     child_attributes = el.find("Attributes")
     if child_attributes is not None:
         import capo_elastic_load_balancing_v2.types.listener_attributes
 
         out["attributes"] = (
-            capo_elastic_load_balancing_v2.types.listener_attributes.deserialize_query(
+            capo_elastic_load_balancing_v2.types.listener_attributes._deserialize_query(
                 child_attributes
             )
         )

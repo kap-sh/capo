@@ -11,9 +11,9 @@ AllowedStringListValuesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AllowedStringListValuesList) -> list:
+def _serialize_json(value: AllowedStringListValuesList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AllowedStringListValuesList:
+def _deserialize_json(data: list) -> AllowedStringListValuesList:
     return [item for item in data if item is not None]

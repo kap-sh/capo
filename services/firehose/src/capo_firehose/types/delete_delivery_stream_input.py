@@ -17,7 +17,7 @@ class DeleteDeliveryStreamInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteDeliveryStreamInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteDeliveryStreamInput) -> dict:
     out: dict = {}
     out["DeliveryStreamName"] = value["delivery_stream_name"]
     if "allow_force_delete" in value:

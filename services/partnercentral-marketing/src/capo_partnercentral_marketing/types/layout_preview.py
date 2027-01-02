@@ -22,13 +22,13 @@ class LayoutPreview(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LayoutPreview:
+def _deserialize_cbor(data: dict) -> LayoutPreview:
     out: LayoutPreview = {}  # type: ignore[typeddict-item]
     if data.get("Format") is not None:
         import capo_partnercentral_marketing.types.layout_format
 
         out["format"] = (
-            capo_partnercentral_marketing.types.layout_format.deserialize_cbor(
+            capo_partnercentral_marketing.types.layout_format._deserialize_cbor(
                 data["Format"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_cbor(data: dict) -> LayoutPreview:
         import capo_partnercentral_marketing.types.layout_page_type
 
         out["page_type"] = (
-            capo_partnercentral_marketing.types.layout_page_type.deserialize_cbor(
+            capo_partnercentral_marketing.types.layout_page_type._deserialize_cbor(
                 data["PageType"]
             )
         )

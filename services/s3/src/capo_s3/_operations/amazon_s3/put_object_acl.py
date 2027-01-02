@@ -51,7 +51,7 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "NoSuchKey":
-            raise capo_s3.errors.no_such_key.NoSuchKey.from_xml(
+            raise capo_s3.errors.no_such_key.NoSuchKey._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -63,7 +63,7 @@ def handle_response(
 ) -> capo_s3.types.put_object_acl_output.PutObjectAclOutput:
     out: capo_s3.types.put_object_acl_output.PutObjectAclOutput = {}  # type: ignore[typeddict-item]
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     return out
@@ -74,7 +74,7 @@ async def async_handle_response(
 ) -> capo_s3.types.put_object_acl_output.PutObjectAclOutput:
     out: capo_s3.types.put_object_acl_output.PutObjectAclOutput = {}  # type: ignore[typeddict-item]
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     return out
@@ -152,14 +152,14 @@ def build_request(
         params.append(("versionId", input_["version_id"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "acl" in input_:
-        headers["x-amz-acl"] = capo_s3.types.object_canned_acl.to_xml_text(
+        headers["x-amz-acl"] = capo_s3.types.object_canned_acl._to_xml_text(
             input_["acl"]
         )
     if "content_md5" in input_:
         headers["Content-MD5"] = input_["content_md5"]
     if "checksum_algorithm" in input_:
         headers["x-amz-sdk-checksum-algorithm"] = (
-            capo_s3.types.checksum_algorithm.to_xml_text(input_["checksum_algorithm"])
+            capo_s3.types.checksum_algorithm._to_xml_text(input_["checksum_algorithm"])
         )
     if "grant_full_control" in input_:
         headers["x-amz-grant-full-control"] = input_["grant_full_control"]
@@ -172,14 +172,14 @@ def build_request(
     if "grant_write_acp" in input_:
         headers["x-amz-grant-write-acp"] = input_["grant_write_acp"]
     if "request_payer" in input_:
-        headers["x-amz-request-payer"] = capo_s3.types.request_payer.to_xml_text(
+        headers["x-amz-request-payer"] = capo_s3.types.request_payer._to_xml_text(
             input_["request_payer"]
         )
     if "expected_bucket_owner" in input_:
         headers["x-amz-expected-bucket-owner"] = input_["expected_bucket_owner"]
     if "access_control_policy" in input_:
         payload_root = Element("_")
-        capo_s3.types.access_control_policy.serialize_xml(
+        capo_s3.types.access_control_policy._serialize_xml(
             input_["access_control_policy"], payload_root, "AccessControlPolicy"
         )
         body: bytes | None = tostring(payload_root[0])

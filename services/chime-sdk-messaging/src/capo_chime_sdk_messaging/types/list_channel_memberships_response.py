@@ -22,7 +22,7 @@ class ListChannelMembershipsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListChannelMembershipsResponse:
+def _deserialize_json(data: dict) -> ListChannelMembershipsResponse:
     out: ListChannelMembershipsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChannelArn") is not None:
         out["channel_arn"] = data["ChannelArn"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> ListChannelMembershipsResponse:
         import capo_chime_sdk_messaging.types.channel_membership_summary_list
 
         out["channel_memberships"] = (
-            capo_chime_sdk_messaging.types.channel_membership_summary_list.deserialize_json(
+            capo_chime_sdk_messaging.types.channel_membership_summary_list._deserialize_json(
                 data["ChannelMemberships"]
             )
         )
@@ -39,13 +39,13 @@ def deserialize_json(data: dict) -> ListChannelMembershipsResponse:
     return out
 
 
-def redact_sensitive(value: ListChannelMembershipsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListChannelMembershipsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "channel_memberships" in value:
         import capo_chime_sdk_messaging.types.channel_membership_summary_list
 
         out["channel_memberships"] = (
-            capo_chime_sdk_messaging.types.channel_membership_summary_list.redact_sensitive(
+            capo_chime_sdk_messaging.types.channel_membership_summary_list._redact_sensitive(
                 value["channel_memberships"]
             )
         )

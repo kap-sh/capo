@@ -31,14 +31,14 @@ class ListHookResultsInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ListHookResultsInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "target_type" in value:
         import capo_cloudformation.types.list_hook_results_target_type
 
-        capo_cloudformation.types.list_hook_results_target_type.serialize_query(
+        capo_cloudformation.types.list_hook_results_target_type._serialize_query(
             value["target_type"], pairs, f"{key_prefix}TargetType"
         )
     if "target_id" in value:
@@ -48,7 +48,7 @@ def serialize_query(
     if "status" in value:
         import capo_cloudformation.types.hook_status
 
-        capo_cloudformation.types.hook_status.serialize_query(
+        capo_cloudformation.types.hook_status._serialize_query(
             value["status"], pairs, f"{key_prefix}Status"
         )
     if "next_token" in value:
@@ -56,6 +56,6 @@ def serialize_query(
     if "hook_category" in value:
         import capo_cloudformation.types.hook_category
 
-        capo_cloudformation.types.hook_category.serialize_query(
+        capo_cloudformation.types.hook_category._serialize_query(
             value["hook_category"], pairs, f"{key_prefix}HookCategory"
         )

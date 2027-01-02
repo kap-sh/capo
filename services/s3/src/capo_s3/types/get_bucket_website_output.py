@@ -27,14 +27,14 @@ class GetBucketWebsiteOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetBucketWebsiteOutput:
+def _deserialize_xml(el: Element) -> GetBucketWebsiteOutput:
     out: GetBucketWebsiteOutput = {}  # type: ignore[typeddict-item]
     child_redirect_all_requests_to = el.find("RedirectAllRequestsTo")
     if child_redirect_all_requests_to is not None:
         import capo_s3.types.redirect_all_requests_to
 
         out["redirect_all_requests_to"] = (
-            capo_s3.types.redirect_all_requests_to.deserialize_xml(
+            capo_s3.types.redirect_all_requests_to._deserialize_xml(
                 child_redirect_all_requests_to
             )
         )
@@ -42,21 +42,21 @@ def deserialize_xml(el: Element) -> GetBucketWebsiteOutput:
     if child_index_document is not None:
         import capo_s3.types.index_document
 
-        out["index_document"] = capo_s3.types.index_document.deserialize_xml(
+        out["index_document"] = capo_s3.types.index_document._deserialize_xml(
             child_index_document
         )
     child_error_document = el.find("ErrorDocument")
     if child_error_document is not None:
         import capo_s3.types.error_document
 
-        out["error_document"] = capo_s3.types.error_document.deserialize_xml(
+        out["error_document"] = capo_s3.types.error_document._deserialize_xml(
             child_error_document
         )
     child_routing_rules = el.find("RoutingRules")
     if child_routing_rules is not None:
         import capo_s3.types.routing_rules
 
-        out["routing_rules"] = capo_s3.types.routing_rules.deserialize_xml(
+        out["routing_rules"] = capo_s3.types.routing_rules._deserialize_xml(
             child_routing_rules
         )
     return out

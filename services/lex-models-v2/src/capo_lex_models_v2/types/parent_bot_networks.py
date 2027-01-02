@@ -11,12 +11,12 @@ ParentBotNetworks: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ParentBotNetworks:
+def _deserialize_json(data: list) -> ParentBotNetworks:
     import capo_lex_models_v2.types.parent_bot_network
 
     out: ParentBotNetworks = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lex_models_v2.types.parent_bot_network.deserialize_json(item))
+        out.append(capo_lex_models_v2.types.parent_bot_network._deserialize_json(item))
     return out

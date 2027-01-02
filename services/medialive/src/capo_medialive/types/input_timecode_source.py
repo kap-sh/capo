@@ -10,9 +10,9 @@ InputTimecodeSource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputTimecodeSource) -> str:
+def _serialize_json(value: InputTimecodeSource) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InputTimecodeSource:
+def _deserialize_json(data: str) -> InputTimecodeSource:
     return cast(InputTimecodeSource, data)

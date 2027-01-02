@@ -11,9 +11,9 @@ HarnessAllowedTools: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessAllowedTools) -> list:
+def _serialize_json(value: HarnessAllowedTools) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> HarnessAllowedTools:
+def _deserialize_json(data: list) -> HarnessAllowedTools:
     return [item for item in data if item is not None]

@@ -25,30 +25,30 @@ class TextEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextEvent) -> dict:
+def _serialize_json(value: TextEvent) -> dict:
     out: dict = {}
     out["Text"] = value["text"]
     if "text_type" in value:
         import capo_polly.types.text_type
 
-        out["TextType"] = capo_polly.types.text_type.serialize_json(value["text_type"])
+        out["TextType"] = capo_polly.types.text_type._serialize_json(value["text_type"])
     if "flush_stream_configuration" in value:
         import capo_polly.types.flush_stream_configuration
 
         out["FlushStreamConfiguration"] = (
-            capo_polly.types.flush_stream_configuration.serialize_json(
+            capo_polly.types.flush_stream_configuration._serialize_json(
                 value["flush_stream_configuration"]
             )
         )
     return out
 
 
-def serialize_event_json(value: TextEvent) -> bytes:
+def _serialize_event_json(value: TextEvent) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
         ":event-type": "TextEvent",
         ":content-type": "application/json",
     }
     payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
+    payload = json.dumps(_serialize_json(value)).encode("utf-8")
     return Message(headers=headers, payload=payload).encode()

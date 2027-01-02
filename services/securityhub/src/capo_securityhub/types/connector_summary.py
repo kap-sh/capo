@@ -37,7 +37,7 @@ class ConnectorSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConnectorSummary:
+def _deserialize_json(data: dict) -> ConnectorSummary:
     out: ConnectorSummary = {}  # type: ignore[typeddict-item]
     if data.get("ConnectorArn") is not None:
         out["connector_arn"] = data["ConnectorArn"]
@@ -51,21 +51,21 @@ def deserialize_json(data: dict) -> ConnectorSummary:
         import capo_securityhub.types.provider_summary
 
         out["provider_summary"] = (
-            capo_securityhub.types.provider_summary.deserialize_json(
+            capo_securityhub.types.provider_summary._deserialize_json(
                 data["ProviderSummary"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["created_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["created_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("EnablementStatus") is not None:
         import capo_securityhub.types.enablement_status
 
         out["enablement_status"] = (
-            capo_securityhub.types.enablement_status.deserialize_json(
+            capo_securityhub.types.enablement_status._deserialize_json(
                 data["EnablementStatus"]
             )
         )

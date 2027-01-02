@@ -26,7 +26,7 @@ class LastRecorderStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LastRecorderStatus:
+def _deserialize_json(data: dict) -> LastRecorderStatus:
     out: LastRecorderStatus = {}  # type: ignore[typeddict-item]
     if data.get("JobStatusDetails") is not None:
         out["job_status_details"] = data["JobStatusDetails"]
@@ -34,21 +34,21 @@ def deserialize_json(data: dict) -> LastRecorderStatus:
         import capo_kinesis_video.types.timestamp
 
         out["last_collected_time"] = (
-            capo_kinesis_video.types.timestamp.deserialize_json(
+            capo_kinesis_video.types.timestamp._deserialize_json(
                 data["LastCollectedTime"]
             )
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_kinesis_video.types.timestamp
 
-        out["last_updated_time"] = capo_kinesis_video.types.timestamp.deserialize_json(
+        out["last_updated_time"] = capo_kinesis_video.types.timestamp._deserialize_json(
             data["LastUpdatedTime"]
         )
     if data.get("RecorderStatus") is not None:
         import capo_kinesis_video.types.recorder_status
 
         out["recorder_status"] = (
-            capo_kinesis_video.types.recorder_status.deserialize_json(
+            capo_kinesis_video.types.recorder_status._deserialize_json(
                 data["RecorderStatus"]
             )
         )

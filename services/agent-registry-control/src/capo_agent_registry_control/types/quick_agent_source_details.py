@@ -20,13 +20,13 @@ class QuickAgentSourceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuickAgentSourceDetails) -> dict:
+def _serialize_json(value: QuickAgentSourceDetails) -> dict:
     out: dict = {}
     if "created_at" in value:
         import capo_agent_registry_control.types.date_timestamp
 
         out["createdAt"] = (
-            capo_agent_registry_control.types.date_timestamp.serialize_json(
+            capo_agent_registry_control.types.date_timestamp._serialize_json(
                 value["created_at"]
             )
         )
@@ -34,20 +34,20 @@ def serialize_json(value: QuickAgentSourceDetails) -> dict:
         import capo_agent_registry_control.types.date_timestamp
 
         out["updatedAt"] = (
-            capo_agent_registry_control.types.date_timestamp.serialize_json(
+            capo_agent_registry_control.types.date_timestamp._serialize_json(
                 value["updated_at"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> QuickAgentSourceDetails:
+def _deserialize_json(data: dict) -> QuickAgentSourceDetails:
     out: QuickAgentSourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("createdAt") is not None:
         import capo_agent_registry_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_agent_registry_control.types.date_timestamp.deserialize_json(
+            capo_agent_registry_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> QuickAgentSourceDetails:
         import capo_agent_registry_control.types.date_timestamp
 
         out["updated_at"] = (
-            capo_agent_registry_control.types.date_timestamp.deserialize_json(
+            capo_agent_registry_control.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

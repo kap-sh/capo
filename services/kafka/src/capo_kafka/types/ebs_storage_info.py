@@ -21,13 +21,13 @@ class EBSStorageInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EBSStorageInfo) -> dict:
+def _serialize_json(value: EBSStorageInfo) -> dict:
     out: dict = {}
     if "provisioned_throughput" in value:
         import capo_kafka.types.provisioned_throughput
 
         out["provisionedThroughput"] = (
-            capo_kafka.types.provisioned_throughput.serialize_json(
+            capo_kafka.types.provisioned_throughput._serialize_json(
                 value["provisioned_throughput"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_json(value: EBSStorageInfo) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EBSStorageInfo:
+def _deserialize_json(data: dict) -> EBSStorageInfo:
     out: EBSStorageInfo = {}  # type: ignore[typeddict-item]
     if data.get("provisionedThroughput") is not None:
         import capo_kafka.types.provisioned_throughput
 
         out["provisioned_throughput"] = (
-            capo_kafka.types.provisioned_throughput.deserialize_json(
+            capo_kafka.types.provisioned_throughput._deserialize_json(
                 data["provisionedThroughput"]
             )
         )

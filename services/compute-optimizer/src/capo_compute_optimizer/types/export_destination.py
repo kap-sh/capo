@@ -14,13 +14,13 @@ class ExportDestination(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ExportDestination:
+def _deserialize_aws_json_1_0(data: dict) -> ExportDestination:
     out: ExportDestination = {}  # type: ignore[typeddict-item]
     if data.get("s3") is not None:
         import capo_compute_optimizer.types.s3_destination
 
         out["s3"] = (
-            capo_compute_optimizer.types.s3_destination.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.s3_destination._deserialize_aws_json_1_0(
                 data["s3"]
             )
         )
@@ -28,12 +28,12 @@ def deserialize_aws_json_1_0(data: dict) -> ExportDestination:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ExportDestination:
+def _deserialize_cbor(data: dict) -> ExportDestination:
     out: ExportDestination = {}  # type: ignore[typeddict-item]
     if data.get("s3") is not None:
         import capo_compute_optimizer.types.s3_destination
 
-        out["s3"] = capo_compute_optimizer.types.s3_destination.deserialize_cbor(
+        out["s3"] = capo_compute_optimizer.types.s3_destination._deserialize_cbor(
             data["s3"]
         )
     return out

@@ -30,7 +30,7 @@ class DescribeNetworkAclsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: DescribeNetworkAclsRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -43,12 +43,12 @@ def serialize_ec2_query(
     if "network_acl_ids" in value:
         import capo_ec2.types.network_acl_id_string_list
 
-        capo_ec2.types.network_acl_id_string_list.serialize_ec2_query(
+        capo_ec2.types.network_acl_id_string_list._serialize_ec2_query(
             value["network_acl_ids"], pairs, f"{key_prefix}NetworkAclId"
         )
     if "filters" in value:
         import capo_ec2.types.filter_list
 
-        capo_ec2.types.filter_list.serialize_ec2_query(
+        capo_ec2.types.filter_list._serialize_ec2_query(
             value["filters"], pairs, f"{key_prefix}Filter"
         )

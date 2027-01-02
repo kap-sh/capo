@@ -40,7 +40,7 @@ class GpuDeviceInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GpuDeviceInfo:
+def _deserialize_ec2_query(el: Element) -> GpuDeviceInfo:
     out: GpuDeviceInfo = {}  # type: ignore[typeddict-item]
     child_name = el.find("name")
     if child_name is not None:
@@ -61,7 +61,7 @@ def deserialize_ec2_query(el: Element) -> GpuDeviceInfo:
     if child_workloads is not None:
         import capo_ec2.types.workloads_list
 
-        out["workloads"] = capo_ec2.types.workloads_list.deserialize_ec2_query(
+        out["workloads"] = capo_ec2.types.workloads_list._deserialize_ec2_query(
             child_workloads
         )
     child_memory_info = el.find("memoryInfo")
@@ -69,7 +69,7 @@ def deserialize_ec2_query(el: Element) -> GpuDeviceInfo:
         import capo_ec2.types.gpu_device_memory_info
 
         out["memory_info"] = (
-            capo_ec2.types.gpu_device_memory_info.deserialize_ec2_query(
+            capo_ec2.types.gpu_device_memory_info._deserialize_ec2_query(
                 child_memory_info
             )
         )

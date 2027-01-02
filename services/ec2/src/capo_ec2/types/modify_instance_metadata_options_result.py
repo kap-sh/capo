@@ -21,7 +21,7 @@ class ModifyInstanceMetadataOptionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyInstanceMetadataOptionsResult:
+def _deserialize_ec2_query(el: Element) -> ModifyInstanceMetadataOptionsResult:
     out: ModifyInstanceMetadataOptionsResult = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")
     if child_instance_id is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> ModifyInstanceMetadataOptionsResult:
         import capo_ec2.types.instance_metadata_options_response
 
         out["instance_metadata_options"] = (
-            capo_ec2.types.instance_metadata_options_response.deserialize_ec2_query(
+            capo_ec2.types.instance_metadata_options_response._deserialize_ec2_query(
                 child_instance_metadata_options
             )
         )

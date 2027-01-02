@@ -16,21 +16,21 @@ class GetUpdateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetUpdateResponse:
+def _deserialize_json(data: dict) -> GetUpdateResponse:
     out: GetUpdateResponse = {}  # type: ignore[typeddict-item]
     if data.get("update") is not None:
         import capo_rtbfabric.types.update
 
-        out["update"] = capo_rtbfabric.types.update.deserialize_json(data["update"])
+        out["update"] = capo_rtbfabric.types.update._deserialize_json(data["update"])
     else:
         raise DeserializationError("GetUpdateResponse.update required")
     return out
 
 
-def redact_sensitive(value: GetUpdateResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetUpdateResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "update" in value:
         import capo_rtbfabric.types.update
 
-        out["update"] = capo_rtbfabric.types.update.redact_sensitive(value["update"])
+        out["update"] = capo_rtbfabric.types.update._redact_sensitive(value["update"])
     return out

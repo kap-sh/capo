@@ -40,7 +40,7 @@ TelephonyOutboundMode: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TelephonyOutboundMode) -> dict:
+def _serialize_json(value: TelephonyOutboundMode) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TelephonyOutboundMode: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -49,7 +49,7 @@ def serialize_json(value: TelephonyOutboundMode) -> dict:
         import capo_connectcampaignsv2.types.progressive_config
 
         return {
-            "progressive": capo_connectcampaignsv2.types.progressive_config.serialize_json(
+            "progressive": capo_connectcampaignsv2.types.progressive_config._serialize_json(
                 value["progressive"]
             )
         }
@@ -57,7 +57,7 @@ def serialize_json(value: TelephonyOutboundMode) -> dict:
         import capo_connectcampaignsv2.types.predictive_config
 
         return {
-            "predictive": capo_connectcampaignsv2.types.predictive_config.serialize_json(
+            "predictive": capo_connectcampaignsv2.types.predictive_config._serialize_json(
                 value["predictive"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_json(value: TelephonyOutboundMode) -> dict:
         import capo_connectcampaignsv2.types.agentless_config
 
         return {
-            "agentless": capo_connectcampaignsv2.types.agentless_config.serialize_json(
+            "agentless": capo_connectcampaignsv2.types.agentless_config._serialize_json(
                 value["agentless"]
             )
         }
@@ -73,7 +73,7 @@ def serialize_json(value: TelephonyOutboundMode) -> dict:
         import capo_connectcampaignsv2.types.preview_config
 
         return {
-            "preview": capo_connectcampaignsv2.types.preview_config.serialize_json(
+            "preview": capo_connectcampaignsv2.types.preview_config._serialize_json(
                 value["preview"]
             )
         }
@@ -81,12 +81,12 @@ def serialize_json(value: TelephonyOutboundMode) -> dict:
         raise SerializationError("TelephonyOutboundMode: no variant present")
 
 
-def deserialize_json(data: dict) -> TelephonyOutboundMode:
+def _deserialize_json(data: dict) -> TelephonyOutboundMode:
     if data.get("progressive") is not None:
         import capo_connectcampaignsv2.types.progressive_config
 
         return {
-            "progressive": capo_connectcampaignsv2.types.progressive_config.deserialize_json(
+            "progressive": capo_connectcampaignsv2.types.progressive_config._deserialize_json(
                 data["progressive"]
             )
         }
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> TelephonyOutboundMode:
         import capo_connectcampaignsv2.types.predictive_config
 
         return {
-            "predictive": capo_connectcampaignsv2.types.predictive_config.deserialize_json(
+            "predictive": capo_connectcampaignsv2.types.predictive_config._deserialize_json(
                 data["predictive"]
             )
         }
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> TelephonyOutboundMode:
         import capo_connectcampaignsv2.types.agentless_config
 
         return {
-            "agentless": capo_connectcampaignsv2.types.agentless_config.deserialize_json(
+            "agentless": capo_connectcampaignsv2.types.agentless_config._deserialize_json(
                 data["agentless"]
             )
         }
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> TelephonyOutboundMode:
         import capo_connectcampaignsv2.types.preview_config
 
         return {
-            "preview": capo_connectcampaignsv2.types.preview_config.deserialize_json(
+            "preview": capo_connectcampaignsv2.types.preview_config._deserialize_json(
                 data["preview"]
             )
         }

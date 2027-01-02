@@ -31,13 +31,13 @@ class ExportResourceSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportResourceSpecification) -> dict:
+def _serialize_json(value: ExportResourceSpecification) -> dict:
     out: dict = {}
     if "bot_export_specification" in value:
         import capo_lex_models_v2.types.bot_export_specification
 
         out["botExportSpecification"] = (
-            capo_lex_models_v2.types.bot_export_specification.serialize_json(
+            capo_lex_models_v2.types.bot_export_specification._serialize_json(
                 value["bot_export_specification"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: ExportResourceSpecification) -> dict:
         import capo_lex_models_v2.types.bot_locale_export_specification
 
         out["botLocaleExportSpecification"] = (
-            capo_lex_models_v2.types.bot_locale_export_specification.serialize_json(
+            capo_lex_models_v2.types.bot_locale_export_specification._serialize_json(
                 value["bot_locale_export_specification"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: ExportResourceSpecification) -> dict:
         import capo_lex_models_v2.types.custom_vocabulary_export_specification
 
         out["customVocabularyExportSpecification"] = (
-            capo_lex_models_v2.types.custom_vocabulary_export_specification.serialize_json(
+            capo_lex_models_v2.types.custom_vocabulary_export_specification._serialize_json(
                 value["custom_vocabulary_export_specification"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_json(value: ExportResourceSpecification) -> dict:
         import capo_lex_models_v2.types.test_set_export_specification
 
         out["testSetExportSpecification"] = (
-            capo_lex_models_v2.types.test_set_export_specification.serialize_json(
+            capo_lex_models_v2.types.test_set_export_specification._serialize_json(
                 value["test_set_export_specification"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ExportResourceSpecification:
+def _deserialize_json(data: dict) -> ExportResourceSpecification:
     out: ExportResourceSpecification = {}  # type: ignore[typeddict-item]
     if data.get("botExportSpecification") is not None:
         import capo_lex_models_v2.types.bot_export_specification
 
         out["bot_export_specification"] = (
-            capo_lex_models_v2.types.bot_export_specification.deserialize_json(
+            capo_lex_models_v2.types.bot_export_specification._deserialize_json(
                 data["botExportSpecification"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> ExportResourceSpecification:
         import capo_lex_models_v2.types.bot_locale_export_specification
 
         out["bot_locale_export_specification"] = (
-            capo_lex_models_v2.types.bot_locale_export_specification.deserialize_json(
+            capo_lex_models_v2.types.bot_locale_export_specification._deserialize_json(
                 data["botLocaleExportSpecification"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> ExportResourceSpecification:
         import capo_lex_models_v2.types.custom_vocabulary_export_specification
 
         out["custom_vocabulary_export_specification"] = (
-            capo_lex_models_v2.types.custom_vocabulary_export_specification.deserialize_json(
+            capo_lex_models_v2.types.custom_vocabulary_export_specification._deserialize_json(
                 data["customVocabularyExportSpecification"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> ExportResourceSpecification:
         import capo_lex_models_v2.types.test_set_export_specification
 
         out["test_set_export_specification"] = (
-            capo_lex_models_v2.types.test_set_export_specification.deserialize_json(
+            capo_lex_models_v2.types.test_set_export_specification._deserialize_json(
                 data["testSetExportSpecification"]
             )
         )

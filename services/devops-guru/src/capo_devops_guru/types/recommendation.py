@@ -42,7 +42,7 @@ class Recommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Recommendation:
+def _deserialize_json(data: dict) -> Recommendation:
     out: Recommendation = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> Recommendation:
         import capo_devops_guru.types.recommendation_related_events
 
         out["related_events"] = (
-            capo_devops_guru.types.recommendation_related_events.deserialize_json(
+            capo_devops_guru.types.recommendation_related_events._deserialize_json(
                 data["RelatedEvents"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> Recommendation:
         import capo_devops_guru.types.recommendation_related_anomalies
 
         out["related_anomalies"] = (
-            capo_devops_guru.types.recommendation_related_anomalies.deserialize_json(
+            capo_devops_guru.types.recommendation_related_anomalies._deserialize_json(
                 data["RelatedAnomalies"]
             )
         )

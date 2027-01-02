@@ -8,6 +8,6 @@ class SendEventResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SendEventResult:
+def _deserialize_aws_json_1_1(data: dict) -> SendEventResult:
     out: SendEventResult = {}  # type: ignore[typeddict-item]
     return out

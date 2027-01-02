@@ -8,6 +8,6 @@ class RegisteredUserQuickChatEmbeddingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisteredUserQuickChatEmbeddingConfiguration) -> dict:
+def _serialize_json(value: RegisteredUserQuickChatEmbeddingConfiguration) -> dict:
     out: dict = {}
     return out

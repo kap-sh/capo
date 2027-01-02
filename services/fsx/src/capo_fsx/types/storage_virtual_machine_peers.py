@@ -11,7 +11,7 @@ StorageVirtualMachinePeers: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> StorageVirtualMachinePeers:
+def _deserialize_aws_json_1_1(data: list) -> StorageVirtualMachinePeers:
     import capo_fsx.types.storage_virtual_machine_peer
 
     out: StorageVirtualMachinePeers = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> StorageVirtualMachinePeers:
         if item is None:
             continue
         out.append(
-            capo_fsx.types.storage_virtual_machine_peer.deserialize_aws_json_1_1(item)
+            capo_fsx.types.storage_virtual_machine_peer._deserialize_aws_json_1_1(item)
         )
     return out

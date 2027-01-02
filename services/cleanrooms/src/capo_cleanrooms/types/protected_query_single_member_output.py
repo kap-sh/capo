@@ -14,7 +14,7 @@ class ProtectedQuerySingleMemberOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProtectedQuerySingleMemberOutput:
+def _deserialize_json(data: dict) -> ProtectedQuerySingleMemberOutput:
     out: ProtectedQuerySingleMemberOutput = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]

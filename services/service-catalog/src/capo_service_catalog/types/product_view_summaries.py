@@ -11,7 +11,7 @@ ProductViewSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ProductViewSummaries:
+def _deserialize_aws_json_1_1(data: list) -> ProductViewSummaries:
     import capo_service_catalog.types.product_view_summary
 
     out: ProductViewSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ProductViewSummaries:
         if item is None:
             continue
         out.append(
-            capo_service_catalog.types.product_view_summary.deserialize_aws_json_1_1(
+            capo_service_catalog.types.product_view_summary._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> ProductViewSummaries:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ProductViewSummaries:
+def _deserialize_cbor(data: list) -> ProductViewSummaries:
     import capo_service_catalog.types.product_view_summary
 
     out: ProductViewSummaries = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> ProductViewSummaries:
         if item is None:
             continue
         out.append(
-            capo_service_catalog.types.product_view_summary.deserialize_cbor(item)
+            capo_service_catalog.types.product_view_summary._deserialize_cbor(item)
         )
     return out

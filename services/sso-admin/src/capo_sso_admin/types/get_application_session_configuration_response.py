@@ -16,13 +16,13 @@ class GetApplicationSessionConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetApplicationSessionConfigurationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetApplicationSessionConfigurationResponse:
     out: GetApplicationSessionConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserBackgroundSessionApplicationStatus") is not None:
         import capo_sso_admin.types.user_background_session_application_status
 
         out["user_background_session_application_status"] = (
-            capo_sso_admin.types.user_background_session_application_status.deserialize_aws_json_1_1(
+            capo_sso_admin.types.user_background_session_application_status._deserialize_aws_json_1_1(
                 data["UserBackgroundSessionApplicationStatus"]
             )
         )

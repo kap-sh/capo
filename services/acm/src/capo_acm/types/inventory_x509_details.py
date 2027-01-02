@@ -37,7 +37,7 @@ class InventoryX509Details(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InventoryX509Details:
+def _deserialize_aws_json_1_1(data: dict) -> InventoryX509Details:
     out: InventoryX509Details = {}  # type: ignore[typeddict-item]
     if data.get("Issuer") is not None:
         out["issuer"] = data["Issuer"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryX509Details:
     if data.get("NotBefore") is not None:
         import capo_acm.types._prelude.timestamp
 
-        out["not_before"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+        out["not_before"] = capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
             data["NotBefore"]
         )
     else:
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryX509Details:
     if data.get("NotAfter") is not None:
         import capo_acm.types._prelude.timestamp
 
-        out["not_after"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+        out["not_after"] = capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
             data["NotAfter"]
         )
     else:
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryX509Details:
         import capo_acm.types.subject_alternative_name_list
 
         out["subject_alternative_names"] = (
-            capo_acm.types.subject_alternative_name_list.deserialize_aws_json_1_1(
+            capo_acm.types.subject_alternative_name_list._deserialize_aws_json_1_1(
                 data["SubjectAlternativeNames"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryX509Details:
         import capo_acm.types.inventory_key_algorithm
 
         out["key_algorithm"] = (
-            capo_acm.types.inventory_key_algorithm.deserialize_aws_json_1_1(
+            capo_acm.types.inventory_key_algorithm._deserialize_aws_json_1_1(
                 data["KeyAlgorithm"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryX509Details:
     if data.get("IssuanceType") is not None:
         import capo_acm.types.issuance_type
 
-        out["issuance_type"] = capo_acm.types.issuance_type.deserialize_aws_json_1_1(
+        out["issuance_type"] = capo_acm.types.issuance_type._deserialize_aws_json_1_1(
             data["IssuanceType"]
         )
     else:

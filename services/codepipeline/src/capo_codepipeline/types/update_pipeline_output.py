@@ -16,13 +16,13 @@ class UpdatePipelineOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdatePipelineOutput:
+def _deserialize_aws_json_1_1(data: dict) -> UpdatePipelineOutput:
     out: UpdatePipelineOutput = {}  # type: ignore[typeddict-item]
     if data.get("pipeline") is not None:
         import capo_codepipeline.types.pipeline_declaration
 
         out["pipeline"] = (
-            capo_codepipeline.types.pipeline_declaration.deserialize_aws_json_1_1(
+            capo_codepipeline.types.pipeline_declaration._deserialize_aws_json_1_1(
                 data["pipeline"]
             )
         )
@@ -30,12 +30,14 @@ def deserialize_aws_json_1_1(data: dict) -> UpdatePipelineOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdatePipelineOutput:
+def _deserialize_cbor(data: dict) -> UpdatePipelineOutput:
     out: UpdatePipelineOutput = {}  # type: ignore[typeddict-item]
     if data.get("pipeline") is not None:
         import capo_codepipeline.types.pipeline_declaration
 
-        out["pipeline"] = capo_codepipeline.types.pipeline_declaration.deserialize_cbor(
-            data["pipeline"]
+        out["pipeline"] = (
+            capo_codepipeline.types.pipeline_declaration._deserialize_cbor(
+                data["pipeline"]
+            )
         )
     return out

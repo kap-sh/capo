@@ -9,14 +9,14 @@ class DataRecoveryTargets(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataRecoveryTargets) -> dict:
+def _serialize_json(value: DataRecoveryTargets) -> dict:
     out: dict = {}
     if "time_between_backups_in_minutes" in value:
         out["timeBetweenBackupsInMinutes"] = value["time_between_backups_in_minutes"]
     return out
 
 
-def deserialize_json(data: dict) -> DataRecoveryTargets:
+def _deserialize_json(data: dict) -> DataRecoveryTargets:
     out: DataRecoveryTargets = {}  # type: ignore[typeddict-item]
     if data.get("timeBetweenBackupsInMinutes") is not None:
         out["time_between_backups_in_minutes"] = data["timeBetweenBackupsInMinutes"]

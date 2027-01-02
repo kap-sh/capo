@@ -9,12 +9,12 @@ Metadata: TypeAlias = list["capo_rds_data.types.column_metadata.ColumnMetadata"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Metadata:
+def _deserialize_json(data: list) -> Metadata:
     import capo_rds_data.types.column_metadata
 
     out: Metadata = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_rds_data.types.column_metadata.deserialize_json(item))
+        out.append(capo_rds_data.types.column_metadata._deserialize_json(item))
     return out

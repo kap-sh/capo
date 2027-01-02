@@ -26,7 +26,7 @@ class CreateFleetAdvisorCollectorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateFleetAdvisorCollectorResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateFleetAdvisorCollectorResponse:
     out: CreateFleetAdvisorCollectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("CollectorReferencedId") is not None:
         out["collector_referenced_id"] = data["CollectorReferencedId"]

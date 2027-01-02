@@ -26,13 +26,13 @@ class DimensionField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DimensionField) -> dict:
+def _serialize_json(value: DimensionField) -> dict:
     out: dict = {}
     if "numerical_dimension_field" in value:
         import capo_quicksight.types.numerical_dimension_field
 
         out["NumericalDimensionField"] = (
-            capo_quicksight.types.numerical_dimension_field.serialize_json(
+            capo_quicksight.types.numerical_dimension_field._serialize_json(
                 value["numerical_dimension_field"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: DimensionField) -> dict:
         import capo_quicksight.types.categorical_dimension_field
 
         out["CategoricalDimensionField"] = (
-            capo_quicksight.types.categorical_dimension_field.serialize_json(
+            capo_quicksight.types.categorical_dimension_field._serialize_json(
                 value["categorical_dimension_field"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: DimensionField) -> dict:
         import capo_quicksight.types.date_dimension_field
 
         out["DateDimensionField"] = (
-            capo_quicksight.types.date_dimension_field.serialize_json(
+            capo_quicksight.types.date_dimension_field._serialize_json(
                 value["date_dimension_field"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DimensionField:
+def _deserialize_json(data: dict) -> DimensionField:
     out: DimensionField = {}  # type: ignore[typeddict-item]
     if data.get("NumericalDimensionField") is not None:
         import capo_quicksight.types.numerical_dimension_field
 
         out["numerical_dimension_field"] = (
-            capo_quicksight.types.numerical_dimension_field.deserialize_json(
+            capo_quicksight.types.numerical_dimension_field._deserialize_json(
                 data["NumericalDimensionField"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> DimensionField:
         import capo_quicksight.types.categorical_dimension_field
 
         out["categorical_dimension_field"] = (
-            capo_quicksight.types.categorical_dimension_field.deserialize_json(
+            capo_quicksight.types.categorical_dimension_field._deserialize_json(
                 data["CategoricalDimensionField"]
             )
         )
@@ -77,20 +77,20 @@ def deserialize_json(data: dict) -> DimensionField:
         import capo_quicksight.types.date_dimension_field
 
         out["date_dimension_field"] = (
-            capo_quicksight.types.date_dimension_field.deserialize_json(
+            capo_quicksight.types.date_dimension_field._deserialize_json(
                 data["DateDimensionField"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DimensionField) -> dict[str, Any]:
+def _redact_sensitive(value: DimensionField) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "numerical_dimension_field" in value:
         import capo_quicksight.types.numerical_dimension_field
 
         out["numerical_dimension_field"] = (
-            capo_quicksight.types.numerical_dimension_field.redact_sensitive(
+            capo_quicksight.types.numerical_dimension_field._redact_sensitive(
                 value["numerical_dimension_field"]
             )
         )
@@ -98,7 +98,7 @@ def redact_sensitive(value: DimensionField) -> dict[str, Any]:
         import capo_quicksight.types.categorical_dimension_field
 
         out["categorical_dimension_field"] = (
-            capo_quicksight.types.categorical_dimension_field.redact_sensitive(
+            capo_quicksight.types.categorical_dimension_field._redact_sensitive(
                 value["categorical_dimension_field"]
             )
         )
@@ -106,7 +106,7 @@ def redact_sensitive(value: DimensionField) -> dict[str, Any]:
         import capo_quicksight.types.date_dimension_field
 
         out["date_dimension_field"] = (
-            capo_quicksight.types.date_dimension_field.redact_sensitive(
+            capo_quicksight.types.date_dimension_field._redact_sensitive(
                 value["date_dimension_field"]
             )
         )

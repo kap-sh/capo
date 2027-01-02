@@ -37,11 +37,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBInstanceNotFound":
-            raise capo_rds.errors.db_instance_not_found_fault.DBInstanceNotFoundFault.from_query(
+            raise capo_rds.errors.db_instance_not_found_fault.DBInstanceNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBInstanceState":
-            raise capo_rds.errors.invalid_db_instance_state_fault.InvalidDBInstanceStateFault.from_query(
+            raise capo_rds.errors.invalid_db_instance_state_fault.InvalidDBInstanceStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -54,7 +54,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("PromoteReadReplicaResult")
     out: capo_rds.types.promote_read_replica_result.PromoteReadReplicaResult = (
-        capo_rds.types.promote_read_replica_result.deserialize_query(
+        capo_rds.types.promote_read_replica_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -67,7 +67,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("PromoteReadReplicaResult")
     out: capo_rds.types.promote_read_replica_result.PromoteReadReplicaResult = (
-        capo_rds.types.promote_read_replica_result.deserialize_query(
+        capo_rds.types.promote_read_replica_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -120,7 +120,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "PromoteReadReplica"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.promote_read_replica_message.serialize_query(input_, pairs, "")
+    capo_rds.types.promote_read_replica_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

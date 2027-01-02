@@ -11,20 +11,20 @@ AutomatedReasoningPolicyDefinitionTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyDefinitionTypeList) -> list:
+def _serialize_json(value: AutomatedReasoningPolicyDefinitionTypeList) -> list:
     import capo_bedrock.types.automated_reasoning_policy_definition_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock.types.automated_reasoning_policy_definition_type.serialize_json(
+            capo_bedrock.types.automated_reasoning_policy_definition_type._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AutomatedReasoningPolicyDefinitionTypeList:
+def _deserialize_json(data: list) -> AutomatedReasoningPolicyDefinitionTypeList:
     import capo_bedrock.types.automated_reasoning_policy_definition_type
 
     out: AutomatedReasoningPolicyDefinitionTypeList = []
@@ -32,18 +32,18 @@ def deserialize_json(data: list) -> AutomatedReasoningPolicyDefinitionTypeList:
         if item is None:
             continue
         out.append(
-            capo_bedrock.types.automated_reasoning_policy_definition_type.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_definition_type._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningPolicyDefinitionTypeList) -> list[Any]:
+def _redact_sensitive(value: AutomatedReasoningPolicyDefinitionTypeList) -> list[Any]:
     import capo_bedrock.types.automated_reasoning_policy_definition_type
 
     return [
-        capo_bedrock.types.automated_reasoning_policy_definition_type.redact_sensitive(
+        capo_bedrock.types.automated_reasoning_policy_definition_type._redact_sensitive(
             item
         )
         for item in value

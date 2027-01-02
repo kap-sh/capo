@@ -9,9 +9,9 @@ CisSecurityLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CisSecurityLevel) -> str:
+def _serialize_json(value: CisSecurityLevel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CisSecurityLevel:
+def _deserialize_json(data: str) -> CisSecurityLevel:
     return cast(CisSecurityLevel, data)

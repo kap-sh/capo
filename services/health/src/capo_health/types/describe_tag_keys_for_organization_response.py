@@ -16,13 +16,13 @@ class DescribeTagKeysForOrganizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeTagKeysForOrganizationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeTagKeysForOrganizationResponse:
     out: DescribeTagKeysForOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("keys") is not None:
         import capo_health.types.organization_tag_key_list
 
         out["keys"] = (
-            capo_health.types.organization_tag_key_list.deserialize_aws_json_1_1(
+            capo_health.types.organization_tag_key_list._deserialize_aws_json_1_1(
                 data["keys"]
             )
         )
@@ -30,12 +30,12 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTagKeysForOrganizationRespon
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeTagKeysForOrganizationResponse:
+def _deserialize_cbor(data: dict) -> DescribeTagKeysForOrganizationResponse:
     out: DescribeTagKeysForOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("keys") is not None:
         import capo_health.types.organization_tag_key_list
 
-        out["keys"] = capo_health.types.organization_tag_key_list.deserialize_cbor(
+        out["keys"] = capo_health.types.organization_tag_key_list._deserialize_cbor(
             data["keys"]
         )
     return out

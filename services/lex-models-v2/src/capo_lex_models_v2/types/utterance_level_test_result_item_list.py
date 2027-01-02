@@ -11,7 +11,7 @@ UtteranceLevelTestResultItemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UtteranceLevelTestResultItemList:
+def _deserialize_json(data: list) -> UtteranceLevelTestResultItemList:
     import capo_lex_models_v2.types.utterance_level_test_result_item
 
     out: UtteranceLevelTestResultItemList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> UtteranceLevelTestResultItemList:
         if item is None:
             continue
         out.append(
-            capo_lex_models_v2.types.utterance_level_test_result_item.deserialize_json(
+            capo_lex_models_v2.types.utterance_level_test_result_item._deserialize_json(
                 item
             )
         )

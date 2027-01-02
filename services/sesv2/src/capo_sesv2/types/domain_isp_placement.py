@@ -24,7 +24,7 @@ class DomainIspPlacement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DomainIspPlacement:
+def _deserialize_json(data: dict) -> DomainIspPlacement:
     out: DomainIspPlacement = {}  # type: ignore[typeddict-item]
     if data.get("IspName") is not None:
         out["isp_name"] = data["IspName"]

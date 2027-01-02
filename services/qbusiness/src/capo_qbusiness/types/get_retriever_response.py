@@ -41,7 +41,7 @@ class GetRetrieverResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRetrieverResponse:
+def _deserialize_json(data: dict) -> GetRetrieverResponse:
     out: GetRetrieverResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:
         out["application_id"] = data["applicationId"]
@@ -52,11 +52,13 @@ def deserialize_json(data: dict) -> GetRetrieverResponse:
     if data.get("type") is not None:
         import capo_qbusiness.types.retriever_type
 
-        out["type"] = capo_qbusiness.types.retriever_type.deserialize_json(data["type"])
+        out["type"] = capo_qbusiness.types.retriever_type._deserialize_json(
+            data["type"]
+        )
     if data.get("status") is not None:
         import capo_qbusiness.types.retriever_status
 
-        out["status"] = capo_qbusiness.types.retriever_status.deserialize_json(
+        out["status"] = capo_qbusiness.types.retriever_status._deserialize_json(
             data["status"]
         )
     if data.get("displayName") is not None:
@@ -65,7 +67,7 @@ def deserialize_json(data: dict) -> GetRetrieverResponse:
         import capo_qbusiness.types.retriever_configuration
 
         out["configuration"] = (
-            capo_qbusiness.types.retriever_configuration.deserialize_json(
+            capo_qbusiness.types.retriever_configuration._deserialize_json(
                 data["configuration"]
             )
         )
@@ -74,13 +76,13 @@ def deserialize_json(data: dict) -> GetRetrieverResponse:
     if data.get("createdAt") is not None:
         import capo_qbusiness.types.timestamp
 
-        out["created_at"] = capo_qbusiness.types.timestamp.deserialize_json(
+        out["created_at"] = capo_qbusiness.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_qbusiness.types.timestamp
 
-        out["updated_at"] = capo_qbusiness.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_qbusiness.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     return out

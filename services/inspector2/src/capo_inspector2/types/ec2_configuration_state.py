@@ -21,13 +21,13 @@ class Ec2ConfigurationState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Ec2ConfigurationState:
+def _deserialize_json(data: dict) -> Ec2ConfigurationState:
     out: Ec2ConfigurationState = {}  # type: ignore[typeddict-item]
     if data.get("scanModeState") is not None:
         import capo_inspector2.types.ec2_scan_mode_state
 
         out["scan_mode_state"] = (
-            capo_inspector2.types.ec2_scan_mode_state.deserialize_json(
+            capo_inspector2.types.ec2_scan_mode_state._deserialize_json(
                 data["scanModeState"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> Ec2ConfigurationState:
         import capo_inspector2.types.vm_scanner_state
 
         out["vm_scanner_state"] = (
-            capo_inspector2.types.vm_scanner_state.deserialize_json(
+            capo_inspector2.types.vm_scanner_state._deserialize_json(
                 data["vmScannerState"]
             )
         )

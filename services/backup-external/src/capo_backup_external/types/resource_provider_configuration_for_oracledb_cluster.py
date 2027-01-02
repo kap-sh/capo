@@ -16,7 +16,7 @@ class ResourceProviderConfigurationForOracledbCluster(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceProviderConfigurationForOracledbCluster) -> dict:
+def _serialize_json(value: ResourceProviderConfigurationForOracledbCluster) -> dict:
     out: dict = {}
     if "alternative_endpoint" in value:
         out["AlternativeEndpoint"] = value["alternative_endpoint"]
@@ -24,7 +24,7 @@ def serialize_json(value: ResourceProviderConfigurationForOracledbCluster) -> di
     return out
 
 
-def deserialize_json(data: dict) -> ResourceProviderConfigurationForOracledbCluster:
+def _deserialize_json(data: dict) -> ResourceProviderConfigurationForOracledbCluster:
     out: ResourceProviderConfigurationForOracledbCluster = {}  # type: ignore[typeddict-item]
     if data.get("AlternativeEndpoint") is not None:
         out["alternative_endpoint"] = data["AlternativeEndpoint"]

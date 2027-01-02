@@ -19,7 +19,7 @@ class ListDataTransformationProfileVersionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> ListDataTransformationProfileVersionsResponse:
     out: ListDataTransformationProfileVersionsResponse = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(
         import capo_healthlake.types.data_transformation_profile_version_summary_list
 
         out["items"] = (
-            capo_healthlake.types.data_transformation_profile_version_summary_list.deserialize_aws_json_1_0(
+            capo_healthlake.types.data_transformation_profile_version_summary_list._deserialize_aws_json_1_0(
                 data["Items"]
             )
         )

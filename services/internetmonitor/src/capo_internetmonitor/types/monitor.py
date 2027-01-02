@@ -25,7 +25,7 @@ class Monitor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Monitor:
+def _deserialize_json(data: dict) -> Monitor:
     out: Monitor = {}  # type: ignore[typeddict-item]
     if data.get("MonitorName") is not None:
         out["monitor_name"] = data["MonitorName"]

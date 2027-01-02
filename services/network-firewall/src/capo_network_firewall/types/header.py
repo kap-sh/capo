@@ -30,12 +30,12 @@ class Header(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Header) -> dict:
+def _serialize_aws_json_1_0(value: Header) -> dict:
     out: dict = {}
     import capo_network_firewall.types.stateful_rule_protocol
 
     out["Protocol"] = (
-        capo_network_firewall.types.stateful_rule_protocol.serialize_aws_json_1_0(
+        capo_network_firewall.types.stateful_rule_protocol._serialize_aws_json_1_0(
             value["protocol"]
         )
     )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_0(value: Header) -> dict:
     import capo_network_firewall.types.stateful_rule_direction
 
     out["Direction"] = (
-        capo_network_firewall.types.stateful_rule_direction.serialize_aws_json_1_0(
+        capo_network_firewall.types.stateful_rule_direction._serialize_aws_json_1_0(
             value["direction"]
         )
     )
@@ -53,13 +53,13 @@ def serialize_aws_json_1_0(value: Header) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Header:
+def _deserialize_aws_json_1_0(data: dict) -> Header:
     out: Header = {}  # type: ignore[typeddict-item]
     if data.get("Protocol") is not None:
         import capo_network_firewall.types.stateful_rule_protocol
 
         out["protocol"] = (
-            capo_network_firewall.types.stateful_rule_protocol.deserialize_aws_json_1_0(
+            capo_network_firewall.types.stateful_rule_protocol._deserialize_aws_json_1_0(
                 data["Protocol"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_0(data: dict) -> Header:
         import capo_network_firewall.types.stateful_rule_direction
 
         out["direction"] = (
-            capo_network_firewall.types.stateful_rule_direction.deserialize_aws_json_1_0(
+            capo_network_firewall.types.stateful_rule_direction._deserialize_aws_json_1_0(
                 data["Direction"]
             )
         )
@@ -105,19 +105,21 @@ def deserialize_aws_json_1_0(data: dict) -> Header:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Header) -> dict:
+def _serialize_cbor(value: Header) -> dict:
     out: dict = {}
     import capo_network_firewall.types.stateful_rule_protocol
 
-    out["Protocol"] = capo_network_firewall.types.stateful_rule_protocol.serialize_cbor(
-        value["protocol"]
+    out["Protocol"] = (
+        capo_network_firewall.types.stateful_rule_protocol._serialize_cbor(
+            value["protocol"]
+        )
     )
     out["Source"] = value["source"]
     out["SourcePort"] = value["source_port"]
     import capo_network_firewall.types.stateful_rule_direction
 
     out["Direction"] = (
-        capo_network_firewall.types.stateful_rule_direction.serialize_cbor(
+        capo_network_firewall.types.stateful_rule_direction._serialize_cbor(
             value["direction"]
         )
     )
@@ -126,13 +128,13 @@ def serialize_cbor(value: Header) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> Header:
+def _deserialize_cbor(data: dict) -> Header:
     out: Header = {}  # type: ignore[typeddict-item]
     if data.get("Protocol") is not None:
         import capo_network_firewall.types.stateful_rule_protocol
 
         out["protocol"] = (
-            capo_network_firewall.types.stateful_rule_protocol.deserialize_cbor(
+            capo_network_firewall.types.stateful_rule_protocol._deserialize_cbor(
                 data["Protocol"]
             )
         )
@@ -155,7 +157,7 @@ def deserialize_cbor(data: dict) -> Header:
         import capo_network_firewall.types.stateful_rule_direction
 
         out["direction"] = (
-            capo_network_firewall.types.stateful_rule_direction.deserialize_cbor(
+            capo_network_firewall.types.stateful_rule_direction._deserialize_cbor(
                 data["Direction"]
             )
         )

@@ -38,7 +38,7 @@ class OdbPeeringConnection(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> OdbPeeringConnection:
+def _deserialize_aws_json_1_0(data: dict) -> OdbPeeringConnection:
     out: OdbPeeringConnection = {}  # type: ignore[typeddict-item]
     if data.get("odbPeeringConnectionId") is not None:
         out["odb_peering_connection_id"] = data["odbPeeringConnectionId"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> OdbPeeringConnection:
     if data.get("status") is not None:
         import capo_odb.types.resource_status
 
-        out["status"] = capo_odb.types.resource_status.deserialize_aws_json_1_0(
+        out["status"] = capo_odb.types.resource_status._deserialize_aws_json_1_0(
             data["status"]
         )
     if data.get("statusReason") is not None:
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_0(data: dict) -> OdbPeeringConnection:
         import capo_odb.types.peered_cidr_list
 
         out["peer_network_cidrs"] = (
-            capo_odb.types.peered_cidr_list.deserialize_aws_json_1_0(
+            capo_odb.types.peered_cidr_list._deserialize_aws_json_1_0(
                 data["peerNetworkCidrs"]
             )
         )

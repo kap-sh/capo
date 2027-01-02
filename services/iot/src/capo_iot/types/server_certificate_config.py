@@ -22,7 +22,7 @@ class ServerCertificateConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServerCertificateConfig) -> dict:
+def _serialize_json(value: ServerCertificateConfig) -> dict:
     out: dict = {}
     if "enable_ocsp_check" in value:
         out["enableOCSPCheck"] = value["enable_ocsp_check"]
@@ -33,7 +33,7 @@ def serialize_json(value: ServerCertificateConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ServerCertificateConfig:
+def _deserialize_json(data: dict) -> ServerCertificateConfig:
     out: ServerCertificateConfig = {}  # type: ignore[typeddict-item]
     if data.get("enableOCSPCheck") is not None:
         out["enable_ocsp_check"] = data["enableOCSPCheck"]

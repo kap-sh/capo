@@ -19,7 +19,7 @@ class PutChannelExpirationSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutChannelExpirationSettingsResponse:
+def _deserialize_json(data: dict) -> PutChannelExpirationSettingsResponse:
     out: PutChannelExpirationSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChannelArn") is not None:
         out["channel_arn"] = data["ChannelArn"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> PutChannelExpirationSettingsResponse:
         import capo_chime_sdk_messaging.types.expiration_settings
 
         out["expiration_settings"] = (
-            capo_chime_sdk_messaging.types.expiration_settings.deserialize_json(
+            capo_chime_sdk_messaging.types.expiration_settings._deserialize_json(
                 data["ExpirationSettings"]
             )
         )

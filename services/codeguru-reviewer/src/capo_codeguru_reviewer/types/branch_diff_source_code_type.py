@@ -16,14 +16,14 @@ class BranchDiffSourceCodeType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BranchDiffSourceCodeType) -> dict:
+def _serialize_json(value: BranchDiffSourceCodeType) -> dict:
     out: dict = {}
     out["SourceBranchName"] = value["source_branch_name"]
     out["DestinationBranchName"] = value["destination_branch_name"]
     return out
 
 
-def deserialize_json(data: dict) -> BranchDiffSourceCodeType:
+def _deserialize_json(data: dict) -> BranchDiffSourceCodeType:
     out: BranchDiffSourceCodeType = {}  # type: ignore[typeddict-item]
     if data.get("SourceBranchName") is not None:
         out["source_branch_name"] = data["SourceBranchName"]

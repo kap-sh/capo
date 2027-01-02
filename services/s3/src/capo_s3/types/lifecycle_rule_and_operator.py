@@ -29,14 +29,14 @@ class LifecycleRuleAndOperator(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: LifecycleRuleAndOperator, parent: Element, tag: str) -> None:
+def _serialize_xml(value: LifecycleRuleAndOperator, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "prefix" in value:
         SubElement(el, "Prefix").text = str(value["prefix"])
     if "tags" in value:
         import capo_s3.types.tag_set
 
-        capo_s3.types.tag_set.serialize_xml_flat(value["tags"], el, "Tag")
+        capo_s3.types.tag_set._serialize_xml_flat(value["tags"], el, "Tag")
     if "object_size_greater_than" in value:
         SubElement(el, "ObjectSizeGreaterThan").text = str(
             value["object_size_greater_than"]
@@ -45,7 +45,7 @@ def serialize_xml(value: LifecycleRuleAndOperator, parent: Element, tag: str) ->
         SubElement(el, "ObjectSizeLessThan").text = str(value["object_size_less_than"])
 
 
-def deserialize_xml(el: Element) -> LifecycleRuleAndOperator:
+def _deserialize_xml(el: Element) -> LifecycleRuleAndOperator:
     out: LifecycleRuleAndOperator = {}  # type: ignore[typeddict-item]
     child_prefix = el.find("Prefix")
     if child_prefix is not None:
@@ -53,7 +53,7 @@ def deserialize_xml(el: Element) -> LifecycleRuleAndOperator:
     if el.find("Tag") is not None:
         import capo_s3.types.tag_set
 
-        out["tags"] = capo_s3.types.tag_set.deserialize_xml_flat(el, "Tag")
+        out["tags"] = capo_s3.types.tag_set._deserialize_xml_flat(el, "Tag")
     child_object_size_greater_than = el.find("ObjectSizeGreaterThan")
     if child_object_size_greater_than is not None:
         out["object_size_greater_than"] = int(child_object_size_greater_than.text or "")

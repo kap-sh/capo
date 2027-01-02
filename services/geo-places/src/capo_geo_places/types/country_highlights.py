@@ -16,35 +16,35 @@ class CountryHighlights(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CountryHighlights:
+def _deserialize_json(data: dict) -> CountryHighlights:
     out: CountryHighlights = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         import capo_geo_places.types.highlight_list
 
-        out["code"] = capo_geo_places.types.highlight_list.deserialize_json(
+        out["code"] = capo_geo_places.types.highlight_list._deserialize_json(
             data["Code"]
         )
     if data.get("Name") is not None:
         import capo_geo_places.types.highlight_list
 
-        out["name"] = capo_geo_places.types.highlight_list.deserialize_json(
+        out["name"] = capo_geo_places.types.highlight_list._deserialize_json(
             data["Name"]
         )
     return out
 
 
-def redact_sensitive(value: CountryHighlights) -> dict[str, Any]:
+def _redact_sensitive(value: CountryHighlights) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "code" in value:
         import capo_geo_places.types.highlight_list
 
-        out["code"] = capo_geo_places.types.highlight_list.redact_sensitive(
+        out["code"] = capo_geo_places.types.highlight_list._redact_sensitive(
             value["code"]
         )
     if "name" in value:
         import capo_geo_places.types.highlight_list
 
-        out["name"] = capo_geo_places.types.highlight_list.redact_sensitive(
+        out["name"] = capo_geo_places.types.highlight_list._redact_sensitive(
             value["name"]
         )
     return out

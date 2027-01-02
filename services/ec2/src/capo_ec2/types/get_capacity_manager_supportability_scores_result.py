@@ -23,14 +23,14 @@ class GetCapacityManagerSupportabilityScoresResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetCapacityManagerSupportabilityScoresResult:
+def _deserialize_ec2_query(el: Element) -> GetCapacityManagerSupportabilityScoresResult:
     out: GetCapacityManagerSupportabilityScoresResult = {}  # type: ignore[typeddict-item]
     child_aggregate_score = el.find("aggregateScore")
     if child_aggregate_score is not None:
         import capo_ec2.types.supportability_score
 
         out["aggregate_score"] = (
-            capo_ec2.types.supportability_score.deserialize_ec2_query(
+            capo_ec2.types.supportability_score._deserialize_ec2_query(
                 child_aggregate_score
             )
         )
@@ -41,7 +41,7 @@ def deserialize_ec2_query(el: Element) -> GetCapacityManagerSupportabilityScores
         import capo_ec2.types.capacity_manager_supportability_score_set
 
         out["capacity_manager_supportability_scores"] = (
-            capo_ec2.types.capacity_manager_supportability_score_set.deserialize_ec2_query(
+            capo_ec2.types.capacity_manager_supportability_score_set._deserialize_ec2_query(
                 child_capacity_manager_supportability_scores
             )
         )

@@ -73,7 +73,7 @@ class TrainingSessionDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TrainingSessionDetail:
+def _deserialize_aws_json_1_1(data: dict) -> TrainingSessionDetail:
     out: TrainingSessionDetail = {}  # type: ignore[typeddict-item]
     if data.get("TrainingSessionArn") is not None:
         out["training_session_arn"] = data["TrainingSessionArn"]
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingSessionDetail:
         import capo_sagemaker.types.training_session_status
 
         out["training_session_status"] = (
-            capo_sagemaker.types.training_session_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_session_status._deserialize_aws_json_1_1(
                 data["TrainingSessionStatus"]
             )
         )
@@ -92,21 +92,21 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingSessionDetail:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
     if data.get("EndTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["end_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("ErrorDetails") is not None:
@@ -117,14 +117,14 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingSessionDetail:
         import capo_sagemaker.types.billable_token_usage
 
         out["billable_token_usage"] = (
-            capo_sagemaker.types.billable_token_usage.deserialize_aws_json_1_1(
+            capo_sagemaker.types.billable_token_usage._deserialize_aws_json_1_1(
                 data["BillableTokenUsage"]
             )
         )
     if data.get("VpcConfig") is not None:
         import capo_sagemaker.types.vpc_config
 
-        out["vpc_config"] = capo_sagemaker.types.vpc_config.deserialize_aws_json_1_1(
+        out["vpc_config"] = capo_sagemaker.types.vpc_config._deserialize_aws_json_1_1(
             data["VpcConfig"]
         )
     if data.get("RoleArn") is not None:
@@ -132,14 +132,14 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingSessionDetail:
     if data.get("LoraConfig") is not None:
         import capo_sagemaker.types.lora_config
 
-        out["lora_config"] = capo_sagemaker.types.lora_config.deserialize_aws_json_1_1(
+        out["lora_config"] = capo_sagemaker.types.lora_config._deserialize_aws_json_1_1(
             data["LoraConfig"]
         )
     if data.get("ModelConfig") is not None:
         import capo_sagemaker.types.training_session_model_config
 
         out["model_config"] = (
-            capo_sagemaker.types.training_session_model_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_session_model_config._deserialize_aws_json_1_1(
                 data["ModelConfig"]
             )
         )
@@ -147,14 +147,14 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingSessionDetail:
         import capo_sagemaker.types.training_session_output_config
 
         out["output_config"] = (
-            capo_sagemaker.types.training_session_output_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_session_output_config._deserialize_aws_json_1_1(
                 data["OutputConfig"]
             )
         )
     if data.get("Tags") is not None:
         import capo_sagemaker.types.tag_list
 
-        out["tags"] = capo_sagemaker.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_sagemaker.types.tag_list._deserialize_aws_json_1_1(
             data["Tags"]
         )
     return out

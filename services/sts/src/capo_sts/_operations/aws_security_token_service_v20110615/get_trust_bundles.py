@@ -36,7 +36,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ResourceNotFoundException":
-            raise capo_sts.errors.resource_not_found_exception.ResourceNotFoundException.from_query(
+            raise capo_sts.errors.resource_not_found_exception.ResourceNotFoundException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -49,7 +49,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("GetTrustBundlesResult")
     out: capo_sts.types.get_trust_bundles_response.GetTrustBundlesResponse = (
-        capo_sts.types.get_trust_bundles_response.deserialize_query(
+        capo_sts.types.get_trust_bundles_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -62,7 +62,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("GetTrustBundlesResult")
     out: capo_sts.types.get_trust_bundles_response.GetTrustBundlesResponse = (
-        capo_sts.types.get_trust_bundles_response.deserialize_query(
+        capo_sts.types.get_trust_bundles_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -124,7 +124,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "GetTrustBundles"))
     pairs.append(("Version", "2011-06-15"))
-    capo_sts.types.get_trust_bundles_request.serialize_query(input_, pairs, "")
+    capo_sts.types.get_trust_bundles_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

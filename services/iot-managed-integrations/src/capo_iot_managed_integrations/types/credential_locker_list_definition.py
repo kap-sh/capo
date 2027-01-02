@@ -11,7 +11,7 @@ CredentialLockerListDefinition: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CredentialLockerListDefinition:
+def _deserialize_json(data: list) -> CredentialLockerListDefinition:
     import capo_iot_managed_integrations.types.credential_locker_summary
 
     out: CredentialLockerListDefinition = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> CredentialLockerListDefinition:
         if item is None:
             continue
         out.append(
-            capo_iot_managed_integrations.types.credential_locker_summary.deserialize_json(
+            capo_iot_managed_integrations.types.credential_locker_summary._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: CredentialLockerListDefinition) -> list[Any]:
+def _redact_sensitive(value: CredentialLockerListDefinition) -> list[Any]:
     import capo_iot_managed_integrations.types.credential_locker_summary
 
     return [
-        capo_iot_managed_integrations.types.credential_locker_summary.redact_sensitive(
+        capo_iot_managed_integrations.types.credential_locker_summary._redact_sensitive(
             item
         )
         for item in value

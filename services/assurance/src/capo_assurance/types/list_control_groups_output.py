@@ -19,13 +19,13 @@ class ListControlGroupsOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListControlGroupsOutput:
+def _deserialize_cbor(data: dict) -> ListControlGroupsOutput:
     out: ListControlGroupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("controlGroups") is not None:
         import capo_assurance.types.control_group_summary_list
 
         out["control_groups"] = (
-            capo_assurance.types.control_group_summary_list.deserialize_cbor(
+            capo_assurance.types.control_group_summary_list._deserialize_cbor(
                 data["controlGroups"]
             )
         )

@@ -24,7 +24,7 @@ InterceptorPayloadExclusionSelector: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InterceptorPayloadExclusionSelector) -> dict:
+def _serialize_json(value: InterceptorPayloadExclusionSelector) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"InterceptorPayloadExclusionSelector: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_json(value: InterceptorPayloadExclusionSelector) -> dict:
         import capo_bedrock_agentcore_control.types.interceptor_payload_exclusion
 
         return {
-            "field": capo_bedrock_agentcore_control.types.interceptor_payload_exclusion.serialize_json(
+            "field": capo_bedrock_agentcore_control.types.interceptor_payload_exclusion._serialize_json(
                 value["field"]
             )
         }
@@ -43,12 +43,12 @@ def serialize_json(value: InterceptorPayloadExclusionSelector) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> InterceptorPayloadExclusionSelector:
+def _deserialize_json(data: dict) -> InterceptorPayloadExclusionSelector:
     if data.get("field") is not None:
         import capo_bedrock_agentcore_control.types.interceptor_payload_exclusion
 
         return {
-            "field": capo_bedrock_agentcore_control.types.interceptor_payload_exclusion.deserialize_json(
+            "field": capo_bedrock_agentcore_control.types.interceptor_payload_exclusion._deserialize_json(
                 data["field"]
             )
         }

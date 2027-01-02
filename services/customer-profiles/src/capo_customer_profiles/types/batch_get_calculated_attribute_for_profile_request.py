@@ -25,12 +25,12 @@ class BatchGetCalculatedAttributeForProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetCalculatedAttributeForProfileRequest) -> dict:
+def _serialize_json(value: BatchGetCalculatedAttributeForProfileRequest) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.batch_get_calculated_attribute_for_profile_id_list
 
     out["ProfileIds"] = (
-        capo_customer_profiles.types.batch_get_calculated_attribute_for_profile_id_list.serialize_json(
+        capo_customer_profiles.types.batch_get_calculated_attribute_for_profile_id_list._serialize_json(
             value["profile_ids"]
         )
     )
@@ -38,14 +38,14 @@ def serialize_json(value: BatchGetCalculatedAttributeForProfileRequest) -> dict:
         import capo_customer_profiles.types.condition_overrides
 
         out["ConditionOverrides"] = (
-            capo_customer_profiles.types.condition_overrides.serialize_json(
+            capo_customer_profiles.types.condition_overrides._serialize_json(
                 value["condition_overrides"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: BatchGetCalculatedAttributeForProfileRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

@@ -8,6 +8,6 @@ class CreateDataLakeOrganizationConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDataLakeOrganizationConfigurationResponse:
+def _deserialize_json(data: dict) -> CreateDataLakeOrganizationConfigurationResponse:
     out: CreateDataLakeOrganizationConfigurationResponse = {}  # type: ignore[typeddict-item]
     return out

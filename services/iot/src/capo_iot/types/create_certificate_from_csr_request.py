@@ -19,7 +19,7 @@ class CreateCertificateFromCsrRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCertificateFromCsrRequest) -> dict:
+def _serialize_json(value: CreateCertificateFromCsrRequest) -> dict:
     out: dict = {}
     out["certificateSigningRequest"] = value["certificate_signing_request"]
     return out

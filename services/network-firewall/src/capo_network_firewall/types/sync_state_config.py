@@ -13,7 +13,7 @@ SyncStateConfig: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SyncStateConfig:
+def _deserialize_aws_json_1_0(data: dict) -> SyncStateConfig:
     out: SyncStateConfig = {}
     for key, value in data.items():
         if value is None:
@@ -21,7 +21,7 @@ def deserialize_aws_json_1_0(data: dict) -> SyncStateConfig:
         import capo_network_firewall.types.per_object_status
 
         out[key] = (
-            capo_network_firewall.types.per_object_status.deserialize_aws_json_1_0(
+            capo_network_firewall.types.per_object_status._deserialize_aws_json_1_0(
                 value
             )
         )
@@ -29,12 +29,14 @@ def deserialize_aws_json_1_0(data: dict) -> SyncStateConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SyncStateConfig:
+def _deserialize_cbor(data: dict) -> SyncStateConfig:
     out: SyncStateConfig = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_network_firewall.types.per_object_status
 
-        out[key] = capo_network_firewall.types.per_object_status.deserialize_cbor(value)
+        out[key] = capo_network_firewall.types.per_object_status._deserialize_cbor(
+            value
+        )
     return out

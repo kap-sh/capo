@@ -24,13 +24,13 @@ class ConditionalRule(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ConditionalRule:
+def _deserialize_aws_json_1_0(data: dict) -> ConditionalRule:
     out: ConditionalRule = {}  # type: ignore[typeddict-item]
     if data.get("Conditions") is not None:
         import capo_pinpoint_sms_voice_v2.types.field_condition_list
 
         out["conditions"] = (
-            capo_pinpoint_sms_voice_v2.types.field_condition_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.field_condition_list._deserialize_aws_json_1_0(
                 data["Conditions"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> ConditionalRule:
         import capo_pinpoint_sms_voice_v2.types.conditional_validation
 
         out["conditional_validation"] = (
-            capo_pinpoint_sms_voice_v2.types.conditional_validation.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.conditional_validation._deserialize_aws_json_1_0(
                 data["ConditionalValidation"]
             )
         )

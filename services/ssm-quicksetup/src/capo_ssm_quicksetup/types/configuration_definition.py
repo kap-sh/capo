@@ -27,7 +27,7 @@ class ConfigurationDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfigurationDefinition:
+def _deserialize_json(data: dict) -> ConfigurationDefinition:
     out: ConfigurationDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> ConfigurationDefinition:
         import capo_ssm_quicksetup.types.configuration_parameters_map
 
         out["parameters"] = (
-            capo_ssm_quicksetup.types.configuration_parameters_map.deserialize_json(
+            capo_ssm_quicksetup.types.configuration_parameters_map._deserialize_json(
                 data["Parameters"]
             )
         )

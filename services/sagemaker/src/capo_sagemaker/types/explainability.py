@@ -14,23 +14,23 @@ class Explainability(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Explainability) -> dict:
+def _serialize_aws_json_1_1(value: Explainability) -> dict:
     out: dict = {}
     if "report" in value:
         import capo_sagemaker.types.metrics_source
 
-        out["Report"] = capo_sagemaker.types.metrics_source.serialize_aws_json_1_1(
+        out["Report"] = capo_sagemaker.types.metrics_source._serialize_aws_json_1_1(
             value["report"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Explainability:
+def _deserialize_aws_json_1_1(data: dict) -> Explainability:
     out: Explainability = {}  # type: ignore[typeddict-item]
     if data.get("Report") is not None:
         import capo_sagemaker.types.metrics_source
 
-        out["report"] = capo_sagemaker.types.metrics_source.deserialize_aws_json_1_1(
+        out["report"] = capo_sagemaker.types.metrics_source._deserialize_aws_json_1_1(
             data["Report"]
         )
     return out

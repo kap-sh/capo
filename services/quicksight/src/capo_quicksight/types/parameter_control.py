@@ -41,27 +41,27 @@ class ParameterControl(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParameterControl) -> dict:
+def _serialize_json(value: ParameterControl) -> dict:
     out: dict = {}
     if "date_time_picker" in value:
         import capo_quicksight.types.parameter_date_time_picker_control
 
         out["DateTimePicker"] = (
-            capo_quicksight.types.parameter_date_time_picker_control.serialize_json(
+            capo_quicksight.types.parameter_date_time_picker_control._serialize_json(
                 value["date_time_picker"]
             )
         )
     if "list" in value:
         import capo_quicksight.types.parameter_list_control
 
-        out["List"] = capo_quicksight.types.parameter_list_control.serialize_json(
+        out["List"] = capo_quicksight.types.parameter_list_control._serialize_json(
             value["list"]
         )
     if "dropdown" in value:
         import capo_quicksight.types.parameter_drop_down_control
 
         out["Dropdown"] = (
-            capo_quicksight.types.parameter_drop_down_control.serialize_json(
+            capo_quicksight.types.parameter_drop_down_control._serialize_json(
                 value["dropdown"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_json(value: ParameterControl) -> dict:
         import capo_quicksight.types.parameter_text_field_control
 
         out["TextField"] = (
-            capo_quicksight.types.parameter_text_field_control.serialize_json(
+            capo_quicksight.types.parameter_text_field_control._serialize_json(
                 value["text_field"]
             )
         )
@@ -77,40 +77,40 @@ def serialize_json(value: ParameterControl) -> dict:
         import capo_quicksight.types.parameter_text_area_control
 
         out["TextArea"] = (
-            capo_quicksight.types.parameter_text_area_control.serialize_json(
+            capo_quicksight.types.parameter_text_area_control._serialize_json(
                 value["text_area"]
             )
         )
     if "slider" in value:
         import capo_quicksight.types.parameter_slider_control
 
-        out["Slider"] = capo_quicksight.types.parameter_slider_control.serialize_json(
+        out["Slider"] = capo_quicksight.types.parameter_slider_control._serialize_json(
             value["slider"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ParameterControl:
+def _deserialize_json(data: dict) -> ParameterControl:
     out: ParameterControl = {}  # type: ignore[typeddict-item]
     if data.get("DateTimePicker") is not None:
         import capo_quicksight.types.parameter_date_time_picker_control
 
         out["date_time_picker"] = (
-            capo_quicksight.types.parameter_date_time_picker_control.deserialize_json(
+            capo_quicksight.types.parameter_date_time_picker_control._deserialize_json(
                 data["DateTimePicker"]
             )
         )
     if data.get("List") is not None:
         import capo_quicksight.types.parameter_list_control
 
-        out["list"] = capo_quicksight.types.parameter_list_control.deserialize_json(
+        out["list"] = capo_quicksight.types.parameter_list_control._deserialize_json(
             data["List"]
         )
     if data.get("Dropdown") is not None:
         import capo_quicksight.types.parameter_drop_down_control
 
         out["dropdown"] = (
-            capo_quicksight.types.parameter_drop_down_control.deserialize_json(
+            capo_quicksight.types.parameter_drop_down_control._deserialize_json(
                 data["Dropdown"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> ParameterControl:
         import capo_quicksight.types.parameter_text_field_control
 
         out["text_field"] = (
-            capo_quicksight.types.parameter_text_field_control.deserialize_json(
+            capo_quicksight.types.parameter_text_field_control._deserialize_json(
                 data["TextField"]
             )
         )
@@ -126,14 +126,16 @@ def deserialize_json(data: dict) -> ParameterControl:
         import capo_quicksight.types.parameter_text_area_control
 
         out["text_area"] = (
-            capo_quicksight.types.parameter_text_area_control.deserialize_json(
+            capo_quicksight.types.parameter_text_area_control._deserialize_json(
                 data["TextArea"]
             )
         )
     if data.get("Slider") is not None:
         import capo_quicksight.types.parameter_slider_control
 
-        out["slider"] = capo_quicksight.types.parameter_slider_control.deserialize_json(
-            data["Slider"]
+        out["slider"] = (
+            capo_quicksight.types.parameter_slider_control._deserialize_json(
+                data["Slider"]
+            )
         )
     return out

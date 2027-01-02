@@ -14,7 +14,7 @@ class DeleteCredentialProviderPoolRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCredentialProviderPoolRequest) -> dict:
+def _serialize_json(value: DeleteCredentialProviderPoolRequest) -> dict:
     out: dict = {}
     out["credentialProviderPoolIdentifier"] = value[
         "credential_provider_pool_identifier"

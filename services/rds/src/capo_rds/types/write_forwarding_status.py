@@ -14,9 +14,9 @@ WriteForwardingStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> WriteForwardingStatus:
+def _from_query_text(text: str) -> WriteForwardingStatus:
     return cast(WriteForwardingStatus, text)
 
 
-def deserialize_query(el: Element) -> WriteForwardingStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> WriteForwardingStatus:
+    return _from_query_text(el.text or "")

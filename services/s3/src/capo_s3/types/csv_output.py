@@ -30,12 +30,12 @@ class CSVOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CSVOutput, parent: Element, tag: str) -> None:
+def _serialize_xml(value: CSVOutput, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "quote_fields" in value:
         import capo_s3.types.quote_fields
 
-        capo_s3.types.quote_fields.serialize_xml(
+        capo_s3.types.quote_fields._serialize_xml(
             value["quote_fields"], el, "QuoteFields"
         )
     if "quote_escape_character" in value:

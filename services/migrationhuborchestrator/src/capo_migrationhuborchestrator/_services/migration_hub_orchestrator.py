@@ -247,7 +247,7 @@ class MigrationHubOrchestratorClient:
         self.workflow_step = WorkflowStep(self)
         self.workflow_step_group = WorkflowStepGroup(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[MigrationHubOrchestratorClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -315,7 +315,7 @@ class MigrationHubOrchestratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_migrationhuborchestrator.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -365,7 +365,7 @@ class MigrationHubOrchestratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_migrationhuborchestrator.types.tag_resource_request.TagResourceRequest = {
@@ -414,7 +414,7 @@ class MigrationHubOrchestratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_migrationhuborchestrator.types.untag_resource_request.UntagResourceRequest = {
@@ -484,7 +484,7 @@ class MigrationHubOrchestratorClient:
         ) -> dict[str, Any]:
             import capo_migrationhuborchestrator.types.create_migration_workflow_request
 
-            return capo_migrationhuborchestrator.types.create_migration_workflow_request.redact_sensitive(
+            return capo_migrationhuborchestrator.types.create_migration_workflow_request._redact_sensitive(
                 input_
             )
 
@@ -493,11 +493,11 @@ class MigrationHubOrchestratorClient:
         ) -> dict[str, Any]:
             import capo_migrationhuborchestrator.types.create_migration_workflow_response
 
-            return capo_migrationhuborchestrator.types.create_migration_workflow_response.redact_sensitive(
+            return capo_migrationhuborchestrator.types.create_migration_workflow_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateWorkflow",
@@ -566,11 +566,11 @@ class MigrationHubOrchestratorClient:
         ) -> dict[str, Any]:
             import capo_migrationhuborchestrator.types.get_migration_workflow_response
 
-            return capo_migrationhuborchestrator.types.get_migration_workflow_response.redact_sensitive(
+            return capo_migrationhuborchestrator.types.get_migration_workflow_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetWorkflow", redact_output=_redact_output),
         )
@@ -637,7 +637,7 @@ class MigrationHubOrchestratorClient:
         ) -> dict[str, Any]:
             import capo_migrationhuborchestrator.types.update_migration_workflow_request
 
-            return capo_migrationhuborchestrator.types.update_migration_workflow_request.redact_sensitive(
+            return capo_migrationhuborchestrator.types.update_migration_workflow_request._redact_sensitive(
                 input_
             )
 
@@ -646,11 +646,11 @@ class MigrationHubOrchestratorClient:
         ) -> dict[str, Any]:
             import capo_migrationhuborchestrator.types.update_migration_workflow_response
 
-            return capo_migrationhuborchestrator.types.update_migration_workflow_response.redact_sensitive(
+            return capo_migrationhuborchestrator.types.update_migration_workflow_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateWorkflow",
@@ -712,7 +712,7 @@ class MigrationHubOrchestratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkflow")
         )
         input_: capo_migrationhuborchestrator.types.delete_migration_workflow_request.DeleteMigrationWorkflowRequest = {
@@ -781,7 +781,7 @@ class MigrationHubOrchestratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkflows")
         )
         input_: capo_migrationhuborchestrator.types.list_migration_workflows_request.ListMigrationWorkflowsRequest = {}
@@ -882,7 +882,7 @@ class MigrationHubOrchestratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartWorkflow")
         )
         input_: capo_migrationhuborchestrator.types.start_migration_workflow_request.StartMigrationWorkflowRequest = {
@@ -931,7 +931,7 @@ class MigrationHubOrchestratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopWorkflow")
         )
         input_: capo_migrationhuborchestrator.types.stop_migration_workflow_request.StopMigrationWorkflowRequest = {
@@ -990,7 +990,7 @@ class MigrationHubOrchestratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTemplate")
         )
         input_: capo_migrationhuborchestrator.types.create_template_request.CreateTemplateRequest = {
@@ -1046,7 +1046,7 @@ class MigrationHubOrchestratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTemplate")
         )
         input_: capo_migrationhuborchestrator.types.get_migration_workflow_template_request.GetMigrationWorkflowTemplateRequest = {
@@ -1103,7 +1103,7 @@ class MigrationHubOrchestratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTemplate")
         )
         input_: capo_migrationhuborchestrator.types.update_template_request.UpdateTemplateRequest = {
@@ -1159,7 +1159,7 @@ class MigrationHubOrchestratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTemplate")
         )
         input_: capo_migrationhuborchestrator.types.delete_template_request.DeleteTemplateRequest = {
@@ -1216,7 +1216,7 @@ class MigrationHubOrchestratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTemplates")
         )
         input_: capo_migrationhuborchestrator.types.list_migration_workflow_templates_request.ListMigrationWorkflowTemplatesRequest = {}
@@ -1307,7 +1307,7 @@ class MigrationHubOrchestratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPlugins")
         )
         input_: capo_migrationhuborchestrator.types.list_plugins_request.ListPluginsRequest = {}
@@ -1388,7 +1388,7 @@ class MigrationHubOrchestratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTemplateStep")
         )
         input_: capo_migrationhuborchestrator.types.get_template_step_request.GetTemplateStepRequest = {
@@ -1449,7 +1449,7 @@ class MigrationHubOrchestratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTemplateSteps")
         )
         input_: capo_migrationhuborchestrator.types.list_template_steps_request.ListTemplateStepsRequest = {
@@ -1535,7 +1535,7 @@ class MigrationHubOrchestratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTemplateStepGroup")
         )
         input_: capo_migrationhuborchestrator.types.get_template_step_group_request.GetTemplateStepGroupRequest = {
@@ -1592,7 +1592,7 @@ class MigrationHubOrchestratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTemplateStepGroups")
         )
         input_: capo_migrationhuborchestrator.types.list_template_step_groups_request.ListTemplateStepGroupsRequest = {
@@ -1702,7 +1702,7 @@ class MigrationHubOrchestratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorkflowStep")
         )
         input_: capo_migrationhuborchestrator.types.create_workflow_step_request.CreateWorkflowStepRequest = {
@@ -1771,7 +1771,7 @@ class MigrationHubOrchestratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkflowStep")
         )
         input_: capo_migrationhuborchestrator.types.get_workflow_step_request.GetWorkflowStepRequest = {
@@ -1859,7 +1859,7 @@ class MigrationHubOrchestratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWorkflowStep")
         )
         input_: capo_migrationhuborchestrator.types.update_workflow_step_request.UpdateWorkflowStepRequest = {
@@ -1934,7 +1934,7 @@ class MigrationHubOrchestratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkflowStep")
         )
         input_: capo_migrationhuborchestrator.types.delete_workflow_step_request.DeleteWorkflowStepRequest = {
@@ -1994,7 +1994,7 @@ class MigrationHubOrchestratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkflowSteps")
         )
         input_: capo_migrationhuborchestrator.types.list_workflow_steps_request.ListWorkflowStepsRequest = {
@@ -2081,7 +2081,7 @@ class MigrationHubOrchestratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RetryWorkflowStep")
         )
         input_: capo_migrationhuborchestrator.types.retry_workflow_step_request.RetryWorkflowStepRequest = {
@@ -2145,7 +2145,7 @@ class MigrationHubOrchestratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorkflowStepGroup")
         )
         input_: capo_migrationhuborchestrator.types.create_workflow_step_group_request.CreateWorkflowStepGroupRequest = {
@@ -2203,7 +2203,7 @@ class MigrationHubOrchestratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkflowStepGroup")
         )
         input_: capo_migrationhuborchestrator.types.get_workflow_step_group_request.GetWorkflowStepGroupRequest = {
@@ -2271,7 +2271,7 @@ class MigrationHubOrchestratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWorkflowStepGroup")
         )
         input_: capo_migrationhuborchestrator.types.update_workflow_step_group_request.UpdateWorkflowStepGroupRequest = {
@@ -2331,7 +2331,7 @@ class MigrationHubOrchestratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkflowStepGroup")
         )
         input_: capo_migrationhuborchestrator.types.delete_workflow_step_group_request.DeleteWorkflowStepGroupRequest = {
@@ -2389,7 +2389,7 @@ class MigrationHubOrchestratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkflowStepGroups")
         )
         input_: capo_migrationhuborchestrator.types.list_workflow_step_groups_request.ListWorkflowStepGroupsRequest = {

@@ -14,6 +14,6 @@ class GetCaseEventConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCaseEventConfigurationRequest) -> dict:
+def _serialize_json(value: GetCaseEventConfigurationRequest) -> dict:
     out: dict = {}
     return out

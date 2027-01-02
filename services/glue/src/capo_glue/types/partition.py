@@ -37,12 +37,12 @@ class Partition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Partition:
+def _deserialize_aws_json_1_1(data: dict) -> Partition:
     out: Partition = {}  # type: ignore[typeddict-item]
     if data.get("Values") is not None:
         import capo_glue.types.value_string_list
 
-        out["values"] = capo_glue.types.value_string_list.deserialize_aws_json_1_1(
+        out["values"] = capo_glue.types.value_string_list._deserialize_aws_json_1_1(
             data["Values"]
         )
     if data.get("DatabaseName") is not None:
@@ -52,33 +52,33 @@ def deserialize_aws_json_1_1(data: dict) -> Partition:
     if data.get("CreationTime") is not None:
         import capo_glue.types.timestamp
 
-        out["creation_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastAccessTime") is not None:
         import capo_glue.types.timestamp
 
-        out["last_access_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["last_access_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["LastAccessTime"]
         )
     if data.get("StorageDescriptor") is not None:
         import capo_glue.types.storage_descriptor
 
         out["storage_descriptor"] = (
-            capo_glue.types.storage_descriptor.deserialize_aws_json_1_1(
+            capo_glue.types.storage_descriptor._deserialize_aws_json_1_1(
                 data["StorageDescriptor"]
             )
         )
     if data.get("Parameters") is not None:
         import capo_glue.types.parameters_map
 
-        out["parameters"] = capo_glue.types.parameters_map.deserialize_aws_json_1_1(
+        out["parameters"] = capo_glue.types.parameters_map._deserialize_aws_json_1_1(
             data["Parameters"]
         )
     if data.get("LastAnalyzedTime") is not None:
         import capo_glue.types.timestamp
 
-        out["last_analyzed_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["last_analyzed_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["LastAnalyzedTime"]
         )
     if data.get("CatalogId") is not None:

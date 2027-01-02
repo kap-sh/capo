@@ -6,5 +6,5 @@ RelationType: TypeAlias = Literal["LINEAGE",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelationType) -> str:
+def _serialize_json(value: RelationType) -> str:
     return value

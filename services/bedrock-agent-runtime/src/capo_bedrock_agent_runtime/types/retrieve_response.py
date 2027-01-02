@@ -22,13 +22,13 @@ class RetrieveResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RetrieveResponse:
+def _deserialize_json(data: dict) -> RetrieveResponse:
     out: RetrieveResponse = {}  # type: ignore[typeddict-item]
     if data.get("retrievalResults") is not None:
         import capo_bedrock_agent_runtime.types.knowledge_base_retrieval_results
 
         out["retrieval_results"] = (
-            capo_bedrock_agent_runtime.types.knowledge_base_retrieval_results.deserialize_json(
+            capo_bedrock_agent_runtime.types.knowledge_base_retrieval_results._deserialize_json(
                 data["retrievalResults"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> RetrieveResponse:
         import capo_bedrock_agent_runtime.types.guadrail_action
 
         out["guardrail_action"] = (
-            capo_bedrock_agent_runtime.types.guadrail_action.deserialize_json(
+            capo_bedrock_agent_runtime.types.guadrail_action._deserialize_json(
                 data["guardrailAction"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> RetrieveResponse:
     return out
 
 
-def redact_sensitive(value: RetrieveResponse) -> dict[str, Any]:
+def _redact_sensitive(value: RetrieveResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "retrieval_results" in value:
         out["retrieval_results"] = "*** Sensitive Data Redacted ***"

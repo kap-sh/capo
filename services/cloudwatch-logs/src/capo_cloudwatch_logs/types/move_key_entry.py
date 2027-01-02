@@ -22,7 +22,7 @@ class MoveKeyEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MoveKeyEntry) -> dict:
+def _serialize_aws_json_1_1(value: MoveKeyEntry) -> dict:
     out: dict = {}
     out["source"] = value["source"]
     out["target"] = value["target"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: MoveKeyEntry) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MoveKeyEntry:
+def _deserialize_aws_json_1_1(data: dict) -> MoveKeyEntry:
     out: MoveKeyEntry = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         out["source"] = data["source"]

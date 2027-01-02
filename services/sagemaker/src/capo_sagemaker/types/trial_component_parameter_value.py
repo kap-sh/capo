@@ -28,7 +28,7 @@ TrialComponentParameterValue: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrialComponentParameterValue) -> dict:
+def _serialize_aws_json_1_1(value: TrialComponentParameterValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TrialComponentParameterValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: TrialComponentParameterValue) -> dict:
         raise SerializationError("TrialComponentParameterValue: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> TrialComponentParameterValue:
+def _deserialize_aws_json_1_1(data: dict) -> TrialComponentParameterValue:
     if data.get("StringValue") is not None:
         return {"StringValue": data["StringValue"]}
     elif data.get("NumberValue") is not None:

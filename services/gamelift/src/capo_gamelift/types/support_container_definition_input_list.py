@@ -11,13 +11,13 @@ SupportContainerDefinitionInputList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SupportContainerDefinitionInputList) -> list:
+def _serialize_aws_json_1_1(value: SupportContainerDefinitionInputList) -> list:
     import capo_gamelift.types.support_container_definition_input
 
     out: list = []
     for item in value:
         out.append(
-            capo_gamelift.types.support_container_definition_input.serialize_aws_json_1_1(
+            capo_gamelift.types.support_container_definition_input._serialize_aws_json_1_1(
                 item
             )
         )
@@ -25,21 +25,21 @@ def serialize_aws_json_1_1(value: SupportContainerDefinitionInputList) -> list:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SupportContainerDefinitionInputList) -> list:
+def _serialize_cbor(value: SupportContainerDefinitionInputList) -> list:
     import capo_gamelift.types.support_container_definition_input
 
     out: list = []
     for item in value:
         out.append(
-            capo_gamelift.types.support_container_definition_input.serialize_cbor(item)
+            capo_gamelift.types.support_container_definition_input._serialize_cbor(item)
         )
     return out
 
 
-def redact_sensitive(value: SupportContainerDefinitionInputList) -> list[Any]:
+def _redact_sensitive(value: SupportContainerDefinitionInputList) -> list[Any]:
     import capo_gamelift.types.support_container_definition_input
 
     return [
-        capo_gamelift.types.support_container_definition_input.redact_sensitive(item)
+        capo_gamelift.types.support_container_definition_input._redact_sensitive(item)
         for item in value
     ]

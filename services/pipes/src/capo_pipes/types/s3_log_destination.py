@@ -21,7 +21,7 @@ class S3LogDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> S3LogDestination:
+def _deserialize_json(data: dict) -> S3LogDestination:
     out: S3LogDestination = {}  # type: ignore[typeddict-item]
     if data.get("BucketName") is not None:
         out["bucket_name"] = data["BucketName"]

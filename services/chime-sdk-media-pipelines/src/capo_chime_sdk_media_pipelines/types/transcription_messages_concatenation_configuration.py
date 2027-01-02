@@ -14,25 +14,25 @@ class TranscriptionMessagesConcatenationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TranscriptionMessagesConcatenationConfiguration) -> dict:
+def _serialize_json(value: TranscriptionMessagesConcatenationConfiguration) -> dict:
     out: dict = {}
     import capo_chime_sdk_media_pipelines.types.artifacts_concatenation_state
 
     out["State"] = (
-        capo_chime_sdk_media_pipelines.types.artifacts_concatenation_state.serialize_json(
+        capo_chime_sdk_media_pipelines.types.artifacts_concatenation_state._serialize_json(
             value["state"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> TranscriptionMessagesConcatenationConfiguration:
+def _deserialize_json(data: dict) -> TranscriptionMessagesConcatenationConfiguration:
     out: TranscriptionMessagesConcatenationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:
         import capo_chime_sdk_media_pipelines.types.artifacts_concatenation_state
 
         out["state"] = (
-            capo_chime_sdk_media_pipelines.types.artifacts_concatenation_state.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.artifacts_concatenation_state._deserialize_json(
                 data["State"]
             )
         )

@@ -28,17 +28,17 @@ class CreateLinkRoutingRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLinkRoutingRuleRequest) -> dict:
+def _serialize_json(value: CreateLinkRoutingRuleRequest) -> dict:
     out: dict = {}
     out["clientToken"] = value["client_token"]
     out["priority"] = value["priority"]
     import capo_rtbfabric.types.rule_condition
 
-    out["conditions"] = capo_rtbfabric.types.rule_condition.serialize_json(
+    out["conditions"] = capo_rtbfabric.types.rule_condition._serialize_json(
         value["conditions"]
     )
     if "tags" in value:
         import capo_rtbfabric.types.tags_map
 
-        out["tags"] = capo_rtbfabric.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_rtbfabric.types.tags_map._serialize_json(value["tags"])
     return out

@@ -19,17 +19,19 @@ class AgentFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AgentFilter) -> dict:
+def _serialize_aws_json_1_1(value: AgentFilter) -> dict:
     out: dict = {}
     import capo_inspector.types.agent_health_list
 
-    out["agentHealths"] = capo_inspector.types.agent_health_list.serialize_aws_json_1_1(
-        value["agent_healths"]
+    out["agentHealths"] = (
+        capo_inspector.types.agent_health_list._serialize_aws_json_1_1(
+            value["agent_healths"]
+        )
     )
     import capo_inspector.types.agent_health_code_list
 
     out["agentHealthCodes"] = (
-        capo_inspector.types.agent_health_code_list.serialize_aws_json_1_1(
+        capo_inspector.types.agent_health_code_list._serialize_aws_json_1_1(
             value["agent_health_codes"]
         )
     )

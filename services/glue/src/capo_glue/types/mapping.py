@@ -35,7 +35,7 @@ class Mapping(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Mapping) -> dict:
+def _serialize_aws_json_1_1(value: Mapping) -> dict:
     out: dict = {}
     if "to_key" in value:
         out["ToKey"] = value["to_key"]
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: Mapping) -> dict:
         import capo_glue.types.enclosed_in_string_properties
 
         out["FromPath"] = (
-            capo_glue.types.enclosed_in_string_properties.serialize_aws_json_1_1(
+            capo_glue.types.enclosed_in_string_properties._serialize_aws_json_1_1(
                 value["from_path"]
             )
         )
@@ -56,13 +56,13 @@ def serialize_aws_json_1_1(value: Mapping) -> dict:
     if "children" in value:
         import capo_glue.types.mappings
 
-        out["Children"] = capo_glue.types.mappings.serialize_aws_json_1_1(
+        out["Children"] = capo_glue.types.mappings._serialize_aws_json_1_1(
             value["children"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Mapping:
+def _deserialize_aws_json_1_1(data: dict) -> Mapping:
     out: Mapping = {}  # type: ignore[typeddict-item]
     if data.get("ToKey") is not None:
         out["to_key"] = data["ToKey"]
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> Mapping:
         import capo_glue.types.enclosed_in_string_properties
 
         out["from_path"] = (
-            capo_glue.types.enclosed_in_string_properties.deserialize_aws_json_1_1(
+            capo_glue.types.enclosed_in_string_properties._deserialize_aws_json_1_1(
                 data["FromPath"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> Mapping:
     if data.get("Children") is not None:
         import capo_glue.types.mappings
 
-        out["children"] = capo_glue.types.mappings.deserialize_aws_json_1_1(
+        out["children"] = capo_glue.types.mappings._deserialize_aws_json_1_1(
             data["Children"]
         )
     return out

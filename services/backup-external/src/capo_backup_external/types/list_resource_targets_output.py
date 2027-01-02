@@ -16,13 +16,15 @@ class ListResourceTargetsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListResourceTargetsOutput:
+def _deserialize_json(data: dict) -> ListResourceTargetsOutput:
     out: ListResourceTargetsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_backup_external.types.resource_target_list
 
-        out["items"] = capo_backup_external.types.resource_target_list.deserialize_json(
-            data["Items"]
+        out["items"] = (
+            capo_backup_external.types.resource_target_list._deserialize_json(
+                data["Items"]
+            )
         )
     else:
         out["items"] = []

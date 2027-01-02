@@ -21,7 +21,7 @@ class RevisionTarget(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RevisionTarget:
+def _deserialize_query(el: Element) -> RevisionTarget:
     out: RevisionTarget = {}  # type: ignore[typeddict-item]
     child_database_revision = el.find("DatabaseRevision")
     if child_database_revision is not None:
@@ -34,7 +34,7 @@ def deserialize_query(el: Element) -> RevisionTarget:
         import capo_redshift.types.t_stamp
 
         out["database_revision_release_date"] = (
-            capo_redshift.types.t_stamp.deserialize_query(
+            capo_redshift.types.t_stamp._deserialize_query(
                 child_database_revision_release_date
             )
         )

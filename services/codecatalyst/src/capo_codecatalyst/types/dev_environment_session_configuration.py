@@ -21,14 +21,14 @@ class DevEnvironmentSessionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DevEnvironmentSessionConfiguration) -> dict:
+def _serialize_json(value: DevEnvironmentSessionConfiguration) -> dict:
     out: dict = {}
     out["sessionType"] = value["session_type"]
     if "execute_command_session_configuration" in value:
         import capo_codecatalyst.types.execute_command_session_configuration
 
         out["executeCommandSessionConfiguration"] = (
-            capo_codecatalyst.types.execute_command_session_configuration.serialize_json(
+            capo_codecatalyst.types.execute_command_session_configuration._serialize_json(
                 value["execute_command_session_configuration"]
             )
         )

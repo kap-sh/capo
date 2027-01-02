@@ -29,19 +29,19 @@ class GenerationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerationConfiguration) -> dict:
+def _serialize_json(value: GenerationConfiguration) -> dict:
     out: dict = {}
     if "prompt_template" in value:
         import capo_bedrock.types.prompt_template
 
-        out["promptTemplate"] = capo_bedrock.types.prompt_template.serialize_json(
+        out["promptTemplate"] = capo_bedrock.types.prompt_template._serialize_json(
             value["prompt_template"]
         )
     if "guardrail_configuration" in value:
         import capo_bedrock.types.guardrail_configuration
 
         out["guardrailConfiguration"] = (
-            capo_bedrock.types.guardrail_configuration.serialize_json(
+            capo_bedrock.types.guardrail_configuration._serialize_json(
                 value["guardrail_configuration"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: GenerationConfiguration) -> dict:
         import capo_bedrock.types.kb_inference_config
 
         out["kbInferenceConfig"] = (
-            capo_bedrock.types.kb_inference_config.serialize_json(
+            capo_bedrock.types.kb_inference_config._serialize_json(
                 value["kb_inference_config"]
             )
         )
@@ -57,26 +57,26 @@ def serialize_json(value: GenerationConfiguration) -> dict:
         import capo_bedrock.types.additional_model_request_fields
 
         out["additionalModelRequestFields"] = (
-            capo_bedrock.types.additional_model_request_fields.serialize_json(
+            capo_bedrock.types.additional_model_request_fields._serialize_json(
                 value["additional_model_request_fields"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GenerationConfiguration:
+def _deserialize_json(data: dict) -> GenerationConfiguration:
     out: GenerationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("promptTemplate") is not None:
         import capo_bedrock.types.prompt_template
 
-        out["prompt_template"] = capo_bedrock.types.prompt_template.deserialize_json(
+        out["prompt_template"] = capo_bedrock.types.prompt_template._deserialize_json(
             data["promptTemplate"]
         )
     if data.get("guardrailConfiguration") is not None:
         import capo_bedrock.types.guardrail_configuration
 
         out["guardrail_configuration"] = (
-            capo_bedrock.types.guardrail_configuration.deserialize_json(
+            capo_bedrock.types.guardrail_configuration._deserialize_json(
                 data["guardrailConfiguration"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> GenerationConfiguration:
         import capo_bedrock.types.kb_inference_config
 
         out["kb_inference_config"] = (
-            capo_bedrock.types.kb_inference_config.deserialize_json(
+            capo_bedrock.types.kb_inference_config._deserialize_json(
                 data["kbInferenceConfig"]
             )
         )
@@ -92,19 +92,19 @@ def deserialize_json(data: dict) -> GenerationConfiguration:
         import capo_bedrock.types.additional_model_request_fields
 
         out["additional_model_request_fields"] = (
-            capo_bedrock.types.additional_model_request_fields.deserialize_json(
+            capo_bedrock.types.additional_model_request_fields._deserialize_json(
                 data["additionalModelRequestFields"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GenerationConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: GenerationConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "prompt_template" in value:
         import capo_bedrock.types.prompt_template
 
-        out["prompt_template"] = capo_bedrock.types.prompt_template.redact_sensitive(
+        out["prompt_template"] = capo_bedrock.types.prompt_template._redact_sensitive(
             value["prompt_template"]
         )
     return out

@@ -36,7 +36,7 @@ class GlobalInferenceGatewayMemberSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GlobalInferenceGatewayMemberSummary:
+def _deserialize_aws_json_1_1(data: dict) -> GlobalInferenceGatewayMemberSummary:
     out: GlobalInferenceGatewayMemberSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> GlobalInferenceGatewayMemberSummary:
         import capo_sagemaker.types.global_inference_gateway_member_status
 
         out["status"] = (
-            capo_sagemaker.types.global_inference_gateway_member_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.global_inference_gateway_member_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

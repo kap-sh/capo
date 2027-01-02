@@ -30,18 +30,18 @@ class CreateObjectRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateObjectRequest) -> dict:
+def _serialize_json(value: CreateObjectRequest) -> dict:
     out: dict = {}
     import capo_clouddirectory.types.schema_facet_list
 
-    out["SchemaFacets"] = capo_clouddirectory.types.schema_facet_list.serialize_json(
+    out["SchemaFacets"] = capo_clouddirectory.types.schema_facet_list._serialize_json(
         value["schema_facets"]
     )
     if "object_attribute_list" in value:
         import capo_clouddirectory.types.attribute_key_and_value_list
 
         out["ObjectAttributeList"] = (
-            capo_clouddirectory.types.attribute_key_and_value_list.serialize_json(
+            capo_clouddirectory.types.attribute_key_and_value_list._serialize_json(
                 value["object_attribute_list"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: CreateObjectRequest) -> dict:
         import capo_clouddirectory.types.object_reference
 
         out["ParentReference"] = (
-            capo_clouddirectory.types.object_reference.serialize_json(
+            capo_clouddirectory.types.object_reference._serialize_json(
                 value["parent_reference"]
             )
         )

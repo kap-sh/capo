@@ -14,11 +14,11 @@ class GetRegistryInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRegistryInput) -> dict:
+def _serialize_aws_json_1_1(value: GetRegistryInput) -> dict:
     out: dict = {}
     import capo_glue.types.registry_id
 
-    out["RegistryId"] = capo_glue.types.registry_id.serialize_aws_json_1_1(
+    out["RegistryId"] = capo_glue.types.registry_id._serialize_aws_json_1_1(
         value["registry_id"]
     )
     return out

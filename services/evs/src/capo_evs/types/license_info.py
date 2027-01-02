@@ -17,14 +17,14 @@ class LicenseInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LicenseInfo) -> dict:
+def _serialize_aws_json_1_0(value: LicenseInfo) -> dict:
     out: dict = {}
     out["solutionKey"] = value["solution_key"]
     out["vsanKey"] = value["vsan_key"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> LicenseInfo:
+def _deserialize_aws_json_1_0(data: dict) -> LicenseInfo:
     out: LicenseInfo = {}  # type: ignore[typeddict-item]
     if data.get("solutionKey") is not None:
         out["solution_key"] = data["solutionKey"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> LicenseInfo:
     return out
 
 
-def redact_sensitive(value: LicenseInfo) -> dict[str, Any]:
+def _redact_sensitive(value: LicenseInfo) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "solution_key" in value:
         out["solution_key"] = "*** Sensitive Data Redacted ***"

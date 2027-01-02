@@ -13,19 +13,19 @@ DomainMembershipList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DomainMembershipList:
+def _deserialize_query(el: Element) -> DomainMembershipList:
     import capo_neptune.types.domain_membership
 
     out: DomainMembershipList = []
     for child in el.findall("DomainMembership"):
-        out.append(capo_neptune.types.domain_membership.deserialize_query(child))
+        out.append(capo_neptune.types.domain_membership._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DomainMembershipList:
+def _deserialize_query_flat(parent: Element, tag: str) -> DomainMembershipList:
     import capo_neptune.types.domain_membership
 
     out: DomainMembershipList = []
     for child in parent.findall(tag):
-        out.append(capo_neptune.types.domain_membership.deserialize_query(child))
+        out.append(capo_neptune.types.domain_membership._deserialize_query(child))
     return out

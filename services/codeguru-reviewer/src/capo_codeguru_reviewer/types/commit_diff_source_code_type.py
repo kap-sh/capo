@@ -18,7 +18,7 @@ class CommitDiffSourceCodeType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommitDiffSourceCodeType) -> dict:
+def _serialize_json(value: CommitDiffSourceCodeType) -> dict:
     out: dict = {}
     if "source_commit" in value:
         out["SourceCommit"] = value["source_commit"]
@@ -29,7 +29,7 @@ def serialize_json(value: CommitDiffSourceCodeType) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CommitDiffSourceCodeType:
+def _deserialize_json(data: dict) -> CommitDiffSourceCodeType:
     out: CommitDiffSourceCodeType = {}  # type: ignore[typeddict-item]
     if data.get("SourceCommit") is not None:
         out["source_commit"] = data["SourceCommit"]

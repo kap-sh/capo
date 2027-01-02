@@ -10,9 +10,9 @@ RedshiftProvisionedAuthType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftProvisionedAuthType) -> str:
+def _serialize_json(value: RedshiftProvisionedAuthType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RedshiftProvisionedAuthType:
+def _deserialize_json(data: str) -> RedshiftProvisionedAuthType:
     return cast(RedshiftProvisionedAuthType, data)

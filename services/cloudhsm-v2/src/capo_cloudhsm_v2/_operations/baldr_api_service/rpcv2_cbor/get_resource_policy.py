@@ -31,23 +31,23 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "CloudHsmAccessDeniedException":
-            raise capo_cloudhsm_v2.errors.cloud_hsm_access_denied_exception.CloudHsmAccessDeniedException.from_cbor(
+            raise capo_cloudhsm_v2.errors.cloud_hsm_access_denied_exception.CloudHsmAccessDeniedException._from_cbor(
                 data, message, response=response
             )
         case "CloudHsmInternalFailureException":
-            raise capo_cloudhsm_v2.errors.cloud_hsm_internal_failure_exception.CloudHsmInternalFailureException.from_cbor(
+            raise capo_cloudhsm_v2.errors.cloud_hsm_internal_failure_exception.CloudHsmInternalFailureException._from_cbor(
                 data, message, response=response
             )
         case "CloudHsmInvalidRequestException":
-            raise capo_cloudhsm_v2.errors.cloud_hsm_invalid_request_exception.CloudHsmInvalidRequestException.from_cbor(
+            raise capo_cloudhsm_v2.errors.cloud_hsm_invalid_request_exception.CloudHsmInvalidRequestException._from_cbor(
                 data, message, response=response
             )
         case "CloudHsmResourceNotFoundException":
-            raise capo_cloudhsm_v2.errors.cloud_hsm_resource_not_found_exception.CloudHsmResourceNotFoundException.from_cbor(
+            raise capo_cloudhsm_v2.errors.cloud_hsm_resource_not_found_exception.CloudHsmResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case "CloudHsmServiceException":
-            raise capo_cloudhsm_v2.errors.cloud_hsm_service_exception.CloudHsmServiceException.from_cbor(
+            raise capo_cloudhsm_v2.errors.cloud_hsm_service_exception.CloudHsmServiceException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -57,7 +57,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudhsm_v2.types.get_resource_policy_response.GetResourcePolicyResponse:
-    out: capo_cloudhsm_v2.types.get_resource_policy_response.GetResourcePolicyResponse = capo_cloudhsm_v2.types.get_resource_policy_response.deserialize_cbor(
+    out: capo_cloudhsm_v2.types.get_resource_policy_response.GetResourcePolicyResponse = capo_cloudhsm_v2.types.get_resource_policy_response._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -66,7 +66,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudhsm_v2.types.get_resource_policy_response.GetResourcePolicyResponse:
-    out: capo_cloudhsm_v2.types.get_resource_policy_response.GetResourcePolicyResponse = capo_cloudhsm_v2.types.get_resource_policy_response.deserialize_cbor(
+    out: capo_cloudhsm_v2.types.get_resource_policy_response.GetResourcePolicyResponse = capo_cloudhsm_v2.types.get_resource_policy_response._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -121,7 +121,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_cloudhsm_v2.types.get_resource_policy_request.serialize_cbor(input_)
+        capo_cloudhsm_v2.types.get_resource_policy_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

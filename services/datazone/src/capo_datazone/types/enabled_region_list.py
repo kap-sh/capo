@@ -9,9 +9,9 @@ EnabledRegionList: TypeAlias = list["capo_datazone.types.region_name.RegionName"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnabledRegionList) -> list:
+def _serialize_json(value: EnabledRegionList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> EnabledRegionList:
+def _deserialize_json(data: list) -> EnabledRegionList:
     return [item for item in data if item is not None]

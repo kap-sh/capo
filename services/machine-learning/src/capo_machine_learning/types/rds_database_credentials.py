@@ -15,14 +15,14 @@ class RDSDatabaseCredentials(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RDSDatabaseCredentials) -> dict:
+def _serialize_aws_json_1_1(value: RDSDatabaseCredentials) -> dict:
     out: dict = {}
     out["Username"] = value["username"]
     out["Password"] = value["password"]
     return out
 
 
-def redact_sensitive(value: RDSDatabaseCredentials) -> dict[str, Any]:
+def _redact_sensitive(value: RDSDatabaseCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

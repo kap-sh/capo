@@ -33,13 +33,13 @@ class CreateSessionOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CreateSessionOutput:
+def _deserialize_xml(el: Element) -> CreateSessionOutput:
     out: CreateSessionOutput = {}  # type: ignore[typeddict-item]
     child_credentials = el.find("Credentials")
     if child_credentials is not None:
         import capo_s3.types.session_credentials
 
-        out["credentials"] = capo_s3.types.session_credentials.deserialize_xml(
+        out["credentials"] = capo_s3.types.session_credentials._deserialize_xml(
             child_credentials
         )
     else:
@@ -47,7 +47,7 @@ def deserialize_xml(el: Element) -> CreateSessionOutput:
     return out
 
 
-def redact_sensitive(value: CreateSessionOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateSessionOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ssekms_key_id" in value:
         out["ssekms_key_id"] = "*** Sensitive Data Redacted ***"
@@ -56,7 +56,7 @@ def redact_sensitive(value: CreateSessionOutput) -> dict[str, Any]:
     if "credentials" in value:
         import capo_s3.types.session_credentials
 
-        out["credentials"] = capo_s3.types.session_credentials.redact_sensitive(
+        out["credentials"] = capo_s3.types.session_credentials._redact_sensitive(
             value["credentials"]
         )
     return out

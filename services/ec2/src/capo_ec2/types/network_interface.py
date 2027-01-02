@@ -111,14 +111,14 @@ class NetworkInterface(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NetworkInterface:
+def _deserialize_ec2_query(el: Element) -> NetworkInterface:
     out: NetworkInterface = {}  # type: ignore[typeddict-item]
     child_association = el.find("association")
     if child_association is not None:
         import capo_ec2.types.network_interface_association
 
         out["association"] = (
-            capo_ec2.types.network_interface_association.deserialize_ec2_query(
+            capo_ec2.types.network_interface_association._deserialize_ec2_query(
                 child_association
             )
         )
@@ -127,7 +127,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInterface:
         import capo_ec2.types.network_interface_attachment
 
         out["attachment"] = (
-            capo_ec2.types.network_interface_attachment.deserialize_ec2_query(
+            capo_ec2.types.network_interface_attachment._deserialize_ec2_query(
                 child_attachment
             )
         )
@@ -139,7 +139,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInterface:
         import capo_ec2.types.connection_tracking_configuration
 
         out["connection_tracking_configuration"] = (
-            capo_ec2.types.connection_tracking_configuration.deserialize_ec2_query(
+            capo_ec2.types.connection_tracking_configuration._deserialize_ec2_query(
                 child_connection_tracking_configuration
             )
         )
@@ -150,7 +150,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInterface:
     if child_groups is not None:
         import capo_ec2.types.group_identifier_list
 
-        out["groups"] = capo_ec2.types.group_identifier_list.deserialize_ec2_query(
+        out["groups"] = capo_ec2.types.group_identifier_list._deserialize_ec2_query(
             child_groups
         )
     child_interface_type = el.find("interfaceType")
@@ -158,7 +158,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInterface:
         import capo_ec2.types.network_interface_type
 
         out["interface_type"] = (
-            capo_ec2.types.network_interface_type.deserialize_ec2_query(
+            capo_ec2.types.network_interface_type._deserialize_ec2_query(
                 child_interface_type
             )
         )
@@ -167,7 +167,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInterface:
         import capo_ec2.types.network_interface_ipv6_addresses_list
 
         out["ipv6_addresses"] = (
-            capo_ec2.types.network_interface_ipv6_addresses_list.deserialize_ec2_query(
+            capo_ec2.types.network_interface_ipv6_addresses_list._deserialize_ec2_query(
                 child_ipv6_addresses
             )
         )
@@ -194,7 +194,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInterface:
         import capo_ec2.types.public_ip_dns_name_options
 
         out["public_ip_dns_name_options"] = (
-            capo_ec2.types.public_ip_dns_name_options.deserialize_ec2_query(
+            capo_ec2.types.public_ip_dns_name_options._deserialize_ec2_query(
                 child_public_ip_dns_name_options
             )
         )
@@ -206,7 +206,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInterface:
         import capo_ec2.types.network_interface_private_ip_address_list
 
         out["private_ip_addresses"] = (
-            capo_ec2.types.network_interface_private_ip_address_list.deserialize_ec2_query(
+            capo_ec2.types.network_interface_private_ip_address_list._deserialize_ec2_query(
                 child_private_ip_addresses
             )
         )
@@ -214,14 +214,14 @@ def deserialize_ec2_query(el: Element) -> NetworkInterface:
     if child_ipv4_prefixes is not None:
         import capo_ec2.types.ipv4_prefixes_list
 
-        out["ipv4_prefixes"] = capo_ec2.types.ipv4_prefixes_list.deserialize_ec2_query(
+        out["ipv4_prefixes"] = capo_ec2.types.ipv4_prefixes_list._deserialize_ec2_query(
             child_ipv4_prefixes
         )
     child_ipv6_prefixes = el.find("ipv6PrefixSet")
     if child_ipv6_prefixes is not None:
         import capo_ec2.types.ipv6_prefixes_list
 
-        out["ipv6_prefixes"] = capo_ec2.types.ipv6_prefixes_list.deserialize_ec2_query(
+        out["ipv6_prefixes"] = capo_ec2.types.ipv6_prefixes_list._deserialize_ec2_query(
             child_ipv6_prefixes
         )
     child_requester_id = el.find("requesterId")
@@ -241,7 +241,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInterface:
     if child_status is not None:
         import capo_ec2.types.network_interface_status
 
-        out["status"] = capo_ec2.types.network_interface_status.deserialize_ec2_query(
+        out["status"] = capo_ec2.types.network_interface_status._deserialize_ec2_query(
             child_status
         )
     child_subnet_id = el.find("subnetId")
@@ -251,7 +251,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInterface:
     if child_tag_set is not None:
         import capo_ec2.types.tag_list
 
-        out["tag_set"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tag_set)
+        out["tag_set"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tag_set)
     child_vpc_id = el.find("vpcId")
     if child_vpc_id is not None:
         out["vpc_id"] = str(child_vpc_id.text or "")
@@ -270,7 +270,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInterface:
     if child_operator is not None:
         import capo_ec2.types.operator_response
 
-        out["operator"] = capo_ec2.types.operator_response.deserialize_ec2_query(
+        out["operator"] = capo_ec2.types.operator_response._deserialize_ec2_query(
             child_operator
         )
     child_associated_subnets = el.find("associatedSubnetSet")
@@ -278,7 +278,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInterface:
         import capo_ec2.types.associated_subnet_list
 
         out["associated_subnets"] = (
-            capo_ec2.types.associated_subnet_list.deserialize_ec2_query(
+            capo_ec2.types.associated_subnet_list._deserialize_ec2_query(
                 child_associated_subnets
             )
         )

@@ -17,13 +17,13 @@ class UpdateResolverRuleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateResolverRuleRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateResolverRuleRequest) -> dict:
     out: dict = {}
     out["ResolverRuleId"] = value["resolver_rule_id"]
     import capo_route53resolver.types.resolver_rule_config
 
     out["Config"] = (
-        capo_route53resolver.types.resolver_rule_config.serialize_aws_json_1_1(
+        capo_route53resolver.types.resolver_rule_config._serialize_aws_json_1_1(
             value["config"]
         )
     )

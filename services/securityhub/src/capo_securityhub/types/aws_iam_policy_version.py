@@ -19,7 +19,7 @@ class AwsIamPolicyVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsIamPolicyVersion) -> dict:
+def _serialize_json(value: AwsIamPolicyVersion) -> dict:
     out: dict = {}
     if "version_id" in value:
         out["VersionId"] = value["version_id"]
@@ -30,7 +30,7 @@ def serialize_json(value: AwsIamPolicyVersion) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsIamPolicyVersion:
+def _deserialize_json(data: dict) -> AwsIamPolicyVersion:
     out: AwsIamPolicyVersion = {}  # type: ignore[typeddict-item]
     if data.get("VersionId") is not None:
         out["version_id"] = data["VersionId"]

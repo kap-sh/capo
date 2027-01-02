@@ -16,7 +16,7 @@ class IsolineAllowOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IsolineAllowOptions) -> dict:
+def _serialize_json(value: IsolineAllowOptions) -> dict:
     out: dict = {}
     if "hot" in value:
         out["Hot"] = value["hot"]
@@ -25,7 +25,7 @@ def serialize_json(value: IsolineAllowOptions) -> dict:
     return out
 
 
-def redact_sensitive(value: IsolineAllowOptions) -> dict[str, Any]:
+def _redact_sensitive(value: IsolineAllowOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "hot" in value:
         out["hot"] = "*** Sensitive Data Redacted ***"

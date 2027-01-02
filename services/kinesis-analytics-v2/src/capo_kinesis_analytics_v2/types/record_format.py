@@ -21,12 +21,12 @@ class RecordFormat(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecordFormat) -> dict:
+def _serialize_aws_json_1_1(value: RecordFormat) -> dict:
     out: dict = {}
     import capo_kinesis_analytics_v2.types.record_format_type
 
     out["RecordFormatType"] = (
-        capo_kinesis_analytics_v2.types.record_format_type.serialize_aws_json_1_1(
+        capo_kinesis_analytics_v2.types.record_format_type._serialize_aws_json_1_1(
             value["record_format_type"]
         )
     )
@@ -34,20 +34,20 @@ def serialize_aws_json_1_1(value: RecordFormat) -> dict:
         import capo_kinesis_analytics_v2.types.mapping_parameters
 
         out["MappingParameters"] = (
-            capo_kinesis_analytics_v2.types.mapping_parameters.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.mapping_parameters._serialize_aws_json_1_1(
                 value["mapping_parameters"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RecordFormat:
+def _deserialize_aws_json_1_1(data: dict) -> RecordFormat:
     out: RecordFormat = {}  # type: ignore[typeddict-item]
     if data.get("RecordFormatType") is not None:
         import capo_kinesis_analytics_v2.types.record_format_type
 
         out["record_format_type"] = (
-            capo_kinesis_analytics_v2.types.record_format_type.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.record_format_type._deserialize_aws_json_1_1(
                 data["RecordFormatType"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecordFormat:
         import capo_kinesis_analytics_v2.types.mapping_parameters
 
         out["mapping_parameters"] = (
-            capo_kinesis_analytics_v2.types.mapping_parameters.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.mapping_parameters._deserialize_aws_json_1_1(
                 data["MappingParameters"]
             )
         )

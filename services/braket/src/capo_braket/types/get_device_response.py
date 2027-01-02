@@ -37,7 +37,7 @@ class GetDeviceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDeviceResponse:
+def _deserialize_json(data: dict) -> GetDeviceResponse:
     out: GetDeviceResponse = {}  # type: ignore[typeddict-item]
     if data.get("deviceArn") is not None:
         out["device_arn"] = data["deviceArn"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> GetDeviceResponse:
         import capo_braket.types.device_status_reason
 
         out["device_status_reason"] = (
-            capo_braket.types.device_status_reason.deserialize_json(
+            capo_braket.types.device_status_reason._deserialize_json(
                 data["deviceStatusReason"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> GetDeviceResponse:
         import capo_braket.types.device_queue_info_list
 
         out["device_queue_info"] = (
-            capo_braket.types.device_queue_info_list.deserialize_json(
+            capo_braket.types.device_queue_info_list._deserialize_json(
                 data["deviceQueueInfo"]
             )
         )

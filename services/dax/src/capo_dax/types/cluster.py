@@ -70,7 +70,7 @@ class Cluster(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Cluster:
+def _deserialize_aws_json_1_1(data: dict) -> Cluster:
     out: Cluster = {}  # type: ignore[typeddict-item]
     if data.get("ClusterName") is not None:
         out["cluster_name"] = data["ClusterName"]
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> Cluster:
         import capo_dax.types.endpoint
 
         out["cluster_discovery_endpoint"] = (
-            capo_dax.types.endpoint.deserialize_aws_json_1_1(
+            capo_dax.types.endpoint._deserialize_aws_json_1_1(
                 data["ClusterDiscoveryEndpoint"]
             )
         )
@@ -98,21 +98,21 @@ def deserialize_aws_json_1_1(data: dict) -> Cluster:
         import capo_dax.types.node_identifier_list
 
         out["node_ids_to_remove"] = (
-            capo_dax.types.node_identifier_list.deserialize_aws_json_1_1(
+            capo_dax.types.node_identifier_list._deserialize_aws_json_1_1(
                 data["NodeIdsToRemove"]
             )
         )
     if data.get("Nodes") is not None:
         import capo_dax.types.node_list
 
-        out["nodes"] = capo_dax.types.node_list.deserialize_aws_json_1_1(data["Nodes"])
+        out["nodes"] = capo_dax.types.node_list._deserialize_aws_json_1_1(data["Nodes"])
     if data.get("PreferredMaintenanceWindow") is not None:
         out["preferred_maintenance_window"] = data["PreferredMaintenanceWindow"]
     if data.get("NotificationConfiguration") is not None:
         import capo_dax.types.notification_configuration
 
         out["notification_configuration"] = (
-            capo_dax.types.notification_configuration.deserialize_aws_json_1_1(
+            capo_dax.types.notification_configuration._deserialize_aws_json_1_1(
                 data["NotificationConfiguration"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_aws_json_1_1(data: dict) -> Cluster:
         import capo_dax.types.security_group_membership_list
 
         out["security_groups"] = (
-            capo_dax.types.security_group_membership_list.deserialize_aws_json_1_1(
+            capo_dax.types.security_group_membership_list._deserialize_aws_json_1_1(
                 data["SecurityGroups"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_1(data: dict) -> Cluster:
         import capo_dax.types.parameter_group_status
 
         out["parameter_group"] = (
-            capo_dax.types.parameter_group_status.deserialize_aws_json_1_1(
+            capo_dax.types.parameter_group_status._deserialize_aws_json_1_1(
                 data["ParameterGroup"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_aws_json_1_1(data: dict) -> Cluster:
         import capo_dax.types.sse_description
 
         out["sse_description"] = (
-            capo_dax.types.sse_description.deserialize_aws_json_1_1(
+            capo_dax.types.sse_description._deserialize_aws_json_1_1(
                 data["SSEDescription"]
             )
         )
@@ -148,14 +148,14 @@ def deserialize_aws_json_1_1(data: dict) -> Cluster:
         import capo_dax.types.cluster_endpoint_encryption_type
 
         out["cluster_endpoint_encryption_type"] = (
-            capo_dax.types.cluster_endpoint_encryption_type.deserialize_aws_json_1_1(
+            capo_dax.types.cluster_endpoint_encryption_type._deserialize_aws_json_1_1(
                 data["ClusterEndpointEncryptionType"]
             )
         )
     if data.get("NetworkType") is not None:
         import capo_dax.types.network_type
 
-        out["network_type"] = capo_dax.types.network_type.deserialize_aws_json_1_1(
+        out["network_type"] = capo_dax.types.network_type._deserialize_aws_json_1_1(
             data["NetworkType"]
         )
     return out

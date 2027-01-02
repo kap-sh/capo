@@ -11,20 +11,20 @@ ImageExtractionCategoryTypes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageExtractionCategoryTypes) -> list:
+def _serialize_json(value: ImageExtractionCategoryTypes) -> list:
     import capo_bedrock_data_automation.types.image_extraction_category_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_data_automation.types.image_extraction_category_type.serialize_json(
+            capo_bedrock_data_automation.types.image_extraction_category_type._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> ImageExtractionCategoryTypes:
+def _deserialize_json(data: list) -> ImageExtractionCategoryTypes:
     import capo_bedrock_data_automation.types.image_extraction_category_type
 
     out: ImageExtractionCategoryTypes = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> ImageExtractionCategoryTypes:
         if item is None:
             continue
         out.append(
-            capo_bedrock_data_automation.types.image_extraction_category_type.deserialize_json(
+            capo_bedrock_data_automation.types.image_extraction_category_type._deserialize_json(
                 item
             )
         )

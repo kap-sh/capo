@@ -20,7 +20,7 @@ class BatchCreateCertificateAuthorityReplicaRequestEntry(TypedDict, closed=True)
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: BatchCreateCertificateAuthorityReplicaRequestEntry,
 ) -> dict:
     out: dict = {}
@@ -28,18 +28,18 @@ def serialize_aws_json_1_1(
     if "tags" in value:
         import capo_acm_pca.types.tag_list
 
-        out["Tags"] = capo_acm_pca.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_acm_pca.types.tag_list._serialize_aws_json_1_1(value["tags"])
     out["IdempotencyToken"] = value["idempotency_token"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchCreateCertificateAuthorityReplicaRequestEntry) -> dict:
+def _serialize_cbor(value: BatchCreateCertificateAuthorityReplicaRequestEntry) -> dict:
     out: dict = {}
     out["ReplicaRegion"] = value["replica_region"]
     if "tags" in value:
         import capo_acm_pca.types.tag_list
 
-        out["Tags"] = capo_acm_pca.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_acm_pca.types.tag_list._serialize_cbor(value["tags"])
     out["IdempotencyToken"] = value["idempotency_token"]
     return out

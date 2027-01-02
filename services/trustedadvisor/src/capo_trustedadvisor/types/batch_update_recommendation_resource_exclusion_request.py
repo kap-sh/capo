@@ -14,12 +14,12 @@ class BatchUpdateRecommendationResourceExclusionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateRecommendationResourceExclusionRequest) -> dict:
+def _serialize_json(value: BatchUpdateRecommendationResourceExclusionRequest) -> dict:
     out: dict = {}
     import capo_trustedadvisor.types.recommendation_resource_exclusion_list
 
     out["recommendationResourceExclusions"] = (
-        capo_trustedadvisor.types.recommendation_resource_exclusion_list.serialize_json(
+        capo_trustedadvisor.types.recommendation_resource_exclusion_list._serialize_json(
             value["recommendation_resource_exclusions"]
         )
     )

@@ -16,12 +16,12 @@ class DisassociateLicenseResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateLicenseResponse:
+def _deserialize_json(data: dict) -> DisassociateLicenseResponse:
     out: DisassociateLicenseResponse = {}  # type: ignore[typeddict-item]
     if data.get("workspace") is not None:
         import capo_grafana.types.workspace_description
 
-        out["workspace"] = capo_grafana.types.workspace_description.deserialize_json(
+        out["workspace"] = capo_grafana.types.workspace_description._deserialize_json(
             data["workspace"]
         )
     else:
@@ -29,12 +29,12 @@ def deserialize_json(data: dict) -> DisassociateLicenseResponse:
     return out
 
 
-def redact_sensitive(value: DisassociateLicenseResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DisassociateLicenseResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "workspace" in value:
         import capo_grafana.types.workspace_description
 
-        out["workspace"] = capo_grafana.types.workspace_description.redact_sensitive(
+        out["workspace"] = capo_grafana.types.workspace_description._redact_sensitive(
             value["workspace"]
         )
     return out

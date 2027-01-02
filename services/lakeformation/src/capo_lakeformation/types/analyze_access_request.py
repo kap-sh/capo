@@ -27,18 +27,18 @@ class AnalyzeAccessRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyzeAccessRequest) -> dict:
+def _serialize_json(value: AnalyzeAccessRequest) -> dict:
     out: dict = {}
     import capo_lakeformation.types.data_lake_principal
 
-    out["Principal"] = capo_lakeformation.types.data_lake_principal.serialize_json(
+    out["Principal"] = capo_lakeformation.types.data_lake_principal._serialize_json(
         value["principal"]
     )
     if "groups" in value:
         import capo_lakeformation.types.analyze_access_group_list
 
         out["Groups"] = (
-            capo_lakeformation.types.analyze_access_group_list.serialize_json(
+            capo_lakeformation.types.analyze_access_group_list._serialize_json(
                 value["groups"]
             )
         )
@@ -46,13 +46,13 @@ def serialize_json(value: AnalyzeAccessRequest) -> dict:
         import capo_lakeformation.types.context_attributes_list
 
         out["ContextAttributes"] = (
-            capo_lakeformation.types.context_attributes_list.serialize_json(
+            capo_lakeformation.types.context_attributes_list._serialize_json(
                 value["context_attributes"]
             )
         )
     import capo_lakeformation.types.resource
 
-    out["Resource"] = capo_lakeformation.types.resource.serialize_json(
+    out["Resource"] = capo_lakeformation.types.resource._serialize_json(
         value["resource"]
     )
     return out

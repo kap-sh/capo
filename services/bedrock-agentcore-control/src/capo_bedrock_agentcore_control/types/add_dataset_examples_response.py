@@ -29,7 +29,7 @@ class AddDatasetExamplesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AddDatasetExamplesResponse:
+def _deserialize_json(data: dict) -> AddDatasetExamplesResponse:
     out: AddDatasetExamplesResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasetArn") is not None:
         out["dataset_arn"] = data["datasetArn"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> AddDatasetExamplesResponse:
         import capo_bedrock_agentcore_control.types.dataset_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.dataset_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.dataset_status._deserialize_json(
                 data["status"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> AddDatasetExamplesResponse:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> AddDatasetExamplesResponse:
         import capo_bedrock_agentcore_control.types.example_id_list
 
         out["example_ids"] = (
-            capo_bedrock_agentcore_control.types.example_id_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.example_id_list._deserialize_json(
                 data["exampleIds"]
             )
         )

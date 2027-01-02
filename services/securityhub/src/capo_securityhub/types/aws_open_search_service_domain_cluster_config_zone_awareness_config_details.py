@@ -16,7 +16,7 @@ class AwsOpenSearchServiceDomainClusterConfigZoneAwarenessConfigDetails(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsOpenSearchServiceDomainClusterConfigZoneAwarenessConfigDetails,
 ) -> dict:
     out: dict = {}
@@ -25,7 +25,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsOpenSearchServiceDomainClusterConfigZoneAwarenessConfigDetails:
     out: AwsOpenSearchServiceDomainClusterConfigZoneAwarenessConfigDetails = {}  # type: ignore[typeddict-item]

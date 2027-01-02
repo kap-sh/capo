@@ -31,11 +31,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidRequestException":
-            raise capo_xray.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_xray.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "ThrottledException":
-            raise capo_xray.errors.throttled_exception.ThrottledException.from_json(
+            raise capo_xray.errors.throttled_exception.ThrottledException._from_json(
                 data, message, response=response
             )
         case _:
@@ -46,7 +46,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_xray.types.get_encryption_config_result.GetEncryptionConfigResult:
     out: capo_xray.types.get_encryption_config_result.GetEncryptionConfigResult = (
-        capo_xray.types.get_encryption_config_result.deserialize_json(
+        capo_xray.types.get_encryption_config_result._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -57,7 +57,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_xray.types.get_encryption_config_result.GetEncryptionConfigResult:
     out: capo_xray.types.get_encryption_config_result.GetEncryptionConfigResult = (
-        capo_xray.types.get_encryption_config_result.deserialize_json(
+        capo_xray.types.get_encryption_config_result._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

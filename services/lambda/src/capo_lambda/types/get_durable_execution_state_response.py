@@ -17,12 +17,12 @@ class GetDurableExecutionStateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDurableExecutionStateResponse:
+def _deserialize_json(data: dict) -> GetDurableExecutionStateResponse:
     out: GetDurableExecutionStateResponse = {}  # type: ignore[typeddict-item]
     if data.get("Operations") is not None:
         import capo_lambda.types.operations
 
-        out["operations"] = capo_lambda.types.operations.deserialize_json(
+        out["operations"] = capo_lambda.types.operations._deserialize_json(
             data["Operations"]
         )
     else:
@@ -32,12 +32,12 @@ def deserialize_json(data: dict) -> GetDurableExecutionStateResponse:
     return out
 
 
-def redact_sensitive(value: GetDurableExecutionStateResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetDurableExecutionStateResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "operations" in value:
         import capo_lambda.types.operations
 
-        out["operations"] = capo_lambda.types.operations.redact_sensitive(
+        out["operations"] = capo_lambda.types.operations._redact_sensitive(
             value["operations"]
         )
     return out

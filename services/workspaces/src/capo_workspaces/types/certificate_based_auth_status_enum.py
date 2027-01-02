@@ -9,18 +9,18 @@ CertificateBasedAuthStatusEnum: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CertificateBasedAuthStatusEnum) -> str:
+def _serialize_aws_json_1_1(value: CertificateBasedAuthStatusEnum) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> CertificateBasedAuthStatusEnum:
+def _deserialize_aws_json_1_1(data: str) -> CertificateBasedAuthStatusEnum:
     return cast(CertificateBasedAuthStatusEnum, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CertificateBasedAuthStatusEnum) -> str:
+def _serialize_cbor(value: CertificateBasedAuthStatusEnum) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> CertificateBasedAuthStatusEnum:
+def _deserialize_cbor(data: str) -> CertificateBasedAuthStatusEnum:
     return cast(CertificateBasedAuthStatusEnum, data)

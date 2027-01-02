@@ -16,13 +16,13 @@ class GetCapacityAssignmentConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCapacityAssignmentConfigurationOutput:
+def _deserialize_json(data: dict) -> GetCapacityAssignmentConfigurationOutput:
     out: GetCapacityAssignmentConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("CapacityAssignmentConfiguration") is not None:
         import capo_athena.types.capacity_assignment_configuration
 
         out["capacity_assignment_configuration"] = (
-            capo_athena.types.capacity_assignment_configuration.deserialize_json(
+            capo_athena.types.capacity_assignment_configuration._deserialize_json(
                 data["CapacityAssignmentConfiguration"]
             )
         )

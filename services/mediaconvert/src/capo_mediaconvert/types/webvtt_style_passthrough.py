@@ -12,9 +12,9 @@ WebvttStylePassthrough: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WebvttStylePassthrough) -> str:
+def _serialize_json(value: WebvttStylePassthrough) -> str:
     return value
 
 
-def deserialize_json(data: str) -> WebvttStylePassthrough:
+def _deserialize_json(data: str) -> WebvttStylePassthrough:
     return cast(WebvttStylePassthrough, data)

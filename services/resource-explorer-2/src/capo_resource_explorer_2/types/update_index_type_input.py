@@ -16,7 +16,7 @@ class UpdateIndexTypeInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIndexTypeInput) -> dict:
+def _serialize_json(value: UpdateIndexTypeInput) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     out["Type"] = value["type"]

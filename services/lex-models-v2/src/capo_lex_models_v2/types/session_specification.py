@@ -62,7 +62,7 @@ class SessionSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SessionSpecification:
+def _deserialize_json(data: dict) -> SessionSpecification:
     out: SessionSpecification = {}  # type: ignore[typeddict-item]
     if data.get("botAliasId") is not None:
         out["bot_alias_id"] = data["botAliasId"]
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> SessionSpecification:
         import capo_lex_models_v2.types.timestamp
 
         out["conversation_start_time"] = (
-            capo_lex_models_v2.types.timestamp.deserialize_json(
+            capo_lex_models_v2.types.timestamp._deserialize_json(
                 data["conversationStartTime"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> SessionSpecification:
         import capo_lex_models_v2.types.timestamp
 
         out["conversation_end_time"] = (
-            capo_lex_models_v2.types.timestamp.deserialize_json(
+            capo_lex_models_v2.types.timestamp._deserialize_json(
                 data["conversationEndTime"]
             )
         )
@@ -96,14 +96,14 @@ def deserialize_json(data: dict) -> SessionSpecification:
         import capo_lex_models_v2.types.conversation_end_state
 
         out["conversation_end_state"] = (
-            capo_lex_models_v2.types.conversation_end_state.deserialize_json(
+            capo_lex_models_v2.types.conversation_end_state._deserialize_json(
                 data["conversationEndState"]
             )
         )
     if data.get("mode") is not None:
         import capo_lex_models_v2.types.analytics_modality
 
-        out["mode"] = capo_lex_models_v2.types.analytics_modality.deserialize_json(
+        out["mode"] = capo_lex_models_v2.types.analytics_modality._deserialize_json(
             data["mode"]
         )
     if data.get("numberOfTurns") is not None:
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> SessionSpecification:
         import capo_lex_models_v2.types.invoked_intent_samples
 
         out["invoked_intent_samples"] = (
-            capo_lex_models_v2.types.invoked_intent_samples.deserialize_json(
+            capo_lex_models_v2.types.invoked_intent_samples._deserialize_json(
                 data["invokedIntentSamples"]
             )
         )

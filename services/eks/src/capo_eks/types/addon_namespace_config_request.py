@@ -14,7 +14,7 @@ class AddonNamespaceConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddonNamespaceConfigRequest) -> dict:
+def _serialize_json(value: AddonNamespaceConfigRequest) -> dict:
     out: dict = {}
     if "namespace" in value:
         out["namespace"] = value["namespace"]

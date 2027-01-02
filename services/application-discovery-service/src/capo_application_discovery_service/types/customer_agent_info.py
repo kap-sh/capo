@@ -26,7 +26,7 @@ class CustomerAgentInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CustomerAgentInfo:
+def _deserialize_aws_json_1_1(data: dict) -> CustomerAgentInfo:
     out: CustomerAgentInfo = {}  # type: ignore[typeddict-item]
     if data.get("activeAgents") is not None:
         out["active_agents"] = data["activeAgents"]

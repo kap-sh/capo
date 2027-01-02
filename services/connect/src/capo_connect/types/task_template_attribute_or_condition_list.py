@@ -11,13 +11,13 @@ TaskTemplateAttributeOrConditionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskTemplateAttributeOrConditionList) -> list:
+def _serialize_json(value: TaskTemplateAttributeOrConditionList) -> list:
     import capo_connect.types.task_template_attribute_and_condition
 
     out: list = []
     for item in value:
         out.append(
-            capo_connect.types.task_template_attribute_and_condition.serialize_json(
+            capo_connect.types.task_template_attribute_and_condition._serialize_json(
                 item
             )
         )

@@ -11,7 +11,7 @@ AssessmentControlSets: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssessmentControlSets:
+def _deserialize_json(data: list) -> AssessmentControlSets:
     import capo_auditmanager.types.assessment_control_set
 
     out: AssessmentControlSets = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> AssessmentControlSets:
         if item is None:
             continue
         out.append(
-            capo_auditmanager.types.assessment_control_set.deserialize_json(item)
+            capo_auditmanager.types.assessment_control_set._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: AssessmentControlSets) -> list[Any]:
+def _redact_sensitive(value: AssessmentControlSets) -> list[Any]:
     import capo_auditmanager.types.assessment_control_set
 
     return [
-        capo_auditmanager.types.assessment_control_set.redact_sensitive(item)
+        capo_auditmanager.types.assessment_control_set._redact_sensitive(item)
         for item in value
     ]

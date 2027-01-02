@@ -16,20 +16,22 @@ class CloudFormationCostEstimationResourceCollectionFilter(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudFormationCostEstimationResourceCollectionFilter) -> dict:
+def _serialize_json(
+    value: CloudFormationCostEstimationResourceCollectionFilter,
+) -> dict:
     out: dict = {}
     if "stack_names" in value:
         import capo_devops_guru.types.cost_estimation_stack_names
 
         out["StackNames"] = (
-            capo_devops_guru.types.cost_estimation_stack_names.serialize_json(
+            capo_devops_guru.types.cost_estimation_stack_names._serialize_json(
                 value["stack_names"]
             )
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> CloudFormationCostEstimationResourceCollectionFilter:
     out: CloudFormationCostEstimationResourceCollectionFilter = {}  # type: ignore[typeddict-item]
@@ -37,7 +39,7 @@ def deserialize_json(
         import capo_devops_guru.types.cost_estimation_stack_names
 
         out["stack_names"] = (
-            capo_devops_guru.types.cost_estimation_stack_names.deserialize_json(
+            capo_devops_guru.types.cost_estimation_stack_names._deserialize_json(
                 data["StackNames"]
             )
         )

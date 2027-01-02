@@ -20,12 +20,12 @@ class AttackPhase(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AttackPhase:
+def _deserialize_json(data: dict) -> AttackPhase:
     out: AttackPhase = {}  # type: ignore[typeddict-item]
     if data.get("phase") is not None:
         import capo_guardduty.types.attack_phase_name
 
-        out["phase"] = capo_guardduty.types.attack_phase_name.deserialize_json(
+        out["phase"] = capo_guardduty.types.attack_phase_name._deserialize_json(
             data["phase"]
         )
     if data.get("description") is not None:
@@ -33,5 +33,5 @@ def deserialize_json(data: dict) -> AttackPhase:
     if data.get("attacks") is not None:
         import capo_guardduty.types.attacks
 
-        out["attacks"] = capo_guardduty.types.attacks.deserialize_json(data["attacks"])
+        out["attacks"] = capo_guardduty.types.attacks._deserialize_json(data["attacks"])
     return out

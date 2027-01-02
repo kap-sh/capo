@@ -19,13 +19,13 @@ class ListDocumentVersionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDocumentVersionsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListDocumentVersionsResult:
     out: ListDocumentVersionsResult = {}  # type: ignore[typeddict-item]
     if data.get("DocumentVersions") is not None:
         import capo_ssm.types.document_version_list
 
         out["document_versions"] = (
-            capo_ssm.types.document_version_list.deserialize_aws_json_1_1(
+            capo_ssm.types.document_version_list._deserialize_aws_json_1_1(
                 data["DocumentVersions"]
             )
         )

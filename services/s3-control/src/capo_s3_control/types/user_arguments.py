@@ -15,7 +15,9 @@ UserArguments: TypeAlias = dict[
 
 
 # --- restXml ser/de ---
-def serialize_xml(input_to_serialize: UserArguments, parent: Element, tag: str) -> None:
+def _serialize_xml(
+    input_to_serialize: UserArguments, parent: Element, tag: str
+) -> None:
     el = SubElement(parent, tag)
     for key, value in input_to_serialize.items():
         entry = SubElement(el, "entry")
@@ -23,7 +25,7 @@ def serialize_xml(input_to_serialize: UserArguments, parent: Element, tag: str) 
         SubElement(entry, "value").text = str(value)
 
 
-def deserialize_xml(el: Element) -> UserArguments:
+def _deserialize_xml(el: Element) -> UserArguments:
     out: UserArguments = {}
     for entry in el.findall("entry"):
         key_element = entry.find("key")
@@ -36,7 +38,7 @@ def deserialize_xml(el: Element) -> UserArguments:
     return out
 
 
-def serialize_xml_flat(
+def _serialize_xml_flat(
     input_to_serialize: UserArguments, parent: Element, tag: str
 ) -> None:
     for key, value in input_to_serialize.items():
@@ -45,7 +47,7 @@ def serialize_xml_flat(
         SubElement(entry, "value").text = str(value)
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> UserArguments:
+def _deserialize_xml_flat(parent: Element, tag: str) -> UserArguments:
     out: UserArguments = {}
     for entry in parent.findall(tag):
         key_element = entry.find("key")

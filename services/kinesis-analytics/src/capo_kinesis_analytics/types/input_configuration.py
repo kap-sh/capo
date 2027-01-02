@@ -17,13 +17,13 @@ class InputConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InputConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: InputConfiguration) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     import capo_kinesis_analytics.types.input_starting_position_configuration
 
     out["InputStartingPositionConfiguration"] = (
-        capo_kinesis_analytics.types.input_starting_position_configuration.serialize_aws_json_1_1(
+        capo_kinesis_analytics.types.input_starting_position_configuration._serialize_aws_json_1_1(
             value["input_starting_position_configuration"]
         )
     )

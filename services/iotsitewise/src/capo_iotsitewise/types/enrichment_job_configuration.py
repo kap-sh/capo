@@ -21,7 +21,7 @@ EnrichmentJobConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnrichmentJobConfiguration) -> dict:
+def _serialize_json(value: EnrichmentJobConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EnrichmentJobConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: EnrichmentJobConfiguration) -> dict:
         import capo_iotsitewise.types.event_detection
 
         return {
-            "eventDetection": capo_iotsitewise.types.event_detection.serialize_json(
+            "eventDetection": capo_iotsitewise.types.event_detection._serialize_json(
                 value["eventDetection"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: EnrichmentJobConfiguration) -> dict:
         raise SerializationError("EnrichmentJobConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> EnrichmentJobConfiguration:
+def _deserialize_json(data: dict) -> EnrichmentJobConfiguration:
     if data.get("eventDetection") is not None:
         import capo_iotsitewise.types.event_detection
 
         return {
-            "eventDetection": capo_iotsitewise.types.event_detection.deserialize_json(
+            "eventDetection": capo_iotsitewise.types.event_detection._deserialize_json(
                 data["eventDetection"]
             )
         }

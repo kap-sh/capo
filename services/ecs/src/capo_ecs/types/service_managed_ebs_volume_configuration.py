@@ -45,7 +45,7 @@ class ServiceManagedEBSVolumeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceManagedEBSVolumeConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ServiceManagedEBSVolumeConfiguration) -> dict:
     out: dict = {}
     if "encrypted" in value:
         out["encrypted"] = value["encrypted"]
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: ServiceManagedEBSVolumeConfiguration) -> dict:
         import capo_ecs.types.ebs_tag_specifications
 
         out["tagSpecifications"] = (
-            capo_ecs.types.ebs_tag_specifications.serialize_aws_json_1_1(
+            capo_ecs.types.ebs_tag_specifications._serialize_aws_json_1_1(
                 value["tag_specifications"]
             )
         )
@@ -76,14 +76,14 @@ def serialize_aws_json_1_1(value: ServiceManagedEBSVolumeConfiguration) -> dict:
         import capo_ecs.types.task_filesystem_type
 
         out["filesystemType"] = (
-            capo_ecs.types.task_filesystem_type.serialize_aws_json_1_1(
+            capo_ecs.types.task_filesystem_type._serialize_aws_json_1_1(
                 value["filesystem_type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ServiceManagedEBSVolumeConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceManagedEBSVolumeConfiguration:
     out: ServiceManagedEBSVolumeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("encrypted") is not None:
         out["encrypted"] = data["encrypted"]
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceManagedEBSVolumeConfiguration
         import capo_ecs.types.ebs_tag_specifications
 
         out["tag_specifications"] = (
-            capo_ecs.types.ebs_tag_specifications.deserialize_aws_json_1_1(
+            capo_ecs.types.ebs_tag_specifications._deserialize_aws_json_1_1(
                 data["tagSpecifications"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceManagedEBSVolumeConfiguration
         import capo_ecs.types.task_filesystem_type
 
         out["filesystem_type"] = (
-            capo_ecs.types.task_filesystem_type.deserialize_aws_json_1_1(
+            capo_ecs.types.task_filesystem_type._deserialize_aws_json_1_1(
                 data["filesystemType"]
             )
         )

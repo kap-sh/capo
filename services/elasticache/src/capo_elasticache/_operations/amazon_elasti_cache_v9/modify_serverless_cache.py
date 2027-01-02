@@ -44,35 +44,35 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidCredentialsException":
-            raise capo_elasticache.errors.invalid_credentials_exception.InvalidCredentialsException.from_query(
+            raise capo_elasticache.errors.invalid_credentials_exception.InvalidCredentialsException._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameterCombination":
-            raise capo_elasticache.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameterValue":
-            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_query(
                 error_el, message, response=response
             )
         case "InvalidServerlessCacheStateFault":
-            raise capo_elasticache.errors.invalid_serverless_cache_state_fault.InvalidServerlessCacheStateFault.from_query(
+            raise capo_elasticache.errors.invalid_serverless_cache_state_fault.InvalidServerlessCacheStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidUserGroupState":
-            raise capo_elasticache.errors.invalid_user_group_state_fault.InvalidUserGroupStateFault.from_query(
+            raise capo_elasticache.errors.invalid_user_group_state_fault.InvalidUserGroupStateFault._from_query(
                 error_el, message, response=response
             )
         case "ServerlessCacheNotFoundFault":
-            raise capo_elasticache.errors.serverless_cache_not_found_fault.ServerlessCacheNotFoundFault.from_query(
+            raise capo_elasticache.errors.serverless_cache_not_found_fault.ServerlessCacheNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "ServiceLinkedRoleNotFoundFault":
-            raise capo_elasticache.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault.from_query(
+            raise capo_elasticache.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "UserGroupNotFound":
-            raise capo_elasticache.errors.user_group_not_found_fault.UserGroupNotFoundFault.from_query(
+            raise capo_elasticache.errors.user_group_not_found_fault.UserGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -84,7 +84,7 @@ def handle_response(
 ) -> capo_elasticache.types.modify_serverless_cache_response.ModifyServerlessCacheResponse:
     root = fromstring(response.read())
     result = root.find("ModifyServerlessCacheResult")
-    out: capo_elasticache.types.modify_serverless_cache_response.ModifyServerlessCacheResponse = capo_elasticache.types.modify_serverless_cache_response.deserialize_query(
+    out: capo_elasticache.types.modify_serverless_cache_response.ModifyServerlessCacheResponse = capo_elasticache.types.modify_serverless_cache_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -95,7 +95,7 @@ async def async_handle_response(
 ) -> capo_elasticache.types.modify_serverless_cache_response.ModifyServerlessCacheResponse:
     root = fromstring(await response.aread())
     result = root.find("ModifyServerlessCacheResult")
-    out: capo_elasticache.types.modify_serverless_cache_response.ModifyServerlessCacheResponse = capo_elasticache.types.modify_serverless_cache_response.deserialize_query(
+    out: capo_elasticache.types.modify_serverless_cache_response.ModifyServerlessCacheResponse = capo_elasticache.types.modify_serverless_cache_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -147,7 +147,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ModifyServerlessCache"))
     pairs.append(("Version", "2015-02-02"))
-    capo_elasticache.types.modify_serverless_cache_request.serialize_query(
+    capo_elasticache.types.modify_serverless_cache_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

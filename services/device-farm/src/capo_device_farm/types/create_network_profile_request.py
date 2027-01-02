@@ -45,7 +45,7 @@ class CreateNetworkProfileRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateNetworkProfileRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateNetworkProfileRequest) -> dict:
     out: dict = {}
     out["projectArn"] = value["project_arn"]
     out["name"] = value["name"]
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: CreateNetworkProfileRequest) -> dict:
         import capo_device_farm.types.network_profile_type
 
         out["type"] = (
-            capo_device_farm.types.network_profile_type.serialize_aws_json_1_1(
+            capo_device_farm.types.network_profile_type._serialize_aws_json_1_1(
                 value["type"]
             )
         )

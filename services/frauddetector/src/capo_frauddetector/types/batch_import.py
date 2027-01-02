@@ -49,7 +49,7 @@ class BatchImport(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchImport:
+def _deserialize_aws_json_1_1(data: dict) -> BatchImport:
     out: BatchImport = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:
         out["job_id"] = data["jobId"]
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchImport:
         import capo_frauddetector.types.async_job_status
 
         out["status"] = (
-            capo_frauddetector.types.async_job_status.deserialize_aws_json_1_1(
+            capo_frauddetector.types.async_job_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )

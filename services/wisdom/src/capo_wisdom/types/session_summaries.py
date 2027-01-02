@@ -9,12 +9,12 @@ SessionSummaries: TypeAlias = list["capo_wisdom.types.session_summary.SessionSum
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SessionSummaries:
+def _deserialize_json(data: list) -> SessionSummaries:
     import capo_wisdom.types.session_summary
 
     out: SessionSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wisdom.types.session_summary.deserialize_json(item))
+        out.append(capo_wisdom.types.session_summary._deserialize_json(item))
     return out

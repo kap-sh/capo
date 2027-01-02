@@ -60,7 +60,7 @@ class ReservedElasticsearchInstance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReservedElasticsearchInstance:
+def _deserialize_json(data: dict) -> ReservedElasticsearchInstance:
     out: ReservedElasticsearchInstance = {}  # type: ignore[typeddict-item]
     if data.get("ReservationName") is not None:
         out["reservation_name"] = data["ReservationName"]
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> ReservedElasticsearchInstance:
         import capo_elasticsearch_service.types.es_partition_instance_type
 
         out["elasticsearch_instance_type"] = (
-            capo_elasticsearch_service.types.es_partition_instance_type.deserialize_json(
+            capo_elasticsearch_service.types.es_partition_instance_type._deserialize_json(
                 data["ElasticsearchInstanceType"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> ReservedElasticsearchInstance:
         import capo_elasticsearch_service.types.update_timestamp
 
         out["start_time"] = (
-            capo_elasticsearch_service.types.update_timestamp.deserialize_json(
+            capo_elasticsearch_service.types.update_timestamp._deserialize_json(
                 data["StartTime"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> ReservedElasticsearchInstance:
         import capo_elasticsearch_service.types.reserved_elasticsearch_instance_payment_option
 
         out["payment_option"] = (
-            capo_elasticsearch_service.types.reserved_elasticsearch_instance_payment_option.deserialize_json(
+            capo_elasticsearch_service.types.reserved_elasticsearch_instance_payment_option._deserialize_json(
                 data["PaymentOption"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> ReservedElasticsearchInstance:
         import capo_elasticsearch_service.types.recurring_charge_list
 
         out["recurring_charges"] = (
-            capo_elasticsearch_service.types.recurring_charge_list.deserialize_json(
+            capo_elasticsearch_service.types.recurring_charge_list._deserialize_json(
                 data["RecurringCharges"]
             )
         )

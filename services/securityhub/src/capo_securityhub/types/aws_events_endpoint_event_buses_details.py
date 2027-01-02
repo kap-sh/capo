@@ -14,14 +14,14 @@ class AwsEventsEndpointEventBusesDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEventsEndpointEventBusesDetails) -> dict:
+def _serialize_json(value: AwsEventsEndpointEventBusesDetails) -> dict:
     out: dict = {}
     if "event_bus_arn" in value:
         out["EventBusArn"] = value["event_bus_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsEventsEndpointEventBusesDetails:
+def _deserialize_json(data: dict) -> AwsEventsEndpointEventBusesDetails:
     out: AwsEventsEndpointEventBusesDetails = {}  # type: ignore[typeddict-item]
     if data.get("EventBusArn") is not None:
         out["event_bus_arn"] = data["EventBusArn"]

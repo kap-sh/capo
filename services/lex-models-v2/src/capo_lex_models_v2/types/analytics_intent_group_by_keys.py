@@ -11,7 +11,7 @@ AnalyticsIntentGroupByKeys: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AnalyticsIntentGroupByKeys:
+def _deserialize_json(data: list) -> AnalyticsIntentGroupByKeys:
     import capo_lex_models_v2.types.analytics_intent_group_by_key
 
     out: AnalyticsIntentGroupByKeys = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AnalyticsIntentGroupByKeys:
         if item is None:
             continue
         out.append(
-            capo_lex_models_v2.types.analytics_intent_group_by_key.deserialize_json(
+            capo_lex_models_v2.types.analytics_intent_group_by_key._deserialize_json(
                 item
             )
         )

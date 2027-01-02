@@ -9,12 +9,12 @@ AuthParameterList: TypeAlias = list["capo_appflow.types.auth_parameter.AuthParam
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AuthParameterList:
+def _deserialize_json(data: list) -> AuthParameterList:
     import capo_appflow.types.auth_parameter
 
     out: AuthParameterList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appflow.types.auth_parameter.deserialize_json(item))
+        out.append(capo_appflow.types.auth_parameter._deserialize_json(item))
     return out

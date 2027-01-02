@@ -32,7 +32,7 @@ class CreateRetrievalInstructionVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateRetrievalInstructionVersionResponse:
+def _deserialize_json(data: dict) -> CreateRetrievalInstructionVersionResponse:
     out: CreateRetrievalInstructionVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("retrievalInstructionId") is not None:
         out["retrieval_instruction_id"] = data["retrievalInstructionId"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> CreateRetrievalInstructionVersionResponse:
     if data.get("createdAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["created_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["created_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> CreateRetrievalInstructionVersionResponse:
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: CreateRetrievalInstructionVersionResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

@@ -11,7 +11,7 @@ BatchGetCollaborationAnalysisTemplateErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchGetCollaborationAnalysisTemplateErrorList:
+def _deserialize_json(data: list) -> BatchGetCollaborationAnalysisTemplateErrorList:
     import capo_cleanrooms.types.batch_get_collaboration_analysis_template_error
 
     out: BatchGetCollaborationAnalysisTemplateErrorList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchGetCollaborationAnalysisTemplateErrorLi
         if item is None:
             continue
         out.append(
-            capo_cleanrooms.types.batch_get_collaboration_analysis_template_error.deserialize_json(
+            capo_cleanrooms.types.batch_get_collaboration_analysis_template_error._deserialize_json(
                 item
             )
         )

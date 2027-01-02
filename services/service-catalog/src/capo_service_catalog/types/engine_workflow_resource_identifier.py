@@ -16,13 +16,13 @@ class EngineWorkflowResourceIdentifier(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EngineWorkflowResourceIdentifier) -> dict:
+def _serialize_aws_json_1_1(value: EngineWorkflowResourceIdentifier) -> dict:
     out: dict = {}
     if "unique_tag" in value:
         import capo_service_catalog.types.unique_tag_resource_identifier
 
         out["UniqueTag"] = (
-            capo_service_catalog.types.unique_tag_resource_identifier.serialize_aws_json_1_1(
+            capo_service_catalog.types.unique_tag_resource_identifier._serialize_aws_json_1_1(
                 value["unique_tag"]
             )
         )
@@ -30,13 +30,13 @@ def serialize_aws_json_1_1(value: EngineWorkflowResourceIdentifier) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EngineWorkflowResourceIdentifier) -> dict:
+def _serialize_cbor(value: EngineWorkflowResourceIdentifier) -> dict:
     out: dict = {}
     if "unique_tag" in value:
         import capo_service_catalog.types.unique_tag_resource_identifier
 
         out["UniqueTag"] = (
-            capo_service_catalog.types.unique_tag_resource_identifier.serialize_cbor(
+            capo_service_catalog.types.unique_tag_resource_identifier._serialize_cbor(
                 value["unique_tag"]
             )
         )

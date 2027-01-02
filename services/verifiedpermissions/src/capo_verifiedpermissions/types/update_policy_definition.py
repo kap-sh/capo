@@ -21,7 +21,7 @@ UpdatePolicyDefinition: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdatePolicyDefinition) -> dict:
+def _serialize_aws_json_1_0(value: UpdatePolicyDefinition) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"UpdatePolicyDefinition: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_aws_json_1_0(value: UpdatePolicyDefinition) -> dict:
         import capo_verifiedpermissions.types.update_static_policy_definition
 
         return {
-            "static": capo_verifiedpermissions.types.update_static_policy_definition.serialize_aws_json_1_0(
+            "static": capo_verifiedpermissions.types.update_static_policy_definition._serialize_aws_json_1_0(
                 value["static"]
             )
         }
@@ -38,13 +38,13 @@ def serialize_aws_json_1_0(value: UpdatePolicyDefinition) -> dict:
         raise SerializationError("UpdatePolicyDefinition: no variant present")
 
 
-def redact_sensitive(value: UpdatePolicyDefinition) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatePolicyDefinition) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "static" in value:
         import capo_verifiedpermissions.types.update_static_policy_definition
 
         out["static"] = (
-            capo_verifiedpermissions.types.update_static_policy_definition.redact_sensitive(
+            capo_verifiedpermissions.types.update_static_policy_definition._redact_sensitive(
                 value["static"]
             )
         )

@@ -32,19 +32,19 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InternalServerException":
-            raise capo_comprehend.errors.internal_server_exception.InternalServerException.from_cbor(
+            raise capo_comprehend.errors.internal_server_exception.InternalServerException._from_cbor(
                 data, message, response=response
             )
         case "InvalidFilterException":
-            raise capo_comprehend.errors.invalid_filter_exception.InvalidFilterException.from_cbor(
+            raise capo_comprehend.errors.invalid_filter_exception.InvalidFilterException._from_cbor(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_comprehend.errors.invalid_request_exception.InvalidRequestException.from_cbor(
+            raise capo_comprehend.errors.invalid_request_exception.InvalidRequestException._from_cbor(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_comprehend.errors.too_many_requests_exception.TooManyRequestsException.from_cbor(
+            raise capo_comprehend.errors.too_many_requests_exception.TooManyRequestsException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_response(
 ) -> (
     capo_comprehend.types.list_entity_recognizers_response.ListEntityRecognizersResponse
 ):
-    out: capo_comprehend.types.list_entity_recognizers_response.ListEntityRecognizersResponse = capo_comprehend.types.list_entity_recognizers_response.deserialize_cbor(
+    out: capo_comprehend.types.list_entity_recognizers_response.ListEntityRecognizersResponse = capo_comprehend.types.list_entity_recognizers_response._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -67,7 +67,7 @@ async def async_handle_response(
 ) -> (
     capo_comprehend.types.list_entity_recognizers_response.ListEntityRecognizersResponse
 ):
-    out: capo_comprehend.types.list_entity_recognizers_response.ListEntityRecognizersResponse = capo_comprehend.types.list_entity_recognizers_response.deserialize_cbor(
+    out: capo_comprehend.types.list_entity_recognizers_response.ListEntityRecognizersResponse = capo_comprehend.types.list_entity_recognizers_response._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -122,7 +122,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_comprehend.types.list_entity_recognizers_request.serialize_cbor(input_)
+        capo_comprehend.types.list_entity_recognizers_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

@@ -20,7 +20,7 @@ class QueryRefinement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QueryRefinement:
+def _deserialize_json(data: dict) -> QueryRefinement:
     out: QueryRefinement = {}  # type: ignore[typeddict-item]
     if data.get("RefinedTerm") is not None:
         out["refined_term"] = data["RefinedTerm"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> QueryRefinement:
     return out
 
 
-def redact_sensitive(value: QueryRefinement) -> dict[str, Any]:
+def _redact_sensitive(value: QueryRefinement) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "refined_term" in value:
         out["refined_term"] = "*** Sensitive Data Redacted ***"

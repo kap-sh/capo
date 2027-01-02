@@ -14,7 +14,7 @@ class TransferDomainResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TransferDomainResponse:
+def _deserialize_aws_json_1_1(data: dict) -> TransferDomainResponse:
     out: TransferDomainResponse = {}  # type: ignore[typeddict-item]
     if data.get("OperationId") is not None:
         out["operation_id"] = data["OperationId"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> TransferDomainResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TransferDomainResponse:
+def _deserialize_cbor(data: dict) -> TransferDomainResponse:
     out: TransferDomainResponse = {}  # type: ignore[typeddict-item]
     if data.get("OperationId") is not None:
         out["operation_id"] = data["OperationId"]

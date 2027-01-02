@@ -23,12 +23,12 @@ class ListNotebookMetadataInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNotebookMetadataInput) -> dict:
+def _serialize_json(value: ListNotebookMetadataInput) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_athena.types.filter_definition
 
-        out["Filters"] = capo_athena.types.filter_definition.serialize_json(
+        out["Filters"] = capo_athena.types.filter_definition._serialize_json(
             value["filters"]
         )
     if "next_token" in value:

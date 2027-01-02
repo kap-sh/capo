@@ -16,7 +16,7 @@ class AssociateBrowserSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateBrowserSettingsResponse:
+def _deserialize_json(data: dict) -> AssociateBrowserSettingsResponse:
     out: AssociateBrowserSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("portalArn") is not None:
         out["portal_arn"] = data["portalArn"]

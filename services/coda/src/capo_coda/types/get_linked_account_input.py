@@ -14,7 +14,7 @@ class GetLinkedAccountInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetLinkedAccountInput) -> dict:
+def _serialize_aws_json_1_0(value: GetLinkedAccountInput) -> dict:
     out: dict = {}
     out["LinkedAccountArn"] = value["linked_account_arn"]
     return out

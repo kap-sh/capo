@@ -38,31 +38,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AlreadyExistsException":
-            raise capo_backup.errors.already_exists_exception.AlreadyExistsException.from_json(
+            raise capo_backup.errors.already_exists_exception.AlreadyExistsException._from_json(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_backup.errors.conflict_exception.ConflictException.from_json(
+            raise capo_backup.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_backup.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_json(
+            raise capo_backup.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_json(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_backup.errors.limit_exceeded_exception.LimitExceededException.from_json(
+            raise capo_backup.errors.limit_exceeded_exception.LimitExceededException._from_json(
                 data, message, response=response
             )
         case "MissingParameterValueException":
-            raise capo_backup.errors.missing_parameter_value_exception.MissingParameterValueException.from_json(
+            raise capo_backup.errors.missing_parameter_value_exception.MissingParameterValueException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_backup.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_backup.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_backup.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_backup.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case _:
@@ -73,7 +73,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_backup.types.update_framework_output.UpdateFrameworkOutput:
     out: capo_backup.types.update_framework_output.UpdateFrameworkOutput = (
-        capo_backup.types.update_framework_output.deserialize_json(
+        capo_backup.types.update_framework_output._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -84,7 +84,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_backup.types.update_framework_output.UpdateFrameworkOutput:
     out: capo_backup.types.update_framework_output.UpdateFrameworkOutput = (
-        capo_backup.types.update_framework_output.deserialize_json(
+        capo_backup.types.update_framework_output._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -136,7 +136,8 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_backup.types.update_framework_input.serialize_json(input_), allow_nan=False
+        capo_backup.types.update_framework_input._serialize_json(input_),
+        allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"
     signer = (

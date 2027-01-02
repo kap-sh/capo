@@ -9,12 +9,12 @@ ViewSummaryList: TypeAlias = list["capo_cloudwatchomni.types.view_summary.ViewSu
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ViewSummaryList:
+def _deserialize_cbor(data: list) -> ViewSummaryList:
     import capo_cloudwatchomni.types.view_summary
 
     out: ViewSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatchomni.types.view_summary.deserialize_cbor(item))
+        out.append(capo_cloudwatchomni.types.view_summary._deserialize_cbor(item))
     return out

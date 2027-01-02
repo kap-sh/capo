@@ -9,12 +9,12 @@ AppLimitList: TypeAlias = list["capo_amplifygen3.types.app_limit.AppLimit"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AppLimitList:
+def _deserialize_json(data: list) -> AppLimitList:
     import capo_amplifygen3.types.app_limit
 
     out: AppLimitList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_amplifygen3.types.app_limit.deserialize_json(item))
+        out.append(capo_amplifygen3.types.app_limit._deserialize_json(item))
     return out

@@ -20,18 +20,18 @@ class AllowedCapabilities(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AllowedCapabilities) -> dict:
+def _serialize_json(value: AllowedCapabilities) -> dict:
     out: dict = {}
     if "customer" in value:
         import capo_connect.types.participant_capabilities
 
-        out["Customer"] = capo_connect.types.participant_capabilities.serialize_json(
+        out["Customer"] = capo_connect.types.participant_capabilities._serialize_json(
             value["customer"]
         )
     if "agent" in value:
         import capo_connect.types.participant_capabilities
 
-        out["Agent"] = capo_connect.types.participant_capabilities.serialize_json(
+        out["Agent"] = capo_connect.types.participant_capabilities._serialize_json(
             value["agent"]
         )
     return out

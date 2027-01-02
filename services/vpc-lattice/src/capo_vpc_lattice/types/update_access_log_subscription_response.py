@@ -28,7 +28,7 @@ class UpdateAccessLogSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAccessLogSubscriptionResponse:
+def _deserialize_json(data: dict) -> UpdateAccessLogSubscriptionResponse:
     out: UpdateAccessLogSubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

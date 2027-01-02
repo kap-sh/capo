@@ -24,25 +24,27 @@ class UpdateDatasetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDatasetRequest) -> dict:
+def _serialize_json(value: UpdateDatasetRequest) -> dict:
     out: dict = {}
     if "format" in value:
         import capo_databrew.types.input_format
 
-        out["Format"] = capo_databrew.types.input_format.serialize_json(value["format"])
+        out["Format"] = capo_databrew.types.input_format._serialize_json(
+            value["format"]
+        )
     if "format_options" in value:
         import capo_databrew.types.format_options
 
-        out["FormatOptions"] = capo_databrew.types.format_options.serialize_json(
+        out["FormatOptions"] = capo_databrew.types.format_options._serialize_json(
             value["format_options"]
         )
     import capo_databrew.types.input
 
-    out["Input"] = capo_databrew.types.input.serialize_json(value["input"])
+    out["Input"] = capo_databrew.types.input._serialize_json(value["input"])
     if "path_options" in value:
         import capo_databrew.types.path_options
 
-        out["PathOptions"] = capo_databrew.types.path_options.serialize_json(
+        out["PathOptions"] = capo_databrew.types.path_options._serialize_json(
             value["path_options"]
         )
     return out

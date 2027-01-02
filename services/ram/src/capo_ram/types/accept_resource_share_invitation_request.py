@@ -16,7 +16,7 @@ class AcceptResourceShareInvitationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AcceptResourceShareInvitationRequest) -> dict:
+def _serialize_json(value: AcceptResourceShareInvitationRequest) -> dict:
     out: dict = {}
     out["resourceShareInvitationArn"] = value["resource_share_invitation_arn"]
     if "client_token" in value:

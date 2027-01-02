@@ -11,7 +11,7 @@ ManagedNotificationEvents: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ManagedNotificationEvents:
+def _deserialize_json(data: list) -> ManagedNotificationEvents:
     import capo_notifications.types.managed_notification_event_overview
 
     out: ManagedNotificationEvents = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ManagedNotificationEvents:
         if item is None:
             continue
         out.append(
-            capo_notifications.types.managed_notification_event_overview.deserialize_json(
+            capo_notifications.types.managed_notification_event_overview._deserialize_json(
                 item
             )
         )

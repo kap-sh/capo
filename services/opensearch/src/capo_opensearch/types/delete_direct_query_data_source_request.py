@@ -16,6 +16,6 @@ class DeleteDirectQueryDataSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteDirectQueryDataSourceRequest) -> dict:
+def _serialize_json(value: DeleteDirectQueryDataSourceRequest) -> dict:
     out: dict = {}
     return out

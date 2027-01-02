@@ -9,9 +9,9 @@ GuardrailContentFiltersTierName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailContentFiltersTierName) -> str:
+def _serialize_json(value: GuardrailContentFiltersTierName) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GuardrailContentFiltersTierName:
+def _deserialize_json(data: str) -> GuardrailContentFiltersTierName:
     return cast(GuardrailContentFiltersTierName, data)

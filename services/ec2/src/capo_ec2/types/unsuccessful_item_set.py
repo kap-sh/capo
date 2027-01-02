@@ -13,19 +13,19 @@ UnsuccessfulItemSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> UnsuccessfulItemSet:
+def _deserialize_ec2_query(el: Element) -> UnsuccessfulItemSet:
     import capo_ec2.types.unsuccessful_item
 
     out: UnsuccessfulItemSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.unsuccessful_item.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.unsuccessful_item._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> UnsuccessfulItemSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> UnsuccessfulItemSet:
     import capo_ec2.types.unsuccessful_item
 
     out: UnsuccessfulItemSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.unsuccessful_item.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.unsuccessful_item._deserialize_ec2_query(child))
     return out

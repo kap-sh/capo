@@ -8,6 +8,6 @@ class DeleteRuleResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteRuleResult:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteRuleResult:
     out: DeleteRuleResult = {}  # type: ignore[typeddict-item]
     return out

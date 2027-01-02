@@ -14,7 +14,7 @@ class DuplicateTimestamps(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DuplicateTimestamps:
+def _deserialize_aws_json_1_0(data: dict) -> DuplicateTimestamps:
     out: DuplicateTimestamps = {}  # type: ignore[typeddict-item]
     if data.get("TotalNumberOfDuplicateTimestamps") is not None:
         out["total_number_of_duplicate_timestamps"] = data[

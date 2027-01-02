@@ -17,12 +17,12 @@ class UpdateVpcEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateVpcEndpointRequest) -> dict:
+def _serialize_json(value: UpdateVpcEndpointRequest) -> dict:
     out: dict = {}
     out["VpcEndpointId"] = value["vpc_endpoint_id"]
     import capo_opensearch.types.vpc_options
 
-    out["VpcOptions"] = capo_opensearch.types.vpc_options.serialize_json(
+    out["VpcOptions"] = capo_opensearch.types.vpc_options._serialize_json(
         value["vpc_options"]
     )
     return out

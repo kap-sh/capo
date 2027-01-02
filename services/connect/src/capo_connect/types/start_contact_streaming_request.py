@@ -25,14 +25,14 @@ class StartContactStreamingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartContactStreamingRequest) -> dict:
+def _serialize_json(value: StartContactStreamingRequest) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     out["ContactId"] = value["contact_id"]
     import capo_connect.types.chat_streaming_configuration
 
     out["ChatStreamingConfiguration"] = (
-        capo_connect.types.chat_streaming_configuration.serialize_json(
+        capo_connect.types.chat_streaming_configuration._serialize_json(
             value["chat_streaming_configuration"]
         )
     )

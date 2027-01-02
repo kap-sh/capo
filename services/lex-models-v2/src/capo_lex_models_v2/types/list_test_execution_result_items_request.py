@@ -23,12 +23,12 @@ class ListTestExecutionResultItemsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTestExecutionResultItemsRequest) -> dict:
+def _serialize_json(value: ListTestExecutionResultItemsRequest) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.test_execution_result_filter_by
 
     out["resultFilterBy"] = (
-        capo_lex_models_v2.types.test_execution_result_filter_by.serialize_json(
+        capo_lex_models_v2.types.test_execution_result_filter_by._serialize_json(
             value["result_filter_by"]
         )
     )

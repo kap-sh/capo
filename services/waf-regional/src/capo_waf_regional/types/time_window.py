@@ -16,27 +16,27 @@ class TimeWindow(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TimeWindow) -> dict:
+def _serialize_aws_json_1_1(value: TimeWindow) -> dict:
     out: dict = {}
     import capo_waf_regional.types.timestamp
 
-    out["StartTime"] = capo_waf_regional.types.timestamp.serialize_aws_json_1_1(
+    out["StartTime"] = capo_waf_regional.types.timestamp._serialize_aws_json_1_1(
         value["start_time"]
     )
     import capo_waf_regional.types.timestamp
 
-    out["EndTime"] = capo_waf_regional.types.timestamp.serialize_aws_json_1_1(
+    out["EndTime"] = capo_waf_regional.types.timestamp._serialize_aws_json_1_1(
         value["end_time"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TimeWindow:
+def _deserialize_aws_json_1_1(data: dict) -> TimeWindow:
     out: TimeWindow = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:
         import capo_waf_regional.types.timestamp
 
-        out["start_time"] = capo_waf_regional.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_waf_regional.types.timestamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     else:
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> TimeWindow:
     if data.get("EndTime") is not None:
         import capo_waf_regional.types.timestamp
 
-        out["end_time"] = capo_waf_regional.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_waf_regional.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     else:

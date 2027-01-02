@@ -18,6 +18,6 @@ class ListCoreDefinitionVersionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCoreDefinitionVersionsRequest) -> dict:
+def _serialize_json(value: ListCoreDefinitionVersionsRequest) -> dict:
     out: dict = {}
     return out

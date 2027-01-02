@@ -20,7 +20,7 @@ class CreateBearerTokenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateBearerTokenResponse:
+def _deserialize_json(data: dict) -> CreateBearerTokenResponse:
     out: CreateBearerTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("access_token") is not None:
         out["access_token"] = data["access_token"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> CreateBearerTokenResponse:
     return out
 
 
-def redact_sensitive(value: CreateBearerTokenResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateBearerTokenResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:
         out["access_token"] = "*** Sensitive Data Redacted ***"

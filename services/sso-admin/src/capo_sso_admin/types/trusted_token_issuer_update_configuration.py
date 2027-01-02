@@ -25,7 +25,7 @@ TrustedTokenIssuerUpdateConfiguration: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrustedTokenIssuerUpdateConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: TrustedTokenIssuerUpdateConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TrustedTokenIssuerUpdateConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: TrustedTokenIssuerUpdateConfiguration) -> dict
         import capo_sso_admin.types.oidc_jwt_update_configuration
 
         return {
-            "OidcJwtConfiguration": capo_sso_admin.types.oidc_jwt_update_configuration.serialize_aws_json_1_1(
+            "OidcJwtConfiguration": capo_sso_admin.types.oidc_jwt_update_configuration._serialize_aws_json_1_1(
                 value["OidcJwtConfiguration"]
             )
         }

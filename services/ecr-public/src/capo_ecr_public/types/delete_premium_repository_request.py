@@ -17,7 +17,7 @@ class DeletePremiumRepositoryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeletePremiumRepositoryRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeletePremiumRepositoryRequest) -> dict:
     out: dict = {}
     if "registry_id" in value:
         out["registryId"] = value["registry_id"]

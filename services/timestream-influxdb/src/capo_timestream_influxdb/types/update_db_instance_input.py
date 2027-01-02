@@ -59,14 +59,14 @@ class UpdateDbInstanceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateDbInstanceInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateDbInstanceInput) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     if "log_delivery_configuration" in value:
         import capo_timestream_influxdb.types.log_delivery_configuration
 
         out["logDeliveryConfiguration"] = (
-            capo_timestream_influxdb.types.log_delivery_configuration.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.log_delivery_configuration._serialize_aws_json_1_0(
                 value["log_delivery_configuration"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_aws_json_1_0(value: UpdateDbInstanceInput) -> dict:
         import capo_timestream_influxdb.types.db_instance_type
 
         out["dbInstanceType"] = (
-            capo_timestream_influxdb.types.db_instance_type.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.db_instance_type._serialize_aws_json_1_0(
                 value["db_instance_type"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_aws_json_1_0(value: UpdateDbInstanceInput) -> dict:
         import capo_timestream_influxdb.types.deployment_type
 
         out["deploymentType"] = (
-            capo_timestream_influxdb.types.deployment_type.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.deployment_type._serialize_aws_json_1_0(
                 value["deployment_type"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_aws_json_1_0(value: UpdateDbInstanceInput) -> dict:
         import capo_timestream_influxdb.types.db_storage_type
 
         out["dbStorageType"] = (
-            capo_timestream_influxdb.types.db_storage_type.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.db_storage_type._serialize_aws_json_1_0(
                 value["db_storage_type"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_aws_json_1_0(value: UpdateDbInstanceInput) -> dict:
         import capo_timestream_influxdb.types.maintenance_schedule
 
         out["maintenanceSchedule"] = (
-            capo_timestream_influxdb.types.maintenance_schedule.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.maintenance_schedule._serialize_aws_json_1_0(
                 value["maintenance_schedule"]
             )
         )
@@ -112,7 +112,7 @@ def serialize_aws_json_1_0(value: UpdateDbInstanceInput) -> dict:
         import capo_timestream_influxdb.types.db_backup_configuration_input_list
 
         out["dbBackupConfigurations"] = (
-            capo_timestream_influxdb.types.db_backup_configuration_input_list.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.db_backup_configuration_input_list._serialize_aws_json_1_0(
                 value["db_backup_configurations"]
             )
         )

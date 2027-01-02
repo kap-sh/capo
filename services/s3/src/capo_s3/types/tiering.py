@@ -21,17 +21,17 @@ class Tiering(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Tiering, parent: Element, tag: str) -> None:
+def _serialize_xml(value: Tiering, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Days").text = str(value["days"])
     import capo_s3.types.intelligent_tiering_access_tier
 
-    capo_s3.types.intelligent_tiering_access_tier.serialize_xml(
+    capo_s3.types.intelligent_tiering_access_tier._serialize_xml(
         value["access_tier"], el, "AccessTier"
     )
 
 
-def deserialize_xml(el: Element) -> Tiering:
+def _deserialize_xml(el: Element) -> Tiering:
     out: Tiering = {}  # type: ignore[typeddict-item]
     child_days = el.find("Days")
     if child_days is not None:
@@ -43,7 +43,7 @@ def deserialize_xml(el: Element) -> Tiering:
         import capo_s3.types.intelligent_tiering_access_tier
 
         out["access_tier"] = (
-            capo_s3.types.intelligent_tiering_access_tier.deserialize_xml(
+            capo_s3.types.intelligent_tiering_access_tier._deserialize_xml(
                 child_access_tier
             )
         )

@@ -16,7 +16,7 @@ class AttributeValueTarget(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AttributeValueTarget:
+def _deserialize_query(el: Element) -> AttributeValueTarget:
     out: AttributeValueTarget = {}  # type: ignore[typeddict-item]
     child_attribute_value = el.find("AttributeValue")
     if child_attribute_value is not None:

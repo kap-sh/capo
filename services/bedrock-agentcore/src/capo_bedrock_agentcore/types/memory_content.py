@@ -19,7 +19,7 @@ MemoryContent: TypeAlias = MemoryContentTextMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemoryContent) -> dict:
+def _serialize_json(value: MemoryContent) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"MemoryContent: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: MemoryContent) -> dict:
         raise SerializationError("MemoryContent: no variant present")
 
 
-def deserialize_json(data: dict) -> MemoryContent:
+def _deserialize_json(data: dict) -> MemoryContent:
     if data.get("text") is not None:
         return {"text": data["text"]}
     else:
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> MemoryContent:
         raise DeserializationError("MemoryContent: no recognized variant key")
 
 
-def redact_sensitive(value: MemoryContent) -> dict[str, Any]:
+def _redact_sensitive(value: MemoryContent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"

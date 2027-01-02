@@ -21,19 +21,19 @@ class GcpProviderDetailUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GcpProviderDetailUpdate) -> dict:
+def _serialize_json(value: GcpProviderDetailUpdate) -> dict:
     out: dict = {}
     if "gcp_regions" in value:
         import capo_inspector2.types.gcp_region_list
 
-        out["gcpRegions"] = capo_inspector2.types.gcp_region_list.serialize_json(
+        out["gcpRegions"] = capo_inspector2.types.gcp_region_list._serialize_json(
             value["gcp_regions"]
         )
     if "scope_configuration" in value:
         import capo_inspector2.types.gcp_scope_configuration_input
 
         out["scopeConfiguration"] = (
-            capo_inspector2.types.gcp_scope_configuration_input.serialize_json(
+            capo_inspector2.types.gcp_scope_configuration_input._serialize_json(
                 value["scope_configuration"]
             )
         )

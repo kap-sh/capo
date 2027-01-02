@@ -14,6 +14,6 @@ class GetRestoreJobMetadataInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRestoreJobMetadataInput) -> dict:
+def _serialize_json(value: GetRestoreJobMetadataInput) -> dict:
     out: dict = {}
     return out

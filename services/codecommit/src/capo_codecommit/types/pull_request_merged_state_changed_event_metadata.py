@@ -22,7 +22,7 @@ class PullRequestMergedStateChangedEventMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PullRequestMergedStateChangedEventMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> PullRequestMergedStateChangedEventMetadata:
     out: PullRequestMergedStateChangedEventMetadata = {}  # type: ignore[typeddict-item]
     if data.get("repositoryName") is not None:
         out["repository_name"] = data["repositoryName"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> PullRequestMergedStateChangedEventMe
         import capo_codecommit.types.merge_metadata
 
         out["merge_metadata"] = (
-            capo_codecommit.types.merge_metadata.deserialize_aws_json_1_1(
+            capo_codecommit.types.merge_metadata._deserialize_aws_json_1_1(
                 data["mergeMetadata"]
             )
         )

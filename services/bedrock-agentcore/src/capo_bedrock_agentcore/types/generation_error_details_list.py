@@ -11,7 +11,7 @@ GenerationErrorDetailsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GenerationErrorDetailsList:
+def _deserialize_json(data: list) -> GenerationErrorDetailsList:
     import capo_bedrock_agentcore.types.generation_error_detail
 
     out: GenerationErrorDetailsList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> GenerationErrorDetailsList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore.types.generation_error_detail.deserialize_json(item)
+            capo_bedrock_agentcore.types.generation_error_detail._deserialize_json(item)
         )
     return out

@@ -23,7 +23,7 @@ class CompleteLayerUploadRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CompleteLayerUploadRequest) -> dict:
+def _serialize_aws_json_1_1(value: CompleteLayerUploadRequest) -> dict:
     out: dict = {}
     if "registry_id" in value:
         out["registryId"] = value["registry_id"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: CompleteLayerUploadRequest) -> dict:
     out["uploadId"] = value["upload_id"]
     import capo_ecr.types.layer_digest_list
 
-    out["layerDigests"] = capo_ecr.types.layer_digest_list.serialize_aws_json_1_1(
+    out["layerDigests"] = capo_ecr.types.layer_digest_list._serialize_aws_json_1_1(
         value["layer_digests"]
     )
     return out

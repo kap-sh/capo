@@ -13,9 +13,9 @@ TextTransformation: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TextTransformation) -> str:
+def _serialize_aws_json_1_1(value: TextTransformation) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> TextTransformation:
+def _deserialize_aws_json_1_1(data: str) -> TextTransformation:
     return cast(TextTransformation, data)

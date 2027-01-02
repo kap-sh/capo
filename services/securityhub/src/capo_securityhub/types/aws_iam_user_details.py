@@ -38,13 +38,13 @@ class AwsIamUserDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsIamUserDetails) -> dict:
+def _serialize_json(value: AwsIamUserDetails) -> dict:
     out: dict = {}
     if "attached_managed_policies" in value:
         import capo_securityhub.types.aws_iam_attached_managed_policy_list
 
         out["AttachedManagedPolicies"] = (
-            capo_securityhub.types.aws_iam_attached_managed_policy_list.serialize_json(
+            capo_securityhub.types.aws_iam_attached_managed_policy_list._serialize_json(
                 value["attached_managed_policies"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: AwsIamUserDetails) -> dict:
     if "group_list" in value:
         import capo_securityhub.types.string_list
 
-        out["GroupList"] = capo_securityhub.types.string_list.serialize_json(
+        out["GroupList"] = capo_securityhub.types.string_list._serialize_json(
             value["group_list"]
         )
     if "path" in value:
@@ -62,7 +62,7 @@ def serialize_json(value: AwsIamUserDetails) -> dict:
         import capo_securityhub.types.aws_iam_permissions_boundary
 
         out["PermissionsBoundary"] = (
-            capo_securityhub.types.aws_iam_permissions_boundary.serialize_json(
+            capo_securityhub.types.aws_iam_permissions_boundary._serialize_json(
                 value["permissions_boundary"]
             )
         )
@@ -74,20 +74,20 @@ def serialize_json(value: AwsIamUserDetails) -> dict:
         import capo_securityhub.types.aws_iam_user_policy_list
 
         out["UserPolicyList"] = (
-            capo_securityhub.types.aws_iam_user_policy_list.serialize_json(
+            capo_securityhub.types.aws_iam_user_policy_list._serialize_json(
                 value["user_policy_list"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsIamUserDetails:
+def _deserialize_json(data: dict) -> AwsIamUserDetails:
     out: AwsIamUserDetails = {}  # type: ignore[typeddict-item]
     if data.get("AttachedManagedPolicies") is not None:
         import capo_securityhub.types.aws_iam_attached_managed_policy_list
 
         out["attached_managed_policies"] = (
-            capo_securityhub.types.aws_iam_attached_managed_policy_list.deserialize_json(
+            capo_securityhub.types.aws_iam_attached_managed_policy_list._deserialize_json(
                 data["AttachedManagedPolicies"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> AwsIamUserDetails:
     if data.get("GroupList") is not None:
         import capo_securityhub.types.string_list
 
-        out["group_list"] = capo_securityhub.types.string_list.deserialize_json(
+        out["group_list"] = capo_securityhub.types.string_list._deserialize_json(
             data["GroupList"]
         )
     if data.get("Path") is not None:
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> AwsIamUserDetails:
         import capo_securityhub.types.aws_iam_permissions_boundary
 
         out["permissions_boundary"] = (
-            capo_securityhub.types.aws_iam_permissions_boundary.deserialize_json(
+            capo_securityhub.types.aws_iam_permissions_boundary._deserialize_json(
                 data["PermissionsBoundary"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> AwsIamUserDetails:
         import capo_securityhub.types.aws_iam_user_policy_list
 
         out["user_policy_list"] = (
-            capo_securityhub.types.aws_iam_user_policy_list.deserialize_json(
+            capo_securityhub.types.aws_iam_user_policy_list._deserialize_json(
                 data["UserPolicyList"]
             )
         )

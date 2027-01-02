@@ -36,50 +36,50 @@ class S3Location(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: S3Location, parent: Element, tag: str) -> None:
+def _serialize_xml(value: S3Location, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "BucketName").text = str(value["bucket_name"])
     SubElement(el, "Prefix").text = str(value["prefix"])
     if "encryption" in value:
         import capo_s3.types.encryption
 
-        capo_s3.types.encryption.serialize_xml(value["encryption"], el, "Encryption")
+        capo_s3.types.encryption._serialize_xml(value["encryption"], el, "Encryption")
     if "canned_acl" in value:
         import capo_s3.types.object_canned_acl
 
-        capo_s3.types.object_canned_acl.serialize_xml(
+        capo_s3.types.object_canned_acl._serialize_xml(
             value["canned_acl"], el, "CannedACL"
         )
     if "access_control_list" in value:
         import capo_s3.types.grants
 
-        capo_s3.types.grants.serialize_xml(
+        capo_s3.types.grants._serialize_xml(
             value["access_control_list"], el, "AccessControlList"
         )
     if "tagging" in value:
         import capo_s3.types.tagging
 
-        capo_s3.types.tagging.serialize_xml(value["tagging"], el, "Tagging")
+        capo_s3.types.tagging._serialize_xml(value["tagging"], el, "Tagging")
     if "user_metadata" in value:
         import capo_s3.types.user_metadata
 
-        capo_s3.types.user_metadata.serialize_xml(
+        capo_s3.types.user_metadata._serialize_xml(
             value["user_metadata"], el, "UserMetadata"
         )
     if "storage_class" in value:
         import capo_s3.types.storage_class
 
-        capo_s3.types.storage_class.serialize_xml(
+        capo_s3.types.storage_class._serialize_xml(
             value["storage_class"], el, "StorageClass"
         )
 
 
-def redact_sensitive(value: S3Location) -> dict[str, Any]:
+def _redact_sensitive(value: S3Location) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "encryption" in value:
         import capo_s3.types.encryption
 
-        out["encryption"] = capo_s3.types.encryption.redact_sensitive(
+        out["encryption"] = capo_s3.types.encryption._redact_sensitive(
             value["encryption"]
         )
     return out

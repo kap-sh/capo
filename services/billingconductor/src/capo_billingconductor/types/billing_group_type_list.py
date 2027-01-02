@@ -11,10 +11,10 @@ BillingGroupTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BillingGroupTypeList) -> list:
+def _serialize_json(value: BillingGroupTypeList) -> list:
     import capo_billingconductor.types.billing_group_type
 
     out: list = []
     for item in value:
-        out.append(capo_billingconductor.types.billing_group_type.serialize_json(item))
+        out.append(capo_billingconductor.types.billing_group_type._serialize_json(item))
     return out

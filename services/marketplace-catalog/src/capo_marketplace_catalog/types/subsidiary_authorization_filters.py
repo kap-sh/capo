@@ -51,13 +51,13 @@ class SubsidiaryAuthorizationFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubsidiaryAuthorizationFilters) -> dict:
+def _serialize_json(value: SubsidiaryAuthorizationFilters) -> dict:
     out: dict = {}
     if "entity_id" in value:
         import capo_marketplace_catalog.types.subsidiary_authorization_entity_id_filter
 
         out["EntityId"] = (
-            capo_marketplace_catalog.types.subsidiary_authorization_entity_id_filter.serialize_json(
+            capo_marketplace_catalog.types.subsidiary_authorization_entity_id_filter._serialize_json(
                 value["entity_id"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_json(value: SubsidiaryAuthorizationFilters) -> dict:
         import capo_marketplace_catalog.types.subsidiary_authorization_status_filter
 
         out["Status"] = (
-            capo_marketplace_catalog.types.subsidiary_authorization_status_filter.serialize_json(
+            capo_marketplace_catalog.types.subsidiary_authorization_status_filter._serialize_json(
                 value["status"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_json(value: SubsidiaryAuthorizationFilters) -> dict:
         import capo_marketplace_catalog.types.subsidiary_authorization_resource_id_filter
 
         out["ResourceId"] = (
-            capo_marketplace_catalog.types.subsidiary_authorization_resource_id_filter.serialize_json(
+            capo_marketplace_catalog.types.subsidiary_authorization_resource_id_filter._serialize_json(
                 value["resource_id"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_json(value: SubsidiaryAuthorizationFilters) -> dict:
         import capo_marketplace_catalog.types.subsidiary_authorization_resource_name_filter
 
         out["ResourceName"] = (
-            capo_marketplace_catalog.types.subsidiary_authorization_resource_name_filter.serialize_json(
+            capo_marketplace_catalog.types.subsidiary_authorization_resource_name_filter._serialize_json(
                 value["resource_name"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_json(value: SubsidiaryAuthorizationFilters) -> dict:
         import capo_marketplace_catalog.types.subsidiary_authorization_name_filter
 
         out["Name"] = (
-            capo_marketplace_catalog.types.subsidiary_authorization_name_filter.serialize_json(
+            capo_marketplace_catalog.types.subsidiary_authorization_name_filter._serialize_json(
                 value["name"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_json(value: SubsidiaryAuthorizationFilters) -> dict:
         import capo_marketplace_catalog.types.subsidiary_authorization_subsidiary_account_id_filter
 
         out["SubsidiaryAccountId"] = (
-            capo_marketplace_catalog.types.subsidiary_authorization_subsidiary_account_id_filter.serialize_json(
+            capo_marketplace_catalog.types.subsidiary_authorization_subsidiary_account_id_filter._serialize_json(
                 value["subsidiary_account_id"]
             )
         )
@@ -105,7 +105,7 @@ def serialize_json(value: SubsidiaryAuthorizationFilters) -> dict:
         import capo_marketplace_catalog.types.subsidiary_authorization_created_date_filter
 
         out["CreatedDate"] = (
-            capo_marketplace_catalog.types.subsidiary_authorization_created_date_filter.serialize_json(
+            capo_marketplace_catalog.types.subsidiary_authorization_created_date_filter._serialize_json(
                 value["created_date"]
             )
         )
@@ -113,7 +113,7 @@ def serialize_json(value: SubsidiaryAuthorizationFilters) -> dict:
         import capo_marketplace_catalog.types.subsidiary_authorization_last_modified_date_filter
 
         out["LastModifiedDate"] = (
-            capo_marketplace_catalog.types.subsidiary_authorization_last_modified_date_filter.serialize_json(
+            capo_marketplace_catalog.types.subsidiary_authorization_last_modified_date_filter._serialize_json(
                 value["last_modified_date"]
             )
         )

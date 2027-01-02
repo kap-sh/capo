@@ -35,23 +35,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConflictException":
-            raise capo_simpledbv2.errors.conflict_exception.ConflictException.from_json(
+            raise capo_simpledbv2.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "InvalidParameterCombinationException":
-            raise capo_simpledbv2.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_json(
+            raise capo_simpledbv2.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_json(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_simpledbv2.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_json(
+            raise capo_simpledbv2.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_json(
                 data, message, response=response
             )
         case "NoSuchDomainException":
-            raise capo_simpledbv2.errors.no_such_domain_exception.NoSuchDomainException.from_json(
+            raise capo_simpledbv2.errors.no_such_domain_exception.NoSuchDomainException._from_json(
                 data, message, response=response
             )
         case "NumberExportsLimitExceeded":
-            raise capo_simpledbv2.errors.number_exports_limit_exceeded.NumberExportsLimitExceeded.from_json(
+            raise capo_simpledbv2.errors.number_exports_limit_exceeded.NumberExportsLimitExceeded._from_json(
                 data, message, response=response
             )
         case _:
@@ -61,7 +61,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_simpledbv2.types.start_domain_export_response.StartDomainExportResponse:
-    out: capo_simpledbv2.types.start_domain_export_response.StartDomainExportResponse = capo_simpledbv2.types.start_domain_export_response.deserialize_json(
+    out: capo_simpledbv2.types.start_domain_export_response.StartDomainExportResponse = capo_simpledbv2.types.start_domain_export_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -70,7 +70,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_simpledbv2.types.start_domain_export_response.StartDomainExportResponse:
-    out: capo_simpledbv2.types.start_domain_export_response.StartDomainExportResponse = capo_simpledbv2.types.start_domain_export_response.deserialize_json(
+    out: capo_simpledbv2.types.start_domain_export_response.StartDomainExportResponse = capo_simpledbv2.types.start_domain_export_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -120,7 +120,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_simpledbv2.types.start_domain_export_request.serialize_json(input_),
+        capo_simpledbv2.types.start_domain_export_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

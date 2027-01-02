@@ -11,12 +11,12 @@ DataSetImportTaskList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DataSetImportTaskList:
+def _deserialize_json(data: list) -> DataSetImportTaskList:
     import capo_m2.types.data_set_import_task
 
     out: DataSetImportTaskList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_m2.types.data_set_import_task.deserialize_json(item))
+        out.append(capo_m2.types.data_set_import_task._deserialize_json(item))
     return out

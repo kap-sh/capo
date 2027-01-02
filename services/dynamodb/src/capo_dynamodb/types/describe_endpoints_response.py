@@ -14,12 +14,12 @@ class DescribeEndpointsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeEndpointsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeEndpointsResponse:
     out: DescribeEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Endpoints") is not None:
         import capo_dynamodb.types.endpoints
 
-        out["endpoints"] = capo_dynamodb.types.endpoints.deserialize_aws_json_1_0(
+        out["endpoints"] = capo_dynamodb.types.endpoints._deserialize_aws_json_1_0(
             data["Endpoints"]
         )
     else:

@@ -28,19 +28,19 @@ class CreateConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConfigurationRequest) -> dict:
+def _serialize_json(value: CreateConfigurationRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
         out["description"] = value["description"]
     import capo_omics.types.run_configurations
 
-    out["runConfigurations"] = capo_omics.types.run_configurations.serialize_json(
+    out["runConfigurations"] = capo_omics.types.run_configurations._serialize_json(
         value["run_configurations"]
     )
     if "tags" in value:
         import capo_omics.types.tag_map
 
-        out["tags"] = capo_omics.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_omics.types.tag_map._serialize_json(value["tags"])
     out["requestId"] = value["request_id"]
     return out

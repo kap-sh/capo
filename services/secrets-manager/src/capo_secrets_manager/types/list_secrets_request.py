@@ -33,7 +33,7 @@ class ListSecretsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSecretsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListSecretsRequest) -> dict:
     out: dict = {}
     if "include_planned_deletion" in value:
         out["IncludePlannedDeletion"] = value["include_planned_deletion"]
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: ListSecretsRequest) -> dict:
         import capo_secrets_manager.types.filters_list_type
 
         out["Filters"] = (
-            capo_secrets_manager.types.filters_list_type.serialize_aws_json_1_1(
+            capo_secrets_manager.types.filters_list_type._serialize_aws_json_1_1(
                 value["filters"]
             )
         )
@@ -53,14 +53,14 @@ def serialize_aws_json_1_1(value: ListSecretsRequest) -> dict:
         import capo_secrets_manager.types.sort_order_type
 
         out["SortOrder"] = (
-            capo_secrets_manager.types.sort_order_type.serialize_aws_json_1_1(
+            capo_secrets_manager.types.sort_order_type._serialize_aws_json_1_1(
                 value["sort_order"]
             )
         )
     if "sort_by" in value:
         import capo_secrets_manager.types.sort_by_type
 
-        out["SortBy"] = capo_secrets_manager.types.sort_by_type.serialize_aws_json_1_1(
+        out["SortBy"] = capo_secrets_manager.types.sort_by_type._serialize_aws_json_1_1(
             value["sort_by"]
         )
     return out

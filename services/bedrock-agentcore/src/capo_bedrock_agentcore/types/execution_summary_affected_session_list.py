@@ -11,7 +11,7 @@ ExecutionSummaryAffectedSessionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ExecutionSummaryAffectedSessionList:
+def _deserialize_json(data: list) -> ExecutionSummaryAffectedSessionList:
     import capo_bedrock_agentcore.types.execution_summary_affected_session
 
     out: ExecutionSummaryAffectedSessionList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ExecutionSummaryAffectedSessionList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore.types.execution_summary_affected_session.deserialize_json(
+            capo_bedrock_agentcore.types.execution_summary_affected_session._deserialize_json(
                 item
             )
         )

@@ -10,5 +10,5 @@ TimeRangeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeRangeType) -> str:
+def _serialize_json(value: TimeRangeType) -> str:
     return value

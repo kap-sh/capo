@@ -18,12 +18,12 @@ class PredictInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PredictInput) -> dict:
+def _serialize_aws_json_1_1(value: PredictInput) -> dict:
     out: dict = {}
     out["MLModelId"] = value["ml_model_id"]
     import capo_machine_learning.types.record
 
-    out["Record"] = capo_machine_learning.types.record.serialize_aws_json_1_1(
+    out["Record"] = capo_machine_learning.types.record._serialize_aws_json_1_1(
         value["record"]
     )
     out["PredictEndpoint"] = value["predict_endpoint"]

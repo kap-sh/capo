@@ -14,12 +14,12 @@ class GetContactAttributesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetContactAttributesResponse:
+def _deserialize_json(data: dict) -> GetContactAttributesResponse:
     out: GetContactAttributesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Attributes") is not None:
         import capo_connect.types.attributes
 
-        out["attributes"] = capo_connect.types.attributes.deserialize_json(
+        out["attributes"] = capo_connect.types.attributes._deserialize_json(
             data["Attributes"]
         )
     return out

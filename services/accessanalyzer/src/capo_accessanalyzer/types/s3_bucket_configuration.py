@@ -31,7 +31,7 @@ class S3BucketConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3BucketConfiguration) -> dict:
+def _serialize_json(value: S3BucketConfiguration) -> dict:
     out: dict = {}
     if "bucket_policy" in value:
         out["bucketPolicy"] = value["bucket_policy"]
@@ -39,7 +39,7 @@ def serialize_json(value: S3BucketConfiguration) -> dict:
         import capo_accessanalyzer.types.s3_bucket_acl_grant_configurations_list
 
         out["bucketAclGrants"] = (
-            capo_accessanalyzer.types.s3_bucket_acl_grant_configurations_list.serialize_json(
+            capo_accessanalyzer.types.s3_bucket_acl_grant_configurations_list._serialize_json(
                 value["bucket_acl_grants"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_json(value: S3BucketConfiguration) -> dict:
         import capo_accessanalyzer.types.s3_public_access_block_configuration
 
         out["bucketPublicAccessBlock"] = (
-            capo_accessanalyzer.types.s3_public_access_block_configuration.serialize_json(
+            capo_accessanalyzer.types.s3_public_access_block_configuration._serialize_json(
                 value["bucket_public_access_block"]
             )
         )
@@ -55,14 +55,14 @@ def serialize_json(value: S3BucketConfiguration) -> dict:
         import capo_accessanalyzer.types.s3_access_point_configurations_map
 
         out["accessPoints"] = (
-            capo_accessanalyzer.types.s3_access_point_configurations_map.serialize_json(
+            capo_accessanalyzer.types.s3_access_point_configurations_map._serialize_json(
                 value["access_points"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> S3BucketConfiguration:
+def _deserialize_json(data: dict) -> S3BucketConfiguration:
     out: S3BucketConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("bucketPolicy") is not None:
         out["bucket_policy"] = data["bucketPolicy"]
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> S3BucketConfiguration:
         import capo_accessanalyzer.types.s3_bucket_acl_grant_configurations_list
 
         out["bucket_acl_grants"] = (
-            capo_accessanalyzer.types.s3_bucket_acl_grant_configurations_list.deserialize_json(
+            capo_accessanalyzer.types.s3_bucket_acl_grant_configurations_list._deserialize_json(
                 data["bucketAclGrants"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> S3BucketConfiguration:
         import capo_accessanalyzer.types.s3_public_access_block_configuration
 
         out["bucket_public_access_block"] = (
-            capo_accessanalyzer.types.s3_public_access_block_configuration.deserialize_json(
+            capo_accessanalyzer.types.s3_public_access_block_configuration._deserialize_json(
                 data["bucketPublicAccessBlock"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> S3BucketConfiguration:
         import capo_accessanalyzer.types.s3_access_point_configurations_map
 
         out["access_points"] = (
-            capo_accessanalyzer.types.s3_access_point_configurations_map.deserialize_json(
+            capo_accessanalyzer.types.s3_access_point_configurations_map._deserialize_json(
                 data["accessPoints"]
             )
         )

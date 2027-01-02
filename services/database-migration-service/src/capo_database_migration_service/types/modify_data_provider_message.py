@@ -36,7 +36,7 @@ class ModifyDataProviderMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyDataProviderMessage) -> dict:
+def _serialize_aws_json_1_1(value: ModifyDataProviderMessage) -> dict:
     out: dict = {}
     out["DataProviderIdentifier"] = value["data_provider_identifier"]
     if "data_provider_name" in value:
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: ModifyDataProviderMessage) -> dict:
         import capo_database_migration_service.types.data_provider_settings
 
         out["Settings"] = (
-            capo_database_migration_service.types.data_provider_settings.serialize_aws_json_1_1(
+            capo_database_migration_service.types.data_provider_settings._serialize_aws_json_1_1(
                 value["settings"]
             )
         )

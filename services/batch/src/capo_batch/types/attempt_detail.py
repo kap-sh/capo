@@ -29,12 +29,12 @@ class AttemptDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AttemptDetail:
+def _deserialize_json(data: dict) -> AttemptDetail:
     out: AttemptDetail = {}  # type: ignore[typeddict-item]
     if data.get("container") is not None:
         import capo_batch.types.attempt_container_detail
 
-        out["container"] = capo_batch.types.attempt_container_detail.deserialize_json(
+        out["container"] = capo_batch.types.attempt_container_detail._deserialize_json(
             data["container"]
         )
     if data.get("startedAt") is not None:
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> AttemptDetail:
         import capo_batch.types.list_attempt_ecs_task_details
 
         out["task_properties"] = (
-            capo_batch.types.list_attempt_ecs_task_details.deserialize_json(
+            capo_batch.types.list_attempt_ecs_task_details._deserialize_json(
                 data["taskProperties"]
             )
         )

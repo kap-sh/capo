@@ -30,7 +30,7 @@ class UpdateAnalyticsWidgetMetadataRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAnalyticsWidgetMetadataRequest) -> dict:
+def _serialize_json(value: UpdateAnalyticsWidgetMetadataRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -39,7 +39,7 @@ def serialize_json(value: UpdateAnalyticsWidgetMetadataRequest) -> dict:
     if "status" in value:
         import capo_connect.types.analytics_widget_status
 
-        out["Status"] = capo_connect.types.analytics_widget_status.serialize_json(
+        out["Status"] = capo_connect.types.analytics_widget_status._serialize_json(
             value["status"]
         )
     return out

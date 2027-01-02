@@ -46,7 +46,7 @@ def handle_response(
     root = Element("GetBucketLocationOutput")
     root.append(fromstring(response.read()))
     out: capo_s3.types.get_bucket_location_output.GetBucketLocationOutput = (
-        capo_s3.types.get_bucket_location_output.deserialize_xml(root)
+        capo_s3.types.get_bucket_location_output._deserialize_xml(root)
     )
     return out
 
@@ -58,7 +58,7 @@ async def async_handle_response(
     root = Element("GetBucketLocationOutput")
     root.append(fromstring(await response.aread()))
     out: capo_s3.types.get_bucket_location_output.GetBucketLocationOutput = (
-        capo_s3.types.get_bucket_location_output.deserialize_xml(root)
+        capo_s3.types.get_bucket_location_output._deserialize_xml(root)
     )
     return out
 

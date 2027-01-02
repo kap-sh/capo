@@ -19,13 +19,13 @@ class UsageLimitList(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> UsageLimitList:
+def _deserialize_query(el: Element) -> UsageLimitList:
     out: UsageLimitList = {}  # type: ignore[typeddict-item]
     child_usage_limits = el.find("UsageLimits")
     if child_usage_limits is not None:
         import capo_redshift.types.usage_limits
 
-        out["usage_limits"] = capo_redshift.types.usage_limits.deserialize_query(
+        out["usage_limits"] = capo_redshift.types.usage_limits._deserialize_query(
             child_usage_limits
         )
     child_marker = el.find("Marker")

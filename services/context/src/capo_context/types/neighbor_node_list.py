@@ -9,18 +9,18 @@ NeighborNodeList: TypeAlias = list["capo_context.types.neighbor_node.NeighborNod
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> NeighborNodeList:
+def _deserialize_cbor(data: list) -> NeighborNodeList:
     import capo_context.types.neighbor_node
 
     out: NeighborNodeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_context.types.neighbor_node.deserialize_cbor(item))
+        out.append(capo_context.types.neighbor_node._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: NeighborNodeList) -> list[Any]:
+def _redact_sensitive(value: NeighborNodeList) -> list[Any]:
     import capo_context.types.neighbor_node
 
-    return [capo_context.types.neighbor_node.redact_sensitive(item) for item in value]
+    return [capo_context.types.neighbor_node._redact_sensitive(item) for item in value]

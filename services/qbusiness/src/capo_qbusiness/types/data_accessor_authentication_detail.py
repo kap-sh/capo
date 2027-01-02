@@ -24,12 +24,12 @@ class DataAccessorAuthenticationDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataAccessorAuthenticationDetail) -> dict:
+def _serialize_json(value: DataAccessorAuthenticationDetail) -> dict:
     out: dict = {}
     import capo_qbusiness.types.data_accessor_authentication_type
 
     out["authenticationType"] = (
-        capo_qbusiness.types.data_accessor_authentication_type.serialize_json(
+        capo_qbusiness.types.data_accessor_authentication_type._serialize_json(
             value["authentication_type"]
         )
     )
@@ -37,7 +37,7 @@ def serialize_json(value: DataAccessorAuthenticationDetail) -> dict:
         import capo_qbusiness.types.data_accessor_authentication_configuration
 
         out["authenticationConfiguration"] = (
-            capo_qbusiness.types.data_accessor_authentication_configuration.serialize_json(
+            capo_qbusiness.types.data_accessor_authentication_configuration._serialize_json(
                 value["authentication_configuration"]
             )
         )
@@ -45,20 +45,20 @@ def serialize_json(value: DataAccessorAuthenticationDetail) -> dict:
         import capo_qbusiness.types.data_accessor_external_ids
 
         out["externalIds"] = (
-            capo_qbusiness.types.data_accessor_external_ids.serialize_json(
+            capo_qbusiness.types.data_accessor_external_ids._serialize_json(
                 value["external_ids"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataAccessorAuthenticationDetail:
+def _deserialize_json(data: dict) -> DataAccessorAuthenticationDetail:
     out: DataAccessorAuthenticationDetail = {}  # type: ignore[typeddict-item]
     if data.get("authenticationType") is not None:
         import capo_qbusiness.types.data_accessor_authentication_type
 
         out["authentication_type"] = (
-            capo_qbusiness.types.data_accessor_authentication_type.deserialize_json(
+            capo_qbusiness.types.data_accessor_authentication_type._deserialize_json(
                 data["authenticationType"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> DataAccessorAuthenticationDetail:
         import capo_qbusiness.types.data_accessor_authentication_configuration
 
         out["authentication_configuration"] = (
-            capo_qbusiness.types.data_accessor_authentication_configuration.deserialize_json(
+            capo_qbusiness.types.data_accessor_authentication_configuration._deserialize_json(
                 data["authenticationConfiguration"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> DataAccessorAuthenticationDetail:
         import capo_qbusiness.types.data_accessor_external_ids
 
         out["external_ids"] = (
-            capo_qbusiness.types.data_accessor_external_ids.deserialize_json(
+            capo_qbusiness.types.data_accessor_external_ids._deserialize_json(
                 data["externalIds"]
             )
         )

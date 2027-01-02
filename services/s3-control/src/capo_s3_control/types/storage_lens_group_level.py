@@ -18,24 +18,24 @@ class StorageLensGroupLevel(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: StorageLensGroupLevel, parent: Element, tag: str) -> None:
+def _serialize_xml(value: StorageLensGroupLevel, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "selection_criteria" in value:
         import capo_s3_control.types.storage_lens_group_level_selection_criteria
 
-        capo_s3_control.types.storage_lens_group_level_selection_criteria.serialize_xml(
+        capo_s3_control.types.storage_lens_group_level_selection_criteria._serialize_xml(
             value["selection_criteria"], el, "SelectionCriteria"
         )
 
 
-def deserialize_xml(el: Element) -> StorageLensGroupLevel:
+def _deserialize_xml(el: Element) -> StorageLensGroupLevel:
     out: StorageLensGroupLevel = {}  # type: ignore[typeddict-item]
     child_selection_criteria = el.find("SelectionCriteria")
     if child_selection_criteria is not None:
         import capo_s3_control.types.storage_lens_group_level_selection_criteria
 
         out["selection_criteria"] = (
-            capo_s3_control.types.storage_lens_group_level_selection_criteria.deserialize_xml(
+            capo_s3_control.types.storage_lens_group_level_selection_criteria._deserialize_xml(
                 child_selection_criteria
             )
         )

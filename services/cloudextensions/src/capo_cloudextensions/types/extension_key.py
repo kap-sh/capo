@@ -17,38 +17,38 @@ class ExtensionKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExtensionKey) -> dict:
+def _serialize_json(value: ExtensionKey) -> dict:
     out: dict = {}
     if "access_key_id" in value:
         out["accessKeyId"] = value["access_key_id"]
     if "secret_key" in value:
         import capo_cloudextensions.types.secret_key
 
-        out["secretKey"] = capo_cloudextensions.types.secret_key.serialize_json(
+        out["secretKey"] = capo_cloudextensions.types.secret_key._serialize_json(
             value["secret_key"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ExtensionKey:
+def _deserialize_json(data: dict) -> ExtensionKey:
     out: ExtensionKey = {}  # type: ignore[typeddict-item]
     if data.get("accessKeyId") is not None:
         out["access_key_id"] = data["accessKeyId"]
     if data.get("secretKey") is not None:
         import capo_cloudextensions.types.secret_key
 
-        out["secret_key"] = capo_cloudextensions.types.secret_key.deserialize_json(
+        out["secret_key"] = capo_cloudextensions.types.secret_key._deserialize_json(
             data["secretKey"]
         )
     return out
 
 
-def redact_sensitive(value: ExtensionKey) -> dict[str, Any]:
+def _redact_sensitive(value: ExtensionKey) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "secret_key" in value:
         import capo_cloudextensions.types.secret_key
 
-        out["secret_key"] = capo_cloudextensions.types.secret_key.redact_sensitive(
+        out["secret_key"] = capo_cloudextensions.types.secret_key._redact_sensitive(
             value["secret_key"]
         )
     return out

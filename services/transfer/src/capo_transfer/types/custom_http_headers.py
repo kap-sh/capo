@@ -11,14 +11,14 @@ CustomHttpHeaders: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomHttpHeaders) -> list:
+def _serialize_aws_json_1_1(value: CustomHttpHeaders) -> list:
     import capo_transfer.types.custom_http_header
 
     out: list = []
     for item in value:
-        out.append(capo_transfer.types.custom_http_header.serialize_aws_json_1_1(item))
+        out.append(capo_transfer.types.custom_http_header._serialize_aws_json_1_1(item))
     return out
 
 
-def redact_sensitive(value: CustomHttpHeaders) -> list[Any]:
+def _redact_sensitive(value: CustomHttpHeaders) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

@@ -14,12 +14,12 @@ class GetBranchOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetBranchOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetBranchOutput:
     out: GetBranchOutput = {}  # type: ignore[typeddict-item]
     if data.get("branch") is not None:
         import capo_codecommit.types.branch_info
 
-        out["branch"] = capo_codecommit.types.branch_info.deserialize_aws_json_1_1(
+        out["branch"] = capo_codecommit.types.branch_info._deserialize_aws_json_1_1(
             data["branch"]
         )
     return out

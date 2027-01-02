@@ -19,13 +19,13 @@ class GetTableObjectsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTableObjectsResponse:
+def _deserialize_json(data: dict) -> GetTableObjectsResponse:
     out: GetTableObjectsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Objects") is not None:
         import capo_lakeformation.types.partitioned_table_objects_list
 
         out["objects"] = (
-            capo_lakeformation.types.partitioned_table_objects_list.deserialize_json(
+            capo_lakeformation.types.partitioned_table_objects_list._deserialize_json(
                 data["Objects"]
             )
         )

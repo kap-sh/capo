@@ -14,12 +14,12 @@ class CreateWorkspacesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateWorkspacesRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateWorkspacesRequest) -> dict:
     out: dict = {}
     import capo_workspaces.types.workspace_request_list
 
     out["Workspaces"] = (
-        capo_workspaces.types.workspace_request_list.serialize_aws_json_1_1(
+        capo_workspaces.types.workspace_request_list._serialize_aws_json_1_1(
             value["workspaces"]
         )
     )
@@ -27,11 +27,11 @@ def serialize_aws_json_1_1(value: CreateWorkspacesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateWorkspacesRequest) -> dict:
+def _serialize_cbor(value: CreateWorkspacesRequest) -> dict:
     out: dict = {}
     import capo_workspaces.types.workspace_request_list
 
-    out["Workspaces"] = capo_workspaces.types.workspace_request_list.serialize_cbor(
+    out["Workspaces"] = capo_workspaces.types.workspace_request_list._serialize_cbor(
         value["workspaces"]
     )
     return out

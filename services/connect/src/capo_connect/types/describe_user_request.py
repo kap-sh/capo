@@ -17,6 +17,6 @@ class DescribeUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeUserRequest) -> dict:
+def _serialize_json(value: DescribeUserRequest) -> dict:
     out: dict = {}
     return out

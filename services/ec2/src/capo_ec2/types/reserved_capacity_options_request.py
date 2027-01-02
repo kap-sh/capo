@@ -31,26 +31,26 @@ class ReservedCapacityOptionsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ReservedCapacityOptionsRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "allocation_strategy" in value:
         import capo_ec2.types.reserved_capacity_allocation_strategy
 
-        capo_ec2.types.reserved_capacity_allocation_strategy.serialize_ec2_query(
+        capo_ec2.types.reserved_capacity_allocation_strategy._serialize_ec2_query(
             value["allocation_strategy"], pairs, f"{key_prefix}AllocationStrategy"
         )
     if "reservation_types" in value:
         import capo_ec2.types.reservation_type_list_request
 
-        capo_ec2.types.reservation_type_list_request.serialize_ec2_query(
+        capo_ec2.types.reservation_type_list_request._serialize_ec2_query(
             value["reservation_types"], pairs, f"{key_prefix}ReservationType"
         )
     if "capacity_reservation_target" in value:
         import capo_ec2.types.fleet_capacity_reservation_target_request
 
-        capo_ec2.types.fleet_capacity_reservation_target_request.serialize_ec2_query(
+        capo_ec2.types.fleet_capacity_reservation_target_request._serialize_ec2_query(
             value["capacity_reservation_target"],
             pairs,
             f"{key_prefix}CapacityReservationTarget",
@@ -58,7 +58,7 @@ def serialize_ec2_query(
     if "reserved_capacity_fallback_options" in value:
         import capo_ec2.types.reserved_capacity_fallback_options_request
 
-        capo_ec2.types.reserved_capacity_fallback_options_request.serialize_ec2_query(
+        capo_ec2.types.reserved_capacity_fallback_options_request._serialize_ec2_query(
             value["reserved_capacity_fallback_options"],
             pairs,
             f"{key_prefix}ReservedCapacityFallbackOptions",

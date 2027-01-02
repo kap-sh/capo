@@ -20,7 +20,7 @@ class Taint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Taint) -> dict:
+def _serialize_json(value: Taint) -> dict:
     out: dict = {}
     if "key" in value:
         out["key"] = value["key"]
@@ -29,11 +29,11 @@ def serialize_json(value: Taint) -> dict:
     if "effect" in value:
         import capo_eks.types.taint_effect
 
-        out["effect"] = capo_eks.types.taint_effect.serialize_json(value["effect"])
+        out["effect"] = capo_eks.types.taint_effect._serialize_json(value["effect"])
     return out
 
 
-def deserialize_json(data: dict) -> Taint:
+def _deserialize_json(data: dict) -> Taint:
     out: Taint = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -42,5 +42,5 @@ def deserialize_json(data: dict) -> Taint:
     if data.get("effect") is not None:
         import capo_eks.types.taint_effect
 
-        out["effect"] = capo_eks.types.taint_effect.deserialize_json(data["effect"])
+        out["effect"] = capo_eks.types.taint_effect._deserialize_json(data["effect"])
     return out

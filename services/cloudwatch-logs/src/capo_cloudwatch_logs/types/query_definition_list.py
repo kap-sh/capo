@@ -11,7 +11,7 @@ QueryDefinitionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> QueryDefinitionList:
+def _deserialize_aws_json_1_1(data: list) -> QueryDefinitionList:
     import capo_cloudwatch_logs.types.query_definition
 
     out: QueryDefinitionList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> QueryDefinitionList:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_logs.types.query_definition.deserialize_aws_json_1_1(item)
+            capo_cloudwatch_logs.types.query_definition._deserialize_aws_json_1_1(item)
         )
     return out

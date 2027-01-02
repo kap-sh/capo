@@ -26,7 +26,7 @@ class X12ControlNumbers(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: X12ControlNumbers) -> dict:
+def _serialize_aws_json_1_0(value: X12ControlNumbers) -> dict:
     out: dict = {}
     if "starting_interchange_control_number" in value:
         out["startingInterchangeControlNumber"] = value[
@@ -43,7 +43,7 @@ def serialize_aws_json_1_0(value: X12ControlNumbers) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> X12ControlNumbers:
+def _deserialize_aws_json_1_0(data: dict) -> X12ControlNumbers:
     out: X12ControlNumbers = {}  # type: ignore[typeddict-item]
     if data.get("startingInterchangeControlNumber") is not None:
         out["starting_interchange_control_number"] = data[

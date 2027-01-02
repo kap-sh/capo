@@ -21,7 +21,7 @@ class GetIpamInternetRegistryAssociationAsnsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetIpamInternetRegistryAssociationAsnsResult:
+def _deserialize_ec2_query(el: Element) -> GetIpamInternetRegistryAssociationAsnsResult:
     out: GetIpamInternetRegistryAssociationAsnsResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")
     if child_next_token is not None:
@@ -33,7 +33,7 @@ def deserialize_ec2_query(el: Element) -> GetIpamInternetRegistryAssociationAsns
         import capo_ec2.types.ipam_internet_registry_association_asn_set
 
         out["ipam_internet_registry_association_asns"] = (
-            capo_ec2.types.ipam_internet_registry_association_asn_set.deserialize_ec2_query(
+            capo_ec2.types.ipam_internet_registry_association_asn_set._deserialize_ec2_query(
                 child_ipam_internet_registry_association_asns
             )
         )

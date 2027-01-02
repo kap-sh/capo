@@ -8,6 +8,6 @@ class DeleteIntegrationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteIntegrationOutput:
+def _deserialize_json(data: dict) -> DeleteIntegrationOutput:
     out: DeleteIntegrationOutput = {}  # type: ignore[typeddict-item]
     return out

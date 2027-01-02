@@ -20,11 +20,11 @@ class SearchResourcesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchResourcesInput) -> dict:
+def _serialize_json(value: SearchResourcesInput) -> dict:
     out: dict = {}
     import capo_resource_groups.types.resource_query
 
-    out["ResourceQuery"] = capo_resource_groups.types.resource_query.serialize_json(
+    out["ResourceQuery"] = capo_resource_groups.types.resource_query._serialize_json(
         value["resource_query"]
     )
     if "max_results" in value:

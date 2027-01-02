@@ -36,15 +36,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ResourceInUse":
-            raise capo_sagemaker.errors.resource_in_use.ResourceInUse.from_aws_json_1_1(
+            raise capo_sagemaker.errors.resource_in_use.ResourceInUse._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceLimitExceeded":
-            raise capo_sagemaker.errors.resource_limit_exceeded.ResourceLimitExceeded.from_aws_json_1_1(
+            raise capo_sagemaker.errors.resource_limit_exceeded.ResourceLimitExceeded._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFound":
-            raise capo_sagemaker.errors.resource_not_found.ResourceNotFound.from_aws_json_1_1(
+            raise capo_sagemaker.errors.resource_not_found.ResourceNotFound._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_response(
 ) -> (
     capo_sagemaker.types.create_training_session_response.CreateTrainingSessionResponse
 ):
-    out: capo_sagemaker.types.create_training_session_response.CreateTrainingSessionResponse = capo_sagemaker.types.create_training_session_response.deserialize_aws_json_1_1(
+    out: capo_sagemaker.types.create_training_session_response.CreateTrainingSessionResponse = capo_sagemaker.types.create_training_session_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -67,7 +67,7 @@ async def async_handle_response(
 ) -> (
     capo_sagemaker.types.create_training_session_response.CreateTrainingSessionResponse
 ):
-    out: capo_sagemaker.types.create_training_session_response.CreateTrainingSessionResponse = capo_sagemaker.types.create_training_session_response.deserialize_aws_json_1_1(
+    out: capo_sagemaker.types.create_training_session_response.CreateTrainingSessionResponse = capo_sagemaker.types.create_training_session_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -118,7 +118,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "SageMaker.CreateTrainingSession"
     body: bytes | None = json.dumps(
-        capo_sagemaker.types.create_training_session_request.serialize_aws_json_1_1(
+        capo_sagemaker.types.create_training_session_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

@@ -35,14 +35,14 @@ class UpdateVpcEndpointRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateVpcEndpointRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateVpcEndpointRequest) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     if "add_subnet_ids" in value:
         import capo_opensearchserverless.types.subnet_ids
 
         out["addSubnetIds"] = (
-            capo_opensearchserverless.types.subnet_ids.serialize_aws_json_1_0(
+            capo_opensearchserverless.types.subnet_ids._serialize_aws_json_1_0(
                 value["add_subnet_ids"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_0(value: UpdateVpcEndpointRequest) -> dict:
         import capo_opensearchserverless.types.subnet_ids
 
         out["removeSubnetIds"] = (
-            capo_opensearchserverless.types.subnet_ids.serialize_aws_json_1_0(
+            capo_opensearchserverless.types.subnet_ids._serialize_aws_json_1_0(
                 value["remove_subnet_ids"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_0(value: UpdateVpcEndpointRequest) -> dict:
         import capo_opensearchserverless.types.security_group_ids
 
         out["addSecurityGroupIds"] = (
-            capo_opensearchserverless.types.security_group_ids.serialize_aws_json_1_0(
+            capo_opensearchserverless.types.security_group_ids._serialize_aws_json_1_0(
                 value["add_security_group_ids"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_aws_json_1_0(value: UpdateVpcEndpointRequest) -> dict:
         import capo_opensearchserverless.types.security_group_ids
 
         out["removeSecurityGroupIds"] = (
-            capo_opensearchserverless.types.security_group_ids.serialize_aws_json_1_0(
+            capo_opensearchserverless.types.security_group_ids._serialize_aws_json_1_0(
                 value["remove_security_group_ids"]
             )
         )

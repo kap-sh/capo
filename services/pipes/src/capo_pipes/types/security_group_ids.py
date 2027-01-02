@@ -9,13 +9,13 @@ SecurityGroupIds: TypeAlias = list["capo_pipes.types.security_group_id.SecurityG
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityGroupIds) -> list:
+def _serialize_json(value: SecurityGroupIds) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> SecurityGroupIds:
+def _deserialize_json(data: list) -> SecurityGroupIds:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: SecurityGroupIds) -> list[Any]:
+def _redact_sensitive(value: SecurityGroupIds) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

@@ -24,9 +24,9 @@ RequiredSignUpAttributesElement: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RequiredSignUpAttributesElement) -> str:
+def _serialize_json(value: RequiredSignUpAttributesElement) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RequiredSignUpAttributesElement:
+def _deserialize_json(data: str) -> RequiredSignUpAttributesElement:
     return cast(RequiredSignUpAttributesElement, data)

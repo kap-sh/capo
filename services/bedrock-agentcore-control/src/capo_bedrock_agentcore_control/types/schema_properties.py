@@ -11,18 +11,20 @@ SchemaProperties: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: SchemaProperties) -> dict:
+def _serialize_json(input_to_serialize: SchemaProperties) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_bedrock_agentcore_control.types.schema_definition
 
         out[key] = (
-            capo_bedrock_agentcore_control.types.schema_definition.serialize_json(value)
+            capo_bedrock_agentcore_control.types.schema_definition._serialize_json(
+                value
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SchemaProperties:
+def _deserialize_json(data: dict) -> SchemaProperties:
     out: SchemaProperties = {}
     for key, value in data.items():
         if value is None:
@@ -30,7 +32,7 @@ def deserialize_json(data: dict) -> SchemaProperties:
         import capo_bedrock_agentcore_control.types.schema_definition
 
         out[key] = (
-            capo_bedrock_agentcore_control.types.schema_definition.deserialize_json(
+            capo_bedrock_agentcore_control.types.schema_definition._deserialize_json(
                 value
             )
         )

@@ -14,12 +14,12 @@ class ServerlessConnectivityInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServerlessConnectivityInfo:
+def _deserialize_json(data: dict) -> ServerlessConnectivityInfo:
     out: ServerlessConnectivityInfo = {}  # type: ignore[typeddict-item]
     if data.get("networkType") is not None:
         import capo_kafka.types.network_type
 
-        out["network_type"] = capo_kafka.types.network_type.deserialize_json(
+        out["network_type"] = capo_kafka.types.network_type._deserialize_json(
             data["networkType"]
         )
     return out

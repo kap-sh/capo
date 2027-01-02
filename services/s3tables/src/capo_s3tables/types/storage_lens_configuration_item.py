@@ -9,13 +9,13 @@ class StorageLensConfigurationItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StorageLensConfigurationItem) -> dict:
+def _serialize_json(value: StorageLensConfigurationItem) -> dict:
     out: dict = {}
     out["isEnabled"] = value["is_enabled"]
     return out
 
 
-def deserialize_json(data: dict) -> StorageLensConfigurationItem:
+def _deserialize_json(data: dict) -> StorageLensConfigurationItem:
     out: StorageLensConfigurationItem = {}  # type: ignore[typeddict-item]
     if data.get("isEnabled") is not None:
         out["is_enabled"] = data["isEnabled"]

@@ -24,7 +24,7 @@ class VerifiedAccessLogKinesisDataFirehoseDestination(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> VerifiedAccessLogKinesisDataFirehoseDestination:
     out: VerifiedAccessLogKinesisDataFirehoseDestination = {}  # type: ignore[typeddict-item]
@@ -36,7 +36,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.verified_access_log_delivery_status
 
         out["delivery_status"] = (
-            capo_ec2.types.verified_access_log_delivery_status.deserialize_ec2_query(
+            capo_ec2.types.verified_access_log_delivery_status._deserialize_ec2_query(
                 child_delivery_status
             )
         )

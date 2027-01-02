@@ -16,13 +16,13 @@ class WorkflowAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkflowAttributes:
+def _deserialize_json(data: dict) -> WorkflowAttributes:
     out: WorkflowAttributes = {}  # type: ignore[typeddict-item]
     if data.get("AppflowIntegration") is not None:
         import capo_customer_profiles.types.appflow_integration_workflow_attributes
 
         out["appflow_integration"] = (
-            capo_customer_profiles.types.appflow_integration_workflow_attributes.deserialize_json(
+            capo_customer_profiles.types.appflow_integration_workflow_attributes._deserialize_json(
                 data["AppflowIntegration"]
             )
         )

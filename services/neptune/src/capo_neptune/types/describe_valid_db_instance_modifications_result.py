@@ -17,7 +17,7 @@ class DescribeValidDBInstanceModificationsResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeValidDBInstanceModificationsResult:
+def _deserialize_query(el: Element) -> DescribeValidDBInstanceModificationsResult:
     out: DescribeValidDBInstanceModificationsResult = {}  # type: ignore[typeddict-item]
     child_valid_db_instance_modifications_message = el.find(
         "ValidDBInstanceModificationsMessage"
@@ -26,7 +26,7 @@ def deserialize_query(el: Element) -> DescribeValidDBInstanceModificationsResult
         import capo_neptune.types.valid_db_instance_modifications_message
 
         out["valid_db_instance_modifications_message"] = (
-            capo_neptune.types.valid_db_instance_modifications_message.deserialize_query(
+            capo_neptune.types.valid_db_instance_modifications_message._deserialize_query(
                 child_valid_db_instance_modifications_message
             )
         )

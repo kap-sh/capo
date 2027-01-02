@@ -9,9 +9,9 @@ IngestProtocol: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IngestProtocol) -> str:
+def _serialize_json(value: IngestProtocol) -> str:
     return value
 
 
-def deserialize_json(data: str) -> IngestProtocol:
+def _deserialize_json(data: str) -> IngestProtocol:
     return cast(IngestProtocol, data)

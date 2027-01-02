@@ -57,7 +57,7 @@ class GetSAMLProviderResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetSAMLProviderResponse:
+def _deserialize_query(el: Element) -> GetSAMLProviderResponse:
     out: GetSAMLProviderResponse = {}  # type: ignore[typeddict-item]
     child_saml_provider_uuid = el.find("SAMLProviderUUID")
     if child_saml_provider_uuid is not None:
@@ -69,7 +69,7 @@ def deserialize_query(el: Element) -> GetSAMLProviderResponse:
     if child_context_provider is not None:
         import capo_iam.types.context_provider
 
-        out["context_provider"] = capo_iam.types.context_provider.deserialize_query(
+        out["context_provider"] = capo_iam.types.context_provider._deserialize_query(
             child_context_provider
         )
     child_saml_key_hashes = el.find("SAMLKeyHashes")
@@ -77,7 +77,7 @@ def deserialize_query(el: Element) -> GetSAMLProviderResponse:
         import capo_iam.types.saml_key_hash_list_type
 
         out["saml_key_hashes"] = (
-            capo_iam.types.saml_key_hash_list_type.deserialize_query(
+            capo_iam.types.saml_key_hash_list_type._deserialize_query(
                 child_saml_key_hashes
             )
         )
@@ -85,27 +85,27 @@ def deserialize_query(el: Element) -> GetSAMLProviderResponse:
     if child_create_date is not None:
         import capo_iam.types.date_type
 
-        out["create_date"] = capo_iam.types.date_type.deserialize_query(
+        out["create_date"] = capo_iam.types.date_type._deserialize_query(
             child_create_date
         )
     child_valid_until = el.find("ValidUntil")
     if child_valid_until is not None:
         import capo_iam.types.date_type
 
-        out["valid_until"] = capo_iam.types.date_type.deserialize_query(
+        out["valid_until"] = capo_iam.types.date_type._deserialize_query(
             child_valid_until
         )
     child_tags = el.find("Tags")
     if child_tags is not None:
         import capo_iam.types.tag_list_type
 
-        out["tags"] = capo_iam.types.tag_list_type.deserialize_query(child_tags)
+        out["tags"] = capo_iam.types.tag_list_type._deserialize_query(child_tags)
     child_assertion_encryption_mode = el.find("AssertionEncryptionMode")
     if child_assertion_encryption_mode is not None:
         import capo_iam.types.assertion_encryption_mode_type
 
         out["assertion_encryption_mode"] = (
-            capo_iam.types.assertion_encryption_mode_type.deserialize_query(
+            capo_iam.types.assertion_encryption_mode_type._deserialize_query(
                 child_assertion_encryption_mode
             )
         )
@@ -113,7 +113,7 @@ def deserialize_query(el: Element) -> GetSAMLProviderResponse:
     if child_private_key_list is not None:
         import capo_iam.types.private_key_list
 
-        out["private_key_list"] = capo_iam.types.private_key_list.deserialize_query(
+        out["private_key_list"] = capo_iam.types.private_key_list._deserialize_query(
             child_private_key_list
         )
     child_identity_center_instance_arn = el.find("IdentityCenterInstanceArn")

@@ -14,7 +14,7 @@ class ThresholdAlertsConfigurations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThresholdAlertsConfigurations) -> dict:
+def _serialize_json(value: ThresholdAlertsConfigurations) -> dict:
     out: dict = {}
     out["Enabled"] = value.get("enabled", False)
     return out

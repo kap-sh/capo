@@ -14,25 +14,25 @@ class CustomActionSetParametersOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomActionSetParametersOperation) -> dict:
+def _serialize_json(value: CustomActionSetParametersOperation) -> dict:
     out: dict = {}
     import capo_quicksight.types.set_parameter_value_configuration_list
 
     out["ParameterValueConfigurations"] = (
-        capo_quicksight.types.set_parameter_value_configuration_list.serialize_json(
+        capo_quicksight.types.set_parameter_value_configuration_list._serialize_json(
             value["parameter_value_configurations"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> CustomActionSetParametersOperation:
+def _deserialize_json(data: dict) -> CustomActionSetParametersOperation:
     out: CustomActionSetParametersOperation = {}  # type: ignore[typeddict-item]
     if data.get("ParameterValueConfigurations") is not None:
         import capo_quicksight.types.set_parameter_value_configuration_list
 
         out["parameter_value_configurations"] = (
-            capo_quicksight.types.set_parameter_value_configuration_list.deserialize_json(
+            capo_quicksight.types.set_parameter_value_configuration_list._deserialize_json(
                 data["ParameterValueConfigurations"]
             )
         )
@@ -41,13 +41,13 @@ def deserialize_json(data: dict) -> CustomActionSetParametersOperation:
     return out
 
 
-def redact_sensitive(value: CustomActionSetParametersOperation) -> dict[str, Any]:
+def _redact_sensitive(value: CustomActionSetParametersOperation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameter_value_configurations" in value:
         import capo_quicksight.types.set_parameter_value_configuration_list
 
         out["parameter_value_configurations"] = (
-            capo_quicksight.types.set_parameter_value_configuration_list.redact_sensitive(
+            capo_quicksight.types.set_parameter_value_configuration_list._redact_sensitive(
                 value["parameter_value_configurations"]
             )
         )

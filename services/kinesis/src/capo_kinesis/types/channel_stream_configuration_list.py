@@ -11,12 +11,14 @@ ChannelStreamConfigurationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ChannelStreamConfigurationList) -> list:
+def _serialize_aws_json_1_1(value: ChannelStreamConfigurationList) -> list:
     import capo_kinesis.types.channel_stream_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_kinesis.types.channel_stream_configuration.serialize_aws_json_1_1(item)
+            capo_kinesis.types.channel_stream_configuration._serialize_aws_json_1_1(
+                item
+            )
         )
     return out

@@ -17,14 +17,14 @@ class ListWebAppsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListWebAppsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListWebAppsResponse:
     out: ListWebAppsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("WebApps") is not None:
         import capo_transfer.types.listed_web_apps
 
-        out["web_apps"] = capo_transfer.types.listed_web_apps.deserialize_aws_json_1_1(
+        out["web_apps"] = capo_transfer.types.listed_web_apps._deserialize_aws_json_1_1(
             data["WebApps"]
         )
     else:

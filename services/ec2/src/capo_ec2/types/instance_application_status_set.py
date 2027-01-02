@@ -13,18 +13,18 @@ InstanceApplicationStatusSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceApplicationStatusSet:
+def _deserialize_ec2_query(el: Element) -> InstanceApplicationStatusSet:
     import capo_ec2.types.instance_application_status
 
     out: InstanceApplicationStatusSet = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.instance_application_status.deserialize_ec2_query(child)
+            capo_ec2.types.instance_application_status._deserialize_ec2_query(child)
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> InstanceApplicationStatusSet:
     import capo_ec2.types.instance_application_status
@@ -32,6 +32,6 @@ def deserialize_ec2_query_flat(
     out: InstanceApplicationStatusSet = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.instance_application_status.deserialize_ec2_query(child)
+            capo_ec2.types.instance_application_status._deserialize_ec2_query(child)
         )
     return out

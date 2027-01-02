@@ -17,7 +17,7 @@ class StartCampaignAssetExportTaskResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StartCampaignAssetExportTaskResponse:
+def _deserialize_cbor(data: dict) -> StartCampaignAssetExportTaskResponse:
     out: StartCampaignAssetExportTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -27,7 +27,7 @@ def deserialize_cbor(data: dict) -> StartCampaignAssetExportTaskResponse:
         import capo_partnercentral_marketing.types.campaign_asset_export_task_status
 
         out["status"] = (
-            capo_partnercentral_marketing.types.campaign_asset_export_task_status.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_asset_export_task_status._deserialize_cbor(
                 data["Status"]
             )
         )

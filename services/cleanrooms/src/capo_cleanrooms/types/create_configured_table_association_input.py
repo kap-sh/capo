@@ -33,7 +33,7 @@ class CreateConfiguredTableAssociationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConfiguredTableAssociationInput) -> dict:
+def _serialize_json(value: CreateConfiguredTableAssociationInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -43,5 +43,5 @@ def serialize_json(value: CreateConfiguredTableAssociationInput) -> dict:
     if "tags" in value:
         import capo_cleanrooms.types.tag_map
 
-        out["tags"] = capo_cleanrooms.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_cleanrooms.types.tag_map._serialize_json(value["tags"])
     return out

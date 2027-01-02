@@ -20,6 +20,6 @@ class GetAssetInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAssetInput) -> dict:
+def _serialize_json(value: GetAssetInput) -> dict:
     out: dict = {}
     return out

@@ -16,13 +16,13 @@ class ShiftDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ShiftDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ShiftDetails:
     out: ShiftDetails = {}  # type: ignore[typeddict-item]
     if data.get("OverriddenContactIds") is not None:
         import capo_ssm_contacts.types.ssm_contacts_arn_list
 
         out["overridden_contact_ids"] = (
-            capo_ssm_contacts.types.ssm_contacts_arn_list.deserialize_aws_json_1_1(
+            capo_ssm_contacts.types.ssm_contacts_arn_list._deserialize_aws_json_1_1(
                 data["OverriddenContactIds"]
             )
         )

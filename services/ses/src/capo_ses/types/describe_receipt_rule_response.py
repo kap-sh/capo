@@ -16,11 +16,11 @@ class DescribeReceiptRuleResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeReceiptRuleResponse:
+def _deserialize_query(el: Element) -> DescribeReceiptRuleResponse:
     out: DescribeReceiptRuleResponse = {}  # type: ignore[typeddict-item]
     child_rule = el.find("Rule")
     if child_rule is not None:
         import capo_ses.types.receipt_rule
 
-        out["rule"] = capo_ses.types.receipt_rule.deserialize_query(child_rule)
+        out["rule"] = capo_ses.types.receipt_rule._deserialize_query(child_rule)
     return out

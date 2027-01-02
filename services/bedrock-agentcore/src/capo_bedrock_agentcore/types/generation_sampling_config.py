@@ -9,14 +9,14 @@ class GenerationSamplingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerationSamplingConfig) -> dict:
+def _serialize_json(value: GenerationSamplingConfig) -> dict:
     out: dict = {}
     if "max_scenarios" in value:
         out["maxScenarios"] = value["max_scenarios"]
     return out
 
 
-def deserialize_json(data: dict) -> GenerationSamplingConfig:
+def _deserialize_json(data: dict) -> GenerationSamplingConfig:
     out: GenerationSamplingConfig = {}  # type: ignore[typeddict-item]
     if data.get("maxScenarios") is not None:
         out["max_scenarios"] = data["maxScenarios"]

@@ -19,13 +19,13 @@ class VpcEndpointAssociationStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> VpcEndpointAssociationStatus:
+def _deserialize_aws_json_1_0(data: dict) -> VpcEndpointAssociationStatus:
     out: VpcEndpointAssociationStatus = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_network_firewall.types.firewall_status_value
 
         out["status"] = (
-            capo_network_firewall.types.firewall_status_value.deserialize_aws_json_1_0(
+            capo_network_firewall.types.firewall_status_value._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> VpcEndpointAssociationStatus:
         import capo_network_firewall.types.association_sync_state
 
         out["association_sync_state"] = (
-            capo_network_firewall.types.association_sync_state.deserialize_aws_json_1_0(
+            capo_network_firewall.types.association_sync_state._deserialize_aws_json_1_0(
                 data["AssociationSyncState"]
             )
         )
@@ -47,13 +47,13 @@ def deserialize_aws_json_1_0(data: dict) -> VpcEndpointAssociationStatus:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> VpcEndpointAssociationStatus:
+def _deserialize_cbor(data: dict) -> VpcEndpointAssociationStatus:
     out: VpcEndpointAssociationStatus = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_network_firewall.types.firewall_status_value
 
         out["status"] = (
-            capo_network_firewall.types.firewall_status_value.deserialize_cbor(
+            capo_network_firewall.types.firewall_status_value._deserialize_cbor(
                 data["Status"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_cbor(data: dict) -> VpcEndpointAssociationStatus:
         import capo_network_firewall.types.association_sync_state
 
         out["association_sync_state"] = (
-            capo_network_firewall.types.association_sync_state.deserialize_cbor(
+            capo_network_firewall.types.association_sync_state._deserialize_cbor(
                 data["AssociationSyncState"]
             )
         )

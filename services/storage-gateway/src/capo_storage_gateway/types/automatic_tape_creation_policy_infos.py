@@ -11,7 +11,7 @@ AutomaticTapeCreationPolicyInfos: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AutomaticTapeCreationPolicyInfos:
+def _deserialize_aws_json_1_1(data: list) -> AutomaticTapeCreationPolicyInfos:
     import capo_storage_gateway.types.automatic_tape_creation_policy_info
 
     out: AutomaticTapeCreationPolicyInfos = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> AutomaticTapeCreationPolicyInfos:
         if item is None:
             continue
         out.append(
-            capo_storage_gateway.types.automatic_tape_creation_policy_info.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.automatic_tape_creation_policy_info._deserialize_aws_json_1_1(
                 item
             )
         )

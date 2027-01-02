@@ -16,7 +16,7 @@ class StepOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StepOptions) -> dict:
+def _serialize_json(value: StepOptions) -> dict:
     out: dict = {}
     if "next_attempt_delay_seconds" in value:
         out["NextAttemptDelaySeconds"] = value["next_attempt_delay_seconds"]

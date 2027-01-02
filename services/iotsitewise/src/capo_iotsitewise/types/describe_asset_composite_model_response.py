@@ -47,7 +47,7 @@ class DescribeAssetCompositeModelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAssetCompositeModelResponse:
+def _deserialize_json(data: dict) -> DescribeAssetCompositeModelResponse:
     out: DescribeAssetCompositeModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("assetId") is not None:
         out["asset_id"] = data["assetId"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> DescribeAssetCompositeModelResponse:
         import capo_iotsitewise.types.asset_composite_model_path
 
         out["asset_composite_model_path"] = (
-            capo_iotsitewise.types.asset_composite_model_path.deserialize_json(
+            capo_iotsitewise.types.asset_composite_model_path._deserialize_json(
                 data["assetCompositeModelPath"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> DescribeAssetCompositeModelResponse:
         import capo_iotsitewise.types.asset_properties
 
         out["asset_composite_model_properties"] = (
-            capo_iotsitewise.types.asset_properties.deserialize_json(
+            capo_iotsitewise.types.asset_properties._deserialize_json(
                 data["assetCompositeModelProperties"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> DescribeAssetCompositeModelResponse:
         import capo_iotsitewise.types.asset_composite_model_summaries
 
         out["asset_composite_model_summaries"] = (
-            capo_iotsitewise.types.asset_composite_model_summaries.deserialize_json(
+            capo_iotsitewise.types.asset_composite_model_summaries._deserialize_json(
                 data["assetCompositeModelSummaries"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> DescribeAssetCompositeModelResponse:
         import capo_iotsitewise.types.action_definitions
 
         out["action_definitions"] = (
-            capo_iotsitewise.types.action_definitions.deserialize_json(
+            capo_iotsitewise.types.action_definitions._deserialize_json(
                 data["actionDefinitions"]
             )
         )

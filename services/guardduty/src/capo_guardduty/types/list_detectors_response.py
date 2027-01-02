@@ -17,12 +17,12 @@ class ListDetectorsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDetectorsResponse:
+def _deserialize_json(data: dict) -> ListDetectorsResponse:
     out: ListDetectorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("detectorIds") is not None:
         import capo_guardduty.types.detector_ids
 
-        out["detector_ids"] = capo_guardduty.types.detector_ids.deserialize_json(
+        out["detector_ids"] = capo_guardduty.types.detector_ids._deserialize_json(
             data["detectorIds"]
         )
     if data.get("nextToken") is not None:

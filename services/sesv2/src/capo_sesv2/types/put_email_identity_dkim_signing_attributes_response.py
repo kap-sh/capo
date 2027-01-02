@@ -20,18 +20,18 @@ class PutEmailIdentityDkimSigningAttributesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutEmailIdentityDkimSigningAttributesResponse:
+def _deserialize_json(data: dict) -> PutEmailIdentityDkimSigningAttributesResponse:
     out: PutEmailIdentityDkimSigningAttributesResponse = {}  # type: ignore[typeddict-item]
     if data.get("DkimStatus") is not None:
         import capo_sesv2.types.dkim_status
 
-        out["dkim_status"] = capo_sesv2.types.dkim_status.deserialize_json(
+        out["dkim_status"] = capo_sesv2.types.dkim_status._deserialize_json(
             data["DkimStatus"]
         )
     if data.get("DkimTokens") is not None:
         import capo_sesv2.types.dns_token_list
 
-        out["dkim_tokens"] = capo_sesv2.types.dns_token_list.deserialize_json(
+        out["dkim_tokens"] = capo_sesv2.types.dns_token_list._deserialize_json(
             data["DkimTokens"]
         )
     if data.get("SigningHostedZone") is not None:

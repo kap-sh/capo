@@ -24,7 +24,7 @@ class VsamAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VsamAttributes) -> dict:
+def _serialize_json(value: VsamAttributes) -> dict:
     out: dict = {}
     out["format"] = value["format"]
     if "encoding" in value:
@@ -33,13 +33,13 @@ def serialize_json(value: VsamAttributes) -> dict:
     if "primary_key" in value:
         import capo_m2.types.primary_key
 
-        out["primaryKey"] = capo_m2.types.primary_key.serialize_json(
+        out["primaryKey"] = capo_m2.types.primary_key._serialize_json(
             value["primary_key"]
         )
     if "alternate_keys" in value:
         import capo_m2.types.alternate_key_list
 
-        out["alternateKeys"] = capo_m2.types.alternate_key_list.serialize_json(
+        out["alternateKeys"] = capo_m2.types.alternate_key_list._serialize_json(
             value["alternate_keys"]
         )
     return out

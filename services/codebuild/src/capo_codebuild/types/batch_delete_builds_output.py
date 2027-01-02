@@ -19,19 +19,21 @@ class BatchDeleteBuildsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchDeleteBuildsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> BatchDeleteBuildsOutput:
     out: BatchDeleteBuildsOutput = {}  # type: ignore[typeddict-item]
     if data.get("buildsDeleted") is not None:
         import capo_codebuild.types.build_ids
 
-        out["builds_deleted"] = capo_codebuild.types.build_ids.deserialize_aws_json_1_1(
-            data["buildsDeleted"]
+        out["builds_deleted"] = (
+            capo_codebuild.types.build_ids._deserialize_aws_json_1_1(
+                data["buildsDeleted"]
+            )
         )
     if data.get("buildsNotDeleted") is not None:
         import capo_codebuild.types.builds_not_deleted
 
         out["builds_not_deleted"] = (
-            capo_codebuild.types.builds_not_deleted.deserialize_aws_json_1_1(
+            capo_codebuild.types.builds_not_deleted._deserialize_aws_json_1_1(
                 data["buildsNotDeleted"]
             )
         )
@@ -39,19 +41,19 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDeleteBuildsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchDeleteBuildsOutput:
+def _deserialize_cbor(data: dict) -> BatchDeleteBuildsOutput:
     out: BatchDeleteBuildsOutput = {}  # type: ignore[typeddict-item]
     if data.get("buildsDeleted") is not None:
         import capo_codebuild.types.build_ids
 
-        out["builds_deleted"] = capo_codebuild.types.build_ids.deserialize_cbor(
+        out["builds_deleted"] = capo_codebuild.types.build_ids._deserialize_cbor(
             data["buildsDeleted"]
         )
     if data.get("buildsNotDeleted") is not None:
         import capo_codebuild.types.builds_not_deleted
 
         out["builds_not_deleted"] = (
-            capo_codebuild.types.builds_not_deleted.deserialize_cbor(
+            capo_codebuild.types.builds_not_deleted._deserialize_cbor(
                 data["buildsNotDeleted"]
             )
         )

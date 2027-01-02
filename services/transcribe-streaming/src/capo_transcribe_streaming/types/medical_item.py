@@ -27,7 +27,7 @@ class MedicalItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MedicalItem:
+def _deserialize_json(data: dict) -> MedicalItem:
     out: MedicalItem = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:
         out["start_time"] = float(data["StartTime"])
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> MedicalItem:
     if data.get("Type") is not None:
         import capo_transcribe_streaming.types.item_type
 
-        out["type"] = capo_transcribe_streaming.types.item_type.deserialize_json(
+        out["type"] = capo_transcribe_streaming.types.item_type._deserialize_json(
             data["Type"]
         )
     if data.get("Content") is not None:

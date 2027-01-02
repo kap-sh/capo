@@ -91,7 +91,7 @@ AcmCertificateMetadataFilter: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AcmCertificateMetadataFilter) -> dict:
+def _serialize_aws_json_1_1(value: AcmCertificateMetadataFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AcmCertificateMetadataFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -100,7 +100,7 @@ def serialize_aws_json_1_1(value: AcmCertificateMetadataFilter) -> dict:
         import capo_acm.types.certificate_status
 
         return {
-            "Status": capo_acm.types.certificate_status.serialize_aws_json_1_1(
+            "Status": capo_acm.types.certificate_status._serialize_aws_json_1_1(
                 value["Status"]
             )
         }
@@ -108,7 +108,7 @@ def serialize_aws_json_1_1(value: AcmCertificateMetadataFilter) -> dict:
         import capo_acm.types.renewal_status
 
         return {
-            "RenewalStatus": capo_acm.types.renewal_status.serialize_aws_json_1_1(
+            "RenewalStatus": capo_acm.types.renewal_status._serialize_aws_json_1_1(
                 value["RenewalStatus"]
             )
         }
@@ -116,7 +116,7 @@ def serialize_aws_json_1_1(value: AcmCertificateMetadataFilter) -> dict:
         import capo_acm.types.certificate_type
 
         return {
-            "Type": capo_acm.types.certificate_type.serialize_aws_json_1_1(
+            "Type": capo_acm.types.certificate_type._serialize_aws_json_1_1(
                 value["Type"]
             )
         }
@@ -128,7 +128,7 @@ def serialize_aws_json_1_1(value: AcmCertificateMetadataFilter) -> dict:
         import capo_acm.types.certificate_export
 
         return {
-            "ExportOption": capo_acm.types.certificate_export.serialize_aws_json_1_1(
+            "ExportOption": capo_acm.types.certificate_export._serialize_aws_json_1_1(
                 value["ExportOption"]
             )
         }
@@ -136,7 +136,7 @@ def serialize_aws_json_1_1(value: AcmCertificateMetadataFilter) -> dict:
         import capo_acm.types.certificate_managed_by
 
         return {
-            "ManagedBy": capo_acm.types.certificate_managed_by.serialize_aws_json_1_1(
+            "ManagedBy": capo_acm.types.certificate_managed_by._serialize_aws_json_1_1(
                 value["ManagedBy"]
             )
         }
@@ -144,7 +144,7 @@ def serialize_aws_json_1_1(value: AcmCertificateMetadataFilter) -> dict:
         import capo_acm.types.validation_method
 
         return {
-            "ValidationMethod": capo_acm.types.validation_method.serialize_aws_json_1_1(
+            "ValidationMethod": capo_acm.types.validation_method._serialize_aws_json_1_1(
                 value["ValidationMethod"]
             )
         }
@@ -152,7 +152,7 @@ def serialize_aws_json_1_1(value: AcmCertificateMetadataFilter) -> dict:
         import capo_acm.types.certificate_key_pair_origin
 
         return {
-            "CertificateKeyPairOrigin": capo_acm.types.certificate_key_pair_origin.serialize_aws_json_1_1(
+            "CertificateKeyPairOrigin": capo_acm.types.certificate_key_pair_origin._serialize_aws_json_1_1(
                 value["CertificateKeyPairOrigin"]
             )
         }
@@ -164,7 +164,7 @@ def serialize_aws_json_1_1(value: AcmCertificateMetadataFilter) -> dict:
         import capo_acm.types.root_hierarchy_type
 
         return {
-            "RootHierarchyType": capo_acm.types.root_hierarchy_type.serialize_aws_json_1_1(
+            "RootHierarchyType": capo_acm.types.root_hierarchy_type._serialize_aws_json_1_1(
                 value["RootHierarchyType"]
             )
         }

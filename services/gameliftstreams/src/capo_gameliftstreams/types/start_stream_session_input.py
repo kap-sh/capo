@@ -67,7 +67,7 @@ class StartStreamSessionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartStreamSessionInput) -> dict:
+def _serialize_json(value: StartStreamSessionInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
@@ -75,7 +75,7 @@ def serialize_json(value: StartStreamSessionInput) -> dict:
         out["Description"] = value["description"]
     import capo_gameliftstreams.types.protocol
 
-    out["Protocol"] = capo_gameliftstreams.types.protocol.serialize_json(
+    out["Protocol"] = capo_gameliftstreams.types.protocol._serialize_json(
         value["protocol"]
     )
     out["SignalRequest"] = value["signal_request"]
@@ -85,7 +85,7 @@ def serialize_json(value: StartStreamSessionInput) -> dict:
     if "locations" in value:
         import capo_gameliftstreams.types.location_list
 
-        out["Locations"] = capo_gameliftstreams.types.location_list.serialize_json(
+        out["Locations"] = capo_gameliftstreams.types.location_list._serialize_json(
             value["locations"]
         )
     if "connection_timeout_seconds" in value:
@@ -96,7 +96,7 @@ def serialize_json(value: StartStreamSessionInput) -> dict:
         import capo_gameliftstreams.types.game_launch_arg_list
 
         out["AdditionalLaunchArgs"] = (
-            capo_gameliftstreams.types.game_launch_arg_list.serialize_json(
+            capo_gameliftstreams.types.game_launch_arg_list._serialize_json(
                 value["additional_launch_args"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_json(value: StartStreamSessionInput) -> dict:
         import capo_gameliftstreams.types.environment_variables
 
         out["AdditionalEnvironmentVariables"] = (
-            capo_gameliftstreams.types.environment_variables.serialize_json(
+            capo_gameliftstreams.types.environment_variables._serialize_json(
                 value["additional_environment_variables"]
             )
         )
@@ -112,7 +112,7 @@ def serialize_json(value: StartStreamSessionInput) -> dict:
         import capo_gameliftstreams.types.performance_stats_configuration
 
         out["PerformanceStatsConfiguration"] = (
-            capo_gameliftstreams.types.performance_stats_configuration.serialize_json(
+            capo_gameliftstreams.types.performance_stats_configuration._serialize_json(
                 value["performance_stats_configuration"]
             )
         )
@@ -122,14 +122,14 @@ def serialize_json(value: StartStreamSessionInput) -> dict:
         import capo_gameliftstreams.types.display_configuration
 
         out["DisplayConfiguration"] = (
-            capo_gameliftstreams.types.display_configuration.serialize_json(
+            capo_gameliftstreams.types.display_configuration._serialize_json(
                 value["display_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StartStreamSessionInput) -> dict[str, Any]:
+def _redact_sensitive(value: StartStreamSessionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "signal_request" in value:
         out["signal_request"] = "*** Sensitive Data Redacted ***"

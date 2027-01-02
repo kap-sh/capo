@@ -22,42 +22,42 @@ class AuditMitigationActionsTaskTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditMitigationActionsTaskTarget) -> dict:
+def _serialize_json(value: AuditMitigationActionsTaskTarget) -> dict:
     out: dict = {}
     if "audit_task_id" in value:
         out["auditTaskId"] = value["audit_task_id"]
     if "finding_ids" in value:
         import capo_iot.types.finding_ids
 
-        out["findingIds"] = capo_iot.types.finding_ids.serialize_json(
+        out["findingIds"] = capo_iot.types.finding_ids._serialize_json(
             value["finding_ids"]
         )
     if "audit_check_to_reason_code_filter" in value:
         import capo_iot.types.audit_check_to_reason_code_filter
 
         out["auditCheckToReasonCodeFilter"] = (
-            capo_iot.types.audit_check_to_reason_code_filter.serialize_json(
+            capo_iot.types.audit_check_to_reason_code_filter._serialize_json(
                 value["audit_check_to_reason_code_filter"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AuditMitigationActionsTaskTarget:
+def _deserialize_json(data: dict) -> AuditMitigationActionsTaskTarget:
     out: AuditMitigationActionsTaskTarget = {}  # type: ignore[typeddict-item]
     if data.get("auditTaskId") is not None:
         out["audit_task_id"] = data["auditTaskId"]
     if data.get("findingIds") is not None:
         import capo_iot.types.finding_ids
 
-        out["finding_ids"] = capo_iot.types.finding_ids.deserialize_json(
+        out["finding_ids"] = capo_iot.types.finding_ids._deserialize_json(
             data["findingIds"]
         )
     if data.get("auditCheckToReasonCodeFilter") is not None:
         import capo_iot.types.audit_check_to_reason_code_filter
 
         out["audit_check_to_reason_code_filter"] = (
-            capo_iot.types.audit_check_to_reason_code_filter.deserialize_json(
+            capo_iot.types.audit_check_to_reason_code_filter._deserialize_json(
                 data["auditCheckToReasonCodeFilter"]
             )
         )

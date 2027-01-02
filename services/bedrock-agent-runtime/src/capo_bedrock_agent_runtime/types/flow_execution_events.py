@@ -11,7 +11,7 @@ FlowExecutionEvents: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FlowExecutionEvents:
+def _deserialize_json(data: list) -> FlowExecutionEvents:
     import capo_bedrock_agent_runtime.types.flow_execution_event
 
     out: FlowExecutionEvents = []
@@ -19,15 +19,17 @@ def deserialize_json(data: list) -> FlowExecutionEvents:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.flow_execution_event.deserialize_json(item)
+            capo_bedrock_agent_runtime.types.flow_execution_event._deserialize_json(
+                item
+            )
         )
     return out
 
 
-def redact_sensitive(value: FlowExecutionEvents) -> list[Any]:
+def _redact_sensitive(value: FlowExecutionEvents) -> list[Any]:
     import capo_bedrock_agent_runtime.types.flow_execution_event
 
     return [
-        capo_bedrock_agent_runtime.types.flow_execution_event.redact_sensitive(item)
+        capo_bedrock_agent_runtime.types.flow_execution_event._redact_sensitive(item)
         for item in value
     ]

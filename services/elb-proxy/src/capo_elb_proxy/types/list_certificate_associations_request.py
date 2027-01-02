@@ -19,7 +19,7 @@ class ListCertificateAssociationsRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListCertificateAssociationsRequest) -> dict:
+def _serialize_cbor(value: ListCertificateAssociationsRequest) -> dict:
     out: dict = {}
     out["proxyIdentifier"] = value["proxy_identifier"]
     if "max_results" in value:

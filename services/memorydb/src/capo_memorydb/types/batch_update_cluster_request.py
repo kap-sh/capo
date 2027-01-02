@@ -19,18 +19,18 @@ class BatchUpdateClusterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchUpdateClusterRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchUpdateClusterRequest) -> dict:
     out: dict = {}
     import capo_memorydb.types.cluster_name_list
 
-    out["ClusterNames"] = capo_memorydb.types.cluster_name_list.serialize_aws_json_1_1(
+    out["ClusterNames"] = capo_memorydb.types.cluster_name_list._serialize_aws_json_1_1(
         value["cluster_names"]
     )
     if "service_update" in value:
         import capo_memorydb.types.service_update_request
 
         out["ServiceUpdate"] = (
-            capo_memorydb.types.service_update_request.serialize_aws_json_1_1(
+            capo_memorydb.types.service_update_request._serialize_aws_json_1_1(
                 value["service_update"]
             )
         )
@@ -38,18 +38,18 @@ def serialize_aws_json_1_1(value: BatchUpdateClusterRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchUpdateClusterRequest) -> dict:
+def _serialize_cbor(value: BatchUpdateClusterRequest) -> dict:
     out: dict = {}
     import capo_memorydb.types.cluster_name_list
 
-    out["ClusterNames"] = capo_memorydb.types.cluster_name_list.serialize_cbor(
+    out["ClusterNames"] = capo_memorydb.types.cluster_name_list._serialize_cbor(
         value["cluster_names"]
     )
     if "service_update" in value:
         import capo_memorydb.types.service_update_request
 
         out["ServiceUpdate"] = (
-            capo_memorydb.types.service_update_request.serialize_cbor(
+            capo_memorydb.types.service_update_request._serialize_cbor(
                 value["service_update"]
             )
         )

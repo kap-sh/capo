@@ -11,9 +11,9 @@ DashIsoPlaybackDeviceCompatibility: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashIsoPlaybackDeviceCompatibility) -> str:
+def _serialize_json(value: DashIsoPlaybackDeviceCompatibility) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DashIsoPlaybackDeviceCompatibility:
+def _deserialize_json(data: str) -> DashIsoPlaybackDeviceCompatibility:
     return cast(DashIsoPlaybackDeviceCompatibility, data)

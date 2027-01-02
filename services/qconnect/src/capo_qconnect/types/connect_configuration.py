@@ -14,14 +14,14 @@ class ConnectConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectConfiguration) -> dict:
+def _serialize_json(value: ConnectConfiguration) -> dict:
     out: dict = {}
     if "instance_id" in value:
         out["instanceId"] = value["instance_id"]
     return out
 
 
-def deserialize_json(data: dict) -> ConnectConfiguration:
+def _deserialize_json(data: dict) -> ConnectConfiguration:
     out: ConnectConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("instanceId") is not None:
         out["instance_id"] = data["instanceId"]

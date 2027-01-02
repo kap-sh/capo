@@ -13,19 +13,19 @@ ServicesLastAccessed: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ServicesLastAccessed:
+def _deserialize_query(el: Element) -> ServicesLastAccessed:
     import capo_iam.types.service_last_accessed
 
     out: ServicesLastAccessed = []
     for child in el.findall("member"):
-        out.append(capo_iam.types.service_last_accessed.deserialize_query(child))
+        out.append(capo_iam.types.service_last_accessed._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ServicesLastAccessed:
+def _deserialize_query_flat(parent: Element, tag: str) -> ServicesLastAccessed:
     import capo_iam.types.service_last_accessed
 
     out: ServicesLastAccessed = []
     for child in parent.findall(tag):
-        out.append(capo_iam.types.service_last_accessed.deserialize_query(child))
+        out.append(capo_iam.types.service_last_accessed._deserialize_query(child))
     return out

@@ -17,12 +17,12 @@ class ListTargetsByRuleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListTargetsByRuleResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListTargetsByRuleResponse:
     out: ListTargetsByRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("Targets") is not None:
         import capo_eventbridge.types.target_list
 
-        out["targets"] = capo_eventbridge.types.target_list.deserialize_aws_json_1_1(
+        out["targets"] = capo_eventbridge.types.target_list._deserialize_aws_json_1_1(
             data["Targets"]
         )
     if data.get("NextToken") is not None:
@@ -30,12 +30,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListTargetsByRuleResponse:
     return out
 
 
-def redact_sensitive(value: ListTargetsByRuleResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListTargetsByRuleResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "targets" in value:
         import capo_eventbridge.types.target_list
 
-        out["targets"] = capo_eventbridge.types.target_list.redact_sensitive(
+        out["targets"] = capo_eventbridge.types.target_list._redact_sensitive(
             value["targets"]
         )
     return out

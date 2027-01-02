@@ -11,7 +11,7 @@ PremigrationAssessmentStatusList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PremigrationAssessmentStatusList:
+def _deserialize_aws_json_1_1(data: list) -> PremigrationAssessmentStatusList:
     import capo_database_migration_service.types.premigration_assessment_status
 
     out: PremigrationAssessmentStatusList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> PremigrationAssessmentStatusList:
         if item is None:
             continue
         out.append(
-            capo_database_migration_service.types.premigration_assessment_status.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.premigration_assessment_status._deserialize_aws_json_1_1(
                 item
             )
         )

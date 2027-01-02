@@ -19,21 +19,21 @@ class NamespaceKeyEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NamespaceKeyEntry) -> dict:
+def _serialize_json(value: NamespaceKeyEntry) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     if "validation" in value:
         import capo_bedrock_agentcore_control.types.namespace_key_validation
 
         out["validation"] = (
-            capo_bedrock_agentcore_control.types.namespace_key_validation.serialize_json(
+            capo_bedrock_agentcore_control.types.namespace_key_validation._serialize_json(
                 value["validation"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NamespaceKeyEntry:
+def _deserialize_json(data: dict) -> NamespaceKeyEntry:
     out: NamespaceKeyEntry = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> NamespaceKeyEntry:
         import capo_bedrock_agentcore_control.types.namespace_key_validation
 
         out["validation"] = (
-            capo_bedrock_agentcore_control.types.namespace_key_validation.deserialize_json(
+            capo_bedrock_agentcore_control.types.namespace_key_validation._deserialize_json(
                 data["validation"]
             )
         )

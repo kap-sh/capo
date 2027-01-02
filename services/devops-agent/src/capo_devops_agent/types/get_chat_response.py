@@ -25,7 +25,7 @@ class GetChatResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetChatResponse:
+def _deserialize_json(data: dict) -> GetChatResponse:
     out: GetChatResponse = {}  # type: ignore[typeddict-item]
     if data.get("executionId") is not None:
         out["execution_id"] = data["executionId"]
@@ -36,8 +36,10 @@ def deserialize_json(data: dict) -> GetChatResponse:
     if data.get("createdAt") is not None:
         import capo_devops_agent.types._prelude.timestamp
 
-        out["created_at"] = capo_devops_agent.types._prelude.timestamp.deserialize_json(
-            data["createdAt"]
+        out["created_at"] = (
+            capo_devops_agent.types._prelude.timestamp._deserialize_json(
+                data["createdAt"]
+            )
         )
     else:
         import datetime
@@ -46,8 +48,10 @@ def deserialize_json(data: dict) -> GetChatResponse:
     if data.get("updatedAt") is not None:
         import capo_devops_agent.types._prelude.timestamp
 
-        out["updated_at"] = capo_devops_agent.types._prelude.timestamp.deserialize_json(
-            data["updatedAt"]
+        out["updated_at"] = (
+            capo_devops_agent.types._prelude.timestamp._deserialize_json(
+                data["updatedAt"]
+            )
         )
     else:
         import datetime
@@ -57,7 +61,7 @@ def deserialize_json(data: dict) -> GetChatResponse:
         import capo_devops_agent.types.chat_archive_status
 
         out["archive_status"] = (
-            capo_devops_agent.types.chat_archive_status.deserialize_json(
+            capo_devops_agent.types.chat_archive_status._deserialize_json(
                 data["archiveStatus"]
             )
         )

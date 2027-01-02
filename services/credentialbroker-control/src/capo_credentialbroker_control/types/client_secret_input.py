@@ -32,7 +32,7 @@ ClientSecretInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientSecretInput) -> dict:
+def _serialize_json(value: ClientSecretInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ClientSecretInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: ClientSecretInput) -> dict:
         import capo_credentialbroker_control.types.secret_reference
 
         return {
-            "clientSecretReference": capo_credentialbroker_control.types.secret_reference.serialize_json(
+            "clientSecretReference": capo_credentialbroker_control.types.secret_reference._serialize_json(
                 value["clientSecretReference"]
             )
         }
@@ -51,7 +51,7 @@ def serialize_json(value: ClientSecretInput) -> dict:
         raise SerializationError("ClientSecretInput: no variant present")
 
 
-def redact_sensitive(value: ClientSecretInput) -> dict[str, Any]:
+def _redact_sensitive(value: ClientSecretInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "clientSecret" in value:
         out["clientSecret"] = "*** Sensitive Data Redacted ***"

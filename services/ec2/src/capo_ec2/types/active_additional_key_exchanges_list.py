@@ -13,20 +13,20 @@ ActiveAdditionalKeyExchangesList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ActiveAdditionalKeyExchangesList:
+def _deserialize_ec2_query(el: Element) -> ActiveAdditionalKeyExchangesList:
     import capo_ec2.types.active_vpn_tunnel_additional_key_exchange
 
     out: ActiveAdditionalKeyExchangesList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.active_vpn_tunnel_additional_key_exchange.deserialize_ec2_query(
+            capo_ec2.types.active_vpn_tunnel_additional_key_exchange._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> ActiveAdditionalKeyExchangesList:
     import capo_ec2.types.active_vpn_tunnel_additional_key_exchange
@@ -34,7 +34,7 @@ def deserialize_ec2_query_flat(
     out: ActiveAdditionalKeyExchangesList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.active_vpn_tunnel_additional_key_exchange.deserialize_ec2_query(
+            capo_ec2.types.active_vpn_tunnel_additional_key_exchange._deserialize_ec2_query(
                 child
             )
         )

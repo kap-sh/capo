@@ -27,13 +27,13 @@ class UpdateInputDeviceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateInputDeviceRequest) -> dict:
+def _serialize_json(value: UpdateInputDeviceRequest) -> dict:
     out: dict = {}
     if "hd_device_settings" in value:
         import capo_medialive.types.input_device_configurable_settings
 
         out["hdDeviceSettings"] = (
-            capo_medialive.types.input_device_configurable_settings.serialize_json(
+            capo_medialive.types.input_device_configurable_settings._serialize_json(
                 value["hd_device_settings"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_json(value: UpdateInputDeviceRequest) -> dict:
         import capo_medialive.types.input_device_configurable_settings
 
         out["uhdDeviceSettings"] = (
-            capo_medialive.types.input_device_configurable_settings.serialize_json(
+            capo_medialive.types.input_device_configurable_settings._serialize_json(
                 value["uhd_device_settings"]
             )
         )

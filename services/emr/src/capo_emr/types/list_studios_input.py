@@ -14,7 +14,7 @@ class ListStudiosInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListStudiosInput) -> dict:
+def _serialize_aws_json_1_1(value: ListStudiosInput) -> dict:
     out: dict = {}
     if "marker" in value:
         out["Marker"] = value["marker"]

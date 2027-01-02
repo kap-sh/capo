@@ -25,13 +25,13 @@ class HookConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HookConfiguration) -> dict:
+def _serialize_json(value: HookConfiguration) -> dict:
     out: dict = {}
     if "invocation_condition" in value:
         import capo_qbusiness.types.document_attribute_condition
 
         out["invocationCondition"] = (
-            capo_qbusiness.types.document_attribute_condition.serialize_json(
+            capo_qbusiness.types.document_attribute_condition._serialize_json(
                 value["invocation_condition"]
             )
         )
@@ -44,13 +44,13 @@ def serialize_json(value: HookConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HookConfiguration:
+def _deserialize_json(data: dict) -> HookConfiguration:
     out: HookConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("invocationCondition") is not None:
         import capo_qbusiness.types.document_attribute_condition
 
         out["invocation_condition"] = (
-            capo_qbusiness.types.document_attribute_condition.deserialize_json(
+            capo_qbusiness.types.document_attribute_condition._deserialize_json(
                 data["invocationCondition"]
             )
         )

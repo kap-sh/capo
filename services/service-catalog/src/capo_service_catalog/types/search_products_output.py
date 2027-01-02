@@ -24,13 +24,13 @@ class SearchProductsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SearchProductsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> SearchProductsOutput:
     out: SearchProductsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProductViewSummaries") is not None:
         import capo_service_catalog.types.product_view_summaries
 
         out["product_view_summaries"] = (
-            capo_service_catalog.types.product_view_summaries.deserialize_aws_json_1_1(
+            capo_service_catalog.types.product_view_summaries._deserialize_aws_json_1_1(
                 data["ProductViewSummaries"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> SearchProductsOutput:
         import capo_service_catalog.types.product_view_aggregations
 
         out["product_view_aggregations"] = (
-            capo_service_catalog.types.product_view_aggregations.deserialize_aws_json_1_1(
+            capo_service_catalog.types.product_view_aggregations._deserialize_aws_json_1_1(
                 data["ProductViewAggregations"]
             )
         )
@@ -48,13 +48,13 @@ def deserialize_aws_json_1_1(data: dict) -> SearchProductsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SearchProductsOutput:
+def _deserialize_cbor(data: dict) -> SearchProductsOutput:
     out: SearchProductsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProductViewSummaries") is not None:
         import capo_service_catalog.types.product_view_summaries
 
         out["product_view_summaries"] = (
-            capo_service_catalog.types.product_view_summaries.deserialize_cbor(
+            capo_service_catalog.types.product_view_summaries._deserialize_cbor(
                 data["ProductViewSummaries"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_cbor(data: dict) -> SearchProductsOutput:
         import capo_service_catalog.types.product_view_aggregations
 
         out["product_view_aggregations"] = (
-            capo_service_catalog.types.product_view_aggregations.deserialize_cbor(
+            capo_service_catalog.types.product_view_aggregations._deserialize_cbor(
                 data["ProductViewAggregations"]
             )
         )

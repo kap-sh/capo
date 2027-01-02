@@ -20,12 +20,12 @@ class ConfigurationRevision(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfigurationRevision:
+def _deserialize_json(data: dict) -> ConfigurationRevision:
     out: ConfigurationRevision = {}  # type: ignore[typeddict-item]
     if data.get("created") is not None:
         import capo_mq.types.__timestamp_iso8601
 
-        out["created"] = capo_mq.types.__timestamp_iso8601.deserialize_json(
+        out["created"] = capo_mq.types.__timestamp_iso8601._deserialize_json(
             data["created"]
         )
     if data.get("description") is not None:

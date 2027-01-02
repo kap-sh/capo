@@ -23,12 +23,12 @@ class DescribeEventTypesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEventTypesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeEventTypesRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_health.types.event_type_filter
 
-        out["filter"] = capo_health.types.event_type_filter.serialize_aws_json_1_1(
+        out["filter"] = capo_health.types.event_type_filter._serialize_aws_json_1_1(
             value["filter"]
         )
     if "locale" in value:
@@ -41,12 +41,12 @@ def serialize_aws_json_1_1(value: DescribeEventTypesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeEventTypesRequest) -> dict:
+def _serialize_cbor(value: DescribeEventTypesRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_health.types.event_type_filter
 
-        out["filter"] = capo_health.types.event_type_filter.serialize_cbor(
+        out["filter"] = capo_health.types.event_type_filter._serialize_cbor(
             value["filter"]
         )
     if "locale" in value:

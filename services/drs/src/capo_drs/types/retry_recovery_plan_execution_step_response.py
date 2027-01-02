@@ -17,13 +17,13 @@ class RetryRecoveryPlanExecutionStepResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RetryRecoveryPlanExecutionStepResponse:
+def _deserialize_json(data: dict) -> RetryRecoveryPlanExecutionStepResponse:
     out: RetryRecoveryPlanExecutionStepResponse = {}  # type: ignore[typeddict-item]
     if data.get("recoveryPlanExecutionStep") is not None:
         import capo_drs.types.recovery_plan_execution_step
 
         out["recovery_plan_execution_step"] = (
-            capo_drs.types.recovery_plan_execution_step.deserialize_json(
+            capo_drs.types.recovery_plan_execution_step._deserialize_json(
                 data["recoveryPlanExecutionStep"]
             )
         )

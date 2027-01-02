@@ -9,5 +9,5 @@ SortActionsBy: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SortActionsBy) -> str:
+def _serialize_aws_json_1_1(value: SortActionsBy) -> str:
     return value

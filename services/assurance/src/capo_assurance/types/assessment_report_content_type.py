@@ -7,5 +7,5 @@ AssessmentReportContentType: TypeAlias = Literal["application/pdf",]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> AssessmentReportContentType:
+def _deserialize_cbor(data: str) -> AssessmentReportContentType:
     return cast(AssessmentReportContentType, data)

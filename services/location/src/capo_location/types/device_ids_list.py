@@ -9,5 +9,5 @@ DeviceIdsList: TypeAlias = list["capo_location.types.id.Id"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeviceIdsList) -> list:
+def _serialize_json(value: DeviceIdsList) -> list:
     return list(value)

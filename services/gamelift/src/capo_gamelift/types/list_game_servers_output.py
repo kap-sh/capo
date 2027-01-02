@@ -19,13 +19,15 @@ class ListGameServersOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListGameServersOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListGameServersOutput:
     out: ListGameServersOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameServers") is not None:
         import capo_gamelift.types.game_servers
 
-        out["game_servers"] = capo_gamelift.types.game_servers.deserialize_aws_json_1_1(
-            data["GameServers"]
+        out["game_servers"] = (
+            capo_gamelift.types.game_servers._deserialize_aws_json_1_1(
+                data["GameServers"]
+            )
         )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -33,12 +35,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListGameServersOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListGameServersOutput:
+def _deserialize_cbor(data: dict) -> ListGameServersOutput:
     out: ListGameServersOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameServers") is not None:
         import capo_gamelift.types.game_servers
 
-        out["game_servers"] = capo_gamelift.types.game_servers.deserialize_cbor(
+        out["game_servers"] = capo_gamelift.types.game_servers._deserialize_cbor(
             data["GameServers"]
         )
     if data.get("NextToken") is not None:
@@ -46,12 +48,12 @@ def deserialize_cbor(data: dict) -> ListGameServersOutput:
     return out
 
 
-def redact_sensitive(value: ListGameServersOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListGameServersOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "game_servers" in value:
         import capo_gamelift.types.game_servers
 
-        out["game_servers"] = capo_gamelift.types.game_servers.redact_sensitive(
+        out["game_servers"] = capo_gamelift.types.game_servers._redact_sensitive(
             value["game_servers"]
         )
     return out

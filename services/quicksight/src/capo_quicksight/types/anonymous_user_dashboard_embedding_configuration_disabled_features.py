@@ -11,7 +11,7 @@ AnonymousUserDashboardEmbeddingConfigurationDisabledFeatures: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AnonymousUserDashboardEmbeddingConfigurationDisabledFeatures,
 ) -> list:
     import capo_quicksight.types.anonymous_user_dashboard_embedding_configuration_disabled_feature
@@ -19,7 +19,7 @@ def serialize_json(
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.anonymous_user_dashboard_embedding_configuration_disabled_feature.serialize_json(
+            capo_quicksight.types.anonymous_user_dashboard_embedding_configuration_disabled_feature._serialize_json(
                 item
             )
         )

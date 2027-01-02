@@ -78,12 +78,12 @@ class SetSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SetSourceRequest) -> dict:
+def _serialize_json(value: SetSourceRequest) -> dict:
     out: dict = {}
     if "decryption" in value:
         import capo_mediaconnect.types.encryption
 
-        out["decryption"] = capo_mediaconnect.types.encryption.serialize_json(
+        out["decryption"] = capo_mediaconnect.types.encryption._serialize_json(
             value["decryption"]
         )
     if "description" in value:
@@ -102,7 +102,7 @@ def serialize_json(value: SetSourceRequest) -> dict:
         import capo_mediaconnect.types.__list_of_media_stream_source_configuration_request
 
         out["mediaStreamSourceConfigurations"] = (
-            capo_mediaconnect.types.__list_of_media_stream_source_configuration_request.serialize_json(
+            capo_mediaconnect.types.__list_of_media_stream_source_configuration_request._serialize_json(
                 value["media_stream_source_configurations"]
             )
         )
@@ -113,7 +113,7 @@ def serialize_json(value: SetSourceRequest) -> dict:
     if "protocol" in value:
         import capo_mediaconnect.types.protocol
 
-        out["protocol"] = capo_mediaconnect.types.protocol.serialize_json(
+        out["protocol"] = capo_mediaconnect.types.protocol._serialize_json(
             value["protocol"]
         )
     if "sender_control_port" in value:
@@ -134,7 +134,7 @@ def serialize_json(value: SetSourceRequest) -> dict:
         import capo_mediaconnect.types.set_gateway_bridge_source_request
 
         out["gatewayBridgeSource"] = (
-            capo_mediaconnect.types.set_gateway_bridge_source_request.serialize_json(
+            capo_mediaconnect.types.set_gateway_bridge_source_request._serialize_json(
                 value["gateway_bridge_source"]
             )
         )
@@ -142,27 +142,27 @@ def serialize_json(value: SetSourceRequest) -> dict:
         import capo_mediaconnect.types.ndi_source_settings
 
         out["ndiSourceSettings"] = (
-            capo_mediaconnect.types.ndi_source_settings.serialize_json(
+            capo_mediaconnect.types.ndi_source_settings._serialize_json(
                 value["ndi_source_settings"]
             )
         )
     if "source_tags" in value:
         import capo_mediaconnect.types.__map_of_string
 
-        out["sourceTags"] = capo_mediaconnect.types.__map_of_string.serialize_json(
+        out["sourceTags"] = capo_mediaconnect.types.__map_of_string._serialize_json(
             value["source_tags"]
         )
     if "router_integration_state" in value:
         import capo_mediaconnect.types.state
 
-        out["routerIntegrationState"] = capo_mediaconnect.types.state.serialize_json(
+        out["routerIntegrationState"] = capo_mediaconnect.types.state._serialize_json(
             value["router_integration_state"]
         )
     if "router_integration_transit_decryption" in value:
         import capo_mediaconnect.types.flow_transit_encryption
 
         out["routerIntegrationTransitDecryption"] = (
-            capo_mediaconnect.types.flow_transit_encryption.serialize_json(
+            capo_mediaconnect.types.flow_transit_encryption._serialize_json(
                 value["router_integration_transit_decryption"]
             )
         )
@@ -170,7 +170,7 @@ def serialize_json(value: SetSourceRequest) -> dict:
         import capo_mediaconnect.types.set_rtmp_push_source_settings
 
         out["rtmpPushSettings"] = (
-            capo_mediaconnect.types.set_rtmp_push_source_settings.serialize_json(
+            capo_mediaconnect.types.set_rtmp_push_source_settings._serialize_json(
                 value["rtmp_push_settings"]
             )
         )

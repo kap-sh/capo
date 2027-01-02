@@ -35,7 +35,7 @@ class IntermediateTableVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntermediateTableVersionSummary:
+def _deserialize_json(data: dict) -> IntermediateTableVersionSummary:
     out: IntermediateTableVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("versionId") is not None:
         out["version_id"] = data["versionId"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> IntermediateTableVersionSummary:
     if data.get("createTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["create_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["create_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["createTime"]
         )
     else:
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> IntermediateTableVersionSummary:
         import capo_cleanrooms.types.intermediate_table_version_status
 
         out["status"] = (
-            capo_cleanrooms.types.intermediate_table_version_status.deserialize_json(
+            capo_cleanrooms.types.intermediate_table_version_status._deserialize_json(
                 data["status"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> IntermediateTableVersionSummary:
         import capo_cleanrooms.types.populate_intermediate_table_analysis_type
 
         out["analysis_type"] = (
-            capo_cleanrooms.types.populate_intermediate_table_analysis_type.deserialize_json(
+            capo_cleanrooms.types.populate_intermediate_table_analysis_type._deserialize_json(
                 data["analysisType"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> IntermediateTableVersionSummary:
         import capo_cleanrooms.types._prelude.timestamp
 
         out["expiration_time"] = (
-            capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+            capo_cleanrooms.types._prelude.timestamp._deserialize_json(
                 data["expirationTime"]
             )
         )

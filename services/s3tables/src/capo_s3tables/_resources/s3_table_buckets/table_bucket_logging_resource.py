@@ -76,7 +76,7 @@ class TableBucketLoggingResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableBucketLogging")
         )
         input_: capo_s3tables.types.get_table_bucket_logging_request.GetTableBucketLoggingRequest = {
@@ -136,7 +136,7 @@ class TableBucketLoggingResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutTableBucketLogging")
         )
         input_: capo_s3tables.types.put_table_bucket_logging_request.PutTableBucketLoggingRequest = {
@@ -203,7 +203,7 @@ class AsyncTableBucketLoggingResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableBucketLogging")
         )
         input_: capo_s3tables.types.get_table_bucket_logging_request.GetTableBucketLoggingRequest = {
@@ -264,7 +264,7 @@ class AsyncTableBucketLoggingResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutTableBucketLogging")
         )
         input_: capo_s3tables.types.put_table_bucket_logging_request.PutTableBucketLoggingRequest = {

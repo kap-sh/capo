@@ -16,7 +16,7 @@ class RefreshSchemasMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RefreshSchemasMessage) -> dict:
+def _serialize_aws_json_1_1(value: RefreshSchemasMessage) -> dict:
     out: dict = {}
     out["EndpointArn"] = value["endpoint_arn"]
     out["ReplicationInstanceArn"] = value["replication_instance_arn"]

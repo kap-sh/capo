@@ -461,7 +461,7 @@ class IoTManagedIntegrationsClient:
         self.runtime_log_configuration_resource = RuntimeLogConfigurationResource(self)
         self.schema_version_resource = SchemaVersionResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -525,7 +525,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCustomEndpoint")
         )
         input_: capo_iot_managed_integrations.types.get_custom_endpoint_request.GetCustomEndpointRequest = {}
@@ -576,11 +576,11 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.list_tags_for_resource_response
 
-            return capo_iot_managed_integrations.types.list_tags_for_resource_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.list_tags_for_resource_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTagsForResource", redact_output=_redact_output),
         )
@@ -626,7 +626,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterCustomEndpoint")
         )
         input_: capo_iot_managed_integrations.types.register_custom_endpoint_request.RegisterCustomEndpointRequest = {}
@@ -726,11 +726,11 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.send_connector_event_request
 
-            return capo_iot_managed_integrations.types.send_connector_event_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.send_connector_event_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SendConnectorEvent", redact_input=_redact_input),
         )
@@ -808,11 +808,11 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.tag_resource_request
 
-            return capo_iot_managed_integrations.types.tag_resource_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.tag_resource_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("TagResource", redact_input=_redact_input),
         )
@@ -865,7 +865,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_iot_managed_integrations.types.untag_resource_request.UntagResourceRequest = {
@@ -941,7 +941,7 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.create_account_association_request
 
-            return capo_iot_managed_integrations.types.create_account_association_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.create_account_association_request._redact_sensitive(
                 input_
             )
 
@@ -950,11 +950,11 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.create_account_association_response
 
-            return capo_iot_managed_integrations.types.create_account_association_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.create_account_association_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAccountAssociation",
@@ -1025,11 +1025,11 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.get_account_association_response
 
-            return capo_iot_managed_integrations.types.get_account_association_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.get_account_association_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAccountAssociation", redact_output=_redact_output),
         )
@@ -1087,7 +1087,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccountAssociation")
         )
         input_: capo_iot_managed_integrations.types.update_account_association_request.UpdateAccountAssociationRequest = {
@@ -1139,7 +1139,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccountAssociation")
         )
         input_: capo_iot_managed_integrations.types.delete_account_association_request.DeleteAccountAssociationRequest = {
@@ -1198,7 +1198,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccountAssociations")
         )
         input_: capo_iot_managed_integrations.types.list_account_associations_request.ListAccountAssociationsRequest = {}
@@ -1288,11 +1288,11 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.start_account_association_refresh_response
 
-            return capo_iot_managed_integrations.types.start_account_association_refresh_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.start_account_association_refresh_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartAccountAssociationRefresh", redact_output=_redact_output
@@ -1369,7 +1369,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCloudConnector")
         )
         input_: capo_iot_managed_integrations.types.create_cloud_connector_request.CreateCloudConnectorRequest = {
@@ -1437,7 +1437,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCloudConnector")
         )
         input_: capo_iot_managed_integrations.types.get_cloud_connector_request.GetCloudConnectorRequest = {
@@ -1501,7 +1501,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCloudConnector")
         )
         input_: capo_iot_managed_integrations.types.update_cloud_connector_request.UpdateCloudConnectorRequest = {
@@ -1553,7 +1553,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCloudConnector")
         )
         input_: capo_iot_managed_integrations.types.delete_cloud_connector_request.DeleteCloudConnectorRequest = {
@@ -1623,7 +1623,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCloudConnectors")
         )
         input_: capo_iot_managed_integrations.types.list_cloud_connectors_request.ListCloudConnectorsRequest = {}
@@ -1736,7 +1736,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConnectorDestination")
         )
         input_: capo_iot_managed_integrations.types.create_connector_destination_request.CreateConnectorDestinationRequest = {
@@ -1797,7 +1797,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnectorDestination")
         )
         input_: capo_iot_managed_integrations.types.get_connector_destination_request.GetConnectorDestinationRequest = {
@@ -1864,7 +1864,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConnectorDestination")
         )
         input_: capo_iot_managed_integrations.types.update_connector_destination_request.UpdateConnectorDestinationRequest = {
@@ -1921,7 +1921,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnectorDestination")
         )
         input_: capo_iot_managed_integrations.types.delete_connector_destination_request.DeleteConnectorDestinationRequest = {
@@ -1979,7 +1979,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConnectorDestinations")
         )
         input_: capo_iot_managed_integrations.types.list_connector_destinations_request.ListConnectorDestinationsRequest = {}
@@ -2077,11 +2077,11 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.create_credential_locker_request
 
-            return capo_iot_managed_integrations.types.create_credential_locker_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.create_credential_locker_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateCredentialLocker", redact_input=_redact_input),
         )
@@ -2142,11 +2142,11 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.get_credential_locker_response
 
-            return capo_iot_managed_integrations.types.get_credential_locker_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.get_credential_locker_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetCredentialLocker", redact_output=_redact_output),
         )
@@ -2195,7 +2195,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCredentialLocker")
         )
         input_: capo_iot_managed_integrations.types.delete_credential_locker_request.DeleteCredentialLockerRequest = {
@@ -2255,11 +2255,11 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.list_credential_lockers_response
 
-            return capo_iot_managed_integrations.types.list_credential_lockers_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.list_credential_lockers_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListCredentialLockers", redact_output=_redact_output),
         )
@@ -2358,11 +2358,11 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.create_destination_request
 
-            return capo_iot_managed_integrations.types.create_destination_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.create_destination_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateDestination", redact_input=_redact_input),
         )
@@ -2420,7 +2420,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDestination")
         )
         input_: capo_iot_managed_integrations.types.delete_destination_request.DeleteDestinationRequest = {
@@ -2474,11 +2474,11 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.get_destination_response
 
-            return capo_iot_managed_integrations.types.get_destination_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.get_destination_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDestination", redact_output=_redact_output),
         )
@@ -2533,7 +2533,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDestinations")
         )
         input_: capo_iot_managed_integrations.types.list_destinations_request.ListDestinationsRequest = {}
@@ -2624,7 +2624,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDestination")
         )
         input_: capo_iot_managed_integrations.types.update_destination_request.UpdateDestinationRequest = {
@@ -2731,11 +2731,11 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.start_device_discovery_request
 
-            return capo_iot_managed_integrations.types.start_device_discovery_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.start_device_discovery_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartDeviceDiscovery", redact_input=_redact_input),
         )
@@ -2816,11 +2816,11 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.get_device_discovery_response
 
-            return capo_iot_managed_integrations.types.get_device_discovery_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.get_device_discovery_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDeviceDiscovery", redact_output=_redact_output),
         )
@@ -2885,7 +2885,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDeviceDiscoveries")
         )
         input_: capo_iot_managed_integrations.types.list_device_discoveries_request.ListDeviceDiscoveriesRequest = {}
@@ -2989,11 +2989,11 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.list_discovered_devices_response
 
-            return capo_iot_managed_integrations.types.list_discovered_devices_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.list_discovered_devices_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListDiscoveredDevices", redact_output=_redact_output),
         )
@@ -3086,7 +3086,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEventLogConfiguration")
         )
         input_: capo_iot_managed_integrations.types.create_event_log_configuration_request.CreateEventLogConfigurationRequest = {
@@ -3139,7 +3139,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEventLogConfiguration")
         )
         input_: capo_iot_managed_integrations.types.delete_event_log_configuration_request.DeleteEventLogConfigurationRequest = {
@@ -3188,7 +3188,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEventLogConfiguration")
         )
         input_: capo_iot_managed_integrations.types.get_event_log_configuration_request.GetEventLogConfigurationRequest = {
@@ -3242,7 +3242,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEventLogConfigurations")
         )
         input_: capo_iot_managed_integrations.types.list_event_log_configurations_request.ListEventLogConfigurationsRequest = {}
@@ -3319,7 +3319,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEventLogConfiguration")
         )
         input_: capo_iot_managed_integrations.types.update_event_log_configuration_request.UpdateEventLogConfigurationRequest = {
@@ -3364,7 +3364,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetHubConfiguration")
         )
         input_: capo_iot_managed_integrations.types.get_hub_configuration_request.GetHubConfigurationRequest = {}
@@ -3412,7 +3412,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutHubConfiguration")
         )
         input_: capo_iot_managed_integrations.types.put_hub_configuration_request.PutHubConfigurationRequest = {
@@ -3457,7 +3457,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDefaultEncryptionConfiguration")
         )
         input_: capo_iot_managed_integrations.types.get_default_encryption_configuration_request.GetDefaultEncryptionConfigurationRequest = {}
@@ -3510,7 +3510,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutDefaultEncryptionConfiguration")
         )
         input_: capo_iot_managed_integrations.types.put_default_encryption_configuration_request.PutDefaultEncryptionConfigurationRequest = {
@@ -3562,7 +3562,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterAccountAssociation")
         )
         input_: capo_iot_managed_integrations.types.deregister_account_association_request.DeregisterAccountAssociationRequest = {
@@ -3625,7 +3625,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListManagedThingAccountAssociations")
         )
         input_: capo_iot_managed_integrations.types.list_managed_thing_account_associations_request.ListManagedThingAccountAssociationsRequest = {}
@@ -3719,7 +3719,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterAccountAssociation")
         )
         input_: capo_iot_managed_integrations.types.register_account_association_request.RegisterAccountAssociationRequest = {
@@ -3787,11 +3787,11 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.send_managed_thing_command_request
 
-            return capo_iot_managed_integrations.types.send_managed_thing_command_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.send_managed_thing_command_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SendManagedThingCommand", redact_input=_redact_input),
         )
@@ -3904,11 +3904,11 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.create_managed_thing_request
 
-            return capo_iot_managed_integrations.types.create_managed_thing_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.create_managed_thing_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateManagedThing", redact_input=_redact_input),
         )
@@ -3998,11 +3998,11 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.get_managed_thing_response
 
-            return capo_iot_managed_integrations.types.get_managed_thing_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.get_managed_thing_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetManagedThing", redact_output=_redact_output),
         )
@@ -4102,11 +4102,11 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.update_managed_thing_request
 
-            return capo_iot_managed_integrations.types.update_managed_thing_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.update_managed_thing_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateManagedThing", redact_input=_redact_input),
         )
@@ -4187,7 +4187,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteManagedThing")
         )
         input_: capo_iot_managed_integrations.types.delete_managed_thing_request.DeleteManagedThingRequest = {
@@ -4284,7 +4284,7 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.list_managed_things_request
 
-            return capo_iot_managed_integrations.types.list_managed_things_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.list_managed_things_request._redact_sensitive(
                 input_
             )
 
@@ -4293,11 +4293,11 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.list_managed_things_response
 
-            return capo_iot_managed_integrations.types.list_managed_things_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.list_managed_things_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListManagedThings",
@@ -4435,7 +4435,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetManagedThingCapabilities")
         )
         input_: capo_iot_managed_integrations.types.get_managed_thing_capabilities_request.GetManagedThingCapabilitiesRequest = {
@@ -4491,7 +4491,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetManagedThingCertificate")
         )
         input_: capo_iot_managed_integrations.types.get_managed_thing_certificate_request.GetManagedThingCertificateRequest = {
@@ -4542,7 +4542,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetManagedThingConnectivityData")
         )
         input_: capo_iot_managed_integrations.types.get_managed_thing_connectivity_data_request.GetManagedThingConnectivityDataRequest = {
@@ -4593,7 +4593,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetManagedThingMetaData")
         )
         input_: capo_iot_managed_integrations.types.get_managed_thing_meta_data_request.GetManagedThingMetaDataRequest = {
@@ -4660,7 +4660,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListManagedThingSchemas")
         )
         input_: capo_iot_managed_integrations.types.list_managed_thing_schemas_request.ListManagedThingSchemasRequest = {
@@ -4760,11 +4760,11 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.get_managed_thing_state_response
 
-            return capo_iot_managed_integrations.types.get_managed_thing_state_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.get_managed_thing_state_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetManagedThingState", redact_output=_redact_output),
         )
@@ -4827,11 +4827,11 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.create_notification_configuration_request
 
-            return capo_iot_managed_integrations.types.create_notification_configuration_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.create_notification_configuration_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateNotificationConfiguration", redact_input=_redact_input
@@ -4887,7 +4887,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNotificationConfiguration")
         )
         input_: capo_iot_managed_integrations.types.delete_notification_configuration_request.DeleteNotificationConfigurationRequest = {
@@ -4941,11 +4941,11 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.get_notification_configuration_response
 
-            return capo_iot_managed_integrations.types.get_notification_configuration_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.get_notification_configuration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetNotificationConfiguration", redact_output=_redact_output
@@ -5002,7 +5002,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNotificationConfigurations")
         )
         input_: capo_iot_managed_integrations.types.list_notification_configurations_request.ListNotificationConfigurationsRequest = {}
@@ -5079,7 +5079,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateNotificationConfiguration")
         )
         input_: capo_iot_managed_integrations.types.update_notification_configuration_request.UpdateNotificationConfigurationRequest = {
@@ -5148,11 +5148,11 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.create_ota_task_configuration_request
 
-            return capo_iot_managed_integrations.types.create_ota_task_configuration_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.create_ota_task_configuration_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateOtaTaskConfiguration", redact_input=_redact_input),
         )
@@ -5207,7 +5207,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOtaTaskConfiguration")
         )
         input_: capo_iot_managed_integrations.types.delete_ota_task_configuration_request.DeleteOtaTaskConfigurationRequest = {
@@ -5261,11 +5261,11 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.get_ota_task_configuration_response
 
-            return capo_iot_managed_integrations.types.get_ota_task_configuration_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.get_ota_task_configuration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetOtaTaskConfiguration", redact_output=_redact_output),
         )
@@ -5325,11 +5325,11 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.list_ota_task_configurations_response
 
-            return capo_iot_managed_integrations.types.list_ota_task_configurations_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.list_ota_task_configurations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListOtaTaskConfigurations", redact_output=_redact_output),
         )
@@ -5450,11 +5450,11 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.create_ota_task_request
 
-            return capo_iot_managed_integrations.types.create_ota_task_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.create_ota_task_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateOtaTask", redact_input=_redact_input),
         )
@@ -5531,11 +5531,11 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.get_ota_task_response
 
-            return capo_iot_managed_integrations.types.get_ota_task_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.get_ota_task_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetOtaTask", redact_output=_redact_output),
         )
@@ -5591,7 +5591,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateOtaTask")
         )
         input_: capo_iot_managed_integrations.types.update_ota_task_request.UpdateOtaTaskRequest = {
@@ -5643,7 +5643,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOtaTask")
         )
         input_: capo_iot_managed_integrations.types.delete_ota_task_request.DeleteOtaTaskRequest = {
@@ -5698,7 +5698,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOtaTasks")
         )
         input_: capo_iot_managed_integrations.types.list_ota_tasks_request.ListOtaTasksRequest = {}
@@ -5785,7 +5785,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOtaTaskExecutions")
         )
         input_: capo_iot_managed_integrations.types.list_ota_task_executions_request.ListOtaTaskExecutionsRequest = {
@@ -5892,7 +5892,7 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.create_provisioning_profile_request
 
-            return capo_iot_managed_integrations.types.create_provisioning_profile_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.create_provisioning_profile_request._redact_sensitive(
                 input_
             )
 
@@ -5901,11 +5901,11 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.create_provisioning_profile_response
 
-            return capo_iot_managed_integrations.types.create_provisioning_profile_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.create_provisioning_profile_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateProvisioningProfile",
@@ -5977,11 +5977,11 @@ class IoTManagedIntegrationsClient:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.get_provisioning_profile_response
 
-            return capo_iot_managed_integrations.types.get_provisioning_profile_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.get_provisioning_profile_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetProvisioningProfile", redact_output=_redact_output),
         )
@@ -6032,7 +6032,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProvisioningProfile")
         )
         input_: capo_iot_managed_integrations.types.delete_provisioning_profile_request.DeleteProvisioningProfileRequest = {
@@ -6088,7 +6088,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProvisioningProfiles")
         )
         input_: capo_iot_managed_integrations.types.list_provisioning_profiles_request.ListProvisioningProfilesRequest = {}
@@ -6165,7 +6165,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRuntimeLogConfiguration")
         )
         input_: capo_iot_managed_integrations.types.get_runtime_log_configuration_request.GetRuntimeLogConfigurationRequest = {
@@ -6214,7 +6214,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutRuntimeLogConfiguration")
         )
         input_: capo_iot_managed_integrations.types.put_runtime_log_configuration_request.PutRuntimeLogConfigurationRequest = {
@@ -6262,7 +6262,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetRuntimeLogConfiguration")
         )
         input_: capo_iot_managed_integrations.types.reset_runtime_log_configuration_request.ResetRuntimeLogConfigurationRequest = {
@@ -6330,7 +6330,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSchemaVersion")
         )
         input_: capo_iot_managed_integrations.types.get_schema_version_request.GetSchemaVersionRequest = {
@@ -6418,7 +6418,7 @@ class IoTManagedIntegrationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSchemaVersions")
         )
         input_: capo_iot_managed_integrations.types.list_schema_versions_request.ListSchemaVersionsRequest = {

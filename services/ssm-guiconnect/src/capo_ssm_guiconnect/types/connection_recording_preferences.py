@@ -20,12 +20,12 @@ class ConnectionRecordingPreferences(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectionRecordingPreferences) -> dict:
+def _serialize_json(value: ConnectionRecordingPreferences) -> dict:
     out: dict = {}
     import capo_ssm_guiconnect.types.recording_destinations
 
     out["RecordingDestinations"] = (
-        capo_ssm_guiconnect.types.recording_destinations.serialize_json(
+        capo_ssm_guiconnect.types.recording_destinations._serialize_json(
             value["recording_destinations"]
         )
     )
@@ -33,13 +33,13 @@ def serialize_json(value: ConnectionRecordingPreferences) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ConnectionRecordingPreferences:
+def _deserialize_json(data: dict) -> ConnectionRecordingPreferences:
     out: ConnectionRecordingPreferences = {}  # type: ignore[typeddict-item]
     if data.get("RecordingDestinations") is not None:
         import capo_ssm_guiconnect.types.recording_destinations
 
         out["recording_destinations"] = (
-            capo_ssm_guiconnect.types.recording_destinations.deserialize_json(
+            capo_ssm_guiconnect.types.recording_destinations._deserialize_json(
                 data["RecordingDestinations"]
             )
         )

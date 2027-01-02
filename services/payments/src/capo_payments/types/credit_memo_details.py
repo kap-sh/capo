@@ -19,7 +19,7 @@ class CreditMemoDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreditMemoDetails:
+def _deserialize_aws_json_1_0(data: dict) -> CreditMemoDetails:
     out: CreditMemoDetails = {}  # type: ignore[typeddict-item]
     if data.get("invoiceId") is not None:
         out["invoice_id"] = data["invoiceId"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreditMemoDetails:
         import capo_payments.types.billing_period
 
         out["billing_period"] = (
-            capo_payments.types.billing_period.deserialize_aws_json_1_0(
+            capo_payments.types.billing_period._deserialize_aws_json_1_0(
                 data["billingPeriod"]
             )
         )

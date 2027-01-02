@@ -25,7 +25,7 @@ class VerifyPinDataOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VerifyPinDataOutput:
+def _deserialize_json(data: dict) -> VerifyPinDataOutput:
     out: VerifyPinDataOutput = {}  # type: ignore[typeddict-item]
     if data.get("VerificationKeyArn") is not None:
         out["verification_key_arn"] = data["VerificationKeyArn"]

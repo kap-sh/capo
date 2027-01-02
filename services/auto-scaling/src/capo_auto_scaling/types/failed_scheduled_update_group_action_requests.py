@@ -13,20 +13,20 @@ FailedScheduledUpdateGroupActionRequests: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> FailedScheduledUpdateGroupActionRequests:
+def _deserialize_query(el: Element) -> FailedScheduledUpdateGroupActionRequests:
     import capo_auto_scaling.types.failed_scheduled_update_group_action_request
 
     out: FailedScheduledUpdateGroupActionRequests = []
     for child in el.findall("member"):
         out.append(
-            capo_auto_scaling.types.failed_scheduled_update_group_action_request.deserialize_query(
+            capo_auto_scaling.types.failed_scheduled_update_group_action_request._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> FailedScheduledUpdateGroupActionRequests:
     import capo_auto_scaling.types.failed_scheduled_update_group_action_request
@@ -34,7 +34,7 @@ def deserialize_query_flat(
     out: FailedScheduledUpdateGroupActionRequests = []
     for child in parent.findall(tag):
         out.append(
-            capo_auto_scaling.types.failed_scheduled_update_group_action_request.deserialize_query(
+            capo_auto_scaling.types.failed_scheduled_update_group_action_request._deserialize_query(
                 child
             )
         )

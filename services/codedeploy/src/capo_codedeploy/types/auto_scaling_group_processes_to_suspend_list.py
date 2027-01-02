@@ -11,20 +11,20 @@ AutoScalingGroupProcessesToSuspendList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoScalingGroupProcessesToSuspendList) -> list:
+def _serialize_aws_json_1_1(value: AutoScalingGroupProcessesToSuspendList) -> list:
     import capo_codedeploy.types.auto_scaling_group_process
 
     out: list = []
     for item in value:
         out.append(
-            capo_codedeploy.types.auto_scaling_group_process.serialize_aws_json_1_1(
+            capo_codedeploy.types.auto_scaling_group_process._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> AutoScalingGroupProcessesToSuspendList:
+def _deserialize_aws_json_1_1(data: list) -> AutoScalingGroupProcessesToSuspendList:
     import capo_codedeploy.types.auto_scaling_group_process
 
     out: AutoScalingGroupProcessesToSuspendList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> AutoScalingGroupProcessesToSuspendLi
         if item is None:
             continue
         out.append(
-            capo_codedeploy.types.auto_scaling_group_process.deserialize_aws_json_1_1(
+            capo_codedeploy.types.auto_scaling_group_process._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -40,18 +40,18 @@ def deserialize_aws_json_1_1(data: list) -> AutoScalingGroupProcessesToSuspendLi
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AutoScalingGroupProcessesToSuspendList) -> list:
+def _serialize_cbor(value: AutoScalingGroupProcessesToSuspendList) -> list:
     import capo_codedeploy.types.auto_scaling_group_process
 
     out: list = []
     for item in value:
         out.append(
-            capo_codedeploy.types.auto_scaling_group_process.serialize_cbor(item)
+            capo_codedeploy.types.auto_scaling_group_process._serialize_cbor(item)
         )
     return out
 
 
-def deserialize_cbor(data: list) -> AutoScalingGroupProcessesToSuspendList:
+def _deserialize_cbor(data: list) -> AutoScalingGroupProcessesToSuspendList:
     import capo_codedeploy.types.auto_scaling_group_process
 
     out: AutoScalingGroupProcessesToSuspendList = []
@@ -59,6 +59,6 @@ def deserialize_cbor(data: list) -> AutoScalingGroupProcessesToSuspendList:
         if item is None:
             continue
         out.append(
-            capo_codedeploy.types.auto_scaling_group_process.deserialize_cbor(item)
+            capo_codedeploy.types.auto_scaling_group_process._deserialize_cbor(item)
         )
     return out

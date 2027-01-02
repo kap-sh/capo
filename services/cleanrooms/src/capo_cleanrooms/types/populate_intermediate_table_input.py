@@ -30,19 +30,19 @@ class PopulateIntermediateTableInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PopulateIntermediateTableInput) -> dict:
+def _serialize_json(value: PopulateIntermediateTableInput) -> dict:
     out: dict = {}
     if "parameters" in value:
         import capo_cleanrooms.types.parameter_map
 
-        out["parameters"] = capo_cleanrooms.types.parameter_map.serialize_json(
+        out["parameters"] = capo_cleanrooms.types.parameter_map._serialize_json(
             value["parameters"]
         )
     if "compute_configuration" in value:
         import capo_cleanrooms.types.intermediate_table_compute_configuration
 
         out["computeConfiguration"] = (
-            capo_cleanrooms.types.intermediate_table_compute_configuration.serialize_json(
+            capo_cleanrooms.types.intermediate_table_compute_configuration._serialize_json(
                 value["compute_configuration"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: PopulateIntermediateTableInput) -> dict:
     return out
 
 
-def redact_sensitive(value: PopulateIntermediateTableInput) -> dict[str, Any]:
+def _redact_sensitive(value: PopulateIntermediateTableInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:
         out["parameters"] = "*** Sensitive Data Redacted ***"

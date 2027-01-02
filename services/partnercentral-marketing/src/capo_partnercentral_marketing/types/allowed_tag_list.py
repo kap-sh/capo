@@ -11,5 +11,5 @@ AllowedTagList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AllowedTagList:
+def _deserialize_cbor(data: list) -> AllowedTagList:
     return [item for item in data if item is not None]

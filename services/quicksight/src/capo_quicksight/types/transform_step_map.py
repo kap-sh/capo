@@ -13,30 +13,30 @@ TransformStepMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: TransformStepMap) -> dict:
+def _serialize_json(input_to_serialize: TransformStepMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_quicksight.types.transform_step
 
-        out[key] = capo_quicksight.types.transform_step.serialize_json(value)
+        out[key] = capo_quicksight.types.transform_step._serialize_json(value)
     return out
 
 
-def deserialize_json(data: dict) -> TransformStepMap:
+def _deserialize_json(data: dict) -> TransformStepMap:
     out: TransformStepMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_quicksight.types.transform_step
 
-        out[key] = capo_quicksight.types.transform_step.deserialize_json(value)
+        out[key] = capo_quicksight.types.transform_step._deserialize_json(value)
     return out
 
 
-def redact_sensitive(value: TransformStepMap) -> dict[str, Any]:
+def _redact_sensitive(value: TransformStepMap) -> dict[str, Any]:
     import capo_quicksight.types.transform_step
 
     return {
-        key: capo_quicksight.types.transform_step.redact_sensitive(item)
+        key: capo_quicksight.types.transform_step._redact_sensitive(item)
         for key, item in value.items()
     }

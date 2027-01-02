@@ -16,7 +16,7 @@ class WeightedQuantileLoss(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> WeightedQuantileLoss:
+def _deserialize_aws_json_1_1(data: dict) -> WeightedQuantileLoss:
     out: WeightedQuantileLoss = {}  # type: ignore[typeddict-item]
     if data.get("Quantile") is not None:
         out["quantile"] = float(data["Quantile"])

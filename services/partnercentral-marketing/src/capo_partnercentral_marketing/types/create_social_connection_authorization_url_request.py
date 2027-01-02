@@ -17,16 +17,16 @@ class CreateSocialConnectionAuthorizationUrlRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateSocialConnectionAuthorizationUrlRequest) -> dict:
+def _serialize_cbor(value: CreateSocialConnectionAuthorizationUrlRequest) -> dict:
     out: dict = {}
     import capo_partnercentral_marketing.types.catalog
 
-    out["Catalog"] = capo_partnercentral_marketing.types.catalog.serialize_cbor(
+    out["Catalog"] = capo_partnercentral_marketing.types.catalog._serialize_cbor(
         value["catalog"]
     )
     import capo_partnercentral_marketing.types.platform
 
-    out["Platform"] = capo_partnercentral_marketing.types.platform.serialize_cbor(
+    out["Platform"] = capo_partnercentral_marketing.types.platform._serialize_cbor(
         value["platform"]
     )
     return out

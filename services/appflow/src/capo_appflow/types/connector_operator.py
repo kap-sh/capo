@@ -92,27 +92,27 @@ class ConnectorOperator(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorOperator) -> dict:
+def _serialize_json(value: ConnectorOperator) -> dict:
     out: dict = {}
     if "amplitude" in value:
         import capo_appflow.types.amplitude_connector_operator
 
         out["Amplitude"] = (
-            capo_appflow.types.amplitude_connector_operator.serialize_json(
+            capo_appflow.types.amplitude_connector_operator._serialize_json(
                 value["amplitude"]
             )
         )
     if "datadog" in value:
         import capo_appflow.types.datadog_connector_operator
 
-        out["Datadog"] = capo_appflow.types.datadog_connector_operator.serialize_json(
+        out["Datadog"] = capo_appflow.types.datadog_connector_operator._serialize_json(
             value["datadog"]
         )
     if "dynatrace" in value:
         import capo_appflow.types.dynatrace_connector_operator
 
         out["Dynatrace"] = (
-            capo_appflow.types.dynatrace_connector_operator.serialize_json(
+            capo_appflow.types.dynatrace_connector_operator._serialize_json(
                 value["dynatrace"]
             )
         )
@@ -120,7 +120,7 @@ def serialize_json(value: ConnectorOperator) -> dict:
         import capo_appflow.types.google_analytics_connector_operator
 
         out["GoogleAnalytics"] = (
-            capo_appflow.types.google_analytics_connector_operator.serialize_json(
+            capo_appflow.types.google_analytics_connector_operator._serialize_json(
                 value["google_analytics"]
             )
         )
@@ -128,25 +128,27 @@ def serialize_json(value: ConnectorOperator) -> dict:
         import capo_appflow.types.infor_nexus_connector_operator
 
         out["InforNexus"] = (
-            capo_appflow.types.infor_nexus_connector_operator.serialize_json(
+            capo_appflow.types.infor_nexus_connector_operator._serialize_json(
                 value["infor_nexus"]
             )
         )
     if "marketo" in value:
         import capo_appflow.types.marketo_connector_operator
 
-        out["Marketo"] = capo_appflow.types.marketo_connector_operator.serialize_json(
+        out["Marketo"] = capo_appflow.types.marketo_connector_operator._serialize_json(
             value["marketo"]
         )
     if "s3" in value:
         import capo_appflow.types.s3_connector_operator
 
-        out["S3"] = capo_appflow.types.s3_connector_operator.serialize_json(value["s3"])
+        out["S3"] = capo_appflow.types.s3_connector_operator._serialize_json(
+            value["s3"]
+        )
     if "salesforce" in value:
         import capo_appflow.types.salesforce_connector_operator
 
         out["Salesforce"] = (
-            capo_appflow.types.salesforce_connector_operator.serialize_json(
+            capo_appflow.types.salesforce_connector_operator._serialize_json(
                 value["salesforce"]
             )
         )
@@ -154,86 +156,90 @@ def serialize_json(value: ConnectorOperator) -> dict:
         import capo_appflow.types.service_now_connector_operator
 
         out["ServiceNow"] = (
-            capo_appflow.types.service_now_connector_operator.serialize_json(
+            capo_appflow.types.service_now_connector_operator._serialize_json(
                 value["service_now"]
             )
         )
     if "singular" in value:
         import capo_appflow.types.singular_connector_operator
 
-        out["Singular"] = capo_appflow.types.singular_connector_operator.serialize_json(
-            value["singular"]
+        out["Singular"] = (
+            capo_appflow.types.singular_connector_operator._serialize_json(
+                value["singular"]
+            )
         )
     if "slack" in value:
         import capo_appflow.types.slack_connector_operator
 
-        out["Slack"] = capo_appflow.types.slack_connector_operator.serialize_json(
+        out["Slack"] = capo_appflow.types.slack_connector_operator._serialize_json(
             value["slack"]
         )
     if "trendmicro" in value:
         import capo_appflow.types.trendmicro_connector_operator
 
         out["Trendmicro"] = (
-            capo_appflow.types.trendmicro_connector_operator.serialize_json(
+            capo_appflow.types.trendmicro_connector_operator._serialize_json(
                 value["trendmicro"]
             )
         )
     if "veeva" in value:
         import capo_appflow.types.veeva_connector_operator
 
-        out["Veeva"] = capo_appflow.types.veeva_connector_operator.serialize_json(
+        out["Veeva"] = capo_appflow.types.veeva_connector_operator._serialize_json(
             value["veeva"]
         )
     if "zendesk" in value:
         import capo_appflow.types.zendesk_connector_operator
 
-        out["Zendesk"] = capo_appflow.types.zendesk_connector_operator.serialize_json(
+        out["Zendesk"] = capo_appflow.types.zendesk_connector_operator._serialize_json(
             value["zendesk"]
         )
     if "sapo_data" in value:
         import capo_appflow.types.sapo_data_connector_operator
 
         out["SAPOData"] = (
-            capo_appflow.types.sapo_data_connector_operator.serialize_json(
+            capo_appflow.types.sapo_data_connector_operator._serialize_json(
                 value["sapo_data"]
             )
         )
     if "custom_connector" in value:
         import capo_appflow.types.operator
 
-        out["CustomConnector"] = capo_appflow.types.operator.serialize_json(
+        out["CustomConnector"] = capo_appflow.types.operator._serialize_json(
             value["custom_connector"]
         )
     if "pardot" in value:
         import capo_appflow.types.pardot_connector_operator
 
-        out["Pardot"] = capo_appflow.types.pardot_connector_operator.serialize_json(
+        out["Pardot"] = capo_appflow.types.pardot_connector_operator._serialize_json(
             value["pardot"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ConnectorOperator:
+def _deserialize_json(data: dict) -> ConnectorOperator:
     out: ConnectorOperator = {}  # type: ignore[typeddict-item]
     if data.get("Amplitude") is not None:
         import capo_appflow.types.amplitude_connector_operator
 
         out["amplitude"] = (
-            capo_appflow.types.amplitude_connector_operator.deserialize_json(
+            capo_appflow.types.amplitude_connector_operator._deserialize_json(
                 data["Amplitude"]
             )
         )
     if data.get("Datadog") is not None:
         import capo_appflow.types.datadog_connector_operator
 
-        out["datadog"] = capo_appflow.types.datadog_connector_operator.deserialize_json(
-            data["Datadog"]
+        out["datadog"] = (
+            capo_appflow.types.datadog_connector_operator._deserialize_json(
+                data["Datadog"]
+            )
         )
     if data.get("Dynatrace") is not None:
         import capo_appflow.types.dynatrace_connector_operator
 
         out["dynatrace"] = (
-            capo_appflow.types.dynatrace_connector_operator.deserialize_json(
+            capo_appflow.types.dynatrace_connector_operator._deserialize_json(
                 data["Dynatrace"]
             )
         )
@@ -241,7 +247,7 @@ def deserialize_json(data: dict) -> ConnectorOperator:
         import capo_appflow.types.google_analytics_connector_operator
 
         out["google_analytics"] = (
-            capo_appflow.types.google_analytics_connector_operator.deserialize_json(
+            capo_appflow.types.google_analytics_connector_operator._deserialize_json(
                 data["GoogleAnalytics"]
             )
         )
@@ -249,27 +255,29 @@ def deserialize_json(data: dict) -> ConnectorOperator:
         import capo_appflow.types.infor_nexus_connector_operator
 
         out["infor_nexus"] = (
-            capo_appflow.types.infor_nexus_connector_operator.deserialize_json(
+            capo_appflow.types.infor_nexus_connector_operator._deserialize_json(
                 data["InforNexus"]
             )
         )
     if data.get("Marketo") is not None:
         import capo_appflow.types.marketo_connector_operator
 
-        out["marketo"] = capo_appflow.types.marketo_connector_operator.deserialize_json(
-            data["Marketo"]
+        out["marketo"] = (
+            capo_appflow.types.marketo_connector_operator._deserialize_json(
+                data["Marketo"]
+            )
         )
     if data.get("S3") is not None:
         import capo_appflow.types.s3_connector_operator
 
-        out["s3"] = capo_appflow.types.s3_connector_operator.deserialize_json(
+        out["s3"] = capo_appflow.types.s3_connector_operator._deserialize_json(
             data["S3"]
         )
     if data.get("Salesforce") is not None:
         import capo_appflow.types.salesforce_connector_operator
 
         out["salesforce"] = (
-            capo_appflow.types.salesforce_connector_operator.deserialize_json(
+            capo_appflow.types.salesforce_connector_operator._deserialize_json(
                 data["Salesforce"]
             )
         )
@@ -277,7 +285,7 @@ def deserialize_json(data: dict) -> ConnectorOperator:
         import capo_appflow.types.service_now_connector_operator
 
         out["service_now"] = (
-            capo_appflow.types.service_now_connector_operator.deserialize_json(
+            capo_appflow.types.service_now_connector_operator._deserialize_json(
                 data["ServiceNow"]
             )
         )
@@ -285,54 +293,56 @@ def deserialize_json(data: dict) -> ConnectorOperator:
         import capo_appflow.types.singular_connector_operator
 
         out["singular"] = (
-            capo_appflow.types.singular_connector_operator.deserialize_json(
+            capo_appflow.types.singular_connector_operator._deserialize_json(
                 data["Singular"]
             )
         )
     if data.get("Slack") is not None:
         import capo_appflow.types.slack_connector_operator
 
-        out["slack"] = capo_appflow.types.slack_connector_operator.deserialize_json(
+        out["slack"] = capo_appflow.types.slack_connector_operator._deserialize_json(
             data["Slack"]
         )
     if data.get("Trendmicro") is not None:
         import capo_appflow.types.trendmicro_connector_operator
 
         out["trendmicro"] = (
-            capo_appflow.types.trendmicro_connector_operator.deserialize_json(
+            capo_appflow.types.trendmicro_connector_operator._deserialize_json(
                 data["Trendmicro"]
             )
         )
     if data.get("Veeva") is not None:
         import capo_appflow.types.veeva_connector_operator
 
-        out["veeva"] = capo_appflow.types.veeva_connector_operator.deserialize_json(
+        out["veeva"] = capo_appflow.types.veeva_connector_operator._deserialize_json(
             data["Veeva"]
         )
     if data.get("Zendesk") is not None:
         import capo_appflow.types.zendesk_connector_operator
 
-        out["zendesk"] = capo_appflow.types.zendesk_connector_operator.deserialize_json(
-            data["Zendesk"]
+        out["zendesk"] = (
+            capo_appflow.types.zendesk_connector_operator._deserialize_json(
+                data["Zendesk"]
+            )
         )
     if data.get("SAPOData") is not None:
         import capo_appflow.types.sapo_data_connector_operator
 
         out["sapo_data"] = (
-            capo_appflow.types.sapo_data_connector_operator.deserialize_json(
+            capo_appflow.types.sapo_data_connector_operator._deserialize_json(
                 data["SAPOData"]
             )
         )
     if data.get("CustomConnector") is not None:
         import capo_appflow.types.operator
 
-        out["custom_connector"] = capo_appflow.types.operator.deserialize_json(
+        out["custom_connector"] = capo_appflow.types.operator._deserialize_json(
             data["CustomConnector"]
         )
     if data.get("Pardot") is not None:
         import capo_appflow.types.pardot_connector_operator
 
-        out["pardot"] = capo_appflow.types.pardot_connector_operator.deserialize_json(
+        out["pardot"] = capo_appflow.types.pardot_connector_operator._deserialize_json(
             data["Pardot"]
         )
     return out

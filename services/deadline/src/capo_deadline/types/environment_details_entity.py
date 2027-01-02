@@ -33,7 +33,7 @@ class EnvironmentDetailsEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnvironmentDetailsEntity:
+def _deserialize_json(data: dict) -> EnvironmentDetailsEntity:
     out: EnvironmentDetailsEntity = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:
         out["job_id"] = data["jobId"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> EnvironmentDetailsEntity:
         import capo_deadline.types.openjd_extension_name_list
 
         out["extensions"] = (
-            capo_deadline.types.openjd_extension_name_list.deserialize_json(
+            capo_deadline.types.openjd_extension_name_list._deserialize_json(
                 data["extensions"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> EnvironmentDetailsEntity:
     return out
 
 
-def redact_sensitive(value: EnvironmentDetailsEntity) -> dict[str, Any]:
+def _redact_sensitive(value: EnvironmentDetailsEntity) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "template" in value:
         out["template"] = "*** Sensitive Data Redacted ***"

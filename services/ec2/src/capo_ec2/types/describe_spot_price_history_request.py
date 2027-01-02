@@ -43,7 +43,7 @@ class DescribeSpotPriceHistoryRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: DescribeSpotPriceHistoryRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -56,31 +56,31 @@ def serialize_ec2_query(
     if "start_time" in value:
         import capo_ec2.types.date_time
 
-        capo_ec2.types.date_time.serialize_ec2_query(
+        capo_ec2.types.date_time._serialize_ec2_query(
             value["start_time"], pairs, f"{key_prefix}StartTime"
         )
     if "end_time" in value:
         import capo_ec2.types.date_time
 
-        capo_ec2.types.date_time.serialize_ec2_query(
+        capo_ec2.types.date_time._serialize_ec2_query(
             value["end_time"], pairs, f"{key_prefix}EndTime"
         )
     if "instance_types" in value:
         import capo_ec2.types.instance_type_list
 
-        capo_ec2.types.instance_type_list.serialize_ec2_query(
+        capo_ec2.types.instance_type_list._serialize_ec2_query(
             value["instance_types"], pairs, f"{key_prefix}InstanceType"
         )
     if "product_descriptions" in value:
         import capo_ec2.types.product_description_list
 
-        capo_ec2.types.product_description_list.serialize_ec2_query(
+        capo_ec2.types.product_description_list._serialize_ec2_query(
             value["product_descriptions"], pairs, f"{key_prefix}ProductDescription"
         )
     if "filters" in value:
         import capo_ec2.types.filter_list
 
-        capo_ec2.types.filter_list.serialize_ec2_query(
+        capo_ec2.types.filter_list._serialize_ec2_query(
             value["filters"], pairs, f"{key_prefix}Filter"
         )
     if "availability_zone" in value:

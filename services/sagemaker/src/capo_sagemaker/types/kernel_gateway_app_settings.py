@@ -24,40 +24,42 @@ class KernelGatewayAppSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: KernelGatewayAppSettings) -> dict:
+def _serialize_aws_json_1_1(value: KernelGatewayAppSettings) -> dict:
     out: dict = {}
     if "default_resource_spec" in value:
         import capo_sagemaker.types.resource_spec
 
         out["DefaultResourceSpec"] = (
-            capo_sagemaker.types.resource_spec.serialize_aws_json_1_1(
+            capo_sagemaker.types.resource_spec._serialize_aws_json_1_1(
                 value["default_resource_spec"]
             )
         )
     if "custom_images" in value:
         import capo_sagemaker.types.custom_images
 
-        out["CustomImages"] = capo_sagemaker.types.custom_images.serialize_aws_json_1_1(
-            value["custom_images"]
+        out["CustomImages"] = (
+            capo_sagemaker.types.custom_images._serialize_aws_json_1_1(
+                value["custom_images"]
+            )
         )
     if "lifecycle_config_arns" in value:
         import capo_sagemaker.types.lifecycle_config_arns
 
         out["LifecycleConfigArns"] = (
-            capo_sagemaker.types.lifecycle_config_arns.serialize_aws_json_1_1(
+            capo_sagemaker.types.lifecycle_config_arns._serialize_aws_json_1_1(
                 value["lifecycle_config_arns"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> KernelGatewayAppSettings:
+def _deserialize_aws_json_1_1(data: dict) -> KernelGatewayAppSettings:
     out: KernelGatewayAppSettings = {}  # type: ignore[typeddict-item]
     if data.get("DefaultResourceSpec") is not None:
         import capo_sagemaker.types.resource_spec
 
         out["default_resource_spec"] = (
-            capo_sagemaker.types.resource_spec.deserialize_aws_json_1_1(
+            capo_sagemaker.types.resource_spec._deserialize_aws_json_1_1(
                 data["DefaultResourceSpec"]
             )
         )
@@ -65,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> KernelGatewayAppSettings:
         import capo_sagemaker.types.custom_images
 
         out["custom_images"] = (
-            capo_sagemaker.types.custom_images.deserialize_aws_json_1_1(
+            capo_sagemaker.types.custom_images._deserialize_aws_json_1_1(
                 data["CustomImages"]
             )
         )
@@ -73,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> KernelGatewayAppSettings:
         import capo_sagemaker.types.lifecycle_config_arns
 
         out["lifecycle_config_arns"] = (
-            capo_sagemaker.types.lifecycle_config_arns.deserialize_aws_json_1_1(
+            capo_sagemaker.types.lifecycle_config_arns._deserialize_aws_json_1_1(
                 data["LifecycleConfigArns"]
             )
         )

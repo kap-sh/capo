@@ -19,28 +19,28 @@ class Attachments(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Attachments) -> dict:
+def _serialize_json(value: Attachments) -> dict:
     out: dict = {}
     import capo_deadline.types.manifest_properties_list
 
-    out["manifests"] = capo_deadline.types.manifest_properties_list.serialize_json(
+    out["manifests"] = capo_deadline.types.manifest_properties_list._serialize_json(
         value["manifests"]
     )
     import capo_deadline.types.job_attachments_file_system
 
-    out["fileSystem"] = capo_deadline.types.job_attachments_file_system.serialize_json(
+    out["fileSystem"] = capo_deadline.types.job_attachments_file_system._serialize_json(
         value.get("file_system", "COPIED")
     )
     return out
 
 
-def deserialize_json(data: dict) -> Attachments:
+def _deserialize_json(data: dict) -> Attachments:
     out: Attachments = {}  # type: ignore[typeddict-item]
     if data.get("manifests") is not None:
         import capo_deadline.types.manifest_properties_list
 
         out["manifests"] = (
-            capo_deadline.types.manifest_properties_list.deserialize_json(
+            capo_deadline.types.manifest_properties_list._deserialize_json(
                 data["manifests"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> Attachments:
         import capo_deadline.types.job_attachments_file_system
 
         out["file_system"] = (
-            capo_deadline.types.job_attachments_file_system.deserialize_json(
+            capo_deadline.types.job_attachments_file_system._deserialize_json(
                 data["fileSystem"]
             )
         )
@@ -59,13 +59,13 @@ def deserialize_json(data: dict) -> Attachments:
     return out
 
 
-def redact_sensitive(value: Attachments) -> dict[str, Any]:
+def _redact_sensitive(value: Attachments) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "manifests" in value:
         import capo_deadline.types.manifest_properties_list
 
         out["manifests"] = (
-            capo_deadline.types.manifest_properties_list.redact_sensitive(
+            capo_deadline.types.manifest_properties_list._redact_sensitive(
                 value["manifests"]
             )
         )

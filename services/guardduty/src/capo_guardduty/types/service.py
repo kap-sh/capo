@@ -60,16 +60,16 @@ class Service(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Service:
+def _deserialize_json(data: dict) -> Service:
     out: Service = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:
         import capo_guardduty.types.action
 
-        out["action"] = capo_guardduty.types.action.deserialize_json(data["action"])
+        out["action"] = capo_guardduty.types.action._deserialize_json(data["action"])
     if data.get("evidence") is not None:
         import capo_guardduty.types.evidence
 
-        out["evidence"] = capo_guardduty.types.evidence.deserialize_json(
+        out["evidence"] = capo_guardduty.types.evidence._deserialize_json(
             data["evidence"]
         )
     if data.get("archived") is not None:
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> Service:
         import capo_guardduty.types.service_additional_info
 
         out["additional_info"] = (
-            capo_guardduty.types.service_additional_info.deserialize_json(
+            capo_guardduty.types.service_additional_info._deserialize_json(
                 data["additionalInfo"]
             )
         )
@@ -102,43 +102,43 @@ def deserialize_json(data: dict) -> Service:
         import capo_guardduty.types.ebs_volume_scan_details
 
         out["ebs_volume_scan_details"] = (
-            capo_guardduty.types.ebs_volume_scan_details.deserialize_json(
+            capo_guardduty.types.ebs_volume_scan_details._deserialize_json(
                 data["ebsVolumeScanDetails"]
             )
         )
     if data.get("runtimeDetails") is not None:
         import capo_guardduty.types.runtime_details
 
-        out["runtime_details"] = capo_guardduty.types.runtime_details.deserialize_json(
+        out["runtime_details"] = capo_guardduty.types.runtime_details._deserialize_json(
             data["runtimeDetails"]
         )
     if data.get("detection") is not None:
         import capo_guardduty.types.detection
 
-        out["detection"] = capo_guardduty.types.detection.deserialize_json(
+        out["detection"] = capo_guardduty.types.detection._deserialize_json(
             data["detection"]
         )
     if data.get("malwareScanDetails") is not None:
         import capo_guardduty.types.malware_scan_details
 
         out["malware_scan_details"] = (
-            capo_guardduty.types.malware_scan_details.deserialize_json(
+            capo_guardduty.types.malware_scan_details._deserialize_json(
                 data["malwareScanDetails"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Service) -> dict[str, Any]:
+def _redact_sensitive(value: Service) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "action" in value:
         import capo_guardduty.types.action
 
-        out["action"] = capo_guardduty.types.action.redact_sensitive(value["action"])
+        out["action"] = capo_guardduty.types.action._redact_sensitive(value["action"])
     if "detection" in value:
         import capo_guardduty.types.detection
 
-        out["detection"] = capo_guardduty.types.detection.redact_sensitive(
+        out["detection"] = capo_guardduty.types.detection._redact_sensitive(
             value["detection"]
         )
     return out

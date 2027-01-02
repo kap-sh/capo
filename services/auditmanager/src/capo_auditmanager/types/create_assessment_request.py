@@ -33,7 +33,7 @@ class CreateAssessmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAssessmentRequest) -> dict:
+def _serialize_json(value: CreateAssessmentRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -41,25 +41,25 @@ def serialize_json(value: CreateAssessmentRequest) -> dict:
     import capo_auditmanager.types.assessment_reports_destination
 
     out["assessmentReportsDestination"] = (
-        capo_auditmanager.types.assessment_reports_destination.serialize_json(
+        capo_auditmanager.types.assessment_reports_destination._serialize_json(
             value["assessment_reports_destination"]
         )
     )
     import capo_auditmanager.types.scope
 
-    out["scope"] = capo_auditmanager.types.scope.serialize_json(value["scope"])
+    out["scope"] = capo_auditmanager.types.scope._serialize_json(value["scope"])
     import capo_auditmanager.types.roles
 
-    out["roles"] = capo_auditmanager.types.roles.serialize_json(value["roles"])
+    out["roles"] = capo_auditmanager.types.roles._serialize_json(value["roles"])
     out["frameworkId"] = value["framework_id"]
     if "tags" in value:
         import capo_auditmanager.types.tag_map
 
-        out["tags"] = capo_auditmanager.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_auditmanager.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateAssessmentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAssessmentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

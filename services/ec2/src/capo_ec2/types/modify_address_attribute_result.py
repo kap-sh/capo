@@ -16,13 +16,13 @@ class ModifyAddressAttributeResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyAddressAttributeResult:
+def _deserialize_ec2_query(el: Element) -> ModifyAddressAttributeResult:
     out: ModifyAddressAttributeResult = {}  # type: ignore[typeddict-item]
     child_address = el.find("address")
     if child_address is not None:
         import capo_ec2.types.address_attribute
 
-        out["address"] = capo_ec2.types.address_attribute.deserialize_ec2_query(
+        out["address"] = capo_ec2.types.address_attribute._deserialize_ec2_query(
             child_address
         )
     return out

@@ -59,7 +59,7 @@ class GetDomainAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDomainAssociationResponse:
+def _deserialize_json(data: dict) -> GetDomainAssociationResponse:
     out: GetDomainAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainAssociationArn") is not None:
         out["domain_association_arn"] = data["DomainAssociationArn"]
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> GetDomainAssociationResponse:
     if data.get("Routing") is not None:
         import capo_amplifygen3.types.routing
 
-        out["routing"] = capo_amplifygen3.types.routing.deserialize_json(
+        out["routing"] = capo_amplifygen3.types.routing._deserialize_json(
             data["Routing"]
         )
     else:
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> GetDomainAssociationResponse:
         import capo_amplifygen3.types.dns_management_type
 
         out["dns_management_type"] = (
-            capo_amplifygen3.types.dns_management_type.deserialize_json(
+            capo_amplifygen3.types.dns_management_type._deserialize_json(
                 data["DnsManagementType"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> GetDomainAssociationResponse:
         import capo_amplifygen3.types.domain_association_status
 
         out["domain_status"] = (
-            capo_amplifygen3.types.domain_association_status.deserialize_json(
+            capo_amplifygen3.types.domain_association_status._deserialize_json(
                 data["DomainStatus"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> GetDomainAssociationResponse:
         import capo_amplifygen3.types.domain_status_reason_code
 
         out["status_reason_code"] = (
-            capo_amplifygen3.types.domain_status_reason_code.deserialize_json(
+            capo_amplifygen3.types.domain_status_reason_code._deserialize_json(
                 data["StatusReasonCode"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> GetDomainAssociationResponse:
         import capo_amplifygen3.types.ownership_verification_status
 
         out["ownership_verification_status"] = (
-            capo_amplifygen3.types.ownership_verification_status.deserialize_json(
+            capo_amplifygen3.types.ownership_verification_status._deserialize_json(
                 data["OwnershipVerificationStatus"]
             )
         )
@@ -132,14 +132,14 @@ def deserialize_json(data: dict) -> GetDomainAssociationResponse:
         import capo_amplifygen3.types.certificate_status
 
         out["certificate_status"] = (
-            capo_amplifygen3.types.certificate_status.deserialize_json(
+            capo_amplifygen3.types.certificate_status._deserialize_json(
                 data["CertificateStatus"]
             )
         )
     if data.get("DnsRecords") is not None:
         import capo_amplifygen3.types.dns_record_list
 
-        out["dns_records"] = capo_amplifygen3.types.dns_record_list.deserialize_json(
+        out["dns_records"] = capo_amplifygen3.types.dns_record_list._deserialize_json(
             data["DnsRecords"]
         )
     else:
@@ -147,7 +147,7 @@ def deserialize_json(data: dict) -> GetDomainAssociationResponse:
     if data.get("CreatedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["created_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -157,7 +157,7 @@ def deserialize_json(data: dict) -> GetDomainAssociationResponse:
     if data.get("UpdatedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["updated_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     else:

@@ -11,18 +11,18 @@ AzureResourceIdScopeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureResourceIdScopeList) -> list:
+def _serialize_json(value: AzureResourceIdScopeList) -> list:
     import capo_observabilityadmin.types.azure_resource_id_scope
 
     out: list = []
     for item in value:
         out.append(
-            capo_observabilityadmin.types.azure_resource_id_scope.serialize_json(item)
+            capo_observabilityadmin.types.azure_resource_id_scope._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> AzureResourceIdScopeList:
+def _deserialize_json(data: list) -> AzureResourceIdScopeList:
     import capo_observabilityadmin.types.azure_resource_id_scope
 
     out: AzureResourceIdScopeList = []
@@ -30,6 +30,8 @@ def deserialize_json(data: list) -> AzureResourceIdScopeList:
         if item is None:
             continue
         out.append(
-            capo_observabilityadmin.types.azure_resource_id_scope.deserialize_json(item)
+            capo_observabilityadmin.types.azure_resource_id_scope._deserialize_json(
+                item
+            )
         )
     return out

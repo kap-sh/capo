@@ -21,13 +21,13 @@ class ListCrossAccountResourcesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListCrossAccountResourcesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListCrossAccountResourcesResponse:
     out: ListCrossAccountResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("CrossAccountResources") is not None:
         import capo_global_accelerator.types.cross_account_resources
 
         out["cross_account_resources"] = (
-            capo_global_accelerator.types.cross_account_resources.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.cross_account_resources._deserialize_aws_json_1_1(
                 data["CrossAccountResources"]
             )
         )

@@ -19,27 +19,27 @@ class VaultNotificationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VaultNotificationConfig) -> dict:
+def _serialize_json(value: VaultNotificationConfig) -> dict:
     out: dict = {}
     if "sns_topic" in value:
         out["SNSTopic"] = value["sns_topic"]
     if "events" in value:
         import capo_glacier.types.notification_event_list
 
-        out["Events"] = capo_glacier.types.notification_event_list.serialize_json(
+        out["Events"] = capo_glacier.types.notification_event_list._serialize_json(
             value["events"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> VaultNotificationConfig:
+def _deserialize_json(data: dict) -> VaultNotificationConfig:
     out: VaultNotificationConfig = {}  # type: ignore[typeddict-item]
     if data.get("SNSTopic") is not None:
         out["sns_topic"] = data["SNSTopic"]
     if data.get("Events") is not None:
         import capo_glacier.types.notification_event_list
 
-        out["events"] = capo_glacier.types.notification_event_list.deserialize_json(
+        out["events"] = capo_glacier.types.notification_event_list._deserialize_json(
             data["Events"]
         )
     return out

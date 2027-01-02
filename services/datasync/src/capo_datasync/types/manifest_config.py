@@ -22,50 +22,50 @@ class ManifestConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManifestConfig) -> dict:
+def _serialize_aws_json_1_1(value: ManifestConfig) -> dict:
     out: dict = {}
     if "action" in value:
         import capo_datasync.types.manifest_action
 
-        out["Action"] = capo_datasync.types.manifest_action.serialize_aws_json_1_1(
+        out["Action"] = capo_datasync.types.manifest_action._serialize_aws_json_1_1(
             value["action"]
         )
     if "format" in value:
         import capo_datasync.types.manifest_format
 
-        out["Format"] = capo_datasync.types.manifest_format.serialize_aws_json_1_1(
+        out["Format"] = capo_datasync.types.manifest_format._serialize_aws_json_1_1(
             value["format"]
         )
     if "source" in value:
         import capo_datasync.types.source_manifest_config
 
         out["Source"] = (
-            capo_datasync.types.source_manifest_config.serialize_aws_json_1_1(
+            capo_datasync.types.source_manifest_config._serialize_aws_json_1_1(
                 value["source"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ManifestConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ManifestConfig:
     out: ManifestConfig = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_datasync.types.manifest_action
 
-        out["action"] = capo_datasync.types.manifest_action.deserialize_aws_json_1_1(
+        out["action"] = capo_datasync.types.manifest_action._deserialize_aws_json_1_1(
             data["Action"]
         )
     if data.get("Format") is not None:
         import capo_datasync.types.manifest_format
 
-        out["format"] = capo_datasync.types.manifest_format.deserialize_aws_json_1_1(
+        out["format"] = capo_datasync.types.manifest_format._deserialize_aws_json_1_1(
             data["Format"]
         )
     if data.get("Source") is not None:
         import capo_datasync.types.source_manifest_config
 
         out["source"] = (
-            capo_datasync.types.source_manifest_config.deserialize_aws_json_1_1(
+            capo_datasync.types.source_manifest_config._deserialize_aws_json_1_1(
                 data["Source"]
             )
         )
@@ -73,47 +73,47 @@ def deserialize_aws_json_1_1(data: dict) -> ManifestConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ManifestConfig) -> dict:
+def _serialize_cbor(value: ManifestConfig) -> dict:
     out: dict = {}
     if "action" in value:
         import capo_datasync.types.manifest_action
 
-        out["Action"] = capo_datasync.types.manifest_action.serialize_cbor(
+        out["Action"] = capo_datasync.types.manifest_action._serialize_cbor(
             value["action"]
         )
     if "format" in value:
         import capo_datasync.types.manifest_format
 
-        out["Format"] = capo_datasync.types.manifest_format.serialize_cbor(
+        out["Format"] = capo_datasync.types.manifest_format._serialize_cbor(
             value["format"]
         )
     if "source" in value:
         import capo_datasync.types.source_manifest_config
 
-        out["Source"] = capo_datasync.types.source_manifest_config.serialize_cbor(
+        out["Source"] = capo_datasync.types.source_manifest_config._serialize_cbor(
             value["source"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ManifestConfig:
+def _deserialize_cbor(data: dict) -> ManifestConfig:
     out: ManifestConfig = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_datasync.types.manifest_action
 
-        out["action"] = capo_datasync.types.manifest_action.deserialize_cbor(
+        out["action"] = capo_datasync.types.manifest_action._deserialize_cbor(
             data["Action"]
         )
     if data.get("Format") is not None:
         import capo_datasync.types.manifest_format
 
-        out["format"] = capo_datasync.types.manifest_format.deserialize_cbor(
+        out["format"] = capo_datasync.types.manifest_format._deserialize_cbor(
             data["Format"]
         )
     if data.get("Source") is not None:
         import capo_datasync.types.source_manifest_config
 
-        out["source"] = capo_datasync.types.source_manifest_config.deserialize_cbor(
+        out["source"] = capo_datasync.types.source_manifest_config._deserialize_cbor(
             data["Source"]
         )
     return out

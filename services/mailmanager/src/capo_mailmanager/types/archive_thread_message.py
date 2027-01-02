@@ -27,7 +27,7 @@ class ArchiveThreadMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ArchiveThreadMessage:
+def _deserialize_aws_json_1_0(data: dict) -> ArchiveThreadMessage:
     out: ArchiveThreadMessage = {}  # type: ignore[typeddict-item]
     if data.get("ArchivedMessageId") is not None:
         out["archived_message_id"] = data["ArchivedMessageId"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> ArchiveThreadMessage:
         import capo_mailmanager.types._prelude.timestamp
 
         out["received_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_mailmanager.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["ReceivedTimestamp"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> ArchiveThreadMessage:
         import capo_mailmanager.types.archive_thread_link_state
 
         out["link_state"] = (
-            capo_mailmanager.types.archive_thread_link_state.deserialize_aws_json_1_0(
+            capo_mailmanager.types.archive_thread_link_state._deserialize_aws_json_1_0(
                 data["LinkState"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_0(data: dict) -> ArchiveThreadMessage:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ArchiveThreadMessage:
+def _deserialize_cbor(data: dict) -> ArchiveThreadMessage:
     out: ArchiveThreadMessage = {}  # type: ignore[typeddict-item]
     if data.get("ArchivedMessageId") is not None:
         out["archived_message_id"] = data["ArchivedMessageId"]
@@ -80,7 +80,7 @@ def deserialize_cbor(data: dict) -> ArchiveThreadMessage:
         import capo_mailmanager.types._prelude.timestamp
 
         out["received_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_cbor(
+            capo_mailmanager.types._prelude.timestamp._deserialize_cbor(
                 data["ReceivedTimestamp"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_cbor(data: dict) -> ArchiveThreadMessage:
         import capo_mailmanager.types.archive_thread_link_state
 
         out["link_state"] = (
-            capo_mailmanager.types.archive_thread_link_state.deserialize_cbor(
+            capo_mailmanager.types.archive_thread_link_state._deserialize_cbor(
                 data["LinkState"]
             )
         )

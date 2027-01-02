@@ -17,7 +17,7 @@ class DeleteRemediationConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteRemediationConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteRemediationConfigurationRequest) -> dict:
     out: dict = {}
     out["ConfigRuleName"] = value["config_rule_name"]
     if "resource_type" in value:

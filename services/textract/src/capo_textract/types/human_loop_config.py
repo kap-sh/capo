@@ -22,7 +22,7 @@ class HumanLoopConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HumanLoopConfig) -> dict:
+def _serialize_aws_json_1_1(value: HumanLoopConfig) -> dict:
     out: dict = {}
     out["HumanLoopName"] = value["human_loop_name"]
     out["FlowDefinitionArn"] = value["flow_definition_arn"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: HumanLoopConfig) -> dict:
         import capo_textract.types.human_loop_data_attributes
 
         out["DataAttributes"] = (
-            capo_textract.types.human_loop_data_attributes.serialize_aws_json_1_1(
+            capo_textract.types.human_loop_data_attributes._serialize_aws_json_1_1(
                 value["data_attributes"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: HumanLoopConfig) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: HumanLoopConfig) -> dict:
+def _serialize_cbor(value: HumanLoopConfig) -> dict:
     out: dict = {}
     out["HumanLoopName"] = value["human_loop_name"]
     out["FlowDefinitionArn"] = value["flow_definition_arn"]
@@ -46,7 +46,7 @@ def serialize_cbor(value: HumanLoopConfig) -> dict:
         import capo_textract.types.human_loop_data_attributes
 
         out["DataAttributes"] = (
-            capo_textract.types.human_loop_data_attributes.serialize_cbor(
+            capo_textract.types.human_loop_data_attributes._serialize_cbor(
                 value["data_attributes"]
             )
         )

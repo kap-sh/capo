@@ -29,12 +29,12 @@ class ListResourcesByConnectorInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListResourcesByConnectorInput) -> dict:
+def _serialize_json(value: ListResourcesByConnectorInput) -> dict:
     out: dict = {}
     out["ConnectorIdentifier"] = value["connector_identifier"]
     import capo_observabilityadmin.types.connector_query
 
-    out["Selector"] = capo_observabilityadmin.types.connector_query.serialize_json(
+    out["Selector"] = capo_observabilityadmin.types.connector_query._serialize_json(
         value["selector"]
     )
     if "max_results" in value:
@@ -44,7 +44,7 @@ def serialize_json(value: ListResourcesByConnectorInput) -> dict:
     return out
 
 
-def redact_sensitive(value: ListResourcesByConnectorInput) -> dict[str, Any]:
+def _redact_sensitive(value: ListResourcesByConnectorInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:
         out["next_token"] = "*** Sensitive Data Redacted ***"

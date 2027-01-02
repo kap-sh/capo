@@ -16,7 +16,7 @@ class DeleteEgressOnlyInternetGatewayResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteEgressOnlyInternetGatewayResult:
+def _deserialize_ec2_query(el: Element) -> DeleteEgressOnlyInternetGatewayResult:
     out: DeleteEgressOnlyInternetGatewayResult = {}  # type: ignore[typeddict-item]
     child_return_code = el.find("returnCode")
     if child_return_code is not None:

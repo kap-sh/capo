@@ -52,23 +52,23 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "InvalidIfMatchVersion":
-            raise capo_cloudfront.errors.invalid_if_match_version.InvalidIfMatchVersion.from_xml(
+            raise capo_cloudfront.errors.invalid_if_match_version.InvalidIfMatchVersion._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchStreamingDistribution":
-            raise capo_cloudfront.errors.no_such_streaming_distribution.NoSuchStreamingDistribution.from_xml(
+            raise capo_cloudfront.errors.no_such_streaming_distribution.NoSuchStreamingDistribution._from_xml(
                 error_el, message, response=response
             )
         case "PreconditionFailed":
-            raise capo_cloudfront.errors.precondition_failed.PreconditionFailed.from_xml(
+            raise capo_cloudfront.errors.precondition_failed.PreconditionFailed._from_xml(
                 error_el, message, response=response
             )
         case "StreamingDistributionNotDisabled":
-            raise capo_cloudfront.errors.streaming_distribution_not_disabled.StreamingDistributionNotDisabled.from_xml(
+            raise capo_cloudfront.errors.streaming_distribution_not_disabled.StreamingDistributionNotDisabled._from_xml(
                 error_el, message, response=response
             )
         case _:

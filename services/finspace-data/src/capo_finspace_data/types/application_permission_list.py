@@ -11,16 +11,18 @@ ApplicationPermissionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationPermissionList) -> list:
+def _serialize_json(value: ApplicationPermissionList) -> list:
     import capo_finspace_data.types.application_permission
 
     out: list = []
     for item in value:
-        out.append(capo_finspace_data.types.application_permission.serialize_json(item))
+        out.append(
+            capo_finspace_data.types.application_permission._serialize_json(item)
+        )
     return out
 
 
-def deserialize_json(data: list) -> ApplicationPermissionList:
+def _deserialize_json(data: list) -> ApplicationPermissionList:
     import capo_finspace_data.types.application_permission
 
     out: ApplicationPermissionList = []
@@ -28,6 +30,6 @@ def deserialize_json(data: list) -> ApplicationPermissionList:
         if item is None:
             continue
         out.append(
-            capo_finspace_data.types.application_permission.deserialize_json(item)
+            capo_finspace_data.types.application_permission._deserialize_json(item)
         )
     return out

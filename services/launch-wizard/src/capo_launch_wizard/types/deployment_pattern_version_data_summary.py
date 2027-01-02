@@ -17,7 +17,7 @@ class DeploymentPatternVersionDataSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeploymentPatternVersionDataSummary:
+def _deserialize_json(data: dict) -> DeploymentPatternVersionDataSummary:
     out: DeploymentPatternVersionDataSummary = {}  # type: ignore[typeddict-item]
     if data.get("deploymentPatternVersionName") is not None:
         out["deployment_pattern_version_name"] = data["deploymentPatternVersionName"]

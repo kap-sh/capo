@@ -24,13 +24,13 @@ class EventActorDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EventActorDetail:
+def _deserialize_aws_json_1_1(data: dict) -> EventActorDetail:
     out: EventActorDetail = {}  # type: ignore[typeddict-item]
     if data.get("Summary") is not None:
         import capo_wafv2.types.event_actor_detail_summary
 
         out["summary"] = (
-            capo_wafv2.types.event_actor_detail_summary.deserialize_aws_json_1_1(
+            capo_wafv2.types.event_actor_detail_summary._deserialize_aws_json_1_1(
                 data["Summary"]
             )
         )
@@ -39,14 +39,14 @@ def deserialize_aws_json_1_1(data: dict) -> EventActorDetail:
     if data.get("Events") is not None:
         import capo_wafv2.types.related_event_list
 
-        out["events"] = capo_wafv2.types.related_event_list.deserialize_aws_json_1_1(
+        out["events"] = capo_wafv2.types.related_event_list._deserialize_aws_json_1_1(
             data["Events"]
         )
     if data.get("Changes") is not None:
         import capo_wafv2.types.event_actor_change_list
 
         out["changes"] = (
-            capo_wafv2.types.event_actor_change_list.deserialize_aws_json_1_1(
+            capo_wafv2.types.event_actor_change_list._deserialize_aws_json_1_1(
                 data["Changes"]
             )
         )

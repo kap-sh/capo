@@ -68,7 +68,7 @@ class CapacityManagerDimension(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CapacityManagerDimension:
+def _deserialize_ec2_query(el: Element) -> CapacityManagerDimension:
     out: CapacityManagerDimension = {}  # type: ignore[typeddict-item]
     child_resource_region = el.find("resourceRegion")
     if child_resource_region is not None:
@@ -101,15 +101,17 @@ def deserialize_ec2_query(el: Element) -> CapacityManagerDimension:
     if child_reservation_type is not None:
         import capo_ec2.types.reservation_type
 
-        out["reservation_type"] = capo_ec2.types.reservation_type.deserialize_ec2_query(
-            child_reservation_type
+        out["reservation_type"] = (
+            capo_ec2.types.reservation_type._deserialize_ec2_query(
+                child_reservation_type
+            )
         )
     child_reservation_create_timestamp = el.find("reservationCreateTimestamp")
     if child_reservation_create_timestamp is not None:
         import capo_ec2.types.millisecond_date_time
 
         out["reservation_create_timestamp"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_reservation_create_timestamp
             )
         )
@@ -118,7 +120,7 @@ def deserialize_ec2_query(el: Element) -> CapacityManagerDimension:
         import capo_ec2.types.millisecond_date_time
 
         out["reservation_start_timestamp"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_reservation_start_timestamp
             )
         )
@@ -127,7 +129,7 @@ def deserialize_ec2_query(el: Element) -> CapacityManagerDimension:
         import capo_ec2.types.millisecond_date_time
 
         out["reservation_end_timestamp"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_reservation_end_timestamp
             )
         )
@@ -136,7 +138,7 @@ def deserialize_ec2_query(el: Element) -> CapacityManagerDimension:
         import capo_ec2.types.reservation_end_date_type
 
         out["reservation_end_date_type"] = (
-            capo_ec2.types.reservation_end_date_type.deserialize_ec2_query(
+            capo_ec2.types.reservation_end_date_type._deserialize_ec2_query(
                 child_reservation_end_date_type
             )
         )
@@ -144,7 +146,7 @@ def deserialize_ec2_query(el: Element) -> CapacityManagerDimension:
     if child_tenancy is not None:
         import capo_ec2.types.capacity_tenancy
 
-        out["tenancy"] = capo_ec2.types.capacity_tenancy.deserialize_ec2_query(
+        out["tenancy"] = capo_ec2.types.capacity_tenancy._deserialize_ec2_query(
             child_tenancy
         )
     child_reservation_state = el.find("reservationState")
@@ -152,7 +154,7 @@ def deserialize_ec2_query(el: Element) -> CapacityManagerDimension:
         import capo_ec2.types.reservation_state
 
         out["reservation_state"] = (
-            capo_ec2.types.reservation_state.deserialize_ec2_query(
+            capo_ec2.types.reservation_state._deserialize_ec2_query(
                 child_reservation_state
             )
         )
@@ -175,7 +177,7 @@ def deserialize_ec2_query(el: Element) -> CapacityManagerDimension:
         import capo_ec2.types.capacity_manager_tag_dimension_set
 
         out["tags"] = (
-            capo_ec2.types.capacity_manager_tag_dimension_set.deserialize_ec2_query(
+            capo_ec2.types.capacity_manager_tag_dimension_set._deserialize_ec2_query(
                 child_tags
             )
         )

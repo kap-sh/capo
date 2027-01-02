@@ -14,7 +14,7 @@ class DescribeEventSourceRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeEventSourceRequest) -> dict:
+def _serialize_cbor(value: DescribeEventSourceRequest) -> dict:
     out: dict = {}
     out["EventSourceArn"] = value["event_source_arn"]
     return out

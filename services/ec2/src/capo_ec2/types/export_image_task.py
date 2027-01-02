@@ -34,7 +34,7 @@ class ExportImageTask(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ExportImageTask:
+def _deserialize_ec2_query(el: Element) -> ExportImageTask:
     out: ExportImageTask = {}  # type: ignore[typeddict-item]
     child_description = el.find("description")
     if child_description is not None:
@@ -53,7 +53,7 @@ def deserialize_ec2_query(el: Element) -> ExportImageTask:
         import capo_ec2.types.export_task_s3_location
 
         out["s3_export_location"] = (
-            capo_ec2.types.export_task_s3_location.deserialize_ec2_query(
+            capo_ec2.types.export_task_s3_location._deserialize_ec2_query(
                 child_s3_export_location
             )
         )
@@ -67,5 +67,5 @@ def deserialize_ec2_query(el: Element) -> ExportImageTask:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

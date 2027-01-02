@@ -24,7 +24,7 @@ class Metadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Metadata:
+def _deserialize_json(data: dict) -> Metadata:
     out: Metadata = {}  # type: ignore[typeddict-item]
     if data.get("eTag") is not None:
         out["e_tag"] = data["eTag"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> Metadata:
         import capo_mediaconvert.types.__timestamp_unix
 
         out["last_modified"] = (
-            capo_mediaconvert.types.__timestamp_unix.deserialize_json(
+            capo_mediaconvert.types.__timestamp_unix._deserialize_json(
                 data["lastModified"]
             )
         )

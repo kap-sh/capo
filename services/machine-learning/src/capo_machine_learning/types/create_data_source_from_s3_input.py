@@ -25,14 +25,14 @@ class CreateDataSourceFromS3Input(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDataSourceFromS3Input) -> dict:
+def _serialize_aws_json_1_1(value: CreateDataSourceFromS3Input) -> dict:
     out: dict = {}
     out["DataSourceId"] = value["data_source_id"]
     if "data_source_name" in value:
         out["DataSourceName"] = value["data_source_name"]
     import capo_machine_learning.types.s3_data_spec
 
-    out["DataSpec"] = capo_machine_learning.types.s3_data_spec.serialize_aws_json_1_1(
+    out["DataSpec"] = capo_machine_learning.types.s3_data_spec._serialize_aws_json_1_1(
         value["data_spec"]
     )
     if "compute_statistics" in value:

@@ -14,7 +14,7 @@ class MediaConnectRouterOutputConnection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MediaConnectRouterOutputConnection:
+def _deserialize_json(data: dict) -> MediaConnectRouterOutputConnection:
     out: MediaConnectRouterOutputConnection = {}  # type: ignore[typeddict-item]
     if data.get("routerInputArn") is not None:
         out["router_input_arn"] = data["routerInputArn"]

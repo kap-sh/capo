@@ -13,21 +13,21 @@ DestinationTableMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: DestinationTableMap) -> dict:
+def _serialize_json(input_to_serialize: DestinationTableMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_quicksight.types.destination_table
 
-        out[key] = capo_quicksight.types.destination_table.serialize_json(value)
+        out[key] = capo_quicksight.types.destination_table._serialize_json(value)
     return out
 
 
-def deserialize_json(data: dict) -> DestinationTableMap:
+def _deserialize_json(data: dict) -> DestinationTableMap:
     out: DestinationTableMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_quicksight.types.destination_table
 
-        out[key] = capo_quicksight.types.destination_table.deserialize_json(value)
+        out[key] = capo_quicksight.types.destination_table._deserialize_json(value)
     return out

@@ -17,7 +17,7 @@ class DeleteSignalingChannelInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSignalingChannelInput) -> dict:
+def _serialize_json(value: DeleteSignalingChannelInput) -> dict:
     out: dict = {}
     out["ChannelARN"] = value["channel_arn"]
     if "current_version" in value:

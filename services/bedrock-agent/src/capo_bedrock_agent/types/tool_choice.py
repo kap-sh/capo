@@ -34,7 +34,7 @@ ToolChoice: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolChoice) -> dict:
+def _serialize_json(value: ToolChoice) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ToolChoice: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: ToolChoice) -> dict:
         import capo_bedrock_agent.types.auto_tool_choice
 
         return {
-            "auto": capo_bedrock_agent.types.auto_tool_choice.serialize_json(
+            "auto": capo_bedrock_agent.types.auto_tool_choice._serialize_json(
                 value["auto"]
             )
         }
@@ -51,13 +51,15 @@ def serialize_json(value: ToolChoice) -> dict:
         import capo_bedrock_agent.types.any_tool_choice
 
         return {
-            "any": capo_bedrock_agent.types.any_tool_choice.serialize_json(value["any"])
+            "any": capo_bedrock_agent.types.any_tool_choice._serialize_json(
+                value["any"]
+            )
         }
     elif "tool" in value:
         import capo_bedrock_agent.types.specific_tool_choice
 
         return {
-            "tool": capo_bedrock_agent.types.specific_tool_choice.serialize_json(
+            "tool": capo_bedrock_agent.types.specific_tool_choice._serialize_json(
                 value["tool"]
             )
         }
@@ -65,12 +67,12 @@ def serialize_json(value: ToolChoice) -> dict:
         raise SerializationError("ToolChoice: no variant present")
 
 
-def deserialize_json(data: dict) -> ToolChoice:
+def _deserialize_json(data: dict) -> ToolChoice:
     if data.get("auto") is not None:
         import capo_bedrock_agent.types.auto_tool_choice
 
         return {
-            "auto": capo_bedrock_agent.types.auto_tool_choice.deserialize_json(
+            "auto": capo_bedrock_agent.types.auto_tool_choice._deserialize_json(
                 data["auto"]
             )
         }
@@ -78,7 +80,7 @@ def deserialize_json(data: dict) -> ToolChoice:
         import capo_bedrock_agent.types.any_tool_choice
 
         return {
-            "any": capo_bedrock_agent.types.any_tool_choice.deserialize_json(
+            "any": capo_bedrock_agent.types.any_tool_choice._deserialize_json(
                 data["any"]
             )
         }
@@ -86,7 +88,7 @@ def deserialize_json(data: dict) -> ToolChoice:
         import capo_bedrock_agent.types.specific_tool_choice
 
         return {
-            "tool": capo_bedrock_agent.types.specific_tool_choice.deserialize_json(
+            "tool": capo_bedrock_agent.types.specific_tool_choice._deserialize_json(
                 data["tool"]
             )
         }

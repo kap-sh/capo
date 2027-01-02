@@ -33,7 +33,7 @@ class Choice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Choice:
+def _deserialize_json(data: dict) -> Choice:
     out: Choice = {}  # type: ignore[typeddict-item]
     if data.get("ChoiceId") is not None:
         out["choice_id"] = data["ChoiceId"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> Choice:
         import capo_wellarchitected.types.choice_content
 
         out["helpful_resource"] = (
-            capo_wellarchitected.types.choice_content.deserialize_json(
+            capo_wellarchitected.types.choice_content._deserialize_json(
                 data["HelpfulResource"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> Choice:
         import capo_wellarchitected.types.choice_content
 
         out["improvement_plan"] = (
-            capo_wellarchitected.types.choice_content.deserialize_json(
+            capo_wellarchitected.types.choice_content._deserialize_json(
                 data["ImprovementPlan"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> Choice:
         import capo_wellarchitected.types.additional_resources_list
 
         out["additional_resources"] = (
-            capo_wellarchitected.types.additional_resources_list.deserialize_json(
+            capo_wellarchitected.types.additional_resources_list._deserialize_json(
                 data["AdditionalResources"]
             )
         )

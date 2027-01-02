@@ -10,9 +10,9 @@ InputStartingPosition: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InputStartingPosition) -> str:
+def _serialize_aws_json_1_1(value: InputStartingPosition) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> InputStartingPosition:
+def _deserialize_aws_json_1_1(data: str) -> InputStartingPosition:
     return cast(InputStartingPosition, data)

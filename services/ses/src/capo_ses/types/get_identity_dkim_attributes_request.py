@@ -14,12 +14,12 @@ class GetIdentityDkimAttributesRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: GetIdentityDkimAttributesRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     import capo_ses.types.identity_list
 
-    capo_ses.types.identity_list.serialize_query(
+    capo_ses.types.identity_list._serialize_query(
         value["identities"], pairs, f"{key_prefix}Identities"
     )

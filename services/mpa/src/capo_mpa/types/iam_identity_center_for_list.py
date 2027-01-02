@@ -18,7 +18,7 @@ class IamIdentityCenterForList(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IamIdentityCenterForList:
+def _deserialize_json(data: dict) -> IamIdentityCenterForList:
     out: IamIdentityCenterForList = {}  # type: ignore[typeddict-item]
     if data.get("InstanceArn") is not None:
         out["instance_arn"] = data["InstanceArn"]

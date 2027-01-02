@@ -21,13 +21,13 @@ class ListBillScenariosResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListBillScenariosResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListBillScenariosResponse:
     out: ListBillScenariosResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_bcm_pricing_calculator.types.bill_scenario_summaries
 
         out["items"] = (
-            capo_bcm_pricing_calculator.types.bill_scenario_summaries.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.bill_scenario_summaries._deserialize_aws_json_1_0(
                 data["items"]
             )
         )

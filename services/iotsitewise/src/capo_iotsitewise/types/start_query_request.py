@@ -20,7 +20,7 @@ class StartQueryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartQueryRequest) -> dict:
+def _serialize_json(value: StartQueryRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -28,7 +28,7 @@ def serialize_json(value: StartQueryRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: StartQueryRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartQueryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_statement" in value:
         out["query_statement"] = "*** Sensitive Data Redacted ***"

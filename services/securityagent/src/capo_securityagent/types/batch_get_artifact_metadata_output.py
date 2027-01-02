@@ -16,13 +16,13 @@ class BatchGetArtifactMetadataOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetArtifactMetadataOutput:
+def _deserialize_json(data: dict) -> BatchGetArtifactMetadataOutput:
     out: BatchGetArtifactMetadataOutput = {}  # type: ignore[typeddict-item]
     if data.get("artifactMetadataList") is not None:
         import capo_securityagent.types.artifact_metadata_list
 
         out["artifact_metadata_list"] = (
-            capo_securityagent.types.artifact_metadata_list.deserialize_json(
+            capo_securityagent.types.artifact_metadata_list._deserialize_json(
                 data["artifactMetadataList"]
             )
         )

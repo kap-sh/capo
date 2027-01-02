@@ -14,20 +14,20 @@ class BatchGetBuildBatchesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetBuildBatchesInput) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetBuildBatchesInput) -> dict:
     out: dict = {}
     import capo_codebuild.types.build_batch_ids
 
-    out["ids"] = capo_codebuild.types.build_batch_ids.serialize_aws_json_1_1(
+    out["ids"] = capo_codebuild.types.build_batch_ids._serialize_aws_json_1_1(
         value["ids"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetBuildBatchesInput) -> dict:
+def _serialize_cbor(value: BatchGetBuildBatchesInput) -> dict:
     out: dict = {}
     import capo_codebuild.types.build_batch_ids
 
-    out["ids"] = capo_codebuild.types.build_batch_ids.serialize_cbor(value["ids"])
+    out["ids"] = capo_codebuild.types.build_batch_ids._serialize_cbor(value["ids"])
     return out

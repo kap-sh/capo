@@ -12,20 +12,20 @@ CodegenGenericDataNonModels: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: CodegenGenericDataNonModels) -> dict:
+def _serialize_json(input_to_serialize: CodegenGenericDataNonModels) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_amplifyuibuilder.types.codegen_generic_data_non_model
 
         out[key] = (
-            capo_amplifyuibuilder.types.codegen_generic_data_non_model.serialize_json(
+            capo_amplifyuibuilder.types.codegen_generic_data_non_model._serialize_json(
                 value
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CodegenGenericDataNonModels:
+def _deserialize_json(data: dict) -> CodegenGenericDataNonModels:
     out: CodegenGenericDataNonModels = {}
     for key, value in data.items():
         if value is None:
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> CodegenGenericDataNonModels:
         import capo_amplifyuibuilder.types.codegen_generic_data_non_model
 
         out[key] = (
-            capo_amplifyuibuilder.types.codegen_generic_data_non_model.deserialize_json(
+            capo_amplifyuibuilder.types.codegen_generic_data_non_model._deserialize_json(
                 value
             )
         )

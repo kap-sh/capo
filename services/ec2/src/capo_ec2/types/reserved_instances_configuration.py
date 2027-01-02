@@ -29,7 +29,7 @@ class ReservedInstancesConfiguration(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ReservedInstancesConfiguration, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -40,7 +40,7 @@ def serialize_ec2_query(
     if "instance_type" in value:
         import capo_ec2.types.instance_type
 
-        capo_ec2.types.instance_type.serialize_ec2_query(
+        capo_ec2.types.instance_type._serialize_ec2_query(
             value["instance_type"], pairs, f"{key_prefix}InstanceType"
         )
     if "platform" in value:
@@ -48,7 +48,7 @@ def serialize_ec2_query(
     if "scope" in value:
         import capo_ec2.types.scope
 
-        capo_ec2.types.scope.serialize_ec2_query(
+        capo_ec2.types.scope._serialize_ec2_query(
             value["scope"], pairs, f"{key_prefix}Scope"
         )
     if "availability_zone_id" in value:
@@ -57,7 +57,7 @@ def serialize_ec2_query(
         )
 
 
-def deserialize_ec2_query(el: Element) -> ReservedInstancesConfiguration:
+def _deserialize_ec2_query(el: Element) -> ReservedInstancesConfiguration:
     out: ReservedInstancesConfiguration = {}  # type: ignore[typeddict-item]
     child_availability_zone = el.find("availabilityZone")
     if child_availability_zone is not None:
@@ -69,7 +69,7 @@ def deserialize_ec2_query(el: Element) -> ReservedInstancesConfiguration:
     if child_instance_type is not None:
         import capo_ec2.types.instance_type
 
-        out["instance_type"] = capo_ec2.types.instance_type.deserialize_ec2_query(
+        out["instance_type"] = capo_ec2.types.instance_type._deserialize_ec2_query(
             child_instance_type
         )
     child_platform = el.find("platform")
@@ -79,7 +79,7 @@ def deserialize_ec2_query(el: Element) -> ReservedInstancesConfiguration:
     if child_scope is not None:
         import capo_ec2.types.scope
 
-        out["scope"] = capo_ec2.types.scope.deserialize_ec2_query(child_scope)
+        out["scope"] = capo_ec2.types.scope._deserialize_ec2_query(child_scope)
     child_availability_zone_id = el.find("availabilityZoneId")
     if child_availability_zone_id is not None:
         out["availability_zone_id"] = str(child_availability_zone_id.text or "")

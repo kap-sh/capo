@@ -12,9 +12,9 @@ AutoApprovedChangeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoApprovedChangeType) -> str:
+def _serialize_json(value: AutoApprovedChangeType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AutoApprovedChangeType:
+def _deserialize_json(data: str) -> AutoApprovedChangeType:
     return cast(AutoApprovedChangeType, data)

@@ -25,13 +25,13 @@ class ListConnectionsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListConnectionsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListConnectionsInput) -> dict:
     out: dict = {}
     if "provider_type_filter" in value:
         import capo_codestar_connections.types.provider_type
 
         out["ProviderTypeFilter"] = (
-            capo_codestar_connections.types.provider_type.serialize_aws_json_1_0(
+            capo_codestar_connections.types.provider_type._serialize_aws_json_1_0(
                 value["provider_type_filter"]
             )
         )

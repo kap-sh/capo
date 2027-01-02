@@ -11,10 +11,10 @@ EntityRequestList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntityRequestList) -> list:
+def _serialize_json(value: EntityRequestList) -> list:
     import capo_marketplace_catalog.types.entity_request
 
     out: list = []
     for item in value:
-        out.append(capo_marketplace_catalog.types.entity_request.serialize_json(item))
+        out.append(capo_marketplace_catalog.types.entity_request._serialize_json(item))
     return out

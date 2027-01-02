@@ -19,18 +19,20 @@ class InvestigationSortCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvestigationSortCriteria) -> dict:
+def _serialize_json(value: InvestigationSortCriteria) -> dict:
     out: dict = {}
     if "attribute_name" in value:
         import capo_guardduty.types.investigation_sort_field
 
         out["attributeName"] = (
-            capo_guardduty.types.investigation_sort_field.serialize_json(
+            capo_guardduty.types.investigation_sort_field._serialize_json(
                 value["attribute_name"]
             )
         )
     if "order_by" in value:
         import capo_guardduty.types.order_by
 
-        out["orderBy"] = capo_guardduty.types.order_by.serialize_json(value["order_by"])
+        out["orderBy"] = capo_guardduty.types.order_by._serialize_json(
+            value["order_by"]
+        )
     return out

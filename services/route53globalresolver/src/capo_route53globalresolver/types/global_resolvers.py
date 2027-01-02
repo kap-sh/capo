@@ -11,7 +11,7 @@ GlobalResolvers: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GlobalResolvers:
+def _deserialize_json(data: list) -> GlobalResolvers:
     import capo_route53globalresolver.types.global_resolvers_item
 
     out: GlobalResolvers = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> GlobalResolvers:
         if item is None:
             continue
         out.append(
-            capo_route53globalresolver.types.global_resolvers_item.deserialize_json(
+            capo_route53globalresolver.types.global_resolvers_item._deserialize_json(
                 item
             )
         )

@@ -14,13 +14,13 @@ class ErrorLogSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ErrorLogSettings) -> dict:
+def _serialize_json(value: ErrorLogSettings) -> dict:
     out: dict = {}
     out["enabled"] = value["enabled"]
     return out
 
 
-def deserialize_json(data: dict) -> ErrorLogSettings:
+def _deserialize_json(data: dict) -> ErrorLogSettings:
     out: ErrorLogSettings = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

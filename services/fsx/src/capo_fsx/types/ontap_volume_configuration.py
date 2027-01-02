@@ -74,13 +74,13 @@ class OntapVolumeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OntapVolumeConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> OntapVolumeConfiguration:
     out: OntapVolumeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("FlexCacheEndpointType") is not None:
         import capo_fsx.types.flex_cache_endpoint_type
 
         out["flex_cache_endpoint_type"] = (
-            capo_fsx.types.flex_cache_endpoint_type.deserialize_aws_json_1_1(
+            capo_fsx.types.flex_cache_endpoint_type._deserialize_aws_json_1_1(
                 data["FlexCacheEndpointType"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> OntapVolumeConfiguration:
     if data.get("SecurityStyle") is not None:
         import capo_fsx.types.security_style
 
-        out["security_style"] = capo_fsx.types.security_style.deserialize_aws_json_1_1(
+        out["security_style"] = capo_fsx.types.security_style._deserialize_aws_json_1_1(
             data["SecurityStyle"]
         )
     if data.get("SizeInMegabytes") is not None:
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> OntapVolumeConfiguration:
     if data.get("TieringPolicy") is not None:
         import capo_fsx.types.tiering_policy
 
-        out["tiering_policy"] = capo_fsx.types.tiering_policy.deserialize_aws_json_1_1(
+        out["tiering_policy"] = capo_fsx.types.tiering_policy._deserialize_aws_json_1_1(
             data["TieringPolicy"]
         )
     if data.get("UUID") is not None:
@@ -112,7 +112,7 @@ def deserialize_aws_json_1_1(data: dict) -> OntapVolumeConfiguration:
         import capo_fsx.types.ontap_volume_type
 
         out["ontap_volume_type"] = (
-            capo_fsx.types.ontap_volume_type.deserialize_aws_json_1_1(
+            capo_fsx.types.ontap_volume_type._deserialize_aws_json_1_1(
                 data["OntapVolumeType"]
             )
         )
@@ -124,21 +124,21 @@ def deserialize_aws_json_1_1(data: dict) -> OntapVolumeConfiguration:
         import capo_fsx.types.snaplock_configuration
 
         out["snaplock_configuration"] = (
-            capo_fsx.types.snaplock_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.snaplock_configuration._deserialize_aws_json_1_1(
                 data["SnaplockConfiguration"]
             )
         )
     if data.get("VolumeStyle") is not None:
         import capo_fsx.types.volume_style
 
-        out["volume_style"] = capo_fsx.types.volume_style.deserialize_aws_json_1_1(
+        out["volume_style"] = capo_fsx.types.volume_style._deserialize_aws_json_1_1(
             data["VolumeStyle"]
         )
     if data.get("AggregateConfiguration") is not None:
         import capo_fsx.types.aggregate_configuration
 
         out["aggregate_configuration"] = (
-            capo_fsx.types.aggregate_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.aggregate_configuration._deserialize_aws_json_1_1(
                 data["AggregateConfiguration"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_aws_json_1_1(data: dict) -> OntapVolumeConfiguration:
         import capo_fsx.types.clone_configuration
 
         out["clone_configuration"] = (
-            capo_fsx.types.clone_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.clone_configuration._deserialize_aws_json_1_1(
                 data["CloneConfiguration"]
             )
         )

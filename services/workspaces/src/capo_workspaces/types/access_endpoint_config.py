@@ -19,12 +19,12 @@ class AccessEndpointConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccessEndpointConfig) -> dict:
+def _serialize_aws_json_1_1(value: AccessEndpointConfig) -> dict:
     out: dict = {}
     import capo_workspaces.types.access_endpoint_list
 
     out["AccessEndpoints"] = (
-        capo_workspaces.types.access_endpoint_list.serialize_aws_json_1_1(
+        capo_workspaces.types.access_endpoint_list._serialize_aws_json_1_1(
             value["access_endpoints"]
         )
     )
@@ -32,20 +32,20 @@ def serialize_aws_json_1_1(value: AccessEndpointConfig) -> dict:
         import capo_workspaces.types.internet_fallback_protocol_list
 
         out["InternetFallbackProtocols"] = (
-            capo_workspaces.types.internet_fallback_protocol_list.serialize_aws_json_1_1(
+            capo_workspaces.types.internet_fallback_protocol_list._serialize_aws_json_1_1(
                 value["internet_fallback_protocols"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AccessEndpointConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AccessEndpointConfig:
     out: AccessEndpointConfig = {}  # type: ignore[typeddict-item]
     if data.get("AccessEndpoints") is not None:
         import capo_workspaces.types.access_endpoint_list
 
         out["access_endpoints"] = (
-            capo_workspaces.types.access_endpoint_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.access_endpoint_list._deserialize_aws_json_1_1(
                 data["AccessEndpoints"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> AccessEndpointConfig:
         import capo_workspaces.types.internet_fallback_protocol_list
 
         out["internet_fallback_protocols"] = (
-            capo_workspaces.types.internet_fallback_protocol_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.internet_fallback_protocol_list._deserialize_aws_json_1_1(
                 data["InternetFallbackProtocols"]
             )
         )
@@ -63,31 +63,31 @@ def deserialize_aws_json_1_1(data: dict) -> AccessEndpointConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccessEndpointConfig) -> dict:
+def _serialize_cbor(value: AccessEndpointConfig) -> dict:
     out: dict = {}
     import capo_workspaces.types.access_endpoint_list
 
-    out["AccessEndpoints"] = capo_workspaces.types.access_endpoint_list.serialize_cbor(
+    out["AccessEndpoints"] = capo_workspaces.types.access_endpoint_list._serialize_cbor(
         value["access_endpoints"]
     )
     if "internet_fallback_protocols" in value:
         import capo_workspaces.types.internet_fallback_protocol_list
 
         out["InternetFallbackProtocols"] = (
-            capo_workspaces.types.internet_fallback_protocol_list.serialize_cbor(
+            capo_workspaces.types.internet_fallback_protocol_list._serialize_cbor(
                 value["internet_fallback_protocols"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> AccessEndpointConfig:
+def _deserialize_cbor(data: dict) -> AccessEndpointConfig:
     out: AccessEndpointConfig = {}  # type: ignore[typeddict-item]
     if data.get("AccessEndpoints") is not None:
         import capo_workspaces.types.access_endpoint_list
 
         out["access_endpoints"] = (
-            capo_workspaces.types.access_endpoint_list.deserialize_cbor(
+            capo_workspaces.types.access_endpoint_list._deserialize_cbor(
                 data["AccessEndpoints"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_cbor(data: dict) -> AccessEndpointConfig:
         import capo_workspaces.types.internet_fallback_protocol_list
 
         out["internet_fallback_protocols"] = (
-            capo_workspaces.types.internet_fallback_protocol_list.deserialize_cbor(
+            capo_workspaces.types.internet_fallback_protocol_list._deserialize_cbor(
                 data["InternetFallbackProtocols"]
             )
         )

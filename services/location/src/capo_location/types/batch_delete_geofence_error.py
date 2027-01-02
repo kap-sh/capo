@@ -19,7 +19,7 @@ class BatchDeleteGeofenceError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDeleteGeofenceError:
+def _deserialize_json(data: dict) -> BatchDeleteGeofenceError:
     out: BatchDeleteGeofenceError = {}  # type: ignore[typeddict-item]
     if data.get("GeofenceId") is not None:
         out["geofence_id"] = data["GeofenceId"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> BatchDeleteGeofenceError:
     if data.get("Error") is not None:
         import capo_location.types.batch_item_error
 
-        out["error"] = capo_location.types.batch_item_error.deserialize_json(
+        out["error"] = capo_location.types.batch_item_error._deserialize_json(
             data["Error"]
         )
     else:

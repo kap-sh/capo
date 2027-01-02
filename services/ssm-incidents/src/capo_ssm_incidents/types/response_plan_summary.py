@@ -22,7 +22,7 @@ class ResponsePlanSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResponsePlanSummary:
+def _deserialize_json(data: dict) -> ResponsePlanSummary:
     out: ResponsePlanSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

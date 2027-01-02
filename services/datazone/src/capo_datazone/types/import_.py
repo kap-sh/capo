@@ -17,7 +17,7 @@ class Import(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Import:
+def _deserialize_json(data: dict) -> Import:
     out: Import = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> Import:
     return out
 
 
-def redact_sensitive(value: Import) -> dict[str, Any]:
+def _redact_sensitive(value: Import) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

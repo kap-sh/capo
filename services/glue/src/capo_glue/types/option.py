@@ -24,7 +24,7 @@ class Option(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Option) -> dict:
+def _serialize_aws_json_1_1(value: Option) -> dict:
     out: dict = {}
     if "value" in value:
         out["Value"] = value["value"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: Option) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Option:
+def _deserialize_aws_json_1_1(data: dict) -> Option:
     out: Option = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]

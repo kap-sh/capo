@@ -29,7 +29,7 @@ class ListJournalRecordsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListJournalRecordsRequest) -> dict:
+def _serialize_json(value: ListJournalRecordsRequest) -> dict:
     out: dict = {}
     out["executionId"] = value["execution_id"]
     if "limit" in value:
@@ -41,5 +41,7 @@ def serialize_json(value: ListJournalRecordsRequest) -> dict:
     if "order" in value:
         import capo_devops_agent.types.order_type
 
-        out["order"] = capo_devops_agent.types.order_type.serialize_json(value["order"])
+        out["order"] = capo_devops_agent.types.order_type._serialize_json(
+            value["order"]
+        )
     return out

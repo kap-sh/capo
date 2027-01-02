@@ -11,5 +11,5 @@ AdvancedPromptOptimizationJobIdentifiers: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdvancedPromptOptimizationJobIdentifiers) -> list:
+def _serialize_json(value: AdvancedPromptOptimizationJobIdentifiers) -> list:
     return list(value)

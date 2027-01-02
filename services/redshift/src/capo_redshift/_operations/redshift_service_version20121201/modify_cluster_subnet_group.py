@@ -41,27 +41,27 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ClusterSubnetGroupNotFoundFault":
-            raise capo_redshift.errors.cluster_subnet_group_not_found_fault.ClusterSubnetGroupNotFoundFault.from_query(
+            raise capo_redshift.errors.cluster_subnet_group_not_found_fault.ClusterSubnetGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "ClusterSubnetQuotaExceededFault":
-            raise capo_redshift.errors.cluster_subnet_quota_exceeded_fault.ClusterSubnetQuotaExceededFault.from_query(
+            raise capo_redshift.errors.cluster_subnet_quota_exceeded_fault.ClusterSubnetQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "DependentServiceRequestThrottlingFault":
-            raise capo_redshift.errors.dependent_service_request_throttling_fault.DependentServiceRequestThrottlingFault.from_query(
+            raise capo_redshift.errors.dependent_service_request_throttling_fault.DependentServiceRequestThrottlingFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidSubnet":
-            raise capo_redshift.errors.invalid_subnet.InvalidSubnet.from_query(
+            raise capo_redshift.errors.invalid_subnet.InvalidSubnet._from_query(
                 error_el, message, response=response
             )
         case "SubnetAlreadyInUse":
-            raise capo_redshift.errors.subnet_already_in_use.SubnetAlreadyInUse.from_query(
+            raise capo_redshift.errors.subnet_already_in_use.SubnetAlreadyInUse._from_query(
                 error_el, message, response=response
             )
         case "UnauthorizedOperation":
-            raise capo_redshift.errors.unauthorized_operation.UnauthorizedOperation.from_query(
+            raise capo_redshift.errors.unauthorized_operation.UnauthorizedOperation._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -73,7 +73,7 @@ def handle_response(
 ) -> capo_redshift.types.modify_cluster_subnet_group_result.ModifyClusterSubnetGroupResult:
     root = fromstring(response.read())
     result = root.find("ModifyClusterSubnetGroupResult")
-    out: capo_redshift.types.modify_cluster_subnet_group_result.ModifyClusterSubnetGroupResult = capo_redshift.types.modify_cluster_subnet_group_result.deserialize_query(
+    out: capo_redshift.types.modify_cluster_subnet_group_result.ModifyClusterSubnetGroupResult = capo_redshift.types.modify_cluster_subnet_group_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -84,7 +84,7 @@ async def async_handle_response(
 ) -> capo_redshift.types.modify_cluster_subnet_group_result.ModifyClusterSubnetGroupResult:
     root = fromstring(await response.aread())
     result = root.find("ModifyClusterSubnetGroupResult")
-    out: capo_redshift.types.modify_cluster_subnet_group_result.ModifyClusterSubnetGroupResult = capo_redshift.types.modify_cluster_subnet_group_result.deserialize_query(
+    out: capo_redshift.types.modify_cluster_subnet_group_result.ModifyClusterSubnetGroupResult = capo_redshift.types.modify_cluster_subnet_group_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -136,7 +136,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ModifyClusterSubnetGroup"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.modify_cluster_subnet_group_message.serialize_query(
+    capo_redshift.types.modify_cluster_subnet_group_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

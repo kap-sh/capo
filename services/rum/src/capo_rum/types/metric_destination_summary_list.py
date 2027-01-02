@@ -11,12 +11,12 @@ MetricDestinationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MetricDestinationSummaryList:
+def _deserialize_json(data: list) -> MetricDestinationSummaryList:
     import capo_rum.types.metric_destination_summary
 
     out: MetricDestinationSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_rum.types.metric_destination_summary.deserialize_json(item))
+        out.append(capo_rum.types.metric_destination_summary._deserialize_json(item))
     return out

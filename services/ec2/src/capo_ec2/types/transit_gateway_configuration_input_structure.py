@@ -26,7 +26,7 @@ class TransitGatewayConfigurationInputStructure(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: TransitGatewayConfigurationInputStructure,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -39,12 +39,12 @@ def serialize_ec2_query(
     if "availability_zones" in value:
         import capo_ec2.types.client_vpn_availability_zone_set
 
-        capo_ec2.types.client_vpn_availability_zone_set.serialize_ec2_query(
+        capo_ec2.types.client_vpn_availability_zone_set._serialize_ec2_query(
             value["availability_zones"], pairs, f"{key_prefix}AvailabilityZone"
         )
     if "availability_zone_ids" in value:
         import capo_ec2.types.client_vpn_availability_zone_id_set
 
-        capo_ec2.types.client_vpn_availability_zone_id_set.serialize_ec2_query(
+        capo_ec2.types.client_vpn_availability_zone_id_set._serialize_ec2_query(
             value["availability_zone_ids"], pairs, f"{key_prefix}AvailabilityZoneId"
         )

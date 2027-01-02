@@ -24,12 +24,12 @@ class DashboardSourceTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashboardSourceTemplate) -> dict:
+def _serialize_json(value: DashboardSourceTemplate) -> dict:
     out: dict = {}
     import capo_quicksight.types.data_set_reference_list
 
     out["DataSetReferences"] = (
-        capo_quicksight.types.data_set_reference_list.serialize_json(
+        capo_quicksight.types.data_set_reference_list._serialize_json(
             value["data_set_references"]
         )
     )
@@ -37,7 +37,7 @@ def serialize_json(value: DashboardSourceTemplate) -> dict:
         import capo_quicksight.types.topic_reference_list
 
         out["TopicReferences"] = (
-            capo_quicksight.types.topic_reference_list.serialize_json(
+            capo_quicksight.types.topic_reference_list._serialize_json(
                 value["topic_references"]
             )
         )

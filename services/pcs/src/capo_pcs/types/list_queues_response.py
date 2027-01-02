@@ -16,12 +16,12 @@ class ListQueuesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListQueuesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListQueuesResponse:
     out: ListQueuesResponse = {}  # type: ignore[typeddict-item]
     if data.get("queues") is not None:
         import capo_pcs.types.queue_list
 
-        out["queues"] = capo_pcs.types.queue_list.deserialize_aws_json_1_0(
+        out["queues"] = capo_pcs.types.queue_list._deserialize_aws_json_1_0(
             data["queues"]
         )
     else:

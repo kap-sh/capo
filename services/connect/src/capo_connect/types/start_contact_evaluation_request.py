@@ -36,7 +36,7 @@ class StartContactEvaluationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartContactEvaluationRequest) -> dict:
+def _serialize_json(value: StartContactEvaluationRequest) -> dict:
     out: dict = {}
     out["ContactId"] = value["contact_id"]
     out["EvaluationFormId"] = value["evaluation_form_id"]
@@ -44,7 +44,7 @@ def serialize_json(value: StartContactEvaluationRequest) -> dict:
         import capo_connect.types.evaluation_contact_participant
 
         out["ContactParticipant"] = (
-            capo_connect.types.evaluation_contact_participant.serialize_json(
+            capo_connect.types.evaluation_contact_participant._serialize_json(
                 value["contact_participant"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_json(value: StartContactEvaluationRequest) -> dict:
         import capo_connect.types.auto_evaluation_configuration
 
         out["AutoEvaluationConfiguration"] = (
-            capo_connect.types.auto_evaluation_configuration.serialize_json(
+            capo_connect.types.auto_evaluation_configuration._serialize_json(
                 value["auto_evaluation_configuration"]
             )
         )
@@ -61,5 +61,5 @@ def serialize_json(value: StartContactEvaluationRequest) -> dict:
     if "tags" in value:
         import capo_connect.types.tag_map
 
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_connect.types.tag_map._serialize_json(value["tags"])
     return out

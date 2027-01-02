@@ -9,9 +9,9 @@ AttributeValues: TypeAlias = list["capo_wafv2.types.attribute_value.AttributeVal
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttributeValues) -> list:
+def _serialize_aws_json_1_1(value: AttributeValues) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> AttributeValues:
+def _deserialize_aws_json_1_1(data: list) -> AttributeValues:
     return [item for item in data if item is not None]

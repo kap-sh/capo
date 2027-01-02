@@ -31,41 +31,41 @@ class GetPlanRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetPlanRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetPlanRequest) -> dict:
     out: dict = {}
     import capo_glue.types.mapping_list
 
-    out["Mapping"] = capo_glue.types.mapping_list.serialize_aws_json_1_1(
+    out["Mapping"] = capo_glue.types.mapping_list._serialize_aws_json_1_1(
         value["mapping"]
     )
     import capo_glue.types.catalog_entry
 
-    out["Source"] = capo_glue.types.catalog_entry.serialize_aws_json_1_1(
+    out["Source"] = capo_glue.types.catalog_entry._serialize_aws_json_1_1(
         value["source"]
     )
     if "sinks" in value:
         import capo_glue.types.catalog_entries
 
-        out["Sinks"] = capo_glue.types.catalog_entries.serialize_aws_json_1_1(
+        out["Sinks"] = capo_glue.types.catalog_entries._serialize_aws_json_1_1(
             value["sinks"]
         )
     if "location" in value:
         import capo_glue.types.location
 
-        out["Location"] = capo_glue.types.location.serialize_aws_json_1_1(
+        out["Location"] = capo_glue.types.location._serialize_aws_json_1_1(
             value["location"]
         )
     if "language" in value:
         import capo_glue.types.language
 
-        out["Language"] = capo_glue.types.language.serialize_aws_json_1_1(
+        out["Language"] = capo_glue.types.language._serialize_aws_json_1_1(
             value["language"]
         )
     if "additional_plan_options_map" in value:
         import capo_glue.types.additional_plan_options_map
 
         out["AdditionalPlanOptionsMap"] = (
-            capo_glue.types.additional_plan_options_map.serialize_aws_json_1_1(
+            capo_glue.types.additional_plan_options_map._serialize_aws_json_1_1(
                 value["additional_plan_options_map"]
             )
         )

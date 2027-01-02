@@ -17,12 +17,12 @@ class RouteFerryNotice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteFerryNotice:
+def _deserialize_json(data: dict) -> RouteFerryNotice:
     out: RouteFerryNotice = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         import capo_geo_routes.types.route_ferry_notice_code
 
-        out["code"] = capo_geo_routes.types.route_ferry_notice_code.deserialize_json(
+        out["code"] = capo_geo_routes.types.route_ferry_notice_code._deserialize_json(
             data["Code"]
         )
     else:
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> RouteFerryNotice:
     if data.get("Impact") is not None:
         import capo_geo_routes.types.route_notice_impact
 
-        out["impact"] = capo_geo_routes.types.route_notice_impact.deserialize_json(
+        out["impact"] = capo_geo_routes.types.route_notice_impact._deserialize_json(
             data["Impact"]
         )
     return out

@@ -110,11 +110,11 @@ class BrowserSettingsResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.create_browser_settings_request
 
-            return capo_workspaces_web.types.create_browser_settings_request.redact_sensitive(
+            return capo_workspaces_web.types.create_browser_settings_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateBrowserSettings", redact_input=_redact_input),
         )
@@ -180,11 +180,11 @@ class BrowserSettingsResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.get_browser_settings_response
 
-            return capo_workspaces_web.types.get_browser_settings_response.redact_sensitive(
+            return capo_workspaces_web.types.get_browser_settings_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetBrowserSettings", redact_output=_redact_output),
         )
@@ -251,7 +251,7 @@ class BrowserSettingsResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.update_browser_settings_request
 
-            return capo_workspaces_web.types.update_browser_settings_request.redact_sensitive(
+            return capo_workspaces_web.types.update_browser_settings_request._redact_sensitive(
                 input_
             )
 
@@ -260,11 +260,11 @@ class BrowserSettingsResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.update_browser_settings_response
 
-            return capo_workspaces_web.types.update_browser_settings_response.redact_sensitive(
+            return capo_workspaces_web.types.update_browser_settings_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateBrowserSettings",
@@ -325,7 +325,7 @@ class BrowserSettingsResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteBrowserSettings")
         )
         input_: capo_workspaces_web.types.delete_browser_settings_request.DeleteBrowserSettingsRequest = {
@@ -379,7 +379,7 @@ class BrowserSettingsResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListBrowserSettings")
         )
         input_: capo_workspaces_web.types.list_browser_settings_request.ListBrowserSettingsRequest = {}
@@ -463,11 +463,11 @@ class AsyncBrowserSettingsResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.create_browser_settings_request
 
-            return capo_workspaces_web.types.create_browser_settings_request.redact_sensitive(
+            return capo_workspaces_web.types.create_browser_settings_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateBrowserSettings", redact_input=_redact_input),
         )
@@ -534,11 +534,11 @@ class AsyncBrowserSettingsResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.get_browser_settings_response
 
-            return capo_workspaces_web.types.get_browser_settings_response.redact_sensitive(
+            return capo_workspaces_web.types.get_browser_settings_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetBrowserSettings", redact_output=_redact_output),
         )
@@ -606,7 +606,7 @@ class AsyncBrowserSettingsResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.update_browser_settings_request
 
-            return capo_workspaces_web.types.update_browser_settings_request.redact_sensitive(
+            return capo_workspaces_web.types.update_browser_settings_request._redact_sensitive(
                 input_
             )
 
@@ -615,11 +615,11 @@ class AsyncBrowserSettingsResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.update_browser_settings_response
 
-            return capo_workspaces_web.types.update_browser_settings_response.redact_sensitive(
+            return capo_workspaces_web.types.update_browser_settings_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateBrowserSettings",
@@ -681,7 +681,7 @@ class AsyncBrowserSettingsResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteBrowserSettings")
         )
         input_: capo_workspaces_web.types.delete_browser_settings_request.DeleteBrowserSettingsRequest = {
@@ -736,7 +736,7 @@ class AsyncBrowserSettingsResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListBrowserSettings")
         )
         input_: capo_workspaces_web.types.list_browser_settings_request.ListBrowserSettingsRequest = {}

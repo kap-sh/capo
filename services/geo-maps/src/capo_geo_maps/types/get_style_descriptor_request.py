@@ -44,12 +44,12 @@ class GetStyleDescriptorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetStyleDescriptorRequest) -> dict:
+def _serialize_json(value: GetStyleDescriptorRequest) -> dict:
     out: dict = {}
     return out
 
 
-def redact_sensitive(value: GetStyleDescriptorRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GetStyleDescriptorRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "political_view" in value:
         out["political_view"] = "*** Sensitive Data Redacted ***"

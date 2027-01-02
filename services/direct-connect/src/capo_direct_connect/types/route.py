@@ -42,7 +42,7 @@ class Route(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Route:
+def _deserialize_aws_json_1_1(data: dict) -> Route:
     out: Route = {}  # type: ignore[typeddict-item]
     if data.get("cidr") is not None:
         out["cidr"] = data["cidr"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> Route:
         import capo_direct_connect.types.route_direction
 
         out["route_direction"] = (
-            capo_direct_connect.types.route_direction.deserialize_aws_json_1_1(
+            capo_direct_connect.types.route_direction._deserialize_aws_json_1_1(
                 data["routeDirection"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> Route:
         import capo_direct_connect.types.address_family
 
         out["address_family"] = (
-            capo_direct_connect.types.address_family.deserialize_aws_json_1_1(
+            capo_direct_connect.types.address_family._deserialize_aws_json_1_1(
                 data["addressFamily"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> Route:
         import capo_direct_connect.types.as_path_segment_list
 
         out["as_path"] = (
-            capo_direct_connect.types.as_path_segment_list.deserialize_aws_json_1_1(
+            capo_direct_connect.types.as_path_segment_list._deserialize_aws_json_1_1(
                 data["asPath"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> Route:
         import capo_direct_connect.types.community_list
 
         out["communities"] = (
-            capo_direct_connect.types.community_list.deserialize_aws_json_1_1(
+            capo_direct_connect.types.community_list._deserialize_aws_json_1_1(
                 data["communities"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> Route:
         import capo_direct_connect.types.route_installed_at
 
         out["route_installed_at"] = (
-            capo_direct_connect.types.route_installed_at.deserialize_aws_json_1_1(
+            capo_direct_connect.types.route_installed_at._deserialize_aws_json_1_1(
                 data["routeInstalledAt"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> Route:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Route:
+def _deserialize_cbor(data: dict) -> Route:
     out: Route = {}  # type: ignore[typeddict-item]
     if data.get("cidr") is not None:
         out["cidr"] = data["cidr"]
@@ -100,7 +100,7 @@ def deserialize_cbor(data: dict) -> Route:
         import capo_direct_connect.types.route_direction
 
         out["route_direction"] = (
-            capo_direct_connect.types.route_direction.deserialize_cbor(
+            capo_direct_connect.types.route_direction._deserialize_cbor(
                 data["routeDirection"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_cbor(data: dict) -> Route:
         import capo_direct_connect.types.address_family
 
         out["address_family"] = (
-            capo_direct_connect.types.address_family.deserialize_cbor(
+            capo_direct_connect.types.address_family._deserialize_cbor(
                 data["addressFamily"]
             )
         )
@@ -116,14 +116,14 @@ def deserialize_cbor(data: dict) -> Route:
         import capo_direct_connect.types.as_path_segment_list
 
         out["as_path"] = (
-            capo_direct_connect.types.as_path_segment_list.deserialize_cbor(
+            capo_direct_connect.types.as_path_segment_list._deserialize_cbor(
                 data["asPath"]
             )
         )
     if data.get("communities") is not None:
         import capo_direct_connect.types.community_list
 
-        out["communities"] = capo_direct_connect.types.community_list.deserialize_cbor(
+        out["communities"] = capo_direct_connect.types.community_list._deserialize_cbor(
             data["communities"]
         )
     if data.get("awsLogicalDeviceId") is not None:
@@ -132,7 +132,7 @@ def deserialize_cbor(data: dict) -> Route:
         import capo_direct_connect.types.route_installed_at
 
         out["route_installed_at"] = (
-            capo_direct_connect.types.route_installed_at.deserialize_cbor(
+            capo_direct_connect.types.route_installed_at._deserialize_cbor(
                 data["routeInstalledAt"]
             )
         )

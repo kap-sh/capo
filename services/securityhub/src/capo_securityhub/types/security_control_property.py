@@ -6,5 +6,5 @@ SecurityControlProperty: TypeAlias = Literal["Parameters",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SecurityControlProperty:
+def _deserialize_json(data: str) -> SecurityControlProperty:
     return cast(SecurityControlProperty, data)

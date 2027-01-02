@@ -17,7 +17,7 @@ class Content(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Content) -> dict:
+def _serialize_json(value: Content) -> dict:
     out: dict = {}
     out["Data"] = value["data"]
     if "charset" in value:

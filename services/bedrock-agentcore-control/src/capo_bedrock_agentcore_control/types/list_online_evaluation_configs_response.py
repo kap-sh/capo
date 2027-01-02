@@ -16,13 +16,13 @@ class ListOnlineEvaluationConfigsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListOnlineEvaluationConfigsResponse:
+def _deserialize_json(data: dict) -> ListOnlineEvaluationConfigsResponse:
     out: ListOnlineEvaluationConfigsResponse = {}  # type: ignore[typeddict-item]
     if data.get("onlineEvaluationConfigs") is not None:
         import capo_bedrock_agentcore_control.types.online_evaluation_config_summary_list
 
         out["online_evaluation_configs"] = (
-            capo_bedrock_agentcore_control.types.online_evaluation_config_summary_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.online_evaluation_config_summary_list._deserialize_json(
                 data["onlineEvaluationConfigs"]
             )
         )
@@ -33,13 +33,13 @@ def deserialize_json(data: dict) -> ListOnlineEvaluationConfigsResponse:
     return out
 
 
-def redact_sensitive(value: ListOnlineEvaluationConfigsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListOnlineEvaluationConfigsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "online_evaluation_configs" in value:
         import capo_bedrock_agentcore_control.types.online_evaluation_config_summary_list
 
         out["online_evaluation_configs"] = (
-            capo_bedrock_agentcore_control.types.online_evaluation_config_summary_list.redact_sensitive(
+            capo_bedrock_agentcore_control.types.online_evaluation_config_summary_list._redact_sensitive(
                 value["online_evaluation_configs"]
             )
         )

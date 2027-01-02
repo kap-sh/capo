@@ -9,9 +9,9 @@ PolicyLanguageValues: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyLanguageValues) -> str:
+def _serialize_json(value: PolicyLanguageValues) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PolicyLanguageValues:
+def _deserialize_json(data: str) -> PolicyLanguageValues:
     return cast(PolicyLanguageValues, data)

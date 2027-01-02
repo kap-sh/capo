@@ -23,7 +23,7 @@ class PendingCreateStandbyWorkspacesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PendingCreateStandbyWorkspacesRequest:
+def _deserialize_aws_json_1_1(data: dict) -> PendingCreateStandbyWorkspacesRequest:
     out: PendingCreateStandbyWorkspacesRequest = {}  # type: ignore[typeddict-item]
     if data.get("UserName") is not None:
         out["user_name"] = data["UserName"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> PendingCreateStandbyWorkspacesReques
     if data.get("State") is not None:
         import capo_workspaces.types.workspace_state
 
-        out["state"] = capo_workspaces.types.workspace_state.deserialize_aws_json_1_1(
+        out["state"] = capo_workspaces.types.workspace_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("WorkspaceId") is not None:
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> PendingCreateStandbyWorkspacesReques
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PendingCreateStandbyWorkspacesRequest:
+def _deserialize_cbor(data: dict) -> PendingCreateStandbyWorkspacesRequest:
     out: PendingCreateStandbyWorkspacesRequest = {}  # type: ignore[typeddict-item]
     if data.get("UserName") is not None:
         out["user_name"] = data["UserName"]
@@ -50,7 +50,7 @@ def deserialize_cbor(data: dict) -> PendingCreateStandbyWorkspacesRequest:
     if data.get("State") is not None:
         import capo_workspaces.types.workspace_state
 
-        out["state"] = capo_workspaces.types.workspace_state.deserialize_cbor(
+        out["state"] = capo_workspaces.types.workspace_state._deserialize_cbor(
             data["State"]
         )
     if data.get("WorkspaceId") is not None:

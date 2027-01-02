@@ -43,34 +43,34 @@ class ListIntentMetricsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIntentMetricsRequest) -> dict:
+def _serialize_json(value: ListIntentMetricsRequest) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.timestamp
 
-    out["startDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
+    out["startDateTime"] = capo_lex_models_v2.types.timestamp._serialize_json(
         value["start_date_time"]
     )
     import capo_lex_models_v2.types.timestamp
 
-    out["endDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
+    out["endDateTime"] = capo_lex_models_v2.types.timestamp._serialize_json(
         value["end_date_time"]
     )
     import capo_lex_models_v2.types.analytics_intent_metrics
 
-    out["metrics"] = capo_lex_models_v2.types.analytics_intent_metrics.serialize_json(
+    out["metrics"] = capo_lex_models_v2.types.analytics_intent_metrics._serialize_json(
         value["metrics"]
     )
     if "bin_by" in value:
         import capo_lex_models_v2.types.analytics_bin_by_list
 
-        out["binBy"] = capo_lex_models_v2.types.analytics_bin_by_list.serialize_json(
+        out["binBy"] = capo_lex_models_v2.types.analytics_bin_by_list._serialize_json(
             value["bin_by"]
         )
     if "group_by" in value:
         import capo_lex_models_v2.types.analytics_intent_group_by_list
 
         out["groupBy"] = (
-            capo_lex_models_v2.types.analytics_intent_group_by_list.serialize_json(
+            capo_lex_models_v2.types.analytics_intent_group_by_list._serialize_json(
                 value["group_by"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_json(value: ListIntentMetricsRequest) -> dict:
         import capo_lex_models_v2.types.analytics_intent_filters
 
         out["filters"] = (
-            capo_lex_models_v2.types.analytics_intent_filters.serialize_json(
+            capo_lex_models_v2.types.analytics_intent_filters._serialize_json(
                 value["filters"]
             )
         )

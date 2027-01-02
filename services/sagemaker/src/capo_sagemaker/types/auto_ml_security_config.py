@@ -22,7 +22,7 @@ class AutoMLSecurityConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoMLSecurityConfig) -> dict:
+def _serialize_aws_json_1_1(value: AutoMLSecurityConfig) -> dict:
     out: dict = {}
     if "volume_kms_key_id" in value:
         out["VolumeKmsKeyId"] = value["volume_kms_key_id"]
@@ -33,13 +33,13 @@ def serialize_aws_json_1_1(value: AutoMLSecurityConfig) -> dict:
     if "vpc_config" in value:
         import capo_sagemaker.types.vpc_config
 
-        out["VpcConfig"] = capo_sagemaker.types.vpc_config.serialize_aws_json_1_1(
+        out["VpcConfig"] = capo_sagemaker.types.vpc_config._serialize_aws_json_1_1(
             value["vpc_config"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AutoMLSecurityConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AutoMLSecurityConfig:
     out: AutoMLSecurityConfig = {}  # type: ignore[typeddict-item]
     if data.get("VolumeKmsKeyId") is not None:
         out["volume_kms_key_id"] = data["VolumeKmsKeyId"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutoMLSecurityConfig:
     if data.get("VpcConfig") is not None:
         import capo_sagemaker.types.vpc_config
 
-        out["vpc_config"] = capo_sagemaker.types.vpc_config.deserialize_aws_json_1_1(
+        out["vpc_config"] = capo_sagemaker.types.vpc_config._deserialize_aws_json_1_1(
             data["VpcConfig"]
         )
     return out

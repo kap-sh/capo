@@ -19,13 +19,13 @@ class CreateInputSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateInputSourceRequest) -> dict:
+def _serialize_json(value: CreateInputSourceRequest) -> dict:
     out: dict = {}
     out["serviceArn"] = value["service_arn"]
     import capo_resiliencehubv2.types.resource_configuration
 
     out["resourceConfiguration"] = (
-        capo_resiliencehubv2.types.resource_configuration.serialize_json(
+        capo_resiliencehubv2.types.resource_configuration._serialize_json(
             value["resource_configuration"]
         )
     )
@@ -34,13 +34,13 @@ def serialize_json(value: CreateInputSourceRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateInputSourceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateInputSourceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "resource_configuration" in value:
         import capo_resiliencehubv2.types.resource_configuration
 
         out["resource_configuration"] = (
-            capo_resiliencehubv2.types.resource_configuration.redact_sensitive(
+            capo_resiliencehubv2.types.resource_configuration._redact_sensitive(
                 value["resource_configuration"]
             )
         )

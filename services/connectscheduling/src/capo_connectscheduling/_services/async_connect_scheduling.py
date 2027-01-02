@@ -137,7 +137,7 @@ class AsyncConnectSchedulingClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncConnectSchedulingClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -236,12 +236,12 @@ class AsyncConnectSchedulingClient:
             import capo_connectscheduling.types.approve_time_off_request
 
             return (
-                capo_connectscheduling.types.approve_time_off_request.redact_sensitive(
+                capo_connectscheduling.types.approve_time_off_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ApproveTimeOff", redact_input=_redact_input),
         )
@@ -319,12 +319,12 @@ class AsyncConnectSchedulingClient:
             import capo_connectscheduling.types.cancel_time_off_request
 
             return (
-                capo_connectscheduling.types.cancel_time_off_request.redact_sensitive(
+                capo_connectscheduling.types.cancel_time_off_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CancelTimeOff", redact_input=_redact_input),
         )
@@ -415,12 +415,12 @@ class AsyncConnectSchedulingClient:
             import capo_connectscheduling.types.create_time_off_request
 
             return (
-                capo_connectscheduling.types.create_time_off_request.redact_sensitive(
+                capo_connectscheduling.types.create_time_off_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateTimeOff", redact_input=_redact_input),
         )
@@ -498,11 +498,11 @@ class AsyncConnectSchedulingClient:
         ) -> dict[str, Any]:
             import capo_connectscheduling.types.get_time_off_response
 
-            return capo_connectscheduling.types.get_time_off_response.redact_sensitive(
+            return capo_connectscheduling.types.get_time_off_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetTimeOff", redact_output=_redact_output),
         )
@@ -568,7 +568,7 @@ class AsyncConnectSchedulingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutTimeOffBalance")
         )
         input_: capo_connectscheduling.types.put_time_off_balance_request.PutTimeOffBalanceRequest = {
@@ -642,12 +642,12 @@ class AsyncConnectSchedulingClient:
             import capo_connectscheduling.types.reject_time_off_request
 
             return (
-                capo_connectscheduling.types.reject_time_off_request.redact_sensitive(
+                capo_connectscheduling.types.reject_time_off_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RejectTimeOff", redact_input=_redact_input),
         )

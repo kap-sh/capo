@@ -30,7 +30,7 @@ class ListBusinessSupportAccountChargesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListBusinessSupportAccountChargesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListBusinessSupportAccountChargesResponse:
     out: ListBusinessSupportAccountChargesResponse = {}  # type: ignore[typeddict-item]
     if data.get("billingMonth") is not None:
         out["billing_month"] = data["billingMonth"]
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListBusinessSupportAccountChargesRes
         import capo_billing.types.business_support_account_charge_list
 
         out["account_charges"] = (
-            capo_billing.types.business_support_account_charge_list.deserialize_aws_json_1_0(
+            capo_billing.types.business_support_account_charge_list._deserialize_aws_json_1_0(
                 data["accountCharges"]
             )
         )

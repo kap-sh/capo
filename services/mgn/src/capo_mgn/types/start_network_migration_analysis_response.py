@@ -14,7 +14,7 @@ class StartNetworkMigrationAnalysisResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartNetworkMigrationAnalysisResponse:
+def _deserialize_json(data: dict) -> StartNetworkMigrationAnalysisResponse:
     out: StartNetworkMigrationAnalysisResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobID") is not None:
         out["job_id"] = data["jobID"]

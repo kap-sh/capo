@@ -61,7 +61,7 @@ class Finding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Finding:
+def _deserialize_json(data: dict) -> Finding:
     out: Finding = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -70,14 +70,14 @@ def deserialize_json(data: dict) -> Finding:
     if data.get("category") is not None:
         import capo_macie2.types.finding_category
 
-        out["category"] = capo_macie2.types.finding_category.deserialize_json(
+        out["category"] = capo_macie2.types.finding_category._deserialize_json(
             data["category"]
         )
     if data.get("classificationDetails") is not None:
         import capo_macie2.types.classification_details
 
         out["classification_details"] = (
-            capo_macie2.types.classification_details.deserialize_json(
+            capo_macie2.types.classification_details._deserialize_json(
                 data["classificationDetails"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> Finding:
     if data.get("createdAt") is not None:
         import capo_macie2.types.__timestamp_iso8601
 
-        out["created_at"] = capo_macie2.types.__timestamp_iso8601.deserialize_json(
+        out["created_at"] = capo_macie2.types.__timestamp_iso8601._deserialize_json(
             data["createdAt"]
         )
     if data.get("description") is not None:
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> Finding:
     if data.get("policyDetails") is not None:
         import capo_macie2.types.policy_details
 
-        out["policy_details"] = capo_macie2.types.policy_details.deserialize_json(
+        out["policy_details"] = capo_macie2.types.policy_details._deserialize_json(
             data["policyDetails"]
         )
     if data.get("region") is not None:
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> Finding:
         import capo_macie2.types.resources_affected
 
         out["resources_affected"] = (
-            capo_macie2.types.resources_affected.deserialize_json(
+            capo_macie2.types.resources_affected._deserialize_json(
                 data["resourcesAffected"]
             )
         )
@@ -118,17 +118,17 @@ def deserialize_json(data: dict) -> Finding:
     if data.get("severity") is not None:
         import capo_macie2.types.severity
 
-        out["severity"] = capo_macie2.types.severity.deserialize_json(data["severity"])
+        out["severity"] = capo_macie2.types.severity._deserialize_json(data["severity"])
     if data.get("title") is not None:
         out["title"] = data["title"]
     if data.get("type") is not None:
         import capo_macie2.types.finding_type
 
-        out["type"] = capo_macie2.types.finding_type.deserialize_json(data["type"])
+        out["type"] = capo_macie2.types.finding_type._deserialize_json(data["type"])
     if data.get("updatedAt") is not None:
         import capo_macie2.types.__timestamp_iso8601
 
-        out["updated_at"] = capo_macie2.types.__timestamp_iso8601.deserialize_json(
+        out["updated_at"] = capo_macie2.types.__timestamp_iso8601._deserialize_json(
             data["updatedAt"]
         )
     return out

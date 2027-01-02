@@ -11,7 +11,7 @@ __listOfProductRestEndpointPageSummaryNoBody: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfProductRestEndpointPageSummaryNoBody:
+def _deserialize_json(data: list) -> __listOfProductRestEndpointPageSummaryNoBody:
     import capo_apigatewayv2.types.product_rest_endpoint_page_summary_no_body
 
     out: __listOfProductRestEndpointPageSummaryNoBody = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> __listOfProductRestEndpointPageSummaryNoBody
         if item is None:
             continue
         out.append(
-            capo_apigatewayv2.types.product_rest_endpoint_page_summary_no_body.deserialize_json(
+            capo_apigatewayv2.types.product_rest_endpoint_page_summary_no_body._deserialize_json(
                 item
             )
         )

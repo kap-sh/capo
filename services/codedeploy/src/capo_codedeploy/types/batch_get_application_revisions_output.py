@@ -22,7 +22,7 @@ class BatchGetApplicationRevisionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchGetApplicationRevisionsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> BatchGetApplicationRevisionsOutput:
     out: BatchGetApplicationRevisionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("applicationName") is not None:
         out["application_name"] = data["applicationName"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetApplicationRevisionsOutput:
         import capo_codedeploy.types.revision_info_list
 
         out["revisions"] = (
-            capo_codedeploy.types.revision_info_list.deserialize_aws_json_1_1(
+            capo_codedeploy.types.revision_info_list._deserialize_aws_json_1_1(
                 data["revisions"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetApplicationRevisionsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchGetApplicationRevisionsOutput:
+def _deserialize_cbor(data: dict) -> BatchGetApplicationRevisionsOutput:
     out: BatchGetApplicationRevisionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("applicationName") is not None:
         out["application_name"] = data["applicationName"]
@@ -49,7 +49,7 @@ def deserialize_cbor(data: dict) -> BatchGetApplicationRevisionsOutput:
     if data.get("revisions") is not None:
         import capo_codedeploy.types.revision_info_list
 
-        out["revisions"] = capo_codedeploy.types.revision_info_list.deserialize_cbor(
+        out["revisions"] = capo_codedeploy.types.revision_info_list._deserialize_cbor(
             data["revisions"]
         )
     return out

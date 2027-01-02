@@ -9,7 +9,7 @@ class GetRecommendationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetRecommendationRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetRecommendationRequest) -> dict:
     out: dict = {}
     out["recommendationId"] = value["recommendation_id"]
     return out

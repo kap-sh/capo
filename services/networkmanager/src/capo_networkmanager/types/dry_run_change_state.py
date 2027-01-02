@@ -11,9 +11,9 @@ DryRunChangeState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DryRunChangeState) -> str:
+def _serialize_json(value: DryRunChangeState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DryRunChangeState:
+def _deserialize_json(data: str) -> DryRunChangeState:
     return cast(DryRunChangeState, data)

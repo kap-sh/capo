@@ -19,21 +19,23 @@ class Permission(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Permission) -> dict:
+def _serialize_json(value: Permission) -> dict:
     out: dict = {}
     import capo_quicksight.types.actions_list
 
-    out["Actions"] = capo_quicksight.types.actions_list.serialize_json(value["actions"])
+    out["Actions"] = capo_quicksight.types.actions_list._serialize_json(
+        value["actions"]
+    )
     out["Principal"] = value["principal"]
     return out
 
 
-def deserialize_json(data: dict) -> Permission:
+def _deserialize_json(data: dict) -> Permission:
     out: Permission = {}  # type: ignore[typeddict-item]
     if data.get("Actions") is not None:
         import capo_quicksight.types.actions_list
 
-        out["actions"] = capo_quicksight.types.actions_list.deserialize_json(
+        out["actions"] = capo_quicksight.types.actions_list._deserialize_json(
             data["Actions"]
         )
     else:

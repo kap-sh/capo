@@ -17,12 +17,12 @@ class ListTasksResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListTasksResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListTasksResponse:
     out: ListTasksResponse = {}  # type: ignore[typeddict-item]
     if data.get("Tasks") is not None:
         import capo_datasync.types.task_list
 
-        out["tasks"] = capo_datasync.types.task_list.deserialize_aws_json_1_1(
+        out["tasks"] = capo_datasync.types.task_list._deserialize_aws_json_1_1(
             data["Tasks"]
         )
     if data.get("NextToken") is not None:
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListTasksResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListTasksResponse:
+def _deserialize_cbor(data: dict) -> ListTasksResponse:
     out: ListTasksResponse = {}  # type: ignore[typeddict-item]
     if data.get("Tasks") is not None:
         import capo_datasync.types.task_list
 
-        out["tasks"] = capo_datasync.types.task_list.deserialize_cbor(data["Tasks"])
+        out["tasks"] = capo_datasync.types.task_list._deserialize_cbor(data["Tasks"])
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     return out

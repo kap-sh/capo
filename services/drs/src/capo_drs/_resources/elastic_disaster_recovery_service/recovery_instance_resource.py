@@ -94,11 +94,13 @@ class RecoveryInstanceResource:
         ) -> dict[str, Any]:
             import capo_drs.types.describe_recovery_instances_response
 
-            return capo_drs.types.describe_recovery_instances_response.redact_sensitive(
-                output
+            return (
+                capo_drs.types.describe_recovery_instances_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribeRecoveryInstances", redact_output=_redact_output),
         )
@@ -150,7 +152,7 @@ class RecoveryInstanceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRecoveryInstance")
         )
         input_: capo_drs.types.delete_recovery_instance_request.DeleteRecoveryInstanceRequest = {
@@ -198,7 +200,7 @@ class RecoveryInstanceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisconnectRecoveryInstance")
         )
         input_: capo_drs.types.disconnect_recovery_instance_request.DisconnectRecoveryInstanceRequest = {
@@ -246,7 +248,7 @@ class RecoveryInstanceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetFailbackReplicationConfiguration")
         )
         input_: capo_drs.types.get_failback_replication_configuration_request.GetFailbackReplicationConfigurationRequest = {
@@ -297,7 +299,7 @@ class RecoveryInstanceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ReverseReplication")
         )
         input_: capo_drs.types.reverse_replication_request.ReverseReplicationRequest = {
@@ -343,7 +345,7 @@ class RecoveryInstanceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopFailback")
         )
         input_: capo_drs.types.stop_failback_request.StopFailbackRequest = {
@@ -402,7 +404,7 @@ class RecoveryInstanceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateFailbackReplicationConfiguration")
         )
         input_: capo_drs.types.update_failback_replication_configuration_request.UpdateFailbackReplicationConfigurationRequest = {
@@ -467,18 +469,20 @@ class RecoveryInstanceResource:
         ) -> dict[str, Any]:
             import capo_drs.types.start_failback_launch_request
 
-            return capo_drs.types.start_failback_launch_request.redact_sensitive(input_)
+            return capo_drs.types.start_failback_launch_request._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_drs.types.start_failback_launch_response.StartFailbackLaunchResponse",
         ) -> dict[str, Any]:
             import capo_drs.types.start_failback_launch_response
 
-            return capo_drs.types.start_failback_launch_response.redact_sensitive(
+            return capo_drs.types.start_failback_launch_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartFailbackLaunch",
@@ -540,12 +544,12 @@ class RecoveryInstanceResource:
             import capo_drs.types.terminate_recovery_instances_response
 
             return (
-                capo_drs.types.terminate_recovery_instances_response.redact_sensitive(
+                capo_drs.types.terminate_recovery_instances_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "TerminateRecoveryInstances", redact_output=_redact_output
@@ -615,11 +619,13 @@ class AsyncRecoveryInstanceResource:
         ) -> dict[str, Any]:
             import capo_drs.types.describe_recovery_instances_response
 
-            return capo_drs.types.describe_recovery_instances_response.redact_sensitive(
-                output
+            return (
+                capo_drs.types.describe_recovery_instances_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribeRecoveryInstances", redact_output=_redact_output),
         )
@@ -672,7 +678,7 @@ class AsyncRecoveryInstanceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRecoveryInstance")
         )
         input_: capo_drs.types.delete_recovery_instance_request.DeleteRecoveryInstanceRequest = {
@@ -721,7 +727,7 @@ class AsyncRecoveryInstanceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisconnectRecoveryInstance")
         )
         input_: capo_drs.types.disconnect_recovery_instance_request.DisconnectRecoveryInstanceRequest = {
@@ -770,7 +776,7 @@ class AsyncRecoveryInstanceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetFailbackReplicationConfiguration")
         )
         input_: capo_drs.types.get_failback_replication_configuration_request.GetFailbackReplicationConfigurationRequest = {
@@ -822,7 +828,7 @@ class AsyncRecoveryInstanceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ReverseReplication")
         )
         input_: capo_drs.types.reverse_replication_request.ReverseReplicationRequest = {
@@ -869,7 +875,7 @@ class AsyncRecoveryInstanceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopFailback")
         )
         input_: capo_drs.types.stop_failback_request.StopFailbackRequest = {
@@ -929,7 +935,7 @@ class AsyncRecoveryInstanceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateFailbackReplicationConfiguration")
         )
         input_: capo_drs.types.update_failback_replication_configuration_request.UpdateFailbackReplicationConfigurationRequest = {
@@ -995,18 +1001,20 @@ class AsyncRecoveryInstanceResource:
         ) -> dict[str, Any]:
             import capo_drs.types.start_failback_launch_request
 
-            return capo_drs.types.start_failback_launch_request.redact_sensitive(input_)
+            return capo_drs.types.start_failback_launch_request._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_drs.types.start_failback_launch_response.StartFailbackLaunchResponse",
         ) -> dict[str, Any]:
             import capo_drs.types.start_failback_launch_response
 
-            return capo_drs.types.start_failback_launch_response.redact_sensitive(
+            return capo_drs.types.start_failback_launch_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartFailbackLaunch",
@@ -1069,12 +1077,12 @@ class AsyncRecoveryInstanceResource:
             import capo_drs.types.terminate_recovery_instances_response
 
             return (
-                capo_drs.types.terminate_recovery_instances_response.redact_sensitive(
+                capo_drs.types.terminate_recovery_instances_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "TerminateRecoveryInstances", redact_output=_redact_output

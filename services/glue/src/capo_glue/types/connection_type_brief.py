@@ -37,13 +37,13 @@ class ConnectionTypeBrief(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConnectionTypeBrief:
+def _deserialize_aws_json_1_1(data: dict) -> ConnectionTypeBrief:
     out: ConnectionTypeBrief = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionType") is not None:
         import capo_glue.types.connection_type
 
         out["connection_type"] = (
-            capo_glue.types.connection_type.deserialize_aws_json_1_1(
+            capo_glue.types.connection_type._deserialize_aws_json_1_1(
                 data["ConnectionType"]
             )
         )
@@ -56,13 +56,13 @@ def deserialize_aws_json_1_1(data: dict) -> ConnectionTypeBrief:
     if data.get("Categories") is not None:
         import capo_glue.types.list_of_string
 
-        out["categories"] = capo_glue.types.list_of_string.deserialize_aws_json_1_1(
+        out["categories"] = capo_glue.types.list_of_string._deserialize_aws_json_1_1(
             data["Categories"]
         )
     if data.get("Capabilities") is not None:
         import capo_glue.types.capabilities
 
-        out["capabilities"] = capo_glue.types.capabilities.deserialize_aws_json_1_1(
+        out["capabilities"] = capo_glue.types.capabilities._deserialize_aws_json_1_1(
             data["Capabilities"]
         )
     if data.get("LogoUrl") is not None:
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConnectionTypeBrief:
         import capo_glue.types.connection_type_variant_list
 
         out["connection_type_variants"] = (
-            capo_glue.types.connection_type_variant_list.deserialize_aws_json_1_1(
+            capo_glue.types.connection_type_variant_list._deserialize_aws_json_1_1(
                 data["ConnectionTypeVariants"]
             )
         )

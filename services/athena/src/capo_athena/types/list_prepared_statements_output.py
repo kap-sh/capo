@@ -19,13 +19,13 @@ class ListPreparedStatementsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPreparedStatementsOutput:
+def _deserialize_json(data: dict) -> ListPreparedStatementsOutput:
     out: ListPreparedStatementsOutput = {}  # type: ignore[typeddict-item]
     if data.get("PreparedStatements") is not None:
         import capo_athena.types.prepared_statements_list
 
         out["prepared_statements"] = (
-            capo_athena.types.prepared_statements_list.deserialize_json(
+            capo_athena.types.prepared_statements_list._deserialize_json(
                 data["PreparedStatements"]
             )
         )

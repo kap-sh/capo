@@ -24,42 +24,42 @@ class CaptionSelector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaptionSelector) -> dict:
+def _serialize_json(value: CaptionSelector) -> dict:
     out: dict = {}
     if "custom_language_code" in value:
         out["customLanguageCode"] = value["custom_language_code"]
     if "language_code" in value:
         import capo_mediaconvert.types.language_code
 
-        out["languageCode"] = capo_mediaconvert.types.language_code.serialize_json(
+        out["languageCode"] = capo_mediaconvert.types.language_code._serialize_json(
             value["language_code"]
         )
     if "source_settings" in value:
         import capo_mediaconvert.types.caption_source_settings
 
         out["sourceSettings"] = (
-            capo_mediaconvert.types.caption_source_settings.serialize_json(
+            capo_mediaconvert.types.caption_source_settings._serialize_json(
                 value["source_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CaptionSelector:
+def _deserialize_json(data: dict) -> CaptionSelector:
     out: CaptionSelector = {}  # type: ignore[typeddict-item]
     if data.get("customLanguageCode") is not None:
         out["custom_language_code"] = data["customLanguageCode"]
     if data.get("languageCode") is not None:
         import capo_mediaconvert.types.language_code
 
-        out["language_code"] = capo_mediaconvert.types.language_code.deserialize_json(
+        out["language_code"] = capo_mediaconvert.types.language_code._deserialize_json(
             data["languageCode"]
         )
     if data.get("sourceSettings") is not None:
         import capo_mediaconvert.types.caption_source_settings
 
         out["source_settings"] = (
-            capo_mediaconvert.types.caption_source_settings.deserialize_json(
+            capo_mediaconvert.types.caption_source_settings._deserialize_json(
                 data["sourceSettings"]
             )
         )

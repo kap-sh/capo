@@ -9,5 +9,5 @@ GuadrailAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> GuadrailAction:
+def _deserialize_json(data: str) -> GuadrailAction:
     return cast(GuadrailAction, data)

@@ -16,14 +16,14 @@ class AutoPidMapConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoPidMapConfiguration) -> dict:
+def _serialize_json(value: AutoPidMapConfiguration) -> dict:
     out: dict = {}
     out["startPid"] = value["start_pid"]
     out["pidsPerProgram"] = value["pids_per_program"]
     return out
 
 
-def deserialize_json(data: dict) -> AutoPidMapConfiguration:
+def _deserialize_json(data: dict) -> AutoPidMapConfiguration:
     out: AutoPidMapConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("startPid") is not None:
         out["start_pid"] = data["startPid"]

@@ -25,7 +25,7 @@ class TextInferenceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextInferenceConfig) -> dict:
+def _serialize_json(value: TextInferenceConfig) -> dict:
     out: dict = {}
     if "temperature" in value:
         out["temperature"] = (
@@ -52,13 +52,13 @@ def serialize_json(value: TextInferenceConfig) -> dict:
     if "stop_sequences" in value:
         import capo_bedrock.types.rag_stop_sequences
 
-        out["stopSequences"] = capo_bedrock.types.rag_stop_sequences.serialize_json(
+        out["stopSequences"] = capo_bedrock.types.rag_stop_sequences._serialize_json(
             value["stop_sequences"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TextInferenceConfig:
+def _deserialize_json(data: dict) -> TextInferenceConfig:
     out: TextInferenceConfig = {}  # type: ignore[typeddict-item]
     if data.get("temperature") is not None:
         out["temperature"] = float(data["temperature"])
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> TextInferenceConfig:
     if data.get("stopSequences") is not None:
         import capo_bedrock.types.rag_stop_sequences
 
-        out["stop_sequences"] = capo_bedrock.types.rag_stop_sequences.deserialize_json(
+        out["stop_sequences"] = capo_bedrock.types.rag_stop_sequences._deserialize_json(
             data["stopSequences"]
         )
     return out

@@ -21,13 +21,13 @@ class InstanceMarketOptionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InstanceMarketOptionsRequest) -> dict:
+def _serialize_aws_json_1_0(value: InstanceMarketOptionsRequest) -> dict:
     out: dict = {}
     if "market_type" in value:
         import capo_workspaces_instances.types.market_type_enum
 
         out["MarketType"] = (
-            capo_workspaces_instances.types.market_type_enum.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.market_type_enum._serialize_aws_json_1_0(
                 value["market_type"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_0(value: InstanceMarketOptionsRequest) -> dict:
         import capo_workspaces_instances.types.spot_market_options
 
         out["SpotOptions"] = (
-            capo_workspaces_instances.types.spot_market_options.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.spot_market_options._serialize_aws_json_1_0(
                 value["spot_options"]
             )
         )
@@ -43,13 +43,13 @@ def serialize_aws_json_1_0(value: InstanceMarketOptionsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InstanceMarketOptionsRequest) -> dict:
+def _serialize_cbor(value: InstanceMarketOptionsRequest) -> dict:
     out: dict = {}
     if "market_type" in value:
         import capo_workspaces_instances.types.market_type_enum
 
         out["MarketType"] = (
-            capo_workspaces_instances.types.market_type_enum.serialize_cbor(
+            capo_workspaces_instances.types.market_type_enum._serialize_cbor(
                 value["market_type"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_cbor(value: InstanceMarketOptionsRequest) -> dict:
         import capo_workspaces_instances.types.spot_market_options
 
         out["SpotOptions"] = (
-            capo_workspaces_instances.types.spot_market_options.serialize_cbor(
+            capo_workspaces_instances.types.spot_market_options._serialize_cbor(
                 value["spot_options"]
             )
         )

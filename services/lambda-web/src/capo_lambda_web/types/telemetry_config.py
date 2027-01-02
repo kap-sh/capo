@@ -14,23 +14,23 @@ class TelemetryConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TelemetryConfig) -> dict:
+def _serialize_json(value: TelemetryConfig) -> dict:
     out: dict = {}
     if "logging_config" in value:
         import capo_lambda_web.types.logging_config
 
-        out["loggingConfig"] = capo_lambda_web.types.logging_config.serialize_json(
+        out["loggingConfig"] = capo_lambda_web.types.logging_config._serialize_json(
             value["logging_config"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TelemetryConfig:
+def _deserialize_json(data: dict) -> TelemetryConfig:
     out: TelemetryConfig = {}  # type: ignore[typeddict-item]
     if data.get("loggingConfig") is not None:
         import capo_lambda_web.types.logging_config
 
-        out["logging_config"] = capo_lambda_web.types.logging_config.deserialize_json(
+        out["logging_config"] = capo_lambda_web.types.logging_config._deserialize_json(
             data["loggingConfig"]
         )
     return out

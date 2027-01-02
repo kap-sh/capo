@@ -24,7 +24,7 @@ class Hive(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Hive) -> dict:
+def _serialize_json(value: Hive) -> dict:
     out: dict = {}
     out["query"] = value["query"]
     if "init_query_file" in value:
@@ -34,7 +34,7 @@ def serialize_json(value: Hive) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Hive:
+def _deserialize_json(data: dict) -> Hive:
     out: Hive = {}  # type: ignore[typeddict-item]
     if data.get("query") is not None:
         out["query"] = data["query"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> Hive:
     return out
 
 
-def redact_sensitive(value: Hive) -> dict[str, Any]:
+def _redact_sensitive(value: Hive) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query" in value:
         out["query"] = "*** Sensitive Data Redacted ***"

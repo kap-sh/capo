@@ -23,14 +23,14 @@ class SetSecurityGroupsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SetSecurityGroupsOutput:
+def _deserialize_query(el: Element) -> SetSecurityGroupsOutput:
     out: SetSecurityGroupsOutput = {}  # type: ignore[typeddict-item]
     child_security_group_ids = el.find("SecurityGroupIds")
     if child_security_group_ids is not None:
         import capo_elastic_load_balancing_v2.types.security_groups
 
         out["security_group_ids"] = (
-            capo_elastic_load_balancing_v2.types.security_groups.deserialize_query(
+            capo_elastic_load_balancing_v2.types.security_groups._deserialize_query(
                 child_security_group_ids
             )
         )
@@ -41,7 +41,7 @@ def deserialize_query(el: Element) -> SetSecurityGroupsOutput:
         import capo_elastic_load_balancing_v2.types.enforce_security_group_inbound_rules_on_private_link_traffic_enum
 
         out["enforce_security_group_inbound_rules_on_private_link_traffic"] = (
-            capo_elastic_load_balancing_v2.types.enforce_security_group_inbound_rules_on_private_link_traffic_enum.deserialize_query(
+            capo_elastic_load_balancing_v2.types.enforce_security_group_inbound_rules_on_private_link_traffic_enum._deserialize_query(
                 child_enforce_security_group_inbound_rules_on_private_link_traffic
             )
         )

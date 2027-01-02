@@ -22,7 +22,7 @@ class TaskFailedEventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TaskFailedEventDetails:
+def _deserialize_aws_json_1_0(data: dict) -> TaskFailedEventDetails:
     out: TaskFailedEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:
         out["resource_type"] = data["resourceType"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> TaskFailedEventDetails:
     return out
 
 
-def redact_sensitive(value: TaskFailedEventDetails) -> dict[str, Any]:
+def _redact_sensitive(value: TaskFailedEventDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "error" in value:
         out["error"] = "*** Sensitive Data Redacted ***"

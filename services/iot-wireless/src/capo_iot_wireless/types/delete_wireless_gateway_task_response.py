@@ -8,6 +8,6 @@ class DeleteWirelessGatewayTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteWirelessGatewayTaskResponse:
+def _deserialize_json(data: dict) -> DeleteWirelessGatewayTaskResponse:
     out: DeleteWirelessGatewayTaskResponse = {}  # type: ignore[typeddict-item]
     return out

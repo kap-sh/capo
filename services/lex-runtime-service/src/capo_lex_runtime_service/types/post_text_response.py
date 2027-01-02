@@ -65,7 +65,7 @@ class PostTextResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PostTextResponse:
+def _deserialize_json(data: dict) -> PostTextResponse:
     out: PostTextResponse = {}  # type: ignore[typeddict-item]
     if data.get("intentName") is not None:
         out["intent_name"] = data["intentName"]
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> PostTextResponse:
         import capo_lex_runtime_service.types.intent_confidence
 
         out["nlu_intent_confidence"] = (
-            capo_lex_runtime_service.types.intent_confidence.deserialize_json(
+            capo_lex_runtime_service.types.intent_confidence._deserialize_json(
                 data["nluIntentConfidence"]
             )
         )
@@ -81,21 +81,21 @@ def deserialize_json(data: dict) -> PostTextResponse:
         import capo_lex_runtime_service.types.intent_list
 
         out["alternative_intents"] = (
-            capo_lex_runtime_service.types.intent_list.deserialize_json(
+            capo_lex_runtime_service.types.intent_list._deserialize_json(
                 data["alternativeIntents"]
             )
         )
     if data.get("slots") is not None:
         import capo_lex_runtime_service.types.string_map
 
-        out["slots"] = capo_lex_runtime_service.types.string_map.deserialize_json(
+        out["slots"] = capo_lex_runtime_service.types.string_map._deserialize_json(
             data["slots"]
         )
     if data.get("sessionAttributes") is not None:
         import capo_lex_runtime_service.types.string_map
 
         out["session_attributes"] = (
-            capo_lex_runtime_service.types.string_map.deserialize_json(
+            capo_lex_runtime_service.types.string_map._deserialize_json(
                 data["sessionAttributes"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> PostTextResponse:
         import capo_lex_runtime_service.types.sentiment_response
 
         out["sentiment_response"] = (
-            capo_lex_runtime_service.types.sentiment_response.deserialize_json(
+            capo_lex_runtime_service.types.sentiment_response._deserialize_json(
                 data["sentimentResponse"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> PostTextResponse:
         import capo_lex_runtime_service.types.message_format_type
 
         out["message_format"] = (
-            capo_lex_runtime_service.types.message_format_type.deserialize_json(
+            capo_lex_runtime_service.types.message_format_type._deserialize_json(
                 data["messageFormat"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> PostTextResponse:
         import capo_lex_runtime_service.types.dialog_state
 
         out["dialog_state"] = (
-            capo_lex_runtime_service.types.dialog_state.deserialize_json(
+            capo_lex_runtime_service.types.dialog_state._deserialize_json(
                 data["dialogState"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> PostTextResponse:
         import capo_lex_runtime_service.types.response_card
 
         out["response_card"] = (
-            capo_lex_runtime_service.types.response_card.deserialize_json(
+            capo_lex_runtime_service.types.response_card._deserialize_json(
                 data["responseCard"]
             )
         )
@@ -143,20 +143,20 @@ def deserialize_json(data: dict) -> PostTextResponse:
         import capo_lex_runtime_service.types.active_contexts_list
 
         out["active_contexts"] = (
-            capo_lex_runtime_service.types.active_contexts_list.deserialize_json(
+            capo_lex_runtime_service.types.active_contexts_list._deserialize_json(
                 data["activeContexts"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PostTextResponse) -> dict[str, Any]:
+def _redact_sensitive(value: PostTextResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "alternative_intents" in value:
         import capo_lex_runtime_service.types.intent_list
 
         out["alternative_intents"] = (
-            capo_lex_runtime_service.types.intent_list.redact_sensitive(
+            capo_lex_runtime_service.types.intent_list._redact_sensitive(
                 value["alternative_intents"]
             )
         )

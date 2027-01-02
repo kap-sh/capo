@@ -19,7 +19,7 @@ class DescribeRuleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeRuleRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeRuleRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "event_bus_name" in value:

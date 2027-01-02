@@ -28,7 +28,7 @@ class ListDocumentMetadataHistoryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDocumentMetadataHistoryResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListDocumentMetadataHistoryResponse:
     out: ListDocumentMetadataHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListDocumentMetadataHistoryResponse:
         import capo_ssm.types.document_metadata_response_info
 
         out["metadata"] = (
-            capo_ssm.types.document_metadata_response_info.deserialize_aws_json_1_1(
+            capo_ssm.types.document_metadata_response_info._deserialize_aws_json_1_1(
                 data["Metadata"]
             )
         )

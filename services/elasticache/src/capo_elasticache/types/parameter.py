@@ -34,7 +34,7 @@ class Parameter(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Parameter:
+def _deserialize_query(el: Element) -> Parameter:
     out: Parameter = {}  # type: ignore[typeddict-item]
     child_parameter_name = el.find("ParameterName")
     if child_parameter_name is not None:
@@ -64,7 +64,7 @@ def deserialize_query(el: Element) -> Parameter:
     if child_change_type is not None:
         import capo_elasticache.types.change_type
 
-        out["change_type"] = capo_elasticache.types.change_type.deserialize_query(
+        out["change_type"] = capo_elasticache.types.change_type._deserialize_query(
             child_change_type
         )
     return out

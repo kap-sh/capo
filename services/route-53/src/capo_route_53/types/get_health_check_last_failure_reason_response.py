@@ -18,14 +18,14 @@ class GetHealthCheckLastFailureReasonResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetHealthCheckLastFailureReasonResponse:
+def _deserialize_xml(el: Element) -> GetHealthCheckLastFailureReasonResponse:
     out: GetHealthCheckLastFailureReasonResponse = {}  # type: ignore[typeddict-item]
     child_health_check_observations = el.find("HealthCheckObservations")
     if child_health_check_observations is not None:
         import capo_route_53.types.health_check_observations
 
         out["health_check_observations"] = (
-            capo_route_53.types.health_check_observations.deserialize_xml(
+            capo_route_53.types.health_check_observations._deserialize_xml(
                 child_health_check_observations
             )
         )

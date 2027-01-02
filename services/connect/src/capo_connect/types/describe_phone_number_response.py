@@ -16,13 +16,13 @@ class DescribePhoneNumberResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribePhoneNumberResponse:
+def _deserialize_json(data: dict) -> DescribePhoneNumberResponse:
     out: DescribePhoneNumberResponse = {}  # type: ignore[typeddict-item]
     if data.get("ClaimedPhoneNumberSummary") is not None:
         import capo_connect.types.claimed_phone_number_summary
 
         out["claimed_phone_number_summary"] = (
-            capo_connect.types.claimed_phone_number_summary.deserialize_json(
+            capo_connect.types.claimed_phone_number_summary._deserialize_json(
                 data["ClaimedPhoneNumberSummary"]
             )
         )

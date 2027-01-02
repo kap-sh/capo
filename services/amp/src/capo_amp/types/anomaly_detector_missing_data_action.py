@@ -24,7 +24,7 @@ AnomalyDetectorMissingDataAction: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnomalyDetectorMissingDataAction) -> dict:
+def _serialize_json(value: AnomalyDetectorMissingDataAction) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AnomalyDetectorMissingDataAction: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: AnomalyDetectorMissingDataAction) -> dict:
         raise SerializationError("AnomalyDetectorMissingDataAction: no variant present")
 
 
-def deserialize_json(data: dict) -> AnomalyDetectorMissingDataAction:
+def _deserialize_json(data: dict) -> AnomalyDetectorMissingDataAction:
     if data.get("markAsAnomaly") is not None:
         return {"markAsAnomaly": data["markAsAnomaly"]}
     elif data.get("skip") is not None:

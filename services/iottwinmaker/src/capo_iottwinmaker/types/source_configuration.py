@@ -29,14 +29,14 @@ class SourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceConfiguration) -> dict:
+def _serialize_json(value: SourceConfiguration) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     if "s3_configuration" in value:
         import capo_iottwinmaker.types.s3_source_configuration
 
         out["s3Configuration"] = (
-            capo_iottwinmaker.types.s3_source_configuration.serialize_json(
+            capo_iottwinmaker.types.s3_source_configuration._serialize_json(
                 value["s3_configuration"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: SourceConfiguration) -> dict:
         import capo_iottwinmaker.types.iot_site_wise_source_configuration
 
         out["iotSiteWiseConfiguration"] = (
-            capo_iottwinmaker.types.iot_site_wise_source_configuration.serialize_json(
+            capo_iottwinmaker.types.iot_site_wise_source_configuration._serialize_json(
                 value["iot_site_wise_configuration"]
             )
         )
@@ -52,14 +52,14 @@ def serialize_json(value: SourceConfiguration) -> dict:
         import capo_iottwinmaker.types.iot_twin_maker_source_configuration
 
         out["iotTwinMakerConfiguration"] = (
-            capo_iottwinmaker.types.iot_twin_maker_source_configuration.serialize_json(
+            capo_iottwinmaker.types.iot_twin_maker_source_configuration._serialize_json(
                 value["iot_twin_maker_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SourceConfiguration:
+def _deserialize_json(data: dict) -> SourceConfiguration:
     out: SourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> SourceConfiguration:
         import capo_iottwinmaker.types.s3_source_configuration
 
         out["s3_configuration"] = (
-            capo_iottwinmaker.types.s3_source_configuration.deserialize_json(
+            capo_iottwinmaker.types.s3_source_configuration._deserialize_json(
                 data["s3Configuration"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> SourceConfiguration:
         import capo_iottwinmaker.types.iot_site_wise_source_configuration
 
         out["iot_site_wise_configuration"] = (
-            capo_iottwinmaker.types.iot_site_wise_source_configuration.deserialize_json(
+            capo_iottwinmaker.types.iot_site_wise_source_configuration._deserialize_json(
                 data["iotSiteWiseConfiguration"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> SourceConfiguration:
         import capo_iottwinmaker.types.iot_twin_maker_source_configuration
 
         out["iot_twin_maker_configuration"] = (
-            capo_iottwinmaker.types.iot_twin_maker_source_configuration.deserialize_json(
+            capo_iottwinmaker.types.iot_twin_maker_source_configuration._deserialize_json(
                 data["iotTwinMakerConfiguration"]
             )
         )

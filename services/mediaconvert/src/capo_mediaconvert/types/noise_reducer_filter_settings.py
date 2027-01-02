@@ -16,14 +16,14 @@ class NoiseReducerFilterSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NoiseReducerFilterSettings) -> dict:
+def _serialize_json(value: NoiseReducerFilterSettings) -> dict:
     out: dict = {}
     if "strength" in value:
         out["strength"] = value["strength"]
     return out
 
 
-def deserialize_json(data: dict) -> NoiseReducerFilterSettings:
+def _deserialize_json(data: dict) -> NoiseReducerFilterSettings:
     out: NoiseReducerFilterSettings = {}  # type: ignore[typeddict-item]
     if data.get("strength") is not None:
         out["strength"] = data["strength"]

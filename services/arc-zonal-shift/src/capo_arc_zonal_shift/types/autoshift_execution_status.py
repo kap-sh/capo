@@ -9,9 +9,9 @@ AutoshiftExecutionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoshiftExecutionStatus) -> str:
+def _serialize_json(value: AutoshiftExecutionStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AutoshiftExecutionStatus:
+def _deserialize_json(data: str) -> AutoshiftExecutionStatus:
     return cast(AutoshiftExecutionStatus, data)

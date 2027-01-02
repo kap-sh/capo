@@ -26,7 +26,7 @@ class RegistryRecordIamCredentialProvider(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegistryRecordIamCredentialProvider) -> dict:
+def _serialize_json(value: RegistryRecordIamCredentialProvider) -> dict:
     out: dict = {}
     if "role_arn" in value:
         out["roleArn"] = value["role_arn"]
@@ -37,7 +37,7 @@ def serialize_json(value: RegistryRecordIamCredentialProvider) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RegistryRecordIamCredentialProvider:
+def _deserialize_json(data: dict) -> RegistryRecordIamCredentialProvider:
     out: RegistryRecordIamCredentialProvider = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]

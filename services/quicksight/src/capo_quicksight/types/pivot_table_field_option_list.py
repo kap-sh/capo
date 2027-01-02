@@ -11,16 +11,16 @@ PivotTableFieldOptionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PivotTableFieldOptionList) -> list:
+def _serialize_json(value: PivotTableFieldOptionList) -> list:
     import capo_quicksight.types.pivot_table_field_option
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.pivot_table_field_option.serialize_json(item))
+        out.append(capo_quicksight.types.pivot_table_field_option._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> PivotTableFieldOptionList:
+def _deserialize_json(data: list) -> PivotTableFieldOptionList:
     import capo_quicksight.types.pivot_table_field_option
 
     out: PivotTableFieldOptionList = []
@@ -28,6 +28,6 @@ def deserialize_json(data: list) -> PivotTableFieldOptionList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.pivot_table_field_option.deserialize_json(item)
+            capo_quicksight.types.pivot_table_field_option._deserialize_json(item)
         )
     return out

@@ -23,13 +23,13 @@ class CreateLibraryItemInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLibraryItemInput) -> dict:
+def _serialize_json(value: CreateLibraryItemInput) -> dict:
     out: dict = {}
     out["appId"] = value["app_id"]
     out["appVersion"] = value["app_version"]
     import capo_qapps.types.category_id_list
 
-    out["categories"] = capo_qapps.types.category_id_list.serialize_json(
+    out["categories"] = capo_qapps.types.category_id_list._serialize_json(
         value["categories"]
     )
     return out

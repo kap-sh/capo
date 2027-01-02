@@ -22,12 +22,12 @@ class CreateBrandProfileAttributesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBrandProfileAttributesInput) -> dict:
+def _serialize_json(value: CreateBrandProfileAttributesInput) -> dict:
     out: dict = {}
     import capo_endusermessaging.types.brand_profile_attribute_input_list
 
     out["attributes"] = (
-        capo_endusermessaging.types.brand_profile_attribute_input_list.serialize_json(
+        capo_endusermessaging.types.brand_profile_attribute_input_list._serialize_json(
             value["attributes"]
         )
     )
@@ -36,13 +36,13 @@ def serialize_json(value: CreateBrandProfileAttributesInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateBrandProfileAttributesInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateBrandProfileAttributesInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attributes" in value:
         import capo_endusermessaging.types.brand_profile_attribute_input_list
 
         out["attributes"] = (
-            capo_endusermessaging.types.brand_profile_attribute_input_list.redact_sensitive(
+            capo_endusermessaging.types.brand_profile_attribute_input_list._redact_sensitive(
                 value["attributes"]
             )
         )

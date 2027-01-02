@@ -21,13 +21,13 @@ class ClusterKubernetesConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterKubernetesConfig) -> dict:
+def _serialize_aws_json_1_1(value: ClusterKubernetesConfig) -> dict:
     out: dict = {}
     if "labels" in value:
         import capo_sagemaker.types.cluster_kubernetes_labels
 
         out["Labels"] = (
-            capo_sagemaker.types.cluster_kubernetes_labels.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_kubernetes_labels._serialize_aws_json_1_1(
                 value["labels"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: ClusterKubernetesConfig) -> dict:
         import capo_sagemaker.types.cluster_kubernetes_taints
 
         out["Taints"] = (
-            capo_sagemaker.types.cluster_kubernetes_taints.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_kubernetes_taints._serialize_aws_json_1_1(
                 value["taints"]
             )
         )

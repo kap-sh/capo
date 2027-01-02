@@ -30,7 +30,7 @@ class ControlInsightsMetadataByAssessmentItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ControlInsightsMetadataByAssessmentItem:
+def _deserialize_json(data: dict) -> ControlInsightsMetadataByAssessmentItem:
     out: ControlInsightsMetadataByAssessmentItem = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> ControlInsightsMetadataByAssessmentItem:
         import capo_auditmanager.types.evidence_insights
 
         out["evidence_insights"] = (
-            capo_auditmanager.types.evidence_insights.deserialize_json(
+            capo_auditmanager.types.evidence_insights._deserialize_json(
                 data["evidenceInsights"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> ControlInsightsMetadataByAssessmentItem:
     if data.get("lastUpdated") is not None:
         import capo_auditmanager.types.timestamp
 
-        out["last_updated"] = capo_auditmanager.types.timestamp.deserialize_json(
+        out["last_updated"] = capo_auditmanager.types.timestamp._deserialize_json(
             data["lastUpdated"]
         )
     return out

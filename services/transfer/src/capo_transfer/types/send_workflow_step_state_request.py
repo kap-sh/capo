@@ -23,14 +23,14 @@ class SendWorkflowStepStateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SendWorkflowStepStateRequest) -> dict:
+def _serialize_aws_json_1_1(value: SendWorkflowStepStateRequest) -> dict:
     out: dict = {}
     out["WorkflowId"] = value["workflow_id"]
     out["ExecutionId"] = value["execution_id"]
     out["Token"] = value["token"]
     import capo_transfer.types.custom_step_status
 
-    out["Status"] = capo_transfer.types.custom_step_status.serialize_aws_json_1_1(
+    out["Status"] = capo_transfer.types.custom_step_status._serialize_aws_json_1_1(
         value["status"]
     )
     return out

@@ -16,7 +16,7 @@ class DefaultServerSideEncryption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DefaultServerSideEncryption:
+def _deserialize_json(data: dict) -> DefaultServerSideEncryption:
     out: DefaultServerSideEncryption = {}  # type: ignore[typeddict-item]
     if data.get("encryptionType") is not None:
         out["encryption_type"] = data["encryptionType"]

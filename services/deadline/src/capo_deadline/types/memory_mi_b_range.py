@@ -16,7 +16,7 @@ class MemoryMiBRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemoryMiBRange) -> dict:
+def _serialize_json(value: MemoryMiBRange) -> dict:
     out: dict = {}
     out["min"] = value["min"]
     if "max" in value:
@@ -24,7 +24,7 @@ def serialize_json(value: MemoryMiBRange) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MemoryMiBRange:
+def _deserialize_json(data: dict) -> MemoryMiBRange:
     out: MemoryMiBRange = {}  # type: ignore[typeddict-item]
     if data.get("min") is not None:
         out["min"] = data["min"]

@@ -26,7 +26,7 @@ class CodeContent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CodeContent) -> dict:
+def _serialize_aws_json_1_1(value: CodeContent) -> dict:
     out: dict = {}
     if "text_content" in value:
         out["TextContent"] = value["text_content"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: CodeContent) -> dict:
         import capo_kinesis_analytics_v2.types.zip_file_content
 
         out["ZipFileContent"] = (
-            capo_kinesis_analytics_v2.types.zip_file_content.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.zip_file_content._serialize_aws_json_1_1(
                 value["zip_file_content"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: CodeContent) -> dict:
         import capo_kinesis_analytics_v2.types.s3_content_location
 
         out["S3ContentLocation"] = (
-            capo_kinesis_analytics_v2.types.s3_content_location.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.s3_content_location._serialize_aws_json_1_1(
                 value["s3_content_location"]
             )
         )

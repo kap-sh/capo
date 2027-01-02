@@ -39,7 +39,7 @@ class Subscription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Subscription:
+def _deserialize_json(data: dict) -> Subscription:
     out: Subscription = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -59,14 +59,14 @@ def deserialize_json(data: dict) -> Subscription:
         import capo_pricing_plan_manager.types.scheduled_change
 
         out["scheduled_change"] = (
-            capo_pricing_plan_manager.types.scheduled_change.deserialize_json(
+            capo_pricing_plan_manager.types.scheduled_change._deserialize_json(
                 data["scheduledChange"]
             )
         )
     if data.get("status") is not None:
         import capo_pricing_plan_manager.types.status
 
-        out["status"] = capo_pricing_plan_manager.types.status.deserialize_json(
+        out["status"] = capo_pricing_plan_manager.types.status._deserialize_json(
             data["status"]
         )
     else:
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> Subscription:
         import capo_pricing_plan_manager.types.resource_arns
 
         out["resource_arns"] = (
-            capo_pricing_plan_manager.types.resource_arns.deserialize_json(
+            capo_pricing_plan_manager.types.resource_arns._deserialize_json(
                 data["resourceArns"]
             )
         )

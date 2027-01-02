@@ -16,6 +16,6 @@ class GetConfiguredTableInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConfiguredTableInput) -> dict:
+def _serialize_json(value: GetConfiguredTableInput) -> dict:
     out: dict = {}
     return out

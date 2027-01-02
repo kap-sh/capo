@@ -18,14 +18,14 @@ class DescribePlatformVersionResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribePlatformVersionResult:
+def _deserialize_query(el: Element) -> DescribePlatformVersionResult:
     out: DescribePlatformVersionResult = {}  # type: ignore[typeddict-item]
     child_platform_description = el.find("PlatformDescription")
     if child_platform_description is not None:
         import capo_elastic_beanstalk.types.platform_description
 
         out["platform_description"] = (
-            capo_elastic_beanstalk.types.platform_description.deserialize_query(
+            capo_elastic_beanstalk.types.platform_description._deserialize_query(
                 child_platform_description
             )
         )

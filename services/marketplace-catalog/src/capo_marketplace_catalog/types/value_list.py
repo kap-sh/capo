@@ -11,5 +11,5 @@ ValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValueList) -> list:
+def _serialize_json(value: ValueList) -> list:
     return list(value)

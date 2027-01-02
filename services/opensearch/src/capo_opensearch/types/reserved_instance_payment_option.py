@@ -10,5 +10,5 @@ ReservedInstancePaymentOption: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ReservedInstancePaymentOption:
+def _deserialize_json(data: str) -> ReservedInstancePaymentOption:
     return cast(ReservedInstancePaymentOption, data)

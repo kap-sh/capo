@@ -22,14 +22,14 @@ class OrganizationAggregationSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OrganizationAggregationSource) -> dict:
+def _serialize_aws_json_1_1(value: OrganizationAggregationSource) -> dict:
     out: dict = {}
     out["RoleArn"] = value["role_arn"]
     if "aws_regions" in value:
         import capo_config_service.types.aggregator_region_list
 
         out["AwsRegions"] = (
-            capo_config_service.types.aggregator_region_list.serialize_aws_json_1_1(
+            capo_config_service.types.aggregator_region_list._serialize_aws_json_1_1(
                 value["aws_regions"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: OrganizationAggregationSource) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OrganizationAggregationSource:
+def _deserialize_aws_json_1_1(data: dict) -> OrganizationAggregationSource:
     out: OrganizationAggregationSource = {}  # type: ignore[typeddict-item]
     if data.get("RoleArn") is not None:
         out["role_arn"] = data["RoleArn"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationAggregationSource:
         import capo_config_service.types.aggregator_region_list
 
         out["aws_regions"] = (
-            capo_config_service.types.aggregator_region_list.deserialize_aws_json_1_1(
+            capo_config_service.types.aggregator_region_list._deserialize_aws_json_1_1(
                 data["AwsRegions"]
             )
         )

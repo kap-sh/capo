@@ -31,13 +31,13 @@ class ParameterDeclaration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParameterDeclaration) -> dict:
+def _serialize_json(value: ParameterDeclaration) -> dict:
     out: dict = {}
     if "string_parameter_declaration" in value:
         import capo_quicksight.types.string_parameter_declaration
 
         out["StringParameterDeclaration"] = (
-            capo_quicksight.types.string_parameter_declaration.serialize_json(
+            capo_quicksight.types.string_parameter_declaration._serialize_json(
                 value["string_parameter_declaration"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: ParameterDeclaration) -> dict:
         import capo_quicksight.types.decimal_parameter_declaration
 
         out["DecimalParameterDeclaration"] = (
-            capo_quicksight.types.decimal_parameter_declaration.serialize_json(
+            capo_quicksight.types.decimal_parameter_declaration._serialize_json(
                 value["decimal_parameter_declaration"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: ParameterDeclaration) -> dict:
         import capo_quicksight.types.integer_parameter_declaration
 
         out["IntegerParameterDeclaration"] = (
-            capo_quicksight.types.integer_parameter_declaration.serialize_json(
+            capo_quicksight.types.integer_parameter_declaration._serialize_json(
                 value["integer_parameter_declaration"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_json(value: ParameterDeclaration) -> dict:
         import capo_quicksight.types.date_time_parameter_declaration
 
         out["DateTimeParameterDeclaration"] = (
-            capo_quicksight.types.date_time_parameter_declaration.serialize_json(
+            capo_quicksight.types.date_time_parameter_declaration._serialize_json(
                 value["date_time_parameter_declaration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ParameterDeclaration:
+def _deserialize_json(data: dict) -> ParameterDeclaration:
     out: ParameterDeclaration = {}  # type: ignore[typeddict-item]
     if data.get("StringParameterDeclaration") is not None:
         import capo_quicksight.types.string_parameter_declaration
 
         out["string_parameter_declaration"] = (
-            capo_quicksight.types.string_parameter_declaration.deserialize_json(
+            capo_quicksight.types.string_parameter_declaration._deserialize_json(
                 data["StringParameterDeclaration"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> ParameterDeclaration:
         import capo_quicksight.types.decimal_parameter_declaration
 
         out["decimal_parameter_declaration"] = (
-            capo_quicksight.types.decimal_parameter_declaration.deserialize_json(
+            capo_quicksight.types.decimal_parameter_declaration._deserialize_json(
                 data["DecimalParameterDeclaration"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> ParameterDeclaration:
         import capo_quicksight.types.integer_parameter_declaration
 
         out["integer_parameter_declaration"] = (
-            capo_quicksight.types.integer_parameter_declaration.deserialize_json(
+            capo_quicksight.types.integer_parameter_declaration._deserialize_json(
                 data["IntegerParameterDeclaration"]
             )
         )
@@ -98,20 +98,20 @@ def deserialize_json(data: dict) -> ParameterDeclaration:
         import capo_quicksight.types.date_time_parameter_declaration
 
         out["date_time_parameter_declaration"] = (
-            capo_quicksight.types.date_time_parameter_declaration.deserialize_json(
+            capo_quicksight.types.date_time_parameter_declaration._deserialize_json(
                 data["DateTimeParameterDeclaration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ParameterDeclaration) -> dict[str, Any]:
+def _redact_sensitive(value: ParameterDeclaration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "string_parameter_declaration" in value:
         import capo_quicksight.types.string_parameter_declaration
 
         out["string_parameter_declaration"] = (
-            capo_quicksight.types.string_parameter_declaration.redact_sensitive(
+            capo_quicksight.types.string_parameter_declaration._redact_sensitive(
                 value["string_parameter_declaration"]
             )
         )
@@ -119,7 +119,7 @@ def redact_sensitive(value: ParameterDeclaration) -> dict[str, Any]:
         import capo_quicksight.types.decimal_parameter_declaration
 
         out["decimal_parameter_declaration"] = (
-            capo_quicksight.types.decimal_parameter_declaration.redact_sensitive(
+            capo_quicksight.types.decimal_parameter_declaration._redact_sensitive(
                 value["decimal_parameter_declaration"]
             )
         )
@@ -127,7 +127,7 @@ def redact_sensitive(value: ParameterDeclaration) -> dict[str, Any]:
         import capo_quicksight.types.integer_parameter_declaration
 
         out["integer_parameter_declaration"] = (
-            capo_quicksight.types.integer_parameter_declaration.redact_sensitive(
+            capo_quicksight.types.integer_parameter_declaration._redact_sensitive(
                 value["integer_parameter_declaration"]
             )
         )
@@ -135,7 +135,7 @@ def redact_sensitive(value: ParameterDeclaration) -> dict[str, Any]:
         import capo_quicksight.types.date_time_parameter_declaration
 
         out["date_time_parameter_declaration"] = (
-            capo_quicksight.types.date_time_parameter_declaration.redact_sensitive(
+            capo_quicksight.types.date_time_parameter_declaration._redact_sensitive(
                 value["date_time_parameter_declaration"]
             )
         )

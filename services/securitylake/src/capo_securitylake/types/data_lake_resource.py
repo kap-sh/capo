@@ -45,7 +45,7 @@ class DataLakeResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataLakeResource:
+def _deserialize_json(data: dict) -> DataLakeResource:
     out: DataLakeResource = {}  # type: ignore[typeddict-item]
     if data.get("dataLakeArn") is not None:
         out["data_lake_arn"] = data["dataLakeArn"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> DataLakeResource:
         import capo_securitylake.types.data_lake_encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_securitylake.types.data_lake_encryption_configuration.deserialize_json(
+            capo_securitylake.types.data_lake_encryption_configuration._deserialize_json(
                 data["encryptionConfiguration"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> DataLakeResource:
         import capo_securitylake.types.data_lake_lifecycle_configuration
 
         out["lifecycle_configuration"] = (
-            capo_securitylake.types.data_lake_lifecycle_configuration.deserialize_json(
+            capo_securitylake.types.data_lake_lifecycle_configuration._deserialize_json(
                 data["lifecycleConfiguration"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> DataLakeResource:
         import capo_securitylake.types.data_lake_replication_configuration
 
         out["replication_configuration"] = (
-            capo_securitylake.types.data_lake_replication_configuration.deserialize_json(
+            capo_securitylake.types.data_lake_replication_configuration._deserialize_json(
                 data["replicationConfiguration"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> DataLakeResource:
         import capo_securitylake.types.data_lake_status
 
         out["create_status"] = (
-            capo_securitylake.types.data_lake_status.deserialize_json(
+            capo_securitylake.types.data_lake_status._deserialize_json(
                 data["createStatus"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> DataLakeResource:
         import capo_securitylake.types.data_lake_update_status
 
         out["update_status"] = (
-            capo_securitylake.types.data_lake_update_status.deserialize_json(
+            capo_securitylake.types.data_lake_update_status._deserialize_json(
                 data["updateStatus"]
             )
         )

@@ -26,14 +26,14 @@ class CreateKxUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateKxUserRequest) -> dict:
+def _serialize_json(value: CreateKxUserRequest) -> dict:
     out: dict = {}
     out["userName"] = value["user_name"]
     out["iamRole"] = value["iam_role"]
     if "tags" in value:
         import capo_finspace.types.tag_map
 
-        out["tags"] = capo_finspace.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_finspace.types.tag_map._serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out

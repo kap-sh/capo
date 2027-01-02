@@ -19,13 +19,13 @@ class ClusterParameterGroupDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ClusterParameterGroupDetails:
+def _deserialize_query(el: Element) -> ClusterParameterGroupDetails:
     out: ClusterParameterGroupDetails = {}  # type: ignore[typeddict-item]
     child_parameters = el.find("Parameters")
     if child_parameters is not None:
         import capo_redshift.types.parameters_list
 
-        out["parameters"] = capo_redshift.types.parameters_list.deserialize_query(
+        out["parameters"] = capo_redshift.types.parameters_list._deserialize_query(
             child_parameters
         )
     child_marker = el.find("Marker")

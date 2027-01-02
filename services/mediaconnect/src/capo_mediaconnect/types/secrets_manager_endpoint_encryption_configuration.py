@@ -21,33 +21,33 @@ class SecretsManagerEndpointEncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecretsManagerEndpointEncryptionConfiguration) -> dict:
+def _serialize_json(value: SecretsManagerEndpointEncryptionConfiguration) -> dict:
     out: dict = {}
     if "encryption_secret_type" in value:
         import capo_mediaconnect.types.endpoint_encryption_secret_type
 
         out["encryptionSecretType"] = (
-            capo_mediaconnect.types.endpoint_encryption_secret_type.serialize_json(
+            capo_mediaconnect.types.endpoint_encryption_secret_type._serialize_json(
                 value["encryption_secret_type"]
             )
         )
     import capo_mediaconnect.types.endpoint_encryption_secret_configuration
 
     out["encryptionSecret"] = (
-        capo_mediaconnect.types.endpoint_encryption_secret_configuration.serialize_json(
+        capo_mediaconnect.types.endpoint_encryption_secret_configuration._serialize_json(
             value["encryption_secret"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> SecretsManagerEndpointEncryptionConfiguration:
+def _deserialize_json(data: dict) -> SecretsManagerEndpointEncryptionConfiguration:
     out: SecretsManagerEndpointEncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("encryptionSecretType") is not None:
         import capo_mediaconnect.types.endpoint_encryption_secret_type
 
         out["encryption_secret_type"] = (
-            capo_mediaconnect.types.endpoint_encryption_secret_type.deserialize_json(
+            capo_mediaconnect.types.endpoint_encryption_secret_type._deserialize_json(
                 data["encryptionSecretType"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> SecretsManagerEndpointEncryptionConfiguratio
         import capo_mediaconnect.types.endpoint_encryption_secret_configuration
 
         out["encryption_secret"] = (
-            capo_mediaconnect.types.endpoint_encryption_secret_configuration.deserialize_json(
+            capo_mediaconnect.types.endpoint_encryption_secret_configuration._deserialize_json(
                 data["encryptionSecret"]
             )
         )

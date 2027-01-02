@@ -26,7 +26,7 @@ InquiryContent: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InquiryContent) -> dict:
+def _serialize_json(value: InquiryContent) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"InquiryContent: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: InquiryContent) -> dict:
         import capo_artifact.types.inquiry_file_content
 
         return {
-            "fileContent": capo_artifact.types.inquiry_file_content.serialize_json(
+            "fileContent": capo_artifact.types.inquiry_file_content._serialize_json(
                 value["fileContent"]
             )
         }

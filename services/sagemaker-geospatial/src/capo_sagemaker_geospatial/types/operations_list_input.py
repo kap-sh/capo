@@ -11,21 +11,21 @@ OperationsListInput: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OperationsListInput) -> list:
+def _serialize_json(value: OperationsListInput) -> list:
     import capo_sagemaker_geospatial.types.operation
 
     out: list = []
     for item in value:
-        out.append(capo_sagemaker_geospatial.types.operation.serialize_json(item))
+        out.append(capo_sagemaker_geospatial.types.operation._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> OperationsListInput:
+def _deserialize_json(data: list) -> OperationsListInput:
     import capo_sagemaker_geospatial.types.operation
 
     out: OperationsListInput = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sagemaker_geospatial.types.operation.deserialize_json(item))
+        out.append(capo_sagemaker_geospatial.types.operation._deserialize_json(item))
     return out

@@ -20,7 +20,7 @@ class Database(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Database:
+def _deserialize_json(data: dict) -> Database:
     out: Database = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> Database:
     if data.get("Parameters") is not None:
         import capo_athena.types.parameters_map
 
-        out["parameters"] = capo_athena.types.parameters_map.deserialize_json(
+        out["parameters"] = capo_athena.types.parameters_map._deserialize_json(
             data["Parameters"]
         )
     return out

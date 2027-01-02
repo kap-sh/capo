@@ -16,26 +16,26 @@ class WafBotControlConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WafBotControlConfig) -> dict:
+def _serialize_aws_json_1_1(value: WafBotControlConfig) -> dict:
     out: dict = {}
     if "inspection_level" in value:
         import capo_lightsail.types.waf_inspection_level_enum
 
         out["inspectionLevel"] = (
-            capo_lightsail.types.waf_inspection_level_enum.serialize_aws_json_1_1(
+            capo_lightsail.types.waf_inspection_level_enum._serialize_aws_json_1_1(
                 value["inspection_level"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> WafBotControlConfig:
+def _deserialize_aws_json_1_1(data: dict) -> WafBotControlConfig:
     out: WafBotControlConfig = {}  # type: ignore[typeddict-item]
     if data.get("inspectionLevel") is not None:
         import capo_lightsail.types.waf_inspection_level_enum
 
         out["inspection_level"] = (
-            capo_lightsail.types.waf_inspection_level_enum.deserialize_aws_json_1_1(
+            capo_lightsail.types.waf_inspection_level_enum._deserialize_aws_json_1_1(
                 data["inspectionLevel"]
             )
         )

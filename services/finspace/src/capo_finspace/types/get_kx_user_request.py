@@ -17,6 +17,6 @@ class GetKxUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetKxUserRequest) -> dict:
+def _serialize_json(value: GetKxUserRequest) -> dict:
     out: dict = {}
     return out

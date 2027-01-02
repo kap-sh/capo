@@ -6,7 +6,7 @@ AuthorizationContext: TypeAlias = dict["str", "object"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AuthorizationContext:
+def _deserialize_json(data: dict) -> AuthorizationContext:
     out: AuthorizationContext = {}
     for key, value in data.items():
         if value is None:

@@ -16,7 +16,7 @@ class BestObjectiveNotImproving(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BestObjectiveNotImproving) -> dict:
+def _serialize_aws_json_1_1(value: BestObjectiveNotImproving) -> dict:
     out: dict = {}
     if "max_number_of_training_jobs_not_improving" in value:
         out["MaxNumberOfTrainingJobsNotImproving"] = value[
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: BestObjectiveNotImproving) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BestObjectiveNotImproving:
+def _deserialize_aws_json_1_1(data: dict) -> BestObjectiveNotImproving:
     out: BestObjectiveNotImproving = {}  # type: ignore[typeddict-item]
     if data.get("MaxNumberOfTrainingJobsNotImproving") is not None:
         out["max_number_of_training_jobs_not_improving"] = data[

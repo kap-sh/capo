@@ -24,7 +24,7 @@ class BatchToggleUserSuspendStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchToggleUserSuspendStatusResponse:
+def _deserialize_json(data: dict) -> BatchToggleUserSuspendStatusResponse:
     out: BatchToggleUserSuspendStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> BatchToggleUserSuspendStatusResponse:
         import capo_wickr.types.batch_user_success_response_items
 
         out["successful"] = (
-            capo_wickr.types.batch_user_success_response_items.deserialize_json(
+            capo_wickr.types.batch_user_success_response_items._deserialize_json(
                 data["successful"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> BatchToggleUserSuspendStatusResponse:
         import capo_wickr.types.batch_user_error_response_items
 
         out["failed"] = (
-            capo_wickr.types.batch_user_error_response_items.deserialize_json(
+            capo_wickr.types.batch_user_error_response_items._deserialize_json(
                 data["failed"]
             )
         )

@@ -21,7 +21,7 @@ class MultiRegionAccessPointRegionalResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> MultiRegionAccessPointRegionalResponse:
+def _deserialize_xml(el: Element) -> MultiRegionAccessPointRegionalResponse:
     out: MultiRegionAccessPointRegionalResponse = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:

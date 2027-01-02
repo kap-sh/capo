@@ -16,26 +16,26 @@ class EventSourceDetails(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EventSourceDetails:
+def _deserialize_cbor(data: dict) -> EventSourceDetails:
     out: EventSourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("WebhookDetails") is not None:
         import capo_eventbridgev2.types.webhook_details
 
         out["webhook_details"] = (
-            capo_eventbridgev2.types.webhook_details.deserialize_cbor(
+            capo_eventbridgev2.types.webhook_details._deserialize_cbor(
                 data["WebhookDetails"]
             )
         )
     return out
 
 
-def redact_sensitive(value: EventSourceDetails) -> dict[str, Any]:
+def _redact_sensitive(value: EventSourceDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "webhook_details" in value:
         import capo_eventbridgev2.types.webhook_details
 
         out["webhook_details"] = (
-            capo_eventbridgev2.types.webhook_details.redact_sensitive(
+            capo_eventbridgev2.types.webhook_details._redact_sensitive(
                 value["webhook_details"]
             )
         )

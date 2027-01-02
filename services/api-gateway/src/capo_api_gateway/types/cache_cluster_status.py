@@ -13,5 +13,5 @@ CacheClusterStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> CacheClusterStatus:
+def _deserialize_json(data: str) -> CacheClusterStatus:
     return cast(CacheClusterStatus, data)

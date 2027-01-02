@@ -46,7 +46,7 @@ class GlobalConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GlobalConfiguration) -> dict:
+def _serialize_json(value: GlobalConfiguration) -> dict:
     out: dict = {}
     if "initial_audio_gain" in value:
         out["initialAudioGain"] = value["initial_audio_gain"]
@@ -54,7 +54,7 @@ def serialize_json(value: GlobalConfiguration) -> dict:
         import capo_medialive.types.global_configuration_input_end_action
 
         out["inputEndAction"] = (
-            capo_medialive.types.global_configuration_input_end_action.serialize_json(
+            capo_medialive.types.global_configuration_input_end_action._serialize_json(
                 value["input_end_action"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_json(value: GlobalConfiguration) -> dict:
         import capo_medialive.types.input_loss_behavior
 
         out["inputLossBehavior"] = (
-            capo_medialive.types.input_loss_behavior.serialize_json(
+            capo_medialive.types.input_loss_behavior._serialize_json(
                 value["input_loss_behavior"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(value: GlobalConfiguration) -> dict:
         import capo_medialive.types.global_configuration_output_locking_mode
 
         out["outputLockingMode"] = (
-            capo_medialive.types.global_configuration_output_locking_mode.serialize_json(
+            capo_medialive.types.global_configuration_output_locking_mode._serialize_json(
                 value["output_locking_mode"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_json(value: GlobalConfiguration) -> dict:
         import capo_medialive.types.global_configuration_output_timing_source
 
         out["outputTimingSource"] = (
-            capo_medialive.types.global_configuration_output_timing_source.serialize_json(
+            capo_medialive.types.global_configuration_output_timing_source._serialize_json(
                 value["output_timing_source"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_json(value: GlobalConfiguration) -> dict:
         import capo_medialive.types.global_configuration_low_framerate_inputs
 
         out["supportLowFramerateInputs"] = (
-            capo_medialive.types.global_configuration_low_framerate_inputs.serialize_json(
+            capo_medialive.types.global_configuration_low_framerate_inputs._serialize_json(
                 value["support_low_framerate_inputs"]
             )
         )
@@ -94,14 +94,14 @@ def serialize_json(value: GlobalConfiguration) -> dict:
         import capo_medialive.types.output_locking_settings
 
         out["outputLockingSettings"] = (
-            capo_medialive.types.output_locking_settings.serialize_json(
+            capo_medialive.types.output_locking_settings._serialize_json(
                 value["output_locking_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GlobalConfiguration:
+def _deserialize_json(data: dict) -> GlobalConfiguration:
     out: GlobalConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("initialAudioGain") is not None:
         out["initial_audio_gain"] = data["initialAudioGain"]
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> GlobalConfiguration:
         import capo_medialive.types.global_configuration_input_end_action
 
         out["input_end_action"] = (
-            capo_medialive.types.global_configuration_input_end_action.deserialize_json(
+            capo_medialive.types.global_configuration_input_end_action._deserialize_json(
                 data["inputEndAction"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> GlobalConfiguration:
         import capo_medialive.types.input_loss_behavior
 
         out["input_loss_behavior"] = (
-            capo_medialive.types.input_loss_behavior.deserialize_json(
+            capo_medialive.types.input_loss_behavior._deserialize_json(
                 data["inputLossBehavior"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> GlobalConfiguration:
         import capo_medialive.types.global_configuration_output_locking_mode
 
         out["output_locking_mode"] = (
-            capo_medialive.types.global_configuration_output_locking_mode.deserialize_json(
+            capo_medialive.types.global_configuration_output_locking_mode._deserialize_json(
                 data["outputLockingMode"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_json(data: dict) -> GlobalConfiguration:
         import capo_medialive.types.global_configuration_output_timing_source
 
         out["output_timing_source"] = (
-            capo_medialive.types.global_configuration_output_timing_source.deserialize_json(
+            capo_medialive.types.global_configuration_output_timing_source._deserialize_json(
                 data["outputTimingSource"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> GlobalConfiguration:
         import capo_medialive.types.global_configuration_low_framerate_inputs
 
         out["support_low_framerate_inputs"] = (
-            capo_medialive.types.global_configuration_low_framerate_inputs.deserialize_json(
+            capo_medialive.types.global_configuration_low_framerate_inputs._deserialize_json(
                 data["supportLowFramerateInputs"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_json(data: dict) -> GlobalConfiguration:
         import capo_medialive.types.output_locking_settings
 
         out["output_locking_settings"] = (
-            capo_medialive.types.output_locking_settings.deserialize_json(
+            capo_medialive.types.output_locking_settings._deserialize_json(
                 data["outputLockingSettings"]
             )
         )

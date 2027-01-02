@@ -16,14 +16,14 @@ class RenameColumnOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RenameColumnOperation) -> dict:
+def _serialize_json(value: RenameColumnOperation) -> dict:
     out: dict = {}
     out["ColumnName"] = value["column_name"]
     out["NewColumnName"] = value["new_column_name"]
     return out
 
 
-def deserialize_json(data: dict) -> RenameColumnOperation:
+def _deserialize_json(data: dict) -> RenameColumnOperation:
     out: RenameColumnOperation = {}  # type: ignore[typeddict-item]
     if data.get("ColumnName") is not None:
         out["column_name"] = data["ColumnName"]

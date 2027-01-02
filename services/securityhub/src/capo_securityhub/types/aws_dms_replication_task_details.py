@@ -60,7 +60,7 @@ class AwsDmsReplicationTaskDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsDmsReplicationTaskDetails) -> dict:
+def _serialize_json(value: AwsDmsReplicationTaskDetails) -> dict:
     out: dict = {}
     if "cdc_start_position" in value:
         out["CdcStartPosition"] = value["cdc_start_position"]
@@ -91,7 +91,7 @@ def serialize_json(value: AwsDmsReplicationTaskDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsDmsReplicationTaskDetails:
+def _deserialize_json(data: dict) -> AwsDmsReplicationTaskDetails:
     out: AwsDmsReplicationTaskDetails = {}  # type: ignore[typeddict-item]
     if data.get("CdcStartPosition") is not None:
         out["cdc_start_position"] = data["CdcStartPosition"]

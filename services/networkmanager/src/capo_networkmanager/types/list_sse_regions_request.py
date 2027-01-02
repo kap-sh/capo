@@ -20,6 +20,6 @@ class ListSSERegionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSSERegionsRequest) -> dict:
+def _serialize_json(value: ListSSERegionsRequest) -> dict:
     out: dict = {}
     return out

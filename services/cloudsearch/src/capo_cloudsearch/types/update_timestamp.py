@@ -9,9 +9,9 @@ UpdateTimestamp: TypeAlias = datetime.datetime
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> UpdateTimestamp:
+def _from_query_text(text: str) -> UpdateTimestamp:
     return datetime.datetime.fromisoformat(text.replace("Z", "+00:00"))
 
 
-def deserialize_query(el: Element) -> UpdateTimestamp:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> UpdateTimestamp:
+    return _from_query_text(el.text or "")

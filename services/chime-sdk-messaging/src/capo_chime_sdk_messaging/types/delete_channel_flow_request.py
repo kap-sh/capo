@@ -14,6 +14,6 @@ class DeleteChannelFlowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteChannelFlowRequest) -> dict:
+def _serialize_json(value: DeleteChannelFlowRequest) -> dict:
     out: dict = {}
     return out

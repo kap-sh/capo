@@ -22,7 +22,7 @@ class ThemeAlias(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ThemeAlias:
+def _deserialize_json(data: dict) -> ThemeAlias:
     out: ThemeAlias = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

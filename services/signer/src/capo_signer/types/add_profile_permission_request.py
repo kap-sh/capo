@@ -26,7 +26,7 @@ class AddProfilePermissionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddProfilePermissionRequest) -> dict:
+def _serialize_json(value: AddProfilePermissionRequest) -> dict:
     out: dict = {}
     if "profile_version" in value:
         out["profileVersion"] = value["profile_version"]

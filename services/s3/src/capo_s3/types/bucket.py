@@ -27,7 +27,7 @@ class Bucket(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> Bucket:
+def _deserialize_xml(el: Element) -> Bucket:
     out: Bucket = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -36,7 +36,7 @@ def deserialize_xml(el: Element) -> Bucket:
     if child_creation_date is not None:
         import capo_s3.types.creation_date
 
-        out["creation_date"] = capo_s3.types.creation_date.deserialize_xml(
+        out["creation_date"] = capo_s3.types.creation_date._deserialize_xml(
             child_creation_date
         )
     child_bucket_region = el.find("BucketRegion")

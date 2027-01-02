@@ -9,21 +9,21 @@ RiskLevelFilterList: TypeAlias = list["capo_securityagent.types.risk_level.RiskL
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RiskLevelFilterList) -> list:
+def _serialize_json(value: RiskLevelFilterList) -> list:
     import capo_securityagent.types.risk_level
 
     out: list = []
     for item in value:
-        out.append(capo_securityagent.types.risk_level.serialize_json(item))
+        out.append(capo_securityagent.types.risk_level._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> RiskLevelFilterList:
+def _deserialize_json(data: list) -> RiskLevelFilterList:
     import capo_securityagent.types.risk_level
 
     out: RiskLevelFilterList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityagent.types.risk_level.deserialize_json(item))
+        out.append(capo_securityagent.types.risk_level._deserialize_json(item))
     return out

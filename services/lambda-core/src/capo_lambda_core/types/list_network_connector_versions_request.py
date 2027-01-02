@@ -29,6 +29,6 @@ class ListNetworkConnectorVersionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNetworkConnectorVersionsRequest) -> dict:
+def _serialize_json(value: ListNetworkConnectorVersionsRequest) -> dict:
     out: dict = {}
     return out

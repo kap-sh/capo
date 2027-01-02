@@ -16,7 +16,7 @@ class SwitchoverReplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SwitchoverReplicationRequest) -> dict:
+def _serialize_json(value: SwitchoverReplicationRequest) -> dict:
     out: dict = {}
     out["PeerDomainArn"] = value["peer_domain_arn"]
     return out

@@ -11,7 +11,7 @@ RecommendationFeedbackSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RecommendationFeedbackSummaries:
+def _deserialize_json(data: list) -> RecommendationFeedbackSummaries:
     import capo_codeguru_reviewer.types.recommendation_feedback_summary
 
     out: RecommendationFeedbackSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> RecommendationFeedbackSummaries:
         if item is None:
             continue
         out.append(
-            capo_codeguru_reviewer.types.recommendation_feedback_summary.deserialize_json(
+            capo_codeguru_reviewer.types.recommendation_feedback_summary._deserialize_json(
                 item
             )
         )

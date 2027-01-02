@@ -11,18 +11,18 @@ KeyRegistration: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KeyRegistration) -> list:
+def _serialize_json(value: KeyRegistration) -> list:
     import capo_quicksight.types.registered_customer_managed_key
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.registered_customer_managed_key.serialize_json(item)
+            capo_quicksight.types.registered_customer_managed_key._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> KeyRegistration:
+def _deserialize_json(data: list) -> KeyRegistration:
     import capo_quicksight.types.registered_customer_managed_key
 
     out: KeyRegistration = []
@@ -30,6 +30,8 @@ def deserialize_json(data: list) -> KeyRegistration:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.registered_customer_managed_key.deserialize_json(item)
+            capo_quicksight.types.registered_customer_managed_key._deserialize_json(
+                item
+            )
         )
     return out

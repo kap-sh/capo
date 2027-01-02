@@ -22,14 +22,14 @@ class Event(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Event:
+def _deserialize_aws_json_1_1(data: dict) -> Event:
     out: Event = {}  # type: ignore[typeddict-item]
     if data.get("SourceName") is not None:
         out["source_name"] = data["SourceName"]
     if data.get("SourceType") is not None:
         import capo_dax.types.source_type
 
-        out["source_type"] = capo_dax.types.source_type.deserialize_aws_json_1_1(
+        out["source_type"] = capo_dax.types.source_type._deserialize_aws_json_1_1(
             data["SourceType"]
         )
     if data.get("Message") is not None:
@@ -37,5 +37,5 @@ def deserialize_aws_json_1_1(data: dict) -> Event:
     if data.get("Date") is not None:
         import capo_dax.types.t_stamp
 
-        out["date"] = capo_dax.types.t_stamp.deserialize_aws_json_1_1(data["Date"])
+        out["date"] = capo_dax.types.t_stamp._deserialize_aws_json_1_1(data["Date"])
     return out

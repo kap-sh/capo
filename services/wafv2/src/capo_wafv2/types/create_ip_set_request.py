@@ -29,28 +29,28 @@ class CreateIPSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateIPSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateIPSetRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_wafv2.types.scope
 
-    out["Scope"] = capo_wafv2.types.scope.serialize_aws_json_1_1(value["scope"])
+    out["Scope"] = capo_wafv2.types.scope._serialize_aws_json_1_1(value["scope"])
     if "description" in value:
         out["Description"] = value["description"]
     import capo_wafv2.types.ip_address_version
 
     out["IPAddressVersion"] = (
-        capo_wafv2.types.ip_address_version.serialize_aws_json_1_1(
+        capo_wafv2.types.ip_address_version._serialize_aws_json_1_1(
             value["ip_address_version"]
         )
     )
     import capo_wafv2.types.ip_addresses
 
-    out["Addresses"] = capo_wafv2.types.ip_addresses.serialize_aws_json_1_1(
+    out["Addresses"] = capo_wafv2.types.ip_addresses._serialize_aws_json_1_1(
         value["addresses"]
     )
     if "tags" in value:
         import capo_wafv2.types.tag_list
 
-        out["Tags"] = capo_wafv2.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_wafv2.types.tag_list._serialize_aws_json_1_1(value["tags"])
     return out

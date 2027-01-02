@@ -16,10 +16,12 @@ class MetadataTableConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: MetadataTableConfiguration, parent: Element, tag: str) -> None:
+def _serialize_xml(
+    value: MetadataTableConfiguration, parent: Element, tag: str
+) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.s3_tables_destination
 
-    capo_s3.types.s3_tables_destination.serialize_xml(
+    capo_s3.types.s3_tables_destination._serialize_xml(
         value["s3_tables_destination"], el, "S3TablesDestination"
     )

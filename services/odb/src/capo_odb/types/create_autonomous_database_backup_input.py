@@ -27,7 +27,7 @@ class CreateAutonomousDatabaseBackupInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateAutonomousDatabaseBackupInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateAutonomousDatabaseBackupInput) -> dict:
     out: dict = {}
     out["autonomousDatabaseId"] = value["autonomous_database_id"]
     if "display_name" in value:
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: CreateAutonomousDatabaseBackupInput) -> dict:
     if "tags" in value:
         import capo_odb.types.request_tag_map
 
-        out["tags"] = capo_odb.types.request_tag_map.serialize_aws_json_1_0(
+        out["tags"] = capo_odb.types.request_tag_map._serialize_aws_json_1_0(
             value["tags"]
         )
     return out

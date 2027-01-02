@@ -11,7 +11,7 @@ PutEventsResultEntryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> PutEventsResultEntryList:
+def _deserialize_cbor(data: list) -> PutEventsResultEntryList:
     import capo_eventbridgev2.types.put_events_result_entry
 
     out: PutEventsResultEntryList = []
@@ -19,6 +19,6 @@ def deserialize_cbor(data: list) -> PutEventsResultEntryList:
         if item is None:
             continue
         out.append(
-            capo_eventbridgev2.types.put_events_result_entry.deserialize_cbor(item)
+            capo_eventbridgev2.types.put_events_result_entry._deserialize_cbor(item)
         )
     return out

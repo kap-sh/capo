@@ -33,7 +33,7 @@ PrivateEndpoint: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivateEndpoint) -> dict:
+def _serialize_json(value: PrivateEndpoint) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PrivateEndpoint: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -42,7 +42,7 @@ def serialize_json(value: PrivateEndpoint) -> dict:
         import capo_bedrock_agentcore_control.types.self_managed_lattice_resource
 
         return {
-            "selfManagedLatticeResource": capo_bedrock_agentcore_control.types.self_managed_lattice_resource.serialize_json(
+            "selfManagedLatticeResource": capo_bedrock_agentcore_control.types.self_managed_lattice_resource._serialize_json(
                 value["selfManagedLatticeResource"]
             )
         }
@@ -50,7 +50,7 @@ def serialize_json(value: PrivateEndpoint) -> dict:
         import capo_bedrock_agentcore_control.types.managed_vpc_resource
 
         return {
-            "managedVpcResource": capo_bedrock_agentcore_control.types.managed_vpc_resource.serialize_json(
+            "managedVpcResource": capo_bedrock_agentcore_control.types.managed_vpc_resource._serialize_json(
                 value["managedVpcResource"]
             )
         }
@@ -58,12 +58,12 @@ def serialize_json(value: PrivateEndpoint) -> dict:
         raise SerializationError("PrivateEndpoint: no variant present")
 
 
-def deserialize_json(data: dict) -> PrivateEndpoint:
+def _deserialize_json(data: dict) -> PrivateEndpoint:
     if data.get("selfManagedLatticeResource") is not None:
         import capo_bedrock_agentcore_control.types.self_managed_lattice_resource
 
         return {
-            "selfManagedLatticeResource": capo_bedrock_agentcore_control.types.self_managed_lattice_resource.deserialize_json(
+            "selfManagedLatticeResource": capo_bedrock_agentcore_control.types.self_managed_lattice_resource._deserialize_json(
                 data["selfManagedLatticeResource"]
             )
         }
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> PrivateEndpoint:
         import capo_bedrock_agentcore_control.types.managed_vpc_resource
 
         return {
-            "managedVpcResource": capo_bedrock_agentcore_control.types.managed_vpc_resource.deserialize_json(
+            "managedVpcResource": capo_bedrock_agentcore_control.types.managed_vpc_resource._deserialize_json(
                 data["managedVpcResource"]
             )
         }

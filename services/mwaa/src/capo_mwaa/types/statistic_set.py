@@ -15,7 +15,7 @@ class StatisticSet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StatisticSet) -> dict:
+def _serialize_json(value: StatisticSet) -> dict:
     out: dict = {}
     if "sample_count" in value:
         out["SampleCount"] = value["sample_count"]

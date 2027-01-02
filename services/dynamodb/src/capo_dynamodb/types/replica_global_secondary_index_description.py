@@ -29,7 +29,7 @@ class ReplicaGlobalSecondaryIndexDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ReplicaGlobalSecondaryIndexDescription:
+def _deserialize_aws_json_1_0(data: dict) -> ReplicaGlobalSecondaryIndexDescription:
     out: ReplicaGlobalSecondaryIndexDescription = {}  # type: ignore[typeddict-item]
     if data.get("IndexName") is not None:
         out["index_name"] = data["IndexName"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicaGlobalSecondaryIndexDescripti
         import capo_dynamodb.types.provisioned_throughput_override
 
         out["provisioned_throughput_override"] = (
-            capo_dynamodb.types.provisioned_throughput_override.deserialize_aws_json_1_0(
+            capo_dynamodb.types.provisioned_throughput_override._deserialize_aws_json_1_0(
                 data["ProvisionedThroughputOverride"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicaGlobalSecondaryIndexDescripti
         import capo_dynamodb.types.on_demand_throughput_override
 
         out["on_demand_throughput_override"] = (
-            capo_dynamodb.types.on_demand_throughput_override.deserialize_aws_json_1_0(
+            capo_dynamodb.types.on_demand_throughput_override._deserialize_aws_json_1_0(
                 data["OnDemandThroughputOverride"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicaGlobalSecondaryIndexDescripti
         import capo_dynamodb.types.global_secondary_index_warm_throughput_description
 
         out["warm_throughput"] = (
-            capo_dynamodb.types.global_secondary_index_warm_throughput_description.deserialize_aws_json_1_0(
+            capo_dynamodb.types.global_secondary_index_warm_throughput_description._deserialize_aws_json_1_0(
                 data["WarmThroughput"]
             )
         )

@@ -28,14 +28,14 @@ class ListSourceServerActionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSourceServerActionsRequest) -> dict:
+def _serialize_json(value: ListSourceServerActionsRequest) -> dict:
     out: dict = {}
     out["sourceServerID"] = value["source_server_id"]
     if "filters" in value:
         import capo_mgn.types.source_server_actions_request_filters
 
         out["filters"] = (
-            capo_mgn.types.source_server_actions_request_filters.serialize_json(
+            capo_mgn.types.source_server_actions_request_filters._serialize_json(
                 value["filters"]
             )
         )

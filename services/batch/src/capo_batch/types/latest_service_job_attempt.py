@@ -16,13 +16,13 @@ class LatestServiceJobAttempt(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LatestServiceJobAttempt:
+def _deserialize_json(data: dict) -> LatestServiceJobAttempt:
     out: LatestServiceJobAttempt = {}  # type: ignore[typeddict-item]
     if data.get("serviceResourceId") is not None:
         import capo_batch.types.service_resource_id
 
         out["service_resource_id"] = (
-            capo_batch.types.service_resource_id.deserialize_json(
+            capo_batch.types.service_resource_id._deserialize_json(
                 data["serviceResourceId"]
             )
         )

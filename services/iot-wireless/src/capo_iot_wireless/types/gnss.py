@@ -33,7 +33,7 @@ class Gnss(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Gnss) -> dict:
+def _serialize_json(value: Gnss) -> dict:
     out: dict = {}
     out["Payload"] = value["payload"]
     if "capture_time" in value:
@@ -59,7 +59,7 @@ def serialize_json(value: Gnss) -> dict:
     if "assist_position" in value:
         import capo_iot_wireless.types.assist_position
 
-        out["AssistPosition"] = capo_iot_wireless.types.assist_position.serialize_json(
+        out["AssistPosition"] = capo_iot_wireless.types.assist_position._serialize_json(
             value["assist_position"]
         )
     if "assist_altitude" in value:

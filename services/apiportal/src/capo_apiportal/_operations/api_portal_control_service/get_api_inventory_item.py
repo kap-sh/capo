@@ -34,19 +34,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_apiportal.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_apiportal.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "BadRequestException":
-            raise capo_apiportal.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_apiportal.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_apiportal.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_apiportal.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_apiportal.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_apiportal.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_apiportal.types.get_api_inventory_item_response.GetApiInventoryItemResponse:
-    out: capo_apiportal.types.get_api_inventory_item_response.GetApiInventoryItemResponse = capo_apiportal.types.get_api_inventory_item_response.deserialize_json(
+    out: capo_apiportal.types.get_api_inventory_item_response.GetApiInventoryItemResponse = capo_apiportal.types.get_api_inventory_item_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -65,7 +65,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_apiportal.types.get_api_inventory_item_response.GetApiInventoryItemResponse:
-    out: capo_apiportal.types.get_api_inventory_item_response.GetApiInventoryItemResponse = capo_apiportal.types.get_api_inventory_item_response.deserialize_json(
+    out: capo_apiportal.types.get_api_inventory_item_response.GetApiInventoryItemResponse = capo_apiportal.types.get_api_inventory_item_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -119,7 +119,7 @@ def build_request(
         params.append(
             (
                 "method",
-                capo_apiportal.types.http_method.serialize_json(input_["method"]),
+                capo_apiportal.types.http_method._serialize_json(input_["method"]),
             )
         )
     if "host" in input_:

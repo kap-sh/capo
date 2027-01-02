@@ -48,23 +48,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_0(
+            raise capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_timestream_influxdb.errors.internal_server_exception.InternalServerException.from_aws_json_1_0(
+            raise capo_timestream_influxdb.errors.internal_server_exception.InternalServerException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_timestream_influxdb.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_0(
+            raise capo_timestream_influxdb.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_timestream_influxdb.errors.throttling_exception.ThrottlingException.from_aws_json_1_0(
+            raise capo_timestream_influxdb.errors.throttling_exception.ThrottlingException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_timestream_influxdb.errors.validation_exception.ValidationException.from_aws_json_1_0(
+            raise capo_timestream_influxdb.errors.validation_exception.ValidationException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -75,7 +75,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_timestream_influxdb.types.get_db_instance_output.GetDbInstanceOutput:
     out: capo_timestream_influxdb.types.get_db_instance_output.GetDbInstanceOutput = (
-        capo_timestream_influxdb.types.get_db_instance_output.deserialize_aws_json_1_0(
+        capo_timestream_influxdb.types.get_db_instance_output._deserialize_aws_json_1_0(
             json.loads(response.read() or b"{}")
         )
     )
@@ -86,7 +86,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_timestream_influxdb.types.get_db_instance_output.GetDbInstanceOutput:
     out: capo_timestream_influxdb.types.get_db_instance_output.GetDbInstanceOutput = (
-        capo_timestream_influxdb.types.get_db_instance_output.deserialize_aws_json_1_0(
+        capo_timestream_influxdb.types.get_db_instance_output._deserialize_aws_json_1_0(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -140,7 +140,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonTimestreamInfluxDB.GetDbInstance"
     body: bytes | None = json.dumps(
-        capo_timestream_influxdb.types.get_db_instance_input.serialize_aws_json_1_0(
+        capo_timestream_influxdb.types.get_db_instance_input._serialize_aws_json_1_0(
             input_
         ),
         allow_nan=False,

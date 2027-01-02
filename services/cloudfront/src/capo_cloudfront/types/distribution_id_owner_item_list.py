@@ -13,19 +13,19 @@ DistributionIdOwnerItemList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DistributionIdOwnerItemList:
+def _deserialize_xml(el: Element) -> DistributionIdOwnerItemList:
     import capo_cloudfront.types.distribution_id_owner
 
     out: DistributionIdOwnerItemList = []
     for child in el.findall("DistributionIdOwner"):
-        out.append(capo_cloudfront.types.distribution_id_owner.deserialize_xml(child))
+        out.append(capo_cloudfront.types.distribution_id_owner._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> DistributionIdOwnerItemList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> DistributionIdOwnerItemList:
     import capo_cloudfront.types.distribution_id_owner
 
     out: DistributionIdOwnerItemList = []
     for child in parent.findall(tag):
-        out.append(capo_cloudfront.types.distribution_id_owner.deserialize_xml(child))
+        out.append(capo_cloudfront.types.distribution_id_owner._deserialize_xml(child))
     return out

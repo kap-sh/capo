@@ -7,9 +7,9 @@ AwsPartition: TypeAlias = Literal["aws-eusc",]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AwsPartition) -> str:
+def _serialize_aws_json_1_0(value: AwsPartition) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> AwsPartition:
+def _deserialize_aws_json_1_0(data: str) -> AwsPartition:
     return cast(AwsPartition, data)

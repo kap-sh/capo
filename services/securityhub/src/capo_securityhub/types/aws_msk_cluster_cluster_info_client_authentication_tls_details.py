@@ -19,7 +19,7 @@ class AwsMskClusterClusterInfoClientAuthenticationTlsDetails(TypedDict, closed=T
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsMskClusterClusterInfoClientAuthenticationTlsDetails,
 ) -> dict:
     out: dict = {}
@@ -27,7 +27,7 @@ def serialize_json(
         import capo_securityhub.types.string_list
 
         out["CertificateAuthorityArnList"] = (
-            capo_securityhub.types.string_list.serialize_json(
+            capo_securityhub.types.string_list._serialize_json(
                 value["certificate_authority_arn_list"]
             )
         )
@@ -36,7 +36,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsMskClusterClusterInfoClientAuthenticationTlsDetails:
     out: AwsMskClusterClusterInfoClientAuthenticationTlsDetails = {}  # type: ignore[typeddict-item]
@@ -44,7 +44,7 @@ def deserialize_json(
         import capo_securityhub.types.string_list
 
         out["certificate_authority_arn_list"] = (
-            capo_securityhub.types.string_list.deserialize_json(
+            capo_securityhub.types.string_list._deserialize_json(
                 data["CertificateAuthorityArnList"]
             )
         )

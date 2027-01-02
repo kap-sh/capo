@@ -19,39 +19,39 @@ class EksAccessEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksAccessEntry) -> dict:
+def _serialize_json(value: EksAccessEntry) -> dict:
     out: dict = {}
     if "desired_state" in value:
         import capo_batch.types.eks_access_entry_desired_state
 
         out["desiredState"] = (
-            capo_batch.types.eks_access_entry_desired_state.serialize_json(
+            capo_batch.types.eks_access_entry_desired_state._serialize_json(
                 value["desired_state"]
             )
         )
     if "status" in value:
         import capo_batch.types.eks_access_entry_status
 
-        out["status"] = capo_batch.types.eks_access_entry_status.serialize_json(
+        out["status"] = capo_batch.types.eks_access_entry_status._serialize_json(
             value["status"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> EksAccessEntry:
+def _deserialize_json(data: dict) -> EksAccessEntry:
     out: EksAccessEntry = {}  # type: ignore[typeddict-item]
     if data.get("desiredState") is not None:
         import capo_batch.types.eks_access_entry_desired_state
 
         out["desired_state"] = (
-            capo_batch.types.eks_access_entry_desired_state.deserialize_json(
+            capo_batch.types.eks_access_entry_desired_state._deserialize_json(
                 data["desiredState"]
             )
         )
     if data.get("status") is not None:
         import capo_batch.types.eks_access_entry_status
 
-        out["status"] = capo_batch.types.eks_access_entry_status.deserialize_json(
+        out["status"] = capo_batch.types.eks_access_entry_status._deserialize_json(
             data["status"]
         )
     return out

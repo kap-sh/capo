@@ -9,9 +9,9 @@ ThresholdUnit: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThresholdUnit) -> str:
+def _serialize_json(value: ThresholdUnit) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ThresholdUnit:
+def _deserialize_json(data: str) -> ThresholdUnit:
     return cast(ThresholdUnit, data)

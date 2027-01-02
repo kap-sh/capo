@@ -17,12 +17,12 @@ class ListBuildsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListBuildsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListBuildsOutput:
     out: ListBuildsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ids") is not None:
         import capo_codebuild.types.build_ids
 
-        out["ids"] = capo_codebuild.types.build_ids.deserialize_aws_json_1_1(
+        out["ids"] = capo_codebuild.types.build_ids._deserialize_aws_json_1_1(
             data["ids"]
         )
     if data.get("nextToken") is not None:
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListBuildsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListBuildsOutput:
+def _deserialize_cbor(data: dict) -> ListBuildsOutput:
     out: ListBuildsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ids") is not None:
         import capo_codebuild.types.build_ids
 
-        out["ids"] = capo_codebuild.types.build_ids.deserialize_cbor(data["ids"])
+        out["ids"] = capo_codebuild.types.build_ids._deserialize_cbor(data["ids"])
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     return out

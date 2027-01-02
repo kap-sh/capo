@@ -33,7 +33,7 @@ class UpdateContentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateContentRequest) -> dict:
+def _serialize_json(value: UpdateContentRequest) -> dict:
     out: dict = {}
     if "revision_id" in value:
         out["revisionId"] = value["revision_id"]
@@ -46,7 +46,7 @@ def serialize_json(value: UpdateContentRequest) -> dict:
     if "metadata" in value:
         import capo_wisdom.types.content_metadata
 
-        out["metadata"] = capo_wisdom.types.content_metadata.serialize_json(
+        out["metadata"] = capo_wisdom.types.content_metadata._serialize_json(
             value["metadata"]
         )
     if "upload_id" in value:

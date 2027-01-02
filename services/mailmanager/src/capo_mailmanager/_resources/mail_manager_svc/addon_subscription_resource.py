@@ -93,7 +93,7 @@ class AddonSubscriptionResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAddonSubscription")
         )
         input_: capo_mailmanager.types.create_addon_subscription_request.CreateAddonSubscriptionRequest = {
@@ -155,7 +155,7 @@ class AddonSubscriptionResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAddonSubscription")
         )
         input_: capo_mailmanager.types.get_addon_subscription_request.GetAddonSubscriptionRequest = {
@@ -212,7 +212,7 @@ class AddonSubscriptionResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAddonSubscription")
         )
         input_: capo_mailmanager.types.delete_addon_subscription_request.DeleteAddonSubscriptionRequest = {
@@ -272,7 +272,7 @@ class AddonSubscriptionResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAddonSubscriptions")
         )
         input_: capo_mailmanager.types.list_addon_subscriptions_request.ListAddonSubscriptionsRequest = {}
@@ -346,7 +346,7 @@ class AsyncAddonSubscriptionResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAddonSubscription")
         )
         input_: capo_mailmanager.types.create_addon_subscription_request.CreateAddonSubscriptionRequest = {
@@ -410,7 +410,7 @@ class AsyncAddonSubscriptionResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAddonSubscription")
         )
         input_: capo_mailmanager.types.get_addon_subscription_request.GetAddonSubscriptionRequest = {
@@ -469,7 +469,7 @@ class AsyncAddonSubscriptionResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAddonSubscription")
         )
         input_: capo_mailmanager.types.delete_addon_subscription_request.DeleteAddonSubscriptionRequest = {
@@ -531,7 +531,7 @@ class AsyncAddonSubscriptionResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAddonSubscriptions")
         )
         input_: capo_mailmanager.types.list_addon_subscriptions_request.ListAddonSubscriptionsRequest = {}

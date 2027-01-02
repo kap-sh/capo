@@ -9,13 +9,13 @@ class MembershipSyntheticDataGenerationPaymentConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MembershipSyntheticDataGenerationPaymentConfig) -> dict:
+def _serialize_json(value: MembershipSyntheticDataGenerationPaymentConfig) -> dict:
     out: dict = {}
     out["isResponsible"] = value["is_responsible"]
     return out
 
 
-def deserialize_json(data: dict) -> MembershipSyntheticDataGenerationPaymentConfig:
+def _deserialize_json(data: dict) -> MembershipSyntheticDataGenerationPaymentConfig:
     out: MembershipSyntheticDataGenerationPaymentConfig = {}  # type: ignore[typeddict-item]
     if data.get("isResponsible") is not None:
         out["is_responsible"] = data["isResponsible"]

@@ -18,7 +18,7 @@ class AdjustmentType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AdjustmentType:
+def _deserialize_query(el: Element) -> AdjustmentType:
     out: AdjustmentType = {}  # type: ignore[typeddict-item]
     child_adjustment_type = el.find("AdjustmentType")
     if child_adjustment_type is not None:

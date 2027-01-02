@@ -24,13 +24,13 @@ class TrackMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TrackMapping:
+def _deserialize_json(data: dict) -> TrackMapping:
     out: TrackMapping = {}  # type: ignore[typeddict-item]
     if data.get("audioTrackIndexes") is not None:
         import capo_mediaconvert.types.__list_of__integer
 
         out["audio_track_indexes"] = (
-            capo_mediaconvert.types.__list_of__integer.deserialize_json(
+            capo_mediaconvert.types.__list_of__integer._deserialize_json(
                 data["audioTrackIndexes"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> TrackMapping:
         import capo_mediaconvert.types.__list_of__integer
 
         out["data_track_indexes"] = (
-            capo_mediaconvert.types.__list_of__integer.deserialize_json(
+            capo_mediaconvert.types.__list_of__integer._deserialize_json(
                 data["dataTrackIndexes"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> TrackMapping:
         import capo_mediaconvert.types.__list_of__integer
 
         out["video_track_indexes"] = (
-            capo_mediaconvert.types.__list_of__integer.deserialize_json(
+            capo_mediaconvert.types.__list_of__integer._deserialize_json(
                 data["videoTrackIndexes"]
             )
         )

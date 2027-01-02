@@ -14,7 +14,7 @@ class CreateThreatEntitySetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateThreatEntitySetResponse:
+def _deserialize_json(data: dict) -> CreateThreatEntitySetResponse:
     out: CreateThreatEntitySetResponse = {}  # type: ignore[typeddict-item]
     if data.get("threatEntitySetId") is not None:
         out["threat_entity_set_id"] = data["threatEntitySetId"]

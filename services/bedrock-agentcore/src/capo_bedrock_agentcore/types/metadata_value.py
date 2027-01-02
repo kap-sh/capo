@@ -16,7 +16,7 @@ MetadataValue: TypeAlias = MetadataValueStringValueMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataValue) -> dict:
+def _serialize_json(value: MetadataValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"MetadataValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -27,7 +27,7 @@ def serialize_json(value: MetadataValue) -> dict:
         raise SerializationError("MetadataValue: no variant present")
 
 
-def deserialize_json(data: dict) -> MetadataValue:
+def _deserialize_json(data: dict) -> MetadataValue:
     if data.get("stringValue") is not None:
         return {"stringValue": data["stringValue"]}
     else:

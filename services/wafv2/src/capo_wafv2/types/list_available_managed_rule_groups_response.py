@@ -19,7 +19,7 @@ class ListAvailableManagedRuleGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAvailableManagedRuleGroupsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListAvailableManagedRuleGroupsResponse:
     out: ListAvailableManagedRuleGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextMarker") is not None:
         out["next_marker"] = data["NextMarker"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListAvailableManagedRuleGroupsRespon
         import capo_wafv2.types.managed_rule_group_summaries
 
         out["managed_rule_groups"] = (
-            capo_wafv2.types.managed_rule_group_summaries.deserialize_aws_json_1_1(
+            capo_wafv2.types.managed_rule_group_summaries._deserialize_aws_json_1_1(
                 data["ManagedRuleGroups"]
             )
         )

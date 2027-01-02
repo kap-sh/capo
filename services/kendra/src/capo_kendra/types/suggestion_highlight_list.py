@@ -11,7 +11,7 @@ SuggestionHighlightList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SuggestionHighlightList:
+def _deserialize_aws_json_1_1(data: list) -> SuggestionHighlightList:
     import capo_kendra.types.suggestion_highlight
 
     out: SuggestionHighlightList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> SuggestionHighlightList:
         if item is None:
             continue
         out.append(
-            capo_kendra.types.suggestion_highlight.deserialize_aws_json_1_1(item)
+            capo_kendra.types.suggestion_highlight._deserialize_aws_json_1_1(item)
         )
     return out

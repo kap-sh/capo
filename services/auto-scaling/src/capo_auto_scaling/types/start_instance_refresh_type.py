@@ -29,7 +29,7 @@ class StartInstanceRefreshType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: StartInstanceRefreshType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -40,18 +40,18 @@ def serialize_query(
     if "strategy" in value:
         import capo_auto_scaling.types.refresh_strategy
 
-        capo_auto_scaling.types.refresh_strategy.serialize_query(
+        capo_auto_scaling.types.refresh_strategy._serialize_query(
             value["strategy"], pairs, f"{key_prefix}Strategy"
         )
     if "desired_configuration" in value:
         import capo_auto_scaling.types.desired_configuration
 
-        capo_auto_scaling.types.desired_configuration.serialize_query(
+        capo_auto_scaling.types.desired_configuration._serialize_query(
             value["desired_configuration"], pairs, f"{key_prefix}DesiredConfiguration"
         )
     if "preferences" in value:
         import capo_auto_scaling.types.refresh_preferences
 
-        capo_auto_scaling.types.refresh_preferences.serialize_query(
+        capo_auto_scaling.types.refresh_preferences._serialize_query(
             value["preferences"], pairs, f"{key_prefix}Preferences"
         )

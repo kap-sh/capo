@@ -16,11 +16,11 @@ class CreateIpamResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateIpamResult:
+def _deserialize_ec2_query(el: Element) -> CreateIpamResult:
     out: CreateIpamResult = {}  # type: ignore[typeddict-item]
     child_ipam = el.find("ipam")
     if child_ipam is not None:
         import capo_ec2.types.ipam
 
-        out["ipam"] = capo_ec2.types.ipam.deserialize_ec2_query(child_ipam)
+        out["ipam"] = capo_ec2.types.ipam._deserialize_ec2_query(child_ipam)
     return out

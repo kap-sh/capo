@@ -17,13 +17,13 @@ class SearchSort(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchSort) -> dict:
+def _serialize_aws_json_1_1(value: SearchSort) -> dict:
     out: dict = {}
     out["Attribute"] = value["attribute"]
     if "order" in value:
         import capo_glue.types.search_sort_order
 
-        out["Order"] = capo_glue.types.search_sort_order.serialize_aws_json_1_1(
+        out["Order"] = capo_glue.types.search_sort_order._serialize_aws_json_1_1(
             value["order"]
         )
     return out

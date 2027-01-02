@@ -27,7 +27,7 @@ class DeleteLaunchTemplateVersionsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: DeleteLaunchTemplateVersionsRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -46,6 +46,6 @@ def serialize_ec2_query(
     if "versions" in value:
         import capo_ec2.types.version_string_list
 
-        capo_ec2.types.version_string_list.serialize_ec2_query(
+        capo_ec2.types.version_string_list._serialize_ec2_query(
             value["versions"], pairs, f"{key_prefix}LaunchTemplateVersion"
         )

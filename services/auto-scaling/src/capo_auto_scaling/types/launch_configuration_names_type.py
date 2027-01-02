@@ -22,14 +22,14 @@ class LaunchConfigurationNamesType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: LaunchConfigurationNamesType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "launch_configuration_names" in value:
         import capo_auto_scaling.types.launch_configuration_names
 
-        capo_auto_scaling.types.launch_configuration_names.serialize_query(
+        capo_auto_scaling.types.launch_configuration_names._serialize_query(
             value["launch_configuration_names"],
             pairs,
             f"{key_prefix}LaunchConfigurationNames",

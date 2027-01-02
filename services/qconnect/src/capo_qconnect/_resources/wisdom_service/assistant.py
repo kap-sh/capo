@@ -133,7 +133,7 @@ class Assistant:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAssistant")
         )
         input_: capo_qconnect.types.create_assistant_request.CreateAssistantRequest = {
@@ -193,7 +193,7 @@ class Assistant:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAssistant")
         )
         input_: capo_qconnect.types.get_assistant_request.GetAssistantRequest = {
@@ -241,7 +241,7 @@ class Assistant:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAssistant")
         )
         input_: capo_qconnect.types.delete_assistant_request.DeleteAssistantRequest = {
@@ -290,7 +290,7 @@ class Assistant:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAssistants")
         )
         input_: capo_qconnect.types.list_assistants_request.ListAssistantsRequest = {}
@@ -358,11 +358,11 @@ class Assistant:
         ) -> dict[str, Any]:
             import capo_qconnect.types.get_recommendations_response
 
-            return capo_qconnect.types.get_recommendations_response.redact_sensitive(
+            return capo_qconnect.types.get_recommendations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetRecommendations", redact_output=_redact_output),
         )
@@ -434,7 +434,7 @@ class Assistant:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListModels")
         )
         input_: capo_qconnect.types.list_models_request.ListModelsRequest = {
@@ -493,7 +493,7 @@ class Assistant:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("NotifyRecommendationsReceived")
         )
         input_: capo_qconnect.types.notify_recommendations_received_request.NotifyRecommendationsReceivedRequest = {
@@ -548,7 +548,7 @@ class Assistant:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutFeedback")
         )
         input_: capo_qconnect.types.put_feedback_request.PutFeedbackRequest = {
@@ -624,16 +624,18 @@ class Assistant:
         ) -> dict[str, Any]:
             import capo_qconnect.types.query_assistant_request
 
-            return capo_qconnect.types.query_assistant_request.redact_sensitive(input_)
+            return capo_qconnect.types.query_assistant_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_qconnect.types.query_assistant_response.QueryAssistantResponse",
         ) -> dict[str, Any]:
             import capo_qconnect.types.query_assistant_response
 
-            return capo_qconnect.types.query_assistant_response.redact_sensitive(output)
+            return capo_qconnect.types.query_assistant_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "QueryAssistant",
@@ -708,7 +710,7 @@ class Assistant:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RegisterAssistantReplicaKey")
         )
         input_: capo_qconnect.types.register_assistant_replica_key_request.RegisterAssistantReplicaKeyRequest = {
@@ -767,7 +769,7 @@ class Assistant:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RemoveAssistantAIAgent")
         )
         input_: capo_qconnect.types.remove_assistant_ai_agent_request.RemoveAssistantAIAgentRequest = {
@@ -831,16 +833,16 @@ class Assistant:
         ) -> dict[str, Any]:
             import capo_qconnect.types.retrieve_request
 
-            return capo_qconnect.types.retrieve_request.redact_sensitive(input_)
+            return capo_qconnect.types.retrieve_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_qconnect.types.retrieve_response.RetrieveResponse",
         ) -> dict[str, Any]:
             import capo_qconnect.types.retrieve_response
 
-            return capo_qconnect.types.retrieve_response.redact_sensitive(output)
+            return capo_qconnect.types.retrieve_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "Retrieve", redact_input=_redact_input, redact_output=_redact_output
@@ -899,7 +901,7 @@ class Assistant:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SearchSessions")
         )
         input_: capo_qconnect.types.search_sessions_request.SearchSessionsRequest = {
@@ -961,7 +963,7 @@ class Assistant:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAssistantAIAgent")
         )
         input_: capo_qconnect.types.update_assistant_ai_agent_request.UpdateAssistantAIAgentRequest = {
@@ -1032,7 +1034,7 @@ class AsyncAssistant:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAssistant")
         )
         input_: capo_qconnect.types.create_assistant_request.CreateAssistantRequest = {
@@ -1093,7 +1095,7 @@ class AsyncAssistant:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAssistant")
         )
         input_: capo_qconnect.types.get_assistant_request.GetAssistantRequest = {
@@ -1142,7 +1144,7 @@ class AsyncAssistant:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAssistant")
         )
         input_: capo_qconnect.types.delete_assistant_request.DeleteAssistantRequest = {
@@ -1192,7 +1194,7 @@ class AsyncAssistant:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAssistants")
         )
         input_: capo_qconnect.types.list_assistants_request.ListAssistantsRequest = {}
@@ -1261,11 +1263,11 @@ class AsyncAssistant:
         ) -> dict[str, Any]:
             import capo_qconnect.types.get_recommendations_response
 
-            return capo_qconnect.types.get_recommendations_response.redact_sensitive(
+            return capo_qconnect.types.get_recommendations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetRecommendations", redact_output=_redact_output),
         )
@@ -1338,7 +1340,7 @@ class AsyncAssistant:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListModels")
         )
         input_: capo_qconnect.types.list_models_request.ListModelsRequest = {
@@ -1398,7 +1400,7 @@ class AsyncAssistant:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("NotifyRecommendationsReceived")
         )
         input_: capo_qconnect.types.notify_recommendations_received_request.NotifyRecommendationsReceivedRequest = {
@@ -1454,7 +1456,7 @@ class AsyncAssistant:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutFeedback")
         )
         input_: capo_qconnect.types.put_feedback_request.PutFeedbackRequest = {
@@ -1531,16 +1533,18 @@ class AsyncAssistant:
         ) -> dict[str, Any]:
             import capo_qconnect.types.query_assistant_request
 
-            return capo_qconnect.types.query_assistant_request.redact_sensitive(input_)
+            return capo_qconnect.types.query_assistant_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_qconnect.types.query_assistant_response.QueryAssistantResponse",
         ) -> dict[str, Any]:
             import capo_qconnect.types.query_assistant_response
 
-            return capo_qconnect.types.query_assistant_response.redact_sensitive(output)
+            return capo_qconnect.types.query_assistant_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "QueryAssistant",
@@ -1616,7 +1620,7 @@ class AsyncAssistant:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RegisterAssistantReplicaKey")
         )
         input_: capo_qconnect.types.register_assistant_replica_key_request.RegisterAssistantReplicaKeyRequest = {
@@ -1676,7 +1680,7 @@ class AsyncAssistant:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RemoveAssistantAIAgent")
         )
         input_: capo_qconnect.types.remove_assistant_ai_agent_request.RemoveAssistantAIAgentRequest = {
@@ -1741,16 +1745,16 @@ class AsyncAssistant:
         ) -> dict[str, Any]:
             import capo_qconnect.types.retrieve_request
 
-            return capo_qconnect.types.retrieve_request.redact_sensitive(input_)
+            return capo_qconnect.types.retrieve_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_qconnect.types.retrieve_response.RetrieveResponse",
         ) -> dict[str, Any]:
             import capo_qconnect.types.retrieve_response
 
-            return capo_qconnect.types.retrieve_response.redact_sensitive(output)
+            return capo_qconnect.types.retrieve_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "Retrieve", redact_input=_redact_input, redact_output=_redact_output
@@ -1810,7 +1814,7 @@ class AsyncAssistant:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SearchSessions")
         )
         input_: capo_qconnect.types.search_sessions_request.SearchSessionsRequest = {
@@ -1873,7 +1877,7 @@ class AsyncAssistant:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAssistantAIAgent")
         )
         input_: capo_qconnect.types.update_assistant_ai_agent_request.UpdateAssistantAIAgentRequest = {

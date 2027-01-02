@@ -14,6 +14,6 @@ class DeleteSecurityConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSecurityConfigurationRequest) -> dict:
+def _serialize_json(value: DeleteSecurityConfigurationRequest) -> dict:
     out: dict = {}
     return out

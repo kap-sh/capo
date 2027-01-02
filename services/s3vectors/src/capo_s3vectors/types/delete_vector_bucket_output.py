@@ -8,6 +8,6 @@ class DeleteVectorBucketOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteVectorBucketOutput:
+def _deserialize_json(data: dict) -> DeleteVectorBucketOutput:
     out: DeleteVectorBucketOutput = {}  # type: ignore[typeddict-item]
     return out

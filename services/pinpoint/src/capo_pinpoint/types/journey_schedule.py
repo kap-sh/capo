@@ -21,18 +21,18 @@ class JourneySchedule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JourneySchedule) -> dict:
+def _serialize_json(value: JourneySchedule) -> dict:
     out: dict = {}
     if "end_time" in value:
         import capo_pinpoint.types.__timestamp_iso8601
 
-        out["EndTime"] = capo_pinpoint.types.__timestamp_iso8601.serialize_json(
+        out["EndTime"] = capo_pinpoint.types.__timestamp_iso8601._serialize_json(
             value["end_time"]
         )
     if "start_time" in value:
         import capo_pinpoint.types.__timestamp_iso8601
 
-        out["StartTime"] = capo_pinpoint.types.__timestamp_iso8601.serialize_json(
+        out["StartTime"] = capo_pinpoint.types.__timestamp_iso8601._serialize_json(
             value["start_time"]
         )
     if "timezone" in value:
@@ -40,18 +40,18 @@ def serialize_json(value: JourneySchedule) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> JourneySchedule:
+def _deserialize_json(data: dict) -> JourneySchedule:
     out: JourneySchedule = {}  # type: ignore[typeddict-item]
     if data.get("EndTime") is not None:
         import capo_pinpoint.types.__timestamp_iso8601
 
-        out["end_time"] = capo_pinpoint.types.__timestamp_iso8601.deserialize_json(
+        out["end_time"] = capo_pinpoint.types.__timestamp_iso8601._deserialize_json(
             data["EndTime"]
         )
     if data.get("StartTime") is not None:
         import capo_pinpoint.types.__timestamp_iso8601
 
-        out["start_time"] = capo_pinpoint.types.__timestamp_iso8601.deserialize_json(
+        out["start_time"] = capo_pinpoint.types.__timestamp_iso8601._deserialize_json(
             data["StartTime"]
         )
     if data.get("Timezone") is not None:

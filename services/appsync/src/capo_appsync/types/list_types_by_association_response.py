@@ -17,12 +17,12 @@ class ListTypesByAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTypesByAssociationResponse:
+def _deserialize_json(data: dict) -> ListTypesByAssociationResponse:
     out: ListTypesByAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("types") is not None:
         import capo_appsync.types.type_list
 
-        out["types"] = capo_appsync.types.type_list.deserialize_json(data["types"])
+        out["types"] = capo_appsync.types.type_list._deserialize_json(data["types"])
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     return out

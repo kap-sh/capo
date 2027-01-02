@@ -21,14 +21,14 @@ class PoliciesType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PoliciesType:
+def _deserialize_query(el: Element) -> PoliciesType:
     out: PoliciesType = {}  # type: ignore[typeddict-item]
     child_scaling_policies = el.find("ScalingPolicies")
     if child_scaling_policies is not None:
         import capo_auto_scaling.types.scaling_policies
 
         out["scaling_policies"] = (
-            capo_auto_scaling.types.scaling_policies.deserialize_query(
+            capo_auto_scaling.types.scaling_policies._deserialize_query(
                 child_scaling_policies
             )
         )

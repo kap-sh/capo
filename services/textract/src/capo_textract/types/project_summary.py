@@ -22,7 +22,7 @@ class ProjectSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProjectSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ProjectSummary:
     out: ProjectSummary = {}  # type: ignore[typeddict-item]
     if data.get("ProjectArn") is not None:
         out["project_arn"] = data["ProjectArn"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectSummary:
     if data.get("CreationTime") is not None:
         import capo_textract.types.date_time
 
-        out["creation_time"] = capo_textract.types.date_time.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_textract.types.date_time._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     else:
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectSummary:
         import capo_textract.types.date_time
 
         out["last_modified_time"] = (
-            capo_textract.types.date_time.deserialize_aws_json_1_1(
+            capo_textract.types.date_time._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ProjectSummary:
+def _deserialize_cbor(data: dict) -> ProjectSummary:
     out: ProjectSummary = {}  # type: ignore[typeddict-item]
     if data.get("ProjectArn") is not None:
         out["project_arn"] = data["ProjectArn"]
@@ -65,7 +65,7 @@ def deserialize_cbor(data: dict) -> ProjectSummary:
     if data.get("CreationTime") is not None:
         import capo_textract.types.date_time
 
-        out["creation_time"] = capo_textract.types.date_time.deserialize_cbor(
+        out["creation_time"] = capo_textract.types.date_time._deserialize_cbor(
             data["CreationTime"]
         )
     else:
@@ -77,7 +77,7 @@ def deserialize_cbor(data: dict) -> ProjectSummary:
     if data.get("LastModifiedTime") is not None:
         import capo_textract.types.date_time
 
-        out["last_modified_time"] = capo_textract.types.date_time.deserialize_cbor(
+        out["last_modified_time"] = capo_textract.types.date_time._deserialize_cbor(
             data["LastModifiedTime"]
         )
     return out

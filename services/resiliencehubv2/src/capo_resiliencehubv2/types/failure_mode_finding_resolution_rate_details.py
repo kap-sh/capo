@@ -15,7 +15,7 @@ class FailureModeFindingResolutionRateDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FailureModeFindingResolutionRateDetails:
+def _deserialize_json(data: dict) -> FailureModeFindingResolutionRateDetails:
     out: FailureModeFindingResolutionRateDetails = {}  # type: ignore[typeddict-item]
     if data.get("resolvedFindingCount") is not None:
         out["resolved_finding_count"] = data["resolvedFindingCount"]

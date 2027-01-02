@@ -20,13 +20,13 @@ class ListServerNeighborsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListServerNeighborsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListServerNeighborsResponse:
     out: ListServerNeighborsResponse = {}  # type: ignore[typeddict-item]
     if data.get("neighbors") is not None:
         import capo_application_discovery_service.types.neighbor_details_list
 
         out["neighbors"] = (
-            capo_application_discovery_service.types.neighbor_details_list.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.neighbor_details_list._deserialize_aws_json_1_1(
                 data["neighbors"]
             )
         )

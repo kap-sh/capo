@@ -11,12 +11,12 @@ PackageSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PackageSummaryList:
+def _deserialize_json(data: list) -> PackageSummaryList:
     import capo_codeartifact.types.package_summary
 
     out: PackageSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codeartifact.types.package_summary.deserialize_json(item))
+        out.append(capo_codeartifact.types.package_summary._deserialize_json(item))
     return out

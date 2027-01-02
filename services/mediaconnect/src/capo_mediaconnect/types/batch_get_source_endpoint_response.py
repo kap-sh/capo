@@ -17,13 +17,13 @@ class BatchGetSourceEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetSourceEndpointResponse:
+def _deserialize_json(data: dict) -> BatchGetSourceEndpointResponse:
     out: BatchGetSourceEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("sourceEndpoints") is not None:
         import capo_mediaconnect.types.source_endpoint_list
 
         out["source_endpoints"] = (
-            capo_mediaconnect.types.source_endpoint_list.deserialize_json(
+            capo_mediaconnect.types.source_endpoint_list._deserialize_json(
                 data["sourceEndpoints"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> BatchGetSourceEndpointResponse:
         import capo_mediaconnect.types.batch_get_source_endpoint_error_list
 
         out["errors"] = (
-            capo_mediaconnect.types.batch_get_source_endpoint_error_list.deserialize_json(
+            capo_mediaconnect.types.batch_get_source_endpoint_error_list._deserialize_json(
                 data["errors"]
             )
         )

@@ -14,24 +14,24 @@ class AssetsExport(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssetsExport) -> dict:
+def _serialize_aws_json_1_1(value: AssetsExport) -> dict:
     out: dict = {}
     if "s3_tables_export" in value:
         import capo_glue.types.export_setting
 
-        out["S3TablesExport"] = capo_glue.types.export_setting.serialize_aws_json_1_1(
+        out["S3TablesExport"] = capo_glue.types.export_setting._serialize_aws_json_1_1(
             value["s3_tables_export"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AssetsExport:
+def _deserialize_aws_json_1_1(data: dict) -> AssetsExport:
     out: AssetsExport = {}  # type: ignore[typeddict-item]
     if data.get("S3TablesExport") is not None:
         import capo_glue.types.export_setting
 
         out["s3_tables_export"] = (
-            capo_glue.types.export_setting.deserialize_aws_json_1_1(
+            capo_glue.types.export_setting._deserialize_aws_json_1_1(
                 data["S3TablesExport"]
             )
         )

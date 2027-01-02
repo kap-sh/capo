@@ -27,7 +27,7 @@ class SetPrincipalTagAttributeMapInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SetPrincipalTagAttributeMapInput) -> dict:
+def _serialize_aws_json_1_1(value: SetPrincipalTagAttributeMapInput) -> dict:
     out: dict = {}
     out["IdentityPoolId"] = value["identity_pool_id"]
     out["IdentityProviderName"] = value["identity_provider_name"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: SetPrincipalTagAttributeMapInput) -> dict:
         import capo_cognito_identity.types.principal_tags
 
         out["PrincipalTags"] = (
-            capo_cognito_identity.types.principal_tags.serialize_aws_json_1_1(
+            capo_cognito_identity.types.principal_tags._serialize_aws_json_1_1(
                 value["principal_tags"]
             )
         )

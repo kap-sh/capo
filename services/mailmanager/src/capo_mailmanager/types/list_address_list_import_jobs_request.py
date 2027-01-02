@@ -20,7 +20,7 @@ class ListAddressListImportJobsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAddressListImportJobsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListAddressListImportJobsRequest) -> dict:
     out: dict = {}
     out["AddressListId"] = value["address_list_id"]
     if "next_token" in value:
@@ -31,7 +31,7 @@ def serialize_aws_json_1_0(value: ListAddressListImportJobsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAddressListImportJobsRequest) -> dict:
+def _serialize_cbor(value: ListAddressListImportJobsRequest) -> dict:
     out: dict = {}
     out["AddressListId"] = value["address_list_id"]
     if "next_token" in value:

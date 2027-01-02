@@ -22,21 +22,21 @@ class MessageMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MessageMetadata:
+def _deserialize_json(data: dict) -> MessageMetadata:
     out: MessageMetadata = {}  # type: ignore[typeddict-item]
     if data.get("MessageId") is not None:
         out["message_id"] = data["MessageId"]
     if data.get("Receipts") is not None:
         import capo_connectparticipant.types.receipts
 
-        out["receipts"] = capo_connectparticipant.types.receipts.deserialize_json(
+        out["receipts"] = capo_connectparticipant.types.receipts._deserialize_json(
             data["Receipts"]
         )
     if data.get("MessageProcessingStatus") is not None:
         import capo_connectparticipant.types.message_processing_status
 
         out["message_processing_status"] = (
-            capo_connectparticipant.types.message_processing_status.deserialize_json(
+            capo_connectparticipant.types.message_processing_status._deserialize_json(
                 data["MessageProcessingStatus"]
             )
         )

@@ -39,7 +39,7 @@ class UpdateRelationalDatabaseRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateRelationalDatabaseRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateRelationalDatabaseRequest) -> dict:
     out: dict = {}
     out["relationalDatabaseName"] = value["relational_database_name"]
     if "master_user_password" in value:
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: UpdateRelationalDatabaseRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateRelationalDatabaseRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateRelationalDatabaseRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "master_user_password" in value:
         out["master_user_password"] = "*** Sensitive Data Redacted ***"

@@ -16,7 +16,7 @@ class Warning(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Warning:
+def _deserialize_json(data: dict) -> Warning:
     out: Warning = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         out["code"] = data["Code"]

@@ -19,20 +19,20 @@ class RetrieveConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrieveConfig) -> dict:
+def _serialize_json(value: RetrieveConfig) -> dict:
     out: dict = {}
     out["knowledgeBaseId"] = value["knowledge_base_id"]
     import capo_bedrock.types.knowledge_base_retrieval_configuration
 
     out["knowledgeBaseRetrievalConfiguration"] = (
-        capo_bedrock.types.knowledge_base_retrieval_configuration.serialize_json(
+        capo_bedrock.types.knowledge_base_retrieval_configuration._serialize_json(
             value["knowledge_base_retrieval_configuration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> RetrieveConfig:
+def _deserialize_json(data: dict) -> RetrieveConfig:
     out: RetrieveConfig = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBaseId") is not None:
         out["knowledge_base_id"] = data["knowledgeBaseId"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> RetrieveConfig:
         import capo_bedrock.types.knowledge_base_retrieval_configuration
 
         out["knowledge_base_retrieval_configuration"] = (
-            capo_bedrock.types.knowledge_base_retrieval_configuration.deserialize_json(
+            capo_bedrock.types.knowledge_base_retrieval_configuration._deserialize_json(
                 data["knowledgeBaseRetrievalConfiguration"]
             )
         )
@@ -53,13 +53,13 @@ def deserialize_json(data: dict) -> RetrieveConfig:
     return out
 
 
-def redact_sensitive(value: RetrieveConfig) -> dict[str, Any]:
+def _redact_sensitive(value: RetrieveConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "knowledge_base_retrieval_configuration" in value:
         import capo_bedrock.types.knowledge_base_retrieval_configuration
 
         out["knowledge_base_retrieval_configuration"] = (
-            capo_bedrock.types.knowledge_base_retrieval_configuration.redact_sensitive(
+            capo_bedrock.types.knowledge_base_retrieval_configuration._redact_sensitive(
                 value["knowledge_base_retrieval_configuration"]
             )
         )

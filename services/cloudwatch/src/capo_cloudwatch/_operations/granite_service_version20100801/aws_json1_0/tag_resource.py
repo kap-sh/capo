@@ -34,23 +34,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConcurrentModificationException":
-            raise capo_cloudwatch.errors.concurrent_modification_exception.ConcurrentModificationException.from_aws_json_1_0(
+            raise capo_cloudwatch.errors.concurrent_modification_exception.ConcurrentModificationException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_cloudwatch.errors.conflict_exception.ConflictException.from_aws_json_1_0(
+            raise capo_cloudwatch.errors.conflict_exception.ConflictException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InternalServiceFault":
-            raise capo_cloudwatch.errors.internal_service_fault.InternalServiceFault.from_aws_json_1_0(
+            raise capo_cloudwatch.errors.internal_service_fault.InternalServiceFault._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_cloudwatch.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_aws_json_1_0(
+            raise capo_cloudwatch.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_cloudwatch.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_0(
+            raise capo_cloudwatch.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -116,7 +116,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "GraniteServiceVersion20100801.TagResource"
     body: bytes | None = json.dumps(
-        capo_cloudwatch.types.tag_resource_input.serialize_aws_json_1_0(input_),
+        capo_cloudwatch.types.tag_resource_input._serialize_aws_json_1_0(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.0"

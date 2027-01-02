@@ -19,13 +19,13 @@ class ListFraudstersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListFraudstersResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListFraudstersResponse:
     out: ListFraudstersResponse = {}  # type: ignore[typeddict-item]
     if data.get("FraudsterSummaries") is not None:
         import capo_voice_id.types.fraudster_summaries
 
         out["fraudster_summaries"] = (
-            capo_voice_id.types.fraudster_summaries.deserialize_aws_json_1_0(
+            capo_voice_id.types.fraudster_summaries._deserialize_aws_json_1_0(
                 data["FraudsterSummaries"]
             )
         )

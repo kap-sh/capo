@@ -25,7 +25,7 @@ class S3TablesDestinationResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> S3TablesDestinationResult:
+def _deserialize_xml(el: Element) -> S3TablesDestinationResult:
     out: S3TablesDestinationResult = {}  # type: ignore[typeddict-item]
     child_table_bucket_arn = el.find("TableBucketArn")
     if child_table_bucket_arn is not None:

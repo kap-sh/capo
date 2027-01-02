@@ -64,7 +64,7 @@ class CreateClusterInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateClusterInput) -> dict:
+def _serialize_json(value: CreateClusterInput) -> dict:
     out: dict = {}
     if "deletion_protection_enabled" in value:
         out["deletionProtectionEnabled"] = value["deletion_protection_enabled"]
@@ -73,14 +73,14 @@ def serialize_json(value: CreateClusterInput) -> dict:
     if "tags" in value:
         import capo_dsql.types.tag_map
 
-        out["tags"] = capo_dsql.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_dsql.types.tag_map._serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     if "multi_region_properties" in value:
         import capo_dsql.types.multi_region_properties
 
         out["multiRegionProperties"] = (
-            capo_dsql.types.multi_region_properties.serialize_json(
+            capo_dsql.types.multi_region_properties._serialize_json(
                 value["multi_region_properties"]
             )
         )
@@ -91,11 +91,11 @@ def serialize_json(value: CreateClusterInput) -> dict:
     if "source" in value:
         import capo_dsql.types.cluster_source
 
-        out["source"] = capo_dsql.types.cluster_source.serialize_json(value["source"])
+        out["source"] = capo_dsql.types.cluster_source._serialize_json(value["source"])
     if "metric_groups" in value:
         import capo_dsql.types.metric_group_request_list
 
-        out["metricGroups"] = capo_dsql.types.metric_group_request_list.serialize_json(
+        out["metricGroups"] = capo_dsql.types.metric_group_request_list._serialize_json(
             value["metric_groups"]
         )
     if "bypass_policy_lockout_safety_check" in value:
@@ -107,11 +107,13 @@ def serialize_json(value: CreateClusterInput) -> dict:
     if "early_access" in value:
         import capo_dsql.types.early_access_feature_list
 
-        out["earlyAccess"] = capo_dsql.types.early_access_feature_list.serialize_json(
+        out["earlyAccess"] = capo_dsql.types.early_access_feature_list._serialize_json(
             value["early_access"]
         )
     if "versions" in value:
         import capo_dsql.types.version_list
 
-        out["versions"] = capo_dsql.types.version_list.serialize_json(value["versions"])
+        out["versions"] = capo_dsql.types.version_list._serialize_json(
+            value["versions"]
+        )
     return out

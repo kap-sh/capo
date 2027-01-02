@@ -16,25 +16,25 @@ class DocumentIdOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentIdOptions) -> dict:
+def _serialize_aws_json_1_1(value: DocumentIdOptions) -> dict:
     out: dict = {}
     import capo_firehose.types.default_document_id_format
 
     out["DefaultDocumentIdFormat"] = (
-        capo_firehose.types.default_document_id_format.serialize_aws_json_1_1(
+        capo_firehose.types.default_document_id_format._serialize_aws_json_1_1(
             value["default_document_id_format"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DocumentIdOptions:
+def _deserialize_aws_json_1_1(data: dict) -> DocumentIdOptions:
     out: DocumentIdOptions = {}  # type: ignore[typeddict-item]
     if data.get("DefaultDocumentIdFormat") is not None:
         import capo_firehose.types.default_document_id_format
 
         out["default_document_id_format"] = (
-            capo_firehose.types.default_document_id_format.deserialize_aws_json_1_1(
+            capo_firehose.types.default_document_id_format._deserialize_aws_json_1_1(
                 data["DefaultDocumentIdFormat"]
             )
         )

@@ -9,9 +9,9 @@ JobCreationTime: TypeAlias = datetime.datetime
 
 
 # --- restXml ser/de ---
-def from_xml_text(text: str) -> JobCreationTime:
+def _from_xml_text(text: str) -> JobCreationTime:
     return datetime.datetime.fromisoformat(text.replace("Z", "+00:00"))
 
 
-def deserialize_xml(el: Element) -> JobCreationTime:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> JobCreationTime:
+    return _from_xml_text(el.text or "")

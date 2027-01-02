@@ -21,7 +21,7 @@ class InvalidCampaignStateException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvalidCampaignStateException_:
+def _deserialize_json(data: dict) -> InvalidCampaignStateException_:
     out: InvalidCampaignStateException_ = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:
         out["state"] = data["state"]
@@ -57,10 +57,10 @@ class InvalidCampaignStateException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidCampaignStateException":
-        out = deserialize_json(data)
+        out = _deserialize_json(data)
         if "x-amzn-ErrorType" in response.headers:
             out["x_amz_error_type"] = response.headers["x-amzn-ErrorType"]
         return cls(out, message, response=response)

@@ -14,6 +14,6 @@ class GetDataflowEndpointGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataflowEndpointGroupRequest) -> dict:
+def _serialize_json(value: GetDataflowEndpointGroupRequest) -> dict:
     out: dict = {}
     return out

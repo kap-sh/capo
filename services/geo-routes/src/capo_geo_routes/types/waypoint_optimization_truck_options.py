@@ -43,14 +43,14 @@ class WaypointOptimizationTruckOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaypointOptimizationTruckOptions) -> dict:
+def _serialize_json(value: WaypointOptimizationTruckOptions) -> dict:
     out: dict = {}
     out["GrossWeight"] = value.get("gross_weight", 0)
     if "hazardous_cargos" in value:
         import capo_geo_routes.types.waypoint_optimization_hazardous_cargo_type_list
 
         out["HazardousCargos"] = (
-            capo_geo_routes.types.waypoint_optimization_hazardous_cargo_type_list.serialize_json(
+            capo_geo_routes.types.waypoint_optimization_hazardous_cargo_type_list._serialize_json(
                 value["hazardous_cargos"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_json(value: WaypointOptimizationTruckOptions) -> dict:
         import capo_geo_routes.types.waypoint_optimization_trailer_options
 
         out["Trailer"] = (
-            capo_geo_routes.types.waypoint_optimization_trailer_options.serialize_json(
+            capo_geo_routes.types.waypoint_optimization_trailer_options._serialize_json(
                 value["trailer"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_json(value: WaypointOptimizationTruckOptions) -> dict:
         import capo_geo_routes.types.waypoint_optimization_truck_type
 
         out["TruckType"] = (
-            capo_geo_routes.types.waypoint_optimization_truck_type.serialize_json(
+            capo_geo_routes.types.waypoint_optimization_truck_type._serialize_json(
                 value["truck_type"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_json(value: WaypointOptimizationTruckOptions) -> dict:
     return out
 
 
-def redact_sensitive(value: WaypointOptimizationTruckOptions) -> dict[str, Any]:
+def _redact_sensitive(value: WaypointOptimizationTruckOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "gross_weight" in value:
         out["gross_weight"] = "*** Sensitive Data Redacted ***"
@@ -87,7 +87,7 @@ def redact_sensitive(value: WaypointOptimizationTruckOptions) -> dict[str, Any]:
         import capo_geo_routes.types.waypoint_optimization_hazardous_cargo_type_list
 
         out["hazardous_cargos"] = (
-            capo_geo_routes.types.waypoint_optimization_hazardous_cargo_type_list.redact_sensitive(
+            capo_geo_routes.types.waypoint_optimization_hazardous_cargo_type_list._redact_sensitive(
                 value["hazardous_cargos"]
             )
         )
@@ -99,7 +99,7 @@ def redact_sensitive(value: WaypointOptimizationTruckOptions) -> dict[str, Any]:
         import capo_geo_routes.types.waypoint_optimization_trailer_options
 
         out["trailer"] = (
-            capo_geo_routes.types.waypoint_optimization_trailer_options.redact_sensitive(
+            capo_geo_routes.types.waypoint_optimization_trailer_options._redact_sensitive(
                 value["trailer"]
             )
         )

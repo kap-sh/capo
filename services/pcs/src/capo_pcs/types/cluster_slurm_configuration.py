@@ -45,7 +45,7 @@ class ClusterSlurmConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ClusterSlurmConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> ClusterSlurmConfiguration:
     out: ClusterSlurmConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("scaleDownIdleTimeInSeconds") is not None:
         out["scale_down_idle_time_in_seconds"] = data["scaleDownIdleTimeInSeconds"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> ClusterSlurmConfiguration:
         import capo_pcs.types.slurm_custom_settings
 
         out["slurm_custom_settings"] = (
-            capo_pcs.types.slurm_custom_settings.deserialize_aws_json_1_0(
+            capo_pcs.types.slurm_custom_settings._deserialize_aws_json_1_0(
                 data["slurmCustomSettings"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_0(data: dict) -> ClusterSlurmConfiguration:
         import capo_pcs.types.slurmdbd_custom_settings
 
         out["slurmdbd_custom_settings"] = (
-            capo_pcs.types.slurmdbd_custom_settings.deserialize_aws_json_1_0(
+            capo_pcs.types.slurmdbd_custom_settings._deserialize_aws_json_1_0(
                 data["slurmdbdCustomSettings"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_0(data: dict) -> ClusterSlurmConfiguration:
         import capo_pcs.types.cgroup_custom_settings
 
         out["cgroup_custom_settings"] = (
-            capo_pcs.types.cgroup_custom_settings.deserialize_aws_json_1_0(
+            capo_pcs.types.cgroup_custom_settings._deserialize_aws_json_1_0(
                 data["cgroupCustomSettings"]
             )
         )
@@ -77,32 +77,32 @@ def deserialize_aws_json_1_0(data: dict) -> ClusterSlurmConfiguration:
         import capo_pcs.types.job_submit_plugin_list
 
         out["job_submit_plugins"] = (
-            capo_pcs.types.job_submit_plugin_list.deserialize_aws_json_1_0(
+            capo_pcs.types.job_submit_plugin_list._deserialize_aws_json_1_0(
                 data["jobSubmitPlugins"]
             )
         )
     if data.get("authKey") is not None:
         import capo_pcs.types.slurm_auth_key
 
-        out["auth_key"] = capo_pcs.types.slurm_auth_key.deserialize_aws_json_1_0(
+        out["auth_key"] = capo_pcs.types.slurm_auth_key._deserialize_aws_json_1_0(
             data["authKey"]
         )
     if data.get("jwtAuth") is not None:
         import capo_pcs.types.jwt_auth
 
-        out["jwt_auth"] = capo_pcs.types.jwt_auth.deserialize_aws_json_1_0(
+        out["jwt_auth"] = capo_pcs.types.jwt_auth._deserialize_aws_json_1_0(
             data["jwtAuth"]
         )
     if data.get("accounting") is not None:
         import capo_pcs.types.accounting
 
-        out["accounting"] = capo_pcs.types.accounting.deserialize_aws_json_1_0(
+        out["accounting"] = capo_pcs.types.accounting._deserialize_aws_json_1_0(
             data["accounting"]
         )
     if data.get("slurmRest") is not None:
         import capo_pcs.types.slurm_rest
 
-        out["slurm_rest"] = capo_pcs.types.slurm_rest.deserialize_aws_json_1_0(
+        out["slurm_rest"] = capo_pcs.types.slurm_rest._deserialize_aws_json_1_0(
             data["slurmRest"]
         )
     return out

@@ -11,26 +11,26 @@ QueryStringNamesList: TypeAlias = list["capo_cloudfront.types.string.string"]
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: QueryStringNamesList, parent: Element, tag: str) -> None:
+def _serialize_xml(value: QueryStringNamesList, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     for item in value:
         SubElement(el, "Name").text = str(item)
 
 
-def deserialize_xml(el: Element) -> QueryStringNamesList:
+def _deserialize_xml(el: Element) -> QueryStringNamesList:
     out: QueryStringNamesList = []
     for child in el.findall("Name"):
         out.append(str(child.text or ""))
     return out
 
 
-def serialize_xml_flat(value: QueryStringNamesList, parent: Element, tag: str) -> None:
+def _serialize_xml_flat(value: QueryStringNamesList, parent: Element, tag: str) -> None:
     """Variant for parents with ``@xmlFlattened`` on the referencing member. Items go directly under ``parent``."""
     for item in value:
         SubElement(parent, tag).text = str(item)
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> QueryStringNamesList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> QueryStringNamesList:
     out: QueryStringNamesList = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

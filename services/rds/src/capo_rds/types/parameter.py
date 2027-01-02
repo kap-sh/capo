@@ -44,7 +44,7 @@ class Parameter(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: Parameter, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -73,18 +73,18 @@ def serialize_query(
     if "apply_method" in value:
         import capo_rds.types.apply_method
 
-        capo_rds.types.apply_method.serialize_query(
+        capo_rds.types.apply_method._serialize_query(
             value["apply_method"], pairs, f"{key_prefix}ApplyMethod"
         )
     if "supported_engine_modes" in value:
         import capo_rds.types.engine_mode_list
 
-        capo_rds.types.engine_mode_list.serialize_query(
+        capo_rds.types.engine_mode_list._serialize_query(
             value["supported_engine_modes"], pairs, f"{key_prefix}SupportedEngineModes"
         )
 
 
-def deserialize_query(el: Element) -> Parameter:
+def _deserialize_query(el: Element) -> Parameter:
     out: Parameter = {}  # type: ignore[typeddict-item]
     child_parameter_name = el.find("ParameterName")
     if child_parameter_name is not None:
@@ -117,7 +117,7 @@ def deserialize_query(el: Element) -> Parameter:
     if child_apply_method is not None:
         import capo_rds.types.apply_method
 
-        out["apply_method"] = capo_rds.types.apply_method.deserialize_query(
+        out["apply_method"] = capo_rds.types.apply_method._deserialize_query(
             child_apply_method
         )
     child_supported_engine_modes = el.find("SupportedEngineModes")
@@ -125,7 +125,7 @@ def deserialize_query(el: Element) -> Parameter:
         import capo_rds.types.engine_mode_list
 
         out["supported_engine_modes"] = (
-            capo_rds.types.engine_mode_list.deserialize_query(
+            capo_rds.types.engine_mode_list._deserialize_query(
                 child_supported_engine_modes
             )
         )

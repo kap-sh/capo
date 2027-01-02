@@ -9,6 +9,6 @@ class CancelIndexRebuildInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelIndexRebuildInput) -> dict:
+def _serialize_json(value: CancelIndexRebuildInput) -> dict:
     out: dict = {}
     return out

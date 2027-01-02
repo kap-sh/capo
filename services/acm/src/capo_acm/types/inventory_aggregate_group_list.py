@@ -11,7 +11,7 @@ InventoryAggregateGroupList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> InventoryAggregateGroupList:
+def _deserialize_aws_json_1_1(data: list) -> InventoryAggregateGroupList:
     import capo_acm.types.inventory_aggregate_group
 
     out: InventoryAggregateGroupList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> InventoryAggregateGroupList:
         if item is None:
             continue
         out.append(
-            capo_acm.types.inventory_aggregate_group.deserialize_aws_json_1_1(item)
+            capo_acm.types.inventory_aggregate_group._deserialize_aws_json_1_1(item)
         )
     return out

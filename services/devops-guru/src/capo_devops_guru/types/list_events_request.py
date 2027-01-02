@@ -25,11 +25,11 @@ class ListEventsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEventsRequest) -> dict:
+def _serialize_json(value: ListEventsRequest) -> dict:
     out: dict = {}
     import capo_devops_guru.types.list_events_filters
 
-    out["Filters"] = capo_devops_guru.types.list_events_filters.serialize_json(
+    out["Filters"] = capo_devops_guru.types.list_events_filters._serialize_json(
         value["filters"]
     )
     if "max_results" in value:

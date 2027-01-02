@@ -27,7 +27,7 @@ class UpdateFindingAggregatorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateFindingAggregatorResponse:
+def _deserialize_json(data: dict) -> UpdateFindingAggregatorResponse:
     out: UpdateFindingAggregatorResponse = {}  # type: ignore[typeddict-item]
     if data.get("FindingAggregatorArn") is not None:
         out["finding_aggregator_arn"] = data["FindingAggregatorArn"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> UpdateFindingAggregatorResponse:
     if data.get("Regions") is not None:
         import capo_securityhub.types.string_list
 
-        out["regions"] = capo_securityhub.types.string_list.deserialize_json(
+        out["regions"] = capo_securityhub.types.string_list._deserialize_json(
             data["Regions"]
         )
     return out

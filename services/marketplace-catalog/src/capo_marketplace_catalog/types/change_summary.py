@@ -33,14 +33,14 @@ class ChangeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChangeSummary:
+def _deserialize_json(data: dict) -> ChangeSummary:
     out: ChangeSummary = {}  # type: ignore[typeddict-item]
     if data.get("ChangeType") is not None:
         out["change_type"] = data["ChangeType"]
     if data.get("Entity") is not None:
         import capo_marketplace_catalog.types.entity
 
-        out["entity"] = capo_marketplace_catalog.types.entity.deserialize_json(
+        out["entity"] = capo_marketplace_catalog.types.entity._deserialize_json(
             data["Entity"]
         )
     if data.get("Details") is not None:
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> ChangeSummary:
         import capo_marketplace_catalog.types.error_detail_list
 
         out["error_detail_list"] = (
-            capo_marketplace_catalog.types.error_detail_list.deserialize_json(
+            capo_marketplace_catalog.types.error_detail_list._deserialize_json(
                 data["ErrorDetailList"]
             )
         )

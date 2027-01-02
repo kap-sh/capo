@@ -16,7 +16,7 @@ class TestCaseFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TestCaseFilter) -> dict:
+def _serialize_aws_json_1_1(value: TestCaseFilter) -> dict:
     out: dict = {}
     if "status" in value:
         out["status"] = value["status"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: TestCaseFilter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TestCaseFilter) -> dict:
+def _serialize_cbor(value: TestCaseFilter) -> dict:
     out: dict = {}
     if "status" in value:
         out["status"] = value["status"]

@@ -16,7 +16,7 @@ class RegisterConnectorV2Request(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterConnectorV2Request) -> dict:
+def _serialize_json(value: RegisterConnectorV2Request) -> dict:
     out: dict = {}
     if "auth_code" in value:
         out["AuthCode"] = value["auth_code"]

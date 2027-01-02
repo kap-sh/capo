@@ -31,7 +31,7 @@ class AssetModelPropertyDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetModelPropertyDefinition) -> dict:
+def _serialize_json(value: AssetModelPropertyDefinition) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]
@@ -40,7 +40,7 @@ def serialize_json(value: AssetModelPropertyDefinition) -> dict:
     out["name"] = value["name"]
     import capo_iotsitewise.types.property_data_type
 
-    out["dataType"] = capo_iotsitewise.types.property_data_type.serialize_json(
+    out["dataType"] = capo_iotsitewise.types.property_data_type._serialize_json(
         value["data_type"]
     )
     if "data_type_spec" in value:
@@ -49,5 +49,5 @@ def serialize_json(value: AssetModelPropertyDefinition) -> dict:
         out["unit"] = value["unit"]
     import capo_iotsitewise.types.property_type
 
-    out["type"] = capo_iotsitewise.types.property_type.serialize_json(value["type"])
+    out["type"] = capo_iotsitewise.types.property_type._serialize_json(value["type"])
     return out

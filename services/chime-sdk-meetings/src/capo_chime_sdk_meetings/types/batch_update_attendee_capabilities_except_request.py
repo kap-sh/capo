@@ -24,19 +24,19 @@ class BatchUpdateAttendeeCapabilitiesExceptRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateAttendeeCapabilitiesExceptRequest) -> dict:
+def _serialize_json(value: BatchUpdateAttendeeCapabilitiesExceptRequest) -> dict:
     out: dict = {}
     import capo_chime_sdk_meetings.types.attendee_ids_list
 
     out["ExcludedAttendeeIds"] = (
-        capo_chime_sdk_meetings.types.attendee_ids_list.serialize_json(
+        capo_chime_sdk_meetings.types.attendee_ids_list._serialize_json(
             value["excluded_attendee_ids"]
         )
     )
     import capo_chime_sdk_meetings.types.attendee_capabilities
 
     out["Capabilities"] = (
-        capo_chime_sdk_meetings.types.attendee_capabilities.serialize_json(
+        capo_chime_sdk_meetings.types.attendee_capabilities._serialize_json(
             value["capabilities"]
         )
     )

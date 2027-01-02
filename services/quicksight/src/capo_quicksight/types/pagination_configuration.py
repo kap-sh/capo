@@ -17,14 +17,14 @@ class PaginationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaginationConfiguration) -> dict:
+def _serialize_json(value: PaginationConfiguration) -> dict:
     out: dict = {}
     out["PageSize"] = value["page_size"]
     out["PageNumber"] = value["page_number"]
     return out
 
 
-def deserialize_json(data: dict) -> PaginationConfiguration:
+def _deserialize_json(data: dict) -> PaginationConfiguration:
     out: PaginationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("PageSize") is not None:
         out["page_size"] = data["PageSize"]

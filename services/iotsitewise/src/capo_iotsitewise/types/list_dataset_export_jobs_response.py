@@ -19,12 +19,12 @@ class ListDatasetExportJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDatasetExportJobsResponse:
+def _deserialize_json(data: dict) -> ListDatasetExportJobsResponse:
     out: ListDatasetExportJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobs") is not None:
         import capo_iotsitewise.types.export_job_summary_list
 
-        out["jobs"] = capo_iotsitewise.types.export_job_summary_list.deserialize_json(
+        out["jobs"] = capo_iotsitewise.types.export_job_summary_list._deserialize_json(
             data["jobs"]
         )
     else:

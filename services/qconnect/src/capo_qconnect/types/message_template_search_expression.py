@@ -26,13 +26,13 @@ class MessageTemplateSearchExpression(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageTemplateSearchExpression) -> dict:
+def _serialize_json(value: MessageTemplateSearchExpression) -> dict:
     out: dict = {}
     if "queries" in value:
         import capo_qconnect.types.message_template_query_field_list
 
         out["queries"] = (
-            capo_qconnect.types.message_template_query_field_list.serialize_json(
+            capo_qconnect.types.message_template_query_field_list._serialize_json(
                 value["queries"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: MessageTemplateSearchExpression) -> dict:
         import capo_qconnect.types.message_template_filter_field_list
 
         out["filters"] = (
-            capo_qconnect.types.message_template_filter_field_list.serialize_json(
+            capo_qconnect.types.message_template_filter_field_list._serialize_json(
                 value["filters"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: MessageTemplateSearchExpression) -> dict:
         import capo_qconnect.types.message_template_order_field
 
         out["orderOnField"] = (
-            capo_qconnect.types.message_template_order_field.serialize_json(
+            capo_qconnect.types.message_template_order_field._serialize_json(
                 value["order_on_field"]
             )
         )

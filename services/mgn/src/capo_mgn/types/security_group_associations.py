@@ -24,50 +24,50 @@ class SecurityGroupAssociations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityGroupAssociations) -> dict:
+def _serialize_json(value: SecurityGroupAssociations) -> dict:
     out: dict = {}
     if "cidrs" in value:
         import capo_mgn.types.association_cidr_list
 
-        out["cidrs"] = capo_mgn.types.association_cidr_list.serialize_json(
+        out["cidrs"] = capo_mgn.types.association_cidr_list._serialize_json(
             value["cidrs"]
         )
     if "vm_uui_ds" in value:
         import capo_mgn.types.association_vm_uuid_list
 
-        out["vmUUIDs"] = capo_mgn.types.association_vm_uuid_list.serialize_json(
+        out["vmUUIDs"] = capo_mgn.types.association_vm_uuid_list._serialize_json(
             value["vm_uui_ds"]
         )
     if "user_provided_i_ds" in value:
         import capo_mgn.types.association_user_provided_id_list
 
         out["userProvidedIDs"] = (
-            capo_mgn.types.association_user_provided_id_list.serialize_json(
+            capo_mgn.types.association_user_provided_id_list._serialize_json(
                 value["user_provided_i_ds"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SecurityGroupAssociations:
+def _deserialize_json(data: dict) -> SecurityGroupAssociations:
     out: SecurityGroupAssociations = {}  # type: ignore[typeddict-item]
     if data.get("cidrs") is not None:
         import capo_mgn.types.association_cidr_list
 
-        out["cidrs"] = capo_mgn.types.association_cidr_list.deserialize_json(
+        out["cidrs"] = capo_mgn.types.association_cidr_list._deserialize_json(
             data["cidrs"]
         )
     if data.get("vmUUIDs") is not None:
         import capo_mgn.types.association_vm_uuid_list
 
-        out["vm_uui_ds"] = capo_mgn.types.association_vm_uuid_list.deserialize_json(
+        out["vm_uui_ds"] = capo_mgn.types.association_vm_uuid_list._deserialize_json(
             data["vmUUIDs"]
         )
     if data.get("userProvidedIDs") is not None:
         import capo_mgn.types.association_user_provided_id_list
 
         out["user_provided_i_ds"] = (
-            capo_mgn.types.association_user_provided_id_list.deserialize_json(
+            capo_mgn.types.association_user_provided_id_list._deserialize_json(
                 data["userProvidedIDs"]
             )
         )

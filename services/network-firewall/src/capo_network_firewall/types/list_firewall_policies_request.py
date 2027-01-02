@@ -21,7 +21,7 @@ class ListFirewallPoliciesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListFirewallPoliciesRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListFirewallPoliciesRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_0(value: ListFirewallPoliciesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListFirewallPoliciesRequest) -> dict:
+def _serialize_cbor(value: ListFirewallPoliciesRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]

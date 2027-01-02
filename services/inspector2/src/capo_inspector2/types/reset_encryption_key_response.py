@@ -8,6 +8,6 @@ class ResetEncryptionKeyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResetEncryptionKeyResponse:
+def _deserialize_json(data: dict) -> ResetEncryptionKeyResponse:
     out: ResetEncryptionKeyResponse = {}  # type: ignore[typeddict-item]
     return out

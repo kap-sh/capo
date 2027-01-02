@@ -51,7 +51,7 @@ class ImportJob(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ImportJob:
+def _deserialize_aws_json_1_0(data: dict) -> ImportJob:
     out: ImportJob = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> ImportJob:
         import capo_mailmanager.types.import_job_status
 
         out["status"] = (
-            capo_mailmanager.types.import_job_status.deserialize_aws_json_1_0(
+            capo_mailmanager.types.import_job_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_0(data: dict) -> ImportJob:
         import capo_mailmanager.types.import_data_format
 
         out["import_data_format"] = (
-            capo_mailmanager.types.import_data_format.deserialize_aws_json_1_0(
+            capo_mailmanager.types.import_data_format._deserialize_aws_json_1_0(
                 data["ImportDataFormat"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_0(data: dict) -> ImportJob:
         import capo_mailmanager.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_mailmanager.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["CreatedTimestamp"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_0(data: dict) -> ImportJob:
         import capo_mailmanager.types._prelude.timestamp
 
         out["start_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_mailmanager.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["StartTimestamp"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_0(data: dict) -> ImportJob:
         import capo_mailmanager.types._prelude.timestamp
 
         out["completed_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_mailmanager.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["CompletedTimestamp"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_aws_json_1_0(data: dict) -> ImportJob:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ImportJob:
+def _deserialize_cbor(data: dict) -> ImportJob:
     out: ImportJob = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -146,7 +146,7 @@ def deserialize_cbor(data: dict) -> ImportJob:
     if data.get("Status") is not None:
         import capo_mailmanager.types.import_job_status
 
-        out["status"] = capo_mailmanager.types.import_job_status.deserialize_cbor(
+        out["status"] = capo_mailmanager.types.import_job_status._deserialize_cbor(
             data["Status"]
         )
     else:
@@ -167,7 +167,7 @@ def deserialize_cbor(data: dict) -> ImportJob:
         import capo_mailmanager.types.import_data_format
 
         out["import_data_format"] = (
-            capo_mailmanager.types.import_data_format.deserialize_cbor(
+            capo_mailmanager.types.import_data_format._deserialize_cbor(
                 data["ImportDataFormat"]
             )
         )
@@ -181,7 +181,7 @@ def deserialize_cbor(data: dict) -> ImportJob:
         import capo_mailmanager.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_cbor(
+            capo_mailmanager.types._prelude.timestamp._deserialize_cbor(
                 data["CreatedTimestamp"]
             )
         )
@@ -195,7 +195,7 @@ def deserialize_cbor(data: dict) -> ImportJob:
         import capo_mailmanager.types._prelude.timestamp
 
         out["start_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_cbor(
+            capo_mailmanager.types._prelude.timestamp._deserialize_cbor(
                 data["StartTimestamp"]
             )
         )
@@ -203,7 +203,7 @@ def deserialize_cbor(data: dict) -> ImportJob:
         import capo_mailmanager.types._prelude.timestamp
 
         out["completed_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_cbor(
+            capo_mailmanager.types._prelude.timestamp._deserialize_cbor(
                 data["CompletedTimestamp"]
             )
         )
@@ -212,7 +212,7 @@ def deserialize_cbor(data: dict) -> ImportJob:
     return out
 
 
-def redact_sensitive(value: ImportJob) -> dict[str, Any]:
+def _redact_sensitive(value: ImportJob) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pre_signed_url" in value:
         out["pre_signed_url"] = "*** Sensitive Data Redacted ***"

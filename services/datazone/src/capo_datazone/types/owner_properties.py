@@ -26,7 +26,7 @@ OwnerProperties: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OwnerProperties) -> dict:
+def _serialize_json(value: OwnerProperties) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"OwnerProperties: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_json(value: OwnerProperties) -> dict:
         import capo_datazone.types.owner_user_properties
 
         return {
-            "user": capo_datazone.types.owner_user_properties.serialize_json(
+            "user": capo_datazone.types.owner_user_properties._serialize_json(
                 value["user"]
             )
         }
@@ -43,7 +43,7 @@ def serialize_json(value: OwnerProperties) -> dict:
         import capo_datazone.types.owner_group_properties
 
         return {
-            "group": capo_datazone.types.owner_group_properties.serialize_json(
+            "group": capo_datazone.types.owner_group_properties._serialize_json(
                 value["group"]
             )
         }

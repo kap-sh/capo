@@ -23,12 +23,12 @@ WalletPasswordSourceConfiguration: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> WalletPasswordSourceConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> WalletPasswordSourceConfiguration:
     if data.get("customerManagedAwsSecret") is not None:
         import capo_odb.types.customer_managed_aws_secret_configuration
 
         return {
-            "customerManagedAwsSecret": capo_odb.types.customer_managed_aws_secret_configuration.deserialize_aws_json_1_0(
+            "customerManagedAwsSecret": capo_odb.types.customer_managed_aws_secret_configuration._deserialize_aws_json_1_0(
                 data["customerManagedAwsSecret"]
             )
         }

@@ -27,13 +27,13 @@ class CostOutcome(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CostOutcome:
+def _deserialize_json(data: dict) -> CostOutcome:
     out: CostOutcome = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_appmonetization.types.plan_recommendation_cost_status
 
         out["status"] = (
-            capo_appmonetization.types.plan_recommendation_cost_status.deserialize_json(
+            capo_appmonetization.types.plan_recommendation_cost_status._deserialize_json(
                 data["status"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> CostOutcome:
         import capo_appmonetization.types.cost_cover_status
 
         out["cover_status"] = (
-            capo_appmonetization.types.cost_cover_status.deserialize_json(
+            capo_appmonetization.types.cost_cover_status._deserialize_json(
                 data["coverStatus"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> CostOutcome:
         import capo_appmonetization.types.cost_cover_list
 
         out["cover_prices"] = (
-            capo_appmonetization.types.cost_cover_list.deserialize_json(
+            capo_appmonetization.types.cost_cover_list._deserialize_json(
                 data["coverPrices"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> CostOutcome:
         import capo_appmonetization.types.break_even_range
 
         out["break_even"] = (
-            capo_appmonetization.types.break_even_range.deserialize_json(
+            capo_appmonetization.types.break_even_range._deserialize_json(
                 data["breakEven"]
             )
         )

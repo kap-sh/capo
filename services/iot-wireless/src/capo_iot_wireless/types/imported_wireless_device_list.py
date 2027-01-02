@@ -11,7 +11,7 @@ ImportedWirelessDeviceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ImportedWirelessDeviceList:
+def _deserialize_json(data: list) -> ImportedWirelessDeviceList:
     import capo_iot_wireless.types.imported_wireless_device
 
     out: ImportedWirelessDeviceList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ImportedWirelessDeviceList:
         if item is None:
             continue
         out.append(
-            capo_iot_wireless.types.imported_wireless_device.deserialize_json(item)
+            capo_iot_wireless.types.imported_wireless_device._deserialize_json(item)
         )
     return out

@@ -19,19 +19,19 @@ class GetCostForecastResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetCostForecastResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetCostForecastResponse:
     out: GetCostForecastResponse = {}  # type: ignore[typeddict-item]
     if data.get("Total") is not None:
         import capo_cost_explorer.types.metric_value
 
-        out["total"] = capo_cost_explorer.types.metric_value.deserialize_aws_json_1_1(
+        out["total"] = capo_cost_explorer.types.metric_value._deserialize_aws_json_1_1(
             data["Total"]
         )
     if data.get("ForecastResultsByTime") is not None:
         import capo_cost_explorer.types.forecast_results_by_time
 
         out["forecast_results_by_time"] = (
-            capo_cost_explorer.types.forecast_results_by_time.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.forecast_results_by_time._deserialize_aws_json_1_1(
                 data["ForecastResultsByTime"]
             )
         )

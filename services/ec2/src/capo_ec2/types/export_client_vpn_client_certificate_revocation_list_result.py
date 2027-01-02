@@ -21,7 +21,7 @@ class ExportClientVpnClientCertificateRevocationListResult(TypedDict, closed=Tru
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> ExportClientVpnClientCertificateRevocationListResult:
     out: ExportClientVpnClientCertificateRevocationListResult = {}  # type: ignore[typeddict-item]
@@ -35,7 +35,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.client_certificate_revocation_list_status
 
         out["status"] = (
-            capo_ec2.types.client_certificate_revocation_list_status.deserialize_ec2_query(
+            capo_ec2.types.client_certificate_revocation_list_status._deserialize_ec2_query(
                 child_status
             )
         )

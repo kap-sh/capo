@@ -24,26 +24,26 @@ class DescribeEventConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeEventConfigurationsResponse:
+def _deserialize_json(data: dict) -> DescribeEventConfigurationsResponse:
     out: DescribeEventConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("eventConfigurations") is not None:
         import capo_iot.types.event_configurations
 
         out["event_configurations"] = (
-            capo_iot.types.event_configurations.deserialize_json(
+            capo_iot.types.event_configurations._deserialize_json(
                 data["eventConfigurations"]
             )
         )
     if data.get("creationDate") is not None:
         import capo_iot.types.creation_date
 
-        out["creation_date"] = capo_iot.types.creation_date.deserialize_json(
+        out["creation_date"] = capo_iot.types.creation_date._deserialize_json(
             data["creationDate"]
         )
     if data.get("lastModifiedDate") is not None:
         import capo_iot.types.last_modified_date
 
-        out["last_modified_date"] = capo_iot.types.last_modified_date.deserialize_json(
+        out["last_modified_date"] = capo_iot.types.last_modified_date._deserialize_json(
             data["lastModifiedDate"]
         )
     return out

@@ -33,19 +33,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "FailedDependencyException":
-            raise capo_workdocs.errors.failed_dependency_exception.FailedDependencyException.from_json(
+            raise capo_workdocs.errors.failed_dependency_exception.FailedDependencyException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_workdocs.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_workdocs.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case "UnauthorizedOperationException":
-            raise capo_workdocs.errors.unauthorized_operation_exception.UnauthorizedOperationException.from_json(
+            raise capo_workdocs.errors.unauthorized_operation_exception.UnauthorizedOperationException._from_json(
                 data, message, response=response
             )
         case "UnauthorizedResourceAccessException":
-            raise capo_workdocs.errors.unauthorized_resource_access_exception.UnauthorizedResourceAccessException.from_json(
+            raise capo_workdocs.errors.unauthorized_resource_access_exception.UnauthorizedResourceAccessException._from_json(
                 data, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_workdocs.types.describe_groups_response.DescribeGroupsResponse:
     out: capo_workdocs.types.describe_groups_response.DescribeGroupsResponse = (
-        capo_workdocs.types.describe_groups_response.deserialize_json(
+        capo_workdocs.types.describe_groups_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -67,7 +67,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_workdocs.types.describe_groups_response.DescribeGroupsResponse:
     out: capo_workdocs.types.describe_groups_response.DescribeGroupsResponse = (
-        capo_workdocs.types.describe_groups_response.deserialize_json(
+        capo_workdocs.types.describe_groups_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

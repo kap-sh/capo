@@ -8,6 +8,6 @@ class GetCollectorDataAccessAuthorizationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCollectorDataAccessAuthorizationOutput:
+def _deserialize_json(data: dict) -> GetCollectorDataAccessAuthorizationOutput:
     out: GetCollectorDataAccessAuthorizationOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -31,13 +31,13 @@ class CloudComponentStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CloudComponentStatus:
+def _deserialize_json(data: dict) -> CloudComponentStatus:
     out: CloudComponentStatus = {}  # type: ignore[typeddict-item]
     if data.get("componentState") is not None:
         import capo_greengrassv2.types.cloud_component_state
 
         out["component_state"] = (
-            capo_greengrassv2.types.cloud_component_state.deserialize_json(
+            capo_greengrassv2.types.cloud_component_state._deserialize_json(
                 data["componentState"]
             )
         )
@@ -46,14 +46,14 @@ def deserialize_json(data: dict) -> CloudComponentStatus:
     if data.get("errors") is not None:
         import capo_greengrassv2.types.string_map
 
-        out["errors"] = capo_greengrassv2.types.string_map.deserialize_json(
+        out["errors"] = capo_greengrassv2.types.string_map._deserialize_json(
             data["errors"]
         )
     if data.get("vendorGuidance") is not None:
         import capo_greengrassv2.types.vendor_guidance
 
         out["vendor_guidance"] = (
-            capo_greengrassv2.types.vendor_guidance.deserialize_json(
+            capo_greengrassv2.types.vendor_guidance._deserialize_json(
                 data["vendorGuidance"]
             )
         )

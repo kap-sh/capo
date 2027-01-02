@@ -17,7 +17,7 @@ class RoleInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RoleInfo:
+def _deserialize_json(data: dict) -> RoleInfo:
     out: RoleInfo = {}  # type: ignore[typeddict-item]
     if data.get("roleName") is not None:
         out["role_name"] = data["roleName"]

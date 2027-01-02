@@ -16,26 +16,26 @@ class UpdateSipMediaApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateSipMediaApplicationResponse:
+def _deserialize_json(data: dict) -> UpdateSipMediaApplicationResponse:
     out: UpdateSipMediaApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("SipMediaApplication") is not None:
         import capo_chime_sdk_voice.types.sip_media_application
 
         out["sip_media_application"] = (
-            capo_chime_sdk_voice.types.sip_media_application.deserialize_json(
+            capo_chime_sdk_voice.types.sip_media_application._deserialize_json(
                 data["SipMediaApplication"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateSipMediaApplicationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateSipMediaApplicationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sip_media_application" in value:
         import capo_chime_sdk_voice.types.sip_media_application
 
         out["sip_media_application"] = (
-            capo_chime_sdk_voice.types.sip_media_application.redact_sensitive(
+            capo_chime_sdk_voice.types.sip_media_application._redact_sensitive(
                 value["sip_media_application"]
             )
         )

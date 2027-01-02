@@ -14,13 +14,13 @@ class ManagedQueryResultsEncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedQueryResultsEncryptionConfiguration) -> dict:
+def _serialize_json(value: ManagedQueryResultsEncryptionConfiguration) -> dict:
     out: dict = {}
     out["KmsKey"] = value["kms_key"]
     return out
 
 
-def deserialize_json(data: dict) -> ManagedQueryResultsEncryptionConfiguration:
+def _deserialize_json(data: dict) -> ManagedQueryResultsEncryptionConfiguration:
     out: ManagedQueryResultsEncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("KmsKey") is not None:
         out["kms_key"] = data["KmsKey"]

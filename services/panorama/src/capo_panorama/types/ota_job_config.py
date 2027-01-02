@@ -17,7 +17,7 @@ class OTAJobConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OTAJobConfig) -> dict:
+def _serialize_json(value: OTAJobConfig) -> dict:
     out: dict = {}
     out["ImageVersion"] = value["image_version"]
     out["AllowMajorVersionUpdate"] = value.get("allow_major_version_update", False)

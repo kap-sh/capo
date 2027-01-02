@@ -19,13 +19,13 @@ class ListAssetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAssetsResponse:
+def _deserialize_json(data: dict) -> ListAssetsResponse:
     out: ListAssetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("assets") is not None:
         import capo_mediapackage_vod.types.__list_of_asset_shallow
 
         out["assets"] = (
-            capo_mediapackage_vod.types.__list_of_asset_shallow.deserialize_json(
+            capo_mediapackage_vod.types.__list_of_asset_shallow._deserialize_json(
                 data["assets"]
             )
         )

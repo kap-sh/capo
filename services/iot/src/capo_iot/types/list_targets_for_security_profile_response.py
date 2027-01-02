@@ -19,13 +19,13 @@ class ListTargetsForSecurityProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTargetsForSecurityProfileResponse:
+def _deserialize_json(data: dict) -> ListTargetsForSecurityProfileResponse:
     out: ListTargetsForSecurityProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("securityProfileTargets") is not None:
         import capo_iot.types.security_profile_targets
 
         out["security_profile_targets"] = (
-            capo_iot.types.security_profile_targets.deserialize_json(
+            capo_iot.types.security_profile_targets._deserialize_json(
                 data["securityProfileTargets"]
             )
         )

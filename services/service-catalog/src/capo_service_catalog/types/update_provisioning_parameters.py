@@ -11,20 +11,20 @@ UpdateProvisioningParameters: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateProvisioningParameters) -> list:
+def _serialize_aws_json_1_1(value: UpdateProvisioningParameters) -> list:
     import capo_service_catalog.types.update_provisioning_parameter
 
     out: list = []
     for item in value:
         out.append(
-            capo_service_catalog.types.update_provisioning_parameter.serialize_aws_json_1_1(
+            capo_service_catalog.types.update_provisioning_parameter._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> UpdateProvisioningParameters:
+def _deserialize_aws_json_1_1(data: list) -> UpdateProvisioningParameters:
     import capo_service_catalog.types.update_provisioning_parameter
 
     out: UpdateProvisioningParameters = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> UpdateProvisioningParameters:
         if item is None:
             continue
         out.append(
-            capo_service_catalog.types.update_provisioning_parameter.deserialize_aws_json_1_1(
+            capo_service_catalog.types.update_provisioning_parameter._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -40,20 +40,20 @@ def deserialize_aws_json_1_1(data: list) -> UpdateProvisioningParameters:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateProvisioningParameters) -> list:
+def _serialize_cbor(value: UpdateProvisioningParameters) -> list:
     import capo_service_catalog.types.update_provisioning_parameter
 
     out: list = []
     for item in value:
         out.append(
-            capo_service_catalog.types.update_provisioning_parameter.serialize_cbor(
+            capo_service_catalog.types.update_provisioning_parameter._serialize_cbor(
                 item
             )
         )
     return out
 
 
-def deserialize_cbor(data: list) -> UpdateProvisioningParameters:
+def _deserialize_cbor(data: list) -> UpdateProvisioningParameters:
     import capo_service_catalog.types.update_provisioning_parameter
 
     out: UpdateProvisioningParameters = []
@@ -61,7 +61,7 @@ def deserialize_cbor(data: list) -> UpdateProvisioningParameters:
         if item is None:
             continue
         out.append(
-            capo_service_catalog.types.update_provisioning_parameter.deserialize_cbor(
+            capo_service_catalog.types.update_provisioning_parameter._deserialize_cbor(
                 item
             )
         )

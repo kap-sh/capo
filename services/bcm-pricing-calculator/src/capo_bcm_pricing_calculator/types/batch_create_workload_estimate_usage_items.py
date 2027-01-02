@@ -11,7 +11,7 @@ BatchCreateWorkloadEstimateUsageItems: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> BatchCreateWorkloadEstimateUsageItems:
+def _deserialize_aws_json_1_0(data: list) -> BatchCreateWorkloadEstimateUsageItems:
     import capo_bcm_pricing_calculator.types.batch_create_workload_estimate_usage_item
 
     out: BatchCreateWorkloadEstimateUsageItems = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> BatchCreateWorkloadEstimateUsageItem
         if item is None:
             continue
         out.append(
-            capo_bcm_pricing_calculator.types.batch_create_workload_estimate_usage_item.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.batch_create_workload_estimate_usage_item._deserialize_aws_json_1_0(
                 item
             )
         )

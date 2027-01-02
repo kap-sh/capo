@@ -67,7 +67,7 @@ class RouteMatrixTruckOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteMatrixTruckOptions) -> dict:
+def _serialize_json(value: RouteMatrixTruckOptions) -> dict:
     out: dict = {}
     if "axle_count" in value:
         out["AxleCount"] = value["axle_count"]
@@ -76,7 +76,7 @@ def serialize_json(value: RouteMatrixTruckOptions) -> dict:
         import capo_geo_routes.types.route_matrix_hazardous_cargo_type_list
 
         out["HazardousCargos"] = (
-            capo_geo_routes.types.route_matrix_hazardous_cargo_type_list.serialize_json(
+            capo_geo_routes.types.route_matrix_hazardous_cargo_type_list._serialize_json(
                 value["hazardous_cargos"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_json(value: RouteMatrixTruckOptions) -> dict:
         import capo_geo_routes.types.route_matrix_vehicle_license_plate
 
         out["LicensePlate"] = (
-            capo_geo_routes.types.route_matrix_vehicle_license_plate.serialize_json(
+            capo_geo_routes.types.route_matrix_vehicle_license_plate._serialize_json(
                 value["license_plate"]
             )
         )
@@ -108,15 +108,17 @@ def serialize_json(value: RouteMatrixTruckOptions) -> dict:
         import capo_geo_routes.types.route_matrix_trailer_options
 
         out["Trailer"] = (
-            capo_geo_routes.types.route_matrix_trailer_options.serialize_json(
+            capo_geo_routes.types.route_matrix_trailer_options._serialize_json(
                 value["trailer"]
             )
         )
     if "truck_type" in value:
         import capo_geo_routes.types.route_matrix_truck_type
 
-        out["TruckType"] = capo_geo_routes.types.route_matrix_truck_type.serialize_json(
-            value["truck_type"]
+        out["TruckType"] = (
+            capo_geo_routes.types.route_matrix_truck_type._serialize_json(
+                value["truck_type"]
+            )
         )
     if "tunnel_restriction_code" in value:
         out["TunnelRestrictionCode"] = value["tunnel_restriction_code"]
@@ -125,7 +127,7 @@ def serialize_json(value: RouteMatrixTruckOptions) -> dict:
         import capo_geo_routes.types.weight_per_axle_group
 
         out["WeightPerAxleGroup"] = (
-            capo_geo_routes.types.weight_per_axle_group.serialize_json(
+            capo_geo_routes.types.weight_per_axle_group._serialize_json(
                 value["weight_per_axle_group"]
             )
         )
@@ -133,7 +135,7 @@ def serialize_json(value: RouteMatrixTruckOptions) -> dict:
     return out
 
 
-def redact_sensitive(value: RouteMatrixTruckOptions) -> dict[str, Any]:
+def _redact_sensitive(value: RouteMatrixTruckOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "axle_count" in value:
         out["axle_count"] = "*** Sensitive Data Redacted ***"
@@ -143,7 +145,7 @@ def redact_sensitive(value: RouteMatrixTruckOptions) -> dict[str, Any]:
         import capo_geo_routes.types.route_matrix_hazardous_cargo_type_list
 
         out["hazardous_cargos"] = (
-            capo_geo_routes.types.route_matrix_hazardous_cargo_type_list.redact_sensitive(
+            capo_geo_routes.types.route_matrix_hazardous_cargo_type_list._redact_sensitive(
                 value["hazardous_cargos"]
             )
         )
@@ -165,7 +167,7 @@ def redact_sensitive(value: RouteMatrixTruckOptions) -> dict[str, Any]:
         import capo_geo_routes.types.route_matrix_trailer_options
 
         out["trailer"] = (
-            capo_geo_routes.types.route_matrix_trailer_options.redact_sensitive(
+            capo_geo_routes.types.route_matrix_trailer_options._redact_sensitive(
                 value["trailer"]
             )
         )
@@ -179,7 +181,7 @@ def redact_sensitive(value: RouteMatrixTruckOptions) -> dict[str, Any]:
         import capo_geo_routes.types.weight_per_axle_group
 
         out["weight_per_axle_group"] = (
-            capo_geo_routes.types.weight_per_axle_group.redact_sensitive(
+            capo_geo_routes.types.weight_per_axle_group._redact_sensitive(
                 value["weight_per_axle_group"]
             )
         )

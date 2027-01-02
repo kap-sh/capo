@@ -11,7 +11,7 @@ NeighborDetailsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> NeighborDetailsList:
+def _deserialize_aws_json_1_1(data: list) -> NeighborDetailsList:
     import capo_application_discovery_service.types.neighbor_connection_detail
 
     out: NeighborDetailsList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> NeighborDetailsList:
         if item is None:
             continue
         out.append(
-            capo_application_discovery_service.types.neighbor_connection_detail.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.neighbor_connection_detail._deserialize_aws_json_1_1(
                 item
             )
         )

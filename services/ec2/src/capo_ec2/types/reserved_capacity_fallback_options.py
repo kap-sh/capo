@@ -18,14 +18,14 @@ class ReservedCapacityFallbackOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ReservedCapacityFallbackOptions:
+def _deserialize_ec2_query(el: Element) -> ReservedCapacityFallbackOptions:
     out: ReservedCapacityFallbackOptions = {}  # type: ignore[typeddict-item]
     child_market_types = el.find("marketTypeSet")
     if child_market_types is not None:
         import capo_ec2.types.reserved_capacity_fallback_market_type_list
 
         out["market_types"] = (
-            capo_ec2.types.reserved_capacity_fallback_market_type_list.deserialize_ec2_query(
+            capo_ec2.types.reserved_capacity_fallback_market_type_list._deserialize_ec2_query(
                 child_market_types
             )
         )

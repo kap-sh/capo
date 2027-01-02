@@ -11,12 +11,14 @@ NetworkFileDefinitions: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: NetworkFileDefinitions) -> list:
+def _serialize_aws_json_1_0(value: NetworkFileDefinitions) -> list:
     import capo_iotfleetwise.types.network_file_definition
 
     out: list = []
     for item in value:
         out.append(
-            capo_iotfleetwise.types.network_file_definition.serialize_aws_json_1_0(item)
+            capo_iotfleetwise.types.network_file_definition._serialize_aws_json_1_0(
+                item
+            )
         )
     return out

@@ -14,14 +14,14 @@ class MeshServiceDiscovery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MeshServiceDiscovery) -> dict:
+def _serialize_json(value: MeshServiceDiscovery) -> dict:
     out: dict = {}
     if "ip_preference" in value:
         out["ipPreference"] = value["ip_preference"]
     return out
 
 
-def deserialize_json(data: dict) -> MeshServiceDiscovery:
+def _deserialize_json(data: dict) -> MeshServiceDiscovery:
     out: MeshServiceDiscovery = {}  # type: ignore[typeddict-item]
     if data.get("ipPreference") is not None:
         out["ip_preference"] = data["ipPreference"]

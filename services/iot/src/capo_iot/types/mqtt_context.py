@@ -20,14 +20,16 @@ class MqttContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MqttContext) -> dict:
+def _serialize_json(value: MqttContext) -> dict:
     out: dict = {}
     if "username" in value:
         out["username"] = value["username"]
     if "password" in value:
         import capo_iot.types.mqtt_password
 
-        out["password"] = capo_iot.types.mqtt_password.serialize_json(value["password"])
+        out["password"] = capo_iot.types.mqtt_password._serialize_json(
+            value["password"]
+        )
     if "client_id" in value:
         out["clientId"] = value["client_id"]
     return out

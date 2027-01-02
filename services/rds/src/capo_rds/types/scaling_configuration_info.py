@@ -32,7 +32,7 @@ class ScalingConfigurationInfo(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ScalingConfigurationInfo:
+def _deserialize_query(el: Element) -> ScalingConfigurationInfo:
     out: ScalingConfigurationInfo = {}  # type: ignore[typeddict-item]
     child_min_capacity = el.find("MinCapacity")
     if child_min_capacity is not None:

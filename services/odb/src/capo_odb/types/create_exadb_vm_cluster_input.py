@@ -65,7 +65,7 @@ class CreateExadbVmClusterInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateExadbVmClusterInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateExadbVmClusterInput) -> dict:
     out: dict = {}
     out["displayName"] = value["display_name"]
     out["enabledEcpuCount"] = value["enabled_ecpu_count"]
@@ -77,7 +77,7 @@ def serialize_aws_json_1_0(value: CreateExadbVmClusterInput) -> dict:
     out["shape"] = value["shape"]
     import capo_odb.types.string_list
 
-    out["sshPublicKeys"] = capo_odb.types.string_list.serialize_aws_json_1_0(
+    out["sshPublicKeys"] = capo_odb.types.string_list._serialize_aws_json_1_0(
         value["ssh_public_keys"]
     )
     out["totalEcpuCount"] = value["total_ecpu_count"]
@@ -90,14 +90,14 @@ def serialize_aws_json_1_0(value: CreateExadbVmClusterInput) -> dict:
         import capo_odb.types.data_collection_options
 
         out["dataCollectionOptions"] = (
-            capo_odb.types.data_collection_options.serialize_aws_json_1_0(
+            capo_odb.types.data_collection_options._serialize_aws_json_1_0(
                 value["data_collection_options"]
             )
         )
     if "license_model" in value:
         import capo_odb.types.license_model
 
-        out["licenseModel"] = capo_odb.types.license_model.serialize_aws_json_1_0(
+        out["licenseModel"] = capo_odb.types.license_model._serialize_aws_json_1_0(
             value["license_model"]
         )
     if "scan_listener_port_tcp" in value:
@@ -107,7 +107,7 @@ def serialize_aws_json_1_0(value: CreateExadbVmClusterInput) -> dict:
     if "shape_attribute" in value:
         import capo_odb.types.shape_attribute
 
-        out["shapeAttribute"] = capo_odb.types.shape_attribute.serialize_aws_json_1_0(
+        out["shapeAttribute"] = capo_odb.types.shape_attribute._serialize_aws_json_1_0(
             value["shape_attribute"]
         )
     if "system_version" in value:
@@ -115,7 +115,7 @@ def serialize_aws_json_1_0(value: CreateExadbVmClusterInput) -> dict:
     if "tags" in value:
         import capo_odb.types.request_tag_map
 
-        out["tags"] = capo_odb.types.request_tag_map.serialize_aws_json_1_0(
+        out["tags"] = capo_odb.types.request_tag_map._serialize_aws_json_1_0(
             value["tags"]
         )
     if "time_zone" in value:

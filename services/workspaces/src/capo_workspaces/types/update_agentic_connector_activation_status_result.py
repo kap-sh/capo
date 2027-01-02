@@ -16,7 +16,7 @@ class UpdateAgenticConnectorActivationStatusResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> UpdateAgenticConnectorActivationStatusResult:
     out: UpdateAgenticConnectorActivationStatusResult = {}  # type: ignore[typeddict-item]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(
         import capo_workspaces.types.agentic_connector
 
         out["agentic_connector"] = (
-            capo_workspaces.types.agentic_connector.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_connector._deserialize_aws_json_1_1(
                 data["AgenticConnector"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateAgenticConnectorActivationStatusResult:
+def _deserialize_cbor(data: dict) -> UpdateAgenticConnectorActivationStatusResult:
     out: UpdateAgenticConnectorActivationStatusResult = {}  # type: ignore[typeddict-item]
     if data.get("AgenticConnector") is not None:
         import capo_workspaces.types.agentic_connector
 
         out["agentic_connector"] = (
-            capo_workspaces.types.agentic_connector.deserialize_cbor(
+            capo_workspaces.types.agentic_connector._deserialize_cbor(
                 data["AgenticConnector"]
             )
         )

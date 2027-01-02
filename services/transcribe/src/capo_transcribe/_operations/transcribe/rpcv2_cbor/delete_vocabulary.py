@@ -29,19 +29,19 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "BadRequestException":
-            raise capo_transcribe.errors.bad_request_exception.BadRequestException.from_cbor(
+            raise capo_transcribe.errors.bad_request_exception.BadRequestException._from_cbor(
                 data, message, response=response
             )
         case "InternalFailureException":
-            raise capo_transcribe.errors.internal_failure_exception.InternalFailureException.from_cbor(
+            raise capo_transcribe.errors.internal_failure_exception.InternalFailureException._from_cbor(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_transcribe.errors.limit_exceeded_exception.LimitExceededException.from_cbor(
+            raise capo_transcribe.errors.limit_exceeded_exception.LimitExceededException._from_cbor(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_transcribe.errors.not_found_exception.NotFoundException.from_cbor(
+            raise capo_transcribe.errors.not_found_exception.NotFoundException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -94,7 +94,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_transcribe.types.delete_vocabulary_request.serialize_cbor(input_)
+        capo_transcribe.types.delete_vocabulary_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

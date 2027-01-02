@@ -14,12 +14,14 @@ class DescribeJobFlowsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeJobFlowsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeJobFlowsOutput:
     out: DescribeJobFlowsOutput = {}  # type: ignore[typeddict-item]
     if data.get("JobFlows") is not None:
         import capo_emr.types.job_flow_detail_list
 
-        out["job_flows"] = capo_emr.types.job_flow_detail_list.deserialize_aws_json_1_1(
-            data["JobFlows"]
+        out["job_flows"] = (
+            capo_emr.types.job_flow_detail_list._deserialize_aws_json_1_1(
+                data["JobFlows"]
+            )
         )
     return out

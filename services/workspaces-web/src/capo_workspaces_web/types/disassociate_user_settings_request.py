@@ -14,6 +14,6 @@ class DisassociateUserSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateUserSettingsRequest) -> dict:
+def _serialize_json(value: DisassociateUserSettingsRequest) -> dict:
     out: dict = {}
     return out

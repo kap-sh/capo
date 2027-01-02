@@ -14,7 +14,7 @@ class SubscribedGroupInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscribedGroupInput) -> dict:
+def _serialize_json(value: SubscribedGroupInput) -> dict:
     out: dict = {}
     if "identifier" in value:
         out["identifier"] = value["identifier"]

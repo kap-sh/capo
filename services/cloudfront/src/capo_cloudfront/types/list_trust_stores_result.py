@@ -21,7 +21,7 @@ class ListTrustStoresResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListTrustStoresResult:
+def _deserialize_xml(el: Element) -> ListTrustStoresResult:
     out: ListTrustStoresResult = {}  # type: ignore[typeddict-item]
     child_next_marker = el.find("NextMarker")
     if child_next_marker is not None:
@@ -31,7 +31,7 @@ def deserialize_xml(el: Element) -> ListTrustStoresResult:
         import capo_cloudfront.types.trust_store_list
 
         out["trust_store_list"] = (
-            capo_cloudfront.types.trust_store_list.deserialize_xml(
+            capo_cloudfront.types.trust_store_list._deserialize_xml(
                 child_trust_store_list
             )
         )

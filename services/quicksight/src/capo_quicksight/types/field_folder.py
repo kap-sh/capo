@@ -19,27 +19,27 @@ class FieldFolder(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldFolder) -> dict:
+def _serialize_json(value: FieldFolder) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     if "columns" in value:
         import capo_quicksight.types.folder_column_list
 
-        out["columns"] = capo_quicksight.types.folder_column_list.serialize_json(
+        out["columns"] = capo_quicksight.types.folder_column_list._serialize_json(
             value["columns"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> FieldFolder:
+def _deserialize_json(data: dict) -> FieldFolder:
     out: FieldFolder = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("columns") is not None:
         import capo_quicksight.types.folder_column_list
 
-        out["columns"] = capo_quicksight.types.folder_column_list.deserialize_json(
+        out["columns"] = capo_quicksight.types.folder_column_list._deserialize_json(
             data["columns"]
         )
     return out

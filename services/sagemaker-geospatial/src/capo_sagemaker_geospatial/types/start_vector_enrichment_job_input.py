@@ -32,7 +32,7 @@ class StartVectorEnrichmentJobInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartVectorEnrichmentJobInput) -> dict:
+def _serialize_json(value: StartVectorEnrichmentJobInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "client_token" in value:
@@ -42,14 +42,14 @@ def serialize_json(value: StartVectorEnrichmentJobInput) -> dict:
     import capo_sagemaker_geospatial.types.vector_enrichment_job_input_config
 
     out["InputConfig"] = (
-        capo_sagemaker_geospatial.types.vector_enrichment_job_input_config.serialize_json(
+        capo_sagemaker_geospatial.types.vector_enrichment_job_input_config._serialize_json(
             value["input_config"]
         )
     )
     import capo_sagemaker_geospatial.types.vector_enrichment_job_config
 
     out["JobConfig"] = (
-        capo_sagemaker_geospatial.types.vector_enrichment_job_config.serialize_json(
+        capo_sagemaker_geospatial.types.vector_enrichment_job_config._serialize_json(
             value["job_config"]
         )
     )
@@ -57,5 +57,7 @@ def serialize_json(value: StartVectorEnrichmentJobInput) -> dict:
     if "tags" in value:
         import capo_sagemaker_geospatial.types.tags
 
-        out["Tags"] = capo_sagemaker_geospatial.types.tags.serialize_json(value["tags"])
+        out["Tags"] = capo_sagemaker_geospatial.types.tags._serialize_json(
+            value["tags"]
+        )
     return out

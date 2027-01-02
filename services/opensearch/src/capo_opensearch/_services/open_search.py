@@ -462,7 +462,7 @@ class OpenSearchClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[OpenSearchClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -531,7 +531,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptInboundConnection")
         )
         input_: capo_opensearch.types.accept_inbound_connection_request.AcceptInboundConnectionRequest = {
@@ -590,7 +590,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddDataSource")
         )
         input_: capo_opensearch.types.add_data_source_request.AddDataSourceRequest = {
@@ -659,7 +659,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddDirectQueryDataSource")
         )
         input_: capo_opensearch.types.add_direct_query_data_source_request.AddDirectQueryDataSourceRequest = {
@@ -722,7 +722,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddReplicationPeer")
         )
         input_: capo_opensearch.types.add_replication_peer_request.AddReplicationPeerRequest = {
@@ -773,7 +773,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddTags")
         )
         input_: capo_opensearch.types.add_tags_request.AddTagsRequest = {
@@ -834,7 +834,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociatePackage")
         )
         input_: capo_opensearch.types.associate_package_request.AssociatePackageRequest = {
@@ -890,7 +890,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociatePackages")
         )
         input_: capo_opensearch.types.associate_packages_request.AssociatePackagesRequest = {
@@ -950,7 +950,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachDataSource")
         )
         input_: capo_opensearch.types.attach_data_source_request.AttachDataSourceRequest = {
@@ -1017,7 +1017,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AuthorizeVpcEndpointAccess")
         )
         input_: capo_opensearch.types.authorize_vpc_endpoint_access_request.AuthorizeVpcEndpointAccessRequest = {
@@ -1073,7 +1073,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelDomainConfigChange")
         )
         input_: capo_opensearch.types.cancel_domain_config_change_request.CancelDomainConfigChangeRequest = {
@@ -1130,7 +1130,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelIngestionJob")
         )
         input_: capo_opensearch.types.cancel_ingestion_job_request.CancelIngestionJobRequest = {
@@ -1179,7 +1179,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelServiceSoftwareUpdate")
         )
         input_: capo_opensearch.types.cancel_service_software_update_request.CancelServiceSoftwareUpdateRequest = {
@@ -1231,7 +1231,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CompareDomainConfiguration")
         )
         input_: capo_opensearch.types.compare_domain_configuration_request.CompareDomainConfigurationRequest = {
@@ -1296,7 +1296,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApplication")
         )
         input_: capo_opensearch.types.create_application_request.CreateApplicationRequest = {
@@ -1457,9 +1457,9 @@ class OpenSearchClient:
         ) -> dict[str, Any]:
             import capo_opensearch.types.create_domain_request
 
-            return capo_opensearch.types.create_domain_request.redact_sensitive(input_)
+            return capo_opensearch.types.create_domain_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateDomain", redact_input=_redact_input),
         )
@@ -1567,7 +1567,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIndex")
         )
         input_: capo_opensearch.types.create_index_request.CreateIndexRequest = {
@@ -1637,7 +1637,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIngestionJob")
         )
         input_: capo_opensearch.types.create_ingestion_job_request.CreateIngestionJobRequest = {
@@ -1712,7 +1712,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIngestionStream")
         )
         input_: capo_opensearch.types.create_ingestion_stream_request.CreateIngestionStreamRequest = {
@@ -1780,7 +1780,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateOutboundConnection")
         )
         input_: capo_opensearch.types.create_outbound_connection_request.CreateOutboundConnectionRequest = {
@@ -1861,7 +1861,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePackage")
         )
         input_: capo_opensearch.types.create_package_request.CreatePackageRequest = {
@@ -1927,7 +1927,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVpcEndpoint")
         )
         input_: capo_opensearch.types.create_vpc_endpoint_request.CreateVpcEndpointRequest = {
@@ -1981,7 +1981,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplication")
         )
         input_: capo_opensearch.types.delete_application_request.DeleteApplicationRequest = {
@@ -2033,7 +2033,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataSource")
         )
         input_: capo_opensearch.types.delete_data_source_request.DeleteDataSourceRequest = {
@@ -2081,7 +2081,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDirectQueryDataSource")
         )
         input_: capo_opensearch.types.delete_direct_query_data_source_request.DeleteDirectQueryDataSourceRequest = {
@@ -2129,7 +2129,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDomain")
         )
         input_: capo_opensearch.types.delete_domain_request.DeleteDomainRequest = {
@@ -2175,7 +2175,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInboundConnection")
         )
         input_: capo_opensearch.types.delete_inbound_connection_request.DeleteInboundConnectionRequest = {
@@ -2227,7 +2227,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIndex")
         )
         input_: capo_opensearch.types.delete_index_request.DeleteIndexRequest = {
@@ -2281,7 +2281,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIngestionStream")
         )
         input_: capo_opensearch.types.delete_ingestion_stream_request.DeleteIngestionStreamRequest = {
@@ -2328,7 +2328,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOutboundConnection")
         )
         input_: capo_opensearch.types.delete_outbound_connection_request.DeleteOutboundConnectionRequest = {
@@ -2378,7 +2378,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePackage")
         )
         input_: capo_opensearch.types.delete_package_request.DeletePackageRequest = {
@@ -2426,7 +2426,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVpcEndpoint")
         )
         input_: capo_opensearch.types.delete_vpc_endpoint_request.DeleteVpcEndpointRequest = {
@@ -2478,7 +2478,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterCapability")
         )
         input_: capo_opensearch.types.deregister_capability_request.DeregisterCapabilityRequest = {
@@ -2529,7 +2529,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDataSourceAttachment")
         )
         input_: capo_opensearch.types.describe_data_source_attachment_request.DescribeDataSourceAttachmentRequest = {
@@ -2578,7 +2578,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDomain")
         )
         input_: capo_opensearch.types.describe_domain_request.DescribeDomainRequest = {
@@ -2630,7 +2630,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDomainAutoTunes")
         )
         input_: capo_opensearch.types.describe_domain_auto_tunes_request.DescribeDomainAutoTunesRequest = {
@@ -2706,7 +2706,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDomainChangeProgress")
         )
         input_: capo_opensearch.types.describe_domain_change_progress_request.DescribeDomainChangeProgressRequest = {
@@ -2756,7 +2756,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDomainConfig")
         )
         input_: capo_opensearch.types.describe_domain_config_request.DescribeDomainConfigRequest = {
@@ -2805,7 +2805,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDomainHealth")
         )
         input_: capo_opensearch.types.describe_domain_health_request.DescribeDomainHealthRequest = {
@@ -2855,7 +2855,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDomainNodes")
         )
         input_: capo_opensearch.types.describe_domain_nodes_request.DescribeDomainNodesRequest = {
@@ -2900,7 +2900,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDomainReplication")
         )
         input_: capo_opensearch.types.describe_domain_replication_request.DescribeDomainReplicationRequest = {
@@ -2947,7 +2947,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDomains")
         )
         input_: capo_opensearch.types.describe_domains_request.DescribeDomainsRequest = {
@@ -3000,7 +3000,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDryRunProgress")
         )
         input_: capo_opensearch.types.describe_dry_run_progress_request.DescribeDryRunProgressRequest = {
@@ -3054,7 +3054,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInboundConnections")
         )
         input_: capo_opensearch.types.describe_inbound_connections_request.DescribeInboundConnectionsRequest = {}
@@ -3134,7 +3134,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInsightDetails")
         )
         input_: capo_opensearch.types.describe_insight_details_request.DescribeInsightDetailsRequest = {
@@ -3191,7 +3191,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInstanceTypeLimits")
         )
         input_: capo_opensearch.types.describe_instance_type_limits_request.DescribeInstanceTypeLimitsRequest = {
@@ -3244,7 +3244,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeOutboundConnections")
         )
         input_: capo_opensearch.types.describe_outbound_connections_request.DescribeOutboundConnectionsRequest = {}
@@ -3325,7 +3325,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePackages")
         )
         input_: capo_opensearch.types.describe_packages_request.DescribePackagesRequest = {}
@@ -3407,7 +3407,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReservedInstanceOfferings")
         )
         input_: capo_opensearch.types.describe_reserved_instance_offerings_request.DescribeReservedInstanceOfferingsRequest = {}
@@ -3487,7 +3487,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReservedInstances")
         )
         input_: capo_opensearch.types.describe_reserved_instances_request.DescribeReservedInstancesRequest = {}
@@ -3561,7 +3561,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVpcEndpoints")
         )
         input_: capo_opensearch.types.describe_vpc_endpoints_request.DescribeVpcEndpointsRequest = {
@@ -3612,7 +3612,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetachDataSource")
         )
         input_: capo_opensearch.types.detach_data_source_request.DetachDataSourceRequest = {
@@ -3665,7 +3665,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DissociatePackage")
         )
         input_: capo_opensearch.types.dissociate_package_request.DissociatePackageRequest = {
@@ -3719,7 +3719,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DissociatePackages")
         )
         input_: capo_opensearch.types.dissociate_packages_request.DissociatePackagesRequest = {
@@ -3771,7 +3771,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("FailoverReplication")
         )
         input_: capo_opensearch.types.failover_replication_request.FailoverReplicationRequest = {
@@ -3823,7 +3823,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApplication")
         )
         input_: capo_opensearch.types.get_application_request.GetApplicationRequest = {
@@ -3874,7 +3874,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCapability")
         )
         input_: capo_opensearch.types.get_capability_request.GetCapabilityRequest = {
@@ -3924,7 +3924,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCompatibleVersions")
         )
         input_: capo_opensearch.types.get_compatible_versions_request.GetCompatibleVersionsRequest = {}
@@ -3976,7 +3976,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataSource")
         )
         input_: capo_opensearch.types.get_data_source_request.GetDataSourceRequest = {
@@ -4019,7 +4019,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDefaultApplicationSetting")
         )
         input_: capo_opensearch.types.get_default_application_setting_request.GetDefaultApplicationSettingRequest = {}
@@ -4066,7 +4066,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDirectQueryDataSource")
         )
         input_: capo_opensearch.types.get_direct_query_data_source_request.GetDirectQueryDataSourceRequest = {
@@ -4117,7 +4117,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDomainMaintenanceStatus")
         )
         input_: capo_opensearch.types.get_domain_maintenance_status_request.GetDomainMaintenanceStatusRequest = {
@@ -4170,7 +4170,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIndex")
         )
         input_: capo_opensearch.types.get_index_request.GetIndexRequest = {
@@ -4223,7 +4223,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIngestionJob")
         )
         input_: capo_opensearch.types.get_ingestion_job_request.GetIngestionJobRequest = {
@@ -4278,7 +4278,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIngestionStream")
         )
         input_: capo_opensearch.types.get_ingestion_stream_request.GetIngestionStreamRequest = {
@@ -4328,7 +4328,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMigration")
         )
         input_: capo_opensearch.types.get_migration_request.GetMigrationRequest = {
@@ -4381,7 +4381,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPackageVersionHistory")
         )
         input_: capo_opensearch.types.get_package_version_history_request.GetPackageVersionHistoryRequest = {
@@ -4460,7 +4460,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUpgradeHistory")
         )
         input_: capo_opensearch.types.get_upgrade_history_request.GetUpgradeHistoryRequest = {
@@ -4535,7 +4535,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUpgradeStatus")
         )
         input_: capo_opensearch.types.get_upgrade_status_request.GetUpgradeStatusRequest = {
@@ -4593,7 +4593,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("InsightFeedback")
         )
         input_: capo_opensearch.types.insight_feedback_request.InsightFeedbackRequest = {
@@ -4651,7 +4651,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplications")
         )
         input_: capo_opensearch.types.list_applications_request.ListApplicationsRequest = {}
@@ -4734,7 +4734,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataSourceAttachments")
         )
         input_: capo_opensearch.types.list_data_source_attachments_request.ListDataSourceAttachmentsRequest = {
@@ -4788,7 +4788,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataSources")
         )
         input_: capo_opensearch.types.list_data_sources_request.ListDataSourcesRequest = {
@@ -4834,7 +4834,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDirectQueryDataSources")
         )
         input_: capo_opensearch.types.list_direct_query_data_sources_request.ListDirectQueryDataSourcesRequest = {}
@@ -4895,7 +4895,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDomainMaintenances")
         )
         input_: capo_opensearch.types.list_domain_maintenances_request.ListDomainMaintenancesRequest = {
@@ -4979,7 +4979,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDomainNames")
         )
         input_: capo_opensearch.types.list_domain_names_request.ListDomainNamesRequest = {}
@@ -5032,7 +5032,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDomainsForPackage")
         )
         input_: capo_opensearch.types.list_domains_for_package_request.ListDomainsForPackageRequest = {
@@ -5114,7 +5114,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIngestionJobs")
         )
         input_: capo_opensearch.types.list_ingestion_jobs_request.ListIngestionJobsRequest = {
@@ -5200,7 +5200,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIngestionStreams")
         )
         input_: capo_opensearch.types.list_ingestion_streams_request.ListIngestionStreamsRequest = {
@@ -5294,7 +5294,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInsights")
         )
         input_: capo_opensearch.types.list_insights_request.ListInsightsRequest = {
@@ -5362,7 +5362,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInstanceTypeDetails")
         )
         input_: capo_opensearch.types.list_instance_type_details_request.ListInstanceTypeDetailsRequest = {
@@ -5456,7 +5456,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMigrations")
         )
         input_: capo_opensearch.types.list_migrations_request.ListMigrationsRequest = {
@@ -5515,7 +5515,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPackagesForDomain")
         )
         input_: capo_opensearch.types.list_packages_for_domain_request.ListPackagesForDomainRequest = {
@@ -5594,7 +5594,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListScheduledActions")
         )
         input_: capo_opensearch.types.list_scheduled_actions_request.ListScheduledActionsRequest = {
@@ -5668,7 +5668,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTags")
         )
         input_: capo_opensearch.types.list_tags_request.ListTagsRequest = {"arn": arn}
@@ -5716,7 +5716,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVersions")
         )
         input_: capo_opensearch.types.list_versions_request.ListVersionsRequest = {}
@@ -5788,7 +5788,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVpcEndpointAccess")
         )
         input_: capo_opensearch.types.list_vpc_endpoint_access_request.ListVpcEndpointAccessRequest = {
@@ -5837,7 +5837,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVpcEndpoints")
         )
         input_: capo_opensearch.types.list_vpc_endpoints_request.ListVpcEndpointsRequest = {}
@@ -5887,7 +5887,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVpcEndpointsForDomain")
         )
         input_: capo_opensearch.types.list_vpc_endpoints_for_domain_request.ListVpcEndpointsForDomainRequest = {
@@ -5945,7 +5945,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PurchaseReservedInstanceOffering")
         )
         input_: capo_opensearch.types.purchase_reserved_instance_offering_request.PurchaseReservedInstanceOfferingRequest = {
@@ -5997,7 +5997,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutDefaultApplicationSetting")
         )
         input_: capo_opensearch.types.put_default_application_setting_request.PutDefaultApplicationSettingRequest = {
@@ -6055,7 +6055,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterCapability")
         )
         input_: capo_opensearch.types.register_capability_request.RegisterCapabilityRequest = {
@@ -6103,7 +6103,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectInboundConnection")
         )
         input_: capo_opensearch.types.reject_inbound_connection_request.RejectInboundConnectionRequest = {
@@ -6152,7 +6152,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveReplicationPeer")
         )
         input_: capo_opensearch.types.remove_replication_peer_request.RemoveReplicationPeerRequest = {
@@ -6200,7 +6200,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveTags")
         )
         input_: capo_opensearch.types.remove_tags_request.RemoveTagsRequest = {
@@ -6260,7 +6260,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokeVpcEndpointAccess")
         )
         input_: capo_opensearch.types.revoke_vpc_endpoint_access_request.RevokeVpcEndpointAccessRequest = {
@@ -6315,7 +6315,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RollbackServiceSoftwareUpdate")
         )
         input_: capo_opensearch.types.rollback_service_software_update_request.RollbackServiceSoftwareUpdateRequest = {
@@ -6368,7 +6368,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDomainMaintenance")
         )
         input_: capo_opensearch.types.start_domain_maintenance_request.StartDomainMaintenanceRequest = {
@@ -6425,7 +6425,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMigration")
         )
         input_: capo_opensearch.types.start_migration_request.StartMigrationRequest = {
@@ -6480,7 +6480,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartServiceSoftwareUpdate")
         )
         input_: capo_opensearch.types.start_service_software_update_request.StartServiceSoftwareUpdateRequest = {
@@ -6533,7 +6533,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SwitchoverReplication")
         )
         input_: capo_opensearch.types.switchover_replication_request.SwitchoverReplicationRequest = {
@@ -6593,7 +6593,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApplication")
         )
         input_: capo_opensearch.types.update_application_request.UpdateApplicationRequest = {
@@ -6660,7 +6660,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateClone")
         )
         input_: capo_opensearch.types.update_clone_request.UpdateCloneRequest = {
@@ -6728,7 +6728,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDataSource")
         )
         input_: capo_opensearch.types.update_data_source_request.UpdateDataSourceRequest = {
@@ -6798,7 +6798,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDirectQueryDataSource")
         )
         input_: capo_opensearch.types.update_direct_query_data_source_request.UpdateDirectQueryDataSourceRequest = {
@@ -6955,11 +6955,11 @@ class OpenSearchClient:
         ) -> dict[str, Any]:
             import capo_opensearch.types.update_domain_config_request
 
-            return capo_opensearch.types.update_domain_config_request.redact_sensitive(
+            return capo_opensearch.types.update_domain_config_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateDomainConfig", redact_input=_redact_input),
         )
@@ -7068,7 +7068,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIndex")
         )
         input_: capo_opensearch.types.update_index_request.UpdateIndexRequest = {
@@ -7138,7 +7138,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePackage")
         )
         input_: capo_opensearch.types.update_package_request.UpdatePackageRequest = {
@@ -7202,7 +7202,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePackageScope")
         )
         input_: capo_opensearch.types.update_package_scope_request.UpdatePackageScopeRequest = {
@@ -7263,7 +7263,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateScheduledAction")
         )
         input_: capo_opensearch.types.update_scheduled_action_request.UpdateScheduledActionRequest = {
@@ -7320,7 +7320,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateVpcEndpoint")
         )
         input_: capo_opensearch.types.update_vpc_endpoint_request.UpdateVpcEndpointRequest = {
@@ -7383,7 +7383,7 @@ class OpenSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpgradeDomain")
         )
         input_: capo_opensearch.types.upgrade_domain_request.UpgradeDomainRequest = {

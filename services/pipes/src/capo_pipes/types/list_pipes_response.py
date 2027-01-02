@@ -17,18 +17,18 @@ class ListPipesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPipesResponse:
+def _deserialize_json(data: dict) -> ListPipesResponse:
     out: ListPipesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Pipes") is not None:
         import capo_pipes.types.pipe_list
 
-        out["pipes"] = capo_pipes.types.pipe_list.deserialize_json(data["Pipes"])
+        out["pipes"] = capo_pipes.types.pipe_list._deserialize_json(data["Pipes"])
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     return out
 
 
-def redact_sensitive(value: ListPipesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListPipesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:
         out["next_token"] = "*** Sensitive Data Redacted ***"

@@ -31,7 +31,7 @@ class PolicySummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PolicySummary:
+def _deserialize_aws_json_1_1(data: dict) -> PolicySummary:
     out: PolicySummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> PolicySummary:
     if data.get("Type") is not None:
         import capo_organizations.types.policy_type
 
-        out["type"] = capo_organizations.types.policy_type.deserialize_aws_json_1_1(
+        out["type"] = capo_organizations.types.policy_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("AwsManaged") is not None:

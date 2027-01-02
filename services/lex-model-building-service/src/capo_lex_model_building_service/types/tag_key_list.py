@@ -9,5 +9,5 @@ TagKeyList: TypeAlias = list["capo_lex_model_building_service.types.tag_key.TagK
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagKeyList) -> list:
+def _serialize_json(value: TagKeyList) -> list:
     return list(value)

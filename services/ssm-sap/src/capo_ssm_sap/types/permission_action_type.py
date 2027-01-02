@@ -6,5 +6,5 @@ PermissionActionType: TypeAlias = Literal["RESTORE",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PermissionActionType) -> str:
+def _serialize_json(value: PermissionActionType) -> str:
     return value

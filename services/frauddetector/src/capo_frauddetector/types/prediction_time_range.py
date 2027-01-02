@@ -16,7 +16,7 @@ class PredictionTimeRange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PredictionTimeRange) -> dict:
+def _serialize_aws_json_1_1(value: PredictionTimeRange) -> dict:
     out: dict = {}
     out["startTime"] = value["start_time"]
     out["endTime"] = value["end_time"]

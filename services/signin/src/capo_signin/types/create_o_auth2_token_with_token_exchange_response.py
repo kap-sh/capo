@@ -31,7 +31,7 @@ class CreateOAuth2TokenWithTokenExchangeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateOAuth2TokenWithTokenExchangeResponse:
+def _deserialize_json(data: dict) -> CreateOAuth2TokenWithTokenExchangeResponse:
     out: CreateOAuth2TokenWithTokenExchangeResponse = {}  # type: ignore[typeddict-item]
     if data.get("access_token") is not None:
         out["access_token"] = data["access_token"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> CreateOAuth2TokenWithTokenExchangeResponse:
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: CreateOAuth2TokenWithTokenExchangeResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

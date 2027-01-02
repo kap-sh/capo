@@ -17,7 +17,7 @@ class PartnerDomain(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PartnerDomain:
+def _deserialize_aws_json_1_0(data: dict) -> PartnerDomain:
     out: PartnerDomain = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
         out["domain_name"] = data["DomainName"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> PartnerDomain:
         import capo_partnercentral_account.types.date_time
 
         out["registered_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._deserialize_aws_json_1_0(
                 data["RegisteredAt"]
             )
         )

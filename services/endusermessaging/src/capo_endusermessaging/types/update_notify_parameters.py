@@ -19,7 +19,7 @@ class UpdateNotifyParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateNotifyParameters) -> dict:
+def _serialize_json(value: UpdateNotifyParameters) -> dict:
     out: dict = {}
     if "notify_template_id" in value:
         out["notifyTemplateId"] = value["notify_template_id"]

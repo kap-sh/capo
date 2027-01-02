@@ -13,20 +13,20 @@ ConfigurationOptionDescriptionsList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ConfigurationOptionDescriptionsList:
+def _deserialize_query(el: Element) -> ConfigurationOptionDescriptionsList:
     import capo_elastic_beanstalk.types.configuration_option_description
 
     out: ConfigurationOptionDescriptionsList = []
     for child in el.findall("member"):
         out.append(
-            capo_elastic_beanstalk.types.configuration_option_description.deserialize_query(
+            capo_elastic_beanstalk.types.configuration_option_description._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> ConfigurationOptionDescriptionsList:
     import capo_elastic_beanstalk.types.configuration_option_description
@@ -34,7 +34,7 @@ def deserialize_query_flat(
     out: ConfigurationOptionDescriptionsList = []
     for child in parent.findall(tag):
         out.append(
-            capo_elastic_beanstalk.types.configuration_option_description.deserialize_query(
+            capo_elastic_beanstalk.types.configuration_option_description._deserialize_query(
                 child
             )
         )

@@ -28,7 +28,7 @@ class GetCatalogsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCatalogsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetCatalogsRequest) -> dict:
     out: dict = {}
     if "parent_catalog_id" in value:
         out["ParentCatalogId"] = value["parent_catalog_id"]

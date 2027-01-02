@@ -11,7 +11,7 @@ ProtectConfigurationInformationList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ProtectConfigurationInformationList:
+def _deserialize_aws_json_1_0(data: list) -> ProtectConfigurationInformationList:
     import capo_pinpoint_sms_voice_v2.types.protect_configuration_information
 
     out: ProtectConfigurationInformationList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> ProtectConfigurationInformationList:
         if item is None:
             continue
         out.append(
-            capo_pinpoint_sms_voice_v2.types.protect_configuration_information.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.protect_configuration_information._deserialize_aws_json_1_0(
                 item
             )
         )

@@ -21,13 +21,13 @@ class AICapacityReservationConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AICapacityReservationConfig) -> dict:
+def _serialize_aws_json_1_1(value: AICapacityReservationConfig) -> dict:
     out: dict = {}
     if "capacity_reservation_preference" in value:
         import capo_sagemaker.types.ai_capacity_reservation_preference
 
         out["CapacityReservationPreference"] = (
-            capo_sagemaker.types.ai_capacity_reservation_preference.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_capacity_reservation_preference._serialize_aws_json_1_1(
                 value["capacity_reservation_preference"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: AICapacityReservationConfig) -> dict:
         import capo_sagemaker.types.ai_ml_reservation_arn_list
 
         out["MlReservationArns"] = (
-            capo_sagemaker.types.ai_ml_reservation_arn_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_ml_reservation_arn_list._serialize_aws_json_1_1(
                 value["ml_reservation_arns"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AICapacityReservationConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AICapacityReservationConfig:
     out: AICapacityReservationConfig = {}  # type: ignore[typeddict-item]
     if data.get("CapacityReservationPreference") is not None:
         import capo_sagemaker.types.ai_capacity_reservation_preference
 
         out["capacity_reservation_preference"] = (
-            capo_sagemaker.types.ai_capacity_reservation_preference.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_capacity_reservation_preference._deserialize_aws_json_1_1(
                 data["CapacityReservationPreference"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> AICapacityReservationConfig:
         import capo_sagemaker.types.ai_ml_reservation_arn_list
 
         out["ml_reservation_arns"] = (
-            capo_sagemaker.types.ai_ml_reservation_arn_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_ml_reservation_arn_list._deserialize_aws_json_1_1(
                 data["MlReservationArns"]
             )
         )

@@ -19,7 +19,7 @@ class ListTransactionsSort(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTransactionsSort) -> dict:
+def _serialize_json(value: ListTransactionsSort) -> dict:
     out: dict = {}
     if "sort_by" in value:
         out["sortBy"] = value["sort_by"]

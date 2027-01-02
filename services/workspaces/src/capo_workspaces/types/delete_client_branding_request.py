@@ -17,13 +17,13 @@ class DeleteClientBrandingRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteClientBrandingRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteClientBrandingRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     import capo_workspaces.types.client_device_type_list
 
     out["Platforms"] = (
-        capo_workspaces.types.client_device_type_list.serialize_aws_json_1_1(
+        capo_workspaces.types.client_device_type_list._serialize_aws_json_1_1(
             value["platforms"]
         )
     )
@@ -31,12 +31,12 @@ def serialize_aws_json_1_1(value: DeleteClientBrandingRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteClientBrandingRequest) -> dict:
+def _serialize_cbor(value: DeleteClientBrandingRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     import capo_workspaces.types.client_device_type_list
 
-    out["Platforms"] = capo_workspaces.types.client_device_type_list.serialize_cbor(
+    out["Platforms"] = capo_workspaces.types.client_device_type_list._serialize_cbor(
         value["platforms"]
     )
     return out

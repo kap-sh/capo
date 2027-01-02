@@ -22,7 +22,7 @@ class FirewallRuleGroupEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FirewallRuleGroupEntry) -> dict:
+def _serialize_aws_json_1_0(value: FirewallRuleGroupEntry) -> dict:
     out: dict = {}
     if "priority" in value:
         out["Priority"] = value["priority"]
@@ -32,14 +32,14 @@ def serialize_aws_json_1_0(value: FirewallRuleGroupEntry) -> dict:
         import capo_network_firewall.types.firewall_rule_group
 
         out["InlineRuleGroup"] = (
-            capo_network_firewall.types.firewall_rule_group.serialize_aws_json_1_0(
+            capo_network_firewall.types.firewall_rule_group._serialize_aws_json_1_0(
                 value["inline_rule_group"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> FirewallRuleGroupEntry:
+def _deserialize_aws_json_1_0(data: dict) -> FirewallRuleGroupEntry:
     out: FirewallRuleGroupEntry = {}  # type: ignore[typeddict-item]
     if data.get("Priority") is not None:
         out["priority"] = data["Priority"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallRuleGroupEntry:
         import capo_network_firewall.types.firewall_rule_group
 
         out["inline_rule_group"] = (
-            capo_network_firewall.types.firewall_rule_group.deserialize_aws_json_1_0(
+            capo_network_firewall.types.firewall_rule_group._deserialize_aws_json_1_0(
                 data["InlineRuleGroup"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallRuleGroupEntry:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FirewallRuleGroupEntry) -> dict:
+def _serialize_cbor(value: FirewallRuleGroupEntry) -> dict:
     out: dict = {}
     if "priority" in value:
         out["Priority"] = value["priority"]
@@ -67,14 +67,14 @@ def serialize_cbor(value: FirewallRuleGroupEntry) -> dict:
         import capo_network_firewall.types.firewall_rule_group
 
         out["InlineRuleGroup"] = (
-            capo_network_firewall.types.firewall_rule_group.serialize_cbor(
+            capo_network_firewall.types.firewall_rule_group._serialize_cbor(
                 value["inline_rule_group"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> FirewallRuleGroupEntry:
+def _deserialize_cbor(data: dict) -> FirewallRuleGroupEntry:
     out: FirewallRuleGroupEntry = {}  # type: ignore[typeddict-item]
     if data.get("Priority") is not None:
         out["priority"] = data["Priority"]
@@ -84,7 +84,7 @@ def deserialize_cbor(data: dict) -> FirewallRuleGroupEntry:
         import capo_network_firewall.types.firewall_rule_group
 
         out["inline_rule_group"] = (
-            capo_network_firewall.types.firewall_rule_group.deserialize_cbor(
+            capo_network_firewall.types.firewall_rule_group._deserialize_cbor(
                 data["InlineRuleGroup"]
             )
         )

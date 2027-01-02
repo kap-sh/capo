@@ -9,21 +9,21 @@ AWSAccounts: TypeAlias = list["capo_auditmanager.types.aws_account.AWSAccount"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AWSAccounts) -> list:
+def _serialize_json(value: AWSAccounts) -> list:
     import capo_auditmanager.types.aws_account
 
     out: list = []
     for item in value:
-        out.append(capo_auditmanager.types.aws_account.serialize_json(item))
+        out.append(capo_auditmanager.types.aws_account._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> AWSAccounts:
+def _deserialize_json(data: list) -> AWSAccounts:
     import capo_auditmanager.types.aws_account
 
     out: AWSAccounts = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_auditmanager.types.aws_account.deserialize_json(item))
+        out.append(capo_auditmanager.types.aws_account._deserialize_json(item))
     return out

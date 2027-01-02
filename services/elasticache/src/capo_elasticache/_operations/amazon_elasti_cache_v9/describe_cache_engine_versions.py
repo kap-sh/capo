@@ -40,7 +40,7 @@ def handle_response(
 ) -> capo_elasticache.types.cache_engine_version_message.CacheEngineVersionMessage:
     root = fromstring(response.read())
     result = root.find("DescribeCacheEngineVersionsResult")
-    out: capo_elasticache.types.cache_engine_version_message.CacheEngineVersionMessage = capo_elasticache.types.cache_engine_version_message.deserialize_query(
+    out: capo_elasticache.types.cache_engine_version_message.CacheEngineVersionMessage = capo_elasticache.types.cache_engine_version_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -51,7 +51,7 @@ async def async_handle_response(
 ) -> capo_elasticache.types.cache_engine_version_message.CacheEngineVersionMessage:
     root = fromstring(await response.aread())
     result = root.find("DescribeCacheEngineVersionsResult")
-    out: capo_elasticache.types.cache_engine_version_message.CacheEngineVersionMessage = capo_elasticache.types.cache_engine_version_message.deserialize_query(
+    out: capo_elasticache.types.cache_engine_version_message.CacheEngineVersionMessage = capo_elasticache.types.cache_engine_version_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -103,7 +103,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeCacheEngineVersions"))
     pairs.append(("Version", "2015-02-02"))
-    capo_elasticache.types.describe_cache_engine_versions_message.serialize_query(
+    capo_elasticache.types.describe_cache_engine_versions_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

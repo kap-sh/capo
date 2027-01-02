@@ -6,9 +6,9 @@ ExportDestinationType: TypeAlias = Literal["S3",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportDestinationType) -> str:
+def _serialize_json(value: ExportDestinationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ExportDestinationType:
+def _deserialize_json(data: str) -> ExportDestinationType:
     return cast(ExportDestinationType, data)

@@ -29,15 +29,15 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ConcurrentModificationException":
-            raise capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException.from_cbor(
+            raise capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterCombinationException":
-            raise capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_cbor(
+            raise capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_cbor(
                 data, message, response=response
             )
         case "OperationNotPermittedException":
-            raise capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException.from_cbor(
+            raise capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -107,7 +107,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_appstream.types.disassociate_application_fleet_request.serialize_cbor(
+        capo_appstream.types.disassociate_application_fleet_request._serialize_cbor(
             input_
         )
     )

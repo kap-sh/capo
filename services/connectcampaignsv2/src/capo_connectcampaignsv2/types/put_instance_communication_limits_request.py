@@ -15,12 +15,12 @@ class PutInstanceCommunicationLimitsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutInstanceCommunicationLimitsRequest) -> dict:
+def _serialize_json(value: PutInstanceCommunicationLimitsRequest) -> dict:
     out: dict = {}
     import capo_connectcampaignsv2.types.instance_communication_limits_config
 
     out["communicationLimitsConfig"] = (
-        capo_connectcampaignsv2.types.instance_communication_limits_config.serialize_json(
+        capo_connectcampaignsv2.types.instance_communication_limits_config._serialize_json(
             value["communication_limits_config"]
         )
     )

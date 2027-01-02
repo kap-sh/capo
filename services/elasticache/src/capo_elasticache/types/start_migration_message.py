@@ -28,7 +28,7 @@ class StartMigrationMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: StartMigrationMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -43,7 +43,7 @@ def serialize_query(
     if "customer_node_endpoint_list" in value:
         import capo_elasticache.types.customer_node_endpoint_list
 
-        capo_elasticache.types.customer_node_endpoint_list.serialize_query(
+        capo_elasticache.types.customer_node_endpoint_list._serialize_query(
             value["customer_node_endpoint_list"],
             pairs,
             f"{key_prefix}CustomerNodeEndpointList",

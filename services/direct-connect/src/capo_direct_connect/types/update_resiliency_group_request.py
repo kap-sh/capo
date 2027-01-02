@@ -26,7 +26,7 @@ class UpdateResiliencyGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateResiliencyGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateResiliencyGroupRequest) -> dict:
     out: dict = {}
     out["resiliencyGroupId"] = value["resiliency_group_id"]
     out["resiliencyGroupName"] = value["resiliency_group_name"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: UpdateResiliencyGroupRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateResiliencyGroupRequest) -> dict:
+def _serialize_cbor(value: UpdateResiliencyGroupRequest) -> dict:
     out: dict = {}
     out["resiliencyGroupId"] = value["resiliency_group_id"]
     out["resiliencyGroupName"] = value["resiliency_group_name"]

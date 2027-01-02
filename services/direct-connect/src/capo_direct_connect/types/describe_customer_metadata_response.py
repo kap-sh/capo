@@ -19,13 +19,13 @@ class DescribeCustomerMetadataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeCustomerMetadataResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeCustomerMetadataResponse:
     out: DescribeCustomerMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("agreements") is not None:
         import capo_direct_connect.types.agreement_list
 
         out["agreements"] = (
-            capo_direct_connect.types.agreement_list.deserialize_aws_json_1_1(
+            capo_direct_connect.types.agreement_list._deserialize_aws_json_1_1(
                 data["agreements"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCustomerMetadataResponse:
         import capo_direct_connect.types.nni_partner_type
 
         out["nni_partner_type"] = (
-            capo_direct_connect.types.nni_partner_type.deserialize_aws_json_1_1(
+            capo_direct_connect.types.nni_partner_type._deserialize_aws_json_1_1(
                 data["nniPartnerType"]
             )
         )
@@ -41,19 +41,19 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCustomerMetadataResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeCustomerMetadataResponse:
+def _deserialize_cbor(data: dict) -> DescribeCustomerMetadataResponse:
     out: DescribeCustomerMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("agreements") is not None:
         import capo_direct_connect.types.agreement_list
 
-        out["agreements"] = capo_direct_connect.types.agreement_list.deserialize_cbor(
+        out["agreements"] = capo_direct_connect.types.agreement_list._deserialize_cbor(
             data["agreements"]
         )
     if data.get("nniPartnerType") is not None:
         import capo_direct_connect.types.nni_partner_type
 
         out["nni_partner_type"] = (
-            capo_direct_connect.types.nni_partner_type.deserialize_cbor(
+            capo_direct_connect.types.nni_partner_type._deserialize_cbor(
                 data["nniPartnerType"]
             )
         )

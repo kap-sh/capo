@@ -14,12 +14,12 @@ class DescribeFileSystemAssociationsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeFileSystemAssociationsInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeFileSystemAssociationsInput) -> dict:
     out: dict = {}
     import capo_storage_gateway.types.file_system_association_arn_list
 
     out["FileSystemAssociationARNList"] = (
-        capo_storage_gateway.types.file_system_association_arn_list.serialize_aws_json_1_1(
+        capo_storage_gateway.types.file_system_association_arn_list._serialize_aws_json_1_1(
             value["file_system_association_arn_list"]
         )
     )

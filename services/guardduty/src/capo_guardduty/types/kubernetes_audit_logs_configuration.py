@@ -14,7 +14,7 @@ class KubernetesAuditLogsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KubernetesAuditLogsConfiguration) -> dict:
+def _serialize_json(value: KubernetesAuditLogsConfiguration) -> dict:
     out: dict = {}
     if "enable" in value:
         out["enable"] = value["enable"]

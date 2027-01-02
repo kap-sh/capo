@@ -41,7 +41,7 @@ class CreateMultipartReadSetUploadRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMultipartReadSetUploadRequest) -> dict:
+def _serialize_json(value: CreateMultipartReadSetUploadRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -58,5 +58,5 @@ def serialize_json(value: CreateMultipartReadSetUploadRequest) -> dict:
     if "tags" in value:
         import capo_omics.types.tag_map
 
-        out["tags"] = capo_omics.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_omics.types.tag_map._serialize_json(value["tags"])
     return out

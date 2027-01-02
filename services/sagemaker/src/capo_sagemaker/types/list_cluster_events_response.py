@@ -19,7 +19,7 @@ class ListClusterEventsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListClusterEventsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListClusterEventsResponse:
     out: ListClusterEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListClusterEventsResponse:
         import capo_sagemaker.types.cluster_event_summaries
 
         out["events"] = (
-            capo_sagemaker.types.cluster_event_summaries.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_event_summaries._deserialize_aws_json_1_1(
                 data["Events"]
             )
         )

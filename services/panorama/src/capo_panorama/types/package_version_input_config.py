@@ -16,22 +16,22 @@ class PackageVersionInputConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageVersionInputConfig) -> dict:
+def _serialize_json(value: PackageVersionInputConfig) -> dict:
     out: dict = {}
     import capo_panorama.types.s3_location
 
-    out["S3Location"] = capo_panorama.types.s3_location.serialize_json(
+    out["S3Location"] = capo_panorama.types.s3_location._serialize_json(
         value["s3_location"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> PackageVersionInputConfig:
+def _deserialize_json(data: dict) -> PackageVersionInputConfig:
     out: PackageVersionInputConfig = {}  # type: ignore[typeddict-item]
     if data.get("S3Location") is not None:
         import capo_panorama.types.s3_location
 
-        out["s3_location"] = capo_panorama.types.s3_location.deserialize_json(
+        out["s3_location"] = capo_panorama.types.s3_location._deserialize_json(
             data["S3Location"]
         )
     else:

@@ -17,38 +17,38 @@ class WriteRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WriteRequest) -> dict:
+def _serialize_aws_json_1_0(value: WriteRequest) -> dict:
     out: dict = {}
     if "put_request" in value:
         import capo_dynamodb.types.put_request
 
-        out["PutRequest"] = capo_dynamodb.types.put_request.serialize_aws_json_1_0(
+        out["PutRequest"] = capo_dynamodb.types.put_request._serialize_aws_json_1_0(
             value["put_request"]
         )
     if "delete_request" in value:
         import capo_dynamodb.types.delete_request
 
         out["DeleteRequest"] = (
-            capo_dynamodb.types.delete_request.serialize_aws_json_1_0(
+            capo_dynamodb.types.delete_request._serialize_aws_json_1_0(
                 value["delete_request"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> WriteRequest:
+def _deserialize_aws_json_1_0(data: dict) -> WriteRequest:
     out: WriteRequest = {}  # type: ignore[typeddict-item]
     if data.get("PutRequest") is not None:
         import capo_dynamodb.types.put_request
 
-        out["put_request"] = capo_dynamodb.types.put_request.deserialize_aws_json_1_0(
+        out["put_request"] = capo_dynamodb.types.put_request._deserialize_aws_json_1_0(
             data["PutRequest"]
         )
     if data.get("DeleteRequest") is not None:
         import capo_dynamodb.types.delete_request
 
         out["delete_request"] = (
-            capo_dynamodb.types.delete_request.deserialize_aws_json_1_0(
+            capo_dynamodb.types.delete_request._deserialize_aws_json_1_0(
                 data["DeleteRequest"]
             )
         )

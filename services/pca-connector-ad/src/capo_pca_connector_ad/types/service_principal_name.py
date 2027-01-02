@@ -35,7 +35,7 @@ class ServicePrincipalName(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServicePrincipalName:
+def _deserialize_json(data: dict) -> ServicePrincipalName:
     out: ServicePrincipalName = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryRegistrationArn") is not None:
         out["directory_registration_arn"] = data["DirectoryRegistrationArn"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> ServicePrincipalName:
         import capo_pca_connector_ad.types.service_principal_name_status
 
         out["status"] = (
-            capo_pca_connector_ad.types.service_principal_name_status.deserialize_json(
+            capo_pca_connector_ad.types.service_principal_name_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> ServicePrincipalName:
         import capo_pca_connector_ad.types.service_principal_name_status_reason
 
         out["status_reason"] = (
-            capo_pca_connector_ad.types.service_principal_name_status_reason.deserialize_json(
+            capo_pca_connector_ad.types.service_principal_name_status_reason._deserialize_json(
                 data["StatusReason"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> ServicePrincipalName:
         import capo_pca_connector_ad.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_pca_connector_ad.types._prelude.timestamp.deserialize_json(
+            capo_pca_connector_ad.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> ServicePrincipalName:
         import capo_pca_connector_ad.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_pca_connector_ad.types._prelude.timestamp.deserialize_json(
+            capo_pca_connector_ad.types._prelude.timestamp._deserialize_json(
                 data["UpdatedAt"]
             )
         )

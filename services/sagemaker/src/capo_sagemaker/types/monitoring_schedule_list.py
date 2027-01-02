@@ -11,7 +11,7 @@ MonitoringScheduleList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> MonitoringScheduleList:
+def _deserialize_aws_json_1_1(data: list) -> MonitoringScheduleList:
     import capo_sagemaker.types.monitoring_schedule
 
     out: MonitoringScheduleList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> MonitoringScheduleList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.monitoring_schedule.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.monitoring_schedule._deserialize_aws_json_1_1(item)
         )
     return out

@@ -6,7 +6,7 @@ StatusDetails: TypeAlias = dict["str", "str"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StatusDetails:
+def _deserialize_json(data: dict) -> StatusDetails:
     out: StatusDetails = {}
     for key, value in data.items():
         if value is None:

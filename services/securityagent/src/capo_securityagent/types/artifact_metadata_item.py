@@ -23,7 +23,7 @@ class ArtifactMetadataItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ArtifactMetadataItem:
+def _deserialize_json(data: dict) -> ArtifactMetadataItem:
     out: ArtifactMetadataItem = {}  # type: ignore[typeddict-item]
     if data.get("agentSpaceId") is not None:
         out["agent_space_id"] = data["agentSpaceId"]

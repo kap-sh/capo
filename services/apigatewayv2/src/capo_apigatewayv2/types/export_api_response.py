@@ -13,12 +13,12 @@ class ExportApiResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExportApiResponse:
+def _deserialize_json(data: dict) -> ExportApiResponse:
     out: ExportApiResponse = {}  # type: ignore[typeddict-item]
     if data.get("body") is not None:
         import capo_apigatewayv2.types.exported_api
 
-        out["body"] = capo_apigatewayv2.types.exported_api.deserialize_json(
+        out["body"] = capo_apigatewayv2.types.exported_api._deserialize_json(
             data["body"]
         )
     return out

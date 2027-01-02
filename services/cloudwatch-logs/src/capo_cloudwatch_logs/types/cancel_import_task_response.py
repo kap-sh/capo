@@ -27,7 +27,7 @@ class CancelImportTaskResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CancelImportTaskResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CancelImportTaskResponse:
     out: CancelImportTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("importId") is not None:
         out["import_id"] = data["importId"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> CancelImportTaskResponse:
         import capo_cloudwatch_logs.types.import_statistics
 
         out["import_statistics"] = (
-            capo_cloudwatch_logs.types.import_statistics.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.import_statistics._deserialize_aws_json_1_1(
                 data["importStatistics"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> CancelImportTaskResponse:
         import capo_cloudwatch_logs.types.import_status
 
         out["import_status"] = (
-            capo_cloudwatch_logs.types.import_status.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.import_status._deserialize_aws_json_1_1(
                 data["importStatus"]
             )
         )

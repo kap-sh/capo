@@ -17,12 +17,12 @@ class DescribeSubscribersForNotificationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeSubscribersForNotificationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeSubscribersForNotificationResponse:
     out: DescribeSubscribersForNotificationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Subscribers") is not None:
         import capo_budgets.types.subscribers
 
-        out["subscribers"] = capo_budgets.types.subscribers.deserialize_aws_json_1_1(
+        out["subscribers"] = capo_budgets.types.subscribers._deserialize_aws_json_1_1(
             data["Subscribers"]
         )
     if data.get("NextToken") is not None:
@@ -30,14 +30,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSubscribersForNotificationRe
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: DescribeSubscribersForNotificationResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "subscribers" in value:
         import capo_budgets.types.subscribers
 
-        out["subscribers"] = capo_budgets.types.subscribers.redact_sensitive(
+        out["subscribers"] = capo_budgets.types.subscribers._redact_sensitive(
             value["subscribers"]
         )
     return out

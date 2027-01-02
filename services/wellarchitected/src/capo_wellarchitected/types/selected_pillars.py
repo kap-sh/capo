@@ -11,21 +11,21 @@ SelectedPillars: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelectedPillars) -> list:
+def _serialize_json(value: SelectedPillars) -> list:
     import capo_wellarchitected.types.selected_pillar
 
     out: list = []
     for item in value:
-        out.append(capo_wellarchitected.types.selected_pillar.serialize_json(item))
+        out.append(capo_wellarchitected.types.selected_pillar._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> SelectedPillars:
+def _deserialize_json(data: list) -> SelectedPillars:
     import capo_wellarchitected.types.selected_pillar
 
     out: SelectedPillars = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wellarchitected.types.selected_pillar.deserialize_json(item))
+        out.append(capo_wellarchitected.types.selected_pillar._deserialize_json(item))
     return out

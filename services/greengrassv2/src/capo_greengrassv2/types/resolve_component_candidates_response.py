@@ -16,13 +16,13 @@ class ResolveComponentCandidatesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResolveComponentCandidatesResponse:
+def _deserialize_json(data: dict) -> ResolveComponentCandidatesResponse:
     out: ResolveComponentCandidatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("resolvedComponentVersions") is not None:
         import capo_greengrassv2.types.resolved_component_versions_list
 
         out["resolved_component_versions"] = (
-            capo_greengrassv2.types.resolved_component_versions_list.deserialize_json(
+            capo_greengrassv2.types.resolved_component_versions_list._deserialize_json(
                 data["resolvedComponentVersions"]
             )
         )

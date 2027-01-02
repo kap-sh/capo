@@ -20,6 +20,6 @@ class ListAssociatedEnvironmentsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAssociatedEnvironmentsInput) -> dict:
+def _serialize_json(value: ListAssociatedEnvironmentsInput) -> dict:
     out: dict = {}
     return out

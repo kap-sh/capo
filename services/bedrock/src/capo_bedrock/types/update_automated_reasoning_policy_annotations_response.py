@@ -25,7 +25,7 @@ class UpdateAutomatedReasoningPolicyAnnotationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAutomatedReasoningPolicyAnnotationsResponse:
+def _deserialize_json(data: dict) -> UpdateAutomatedReasoningPolicyAnnotationsResponse:
     out: UpdateAutomatedReasoningPolicyAnnotationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("policyArn") is not None:
         out["policy_arn"] = data["policyArn"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> UpdateAutomatedReasoningPolicyAnnotationsRes
     if data.get("updatedAt") is not None:
         import capo_bedrock.types.timestamp
 
-        out["updated_at"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:

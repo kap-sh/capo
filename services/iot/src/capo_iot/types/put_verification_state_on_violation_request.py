@@ -22,11 +22,11 @@ class PutVerificationStateOnViolationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutVerificationStateOnViolationRequest) -> dict:
+def _serialize_json(value: PutVerificationStateOnViolationRequest) -> dict:
     out: dict = {}
     import capo_iot.types.verification_state
 
-    out["verificationState"] = capo_iot.types.verification_state.serialize_json(
+    out["verificationState"] = capo_iot.types.verification_state._serialize_json(
         value["verification_state"]
     )
     if "verification_state_description" in value:

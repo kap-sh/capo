@@ -26,7 +26,7 @@ class NetworkBinding(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NetworkBinding) -> dict:
+def _serialize_aws_json_1_1(value: NetworkBinding) -> dict:
     out: dict = {}
     if "bind_ip" in value:
         out["bindIP"] = value["bind_ip"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: NetworkBinding) -> dict:
     if "protocol" in value:
         import capo_ecs.types.transport_protocol
 
-        out["protocol"] = capo_ecs.types.transport_protocol.serialize_aws_json_1_1(
+        out["protocol"] = capo_ecs.types.transport_protocol._serialize_aws_json_1_1(
             value["protocol"]
         )
     if "container_port_range" in value:
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: NetworkBinding) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> NetworkBinding:
+def _deserialize_aws_json_1_1(data: dict) -> NetworkBinding:
     out: NetworkBinding = {}  # type: ignore[typeddict-item]
     if data.get("bindIP") is not None:
         out["bind_ip"] = data["bindIP"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkBinding:
     if data.get("protocol") is not None:
         import capo_ecs.types.transport_protocol
 
-        out["protocol"] = capo_ecs.types.transport_protocol.deserialize_aws_json_1_1(
+        out["protocol"] = capo_ecs.types.transport_protocol._deserialize_aws_json_1_1(
             data["protocol"]
         )
     if data.get("containerPortRange") is not None:

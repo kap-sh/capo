@@ -34,14 +34,14 @@ class UpdateDatasetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDatasetRequest) -> dict:
+def _serialize_json(value: UpdateDatasetRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     out["datasetTitle"] = value["dataset_title"]
     import capo_finspace_data.types.dataset_kind
 
-    out["kind"] = capo_finspace_data.types.dataset_kind.serialize_json(value["kind"])
+    out["kind"] = capo_finspace_data.types.dataset_kind._serialize_json(value["kind"])
     if "dataset_description" in value:
         out["datasetDescription"] = value["dataset_description"]
     if "alias" in value:
@@ -49,7 +49,7 @@ def serialize_json(value: UpdateDatasetRequest) -> dict:
     if "schema_definition" in value:
         import capo_finspace_data.types.schema_union
 
-        out["schemaDefinition"] = capo_finspace_data.types.schema_union.serialize_json(
+        out["schemaDefinition"] = capo_finspace_data.types.schema_union._serialize_json(
             value["schema_definition"]
         )
     return out

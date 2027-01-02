@@ -11,14 +11,14 @@ class MCPServerNewRelicConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MCPServerNewRelicConfiguration) -> dict:
+def _serialize_json(value: MCPServerNewRelicConfiguration) -> dict:
     out: dict = {}
     out["accountId"] = value["account_id"]
     out["endpoint"] = value["endpoint"]
     return out
 
 
-def deserialize_json(data: dict) -> MCPServerNewRelicConfiguration:
+def _deserialize_json(data: dict) -> MCPServerNewRelicConfiguration:
     out: MCPServerNewRelicConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]

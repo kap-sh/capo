@@ -27,7 +27,7 @@ class CacheSecurityGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CacheSecurityGroup:
+def _deserialize_query(el: Element) -> CacheSecurityGroup:
     out: CacheSecurityGroup = {}  # type: ignore[typeddict-item]
     child_owner_id = el.find("OwnerId")
     if child_owner_id is not None:
@@ -45,7 +45,7 @@ def deserialize_query(el: Element) -> CacheSecurityGroup:
         import capo_elasticache.types.ec2_security_group_list
 
         out["ec2_security_groups"] = (
-            capo_elasticache.types.ec2_security_group_list.deserialize_query(
+            capo_elasticache.types.ec2_security_group_list._deserialize_query(
                 child_ec2_security_groups
             )
         )

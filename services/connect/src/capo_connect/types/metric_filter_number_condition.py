@@ -17,28 +17,30 @@ class MetricFilterNumberCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricFilterNumberCondition) -> dict:
+def _serialize_json(value: MetricFilterNumberCondition) -> dict:
     out: dict = {}
     import capo_connect.types.metric_filter_number_condition_comparison
 
     out["Comparison"] = (
-        capo_connect.types.metric_filter_number_condition_comparison.serialize_json(
+        capo_connect.types.metric_filter_number_condition_comparison._serialize_json(
             value["comparison"]
         )
     )
     import capo_connect.types.number_value_list
 
-    out["Values"] = capo_connect.types.number_value_list.serialize_json(value["values"])
+    out["Values"] = capo_connect.types.number_value_list._serialize_json(
+        value["values"]
+    )
     return out
 
 
-def deserialize_json(data: dict) -> MetricFilterNumberCondition:
+def _deserialize_json(data: dict) -> MetricFilterNumberCondition:
     out: MetricFilterNumberCondition = {}  # type: ignore[typeddict-item]
     if data.get("Comparison") is not None:
         import capo_connect.types.metric_filter_number_condition_comparison
 
         out["comparison"] = (
-            capo_connect.types.metric_filter_number_condition_comparison.deserialize_json(
+            capo_connect.types.metric_filter_number_condition_comparison._deserialize_json(
                 data["Comparison"]
             )
         )
@@ -52,7 +54,7 @@ def deserialize_json(data: dict) -> MetricFilterNumberCondition:
     if data.get("Values") is not None:
         import capo_connect.types.number_value_list
 
-        out["values"] = capo_connect.types.number_value_list.deserialize_json(
+        out["values"] = capo_connect.types.number_value_list._deserialize_json(
             data["Values"]
         )
     else:

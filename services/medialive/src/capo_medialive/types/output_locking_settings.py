@@ -23,13 +23,13 @@ class OutputLockingSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputLockingSettings) -> dict:
+def _serialize_json(value: OutputLockingSettings) -> dict:
     out: dict = {}
     if "epoch_locking_settings" in value:
         import capo_medialive.types.epoch_locking_settings
 
         out["epochLockingSettings"] = (
-            capo_medialive.types.epoch_locking_settings.serialize_json(
+            capo_medialive.types.epoch_locking_settings._serialize_json(
                 value["epoch_locking_settings"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_json(value: OutputLockingSettings) -> dict:
         import capo_medialive.types.pipeline_locking_settings
 
         out["pipelineLockingSettings"] = (
-            capo_medialive.types.pipeline_locking_settings.serialize_json(
+            capo_medialive.types.pipeline_locking_settings._serialize_json(
                 value["pipeline_locking_settings"]
             )
         )
@@ -45,20 +45,20 @@ def serialize_json(value: OutputLockingSettings) -> dict:
         import capo_medialive.types.disabled_locking_settings
 
         out["disabledLockingSettings"] = (
-            capo_medialive.types.disabled_locking_settings.serialize_json(
+            capo_medialive.types.disabled_locking_settings._serialize_json(
                 value["disabled_locking_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> OutputLockingSettings:
+def _deserialize_json(data: dict) -> OutputLockingSettings:
     out: OutputLockingSettings = {}  # type: ignore[typeddict-item]
     if data.get("epochLockingSettings") is not None:
         import capo_medialive.types.epoch_locking_settings
 
         out["epoch_locking_settings"] = (
-            capo_medialive.types.epoch_locking_settings.deserialize_json(
+            capo_medialive.types.epoch_locking_settings._deserialize_json(
                 data["epochLockingSettings"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> OutputLockingSettings:
         import capo_medialive.types.pipeline_locking_settings
 
         out["pipeline_locking_settings"] = (
-            capo_medialive.types.pipeline_locking_settings.deserialize_json(
+            capo_medialive.types.pipeline_locking_settings._deserialize_json(
                 data["pipelineLockingSettings"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> OutputLockingSettings:
         import capo_medialive.types.disabled_locking_settings
 
         out["disabled_locking_settings"] = (
-            capo_medialive.types.disabled_locking_settings.deserialize_json(
+            capo_medialive.types.disabled_locking_settings._deserialize_json(
                 data["disabledLockingSettings"]
             )
         )

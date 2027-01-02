@@ -14,7 +14,7 @@ class DeleteLoadBalancerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteLoadBalancerRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteLoadBalancerRequest) -> dict:
     out: dict = {}
     out["loadBalancerName"] = value["load_balancer_name"]
     return out

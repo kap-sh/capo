@@ -36,21 +36,21 @@ class ListApplicationRevisionsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListApplicationRevisionsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListApplicationRevisionsInput) -> dict:
     out: dict = {}
     out["applicationName"] = value["application_name"]
     if "sort_by" in value:
         import capo_codedeploy.types.application_revision_sort_by
 
         out["sortBy"] = (
-            capo_codedeploy.types.application_revision_sort_by.serialize_aws_json_1_1(
+            capo_codedeploy.types.application_revision_sort_by._serialize_aws_json_1_1(
                 value["sort_by"]
             )
         )
     if "sort_order" in value:
         import capo_codedeploy.types.sort_order
 
-        out["sortOrder"] = capo_codedeploy.types.sort_order.serialize_aws_json_1_1(
+        out["sortOrder"] = capo_codedeploy.types.sort_order._serialize_aws_json_1_1(
             value["sort_order"]
         )
     if "s3_bucket" in value:
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: ListApplicationRevisionsInput) -> dict:
         import capo_codedeploy.types.list_state_filter_action
 
         out["deployed"] = (
-            capo_codedeploy.types.list_state_filter_action.serialize_aws_json_1_1(
+            capo_codedeploy.types.list_state_filter_action._serialize_aws_json_1_1(
                 value["deployed"]
             )
         )
@@ -71,21 +71,21 @@ def serialize_aws_json_1_1(value: ListApplicationRevisionsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListApplicationRevisionsInput) -> dict:
+def _serialize_cbor(value: ListApplicationRevisionsInput) -> dict:
     out: dict = {}
     out["applicationName"] = value["application_name"]
     if "sort_by" in value:
         import capo_codedeploy.types.application_revision_sort_by
 
         out["sortBy"] = (
-            capo_codedeploy.types.application_revision_sort_by.serialize_cbor(
+            capo_codedeploy.types.application_revision_sort_by._serialize_cbor(
                 value["sort_by"]
             )
         )
     if "sort_order" in value:
         import capo_codedeploy.types.sort_order
 
-        out["sortOrder"] = capo_codedeploy.types.sort_order.serialize_cbor(
+        out["sortOrder"] = capo_codedeploy.types.sort_order._serialize_cbor(
             value["sort_order"]
         )
     if "s3_bucket" in value:
@@ -95,8 +95,10 @@ def serialize_cbor(value: ListApplicationRevisionsInput) -> dict:
     if "deployed" in value:
         import capo_codedeploy.types.list_state_filter_action
 
-        out["deployed"] = capo_codedeploy.types.list_state_filter_action.serialize_cbor(
-            value["deployed"]
+        out["deployed"] = (
+            capo_codedeploy.types.list_state_filter_action._serialize_cbor(
+                value["deployed"]
+            )
         )
     if "next_token" in value:
         out["nextToken"] = value["next_token"]

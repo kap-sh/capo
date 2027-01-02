@@ -40,7 +40,7 @@ class DescribeDeviceJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeDeviceJobResponse:
+def _deserialize_json(data: dict) -> DescribeDeviceJobResponse:
     out: DescribeDeviceJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> DescribeDeviceJobResponse:
     if data.get("CreatedTime") is not None:
         import capo_panorama.types.update_created_time
 
-        out["created_time"] = capo_panorama.types.update_created_time.deserialize_json(
+        out["created_time"] = capo_panorama.types.update_created_time._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("JobType") is not None:

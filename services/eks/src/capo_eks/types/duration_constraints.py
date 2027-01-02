@@ -16,7 +16,7 @@ class DurationConstraints(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DurationConstraints:
+def _deserialize_json(data: dict) -> DurationConstraints:
     out: DurationConstraints = {}  # type: ignore[typeddict-item]
     if data.get("min") is not None:
         out["min"] = data["min"]

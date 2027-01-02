@@ -11,7 +11,7 @@ NetworkProfiles: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> NetworkProfiles:
+def _deserialize_aws_json_1_1(data: list) -> NetworkProfiles:
     import capo_device_farm.types.network_profile
 
     out: NetworkProfiles = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> NetworkProfiles:
         if item is None:
             continue
         out.append(
-            capo_device_farm.types.network_profile.deserialize_aws_json_1_1(item)
+            capo_device_farm.types.network_profile._deserialize_aws_json_1_1(item)
         )
     return out

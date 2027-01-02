@@ -17,13 +17,13 @@ class ListInstanceTypesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListInstanceTypesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListInstanceTypesResponse:
     out: ListInstanceTypesResponse = {}  # type: ignore[typeddict-item]
     if data.get("InstanceTypes") is not None:
         import capo_workspaces_instances.types.instance_types
 
         out["instance_types"] = (
-            capo_workspaces_instances.types.instance_types.deserialize_aws_json_1_0(
+            capo_workspaces_instances.types.instance_types._deserialize_aws_json_1_0(
                 data["InstanceTypes"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListInstanceTypesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListInstanceTypesResponse:
+def _deserialize_cbor(data: dict) -> ListInstanceTypesResponse:
     out: ListInstanceTypesResponse = {}  # type: ignore[typeddict-item]
     if data.get("InstanceTypes") is not None:
         import capo_workspaces_instances.types.instance_types
 
         out["instance_types"] = (
-            capo_workspaces_instances.types.instance_types.deserialize_cbor(
+            capo_workspaces_instances.types.instance_types._deserialize_cbor(
                 data["InstanceTypes"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_cbor(data: dict) -> ListInstanceTypesResponse:
     return out
 
 
-def redact_sensitive(value: ListInstanceTypesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListInstanceTypesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:
         out["next_token"] = "*** Sensitive Data Redacted ***"

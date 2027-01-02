@@ -14,7 +14,7 @@ class AgenticRetrieveResponseEvent(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AgenticRetrieveResponseEvent:
+def _deserialize_cbor(data: dict) -> AgenticRetrieveResponseEvent:
     out: AgenticRetrieveResponseEvent = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:
         out["text"] = data["text"]
@@ -23,7 +23,7 @@ def deserialize_cbor(data: dict) -> AgenticRetrieveResponseEvent:
     return out
 
 
-def redact_sensitive(value: AgenticRetrieveResponseEvent) -> dict[str, Any]:
+def _redact_sensitive(value: AgenticRetrieveResponseEvent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"

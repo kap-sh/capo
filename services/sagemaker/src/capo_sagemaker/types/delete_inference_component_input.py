@@ -16,7 +16,7 @@ class DeleteInferenceComponentInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteInferenceComponentInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteInferenceComponentInput) -> dict:
     out: dict = {}
     if "inference_component_name" in value:
         out["InferenceComponentName"] = value["inference_component_name"]

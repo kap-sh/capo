@@ -17,11 +17,11 @@ class FieldToMatch(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FieldToMatch) -> dict:
+def _serialize_aws_json_1_1(value: FieldToMatch) -> dict:
     out: dict = {}
     import capo_waf_regional.types.match_field_type
 
-    out["Type"] = capo_waf_regional.types.match_field_type.serialize_aws_json_1_1(
+    out["Type"] = capo_waf_regional.types.match_field_type._serialize_aws_json_1_1(
         value["type"]
     )
     if "data" in value:
@@ -29,13 +29,15 @@ def serialize_aws_json_1_1(value: FieldToMatch) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FieldToMatch:
+def _deserialize_aws_json_1_1(data: dict) -> FieldToMatch:
     out: FieldToMatch = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_waf_regional.types.match_field_type
 
-        out["type"] = capo_waf_regional.types.match_field_type.deserialize_aws_json_1_1(
-            data["Type"]
+        out["type"] = (
+            capo_waf_regional.types.match_field_type._deserialize_aws_json_1_1(
+                data["Type"]
+            )
         )
     else:
         import typing

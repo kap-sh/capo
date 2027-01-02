@@ -17,21 +17,21 @@ class DataPrepSimpleAggregationFunction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataPrepSimpleAggregationFunction) -> dict:
+def _serialize_json(value: DataPrepSimpleAggregationFunction) -> dict:
     out: dict = {}
     if "input_column_name" in value:
         out["InputColumnName"] = value["input_column_name"]
     import capo_quicksight.types.data_prep_simple_aggregation_function_type
 
     out["FunctionType"] = (
-        capo_quicksight.types.data_prep_simple_aggregation_function_type.serialize_json(
+        capo_quicksight.types.data_prep_simple_aggregation_function_type._serialize_json(
             value["function_type"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> DataPrepSimpleAggregationFunction:
+def _deserialize_json(data: dict) -> DataPrepSimpleAggregationFunction:
     out: DataPrepSimpleAggregationFunction = {}  # type: ignore[typeddict-item]
     if data.get("InputColumnName") is not None:
         out["input_column_name"] = data["InputColumnName"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> DataPrepSimpleAggregationFunction:
         import capo_quicksight.types.data_prep_simple_aggregation_function_type
 
         out["function_type"] = (
-            capo_quicksight.types.data_prep_simple_aggregation_function_type.deserialize_json(
+            capo_quicksight.types.data_prep_simple_aggregation_function_type._deserialize_json(
                 data["FunctionType"]
             )
         )

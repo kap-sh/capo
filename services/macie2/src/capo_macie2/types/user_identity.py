@@ -32,46 +32,46 @@ class UserIdentity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UserIdentity:
+def _deserialize_json(data: dict) -> UserIdentity:
     out: UserIdentity = {}  # type: ignore[typeddict-item]
     if data.get("assumedRole") is not None:
         import capo_macie2.types.assumed_role
 
-        out["assumed_role"] = capo_macie2.types.assumed_role.deserialize_json(
+        out["assumed_role"] = capo_macie2.types.assumed_role._deserialize_json(
             data["assumedRole"]
         )
     if data.get("awsAccount") is not None:
         import capo_macie2.types.aws_account
 
-        out["aws_account"] = capo_macie2.types.aws_account.deserialize_json(
+        out["aws_account"] = capo_macie2.types.aws_account._deserialize_json(
             data["awsAccount"]
         )
     if data.get("awsService") is not None:
         import capo_macie2.types.aws_service
 
-        out["aws_service"] = capo_macie2.types.aws_service.deserialize_json(
+        out["aws_service"] = capo_macie2.types.aws_service._deserialize_json(
             data["awsService"]
         )
     if data.get("federatedUser") is not None:
         import capo_macie2.types.federated_user
 
-        out["federated_user"] = capo_macie2.types.federated_user.deserialize_json(
+        out["federated_user"] = capo_macie2.types.federated_user._deserialize_json(
             data["federatedUser"]
         )
     if data.get("iamUser") is not None:
         import capo_macie2.types.iam_user
 
-        out["iam_user"] = capo_macie2.types.iam_user.deserialize_json(data["iamUser"])
+        out["iam_user"] = capo_macie2.types.iam_user._deserialize_json(data["iamUser"])
     if data.get("root") is not None:
         import capo_macie2.types.user_identity_root
 
-        out["root"] = capo_macie2.types.user_identity_root.deserialize_json(
+        out["root"] = capo_macie2.types.user_identity_root._deserialize_json(
             data["root"]
         )
     if data.get("type") is not None:
         import capo_macie2.types.user_identity_type
 
-        out["type"] = capo_macie2.types.user_identity_type.deserialize_json(
+        out["type"] = capo_macie2.types.user_identity_type._deserialize_json(
             data["type"]
         )
     return out

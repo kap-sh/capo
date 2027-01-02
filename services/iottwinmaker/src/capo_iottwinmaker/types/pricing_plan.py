@@ -30,7 +30,7 @@ class PricingPlan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PricingPlan:
+def _deserialize_json(data: dict) -> PricingPlan:
     out: PricingPlan = {}  # type: ignore[typeddict-item]
     if data.get("billableEntityCount") is not None:
         out["billable_entity_count"] = data["billableEntityCount"]
@@ -38,15 +38,17 @@ def deserialize_json(data: dict) -> PricingPlan:
         import capo_iottwinmaker.types.bundle_information
 
         out["bundle_information"] = (
-            capo_iottwinmaker.types.bundle_information.deserialize_json(
+            capo_iottwinmaker.types.bundle_information._deserialize_json(
                 data["bundleInformation"]
             )
         )
     if data.get("effectiveDateTime") is not None:
         import capo_iottwinmaker.types.timestamp
 
-        out["effective_date_time"] = capo_iottwinmaker.types.timestamp.deserialize_json(
-            data["effectiveDateTime"]
+        out["effective_date_time"] = (
+            capo_iottwinmaker.types.timestamp._deserialize_json(
+                data["effectiveDateTime"]
+            )
         )
     else:
         import datetime
@@ -61,7 +63,7 @@ def deserialize_json(data: dict) -> PricingPlan:
     if data.get("updateDateTime") is not None:
         import capo_iottwinmaker.types.timestamp
 
-        out["update_date_time"] = capo_iottwinmaker.types.timestamp.deserialize_json(
+        out["update_date_time"] = capo_iottwinmaker.types.timestamp._deserialize_json(
             data["updateDateTime"]
         )
     else:

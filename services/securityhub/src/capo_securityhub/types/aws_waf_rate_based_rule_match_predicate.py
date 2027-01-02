@@ -19,7 +19,7 @@ class AwsWafRateBasedRuleMatchPredicate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsWafRateBasedRuleMatchPredicate) -> dict:
+def _serialize_json(value: AwsWafRateBasedRuleMatchPredicate) -> dict:
     out: dict = {}
     if "data_id" in value:
         out["DataId"] = value["data_id"]
@@ -30,7 +30,7 @@ def serialize_json(value: AwsWafRateBasedRuleMatchPredicate) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsWafRateBasedRuleMatchPredicate:
+def _deserialize_json(data: dict) -> AwsWafRateBasedRuleMatchPredicate:
     out: AwsWafRateBasedRuleMatchPredicate = {}  # type: ignore[typeddict-item]
     if data.get("DataId") is not None:
         out["data_id"] = data["DataId"]

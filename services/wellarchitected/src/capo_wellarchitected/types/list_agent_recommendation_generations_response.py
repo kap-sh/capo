@@ -17,13 +17,13 @@ class ListAgentRecommendationGenerationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAgentRecommendationGenerationsResponse:
+def _deserialize_json(data: dict) -> ListAgentRecommendationGenerationsResponse:
     out: ListAgentRecommendationGenerationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_wellarchitected.types.agent_recommendation_generation_summaries
 
         out["items"] = (
-            capo_wellarchitected.types.agent_recommendation_generation_summaries.deserialize_json(
+            capo_wellarchitected.types.agent_recommendation_generation_summaries._deserialize_json(
                 data["items"]
             )
         )

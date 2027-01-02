@@ -11,18 +11,18 @@ UsageRecordList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UsageRecordList) -> list:
+def _serialize_aws_json_1_1(value: UsageRecordList) -> list:
     import capo_marketplace_metering.types.usage_record
 
     out: list = []
     for item in value:
         out.append(
-            capo_marketplace_metering.types.usage_record.serialize_aws_json_1_1(item)
+            capo_marketplace_metering.types.usage_record._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> UsageRecordList:
+def _deserialize_aws_json_1_1(data: list) -> UsageRecordList:
     import capo_marketplace_metering.types.usage_record
 
     out: UsageRecordList = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> UsageRecordList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_metering.types.usage_record.deserialize_aws_json_1_1(item)
+            capo_marketplace_metering.types.usage_record._deserialize_aws_json_1_1(item)
         )
     return out

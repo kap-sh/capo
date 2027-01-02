@@ -22,13 +22,13 @@ class UpdateIdentityPropagationConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIdentityPropagationConfigRequest) -> dict:
+def _serialize_json(value: UpdateIdentityPropagationConfigRequest) -> dict:
     out: dict = {}
     if "authorized_targets" in value:
         import capo_quicksight.types.authorized_targets_list
 
         out["AuthorizedTargets"] = (
-            capo_quicksight.types.authorized_targets_list.serialize_json(
+            capo_quicksight.types.authorized_targets_list._serialize_json(
                 value["authorized_targets"]
             )
         )

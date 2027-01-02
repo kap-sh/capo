@@ -18,7 +18,7 @@ class RegisterTypeOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RegisterTypeOutput:
+def _deserialize_query(el: Element) -> RegisterTypeOutput:
     out: RegisterTypeOutput = {}  # type: ignore[typeddict-item]
     child_registration_token = el.find("RegistrationToken")
     if child_registration_token is not None:

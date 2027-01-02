@@ -22,26 +22,26 @@ class FindingActor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingActor:
+def _deserialize_json(data: dict) -> FindingActor:
     out: FindingActor = {}  # type: ignore[typeddict-item]
     if data.get("domainDetails") is not None:
         import capo_macie2.types.domain_details
 
-        out["domain_details"] = capo_macie2.types.domain_details.deserialize_json(
+        out["domain_details"] = capo_macie2.types.domain_details._deserialize_json(
             data["domainDetails"]
         )
     if data.get("ipAddressDetails") is not None:
         import capo_macie2.types.ip_address_details
 
         out["ip_address_details"] = (
-            capo_macie2.types.ip_address_details.deserialize_json(
+            capo_macie2.types.ip_address_details._deserialize_json(
                 data["ipAddressDetails"]
             )
         )
     if data.get("userIdentity") is not None:
         import capo_macie2.types.user_identity
 
-        out["user_identity"] = capo_macie2.types.user_identity.deserialize_json(
+        out["user_identity"] = capo_macie2.types.user_identity._deserialize_json(
             data["userIdentity"]
         )
     return out

@@ -64,20 +64,20 @@ class ConfluenceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfluenceConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ConfluenceConfiguration) -> dict:
     out: dict = {}
     out["ServerUrl"] = value["server_url"]
     out["SecretArn"] = value["secret_arn"]
     import capo_kendra.types.confluence_version
 
-    out["Version"] = capo_kendra.types.confluence_version.serialize_aws_json_1_1(
+    out["Version"] = capo_kendra.types.confluence_version._serialize_aws_json_1_1(
         value["version"]
     )
     if "space_configuration" in value:
         import capo_kendra.types.confluence_space_configuration
 
         out["SpaceConfiguration"] = (
-            capo_kendra.types.confluence_space_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.confluence_space_configuration._serialize_aws_json_1_1(
                 value["space_configuration"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_aws_json_1_1(value: ConfluenceConfiguration) -> dict:
         import capo_kendra.types.confluence_page_configuration
 
         out["PageConfiguration"] = (
-            capo_kendra.types.confluence_page_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.confluence_page_configuration._serialize_aws_json_1_1(
                 value["page_configuration"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_aws_json_1_1(value: ConfluenceConfiguration) -> dict:
         import capo_kendra.types.confluence_blog_configuration
 
         out["BlogConfiguration"] = (
-            capo_kendra.types.confluence_blog_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.confluence_blog_configuration._serialize_aws_json_1_1(
                 value["blog_configuration"]
             )
         )
@@ -101,7 +101,7 @@ def serialize_aws_json_1_1(value: ConfluenceConfiguration) -> dict:
         import capo_kendra.types.confluence_attachment_configuration
 
         out["AttachmentConfiguration"] = (
-            capo_kendra.types.confluence_attachment_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.confluence_attachment_configuration._serialize_aws_json_1_1(
                 value["attachment_configuration"]
             )
         )
@@ -109,7 +109,7 @@ def serialize_aws_json_1_1(value: ConfluenceConfiguration) -> dict:
         import capo_kendra.types.data_source_vpc_configuration
 
         out["VpcConfiguration"] = (
-            capo_kendra.types.data_source_vpc_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_vpc_configuration._serialize_aws_json_1_1(
                 value["vpc_configuration"]
             )
         )
@@ -117,7 +117,7 @@ def serialize_aws_json_1_1(value: ConfluenceConfiguration) -> dict:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["InclusionPatterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._serialize_aws_json_1_1(
                 value["inclusion_patterns"]
             )
         )
@@ -125,7 +125,7 @@ def serialize_aws_json_1_1(value: ConfluenceConfiguration) -> dict:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["ExclusionPatterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._serialize_aws_json_1_1(
                 value["exclusion_patterns"]
             )
         )
@@ -133,7 +133,7 @@ def serialize_aws_json_1_1(value: ConfluenceConfiguration) -> dict:
         import capo_kendra.types.proxy_configuration
 
         out["ProxyConfiguration"] = (
-            capo_kendra.types.proxy_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.proxy_configuration._serialize_aws_json_1_1(
                 value["proxy_configuration"]
             )
         )
@@ -141,14 +141,14 @@ def serialize_aws_json_1_1(value: ConfluenceConfiguration) -> dict:
         import capo_kendra.types.confluence_authentication_type
 
         out["AuthenticationType"] = (
-            capo_kendra.types.confluence_authentication_type.serialize_aws_json_1_1(
+            capo_kendra.types.confluence_authentication_type._serialize_aws_json_1_1(
                 value["authentication_type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConfluenceConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ConfluenceConfiguration:
     out: ConfluenceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ServerUrl") is not None:
         out["server_url"] = data["ServerUrl"]
@@ -161,7 +161,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfluenceConfiguration:
     if data.get("Version") is not None:
         import capo_kendra.types.confluence_version
 
-        out["version"] = capo_kendra.types.confluence_version.deserialize_aws_json_1_1(
+        out["version"] = capo_kendra.types.confluence_version._deserialize_aws_json_1_1(
             data["Version"]
         )
     else:
@@ -174,7 +174,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfluenceConfiguration:
         import capo_kendra.types.confluence_space_configuration
 
         out["space_configuration"] = (
-            capo_kendra.types.confluence_space_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.confluence_space_configuration._deserialize_aws_json_1_1(
                 data["SpaceConfiguration"]
             )
         )
@@ -182,7 +182,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfluenceConfiguration:
         import capo_kendra.types.confluence_page_configuration
 
         out["page_configuration"] = (
-            capo_kendra.types.confluence_page_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.confluence_page_configuration._deserialize_aws_json_1_1(
                 data["PageConfiguration"]
             )
         )
@@ -190,7 +190,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfluenceConfiguration:
         import capo_kendra.types.confluence_blog_configuration
 
         out["blog_configuration"] = (
-            capo_kendra.types.confluence_blog_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.confluence_blog_configuration._deserialize_aws_json_1_1(
                 data["BlogConfiguration"]
             )
         )
@@ -198,7 +198,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfluenceConfiguration:
         import capo_kendra.types.confluence_attachment_configuration
 
         out["attachment_configuration"] = (
-            capo_kendra.types.confluence_attachment_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.confluence_attachment_configuration._deserialize_aws_json_1_1(
                 data["AttachmentConfiguration"]
             )
         )
@@ -206,7 +206,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfluenceConfiguration:
         import capo_kendra.types.data_source_vpc_configuration
 
         out["vpc_configuration"] = (
-            capo_kendra.types.data_source_vpc_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_vpc_configuration._deserialize_aws_json_1_1(
                 data["VpcConfiguration"]
             )
         )
@@ -214,7 +214,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfluenceConfiguration:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["inclusion_patterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._deserialize_aws_json_1_1(
                 data["InclusionPatterns"]
             )
         )
@@ -222,7 +222,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfluenceConfiguration:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["exclusion_patterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._deserialize_aws_json_1_1(
                 data["ExclusionPatterns"]
             )
         )
@@ -230,7 +230,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfluenceConfiguration:
         import capo_kendra.types.proxy_configuration
 
         out["proxy_configuration"] = (
-            capo_kendra.types.proxy_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.proxy_configuration._deserialize_aws_json_1_1(
                 data["ProxyConfiguration"]
             )
         )
@@ -238,7 +238,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfluenceConfiguration:
         import capo_kendra.types.confluence_authentication_type
 
         out["authentication_type"] = (
-            capo_kendra.types.confluence_authentication_type.deserialize_aws_json_1_1(
+            capo_kendra.types.confluence_authentication_type._deserialize_aws_json_1_1(
                 data["AuthenticationType"]
             )
         )

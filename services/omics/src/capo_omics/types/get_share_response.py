@@ -14,10 +14,10 @@ class GetShareResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetShareResponse:
+def _deserialize_json(data: dict) -> GetShareResponse:
     out: GetShareResponse = {}  # type: ignore[typeddict-item]
     if data.get("share") is not None:
         import capo_omics.types.share_details
 
-        out["share"] = capo_omics.types.share_details.deserialize_json(data["share"])
+        out["share"] = capo_omics.types.share_details._deserialize_json(data["share"])
     return out

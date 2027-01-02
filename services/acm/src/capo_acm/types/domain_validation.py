@@ -33,7 +33,7 @@ class DomainValidation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DomainValidation:
+def _deserialize_aws_json_1_1(data: dict) -> DomainValidation:
     out: DomainValidation = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
         out["domain_name"] = data["DomainName"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainValidation:
         import capo_acm.types.validation_email_list
 
         out["validation_emails"] = (
-            capo_acm.types.validation_email_list.deserialize_aws_json_1_1(
+            capo_acm.types.validation_email_list._deserialize_aws_json_1_1(
                 data["ValidationEmails"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainValidation:
         import capo_acm.types.domain_status
 
         out["validation_status"] = (
-            capo_acm.types.domain_status.deserialize_aws_json_1_1(
+            capo_acm.types.domain_status._deserialize_aws_json_1_1(
                 data["ValidationStatus"]
             )
         )
@@ -61,21 +61,21 @@ def deserialize_aws_json_1_1(data: dict) -> DomainValidation:
         import capo_acm.types.resource_record
 
         out["resource_record"] = (
-            capo_acm.types.resource_record.deserialize_aws_json_1_1(
+            capo_acm.types.resource_record._deserialize_aws_json_1_1(
                 data["ResourceRecord"]
             )
         )
     if data.get("HttpRedirect") is not None:
         import capo_acm.types.http_redirect
 
-        out["http_redirect"] = capo_acm.types.http_redirect.deserialize_aws_json_1_1(
+        out["http_redirect"] = capo_acm.types.http_redirect._deserialize_aws_json_1_1(
             data["HttpRedirect"]
         )
     if data.get("ValidationMethod") is not None:
         import capo_acm.types.validation_method
 
         out["validation_method"] = (
-            capo_acm.types.validation_method.deserialize_aws_json_1_1(
+            capo_acm.types.validation_method._deserialize_aws_json_1_1(
                 data["ValidationMethod"]
             )
         )

@@ -11,7 +11,7 @@ HostedZoneAssociations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> HostedZoneAssociations:
+def _deserialize_json(data: list) -> HostedZoneAssociations:
     import capo_route53globalresolver.types.hosted_zone_association_summary
 
     out: HostedZoneAssociations = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> HostedZoneAssociations:
         if item is None:
             continue
         out.append(
-            capo_route53globalresolver.types.hosted_zone_association_summary.deserialize_json(
+            capo_route53globalresolver.types.hosted_zone_association_summary._deserialize_json(
                 item
             )
         )

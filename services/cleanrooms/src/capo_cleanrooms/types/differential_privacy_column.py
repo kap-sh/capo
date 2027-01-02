@@ -14,13 +14,13 @@ class DifferentialPrivacyColumn(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DifferentialPrivacyColumn) -> dict:
+def _serialize_json(value: DifferentialPrivacyColumn) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     return out
 
 
-def deserialize_json(data: dict) -> DifferentialPrivacyColumn:
+def _deserialize_json(data: dict) -> DifferentialPrivacyColumn:
     out: DifferentialPrivacyColumn = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

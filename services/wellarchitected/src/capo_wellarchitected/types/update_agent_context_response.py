@@ -16,12 +16,12 @@ class UpdateAgentContextResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAgentContextResponse:
+def _deserialize_json(data: dict) -> UpdateAgentContextResponse:
     out: UpdateAgentContextResponse = {}  # type: ignore[typeddict-item]
     if data.get("context") is not None:
         import capo_wellarchitected.types.context_summary
 
-        out["context"] = capo_wellarchitected.types.context_summary.deserialize_json(
+        out["context"] = capo_wellarchitected.types.context_summary._deserialize_json(
             data["context"]
         )
     else:
@@ -29,12 +29,12 @@ def deserialize_json(data: dict) -> UpdateAgentContextResponse:
     return out
 
 
-def redact_sensitive(value: UpdateAgentContextResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateAgentContextResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "context" in value:
         import capo_wellarchitected.types.context_summary
 
-        out["context"] = capo_wellarchitected.types.context_summary.redact_sensitive(
+        out["context"] = capo_wellarchitected.types.context_summary._redact_sensitive(
             value["context"]
         )
     return out

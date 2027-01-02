@@ -10,9 +10,9 @@ RevealStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RevealStatus) -> str:
+def _serialize_json(value: RevealStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RevealStatus:
+def _deserialize_json(data: str) -> RevealStatus:
     return cast(RevealStatus, data)

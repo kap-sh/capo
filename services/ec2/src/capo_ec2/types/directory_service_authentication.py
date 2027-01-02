@@ -16,7 +16,7 @@ class DirectoryServiceAuthentication(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DirectoryServiceAuthentication:
+def _deserialize_ec2_query(el: Element) -> DirectoryServiceAuthentication:
     out: DirectoryServiceAuthentication = {}  # type: ignore[typeddict-item]
     child_directory_id = el.find("directoryId")
     if child_directory_id is not None:

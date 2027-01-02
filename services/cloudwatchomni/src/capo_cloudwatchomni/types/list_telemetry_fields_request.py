@@ -26,25 +26,25 @@ class ListTelemetryFieldsRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListTelemetryFieldsRequest) -> dict:
+def _serialize_cbor(value: ListTelemetryFieldsRequest) -> dict:
     out: dict = {}
     out["dataSetName"] = value["data_set_name"]
     if "telemetry_type" in value:
         import capo_cloudwatchomni.types.telemetry_type
 
-        out["telemetryType"] = capo_cloudwatchomni.types.telemetry_type.serialize_cbor(
+        out["telemetryType"] = capo_cloudwatchomni.types.telemetry_type._serialize_cbor(
             value["telemetry_type"]
         )
     if "start_time" in value:
         import capo_cloudwatchomni.types._prelude.timestamp
 
-        out["startTime"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
+        out["startTime"] = capo_cloudwatchomni.types._prelude.timestamp._serialize_cbor(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_cloudwatchomni.types._prelude.timestamp
 
-        out["endTime"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
+        out["endTime"] = capo_cloudwatchomni.types._prelude.timestamp._serialize_cbor(
             value["end_time"]
         )
     if "next_token" in value:

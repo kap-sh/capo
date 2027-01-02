@@ -32,7 +32,7 @@ class ExecutionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExecutionConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ExecutionConfiguration) -> dict:
     out: dict = {}
     if "job_timeout_minutes" in value:
         out["jobTimeoutMinutes"] = value["job_timeout_minutes"]

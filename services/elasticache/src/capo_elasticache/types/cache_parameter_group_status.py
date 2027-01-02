@@ -23,7 +23,7 @@ class CacheParameterGroupStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CacheParameterGroupStatus:
+def _deserialize_query(el: Element) -> CacheParameterGroupStatus:
     out: CacheParameterGroupStatus = {}  # type: ignore[typeddict-item]
     child_cache_parameter_group_name = el.find("CacheParameterGroupName")
     if child_cache_parameter_group_name is not None:
@@ -38,7 +38,7 @@ def deserialize_query(el: Element) -> CacheParameterGroupStatus:
         import capo_elasticache.types.cache_node_ids_list
 
         out["cache_node_ids_to_reboot"] = (
-            capo_elasticache.types.cache_node_ids_list.deserialize_query(
+            capo_elasticache.types.cache_node_ids_list._deserialize_query(
                 child_cache_node_ids_to_reboot
             )
         )

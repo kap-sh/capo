@@ -17,20 +17,20 @@ class AzureFlowLogStorageAccountScope(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureFlowLogStorageAccountScope) -> dict:
+def _serialize_json(value: AzureFlowLogStorageAccountScope) -> dict:
     out: dict = {}
     out["Region"] = value["region"]
     import capo_observabilityadmin.types.azure_storage_account_id_list
 
     out["StorageAccountIds"] = (
-        capo_observabilityadmin.types.azure_storage_account_id_list.serialize_json(
+        capo_observabilityadmin.types.azure_storage_account_id_list._serialize_json(
             value["storage_account_ids"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AzureFlowLogStorageAccountScope:
+def _deserialize_json(data: dict) -> AzureFlowLogStorageAccountScope:
     out: AzureFlowLogStorageAccountScope = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:
         out["region"] = data["Region"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> AzureFlowLogStorageAccountScope:
         import capo_observabilityadmin.types.azure_storage_account_id_list
 
         out["storage_account_ids"] = (
-            capo_observabilityadmin.types.azure_storage_account_id_list.deserialize_json(
+            capo_observabilityadmin.types.azure_storage_account_id_list._deserialize_json(
                 data["StorageAccountIds"]
             )
         )

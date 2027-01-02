@@ -26,13 +26,13 @@ class UpdatePreferencesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdatePreferencesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> UpdatePreferencesResponse:
     out: UpdatePreferencesResponse = {}  # type: ignore[typeddict-item]
     if data.get("savingsEstimationMode") is not None:
         import capo_cost_optimization_hub.types.savings_estimation_mode
 
         out["savings_estimation_mode"] = (
-            capo_cost_optimization_hub.types.savings_estimation_mode.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.savings_estimation_mode._deserialize_aws_json_1_0(
                 data["savingsEstimationMode"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdatePreferencesResponse:
         import capo_cost_optimization_hub.types.member_account_discount_visibility
 
         out["member_account_discount_visibility"] = (
-            capo_cost_optimization_hub.types.member_account_discount_visibility.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.member_account_discount_visibility._deserialize_aws_json_1_0(
                 data["memberAccountDiscountVisibility"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdatePreferencesResponse:
         import capo_cost_optimization_hub.types.preferred_commitment
 
         out["preferred_commitment"] = (
-            capo_cost_optimization_hub.types.preferred_commitment.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.preferred_commitment._deserialize_aws_json_1_0(
                 data["preferredCommitment"]
             )
         )

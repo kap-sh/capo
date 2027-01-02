@@ -10,9 +10,9 @@ BurnInTeletextGridControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BurnInTeletextGridControl) -> str:
+def _serialize_json(value: BurnInTeletextGridControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BurnInTeletextGridControl:
+def _deserialize_json(data: str) -> BurnInTeletextGridControl:
     return cast(BurnInTeletextGridControl, data)

@@ -11,7 +11,7 @@ __listOfResourceSetOutput: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfResourceSetOutput:
+def _deserialize_json(data: list) -> __listOfResourceSetOutput:
     import capo_route53_recovery_readiness.types.resource_set_output
 
     out: __listOfResourceSetOutput = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> __listOfResourceSetOutput:
         if item is None:
             continue
         out.append(
-            capo_route53_recovery_readiness.types.resource_set_output.deserialize_json(
+            capo_route53_recovery_readiness.types.resource_set_output._deserialize_json(
                 item
             )
         )

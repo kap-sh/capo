@@ -39,27 +39,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_network_security_manager.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_network_security_manager.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_network_security_manager.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_network_security_manager.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_network_security_manager.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_network_security_manager.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "TagPolicyViolationException":
-            raise capo_network_security_manager.errors.tag_policy_violation_exception.TagPolicyViolationException.from_json(
+            raise capo_network_security_manager.errors.tag_policy_violation_exception.TagPolicyViolationException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_network_security_manager.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_network_security_manager.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_network_security_manager.errors.validation_exception.ValidationException.from_json(
+            raise capo_network_security_manager.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:

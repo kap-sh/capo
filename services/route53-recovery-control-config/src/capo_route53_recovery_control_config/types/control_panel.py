@@ -43,7 +43,7 @@ class ControlPanel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ControlPanel:
+def _deserialize_json(data: dict) -> ControlPanel:
     out: ControlPanel = {}  # type: ignore[typeddict-item]
     if data.get("ClusterArn") is not None:
         out["cluster_arn"] = data["ClusterArn"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> ControlPanel:
         import capo_route53_recovery_control_config.types.status
 
         out["status"] = (
-            capo_route53_recovery_control_config.types.status.deserialize_json(
+            capo_route53_recovery_control_config.types.status._deserialize_json(
                 data["Status"]
             )
         )

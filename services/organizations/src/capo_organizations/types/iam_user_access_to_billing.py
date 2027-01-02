@@ -9,5 +9,5 @@ IAMUserAccessToBilling: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IAMUserAccessToBilling) -> str:
+def _serialize_aws_json_1_1(value: IAMUserAccessToBilling) -> str:
     return value

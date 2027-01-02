@@ -9,12 +9,12 @@ MfaMethods: TypeAlias = list["capo_mpa.types.mfa_method.MfaMethod"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MfaMethods:
+def _deserialize_json(data: list) -> MfaMethods:
     import capo_mpa.types.mfa_method
 
     out: MfaMethods = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mpa.types.mfa_method.deserialize_json(item))
+        out.append(capo_mpa.types.mfa_method._deserialize_json(item))
     return out

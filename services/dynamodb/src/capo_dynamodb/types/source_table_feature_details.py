@@ -37,13 +37,13 @@ class SourceTableFeatureDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SourceTableFeatureDetails:
+def _deserialize_aws_json_1_0(data: dict) -> SourceTableFeatureDetails:
     out: SourceTableFeatureDetails = {}  # type: ignore[typeddict-item]
     if data.get("LocalSecondaryIndexes") is not None:
         import capo_dynamodb.types.local_secondary_indexes
 
         out["local_secondary_indexes"] = (
-            capo_dynamodb.types.local_secondary_indexes.deserialize_aws_json_1_0(
+            capo_dynamodb.types.local_secondary_indexes._deserialize_aws_json_1_0(
                 data["LocalSecondaryIndexes"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_0(data: dict) -> SourceTableFeatureDetails:
         import capo_dynamodb.types.global_secondary_indexes
 
         out["global_secondary_indexes"] = (
-            capo_dynamodb.types.global_secondary_indexes.deserialize_aws_json_1_0(
+            capo_dynamodb.types.global_secondary_indexes._deserialize_aws_json_1_0(
                 data["GlobalSecondaryIndexes"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(data: dict) -> SourceTableFeatureDetails:
         import capo_dynamodb.types.stream_specification
 
         out["stream_description"] = (
-            capo_dynamodb.types.stream_specification.deserialize_aws_json_1_0(
+            capo_dynamodb.types.stream_specification._deserialize_aws_json_1_0(
                 data["StreamDescription"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> SourceTableFeatureDetails:
         import capo_dynamodb.types.time_to_live_description
 
         out["time_to_live_description"] = (
-            capo_dynamodb.types.time_to_live_description.deserialize_aws_json_1_0(
+            capo_dynamodb.types.time_to_live_description._deserialize_aws_json_1_0(
                 data["TimeToLiveDescription"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_0(data: dict) -> SourceTableFeatureDetails:
         import capo_dynamodb.types.sse_description
 
         out["sse_description"] = (
-            capo_dynamodb.types.sse_description.deserialize_aws_json_1_0(
+            capo_dynamodb.types.sse_description._deserialize_aws_json_1_0(
                 data["SSEDescription"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_0(data: dict) -> SourceTableFeatureDetails:
         import capo_dynamodb.types.vector_indexes
 
         out["vector_indexes"] = (
-            capo_dynamodb.types.vector_indexes.deserialize_aws_json_1_0(
+            capo_dynamodb.types.vector_indexes._deserialize_aws_json_1_0(
                 data["VectorIndexes"]
             )
         )

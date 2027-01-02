@@ -9,9 +9,9 @@ JobTemplateType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobTemplateType) -> str:
+def _serialize_json(value: JobTemplateType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> JobTemplateType:
+def _deserialize_json(data: str) -> JobTemplateType:
     return cast(JobTemplateType, data)

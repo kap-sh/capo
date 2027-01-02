@@ -24,7 +24,7 @@ class CreateSnapshotScheduleActionParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSnapshotScheduleActionParameters) -> dict:
+def _serialize_aws_json_1_1(value: CreateSnapshotScheduleActionParameters) -> dict:
     out: dict = {}
     out["namespaceName"] = value["namespace_name"]
     out["snapshotNamePrefix"] = value["snapshot_name_prefix"]
@@ -33,13 +33,13 @@ def serialize_aws_json_1_1(value: CreateSnapshotScheduleActionParameters) -> dic
     if "tags" in value:
         import capo_redshift_serverless.types.tag_list
 
-        out["tags"] = capo_redshift_serverless.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_redshift_serverless.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateSnapshotScheduleActionParameters:
+def _deserialize_aws_json_1_1(data: dict) -> CreateSnapshotScheduleActionParameters:
     out: CreateSnapshotScheduleActionParameters = {}  # type: ignore[typeddict-item]
     if data.get("namespaceName") is not None:
         out["namespace_name"] = data["namespaceName"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateSnapshotScheduleActionParamete
     if data.get("tags") is not None:
         import capo_redshift_serverless.types.tag_list
 
-        out["tags"] = capo_redshift_serverless.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_redshift_serverless.types.tag_list._deserialize_aws_json_1_1(
             data["tags"]
         )
     return out

@@ -16,26 +16,26 @@ class LoRaWANJoinEventNotificationConfigurations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoRaWANJoinEventNotificationConfigurations) -> dict:
+def _serialize_json(value: LoRaWANJoinEventNotificationConfigurations) -> dict:
     out: dict = {}
     if "dev_eui_event_topic" in value:
         import capo_iot_wireless.types.event_notification_topic_status
 
         out["DevEuiEventTopic"] = (
-            capo_iot_wireless.types.event_notification_topic_status.serialize_json(
+            capo_iot_wireless.types.event_notification_topic_status._serialize_json(
                 value["dev_eui_event_topic"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LoRaWANJoinEventNotificationConfigurations:
+def _deserialize_json(data: dict) -> LoRaWANJoinEventNotificationConfigurations:
     out: LoRaWANJoinEventNotificationConfigurations = {}  # type: ignore[typeddict-item]
     if data.get("DevEuiEventTopic") is not None:
         import capo_iot_wireless.types.event_notification_topic_status
 
         out["dev_eui_event_topic"] = (
-            capo_iot_wireless.types.event_notification_topic_status.deserialize_json(
+            capo_iot_wireless.types.event_notification_topic_status._deserialize_json(
                 data["DevEuiEventTopic"]
             )
         )

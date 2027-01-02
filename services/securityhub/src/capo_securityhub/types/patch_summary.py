@@ -39,7 +39,7 @@ class PatchSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PatchSummary) -> dict:
+def _serialize_json(value: PatchSummary) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]
@@ -66,7 +66,7 @@ def serialize_json(value: PatchSummary) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PatchSummary:
+def _deserialize_json(data: dict) -> PatchSummary:
     out: PatchSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]

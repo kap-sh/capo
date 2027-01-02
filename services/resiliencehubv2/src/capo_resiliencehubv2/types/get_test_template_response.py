@@ -16,13 +16,13 @@ class GetTestTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTestTemplateResponse:
+def _deserialize_json(data: dict) -> GetTestTemplateResponse:
     out: GetTestTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("testTemplate") is not None:
         import capo_resiliencehubv2.types.test_template
 
         out["test_template"] = (
-            capo_resiliencehubv2.types.test_template.deserialize_json(
+            capo_resiliencehubv2.types.test_template._deserialize_json(
                 data["testTemplate"]
             )
         )
@@ -31,13 +31,13 @@ def deserialize_json(data: dict) -> GetTestTemplateResponse:
     return out
 
 
-def redact_sensitive(value: GetTestTemplateResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetTestTemplateResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "test_template" in value:
         import capo_resiliencehubv2.types.test_template
 
         out["test_template"] = (
-            capo_resiliencehubv2.types.test_template.redact_sensitive(
+            capo_resiliencehubv2.types.test_template._redact_sensitive(
                 value["test_template"]
             )
         )

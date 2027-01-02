@@ -14,6 +14,6 @@ class GetFindingAggregatorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFindingAggregatorRequest) -> dict:
+def _serialize_json(value: GetFindingAggregatorRequest) -> dict:
     out: dict = {}
     return out

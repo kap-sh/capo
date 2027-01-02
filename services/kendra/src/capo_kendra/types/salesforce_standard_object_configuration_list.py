@@ -11,20 +11,20 @@ SalesforceStandardObjectConfigurationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SalesforceStandardObjectConfigurationList) -> list:
+def _serialize_aws_json_1_1(value: SalesforceStandardObjectConfigurationList) -> list:
     import capo_kendra.types.salesforce_standard_object_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_kendra.types.salesforce_standard_object_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.salesforce_standard_object_configuration._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> SalesforceStandardObjectConfigurationList:
+def _deserialize_aws_json_1_1(data: list) -> SalesforceStandardObjectConfigurationList:
     import capo_kendra.types.salesforce_standard_object_configuration
 
     out: SalesforceStandardObjectConfigurationList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> SalesforceStandardObjectConfiguratio
         if item is None:
             continue
         out.append(
-            capo_kendra.types.salesforce_standard_object_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.salesforce_standard_object_configuration._deserialize_aws_json_1_1(
                 item
             )
         )

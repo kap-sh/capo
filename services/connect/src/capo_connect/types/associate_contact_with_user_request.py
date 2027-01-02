@@ -20,7 +20,7 @@ class AssociateContactWithUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateContactWithUserRequest) -> dict:
+def _serialize_json(value: AssociateContactWithUserRequest) -> dict:
     out: dict = {}
     out["UserId"] = value["user_id"]
     return out

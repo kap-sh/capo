@@ -18,7 +18,7 @@ class VpcLatticeAdvancedConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VpcLatticeAdvancedConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: VpcLatticeAdvancedConfiguration) -> dict:
     out: dict = {}
     if "alternate_target_group_arn" in value:
         out["alternateTargetGroupArn"] = value["alternate_target_group_arn"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: VpcLatticeAdvancedConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> VpcLatticeAdvancedConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> VpcLatticeAdvancedConfiguration:
     out: VpcLatticeAdvancedConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("alternateTargetGroupArn") is not None:
         out["alternate_target_group_arn"] = data["alternateTargetGroupArn"]

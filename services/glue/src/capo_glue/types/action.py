@@ -29,14 +29,14 @@ class Action(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Action) -> dict:
+def _serialize_aws_json_1_1(value: Action) -> dict:
     out: dict = {}
     if "job_name" in value:
         out["JobName"] = value["job_name"]
     if "arguments" in value:
         import capo_glue.types.generic_map
 
-        out["Arguments"] = capo_glue.types.generic_map.serialize_aws_json_1_1(
+        out["Arguments"] = capo_glue.types.generic_map._serialize_aws_json_1_1(
             value["arguments"]
         )
     if "timeout" in value:
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: Action) -> dict:
         import capo_glue.types.notification_property
 
         out["NotificationProperty"] = (
-            capo_glue.types.notification_property.serialize_aws_json_1_1(
+            capo_glue.types.notification_property._serialize_aws_json_1_1(
                 value["notification_property"]
             )
         )
@@ -56,14 +56,14 @@ def serialize_aws_json_1_1(value: Action) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Action:
+def _deserialize_aws_json_1_1(data: dict) -> Action:
     out: Action = {}  # type: ignore[typeddict-item]
     if data.get("JobName") is not None:
         out["job_name"] = data["JobName"]
     if data.get("Arguments") is not None:
         import capo_glue.types.generic_map
 
-        out["arguments"] = capo_glue.types.generic_map.deserialize_aws_json_1_1(
+        out["arguments"] = capo_glue.types.generic_map._deserialize_aws_json_1_1(
             data["Arguments"]
         )
     if data.get("Timeout") is not None:
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> Action:
         import capo_glue.types.notification_property
 
         out["notification_property"] = (
-            capo_glue.types.notification_property.deserialize_aws_json_1_1(
+            capo_glue.types.notification_property._deserialize_aws_json_1_1(
                 data["NotificationProperty"]
             )
         )

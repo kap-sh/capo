@@ -19,13 +19,13 @@ class ListResourceSharePermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListResourceSharePermissionsResponse:
+def _deserialize_json(data: dict) -> ListResourceSharePermissionsResponse:
     out: ListResourceSharePermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("permissions") is not None:
         import capo_ram.types.resource_share_permission_list
 
         out["permissions"] = (
-            capo_ram.types.resource_share_permission_list.deserialize_json(
+            capo_ram.types.resource_share_permission_list._deserialize_json(
                 data["permissions"]
             )
         )

@@ -16,5 +16,5 @@ PeeringErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PeeringErrorCode:
+def _deserialize_json(data: str) -> PeeringErrorCode:
     return cast(PeeringErrorCode, data)

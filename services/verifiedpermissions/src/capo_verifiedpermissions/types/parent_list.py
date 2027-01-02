@@ -11,23 +11,23 @@ ParentList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ParentList) -> list:
+def _serialize_aws_json_1_0(value: ParentList) -> list:
     import capo_verifiedpermissions.types.entity_identifier
 
     out: list = []
     for item in value:
         out.append(
-            capo_verifiedpermissions.types.entity_identifier.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.entity_identifier._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: ParentList) -> list[Any]:
+def _redact_sensitive(value: ParentList) -> list[Any]:
     import capo_verifiedpermissions.types.entity_identifier
 
     return [
-        capo_verifiedpermissions.types.entity_identifier.redact_sensitive(item)
+        capo_verifiedpermissions.types.entity_identifier._redact_sensitive(item)
         for item in value
     ]

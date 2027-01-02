@@ -23,26 +23,26 @@ class AZAffinity(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: AZAffinity, parent: Element, tag: str) -> None:
+def _serialize_xml(value: AZAffinity, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "location_type" in value:
         import capo_route_53.types.az_affinity_location_type
 
-        capo_route_53.types.az_affinity_location_type.serialize_xml(
+        capo_route_53.types.az_affinity_location_type._serialize_xml(
             value["location_type"], el, "LocationType"
         )
     if "location_id" in value:
         SubElement(el, "LocationId").text = str(value["location_id"])
 
 
-def deserialize_xml(el: Element) -> AZAffinity:
+def _deserialize_xml(el: Element) -> AZAffinity:
     out: AZAffinity = {}  # type: ignore[typeddict-item]
     child_location_type = el.find("LocationType")
     if child_location_type is not None:
         import capo_route_53.types.az_affinity_location_type
 
         out["location_type"] = (
-            capo_route_53.types.az_affinity_location_type.deserialize_xml(
+            capo_route_53.types.az_affinity_location_type._deserialize_xml(
                 child_location_type
             )
         )

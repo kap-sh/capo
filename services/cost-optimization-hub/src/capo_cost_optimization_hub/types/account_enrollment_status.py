@@ -25,7 +25,7 @@ class AccountEnrollmentStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AccountEnrollmentStatus:
+def _deserialize_aws_json_1_0(data: dict) -> AccountEnrollmentStatus:
     out: AccountEnrollmentStatus = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_0(data: dict) -> AccountEnrollmentStatus:
         import capo_cost_optimization_hub.types.enrollment_status
 
         out["status"] = (
-            capo_cost_optimization_hub.types.enrollment_status.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.enrollment_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> AccountEnrollmentStatus:
         import capo_cost_optimization_hub.types._prelude.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_cost_optimization_hub.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["lastUpdatedTimestamp"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> AccountEnrollmentStatus:
         import capo_cost_optimization_hub.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_cost_optimization_hub.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["createdTimestamp"]
             )
         )

@@ -29,46 +29,46 @@ class CreateBackendAuthResourceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBackendAuthResourceConfig) -> dict:
+def _serialize_json(value: CreateBackendAuthResourceConfig) -> dict:
     out: dict = {}
     if "auth_resources" in value:
         import capo_amplifybackend.types.auth_resources
 
-        out["authResources"] = capo_amplifybackend.types.auth_resources.serialize_json(
+        out["authResources"] = capo_amplifybackend.types.auth_resources._serialize_json(
             value["auth_resources"]
         )
     if "identity_pool_configs" in value:
         import capo_amplifybackend.types.create_backend_auth_identity_pool_config
 
         out["identityPoolConfigs"] = (
-            capo_amplifybackend.types.create_backend_auth_identity_pool_config.serialize_json(
+            capo_amplifybackend.types.create_backend_auth_identity_pool_config._serialize_json(
                 value["identity_pool_configs"]
             )
         )
     if "service" in value:
         import capo_amplifybackend.types.service
 
-        out["service"] = capo_amplifybackend.types.service.serialize_json(
+        out["service"] = capo_amplifybackend.types.service._serialize_json(
             value["service"]
         )
     if "user_pool_configs" in value:
         import capo_amplifybackend.types.create_backend_auth_user_pool_config
 
         out["userPoolConfigs"] = (
-            capo_amplifybackend.types.create_backend_auth_user_pool_config.serialize_json(
+            capo_amplifybackend.types.create_backend_auth_user_pool_config._serialize_json(
                 value["user_pool_configs"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CreateBackendAuthResourceConfig:
+def _deserialize_json(data: dict) -> CreateBackendAuthResourceConfig:
     out: CreateBackendAuthResourceConfig = {}  # type: ignore[typeddict-item]
     if data.get("authResources") is not None:
         import capo_amplifybackend.types.auth_resources
 
         out["auth_resources"] = (
-            capo_amplifybackend.types.auth_resources.deserialize_json(
+            capo_amplifybackend.types.auth_resources._deserialize_json(
                 data["authResources"]
             )
         )
@@ -76,34 +76,34 @@ def deserialize_json(data: dict) -> CreateBackendAuthResourceConfig:
         import capo_amplifybackend.types.create_backend_auth_identity_pool_config
 
         out["identity_pool_configs"] = (
-            capo_amplifybackend.types.create_backend_auth_identity_pool_config.deserialize_json(
+            capo_amplifybackend.types.create_backend_auth_identity_pool_config._deserialize_json(
                 data["identityPoolConfigs"]
             )
         )
     if data.get("service") is not None:
         import capo_amplifybackend.types.service
 
-        out["service"] = capo_amplifybackend.types.service.deserialize_json(
+        out["service"] = capo_amplifybackend.types.service._deserialize_json(
             data["service"]
         )
     if data.get("userPoolConfigs") is not None:
         import capo_amplifybackend.types.create_backend_auth_user_pool_config
 
         out["user_pool_configs"] = (
-            capo_amplifybackend.types.create_backend_auth_user_pool_config.deserialize_json(
+            capo_amplifybackend.types.create_backend_auth_user_pool_config._deserialize_json(
                 data["userPoolConfigs"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateBackendAuthResourceConfig) -> dict[str, Any]:
+def _redact_sensitive(value: CreateBackendAuthResourceConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_pool_configs" in value:
         import capo_amplifybackend.types.create_backend_auth_user_pool_config
 
         out["user_pool_configs"] = (
-            capo_amplifybackend.types.create_backend_auth_user_pool_config.redact_sensitive(
+            capo_amplifybackend.types.create_backend_auth_user_pool_config._redact_sensitive(
                 value["user_pool_configs"]
             )
         )

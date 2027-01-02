@@ -20,6 +20,6 @@ class GetAssetFilterInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAssetFilterInput) -> dict:
+def _serialize_json(value: GetAssetFilterInput) -> dict:
     out: dict = {}
     return out

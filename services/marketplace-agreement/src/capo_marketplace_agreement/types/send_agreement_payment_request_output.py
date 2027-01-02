@@ -54,7 +54,7 @@ class SendAgreementPaymentRequestOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SendAgreementPaymentRequestOutput:
+def _deserialize_aws_json_1_0(data: dict) -> SendAgreementPaymentRequestOutput:
     out: SendAgreementPaymentRequestOutput = {}  # type: ignore[typeddict-item]
     if data.get("paymentRequestId") is not None:
         out["payment_request_id"] = data["paymentRequestId"]
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_0(data: dict) -> SendAgreementPaymentRequestOutput:
         import capo_marketplace_agreement.types.payment_request_status
 
         out["status"] = (
-            capo_marketplace_agreement.types.payment_request_status.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.payment_request_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_0(data: dict) -> SendAgreementPaymentRequestOutput:
         import capo_marketplace_agreement.types.timestamp
 
         out["created_at"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.timestamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_0(data: dict) -> SendAgreementPaymentRequestOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SendAgreementPaymentRequestOutput:
+def _deserialize_cbor(data: dict) -> SendAgreementPaymentRequestOutput:
     out: SendAgreementPaymentRequestOutput = {}  # type: ignore[typeddict-item]
     if data.get("paymentRequestId") is not None:
         out["payment_request_id"] = data["paymentRequestId"]
@@ -100,7 +100,7 @@ def deserialize_cbor(data: dict) -> SendAgreementPaymentRequestOutput:
         import capo_marketplace_agreement.types.payment_request_status
 
         out["status"] = (
-            capo_marketplace_agreement.types.payment_request_status.deserialize_cbor(
+            capo_marketplace_agreement.types.payment_request_status._deserialize_cbor(
                 data["status"]
             )
         )
@@ -117,13 +117,15 @@ def deserialize_cbor(data: dict) -> SendAgreementPaymentRequestOutput:
     if data.get("createdAt") is not None:
         import capo_marketplace_agreement.types.timestamp
 
-        out["created_at"] = capo_marketplace_agreement.types.timestamp.deserialize_cbor(
-            data["createdAt"]
+        out["created_at"] = (
+            capo_marketplace_agreement.types.timestamp._deserialize_cbor(
+                data["createdAt"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: SendAgreementPaymentRequestOutput) -> dict[str, Any]:
+def _redact_sensitive(value: SendAgreementPaymentRequestOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

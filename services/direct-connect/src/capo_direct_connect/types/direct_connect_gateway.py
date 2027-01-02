@@ -45,7 +45,7 @@ class DirectConnectGateway(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DirectConnectGateway:
+def _deserialize_aws_json_1_1(data: dict) -> DirectConnectGateway:
     out: DirectConnectGateway = {}  # type: ignore[typeddict-item]
     if data.get("directConnectGatewayId") is not None:
         out["direct_connect_gateway_id"] = data["directConnectGatewayId"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> DirectConnectGateway:
         import capo_direct_connect.types.direct_connect_gateway_state
 
         out["direct_connect_gateway_state"] = (
-            capo_direct_connect.types.direct_connect_gateway_state.deserialize_aws_json_1_1(
+            capo_direct_connect.types.direct_connect_gateway_state._deserialize_aws_json_1_1(
                 data["directConnectGatewayState"]
             )
         )
@@ -70,14 +70,14 @@ def deserialize_aws_json_1_1(data: dict) -> DirectConnectGateway:
     if data.get("tags") is not None:
         import capo_direct_connect.types.tag_list
 
-        out["tags"] = capo_direct_connect.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_direct_connect.types.tag_list._deserialize_aws_json_1_1(
             data["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DirectConnectGateway:
+def _deserialize_cbor(data: dict) -> DirectConnectGateway:
     out: DirectConnectGateway = {}  # type: ignore[typeddict-item]
     if data.get("directConnectGatewayId") is not None:
         out["direct_connect_gateway_id"] = data["directConnectGatewayId"]
@@ -91,7 +91,7 @@ def deserialize_cbor(data: dict) -> DirectConnectGateway:
         import capo_direct_connect.types.direct_connect_gateway_state
 
         out["direct_connect_gateway_state"] = (
-            capo_direct_connect.types.direct_connect_gateway_state.deserialize_cbor(
+            capo_direct_connect.types.direct_connect_gateway_state._deserialize_cbor(
                 data["directConnectGatewayState"]
             )
         )
@@ -102,5 +102,5 @@ def deserialize_cbor(data: dict) -> DirectConnectGateway:
     if data.get("tags") is not None:
         import capo_direct_connect.types.tag_list
 
-        out["tags"] = capo_direct_connect.types.tag_list.deserialize_cbor(data["tags"])
+        out["tags"] = capo_direct_connect.types.tag_list._deserialize_cbor(data["tags"])
     return out

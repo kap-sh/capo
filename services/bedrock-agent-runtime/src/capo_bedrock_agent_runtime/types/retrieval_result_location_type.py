@@ -17,5 +17,5 @@ RetrievalResultLocationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RetrievalResultLocationType:
+def _deserialize_json(data: str) -> RetrievalResultLocationType:
     return cast(RetrievalResultLocationType, data)

@@ -17,11 +17,11 @@ class EncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EncryptionConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: EncryptionConfiguration) -> dict:
     out: dict = {}
     import capo_sso_admin.types.kms_key_type
 
-    out["KeyType"] = capo_sso_admin.types.kms_key_type.serialize_aws_json_1_1(
+    out["KeyType"] = capo_sso_admin.types.kms_key_type._serialize_aws_json_1_1(
         value["key_type"]
     )
     if "kms_key_arn" in value:

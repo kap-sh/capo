@@ -62,11 +62,11 @@ class SearchCampaignTemplatesRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SearchCampaignTemplatesRequest) -> dict:
+def _serialize_cbor(value: SearchCampaignTemplatesRequest) -> dict:
     out: dict = {}
     import capo_partnercentral_marketing.types.catalog
 
-    out["Catalog"] = capo_partnercentral_marketing.types.catalog.serialize_cbor(
+    out["Catalog"] = capo_partnercentral_marketing.types.catalog._serialize_cbor(
         value["catalog"]
     )
     if "search_text" in value:
@@ -75,7 +75,7 @@ def serialize_cbor(value: SearchCampaignTemplatesRequest) -> dict:
         import capo_partnercentral_marketing.types.industry_filter_list
 
         out["Industry"] = (
-            capo_partnercentral_marketing.types.industry_filter_list.serialize_cbor(
+            capo_partnercentral_marketing.types.industry_filter_list._serialize_cbor(
                 value["industry"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_cbor(value: SearchCampaignTemplatesRequest) -> dict:
         import capo_partnercentral_marketing.types.use_case_filter_list
 
         out["UseCase"] = (
-            capo_partnercentral_marketing.types.use_case_filter_list.serialize_cbor(
+            capo_partnercentral_marketing.types.use_case_filter_list._serialize_cbor(
                 value["use_case"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_cbor(value: SearchCampaignTemplatesRequest) -> dict:
         import capo_partnercentral_marketing.types.language_filter_list
 
         out["Language"] = (
-            capo_partnercentral_marketing.types.language_filter_list.serialize_cbor(
+            capo_partnercentral_marketing.types.language_filter_list._serialize_cbor(
                 value["language"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_cbor(value: SearchCampaignTemplatesRequest) -> dict:
         import capo_partnercentral_marketing.types.aws_service_filter_list
 
         out["AwsServices"] = (
-            capo_partnercentral_marketing.types.aws_service_filter_list.serialize_cbor(
+            capo_partnercentral_marketing.types.aws_service_filter_list._serialize_cbor(
                 value["aws_services"]
             )
         )
@@ -107,7 +107,7 @@ def serialize_cbor(value: SearchCampaignTemplatesRequest) -> dict:
         import capo_partnercentral_marketing.types.customer_segment_filter_list
 
         out["CustomerSegments"] = (
-            capo_partnercentral_marketing.types.customer_segment_filter_list.serialize_cbor(
+            capo_partnercentral_marketing.types.customer_segment_filter_list._serialize_cbor(
                 value["customer_segments"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_cbor(value: SearchCampaignTemplatesRequest) -> dict:
         import capo_partnercentral_marketing.types.theme_filter_list
 
         out["Themes"] = (
-            capo_partnercentral_marketing.types.theme_filter_list.serialize_cbor(
+            capo_partnercentral_marketing.types.theme_filter_list._serialize_cbor(
                 value["themes"]
             )
         )
@@ -123,7 +123,7 @@ def serialize_cbor(value: SearchCampaignTemplatesRequest) -> dict:
         import capo_partnercentral_marketing.types.campaign_template_collection_filter_list
 
         out["Collection"] = (
-            capo_partnercentral_marketing.types.campaign_template_collection_filter_list.serialize_cbor(
+            capo_partnercentral_marketing.types.campaign_template_collection_filter_list._serialize_cbor(
                 value["collection"]
             )
         )

@@ -46,12 +46,12 @@ ResourceTargetMetadata: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceTargetMetadata:
+def _deserialize_json(data: dict) -> ResourceTargetMetadata:
     if data.get("MssqlDatabase") is not None:
         import capo_backup_external.types.resource_target_metadata_for_mssql_database
 
         return {
-            "MssqlDatabase": capo_backup_external.types.resource_target_metadata_for_mssql_database.deserialize_json(
+            "MssqlDatabase": capo_backup_external.types.resource_target_metadata_for_mssql_database._deserialize_json(
                 data["MssqlDatabase"]
             )
         }
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> ResourceTargetMetadata:
         import capo_backup_external.types.resource_target_metadata_for_nas_filesystem
 
         return {
-            "NasFilesystem": capo_backup_external.types.resource_target_metadata_for_nas_filesystem.deserialize_json(
+            "NasFilesystem": capo_backup_external.types.resource_target_metadata_for_nas_filesystem._deserialize_json(
                 data["NasFilesystem"]
             )
         }
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> ResourceTargetMetadata:
         import capo_backup_external.types.resource_target_metadata_for_oracledb_database
 
         return {
-            "OracledbDatabase": capo_backup_external.types.resource_target_metadata_for_oracledb_database.deserialize_json(
+            "OracledbDatabase": capo_backup_external.types.resource_target_metadata_for_oracledb_database._deserialize_json(
                 data["OracledbDatabase"]
             )
         }
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> ResourceTargetMetadata:
         import capo_backup_external.types.resource_target_metadata_for_server_filesystem
 
         return {
-            "ServerFilesystem": capo_backup_external.types.resource_target_metadata_for_server_filesystem.deserialize_json(
+            "ServerFilesystem": capo_backup_external.types.resource_target_metadata_for_server_filesystem._deserialize_json(
                 data["ServerFilesystem"]
             )
         }
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> ResourceTargetMetadata:
         import capo_backup_external.types.resource_target_metadata_for_vmware_vm
 
         return {
-            "VmwareVm": capo_backup_external.types.resource_target_metadata_for_vmware_vm.deserialize_json(
+            "VmwareVm": capo_backup_external.types.resource_target_metadata_for_vmware_vm._deserialize_json(
                 data["VmwareVm"]
             )
         }

@@ -28,7 +28,7 @@ class ExternalIdentitySource(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExternalIdentitySource) -> dict:
+def _serialize_aws_json_1_0(value: ExternalIdentitySource) -> dict:
     out: dict = {}
     out["issuerUrl"] = value["issuer_url"]
     out["clientId"] = value["client_id"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_0(value: ExternalIdentitySource) -> dict:
         import capo_kiro_admin.types.subscription_start_type
 
         out["subscriptionStartType"] = (
-            capo_kiro_admin.types.subscription_start_type.serialize_aws_json_1_0(
+            capo_kiro_admin.types.subscription_start_type._serialize_aws_json_1_0(
                 value["subscription_start_type"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_0(value: ExternalIdentitySource) -> dict:
         import capo_kiro_admin.types.oidc_claim_keys
 
         out["oidcClaimKeys"] = (
-            capo_kiro_admin.types.oidc_claim_keys.serialize_aws_json_1_0(
+            capo_kiro_admin.types.oidc_claim_keys._serialize_aws_json_1_0(
                 value["oidc_claim_keys"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_0(value: ExternalIdentitySource) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExternalIdentitySource) -> dict:
+def _serialize_cbor(value: ExternalIdentitySource) -> dict:
     out: dict = {}
     out["issuerUrl"] = value["issuer_url"]
     out["clientId"] = value["client_id"]
@@ -62,7 +62,7 @@ def serialize_cbor(value: ExternalIdentitySource) -> dict:
         import capo_kiro_admin.types.subscription_start_type
 
         out["subscriptionStartType"] = (
-            capo_kiro_admin.types.subscription_start_type.serialize_cbor(
+            capo_kiro_admin.types.subscription_start_type._serialize_cbor(
                 value["subscription_start_type"]
             )
         )
@@ -71,13 +71,13 @@ def serialize_cbor(value: ExternalIdentitySource) -> dict:
     if "oidc_claim_keys" in value:
         import capo_kiro_admin.types.oidc_claim_keys
 
-        out["oidcClaimKeys"] = capo_kiro_admin.types.oidc_claim_keys.serialize_cbor(
+        out["oidcClaimKeys"] = capo_kiro_admin.types.oidc_claim_keys._serialize_cbor(
             value["oidc_claim_keys"]
         )
     return out
 
 
-def redact_sensitive(value: ExternalIdentitySource) -> dict[str, Any]:
+def _redact_sensitive(value: ExternalIdentitySource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "issuer_url" in value:
         out["issuer_url"] = "*** Sensitive Data Redacted ***"
@@ -86,7 +86,9 @@ def redact_sensitive(value: ExternalIdentitySource) -> dict[str, Any]:
     if "oidc_claim_keys" in value:
         import capo_kiro_admin.types.oidc_claim_keys
 
-        out["oidc_claim_keys"] = capo_kiro_admin.types.oidc_claim_keys.redact_sensitive(
-            value["oidc_claim_keys"]
+        out["oidc_claim_keys"] = (
+            capo_kiro_admin.types.oidc_claim_keys._redact_sensitive(
+                value["oidc_claim_keys"]
+            )
         )
     return out

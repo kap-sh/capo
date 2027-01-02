@@ -37,15 +37,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "CFNRegistryException":
-            raise capo_cloudformation.errors.cfn_registry_exception.CFNRegistryException.from_query(
+            raise capo_cloudformation.errors.cfn_registry_exception.CFNRegistryException._from_query(
                 error_el, message, response=response
             )
         case "TypeNotFoundException":
-            raise capo_cloudformation.errors.type_not_found_exception.TypeNotFoundException.from_query(
+            raise capo_cloudformation.errors.type_not_found_exception.TypeNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "ValidationException":
-            raise capo_cloudformation.errors.validation_exception.ValidationException.from_query(
+            raise capo_cloudformation.errors.validation_exception.ValidationException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -114,7 +114,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "PutTypePolicy"))
     pairs.append(("Version", "2010-05-15"))
-    capo_cloudformation.types.put_type_policy_input.serialize_query(input_, pairs, "")
+    capo_cloudformation.types.put_type_policy_input._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

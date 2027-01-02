@@ -23,13 +23,13 @@ class ListDatasetVersionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDatasetVersionsRequest) -> dict:
+def _serialize_json(value: ListDatasetVersionsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_bedrock_agentcore_control.types.list_dataset_versions_filter
 
         out["filter"] = (
-            capo_bedrock_agentcore_control.types.list_dataset_versions_filter.serialize_json(
+            capo_bedrock_agentcore_control.types.list_dataset_versions_filter._serialize_json(
                 value["filter"]
             )
         )

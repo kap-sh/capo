@@ -54,7 +54,7 @@ class CapacityBlockOffering(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CapacityBlockOffering:
+def _deserialize_ec2_query(el: Element) -> CapacityBlockOffering:
     out: CapacityBlockOffering = {}  # type: ignore[typeddict-item]
     child_capacity_block_offering_id = el.find("capacityBlockOfferingId")
     if child_capacity_block_offering_id is not None:
@@ -74,14 +74,14 @@ def deserialize_ec2_query(el: Element) -> CapacityBlockOffering:
     if child_start_date is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["start_date"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+        out["start_date"] = capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
             child_start_date
         )
     child_end_date = el.find("endDate")
     if child_end_date is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["end_date"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+        out["end_date"] = capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
             child_end_date
         )
     child_capacity_block_duration_hours = el.find("capacityBlockDurationHours")
@@ -100,7 +100,7 @@ def deserialize_ec2_query(el: Element) -> CapacityBlockOffering:
         import capo_ec2.types.capacity_reservation_tenancy
 
         out["tenancy"] = (
-            capo_ec2.types.capacity_reservation_tenancy.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_tenancy._deserialize_ec2_query(
                 child_tenancy
             )
         )
@@ -123,7 +123,7 @@ def deserialize_ec2_query(el: Element) -> CapacityBlockOffering:
         import capo_ec2.types.capacity_block_offering_segment_set
 
         out["capacity_block_offering_segments"] = (
-            capo_ec2.types.capacity_block_offering_segment_set.deserialize_ec2_query(
+            capo_ec2.types.capacity_block_offering_segment_set._deserialize_ec2_query(
                 child_capacity_block_offering_segments
             )
         )

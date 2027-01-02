@@ -12,5 +12,5 @@ AutomatedReasoningPolicyTestRunStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AutomatedReasoningPolicyTestRunStatus:
+def _deserialize_json(data: str) -> AutomatedReasoningPolicyTestRunStatus:
     return cast(AutomatedReasoningPolicyTestRunStatus, data)

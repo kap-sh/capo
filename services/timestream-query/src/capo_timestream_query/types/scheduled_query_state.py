@@ -9,9 +9,9 @@ ScheduledQueryState: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ScheduledQueryState) -> str:
+def _serialize_aws_json_1_0(value: ScheduledQueryState) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> ScheduledQueryState:
+def _deserialize_aws_json_1_0(data: str) -> ScheduledQueryState:
     return cast(ScheduledQueryState, data)

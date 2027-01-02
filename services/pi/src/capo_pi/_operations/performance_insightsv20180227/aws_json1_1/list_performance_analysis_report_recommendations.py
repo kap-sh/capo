@@ -34,15 +34,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServiceError":
-            raise capo_pi.errors.internal_service_error.InternalServiceError.from_aws_json_1_1(
+            raise capo_pi.errors.internal_service_error.InternalServiceError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidArgumentException":
-            raise capo_pi.errors.invalid_argument_exception.InvalidArgumentException.from_aws_json_1_1(
+            raise capo_pi.errors.invalid_argument_exception.InvalidArgumentException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NotAuthorizedException":
-            raise capo_pi.errors.not_authorized_exception.NotAuthorizedException.from_aws_json_1_1(
+            raise capo_pi.errors.not_authorized_exception.NotAuthorizedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -52,7 +52,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_pi.types.list_performance_analysis_report_recommendations_response.ListPerformanceAnalysisReportRecommendationsResponse:
-    out: capo_pi.types.list_performance_analysis_report_recommendations_response.ListPerformanceAnalysisReportRecommendationsResponse = capo_pi.types.list_performance_analysis_report_recommendations_response.deserialize_aws_json_1_1(
+    out: capo_pi.types.list_performance_analysis_report_recommendations_response.ListPerformanceAnalysisReportRecommendationsResponse = capo_pi.types.list_performance_analysis_report_recommendations_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -61,7 +61,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_pi.types.list_performance_analysis_report_recommendations_response.ListPerformanceAnalysisReportRecommendationsResponse:
-    out: capo_pi.types.list_performance_analysis_report_recommendations_response.ListPerformanceAnalysisReportRecommendationsResponse = capo_pi.types.list_performance_analysis_report_recommendations_response.deserialize_aws_json_1_1(
+    out: capo_pi.types.list_performance_analysis_report_recommendations_response.ListPerformanceAnalysisReportRecommendationsResponse = capo_pi.types.list_performance_analysis_report_recommendations_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -114,7 +114,7 @@ def build_request(
         "PerformanceInsightsv20180227.ListPerformanceAnalysisReportRecommendations"
     )
     body: bytes | None = json.dumps(
-        capo_pi.types.list_performance_analysis_report_recommendations_request.serialize_aws_json_1_1(
+        capo_pi.types.list_performance_analysis_report_recommendations_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

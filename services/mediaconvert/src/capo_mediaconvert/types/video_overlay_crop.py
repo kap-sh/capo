@@ -31,14 +31,14 @@ class VideoOverlayCrop(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoOverlayCrop) -> dict:
+def _serialize_json(value: VideoOverlayCrop) -> dict:
     out: dict = {}
     if "height" in value:
         out["height"] = value["height"]
     if "unit" in value:
         import capo_mediaconvert.types.video_overlay_unit
 
-        out["unit"] = capo_mediaconvert.types.video_overlay_unit.serialize_json(
+        out["unit"] = capo_mediaconvert.types.video_overlay_unit._serialize_json(
             value["unit"]
         )
     if "width" in value:
@@ -50,14 +50,14 @@ def serialize_json(value: VideoOverlayCrop) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VideoOverlayCrop:
+def _deserialize_json(data: dict) -> VideoOverlayCrop:
     out: VideoOverlayCrop = {}  # type: ignore[typeddict-item]
     if data.get("height") is not None:
         out["height"] = data["height"]
     if data.get("unit") is not None:
         import capo_mediaconvert.types.video_overlay_unit
 
-        out["unit"] = capo_mediaconvert.types.video_overlay_unit.deserialize_json(
+        out["unit"] = capo_mediaconvert.types.video_overlay_unit._deserialize_json(
             data["unit"]
         )
     if data.get("width") is not None:

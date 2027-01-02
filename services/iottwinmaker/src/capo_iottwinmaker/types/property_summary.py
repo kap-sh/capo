@@ -27,13 +27,13 @@ class PropertySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PropertySummary:
+def _deserialize_json(data: dict) -> PropertySummary:
     out: PropertySummary = {}  # type: ignore[typeddict-item]
     if data.get("definition") is not None:
         import capo_iottwinmaker.types.property_definition_response
 
         out["definition"] = (
-            capo_iottwinmaker.types.property_definition_response.deserialize_json(
+            capo_iottwinmaker.types.property_definition_response._deserialize_json(
                 data["definition"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> PropertySummary:
     if data.get("value") is not None:
         import capo_iottwinmaker.types.data_value
 
-        out["value"] = capo_iottwinmaker.types.data_value.deserialize_json(
+        out["value"] = capo_iottwinmaker.types.data_value._deserialize_json(
             data["value"]
         )
     if data.get("areAllPropertyValuesReturned") is not None:

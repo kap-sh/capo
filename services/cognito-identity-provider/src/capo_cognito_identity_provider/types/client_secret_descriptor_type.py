@@ -26,7 +26,7 @@ class ClientSecretDescriptorType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ClientSecretDescriptorType:
+def _deserialize_aws_json_1_1(data: dict) -> ClientSecretDescriptorType:
     out: ClientSecretDescriptorType = {}  # type: ignore[typeddict-item]
     if data.get("ClientSecretId") is not None:
         out["client_secret_id"] = data["ClientSecretId"]
@@ -36,14 +36,14 @@ def deserialize_aws_json_1_1(data: dict) -> ClientSecretDescriptorType:
         import capo_cognito_identity_provider.types.date_type
 
         out["client_secret_create_date"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.date_type._deserialize_aws_json_1_1(
                 data["ClientSecretCreateDate"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ClientSecretDescriptorType) -> dict[str, Any]:
+def _redact_sensitive(value: ClientSecretDescriptorType) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_secret_value" in value:
         out["client_secret_value"] = "*** Sensitive Data Redacted ***"

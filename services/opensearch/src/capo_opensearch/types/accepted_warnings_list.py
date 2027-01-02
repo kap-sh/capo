@@ -9,9 +9,9 @@ AcceptedWarningsList: TypeAlias = list["capo_opensearch.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AcceptedWarningsList) -> list:
+def _serialize_json(value: AcceptedWarningsList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AcceptedWarningsList:
+def _deserialize_json(data: list) -> AcceptedWarningsList:
     return [item for item in data if item is not None]

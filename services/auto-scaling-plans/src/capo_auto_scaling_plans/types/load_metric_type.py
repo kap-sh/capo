@@ -11,9 +11,9 @@ LoadMetricType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LoadMetricType) -> str:
+def _serialize_aws_json_1_1(value: LoadMetricType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> LoadMetricType:
+def _deserialize_aws_json_1_1(data: str) -> LoadMetricType:
     return cast(LoadMetricType, data)

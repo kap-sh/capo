@@ -14,7 +14,7 @@ class UpdateMLTransformResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateMLTransformResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateMLTransformResponse:
     out: UpdateMLTransformResponse = {}  # type: ignore[typeddict-item]
     if data.get("TransformId") is not None:
         out["transform_id"] = data["TransformId"]

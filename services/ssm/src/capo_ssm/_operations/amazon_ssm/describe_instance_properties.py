@@ -38,31 +38,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerError":
-            raise capo_ssm.errors.internal_server_error.InternalServerError.from_aws_json_1_1(
+            raise capo_ssm.errors.internal_server_error.InternalServerError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidActivationId":
-            raise capo_ssm.errors.invalid_activation_id.InvalidActivationId.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_activation_id.InvalidActivationId._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidDocument":
-            raise capo_ssm.errors.invalid_document.InvalidDocument.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_document.InvalidDocument._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidFilterKey":
-            raise capo_ssm.errors.invalid_filter_key.InvalidFilterKey.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_filter_key.InvalidFilterKey._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInstanceId":
-            raise capo_ssm.errors.invalid_instance_id.InvalidInstanceId.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_instance_id.InvalidInstanceId._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInstancePropertyFilterValue":
-            raise capo_ssm.errors.invalid_instance_property_filter_value.InvalidInstancePropertyFilterValue.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_instance_property_filter_value.InvalidInstancePropertyFilterValue._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidNextToken":
-            raise capo_ssm.errors.invalid_next_token.InvalidNextToken.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_next_token.InvalidNextToken._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -74,7 +74,7 @@ def handle_response(
 ) -> (
     capo_ssm.types.describe_instance_properties_result.DescribeInstancePropertiesResult
 ):
-    out: capo_ssm.types.describe_instance_properties_result.DescribeInstancePropertiesResult = capo_ssm.types.describe_instance_properties_result.deserialize_aws_json_1_1(
+    out: capo_ssm.types.describe_instance_properties_result.DescribeInstancePropertiesResult = capo_ssm.types.describe_instance_properties_result._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -85,7 +85,7 @@ async def async_handle_response(
 ) -> (
     capo_ssm.types.describe_instance_properties_result.DescribeInstancePropertiesResult
 ):
-    out: capo_ssm.types.describe_instance_properties_result.DescribeInstancePropertiesResult = capo_ssm.types.describe_instance_properties_result.deserialize_aws_json_1_1(
+    out: capo_ssm.types.describe_instance_properties_result.DescribeInstancePropertiesResult = capo_ssm.types.describe_instance_properties_result._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -136,7 +136,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonSSM.DescribeInstanceProperties"
     body: bytes | None = json.dumps(
-        capo_ssm.types.describe_instance_properties_request.serialize_aws_json_1_1(
+        capo_ssm.types.describe_instance_properties_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

@@ -19,6 +19,6 @@ class StopDevEnvironmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopDevEnvironmentRequest) -> dict:
+def _serialize_json(value: StopDevEnvironmentRequest) -> dict:
     out: dict = {}
     return out

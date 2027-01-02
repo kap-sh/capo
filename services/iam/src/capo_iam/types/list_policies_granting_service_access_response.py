@@ -22,14 +22,14 @@ class ListPoliciesGrantingServiceAccessResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListPoliciesGrantingServiceAccessResponse:
+def _deserialize_query(el: Element) -> ListPoliciesGrantingServiceAccessResponse:
     out: ListPoliciesGrantingServiceAccessResponse = {}  # type: ignore[typeddict-item]
     child_policies_granting_service_access = el.find("PoliciesGrantingServiceAccess")
     if child_policies_granting_service_access is not None:
         import capo_iam.types.list_policy_granting_service_access_response_list_type
 
         out["policies_granting_service_access"] = (
-            capo_iam.types.list_policy_granting_service_access_response_list_type.deserialize_query(
+            capo_iam.types.list_policy_granting_service_access_response_list_type._deserialize_query(
                 child_policies_granting_service_access
             )
         )

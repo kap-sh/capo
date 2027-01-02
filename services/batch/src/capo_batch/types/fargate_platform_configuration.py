@@ -14,14 +14,14 @@ class FargatePlatformConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FargatePlatformConfiguration) -> dict:
+def _serialize_json(value: FargatePlatformConfiguration) -> dict:
     out: dict = {}
     if "platform_version" in value:
         out["platformVersion"] = value["platform_version"]
     return out
 
 
-def deserialize_json(data: dict) -> FargatePlatformConfiguration:
+def _deserialize_json(data: dict) -> FargatePlatformConfiguration:
     out: FargatePlatformConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("platformVersion") is not None:
         out["platform_version"] = data["platformVersion"]

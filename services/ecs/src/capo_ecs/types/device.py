@@ -21,7 +21,7 @@ class Device(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Device) -> dict:
+def _serialize_aws_json_1_1(value: Device) -> dict:
     out: dict = {}
     out["hostPath"] = value["host_path"]
     if "container_path" in value:
@@ -30,14 +30,14 @@ def serialize_aws_json_1_1(value: Device) -> dict:
         import capo_ecs.types.device_cgroup_permissions
 
         out["permissions"] = (
-            capo_ecs.types.device_cgroup_permissions.serialize_aws_json_1_1(
+            capo_ecs.types.device_cgroup_permissions._serialize_aws_json_1_1(
                 value["permissions"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Device:
+def _deserialize_aws_json_1_1(data: dict) -> Device:
     out: Device = {}  # type: ignore[typeddict-item]
     if data.get("hostPath") is not None:
         out["host_path"] = data["hostPath"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> Device:
         import capo_ecs.types.device_cgroup_permissions
 
         out["permissions"] = (
-            capo_ecs.types.device_cgroup_permissions.deserialize_aws_json_1_1(
+            capo_ecs.types.device_cgroup_permissions._deserialize_aws_json_1_1(
                 data["permissions"]
             )
         )

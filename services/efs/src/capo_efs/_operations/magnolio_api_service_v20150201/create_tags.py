@@ -32,15 +32,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequest":
-            raise capo_efs.errors.bad_request.BadRequest.from_json(
+            raise capo_efs.errors.bad_request.BadRequest._from_json(
                 data, message, response=response
             )
         case "FileSystemNotFound":
-            raise capo_efs.errors.file_system_not_found.FileSystemNotFound.from_json(
+            raise capo_efs.errors.file_system_not_found.FileSystemNotFound._from_json(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_efs.errors.internal_server_error.InternalServerError.from_json(
+            raise capo_efs.errors.internal_server_error.InternalServerError._from_json(
                 data, message, response=response
             )
         case _:
@@ -92,7 +92,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_efs.types.create_tags_request.serialize_json(input_), allow_nan=False
+        capo_efs.types.create_tags_request._serialize_json(input_), allow_nan=False
     ).encode()
     headers["content-type"] = "application/json"
     signer = (

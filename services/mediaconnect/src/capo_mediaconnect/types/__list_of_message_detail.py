@@ -11,12 +11,12 @@ __listOfMessageDetail: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfMessageDetail:
+def _deserialize_json(data: list) -> __listOfMessageDetail:
     import capo_mediaconnect.types.message_detail
 
     out: __listOfMessageDetail = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediaconnect.types.message_detail.deserialize_json(item))
+        out.append(capo_mediaconnect.types.message_detail._deserialize_json(item))
     return out

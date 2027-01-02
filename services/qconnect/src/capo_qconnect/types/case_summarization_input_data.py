@@ -14,7 +14,7 @@ class CaseSummarizationInputData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaseSummarizationInputData) -> dict:
+def _serialize_json(value: CaseSummarizationInputData) -> dict:
     out: dict = {}
     out["caseArn"] = value["case_arn"]
     return out

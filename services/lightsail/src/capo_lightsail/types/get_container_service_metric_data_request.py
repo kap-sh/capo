@@ -30,31 +30,31 @@ class GetContainerServiceMetricDataRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetContainerServiceMetricDataRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetContainerServiceMetricDataRequest) -> dict:
     out: dict = {}
     out["serviceName"] = value["service_name"]
     import capo_lightsail.types.container_service_metric_name
 
     out["metricName"] = (
-        capo_lightsail.types.container_service_metric_name.serialize_aws_json_1_1(
+        capo_lightsail.types.container_service_metric_name._serialize_aws_json_1_1(
             value["metric_name"]
         )
     )
     import capo_lightsail.types.iso_date
 
-    out["startTime"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
+    out["startTime"] = capo_lightsail.types.iso_date._serialize_aws_json_1_1(
         value["start_time"]
     )
     import capo_lightsail.types.iso_date
 
-    out["endTime"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
+    out["endTime"] = capo_lightsail.types.iso_date._serialize_aws_json_1_1(
         value["end_time"]
     )
     out["period"] = value["period"]
     import capo_lightsail.types.metric_statistic_list
 
     out["statistics"] = (
-        capo_lightsail.types.metric_statistic_list.serialize_aws_json_1_1(
+        capo_lightsail.types.metric_statistic_list._serialize_aws_json_1_1(
             value["statistics"]
         )
     )

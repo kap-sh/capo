@@ -23,7 +23,7 @@ class AssetScope(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssetScope:
+def _deserialize_json(data: dict) -> AssetScope:
     out: AssetScope = {}  # type: ignore[typeddict-item]
     if data.get("assetId") is not None:
         out["asset_id"] = data["assetId"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> AssetScope:
     if data.get("filterIds") is not None:
         import capo_datazone.types.filter_ids
 
-        out["filter_ids"] = capo_datazone.types.filter_ids.deserialize_json(
+        out["filter_ids"] = capo_datazone.types.filter_ids._deserialize_json(
             data["filterIds"]
         )
     else:

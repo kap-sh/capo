@@ -21,13 +21,13 @@ class EnvironmentLifecycle(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EnvironmentLifecycle:
+def _deserialize_aws_json_1_1(data: dict) -> EnvironmentLifecycle:
     out: EnvironmentLifecycle = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_cloud9.types.environment_lifecycle_status
 
         out["status"] = (
-            capo_cloud9.types.environment_lifecycle_status.deserialize_aws_json_1_1(
+            capo_cloud9.types.environment_lifecycle_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )

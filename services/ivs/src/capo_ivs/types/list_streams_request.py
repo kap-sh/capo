@@ -20,12 +20,12 @@ class ListStreamsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListStreamsRequest) -> dict:
+def _serialize_json(value: ListStreamsRequest) -> dict:
     out: dict = {}
     if "filter_by" in value:
         import capo_ivs.types.stream_filters
 
-        out["filterBy"] = capo_ivs.types.stream_filters.serialize_json(
+        out["filterBy"] = capo_ivs.types.stream_filters._serialize_json(
             value["filter_by"]
         )
     if "next_token" in value:

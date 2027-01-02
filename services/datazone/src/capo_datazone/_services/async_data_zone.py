@@ -816,7 +816,7 @@ class AsyncDataZoneClient:
         self.notebook_run = AsyncNotebookRun(self)
         self.rule = AsyncRule(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -904,9 +904,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.accept_predictions_input
 
-            return capo_datazone.types.accept_predictions_input.redact_sensitive(input_)
+            return capo_datazone.types.accept_predictions_input._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AcceptPredictions", redact_input=_redact_input),
         )
@@ -990,7 +992,7 @@ class AsyncDataZoneClient:
             import capo_datazone.types.accept_subscription_request_input
 
             return (
-                capo_datazone.types.accept_subscription_request_input.redact_sensitive(
+                capo_datazone.types.accept_subscription_request_input._redact_sensitive(
                     input_
                 )
             )
@@ -1000,13 +1002,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.accept_subscription_request_output
 
-            return (
-                capo_datazone.types.accept_subscription_request_output.redact_sensitive(
-                    output
-                )
+            return capo_datazone.types.accept_subscription_request_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AcceptSubscriptionRequest",
@@ -1079,7 +1079,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddEntityOwner")
         )
         input_: capo_datazone.types.add_entity_owner_input.AddEntityOwnerInput = {
@@ -1149,7 +1149,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddPolicyGrant")
         )
         input_: capo_datazone.types.add_policy_grant_input.AddPolicyGrantInput = {
@@ -1213,7 +1213,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateEnvironmentRole")
         )
         input_: capo_datazone.types.associate_environment_role_input.AssociateEnvironmentRoleInput = {
@@ -1273,7 +1273,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateGovernedTerms")
         )
         input_: capo_datazone.types.associate_governed_terms_input.AssociateGovernedTermsInput = {
@@ -1340,11 +1340,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.batch_get_attributes_metadata_output
 
-            return capo_datazone.types.batch_get_attributes_metadata_output.redact_sensitive(
+            return capo_datazone.types.batch_get_attributes_metadata_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchGetAttributesMetadata", redact_output=_redact_output
@@ -1417,11 +1417,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.batch_put_attributes_metadata_input
 
-            return capo_datazone.types.batch_put_attributes_metadata_input.redact_sensitive(
+            return capo_datazone.types.batch_put_attributes_metadata_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchPutAttributesMetadata", redact_input=_redact_input),
         )
@@ -1487,11 +1487,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.cancel_subscription_output
 
-            return capo_datazone.types.cancel_subscription_output.redact_sensitive(
+            return capo_datazone.types.cancel_subscription_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CancelSubscription", redact_output=_redact_output),
         )
@@ -1559,7 +1559,7 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_account_pool_input
 
-            return capo_datazone.types.create_account_pool_input.redact_sensitive(
+            return capo_datazone.types.create_account_pool_input._redact_sensitive(
                 input_
             )
 
@@ -1568,11 +1568,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_account_pool_output
 
-            return capo_datazone.types.create_account_pool_output.redact_sensitive(
+            return capo_datazone.types.create_account_pool_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAccountPool",
@@ -1650,7 +1650,7 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_asset_filter_input
 
-            return capo_datazone.types.create_asset_filter_input.redact_sensitive(
+            return capo_datazone.types.create_asset_filter_input._redact_sensitive(
                 input_
             )
 
@@ -1659,11 +1659,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_asset_filter_output
 
-            return capo_datazone.types.create_asset_filter_output.redact_sensitive(
+            return capo_datazone.types.create_asset_filter_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAssetFilter",
@@ -1758,16 +1758,18 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_connection_input
 
-            return capo_datazone.types.create_connection_input.redact_sensitive(input_)
+            return capo_datazone.types.create_connection_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.create_connection_output.CreateConnectionOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.create_connection_output
 
-            return capo_datazone.types.create_connection_output.redact_sensitive(output)
+            return capo_datazone.types.create_connection_output._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateConnection",
@@ -1858,18 +1860,20 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_designation_input
 
-            return capo_datazone.types.create_designation_input.redact_sensitive(input_)
+            return capo_datazone.types.create_designation_input._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_datazone.types.create_designation_output.CreateDesignationOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.create_designation_output
 
-            return capo_datazone.types.create_designation_output.redact_sensitive(
+            return capo_datazone.types.create_designation_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateDesignation",
@@ -1969,18 +1973,20 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_environment_input
 
-            return capo_datazone.types.create_environment_input.redact_sensitive(input_)
+            return capo_datazone.types.create_environment_input._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_datazone.types.create_environment_output.CreateEnvironmentOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.create_environment_output
 
-            return capo_datazone.types.create_environment_output.redact_sensitive(
+            return capo_datazone.types.create_environment_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateEnvironment",
@@ -2069,7 +2075,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEnvironmentAction")
         )
         input_: capo_datazone.types.create_environment_action_input.CreateEnvironmentActionInput = {
@@ -2146,10 +2152,8 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_environment_blueprint_input
 
-            return (
-                capo_datazone.types.create_environment_blueprint_input.redact_sensitive(
-                    input_
-                )
+            return capo_datazone.types.create_environment_blueprint_input._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -2157,11 +2161,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_environment_blueprint_output
 
-            return capo_datazone.types.create_environment_blueprint_output.redact_sensitive(
+            return capo_datazone.types.create_environment_blueprint_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateEnvironmentBlueprint",
@@ -2251,7 +2255,7 @@ class AsyncDataZoneClient:
             import capo_datazone.types.create_environment_profile_input
 
             return (
-                capo_datazone.types.create_environment_profile_input.redact_sensitive(
+                capo_datazone.types.create_environment_profile_input._redact_sensitive(
                     input_
                 )
             )
@@ -2262,12 +2266,12 @@ class AsyncDataZoneClient:
             import capo_datazone.types.create_environment_profile_output
 
             return (
-                capo_datazone.types.create_environment_profile_output.redact_sensitive(
+                capo_datazone.types.create_environment_profile_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateEnvironmentProfile",
@@ -2347,11 +2351,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_group_profile_output
 
-            return capo_datazone.types.create_group_profile_output.redact_sensitive(
+            return capo_datazone.types.create_group_profile_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateGroupProfile", redact_output=_redact_output),
         )
@@ -2422,7 +2426,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateListingChangeSet")
         )
         input_: capo_datazone.types.create_listing_change_set_input.CreateListingChangeSetInput = {
@@ -2518,16 +2522,16 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_project_input
 
-            return capo_datazone.types.create_project_input.redact_sensitive(input_)
+            return capo_datazone.types.create_project_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.create_project_output.CreateProjectOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.create_project_output
 
-            return capo_datazone.types.create_project_output.redact_sensitive(output)
+            return capo_datazone.types.create_project_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateProject",
@@ -2612,7 +2616,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProjectMembership")
         )
         input_: capo_datazone.types.create_project_membership_input.CreateProjectMembershipInput = {
@@ -2699,7 +2703,7 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_project_profile_input
 
-            return capo_datazone.types.create_project_profile_input.redact_sensitive(
+            return capo_datazone.types.create_project_profile_input._redact_sensitive(
                 input_
             )
 
@@ -2708,11 +2712,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_project_profile_output
 
-            return capo_datazone.types.create_project_profile_output.redact_sensitive(
+            return capo_datazone.types.create_project_profile_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateProjectProfile",
@@ -2816,12 +2820,12 @@ class AsyncDataZoneClient:
             import capo_datazone.types.create_subscription_grant_output
 
             return (
-                capo_datazone.types.create_subscription_grant_output.redact_sensitive(
+                capo_datazone.types.create_subscription_grant_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateSubscriptionGrant", redact_output=_redact_output),
         )
@@ -2918,7 +2922,7 @@ class AsyncDataZoneClient:
             import capo_datazone.types.create_subscription_request_input
 
             return (
-                capo_datazone.types.create_subscription_request_input.redact_sensitive(
+                capo_datazone.types.create_subscription_request_input._redact_sensitive(
                     input_
                 )
             )
@@ -2928,13 +2932,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_subscription_request_output
 
-            return (
-                capo_datazone.types.create_subscription_request_output.redact_sensitive(
-                    output
-                )
+            return capo_datazone.types.create_subscription_request_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateSubscriptionRequest",
@@ -3033,7 +3035,7 @@ class AsyncDataZoneClient:
             import capo_datazone.types.create_subscription_target_input
 
             return (
-                capo_datazone.types.create_subscription_target_input.redact_sensitive(
+                capo_datazone.types.create_subscription_target_input._redact_sensitive(
                     input_
                 )
             )
@@ -3044,12 +3046,12 @@ class AsyncDataZoneClient:
             import capo_datazone.types.create_subscription_target_output
 
             return (
-                capo_datazone.types.create_subscription_target_output.redact_sensitive(
+                capo_datazone.types.create_subscription_target_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateSubscriptionTarget",
@@ -3134,11 +3136,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_user_profile_output
 
-            return capo_datazone.types.create_user_profile_output.redact_sensitive(
+            return capo_datazone.types.create_user_profile_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateUserProfile", redact_output=_redact_output),
         )
@@ -3200,7 +3202,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccountPool")
         )
         input_: capo_datazone.types.delete_account_pool_input.DeleteAccountPoolInput = {
@@ -3255,7 +3257,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAssetFilter")
         )
         input_: capo_datazone.types.delete_asset_filter_input.DeleteAssetFilterInput = {
@@ -3310,7 +3312,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnection")
         )
         input_: capo_datazone.types.delete_connection_input.DeleteConnectionInput = {
@@ -3363,7 +3365,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataExportConfiguration")
         )
         input_: capo_datazone.types.delete_data_export_configuration_input.DeleteDataExportConfigurationInput = {
@@ -3417,7 +3419,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDesignation")
         )
         input_: capo_datazone.types.delete_designation_input.DeleteDesignationInput = {
@@ -3469,7 +3471,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEnvironment")
         )
         input_: capo_datazone.types.delete_environment_input.DeleteEnvironmentInput = {
@@ -3524,7 +3526,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEnvironmentAction")
         )
         input_: capo_datazone.types.delete_environment_action_input.DeleteEnvironmentActionInput = {
@@ -3578,7 +3580,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEnvironmentBlueprint")
         )
         input_: capo_datazone.types.delete_environment_blueprint_input.DeleteEnvironmentBlueprintInput = {
@@ -3630,7 +3632,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEnvironmentProfile")
         )
         input_: capo_datazone.types.delete_environment_profile_input.DeleteEnvironmentProfileInput = {
@@ -3684,7 +3686,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLineageEvent")
         )
         input_: capo_datazone.types.delete_lineage_event_input.DeleteLineageEventInput = {
@@ -3740,7 +3742,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProject")
         )
         input_: capo_datazone.types.delete_project_input.DeleteProjectInput = {
@@ -3799,7 +3801,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProjectMembership")
         )
         input_: capo_datazone.types.delete_project_membership_input.DeleteProjectMembershipInput = {
@@ -3854,7 +3856,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProjectProfile")
         )
         input_: capo_datazone.types.delete_project_profile_input.DeleteProjectProfileInput = {
@@ -3915,12 +3917,12 @@ class AsyncDataZoneClient:
             import capo_datazone.types.delete_subscription_grant_output
 
             return (
-                capo_datazone.types.delete_subscription_grant_output.redact_sensitive(
+                capo_datazone.types.delete_subscription_grant_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteSubscriptionGrant", redact_output=_redact_output),
         )
@@ -3974,7 +3976,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSubscriptionRequest")
         )
         input_: capo_datazone.types.delete_subscription_request_input.DeleteSubscriptionRequestInput = {
@@ -4029,7 +4031,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSubscriptionTarget")
         )
         input_: capo_datazone.types.delete_subscription_target_input.DeleteSubscriptionTargetInput = {
@@ -4090,7 +4092,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTimeSeriesDataPoints")
         )
         input_: capo_datazone.types.delete_time_series_data_points_input.DeleteTimeSeriesDataPointsInput = {
@@ -4152,7 +4154,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateEnvironmentRole")
         )
         input_: capo_datazone.types.disassociate_environment_role_input.DisassociateEnvironmentRoleInput = {
@@ -4212,7 +4214,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateGovernedTerms")
         )
         input_: capo_datazone.types.disassociate_governed_terms_input.DisassociateGovernedTermsInput = {
@@ -4273,9 +4275,9 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_account_pool_output
 
-            return capo_datazone.types.get_account_pool_output.redact_sensitive(output)
+            return capo_datazone.types.get_account_pool_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAccountPool", redact_output=_redact_output),
         )
@@ -4337,9 +4339,9 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_asset_filter_output
 
-            return capo_datazone.types.get_asset_filter_output.redact_sensitive(output)
+            return capo_datazone.types.get_asset_filter_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAssetFilter", redact_output=_redact_output),
         )
@@ -4402,9 +4404,9 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_connection_output
 
-            return capo_datazone.types.get_connection_output.redact_sensitive(output)
+            return capo_datazone.types.get_connection_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetConnection", redact_output=_redact_output),
         )
@@ -4459,7 +4461,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataExportConfiguration")
         )
         input_: capo_datazone.types.get_data_export_configuration_input.GetDataExportConfigurationInput = {
@@ -4517,9 +4519,9 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_designation_output
 
-            return capo_datazone.types.get_designation_output.redact_sensitive(output)
+            return capo_datazone.types.get_designation_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDesignation", redact_output=_redact_output),
         )
@@ -4579,9 +4581,9 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_environment_output
 
-            return capo_datazone.types.get_environment_output.redact_sensitive(output)
+            return capo_datazone.types.get_environment_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetEnvironment", redact_output=_redact_output),
         )
@@ -4638,7 +4640,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEnvironmentAction")
         )
         input_: capo_datazone.types.get_environment_action_input.GetEnvironmentActionInput = {
@@ -4699,12 +4701,12 @@ class AsyncDataZoneClient:
             import capo_datazone.types.get_environment_blueprint_output
 
             return (
-                capo_datazone.types.get_environment_blueprint_output.redact_sensitive(
+                capo_datazone.types.get_environment_blueprint_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetEnvironmentBlueprint", redact_output=_redact_output),
         )
@@ -4759,7 +4761,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEnvironmentCredentials")
         )
         input_: capo_datazone.types.get_environment_credentials_input.GetEnvironmentCredentialsInput = {
@@ -4820,11 +4822,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_environment_profile_output
 
-            return capo_datazone.types.get_environment_profile_output.redact_sensitive(
+            return capo_datazone.types.get_environment_profile_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetEnvironmentProfile", redact_output=_redact_output),
         )
@@ -4884,9 +4886,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_group_profile_output
 
-            return capo_datazone.types.get_group_profile_output.redact_sensitive(output)
+            return capo_datazone.types.get_group_profile_output._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetGroupProfile", redact_output=_redact_output),
         )
@@ -4942,7 +4946,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIamPortalLoginUrl")
         )
         input_: capo_datazone.types.get_iam_portal_login_url_input.GetIamPortalLoginUrlInput = {
@@ -4995,7 +4999,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetJobRun")
         )
         input_: capo_datazone.types.get_job_run_input.GetJobRunInput = {
@@ -5054,9 +5058,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_lineage_event_output
 
-            return capo_datazone.types.get_lineage_event_output.redact_sensitive(output)
+            return capo_datazone.types.get_lineage_event_output._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetLineageEvent", redact_output=_redact_output),
         )
@@ -5118,9 +5124,9 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_lineage_node_output
 
-            return capo_datazone.types.get_lineage_node_output.redact_sensitive(output)
+            return capo_datazone.types.get_lineage_node_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetLineageNode", redact_output=_redact_output),
         )
@@ -5182,9 +5188,9 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_project_output
 
-            return capo_datazone.types.get_project_output.redact_sensitive(output)
+            return capo_datazone.types.get_project_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetProject", redact_output=_redact_output),
         )
@@ -5244,11 +5250,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_project_profile_output
 
-            return capo_datazone.types.get_project_profile_output.redact_sensitive(
+            return capo_datazone.types.get_project_profile_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetProjectProfile", redact_output=_redact_output),
         )
@@ -5308,9 +5314,9 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_subscription_output
 
-            return capo_datazone.types.get_subscription_output.redact_sensitive(output)
+            return capo_datazone.types.get_subscription_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSubscription", redact_output=_redact_output),
         )
@@ -5370,11 +5376,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_subscription_grant_output
 
-            return capo_datazone.types.get_subscription_grant_output.redact_sensitive(
+            return capo_datazone.types.get_subscription_grant_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSubscriptionGrant", redact_output=_redact_output),
         )
@@ -5434,11 +5440,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_subscription_request_details_output
 
-            return capo_datazone.types.get_subscription_request_details_output.redact_sensitive(
+            return capo_datazone.types.get_subscription_request_details_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetSubscriptionRequestDetails", redact_output=_redact_output
@@ -5504,11 +5510,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_subscription_target_output
 
-            return capo_datazone.types.get_subscription_target_output.redact_sensitive(
+            return capo_datazone.types.get_subscription_target_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSubscriptionTarget", redact_output=_redact_output),
         )
@@ -5570,7 +5576,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTimeSeriesDataPoint")
         )
         input_: capo_datazone.types.get_time_series_data_point_input.GetTimeSeriesDataPointInput = {
@@ -5636,9 +5642,9 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_user_profile_output
 
-            return capo_datazone.types.get_user_profile_output.redact_sensitive(output)
+            return capo_datazone.types.get_user_profile_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetUserProfile", redact_output=_redact_output),
         )
@@ -5713,18 +5719,20 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.list_account_pools_input
 
-            return capo_datazone.types.list_account_pools_input.redact_sensitive(input_)
+            return capo_datazone.types.list_account_pools_input._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_datazone.types.list_account_pools_output.ListAccountPoolsOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.list_account_pools_output
 
-            return capo_datazone.types.list_account_pools_output.redact_sensitive(
+            return capo_datazone.types.list_account_pools_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListAccountPools",
@@ -5837,11 +5845,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.list_accounts_in_account_pool_output
 
-            return capo_datazone.types.list_accounts_in_account_pool_output.redact_sensitive(
+            return capo_datazone.types.list_accounts_in_account_pool_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAccountsInAccountPool", redact_output=_redact_output),
         )
@@ -5941,11 +5949,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.list_asset_filters_output
 
-            return capo_datazone.types.list_asset_filters_output.redact_sensitive(
+            return capo_datazone.types.list_asset_filters_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAssetFilters", redact_output=_redact_output),
         )
@@ -6042,7 +6050,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssetRevisions")
         )
         input_: capo_datazone.types.list_asset_revisions_input.ListAssetRevisionsInput = {
@@ -6154,9 +6162,9 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.list_connections_output
 
-            return capo_datazone.types.list_connections_output.redact_sensitive(output)
+            return capo_datazone.types.list_connections_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListConnections", redact_output=_redact_output),
         )
@@ -6278,7 +6286,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataProductRevisions")
         )
         input_: capo_datazone.types.list_data_product_revisions_input.ListDataProductRevisionsInput = {
@@ -6381,11 +6389,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.list_data_source_run_activities_output
 
-            return capo_datazone.types.list_data_source_run_activities_output.redact_sensitive(
+            return capo_datazone.types.list_data_source_run_activities_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListDataSourceRunActivities", redact_output=_redact_output
@@ -6491,9 +6499,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.list_designations_output
 
-            return capo_datazone.types.list_designations_output.redact_sensitive(output)
+            return capo_datazone.types.list_designations_output._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListDesignations", redact_output=_redact_output),
         )
@@ -6588,7 +6598,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEntityOwners")
         )
         input_: capo_datazone.types.list_entity_owners_input.ListEntityOwnersInput = {
@@ -6684,7 +6694,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEnvironmentActions")
         )
         input_: capo_datazone.types.list_environment_actions_input.ListEnvironmentActionsInput = {
@@ -6785,13 +6795,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.list_environment_blueprints_output
 
-            return (
-                capo_datazone.types.list_environment_blueprints_output.redact_sensitive(
-                    output
-                )
+            return capo_datazone.types.list_environment_blueprints_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListEnvironmentBlueprints", redact_output=_redact_output),
         )
@@ -6909,8 +6917,10 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.list_environment_profiles_input
 
-            return capo_datazone.types.list_environment_profiles_input.redact_sensitive(
-                input_
+            return (
+                capo_datazone.types.list_environment_profiles_input._redact_sensitive(
+                    input_
+                )
             )
 
         def _redact_output(
@@ -6919,12 +6929,12 @@ class AsyncDataZoneClient:
             import capo_datazone.types.list_environment_profiles_output
 
             return (
-                capo_datazone.types.list_environment_profiles_output.redact_sensitive(
+                capo_datazone.types.list_environment_profiles_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListEnvironmentProfiles",
@@ -7072,9 +7082,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.list_environments_output
 
-            return capo_datazone.types.list_environments_output.redact_sensitive(output)
+            return capo_datazone.types.list_environments_output._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListEnvironments", redact_output=_redact_output),
         )
@@ -7209,7 +7221,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListJobRuns")
         )
         input_: capo_datazone.types.list_job_runs_input.ListJobRunsInput = {
@@ -7316,7 +7328,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLineageEvents")
         )
         input_: capo_datazone.types.list_lineage_events_input.ListLineageEventsInput = {
@@ -7431,7 +7443,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLineageNodeHistory")
         )
         input_: capo_datazone.types.list_lineage_node_history_input.ListLineageNodeHistoryInput = {
@@ -7554,11 +7566,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.list_notifications_output
 
-            return capo_datazone.types.list_notifications_output.redact_sensitive(
+            return capo_datazone.types.list_notifications_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListNotifications", redact_output=_redact_output),
         )
@@ -7674,7 +7686,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPolicyGrants")
         )
         input_: capo_datazone.types.list_policy_grants_input.ListPolicyGrantsInput = {
@@ -7780,7 +7792,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProjectMemberships")
         )
         input_: capo_datazone.types.list_project_memberships_input.ListProjectMembershipsInput = {
@@ -7894,7 +7906,7 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.list_project_profiles_input
 
-            return capo_datazone.types.list_project_profiles_input.redact_sensitive(
+            return capo_datazone.types.list_project_profiles_input._redact_sensitive(
                 input_
             )
 
@@ -7903,11 +7915,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.list_project_profiles_output
 
-            return capo_datazone.types.list_project_profiles_output.redact_sensitive(
+            return capo_datazone.types.list_project_profiles_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListProjectProfiles",
@@ -8027,16 +8039,16 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.list_projects_input
 
-            return capo_datazone.types.list_projects_input.redact_sensitive(input_)
+            return capo_datazone.types.list_projects_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.list_projects_output.ListProjectsOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.list_projects_output
 
-            return capo_datazone.types.list_projects_output.redact_sensitive(output)
+            return capo_datazone.types.list_projects_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListProjects", redact_input=_redact_input, redact_output=_redact_output
@@ -8185,11 +8197,13 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.list_subscription_grants_output
 
-            return capo_datazone.types.list_subscription_grants_output.redact_sensitive(
-                output
+            return (
+                capo_datazone.types.list_subscription_grants_output._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListSubscriptionGrants", redact_output=_redact_output),
         )
@@ -8377,12 +8391,12 @@ class AsyncDataZoneClient:
             import capo_datazone.types.list_subscription_requests_output
 
             return (
-                capo_datazone.types.list_subscription_requests_output.redact_sensitive(
+                capo_datazone.types.list_subscription_requests_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListSubscriptionRequests", redact_output=_redact_output),
         )
@@ -8567,11 +8581,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.list_subscriptions_output
 
-            return capo_datazone.types.list_subscriptions_output.redact_sensitive(
+            return capo_datazone.types.list_subscriptions_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListSubscriptions", redact_output=_redact_output),
         )
@@ -8731,12 +8745,12 @@ class AsyncDataZoneClient:
             import capo_datazone.types.list_subscription_targets_output
 
             return (
-                capo_datazone.types.list_subscription_targets_output.redact_sensitive(
+                capo_datazone.types.list_subscription_targets_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListSubscriptionTargets", redact_output=_redact_output),
         )
@@ -8829,7 +8843,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_datazone.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -8896,7 +8910,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTimeSeriesDataPoints")
         )
         input_: capo_datazone.types.list_time_series_data_points_input.ListTimeSeriesDataPointsInput = {
@@ -9005,9 +9019,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.post_lineage_event_input
 
-            return capo_datazone.types.post_lineage_event_input.redact_sensitive(input_)
+            return capo_datazone.types.post_lineage_event_input._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PostLineageEvent", redact_input=_redact_input),
         )
@@ -9073,7 +9089,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PostTimeSeriesDataPoints")
         )
         input_: capo_datazone.types.post_time_series_data_points_input.PostTimeSeriesDataPointsInput = {
@@ -9140,7 +9156,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutDataExportConfiguration")
         )
         input_: capo_datazone.types.put_data_export_configuration_input.PutDataExportConfigurationInput = {
@@ -9213,9 +9229,9 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.query_graph_output
 
-            return capo_datazone.types.query_graph_output.redact_sensitive(output)
+            return capo_datazone.types.query_graph_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("QueryGraph", redact_output=_redact_output),
         )
@@ -9319,7 +9335,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectPredictions")
         )
         input_: capo_datazone.types.reject_predictions_input.RejectPredictionsInput = {
@@ -9393,7 +9409,7 @@ class AsyncDataZoneClient:
             import capo_datazone.types.reject_subscription_request_input
 
             return (
-                capo_datazone.types.reject_subscription_request_input.redact_sensitive(
+                capo_datazone.types.reject_subscription_request_input._redact_sensitive(
                     input_
                 )
             )
@@ -9403,13 +9419,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.reject_subscription_request_output
 
-            return (
-                capo_datazone.types.reject_subscription_request_output.redact_sensitive(
-                    output
-                )
+            return capo_datazone.types.reject_subscription_request_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RejectSubscriptionRequest",
@@ -9476,7 +9490,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveEntityOwner")
         )
         input_: capo_datazone.types.remove_entity_owner_input.RemoveEntityOwnerInput = {
@@ -9546,7 +9560,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemovePolicyGrant")
         )
         input_: capo_datazone.types.remove_policy_grant_input.RemovePolicyGrantInput = {
@@ -9616,11 +9630,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.revoke_subscription_output
 
-            return capo_datazone.types.revoke_subscription_output.redact_sensitive(
+            return capo_datazone.types.revoke_subscription_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RevokeSubscription", redact_output=_redact_output),
         )
@@ -9701,9 +9715,9 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.search_output
 
-            return capo_datazone.types.search_output.redact_sensitive(output)
+            return capo_datazone.types.search_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("Search", redact_output=_redact_output)
         )
         input_: capo_datazone.types.search_input.SearchInput = {
@@ -9832,7 +9846,7 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.search_group_profiles_input
 
-            return capo_datazone.types.search_group_profiles_input.redact_sensitive(
+            return capo_datazone.types.search_group_profiles_input._redact_sensitive(
                 input_
             )
 
@@ -9841,11 +9855,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.search_group_profiles_output
 
-            return capo_datazone.types.search_group_profiles_output.redact_sensitive(
+            return capo_datazone.types.search_group_profiles_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchGroupProfiles",
@@ -9966,9 +9980,9 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.search_listings_output
 
-            return capo_datazone.types.search_listings_output.redact_sensitive(output)
+            return capo_datazone.types.search_listings_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SearchListings", redact_output=_redact_output),
         )
@@ -10100,9 +10114,9 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.search_types_output
 
-            return capo_datazone.types.search_types_output.redact_sensitive(output)
+            return capo_datazone.types.search_types_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SearchTypes", redact_output=_redact_output),
         )
@@ -10223,7 +10237,7 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.search_user_profiles_input
 
-            return capo_datazone.types.search_user_profiles_input.redact_sensitive(
+            return capo_datazone.types.search_user_profiles_input._redact_sensitive(
                 input_
             )
 
@@ -10232,11 +10246,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.search_user_profiles_output
 
-            return capo_datazone.types.search_user_profiles_output.redact_sensitive(
+            return capo_datazone.types.search_user_profiles_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchUserProfiles",
@@ -10350,7 +10364,7 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.start_notebook_import_input
 
-            return capo_datazone.types.start_notebook_import_input.redact_sensitive(
+            return capo_datazone.types.start_notebook_import_input._redact_sensitive(
                 input_
             )
 
@@ -10359,11 +10373,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.start_notebook_import_output
 
-            return capo_datazone.types.start_notebook_import_output.redact_sensitive(
+            return capo_datazone.types.start_notebook_import_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartNotebookImport",
@@ -10450,7 +10464,7 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.start_notebook_sync_input
 
-            return capo_datazone.types.start_notebook_sync_input.redact_sensitive(
+            return capo_datazone.types.start_notebook_sync_input._redact_sensitive(
                 input_
             )
 
@@ -10459,11 +10473,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.start_notebook_sync_output
 
-            return capo_datazone.types.start_notebook_sync_output.redact_sensitive(
+            return capo_datazone.types.start_notebook_sync_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartNotebookSync",
@@ -10534,7 +10548,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_datazone.types.tag_resource_request.TagResourceRequest = {
@@ -10587,7 +10601,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_datazone.types.untag_resource_request.UntagResourceRequest = {
@@ -10660,7 +10674,7 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_account_pool_input
 
-            return capo_datazone.types.update_account_pool_input.redact_sensitive(
+            return capo_datazone.types.update_account_pool_input._redact_sensitive(
                 input_
             )
 
@@ -10669,11 +10683,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_account_pool_output
 
-            return capo_datazone.types.update_account_pool_output.redact_sensitive(
+            return capo_datazone.types.update_account_pool_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAccountPool",
@@ -10756,7 +10770,7 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_asset_filter_input
 
-            return capo_datazone.types.update_asset_filter_input.redact_sensitive(
+            return capo_datazone.types.update_asset_filter_input._redact_sensitive(
                 input_
             )
 
@@ -10765,11 +10779,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_asset_filter_output
 
-            return capo_datazone.types.update_asset_filter_output.redact_sensitive(
+            return capo_datazone.types.update_asset_filter_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAssetFilter",
@@ -10854,16 +10868,18 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_connection_input
 
-            return capo_datazone.types.update_connection_input.redact_sensitive(input_)
+            return capo_datazone.types.update_connection_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.update_connection_output.UpdateConnectionOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.update_connection_output
 
-            return capo_datazone.types.update_connection_output.redact_sensitive(output)
+            return capo_datazone.types.update_connection_output._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateConnection",
@@ -10946,18 +10962,20 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_designation_input
 
-            return capo_datazone.types.update_designation_input.redact_sensitive(input_)
+            return capo_datazone.types.update_designation_input._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_datazone.types.update_designation_output.UpdateDesignationOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.update_designation_output
 
-            return capo_datazone.types.update_designation_output.redact_sensitive(
+            return capo_datazone.types.update_designation_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateDesignation",
@@ -11048,18 +11066,20 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_environment_input
 
-            return capo_datazone.types.update_environment_input.redact_sensitive(input_)
+            return capo_datazone.types.update_environment_input._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_datazone.types.update_environment_output.UpdateEnvironmentOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.update_environment_output
 
-            return capo_datazone.types.update_environment_output.redact_sensitive(
+            return capo_datazone.types.update_environment_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateEnvironment",
@@ -11141,7 +11161,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEnvironmentAction")
         )
         input_: capo_datazone.types.update_environment_action_input.UpdateEnvironmentActionInput = {
@@ -11223,10 +11243,8 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_environment_blueprint_input
 
-            return (
-                capo_datazone.types.update_environment_blueprint_input.redact_sensitive(
-                    input_
-                )
+            return capo_datazone.types.update_environment_blueprint_input._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -11234,11 +11252,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_environment_blueprint_output
 
-            return capo_datazone.types.update_environment_blueprint_output.redact_sensitive(
+            return capo_datazone.types.update_environment_blueprint_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateEnvironmentBlueprint",
@@ -11329,7 +11347,7 @@ class AsyncDataZoneClient:
             import capo_datazone.types.update_environment_profile_input
 
             return (
-                capo_datazone.types.update_environment_profile_input.redact_sensitive(
+                capo_datazone.types.update_environment_profile_input._redact_sensitive(
                     input_
                 )
             )
@@ -11340,12 +11358,12 @@ class AsyncDataZoneClient:
             import capo_datazone.types.update_environment_profile_output
 
             return (
-                capo_datazone.types.update_environment_profile_output.redact_sensitive(
+                capo_datazone.types.update_environment_profile_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateEnvironmentProfile",
@@ -11421,11 +11439,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_group_profile_output
 
-            return capo_datazone.types.update_group_profile_output.redact_sensitive(
+            return capo_datazone.types.update_group_profile_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateGroupProfile", redact_output=_redact_output),
         )
@@ -11516,16 +11534,16 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_project_input
 
-            return capo_datazone.types.update_project_input.redact_sensitive(input_)
+            return capo_datazone.types.update_project_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.update_project_output.UpdateProjectOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.update_project_output
 
-            return capo_datazone.types.update_project_output.redact_sensitive(output)
+            return capo_datazone.types.update_project_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateProject",
@@ -11635,7 +11653,7 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_project_profile_input
 
-            return capo_datazone.types.update_project_profile_input.redact_sensitive(
+            return capo_datazone.types.update_project_profile_input._redact_sensitive(
                 input_
             )
 
@@ -11644,11 +11662,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_project_profile_output
 
-            return capo_datazone.types.update_project_profile_output.redact_sensitive(
+            return capo_datazone.types.update_project_profile_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateProjectProfile",
@@ -11732,7 +11750,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRootDomainUnitOwner")
         )
         input_: capo_datazone.types.update_root_domain_unit_owner_input.UpdateRootDomainUnitOwnerInput = {
@@ -11806,11 +11824,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_subscription_grant_status_output
 
-            return capo_datazone.types.update_subscription_grant_status_output.redact_sensitive(
+            return capo_datazone.types.update_subscription_grant_status_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateSubscriptionGrantStatus", redact_output=_redact_output
@@ -11882,7 +11900,7 @@ class AsyncDataZoneClient:
             import capo_datazone.types.update_subscription_request_input
 
             return (
-                capo_datazone.types.update_subscription_request_input.redact_sensitive(
+                capo_datazone.types.update_subscription_request_input._redact_sensitive(
                     input_
                 )
             )
@@ -11892,13 +11910,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_subscription_request_output
 
-            return (
-                capo_datazone.types.update_subscription_request_output.redact_sensitive(
-                    output
-                )
+            return capo_datazone.types.update_subscription_request_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateSubscriptionRequest",
@@ -11993,7 +12009,7 @@ class AsyncDataZoneClient:
             import capo_datazone.types.update_subscription_target_input
 
             return (
-                capo_datazone.types.update_subscription_target_input.redact_sensitive(
+                capo_datazone.types.update_subscription_target_input._redact_sensitive(
                     input_
                 )
             )
@@ -12004,12 +12020,12 @@ class AsyncDataZoneClient:
             import capo_datazone.types.update_subscription_target_output
 
             return (
-                capo_datazone.types.update_subscription_target_output.redact_sensitive(
+                capo_datazone.types.update_subscription_target_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateSubscriptionTarget",
@@ -12096,11 +12112,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_user_profile_output
 
-            return capo_datazone.types.update_user_profile_output.redact_sensitive(
+            return capo_datazone.types.update_user_profile_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateUserProfile", redact_output=_redact_output),
         )
@@ -12193,16 +12209,16 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_asset_input
 
-            return capo_datazone.types.create_asset_input.redact_sensitive(input_)
+            return capo_datazone.types.create_asset_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.create_asset_output.CreateAssetOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.create_asset_output
 
-            return capo_datazone.types.create_asset_output.redact_sensitive(output)
+            return capo_datazone.types.create_asset_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAsset", redact_input=_redact_input, redact_output=_redact_output
@@ -12283,9 +12299,9 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_asset_output
 
-            return capo_datazone.types.get_asset_output.redact_sensitive(output)
+            return capo_datazone.types.get_asset_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAsset", redact_output=_redact_output)
         )
         input_: capo_datazone.types.get_asset_input.GetAssetInput = {
@@ -12342,7 +12358,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAsset")
         )
         input_: capo_datazone.types.delete_asset_input.DeleteAssetInput = {
@@ -12422,7 +12438,7 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_asset_revision_input
 
-            return capo_datazone.types.create_asset_revision_input.redact_sensitive(
+            return capo_datazone.types.create_asset_revision_input._redact_sensitive(
                 input_
             )
 
@@ -12431,11 +12447,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_asset_revision_output
 
-            return capo_datazone.types.create_asset_revision_output.redact_sensitive(
+            return capo_datazone.types.create_asset_revision_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAssetRevision",
@@ -12514,7 +12530,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAssetOwner")
         )
         input_: capo_datazone.types.update_asset_owner_input.UpdateAssetOwnerInput = {
@@ -12584,16 +12600,18 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_asset_type_input
 
-            return capo_datazone.types.create_asset_type_input.redact_sensitive(input_)
+            return capo_datazone.types.create_asset_type_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.create_asset_type_output.CreateAssetTypeOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.create_asset_type_output
 
-            return capo_datazone.types.create_asset_type_output.redact_sensitive(output)
+            return capo_datazone.types.create_asset_type_output._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAssetType",
@@ -12657,7 +12675,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAssetType")
         )
         input_: capo_datazone.types.delete_asset_type_input.DeleteAssetTypeInput = {
@@ -12718,9 +12736,9 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_asset_type_output
 
-            return capo_datazone.types.get_asset_type_output.redact_sensitive(output)
+            return capo_datazone.types.get_asset_type_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAssetType", redact_output=_redact_output),
         )
@@ -12804,7 +12822,7 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_data_product_input
 
-            return capo_datazone.types.create_data_product_input.redact_sensitive(
+            return capo_datazone.types.create_data_product_input._redact_sensitive(
                 input_
             )
 
@@ -12813,11 +12831,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_data_product_output
 
-            return capo_datazone.types.create_data_product_output.redact_sensitive(
+            return capo_datazone.types.create_data_product_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateDataProduct",
@@ -12895,9 +12913,9 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_data_product_output
 
-            return capo_datazone.types.get_data_product_output.redact_sensitive(output)
+            return capo_datazone.types.get_data_product_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDataProduct", redact_output=_redact_output),
         )
@@ -12955,7 +12973,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataProduct")
         )
         input_: capo_datazone.types.delete_data_product_input.DeleteDataProductInput = {
@@ -13035,10 +13053,8 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_data_product_revision_input
 
-            return (
-                capo_datazone.types.create_data_product_revision_input.redact_sensitive(
-                    input_
-                )
+            return capo_datazone.types.create_data_product_revision_input._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -13046,11 +13062,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_data_product_revision_output
 
-            return capo_datazone.types.create_data_product_revision_output.redact_sensitive(
+            return capo_datazone.types.create_data_product_revision_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateDataProductRevision",
@@ -13162,18 +13178,20 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_data_source_input
 
-            return capo_datazone.types.create_data_source_input.redact_sensitive(input_)
+            return capo_datazone.types.create_data_source_input._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_datazone.types.create_data_source_output.CreateDataSourceOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.create_data_source_output
 
-            return capo_datazone.types.create_data_source_output.redact_sensitive(
+            return capo_datazone.types.create_data_source_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateDataSource",
@@ -13262,9 +13280,9 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_data_source_output
 
-            return capo_datazone.types.get_data_source_output.redact_sensitive(output)
+            return capo_datazone.types.get_data_source_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDataSource", redact_output=_redact_output),
         )
@@ -13354,18 +13372,20 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_data_source_input
 
-            return capo_datazone.types.update_data_source_input.redact_sensitive(input_)
+            return capo_datazone.types.update_data_source_input._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_datazone.types.update_data_source_output.UpdateDataSourceOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.update_data_source_output
 
-            return capo_datazone.types.update_data_source_output.redact_sensitive(
+            return capo_datazone.types.update_data_source_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateDataSource",
@@ -13455,11 +13475,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.delete_data_source_output
 
-            return capo_datazone.types.delete_data_source_output.redact_sensitive(
+            return capo_datazone.types.delete_data_source_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteDataSource", redact_output=_redact_output),
         )
@@ -13546,16 +13566,18 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.list_data_sources_input
 
-            return capo_datazone.types.list_data_sources_input.redact_sensitive(input_)
+            return capo_datazone.types.list_data_sources_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.list_data_sources_output.ListDataSourcesOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.list_data_sources_output
 
-            return capo_datazone.types.list_data_sources_output.redact_sensitive(output)
+            return capo_datazone.types.list_data_sources_output._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListDataSources",
@@ -13672,7 +13694,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDataSourceRun")
         )
         input_: capo_datazone.types.start_data_source_run_input.StartDataSourceRunInput = {
@@ -13731,7 +13753,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataSourceRun")
         )
         input_: capo_datazone.types.get_data_source_run_input.GetDataSourceRunInput = {
@@ -13797,7 +13819,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataSourceRuns")
         )
         input_: capo_datazone.types.list_data_source_runs_input.ListDataSourceRunsInput = {
@@ -13911,7 +13933,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDomain")
         )
         input_: capo_datazone.types.create_domain_input.CreateDomainInput = {
@@ -13980,7 +14002,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDomain")
         )
         input_: capo_datazone.types.get_domain_input.GetDomainInput = {
@@ -14047,7 +14069,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDomain")
         )
         input_: capo_datazone.types.update_domain_input.UpdateDomainInput = {
@@ -14118,7 +14140,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDomain")
         )
         input_: capo_datazone.types.delete_domain_input.DeleteDomainInput = {
@@ -14191,9 +14213,9 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.list_domains_output
 
-            return capo_datazone.types.list_domains_output.redact_sensitive(output)
+            return capo_datazone.types.list_domains_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListDomains", redact_output=_redact_output),
         )
@@ -14293,18 +14315,20 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_domain_unit_input
 
-            return capo_datazone.types.create_domain_unit_input.redact_sensitive(input_)
+            return capo_datazone.types.create_domain_unit_input._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_datazone.types.create_domain_unit_output.CreateDomainUnitOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.create_domain_unit_output
 
-            return capo_datazone.types.create_domain_unit_output.redact_sensitive(
+            return capo_datazone.types.create_domain_unit_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateDomainUnit",
@@ -14374,9 +14398,9 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_domain_unit_output
 
-            return capo_datazone.types.get_domain_unit_output.redact_sensitive(output)
+            return capo_datazone.types.get_domain_unit_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDomainUnit", redact_output=_redact_output),
         )
@@ -14443,18 +14467,20 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_domain_unit_input
 
-            return capo_datazone.types.update_domain_unit_input.redact_sensitive(input_)
+            return capo_datazone.types.update_domain_unit_input._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_datazone.types.update_domain_unit_output.UpdateDomainUnitOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.update_domain_unit_output
 
-            return capo_datazone.types.update_domain_unit_output.redact_sensitive(
+            return capo_datazone.types.update_domain_unit_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateDomainUnit",
@@ -14518,7 +14544,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDomainUnit")
         )
         input_: capo_datazone.types.delete_domain_unit_input.DeleteDomainUnitInput = {
@@ -14579,7 +14605,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDomainUnitsForParent")
         )
         input_: capo_datazone.types.list_domain_units_for_parent_input.ListDomainUnitsForParentInput = {
@@ -14696,7 +14722,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutEnvironmentBlueprintConfiguration")
         )
         input_: capo_datazone.types.put_environment_blueprint_configuration_input.PutEnvironmentBlueprintConfigurationInput = {
@@ -14771,7 +14797,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEnvironmentBlueprintConfiguration")
         )
         input_: capo_datazone.types.get_environment_blueprint_configuration_input.GetEnvironmentBlueprintConfigurationInput = {
@@ -14824,7 +14850,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteEnvironmentBlueprintConfiguration"),
         )
@@ -14883,7 +14909,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEnvironmentBlueprintConfigurations")
         )
         input_: capo_datazone.types.list_environment_blueprint_configurations_input.ListEnvironmentBlueprintConfigurationsInput = {
@@ -14980,16 +15006,16 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_form_type_input
 
-            return capo_datazone.types.create_form_type_input.redact_sensitive(input_)
+            return capo_datazone.types.create_form_type_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.create_form_type_output.CreateFormTypeOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.create_form_type_output
 
-            return capo_datazone.types.create_form_type_output.redact_sensitive(output)
+            return capo_datazone.types.create_form_type_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateFormType",
@@ -15055,7 +15081,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFormType")
         )
         input_: capo_datazone.types.delete_form_type_input.DeleteFormTypeInput = {
@@ -15116,9 +15142,9 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_form_type_output
 
-            return capo_datazone.types.get_form_type_output.redact_sensitive(output)
+            return capo_datazone.types.get_form_type_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetFormType", redact_output=_redact_output),
         )
@@ -15195,16 +15221,16 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_glossary_input
 
-            return capo_datazone.types.create_glossary_input.redact_sensitive(input_)
+            return capo_datazone.types.create_glossary_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.create_glossary_output.CreateGlossaryOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.create_glossary_output
 
-            return capo_datazone.types.create_glossary_output.redact_sensitive(output)
+            return capo_datazone.types.create_glossary_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateGlossary",
@@ -15278,9 +15304,9 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_glossary_output
 
-            return capo_datazone.types.get_glossary_output.redact_sensitive(output)
+            return capo_datazone.types.get_glossary_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetGlossary", redact_output=_redact_output),
         )
@@ -15351,16 +15377,16 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_glossary_input
 
-            return capo_datazone.types.update_glossary_input.redact_sensitive(input_)
+            return capo_datazone.types.update_glossary_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.update_glossary_output.UpdateGlossaryOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.update_glossary_output
 
-            return capo_datazone.types.update_glossary_output.redact_sensitive(output)
+            return capo_datazone.types.update_glossary_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateGlossary",
@@ -15429,7 +15455,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGlossary")
         )
         input_: capo_datazone.types.delete_glossary_input.DeleteGlossaryInput = {
@@ -15510,7 +15536,7 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_glossary_term_input
 
-            return capo_datazone.types.create_glossary_term_input.redact_sensitive(
+            return capo_datazone.types.create_glossary_term_input._redact_sensitive(
                 input_
             )
 
@@ -15519,11 +15545,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_glossary_term_output
 
-            return capo_datazone.types.create_glossary_term_output.redact_sensitive(
+            return capo_datazone.types.create_glossary_term_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateGlossaryTerm",
@@ -15599,9 +15625,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_glossary_term_output
 
-            return capo_datazone.types.get_glossary_term_output.redact_sensitive(output)
+            return capo_datazone.types.get_glossary_term_output._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetGlossaryTerm", redact_output=_redact_output),
         )
@@ -15686,7 +15714,7 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_glossary_term_input
 
-            return capo_datazone.types.update_glossary_term_input.redact_sensitive(
+            return capo_datazone.types.update_glossary_term_input._redact_sensitive(
                 input_
             )
 
@@ -15695,11 +15723,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_glossary_term_output
 
-            return capo_datazone.types.update_glossary_term_output.redact_sensitive(
+            return capo_datazone.types.update_glossary_term_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateGlossaryTerm",
@@ -15771,7 +15799,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGlossaryTerm")
         )
         input_: capo_datazone.types.delete_glossary_term_input.DeleteGlossaryTermInput = {
@@ -15832,9 +15860,9 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_listing_output
 
-            return capo_datazone.types.get_listing_output.redact_sensitive(output)
+            return capo_datazone.types.get_listing_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetListing", redact_output=_redact_output),
         )
@@ -15892,7 +15920,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteListing")
         )
         input_: capo_datazone.types.delete_listing_input.DeleteListingInput = {
@@ -15960,7 +15988,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMetadataGenerationRun")
         )
         input_: capo_datazone.types.start_metadata_generation_run_input.StartMetadataGenerationRunInput = {
@@ -16026,7 +16054,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMetadataGenerationRun")
         )
         input_: capo_datazone.types.get_metadata_generation_run_input.GetMetadataGenerationRunInput = {
@@ -16083,7 +16111,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelMetadataGenerationRun")
         )
         input_: capo_datazone.types.cancel_metadata_generation_run_input.CancelMetadataGenerationRunInput = {
@@ -16151,7 +16179,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMetadataGenerationRuns")
         )
         input_: capo_datazone.types.list_metadata_generation_runs_input.ListMetadataGenerationRunsInput = {
@@ -16269,16 +16297,16 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_notebook_input
 
-            return capo_datazone.types.create_notebook_input.redact_sensitive(input_)
+            return capo_datazone.types.create_notebook_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.create_notebook_output.CreateNotebookOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.create_notebook_output
 
-            return capo_datazone.types.create_notebook_output.redact_sensitive(output)
+            return capo_datazone.types.create_notebook_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateNotebook",
@@ -16354,9 +16382,9 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_notebook_output
 
-            return capo_datazone.types.get_notebook_output.redact_sensitive(output)
+            return capo_datazone.types.get_notebook_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetNotebook", redact_output=_redact_output),
         )
@@ -16437,16 +16465,16 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_notebook_input
 
-            return capo_datazone.types.update_notebook_input.redact_sensitive(input_)
+            return capo_datazone.types.update_notebook_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.update_notebook_output.UpdateNotebookOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.update_notebook_output
 
-            return capo_datazone.types.update_notebook_output.redact_sensitive(output)
+            return capo_datazone.types.update_notebook_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateNotebook",
@@ -16524,7 +16552,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNotebook")
         )
         input_: capo_datazone.types.delete_notebook_input.DeleteNotebookInput = {
@@ -16596,9 +16624,9 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.list_notebooks_output
 
-            return capo_datazone.types.list_notebooks_output.redact_sensitive(output)
+            return capo_datazone.types.list_notebooks_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListNotebooks", redact_output=_redact_output),
         )
@@ -16709,7 +16737,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartNotebookExport")
         )
         input_: capo_datazone.types.start_notebook_export_input.StartNotebookExportInput = {
@@ -16773,11 +16801,11 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_notebook_export_output
 
-            return capo_datazone.types.get_notebook_export_output.redact_sensitive(
+            return capo_datazone.types.get_notebook_export_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetNotebookExport", redact_output=_redact_output),
         )
@@ -16871,18 +16899,20 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.start_notebook_run_input
 
-            return capo_datazone.types.start_notebook_run_input.redact_sensitive(input_)
+            return capo_datazone.types.start_notebook_run_input._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_datazone.types.start_notebook_run_output.StartNotebookRunOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.start_notebook_run_output
 
-            return capo_datazone.types.start_notebook_run_output.redact_sensitive(
+            return capo_datazone.types.start_notebook_run_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartNotebookRun",
@@ -16966,9 +16996,9 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_notebook_run_output
 
-            return capo_datazone.types.get_notebook_run_output.redact_sensitive(output)
+            return capo_datazone.types.get_notebook_run_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetNotebookRun", redact_output=_redact_output),
         )
@@ -17042,7 +17072,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNotebookRuns")
         )
         input_: capo_datazone.types.list_notebook_runs_input.ListNotebookRunsInput = {
@@ -17153,7 +17183,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopNotebookRun")
         )
         input_: capo_datazone.types.stop_notebook_run_input.StopNotebookRunInput = {
@@ -17229,16 +17259,16 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_rule_input
 
-            return capo_datazone.types.create_rule_input.redact_sensitive(input_)
+            return capo_datazone.types.create_rule_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.create_rule_output.CreateRuleOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.create_rule_output
 
-            return capo_datazone.types.create_rule_output.redact_sensitive(output)
+            return capo_datazone.types.create_rule_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateRule", redact_input=_redact_input, redact_output=_redact_output
@@ -17311,9 +17341,9 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_rule_output
 
-            return capo_datazone.types.get_rule_output.redact_sensitive(output)
+            return capo_datazone.types.get_rule_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRule", redact_output=_redact_output)
         )
         input_: capo_datazone.types.get_rule_input.GetRuleInput = {
@@ -17386,16 +17416,16 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_rule_input
 
-            return capo_datazone.types.update_rule_input.redact_sensitive(input_)
+            return capo_datazone.types.update_rule_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.update_rule_output.UpdateRuleOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.update_rule_output
 
-            return capo_datazone.types.update_rule_output.redact_sensitive(output)
+            return capo_datazone.types.update_rule_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateRule", redact_input=_redact_input, redact_output=_redact_output
@@ -17463,7 +17493,7 @@ class AsyncDataZoneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRule")
         )
         input_: capo_datazone.types.delete_rule_input.DeleteRuleInput = {
@@ -17544,9 +17574,9 @@ class AsyncDataZoneClient:
         ) -> dict[str, Any]:
             import capo_datazone.types.list_rules_output
 
-            return capo_datazone.types.list_rules_output.redact_sensitive(output)
+            return capo_datazone.types.list_rules_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListRules", redact_output=_redact_output),
         )

@@ -11,21 +11,23 @@ PhoneNumberErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PhoneNumberErrorList:
+def _deserialize_json(data: list) -> PhoneNumberErrorList:
     import capo_chime_sdk_voice.types.phone_number_error
 
     out: PhoneNumberErrorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_chime_sdk_voice.types.phone_number_error.deserialize_json(item))
+        out.append(
+            capo_chime_sdk_voice.types.phone_number_error._deserialize_json(item)
+        )
     return out
 
 
-def redact_sensitive(value: PhoneNumberErrorList) -> list[Any]:
+def _redact_sensitive(value: PhoneNumberErrorList) -> list[Any]:
     import capo_chime_sdk_voice.types.phone_number_error
 
     return [
-        capo_chime_sdk_voice.types.phone_number_error.redact_sensitive(item)
+        capo_chime_sdk_voice.types.phone_number_error._redact_sensitive(item)
         for item in value
     ]

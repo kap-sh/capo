@@ -17,7 +17,7 @@ class S3Bucket(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Bucket) -> dict:
+def _serialize_json(value: S3Bucket) -> dict:
     out: dict = {}
     out["bucketName"] = value["bucket_name"]
     if "prefix" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: S3Bucket) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> S3Bucket:
+def _deserialize_json(data: dict) -> S3Bucket:
     out: S3Bucket = {}  # type: ignore[typeddict-item]
     if data.get("bucketName") is not None:
         out["bucket_name"] = data["bucketName"]

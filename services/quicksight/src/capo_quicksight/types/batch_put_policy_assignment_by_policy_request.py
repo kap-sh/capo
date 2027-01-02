@@ -20,13 +20,13 @@ class BatchPutPolicyAssignmentByPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutPolicyAssignmentByPolicyRequest) -> dict:
+def _serialize_json(value: BatchPutPolicyAssignmentByPolicyRequest) -> dict:
     out: dict = {}
     out["PolicyArn"] = value["policy_arn"]
     import capo_quicksight.types.batch_put_policy_assignment_by_policy_request_assignments_list
 
     out["Assignments"] = (
-        capo_quicksight.types.batch_put_policy_assignment_by_policy_request_assignments_list.serialize_json(
+        capo_quicksight.types.batch_put_policy_assignment_by_policy_request_assignments_list._serialize_json(
             value["assignments"]
         )
     )

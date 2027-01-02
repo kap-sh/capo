@@ -10,9 +10,9 @@ Vp8QualityTuningLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Vp8QualityTuningLevel) -> str:
+def _serialize_json(value: Vp8QualityTuningLevel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Vp8QualityTuningLevel:
+def _deserialize_json(data: str) -> Vp8QualityTuningLevel:
     return cast(Vp8QualityTuningLevel, data)

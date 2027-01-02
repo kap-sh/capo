@@ -48,7 +48,7 @@ class ModifyIpamPoolRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyIpamPoolRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -93,7 +93,7 @@ def serialize_ec2_query(
     if "add_allocation_resource_tags" in value:
         import capo_ec2.types.request_ipam_resource_tag_list
 
-        capo_ec2.types.request_ipam_resource_tag_list.serialize_ec2_query(
+        capo_ec2.types.request_ipam_resource_tag_list._serialize_ec2_query(
             value["add_allocation_resource_tags"],
             pairs,
             f"{key_prefix}AddAllocationResourceTag",
@@ -101,7 +101,7 @@ def serialize_ec2_query(
     if "remove_allocation_resource_tags" in value:
         import capo_ec2.types.request_ipam_resource_tag_list
 
-        capo_ec2.types.request_ipam_resource_tag_list.serialize_ec2_query(
+        capo_ec2.types.request_ipam_resource_tag_list._serialize_ec2_query(
             value["remove_allocation_resource_tags"],
             pairs,
             f"{key_prefix}RemoveAllocationResourceTag",

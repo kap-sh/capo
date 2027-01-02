@@ -11,42 +11,42 @@ EmergencyContactList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EmergencyContactList) -> list:
+def _serialize_aws_json_1_1(value: EmergencyContactList) -> list:
     import capo_shield.types.emergency_contact
 
     out: list = []
     for item in value:
-        out.append(capo_shield.types.emergency_contact.serialize_aws_json_1_1(item))
+        out.append(capo_shield.types.emergency_contact._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> EmergencyContactList:
+def _deserialize_aws_json_1_1(data: list) -> EmergencyContactList:
     import capo_shield.types.emergency_contact
 
     out: EmergencyContactList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_shield.types.emergency_contact.deserialize_aws_json_1_1(item))
+        out.append(capo_shield.types.emergency_contact._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EmergencyContactList) -> list:
+def _serialize_cbor(value: EmergencyContactList) -> list:
     import capo_shield.types.emergency_contact
 
     out: list = []
     for item in value:
-        out.append(capo_shield.types.emergency_contact.serialize_cbor(item))
+        out.append(capo_shield.types.emergency_contact._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> EmergencyContactList:
+def _deserialize_cbor(data: list) -> EmergencyContactList:
     import capo_shield.types.emergency_contact
 
     out: EmergencyContactList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_shield.types.emergency_contact.deserialize_cbor(item))
+        out.append(capo_shield.types.emergency_contact._deserialize_cbor(item))
     return out

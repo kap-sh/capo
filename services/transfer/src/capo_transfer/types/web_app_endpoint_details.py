@@ -19,7 +19,7 @@ WebAppEndpointDetails: TypeAlias = WebAppEndpointDetailsVpcMember | UnknownUnion
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WebAppEndpointDetails) -> dict:
+def _serialize_aws_json_1_1(value: WebAppEndpointDetails) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"WebAppEndpointDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: WebAppEndpointDetails) -> dict:
         import capo_transfer.types.web_app_vpc_config
 
         return {
-            "Vpc": capo_transfer.types.web_app_vpc_config.serialize_aws_json_1_1(
+            "Vpc": capo_transfer.types.web_app_vpc_config._serialize_aws_json_1_1(
                 value["Vpc"]
             )
         }

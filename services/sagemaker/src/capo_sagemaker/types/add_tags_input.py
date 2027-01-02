@@ -17,14 +17,14 @@ class AddTagsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddTagsInput) -> dict:
+def _serialize_aws_json_1_1(value: AddTagsInput) -> dict:
     out: dict = {}
     if "resource_arn" in value:
         out["ResourceArn"] = value["resource_arn"]
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

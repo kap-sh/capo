@@ -16,22 +16,22 @@ class UpdateTaskExecutionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateTaskExecutionRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateTaskExecutionRequest) -> dict:
     out: dict = {}
     out["TaskExecutionArn"] = value["task_execution_arn"]
     import capo_datasync.types.options
 
-    out["Options"] = capo_datasync.types.options.serialize_aws_json_1_1(
+    out["Options"] = capo_datasync.types.options._serialize_aws_json_1_1(
         value["options"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateTaskExecutionRequest) -> dict:
+def _serialize_cbor(value: UpdateTaskExecutionRequest) -> dict:
     out: dict = {}
     out["TaskExecutionArn"] = value["task_execution_arn"]
     import capo_datasync.types.options
 
-    out["Options"] = capo_datasync.types.options.serialize_cbor(value["options"])
+    out["Options"] = capo_datasync.types.options._serialize_cbor(value["options"])
     return out

@@ -56,7 +56,7 @@ class ManagedPolicyDetail(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ManagedPolicyDetail:
+def _deserialize_query(el: Element) -> ManagedPolicyDetail:
     out: ManagedPolicyDetail = {}  # type: ignore[typeddict-item]
     child_policy_name = el.find("PolicyName")
     if child_policy_name is not None:
@@ -93,14 +93,14 @@ def deserialize_query(el: Element) -> ManagedPolicyDetail:
     if child_create_date is not None:
         import capo_iam.types.date_type
 
-        out["create_date"] = capo_iam.types.date_type.deserialize_query(
+        out["create_date"] = capo_iam.types.date_type._deserialize_query(
             child_create_date
         )
     child_update_date = el.find("UpdateDate")
     if child_update_date is not None:
         import capo_iam.types.date_type
 
-        out["update_date"] = capo_iam.types.date_type.deserialize_query(
+        out["update_date"] = capo_iam.types.date_type._deserialize_query(
             child_update_date
         )
     child_policy_version_list = el.find("PolicyVersionList")
@@ -108,7 +108,7 @@ def deserialize_query(el: Element) -> ManagedPolicyDetail:
         import capo_iam.types.policy_document_version_list_type
 
         out["policy_version_list"] = (
-            capo_iam.types.policy_document_version_list_type.deserialize_query(
+            capo_iam.types.policy_document_version_list_type._deserialize_query(
                 child_policy_version_list
             )
         )

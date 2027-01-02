@@ -11,13 +11,13 @@ ListMetadataTransferJobsFilters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMetadataTransferJobsFilters) -> list:
+def _serialize_json(value: ListMetadataTransferJobsFilters) -> list:
     import capo_iottwinmaker.types.list_metadata_transfer_jobs_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_iottwinmaker.types.list_metadata_transfer_jobs_filter.serialize_json(
+            capo_iottwinmaker.types.list_metadata_transfer_jobs_filter._serialize_json(
                 item
             )
         )

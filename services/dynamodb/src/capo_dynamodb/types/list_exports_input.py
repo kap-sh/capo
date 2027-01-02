@@ -22,7 +22,7 @@ class ListExportsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListExportsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListExportsInput) -> dict:
     out: dict = {}
     if "table_arn" in value:
         out["TableArn"] = value["table_arn"]

@@ -92,14 +92,14 @@ class UpdateApplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateApplicationRequest) -> dict:
+def _serialize_json(value: UpdateApplicationRequest) -> dict:
     out: dict = {}
     out["clientToken"] = value["client_token"]
     if "initial_capacity" in value:
         import capo_emr_serverless.types.initial_capacity_config_map
 
         out["initialCapacity"] = (
-            capo_emr_serverless.types.initial_capacity_config_map.serialize_json(
+            capo_emr_serverless.types.initial_capacity_config_map._serialize_json(
                 value["initial_capacity"]
             )
         )
@@ -107,7 +107,7 @@ def serialize_json(value: UpdateApplicationRequest) -> dict:
         import capo_emr_serverless.types.maximum_allowed_resources
 
         out["maximumCapacity"] = (
-            capo_emr_serverless.types.maximum_allowed_resources.serialize_json(
+            capo_emr_serverless.types.maximum_allowed_resources._serialize_json(
                 value["maximum_capacity"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_json(value: UpdateApplicationRequest) -> dict:
         import capo_emr_serverless.types.auto_start_config
 
         out["autoStartConfiguration"] = (
-            capo_emr_serverless.types.auto_start_config.serialize_json(
+            capo_emr_serverless.types.auto_start_config._serialize_json(
                 value["auto_start_configuration"]
             )
         )
@@ -123,7 +123,7 @@ def serialize_json(value: UpdateApplicationRequest) -> dict:
         import capo_emr_serverless.types.auto_stop_config
 
         out["autoStopConfiguration"] = (
-            capo_emr_serverless.types.auto_stop_config.serialize_json(
+            capo_emr_serverless.types.auto_stop_config._serialize_json(
                 value["auto_stop_configuration"]
             )
         )
@@ -131,7 +131,7 @@ def serialize_json(value: UpdateApplicationRequest) -> dict:
         import capo_emr_serverless.types.network_configuration
 
         out["networkConfiguration"] = (
-            capo_emr_serverless.types.network_configuration.serialize_json(
+            capo_emr_serverless.types.network_configuration._serialize_json(
                 value["network_configuration"]
             )
         )
@@ -141,7 +141,7 @@ def serialize_json(value: UpdateApplicationRequest) -> dict:
         import capo_emr_serverless.types.image_configuration_input
 
         out["imageConfiguration"] = (
-            capo_emr_serverless.types.image_configuration_input.serialize_json(
+            capo_emr_serverless.types.image_configuration_input._serialize_json(
                 value["image_configuration"]
             )
         )
@@ -149,7 +149,7 @@ def serialize_json(value: UpdateApplicationRequest) -> dict:
         import capo_emr_serverless.types.worker_type_specification_input_map
 
         out["workerTypeSpecifications"] = (
-            capo_emr_serverless.types.worker_type_specification_input_map.serialize_json(
+            capo_emr_serverless.types.worker_type_specification_input_map._serialize_json(
                 value["worker_type_specifications"]
             )
         )
@@ -157,7 +157,7 @@ def serialize_json(value: UpdateApplicationRequest) -> dict:
         import capo_emr_serverless.types.interactive_configuration
 
         out["interactiveConfiguration"] = (
-            capo_emr_serverless.types.interactive_configuration.serialize_json(
+            capo_emr_serverless.types.interactive_configuration._serialize_json(
                 value["interactive_configuration"]
             )
         )
@@ -167,7 +167,7 @@ def serialize_json(value: UpdateApplicationRequest) -> dict:
         import capo_emr_serverless.types.configuration_list
 
         out["runtimeConfiguration"] = (
-            capo_emr_serverless.types.configuration_list.serialize_json(
+            capo_emr_serverless.types.configuration_list._serialize_json(
                 value["runtime_configuration"]
             )
         )
@@ -175,7 +175,7 @@ def serialize_json(value: UpdateApplicationRequest) -> dict:
         import capo_emr_serverless.types.monitoring_configuration
 
         out["monitoringConfiguration"] = (
-            capo_emr_serverless.types.monitoring_configuration.serialize_json(
+            capo_emr_serverless.types.monitoring_configuration._serialize_json(
                 value["monitoring_configuration"]
             )
         )
@@ -183,7 +183,7 @@ def serialize_json(value: UpdateApplicationRequest) -> dict:
         import capo_emr_serverless.types.disk_encryption_configuration
 
         out["diskEncryptionConfiguration"] = (
-            capo_emr_serverless.types.disk_encryption_configuration.serialize_json(
+            capo_emr_serverless.types.disk_encryption_configuration._serialize_json(
                 value["disk_encryption_configuration"]
             )
         )
@@ -191,7 +191,7 @@ def serialize_json(value: UpdateApplicationRequest) -> dict:
         import capo_emr_serverless.types.scheduler_configuration
 
         out["schedulerConfiguration"] = (
-            capo_emr_serverless.types.scheduler_configuration.serialize_json(
+            capo_emr_serverless.types.scheduler_configuration._serialize_json(
                 value["scheduler_configuration"]
             )
         )
@@ -199,7 +199,7 @@ def serialize_json(value: UpdateApplicationRequest) -> dict:
         import capo_emr_serverless.types.identity_center_configuration_input
 
         out["identityCenterConfiguration"] = (
-            capo_emr_serverless.types.identity_center_configuration_input.serialize_json(
+            capo_emr_serverless.types.identity_center_configuration_input._serialize_json(
                 value["identity_center_configuration"]
             )
         )
@@ -207,20 +207,20 @@ def serialize_json(value: UpdateApplicationRequest) -> dict:
         import capo_emr_serverless.types.job_level_cost_allocation_configuration
 
         out["jobLevelCostAllocationConfiguration"] = (
-            capo_emr_serverless.types.job_level_cost_allocation_configuration.serialize_json(
+            capo_emr_serverless.types.job_level_cost_allocation_configuration._serialize_json(
                 value["job_level_cost_allocation_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateApplicationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateApplicationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "runtime_configuration" in value:
         import capo_emr_serverless.types.configuration_list
 
         out["runtime_configuration"] = (
-            capo_emr_serverless.types.configuration_list.redact_sensitive(
+            capo_emr_serverless.types.configuration_list._redact_sensitive(
                 value["runtime_configuration"]
             )
         )

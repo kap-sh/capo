@@ -22,7 +22,7 @@ class DescribeDataSetRefreshPropertiesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeDataSetRefreshPropertiesResponse:
+def _deserialize_json(data: dict) -> DescribeDataSetRefreshPropertiesResponse:
     out: DescribeDataSetRefreshPropertiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:
         out["request_id"] = data["RequestId"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> DescribeDataSetRefreshPropertiesResponse:
         import capo_quicksight.types.data_set_refresh_properties
 
         out["data_set_refresh_properties"] = (
-            capo_quicksight.types.data_set_refresh_properties.deserialize_json(
+            capo_quicksight.types.data_set_refresh_properties._deserialize_json(
                 data["DataSetRefreshProperties"]
             )
         )

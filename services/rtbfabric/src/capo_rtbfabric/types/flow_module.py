@@ -35,7 +35,7 @@ class FlowModule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowModule) -> dict:
+def _serialize_json(value: FlowModule) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["moduleVersionArn"] = value["module_version_arn"]
@@ -43,14 +43,14 @@ def serialize_json(value: FlowModule) -> dict:
         import capo_rtbfabric.types.selected_action_list
 
         out["selectedActions"] = (
-            capo_rtbfabric.types.selected_action_list.serialize_json(
+            capo_rtbfabric.types.selected_action_list._serialize_json(
                 value["selected_actions"]
             )
         )
     if "failure_mode" in value:
         import capo_rtbfabric.types.failure_mode
 
-        out["failureMode"] = capo_rtbfabric.types.failure_mode.serialize_json(
+        out["failureMode"] = capo_rtbfabric.types.failure_mode._serialize_json(
             value["failure_mode"]
         )
     if "activation_percentage" in value:
@@ -68,7 +68,7 @@ def serialize_json(value: FlowModule) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FlowModule:
+def _deserialize_json(data: dict) -> FlowModule:
     out: FlowModule = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -82,14 +82,14 @@ def deserialize_json(data: dict) -> FlowModule:
         import capo_rtbfabric.types.selected_action_list
 
         out["selected_actions"] = (
-            capo_rtbfabric.types.selected_action_list.deserialize_json(
+            capo_rtbfabric.types.selected_action_list._deserialize_json(
                 data["selectedActions"]
             )
         )
     if data.get("failureMode") is not None:
         import capo_rtbfabric.types.failure_mode
 
-        out["failure_mode"] = capo_rtbfabric.types.failure_mode.deserialize_json(
+        out["failure_mode"] = capo_rtbfabric.types.failure_mode._deserialize_json(
             data["failureMode"]
         )
     if data.get("activationPercentage") is not None:

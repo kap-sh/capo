@@ -14,7 +14,7 @@ class DeleteProxyRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteProxyRequest) -> dict:
+def _serialize_cbor(value: DeleteProxyRequest) -> dict:
     out: dict = {}
     out["proxyIdentifier"] = value["proxy_identifier"]
     return out

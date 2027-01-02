@@ -14,7 +14,7 @@ class DeleteClusterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteClusterRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteClusterRequest) -> dict:
     out: dict = {}
     out["ClusterName"] = value["cluster_name"]
     return out

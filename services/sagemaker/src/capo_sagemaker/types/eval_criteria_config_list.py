@@ -11,18 +11,18 @@ EvalCriteriaConfigList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EvalCriteriaConfigList) -> list:
+def _serialize_aws_json_1_1(value: EvalCriteriaConfigList) -> list:
     import capo_sagemaker.types.eval_criteria_config
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.eval_criteria_config.serialize_aws_json_1_1(item)
+            capo_sagemaker.types.eval_criteria_config._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> EvalCriteriaConfigList:
+def _deserialize_aws_json_1_1(data: list) -> EvalCriteriaConfigList:
     import capo_sagemaker.types.eval_criteria_config
 
     out: EvalCriteriaConfigList = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> EvalCriteriaConfigList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.eval_criteria_config.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.eval_criteria_config._deserialize_aws_json_1_1(item)
         )
     return out

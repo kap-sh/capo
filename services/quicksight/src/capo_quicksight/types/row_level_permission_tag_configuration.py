@@ -22,16 +22,16 @@ class RowLevelPermissionTagConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RowLevelPermissionTagConfiguration) -> dict:
+def _serialize_json(value: RowLevelPermissionTagConfiguration) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_quicksight.types.status
 
-        out["Status"] = capo_quicksight.types.status.serialize_json(value["status"])
+        out["Status"] = capo_quicksight.types.status._serialize_json(value["status"])
     import capo_quicksight.types.row_level_permission_tag_rule_list
 
     out["TagRules"] = (
-        capo_quicksight.types.row_level_permission_tag_rule_list.serialize_json(
+        capo_quicksight.types.row_level_permission_tag_rule_list._serialize_json(
             value["tag_rules"]
         )
     )
@@ -39,24 +39,24 @@ def serialize_json(value: RowLevelPermissionTagConfiguration) -> dict:
         import capo_quicksight.types.row_level_permission_tag_rule_configuration_list
 
         out["TagRuleConfigurations"] = (
-            capo_quicksight.types.row_level_permission_tag_rule_configuration_list.serialize_json(
+            capo_quicksight.types.row_level_permission_tag_rule_configuration_list._serialize_json(
                 value["tag_rule_configurations"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RowLevelPermissionTagConfiguration:
+def _deserialize_json(data: dict) -> RowLevelPermissionTagConfiguration:
     out: RowLevelPermissionTagConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_quicksight.types.status
 
-        out["status"] = capo_quicksight.types.status.deserialize_json(data["Status"])
+        out["status"] = capo_quicksight.types.status._deserialize_json(data["Status"])
     if data.get("TagRules") is not None:
         import capo_quicksight.types.row_level_permission_tag_rule_list
 
         out["tag_rules"] = (
-            capo_quicksight.types.row_level_permission_tag_rule_list.deserialize_json(
+            capo_quicksight.types.row_level_permission_tag_rule_list._deserialize_json(
                 data["TagRules"]
             )
         )
@@ -66,20 +66,20 @@ def deserialize_json(data: dict) -> RowLevelPermissionTagConfiguration:
         import capo_quicksight.types.row_level_permission_tag_rule_configuration_list
 
         out["tag_rule_configurations"] = (
-            capo_quicksight.types.row_level_permission_tag_rule_configuration_list.deserialize_json(
+            capo_quicksight.types.row_level_permission_tag_rule_configuration_list._deserialize_json(
                 data["TagRuleConfigurations"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RowLevelPermissionTagConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: RowLevelPermissionTagConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tag_rules" in value:
         import capo_quicksight.types.row_level_permission_tag_rule_list
 
         out["tag_rules"] = (
-            capo_quicksight.types.row_level_permission_tag_rule_list.redact_sensitive(
+            capo_quicksight.types.row_level_permission_tag_rule_list._redact_sensitive(
                 value["tag_rules"]
             )
         )

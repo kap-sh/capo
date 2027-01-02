@@ -15,20 +15,20 @@ class CreateClusterResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateClusterResult:
+def _deserialize_query(el: Element) -> CreateClusterResult:
     out: CreateClusterResult = {}  # type: ignore[typeddict-item]
     child_cluster = el.find("Cluster")
     if child_cluster is not None:
         import capo_redshift.types.cluster
 
-        out["cluster"] = capo_redshift.types.cluster.deserialize_query(child_cluster)
+        out["cluster"] = capo_redshift.types.cluster._deserialize_query(child_cluster)
     return out
 
 
-def redact_sensitive(value: CreateClusterResult) -> dict[str, Any]:
+def _redact_sensitive(value: CreateClusterResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "cluster" in value:
         import capo_redshift.types.cluster
 
-        out["cluster"] = capo_redshift.types.cluster.redact_sensitive(value["cluster"])
+        out["cluster"] = capo_redshift.types.cluster._redact_sensitive(value["cluster"])
     return out

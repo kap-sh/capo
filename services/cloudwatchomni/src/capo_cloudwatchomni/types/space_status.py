@@ -11,5 +11,5 @@ SpaceStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> SpaceStatus:
+def _deserialize_cbor(data: str) -> SpaceStatus:
     return cast(SpaceStatus, data)

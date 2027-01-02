@@ -22,7 +22,7 @@ class GetBillingTransferPreferenceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBillingTransferPreferenceOutput:
+def _deserialize_json(data: dict) -> GetBillingTransferPreferenceOutput:
     out: GetBillingTransferPreferenceOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResponsibilityTransferArn") is not None:
         out["responsibility_transfer_arn"] = data["ResponsibilityTransferArn"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> GetBillingTransferPreferenceOutput:
         import capo_billingconductor.types.auto_transfer_billing_group_creation_preference
 
         out["auto_billing_transfer_billing_group_creation"] = (
-            capo_billingconductor.types.auto_transfer_billing_group_creation_preference.deserialize_json(
+            capo_billingconductor.types.auto_transfer_billing_group_creation_preference._deserialize_json(
                 data["AutoBillingTransferBillingGroupCreation"]
             )
         )

@@ -68,13 +68,13 @@ class Stage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Stage:
+def _deserialize_json(data: dict) -> Stage:
     out: Stage = {}  # type: ignore[typeddict-item]
     if data.get("accessLogSettings") is not None:
         import capo_apigatewayv2.types.access_log_settings
 
         out["access_log_settings"] = (
-            capo_apigatewayv2.types.access_log_settings.deserialize_json(
+            capo_apigatewayv2.types.access_log_settings._deserialize_json(
                 data["accessLogSettings"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> Stage:
         import capo_apigatewayv2.types.__timestamp_iso8601
 
         out["created_date"] = (
-            capo_apigatewayv2.types.__timestamp_iso8601.deserialize_json(
+            capo_apigatewayv2.types.__timestamp_iso8601._deserialize_json(
                 data["createdDate"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> Stage:
         import capo_apigatewayv2.types.route_settings
 
         out["default_route_settings"] = (
-            capo_apigatewayv2.types.route_settings.deserialize_json(
+            capo_apigatewayv2.types.route_settings._deserialize_json(
                 data["defaultRouteSettings"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> Stage:
         import capo_apigatewayv2.types.__timestamp_iso8601
 
         out["last_updated_date"] = (
-            capo_apigatewayv2.types.__timestamp_iso8601.deserialize_json(
+            capo_apigatewayv2.types.__timestamp_iso8601._deserialize_json(
                 data["lastUpdatedDate"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> Stage:
         import capo_apigatewayv2.types.route_settings_map
 
         out["route_settings"] = (
-            capo_apigatewayv2.types.route_settings_map.deserialize_json(
+            capo_apigatewayv2.types.route_settings_map._deserialize_json(
                 data["routeSettings"]
             )
         )
@@ -128,12 +128,12 @@ def deserialize_json(data: dict) -> Stage:
         import capo_apigatewayv2.types.stage_variables_map
 
         out["stage_variables"] = (
-            capo_apigatewayv2.types.stage_variables_map.deserialize_json(
+            capo_apigatewayv2.types.stage_variables_map._deserialize_json(
                 data["stageVariables"]
             )
         )
     if data.get("tags") is not None:
         import capo_apigatewayv2.types.tags
 
-        out["tags"] = capo_apigatewayv2.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_apigatewayv2.types.tags._deserialize_json(data["tags"])
     return out

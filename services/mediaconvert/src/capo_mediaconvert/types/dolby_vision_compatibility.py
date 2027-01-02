@@ -10,9 +10,9 @@ DolbyVisionCompatibility: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DolbyVisionCompatibility) -> str:
+def _serialize_json(value: DolbyVisionCompatibility) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DolbyVisionCompatibility:
+def _deserialize_json(data: str) -> DolbyVisionCompatibility:
     return cast(DolbyVisionCompatibility, data)

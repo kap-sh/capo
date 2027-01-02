@@ -20,7 +20,7 @@ class BillingPeriodRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BillingPeriodRange) -> dict:
+def _serialize_json(value: BillingPeriodRange) -> dict:
     out: dict = {}
     out["InclusiveStartBillingPeriod"] = value["inclusive_start_billing_period"]
     out["ExclusiveEndBillingPeriod"] = value["exclusive_end_billing_period"]

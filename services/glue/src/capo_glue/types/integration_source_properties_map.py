@@ -12,14 +12,14 @@ IntegrationSourcePropertiesMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: IntegrationSourcePropertiesMap) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: IntegrationSourcePropertiesMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IntegrationSourcePropertiesMap:
+def _deserialize_aws_json_1_1(data: dict) -> IntegrationSourcePropertiesMap:
     out: IntegrationSourcePropertiesMap = {}
     for key, value in data.items():
         if value is None:

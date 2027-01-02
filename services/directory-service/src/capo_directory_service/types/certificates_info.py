@@ -11,7 +11,7 @@ CertificatesInfo: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CertificatesInfo:
+def _deserialize_aws_json_1_1(data: list) -> CertificatesInfo:
     import capo_directory_service.types.certificate_info
 
     out: CertificatesInfo = []
@@ -19,18 +19,22 @@ def deserialize_aws_json_1_1(data: list) -> CertificatesInfo:
         if item is None:
             continue
         out.append(
-            capo_directory_service.types.certificate_info.deserialize_aws_json_1_1(item)
+            capo_directory_service.types.certificate_info._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> CertificatesInfo:
+def _deserialize_cbor(data: list) -> CertificatesInfo:
     import capo_directory_service.types.certificate_info
 
     out: CertificatesInfo = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_directory_service.types.certificate_info.deserialize_cbor(item))
+        out.append(
+            capo_directory_service.types.certificate_info._deserialize_cbor(item)
+        )
     return out

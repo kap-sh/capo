@@ -24,7 +24,7 @@ class FirewallRulesSource(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FirewallRulesSource) -> dict:
+def _serialize_aws_json_1_0(value: FirewallRulesSource) -> dict:
     out: dict = {}
     if "rules_string" in value:
         out["RulesString"] = value["rules_string"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_0(value: FirewallRulesSource) -> dict:
         import capo_network_firewall.types.firewall_rules
 
         out["FirewallRules"] = (
-            capo_network_firewall.types.firewall_rules.serialize_aws_json_1_0(
+            capo_network_firewall.types.firewall_rules._serialize_aws_json_1_0(
                 value["firewall_rules"]
             )
         )
@@ -40,14 +40,14 @@ def serialize_aws_json_1_0(value: FirewallRulesSource) -> dict:
         import capo_network_firewall.types.rules_source_list
 
         out["RulesSourceList"] = (
-            capo_network_firewall.types.rules_source_list.serialize_aws_json_1_0(
+            capo_network_firewall.types.rules_source_list._serialize_aws_json_1_0(
                 value["rules_source_list"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> FirewallRulesSource:
+def _deserialize_aws_json_1_0(data: dict) -> FirewallRulesSource:
     out: FirewallRulesSource = {}  # type: ignore[typeddict-item]
     if data.get("RulesString") is not None:
         out["rules_string"] = data["RulesString"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallRulesSource:
         import capo_network_firewall.types.firewall_rules
 
         out["firewall_rules"] = (
-            capo_network_firewall.types.firewall_rules.deserialize_aws_json_1_0(
+            capo_network_firewall.types.firewall_rules._deserialize_aws_json_1_0(
                 data["FirewallRules"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallRulesSource:
         import capo_network_firewall.types.rules_source_list
 
         out["rules_source_list"] = (
-            capo_network_firewall.types.rules_source_list.deserialize_aws_json_1_0(
+            capo_network_firewall.types.rules_source_list._deserialize_aws_json_1_0(
                 data["RulesSourceList"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallRulesSource:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FirewallRulesSource) -> dict:
+def _serialize_cbor(value: FirewallRulesSource) -> dict:
     out: dict = {}
     if "rules_string" in value:
         out["RulesString"] = value["rules_string"]
@@ -79,7 +79,7 @@ def serialize_cbor(value: FirewallRulesSource) -> dict:
         import capo_network_firewall.types.firewall_rules
 
         out["FirewallRules"] = (
-            capo_network_firewall.types.firewall_rules.serialize_cbor(
+            capo_network_firewall.types.firewall_rules._serialize_cbor(
                 value["firewall_rules"]
             )
         )
@@ -87,14 +87,14 @@ def serialize_cbor(value: FirewallRulesSource) -> dict:
         import capo_network_firewall.types.rules_source_list
 
         out["RulesSourceList"] = (
-            capo_network_firewall.types.rules_source_list.serialize_cbor(
+            capo_network_firewall.types.rules_source_list._serialize_cbor(
                 value["rules_source_list"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> FirewallRulesSource:
+def _deserialize_cbor(data: dict) -> FirewallRulesSource:
     out: FirewallRulesSource = {}  # type: ignore[typeddict-item]
     if data.get("RulesString") is not None:
         out["rules_string"] = data["RulesString"]
@@ -102,7 +102,7 @@ def deserialize_cbor(data: dict) -> FirewallRulesSource:
         import capo_network_firewall.types.firewall_rules
 
         out["firewall_rules"] = (
-            capo_network_firewall.types.firewall_rules.deserialize_cbor(
+            capo_network_firewall.types.firewall_rules._deserialize_cbor(
                 data["FirewallRules"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_cbor(data: dict) -> FirewallRulesSource:
         import capo_network_firewall.types.rules_source_list
 
         out["rules_source_list"] = (
-            capo_network_firewall.types.rules_source_list.deserialize_cbor(
+            capo_network_firewall.types.rules_source_list._deserialize_cbor(
                 data["RulesSourceList"]
             )
         )

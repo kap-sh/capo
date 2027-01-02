@@ -14,22 +14,22 @@ class StreamModeDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StreamModeDetails) -> dict:
+def _serialize_aws_json_1_1(value: StreamModeDetails) -> dict:
     out: dict = {}
     import capo_kinesis.types.stream_mode
 
-    out["StreamMode"] = capo_kinesis.types.stream_mode.serialize_aws_json_1_1(
+    out["StreamMode"] = capo_kinesis.types.stream_mode._serialize_aws_json_1_1(
         value["stream_mode"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StreamModeDetails:
+def _deserialize_aws_json_1_1(data: dict) -> StreamModeDetails:
     out: StreamModeDetails = {}  # type: ignore[typeddict-item]
     if data.get("StreamMode") is not None:
         import capo_kinesis.types.stream_mode
 
-        out["stream_mode"] = capo_kinesis.types.stream_mode.deserialize_aws_json_1_1(
+        out["stream_mode"] = capo_kinesis.types.stream_mode._deserialize_aws_json_1_1(
             data["StreamMode"]
         )
     else:

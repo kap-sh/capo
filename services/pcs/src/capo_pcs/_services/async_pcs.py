@@ -205,7 +205,7 @@ class AsyncPCSClient:
         # resources
         self.cluster_resource = AsyncClusterResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncPCSClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -273,7 +273,7 @@ class AsyncPCSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_pcs.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -322,7 +322,7 @@ class AsyncPCSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_pcs.types.tag_resource_request.TagResourceRequest = {
@@ -371,7 +371,7 @@ class AsyncPCSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_pcs.types.untag_resource_request.UntagResourceRequest = {
@@ -437,7 +437,7 @@ class AsyncPCSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCluster")
         )
         input_: capo_pcs.types.create_cluster_request.CreateClusterRequest = {
@@ -508,7 +508,7 @@ class AsyncPCSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCluster")
         )
         input_: capo_pcs.types.update_cluster_request.UpdateClusterRequest = {
@@ -568,7 +568,7 @@ class AsyncPCSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCluster")
         )
         input_: capo_pcs.types.delete_cluster_request.DeleteClusterRequest = {
@@ -622,7 +622,7 @@ class AsyncPCSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCluster")
         )
         input_: capo_pcs.types.get_cluster_request.GetClusterRequest = {
@@ -676,11 +676,11 @@ class AsyncPCSClient:
         ) -> dict[str, Any]:
             import capo_pcs.types.register_compute_node_group_instance_response
 
-            return capo_pcs.types.register_compute_node_group_instance_response.redact_sensitive(
+            return capo_pcs.types.register_compute_node_group_instance_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RegisterComputeNodeGroupInstance", redact_output=_redact_output
@@ -737,7 +737,7 @@ class AsyncPCSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListClusters")
         )
         input_: capo_pcs.types.list_clusters_request.ListClustersRequest = {}
@@ -860,7 +860,7 @@ class AsyncPCSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateComputeNodeGroup")
         )
         input_: capo_pcs.types.create_compute_node_group_request.CreateComputeNodeGroupRequest = {
@@ -991,7 +991,7 @@ class AsyncPCSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateComputeNodeGroup")
         )
         input_: capo_pcs.types.update_compute_node_group_request.UpdateComputeNodeGroupRequest = {
@@ -1076,7 +1076,7 @@ class AsyncPCSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteComputeNodeGroup")
         )
         input_: capo_pcs.types.delete_compute_node_group_request.DeleteComputeNodeGroupRequest = {
@@ -1133,7 +1133,7 @@ class AsyncPCSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetComputeNodeGroup")
         )
         input_: capo_pcs.types.get_compute_node_group_request.GetComputeNodeGroupRequest = {
@@ -1191,7 +1191,7 @@ class AsyncPCSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListComputeNodeGroups")
         )
         input_: capo_pcs.types.list_compute_node_groups_request.ListComputeNodeGroupsRequest = {
@@ -1285,7 +1285,7 @@ class AsyncPCSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateQueue")
         )
         input_: capo_pcs.types.create_queue_request.CreateQueueRequest = {
@@ -1361,7 +1361,7 @@ class AsyncPCSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateQueue")
         )
         input_: capo_pcs.types.update_queue_request.UpdateQueueRequest = {
@@ -1426,7 +1426,7 @@ class AsyncPCSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteQueue")
         )
         input_: capo_pcs.types.delete_queue_request.DeleteQueueRequest = {
@@ -1483,7 +1483,7 @@ class AsyncPCSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQueue")
         )
         input_: capo_pcs.types.get_queue_request.GetQueueRequest = {
@@ -1539,7 +1539,7 @@ class AsyncPCSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQueues")
         )
         input_: capo_pcs.types.list_queues_request.ListQueuesRequest = {

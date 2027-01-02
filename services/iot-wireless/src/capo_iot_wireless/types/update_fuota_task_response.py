@@ -8,6 +8,6 @@ class UpdateFuotaTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateFuotaTaskResponse:
+def _deserialize_json(data: dict) -> UpdateFuotaTaskResponse:
     out: UpdateFuotaTaskResponse = {}  # type: ignore[typeddict-item]
     return out

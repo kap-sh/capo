@@ -14,6 +14,6 @@ class DescribeBridgeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeBridgeRequest) -> dict:
+def _serialize_json(value: DescribeBridgeRequest) -> dict:
     out: dict = {}
     return out

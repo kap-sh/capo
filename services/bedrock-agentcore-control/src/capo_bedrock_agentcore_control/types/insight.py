@@ -14,13 +14,13 @@ class Insight(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Insight) -> dict:
+def _serialize_json(value: Insight) -> dict:
     out: dict = {}
     out["insightId"] = value["insight_id"]
     return out
 
 
-def deserialize_json(data: dict) -> Insight:
+def _deserialize_json(data: dict) -> Insight:
     out: Insight = {}  # type: ignore[typeddict-item]
     if data.get("insightId") is not None:
         out["insight_id"] = data["insightId"]

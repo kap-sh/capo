@@ -17,7 +17,7 @@ class ApiKeyCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiKeyCredentials) -> dict:
+def _serialize_json(value: ApiKeyCredentials) -> dict:
     out: dict = {}
     out["apiKey"] = value["api_key"]
     if "api_secret_key" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: ApiKeyCredentials) -> dict:
     return out
 
 
-def redact_sensitive(value: ApiKeyCredentials) -> dict[str, Any]:
+def _redact_sensitive(value: ApiKeyCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_key" in value:
         out["api_key"] = "*** Sensitive Data Redacted ***"

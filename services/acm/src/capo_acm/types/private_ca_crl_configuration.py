@@ -33,7 +33,7 @@ class PrivateCaCrlConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PrivateCaCrlConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: PrivateCaCrlConfiguration) -> dict:
     out: dict = {}
     out["Enabled"] = value["enabled"]
     if "expiration_in_days" in value:
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: PrivateCaCrlConfiguration) -> dict:
         import capo_acm.types.private_ca_s3_object_acl
 
         out["S3ObjectAcl"] = (
-            capo_acm.types.private_ca_s3_object_acl.serialize_aws_json_1_1(
+            capo_acm.types.private_ca_s3_object_acl._serialize_aws_json_1_1(
                 value["s3_object_acl"]
             )
         )
@@ -52,14 +52,14 @@ def serialize_aws_json_1_1(value: PrivateCaCrlConfiguration) -> dict:
         import capo_acm.types.private_ca_crl_distribution_point_extension_configuration
 
         out["CrlDistributionPointExtensionConfiguration"] = (
-            capo_acm.types.private_ca_crl_distribution_point_extension_configuration.serialize_aws_json_1_1(
+            capo_acm.types.private_ca_crl_distribution_point_extension_configuration._serialize_aws_json_1_1(
                 value["crl_distribution_point_extension_configuration"]
             )
         )
     if "crl_type" in value:
         import capo_acm.types.private_ca_crl_type
 
-        out["CrlType"] = capo_acm.types.private_ca_crl_type.serialize_aws_json_1_1(
+        out["CrlType"] = capo_acm.types.private_ca_crl_type._serialize_aws_json_1_1(
             value["crl_type"]
         )
     if "custom_path" in value:

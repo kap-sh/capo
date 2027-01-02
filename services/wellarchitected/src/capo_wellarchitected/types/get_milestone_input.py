@@ -15,6 +15,6 @@ class GetMilestoneInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMilestoneInput) -> dict:
+def _serialize_json(value: GetMilestoneInput) -> dict:
     out: dict = {}
     return out

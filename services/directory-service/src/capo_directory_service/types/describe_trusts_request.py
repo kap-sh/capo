@@ -23,15 +23,17 @@ class DescribeTrustsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeTrustsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeTrustsRequest) -> dict:
     out: dict = {}
     if "directory_id" in value:
         out["DirectoryId"] = value["directory_id"]
     if "trust_ids" in value:
         import capo_directory_service.types.trust_ids
 
-        out["TrustIds"] = capo_directory_service.types.trust_ids.serialize_aws_json_1_1(
-            value["trust_ids"]
+        out["TrustIds"] = (
+            capo_directory_service.types.trust_ids._serialize_aws_json_1_1(
+                value["trust_ids"]
+            )
         )
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -41,14 +43,14 @@ def serialize_aws_json_1_1(value: DescribeTrustsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeTrustsRequest) -> dict:
+def _serialize_cbor(value: DescribeTrustsRequest) -> dict:
     out: dict = {}
     if "directory_id" in value:
         out["DirectoryId"] = value["directory_id"]
     if "trust_ids" in value:
         import capo_directory_service.types.trust_ids
 
-        out["TrustIds"] = capo_directory_service.types.trust_ids.serialize_cbor(
+        out["TrustIds"] = capo_directory_service.types.trust_ids._serialize_cbor(
             value["trust_ids"]
         )
     if "next_token" in value:

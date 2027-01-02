@@ -19,27 +19,27 @@ class DataTransferApi(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataTransferApi) -> dict:
+def _serialize_json(value: DataTransferApi) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     if "type" in value:
         import capo_appflow.types.data_transfer_api_type
 
-        out["Type"] = capo_appflow.types.data_transfer_api_type.serialize_json(
+        out["Type"] = capo_appflow.types.data_transfer_api_type._serialize_json(
             value["type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataTransferApi:
+def _deserialize_json(data: dict) -> DataTransferApi:
     out: DataTransferApi = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Type") is not None:
         import capo_appflow.types.data_transfer_api_type
 
-        out["type"] = capo_appflow.types.data_transfer_api_type.deserialize_json(
+        out["type"] = capo_appflow.types.data_transfer_api_type._deserialize_json(
             data["Type"]
         )
     return out

@@ -13,9 +13,9 @@ ProbeState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProbeState) -> str:
+def _serialize_json(value: ProbeState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ProbeState:
+def _deserialize_json(data: str) -> ProbeState:
     return cast(ProbeState, data)

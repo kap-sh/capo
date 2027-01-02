@@ -13,5 +13,5 @@ LimitSource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> LimitSource:
+def _deserialize_json(data: str) -> LimitSource:
     return cast(LimitSource, data)

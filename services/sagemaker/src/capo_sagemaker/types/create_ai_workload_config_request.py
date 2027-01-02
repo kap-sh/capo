@@ -29,7 +29,7 @@ class CreateAIWorkloadConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAIWorkloadConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateAIWorkloadConfigRequest) -> dict:
     out: dict = {}
     if "ai_workload_config_name" in value:
         out["AIWorkloadConfigName"] = value["ai_workload_config_name"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: CreateAIWorkloadConfigRequest) -> dict:
         import capo_sagemaker.types.ai_dataset_config
 
         out["DatasetConfig"] = (
-            capo_sagemaker.types.ai_dataset_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_dataset_config._serialize_aws_json_1_1(
                 value["dataset_config"]
             )
         )
@@ -45,14 +45,14 @@ def serialize_aws_json_1_1(value: CreateAIWorkloadConfigRequest) -> dict:
         import capo_sagemaker.types.ai_workload_configs
 
         out["AIWorkloadConfigs"] = (
-            capo_sagemaker.types.ai_workload_configs.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_workload_configs._serialize_aws_json_1_1(
                 value["ai_workload_configs"]
             )
         )
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

@@ -21,7 +21,7 @@ HarnessSystemContentBlock: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessSystemContentBlock) -> dict:
+def _serialize_json(value: HarnessSystemContentBlock) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"HarnessSystemContentBlock: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: HarnessSystemContentBlock) -> dict:
         raise SerializationError("HarnessSystemContentBlock: no variant present")
 
 
-def redact_sensitive(value: HarnessSystemContentBlock) -> dict[str, Any]:
+def _redact_sensitive(value: HarnessSystemContentBlock) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"

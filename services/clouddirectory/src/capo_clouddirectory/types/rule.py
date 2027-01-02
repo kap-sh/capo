@@ -19,32 +19,36 @@ class Rule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Rule) -> dict:
+def _serialize_json(value: Rule) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_clouddirectory.types.rule_type
 
-        out["Type"] = capo_clouddirectory.types.rule_type.serialize_json(value["type"])
+        out["Type"] = capo_clouddirectory.types.rule_type._serialize_json(value["type"])
     if "parameters" in value:
         import capo_clouddirectory.types.rule_parameter_map
 
-        out["Parameters"] = capo_clouddirectory.types.rule_parameter_map.serialize_json(
-            value["parameters"]
+        out["Parameters"] = (
+            capo_clouddirectory.types.rule_parameter_map._serialize_json(
+                value["parameters"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Rule:
+def _deserialize_json(data: dict) -> Rule:
     out: Rule = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_clouddirectory.types.rule_type
 
-        out["type"] = capo_clouddirectory.types.rule_type.deserialize_json(data["Type"])
+        out["type"] = capo_clouddirectory.types.rule_type._deserialize_json(
+            data["Type"]
+        )
     if data.get("Parameters") is not None:
         import capo_clouddirectory.types.rule_parameter_map
 
         out["parameters"] = (
-            capo_clouddirectory.types.rule_parameter_map.deserialize_json(
+            capo_clouddirectory.types.rule_parameter_map._deserialize_json(
                 data["Parameters"]
             )
         )

@@ -33,7 +33,7 @@ class GetFindingsReportStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFindingsReportStatusResponse:
+def _deserialize_json(data: dict) -> GetFindingsReportStatusResponse:
     out: GetFindingsReportStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("reportId") is not None:
         out["report_id"] = data["reportId"]
@@ -46,13 +46,15 @@ def deserialize_json(data: dict) -> GetFindingsReportStatusResponse:
     if data.get("destination") is not None:
         import capo_inspector2.types.destination
 
-        out["destination"] = capo_inspector2.types.destination.deserialize_json(
+        out["destination"] = capo_inspector2.types.destination._deserialize_json(
             data["destination"]
         )
     if data.get("filterCriteria") is not None:
         import capo_inspector2.types.filter_criteria
 
-        out["filter_criteria"] = capo_inspector2.types.filter_criteria.deserialize_json(
-            data["filterCriteria"]
+        out["filter_criteria"] = (
+            capo_inspector2.types.filter_criteria._deserialize_json(
+                data["filterCriteria"]
+            )
         )
     return out

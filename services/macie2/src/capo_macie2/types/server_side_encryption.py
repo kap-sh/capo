@@ -17,12 +17,12 @@ class ServerSideEncryption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServerSideEncryption:
+def _deserialize_json(data: dict) -> ServerSideEncryption:
     out: ServerSideEncryption = {}  # type: ignore[typeddict-item]
     if data.get("encryptionType") is not None:
         import capo_macie2.types.encryption_type
 
-        out["encryption_type"] = capo_macie2.types.encryption_type.deserialize_json(
+        out["encryption_type"] = capo_macie2.types.encryption_type._deserialize_json(
             data["encryptionType"]
         )
     if data.get("kmsMasterKeyId") is not None:

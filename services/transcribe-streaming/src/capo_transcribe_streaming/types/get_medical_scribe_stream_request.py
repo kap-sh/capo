@@ -14,6 +14,6 @@ class GetMedicalScribeStreamRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMedicalScribeStreamRequest) -> dict:
+def _serialize_json(value: GetMedicalScribeStreamRequest) -> dict:
     out: dict = {}
     return out

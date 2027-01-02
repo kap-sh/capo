@@ -95,7 +95,7 @@ class LicenseEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateLicenseEndpoint")
         )
         input_: capo_deadline.types.create_license_endpoint_request.CreateLicenseEndpointRequest = {
@@ -151,7 +151,7 @@ class LicenseEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetLicenseEndpoint")
         )
         input_: capo_deadline.types.get_license_endpoint_request.GetLicenseEndpointRequest = {
@@ -201,7 +201,7 @@ class LicenseEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteLicenseEndpoint")
         )
         input_: capo_deadline.types.delete_license_endpoint_request.DeleteLicenseEndpointRequest = {
@@ -252,7 +252,7 @@ class LicenseEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListLicenseEndpoints")
         )
         input_: capo_deadline.types.list_license_endpoints_request.ListLicenseEndpointsRequest = {}
@@ -305,7 +305,7 @@ class LicenseEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteMeteredProduct")
         )
         input_: capo_deadline.types.delete_metered_product_request.DeleteMeteredProductRequest = {
@@ -361,7 +361,7 @@ class LicenseEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMeteredProducts")
         )
         input_: capo_deadline.types.list_metered_products_request.ListMeteredProductsRequest = {
@@ -416,7 +416,7 @@ class LicenseEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutMeteredProduct")
         )
         input_: capo_deadline.types.put_metered_product_request.PutMeteredProductRequest = {
@@ -481,7 +481,7 @@ class AsyncLicenseEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateLicenseEndpoint")
         )
         input_: capo_deadline.types.create_license_endpoint_request.CreateLicenseEndpointRequest = {
@@ -538,7 +538,7 @@ class AsyncLicenseEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetLicenseEndpoint")
         )
         input_: capo_deadline.types.get_license_endpoint_request.GetLicenseEndpointRequest = {
@@ -589,7 +589,7 @@ class AsyncLicenseEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteLicenseEndpoint")
         )
         input_: capo_deadline.types.delete_license_endpoint_request.DeleteLicenseEndpointRequest = {
@@ -641,7 +641,7 @@ class AsyncLicenseEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListLicenseEndpoints")
         )
         input_: capo_deadline.types.list_license_endpoints_request.ListLicenseEndpointsRequest = {}
@@ -695,7 +695,7 @@ class AsyncLicenseEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteMeteredProduct")
         )
         input_: capo_deadline.types.delete_metered_product_request.DeleteMeteredProductRequest = {
@@ -752,7 +752,7 @@ class AsyncLicenseEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMeteredProducts")
         )
         input_: capo_deadline.types.list_metered_products_request.ListMeteredProductsRequest = {
@@ -808,7 +808,7 @@ class AsyncLicenseEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutMeteredProduct")
         )
         input_: capo_deadline.types.put_metered_product_request.PutMeteredProductRequest = {

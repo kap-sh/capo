@@ -39,7 +39,7 @@ class Contact(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Contact:
+def _deserialize_json(data: dict) -> Contact:
     out: Contact = {}  # type: ignore[typeddict-item]
     if data.get("EmailAddress") is not None:
         out["email_address"] = data["EmailAddress"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> Contact:
         import capo_sesv2.types.topic_preference_list
 
         out["topic_preferences"] = (
-            capo_sesv2.types.topic_preference_list.deserialize_json(
+            capo_sesv2.types.topic_preference_list._deserialize_json(
                 data["TopicPreferences"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> Contact:
         import capo_sesv2.types.topic_preference_list
 
         out["topic_default_preferences"] = (
-            capo_sesv2.types.topic_preference_list.deserialize_json(
+            capo_sesv2.types.topic_preference_list._deserialize_json(
                 data["TopicDefaultPreferences"]
             )
         )
@@ -68,27 +68,27 @@ def deserialize_json(data: dict) -> Contact:
     if data.get("LastUpdatedTimestamp") is not None:
         import capo_sesv2.types.timestamp
 
-        out["last_updated_timestamp"] = capo_sesv2.types.timestamp.deserialize_json(
+        out["last_updated_timestamp"] = capo_sesv2.types.timestamp._deserialize_json(
             data["LastUpdatedTimestamp"]
         )
     if data.get("ContactExpiryTime") is not None:
         import capo_sesv2.types.timestamp
 
-        out["contact_expiry_time"] = capo_sesv2.types.timestamp.deserialize_json(
+        out["contact_expiry_time"] = capo_sesv2.types.timestamp._deserialize_json(
             data["ContactExpiryTime"]
         )
     if data.get("DefaultSubscriptionStatus") is not None:
         import capo_sesv2.types.default_contact_subscription_status
 
         out["default_subscription_status"] = (
-            capo_sesv2.types.default_contact_subscription_status.deserialize_json(
+            capo_sesv2.types.default_contact_subscription_status._deserialize_json(
                 data["DefaultSubscriptionStatus"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Contact) -> dict[str, Any]:
+def _redact_sensitive(value: Contact) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attributes_data" in value:
         out["attributes_data"] = "*** Sensitive Data Redacted ***"

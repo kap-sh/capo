@@ -21,14 +21,14 @@ class Integration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Integration:
+def _deserialize_query(el: Element) -> Integration:
     out: Integration = {}  # type: ignore[typeddict-item]
     child_integration_type = el.find("IntegrationType")
     if child_integration_type is not None:
         import capo_elasticache.types.integration_type
 
         out["integration_type"] = (
-            capo_elasticache.types.integration_type.deserialize_query(
+            capo_elasticache.types.integration_type._deserialize_query(
                 child_integration_type
             )
         )
@@ -36,7 +36,7 @@ def deserialize_query(el: Element) -> Integration:
     if child_status is not None:
         import capo_elasticache.types.integration_status
 
-        out["status"] = capo_elasticache.types.integration_status.deserialize_query(
+        out["status"] = capo_elasticache.types.integration_status._deserialize_query(
             child_status
         )
     return out

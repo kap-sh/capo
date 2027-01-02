@@ -16,13 +16,13 @@ class ECSSavingsEstimationMode(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ECSSavingsEstimationMode:
+def _deserialize_aws_json_1_0(data: dict) -> ECSSavingsEstimationMode:
     out: ECSSavingsEstimationMode = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         import capo_compute_optimizer.types.ecs_savings_estimation_mode_source
 
         out["source"] = (
-            capo_compute_optimizer.types.ecs_savings_estimation_mode_source.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.ecs_savings_estimation_mode_source._deserialize_aws_json_1_0(
                 data["source"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_0(data: dict) -> ECSSavingsEstimationMode:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ECSSavingsEstimationMode:
+def _deserialize_cbor(data: dict) -> ECSSavingsEstimationMode:
     out: ECSSavingsEstimationMode = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         import capo_compute_optimizer.types.ecs_savings_estimation_mode_source
 
         out["source"] = (
-            capo_compute_optimizer.types.ecs_savings_estimation_mode_source.deserialize_cbor(
+            capo_compute_optimizer.types.ecs_savings_estimation_mode_source._deserialize_cbor(
                 data["source"]
             )
         )

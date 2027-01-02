@@ -19,12 +19,12 @@ class BatchGetPreparedStatementInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetPreparedStatementInput) -> dict:
+def _serialize_json(value: BatchGetPreparedStatementInput) -> dict:
     out: dict = {}
     import capo_athena.types.prepared_statement_name_list
 
     out["PreparedStatementNames"] = (
-        capo_athena.types.prepared_statement_name_list.serialize_json(
+        capo_athena.types.prepared_statement_name_list._serialize_json(
             value["prepared_statement_names"]
         )
     )

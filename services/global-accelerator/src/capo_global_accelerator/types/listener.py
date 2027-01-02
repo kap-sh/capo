@@ -27,7 +27,7 @@ class Listener(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Listener:
+def _deserialize_aws_json_1_1(data: dict) -> Listener:
     out: Listener = {}  # type: ignore[typeddict-item]
     if data.get("ListenerArn") is not None:
         out["listener_arn"] = data["ListenerArn"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> Listener:
         import capo_global_accelerator.types.port_ranges
 
         out["port_ranges"] = (
-            capo_global_accelerator.types.port_ranges.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.port_ranges._deserialize_aws_json_1_1(
                 data["PortRanges"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> Listener:
         import capo_global_accelerator.types.protocol
 
         out["protocol"] = (
-            capo_global_accelerator.types.protocol.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.protocol._deserialize_aws_json_1_1(
                 data["Protocol"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> Listener:
         import capo_global_accelerator.types.client_affinity
 
         out["client_affinity"] = (
-            capo_global_accelerator.types.client_affinity.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.client_affinity._deserialize_aws_json_1_1(
                 data["ClientAffinity"]
             )
         )

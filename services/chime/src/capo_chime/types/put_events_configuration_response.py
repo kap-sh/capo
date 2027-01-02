@@ -16,26 +16,26 @@ class PutEventsConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutEventsConfigurationResponse:
+def _deserialize_json(data: dict) -> PutEventsConfigurationResponse:
     out: PutEventsConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventsConfiguration") is not None:
         import capo_chime.types.events_configuration
 
         out["events_configuration"] = (
-            capo_chime.types.events_configuration.deserialize_json(
+            capo_chime.types.events_configuration._deserialize_json(
                 data["EventsConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PutEventsConfigurationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: PutEventsConfigurationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "events_configuration" in value:
         import capo_chime.types.events_configuration
 
         out["events_configuration"] = (
-            capo_chime.types.events_configuration.redact_sensitive(
+            capo_chime.types.events_configuration._redact_sensitive(
                 value["events_configuration"]
             )
         )

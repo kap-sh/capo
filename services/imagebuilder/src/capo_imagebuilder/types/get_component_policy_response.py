@@ -19,7 +19,7 @@ class GetComponentPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetComponentPolicyResponse:
+def _deserialize_json(data: dict) -> GetComponentPolicyResponse:
     out: GetComponentPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:
         out["request_id"] = data["requestId"]

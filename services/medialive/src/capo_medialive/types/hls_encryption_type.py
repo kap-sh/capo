@@ -10,9 +10,9 @@ HlsEncryptionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsEncryptionType) -> str:
+def _serialize_json(value: HlsEncryptionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsEncryptionType:
+def _deserialize_json(data: str) -> HlsEncryptionType:
     return cast(HlsEncryptionType, data)

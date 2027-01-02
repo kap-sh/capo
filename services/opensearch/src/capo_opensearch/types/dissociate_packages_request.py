@@ -16,11 +16,11 @@ class DissociatePackagesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DissociatePackagesRequest) -> dict:
+def _serialize_json(value: DissociatePackagesRequest) -> dict:
     out: dict = {}
     import capo_opensearch.types.package_id_list
 
-    out["PackageList"] = capo_opensearch.types.package_id_list.serialize_json(
+    out["PackageList"] = capo_opensearch.types.package_id_list._serialize_json(
         value["package_list"]
     )
     out["DomainName"] = value["domain_name"]

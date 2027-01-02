@@ -35,7 +35,7 @@ class UpdateComponentConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateComponentConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateComponentConfigurationRequest) -> dict:
     out: dict = {}
     out["ResourceGroupName"] = value["resource_group_name"]
     out["ComponentName"] = value["component_name"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: UpdateComponentConfigurationRequest) -> dict:
     if "tier" in value:
         import capo_application_insights.types.tier
 
-        out["Tier"] = capo_application_insights.types.tier.serialize_aws_json_1_1(
+        out["Tier"] = capo_application_insights.types.tier._serialize_aws_json_1_1(
             value["tier"]
         )
     if "component_configuration" in value:
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: UpdateComponentConfigurationRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateComponentConfigurationRequest) -> dict:
+def _serialize_cbor(value: UpdateComponentConfigurationRequest) -> dict:
     out: dict = {}
     out["ResourceGroupName"] = value["resource_group_name"]
     out["ComponentName"] = value["component_name"]
@@ -64,7 +64,9 @@ def serialize_cbor(value: UpdateComponentConfigurationRequest) -> dict:
     if "tier" in value:
         import capo_application_insights.types.tier
 
-        out["Tier"] = capo_application_insights.types.tier.serialize_cbor(value["tier"])
+        out["Tier"] = capo_application_insights.types.tier._serialize_cbor(
+            value["tier"]
+        )
     if "component_configuration" in value:
         out["ComponentConfiguration"] = value["component_configuration"]
     if "auto_config_enabled" in value:

@@ -15,7 +15,7 @@ class SampleTrainingSessionWithResponseStreamOutput(TypedDict, closed=True):
     """<p>The streaming inference response from the model, delivered as a series of chunks.</p>"""
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: SampleTrainingSessionWithResponseStreamOutput,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

@@ -28,7 +28,7 @@ class ListRealtimeContactAnalysisSegmentsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRealtimeContactAnalysisSegmentsRequest) -> dict:
+def _serialize_json(value: ListRealtimeContactAnalysisSegmentsRequest) -> dict:
     out: dict = {}
     if "instance_id" in value:
         out["InstanceId"] = value["instance_id"]
@@ -42,7 +42,7 @@ def serialize_json(value: ListRealtimeContactAnalysisSegmentsRequest) -> dict:
         import capo_connect_contact_lens.types.real_time_contact_analysis_segments_filter
 
         out["ListFilter"] = (
-            capo_connect_contact_lens.types.real_time_contact_analysis_segments_filter.serialize_json(
+            capo_connect_contact_lens.types.real_time_contact_analysis_segments_filter._serialize_json(
                 value["list_filter"]
             )
         )

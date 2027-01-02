@@ -15,24 +15,24 @@ class RestoreDBClusterFromS3Result(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RestoreDBClusterFromS3Result:
+def _deserialize_query(el: Element) -> RestoreDBClusterFromS3Result:
     out: RestoreDBClusterFromS3Result = {}  # type: ignore[typeddict-item]
     child_db_cluster = el.find("DBCluster")
     if child_db_cluster is not None:
         import capo_rds.types.db_cluster
 
-        out["db_cluster"] = capo_rds.types.db_cluster.deserialize_query(
+        out["db_cluster"] = capo_rds.types.db_cluster._deserialize_query(
             child_db_cluster
         )
     return out
 
 
-def redact_sensitive(value: RestoreDBClusterFromS3Result) -> dict[str, Any]:
+def _redact_sensitive(value: RestoreDBClusterFromS3Result) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "db_cluster" in value:
         import capo_rds.types.db_cluster
 
-        out["db_cluster"] = capo_rds.types.db_cluster.redact_sensitive(
+        out["db_cluster"] = capo_rds.types.db_cluster._redact_sensitive(
             value["db_cluster"]
         )
     return out

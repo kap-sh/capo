@@ -26,13 +26,13 @@ class DeleteAgentRuntimeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteAgentRuntimeResponse:
+def _deserialize_json(data: dict) -> DeleteAgentRuntimeResponse:
     out: DeleteAgentRuntimeResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_bedrock_agentcore_control.types.agent_runtime_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.agent_runtime_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.agent_runtime_status._deserialize_json(
                 data["status"]
             )
         )

@@ -11,6 +11,6 @@ class ListSharedDNSViewsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSharedDNSViewsInput) -> dict:
+def _serialize_json(value: ListSharedDNSViewsInput) -> dict:
     out: dict = {}
     return out

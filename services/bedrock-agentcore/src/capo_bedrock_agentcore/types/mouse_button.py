@@ -11,5 +11,5 @@ MouseButton: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MouseButton) -> str:
+def _serialize_json(value: MouseButton) -> str:
     return value

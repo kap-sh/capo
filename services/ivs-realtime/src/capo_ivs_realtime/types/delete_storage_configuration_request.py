@@ -14,7 +14,7 @@ class DeleteStorageConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteStorageConfigurationRequest) -> dict:
+def _serialize_json(value: DeleteStorageConfigurationRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     return out

@@ -19,11 +19,11 @@ class TrafficSplitRequestOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrafficSplitRequestOptions) -> dict:
+def _serialize_json(value: TrafficSplitRequestOptions) -> dict:
     out: dict = {}
     import capo_elasticsearch_service.types.traffic_strategy
 
-    out["Strategy"] = capo_elasticsearch_service.types.traffic_strategy.serialize_json(
+    out["Strategy"] = capo_elasticsearch_service.types.traffic_strategy._serialize_json(
         value["strategy"]
     )
     out["CloneReadTrafficPercent"] = value.get("clone_read_traffic_percent", 0)

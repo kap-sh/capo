@@ -37,14 +37,14 @@ class CreateThreatIntelSetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateThreatIntelSetRequest) -> dict:
+def _serialize_json(value: CreateThreatIntelSetRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     if "format" in value:
         import capo_guardduty.types.threat_intel_set_format
 
-        out["format"] = capo_guardduty.types.threat_intel_set_format.serialize_json(
+        out["format"] = capo_guardduty.types.threat_intel_set_format._serialize_json(
             value["format"]
         )
     if "location" in value:
@@ -56,7 +56,7 @@ def serialize_json(value: CreateThreatIntelSetRequest) -> dict:
     if "tags" in value:
         import capo_guardduty.types.tag_map
 
-        out["tags"] = capo_guardduty.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_guardduty.types.tag_map._serialize_json(value["tags"])
     if "expected_bucket_owner" in value:
         out["expectedBucketOwner"] = value["expected_bucket_owner"]
     return out

@@ -14,7 +14,7 @@ class ConfluentPublicRegistryConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConfluentPublicRegistryConfiguration) -> dict:
+def _serialize_cbor(value: ConfluentPublicRegistryConfiguration) -> dict:
     out: dict = {}
     out["ConnectionArn"] = value["connection_arn"]
     return out

@@ -21,12 +21,12 @@ class ManagedAgentStateChange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedAgentStateChange) -> dict:
+def _serialize_aws_json_1_1(value: ManagedAgentStateChange) -> dict:
     out: dict = {}
     out["containerName"] = value["container_name"]
     import capo_ecs.types.managed_agent_name
 
-    out["managedAgentName"] = capo_ecs.types.managed_agent_name.serialize_aws_json_1_1(
+    out["managedAgentName"] = capo_ecs.types.managed_agent_name._serialize_aws_json_1_1(
         value["managed_agent_name"]
     )
     out["status"] = value["status"]

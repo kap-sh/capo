@@ -30,7 +30,7 @@ class ListBusinessPlanAssociationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListBusinessPlanAssociationsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListBusinessPlanAssociationsRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     if "max_results" in value:

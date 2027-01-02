@@ -18,14 +18,14 @@ class DeleteServerlessCacheSnapshotResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeleteServerlessCacheSnapshotResponse:
+def _deserialize_query(el: Element) -> DeleteServerlessCacheSnapshotResponse:
     out: DeleteServerlessCacheSnapshotResponse = {}  # type: ignore[typeddict-item]
     child_serverless_cache_snapshot = el.find("ServerlessCacheSnapshot")
     if child_serverless_cache_snapshot is not None:
         import capo_elasticache.types.serverless_cache_snapshot
 
         out["serverless_cache_snapshot"] = (
-            capo_elasticache.types.serverless_cache_snapshot.deserialize_query(
+            capo_elasticache.types.serverless_cache_snapshot._deserialize_query(
                 child_serverless_cache_snapshot
             )
         )

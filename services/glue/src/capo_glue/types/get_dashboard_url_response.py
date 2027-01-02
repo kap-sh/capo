@@ -14,7 +14,7 @@ class GetDashboardUrlResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDashboardUrlResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetDashboardUrlResponse:
     out: GetDashboardUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:
         out["url"] = data["Url"]
@@ -23,7 +23,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDashboardUrlResponse:
     return out
 
 
-def redact_sensitive(value: GetDashboardUrlResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetDashboardUrlResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "url" in value:
         out["url"] = "*** Sensitive Data Redacted ***"

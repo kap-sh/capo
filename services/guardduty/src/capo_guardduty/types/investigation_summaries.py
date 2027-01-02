@@ -11,12 +11,12 @@ InvestigationSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InvestigationSummaries:
+def _deserialize_json(data: list) -> InvestigationSummaries:
     import capo_guardduty.types.investigation_summary
 
     out: InvestigationSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.investigation_summary.deserialize_json(item))
+        out.append(capo_guardduty.types.investigation_summary._deserialize_json(item))
     return out

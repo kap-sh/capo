@@ -29,7 +29,7 @@ class FieldSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FieldSummary:
+def _deserialize_json(data: dict) -> FieldSummary:
     out: FieldSummary = {}  # type: ignore[typeddict-item]
     if data.get("fieldId") is not None:
         out["field_id"] = data["fieldId"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> FieldSummary:
     if data.get("attributes") is not None:
         import capo_connectcases.types.field_attributes
 
-        out["attributes"] = capo_connectcases.types.field_attributes.deserialize_json(
+        out["attributes"] = capo_connectcases.types.field_attributes._deserialize_json(
             data["attributes"]
         )
     return out

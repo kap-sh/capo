@@ -97,7 +97,7 @@ class StartRunRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartRunRequest) -> dict:
+def _serialize_json(value: StartRunRequest) -> dict:
     out: dict = {}
     if "workflow_id" in value:
         out["workflowId"] = value["workflow_id"]
@@ -126,7 +126,7 @@ def serialize_json(value: StartRunRequest) -> dict:
     if "tags" in value:
         import capo_omics.types.tag_map
 
-        out["tags"] = capo_omics.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_omics.types.tag_map._serialize_json(value["tags"])
     out["requestId"] = value["request_id"]
     if "retention_mode" in value:
         out["retentionMode"] = value["retention_mode"]

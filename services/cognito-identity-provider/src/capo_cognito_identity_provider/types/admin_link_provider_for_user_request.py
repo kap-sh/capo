@@ -19,20 +19,20 @@ class AdminLinkProviderForUserRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdminLinkProviderForUserRequest) -> dict:
+def _serialize_aws_json_1_1(value: AdminLinkProviderForUserRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     import capo_cognito_identity_provider.types.provider_user_identifier_type
 
     out["DestinationUser"] = (
-        capo_cognito_identity_provider.types.provider_user_identifier_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.provider_user_identifier_type._serialize_aws_json_1_1(
             value["destination_user"]
         )
     )
     import capo_cognito_identity_provider.types.provider_user_identifier_type
 
     out["SourceUser"] = (
-        capo_cognito_identity_provider.types.provider_user_identifier_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.provider_user_identifier_type._serialize_aws_json_1_1(
             value["source_user"]
         )
     )

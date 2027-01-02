@@ -16,14 +16,14 @@ class LinkedAccountDeveloperJwt(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LinkedAccountDeveloperJwt) -> dict:
+def _serialize_json(value: LinkedAccountDeveloperJwt) -> dict:
     out: dict = {}
     out["kid"] = value["kid"]
     out["sub"] = value["sub"]
     return out
 
 
-def deserialize_json(data: dict) -> LinkedAccountDeveloperJwt:
+def _deserialize_json(data: dict) -> LinkedAccountDeveloperJwt:
     out: LinkedAccountDeveloperJwt = {}  # type: ignore[typeddict-item]
     if data.get("kid") is not None:
         out["kid"] = data["kid"]

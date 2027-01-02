@@ -22,7 +22,7 @@ class PlacementStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PlacementStatistics:
+def _deserialize_json(data: dict) -> PlacementStatistics:
     out: PlacementStatistics = {}  # type: ignore[typeddict-item]
     if data.get("InboxPercentage") is not None:
         out["inbox_percentage"] = float(data["InboxPercentage"])

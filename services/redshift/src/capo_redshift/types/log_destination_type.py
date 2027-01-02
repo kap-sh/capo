@@ -12,19 +12,19 @@ LogDestinationType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: LogDestinationType) -> str:
+def _to_query_text(value: LogDestinationType) -> str:
     return value
 
 
-def from_query_text(text: str) -> LogDestinationType:
+def _from_query_text(text: str) -> LogDestinationType:
     return cast(LogDestinationType, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: LogDestinationType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> LogDestinationType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> LogDestinationType:
+    return _from_query_text(el.text or "")

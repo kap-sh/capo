@@ -26,27 +26,27 @@ class ResourceMetricsConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ResourceMetricsConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> ResourceMetricsConfiguration:
     out: ResourceMetricsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]
     if data.get("CreatedAt") is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["created_at"] = capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
+        out["created_at"] = capo_cloudwatch.types.timestamp._deserialize_aws_json_1_0(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["updated_at"] = capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
+        out["updated_at"] = capo_cloudwatch.types.timestamp._deserialize_aws_json_1_0(
             data["UpdatedAt"]
         )
     if data.get("MetricSelections") is not None:
         import capo_cloudwatch.types.resource_metric_selection_list
 
         out["metric_selections"] = (
-            capo_cloudwatch.types.resource_metric_selection_list.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.resource_metric_selection_list._deserialize_aws_json_1_0(
                 data["MetricSelections"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceMetricsConfiguration:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ResourceMetricsConfiguration:
+def _deserialize_query(el: Element) -> ResourceMetricsConfiguration:
     out: ResourceMetricsConfiguration = {}  # type: ignore[typeddict-item]
     child_resource_arn = el.find("ResourceArn")
     if child_resource_arn is not None:
@@ -63,14 +63,14 @@ def deserialize_query(el: Element) -> ResourceMetricsConfiguration:
     if child_created_at is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["created_at"] = capo_cloudwatch.types.timestamp.deserialize_query(
+        out["created_at"] = capo_cloudwatch.types.timestamp._deserialize_query(
             child_created_at
         )
     child_updated_at = el.find("UpdatedAt")
     if child_updated_at is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["updated_at"] = capo_cloudwatch.types.timestamp.deserialize_query(
+        out["updated_at"] = capo_cloudwatch.types.timestamp._deserialize_query(
             child_updated_at
         )
     child_metric_selections = el.find("MetricSelections")
@@ -78,7 +78,7 @@ def deserialize_query(el: Element) -> ResourceMetricsConfiguration:
         import capo_cloudwatch.types.resource_metric_selection_list
 
         out["metric_selections"] = (
-            capo_cloudwatch.types.resource_metric_selection_list.deserialize_query(
+            capo_cloudwatch.types.resource_metric_selection_list._deserialize_query(
                 child_metric_selections
             )
         )
@@ -86,27 +86,27 @@ def deserialize_query(el: Element) -> ResourceMetricsConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ResourceMetricsConfiguration:
+def _deserialize_cbor(data: dict) -> ResourceMetricsConfiguration:
     out: ResourceMetricsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]
     if data.get("CreatedAt") is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["created_at"] = capo_cloudwatch.types.timestamp.deserialize_cbor(
+        out["created_at"] = capo_cloudwatch.types.timestamp._deserialize_cbor(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["updated_at"] = capo_cloudwatch.types.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_cloudwatch.types.timestamp._deserialize_cbor(
             data["UpdatedAt"]
         )
     if data.get("MetricSelections") is not None:
         import capo_cloudwatch.types.resource_metric_selection_list
 
         out["metric_selections"] = (
-            capo_cloudwatch.types.resource_metric_selection_list.deserialize_cbor(
+            capo_cloudwatch.types.resource_metric_selection_list._deserialize_cbor(
                 data["MetricSelections"]
             )
         )

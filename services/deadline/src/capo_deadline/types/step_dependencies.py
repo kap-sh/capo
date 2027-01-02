@@ -9,12 +9,12 @@ StepDependencies: TypeAlias = list["capo_deadline.types.step_dependency.StepDepe
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> StepDependencies:
+def _deserialize_json(data: list) -> StepDependencies:
     import capo_deadline.types.step_dependency
 
     out: StepDependencies = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_deadline.types.step_dependency.deserialize_json(item))
+        out.append(capo_deadline.types.step_dependency._deserialize_json(item))
     return out

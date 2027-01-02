@@ -9,12 +9,12 @@ MultiRegionKeyList: TypeAlias = list["capo_kms.types.multi_region_key.MultiRegio
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> MultiRegionKeyList:
+def _deserialize_aws_json_1_1(data: list) -> MultiRegionKeyList:
     import capo_kms.types.multi_region_key
 
     out: MultiRegionKeyList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_kms.types.multi_region_key.deserialize_aws_json_1_1(item))
+        out.append(capo_kms.types.multi_region_key._deserialize_aws_json_1_1(item))
     return out

@@ -9,21 +9,21 @@ Tags: TypeAlias = list["capo_payment_cryptography.types.tag.Tag"]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Tags) -> list:
+def _serialize_aws_json_1_0(value: Tags) -> list:
     import capo_payment_cryptography.types.tag
 
     out: list = []
     for item in value:
-        out.append(capo_payment_cryptography.types.tag.serialize_aws_json_1_0(item))
+        out.append(capo_payment_cryptography.types.tag._serialize_aws_json_1_0(item))
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> Tags:
+def _deserialize_aws_json_1_0(data: list) -> Tags:
     import capo_payment_cryptography.types.tag
 
     out: Tags = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_payment_cryptography.types.tag.deserialize_aws_json_1_0(item))
+        out.append(capo_payment_cryptography.types.tag._deserialize_aws_json_1_0(item))
     return out

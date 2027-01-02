@@ -27,27 +27,27 @@ class ModifyDocumentPermissionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyDocumentPermissionRequest) -> dict:
+def _serialize_aws_json_1_1(value: ModifyDocumentPermissionRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_ssm.types.document_permission_type
 
     out["PermissionType"] = (
-        capo_ssm.types.document_permission_type.serialize_aws_json_1_1(
+        capo_ssm.types.document_permission_type._serialize_aws_json_1_1(
             value["permission_type"]
         )
     )
     if "account_ids_to_add" in value:
         import capo_ssm.types.account_id_list
 
-        out["AccountIdsToAdd"] = capo_ssm.types.account_id_list.serialize_aws_json_1_1(
+        out["AccountIdsToAdd"] = capo_ssm.types.account_id_list._serialize_aws_json_1_1(
             value["account_ids_to_add"]
         )
     if "account_ids_to_remove" in value:
         import capo_ssm.types.account_id_list
 
         out["AccountIdsToRemove"] = (
-            capo_ssm.types.account_id_list.serialize_aws_json_1_1(
+            capo_ssm.types.account_id_list._serialize_aws_json_1_1(
                 value["account_ids_to_remove"]
             )
         )

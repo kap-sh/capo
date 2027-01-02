@@ -32,7 +32,7 @@ class AgentKnowledgeBase(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentKnowledgeBase:
+def _deserialize_json(data: dict) -> AgentKnowledgeBase:
     out: AgentKnowledgeBase = {}  # type: ignore[typeddict-item]
     if data.get("agentId") is not None:
         out["agent_id"] = data["agentId"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> AgentKnowledgeBase:
     if data.get("createdAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["created_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["created_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> AgentKnowledgeBase:
     if data.get("updatedAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["updated_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> AgentKnowledgeBase:
         import capo_bedrock_agent.types.knowledge_base_state
 
         out["knowledge_base_state"] = (
-            capo_bedrock_agent.types.knowledge_base_state.deserialize_json(
+            capo_bedrock_agent.types.knowledge_base_state._deserialize_json(
                 data["knowledgeBaseState"]
             )
         )

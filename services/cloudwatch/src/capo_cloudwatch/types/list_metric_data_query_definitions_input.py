@@ -19,7 +19,7 @@ class ListMetricDataQueryDefinitionsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListMetricDataQueryDefinitionsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListMetricDataQueryDefinitionsInput) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_0(value: ListMetricDataQueryDefinitionsInput) -> dict:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ListMetricDataQueryDefinitionsInput,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -42,7 +42,7 @@ def serialize_query(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListMetricDataQueryDefinitionsInput) -> dict:
+def _serialize_cbor(value: ListMetricDataQueryDefinitionsInput) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]

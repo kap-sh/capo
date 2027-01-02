@@ -19,13 +19,13 @@ class ListDataLakeExceptionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDataLakeExceptionsResponse:
+def _deserialize_json(data: dict) -> ListDataLakeExceptionsResponse:
     out: ListDataLakeExceptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("exceptions") is not None:
         import capo_securitylake.types.data_lake_exception_list
 
         out["exceptions"] = (
-            capo_securitylake.types.data_lake_exception_list.deserialize_json(
+            capo_securitylake.types.data_lake_exception_list._deserialize_json(
                 data["exceptions"]
             )
         )

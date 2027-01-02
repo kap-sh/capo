@@ -14,12 +14,12 @@ class PreviewPrivacyImpactOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PreviewPrivacyImpactOutput:
+def _deserialize_json(data: dict) -> PreviewPrivacyImpactOutput:
     out: PreviewPrivacyImpactOutput = {}  # type: ignore[typeddict-item]
     if data.get("privacyImpact") is not None:
         import capo_cleanrooms.types.privacy_impact
 
-        out["privacy_impact"] = capo_cleanrooms.types.privacy_impact.deserialize_json(
+        out["privacy_impact"] = capo_cleanrooms.types.privacy_impact._deserialize_json(
             data["privacyImpact"]
         )
     else:

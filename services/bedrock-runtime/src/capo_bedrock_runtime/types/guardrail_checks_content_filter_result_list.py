@@ -11,7 +11,7 @@ GuardrailChecksContentFilterResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GuardrailChecksContentFilterResultList:
+def _deserialize_json(data: list) -> GuardrailChecksContentFilterResultList:
     import capo_bedrock_runtime.types.guardrail_checks_content_filter_result_entry
 
     out: GuardrailChecksContentFilterResultList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> GuardrailChecksContentFilterResultList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_runtime.types.guardrail_checks_content_filter_result_entry.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_checks_content_filter_result_entry._deserialize_json(
                 item
             )
         )

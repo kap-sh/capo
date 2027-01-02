@@ -27,7 +27,7 @@ class DatasetVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DatasetVersionSummary:
+def _deserialize_json(data: dict) -> DatasetVersionSummary:
     out: DatasetVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("datasetVersion") is not None:
         out["dataset_version"] = data["datasetVersion"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> DatasetVersionSummary:
         import capo_bedrock_agentcore_control.types.example_count_by_field
 
         out["example_count_by_field"] = (
-            capo_bedrock_agentcore_control.types.example_count_by_field.deserialize_json(
+            capo_bedrock_agentcore_control.types.example_count_by_field._deserialize_json(
                 data["exampleCountByField"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> DatasetVersionSummary:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )

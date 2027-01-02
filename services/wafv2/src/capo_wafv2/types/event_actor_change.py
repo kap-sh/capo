@@ -33,12 +33,12 @@ class EventActorChange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EventActorChange:
+def _deserialize_aws_json_1_1(data: dict) -> EventActorChange:
     out: EventActorChange = {}  # type: ignore[typeddict-item]
     if data.get("ChangeTime") is not None:
         import capo_wafv2.types.timestamp
 
-        out["change_time"] = capo_wafv2.types.timestamp.deserialize_aws_json_1_1(
+        out["change_time"] = capo_wafv2.types.timestamp._deserialize_aws_json_1_1(
             data["ChangeTime"]
         )
     if data.get("ClientIp") is not None:

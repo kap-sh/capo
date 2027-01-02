@@ -21,7 +21,7 @@ class ListDistributionTenantsByCustomizationResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListDistributionTenantsByCustomizationResult:
+def _deserialize_xml(el: Element) -> ListDistributionTenantsByCustomizationResult:
     out: ListDistributionTenantsByCustomizationResult = {}  # type: ignore[typeddict-item]
     child_next_marker = el.find("NextMarker")
     if child_next_marker is not None:
@@ -31,7 +31,7 @@ def deserialize_xml(el: Element) -> ListDistributionTenantsByCustomizationResult
         import capo_cloudfront.types.distribution_tenant_list
 
         out["distribution_tenant_list"] = (
-            capo_cloudfront.types.distribution_tenant_list.deserialize_xml(
+            capo_cloudfront.types.distribution_tenant_list._deserialize_xml(
                 child_distribution_tenant_list
             )
         )

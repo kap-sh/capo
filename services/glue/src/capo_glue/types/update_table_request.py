@@ -46,7 +46,7 @@ class UpdateTableRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateTableRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateTableRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: UpdateTableRequest) -> dict:
     if "table_input" in value:
         import capo_glue.types.table_input
 
-        out["TableInput"] = capo_glue.types.table_input.serialize_aws_json_1_1(
+        out["TableInput"] = capo_glue.types.table_input._serialize_aws_json_1_1(
             value["table_input"]
         )
     if "skip_archive" in value:
@@ -69,7 +69,7 @@ def serialize_aws_json_1_1(value: UpdateTableRequest) -> dict:
         import capo_glue.types.view_update_action
 
         out["ViewUpdateAction"] = (
-            capo_glue.types.view_update_action.serialize_aws_json_1_1(
+            capo_glue.types.view_update_action._serialize_aws_json_1_1(
                 value["view_update_action"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: UpdateTableRequest) -> dict:
         import capo_glue.types.update_open_table_format_input
 
         out["UpdateOpenTableFormatInput"] = (
-            capo_glue.types.update_open_table_format_input.serialize_aws_json_1_1(
+            capo_glue.types.update_open_table_format_input._serialize_aws_json_1_1(
                 value["update_open_table_format_input"]
             )
         )

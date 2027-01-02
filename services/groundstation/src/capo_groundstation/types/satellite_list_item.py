@@ -30,7 +30,7 @@ class SatelliteListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SatelliteListItem:
+def _deserialize_json(data: dict) -> SatelliteListItem:
     out: SatelliteListItem = {}  # type: ignore[typeddict-item]
     if data.get("satelliteId") is not None:
         out["satellite_id"] = data["satelliteId"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> SatelliteListItem:
         import capo_groundstation.types.ground_station_id_list
 
         out["ground_stations"] = (
-            capo_groundstation.types.ground_station_id_list.deserialize_json(
+            capo_groundstation.types.ground_station_id_list._deserialize_json(
                 data["groundStations"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> SatelliteListItem:
         import capo_groundstation.types.ephemeris_meta_data
 
         out["current_ephemeris"] = (
-            capo_groundstation.types.ephemeris_meta_data.deserialize_json(
+            capo_groundstation.types.ephemeris_meta_data._deserialize_json(
                 data["currentEphemeris"]
             )
         )

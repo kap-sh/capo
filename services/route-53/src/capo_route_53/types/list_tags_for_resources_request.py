@@ -19,12 +19,12 @@ class ListTagsForResourcesRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ListTagsForResourcesRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_route_53.types.tag_resource_id_list
 
-    capo_route_53.types.tag_resource_id_list.serialize_xml(
+    capo_route_53.types.tag_resource_id_list._serialize_xml(
         value["resource_ids"], el, "ResourceIds"
     )

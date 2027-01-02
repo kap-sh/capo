@@ -9,5 +9,5 @@ CliCommands: TypeAlias = list["capo_guardduty.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CliCommands:
+def _deserialize_json(data: list) -> CliCommands:
     return [item for item in data if item is not None]

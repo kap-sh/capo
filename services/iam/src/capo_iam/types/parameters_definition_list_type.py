@@ -13,19 +13,19 @@ parametersDefinitionListType: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> parametersDefinitionListType:
+def _deserialize_query(el: Element) -> parametersDefinitionListType:
     import capo_iam.types.parameter_definition
 
     out: parametersDefinitionListType = []
     for child in el.findall("member"):
-        out.append(capo_iam.types.parameter_definition.deserialize_query(child))
+        out.append(capo_iam.types.parameter_definition._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> parametersDefinitionListType:
+def _deserialize_query_flat(parent: Element, tag: str) -> parametersDefinitionListType:
     import capo_iam.types.parameter_definition
 
     out: parametersDefinitionListType = []
     for child in parent.findall(tag):
-        out.append(capo_iam.types.parameter_definition.deserialize_query(child))
+        out.append(capo_iam.types.parameter_definition._deserialize_query(child))
     return out

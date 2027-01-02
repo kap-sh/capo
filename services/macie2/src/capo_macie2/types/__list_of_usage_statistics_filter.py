@@ -11,10 +11,10 @@ __listOfUsageStatisticsFilter: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfUsageStatisticsFilter) -> list:
+def _serialize_json(value: __listOfUsageStatisticsFilter) -> list:
     import capo_macie2.types.usage_statistics_filter
 
     out: list = []
     for item in value:
-        out.append(capo_macie2.types.usage_statistics_filter.serialize_json(item))
+        out.append(capo_macie2.types.usage_statistics_filter._serialize_json(item))
     return out

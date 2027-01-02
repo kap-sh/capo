@@ -11,21 +11,21 @@ GatewayConnectorList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GatewayConnectorList) -> list:
+def _serialize_aws_json_1_1(value: GatewayConnectorList) -> list:
     import capo_ecs.types.gateway_connector
 
     out: list = []
     for item in value:
-        out.append(capo_ecs.types.gateway_connector.serialize_aws_json_1_1(item))
+        out.append(capo_ecs.types.gateway_connector._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> GatewayConnectorList:
+def _deserialize_aws_json_1_1(data: list) -> GatewayConnectorList:
     import capo_ecs.types.gateway_connector
 
     out: GatewayConnectorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ecs.types.gateway_connector.deserialize_aws_json_1_1(item))
+        out.append(capo_ecs.types.gateway_connector._deserialize_aws_json_1_1(item))
     return out

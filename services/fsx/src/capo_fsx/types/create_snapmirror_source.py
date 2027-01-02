@@ -14,7 +14,7 @@ class CreateSnapmirrorSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSnapmirrorSource) -> dict:
+def _serialize_aws_json_1_1(value: CreateSnapmirrorSource) -> dict:
     out: dict = {}
     if "path" in value:
         out["Path"] = value["path"]

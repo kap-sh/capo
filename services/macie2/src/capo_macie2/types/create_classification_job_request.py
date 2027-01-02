@@ -56,12 +56,12 @@ class CreateClassificationJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateClassificationJobRequest) -> dict:
+def _serialize_json(value: CreateClassificationJobRequest) -> dict:
     out: dict = {}
     if "allow_list_ids" in value:
         import capo_macie2.types.__list_of__string
 
-        out["allowListIds"] = capo_macie2.types.__list_of__string.serialize_json(
+        out["allowListIds"] = capo_macie2.types.__list_of__string._serialize_json(
             value["allow_list_ids"]
         )
     if "client_token" in value:
@@ -70,7 +70,7 @@ def serialize_json(value: CreateClassificationJobRequest) -> dict:
         import capo_macie2.types.__list_of__string
 
         out["customDataIdentifierIds"] = (
-            capo_macie2.types.__list_of__string.serialize_json(
+            capo_macie2.types.__list_of__string._serialize_json(
                 value["custom_data_identifier_ids"]
             )
         )
@@ -81,12 +81,12 @@ def serialize_json(value: CreateClassificationJobRequest) -> dict:
     if "job_type" in value:
         import capo_macie2.types.job_type
 
-        out["jobType"] = capo_macie2.types.job_type.serialize_json(value["job_type"])
+        out["jobType"] = capo_macie2.types.job_type._serialize_json(value["job_type"])
     if "managed_data_identifier_ids" in value:
         import capo_macie2.types.__list_of__string
 
         out["managedDataIdentifierIds"] = (
-            capo_macie2.types.__list_of__string.serialize_json(
+            capo_macie2.types.__list_of__string._serialize_json(
                 value["managed_data_identifier_ids"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_json(value: CreateClassificationJobRequest) -> dict:
         import capo_macie2.types.managed_data_identifier_selector
 
         out["managedDataIdentifierSelector"] = (
-            capo_macie2.types.managed_data_identifier_selector.serialize_json(
+            capo_macie2.types.managed_data_identifier_selector._serialize_json(
                 value["managed_data_identifier_selector"]
             )
         )
@@ -103,7 +103,7 @@ def serialize_json(value: CreateClassificationJobRequest) -> dict:
     if "s3_job_definition" in value:
         import capo_macie2.types.s3_job_definition
 
-        out["s3JobDefinition"] = capo_macie2.types.s3_job_definition.serialize_json(
+        out["s3JobDefinition"] = capo_macie2.types.s3_job_definition._serialize_json(
             value["s3_job_definition"]
         )
     if "sampling_percentage" in value:
@@ -112,12 +112,12 @@ def serialize_json(value: CreateClassificationJobRequest) -> dict:
         import capo_macie2.types.job_schedule_frequency
 
         out["scheduleFrequency"] = (
-            capo_macie2.types.job_schedule_frequency.serialize_json(
+            capo_macie2.types.job_schedule_frequency._serialize_json(
                 value["schedule_frequency"]
             )
         )
     if "tags" in value:
         import capo_macie2.types.tag_map
 
-        out["tags"] = capo_macie2.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_macie2.types.tag_map._serialize_json(value["tags"])
     return out

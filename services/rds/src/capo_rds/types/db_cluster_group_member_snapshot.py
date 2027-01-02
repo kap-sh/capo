@@ -34,7 +34,7 @@ class DBClusterGroupMemberSnapshot(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterGroupMemberSnapshot:
+def _deserialize_query(el: Element) -> DBClusterGroupMemberSnapshot:
     out: DBClusterGroupMemberSnapshot = {}  # type: ignore[typeddict-item]
     child_db_cluster_identifier = el.find("DBClusterIdentifier")
     if child_db_cluster_identifier is not None:
@@ -53,7 +53,7 @@ def deserialize_query(el: Element) -> DBClusterGroupMemberSnapshot:
         import capo_rds.types.storage_encryption_type
 
         out["storage_encryption_type"] = (
-            capo_rds.types.storage_encryption_type.deserialize_query(
+            capo_rds.types.storage_encryption_type._deserialize_query(
                 child_storage_encryption_type
             )
         )

@@ -9,12 +9,12 @@ ConnectorsChecksList: TypeAlias = list["capo_evs.types.connector_check.Connector
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ConnectorsChecksList:
+def _deserialize_aws_json_1_0(data: list) -> ConnectorsChecksList:
     import capo_evs.types.connector_check
 
     out: ConnectorsChecksList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_evs.types.connector_check.deserialize_aws_json_1_0(item))
+        out.append(capo_evs.types.connector_check._deserialize_aws_json_1_0(item))
     return out

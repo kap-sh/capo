@@ -17,7 +17,7 @@ class ListTagSyncTasksFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTagSyncTasksFilter) -> dict:
+def _serialize_json(value: ListTagSyncTasksFilter) -> dict:
     out: dict = {}
     if "group_arn" in value:
         out["GroupArn"] = value["group_arn"]

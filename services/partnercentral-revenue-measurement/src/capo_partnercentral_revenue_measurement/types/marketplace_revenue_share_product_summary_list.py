@@ -11,7 +11,7 @@ MarketplaceRevenueShareProductSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> MarketplaceRevenueShareProductSummaryList:
+def _deserialize_cbor(data: list) -> MarketplaceRevenueShareProductSummaryList:
     import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_summary
 
     out: MarketplaceRevenueShareProductSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_cbor(data: list) -> MarketplaceRevenueShareProductSummaryList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_summary.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_summary._deserialize_cbor(
                 item
             )
         )

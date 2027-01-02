@@ -16,26 +16,26 @@ class CandidateGenerationConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CandidateGenerationConfig) -> dict:
+def _serialize_aws_json_1_1(value: CandidateGenerationConfig) -> dict:
     out: dict = {}
     if "algorithms_config" in value:
         import capo_sagemaker.types.auto_ml_algorithms_config
 
         out["AlgorithmsConfig"] = (
-            capo_sagemaker.types.auto_ml_algorithms_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_algorithms_config._serialize_aws_json_1_1(
                 value["algorithms_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CandidateGenerationConfig:
+def _deserialize_aws_json_1_1(data: dict) -> CandidateGenerationConfig:
     out: CandidateGenerationConfig = {}  # type: ignore[typeddict-item]
     if data.get("AlgorithmsConfig") is not None:
         import capo_sagemaker.types.auto_ml_algorithms_config
 
         out["algorithms_config"] = (
-            capo_sagemaker.types.auto_ml_algorithms_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_algorithms_config._deserialize_aws_json_1_1(
                 data["AlgorithmsConfig"]
             )
         )

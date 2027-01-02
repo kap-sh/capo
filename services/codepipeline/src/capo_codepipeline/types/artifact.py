@@ -20,7 +20,7 @@ class Artifact(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Artifact:
+def _deserialize_aws_json_1_1(data: dict) -> Artifact:
     out: Artifact = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> Artifact:
         import capo_codepipeline.types.artifact_location
 
         out["location"] = (
-            capo_codepipeline.types.artifact_location.deserialize_aws_json_1_1(
+            capo_codepipeline.types.artifact_location._deserialize_aws_json_1_1(
                 data["location"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> Artifact:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Artifact:
+def _deserialize_cbor(data: dict) -> Artifact:
     out: Artifact = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -47,7 +47,7 @@ def deserialize_cbor(data: dict) -> Artifact:
     if data.get("location") is not None:
         import capo_codepipeline.types.artifact_location
 
-        out["location"] = capo_codepipeline.types.artifact_location.deserialize_cbor(
+        out["location"] = capo_codepipeline.types.artifact_location._deserialize_cbor(
             data["location"]
         )
     return out

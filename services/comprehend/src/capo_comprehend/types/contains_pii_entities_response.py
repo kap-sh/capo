@@ -16,13 +16,13 @@ class ContainsPiiEntitiesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ContainsPiiEntitiesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ContainsPiiEntitiesResponse:
     out: ContainsPiiEntitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Labels") is not None:
         import capo_comprehend.types.list_of_entity_labels
 
         out["labels"] = (
-            capo_comprehend.types.list_of_entity_labels.deserialize_aws_json_1_1(
+            capo_comprehend.types.list_of_entity_labels._deserialize_aws_json_1_1(
                 data["Labels"]
             )
         )
@@ -30,12 +30,12 @@ def deserialize_aws_json_1_1(data: dict) -> ContainsPiiEntitiesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ContainsPiiEntitiesResponse:
+def _deserialize_cbor(data: dict) -> ContainsPiiEntitiesResponse:
     out: ContainsPiiEntitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Labels") is not None:
         import capo_comprehend.types.list_of_entity_labels
 
-        out["labels"] = capo_comprehend.types.list_of_entity_labels.deserialize_cbor(
+        out["labels"] = capo_comprehend.types.list_of_entity_labels._deserialize_cbor(
             data["Labels"]
         )
     return out

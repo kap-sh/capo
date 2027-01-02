@@ -21,7 +21,7 @@ class ThirdPartyFirewallFirewallPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ThirdPartyFirewallFirewallPolicy:
+def _deserialize_aws_json_1_1(data: dict) -> ThirdPartyFirewallFirewallPolicy:
     out: ThirdPartyFirewallFirewallPolicy = {}  # type: ignore[typeddict-item]
     if data.get("FirewallPolicyId") is not None:
         out["firewall_policy_id"] = data["FirewallPolicyId"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> ThirdPartyFirewallFirewallPolicy:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ThirdPartyFirewallFirewallPolicy:
+def _deserialize_cbor(data: dict) -> ThirdPartyFirewallFirewallPolicy:
     out: ThirdPartyFirewallFirewallPolicy = {}  # type: ignore[typeddict-item]
     if data.get("FirewallPolicyId") is not None:
         out["firewall_policy_id"] = data["FirewallPolicyId"]

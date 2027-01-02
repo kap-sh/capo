@@ -25,24 +25,24 @@ class CreateSchedulingPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSchedulingPolicyRequest) -> dict:
+def _serialize_json(value: CreateSchedulingPolicyRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     if "quota_share_policy" in value:
         import capo_batch.types.quota_share_policy
 
-        out["quotaSharePolicy"] = capo_batch.types.quota_share_policy.serialize_json(
+        out["quotaSharePolicy"] = capo_batch.types.quota_share_policy._serialize_json(
             value["quota_share_policy"]
         )
     if "fairshare_policy" in value:
         import capo_batch.types.fairshare_policy
 
-        out["fairsharePolicy"] = capo_batch.types.fairshare_policy.serialize_json(
+        out["fairsharePolicy"] = capo_batch.types.fairshare_policy._serialize_json(
             value["fairshare_policy"]
         )
     if "tags" in value:
         import capo_batch.types.tagris_tags_map
 
-        out["tags"] = capo_batch.types.tagris_tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_batch.types.tagris_tags_map._serialize_json(value["tags"])
     return out

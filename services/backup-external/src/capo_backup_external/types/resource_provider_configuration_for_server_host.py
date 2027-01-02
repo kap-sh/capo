@@ -13,13 +13,13 @@ class ResourceProviderConfigurationForServerHost(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceProviderConfigurationForServerHost) -> dict:
+def _serialize_json(value: ResourceProviderConfigurationForServerHost) -> dict:
     out: dict = {}
     out["Endpoint"] = value["endpoint"]
     return out
 
 
-def deserialize_json(data: dict) -> ResourceProviderConfigurationForServerHost:
+def _deserialize_json(data: dict) -> ResourceProviderConfigurationForServerHost:
     out: ResourceProviderConfigurationForServerHost = {}  # type: ignore[typeddict-item]
     if data.get("Endpoint") is not None:
         out["endpoint"] = data["Endpoint"]

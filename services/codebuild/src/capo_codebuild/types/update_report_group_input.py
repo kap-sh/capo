@@ -22,38 +22,38 @@ class UpdateReportGroupInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateReportGroupInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateReportGroupInput) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "export_config" in value:
         import capo_codebuild.types.report_export_config
 
         out["exportConfig"] = (
-            capo_codebuild.types.report_export_config.serialize_aws_json_1_1(
+            capo_codebuild.types.report_export_config._serialize_aws_json_1_1(
                 value["export_config"]
             )
         )
     if "tags" in value:
         import capo_codebuild.types.tag_list
 
-        out["tags"] = capo_codebuild.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_codebuild.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateReportGroupInput) -> dict:
+def _serialize_cbor(value: UpdateReportGroupInput) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "export_config" in value:
         import capo_codebuild.types.report_export_config
 
-        out["exportConfig"] = capo_codebuild.types.report_export_config.serialize_cbor(
+        out["exportConfig"] = capo_codebuild.types.report_export_config._serialize_cbor(
             value["export_config"]
         )
     if "tags" in value:
         import capo_codebuild.types.tag_list
 
-        out["tags"] = capo_codebuild.types.tag_list.serialize_cbor(value["tags"])
+        out["tags"] = capo_codebuild.types.tag_list._serialize_cbor(value["tags"])
     return out

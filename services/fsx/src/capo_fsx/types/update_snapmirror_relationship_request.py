@@ -36,7 +36,7 @@ class UpdateSnapmirrorRelationshipRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateSnapmirrorRelationshipRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateSnapmirrorRelationshipRequest) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: UpdateSnapmirrorRelationshipRequest) -> dict:
         import capo_fsx.types.updatable_snapmirror_relationship_state
 
         out["State"] = (
-            capo_fsx.types.updatable_snapmirror_relationship_state.serialize_aws_json_1_1(
+            capo_fsx.types.updatable_snapmirror_relationship_state._serialize_aws_json_1_1(
                 value["state"]
             )
         )

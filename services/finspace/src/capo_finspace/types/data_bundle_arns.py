@@ -9,5 +9,5 @@ DataBundleArns: TypeAlias = list["capo_finspace.types.data_bundle_arn.DataBundle
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataBundleArns) -> list:
+def _serialize_json(value: DataBundleArns) -> list:
     return list(value)

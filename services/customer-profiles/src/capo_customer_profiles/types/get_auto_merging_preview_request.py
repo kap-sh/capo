@@ -27,17 +27,17 @@ class GetAutoMergingPreviewRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAutoMergingPreviewRequest) -> dict:
+def _serialize_json(value: GetAutoMergingPreviewRequest) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.consolidation
 
-    out["Consolidation"] = capo_customer_profiles.types.consolidation.serialize_json(
+    out["Consolidation"] = capo_customer_profiles.types.consolidation._serialize_json(
         value["consolidation"]
     )
     import capo_customer_profiles.types.conflict_resolution
 
     out["ConflictResolution"] = (
-        capo_customer_profiles.types.conflict_resolution.serialize_json(
+        capo_customer_profiles.types.conflict_resolution._serialize_json(
             value["conflict_resolution"]
         )
     )

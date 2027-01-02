@@ -18,27 +18,27 @@ class ResetServiceSpecificCredentialResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ResetServiceSpecificCredentialResponse:
+def _deserialize_query(el: Element) -> ResetServiceSpecificCredentialResponse:
     out: ResetServiceSpecificCredentialResponse = {}  # type: ignore[typeddict-item]
     child_service_specific_credential = el.find("ServiceSpecificCredential")
     if child_service_specific_credential is not None:
         import capo_iam.types.service_specific_credential
 
         out["service_specific_credential"] = (
-            capo_iam.types.service_specific_credential.deserialize_query(
+            capo_iam.types.service_specific_credential._deserialize_query(
                 child_service_specific_credential
             )
         )
     return out
 
 
-def redact_sensitive(value: ResetServiceSpecificCredentialResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ResetServiceSpecificCredentialResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "service_specific_credential" in value:
         import capo_iam.types.service_specific_credential
 
         out["service_specific_credential"] = (
-            capo_iam.types.service_specific_credential.redact_sensitive(
+            capo_iam.types.service_specific_credential._redact_sensitive(
                 value["service_specific_credential"]
             )
         )

@@ -16,12 +16,12 @@ class ListDatasetsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDatasetsOutput:
+def _deserialize_json(data: dict) -> ListDatasetsOutput:
     out: ListDatasetsOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_connecthealth.types.dataset_summary_list
 
-        out["items"] = capo_connecthealth.types.dataset_summary_list.deserialize_json(
+        out["items"] = capo_connecthealth.types.dataset_summary_list._deserialize_json(
             data["items"]
         )
     else:

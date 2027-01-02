@@ -27,7 +27,7 @@ class DeleteResourceGatewayResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteResourceGatewayResponse:
+def _deserialize_json(data: dict) -> DeleteResourceGatewayResponse:
     out: DeleteResourceGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

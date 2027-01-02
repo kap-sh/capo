@@ -26,13 +26,13 @@ class CategoriesAttributeFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CategoriesAttributeFilter) -> dict:
+def _serialize_json(value: CategoriesAttributeFilter) -> dict:
     out: dict = {}
     if "or_conditions" in value:
         import capo_connect_contact_lens.types.categories_attribute_or_condition_list
 
         out["OrConditions"] = (
-            capo_connect_contact_lens.types.categories_attribute_or_condition_list.serialize_json(
+            capo_connect_contact_lens.types.categories_attribute_or_condition_list._serialize_json(
                 value["or_conditions"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: CategoriesAttributeFilter) -> dict:
         import capo_connect_contact_lens.types.categories_attribute_and_condition
 
         out["AndCondition"] = (
-            capo_connect_contact_lens.types.categories_attribute_and_condition.serialize_json(
+            capo_connect_contact_lens.types.categories_attribute_and_condition._serialize_json(
                 value["and_condition"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: CategoriesAttributeFilter) -> dict:
         import capo_connect_contact_lens.types.tag_condition
 
         out["TagCondition"] = (
-            capo_connect_contact_lens.types.tag_condition.serialize_json(
+            capo_connect_contact_lens.types.tag_condition._serialize_json(
                 value["tag_condition"]
             )
         )

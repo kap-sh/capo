@@ -14,13 +14,13 @@ class S3StorageConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3StorageConfiguration) -> dict:
+def _serialize_json(value: S3StorageConfiguration) -> dict:
     out: dict = {}
     out["bucketName"] = value["bucket_name"]
     return out
 
 
-def deserialize_json(data: dict) -> S3StorageConfiguration:
+def _deserialize_json(data: dict) -> S3StorageConfiguration:
     out: S3StorageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("bucketName") is not None:
         out["bucket_name"] = data["bucketName"]

@@ -14,7 +14,7 @@ class AgenticRetrieveWarning(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AgenticRetrieveWarning:
+def _deserialize_cbor(data: dict) -> AgenticRetrieveWarning:
     out: AgenticRetrieveWarning = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -23,7 +23,7 @@ def deserialize_cbor(data: dict) -> AgenticRetrieveWarning:
     return out
 
 
-def redact_sensitive(value: AgenticRetrieveWarning) -> dict[str, Any]:
+def _redact_sensitive(value: AgenticRetrieveWarning) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:
         out["message"] = "*** Sensitive Data Redacted ***"

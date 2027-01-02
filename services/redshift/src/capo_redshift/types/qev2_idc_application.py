@@ -35,7 +35,7 @@ class Qev2IdcApplication(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Qev2IdcApplication:
+def _deserialize_query(el: Element) -> Qev2IdcApplication:
     out: Qev2IdcApplication = {}  # type: ignore[typeddict-item]
     child_idc_instance_arn = el.find("IdcInstanceArn")
     if child_idc_instance_arn is not None:
@@ -63,5 +63,5 @@ def deserialize_query(el: Element) -> Qev2IdcApplication:
     if child_tags is not None:
         import capo_redshift.types.tag_list
 
-        out["tags"] = capo_redshift.types.tag_list.deserialize_query(child_tags)
+        out["tags"] = capo_redshift.types.tag_list._deserialize_query(child_tags)
     return out

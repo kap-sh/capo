@@ -14,7 +14,7 @@ class Secret(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Secret:
+def _deserialize_json(data: dict) -> Secret:
     out: Secret = {}  # type: ignore[typeddict-item]
     if data.get("secretArn") is not None:
         out["secret_arn"] = data["secretArn"]

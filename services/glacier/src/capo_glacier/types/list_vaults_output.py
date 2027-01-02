@@ -17,12 +17,12 @@ class ListVaultsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListVaultsOutput:
+def _deserialize_json(data: dict) -> ListVaultsOutput:
     out: ListVaultsOutput = {}  # type: ignore[typeddict-item]
     if data.get("VaultList") is not None:
         import capo_glacier.types.vault_list
 
-        out["vault_list"] = capo_glacier.types.vault_list.deserialize_json(
+        out["vault_list"] = capo_glacier.types.vault_list._deserialize_json(
             data["VaultList"]
         )
     if data.get("Marker") is not None:

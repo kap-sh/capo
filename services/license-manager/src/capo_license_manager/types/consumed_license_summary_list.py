@@ -11,7 +11,7 @@ ConsumedLicenseSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ConsumedLicenseSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> ConsumedLicenseSummaryList:
     import capo_license_manager.types.consumed_license_summary
 
     out: ConsumedLicenseSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ConsumedLicenseSummaryList:
         if item is None:
             continue
         out.append(
-            capo_license_manager.types.consumed_license_summary.deserialize_aws_json_1_1(
+            capo_license_manager.types.consumed_license_summary._deserialize_aws_json_1_1(
                 item
             )
         )

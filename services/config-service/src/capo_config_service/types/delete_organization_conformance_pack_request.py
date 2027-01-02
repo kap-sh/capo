@@ -14,7 +14,7 @@ class DeleteOrganizationConformancePackRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteOrganizationConformancePackRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteOrganizationConformancePackRequest) -> dict:
     out: dict = {}
     out["OrganizationConformancePackName"] = value["organization_conformance_pack_name"]
     return out

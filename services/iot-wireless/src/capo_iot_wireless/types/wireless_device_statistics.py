@@ -59,7 +59,7 @@ class WirelessDeviceStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WirelessDeviceStatistics:
+def _deserialize_json(data: dict) -> WirelessDeviceStatistics:
     out: WirelessDeviceStatistics = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> WirelessDeviceStatistics:
     if data.get("Type") is not None:
         import capo_iot_wireless.types.wireless_device_type
 
-        out["type"] = capo_iot_wireless.types.wireless_device_type.deserialize_json(
+        out["type"] = capo_iot_wireless.types.wireless_device_type._deserialize_json(
             data["Type"]
         )
     if data.get("Name") is not None:
@@ -81,21 +81,23 @@ def deserialize_json(data: dict) -> WirelessDeviceStatistics:
         import capo_iot_wireless.types.lo_ra_wan_list_device
 
         out["lo_ra_wan"] = (
-            capo_iot_wireless.types.lo_ra_wan_list_device.deserialize_json(
+            capo_iot_wireless.types.lo_ra_wan_list_device._deserialize_json(
                 data["LoRaWAN"]
             )
         )
     if data.get("Sidewalk") is not None:
         import capo_iot_wireless.types.sidewalk_list_device
 
-        out["sidewalk"] = capo_iot_wireless.types.sidewalk_list_device.deserialize_json(
-            data["Sidewalk"]
+        out["sidewalk"] = (
+            capo_iot_wireless.types.sidewalk_list_device._deserialize_json(
+                data["Sidewalk"]
+            )
         )
     if data.get("FuotaDeviceStatus") is not None:
         import capo_iot_wireless.types.fuota_device_status
 
         out["fuota_device_status"] = (
-            capo_iot_wireless.types.fuota_device_status.deserialize_json(
+            capo_iot_wireless.types.fuota_device_status._deserialize_json(
                 data["FuotaDeviceStatus"]
             )
         )
@@ -107,7 +109,7 @@ def deserialize_json(data: dict) -> WirelessDeviceStatistics:
         import capo_iot_wireless.types.positioning_config_status
 
         out["positioning"] = (
-            capo_iot_wireless.types.positioning_config_status.deserialize_json(
+            capo_iot_wireless.types.positioning_config_status._deserialize_json(
                 data["Positioning"]
             )
         )

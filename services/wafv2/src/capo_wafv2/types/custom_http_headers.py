@@ -11,21 +11,21 @@ CustomHTTPHeaders: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomHTTPHeaders) -> list:
+def _serialize_aws_json_1_1(value: CustomHTTPHeaders) -> list:
     import capo_wafv2.types.custom_http_header
 
     out: list = []
     for item in value:
-        out.append(capo_wafv2.types.custom_http_header.serialize_aws_json_1_1(item))
+        out.append(capo_wafv2.types.custom_http_header._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> CustomHTTPHeaders:
+def _deserialize_aws_json_1_1(data: list) -> CustomHTTPHeaders:
     import capo_wafv2.types.custom_http_header
 
     out: CustomHTTPHeaders = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wafv2.types.custom_http_header.deserialize_aws_json_1_1(item))
+        out.append(capo_wafv2.types.custom_http_header._deserialize_aws_json_1_1(item))
     return out

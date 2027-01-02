@@ -23,7 +23,7 @@ class RebootReplicationInstanceMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RebootReplicationInstanceMessage) -> dict:
+def _serialize_aws_json_1_1(value: RebootReplicationInstanceMessage) -> dict:
     out: dict = {}
     out["ReplicationInstanceArn"] = value["replication_instance_arn"]
     if "force_failover" in value:

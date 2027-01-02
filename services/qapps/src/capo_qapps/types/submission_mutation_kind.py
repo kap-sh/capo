@@ -10,5 +10,5 @@ SubmissionMutationKind: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubmissionMutationKind) -> str:
+def _serialize_json(value: SubmissionMutationKind) -> str:
     return value

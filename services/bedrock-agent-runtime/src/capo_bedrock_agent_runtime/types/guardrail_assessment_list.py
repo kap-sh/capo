@@ -11,7 +11,7 @@ GuardrailAssessmentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GuardrailAssessmentList:
+def _deserialize_json(data: list) -> GuardrailAssessmentList:
     import capo_bedrock_agent_runtime.types.guardrail_assessment
 
     out: GuardrailAssessmentList = []
@@ -19,10 +19,12 @@ def deserialize_json(data: list) -> GuardrailAssessmentList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.guardrail_assessment.deserialize_json(item)
+            capo_bedrock_agent_runtime.types.guardrail_assessment._deserialize_json(
+                item
+            )
         )
     return out
 
 
-def redact_sensitive(value: GuardrailAssessmentList) -> list[Any]:
+def _redact_sensitive(value: GuardrailAssessmentList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

@@ -23,7 +23,7 @@ class CertificateValidationRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CertificateValidationRecord:
+def _deserialize_aws_json_1_0(data: dict) -> CertificateValidationRecord:
     out: CertificateValidationRecord = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> CertificateValidationRecord:
         import capo_apprunner.types.certificate_validation_record_status
 
         out["status"] = (
-            capo_apprunner.types.certificate_validation_record_status.deserialize_aws_json_1_0(
+            capo_apprunner.types.certificate_validation_record_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )

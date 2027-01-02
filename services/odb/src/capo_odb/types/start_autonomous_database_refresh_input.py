@@ -18,7 +18,7 @@ class StartAutonomousDatabaseRefreshInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartAutonomousDatabaseRefreshInput) -> dict:
+def _serialize_aws_json_1_0(value: StartAutonomousDatabaseRefreshInput) -> dict:
     out: dict = {}
     out["autonomousDatabaseId"] = value["autonomous_database_id"]
     if "time_of_refresh_cutoff" in value:

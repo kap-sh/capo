@@ -11,7 +11,7 @@ SMBLdapsCertificateInfoList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SMBLdapsCertificateInfoList:
+def _deserialize_aws_json_1_1(data: list) -> SMBLdapsCertificateInfoList:
     import capo_storage_gateway.types.smb_ldaps_certificate_info
 
     out: SMBLdapsCertificateInfoList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> SMBLdapsCertificateInfoList:
         if item is None:
             continue
         out.append(
-            capo_storage_gateway.types.smb_ldaps_certificate_info.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.smb_ldaps_certificate_info._deserialize_aws_json_1_1(
                 item
             )
         )

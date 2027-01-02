@@ -40,7 +40,7 @@ class MetricMetadata(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> MetricMetadata:
+def _deserialize_cbor(data: dict) -> MetricMetadata:
     out: MetricMetadata = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -52,21 +52,21 @@ def deserialize_cbor(data: dict) -> MetricMetadata:
         import capo_cloudwatchomni.types.metadata_attribute_map
 
         out["attributes"] = (
-            capo_cloudwatchomni.types.metadata_attribute_map.deserialize_cbor(
+            capo_cloudwatchomni.types.metadata_attribute_map._deserialize_cbor(
                 data["attributes"]
             )
         )
     if data.get("semantics") is not None:
         import capo_cloudwatchomni.types.metric_semantics
 
-        out["semantics"] = capo_cloudwatchomni.types.metric_semantics.deserialize_cbor(
+        out["semantics"] = capo_cloudwatchomni.types.metric_semantics._deserialize_cbor(
             data["semantics"]
         )
     if data.get("aggregationTemporality") is not None:
         import capo_cloudwatchomni.types.metric_aggregation_temporality
 
         out["aggregation_temporality"] = (
-            capo_cloudwatchomni.types.metric_aggregation_temporality.deserialize_cbor(
+            capo_cloudwatchomni.types.metric_aggregation_temporality._deserialize_cbor(
                 data["aggregationTemporality"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_cbor(data: dict) -> MetricMetadata:
         import capo_cloudwatchomni.types.metric_monotonicity
 
         out["monotonicity"] = (
-            capo_cloudwatchomni.types.metric_monotonicity.deserialize_cbor(
+            capo_cloudwatchomni.types.metric_monotonicity._deserialize_cbor(
                 data["monotonicity"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_cbor(data: dict) -> MetricMetadata:
         import capo_cloudwatchomni.types.metric_operation_list
 
         out["operations"] = (
-            capo_cloudwatchomni.types.metric_operation_list.deserialize_cbor(
+            capo_cloudwatchomni.types.metric_operation_list._deserialize_cbor(
                 data["operations"]
             )
         )

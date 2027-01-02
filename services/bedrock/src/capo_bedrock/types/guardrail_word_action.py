@@ -9,9 +9,9 @@ GuardrailWordAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailWordAction) -> str:
+def _serialize_json(value: GuardrailWordAction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GuardrailWordAction:
+def _deserialize_json(data: str) -> GuardrailWordAction:
     return cast(GuardrailWordAction, data)

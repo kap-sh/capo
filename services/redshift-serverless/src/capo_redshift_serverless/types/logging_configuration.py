@@ -41,13 +41,13 @@ class LoggingConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LoggingConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: LoggingConfiguration) -> dict:
     out: dict = {}
     if "log_exports" in value:
         import capo_redshift_serverless.types.log_export_list
 
         out["logExports"] = (
-            capo_redshift_serverless.types.log_export_list.serialize_aws_json_1_1(
+            capo_redshift_serverless.types.log_export_list._serialize_aws_json_1_1(
                 value["log_exports"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: LoggingConfiguration) -> dict:
         import capo_redshift_serverless.types.s3_table_name_list
 
         out["s3TableNames"] = (
-            capo_redshift_serverless.types.s3_table_name_list.serialize_aws_json_1_1(
+            capo_redshift_serverless.types.s3_table_name_list._serialize_aws_json_1_1(
                 value["s3_table_names"]
             )
         )

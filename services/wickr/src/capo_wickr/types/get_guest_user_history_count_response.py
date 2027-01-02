@@ -14,13 +14,13 @@ class GetGuestUserHistoryCountResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetGuestUserHistoryCountResponse:
+def _deserialize_json(data: dict) -> GetGuestUserHistoryCountResponse:
     out: GetGuestUserHistoryCountResponse = {}  # type: ignore[typeddict-item]
     if data.get("history") is not None:
         import capo_wickr.types.guest_user_history_count_list
 
         out["history"] = (
-            capo_wickr.types.guest_user_history_count_list.deserialize_json(
+            capo_wickr.types.guest_user_history_count_list._deserialize_json(
                 data["history"]
             )
         )

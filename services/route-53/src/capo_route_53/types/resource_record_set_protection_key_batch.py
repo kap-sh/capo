@@ -13,25 +13,25 @@ ResourceRecordSetProtectionKeyBatch: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ResourceRecordSetProtectionKeyBatch, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     for item in value:
         import capo_route_53.types.resource_record_set_protection_key
 
-        capo_route_53.types.resource_record_set_protection_key.serialize_xml(
+        capo_route_53.types.resource_record_set_protection_key._serialize_xml(
             item, el, "ResourceRecordSetProtectionKey"
         )
 
 
-def serialize_xml_flat(
+def _serialize_xml_flat(
     value: ResourceRecordSetProtectionKeyBatch, parent: Element, tag: str
 ) -> None:
     """Variant for parents with ``@xmlFlattened`` on the referencing member. Items go directly under ``parent``."""
     for item in value:
         import capo_route_53.types.resource_record_set_protection_key
 
-        capo_route_53.types.resource_record_set_protection_key.serialize_xml(
+        capo_route_53.types.resource_record_set_protection_key._serialize_xml(
             item, parent, tag
         )

@@ -15,7 +15,7 @@ class GetObjectTorrentOutput(TypedDict, closed=True):
     request_charged: NotRequired["capo_s3.types.request_charged.RequestCharged"]
 
 
-def redact_sensitive(value: GetObjectTorrentOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetObjectTorrentOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Streaming Data Redacted ***"

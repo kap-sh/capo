@@ -29,7 +29,7 @@ class MetricTransformation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetricTransformation) -> dict:
+def _serialize_aws_json_1_1(value: MetricTransformation) -> dict:
     out: dict = {}
     out["metricName"] = value["metric_name"]
     out["metricNamespace"] = value["metric_namespace"]
@@ -48,20 +48,20 @@ def serialize_aws_json_1_1(value: MetricTransformation) -> dict:
         import capo_cloudwatch_logs.types.dimensions
 
         out["dimensions"] = (
-            capo_cloudwatch_logs.types.dimensions.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.dimensions._serialize_aws_json_1_1(
                 value["dimensions"]
             )
         )
     if "unit" in value:
         import capo_cloudwatch_logs.types.standard_unit
 
-        out["unit"] = capo_cloudwatch_logs.types.standard_unit.serialize_aws_json_1_1(
+        out["unit"] = capo_cloudwatch_logs.types.standard_unit._serialize_aws_json_1_1(
             value["unit"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MetricTransformation:
+def _deserialize_aws_json_1_1(data: dict) -> MetricTransformation:
     out: MetricTransformation = {}  # type: ignore[typeddict-item]
     if data.get("metricName") is not None:
         out["metric_name"] = data["metricName"]
@@ -81,14 +81,16 @@ def deserialize_aws_json_1_1(data: dict) -> MetricTransformation:
         import capo_cloudwatch_logs.types.dimensions
 
         out["dimensions"] = (
-            capo_cloudwatch_logs.types.dimensions.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.dimensions._deserialize_aws_json_1_1(
                 data["dimensions"]
             )
         )
     if data.get("unit") is not None:
         import capo_cloudwatch_logs.types.standard_unit
 
-        out["unit"] = capo_cloudwatch_logs.types.standard_unit.deserialize_aws_json_1_1(
-            data["unit"]
+        out["unit"] = (
+            capo_cloudwatch_logs.types.standard_unit._deserialize_aws_json_1_1(
+                data["unit"]
+            )
         )
     return out

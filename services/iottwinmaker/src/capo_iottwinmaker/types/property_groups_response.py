@@ -13,14 +13,14 @@ PropertyGroupsResponse: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PropertyGroupsResponse:
+def _deserialize_json(data: dict) -> PropertyGroupsResponse:
     out: PropertyGroupsResponse = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_iottwinmaker.types.property_group_response
 
-        out[key] = capo_iottwinmaker.types.property_group_response.deserialize_json(
+        out[key] = capo_iottwinmaker.types.property_group_response._deserialize_json(
             value
         )
     return out

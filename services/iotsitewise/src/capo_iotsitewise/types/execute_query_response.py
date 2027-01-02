@@ -22,18 +22,18 @@ class ExecuteQueryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExecuteQueryResponse:
+def _deserialize_json(data: dict) -> ExecuteQueryResponse:
     out: ExecuteQueryResponse = {}  # type: ignore[typeddict-item]
     if data.get("columns") is not None:
         import capo_iotsitewise.types.columns_list
 
-        out["columns"] = capo_iotsitewise.types.columns_list.deserialize_json(
+        out["columns"] = capo_iotsitewise.types.columns_list._deserialize_json(
             data["columns"]
         )
     if data.get("rows") is not None:
         import capo_iotsitewise.types.rows
 
-        out["rows"] = capo_iotsitewise.types.rows.deserialize_json(data["rows"])
+        out["rows"] = capo_iotsitewise.types.rows._deserialize_json(data["rows"])
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     return out

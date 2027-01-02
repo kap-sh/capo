@@ -29,15 +29,17 @@ class ManagedTargetGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ManagedTargetGroup:
+def _deserialize_aws_json_1_1(data: dict) -> ManagedTargetGroup:
     out: ManagedTargetGroup = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("status") is not None:
         import capo_ecs.types.managed_resource_status
 
-        out["status"] = capo_ecs.types.managed_resource_status.deserialize_aws_json_1_1(
-            data["status"]
+        out["status"] = (
+            capo_ecs.types.managed_resource_status._deserialize_aws_json_1_1(
+                data["status"]
+            )
         )
     else:
         import typing
@@ -50,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedTargetGroup:
     if data.get("updatedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["updated_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["updatedAt"]
         )
     else:

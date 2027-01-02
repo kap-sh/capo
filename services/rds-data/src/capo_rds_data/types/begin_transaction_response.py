@@ -14,7 +14,7 @@ class BeginTransactionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BeginTransactionResponse:
+def _deserialize_json(data: dict) -> BeginTransactionResponse:
     out: BeginTransactionResponse = {}  # type: ignore[typeddict-item]
     if data.get("transactionId") is not None:
         out["transaction_id"] = data["transactionId"]

@@ -9,12 +9,12 @@ GoalList: TypeAlias = list["capo_devops_agent.types.goal.Goal"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GoalList:
+def _deserialize_json(data: list) -> GoalList:
     import capo_devops_agent.types.goal
 
     out: GoalList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_devops_agent.types.goal.deserialize_json(item))
+        out.append(capo_devops_agent.types.goal._deserialize_json(item))
     return out

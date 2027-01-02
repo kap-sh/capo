@@ -14,7 +14,7 @@ class GetSizeConstraintSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSizeConstraintSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetSizeConstraintSetRequest) -> dict:
     out: dict = {}
     out["SizeConstraintSetId"] = value["size_constraint_set_id"]
     return out

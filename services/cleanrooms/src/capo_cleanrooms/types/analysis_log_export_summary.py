@@ -29,7 +29,7 @@ class AnalysisLogExportSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnalysisLogExportSummary:
+def _deserialize_json(data: dict) -> AnalysisLogExportSummary:
     out: AnalysisLogExportSummary = {}  # type: ignore[typeddict-item]
     if data.get("analysisLogExportId") is not None:
         out["analysis_log_export_id"] = data["analysisLogExportId"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> AnalysisLogExportSummary:
         import capo_cleanrooms.types.log_export_analysis_type
 
         out["analysis_type"] = (
-            capo_cleanrooms.types.log_export_analysis_type.deserialize_json(
+            capo_cleanrooms.types.log_export_analysis_type._deserialize_json(
                 data["analysisType"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> AnalysisLogExportSummary:
         import capo_cleanrooms.types.analysis_log_export_status
 
         out["status"] = (
-            capo_cleanrooms.types.analysis_log_export_status.deserialize_json(
+            capo_cleanrooms.types.analysis_log_export_status._deserialize_json(
                 data["status"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> AnalysisLogExportSummary:
     if data.get("createTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["create_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["create_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["createTime"]
         )
     else:

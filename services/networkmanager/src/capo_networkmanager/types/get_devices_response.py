@@ -17,12 +17,12 @@ class GetDevicesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDevicesResponse:
+def _deserialize_json(data: dict) -> GetDevicesResponse:
     out: GetDevicesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Devices") is not None:
         import capo_networkmanager.types.device_list
 
-        out["devices"] = capo_networkmanager.types.device_list.deserialize_json(
+        out["devices"] = capo_networkmanager.types.device_list._deserialize_json(
             data["Devices"]
         )
     if data.get("NextToken") is not None:
@@ -30,12 +30,12 @@ def deserialize_json(data: dict) -> GetDevicesResponse:
     return out
 
 
-def redact_sensitive(value: GetDevicesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetDevicesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "devices" in value:
         import capo_networkmanager.types.device_list
 
-        out["devices"] = capo_networkmanager.types.device_list.redact_sensitive(
+        out["devices"] = capo_networkmanager.types.device_list._redact_sensitive(
             value["devices"]
         )
     return out

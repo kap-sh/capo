@@ -21,13 +21,13 @@ class RefreshScheduleFrequency(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RefreshScheduleFrequency) -> dict:
+def _serialize_aws_json_1_1(value: RefreshScheduleFrequency) -> dict:
     out: dict = {}
     if "unit" in value:
         import capo_cloudtrail.types.refresh_schedule_frequency_unit
 
         out["Unit"] = (
-            capo_cloudtrail.types.refresh_schedule_frequency_unit.serialize_aws_json_1_1(
+            capo_cloudtrail.types.refresh_schedule_frequency_unit._serialize_aws_json_1_1(
                 value["unit"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_aws_json_1_1(value: RefreshScheduleFrequency) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RefreshScheduleFrequency:
+def _deserialize_aws_json_1_1(data: dict) -> RefreshScheduleFrequency:
     out: RefreshScheduleFrequency = {}  # type: ignore[typeddict-item]
     if data.get("Unit") is not None:
         import capo_cloudtrail.types.refresh_schedule_frequency_unit
 
         out["unit"] = (
-            capo_cloudtrail.types.refresh_schedule_frequency_unit.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.refresh_schedule_frequency_unit._deserialize_aws_json_1_1(
                 data["Unit"]
             )
         )

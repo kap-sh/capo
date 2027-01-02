@@ -33,7 +33,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "FeatureEnabled":
-            raise capo_iam.errors.feature_enabled_exception.FeatureEnabledException.from_query(
+            raise capo_iam.errors.feature_enabled_exception.FeatureEnabledException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -45,7 +45,7 @@ def handle_response(
 ) -> capo_iam.types.enable_outbound_web_identity_federation_response.EnableOutboundWebIdentityFederationResponse:
     root = fromstring(response.read())
     result = root.find("EnableOutboundWebIdentityFederationResult")
-    out: capo_iam.types.enable_outbound_web_identity_federation_response.EnableOutboundWebIdentityFederationResponse = capo_iam.types.enable_outbound_web_identity_federation_response.deserialize_query(
+    out: capo_iam.types.enable_outbound_web_identity_federation_response.EnableOutboundWebIdentityFederationResponse = capo_iam.types.enable_outbound_web_identity_federation_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -56,7 +56,7 @@ async def async_handle_response(
 ) -> capo_iam.types.enable_outbound_web_identity_federation_response.EnableOutboundWebIdentityFederationResponse:
     root = fromstring(await response.aread())
     result = root.find("EnableOutboundWebIdentityFederationResult")
-    out: capo_iam.types.enable_outbound_web_identity_federation_response.EnableOutboundWebIdentityFederationResponse = capo_iam.types.enable_outbound_web_identity_federation_response.deserialize_query(
+    out: capo_iam.types.enable_outbound_web_identity_federation_response.EnableOutboundWebIdentityFederationResponse = capo_iam.types.enable_outbound_web_identity_federation_response._deserialize_query(
         result if result is not None else root
     )
     return out

@@ -17,14 +17,14 @@ class ExternalId(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExternalId) -> dict:
+def _serialize_aws_json_1_1(value: ExternalId) -> dict:
     out: dict = {}
     out["Issuer"] = value["issuer"]
     out["Id"] = value["id"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ExternalId:
+def _deserialize_aws_json_1_1(data: dict) -> ExternalId:
     out: ExternalId = {}  # type: ignore[typeddict-item]
     if data.get("Issuer") is not None:
         out["issuer"] = data["Issuer"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExternalId:
     return out
 
 
-def redact_sensitive(value: ExternalId) -> dict[str, Any]:
+def _redact_sensitive(value: ExternalId) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "issuer" in value:
         out["issuer"] = "*** Sensitive Data Redacted ***"

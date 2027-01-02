@@ -16,13 +16,13 @@ class UpdateContainerAgentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateContainerAgentResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateContainerAgentResponse:
     out: UpdateContainerAgentResponse = {}  # type: ignore[typeddict-item]
     if data.get("containerInstance") is not None:
         import capo_ecs.types.container_instance
 
         out["container_instance"] = (
-            capo_ecs.types.container_instance.deserialize_aws_json_1_1(
+            capo_ecs.types.container_instance._deserialize_aws_json_1_1(
                 data["containerInstance"]
             )
         )

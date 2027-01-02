@@ -11,12 +11,12 @@ UsageAmounts: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UsageAmounts) -> list:
+def _serialize_aws_json_1_0(value: UsageAmounts) -> list:
     import capo_bcm_pricing_calculator.types.usage_amount
 
     out: list = []
     for item in value:
         out.append(
-            capo_bcm_pricing_calculator.types.usage_amount.serialize_aws_json_1_0(item)
+            capo_bcm_pricing_calculator.types.usage_amount._serialize_aws_json_1_0(item)
         )
     return out

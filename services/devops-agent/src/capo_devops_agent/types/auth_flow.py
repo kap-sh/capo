@@ -11,5 +11,5 @@ AuthFlow: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthFlow) -> str:
+def _serialize_json(value: AuthFlow) -> str:
     return value

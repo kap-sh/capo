@@ -59,7 +59,7 @@ class DataTable(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataTable:
+def _deserialize_json(data: dict) -> DataTable:
     out: DataTable = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> DataTable:
         import capo_connect.types.data_table_lock_level
 
         out["value_lock_level"] = (
-            capo_connect.types.data_table_lock_level.deserialize_json(
+            capo_connect.types.data_table_lock_level._deserialize_json(
                 data["ValueLockLevel"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> DataTable:
         import capo_connect.types.data_table_lock_version
 
         out["lock_version"] = (
-            capo_connect.types.data_table_lock_version.deserialize_json(
+            capo_connect.types.data_table_lock_version._deserialize_json(
                 data["LockVersion"]
             )
         )
@@ -102,19 +102,19 @@ def deserialize_json(data: dict) -> DataTable:
     if data.get("Status") is not None:
         import capo_connect.types.data_table_status
 
-        out["status"] = capo_connect.types.data_table_status.deserialize_json(
+        out["status"] = capo_connect.types.data_table_status._deserialize_json(
             data["Status"]
         )
     if data.get("CreatedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["created_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["created_time"] = capo_connect.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     else:
@@ -128,5 +128,5 @@ def deserialize_json(data: dict) -> DataTable:
     if data.get("Tags") is not None:
         import capo_connect.types.tag_map
 
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_connect.types.tag_map._deserialize_json(data["Tags"])
     return out

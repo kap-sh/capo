@@ -12,9 +12,9 @@ DateDimensionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DateDimensionType) -> str:
+def _serialize_json(value: DateDimensionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DateDimensionType:
+def _deserialize_json(data: str) -> DateDimensionType:
     return cast(DateDimensionType, data)

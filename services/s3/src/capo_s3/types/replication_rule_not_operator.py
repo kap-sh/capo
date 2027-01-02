@@ -25,21 +25,23 @@ ReplicationRuleNotOperator = TypedDict(
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ReplicationRuleNotOperator, parent: Element, tag: str) -> None:
+def _serialize_xml(
+    value: ReplicationRuleNotOperator, parent: Element, tag: str
+) -> None:
     el = SubElement(parent, tag)
     if "prefix" in value:
         SubElement(el, "Prefix").text = str(value["prefix"])
     if "tag" in value:
         import capo_s3.types.tag
 
-        capo_s3.types.tag.serialize_xml(value["tag"], el, "Tag")
+        capo_s3.types.tag._serialize_xml(value["tag"], el, "Tag")
     if "or" in value:
         import capo_s3.types.replication_rule_or_operator
 
-        capo_s3.types.replication_rule_or_operator.serialize_xml(value["or"], el, "Or")
+        capo_s3.types.replication_rule_or_operator._serialize_xml(value["or"], el, "Or")
 
 
-def deserialize_xml(el: Element) -> ReplicationRuleNotOperator:
+def _deserialize_xml(el: Element) -> ReplicationRuleNotOperator:
     out: ReplicationRuleNotOperator = {}  # type: ignore[typeddict-item]
     child_prefix = el.find("Prefix")
     if child_prefix is not None:
@@ -48,10 +50,12 @@ def deserialize_xml(el: Element) -> ReplicationRuleNotOperator:
     if child_tag is not None:
         import capo_s3.types.tag
 
-        out["tag"] = capo_s3.types.tag.deserialize_xml(child_tag)
+        out["tag"] = capo_s3.types.tag._deserialize_xml(child_tag)
     child_or = el.find("Or")
     if child_or is not None:
         import capo_s3.types.replication_rule_or_operator
 
-        out["or"] = capo_s3.types.replication_rule_or_operator.deserialize_xml(child_or)
+        out["or"] = capo_s3.types.replication_rule_or_operator._deserialize_xml(
+            child_or
+        )
     return out

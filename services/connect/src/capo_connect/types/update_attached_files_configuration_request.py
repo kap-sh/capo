@@ -27,7 +27,7 @@ class UpdateAttachedFilesConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAttachedFilesConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateAttachedFilesConfigurationRequest) -> dict:
     out: dict = {}
     if "maximum_size_limit_in_bytes" in value:
         out["MaximumSizeLimitInBytes"] = value["maximum_size_limit_in_bytes"]
@@ -35,7 +35,7 @@ def serialize_json(value: UpdateAttachedFilesConfigurationRequest) -> dict:
         import capo_connect.types.extension_configuration
 
         out["ExtensionConfiguration"] = (
-            capo_connect.types.extension_configuration.serialize_json(
+            capo_connect.types.extension_configuration._serialize_json(
                 value["extension_configuration"]
             )
         )

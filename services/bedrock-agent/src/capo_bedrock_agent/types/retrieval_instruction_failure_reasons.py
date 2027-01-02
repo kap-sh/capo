@@ -11,7 +11,7 @@ RetrievalInstructionFailureReasons: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RetrievalInstructionFailureReasons:
+def _deserialize_json(data: list) -> RetrievalInstructionFailureReasons:
     import capo_bedrock_agent.types.retrieval_instruction_failure_reason
 
     out: RetrievalInstructionFailureReasons = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> RetrievalInstructionFailureReasons:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent.types.retrieval_instruction_failure_reason.deserialize_json(
+            capo_bedrock_agent.types.retrieval_instruction_failure_reason._deserialize_json(
                 item
             )
         )

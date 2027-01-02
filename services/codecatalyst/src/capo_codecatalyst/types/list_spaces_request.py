@@ -9,7 +9,7 @@ class ListSpacesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSpacesRequest) -> dict:
+def _serialize_json(value: ListSpacesRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]

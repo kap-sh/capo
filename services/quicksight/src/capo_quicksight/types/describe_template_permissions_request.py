@@ -19,6 +19,6 @@ class DescribeTemplatePermissionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeTemplatePermissionsRequest) -> dict:
+def _serialize_json(value: DescribeTemplatePermissionsRequest) -> dict:
     out: dict = {}
     return out

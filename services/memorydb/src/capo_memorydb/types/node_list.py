@@ -9,24 +9,24 @@ NodeList: TypeAlias = list["capo_memorydb.types.node.Node"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> NodeList:
+def _deserialize_aws_json_1_1(data: list) -> NodeList:
     import capo_memorydb.types.node
 
     out: NodeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_memorydb.types.node.deserialize_aws_json_1_1(item))
+        out.append(capo_memorydb.types.node._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> NodeList:
+def _deserialize_cbor(data: list) -> NodeList:
     import capo_memorydb.types.node
 
     out: NodeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_memorydb.types.node.deserialize_cbor(item))
+        out.append(capo_memorydb.types.node._deserialize_cbor(item))
     return out

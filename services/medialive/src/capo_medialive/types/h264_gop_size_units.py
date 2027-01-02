@@ -10,9 +10,9 @@ H264GopSizeUnits: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H264GopSizeUnits) -> str:
+def _serialize_json(value: H264GopSizeUnits) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H264GopSizeUnits:
+def _deserialize_json(data: str) -> H264GopSizeUnits:
     return cast(H264GopSizeUnits, data)

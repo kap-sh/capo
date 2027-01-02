@@ -20,7 +20,7 @@ class PivotTableFieldOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PivotTableFieldOption) -> dict:
+def _serialize_json(value: PivotTableFieldOption) -> dict:
     out: dict = {}
     out["FieldId"] = value["field_id"]
     if "custom_label" in value:
@@ -28,13 +28,13 @@ def serialize_json(value: PivotTableFieldOption) -> dict:
     if "visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["Visibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["Visibility"] = capo_quicksight.types.visibility._serialize_json(
             value["visibility"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> PivotTableFieldOption:
+def _deserialize_json(data: dict) -> PivotTableFieldOption:
     out: PivotTableFieldOption = {}  # type: ignore[typeddict-item]
     if data.get("FieldId") is not None:
         out["field_id"] = data["FieldId"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> PivotTableFieldOption:
     if data.get("Visibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["Visibility"]
         )
     return out

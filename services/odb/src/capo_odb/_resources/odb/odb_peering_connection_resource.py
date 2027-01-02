@@ -94,7 +94,7 @@ class OdbPeeringConnectionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateOdbPeeringConnection")
         )
         input_: capo_odb.types.create_odb_peering_connection_input.CreateOdbPeeringConnectionInput = {
@@ -157,7 +157,7 @@ class OdbPeeringConnectionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetOdbPeeringConnection")
         )
         input_: capo_odb.types.get_odb_peering_connection_input.GetOdbPeeringConnectionInput = {
@@ -219,7 +219,7 @@ class OdbPeeringConnectionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateOdbPeeringConnection")
         )
         input_: capo_odb.types.update_odb_peering_connection_input.UpdateOdbPeeringConnectionInput = {
@@ -276,7 +276,7 @@ class OdbPeeringConnectionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteOdbPeeringConnection")
         )
         input_: capo_odb.types.delete_odb_peering_connection_input.DeleteOdbPeeringConnectionInput = {
@@ -331,7 +331,7 @@ class OdbPeeringConnectionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListOdbPeeringConnections")
         )
         input_: capo_odb.types.list_odb_peering_connections_input.ListOdbPeeringConnectionsInput = {}
@@ -411,7 +411,7 @@ class AsyncOdbPeeringConnectionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateOdbPeeringConnection")
         )
         input_: capo_odb.types.create_odb_peering_connection_input.CreateOdbPeeringConnectionInput = {
@@ -475,7 +475,7 @@ class AsyncOdbPeeringConnectionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetOdbPeeringConnection")
         )
         input_: capo_odb.types.get_odb_peering_connection_input.GetOdbPeeringConnectionInput = {
@@ -538,7 +538,7 @@ class AsyncOdbPeeringConnectionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateOdbPeeringConnection")
         )
         input_: capo_odb.types.update_odb_peering_connection_input.UpdateOdbPeeringConnectionInput = {
@@ -596,7 +596,7 @@ class AsyncOdbPeeringConnectionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteOdbPeeringConnection")
         )
         input_: capo_odb.types.delete_odb_peering_connection_input.DeleteOdbPeeringConnectionInput = {
@@ -652,7 +652,7 @@ class AsyncOdbPeeringConnectionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListOdbPeeringConnections")
         )
         input_: capo_odb.types.list_odb_peering_connections_input.ListOdbPeeringConnectionsInput = {}

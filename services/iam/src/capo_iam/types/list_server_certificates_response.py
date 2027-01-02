@@ -22,14 +22,14 @@ class ListServerCertificatesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListServerCertificatesResponse:
+def _deserialize_query(el: Element) -> ListServerCertificatesResponse:
     out: ListServerCertificatesResponse = {}  # type: ignore[typeddict-item]
     child_server_certificate_metadata_list = el.find("ServerCertificateMetadataList")
     if child_server_certificate_metadata_list is not None:
         import capo_iam.types.server_certificate_metadata_list_type
 
         out["server_certificate_metadata_list"] = (
-            capo_iam.types.server_certificate_metadata_list_type.deserialize_query(
+            capo_iam.types.server_certificate_metadata_list_type._deserialize_query(
                 child_server_certificate_metadata_list
             )
         )

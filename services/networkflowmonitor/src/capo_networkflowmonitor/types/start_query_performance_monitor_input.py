@@ -31,7 +31,7 @@ class StartQueryPerformanceMonitorInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartQueryPerformanceMonitorInput) -> dict:
+def _serialize_json(value: StartQueryPerformanceMonitorInput) -> dict:
     out: dict = {}
     import capo_networkflowmonitor._protocol.serialize
 
@@ -46,7 +46,7 @@ def serialize_json(value: StartQueryPerformanceMonitorInput) -> dict:
     import capo_networkflowmonitor.types.performance_monitor_query_type
 
     out["queryType"] = (
-        capo_networkflowmonitor.types.performance_monitor_query_type.serialize_json(
+        capo_networkflowmonitor.types.performance_monitor_query_type._serialize_json(
             value["query_type"]
         )
     )
@@ -54,7 +54,7 @@ def serialize_json(value: StartQueryPerformanceMonitorInput) -> dict:
         import capo_networkflowmonitor.types.filter_parameters
 
         out["filterParameters"] = (
-            capo_networkflowmonitor.types.filter_parameters.serialize_json(
+            capo_networkflowmonitor.types.filter_parameters._serialize_json(
                 value["filter_parameters"]
             )
         )

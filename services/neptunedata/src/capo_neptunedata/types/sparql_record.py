@@ -25,7 +25,7 @@ class SparqlRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SparqlRecord:
+def _deserialize_json(data: dict) -> SparqlRecord:
     out: SparqlRecord = {}  # type: ignore[typeddict-item]
     if data.get("commitTimestamp") is not None:
         out["commit_timestamp_in_millis"] = data["commitTimestamp"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> SparqlRecord:
     if data.get("eventId") is not None:
         import capo_neptunedata.types.string_valued_map
 
-        out["event_id"] = capo_neptunedata.types.string_valued_map.deserialize_json(
+        out["event_id"] = capo_neptunedata.types.string_valued_map._deserialize_json(
             data["eventId"]
         )
     else:
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> SparqlRecord:
     if data.get("data") is not None:
         import capo_neptunedata.types.sparql_data
 
-        out["data"] = capo_neptunedata.types.sparql_data.deserialize_json(data["data"])
+        out["data"] = capo_neptunedata.types.sparql_data._deserialize_json(data["data"])
     else:
         raise DeserializationError("SparqlRecord.data required")
     if data.get("op") is not None:

@@ -11,16 +11,16 @@ PromptInputVariablesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptInputVariablesList) -> list:
+def _serialize_json(value: PromptInputVariablesList) -> list:
     import capo_bedrock_agent.types.prompt_input_variable
 
     out: list = []
     for item in value:
-        out.append(capo_bedrock_agent.types.prompt_input_variable.serialize_json(item))
+        out.append(capo_bedrock_agent.types.prompt_input_variable._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> PromptInputVariablesList:
+def _deserialize_json(data: list) -> PromptInputVariablesList:
     import capo_bedrock_agent.types.prompt_input_variable
 
     out: PromptInputVariablesList = []
@@ -28,6 +28,6 @@ def deserialize_json(data: list) -> PromptInputVariablesList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent.types.prompt_input_variable.deserialize_json(item)
+            capo_bedrock_agent.types.prompt_input_variable._deserialize_json(item)
         )
     return out

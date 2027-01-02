@@ -25,7 +25,7 @@ class PillarDifference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PillarDifference:
+def _deserialize_json(data: dict) -> PillarDifference:
     out: PillarDifference = {}  # type: ignore[typeddict-item]
     if data.get("PillarId") is not None:
         out["pillar_id"] = data["PillarId"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> PillarDifference:
         import capo_wellarchitected.types.difference_status
 
         out["difference_status"] = (
-            capo_wellarchitected.types.difference_status.deserialize_json(
+            capo_wellarchitected.types.difference_status._deserialize_json(
                 data["DifferenceStatus"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> PillarDifference:
         import capo_wellarchitected.types.question_differences
 
         out["question_differences"] = (
-            capo_wellarchitected.types.question_differences.deserialize_json(
+            capo_wellarchitected.types.question_differences._deserialize_json(
                 data["QuestionDifferences"]
             )
         )

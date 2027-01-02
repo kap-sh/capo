@@ -23,13 +23,13 @@ class AssociateWhatsAppBusinessAccountOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateWhatsAppBusinessAccountOutput:
+def _deserialize_json(data: dict) -> AssociateWhatsAppBusinessAccountOutput:
     out: AssociateWhatsAppBusinessAccountOutput = {}  # type: ignore[typeddict-item]
     if data.get("signupCallbackResult") is not None:
         import capo_socialmessaging.types.whats_app_signup_callback_result
 
         out["signup_callback_result"] = (
-            capo_socialmessaging.types.whats_app_signup_callback_result.deserialize_json(
+            capo_socialmessaging.types.whats_app_signup_callback_result._deserialize_json(
                 data["signupCallbackResult"]
             )
         )
@@ -42,13 +42,13 @@ def deserialize_json(data: dict) -> AssociateWhatsAppBusinessAccountOutput:
     return out
 
 
-def redact_sensitive(value: AssociateWhatsAppBusinessAccountOutput) -> dict[str, Any]:
+def _redact_sensitive(value: AssociateWhatsAppBusinessAccountOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "signup_callback_result" in value:
         import capo_socialmessaging.types.whats_app_signup_callback_result
 
         out["signup_callback_result"] = (
-            capo_socialmessaging.types.whats_app_signup_callback_result.redact_sensitive(
+            capo_socialmessaging.types.whats_app_signup_callback_result._redact_sensitive(
                 value["signup_callback_result"]
             )
         )

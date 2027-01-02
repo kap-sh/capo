@@ -27,7 +27,7 @@ class CreateIntegrationTablePropertiesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateIntegrationTablePropertiesRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateIntegrationTablePropertiesRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     out["TableName"] = value["table_name"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: CreateIntegrationTablePropertiesRequest) -> di
         import capo_glue.types.source_table_config
 
         out["SourceTableConfig"] = (
-            capo_glue.types.source_table_config.serialize_aws_json_1_1(
+            capo_glue.types.source_table_config._serialize_aws_json_1_1(
                 value["source_table_config"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: CreateIntegrationTablePropertiesRequest) -> di
         import capo_glue.types.target_table_config
 
         out["TargetTableConfig"] = (
-            capo_glue.types.target_table_config.serialize_aws_json_1_1(
+            capo_glue.types.target_table_config._serialize_aws_json_1_1(
                 value["target_table_config"]
             )
         )

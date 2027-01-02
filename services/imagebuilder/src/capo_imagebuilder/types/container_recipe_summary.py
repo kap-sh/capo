@@ -38,22 +38,24 @@ class ContainerRecipeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContainerRecipeSummary:
+def _deserialize_json(data: dict) -> ContainerRecipeSummary:
     out: ContainerRecipeSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("containerType") is not None:
         import capo_imagebuilder.types.container_type
 
-        out["container_type"] = capo_imagebuilder.types.container_type.deserialize_json(
-            data["containerType"]
+        out["container_type"] = (
+            capo_imagebuilder.types.container_type._deserialize_json(
+                data["containerType"]
+            )
         )
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("platform") is not None:
         import capo_imagebuilder.types.platform
 
-        out["platform"] = capo_imagebuilder.types.platform.deserialize_json(
+        out["platform"] = capo_imagebuilder.types.platform._deserialize_json(
             data["platform"]
         )
     if data.get("owner") is not None:
@@ -67,5 +69,5 @@ def deserialize_json(data: dict) -> ContainerRecipeSummary:
     if data.get("tags") is not None:
         import capo_imagebuilder.types.tag_map
 
-        out["tags"] = capo_imagebuilder.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_imagebuilder.types.tag_map._deserialize_json(data["tags"])
     return out

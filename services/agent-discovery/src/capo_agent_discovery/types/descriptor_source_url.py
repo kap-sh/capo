@@ -14,7 +14,7 @@ class DescriptorSourceUrl(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescriptorSourceUrl:
+def _deserialize_json(data: dict) -> DescriptorSourceUrl:
     out: DescriptorSourceUrl = {}  # type: ignore[typeddict-item]
     if data.get("url") is not None:
         out["url"] = data["url"]

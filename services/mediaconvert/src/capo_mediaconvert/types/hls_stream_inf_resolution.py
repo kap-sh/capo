@@ -10,9 +10,9 @@ HlsStreamInfResolution: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsStreamInfResolution) -> str:
+def _serialize_json(value: HlsStreamInfResolution) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsStreamInfResolution:
+def _deserialize_json(data: str) -> HlsStreamInfResolution:
     return cast(HlsStreamInfResolution, data)

@@ -19,19 +19,19 @@ class ResourcesTrendsMetricsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourcesTrendsMetricsResult:
+def _deserialize_json(data: dict) -> ResourcesTrendsMetricsResult:
     out: ResourcesTrendsMetricsResult = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:
         import capo_securityhub.types.timestamp
 
-        out["timestamp"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["timestamp"] = capo_securityhub.types.timestamp._deserialize_json(
             data["Timestamp"]
         )
     if data.get("TrendsValues") is not None:
         import capo_securityhub.types.resources_trends_values
 
         out["trends_values"] = (
-            capo_securityhub.types.resources_trends_values.deserialize_json(
+            capo_securityhub.types.resources_trends_values._deserialize_json(
                 data["TrendsValues"]
             )
         )

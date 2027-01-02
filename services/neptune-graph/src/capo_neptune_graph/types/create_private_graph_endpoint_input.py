@@ -25,21 +25,21 @@ class CreatePrivateGraphEndpointInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePrivateGraphEndpointInput) -> dict:
+def _serialize_json(value: CreatePrivateGraphEndpointInput) -> dict:
     out: dict = {}
     if "vpc_id" in value:
         out["vpcId"] = value["vpc_id"]
     if "subnet_ids" in value:
         import capo_neptune_graph.types.subnet_ids
 
-        out["subnetIds"] = capo_neptune_graph.types.subnet_ids.serialize_json(
+        out["subnetIds"] = capo_neptune_graph.types.subnet_ids._serialize_json(
             value["subnet_ids"]
         )
     if "vpc_security_group_ids" in value:
         import capo_neptune_graph.types.security_group_ids
 
         out["vpcSecurityGroupIds"] = (
-            capo_neptune_graph.types.security_group_ids.serialize_json(
+            capo_neptune_graph.types.security_group_ids._serialize_json(
                 value["vpc_security_group_ids"]
             )
         )

@@ -19,7 +19,7 @@ DeleteNetworkInterfacePermissionResult = TypedDict(
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteNetworkInterfacePermissionResult:
+def _deserialize_ec2_query(el: Element) -> DeleteNetworkInterfacePermissionResult:
     out: DeleteNetworkInterfacePermissionResult = {}  # type: ignore[typeddict-item]
     child_return = el.find("return")
     if child_return is not None:

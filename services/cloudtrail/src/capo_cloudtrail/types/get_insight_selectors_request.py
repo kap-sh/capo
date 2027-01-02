@@ -19,7 +19,7 @@ class GetInsightSelectorsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetInsightSelectorsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetInsightSelectorsRequest) -> dict:
     out: dict = {}
     if "trail_name" in value:
         out["TrailName"] = value["trail_name"]

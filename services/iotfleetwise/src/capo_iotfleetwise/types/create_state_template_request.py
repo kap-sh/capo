@@ -38,7 +38,7 @@ class CreateStateTemplateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateStateTemplateRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateStateTemplateRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: CreateStateTemplateRequest) -> dict:
     import capo_iotfleetwise.types.state_template_properties
 
     out["stateTemplateProperties"] = (
-        capo_iotfleetwise.types.state_template_properties.serialize_aws_json_1_0(
+        capo_iotfleetwise.types.state_template_properties._serialize_aws_json_1_0(
             value["state_template_properties"]
         )
     )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_0(value: CreateStateTemplateRequest) -> dict:
         import capo_iotfleetwise.types.state_template_data_extra_dimension_node_path_list
 
         out["dataExtraDimensions"] = (
-            capo_iotfleetwise.types.state_template_data_extra_dimension_node_path_list.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.state_template_data_extra_dimension_node_path_list._serialize_aws_json_1_0(
                 value["data_extra_dimensions"]
             )
         )
@@ -63,14 +63,14 @@ def serialize_aws_json_1_0(value: CreateStateTemplateRequest) -> dict:
         import capo_iotfleetwise.types.state_template_metadata_extra_dimension_node_path_list
 
         out["metadataExtraDimensions"] = (
-            capo_iotfleetwise.types.state_template_metadata_extra_dimension_node_path_list.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.state_template_metadata_extra_dimension_node_path_list._serialize_aws_json_1_0(
                 value["metadata_extra_dimensions"]
             )
         )
     if "tags" in value:
         import capo_iotfleetwise.types.tag_list
 
-        out["tags"] = capo_iotfleetwise.types.tag_list.serialize_aws_json_1_0(
+        out["tags"] = capo_iotfleetwise.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     return out

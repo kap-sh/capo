@@ -19,7 +19,7 @@ class StartCommitmentPurchaseAnalysisResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartCommitmentPurchaseAnalysisResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartCommitmentPurchaseAnalysisResponse:
     out: StartCommitmentPurchaseAnalysisResponse = {}  # type: ignore[typeddict-item]
     if data.get("AnalysisId") is not None:
         out["analysis_id"] = data["AnalysisId"]

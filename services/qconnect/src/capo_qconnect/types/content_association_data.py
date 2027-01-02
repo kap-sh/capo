@@ -38,7 +38,7 @@ class ContentAssociationData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContentAssociationData:
+def _deserialize_json(data: dict) -> ContentAssociationData:
     out: ContentAssociationData = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBaseId") is not None:
         out["knowledge_base_id"] = data["knowledgeBaseId"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> ContentAssociationData:
         import capo_qconnect.types.content_association_contents
 
         out["association_data"] = (
-            capo_qconnect.types.content_association_contents.deserialize_json(
+            capo_qconnect.types.content_association_contents._deserialize_json(
                 data["associationData"]
             )
         )
@@ -81,5 +81,5 @@ def deserialize_json(data: dict) -> ContentAssociationData:
     if data.get("tags") is not None:
         import capo_qconnect.types.tags
 
-        out["tags"] = capo_qconnect.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_qconnect.types.tags._deserialize_json(data["tags"])
     return out

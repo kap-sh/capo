@@ -9,10 +9,10 @@ ECSServiceRecommendationFilterName: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ECSServiceRecommendationFilterName) -> str:
+def _serialize_aws_json_1_0(value: ECSServiceRecommendationFilterName) -> str:
     return value
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ECSServiceRecommendationFilterName) -> str:
+def _serialize_cbor(value: ECSServiceRecommendationFilterName) -> str:
     return value

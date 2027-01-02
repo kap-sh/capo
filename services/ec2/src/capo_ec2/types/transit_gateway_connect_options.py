@@ -16,13 +16,13 @@ class TransitGatewayConnectOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayConnectOptions:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayConnectOptions:
     out: TransitGatewayConnectOptions = {}  # type: ignore[typeddict-item]
     child_protocol = el.find("protocol")
     if child_protocol is not None:
         import capo_ec2.types.protocol_value
 
-        out["protocol"] = capo_ec2.types.protocol_value.deserialize_ec2_query(
+        out["protocol"] = capo_ec2.types.protocol_value._deserialize_ec2_query(
             child_protocol
         )
     return out

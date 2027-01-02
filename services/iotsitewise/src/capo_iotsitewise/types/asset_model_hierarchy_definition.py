@@ -23,7 +23,7 @@ class AssetModelHierarchyDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetModelHierarchyDefinition) -> dict:
+def _serialize_json(value: AssetModelHierarchyDefinition) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]

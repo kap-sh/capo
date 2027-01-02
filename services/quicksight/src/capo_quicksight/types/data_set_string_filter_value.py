@@ -16,21 +16,21 @@ class DataSetStringFilterValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetStringFilterValue) -> dict:
+def _serialize_json(value: DataSetStringFilterValue) -> dict:
     out: dict = {}
     if "static_value" in value:
         out["StaticValue"] = value["static_value"]
     return out
 
 
-def deserialize_json(data: dict) -> DataSetStringFilterValue:
+def _deserialize_json(data: dict) -> DataSetStringFilterValue:
     out: DataSetStringFilterValue = {}  # type: ignore[typeddict-item]
     if data.get("StaticValue") is not None:
         out["static_value"] = data["StaticValue"]
     return out
 
 
-def redact_sensitive(value: DataSetStringFilterValue) -> dict[str, Any]:
+def _redact_sensitive(value: DataSetStringFilterValue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "static_value" in value:
         out["static_value"] = "*** Sensitive Data Redacted ***"

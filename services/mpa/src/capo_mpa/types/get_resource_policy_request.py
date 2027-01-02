@@ -19,11 +19,11 @@ class GetResourcePolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResourcePolicyRequest) -> dict:
+def _serialize_json(value: GetResourcePolicyRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     out["PolicyName"] = value["policy_name"]
     import capo_mpa.types.policy_type
 
-    out["PolicyType"] = capo_mpa.types.policy_type.serialize_json(value["policy_type"])
+    out["PolicyType"] = capo_mpa.types.policy_type._serialize_json(value["policy_type"])
     return out

@@ -11,21 +11,21 @@ SlotTypeValues: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlotTypeValues) -> list:
+def _serialize_json(value: SlotTypeValues) -> list:
     import capo_lex_models_v2.types.slot_type_value
 
     out: list = []
     for item in value:
-        out.append(capo_lex_models_v2.types.slot_type_value.serialize_json(item))
+        out.append(capo_lex_models_v2.types.slot_type_value._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> SlotTypeValues:
+def _deserialize_json(data: list) -> SlotTypeValues:
     import capo_lex_models_v2.types.slot_type_value
 
     out: SlotTypeValues = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lex_models_v2.types.slot_type_value.deserialize_json(item))
+        out.append(capo_lex_models_v2.types.slot_type_value._deserialize_json(item))
     return out

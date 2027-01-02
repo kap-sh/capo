@@ -19,6 +19,6 @@ class DeleteVirtualRouterInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteVirtualRouterInput) -> dict:
+def _serialize_json(value: DeleteVirtualRouterInput) -> dict:
     out: dict = {}
     return out

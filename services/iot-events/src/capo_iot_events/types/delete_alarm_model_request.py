@@ -14,6 +14,6 @@ class DeleteAlarmModelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAlarmModelRequest) -> dict:
+def _serialize_json(value: DeleteAlarmModelRequest) -> dict:
     out: dict = {}
     return out

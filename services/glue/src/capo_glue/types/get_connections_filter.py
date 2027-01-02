@@ -22,18 +22,18 @@ class GetConnectionsFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetConnectionsFilter) -> dict:
+def _serialize_aws_json_1_1(value: GetConnectionsFilter) -> dict:
     out: dict = {}
     if "match_criteria" in value:
         import capo_glue.types.match_criteria
 
-        out["MatchCriteria"] = capo_glue.types.match_criteria.serialize_aws_json_1_1(
+        out["MatchCriteria"] = capo_glue.types.match_criteria._serialize_aws_json_1_1(
             value["match_criteria"]
         )
     if "connection_type" in value:
         import capo_glue.types.connection_type
 
-        out["ConnectionType"] = capo_glue.types.connection_type.serialize_aws_json_1_1(
+        out["ConnectionType"] = capo_glue.types.connection_type._serialize_aws_json_1_1(
             value["connection_type"]
         )
     if "connection_schema_version" in value:

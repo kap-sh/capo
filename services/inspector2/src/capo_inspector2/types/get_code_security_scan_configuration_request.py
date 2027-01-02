@@ -16,7 +16,7 @@ class GetCodeSecurityScanConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCodeSecurityScanConfigurationRequest) -> dict:
+def _serialize_json(value: GetCodeSecurityScanConfigurationRequest) -> dict:
     out: dict = {}
     out["scanConfigurationArn"] = value["scan_configuration_arn"]
     return out

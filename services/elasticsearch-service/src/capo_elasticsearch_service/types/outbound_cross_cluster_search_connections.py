@@ -11,7 +11,7 @@ OutboundCrossClusterSearchConnections: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> OutboundCrossClusterSearchConnections:
+def _deserialize_json(data: list) -> OutboundCrossClusterSearchConnections:
     import capo_elasticsearch_service.types.outbound_cross_cluster_search_connection
 
     out: OutboundCrossClusterSearchConnections = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> OutboundCrossClusterSearchConnections:
         if item is None:
             continue
         out.append(
-            capo_elasticsearch_service.types.outbound_cross_cluster_search_connection.deserialize_json(
+            capo_elasticsearch_service.types.outbound_cross_cluster_search_connection._deserialize_json(
                 item
             )
         )

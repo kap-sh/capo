@@ -39,14 +39,14 @@ class ImportSnapshotRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ImportSnapshotRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "client_data" in value:
         import capo_ec2.types.client_data
 
-        capo_ec2.types.client_data.serialize_ec2_query(
+        capo_ec2.types.client_data._serialize_ec2_query(
             value["client_data"], pairs, f"{key_prefix}ClientData"
         )
     if "client_token" in value:
@@ -56,7 +56,7 @@ def serialize_ec2_query(
     if "disk_container" in value:
         import capo_ec2.types.snapshot_disk_container
 
-        capo_ec2.types.snapshot_disk_container.serialize_ec2_query(
+        capo_ec2.types.snapshot_disk_container._serialize_ec2_query(
             value["disk_container"], pairs, f"{key_prefix}DiskContainer"
         )
     if "dry_run" in value:
@@ -72,17 +72,19 @@ def serialize_ec2_query(
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
 
 
-def redact_sensitive(value: ImportSnapshotRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ImportSnapshotRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "disk_container" in value:
         import capo_ec2.types.snapshot_disk_container
 
-        out["disk_container"] = capo_ec2.types.snapshot_disk_container.redact_sensitive(
-            value["disk_container"]
+        out["disk_container"] = (
+            capo_ec2.types.snapshot_disk_container._redact_sensitive(
+                value["disk_container"]
+            )
         )
     return out

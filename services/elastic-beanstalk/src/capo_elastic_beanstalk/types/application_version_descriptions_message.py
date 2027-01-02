@@ -21,14 +21,14 @@ class ApplicationVersionDescriptionsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ApplicationVersionDescriptionsMessage:
+def _deserialize_query(el: Element) -> ApplicationVersionDescriptionsMessage:
     out: ApplicationVersionDescriptionsMessage = {}  # type: ignore[typeddict-item]
     child_application_versions = el.find("ApplicationVersions")
     if child_application_versions is not None:
         import capo_elastic_beanstalk.types.application_version_description_list
 
         out["application_versions"] = (
-            capo_elastic_beanstalk.types.application_version_description_list.deserialize_query(
+            capo_elastic_beanstalk.types.application_version_description_list._deserialize_query(
                 child_application_versions
             )
         )

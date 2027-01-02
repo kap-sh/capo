@@ -13,7 +13,7 @@ LinkedAccountWithIncompleteSetup: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LinkedAccountWithIncompleteSetup:
+def _deserialize_json(data: dict) -> LinkedAccountWithIncompleteSetup:
     out: LinkedAccountWithIncompleteSetup = {}
     for key, value in data.items():
         if value is None:
@@ -21,7 +21,7 @@ def deserialize_json(data: dict) -> LinkedAccountWithIncompleteSetup:
         import capo_socialmessaging.types.linked_whats_app_business_account_id_meta_data
 
         out[key] = (
-            capo_socialmessaging.types.linked_whats_app_business_account_id_meta_data.deserialize_json(
+            capo_socialmessaging.types.linked_whats_app_business_account_id_meta_data._deserialize_json(
                 value
             )
         )

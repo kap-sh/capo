@@ -42,7 +42,7 @@ class UpdateUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateUserResponse:
+def _deserialize_json(data: dict) -> UpdateUserResponse:
     out: UpdateUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("userId") is not None:
         out["user_id"] = data["userId"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> UpdateUserResponse:
         import capo_wickr.types.security_group_id_list
 
         out["security_group_ids"] = (
-            capo_wickr.types.security_group_id_list.deserialize_json(
+            capo_wickr.types.security_group_id_list._deserialize_json(
                 data["securityGroupIds"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> UpdateUserResponse:
     return out
 
 
-def redact_sensitive(value: UpdateUserResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateUserResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "first_name" in value:
         out["first_name"] = "*** Sensitive Data Redacted ***"

@@ -11,7 +11,7 @@ OrganizationRecommendationResourceSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> OrganizationRecommendationResourceSummaryList:
+def _deserialize_json(data: list) -> OrganizationRecommendationResourceSummaryList:
     import capo_trustedadvisor.types.organization_recommendation_resource_summary
 
     out: OrganizationRecommendationResourceSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> OrganizationRecommendationResourceSummaryLis
         if item is None:
             continue
         out.append(
-            capo_trustedadvisor.types.organization_recommendation_resource_summary.deserialize_json(
+            capo_trustedadvisor.types.organization_recommendation_resource_summary._deserialize_json(
                 item
             )
         )

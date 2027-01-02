@@ -11,20 +11,20 @@ BandwidthRateLimitIntervals: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BandwidthRateLimitIntervals) -> list:
+def _serialize_aws_json_1_1(value: BandwidthRateLimitIntervals) -> list:
     import capo_storage_gateway.types.bandwidth_rate_limit_interval
 
     out: list = []
     for item in value:
         out.append(
-            capo_storage_gateway.types.bandwidth_rate_limit_interval.serialize_aws_json_1_1(
+            capo_storage_gateway.types.bandwidth_rate_limit_interval._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> BandwidthRateLimitIntervals:
+def _deserialize_aws_json_1_1(data: list) -> BandwidthRateLimitIntervals:
     import capo_storage_gateway.types.bandwidth_rate_limit_interval
 
     out: BandwidthRateLimitIntervals = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> BandwidthRateLimitIntervals:
         if item is None:
             continue
         out.append(
-            capo_storage_gateway.types.bandwidth_rate_limit_interval.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.bandwidth_rate_limit_interval._deserialize_aws_json_1_1(
                 item
             )
         )

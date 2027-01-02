@@ -45,7 +45,7 @@ class JobInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobInput) -> dict:
+def _serialize_json(value: JobInput) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
@@ -62,20 +62,20 @@ def serialize_json(value: JobInput) -> dict:
     if "encryption" in value:
         import capo_elastic_transcoder.types.encryption
 
-        out["Encryption"] = capo_elastic_transcoder.types.encryption.serialize_json(
+        out["Encryption"] = capo_elastic_transcoder.types.encryption._serialize_json(
             value["encryption"]
         )
     if "time_span" in value:
         import capo_elastic_transcoder.types.time_span
 
-        out["TimeSpan"] = capo_elastic_transcoder.types.time_span.serialize_json(
+        out["TimeSpan"] = capo_elastic_transcoder.types.time_span._serialize_json(
             value["time_span"]
         )
     if "input_captions" in value:
         import capo_elastic_transcoder.types.input_captions
 
         out["InputCaptions"] = (
-            capo_elastic_transcoder.types.input_captions.serialize_json(
+            capo_elastic_transcoder.types.input_captions._serialize_json(
                 value["input_captions"]
             )
         )
@@ -83,14 +83,14 @@ def serialize_json(value: JobInput) -> dict:
         import capo_elastic_transcoder.types.detected_properties
 
         out["DetectedProperties"] = (
-            capo_elastic_transcoder.types.detected_properties.serialize_json(
+            capo_elastic_transcoder.types.detected_properties._serialize_json(
                 value["detected_properties"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> JobInput:
+def _deserialize_json(data: dict) -> JobInput:
     out: JobInput = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -107,20 +107,20 @@ def deserialize_json(data: dict) -> JobInput:
     if data.get("Encryption") is not None:
         import capo_elastic_transcoder.types.encryption
 
-        out["encryption"] = capo_elastic_transcoder.types.encryption.deserialize_json(
+        out["encryption"] = capo_elastic_transcoder.types.encryption._deserialize_json(
             data["Encryption"]
         )
     if data.get("TimeSpan") is not None:
         import capo_elastic_transcoder.types.time_span
 
-        out["time_span"] = capo_elastic_transcoder.types.time_span.deserialize_json(
+        out["time_span"] = capo_elastic_transcoder.types.time_span._deserialize_json(
             data["TimeSpan"]
         )
     if data.get("InputCaptions") is not None:
         import capo_elastic_transcoder.types.input_captions
 
         out["input_captions"] = (
-            capo_elastic_transcoder.types.input_captions.deserialize_json(
+            capo_elastic_transcoder.types.input_captions._deserialize_json(
                 data["InputCaptions"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> JobInput:
         import capo_elastic_transcoder.types.detected_properties
 
         out["detected_properties"] = (
-            capo_elastic_transcoder.types.detected_properties.deserialize_json(
+            capo_elastic_transcoder.types.detected_properties._deserialize_json(
                 data["DetectedProperties"]
             )
         )

@@ -36,7 +36,7 @@ class CreateOutpostInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateOutpostInput) -> dict:
+def _serialize_json(value: CreateOutpostInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -49,12 +49,12 @@ def serialize_json(value: CreateOutpostInput) -> dict:
     if "tags" in value:
         import capo_outposts.types.tag_map
 
-        out["Tags"] = capo_outposts.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_outposts.types.tag_map._serialize_json(value["tags"])
     if "supported_hardware_type" in value:
         import capo_outposts.types.supported_hardware_type
 
         out["SupportedHardwareType"] = (
-            capo_outposts.types.supported_hardware_type.serialize_json(
+            capo_outposts.types.supported_hardware_type._serialize_json(
                 value["supported_hardware_type"]
             )
         )

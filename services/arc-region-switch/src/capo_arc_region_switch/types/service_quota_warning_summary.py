@@ -41,7 +41,7 @@ class ServiceQuotaWarningSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ServiceQuotaWarningSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ServiceQuotaWarningSummary:
     out: ServiceQuotaWarningSummary = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServiceQuotaWarningSummary:
         import capo_arc_region_switch.types.service_quota_warning_status
 
         out["status"] = (
-            capo_arc_region_switch.types.service_quota_warning_status.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.service_quota_warning_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServiceQuotaWarningSummary:
         import capo_arc_region_switch.types._prelude.timestamp
 
         out["last_checked_at"] = (
-            capo_arc_region_switch.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["lastCheckedAt"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServiceQuotaWarningSummary:
         import capo_arc_region_switch.types._prelude.timestamp
 
         out["warning_created_at"] = (
-            capo_arc_region_switch.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["warningCreatedAt"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServiceQuotaWarningSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ServiceQuotaWarningSummary:
+def _deserialize_cbor(data: dict) -> ServiceQuotaWarningSummary:
     out: ServiceQuotaWarningSummary = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -122,7 +122,7 @@ def deserialize_cbor(data: dict) -> ServiceQuotaWarningSummary:
         import capo_arc_region_switch.types.service_quota_warning_status
 
         out["status"] = (
-            capo_arc_region_switch.types.service_quota_warning_status.deserialize_cbor(
+            capo_arc_region_switch.types.service_quota_warning_status._deserialize_cbor(
                 data["status"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_cbor(data: dict) -> ServiceQuotaWarningSummary:
         import capo_arc_region_switch.types._prelude.timestamp
 
         out["last_checked_at"] = (
-            capo_arc_region_switch.types._prelude.timestamp.deserialize_cbor(
+            capo_arc_region_switch.types._prelude.timestamp._deserialize_cbor(
                 data["lastCheckedAt"]
             )
         )
@@ -155,7 +155,7 @@ def deserialize_cbor(data: dict) -> ServiceQuotaWarningSummary:
         import capo_arc_region_switch.types._prelude.timestamp
 
         out["warning_created_at"] = (
-            capo_arc_region_switch.types._prelude.timestamp.deserialize_cbor(
+            capo_arc_region_switch.types._prelude.timestamp._deserialize_cbor(
                 data["warningCreatedAt"]
             )
         )

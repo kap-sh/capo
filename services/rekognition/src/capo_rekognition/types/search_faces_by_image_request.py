@@ -26,12 +26,12 @@ class SearchFacesByImageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchFacesByImageRequest) -> dict:
+def _serialize_aws_json_1_1(value: SearchFacesByImageRequest) -> dict:
     out: dict = {}
     out["CollectionId"] = value["collection_id"]
     import capo_rekognition.types.image
 
-    out["Image"] = capo_rekognition.types.image.serialize_aws_json_1_1(value["image"])
+    out["Image"] = capo_rekognition.types.image._serialize_aws_json_1_1(value["image"])
     if "max_faces" in value:
         out["MaxFaces"] = value["max_faces"]
     if "face_match_threshold" in value:
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: SearchFacesByImageRequest) -> dict:
         import capo_rekognition.types.quality_filter
 
         out["QualityFilter"] = (
-            capo_rekognition.types.quality_filter.serialize_aws_json_1_1(
+            capo_rekognition.types.quality_filter._serialize_aws_json_1_1(
                 value["quality_filter"]
             )
         )

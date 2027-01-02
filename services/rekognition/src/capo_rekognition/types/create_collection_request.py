@@ -17,13 +17,13 @@ class CreateCollectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCollectionRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateCollectionRequest) -> dict:
     out: dict = {}
     out["CollectionId"] = value["collection_id"]
     if "tags" in value:
         import capo_rekognition.types.tag_map
 
-        out["Tags"] = capo_rekognition.types.tag_map.serialize_aws_json_1_1(
+        out["Tags"] = capo_rekognition.types.tag_map._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

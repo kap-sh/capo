@@ -28,14 +28,14 @@ class ListProductSubscriptionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProductSubscriptionsRequest) -> dict:
+def _serialize_json(value: ListProductSubscriptionsRequest) -> dict:
     out: dict = {}
     if "product" in value:
         out["Product"] = value["product"]
     import capo_license_manager_user_subscriptions.types.identity_provider
 
     out["IdentityProvider"] = (
-        capo_license_manager_user_subscriptions.types.identity_provider.serialize_json(
+        capo_license_manager_user_subscriptions.types.identity_provider._serialize_json(
             value["identity_provider"]
         )
     )
@@ -45,7 +45,7 @@ def serialize_json(value: ListProductSubscriptionsRequest) -> dict:
         import capo_license_manager_user_subscriptions.types.filter_list
 
         out["Filters"] = (
-            capo_license_manager_user_subscriptions.types.filter_list.serialize_json(
+            capo_license_manager_user_subscriptions.types.filter_list._serialize_json(
                 value["filters"]
             )
         )

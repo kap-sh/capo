@@ -28,13 +28,13 @@ class CreateConnectorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConnectorRequest) -> dict:
+def _serialize_json(value: CreateConnectorRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
     import capo_pca_connector_ad.types.vpc_information
 
-    out["VpcInformation"] = capo_pca_connector_ad.types.vpc_information.serialize_json(
+    out["VpcInformation"] = capo_pca_connector_ad.types.vpc_information._serialize_json(
         value["vpc_information"]
     )
     if "client_token" in value:
@@ -42,5 +42,5 @@ def serialize_json(value: CreateConnectorRequest) -> dict:
     if "tags" in value:
         import capo_pca_connector_ad.types.tags
 
-        out["Tags"] = capo_pca_connector_ad.types.tags.serialize_json(value["tags"])
+        out["Tags"] = capo_pca_connector_ad.types.tags._serialize_json(value["tags"])
     return out

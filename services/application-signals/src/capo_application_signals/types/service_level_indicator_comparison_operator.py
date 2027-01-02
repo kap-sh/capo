@@ -11,9 +11,9 @@ ServiceLevelIndicatorComparisonOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceLevelIndicatorComparisonOperator) -> str:
+def _serialize_json(value: ServiceLevelIndicatorComparisonOperator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ServiceLevelIndicatorComparisonOperator:
+def _deserialize_json(data: str) -> ServiceLevelIndicatorComparisonOperator:
     return cast(ServiceLevelIndicatorComparisonOperator, data)

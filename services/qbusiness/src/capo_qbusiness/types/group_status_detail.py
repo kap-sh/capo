@@ -20,24 +20,24 @@ class GroupStatusDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GroupStatusDetail:
+def _deserialize_json(data: dict) -> GroupStatusDetail:
     out: GroupStatusDetail = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_qbusiness.types.group_status
 
-        out["status"] = capo_qbusiness.types.group_status.deserialize_json(
+        out["status"] = capo_qbusiness.types.group_status._deserialize_json(
             data["status"]
         )
     if data.get("lastUpdatedAt") is not None:
         import capo_qbusiness.types.timestamp
 
-        out["last_updated_at"] = capo_qbusiness.types.timestamp.deserialize_json(
+        out["last_updated_at"] = capo_qbusiness.types.timestamp._deserialize_json(
             data["lastUpdatedAt"]
         )
     if data.get("errorDetail") is not None:
         import capo_qbusiness.types.error_detail
 
-        out["error_detail"] = capo_qbusiness.types.error_detail.deserialize_json(
+        out["error_detail"] = capo_qbusiness.types.error_detail._deserialize_json(
             data["errorDetail"]
         )
     return out

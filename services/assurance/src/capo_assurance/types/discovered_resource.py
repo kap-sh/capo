@@ -20,7 +20,7 @@ class DiscoveredResource(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DiscoveredResource:
+def _deserialize_cbor(data: dict) -> DiscoveredResource:
     out: DiscoveredResource = {}  # type: ignore[typeddict-item]
     if data.get("resourceIdentifier") is not None:
         out["resource_identifier"] = data["resourceIdentifier"]

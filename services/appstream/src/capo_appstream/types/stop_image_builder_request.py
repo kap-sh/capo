@@ -14,7 +14,7 @@ class StopImageBuilderRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopImageBuilderRequest) -> dict:
+def _serialize_aws_json_1_1(value: StopImageBuilderRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -22,7 +22,7 @@ def serialize_aws_json_1_1(value: StopImageBuilderRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StopImageBuilderRequest) -> dict:
+def _serialize_cbor(value: StopImageBuilderRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]

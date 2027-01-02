@@ -14,13 +14,13 @@ class FilterByEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterByEntity) -> dict:
+def _serialize_json(value: FilterByEntity) -> dict:
     out: dict = {}
     out["entityId"] = value["entity_id"]
     return out
 
 
-def deserialize_json(data: dict) -> FilterByEntity:
+def _deserialize_json(data: dict) -> FilterByEntity:
     out: FilterByEntity = {}  # type: ignore[typeddict-item]
     if data.get("entityId") is not None:
         out["entity_id"] = data["entityId"]

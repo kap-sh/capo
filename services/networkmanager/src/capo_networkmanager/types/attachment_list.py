@@ -9,12 +9,12 @@ AttachmentList: TypeAlias = list["capo_networkmanager.types.attachment.Attachmen
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AttachmentList:
+def _deserialize_json(data: list) -> AttachmentList:
     import capo_networkmanager.types.attachment
 
     out: AttachmentList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_networkmanager.types.attachment.deserialize_json(item))
+        out.append(capo_networkmanager.types.attachment._deserialize_json(item))
     return out

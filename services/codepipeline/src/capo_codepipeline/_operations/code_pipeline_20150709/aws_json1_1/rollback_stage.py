@@ -35,31 +35,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConflictException":
-            raise capo_codepipeline.errors.conflict_exception.ConflictException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.conflict_exception.ConflictException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "PipelineExecutionNotFoundException":
-            raise capo_codepipeline.errors.pipeline_execution_not_found_exception.PipelineExecutionNotFoundException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.pipeline_execution_not_found_exception.PipelineExecutionNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "PipelineExecutionOutdatedException":
-            raise capo_codepipeline.errors.pipeline_execution_outdated_exception.PipelineExecutionOutdatedException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.pipeline_execution_outdated_exception.PipelineExecutionOutdatedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "PipelineNotFoundException":
-            raise capo_codepipeline.errors.pipeline_not_found_exception.PipelineNotFoundException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.pipeline_not_found_exception.PipelineNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "StageNotFoundException":
-            raise capo_codepipeline.errors.stage_not_found_exception.StageNotFoundException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.stage_not_found_exception.StageNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnableToRollbackStageException":
-            raise capo_codepipeline.errors.unable_to_rollback_stage_exception.UnableToRollbackStageException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.unable_to_rollback_stage_exception.UnableToRollbackStageException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_codepipeline.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -70,7 +70,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codepipeline.types.rollback_stage_output.RollbackStageOutput:
     out: capo_codepipeline.types.rollback_stage_output.RollbackStageOutput = (
-        capo_codepipeline.types.rollback_stage_output.deserialize_aws_json_1_1(
+        capo_codepipeline.types.rollback_stage_output._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -81,7 +81,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codepipeline.types.rollback_stage_output.RollbackStageOutput:
     out: capo_codepipeline.types.rollback_stage_output.RollbackStageOutput = (
-        capo_codepipeline.types.rollback_stage_output.deserialize_aws_json_1_1(
+        capo_codepipeline.types.rollback_stage_output._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -133,7 +133,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodePipeline_20150709.RollbackStage"
     body: bytes | None = json.dumps(
-        capo_codepipeline.types.rollback_stage_input.serialize_aws_json_1_1(input_),
+        capo_codepipeline.types.rollback_stage_input._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

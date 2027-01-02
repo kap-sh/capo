@@ -17,12 +17,12 @@ class GetApisResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetApisResponse:
+def _deserialize_json(data: dict) -> GetApisResponse:
     out: GetApisResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_apigatewayv2.types.__list_of_api
 
-        out["items"] = capo_apigatewayv2.types.__list_of_api.deserialize_json(
+        out["items"] = capo_apigatewayv2.types.__list_of_api._deserialize_json(
             data["items"]
         )
     if data.get("nextToken") is not None:

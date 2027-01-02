@@ -22,7 +22,7 @@ class ReviewTemplatePillarReviewSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReviewTemplatePillarReviewSummary:
+def _deserialize_json(data: dict) -> ReviewTemplatePillarReviewSummary:
     out: ReviewTemplatePillarReviewSummary = {}  # type: ignore[typeddict-item]
     if data.get("PillarId") is not None:
         out["pillar_id"] = data["PillarId"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> ReviewTemplatePillarReviewSummary:
         import capo_wellarchitected.types.question_counts
 
         out["question_counts"] = (
-            capo_wellarchitected.types.question_counts.deserialize_json(
+            capo_wellarchitected.types.question_counts._deserialize_json(
                 data["QuestionCounts"]
             )
         )

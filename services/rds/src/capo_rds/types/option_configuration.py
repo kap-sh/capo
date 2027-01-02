@@ -34,7 +34,7 @@ class OptionConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: OptionConfiguration, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -47,7 +47,7 @@ def serialize_query(
     if "db_security_group_memberships" in value:
         import capo_rds.types.db_security_group_name_list
 
-        capo_rds.types.db_security_group_name_list.serialize_query(
+        capo_rds.types.db_security_group_name_list._serialize_query(
             value["db_security_group_memberships"],
             pairs,
             f"{key_prefix}DBSecurityGroupMemberships",
@@ -55,7 +55,7 @@ def serialize_query(
     if "vpc_security_group_memberships" in value:
         import capo_rds.types.vpc_security_group_id_list
 
-        capo_rds.types.vpc_security_group_id_list.serialize_query(
+        capo_rds.types.vpc_security_group_id_list._serialize_query(
             value["vpc_security_group_memberships"],
             pairs,
             f"{key_prefix}VpcSecurityGroupMemberships",
@@ -63,17 +63,17 @@ def serialize_query(
     if "option_settings" in value:
         import capo_rds.types.option_settings_list
 
-        capo_rds.types.option_settings_list.serialize_query(
+        capo_rds.types.option_settings_list._serialize_query(
             value["option_settings"], pairs, f"{key_prefix}OptionSettings"
         )
 
 
-def redact_sensitive(value: OptionConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: OptionConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "option_settings" in value:
         import capo_rds.types.option_settings_list
 
-        out["option_settings"] = capo_rds.types.option_settings_list.redact_sensitive(
+        out["option_settings"] = capo_rds.types.option_settings_list._redact_sensitive(
             value["option_settings"]
         )
     return out

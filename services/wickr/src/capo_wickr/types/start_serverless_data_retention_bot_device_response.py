@@ -14,7 +14,7 @@ class StartServerlessDataRetentionBotDeviceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartServerlessDataRetentionBotDeviceResponse:
+def _deserialize_json(data: dict) -> StartServerlessDataRetentionBotDeviceResponse:
     out: StartServerlessDataRetentionBotDeviceResponse = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]

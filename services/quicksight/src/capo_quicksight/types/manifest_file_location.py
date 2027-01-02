@@ -17,14 +17,14 @@ class ManifestFileLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManifestFileLocation) -> dict:
+def _serialize_json(value: ManifestFileLocation) -> dict:
     out: dict = {}
     out["Bucket"] = value["bucket"]
     out["Key"] = value["key"]
     return out
 
 
-def deserialize_json(data: dict) -> ManifestFileLocation:
+def _deserialize_json(data: dict) -> ManifestFileLocation:
     out: ManifestFileLocation = {}  # type: ignore[typeddict-item]
     if data.get("Bucket") is not None:
         out["bucket"] = data["Bucket"]

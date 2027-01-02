@@ -11,7 +11,7 @@ ReferenceDataSourceDescriptions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ReferenceDataSourceDescriptions:
+def _deserialize_aws_json_1_1(data: list) -> ReferenceDataSourceDescriptions:
     import capo_kinesis_analytics.types.reference_data_source_description
 
     out: ReferenceDataSourceDescriptions = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ReferenceDataSourceDescriptions:
         if item is None:
             continue
         out.append(
-            capo_kinesis_analytics.types.reference_data_source_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics.types.reference_data_source_description._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -27,13 +27,13 @@ class ListModelMonitorConfigsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListModelMonitorConfigsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListModelMonitorConfigsRequest) -> dict:
     out: dict = {}
     if "target_type" in value:
         import capo_sagemaker.types.model_monitor_target_type
 
         out["TargetType"] = (
-            capo_sagemaker.types.model_monitor_target_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_monitor_target_type._serialize_aws_json_1_1(
                 value["target_type"]
             )
         )

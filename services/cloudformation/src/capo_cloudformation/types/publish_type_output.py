@@ -16,7 +16,7 @@ class PublishTypeOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PublishTypeOutput:
+def _deserialize_query(el: Element) -> PublishTypeOutput:
     out: PublishTypeOutput = {}  # type: ignore[typeddict-item]
     child_public_type_arn = el.find("PublicTypeArn")
     if child_public_type_arn is not None:

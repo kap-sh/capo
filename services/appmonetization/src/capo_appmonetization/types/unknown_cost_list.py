@@ -11,9 +11,9 @@ UnknownCostList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnknownCostList) -> list:
+def _serialize_json(value: UnknownCostList) -> list:
     return list(value)
 
 
-def redact_sensitive(value: UnknownCostList) -> list[Any]:
+def _redact_sensitive(value: UnknownCostList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

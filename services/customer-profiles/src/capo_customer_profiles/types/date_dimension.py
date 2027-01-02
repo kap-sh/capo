@@ -17,30 +17,30 @@ class DateDimension(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DateDimension) -> dict:
+def _serialize_json(value: DateDimension) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.date_dimension_type
 
     out["DimensionType"] = (
-        capo_customer_profiles.types.date_dimension_type.serialize_json(
+        capo_customer_profiles.types.date_dimension_type._serialize_json(
             value["dimension_type"]
         )
     )
     import capo_customer_profiles.types.date_values
 
-    out["Values"] = capo_customer_profiles.types.date_values.serialize_json(
+    out["Values"] = capo_customer_profiles.types.date_values._serialize_json(
         value["values"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> DateDimension:
+def _deserialize_json(data: dict) -> DateDimension:
     out: DateDimension = {}  # type: ignore[typeddict-item]
     if data.get("DimensionType") is not None:
         import capo_customer_profiles.types.date_dimension_type
 
         out["dimension_type"] = (
-            capo_customer_profiles.types.date_dimension_type.deserialize_json(
+            capo_customer_profiles.types.date_dimension_type._deserialize_json(
                 data["DimensionType"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> DateDimension:
     if data.get("Values") is not None:
         import capo_customer_profiles.types.date_values
 
-        out["values"] = capo_customer_profiles.types.date_values.deserialize_json(
+        out["values"] = capo_customer_profiles.types.date_values._deserialize_json(
             data["Values"]
         )
     else:

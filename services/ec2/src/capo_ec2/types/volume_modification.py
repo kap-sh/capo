@@ -71,7 +71,7 @@ class VolumeModification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VolumeModification:
+def _deserialize_ec2_query(el: Element) -> VolumeModification:
     out: VolumeModification = {}  # type: ignore[typeddict-item]
     child_volume_id = el.find("volumeId")
     if child_volume_id is not None:
@@ -81,7 +81,7 @@ def deserialize_ec2_query(el: Element) -> VolumeModification:
         import capo_ec2.types.volume_modification_state
 
         out["modification_state"] = (
-            capo_ec2.types.volume_modification_state.deserialize_ec2_query(
+            capo_ec2.types.volume_modification_state._deserialize_ec2_query(
                 child_modification_state
             )
         )
@@ -98,7 +98,7 @@ def deserialize_ec2_query(el: Element) -> VolumeModification:
     if child_target_volume_type is not None:
         import capo_ec2.types.volume_type
 
-        out["target_volume_type"] = capo_ec2.types.volume_type.deserialize_ec2_query(
+        out["target_volume_type"] = capo_ec2.types.volume_type._deserialize_ec2_query(
             child_target_volume_type
         )
     child_target_throughput = el.find("targetThroughput")
@@ -119,7 +119,7 @@ def deserialize_ec2_query(el: Element) -> VolumeModification:
     if child_original_volume_type is not None:
         import capo_ec2.types.volume_type
 
-        out["original_volume_type"] = capo_ec2.types.volume_type.deserialize_ec2_query(
+        out["original_volume_type"] = capo_ec2.types.volume_type._deserialize_ec2_query(
             child_original_volume_type
         )
     child_original_throughput = el.find("originalThroughput")
@@ -137,19 +137,21 @@ def deserialize_ec2_query(el: Element) -> VolumeModification:
     if child_start_time is not None:
         import capo_ec2.types.date_time
 
-        out["start_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["start_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_start_time
         )
     child_end_time = el.find("endTime")
     if child_end_time is not None:
         import capo_ec2.types.date_time
 
-        out["end_time"] = capo_ec2.types.date_time.deserialize_ec2_query(child_end_time)
+        out["end_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
+            child_end_time
+        )
     child_operator = el.find("operator")
     if child_operator is not None:
         import capo_ec2.types.operator_response
 
-        out["operator"] = capo_ec2.types.operator_response.deserialize_ec2_query(
+        out["operator"] = capo_ec2.types.operator_response._deserialize_ec2_query(
             child_operator
         )
     child_original_multi_availability_zone_configuration = el.find(
@@ -159,7 +161,7 @@ def deserialize_ec2_query(el: Element) -> VolumeModification:
         import capo_ec2.types.multi_availability_zone_volume_configuration
 
         out["original_multi_availability_zone_configuration"] = (
-            capo_ec2.types.multi_availability_zone_volume_configuration.deserialize_ec2_query(
+            capo_ec2.types.multi_availability_zone_volume_configuration._deserialize_ec2_query(
                 child_original_multi_availability_zone_configuration
             )
         )
@@ -170,7 +172,7 @@ def deserialize_ec2_query(el: Element) -> VolumeModification:
         import capo_ec2.types.multi_availability_zone_volume_configuration
 
         out["target_multi_availability_zone_configuration"] = (
-            capo_ec2.types.multi_availability_zone_volume_configuration.deserialize_ec2_query(
+            capo_ec2.types.multi_availability_zone_volume_configuration._deserialize_ec2_query(
                 child_target_multi_availability_zone_configuration
             )
         )
@@ -179,7 +181,7 @@ def deserialize_ec2_query(el: Element) -> VolumeModification:
         import capo_ec2.types.trim_on_attach
 
         out["target_trim_on_attach"] = (
-            capo_ec2.types.trim_on_attach.deserialize_ec2_query(
+            capo_ec2.types.trim_on_attach._deserialize_ec2_query(
                 child_target_trim_on_attach
             )
         )
@@ -188,7 +190,7 @@ def deserialize_ec2_query(el: Element) -> VolumeModification:
         import capo_ec2.types.trim_on_attach
 
         out["original_trim_on_attach"] = (
-            capo_ec2.types.trim_on_attach.deserialize_ec2_query(
+            capo_ec2.types.trim_on_attach._deserialize_ec2_query(
                 child_original_trim_on_attach
             )
         )

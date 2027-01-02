@@ -21,7 +21,7 @@ class ModelClientConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelClientConfig) -> dict:
+def _serialize_aws_json_1_1(value: ModelClientConfig) -> dict:
     out: dict = {}
     if "invocations_timeout_in_seconds" in value:
         out["InvocationsTimeoutInSeconds"] = value["invocations_timeout_in_seconds"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: ModelClientConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ModelClientConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ModelClientConfig:
     out: ModelClientConfig = {}  # type: ignore[typeddict-item]
     if data.get("InvocationsTimeoutInSeconds") is not None:
         out["invocations_timeout_in_seconds"] = data["InvocationsTimeoutInSeconds"]

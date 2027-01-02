@@ -11,12 +11,12 @@ GremlinQueries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GremlinQueries:
+def _deserialize_json(data: list) -> GremlinQueries:
     import capo_neptunedata.types.gremlin_query_status
 
     out: GremlinQueries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_neptunedata.types.gremlin_query_status.deserialize_json(item))
+        out.append(capo_neptunedata.types.gremlin_query_status._deserialize_json(item))
     return out

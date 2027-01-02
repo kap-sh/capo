@@ -19,7 +19,7 @@ Caller: TypeAlias = CallerAgentAliasArnMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Caller:
+def _deserialize_json(data: dict) -> Caller:
     if data.get("agentAliasArn") is not None:
         return {"agentAliasArn": data["agentAliasArn"]}
     else:

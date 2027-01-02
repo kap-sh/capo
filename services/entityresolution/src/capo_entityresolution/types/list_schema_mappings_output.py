@@ -19,13 +19,13 @@ class ListSchemaMappingsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSchemaMappingsOutput:
+def _deserialize_json(data: dict) -> ListSchemaMappingsOutput:
     out: ListSchemaMappingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("schemaList") is not None:
         import capo_entityresolution.types.schema_mapping_list
 
         out["schema_list"] = (
-            capo_entityresolution.types.schema_mapping_list.deserialize_json(
+            capo_entityresolution.types.schema_mapping_list._deserialize_json(
                 data["schemaList"]
             )
         )

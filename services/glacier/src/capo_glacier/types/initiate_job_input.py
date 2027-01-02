@@ -19,12 +19,12 @@ class InitiateJobInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InitiateJobInput) -> dict:
+def _serialize_json(value: InitiateJobInput) -> dict:
     out: dict = {}
     if "job_parameters" in value:
         import capo_glacier.types.job_parameters
 
-        out["jobParameters"] = capo_glacier.types.job_parameters.serialize_json(
+        out["jobParameters"] = capo_glacier.types.job_parameters._serialize_json(
             value["job_parameters"]
         )
     return out

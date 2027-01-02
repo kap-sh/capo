@@ -11,9 +11,9 @@ WebhookSignedMessageComposition: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WebhookSignedMessageComposition) -> str:
+def _serialize_cbor(value: WebhookSignedMessageComposition) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> WebhookSignedMessageComposition:
+def _deserialize_cbor(data: str) -> WebhookSignedMessageComposition:
     return cast(WebhookSignedMessageComposition, data)

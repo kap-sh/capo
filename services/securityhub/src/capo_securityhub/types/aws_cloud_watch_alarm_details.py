@@ -83,7 +83,7 @@ class AwsCloudWatchAlarmDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCloudWatchAlarmDetails) -> dict:
+def _serialize_json(value: AwsCloudWatchAlarmDetails) -> dict:
     out: dict = {}
     if "actions_enabled" in value:
         out["ActionsEnabled"] = value["actions_enabled"]
@@ -91,7 +91,7 @@ def serialize_json(value: AwsCloudWatchAlarmDetails) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["AlarmActions"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["alarm_actions"]
             )
         )
@@ -113,7 +113,7 @@ def serialize_json(value: AwsCloudWatchAlarmDetails) -> dict:
         import capo_securityhub.types.aws_cloud_watch_alarm_dimensions_list
 
         out["Dimensions"] = (
-            capo_securityhub.types.aws_cloud_watch_alarm_dimensions_list.serialize_json(
+            capo_securityhub.types.aws_cloud_watch_alarm_dimensions_list._serialize_json(
                 value["dimensions"]
             )
         )
@@ -129,7 +129,7 @@ def serialize_json(value: AwsCloudWatchAlarmDetails) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["InsufficientDataActions"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["insufficient_data_actions"]
             )
         )
@@ -140,7 +140,7 @@ def serialize_json(value: AwsCloudWatchAlarmDetails) -> dict:
     if "ok_actions" in value:
         import capo_securityhub.types.non_empty_string_list
 
-        out["OkActions"] = capo_securityhub.types.non_empty_string_list.serialize_json(
+        out["OkActions"] = capo_securityhub.types.non_empty_string_list._serialize_json(
             value["ok_actions"]
         )
     if "period" in value:
@@ -166,7 +166,7 @@ def serialize_json(value: AwsCloudWatchAlarmDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsCloudWatchAlarmDetails:
+def _deserialize_json(data: dict) -> AwsCloudWatchAlarmDetails:
     out: AwsCloudWatchAlarmDetails = {}  # type: ignore[typeddict-item]
     if data.get("ActionsEnabled") is not None:
         out["actions_enabled"] = data["ActionsEnabled"]
@@ -174,7 +174,7 @@ def deserialize_json(data: dict) -> AwsCloudWatchAlarmDetails:
         import capo_securityhub.types.non_empty_string_list
 
         out["alarm_actions"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["AlarmActions"]
             )
         )
@@ -196,7 +196,7 @@ def deserialize_json(data: dict) -> AwsCloudWatchAlarmDetails:
         import capo_securityhub.types.aws_cloud_watch_alarm_dimensions_list
 
         out["dimensions"] = (
-            capo_securityhub.types.aws_cloud_watch_alarm_dimensions_list.deserialize_json(
+            capo_securityhub.types.aws_cloud_watch_alarm_dimensions_list._deserialize_json(
                 data["Dimensions"]
             )
         )
@@ -212,7 +212,7 @@ def deserialize_json(data: dict) -> AwsCloudWatchAlarmDetails:
         import capo_securityhub.types.non_empty_string_list
 
         out["insufficient_data_actions"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["InsufficientDataActions"]
             )
         )
@@ -224,7 +224,7 @@ def deserialize_json(data: dict) -> AwsCloudWatchAlarmDetails:
         import capo_securityhub.types.non_empty_string_list
 
         out["ok_actions"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["OkActions"]
             )
         )

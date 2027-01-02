@@ -21,7 +21,7 @@ class ScheduledActionAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ScheduledActionAssociation:
+def _deserialize_aws_json_1_1(data: dict) -> ScheduledActionAssociation:
     out: ScheduledActionAssociation = {}  # type: ignore[typeddict-item]
     if data.get("namespaceName") is not None:
         out["namespace_name"] = data["namespaceName"]

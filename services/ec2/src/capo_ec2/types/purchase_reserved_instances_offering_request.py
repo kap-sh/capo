@@ -30,7 +30,7 @@ class PurchaseReservedInstancesOfferingRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: PurchaseReservedInstancesOfferingRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -48,7 +48,7 @@ def serialize_ec2_query(
     if "purchase_time" in value:
         import capo_ec2.types.date_time
 
-        capo_ec2.types.date_time.serialize_ec2_query(
+        capo_ec2.types.date_time._serialize_ec2_query(
             value["purchase_time"], pairs, f"{key_prefix}PurchaseTime"
         )
     if "dry_run" in value:
@@ -56,6 +56,6 @@ def serialize_ec2_query(
     if "limit_price" in value:
         import capo_ec2.types.reserved_instance_limit_price
 
-        capo_ec2.types.reserved_instance_limit_price.serialize_ec2_query(
+        capo_ec2.types.reserved_instance_limit_price._serialize_ec2_query(
             value["limit_price"], pairs, f"{key_prefix}LimitPrice"
         )

@@ -17,7 +17,7 @@ class AccountEntity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AccountEntity:
+def _deserialize_aws_json_1_1(data: dict) -> AccountEntity:
     out: AccountEntity = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(data: dict) -> AccountEntity:
         import capo_health.types.account_tag_set
 
         out["account_tags"] = (
-            capo_health.types.account_tag_set.deserialize_aws_json_1_1(
+            capo_health.types.account_tag_set._deserialize_aws_json_1_1(
                 data["accountTags"]
             )
         )
@@ -33,14 +33,14 @@ def deserialize_aws_json_1_1(data: dict) -> AccountEntity:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AccountEntity:
+def _deserialize_cbor(data: dict) -> AccountEntity:
     out: AccountEntity = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
     if data.get("accountTags") is not None:
         import capo_health.types.account_tag_set
 
-        out["account_tags"] = capo_health.types.account_tag_set.deserialize_cbor(
+        out["account_tags"] = capo_health.types.account_tag_set._deserialize_cbor(
             data["accountTags"]
         )
     return out

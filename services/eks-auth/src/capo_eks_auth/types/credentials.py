@@ -20,7 +20,7 @@ class Credentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Credentials:
+def _deserialize_json(data: dict) -> Credentials:
     out: Credentials = {}  # type: ignore[typeddict-item]
     if data.get("sessionToken") is not None:
         out["session_token"] = data["sessionToken"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> Credentials:
     if data.get("expiration") is not None:
         import capo_eks_auth.types._prelude.timestamp
 
-        out["expiration"] = capo_eks_auth.types._prelude.timestamp.deserialize_json(
+        out["expiration"] = capo_eks_auth.types._prelude.timestamp._deserialize_json(
             data["expiration"]
         )
     else:

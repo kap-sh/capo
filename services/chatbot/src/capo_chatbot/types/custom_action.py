@@ -32,7 +32,7 @@ class CustomAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CustomAction:
+def _deserialize_json(data: dict) -> CustomAction:
     out: CustomAction = {}  # type: ignore[typeddict-item]
     if data.get("CustomActionArn") is not None:
         out["custom_action_arn"] = data["CustomActionArn"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> CustomAction:
         import capo_chatbot.types.custom_action_definition
 
         out["definition"] = (
-            capo_chatbot.types.custom_action_definition.deserialize_json(
+            capo_chatbot.types.custom_action_definition._deserialize_json(
                 data["Definition"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> CustomAction:
         import capo_chatbot.types.custom_action_attachment_list
 
         out["attachments"] = (
-            capo_chatbot.types.custom_action_attachment_list.deserialize_json(
+            capo_chatbot.types.custom_action_attachment_list._deserialize_json(
                 data["Attachments"]
             )
         )

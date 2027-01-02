@@ -20,7 +20,7 @@ class MonitoringNetworkConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonitoringNetworkConfig) -> dict:
+def _serialize_aws_json_1_1(value: MonitoringNetworkConfig) -> dict:
     out: dict = {}
     if "enable_inter_container_traffic_encryption" in value:
         out["EnableInterContainerTrafficEncryption"] = value[
@@ -31,13 +31,13 @@ def serialize_aws_json_1_1(value: MonitoringNetworkConfig) -> dict:
     if "vpc_config" in value:
         import capo_sagemaker.types.vpc_config
 
-        out["VpcConfig"] = capo_sagemaker.types.vpc_config.serialize_aws_json_1_1(
+        out["VpcConfig"] = capo_sagemaker.types.vpc_config._serialize_aws_json_1_1(
             value["vpc_config"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MonitoringNetworkConfig:
+def _deserialize_aws_json_1_1(data: dict) -> MonitoringNetworkConfig:
     out: MonitoringNetworkConfig = {}  # type: ignore[typeddict-item]
     if data.get("EnableInterContainerTrafficEncryption") is not None:
         out["enable_inter_container_traffic_encryption"] = data[
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> MonitoringNetworkConfig:
     if data.get("VpcConfig") is not None:
         import capo_sagemaker.types.vpc_config
 
-        out["vpc_config"] = capo_sagemaker.types.vpc_config.deserialize_aws_json_1_1(
+        out["vpc_config"] = capo_sagemaker.types.vpc_config._deserialize_aws_json_1_1(
             data["VpcConfig"]
         )
     return out

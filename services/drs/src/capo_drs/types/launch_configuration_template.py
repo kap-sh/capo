@@ -48,7 +48,7 @@ class LaunchConfigurationTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LaunchConfigurationTemplate:
+def _deserialize_json(data: dict) -> LaunchConfigurationTemplate:
     out: LaunchConfigurationTemplate = {}  # type: ignore[typeddict-item]
     if data.get("launchConfigurationTemplateID") is not None:
         out["launch_configuration_template_id"] = data["launchConfigurationTemplateID"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> LaunchConfigurationTemplate:
     if data.get("tags") is not None:
         import capo_drs.types.tags_map
 
-        out["tags"] = capo_drs.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_drs.types.tags_map._deserialize_json(data["tags"])
     if data.get("launchDisposition") is not None:
         out["launch_disposition"] = data["launchDisposition"]
     if data.get("targetInstanceTypeRightSizingMethod") is not None:
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> LaunchConfigurationTemplate:
     if data.get("licensing") is not None:
         import capo_drs.types.licensing
 
-        out["licensing"] = capo_drs.types.licensing.deserialize_json(data["licensing"])
+        out["licensing"] = capo_drs.types.licensing._deserialize_json(data["licensing"])
     if data.get("exportBucketArn") is not None:
         out["export_bucket_arn"] = data["exportBucketArn"]
     if data.get("postLaunchEnabled") is not None:
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> LaunchConfigurationTemplate:
     return out
 
 
-def redact_sensitive(value: LaunchConfigurationTemplate) -> dict[str, Any]:
+def _redact_sensitive(value: LaunchConfigurationTemplate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

@@ -11,9 +11,9 @@ SignInMethod: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SignInMethod) -> str:
+def _serialize_json(value: SignInMethod) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SignInMethod:
+def _deserialize_json(data: str) -> SignInMethod:
     return cast(SignInMethod, data)

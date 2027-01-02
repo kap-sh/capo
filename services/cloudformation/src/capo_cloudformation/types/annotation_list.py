@@ -11,19 +11,19 @@ AnnotationList: TypeAlias = list["capo_cloudformation.types.annotation.Annotatio
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AnnotationList:
+def _deserialize_query(el: Element) -> AnnotationList:
     import capo_cloudformation.types.annotation
 
     out: AnnotationList = []
     for child in el.findall("member"):
-        out.append(capo_cloudformation.types.annotation.deserialize_query(child))
+        out.append(capo_cloudformation.types.annotation._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> AnnotationList:
+def _deserialize_query_flat(parent: Element, tag: str) -> AnnotationList:
     import capo_cloudformation.types.annotation
 
     out: AnnotationList = []
     for child in parent.findall(tag):
-        out.append(capo_cloudformation.types.annotation.deserialize_query(child))
+        out.append(capo_cloudformation.types.annotation._deserialize_query(child))
     return out

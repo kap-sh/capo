@@ -16,13 +16,13 @@ class UserHierarchyGroupSearchFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserHierarchyGroupSearchFilter) -> dict:
+def _serialize_json(value: UserHierarchyGroupSearchFilter) -> dict:
     out: dict = {}
     if "attribute_filter" in value:
         import capo_connect.types.control_plane_attribute_filter
 
         out["AttributeFilter"] = (
-            capo_connect.types.control_plane_attribute_filter.serialize_json(
+            capo_connect.types.control_plane_attribute_filter._serialize_json(
                 value["attribute_filter"]
             )
         )

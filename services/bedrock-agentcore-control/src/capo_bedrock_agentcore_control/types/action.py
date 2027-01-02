@@ -29,7 +29,7 @@ Action: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Action) -> dict:
+def _serialize_json(value: Action) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Action: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -38,7 +38,7 @@ def serialize_json(value: Action) -> dict:
         import capo_bedrock_agentcore_control.types.configuration_bundle_action
 
         return {
-            "configurationBundle": capo_bedrock_agentcore_control.types.configuration_bundle_action.serialize_json(
+            "configurationBundle": capo_bedrock_agentcore_control.types.configuration_bundle_action._serialize_json(
                 value["configurationBundle"]
             )
         }
@@ -46,7 +46,7 @@ def serialize_json(value: Action) -> dict:
         import capo_bedrock_agentcore_control.types.route_to_target_action
 
         return {
-            "routeToTarget": capo_bedrock_agentcore_control.types.route_to_target_action.serialize_json(
+            "routeToTarget": capo_bedrock_agentcore_control.types.route_to_target_action._serialize_json(
                 value["routeToTarget"]
             )
         }
@@ -54,12 +54,12 @@ def serialize_json(value: Action) -> dict:
         raise SerializationError("Action: no variant present")
 
 
-def deserialize_json(data: dict) -> Action:
+def _deserialize_json(data: dict) -> Action:
     if data.get("configurationBundle") is not None:
         import capo_bedrock_agentcore_control.types.configuration_bundle_action
 
         return {
-            "configurationBundle": capo_bedrock_agentcore_control.types.configuration_bundle_action.deserialize_json(
+            "configurationBundle": capo_bedrock_agentcore_control.types.configuration_bundle_action._deserialize_json(
                 data["configurationBundle"]
             )
         }
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> Action:
         import capo_bedrock_agentcore_control.types.route_to_target_action
 
         return {
-            "routeToTarget": capo_bedrock_agentcore_control.types.route_to_target_action.deserialize_json(
+            "routeToTarget": capo_bedrock_agentcore_control.types.route_to_target_action._deserialize_json(
                 data["routeToTarget"]
             )
         }
@@ -80,13 +80,13 @@ def deserialize_json(data: dict) -> Action:
         raise DeserializationError("Action: no recognized variant key")
 
 
-def redact_sensitive(value: Action) -> dict[str, Any]:
+def _redact_sensitive(value: Action) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "routeToTarget" in value:
         import capo_bedrock_agentcore_control.types.route_to_target_action
 
         out["routeToTarget"] = (
-            capo_bedrock_agentcore_control.types.route_to_target_action.redact_sensitive(
+            capo_bedrock_agentcore_control.types.route_to_target_action._redact_sensitive(
                 value["routeToTarget"]
             )
         )

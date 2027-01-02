@@ -47,7 +47,7 @@ class Application(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Application:
+def _deserialize_json(data: dict) -> Application:
     out: Application = {}  # type: ignore[typeddict-item]
     if data.get("applicationID") is not None:
         out["application_id"] = data["applicationID"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> Application:
         import capo_mgn.types.application_aggregated_status
 
         out["application_aggregated_status"] = (
-            capo_mgn.types.application_aggregated_status.deserialize_json(
+            capo_mgn.types.application_aggregated_status._deserialize_json(
                 data["applicationAggregatedStatus"]
             )
         )
@@ -74,13 +74,13 @@ def deserialize_json(data: dict) -> Application:
     if data.get("tags") is not None:
         import capo_mgn.types.tags_map
 
-        out["tags"] = capo_mgn.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_mgn.types.tags_map._deserialize_json(data["tags"])
     if data.get("waveID") is not None:
         out["wave_id"] = data["waveID"]
     return out
 
 
-def redact_sensitive(value: Application) -> dict[str, Any]:
+def _redact_sensitive(value: Application) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

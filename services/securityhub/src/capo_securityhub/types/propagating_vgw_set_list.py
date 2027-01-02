@@ -11,18 +11,18 @@ PropagatingVgwSetList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropagatingVgwSetList) -> list:
+def _serialize_json(value: PropagatingVgwSetList) -> list:
     import capo_securityhub.types.propagating_vgw_set_details
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.propagating_vgw_set_details.serialize_json(item)
+            capo_securityhub.types.propagating_vgw_set_details._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> PropagatingVgwSetList:
+def _deserialize_json(data: list) -> PropagatingVgwSetList:
     import capo_securityhub.types.propagating_vgw_set_details
 
     out: PropagatingVgwSetList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> PropagatingVgwSetList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.propagating_vgw_set_details.deserialize_json(item)
+            capo_securityhub.types.propagating_vgw_set_details._deserialize_json(item)
         )
     return out

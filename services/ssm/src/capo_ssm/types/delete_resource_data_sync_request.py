@@ -19,7 +19,7 @@ class DeleteResourceDataSyncRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteResourceDataSyncRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteResourceDataSyncRequest) -> dict:
     out: dict = {}
     out["SyncName"] = value["sync_name"]
     if "sync_type" in value:

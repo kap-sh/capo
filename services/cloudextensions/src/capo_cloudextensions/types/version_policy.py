@@ -21,13 +21,13 @@ class VersionPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VersionPolicy) -> dict:
+def _serialize_json(value: VersionPolicy) -> dict:
     out: dict = {}
     if "update_strategy" in value:
         import capo_cloudextensions.types.update_strategy
 
         out["updateStrategy"] = (
-            capo_cloudextensions.types.update_strategy.serialize_json(
+            capo_cloudextensions.types.update_strategy._serialize_json(
                 value["update_strategy"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_json(value: VersionPolicy) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VersionPolicy:
+def _deserialize_json(data: dict) -> VersionPolicy:
     out: VersionPolicy = {}  # type: ignore[typeddict-item]
     if data.get("updateStrategy") is not None:
         import capo_cloudextensions.types.update_strategy
 
         out["update_strategy"] = (
-            capo_cloudextensions.types.update_strategy.deserialize_json(
+            capo_cloudextensions.types.update_strategy._deserialize_json(
                 data["updateStrategy"]
             )
         )

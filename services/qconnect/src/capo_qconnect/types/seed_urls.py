@@ -9,21 +9,21 @@ SeedUrls: TypeAlias = list["capo_qconnect.types.seed_url.SeedUrl"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SeedUrls) -> list:
+def _serialize_json(value: SeedUrls) -> list:
     import capo_qconnect.types.seed_url
 
     out: list = []
     for item in value:
-        out.append(capo_qconnect.types.seed_url.serialize_json(item))
+        out.append(capo_qconnect.types.seed_url._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> SeedUrls:
+def _deserialize_json(data: list) -> SeedUrls:
     import capo_qconnect.types.seed_url
 
     out: SeedUrls = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qconnect.types.seed_url.deserialize_json(item))
+        out.append(capo_qconnect.types.seed_url._deserialize_json(item))
     return out

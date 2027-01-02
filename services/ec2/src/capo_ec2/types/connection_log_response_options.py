@@ -23,7 +23,7 @@ class ConnectionLogResponseOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ConnectionLogResponseOptions:
+def _deserialize_ec2_query(el: Element) -> ConnectionLogResponseOptions:
     out: ConnectionLogResponseOptions = {}  # type: ignore[typeddict-item]
     child_enabled = el.find("Enabled")
     if child_enabled is not None:

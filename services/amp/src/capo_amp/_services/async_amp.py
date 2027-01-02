@@ -241,7 +241,7 @@ class AsyncampClient:
         self.scraper = AsyncScraper(self)
         self.workspace = AsyncWorkspace(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncampClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -310,7 +310,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDefaultScraperConfiguration")
         )
         input_: capo_amp.types.get_default_scraper_configuration_request.GetDefaultScraperConfigurationRequest = {}
@@ -358,7 +358,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_amp.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -410,7 +410,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_amp.types.tag_resource_request.TagResourceRequest = {
@@ -463,7 +463,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_amp.types.untag_resource_request.UntagResourceRequest = {
@@ -542,7 +542,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateScraper")
         )
         input_: capo_amp.types.create_scraper_request.CreateScraperRequest = {
@@ -610,7 +610,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeScraper")
         )
         input_: capo_amp.types.describe_scraper_request.DescribeScraperRequest = {
@@ -793,7 +793,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateScraper")
         )
         input_: capo_amp.types.update_scraper_request.UpdateScraperRequest = {
@@ -866,7 +866,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteScraper")
         )
         input_: capo_amp.types.delete_scraper_request.DeleteScraperRequest = {
@@ -930,7 +930,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListScrapers")
         )
         input_: capo_amp.types.list_scrapers_request.ListScrapersRequest = {}
@@ -1014,7 +1014,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateScraperLoggingConfiguration")
         )
         input_: capo_amp.types.update_scraper_logging_configuration_request.UpdateScraperLoggingConfigurationRequest = {
@@ -1066,7 +1066,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeScraperLoggingConfiguration")
         )
         input_: capo_amp.types.describe_scraper_logging_configuration_request.DescribeScraperLoggingConfigurationRequest = {
@@ -1118,7 +1118,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteScraperLoggingConfiguration")
         )
         input_: capo_amp.types.delete_scraper_logging_configuration_request.DeleteScraperLoggingConfigurationRequest = {
@@ -1180,7 +1180,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorkspace")
         )
         input_: capo_amp.types.create_workspace_request.CreateWorkspaceRequest = {}
@@ -1237,7 +1237,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeWorkspace")
         )
         input_: capo_amp.types.describe_workspace_request.DescribeWorkspaceRequest = {
@@ -1401,7 +1401,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWorkspaceAlias")
         )
         input_: capo_amp.types.update_workspace_alias_request.UpdateWorkspaceAliasRequest = {
@@ -1459,7 +1459,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkspace")
         )
         input_: capo_amp.types.delete_workspace_request.DeleteWorkspaceRequest = {
@@ -1515,7 +1515,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkspaces")
         )
         input_: capo_amp.types.list_workspaces_request.ListWorkspacesRequest = {}
@@ -1601,7 +1601,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAlertManagerDefinition")
         )
         input_: capo_amp.types.create_alert_manager_definition_request.CreateAlertManagerDefinitionRequest = {
@@ -1655,7 +1655,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAlertManagerDefinition")
         )
         input_: capo_amp.types.describe_alert_manager_definition_request.DescribeAlertManagerDefinitionRequest = {
@@ -1713,7 +1713,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAlertManagerDefinition")
         )
         input_: capo_amp.types.put_alert_manager_definition_request.PutAlertManagerDefinitionRequest = {
@@ -1770,7 +1770,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAlertManagerDefinition")
         )
         input_: capo_amp.types.delete_alert_manager_definition_request.DeleteAlertManagerDefinitionRequest = {
@@ -1848,7 +1848,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAnomalyDetector")
         )
         input_: capo_amp.types.create_anomaly_detector_request.CreateAnomalyDetectorRequest = {
@@ -1932,7 +1932,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAnomalyDetector")
         )
         input_: capo_amp.types.put_anomaly_detector_request.PutAnomalyDetectorRequest = {
@@ -1995,7 +1995,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAnomalyDetector")
         )
         input_: capo_amp.types.describe_anomaly_detector_request.DescribeAnomalyDetectorRequest = {
@@ -2167,7 +2167,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAnomalyDetector")
         )
         input_: capo_amp.types.delete_anomaly_detector_request.DeleteAnomalyDetectorRequest = {
@@ -2229,7 +2229,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAnomalyDetectors")
         )
         input_: capo_amp.types.list_anomaly_detectors_request.ListAnomalyDetectorsRequest = {
@@ -2320,7 +2320,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLoggingConfiguration")
         )
         input_: capo_amp.types.create_logging_configuration_request.CreateLoggingConfigurationRequest = {
@@ -2373,7 +2373,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLoggingConfiguration")
         )
         input_: capo_amp.types.describe_logging_configuration_request.DescribeLoggingConfigurationRequest = {
@@ -2429,7 +2429,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLoggingConfiguration")
         )
         input_: capo_amp.types.update_logging_configuration_request.UpdateLoggingConfigurationRequest = {
@@ -2485,7 +2485,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLoggingConfiguration")
         )
         input_: capo_amp.types.delete_logging_configuration_request.DeleteLoggingConfigurationRequest = {
@@ -2543,7 +2543,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateQueryLoggingConfiguration")
         )
         input_: capo_amp.types.create_query_logging_configuration_request.CreateQueryLoggingConfigurationRequest = {
@@ -2596,7 +2596,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeQueryLoggingConfiguration")
         )
         input_: capo_amp.types.describe_query_logging_configuration_request.DescribeQueryLoggingConfigurationRequest = {
@@ -2652,7 +2652,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateQueryLoggingConfiguration")
         )
         input_: capo_amp.types.update_query_logging_configuration_request.UpdateQueryLoggingConfigurationRequest = {
@@ -2708,7 +2708,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteQueryLoggingConfiguration")
         )
         input_: capo_amp.types.delete_query_logging_configuration_request.DeleteQueryLoggingConfigurationRequest = {
@@ -2773,7 +2773,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRuleGroupsNamespace")
         )
         input_: capo_amp.types.create_rule_groups_namespace_request.CreateRuleGroupsNamespaceRequest = {
@@ -2832,7 +2832,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRuleGroupsNamespace")
         )
         input_: capo_amp.types.describe_rule_groups_namespace_request.DescribeRuleGroupsNamespaceRequest = {
@@ -2893,7 +2893,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutRuleGroupsNamespace")
         )
         input_: capo_amp.types.put_rule_groups_namespace_request.PutRuleGroupsNamespaceRequest = {
@@ -2953,7 +2953,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRuleGroupsNamespace")
         )
         input_: capo_amp.types.delete_rule_groups_namespace_request.DeleteRuleGroupsNamespaceRequest = {
@@ -3015,7 +3015,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRuleGroupsNamespaces")
         )
         input_: capo_amp.types.list_rule_groups_namespaces_request.ListRuleGroupsNamespacesRequest = {
@@ -3099,7 +3099,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeWorkspaceConfiguration")
         )
         input_: capo_amp.types.describe_workspace_configuration_request.DescribeWorkspaceConfigurationRequest = {
@@ -3165,7 +3165,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWorkspaceConfiguration")
         )
         input_: capo_amp.types.update_workspace_configuration_request.UpdateWorkspaceConfigurationRequest = {
@@ -3237,7 +3237,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_amp.types.put_resource_policy_request.PutResourcePolicyRequest = {
@@ -3293,7 +3293,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeResourcePolicy")
         )
         input_: capo_amp.types.describe_resource_policy_request.DescribeResourcePolicyRequest = {
@@ -3348,7 +3348,7 @@ class AsyncampClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_amp.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {

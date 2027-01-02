@@ -11,5 +11,5 @@ TrustCenterProvider: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TrustCenterProvider:
+def _deserialize_json(data: str) -> TrustCenterProvider:
     return cast(TrustCenterProvider, data)

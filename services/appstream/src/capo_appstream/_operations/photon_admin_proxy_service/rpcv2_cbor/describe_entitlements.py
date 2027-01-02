@@ -30,15 +30,15 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "EntitlementNotFoundException":
-            raise capo_appstream.errors.entitlement_not_found_exception.EntitlementNotFoundException.from_cbor(
+            raise capo_appstream.errors.entitlement_not_found_exception.EntitlementNotFoundException._from_cbor(
                 data, message, response=response
             )
         case "OperationNotPermittedException":
-            raise capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException.from_cbor(
+            raise capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException._from_cbor(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+            raise capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -48,7 +48,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_appstream.types.describe_entitlements_result.DescribeEntitlementsResult:
-    out: capo_appstream.types.describe_entitlements_result.DescribeEntitlementsResult = capo_appstream.types.describe_entitlements_result.deserialize_cbor(
+    out: capo_appstream.types.describe_entitlements_result.DescribeEntitlementsResult = capo_appstream.types.describe_entitlements_result._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -57,7 +57,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_appstream.types.describe_entitlements_result.DescribeEntitlementsResult:
-    out: capo_appstream.types.describe_entitlements_result.DescribeEntitlementsResult = capo_appstream.types.describe_entitlements_result.deserialize_cbor(
+    out: capo_appstream.types.describe_entitlements_result.DescribeEntitlementsResult = capo_appstream.types.describe_entitlements_result._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -112,7 +112,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_appstream.types.describe_entitlements_request.serialize_cbor(input_)
+        capo_appstream.types.describe_entitlements_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

@@ -9,5 +9,5 @@ Tools: TypeAlias = list["capo_inspector2.types.tool.Tool"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Tools:
+def _deserialize_json(data: list) -> Tools:
     return [item for item in data if item is not None]

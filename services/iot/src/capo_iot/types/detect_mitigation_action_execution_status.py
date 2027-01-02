@@ -11,5 +11,5 @@ DetectMitigationActionExecutionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DetectMitigationActionExecutionStatus:
+def _deserialize_json(data: str) -> DetectMitigationActionExecutionStatus:
     return cast(DetectMitigationActionExecutionStatus, data)

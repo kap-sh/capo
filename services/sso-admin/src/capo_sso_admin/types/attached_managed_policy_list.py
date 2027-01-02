@@ -11,7 +11,7 @@ AttachedManagedPolicyList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AttachedManagedPolicyList:
+def _deserialize_aws_json_1_1(data: list) -> AttachedManagedPolicyList:
     import capo_sso_admin.types.attached_managed_policy
 
     out: AttachedManagedPolicyList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> AttachedManagedPolicyList:
         if item is None:
             continue
         out.append(
-            capo_sso_admin.types.attached_managed_policy.deserialize_aws_json_1_1(item)
+            capo_sso_admin.types.attached_managed_policy._deserialize_aws_json_1_1(item)
         )
     return out

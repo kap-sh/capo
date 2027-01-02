@@ -48,7 +48,7 @@ class GetEngineStatusOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetEngineStatusOutput:
+def _deserialize_json(data: dict) -> GetEngineStatusOutput:
     out: GetEngineStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]
@@ -63,27 +63,29 @@ def deserialize_json(data: dict) -> GetEngineStatusOutput:
     if data.get("gremlin") is not None:
         import capo_neptunedata.types.query_language_version
 
-        out["gremlin"] = capo_neptunedata.types.query_language_version.deserialize_json(
-            data["gremlin"]
+        out["gremlin"] = (
+            capo_neptunedata.types.query_language_version._deserialize_json(
+                data["gremlin"]
+            )
         )
     if data.get("sparql") is not None:
         import capo_neptunedata.types.query_language_version
 
-        out["sparql"] = capo_neptunedata.types.query_language_version.deserialize_json(
+        out["sparql"] = capo_neptunedata.types.query_language_version._deserialize_json(
             data["sparql"]
         )
     if data.get("opencypher") is not None:
         import capo_neptunedata.types.query_language_version
 
         out["opencypher"] = (
-            capo_neptunedata.types.query_language_version.deserialize_json(
+            capo_neptunedata.types.query_language_version._deserialize_json(
                 data["opencypher"]
             )
         )
     if data.get("labMode") is not None:
         import capo_neptunedata.types.string_valued_map
 
-        out["lab_mode"] = capo_neptunedata.types.string_valued_map.deserialize_json(
+        out["lab_mode"] = capo_neptunedata.types.string_valued_map._deserialize_json(
             data["labMode"]
         )
     if data.get("rollingBackTrxCount") is not None:
@@ -95,13 +97,13 @@ def deserialize_json(data: dict) -> GetEngineStatusOutput:
     if data.get("features") is not None:
         import capo_neptunedata.types.document_valued_map
 
-        out["features"] = capo_neptunedata.types.document_valued_map.deserialize_json(
+        out["features"] = capo_neptunedata.types.document_valued_map._deserialize_json(
             data["features"]
         )
     if data.get("settings") is not None:
         import capo_neptunedata.types.string_valued_map
 
-        out["settings"] = capo_neptunedata.types.string_valued_map.deserialize_json(
+        out["settings"] = capo_neptunedata.types.string_valued_map._deserialize_json(
             data["settings"]
         )
     return out

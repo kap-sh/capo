@@ -60,7 +60,7 @@ class GetCapacityTaskOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCapacityTaskOutput:
+def _deserialize_json(data: dict) -> GetCapacityTaskOutput:
     out: GetCapacityTaskOutput = {}  # type: ignore[typeddict-item]
     if data.get("CapacityTaskId") is not None:
         out["capacity_task_id"] = data["CapacityTaskId"]
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> GetCapacityTaskOutput:
         import capo_outposts.types.requested_instance_pools
 
         out["requested_instance_pools"] = (
-            capo_outposts.types.requested_instance_pools.deserialize_json(
+            capo_outposts.types.requested_instance_pools._deserialize_json(
                 data["RequestedInstancePools"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> GetCapacityTaskOutput:
         import capo_outposts.types.instances_to_exclude
 
         out["instances_to_exclude"] = (
-            capo_outposts.types.instances_to_exclude.deserialize_json(
+            capo_outposts.types.instances_to_exclude._deserialize_json(
                 data["InstancesToExclude"]
             )
         )
@@ -94,33 +94,35 @@ def deserialize_json(data: dict) -> GetCapacityTaskOutput:
         import capo_outposts.types.capacity_task_status
 
         out["capacity_task_status"] = (
-            capo_outposts.types.capacity_task_status.deserialize_json(
+            capo_outposts.types.capacity_task_status._deserialize_json(
                 data["CapacityTaskStatus"]
             )
         )
     if data.get("Failed") is not None:
         import capo_outposts.types.capacity_task_failure
 
-        out["failed"] = capo_outposts.types.capacity_task_failure.deserialize_json(
+        out["failed"] = capo_outposts.types.capacity_task_failure._deserialize_json(
             data["Failed"]
         )
     if data.get("CreationDate") is not None:
         import capo_outposts.types.iso8601_timestamp
 
-        out["creation_date"] = capo_outposts.types.iso8601_timestamp.deserialize_json(
+        out["creation_date"] = capo_outposts.types.iso8601_timestamp._deserialize_json(
             data["CreationDate"]
         )
     if data.get("CompletionDate") is not None:
         import capo_outposts.types.iso8601_timestamp
 
-        out["completion_date"] = capo_outposts.types.iso8601_timestamp.deserialize_json(
-            data["CompletionDate"]
+        out["completion_date"] = (
+            capo_outposts.types.iso8601_timestamp._deserialize_json(
+                data["CompletionDate"]
+            )
         )
     if data.get("LastModifiedDate") is not None:
         import capo_outposts.types.iso8601_timestamp
 
         out["last_modified_date"] = (
-            capo_outposts.types.iso8601_timestamp.deserialize_json(
+            capo_outposts.types.iso8601_timestamp._deserialize_json(
                 data["LastModifiedDate"]
             )
         )
@@ -128,7 +130,7 @@ def deserialize_json(data: dict) -> GetCapacityTaskOutput:
         import capo_outposts.types.task_action_on_blocking_instances
 
         out["task_action_on_blocking_instances"] = (
-            capo_outposts.types.task_action_on_blocking_instances.deserialize_json(
+            capo_outposts.types.task_action_on_blocking_instances._deserialize_json(
                 data["TaskActionOnBlockingInstances"]
             )
         )

@@ -9,9 +9,9 @@ EFSAuthorizationConfigIAM: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EFSAuthorizationConfigIAM) -> str:
+def _serialize_json(value: EFSAuthorizationConfigIAM) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EFSAuthorizationConfigIAM:
+def _deserialize_json(data: str) -> EFSAuthorizationConfigIAM:
     return cast(EFSAuthorizationConfigIAM, data)

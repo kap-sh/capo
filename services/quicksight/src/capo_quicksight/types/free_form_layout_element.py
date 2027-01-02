@@ -62,12 +62,12 @@ class FreeFormLayoutElement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FreeFormLayoutElement) -> dict:
+def _serialize_json(value: FreeFormLayoutElement) -> dict:
     out: dict = {}
     out["ElementId"] = value["element_id"]
     import capo_quicksight.types.layout_element_type
 
-    out["ElementType"] = capo_quicksight.types.layout_element_type.serialize_json(
+    out["ElementType"] = capo_quicksight.types.layout_element_type._serialize_json(
         value["element_type"]
     )
     out["XAxisLocation"] = value["x_axis_location"]
@@ -77,14 +77,14 @@ def serialize_json(value: FreeFormLayoutElement) -> dict:
     if "visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["Visibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["Visibility"] = capo_quicksight.types.visibility._serialize_json(
             value["visibility"]
         )
     if "rendering_rules" in value:
         import capo_quicksight.types.sheet_element_rendering_rule_list
 
         out["RenderingRules"] = (
-            capo_quicksight.types.sheet_element_rendering_rule_list.serialize_json(
+            capo_quicksight.types.sheet_element_rendering_rule_list._serialize_json(
                 value["rendering_rules"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_json(value: FreeFormLayoutElement) -> dict:
         import capo_quicksight.types.free_form_layout_element_border_style
 
         out["BorderStyle"] = (
-            capo_quicksight.types.free_form_layout_element_border_style.serialize_json(
+            capo_quicksight.types.free_form_layout_element_border_style._serialize_json(
                 value["border_style"]
             )
         )
@@ -100,7 +100,7 @@ def serialize_json(value: FreeFormLayoutElement) -> dict:
         import capo_quicksight.types.free_form_layout_element_border_style
 
         out["SelectedBorderStyle"] = (
-            capo_quicksight.types.free_form_layout_element_border_style.serialize_json(
+            capo_quicksight.types.free_form_layout_element_border_style._serialize_json(
                 value["selected_border_style"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_json(value: FreeFormLayoutElement) -> dict:
         import capo_quicksight.types.free_form_layout_element_background_style
 
         out["BackgroundStyle"] = (
-            capo_quicksight.types.free_form_layout_element_background_style.serialize_json(
+            capo_quicksight.types.free_form_layout_element_background_style._serialize_json(
                 value["background_style"]
             )
         )
@@ -116,7 +116,7 @@ def serialize_json(value: FreeFormLayoutElement) -> dict:
         import capo_quicksight.types.loading_animation
 
         out["LoadingAnimation"] = (
-            capo_quicksight.types.loading_animation.serialize_json(
+            capo_quicksight.types.loading_animation._serialize_json(
                 value["loading_animation"]
             )
         )
@@ -127,7 +127,7 @@ def serialize_json(value: FreeFormLayoutElement) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FreeFormLayoutElement:
+def _deserialize_json(data: dict) -> FreeFormLayoutElement:
     out: FreeFormLayoutElement = {}  # type: ignore[typeddict-item]
     if data.get("ElementId") is not None:
         out["element_id"] = data["ElementId"]
@@ -137,7 +137,7 @@ def deserialize_json(data: dict) -> FreeFormLayoutElement:
         import capo_quicksight.types.layout_element_type
 
         out["element_type"] = (
-            capo_quicksight.types.layout_element_type.deserialize_json(
+            capo_quicksight.types.layout_element_type._deserialize_json(
                 data["ElementType"]
             )
         )
@@ -166,14 +166,14 @@ def deserialize_json(data: dict) -> FreeFormLayoutElement:
     if data.get("Visibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["Visibility"]
         )
     if data.get("RenderingRules") is not None:
         import capo_quicksight.types.sheet_element_rendering_rule_list
 
         out["rendering_rules"] = (
-            capo_quicksight.types.sheet_element_rendering_rule_list.deserialize_json(
+            capo_quicksight.types.sheet_element_rendering_rule_list._deserialize_json(
                 data["RenderingRules"]
             )
         )
@@ -181,7 +181,7 @@ def deserialize_json(data: dict) -> FreeFormLayoutElement:
         import capo_quicksight.types.free_form_layout_element_border_style
 
         out["border_style"] = (
-            capo_quicksight.types.free_form_layout_element_border_style.deserialize_json(
+            capo_quicksight.types.free_form_layout_element_border_style._deserialize_json(
                 data["BorderStyle"]
             )
         )
@@ -189,7 +189,7 @@ def deserialize_json(data: dict) -> FreeFormLayoutElement:
         import capo_quicksight.types.free_form_layout_element_border_style
 
         out["selected_border_style"] = (
-            capo_quicksight.types.free_form_layout_element_border_style.deserialize_json(
+            capo_quicksight.types.free_form_layout_element_border_style._deserialize_json(
                 data["SelectedBorderStyle"]
             )
         )
@@ -197,7 +197,7 @@ def deserialize_json(data: dict) -> FreeFormLayoutElement:
         import capo_quicksight.types.free_form_layout_element_background_style
 
         out["background_style"] = (
-            capo_quicksight.types.free_form_layout_element_background_style.deserialize_json(
+            capo_quicksight.types.free_form_layout_element_background_style._deserialize_json(
                 data["BackgroundStyle"]
             )
         )
@@ -205,7 +205,7 @@ def deserialize_json(data: dict) -> FreeFormLayoutElement:
         import capo_quicksight.types.loading_animation
 
         out["loading_animation"] = (
-            capo_quicksight.types.loading_animation.deserialize_json(
+            capo_quicksight.types.loading_animation._deserialize_json(
                 data["LoadingAnimation"]
             )
         )
@@ -216,13 +216,13 @@ def deserialize_json(data: dict) -> FreeFormLayoutElement:
     return out
 
 
-def redact_sensitive(value: FreeFormLayoutElement) -> dict[str, Any]:
+def _redact_sensitive(value: FreeFormLayoutElement) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rendering_rules" in value:
         import capo_quicksight.types.sheet_element_rendering_rule_list
 
         out["rendering_rules"] = (
-            capo_quicksight.types.sheet_element_rendering_rule_list.redact_sensitive(
+            capo_quicksight.types.sheet_element_rendering_rule_list._redact_sensitive(
                 value["rendering_rules"]
             )
         )

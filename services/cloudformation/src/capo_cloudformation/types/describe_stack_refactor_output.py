@@ -44,7 +44,7 @@ class DescribeStackRefactorOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeStackRefactorOutput:
+def _deserialize_query(el: Element) -> DescribeStackRefactorOutput:
     out: DescribeStackRefactorOutput = {}  # type: ignore[typeddict-item]
     child_description = el.find("Description")
     if child_description is not None:
@@ -56,7 +56,7 @@ def deserialize_query(el: Element) -> DescribeStackRefactorOutput:
     if child_stack_ids is not None:
         import capo_cloudformation.types.stack_ids
 
-        out["stack_ids"] = capo_cloudformation.types.stack_ids.deserialize_query(
+        out["stack_ids"] = capo_cloudformation.types.stack_ids._deserialize_query(
             child_stack_ids
         )
     child_execution_status = el.find("ExecutionStatus")
@@ -64,7 +64,7 @@ def deserialize_query(el: Element) -> DescribeStackRefactorOutput:
         import capo_cloudformation.types.stack_refactor_execution_status
 
         out["execution_status"] = (
-            capo_cloudformation.types.stack_refactor_execution_status.deserialize_query(
+            capo_cloudformation.types.stack_refactor_execution_status._deserialize_query(
                 child_execution_status
             )
         )
@@ -76,7 +76,7 @@ def deserialize_query(el: Element) -> DescribeStackRefactorOutput:
         import capo_cloudformation.types.stack_refactor_status
 
         out["status"] = (
-            capo_cloudformation.types.stack_refactor_status.deserialize_query(
+            capo_cloudformation.types.stack_refactor_status._deserialize_query(
                 child_status
             )
         )

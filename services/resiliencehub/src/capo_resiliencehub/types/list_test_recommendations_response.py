@@ -19,7 +19,7 @@ class ListTestRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTestRecommendationsResponse:
+def _deserialize_json(data: dict) -> ListTestRecommendationsResponse:
     out: ListTestRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListTestRecommendationsResponse:
         import capo_resiliencehub.types.test_recommendation_list
 
         out["test_recommendations"] = (
-            capo_resiliencehub.types.test_recommendation_list.deserialize_json(
+            capo_resiliencehub.types.test_recommendation_list._deserialize_json(
                 data["testRecommendations"]
             )
         )

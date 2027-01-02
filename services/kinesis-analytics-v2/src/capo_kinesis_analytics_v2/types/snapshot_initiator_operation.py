@@ -10,9 +10,9 @@ SnapshotInitiatorOperation: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnapshotInitiatorOperation) -> str:
+def _serialize_aws_json_1_1(value: SnapshotInitiatorOperation) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SnapshotInitiatorOperation:
+def _deserialize_aws_json_1_1(data: str) -> SnapshotInitiatorOperation:
     return cast(SnapshotInitiatorOperation, data)

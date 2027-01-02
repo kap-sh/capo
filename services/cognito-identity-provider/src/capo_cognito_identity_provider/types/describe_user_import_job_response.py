@@ -16,13 +16,13 @@ class DescribeUserImportJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeUserImportJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeUserImportJobResponse:
     out: DescribeUserImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserImportJob") is not None:
         import capo_cognito_identity_provider.types.user_import_job_type
 
         out["user_import_job"] = (
-            capo_cognito_identity_provider.types.user_import_job_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.user_import_job_type._deserialize_aws_json_1_1(
                 data["UserImportJob"]
             )
         )

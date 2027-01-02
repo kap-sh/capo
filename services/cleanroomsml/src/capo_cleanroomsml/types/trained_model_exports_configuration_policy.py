@@ -19,32 +19,32 @@ class TrainedModelExportsConfigurationPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrainedModelExportsConfigurationPolicy) -> dict:
+def _serialize_json(value: TrainedModelExportsConfigurationPolicy) -> dict:
     out: dict = {}
     import capo_cleanroomsml.types.trained_model_exports_max_size
 
     out["maxSize"] = (
-        capo_cleanroomsml.types.trained_model_exports_max_size.serialize_json(
+        capo_cleanroomsml.types.trained_model_exports_max_size._serialize_json(
             value["max_size"]
         )
     )
     import capo_cleanroomsml.types.trained_model_export_file_type_list
 
     out["filesToExport"] = (
-        capo_cleanroomsml.types.trained_model_export_file_type_list.serialize_json(
+        capo_cleanroomsml.types.trained_model_export_file_type_list._serialize_json(
             value["files_to_export"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> TrainedModelExportsConfigurationPolicy:
+def _deserialize_json(data: dict) -> TrainedModelExportsConfigurationPolicy:
     out: TrainedModelExportsConfigurationPolicy = {}  # type: ignore[typeddict-item]
     if data.get("maxSize") is not None:
         import capo_cleanroomsml.types.trained_model_exports_max_size
 
         out["max_size"] = (
-            capo_cleanroomsml.types.trained_model_exports_max_size.deserialize_json(
+            capo_cleanroomsml.types.trained_model_exports_max_size._deserialize_json(
                 data["maxSize"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> TrainedModelExportsConfigurationPolicy:
         import capo_cleanroomsml.types.trained_model_export_file_type_list
 
         out["files_to_export"] = (
-            capo_cleanroomsml.types.trained_model_export_file_type_list.deserialize_json(
+            capo_cleanroomsml.types.trained_model_export_file_type_list._deserialize_json(
                 data["filesToExport"]
             )
         )

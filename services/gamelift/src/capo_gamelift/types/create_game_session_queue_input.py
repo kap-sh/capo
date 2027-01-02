@@ -57,7 +57,7 @@ class CreateGameSessionQueueInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateGameSessionQueueInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateGameSessionQueueInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: CreateGameSessionQueueInput) -> dict:
         import capo_gamelift.types.player_latency_policy_list
 
         out["PlayerLatencyPolicies"] = (
-            capo_gamelift.types.player_latency_policy_list.serialize_aws_json_1_1(
+            capo_gamelift.types.player_latency_policy_list._serialize_aws_json_1_1(
                 value["player_latency_policies"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_aws_json_1_1(value: CreateGameSessionQueueInput) -> dict:
         import capo_gamelift.types.game_session_queue_destination_list
 
         out["Destinations"] = (
-            capo_gamelift.types.game_session_queue_destination_list.serialize_aws_json_1_1(
+            capo_gamelift.types.game_session_queue_destination_list._serialize_aws_json_1_1(
                 value["destinations"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_aws_json_1_1(value: CreateGameSessionQueueInput) -> dict:
         import capo_gamelift.types.filter_configuration
 
         out["FilterConfiguration"] = (
-            capo_gamelift.types.filter_configuration.serialize_aws_json_1_1(
+            capo_gamelift.types.filter_configuration._serialize_aws_json_1_1(
                 value["filter_configuration"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_aws_json_1_1(value: CreateGameSessionQueueInput) -> dict:
         import capo_gamelift.types.priority_configuration
 
         out["PriorityConfiguration"] = (
-            capo_gamelift.types.priority_configuration.serialize_aws_json_1_1(
+            capo_gamelift.types.priority_configuration._serialize_aws_json_1_1(
                 value["priority_configuration"]
             )
         )
@@ -102,12 +102,14 @@ def serialize_aws_json_1_1(value: CreateGameSessionQueueInput) -> dict:
     if "tags" in value:
         import capo_gamelift.types.tag_list
 
-        out["Tags"] = capo_gamelift.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_gamelift.types.tag_list._serialize_aws_json_1_1(
+            value["tags"]
+        )
     if "log_configuration" in value:
         import capo_gamelift.types.game_session_queue_log_configuration
 
         out["LogConfiguration"] = (
-            capo_gamelift.types.game_session_queue_log_configuration.serialize_aws_json_1_1(
+            capo_gamelift.types.game_session_queue_log_configuration._serialize_aws_json_1_1(
                 value["log_configuration"]
             )
         )
@@ -115,7 +117,7 @@ def serialize_aws_json_1_1(value: CreateGameSessionQueueInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateGameSessionQueueInput) -> dict:
+def _serialize_cbor(value: CreateGameSessionQueueInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -125,7 +127,7 @@ def serialize_cbor(value: CreateGameSessionQueueInput) -> dict:
         import capo_gamelift.types.player_latency_policy_list
 
         out["PlayerLatencyPolicies"] = (
-            capo_gamelift.types.player_latency_policy_list.serialize_cbor(
+            capo_gamelift.types.player_latency_policy_list._serialize_cbor(
                 value["player_latency_policies"]
             )
         )
@@ -133,7 +135,7 @@ def serialize_cbor(value: CreateGameSessionQueueInput) -> dict:
         import capo_gamelift.types.game_session_queue_destination_list
 
         out["Destinations"] = (
-            capo_gamelift.types.game_session_queue_destination_list.serialize_cbor(
+            capo_gamelift.types.game_session_queue_destination_list._serialize_cbor(
                 value["destinations"]
             )
         )
@@ -141,7 +143,7 @@ def serialize_cbor(value: CreateGameSessionQueueInput) -> dict:
         import capo_gamelift.types.filter_configuration
 
         out["FilterConfiguration"] = (
-            capo_gamelift.types.filter_configuration.serialize_cbor(
+            capo_gamelift.types.filter_configuration._serialize_cbor(
                 value["filter_configuration"]
             )
         )
@@ -149,7 +151,7 @@ def serialize_cbor(value: CreateGameSessionQueueInput) -> dict:
         import capo_gamelift.types.priority_configuration
 
         out["PriorityConfiguration"] = (
-            capo_gamelift.types.priority_configuration.serialize_cbor(
+            capo_gamelift.types.priority_configuration._serialize_cbor(
                 value["priority_configuration"]
             )
         )
@@ -160,19 +162,19 @@ def serialize_cbor(value: CreateGameSessionQueueInput) -> dict:
     if "tags" in value:
         import capo_gamelift.types.tag_list
 
-        out["Tags"] = capo_gamelift.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_gamelift.types.tag_list._serialize_cbor(value["tags"])
     if "log_configuration" in value:
         import capo_gamelift.types.game_session_queue_log_configuration
 
         out["LogConfiguration"] = (
-            capo_gamelift.types.game_session_queue_log_configuration.serialize_cbor(
+            capo_gamelift.types.game_session_queue_log_configuration._serialize_cbor(
                 value["log_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateGameSessionQueueInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateGameSessionQueueInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_event_data" in value:
         out["custom_event_data"] = "*** Sensitive Data Redacted ***"

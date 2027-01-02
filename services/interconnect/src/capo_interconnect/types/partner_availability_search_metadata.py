@@ -28,7 +28,7 @@ class PartnerAvailabilitySearchMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PartnerAvailabilitySearchMetadata:
+def _deserialize_aws_json_1_0(data: dict) -> PartnerAvailabilitySearchMetadata:
     out: PartnerAvailabilitySearchMetadata = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> PartnerAvailabilitySearchMetadata:
     if data.get("status") is not None:
         import capo_interconnect.types.search_status
 
-        out["status"] = capo_interconnect.types.search_status.deserialize_aws_json_1_0(
+        out["status"] = capo_interconnect.types.search_status._deserialize_aws_json_1_0(
             data["status"]
         )
     else:
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_0(data: dict) -> PartnerAvailabilitySearchMetadata:
         import capo_interconnect.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_interconnect.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_interconnect.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_0(data: dict) -> PartnerAvailabilitySearchMetadata:
         import capo_interconnect.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_interconnect.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_interconnect.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["updatedAt"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_0(data: dict) -> PartnerAvailabilitySearchMetadata:
     if data.get("address") is not None:
         import capo_interconnect.types.address
 
-        out["address"] = capo_interconnect.types.address.deserialize_aws_json_1_0(
+        out["address"] = capo_interconnect.types.address._deserialize_aws_json_1_0(
             data["address"]
         )
     else:
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_0(data: dict) -> PartnerAvailabilitySearchMetadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PartnerAvailabilitySearchMetadata:
+def _deserialize_cbor(data: dict) -> PartnerAvailabilitySearchMetadata:
     out: PartnerAvailabilitySearchMetadata = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -91,7 +91,7 @@ def deserialize_cbor(data: dict) -> PartnerAvailabilitySearchMetadata:
     if data.get("status") is not None:
         import capo_interconnect.types.search_status
 
-        out["status"] = capo_interconnect.types.search_status.deserialize_cbor(
+        out["status"] = capo_interconnect.types.search_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -103,8 +103,10 @@ def deserialize_cbor(data: dict) -> PartnerAvailabilitySearchMetadata:
     if data.get("createdAt") is not None:
         import capo_interconnect.types._prelude.timestamp
 
-        out["created_at"] = capo_interconnect.types._prelude.timestamp.deserialize_cbor(
-            data["createdAt"]
+        out["created_at"] = (
+            capo_interconnect.types._prelude.timestamp._deserialize_cbor(
+                data["createdAt"]
+            )
         )
     else:
         import datetime
@@ -113,8 +115,10 @@ def deserialize_cbor(data: dict) -> PartnerAvailabilitySearchMetadata:
     if data.get("updatedAt") is not None:
         import capo_interconnect.types._prelude.timestamp
 
-        out["updated_at"] = capo_interconnect.types._prelude.timestamp.deserialize_cbor(
-            data["updatedAt"]
+        out["updated_at"] = (
+            capo_interconnect.types._prelude.timestamp._deserialize_cbor(
+                data["updatedAt"]
+            )
         )
     else:
         import datetime
@@ -123,7 +127,7 @@ def deserialize_cbor(data: dict) -> PartnerAvailabilitySearchMetadata:
     if data.get("address") is not None:
         import capo_interconnect.types.address
 
-        out["address"] = capo_interconnect.types.address.deserialize_cbor(
+        out["address"] = capo_interconnect.types.address._deserialize_cbor(
             data["address"]
         )
     else:
@@ -131,7 +135,7 @@ def deserialize_cbor(data: dict) -> PartnerAvailabilitySearchMetadata:
     return out
 
 
-def redact_sensitive(value: PartnerAvailabilitySearchMetadata) -> dict[str, Any]:
+def _redact_sensitive(value: PartnerAvailabilitySearchMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "address" in value:
         out["address"] = "*** Sensitive Data Redacted ***"

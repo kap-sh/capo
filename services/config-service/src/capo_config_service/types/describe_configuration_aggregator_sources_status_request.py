@@ -25,7 +25,7 @@ class DescribeConfigurationAggregatorSourcesStatusRequest(TypedDict, closed=True
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: DescribeConfigurationAggregatorSourcesStatusRequest,
 ) -> dict:
     out: dict = {}
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(
         import capo_config_service.types.aggregated_source_status_type_list
 
         out["UpdateStatus"] = (
-            capo_config_service.types.aggregated_source_status_type_list.serialize_aws_json_1_1(
+            capo_config_service.types.aggregated_source_status_type_list._serialize_aws_json_1_1(
                 value["update_status"]
             )
         )

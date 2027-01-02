@@ -13,5 +13,5 @@ ConflictExceptionReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ConflictExceptionReason:
+def _deserialize_json(data: str) -> ConflictExceptionReason:
     return cast(ConflictExceptionReason, data)

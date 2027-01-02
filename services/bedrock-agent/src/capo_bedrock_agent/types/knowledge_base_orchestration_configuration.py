@@ -31,13 +31,13 @@ class KnowledgeBaseOrchestrationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseOrchestrationConfiguration) -> dict:
+def _serialize_json(value: KnowledgeBaseOrchestrationConfiguration) -> dict:
     out: dict = {}
     if "prompt_template" in value:
         import capo_bedrock_agent.types.knowledge_base_prompt_template
 
         out["promptTemplate"] = (
-            capo_bedrock_agent.types.knowledge_base_prompt_template.serialize_json(
+            capo_bedrock_agent.types.knowledge_base_prompt_template._serialize_json(
                 value["prompt_template"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: KnowledgeBaseOrchestrationConfiguration) -> dict:
         import capo_bedrock_agent.types.prompt_inference_configuration
 
         out["inferenceConfig"] = (
-            capo_bedrock_agent.types.prompt_inference_configuration.serialize_json(
+            capo_bedrock_agent.types.prompt_inference_configuration._serialize_json(
                 value["inference_config"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: KnowledgeBaseOrchestrationConfiguration) -> dict:
         import capo_bedrock_agent.types.additional_model_request_fields
 
         out["additionalModelRequestFields"] = (
-            capo_bedrock_agent.types.additional_model_request_fields.serialize_json(
+            capo_bedrock_agent.types.additional_model_request_fields._serialize_json(
                 value["additional_model_request_fields"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_json(value: KnowledgeBaseOrchestrationConfiguration) -> dict:
         import capo_bedrock_agent.types.performance_configuration
 
         out["performanceConfig"] = (
-            capo_bedrock_agent.types.performance_configuration.serialize_json(
+            capo_bedrock_agent.types.performance_configuration._serialize_json(
                 value["performance_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> KnowledgeBaseOrchestrationConfiguration:
+def _deserialize_json(data: dict) -> KnowledgeBaseOrchestrationConfiguration:
     out: KnowledgeBaseOrchestrationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("promptTemplate") is not None:
         import capo_bedrock_agent.types.knowledge_base_prompt_template
 
         out["prompt_template"] = (
-            capo_bedrock_agent.types.knowledge_base_prompt_template.deserialize_json(
+            capo_bedrock_agent.types.knowledge_base_prompt_template._deserialize_json(
                 data["promptTemplate"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseOrchestrationConfiguration:
         import capo_bedrock_agent.types.prompt_inference_configuration
 
         out["inference_config"] = (
-            capo_bedrock_agent.types.prompt_inference_configuration.deserialize_json(
+            capo_bedrock_agent.types.prompt_inference_configuration._deserialize_json(
                 data["inferenceConfig"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseOrchestrationConfiguration:
         import capo_bedrock_agent.types.additional_model_request_fields
 
         out["additional_model_request_fields"] = (
-            capo_bedrock_agent.types.additional_model_request_fields.deserialize_json(
+            capo_bedrock_agent.types.additional_model_request_fields._deserialize_json(
                 data["additionalModelRequestFields"]
             )
         )
@@ -98,20 +98,20 @@ def deserialize_json(data: dict) -> KnowledgeBaseOrchestrationConfiguration:
         import capo_bedrock_agent.types.performance_configuration
 
         out["performance_config"] = (
-            capo_bedrock_agent.types.performance_configuration.deserialize_json(
+            capo_bedrock_agent.types.performance_configuration._deserialize_json(
                 data["performanceConfig"]
             )
         )
     return out
 
 
-def redact_sensitive(value: KnowledgeBaseOrchestrationConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: KnowledgeBaseOrchestrationConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "prompt_template" in value:
         import capo_bedrock_agent.types.knowledge_base_prompt_template
 
         out["prompt_template"] = (
-            capo_bedrock_agent.types.knowledge_base_prompt_template.redact_sensitive(
+            capo_bedrock_agent.types.knowledge_base_prompt_template._redact_sensitive(
                 value["prompt_template"]
             )
         )

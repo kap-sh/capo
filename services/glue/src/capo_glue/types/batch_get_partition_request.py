@@ -30,7 +30,7 @@ class BatchGetPartitionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetPartitionRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetPartitionRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -39,21 +39,21 @@ def serialize_aws_json_1_1(value: BatchGetPartitionRequest) -> dict:
     import capo_glue.types.batch_get_partition_value_list
 
     out["PartitionsToGet"] = (
-        capo_glue.types.batch_get_partition_value_list.serialize_aws_json_1_1(
+        capo_glue.types.batch_get_partition_value_list._serialize_aws_json_1_1(
             value["partitions_to_get"]
         )
     )
     if "audit_context" in value:
         import capo_glue.types.audit_context
 
-        out["AuditContext"] = capo_glue.types.audit_context.serialize_aws_json_1_1(
+        out["AuditContext"] = capo_glue.types.audit_context._serialize_aws_json_1_1(
             value["audit_context"]
         )
     if "query_session_context" in value:
         import capo_glue.types.query_session_context
 
         out["QuerySessionContext"] = (
-            capo_glue.types.query_session_context.serialize_aws_json_1_1(
+            capo_glue.types.query_session_context._serialize_aws_json_1_1(
                 value["query_session_context"]
             )
         )

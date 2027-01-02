@@ -23,7 +23,7 @@ class ListJobsResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListJobsResult:
+def _deserialize_xml(el: Element) -> ListJobsResult:
     out: ListJobsResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("NextToken")
     if child_next_token is not None:
@@ -32,7 +32,7 @@ def deserialize_xml(el: Element) -> ListJobsResult:
     if child_jobs is not None:
         import capo_s3_control.types.job_list_descriptor_list
 
-        out["jobs"] = capo_s3_control.types.job_list_descriptor_list.deserialize_xml(
+        out["jobs"] = capo_s3_control.types.job_list_descriptor_list._deserialize_xml(
             child_jobs
         )
     return out

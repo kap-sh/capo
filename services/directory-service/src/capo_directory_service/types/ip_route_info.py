@@ -38,7 +38,7 @@ class IpRouteInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IpRouteInfo:
+def _deserialize_aws_json_1_1(data: dict) -> IpRouteInfo:
     out: IpRouteInfo = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> IpRouteInfo:
         import capo_directory_service.types.ip_route_status_msg
 
         out["ip_route_status_msg"] = (
-            capo_directory_service.types.ip_route_status_msg.deserialize_aws_json_1_1(
+            capo_directory_service.types.ip_route_status_msg._deserialize_aws_json_1_1(
                 data["IpRouteStatusMsg"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> IpRouteInfo:
         import capo_directory_service.types.added_date_time
 
         out["added_date_time"] = (
-            capo_directory_service.types.added_date_time.deserialize_aws_json_1_1(
+            capo_directory_service.types.added_date_time._deserialize_aws_json_1_1(
                 data["AddedDateTime"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> IpRouteInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> IpRouteInfo:
+def _deserialize_cbor(data: dict) -> IpRouteInfo:
     out: IpRouteInfo = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -82,7 +82,7 @@ def deserialize_cbor(data: dict) -> IpRouteInfo:
         import capo_directory_service.types.ip_route_status_msg
 
         out["ip_route_status_msg"] = (
-            capo_directory_service.types.ip_route_status_msg.deserialize_cbor(
+            capo_directory_service.types.ip_route_status_msg._deserialize_cbor(
                 data["IpRouteStatusMsg"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_cbor(data: dict) -> IpRouteInfo:
         import capo_directory_service.types.added_date_time
 
         out["added_date_time"] = (
-            capo_directory_service.types.added_date_time.deserialize_cbor(
+            capo_directory_service.types.added_date_time._deserialize_cbor(
                 data["AddedDateTime"]
             )
         )

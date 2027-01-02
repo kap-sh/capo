@@ -28,64 +28,64 @@ class CustomConnectorProfileCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomConnectorProfileCredentials) -> dict:
+def _serialize_json(value: CustomConnectorProfileCredentials) -> dict:
     out: dict = {}
     import capo_appflow.types.authentication_type
 
-    out["authenticationType"] = capo_appflow.types.authentication_type.serialize_json(
+    out["authenticationType"] = capo_appflow.types.authentication_type._serialize_json(
         value["authentication_type"]
     )
     if "basic" in value:
         import capo_appflow.types.basic_auth_credentials
 
-        out["basic"] = capo_appflow.types.basic_auth_credentials.serialize_json(
+        out["basic"] = capo_appflow.types.basic_auth_credentials._serialize_json(
             value["basic"]
         )
     if "oauth2" in value:
         import capo_appflow.types.o_auth2_credentials
 
-        out["oauth2"] = capo_appflow.types.o_auth2_credentials.serialize_json(
+        out["oauth2"] = capo_appflow.types.o_auth2_credentials._serialize_json(
             value["oauth2"]
         )
     if "api_key" in value:
         import capo_appflow.types.api_key_credentials
 
-        out["apiKey"] = capo_appflow.types.api_key_credentials.serialize_json(
+        out["apiKey"] = capo_appflow.types.api_key_credentials._serialize_json(
             value["api_key"]
         )
     if "custom" in value:
         import capo_appflow.types.custom_auth_credentials
 
-        out["custom"] = capo_appflow.types.custom_auth_credentials.serialize_json(
+        out["custom"] = capo_appflow.types.custom_auth_credentials._serialize_json(
             value["custom"]
         )
     return out
 
 
-def redact_sensitive(value: CustomConnectorProfileCredentials) -> dict[str, Any]:
+def _redact_sensitive(value: CustomConnectorProfileCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "basic" in value:
         import capo_appflow.types.basic_auth_credentials
 
-        out["basic"] = capo_appflow.types.basic_auth_credentials.redact_sensitive(
+        out["basic"] = capo_appflow.types.basic_auth_credentials._redact_sensitive(
             value["basic"]
         )
     if "oauth2" in value:
         import capo_appflow.types.o_auth2_credentials
 
-        out["oauth2"] = capo_appflow.types.o_auth2_credentials.redact_sensitive(
+        out["oauth2"] = capo_appflow.types.o_auth2_credentials._redact_sensitive(
             value["oauth2"]
         )
     if "api_key" in value:
         import capo_appflow.types.api_key_credentials
 
-        out["api_key"] = capo_appflow.types.api_key_credentials.redact_sensitive(
+        out["api_key"] = capo_appflow.types.api_key_credentials._redact_sensitive(
             value["api_key"]
         )
     if "custom" in value:
         import capo_appflow.types.custom_auth_credentials
 
-        out["custom"] = capo_appflow.types.custom_auth_credentials.redact_sensitive(
+        out["custom"] = capo_appflow.types.custom_auth_credentials._redact_sensitive(
             value["custom"]
         )
     return out

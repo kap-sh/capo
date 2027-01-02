@@ -12,9 +12,9 @@ MultiAzDisasterRecoveryApproach: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiAzDisasterRecoveryApproach) -> str:
+def _serialize_json(value: MultiAzDisasterRecoveryApproach) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MultiAzDisasterRecoveryApproach:
+def _deserialize_json(data: str) -> MultiAzDisasterRecoveryApproach:
     return cast(MultiAzDisasterRecoveryApproach, data)

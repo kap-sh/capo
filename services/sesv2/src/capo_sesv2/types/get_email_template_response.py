@@ -22,7 +22,7 @@ class GetEmailTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetEmailTemplateResponse:
+def _deserialize_json(data: dict) -> GetEmailTemplateResponse:
     out: GetEmailTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("TemplateName") is not None:
         out["template_name"] = data["TemplateName"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> GetEmailTemplateResponse:
         import capo_sesv2.types.email_template_content
 
         out["template_content"] = (
-            capo_sesv2.types.email_template_content.deserialize_json(
+            capo_sesv2.types.email_template_content._deserialize_json(
                 data["TemplateContent"]
             )
         )
@@ -41,5 +41,5 @@ def deserialize_json(data: dict) -> GetEmailTemplateResponse:
     if data.get("Tags") is not None:
         import capo_sesv2.types.tag_list
 
-        out["tags"] = capo_sesv2.types.tag_list.deserialize_json(data["Tags"])
+        out["tags"] = capo_sesv2.types.tag_list._deserialize_json(data["Tags"])
     return out

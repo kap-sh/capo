@@ -30,14 +30,14 @@ class Block(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Block:
+def _deserialize_aws_json_1_1(data: dict) -> Block:
     out: Block = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
     if data.get("BlockType") is not None:
         import capo_comprehend.types.block_type
 
-        out["block_type"] = capo_comprehend.types.block_type.deserialize_aws_json_1_1(
+        out["block_type"] = capo_comprehend.types.block_type._deserialize_aws_json_1_1(
             data["BlockType"]
         )
     if data.get("Text") is not None:
@@ -47,14 +47,14 @@ def deserialize_aws_json_1_1(data: dict) -> Block:
     if data.get("Geometry") is not None:
         import capo_comprehend.types.geometry
 
-        out["geometry"] = capo_comprehend.types.geometry.deserialize_aws_json_1_1(
+        out["geometry"] = capo_comprehend.types.geometry._deserialize_aws_json_1_1(
             data["Geometry"]
         )
     if data.get("Relationships") is not None:
         import capo_comprehend.types.list_of_relationships
 
         out["relationships"] = (
-            capo_comprehend.types.list_of_relationships.deserialize_aws_json_1_1(
+            capo_comprehend.types.list_of_relationships._deserialize_aws_json_1_1(
                 data["Relationships"]
             )
         )
@@ -62,14 +62,14 @@ def deserialize_aws_json_1_1(data: dict) -> Block:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Block:
+def _deserialize_cbor(data: dict) -> Block:
     out: Block = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
     if data.get("BlockType") is not None:
         import capo_comprehend.types.block_type
 
-        out["block_type"] = capo_comprehend.types.block_type.deserialize_cbor(
+        out["block_type"] = capo_comprehend.types.block_type._deserialize_cbor(
             data["BlockType"]
         )
     if data.get("Text") is not None:
@@ -79,14 +79,14 @@ def deserialize_cbor(data: dict) -> Block:
     if data.get("Geometry") is not None:
         import capo_comprehend.types.geometry
 
-        out["geometry"] = capo_comprehend.types.geometry.deserialize_cbor(
+        out["geometry"] = capo_comprehend.types.geometry._deserialize_cbor(
             data["Geometry"]
         )
     if data.get("Relationships") is not None:
         import capo_comprehend.types.list_of_relationships
 
         out["relationships"] = (
-            capo_comprehend.types.list_of_relationships.deserialize_cbor(
+            capo_comprehend.types.list_of_relationships._deserialize_cbor(
                 data["Relationships"]
             )
         )

@@ -56,7 +56,7 @@ class StreamUrlSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StreamUrlSummary:
+def _deserialize_json(data: dict) -> StreamUrlSummary:
     out: StreamUrlSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -69,14 +69,14 @@ def deserialize_json(data: dict) -> StreamUrlSummary:
     if data.get("Status") is not None:
         import capo_gameliftstreams.types.stream_url_status
 
-        out["status"] = capo_gameliftstreams.types.stream_url_status.deserialize_json(
+        out["status"] = capo_gameliftstreams.types.stream_url_status._deserialize_json(
             data["Status"]
         )
     if data.get("StatusReason") is not None:
         import capo_gameliftstreams.types.stream_url_status_reason
 
         out["status_reason"] = (
-            capo_gameliftstreams.types.stream_url_status_reason.deserialize_json(
+            capo_gameliftstreams.types.stream_url_status_reason._deserialize_json(
                 data["StatusReason"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> StreamUrlSummary:
         import capo_gameliftstreams.types._prelude.timestamp
 
         out["expires_at"] = (
-            capo_gameliftstreams.types._prelude.timestamp.deserialize_json(
+            capo_gameliftstreams.types._prelude.timestamp._deserialize_json(
                 data["ExpiresAt"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> StreamUrlSummary:
         import capo_gameliftstreams.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_gameliftstreams.types._prelude.timestamp.deserialize_json(
+            capo_gameliftstreams.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> StreamUrlSummary:
     return out
 
 
-def redact_sensitive(value: StreamUrlSummary) -> dict[str, Any]:
+def _redact_sensitive(value: StreamUrlSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "stream_url" in value:
         out["stream_url"] = "*** Sensitive Data Redacted ***"

@@ -14,6 +14,6 @@ class GetFunctionRecursionConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFunctionRecursionConfigRequest) -> dict:
+def _serialize_json(value: GetFunctionRecursionConfigRequest) -> dict:
     out: dict = {}
     return out

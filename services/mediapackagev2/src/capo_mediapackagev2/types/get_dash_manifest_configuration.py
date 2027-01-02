@@ -93,7 +93,7 @@ class GetDashManifestConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDashManifestConfiguration:
+def _deserialize_json(data: dict) -> GetDashManifestConfiguration:
     out: GetDashManifestConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ManifestName") is not None:
         out["manifest_name"] = data["ManifestName"]
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> GetDashManifestConfiguration:
         import capo_mediapackagev2.types.filter_configuration
 
         out["filter_configuration"] = (
-            capo_mediapackagev2.types.filter_configuration.deserialize_json(
+            capo_mediapackagev2.types.filter_configuration._deserialize_json(
                 data["FilterConfiguration"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> GetDashManifestConfiguration:
         import capo_mediapackagev2.types.dash_segment_template_format
 
         out["segment_template_format"] = (
-            capo_mediapackagev2.types.dash_segment_template_format.deserialize_json(
+            capo_mediapackagev2.types.dash_segment_template_format._deserialize_json(
                 data["SegmentTemplateFormat"]
             )
         )
@@ -133,47 +133,47 @@ def deserialize_json(data: dict) -> GetDashManifestConfiguration:
         import capo_mediapackagev2.types.dash_period_triggers
 
         out["period_triggers"] = (
-            capo_mediapackagev2.types.dash_period_triggers.deserialize_json(
+            capo_mediapackagev2.types.dash_period_triggers._deserialize_json(
                 data["PeriodTriggers"]
             )
         )
     if data.get("ScteDash") is not None:
         import capo_mediapackagev2.types.scte_dash
 
-        out["scte_dash"] = capo_mediapackagev2.types.scte_dash.deserialize_json(
+        out["scte_dash"] = capo_mediapackagev2.types.scte_dash._deserialize_json(
             data["ScteDash"]
         )
     if data.get("DrmSignaling") is not None:
         import capo_mediapackagev2.types.dash_drm_signaling
 
         out["drm_signaling"] = (
-            capo_mediapackagev2.types.dash_drm_signaling.deserialize_json(
+            capo_mediapackagev2.types.dash_drm_signaling._deserialize_json(
                 data["DrmSignaling"]
             )
         )
     if data.get("UtcTiming") is not None:
         import capo_mediapackagev2.types.dash_utc_timing
 
-        out["utc_timing"] = capo_mediapackagev2.types.dash_utc_timing.deserialize_json(
+        out["utc_timing"] = capo_mediapackagev2.types.dash_utc_timing._deserialize_json(
             data["UtcTiming"]
         )
     if data.get("Profiles") is not None:
         import capo_mediapackagev2.types.dash_profiles
 
-        out["profiles"] = capo_mediapackagev2.types.dash_profiles.deserialize_json(
+        out["profiles"] = capo_mediapackagev2.types.dash_profiles._deserialize_json(
             data["Profiles"]
         )
     if data.get("BaseUrls") is not None:
         import capo_mediapackagev2.types.dash_base_urls
 
-        out["base_urls"] = capo_mediapackagev2.types.dash_base_urls.deserialize_json(
+        out["base_urls"] = capo_mediapackagev2.types.dash_base_urls._deserialize_json(
             data["BaseUrls"]
         )
     if data.get("ProgramInformation") is not None:
         import capo_mediapackagev2.types.dash_program_information
 
         out["program_information"] = (
-            capo_mediapackagev2.types.dash_program_information.deserialize_json(
+            capo_mediapackagev2.types.dash_program_information._deserialize_json(
                 data["ProgramInformation"]
             )
         )
@@ -181,7 +181,7 @@ def deserialize_json(data: dict) -> GetDashManifestConfiguration:
         import capo_mediapackagev2.types.dash_dvb_settings
 
         out["dvb_settings"] = (
-            capo_mediapackagev2.types.dash_dvb_settings.deserialize_json(
+            capo_mediapackagev2.types.dash_dvb_settings._deserialize_json(
                 data["DvbSettings"]
             )
         )
@@ -189,7 +189,7 @@ def deserialize_json(data: dict) -> GetDashManifestConfiguration:
         import capo_mediapackagev2.types.dash_compactness
 
         out["compactness"] = (
-            capo_mediapackagev2.types.dash_compactness.deserialize_json(
+            capo_mediapackagev2.types.dash_compactness._deserialize_json(
                 data["Compactness"]
             )
         )
@@ -197,7 +197,7 @@ def deserialize_json(data: dict) -> GetDashManifestConfiguration:
         import capo_mediapackagev2.types.dash_bandwidth_reporting_mode
 
         out["bandwidth_reporting_mode"] = (
-            capo_mediapackagev2.types.dash_bandwidth_reporting_mode.deserialize_json(
+            capo_mediapackagev2.types.dash_bandwidth_reporting_mode._deserialize_json(
                 data["BandwidthReportingMode"]
             )
         )
@@ -205,7 +205,7 @@ def deserialize_json(data: dict) -> GetDashManifestConfiguration:
         import capo_mediapackagev2.types.dash_audio_timeline_pattern
 
         out["audio_timeline_pattern"] = (
-            capo_mediapackagev2.types.dash_audio_timeline_pattern.deserialize_json(
+            capo_mediapackagev2.types.dash_audio_timeline_pattern._deserialize_json(
                 data["AudioTimelinePattern"]
             )
         )
@@ -213,21 +213,23 @@ def deserialize_json(data: dict) -> GetDashManifestConfiguration:
         import capo_mediapackagev2.types.dash_subtitle_configuration
 
         out["subtitle_configuration"] = (
-            capo_mediapackagev2.types.dash_subtitle_configuration.deserialize_json(
+            capo_mediapackagev2.types.dash_subtitle_configuration._deserialize_json(
                 data["SubtitleConfiguration"]
             )
         )
     if data.get("UriPathType") is not None:
         import capo_mediapackagev2.types.uri_path_type
 
-        out["uri_path_type"] = capo_mediapackagev2.types.uri_path_type.deserialize_json(
-            data["UriPathType"]
+        out["uri_path_type"] = (
+            capo_mediapackagev2.types.uri_path_type._deserialize_json(
+                data["UriPathType"]
+            )
         )
     if data.get("AvailabilityStartTimeConfiguration") is not None:
         import capo_mediapackagev2.types.dash_availability_start_time_configuration
 
         out["availability_start_time_configuration"] = (
-            capo_mediapackagev2.types.dash_availability_start_time_configuration.deserialize_json(
+            capo_mediapackagev2.types.dash_availability_start_time_configuration._deserialize_json(
                 data["AvailabilityStartTimeConfiguration"]
             )
         )

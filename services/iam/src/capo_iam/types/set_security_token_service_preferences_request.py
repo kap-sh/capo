@@ -16,7 +16,7 @@ class SetSecurityTokenServicePreferencesRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: SetSecurityTokenServicePreferencesRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -24,7 +24,7 @@ def serialize_query(
     key_prefix = f"{prefix}." if prefix else ""
     import capo_iam.types.global_endpoint_token_version
 
-    capo_iam.types.global_endpoint_token_version.serialize_query(
+    capo_iam.types.global_endpoint_token_version._serialize_query(
         value["global_endpoint_token_version"],
         pairs,
         f"{key_prefix}GlobalEndpointTokenVersion",

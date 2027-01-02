@@ -44,7 +44,7 @@ class FunctionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FunctionConfiguration:
+def _deserialize_json(data: dict) -> FunctionConfiguration:
     out: FunctionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("functionId") is not None:
         out["function_id"] = data["functionId"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> FunctionConfiguration:
     if data.get("syncConfig") is not None:
         import capo_appsync.types.sync_config
 
-        out["sync_config"] = capo_appsync.types.sync_config.deserialize_json(
+        out["sync_config"] = capo_appsync.types.sync_config._deserialize_json(
             data["syncConfig"]
         )
     if data.get("maxBatchSize") is not None:
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> FunctionConfiguration:
     if data.get("runtime") is not None:
         import capo_appsync.types.app_sync_runtime
 
-        out["runtime"] = capo_appsync.types.app_sync_runtime.deserialize_json(
+        out["runtime"] = capo_appsync.types.app_sync_runtime._deserialize_json(
             data["runtime"]
         )
     if data.get("code") is not None:

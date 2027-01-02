@@ -32,7 +32,7 @@ class VolumeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VolumeSummary:
+def _deserialize_json(data: dict) -> VolumeSummary:
     out: VolumeSummary = {}  # type: ignore[typeddict-item]
     if data.get("volumeId") is not None:
         out["volume_id"] = data["volumeId"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> VolumeSummary:
     if data.get("state") is not None:
         import capo_deadline.types.volume_state
 
-        out["state"] = capo_deadline.types.volume_state.deserialize_json(data["state"])
+        out["state"] = capo_deadline.types.volume_state._deserialize_json(data["state"])
     else:
         import typing
 

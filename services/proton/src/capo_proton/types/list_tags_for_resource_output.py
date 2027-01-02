@@ -16,12 +16,12 @@ class ListTagsForResourceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListTagsForResourceOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListTagsForResourceOutput:
     out: ListTagsForResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("tags") is not None:
         import capo_proton.types.tag_list
 
-        out["tags"] = capo_proton.types.tag_list.deserialize_aws_json_1_0(data["tags"])
+        out["tags"] = capo_proton.types.tag_list._deserialize_aws_json_1_0(data["tags"])
     else:
         out["tags"] = []
     if data.get("nextToken") is not None:

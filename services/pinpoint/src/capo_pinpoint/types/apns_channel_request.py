@@ -29,7 +29,7 @@ class APNSChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: APNSChannelRequest) -> dict:
+def _serialize_json(value: APNSChannelRequest) -> dict:
     out: dict = {}
     if "bundle_id" in value:
         out["BundleId"] = value["bundle_id"]

@@ -21,13 +21,13 @@ class AssociateWhatsAppBusinessAccountInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateWhatsAppBusinessAccountInput) -> dict:
+def _serialize_json(value: AssociateWhatsAppBusinessAccountInput) -> dict:
     out: dict = {}
     if "signup_callback" in value:
         import capo_socialmessaging.types.whats_app_signup_callback
 
         out["signupCallback"] = (
-            capo_socialmessaging.types.whats_app_signup_callback.serialize_json(
+            capo_socialmessaging.types.whats_app_signup_callback._serialize_json(
                 value["signup_callback"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: AssociateWhatsAppBusinessAccountInput) -> dict:
         import capo_socialmessaging.types.whats_app_setup_finalization
 
         out["setupFinalization"] = (
-            capo_socialmessaging.types.whats_app_setup_finalization.serialize_json(
+            capo_socialmessaging.types.whats_app_setup_finalization._serialize_json(
                 value["setup_finalization"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AssociateWhatsAppBusinessAccountInput) -> dict[str, Any]:
+def _redact_sensitive(value: AssociateWhatsAppBusinessAccountInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "setup_finalization" in value:
         import capo_socialmessaging.types.whats_app_setup_finalization
 
         out["setup_finalization"] = (
-            capo_socialmessaging.types.whats_app_setup_finalization.redact_sensitive(
+            capo_socialmessaging.types.whats_app_setup_finalization._redact_sensitive(
                 value["setup_finalization"]
             )
         )

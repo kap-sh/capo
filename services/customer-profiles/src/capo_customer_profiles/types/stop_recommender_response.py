@@ -8,6 +8,6 @@ class StopRecommenderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopRecommenderResponse:
+def _deserialize_json(data: dict) -> StopRecommenderResponse:
     out: StopRecommenderResponse = {}  # type: ignore[typeddict-item]
     return out

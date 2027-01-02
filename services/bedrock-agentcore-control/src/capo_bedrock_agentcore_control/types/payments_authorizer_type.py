@@ -9,9 +9,9 @@ PaymentsAuthorizerType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaymentsAuthorizerType) -> str:
+def _serialize_json(value: PaymentsAuthorizerType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PaymentsAuthorizerType:
+def _deserialize_json(data: str) -> PaymentsAuthorizerType:
     return cast(PaymentsAuthorizerType, data)

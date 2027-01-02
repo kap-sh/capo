@@ -24,7 +24,7 @@ class ResourceTagMapping(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResourceTagMapping:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceTagMapping:
     out: ResourceTagMapping = {}  # type: ignore[typeddict-item]
     if data.get("ResourceARN") is not None:
         out["resource_arn"] = data["ResourceARN"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceTagMapping:
         import capo_resource_groups_tagging_api.types.tag_list
 
         out["tags"] = (
-            capo_resource_groups_tagging_api.types.tag_list.deserialize_aws_json_1_1(
+            capo_resource_groups_tagging_api.types.tag_list._deserialize_aws_json_1_1(
                 data["Tags"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceTagMapping:
         import capo_resource_groups_tagging_api.types.compliance_details
 
         out["compliance_details"] = (
-            capo_resource_groups_tagging_api.types.compliance_details.deserialize_aws_json_1_1(
+            capo_resource_groups_tagging_api.types.compliance_details._deserialize_aws_json_1_1(
                 data["ComplianceDetails"]
             )
         )
@@ -48,21 +48,21 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceTagMapping:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ResourceTagMapping:
+def _deserialize_cbor(data: dict) -> ResourceTagMapping:
     out: ResourceTagMapping = {}  # type: ignore[typeddict-item]
     if data.get("ResourceARN") is not None:
         out["resource_arn"] = data["ResourceARN"]
     if data.get("Tags") is not None:
         import capo_resource_groups_tagging_api.types.tag_list
 
-        out["tags"] = capo_resource_groups_tagging_api.types.tag_list.deserialize_cbor(
+        out["tags"] = capo_resource_groups_tagging_api.types.tag_list._deserialize_cbor(
             data["Tags"]
         )
     if data.get("ComplianceDetails") is not None:
         import capo_resource_groups_tagging_api.types.compliance_details
 
         out["compliance_details"] = (
-            capo_resource_groups_tagging_api.types.compliance_details.deserialize_cbor(
+            capo_resource_groups_tagging_api.types.compliance_details._deserialize_cbor(
                 data["ComplianceDetails"]
             )
         )

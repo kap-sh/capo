@@ -16,19 +16,19 @@ class CloudwatchLogsExportConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CloudwatchLogsExportConfiguration, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "enable_log_types" in value:
         import capo_neptune.types.log_type_list
 
-        capo_neptune.types.log_type_list.serialize_query(
+        capo_neptune.types.log_type_list._serialize_query(
             value["enable_log_types"], pairs, f"{key_prefix}EnableLogTypes"
         )
     if "disable_log_types" in value:
         import capo_neptune.types.log_type_list
 
-        capo_neptune.types.log_type_list.serialize_query(
+        capo_neptune.types.log_type_list._serialize_query(
             value["disable_log_types"], pairs, f"{key_prefix}DisableLogTypes"
         )

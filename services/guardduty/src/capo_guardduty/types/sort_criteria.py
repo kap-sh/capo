@@ -17,12 +17,14 @@ class SortCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SortCriteria) -> dict:
+def _serialize_json(value: SortCriteria) -> dict:
     out: dict = {}
     if "attribute_name" in value:
         out["attributeName"] = value["attribute_name"]
     if "order_by" in value:
         import capo_guardduty.types.order_by
 
-        out["orderBy"] = capo_guardduty.types.order_by.serialize_json(value["order_by"])
+        out["orderBy"] = capo_guardduty.types.order_by._serialize_json(
+            value["order_by"]
+        )
     return out

@@ -30,7 +30,7 @@ class DescribeConsumableResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeConsumableResourceResponse:
+def _deserialize_json(data: dict) -> DescribeConsumableResourceResponse:
     out: DescribeConsumableResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("consumableResourceName") is not None:
         out["consumable_resource_name"] = data["consumableResourceName"]
@@ -49,5 +49,5 @@ def deserialize_json(data: dict) -> DescribeConsumableResourceResponse:
     if data.get("tags") is not None:
         import capo_batch.types.tagris_tags_map
 
-        out["tags"] = capo_batch.types.tagris_tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_batch.types.tagris_tags_map._deserialize_json(data["tags"])
     return out

@@ -7,9 +7,9 @@ HlsMediaStoreStorageClass: TypeAlias = Literal["TEMPORAL",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsMediaStoreStorageClass) -> str:
+def _serialize_json(value: HlsMediaStoreStorageClass) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsMediaStoreStorageClass:
+def _deserialize_json(data: str) -> HlsMediaStoreStorageClass:
     return cast(HlsMediaStoreStorageClass, data)

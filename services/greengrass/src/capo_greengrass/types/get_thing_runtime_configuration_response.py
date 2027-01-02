@@ -16,13 +16,13 @@ class GetThingRuntimeConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetThingRuntimeConfigurationResponse:
+def _deserialize_json(data: dict) -> GetThingRuntimeConfigurationResponse:
     out: GetThingRuntimeConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("RuntimeConfiguration") is not None:
         import capo_greengrass.types.runtime_configuration
 
         out["runtime_configuration"] = (
-            capo_greengrass.types.runtime_configuration.deserialize_json(
+            capo_greengrass.types.runtime_configuration._deserialize_json(
                 data["RuntimeConfiguration"]
             )
         )

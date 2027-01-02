@@ -34,7 +34,7 @@ ProviderConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProviderConfiguration) -> dict:
+def _serialize_json(value: ProviderConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ProviderConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: ProviderConfiguration) -> dict:
         import capo_continuum.types.git_hub_configuration
 
         return {
-            "github": capo_continuum.types.git_hub_configuration.serialize_json(
+            "github": capo_continuum.types.git_hub_configuration._serialize_json(
                 value["github"]
             )
         }
@@ -51,34 +51,36 @@ def serialize_json(value: ProviderConfiguration) -> dict:
         import capo_continuum.types.git_lab_configuration
 
         return {
-            "gitlab": capo_continuum.types.git_lab_configuration.serialize_json(
+            "gitlab": capo_continuum.types.git_lab_configuration._serialize_json(
                 value["gitlab"]
             )
         }
     elif "s3" in value:
         import capo_continuum.types.s3_configuration
 
-        return {"s3": capo_continuum.types.s3_configuration.serialize_json(value["s3"])}
+        return {
+            "s3": capo_continuum.types.s3_configuration._serialize_json(value["s3"])
+        }
     else:
         raise SerializationError("ProviderConfiguration: no variant present")
 
 
-def redact_sensitive(value: ProviderConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ProviderConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "github" in value:
         import capo_continuum.types.git_hub_configuration
 
-        out["github"] = capo_continuum.types.git_hub_configuration.redact_sensitive(
+        out["github"] = capo_continuum.types.git_hub_configuration._redact_sensitive(
             value["github"]
         )
     if "gitlab" in value:
         import capo_continuum.types.git_lab_configuration
 
-        out["gitlab"] = capo_continuum.types.git_lab_configuration.redact_sensitive(
+        out["gitlab"] = capo_continuum.types.git_lab_configuration._redact_sensitive(
             value["gitlab"]
         )
     if "s3" in value:
         import capo_continuum.types.s3_configuration
 
-        out["s3"] = capo_continuum.types.s3_configuration.redact_sensitive(value["s3"])
+        out["s3"] = capo_continuum.types.s3_configuration._redact_sensitive(value["s3"])
     return out

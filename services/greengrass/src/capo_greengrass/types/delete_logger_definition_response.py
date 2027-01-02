@@ -8,6 +8,6 @@ class DeleteLoggerDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteLoggerDefinitionResponse:
+def _deserialize_json(data: dict) -> DeleteLoggerDefinitionResponse:
     out: DeleteLoggerDefinitionResponse = {}  # type: ignore[typeddict-item]
     return out

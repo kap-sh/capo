@@ -9,12 +9,12 @@ ChargeAccountList: TypeAlias = list["capo_billing.types.charge_account.ChargeAcc
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ChargeAccountList:
+def _deserialize_aws_json_1_0(data: list) -> ChargeAccountList:
     import capo_billing.types.charge_account
 
     out: ChargeAccountList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_billing.types.charge_account.deserialize_aws_json_1_0(item))
+        out.append(capo_billing.types.charge_account._deserialize_aws_json_1_0(item))
     return out

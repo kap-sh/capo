@@ -14,23 +14,23 @@ class VisualHighlightOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VisualHighlightOperation) -> dict:
+def _serialize_json(value: VisualHighlightOperation) -> dict:
     out: dict = {}
     import capo_quicksight.types.visual_highlight_trigger
 
-    out["Trigger"] = capo_quicksight.types.visual_highlight_trigger.serialize_json(
+    out["Trigger"] = capo_quicksight.types.visual_highlight_trigger._serialize_json(
         value["trigger"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> VisualHighlightOperation:
+def _deserialize_json(data: dict) -> VisualHighlightOperation:
     out: VisualHighlightOperation = {}  # type: ignore[typeddict-item]
     if data.get("Trigger") is not None:
         import capo_quicksight.types.visual_highlight_trigger
 
         out["trigger"] = (
-            capo_quicksight.types.visual_highlight_trigger.deserialize_json(
+            capo_quicksight.types.visual_highlight_trigger._deserialize_json(
                 data["Trigger"]
             )
         )

@@ -21,13 +21,13 @@ class CapacityDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CapacityDescription:
+def _deserialize_json(data: dict) -> CapacityDescription:
     out: CapacityDescription = {}  # type: ignore[typeddict-item]
     if data.get("autoScaling") is not None:
         import capo_kafkaconnect.types.auto_scaling_description
 
         out["auto_scaling"] = (
-            capo_kafkaconnect.types.auto_scaling_description.deserialize_json(
+            capo_kafkaconnect.types.auto_scaling_description._deserialize_json(
                 data["autoScaling"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> CapacityDescription:
         import capo_kafkaconnect.types.provisioned_capacity_description
 
         out["provisioned_capacity"] = (
-            capo_kafkaconnect.types.provisioned_capacity_description.deserialize_json(
+            capo_kafkaconnect.types.provisioned_capacity_description._deserialize_json(
                 data["provisionedCapacity"]
             )
         )

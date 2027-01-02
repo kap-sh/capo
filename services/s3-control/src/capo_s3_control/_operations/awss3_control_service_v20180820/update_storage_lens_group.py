@@ -97,7 +97,7 @@ def build_request(
 
     root = Element("UpdateStorageLensGroupRequest")
     if "storage_lens_group" in input_:
-        capo_s3_control.types.storage_lens_group.serialize_xml(
+        capo_s3_control.types.storage_lens_group._serialize_xml(
             input_["storage_lens_group"], root, "StorageLensGroup"
         )
     body: bytes | None = tostring(root)

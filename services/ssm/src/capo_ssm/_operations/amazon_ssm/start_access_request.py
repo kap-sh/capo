@@ -36,27 +36,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_ssm.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_ssm.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_ssm.errors.internal_server_error.InternalServerError.from_aws_json_1_1(
+            raise capo_ssm.errors.internal_server_error.InternalServerError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_ssm.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_ssm.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_ssm.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_aws_json_1_1(
+            raise capo_ssm.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_ssm.errors.throttling_exception.ThrottlingException.from_aws_json_1_1(
+            raise capo_ssm.errors.throttling_exception.ThrottlingException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_ssm.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_ssm.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -67,7 +67,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_ssm.types.start_access_request_response.StartAccessRequestResponse:
     out: capo_ssm.types.start_access_request_response.StartAccessRequestResponse = (
-        capo_ssm.types.start_access_request_response.deserialize_aws_json_1_1(
+        capo_ssm.types.start_access_request_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -78,7 +78,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ssm.types.start_access_request_response.StartAccessRequestResponse:
     out: capo_ssm.types.start_access_request_response.StartAccessRequestResponse = (
-        capo_ssm.types.start_access_request_response.deserialize_aws_json_1_1(
+        capo_ssm.types.start_access_request_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -130,7 +130,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonSSM.StartAccessRequest"
     body: bytes | None = json.dumps(
-        capo_ssm.types.start_access_request_request.serialize_aws_json_1_1(input_),
+        capo_ssm.types.start_access_request_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

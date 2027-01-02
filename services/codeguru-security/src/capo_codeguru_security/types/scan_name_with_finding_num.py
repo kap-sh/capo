@@ -11,7 +11,7 @@ class ScanNameWithFindingNum(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScanNameWithFindingNum:
+def _deserialize_json(data: dict) -> ScanNameWithFindingNum:
     out: ScanNameWithFindingNum = {}  # type: ignore[typeddict-item]
     if data.get("scanName") is not None:
         out["scan_name"] = data["scanName"]

@@ -40,7 +40,7 @@ class VmEntitlement(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> VmEntitlement:
+def _deserialize_aws_json_1_0(data: dict) -> VmEntitlement:
     out: VmEntitlement = {}  # type: ignore[typeddict-item]
     if data.get("vmId") is not None:
         out["vm_id"] = data["vmId"]
@@ -53,39 +53,39 @@ def deserialize_aws_json_1_0(data: dict) -> VmEntitlement:
     if data.get("type") is not None:
         import capo_evs.types.entitlement_type
 
-        out["type"] = capo_evs.types.entitlement_type.deserialize_aws_json_1_0(
+        out["type"] = capo_evs.types.entitlement_type._deserialize_aws_json_1_0(
             data["type"]
         )
     if data.get("status") is not None:
         import capo_evs.types.entitlement_status
 
-        out["status"] = capo_evs.types.entitlement_status.deserialize_aws_json_1_0(
+        out["status"] = capo_evs.types.entitlement_status._deserialize_aws_json_1_0(
             data["status"]
         )
     if data.get("lastSyncedAt") is not None:
         import capo_evs.types._prelude.timestamp
 
         out["last_synced_at"] = (
-            capo_evs.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_evs.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["lastSyncedAt"]
             )
         )
     if data.get("startedAt") is not None:
         import capo_evs.types._prelude.timestamp
 
-        out["started_at"] = capo_evs.types._prelude.timestamp.deserialize_aws_json_1_0(
+        out["started_at"] = capo_evs.types._prelude.timestamp._deserialize_aws_json_1_0(
             data["startedAt"]
         )
     if data.get("stoppedAt") is not None:
         import capo_evs.types._prelude.timestamp
 
-        out["stopped_at"] = capo_evs.types._prelude.timestamp.deserialize_aws_json_1_0(
+        out["stopped_at"] = capo_evs.types._prelude.timestamp._deserialize_aws_json_1_0(
             data["stoppedAt"]
         )
     if data.get("errorDetail") is not None:
         import capo_evs.types.error_detail
 
-        out["error_detail"] = capo_evs.types.error_detail.deserialize_aws_json_1_0(
+        out["error_detail"] = capo_evs.types.error_detail._deserialize_aws_json_1_0(
             data["errorDetail"]
         )
     return out

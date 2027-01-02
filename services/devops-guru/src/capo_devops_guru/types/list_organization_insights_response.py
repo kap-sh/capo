@@ -24,13 +24,13 @@ class ListOrganizationInsightsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListOrganizationInsightsResponse:
+def _deserialize_json(data: dict) -> ListOrganizationInsightsResponse:
     out: ListOrganizationInsightsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProactiveInsights") is not None:
         import capo_devops_guru.types.proactive_organization_insights
 
         out["proactive_insights"] = (
-            capo_devops_guru.types.proactive_organization_insights.deserialize_json(
+            capo_devops_guru.types.proactive_organization_insights._deserialize_json(
                 data["ProactiveInsights"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> ListOrganizationInsightsResponse:
         import capo_devops_guru.types.reactive_organization_insights
 
         out["reactive_insights"] = (
-            capo_devops_guru.types.reactive_organization_insights.deserialize_json(
+            capo_devops_guru.types.reactive_organization_insights._deserialize_json(
                 data["ReactiveInsights"]
             )
         )

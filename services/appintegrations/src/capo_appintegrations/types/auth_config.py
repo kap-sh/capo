@@ -20,12 +20,12 @@ class AuthConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthConfig) -> dict:
+def _serialize_json(value: AuthConfig) -> dict:
     out: dict = {}
     if "auth_type" in value:
         import capo_appintegrations.types.auth_type
 
-        out["AuthType"] = capo_appintegrations.types.auth_type.serialize_json(
+        out["AuthType"] = capo_appintegrations.types.auth_type._serialize_json(
             value["auth_type"]
         )
     if "credential_provider_identifier" in value:
@@ -35,12 +35,12 @@ def serialize_json(value: AuthConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AuthConfig:
+def _deserialize_json(data: dict) -> AuthConfig:
     out: AuthConfig = {}  # type: ignore[typeddict-item]
     if data.get("AuthType") is not None:
         import capo_appintegrations.types.auth_type
 
-        out["auth_type"] = capo_appintegrations.types.auth_type.deserialize_json(
+        out["auth_type"] = capo_appintegrations.types.auth_type._deserialize_json(
             data["AuthType"]
         )
     if data.get("CredentialProviderIdentifier") is not None:

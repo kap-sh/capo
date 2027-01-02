@@ -18,7 +18,7 @@ class StartDbNodeInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartDbNodeInput) -> dict:
+def _serialize_aws_json_1_0(value: StartDbNodeInput) -> dict:
     out: dict = {}
     if "cloud_vm_cluster_id" in value:
         out["cloudVmClusterId"] = value["cloud_vm_cluster_id"]

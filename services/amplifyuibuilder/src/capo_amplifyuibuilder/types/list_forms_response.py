@@ -16,13 +16,13 @@ class ListFormsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListFormsResponse:
+def _deserialize_json(data: dict) -> ListFormsResponse:
     out: ListFormsResponse = {}  # type: ignore[typeddict-item]
     if data.get("entities") is not None:
         import capo_amplifyuibuilder.types.form_summary_list
 
         out["entities"] = (
-            capo_amplifyuibuilder.types.form_summary_list.deserialize_json(
+            capo_amplifyuibuilder.types.form_summary_list._deserialize_json(
                 data["entities"]
             )
         )

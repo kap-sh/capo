@@ -24,14 +24,14 @@ class LambdaDeviceMount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaDeviceMount) -> dict:
+def _serialize_json(value: LambdaDeviceMount) -> dict:
     out: dict = {}
     out["path"] = value["path"]
     if "permission" in value:
         import capo_greengrassv2.types.lambda_filesystem_permission
 
         out["permission"] = (
-            capo_greengrassv2.types.lambda_filesystem_permission.serialize_json(
+            capo_greengrassv2.types.lambda_filesystem_permission._serialize_json(
                 value["permission"]
             )
         )

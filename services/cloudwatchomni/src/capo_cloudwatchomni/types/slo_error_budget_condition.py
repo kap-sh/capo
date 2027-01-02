@@ -11,7 +11,7 @@ class SloErrorBudgetCondition(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SloErrorBudgetCondition) -> dict:
+def _serialize_cbor(value: SloErrorBudgetCondition) -> dict:
     out: dict = {}
     if "warning_threshold" in value:
         out["warningThreshold"] = value["warning_threshold"]
@@ -20,7 +20,7 @@ def serialize_cbor(value: SloErrorBudgetCondition) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> SloErrorBudgetCondition:
+def _deserialize_cbor(data: dict) -> SloErrorBudgetCondition:
     out: SloErrorBudgetCondition = {}  # type: ignore[typeddict-item]
     if data.get("warningThreshold") is not None:
         out["warning_threshold"] = float(data["warningThreshold"])

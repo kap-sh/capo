@@ -24,19 +24,19 @@ class CreateLoggingConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLoggingConfigurationRequest) -> dict:
+def _serialize_json(value: CreateLoggingConfigurationRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     import capo_ivschat.types.destination_configuration
 
     out["destinationConfiguration"] = (
-        capo_ivschat.types.destination_configuration.serialize_json(
+        capo_ivschat.types.destination_configuration._serialize_json(
             value["destination_configuration"]
         )
     )
     if "tags" in value:
         import capo_ivschat.types.tags
 
-        out["tags"] = capo_ivschat.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_ivschat.types.tags._serialize_json(value["tags"])
     return out

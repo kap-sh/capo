@@ -19,39 +19,39 @@ class EntityConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntityConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: EntityConfiguration) -> dict:
     out: dict = {}
     if "source_configuration" in value:
         import capo_glue.types.source_configuration
 
         out["SourceConfiguration"] = (
-            capo_glue.types.source_configuration.serialize_aws_json_1_1(
+            capo_glue.types.source_configuration._serialize_aws_json_1_1(
                 value["source_configuration"]
             )
         )
     if "schema" in value:
         import capo_glue.types.field_definition_map
 
-        out["Schema"] = capo_glue.types.field_definition_map.serialize_aws_json_1_1(
+        out["Schema"] = capo_glue.types.field_definition_map._serialize_aws_json_1_1(
             value["schema"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EntityConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> EntityConfiguration:
     out: EntityConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SourceConfiguration") is not None:
         import capo_glue.types.source_configuration
 
         out["source_configuration"] = (
-            capo_glue.types.source_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.source_configuration._deserialize_aws_json_1_1(
                 data["SourceConfiguration"]
             )
         )
     if data.get("Schema") is not None:
         import capo_glue.types.field_definition_map
 
-        out["schema"] = capo_glue.types.field_definition_map.deserialize_aws_json_1_1(
+        out["schema"] = capo_glue.types.field_definition_map._deserialize_aws_json_1_1(
             data["Schema"]
         )
     return out

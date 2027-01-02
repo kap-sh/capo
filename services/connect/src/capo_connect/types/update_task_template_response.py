@@ -59,7 +59,7 @@ class UpdateTaskTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateTaskTemplateResponse:
+def _deserialize_json(data: dict) -> UpdateTaskTemplateResponse:
     out: UpdateTaskTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("InstanceId") is not None:
         out["instance_id"] = data["InstanceId"]
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> UpdateTaskTemplateResponse:
         import capo_connect.types.task_template_contact_hooks
 
         out["contact_hooks"] = (
-            capo_connect.types.task_template_contact_hooks.deserialize_json(
+            capo_connect.types.task_template_contact_hooks._deserialize_json(
                 data["ContactHooks"]
             )
         )
@@ -87,38 +87,38 @@ def deserialize_json(data: dict) -> UpdateTaskTemplateResponse:
         import capo_connect.types.task_template_constraints
 
         out["constraints"] = (
-            capo_connect.types.task_template_constraints.deserialize_json(
+            capo_connect.types.task_template_constraints._deserialize_json(
                 data["Constraints"]
             )
         )
     if data.get("Defaults") is not None:
         import capo_connect.types.task_template_defaults
 
-        out["defaults"] = capo_connect.types.task_template_defaults.deserialize_json(
+        out["defaults"] = capo_connect.types.task_template_defaults._deserialize_json(
             data["Defaults"]
         )
     if data.get("Fields") is not None:
         import capo_connect.types.task_template_fields
 
-        out["fields"] = capo_connect.types.task_template_fields.deserialize_json(
+        out["fields"] = capo_connect.types.task_template_fields._deserialize_json(
             data["Fields"]
         )
     if data.get("Status") is not None:
         import capo_connect.types.task_template_status
 
-        out["status"] = capo_connect.types.task_template_status.deserialize_json(
+        out["status"] = capo_connect.types.task_template_status._deserialize_json(
             data["Status"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     if data.get("CreatedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["created_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["created_time"] = capo_connect.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     return out

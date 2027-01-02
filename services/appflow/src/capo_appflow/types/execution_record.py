@@ -34,49 +34,49 @@ class ExecutionRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExecutionRecord:
+def _deserialize_json(data: dict) -> ExecutionRecord:
     out: ExecutionRecord = {}  # type: ignore[typeddict-item]
     if data.get("executionId") is not None:
         out["execution_id"] = data["executionId"]
     if data.get("executionStatus") is not None:
         import capo_appflow.types.execution_status
 
-        out["execution_status"] = capo_appflow.types.execution_status.deserialize_json(
+        out["execution_status"] = capo_appflow.types.execution_status._deserialize_json(
             data["executionStatus"]
         )
     if data.get("executionResult") is not None:
         import capo_appflow.types.execution_result
 
-        out["execution_result"] = capo_appflow.types.execution_result.deserialize_json(
+        out["execution_result"] = capo_appflow.types.execution_result._deserialize_json(
             data["executionResult"]
         )
     if data.get("startedAt") is not None:
         import capo_appflow.types.date
 
-        out["started_at"] = capo_appflow.types.date.deserialize_json(data["startedAt"])
+        out["started_at"] = capo_appflow.types.date._deserialize_json(data["startedAt"])
     if data.get("lastUpdatedAt") is not None:
         import capo_appflow.types.date
 
-        out["last_updated_at"] = capo_appflow.types.date.deserialize_json(
+        out["last_updated_at"] = capo_appflow.types.date._deserialize_json(
             data["lastUpdatedAt"]
         )
     if data.get("dataPullStartTime") is not None:
         import capo_appflow.types.date
 
-        out["data_pull_start_time"] = capo_appflow.types.date.deserialize_json(
+        out["data_pull_start_time"] = capo_appflow.types.date._deserialize_json(
             data["dataPullStartTime"]
         )
     if data.get("dataPullEndTime") is not None:
         import capo_appflow.types.date
 
-        out["data_pull_end_time"] = capo_appflow.types.date.deserialize_json(
+        out["data_pull_end_time"] = capo_appflow.types.date._deserialize_json(
             data["dataPullEndTime"]
         )
     if data.get("metadataCatalogDetails") is not None:
         import capo_appflow.types.metadata_catalog_details
 
         out["metadata_catalog_details"] = (
-            capo_appflow.types.metadata_catalog_details.deserialize_json(
+            capo_appflow.types.metadata_catalog_details._deserialize_json(
                 data["metadataCatalogDetails"]
             )
         )

@@ -16,26 +16,26 @@ class Scte35Markers(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scte35Markers) -> dict:
+def _serialize_json(value: Scte35Markers) -> dict:
     out: dict = {}
     if "program_start_end_markers" in value:
         import capo_mediatailor.types.program_start_end_markers
 
         out["ProgramStartEndMarkers"] = (
-            capo_mediatailor.types.program_start_end_markers.serialize_json(
+            capo_mediatailor.types.program_start_end_markers._serialize_json(
                 value["program_start_end_markers"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Scte35Markers:
+def _deserialize_json(data: dict) -> Scte35Markers:
     out: Scte35Markers = {}  # type: ignore[typeddict-item]
     if data.get("ProgramStartEndMarkers") is not None:
         import capo_mediatailor.types.program_start_end_markers
 
         out["program_start_end_markers"] = (
-            capo_mediatailor.types.program_start_end_markers.deserialize_json(
+            capo_mediatailor.types.program_start_end_markers._deserialize_json(
                 data["ProgramStartEndMarkers"]
             )
         )

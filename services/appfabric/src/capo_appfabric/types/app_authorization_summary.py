@@ -30,7 +30,7 @@ class AppAuthorizationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AppAuthorizationSummary:
+def _deserialize_json(data: dict) -> AppAuthorizationSummary:
     out: AppAuthorizationSummary = {}  # type: ignore[typeddict-item]
     if data.get("appAuthorizationArn") is not None:
         out["app_authorization_arn"] = data["appAuthorizationArn"]
@@ -47,13 +47,13 @@ def deserialize_json(data: dict) -> AppAuthorizationSummary:
     if data.get("tenant") is not None:
         import capo_appfabric.types.tenant
 
-        out["tenant"] = capo_appfabric.types.tenant.deserialize_json(data["tenant"])
+        out["tenant"] = capo_appfabric.types.tenant._deserialize_json(data["tenant"])
     else:
         raise DeserializationError("AppAuthorizationSummary.tenant required")
     if data.get("status") is not None:
         import capo_appfabric.types.app_authorization_status
 
-        out["status"] = capo_appfabric.types.app_authorization_status.deserialize_json(
+        out["status"] = capo_appfabric.types.app_authorization_status._deserialize_json(
             data["status"]
         )
     else:
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> AppAuthorizationSummary:
     if data.get("updatedAt") is not None:
         import capo_appfabric.types.date_time
 
-        out["updated_at"] = capo_appfabric.types.date_time.deserialize_json(
+        out["updated_at"] = capo_appfabric.types.date_time._deserialize_json(
             data["updatedAt"]
         )
     else:

@@ -111,7 +111,7 @@ class DataLakeDatasetResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateDataLakeDataset")
         )
         input_: capo_supplychain.types.create_data_lake_dataset_request.CreateDataLakeDatasetRequest = {
@@ -184,7 +184,7 @@ class DataLakeDatasetResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDataLakeDataset")
         )
         input_: capo_supplychain.types.get_data_lake_dataset_request.GetDataLakeDatasetRequest = {
@@ -253,7 +253,7 @@ class DataLakeDatasetResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateDataLakeDataset")
         )
         input_: capo_supplychain.types.update_data_lake_dataset_request.UpdateDataLakeDatasetRequest = {
@@ -320,7 +320,7 @@ class DataLakeDatasetResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDataLakeDataset")
         )
         input_: capo_supplychain.types.delete_data_lake_dataset_request.DeleteDataLakeDatasetRequest = {
@@ -391,7 +391,7 @@ class DataLakeDatasetResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDataLakeDatasets")
         )
         input_: capo_supplychain.types.list_data_lake_datasets_request.ListDataLakeDatasetsRequest = {
@@ -479,7 +479,7 @@ class AsyncDataLakeDatasetResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateDataLakeDataset")
         )
         input_: capo_supplychain.types.create_data_lake_dataset_request.CreateDataLakeDatasetRequest = {
@@ -553,7 +553,7 @@ class AsyncDataLakeDatasetResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDataLakeDataset")
         )
         input_: capo_supplychain.types.get_data_lake_dataset_request.GetDataLakeDatasetRequest = {
@@ -623,7 +623,7 @@ class AsyncDataLakeDatasetResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateDataLakeDataset")
         )
         input_: capo_supplychain.types.update_data_lake_dataset_request.UpdateDataLakeDatasetRequest = {
@@ -691,7 +691,7 @@ class AsyncDataLakeDatasetResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDataLakeDataset")
         )
         input_: capo_supplychain.types.delete_data_lake_dataset_request.DeleteDataLakeDatasetRequest = {
@@ -763,7 +763,7 @@ class AsyncDataLakeDatasetResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDataLakeDatasets")
         )
         input_: capo_supplychain.types.list_data_lake_datasets_request.ListDataLakeDatasetsRequest = {

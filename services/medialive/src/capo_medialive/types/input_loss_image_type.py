@@ -10,9 +10,9 @@ InputLossImageType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputLossImageType) -> str:
+def _serialize_json(value: InputLossImageType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InputLossImageType:
+def _deserialize_json(data: str) -> InputLossImageType:
     return cast(InputLossImageType, data)

@@ -13,19 +13,19 @@ CoipAddressUsageSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CoipAddressUsageSet:
+def _deserialize_ec2_query(el: Element) -> CoipAddressUsageSet:
     import capo_ec2.types.coip_address_usage
 
     out: CoipAddressUsageSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.coip_address_usage.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.coip_address_usage._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> CoipAddressUsageSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> CoipAddressUsageSet:
     import capo_ec2.types.coip_address_usage
 
     out: CoipAddressUsageSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.coip_address_usage.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.coip_address_usage._deserialize_ec2_query(child))
     return out

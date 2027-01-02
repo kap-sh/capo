@@ -22,26 +22,28 @@ class VpcOutputSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcOutputSettings) -> dict:
+def _serialize_json(value: VpcOutputSettings) -> dict:
     out: dict = {}
     if "public_address_allocation_ids" in value:
         import capo_medialive.types.__list_of__string
 
         out["publicAddressAllocationIds"] = (
-            capo_medialive.types.__list_of__string.serialize_json(
+            capo_medialive.types.__list_of__string._serialize_json(
                 value["public_address_allocation_ids"]
             )
         )
     if "security_group_ids" in value:
         import capo_medialive.types.__list_of__string
 
-        out["securityGroupIds"] = capo_medialive.types.__list_of__string.serialize_json(
-            value["security_group_ids"]
+        out["securityGroupIds"] = (
+            capo_medialive.types.__list_of__string._serialize_json(
+                value["security_group_ids"]
+            )
         )
     if "subnet_ids" in value:
         import capo_medialive.types.__list_of__string
 
-        out["subnetIds"] = capo_medialive.types.__list_of__string.serialize_json(
+        out["subnetIds"] = capo_medialive.types.__list_of__string._serialize_json(
             value["subnet_ids"]
         )
     return out

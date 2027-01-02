@@ -29,13 +29,13 @@ class StartAutomatedReasoningPolicyTestWorkflowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAutomatedReasoningPolicyTestWorkflowRequest) -> dict:
+def _serialize_json(value: StartAutomatedReasoningPolicyTestWorkflowRequest) -> dict:
     out: dict = {}
     if "test_case_ids" in value:
         import capo_bedrock.types.automated_reasoning_policy_test_case_id_list
 
         out["testCaseIds"] = (
-            capo_bedrock.types.automated_reasoning_policy_test_case_id_list.serialize_json(
+            capo_bedrock.types.automated_reasoning_policy_test_case_id_list._serialize_json(
                 value["test_case_ids"]
             )
         )

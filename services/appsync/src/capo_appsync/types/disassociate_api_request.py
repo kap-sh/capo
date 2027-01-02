@@ -14,6 +14,6 @@ class DisassociateApiRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateApiRequest) -> dict:
+def _serialize_json(value: DisassociateApiRequest) -> dict:
     out: dict = {}
     return out

@@ -17,12 +17,12 @@ class GetExecutionHistoryOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetExecutionHistoryOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetExecutionHistoryOutput:
     out: GetExecutionHistoryOutput = {}  # type: ignore[typeddict-item]
     if data.get("events") is not None:
         import capo_sfn.types.history_event_list
 
-        out["events"] = capo_sfn.types.history_event_list.deserialize_aws_json_1_0(
+        out["events"] = capo_sfn.types.history_event_list._deserialize_aws_json_1_0(
             data["events"]
         )
     else:
@@ -32,12 +32,12 @@ def deserialize_aws_json_1_0(data: dict) -> GetExecutionHistoryOutput:
     return out
 
 
-def redact_sensitive(value: GetExecutionHistoryOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetExecutionHistoryOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "events" in value:
         import capo_sfn.types.history_event_list
 
-        out["events"] = capo_sfn.types.history_event_list.redact_sensitive(
+        out["events"] = capo_sfn.types.history_event_list._redact_sensitive(
             value["events"]
         )
     return out

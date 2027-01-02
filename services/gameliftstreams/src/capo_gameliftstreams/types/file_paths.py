@@ -9,9 +9,9 @@ FilePaths: TypeAlias = list["capo_gameliftstreams.types.file_path.FilePath"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilePaths) -> list:
+def _serialize_json(value: FilePaths) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> FilePaths:
+def _deserialize_json(data: list) -> FilePaths:
     return [item for item in data if item is not None]

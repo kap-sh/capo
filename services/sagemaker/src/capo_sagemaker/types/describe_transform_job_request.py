@@ -16,7 +16,7 @@ class DescribeTransformJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeTransformJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeTransformJobRequest) -> dict:
     out: dict = {}
     if "transform_job_name" in value:
         out["TransformJobName"] = value["transform_job_name"]

@@ -11,7 +11,7 @@ TopicRefreshScheduleSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TopicRefreshScheduleSummaries:
+def _deserialize_json(data: list) -> TopicRefreshScheduleSummaries:
     import capo_quicksight.types.topic_refresh_schedule_summary
 
     out: TopicRefreshScheduleSummaries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> TopicRefreshScheduleSummaries:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.topic_refresh_schedule_summary.deserialize_json(item)
+            capo_quicksight.types.topic_refresh_schedule_summary._deserialize_json(item)
         )
     return out

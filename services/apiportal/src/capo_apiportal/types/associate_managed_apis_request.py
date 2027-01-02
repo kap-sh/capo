@@ -16,11 +16,11 @@ class AssociateManagedApisRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateManagedApisRequest) -> dict:
+def _serialize_json(value: AssociateManagedApisRequest) -> dict:
     out: dict = {}
     import capo_apiportal.types.managed_api_id_list
 
-    out["managedApiIds"] = capo_apiportal.types.managed_api_id_list.serialize_json(
+    out["managedApiIds"] = capo_apiportal.types.managed_api_id_list._serialize_json(
         value["managed_api_ids"]
     )
     return out

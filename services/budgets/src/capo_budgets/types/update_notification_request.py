@@ -22,18 +22,18 @@ class UpdateNotificationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateNotificationRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateNotificationRequest) -> dict:
     out: dict = {}
     out["AccountId"] = value["account_id"]
     out["BudgetName"] = value["budget_name"]
     import capo_budgets.types.notification
 
-    out["OldNotification"] = capo_budgets.types.notification.serialize_aws_json_1_1(
+    out["OldNotification"] = capo_budgets.types.notification._serialize_aws_json_1_1(
         value["old_notification"]
     )
     import capo_budgets.types.notification
 
-    out["NewNotification"] = capo_budgets.types.notification.serialize_aws_json_1_1(
+    out["NewNotification"] = capo_budgets.types.notification._serialize_aws_json_1_1(
         value["new_notification"]
     )
     return out

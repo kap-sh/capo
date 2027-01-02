@@ -16,7 +16,7 @@ class UpdateMonitoringScheduleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateMonitoringScheduleResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateMonitoringScheduleResponse:
     out: UpdateMonitoringScheduleResponse = {}  # type: ignore[typeddict-item]
     if data.get("MonitoringScheduleArn") is not None:
         out["monitoring_schedule_arn"] = data["MonitoringScheduleArn"]

@@ -24,7 +24,7 @@ class ReplicaGlobalSecondaryIndexSettingsUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReplicaGlobalSecondaryIndexSettingsUpdate) -> dict:
+def _serialize_aws_json_1_0(value: ReplicaGlobalSecondaryIndexSettingsUpdate) -> dict:
     out: dict = {}
     out["IndexName"] = value["index_name"]
     if "provisioned_read_capacity_units" in value:
@@ -33,7 +33,7 @@ def serialize_aws_json_1_0(value: ReplicaGlobalSecondaryIndexSettingsUpdate) -> 
         import capo_dynamodb.types.auto_scaling_settings_update
 
         out["ProvisionedReadCapacityAutoScalingSettingsUpdate"] = (
-            capo_dynamodb.types.auto_scaling_settings_update.serialize_aws_json_1_0(
+            capo_dynamodb.types.auto_scaling_settings_update._serialize_aws_json_1_0(
                 value["provisioned_read_capacity_auto_scaling_settings_update"]
             )
         )

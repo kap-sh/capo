@@ -23,12 +23,12 @@ class GuardrailContextualGroundingFilterConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailContextualGroundingFilterConfig) -> dict:
+def _serialize_json(value: GuardrailContextualGroundingFilterConfig) -> dict:
     out: dict = {}
     import capo_bedrock.types.guardrail_contextual_grounding_filter_type
 
     out["type"] = (
-        capo_bedrock.types.guardrail_contextual_grounding_filter_type.serialize_json(
+        capo_bedrock.types.guardrail_contextual_grounding_filter_type._serialize_json(
             value["type"]
         )
     )
@@ -45,7 +45,7 @@ def serialize_json(value: GuardrailContextualGroundingFilterConfig) -> dict:
         import capo_bedrock.types.guardrail_contextual_grounding_action
 
         out["action"] = (
-            capo_bedrock.types.guardrail_contextual_grounding_action.serialize_json(
+            capo_bedrock.types.guardrail_contextual_grounding_action._serialize_json(
                 value["action"]
             )
         )
@@ -54,7 +54,9 @@ def serialize_json(value: GuardrailContextualGroundingFilterConfig) -> dict:
     return out
 
 
-def redact_sensitive(value: GuardrailContextualGroundingFilterConfig) -> dict[str, Any]:
+def _redact_sensitive(
+    value: GuardrailContextualGroundingFilterConfig,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "action" in value:
         out["action"] = "*** Sensitive Data Redacted ***"

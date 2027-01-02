@@ -11,9 +11,9 @@ TimeThresholdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeThresholdList) -> list:
+def _serialize_json(value: TimeThresholdList) -> list:
     return list(value)
 
 
-def redact_sensitive(value: TimeThresholdList) -> list[Any]:
+def _redact_sensitive(value: TimeThresholdList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

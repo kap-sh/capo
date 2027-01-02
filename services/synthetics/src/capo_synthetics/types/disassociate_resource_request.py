@@ -17,7 +17,7 @@ class DisassociateResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateResourceRequest) -> dict:
+def _serialize_json(value: DisassociateResourceRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     return out

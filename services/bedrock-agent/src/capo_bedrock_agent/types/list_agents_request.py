@@ -17,7 +17,7 @@ class ListAgentsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAgentsRequest) -> dict:
+def _serialize_json(value: ListAgentsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]

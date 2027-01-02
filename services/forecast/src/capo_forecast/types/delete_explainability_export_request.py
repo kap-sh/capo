@@ -14,7 +14,7 @@ class DeleteExplainabilityExportRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteExplainabilityExportRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteExplainabilityExportRequest) -> dict:
     out: dict = {}
     out["ExplainabilityExportArn"] = value["explainability_export_arn"]
     return out

@@ -20,26 +20,26 @@ class CreateTypeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateTypeRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateTypeRequest) -> dict:
     out: dict = {}
     out["keyspaceName"] = value["keyspace_name"]
     out["typeName"] = value["type_name"]
     import capo_keyspaces.types.field_list
 
-    out["fieldDefinitions"] = capo_keyspaces.types.field_list.serialize_aws_json_1_0(
+    out["fieldDefinitions"] = capo_keyspaces.types.field_list._serialize_aws_json_1_0(
         value["field_definitions"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateTypeRequest) -> dict:
+def _serialize_cbor(value: CreateTypeRequest) -> dict:
     out: dict = {}
     out["keyspaceName"] = value["keyspace_name"]
     out["typeName"] = value["type_name"]
     import capo_keyspaces.types.field_list
 
-    out["fieldDefinitions"] = capo_keyspaces.types.field_list.serialize_cbor(
+    out["fieldDefinitions"] = capo_keyspaces.types.field_list._serialize_cbor(
         value["field_definitions"]
     )
     return out

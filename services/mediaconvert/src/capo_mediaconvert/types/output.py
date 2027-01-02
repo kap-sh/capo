@@ -47,13 +47,13 @@ class Output(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Output) -> dict:
+def _serialize_json(value: Output) -> dict:
     out: dict = {}
     if "audio_descriptions" in value:
         import capo_mediaconvert.types.__list_of_audio_description
 
         out["audioDescriptions"] = (
-            capo_mediaconvert.types.__list_of_audio_description.serialize_json(
+            capo_mediaconvert.types.__list_of_audio_description._serialize_json(
                 value["audio_descriptions"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: Output) -> dict:
         import capo_mediaconvert.types.__list_of_caption_description
 
         out["captionDescriptions"] = (
-            capo_mediaconvert.types.__list_of_caption_description.serialize_json(
+            capo_mediaconvert.types.__list_of_caption_description._serialize_json(
                 value["caption_descriptions"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_json(value: Output) -> dict:
         import capo_mediaconvert.types.container_settings
 
         out["containerSettings"] = (
-            capo_mediaconvert.types.container_settings.serialize_json(
+            capo_mediaconvert.types.container_settings._serialize_json(
                 value["container_settings"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_json(value: Output) -> dict:
     if "output_settings" in value:
         import capo_mediaconvert.types.output_settings
 
-        out["outputSettings"] = capo_mediaconvert.types.output_settings.serialize_json(
+        out["outputSettings"] = capo_mediaconvert.types.output_settings._serialize_json(
             value["output_settings"]
         )
     if "preset" in value:
@@ -89,20 +89,20 @@ def serialize_json(value: Output) -> dict:
         import capo_mediaconvert.types.video_description
 
         out["videoDescription"] = (
-            capo_mediaconvert.types.video_description.serialize_json(
+            capo_mediaconvert.types.video_description._serialize_json(
                 value["video_description"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Output:
+def _deserialize_json(data: dict) -> Output:
     out: Output = {}  # type: ignore[typeddict-item]
     if data.get("audioDescriptions") is not None:
         import capo_mediaconvert.types.__list_of_audio_description
 
         out["audio_descriptions"] = (
-            capo_mediaconvert.types.__list_of_audio_description.deserialize_json(
+            capo_mediaconvert.types.__list_of_audio_description._deserialize_json(
                 data["audioDescriptions"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> Output:
         import capo_mediaconvert.types.__list_of_caption_description
 
         out["caption_descriptions"] = (
-            capo_mediaconvert.types.__list_of_caption_description.deserialize_json(
+            capo_mediaconvert.types.__list_of_caption_description._deserialize_json(
                 data["captionDescriptions"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> Output:
         import capo_mediaconvert.types.container_settings
 
         out["container_settings"] = (
-            capo_mediaconvert.types.container_settings.deserialize_json(
+            capo_mediaconvert.types.container_settings._deserialize_json(
                 data["containerSettings"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> Output:
         import capo_mediaconvert.types.output_settings
 
         out["output_settings"] = (
-            capo_mediaconvert.types.output_settings.deserialize_json(
+            capo_mediaconvert.types.output_settings._deserialize_json(
                 data["outputSettings"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> Output:
         import capo_mediaconvert.types.video_description
 
         out["video_description"] = (
-            capo_mediaconvert.types.video_description.deserialize_json(
+            capo_mediaconvert.types.video_description._deserialize_json(
                 data["videoDescription"]
             )
         )

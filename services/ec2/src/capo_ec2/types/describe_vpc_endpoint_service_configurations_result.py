@@ -21,7 +21,7 @@ class DescribeVpcEndpointServiceConfigurationsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> DescribeVpcEndpointServiceConfigurationsResult:
     out: DescribeVpcEndpointServiceConfigurationsResult = {}  # type: ignore[typeddict-item]
@@ -30,7 +30,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.service_configuration_set
 
         out["service_configurations"] = (
-            capo_ec2.types.service_configuration_set.deserialize_ec2_query(
+            capo_ec2.types.service_configuration_set._deserialize_ec2_query(
                 child_service_configurations
             )
         )

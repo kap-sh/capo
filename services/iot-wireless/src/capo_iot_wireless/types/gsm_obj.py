@@ -37,7 +37,7 @@ class GsmObj(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GsmObj) -> dict:
+def _serialize_json(value: GsmObj) -> dict:
     out: dict = {}
     out["Mcc"] = value["mcc"]
     out["Mnc"] = value["mnc"]
@@ -46,7 +46,7 @@ def serialize_json(value: GsmObj) -> dict:
     if "gsm_local_id" in value:
         import capo_iot_wireless.types.gsm_local_id
 
-        out["GsmLocalId"] = capo_iot_wireless.types.gsm_local_id.serialize_json(
+        out["GsmLocalId"] = capo_iot_wireless.types.gsm_local_id._serialize_json(
             value["gsm_local_id"]
         )
     if "gsm_timing_advance" in value:
@@ -56,7 +56,7 @@ def serialize_json(value: GsmObj) -> dict:
     if "gsm_nmr" in value:
         import capo_iot_wireless.types.gsm_nmr_list
 
-        out["GsmNmr"] = capo_iot_wireless.types.gsm_nmr_list.serialize_json(
+        out["GsmNmr"] = capo_iot_wireless.types.gsm_nmr_list._serialize_json(
             value["gsm_nmr"]
         )
     return out

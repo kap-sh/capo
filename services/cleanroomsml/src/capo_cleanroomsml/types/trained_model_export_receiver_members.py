@@ -11,20 +11,20 @@ TrainedModelExportReceiverMembers: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrainedModelExportReceiverMembers) -> list:
+def _serialize_json(value: TrainedModelExportReceiverMembers) -> list:
     import capo_cleanroomsml.types.trained_model_export_receiver_member
 
     out: list = []
     for item in value:
         out.append(
-            capo_cleanroomsml.types.trained_model_export_receiver_member.serialize_json(
+            capo_cleanroomsml.types.trained_model_export_receiver_member._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> TrainedModelExportReceiverMembers:
+def _deserialize_json(data: list) -> TrainedModelExportReceiverMembers:
     import capo_cleanroomsml.types.trained_model_export_receiver_member
 
     out: TrainedModelExportReceiverMembers = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> TrainedModelExportReceiverMembers:
         if item is None:
             continue
         out.append(
-            capo_cleanroomsml.types.trained_model_export_receiver_member.deserialize_json(
+            capo_cleanroomsml.types.trained_model_export_receiver_member._deserialize_json(
                 item
             )
         )

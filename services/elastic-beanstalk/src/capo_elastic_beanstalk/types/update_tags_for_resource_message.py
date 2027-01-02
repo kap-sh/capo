@@ -20,7 +20,7 @@ class UpdateTagsForResourceMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: UpdateTagsForResourceMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -28,12 +28,12 @@ def serialize_query(
     if "tags_to_add" in value:
         import capo_elastic_beanstalk.types.tag_list
 
-        capo_elastic_beanstalk.types.tag_list.serialize_query(
+        capo_elastic_beanstalk.types.tag_list._serialize_query(
             value["tags_to_add"], pairs, f"{key_prefix}TagsToAdd"
         )
     if "tags_to_remove" in value:
         import capo_elastic_beanstalk.types.tag_key_list
 
-        capo_elastic_beanstalk.types.tag_key_list.serialize_query(
+        capo_elastic_beanstalk.types.tag_key_list._serialize_query(
             value["tags_to_remove"], pairs, f"{key_prefix}TagsToRemove"
         )

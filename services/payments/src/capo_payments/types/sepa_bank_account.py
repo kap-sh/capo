@@ -27,7 +27,7 @@ class SepaBankAccount(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SepaBankAccount:
+def _deserialize_aws_json_1_0(data: dict) -> SepaBankAccount:
     out: SepaBankAccount = {}  # type: ignore[typeddict-item]
     if data.get("accountNumberTail") is not None:
         out["account_number_tail"] = data["accountNumberTail"]
@@ -39,14 +39,14 @@ def deserialize_aws_json_1_0(data: dict) -> SepaBankAccount:
         import capo_payments.types.bank_account_type
 
         out["account_type"] = (
-            capo_payments.types.bank_account_type.deserialize_aws_json_1_0(
+            capo_payments.types.bank_account_type._deserialize_aws_json_1_0(
                 data["accountType"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SepaBankAccount) -> dict[str, Any]:
+def _redact_sensitive(value: SepaBankAccount) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "account_number_tail" in value:
         out["account_number_tail"] = "*** Sensitive Data Redacted ***"

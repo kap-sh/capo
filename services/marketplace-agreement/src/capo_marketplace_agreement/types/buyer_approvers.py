@@ -9,7 +9,7 @@ BuyerApprovers: TypeAlias = list["capo_marketplace_agreement.types.approver.Appr
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> BuyerApprovers:
+def _deserialize_aws_json_1_0(data: list) -> BuyerApprovers:
     import capo_marketplace_agreement.types.approver
 
     out: BuyerApprovers = []
@@ -17,27 +17,27 @@ def deserialize_aws_json_1_0(data: list) -> BuyerApprovers:
         if item is None:
             continue
         out.append(
-            capo_marketplace_agreement.types.approver.deserialize_aws_json_1_0(item)
+            capo_marketplace_agreement.types.approver._deserialize_aws_json_1_0(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> BuyerApprovers:
+def _deserialize_cbor(data: list) -> BuyerApprovers:
     import capo_marketplace_agreement.types.approver
 
     out: BuyerApprovers = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_marketplace_agreement.types.approver.deserialize_cbor(item))
+        out.append(capo_marketplace_agreement.types.approver._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: BuyerApprovers) -> list[Any]:
+def _redact_sensitive(value: BuyerApprovers) -> list[Any]:
     import capo_marketplace_agreement.types.approver
 
     return [
-        capo_marketplace_agreement.types.approver.redact_sensitive(item)
+        capo_marketplace_agreement.types.approver._redact_sensitive(item)
         for item in value
     ]

@@ -28,7 +28,7 @@ class DeliveryChannelStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeliveryChannelStatus:
+def _deserialize_aws_json_1_1(data: dict) -> DeliveryChannelStatus:
     out: DeliveryChannelStatus = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeliveryChannelStatus:
         import capo_config_service.types.config_export_delivery_info
 
         out["config_snapshot_delivery_info"] = (
-            capo_config_service.types.config_export_delivery_info.deserialize_aws_json_1_1(
+            capo_config_service.types.config_export_delivery_info._deserialize_aws_json_1_1(
                 data["configSnapshotDeliveryInfo"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeliveryChannelStatus:
         import capo_config_service.types.config_export_delivery_info
 
         out["config_history_delivery_info"] = (
-            capo_config_service.types.config_export_delivery_info.deserialize_aws_json_1_1(
+            capo_config_service.types.config_export_delivery_info._deserialize_aws_json_1_1(
                 data["configHistoryDeliveryInfo"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeliveryChannelStatus:
         import capo_config_service.types.config_stream_delivery_info
 
         out["config_stream_delivery_info"] = (
-            capo_config_service.types.config_stream_delivery_info.deserialize_aws_json_1_1(
+            capo_config_service.types.config_stream_delivery_info._deserialize_aws_json_1_1(
                 data["configStreamDeliveryInfo"]
             )
         )

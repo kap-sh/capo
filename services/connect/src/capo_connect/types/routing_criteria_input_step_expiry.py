@@ -16,7 +16,7 @@ class RoutingCriteriaInputStepExpiry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutingCriteriaInputStepExpiry) -> dict:
+def _serialize_json(value: RoutingCriteriaInputStepExpiry) -> dict:
     out: dict = {}
     if "duration_in_seconds" in value:
         out["DurationInSeconds"] = value["duration_in_seconds"]

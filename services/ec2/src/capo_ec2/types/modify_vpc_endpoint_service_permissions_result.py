@@ -21,14 +21,14 @@ class ModifyVpcEndpointServicePermissionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyVpcEndpointServicePermissionsResult:
+def _deserialize_ec2_query(el: Element) -> ModifyVpcEndpointServicePermissionsResult:
     out: ModifyVpcEndpointServicePermissionsResult = {}  # type: ignore[typeddict-item]
     child_added_principals = el.find("addedPrincipalSet")
     if child_added_principals is not None:
         import capo_ec2.types.added_principal_set
 
         out["added_principals"] = (
-            capo_ec2.types.added_principal_set.deserialize_ec2_query(
+            capo_ec2.types.added_principal_set._deserialize_ec2_query(
                 child_added_principals
             )
         )

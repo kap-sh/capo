@@ -9,5 +9,5 @@ SecurityGroupIds: TypeAlias = list["capo_fsx.types.security_group_id.SecurityGro
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SecurityGroupIds) -> list:
+def _serialize_aws_json_1_1(value: SecurityGroupIds) -> list:
     return list(value)

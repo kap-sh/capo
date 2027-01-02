@@ -21,12 +21,12 @@ class UpdateTaskSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateTaskSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateTaskSetRequest) -> dict:
     out: dict = {}
     out["cluster"] = value["cluster"]
     out["service"] = value["service"]
     out["taskSet"] = value["task_set"]
     import capo_ecs.types.scale
 
-    out["scale"] = capo_ecs.types.scale.serialize_aws_json_1_1(value["scale"])
+    out["scale"] = capo_ecs.types.scale._serialize_aws_json_1_1(value["scale"])
     return out

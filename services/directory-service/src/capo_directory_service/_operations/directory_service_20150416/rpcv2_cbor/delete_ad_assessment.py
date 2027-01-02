@@ -34,23 +34,23 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ClientException":
-            raise capo_directory_service.errors.client_exception.ClientException.from_cbor(
+            raise capo_directory_service.errors.client_exception.ClientException._from_cbor(
                 data, message, response=response
             )
         case "EntityDoesNotExistException":
-            raise capo_directory_service.errors.entity_does_not_exist_exception.EntityDoesNotExistException.from_cbor(
+            raise capo_directory_service.errors.entity_does_not_exist_exception.EntityDoesNotExistException._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_directory_service.errors.invalid_parameter_exception.InvalidParameterException.from_cbor(
+            raise capo_directory_service.errors.invalid_parameter_exception.InvalidParameterException._from_cbor(
                 data, message, response=response
             )
         case "ServiceException":
-            raise capo_directory_service.errors.service_exception.ServiceException.from_cbor(
+            raise capo_directory_service.errors.service_exception.ServiceException._from_cbor(
                 data, message, response=response
             )
         case "UnsupportedOperationException":
-            raise capo_directory_service.errors.unsupported_operation_exception.UnsupportedOperationException.from_cbor(
+            raise capo_directory_service.errors.unsupported_operation_exception.UnsupportedOperationException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -60,7 +60,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_directory_service.types.delete_ad_assessment_result.DeleteADAssessmentResult:
-    out: capo_directory_service.types.delete_ad_assessment_result.DeleteADAssessmentResult = capo_directory_service.types.delete_ad_assessment_result.deserialize_cbor(
+    out: capo_directory_service.types.delete_ad_assessment_result.DeleteADAssessmentResult = capo_directory_service.types.delete_ad_assessment_result._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -69,7 +69,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_directory_service.types.delete_ad_assessment_result.DeleteADAssessmentResult:
-    out: capo_directory_service.types.delete_ad_assessment_result.DeleteADAssessmentResult = capo_directory_service.types.delete_ad_assessment_result.deserialize_cbor(
+    out: capo_directory_service.types.delete_ad_assessment_result.DeleteADAssessmentResult = capo_directory_service.types.delete_ad_assessment_result._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -124,7 +124,9 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_directory_service.types.delete_ad_assessment_request.serialize_cbor(input_)
+        capo_directory_service.types.delete_ad_assessment_request._serialize_cbor(
+            input_
+        )
     )
     headers["content-type"] = "application/cbor"
     signer = (

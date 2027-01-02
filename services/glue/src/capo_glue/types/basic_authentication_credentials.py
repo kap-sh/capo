@@ -17,7 +17,7 @@ class BasicAuthenticationCredentials(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BasicAuthenticationCredentials) -> dict:
+def _serialize_aws_json_1_1(value: BasicAuthenticationCredentials) -> dict:
     out: dict = {}
     if "username" in value:
         out["Username"] = value["username"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: BasicAuthenticationCredentials) -> dict:
     return out
 
 
-def redact_sensitive(value: BasicAuthenticationCredentials) -> dict[str, Any]:
+def _redact_sensitive(value: BasicAuthenticationCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

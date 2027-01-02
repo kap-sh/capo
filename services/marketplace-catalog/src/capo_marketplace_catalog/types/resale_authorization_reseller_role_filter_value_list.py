@@ -11,13 +11,13 @@ ResaleAuthorizationResellerRoleFilterValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResaleAuthorizationResellerRoleFilterValueList) -> list:
+def _serialize_json(value: ResaleAuthorizationResellerRoleFilterValueList) -> list:
     import capo_marketplace_catalog.types.resale_authorization_reseller_role_string
 
     out: list = []
     for item in value:
         out.append(
-            capo_marketplace_catalog.types.resale_authorization_reseller_role_string.serialize_json(
+            capo_marketplace_catalog.types.resale_authorization_reseller_role_string._serialize_json(
                 item
             )
         )

@@ -14,9 +14,9 @@ MatchFieldType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MatchFieldType) -> str:
+def _serialize_aws_json_1_1(value: MatchFieldType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> MatchFieldType:
+def _deserialize_aws_json_1_1(data: str) -> MatchFieldType:
     return cast(MatchFieldType, data)

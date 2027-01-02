@@ -10,9 +10,9 @@ TierSemantics: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TierSemantics) -> str:
+def _serialize_json(value: TierSemantics) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TierSemantics:
+def _deserialize_json(data: str) -> TierSemantics:
     return cast(TierSemantics, data)

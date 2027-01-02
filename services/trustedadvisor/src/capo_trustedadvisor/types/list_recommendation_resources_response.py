@@ -16,7 +16,7 @@ class ListRecommendationResourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRecommendationResourcesResponse:
+def _deserialize_json(data: dict) -> ListRecommendationResourcesResponse:
     out: ListRecommendationResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -24,7 +24,7 @@ def deserialize_json(data: dict) -> ListRecommendationResourcesResponse:
         import capo_trustedadvisor.types.recommendation_resource_summary_list
 
         out["recommendation_resource_summaries"] = (
-            capo_trustedadvisor.types.recommendation_resource_summary_list.deserialize_json(
+            capo_trustedadvisor.types.recommendation_resource_summary_list._deserialize_json(
                 data["recommendationResourceSummaries"]
             )
         )

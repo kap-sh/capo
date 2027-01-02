@@ -44,7 +44,7 @@ class CompatibilityResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CompatibilityResult:
+def _deserialize_json(data: dict) -> CompatibilityResult:
     out: CompatibilityResult = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -53,14 +53,16 @@ def deserialize_json(data: dict) -> CompatibilityResult:
     if data.get("Status") is not None:
         import capo_athena.types.compatibility_status
 
-        out["status"] = capo_athena.types.compatibility_status.deserialize_json(
+        out["status"] = capo_athena.types.compatibility_status._deserialize_json(
             data["Status"]
         )
     if data.get("Confidence") is not None:
         import capo_athena.types.compatibility_confidence
 
-        out["confidence"] = capo_athena.types.compatibility_confidence.deserialize_json(
-            data["Confidence"]
+        out["confidence"] = (
+            capo_athena.types.compatibility_confidence._deserialize_json(
+                data["Confidence"]
+            )
         )
     if data.get("SourceQueryExecutionId") is not None:
         out["source_query_execution_id"] = data["SourceQueryExecutionId"]
@@ -70,7 +72,7 @@ def deserialize_json(data: dict) -> CompatibilityResult:
         import capo_athena.types.target_query_attempts_list
 
         out["target_query_execution_attempts"] = (
-            capo_athena.types.target_query_attempts_list.deserialize_json(
+            capo_athena.types.target_query_attempts_list._deserialize_json(
                 data["TargetQueryExecutionAttempts"]
             )
         )

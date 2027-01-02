@@ -19,7 +19,7 @@ class ListTemplateStepsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTemplateStepsResponse:
+def _deserialize_json(data: dict) -> ListTemplateStepsResponse:
     out: ListTemplateStepsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListTemplateStepsResponse:
         import capo_migrationhuborchestrator.types.template_step_summary_list
 
         out["template_step_summary_list"] = (
-            capo_migrationhuborchestrator.types.template_step_summary_list.deserialize_json(
+            capo_migrationhuborchestrator.types.template_step_summary_list._deserialize_json(
                 data["templateStepSummaryList"]
             )
         )

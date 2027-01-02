@@ -10,7 +10,7 @@ class DeleteWorkloadIdentityTemplateAttestationPolicyResponse(TypedDict, closed=
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(
+def _deserialize_query(
     el: Element,
 ) -> DeleteWorkloadIdentityTemplateAttestationPolicyResponse:
     out: DeleteWorkloadIdentityTemplateAttestationPolicyResponse = {}  # type: ignore[typeddict-item]

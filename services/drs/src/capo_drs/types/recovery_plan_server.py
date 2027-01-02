@@ -19,7 +19,7 @@ class RecoveryPlanServer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecoveryPlanServer) -> dict:
+def _serialize_json(value: RecoveryPlanServer) -> dict:
     out: dict = {}
     out["serverArn"] = value["server_arn"]
     if "impact_level" in value:
@@ -27,7 +27,7 @@ def serialize_json(value: RecoveryPlanServer) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RecoveryPlanServer:
+def _deserialize_json(data: dict) -> RecoveryPlanServer:
     out: RecoveryPlanServer = {}  # type: ignore[typeddict-item]
     if data.get("serverArn") is not None:
         out["server_arn"] = data["serverArn"]

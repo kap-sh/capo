@@ -22,20 +22,22 @@ class RouteRoad(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteRoad:
+def _deserialize_json(data: dict) -> RouteRoad:
     out: RouteRoad = {}  # type: ignore[typeddict-item]
     if data.get("RoadName") is not None:
         import capo_geo_routes.types.localized_string_list
 
-        out["road_name"] = capo_geo_routes.types.localized_string_list.deserialize_json(
-            data["RoadName"]
+        out["road_name"] = (
+            capo_geo_routes.types.localized_string_list._deserialize_json(
+                data["RoadName"]
+            )
         )
     else:
         out["road_name"] = []
     if data.get("RouteNumber") is not None:
         import capo_geo_routes.types.route_number_list
 
-        out["route_number"] = capo_geo_routes.types.route_number_list.deserialize_json(
+        out["route_number"] = capo_geo_routes.types.route_number_list._deserialize_json(
             data["RouteNumber"]
         )
     else:
@@ -43,7 +45,7 @@ def deserialize_json(data: dict) -> RouteRoad:
     if data.get("Towards") is not None:
         import capo_geo_routes.types.localized_string_list
 
-        out["towards"] = capo_geo_routes.types.localized_string_list.deserialize_json(
+        out["towards"] = capo_geo_routes.types.localized_string_list._deserialize_json(
             data["Towards"]
         )
     else:
@@ -51,30 +53,32 @@ def deserialize_json(data: dict) -> RouteRoad:
     if data.get("Type") is not None:
         import capo_geo_routes.types.route_road_type
 
-        out["type"] = capo_geo_routes.types.route_road_type.deserialize_json(
+        out["type"] = capo_geo_routes.types.route_road_type._deserialize_json(
             data["Type"]
         )
     return out
 
 
-def redact_sensitive(value: RouteRoad) -> dict[str, Any]:
+def _redact_sensitive(value: RouteRoad) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "road_name" in value:
         import capo_geo_routes.types.localized_string_list
 
-        out["road_name"] = capo_geo_routes.types.localized_string_list.redact_sensitive(
-            value["road_name"]
+        out["road_name"] = (
+            capo_geo_routes.types.localized_string_list._redact_sensitive(
+                value["road_name"]
+            )
         )
     if "route_number" in value:
         import capo_geo_routes.types.route_number_list
 
-        out["route_number"] = capo_geo_routes.types.route_number_list.redact_sensitive(
+        out["route_number"] = capo_geo_routes.types.route_number_list._redact_sensitive(
             value["route_number"]
         )
     if "towards" in value:
         import capo_geo_routes.types.localized_string_list
 
-        out["towards"] = capo_geo_routes.types.localized_string_list.redact_sensitive(
+        out["towards"] = capo_geo_routes.types.localized_string_list._redact_sensitive(
             value["towards"]
         )
     if "type" in value:

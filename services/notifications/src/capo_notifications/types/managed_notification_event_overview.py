@@ -47,7 +47,7 @@ class ManagedNotificationEventOverview(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ManagedNotificationEventOverview:
+def _deserialize_json(data: dict) -> ManagedNotificationEventOverview:
     out: ManagedNotificationEventOverview = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> ManagedNotificationEventOverview:
     if data.get("creationTime") is not None:
         import capo_notifications.types.creation_time
 
-        out["creation_time"] = capo_notifications.types.creation_time.deserialize_json(
+        out["creation_time"] = capo_notifications.types.creation_time._deserialize_json(
             data["creationTime"]
         )
     else:
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> ManagedNotificationEventOverview:
         import capo_notifications.types.managed_notification_event_summary
 
         out["notification_event"] = (
-            capo_notifications.types.managed_notification_event_summary.deserialize_json(
+            capo_notifications.types.managed_notification_event_summary._deserialize_json(
                 data["notificationEvent"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> ManagedNotificationEventOverview:
         import capo_notifications.types.aggregation_summary
 
         out["aggregation_summary"] = (
-            capo_notifications.types.aggregation_summary.deserialize_json(
+            capo_notifications.types.aggregation_summary._deserialize_json(
                 data["aggregationSummary"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> ManagedNotificationEventOverview:
         import capo_notifications.types.aggregated_notification_regions
 
         out["aggregated_notification_regions"] = (
-            capo_notifications.types.aggregated_notification_regions.deserialize_json(
+            capo_notifications.types.aggregated_notification_regions._deserialize_json(
                 data["aggregatedNotificationRegions"]
             )
         )

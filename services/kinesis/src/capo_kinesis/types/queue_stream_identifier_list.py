@@ -11,7 +11,7 @@ QueueStreamIdentifierList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> QueueStreamIdentifierList:
+def _deserialize_aws_json_1_1(data: list) -> QueueStreamIdentifierList:
     import capo_kinesis.types.queue_stream_identifier
 
     out: QueueStreamIdentifierList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> QueueStreamIdentifierList:
         if item is None:
             continue
         out.append(
-            capo_kinesis.types.queue_stream_identifier.deserialize_aws_json_1_1(item)
+            capo_kinesis.types.queue_stream_identifier._deserialize_aws_json_1_1(item)
         )
     return out

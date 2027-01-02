@@ -14,7 +14,7 @@ class DiskSnapshotInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DiskSnapshotInfo:
+def _deserialize_aws_json_1_1(data: dict) -> DiskSnapshotInfo:
     out: DiskSnapshotInfo = {}  # type: ignore[typeddict-item]
     if data.get("sizeInGb") is not None:
         out["size_in_gb"] = data["sizeInGb"]

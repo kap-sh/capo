@@ -14,10 +14,10 @@ class GetTenantResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTenantResponse:
+def _deserialize_json(data: dict) -> GetTenantResponse:
     out: GetTenantResponse = {}  # type: ignore[typeddict-item]
     if data.get("Tenant") is not None:
         import capo_sesv2.types.tenant
 
-        out["tenant"] = capo_sesv2.types.tenant.deserialize_json(data["Tenant"])
+        out["tenant"] = capo_sesv2.types.tenant._deserialize_json(data["Tenant"])
     return out

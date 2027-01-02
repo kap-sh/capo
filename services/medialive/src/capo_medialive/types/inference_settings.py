@@ -24,7 +24,7 @@ class InferenceSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InferenceSettings) -> dict:
+def _serialize_json(value: InferenceSettings) -> dict:
     out: dict = {}
     if "feed_arn" in value:
         out["feedArn"] = value["feed_arn"]
@@ -32,7 +32,7 @@ def serialize_json(value: InferenceSettings) -> dict:
         import capo_medialive.types.__list_of_audio_feed_input
 
         out["audioFeedInputs"] = (
-            capo_medialive.types.__list_of_audio_feed_input.serialize_json(
+            capo_medialive.types.__list_of_audio_feed_input._serialize_json(
                 value["audio_feed_inputs"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: InferenceSettings) -> dict:
         import capo_medialive.types.__list_of_enrichment_method
 
         out["enrichmentMethods"] = (
-            capo_medialive.types.__list_of_enrichment_method.serialize_json(
+            capo_medialive.types.__list_of_enrichment_method._serialize_json(
                 value["enrichment_methods"]
             )
         )

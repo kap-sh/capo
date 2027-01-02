@@ -13,19 +13,19 @@ ExpressionStatusList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ExpressionStatusList:
+def _deserialize_query(el: Element) -> ExpressionStatusList:
     import capo_cloudsearch.types.expression_status
 
     out: ExpressionStatusList = []
     for child in el.findall("member"):
-        out.append(capo_cloudsearch.types.expression_status.deserialize_query(child))
+        out.append(capo_cloudsearch.types.expression_status._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ExpressionStatusList:
+def _deserialize_query_flat(parent: Element, tag: str) -> ExpressionStatusList:
     import capo_cloudsearch.types.expression_status
 
     out: ExpressionStatusList = []
     for child in parent.findall(tag):
-        out.append(capo_cloudsearch.types.expression_status.deserialize_query(child))
+        out.append(capo_cloudsearch.types.expression_status._deserialize_query(child))
     return out

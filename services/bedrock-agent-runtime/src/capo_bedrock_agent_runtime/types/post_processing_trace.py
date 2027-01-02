@@ -30,12 +30,12 @@ PostProcessingTrace: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PostProcessingTrace:
+def _deserialize_json(data: dict) -> PostProcessingTrace:
     if data.get("modelInvocationInput") is not None:
         import capo_bedrock_agent_runtime.types.model_invocation_input
 
         return {
-            "modelInvocationInput": capo_bedrock_agent_runtime.types.model_invocation_input.deserialize_json(
+            "modelInvocationInput": capo_bedrock_agent_runtime.types.model_invocation_input._deserialize_json(
                 data["modelInvocationInput"]
             )
         }
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> PostProcessingTrace:
         import capo_bedrock_agent_runtime.types.post_processing_model_invocation_output
 
         return {
-            "modelInvocationOutput": capo_bedrock_agent_runtime.types.post_processing_model_invocation_output.deserialize_json(
+            "modelInvocationOutput": capo_bedrock_agent_runtime.types.post_processing_model_invocation_output._deserialize_json(
                 data["modelInvocationOutput"]
             )
         }

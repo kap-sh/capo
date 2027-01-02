@@ -36,13 +36,13 @@ class FirewallRuleType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FirewallRuleType) -> dict:
+def _serialize_aws_json_1_1(value: FirewallRuleType) -> dict:
     out: dict = {}
     if "partner_threat_protection" in value:
         import capo_route53resolver.types.partner_threat_protection_config
 
         out["PartnerThreatProtection"] = (
-            capo_route53resolver.types.partner_threat_protection_config.serialize_aws_json_1_1(
+            capo_route53resolver.types.partner_threat_protection_config._serialize_aws_json_1_1(
                 value["partner_threat_protection"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: FirewallRuleType) -> dict:
         import capo_route53resolver.types.firewall_advanced_content_category_config
 
         out["FirewallAdvancedContentCategory"] = (
-            capo_route53resolver.types.firewall_advanced_content_category_config.serialize_aws_json_1_1(
+            capo_route53resolver.types.firewall_advanced_content_category_config._serialize_aws_json_1_1(
                 value["firewall_advanced_content_category"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: FirewallRuleType) -> dict:
         import capo_route53resolver.types.firewall_advanced_threat_category_config
 
         out["FirewallAdvancedThreatCategory"] = (
-            capo_route53resolver.types.firewall_advanced_threat_category_config.serialize_aws_json_1_1(
+            capo_route53resolver.types.firewall_advanced_threat_category_config._serialize_aws_json_1_1(
                 value["firewall_advanced_threat_category"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_aws_json_1_1(value: FirewallRuleType) -> dict:
         import capo_route53resolver.types.dns_threat_protection_rule_type_config
 
         out["DnsThreatProtection"] = (
-            capo_route53resolver.types.dns_threat_protection_rule_type_config.serialize_aws_json_1_1(
+            capo_route53resolver.types.dns_threat_protection_rule_type_config._serialize_aws_json_1_1(
                 value["dns_threat_protection"]
             )
         )
@@ -74,20 +74,20 @@ def serialize_aws_json_1_1(value: FirewallRuleType) -> dict:
         import capo_route53resolver.types.auto_allowlist_config
 
         out["AutoAllowlist"] = (
-            capo_route53resolver.types.auto_allowlist_config.serialize_aws_json_1_1(
+            capo_route53resolver.types.auto_allowlist_config._serialize_aws_json_1_1(
                 value["auto_allowlist"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FirewallRuleType:
+def _deserialize_aws_json_1_1(data: dict) -> FirewallRuleType:
     out: FirewallRuleType = {}  # type: ignore[typeddict-item]
     if data.get("PartnerThreatProtection") is not None:
         import capo_route53resolver.types.partner_threat_protection_config
 
         out["partner_threat_protection"] = (
-            capo_route53resolver.types.partner_threat_protection_config.deserialize_aws_json_1_1(
+            capo_route53resolver.types.partner_threat_protection_config._deserialize_aws_json_1_1(
                 data["PartnerThreatProtection"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> FirewallRuleType:
         import capo_route53resolver.types.firewall_advanced_content_category_config
 
         out["firewall_advanced_content_category"] = (
-            capo_route53resolver.types.firewall_advanced_content_category_config.deserialize_aws_json_1_1(
+            capo_route53resolver.types.firewall_advanced_content_category_config._deserialize_aws_json_1_1(
                 data["FirewallAdvancedContentCategory"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> FirewallRuleType:
         import capo_route53resolver.types.firewall_advanced_threat_category_config
 
         out["firewall_advanced_threat_category"] = (
-            capo_route53resolver.types.firewall_advanced_threat_category_config.deserialize_aws_json_1_1(
+            capo_route53resolver.types.firewall_advanced_threat_category_config._deserialize_aws_json_1_1(
                 data["FirewallAdvancedThreatCategory"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_1(data: dict) -> FirewallRuleType:
         import capo_route53resolver.types.dns_threat_protection_rule_type_config
 
         out["dns_threat_protection"] = (
-            capo_route53resolver.types.dns_threat_protection_rule_type_config.deserialize_aws_json_1_1(
+            capo_route53resolver.types.dns_threat_protection_rule_type_config._deserialize_aws_json_1_1(
                 data["DnsThreatProtection"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_1(data: dict) -> FirewallRuleType:
         import capo_route53resolver.types.auto_allowlist_config
 
         out["auto_allowlist"] = (
-            capo_route53resolver.types.auto_allowlist_config.deserialize_aws_json_1_1(
+            capo_route53resolver.types.auto_allowlist_config._deserialize_aws_json_1_1(
                 data["AutoAllowlist"]
             )
         )

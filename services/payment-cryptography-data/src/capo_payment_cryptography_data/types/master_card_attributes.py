@@ -25,12 +25,12 @@ class MasterCardAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MasterCardAttributes) -> dict:
+def _serialize_json(value: MasterCardAttributes) -> dict:
     out: dict = {}
     import capo_payment_cryptography_data.types.major_key_derivation_mode
 
     out["MajorKeyDerivationMode"] = (
-        capo_payment_cryptography_data.types.major_key_derivation_mode.serialize_json(
+        capo_payment_cryptography_data.types.major_key_derivation_mode._serialize_json(
             value["major_key_derivation_mode"]
         )
     )
@@ -40,7 +40,7 @@ def serialize_json(value: MasterCardAttributes) -> dict:
     return out
 
 
-def redact_sensitive(value: MasterCardAttributes) -> dict[str, Any]:
+def _redact_sensitive(value: MasterCardAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "primary_account_number" in value:
         out["primary_account_number"] = "*** Sensitive Data Redacted ***"

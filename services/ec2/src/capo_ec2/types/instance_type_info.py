@@ -147,13 +147,13 @@ class InstanceTypeInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceTypeInfo:
+def _deserialize_ec2_query(el: Element) -> InstanceTypeInfo:
     out: InstanceTypeInfo = {}  # type: ignore[typeddict-item]
     child_instance_type = el.find("instanceType")
     if child_instance_type is not None:
         import capo_ec2.types.instance_type
 
-        out["instance_type"] = capo_ec2.types.instance_type.deserialize_ec2_query(
+        out["instance_type"] = capo_ec2.types.instance_type._deserialize_ec2_query(
             child_instance_type
         )
     child_current_generation = el.find("currentGeneration")
@@ -171,7 +171,7 @@ def deserialize_ec2_query(el: Element) -> InstanceTypeInfo:
         import capo_ec2.types.usage_class_type_list
 
         out["supported_usage_classes"] = (
-            capo_ec2.types.usage_class_type_list.deserialize_ec2_query(
+            capo_ec2.types.usage_class_type_list._deserialize_ec2_query(
                 child_supported_usage_classes
             )
         )
@@ -180,7 +180,7 @@ def deserialize_ec2_query(el: Element) -> InstanceTypeInfo:
         import capo_ec2.types.root_device_type_list
 
         out["supported_root_device_types"] = (
-            capo_ec2.types.root_device_type_list.deserialize_ec2_query(
+            capo_ec2.types.root_device_type_list._deserialize_ec2_query(
                 child_supported_root_device_types
             )
         )
@@ -189,7 +189,7 @@ def deserialize_ec2_query(el: Element) -> InstanceTypeInfo:
         import capo_ec2.types.virtualization_type_list
 
         out["supported_virtualization_types"] = (
-            capo_ec2.types.virtualization_type_list.deserialize_ec2_query(
+            capo_ec2.types.virtualization_type_list._deserialize_ec2_query(
                 child_supported_virtualization_types
             )
         )
@@ -201,7 +201,7 @@ def deserialize_ec2_query(el: Element) -> InstanceTypeInfo:
         import capo_ec2.types.instance_type_hypervisor
 
         out["hypervisor"] = (
-            capo_ec2.types.instance_type_hypervisor.deserialize_ec2_query(
+            capo_ec2.types.instance_type_hypervisor._deserialize_ec2_query(
                 child_hypervisor
             )
         )
@@ -209,21 +209,21 @@ def deserialize_ec2_query(el: Element) -> InstanceTypeInfo:
     if child_processor_info is not None:
         import capo_ec2.types.processor_info
 
-        out["processor_info"] = capo_ec2.types.processor_info.deserialize_ec2_query(
+        out["processor_info"] = capo_ec2.types.processor_info._deserialize_ec2_query(
             child_processor_info
         )
     child_v_cpu_info = el.find("vCpuInfo")
     if child_v_cpu_info is not None:
         import capo_ec2.types.v_cpu_info
 
-        out["v_cpu_info"] = capo_ec2.types.v_cpu_info.deserialize_ec2_query(
+        out["v_cpu_info"] = capo_ec2.types.v_cpu_info._deserialize_ec2_query(
             child_v_cpu_info
         )
     child_memory_info = el.find("memoryInfo")
     if child_memory_info is not None:
         import capo_ec2.types.memory_info
 
-        out["memory_info"] = capo_ec2.types.memory_info.deserialize_ec2_query(
+        out["memory_info"] = capo_ec2.types.memory_info._deserialize_ec2_query(
             child_memory_info
         )
     child_instance_storage_supported = el.find("instanceStorageSupported")
@@ -236,7 +236,7 @@ def deserialize_ec2_query(el: Element) -> InstanceTypeInfo:
         import capo_ec2.types.instance_storage_info
 
         out["instance_storage_info"] = (
-            capo_ec2.types.instance_storage_info.deserialize_ec2_query(
+            capo_ec2.types.instance_storage_info._deserialize_ec2_query(
                 child_instance_storage_info
             )
         )
@@ -244,24 +244,24 @@ def deserialize_ec2_query(el: Element) -> InstanceTypeInfo:
     if child_ebs_info is not None:
         import capo_ec2.types.ebs_info
 
-        out["ebs_info"] = capo_ec2.types.ebs_info.deserialize_ec2_query(child_ebs_info)
+        out["ebs_info"] = capo_ec2.types.ebs_info._deserialize_ec2_query(child_ebs_info)
     child_network_info = el.find("networkInfo")
     if child_network_info is not None:
         import capo_ec2.types.network_info
 
-        out["network_info"] = capo_ec2.types.network_info.deserialize_ec2_query(
+        out["network_info"] = capo_ec2.types.network_info._deserialize_ec2_query(
             child_network_info
         )
     child_gpu_info = el.find("gpuInfo")
     if child_gpu_info is not None:
         import capo_ec2.types.gpu_info
 
-        out["gpu_info"] = capo_ec2.types.gpu_info.deserialize_ec2_query(child_gpu_info)
+        out["gpu_info"] = capo_ec2.types.gpu_info._deserialize_ec2_query(child_gpu_info)
     child_fpga_info = el.find("fpgaInfo")
     if child_fpga_info is not None:
         import capo_ec2.types.fpga_info
 
-        out["fpga_info"] = capo_ec2.types.fpga_info.deserialize_ec2_query(
+        out["fpga_info"] = capo_ec2.types.fpga_info._deserialize_ec2_query(
             child_fpga_info
         )
     child_placement_group_info = el.find("placementGroupInfo")
@@ -269,7 +269,7 @@ def deserialize_ec2_query(el: Element) -> InstanceTypeInfo:
         import capo_ec2.types.placement_group_info
 
         out["placement_group_info"] = (
-            capo_ec2.types.placement_group_info.deserialize_ec2_query(
+            capo_ec2.types.placement_group_info._deserialize_ec2_query(
                 child_placement_group_info
             )
         )
@@ -278,7 +278,7 @@ def deserialize_ec2_query(el: Element) -> InstanceTypeInfo:
         import capo_ec2.types.inference_accelerator_info
 
         out["inference_accelerator_info"] = (
-            capo_ec2.types.inference_accelerator_info.deserialize_ec2_query(
+            capo_ec2.types.inference_accelerator_info._deserialize_ec2_query(
                 child_inference_accelerator_info
             )
         )
@@ -307,7 +307,7 @@ def deserialize_ec2_query(el: Element) -> InstanceTypeInfo:
         import capo_ec2.types.boot_mode_type_list
 
         out["supported_boot_modes"] = (
-            capo_ec2.types.boot_mode_type_list.deserialize_ec2_query(
+            capo_ec2.types.boot_mode_type_list._deserialize_ec2_query(
                 child_supported_boot_modes
             )
         )
@@ -316,7 +316,7 @@ def deserialize_ec2_query(el: Element) -> InstanceTypeInfo:
         import capo_ec2.types.nitro_enclaves_support
 
         out["nitro_enclaves_support"] = (
-            capo_ec2.types.nitro_enclaves_support.deserialize_ec2_query(
+            capo_ec2.types.nitro_enclaves_support._deserialize_ec2_query(
                 child_nitro_enclaves_support
             )
         )
@@ -325,7 +325,7 @@ def deserialize_ec2_query(el: Element) -> InstanceTypeInfo:
         import capo_ec2.types.nitro_tpm_support
 
         out["nitro_tpm_support"] = (
-            capo_ec2.types.nitro_tpm_support.deserialize_ec2_query(
+            capo_ec2.types.nitro_tpm_support._deserialize_ec2_query(
                 child_nitro_tpm_support
             )
         )
@@ -333,7 +333,7 @@ def deserialize_ec2_query(el: Element) -> InstanceTypeInfo:
     if child_nitro_tpm_info is not None:
         import capo_ec2.types.nitro_tpm_info
 
-        out["nitro_tpm_info"] = capo_ec2.types.nitro_tpm_info.deserialize_ec2_query(
+        out["nitro_tpm_info"] = capo_ec2.types.nitro_tpm_info._deserialize_ec2_query(
             child_nitro_tpm_info
         )
     child_media_accelerator_info = el.find("mediaAcceleratorInfo")
@@ -341,7 +341,7 @@ def deserialize_ec2_query(el: Element) -> InstanceTypeInfo:
         import capo_ec2.types.media_accelerator_info
 
         out["media_accelerator_info"] = (
-            capo_ec2.types.media_accelerator_info.deserialize_ec2_query(
+            capo_ec2.types.media_accelerator_info._deserialize_ec2_query(
                 child_media_accelerator_info
             )
         )
@@ -349,14 +349,14 @@ def deserialize_ec2_query(el: Element) -> InstanceTypeInfo:
     if child_neuron_info is not None:
         import capo_ec2.types.neuron_info
 
-        out["neuron_info"] = capo_ec2.types.neuron_info.deserialize_ec2_query(
+        out["neuron_info"] = capo_ec2.types.neuron_info._deserialize_ec2_query(
             child_neuron_info
         )
     child_phc_support = el.find("phcSupport")
     if child_phc_support is not None:
         import capo_ec2.types.phc_support
 
-        out["phc_support"] = capo_ec2.types.phc_support.deserialize_ec2_query(
+        out["phc_support"] = capo_ec2.types.phc_support._deserialize_ec2_query(
             child_phc_support
         )
     child_reboot_migration_support = el.find("rebootMigrationSupport")
@@ -364,7 +364,7 @@ def deserialize_ec2_query(el: Element) -> InstanceTypeInfo:
         import capo_ec2.types.reboot_migration_support
 
         out["reboot_migration_support"] = (
-            capo_ec2.types.reboot_migration_support.deserialize_ec2_query(
+            capo_ec2.types.reboot_migration_support._deserialize_ec2_query(
                 child_reboot_migration_support
             )
         )

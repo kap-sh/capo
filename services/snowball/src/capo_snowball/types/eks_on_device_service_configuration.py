@@ -16,7 +16,7 @@ class EKSOnDeviceServiceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EKSOnDeviceServiceConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: EKSOnDeviceServiceConfiguration) -> dict:
     out: dict = {}
     if "kubernetes_version" in value:
         out["KubernetesVersion"] = value["kubernetes_version"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: EKSOnDeviceServiceConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EKSOnDeviceServiceConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> EKSOnDeviceServiceConfiguration:
     out: EKSOnDeviceServiceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("KubernetesVersion") is not None:
         out["kubernetes_version"] = data["KubernetesVersion"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> EKSOnDeviceServiceConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EKSOnDeviceServiceConfiguration) -> dict:
+def _serialize_cbor(value: EKSOnDeviceServiceConfiguration) -> dict:
     out: dict = {}
     if "kubernetes_version" in value:
         out["KubernetesVersion"] = value["kubernetes_version"]
@@ -44,7 +44,7 @@ def serialize_cbor(value: EKSOnDeviceServiceConfiguration) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> EKSOnDeviceServiceConfiguration:
+def _deserialize_cbor(data: dict) -> EKSOnDeviceServiceConfiguration:
     out: EKSOnDeviceServiceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("KubernetesVersion") is not None:
         out["kubernetes_version"] = data["KubernetesVersion"]

@@ -23,25 +23,25 @@ class JwtAdditionalClaim(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JwtAdditionalClaim) -> dict:
+def _serialize_json(value: JwtAdditionalClaim) -> dict:
     out: dict = {}
     out["claimName"] = value["claim_name"]
     import capo_api_gateway.types.jwt_claim_format
 
-    out["format"] = capo_api_gateway.types.jwt_claim_format.serialize_json(
+    out["format"] = capo_api_gateway.types.jwt_claim_format._serialize_json(
         value["format"]
     )
     out["required"] = value.get("required", False)
     if "expected_values" in value:
         import capo_api_gateway.types.list_of_string
 
-        out["expectedValues"] = capo_api_gateway.types.list_of_string.serialize_json(
+        out["expectedValues"] = capo_api_gateway.types.list_of_string._serialize_json(
             value["expected_values"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> JwtAdditionalClaim:
+def _deserialize_json(data: dict) -> JwtAdditionalClaim:
     out: JwtAdditionalClaim = {}  # type: ignore[typeddict-item]
     if data.get("claimName") is not None:
         out["claim_name"] = data["claimName"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> JwtAdditionalClaim:
     if data.get("format") is not None:
         import capo_api_gateway.types.jwt_claim_format
 
-        out["format"] = capo_api_gateway.types.jwt_claim_format.deserialize_json(
+        out["format"] = capo_api_gateway.types.jwt_claim_format._deserialize_json(
             data["format"]
         )
     else:
@@ -66,7 +66,9 @@ def deserialize_json(data: dict) -> JwtAdditionalClaim:
     if data.get("expectedValues") is not None:
         import capo_api_gateway.types.list_of_string
 
-        out["expected_values"] = capo_api_gateway.types.list_of_string.deserialize_json(
-            data["expectedValues"]
+        out["expected_values"] = (
+            capo_api_gateway.types.list_of_string._deserialize_json(
+                data["expectedValues"]
+            )
         )
     return out

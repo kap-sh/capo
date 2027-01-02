@@ -14,13 +14,13 @@ class AwsBillingConnectorConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsBillingConnectorConfiguration) -> dict:
+def _serialize_json(value: AwsBillingConnectorConfiguration) -> dict:
     out: dict = {}
     out["iamRoleArn"] = value["iam_role_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsBillingConnectorConfiguration:
+def _deserialize_json(data: dict) -> AwsBillingConnectorConfiguration:
     out: AwsBillingConnectorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("iamRoleArn") is not None:
         out["iam_role_arn"] = data["iamRoleArn"]

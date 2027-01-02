@@ -16,7 +16,7 @@ class ValidatePipelineRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidatePipelineRequest) -> dict:
+def _serialize_json(value: ValidatePipelineRequest) -> dict:
     out: dict = {}
     out["PipelineConfigurationBody"] = value["pipeline_configuration_body"]
     return out

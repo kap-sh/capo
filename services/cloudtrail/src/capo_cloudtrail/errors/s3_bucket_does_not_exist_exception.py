@@ -17,7 +17,7 @@ class S3BucketDoesNotExistException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> S3BucketDoesNotExistException_:
+def _deserialize_aws_json_1_1(data: dict) -> S3BucketDoesNotExistException_:
     out: S3BucketDoesNotExistException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -47,7 +47,7 @@ class S3BucketDoesNotExistException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "S3BucketDoesNotExistException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

@@ -11,12 +11,12 @@ AppVersionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AppVersionList:
+def _deserialize_json(data: list) -> AppVersionList:
     import capo_resiliencehub.types.app_version_summary
 
     out: AppVersionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_resiliencehub.types.app_version_summary.deserialize_json(item))
+        out.append(capo_resiliencehub.types.app_version_summary._deserialize_json(item))
     return out

@@ -38,7 +38,7 @@ class QueryAssistantRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryAssistantRequest) -> dict:
+def _serialize_json(value: QueryAssistantRequest) -> dict:
     out: dict = {}
     if "query_text" in value:
         out["queryText"] = value["query_text"]
@@ -52,14 +52,14 @@ def serialize_json(value: QueryAssistantRequest) -> dict:
         import capo_qconnect.types.query_condition_expression
 
         out["queryCondition"] = (
-            capo_qconnect.types.query_condition_expression.serialize_json(
+            capo_qconnect.types.query_condition_expression._serialize_json(
                 value["query_condition"]
             )
         )
     if "query_input_data" in value:
         import capo_qconnect.types.query_input_data
 
-        out["queryInputData"] = capo_qconnect.types.query_input_data.serialize_json(
+        out["queryInputData"] = capo_qconnect.types.query_input_data._serialize_json(
             value["query_input_data"]
         )
     if "override_knowledge_base_search_type" in value:
@@ -69,14 +69,16 @@ def serialize_json(value: QueryAssistantRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: QueryAssistantRequest) -> dict[str, Any]:
+def _redact_sensitive(value: QueryAssistantRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_text" in value:
         out["query_text"] = "*** Sensitive Data Redacted ***"
     if "query_input_data" in value:
         import capo_qconnect.types.query_input_data
 
-        out["query_input_data"] = capo_qconnect.types.query_input_data.redact_sensitive(
-            value["query_input_data"]
+        out["query_input_data"] = (
+            capo_qconnect.types.query_input_data._redact_sensitive(
+                value["query_input_data"]
+            )
         )
     return out

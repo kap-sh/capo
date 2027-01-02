@@ -16,26 +16,26 @@ class CollaborationChangeSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CollaborationChangeSpecification) -> dict:
+def _serialize_json(value: CollaborationChangeSpecification) -> dict:
     out: dict = {}
     if "auto_approved_change_types" in value:
         import capo_cleanrooms.types.auto_approved_change_type_list
 
         out["autoApprovedChangeTypes"] = (
-            capo_cleanrooms.types.auto_approved_change_type_list.serialize_json(
+            capo_cleanrooms.types.auto_approved_change_type_list._serialize_json(
                 value["auto_approved_change_types"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CollaborationChangeSpecification:
+def _deserialize_json(data: dict) -> CollaborationChangeSpecification:
     out: CollaborationChangeSpecification = {}  # type: ignore[typeddict-item]
     if data.get("autoApprovedChangeTypes") is not None:
         import capo_cleanrooms.types.auto_approved_change_type_list
 
         out["auto_approved_change_types"] = (
-            capo_cleanrooms.types.auto_approved_change_type_list.deserialize_json(
+            capo_cleanrooms.types.auto_approved_change_type_list._deserialize_json(
                 data["autoApprovedChangeTypes"]
             )
         )

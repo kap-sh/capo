@@ -19,7 +19,7 @@ class DeleteDlpSettingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteDlpSettingResponse:
+def _deserialize_json(data: dict) -> DeleteDlpSettingResponse:
     out: DeleteDlpSettingResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

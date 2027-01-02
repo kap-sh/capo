@@ -74,9 +74,9 @@ class Session:
         ) -> dict[str, Any]:
             import capo_mpa.types.get_session_response
 
-            return capo_mpa.types.get_session_response.redact_sensitive(output)
+            return capo_mpa.types.get_session_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetSession", redact_output=_redact_output),
         )
@@ -127,7 +127,7 @@ class Session:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelSession")
         )
         input_: capo_mpa.types.cancel_session_request.CancelSessionRequest = {
@@ -187,9 +187,9 @@ class Session:
         ) -> dict[str, Any]:
             import capo_mpa.types.list_sessions_response
 
-            return capo_mpa.types.list_sessions_response.redact_sensitive(output)
+            return capo_mpa.types.list_sessions_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListSessions", redact_output=_redact_output),
         )
@@ -256,9 +256,9 @@ class AsyncSession:
         ) -> dict[str, Any]:
             import capo_mpa.types.get_session_response
 
-            return capo_mpa.types.get_session_response.redact_sensitive(output)
+            return capo_mpa.types.get_session_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetSession", redact_output=_redact_output),
         )
@@ -310,7 +310,7 @@ class AsyncSession:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelSession")
         )
         input_: capo_mpa.types.cancel_session_request.CancelSessionRequest = {
@@ -371,9 +371,9 @@ class AsyncSession:
         ) -> dict[str, Any]:
             import capo_mpa.types.list_sessions_response
 
-            return capo_mpa.types.list_sessions_response.redact_sensitive(output)
+            return capo_mpa.types.list_sessions_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListSessions", redact_output=_redact_output),
         )

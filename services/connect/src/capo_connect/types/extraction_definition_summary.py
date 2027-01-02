@@ -29,7 +29,7 @@ class ExtractionDefinitionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExtractionDefinitionSummary:
+def _deserialize_json(data: dict) -> ExtractionDefinitionSummary:
     out: ExtractionDefinitionSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> ExtractionDefinitionSummary:
     if data.get("CreatedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["created_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["created_time"] = capo_connect.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     else:
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> ExtractionDefinitionSummary:
     if data.get("LastUpdatedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_updated_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_updated_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastUpdatedTime"]
         )
     else:

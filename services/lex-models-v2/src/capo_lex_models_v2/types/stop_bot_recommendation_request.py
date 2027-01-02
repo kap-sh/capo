@@ -22,6 +22,6 @@ class StopBotRecommendationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopBotRecommendationRequest) -> dict:
+def _serialize_json(value: StopBotRecommendationRequest) -> dict:
     out: dict = {}
     return out

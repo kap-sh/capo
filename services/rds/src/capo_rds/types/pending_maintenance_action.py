@@ -27,7 +27,7 @@ class PendingMaintenanceAction(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PendingMaintenanceAction:
+def _deserialize_query(el: Element) -> PendingMaintenanceAction:
     out: PendingMaintenanceAction = {}  # type: ignore[typeddict-item]
     child_action = el.find("Action")
     if child_action is not None:
@@ -36,14 +36,14 @@ def deserialize_query(el: Element) -> PendingMaintenanceAction:
     if child_auto_applied_after_date is not None:
         import capo_rds.types.t_stamp
 
-        out["auto_applied_after_date"] = capo_rds.types.t_stamp.deserialize_query(
+        out["auto_applied_after_date"] = capo_rds.types.t_stamp._deserialize_query(
             child_auto_applied_after_date
         )
     child_forced_apply_date = el.find("ForcedApplyDate")
     if child_forced_apply_date is not None:
         import capo_rds.types.t_stamp
 
-        out["forced_apply_date"] = capo_rds.types.t_stamp.deserialize_query(
+        out["forced_apply_date"] = capo_rds.types.t_stamp._deserialize_query(
             child_forced_apply_date
         )
     child_opt_in_status = el.find("OptInStatus")
@@ -53,7 +53,7 @@ def deserialize_query(el: Element) -> PendingMaintenanceAction:
     if child_current_apply_date is not None:
         import capo_rds.types.t_stamp
 
-        out["current_apply_date"] = capo_rds.types.t_stamp.deserialize_query(
+        out["current_apply_date"] = capo_rds.types.t_stamp._deserialize_query(
             child_current_apply_date
         )
     child_description = el.find("Description")

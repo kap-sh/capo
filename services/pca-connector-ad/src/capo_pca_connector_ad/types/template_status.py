@@ -9,5 +9,5 @@ TemplateStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TemplateStatus:
+def _deserialize_json(data: str) -> TemplateStatus:
     return cast(TemplateStatus, data)

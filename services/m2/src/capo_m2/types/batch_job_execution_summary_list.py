@@ -11,12 +11,12 @@ BatchJobExecutionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchJobExecutionSummaryList:
+def _deserialize_json(data: list) -> BatchJobExecutionSummaryList:
     import capo_m2.types.batch_job_execution_summary
 
     out: BatchJobExecutionSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_m2.types.batch_job_execution_summary.deserialize_json(item))
+        out.append(capo_m2.types.batch_job_execution_summary._deserialize_json(item))
     return out

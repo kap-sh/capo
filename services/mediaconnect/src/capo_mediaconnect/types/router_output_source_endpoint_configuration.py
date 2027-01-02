@@ -14,13 +14,13 @@ class RouterOutputSourceEndpointConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouterOutputSourceEndpointConfiguration) -> dict:
+def _serialize_json(value: RouterOutputSourceEndpointConfiguration) -> dict:
     out: dict = {}
     out["routerOutputArn"] = value["router_output_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> RouterOutputSourceEndpointConfiguration:
+def _deserialize_json(data: dict) -> RouterOutputSourceEndpointConfiguration:
     out: RouterOutputSourceEndpointConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("routerOutputArn") is not None:
         out["router_output_arn"] = data["routerOutputArn"]

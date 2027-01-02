@@ -13,19 +13,19 @@ IndexFieldStatusList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> IndexFieldStatusList:
+def _deserialize_query(el: Element) -> IndexFieldStatusList:
     import capo_cloudsearch.types.index_field_status
 
     out: IndexFieldStatusList = []
     for child in el.findall("member"):
-        out.append(capo_cloudsearch.types.index_field_status.deserialize_query(child))
+        out.append(capo_cloudsearch.types.index_field_status._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> IndexFieldStatusList:
+def _deserialize_query_flat(parent: Element, tag: str) -> IndexFieldStatusList:
     import capo_cloudsearch.types.index_field_status
 
     out: IndexFieldStatusList = []
     for child in parent.findall(tag):
-        out.append(capo_cloudsearch.types.index_field_status.deserialize_query(child))
+        out.append(capo_cloudsearch.types.index_field_status._deserialize_query(child))
     return out

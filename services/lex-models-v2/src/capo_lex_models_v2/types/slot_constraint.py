@@ -9,9 +9,9 @@ SlotConstraint: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlotConstraint) -> str:
+def _serialize_json(value: SlotConstraint) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SlotConstraint:
+def _deserialize_json(data: str) -> SlotConstraint:
     return cast(SlotConstraint, data)

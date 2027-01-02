@@ -27,7 +27,7 @@ class UpdatePortalProductRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePortalProductRequest) -> dict:
+def _serialize_json(value: UpdatePortalProductRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -36,7 +36,7 @@ def serialize_json(value: UpdatePortalProductRequest) -> dict:
     if "display_order" in value:
         import capo_apigatewayv2.types.display_order
 
-        out["displayOrder"] = capo_apigatewayv2.types.display_order.serialize_json(
+        out["displayOrder"] = capo_apigatewayv2.types.display_order._serialize_json(
             value["display_order"]
         )
     return out

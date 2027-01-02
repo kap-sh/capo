@@ -43,14 +43,14 @@ class ClusterPendingModifiedValues(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ClusterPendingModifiedValues:
+def _deserialize_query(el: Element) -> ClusterPendingModifiedValues:
     out: ClusterPendingModifiedValues = {}  # type: ignore[typeddict-item]
     child_pending_cloudwatch_logs_exports = el.find("PendingCloudwatchLogsExports")
     if child_pending_cloudwatch_logs_exports is not None:
         import capo_neptune.types.pending_cloudwatch_logs_exports
 
         out["pending_cloudwatch_logs_exports"] = (
-            capo_neptune.types.pending_cloudwatch_logs_exports.deserialize_query(
+            capo_neptune.types.pending_cloudwatch_logs_exports._deserialize_query(
                 child_pending_cloudwatch_logs_exports
             )
         )

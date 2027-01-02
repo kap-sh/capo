@@ -21,13 +21,13 @@ class EmrSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EmrSettings) -> dict:
+def _serialize_aws_json_1_1(value: EmrSettings) -> dict:
     out: dict = {}
     if "assumable_role_arns" in value:
         import capo_sagemaker.types.assumable_role_arns
 
         out["AssumableRoleArns"] = (
-            capo_sagemaker.types.assumable_role_arns.serialize_aws_json_1_1(
+            capo_sagemaker.types.assumable_role_arns._serialize_aws_json_1_1(
                 value["assumable_role_arns"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: EmrSettings) -> dict:
         import capo_sagemaker.types.execution_role_arns
 
         out["ExecutionRoleArns"] = (
-            capo_sagemaker.types.execution_role_arns.serialize_aws_json_1_1(
+            capo_sagemaker.types.execution_role_arns._serialize_aws_json_1_1(
                 value["execution_role_arns"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EmrSettings:
+def _deserialize_aws_json_1_1(data: dict) -> EmrSettings:
     out: EmrSettings = {}  # type: ignore[typeddict-item]
     if data.get("AssumableRoleArns") is not None:
         import capo_sagemaker.types.assumable_role_arns
 
         out["assumable_role_arns"] = (
-            capo_sagemaker.types.assumable_role_arns.deserialize_aws_json_1_1(
+            capo_sagemaker.types.assumable_role_arns._deserialize_aws_json_1_1(
                 data["AssumableRoleArns"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> EmrSettings:
         import capo_sagemaker.types.execution_role_arns
 
         out["execution_role_arns"] = (
-            capo_sagemaker.types.execution_role_arns.deserialize_aws_json_1_1(
+            capo_sagemaker.types.execution_role_arns._deserialize_aws_json_1_1(
                 data["ExecutionRoleArns"]
             )
         )

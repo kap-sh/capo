@@ -40,7 +40,7 @@ class TargetInstance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TargetInstance:
+def _deserialize_aws_json_1_1(data: dict) -> TargetInstance:
     out: TargetInstance = {}  # type: ignore[typeddict-item]
     if data.get("EstimatedMonthlyCost") is not None:
         out["estimated_monthly_cost"] = data["EstimatedMonthlyCost"]
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> TargetInstance:
         import capo_cost_explorer.types.resource_details
 
         out["resource_details"] = (
-            capo_cost_explorer.types.resource_details.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.resource_details._deserialize_aws_json_1_1(
                 data["ResourceDetails"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> TargetInstance:
         import capo_cost_explorer.types.resource_utilization
 
         out["expected_resource_utilization"] = (
-            capo_cost_explorer.types.resource_utilization.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.resource_utilization._deserialize_aws_json_1_1(
                 data["ExpectedResourceUtilization"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> TargetInstance:
         import capo_cost_explorer.types.platform_differences
 
         out["platform_differences"] = (
-            capo_cost_explorer.types.platform_differences.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.platform_differences._deserialize_aws_json_1_1(
                 data["PlatformDifferences"]
             )
         )

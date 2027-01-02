@@ -13,7 +13,7 @@ class LambdaIntegrationIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaIntegrationIdentifier) -> dict:
+def _serialize_json(value: LambdaIntegrationIdentifier) -> dict:
     out: dict = {}
     out["functionArn"] = value["function_arn"]
     return out

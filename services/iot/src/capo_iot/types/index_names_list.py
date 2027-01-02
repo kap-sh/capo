@@ -9,5 +9,5 @@ IndexNamesList: TypeAlias = list["capo_iot.types.index_name.IndexName"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IndexNamesList:
+def _deserialize_json(data: list) -> IndexNamesList:
     return [item for item in data if item is not None]

@@ -19,7 +19,7 @@ class ListGraphsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGraphsRequest) -> dict:
+def _serialize_json(value: ListGraphsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]

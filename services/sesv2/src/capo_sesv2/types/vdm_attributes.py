@@ -24,36 +24,38 @@ class VdmAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VdmAttributes) -> dict:
+def _serialize_json(value: VdmAttributes) -> dict:
     out: dict = {}
     import capo_sesv2.types.feature_status
 
-    out["VdmEnabled"] = capo_sesv2.types.feature_status.serialize_json(
+    out["VdmEnabled"] = capo_sesv2.types.feature_status._serialize_json(
         value["vdm_enabled"]
     )
     if "dashboard_attributes" in value:
         import capo_sesv2.types.dashboard_attributes
 
         out["DashboardAttributes"] = (
-            capo_sesv2.types.dashboard_attributes.serialize_json(
+            capo_sesv2.types.dashboard_attributes._serialize_json(
                 value["dashboard_attributes"]
             )
         )
     if "guardian_attributes" in value:
         import capo_sesv2.types.guardian_attributes
 
-        out["GuardianAttributes"] = capo_sesv2.types.guardian_attributes.serialize_json(
-            value["guardian_attributes"]
+        out["GuardianAttributes"] = (
+            capo_sesv2.types.guardian_attributes._serialize_json(
+                value["guardian_attributes"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VdmAttributes:
+def _deserialize_json(data: dict) -> VdmAttributes:
     out: VdmAttributes = {}  # type: ignore[typeddict-item]
     if data.get("VdmEnabled") is not None:
         import capo_sesv2.types.feature_status
 
-        out["vdm_enabled"] = capo_sesv2.types.feature_status.deserialize_json(
+        out["vdm_enabled"] = capo_sesv2.types.feature_status._deserialize_json(
             data["VdmEnabled"]
         )
     else:
@@ -66,7 +68,7 @@ def deserialize_json(data: dict) -> VdmAttributes:
         import capo_sesv2.types.dashboard_attributes
 
         out["dashboard_attributes"] = (
-            capo_sesv2.types.dashboard_attributes.deserialize_json(
+            capo_sesv2.types.dashboard_attributes._deserialize_json(
                 data["DashboardAttributes"]
             )
         )
@@ -74,7 +76,7 @@ def deserialize_json(data: dict) -> VdmAttributes:
         import capo_sesv2.types.guardian_attributes
 
         out["guardian_attributes"] = (
-            capo_sesv2.types.guardian_attributes.deserialize_json(
+            capo_sesv2.types.guardian_attributes._deserialize_json(
                 data["GuardianAttributes"]
             )
         )

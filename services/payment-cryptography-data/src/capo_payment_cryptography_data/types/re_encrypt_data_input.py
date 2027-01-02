@@ -33,21 +33,21 @@ class ReEncryptDataInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReEncryptDataInput) -> dict:
+def _serialize_json(value: ReEncryptDataInput) -> dict:
     out: dict = {}
     out["OutgoingKeyIdentifier"] = value["outgoing_key_identifier"]
     out["CipherText"] = value["cipher_text"]
     import capo_payment_cryptography_data.types.re_encryption_attributes
 
     out["IncomingEncryptionAttributes"] = (
-        capo_payment_cryptography_data.types.re_encryption_attributes.serialize_json(
+        capo_payment_cryptography_data.types.re_encryption_attributes._serialize_json(
             value["incoming_encryption_attributes"]
         )
     )
     import capo_payment_cryptography_data.types.re_encryption_attributes
 
     out["OutgoingEncryptionAttributes"] = (
-        capo_payment_cryptography_data.types.re_encryption_attributes.serialize_json(
+        capo_payment_cryptography_data.types.re_encryption_attributes._serialize_json(
             value["outgoing_encryption_attributes"]
         )
     )
@@ -55,7 +55,7 @@ def serialize_json(value: ReEncryptDataInput) -> dict:
         import capo_payment_cryptography_data.types.wrapped_key
 
         out["IncomingWrappedKey"] = (
-            capo_payment_cryptography_data.types.wrapped_key.serialize_json(
+            capo_payment_cryptography_data.types.wrapped_key._serialize_json(
                 value["incoming_wrapped_key"]
             )
         )
@@ -63,14 +63,14 @@ def serialize_json(value: ReEncryptDataInput) -> dict:
         import capo_payment_cryptography_data.types.wrapped_key
 
         out["OutgoingWrappedKey"] = (
-            capo_payment_cryptography_data.types.wrapped_key.serialize_json(
+            capo_payment_cryptography_data.types.wrapped_key._serialize_json(
                 value["outgoing_wrapped_key"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ReEncryptDataInput) -> dict[str, Any]:
+def _redact_sensitive(value: ReEncryptDataInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "cipher_text" in value:
         out["cipher_text"] = "*** Sensitive Data Redacted ***"
@@ -78,7 +78,7 @@ def redact_sensitive(value: ReEncryptDataInput) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.re_encryption_attributes
 
         out["incoming_encryption_attributes"] = (
-            capo_payment_cryptography_data.types.re_encryption_attributes.redact_sensitive(
+            capo_payment_cryptography_data.types.re_encryption_attributes._redact_sensitive(
                 value["incoming_encryption_attributes"]
             )
         )
@@ -86,7 +86,7 @@ def redact_sensitive(value: ReEncryptDataInput) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.re_encryption_attributes
 
         out["outgoing_encryption_attributes"] = (
-            capo_payment_cryptography_data.types.re_encryption_attributes.redact_sensitive(
+            capo_payment_cryptography_data.types.re_encryption_attributes._redact_sensitive(
                 value["outgoing_encryption_attributes"]
             )
         )
@@ -94,7 +94,7 @@ def redact_sensitive(value: ReEncryptDataInput) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.wrapped_key
 
         out["incoming_wrapped_key"] = (
-            capo_payment_cryptography_data.types.wrapped_key.redact_sensitive(
+            capo_payment_cryptography_data.types.wrapped_key._redact_sensitive(
                 value["incoming_wrapped_key"]
             )
         )
@@ -102,7 +102,7 @@ def redact_sensitive(value: ReEncryptDataInput) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.wrapped_key
 
         out["outgoing_wrapped_key"] = (
-            capo_payment_cryptography_data.types.wrapped_key.redact_sensitive(
+            capo_payment_cryptography_data.types.wrapped_key._redact_sensitive(
                 value["outgoing_wrapped_key"]
             )
         )

@@ -8,6 +8,6 @@ class DetachRLSPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DetachRLSPolicyResponse:
+def _deserialize_json(data: dict) -> DetachRLSPolicyResponse:
     out: DetachRLSPolicyResponse = {}  # type: ignore[typeddict-item]
     return out

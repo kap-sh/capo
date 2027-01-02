@@ -17,7 +17,7 @@ class RemoveAutoScalingPolicyInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemoveAutoScalingPolicyInput) -> dict:
+def _serialize_aws_json_1_1(value: RemoveAutoScalingPolicyInput) -> dict:
     out: dict = {}
     if "cluster_id" in value:
         out["ClusterId"] = value["cluster_id"]

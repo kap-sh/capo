@@ -61,19 +61,19 @@ class LaunchParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LaunchParameters) -> dict:
+def _serialize_json(value: LaunchParameters) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.operating_system
 
     out["operatingSystem"] = (
-        capo_bedrock_agentcore_control.types.operating_system.serialize_json(
+        capo_bedrock_agentcore_control.types.operating_system._serialize_json(
             value["operating_system"]
         )
     )
     import capo_bedrock_agentcore_control.types.instance_requirements
 
     out["instanceRequirements"] = (
-        capo_bedrock_agentcore_control.types.instance_requirements.serialize_json(
+        capo_bedrock_agentcore_control.types.instance_requirements._serialize_json(
             value["instance_requirements"]
         )
     )
@@ -81,7 +81,7 @@ def serialize_json(value: LaunchParameters) -> dict:
         import capo_bedrock_agentcore_control.types.ephemeral_block_device_mapping_list
 
         out["ephemeralVolumes"] = (
-            capo_bedrock_agentcore_control.types.ephemeral_block_device_mapping_list.serialize_json(
+            capo_bedrock_agentcore_control.types.ephemeral_block_device_mapping_list._serialize_json(
                 value["ephemeral_volumes"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_json(value: LaunchParameters) -> dict:
         import capo_bedrock_agentcore_control.types.monitoring
 
         out["monitoring"] = (
-            capo_bedrock_agentcore_control.types.monitoring.serialize_json(
+            capo_bedrock_agentcore_control.types.monitoring._serialize_json(
                 value["monitoring"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_json(value: LaunchParameters) -> dict:
         import capo_bedrock_agentcore_control.types.license_specification_list
 
         out["licenseSpecifications"] = (
-            capo_bedrock_agentcore_control.types.license_specification_list.serialize_json(
+            capo_bedrock_agentcore_control.types.license_specification_list._serialize_json(
                 value["license_specifications"]
             )
         )
@@ -105,7 +105,7 @@ def serialize_json(value: LaunchParameters) -> dict:
         import capo_bedrock_agentcore_control.types.capacity_reservation_specification
 
         out["capacityReservationSpecification"] = (
-            capo_bedrock_agentcore_control.types.capacity_reservation_specification.serialize_json(
+            capo_bedrock_agentcore_control.types.capacity_reservation_specification._serialize_json(
                 value["capacity_reservation_specification"]
             )
         )
@@ -117,7 +117,7 @@ def serialize_json(value: LaunchParameters) -> dict:
         import capo_bedrock_agentcore_control.types.tags_map
 
         out["propagatedTags"] = (
-            capo_bedrock_agentcore_control.types.tags_map.serialize_json(
+            capo_bedrock_agentcore_control.types.tags_map._serialize_json(
                 value["propagated_tags"]
             )
         )
@@ -125,20 +125,20 @@ def serialize_json(value: LaunchParameters) -> dict:
         import capo_bedrock_agentcore_control.types.cpu_options
 
         out["cpuOptions"] = (
-            capo_bedrock_agentcore_control.types.cpu_options.serialize_json(
+            capo_bedrock_agentcore_control.types.cpu_options._serialize_json(
                 value["cpu_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LaunchParameters:
+def _deserialize_json(data: dict) -> LaunchParameters:
     out: LaunchParameters = {}  # type: ignore[typeddict-item]
     if data.get("operatingSystem") is not None:
         import capo_bedrock_agentcore_control.types.operating_system
 
         out["operating_system"] = (
-            capo_bedrock_agentcore_control.types.operating_system.deserialize_json(
+            capo_bedrock_agentcore_control.types.operating_system._deserialize_json(
                 data["operatingSystem"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_json(data: dict) -> LaunchParameters:
         import capo_bedrock_agentcore_control.types.instance_requirements
 
         out["instance_requirements"] = (
-            capo_bedrock_agentcore_control.types.instance_requirements.deserialize_json(
+            capo_bedrock_agentcore_control.types.instance_requirements._deserialize_json(
                 data["instanceRequirements"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_json(data: dict) -> LaunchParameters:
         import capo_bedrock_agentcore_control.types.ephemeral_block_device_mapping_list
 
         out["ephemeral_volumes"] = (
-            capo_bedrock_agentcore_control.types.ephemeral_block_device_mapping_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.ephemeral_block_device_mapping_list._deserialize_json(
                 data["ephemeralVolumes"]
             )
         )
@@ -170,7 +170,7 @@ def deserialize_json(data: dict) -> LaunchParameters:
         import capo_bedrock_agentcore_control.types.monitoring
 
         out["monitoring"] = (
-            capo_bedrock_agentcore_control.types.monitoring.deserialize_json(
+            capo_bedrock_agentcore_control.types.monitoring._deserialize_json(
                 data["monitoring"]
             )
         )
@@ -178,7 +178,7 @@ def deserialize_json(data: dict) -> LaunchParameters:
         import capo_bedrock_agentcore_control.types.license_specification_list
 
         out["license_specifications"] = (
-            capo_bedrock_agentcore_control.types.license_specification_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.license_specification_list._deserialize_json(
                 data["licenseSpecifications"]
             )
         )
@@ -186,7 +186,7 @@ def deserialize_json(data: dict) -> LaunchParameters:
         import capo_bedrock_agentcore_control.types.capacity_reservation_specification
 
         out["capacity_reservation_specification"] = (
-            capo_bedrock_agentcore_control.types.capacity_reservation_specification.deserialize_json(
+            capo_bedrock_agentcore_control.types.capacity_reservation_specification._deserialize_json(
                 data["capacityReservationSpecification"]
             )
         )
@@ -198,7 +198,7 @@ def deserialize_json(data: dict) -> LaunchParameters:
         import capo_bedrock_agentcore_control.types.tags_map
 
         out["propagated_tags"] = (
-            capo_bedrock_agentcore_control.types.tags_map.deserialize_json(
+            capo_bedrock_agentcore_control.types.tags_map._deserialize_json(
                 data["propagatedTags"]
             )
         )
@@ -206,7 +206,7 @@ def deserialize_json(data: dict) -> LaunchParameters:
         import capo_bedrock_agentcore_control.types.cpu_options
 
         out["cpu_options"] = (
-            capo_bedrock_agentcore_control.types.cpu_options.deserialize_json(
+            capo_bedrock_agentcore_control.types.cpu_options._deserialize_json(
                 data["cpuOptions"]
             )
         )

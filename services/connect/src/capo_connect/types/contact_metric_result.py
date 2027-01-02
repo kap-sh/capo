@@ -17,12 +17,12 @@ class ContactMetricResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContactMetricResult:
+def _deserialize_json(data: dict) -> ContactMetricResult:
     out: ContactMetricResult = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         import capo_connect.types.contact_metric_name
 
-        out["name"] = capo_connect.types.contact_metric_name.deserialize_json(
+        out["name"] = capo_connect.types.contact_metric_name._deserialize_json(
             data["Name"]
         )
     else:
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> ContactMetricResult:
     if data.get("Value") is not None:
         import capo_connect.types.contact_metric_value
 
-        out["value"] = capo_connect.types.contact_metric_value.deserialize_json(
+        out["value"] = capo_connect.types.contact_metric_value._deserialize_json(
             data["Value"]
         )
     else:

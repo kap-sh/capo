@@ -18,14 +18,14 @@ class ModifyVolumeResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyVolumeResult:
+def _deserialize_ec2_query(el: Element) -> ModifyVolumeResult:
     out: ModifyVolumeResult = {}  # type: ignore[typeddict-item]
     child_volume_modification = el.find("volumeModification")
     if child_volume_modification is not None:
         import capo_ec2.types.volume_modification
 
         out["volume_modification"] = (
-            capo_ec2.types.volume_modification.deserialize_ec2_query(
+            capo_ec2.types.volume_modification._deserialize_ec2_query(
                 child_volume_modification
             )
         )

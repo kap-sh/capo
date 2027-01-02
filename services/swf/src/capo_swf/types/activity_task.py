@@ -31,7 +31,7 @@ class ActivityTask(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ActivityTask:
+def _deserialize_aws_json_1_0(data: dict) -> ActivityTask:
     out: ActivityTask = {}  # type: ignore[typeddict-item]
     if data.get("taskToken") is not None:
         out["task_token"] = data["taskToken"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> ActivityTask:
         import capo_swf.types.workflow_execution
 
         out["workflow_execution"] = (
-            capo_swf.types.workflow_execution.deserialize_aws_json_1_0(
+            capo_swf.types.workflow_execution._deserialize_aws_json_1_0(
                 data["workflowExecution"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> ActivityTask:
     if data.get("activityType") is not None:
         import capo_swf.types.activity_type
 
-        out["activity_type"] = capo_swf.types.activity_type.deserialize_aws_json_1_0(
+        out["activity_type"] = capo_swf.types.activity_type._deserialize_aws_json_1_0(
             data["activityType"]
         )
     else:

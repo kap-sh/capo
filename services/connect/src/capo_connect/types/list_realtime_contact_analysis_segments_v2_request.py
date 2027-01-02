@@ -34,7 +34,7 @@ class ListRealtimeContactAnalysisSegmentsV2Request(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRealtimeContactAnalysisSegmentsV2Request) -> dict:
+def _serialize_json(value: ListRealtimeContactAnalysisSegmentsV2Request) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -43,14 +43,14 @@ def serialize_json(value: ListRealtimeContactAnalysisSegmentsV2Request) -> dict:
     import capo_connect.types.real_time_contact_analysis_output_type
 
     out["OutputType"] = (
-        capo_connect.types.real_time_contact_analysis_output_type.serialize_json(
+        capo_connect.types.real_time_contact_analysis_output_type._serialize_json(
             value["output_type"]
         )
     )
     import capo_connect.types.real_time_contact_analysis_segment_types
 
     out["SegmentTypes"] = (
-        capo_connect.types.real_time_contact_analysis_segment_types.serialize_json(
+        capo_connect.types.real_time_contact_analysis_segment_types._serialize_json(
             value["segment_types"]
         )
     )
@@ -58,7 +58,7 @@ def serialize_json(value: ListRealtimeContactAnalysisSegmentsV2Request) -> dict:
         import capo_connect.types.real_time_contact_analysis_segments_filter
 
         out["ListFilter"] = (
-            capo_connect.types.real_time_contact_analysis_segments_filter.serialize_json(
+            capo_connect.types.real_time_contact_analysis_segments_filter._serialize_json(
                 value["list_filter"]
             )
         )

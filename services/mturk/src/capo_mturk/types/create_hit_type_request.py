@@ -31,7 +31,7 @@ class CreateHITTypeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateHITTypeRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateHITTypeRequest) -> dict:
     out: dict = {}
     if "auto_approval_delay_in_seconds" in value:
         out["AutoApprovalDelayInSeconds"] = value["auto_approval_delay_in_seconds"]
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: CreateHITTypeRequest) -> dict:
         import capo_mturk.types.qualification_requirement_list
 
         out["QualificationRequirements"] = (
-            capo_mturk.types.qualification_requirement_list.serialize_aws_json_1_1(
+            capo_mturk.types.qualification_requirement_list._serialize_aws_json_1_1(
                 value["qualification_requirements"]
             )
         )

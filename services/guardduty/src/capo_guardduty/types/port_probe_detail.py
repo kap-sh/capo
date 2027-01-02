@@ -26,13 +26,13 @@ class PortProbeDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PortProbeDetail:
+def _deserialize_json(data: dict) -> PortProbeDetail:
     out: PortProbeDetail = {}  # type: ignore[typeddict-item]
     if data.get("localPortDetails") is not None:
         import capo_guardduty.types.local_port_details
 
         out["local_port_details"] = (
-            capo_guardduty.types.local_port_details.deserialize_json(
+            capo_guardduty.types.local_port_details._deserialize_json(
                 data["localPortDetails"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> PortProbeDetail:
         import capo_guardduty.types.local_ip_details
 
         out["local_ip_details"] = (
-            capo_guardduty.types.local_ip_details.deserialize_json(
+            capo_guardduty.types.local_ip_details._deserialize_json(
                 data["localIpDetails"]
             )
         )
@@ -48,20 +48,20 @@ def deserialize_json(data: dict) -> PortProbeDetail:
         import capo_guardduty.types.remote_ip_details
 
         out["remote_ip_details"] = (
-            capo_guardduty.types.remote_ip_details.deserialize_json(
+            capo_guardduty.types.remote_ip_details._deserialize_json(
                 data["remoteIpDetails"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PortProbeDetail) -> dict[str, Any]:
+def _redact_sensitive(value: PortProbeDetail) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "local_ip_details" in value:
         import capo_guardduty.types.local_ip_details
 
         out["local_ip_details"] = (
-            capo_guardduty.types.local_ip_details.redact_sensitive(
+            capo_guardduty.types.local_ip_details._redact_sensitive(
                 value["local_ip_details"]
             )
         )
@@ -69,7 +69,7 @@ def redact_sensitive(value: PortProbeDetail) -> dict[str, Any]:
         import capo_guardduty.types.remote_ip_details
 
         out["remote_ip_details"] = (
-            capo_guardduty.types.remote_ip_details.redact_sensitive(
+            capo_guardduty.types.remote_ip_details._redact_sensitive(
                 value["remote_ip_details"]
             )
         )

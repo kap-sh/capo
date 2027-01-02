@@ -14,14 +14,14 @@ class GetArchiveMessageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetArchiveMessageRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetArchiveMessageRequest) -> dict:
     out: dict = {}
     out["ArchivedMessageId"] = value["archived_message_id"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetArchiveMessageRequest) -> dict:
+def _serialize_cbor(value: GetArchiveMessageRequest) -> dict:
     out: dict = {}
     out["ArchivedMessageId"] = value["archived_message_id"]
     return out

@@ -24,7 +24,7 @@ class AwsEcsTaskDefinitionContainerDefinitionsLogConfigurationDetails(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsEcsTaskDefinitionContainerDefinitionsLogConfigurationDetails,
 ) -> dict:
     out: dict = {}
@@ -33,21 +33,21 @@ def serialize_json(
     if "options" in value:
         import capo_securityhub.types.field_map
 
-        out["Options"] = capo_securityhub.types.field_map.serialize_json(
+        out["Options"] = capo_securityhub.types.field_map._serialize_json(
             value["options"]
         )
     if "secret_options" in value:
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_log_configuration_secret_options_list
 
         out["SecretOptions"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_log_configuration_secret_options_list.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_log_configuration_secret_options_list._serialize_json(
                 value["secret_options"]
             )
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsEcsTaskDefinitionContainerDefinitionsLogConfigurationDetails:
     out: AwsEcsTaskDefinitionContainerDefinitionsLogConfigurationDetails = {}  # type: ignore[typeddict-item]
@@ -56,14 +56,14 @@ def deserialize_json(
     if data.get("Options") is not None:
         import capo_securityhub.types.field_map
 
-        out["options"] = capo_securityhub.types.field_map.deserialize_json(
+        out["options"] = capo_securityhub.types.field_map._deserialize_json(
             data["Options"]
         )
     if data.get("SecretOptions") is not None:
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_log_configuration_secret_options_list
 
         out["secret_options"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_log_configuration_secret_options_list.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_log_configuration_secret_options_list._deserialize_json(
                 data["SecretOptions"]
             )
         )

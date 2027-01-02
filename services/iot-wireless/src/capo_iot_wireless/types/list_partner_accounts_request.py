@@ -17,6 +17,6 @@ class ListPartnerAccountsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPartnerAccountsRequest) -> dict:
+def _serialize_json(value: ListPartnerAccountsRequest) -> dict:
     out: dict = {}
     return out

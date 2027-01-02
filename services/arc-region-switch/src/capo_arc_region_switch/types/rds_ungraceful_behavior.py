@@ -7,18 +7,18 @@ RdsUngracefulBehavior: TypeAlias = Literal["promoteReadReplica",]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RdsUngracefulBehavior) -> str:
+def _serialize_aws_json_1_0(value: RdsUngracefulBehavior) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> RdsUngracefulBehavior:
+def _deserialize_aws_json_1_0(data: str) -> RdsUngracefulBehavior:
     return cast(RdsUngracefulBehavior, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RdsUngracefulBehavior) -> str:
+def _serialize_cbor(value: RdsUngracefulBehavior) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> RdsUngracefulBehavior:
+def _deserialize_cbor(data: str) -> RdsUngracefulBehavior:
     return cast(RdsUngracefulBehavior, data)

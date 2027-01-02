@@ -17,14 +17,14 @@ class Tenant(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Tenant) -> dict:
+def _serialize_json(value: Tenant) -> dict:
     out: dict = {}
     out["tenantIdentifier"] = value["tenant_identifier"]
     out["tenantDisplayName"] = value["tenant_display_name"]
     return out
 
 
-def deserialize_json(data: dict) -> Tenant:
+def _deserialize_json(data: dict) -> Tenant:
     out: Tenant = {}  # type: ignore[typeddict-item]
     if data.get("tenantIdentifier") is not None:
         out["tenant_identifier"] = data["tenantIdentifier"]

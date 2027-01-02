@@ -55,7 +55,7 @@ class DescribeFlowDefinitionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeFlowDefinitionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeFlowDefinitionResponse:
     out: DescribeFlowDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("FlowDefinitionArn") is not None:
         out["flow_definition_arn"] = data["FlowDefinitionArn"]
@@ -65,21 +65,21 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFlowDefinitionResponse:
         import capo_sagemaker.types.flow_definition_status
 
         out["flow_definition_status"] = (
-            capo_sagemaker.types.flow_definition_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.flow_definition_status._deserialize_aws_json_1_1(
                 data["FlowDefinitionStatus"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("HumanLoopRequestSource") is not None:
         import capo_sagemaker.types.human_loop_request_source
 
         out["human_loop_request_source"] = (
-            capo_sagemaker.types.human_loop_request_source.deserialize_aws_json_1_1(
+            capo_sagemaker.types.human_loop_request_source._deserialize_aws_json_1_1(
                 data["HumanLoopRequestSource"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFlowDefinitionResponse:
         import capo_sagemaker.types.human_loop_activation_config
 
         out["human_loop_activation_config"] = (
-            capo_sagemaker.types.human_loop_activation_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.human_loop_activation_config._deserialize_aws_json_1_1(
                 data["HumanLoopActivationConfig"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFlowDefinitionResponse:
         import capo_sagemaker.types.human_loop_config
 
         out["human_loop_config"] = (
-            capo_sagemaker.types.human_loop_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.human_loop_config._deserialize_aws_json_1_1(
                 data["HumanLoopConfig"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFlowDefinitionResponse:
         import capo_sagemaker.types.flow_definition_output_config
 
         out["output_config"] = (
-            capo_sagemaker.types.flow_definition_output_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.flow_definition_output_config._deserialize_aws_json_1_1(
                 data["OutputConfig"]
             )
         )

@@ -17,7 +17,7 @@ class ImportHostKeyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ImportHostKeyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ImportHostKeyResponse:
     out: ImportHostKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ServerId") is not None:
         out["server_id"] = data["ServerId"]

@@ -32,19 +32,19 @@ class CreateIngestionDestinationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIngestionDestinationRequest) -> dict:
+def _serialize_json(value: CreateIngestionDestinationRequest) -> dict:
     out: dict = {}
     import capo_appfabric.types.processing_configuration
 
     out["processingConfiguration"] = (
-        capo_appfabric.types.processing_configuration.serialize_json(
+        capo_appfabric.types.processing_configuration._serialize_json(
             value["processing_configuration"]
         )
     )
     import capo_appfabric.types.destination_configuration
 
     out["destinationConfiguration"] = (
-        capo_appfabric.types.destination_configuration.serialize_json(
+        capo_appfabric.types.destination_configuration._serialize_json(
             value["destination_configuration"]
         )
     )
@@ -53,5 +53,5 @@ def serialize_json(value: CreateIngestionDestinationRequest) -> dict:
     if "tags" in value:
         import capo_appfabric.types.tag_list
 
-        out["tags"] = capo_appfabric.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_appfabric.types.tag_list._serialize_json(value["tags"])
     return out

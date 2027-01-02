@@ -14,13 +14,15 @@ class CancelPipelineExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CancelPipelineExecutionResponse:
+def _deserialize_json(data: dict) -> CancelPipelineExecutionResponse:
     out: CancelPipelineExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:
         import capo_iotsitewise.types.pipeline_execution_state
 
-        out["state"] = capo_iotsitewise.types.pipeline_execution_state.deserialize_json(
-            data["state"]
+        out["state"] = (
+            capo_iotsitewise.types.pipeline_execution_state._deserialize_json(
+                data["state"]
+            )
         )
     else:
         import typing

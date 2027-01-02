@@ -9,12 +9,12 @@ __listOfJobSummary: TypeAlias = list["capo_macie2.types.job_summary.JobSummary"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfJobSummary:
+def _deserialize_json(data: list) -> __listOfJobSummary:
     import capo_macie2.types.job_summary
 
     out: __listOfJobSummary = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_macie2.types.job_summary.deserialize_json(item))
+        out.append(capo_macie2.types.job_summary._deserialize_json(item))
     return out

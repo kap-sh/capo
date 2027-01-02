@@ -24,7 +24,7 @@ class OciIdentityDomain(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> OciIdentityDomain:
+def _deserialize_aws_json_1_0(data: dict) -> OciIdentityDomain:
     out: OciIdentityDomain = {}  # type: ignore[typeddict-item]
     if data.get("ociIdentityDomainId") is not None:
         out["oci_identity_domain_id"] = data["ociIdentityDomainId"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> OciIdentityDomain:
     if data.get("status") is not None:
         import capo_odb.types.resource_status
 
-        out["status"] = capo_odb.types.resource_status.deserialize_aws_json_1_0(
+        out["status"] = capo_odb.types.resource_status._deserialize_aws_json_1_0(
             data["status"]
         )
     if data.get("statusReason") is not None:

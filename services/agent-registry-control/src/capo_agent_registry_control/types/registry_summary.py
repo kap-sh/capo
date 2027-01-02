@@ -45,7 +45,7 @@ class RegistrySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegistrySummary:
+def _deserialize_json(data: dict) -> RegistrySummary:
     out: RegistrySummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> RegistrySummary:
         import capo_agent_registry_control.types.discovery_configuration
 
         out["discovery_configuration"] = (
-            capo_agent_registry_control.types.discovery_configuration.deserialize_json(
+            capo_agent_registry_control.types.discovery_configuration._deserialize_json(
                 data["discoveryConfiguration"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> RegistrySummary:
         import capo_agent_registry_control.types.registry_status
 
         out["status"] = (
-            capo_agent_registry_control.types.registry_status.deserialize_json(
+            capo_agent_registry_control.types.registry_status._deserialize_json(
                 data["status"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> RegistrySummary:
         import capo_agent_registry_control.types.auto_detection
 
         out["auto_detection"] = (
-            capo_agent_registry_control.types.auto_detection.deserialize_json(
+            capo_agent_registry_control.types.auto_detection._deserialize_json(
                 data["autoDetection"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> RegistrySummary:
         import capo_agent_registry_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_agent_registry_control.types.date_timestamp.deserialize_json(
+            capo_agent_registry_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> RegistrySummary:
         import capo_agent_registry_control.types.date_timestamp
 
         out["updated_at"] = (
-            capo_agent_registry_control.types.date_timestamp.deserialize_json(
+            capo_agent_registry_control.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> RegistrySummary:
     return out
 
 
-def redact_sensitive(value: RegistrySummary) -> dict[str, Any]:
+def _redact_sensitive(value: RegistrySummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

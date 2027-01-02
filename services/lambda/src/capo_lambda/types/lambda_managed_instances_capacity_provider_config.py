@@ -24,7 +24,7 @@ class LambdaManagedInstancesCapacityProviderConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaManagedInstancesCapacityProviderConfig) -> dict:
+def _serialize_json(value: LambdaManagedInstancesCapacityProviderConfig) -> dict:
     out: dict = {}
     out["CapacityProviderArn"] = value["capacity_provider_arn"]
     if "per_execution_environment_max_concurrency" in value:
@@ -45,7 +45,7 @@ def serialize_json(value: LambdaManagedInstancesCapacityProviderConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LambdaManagedInstancesCapacityProviderConfig:
+def _deserialize_json(data: dict) -> LambdaManagedInstancesCapacityProviderConfig:
     out: LambdaManagedInstancesCapacityProviderConfig = {}  # type: ignore[typeddict-item]
     if data.get("CapacityProviderArn") is not None:
         out["capacity_provider_arn"] = data["CapacityProviderArn"]

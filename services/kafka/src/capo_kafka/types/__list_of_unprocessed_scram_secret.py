@@ -11,12 +11,12 @@ __listOfUnprocessedScramSecret: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfUnprocessedScramSecret:
+def _deserialize_json(data: list) -> __listOfUnprocessedScramSecret:
     import capo_kafka.types.unprocessed_scram_secret
 
     out: __listOfUnprocessedScramSecret = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_kafka.types.unprocessed_scram_secret.deserialize_json(item))
+        out.append(capo_kafka.types.unprocessed_scram_secret._deserialize_json(item))
     return out

@@ -31,7 +31,7 @@ class CreateFarmRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFarmRequest) -> dict:
+def _serialize_json(value: CreateFarmRequest) -> dict:
     out: dict = {}
     out["displayName"] = value["display_name"]
     if "description" in value:
@@ -51,11 +51,11 @@ def serialize_json(value: CreateFarmRequest) -> dict:
     if "tags" in value:
         import capo_deadline.types.tags
 
-        out["tags"] = capo_deadline.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_deadline.types.tags._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateFarmRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateFarmRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

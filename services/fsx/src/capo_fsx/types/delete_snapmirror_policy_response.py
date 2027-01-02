@@ -21,7 +21,7 @@ class DeleteSnapmirrorPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteSnapmirrorPolicyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteSnapmirrorPolicyResponse:
     out: DeleteSnapmirrorPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("SnapmirrorPolicyId") is not None:
         out["snapmirror_policy_id"] = data["SnapmirrorPolicyId"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteSnapmirrorPolicyResponse:
         import capo_fsx.types.snapmirror_policy_lifecycle
 
         out["lifecycle"] = (
-            capo_fsx.types.snapmirror_policy_lifecycle.deserialize_aws_json_1_1(
+            capo_fsx.types.snapmirror_policy_lifecycle._deserialize_aws_json_1_1(
                 data["Lifecycle"]
             )
         )

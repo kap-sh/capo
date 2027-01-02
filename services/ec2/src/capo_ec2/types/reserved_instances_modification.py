@@ -39,7 +39,7 @@ class ReservedInstancesModification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ReservedInstancesModification:
+def _deserialize_ec2_query(el: Element) -> ReservedInstancesModification:
     out: ReservedInstancesModification = {}  # type: ignore[typeddict-item]
     child_client_token = el.find("clientToken")
     if child_client_token is not None:
@@ -48,14 +48,14 @@ def deserialize_ec2_query(el: Element) -> ReservedInstancesModification:
     if child_create_date is not None:
         import capo_ec2.types.date_time
 
-        out["create_date"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["create_date"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_create_date
         )
     child_effective_date = el.find("effectiveDate")
     if child_effective_date is not None:
         import capo_ec2.types.date_time
 
-        out["effective_date"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["effective_date"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_effective_date
         )
     child_modification_results = el.find("modificationResultSet")
@@ -63,7 +63,7 @@ def deserialize_ec2_query(el: Element) -> ReservedInstancesModification:
         import capo_ec2.types.reserved_instances_modification_result_list
 
         out["modification_results"] = (
-            capo_ec2.types.reserved_instances_modification_result_list.deserialize_ec2_query(
+            capo_ec2.types.reserved_instances_modification_result_list._deserialize_ec2_query(
                 child_modification_results
             )
         )
@@ -72,7 +72,7 @@ def deserialize_ec2_query(el: Element) -> ReservedInstancesModification:
         import capo_ec2.types.reserved_intances_ids
 
         out["reserved_instances_ids"] = (
-            capo_ec2.types.reserved_intances_ids.deserialize_ec2_query(
+            capo_ec2.types.reserved_intances_ids._deserialize_ec2_query(
                 child_reserved_instances_ids
             )
         )
@@ -93,7 +93,7 @@ def deserialize_ec2_query(el: Element) -> ReservedInstancesModification:
     if child_update_date is not None:
         import capo_ec2.types.date_time
 
-        out["update_date"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["update_date"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_update_date
         )
     return out

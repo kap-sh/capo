@@ -50,7 +50,7 @@ class PutMetricStreamInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutMetricStreamInput) -> dict:
+def _serialize_aws_json_1_0(value: PutMetricStreamInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -58,7 +58,7 @@ def serialize_aws_json_1_0(value: PutMetricStreamInput) -> dict:
         import capo_cloudwatch.types.metric_stream_filters
 
         out["IncludeFilters"] = (
-            capo_cloudwatch.types.metric_stream_filters.serialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_stream_filters._serialize_aws_json_1_0(
                 value["include_filters"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_aws_json_1_0(value: PutMetricStreamInput) -> dict:
         import capo_cloudwatch.types.metric_stream_filters
 
         out["ExcludeFilters"] = (
-            capo_cloudwatch.types.metric_stream_filters.serialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_stream_filters._serialize_aws_json_1_0(
                 value["exclude_filters"]
             )
         )
@@ -78,21 +78,21 @@ def serialize_aws_json_1_0(value: PutMetricStreamInput) -> dict:
         import capo_cloudwatch.types.metric_stream_output_format
 
         out["OutputFormat"] = (
-            capo_cloudwatch.types.metric_stream_output_format.serialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_stream_output_format._serialize_aws_json_1_0(
                 value["output_format"]
             )
         )
     if "tags" in value:
         import capo_cloudwatch.types.tag_list
 
-        out["Tags"] = capo_cloudwatch.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_cloudwatch.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     if "statistics_configurations" in value:
         import capo_cloudwatch.types.metric_stream_statistics_configurations
 
         out["StatisticsConfigurations"] = (
-            capo_cloudwatch.types.metric_stream_statistics_configurations.serialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_stream_statistics_configurations._serialize_aws_json_1_0(
                 value["statistics_configurations"]
             )
         )
@@ -102,7 +102,7 @@ def serialize_aws_json_1_0(value: PutMetricStreamInput) -> dict:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PutMetricStreamInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -111,13 +111,13 @@ def serialize_query(
     if "include_filters" in value:
         import capo_cloudwatch.types.metric_stream_filters
 
-        capo_cloudwatch.types.metric_stream_filters.serialize_query(
+        capo_cloudwatch.types.metric_stream_filters._serialize_query(
             value["include_filters"], pairs, f"{key_prefix}IncludeFilters"
         )
     if "exclude_filters" in value:
         import capo_cloudwatch.types.metric_stream_filters
 
-        capo_cloudwatch.types.metric_stream_filters.serialize_query(
+        capo_cloudwatch.types.metric_stream_filters._serialize_query(
             value["exclude_filters"], pairs, f"{key_prefix}ExcludeFilters"
         )
     if "firehose_arn" in value:
@@ -127,19 +127,19 @@ def serialize_query(
     if "output_format" in value:
         import capo_cloudwatch.types.metric_stream_output_format
 
-        capo_cloudwatch.types.metric_stream_output_format.serialize_query(
+        capo_cloudwatch.types.metric_stream_output_format._serialize_query(
             value["output_format"], pairs, f"{key_prefix}OutputFormat"
         )
     if "tags" in value:
         import capo_cloudwatch.types.tag_list
 
-        capo_cloudwatch.types.tag_list.serialize_query(
+        capo_cloudwatch.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "statistics_configurations" in value:
         import capo_cloudwatch.types.metric_stream_statistics_configurations
 
-        capo_cloudwatch.types.metric_stream_statistics_configurations.serialize_query(
+        capo_cloudwatch.types.metric_stream_statistics_configurations._serialize_query(
             value["statistics_configurations"],
             pairs,
             f"{key_prefix}StatisticsConfigurations",
@@ -154,7 +154,7 @@ def serialize_query(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutMetricStreamInput) -> dict:
+def _serialize_cbor(value: PutMetricStreamInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -162,7 +162,7 @@ def serialize_cbor(value: PutMetricStreamInput) -> dict:
         import capo_cloudwatch.types.metric_stream_filters
 
         out["IncludeFilters"] = (
-            capo_cloudwatch.types.metric_stream_filters.serialize_cbor(
+            capo_cloudwatch.types.metric_stream_filters._serialize_cbor(
                 value["include_filters"]
             )
         )
@@ -170,7 +170,7 @@ def serialize_cbor(value: PutMetricStreamInput) -> dict:
         import capo_cloudwatch.types.metric_stream_filters
 
         out["ExcludeFilters"] = (
-            capo_cloudwatch.types.metric_stream_filters.serialize_cbor(
+            capo_cloudwatch.types.metric_stream_filters._serialize_cbor(
                 value["exclude_filters"]
             )
         )
@@ -182,19 +182,19 @@ def serialize_cbor(value: PutMetricStreamInput) -> dict:
         import capo_cloudwatch.types.metric_stream_output_format
 
         out["OutputFormat"] = (
-            capo_cloudwatch.types.metric_stream_output_format.serialize_cbor(
+            capo_cloudwatch.types.metric_stream_output_format._serialize_cbor(
                 value["output_format"]
             )
         )
     if "tags" in value:
         import capo_cloudwatch.types.tag_list
 
-        out["Tags"] = capo_cloudwatch.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_cloudwatch.types.tag_list._serialize_cbor(value["tags"])
     if "statistics_configurations" in value:
         import capo_cloudwatch.types.metric_stream_statistics_configurations
 
         out["StatisticsConfigurations"] = (
-            capo_cloudwatch.types.metric_stream_statistics_configurations.serialize_cbor(
+            capo_cloudwatch.types.metric_stream_statistics_configurations._serialize_cbor(
                 value["statistics_configurations"]
             )
         )

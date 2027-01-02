@@ -11,20 +11,20 @@ __listOfHlsImageBasedTrickPlayVariant: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfHlsImageBasedTrickPlayVariant) -> list:
+def _serialize_json(value: __listOfHlsImageBasedTrickPlayVariant) -> list:
     import capo_mediaconvert.types.hls_image_based_trick_play_variant
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediaconvert.types.hls_image_based_trick_play_variant.serialize_json(
+            capo_mediaconvert.types.hls_image_based_trick_play_variant._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> __listOfHlsImageBasedTrickPlayVariant:
+def _deserialize_json(data: list) -> __listOfHlsImageBasedTrickPlayVariant:
     import capo_mediaconvert.types.hls_image_based_trick_play_variant
 
     out: __listOfHlsImageBasedTrickPlayVariant = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> __listOfHlsImageBasedTrickPlayVariant:
         if item is None:
             continue
         out.append(
-            capo_mediaconvert.types.hls_image_based_trick_play_variant.deserialize_json(
+            capo_mediaconvert.types.hls_image_based_trick_play_variant._deserialize_json(
                 item
             )
         )

@@ -22,7 +22,7 @@ class GetTableOptimizerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetTableOptimizerResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetTableOptimizerResponse:
     out: GetTableOptimizerResponse = {}  # type: ignore[typeddict-item]
     if data.get("CatalogId") is not None:
         out["catalog_id"] = data["CatalogId"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetTableOptimizerResponse:
         import capo_glue.types.table_optimizer
 
         out["table_optimizer"] = (
-            capo_glue.types.table_optimizer.deserialize_aws_json_1_1(
+            capo_glue.types.table_optimizer._deserialize_aws_json_1_1(
                 data["TableOptimizer"]
             )
         )

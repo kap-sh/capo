@@ -17,7 +17,7 @@ class RelatedControlMappingDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RelatedControlMappingDetails:
+def _deserialize_json(data: dict) -> RelatedControlMappingDetails:
     out: RelatedControlMappingDetails = {}  # type: ignore[typeddict-item]
     if data.get("ControlArn") is not None:
         out["control_arn"] = data["ControlArn"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> RelatedControlMappingDetails:
         import capo_controlcatalog.types.control_relation_type
 
         out["relation_type"] = (
-            capo_controlcatalog.types.control_relation_type.deserialize_json(
+            capo_controlcatalog.types.control_relation_type._deserialize_json(
                 data["RelationType"]
             )
         )

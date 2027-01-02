@@ -24,26 +24,28 @@ class SearchFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchFilters) -> dict:
+def _serialize_json(value: SearchFilters) -> dict:
     out: dict = {}
     if "time_series_ids" in value:
         import capo_iotsitewise.types.time_series_id_list
 
         out["timeSeriesIds"] = (
-            capo_iotsitewise.types.time_series_id_list.serialize_json(
+            capo_iotsitewise.types.time_series_id_list._serialize_json(
                 value["time_series_ids"]
             )
         )
     if "dataset_ids" in value:
         import capo_iotsitewise.types.data_set_id_list
 
-        out["datasetIds"] = capo_iotsitewise.types.data_set_id_list.serialize_json(
+        out["datasetIds"] = capo_iotsitewise.types.data_set_id_list._serialize_json(
             value["dataset_ids"]
         )
     if "time_intervals" in value:
         import capo_iotsitewise.types.time_interval_list
 
-        out["timeIntervals"] = capo_iotsitewise.types.time_interval_list.serialize_json(
-            value["time_intervals"]
+        out["timeIntervals"] = (
+            capo_iotsitewise.types.time_interval_list._serialize_json(
+                value["time_intervals"]
+            )
         )
     return out

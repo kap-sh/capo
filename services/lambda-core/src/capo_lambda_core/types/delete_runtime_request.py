@@ -16,6 +16,6 @@ class DeleteRuntimeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteRuntimeRequest) -> dict:
+def _serialize_json(value: DeleteRuntimeRequest) -> dict:
     out: dict = {}
     return out

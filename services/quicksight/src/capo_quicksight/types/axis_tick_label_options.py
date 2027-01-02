@@ -17,12 +17,12 @@ class AxisTickLabelOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AxisTickLabelOptions) -> dict:
+def _serialize_json(value: AxisTickLabelOptions) -> dict:
     out: dict = {}
     if "label_options" in value:
         import capo_quicksight.types.label_options
 
-        out["LabelOptions"] = capo_quicksight.types.label_options.serialize_json(
+        out["LabelOptions"] = capo_quicksight.types.label_options._serialize_json(
             value["label_options"]
         )
     if "rotation_angle" in value:
@@ -38,12 +38,12 @@ def serialize_json(value: AxisTickLabelOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AxisTickLabelOptions:
+def _deserialize_json(data: dict) -> AxisTickLabelOptions:
     out: AxisTickLabelOptions = {}  # type: ignore[typeddict-item]
     if data.get("LabelOptions") is not None:
         import capo_quicksight.types.label_options
 
-        out["label_options"] = capo_quicksight.types.label_options.deserialize_json(
+        out["label_options"] = capo_quicksight.types.label_options._deserialize_json(
             data["LabelOptions"]
         )
     if data.get("RotationAngle") is not None:

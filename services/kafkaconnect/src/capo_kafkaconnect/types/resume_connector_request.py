@@ -14,6 +14,6 @@ class ResumeConnectorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResumeConnectorRequest) -> dict:
+def _serialize_json(value: ResumeConnectorRequest) -> dict:
     out: dict = {}
     return out

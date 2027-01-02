@@ -22,7 +22,7 @@ class CancelDurableExecutionJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CancelDurableExecutionJobResponse:
+def _deserialize_json(data: dict) -> CancelDurableExecutionJobResponse:
     out: CancelDurableExecutionJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> CancelDurableExecutionJobResponse:
         import capo_lambda.types.durable_execution_job_status
 
         out["job_status"] = (
-            capo_lambda.types.durable_execution_job_status.deserialize_json(
+            capo_lambda.types.durable_execution_job_status._deserialize_json(
                 data["JobStatus"]
             )
         )
@@ -46,8 +46,10 @@ def deserialize_json(data: dict) -> CancelDurableExecutionJobResponse:
     if data.get("JobType") is not None:
         import capo_lambda.types.durable_execution_job_type
 
-        out["job_type"] = capo_lambda.types.durable_execution_job_type.deserialize_json(
-            data["JobType"]
+        out["job_type"] = (
+            capo_lambda.types.durable_execution_job_type._deserialize_json(
+                data["JobType"]
+            )
         )
     else:
         import typing

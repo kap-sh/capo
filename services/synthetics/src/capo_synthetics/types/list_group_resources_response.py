@@ -17,12 +17,12 @@ class ListGroupResourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListGroupResourcesResponse:
+def _deserialize_json(data: dict) -> ListGroupResourcesResponse:
     out: ListGroupResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Resources") is not None:
         import capo_synthetics.types.string_list
 
-        out["resources"] = capo_synthetics.types.string_list.deserialize_json(
+        out["resources"] = capo_synthetics.types.string_list._deserialize_json(
             data["Resources"]
         )
     if data.get("NextToken") is not None:

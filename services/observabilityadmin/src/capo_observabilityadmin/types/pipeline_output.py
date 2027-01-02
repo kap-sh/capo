@@ -19,19 +19,19 @@ class PipelineOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PipelineOutput:
+def _deserialize_json(data: dict) -> PipelineOutput:
     out: PipelineOutput = {}  # type: ignore[typeddict-item]
     if data.get("Record") is not None:
         import capo_observabilityadmin.types.record
 
-        out["record"] = capo_observabilityadmin.types.record.deserialize_json(
+        out["record"] = capo_observabilityadmin.types.record._deserialize_json(
             data["Record"]
         )
     if data.get("Error") is not None:
         import capo_observabilityadmin.types.pipeline_output_error
 
         out["error"] = (
-            capo_observabilityadmin.types.pipeline_output_error.deserialize_json(
+            capo_observabilityadmin.types.pipeline_output_error._deserialize_json(
                 data["Error"]
             )
         )

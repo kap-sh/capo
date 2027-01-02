@@ -40,7 +40,7 @@ class CreateInferenceComponentInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateInferenceComponentInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateInferenceComponentInput) -> dict:
     out: dict = {}
     if "inference_component_name" in value:
         out["InferenceComponentName"] = value["inference_component_name"]
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: CreateInferenceComponentInput) -> dict:
         import capo_sagemaker.types.inference_component_specification
 
         out["Specification"] = (
-            capo_sagemaker.types.inference_component_specification.serialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_specification._serialize_aws_json_1_1(
                 value["specification"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: CreateInferenceComponentInput) -> dict:
         import capo_sagemaker.types.inference_component_specification_list
 
         out["Specifications"] = (
-            capo_sagemaker.types.inference_component_specification_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_specification_list._serialize_aws_json_1_1(
                 value["specifications"]
             )
         )
@@ -68,14 +68,14 @@ def serialize_aws_json_1_1(value: CreateInferenceComponentInput) -> dict:
         import capo_sagemaker.types.inference_component_runtime_config
 
         out["RuntimeConfig"] = (
-            capo_sagemaker.types.inference_component_runtime_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_runtime_config._serialize_aws_json_1_1(
                 value["runtime_config"]
             )
         )
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

@@ -43,7 +43,7 @@ class IntentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntentSummary:
+def _deserialize_json(data: dict) -> IntentSummary:
     out: IntentSummary = {}  # type: ignore[typeddict-item]
     if data.get("intentId") is not None:
         out["intent_id"] = data["intentId"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> IntentSummary:
         import capo_lex_models_v2.types.input_contexts_list
 
         out["input_contexts"] = (
-            capo_lex_models_v2.types.input_contexts_list.deserialize_json(
+            capo_lex_models_v2.types.input_contexts_list._deserialize_json(
                 data["inputContexts"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> IntentSummary:
         import capo_lex_models_v2.types.output_contexts_list
 
         out["output_contexts"] = (
-            capo_lex_models_v2.types.output_contexts_list.deserialize_json(
+            capo_lex_models_v2.types.output_contexts_list._deserialize_json(
                 data["outputContexts"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> IntentSummary:
         import capo_lex_models_v2.types.timestamp
 
         out["last_updated_date_time"] = (
-            capo_lex_models_v2.types.timestamp.deserialize_json(
+            capo_lex_models_v2.types.timestamp._deserialize_json(
                 data["lastUpdatedDateTime"]
             )
         )

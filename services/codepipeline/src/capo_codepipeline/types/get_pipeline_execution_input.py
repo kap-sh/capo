@@ -19,7 +19,7 @@ class GetPipelineExecutionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetPipelineExecutionInput) -> dict:
+def _serialize_aws_json_1_1(value: GetPipelineExecutionInput) -> dict:
     out: dict = {}
     out["pipelineName"] = value["pipeline_name"]
     out["pipelineExecutionId"] = value["pipeline_execution_id"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: GetPipelineExecutionInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetPipelineExecutionInput) -> dict:
+def _serialize_cbor(value: GetPipelineExecutionInput) -> dict:
     out: dict = {}
     out["pipelineName"] = value["pipeline_name"]
     out["pipelineExecutionId"] = value["pipeline_execution_id"]

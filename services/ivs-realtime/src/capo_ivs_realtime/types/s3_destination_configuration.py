@@ -29,13 +29,13 @@ class S3DestinationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3DestinationConfiguration) -> dict:
+def _serialize_json(value: S3DestinationConfiguration) -> dict:
     out: dict = {}
     out["storageConfigurationArn"] = value["storage_configuration_arn"]
     import capo_ivs_realtime.types.encoder_configuration_arn_list
 
     out["encoderConfigurationArns"] = (
-        capo_ivs_realtime.types.encoder_configuration_arn_list.serialize_json(
+        capo_ivs_realtime.types.encoder_configuration_arn_list._serialize_json(
             value["encoder_configuration_arns"]
         )
     )
@@ -43,7 +43,7 @@ def serialize_json(value: S3DestinationConfiguration) -> dict:
         import capo_ivs_realtime.types.recording_configuration
 
         out["recordingConfiguration"] = (
-            capo_ivs_realtime.types.recording_configuration.serialize_json(
+            capo_ivs_realtime.types.recording_configuration._serialize_json(
                 value["recording_configuration"]
             )
         )
@@ -51,14 +51,14 @@ def serialize_json(value: S3DestinationConfiguration) -> dict:
         import capo_ivs_realtime.types.composition_thumbnail_configuration_list
 
         out["thumbnailConfigurations"] = (
-            capo_ivs_realtime.types.composition_thumbnail_configuration_list.serialize_json(
+            capo_ivs_realtime.types.composition_thumbnail_configuration_list._serialize_json(
                 value["thumbnail_configurations"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> S3DestinationConfiguration:
+def _deserialize_json(data: dict) -> S3DestinationConfiguration:
     out: S3DestinationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("storageConfigurationArn") is not None:
         out["storage_configuration_arn"] = data["storageConfigurationArn"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> S3DestinationConfiguration:
         import capo_ivs_realtime.types.encoder_configuration_arn_list
 
         out["encoder_configuration_arns"] = (
-            capo_ivs_realtime.types.encoder_configuration_arn_list.deserialize_json(
+            capo_ivs_realtime.types.encoder_configuration_arn_list._deserialize_json(
                 data["encoderConfigurationArns"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> S3DestinationConfiguration:
         import capo_ivs_realtime.types.recording_configuration
 
         out["recording_configuration"] = (
-            capo_ivs_realtime.types.recording_configuration.deserialize_json(
+            capo_ivs_realtime.types.recording_configuration._deserialize_json(
                 data["recordingConfiguration"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> S3DestinationConfiguration:
         import capo_ivs_realtime.types.composition_thumbnail_configuration_list
 
         out["thumbnail_configurations"] = (
-            capo_ivs_realtime.types.composition_thumbnail_configuration_list.deserialize_json(
+            capo_ivs_realtime.types.composition_thumbnail_configuration_list._deserialize_json(
                 data["thumbnailConfigurations"]
             )
         )

@@ -19,13 +19,13 @@ class BatchGetDevEndpointsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchGetDevEndpointsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> BatchGetDevEndpointsResponse:
     out: BatchGetDevEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DevEndpoints") is not None:
         import capo_glue.types.dev_endpoint_list
 
         out["dev_endpoints"] = (
-            capo_glue.types.dev_endpoint_list.deserialize_aws_json_1_1(
+            capo_glue.types.dev_endpoint_list._deserialize_aws_json_1_1(
                 data["DevEndpoints"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetDevEndpointsResponse:
         import capo_glue.types.dev_endpoint_names
 
         out["dev_endpoints_not_found"] = (
-            capo_glue.types.dev_endpoint_names.deserialize_aws_json_1_1(
+            capo_glue.types.dev_endpoint_names._deserialize_aws_json_1_1(
                 data["DevEndpointsNotFound"]
             )
         )

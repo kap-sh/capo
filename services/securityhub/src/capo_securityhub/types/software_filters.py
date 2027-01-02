@@ -21,13 +21,13 @@ class SoftwareFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SoftwareFilters) -> dict:
+def _serialize_json(value: SoftwareFilters) -> dict:
     out: dict = {}
     if "composite_filters" in value:
         import capo_securityhub.types.software_composite_filter_list
 
         out["CompositeFilters"] = (
-            capo_securityhub.types.software_composite_filter_list.serialize_json(
+            capo_securityhub.types.software_composite_filter_list._serialize_json(
                 value["composite_filters"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: SoftwareFilters) -> dict:
         import capo_securityhub.types.allowed_operators
 
         out["CompositeOperator"] = (
-            capo_securityhub.types.allowed_operators.serialize_json(
+            capo_securityhub.types.allowed_operators._serialize_json(
                 value["composite_operator"]
             )
         )

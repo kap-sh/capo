@@ -35,7 +35,7 @@ class UpdateCloudAutonomousVmClusterInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateCloudAutonomousVmClusterInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateCloudAutonomousVmClusterInput) -> dict:
     out: dict = {}
     out["cloudAutonomousVmClusterId"] = value["cloud_autonomous_vm_cluster_id"]
     if "autonomous_data_storage_size_in_t_bs" in value:
@@ -58,14 +58,14 @@ def serialize_aws_json_1_0(value: UpdateCloudAutonomousVmClusterInput) -> dict:
     if "license_model" in value:
         import capo_odb.types.license_model
 
-        out["licenseModel"] = capo_odb.types.license_model.serialize_aws_json_1_0(
+        out["licenseModel"] = capo_odb.types.license_model._serialize_aws_json_1_0(
             value["license_model"]
         )
     if "maintenance_window" in value:
         import capo_odb.types.maintenance_window
 
         out["maintenanceWindow"] = (
-            capo_odb.types.maintenance_window.serialize_aws_json_1_0(
+            capo_odb.types.maintenance_window._serialize_aws_json_1_0(
                 value["maintenance_window"]
             )
         )

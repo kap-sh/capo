@@ -24,13 +24,13 @@ class ListResourceEvaluationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListResourceEvaluationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListResourceEvaluationsRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_config_service.types.resource_evaluation_filters
 
         out["Filters"] = (
-            capo_config_service.types.resource_evaluation_filters.serialize_aws_json_1_1(
+            capo_config_service.types.resource_evaluation_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

@@ -9,7 +9,7 @@ CopySourceIfUnmodifiedSince: TypeAlias = datetime.datetime
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: CopySourceIfUnmodifiedSince) -> str:
+def _to_xml_text(value: CopySourceIfUnmodifiedSince) -> str:
     value = (
         value.astimezone(datetime.timezone.utc)
         if value.tzinfo
@@ -18,7 +18,7 @@ def to_xml_text(value: CopySourceIfUnmodifiedSince) -> str:
     return value.isoformat().replace("+00:00", "Z")
 
 
-def serialize_xml(
+def _serialize_xml(
     value: CopySourceIfUnmodifiedSince, parent: Element, tag: str
 ) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+    SubElement(parent, tag).text = _to_xml_text(value)

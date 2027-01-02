@@ -25,7 +25,7 @@ class AssociatePrincipalWithPortfolioInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociatePrincipalWithPortfolioInput) -> dict:
+def _serialize_aws_json_1_1(value: AssociatePrincipalWithPortfolioInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: AssociatePrincipalWithPortfolioInput) -> dict:
     import capo_service_catalog.types.principal_type
 
     out["PrincipalType"] = (
-        capo_service_catalog.types.principal_type.serialize_aws_json_1_1(
+        capo_service_catalog.types.principal_type._serialize_aws_json_1_1(
             value["principal_type"]
         )
     )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: AssociatePrincipalWithPortfolioInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssociatePrincipalWithPortfolioInput) -> dict:
+def _serialize_cbor(value: AssociatePrincipalWithPortfolioInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -50,7 +50,7 @@ def serialize_cbor(value: AssociatePrincipalWithPortfolioInput) -> dict:
     out["PrincipalARN"] = value["principal_arn"]
     import capo_service_catalog.types.principal_type
 
-    out["PrincipalType"] = capo_service_catalog.types.principal_type.serialize_cbor(
+    out["PrincipalType"] = capo_service_catalog.types.principal_type._serialize_cbor(
         value["principal_type"]
     )
     return out

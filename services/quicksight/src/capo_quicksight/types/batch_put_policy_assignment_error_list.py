@@ -11,7 +11,7 @@ BatchPutPolicyAssignmentErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchPutPolicyAssignmentErrorList:
+def _deserialize_json(data: list) -> BatchPutPolicyAssignmentErrorList:
     import capo_quicksight.types.batch_put_policy_assignment_error
 
     out: BatchPutPolicyAssignmentErrorList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchPutPolicyAssignmentErrorList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.batch_put_policy_assignment_error.deserialize_json(
+            capo_quicksight.types.batch_put_policy_assignment_error._deserialize_json(
                 item
             )
         )

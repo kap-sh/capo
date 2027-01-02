@@ -33,102 +33,102 @@ class TopicIR(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicIR) -> dict:
+def _serialize_json(value: TopicIR) -> dict:
     out: dict = {}
     if "metrics" in value:
         import capo_quicksight.types.topic_ir_metric_list
 
-        out["Metrics"] = capo_quicksight.types.topic_ir_metric_list.serialize_json(
+        out["Metrics"] = capo_quicksight.types.topic_ir_metric_list._serialize_json(
             value["metrics"]
         )
     if "group_by_list" in value:
         import capo_quicksight.types.topic_ir_group_by_list
 
         out["GroupByList"] = (
-            capo_quicksight.types.topic_ir_group_by_list.serialize_json(
+            capo_quicksight.types.topic_ir_group_by_list._serialize_json(
                 value["group_by_list"]
             )
         )
     if "filters" in value:
         import capo_quicksight.types.topic_ir_filter_list
 
-        out["Filters"] = capo_quicksight.types.topic_ir_filter_list.serialize_json(
+        out["Filters"] = capo_quicksight.types.topic_ir_filter_list._serialize_json(
             value["filters"]
         )
     if "sort" in value:
         import capo_quicksight.types.topic_sort_clause
 
-        out["Sort"] = capo_quicksight.types.topic_sort_clause.serialize_json(
+        out["Sort"] = capo_quicksight.types.topic_sort_clause._serialize_json(
             value["sort"]
         )
     if "contribution_analysis" in value:
         import capo_quicksight.types.topic_ir_contribution_analysis
 
         out["ContributionAnalysis"] = (
-            capo_quicksight.types.topic_ir_contribution_analysis.serialize_json(
+            capo_quicksight.types.topic_ir_contribution_analysis._serialize_json(
                 value["contribution_analysis"]
             )
         )
     if "visual" in value:
         import capo_quicksight.types.visual_options
 
-        out["Visual"] = capo_quicksight.types.visual_options.serialize_json(
+        out["Visual"] = capo_quicksight.types.visual_options._serialize_json(
             value["visual"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TopicIR:
+def _deserialize_json(data: dict) -> TopicIR:
     out: TopicIR = {}  # type: ignore[typeddict-item]
     if data.get("Metrics") is not None:
         import capo_quicksight.types.topic_ir_metric_list
 
-        out["metrics"] = capo_quicksight.types.topic_ir_metric_list.deserialize_json(
+        out["metrics"] = capo_quicksight.types.topic_ir_metric_list._deserialize_json(
             data["Metrics"]
         )
     if data.get("GroupByList") is not None:
         import capo_quicksight.types.topic_ir_group_by_list
 
         out["group_by_list"] = (
-            capo_quicksight.types.topic_ir_group_by_list.deserialize_json(
+            capo_quicksight.types.topic_ir_group_by_list._deserialize_json(
                 data["GroupByList"]
             )
         )
     if data.get("Filters") is not None:
         import capo_quicksight.types.topic_ir_filter_list
 
-        out["filters"] = capo_quicksight.types.topic_ir_filter_list.deserialize_json(
+        out["filters"] = capo_quicksight.types.topic_ir_filter_list._deserialize_json(
             data["Filters"]
         )
     if data.get("Sort") is not None:
         import capo_quicksight.types.topic_sort_clause
 
-        out["sort"] = capo_quicksight.types.topic_sort_clause.deserialize_json(
+        out["sort"] = capo_quicksight.types.topic_sort_clause._deserialize_json(
             data["Sort"]
         )
     if data.get("ContributionAnalysis") is not None:
         import capo_quicksight.types.topic_ir_contribution_analysis
 
         out["contribution_analysis"] = (
-            capo_quicksight.types.topic_ir_contribution_analysis.deserialize_json(
+            capo_quicksight.types.topic_ir_contribution_analysis._deserialize_json(
                 data["ContributionAnalysis"]
             )
         )
     if data.get("Visual") is not None:
         import capo_quicksight.types.visual_options
 
-        out["visual"] = capo_quicksight.types.visual_options.deserialize_json(
+        out["visual"] = capo_quicksight.types.visual_options._deserialize_json(
             data["Visual"]
         )
     return out
 
 
-def redact_sensitive(value: TopicIR) -> dict[str, Any]:
+def _redact_sensitive(value: TopicIR) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "metrics" in value:
         import capo_quicksight.types.topic_ir_metric_list
 
-        out["metrics"] = capo_quicksight.types.topic_ir_metric_list.redact_sensitive(
+        out["metrics"] = capo_quicksight.types.topic_ir_metric_list._redact_sensitive(
             value["metrics"]
         )
     return out

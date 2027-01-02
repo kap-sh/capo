@@ -16,7 +16,7 @@ class SessionChainingConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SessionChainingConfig) -> dict:
+def _serialize_aws_json_1_1(value: SessionChainingConfig) -> dict:
     out: dict = {}
     if "enable_session_tag_chaining" in value:
         out["EnableSessionTagChaining"] = value["enable_session_tag_chaining"]

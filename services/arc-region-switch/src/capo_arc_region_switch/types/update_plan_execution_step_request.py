@@ -25,7 +25,7 @@ class UpdatePlanExecutionStepRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdatePlanExecutionStepRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdatePlanExecutionStepRequest) -> dict:
     out: dict = {}
     out["planArn"] = value["plan_arn"]
     out["executionId"] = value["execution_id"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_0(value: UpdatePlanExecutionStepRequest) -> dict:
     import capo_arc_region_switch.types.update_plan_execution_step_action
 
     out["actionToTake"] = (
-        capo_arc_region_switch.types.update_plan_execution_step_action.serialize_aws_json_1_0(
+        capo_arc_region_switch.types.update_plan_execution_step_action._serialize_aws_json_1_0(
             value["action_to_take"]
         )
     )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_0(value: UpdatePlanExecutionStepRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdatePlanExecutionStepRequest) -> dict:
+def _serialize_cbor(value: UpdatePlanExecutionStepRequest) -> dict:
     out: dict = {}
     out["planArn"] = value["plan_arn"]
     out["executionId"] = value["execution_id"]
@@ -51,7 +51,7 @@ def serialize_cbor(value: UpdatePlanExecutionStepRequest) -> dict:
     import capo_arc_region_switch.types.update_plan_execution_step_action
 
     out["actionToTake"] = (
-        capo_arc_region_switch.types.update_plan_execution_step_action.serialize_cbor(
+        capo_arc_region_switch.types.update_plan_execution_step_action._serialize_cbor(
             value["action_to_take"]
         )
     )

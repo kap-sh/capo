@@ -16,7 +16,7 @@ class ServiceNowProviderConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceNowProviderConfiguration) -> dict:
+def _serialize_json(value: ServiceNowProviderConfiguration) -> dict:
     out: dict = {}
     if "instance_name" in value:
         out["InstanceName"] = value["instance_name"]

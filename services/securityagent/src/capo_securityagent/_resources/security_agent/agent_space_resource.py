@@ -97,7 +97,7 @@ class AgentSpaceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAgentSpace")
         )
         input_: capo_securityagent.types.create_agent_space_input.CreateAgentSpaceInput = {
@@ -169,7 +169,7 @@ class AgentSpaceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAgentSpace")
         )
         input_: capo_securityagent.types.update_agent_space_input.UpdateAgentSpaceInput = {
@@ -223,7 +223,7 @@ class AgentSpaceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAgentSpace")
         )
         input_: capo_securityagent.types.delete_agent_space_input.DeleteAgentSpaceInput = {
@@ -269,7 +269,7 @@ class AgentSpaceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAgentSpaces")
         )
         input_: capo_securityagent.types.list_agent_spaces_input.ListAgentSpacesInput = {}
@@ -315,7 +315,7 @@ class AgentSpaceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchGetAgentSpaces")
         )
         input_: capo_securityagent.types.batch_get_agent_spaces_input.BatchGetAgentSpacesInput = {
@@ -383,7 +383,7 @@ class AsyncAgentSpaceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAgentSpace")
         )
         input_: capo_securityagent.types.create_agent_space_input.CreateAgentSpaceInput = {
@@ -456,7 +456,7 @@ class AsyncAgentSpaceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAgentSpace")
         )
         input_: capo_securityagent.types.update_agent_space_input.UpdateAgentSpaceInput = {
@@ -511,7 +511,7 @@ class AsyncAgentSpaceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAgentSpace")
         )
         input_: capo_securityagent.types.delete_agent_space_input.DeleteAgentSpaceInput = {
@@ -558,7 +558,7 @@ class AsyncAgentSpaceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAgentSpaces")
         )
         input_: capo_securityagent.types.list_agent_spaces_input.ListAgentSpacesInput = {}
@@ -605,7 +605,7 @@ class AsyncAgentSpaceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchGetAgentSpaces")
         )
         input_: capo_securityagent.types.batch_get_agent_spaces_input.BatchGetAgentSpacesInput = {

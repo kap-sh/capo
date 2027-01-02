@@ -148,7 +148,7 @@ class FirewallRule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateFirewallRule")
         )
         input_: capo_route53globalresolver.types.create_firewall_rule_input.CreateFirewallRuleInput = {
@@ -222,7 +222,7 @@ class FirewallRule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetFirewallRule")
         )
         input_: capo_route53globalresolver.types.get_firewall_rule_input.GetFirewallRuleInput = {
@@ -317,7 +317,7 @@ class FirewallRule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateFirewallRule")
         )
         input_: capo_route53globalresolver.types.update_firewall_rule_input.UpdateFirewallRuleInput = {
@@ -390,7 +390,7 @@ class FirewallRule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteFirewallRule")
         )
         input_: capo_route53globalresolver.types.delete_firewall_rule_input.DeleteFirewallRuleInput = {
@@ -445,7 +445,7 @@ class FirewallRule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListFirewallRules")
         )
         input_: capo_route53globalresolver.types.list_firewall_rules_input.ListFirewallRulesInput = {
@@ -499,7 +499,7 @@ class FirewallRule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchCreateFirewallRule")
         )
         input_: capo_route53globalresolver.types.batch_create_firewall_rule_input.BatchCreateFirewallRuleInput = {
@@ -547,7 +547,7 @@ class FirewallRule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchDeleteFirewallRule")
         )
         input_: capo_route53globalresolver.types.batch_delete_firewall_rule_input.BatchDeleteFirewallRuleInput = {
@@ -595,7 +595,7 @@ class FirewallRule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchUpdateFirewallRule")
         )
         input_: capo_route53globalresolver.types.batch_update_firewall_rule_input.BatchUpdateFirewallRuleInput = {
@@ -700,7 +700,7 @@ class AsyncFirewallRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateFirewallRule")
         )
         input_: capo_route53globalresolver.types.create_firewall_rule_input.CreateFirewallRuleInput = {
@@ -775,7 +775,7 @@ class AsyncFirewallRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetFirewallRule")
         )
         input_: capo_route53globalresolver.types.get_firewall_rule_input.GetFirewallRuleInput = {
@@ -871,7 +871,7 @@ class AsyncFirewallRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateFirewallRule")
         )
         input_: capo_route53globalresolver.types.update_firewall_rule_input.UpdateFirewallRuleInput = {
@@ -945,7 +945,7 @@ class AsyncFirewallRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteFirewallRule")
         )
         input_: capo_route53globalresolver.types.delete_firewall_rule_input.DeleteFirewallRuleInput = {
@@ -1001,7 +1001,7 @@ class AsyncFirewallRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListFirewallRules")
         )
         input_: capo_route53globalresolver.types.list_firewall_rules_input.ListFirewallRulesInput = {
@@ -1056,7 +1056,7 @@ class AsyncFirewallRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchCreateFirewallRule")
         )
         input_: capo_route53globalresolver.types.batch_create_firewall_rule_input.BatchCreateFirewallRuleInput = {
@@ -1105,7 +1105,7 @@ class AsyncFirewallRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchDeleteFirewallRule")
         )
         input_: capo_route53globalresolver.types.batch_delete_firewall_rule_input.BatchDeleteFirewallRuleInput = {
@@ -1154,7 +1154,7 @@ class AsyncFirewallRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchUpdateFirewallRule")
         )
         input_: capo_route53globalresolver.types.batch_update_firewall_rule_input.BatchUpdateFirewallRuleInput = {

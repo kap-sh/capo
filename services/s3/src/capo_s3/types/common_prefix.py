@@ -16,7 +16,7 @@ class CommonPrefix(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CommonPrefix:
+def _deserialize_xml(el: Element) -> CommonPrefix:
     out: CommonPrefix = {}  # type: ignore[typeddict-item]
     child_prefix = el.find("Prefix")
     if child_prefix is not None:

@@ -35,7 +35,7 @@ class WorkspaceCreationProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkspaceCreationProperties) -> dict:
+def _serialize_aws_json_1_1(value: WorkspaceCreationProperties) -> dict:
     out: dict = {}
     if "enable_internet_access" in value:
         out["EnableInternetAccess"] = value["enable_internet_access"]
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: WorkspaceCreationProperties) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WorkspaceCreationProperties) -> dict:
+def _serialize_cbor(value: WorkspaceCreationProperties) -> dict:
     out: dict = {}
     if "enable_internet_access" in value:
         out["EnableInternetAccess"] = value["enable_internet_access"]

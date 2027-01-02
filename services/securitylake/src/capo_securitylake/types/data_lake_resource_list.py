@@ -11,12 +11,12 @@ DataLakeResourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DataLakeResourceList:
+def _deserialize_json(data: list) -> DataLakeResourceList:
     import capo_securitylake.types.data_lake_resource
 
     out: DataLakeResourceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securitylake.types.data_lake_resource.deserialize_json(item))
+        out.append(capo_securitylake.types.data_lake_resource._deserialize_json(item))
     return out

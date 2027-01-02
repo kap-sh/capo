@@ -10,5 +10,5 @@ NotPursuedReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> NotPursuedReason:
+def _deserialize_json(data: str) -> NotPursuedReason:
     return cast(NotPursuedReason, data)

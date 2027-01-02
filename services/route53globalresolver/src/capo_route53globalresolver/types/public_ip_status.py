@@ -10,9 +10,9 @@ PublicIpStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublicIpStatus) -> str:
+def _serialize_json(value: PublicIpStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PublicIpStatus:
+def _deserialize_json(data: str) -> PublicIpStatus:
     return cast(PublicIpStatus, data)

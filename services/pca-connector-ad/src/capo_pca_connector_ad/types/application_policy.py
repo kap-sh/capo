@@ -32,7 +32,7 @@ ApplicationPolicy: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationPolicy) -> dict:
+def _serialize_json(value: ApplicationPolicy) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ApplicationPolicy: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: ApplicationPolicy) -> dict:
         import capo_pca_connector_ad.types.application_policy_type
 
         return {
-            "PolicyType": capo_pca_connector_ad.types.application_policy_type.serialize_json(
+            "PolicyType": capo_pca_connector_ad.types.application_policy_type._serialize_json(
                 value["PolicyType"]
             )
         }
@@ -51,12 +51,12 @@ def serialize_json(value: ApplicationPolicy) -> dict:
         raise SerializationError("ApplicationPolicy: no variant present")
 
 
-def deserialize_json(data: dict) -> ApplicationPolicy:
+def _deserialize_json(data: dict) -> ApplicationPolicy:
     if data.get("PolicyType") is not None:
         import capo_pca_connector_ad.types.application_policy_type
 
         return {
-            "PolicyType": capo_pca_connector_ad.types.application_policy_type.deserialize_json(
+            "PolicyType": capo_pca_connector_ad.types.application_policy_type._deserialize_json(
                 data["PolicyType"]
             )
         }

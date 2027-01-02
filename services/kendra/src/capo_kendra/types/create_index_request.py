@@ -49,13 +49,13 @@ class CreateIndexRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateIndexRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateIndexRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "edition" in value:
         import capo_kendra.types.index_edition
 
-        out["Edition"] = capo_kendra.types.index_edition.serialize_aws_json_1_1(
+        out["Edition"] = capo_kendra.types.index_edition._serialize_aws_json_1_1(
             value["edition"]
         )
     out["RoleArn"] = value["role_arn"]
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: CreateIndexRequest) -> dict:
         import capo_kendra.types.server_side_encryption_configuration
 
         out["ServerSideEncryptionConfiguration"] = (
-            capo_kendra.types.server_side_encryption_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.server_side_encryption_configuration._serialize_aws_json_1_1(
                 value["server_side_encryption_configuration"]
             )
         )
@@ -74,12 +74,12 @@ def serialize_aws_json_1_1(value: CreateIndexRequest) -> dict:
     if "tags" in value:
         import capo_kendra.types.tag_list
 
-        out["Tags"] = capo_kendra.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_kendra.types.tag_list._serialize_aws_json_1_1(value["tags"])
     if "user_token_configurations" in value:
         import capo_kendra.types.user_token_configuration_list
 
         out["UserTokenConfigurations"] = (
-            capo_kendra.types.user_token_configuration_list.serialize_aws_json_1_1(
+            capo_kendra.types.user_token_configuration_list._serialize_aws_json_1_1(
                 value["user_token_configurations"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_aws_json_1_1(value: CreateIndexRequest) -> dict:
         import capo_kendra.types.user_context_policy
 
         out["UserContextPolicy"] = (
-            capo_kendra.types.user_context_policy.serialize_aws_json_1_1(
+            capo_kendra.types.user_context_policy._serialize_aws_json_1_1(
                 value["user_context_policy"]
             )
         )
@@ -95,20 +95,20 @@ def serialize_aws_json_1_1(value: CreateIndexRequest) -> dict:
         import capo_kendra.types.user_group_resolution_configuration
 
         out["UserGroupResolutionConfiguration"] = (
-            capo_kendra.types.user_group_resolution_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.user_group_resolution_configuration._serialize_aws_json_1_1(
                 value["user_group_resolution_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateIndexRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateIndexRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "server_side_encryption_configuration" in value:
         import capo_kendra.types.server_side_encryption_configuration
 
         out["server_side_encryption_configuration"] = (
-            capo_kendra.types.server_side_encryption_configuration.redact_sensitive(
+            capo_kendra.types.server_side_encryption_configuration._redact_sensitive(
                 value["server_side_encryption_configuration"]
             )
         )

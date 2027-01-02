@@ -17,7 +17,7 @@ class Sort(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Sort) -> dict:
+def _serialize_aws_json_1_0(value: Sort) -> dict:
     out: dict = {}
     if "sort_by" in value:
         out["sortBy"] = value["sort_by"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_0(value: Sort) -> dict:
         import capo_marketplace_agreement.types.sort_order
 
         out["sortOrder"] = (
-            capo_marketplace_agreement.types.sort_order.serialize_aws_json_1_0(
+            capo_marketplace_agreement.types.sort_order._serialize_aws_json_1_0(
                 value["sort_order"]
             )
         )
@@ -33,14 +33,14 @@ def serialize_aws_json_1_0(value: Sort) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Sort) -> dict:
+def _serialize_cbor(value: Sort) -> dict:
     out: dict = {}
     if "sort_by" in value:
         out["sortBy"] = value["sort_by"]
     if "sort_order" in value:
         import capo_marketplace_agreement.types.sort_order
 
-        out["sortOrder"] = capo_marketplace_agreement.types.sort_order.serialize_cbor(
+        out["sortOrder"] = capo_marketplace_agreement.types.sort_order._serialize_cbor(
             value["sort_order"]
         )
     return out

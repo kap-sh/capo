@@ -19,7 +19,7 @@ class AttributeOperation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttributeOperation) -> dict:
+def _serialize_aws_json_1_1(value: AttributeOperation) -> dict:
     out: dict = {}
     out["AttributePath"] = value["attribute_path"]
     if "attribute_value" in value:

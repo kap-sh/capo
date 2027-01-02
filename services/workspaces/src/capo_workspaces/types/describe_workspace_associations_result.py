@@ -16,13 +16,13 @@ class DescribeWorkspaceAssociationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeWorkspaceAssociationsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeWorkspaceAssociationsResult:
     out: DescribeWorkspaceAssociationsResult = {}  # type: ignore[typeddict-item]
     if data.get("Associations") is not None:
         import capo_workspaces.types.workspace_resource_association_list
 
         out["associations"] = (
-            capo_workspaces.types.workspace_resource_association_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspace_resource_association_list._deserialize_aws_json_1_1(
                 data["Associations"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeWorkspaceAssociationsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeWorkspaceAssociationsResult:
+def _deserialize_cbor(data: dict) -> DescribeWorkspaceAssociationsResult:
     out: DescribeWorkspaceAssociationsResult = {}  # type: ignore[typeddict-item]
     if data.get("Associations") is not None:
         import capo_workspaces.types.workspace_resource_association_list
 
         out["associations"] = (
-            capo_workspaces.types.workspace_resource_association_list.deserialize_cbor(
+            capo_workspaces.types.workspace_resource_association_list._deserialize_cbor(
                 data["Associations"]
             )
         )

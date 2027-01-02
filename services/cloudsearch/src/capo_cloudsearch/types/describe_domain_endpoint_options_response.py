@@ -18,14 +18,14 @@ class DescribeDomainEndpointOptionsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeDomainEndpointOptionsResponse:
+def _deserialize_query(el: Element) -> DescribeDomainEndpointOptionsResponse:
     out: DescribeDomainEndpointOptionsResponse = {}  # type: ignore[typeddict-item]
     child_domain_endpoint_options = el.find("DomainEndpointOptions")
     if child_domain_endpoint_options is not None:
         import capo_cloudsearch.types.domain_endpoint_options_status
 
         out["domain_endpoint_options"] = (
-            capo_cloudsearch.types.domain_endpoint_options_status.deserialize_query(
+            capo_cloudsearch.types.domain_endpoint_options_status._deserialize_query(
                 child_domain_endpoint_options
             )
         )

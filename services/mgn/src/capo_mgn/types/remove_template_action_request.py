@@ -19,7 +19,7 @@ class RemoveTemplateActionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoveTemplateActionRequest) -> dict:
+def _serialize_json(value: RemoveTemplateActionRequest) -> dict:
     out: dict = {}
     out["launchConfigurationTemplateID"] = value["launch_configuration_template_id"]
     out["actionID"] = value["action_id"]

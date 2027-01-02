@@ -11,7 +11,7 @@ AssistantMessage: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssistantMessage:
+def _deserialize_json(data: list) -> AssistantMessage:
     import capo_devops_agent.types.assistant_message_block
 
     out: AssistantMessage = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AssistantMessage:
         if item is None:
             continue
         out.append(
-            capo_devops_agent.types.assistant_message_block.deserialize_json(item)
+            capo_devops_agent.types.assistant_message_block._deserialize_json(item)
         )
     return out

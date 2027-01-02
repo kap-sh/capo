@@ -21,7 +21,7 @@ class ArchiveDistribution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ArchiveDistribution:
+def _deserialize_json(data: dict) -> ArchiveDistribution:
     out: ArchiveDistribution = {}  # type: ignore[typeddict-item]
     if data.get("archivedCount") is not None:
         out["archived_count"] = data["archivedCount"]

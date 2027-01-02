@@ -44,7 +44,7 @@ class UpdatePortalRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePortalRequest) -> dict:
+def _serialize_json(value: UpdatePortalRequest) -> dict:
     out: dict = {}
     out["portalName"] = value["portal_name"]
     if "portal_description" in value:
@@ -53,7 +53,7 @@ def serialize_json(value: UpdatePortalRequest) -> dict:
     if "portal_logo_image" in value:
         import capo_iotsitewise.types.image
 
-        out["portalLogoImage"] = capo_iotsitewise.types.image.serialize_json(
+        out["portalLogoImage"] = capo_iotsitewise.types.image._serialize_json(
             value["portal_logo_image"]
         )
     out["roleArn"] = value["role_arn"]
@@ -64,25 +64,25 @@ def serialize_json(value: UpdatePortalRequest) -> dict:
     if "alarms" in value:
         import capo_iotsitewise.types.alarms
 
-        out["alarms"] = capo_iotsitewise.types.alarms.serialize_json(value["alarms"])
+        out["alarms"] = capo_iotsitewise.types.alarms._serialize_json(value["alarms"])
     if "portal_type" in value:
         import capo_iotsitewise.types.portal_type
 
-        out["portalType"] = capo_iotsitewise.types.portal_type.serialize_json(
+        out["portalType"] = capo_iotsitewise.types.portal_type._serialize_json(
             value["portal_type"]
         )
     if "portal_type_configuration" in value:
         import capo_iotsitewise.types.portal_type_configuration
 
         out["portalTypeConfiguration"] = (
-            capo_iotsitewise.types.portal_type_configuration.serialize_json(
+            capo_iotsitewise.types.portal_type_configuration._serialize_json(
                 value["portal_type_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdatePortalRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatePortalRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "portal_contact_email" in value:
         out["portal_contact_email"] = "*** Sensitive Data Redacted ***"

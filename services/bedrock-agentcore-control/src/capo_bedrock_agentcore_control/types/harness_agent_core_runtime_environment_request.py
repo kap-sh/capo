@@ -25,13 +25,13 @@ class HarnessAgentCoreRuntimeEnvironmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessAgentCoreRuntimeEnvironmentRequest) -> dict:
+def _serialize_json(value: HarnessAgentCoreRuntimeEnvironmentRequest) -> dict:
     out: dict = {}
     if "lifecycle_configuration" in value:
         import capo_bedrock_agentcore_control.types.lifecycle_configuration
 
         out["lifecycleConfiguration"] = (
-            capo_bedrock_agentcore_control.types.lifecycle_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.lifecycle_configuration._serialize_json(
                 value["lifecycle_configuration"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_json(value: HarnessAgentCoreRuntimeEnvironmentRequest) -> dict:
         import capo_bedrock_agentcore_control.types.network_configuration
 
         out["networkConfiguration"] = (
-            capo_bedrock_agentcore_control.types.network_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.network_configuration._serialize_json(
                 value["network_configuration"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_json(value: HarnessAgentCoreRuntimeEnvironmentRequest) -> dict:
         import capo_bedrock_agentcore_control.types.filesystem_configurations
 
         out["filesystemConfigurations"] = (
-            capo_bedrock_agentcore_control.types.filesystem_configurations.serialize_json(
+            capo_bedrock_agentcore_control.types.filesystem_configurations._serialize_json(
                 value["filesystem_configurations"]
             )
         )

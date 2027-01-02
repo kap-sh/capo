@@ -11,18 +11,18 @@ RoleGroupAssignmentsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RoleGroupAssignmentsList) -> list:
+def _serialize_aws_json_1_1(value: RoleGroupAssignmentsList) -> list:
     import capo_sagemaker.types.role_group_assignment
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.role_group_assignment.serialize_aws_json_1_1(item)
+            capo_sagemaker.types.role_group_assignment._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> RoleGroupAssignmentsList:
+def _deserialize_aws_json_1_1(data: list) -> RoleGroupAssignmentsList:
     import capo_sagemaker.types.role_group_assignment
 
     out: RoleGroupAssignmentsList = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> RoleGroupAssignmentsList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.role_group_assignment.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.role_group_assignment._deserialize_aws_json_1_1(item)
         )
     return out

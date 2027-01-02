@@ -11,7 +11,7 @@ TestingRecommendationsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TestingRecommendationsList:
+def _deserialize_json(data: list) -> TestingRecommendationsList:
     import capo_resiliencehubv2.types.testing_recommendation
 
     out: TestingRecommendationsList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> TestingRecommendationsList:
         if item is None:
             continue
         out.append(
-            capo_resiliencehubv2.types.testing_recommendation.deserialize_json(item)
+            capo_resiliencehubv2.types.testing_recommendation._deserialize_json(item)
         )
     return out

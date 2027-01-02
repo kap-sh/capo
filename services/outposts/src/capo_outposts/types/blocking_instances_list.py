@@ -11,12 +11,12 @@ BlockingInstancesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BlockingInstancesList:
+def _deserialize_json(data: list) -> BlockingInstancesList:
     import capo_outposts.types.blocking_instance
 
     out: BlockingInstancesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_outposts.types.blocking_instance.deserialize_json(item))
+        out.append(capo_outposts.types.blocking_instance._deserialize_json(item))
     return out

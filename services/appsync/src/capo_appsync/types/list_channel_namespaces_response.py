@@ -19,13 +19,13 @@ class ListChannelNamespacesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListChannelNamespacesResponse:
+def _deserialize_json(data: dict) -> ListChannelNamespacesResponse:
     out: ListChannelNamespacesResponse = {}  # type: ignore[typeddict-item]
     if data.get("channelNamespaces") is not None:
         import capo_appsync.types.channel_namespaces
 
         out["channel_namespaces"] = (
-            capo_appsync.types.channel_namespaces.deserialize_json(
+            capo_appsync.types.channel_namespaces._deserialize_json(
                 data["channelNamespaces"]
             )
         )

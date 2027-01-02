@@ -9,7 +9,7 @@ class UploadReadSetPartResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UploadReadSetPartResponse:
+def _deserialize_json(data: dict) -> UploadReadSetPartResponse:
     out: UploadReadSetPartResponse = {}  # type: ignore[typeddict-item]
     if data.get("checksum") is not None:
         out["checksum"] = data["checksum"]

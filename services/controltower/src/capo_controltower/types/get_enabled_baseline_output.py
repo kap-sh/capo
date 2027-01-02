@@ -16,13 +16,13 @@ class GetEnabledBaselineOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetEnabledBaselineOutput:
+def _deserialize_json(data: dict) -> GetEnabledBaselineOutput:
     out: GetEnabledBaselineOutput = {}  # type: ignore[typeddict-item]
     if data.get("enabledBaselineDetails") is not None:
         import capo_controltower.types.enabled_baseline_details
 
         out["enabled_baseline_details"] = (
-            capo_controltower.types.enabled_baseline_details.deserialize_json(
+            capo_controltower.types.enabled_baseline_details._deserialize_json(
                 data["enabledBaselineDetails"]
             )
         )

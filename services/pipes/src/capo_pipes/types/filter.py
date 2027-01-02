@@ -14,21 +14,21 @@ class Filter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Filter) -> dict:
+def _serialize_json(value: Filter) -> dict:
     out: dict = {}
     if "pattern" in value:
         out["Pattern"] = value["pattern"]
     return out
 
 
-def deserialize_json(data: dict) -> Filter:
+def _deserialize_json(data: dict) -> Filter:
     out: Filter = {}  # type: ignore[typeddict-item]
     if data.get("Pattern") is not None:
         out["pattern"] = data["Pattern"]
     return out
 
 
-def redact_sensitive(value: Filter) -> dict[str, Any]:
+def _redact_sensitive(value: Filter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pattern" in value:
         out["pattern"] = "*** Sensitive Data Redacted ***"

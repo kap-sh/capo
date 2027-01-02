@@ -22,12 +22,12 @@ class DescribeUsersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeUsersResponse:
+def _deserialize_json(data: dict) -> DescribeUsersResponse:
     out: DescribeUsersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Users") is not None:
         import capo_workdocs.types.organization_user_list
 
-        out["users"] = capo_workdocs.types.organization_user_list.deserialize_json(
+        out["users"] = capo_workdocs.types.organization_user_list._deserialize_json(
             data["Users"]
         )
     if data.get("TotalNumberOfUsers") is not None:
@@ -37,12 +37,12 @@ def deserialize_json(data: dict) -> DescribeUsersResponse:
     return out
 
 
-def redact_sensitive(value: DescribeUsersResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeUsersResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "users" in value:
         import capo_workdocs.types.organization_user_list
 
-        out["users"] = capo_workdocs.types.organization_user_list.redact_sensitive(
+        out["users"] = capo_workdocs.types.organization_user_list._redact_sensitive(
             value["users"]
         )
     return out

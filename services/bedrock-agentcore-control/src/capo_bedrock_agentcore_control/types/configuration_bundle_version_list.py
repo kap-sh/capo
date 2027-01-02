@@ -11,9 +11,9 @@ ConfigurationBundleVersionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationBundleVersionList) -> list:
+def _serialize_json(value: ConfigurationBundleVersionList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ConfigurationBundleVersionList:
+def _deserialize_json(data: list) -> ConfigurationBundleVersionList:
     return [item for item in data if item is not None]

@@ -27,7 +27,7 @@ class ValidateConfigurationSettingsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ValidateConfigurationSettingsMessage,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -40,6 +40,6 @@ def serialize_query(
         pairs.append((f"{key_prefix}EnvironmentName", str(value["environment_name"])))
     import capo_elastic_beanstalk.types.configuration_option_settings_list
 
-    capo_elastic_beanstalk.types.configuration_option_settings_list.serialize_query(
+    capo_elastic_beanstalk.types.configuration_option_settings_list._serialize_query(
         value["option_settings"], pairs, f"{key_prefix}OptionSettings"
     )

@@ -11,7 +11,7 @@ StandardsControlAssociationSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> StandardsControlAssociationSummaries:
+def _deserialize_json(data: list) -> StandardsControlAssociationSummaries:
     import capo_securityhub.types.standards_control_association_summary
 
     out: StandardsControlAssociationSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> StandardsControlAssociationSummaries:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.standards_control_association_summary.deserialize_json(
+            capo_securityhub.types.standards_control_association_summary._deserialize_json(
                 item
             )
         )

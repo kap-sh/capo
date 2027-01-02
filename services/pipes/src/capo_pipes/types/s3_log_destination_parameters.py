@@ -21,7 +21,7 @@ class S3LogDestinationParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3LogDestinationParameters) -> dict:
+def _serialize_json(value: S3LogDestinationParameters) -> dict:
     out: dict = {}
     out["BucketName"] = value["bucket_name"]
     out["BucketOwner"] = value["bucket_owner"]

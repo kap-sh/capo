@@ -33,7 +33,7 @@ class AnalysisReport(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AnalysisReport:
+def _deserialize_aws_json_1_1(data: dict) -> AnalysisReport:
     out: AnalysisReport = {}  # type: ignore[typeddict-item]
     if data.get("AnalysisReportId") is not None:
         out["analysis_report_id"] = data["AnalysisReportId"]
@@ -44,44 +44,44 @@ def deserialize_aws_json_1_1(data: dict) -> AnalysisReport:
     if data.get("ServiceType") is not None:
         import capo_pi.types.service_type
 
-        out["service_type"] = capo_pi.types.service_type.deserialize_aws_json_1_1(
+        out["service_type"] = capo_pi.types.service_type._deserialize_aws_json_1_1(
             data["ServiceType"]
         )
     if data.get("CreateTime") is not None:
         import capo_pi.types.iso_timestamp
 
-        out["create_time"] = capo_pi.types.iso_timestamp.deserialize_aws_json_1_1(
+        out["create_time"] = capo_pi.types.iso_timestamp._deserialize_aws_json_1_1(
             data["CreateTime"]
         )
     if data.get("StartTime") is not None:
         import capo_pi.types.iso_timestamp
 
-        out["start_time"] = capo_pi.types.iso_timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_pi.types.iso_timestamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_pi.types.iso_timestamp
 
-        out["end_time"] = capo_pi.types.iso_timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_pi.types.iso_timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("Status") is not None:
         import capo_pi.types.analysis_status
 
-        out["status"] = capo_pi.types.analysis_status.deserialize_aws_json_1_1(
+        out["status"] = capo_pi.types.analysis_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("Insights") is not None:
         import capo_pi.types.insight_list
 
-        out["insights"] = capo_pi.types.insight_list.deserialize_aws_json_1_1(
+        out["insights"] = capo_pi.types.insight_list._deserialize_aws_json_1_1(
             data["Insights"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AnalysisReport:
+def _deserialize_cbor(data: dict) -> AnalysisReport:
     out: AnalysisReport = {}  # type: ignore[typeddict-item]
     if data.get("AnalysisReportId") is not None:
         out["analysis_report_id"] = data["AnalysisReportId"]
@@ -92,40 +92,42 @@ def deserialize_cbor(data: dict) -> AnalysisReport:
     if data.get("ServiceType") is not None:
         import capo_pi.types.service_type
 
-        out["service_type"] = capo_pi.types.service_type.deserialize_cbor(
+        out["service_type"] = capo_pi.types.service_type._deserialize_cbor(
             data["ServiceType"]
         )
     if data.get("CreateTime") is not None:
         import capo_pi.types.iso_timestamp
 
-        out["create_time"] = capo_pi.types.iso_timestamp.deserialize_cbor(
+        out["create_time"] = capo_pi.types.iso_timestamp._deserialize_cbor(
             data["CreateTime"]
         )
     if data.get("StartTime") is not None:
         import capo_pi.types.iso_timestamp
 
-        out["start_time"] = capo_pi.types.iso_timestamp.deserialize_cbor(
+        out["start_time"] = capo_pi.types.iso_timestamp._deserialize_cbor(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_pi.types.iso_timestamp
 
-        out["end_time"] = capo_pi.types.iso_timestamp.deserialize_cbor(data["EndTime"])
+        out["end_time"] = capo_pi.types.iso_timestamp._deserialize_cbor(data["EndTime"])
     if data.get("Status") is not None:
         import capo_pi.types.analysis_status
 
-        out["status"] = capo_pi.types.analysis_status.deserialize_cbor(data["Status"])
+        out["status"] = capo_pi.types.analysis_status._deserialize_cbor(data["Status"])
     if data.get("Insights") is not None:
         import capo_pi.types.insight_list
 
-        out["insights"] = capo_pi.types.insight_list.deserialize_cbor(data["Insights"])
+        out["insights"] = capo_pi.types.insight_list._deserialize_cbor(data["Insights"])
     return out
 
 
-def redact_sensitive(value: AnalysisReport) -> dict[str, Any]:
+def _redact_sensitive(value: AnalysisReport) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "insights" in value:
         import capo_pi.types.insight_list
 
-        out["insights"] = capo_pi.types.insight_list.redact_sensitive(value["insights"])
+        out["insights"] = capo_pi.types.insight_list._redact_sensitive(
+            value["insights"]
+        )
     return out

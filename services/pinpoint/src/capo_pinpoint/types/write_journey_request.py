@@ -65,12 +65,12 @@ class WriteJourneyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WriteJourneyRequest) -> dict:
+def _serialize_json(value: WriteJourneyRequest) -> dict:
     out: dict = {}
     if "activities" in value:
         import capo_pinpoint.types.map_of_activity
 
-        out["Activities"] = capo_pinpoint.types.map_of_activity.serialize_json(
+        out["Activities"] = capo_pinpoint.types.map_of_activity._serialize_json(
             value["activities"]
         )
     if "creation_date" in value:
@@ -80,7 +80,7 @@ def serialize_json(value: WriteJourneyRequest) -> dict:
     if "limits" in value:
         import capo_pinpoint.types.journey_limits
 
-        out["Limits"] = capo_pinpoint.types.journey_limits.serialize_json(
+        out["Limits"] = capo_pinpoint.types.journey_limits._serialize_json(
             value["limits"]
         )
     if "local_time" in value:
@@ -90,7 +90,7 @@ def serialize_json(value: WriteJourneyRequest) -> dict:
     if "quiet_time" in value:
         import capo_pinpoint.types.quiet_time
 
-        out["QuietTime"] = capo_pinpoint.types.quiet_time.serialize_json(
+        out["QuietTime"] = capo_pinpoint.types.quiet_time._serialize_json(
             value["quiet_time"]
         )
     if "refresh_frequency" in value:
@@ -98,7 +98,7 @@ def serialize_json(value: WriteJourneyRequest) -> dict:
     if "schedule" in value:
         import capo_pinpoint.types.journey_schedule
 
-        out["Schedule"] = capo_pinpoint.types.journey_schedule.serialize_json(
+        out["Schedule"] = capo_pinpoint.types.journey_schedule._serialize_json(
             value["schedule"]
         )
     if "start_activity" in value:
@@ -106,13 +106,13 @@ def serialize_json(value: WriteJourneyRequest) -> dict:
     if "start_condition" in value:
         import capo_pinpoint.types.start_condition
 
-        out["StartCondition"] = capo_pinpoint.types.start_condition.serialize_json(
+        out["StartCondition"] = capo_pinpoint.types.start_condition._serialize_json(
             value["start_condition"]
         )
     if "state" in value:
         import capo_pinpoint.types.state
 
-        out["State"] = capo_pinpoint.types.state.serialize_json(value["state"])
+        out["State"] = capo_pinpoint.types.state._serialize_json(value["state"])
     if "wait_for_quiet_time" in value:
         out["WaitForQuietTime"] = value["wait_for_quiet_time"]
     if "refresh_on_segment_update" in value:
@@ -121,7 +121,7 @@ def serialize_json(value: WriteJourneyRequest) -> dict:
         import capo_pinpoint.types.journey_channel_settings
 
         out["JourneyChannelSettings"] = (
-            capo_pinpoint.types.journey_channel_settings.serialize_json(
+            capo_pinpoint.types.journey_channel_settings._serialize_json(
                 value["journey_channel_settings"]
             )
         )
@@ -130,20 +130,20 @@ def serialize_json(value: WriteJourneyRequest) -> dict:
     if "open_hours" in value:
         import capo_pinpoint.types.open_hours
 
-        out["OpenHours"] = capo_pinpoint.types.open_hours.serialize_json(
+        out["OpenHours"] = capo_pinpoint.types.open_hours._serialize_json(
             value["open_hours"]
         )
     if "closed_days" in value:
         import capo_pinpoint.types.closed_days
 
-        out["ClosedDays"] = capo_pinpoint.types.closed_days.serialize_json(
+        out["ClosedDays"] = capo_pinpoint.types.closed_days._serialize_json(
             value["closed_days"]
         )
     if "timezone_estimation_methods" in value:
         import capo_pinpoint.types.list_of__timezone_estimation_methods_element
 
         out["TimezoneEstimationMethods"] = (
-            capo_pinpoint.types.list_of__timezone_estimation_methods_element.serialize_json(
+            capo_pinpoint.types.list_of__timezone_estimation_methods_element._serialize_json(
                 value["timezone_estimation_methods"]
             )
         )

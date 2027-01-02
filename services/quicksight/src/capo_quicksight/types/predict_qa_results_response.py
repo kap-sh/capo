@@ -23,18 +23,18 @@ class PredictQAResultsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PredictQAResultsResponse:
+def _deserialize_json(data: dict) -> PredictQAResultsResponse:
     out: PredictQAResultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("PrimaryResult") is not None:
         import capo_quicksight.types.qa_result
 
-        out["primary_result"] = capo_quicksight.types.qa_result.deserialize_json(
+        out["primary_result"] = capo_quicksight.types.qa_result._deserialize_json(
             data["PrimaryResult"]
         )
     if data.get("AdditionalResults") is not None:
         import capo_quicksight.types.qa_results
 
-        out["additional_results"] = capo_quicksight.types.qa_results.deserialize_json(
+        out["additional_results"] = capo_quicksight.types.qa_results._deserialize_json(
             data["AdditionalResults"]
         )
     if data.get("RequestId") is not None:
@@ -42,18 +42,18 @@ def deserialize_json(data: dict) -> PredictQAResultsResponse:
     return out
 
 
-def redact_sensitive(value: PredictQAResultsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: PredictQAResultsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "primary_result" in value:
         import capo_quicksight.types.qa_result
 
-        out["primary_result"] = capo_quicksight.types.qa_result.redact_sensitive(
+        out["primary_result"] = capo_quicksight.types.qa_result._redact_sensitive(
             value["primary_result"]
         )
     if "additional_results" in value:
         import capo_quicksight.types.qa_results
 
-        out["additional_results"] = capo_quicksight.types.qa_results.redact_sensitive(
+        out["additional_results"] = capo_quicksight.types.qa_results._redact_sensitive(
             value["additional_results"]
         )
     return out

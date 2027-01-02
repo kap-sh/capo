@@ -33,7 +33,7 @@ class WatchlistSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> WatchlistSummary:
+def _deserialize_aws_json_1_0(data: dict) -> WatchlistSummary:
     out: WatchlistSummary = {}  # type: ignore[typeddict-item]
     if data.get("DomainId") is not None:
         out["domain_id"] = data["DomainId"]
@@ -50,19 +50,19 @@ def deserialize_aws_json_1_0(data: dict) -> WatchlistSummary:
     if data.get("CreatedAt") is not None:
         import capo_voice_id.types.timestamp
 
-        out["created_at"] = capo_voice_id.types.timestamp.deserialize_aws_json_1_0(
+        out["created_at"] = capo_voice_id.types.timestamp._deserialize_aws_json_1_0(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_voice_id.types.timestamp
 
-        out["updated_at"] = capo_voice_id.types.timestamp.deserialize_aws_json_1_0(
+        out["updated_at"] = capo_voice_id.types.timestamp._deserialize_aws_json_1_0(
             data["UpdatedAt"]
         )
     return out
 
 
-def redact_sensitive(value: WatchlistSummary) -> dict[str, Any]:
+def _redact_sensitive(value: WatchlistSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

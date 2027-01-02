@@ -13,26 +13,28 @@ ResourceDriftIgnoredAttributes: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ResourceDriftIgnoredAttributes:
+def _deserialize_query(el: Element) -> ResourceDriftIgnoredAttributes:
     import capo_cloudformation.types.resource_drift_ignored_attribute
 
     out: ResourceDriftIgnoredAttributes = []
     for child in el.findall("member"):
         out.append(
-            capo_cloudformation.types.resource_drift_ignored_attribute.deserialize_query(
+            capo_cloudformation.types.resource_drift_ignored_attribute._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ResourceDriftIgnoredAttributes:
+def _deserialize_query_flat(
+    parent: Element, tag: str
+) -> ResourceDriftIgnoredAttributes:
     import capo_cloudformation.types.resource_drift_ignored_attribute
 
     out: ResourceDriftIgnoredAttributes = []
     for child in parent.findall(tag):
         out.append(
-            capo_cloudformation.types.resource_drift_ignored_attribute.deserialize_query(
+            capo_cloudformation.types.resource_drift_ignored_attribute._deserialize_query(
                 child
             )
         )

@@ -14,12 +14,12 @@ class DeleteCapabilityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteCapabilityResponse:
+def _deserialize_json(data: dict) -> DeleteCapabilityResponse:
     out: DeleteCapabilityResponse = {}  # type: ignore[typeddict-item]
     if data.get("capability") is not None:
         import capo_eks.types.capability
 
-        out["capability"] = capo_eks.types.capability.deserialize_json(
+        out["capability"] = capo_eks.types.capability._deserialize_json(
             data["capability"]
         )
     return out

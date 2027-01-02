@@ -10,5 +10,5 @@ ActionCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ActionCode:
+def _deserialize_json(data: str) -> ActionCode:
     return cast(ActionCode, data)

@@ -20,13 +20,13 @@ class ListCollectionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListCollectionsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListCollectionsRequest) -> dict:
     out: dict = {}
     if "collection_filters" in value:
         import capo_opensearchserverless.types.collection_filters
 
         out["collectionFilters"] = (
-            capo_opensearchserverless.types.collection_filters.serialize_aws_json_1_0(
+            capo_opensearchserverless.types.collection_filters._serialize_aws_json_1_0(
                 value["collection_filters"]
             )
         )

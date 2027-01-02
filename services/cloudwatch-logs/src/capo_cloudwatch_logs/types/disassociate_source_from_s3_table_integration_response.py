@@ -16,7 +16,7 @@ class DisassociateSourceFromS3TableIntegrationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DisassociateSourceFromS3TableIntegrationResponse:
     out: DisassociateSourceFromS3TableIntegrationResponse = {}  # type: ignore[typeddict-item]

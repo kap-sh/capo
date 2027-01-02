@@ -31,7 +31,7 @@ class Connector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Connector:
+def _deserialize_json(data: dict) -> Connector:
     out: Connector = {}  # type: ignore[typeddict-item]
     if data.get("connectorID") is not None:
         out["connector_id"] = data["connectorID"]
@@ -44,19 +44,19 @@ def deserialize_json(data: dict) -> Connector:
     if data.get("tags") is not None:
         import capo_mgn.types.tags_map
 
-        out["tags"] = capo_mgn.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_mgn.types.tags_map._deserialize_json(data["tags"])
     if data.get("ssmCommandConfig") is not None:
         import capo_mgn.types.connector_ssm_command_config
 
         out["ssm_command_config"] = (
-            capo_mgn.types.connector_ssm_command_config.deserialize_json(
+            capo_mgn.types.connector_ssm_command_config._deserialize_json(
                 data["ssmCommandConfig"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Connector) -> dict[str, Any]:
+def _redact_sensitive(value: Connector) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

@@ -25,12 +25,12 @@ class TagScopeTerm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagScopeTerm) -> dict:
+def _serialize_json(value: TagScopeTerm) -> dict:
     out: dict = {}
     if "comparator" in value:
         import capo_macie2.types.job_comparator
 
-        out["comparator"] = capo_macie2.types.job_comparator.serialize_json(
+        out["comparator"] = capo_macie2.types.job_comparator._serialize_json(
             value["comparator"]
         )
     if "key" in value:
@@ -38,22 +38,22 @@ def serialize_json(value: TagScopeTerm) -> dict:
     if "tag_values" in value:
         import capo_macie2.types.__list_of_tag_value_pair
 
-        out["tagValues"] = capo_macie2.types.__list_of_tag_value_pair.serialize_json(
+        out["tagValues"] = capo_macie2.types.__list_of_tag_value_pair._serialize_json(
             value["tag_values"]
         )
     if "target" in value:
         import capo_macie2.types.tag_target
 
-        out["target"] = capo_macie2.types.tag_target.serialize_json(value["target"])
+        out["target"] = capo_macie2.types.tag_target._serialize_json(value["target"])
     return out
 
 
-def deserialize_json(data: dict) -> TagScopeTerm:
+def _deserialize_json(data: dict) -> TagScopeTerm:
     out: TagScopeTerm = {}  # type: ignore[typeddict-item]
     if data.get("comparator") is not None:
         import capo_macie2.types.job_comparator
 
-        out["comparator"] = capo_macie2.types.job_comparator.deserialize_json(
+        out["comparator"] = capo_macie2.types.job_comparator._deserialize_json(
             data["comparator"]
         )
     if data.get("key") is not None:
@@ -61,11 +61,13 @@ def deserialize_json(data: dict) -> TagScopeTerm:
     if data.get("tagValues") is not None:
         import capo_macie2.types.__list_of_tag_value_pair
 
-        out["tag_values"] = capo_macie2.types.__list_of_tag_value_pair.deserialize_json(
-            data["tagValues"]
+        out["tag_values"] = (
+            capo_macie2.types.__list_of_tag_value_pair._deserialize_json(
+                data["tagValues"]
+            )
         )
     if data.get("target") is not None:
         import capo_macie2.types.tag_target
 
-        out["target"] = capo_macie2.types.tag_target.deserialize_json(data["target"])
+        out["target"] = capo_macie2.types.tag_target._deserialize_json(data["target"])
     return out

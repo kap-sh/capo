@@ -14,7 +14,7 @@ class AttendeeIdItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttendeeIdItem) -> dict:
+def _serialize_json(value: AttendeeIdItem) -> dict:
     out: dict = {}
     out["AttendeeId"] = value["attendee_id"]
     return out

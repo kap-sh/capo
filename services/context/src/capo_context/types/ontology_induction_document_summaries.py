@@ -11,7 +11,7 @@ OntologyInductionDocumentSummaries: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> OntologyInductionDocumentSummaries:
+def _deserialize_cbor(data: list) -> OntologyInductionDocumentSummaries:
     import capo_context.types.ontology_induction_document_summary
 
     out: OntologyInductionDocumentSummaries = []
@@ -19,17 +19,17 @@ def deserialize_cbor(data: list) -> OntologyInductionDocumentSummaries:
         if item is None:
             continue
         out.append(
-            capo_context.types.ontology_induction_document_summary.deserialize_cbor(
+            capo_context.types.ontology_induction_document_summary._deserialize_cbor(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: OntologyInductionDocumentSummaries) -> list[Any]:
+def _redact_sensitive(value: OntologyInductionDocumentSummaries) -> list[Any]:
     import capo_context.types.ontology_induction_document_summary
 
     return [
-        capo_context.types.ontology_induction_document_summary.redact_sensitive(item)
+        capo_context.types.ontology_induction_document_summary._redact_sensitive(item)
         for item in value
     ]

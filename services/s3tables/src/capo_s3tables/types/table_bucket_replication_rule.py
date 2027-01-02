@@ -14,23 +14,23 @@ class TableBucketReplicationRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableBucketReplicationRule) -> dict:
+def _serialize_json(value: TableBucketReplicationRule) -> dict:
     out: dict = {}
     import capo_s3tables.types.replication_destinations
 
-    out["destinations"] = capo_s3tables.types.replication_destinations.serialize_json(
+    out["destinations"] = capo_s3tables.types.replication_destinations._serialize_json(
         value["destinations"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> TableBucketReplicationRule:
+def _deserialize_json(data: dict) -> TableBucketReplicationRule:
     out: TableBucketReplicationRule = {}  # type: ignore[typeddict-item]
     if data.get("destinations") is not None:
         import capo_s3tables.types.replication_destinations
 
         out["destinations"] = (
-            capo_s3tables.types.replication_destinations.deserialize_json(
+            capo_s3tables.types.replication_destinations._deserialize_json(
                 data["destinations"]
             )
         )

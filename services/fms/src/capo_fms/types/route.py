@@ -22,20 +22,20 @@ class Route(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Route:
+def _deserialize_aws_json_1_1(data: dict) -> Route:
     out: Route = {}  # type: ignore[typeddict-item]
     if data.get("DestinationType") is not None:
         import capo_fms.types.destination_type
 
         out["destination_type"] = (
-            capo_fms.types.destination_type.deserialize_aws_json_1_1(
+            capo_fms.types.destination_type._deserialize_aws_json_1_1(
                 data["DestinationType"]
             )
         )
     if data.get("TargetType") is not None:
         import capo_fms.types.target_type
 
-        out["target_type"] = capo_fms.types.target_type.deserialize_aws_json_1_1(
+        out["target_type"] = capo_fms.types.target_type._deserialize_aws_json_1_1(
             data["TargetType"]
         )
     if data.get("Destination") is not None:
@@ -46,18 +46,18 @@ def deserialize_aws_json_1_1(data: dict) -> Route:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Route:
+def _deserialize_cbor(data: dict) -> Route:
     out: Route = {}  # type: ignore[typeddict-item]
     if data.get("DestinationType") is not None:
         import capo_fms.types.destination_type
 
-        out["destination_type"] = capo_fms.types.destination_type.deserialize_cbor(
+        out["destination_type"] = capo_fms.types.destination_type._deserialize_cbor(
             data["DestinationType"]
         )
     if data.get("TargetType") is not None:
         import capo_fms.types.target_type
 
-        out["target_type"] = capo_fms.types.target_type.deserialize_cbor(
+        out["target_type"] = capo_fms.types.target_type._deserialize_cbor(
             data["TargetType"]
         )
     if data.get("Destination") is not None:

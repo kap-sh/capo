@@ -19,10 +19,10 @@ class CreateInvalidationRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CreateInvalidationRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: CreateInvalidationRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.invalidation_batch
 
-    capo_cloudfront.types.invalidation_batch.serialize_xml(
+    capo_cloudfront.types.invalidation_batch._serialize_xml(
         value["invalidation_batch"], el, "InvalidationBatch"
     )

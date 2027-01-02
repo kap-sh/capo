@@ -27,7 +27,7 @@ class VpnConcentrator(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VpnConcentrator:
+def _deserialize_ec2_query(el: Element) -> VpnConcentrator:
     out: VpnConcentrator = {}  # type: ignore[typeddict-item]
     child_vpn_concentrator_id = el.find("vpnConcentratorId")
     if child_vpn_concentrator_id is not None:
@@ -50,5 +50,5 @@ def deserialize_ec2_query(el: Element) -> VpnConcentrator:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

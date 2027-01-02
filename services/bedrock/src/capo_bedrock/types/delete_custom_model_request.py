@@ -14,6 +14,6 @@ class DeleteCustomModelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCustomModelRequest) -> dict:
+def _serialize_json(value: DeleteCustomModelRequest) -> dict:
     out: dict = {}
     return out

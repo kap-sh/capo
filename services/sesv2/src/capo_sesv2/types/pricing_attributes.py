@@ -16,18 +16,18 @@ class PricingAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PricingAttributes:
+def _deserialize_json(data: dict) -> PricingAttributes:
     out: PricingAttributes = {}  # type: ignore[typeddict-item]
     if data.get("CurrentPlan") is not None:
         import capo_sesv2.types.pricing_plan
 
-        out["current_plan"] = capo_sesv2.types.pricing_plan.deserialize_json(
+        out["current_plan"] = capo_sesv2.types.pricing_plan._deserialize_json(
             data["CurrentPlan"]
         )
     if data.get("NextPlan") is not None:
         import capo_sesv2.types.pricing_plan
 
-        out["next_plan"] = capo_sesv2.types.pricing_plan.deserialize_json(
+        out["next_plan"] = capo_sesv2.types.pricing_plan._deserialize_json(
             data["NextPlan"]
         )
     return out

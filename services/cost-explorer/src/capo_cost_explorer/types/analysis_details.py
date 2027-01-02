@@ -16,13 +16,13 @@ class AnalysisDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AnalysisDetails:
+def _deserialize_aws_json_1_1(data: dict) -> AnalysisDetails:
     out: AnalysisDetails = {}  # type: ignore[typeddict-item]
     if data.get("SavingsPlansPurchaseAnalysisDetails") is not None:
         import capo_cost_explorer.types.savings_plans_purchase_analysis_details
 
         out["savings_plans_purchase_analysis_details"] = (
-            capo_cost_explorer.types.savings_plans_purchase_analysis_details.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.savings_plans_purchase_analysis_details._deserialize_aws_json_1_1(
                 data["SavingsPlansPurchaseAnalysisDetails"]
             )
         )

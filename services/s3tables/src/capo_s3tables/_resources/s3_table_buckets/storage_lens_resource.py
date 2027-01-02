@@ -71,7 +71,7 @@ class StorageLensResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteStorageLensConfiguration")
         )
         input_: capo_s3tables.types.delete_storage_lens_configuration_request.DeleteStorageLensConfigurationRequest = {
@@ -121,7 +121,7 @@ class StorageLensResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetStorageLensConfiguration")
         )
         input_: capo_s3tables.types.get_storage_lens_configuration_request.GetStorageLensConfigurationRequest = {
@@ -171,7 +171,7 @@ class StorageLensResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListStorageLensConfigurations")
         )
         input_: capo_s3tables.types.list_storage_lens_configurations_request.ListStorageLensConfigurationsRequest = {}
@@ -225,7 +225,7 @@ class StorageLensResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutStorageLensConfiguration")
         )
         input_: capo_s3tables.types.put_storage_lens_configuration_request.PutStorageLensConfigurationRequest = {
@@ -282,7 +282,7 @@ class AsyncStorageLensResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteStorageLensConfiguration")
         )
         input_: capo_s3tables.types.delete_storage_lens_configuration_request.DeleteStorageLensConfigurationRequest = {
@@ -333,7 +333,7 @@ class AsyncStorageLensResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetStorageLensConfiguration")
         )
         input_: capo_s3tables.types.get_storage_lens_configuration_request.GetStorageLensConfigurationRequest = {
@@ -384,7 +384,7 @@ class AsyncStorageLensResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListStorageLensConfigurations")
         )
         input_: capo_s3tables.types.list_storage_lens_configurations_request.ListStorageLensConfigurationsRequest = {}
@@ -439,7 +439,7 @@ class AsyncStorageLensResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutStorageLensConfiguration")
         )
         input_: capo_s3tables.types.put_storage_lens_configuration_request.PutStorageLensConfigurationRequest = {

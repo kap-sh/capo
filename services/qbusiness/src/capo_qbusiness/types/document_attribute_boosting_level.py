@@ -14,9 +14,9 @@ DocumentAttributeBoostingLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentAttributeBoostingLevel) -> str:
+def _serialize_json(value: DocumentAttributeBoostingLevel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DocumentAttributeBoostingLevel:
+def _deserialize_json(data: str) -> DocumentAttributeBoostingLevel:
     return cast(DocumentAttributeBoostingLevel, data)

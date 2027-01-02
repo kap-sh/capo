@@ -32,7 +32,7 @@ class AdminAppLicenseUsageRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AdminAppLicenseUsageRecord:
+def _deserialize_aws_json_1_1(data: dict) -> AdminAppLicenseUsageRecord:
     out: AdminAppLicenseUsageRecord = {}  # type: ignore[typeddict-item]
     if data.get("UserArn") is not None:
         out["user_arn"] = data["UserArn"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> AdminAppLicenseUsageRecord:
         import capo_appstream.types.timestamp
 
         out["subscription_first_used_date"] = (
-            capo_appstream.types.timestamp.deserialize_aws_json_1_1(
+            capo_appstream.types.timestamp._deserialize_aws_json_1_1(
                 data["SubscriptionFirstUsedDate"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> AdminAppLicenseUsageRecord:
         import capo_appstream.types.timestamp
 
         out["subscription_last_used_date"] = (
-            capo_appstream.types.timestamp.deserialize_aws_json_1_1(
+            capo_appstream.types.timestamp._deserialize_aws_json_1_1(
                 data["SubscriptionLastUsedDate"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> AdminAppLicenseUsageRecord:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AdminAppLicenseUsageRecord:
+def _deserialize_cbor(data: dict) -> AdminAppLicenseUsageRecord:
     out: AdminAppLicenseUsageRecord = {}  # type: ignore[typeddict-item]
     if data.get("UserArn") is not None:
         out["user_arn"] = data["UserArn"]
@@ -76,7 +76,7 @@ def deserialize_cbor(data: dict) -> AdminAppLicenseUsageRecord:
         import capo_appstream.types.timestamp
 
         out["subscription_first_used_date"] = (
-            capo_appstream.types.timestamp.deserialize_cbor(
+            capo_appstream.types.timestamp._deserialize_cbor(
                 data["SubscriptionFirstUsedDate"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_cbor(data: dict) -> AdminAppLicenseUsageRecord:
         import capo_appstream.types.timestamp
 
         out["subscription_last_used_date"] = (
-            capo_appstream.types.timestamp.deserialize_cbor(
+            capo_appstream.types.timestamp._deserialize_cbor(
                 data["SubscriptionLastUsedDate"]
             )
         )

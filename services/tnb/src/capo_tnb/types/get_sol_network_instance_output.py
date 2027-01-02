@@ -41,7 +41,7 @@ class GetSolNetworkInstanceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSolNetworkInstanceOutput:
+def _deserialize_json(data: dict) -> GetSolNetworkInstanceOutput:
     out: GetSolNetworkInstanceOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -70,18 +70,18 @@ def deserialize_json(data: dict) -> GetSolNetworkInstanceOutput:
     if data.get("nsState") is not None:
         import capo_tnb.types.ns_state
 
-        out["ns_state"] = capo_tnb.types.ns_state.deserialize_json(data["nsState"])
+        out["ns_state"] = capo_tnb.types.ns_state._deserialize_json(data["nsState"])
     if data.get("lcmOpInfo") is not None:
         import capo_tnb.types.lcm_operation_info
 
-        out["lcm_op_info"] = capo_tnb.types.lcm_operation_info.deserialize_json(
+        out["lcm_op_info"] = capo_tnb.types.lcm_operation_info._deserialize_json(
             data["lcmOpInfo"]
         )
     if data.get("metadata") is not None:
         import capo_tnb.types.get_sol_network_instance_metadata
 
         out["metadata"] = (
-            capo_tnb.types.get_sol_network_instance_metadata.deserialize_json(
+            capo_tnb.types.get_sol_network_instance_metadata._deserialize_json(
                 data["metadata"]
             )
         )
@@ -90,11 +90,11 @@ def deserialize_json(data: dict) -> GetSolNetworkInstanceOutput:
     if data.get("tags") is not None:
         import capo_tnb.types.tag_map
 
-        out["tags"] = capo_tnb.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_tnb.types.tag_map._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: GetSolNetworkInstanceOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetSolNetworkInstanceOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

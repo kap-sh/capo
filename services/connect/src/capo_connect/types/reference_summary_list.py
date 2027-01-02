@@ -11,12 +11,12 @@ ReferenceSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ReferenceSummaryList:
+def _deserialize_json(data: list) -> ReferenceSummaryList:
     import capo_connect.types.reference_summary
 
     out: ReferenceSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.reference_summary.deserialize_json(item))
+        out.append(capo_connect.types.reference_summary._deserialize_json(item))
     return out

@@ -24,18 +24,18 @@ class Workflow(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Workflow) -> dict:
+def _serialize_aws_json_1_0(value: Workflow) -> dict:
     out: dict = {}
     if "steps" in value:
         import capo_arc_region_switch.types.steps
 
-        out["steps"] = capo_arc_region_switch.types.steps.serialize_aws_json_1_0(
+        out["steps"] = capo_arc_region_switch.types.steps._serialize_aws_json_1_0(
             value["steps"]
         )
     import capo_arc_region_switch.types.workflow_target_action
 
     out["workflowTargetAction"] = (
-        capo_arc_region_switch.types.workflow_target_action.serialize_aws_json_1_0(
+        capo_arc_region_switch.types.workflow_target_action._serialize_aws_json_1_0(
             value["workflow_target_action"]
         )
     )
@@ -46,19 +46,19 @@ def serialize_aws_json_1_0(value: Workflow) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Workflow:
+def _deserialize_aws_json_1_0(data: dict) -> Workflow:
     out: Workflow = {}  # type: ignore[typeddict-item]
     if data.get("steps") is not None:
         import capo_arc_region_switch.types.steps
 
-        out["steps"] = capo_arc_region_switch.types.steps.deserialize_aws_json_1_0(
+        out["steps"] = capo_arc_region_switch.types.steps._deserialize_aws_json_1_0(
             data["steps"]
         )
     if data.get("workflowTargetAction") is not None:
         import capo_arc_region_switch.types.workflow_target_action
 
         out["workflow_target_action"] = (
-            capo_arc_region_switch.types.workflow_target_action.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.workflow_target_action._deserialize_aws_json_1_0(
                 data["workflowTargetAction"]
             )
         )
@@ -77,16 +77,18 @@ def deserialize_aws_json_1_0(data: dict) -> Workflow:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Workflow) -> dict:
+def _serialize_cbor(value: Workflow) -> dict:
     out: dict = {}
     if "steps" in value:
         import capo_arc_region_switch.types.steps
 
-        out["steps"] = capo_arc_region_switch.types.steps.serialize_cbor(value["steps"])
+        out["steps"] = capo_arc_region_switch.types.steps._serialize_cbor(
+            value["steps"]
+        )
     import capo_arc_region_switch.types.workflow_target_action
 
     out["workflowTargetAction"] = (
-        capo_arc_region_switch.types.workflow_target_action.serialize_cbor(
+        capo_arc_region_switch.types.workflow_target_action._serialize_cbor(
             value["workflow_target_action"]
         )
     )
@@ -97,19 +99,19 @@ def serialize_cbor(value: Workflow) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> Workflow:
+def _deserialize_cbor(data: dict) -> Workflow:
     out: Workflow = {}  # type: ignore[typeddict-item]
     if data.get("steps") is not None:
         import capo_arc_region_switch.types.steps
 
-        out["steps"] = capo_arc_region_switch.types.steps.deserialize_cbor(
+        out["steps"] = capo_arc_region_switch.types.steps._deserialize_cbor(
             data["steps"]
         )
     if data.get("workflowTargetAction") is not None:
         import capo_arc_region_switch.types.workflow_target_action
 
         out["workflow_target_action"] = (
-            capo_arc_region_switch.types.workflow_target_action.deserialize_cbor(
+            capo_arc_region_switch.types.workflow_target_action._deserialize_cbor(
                 data["workflowTargetAction"]
             )
         )
@@ -127,12 +129,12 @@ def deserialize_cbor(data: dict) -> Workflow:
     return out
 
 
-def redact_sensitive(value: Workflow) -> dict[str, Any]:
+def _redact_sensitive(value: Workflow) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "steps" in value:
         import capo_arc_region_switch.types.steps
 
-        out["steps"] = capo_arc_region_switch.types.steps.redact_sensitive(
+        out["steps"] = capo_arc_region_switch.types.steps._redact_sensitive(
             value["steps"]
         )
     return out

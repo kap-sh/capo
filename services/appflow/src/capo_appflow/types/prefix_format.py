@@ -12,9 +12,9 @@ PrefixFormat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrefixFormat) -> str:
+def _serialize_json(value: PrefixFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PrefixFormat:
+def _deserialize_json(data: str) -> PrefixFormat:
     return cast(PrefixFormat, data)

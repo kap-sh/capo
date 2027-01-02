@@ -40,7 +40,7 @@ class IntentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentSummary) -> dict:
+def _serialize_json(value: IntentSummary) -> dict:
     out: dict = {}
     if "intent_name" in value:
         out["intentName"] = value["intent_name"]
@@ -49,21 +49,21 @@ def serialize_json(value: IntentSummary) -> dict:
     if "slots" in value:
         import capo_lex_runtime_service.types.string_map
 
-        out["slots"] = capo_lex_runtime_service.types.string_map.serialize_json(
+        out["slots"] = capo_lex_runtime_service.types.string_map._serialize_json(
             value["slots"]
         )
     if "confirmation_status" in value:
         import capo_lex_runtime_service.types.confirmation_status
 
         out["confirmationStatus"] = (
-            capo_lex_runtime_service.types.confirmation_status.serialize_json(
+            capo_lex_runtime_service.types.confirmation_status._serialize_json(
                 value["confirmation_status"]
             )
         )
     import capo_lex_runtime_service.types.dialog_action_type
 
     out["dialogActionType"] = (
-        capo_lex_runtime_service.types.dialog_action_type.serialize_json(
+        capo_lex_runtime_service.types.dialog_action_type._serialize_json(
             value["dialog_action_type"]
         )
     )
@@ -71,7 +71,7 @@ def serialize_json(value: IntentSummary) -> dict:
         import capo_lex_runtime_service.types.fulfillment_state
 
         out["fulfillmentState"] = (
-            capo_lex_runtime_service.types.fulfillment_state.serialize_json(
+            capo_lex_runtime_service.types.fulfillment_state._serialize_json(
                 value["fulfillment_state"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_json(value: IntentSummary) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IntentSummary:
+def _deserialize_json(data: dict) -> IntentSummary:
     out: IntentSummary = {}  # type: ignore[typeddict-item]
     if data.get("intentName") is not None:
         out["intent_name"] = data["intentName"]
@@ -89,14 +89,14 @@ def deserialize_json(data: dict) -> IntentSummary:
     if data.get("slots") is not None:
         import capo_lex_runtime_service.types.string_map
 
-        out["slots"] = capo_lex_runtime_service.types.string_map.deserialize_json(
+        out["slots"] = capo_lex_runtime_service.types.string_map._deserialize_json(
             data["slots"]
         )
     if data.get("confirmationStatus") is not None:
         import capo_lex_runtime_service.types.confirmation_status
 
         out["confirmation_status"] = (
-            capo_lex_runtime_service.types.confirmation_status.deserialize_json(
+            capo_lex_runtime_service.types.confirmation_status._deserialize_json(
                 data["confirmationStatus"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> IntentSummary:
         import capo_lex_runtime_service.types.dialog_action_type
 
         out["dialog_action_type"] = (
-            capo_lex_runtime_service.types.dialog_action_type.deserialize_json(
+            capo_lex_runtime_service.types.dialog_action_type._deserialize_json(
                 data["dialogActionType"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> IntentSummary:
         import capo_lex_runtime_service.types.fulfillment_state
 
         out["fulfillment_state"] = (
-            capo_lex_runtime_service.types.fulfillment_state.deserialize_json(
+            capo_lex_runtime_service.types.fulfillment_state._deserialize_json(
                 data["fulfillmentState"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_json(data: dict) -> IntentSummary:
     return out
 
 
-def redact_sensitive(value: IntentSummary) -> dict[str, Any]:
+def _redact_sensitive(value: IntentSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "slots" in value:
         out["slots"] = "*** Sensitive Data Redacted ***"

@@ -22,23 +22,25 @@ class CreateProjectRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProjectRequest) -> dict:
+def _serialize_json(value: CreateProjectRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "tags" in value:
         import capo_bedrock.types.tag_list
 
-        out["tags"] = capo_bedrock.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_bedrock.types.tag_list._serialize_json(value["tags"])
     if "data_retention" in value:
         import capo_bedrock.types.project_data_retention
 
-        out["dataRetention"] = capo_bedrock.types.project_data_retention.serialize_json(
-            value["data_retention"]
+        out["dataRetention"] = (
+            capo_bedrock.types.project_data_retention._serialize_json(
+                value["data_retention"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: CreateProjectRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateProjectRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

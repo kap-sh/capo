@@ -35,7 +35,7 @@ class SendOutboundWebNotificationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendOutboundWebNotificationRequest) -> dict:
+def _serialize_json(value: SendOutboundWebNotificationRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
@@ -43,20 +43,20 @@ def serialize_json(value: SendOutboundWebNotificationRequest) -> dict:
     out["SessionId"] = value["session_id"]
     import capo_connect.types.timestamp
 
-    out["ExpiresAt"] = capo_connect.types.timestamp.serialize_json(value["expires_at"])
+    out["ExpiresAt"] = capo_connect.types.timestamp._serialize_json(value["expires_at"])
     import capo_connect.types.web_notification_source
 
-    out["Source"] = capo_connect.types.web_notification_source.serialize_json(
+    out["Source"] = capo_connect.types.web_notification_source._serialize_json(
         value["source"]
     )
     import capo_connect.types.widget_destination
 
-    out["Destination"] = capo_connect.types.widget_destination.serialize_json(
+    out["Destination"] = capo_connect.types.widget_destination._serialize_json(
         value["destination"]
     )
     import capo_connect.types.web_notification_content
 
-    out["Content"] = capo_connect.types.web_notification_content.serialize_json(
+    out["Content"] = capo_connect.types.web_notification_content._serialize_json(
         value["content"]
     )
     return out

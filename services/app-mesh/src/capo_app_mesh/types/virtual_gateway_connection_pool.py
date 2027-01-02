@@ -34,7 +34,7 @@ VirtualGatewayConnectionPool: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualGatewayConnectionPool) -> dict:
+def _serialize_json(value: VirtualGatewayConnectionPool) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"VirtualGatewayConnectionPool: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: VirtualGatewayConnectionPool) -> dict:
         import capo_app_mesh.types.virtual_gateway_http_connection_pool
 
         return {
-            "http": capo_app_mesh.types.virtual_gateway_http_connection_pool.serialize_json(
+            "http": capo_app_mesh.types.virtual_gateway_http_connection_pool._serialize_json(
                 value["http"]
             )
         }
@@ -51,7 +51,7 @@ def serialize_json(value: VirtualGatewayConnectionPool) -> dict:
         import capo_app_mesh.types.virtual_gateway_http2_connection_pool
 
         return {
-            "http2": capo_app_mesh.types.virtual_gateway_http2_connection_pool.serialize_json(
+            "http2": capo_app_mesh.types.virtual_gateway_http2_connection_pool._serialize_json(
                 value["http2"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: VirtualGatewayConnectionPool) -> dict:
         import capo_app_mesh.types.virtual_gateway_grpc_connection_pool
 
         return {
-            "grpc": capo_app_mesh.types.virtual_gateway_grpc_connection_pool.serialize_json(
+            "grpc": capo_app_mesh.types.virtual_gateway_grpc_connection_pool._serialize_json(
                 value["grpc"]
             )
         }
@@ -67,12 +67,12 @@ def serialize_json(value: VirtualGatewayConnectionPool) -> dict:
         raise SerializationError("VirtualGatewayConnectionPool: no variant present")
 
 
-def deserialize_json(data: dict) -> VirtualGatewayConnectionPool:
+def _deserialize_json(data: dict) -> VirtualGatewayConnectionPool:
     if data.get("http") is not None:
         import capo_app_mesh.types.virtual_gateway_http_connection_pool
 
         return {
-            "http": capo_app_mesh.types.virtual_gateway_http_connection_pool.deserialize_json(
+            "http": capo_app_mesh.types.virtual_gateway_http_connection_pool._deserialize_json(
                 data["http"]
             )
         }
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> VirtualGatewayConnectionPool:
         import capo_app_mesh.types.virtual_gateway_http2_connection_pool
 
         return {
-            "http2": capo_app_mesh.types.virtual_gateway_http2_connection_pool.deserialize_json(
+            "http2": capo_app_mesh.types.virtual_gateway_http2_connection_pool._deserialize_json(
                 data["http2"]
             )
         }
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> VirtualGatewayConnectionPool:
         import capo_app_mesh.types.virtual_gateway_grpc_connection_pool
 
         return {
-            "grpc": capo_app_mesh.types.virtual_gateway_grpc_connection_pool.deserialize_json(
+            "grpc": capo_app_mesh.types.virtual_gateway_grpc_connection_pool._deserialize_json(
                 data["grpc"]
             )
         }

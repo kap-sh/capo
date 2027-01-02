@@ -17,7 +17,7 @@ class SuccessResponseHandlingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuccessResponseHandlingConfig) -> dict:
+def _serialize_json(value: SuccessResponseHandlingConfig) -> dict:
     out: dict = {}
     if "bucket_prefix" in value:
         out["bucketPrefix"] = value["bucket_prefix"]
@@ -26,7 +26,7 @@ def serialize_json(value: SuccessResponseHandlingConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SuccessResponseHandlingConfig:
+def _deserialize_json(data: dict) -> SuccessResponseHandlingConfig:
     out: SuccessResponseHandlingConfig = {}  # type: ignore[typeddict-item]
     if data.get("bucketPrefix") is not None:
         out["bucket_prefix"] = data["bucketPrefix"]

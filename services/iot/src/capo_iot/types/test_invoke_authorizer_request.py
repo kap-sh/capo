@@ -29,7 +29,7 @@ class TestInvokeAuthorizerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestInvokeAuthorizerRequest) -> dict:
+def _serialize_json(value: TestInvokeAuthorizerRequest) -> dict:
     out: dict = {}
     if "token" in value:
         out["token"] = value["token"]
@@ -38,19 +38,19 @@ def serialize_json(value: TestInvokeAuthorizerRequest) -> dict:
     if "http_context" in value:
         import capo_iot.types.http_context
 
-        out["httpContext"] = capo_iot.types.http_context.serialize_json(
+        out["httpContext"] = capo_iot.types.http_context._serialize_json(
             value["http_context"]
         )
     if "mqtt_context" in value:
         import capo_iot.types.mqtt_context
 
-        out["mqttContext"] = capo_iot.types.mqtt_context.serialize_json(
+        out["mqttContext"] = capo_iot.types.mqtt_context._serialize_json(
             value["mqtt_context"]
         )
     if "tls_context" in value:
         import capo_iot.types.tls_context
 
-        out["tlsContext"] = capo_iot.types.tls_context.serialize_json(
+        out["tlsContext"] = capo_iot.types.tls_context._serialize_json(
             value["tls_context"]
         )
     return out

@@ -30,7 +30,7 @@ class TransitGatewayMulticastDomainAssociations(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayMulticastDomainAssociations:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayMulticastDomainAssociations:
     out: TransitGatewayMulticastDomainAssociations = {}  # type: ignore[typeddict-item]
     child_transit_gateway_multicast_domain_id = el.find(
         "transitGatewayMulticastDomainId"
@@ -52,7 +52,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayMulticastDomainAssociati
         import capo_ec2.types.transit_gateway_attachment_resource_type
 
         out["resource_type"] = (
-            capo_ec2.types.transit_gateway_attachment_resource_type.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_attachment_resource_type._deserialize_ec2_query(
                 child_resource_type
             )
         )
@@ -63,7 +63,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayMulticastDomainAssociati
     if child_subnets is not None:
         import capo_ec2.types.subnet_association_list
 
-        out["subnets"] = capo_ec2.types.subnet_association_list.deserialize_ec2_query(
+        out["subnets"] = capo_ec2.types.subnet_association_list._deserialize_ec2_query(
             child_subnets
         )
     return out

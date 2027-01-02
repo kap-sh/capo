@@ -14,7 +14,7 @@ class CreateFoundationModelAgreementResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateFoundationModelAgreementResponse:
+def _deserialize_json(data: dict) -> CreateFoundationModelAgreementResponse:
     out: CreateFoundationModelAgreementResponse = {}  # type: ignore[typeddict-item]
     if data.get("modelId") is not None:
         out["model_id"] = data["modelId"]

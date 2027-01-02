@@ -9,5 +9,5 @@ InterpretationSource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> InterpretationSource:
+def _deserialize_json(data: str) -> InterpretationSource:
     return cast(InterpretationSource, data)

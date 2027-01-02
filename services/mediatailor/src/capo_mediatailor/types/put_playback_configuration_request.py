@@ -101,7 +101,7 @@ class PutPlaybackConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutPlaybackConfigurationRequest) -> dict:
+def _serialize_json(value: PutPlaybackConfigurationRequest) -> dict:
     out: dict = {}
     if "ad_decision_server_url" in value:
         out["AdDecisionServerUrl"] = value["ad_decision_server_url"]
@@ -109,19 +109,19 @@ def serialize_json(value: PutPlaybackConfigurationRequest) -> dict:
         import capo_mediatailor.types.avail_suppression
 
         out["AvailSuppression"] = (
-            capo_mediatailor.types.avail_suppression.serialize_json(
+            capo_mediatailor.types.avail_suppression._serialize_json(
                 value["avail_suppression"]
             )
         )
     if "bumper" in value:
         import capo_mediatailor.types.bumper
 
-        out["Bumper"] = capo_mediatailor.types.bumper.serialize_json(value["bumper"])
+        out["Bumper"] = capo_mediatailor.types.bumper._serialize_json(value["bumper"])
     if "cdn_configuration" in value:
         import capo_mediatailor.types.cdn_configuration
 
         out["CdnConfiguration"] = (
-            capo_mediatailor.types.cdn_configuration.serialize_json(
+            capo_mediatailor.types.cdn_configuration._serialize_json(
                 value["cdn_configuration"]
             )
         )
@@ -129,7 +129,7 @@ def serialize_json(value: PutPlaybackConfigurationRequest) -> dict:
         import capo_mediatailor.types.configuration_aliases_request
 
         out["ConfigurationAliases"] = (
-            capo_mediatailor.types.configuration_aliases_request.serialize_json(
+            capo_mediatailor.types.configuration_aliases_request._serialize_json(
                 value["configuration_aliases"]
             )
         )
@@ -137,20 +137,20 @@ def serialize_json(value: PutPlaybackConfigurationRequest) -> dict:
         import capo_mediatailor.types.dash_configuration_for_put
 
         out["DashConfiguration"] = (
-            capo_mediatailor.types.dash_configuration_for_put.serialize_json(
+            capo_mediatailor.types.dash_configuration_for_put._serialize_json(
                 value["dash_configuration"]
             )
         )
     import capo_mediatailor.types.insertion_mode
 
-    out["InsertionMode"] = capo_mediatailor.types.insertion_mode.serialize_json(
+    out["InsertionMode"] = capo_mediatailor.types.insertion_mode._serialize_json(
         value.get("insertion_mode", "STITCHED_ONLY")
     )
     if "live_pre_roll_configuration" in value:
         import capo_mediatailor.types.live_pre_roll_configuration
 
         out["LivePreRollConfiguration"] = (
-            capo_mediatailor.types.live_pre_roll_configuration.serialize_json(
+            capo_mediatailor.types.live_pre_roll_configuration._serialize_json(
                 value["live_pre_roll_configuration"]
             )
         )
@@ -158,7 +158,7 @@ def serialize_json(value: PutPlaybackConfigurationRequest) -> dict:
         import capo_mediatailor.types.manifest_processing_rules
 
         out["ManifestProcessingRules"] = (
-            capo_mediatailor.types.manifest_processing_rules.serialize_json(
+            capo_mediatailor.types.manifest_processing_rules._serialize_json(
                 value["manifest_processing_rules"]
             )
         )
@@ -172,7 +172,7 @@ def serialize_json(value: PutPlaybackConfigurationRequest) -> dict:
     if "tags" in value:
         import capo_mediatailor.types.__map_of__string
 
-        out["tags"] = capo_mediatailor.types.__map_of__string.serialize_json(
+        out["tags"] = capo_mediatailor.types.__map_of__string._serialize_json(
             value["tags"]
         )
     if "transcode_profile_name" in value:
@@ -183,7 +183,7 @@ def serialize_json(value: PutPlaybackConfigurationRequest) -> dict:
         import capo_mediatailor.types.ad_conditioning_configuration
 
         out["AdConditioningConfiguration"] = (
-            capo_mediatailor.types.ad_conditioning_configuration.serialize_json(
+            capo_mediatailor.types.ad_conditioning_configuration._serialize_json(
                 value["ad_conditioning_configuration"]
             )
         )
@@ -191,7 +191,7 @@ def serialize_json(value: PutPlaybackConfigurationRequest) -> dict:
         import capo_mediatailor.types.ad_decision_server_configuration
 
         out["AdDecisionServerConfiguration"] = (
-            capo_mediatailor.types.ad_decision_server_configuration.serialize_json(
+            capo_mediatailor.types.ad_decision_server_configuration._serialize_json(
                 value["ad_decision_server_configuration"]
             )
         )
@@ -199,21 +199,23 @@ def serialize_json(value: PutPlaybackConfigurationRequest) -> dict:
         import capo_mediatailor.types.yield_optimization_configuration
 
         out["YieldOptimizationConfiguration"] = (
-            capo_mediatailor.types.yield_optimization_configuration.serialize_json(
+            capo_mediatailor.types.yield_optimization_configuration._serialize_json(
                 value["yield_optimization_configuration"]
             )
         )
     if "function_mapping" in value:
         import capo_mediatailor.types.function_mapping
 
-        out["FunctionMapping"] = capo_mediatailor.types.function_mapping.serialize_json(
-            value["function_mapping"]
+        out["FunctionMapping"] = (
+            capo_mediatailor.types.function_mapping._serialize_json(
+                value["function_mapping"]
+            )
         )
     if "ads_personalization_timeouts" in value:
         import capo_mediatailor.types.ads_personalization_timeouts
 
         out["AdsPersonalizationTimeouts"] = (
-            capo_mediatailor.types.ads_personalization_timeouts.serialize_json(
+            capo_mediatailor.types.ads_personalization_timeouts._serialize_json(
                 value["ads_personalization_timeouts"]
             )
         )
@@ -221,7 +223,7 @@ def serialize_json(value: PutPlaybackConfigurationRequest) -> dict:
         import capo_mediatailor.types.ads_personalization_concurrency
 
         out["AdsPersonalizationConcurrency"] = (
-            capo_mediatailor.types.ads_personalization_concurrency.serialize_json(
+            capo_mediatailor.types.ads_personalization_concurrency._serialize_json(
                 value["ads_personalization_concurrency"]
             )
         )
@@ -229,7 +231,7 @@ def serialize_json(value: PutPlaybackConfigurationRequest) -> dict:
         import capo_mediatailor.types.beaconing_configuration
 
         out["BeaconingConfiguration"] = (
-            capo_mediatailor.types.beaconing_configuration.serialize_json(
+            capo_mediatailor.types.beaconing_configuration._serialize_json(
                 value["beaconing_configuration"]
             )
         )

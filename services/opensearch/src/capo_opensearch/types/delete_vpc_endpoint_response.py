@@ -18,13 +18,13 @@ class DeleteVpcEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteVpcEndpointResponse:
+def _deserialize_json(data: dict) -> DeleteVpcEndpointResponse:
     out: DeleteVpcEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("VpcEndpointSummary") is not None:
         import capo_opensearch.types.vpc_endpoint_summary
 
         out["vpc_endpoint_summary"] = (
-            capo_opensearch.types.vpc_endpoint_summary.deserialize_json(
+            capo_opensearch.types.vpc_endpoint_summary._deserialize_json(
                 data["VpcEndpointSummary"]
             )
         )

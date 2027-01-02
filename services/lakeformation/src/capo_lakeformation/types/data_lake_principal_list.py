@@ -11,21 +11,21 @@ DataLakePrincipalList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLakePrincipalList) -> list:
+def _serialize_json(value: DataLakePrincipalList) -> list:
     import capo_lakeformation.types.data_lake_principal
 
     out: list = []
     for item in value:
-        out.append(capo_lakeformation.types.data_lake_principal.serialize_json(item))
+        out.append(capo_lakeformation.types.data_lake_principal._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> DataLakePrincipalList:
+def _deserialize_json(data: list) -> DataLakePrincipalList:
     import capo_lakeformation.types.data_lake_principal
 
     out: DataLakePrincipalList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lakeformation.types.data_lake_principal.deserialize_json(item))
+        out.append(capo_lakeformation.types.data_lake_principal._deserialize_json(item))
     return out

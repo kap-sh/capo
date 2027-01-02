@@ -98,7 +98,7 @@ class Command(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Command:
+def _deserialize_aws_json_1_1(data: dict) -> Command:
     out: Command = {}  # type: ignore[typeddict-item]
     if data.get("CommandId") is not None:
         out["command_id"] = data["CommandId"]
@@ -111,37 +111,37 @@ def deserialize_aws_json_1_1(data: dict) -> Command:
     if data.get("ExpiresAfter") is not None:
         import capo_ssm.types.date_time
 
-        out["expires_after"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["expires_after"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["ExpiresAfter"]
         )
     if data.get("Parameters") is not None:
         import capo_ssm.types.parameters
 
-        out["parameters"] = capo_ssm.types.parameters.deserialize_aws_json_1_1(
+        out["parameters"] = capo_ssm.types.parameters._deserialize_aws_json_1_1(
             data["Parameters"]
         )
     if data.get("InstanceIds") is not None:
         import capo_ssm.types.instance_id_list
 
-        out["instance_ids"] = capo_ssm.types.instance_id_list.deserialize_aws_json_1_1(
+        out["instance_ids"] = capo_ssm.types.instance_id_list._deserialize_aws_json_1_1(
             data["InstanceIds"]
         )
     if data.get("Targets") is not None:
         import capo_ssm.types.targets
 
-        out["targets"] = capo_ssm.types.targets.deserialize_aws_json_1_1(
+        out["targets"] = capo_ssm.types.targets._deserialize_aws_json_1_1(
             data["Targets"]
         )
     if data.get("RequestedDateTime") is not None:
         import capo_ssm.types.date_time
 
-        out["requested_date_time"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["requested_date_time"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["RequestedDateTime"]
         )
     if data.get("Status") is not None:
         import capo_ssm.types.command_status
 
-        out["status"] = capo_ssm.types.command_status.deserialize_aws_json_1_1(
+        out["status"] = capo_ssm.types.command_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("StatusDetails") is not None:
@@ -178,7 +178,7 @@ def deserialize_aws_json_1_1(data: dict) -> Command:
         import capo_ssm.types.notification_config
 
         out["notification_config"] = (
-            capo_ssm.types.notification_config.deserialize_aws_json_1_1(
+            capo_ssm.types.notification_config._deserialize_aws_json_1_1(
                 data["NotificationConfig"]
             )
         )
@@ -186,7 +186,7 @@ def deserialize_aws_json_1_1(data: dict) -> Command:
         import capo_ssm.types.cloud_watch_output_config
 
         out["cloud_watch_output_config"] = (
-            capo_ssm.types.cloud_watch_output_config.deserialize_aws_json_1_1(
+            capo_ssm.types.cloud_watch_output_config._deserialize_aws_json_1_1(
                 data["CloudWatchOutputConfig"]
             )
         )
@@ -196,7 +196,7 @@ def deserialize_aws_json_1_1(data: dict) -> Command:
         import capo_ssm.types.alarm_configuration
 
         out["alarm_configuration"] = (
-            capo_ssm.types.alarm_configuration.deserialize_aws_json_1_1(
+            capo_ssm.types.alarm_configuration._deserialize_aws_json_1_1(
                 data["AlarmConfiguration"]
             )
         )
@@ -204,14 +204,14 @@ def deserialize_aws_json_1_1(data: dict) -> Command:
         import capo_ssm.types.alarm_state_information_list
 
         out["triggered_alarms"] = (
-            capo_ssm.types.alarm_state_information_list.deserialize_aws_json_1_1(
+            capo_ssm.types.alarm_state_information_list._deserialize_aws_json_1_1(
                 data["TriggeredAlarms"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Command) -> dict[str, Any]:
+def _redact_sensitive(value: Command) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:
         out["parameters"] = "*** Sensitive Data Redacted ***"

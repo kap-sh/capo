@@ -11,7 +11,7 @@ IntermediateTableVersionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IntermediateTableVersionSummaryList:
+def _deserialize_json(data: list) -> IntermediateTableVersionSummaryList:
     import capo_cleanrooms.types.intermediate_table_version_summary
 
     out: IntermediateTableVersionSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> IntermediateTableVersionSummaryList:
         if item is None:
             continue
         out.append(
-            capo_cleanrooms.types.intermediate_table_version_summary.deserialize_json(
+            capo_cleanrooms.types.intermediate_table_version_summary._deserialize_json(
                 item
             )
         )

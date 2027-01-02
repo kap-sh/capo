@@ -16,13 +16,13 @@ class CreateStorageConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateStorageConfigurationResponse:
+def _deserialize_json(data: dict) -> CreateStorageConfigurationResponse:
     out: CreateStorageConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("storageConfiguration") is not None:
         import capo_ivs_realtime.types.storage_configuration
 
         out["storage_configuration"] = (
-            capo_ivs_realtime.types.storage_configuration.deserialize_json(
+            capo_ivs_realtime.types.storage_configuration._deserialize_json(
                 data["storageConfiguration"]
             )
         )

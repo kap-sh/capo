@@ -16,13 +16,13 @@ class ListGroupCertificateAuthoritiesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListGroupCertificateAuthoritiesResponse:
+def _deserialize_json(data: dict) -> ListGroupCertificateAuthoritiesResponse:
     out: ListGroupCertificateAuthoritiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("GroupCertificateAuthorities") is not None:
         import capo_greengrass.types.__list_of_group_certificate_authority_properties
 
         out["group_certificate_authorities"] = (
-            capo_greengrass.types.__list_of_group_certificate_authority_properties.deserialize_json(
+            capo_greengrass.types.__list_of_group_certificate_authority_properties._deserialize_json(
                 data["GroupCertificateAuthorities"]
             )
         )

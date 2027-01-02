@@ -14,9 +14,9 @@ ManagedNoteTemplate: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedNoteTemplate) -> str:
+def _serialize_json(value: ManagedNoteTemplate) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ManagedNoteTemplate:
+def _deserialize_json(data: str) -> ManagedNoteTemplate:
     return cast(ManagedNoteTemplate, data)

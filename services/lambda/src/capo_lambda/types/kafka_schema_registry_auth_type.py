@@ -11,9 +11,9 @@ KafkaSchemaRegistryAuthType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KafkaSchemaRegistryAuthType) -> str:
+def _serialize_json(value: KafkaSchemaRegistryAuthType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> KafkaSchemaRegistryAuthType:
+def _deserialize_json(data: str) -> KafkaSchemaRegistryAuthType:
     return cast(KafkaSchemaRegistryAuthType, data)

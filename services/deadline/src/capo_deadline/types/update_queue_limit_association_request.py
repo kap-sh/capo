@@ -23,12 +23,12 @@ class UpdateQueueLimitAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateQueueLimitAssociationRequest) -> dict:
+def _serialize_json(value: UpdateQueueLimitAssociationRequest) -> dict:
     out: dict = {}
     import capo_deadline.types.update_queue_limit_association_status
 
     out["status"] = (
-        capo_deadline.types.update_queue_limit_association_status.serialize_json(
+        capo_deadline.types.update_queue_limit_association_status._serialize_json(
             value["status"]
         )
     )

@@ -40,12 +40,12 @@ SubscribedPrincipal: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SubscribedPrincipal:
+def _deserialize_json(data: dict) -> SubscribedPrincipal:
     if data.get("project") is not None:
         import capo_datazone.types.subscribed_project
 
         return {
-            "project": capo_datazone.types.subscribed_project.deserialize_json(
+            "project": capo_datazone.types.subscribed_project._deserialize_json(
                 data["project"]
             )
         }
@@ -53,13 +53,13 @@ def deserialize_json(data: dict) -> SubscribedPrincipal:
         import capo_datazone.types.subscribed_user
 
         return {
-            "user": capo_datazone.types.subscribed_user.deserialize_json(data["user"])
+            "user": capo_datazone.types.subscribed_user._deserialize_json(data["user"])
         }
     elif data.get("group") is not None:
         import capo_datazone.types.subscribed_group
 
         return {
-            "group": capo_datazone.types.subscribed_group.deserialize_json(
+            "group": capo_datazone.types.subscribed_group._deserialize_json(
                 data["group"]
             )
         }
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> SubscribedPrincipal:
         import capo_datazone.types.subscribed_iam_principal
 
         return {
-            "iam": capo_datazone.types.subscribed_iam_principal.deserialize_json(
+            "iam": capo_datazone.types.subscribed_iam_principal._deserialize_json(
                 data["iam"]
             )
         }
@@ -80,24 +80,24 @@ def deserialize_json(data: dict) -> SubscribedPrincipal:
         raise DeserializationError("SubscribedPrincipal: no recognized variant key")
 
 
-def redact_sensitive(value: SubscribedPrincipal) -> dict[str, Any]:
+def _redact_sensitive(value: SubscribedPrincipal) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "project" in value:
         import capo_datazone.types.subscribed_project
 
-        out["project"] = capo_datazone.types.subscribed_project.redact_sensitive(
+        out["project"] = capo_datazone.types.subscribed_project._redact_sensitive(
             value["project"]
         )
     if "user" in value:
         import capo_datazone.types.subscribed_user
 
-        out["user"] = capo_datazone.types.subscribed_user.redact_sensitive(
+        out["user"] = capo_datazone.types.subscribed_user._redact_sensitive(
             value["user"]
         )
     if "group" in value:
         import capo_datazone.types.subscribed_group
 
-        out["group"] = capo_datazone.types.subscribed_group.redact_sensitive(
+        out["group"] = capo_datazone.types.subscribed_group._redact_sensitive(
             value["group"]
         )
     return out

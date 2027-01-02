@@ -23,7 +23,7 @@ class UpdateAvailabilityZoneChangeProtectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> UpdateAvailabilityZoneChangeProtectionResponse:
     out: UpdateAvailabilityZoneChangeProtectionResponse = {}  # type: ignore[typeddict-item]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_0(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateAvailabilityZoneChangeProtectionResponse:
+def _deserialize_cbor(data: dict) -> UpdateAvailabilityZoneChangeProtectionResponse:
     out: UpdateAvailabilityZoneChangeProtectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpdateToken") is not None:
         out["update_token"] = data["UpdateToken"]

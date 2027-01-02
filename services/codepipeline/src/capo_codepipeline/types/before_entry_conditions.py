@@ -14,23 +14,23 @@ class BeforeEntryConditions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BeforeEntryConditions) -> dict:
+def _serialize_aws_json_1_1(value: BeforeEntryConditions) -> dict:
     out: dict = {}
     import capo_codepipeline.types.condition_list
 
-    out["conditions"] = capo_codepipeline.types.condition_list.serialize_aws_json_1_1(
+    out["conditions"] = capo_codepipeline.types.condition_list._serialize_aws_json_1_1(
         value["conditions"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BeforeEntryConditions:
+def _deserialize_aws_json_1_1(data: dict) -> BeforeEntryConditions:
     out: BeforeEntryConditions = {}  # type: ignore[typeddict-item]
     if data.get("conditions") is not None:
         import capo_codepipeline.types.condition_list
 
         out["conditions"] = (
-            capo_codepipeline.types.condition_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.condition_list._deserialize_aws_json_1_1(
                 data["conditions"]
             )
         )
@@ -40,22 +40,22 @@ def deserialize_aws_json_1_1(data: dict) -> BeforeEntryConditions:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BeforeEntryConditions) -> dict:
+def _serialize_cbor(value: BeforeEntryConditions) -> dict:
     out: dict = {}
     import capo_codepipeline.types.condition_list
 
-    out["conditions"] = capo_codepipeline.types.condition_list.serialize_cbor(
+    out["conditions"] = capo_codepipeline.types.condition_list._serialize_cbor(
         value["conditions"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> BeforeEntryConditions:
+def _deserialize_cbor(data: dict) -> BeforeEntryConditions:
     out: BeforeEntryConditions = {}  # type: ignore[typeddict-item]
     if data.get("conditions") is not None:
         import capo_codepipeline.types.condition_list
 
-        out["conditions"] = capo_codepipeline.types.condition_list.deserialize_cbor(
+        out["conditions"] = capo_codepipeline.types.condition_list._deserialize_cbor(
             data["conditions"]
         )
     else:

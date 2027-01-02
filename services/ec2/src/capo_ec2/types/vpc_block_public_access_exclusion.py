@@ -50,7 +50,7 @@ class VpcBlockPublicAccessExclusion(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VpcBlockPublicAccessExclusion:
+def _deserialize_ec2_query(el: Element) -> VpcBlockPublicAccessExclusion:
     out: VpcBlockPublicAccessExclusion = {}  # type: ignore[typeddict-item]
     child_exclusion_id = el.find("exclusionId")
     if child_exclusion_id is not None:
@@ -60,7 +60,7 @@ def deserialize_ec2_query(el: Element) -> VpcBlockPublicAccessExclusion:
         import capo_ec2.types.internet_gateway_exclusion_mode
 
         out["internet_gateway_exclusion_mode"] = (
-            capo_ec2.types.internet_gateway_exclusion_mode.deserialize_ec2_query(
+            capo_ec2.types.internet_gateway_exclusion_mode._deserialize_ec2_query(
                 child_internet_gateway_exclusion_mode
             )
         )
@@ -72,7 +72,7 @@ def deserialize_ec2_query(el: Element) -> VpcBlockPublicAccessExclusion:
         import capo_ec2.types.vpc_block_public_access_exclusion_state
 
         out["state"] = (
-            capo_ec2.types.vpc_block_public_access_exclusion_state.deserialize_ec2_query(
+            capo_ec2.types.vpc_block_public_access_exclusion_state._deserialize_ec2_query(
                 child_state
             )
         )
@@ -84,7 +84,7 @@ def deserialize_ec2_query(el: Element) -> VpcBlockPublicAccessExclusion:
         import capo_ec2.types.millisecond_date_time
 
         out["creation_timestamp"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_creation_timestamp
             )
         )
@@ -93,7 +93,7 @@ def deserialize_ec2_query(el: Element) -> VpcBlockPublicAccessExclusion:
         import capo_ec2.types.millisecond_date_time
 
         out["last_update_timestamp"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_last_update_timestamp
             )
         )
@@ -102,7 +102,7 @@ def deserialize_ec2_query(el: Element) -> VpcBlockPublicAccessExclusion:
         import capo_ec2.types.millisecond_date_time
 
         out["deletion_timestamp"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_deletion_timestamp
             )
         )
@@ -110,5 +110,5 @@ def deserialize_ec2_query(el: Element) -> VpcBlockPublicAccessExclusion:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

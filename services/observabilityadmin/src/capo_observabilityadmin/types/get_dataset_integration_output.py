@@ -22,7 +22,7 @@ class GetDatasetIntegrationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDatasetIntegrationOutput:
+def _deserialize_json(data: dict) -> GetDatasetIntegrationOutput:
     out: GetDatasetIntegrationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> GetDatasetIntegrationOutput:
         import capo_observabilityadmin.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_observabilityadmin.types._prelude.timestamp.deserialize_json(
+            capo_observabilityadmin.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> GetDatasetIntegrationOutput:
         import capo_observabilityadmin.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_observabilityadmin.types._prelude.timestamp.deserialize_json(
+            capo_observabilityadmin.types._prelude.timestamp._deserialize_json(
                 data["UpdatedAt"]
             )
         )

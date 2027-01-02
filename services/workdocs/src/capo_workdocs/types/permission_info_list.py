@@ -11,12 +11,12 @@ PermissionInfoList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PermissionInfoList:
+def _deserialize_json(data: list) -> PermissionInfoList:
     import capo_workdocs.types.permission_info
 
     out: PermissionInfoList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_workdocs.types.permission_info.deserialize_json(item))
+        out.append(capo_workdocs.types.permission_info._deserialize_json(item))
     return out

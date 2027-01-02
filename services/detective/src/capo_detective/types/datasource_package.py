@@ -10,9 +10,9 @@ DatasourcePackage: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatasourcePackage) -> str:
+def _serialize_json(value: DatasourcePackage) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DatasourcePackage:
+def _deserialize_json(data: str) -> DatasourcePackage:
     return cast(DatasourcePackage, data)

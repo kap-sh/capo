@@ -23,7 +23,7 @@ class InvocationStepSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvocationStepSummary:
+def _deserialize_json(data: dict) -> InvocationStepSummary:
     out: InvocationStepSummary = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:
         out["session_id"] = data["sessionId"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> InvocationStepSummary:
         import capo_bedrock_agent_runtime.types.date_timestamp
 
         out["invocation_step_time"] = (
-            capo_bedrock_agent_runtime.types.date_timestamp.deserialize_json(
+            capo_bedrock_agent_runtime.types.date_timestamp._deserialize_json(
                 data["invocationStepTime"]
             )
         )

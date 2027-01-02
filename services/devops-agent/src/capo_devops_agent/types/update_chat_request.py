@@ -28,7 +28,7 @@ class UpdateChatRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateChatRequest) -> dict:
+def _serialize_json(value: UpdateChatRequest) -> dict:
     out: dict = {}
     if "summary" in value:
         out["summary"] = value["summary"]
@@ -36,7 +36,7 @@ def serialize_json(value: UpdateChatRequest) -> dict:
         import capo_devops_agent.types.chat_archive_status
 
         out["archiveStatus"] = (
-            capo_devops_agent.types.chat_archive_status.serialize_json(
+            capo_devops_agent.types.chat_archive_status._serialize_json(
                 value["archive_status"]
             )
         )

@@ -8,6 +8,6 @@ class DeleteAlarmModelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteAlarmModelResponse:
+def _deserialize_json(data: dict) -> DeleteAlarmModelResponse:
     out: DeleteAlarmModelResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -93,7 +93,7 @@ class CaseRule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCaseRule")
         )
         input_: capo_connectcases.types.create_case_rule_request.CreateCaseRuleRequest = {
@@ -164,7 +164,7 @@ class CaseRule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCaseRule")
         )
         input_: capo_connectcases.types.update_case_rule_request.UpdateCaseRuleRequest = {
@@ -228,7 +228,7 @@ class CaseRule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCaseRule")
         )
         input_: capo_connectcases.types.delete_case_rule_request.DeleteCaseRuleRequest = {
@@ -284,7 +284,7 @@ class CaseRule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCaseRules")
         )
         input_: capo_connectcases.types.list_case_rules_request.ListCaseRulesRequest = {
@@ -341,7 +341,7 @@ class CaseRule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchGetCaseRule")
         )
         input_: capo_connectcases.types.batch_get_case_rule_request.BatchGetCaseRuleRequest = {
@@ -407,7 +407,7 @@ class AsyncCaseRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCaseRule")
         )
         input_: capo_connectcases.types.create_case_rule_request.CreateCaseRuleRequest = {
@@ -479,7 +479,7 @@ class AsyncCaseRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCaseRule")
         )
         input_: capo_connectcases.types.update_case_rule_request.UpdateCaseRuleRequest = {
@@ -544,7 +544,7 @@ class AsyncCaseRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCaseRule")
         )
         input_: capo_connectcases.types.delete_case_rule_request.DeleteCaseRuleRequest = {
@@ -601,7 +601,7 @@ class AsyncCaseRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCaseRules")
         )
         input_: capo_connectcases.types.list_case_rules_request.ListCaseRulesRequest = {
@@ -659,7 +659,7 @@ class AsyncCaseRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchGetCaseRule")
         )
         input_: capo_connectcases.types.batch_get_case_rule_request.BatchGetCaseRuleRequest = {

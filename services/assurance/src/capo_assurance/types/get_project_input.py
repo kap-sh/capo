@@ -17,7 +17,7 @@ class GetProjectInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetProjectInput) -> dict:
+def _serialize_cbor(value: GetProjectInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     out["project"] = value["project"]

@@ -11,7 +11,7 @@ DelegatedAdministrators: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DelegatedAdministrators:
+def _deserialize_aws_json_1_1(data: list) -> DelegatedAdministrators:
     import capo_organizations.types.delegated_administrator
 
     out: DelegatedAdministrators = []
@@ -19,17 +19,17 @@ def deserialize_aws_json_1_1(data: list) -> DelegatedAdministrators:
         if item is None:
             continue
         out.append(
-            capo_organizations.types.delegated_administrator.deserialize_aws_json_1_1(
+            capo_organizations.types.delegated_administrator._deserialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: DelegatedAdministrators) -> list[Any]:
+def _redact_sensitive(value: DelegatedAdministrators) -> list[Any]:
     import capo_organizations.types.delegated_administrator
 
     return [
-        capo_organizations.types.delegated_administrator.redact_sensitive(item)
+        capo_organizations.types.delegated_administrator._redact_sensitive(item)
         for item in value
     ]

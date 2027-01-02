@@ -56,7 +56,7 @@ class Scan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Scan:
+def _deserialize_json(data: dict) -> Scan:
     out: Scan = {}  # type: ignore[typeddict-item]
     if data.get("detectorId") is not None:
         out["detector_id"] = data["detectorId"]
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> Scan:
     if data.get("scanStatus") is not None:
         import capo_guardduty.types.scan_status
 
-        out["scan_status"] = capo_guardduty.types.scan_status.deserialize_json(
+        out["scan_status"] = capo_guardduty.types.scan_status._deserialize_json(
             data["scanStatus"]
         )
     if data.get("failureReason") is not None:
@@ -75,26 +75,26 @@ def deserialize_json(data: dict) -> Scan:
     if data.get("scanStartTime") is not None:
         import capo_guardduty.types.timestamp
 
-        out["scan_start_time"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["scan_start_time"] = capo_guardduty.types.timestamp._deserialize_json(
             data["scanStartTime"]
         )
     if data.get("scanEndTime") is not None:
         import capo_guardduty.types.timestamp
 
-        out["scan_end_time"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["scan_end_time"] = capo_guardduty.types.timestamp._deserialize_json(
             data["scanEndTime"]
         )
     if data.get("triggerDetails") is not None:
         import capo_guardduty.types.trigger_details
 
-        out["trigger_details"] = capo_guardduty.types.trigger_details.deserialize_json(
+        out["trigger_details"] = capo_guardduty.types.trigger_details._deserialize_json(
             data["triggerDetails"]
         )
     if data.get("resourceDetails") is not None:
         import capo_guardduty.types.resource_details
 
         out["resource_details"] = (
-            capo_guardduty.types.resource_details.deserialize_json(
+            capo_guardduty.types.resource_details._deserialize_json(
                 data["resourceDetails"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> Scan:
         import capo_guardduty.types.scan_result_details
 
         out["scan_result_details"] = (
-            capo_guardduty.types.scan_result_details.deserialize_json(
+            capo_guardduty.types.scan_result_details._deserialize_json(
                 data["scanResultDetails"]
             )
         )
@@ -115,13 +115,13 @@ def deserialize_json(data: dict) -> Scan:
     if data.get("attachedVolumes") is not None:
         import capo_guardduty.types.volume_details
 
-        out["attached_volumes"] = capo_guardduty.types.volume_details.deserialize_json(
+        out["attached_volumes"] = capo_guardduty.types.volume_details._deserialize_json(
             data["attachedVolumes"]
         )
     if data.get("scanType") is not None:
         import capo_guardduty.types.scan_type
 
-        out["scan_type"] = capo_guardduty.types.scan_type.deserialize_json(
+        out["scan_type"] = capo_guardduty.types.scan_type._deserialize_json(
             data["scanType"]
         )
     return out

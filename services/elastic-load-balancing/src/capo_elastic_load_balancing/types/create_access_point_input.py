@@ -40,32 +40,32 @@ class CreateAccessPointInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateAccessPointInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}LoadBalancerName", str(value["load_balancer_name"])))
     import capo_elastic_load_balancing.types.listeners
 
-    capo_elastic_load_balancing.types.listeners.serialize_query(
+    capo_elastic_load_balancing.types.listeners._serialize_query(
         value["listeners"], pairs, f"{key_prefix}Listeners"
     )
     if "availability_zones" in value:
         import capo_elastic_load_balancing.types.availability_zones
 
-        capo_elastic_load_balancing.types.availability_zones.serialize_query(
+        capo_elastic_load_balancing.types.availability_zones._serialize_query(
             value["availability_zones"], pairs, f"{key_prefix}AvailabilityZones"
         )
     if "subnets" in value:
         import capo_elastic_load_balancing.types.subnets
 
-        capo_elastic_load_balancing.types.subnets.serialize_query(
+        capo_elastic_load_balancing.types.subnets._serialize_query(
             value["subnets"], pairs, f"{key_prefix}Subnets"
         )
     if "security_groups" in value:
         import capo_elastic_load_balancing.types.security_groups
 
-        capo_elastic_load_balancing.types.security_groups.serialize_query(
+        capo_elastic_load_balancing.types.security_groups._serialize_query(
             value["security_groups"], pairs, f"{key_prefix}SecurityGroups"
         )
     if "scheme" in value:
@@ -73,6 +73,6 @@ def serialize_query(
     if "tags" in value:
         import capo_elastic_load_balancing.types.tag_list
 
-        capo_elastic_load_balancing.types.tag_list.serialize_query(
+        capo_elastic_load_balancing.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )

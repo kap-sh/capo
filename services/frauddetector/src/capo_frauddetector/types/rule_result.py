@@ -17,7 +17,7 @@ class RuleResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RuleResult:
+def _deserialize_aws_json_1_1(data: dict) -> RuleResult:
     out: RuleResult = {}  # type: ignore[typeddict-item]
     if data.get("ruleId") is not None:
         out["rule_id"] = data["ruleId"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(data: dict) -> RuleResult:
         import capo_frauddetector.types.list_of_strings
 
         out["outcomes"] = (
-            capo_frauddetector.types.list_of_strings.deserialize_aws_json_1_1(
+            capo_frauddetector.types.list_of_strings._deserialize_aws_json_1_1(
                 data["outcomes"]
             )
         )

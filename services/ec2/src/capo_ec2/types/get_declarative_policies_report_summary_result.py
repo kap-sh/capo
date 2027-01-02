@@ -37,7 +37,7 @@ class GetDeclarativePoliciesReportSummaryResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetDeclarativePoliciesReportSummaryResult:
+def _deserialize_ec2_query(el: Element) -> GetDeclarativePoliciesReportSummaryResult:
     out: GetDeclarativePoliciesReportSummaryResult = {}  # type: ignore[typeddict-item]
     child_report_id = el.find("reportId")
     if child_report_id is not None:
@@ -55,14 +55,14 @@ def deserialize_ec2_query(el: Element) -> GetDeclarativePoliciesReportSummaryRes
     if child_start_time is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["start_time"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+        out["start_time"] = capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
             child_start_time
         )
     child_end_time = el.find("endTime")
     if child_end_time is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["end_time"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+        out["end_time"] = capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
             child_end_time
         )
     child_number_of_accounts = el.find("numberOfAccounts")
@@ -78,7 +78,7 @@ def deserialize_ec2_query(el: Element) -> GetDeclarativePoliciesReportSummaryRes
         import capo_ec2.types.attribute_summary_list
 
         out["attribute_summaries"] = (
-            capo_ec2.types.attribute_summary_list.deserialize_ec2_query(
+            capo_ec2.types.attribute_summary_list._deserialize_ec2_query(
                 child_attribute_summaries
             )
         )

@@ -9,9 +9,9 @@ UserContextPolicy: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserContextPolicy) -> str:
+def _serialize_aws_json_1_1(value: UserContextPolicy) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> UserContextPolicy:
+def _deserialize_aws_json_1_1(data: str) -> UserContextPolicy:
     return cast(UserContextPolicy, data)

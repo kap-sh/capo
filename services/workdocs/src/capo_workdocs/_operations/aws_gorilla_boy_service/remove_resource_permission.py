@@ -33,19 +33,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "FailedDependencyException":
-            raise capo_workdocs.errors.failed_dependency_exception.FailedDependencyException.from_json(
+            raise capo_workdocs.errors.failed_dependency_exception.FailedDependencyException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_workdocs.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_workdocs.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case "UnauthorizedOperationException":
-            raise capo_workdocs.errors.unauthorized_operation_exception.UnauthorizedOperationException.from_json(
+            raise capo_workdocs.errors.unauthorized_operation_exception.UnauthorizedOperationException._from_json(
                 data, message, response=response
             )
         case "UnauthorizedResourceAccessException":
-            raise capo_workdocs.errors.unauthorized_resource_access_exception.UnauthorizedResourceAccessException.from_json(
+            raise capo_workdocs.errors.unauthorized_resource_access_exception.UnauthorizedResourceAccessException._from_json(
                 data, message, response=response
             )
         case _:
@@ -105,7 +105,7 @@ def build_request(
         params.append(
             (
                 "type",
-                capo_workdocs.types.principal_type.serialize_json(
+                capo_workdocs.types.principal_type._serialize_json(
                     input_["principal_type"]
                 ),
             )

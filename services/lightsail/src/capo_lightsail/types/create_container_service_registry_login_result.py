@@ -16,20 +16,20 @@ class CreateContainerServiceRegistryLoginResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateContainerServiceRegistryLoginResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateContainerServiceRegistryLoginResult:
     out: CreateContainerServiceRegistryLoginResult = {}  # type: ignore[typeddict-item]
     if data.get("registryLogin") is not None:
         import capo_lightsail.types.container_service_registry_login
 
         out["registry_login"] = (
-            capo_lightsail.types.container_service_registry_login.deserialize_aws_json_1_1(
+            capo_lightsail.types.container_service_registry_login._deserialize_aws_json_1_1(
                 data["registryLogin"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: CreateContainerServiceRegistryLoginResult,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -37,7 +37,7 @@ def redact_sensitive(
         import capo_lightsail.types.container_service_registry_login
 
         out["registry_login"] = (
-            capo_lightsail.types.container_service_registry_login.redact_sensitive(
+            capo_lightsail.types.container_service_registry_login._redact_sensitive(
                 value["registry_login"]
             )
         )

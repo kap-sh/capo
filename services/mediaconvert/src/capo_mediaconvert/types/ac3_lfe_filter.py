@@ -10,9 +10,9 @@ Ac3LfeFilter: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ac3LfeFilter) -> str:
+def _serialize_json(value: Ac3LfeFilter) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Ac3LfeFilter:
+def _deserialize_json(data: str) -> Ac3LfeFilter:
     return cast(Ac3LfeFilter, data)

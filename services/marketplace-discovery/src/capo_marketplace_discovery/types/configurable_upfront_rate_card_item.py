@@ -22,12 +22,12 @@ class ConfigurableUpfrontRateCardItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfigurableUpfrontRateCardItem:
+def _deserialize_json(data: dict) -> ConfigurableUpfrontRateCardItem:
     out: ConfigurableUpfrontRateCardItem = {}  # type: ignore[typeddict-item]
     if data.get("selector") is not None:
         import capo_marketplace_discovery.types.selector
 
-        out["selector"] = capo_marketplace_discovery.types.selector.deserialize_json(
+        out["selector"] = capo_marketplace_discovery.types.selector._deserialize_json(
             data["selector"]
         )
     else:
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> ConfigurableUpfrontRateCardItem:
         import capo_marketplace_discovery.types.constraints
 
         out["constraints"] = (
-            capo_marketplace_discovery.types.constraints.deserialize_json(
+            capo_marketplace_discovery.types.constraints._deserialize_json(
                 data["constraints"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> ConfigurableUpfrontRateCardItem:
         import capo_marketplace_discovery.types.rate_card_list
 
         out["rate_card"] = (
-            capo_marketplace_discovery.types.rate_card_list.deserialize_json(
+            capo_marketplace_discovery.types.rate_card_list._deserialize_json(
                 data["rateCard"]
             )
         )

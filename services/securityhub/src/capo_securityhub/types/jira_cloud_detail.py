@@ -25,7 +25,7 @@ class JiraCloudDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JiraCloudDetail:
+def _deserialize_json(data: dict) -> JiraCloudDetail:
     out: JiraCloudDetail = {}  # type: ignore[typeddict-item]
     if data.get("CloudId") is not None:
         out["cloud_id"] = data["CloudId"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> JiraCloudDetail:
         import capo_securityhub.types.connector_auth_status
 
         out["auth_status"] = (
-            capo_securityhub.types.connector_auth_status.deserialize_json(
+            capo_securityhub.types.connector_auth_status._deserialize_json(
                 data["AuthStatus"]
             )
         )

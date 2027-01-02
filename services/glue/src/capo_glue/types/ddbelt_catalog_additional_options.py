@@ -19,7 +19,7 @@ class DDBELTCatalogAdditionalOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DDBELTCatalogAdditionalOptions) -> dict:
+def _serialize_aws_json_1_1(value: DDBELTCatalogAdditionalOptions) -> dict:
     out: dict = {}
     if "dynamodb_export" in value:
         out["DynamodbExport"] = value["dynamodb_export"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: DDBELTCatalogAdditionalOptions) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DDBELTCatalogAdditionalOptions:
+def _deserialize_aws_json_1_1(data: dict) -> DDBELTCatalogAdditionalOptions:
     out: DDBELTCatalogAdditionalOptions = {}  # type: ignore[typeddict-item]
     if data.get("DynamodbExport") is not None:
         out["dynamodb_export"] = data["DynamodbExport"]

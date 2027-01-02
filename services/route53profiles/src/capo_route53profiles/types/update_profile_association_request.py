@@ -20,7 +20,7 @@ class UpdateProfileAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProfileAssociationRequest) -> dict:
+def _serialize_json(value: UpdateProfileAssociationRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]

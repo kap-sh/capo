@@ -21,14 +21,16 @@ class CreateVpcEndpointConnectionNotificationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateVpcEndpointConnectionNotificationResult:
+def _deserialize_ec2_query(
+    el: Element,
+) -> CreateVpcEndpointConnectionNotificationResult:
     out: CreateVpcEndpointConnectionNotificationResult = {}  # type: ignore[typeddict-item]
     child_connection_notification = el.find("connectionNotification")
     if child_connection_notification is not None:
         import capo_ec2.types.connection_notification
 
         out["connection_notification"] = (
-            capo_ec2.types.connection_notification.deserialize_ec2_query(
+            capo_ec2.types.connection_notification._deserialize_ec2_query(
                 child_connection_notification
             )
         )

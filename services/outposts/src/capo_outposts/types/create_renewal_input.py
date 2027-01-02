@@ -25,16 +25,16 @@ class CreateRenewalInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRenewalInput) -> dict:
+def _serialize_json(value: CreateRenewalInput) -> dict:
     out: dict = {}
     import capo_outposts.types.payment_option
 
-    out["PaymentOption"] = capo_outposts.types.payment_option.serialize_json(
+    out["PaymentOption"] = capo_outposts.types.payment_option._serialize_json(
         value["payment_option"]
     )
     import capo_outposts.types.payment_term
 
-    out["PaymentTerm"] = capo_outposts.types.payment_term.serialize_json(
+    out["PaymentTerm"] = capo_outposts.types.payment_term._serialize_json(
         value["payment_term"]
     )
     out["OutpostIdentifier"] = value["outpost_identifier"]

@@ -20,19 +20,19 @@ class MutationActionSetStateParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MutationActionSetStateParameter) -> dict:
+def _serialize_json(value: MutationActionSetStateParameter) -> dict:
     out: dict = {}
     out["componentName"] = value["component_name"]
     out["property"] = value["property"]
     import capo_amplifyuibuilder.types.component_property
 
-    out["set"] = capo_amplifyuibuilder.types.component_property.serialize_json(
+    out["set"] = capo_amplifyuibuilder.types.component_property._serialize_json(
         value["set"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> MutationActionSetStateParameter:
+def _deserialize_json(data: dict) -> MutationActionSetStateParameter:
     out: MutationActionSetStateParameter = {}  # type: ignore[typeddict-item]
     if data.get("componentName") is not None:
         out["component_name"] = data["componentName"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> MutationActionSetStateParameter:
     if data.get("set") is not None:
         import capo_amplifyuibuilder.types.component_property
 
-        out["set"] = capo_amplifyuibuilder.types.component_property.deserialize_json(
+        out["set"] = capo_amplifyuibuilder.types.component_property._deserialize_json(
             data["set"]
         )
     else:

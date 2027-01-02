@@ -18,7 +18,7 @@ class BatchDeleteAdvancedPromptOptimizationJobError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDeleteAdvancedPromptOptimizationJobError:
+def _deserialize_json(data: dict) -> BatchDeleteAdvancedPromptOptimizationJobError:
     out: BatchDeleteAdvancedPromptOptimizationJobError = {}  # type: ignore[typeddict-item]
     if data.get("jobIdentifier") is not None:
         out["job_identifier"] = data["jobIdentifier"]

@@ -22,17 +22,17 @@ class ExportOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportOptions) -> dict:
+def _serialize_json(value: ExportOptions) -> dict:
     out: dict = {}
     if "types" in value:
         import capo_opensearch.types.string_list
 
-        out["types"] = capo_opensearch.types.string_list.serialize_json(value["types"])
+        out["types"] = capo_opensearch.types.string_list._serialize_json(value["types"])
     if "objects" in value:
         import capo_opensearch.types.saved_object_identifier_list
 
         out["objects"] = (
-            capo_opensearch.types.saved_object_identifier_list.serialize_json(
+            capo_opensearch.types.saved_object_identifier_list._serialize_json(
                 value["objects"]
             )
         )

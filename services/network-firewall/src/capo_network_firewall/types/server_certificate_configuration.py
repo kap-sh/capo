@@ -36,13 +36,13 @@ class ServerCertificateConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ServerCertificateConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: ServerCertificateConfiguration) -> dict:
     out: dict = {}
     if "server_certificates" in value:
         import capo_network_firewall.types.server_certificates
 
         out["ServerCertificates"] = (
-            capo_network_firewall.types.server_certificates.serialize_aws_json_1_0(
+            capo_network_firewall.types.server_certificates._serialize_aws_json_1_0(
                 value["server_certificates"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_0(value: ServerCertificateConfiguration) -> dict:
         import capo_network_firewall.types.server_certificate_scopes
 
         out["Scopes"] = (
-            capo_network_firewall.types.server_certificate_scopes.serialize_aws_json_1_0(
+            capo_network_firewall.types.server_certificate_scopes._serialize_aws_json_1_0(
                 value["scopes"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_0(value: ServerCertificateConfiguration) -> dict:
         import capo_network_firewall.types.check_certificate_revocation_status_actions
 
         out["CheckCertificateRevocationStatus"] = (
-            capo_network_firewall.types.check_certificate_revocation_status_actions.serialize_aws_json_1_0(
+            capo_network_firewall.types.check_certificate_revocation_status_actions._serialize_aws_json_1_0(
                 value["check_certificate_revocation_status"]
             )
         )
@@ -68,20 +68,20 @@ def serialize_aws_json_1_0(value: ServerCertificateConfiguration) -> dict:
         import capo_network_firewall.types.decryption_action
 
         out["DefaultDecryptionBehavior"] = (
-            capo_network_firewall.types.decryption_action.serialize_aws_json_1_0(
+            capo_network_firewall.types.decryption_action._serialize_aws_json_1_0(
                 value["default_decryption_behavior"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ServerCertificateConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> ServerCertificateConfiguration:
     out: ServerCertificateConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ServerCertificates") is not None:
         import capo_network_firewall.types.server_certificates
 
         out["server_certificates"] = (
-            capo_network_firewall.types.server_certificates.deserialize_aws_json_1_0(
+            capo_network_firewall.types.server_certificates._deserialize_aws_json_1_0(
                 data["ServerCertificates"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServerCertificateConfiguration:
         import capo_network_firewall.types.server_certificate_scopes
 
         out["scopes"] = (
-            capo_network_firewall.types.server_certificate_scopes.deserialize_aws_json_1_0(
+            capo_network_firewall.types.server_certificate_scopes._deserialize_aws_json_1_0(
                 data["Scopes"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServerCertificateConfiguration:
         import capo_network_firewall.types.check_certificate_revocation_status_actions
 
         out["check_certificate_revocation_status"] = (
-            capo_network_firewall.types.check_certificate_revocation_status_actions.deserialize_aws_json_1_0(
+            capo_network_firewall.types.check_certificate_revocation_status_actions._deserialize_aws_json_1_0(
                 data["CheckCertificateRevocationStatus"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServerCertificateConfiguration:
         import capo_network_firewall.types.decryption_action
 
         out["default_decryption_behavior"] = (
-            capo_network_firewall.types.decryption_action.deserialize_aws_json_1_0(
+            capo_network_firewall.types.decryption_action._deserialize_aws_json_1_0(
                 data["DefaultDecryptionBehavior"]
             )
         )
@@ -115,13 +115,13 @@ def deserialize_aws_json_1_0(data: dict) -> ServerCertificateConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ServerCertificateConfiguration) -> dict:
+def _serialize_cbor(value: ServerCertificateConfiguration) -> dict:
     out: dict = {}
     if "server_certificates" in value:
         import capo_network_firewall.types.server_certificates
 
         out["ServerCertificates"] = (
-            capo_network_firewall.types.server_certificates.serialize_cbor(
+            capo_network_firewall.types.server_certificates._serialize_cbor(
                 value["server_certificates"]
             )
         )
@@ -129,7 +129,7 @@ def serialize_cbor(value: ServerCertificateConfiguration) -> dict:
         import capo_network_firewall.types.server_certificate_scopes
 
         out["Scopes"] = (
-            capo_network_firewall.types.server_certificate_scopes.serialize_cbor(
+            capo_network_firewall.types.server_certificate_scopes._serialize_cbor(
                 value["scopes"]
             )
         )
@@ -139,7 +139,7 @@ def serialize_cbor(value: ServerCertificateConfiguration) -> dict:
         import capo_network_firewall.types.check_certificate_revocation_status_actions
 
         out["CheckCertificateRevocationStatus"] = (
-            capo_network_firewall.types.check_certificate_revocation_status_actions.serialize_cbor(
+            capo_network_firewall.types.check_certificate_revocation_status_actions._serialize_cbor(
                 value["check_certificate_revocation_status"]
             )
         )
@@ -147,20 +147,20 @@ def serialize_cbor(value: ServerCertificateConfiguration) -> dict:
         import capo_network_firewall.types.decryption_action
 
         out["DefaultDecryptionBehavior"] = (
-            capo_network_firewall.types.decryption_action.serialize_cbor(
+            capo_network_firewall.types.decryption_action._serialize_cbor(
                 value["default_decryption_behavior"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ServerCertificateConfiguration:
+def _deserialize_cbor(data: dict) -> ServerCertificateConfiguration:
     out: ServerCertificateConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ServerCertificates") is not None:
         import capo_network_firewall.types.server_certificates
 
         out["server_certificates"] = (
-            capo_network_firewall.types.server_certificates.deserialize_cbor(
+            capo_network_firewall.types.server_certificates._deserialize_cbor(
                 data["ServerCertificates"]
             )
         )
@@ -168,7 +168,7 @@ def deserialize_cbor(data: dict) -> ServerCertificateConfiguration:
         import capo_network_firewall.types.server_certificate_scopes
 
         out["scopes"] = (
-            capo_network_firewall.types.server_certificate_scopes.deserialize_cbor(
+            capo_network_firewall.types.server_certificate_scopes._deserialize_cbor(
                 data["Scopes"]
             )
         )
@@ -178,7 +178,7 @@ def deserialize_cbor(data: dict) -> ServerCertificateConfiguration:
         import capo_network_firewall.types.check_certificate_revocation_status_actions
 
         out["check_certificate_revocation_status"] = (
-            capo_network_firewall.types.check_certificate_revocation_status_actions.deserialize_cbor(
+            capo_network_firewall.types.check_certificate_revocation_status_actions._deserialize_cbor(
                 data["CheckCertificateRevocationStatus"]
             )
         )
@@ -186,7 +186,7 @@ def deserialize_cbor(data: dict) -> ServerCertificateConfiguration:
         import capo_network_firewall.types.decryption_action
 
         out["default_decryption_behavior"] = (
-            capo_network_firewall.types.decryption_action.deserialize_cbor(
+            capo_network_firewall.types.decryption_action._deserialize_cbor(
                 data["DefaultDecryptionBehavior"]
             )
         )

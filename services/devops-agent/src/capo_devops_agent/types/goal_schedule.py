@@ -16,12 +16,12 @@ class GoalSchedule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GoalSchedule:
+def _deserialize_json(data: dict) -> GoalSchedule:
     out: GoalSchedule = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:
         import capo_devops_agent.types.scheduler_state
 
-        out["state"] = capo_devops_agent.types.scheduler_state.deserialize_json(
+        out["state"] = capo_devops_agent.types.scheduler_state._deserialize_json(
             data["state"]
         )
     else:

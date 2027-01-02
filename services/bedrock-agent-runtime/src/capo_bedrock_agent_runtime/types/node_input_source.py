@@ -22,7 +22,7 @@ class NodeInputSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NodeInputSource:
+def _deserialize_json(data: dict) -> NodeInputSource:
     out: NodeInputSource = {}  # type: ignore[typeddict-item]
     if data.get("nodeName") is not None:
         out["node_name"] = data["nodeName"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> NodeInputSource:
     return out
 
 
-def redact_sensitive(value: NodeInputSource) -> dict[str, Any]:
+def _redact_sensitive(value: NodeInputSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expression" in value:
         out["expression"] = "*** Sensitive Data Redacted ***"

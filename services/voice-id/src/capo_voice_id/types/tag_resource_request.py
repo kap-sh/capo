@@ -17,19 +17,19 @@ class TagResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TagResourceRequest) -> dict:
+def _serialize_aws_json_1_0(value: TagResourceRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     import capo_voice_id.types.tag_list
 
-    out["Tags"] = capo_voice_id.types.tag_list.serialize_aws_json_1_0(value["tags"])
+    out["Tags"] = capo_voice_id.types.tag_list._serialize_aws_json_1_0(value["tags"])
     return out
 
 
-def redact_sensitive(value: TagResourceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: TagResourceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_voice_id.types.tag_list
 
-        out["tags"] = capo_voice_id.types.tag_list.redact_sensitive(value["tags"])
+        out["tags"] = capo_voice_id.types.tag_list._redact_sensitive(value["tags"])
     return out

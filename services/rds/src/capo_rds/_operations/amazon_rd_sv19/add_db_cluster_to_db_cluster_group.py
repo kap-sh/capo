@@ -37,23 +37,23 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBClusterGroupMemberQuotaExceeded":
-            raise capo_rds.errors.db_cluster_group_member_quota_exceeded_fault.DBClusterGroupMemberQuotaExceededFault.from_query(
+            raise capo_rds.errors.db_cluster_group_member_quota_exceeded_fault.DBClusterGroupMemberQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterGroupNotFound":
-            raise capo_rds.errors.db_cluster_group_not_found_fault.DBClusterGroupNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_group_not_found_fault.DBClusterGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterNotFoundFault":
-            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBClusterGroupState":
-            raise capo_rds.errors.invalid_db_cluster_group_state_fault.InvalidDBClusterGroupStateFault.from_query(
+            raise capo_rds.errors.invalid_db_cluster_group_state_fault.InvalidDBClusterGroupStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBClusterStateFault":
-            raise capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault.from_query(
+            raise capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -106,7 +106,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "AddDBClusterToDBClusterGroup"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.add_db_cluster_to_db_cluster_group_message.serialize_query(
+    capo_rds.types.add_db_cluster_to_db_cluster_group_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

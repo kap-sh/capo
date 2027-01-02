@@ -28,7 +28,7 @@ class RecipeSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RecipeSummary:
+def _deserialize_aws_json_1_1(data: dict) -> RecipeSummary:
     out: RecipeSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecipeSummary:
         import capo_personalize.types.date
 
         out["creation_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["creationDateTime"]
             )
         )
@@ -48,14 +48,14 @@ def deserialize_aws_json_1_1(data: dict) -> RecipeSummary:
         import capo_personalize.types.date
 
         out["last_updated_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["lastUpdatedDateTime"]
             )
         )
     if data.get("domain") is not None:
         import capo_personalize.types.domain
 
-        out["domain"] = capo_personalize.types.domain.deserialize_aws_json_1_1(
+        out["domain"] = capo_personalize.types.domain._deserialize_aws_json_1_1(
             data["domain"]
         )
     return out

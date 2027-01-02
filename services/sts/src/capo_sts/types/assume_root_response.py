@@ -29,13 +29,13 @@ class AssumeRootResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AssumeRootResponse:
+def _deserialize_query(el: Element) -> AssumeRootResponse:
     out: AssumeRootResponse = {}  # type: ignore[typeddict-item]
     child_credentials = el.find("Credentials")
     if child_credentials is not None:
         import capo_sts.types.credentials
 
-        out["credentials"] = capo_sts.types.credentials.deserialize_query(
+        out["credentials"] = capo_sts.types.credentials._deserialize_query(
             child_credentials
         )
     child_source_identity = el.find("SourceIdentity")
@@ -52,12 +52,12 @@ def deserialize_query(el: Element) -> AssumeRootResponse:
     return out
 
 
-def redact_sensitive(value: AssumeRootResponse) -> dict[str, Any]:
+def _redact_sensitive(value: AssumeRootResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials" in value:
         import capo_sts.types.credentials
 
-        out["credentials"] = capo_sts.types.credentials.redact_sensitive(
+        out["credentials"] = capo_sts.types.credentials._redact_sensitive(
             value["credentials"]
         )
     return out

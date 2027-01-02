@@ -10,9 +10,9 @@ AnalysisMethod: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisMethod) -> str:
+def _serialize_json(value: AnalysisMethod) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AnalysisMethod:
+def _deserialize_json(data: str) -> AnalysisMethod:
     return cast(AnalysisMethod, data)

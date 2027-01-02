@@ -9,12 +9,12 @@ FleetMembers: TypeAlias = list["capo_deadline.types.fleet_member.FleetMember"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FleetMembers:
+def _deserialize_json(data: list) -> FleetMembers:
     import capo_deadline.types.fleet_member
 
     out: FleetMembers = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_deadline.types.fleet_member.deserialize_json(item))
+        out.append(capo_deadline.types.fleet_member._deserialize_json(item))
     return out

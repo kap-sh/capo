@@ -20,21 +20,21 @@ class AssessmentTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssessmentTarget) -> dict:
+def _serialize_json(value: AssessmentTarget) -> dict:
     out: dict = {}
     out["condition"] = value["condition"]
     out["name"] = value["name"]
     import capo_migrationhubstrategy.types.assessment_target_values
 
     out["values"] = (
-        capo_migrationhubstrategy.types.assessment_target_values.serialize_json(
+        capo_migrationhubstrategy.types.assessment_target_values._serialize_json(
             value["values"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AssessmentTarget:
+def _deserialize_json(data: dict) -> AssessmentTarget:
     out: AssessmentTarget = {}  # type: ignore[typeddict-item]
     if data.get("condition") is not None:
         out["condition"] = data["condition"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> AssessmentTarget:
         import capo_migrationhubstrategy.types.assessment_target_values
 
         out["values"] = (
-            capo_migrationhubstrategy.types.assessment_target_values.deserialize_json(
+            capo_migrationhubstrategy.types.assessment_target_values._deserialize_json(
                 data["values"]
             )
         )

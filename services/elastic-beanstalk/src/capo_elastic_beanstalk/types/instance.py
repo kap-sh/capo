@@ -16,7 +16,7 @@ class Instance(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Instance:
+def _deserialize_query(el: Element) -> Instance:
     out: Instance = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:

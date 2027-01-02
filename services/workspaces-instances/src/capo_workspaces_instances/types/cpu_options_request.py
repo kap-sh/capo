@@ -30,13 +30,13 @@ class CpuOptionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CpuOptionsRequest) -> dict:
+def _serialize_aws_json_1_0(value: CpuOptionsRequest) -> dict:
     out: dict = {}
     if "amd_sev_snp" in value:
         import capo_workspaces_instances.types.amd_sev_snp_enum
 
         out["AmdSevSnp"] = (
-            capo_workspaces_instances.types.amd_sev_snp_enum.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.amd_sev_snp_enum._serialize_aws_json_1_0(
                 value["amd_sev_snp"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_0(value: CpuOptionsRequest) -> dict:
         import capo_workspaces_instances.types.nested_virtualization_enum
 
         out["NestedVirtualization"] = (
-            capo_workspaces_instances.types.nested_virtualization_enum.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.nested_virtualization_enum._serialize_aws_json_1_0(
                 value["nested_virtualization"]
             )
         )
@@ -56,13 +56,13 @@ def serialize_aws_json_1_0(value: CpuOptionsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CpuOptionsRequest) -> dict:
+def _serialize_cbor(value: CpuOptionsRequest) -> dict:
     out: dict = {}
     if "amd_sev_snp" in value:
         import capo_workspaces_instances.types.amd_sev_snp_enum
 
         out["AmdSevSnp"] = (
-            capo_workspaces_instances.types.amd_sev_snp_enum.serialize_cbor(
+            capo_workspaces_instances.types.amd_sev_snp_enum._serialize_cbor(
                 value["amd_sev_snp"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_cbor(value: CpuOptionsRequest) -> dict:
         import capo_workspaces_instances.types.nested_virtualization_enum
 
         out["NestedVirtualization"] = (
-            capo_workspaces_instances.types.nested_virtualization_enum.serialize_cbor(
+            capo_workspaces_instances.types.nested_virtualization_enum._serialize_cbor(
                 value["nested_virtualization"]
             )
         )

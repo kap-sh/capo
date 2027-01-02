@@ -20,13 +20,13 @@ class SearchRasterDataCollectionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchRasterDataCollectionInput) -> dict:
+def _serialize_json(value: SearchRasterDataCollectionInput) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     import capo_sagemaker_geospatial.types.raster_data_collection_query_with_band_filter_input
 
     out["RasterDataCollectionQuery"] = (
-        capo_sagemaker_geospatial.types.raster_data_collection_query_with_band_filter_input.serialize_json(
+        capo_sagemaker_geospatial.types.raster_data_collection_query_with_band_filter_input._serialize_json(
             value["raster_data_collection_query"]
         )
     )
@@ -35,13 +35,13 @@ def serialize_json(value: SearchRasterDataCollectionInput) -> dict:
     return out
 
 
-def redact_sensitive(value: SearchRasterDataCollectionInput) -> dict[str, Any]:
+def _redact_sensitive(value: SearchRasterDataCollectionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "raster_data_collection_query" in value:
         import capo_sagemaker_geospatial.types.raster_data_collection_query_with_band_filter_input
 
         out["raster_data_collection_query"] = (
-            capo_sagemaker_geospatial.types.raster_data_collection_query_with_band_filter_input.redact_sensitive(
+            capo_sagemaker_geospatial.types.raster_data_collection_query_with_band_filter_input._redact_sensitive(
                 value["raster_data_collection_query"]
             )
         )

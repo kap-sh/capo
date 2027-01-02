@@ -19,13 +19,13 @@ class DetectPHIResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DetectPHIResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DetectPHIResponse:
     out: DetectPHIResponse = {}  # type: ignore[typeddict-item]
     if data.get("Entities") is not None:
         import capo_comprehendmedical.types.entity_list
 
         out["entities"] = (
-            capo_comprehendmedical.types.entity_list.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.entity_list._deserialize_aws_json_1_1(
                 data["Entities"]
             )
         )
@@ -41,12 +41,12 @@ def deserialize_aws_json_1_1(data: dict) -> DetectPHIResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DetectPHIResponse:
+def _deserialize_cbor(data: dict) -> DetectPHIResponse:
     out: DetectPHIResponse = {}  # type: ignore[typeddict-item]
     if data.get("Entities") is not None:
         import capo_comprehendmedical.types.entity_list
 
-        out["entities"] = capo_comprehendmedical.types.entity_list.deserialize_cbor(
+        out["entities"] = capo_comprehendmedical.types.entity_list._deserialize_cbor(
             data["Entities"]
         )
     else:

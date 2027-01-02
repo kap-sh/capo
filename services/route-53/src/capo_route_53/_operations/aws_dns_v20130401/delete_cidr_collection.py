@@ -46,19 +46,19 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "CidrCollectionInUseException":
-            raise capo_route_53.errors.cidr_collection_in_use_exception.CidrCollectionInUseException.from_xml(
+            raise capo_route_53.errors.cidr_collection_in_use_exception.CidrCollectionInUseException._from_xml(
                 error_el, message, response=response
             )
         case "ConcurrentModification":
-            raise capo_route_53.errors.concurrent_modification.ConcurrentModification.from_xml(
+            raise capo_route_53.errors.concurrent_modification.ConcurrentModification._from_xml(
                 error_el, message, response=response
             )
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchCidrCollectionException":
-            raise capo_route_53.errors.no_such_cidr_collection_exception.NoSuchCidrCollectionException.from_xml(
+            raise capo_route_53.errors.no_such_cidr_collection_exception.NoSuchCidrCollectionException._from_xml(
                 error_el, message, response=response
             )
         case _:

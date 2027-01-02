@@ -29,7 +29,7 @@ class CrossAccountReplicaEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CrossAccountReplicaEntry:
+def _deserialize_aws_json_1_1(data: dict) -> CrossAccountReplicaEntry:
     out: CrossAccountReplicaEntry = {}  # type: ignore[typeddict-item]
     if data.get("ReplicaSecretARN") is not None:
         out["replica_secret_arn"] = data["ReplicaSecretARN"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> CrossAccountReplicaEntry:
         import capo_secrets_manager.types.status_type
 
         out["replication_status"] = (
-            capo_secrets_manager.types.status_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.status_type._deserialize_aws_json_1_1(
                 data["ReplicationStatus"]
             )
         )

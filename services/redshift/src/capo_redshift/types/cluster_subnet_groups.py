@@ -13,19 +13,19 @@ ClusterSubnetGroups: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ClusterSubnetGroups:
+def _deserialize_query(el: Element) -> ClusterSubnetGroups:
     import capo_redshift.types.cluster_subnet_group
 
     out: ClusterSubnetGroups = []
     for child in el.findall("ClusterSubnetGroup"):
-        out.append(capo_redshift.types.cluster_subnet_group.deserialize_query(child))
+        out.append(capo_redshift.types.cluster_subnet_group._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ClusterSubnetGroups:
+def _deserialize_query_flat(parent: Element, tag: str) -> ClusterSubnetGroups:
     import capo_redshift.types.cluster_subnet_group
 
     out: ClusterSubnetGroups = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.cluster_subnet_group.deserialize_query(child))
+        out.append(capo_redshift.types.cluster_subnet_group._deserialize_query(child))
     return out

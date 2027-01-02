@@ -14,12 +14,12 @@ class CreateReceiptFilterRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateReceiptFilterRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     import capo_ses.types.receipt_filter
 
-    capo_ses.types.receipt_filter.serialize_query(
+    capo_ses.types.receipt_filter._serialize_query(
         value["filter"], pairs, f"{key_prefix}Filter"
     )

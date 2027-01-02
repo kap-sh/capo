@@ -9,5 +9,5 @@ DetectorStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DetectorStatus:
+def _deserialize_json(data: str) -> DetectorStatus:
     return cast(DetectorStatus, data)

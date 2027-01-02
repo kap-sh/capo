@@ -11,7 +11,7 @@ TestExecutionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TestExecutionSummaryList:
+def _deserialize_json(data: list) -> TestExecutionSummaryList:
     import capo_lex_models_v2.types.test_execution_summary
 
     out: TestExecutionSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> TestExecutionSummaryList:
         if item is None:
             continue
         out.append(
-            capo_lex_models_v2.types.test_execution_summary.deserialize_json(item)
+            capo_lex_models_v2.types.test_execution_summary._deserialize_json(item)
         )
     return out

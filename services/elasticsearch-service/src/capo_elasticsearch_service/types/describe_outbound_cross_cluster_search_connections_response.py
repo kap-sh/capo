@@ -19,7 +19,7 @@ class DescribeOutboundCrossClusterSearchConnectionsResponse(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> DescribeOutboundCrossClusterSearchConnectionsResponse:
     out: DescribeOutboundCrossClusterSearchConnectionsResponse = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_json(
         import capo_elasticsearch_service.types.outbound_cross_cluster_search_connections
 
         out["cross_cluster_search_connections"] = (
-            capo_elasticsearch_service.types.outbound_cross_cluster_search_connections.deserialize_json(
+            capo_elasticsearch_service.types.outbound_cross_cluster_search_connections._deserialize_json(
                 data["CrossClusterSearchConnections"]
             )
         )

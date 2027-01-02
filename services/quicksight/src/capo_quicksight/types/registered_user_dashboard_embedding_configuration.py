@@ -21,14 +21,14 @@ class RegisteredUserDashboardEmbeddingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisteredUserDashboardEmbeddingConfiguration) -> dict:
+def _serialize_json(value: RegisteredUserDashboardEmbeddingConfiguration) -> dict:
     out: dict = {}
     out["InitialDashboardId"] = value["initial_dashboard_id"]
     if "feature_configurations" in value:
         import capo_quicksight.types.registered_user_dashboard_feature_configurations
 
         out["FeatureConfigurations"] = (
-            capo_quicksight.types.registered_user_dashboard_feature_configurations.serialize_json(
+            capo_quicksight.types.registered_user_dashboard_feature_configurations._serialize_json(
                 value["feature_configurations"]
             )
         )

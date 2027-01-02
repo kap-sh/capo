@@ -14,13 +14,13 @@ class KinesisStreamConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KinesisStreamConfig) -> dict:
+def _serialize_json(value: KinesisStreamConfig) -> dict:
     out: dict = {}
     out["StreamArn"] = value["stream_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> KinesisStreamConfig:
+def _deserialize_json(data: dict) -> KinesisStreamConfig:
     out: KinesisStreamConfig = {}  # type: ignore[typeddict-item]
     if data.get("StreamArn") is not None:
         out["stream_arn"] = data["StreamArn"]

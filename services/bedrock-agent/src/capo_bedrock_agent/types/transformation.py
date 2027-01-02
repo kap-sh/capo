@@ -21,30 +21,30 @@ class Transformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Transformation) -> dict:
+def _serialize_json(value: Transformation) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.transformation_function
 
     out["transformationFunction"] = (
-        capo_bedrock_agent.types.transformation_function.serialize_json(
+        capo_bedrock_agent.types.transformation_function._serialize_json(
             value["transformation_function"]
         )
     )
     import capo_bedrock_agent.types.step_type
 
-    out["stepToApply"] = capo_bedrock_agent.types.step_type.serialize_json(
+    out["stepToApply"] = capo_bedrock_agent.types.step_type._serialize_json(
         value["step_to_apply"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> Transformation:
+def _deserialize_json(data: dict) -> Transformation:
     out: Transformation = {}  # type: ignore[typeddict-item]
     if data.get("transformationFunction") is not None:
         import capo_bedrock_agent.types.transformation_function
 
         out["transformation_function"] = (
-            capo_bedrock_agent.types.transformation_function.deserialize_json(
+            capo_bedrock_agent.types.transformation_function._deserialize_json(
                 data["transformationFunction"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> Transformation:
     if data.get("stepToApply") is not None:
         import capo_bedrock_agent.types.step_type
 
-        out["step_to_apply"] = capo_bedrock_agent.types.step_type.deserialize_json(
+        out["step_to_apply"] = capo_bedrock_agent.types.step_type._deserialize_json(
             data["stepToApply"]
         )
     else:

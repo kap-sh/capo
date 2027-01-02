@@ -22,12 +22,12 @@ class CreateApplicationPresignedUrlRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateApplicationPresignedUrlRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateApplicationPresignedUrlRequest) -> dict:
     out: dict = {}
     out["ApplicationName"] = value["application_name"]
     import capo_kinesis_analytics_v2.types.url_type
 
-    out["UrlType"] = capo_kinesis_analytics_v2.types.url_type.serialize_aws_json_1_1(
+    out["UrlType"] = capo_kinesis_analytics_v2.types.url_type._serialize_aws_json_1_1(
         value["url_type"]
     )
     if "session_expiration_duration_in_seconds" in value:

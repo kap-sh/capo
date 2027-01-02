@@ -31,13 +31,13 @@ class ImportWorkspaceImageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportWorkspaceImageRequest) -> dict:
+def _serialize_aws_json_1_1(value: ImportWorkspaceImageRequest) -> dict:
     out: dict = {}
     out["Ec2ImageId"] = value["ec2_image_id"]
     import capo_workspaces.types.workspace_image_ingestion_process
 
     out["IngestionProcess"] = (
-        capo_workspaces.types.workspace_image_ingestion_process.serialize_aws_json_1_1(
+        capo_workspaces.types.workspace_image_ingestion_process._serialize_aws_json_1_1(
             value["ingestion_process"]
         )
     )
@@ -46,14 +46,14 @@ def serialize_aws_json_1_1(value: ImportWorkspaceImageRequest) -> dict:
     if "tags" in value:
         import capo_workspaces.types.tag_list
 
-        out["Tags"] = capo_workspaces.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_workspaces.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "applications" in value:
         import capo_workspaces.types.application_list
 
         out["Applications"] = (
-            capo_workspaces.types.application_list.serialize_aws_json_1_1(
+            capo_workspaces.types.application_list._serialize_aws_json_1_1(
                 value["applications"]
             )
         )
@@ -61,13 +61,13 @@ def serialize_aws_json_1_1(value: ImportWorkspaceImageRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ImportWorkspaceImageRequest) -> dict:
+def _serialize_cbor(value: ImportWorkspaceImageRequest) -> dict:
     out: dict = {}
     out["Ec2ImageId"] = value["ec2_image_id"]
     import capo_workspaces.types.workspace_image_ingestion_process
 
     out["IngestionProcess"] = (
-        capo_workspaces.types.workspace_image_ingestion_process.serialize_cbor(
+        capo_workspaces.types.workspace_image_ingestion_process._serialize_cbor(
             value["ingestion_process"]
         )
     )
@@ -76,11 +76,11 @@ def serialize_cbor(value: ImportWorkspaceImageRequest) -> dict:
     if "tags" in value:
         import capo_workspaces.types.tag_list
 
-        out["Tags"] = capo_workspaces.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_workspaces.types.tag_list._serialize_cbor(value["tags"])
     if "applications" in value:
         import capo_workspaces.types.application_list
 
-        out["Applications"] = capo_workspaces.types.application_list.serialize_cbor(
+        out["Applications"] = capo_workspaces.types.application_list._serialize_cbor(
             value["applications"]
         )
     return out

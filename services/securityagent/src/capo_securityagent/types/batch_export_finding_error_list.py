@@ -11,7 +11,7 @@ BatchExportFindingErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchExportFindingErrorList:
+def _deserialize_json(data: list) -> BatchExportFindingErrorList:
     import capo_securityagent.types.batch_export_finding_error
 
     out: BatchExportFindingErrorList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> BatchExportFindingErrorList:
         if item is None:
             continue
         out.append(
-            capo_securityagent.types.batch_export_finding_error.deserialize_json(item)
+            capo_securityagent.types.batch_export_finding_error._deserialize_json(item)
         )
     return out

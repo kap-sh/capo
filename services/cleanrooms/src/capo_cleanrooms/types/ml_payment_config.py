@@ -26,13 +26,13 @@ class MLPaymentConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MLPaymentConfig) -> dict:
+def _serialize_json(value: MLPaymentConfig) -> dict:
     out: dict = {}
     if "model_training" in value:
         import capo_cleanrooms.types.model_training_payment_config
 
         out["modelTraining"] = (
-            capo_cleanrooms.types.model_training_payment_config.serialize_json(
+            capo_cleanrooms.types.model_training_payment_config._serialize_json(
                 value["model_training"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: MLPaymentConfig) -> dict:
         import capo_cleanrooms.types.model_inference_payment_config
 
         out["modelInference"] = (
-            capo_cleanrooms.types.model_inference_payment_config.serialize_json(
+            capo_cleanrooms.types.model_inference_payment_config._serialize_json(
                 value["model_inference"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: MLPaymentConfig) -> dict:
         import capo_cleanrooms.types.synthetic_data_generation_payment_config
 
         out["syntheticDataGeneration"] = (
-            capo_cleanrooms.types.synthetic_data_generation_payment_config.serialize_json(
+            capo_cleanrooms.types.synthetic_data_generation_payment_config._serialize_json(
                 value["synthetic_data_generation"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MLPaymentConfig:
+def _deserialize_json(data: dict) -> MLPaymentConfig:
     out: MLPaymentConfig = {}  # type: ignore[typeddict-item]
     if data.get("modelTraining") is not None:
         import capo_cleanrooms.types.model_training_payment_config
 
         out["model_training"] = (
-            capo_cleanrooms.types.model_training_payment_config.deserialize_json(
+            capo_cleanrooms.types.model_training_payment_config._deserialize_json(
                 data["modelTraining"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> MLPaymentConfig:
         import capo_cleanrooms.types.model_inference_payment_config
 
         out["model_inference"] = (
-            capo_cleanrooms.types.model_inference_payment_config.deserialize_json(
+            capo_cleanrooms.types.model_inference_payment_config._deserialize_json(
                 data["modelInference"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> MLPaymentConfig:
         import capo_cleanrooms.types.synthetic_data_generation_payment_config
 
         out["synthetic_data_generation"] = (
-            capo_cleanrooms.types.synthetic_data_generation_payment_config.deserialize_json(
+            capo_cleanrooms.types.synthetic_data_generation_payment_config._deserialize_json(
                 data["syntheticDataGeneration"]
             )
         )

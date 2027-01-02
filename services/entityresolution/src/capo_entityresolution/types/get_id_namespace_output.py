@@ -45,7 +45,7 @@ class GetIdNamespaceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetIdNamespaceOutput:
+def _deserialize_json(data: dict) -> GetIdNamespaceOutput:
     out: GetIdNamespaceOutput = {}  # type: ignore[typeddict-item]
     if data.get("idNamespaceName") is not None:
         out["id_namespace_name"] = data["idNamespaceName"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> GetIdNamespaceOutput:
         import capo_entityresolution.types.id_namespace_input_source_config
 
         out["input_source_config"] = (
-            capo_entityresolution.types.id_namespace_input_source_config.deserialize_json(
+            capo_entityresolution.types.id_namespace_input_source_config._deserialize_json(
                 data["inputSourceConfig"]
             )
         )
@@ -69,14 +69,14 @@ def deserialize_json(data: dict) -> GetIdNamespaceOutput:
         import capo_entityresolution.types.id_namespace_id_mapping_workflow_properties_list
 
         out["id_mapping_workflow_properties"] = (
-            capo_entityresolution.types.id_namespace_id_mapping_workflow_properties_list.deserialize_json(
+            capo_entityresolution.types.id_namespace_id_mapping_workflow_properties_list._deserialize_json(
                 data["idMappingWorkflowProperties"]
             )
         )
     if data.get("type") is not None:
         import capo_entityresolution.types.id_namespace_type
 
-        out["type"] = capo_entityresolution.types.id_namespace_type.deserialize_json(
+        out["type"] = capo_entityresolution.types.id_namespace_type._deserialize_json(
             data["type"]
         )
     else:
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> GetIdNamespaceOutput:
         import capo_entityresolution.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_entityresolution.types._prelude.timestamp.deserialize_json(
+            capo_entityresolution.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> GetIdNamespaceOutput:
         import capo_entityresolution.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_entityresolution.types._prelude.timestamp.deserialize_json(
+            capo_entityresolution.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -114,5 +114,7 @@ def deserialize_json(data: dict) -> GetIdNamespaceOutput:
     if data.get("tags") is not None:
         import capo_entityresolution.types.tag_map
 
-        out["tags"] = capo_entityresolution.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_entityresolution.types.tag_map._deserialize_json(
+            data["tags"]
+        )
     return out

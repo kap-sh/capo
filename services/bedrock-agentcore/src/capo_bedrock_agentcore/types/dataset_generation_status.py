@@ -13,5 +13,5 @@ DatasetGenerationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DatasetGenerationStatus:
+def _deserialize_json(data: str) -> DatasetGenerationStatus:
     return cast(DatasetGenerationStatus, data)

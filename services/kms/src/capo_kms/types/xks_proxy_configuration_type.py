@@ -39,13 +39,13 @@ class XksProxyConfigurationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> XksProxyConfigurationType:
+def _deserialize_aws_json_1_1(data: dict) -> XksProxyConfigurationType:
     out: XksProxyConfigurationType = {}  # type: ignore[typeddict-item]
     if data.get("Connectivity") is not None:
         import capo_kms.types.xks_proxy_connectivity_type
 
         out["connectivity"] = (
-            capo_kms.types.xks_proxy_connectivity_type.deserialize_aws_json_1_1(
+            capo_kms.types.xks_proxy_connectivity_type._deserialize_aws_json_1_1(
                 data["Connectivity"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> XksProxyConfigurationType:
     return out
 
 
-def redact_sensitive(value: XksProxyConfigurationType) -> dict[str, Any]:
+def _redact_sensitive(value: XksProxyConfigurationType) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_key_id" in value:
         out["access_key_id"] = "*** Sensitive Data Redacted ***"

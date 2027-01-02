@@ -18,7 +18,9 @@ class LaunchTemplateIamInstanceProfileSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LaunchTemplateIamInstanceProfileSpecification:
+def _deserialize_ec2_query(
+    el: Element,
+) -> LaunchTemplateIamInstanceProfileSpecification:
     out: LaunchTemplateIamInstanceProfileSpecification = {}  # type: ignore[typeddict-item]
     child_arn = el.find("arn")
     if child_arn is not None:

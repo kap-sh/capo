@@ -20,7 +20,7 @@ class GetMergeCommitOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetMergeCommitOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetMergeCommitOutput:
     out: GetMergeCommitOutput = {}  # type: ignore[typeddict-item]
     if data.get("sourceCommitId") is not None:
         out["source_commit_id"] = data["sourceCommitId"]

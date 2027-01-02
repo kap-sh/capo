@@ -28,13 +28,13 @@ class TaskReportConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TaskReportConfig) -> dict:
+def _serialize_aws_json_1_1(value: TaskReportConfig) -> dict:
     out: dict = {}
     if "destination" in value:
         import capo_datasync.types.report_destination
 
         out["Destination"] = (
-            capo_datasync.types.report_destination.serialize_aws_json_1_1(
+            capo_datasync.types.report_destination._serialize_aws_json_1_1(
                 value["destination"]
             )
         )
@@ -42,40 +42,40 @@ def serialize_aws_json_1_1(value: TaskReportConfig) -> dict:
         import capo_datasync.types.report_output_type
 
         out["OutputType"] = (
-            capo_datasync.types.report_output_type.serialize_aws_json_1_1(
+            capo_datasync.types.report_output_type._serialize_aws_json_1_1(
                 value["output_type"]
             )
         )
     if "report_level" in value:
         import capo_datasync.types.report_level
 
-        out["ReportLevel"] = capo_datasync.types.report_level.serialize_aws_json_1_1(
+        out["ReportLevel"] = capo_datasync.types.report_level._serialize_aws_json_1_1(
             value["report_level"]
         )
     if "object_version_ids" in value:
         import capo_datasync.types.object_version_ids
 
         out["ObjectVersionIds"] = (
-            capo_datasync.types.object_version_ids.serialize_aws_json_1_1(
+            capo_datasync.types.object_version_ids._serialize_aws_json_1_1(
                 value["object_version_ids"]
             )
         )
     if "overrides" in value:
         import capo_datasync.types.report_overrides
 
-        out["Overrides"] = capo_datasync.types.report_overrides.serialize_aws_json_1_1(
+        out["Overrides"] = capo_datasync.types.report_overrides._serialize_aws_json_1_1(
             value["overrides"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TaskReportConfig:
+def _deserialize_aws_json_1_1(data: dict) -> TaskReportConfig:
     out: TaskReportConfig = {}  # type: ignore[typeddict-item]
     if data.get("Destination") is not None:
         import capo_datasync.types.report_destination
 
         out["destination"] = (
-            capo_datasync.types.report_destination.deserialize_aws_json_1_1(
+            capo_datasync.types.report_destination._deserialize_aws_json_1_1(
                 data["Destination"]
             )
         )
@@ -83,21 +83,23 @@ def deserialize_aws_json_1_1(data: dict) -> TaskReportConfig:
         import capo_datasync.types.report_output_type
 
         out["output_type"] = (
-            capo_datasync.types.report_output_type.deserialize_aws_json_1_1(
+            capo_datasync.types.report_output_type._deserialize_aws_json_1_1(
                 data["OutputType"]
             )
         )
     if data.get("ReportLevel") is not None:
         import capo_datasync.types.report_level
 
-        out["report_level"] = capo_datasync.types.report_level.deserialize_aws_json_1_1(
-            data["ReportLevel"]
+        out["report_level"] = (
+            capo_datasync.types.report_level._deserialize_aws_json_1_1(
+                data["ReportLevel"]
+            )
         )
     if data.get("ObjectVersionIds") is not None:
         import capo_datasync.types.object_version_ids
 
         out["object_version_ids"] = (
-            capo_datasync.types.object_version_ids.deserialize_aws_json_1_1(
+            capo_datasync.types.object_version_ids._deserialize_aws_json_1_1(
                 data["ObjectVersionIds"]
             )
         )
@@ -105,7 +107,7 @@ def deserialize_aws_json_1_1(data: dict) -> TaskReportConfig:
         import capo_datasync.types.report_overrides
 
         out["overrides"] = (
-            capo_datasync.types.report_overrides.deserialize_aws_json_1_1(
+            capo_datasync.types.report_overrides._deserialize_aws_json_1_1(
                 data["Overrides"]
             )
         )
@@ -113,73 +115,75 @@ def deserialize_aws_json_1_1(data: dict) -> TaskReportConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TaskReportConfig) -> dict:
+def _serialize_cbor(value: TaskReportConfig) -> dict:
     out: dict = {}
     if "destination" in value:
         import capo_datasync.types.report_destination
 
-        out["Destination"] = capo_datasync.types.report_destination.serialize_cbor(
+        out["Destination"] = capo_datasync.types.report_destination._serialize_cbor(
             value["destination"]
         )
     if "output_type" in value:
         import capo_datasync.types.report_output_type
 
-        out["OutputType"] = capo_datasync.types.report_output_type.serialize_cbor(
+        out["OutputType"] = capo_datasync.types.report_output_type._serialize_cbor(
             value["output_type"]
         )
     if "report_level" in value:
         import capo_datasync.types.report_level
 
-        out["ReportLevel"] = capo_datasync.types.report_level.serialize_cbor(
+        out["ReportLevel"] = capo_datasync.types.report_level._serialize_cbor(
             value["report_level"]
         )
     if "object_version_ids" in value:
         import capo_datasync.types.object_version_ids
 
-        out["ObjectVersionIds"] = capo_datasync.types.object_version_ids.serialize_cbor(
-            value["object_version_ids"]
+        out["ObjectVersionIds"] = (
+            capo_datasync.types.object_version_ids._serialize_cbor(
+                value["object_version_ids"]
+            )
         )
     if "overrides" in value:
         import capo_datasync.types.report_overrides
 
-        out["Overrides"] = capo_datasync.types.report_overrides.serialize_cbor(
+        out["Overrides"] = capo_datasync.types.report_overrides._serialize_cbor(
             value["overrides"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> TaskReportConfig:
+def _deserialize_cbor(data: dict) -> TaskReportConfig:
     out: TaskReportConfig = {}  # type: ignore[typeddict-item]
     if data.get("Destination") is not None:
         import capo_datasync.types.report_destination
 
-        out["destination"] = capo_datasync.types.report_destination.deserialize_cbor(
+        out["destination"] = capo_datasync.types.report_destination._deserialize_cbor(
             data["Destination"]
         )
     if data.get("OutputType") is not None:
         import capo_datasync.types.report_output_type
 
-        out["output_type"] = capo_datasync.types.report_output_type.deserialize_cbor(
+        out["output_type"] = capo_datasync.types.report_output_type._deserialize_cbor(
             data["OutputType"]
         )
     if data.get("ReportLevel") is not None:
         import capo_datasync.types.report_level
 
-        out["report_level"] = capo_datasync.types.report_level.deserialize_cbor(
+        out["report_level"] = capo_datasync.types.report_level._deserialize_cbor(
             data["ReportLevel"]
         )
     if data.get("ObjectVersionIds") is not None:
         import capo_datasync.types.object_version_ids
 
         out["object_version_ids"] = (
-            capo_datasync.types.object_version_ids.deserialize_cbor(
+            capo_datasync.types.object_version_ids._deserialize_cbor(
                 data["ObjectVersionIds"]
             )
         )
     if data.get("Overrides") is not None:
         import capo_datasync.types.report_overrides
 
-        out["overrides"] = capo_datasync.types.report_overrides.deserialize_cbor(
+        out["overrides"] = capo_datasync.types.report_overrides._deserialize_cbor(
             data["Overrides"]
         )
     return out

@@ -13,19 +13,19 @@ SupportedEngineLifecycleList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SupportedEngineLifecycleList:
+def _deserialize_query(el: Element) -> SupportedEngineLifecycleList:
     import capo_rds.types.supported_engine_lifecycle
 
     out: SupportedEngineLifecycleList = []
     for child in el.findall("SupportedEngineLifecycle"):
-        out.append(capo_rds.types.supported_engine_lifecycle.deserialize_query(child))
+        out.append(capo_rds.types.supported_engine_lifecycle._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> SupportedEngineLifecycleList:
+def _deserialize_query_flat(parent: Element, tag: str) -> SupportedEngineLifecycleList:
     import capo_rds.types.supported_engine_lifecycle
 
     out: SupportedEngineLifecycleList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.supported_engine_lifecycle.deserialize_query(child))
+        out.append(capo_rds.types.supported_engine_lifecycle._deserialize_query(child))
     return out

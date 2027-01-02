@@ -11,7 +11,7 @@ AutoScalingConfigurationSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> AutoScalingConfigurationSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> AutoScalingConfigurationSummaryList:
     import capo_apprunner.types.auto_scaling_configuration_summary
 
     out: AutoScalingConfigurationSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> AutoScalingConfigurationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_apprunner.types.auto_scaling_configuration_summary.deserialize_aws_json_1_0(
+            capo_apprunner.types.auto_scaling_configuration_summary._deserialize_aws_json_1_0(
                 item
             )
         )

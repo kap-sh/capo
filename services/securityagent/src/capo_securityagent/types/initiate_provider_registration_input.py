@@ -25,11 +25,11 @@ class InitiateProviderRegistrationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InitiateProviderRegistrationInput) -> dict:
+def _serialize_json(value: InitiateProviderRegistrationInput) -> dict:
     out: dict = {}
     import capo_securityagent.types.provider
 
-    out["provider"] = capo_securityagent.types.provider.serialize_json(
+    out["provider"] = capo_securityagent.types.provider._serialize_json(
         value["provider"]
     )
     if "target_url" in value:
@@ -43,7 +43,7 @@ def serialize_json(value: InitiateProviderRegistrationInput) -> dict:
     return out
 
 
-def redact_sensitive(value: InitiateProviderRegistrationInput) -> dict[str, Any]:
+def _redact_sensitive(value: InitiateProviderRegistrationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_secret" in value:
         out["client_secret"] = "*** Sensitive Data Redacted ***"

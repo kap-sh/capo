@@ -16,12 +16,12 @@ class StopIngestionJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopIngestionJobResponse:
+def _deserialize_json(data: dict) -> StopIngestionJobResponse:
     out: StopIngestionJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("ingestionJob") is not None:
         import capo_bedrock_agent.types.ingestion_job
 
-        out["ingestion_job"] = capo_bedrock_agent.types.ingestion_job.deserialize_json(
+        out["ingestion_job"] = capo_bedrock_agent.types.ingestion_job._deserialize_json(
             data["ingestionJob"]
         )
     else:

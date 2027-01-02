@@ -28,19 +28,19 @@ class CreateCustomPluginRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCustomPluginRequest) -> dict:
+def _serialize_json(value: CreateCustomPluginRequest) -> dict:
     out: dict = {}
     out["contentType"] = value["content_type"]
     if "description" in value:
         out["description"] = value["description"]
     import capo_kafkaconnect.types.custom_plugin_location
 
-    out["location"] = capo_kafkaconnect.types.custom_plugin_location.serialize_json(
+    out["location"] = capo_kafkaconnect.types.custom_plugin_location._serialize_json(
         value["location"]
     )
     out["name"] = value["name"]
     if "tags" in value:
         import capo_kafkaconnect.types.tags
 
-        out["tags"] = capo_kafkaconnect.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_kafkaconnect.types.tags._serialize_json(value["tags"])
     return out

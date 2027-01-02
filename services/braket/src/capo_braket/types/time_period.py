@@ -16,14 +16,14 @@ class TimePeriod(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimePeriod) -> dict:
+def _serialize_json(value: TimePeriod) -> dict:
     out: dict = {}
     out["startAt"] = value["start_at"].timestamp()
     out["endAt"] = value["end_at"].timestamp()
     return out
 
 
-def deserialize_json(data: dict) -> TimePeriod:
+def _deserialize_json(data: dict) -> TimePeriod:
     out: TimePeriod = {}  # type: ignore[typeddict-item]
     if data.get("startAt") is not None:
         import datetime

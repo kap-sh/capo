@@ -11,5 +11,5 @@ CertificateAuthorityDistributionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> CertificateAuthorityDistributionStatus:
+def _deserialize_json(data: str) -> CertificateAuthorityDistributionStatus:
     return cast(CertificateAuthorityDistributionStatus, data)

@@ -9,7 +9,7 @@ class RetrieveAndGenerateInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrieveAndGenerateInput) -> dict:
+def _serialize_json(value: RetrieveAndGenerateInput) -> dict:
     out: dict = {}
     out["text"] = value["text"]
     return out

@@ -11,5 +11,5 @@ StepLifecycleStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> StepLifecycleStatus:
+def _deserialize_json(data: str) -> StepLifecycleStatus:
     return cast(StepLifecycleStatus, data)

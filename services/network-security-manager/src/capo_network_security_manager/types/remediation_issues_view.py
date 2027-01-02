@@ -32,12 +32,12 @@ RemediationIssuesView: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RemediationIssuesView:
+def _deserialize_json(data: dict) -> RemediationIssuesView:
     if data.get("issues") is not None:
         import capo_network_security_manager.types.remediation_issues
 
         return {
-            "issues": capo_network_security_manager.types.remediation_issues.deserialize_json(
+            "issues": capo_network_security_manager.types.remediation_issues._deserialize_json(
                 data["issues"]
             )
         }
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> RemediationIssuesView:
         import capo_network_security_manager.types.not_visible_marker
 
         return {
-            "notVisible": capo_network_security_manager.types.not_visible_marker.deserialize_json(
+            "notVisible": capo_network_security_manager.types.not_visible_marker._deserialize_json(
                 data["notVisible"]
             )
         }

@@ -9,9 +9,9 @@ SheetContentType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SheetContentType) -> str:
+def _serialize_json(value: SheetContentType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SheetContentType:
+def _deserialize_json(data: str) -> SheetContentType:
     return cast(SheetContentType, data)

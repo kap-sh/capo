@@ -62,12 +62,12 @@ ReadAuthenticationMetadata: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReadAuthenticationMetadata:
+def _deserialize_json(data: dict) -> ReadAuthenticationMetadata:
     if data.get("AuthorizationCodeGrantMetadata") is not None:
         import capo_quicksight.types.read_authorization_code_grant_metadata
 
         return {
-            "AuthorizationCodeGrantMetadata": capo_quicksight.types.read_authorization_code_grant_metadata.deserialize_json(
+            "AuthorizationCodeGrantMetadata": capo_quicksight.types.read_authorization_code_grant_metadata._deserialize_json(
                 data["AuthorizationCodeGrantMetadata"]
             )
         }
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> ReadAuthenticationMetadata:
         import capo_quicksight.types.read_client_credentials_grant_metadata
 
         return {
-            "ClientCredentialsGrantMetadata": capo_quicksight.types.read_client_credentials_grant_metadata.deserialize_json(
+            "ClientCredentialsGrantMetadata": capo_quicksight.types.read_client_credentials_grant_metadata._deserialize_json(
                 data["ClientCredentialsGrantMetadata"]
             )
         }
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> ReadAuthenticationMetadata:
         import capo_quicksight.types.read_basic_auth_connection_metadata
 
         return {
-            "BasicAuthConnectionMetadata": capo_quicksight.types.read_basic_auth_connection_metadata.deserialize_json(
+            "BasicAuthConnectionMetadata": capo_quicksight.types.read_basic_auth_connection_metadata._deserialize_json(
                 data["BasicAuthConnectionMetadata"]
             )
         }
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> ReadAuthenticationMetadata:
         import capo_quicksight.types.read_api_key_connection_metadata
 
         return {
-            "ApiKeyConnectionMetadata": capo_quicksight.types.read_api_key_connection_metadata.deserialize_json(
+            "ApiKeyConnectionMetadata": capo_quicksight.types.read_api_key_connection_metadata._deserialize_json(
                 data["ApiKeyConnectionMetadata"]
             )
         }
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> ReadAuthenticationMetadata:
         import capo_quicksight.types.read_none_connection_metadata
 
         return {
-            "NoneConnectionMetadata": capo_quicksight.types.read_none_connection_metadata.deserialize_json(
+            "NoneConnectionMetadata": capo_quicksight.types.read_none_connection_metadata._deserialize_json(
                 data["NoneConnectionMetadata"]
             )
         }
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> ReadAuthenticationMetadata:
         import capo_quicksight.types.read_iam_connection_metadata
 
         return {
-            "IamConnectionMetadata": capo_quicksight.types.read_iam_connection_metadata.deserialize_json(
+            "IamConnectionMetadata": capo_quicksight.types.read_iam_connection_metadata._deserialize_json(
                 data["IamConnectionMetadata"]
             )
         }
@@ -122,13 +122,13 @@ def deserialize_json(data: dict) -> ReadAuthenticationMetadata:
         )
 
 
-def redact_sensitive(value: ReadAuthenticationMetadata) -> dict[str, Any]:
+def _redact_sensitive(value: ReadAuthenticationMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "BasicAuthConnectionMetadata" in value:
         import capo_quicksight.types.read_basic_auth_connection_metadata
 
         out["BasicAuthConnectionMetadata"] = (
-            capo_quicksight.types.read_basic_auth_connection_metadata.redact_sensitive(
+            capo_quicksight.types.read_basic_auth_connection_metadata._redact_sensitive(
                 value["BasicAuthConnectionMetadata"]
             )
         )
@@ -136,7 +136,7 @@ def redact_sensitive(value: ReadAuthenticationMetadata) -> dict[str, Any]:
         import capo_quicksight.types.read_api_key_connection_metadata
 
         out["ApiKeyConnectionMetadata"] = (
-            capo_quicksight.types.read_api_key_connection_metadata.redact_sensitive(
+            capo_quicksight.types.read_api_key_connection_metadata._redact_sensitive(
                 value["ApiKeyConnectionMetadata"]
             )
         )

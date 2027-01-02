@@ -43,7 +43,7 @@ class MoveClusterNodesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MoveClusterNodesRequest) -> dict:
+def _serialize_aws_json_1_1(value: MoveClusterNodesRequest) -> dict:
     out: dict = {}
     if "source_cluster_arn" in value:
         out["SourceClusterArn"] = value["source_cluster_arn"]
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: MoveClusterNodesRequest) -> dict:
         import capo_sagemaker.types.move_cluster_node_ids
 
         out["NodeIds"] = (
-            capo_sagemaker.types.move_cluster_node_ids.serialize_aws_json_1_1(
+            capo_sagemaker.types.move_cluster_node_ids._serialize_aws_json_1_1(
                 value["node_ids"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: MoveClusterNodesRequest) -> dict:
         import capo_sagemaker.types.move_cluster_node_logical_ids
 
         out["NodeLogicalIds"] = (
-            capo_sagemaker.types.move_cluster_node_logical_ids.serialize_aws_json_1_1(
+            capo_sagemaker.types.move_cluster_node_logical_ids._serialize_aws_json_1_1(
                 value["node_logical_ids"]
             )
         )

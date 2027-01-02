@@ -19,18 +19,18 @@ class BatchGetMetricDataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetMetricDataResponse:
+def _deserialize_json(data: dict) -> BatchGetMetricDataResponse:
     out: BatchGetMetricDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:
         import capo_sesv2.types.metric_data_result_list
 
-        out["results"] = capo_sesv2.types.metric_data_result_list.deserialize_json(
+        out["results"] = capo_sesv2.types.metric_data_result_list._deserialize_json(
             data["Results"]
         )
     if data.get("Errors") is not None:
         import capo_sesv2.types.metric_data_error_list
 
-        out["errors"] = capo_sesv2.types.metric_data_error_list.deserialize_json(
+        out["errors"] = capo_sesv2.types.metric_data_error_list._deserialize_json(
             data["Errors"]
         )
     return out

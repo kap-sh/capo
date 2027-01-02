@@ -31,19 +31,19 @@ class CreateOutboundConnectionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateOutboundConnectionRequest) -> dict:
+def _serialize_json(value: CreateOutboundConnectionRequest) -> dict:
     out: dict = {}
     import capo_opensearch.types.domain_information_container
 
     out["LocalDomainInfo"] = (
-        capo_opensearch.types.domain_information_container.serialize_json(
+        capo_opensearch.types.domain_information_container._serialize_json(
             value["local_domain_info"]
         )
     )
     import capo_opensearch.types.domain_information_container
 
     out["RemoteDomainInfo"] = (
-        capo_opensearch.types.domain_information_container.serialize_json(
+        capo_opensearch.types.domain_information_container._serialize_json(
             value["remote_domain_info"]
         )
     )
@@ -51,14 +51,14 @@ def serialize_json(value: CreateOutboundConnectionRequest) -> dict:
     if "connection_mode" in value:
         import capo_opensearch.types.connection_mode
 
-        out["ConnectionMode"] = capo_opensearch.types.connection_mode.serialize_json(
+        out["ConnectionMode"] = capo_opensearch.types.connection_mode._serialize_json(
             value["connection_mode"]
         )
     if "connection_properties" in value:
         import capo_opensearch.types.connection_properties
 
         out["ConnectionProperties"] = (
-            capo_opensearch.types.connection_properties.serialize_json(
+            capo_opensearch.types.connection_properties._serialize_json(
                 value["connection_properties"]
             )
         )

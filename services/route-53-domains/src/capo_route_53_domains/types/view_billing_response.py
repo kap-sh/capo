@@ -19,7 +19,7 @@ class ViewBillingResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ViewBillingResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ViewBillingResponse:
     out: ViewBillingResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextPageMarker") is not None:
         out["next_page_marker"] = data["NextPageMarker"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ViewBillingResponse:
         import capo_route_53_domains.types.billing_records
 
         out["billing_records"] = (
-            capo_route_53_domains.types.billing_records.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.billing_records._deserialize_aws_json_1_1(
                 data["BillingRecords"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> ViewBillingResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ViewBillingResponse:
+def _deserialize_cbor(data: dict) -> ViewBillingResponse:
     out: ViewBillingResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextPageMarker") is not None:
         out["next_page_marker"] = data["NextPageMarker"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> ViewBillingResponse:
         import capo_route_53_domains.types.billing_records
 
         out["billing_records"] = (
-            capo_route_53_domains.types.billing_records.deserialize_cbor(
+            capo_route_53_domains.types.billing_records._deserialize_cbor(
                 data["BillingRecords"]
             )
         )

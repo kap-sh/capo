@@ -40,19 +40,21 @@ class StartResourceStateUpdateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartResourceStateUpdateRequest) -> dict:
+def _serialize_json(value: StartResourceStateUpdateRequest) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     import capo_imagebuilder.types.resource_state
 
-    out["state"] = capo_imagebuilder.types.resource_state.serialize_json(value["state"])
+    out["state"] = capo_imagebuilder.types.resource_state._serialize_json(
+        value["state"]
+    )
     if "execution_role" in value:
         out["executionRole"] = value["execution_role"]
     if "include_resources" in value:
         import capo_imagebuilder.types.resource_state_update_include_resources
 
         out["includeResources"] = (
-            capo_imagebuilder.types.resource_state_update_include_resources.serialize_json(
+            capo_imagebuilder.types.resource_state_update_include_resources._serialize_json(
                 value["include_resources"]
             )
         )
@@ -60,14 +62,14 @@ def serialize_json(value: StartResourceStateUpdateRequest) -> dict:
         import capo_imagebuilder.types.resource_state_update_exclusion_rules
 
         out["exclusionRules"] = (
-            capo_imagebuilder.types.resource_state_update_exclusion_rules.serialize_json(
+            capo_imagebuilder.types.resource_state_update_exclusion_rules._serialize_json(
                 value["exclusion_rules"]
             )
         )
     if "update_at" in value:
         import capo_imagebuilder.types.date_time_timestamp
 
-        out["updateAt"] = capo_imagebuilder.types.date_time_timestamp.serialize_json(
+        out["updateAt"] = capo_imagebuilder.types.date_time_timestamp._serialize_json(
             value["update_at"]
         )
     out["clientToken"] = value["client_token"]

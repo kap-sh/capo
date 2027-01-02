@@ -11,12 +11,12 @@ MilestoneSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MilestoneSummaries:
+def _deserialize_json(data: list) -> MilestoneSummaries:
     import capo_wellarchitected.types.milestone_summary
 
     out: MilestoneSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wellarchitected.types.milestone_summary.deserialize_json(item))
+        out.append(capo_wellarchitected.types.milestone_summary._deserialize_json(item))
     return out

@@ -23,7 +23,7 @@ TelemetrySinkData: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TelemetrySinkData) -> dict:
+def _serialize_json(value: TelemetrySinkData) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TelemetrySinkData: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: TelemetrySinkData) -> dict:
         import capo_groundstation.types.kinesis_data_stream_data
 
         return {
-            "kinesisDataStreamData": capo_groundstation.types.kinesis_data_stream_data.serialize_json(
+            "kinesisDataStreamData": capo_groundstation.types.kinesis_data_stream_data._serialize_json(
                 value["kinesisDataStreamData"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_json(value: TelemetrySinkData) -> dict:
         raise SerializationError("TelemetrySinkData: no variant present")
 
 
-def deserialize_json(data: dict) -> TelemetrySinkData:
+def _deserialize_json(data: dict) -> TelemetrySinkData:
     if data.get("kinesisDataStreamData") is not None:
         import capo_groundstation.types.kinesis_data_stream_data
 
         return {
-            "kinesisDataStreamData": capo_groundstation.types.kinesis_data_stream_data.deserialize_json(
+            "kinesisDataStreamData": capo_groundstation.types.kinesis_data_stream_data._deserialize_json(
                 data["kinesisDataStreamData"]
             )
         }

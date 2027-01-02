@@ -16,26 +16,26 @@ class SrtDestinationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SrtDestinationSettings) -> dict:
+def _serialize_json(value: SrtDestinationSettings) -> dict:
     out: dict = {}
     if "style_passthrough" in value:
         import capo_mediaconvert.types.srt_style_passthrough
 
         out["stylePassthrough"] = (
-            capo_mediaconvert.types.srt_style_passthrough.serialize_json(
+            capo_mediaconvert.types.srt_style_passthrough._serialize_json(
                 value["style_passthrough"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SrtDestinationSettings:
+def _deserialize_json(data: dict) -> SrtDestinationSettings:
     out: SrtDestinationSettings = {}  # type: ignore[typeddict-item]
     if data.get("stylePassthrough") is not None:
         import capo_mediaconvert.types.srt_style_passthrough
 
         out["style_passthrough"] = (
-            capo_mediaconvert.types.srt_style_passthrough.deserialize_json(
+            capo_mediaconvert.types.srt_style_passthrough._deserialize_json(
                 data["stylePassthrough"]
             )
         )

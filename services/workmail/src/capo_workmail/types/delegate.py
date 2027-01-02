@@ -17,7 +17,7 @@ class Delegate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Delegate:
+def _deserialize_aws_json_1_1(data: dict) -> Delegate:
     out: Delegate = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_1(data: dict) -> Delegate:
     if data.get("Type") is not None:
         import capo_workmail.types.member_type
 
-        out["type"] = capo_workmail.types.member_type.deserialize_aws_json_1_1(
+        out["type"] = capo_workmail.types.member_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     else:

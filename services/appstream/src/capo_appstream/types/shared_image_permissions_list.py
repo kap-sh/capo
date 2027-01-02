@@ -11,7 +11,7 @@ SharedImagePermissionsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SharedImagePermissionsList:
+def _deserialize_aws_json_1_1(data: list) -> SharedImagePermissionsList:
     import capo_appstream.types.shared_image_permissions
 
     out: SharedImagePermissionsList = []
@@ -19,18 +19,22 @@ def deserialize_aws_json_1_1(data: list) -> SharedImagePermissionsList:
         if item is None:
             continue
         out.append(
-            capo_appstream.types.shared_image_permissions.deserialize_aws_json_1_1(item)
+            capo_appstream.types.shared_image_permissions._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> SharedImagePermissionsList:
+def _deserialize_cbor(data: list) -> SharedImagePermissionsList:
     import capo_appstream.types.shared_image_permissions
 
     out: SharedImagePermissionsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appstream.types.shared_image_permissions.deserialize_cbor(item))
+        out.append(
+            capo_appstream.types.shared_image_permissions._deserialize_cbor(item)
+        )
     return out

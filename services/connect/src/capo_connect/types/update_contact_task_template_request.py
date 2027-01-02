@@ -20,7 +20,7 @@ class UpdateContactTaskTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateContactTaskTemplateRequest) -> dict:
+def _serialize_json(value: UpdateContactTaskTemplateRequest) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     out["TaskTemplateId"] = value["task_template_id"]

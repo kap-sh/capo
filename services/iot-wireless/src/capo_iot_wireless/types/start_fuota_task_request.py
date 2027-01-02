@@ -17,13 +17,13 @@ class StartFuotaTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartFuotaTaskRequest) -> dict:
+def _serialize_json(value: StartFuotaTaskRequest) -> dict:
     out: dict = {}
     if "lo_ra_wan" in value:
         import capo_iot_wireless.types.lo_ra_wan_start_fuota_task
 
         out["LoRaWAN"] = (
-            capo_iot_wireless.types.lo_ra_wan_start_fuota_task.serialize_json(
+            capo_iot_wireless.types.lo_ra_wan_start_fuota_task._serialize_json(
                 value["lo_ra_wan"]
             )
         )

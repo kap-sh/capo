@@ -27,7 +27,7 @@ class RecommenderSchemaSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommenderSchemaSummary:
+def _deserialize_json(data: dict) -> RecommenderSchemaSummary:
     out: RecommenderSchemaSummary = {}  # type: ignore[typeddict-item]
     if data.get("RecommenderSchemaName") is not None:
         out["recommender_schema_name"] = data["RecommenderSchemaName"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> RecommenderSchemaSummary:
         import capo_customer_profiles.types.recommender_schema_fields
 
         out["fields"] = (
-            capo_customer_profiles.types.recommender_schema_fields.deserialize_json(
+            capo_customer_profiles.types.recommender_schema_fields._deserialize_json(
                 data["Fields"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> RecommenderSchemaSummary:
     if data.get("CreatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["created_at"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["created_at"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> RecommenderSchemaSummary:
         import capo_customer_profiles.types.recommender_schema_status
 
         out["status"] = (
-            capo_customer_profiles.types.recommender_schema_status.deserialize_json(
+            capo_customer_profiles.types.recommender_schema_status._deserialize_json(
                 data["Status"]
             )
         )

@@ -9,5 +9,5 @@ SearchTextIntendedUse: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchTextIntendedUse) -> str:
+def _serialize_json(value: SearchTextIntendedUse) -> str:
     return value

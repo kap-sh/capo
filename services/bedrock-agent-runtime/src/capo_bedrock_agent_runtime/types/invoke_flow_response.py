@@ -20,7 +20,7 @@ class InvokeFlowResponse(TypedDict, closed=True):
     """<p>The unique identifier for the current flow execution.</p>"""
 
 
-def redact_sensitive(value: InvokeFlowResponse) -> dict[str, Any]:
+def _redact_sensitive(value: InvokeFlowResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "response_stream" in value:
         out["response_stream"] = "*** Streaming Data Redacted ***"

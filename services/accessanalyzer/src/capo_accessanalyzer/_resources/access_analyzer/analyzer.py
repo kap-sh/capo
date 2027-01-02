@@ -96,7 +96,7 @@ class Analyzer:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAnalyzer")
         )
         input_: capo_accessanalyzer.types.create_analyzer_request.CreateAnalyzerRequest = {
@@ -155,7 +155,7 @@ class Analyzer:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAnalyzer")
         )
         input_: capo_accessanalyzer.types.get_analyzer_request.GetAnalyzerRequest = {
@@ -208,7 +208,7 @@ class Analyzer:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAnalyzer")
         )
         input_: capo_accessanalyzer.types.update_analyzer_request.UpdateAnalyzerRequest = {
@@ -259,7 +259,7 @@ class Analyzer:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAnalyzer")
         )
         input_: capo_accessanalyzer.types.delete_analyzer_request.DeleteAnalyzerRequest = {
@@ -314,7 +314,7 @@ class Analyzer:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAnalyzers")
         )
         input_: capo_accessanalyzer.types.list_analyzers_request.ListAnalyzersRequest = {}
@@ -368,7 +368,7 @@ class Analyzer:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteServiceLinkedAnalyzer")
         )
         input_: capo_accessanalyzer.types.delete_service_linked_analyzer_request.DeleteServiceLinkedAnalyzerRequest = {
@@ -441,7 +441,7 @@ class AsyncAnalyzer:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAnalyzer")
         )
         input_: capo_accessanalyzer.types.create_analyzer_request.CreateAnalyzerRequest = {
@@ -501,7 +501,7 @@ class AsyncAnalyzer:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAnalyzer")
         )
         input_: capo_accessanalyzer.types.get_analyzer_request.GetAnalyzerRequest = {
@@ -555,7 +555,7 @@ class AsyncAnalyzer:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAnalyzer")
         )
         input_: capo_accessanalyzer.types.update_analyzer_request.UpdateAnalyzerRequest = {
@@ -607,7 +607,7 @@ class AsyncAnalyzer:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAnalyzer")
         )
         input_: capo_accessanalyzer.types.delete_analyzer_request.DeleteAnalyzerRequest = {
@@ -663,7 +663,7 @@ class AsyncAnalyzer:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAnalyzers")
         )
         input_: capo_accessanalyzer.types.list_analyzers_request.ListAnalyzersRequest = {}
@@ -718,7 +718,7 @@ class AsyncAnalyzer:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteServiceLinkedAnalyzer")
         )
         input_: capo_accessanalyzer.types.delete_service_linked_analyzer_request.DeleteServiceLinkedAnalyzerRequest = {

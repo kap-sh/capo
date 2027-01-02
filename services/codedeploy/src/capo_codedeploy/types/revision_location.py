@@ -32,82 +32,84 @@ class RevisionLocation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RevisionLocation) -> dict:
+def _serialize_aws_json_1_1(value: RevisionLocation) -> dict:
     out: dict = {}
     if "revision_type" in value:
         import capo_codedeploy.types.revision_location_type
 
         out["revisionType"] = (
-            capo_codedeploy.types.revision_location_type.serialize_aws_json_1_1(
+            capo_codedeploy.types.revision_location_type._serialize_aws_json_1_1(
                 value["revision_type"]
             )
         )
     if "s3_location" in value:
         import capo_codedeploy.types.s3_location
 
-        out["s3Location"] = capo_codedeploy.types.s3_location.serialize_aws_json_1_1(
+        out["s3Location"] = capo_codedeploy.types.s3_location._serialize_aws_json_1_1(
             value["s3_location"]
         )
     if "git_hub_location" in value:
         import capo_codedeploy.types.git_hub_location
 
         out["gitHubLocation"] = (
-            capo_codedeploy.types.git_hub_location.serialize_aws_json_1_1(
+            capo_codedeploy.types.git_hub_location._serialize_aws_json_1_1(
                 value["git_hub_location"]
             )
         )
     if "string" in value:
         import capo_codedeploy.types.raw_string
 
-        out["string"] = capo_codedeploy.types.raw_string.serialize_aws_json_1_1(
+        out["string"] = capo_codedeploy.types.raw_string._serialize_aws_json_1_1(
             value["string"]
         )
     if "app_spec_content" in value:
         import capo_codedeploy.types.app_spec_content
 
         out["appSpecContent"] = (
-            capo_codedeploy.types.app_spec_content.serialize_aws_json_1_1(
+            capo_codedeploy.types.app_spec_content._serialize_aws_json_1_1(
                 value["app_spec_content"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RevisionLocation:
+def _deserialize_aws_json_1_1(data: dict) -> RevisionLocation:
     out: RevisionLocation = {}  # type: ignore[typeddict-item]
     if data.get("revisionType") is not None:
         import capo_codedeploy.types.revision_location_type
 
         out["revision_type"] = (
-            capo_codedeploy.types.revision_location_type.deserialize_aws_json_1_1(
+            capo_codedeploy.types.revision_location_type._deserialize_aws_json_1_1(
                 data["revisionType"]
             )
         )
     if data.get("s3Location") is not None:
         import capo_codedeploy.types.s3_location
 
-        out["s3_location"] = capo_codedeploy.types.s3_location.deserialize_aws_json_1_1(
-            data["s3Location"]
+        out["s3_location"] = (
+            capo_codedeploy.types.s3_location._deserialize_aws_json_1_1(
+                data["s3Location"]
+            )
         )
     if data.get("gitHubLocation") is not None:
         import capo_codedeploy.types.git_hub_location
 
         out["git_hub_location"] = (
-            capo_codedeploy.types.git_hub_location.deserialize_aws_json_1_1(
+            capo_codedeploy.types.git_hub_location._deserialize_aws_json_1_1(
                 data["gitHubLocation"]
             )
         )
     if data.get("string") is not None:
         import capo_codedeploy.types.raw_string
 
-        out["string"] = capo_codedeploy.types.raw_string.deserialize_aws_json_1_1(
+        out["string"] = capo_codedeploy.types.raw_string._deserialize_aws_json_1_1(
             data["string"]
         )
     if data.get("appSpecContent") is not None:
         import capo_codedeploy.types.app_spec_content
 
         out["app_spec_content"] = (
-            capo_codedeploy.types.app_spec_content.deserialize_aws_json_1_1(
+            capo_codedeploy.types.app_spec_content._deserialize_aws_json_1_1(
                 data["appSpecContent"]
             )
         )
@@ -115,76 +117,78 @@ def deserialize_aws_json_1_1(data: dict) -> RevisionLocation:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RevisionLocation) -> dict:
+def _serialize_cbor(value: RevisionLocation) -> dict:
     out: dict = {}
     if "revision_type" in value:
         import capo_codedeploy.types.revision_location_type
 
         out["revisionType"] = (
-            capo_codedeploy.types.revision_location_type.serialize_cbor(
+            capo_codedeploy.types.revision_location_type._serialize_cbor(
                 value["revision_type"]
             )
         )
     if "s3_location" in value:
         import capo_codedeploy.types.s3_location
 
-        out["s3Location"] = capo_codedeploy.types.s3_location.serialize_cbor(
+        out["s3Location"] = capo_codedeploy.types.s3_location._serialize_cbor(
             value["s3_location"]
         )
     if "git_hub_location" in value:
         import capo_codedeploy.types.git_hub_location
 
-        out["gitHubLocation"] = capo_codedeploy.types.git_hub_location.serialize_cbor(
+        out["gitHubLocation"] = capo_codedeploy.types.git_hub_location._serialize_cbor(
             value["git_hub_location"]
         )
     if "string" in value:
         import capo_codedeploy.types.raw_string
 
-        out["string"] = capo_codedeploy.types.raw_string.serialize_cbor(value["string"])
+        out["string"] = capo_codedeploy.types.raw_string._serialize_cbor(
+            value["string"]
+        )
     if "app_spec_content" in value:
         import capo_codedeploy.types.app_spec_content
 
-        out["appSpecContent"] = capo_codedeploy.types.app_spec_content.serialize_cbor(
+        out["appSpecContent"] = capo_codedeploy.types.app_spec_content._serialize_cbor(
             value["app_spec_content"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> RevisionLocation:
+def _deserialize_cbor(data: dict) -> RevisionLocation:
     out: RevisionLocation = {}  # type: ignore[typeddict-item]
     if data.get("revisionType") is not None:
         import capo_codedeploy.types.revision_location_type
 
         out["revision_type"] = (
-            capo_codedeploy.types.revision_location_type.deserialize_cbor(
+            capo_codedeploy.types.revision_location_type._deserialize_cbor(
                 data["revisionType"]
             )
         )
     if data.get("s3Location") is not None:
         import capo_codedeploy.types.s3_location
 
-        out["s3_location"] = capo_codedeploy.types.s3_location.deserialize_cbor(
+        out["s3_location"] = capo_codedeploy.types.s3_location._deserialize_cbor(
             data["s3Location"]
         )
     if data.get("gitHubLocation") is not None:
         import capo_codedeploy.types.git_hub_location
 
         out["git_hub_location"] = (
-            capo_codedeploy.types.git_hub_location.deserialize_cbor(
+            capo_codedeploy.types.git_hub_location._deserialize_cbor(
                 data["gitHubLocation"]
             )
         )
     if data.get("string") is not None:
         import capo_codedeploy.types.raw_string
 
-        out["string"] = capo_codedeploy.types.raw_string.deserialize_cbor(
+        out["string"] = capo_codedeploy.types.raw_string._deserialize_cbor(
             data["string"]
         )
     if data.get("appSpecContent") is not None:
         import capo_codedeploy.types.app_spec_content
 
         out["app_spec_content"] = (
-            capo_codedeploy.types.app_spec_content.deserialize_cbor(
+            capo_codedeploy.types.app_spec_content._deserialize_cbor(
                 data["appSpecContent"]
             )
         )

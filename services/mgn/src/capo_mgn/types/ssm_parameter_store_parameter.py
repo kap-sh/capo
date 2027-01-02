@@ -17,14 +17,14 @@ class SsmParameterStoreParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SsmParameterStoreParameter) -> dict:
+def _serialize_json(value: SsmParameterStoreParameter) -> dict:
     out: dict = {}
     out["parameterType"] = value["parameter_type"]
     out["parameterName"] = value["parameter_name"]
     return out
 
 
-def deserialize_json(data: dict) -> SsmParameterStoreParameter:
+def _deserialize_json(data: dict) -> SsmParameterStoreParameter:
     out: SsmParameterStoreParameter = {}  # type: ignore[typeddict-item]
     if data.get("parameterType") is not None:
         out["parameter_type"] = data["parameterType"]

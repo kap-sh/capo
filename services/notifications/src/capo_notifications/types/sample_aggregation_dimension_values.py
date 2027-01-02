@@ -6,5 +6,5 @@ SampleAggregationDimensionValues: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SampleAggregationDimensionValues:
+def _deserialize_json(data: list) -> SampleAggregationDimensionValues:
     return [item for item in data if item is not None]

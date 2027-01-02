@@ -11,7 +11,7 @@ FoundationalDataSources: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FoundationalDataSources:
+def _deserialize_json(data: list) -> FoundationalDataSources:
     import capo_guardduty.types.investigation_detector_feature
 
     out: FoundationalDataSources = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> FoundationalDataSources:
         if item is None:
             continue
         out.append(
-            capo_guardduty.types.investigation_detector_feature.deserialize_json(item)
+            capo_guardduty.types.investigation_detector_feature._deserialize_json(item)
         )
     return out

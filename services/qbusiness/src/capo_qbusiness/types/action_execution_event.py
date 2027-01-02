@@ -23,24 +23,24 @@ class ActionExecutionEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionExecutionEvent) -> dict:
+def _serialize_json(value: ActionExecutionEvent) -> dict:
     out: dict = {}
     out["pluginId"] = value["plugin_id"]
     import capo_qbusiness.types.action_execution_payload
 
-    out["payload"] = capo_qbusiness.types.action_execution_payload.serialize_json(
+    out["payload"] = capo_qbusiness.types.action_execution_payload._serialize_json(
         value["payload"]
     )
     out["payloadFieldNameSeparator"] = value["payload_field_name_separator"]
     return out
 
 
-def serialize_event_json(value: ActionExecutionEvent) -> bytes:
+def _serialize_event_json(value: ActionExecutionEvent) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
         ":event-type": "actionExecutionEvent",
         ":content-type": "application/json",
     }
     payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
+    payload = json.dumps(_serialize_json(value)).encode("utf-8")
     return Message(headers=headers, payload=payload).encode()

@@ -6,5 +6,5 @@ ArnList: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArnList) -> list:
+def _serialize_json(value: ArnList) -> list:
     return list(value)

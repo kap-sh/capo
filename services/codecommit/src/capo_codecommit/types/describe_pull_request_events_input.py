@@ -28,14 +28,14 @@ class DescribePullRequestEventsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribePullRequestEventsInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribePullRequestEventsInput) -> dict:
     out: dict = {}
     out["pullRequestId"] = value["pull_request_id"]
     if "pull_request_event_type" in value:
         import capo_codecommit.types.pull_request_event_type
 
         out["pullRequestEventType"] = (
-            capo_codecommit.types.pull_request_event_type.serialize_aws_json_1_1(
+            capo_codecommit.types.pull_request_event_type._serialize_aws_json_1_1(
                 value["pull_request_event_type"]
             )
         )

@@ -27,7 +27,7 @@ class UpdateContributorInsightsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateContributorInsightsInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateContributorInsightsInput) -> dict:
     out: dict = {}
     out["TableName"] = value["table_name"]
     if "index_name" in value:
@@ -35,7 +35,7 @@ def serialize_aws_json_1_0(value: UpdateContributorInsightsInput) -> dict:
     import capo_dynamodb.types.contributor_insights_action
 
     out["ContributorInsightsAction"] = (
-        capo_dynamodb.types.contributor_insights_action.serialize_aws_json_1_0(
+        capo_dynamodb.types.contributor_insights_action._serialize_aws_json_1_0(
             value["contributor_insights_action"]
         )
     )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_0(value: UpdateContributorInsightsInput) -> dict:
         import capo_dynamodb.types.contributor_insights_mode
 
         out["ContributorInsightsMode"] = (
-            capo_dynamodb.types.contributor_insights_mode.serialize_aws_json_1_0(
+            capo_dynamodb.types.contributor_insights_mode._serialize_aws_json_1_0(
                 value["contributor_insights_mode"]
             )
         )

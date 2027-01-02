@@ -31,6 +31,6 @@ class ListFlowExecutionEventsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFlowExecutionEventsRequest) -> dict:
+def _serialize_json(value: ListFlowExecutionEventsRequest) -> dict:
     out: dict = {}
     return out

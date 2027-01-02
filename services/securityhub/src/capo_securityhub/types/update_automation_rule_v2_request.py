@@ -34,12 +34,12 @@ class UpdateAutomationRuleV2Request(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAutomationRuleV2Request) -> dict:
+def _serialize_json(value: UpdateAutomationRuleV2Request) -> dict:
     out: dict = {}
     if "rule_status" in value:
         import capo_securityhub.types.rule_status_v2
 
-        out["RuleStatus"] = capo_securityhub.types.rule_status_v2.serialize_json(
+        out["RuleStatus"] = capo_securityhub.types.rule_status_v2._serialize_json(
             value["rule_status"]
         )
     if "rule_order" in value:
@@ -59,14 +59,14 @@ def serialize_json(value: UpdateAutomationRuleV2Request) -> dict:
     if "criteria" in value:
         import capo_securityhub.types.criteria
 
-        out["Criteria"] = capo_securityhub.types.criteria.serialize_json(
+        out["Criteria"] = capo_securityhub.types.criteria._serialize_json(
             value["criteria"]
         )
     if "actions" in value:
         import capo_securityhub.types.automation_rules_action_list_v2
 
         out["Actions"] = (
-            capo_securityhub.types.automation_rules_action_list_v2.serialize_json(
+            capo_securityhub.types.automation_rules_action_list_v2._serialize_json(
                 value["actions"]
             )
         )

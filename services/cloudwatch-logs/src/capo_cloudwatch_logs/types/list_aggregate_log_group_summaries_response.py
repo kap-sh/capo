@@ -18,13 +18,13 @@ class ListAggregateLogGroupSummariesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAggregateLogGroupSummariesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListAggregateLogGroupSummariesResponse:
     out: ListAggregateLogGroupSummariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("aggregateLogGroupSummaries") is not None:
         import capo_cloudwatch_logs.types.aggregate_log_group_summaries
 
         out["aggregate_log_group_summaries"] = (
-            capo_cloudwatch_logs.types.aggregate_log_group_summaries.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.aggregate_log_group_summaries._deserialize_aws_json_1_1(
                 data["aggregateLogGroupSummaries"]
             )
         )

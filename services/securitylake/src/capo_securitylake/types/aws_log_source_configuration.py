@@ -23,22 +23,22 @@ class AwsLogSourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsLogSourceConfiguration) -> dict:
+def _serialize_json(value: AwsLogSourceConfiguration) -> dict:
     out: dict = {}
     if "accounts" in value:
         import capo_securitylake.types.account_list
 
-        out["accounts"] = capo_securitylake.types.account_list.serialize_json(
+        out["accounts"] = capo_securitylake.types.account_list._serialize_json(
             value["accounts"]
         )
     import capo_securitylake.types.region_list
 
-    out["regions"] = capo_securitylake.types.region_list.serialize_json(
+    out["regions"] = capo_securitylake.types.region_list._serialize_json(
         value["regions"]
     )
     import capo_securitylake.types.aws_log_source_name
 
-    out["sourceName"] = capo_securitylake.types.aws_log_source_name.serialize_json(
+    out["sourceName"] = capo_securitylake.types.aws_log_source_name._serialize_json(
         value["source_name"]
     )
     out["sourceVersion"] = value.get("source_version", "latest")

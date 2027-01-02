@@ -19,12 +19,12 @@ class SheetControlInfoIconLabelOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SheetControlInfoIconLabelOptions) -> dict:
+def _serialize_json(value: SheetControlInfoIconLabelOptions) -> dict:
     out: dict = {}
     if "visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["Visibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["Visibility"] = capo_quicksight.types.visibility._serialize_json(
             value["visibility"]
         )
     if "info_icon_text" in value:
@@ -32,12 +32,12 @@ def serialize_json(value: SheetControlInfoIconLabelOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SheetControlInfoIconLabelOptions:
+def _deserialize_json(data: dict) -> SheetControlInfoIconLabelOptions:
     out: SheetControlInfoIconLabelOptions = {}  # type: ignore[typeddict-item]
     if data.get("Visibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["Visibility"]
         )
     if data.get("InfoIconText") is not None:

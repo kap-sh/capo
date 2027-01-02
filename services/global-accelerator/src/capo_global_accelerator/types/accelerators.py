@@ -9,7 +9,7 @@ Accelerators: TypeAlias = list["capo_global_accelerator.types.accelerator.Accele
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Accelerators:
+def _deserialize_aws_json_1_1(data: list) -> Accelerators:
     import capo_global_accelerator.types.accelerator
 
     out: Accelerators = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> Accelerators:
         if item is None:
             continue
         out.append(
-            capo_global_accelerator.types.accelerator.deserialize_aws_json_1_1(item)
+            capo_global_accelerator.types.accelerator._deserialize_aws_json_1_1(item)
         )
     return out

@@ -28,7 +28,7 @@ class UpdateCalculatedAttributeDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCalculatedAttributeDefinitionRequest) -> dict:
+def _serialize_json(value: UpdateCalculatedAttributeDefinitionRequest) -> dict:
     out: dict = {}
     if "display_name" in value:
         out["DisplayName"] = value["display_name"]
@@ -37,13 +37,13 @@ def serialize_json(value: UpdateCalculatedAttributeDefinitionRequest) -> dict:
     if "conditions" in value:
         import capo_customer_profiles.types.conditions
 
-        out["Conditions"] = capo_customer_profiles.types.conditions.serialize_json(
+        out["Conditions"] = capo_customer_profiles.types.conditions._serialize_json(
             value["conditions"]
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: UpdateCalculatedAttributeDefinitionRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

@@ -22,14 +22,14 @@ class Filter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Filter) -> dict:
+def _serialize_aws_json_1_1(value: Filter) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     if "operator" in value:
         import capo_sagemaker.types.operator
 
-        out["Operator"] = capo_sagemaker.types.operator.serialize_aws_json_1_1(
+        out["Operator"] = capo_sagemaker.types.operator._serialize_aws_json_1_1(
             value["operator"]
         )
     if "value" in value:

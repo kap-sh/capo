@@ -14,7 +14,7 @@ class GetGlossaryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetGlossaryRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetGlossaryRequest) -> dict:
     out: dict = {}
     out["Identifier"] = value["identifier"]
     return out

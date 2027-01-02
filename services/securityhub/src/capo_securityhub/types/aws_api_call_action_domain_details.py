@@ -14,14 +14,14 @@ class AwsApiCallActionDomainDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsApiCallActionDomainDetails) -> dict:
+def _serialize_json(value: AwsApiCallActionDomainDetails) -> dict:
     out: dict = {}
     if "domain" in value:
         out["Domain"] = value["domain"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsApiCallActionDomainDetails:
+def _deserialize_json(data: dict) -> AwsApiCallActionDomainDetails:
     out: AwsApiCallActionDomainDetails = {}  # type: ignore[typeddict-item]
     if data.get("Domain") is not None:
         out["domain"] = data["Domain"]

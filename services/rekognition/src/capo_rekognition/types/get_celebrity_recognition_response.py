@@ -36,13 +36,13 @@ class GetCelebrityRecognitionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetCelebrityRecognitionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetCelebrityRecognitionResponse:
     out: GetCelebrityRecognitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobStatus") is not None:
         import capo_rekognition.types.video_job_status
 
         out["job_status"] = (
-            capo_rekognition.types.video_job_status.deserialize_aws_json_1_1(
+            capo_rekognition.types.video_job_status._deserialize_aws_json_1_1(
                 data["JobStatus"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetCelebrityRecognitionResponse:
         import capo_rekognition.types.video_metadata
 
         out["video_metadata"] = (
-            capo_rekognition.types.video_metadata.deserialize_aws_json_1_1(
+            capo_rekognition.types.video_metadata._deserialize_aws_json_1_1(
                 data["VideoMetadata"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetCelebrityRecognitionResponse:
         import capo_rekognition.types.celebrity_recognitions
 
         out["celebrities"] = (
-            capo_rekognition.types.celebrity_recognitions.deserialize_aws_json_1_1(
+            capo_rekognition.types.celebrity_recognitions._deserialize_aws_json_1_1(
                 data["Celebrities"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetCelebrityRecognitionResponse:
     if data.get("Video") is not None:
         import capo_rekognition.types.video
 
-        out["video"] = capo_rekognition.types.video.deserialize_aws_json_1_1(
+        out["video"] = capo_rekognition.types.video._deserialize_aws_json_1_1(
             data["Video"]
         )
     if data.get("JobTag") is not None:

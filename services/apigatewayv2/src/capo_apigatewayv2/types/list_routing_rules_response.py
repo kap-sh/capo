@@ -18,7 +18,7 @@ class ListRoutingRulesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRoutingRulesResponse:
+def _deserialize_json(data: dict) -> ListRoutingRulesResponse:
     out: ListRoutingRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> ListRoutingRulesResponse:
         import capo_apigatewayv2.types.__list_of_routing_rule
 
         out["routing_rules"] = (
-            capo_apigatewayv2.types.__list_of_routing_rule.deserialize_json(
+            capo_apigatewayv2.types.__list_of_routing_rule._deserialize_json(
                 data["routingRules"]
             )
         )

@@ -45,7 +45,7 @@ class CreateInvestigationGroupInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateInvestigationGroupInput) -> dict:
+def _serialize_json(value: CreateInvestigationGroupInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["roleArn"] = value["role_arn"]
@@ -53,7 +53,7 @@ def serialize_json(value: CreateInvestigationGroupInput) -> dict:
         import capo_aiops.types.encryption_configuration
 
         out["encryptionConfiguration"] = (
-            capo_aiops.types.encryption_configuration.serialize_json(
+            capo_aiops.types.encryption_configuration._serialize_json(
                 value["encryption_configuration"]
             )
         )
@@ -62,18 +62,18 @@ def serialize_json(value: CreateInvestigationGroupInput) -> dict:
     if "tags" in value:
         import capo_aiops.types.tags
 
-        out["tags"] = capo_aiops.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_aiops.types.tags._serialize_json(value["tags"])
     if "tag_key_boundaries" in value:
         import capo_aiops.types.tag_key_boundaries
 
-        out["tagKeyBoundaries"] = capo_aiops.types.tag_key_boundaries.serialize_json(
+        out["tagKeyBoundaries"] = capo_aiops.types.tag_key_boundaries._serialize_json(
             value["tag_key_boundaries"]
         )
     if "chatbot_notification_channel" in value:
         import capo_aiops.types.chatbot_notification_channel
 
         out["chatbotNotificationChannel"] = (
-            capo_aiops.types.chatbot_notification_channel.serialize_json(
+            capo_aiops.types.chatbot_notification_channel._serialize_json(
                 value["chatbot_notification_channel"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_json(value: CreateInvestigationGroupInput) -> dict:
         import capo_aiops.types.cross_account_configurations
 
         out["crossAccountConfigurations"] = (
-            capo_aiops.types.cross_account_configurations.serialize_json(
+            capo_aiops.types.cross_account_configurations._serialize_json(
                 value["cross_account_configurations"]
             )
         )

@@ -55,7 +55,7 @@ class ClusterNodeSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ClusterNodeSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterNodeSummary:
     out: ClusterNodeSummary = {}  # type: ignore[typeddict-item]
     if data.get("InstanceGroupName") is not None:
         out["instance_group_name"] = data["InstanceGroupName"]
@@ -67,21 +67,21 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterNodeSummary:
         import capo_sagemaker.types.cluster_instance_type
 
         out["instance_type"] = (
-            capo_sagemaker.types.cluster_instance_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_instance_type._deserialize_aws_json_1_1(
                 data["InstanceType"]
             )
         )
     if data.get("LaunchTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["launch_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["launch_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["LaunchTime"]
         )
     if data.get("LastSoftwareUpdateTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_software_update_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastSoftwareUpdateTime"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterNodeSummary:
         import capo_sagemaker.types.cluster_instance_status_details
 
         out["instance_status"] = (
-            capo_sagemaker.types.cluster_instance_status_details.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_instance_status_details._deserialize_aws_json_1_1(
                 data["InstanceStatus"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterNodeSummary:
         import capo_sagemaker.types.ultra_server_info
 
         out["ultra_server_info"] = (
-            capo_sagemaker.types.ultra_server_info.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ultra_server_info._deserialize_aws_json_1_1(
                 data["UltraServerInfo"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterNodeSummary:
         import capo_sagemaker.types.cluster_image_version_status
 
         out["image_version_status"] = (
-            capo_sagemaker.types.cluster_image_version_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_image_version_status._deserialize_aws_json_1_1(
                 data["ImageVersionStatus"]
             )
         )

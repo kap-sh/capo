@@ -11,12 +11,12 @@ ViewRepresentationInputList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ViewRepresentationInputList) -> list:
+def _serialize_aws_json_1_1(value: ViewRepresentationInputList) -> list:
     import capo_glue.types.view_representation_input
 
     out: list = []
     for item in value:
         out.append(
-            capo_glue.types.view_representation_input.serialize_aws_json_1_1(item)
+            capo_glue.types.view_representation_input._serialize_aws_json_1_1(item)
         )
     return out

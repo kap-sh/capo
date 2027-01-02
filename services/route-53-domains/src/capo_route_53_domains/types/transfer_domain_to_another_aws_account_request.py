@@ -17,7 +17,7 @@ class TransferDomainToAnotherAwsAccountRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TransferDomainToAnotherAwsAccountRequest) -> dict:
+def _serialize_aws_json_1_1(value: TransferDomainToAnotherAwsAccountRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     out["AccountId"] = value["account_id"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: TransferDomainToAnotherAwsAccountRequest) -> d
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TransferDomainToAnotherAwsAccountRequest) -> dict:
+def _serialize_cbor(value: TransferDomainToAnotherAwsAccountRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     out["AccountId"] = value["account_id"]

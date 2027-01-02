@@ -11,12 +11,12 @@ AddReplicaLocations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddReplicaLocations) -> list:
+def _serialize_json(value: AddReplicaLocations) -> list:
     import capo_synthetics.types.add_replica_location_input
 
     out: list = []
     for item in value:
         out.append(
-            capo_synthetics.types.add_replica_location_input.serialize_json(item)
+            capo_synthetics.types.add_replica_location_input._serialize_json(item)
         )
     return out

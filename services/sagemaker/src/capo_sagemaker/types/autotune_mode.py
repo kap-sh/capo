@@ -6,9 +6,9 @@ AutotuneMode: TypeAlias = Literal["Enabled",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutotuneMode) -> str:
+def _serialize_aws_json_1_1(value: AutotuneMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AutotuneMode:
+def _deserialize_aws_json_1_1(data: str) -> AutotuneMode:
     return cast(AutotuneMode, data)

@@ -21,7 +21,7 @@ class StartDeviceDiscoveryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartDeviceDiscoveryResponse:
+def _deserialize_json(data: dict) -> StartDeviceDiscoveryResponse:
     out: StartDeviceDiscoveryResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> StartDeviceDiscoveryResponse:
         import capo_iot_managed_integrations.types.discovery_started_at
 
         out["started_at"] = (
-            capo_iot_managed_integrations.types.discovery_started_at.deserialize_json(
+            capo_iot_managed_integrations.types.discovery_started_at._deserialize_json(
                 data["StartedAt"]
             )
         )

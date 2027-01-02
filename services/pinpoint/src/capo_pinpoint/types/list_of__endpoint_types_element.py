@@ -11,21 +11,21 @@ ListOf__EndpointTypesElement: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOf__EndpointTypesElement) -> list:
+def _serialize_json(value: ListOf__EndpointTypesElement) -> list:
     import capo_pinpoint.types.__endpoint_types_element
 
     out: list = []
     for item in value:
-        out.append(capo_pinpoint.types.__endpoint_types_element.serialize_json(item))
+        out.append(capo_pinpoint.types.__endpoint_types_element._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ListOf__EndpointTypesElement:
+def _deserialize_json(data: list) -> ListOf__EndpointTypesElement:
     import capo_pinpoint.types.__endpoint_types_element
 
     out: ListOf__EndpointTypesElement = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_pinpoint.types.__endpoint_types_element.deserialize_json(item))
+        out.append(capo_pinpoint.types.__endpoint_types_element._deserialize_json(item))
     return out

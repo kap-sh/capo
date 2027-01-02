@@ -29,11 +29,11 @@ class CreateAssetFileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAssetFileRequest) -> dict:
+def _serialize_json(value: CreateAssetFileRequest) -> dict:
     out: dict = {}
     import capo_devops_agent.types.asset_file_body
 
-    out["content"] = capo_devops_agent.types.asset_file_body.serialize_json(
+    out["content"] = capo_devops_agent.types.asset_file_body._serialize_json(
         value["content"]
     )
     if "metadata" in value:

@@ -40,7 +40,7 @@ RowFilter: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RowFilter) -> dict:
+def _serialize_json(value: RowFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RowFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -49,28 +49,30 @@ def serialize_json(value: RowFilter) -> dict:
         import capo_datazone.types.row_filter_expression
 
         return {
-            "expression": capo_datazone.types.row_filter_expression.serialize_json(
+            "expression": capo_datazone.types.row_filter_expression._serialize_json(
                 value["expression"]
             )
         }
     elif "and" in value:
         import capo_datazone.types.row_filter_list
 
-        return {"and": capo_datazone.types.row_filter_list.serialize_json(value["and"])}
+        return {
+            "and": capo_datazone.types.row_filter_list._serialize_json(value["and"])
+        }
     elif "or" in value:
         import capo_datazone.types.row_filter_list
 
-        return {"or": capo_datazone.types.row_filter_list.serialize_json(value["or"])}
+        return {"or": capo_datazone.types.row_filter_list._serialize_json(value["or"])}
     else:
         raise SerializationError("RowFilter: no variant present")
 
 
-def deserialize_json(data: dict) -> RowFilter:
+def _deserialize_json(data: dict) -> RowFilter:
     if data.get("expression") is not None:
         import capo_datazone.types.row_filter_expression
 
         return {
-            "expression": capo_datazone.types.row_filter_expression.deserialize_json(
+            "expression": capo_datazone.types.row_filter_expression._deserialize_json(
                 data["expression"]
             )
         }
@@ -78,12 +80,12 @@ def deserialize_json(data: dict) -> RowFilter:
         import capo_datazone.types.row_filter_list
 
         return {
-            "and": capo_datazone.types.row_filter_list.deserialize_json(data["and"])
+            "and": capo_datazone.types.row_filter_list._deserialize_json(data["and"])
         }
     elif data.get("or") is not None:
         import capo_datazone.types.row_filter_list
 
-        return {"or": capo_datazone.types.row_filter_list.deserialize_json(data["or"])}
+        return {"or": capo_datazone.types.row_filter_list._deserialize_json(data["or"])}
     else:
         name = next(
             (k for k, v in data.items() if v is not None and k != "__type"), None

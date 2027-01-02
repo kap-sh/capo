@@ -29,11 +29,11 @@ class Source(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Source) -> dict:
+def _serialize_aws_json_1_1(value: Source) -> dict:
     out: dict = {}
     import capo_config_service.types.owner
 
-    out["Owner"] = capo_config_service.types.owner.serialize_aws_json_1_1(
+    out["Owner"] = capo_config_service.types.owner._serialize_aws_json_1_1(
         value["owner"]
     )
     if "source_identifier" in value:
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: Source) -> dict:
         import capo_config_service.types.source_details
 
         out["SourceDetails"] = (
-            capo_config_service.types.source_details.serialize_aws_json_1_1(
+            capo_config_service.types.source_details._serialize_aws_json_1_1(
                 value["source_details"]
             )
         )
@@ -50,19 +50,19 @@ def serialize_aws_json_1_1(value: Source) -> dict:
         import capo_config_service.types.custom_policy_details
 
         out["CustomPolicyDetails"] = (
-            capo_config_service.types.custom_policy_details.serialize_aws_json_1_1(
+            capo_config_service.types.custom_policy_details._serialize_aws_json_1_1(
                 value["custom_policy_details"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Source:
+def _deserialize_aws_json_1_1(data: dict) -> Source:
     out: Source = {}  # type: ignore[typeddict-item]
     if data.get("Owner") is not None:
         import capo_config_service.types.owner
 
-        out["owner"] = capo_config_service.types.owner.deserialize_aws_json_1_1(
+        out["owner"] = capo_config_service.types.owner._deserialize_aws_json_1_1(
             data["Owner"]
         )
     else:
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> Source:
         import capo_config_service.types.source_details
 
         out["source_details"] = (
-            capo_config_service.types.source_details.deserialize_aws_json_1_1(
+            capo_config_service.types.source_details._deserialize_aws_json_1_1(
                 data["SourceDetails"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> Source:
         import capo_config_service.types.custom_policy_details
 
         out["custom_policy_details"] = (
-            capo_config_service.types.custom_policy_details.deserialize_aws_json_1_1(
+            capo_config_service.types.custom_policy_details._deserialize_aws_json_1_1(
                 data["CustomPolicyDetails"]
             )
         )

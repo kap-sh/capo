@@ -14,12 +14,12 @@ class GetAdministratorAccountResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAdministratorAccountResponse:
+def _deserialize_json(data: dict) -> GetAdministratorAccountResponse:
     out: GetAdministratorAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("administrator") is not None:
         import capo_macie2.types.invitation
 
-        out["administrator"] = capo_macie2.types.invitation.deserialize_json(
+        out["administrator"] = capo_macie2.types.invitation._deserialize_json(
             data["administrator"]
         )
     return out

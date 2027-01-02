@@ -9,9 +9,9 @@ OrchestrationControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrchestrationControl) -> str:
+def _serialize_json(value: OrchestrationControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OrchestrationControl:
+def _deserialize_json(data: str) -> OrchestrationControl:
     return cast(OrchestrationControl, data)

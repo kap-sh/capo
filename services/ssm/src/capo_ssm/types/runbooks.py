@@ -9,21 +9,21 @@ Runbooks: TypeAlias = list["capo_ssm.types.runbook.Runbook"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Runbooks) -> list:
+def _serialize_aws_json_1_1(value: Runbooks) -> list:
     import capo_ssm.types.runbook
 
     out: list = []
     for item in value:
-        out.append(capo_ssm.types.runbook.serialize_aws_json_1_1(item))
+        out.append(capo_ssm.types.runbook._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> Runbooks:
+def _deserialize_aws_json_1_1(data: list) -> Runbooks:
     import capo_ssm.types.runbook
 
     out: Runbooks = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ssm.types.runbook.deserialize_aws_json_1_1(item))
+        out.append(capo_ssm.types.runbook._deserialize_aws_json_1_1(item))
     return out

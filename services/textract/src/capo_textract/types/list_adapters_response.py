@@ -17,12 +17,12 @@ class ListAdaptersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAdaptersResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListAdaptersResponse:
     out: ListAdaptersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Adapters") is not None:
         import capo_textract.types.adapter_list
 
-        out["adapters"] = capo_textract.types.adapter_list.deserialize_aws_json_1_1(
+        out["adapters"] = capo_textract.types.adapter_list._deserialize_aws_json_1_1(
             data["Adapters"]
         )
     if data.get("NextToken") is not None:
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListAdaptersResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAdaptersResponse:
+def _deserialize_cbor(data: dict) -> ListAdaptersResponse:
     out: ListAdaptersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Adapters") is not None:
         import capo_textract.types.adapter_list
 
-        out["adapters"] = capo_textract.types.adapter_list.deserialize_cbor(
+        out["adapters"] = capo_textract.types.adapter_list._deserialize_cbor(
             data["Adapters"]
         )
     if data.get("NextToken") is not None:

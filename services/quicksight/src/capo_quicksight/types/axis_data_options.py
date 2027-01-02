@@ -21,32 +21,34 @@ class AxisDataOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AxisDataOptions) -> dict:
+def _serialize_json(value: AxisDataOptions) -> dict:
     out: dict = {}
     if "numeric_axis_options" in value:
         import capo_quicksight.types.numeric_axis_options
 
         out["NumericAxisOptions"] = (
-            capo_quicksight.types.numeric_axis_options.serialize_json(
+            capo_quicksight.types.numeric_axis_options._serialize_json(
                 value["numeric_axis_options"]
             )
         )
     if "date_axis_options" in value:
         import capo_quicksight.types.date_axis_options
 
-        out["DateAxisOptions"] = capo_quicksight.types.date_axis_options.serialize_json(
-            value["date_axis_options"]
+        out["DateAxisOptions"] = (
+            capo_quicksight.types.date_axis_options._serialize_json(
+                value["date_axis_options"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AxisDataOptions:
+def _deserialize_json(data: dict) -> AxisDataOptions:
     out: AxisDataOptions = {}  # type: ignore[typeddict-item]
     if data.get("NumericAxisOptions") is not None:
         import capo_quicksight.types.numeric_axis_options
 
         out["numeric_axis_options"] = (
-            capo_quicksight.types.numeric_axis_options.deserialize_json(
+            capo_quicksight.types.numeric_axis_options._deserialize_json(
                 data["NumericAxisOptions"]
             )
         )
@@ -54,7 +56,7 @@ def deserialize_json(data: dict) -> AxisDataOptions:
         import capo_quicksight.types.date_axis_options
 
         out["date_axis_options"] = (
-            capo_quicksight.types.date_axis_options.deserialize_json(
+            capo_quicksight.types.date_axis_options._deserialize_json(
                 data["DateAxisOptions"]
             )
         )

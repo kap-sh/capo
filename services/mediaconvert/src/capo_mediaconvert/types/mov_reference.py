@@ -10,9 +10,9 @@ MovReference: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MovReference) -> str:
+def _serialize_json(value: MovReference) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MovReference:
+def _deserialize_json(data: str) -> MovReference:
     return cast(MovReference, data)

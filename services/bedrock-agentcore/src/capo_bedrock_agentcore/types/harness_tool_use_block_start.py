@@ -24,7 +24,7 @@ class HarnessToolUseBlockStart(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HarnessToolUseBlockStart:
+def _deserialize_json(data: dict) -> HarnessToolUseBlockStart:
     out: HarnessToolUseBlockStart = {}  # type: ignore[typeddict-item]
     if data.get("toolUseId") is not None:
         out["tool_use_id"] = data["toolUseId"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> HarnessToolUseBlockStart:
         import capo_bedrock_agentcore.types.harness_tool_use_type
 
         out["type"] = (
-            capo_bedrock_agentcore.types.harness_tool_use_type.deserialize_json(
+            capo_bedrock_agentcore.types.harness_tool_use_type._deserialize_json(
                 data["type"]
             )
         )

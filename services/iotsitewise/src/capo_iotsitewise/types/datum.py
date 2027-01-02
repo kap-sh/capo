@@ -23,20 +23,22 @@ class Datum(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Datum:
+def _deserialize_json(data: dict) -> Datum:
     out: Datum = {}  # type: ignore[typeddict-item]
     if data.get("scalarValue") is not None:
         out["scalar_value"] = data["scalarValue"]
     if data.get("arrayValue") is not None:
         import capo_iotsitewise.types.datum_list
 
-        out["array_value"] = capo_iotsitewise.types.datum_list.deserialize_json(
+        out["array_value"] = capo_iotsitewise.types.datum_list._deserialize_json(
             data["arrayValue"]
         )
     if data.get("rowValue") is not None:
         import capo_iotsitewise.types.row
 
-        out["row_value"] = capo_iotsitewise.types.row.deserialize_json(data["rowValue"])
+        out["row_value"] = capo_iotsitewise.types.row._deserialize_json(
+            data["rowValue"]
+        )
     if data.get("nullValue") is not None:
         out["null_value"] = data["nullValue"]
     return out

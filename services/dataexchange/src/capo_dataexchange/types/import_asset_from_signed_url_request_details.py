@@ -22,7 +22,7 @@ class ImportAssetFromSignedUrlRequestDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportAssetFromSignedUrlRequestDetails) -> dict:
+def _serialize_json(value: ImportAssetFromSignedUrlRequestDetails) -> dict:
     out: dict = {}
     out["AssetName"] = value["asset_name"]
     out["DataSetId"] = value["data_set_id"]

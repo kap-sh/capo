@@ -32,13 +32,13 @@ class DescribeProductAsAdminOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeProductAsAdminOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeProductAsAdminOutput:
     out: DescribeProductAsAdminOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProductViewDetail") is not None:
         import capo_service_catalog.types.product_view_detail
 
         out["product_view_detail"] = (
-            capo_service_catalog.types.product_view_detail.deserialize_aws_json_1_1(
+            capo_service_catalog.types.product_view_detail._deserialize_aws_json_1_1(
                 data["ProductViewDetail"]
             )
         )
@@ -46,41 +46,41 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeProductAsAdminOutput:
         import capo_service_catalog.types.provisioning_artifact_summaries
 
         out["provisioning_artifact_summaries"] = (
-            capo_service_catalog.types.provisioning_artifact_summaries.deserialize_aws_json_1_1(
+            capo_service_catalog.types.provisioning_artifact_summaries._deserialize_aws_json_1_1(
                 data["ProvisioningArtifactSummaries"]
             )
         )
     if data.get("Tags") is not None:
         import capo_service_catalog.types.tags
 
-        out["tags"] = capo_service_catalog.types.tags.deserialize_aws_json_1_1(
+        out["tags"] = capo_service_catalog.types.tags._deserialize_aws_json_1_1(
             data["Tags"]
         )
     if data.get("TagOptions") is not None:
         import capo_service_catalog.types.tag_option_details
 
         out["tag_options"] = (
-            capo_service_catalog.types.tag_option_details.deserialize_aws_json_1_1(
+            capo_service_catalog.types.tag_option_details._deserialize_aws_json_1_1(
                 data["TagOptions"]
             )
         )
     if data.get("Budgets") is not None:
         import capo_service_catalog.types.budgets
 
-        out["budgets"] = capo_service_catalog.types.budgets.deserialize_aws_json_1_1(
+        out["budgets"] = capo_service_catalog.types.budgets._deserialize_aws_json_1_1(
             data["Budgets"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeProductAsAdminOutput:
+def _deserialize_cbor(data: dict) -> DescribeProductAsAdminOutput:
     out: DescribeProductAsAdminOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProductViewDetail") is not None:
         import capo_service_catalog.types.product_view_detail
 
         out["product_view_detail"] = (
-            capo_service_catalog.types.product_view_detail.deserialize_cbor(
+            capo_service_catalog.types.product_view_detail._deserialize_cbor(
                 data["ProductViewDetail"]
             )
         )
@@ -88,26 +88,26 @@ def deserialize_cbor(data: dict) -> DescribeProductAsAdminOutput:
         import capo_service_catalog.types.provisioning_artifact_summaries
 
         out["provisioning_artifact_summaries"] = (
-            capo_service_catalog.types.provisioning_artifact_summaries.deserialize_cbor(
+            capo_service_catalog.types.provisioning_artifact_summaries._deserialize_cbor(
                 data["ProvisioningArtifactSummaries"]
             )
         )
     if data.get("Tags") is not None:
         import capo_service_catalog.types.tags
 
-        out["tags"] = capo_service_catalog.types.tags.deserialize_cbor(data["Tags"])
+        out["tags"] = capo_service_catalog.types.tags._deserialize_cbor(data["Tags"])
     if data.get("TagOptions") is not None:
         import capo_service_catalog.types.tag_option_details
 
         out["tag_options"] = (
-            capo_service_catalog.types.tag_option_details.deserialize_cbor(
+            capo_service_catalog.types.tag_option_details._deserialize_cbor(
                 data["TagOptions"]
             )
         )
     if data.get("Budgets") is not None:
         import capo_service_catalog.types.budgets
 
-        out["budgets"] = capo_service_catalog.types.budgets.deserialize_cbor(
+        out["budgets"] = capo_service_catalog.types.budgets._deserialize_cbor(
             data["Budgets"]
         )
     return out

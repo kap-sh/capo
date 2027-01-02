@@ -29,14 +29,14 @@ class StartPipelineExecutionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartPipelineExecutionInput) -> dict:
+def _serialize_aws_json_1_1(value: StartPipelineExecutionInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "variables" in value:
         import capo_codepipeline.types.pipeline_variable_list
 
         out["variables"] = (
-            capo_codepipeline.types.pipeline_variable_list.serialize_aws_json_1_1(
+            capo_codepipeline.types.pipeline_variable_list._serialize_aws_json_1_1(
                 value["variables"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: StartPipelineExecutionInput) -> dict:
         import capo_codepipeline.types.source_revision_override_list
 
         out["sourceRevisions"] = (
-            capo_codepipeline.types.source_revision_override_list.serialize_aws_json_1_1(
+            capo_codepipeline.types.source_revision_override_list._serialize_aws_json_1_1(
                 value["source_revisions"]
             )
         )
@@ -54,14 +54,14 @@ def serialize_aws_json_1_1(value: StartPipelineExecutionInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartPipelineExecutionInput) -> dict:
+def _serialize_cbor(value: StartPipelineExecutionInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "variables" in value:
         import capo_codepipeline.types.pipeline_variable_list
 
         out["variables"] = (
-            capo_codepipeline.types.pipeline_variable_list.serialize_cbor(
+            capo_codepipeline.types.pipeline_variable_list._serialize_cbor(
                 value["variables"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_cbor(value: StartPipelineExecutionInput) -> dict:
         import capo_codepipeline.types.source_revision_override_list
 
         out["sourceRevisions"] = (
-            capo_codepipeline.types.source_revision_override_list.serialize_cbor(
+            capo_codepipeline.types.source_revision_override_list._serialize_cbor(
                 value["source_revisions"]
             )
         )

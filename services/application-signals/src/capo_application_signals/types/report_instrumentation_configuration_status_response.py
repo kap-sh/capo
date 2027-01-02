@@ -18,7 +18,7 @@ class ReportInstrumentationConfigurationStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReportInstrumentationConfigurationStatusResponse:
+def _deserialize_json(data: dict) -> ReportInstrumentationConfigurationStatusResponse:
     out: ReportInstrumentationConfigurationStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("Service") is not None:
         out["service"] = data["Service"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> ReportInstrumentationConfigurationStatusResp
         import capo_application_signals.types.unprocessed_status_event_list
 
         out["unprocessed_status_events"] = (
-            capo_application_signals.types.unprocessed_status_event_list.deserialize_json(
+            capo_application_signals.types.unprocessed_status_event_list._deserialize_json(
                 data["UnprocessedStatusEvents"]
             )
         )

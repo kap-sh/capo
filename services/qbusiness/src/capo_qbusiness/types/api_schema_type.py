@@ -6,9 +6,9 @@ APISchemaType: TypeAlias = Literal["OPEN_API_V3",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: APISchemaType) -> str:
+def _serialize_json(value: APISchemaType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> APISchemaType:
+def _deserialize_json(data: str) -> APISchemaType:
     return cast(APISchemaType, data)

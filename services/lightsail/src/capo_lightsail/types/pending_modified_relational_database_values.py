@@ -22,7 +22,7 @@ class PendingModifiedRelationalDatabaseValues(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PendingModifiedRelationalDatabaseValues:
+def _deserialize_aws_json_1_1(data: dict) -> PendingModifiedRelationalDatabaseValues:
     out: PendingModifiedRelationalDatabaseValues = {}  # type: ignore[typeddict-item]
     if data.get("masterUserPassword") is not None:
         out["master_user_password"] = data["masterUserPassword"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> PendingModifiedRelationalDatabaseVal
     return out
 
 
-def redact_sensitive(value: PendingModifiedRelationalDatabaseValues) -> dict[str, Any]:
+def _redact_sensitive(value: PendingModifiedRelationalDatabaseValues) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "master_user_password" in value:
         out["master_user_password"] = "*** Sensitive Data Redacted ***"

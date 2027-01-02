@@ -16,26 +16,26 @@ class CaptchaConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CaptchaConfig) -> dict:
+def _serialize_aws_json_1_1(value: CaptchaConfig) -> dict:
     out: dict = {}
     if "immunity_time_property" in value:
         import capo_wafv2.types.immunity_time_property
 
         out["ImmunityTimeProperty"] = (
-            capo_wafv2.types.immunity_time_property.serialize_aws_json_1_1(
+            capo_wafv2.types.immunity_time_property._serialize_aws_json_1_1(
                 value["immunity_time_property"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CaptchaConfig:
+def _deserialize_aws_json_1_1(data: dict) -> CaptchaConfig:
     out: CaptchaConfig = {}  # type: ignore[typeddict-item]
     if data.get("ImmunityTimeProperty") is not None:
         import capo_wafv2.types.immunity_time_property
 
         out["immunity_time_property"] = (
-            capo_wafv2.types.immunity_time_property.deserialize_aws_json_1_1(
+            capo_wafv2.types.immunity_time_property._deserialize_aws_json_1_1(
                 data["ImmunityTimeProperty"]
             )
         )

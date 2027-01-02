@@ -23,7 +23,7 @@ class UpdateParallelDataRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateParallelDataRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateParallelDataRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: UpdateParallelDataRequest) -> dict:
     import capo_translate.types.parallel_data_config
 
     out["ParallelDataConfig"] = (
-        capo_translate.types.parallel_data_config.serialize_aws_json_1_1(
+        capo_translate.types.parallel_data_config._serialize_aws_json_1_1(
             value["parallel_data_config"]
         )
     )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: UpdateParallelDataRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateParallelDataRequest) -> dict:
+def _serialize_cbor(value: UpdateParallelDataRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -48,7 +48,7 @@ def serialize_cbor(value: UpdateParallelDataRequest) -> dict:
     import capo_translate.types.parallel_data_config
 
     out["ParallelDataConfig"] = (
-        capo_translate.types.parallel_data_config.serialize_cbor(
+        capo_translate.types.parallel_data_config._serialize_cbor(
             value["parallel_data_config"]
         )
     )

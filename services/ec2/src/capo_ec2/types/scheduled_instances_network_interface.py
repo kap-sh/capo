@@ -51,7 +51,7 @@ class ScheduledInstancesNetworkInterface(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ScheduledInstancesNetworkInterface, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -76,7 +76,7 @@ def serialize_ec2_query(
     if "groups" in value:
         import capo_ec2.types.scheduled_instances_security_group_id_set
 
-        capo_ec2.types.scheduled_instances_security_group_id_set.serialize_ec2_query(
+        capo_ec2.types.scheduled_instances_security_group_id_set._serialize_ec2_query(
             value["groups"], pairs, f"{key_prefix}Group"
         )
     if "ipv6_address_count" in value:
@@ -86,7 +86,7 @@ def serialize_ec2_query(
     if "ipv6_addresses" in value:
         import capo_ec2.types.scheduled_instances_ipv6_address_list
 
-        capo_ec2.types.scheduled_instances_ipv6_address_list.serialize_ec2_query(
+        capo_ec2.types.scheduled_instances_ipv6_address_list._serialize_ec2_query(
             value["ipv6_addresses"], pairs, f"{key_prefix}Ipv6Address"
         )
     if "network_interface_id" in value:
@@ -100,7 +100,7 @@ def serialize_ec2_query(
     if "private_ip_address_configs" in value:
         import capo_ec2.types.private_ip_address_config_set
 
-        capo_ec2.types.private_ip_address_config_set.serialize_ec2_query(
+        capo_ec2.types.private_ip_address_config_set._serialize_ec2_query(
             value["private_ip_address_configs"],
             pairs,
             f"{key_prefix}PrivateIpAddressConfig",

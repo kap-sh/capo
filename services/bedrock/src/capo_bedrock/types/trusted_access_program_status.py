@@ -13,5 +13,5 @@ TrustedAccessProgramStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TrustedAccessProgramStatus:
+def _deserialize_json(data: str) -> TrustedAccessProgramStatus:
     return cast(TrustedAccessProgramStatus, data)

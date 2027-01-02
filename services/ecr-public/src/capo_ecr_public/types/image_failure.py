@@ -24,13 +24,13 @@ class ImageFailure(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ImageFailure:
+def _deserialize_aws_json_1_1(data: dict) -> ImageFailure:
     out: ImageFailure = {}  # type: ignore[typeddict-item]
     if data.get("imageId") is not None:
         import capo_ecr_public.types.image_identifier
 
         out["image_id"] = (
-            capo_ecr_public.types.image_identifier.deserialize_aws_json_1_1(
+            capo_ecr_public.types.image_identifier._deserialize_aws_json_1_1(
                 data["imageId"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageFailure:
         import capo_ecr_public.types.image_failure_code
 
         out["failure_code"] = (
-            capo_ecr_public.types.image_failure_code.deserialize_aws_json_1_1(
+            capo_ecr_public.types.image_failure_code._deserialize_aws_json_1_1(
                 data["failureCode"]
             )
         )

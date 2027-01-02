@@ -8,11 +8,11 @@ class OutputFlowNodeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputFlowNodeConfiguration) -> dict:
+def _serialize_json(value: OutputFlowNodeConfiguration) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> OutputFlowNodeConfiguration:
+def _deserialize_json(data: dict) -> OutputFlowNodeConfiguration:
     out: OutputFlowNodeConfiguration = {}  # type: ignore[typeddict-item]
     return out

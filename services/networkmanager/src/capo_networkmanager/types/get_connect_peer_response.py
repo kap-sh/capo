@@ -14,12 +14,12 @@ class GetConnectPeerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetConnectPeerResponse:
+def _deserialize_json(data: dict) -> GetConnectPeerResponse:
     out: GetConnectPeerResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConnectPeer") is not None:
         import capo_networkmanager.types.connect_peer
 
-        out["connect_peer"] = capo_networkmanager.types.connect_peer.deserialize_json(
+        out["connect_peer"] = capo_networkmanager.types.connect_peer._deserialize_json(
             data["ConnectPeer"]
         )
     return out

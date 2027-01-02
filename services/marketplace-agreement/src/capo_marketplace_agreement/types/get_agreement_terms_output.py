@@ -19,13 +19,13 @@ class GetAgreementTermsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetAgreementTermsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetAgreementTermsOutput:
     out: GetAgreementTermsOutput = {}  # type: ignore[typeddict-item]
     if data.get("acceptedTerms") is not None:
         import capo_marketplace_agreement.types.accepted_term_list
 
         out["accepted_terms"] = (
-            capo_marketplace_agreement.types.accepted_term_list.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.accepted_term_list._deserialize_aws_json_1_0(
                 data["acceptedTerms"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_0(data: dict) -> GetAgreementTermsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetAgreementTermsOutput:
+def _deserialize_cbor(data: dict) -> GetAgreementTermsOutput:
     out: GetAgreementTermsOutput = {}  # type: ignore[typeddict-item]
     if data.get("acceptedTerms") is not None:
         import capo_marketplace_agreement.types.accepted_term_list
 
         out["accepted_terms"] = (
-            capo_marketplace_agreement.types.accepted_term_list.deserialize_cbor(
+            capo_marketplace_agreement.types.accepted_term_list._deserialize_cbor(
                 data["acceptedTerms"]
             )
         )

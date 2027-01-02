@@ -58,12 +58,12 @@ AutomatedReasoningCheckFinding: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningCheckFinding:
+def _deserialize_json(data: dict) -> AutomatedReasoningCheckFinding:
     if data.get("valid") is not None:
         import capo_bedrock.types.automated_reasoning_check_valid_finding
 
         return {
-            "valid": capo_bedrock.types.automated_reasoning_check_valid_finding.deserialize_json(
+            "valid": capo_bedrock.types.automated_reasoning_check_valid_finding._deserialize_json(
                 data["valid"]
             )
         }
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningCheckFinding:
         import capo_bedrock.types.automated_reasoning_check_invalid_finding
 
         return {
-            "invalid": capo_bedrock.types.automated_reasoning_check_invalid_finding.deserialize_json(
+            "invalid": capo_bedrock.types.automated_reasoning_check_invalid_finding._deserialize_json(
                 data["invalid"]
             )
         }
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningCheckFinding:
         import capo_bedrock.types.automated_reasoning_check_satisfiable_finding
 
         return {
-            "satisfiable": capo_bedrock.types.automated_reasoning_check_satisfiable_finding.deserialize_json(
+            "satisfiable": capo_bedrock.types.automated_reasoning_check_satisfiable_finding._deserialize_json(
                 data["satisfiable"]
             )
         }
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningCheckFinding:
         import capo_bedrock.types.automated_reasoning_check_impossible_finding
 
         return {
-            "impossible": capo_bedrock.types.automated_reasoning_check_impossible_finding.deserialize_json(
+            "impossible": capo_bedrock.types.automated_reasoning_check_impossible_finding._deserialize_json(
                 data["impossible"]
             )
         }
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningCheckFinding:
         import capo_bedrock.types.automated_reasoning_check_translation_ambiguous_finding
 
         return {
-            "translationAmbiguous": capo_bedrock.types.automated_reasoning_check_translation_ambiguous_finding.deserialize_json(
+            "translationAmbiguous": capo_bedrock.types.automated_reasoning_check_translation_ambiguous_finding._deserialize_json(
                 data["translationAmbiguous"]
             )
         }
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningCheckFinding:
         import capo_bedrock.types.automated_reasoning_check_too_complex_finding
 
         return {
-            "tooComplex": capo_bedrock.types.automated_reasoning_check_too_complex_finding.deserialize_json(
+            "tooComplex": capo_bedrock.types.automated_reasoning_check_too_complex_finding._deserialize_json(
                 data["tooComplex"]
             )
         }
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningCheckFinding:
         import capo_bedrock.types.automated_reasoning_check_no_translations_finding
 
         return {
-            "noTranslations": capo_bedrock.types.automated_reasoning_check_no_translations_finding.deserialize_json(
+            "noTranslations": capo_bedrock.types.automated_reasoning_check_no_translations_finding._deserialize_json(
                 data["noTranslations"]
             )
         }
@@ -126,13 +126,13 @@ def deserialize_json(data: dict) -> AutomatedReasoningCheckFinding:
         )
 
 
-def redact_sensitive(value: AutomatedReasoningCheckFinding) -> dict[str, Any]:
+def _redact_sensitive(value: AutomatedReasoningCheckFinding) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "valid" in value:
         import capo_bedrock.types.automated_reasoning_check_valid_finding
 
         out["valid"] = (
-            capo_bedrock.types.automated_reasoning_check_valid_finding.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_check_valid_finding._redact_sensitive(
                 value["valid"]
             )
         )
@@ -140,7 +140,7 @@ def redact_sensitive(value: AutomatedReasoningCheckFinding) -> dict[str, Any]:
         import capo_bedrock.types.automated_reasoning_check_invalid_finding
 
         out["invalid"] = (
-            capo_bedrock.types.automated_reasoning_check_invalid_finding.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_check_invalid_finding._redact_sensitive(
                 value["invalid"]
             )
         )
@@ -148,7 +148,7 @@ def redact_sensitive(value: AutomatedReasoningCheckFinding) -> dict[str, Any]:
         import capo_bedrock.types.automated_reasoning_check_satisfiable_finding
 
         out["satisfiable"] = (
-            capo_bedrock.types.automated_reasoning_check_satisfiable_finding.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_check_satisfiable_finding._redact_sensitive(
                 value["satisfiable"]
             )
         )
@@ -156,7 +156,7 @@ def redact_sensitive(value: AutomatedReasoningCheckFinding) -> dict[str, Any]:
         import capo_bedrock.types.automated_reasoning_check_impossible_finding
 
         out["impossible"] = (
-            capo_bedrock.types.automated_reasoning_check_impossible_finding.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_check_impossible_finding._redact_sensitive(
                 value["impossible"]
             )
         )
@@ -164,7 +164,7 @@ def redact_sensitive(value: AutomatedReasoningCheckFinding) -> dict[str, Any]:
         import capo_bedrock.types.automated_reasoning_check_translation_ambiguous_finding
 
         out["translationAmbiguous"] = (
-            capo_bedrock.types.automated_reasoning_check_translation_ambiguous_finding.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_check_translation_ambiguous_finding._redact_sensitive(
                 value["translationAmbiguous"]
             )
         )

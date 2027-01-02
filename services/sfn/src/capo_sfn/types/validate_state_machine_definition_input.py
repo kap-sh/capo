@@ -27,20 +27,20 @@ class ValidateStateMachineDefinitionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ValidateStateMachineDefinitionInput) -> dict:
+def _serialize_aws_json_1_0(value: ValidateStateMachineDefinitionInput) -> dict:
     out: dict = {}
     out["definition"] = value["definition"]
     if "type" in value:
         import capo_sfn.types.state_machine_type
 
-        out["type"] = capo_sfn.types.state_machine_type.serialize_aws_json_1_0(
+        out["type"] = capo_sfn.types.state_machine_type._serialize_aws_json_1_0(
             value["type"]
         )
     if "severity" in value:
         import capo_sfn.types.validate_state_machine_definition_severity
 
         out["severity"] = (
-            capo_sfn.types.validate_state_machine_definition_severity.serialize_aws_json_1_0(
+            capo_sfn.types.validate_state_machine_definition_severity._serialize_aws_json_1_0(
                 value["severity"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_0(value: ValidateStateMachineDefinitionInput) -> dict:
     return out
 
 
-def redact_sensitive(value: ValidateStateMachineDefinitionInput) -> dict[str, Any]:
+def _redact_sensitive(value: ValidateStateMachineDefinitionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "definition" in value:
         out["definition"] = "*** Sensitive Data Redacted ***"

@@ -19,20 +19,20 @@ class DescribeRecoveryInstancesRequestFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeRecoveryInstancesRequestFilters) -> dict:
+def _serialize_json(value: DescribeRecoveryInstancesRequestFilters) -> dict:
     out: dict = {}
     if "recovery_instance_i_ds" in value:
         import capo_drs.types.recovery_instance_i_ds
 
         out["recoveryInstanceIDs"] = (
-            capo_drs.types.recovery_instance_i_ds.serialize_json(
+            capo_drs.types.recovery_instance_i_ds._serialize_json(
                 value["recovery_instance_i_ds"]
             )
         )
     if "source_server_i_ds" in value:
         import capo_drs.types.source_server_i_ds
 
-        out["sourceServerIDs"] = capo_drs.types.source_server_i_ds.serialize_json(
+        out["sourceServerIDs"] = capo_drs.types.source_server_i_ds._serialize_json(
             value["source_server_i_ds"]
         )
     return out

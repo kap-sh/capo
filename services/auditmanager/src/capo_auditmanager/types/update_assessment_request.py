@@ -35,7 +35,7 @@ class UpdateAssessmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAssessmentRequest) -> dict:
+def _serialize_json(value: UpdateAssessmentRequest) -> dict:
     out: dict = {}
     if "assessment_name" in value:
         out["assessmentName"] = value["assessment_name"]
@@ -43,23 +43,23 @@ def serialize_json(value: UpdateAssessmentRequest) -> dict:
         out["assessmentDescription"] = value["assessment_description"]
     import capo_auditmanager.types.scope
 
-    out["scope"] = capo_auditmanager.types.scope.serialize_json(value["scope"])
+    out["scope"] = capo_auditmanager.types.scope._serialize_json(value["scope"])
     if "assessment_reports_destination" in value:
         import capo_auditmanager.types.assessment_reports_destination
 
         out["assessmentReportsDestination"] = (
-            capo_auditmanager.types.assessment_reports_destination.serialize_json(
+            capo_auditmanager.types.assessment_reports_destination._serialize_json(
                 value["assessment_reports_destination"]
             )
         )
     if "roles" in value:
         import capo_auditmanager.types.roles
 
-        out["roles"] = capo_auditmanager.types.roles.serialize_json(value["roles"])
+        out["roles"] = capo_auditmanager.types.roles._serialize_json(value["roles"])
     return out
 
 
-def redact_sensitive(value: UpdateAssessmentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateAssessmentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "assessment_name" in value:
         out["assessment_name"] = "*** Sensitive Data Redacted ***"

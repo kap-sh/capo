@@ -29,7 +29,7 @@ class CloudWatchLoggingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudWatchLoggingConfiguration) -> dict:
+def _serialize_json(value: CloudWatchLoggingConfiguration) -> dict:
     out: dict = {}
     out["enabled"] = value["enabled"]
     if "log_group_name" in value:
@@ -41,13 +41,13 @@ def serialize_json(value: CloudWatchLoggingConfiguration) -> dict:
     if "log_types" in value:
         import capo_emr_serverless.types.log_type_map
 
-        out["logTypes"] = capo_emr_serverless.types.log_type_map.serialize_json(
+        out["logTypes"] = capo_emr_serverless.types.log_type_map._serialize_json(
             value["log_types"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CloudWatchLoggingConfiguration:
+def _deserialize_json(data: dict) -> CloudWatchLoggingConfiguration:
     out: CloudWatchLoggingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> CloudWatchLoggingConfiguration:
     if data.get("logTypes") is not None:
         import capo_emr_serverless.types.log_type_map
 
-        out["log_types"] = capo_emr_serverless.types.log_type_map.deserialize_json(
+        out["log_types"] = capo_emr_serverless.types.log_type_map._deserialize_json(
             data["logTypes"]
         )
     return out

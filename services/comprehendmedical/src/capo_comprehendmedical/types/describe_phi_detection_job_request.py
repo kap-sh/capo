@@ -14,14 +14,14 @@ class DescribePHIDetectionJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribePHIDetectionJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribePHIDetectionJobRequest) -> dict:
     out: dict = {}
     out["JobId"] = value["job_id"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribePHIDetectionJobRequest) -> dict:
+def _serialize_cbor(value: DescribePHIDetectionJobRequest) -> dict:
     out: dict = {}
     out["JobId"] = value["job_id"]
     return out

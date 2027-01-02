@@ -38,18 +38,18 @@ class CreateVocabularyFilterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateVocabularyFilterRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateVocabularyFilterRequest) -> dict:
     out: dict = {}
     out["VocabularyFilterName"] = value["vocabulary_filter_name"]
     import capo_transcribe.types.language_code
 
-    out["LanguageCode"] = capo_transcribe.types.language_code.serialize_aws_json_1_1(
+    out["LanguageCode"] = capo_transcribe.types.language_code._serialize_aws_json_1_1(
         value["language_code"]
     )
     if "words" in value:
         import capo_transcribe.types.words
 
-        out["Words"] = capo_transcribe.types.words.serialize_aws_json_1_1(
+        out["Words"] = capo_transcribe.types.words._serialize_aws_json_1_1(
             value["words"]
         )
     if "vocabulary_filter_file_uri" in value:
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: CreateVocabularyFilterRequest) -> dict:
     if "tags" in value:
         import capo_transcribe.types.tag_list
 
-        out["Tags"] = capo_transcribe.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_transcribe.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "data_access_role_arn" in value:
@@ -66,7 +66,7 @@ def serialize_aws_json_1_1(value: CreateVocabularyFilterRequest) -> dict:
         import capo_transcribe.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_transcribe.types.encryption_configuration.serialize_aws_json_1_1(
+            capo_transcribe.types.encryption_configuration._serialize_aws_json_1_1(
                 value["encryption_configuration"]
             )
         )
@@ -74,31 +74,31 @@ def serialize_aws_json_1_1(value: CreateVocabularyFilterRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateVocabularyFilterRequest) -> dict:
+def _serialize_cbor(value: CreateVocabularyFilterRequest) -> dict:
     out: dict = {}
     out["VocabularyFilterName"] = value["vocabulary_filter_name"]
     import capo_transcribe.types.language_code
 
-    out["LanguageCode"] = capo_transcribe.types.language_code.serialize_cbor(
+    out["LanguageCode"] = capo_transcribe.types.language_code._serialize_cbor(
         value["language_code"]
     )
     if "words" in value:
         import capo_transcribe.types.words
 
-        out["Words"] = capo_transcribe.types.words.serialize_cbor(value["words"])
+        out["Words"] = capo_transcribe.types.words._serialize_cbor(value["words"])
     if "vocabulary_filter_file_uri" in value:
         out["VocabularyFilterFileUri"] = value["vocabulary_filter_file_uri"]
     if "tags" in value:
         import capo_transcribe.types.tag_list
 
-        out["Tags"] = capo_transcribe.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_transcribe.types.tag_list._serialize_cbor(value["tags"])
     if "data_access_role_arn" in value:
         out["DataAccessRoleArn"] = value["data_access_role_arn"]
     if "encryption_configuration" in value:
         import capo_transcribe.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_transcribe.types.encryption_configuration.serialize_cbor(
+            capo_transcribe.types.encryption_configuration._serialize_cbor(
                 value["encryption_configuration"]
             )
         )

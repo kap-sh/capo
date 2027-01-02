@@ -30,7 +30,7 @@ class CreateDashboardResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDashboardResponse:
+def _deserialize_json(data: dict) -> CreateDashboardResponse:
     out: CreateDashboardResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -41,8 +41,10 @@ def deserialize_json(data: dict) -> CreateDashboardResponse:
     if data.get("CreationStatus") is not None:
         import capo_quicksight.types.resource_status
 
-        out["creation_status"] = capo_quicksight.types.resource_status.deserialize_json(
-            data["CreationStatus"]
+        out["creation_status"] = (
+            capo_quicksight.types.resource_status._deserialize_json(
+                data["CreationStatus"]
+            )
         )
     if data.get("RequestId") is not None:
         out["request_id"] = data["RequestId"]

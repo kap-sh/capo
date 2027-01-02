@@ -69,7 +69,7 @@ class DescribeStreamProcessorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeStreamProcessorResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeStreamProcessorResponse:
     out: DescribeStreamProcessorResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeStreamProcessorResponse:
         import capo_rekognition.types.stream_processor_status
 
         out["status"] = (
-            capo_rekognition.types.stream_processor_status.deserialize_aws_json_1_1(
+            capo_rekognition.types.stream_processor_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeStreamProcessorResponse:
         import capo_rekognition.types.date_time
 
         out["creation_timestamp"] = (
-            capo_rekognition.types.date_time.deserialize_aws_json_1_1(
+            capo_rekognition.types.date_time._deserialize_aws_json_1_1(
                 data["CreationTimestamp"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeStreamProcessorResponse:
         import capo_rekognition.types.date_time
 
         out["last_update_timestamp"] = (
-            capo_rekognition.types.date_time.deserialize_aws_json_1_1(
+            capo_rekognition.types.date_time._deserialize_aws_json_1_1(
                 data["LastUpdateTimestamp"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeStreamProcessorResponse:
         import capo_rekognition.types.stream_processor_input
 
         out["input"] = (
-            capo_rekognition.types.stream_processor_input.deserialize_aws_json_1_1(
+            capo_rekognition.types.stream_processor_input._deserialize_aws_json_1_1(
                 data["Input"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeStreamProcessorResponse:
         import capo_rekognition.types.stream_processor_output
 
         out["output"] = (
-            capo_rekognition.types.stream_processor_output.deserialize_aws_json_1_1(
+            capo_rekognition.types.stream_processor_output._deserialize_aws_json_1_1(
                 data["Output"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeStreamProcessorResponse:
         import capo_rekognition.types.stream_processor_settings
 
         out["settings"] = (
-            capo_rekognition.types.stream_processor_settings.deserialize_aws_json_1_1(
+            capo_rekognition.types.stream_processor_settings._deserialize_aws_json_1_1(
                 data["Settings"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeStreamProcessorResponse:
         import capo_rekognition.types.stream_processor_notification_channel
 
         out["notification_channel"] = (
-            capo_rekognition.types.stream_processor_notification_channel.deserialize_aws_json_1_1(
+            capo_rekognition.types.stream_processor_notification_channel._deserialize_aws_json_1_1(
                 data["NotificationChannel"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeStreamProcessorResponse:
         import capo_rekognition.types.regions_of_interest
 
         out["regions_of_interest"] = (
-            capo_rekognition.types.regions_of_interest.deserialize_aws_json_1_1(
+            capo_rekognition.types.regions_of_interest._deserialize_aws_json_1_1(
                 data["RegionsOfInterest"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeStreamProcessorResponse:
         import capo_rekognition.types.stream_processor_data_sharing_preference
 
         out["data_sharing_preference"] = (
-            capo_rekognition.types.stream_processor_data_sharing_preference.deserialize_aws_json_1_1(
+            capo_rekognition.types.stream_processor_data_sharing_preference._deserialize_aws_json_1_1(
                 data["DataSharingPreference"]
             )
         )

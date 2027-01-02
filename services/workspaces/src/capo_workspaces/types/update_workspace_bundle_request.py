@@ -17,7 +17,7 @@ class UpdateWorkspaceBundleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateWorkspaceBundleRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateWorkspaceBundleRequest) -> dict:
     out: dict = {}
     if "bundle_id" in value:
         out["BundleId"] = value["bundle_id"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: UpdateWorkspaceBundleRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateWorkspaceBundleRequest) -> dict:
+def _serialize_cbor(value: UpdateWorkspaceBundleRequest) -> dict:
     out: dict = {}
     if "bundle_id" in value:
         out["BundleId"] = value["bundle_id"]

@@ -32,7 +32,7 @@ class ListInferenceExecutionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListInferenceExecutionsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListInferenceExecutionsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -43,7 +43,7 @@ def serialize_aws_json_1_0(value: ListInferenceExecutionsRequest) -> dict:
         import capo_lookoutequipment.types.timestamp
 
         out["DataStartTimeAfter"] = (
-            capo_lookoutequipment.types.timestamp.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._serialize_aws_json_1_0(
                 value["data_start_time_after"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_0(value: ListInferenceExecutionsRequest) -> dict:
         import capo_lookoutequipment.types.timestamp
 
         out["DataEndTimeBefore"] = (
-            capo_lookoutequipment.types.timestamp.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._serialize_aws_json_1_0(
                 value["data_end_time_before"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_0(value: ListInferenceExecutionsRequest) -> dict:
         import capo_lookoutequipment.types.inference_execution_status
 
         out["Status"] = (
-            capo_lookoutequipment.types.inference_execution_status.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.inference_execution_status._serialize_aws_json_1_0(
                 value["status"]
             )
         )

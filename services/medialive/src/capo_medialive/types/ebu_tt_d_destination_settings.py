@@ -39,7 +39,7 @@ class EbuTtDDestinationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EbuTtDDestinationSettings) -> dict:
+def _serialize_json(value: EbuTtDDestinationSettings) -> dict:
     out: dict = {}
     if "copyright_holder" in value:
         out["copyrightHolder"] = value["copyright_holder"]
@@ -47,7 +47,7 @@ def serialize_json(value: EbuTtDDestinationSettings) -> dict:
         import capo_medialive.types.ebu_tt_d_fill_line_gap_control
 
         out["fillLineGap"] = (
-            capo_medialive.types.ebu_tt_d_fill_line_gap_control.serialize_json(
+            capo_medialive.types.ebu_tt_d_fill_line_gap_control._serialize_json(
                 value["fill_line_gap"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_json(value: EbuTtDDestinationSettings) -> dict:
         import capo_medialive.types.ebu_tt_d_destination_style_control
 
         out["styleControl"] = (
-            capo_medialive.types.ebu_tt_d_destination_style_control.serialize_json(
+            capo_medialive.types.ebu_tt_d_destination_style_control._serialize_json(
                 value["style_control"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_json(value: EbuTtDDestinationSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EbuTtDDestinationSettings:
+def _deserialize_json(data: dict) -> EbuTtDDestinationSettings:
     out: EbuTtDDestinationSettings = {}  # type: ignore[typeddict-item]
     if data.get("copyrightHolder") is not None:
         out["copyright_holder"] = data["copyrightHolder"]
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> EbuTtDDestinationSettings:
         import capo_medialive.types.ebu_tt_d_fill_line_gap_control
 
         out["fill_line_gap"] = (
-            capo_medialive.types.ebu_tt_d_fill_line_gap_control.deserialize_json(
+            capo_medialive.types.ebu_tt_d_fill_line_gap_control._deserialize_json(
                 data["fillLineGap"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> EbuTtDDestinationSettings:
         import capo_medialive.types.ebu_tt_d_destination_style_control
 
         out["style_control"] = (
-            capo_medialive.types.ebu_tt_d_destination_style_control.deserialize_json(
+            capo_medialive.types.ebu_tt_d_destination_style_control._deserialize_json(
                 data["styleControl"]
             )
         )

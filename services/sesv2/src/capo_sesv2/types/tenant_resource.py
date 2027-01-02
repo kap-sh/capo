@@ -19,12 +19,12 @@ class TenantResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TenantResource:
+def _deserialize_json(data: dict) -> TenantResource:
     out: TenantResource = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:
         import capo_sesv2.types.resource_type
 
-        out["resource_type"] = capo_sesv2.types.resource_type.deserialize_json(
+        out["resource_type"] = capo_sesv2.types.resource_type._deserialize_json(
             data["ResourceType"]
         )
     if data.get("ResourceArn") is not None:

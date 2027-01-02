@@ -32,7 +32,7 @@ TemplateOrRuleReference: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateOrRuleReference) -> dict:
+def _serialize_json(value: TemplateOrRuleReference) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TemplateOrRuleReference: cannot serialize unknown variant {value['$unknown']['name']!r}"

@@ -9,9 +9,9 @@ ElementRequirement: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ElementRequirement) -> str:
+def _serialize_aws_json_1_0(value: ElementRequirement) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> ElementRequirement:
+def _deserialize_aws_json_1_0(data: str) -> ElementRequirement:
     return cast(ElementRequirement, data)

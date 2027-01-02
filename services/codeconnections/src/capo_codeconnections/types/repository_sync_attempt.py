@@ -22,13 +22,13 @@ class RepositorySyncAttempt(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RepositorySyncAttempt:
+def _deserialize_aws_json_1_0(data: dict) -> RepositorySyncAttempt:
     out: RepositorySyncAttempt = {}  # type: ignore[typeddict-item]
     if data.get("StartedAt") is not None:
         import capo_codeconnections.types.timestamp
 
         out["started_at"] = (
-            capo_codeconnections.types.timestamp.deserialize_aws_json_1_0(
+            capo_codeconnections.types.timestamp._deserialize_aws_json_1_0(
                 data["StartedAt"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_0(data: dict) -> RepositorySyncAttempt:
         import capo_codeconnections.types.repository_sync_status
 
         out["status"] = (
-            capo_codeconnections.types.repository_sync_status.deserialize_aws_json_1_0(
+            capo_codeconnections.types.repository_sync_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> RepositorySyncAttempt:
         import capo_codeconnections.types.repository_sync_event_list
 
         out["events"] = (
-            capo_codeconnections.types.repository_sync_event_list.deserialize_aws_json_1_0(
+            capo_codeconnections.types.repository_sync_event_list._deserialize_aws_json_1_0(
                 data["Events"]
             )
         )
@@ -64,12 +64,12 @@ def deserialize_aws_json_1_0(data: dict) -> RepositorySyncAttempt:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RepositorySyncAttempt:
+def _deserialize_cbor(data: dict) -> RepositorySyncAttempt:
     out: RepositorySyncAttempt = {}  # type: ignore[typeddict-item]
     if data.get("StartedAt") is not None:
         import capo_codeconnections.types.timestamp
 
-        out["started_at"] = capo_codeconnections.types.timestamp.deserialize_cbor(
+        out["started_at"] = capo_codeconnections.types.timestamp._deserialize_cbor(
             data["StartedAt"]
         )
     else:
@@ -80,7 +80,7 @@ def deserialize_cbor(data: dict) -> RepositorySyncAttempt:
         import capo_codeconnections.types.repository_sync_status
 
         out["status"] = (
-            capo_codeconnections.types.repository_sync_status.deserialize_cbor(
+            capo_codeconnections.types.repository_sync_status._deserialize_cbor(
                 data["Status"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_cbor(data: dict) -> RepositorySyncAttempt:
         import capo_codeconnections.types.repository_sync_event_list
 
         out["events"] = (
-            capo_codeconnections.types.repository_sync_event_list.deserialize_cbor(
+            capo_codeconnections.types.repository_sync_event_list._deserialize_cbor(
                 data["Events"]
             )
         )

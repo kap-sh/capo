@@ -22,12 +22,12 @@ class CreateDatasetInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDatasetInput) -> dict:
+def _serialize_json(value: CreateDatasetInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_connecthealth.types.dataset_config
 
-    out["config"] = capo_connecthealth.types.dataset_config.serialize_json(
+    out["config"] = capo_connecthealth.types.dataset_config._serialize_json(
         value["config"]
     )
     if "client_token" in value:

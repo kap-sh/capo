@@ -31,7 +31,7 @@ class DescribeMultiplexProgramResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeMultiplexProgramResponse:
+def _deserialize_json(data: dict) -> DescribeMultiplexProgramResponse:
     out: DescribeMultiplexProgramResponse = {}  # type: ignore[typeddict-item]
     if data.get("channelId") is not None:
         out["channel_id"] = data["channelId"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> DescribeMultiplexProgramResponse:
         import capo_medialive.types.multiplex_program_settings
 
         out["multiplex_program_settings"] = (
-            capo_medialive.types.multiplex_program_settings.deserialize_json(
+            capo_medialive.types.multiplex_program_settings._deserialize_json(
                 data["multiplexProgramSettings"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> DescribeMultiplexProgramResponse:
         import capo_medialive.types.multiplex_program_packet_identifiers_map
 
         out["packet_identifiers_map"] = (
-            capo_medialive.types.multiplex_program_packet_identifiers_map.deserialize_json(
+            capo_medialive.types.multiplex_program_packet_identifiers_map._deserialize_json(
                 data["packetIdentifiersMap"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> DescribeMultiplexProgramResponse:
         import capo_medialive.types.__list_of_multiplex_program_pipeline_detail
 
         out["pipeline_details"] = (
-            capo_medialive.types.__list_of_multiplex_program_pipeline_detail.deserialize_json(
+            capo_medialive.types.__list_of_multiplex_program_pipeline_detail._deserialize_json(
                 data["pipelineDetails"]
             )
         )

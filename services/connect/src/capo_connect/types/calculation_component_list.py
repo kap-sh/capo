@@ -11,21 +11,21 @@ CalculationComponentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CalculationComponentList) -> list:
+def _serialize_json(value: CalculationComponentList) -> list:
     import capo_connect.types.calculation_component
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.calculation_component.serialize_json(item))
+        out.append(capo_connect.types.calculation_component._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> CalculationComponentList:
+def _deserialize_json(data: list) -> CalculationComponentList:
     import capo_connect.types.calculation_component
 
     out: CalculationComponentList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.calculation_component.deserialize_json(item))
+        out.append(capo_connect.types.calculation_component._deserialize_json(item))
     return out

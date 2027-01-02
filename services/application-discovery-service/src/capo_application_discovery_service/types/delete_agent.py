@@ -17,7 +17,7 @@ class DeleteAgent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteAgent) -> dict:
+def _serialize_aws_json_1_1(value: DeleteAgent) -> dict:
     out: dict = {}
     out["agentId"] = value["agent_id"]
     out["force"] = value.get("force", False)

@@ -16,13 +16,13 @@ class Interval(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Interval:
+def _deserialize_aws_json_1_0(data: dict) -> Interval:
     out: Interval = {}  # type: ignore[typeddict-item]
     if data.get("startDateInclusive") is not None:
         import capo_billing.types._prelude.timestamp
 
         out["start_date_inclusive"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_billing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["startDateInclusive"]
             )
         )
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_0(data: dict) -> Interval:
         import capo_billing.types._prelude.timestamp
 
         out["end_date_inclusive"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_billing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["endDateInclusive"]
             )
         )

@@ -17,24 +17,24 @@ class RegionScope(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegionScope) -> dict:
+def _serialize_aws_json_1_1(value: RegionScope) -> dict:
     out: dict = {}
     if "regions" in value:
         import capo_fms.types.aws_region_list
 
-        out["Regions"] = capo_fms.types.aws_region_list.serialize_aws_json_1_1(
+        out["Regions"] = capo_fms.types.aws_region_list._serialize_aws_json_1_1(
             value["regions"]
         )
     out["AllRegionsEnabled"] = value.get("all_regions_enabled", False)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RegionScope:
+def _deserialize_aws_json_1_1(data: dict) -> RegionScope:
     out: RegionScope = {}  # type: ignore[typeddict-item]
     if data.get("Regions") is not None:
         import capo_fms.types.aws_region_list
 
-        out["regions"] = capo_fms.types.aws_region_list.deserialize_aws_json_1_1(
+        out["regions"] = capo_fms.types.aws_region_list._deserialize_aws_json_1_1(
             data["Regions"]
         )
     if data.get("AllRegionsEnabled") is not None:
@@ -45,22 +45,24 @@ def deserialize_aws_json_1_1(data: dict) -> RegionScope:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RegionScope) -> dict:
+def _serialize_cbor(value: RegionScope) -> dict:
     out: dict = {}
     if "regions" in value:
         import capo_fms.types.aws_region_list
 
-        out["Regions"] = capo_fms.types.aws_region_list.serialize_cbor(value["regions"])
+        out["Regions"] = capo_fms.types.aws_region_list._serialize_cbor(
+            value["regions"]
+        )
     out["AllRegionsEnabled"] = value.get("all_regions_enabled", False)
     return out
 
 
-def deserialize_cbor(data: dict) -> RegionScope:
+def _deserialize_cbor(data: dict) -> RegionScope:
     out: RegionScope = {}  # type: ignore[typeddict-item]
     if data.get("Regions") is not None:
         import capo_fms.types.aws_region_list
 
-        out["regions"] = capo_fms.types.aws_region_list.deserialize_cbor(
+        out["regions"] = capo_fms.types.aws_region_list._deserialize_cbor(
             data["Regions"]
         )
     if data.get("AllRegionsEnabled") is not None:

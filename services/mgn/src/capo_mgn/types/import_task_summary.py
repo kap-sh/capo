@@ -26,26 +26,26 @@ class ImportTaskSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImportTaskSummary:
+def _deserialize_json(data: dict) -> ImportTaskSummary:
     out: ImportTaskSummary = {}  # type: ignore[typeddict-item]
     if data.get("waves") is not None:
         import capo_mgn.types.import_task_summary_waves
 
-        out["waves"] = capo_mgn.types.import_task_summary_waves.deserialize_json(
+        out["waves"] = capo_mgn.types.import_task_summary_waves._deserialize_json(
             data["waves"]
         )
     if data.get("applications") is not None:
         import capo_mgn.types.import_task_summary_applications
 
         out["applications"] = (
-            capo_mgn.types.import_task_summary_applications.deserialize_json(
+            capo_mgn.types.import_task_summary_applications._deserialize_json(
                 data["applications"]
             )
         )
     if data.get("servers") is not None:
         import capo_mgn.types.import_task_summary_servers
 
-        out["servers"] = capo_mgn.types.import_task_summary_servers.deserialize_json(
+        out["servers"] = capo_mgn.types.import_task_summary_servers._deserialize_json(
             data["servers"]
         )
     return out

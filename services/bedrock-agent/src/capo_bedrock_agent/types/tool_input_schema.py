@@ -16,7 +16,7 @@ ToolInputSchema: TypeAlias = ToolInputSchemaJsonMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolInputSchema) -> dict:
+def _serialize_json(value: ToolInputSchema) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ToolInputSchema: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -27,7 +27,7 @@ def serialize_json(value: ToolInputSchema) -> dict:
         raise SerializationError("ToolInputSchema: no variant present")
 
 
-def deserialize_json(data: dict) -> ToolInputSchema:
+def _deserialize_json(data: dict) -> ToolInputSchema:
     if data.get("json") is not None:
         return {"json": data["json"]}
     else:

@@ -28,13 +28,15 @@ class UpdateInboundConnectorApplicationAssociationsRequest(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateInboundConnectorApplicationAssociationsRequest) -> dict:
+def _serialize_json(
+    value: UpdateInboundConnectorApplicationAssociationsRequest,
+) -> dict:
     out: dict = {}
     if "associate_access_control_applications" in value:
         import capo_quicksight.types.inbound_connector_association_arn_list
 
         out["AssociateAccessControlApplications"] = (
-            capo_quicksight.types.inbound_connector_association_arn_list.serialize_json(
+            capo_quicksight.types.inbound_connector_association_arn_list._serialize_json(
                 value["associate_access_control_applications"]
             )
         )
@@ -42,7 +44,7 @@ def serialize_json(value: UpdateInboundConnectorApplicationAssociationsRequest) 
         import capo_quicksight.types.inbound_connector_association_arn_list
 
         out["DisassociateAccessControlApplications"] = (
-            capo_quicksight.types.inbound_connector_association_arn_list.serialize_json(
+            capo_quicksight.types.inbound_connector_association_arn_list._serialize_json(
                 value["disassociate_access_control_applications"]
             )
         )

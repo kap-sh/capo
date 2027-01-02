@@ -16,13 +16,13 @@ class IotSiteWiseInputIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IotSiteWiseInputIdentifier) -> dict:
+def _serialize_json(value: IotSiteWiseInputIdentifier) -> dict:
     out: dict = {}
     if "iot_site_wise_asset_model_property_identifier" in value:
         import capo_iot_events.types.iot_site_wise_asset_model_property_identifier
 
         out["iotSiteWiseAssetModelPropertyIdentifier"] = (
-            capo_iot_events.types.iot_site_wise_asset_model_property_identifier.serialize_json(
+            capo_iot_events.types.iot_site_wise_asset_model_property_identifier._serialize_json(
                 value["iot_site_wise_asset_model_property_identifier"]
             )
         )

@@ -14,6 +14,6 @@ class GetCloudWatchAlarmTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCloudWatchAlarmTemplateRequest) -> dict:
+def _serialize_json(value: GetCloudWatchAlarmTemplateRequest) -> dict:
     out: dict = {}
     return out

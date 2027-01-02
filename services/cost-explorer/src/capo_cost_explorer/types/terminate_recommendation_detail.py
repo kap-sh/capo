@@ -18,7 +18,7 @@ class TerminateRecommendationDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TerminateRecommendationDetail:
+def _deserialize_aws_json_1_1(data: dict) -> TerminateRecommendationDetail:
     out: TerminateRecommendationDetail = {}  # type: ignore[typeddict-item]
     if data.get("EstimatedMonthlySavings") is not None:
         out["estimated_monthly_savings"] = data["EstimatedMonthlySavings"]

@@ -21,13 +21,13 @@ class ProvisioningArtifactPreferences(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactPreferences:
+def _deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactPreferences:
     out: ProvisioningArtifactPreferences = {}  # type: ignore[typeddict-item]
     if data.get("StackSetAccounts") is not None:
         import capo_service_catalog.types.stack_set_accounts
 
         out["stack_set_accounts"] = (
-            capo_service_catalog.types.stack_set_accounts.deserialize_aws_json_1_1(
+            capo_service_catalog.types.stack_set_accounts._deserialize_aws_json_1_1(
                 data["StackSetAccounts"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactPreferences:
         import capo_service_catalog.types.stack_set_regions
 
         out["stack_set_regions"] = (
-            capo_service_catalog.types.stack_set_regions.deserialize_aws_json_1_1(
+            capo_service_catalog.types.stack_set_regions._deserialize_aws_json_1_1(
                 data["StackSetRegions"]
             )
         )
@@ -43,13 +43,13 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactPreferences:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ProvisioningArtifactPreferences:
+def _deserialize_cbor(data: dict) -> ProvisioningArtifactPreferences:
     out: ProvisioningArtifactPreferences = {}  # type: ignore[typeddict-item]
     if data.get("StackSetAccounts") is not None:
         import capo_service_catalog.types.stack_set_accounts
 
         out["stack_set_accounts"] = (
-            capo_service_catalog.types.stack_set_accounts.deserialize_cbor(
+            capo_service_catalog.types.stack_set_accounts._deserialize_cbor(
                 data["StackSetAccounts"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_cbor(data: dict) -> ProvisioningArtifactPreferences:
         import capo_service_catalog.types.stack_set_regions
 
         out["stack_set_regions"] = (
-            capo_service_catalog.types.stack_set_regions.deserialize_cbor(
+            capo_service_catalog.types.stack_set_regions._deserialize_cbor(
                 data["StackSetRegions"]
             )
         )

@@ -9,12 +9,12 @@ DatabaseList: TypeAlias = list["capo_athena.types.database.Database"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DatabaseList:
+def _deserialize_json(data: list) -> DatabaseList:
     import capo_athena.types.database
 
     out: DatabaseList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_athena.types.database.deserialize_json(item))
+        out.append(capo_athena.types.database._deserialize_json(item))
     return out

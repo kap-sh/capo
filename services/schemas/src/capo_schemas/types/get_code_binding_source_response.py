@@ -13,10 +13,10 @@ class GetCodeBindingSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCodeBindingSourceResponse:
+def _deserialize_json(data: dict) -> GetCodeBindingSourceResponse:
     out: GetCodeBindingSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Body") is not None:
         import capo_schemas.types.body
 
-        out["body"] = capo_schemas.types.body.deserialize_json(data["Body"])
+        out["body"] = capo_schemas.types.body._deserialize_json(data["Body"])
     return out

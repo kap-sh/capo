@@ -26,13 +26,13 @@ class ParameterRange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ParameterRange) -> dict:
+def _serialize_aws_json_1_1(value: ParameterRange) -> dict:
     out: dict = {}
     if "integer_parameter_range_specification" in value:
         import capo_sagemaker.types.integer_parameter_range_specification
 
         out["IntegerParameterRangeSpecification"] = (
-            capo_sagemaker.types.integer_parameter_range_specification.serialize_aws_json_1_1(
+            capo_sagemaker.types.integer_parameter_range_specification._serialize_aws_json_1_1(
                 value["integer_parameter_range_specification"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: ParameterRange) -> dict:
         import capo_sagemaker.types.continuous_parameter_range_specification
 
         out["ContinuousParameterRangeSpecification"] = (
-            capo_sagemaker.types.continuous_parameter_range_specification.serialize_aws_json_1_1(
+            capo_sagemaker.types.continuous_parameter_range_specification._serialize_aws_json_1_1(
                 value["continuous_parameter_range_specification"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_aws_json_1_1(value: ParameterRange) -> dict:
         import capo_sagemaker.types.categorical_parameter_range_specification
 
         out["CategoricalParameterRangeSpecification"] = (
-            capo_sagemaker.types.categorical_parameter_range_specification.serialize_aws_json_1_1(
+            capo_sagemaker.types.categorical_parameter_range_specification._serialize_aws_json_1_1(
                 value["categorical_parameter_range_specification"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ParameterRange:
+def _deserialize_aws_json_1_1(data: dict) -> ParameterRange:
     out: ParameterRange = {}  # type: ignore[typeddict-item]
     if data.get("IntegerParameterRangeSpecification") is not None:
         import capo_sagemaker.types.integer_parameter_range_specification
 
         out["integer_parameter_range_specification"] = (
-            capo_sagemaker.types.integer_parameter_range_specification.deserialize_aws_json_1_1(
+            capo_sagemaker.types.integer_parameter_range_specification._deserialize_aws_json_1_1(
                 data["IntegerParameterRangeSpecification"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> ParameterRange:
         import capo_sagemaker.types.continuous_parameter_range_specification
 
         out["continuous_parameter_range_specification"] = (
-            capo_sagemaker.types.continuous_parameter_range_specification.deserialize_aws_json_1_1(
+            capo_sagemaker.types.continuous_parameter_range_specification._deserialize_aws_json_1_1(
                 data["ContinuousParameterRangeSpecification"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> ParameterRange:
         import capo_sagemaker.types.categorical_parameter_range_specification
 
         out["categorical_parameter_range_specification"] = (
-            capo_sagemaker.types.categorical_parameter_range_specification.deserialize_aws_json_1_1(
+            capo_sagemaker.types.categorical_parameter_range_specification._deserialize_aws_json_1_1(
                 data["CategoricalParameterRangeSpecification"]
             )
         )

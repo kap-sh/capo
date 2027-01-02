@@ -22,19 +22,19 @@ class ActionRevision(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActionRevision) -> dict:
+def _serialize_aws_json_1_1(value: ActionRevision) -> dict:
     out: dict = {}
     out["revisionId"] = value["revision_id"]
     out["revisionChangeId"] = value["revision_change_id"]
     import capo_codepipeline.types.timestamp
 
-    out["created"] = capo_codepipeline.types.timestamp.serialize_aws_json_1_1(
+    out["created"] = capo_codepipeline.types.timestamp._serialize_aws_json_1_1(
         value["created"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ActionRevision:
+def _deserialize_aws_json_1_1(data: dict) -> ActionRevision:
     out: ActionRevision = {}  # type: ignore[typeddict-item]
     if data.get("revisionId") is not None:
         out["revision_id"] = data["revisionId"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionRevision:
     if data.get("created") is not None:
         import capo_codepipeline.types.timestamp
 
-        out["created"] = capo_codepipeline.types.timestamp.deserialize_aws_json_1_1(
+        out["created"] = capo_codepipeline.types.timestamp._deserialize_aws_json_1_1(
             data["created"]
         )
     else:
@@ -58,17 +58,17 @@ def deserialize_aws_json_1_1(data: dict) -> ActionRevision:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ActionRevision) -> dict:
+def _serialize_cbor(value: ActionRevision) -> dict:
     out: dict = {}
     out["revisionId"] = value["revision_id"]
     out["revisionChangeId"] = value["revision_change_id"]
     import capo_codepipeline.types.timestamp
 
-    out["created"] = capo_codepipeline.types.timestamp.serialize_cbor(value["created"])
+    out["created"] = capo_codepipeline.types.timestamp._serialize_cbor(value["created"])
     return out
 
 
-def deserialize_cbor(data: dict) -> ActionRevision:
+def _deserialize_cbor(data: dict) -> ActionRevision:
     out: ActionRevision = {}  # type: ignore[typeddict-item]
     if data.get("revisionId") is not None:
         out["revision_id"] = data["revisionId"]
@@ -81,7 +81,7 @@ def deserialize_cbor(data: dict) -> ActionRevision:
     if data.get("created") is not None:
         import capo_codepipeline.types.timestamp
 
-        out["created"] = capo_codepipeline.types.timestamp.deserialize_cbor(
+        out["created"] = capo_codepipeline.types.timestamp._deserialize_cbor(
             data["created"]
         )
     else:

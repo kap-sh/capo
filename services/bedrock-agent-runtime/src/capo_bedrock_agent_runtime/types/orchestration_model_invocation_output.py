@@ -27,7 +27,7 @@ class OrchestrationModelInvocationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OrchestrationModelInvocationOutput:
+def _deserialize_json(data: dict) -> OrchestrationModelInvocationOutput:
     out: OrchestrationModelInvocationOutput = {}  # type: ignore[typeddict-item]
     if data.get("traceId") is not None:
         out["trace_id"] = data["traceId"]
@@ -35,21 +35,21 @@ def deserialize_json(data: dict) -> OrchestrationModelInvocationOutput:
         import capo_bedrock_agent_runtime.types.raw_response
 
         out["raw_response"] = (
-            capo_bedrock_agent_runtime.types.raw_response.deserialize_json(
+            capo_bedrock_agent_runtime.types.raw_response._deserialize_json(
                 data["rawResponse"]
             )
         )
     if data.get("metadata") is not None:
         import capo_bedrock_agent_runtime.types.metadata
 
-        out["metadata"] = capo_bedrock_agent_runtime.types.metadata.deserialize_json(
+        out["metadata"] = capo_bedrock_agent_runtime.types.metadata._deserialize_json(
             data["metadata"]
         )
     if data.get("reasoningContent") is not None:
         import capo_bedrock_agent_runtime.types.reasoning_content_block
 
         out["reasoning_content"] = (
-            capo_bedrock_agent_runtime.types.reasoning_content_block.deserialize_json(
+            capo_bedrock_agent_runtime.types.reasoning_content_block._deserialize_json(
                 data["reasoningContent"]
             )
         )

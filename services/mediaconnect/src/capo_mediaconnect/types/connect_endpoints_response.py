@@ -23,7 +23,7 @@ class ConnectEndpointsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConnectEndpointsResponse:
+def _deserialize_json(data: dict) -> ConnectEndpointsResponse:
     out: ConnectEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("destinationEndpointArn") is not None:
         out["destination_endpoint_arn"] = data["destinationEndpointArn"]

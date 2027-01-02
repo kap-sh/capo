@@ -20,13 +20,13 @@ class Filter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Filter) -> dict:
+def _serialize_json(value: Filter) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Value"] = value["value"]
     import capo_ssm_sap.types.filter_operator
 
-    out["Operator"] = capo_ssm_sap.types.filter_operator.serialize_json(
+    out["Operator"] = capo_ssm_sap.types.filter_operator._serialize_json(
         value["operator"]
     )
     return out

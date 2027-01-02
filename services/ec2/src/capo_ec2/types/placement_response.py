@@ -16,7 +16,7 @@ class PlacementResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PlacementResponse:
+def _deserialize_ec2_query(el: Element) -> PlacementResponse:
     out: PlacementResponse = {}  # type: ignore[typeddict-item]
     child_group_name = el.find("groupName")
     if child_group_name is not None:

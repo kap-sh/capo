@@ -273,7 +273,7 @@ class CodeDeployClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[CodeDeployClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -360,7 +360,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddTagsToOnPremisesInstances")
         )
         input_: capo_codedeploy.types.add_tags_to_on_premises_instances_input.AddTagsToOnPremisesInstancesInput = {
@@ -424,7 +424,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetApplicationRevisions")
         )
         input_: capo_codedeploy.types.batch_get_application_revisions_input.BatchGetApplicationRevisionsInput = {
@@ -486,7 +486,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetApplications")
         )
         input_: capo_codedeploy.types.batch_get_applications_input.BatchGetApplicationsInput = {
@@ -550,7 +550,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetDeploymentGroups")
         )
         input_: capo_codedeploy.types.batch_get_deployment_groups_input.BatchGetDeploymentGroupsInput = {
@@ -615,7 +615,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetDeploymentInstances")
         )
         input_: capo_codedeploy.types.batch_get_deployment_instances_input.BatchGetDeploymentInstancesInput = {
@@ -674,7 +674,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetDeployments")
         )
         input_: capo_codedeploy.types.batch_get_deployments_input.BatchGetDeploymentsInput = {
@@ -740,7 +740,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetDeploymentTargets")
         )
         input_: capo_codedeploy.types.batch_get_deployment_targets_input.BatchGetDeploymentTargetsInput = {
@@ -799,7 +799,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetOnPremisesInstances")
         )
         input_: capo_codedeploy.types.batch_get_on_premises_instances_input.BatchGetOnPremisesInstancesInput = {
@@ -866,7 +866,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ContinueDeployment")
         )
         input_: capo_codedeploy.types.continue_deployment_input.ContinueDeploymentInput = {}
@@ -936,7 +936,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApplication")
         )
         input_: capo_codedeploy.types.create_application_input.CreateApplicationInput = {
@@ -1074,7 +1074,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDeployment")
         )
         input_: capo_codedeploy.types.create_deployment_input.CreateDeploymentInput = {
@@ -1179,7 +1179,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDeploymentConfig")
         )
         input_: capo_codedeploy.types.create_deployment_config_input.CreateDeploymentConfigInput = {
@@ -1347,7 +1347,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDeploymentGroup")
         )
         input_: capo_codedeploy.types.create_deployment_group_input.CreateDeploymentGroupInput = {
@@ -1445,7 +1445,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplication")
         )
         input_: capo_codedeploy.types.delete_application_input.DeleteApplicationInput = {
@@ -1502,7 +1502,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDeploymentConfig")
         )
         input_: capo_codedeploy.types.delete_deployment_config_input.DeleteDeploymentConfigInput = {
@@ -1564,7 +1564,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDeploymentGroup")
         )
         input_: capo_codedeploy.types.delete_deployment_group_input.DeleteDeploymentGroupInput = {
@@ -1627,7 +1627,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGitHubAccountToken")
         )
         input_: capo_codedeploy.types.delete_git_hub_account_token_input.DeleteGitHubAccountTokenInput = {}
@@ -1682,7 +1682,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcesByExternalId")
         )
         input_: capo_codedeploy.types.delete_resources_by_external_id_input.DeleteResourcesByExternalIdInput = {}
@@ -1737,7 +1737,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterOnPremisesInstance")
         )
         input_: capo_codedeploy.types.deregister_on_premises_instance_input.DeregisterOnPremisesInstanceInput = {
@@ -1795,7 +1795,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApplication")
         )
         input_: capo_codedeploy.types.get_application_input.GetApplicationInput = {
@@ -1858,7 +1858,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApplicationRevision")
         )
         input_: capo_codedeploy.types.get_application_revision_input.GetApplicationRevisionInput = {
@@ -1917,7 +1917,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeployment")
         )
         input_: capo_codedeploy.types.get_deployment_input.GetDeploymentInput = {
@@ -2041,7 +2041,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeploymentConfig")
         )
         input_: capo_codedeploy.types.get_deployment_config_input.GetDeploymentConfigInput = {
@@ -2105,7 +2105,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeploymentGroup")
         )
         input_: capo_codedeploy.types.get_deployment_group_input.GetDeploymentGroupInput = {
@@ -2170,7 +2170,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeploymentInstance")
         )
         input_: capo_codedeploy.types.get_deployment_instance_input.GetDeploymentInstanceInput = {
@@ -2236,7 +2236,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeploymentTarget")
         )
         input_: capo_codedeploy.types.get_deployment_target_input.GetDeploymentTargetInput = {
@@ -2295,7 +2295,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOnPremisesInstance")
         )
         input_: capo_codedeploy.types.get_on_premises_instance_input.GetOnPremisesInstanceInput = {
@@ -2376,7 +2376,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplicationRevisions")
         )
         input_: capo_codedeploy.types.list_application_revisions_input.ListApplicationRevisionsInput = {
@@ -2480,7 +2480,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplications")
         )
         input_: capo_codedeploy.types.list_applications_input.ListApplicationsInput = {}
@@ -2556,7 +2556,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDeploymentConfigs")
         )
         input_: capo_codedeploy.types.list_deployment_configs_input.ListDeploymentConfigsInput = {}
@@ -2639,7 +2639,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDeploymentGroups")
         )
         input_: capo_codedeploy.types.list_deployment_groups_input.ListDeploymentGroupsInput = {
@@ -2740,7 +2740,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDeploymentInstances")
         )
         input_: capo_codedeploy.types.list_deployment_instances_input.ListDeploymentInstancesInput = {
@@ -2860,7 +2860,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDeployments")
         )
         input_: capo_codedeploy.types.list_deployments_input.ListDeploymentsInput = {}
@@ -2980,7 +2980,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDeploymentTargets")
         )
         input_: capo_codedeploy.types.list_deployment_targets_input.ListDeploymentTargetsInput = {
@@ -3042,7 +3042,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGitHubAccountTokenNames")
         )
         input_: capo_codedeploy.types.list_git_hub_account_token_names_input.ListGitHubAccountTokenNamesInput = {}
@@ -3108,7 +3108,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOnPremisesInstances")
         )
         input_: capo_codedeploy.types.list_on_premises_instances_input.ListOnPremisesInstancesInput = {}
@@ -3174,7 +3174,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_codedeploy.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -3248,7 +3248,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutLifecycleEventHookExecutionStatus")
         )
         input_: capo_codedeploy.types.put_lifecycle_event_hook_execution_status_input.PutLifecycleEventHookExecutionStatusInput = {}
@@ -3317,7 +3317,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterApplicationRevision")
         )
         input_: capo_codedeploy.types.register_application_revision_input.RegisterApplicationRevisionInput = {
@@ -3389,7 +3389,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterOnPremisesInstance")
         )
         input_: capo_codedeploy.types.register_on_premises_instance_input.RegisterOnPremisesInstanceInput = {
@@ -3455,7 +3455,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveTagsFromOnPremisesInstances")
         )
         input_: capo_codedeploy.types.remove_tags_from_on_premises_instances_input.RemoveTagsFromOnPremisesInstancesInput = {
@@ -3517,7 +3517,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SkipWaitTimeForInstanceTermination")
         )
         input_: capo_codedeploy.types.skip_wait_time_for_instance_termination_input.SkipWaitTimeForInstanceTerminationInput = {}
@@ -3582,7 +3582,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopDeployment")
         )
         input_: capo_codedeploy.types.stop_deployment_input.StopDeploymentInput = {
@@ -3649,7 +3649,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_codedeploy.types.tag_resource_input.TagResourceInput = {
@@ -3715,7 +3715,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_codedeploy.types.untag_resource_input.UntagResourceInput = {
@@ -3779,7 +3779,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApplication")
         )
         input_: capo_codedeploy.types.update_application_input.UpdateApplicationInput = {}
@@ -3941,7 +3941,7 @@ class CodeDeployClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDeploymentGroup")
         )
         input_: capo_codedeploy.types.update_deployment_group_input.UpdateDeploymentGroupInput = {

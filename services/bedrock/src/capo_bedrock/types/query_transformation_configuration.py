@@ -14,22 +14,22 @@ class QueryTransformationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryTransformationConfiguration) -> dict:
+def _serialize_json(value: QueryTransformationConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock.types.query_transformation_type
 
-    out["type"] = capo_bedrock.types.query_transformation_type.serialize_json(
+    out["type"] = capo_bedrock.types.query_transformation_type._serialize_json(
         value["type"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> QueryTransformationConfiguration:
+def _deserialize_json(data: dict) -> QueryTransformationConfiguration:
     out: QueryTransformationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock.types.query_transformation_type
 
-        out["type"] = capo_bedrock.types.query_transformation_type.deserialize_json(
+        out["type"] = capo_bedrock.types.query_transformation_type._deserialize_json(
             data["type"]
         )
     else:

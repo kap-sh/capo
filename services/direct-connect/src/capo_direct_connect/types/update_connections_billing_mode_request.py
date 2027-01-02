@@ -17,19 +17,19 @@ class UpdateConnectionsBillingModeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateConnectionsBillingModeRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateConnectionsBillingModeRequest) -> dict:
     out: dict = {}
     import capo_direct_connect.types.connection_id_list
 
     out["connectionIds"] = (
-        capo_direct_connect.types.connection_id_list.serialize_aws_json_1_1(
+        capo_direct_connect.types.connection_id_list._serialize_aws_json_1_1(
             value["connection_ids"]
         )
     )
     import capo_direct_connect.types.request_billing_mode
 
     out["billingMode"] = (
-        capo_direct_connect.types.request_billing_mode.serialize_aws_json_1_1(
+        capo_direct_connect.types.request_billing_mode._serialize_aws_json_1_1(
             value["billing_mode"]
         )
     )
@@ -37,16 +37,16 @@ def serialize_aws_json_1_1(value: UpdateConnectionsBillingModeRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateConnectionsBillingModeRequest) -> dict:
+def _serialize_cbor(value: UpdateConnectionsBillingModeRequest) -> dict:
     out: dict = {}
     import capo_direct_connect.types.connection_id_list
 
-    out["connectionIds"] = capo_direct_connect.types.connection_id_list.serialize_cbor(
+    out["connectionIds"] = capo_direct_connect.types.connection_id_list._serialize_cbor(
         value["connection_ids"]
     )
     import capo_direct_connect.types.request_billing_mode
 
-    out["billingMode"] = capo_direct_connect.types.request_billing_mode.serialize_cbor(
+    out["billingMode"] = capo_direct_connect.types.request_billing_mode._serialize_cbor(
         value["billing_mode"]
     )
     return out

@@ -32,7 +32,7 @@ class LayerVersionContentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LayerVersionContentOutput:
+def _deserialize_json(data: dict) -> LayerVersionContentOutput:
     out: LayerVersionContentOutput = {}  # type: ignore[typeddict-item]
     if data.get("Location") is not None:
         out["location"] = data["Location"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> LayerVersionContentOutput:
         import capo_lambda.types.resolved_s3_object
 
         out["resolved_s3_object"] = (
-            capo_lambda.types.resolved_s3_object.deserialize_json(
+            capo_lambda.types.resolved_s3_object._deserialize_json(
                 data["ResolvedS3Object"]
             )
         )

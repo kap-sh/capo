@@ -26,14 +26,14 @@ class AudioAndDTMFInputSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioAndDTMFInputSpecification) -> dict:
+def _serialize_json(value: AudioAndDTMFInputSpecification) -> dict:
     out: dict = {}
     out["startTimeoutMs"] = value["start_timeout_ms"]
     if "audio_specification" in value:
         import capo_lex_models_v2.types.audio_specification
 
         out["audioSpecification"] = (
-            capo_lex_models_v2.types.audio_specification.serialize_json(
+            capo_lex_models_v2.types.audio_specification._serialize_json(
                 value["audio_specification"]
             )
         )
@@ -41,14 +41,14 @@ def serialize_json(value: AudioAndDTMFInputSpecification) -> dict:
         import capo_lex_models_v2.types.dtmf_specification
 
         out["dtmfSpecification"] = (
-            capo_lex_models_v2.types.dtmf_specification.serialize_json(
+            capo_lex_models_v2.types.dtmf_specification._serialize_json(
                 value["dtmf_specification"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AudioAndDTMFInputSpecification:
+def _deserialize_json(data: dict) -> AudioAndDTMFInputSpecification:
     out: AudioAndDTMFInputSpecification = {}  # type: ignore[typeddict-item]
     if data.get("startTimeoutMs") is not None:
         out["start_timeout_ms"] = data["startTimeoutMs"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> AudioAndDTMFInputSpecification:
         import capo_lex_models_v2.types.audio_specification
 
         out["audio_specification"] = (
-            capo_lex_models_v2.types.audio_specification.deserialize_json(
+            capo_lex_models_v2.types.audio_specification._deserialize_json(
                 data["audioSpecification"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> AudioAndDTMFInputSpecification:
         import capo_lex_models_v2.types.dtmf_specification
 
         out["dtmf_specification"] = (
-            capo_lex_models_v2.types.dtmf_specification.deserialize_json(
+            capo_lex_models_v2.types.dtmf_specification._deserialize_json(
                 data["dtmfSpecification"]
             )
         )

@@ -19,7 +19,7 @@ class FormEntryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FormEntryInput) -> dict:
+def _serialize_json(value: FormEntryInput) -> dict:
     out: dict = {}
     out["typeIdentifier"] = value["type_identifier"]
     out["typeRevision"] = value["type_revision"]

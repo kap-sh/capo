@@ -45,11 +45,11 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchCachePolicy":
-            raise capo_cloudfront.errors.no_such_cache_policy.NoSuchCachePolicy.from_xml(
+            raise capo_cloudfront.errors.no_such_cache_policy.NoSuchCachePolicy._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -63,7 +63,7 @@ def handle_response(
     out: capo_cloudfront.types.get_cache_policy_config_result.GetCachePolicyConfigResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["cache_policy_config"] = (
-            capo_cloudfront.types.cache_policy_config.deserialize_xml(
+            capo_cloudfront.types.cache_policy_config._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -79,7 +79,7 @@ async def async_handle_response(
     out: capo_cloudfront.types.get_cache_policy_config_result.GetCachePolicyConfigResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["cache_policy_config"] = (
-            capo_cloudfront.types.cache_policy_config.deserialize_xml(
+            capo_cloudfront.types.cache_policy_config._deserialize_xml(
                 fromstring(payload)
             )
         )

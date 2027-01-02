@@ -20,13 +20,13 @@ class GeospatialMapState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialMapState) -> dict:
+def _serialize_json(value: GeospatialMapState) -> dict:
     out: dict = {}
     if "bounds" in value:
         import capo_quicksight.types.geospatial_coordinate_bounds
 
         out["Bounds"] = (
-            capo_quicksight.types.geospatial_coordinate_bounds.serialize_json(
+            capo_quicksight.types.geospatial_coordinate_bounds._serialize_json(
                 value["bounds"]
             )
         )
@@ -34,20 +34,20 @@ def serialize_json(value: GeospatialMapState) -> dict:
         import capo_quicksight.types.geospatial_map_navigation
 
         out["MapNavigation"] = (
-            capo_quicksight.types.geospatial_map_navigation.serialize_json(
+            capo_quicksight.types.geospatial_map_navigation._serialize_json(
                 value["map_navigation"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GeospatialMapState:
+def _deserialize_json(data: dict) -> GeospatialMapState:
     out: GeospatialMapState = {}  # type: ignore[typeddict-item]
     if data.get("Bounds") is not None:
         import capo_quicksight.types.geospatial_coordinate_bounds
 
         out["bounds"] = (
-            capo_quicksight.types.geospatial_coordinate_bounds.deserialize_json(
+            capo_quicksight.types.geospatial_coordinate_bounds._deserialize_json(
                 data["Bounds"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> GeospatialMapState:
         import capo_quicksight.types.geospatial_map_navigation
 
         out["map_navigation"] = (
-            capo_quicksight.types.geospatial_map_navigation.deserialize_json(
+            capo_quicksight.types.geospatial_map_navigation._deserialize_json(
                 data["MapNavigation"]
             )
         )

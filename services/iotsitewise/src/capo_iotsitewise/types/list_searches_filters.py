@@ -32,33 +32,35 @@ class ListSearchesFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSearchesFilters) -> dict:
+def _serialize_json(value: ListSearchesFilters) -> dict:
     out: dict = {}
     if "status_filter" in value:
         import capo_iotsitewise.types.search_status_filter_list
 
         out["statusFilter"] = (
-            capo_iotsitewise.types.search_status_filter_list.serialize_json(
+            capo_iotsitewise.types.search_status_filter_list._serialize_json(
                 value["status_filter"]
             )
         )
     if "started_after" in value:
         import capo_iotsitewise.types._prelude.timestamp
 
-        out["startedAfter"] = capo_iotsitewise.types._prelude.timestamp.serialize_json(
+        out["startedAfter"] = capo_iotsitewise.types._prelude.timestamp._serialize_json(
             value["started_after"]
         )
     if "started_before" in value:
         import capo_iotsitewise.types._prelude.timestamp
 
-        out["startedBefore"] = capo_iotsitewise.types._prelude.timestamp.serialize_json(
-            value["started_before"]
+        out["startedBefore"] = (
+            capo_iotsitewise.types._prelude.timestamp._serialize_json(
+                value["started_before"]
+            )
         )
     if "group_id_filter" in value:
         import capo_iotsitewise.types.group_id_filter_list
 
         out["groupIdFilter"] = (
-            capo_iotsitewise.types.group_id_filter_list.serialize_json(
+            capo_iotsitewise.types.group_id_filter_list._serialize_json(
                 value["group_id_filter"]
             )
         )
@@ -66,7 +68,7 @@ def serialize_json(value: ListSearchesFilters) -> dict:
         import capo_iotsitewise.types.search_type_filter_list
 
         out["searchTypeFilter"] = (
-            capo_iotsitewise.types.search_type_filter_list.serialize_json(
+            capo_iotsitewise.types.search_type_filter_list._serialize_json(
                 value["search_type_filter"]
             )
         )

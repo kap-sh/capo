@@ -20,7 +20,7 @@ class GetParticipantRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetParticipantRequest) -> dict:
+def _serialize_json(value: GetParticipantRequest) -> dict:
     out: dict = {}
     out["stageArn"] = value["stage_arn"]
     out["sessionId"] = value["session_id"]

@@ -8,11 +8,11 @@ class NoAuthConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NoAuthConfiguration) -> dict:
+def _serialize_json(value: NoAuthConfiguration) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> NoAuthConfiguration:
+def _deserialize_json(data: dict) -> NoAuthConfiguration:
     out: NoAuthConfiguration = {}  # type: ignore[typeddict-item]
     return out

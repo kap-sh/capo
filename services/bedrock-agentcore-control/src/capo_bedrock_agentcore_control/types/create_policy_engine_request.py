@@ -37,7 +37,7 @@ class CreatePolicyEngineRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePolicyEngineRequest) -> dict:
+def _serialize_json(value: CreatePolicyEngineRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -49,21 +49,21 @@ def serialize_json(value: CreatePolicyEngineRequest) -> dict:
     if "tags" in value:
         import capo_bedrock_agentcore_control.types.tags_map
 
-        out["tags"] = capo_bedrock_agentcore_control.types.tags_map.serialize_json(
+        out["tags"] = capo_bedrock_agentcore_control.types.tags_map._serialize_json(
             value["tags"]
         )
     if "policy_information_provider_configuration" in value:
         import capo_bedrock_agentcore_control.types.create_policy_information_provider_configurations
 
         out["policyInformationProviderConfiguration"] = (
-            capo_bedrock_agentcore_control.types.create_policy_information_provider_configurations.serialize_json(
+            capo_bedrock_agentcore_control.types.create_policy_information_provider_configurations._serialize_json(
                 value["policy_information_provider_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreatePolicyEngineRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePolicyEngineRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

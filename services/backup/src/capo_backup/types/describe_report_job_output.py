@@ -14,12 +14,12 @@ class DescribeReportJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeReportJobOutput:
+def _deserialize_json(data: dict) -> DescribeReportJobOutput:
     out: DescribeReportJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("ReportJob") is not None:
         import capo_backup.types.report_job
 
-        out["report_job"] = capo_backup.types.report_job.deserialize_json(
+        out["report_job"] = capo_backup.types.report_job._deserialize_json(
             data["ReportJob"]
         )
     return out

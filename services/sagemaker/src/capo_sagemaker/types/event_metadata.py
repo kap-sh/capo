@@ -52,12 +52,12 @@ EventMetadata: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EventMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> EventMetadata:
     if data.get("Cluster") is not None:
         import capo_sagemaker.types.cluster_metadata
 
         return {
-            "Cluster": capo_sagemaker.types.cluster_metadata.deserialize_aws_json_1_1(
+            "Cluster": capo_sagemaker.types.cluster_metadata._deserialize_aws_json_1_1(
                 data["Cluster"]
             )
         }
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventMetadata:
         import capo_sagemaker.types.instance_group_metadata
 
         return {
-            "InstanceGroup": capo_sagemaker.types.instance_group_metadata.deserialize_aws_json_1_1(
+            "InstanceGroup": capo_sagemaker.types.instance_group_metadata._deserialize_aws_json_1_1(
                 data["InstanceGroup"]
             )
         }
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventMetadata:
         import capo_sagemaker.types.instance_group_scaling_metadata
 
         return {
-            "InstanceGroupScaling": capo_sagemaker.types.instance_group_scaling_metadata.deserialize_aws_json_1_1(
+            "InstanceGroupScaling": capo_sagemaker.types.instance_group_scaling_metadata._deserialize_aws_json_1_1(
                 data["InstanceGroupScaling"]
             )
         }
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventMetadata:
         import capo_sagemaker.types.instance_metadata
 
         return {
-            "Instance": capo_sagemaker.types.instance_metadata.deserialize_aws_json_1_1(
+            "Instance": capo_sagemaker.types.instance_metadata._deserialize_aws_json_1_1(
                 data["Instance"]
             )
         }
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventMetadata:
         import capo_sagemaker.types.database_configuration_metadata
 
         return {
-            "DatabaseConfiguration": capo_sagemaker.types.database_configuration_metadata.deserialize_aws_json_1_1(
+            "DatabaseConfiguration": capo_sagemaker.types.database_configuration_metadata._deserialize_aws_json_1_1(
                 data["DatabaseConfiguration"]
             )
         }
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventMetadata:
         import capo_sagemaker.types.slurm_health_metadata
 
         return {
-            "SlurmHealth": capo_sagemaker.types.slurm_health_metadata.deserialize_aws_json_1_1(
+            "SlurmHealth": capo_sagemaker.types.slurm_health_metadata._deserialize_aws_json_1_1(
                 data["SlurmHealth"]
             )
         }

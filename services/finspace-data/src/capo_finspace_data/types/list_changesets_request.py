@@ -20,6 +20,6 @@ class ListChangesetsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListChangesetsRequest) -> dict:
+def _serialize_json(value: ListChangesetsRequest) -> dict:
     out: dict = {}
     return out

@@ -52,12 +52,12 @@ RelatedItemContent: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RelatedItemContent:
+def _deserialize_json(data: dict) -> RelatedItemContent:
     if data.get("contact") is not None:
         import capo_connectcases.types.contact_content
 
         return {
-            "contact": capo_connectcases.types.contact_content.deserialize_json(
+            "contact": capo_connectcases.types.contact_content._deserialize_json(
                 data["contact"]
             )
         }
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> RelatedItemContent:
         import capo_connectcases.types.comment_content
 
         return {
-            "comment": capo_connectcases.types.comment_content.deserialize_json(
+            "comment": capo_connectcases.types.comment_content._deserialize_json(
                 data["comment"]
             )
         }
@@ -73,19 +73,19 @@ def deserialize_json(data: dict) -> RelatedItemContent:
         import capo_connectcases.types.file_content
 
         return {
-            "file": capo_connectcases.types.file_content.deserialize_json(data["file"])
+            "file": capo_connectcases.types.file_content._deserialize_json(data["file"])
         }
     elif data.get("sla") is not None:
         import capo_connectcases.types.sla_content
 
         return {
-            "sla": capo_connectcases.types.sla_content.deserialize_json(data["sla"])
+            "sla": capo_connectcases.types.sla_content._deserialize_json(data["sla"])
         }
     elif data.get("connectCase") is not None:
         import capo_connectcases.types.connect_case_content
 
         return {
-            "connectCase": capo_connectcases.types.connect_case_content.deserialize_json(
+            "connectCase": capo_connectcases.types.connect_case_content._deserialize_json(
                 data["connectCase"]
             )
         }
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> RelatedItemContent:
         import capo_connectcases.types.custom_content
 
         return {
-            "custom": capo_connectcases.types.custom_content.deserialize_json(
+            "custom": capo_connectcases.types.custom_content._deserialize_json(
                 data["custom"]
             )
         }
@@ -106,10 +106,10 @@ def deserialize_json(data: dict) -> RelatedItemContent:
         raise DeserializationError("RelatedItemContent: no recognized variant key")
 
 
-def redact_sensitive(value: RelatedItemContent) -> dict[str, Any]:
+def _redact_sensitive(value: RelatedItemContent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sla" in value:
         import capo_connectcases.types.sla_content
 
-        out["sla"] = capo_connectcases.types.sla_content.redact_sensitive(value["sla"])
+        out["sla"] = capo_connectcases.types.sla_content._redact_sensitive(value["sla"])
     return out

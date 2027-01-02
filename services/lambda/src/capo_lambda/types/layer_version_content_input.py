@@ -30,7 +30,7 @@ class LayerVersionContentInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LayerVersionContentInput) -> dict:
+def _serialize_json(value: LayerVersionContentInput) -> dict:
     out: dict = {}
     if "s3_bucket" in value:
         out["S3Bucket"] = value["s3_bucket"]
@@ -42,18 +42,18 @@ def serialize_json(value: LayerVersionContentInput) -> dict:
         import capo_lambda.types.s3_object_storage_mode
 
         out["S3ObjectStorageMode"] = (
-            capo_lambda.types.s3_object_storage_mode.serialize_json(
+            capo_lambda.types.s3_object_storage_mode._serialize_json(
                 value["s3_object_storage_mode"]
             )
         )
     if "zip_file" in value:
         import capo_lambda.types.blob
 
-        out["ZipFile"] = capo_lambda.types.blob.serialize_json(value["zip_file"])
+        out["ZipFile"] = capo_lambda.types.blob._serialize_json(value["zip_file"])
     return out
 
 
-def redact_sensitive(value: LayerVersionContentInput) -> dict[str, Any]:
+def _redact_sensitive(value: LayerVersionContentInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "zip_file" in value:
         out["zip_file"] = "*** Sensitive Data Redacted ***"

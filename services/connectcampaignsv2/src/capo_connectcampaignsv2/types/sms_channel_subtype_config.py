@@ -21,7 +21,7 @@ class SmsChannelSubtypeConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SmsChannelSubtypeConfig) -> dict:
+def _serialize_json(value: SmsChannelSubtypeConfig) -> dict:
     out: dict = {}
     if "capacity" in value:
         out["capacity"] = (
@@ -36,21 +36,21 @@ def serialize_json(value: SmsChannelSubtypeConfig) -> dict:
     import capo_connectcampaignsv2.types.sms_outbound_mode
 
     out["outboundMode"] = (
-        capo_connectcampaignsv2.types.sms_outbound_mode.serialize_json(
+        capo_connectcampaignsv2.types.sms_outbound_mode._serialize_json(
             value["outbound_mode"]
         )
     )
     import capo_connectcampaignsv2.types.sms_outbound_config
 
     out["defaultOutboundConfig"] = (
-        capo_connectcampaignsv2.types.sms_outbound_config.serialize_json(
+        capo_connectcampaignsv2.types.sms_outbound_config._serialize_json(
             value["default_outbound_config"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> SmsChannelSubtypeConfig:
+def _deserialize_json(data: dict) -> SmsChannelSubtypeConfig:
     out: SmsChannelSubtypeConfig = {}  # type: ignore[typeddict-item]
     if data.get("capacity") is not None:
         out["capacity"] = float(data["capacity"])
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> SmsChannelSubtypeConfig:
         import capo_connectcampaignsv2.types.sms_outbound_mode
 
         out["outbound_mode"] = (
-            capo_connectcampaignsv2.types.sms_outbound_mode.deserialize_json(
+            capo_connectcampaignsv2.types.sms_outbound_mode._deserialize_json(
                 data["outboundMode"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> SmsChannelSubtypeConfig:
         import capo_connectcampaignsv2.types.sms_outbound_config
 
         out["default_outbound_config"] = (
-            capo_connectcampaignsv2.types.sms_outbound_config.deserialize_json(
+            capo_connectcampaignsv2.types.sms_outbound_config._deserialize_json(
                 data["defaultOutboundConfig"]
             )
         )

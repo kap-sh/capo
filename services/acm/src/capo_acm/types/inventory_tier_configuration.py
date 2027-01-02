@@ -22,12 +22,12 @@ class InventoryTierConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InventoryTierConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> InventoryTierConfiguration:
     out: InventoryTierConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Tier") is not None:
         import capo_acm.types.inventory_tier
 
-        out["tier"] = capo_acm.types.inventory_tier.deserialize_aws_json_1_1(
+        out["tier"] = capo_acm.types.inventory_tier._deserialize_aws_json_1_1(
             data["Tier"]
         )
     else:
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryTierConfiguration:
     if data.get("Status") is not None:
         import capo_acm.types.inventory_tier_status
 
-        out["status"] = capo_acm.types.inventory_tier_status.deserialize_aws_json_1_1(
+        out["status"] = capo_acm.types.inventory_tier_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     else:
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryTierConfiguration:
         import capo_acm.types.inventory_tier_scheduled_change
 
         out["scheduled_change"] = (
-            capo_acm.types.inventory_tier_scheduled_change.deserialize_aws_json_1_1(
+            capo_acm.types.inventory_tier_scheduled_change._deserialize_aws_json_1_1(
                 data["ScheduledChange"]
             )
         )

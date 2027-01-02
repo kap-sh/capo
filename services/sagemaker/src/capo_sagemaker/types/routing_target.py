@@ -27,7 +27,7 @@ class RoutingTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RoutingTarget) -> dict:
+def _serialize_aws_json_1_1(value: RoutingTarget) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: RoutingTarget) -> dict:
         import capo_sagemaker.types.destination_list
 
         out["Destinations"] = (
-            capo_sagemaker.types.destination_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.destination_list._serialize_aws_json_1_1(
                 value["destinations"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: RoutingTarget) -> dict:
         import capo_sagemaker.types.routing_target_async_inference_config
 
         out["AsyncInferenceConfig"] = (
-            capo_sagemaker.types.routing_target_async_inference_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.routing_target_async_inference_config._serialize_aws_json_1_1(
                 value["async_inference_config"]
             )
         )
@@ -51,14 +51,14 @@ def serialize_aws_json_1_1(value: RoutingTarget) -> dict:
         import capo_sagemaker.types.inference_router_routing_preference
 
         out["RoutingPreference"] = (
-            capo_sagemaker.types.inference_router_routing_preference.serialize_aws_json_1_1(
+            capo_sagemaker.types.inference_router_routing_preference._serialize_aws_json_1_1(
                 value["routing_preference"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RoutingTarget:
+def _deserialize_aws_json_1_1(data: dict) -> RoutingTarget:
     out: RoutingTarget = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> RoutingTarget:
         import capo_sagemaker.types.destination_list
 
         out["destinations"] = (
-            capo_sagemaker.types.destination_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.destination_list._deserialize_aws_json_1_1(
                 data["Destinations"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> RoutingTarget:
         import capo_sagemaker.types.routing_target_async_inference_config
 
         out["async_inference_config"] = (
-            capo_sagemaker.types.routing_target_async_inference_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.routing_target_async_inference_config._deserialize_aws_json_1_1(
                 data["AsyncInferenceConfig"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> RoutingTarget:
         import capo_sagemaker.types.inference_router_routing_preference
 
         out["routing_preference"] = (
-            capo_sagemaker.types.inference_router_routing_preference.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_router_routing_preference._deserialize_aws_json_1_1(
                 data["RoutingPreference"]
             )
         )

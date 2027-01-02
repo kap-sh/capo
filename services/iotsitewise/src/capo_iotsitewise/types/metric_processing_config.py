@@ -14,23 +14,23 @@ class MetricProcessingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricProcessingConfig) -> dict:
+def _serialize_json(value: MetricProcessingConfig) -> dict:
     out: dict = {}
     import capo_iotsitewise.types.compute_location
 
-    out["computeLocation"] = capo_iotsitewise.types.compute_location.serialize_json(
+    out["computeLocation"] = capo_iotsitewise.types.compute_location._serialize_json(
         value["compute_location"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> MetricProcessingConfig:
+def _deserialize_json(data: dict) -> MetricProcessingConfig:
     out: MetricProcessingConfig = {}  # type: ignore[typeddict-item]
     if data.get("computeLocation") is not None:
         import capo_iotsitewise.types.compute_location
 
         out["compute_location"] = (
-            capo_iotsitewise.types.compute_location.deserialize_json(
+            capo_iotsitewise.types.compute_location._deserialize_json(
                 data["computeLocation"]
             )
         )

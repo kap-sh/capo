@@ -28,7 +28,7 @@ class AssociateSubnetsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AssociateSubnetsRequest) -> dict:
+def _serialize_aws_json_1_0(value: AssociateSubnetsRequest) -> dict:
     out: dict = {}
     if "update_token" in value:
         out["UpdateToken"] = value["update_token"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: AssociateSubnetsRequest) -> dict:
     import capo_network_firewall.types.subnet_mappings
 
     out["SubnetMappings"] = (
-        capo_network_firewall.types.subnet_mappings.serialize_aws_json_1_0(
+        capo_network_firewall.types.subnet_mappings._serialize_aws_json_1_0(
             value["subnet_mappings"]
         )
     )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: AssociateSubnetsRequest) -> dict:
         import capo_network_firewall.types.nat_gateway_create_mappings_list
 
         out["NatGatewayCreateMappings"] = (
-            capo_network_firewall.types.nat_gateway_create_mappings_list.serialize_aws_json_1_0(
+            capo_network_firewall.types.nat_gateway_create_mappings_list._serialize_aws_json_1_0(
                 value["nat_gateway_create_mappings"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_0(value: AssociateSubnetsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssociateSubnetsRequest) -> dict:
+def _serialize_cbor(value: AssociateSubnetsRequest) -> dict:
     out: dict = {}
     if "update_token" in value:
         out["UpdateToken"] = value["update_token"]
@@ -65,14 +65,14 @@ def serialize_cbor(value: AssociateSubnetsRequest) -> dict:
         out["FirewallName"] = value["firewall_name"]
     import capo_network_firewall.types.subnet_mappings
 
-    out["SubnetMappings"] = capo_network_firewall.types.subnet_mappings.serialize_cbor(
+    out["SubnetMappings"] = capo_network_firewall.types.subnet_mappings._serialize_cbor(
         value["subnet_mappings"]
     )
     if "nat_gateway_create_mappings" in value:
         import capo_network_firewall.types.nat_gateway_create_mappings_list
 
         out["NatGatewayCreateMappings"] = (
-            capo_network_firewall.types.nat_gateway_create_mappings_list.serialize_cbor(
+            capo_network_firewall.types.nat_gateway_create_mappings_list._serialize_cbor(
                 value["nat_gateway_create_mappings"]
             )
         )

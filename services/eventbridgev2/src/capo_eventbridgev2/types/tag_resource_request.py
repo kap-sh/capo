@@ -17,10 +17,10 @@ class TagResourceRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TagResourceRequest) -> dict:
+def _serialize_cbor(value: TagResourceRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     import capo_eventbridgev2.types.tag_map
 
-    out["Tags"] = capo_eventbridgev2.types.tag_map.serialize_cbor(value["tags"])
+    out["Tags"] = capo_eventbridgev2.types.tag_map._serialize_cbor(value["tags"])
     return out

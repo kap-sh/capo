@@ -80,67 +80,67 @@ class UpdateClusterConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateClusterConfigRequest) -> dict:
+def _serialize_json(value: UpdateClusterConfigRequest) -> dict:
     out: dict = {}
     if "resources_vpc_config" in value:
         import capo_eks.types.vpc_config_request
 
-        out["resourcesVpcConfig"] = capo_eks.types.vpc_config_request.serialize_json(
+        out["resourcesVpcConfig"] = capo_eks.types.vpc_config_request._serialize_json(
             value["resources_vpc_config"]
         )
     if "logging" in value:
         import capo_eks.types.logging
 
-        out["logging"] = capo_eks.types.logging.serialize_json(value["logging"])
+        out["logging"] = capo_eks.types.logging._serialize_json(value["logging"])
     if "client_request_token" in value:
         out["clientRequestToken"] = value["client_request_token"]
     if "access_config" in value:
         import capo_eks.types.update_access_config_request
 
         out["accessConfig"] = (
-            capo_eks.types.update_access_config_request.serialize_json(
+            capo_eks.types.update_access_config_request._serialize_json(
                 value["access_config"]
             )
         )
     if "upgrade_policy" in value:
         import capo_eks.types.upgrade_policy_request
 
-        out["upgradePolicy"] = capo_eks.types.upgrade_policy_request.serialize_json(
+        out["upgradePolicy"] = capo_eks.types.upgrade_policy_request._serialize_json(
             value["upgrade_policy"]
         )
     if "zonal_shift_config" in value:
         import capo_eks.types.zonal_shift_config_request
 
         out["zonalShiftConfig"] = (
-            capo_eks.types.zonal_shift_config_request.serialize_json(
+            capo_eks.types.zonal_shift_config_request._serialize_json(
                 value["zonal_shift_config"]
             )
         )
     if "compute_config" in value:
         import capo_eks.types.compute_config_request
 
-        out["computeConfig"] = capo_eks.types.compute_config_request.serialize_json(
+        out["computeConfig"] = capo_eks.types.compute_config_request._serialize_json(
             value["compute_config"]
         )
     if "kubernetes_network_config" in value:
         import capo_eks.types.kubernetes_network_config_request
 
         out["kubernetesNetworkConfig"] = (
-            capo_eks.types.kubernetes_network_config_request.serialize_json(
+            capo_eks.types.kubernetes_network_config_request._serialize_json(
                 value["kubernetes_network_config"]
             )
         )
     if "storage_config" in value:
         import capo_eks.types.storage_config_request
 
-        out["storageConfig"] = capo_eks.types.storage_config_request.serialize_json(
+        out["storageConfig"] = capo_eks.types.storage_config_request._serialize_json(
             value["storage_config"]
         )
     if "remote_network_config" in value:
         import capo_eks.types.remote_network_config_request
 
         out["remoteNetworkConfig"] = (
-            capo_eks.types.remote_network_config_request.serialize_json(
+            capo_eks.types.remote_network_config_request._serialize_json(
                 value["remote_network_config"]
             )
         )
@@ -150,7 +150,7 @@ def serialize_json(value: UpdateClusterConfigRequest) -> dict:
         import capo_eks.types.control_plane_scaling_config
 
         out["controlPlaneScalingConfig"] = (
-            capo_eks.types.control_plane_scaling_config.serialize_json(
+            capo_eks.types.control_plane_scaling_config._serialize_json(
                 value["control_plane_scaling_config"]
             )
         )
@@ -158,7 +158,7 @@ def serialize_json(value: UpdateClusterConfigRequest) -> dict:
         import capo_eks.types.kube_api_server_config_request
 
         out["kubeApiServerConfig"] = (
-            capo_eks.types.kube_api_server_config_request.serialize_json(
+            capo_eks.types.kube_api_server_config_request._serialize_json(
                 value["kube_api_server_config"]
             )
         )
@@ -166,7 +166,7 @@ def serialize_json(value: UpdateClusterConfigRequest) -> dict:
         import capo_eks.types.kube_scheduler_config_request
 
         out["kubeSchedulerConfig"] = (
-            capo_eks.types.kube_scheduler_config_request.serialize_json(
+            capo_eks.types.kube_scheduler_config_request._serialize_json(
                 value["kube_scheduler_config"]
             )
         )
@@ -174,7 +174,7 @@ def serialize_json(value: UpdateClusterConfigRequest) -> dict:
         import capo_eks.types.kube_controller_manager_config_request
 
         out["kubeControllerManagerConfig"] = (
-            capo_eks.types.kube_controller_manager_config_request.serialize_json(
+            capo_eks.types.kube_controller_manager_config_request._serialize_json(
                 value["kube_controller_manager_config"]
             )
         )

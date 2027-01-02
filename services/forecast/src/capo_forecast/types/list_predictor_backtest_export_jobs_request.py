@@ -20,7 +20,7 @@ class ListPredictorBacktestExportJobsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPredictorBacktestExportJobsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListPredictorBacktestExportJobsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: ListPredictorBacktestExportJobsRequest) -> dic
     if "filters" in value:
         import capo_forecast.types.filters
 
-        out["Filters"] = capo_forecast.types.filters.serialize_aws_json_1_1(
+        out["Filters"] = capo_forecast.types.filters._serialize_aws_json_1_1(
             value["filters"]
         )
     return out

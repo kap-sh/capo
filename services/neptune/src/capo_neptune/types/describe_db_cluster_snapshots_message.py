@@ -31,7 +31,7 @@ class DescribeDBClusterSnapshotsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeDBClusterSnapshotsMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -51,7 +51,7 @@ def serialize_query(
     if "filters" in value:
         import capo_neptune.types.filter_list
 
-        capo_neptune.types.filter_list.serialize_query(
+        capo_neptune.types.filter_list._serialize_query(
             value["filters"], pairs, f"{key_prefix}Filters"
         )
     if "max_records" in value:

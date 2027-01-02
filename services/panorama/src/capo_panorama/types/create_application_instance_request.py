@@ -43,7 +43,7 @@ class CreateApplicationInstanceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateApplicationInstanceRequest) -> dict:
+def _serialize_json(value: CreateApplicationInstanceRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -51,14 +51,14 @@ def serialize_json(value: CreateApplicationInstanceRequest) -> dict:
         out["Description"] = value["description"]
     import capo_panorama.types.manifest_payload
 
-    out["ManifestPayload"] = capo_panorama.types.manifest_payload.serialize_json(
+    out["ManifestPayload"] = capo_panorama.types.manifest_payload._serialize_json(
         value["manifest_payload"]
     )
     if "manifest_overrides_payload" in value:
         import capo_panorama.types.manifest_overrides_payload
 
         out["ManifestOverridesPayload"] = (
-            capo_panorama.types.manifest_overrides_payload.serialize_json(
+            capo_panorama.types.manifest_overrides_payload._serialize_json(
                 value["manifest_overrides_payload"]
             )
         )
@@ -72,5 +72,5 @@ def serialize_json(value: CreateApplicationInstanceRequest) -> dict:
     if "tags" in value:
         import capo_panorama.types.tag_map
 
-        out["Tags"] = capo_panorama.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_panorama.types.tag_map._serialize_json(value["tags"])
     return out

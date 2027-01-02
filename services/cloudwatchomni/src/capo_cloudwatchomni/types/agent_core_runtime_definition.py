@@ -9,13 +9,13 @@ class AgentCoreRuntimeDefinition(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgentCoreRuntimeDefinition) -> dict:
+def _serialize_cbor(value: AgentCoreRuntimeDefinition) -> dict:
     out: dict = {}
     out["runtimeArn"] = value["runtime_arn"]
     return out
 
 
-def deserialize_cbor(data: dict) -> AgentCoreRuntimeDefinition:
+def _deserialize_cbor(data: dict) -> AgentCoreRuntimeDefinition:
     out: AgentCoreRuntimeDefinition = {}  # type: ignore[typeddict-item]
     if data.get("runtimeArn") is not None:
         out["runtime_arn"] = data["runtimeArn"]

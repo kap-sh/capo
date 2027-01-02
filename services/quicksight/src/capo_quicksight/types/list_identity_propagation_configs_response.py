@@ -24,13 +24,13 @@ class ListIdentityPropagationConfigsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListIdentityPropagationConfigsResponse:
+def _deserialize_json(data: dict) -> ListIdentityPropagationConfigsResponse:
     out: ListIdentityPropagationConfigsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Services") is not None:
         import capo_quicksight.types.authorized_targets_by_services
 
         out["services"] = (
-            capo_quicksight.types.authorized_targets_by_services.deserialize_json(
+            capo_quicksight.types.authorized_targets_by_services._deserialize_json(
                 data["Services"]
             )
         )

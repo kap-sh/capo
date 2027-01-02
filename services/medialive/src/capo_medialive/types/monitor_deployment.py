@@ -24,7 +24,7 @@ class MonitorDeployment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MonitorDeployment:
+def _deserialize_json(data: dict) -> MonitorDeployment:
     out: MonitorDeployment = {}  # type: ignore[typeddict-item]
     if data.get("detailsUri") is not None:
         out["details_uri"] = data["detailsUri"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> MonitorDeployment:
         import capo_medialive.types.signal_map_monitor_deployment_status
 
         out["status"] = (
-            capo_medialive.types.signal_map_monitor_deployment_status.deserialize_json(
+            capo_medialive.types.signal_map_monitor_deployment_status._deserialize_json(
                 data["status"]
             )
         )

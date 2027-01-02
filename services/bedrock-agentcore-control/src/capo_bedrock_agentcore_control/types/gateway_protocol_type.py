@@ -6,9 +6,9 @@ GatewayProtocolType: TypeAlias = Literal["MCP",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GatewayProtocolType) -> str:
+def _serialize_json(value: GatewayProtocolType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GatewayProtocolType:
+def _deserialize_json(data: str) -> GatewayProtocolType:
     return cast(GatewayProtocolType, data)

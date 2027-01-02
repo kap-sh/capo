@@ -13,34 +13,34 @@ Attributes: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: Attributes) -> dict:
+def _serialize_json(input_to_serialize: Attributes) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_directory_service_data.types.attribute_value
 
-        out[key] = capo_directory_service_data.types.attribute_value.serialize_json(
+        out[key] = capo_directory_service_data.types.attribute_value._serialize_json(
             value
         )
     return out
 
 
-def deserialize_json(data: dict) -> Attributes:
+def _deserialize_json(data: dict) -> Attributes:
     out: Attributes = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_directory_service_data.types.attribute_value
 
-        out[key] = capo_directory_service_data.types.attribute_value.deserialize_json(
+        out[key] = capo_directory_service_data.types.attribute_value._deserialize_json(
             value
         )
     return out
 
 
-def redact_sensitive(value: Attributes) -> dict[str, Any]:
+def _redact_sensitive(value: Attributes) -> dict[str, Any]:
     import capo_directory_service_data.types.attribute_value
 
     return {
-        key: capo_directory_service_data.types.attribute_value.redact_sensitive(item)
+        key: capo_directory_service_data.types.attribute_value._redact_sensitive(item)
         for key, item in value.items()
     }

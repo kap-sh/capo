@@ -17,9 +17,9 @@ LimitlessDatabaseStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> LimitlessDatabaseStatus:
+def _from_query_text(text: str) -> LimitlessDatabaseStatus:
     return cast(LimitlessDatabaseStatus, text)
 
 
-def deserialize_query(el: Element) -> LimitlessDatabaseStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> LimitlessDatabaseStatus:
+    return _from_query_text(el.text or "")

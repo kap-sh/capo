@@ -17,7 +17,7 @@ class TagsError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TagsError:
+def _deserialize_json(data: dict) -> TagsError:
     out: TagsError = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
         out["error_code"] = data["ErrorCode"]

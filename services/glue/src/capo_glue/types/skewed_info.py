@@ -24,13 +24,13 @@ class SkewedInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SkewedInfo) -> dict:
+def _serialize_aws_json_1_1(value: SkewedInfo) -> dict:
     out: dict = {}
     if "skewed_column_names" in value:
         import capo_glue.types.name_string_list
 
         out["SkewedColumnNames"] = (
-            capo_glue.types.name_string_list.serialize_aws_json_1_1(
+            capo_glue.types.name_string_list._serialize_aws_json_1_1(
                 value["skewed_column_names"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: SkewedInfo) -> dict:
         import capo_glue.types.column_value_string_list
 
         out["SkewedColumnValues"] = (
-            capo_glue.types.column_value_string_list.serialize_aws_json_1_1(
+            capo_glue.types.column_value_string_list._serialize_aws_json_1_1(
                 value["skewed_column_values"]
             )
         )
@@ -46,20 +46,20 @@ def serialize_aws_json_1_1(value: SkewedInfo) -> dict:
         import capo_glue.types.location_map
 
         out["SkewedColumnValueLocationMaps"] = (
-            capo_glue.types.location_map.serialize_aws_json_1_1(
+            capo_glue.types.location_map._serialize_aws_json_1_1(
                 value["skewed_column_value_location_maps"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SkewedInfo:
+def _deserialize_aws_json_1_1(data: dict) -> SkewedInfo:
     out: SkewedInfo = {}  # type: ignore[typeddict-item]
     if data.get("SkewedColumnNames") is not None:
         import capo_glue.types.name_string_list
 
         out["skewed_column_names"] = (
-            capo_glue.types.name_string_list.deserialize_aws_json_1_1(
+            capo_glue.types.name_string_list._deserialize_aws_json_1_1(
                 data["SkewedColumnNames"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> SkewedInfo:
         import capo_glue.types.column_value_string_list
 
         out["skewed_column_values"] = (
-            capo_glue.types.column_value_string_list.deserialize_aws_json_1_1(
+            capo_glue.types.column_value_string_list._deserialize_aws_json_1_1(
                 data["SkewedColumnValues"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> SkewedInfo:
         import capo_glue.types.location_map
 
         out["skewed_column_value_location_maps"] = (
-            capo_glue.types.location_map.deserialize_aws_json_1_1(
+            capo_glue.types.location_map._deserialize_aws_json_1_1(
                 data["SkewedColumnValueLocationMaps"]
             )
         )

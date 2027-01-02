@@ -19,7 +19,7 @@ class KubernetesMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KubernetesMetadata:
+def _deserialize_json(data: dict) -> KubernetesMetadata:
     out: KubernetesMetadata = {}  # type: ignore[typeddict-item]
     if data.get("localServiceName") is not None:
         out["local_service_name"] = data["localServiceName"]

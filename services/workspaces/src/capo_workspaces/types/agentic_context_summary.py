@@ -25,7 +25,7 @@ class AgenticContextSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AgenticContextSummary:
+def _deserialize_aws_json_1_1(data: dict) -> AgenticContextSummary:
     out: AgenticContextSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticContextSummary:
         import capo_workspaces.types.agentic_context_type
 
         out["context_type"] = (
-            capo_workspaces.types.agentic_context_type.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_context_type._deserialize_aws_json_1_1(
                 data["ContextType"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticContextSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AgenticContextSummary:
+def _deserialize_cbor(data: dict) -> AgenticContextSummary:
     out: AgenticContextSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -71,7 +71,7 @@ def deserialize_cbor(data: dict) -> AgenticContextSummary:
         import capo_workspaces.types.agentic_context_type
 
         out["context_type"] = (
-            capo_workspaces.types.agentic_context_type.deserialize_cbor(
+            capo_workspaces.types.agentic_context_type._deserialize_cbor(
                 data["ContextType"]
             )
         )

@@ -23,13 +23,13 @@ class SuggestResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SuggestResponse:
+def _deserialize_json(data: dict) -> SuggestResponse:
     out: SuggestResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResultItems") is not None:
         import capo_geo_places.types.suggest_result_item_list
 
         out["result_items"] = (
-            capo_geo_places.types.suggest_result_item_list.deserialize_json(
+            capo_geo_places.types.suggest_result_item_list._deserialize_json(
                 data["ResultItems"]
             )
         )
@@ -37,20 +37,20 @@ def deserialize_json(data: dict) -> SuggestResponse:
         import capo_geo_places.types.query_refinement_list
 
         out["query_refinements"] = (
-            capo_geo_places.types.query_refinement_list.deserialize_json(
+            capo_geo_places.types.query_refinement_list._deserialize_json(
                 data["QueryRefinements"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SuggestResponse) -> dict[str, Any]:
+def _redact_sensitive(value: SuggestResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "result_items" in value:
         import capo_geo_places.types.suggest_result_item_list
 
         out["result_items"] = (
-            capo_geo_places.types.suggest_result_item_list.redact_sensitive(
+            capo_geo_places.types.suggest_result_item_list._redact_sensitive(
                 value["result_items"]
             )
         )
@@ -58,7 +58,7 @@ def redact_sensitive(value: SuggestResponse) -> dict[str, Any]:
         import capo_geo_places.types.query_refinement_list
 
         out["query_refinements"] = (
-            capo_geo_places.types.query_refinement_list.redact_sensitive(
+            capo_geo_places.types.query_refinement_list._redact_sensitive(
                 value["query_refinements"]
             )
         )

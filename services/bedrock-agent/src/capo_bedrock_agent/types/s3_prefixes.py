@@ -9,13 +9,13 @@ S3Prefixes: TypeAlias = list["capo_bedrock_agent.types.s3_prefix.S3Prefix"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Prefixes) -> list:
+def _serialize_json(value: S3Prefixes) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> S3Prefixes:
+def _deserialize_json(data: list) -> S3Prefixes:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: S3Prefixes) -> list[Any]:
+def _redact_sensitive(value: S3Prefixes) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

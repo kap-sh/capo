@@ -19,7 +19,7 @@ class DisassociateCollectorInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateCollectorInput) -> dict:
+def _serialize_json(value: DisassociateCollectorInput) -> dict:
     out: dict = {}
     out["collectorArn"] = value["collector_arn"]
     return out

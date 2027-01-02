@@ -25,7 +25,7 @@ class RegisterCertificateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegisterCertificateRequest) -> dict:
+def _serialize_aws_json_1_1(value: RegisterCertificateRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     out["CertificateData"] = value["certificate_data"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: RegisterCertificateRequest) -> dict:
         import capo_directory_service.types.certificate_type
 
         out["Type"] = (
-            capo_directory_service.types.certificate_type.serialize_aws_json_1_1(
+            capo_directory_service.types.certificate_type._serialize_aws_json_1_1(
                 value["type"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: RegisterCertificateRequest) -> dict:
         import capo_directory_service.types.client_cert_auth_settings
 
         out["ClientCertAuthSettings"] = (
-            capo_directory_service.types.client_cert_auth_settings.serialize_aws_json_1_1(
+            capo_directory_service.types.client_cert_auth_settings._serialize_aws_json_1_1(
                 value["client_cert_auth_settings"]
             )
         )
@@ -49,21 +49,21 @@ def serialize_aws_json_1_1(value: RegisterCertificateRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RegisterCertificateRequest) -> dict:
+def _serialize_cbor(value: RegisterCertificateRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     out["CertificateData"] = value["certificate_data"]
     if "type" in value:
         import capo_directory_service.types.certificate_type
 
-        out["Type"] = capo_directory_service.types.certificate_type.serialize_cbor(
+        out["Type"] = capo_directory_service.types.certificate_type._serialize_cbor(
             value["type"]
         )
     if "client_cert_auth_settings" in value:
         import capo_directory_service.types.client_cert_auth_settings
 
         out["ClientCertAuthSettings"] = (
-            capo_directory_service.types.client_cert_auth_settings.serialize_cbor(
+            capo_directory_service.types.client_cert_auth_settings._serialize_cbor(
                 value["client_cert_auth_settings"]
             )
         )

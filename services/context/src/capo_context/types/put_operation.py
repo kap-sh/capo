@@ -17,28 +17,28 @@ class PutOperation(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutOperation) -> dict:
+def _serialize_cbor(value: PutOperation) -> dict:
     out: dict = {}
     if "entity" in value:
         import capo_context.types.entity
 
-        out["entity"] = capo_context.types.entity.serialize_cbor(value["entity"])
+        out["entity"] = capo_context.types.entity._serialize_cbor(value["entity"])
     import capo_context.types.metadata
 
-    out["properties"] = capo_context.types.metadata.serialize_cbor(value["properties"])
+    out["properties"] = capo_context.types.metadata._serialize_cbor(value["properties"])
     return out
 
 
-def deserialize_cbor(data: dict) -> PutOperation:
+def _deserialize_cbor(data: dict) -> PutOperation:
     out: PutOperation = {}  # type: ignore[typeddict-item]
     if data.get("entity") is not None:
         import capo_context.types.entity
 
-        out["entity"] = capo_context.types.entity.deserialize_cbor(data["entity"])
+        out["entity"] = capo_context.types.entity._deserialize_cbor(data["entity"])
     if data.get("properties") is not None:
         import capo_context.types.metadata
 
-        out["properties"] = capo_context.types.metadata.deserialize_cbor(
+        out["properties"] = capo_context.types.metadata._deserialize_cbor(
             data["properties"]
         )
     else:
@@ -46,12 +46,12 @@ def deserialize_cbor(data: dict) -> PutOperation:
     return out
 
 
-def redact_sensitive(value: PutOperation) -> dict[str, Any]:
+def _redact_sensitive(value: PutOperation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "properties" in value:
         import capo_context.types.metadata
 
-        out["properties"] = capo_context.types.metadata.redact_sensitive(
+        out["properties"] = capo_context.types.metadata._redact_sensitive(
             value["properties"]
         )
     return out

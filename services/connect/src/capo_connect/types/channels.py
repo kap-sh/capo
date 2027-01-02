@@ -9,10 +9,10 @@ Channels: TypeAlias = list["capo_connect.types.channel.Channel"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Channels) -> list:
+def _serialize_json(value: Channels) -> list:
     import capo_connect.types.channel
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.channel.serialize_json(item))
+        out.append(capo_connect.types.channel._serialize_json(item))
     return out

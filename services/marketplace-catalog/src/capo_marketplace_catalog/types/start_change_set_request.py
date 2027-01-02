@@ -35,13 +35,13 @@ class StartChangeSetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartChangeSetRequest) -> dict:
+def _serialize_json(value: StartChangeSetRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     import capo_marketplace_catalog.types.requested_change_list
 
     out["ChangeSet"] = (
-        capo_marketplace_catalog.types.requested_change_list.serialize_json(
+        capo_marketplace_catalog.types.requested_change_list._serialize_json(
             value["change_set"]
         )
     )
@@ -52,13 +52,13 @@ def serialize_json(value: StartChangeSetRequest) -> dict:
     if "change_set_tags" in value:
         import capo_marketplace_catalog.types.tag_list
 
-        out["ChangeSetTags"] = capo_marketplace_catalog.types.tag_list.serialize_json(
+        out["ChangeSetTags"] = capo_marketplace_catalog.types.tag_list._serialize_json(
             value["change_set_tags"]
         )
     if "intent" in value:
         import capo_marketplace_catalog.types.intent
 
-        out["Intent"] = capo_marketplace_catalog.types.intent.serialize_json(
+        out["Intent"] = capo_marketplace_catalog.types.intent._serialize_json(
             value["intent"]
         )
     return out

@@ -51,7 +51,7 @@ class GetSolNetworkOperationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSolNetworkOperationOutput:
+def _deserialize_json(data: dict) -> GetSolNetworkOperationOutput:
     out: GetSolNetworkOperationOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -62,32 +62,34 @@ def deserialize_json(data: dict) -> GetSolNetworkOperationOutput:
     if data.get("operationState") is not None:
         import capo_tnb.types.ns_lcm_operation_state
 
-        out["operation_state"] = capo_tnb.types.ns_lcm_operation_state.deserialize_json(
-            data["operationState"]
+        out["operation_state"] = (
+            capo_tnb.types.ns_lcm_operation_state._deserialize_json(
+                data["operationState"]
+            )
         )
     if data.get("nsInstanceId") is not None:
         out["ns_instance_id"] = data["nsInstanceId"]
     if data.get("lcmOperationType") is not None:
         import capo_tnb.types.lcm_operation_type
 
-        out["lcm_operation_type"] = capo_tnb.types.lcm_operation_type.deserialize_json(
+        out["lcm_operation_type"] = capo_tnb.types.lcm_operation_type._deserialize_json(
             data["lcmOperationType"]
         )
     if data.get("updateType") is not None:
         import capo_tnb.types.update_sol_network_type
 
-        out["update_type"] = capo_tnb.types.update_sol_network_type.deserialize_json(
+        out["update_type"] = capo_tnb.types.update_sol_network_type._deserialize_json(
             data["updateType"]
         )
     if data.get("error") is not None:
         import capo_tnb.types.problem_details
 
-        out["error"] = capo_tnb.types.problem_details.deserialize_json(data["error"])
+        out["error"] = capo_tnb.types.problem_details._deserialize_json(data["error"])
     if data.get("metadata") is not None:
         import capo_tnb.types.get_sol_network_operation_metadata
 
         out["metadata"] = (
-            capo_tnb.types.get_sol_network_operation_metadata.deserialize_json(
+            capo_tnb.types.get_sol_network_operation_metadata._deserialize_json(
                 data["metadata"]
             )
         )
@@ -95,18 +97,18 @@ def deserialize_json(data: dict) -> GetSolNetworkOperationOutput:
         import capo_tnb.types.get_sol_network_operation_tasks_list
 
         out["tasks"] = (
-            capo_tnb.types.get_sol_network_operation_tasks_list.deserialize_json(
+            capo_tnb.types.get_sol_network_operation_tasks_list._deserialize_json(
                 data["tasks"]
             )
         )
     if data.get("tags") is not None:
         import capo_tnb.types.tag_map
 
-        out["tags"] = capo_tnb.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_tnb.types.tag_map._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: GetSolNetworkOperationOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetSolNetworkOperationOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

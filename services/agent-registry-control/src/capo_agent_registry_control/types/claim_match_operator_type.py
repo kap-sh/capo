@@ -11,9 +11,9 @@ ClaimMatchOperatorType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClaimMatchOperatorType) -> str:
+def _serialize_json(value: ClaimMatchOperatorType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ClaimMatchOperatorType:
+def _deserialize_json(data: str) -> ClaimMatchOperatorType:
     return cast(ClaimMatchOperatorType, data)

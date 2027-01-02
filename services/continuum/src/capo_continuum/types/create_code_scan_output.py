@@ -16,12 +16,12 @@ class CreateCodeScanOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateCodeScanOutput:
+def _deserialize_json(data: dict) -> CreateCodeScanOutput:
     out: CreateCodeScanOutput = {}  # type: ignore[typeddict-item]
     if data.get("scan") is not None:
         import capo_continuum.types.code_scan_summary
 
-        out["scan"] = capo_continuum.types.code_scan_summary.deserialize_json(
+        out["scan"] = capo_continuum.types.code_scan_summary._deserialize_json(
             data["scan"]
         )
     else:

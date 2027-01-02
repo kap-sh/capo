@@ -9,9 +9,9 @@ IssuerType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IssuerType) -> str:
+def _serialize_aws_json_1_1(value: IssuerType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> IssuerType:
+def _deserialize_aws_json_1_1(data: str) -> IssuerType:
     return cast(IssuerType, data)

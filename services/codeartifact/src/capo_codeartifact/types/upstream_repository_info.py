@@ -16,7 +16,7 @@ class UpstreamRepositoryInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpstreamRepositoryInfo:
+def _deserialize_json(data: dict) -> UpstreamRepositoryInfo:
     out: UpstreamRepositoryInfo = {}  # type: ignore[typeddict-item]
     if data.get("repositoryName") is not None:
         out["repository_name"] = data["repositoryName"]

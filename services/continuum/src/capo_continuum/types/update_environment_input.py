@@ -22,7 +22,7 @@ class UpdateEnvironmentInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEnvironmentInput) -> dict:
+def _serialize_json(value: UpdateEnvironmentInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -30,7 +30,7 @@ def serialize_json(value: UpdateEnvironmentInput) -> dict:
         import capo_continuum.types.update_environment_configuration
 
         out["configuration"] = (
-            capo_continuum.types.update_environment_configuration.serialize_json(
+            capo_continuum.types.update_environment_configuration._serialize_json(
                 value["configuration"]
             )
         )

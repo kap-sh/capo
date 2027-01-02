@@ -16,7 +16,7 @@ class GetCertificateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCertificateRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetCertificateRequest) -> dict:
     out: dict = {}
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
     out["CertificateArn"] = value["certificate_arn"]
@@ -24,7 +24,7 @@ def serialize_aws_json_1_1(value: GetCertificateRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetCertificateRequest) -> dict:
+def _serialize_cbor(value: GetCertificateRequest) -> dict:
     out: dict = {}
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
     out["CertificateArn"] = value["certificate_arn"]

@@ -10,9 +10,9 @@ AppliedLevelEnum: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AppliedLevelEnum) -> str:
+def _serialize_aws_json_1_1(value: AppliedLevelEnum) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AppliedLevelEnum:
+def _deserialize_aws_json_1_1(data: str) -> AppliedLevelEnum:
     return cast(AppliedLevelEnum, data)

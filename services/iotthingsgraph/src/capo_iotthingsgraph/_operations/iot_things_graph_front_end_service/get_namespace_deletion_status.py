@@ -33,15 +33,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalFailureException":
-            raise capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException.from_aws_json_1_1(
+            raise capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_iotthingsgraph.errors.invalid_request_exception.InvalidRequestException.from_aws_json_1_1(
+            raise capo_iotthingsgraph.errors.invalid_request_exception.InvalidRequestException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_iotthingsgraph.errors.throttling_exception.ThrottlingException.from_aws_json_1_1(
+            raise capo_iotthingsgraph.errors.throttling_exception.ThrottlingException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_iotthingsgraph.types.get_namespace_deletion_status_response.GetNamespaceDeletionStatusResponse:
-    out: capo_iotthingsgraph.types.get_namespace_deletion_status_response.GetNamespaceDeletionStatusResponse = capo_iotthingsgraph.types.get_namespace_deletion_status_response.deserialize_aws_json_1_1(
+    out: capo_iotthingsgraph.types.get_namespace_deletion_status_response.GetNamespaceDeletionStatusResponse = capo_iotthingsgraph.types.get_namespace_deletion_status_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -60,7 +60,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iotthingsgraph.types.get_namespace_deletion_status_response.GetNamespaceDeletionStatusResponse:
-    out: capo_iotthingsgraph.types.get_namespace_deletion_status_response.GetNamespaceDeletionStatusResponse = capo_iotthingsgraph.types.get_namespace_deletion_status_response.deserialize_aws_json_1_1(
+    out: capo_iotthingsgraph.types.get_namespace_deletion_status_response.GetNamespaceDeletionStatusResponse = capo_iotthingsgraph.types.get_namespace_deletion_status_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -111,7 +111,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "IotThingsGraphFrontEndService.GetNamespaceDeletionStatus"
     body: bytes | None = json.dumps(
-        capo_iotthingsgraph.types.get_namespace_deletion_status_request.serialize_aws_json_1_1(
+        capo_iotthingsgraph.types.get_namespace_deletion_status_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

@@ -41,7 +41,7 @@ class LocalGatewayRouteTable(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LocalGatewayRouteTable:
+def _deserialize_ec2_query(el: Element) -> LocalGatewayRouteTable:
     out: LocalGatewayRouteTable = {}  # type: ignore[typeddict-item]
     child_local_gateway_route_table_id = el.find("localGatewayRouteTableId")
     if child_local_gateway_route_table_id is not None:
@@ -69,13 +69,13 @@ def deserialize_ec2_query(el: Element) -> LocalGatewayRouteTable:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_mode = el.find("mode")
     if child_mode is not None:
         import capo_ec2.types.local_gateway_route_table_mode
 
         out["mode"] = (
-            capo_ec2.types.local_gateway_route_table_mode.deserialize_ec2_query(
+            capo_ec2.types.local_gateway_route_table_mode._deserialize_ec2_query(
                 child_mode
             )
         )
@@ -83,7 +83,7 @@ def deserialize_ec2_query(el: Element) -> LocalGatewayRouteTable:
     if child_state_reason is not None:
         import capo_ec2.types.state_reason
 
-        out["state_reason"] = capo_ec2.types.state_reason.deserialize_ec2_query(
+        out["state_reason"] = capo_ec2.types.state_reason._deserialize_ec2_query(
             child_state_reason
         )
     return out

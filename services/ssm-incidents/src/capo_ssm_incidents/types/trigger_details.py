@@ -24,14 +24,14 @@ class TriggerDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TriggerDetails) -> dict:
+def _serialize_json(value: TriggerDetails) -> dict:
     out: dict = {}
     out["source"] = value["source"]
     if "trigger_arn" in value:
         out["triggerArn"] = value["trigger_arn"]
     import capo_ssm_incidents.types._prelude.timestamp
 
-    out["timestamp"] = capo_ssm_incidents.types._prelude.timestamp.serialize_json(
+    out["timestamp"] = capo_ssm_incidents.types._prelude.timestamp._serialize_json(
         value["timestamp"]
     )
     if "raw_data" in value:

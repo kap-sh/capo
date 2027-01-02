@@ -9,9 +9,9 @@ SSEType: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SSEType) -> str:
+def _serialize_aws_json_1_0(value: SSEType) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> SSEType:
+def _deserialize_aws_json_1_0(data: str) -> SSEType:
     return cast(SSEType, data)

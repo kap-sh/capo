@@ -22,21 +22,21 @@ class CancelStepsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CancelStepsInput) -> dict:
+def _serialize_aws_json_1_1(value: CancelStepsInput) -> dict:
     out: dict = {}
     if "cluster_id" in value:
         out["ClusterId"] = value["cluster_id"]
     if "step_ids" in value:
         import capo_emr.types.step_ids_list
 
-        out["StepIds"] = capo_emr.types.step_ids_list.serialize_aws_json_1_1(
+        out["StepIds"] = capo_emr.types.step_ids_list._serialize_aws_json_1_1(
             value["step_ids"]
         )
     if "step_cancellation_option" in value:
         import capo_emr.types.step_cancellation_option
 
         out["StepCancellationOption"] = (
-            capo_emr.types.step_cancellation_option.serialize_aws_json_1_1(
+            capo_emr.types.step_cancellation_option._serialize_aws_json_1_1(
                 value["step_cancellation_option"]
             )
         )

@@ -20,13 +20,13 @@ class GetConnectorTelemetryManifestOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetConnectorTelemetryManifestOutput:
+def _deserialize_json(data: dict) -> GetConnectorTelemetryManifestOutput:
     out: GetConnectorTelemetryManifestOutput = {}  # type: ignore[typeddict-item]
     if data.get("Manifest") is not None:
         import capo_observabilityadmin.types.telemetry_manifest
 
         out["manifest"] = (
-            capo_observabilityadmin.types.telemetry_manifest.deserialize_json(
+            capo_observabilityadmin.types.telemetry_manifest._deserialize_json(
                 data["Manifest"]
             )
         )

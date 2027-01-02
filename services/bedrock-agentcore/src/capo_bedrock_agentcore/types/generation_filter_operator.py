@@ -16,9 +16,9 @@ GenerationFilterOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerationFilterOperator) -> str:
+def _serialize_json(value: GenerationFilterOperator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GenerationFilterOperator:
+def _deserialize_json(data: str) -> GenerationFilterOperator:
     return cast(GenerationFilterOperator, data)

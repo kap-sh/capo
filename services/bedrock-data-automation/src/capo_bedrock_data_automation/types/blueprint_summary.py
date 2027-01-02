@@ -30,7 +30,7 @@ class BlueprintSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BlueprintSummary:
+def _deserialize_json(data: dict) -> BlueprintSummary:
     out: BlueprintSummary = {}  # type: ignore[typeddict-item]
     if data.get("blueprintArn") is not None:
         out["blueprint_arn"] = data["blueprintArn"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> BlueprintSummary:
         import capo_bedrock_data_automation.types.blueprint_stage
 
         out["blueprint_stage"] = (
-            capo_bedrock_data_automation.types.blueprint_stage.deserialize_json(
+            capo_bedrock_data_automation.types.blueprint_stage._deserialize_json(
                 data["blueprintStage"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> BlueprintSummary:
         import capo_bedrock_data_automation.types.date_timestamp
 
         out["creation_time"] = (
-            capo_bedrock_data_automation.types.date_timestamp.deserialize_json(
+            capo_bedrock_data_automation.types.date_timestamp._deserialize_json(
                 data["creationTime"]
             )
         )
@@ -66,14 +66,14 @@ def deserialize_json(data: dict) -> BlueprintSummary:
         import capo_bedrock_data_automation.types.date_timestamp
 
         out["last_modified_time"] = (
-            capo_bedrock_data_automation.types.date_timestamp.deserialize_json(
+            capo_bedrock_data_automation.types.date_timestamp._deserialize_json(
                 data["lastModifiedTime"]
             )
         )
     return out
 
 
-def redact_sensitive(value: BlueprintSummary) -> dict[str, Any]:
+def _redact_sensitive(value: BlueprintSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "blueprint_name" in value:
         out["blueprint_name"] = "*** Sensitive Data Redacted ***"

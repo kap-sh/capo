@@ -17,12 +17,12 @@ class SearchVulnerabilitiesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchVulnerabilitiesRequest) -> dict:
+def _serialize_json(value: SearchVulnerabilitiesRequest) -> dict:
     out: dict = {}
     import capo_inspector2.types.search_vulnerabilities_filter_criteria
 
     out["filterCriteria"] = (
-        capo_inspector2.types.search_vulnerabilities_filter_criteria.serialize_json(
+        capo_inspector2.types.search_vulnerabilities_filter_criteria._serialize_json(
             value["filter_criteria"]
         )
     )

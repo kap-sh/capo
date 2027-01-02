@@ -33,11 +33,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "LexiconNotFoundException":
-            raise capo_polly.errors.lexicon_not_found_exception.LexiconNotFoundException.from_json(
+            raise capo_polly.errors.lexicon_not_found_exception.LexiconNotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceFailureException":
-            raise capo_polly.errors.service_failure_exception.ServiceFailureException.from_json(
+            raise capo_polly.errors.service_failure_exception.ServiceFailureException._from_json(
                 data, message, response=response
             )
         case _:
@@ -48,7 +48,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_polly.types.get_lexicon_output.GetLexiconOutput:
     out: capo_polly.types.get_lexicon_output.GetLexiconOutput = (
-        capo_polly.types.get_lexicon_output.deserialize_json(
+        capo_polly.types.get_lexicon_output._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -59,7 +59,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_polly.types.get_lexicon_output.GetLexiconOutput:
     out: capo_polly.types.get_lexicon_output.GetLexiconOutput = (
-        capo_polly.types.get_lexicon_output.deserialize_json(
+        capo_polly.types.get_lexicon_output._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

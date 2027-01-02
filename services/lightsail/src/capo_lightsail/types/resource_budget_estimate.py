@@ -25,7 +25,7 @@ class ResourceBudgetEstimate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResourceBudgetEstimate:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceBudgetEstimate:
     out: ResourceBudgetEstimate = {}  # type: ignore[typeddict-item]
     if data.get("resourceName") is not None:
         out["resource_name"] = data["resourceName"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceBudgetEstimate:
         import capo_lightsail.types.resource_type
 
         out["resource_type"] = (
-            capo_lightsail.types.resource_type.deserialize_aws_json_1_1(
+            capo_lightsail.types.resource_type._deserialize_aws_json_1_1(
                 data["resourceType"]
             )
         )
@@ -41,20 +41,20 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceBudgetEstimate:
         import capo_lightsail.types.cost_estimates
 
         out["cost_estimates"] = (
-            capo_lightsail.types.cost_estimates.deserialize_aws_json_1_1(
+            capo_lightsail.types.cost_estimates._deserialize_aws_json_1_1(
                 data["costEstimates"]
             )
         )
     if data.get("startTime") is not None:
         import capo_lightsail.types.iso_date
 
-        out["start_time"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["start_time"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_lightsail.types.iso_date
 
-        out["end_time"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["end_time"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["endTime"]
         )
     return out

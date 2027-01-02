@@ -11,7 +11,7 @@ FailureCategoryClusterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FailureCategoryClusterList:
+def _deserialize_json(data: list) -> FailureCategoryClusterList:
     import capo_bedrock_agentcore.types.failure_category_cluster
 
     out: FailureCategoryClusterList = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> FailureCategoryClusterList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore.types.failure_category_cluster.deserialize_json(item)
+            capo_bedrock_agentcore.types.failure_category_cluster._deserialize_json(
+                item
+            )
         )
     return out

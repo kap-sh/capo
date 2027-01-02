@@ -16,7 +16,7 @@ class UpdateTrustResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateTrustResult:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateTrustResult:
     out: UpdateTrustResult = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:
         out["request_id"] = data["RequestId"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateTrustResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateTrustResult:
+def _deserialize_cbor(data: dict) -> UpdateTrustResult:
     out: UpdateTrustResult = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:
         out["request_id"] = data["RequestId"]

@@ -16,13 +16,13 @@ class EndpointPerformance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EndpointPerformance:
+def _deserialize_aws_json_1_1(data: dict) -> EndpointPerformance:
     out: EndpointPerformance = {}  # type: ignore[typeddict-item]
     if data.get("Metrics") is not None:
         import capo_sagemaker.types.inference_metrics
 
         out["metrics"] = (
-            capo_sagemaker.types.inference_metrics.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_metrics._deserialize_aws_json_1_1(
                 data["Metrics"]
             )
         )
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> EndpointPerformance:
         import capo_sagemaker.types.endpoint_info
 
         out["endpoint_info"] = (
-            capo_sagemaker.types.endpoint_info.deserialize_aws_json_1_1(
+            capo_sagemaker.types.endpoint_info._deserialize_aws_json_1_1(
                 data["EndpointInfo"]
             )
         )

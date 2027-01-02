@@ -41,7 +41,7 @@ class Build(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Build:
+def _deserialize_aws_json_1_1(data: dict) -> Build:
     out: Build = {}  # type: ignore[typeddict-item]
     if data.get("BuildId") is not None:
         out["build_id"] = data["BuildId"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> Build:
     if data.get("Status") is not None:
         import capo_gamelift.types.build_status
 
-        out["status"] = capo_gamelift.types.build_status.deserialize_aws_json_1_1(
+        out["status"] = capo_gamelift.types.build_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("SizeOnDisk") is not None:
@@ -63,14 +63,14 @@ def deserialize_aws_json_1_1(data: dict) -> Build:
         import capo_gamelift.types.operating_system
 
         out["operating_system"] = (
-            capo_gamelift.types.operating_system.deserialize_aws_json_1_1(
+            capo_gamelift.types.operating_system._deserialize_aws_json_1_1(
                 data["OperatingSystem"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["creation_time"] = capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("ServerSdkVersion") is not None:
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> Build:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Build:
+def _deserialize_cbor(data: dict) -> Build:
     out: Build = {}  # type: ignore[typeddict-item]
     if data.get("BuildId") is not None:
         out["build_id"] = data["BuildId"]
@@ -92,7 +92,7 @@ def deserialize_cbor(data: dict) -> Build:
     if data.get("Status") is not None:
         import capo_gamelift.types.build_status
 
-        out["status"] = capo_gamelift.types.build_status.deserialize_cbor(
+        out["status"] = capo_gamelift.types.build_status._deserialize_cbor(
             data["Status"]
         )
     if data.get("SizeOnDisk") is not None:
@@ -100,13 +100,15 @@ def deserialize_cbor(data: dict) -> Build:
     if data.get("OperatingSystem") is not None:
         import capo_gamelift.types.operating_system
 
-        out["operating_system"] = capo_gamelift.types.operating_system.deserialize_cbor(
-            data["OperatingSystem"]
+        out["operating_system"] = (
+            capo_gamelift.types.operating_system._deserialize_cbor(
+                data["OperatingSystem"]
+            )
         )
     if data.get("CreationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["creation_time"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["creation_time"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("ServerSdkVersion") is not None:

@@ -28,18 +28,18 @@ class MetricDatum(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricDatum) -> dict:
+def _serialize_json(value: MetricDatum) -> dict:
     out: dict = {}
     out["MetricName"] = value["metric_name"]
     import capo_mwaa.types._prelude.timestamp
 
-    out["Timestamp"] = capo_mwaa.types._prelude.timestamp.serialize_json(
+    out["Timestamp"] = capo_mwaa.types._prelude.timestamp._serialize_json(
         value["timestamp"]
     )
     if "dimensions" in value:
         import capo_mwaa.types.dimensions
 
-        out["Dimensions"] = capo_mwaa.types.dimensions.serialize_json(
+        out["Dimensions"] = capo_mwaa.types.dimensions._serialize_json(
             value["dimensions"]
         )
     if "value" in value:
@@ -57,7 +57,7 @@ def serialize_json(value: MetricDatum) -> dict:
     if "statistic_values" in value:
         import capo_mwaa.types.statistic_set
 
-        out["StatisticValues"] = capo_mwaa.types.statistic_set.serialize_json(
+        out["StatisticValues"] = capo_mwaa.types.statistic_set._serialize_json(
             value["statistic_values"]
         )
     return out

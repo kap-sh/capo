@@ -15,9 +15,9 @@ PropertyDataType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropertyDataType) -> str:
+def _serialize_json(value: PropertyDataType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PropertyDataType:
+def _deserialize_json(data: str) -> PropertyDataType:
     return cast(PropertyDataType, data)

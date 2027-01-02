@@ -29,7 +29,7 @@ class ImageSigningStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ImageSigningStatus:
+def _deserialize_aws_json_1_1(data: dict) -> ImageSigningStatus:
     out: ImageSigningStatus = {}  # type: ignore[typeddict-item]
     if data.get("signingProfileArn") is not None:
         out["signing_profile_arn"] = data["signingProfileArn"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageSigningStatus:
     if data.get("status") is not None:
         import capo_ecr.types.signing_status
 
-        out["status"] = capo_ecr.types.signing_status.deserialize_aws_json_1_1(
+        out["status"] = capo_ecr.types.signing_status._deserialize_aws_json_1_1(
             data["status"]
         )
     return out

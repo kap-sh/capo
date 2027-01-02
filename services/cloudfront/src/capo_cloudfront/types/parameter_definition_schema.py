@@ -18,37 +18,37 @@ class ParameterDefinitionSchema(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ParameterDefinitionSchema, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ParameterDefinitionSchema, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "string_schema" in value:
         import capo_cloudfront.types.string_schema_config
 
-        capo_cloudfront.types.string_schema_config.serialize_xml(
+        capo_cloudfront.types.string_schema_config._serialize_xml(
             value["string_schema"], el, "StringSchema"
         )
 
 
-def deserialize_xml(el: Element) -> ParameterDefinitionSchema:
+def _deserialize_xml(el: Element) -> ParameterDefinitionSchema:
     out: ParameterDefinitionSchema = {}  # type: ignore[typeddict-item]
     child_string_schema = el.find("StringSchema")
     if child_string_schema is not None:
         import capo_cloudfront.types.string_schema_config
 
         out["string_schema"] = (
-            capo_cloudfront.types.string_schema_config.deserialize_xml(
+            capo_cloudfront.types.string_schema_config._deserialize_xml(
                 child_string_schema
             )
         )
     return out
 
 
-def redact_sensitive(value: ParameterDefinitionSchema) -> dict[str, Any]:
+def _redact_sensitive(value: ParameterDefinitionSchema) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "string_schema" in value:
         import capo_cloudfront.types.string_schema_config
 
         out["string_schema"] = (
-            capo_cloudfront.types.string_schema_config.redact_sensitive(
+            capo_cloudfront.types.string_schema_config._redact_sensitive(
                 value["string_schema"]
             )
         )

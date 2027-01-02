@@ -8,11 +8,11 @@ class Scte27DestinationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scte27DestinationSettings) -> dict:
+def _serialize_json(value: Scte27DestinationSettings) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> Scte27DestinationSettings:
+def _deserialize_json(data: dict) -> Scte27DestinationSettings:
     out: Scte27DestinationSettings = {}  # type: ignore[typeddict-item]
     return out

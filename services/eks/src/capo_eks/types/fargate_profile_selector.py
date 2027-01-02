@@ -17,27 +17,27 @@ class FargateProfileSelector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FargateProfileSelector) -> dict:
+def _serialize_json(value: FargateProfileSelector) -> dict:
     out: dict = {}
     if "namespace" in value:
         out["namespace"] = value["namespace"]
     if "labels" in value:
         import capo_eks.types.fargate_profile_label
 
-        out["labels"] = capo_eks.types.fargate_profile_label.serialize_json(
+        out["labels"] = capo_eks.types.fargate_profile_label._serialize_json(
             value["labels"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> FargateProfileSelector:
+def _deserialize_json(data: dict) -> FargateProfileSelector:
     out: FargateProfileSelector = {}  # type: ignore[typeddict-item]
     if data.get("namespace") is not None:
         out["namespace"] = data["namespace"]
     if data.get("labels") is not None:
         import capo_eks.types.fargate_profile_label
 
-        out["labels"] = capo_eks.types.fargate_profile_label.deserialize_json(
+        out["labels"] = capo_eks.types.fargate_profile_label._deserialize_json(
             data["labels"]
         )
     return out

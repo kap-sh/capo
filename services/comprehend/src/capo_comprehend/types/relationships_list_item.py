@@ -17,34 +17,34 @@ class RelationshipsListItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RelationshipsListItem:
+def _deserialize_aws_json_1_1(data: dict) -> RelationshipsListItem:
     out: RelationshipsListItem = {}  # type: ignore[typeddict-item]
     if data.get("Ids") is not None:
         import capo_comprehend.types.string_list
 
-        out["ids"] = capo_comprehend.types.string_list.deserialize_aws_json_1_1(
+        out["ids"] = capo_comprehend.types.string_list._deserialize_aws_json_1_1(
             data["Ids"]
         )
     if data.get("Type") is not None:
         import capo_comprehend.types.relationship_type
 
-        out["type"] = capo_comprehend.types.relationship_type.deserialize_aws_json_1_1(
+        out["type"] = capo_comprehend.types.relationship_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RelationshipsListItem:
+def _deserialize_cbor(data: dict) -> RelationshipsListItem:
     out: RelationshipsListItem = {}  # type: ignore[typeddict-item]
     if data.get("Ids") is not None:
         import capo_comprehend.types.string_list
 
-        out["ids"] = capo_comprehend.types.string_list.deserialize_cbor(data["Ids"])
+        out["ids"] = capo_comprehend.types.string_list._deserialize_cbor(data["Ids"])
     if data.get("Type") is not None:
         import capo_comprehend.types.relationship_type
 
-        out["type"] = capo_comprehend.types.relationship_type.deserialize_cbor(
+        out["type"] = capo_comprehend.types.relationship_type._deserialize_cbor(
             data["Type"]
         )
     return out

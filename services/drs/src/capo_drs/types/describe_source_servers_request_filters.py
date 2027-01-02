@@ -22,13 +22,13 @@ class DescribeSourceServersRequestFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeSourceServersRequestFilters) -> dict:
+def _serialize_json(value: DescribeSourceServersRequestFilters) -> dict:
     out: dict = {}
     if "source_server_i_ds" in value:
         import capo_drs.types.describe_source_servers_request_filters_i_ds
 
         out["sourceServerIDs"] = (
-            capo_drs.types.describe_source_servers_request_filters_i_ds.serialize_json(
+            capo_drs.types.describe_source_servers_request_filters_i_ds._serialize_json(
                 value["source_server_i_ds"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_json(value: DescribeSourceServersRequestFilters) -> dict:
     if "staging_account_i_ds" in value:
         import capo_drs.types.account_i_ds
 
-        out["stagingAccountIDs"] = capo_drs.types.account_i_ds.serialize_json(
+        out["stagingAccountIDs"] = capo_drs.types.account_i_ds._serialize_json(
             value["staging_account_i_ds"]
         )
     return out

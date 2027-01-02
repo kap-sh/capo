@@ -19,13 +19,13 @@ class ListTaskExecutionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListTaskExecutionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListTaskExecutionsResponse:
     out: ListTaskExecutionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("TaskExecutions") is not None:
         import capo_datasync.types.task_execution_list
 
         out["task_executions"] = (
-            capo_datasync.types.task_execution_list.deserialize_aws_json_1_1(
+            capo_datasync.types.task_execution_list._deserialize_aws_json_1_1(
                 data["TaskExecutions"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListTaskExecutionsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListTaskExecutionsResponse:
+def _deserialize_cbor(data: dict) -> ListTaskExecutionsResponse:
     out: ListTaskExecutionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("TaskExecutions") is not None:
         import capo_datasync.types.task_execution_list
 
         out["task_executions"] = (
-            capo_datasync.types.task_execution_list.deserialize_cbor(
+            capo_datasync.types.task_execution_list._deserialize_cbor(
                 data["TaskExecutions"]
             )
         )

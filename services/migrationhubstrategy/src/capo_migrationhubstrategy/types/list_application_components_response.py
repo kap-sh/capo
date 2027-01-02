@@ -19,13 +19,13 @@ class ListApplicationComponentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListApplicationComponentsResponse:
+def _deserialize_json(data: dict) -> ListApplicationComponentsResponse:
     out: ListApplicationComponentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationComponentInfos") is not None:
         import capo_migrationhubstrategy.types.application_component_details
 
         out["application_component_infos"] = (
-            capo_migrationhubstrategy.types.application_component_details.deserialize_json(
+            capo_migrationhubstrategy.types.application_component_details._deserialize_json(
                 data["applicationComponentInfos"]
             )
         )

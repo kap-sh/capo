@@ -34,7 +34,7 @@ class BehaviorModelTrainingSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BehaviorModelTrainingSummary:
+def _deserialize_json(data: dict) -> BehaviorModelTrainingSummary:
     out: BehaviorModelTrainingSummary = {}  # type: ignore[typeddict-item]
     if data.get("securityProfileName") is not None:
         out["security_profile_name"] = data["securityProfileName"]
@@ -44,14 +44,14 @@ def deserialize_json(data: dict) -> BehaviorModelTrainingSummary:
         import capo_iot.types.timestamp
 
         out["training_data_collection_start_date"] = (
-            capo_iot.types.timestamp.deserialize_json(
+            capo_iot.types.timestamp._deserialize_json(
                 data["trainingDataCollectionStartDate"]
             )
         )
     if data.get("modelStatus") is not None:
         import capo_iot.types.model_status
 
-        out["model_status"] = capo_iot.types.model_status.deserialize_json(
+        out["model_status"] = capo_iot.types.model_status._deserialize_json(
             data["modelStatus"]
         )
     if data.get("datapointsCollectionPercentage") is not None:
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> BehaviorModelTrainingSummary:
     if data.get("lastModelRefreshDate") is not None:
         import capo_iot.types.timestamp
 
-        out["last_model_refresh_date"] = capo_iot.types.timestamp.deserialize_json(
+        out["last_model_refresh_date"] = capo_iot.types.timestamp._deserialize_json(
             data["lastModelRefreshDate"]
         )
     return out

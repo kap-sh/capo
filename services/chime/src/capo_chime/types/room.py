@@ -30,7 +30,7 @@ class Room(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Room:
+def _deserialize_json(data: dict) -> Room:
     out: Room = {}  # type: ignore[typeddict-item]
     if data.get("RoomId") is not None:
         out["room_id"] = data["RoomId"]
@@ -43,19 +43,19 @@ def deserialize_json(data: dict) -> Room:
     if data.get("CreatedTimestamp") is not None:
         import capo_chime.types.iso8601_timestamp
 
-        out["created_timestamp"] = capo_chime.types.iso8601_timestamp.deserialize_json(
+        out["created_timestamp"] = capo_chime.types.iso8601_timestamp._deserialize_json(
             data["CreatedTimestamp"]
         )
     if data.get("UpdatedTimestamp") is not None:
         import capo_chime.types.iso8601_timestamp
 
-        out["updated_timestamp"] = capo_chime.types.iso8601_timestamp.deserialize_json(
+        out["updated_timestamp"] = capo_chime.types.iso8601_timestamp._deserialize_json(
             data["UpdatedTimestamp"]
         )
     return out
 
 
-def redact_sensitive(value: Room) -> dict[str, Any]:
+def _redact_sensitive(value: Room) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

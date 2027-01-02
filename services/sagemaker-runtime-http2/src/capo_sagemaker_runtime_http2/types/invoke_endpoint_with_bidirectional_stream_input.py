@@ -21,7 +21,7 @@ class InvokeEndpointWithBidirectionalStreamInput(TypedDict, closed=True):
     """<p>Model query string.</p>"""
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: InvokeEndpointWithBidirectionalStreamInput,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

@@ -9,9 +9,9 @@ CustomActionAttachmentCriteriaOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomActionAttachmentCriteriaOperator) -> str:
+def _serialize_json(value: CustomActionAttachmentCriteriaOperator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CustomActionAttachmentCriteriaOperator:
+def _deserialize_json(data: str) -> CustomActionAttachmentCriteriaOperator:
     return cast(CustomActionAttachmentCriteriaOperator, data)

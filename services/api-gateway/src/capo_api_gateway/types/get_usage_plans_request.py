@@ -19,6 +19,6 @@ class GetUsagePlansRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetUsagePlansRequest) -> dict:
+def _serialize_json(value: GetUsagePlansRequest) -> dict:
     out: dict = {}
     return out

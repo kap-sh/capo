@@ -16,7 +16,7 @@ class ResetGraphInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResetGraphInput) -> dict:
+def _serialize_json(value: ResetGraphInput) -> dict:
     out: dict = {}
     out["skipSnapshot"] = value["skip_snapshot"]
     return out

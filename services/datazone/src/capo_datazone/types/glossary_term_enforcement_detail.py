@@ -16,26 +16,26 @@ class GlossaryTermEnforcementDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GlossaryTermEnforcementDetail) -> dict:
+def _serialize_json(value: GlossaryTermEnforcementDetail) -> dict:
     out: dict = {}
     if "required_glossary_term_ids" in value:
         import capo_datazone.types.glossary_term_identifiers
 
         out["requiredGlossaryTermIds"] = (
-            capo_datazone.types.glossary_term_identifiers.serialize_json(
+            capo_datazone.types.glossary_term_identifiers._serialize_json(
                 value["required_glossary_term_ids"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GlossaryTermEnforcementDetail:
+def _deserialize_json(data: dict) -> GlossaryTermEnforcementDetail:
     out: GlossaryTermEnforcementDetail = {}  # type: ignore[typeddict-item]
     if data.get("requiredGlossaryTermIds") is not None:
         import capo_datazone.types.glossary_term_identifiers
 
         out["required_glossary_term_ids"] = (
-            capo_datazone.types.glossary_term_identifiers.deserialize_json(
+            capo_datazone.types.glossary_term_identifiers._deserialize_json(
                 data["requiredGlossaryTermIds"]
             )
         )

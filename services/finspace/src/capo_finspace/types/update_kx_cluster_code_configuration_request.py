@@ -39,20 +39,20 @@ class UpdateKxClusterCodeConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateKxClusterCodeConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateKxClusterCodeConfigurationRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     import capo_finspace.types.code_configuration
 
-    out["code"] = capo_finspace.types.code_configuration.serialize_json(value["code"])
+    out["code"] = capo_finspace.types.code_configuration._serialize_json(value["code"])
     if "initialization_script" in value:
         out["initializationScript"] = value["initialization_script"]
     if "command_line_arguments" in value:
         import capo_finspace.types.kx_command_line_arguments
 
         out["commandLineArguments"] = (
-            capo_finspace.types.kx_command_line_arguments.serialize_json(
+            capo_finspace.types.kx_command_line_arguments._serialize_json(
                 value["command_line_arguments"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_json(value: UpdateKxClusterCodeConfigurationRequest) -> dict:
         import capo_finspace.types.kx_cluster_code_deployment_configuration
 
         out["deploymentConfiguration"] = (
-            capo_finspace.types.kx_cluster_code_deployment_configuration.serialize_json(
+            capo_finspace.types.kx_cluster_code_deployment_configuration._serialize_json(
                 value["deployment_configuration"]
             )
         )

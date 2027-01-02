@@ -9,7 +9,7 @@ class CreateStarterMappingTemplateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateStarterMappingTemplateResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateStarterMappingTemplateResponse:
     out: CreateStarterMappingTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("mappingTemplate") is not None:
         out["mapping_template"] = data["mappingTemplate"]

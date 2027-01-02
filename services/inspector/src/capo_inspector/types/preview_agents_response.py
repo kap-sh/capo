@@ -17,13 +17,13 @@ class PreviewAgentsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PreviewAgentsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PreviewAgentsResponse:
     out: PreviewAgentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentPreviews") is not None:
         import capo_inspector.types.agent_preview_list
 
         out["agent_previews"] = (
-            capo_inspector.types.agent_preview_list.deserialize_aws_json_1_1(
+            capo_inspector.types.agent_preview_list._deserialize_aws_json_1_1(
                 data["agentPreviews"]
             )
         )

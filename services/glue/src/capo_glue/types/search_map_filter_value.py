@@ -21,7 +21,7 @@ SearchMapFilterValue: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchMapFilterValue) -> dict:
+def _serialize_aws_json_1_1(value: SearchMapFilterValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SearchMapFilterValue: cannot serialize unknown variant {value['$unknown']['name']!r}"

@@ -16,14 +16,14 @@ class DvbSubSourceSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DvbSubSourceSettings) -> dict:
+def _serialize_json(value: DvbSubSourceSettings) -> dict:
     out: dict = {}
     if "pid" in value:
         out["pid"] = value["pid"]
     return out
 
 
-def deserialize_json(data: dict) -> DvbSubSourceSettings:
+def _deserialize_json(data: dict) -> DvbSubSourceSettings:
     out: DvbSubSourceSettings = {}  # type: ignore[typeddict-item]
     if data.get("pid") is not None:
         out["pid"] = data["pid"]

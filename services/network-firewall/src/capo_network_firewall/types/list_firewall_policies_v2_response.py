@@ -21,7 +21,7 @@ class ListFirewallPoliciesV2Response(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListFirewallPoliciesV2Response:
+def _deserialize_aws_json_1_0(data: dict) -> ListFirewallPoliciesV2Response:
     out: ListFirewallPoliciesV2Response = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListFirewallPoliciesV2Response:
         import capo_network_firewall.types.firewall_policies_v2
 
         out["firewall_policies_v2"] = (
-            capo_network_firewall.types.firewall_policies_v2.deserialize_aws_json_1_0(
+            capo_network_firewall.types.firewall_policies_v2._deserialize_aws_json_1_0(
                 data["FirewallPoliciesV2"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListFirewallPoliciesV2Response:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListFirewallPoliciesV2Response:
+def _deserialize_cbor(data: dict) -> ListFirewallPoliciesV2Response:
     out: ListFirewallPoliciesV2Response = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -47,7 +47,7 @@ def deserialize_cbor(data: dict) -> ListFirewallPoliciesV2Response:
         import capo_network_firewall.types.firewall_policies_v2
 
         out["firewall_policies_v2"] = (
-            capo_network_firewall.types.firewall_policies_v2.deserialize_cbor(
+            capo_network_firewall.types.firewall_policies_v2._deserialize_cbor(
                 data["FirewallPoliciesV2"]
             )
         )

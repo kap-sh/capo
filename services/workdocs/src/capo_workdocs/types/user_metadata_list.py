@@ -9,18 +9,18 @@ UserMetadataList: TypeAlias = list["capo_workdocs.types.user_metadata.UserMetada
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UserMetadataList:
+def _deserialize_json(data: list) -> UserMetadataList:
     import capo_workdocs.types.user_metadata
 
     out: UserMetadataList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_workdocs.types.user_metadata.deserialize_json(item))
+        out.append(capo_workdocs.types.user_metadata._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: UserMetadataList) -> list[Any]:
+def _redact_sensitive(value: UserMetadataList) -> list[Any]:
     import capo_workdocs.types.user_metadata
 
-    return [capo_workdocs.types.user_metadata.redact_sensitive(item) for item in value]
+    return [capo_workdocs.types.user_metadata._redact_sensitive(item) for item in value]

@@ -40,13 +40,13 @@ class ConsolidatedPolicyList(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConsolidatedPolicyList:
+def _deserialize_json(data: dict) -> ConsolidatedPolicyList:
     out: ConsolidatedPolicyList = {}  # type: ignore[typeddict-item]
     if data.get("joinColumns") is not None:
         import capo_cleanrooms.types.analysis_rule_column_list
 
         out["join_columns"] = (
-            capo_cleanrooms.types.analysis_rule_column_list.deserialize_json(
+            capo_cleanrooms.types.analysis_rule_column_list._deserialize_json(
                 data["joinColumns"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> ConsolidatedPolicyList:
         import capo_cleanrooms.types.join_operators_list
 
         out["allowed_join_operators"] = (
-            capo_cleanrooms.types.join_operators_list.deserialize_json(
+            capo_cleanrooms.types.join_operators_list._deserialize_json(
                 data["allowedJoinOperators"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> ConsolidatedPolicyList:
         import capo_cleanrooms.types.analysis_rule_column_list
 
         out["list_columns"] = (
-            capo_cleanrooms.types.analysis_rule_column_list.deserialize_json(
+            capo_cleanrooms.types.analysis_rule_column_list._deserialize_json(
                 data["listColumns"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> ConsolidatedPolicyList:
         import capo_cleanrooms.types.additional_analyses
 
         out["additional_analyses"] = (
-            capo_cleanrooms.types.additional_analyses.deserialize_json(
+            capo_cleanrooms.types.additional_analyses._deserialize_json(
                 data["additionalAnalyses"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> ConsolidatedPolicyList:
         import capo_cleanrooms.types.allowed_result_receivers
 
         out["allowed_result_receivers"] = (
-            capo_cleanrooms.types.allowed_result_receivers.deserialize_json(
+            capo_cleanrooms.types.allowed_result_receivers._deserialize_json(
                 data["allowedResultReceivers"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> ConsolidatedPolicyList:
         import capo_cleanrooms.types.allowed_additional_analyses
 
         out["allowed_additional_analyses"] = (
-            capo_cleanrooms.types.allowed_additional_analyses.deserialize_json(
+            capo_cleanrooms.types.allowed_additional_analyses._deserialize_json(
                 data["allowedAdditionalAnalyses"]
             )
         )

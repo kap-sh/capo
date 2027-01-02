@@ -16,13 +16,13 @@ class DescribeCertificateAuthorityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeCertificateAuthorityResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeCertificateAuthorityResponse:
     out: DescribeCertificateAuthorityResponse = {}  # type: ignore[typeddict-item]
     if data.get("CertificateAuthority") is not None:
         import capo_acm_pca.types.certificate_authority
 
         out["certificate_authority"] = (
-            capo_acm_pca.types.certificate_authority.deserialize_aws_json_1_1(
+            capo_acm_pca.types.certificate_authority._deserialize_aws_json_1_1(
                 data["CertificateAuthority"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCertificateAuthorityResponse
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeCertificateAuthorityResponse:
+def _deserialize_cbor(data: dict) -> DescribeCertificateAuthorityResponse:
     out: DescribeCertificateAuthorityResponse = {}  # type: ignore[typeddict-item]
     if data.get("CertificateAuthority") is not None:
         import capo_acm_pca.types.certificate_authority
 
         out["certificate_authority"] = (
-            capo_acm_pca.types.certificate_authority.deserialize_cbor(
+            capo_acm_pca.types.certificate_authority._deserialize_cbor(
                 data["CertificateAuthority"]
             )
         )

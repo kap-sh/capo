@@ -29,11 +29,11 @@ class UpdateUserNotificationStatusRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateUserNotificationStatusRequest) -> dict:
+def _serialize_json(value: UpdateUserNotificationStatusRequest) -> dict:
     out: dict = {}
     import capo_connect.types.notification_status
 
-    out["Status"] = capo_connect.types.notification_status.serialize_json(
+    out["Status"] = capo_connect.types.notification_status._serialize_json(
         value["status"]
     )
     return out

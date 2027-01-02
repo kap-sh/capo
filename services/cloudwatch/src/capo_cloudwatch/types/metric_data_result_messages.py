@@ -13,43 +13,43 @@ MetricDataResultMessages: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> MetricDataResultMessages:
+def _deserialize_aws_json_1_0(data: list) -> MetricDataResultMessages:
     import capo_cloudwatch.types.message_data
 
     out: MetricDataResultMessages = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatch.types.message_data.deserialize_aws_json_1_0(item))
+        out.append(capo_cloudwatch.types.message_data._deserialize_aws_json_1_0(item))
     return out
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> MetricDataResultMessages:
+def _deserialize_query(el: Element) -> MetricDataResultMessages:
     import capo_cloudwatch.types.message_data
 
     out: MetricDataResultMessages = []
     for child in el.findall("member"):
-        out.append(capo_cloudwatch.types.message_data.deserialize_query(child))
+        out.append(capo_cloudwatch.types.message_data._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> MetricDataResultMessages:
+def _deserialize_query_flat(parent: Element, tag: str) -> MetricDataResultMessages:
     import capo_cloudwatch.types.message_data
 
     out: MetricDataResultMessages = []
     for child in parent.findall(tag):
-        out.append(capo_cloudwatch.types.message_data.deserialize_query(child))
+        out.append(capo_cloudwatch.types.message_data._deserialize_query(child))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> MetricDataResultMessages:
+def _deserialize_cbor(data: list) -> MetricDataResultMessages:
     import capo_cloudwatch.types.message_data
 
     out: MetricDataResultMessages = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatch.types.message_data.deserialize_cbor(item))
+        out.append(capo_cloudwatch.types.message_data._deserialize_cbor(item))
     return out

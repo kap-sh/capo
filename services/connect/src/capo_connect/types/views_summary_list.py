@@ -9,18 +9,18 @@ ViewsSummaryList: TypeAlias = list["capo_connect.types.view_summary.ViewSummary"
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ViewsSummaryList:
+def _deserialize_json(data: list) -> ViewsSummaryList:
     import capo_connect.types.view_summary
 
     out: ViewsSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.view_summary.deserialize_json(item))
+        out.append(capo_connect.types.view_summary._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: ViewsSummaryList) -> list[Any]:
+def _redact_sensitive(value: ViewsSummaryList) -> list[Any]:
     import capo_connect.types.view_summary
 
-    return [capo_connect.types.view_summary.redact_sensitive(item) for item in value]
+    return [capo_connect.types.view_summary._redact_sensitive(item) for item in value]

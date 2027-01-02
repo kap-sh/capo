@@ -11,7 +11,7 @@ ManagedThingListDefinition: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ManagedThingListDefinition:
+def _deserialize_json(data: list) -> ManagedThingListDefinition:
     import capo_iot_managed_integrations.types.managed_thing_summary
 
     out: ManagedThingListDefinition = []
@@ -19,17 +19,19 @@ def deserialize_json(data: list) -> ManagedThingListDefinition:
         if item is None:
             continue
         out.append(
-            capo_iot_managed_integrations.types.managed_thing_summary.deserialize_json(
+            capo_iot_managed_integrations.types.managed_thing_summary._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: ManagedThingListDefinition) -> list[Any]:
+def _redact_sensitive(value: ManagedThingListDefinition) -> list[Any]:
     import capo_iot_managed_integrations.types.managed_thing_summary
 
     return [
-        capo_iot_managed_integrations.types.managed_thing_summary.redact_sensitive(item)
+        capo_iot_managed_integrations.types.managed_thing_summary._redact_sensitive(
+            item
+        )
         for item in value
     ]

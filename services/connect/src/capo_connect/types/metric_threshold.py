@@ -22,11 +22,11 @@ class MetricThreshold(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricThreshold) -> dict:
+def _serialize_json(value: MetricThreshold) -> dict:
     out: dict = {}
     import capo_connect.types.metric_threshold_comparison
 
-    out["Comparison"] = capo_connect.types.metric_threshold_comparison.serialize_json(
+    out["Comparison"] = capo_connect.types.metric_threshold_comparison._serialize_json(
         value["comparison"]
     )
     out["ThresholdValue"] = (
@@ -41,19 +41,19 @@ def serialize_json(value: MetricThreshold) -> dict:
     if "unit" in value:
         import capo_connect.types.analytics_widget_unit
 
-        out["Unit"] = capo_connect.types.analytics_widget_unit.serialize_json(
+        out["Unit"] = capo_connect.types.analytics_widget_unit._serialize_json(
             value["unit"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> MetricThreshold:
+def _deserialize_json(data: dict) -> MetricThreshold:
     out: MetricThreshold = {}  # type: ignore[typeddict-item]
     if data.get("Comparison") is not None:
         import capo_connect.types.metric_threshold_comparison
 
         out["comparison"] = (
-            capo_connect.types.metric_threshold_comparison.deserialize_json(
+            capo_connect.types.metric_threshold_comparison._deserialize_json(
                 data["Comparison"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> MetricThreshold:
     if data.get("Unit") is not None:
         import capo_connect.types.analytics_widget_unit
 
-        out["unit"] = capo_connect.types.analytics_widget_unit.deserialize_json(
+        out["unit"] = capo_connect.types.analytics_widget_unit._deserialize_json(
             data["Unit"]
         )
     return out

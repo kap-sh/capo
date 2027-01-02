@@ -23,7 +23,7 @@ class PromptModelInferenceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptModelInferenceConfiguration) -> dict:
+def _serialize_json(value: PromptModelInferenceConfiguration) -> dict:
     out: dict = {}
     if "temperature" in value:
         out["temperature"] = (
@@ -50,13 +50,13 @@ def serialize_json(value: PromptModelInferenceConfiguration) -> dict:
     if "stop_sequences" in value:
         import capo_bedrock_agent.types.stop_sequences
 
-        out["stopSequences"] = capo_bedrock_agent.types.stop_sequences.serialize_json(
+        out["stopSequences"] = capo_bedrock_agent.types.stop_sequences._serialize_json(
             value["stop_sequences"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> PromptModelInferenceConfiguration:
+def _deserialize_json(data: dict) -> PromptModelInferenceConfiguration:
     out: PromptModelInferenceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("temperature") is not None:
         out["temperature"] = float(data["temperature"])
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> PromptModelInferenceConfiguration:
         import capo_bedrock_agent.types.stop_sequences
 
         out["stop_sequences"] = (
-            capo_bedrock_agent.types.stop_sequences.deserialize_json(
+            capo_bedrock_agent.types.stop_sequences._deserialize_json(
                 data["stopSequences"]
             )
         )

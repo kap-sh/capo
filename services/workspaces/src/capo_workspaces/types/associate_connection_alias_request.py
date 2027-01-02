@@ -17,7 +17,7 @@ class AssociateConnectionAliasRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateConnectionAliasRequest) -> dict:
+def _serialize_aws_json_1_1(value: AssociateConnectionAliasRequest) -> dict:
     out: dict = {}
     out["AliasId"] = value["alias_id"]
     out["ResourceId"] = value["resource_id"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: AssociateConnectionAliasRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssociateConnectionAliasRequest) -> dict:
+def _serialize_cbor(value: AssociateConnectionAliasRequest) -> dict:
     out: dict = {}
     out["AliasId"] = value["alias_id"]
     out["ResourceId"] = value["resource_id"]

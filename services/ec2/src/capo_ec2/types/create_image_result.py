@@ -16,7 +16,7 @@ class CreateImageResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateImageResult:
+def _deserialize_ec2_query(el: Element) -> CreateImageResult:
     out: CreateImageResult = {}  # type: ignore[typeddict-item]
     child_image_id = el.find("imageId")
     if child_image_id is not None:

@@ -17,14 +17,14 @@ class CreateDatasetGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateDatasetGroupResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateDatasetGroupResponse:
     out: CreateDatasetGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasetGroupArn") is not None:
         out["dataset_group_arn"] = data["datasetGroupArn"]
     if data.get("domain") is not None:
         import capo_personalize.types.domain
 
-        out["domain"] = capo_personalize.types.domain.deserialize_aws_json_1_1(
+        out["domain"] = capo_personalize.types.domain._deserialize_aws_json_1_1(
             data["domain"]
         )
     return out

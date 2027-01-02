@@ -33,23 +33,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidCustomSesConfigurationException":
-            raise capo_workmail.errors.invalid_custom_ses_configuration_exception.InvalidCustomSesConfigurationException.from_aws_json_1_1(
+            raise capo_workmail.errors.invalid_custom_ses_configuration_exception.InvalidCustomSesConfigurationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_workmail.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_workmail.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "MailDomainInUseException":
-            raise capo_workmail.errors.mail_domain_in_use_exception.MailDomainInUseException.from_aws_json_1_1(
+            raise capo_workmail.errors.mail_domain_in_use_exception.MailDomainInUseException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OrganizationNotFoundException":
-            raise capo_workmail.errors.organization_not_found_exception.OrganizationNotFoundException.from_aws_json_1_1(
+            raise capo_workmail.errors.organization_not_found_exception.OrganizationNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OrganizationStateException":
-            raise capo_workmail.errors.organization_state_exception.OrganizationStateException.from_aws_json_1_1(
+            raise capo_workmail.errors.organization_state_exception.OrganizationStateException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -115,7 +115,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "WorkMailService.DeregisterMailDomain"
     body: bytes | None = json.dumps(
-        capo_workmail.types.deregister_mail_domain_request.serialize_aws_json_1_1(
+        capo_workmail.types.deregister_mail_domain_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

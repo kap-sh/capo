@@ -14,7 +14,7 @@ class HyperParameterTuningJobConsumedResources(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningJobConsumedResources:
+def _deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningJobConsumedResources:
     out: HyperParameterTuningJobConsumedResources = {}  # type: ignore[typeddict-item]
     if data.get("RuntimeInSeconds") is not None:
         out["runtime_in_seconds"] = data["RuntimeInSeconds"]

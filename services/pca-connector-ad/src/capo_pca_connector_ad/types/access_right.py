@@ -9,9 +9,9 @@ AccessRight: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessRight) -> str:
+def _serialize_json(value: AccessRight) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AccessRight:
+def _deserialize_json(data: str) -> AccessRight:
     return cast(AccessRight, data)

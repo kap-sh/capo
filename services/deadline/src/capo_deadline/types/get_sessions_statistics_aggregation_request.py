@@ -23,6 +23,6 @@ class GetSessionsStatisticsAggregationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSessionsStatisticsAggregationRequest) -> dict:
+def _serialize_json(value: GetSessionsStatisticsAggregationRequest) -> dict:
     out: dict = {}
     return out

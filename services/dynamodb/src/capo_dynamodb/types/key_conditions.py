@@ -13,10 +13,10 @@ KeyConditions: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(input_to_serialize: KeyConditions) -> dict:
+def _serialize_aws_json_1_0(input_to_serialize: KeyConditions) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_dynamodb.types.condition
 
-        out[key] = capo_dynamodb.types.condition.serialize_aws_json_1_0(value)
+        out[key] = capo_dynamodb.types.condition._serialize_aws_json_1_0(value)
     return out

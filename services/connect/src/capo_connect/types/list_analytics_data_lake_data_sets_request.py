@@ -20,6 +20,6 @@ class ListAnalyticsDataLakeDataSetsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAnalyticsDataLakeDataSetsRequest) -> dict:
+def _serialize_json(value: ListAnalyticsDataLakeDataSetsRequest) -> dict:
     out: dict = {}
     return out

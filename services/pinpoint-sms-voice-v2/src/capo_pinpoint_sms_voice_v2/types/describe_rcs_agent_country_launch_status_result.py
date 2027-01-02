@@ -23,7 +23,7 @@ class DescribeRcsAgentCountryLaunchStatusResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeRcsAgentCountryLaunchStatusResult:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeRcsAgentCountryLaunchStatusResult:
     out: DescribeRcsAgentCountryLaunchStatusResult = {}  # type: ignore[typeddict-item]
     if data.get("RcsAgentId") is not None:
         out["rcs_agent_id"] = data["RcsAgentId"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeRcsAgentCountryLaunchStatusR
         import capo_pinpoint_sms_voice_v2.types.country_launch_status_information_list
 
         out["country_launch_status"] = (
-            capo_pinpoint_sms_voice_v2.types.country_launch_status_information_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.country_launch_status_information_list._deserialize_aws_json_1_0(
                 data["CountryLaunchStatus"]
             )
         )

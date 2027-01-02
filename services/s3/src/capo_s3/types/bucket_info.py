@@ -19,15 +19,15 @@ class BucketInfo(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: BucketInfo, parent: Element, tag: str) -> None:
+def _serialize_xml(value: BucketInfo, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "data_redundancy" in value:
         import capo_s3.types.data_redundancy
 
-        capo_s3.types.data_redundancy.serialize_xml(
+        capo_s3.types.data_redundancy._serialize_xml(
             value["data_redundancy"], el, "DataRedundancy"
         )
     if "type" in value:
         import capo_s3.types.bucket_type
 
-        capo_s3.types.bucket_type.serialize_xml(value["type"], el, "Type")
+        capo_s3.types.bucket_type._serialize_xml(value["type"], el, "Type")

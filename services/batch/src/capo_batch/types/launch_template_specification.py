@@ -26,7 +26,7 @@ class LaunchTemplateSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LaunchTemplateSpecification) -> dict:
+def _serialize_json(value: LaunchTemplateSpecification) -> dict:
     out: dict = {}
     if "launch_template_id" in value:
         out["launchTemplateId"] = value["launch_template_id"]
@@ -38,20 +38,20 @@ def serialize_json(value: LaunchTemplateSpecification) -> dict:
         import capo_batch.types.launch_template_specification_override_list
 
         out["overrides"] = (
-            capo_batch.types.launch_template_specification_override_list.serialize_json(
+            capo_batch.types.launch_template_specification_override_list._serialize_json(
                 value["overrides"]
             )
         )
     if "userdata_type" in value:
         import capo_batch.types.userdata_type
 
-        out["userdataType"] = capo_batch.types.userdata_type.serialize_json(
+        out["userdataType"] = capo_batch.types.userdata_type._serialize_json(
             value["userdata_type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> LaunchTemplateSpecification:
+def _deserialize_json(data: dict) -> LaunchTemplateSpecification:
     out: LaunchTemplateSpecification = {}  # type: ignore[typeddict-item]
     if data.get("launchTemplateId") is not None:
         out["launch_template_id"] = data["launchTemplateId"]
@@ -63,14 +63,14 @@ def deserialize_json(data: dict) -> LaunchTemplateSpecification:
         import capo_batch.types.launch_template_specification_override_list
 
         out["overrides"] = (
-            capo_batch.types.launch_template_specification_override_list.deserialize_json(
+            capo_batch.types.launch_template_specification_override_list._deserialize_json(
                 data["overrides"]
             )
         )
     if data.get("userdataType") is not None:
         import capo_batch.types.userdata_type
 
-        out["userdata_type"] = capo_batch.types.userdata_type.deserialize_json(
+        out["userdata_type"] = capo_batch.types.userdata_type._deserialize_json(
             data["userdataType"]
         )
     return out

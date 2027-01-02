@@ -11,7 +11,7 @@ IntegrationAssociationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IntegrationAssociationSummaryList:
+def _deserialize_json(data: list) -> IntegrationAssociationSummaryList:
     import capo_connect.types.integration_association_summary
 
     out: IntegrationAssociationSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> IntegrationAssociationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.integration_association_summary.deserialize_json(item)
+            capo_connect.types.integration_association_summary._deserialize_json(item)
         )
     return out

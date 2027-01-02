@@ -11,9 +11,9 @@ ParticipantTokenCapabilities: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParticipantTokenCapabilities) -> list:
+def _serialize_json(value: ParticipantTokenCapabilities) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ParticipantTokenCapabilities:
+def _deserialize_json(data: list) -> ParticipantTokenCapabilities:
     return [item for item in data if item is not None]

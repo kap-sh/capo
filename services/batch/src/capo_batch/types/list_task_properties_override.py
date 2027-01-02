@@ -11,10 +11,10 @@ ListTaskPropertiesOverride: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTaskPropertiesOverride) -> list:
+def _serialize_json(value: ListTaskPropertiesOverride) -> list:
     import capo_batch.types.task_properties_override
 
     out: list = []
     for item in value:
-        out.append(capo_batch.types.task_properties_override.serialize_json(item))
+        out.append(capo_batch.types.task_properties_override._serialize_json(item))
     return out

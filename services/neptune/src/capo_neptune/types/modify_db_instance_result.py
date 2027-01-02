@@ -15,13 +15,13 @@ class ModifyDBInstanceResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ModifyDBInstanceResult:
+def _deserialize_query(el: Element) -> ModifyDBInstanceResult:
     out: ModifyDBInstanceResult = {}  # type: ignore[typeddict-item]
     child_db_instance = el.find("DBInstance")
     if child_db_instance is not None:
         import capo_neptune.types.db_instance
 
-        out["db_instance"] = capo_neptune.types.db_instance.deserialize_query(
+        out["db_instance"] = capo_neptune.types.db_instance._deserialize_query(
             child_db_instance
         )
     return out

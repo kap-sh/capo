@@ -38,7 +38,7 @@ class GetCustomVerificationEmailTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCustomVerificationEmailTemplateResponse:
+def _deserialize_json(data: dict) -> GetCustomVerificationEmailTemplateResponse:
     out: GetCustomVerificationEmailTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("TemplateName") is not None:
         out["template_name"] = data["TemplateName"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> GetCustomVerificationEmailTemplateResponse:
     if data.get("Tags") is not None:
         import capo_sesv2.types.tag_list
 
-        out["tags"] = capo_sesv2.types.tag_list.deserialize_json(data["Tags"])
+        out["tags"] = capo_sesv2.types.tag_list._deserialize_json(data["Tags"])
     if data.get("SuccessRedirectionURL") is not None:
         out["success_redirection_url"] = data["SuccessRedirectionURL"]
     if data.get("FailureRedirectionURL") is not None:

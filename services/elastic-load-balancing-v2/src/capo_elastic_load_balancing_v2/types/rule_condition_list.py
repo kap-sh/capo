@@ -13,7 +13,7 @@ RuleConditionList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RuleConditionList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_elastic_load_balancing_v2.types.rule_condition
@@ -22,23 +22,25 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_elastic_load_balancing_v2.types.rule_condition.serialize_query(
+        capo_elastic_load_balancing_v2.types.rule_condition._serialize_query(
             item, pairs, f"{prefix}.member.{n}"
         )
 
 
-def deserialize_query(el: Element) -> RuleConditionList:
+def _deserialize_query(el: Element) -> RuleConditionList:
     import capo_elastic_load_balancing_v2.types.rule_condition
 
     out: RuleConditionList = []
     for child in el.findall("member"):
         out.append(
-            capo_elastic_load_balancing_v2.types.rule_condition.deserialize_query(child)
+            capo_elastic_load_balancing_v2.types.rule_condition._deserialize_query(
+                child
+            )
         )
     return out
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: RuleConditionList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_elastic_load_balancing_v2.types.rule_condition
@@ -47,17 +49,19 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_elastic_load_balancing_v2.types.rule_condition.serialize_query(
+        capo_elastic_load_balancing_v2.types.rule_condition._serialize_query(
             item, pairs, f"{prefix}.{n}"
         )
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> RuleConditionList:
+def _deserialize_query_flat(parent: Element, tag: str) -> RuleConditionList:
     import capo_elastic_load_balancing_v2.types.rule_condition
 
     out: RuleConditionList = []
     for child in parent.findall(tag):
         out.append(
-            capo_elastic_load_balancing_v2.types.rule_condition.deserialize_query(child)
+            capo_elastic_load_balancing_v2.types.rule_condition._deserialize_query(
+                child
+            )
         )
     return out

@@ -28,36 +28,36 @@ class FlowNode(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowNode) -> dict:
+def _serialize_json(value: FlowNode) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_bedrock_agent.types.flow_node_type
 
-    out["type"] = capo_bedrock_agent.types.flow_node_type.serialize_json(value["type"])
+    out["type"] = capo_bedrock_agent.types.flow_node_type._serialize_json(value["type"])
     if "configuration" in value:
         import capo_bedrock_agent.types.flow_node_configuration
 
         out["configuration"] = (
-            capo_bedrock_agent.types.flow_node_configuration.serialize_json(
+            capo_bedrock_agent.types.flow_node_configuration._serialize_json(
                 value["configuration"]
             )
         )
     if "inputs" in value:
         import capo_bedrock_agent.types.flow_node_inputs
 
-        out["inputs"] = capo_bedrock_agent.types.flow_node_inputs.serialize_json(
+        out["inputs"] = capo_bedrock_agent.types.flow_node_inputs._serialize_json(
             value["inputs"]
         )
     if "outputs" in value:
         import capo_bedrock_agent.types.flow_node_outputs
 
-        out["outputs"] = capo_bedrock_agent.types.flow_node_outputs.serialize_json(
+        out["outputs"] = capo_bedrock_agent.types.flow_node_outputs._serialize_json(
             value["outputs"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> FlowNode:
+def _deserialize_json(data: dict) -> FlowNode:
     out: FlowNode = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> FlowNode:
     if data.get("type") is not None:
         import capo_bedrock_agent.types.flow_node_type
 
-        out["type"] = capo_bedrock_agent.types.flow_node_type.deserialize_json(
+        out["type"] = capo_bedrock_agent.types.flow_node_type._deserialize_json(
             data["type"]
         )
     else:
@@ -79,39 +79,39 @@ def deserialize_json(data: dict) -> FlowNode:
         import capo_bedrock_agent.types.flow_node_configuration
 
         out["configuration"] = (
-            capo_bedrock_agent.types.flow_node_configuration.deserialize_json(
+            capo_bedrock_agent.types.flow_node_configuration._deserialize_json(
                 data["configuration"]
             )
         )
     if data.get("inputs") is not None:
         import capo_bedrock_agent.types.flow_node_inputs
 
-        out["inputs"] = capo_bedrock_agent.types.flow_node_inputs.deserialize_json(
+        out["inputs"] = capo_bedrock_agent.types.flow_node_inputs._deserialize_json(
             data["inputs"]
         )
     if data.get("outputs") is not None:
         import capo_bedrock_agent.types.flow_node_outputs
 
-        out["outputs"] = capo_bedrock_agent.types.flow_node_outputs.deserialize_json(
+        out["outputs"] = capo_bedrock_agent.types.flow_node_outputs._deserialize_json(
             data["outputs"]
         )
     return out
 
 
-def redact_sensitive(value: FlowNode) -> dict[str, Any]:
+def _redact_sensitive(value: FlowNode) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration" in value:
         import capo_bedrock_agent.types.flow_node_configuration
 
         out["configuration"] = (
-            capo_bedrock_agent.types.flow_node_configuration.redact_sensitive(
+            capo_bedrock_agent.types.flow_node_configuration._redact_sensitive(
                 value["configuration"]
             )
         )
     if "inputs" in value:
         import capo_bedrock_agent.types.flow_node_inputs
 
-        out["inputs"] = capo_bedrock_agent.types.flow_node_inputs.redact_sensitive(
+        out["inputs"] = capo_bedrock_agent.types.flow_node_inputs._redact_sensitive(
             value["inputs"]
         )
     return out

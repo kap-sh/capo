@@ -24,13 +24,13 @@ class SoftwareRevenue(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SoftwareRevenue) -> dict:
+def _serialize_aws_json_1_0(value: SoftwareRevenue) -> dict:
     out: dict = {}
     if "delivery_model" in value:
         import capo_partnercentral_selling.types.revenue_model
 
         out["DeliveryModel"] = (
-            capo_partnercentral_selling.types.revenue_model.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.revenue_model._serialize_aws_json_1_0(
                 value["delivery_model"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_aws_json_1_0(value: SoftwareRevenue) -> dict:
         import capo_partnercentral_selling.types.monetary_value
 
         out["Value"] = (
-            capo_partnercentral_selling.types.monetary_value.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.monetary_value._serialize_aws_json_1_0(
                 value["value"]
             )
         )
@@ -49,13 +49,13 @@ def serialize_aws_json_1_0(value: SoftwareRevenue) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SoftwareRevenue:
+def _deserialize_aws_json_1_0(data: dict) -> SoftwareRevenue:
     out: SoftwareRevenue = {}  # type: ignore[typeddict-item]
     if data.get("DeliveryModel") is not None:
         import capo_partnercentral_selling.types.revenue_model
 
         out["delivery_model"] = (
-            capo_partnercentral_selling.types.revenue_model.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.revenue_model._deserialize_aws_json_1_0(
                 data["DeliveryModel"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> SoftwareRevenue:
         import capo_partnercentral_selling.types.monetary_value
 
         out["value"] = (
-            capo_partnercentral_selling.types.monetary_value.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.monetary_value._deserialize_aws_json_1_0(
                 data["Value"]
             )
         )
@@ -74,13 +74,13 @@ def deserialize_aws_json_1_0(data: dict) -> SoftwareRevenue:
     return out
 
 
-def redact_sensitive(value: SoftwareRevenue) -> dict[str, Any]:
+def _redact_sensitive(value: SoftwareRevenue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         import capo_partnercentral_selling.types.monetary_value
 
         out["value"] = (
-            capo_partnercentral_selling.types.monetary_value.redact_sensitive(
+            capo_partnercentral_selling.types.monetary_value._redact_sensitive(
                 value["value"]
             )
         )

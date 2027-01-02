@@ -23,7 +23,7 @@ class CreateProvisioningTemplateVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateProvisioningTemplateVersionResponse:
+def _deserialize_json(data: dict) -> CreateProvisioningTemplateVersionResponse:
     out: CreateProvisioningTemplateVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("templateArn") is not None:
         out["template_arn"] = data["templateArn"]

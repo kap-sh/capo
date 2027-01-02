@@ -10,5 +10,5 @@ AnalyticsFilterOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsFilterOperator) -> str:
+def _serialize_json(value: AnalyticsFilterOperator) -> str:
     return value

@@ -18,13 +18,13 @@ class UpdateBaiduChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBaiduChannelRequest) -> dict:
+def _serialize_json(value: UpdateBaiduChannelRequest) -> dict:
     out: dict = {}
     if "baidu_channel_request" in value:
         import capo_pinpoint.types.baidu_channel_request
 
         out["BaiduChannelRequest"] = (
-            capo_pinpoint.types.baidu_channel_request.serialize_json(
+            capo_pinpoint.types.baidu_channel_request._serialize_json(
                 value["baidu_channel_request"]
             )
         )

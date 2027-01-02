@@ -50,7 +50,7 @@ class InvestmentAttestation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InvestmentAttestation:
+def _deserialize_aws_json_1_0(data: dict) -> InvestmentAttestation:
     out: InvestmentAttestation = {}  # type: ignore[typeddict-item]
     if data.get("attestationId") is not None:
         out["attestation_id"] = data["attestationId"]
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvestmentAttestation:
         import capo_billing.types._prelude.timestamp
 
         out["attested_at"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_billing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["attestedAt"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvestmentAttestation:
         import capo_billing.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_billing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["updatedAt"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvestmentAttestation:
         import capo_billing.types.investment_attestation_status
 
         out["attestation_status"] = (
-            capo_billing.types.investment_attestation_status.deserialize_aws_json_1_0(
+            capo_billing.types.investment_attestation_status._deserialize_aws_json_1_0(
                 data["attestationStatus"]
             )
         )
@@ -117,21 +117,21 @@ def deserialize_aws_json_1_0(data: dict) -> InvestmentAttestation:
         import capo_billing.types._prelude.timestamp
 
         out["investment_disbursed_at"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_billing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["investmentDisbursedAt"]
             )
         )
     if data.get("attestedValue") is not None:
         import capo_billing.types.amount
 
-        out["attested_value"] = capo_billing.types.amount.deserialize_aws_json_1_0(
+        out["attested_value"] = capo_billing.types.amount._deserialize_aws_json_1_0(
             data["attestedValue"]
         )
     if data.get("investmentDistributions") is not None:
         import capo_billing.types.investment_distributions
 
         out["investment_distributions"] = (
-            capo_billing.types.investment_distributions.deserialize_aws_json_1_0(
+            capo_billing.types.investment_distributions._deserialize_aws_json_1_0(
                 data["investmentDistributions"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvestmentAttestation:
         import capo_billing.types.rejection_reasons
 
         out["rejection_reasons"] = (
-            capo_billing.types.rejection_reasons.deserialize_aws_json_1_0(
+            capo_billing.types.rejection_reasons._deserialize_aws_json_1_0(
                 data["rejectionReasons"]
             )
         )

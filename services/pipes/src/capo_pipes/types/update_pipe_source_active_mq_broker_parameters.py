@@ -24,11 +24,11 @@ class UpdatePipeSourceActiveMQBrokerParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePipeSourceActiveMQBrokerParameters) -> dict:
+def _serialize_json(value: UpdatePipeSourceActiveMQBrokerParameters) -> dict:
     out: dict = {}
     import capo_pipes.types.mq_broker_access_credentials
 
-    out["Credentials"] = capo_pipes.types.mq_broker_access_credentials.serialize_json(
+    out["Credentials"] = capo_pipes.types.mq_broker_access_credentials._serialize_json(
         value["credentials"]
     )
     if "batch_size" in value:

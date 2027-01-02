@@ -14,23 +14,25 @@ class TcpRouteAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TcpRouteAction) -> dict:
+def _serialize_json(value: TcpRouteAction) -> dict:
     out: dict = {}
     import capo_app_mesh.types.weighted_targets
 
-    out["weightedTargets"] = capo_app_mesh.types.weighted_targets.serialize_json(
+    out["weightedTargets"] = capo_app_mesh.types.weighted_targets._serialize_json(
         value["weighted_targets"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> TcpRouteAction:
+def _deserialize_json(data: dict) -> TcpRouteAction:
     out: TcpRouteAction = {}  # type: ignore[typeddict-item]
     if data.get("weightedTargets") is not None:
         import capo_app_mesh.types.weighted_targets
 
-        out["weighted_targets"] = capo_app_mesh.types.weighted_targets.deserialize_json(
-            data["weightedTargets"]
+        out["weighted_targets"] = (
+            capo_app_mesh.types.weighted_targets._deserialize_json(
+                data["weightedTargets"]
+            )
         )
     else:
         out["weighted_targets"] = []

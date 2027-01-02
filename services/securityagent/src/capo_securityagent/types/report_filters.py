@@ -45,13 +45,13 @@ class ReportFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReportFilters) -> dict:
+def _serialize_json(value: ReportFilters) -> dict:
     out: dict = {}
     if "risk_levels" in value:
         import capo_securityagent.types.risk_level_filter_list
 
         out["riskLevels"] = (
-            capo_securityagent.types.risk_level_filter_list.serialize_json(
+            capo_securityagent.types.risk_level_filter_list._serialize_json(
                 value["risk_levels"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_json(value: ReportFilters) -> dict:
         import capo_securityagent.types.confidence_level_filter_list
 
         out["confidenceLevels"] = (
-            capo_securityagent.types.confidence_level_filter_list.serialize_json(
+            capo_securityagent.types.confidence_level_filter_list._serialize_json(
                 value["confidence_levels"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_json(value: ReportFilters) -> dict:
         import capo_securityagent.types.finding_status_filter_list
 
         out["statuses"] = (
-            capo_securityagent.types.finding_status_filter_list.serialize_json(
+            capo_securityagent.types.finding_status_filter_list._serialize_json(
                 value["statuses"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: ReportFilters) -> dict:
         import capo_securityagent.types.risk_type_filter_list
 
         out["riskTypes"] = (
-            capo_securityagent.types.risk_type_filter_list.serialize_json(
+            capo_securityagent.types.risk_type_filter_list._serialize_json(
                 value["risk_types"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_json(value: ReportFilters) -> dict:
         import capo_securityagent.types.report_filter_list
 
         out["findingTypes"] = (
-            capo_securityagent.types.report_filter_list.serialize_json(
+            capo_securityagent.types.report_filter_list._serialize_json(
                 value["finding_types"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_json(value: ReportFilters) -> dict:
         import capo_securityagent.types.task_execution_status_filter_list
 
         out["taskStatuses"] = (
-            capo_securityagent.types.task_execution_status_filter_list.serialize_json(
+            capo_securityagent.types.task_execution_status_filter_list._serialize_json(
                 value["task_statuses"]
             )
         )
@@ -102,13 +102,13 @@ def serialize_json(value: ReportFilters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ReportFilters:
+def _deserialize_json(data: dict) -> ReportFilters:
     out: ReportFilters = {}  # type: ignore[typeddict-item]
     if data.get("riskLevels") is not None:
         import capo_securityagent.types.risk_level_filter_list
 
         out["risk_levels"] = (
-            capo_securityagent.types.risk_level_filter_list.deserialize_json(
+            capo_securityagent.types.risk_level_filter_list._deserialize_json(
                 data["riskLevels"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> ReportFilters:
         import capo_securityagent.types.confidence_level_filter_list
 
         out["confidence_levels"] = (
-            capo_securityagent.types.confidence_level_filter_list.deserialize_json(
+            capo_securityagent.types.confidence_level_filter_list._deserialize_json(
                 data["confidenceLevels"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> ReportFilters:
         import capo_securityagent.types.finding_status_filter_list
 
         out["statuses"] = (
-            capo_securityagent.types.finding_status_filter_list.deserialize_json(
+            capo_securityagent.types.finding_status_filter_list._deserialize_json(
                 data["statuses"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> ReportFilters:
         import capo_securityagent.types.risk_type_filter_list
 
         out["risk_types"] = (
-            capo_securityagent.types.risk_type_filter_list.deserialize_json(
+            capo_securityagent.types.risk_type_filter_list._deserialize_json(
                 data["riskTypes"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> ReportFilters:
         import capo_securityagent.types.report_filter_list
 
         out["finding_types"] = (
-            capo_securityagent.types.report_filter_list.deserialize_json(
+            capo_securityagent.types.report_filter_list._deserialize_json(
                 data["findingTypes"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_json(data: dict) -> ReportFilters:
         import capo_securityagent.types.task_execution_status_filter_list
 
         out["task_statuses"] = (
-            capo_securityagent.types.task_execution_status_filter_list.deserialize_json(
+            capo_securityagent.types.task_execution_status_filter_list._deserialize_json(
                 data["taskStatuses"]
             )
         )

@@ -46,13 +46,13 @@ class ICD10CMAttribute(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ICD10CMAttribute:
+def _deserialize_aws_json_1_1(data: dict) -> ICD10CMAttribute:
     out: ICD10CMAttribute = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_comprehendmedical.types.icd10_cm_attribute_type
 
         out["type"] = (
-            capo_comprehendmedical.types.icd10_cm_attribute_type.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.icd10_cm_attribute_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> ICD10CMAttribute:
         import capo_comprehendmedical.types.icd10_cm_trait_list
 
         out["traits"] = (
-            capo_comprehendmedical.types.icd10_cm_trait_list.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.icd10_cm_trait_list._deserialize_aws_json_1_1(
                 data["Traits"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> ICD10CMAttribute:
         import capo_comprehendmedical.types.icd10_cm_entity_type
 
         out["category"] = (
-            capo_comprehendmedical.types.icd10_cm_entity_type.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.icd10_cm_entity_type._deserialize_aws_json_1_1(
                 data["Category"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> ICD10CMAttribute:
         import capo_comprehendmedical.types.icd10_cm_relationship_type
 
         out["relationship_type"] = (
-            capo_comprehendmedical.types.icd10_cm_relationship_type.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.icd10_cm_relationship_type._deserialize_aws_json_1_1(
                 data["RelationshipType"]
             )
         )
@@ -96,13 +96,13 @@ def deserialize_aws_json_1_1(data: dict) -> ICD10CMAttribute:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ICD10CMAttribute:
+def _deserialize_cbor(data: dict) -> ICD10CMAttribute:
     out: ICD10CMAttribute = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_comprehendmedical.types.icd10_cm_attribute_type
 
         out["type"] = (
-            capo_comprehendmedical.types.icd10_cm_attribute_type.deserialize_cbor(
+            capo_comprehendmedical.types.icd10_cm_attribute_type._deserialize_cbor(
                 data["Type"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_cbor(data: dict) -> ICD10CMAttribute:
         import capo_comprehendmedical.types.icd10_cm_trait_list
 
         out["traits"] = (
-            capo_comprehendmedical.types.icd10_cm_trait_list.deserialize_cbor(
+            capo_comprehendmedical.types.icd10_cm_trait_list._deserialize_cbor(
                 data["Traits"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_cbor(data: dict) -> ICD10CMAttribute:
         import capo_comprehendmedical.types.icd10_cm_entity_type
 
         out["category"] = (
-            capo_comprehendmedical.types.icd10_cm_entity_type.deserialize_cbor(
+            capo_comprehendmedical.types.icd10_cm_entity_type._deserialize_cbor(
                 data["Category"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_cbor(data: dict) -> ICD10CMAttribute:
         import capo_comprehendmedical.types.icd10_cm_relationship_type
 
         out["relationship_type"] = (
-            capo_comprehendmedical.types.icd10_cm_relationship_type.deserialize_cbor(
+            capo_comprehendmedical.types.icd10_cm_relationship_type._deserialize_cbor(
                 data["RelationshipType"]
             )
         )

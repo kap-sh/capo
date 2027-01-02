@@ -12,5 +12,5 @@ PurchaseOptionFilterType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PurchaseOptionFilterType) -> str:
+def _serialize_json(value: PurchaseOptionFilterType) -> str:
     return value

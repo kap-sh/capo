@@ -63,7 +63,7 @@ class GetBucketStatisticsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBucketStatisticsResponse:
+def _deserialize_json(data: dict) -> GetBucketStatisticsResponse:
     out: GetBucketStatisticsResponse = {}  # type: ignore[typeddict-item]
     if data.get("bucketCount") is not None:
         out["bucket_count"] = data["bucketCount"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> GetBucketStatisticsResponse:
         import capo_macie2.types.bucket_count_by_effective_permission
 
         out["bucket_count_by_effective_permission"] = (
-            capo_macie2.types.bucket_count_by_effective_permission.deserialize_json(
+            capo_macie2.types.bucket_count_by_effective_permission._deserialize_json(
                 data["bucketCountByEffectivePermission"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> GetBucketStatisticsResponse:
         import capo_macie2.types.bucket_count_by_encryption_type
 
         out["bucket_count_by_encryption_type"] = (
-            capo_macie2.types.bucket_count_by_encryption_type.deserialize_json(
+            capo_macie2.types.bucket_count_by_encryption_type._deserialize_json(
                 data["bucketCountByEncryptionType"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> GetBucketStatisticsResponse:
         import capo_macie2.types.bucket_count_policy_allows_unencrypted_object_uploads
 
         out["bucket_count_by_object_encryption_requirement"] = (
-            capo_macie2.types.bucket_count_policy_allows_unencrypted_object_uploads.deserialize_json(
+            capo_macie2.types.bucket_count_policy_allows_unencrypted_object_uploads._deserialize_json(
                 data["bucketCountByObjectEncryptionRequirement"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> GetBucketStatisticsResponse:
         import capo_macie2.types.bucket_count_by_shared_access_type
 
         out["bucket_count_by_shared_access_type"] = (
-            capo_macie2.types.bucket_count_by_shared_access_type.deserialize_json(
+            capo_macie2.types.bucket_count_by_shared_access_type._deserialize_json(
                 data["bucketCountBySharedAccessType"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> GetBucketStatisticsResponse:
         import capo_macie2.types.bucket_statistics_by_sensitivity
 
         out["bucket_statistics_by_sensitivity"] = (
-            capo_macie2.types.bucket_statistics_by_sensitivity.deserialize_json(
+            capo_macie2.types.bucket_statistics_by_sensitivity._deserialize_json(
                 data["bucketStatisticsBySensitivity"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> GetBucketStatisticsResponse:
     if data.get("lastUpdated") is not None:
         import capo_macie2.types.__timestamp_iso8601
 
-        out["last_updated"] = capo_macie2.types.__timestamp_iso8601.deserialize_json(
+        out["last_updated"] = capo_macie2.types.__timestamp_iso8601._deserialize_json(
             data["lastUpdated"]
         )
     if data.get("objectCount") is not None:
@@ -127,7 +127,7 @@ def deserialize_json(data: dict) -> GetBucketStatisticsResponse:
         import capo_macie2.types.object_level_statistics
 
         out["unclassifiable_object_count"] = (
-            capo_macie2.types.object_level_statistics.deserialize_json(
+            capo_macie2.types.object_level_statistics._deserialize_json(
                 data["unclassifiableObjectCount"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_json(data: dict) -> GetBucketStatisticsResponse:
         import capo_macie2.types.object_level_statistics
 
         out["unclassifiable_object_size_in_bytes"] = (
-            capo_macie2.types.object_level_statistics.deserialize_json(
+            capo_macie2.types.object_level_statistics._deserialize_json(
                 data["unclassifiableObjectSizeInBytes"]
             )
         )

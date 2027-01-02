@@ -16,26 +16,26 @@ class ForceEndpointErrorConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ForceEndpointErrorConfiguration) -> dict:
+def _serialize_json(value: ForceEndpointErrorConfiguration) -> dict:
     out: dict = {}
     if "endpoint_error_conditions" in value:
         import capo_mediapackagev2.types.endpoint_error_conditions
 
         out["EndpointErrorConditions"] = (
-            capo_mediapackagev2.types.endpoint_error_conditions.serialize_json(
+            capo_mediapackagev2.types.endpoint_error_conditions._serialize_json(
                 value["endpoint_error_conditions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ForceEndpointErrorConfiguration:
+def _deserialize_json(data: dict) -> ForceEndpointErrorConfiguration:
     out: ForceEndpointErrorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("EndpointErrorConditions") is not None:
         import capo_mediapackagev2.types.endpoint_error_conditions
 
         out["endpoint_error_conditions"] = (
-            capo_mediapackagev2.types.endpoint_error_conditions.deserialize_json(
+            capo_mediapackagev2.types.endpoint_error_conditions._deserialize_json(
                 data["EndpointErrorConditions"]
             )
         )

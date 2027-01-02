@@ -11,16 +11,16 @@ TaskExecutionStatusFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskExecutionStatusFilterList) -> list:
+def _serialize_json(value: TaskExecutionStatusFilterList) -> list:
     import capo_securityagent.types.task_execution_status
 
     out: list = []
     for item in value:
-        out.append(capo_securityagent.types.task_execution_status.serialize_json(item))
+        out.append(capo_securityagent.types.task_execution_status._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> TaskExecutionStatusFilterList:
+def _deserialize_json(data: list) -> TaskExecutionStatusFilterList:
     import capo_securityagent.types.task_execution_status
 
     out: TaskExecutionStatusFilterList = []
@@ -28,6 +28,6 @@ def deserialize_json(data: list) -> TaskExecutionStatusFilterList:
         if item is None:
             continue
         out.append(
-            capo_securityagent.types.task_execution_status.deserialize_json(item)
+            capo_securityagent.types.task_execution_status._deserialize_json(item)
         )
     return out

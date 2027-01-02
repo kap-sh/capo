@@ -10,9 +10,9 @@ SegmentTemplateFormat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SegmentTemplateFormat) -> str:
+def _serialize_json(value: SegmentTemplateFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SegmentTemplateFormat:
+def _deserialize_json(data: str) -> SegmentTemplateFormat:
     return cast(SegmentTemplateFormat, data)

@@ -25,14 +25,14 @@ class DeleteInventoryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteInventoryRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteInventoryRequest) -> dict:
     out: dict = {}
     out["TypeName"] = value["type_name"]
     if "schema_delete_option" in value:
         import capo_ssm.types.inventory_schema_delete_option
 
         out["SchemaDeleteOption"] = (
-            capo_ssm.types.inventory_schema_delete_option.serialize_aws_json_1_1(
+            capo_ssm.types.inventory_schema_delete_option._serialize_aws_json_1_1(
                 value["schema_delete_option"]
             )
         )

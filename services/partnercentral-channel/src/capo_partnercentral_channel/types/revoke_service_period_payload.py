@@ -17,7 +17,7 @@ class RevokeServicePeriodPayload(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RevokeServicePeriodPayload) -> dict:
+def _serialize_aws_json_1_0(value: RevokeServicePeriodPayload) -> dict:
     out: dict = {}
     out["programManagementAccountIdentifier"] = value[
         "program_management_account_identifier"

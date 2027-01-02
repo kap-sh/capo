@@ -11,16 +11,18 @@ SheetLayoutGroupMemberList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SheetLayoutGroupMemberList) -> list:
+def _serialize_json(value: SheetLayoutGroupMemberList) -> list:
     import capo_quicksight.types.sheet_layout_group_member
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.sheet_layout_group_member.serialize_json(item))
+        out.append(
+            capo_quicksight.types.sheet_layout_group_member._serialize_json(item)
+        )
     return out
 
 
-def deserialize_json(data: list) -> SheetLayoutGroupMemberList:
+def _deserialize_json(data: list) -> SheetLayoutGroupMemberList:
     import capo_quicksight.types.sheet_layout_group_member
 
     out: SheetLayoutGroupMemberList = []
@@ -28,6 +30,6 @@ def deserialize_json(data: list) -> SheetLayoutGroupMemberList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.sheet_layout_group_member.deserialize_json(item)
+            capo_quicksight.types.sheet_layout_group_member._deserialize_json(item)
         )
     return out

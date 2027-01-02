@@ -19,7 +19,7 @@ class AccountLimit(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AccountLimit:
+def _deserialize_query(el: Element) -> AccountLimit:
     out: AccountLimit = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:

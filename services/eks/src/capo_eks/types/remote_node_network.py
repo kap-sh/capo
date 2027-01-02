@@ -14,19 +14,19 @@ class RemoteNodeNetwork(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoteNodeNetwork) -> dict:
+def _serialize_json(value: RemoteNodeNetwork) -> dict:
     out: dict = {}
     if "cidrs" in value:
         import capo_eks.types.string_list
 
-        out["cidrs"] = capo_eks.types.string_list.serialize_json(value["cidrs"])
+        out["cidrs"] = capo_eks.types.string_list._serialize_json(value["cidrs"])
     return out
 
 
-def deserialize_json(data: dict) -> RemoteNodeNetwork:
+def _deserialize_json(data: dict) -> RemoteNodeNetwork:
     out: RemoteNodeNetwork = {}  # type: ignore[typeddict-item]
     if data.get("cidrs") is not None:
         import capo_eks.types.string_list
 
-        out["cidrs"] = capo_eks.types.string_list.deserialize_json(data["cidrs"])
+        out["cidrs"] = capo_eks.types.string_list._deserialize_json(data["cidrs"])
     return out

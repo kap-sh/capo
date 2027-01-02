@@ -16,13 +16,13 @@ class HorizontalPodAutoscalerControllerVersionConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HorizontalPodAutoscalerControllerVersionConfig:
+def _deserialize_json(data: dict) -> HorizontalPodAutoscalerControllerVersionConfig:
     out: HorizontalPodAutoscalerControllerVersionConfig = {}  # type: ignore[typeddict-item]
     if data.get("horizontalPodAutoscalerSyncPeriod") is not None:
         import capo_eks.types.duration_parameter_config
 
         out["horizontal_pod_autoscaler_sync_period"] = (
-            capo_eks.types.duration_parameter_config.deserialize_json(
+            capo_eks.types.duration_parameter_config._deserialize_json(
                 data["horizontalPodAutoscalerSyncPeriod"]
             )
         )

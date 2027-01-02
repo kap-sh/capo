@@ -18,7 +18,7 @@ class GetRegionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRegionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetRegionsRequest) -> dict:
     out: dict = {}
     if "include_availability_zones" in value:
         out["includeAvailabilityZones"] = value["include_availability_zones"]

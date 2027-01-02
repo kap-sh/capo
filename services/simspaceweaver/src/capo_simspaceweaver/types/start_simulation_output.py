@@ -20,7 +20,7 @@ class StartSimulationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartSimulationOutput:
+def _deserialize_json(data: dict) -> StartSimulationOutput:
     out: StartSimulationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> StartSimulationOutput:
     if data.get("CreationTime") is not None:
         import capo_simspaceweaver.types.timestamp
 
-        out["creation_time"] = capo_simspaceweaver.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_simspaceweaver.types.timestamp._deserialize_json(
             data["CreationTime"]
         )
     return out

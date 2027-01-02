@@ -22,42 +22,42 @@ class S3Resource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3Resource) -> dict:
+def _serialize_aws_json_1_1(value: S3Resource) -> dict:
     out: dict = {}
     if "bucket_arn" in value:
         out["BucketArn"] = value["bucket_arn"]
     if "key_range" in value:
         import capo_snowball.types.key_range
 
-        out["KeyRange"] = capo_snowball.types.key_range.serialize_aws_json_1_1(
+        out["KeyRange"] = capo_snowball.types.key_range._serialize_aws_json_1_1(
             value["key_range"]
         )
     if "target_on_device_services" in value:
         import capo_snowball.types.target_on_device_service_list
 
         out["TargetOnDeviceServices"] = (
-            capo_snowball.types.target_on_device_service_list.serialize_aws_json_1_1(
+            capo_snowball.types.target_on_device_service_list._serialize_aws_json_1_1(
                 value["target_on_device_services"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3Resource:
+def _deserialize_aws_json_1_1(data: dict) -> S3Resource:
     out: S3Resource = {}  # type: ignore[typeddict-item]
     if data.get("BucketArn") is not None:
         out["bucket_arn"] = data["BucketArn"]
     if data.get("KeyRange") is not None:
         import capo_snowball.types.key_range
 
-        out["key_range"] = capo_snowball.types.key_range.deserialize_aws_json_1_1(
+        out["key_range"] = capo_snowball.types.key_range._deserialize_aws_json_1_1(
             data["KeyRange"]
         )
     if data.get("TargetOnDeviceServices") is not None:
         import capo_snowball.types.target_on_device_service_list
 
         out["target_on_device_services"] = (
-            capo_snowball.types.target_on_device_service_list.deserialize_aws_json_1_1(
+            capo_snowball.types.target_on_device_service_list._deserialize_aws_json_1_1(
                 data["TargetOnDeviceServices"]
             )
         )
@@ -65,42 +65,42 @@ def deserialize_aws_json_1_1(data: dict) -> S3Resource:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: S3Resource) -> dict:
+def _serialize_cbor(value: S3Resource) -> dict:
     out: dict = {}
     if "bucket_arn" in value:
         out["BucketArn"] = value["bucket_arn"]
     if "key_range" in value:
         import capo_snowball.types.key_range
 
-        out["KeyRange"] = capo_snowball.types.key_range.serialize_cbor(
+        out["KeyRange"] = capo_snowball.types.key_range._serialize_cbor(
             value["key_range"]
         )
     if "target_on_device_services" in value:
         import capo_snowball.types.target_on_device_service_list
 
         out["TargetOnDeviceServices"] = (
-            capo_snowball.types.target_on_device_service_list.serialize_cbor(
+            capo_snowball.types.target_on_device_service_list._serialize_cbor(
                 value["target_on_device_services"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> S3Resource:
+def _deserialize_cbor(data: dict) -> S3Resource:
     out: S3Resource = {}  # type: ignore[typeddict-item]
     if data.get("BucketArn") is not None:
         out["bucket_arn"] = data["BucketArn"]
     if data.get("KeyRange") is not None:
         import capo_snowball.types.key_range
 
-        out["key_range"] = capo_snowball.types.key_range.deserialize_cbor(
+        out["key_range"] = capo_snowball.types.key_range._deserialize_cbor(
             data["KeyRange"]
         )
     if data.get("TargetOnDeviceServices") is not None:
         import capo_snowball.types.target_on_device_service_list
 
         out["target_on_device_services"] = (
-            capo_snowball.types.target_on_device_service_list.deserialize_cbor(
+            capo_snowball.types.target_on_device_service_list._deserialize_cbor(
                 data["TargetOnDeviceServices"]
             )
         )

@@ -20,19 +20,19 @@ class ActionExecution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionExecution) -> dict:
+def _serialize_json(value: ActionExecution) -> dict:
     out: dict = {}
     out["pluginId"] = value["plugin_id"]
     import capo_qbusiness.types.action_execution_payload
 
-    out["payload"] = capo_qbusiness.types.action_execution_payload.serialize_json(
+    out["payload"] = capo_qbusiness.types.action_execution_payload._serialize_json(
         value["payload"]
     )
     out["payloadFieldNameSeparator"] = value["payload_field_name_separator"]
     return out
 
 
-def deserialize_json(data: dict) -> ActionExecution:
+def _deserialize_json(data: dict) -> ActionExecution:
     out: ActionExecution = {}  # type: ignore[typeddict-item]
     if data.get("pluginId") is not None:
         out["plugin_id"] = data["pluginId"]
@@ -41,8 +41,10 @@ def deserialize_json(data: dict) -> ActionExecution:
     if data.get("payload") is not None:
         import capo_qbusiness.types.action_execution_payload
 
-        out["payload"] = capo_qbusiness.types.action_execution_payload.deserialize_json(
-            data["payload"]
+        out["payload"] = (
+            capo_qbusiness.types.action_execution_payload._deserialize_json(
+                data["payload"]
+            )
         )
     else:
         out["payload"] = {}

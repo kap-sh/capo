@@ -31,13 +31,13 @@ class QPluginCardInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QPluginCardInput) -> dict:
+def _serialize_json(value: QPluginCardInput) -> dict:
     out: dict = {}
     out["title"] = value["title"]
     out["id"] = value["id"]
     import capo_qapps.types.card_type
 
-    out["type"] = capo_qapps.types.card_type.serialize_json(
+    out["type"] = capo_qapps.types.card_type._serialize_json(
         value.get("type", "q-plugin")
     )
     out["prompt"] = value["prompt"]
@@ -47,7 +47,7 @@ def serialize_json(value: QPluginCardInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> QPluginCardInput:
+def _deserialize_json(data: dict) -> QPluginCardInput:
     out: QPluginCardInput = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:
         out["title"] = data["title"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> QPluginCardInput:
     if data.get("type") is not None:
         import capo_qapps.types.card_type
 
-        out["type"] = capo_qapps.types.card_type.deserialize_json(data["type"])
+        out["type"] = capo_qapps.types.card_type._deserialize_json(data["type"])
     else:
         out["type"] = "q-plugin"
     if data.get("prompt") is not None:

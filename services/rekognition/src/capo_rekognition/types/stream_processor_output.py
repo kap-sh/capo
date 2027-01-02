@@ -19,13 +19,13 @@ class StreamProcessorOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StreamProcessorOutput) -> dict:
+def _serialize_aws_json_1_1(value: StreamProcessorOutput) -> dict:
     out: dict = {}
     if "kinesis_data_stream" in value:
         import capo_rekognition.types.kinesis_data_stream
 
         out["KinesisDataStream"] = (
-            capo_rekognition.types.kinesis_data_stream.serialize_aws_json_1_1(
+            capo_rekognition.types.kinesis_data_stream._serialize_aws_json_1_1(
                 value["kinesis_data_stream"]
             )
         )
@@ -33,20 +33,20 @@ def serialize_aws_json_1_1(value: StreamProcessorOutput) -> dict:
         import capo_rekognition.types.s3_destination
 
         out["S3Destination"] = (
-            capo_rekognition.types.s3_destination.serialize_aws_json_1_1(
+            capo_rekognition.types.s3_destination._serialize_aws_json_1_1(
                 value["s3_destination"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StreamProcessorOutput:
+def _deserialize_aws_json_1_1(data: dict) -> StreamProcessorOutput:
     out: StreamProcessorOutput = {}  # type: ignore[typeddict-item]
     if data.get("KinesisDataStream") is not None:
         import capo_rekognition.types.kinesis_data_stream
 
         out["kinesis_data_stream"] = (
-            capo_rekognition.types.kinesis_data_stream.deserialize_aws_json_1_1(
+            capo_rekognition.types.kinesis_data_stream._deserialize_aws_json_1_1(
                 data["KinesisDataStream"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> StreamProcessorOutput:
         import capo_rekognition.types.s3_destination
 
         out["s3_destination"] = (
-            capo_rekognition.types.s3_destination.deserialize_aws_json_1_1(
+            capo_rekognition.types.s3_destination._deserialize_aws_json_1_1(
                 data["S3Destination"]
             )
         )

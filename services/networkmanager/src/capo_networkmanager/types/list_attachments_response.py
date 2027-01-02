@@ -17,13 +17,15 @@ class ListAttachmentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAttachmentsResponse:
+def _deserialize_json(data: dict) -> ListAttachmentsResponse:
     out: ListAttachmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Attachments") is not None:
         import capo_networkmanager.types.attachment_list
 
-        out["attachments"] = capo_networkmanager.types.attachment_list.deserialize_json(
-            data["Attachments"]
+        out["attachments"] = (
+            capo_networkmanager.types.attachment_list._deserialize_json(
+                data["Attachments"]
+            )
         )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]

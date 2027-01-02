@@ -68,14 +68,14 @@ class InstanceAttribute(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceAttribute:
+def _deserialize_ec2_query(el: Element) -> InstanceAttribute:
     out: InstanceAttribute = {}  # type: ignore[typeddict-item]
     child_block_device_mappings = el.find("blockDeviceMapping")
     if child_block_device_mappings is not None:
         import capo_ec2.types.instance_block_device_mapping_list
 
         out["block_device_mappings"] = (
-            capo_ec2.types.instance_block_device_mapping_list.deserialize_ec2_query(
+            capo_ec2.types.instance_block_device_mapping_list._deserialize_ec2_query(
                 child_block_device_mappings
             )
         )
@@ -84,7 +84,7 @@ def deserialize_ec2_query(el: Element) -> InstanceAttribute:
         import capo_ec2.types.attribute_boolean_value
 
         out["disable_api_termination"] = (
-            capo_ec2.types.attribute_boolean_value.deserialize_ec2_query(
+            capo_ec2.types.attribute_boolean_value._deserialize_ec2_query(
                 child_disable_api_termination
             )
         )
@@ -93,7 +93,7 @@ def deserialize_ec2_query(el: Element) -> InstanceAttribute:
         import capo_ec2.types.attribute_boolean_value
 
         out["ena_support"] = (
-            capo_ec2.types.attribute_boolean_value.deserialize_ec2_query(
+            capo_ec2.types.attribute_boolean_value._deserialize_ec2_query(
                 child_ena_support
             )
         )
@@ -101,7 +101,7 @@ def deserialize_ec2_query(el: Element) -> InstanceAttribute:
     if child_enclave_options is not None:
         import capo_ec2.types.enclave_options
 
-        out["enclave_options"] = capo_ec2.types.enclave_options.deserialize_ec2_query(
+        out["enclave_options"] = capo_ec2.types.enclave_options._deserialize_ec2_query(
             child_enclave_options
         )
     child_ebs_optimized = el.find("ebsOptimized")
@@ -109,7 +109,7 @@ def deserialize_ec2_query(el: Element) -> InstanceAttribute:
         import capo_ec2.types.attribute_boolean_value
 
         out["ebs_optimized"] = (
-            capo_ec2.types.attribute_boolean_value.deserialize_ec2_query(
+            capo_ec2.types.attribute_boolean_value._deserialize_ec2_query(
                 child_ebs_optimized
             )
         )
@@ -123,7 +123,7 @@ def deserialize_ec2_query(el: Element) -> InstanceAttribute:
         import capo_ec2.types.attribute_value
 
         out["instance_initiated_shutdown_behavior"] = (
-            capo_ec2.types.attribute_value.deserialize_ec2_query(
+            capo_ec2.types.attribute_value._deserialize_ec2_query(
                 child_instance_initiated_shutdown_behavior
             )
         )
@@ -131,35 +131,35 @@ def deserialize_ec2_query(el: Element) -> InstanceAttribute:
     if child_instance_type is not None:
         import capo_ec2.types.attribute_value
 
-        out["instance_type"] = capo_ec2.types.attribute_value.deserialize_ec2_query(
+        out["instance_type"] = capo_ec2.types.attribute_value._deserialize_ec2_query(
             child_instance_type
         )
     child_kernel_id = el.find("kernel")
     if child_kernel_id is not None:
         import capo_ec2.types.attribute_value
 
-        out["kernel_id"] = capo_ec2.types.attribute_value.deserialize_ec2_query(
+        out["kernel_id"] = capo_ec2.types.attribute_value._deserialize_ec2_query(
             child_kernel_id
         )
     child_product_codes = el.find("productCodes")
     if child_product_codes is not None:
         import capo_ec2.types.product_code_list
 
-        out["product_codes"] = capo_ec2.types.product_code_list.deserialize_ec2_query(
+        out["product_codes"] = capo_ec2.types.product_code_list._deserialize_ec2_query(
             child_product_codes
         )
     child_ramdisk_id = el.find("ramdisk")
     if child_ramdisk_id is not None:
         import capo_ec2.types.attribute_value
 
-        out["ramdisk_id"] = capo_ec2.types.attribute_value.deserialize_ec2_query(
+        out["ramdisk_id"] = capo_ec2.types.attribute_value._deserialize_ec2_query(
             child_ramdisk_id
         )
     child_root_device_name = el.find("rootDeviceName")
     if child_root_device_name is not None:
         import capo_ec2.types.attribute_value
 
-        out["root_device_name"] = capo_ec2.types.attribute_value.deserialize_ec2_query(
+        out["root_device_name"] = capo_ec2.types.attribute_value._deserialize_ec2_query(
             child_root_device_name
         )
     child_source_dest_check = el.find("sourceDestCheck")
@@ -167,7 +167,7 @@ def deserialize_ec2_query(el: Element) -> InstanceAttribute:
         import capo_ec2.types.attribute_boolean_value
 
         out["source_dest_check"] = (
-            capo_ec2.types.attribute_boolean_value.deserialize_ec2_query(
+            capo_ec2.types.attribute_boolean_value._deserialize_ec2_query(
                 child_source_dest_check
             )
         )
@@ -175,14 +175,16 @@ def deserialize_ec2_query(el: Element) -> InstanceAttribute:
     if child_sriov_net_support is not None:
         import capo_ec2.types.attribute_value
 
-        out["sriov_net_support"] = capo_ec2.types.attribute_value.deserialize_ec2_query(
-            child_sriov_net_support
+        out["sriov_net_support"] = (
+            capo_ec2.types.attribute_value._deserialize_ec2_query(
+                child_sriov_net_support
+            )
         )
     child_user_data = el.find("userData")
     if child_user_data is not None:
         import capo_ec2.types.attribute_value
 
-        out["user_data"] = capo_ec2.types.attribute_value.deserialize_ec2_query(
+        out["user_data"] = capo_ec2.types.attribute_value._deserialize_ec2_query(
             child_user_data
         )
     child_disable_api_stop = el.find("disableApiStop")
@@ -190,7 +192,7 @@ def deserialize_ec2_query(el: Element) -> InstanceAttribute:
         import capo_ec2.types.attribute_boolean_value
 
         out["disable_api_stop"] = (
-            capo_ec2.types.attribute_boolean_value.deserialize_ec2_query(
+            capo_ec2.types.attribute_boolean_value._deserialize_ec2_query(
                 child_disable_api_stop
             )
         )
@@ -198,7 +200,7 @@ def deserialize_ec2_query(el: Element) -> InstanceAttribute:
     if child_groups is not None:
         import capo_ec2.types.group_identifier_list
 
-        out["groups"] = capo_ec2.types.group_identifier_list.deserialize_ec2_query(
+        out["groups"] = capo_ec2.types.group_identifier_list._deserialize_ec2_query(
             child_groups
         )
     return out

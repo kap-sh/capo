@@ -38,13 +38,13 @@ class ProjectView(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ProjectView:
+def _deserialize_aws_json_1_0(data: dict) -> ProjectView:
     out: ProjectView = {}  # type: ignore[typeddict-item]
     if data.get("DeliveryModels") is not None:
         import capo_partnercentral_selling.types.delivery_models
 
         out["delivery_models"] = (
-            capo_partnercentral_selling.types.delivery_models.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.delivery_models._deserialize_aws_json_1_0(
                 data["DeliveryModels"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProjectView:
         import capo_partnercentral_selling.types.expected_customer_spend_list
 
         out["expected_customer_spend"] = (
-            capo_partnercentral_selling.types.expected_customer_spend_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.expected_customer_spend_list._deserialize_aws_json_1_0(
                 data["ExpectedCustomerSpend"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProjectView:
         import capo_partnercentral_selling.types.expected_contract_duration
 
         out["expected_contract_duration"] = (
-            capo_partnercentral_selling.types.expected_contract_duration.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.expected_contract_duration._deserialize_aws_json_1_0(
                 data["ExpectedContractDuration"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProjectView:
         import capo_partnercentral_selling.types.sales_activities
 
         out["sales_activities"] = (
-            capo_partnercentral_selling.types.sales_activities.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.sales_activities._deserialize_aws_json_1_0(
                 data["SalesActivities"]
             )
         )
@@ -79,13 +79,13 @@ def deserialize_aws_json_1_0(data: dict) -> ProjectView:
     return out
 
 
-def redact_sensitive(value: ProjectView) -> dict[str, Any]:
+def _redact_sensitive(value: ProjectView) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expected_customer_spend" in value:
         import capo_partnercentral_selling.types.expected_customer_spend_list
 
         out["expected_customer_spend"] = (
-            capo_partnercentral_selling.types.expected_customer_spend_list.redact_sensitive(
+            capo_partnercentral_selling.types.expected_customer_spend_list._redact_sensitive(
                 value["expected_customer_spend"]
             )
         )

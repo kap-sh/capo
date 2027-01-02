@@ -9,9 +9,9 @@ TableBorderStyle: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableBorderStyle) -> str:
+def _serialize_json(value: TableBorderStyle) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TableBorderStyle:
+def _deserialize_json(data: str) -> TableBorderStyle:
     return cast(TableBorderStyle, data)

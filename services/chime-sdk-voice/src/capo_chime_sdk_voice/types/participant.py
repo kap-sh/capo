@@ -20,7 +20,7 @@ class Participant(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Participant:
+def _deserialize_json(data: dict) -> Participant:
     out: Participant = {}  # type: ignore[typeddict-item]
     if data.get("PhoneNumber") is not None:
         out["phone_number"] = data["PhoneNumber"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> Participant:
     return out
 
 
-def redact_sensitive(value: Participant) -> dict[str, Any]:
+def _redact_sensitive(value: Participant) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "phone_number" in value:
         out["phone_number"] = "*** Sensitive Data Redacted ***"

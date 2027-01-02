@@ -17,13 +17,13 @@ class BatchGetAgenticPersonaConfigurationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchGetAgenticPersonaConfigurationResult:
+def _deserialize_aws_json_1_1(data: dict) -> BatchGetAgenticPersonaConfigurationResult:
     out: BatchGetAgenticPersonaConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("AgenticPersonaConfigurations") is not None:
         import capo_workspaces.types.agentic_persona_configuration_list
 
         out["agentic_persona_configurations"] = (
-            capo_workspaces.types.agentic_persona_configuration_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_persona_configuration_list._deserialize_aws_json_1_1(
                 data["AgenticPersonaConfigurations"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetAgenticPersonaConfigurationR
         import capo_workspaces.types.agentic_persona_configuration_error_list
 
         out["errors"] = (
-            capo_workspaces.types.agentic_persona_configuration_error_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_persona_configuration_error_list._deserialize_aws_json_1_1(
                 data["Errors"]
             )
         )
@@ -43,13 +43,13 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetAgenticPersonaConfigurationR
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchGetAgenticPersonaConfigurationResult:
+def _deserialize_cbor(data: dict) -> BatchGetAgenticPersonaConfigurationResult:
     out: BatchGetAgenticPersonaConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("AgenticPersonaConfigurations") is not None:
         import capo_workspaces.types.agentic_persona_configuration_list
 
         out["agentic_persona_configurations"] = (
-            capo_workspaces.types.agentic_persona_configuration_list.deserialize_cbor(
+            capo_workspaces.types.agentic_persona_configuration_list._deserialize_cbor(
                 data["AgenticPersonaConfigurations"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_cbor(data: dict) -> BatchGetAgenticPersonaConfigurationResult:
         import capo_workspaces.types.agentic_persona_configuration_error_list
 
         out["errors"] = (
-            capo_workspaces.types.agentic_persona_configuration_error_list.deserialize_cbor(
+            capo_workspaces.types.agentic_persona_configuration_error_list._deserialize_cbor(
                 data["Errors"]
             )
         )

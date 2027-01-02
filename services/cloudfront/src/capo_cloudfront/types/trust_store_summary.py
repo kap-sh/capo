@@ -33,7 +33,7 @@ class TrustStoreSummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> TrustStoreSummary:
+def _deserialize_xml(el: Element) -> TrustStoreSummary:
     out: TrustStoreSummary = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -54,7 +54,7 @@ def deserialize_xml(el: Element) -> TrustStoreSummary:
     if child_status is not None:
         import capo_cloudfront.types.trust_store_status
 
-        out["status"] = capo_cloudfront.types.trust_store_status.deserialize_xml(
+        out["status"] = capo_cloudfront.types.trust_store_status._deserialize_xml(
             child_status
         )
     else:
@@ -74,7 +74,7 @@ def deserialize_xml(el: Element) -> TrustStoreSummary:
     if child_last_modified_time is not None:
         import capo_cloudfront.types.timestamp
 
-        out["last_modified_time"] = capo_cloudfront.types.timestamp.deserialize_xml(
+        out["last_modified_time"] = capo_cloudfront.types.timestamp._deserialize_xml(
             child_last_modified_time
         )
     else:

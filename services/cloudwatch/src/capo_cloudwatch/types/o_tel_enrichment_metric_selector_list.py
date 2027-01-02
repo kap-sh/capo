@@ -13,20 +13,20 @@ OTelEnrichmentMetricSelectorList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OTelEnrichmentMetricSelectorList) -> list:
+def _serialize_aws_json_1_0(value: OTelEnrichmentMetricSelectorList) -> list:
     import capo_cloudwatch.types.o_tel_enrichment_metric_selector
 
     out: list = []
     for item in value:
         out.append(
-            capo_cloudwatch.types.o_tel_enrichment_metric_selector.serialize_aws_json_1_0(
+            capo_cloudwatch.types.o_tel_enrichment_metric_selector._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> OTelEnrichmentMetricSelectorList:
+def _deserialize_aws_json_1_0(data: list) -> OTelEnrichmentMetricSelectorList:
     import capo_cloudwatch.types.o_tel_enrichment_metric_selector
 
     out: OTelEnrichmentMetricSelectorList = []
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: list) -> OTelEnrichmentMetricSelectorList:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch.types.o_tel_enrichment_metric_selector.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.o_tel_enrichment_metric_selector._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: list) -> OTelEnrichmentMetricSelectorList:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: OTelEnrichmentMetricSelectorList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_cloudwatch.types.o_tel_enrichment_metric_selector
@@ -51,25 +51,25 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_cloudwatch.types.o_tel_enrichment_metric_selector.serialize_query(
+        capo_cloudwatch.types.o_tel_enrichment_metric_selector._serialize_query(
             item, pairs, f"{prefix}.member.{n}"
         )
 
 
-def deserialize_query(el: Element) -> OTelEnrichmentMetricSelectorList:
+def _deserialize_query(el: Element) -> OTelEnrichmentMetricSelectorList:
     import capo_cloudwatch.types.o_tel_enrichment_metric_selector
 
     out: OTelEnrichmentMetricSelectorList = []
     for child in el.findall("member"):
         out.append(
-            capo_cloudwatch.types.o_tel_enrichment_metric_selector.deserialize_query(
+            capo_cloudwatch.types.o_tel_enrichment_metric_selector._deserialize_query(
                 child
             )
         )
     return out
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: OTelEnrichmentMetricSelectorList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_cloudwatch.types.o_tel_enrichment_metric_selector
@@ -78,12 +78,12 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_cloudwatch.types.o_tel_enrichment_metric_selector.serialize_query(
+        capo_cloudwatch.types.o_tel_enrichment_metric_selector._serialize_query(
             item, pairs, f"{prefix}.{n}"
         )
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> OTelEnrichmentMetricSelectorList:
     import capo_cloudwatch.types.o_tel_enrichment_metric_selector
@@ -91,7 +91,7 @@ def deserialize_query_flat(
     out: OTelEnrichmentMetricSelectorList = []
     for child in parent.findall(tag):
         out.append(
-            capo_cloudwatch.types.o_tel_enrichment_metric_selector.deserialize_query(
+            capo_cloudwatch.types.o_tel_enrichment_metric_selector._deserialize_query(
                 child
             )
         )
@@ -99,18 +99,18 @@ def deserialize_query_flat(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OTelEnrichmentMetricSelectorList) -> list:
+def _serialize_cbor(value: OTelEnrichmentMetricSelectorList) -> list:
     import capo_cloudwatch.types.o_tel_enrichment_metric_selector
 
     out: list = []
     for item in value:
         out.append(
-            capo_cloudwatch.types.o_tel_enrichment_metric_selector.serialize_cbor(item)
+            capo_cloudwatch.types.o_tel_enrichment_metric_selector._serialize_cbor(item)
         )
     return out
 
 
-def deserialize_cbor(data: list) -> OTelEnrichmentMetricSelectorList:
+def _deserialize_cbor(data: list) -> OTelEnrichmentMetricSelectorList:
     import capo_cloudwatch.types.o_tel_enrichment_metric_selector
 
     out: OTelEnrichmentMetricSelectorList = []
@@ -118,7 +118,7 @@ def deserialize_cbor(data: list) -> OTelEnrichmentMetricSelectorList:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch.types.o_tel_enrichment_metric_selector.deserialize_cbor(
+            capo_cloudwatch.types.o_tel_enrichment_metric_selector._deserialize_cbor(
                 item
             )
         )

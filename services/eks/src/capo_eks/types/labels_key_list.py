@@ -9,5 +9,5 @@ labelsKeyList: TypeAlias = list["capo_eks.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: labelsKeyList) -> list:
+def _serialize_json(value: labelsKeyList) -> list:
     return list(value)

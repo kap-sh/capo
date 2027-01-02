@@ -11,18 +11,18 @@ CostCategoryRulesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CostCategoryRulesList) -> list:
+def _serialize_aws_json_1_1(value: CostCategoryRulesList) -> list:
     import capo_cost_explorer.types.cost_category_rule
 
     out: list = []
     for item in value:
         out.append(
-            capo_cost_explorer.types.cost_category_rule.serialize_aws_json_1_1(item)
+            capo_cost_explorer.types.cost_category_rule._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> CostCategoryRulesList:
+def _deserialize_aws_json_1_1(data: list) -> CostCategoryRulesList:
     import capo_cost_explorer.types.cost_category_rule
 
     out: CostCategoryRulesList = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> CostCategoryRulesList:
         if item is None:
             continue
         out.append(
-            capo_cost_explorer.types.cost_category_rule.deserialize_aws_json_1_1(item)
+            capo_cost_explorer.types.cost_category_rule._deserialize_aws_json_1_1(item)
         )
     return out

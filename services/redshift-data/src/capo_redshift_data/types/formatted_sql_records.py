@@ -11,7 +11,7 @@ FormattedSqlRecords: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FormattedSqlRecords:
+def _deserialize_aws_json_1_1(data: list) -> FormattedSqlRecords:
     import capo_redshift_data.types.query_records
 
     out: FormattedSqlRecords = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> FormattedSqlRecords:
         if item is None:
             continue
         out.append(
-            capo_redshift_data.types.query_records.deserialize_aws_json_1_1(item)
+            capo_redshift_data.types.query_records._deserialize_aws_json_1_1(item)
         )
     return out

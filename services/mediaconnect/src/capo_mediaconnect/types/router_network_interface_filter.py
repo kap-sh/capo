@@ -33,7 +33,7 @@ RouterNetworkInterfaceFilter: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouterNetworkInterfaceFilter) -> dict:
+def _serialize_json(value: RouterNetworkInterfaceFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RouterNetworkInterfaceFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -42,7 +42,7 @@ def serialize_json(value: RouterNetworkInterfaceFilter) -> dict:
         import capo_mediaconnect.types.string_list
 
         return {
-            "regionNames": capo_mediaconnect.types.string_list.serialize_json(
+            "regionNames": capo_mediaconnect.types.string_list._serialize_json(
                 value["RegionNames"]
             )
         }
@@ -50,7 +50,7 @@ def serialize_json(value: RouterNetworkInterfaceFilter) -> dict:
         import capo_mediaconnect.types.router_network_interface_type_list
 
         return {
-            "networkInterfaceTypes": capo_mediaconnect.types.router_network_interface_type_list.serialize_json(
+            "networkInterfaceTypes": capo_mediaconnect.types.router_network_interface_type_list._serialize_json(
                 value["NetworkInterfaceTypes"]
             )
         }
@@ -58,7 +58,7 @@ def serialize_json(value: RouterNetworkInterfaceFilter) -> dict:
         import capo_mediaconnect.types.string_list
 
         return {
-            "nameContains": capo_mediaconnect.types.string_list.serialize_json(
+            "nameContains": capo_mediaconnect.types.string_list._serialize_json(
                 value["NameContains"]
             )
         }

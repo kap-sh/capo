@@ -11,29 +11,30 @@ ScenarioKnownInputsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScenarioKnownInputsList) -> list:
+def _serialize_json(value: ScenarioKnownInputsList) -> list:
     import capo_connect.types.scenario_known_input
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.scenario_known_input.serialize_json(item))
+        out.append(capo_connect.types.scenario_known_input._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ScenarioKnownInputsList:
+def _deserialize_json(data: list) -> ScenarioKnownInputsList:
     import capo_connect.types.scenario_known_input
 
     out: ScenarioKnownInputsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.scenario_known_input.deserialize_json(item))
+        out.append(capo_connect.types.scenario_known_input._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: ScenarioKnownInputsList) -> list[Any]:
+def _redact_sensitive(value: ScenarioKnownInputsList) -> list[Any]:
     import capo_connect.types.scenario_known_input
 
     return [
-        capo_connect.types.scenario_known_input.redact_sensitive(item) for item in value
+        capo_connect.types.scenario_known_input._redact_sensitive(item)
+        for item in value
     ]

@@ -19,7 +19,7 @@ class GetCurationPolicyRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetCurationPolicyRequest) -> dict:
+def _serialize_cbor(value: GetCurationPolicyRequest) -> dict:
     out: dict = {}
     out["curationPolicyId"] = value["curation_policy_id"]
     if "version" in value:

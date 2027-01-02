@@ -9,9 +9,9 @@ VpcConnectionSubnetIdList: TypeAlias = list["capo_datazone.types.subnet_id.Subne
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcConnectionSubnetIdList) -> list:
+def _serialize_json(value: VpcConnectionSubnetIdList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> VpcConnectionSubnetIdList:
+def _deserialize_json(data: list) -> VpcConnectionSubnetIdList:
     return [item for item in data if item is not None]

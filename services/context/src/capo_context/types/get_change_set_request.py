@@ -19,7 +19,7 @@ class GetChangeSetRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetChangeSetRequest) -> dict:
+def _serialize_cbor(value: GetChangeSetRequest) -> dict:
     out: dict = {}
     out["changeSetId"] = value["change_set_id"]
     out["agentContextId"] = value["agent_context_id"]

@@ -19,27 +19,27 @@ class DatasetInputConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatasetInputConfig) -> dict:
+def _serialize_json(value: DatasetInputConfig) -> dict:
     out: dict = {}
     import capo_cleanroomsml.types.dataset_schema_list
 
-    out["schema"] = capo_cleanroomsml.types.dataset_schema_list.serialize_json(
+    out["schema"] = capo_cleanroomsml.types.dataset_schema_list._serialize_json(
         value["schema"]
     )
     import capo_cleanroomsml.types.data_source
 
-    out["dataSource"] = capo_cleanroomsml.types.data_source.serialize_json(
+    out["dataSource"] = capo_cleanroomsml.types.data_source._serialize_json(
         value["data_source"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> DatasetInputConfig:
+def _deserialize_json(data: dict) -> DatasetInputConfig:
     out: DatasetInputConfig = {}  # type: ignore[typeddict-item]
     if data.get("schema") is not None:
         import capo_cleanroomsml.types.dataset_schema_list
 
-        out["schema"] = capo_cleanroomsml.types.dataset_schema_list.deserialize_json(
+        out["schema"] = capo_cleanroomsml.types.dataset_schema_list._deserialize_json(
             data["schema"]
         )
     else:
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> DatasetInputConfig:
     if data.get("dataSource") is not None:
         import capo_cleanroomsml.types.data_source
 
-        out["data_source"] = capo_cleanroomsml.types.data_source.deserialize_json(
+        out["data_source"] = capo_cleanroomsml.types.data_source._deserialize_json(
             data["dataSource"]
         )
     else:

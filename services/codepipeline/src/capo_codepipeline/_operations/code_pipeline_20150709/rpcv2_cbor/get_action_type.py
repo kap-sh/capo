@@ -30,11 +30,11 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ActionTypeNotFoundException":
-            raise capo_codepipeline.errors.action_type_not_found_exception.ActionTypeNotFoundException.from_cbor(
+            raise capo_codepipeline.errors.action_type_not_found_exception.ActionTypeNotFoundException._from_cbor(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_codepipeline.errors.validation_exception.ValidationException.from_cbor(
+            raise capo_codepipeline.errors.validation_exception.ValidationException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -45,7 +45,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codepipeline.types.get_action_type_output.GetActionTypeOutput:
     out: capo_codepipeline.types.get_action_type_output.GetActionTypeOutput = (
-        capo_codepipeline.types.get_action_type_output.deserialize_cbor(
+        capo_codepipeline.types.get_action_type_output._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -56,7 +56,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codepipeline.types.get_action_type_output.GetActionTypeOutput:
     out: capo_codepipeline.types.get_action_type_output.GetActionTypeOutput = (
-        capo_codepipeline.types.get_action_type_output.deserialize_cbor(
+        capo_codepipeline.types.get_action_type_output._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -112,7 +112,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codepipeline.types.get_action_type_input.serialize_cbor(input_)
+        capo_codepipeline.types.get_action_type_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

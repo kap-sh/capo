@@ -57,14 +57,14 @@ class EndpointProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EndpointProperties:
+def _deserialize_aws_json_1_1(data: dict) -> EndpointProperties:
     out: EndpointProperties = {}  # type: ignore[typeddict-item]
     if data.get("EndpointArn") is not None:
         out["endpoint_arn"] = data["EndpointArn"]
     if data.get("Status") is not None:
         import capo_comprehend.types.endpoint_status
 
-        out["status"] = capo_comprehend.types.endpoint_status.deserialize_aws_json_1_1(
+        out["status"] = capo_comprehend.types.endpoint_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("Message") is not None:
@@ -80,14 +80,16 @@ def deserialize_aws_json_1_1(data: dict) -> EndpointProperties:
     if data.get("CreationTime") is not None:
         import capo_comprehend.types.timestamp
 
-        out["creation_time"] = capo_comprehend.types.timestamp.deserialize_aws_json_1_1(
-            data["CreationTime"]
+        out["creation_time"] = (
+            capo_comprehend.types.timestamp._deserialize_aws_json_1_1(
+                data["CreationTime"]
+            )
         )
     if data.get("LastModifiedTime") is not None:
         import capo_comprehend.types.timestamp
 
         out["last_modified_time"] = (
-            capo_comprehend.types.timestamp.deserialize_aws_json_1_1(
+            capo_comprehend.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -101,14 +103,14 @@ def deserialize_aws_json_1_1(data: dict) -> EndpointProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EndpointProperties:
+def _deserialize_cbor(data: dict) -> EndpointProperties:
     out: EndpointProperties = {}  # type: ignore[typeddict-item]
     if data.get("EndpointArn") is not None:
         out["endpoint_arn"] = data["EndpointArn"]
     if data.get("Status") is not None:
         import capo_comprehend.types.endpoint_status
 
-        out["status"] = capo_comprehend.types.endpoint_status.deserialize_cbor(
+        out["status"] = capo_comprehend.types.endpoint_status._deserialize_cbor(
             data["Status"]
         )
     if data.get("Message") is not None:
@@ -124,13 +126,13 @@ def deserialize_cbor(data: dict) -> EndpointProperties:
     if data.get("CreationTime") is not None:
         import capo_comprehend.types.timestamp
 
-        out["creation_time"] = capo_comprehend.types.timestamp.deserialize_cbor(
+        out["creation_time"] = capo_comprehend.types.timestamp._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_comprehend.types.timestamp
 
-        out["last_modified_time"] = capo_comprehend.types.timestamp.deserialize_cbor(
+        out["last_modified_time"] = capo_comprehend.types.timestamp._deserialize_cbor(
             data["LastModifiedTime"]
         )
     if data.get("DataAccessRoleArn") is not None:

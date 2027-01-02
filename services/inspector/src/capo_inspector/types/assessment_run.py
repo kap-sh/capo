@@ -58,7 +58,7 @@ class AssessmentRun(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssessmentRun:
+def _deserialize_aws_json_1_1(data: dict) -> AssessmentRun:
     out: AssessmentRun = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssessmentRun:
         import capo_inspector.types.assessment_run_state
 
         out["state"] = (
-            capo_inspector.types.assessment_run_state.deserialize_aws_json_1_1(
+            capo_inspector.types.assessment_run_state._deserialize_aws_json_1_1(
                 data["state"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssessmentRun:
         import capo_inspector.types.assessment_rules_package_arn_list
 
         out["rules_package_arns"] = (
-            capo_inspector.types.assessment_rules_package_arn_list.deserialize_aws_json_1_1(
+            capo_inspector.types.assessment_rules_package_arn_list._deserialize_aws_json_1_1(
                 data["rulesPackageArns"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssessmentRun:
         import capo_inspector.types.user_attribute_list
 
         out["user_attributes_for_findings"] = (
-            capo_inspector.types.user_attribute_list.deserialize_aws_json_1_1(
+            capo_inspector.types.user_attribute_list._deserialize_aws_json_1_1(
                 data["userAttributesForFindings"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssessmentRun:
     if data.get("createdAt") is not None:
         import capo_inspector.types.timestamp
 
-        out["created_at"] = capo_inspector.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_inspector.types.timestamp._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     else:
@@ -123,20 +123,20 @@ def deserialize_aws_json_1_1(data: dict) -> AssessmentRun:
     if data.get("startedAt") is not None:
         import capo_inspector.types.timestamp
 
-        out["started_at"] = capo_inspector.types.timestamp.deserialize_aws_json_1_1(
+        out["started_at"] = capo_inspector.types.timestamp._deserialize_aws_json_1_1(
             data["startedAt"]
         )
     if data.get("completedAt") is not None:
         import capo_inspector.types.timestamp
 
-        out["completed_at"] = capo_inspector.types.timestamp.deserialize_aws_json_1_1(
+        out["completed_at"] = capo_inspector.types.timestamp._deserialize_aws_json_1_1(
             data["completedAt"]
         )
     if data.get("stateChangedAt") is not None:
         import capo_inspector.types.timestamp
 
         out["state_changed_at"] = (
-            capo_inspector.types.timestamp.deserialize_aws_json_1_1(
+            capo_inspector.types.timestamp._deserialize_aws_json_1_1(
                 data["stateChangedAt"]
             )
         )
@@ -154,7 +154,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssessmentRun:
         import capo_inspector.types.assessment_run_state_change_list
 
         out["state_changes"] = (
-            capo_inspector.types.assessment_run_state_change_list.deserialize_aws_json_1_1(
+            capo_inspector.types.assessment_run_state_change_list._deserialize_aws_json_1_1(
                 data["stateChanges"]
             )
         )
@@ -164,7 +164,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssessmentRun:
         import capo_inspector.types.assessment_run_notification_list
 
         out["notifications"] = (
-            capo_inspector.types.assessment_run_notification_list.deserialize_aws_json_1_1(
+            capo_inspector.types.assessment_run_notification_list._deserialize_aws_json_1_1(
                 data["notifications"]
             )
         )
@@ -174,7 +174,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssessmentRun:
         import capo_inspector.types.assessment_run_finding_counts
 
         out["finding_counts"] = (
-            capo_inspector.types.assessment_run_finding_counts.deserialize_aws_json_1_1(
+            capo_inspector.types.assessment_run_finding_counts._deserialize_aws_json_1_1(
                 data["findingCounts"]
             )
         )

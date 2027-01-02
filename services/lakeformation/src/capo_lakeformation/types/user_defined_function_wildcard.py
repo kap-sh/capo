@@ -8,11 +8,11 @@ class UserDefinedFunctionWildcard(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserDefinedFunctionWildcard) -> dict:
+def _serialize_json(value: UserDefinedFunctionWildcard) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> UserDefinedFunctionWildcard:
+def _deserialize_json(data: dict) -> UserDefinedFunctionWildcard:
     out: UserDefinedFunctionWildcard = {}  # type: ignore[typeddict-item]
     return out

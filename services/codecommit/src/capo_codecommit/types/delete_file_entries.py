@@ -11,10 +11,12 @@ DeleteFileEntries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteFileEntries) -> list:
+def _serialize_aws_json_1_1(value: DeleteFileEntries) -> list:
     import capo_codecommit.types.delete_file_entry
 
     out: list = []
     for item in value:
-        out.append(capo_codecommit.types.delete_file_entry.serialize_aws_json_1_1(item))
+        out.append(
+            capo_codecommit.types.delete_file_entry._serialize_aws_json_1_1(item)
+        )
     return out

@@ -6,9 +6,9 @@ ControlConditionType: TypeAlias = Literal["CLOUDWATCH",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlConditionType) -> str:
+def _serialize_json(value: ControlConditionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ControlConditionType:
+def _deserialize_json(data: str) -> ControlConditionType:
     return cast(ControlConditionType, data)

@@ -16,25 +16,25 @@ class MLMemberAbilities(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MLMemberAbilities) -> dict:
+def _serialize_json(value: MLMemberAbilities) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.custom_ml_member_abilities
 
     out["customMLMemberAbilities"] = (
-        capo_cleanrooms.types.custom_ml_member_abilities.serialize_json(
+        capo_cleanrooms.types.custom_ml_member_abilities._serialize_json(
             value["custom_ml_member_abilities"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> MLMemberAbilities:
+def _deserialize_json(data: dict) -> MLMemberAbilities:
     out: MLMemberAbilities = {}  # type: ignore[typeddict-item]
     if data.get("customMLMemberAbilities") is not None:
         import capo_cleanrooms.types.custom_ml_member_abilities
 
         out["custom_ml_member_abilities"] = (
-            capo_cleanrooms.types.custom_ml_member_abilities.deserialize_json(
+            capo_cleanrooms.types.custom_ml_member_abilities._deserialize_json(
                 data["customMLMemberAbilities"]
             )
         )

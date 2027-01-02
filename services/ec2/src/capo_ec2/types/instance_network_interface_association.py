@@ -24,7 +24,7 @@ class InstanceNetworkInterfaceAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceNetworkInterfaceAssociation:
+def _deserialize_ec2_query(el: Element) -> InstanceNetworkInterfaceAssociation:
     out: InstanceNetworkInterfaceAssociation = {}  # type: ignore[typeddict-item]
     child_carrier_ip = el.find("carrierIp")
     if child_carrier_ip is not None:

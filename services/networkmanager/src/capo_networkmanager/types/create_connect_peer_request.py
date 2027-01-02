@@ -36,7 +36,7 @@ class CreateConnectPeerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConnectPeerRequest) -> dict:
+def _serialize_json(value: CreateConnectPeerRequest) -> dict:
     out: dict = {}
     out["ConnectAttachmentId"] = value["connect_attachment_id"]
     if "core_network_address" in value:
@@ -45,21 +45,21 @@ def serialize_json(value: CreateConnectPeerRequest) -> dict:
     if "bgp_options" in value:
         import capo_networkmanager.types.bgp_options
 
-        out["BgpOptions"] = capo_networkmanager.types.bgp_options.serialize_json(
+        out["BgpOptions"] = capo_networkmanager.types.bgp_options._serialize_json(
             value["bgp_options"]
         )
     if "inside_cidr_blocks" in value:
         import capo_networkmanager.types.constrained_string_list
 
         out["InsideCidrBlocks"] = (
-            capo_networkmanager.types.constrained_string_list.serialize_json(
+            capo_networkmanager.types.constrained_string_list._serialize_json(
                 value["inside_cidr_blocks"]
             )
         )
     if "tags" in value:
         import capo_networkmanager.types.tag_list
 
-        out["Tags"] = capo_networkmanager.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_networkmanager.types.tag_list._serialize_json(value["tags"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     if "subnet_arn" in value:

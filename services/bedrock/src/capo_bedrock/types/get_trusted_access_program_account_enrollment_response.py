@@ -17,13 +17,13 @@ class GetTrustedAccessProgramAccountEnrollmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTrustedAccessProgramAccountEnrollmentResponse:
+def _deserialize_json(data: dict) -> GetTrustedAccessProgramAccountEnrollmentResponse:
     out: GetTrustedAccessProgramAccountEnrollmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("optIn") is not None:
         import capo_bedrock.types.trusted_access_program_opt_in
 
         out["opt_in"] = (
-            capo_bedrock.types.trusted_access_program_opt_in.deserialize_json(
+            capo_bedrock.types.trusted_access_program_opt_in._deserialize_json(
                 data["optIn"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> GetTrustedAccessProgramAccountEnrollmentResp
     if data.get("updatedAt") is not None:
         import capo_bedrock.types.timestamp
 
-        out["updated_at"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     return out

@@ -44,7 +44,7 @@ class ResourceShare(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceShare:
+def _deserialize_json(data: dict) -> ResourceShare:
     out: ResourceShare = {}  # type: ignore[typeddict-item]
     if data.get("resourceShareArn") is not None:
         out["resource_share_arn"] = data["resourceShareArn"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> ResourceShare:
     if data.get("status") is not None:
         import capo_ram.types.resource_share_status
 
-        out["status"] = capo_ram.types.resource_share_status.deserialize_json(
+        out["status"] = capo_ram.types.resource_share_status._deserialize_json(
             data["status"]
         )
     if data.get("statusMessage") is not None:
@@ -65,30 +65,32 @@ def deserialize_json(data: dict) -> ResourceShare:
     if data.get("tags") is not None:
         import capo_ram.types.tag_list
 
-        out["tags"] = capo_ram.types.tag_list.deserialize_json(data["tags"])
+        out["tags"] = capo_ram.types.tag_list._deserialize_json(data["tags"])
     if data.get("creationTime") is not None:
         import capo_ram.types.date_time
 
-        out["creation_time"] = capo_ram.types.date_time.deserialize_json(
+        out["creation_time"] = capo_ram.types.date_time._deserialize_json(
             data["creationTime"]
         )
     if data.get("lastUpdatedTime") is not None:
         import capo_ram.types.date_time
 
-        out["last_updated_time"] = capo_ram.types.date_time.deserialize_json(
+        out["last_updated_time"] = capo_ram.types.date_time._deserialize_json(
             data["lastUpdatedTime"]
         )
     if data.get("featureSet") is not None:
         import capo_ram.types.resource_share_feature_set
 
-        out["feature_set"] = capo_ram.types.resource_share_feature_set.deserialize_json(
-            data["featureSet"]
+        out["feature_set"] = (
+            capo_ram.types.resource_share_feature_set._deserialize_json(
+                data["featureSet"]
+            )
         )
     if data.get("resourceShareConfiguration") is not None:
         import capo_ram.types.resource_share_configuration
 
         out["resource_share_configuration"] = (
-            capo_ram.types.resource_share_configuration.deserialize_json(
+            capo_ram.types.resource_share_configuration._deserialize_json(
                 data["resourceShareConfiguration"]
             )
         )

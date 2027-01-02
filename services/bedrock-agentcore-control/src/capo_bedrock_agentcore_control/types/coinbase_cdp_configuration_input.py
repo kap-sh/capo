@@ -38,7 +38,7 @@ class CoinbaseCdpConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoinbaseCdpConfigurationInput) -> dict:
+def _serialize_json(value: CoinbaseCdpConfigurationInput) -> dict:
     out: dict = {}
     out["apiKeyId"] = value["api_key_id"]
     out["apiKeySecret"] = value.get("api_key_secret", "")
@@ -46,7 +46,7 @@ def serialize_json(value: CoinbaseCdpConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.secret_source_type
 
         out["apiKeySecretSource"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.serialize_json(
+            capo_bedrock_agentcore_control.types.secret_source_type._serialize_json(
                 value["api_key_secret_source"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(value: CoinbaseCdpConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.secret_reference
 
         out["apiKeySecretConfig"] = (
-            capo_bedrock_agentcore_control.types.secret_reference.serialize_json(
+            capo_bedrock_agentcore_control.types.secret_reference._serialize_json(
                 value["api_key_secret_config"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_json(value: CoinbaseCdpConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.secret_source_type
 
         out["walletSecretSource"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.serialize_json(
+            capo_bedrock_agentcore_control.types.secret_source_type._serialize_json(
                 value["wallet_secret_source"]
             )
         )
@@ -71,14 +71,14 @@ def serialize_json(value: CoinbaseCdpConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.secret_reference
 
         out["walletSecretConfig"] = (
-            capo_bedrock_agentcore_control.types.secret_reference.serialize_json(
+            capo_bedrock_agentcore_control.types.secret_reference._serialize_json(
                 value["wallet_secret_config"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CoinbaseCdpConfigurationInput) -> dict[str, Any]:
+def _redact_sensitive(value: CoinbaseCdpConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_key_secret" in value:
         out["api_key_secret"] = "*** Sensitive Data Redacted ***"

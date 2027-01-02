@@ -48,7 +48,7 @@ class UpdateFleetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFleetRequest) -> dict:
+def _serialize_json(value: UpdateFleetRequest) -> dict:
     out: dict = {}
     if "display_name" in value:
         out["displayName"] = value["display_name"]
@@ -63,21 +63,21 @@ def serialize_json(value: UpdateFleetRequest) -> dict:
     if "configuration" in value:
         import capo_deadline.types.fleet_configuration
 
-        out["configuration"] = capo_deadline.types.fleet_configuration.serialize_json(
+        out["configuration"] = capo_deadline.types.fleet_configuration._serialize_json(
             value["configuration"]
         )
     if "host_configuration" in value:
         import capo_deadline.types.host_configuration
 
         out["hostConfiguration"] = (
-            capo_deadline.types.host_configuration.serialize_json(
+            capo_deadline.types.host_configuration._serialize_json(
                 value["host_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateFleetRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateFleetRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -85,7 +85,7 @@ def redact_sensitive(value: UpdateFleetRequest) -> dict[str, Any]:
         import capo_deadline.types.host_configuration
 
         out["host_configuration"] = (
-            capo_deadline.types.host_configuration.redact_sensitive(
+            capo_deadline.types.host_configuration._redact_sensitive(
                 value["host_configuration"]
             )
         )

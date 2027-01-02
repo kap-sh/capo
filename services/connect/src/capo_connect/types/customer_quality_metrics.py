@@ -16,12 +16,12 @@ class CustomerQualityMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CustomerQualityMetrics:
+def _deserialize_json(data: dict) -> CustomerQualityMetrics:
     out: CustomerQualityMetrics = {}  # type: ignore[typeddict-item]
     if data.get("Audio") is not None:
         import capo_connect.types.audio_quality_metrics_info
 
-        out["audio"] = capo_connect.types.audio_quality_metrics_info.deserialize_json(
+        out["audio"] = capo_connect.types.audio_quality_metrics_info._deserialize_json(
             data["Audio"]
         )
     return out

@@ -37,7 +37,7 @@ class PutIntelligenceConfigurationOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PutIntelligenceConfigurationOutput:
+def _deserialize_cbor(data: dict) -> PutIntelligenceConfigurationOutput:
     out: PutIntelligenceConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -51,7 +51,7 @@ def deserialize_cbor(data: dict) -> PutIntelligenceConfigurationOutput:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["updatedAt"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_cbor(data: dict) -> PutIntelligenceConfigurationOutput:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["createdAt"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_cbor(data: dict) -> PutIntelligenceConfigurationOutput:
         import capo_cloudwatchomni.types.intelligence_notification_target_list
 
         out["notification_targets"] = (
-            capo_cloudwatchomni.types.intelligence_notification_target_list.deserialize_cbor(
+            capo_cloudwatchomni.types.intelligence_notification_target_list._deserialize_cbor(
                 data["notificationTargets"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_cbor(data: dict) -> PutIntelligenceConfigurationOutput:
         import capo_cloudwatchomni.types.auto_investigation_entry_list
 
         out["auto_investigations"] = (
-            capo_cloudwatchomni.types.auto_investigation_entry_list.deserialize_cbor(
+            capo_cloudwatchomni.types.auto_investigation_entry_list._deserialize_cbor(
                 data["autoInvestigations"]
             )
         )

@@ -17,18 +17,18 @@ class ListCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCondition) -> dict:
+def _serialize_json(value: ListCondition) -> dict:
     out: dict = {}
     if "target_list_type" in value:
         import capo_connect.types.target_list_type
 
-        out["TargetListType"] = capo_connect.types.target_list_type.serialize_json(
+        out["TargetListType"] = capo_connect.types.target_list_type._serialize_json(
             value["target_list_type"]
         )
     if "conditions" in value:
         import capo_connect.types.conditions
 
-        out["Conditions"] = capo_connect.types.conditions.serialize_json(
+        out["Conditions"] = capo_connect.types.conditions._serialize_json(
             value["conditions"]
         )
     return out

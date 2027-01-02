@@ -20,19 +20,19 @@ class PrincipalUser(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrincipalUser) -> dict:
+def _serialize_json(value: PrincipalUser) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]
     import capo_qbusiness.types.read_access_type
 
-    out["access"] = capo_qbusiness.types.read_access_type.serialize_json(
+    out["access"] = capo_qbusiness.types.read_access_type._serialize_json(
         value["access"]
     )
     if "membership_type" in value:
         import capo_qbusiness.types.membership_type
 
-        out["membershipType"] = capo_qbusiness.types.membership_type.serialize_json(
+        out["membershipType"] = capo_qbusiness.types.membership_type._serialize_json(
             value["membership_type"]
         )
     return out

@@ -23,7 +23,7 @@ class ModuleInfo(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ModuleInfo:
+def _deserialize_query(el: Element) -> ModuleInfo:
     out: ModuleInfo = {}  # type: ignore[typeddict-item]
     child_type_hierarchy = el.find("TypeHierarchy")
     if child_type_hierarchy is not None:

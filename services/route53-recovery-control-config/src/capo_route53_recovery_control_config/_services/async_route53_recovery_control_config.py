@@ -196,7 +196,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[
             AsyncRoute53RecoveryControlConfigClientConfig
@@ -290,7 +290,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCluster")
         )
         input_: capo_route53_recovery_control_config.types.create_cluster_request.CreateClusterRequest = {}
@@ -365,7 +365,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateControlPanel")
         )
         input_: capo_route53_recovery_control_config.types.create_control_panel_request.CreateControlPanelRequest = {}
@@ -440,7 +440,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRoutingControl")
         )
         input_: capo_route53_recovery_control_config.types.create_routing_control_request.CreateRoutingControlRequest = {}
@@ -510,7 +510,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSafetyRule")
         )
         input_: capo_route53_recovery_control_config.types.create_safety_rule_request.CreateSafetyRuleRequest = {}
@@ -570,7 +570,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCluster")
         )
         input_: capo_route53_recovery_control_config.types.delete_cluster_request.DeleteClusterRequest = {
@@ -623,7 +623,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteControlPanel")
         )
         input_: capo_route53_recovery_control_config.types.delete_control_panel_request.DeleteControlPanelRequest = {
@@ -676,7 +676,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRoutingControl")
         )
         input_: capo_route53_recovery_control_config.types.delete_routing_control_request.DeleteRoutingControlRequest = {
@@ -726,7 +726,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSafetyRule")
         )
         input_: capo_route53_recovery_control_config.types.delete_safety_rule_request.DeleteSafetyRuleRequest = {
@@ -779,7 +779,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCluster")
         )
         input_: capo_route53_recovery_control_config.types.describe_cluster_request.DescribeClusterRequest = {
@@ -938,7 +938,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeControlPanel")
         )
         input_: capo_route53_recovery_control_config.types.describe_control_panel_request.DescribeControlPanelRequest = {
@@ -1103,7 +1103,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRoutingControl")
         )
         input_: capo_route53_recovery_control_config.types.describe_routing_control_request.DescribeRoutingControlRequest = {
@@ -1264,7 +1264,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSafetyRule")
         )
         input_: capo_route53_recovery_control_config.types.describe_safety_rule_request.DescribeSafetyRuleRequest = {
@@ -1313,7 +1313,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_route53_recovery_control_config.types.get_resource_policy_request.GetResourcePolicyRequest = {
@@ -1371,7 +1371,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssociatedRoute53HealthChecks")
         )
         input_: capo_route53_recovery_control_config.types.list_associated_route53_health_checks_request.ListAssociatedRoute53HealthChecksRequest = {
@@ -1463,7 +1463,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListClusters")
         )
         input_: capo_route53_recovery_control_config.types.list_clusters_request.ListClustersRequest = {}
@@ -1555,7 +1555,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListControlPanels")
         )
         input_: capo_route53_recovery_control_config.types.list_control_panels_request.ListControlPanelsRequest = {}
@@ -1651,7 +1651,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRoutingControls")
         )
         input_: capo_route53_recovery_control_config.types.list_routing_controls_request.ListRoutingControlsRequest = {
@@ -1745,7 +1745,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSafetyRules")
         )
         input_: capo_route53_recovery_control_config.types.list_safety_rules_request.ListSafetyRulesRequest = {
@@ -1829,7 +1829,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_route53_recovery_control_config.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1883,7 +1883,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_route53_recovery_control_config.types.tag_resource_request.TagResourceRequest = {
@@ -1939,7 +1939,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_route53_recovery_control_config.types.untag_resource_request.UntagResourceRequest = {
@@ -2000,7 +2000,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCluster")
         )
         input_: capo_route53_recovery_control_config.types.update_cluster_request.UpdateClusterRequest = {}
@@ -2061,7 +2061,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateControlPanel")
         )
         input_: capo_route53_recovery_control_config.types.update_control_panel_request.UpdateControlPanelRequest = {}
@@ -2122,7 +2122,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRoutingControl")
         )
         input_: capo_route53_recovery_control_config.types.update_routing_control_request.UpdateRoutingControlRequest = {}
@@ -2180,7 +2180,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSafetyRule")
         )
         input_: capo_route53_recovery_control_config.types.update_safety_rule_request.UpdateSafetyRuleRequest = {}

@@ -8,6 +8,6 @@ class DeleteFunctionDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteFunctionDefinitionResponse:
+def _deserialize_json(data: dict) -> DeleteFunctionDefinitionResponse:
     out: DeleteFunctionDefinitionResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -79,7 +79,7 @@ class Session(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Session:
+def _deserialize_json(data: dict) -> Session:
     out: Session = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:
         out["application_id"] = data["applicationId"]
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> Session:
     if data.get("createdAt") is not None:
         import capo_emr_serverless.types.date
 
-        out["created_at"] = capo_emr_serverless.types.date.deserialize_json(
+        out["created_at"] = capo_emr_serverless.types.date._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> Session:
     if data.get("updatedAt") is not None:
         import capo_emr_serverless.types.date
 
-        out["updated_at"] = capo_emr_serverless.types.date.deserialize_json(
+        out["updated_at"] = capo_emr_serverless.types.date._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -138,26 +138,26 @@ def deserialize_json(data: dict) -> Session:
     if data.get("startedAt") is not None:
         import capo_emr_serverless.types.date
 
-        out["started_at"] = capo_emr_serverless.types.date.deserialize_json(
+        out["started_at"] = capo_emr_serverless.types.date._deserialize_json(
             data["startedAt"]
         )
     if data.get("endedAt") is not None:
         import capo_emr_serverless.types.date
 
-        out["ended_at"] = capo_emr_serverless.types.date.deserialize_json(
+        out["ended_at"] = capo_emr_serverless.types.date._deserialize_json(
             data["endedAt"]
         )
     if data.get("idleSince") is not None:
         import capo_emr_serverless.types.date
 
-        out["idle_since"] = capo_emr_serverless.types.date.deserialize_json(
+        out["idle_since"] = capo_emr_serverless.types.date._deserialize_json(
             data["idleSince"]
         )
     if data.get("configurationOverrides") is not None:
         import capo_emr_serverless.types.session_configuration_overrides
 
         out["configuration_overrides"] = (
-            capo_emr_serverless.types.session_configuration_overrides.deserialize_json(
+            capo_emr_serverless.types.session_configuration_overrides._deserialize_json(
                 data["configurationOverrides"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_json(data: dict) -> Session:
         import capo_emr_serverless.types.network_configuration
 
         out["network_configuration"] = (
-            capo_emr_serverless.types.network_configuration.deserialize_json(
+            capo_emr_serverless.types.network_configuration._deserialize_json(
                 data["networkConfiguration"]
             )
         )
@@ -174,12 +174,12 @@ def deserialize_json(data: dict) -> Session:
     if data.get("tags") is not None:
         import capo_emr_serverless.types.tag_map
 
-        out["tags"] = capo_emr_serverless.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_emr_serverless.types.tag_map._deserialize_json(data["tags"])
     if data.get("totalResourceUtilization") is not None:
         import capo_emr_serverless.types.total_resource_utilization
 
         out["total_resource_utilization"] = (
-            capo_emr_serverless.types.total_resource_utilization.deserialize_json(
+            capo_emr_serverless.types.total_resource_utilization._deserialize_json(
                 data["totalResourceUtilization"]
             )
         )
@@ -187,7 +187,7 @@ def deserialize_json(data: dict) -> Session:
         import capo_emr_serverless.types.resource_utilization
 
         out["billed_resource_utilization"] = (
-            capo_emr_serverless.types.resource_utilization.deserialize_json(
+            capo_emr_serverless.types.resource_utilization._deserialize_json(
                 data["billedResourceUtilization"]
             )
         )
@@ -196,13 +196,13 @@ def deserialize_json(data: dict) -> Session:
     return out
 
 
-def redact_sensitive(value: Session) -> dict[str, Any]:
+def _redact_sensitive(value: Session) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration_overrides" in value:
         import capo_emr_serverless.types.session_configuration_overrides
 
         out["configuration_overrides"] = (
-            capo_emr_serverless.types.session_configuration_overrides.redact_sensitive(
+            capo_emr_serverless.types.session_configuration_overrides._redact_sensitive(
                 value["configuration_overrides"]
             )
         )

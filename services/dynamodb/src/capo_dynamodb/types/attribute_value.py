@@ -76,7 +76,7 @@ AttributeValue: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AttributeValue) -> dict:
+def _serialize_aws_json_1_0(value: AttributeValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AttributeValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -89,7 +89,7 @@ def serialize_aws_json_1_0(value: AttributeValue) -> dict:
         import capo_dynamodb.types.binary_attribute_value
 
         return {
-            "B": capo_dynamodb.types.binary_attribute_value.serialize_aws_json_1_0(
+            "B": capo_dynamodb.types.binary_attribute_value._serialize_aws_json_1_0(
                 value["B"]
             )
         }
@@ -97,7 +97,7 @@ def serialize_aws_json_1_0(value: AttributeValue) -> dict:
         import capo_dynamodb.types.string_set_attribute_value
 
         return {
-            "SS": capo_dynamodb.types.string_set_attribute_value.serialize_aws_json_1_0(
+            "SS": capo_dynamodb.types.string_set_attribute_value._serialize_aws_json_1_0(
                 value["SS"]
             )
         }
@@ -105,7 +105,7 @@ def serialize_aws_json_1_0(value: AttributeValue) -> dict:
         import capo_dynamodb.types.number_set_attribute_value
 
         return {
-            "NS": capo_dynamodb.types.number_set_attribute_value.serialize_aws_json_1_0(
+            "NS": capo_dynamodb.types.number_set_attribute_value._serialize_aws_json_1_0(
                 value["NS"]
             )
         }
@@ -113,7 +113,7 @@ def serialize_aws_json_1_0(value: AttributeValue) -> dict:
         import capo_dynamodb.types.binary_set_attribute_value
 
         return {
-            "BS": capo_dynamodb.types.binary_set_attribute_value.serialize_aws_json_1_0(
+            "BS": capo_dynamodb.types.binary_set_attribute_value._serialize_aws_json_1_0(
                 value["BS"]
             )
         }
@@ -121,7 +121,7 @@ def serialize_aws_json_1_0(value: AttributeValue) -> dict:
         import capo_dynamodb.types.map_attribute_value
 
         return {
-            "M": capo_dynamodb.types.map_attribute_value.serialize_aws_json_1_0(
+            "M": capo_dynamodb.types.map_attribute_value._serialize_aws_json_1_0(
                 value["M"]
             )
         }
@@ -129,7 +129,7 @@ def serialize_aws_json_1_0(value: AttributeValue) -> dict:
         import capo_dynamodb.types.list_attribute_value
 
         return {
-            "L": capo_dynamodb.types.list_attribute_value.serialize_aws_json_1_0(
+            "L": capo_dynamodb.types.list_attribute_value._serialize_aws_json_1_0(
                 value["L"]
             )
         }
@@ -141,7 +141,7 @@ def serialize_aws_json_1_0(value: AttributeValue) -> dict:
         raise SerializationError("AttributeValue: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> AttributeValue:
+def _deserialize_aws_json_1_0(data: dict) -> AttributeValue:
     if data.get("S") is not None:
         return {"S": data["S"]}
     elif data.get("N") is not None:
@@ -150,7 +150,7 @@ def deserialize_aws_json_1_0(data: dict) -> AttributeValue:
         import capo_dynamodb.types.binary_attribute_value
 
         return {
-            "B": capo_dynamodb.types.binary_attribute_value.deserialize_aws_json_1_0(
+            "B": capo_dynamodb.types.binary_attribute_value._deserialize_aws_json_1_0(
                 data["B"]
             )
         }
@@ -158,7 +158,7 @@ def deserialize_aws_json_1_0(data: dict) -> AttributeValue:
         import capo_dynamodb.types.string_set_attribute_value
 
         return {
-            "SS": capo_dynamodb.types.string_set_attribute_value.deserialize_aws_json_1_0(
+            "SS": capo_dynamodb.types.string_set_attribute_value._deserialize_aws_json_1_0(
                 data["SS"]
             )
         }
@@ -166,7 +166,7 @@ def deserialize_aws_json_1_0(data: dict) -> AttributeValue:
         import capo_dynamodb.types.number_set_attribute_value
 
         return {
-            "NS": capo_dynamodb.types.number_set_attribute_value.deserialize_aws_json_1_0(
+            "NS": capo_dynamodb.types.number_set_attribute_value._deserialize_aws_json_1_0(
                 data["NS"]
             )
         }
@@ -174,7 +174,7 @@ def deserialize_aws_json_1_0(data: dict) -> AttributeValue:
         import capo_dynamodb.types.binary_set_attribute_value
 
         return {
-            "BS": capo_dynamodb.types.binary_set_attribute_value.deserialize_aws_json_1_0(
+            "BS": capo_dynamodb.types.binary_set_attribute_value._deserialize_aws_json_1_0(
                 data["BS"]
             )
         }
@@ -182,7 +182,7 @@ def deserialize_aws_json_1_0(data: dict) -> AttributeValue:
         import capo_dynamodb.types.map_attribute_value
 
         return {
-            "M": capo_dynamodb.types.map_attribute_value.deserialize_aws_json_1_0(
+            "M": capo_dynamodb.types.map_attribute_value._deserialize_aws_json_1_0(
                 data["M"]
             )
         }
@@ -190,7 +190,7 @@ def deserialize_aws_json_1_0(data: dict) -> AttributeValue:
         import capo_dynamodb.types.list_attribute_value
 
         return {
-            "L": capo_dynamodb.types.list_attribute_value.deserialize_aws_json_1_0(
+            "L": capo_dynamodb.types.list_attribute_value._deserialize_aws_json_1_0(
                 data["L"]
             )
         }

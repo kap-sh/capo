@@ -11,7 +11,7 @@ Blueprints: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Blueprints:
+def _deserialize_json(data: list) -> Blueprints:
     import capo_bedrock_data_automation.types.blueprint_summary
 
     out: Blueprints = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> Blueprints:
         if item is None:
             continue
         out.append(
-            capo_bedrock_data_automation.types.blueprint_summary.deserialize_json(item)
+            capo_bedrock_data_automation.types.blueprint_summary._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: Blueprints) -> list[Any]:
+def _redact_sensitive(value: Blueprints) -> list[Any]:
     import capo_bedrock_data_automation.types.blueprint_summary
 
     return [
-        capo_bedrock_data_automation.types.blueprint_summary.redact_sensitive(item)
+        capo_bedrock_data_automation.types.blueprint_summary._redact_sensitive(item)
         for item in value
     ]

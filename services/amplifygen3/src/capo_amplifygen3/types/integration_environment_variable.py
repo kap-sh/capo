@@ -28,7 +28,7 @@ class IntegrationEnvironmentVariable(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntegrationEnvironmentVariable:
+def _deserialize_json(data: dict) -> IntegrationEnvironmentVariable:
     out: IntegrationEnvironmentVariable = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -41,13 +41,15 @@ def deserialize_json(data: dict) -> IntegrationEnvironmentVariable:
     if data.get("Type") is not None:
         import capo_amplifygen3.types.environment_variable_type
 
-        out["type"] = capo_amplifygen3.types.environment_variable_type.deserialize_json(
-            data["Type"]
+        out["type"] = (
+            capo_amplifygen3.types.environment_variable_type._deserialize_json(
+                data["Type"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: IntegrationEnvironmentVariable) -> dict[str, Any]:
+def _redact_sensitive(value: IntegrationEnvironmentVariable) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

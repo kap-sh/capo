@@ -9,5 +9,5 @@ ClipFragmentSelectorType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClipFragmentSelectorType) -> str:
+def _serialize_json(value: ClipFragmentSelectorType) -> str:
     return value

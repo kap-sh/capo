@@ -16,7 +16,7 @@ class RuleReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleReference) -> dict:
+def _serialize_json(value: RuleReference) -> dict:
     out: dict = {}
     out["ruleIdentifier"] = value["rule_identifier"]
     return out

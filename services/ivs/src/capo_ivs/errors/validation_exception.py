@@ -34,7 +34,7 @@ class ValidationException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ValidationException_:
+def _deserialize_json(data: dict) -> ValidationException_:
     out: ValidationException_ = {}  # type: ignore[typeddict-item]
     if data.get("exceptionMessage") is not None:
         out["exception_message"] = data["exceptionMessage"]
@@ -64,10 +64,10 @@ class ValidationException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ValidationException":
-        out = deserialize_json(data)
+        out = _deserialize_json(data)
         if "Access-Control-Allow-Origin" in response.headers:
             out["access_control_allow_origin"] = response.headers[
                 "Access-Control-Allow-Origin"

@@ -13,6 +13,6 @@ class GetMulticastGroupSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMulticastGroupSessionRequest) -> dict:
+def _serialize_json(value: GetMulticastGroupSessionRequest) -> dict:
     out: dict = {}
     return out

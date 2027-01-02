@@ -45,7 +45,7 @@ class PutLaunchActionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutLaunchActionResponse:
+def _deserialize_json(data: dict) -> PutLaunchActionResponse:
     out: PutLaunchActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceId") is not None:
         out["resource_id"] = data["resourceId"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> PutLaunchActionResponse:
     if data.get("parameters") is not None:
         import capo_drs.types.launch_action_parameters
 
-        out["parameters"] = capo_drs.types.launch_action_parameters.deserialize_json(
+        out["parameters"] = capo_drs.types.launch_action_parameters._deserialize_json(
             data["parameters"]
         )
     if data.get("description") is not None:

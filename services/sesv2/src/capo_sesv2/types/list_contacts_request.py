@@ -28,12 +28,12 @@ class ListContactsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListContactsRequest) -> dict:
+def _serialize_json(value: ListContactsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_sesv2.types.list_contacts_filter
 
-        out["Filter"] = capo_sesv2.types.list_contacts_filter.serialize_json(
+        out["Filter"] = capo_sesv2.types.list_contacts_filter._serialize_json(
             value["filter"]
         )
     if "page_size" in value:
@@ -44,19 +44,19 @@ def serialize_json(value: ListContactsRequest) -> dict:
         import capo_sesv2.types.contact_attributes_to_get
 
         out["AttributesToGet"] = (
-            capo_sesv2.types.contact_attributes_to_get.serialize_json(
+            capo_sesv2.types.contact_attributes_to_get._serialize_json(
                 value["attributes_to_get"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ListContactsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ListContactsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filter" in value:
         import capo_sesv2.types.list_contacts_filter
 
-        out["filter"] = capo_sesv2.types.list_contacts_filter.redact_sensitive(
+        out["filter"] = capo_sesv2.types.list_contacts_filter._redact_sensitive(
             value["filter"]
         )
     return out

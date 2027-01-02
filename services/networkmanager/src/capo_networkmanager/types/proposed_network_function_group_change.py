@@ -24,12 +24,12 @@ class ProposedNetworkFunctionGroupChange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProposedNetworkFunctionGroupChange:
+def _deserialize_json(data: dict) -> ProposedNetworkFunctionGroupChange:
     out: ProposedNetworkFunctionGroupChange = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:
         import capo_networkmanager.types.tag_list
 
-        out["tags"] = capo_networkmanager.types.tag_list.deserialize_json(data["Tags"])
+        out["tags"] = capo_networkmanager.types.tag_list._deserialize_json(data["Tags"])
     if data.get("AttachmentPolicyRuleNumber") is not None:
         out["attachment_policy_rule_number"] = data["AttachmentPolicyRuleNumber"]
     if data.get("NetworkFunctionGroupName") is not None:

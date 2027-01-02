@@ -22,7 +22,7 @@ class SendMessageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SendMessageResponse:
+def _deserialize_json(data: dict) -> SendMessageResponse:
     out: SendMessageResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> SendMessageResponse:
         import capo_connectparticipant.types.message_processing_metadata
 
         out["message_metadata"] = (
-            capo_connectparticipant.types.message_processing_metadata.deserialize_json(
+            capo_connectparticipant.types.message_processing_metadata._deserialize_json(
                 data["MessageMetadata"]
             )
         )

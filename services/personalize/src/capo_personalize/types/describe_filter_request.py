@@ -14,7 +14,7 @@ class DescribeFilterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeFilterRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeFilterRequest) -> dict:
     out: dict = {}
     out["filterArn"] = value["filter_arn"]
     return out

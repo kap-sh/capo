@@ -21,7 +21,7 @@ class UpdateWhatsAppParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWhatsAppParameters) -> dict:
+def _serialize_json(value: UpdateWhatsAppParameters) -> dict:
     out: dict = {}
     if "whats_app_template_name" in value:
         out["whatsAppTemplateName"] = value["whats_app_template_name"]

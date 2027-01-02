@@ -31,7 +31,7 @@ class CreateEmailAddressRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEmailAddressRequest) -> dict:
+def _serialize_json(value: CreateEmailAddressRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -41,13 +41,13 @@ def serialize_json(value: CreateEmailAddressRequest) -> dict:
     if "tags" in value:
         import capo_connect.types.tag_map
 
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_connect.types.tag_map._serialize_json(value["tags"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
 
 
-def redact_sensitive(value: CreateEmailAddressRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateEmailAddressRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

@@ -8,6 +8,6 @@ class TagDeliveryStreamOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TagDeliveryStreamOutput:
+def _deserialize_aws_json_1_1(data: dict) -> TagDeliveryStreamOutput:
     out: TagDeliveryStreamOutput = {}  # type: ignore[typeddict-item]
     return out

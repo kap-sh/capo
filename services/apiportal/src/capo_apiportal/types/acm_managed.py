@@ -17,7 +17,7 @@ class ACMManaged(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ACMManaged) -> dict:
+def _serialize_json(value: ACMManaged) -> dict:
     out: dict = {}
     out["domainName"] = value["domain_name"]
     out["certificateArn"] = value["certificate_arn"]

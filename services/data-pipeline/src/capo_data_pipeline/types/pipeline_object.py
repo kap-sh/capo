@@ -19,19 +19,19 @@ class PipelineObject(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PipelineObject) -> dict:
+def _serialize_aws_json_1_1(value: PipelineObject) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     out["name"] = value["name"]
     import capo_data_pipeline.types.field_list
 
-    out["fields"] = capo_data_pipeline.types.field_list.serialize_aws_json_1_1(
+    out["fields"] = capo_data_pipeline.types.field_list._serialize_aws_json_1_1(
         value["fields"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PipelineObject:
+def _deserialize_aws_json_1_1(data: dict) -> PipelineObject:
     out: PipelineObject = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineObject:
     if data.get("fields") is not None:
         import capo_data_pipeline.types.field_list
 
-        out["fields"] = capo_data_pipeline.types.field_list.deserialize_aws_json_1_1(
+        out["fields"] = capo_data_pipeline.types.field_list._deserialize_aws_json_1_1(
             data["fields"]
         )
     else:

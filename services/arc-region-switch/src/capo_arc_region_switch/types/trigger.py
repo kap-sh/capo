@@ -26,7 +26,7 @@ class Trigger(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Trigger) -> dict:
+def _serialize_aws_json_1_0(value: Trigger) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -34,14 +34,14 @@ def serialize_aws_json_1_0(value: Trigger) -> dict:
     import capo_arc_region_switch.types.workflow_target_action
 
     out["action"] = (
-        capo_arc_region_switch.types.workflow_target_action.serialize_aws_json_1_0(
+        capo_arc_region_switch.types.workflow_target_action._serialize_aws_json_1_0(
             value["action"]
         )
     )
     import capo_arc_region_switch.types.trigger_condition_list
 
     out["conditions"] = (
-        capo_arc_region_switch.types.trigger_condition_list.serialize_aws_json_1_0(
+        capo_arc_region_switch.types.trigger_condition_list._serialize_aws_json_1_0(
             value["conditions"]
         )
     )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_0(value: Trigger) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Trigger:
+def _deserialize_aws_json_1_0(data: dict) -> Trigger:
     out: Trigger = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:
         out["description"] = data["description"]
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> Trigger:
         import capo_arc_region_switch.types.workflow_target_action
 
         out["action"] = (
-            capo_arc_region_switch.types.workflow_target_action.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.workflow_target_action._deserialize_aws_json_1_0(
                 data["action"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_0(data: dict) -> Trigger:
         import capo_arc_region_switch.types.trigger_condition_list
 
         out["conditions"] = (
-            capo_arc_region_switch.types.trigger_condition_list.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.trigger_condition_list._deserialize_aws_json_1_0(
                 data["conditions"]
             )
         )
@@ -94,20 +94,20 @@ def deserialize_aws_json_1_0(data: dict) -> Trigger:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Trigger) -> dict:
+def _serialize_cbor(value: Trigger) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     out["targetRegion"] = value["target_region"]
     import capo_arc_region_switch.types.workflow_target_action
 
-    out["action"] = capo_arc_region_switch.types.workflow_target_action.serialize_cbor(
+    out["action"] = capo_arc_region_switch.types.workflow_target_action._serialize_cbor(
         value["action"]
     )
     import capo_arc_region_switch.types.trigger_condition_list
 
     out["conditions"] = (
-        capo_arc_region_switch.types.trigger_condition_list.serialize_cbor(
+        capo_arc_region_switch.types.trigger_condition_list._serialize_cbor(
             value["conditions"]
         )
     )
@@ -117,7 +117,7 @@ def serialize_cbor(value: Trigger) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> Trigger:
+def _deserialize_cbor(data: dict) -> Trigger:
     out: Trigger = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:
         out["description"] = data["description"]
@@ -129,7 +129,7 @@ def deserialize_cbor(data: dict) -> Trigger:
         import capo_arc_region_switch.types.workflow_target_action
 
         out["action"] = (
-            capo_arc_region_switch.types.workflow_target_action.deserialize_cbor(
+            capo_arc_region_switch.types.workflow_target_action._deserialize_cbor(
                 data["action"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_cbor(data: dict) -> Trigger:
         import capo_arc_region_switch.types.trigger_condition_list
 
         out["conditions"] = (
-            capo_arc_region_switch.types.trigger_condition_list.deserialize_cbor(
+            capo_arc_region_switch.types.trigger_condition_list._deserialize_cbor(
                 data["conditions"]
             )
         )

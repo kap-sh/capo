@@ -60,7 +60,7 @@ class DocDbSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocDbSettings) -> dict:
+def _serialize_aws_json_1_1(value: DocDbSettings) -> dict:
     out: dict = {}
     if "username" in value:
         out["Username"] = value["username"]
@@ -76,7 +76,7 @@ def serialize_aws_json_1_1(value: DocDbSettings) -> dict:
         import capo_database_migration_service.types.nesting_level_value
 
         out["NestingLevel"] = (
-            capo_database_migration_service.types.nesting_level_value.serialize_aws_json_1_1(
+            capo_database_migration_service.types.nesting_level_value._serialize_aws_json_1_1(
                 value["nesting_level"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_aws_json_1_1(value: DocDbSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DocDbSettings:
+def _deserialize_aws_json_1_1(data: dict) -> DocDbSettings:
     out: DocDbSettings = {}  # type: ignore[typeddict-item]
     if data.get("Username") is not None:
         out["username"] = data["Username"]
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocDbSettings:
         import capo_database_migration_service.types.nesting_level_value
 
         out["nesting_level"] = (
-            capo_database_migration_service.types.nesting_level_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.nesting_level_value._deserialize_aws_json_1_1(
                 data["NestingLevel"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocDbSettings:
     return out
 
 
-def redact_sensitive(value: DocDbSettings) -> dict[str, Any]:
+def _redact_sensitive(value: DocDbSettings) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

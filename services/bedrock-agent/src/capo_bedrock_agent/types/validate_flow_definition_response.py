@@ -14,25 +14,29 @@ class ValidateFlowDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ValidateFlowDefinitionResponse:
+def _deserialize_json(data: dict) -> ValidateFlowDefinitionResponse:
     out: ValidateFlowDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("validations") is not None:
         import capo_bedrock_agent.types.flow_validations
 
-        out["validations"] = capo_bedrock_agent.types.flow_validations.deserialize_json(
-            data["validations"]
+        out["validations"] = (
+            capo_bedrock_agent.types.flow_validations._deserialize_json(
+                data["validations"]
+            )
         )
     else:
         out["validations"] = []
     return out
 
 
-def redact_sensitive(value: ValidateFlowDefinitionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ValidateFlowDefinitionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "validations" in value:
         import capo_bedrock_agent.types.flow_validations
 
-        out["validations"] = capo_bedrock_agent.types.flow_validations.redact_sensitive(
-            value["validations"]
+        out["validations"] = (
+            capo_bedrock_agent.types.flow_validations._redact_sensitive(
+                value["validations"]
+            )
         )
     return out

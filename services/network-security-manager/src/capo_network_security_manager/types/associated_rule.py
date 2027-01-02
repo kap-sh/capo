@@ -14,7 +14,7 @@ class AssociatedRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociatedRule:
+def _deserialize_json(data: dict) -> AssociatedRule:
     out: AssociatedRule = {}  # type: ignore[typeddict-item]
     if data.get("ruleArn") is not None:
         out["rule_arn"] = data["ruleArn"]

@@ -28,7 +28,7 @@ class CopyBackupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CopyBackupRequest) -> dict:
+def _serialize_aws_json_1_1(value: CopyBackupRequest) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
@@ -43,5 +43,5 @@ def serialize_aws_json_1_1(value: CopyBackupRequest) -> dict:
     if "tags" in value:
         import capo_fsx.types.tags
 
-        out["Tags"] = capo_fsx.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_fsx.types.tags._serialize_aws_json_1_1(value["tags"])
     return out

@@ -8,6 +8,6 @@ class StartDiscoveryOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartDiscoveryOutput:
+def _deserialize_json(data: dict) -> StartDiscoveryOutput:
     out: StartDiscoveryOutput = {}  # type: ignore[typeddict-item]
     return out

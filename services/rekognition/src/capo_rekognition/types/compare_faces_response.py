@@ -35,13 +35,13 @@ class CompareFacesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CompareFacesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CompareFacesResponse:
     out: CompareFacesResponse = {}  # type: ignore[typeddict-item]
     if data.get("SourceImageFace") is not None:
         import capo_rekognition.types.compared_source_image_face
 
         out["source_image_face"] = (
-            capo_rekognition.types.compared_source_image_face.deserialize_aws_json_1_1(
+            capo_rekognition.types.compared_source_image_face._deserialize_aws_json_1_1(
                 data["SourceImageFace"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> CompareFacesResponse:
         import capo_rekognition.types.compare_faces_match_list
 
         out["face_matches"] = (
-            capo_rekognition.types.compare_faces_match_list.deserialize_aws_json_1_1(
+            capo_rekognition.types.compare_faces_match_list._deserialize_aws_json_1_1(
                 data["FaceMatches"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> CompareFacesResponse:
         import capo_rekognition.types.compare_faces_unmatch_list
 
         out["unmatched_faces"] = (
-            capo_rekognition.types.compare_faces_unmatch_list.deserialize_aws_json_1_1(
+            capo_rekognition.types.compare_faces_unmatch_list._deserialize_aws_json_1_1(
                 data["UnmatchedFaces"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> CompareFacesResponse:
         import capo_rekognition.types.orientation_correction
 
         out["source_image_orientation_correction"] = (
-            capo_rekognition.types.orientation_correction.deserialize_aws_json_1_1(
+            capo_rekognition.types.orientation_correction._deserialize_aws_json_1_1(
                 data["SourceImageOrientationCorrection"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> CompareFacesResponse:
         import capo_rekognition.types.orientation_correction
 
         out["target_image_orientation_correction"] = (
-            capo_rekognition.types.orientation_correction.deserialize_aws_json_1_1(
+            capo_rekognition.types.orientation_correction._deserialize_aws_json_1_1(
                 data["TargetImageOrientationCorrection"]
             )
         )

@@ -127,11 +127,11 @@ class OnlineEvaluationConfig:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_online_evaluation_config_request
 
-            return capo_bedrock_agentcore_control.types.create_online_evaluation_config_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_online_evaluation_config_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateOnlineEvaluationConfig", redact_input=_redact_input
@@ -207,11 +207,11 @@ class OnlineEvaluationConfig:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_online_evaluation_config_response
 
-            return capo_bedrock_agentcore_control.types.get_online_evaluation_config_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_online_evaluation_config_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetOnlineEvaluationConfig", redact_output=_redact_output),
         )
@@ -305,11 +305,11 @@ class OnlineEvaluationConfig:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_online_evaluation_config_request
 
-            return capo_bedrock_agentcore_control.types.update_online_evaluation_config_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_online_evaluation_config_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateOnlineEvaluationConfig", redact_input=_redact_input
@@ -383,7 +383,7 @@ class OnlineEvaluationConfig:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteOnlineEvaluationConfig")
         )
         input_: capo_bedrock_agentcore_control.types.delete_online_evaluation_config_request.DeleteOnlineEvaluationConfigRequest = {
@@ -438,11 +438,11 @@ class OnlineEvaluationConfig:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_online_evaluation_configs_response
 
-            return capo_bedrock_agentcore_control.types.list_online_evaluation_configs_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_online_evaluation_configs_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListOnlineEvaluationConfigs", redact_output=_redact_output
@@ -541,11 +541,11 @@ class AsyncOnlineEvaluationConfig:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_online_evaluation_config_request
 
-            return capo_bedrock_agentcore_control.types.create_online_evaluation_config_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_online_evaluation_config_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateOnlineEvaluationConfig", redact_input=_redact_input
@@ -622,11 +622,11 @@ class AsyncOnlineEvaluationConfig:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_online_evaluation_config_response
 
-            return capo_bedrock_agentcore_control.types.get_online_evaluation_config_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_online_evaluation_config_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetOnlineEvaluationConfig", redact_output=_redact_output),
         )
@@ -721,11 +721,11 @@ class AsyncOnlineEvaluationConfig:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_online_evaluation_config_request
 
-            return capo_bedrock_agentcore_control.types.update_online_evaluation_config_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_online_evaluation_config_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateOnlineEvaluationConfig", redact_input=_redact_input
@@ -800,7 +800,7 @@ class AsyncOnlineEvaluationConfig:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteOnlineEvaluationConfig")
         )
         input_: capo_bedrock_agentcore_control.types.delete_online_evaluation_config_request.DeleteOnlineEvaluationConfigRequest = {
@@ -856,11 +856,11 @@ class AsyncOnlineEvaluationConfig:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_online_evaluation_configs_response
 
-            return capo_bedrock_agentcore_control.types.list_online_evaluation_configs_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_online_evaluation_configs_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListOnlineEvaluationConfigs", redact_output=_redact_output

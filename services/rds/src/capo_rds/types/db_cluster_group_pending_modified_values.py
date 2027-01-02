@@ -16,7 +16,7 @@ class DBClusterGroupPendingModifiedValues(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterGroupPendingModifiedValues:
+def _deserialize_query(el: Element) -> DBClusterGroupPendingModifiedValues:
     out: DBClusterGroupPendingModifiedValues = {}  # type: ignore[typeddict-item]
     child_engine_version = el.find("EngineVersion")
     if child_engine_version is not None:

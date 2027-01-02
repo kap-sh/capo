@@ -21,14 +21,14 @@ class DescribeSnapshotTierStatusResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeSnapshotTierStatusResult:
+def _deserialize_ec2_query(el: Element) -> DescribeSnapshotTierStatusResult:
     out: DescribeSnapshotTierStatusResult = {}  # type: ignore[typeddict-item]
     child_snapshot_tier_statuses = el.find("snapshotTierStatusSet")
     if child_snapshot_tier_statuses is not None:
         import capo_ec2.types.snapshot_tier_status_set
 
         out["snapshot_tier_statuses"] = (
-            capo_ec2.types.snapshot_tier_status_set.deserialize_ec2_query(
+            capo_ec2.types.snapshot_tier_status_set._deserialize_ec2_query(
                 child_snapshot_tier_statuses
             )
         )

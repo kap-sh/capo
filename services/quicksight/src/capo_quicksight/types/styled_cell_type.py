@@ -10,9 +10,9 @@ StyledCellType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StyledCellType) -> str:
+def _serialize_json(value: StyledCellType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> StyledCellType:
+def _deserialize_json(data: str) -> StyledCellType:
     return cast(StyledCellType, data)

@@ -36,7 +36,7 @@ class RecommendationReportDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendationReportDetails:
+def _deserialize_json(data: dict) -> RecommendationReportDetails:
     out: RecommendationReportDetails = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> RecommendationReportDetails:
         import capo_migrationhubstrategy.types.recommendation_report_time_stamp
 
         out["start_time"] = (
-            capo_migrationhubstrategy.types.recommendation_report_time_stamp.deserialize_json(
+            capo_migrationhubstrategy.types.recommendation_report_time_stamp._deserialize_json(
                 data["startTime"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> RecommendationReportDetails:
         import capo_migrationhubstrategy.types.recommendation_report_time_stamp
 
         out["completion_time"] = (
-            capo_migrationhubstrategy.types.recommendation_report_time_stamp.deserialize_json(
+            capo_migrationhubstrategy.types.recommendation_report_time_stamp._deserialize_json(
                 data["completionTime"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> RecommendationReportDetails:
     if data.get("s3Keys") is not None:
         import capo_migrationhubstrategy.types.s3_keys
 
-        out["s3_keys"] = capo_migrationhubstrategy.types.s3_keys.deserialize_json(
+        out["s3_keys"] = capo_migrationhubstrategy.types.s3_keys._deserialize_json(
             data["s3Keys"]
         )
     return out

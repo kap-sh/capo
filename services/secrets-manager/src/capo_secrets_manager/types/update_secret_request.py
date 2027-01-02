@@ -40,7 +40,7 @@ class UpdateSecretRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateSecretRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateSecretRequest) -> dict:
     out: dict = {}
     out["SecretId"] = value["secret_id"]
     if "client_request_token" in value:
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: UpdateSecretRequest) -> dict:
         import capo_secrets_manager.types.secret_binary_type
 
         out["SecretBinary"] = (
-            capo_secrets_manager.types.secret_binary_type.serialize_aws_json_1_1(
+            capo_secrets_manager.types.secret_binary_type._serialize_aws_json_1_1(
                 value["secret_binary"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: UpdateSecretRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateSecretRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateSecretRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "secret_binary" in value:
         out["secret_binary"] = "*** Sensitive Data Redacted ***"

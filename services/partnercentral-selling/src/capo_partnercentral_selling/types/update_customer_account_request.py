@@ -30,14 +30,14 @@ class UpdateCustomerAccountRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateCustomerAccountRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateCustomerAccountRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["Identifier"] = value["identifier"]
     import capo_partnercentral_selling.types.customer_account_data
 
     out["Account"] = (
-        capo_partnercentral_selling.types.customer_account_data.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.customer_account_data._serialize_aws_json_1_0(
             value["account"]
         )
     )
@@ -46,20 +46,20 @@ def serialize_aws_json_1_0(value: UpdateCustomerAccountRequest) -> dict:
     import capo_partnercentral_selling.types.date_time
 
     out["LastModifiedDate"] = (
-        capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.date_time._serialize_aws_json_1_0(
             value["last_modified_date"]
         )
     )
     return out
 
 
-def redact_sensitive(value: UpdateCustomerAccountRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateCustomerAccountRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "account" in value:
         import capo_partnercentral_selling.types.customer_account_data
 
         out["account"] = (
-            capo_partnercentral_selling.types.customer_account_data.redact_sensitive(
+            capo_partnercentral_selling.types.customer_account_data._redact_sensitive(
                 value["account"]
             )
         )

@@ -43,7 +43,7 @@ class StartMLModelTransformJobInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartMLModelTransformJobInput) -> dict:
+def _serialize_json(value: StartMLModelTransformJobInput) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]
@@ -62,7 +62,7 @@ def serialize_json(value: StartMLModelTransformJobInput) -> dict:
         import capo_neptunedata.types.custom_model_transform_parameters
 
         out["customModelTransformParameters"] = (
-            capo_neptunedata.types.custom_model_transform_parameters.serialize_json(
+            capo_neptunedata.types.custom_model_transform_parameters._serialize_json(
                 value["custom_model_transform_parameters"]
             )
         )
@@ -75,13 +75,13 @@ def serialize_json(value: StartMLModelTransformJobInput) -> dict:
     if "subnets" in value:
         import capo_neptunedata.types.string_list
 
-        out["subnets"] = capo_neptunedata.types.string_list.serialize_json(
+        out["subnets"] = capo_neptunedata.types.string_list._serialize_json(
             value["subnets"]
         )
     if "security_group_ids" in value:
         import capo_neptunedata.types.string_list
 
-        out["securityGroupIds"] = capo_neptunedata.types.string_list.serialize_json(
+        out["securityGroupIds"] = capo_neptunedata.types.string_list._serialize_json(
             value["security_group_ids"]
         )
     if "volume_encryption_kms_key" in value:

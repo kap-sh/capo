@@ -17,7 +17,7 @@ class EncryptionSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EncryptionSpecification) -> dict:
+def _serialize_aws_json_1_0(value: EncryptionSpecification) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     if "kms_key_identifier" in value:
@@ -25,7 +25,7 @@ def serialize_aws_json_1_0(value: EncryptionSpecification) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> EncryptionSpecification:
+def _deserialize_aws_json_1_0(data: dict) -> EncryptionSpecification:
     out: EncryptionSpecification = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> EncryptionSpecification:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EncryptionSpecification) -> dict:
+def _serialize_cbor(value: EncryptionSpecification) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     if "kms_key_identifier" in value:
@@ -45,7 +45,7 @@ def serialize_cbor(value: EncryptionSpecification) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> EncryptionSpecification:
+def _deserialize_cbor(data: dict) -> EncryptionSpecification:
     out: EncryptionSpecification = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]

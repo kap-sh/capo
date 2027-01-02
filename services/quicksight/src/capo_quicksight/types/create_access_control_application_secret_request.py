@@ -29,14 +29,14 @@ class CreateAccessControlApplicationSecretRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAccessControlApplicationSecretRequest) -> dict:
+def _serialize_json(value: CreateAccessControlApplicationSecretRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
     import capo_quicksight.types.client_secret_configuration
 
     out["ClientSecretConfiguration"] = (
-        capo_quicksight.types.client_secret_configuration.serialize_json(
+        capo_quicksight.types.client_secret_configuration._serialize_json(
             value["client_secret_configuration"]
         )
     )

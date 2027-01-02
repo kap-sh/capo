@@ -14,7 +14,7 @@ class ProactiveRecommendationDataDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProactiveRecommendationDataDetails:
+def _deserialize_json(data: dict) -> ProactiveRecommendationDataDetails:
     out: ProactiveRecommendationDataDetails = {}  # type: ignore[typeddict-item]
     if data.get("nextMessageToken") is not None:
         out["next_message_token"] = data["nextMessageToken"]

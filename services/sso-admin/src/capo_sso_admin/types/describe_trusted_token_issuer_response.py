@@ -31,7 +31,7 @@ class DescribeTrustedTokenIssuerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeTrustedTokenIssuerResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeTrustedTokenIssuerResponse:
     out: DescribeTrustedTokenIssuerResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrustedTokenIssuerArn") is not None:
         out["trusted_token_issuer_arn"] = data["TrustedTokenIssuerArn"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTrustedTokenIssuerResponse:
         import capo_sso_admin.types.trusted_token_issuer_type
 
         out["trusted_token_issuer_type"] = (
-            capo_sso_admin.types.trusted_token_issuer_type.deserialize_aws_json_1_1(
+            capo_sso_admin.types.trusted_token_issuer_type._deserialize_aws_json_1_1(
                 data["TrustedTokenIssuerType"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTrustedTokenIssuerResponse:
         import capo_sso_admin.types.trusted_token_issuer_configuration
 
         out["trusted_token_issuer_configuration"] = (
-            capo_sso_admin.types.trusted_token_issuer_configuration.deserialize_aws_json_1_1(
+            capo_sso_admin.types.trusted_token_issuer_configuration._deserialize_aws_json_1_1(
                 data["TrustedTokenIssuerConfiguration"]
             )
         )

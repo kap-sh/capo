@@ -10,5 +10,5 @@ AgreementStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AgreementStatus:
+def _deserialize_json(data: str) -> AgreementStatus:
     return cast(AgreementStatus, data)

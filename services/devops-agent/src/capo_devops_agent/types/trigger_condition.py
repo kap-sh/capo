@@ -19,7 +19,7 @@ TriggerCondition: TypeAlias = TriggerConditionScheduleMember | UnknownUnionMembe
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TriggerCondition) -> dict:
+def _serialize_json(value: TriggerCondition) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TriggerCondition: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: TriggerCondition) -> dict:
         import capo_devops_agent.types.schedule_condition
 
         return {
-            "schedule": capo_devops_agent.types.schedule_condition.serialize_json(
+            "schedule": capo_devops_agent.types.schedule_condition._serialize_json(
                 value["schedule"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: TriggerCondition) -> dict:
         raise SerializationError("TriggerCondition: no variant present")
 
 
-def deserialize_json(data: dict) -> TriggerCondition:
+def _deserialize_json(data: dict) -> TriggerCondition:
     if data.get("schedule") is not None:
         import capo_devops_agent.types.schedule_condition
 
         return {
-            "schedule": capo_devops_agent.types.schedule_condition.deserialize_json(
+            "schedule": capo_devops_agent.types.schedule_condition._deserialize_json(
                 data["schedule"]
             )
         }

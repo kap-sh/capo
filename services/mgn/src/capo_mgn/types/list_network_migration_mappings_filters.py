@@ -16,13 +16,13 @@ class ListNetworkMigrationMappingsFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNetworkMigrationMappingsFilters) -> dict:
+def _serialize_json(value: ListNetworkMigrationMappingsFilters) -> dict:
     out: dict = {}
     if "job_i_ds" in value:
         import capo_mgn.types.list_network_migration_mappings_i_ds_filter
 
         out["jobIDs"] = (
-            capo_mgn.types.list_network_migration_mappings_i_ds_filter.serialize_json(
+            capo_mgn.types.list_network_migration_mappings_i_ds_filter._serialize_json(
                 value["job_i_ds"]
             )
         )

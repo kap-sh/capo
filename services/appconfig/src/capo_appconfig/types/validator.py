@@ -17,21 +17,23 @@ class Validator(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Validator) -> dict:
+def _serialize_json(value: Validator) -> dict:
     out: dict = {}
     import capo_appconfig.types.validator_type
 
-    out["Type"] = capo_appconfig.types.validator_type.serialize_json(value["type"])
+    out["Type"] = capo_appconfig.types.validator_type._serialize_json(value["type"])
     out["Content"] = value["content"]
     return out
 
 
-def deserialize_json(data: dict) -> Validator:
+def _deserialize_json(data: dict) -> Validator:
     out: Validator = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_appconfig.types.validator_type
 
-        out["type"] = capo_appconfig.types.validator_type.deserialize_json(data["Type"])
+        out["type"] = capo_appconfig.types.validator_type._deserialize_json(
+            data["Type"]
+        )
     else:
         import typing
 
@@ -45,7 +47,7 @@ def deserialize_json(data: dict) -> Validator:
     return out
 
 
-def redact_sensitive(value: Validator) -> dict[str, Any]:
+def _redact_sensitive(value: Validator) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

@@ -11,20 +11,21 @@ ChecklistItemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ChecklistItemList:
+def _deserialize_json(data: list) -> ChecklistItemList:
     import capo_connecthealth.types.checklist_item
 
     out: ChecklistItemList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connecthealth.types.checklist_item.deserialize_json(item))
+        out.append(capo_connecthealth.types.checklist_item._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: ChecklistItemList) -> list[Any]:
+def _redact_sensitive(value: ChecklistItemList) -> list[Any]:
     import capo_connecthealth.types.checklist_item
 
     return [
-        capo_connecthealth.types.checklist_item.redact_sensitive(item) for item in value
+        capo_connecthealth.types.checklist_item._redact_sensitive(item)
+        for item in value
     ]

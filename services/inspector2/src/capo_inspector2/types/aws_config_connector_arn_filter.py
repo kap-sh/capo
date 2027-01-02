@@ -17,12 +17,12 @@ class AwsConfigConnectorArnFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsConfigConnectorArnFilter) -> dict:
+def _serialize_json(value: AwsConfigConnectorArnFilter) -> dict:
     out: dict = {}
     import capo_inspector2.types.aws_config_connector_arn_comparison
 
     out["comparison"] = (
-        capo_inspector2.types.aws_config_connector_arn_comparison.serialize_json(
+        capo_inspector2.types.aws_config_connector_arn_comparison._serialize_json(
             value["comparison"]
         )
     )

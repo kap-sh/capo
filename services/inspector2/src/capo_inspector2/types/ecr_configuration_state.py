@@ -16,13 +16,13 @@ class EcrConfigurationState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EcrConfigurationState:
+def _deserialize_json(data: dict) -> EcrConfigurationState:
     out: EcrConfigurationState = {}  # type: ignore[typeddict-item]
     if data.get("rescanDurationState") is not None:
         import capo_inspector2.types.ecr_rescan_duration_state
 
         out["rescan_duration_state"] = (
-            capo_inspector2.types.ecr_rescan_duration_state.deserialize_json(
+            capo_inspector2.types.ecr_rescan_duration_state._deserialize_json(
                 data["rescanDurationState"]
             )
         )

@@ -16,26 +16,26 @@ class GeospatialDataSourceItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialDataSourceItem) -> dict:
+def _serialize_json(value: GeospatialDataSourceItem) -> dict:
     out: dict = {}
     if "static_file_data_source" in value:
         import capo_quicksight.types.geospatial_static_file_source
 
         out["StaticFileDataSource"] = (
-            capo_quicksight.types.geospatial_static_file_source.serialize_json(
+            capo_quicksight.types.geospatial_static_file_source._serialize_json(
                 value["static_file_data_source"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GeospatialDataSourceItem:
+def _deserialize_json(data: dict) -> GeospatialDataSourceItem:
     out: GeospatialDataSourceItem = {}  # type: ignore[typeddict-item]
     if data.get("StaticFileDataSource") is not None:
         import capo_quicksight.types.geospatial_static_file_source
 
         out["static_file_data_source"] = (
-            capo_quicksight.types.geospatial_static_file_source.deserialize_json(
+            capo_quicksight.types.geospatial_static_file_source._deserialize_json(
                 data["StaticFileDataSource"]
             )
         )

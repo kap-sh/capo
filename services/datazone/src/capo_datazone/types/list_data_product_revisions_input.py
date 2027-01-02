@@ -23,6 +23,6 @@ class ListDataProductRevisionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDataProductRevisionsInput) -> dict:
+def _serialize_json(value: ListDataProductRevisionsInput) -> dict:
     out: dict = {}
     return out

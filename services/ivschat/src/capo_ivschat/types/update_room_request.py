@@ -37,7 +37,7 @@ class UpdateRoomRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRoomRequest) -> dict:
+def _serialize_json(value: UpdateRoomRequest) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     if "name" in value:
@@ -50,7 +50,7 @@ def serialize_json(value: UpdateRoomRequest) -> dict:
         import capo_ivschat.types.message_review_handler
 
         out["messageReviewHandler"] = (
-            capo_ivschat.types.message_review_handler.serialize_json(
+            capo_ivschat.types.message_review_handler._serialize_json(
                 value["message_review_handler"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: UpdateRoomRequest) -> dict:
         import capo_ivschat.types.logging_configuration_identifier_list
 
         out["loggingConfigurationIdentifiers"] = (
-            capo_ivschat.types.logging_configuration_identifier_list.serialize_json(
+            capo_ivschat.types.logging_configuration_identifier_list._serialize_json(
                 value["logging_configuration_identifiers"]
             )
         )

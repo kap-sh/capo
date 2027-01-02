@@ -54,31 +54,31 @@ class GetPlanRecommendationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPlanRecommendationRequest) -> dict:
+def _serialize_json(value: GetPlanRecommendationRequest) -> dict:
     out: dict = {}
     if "app_name" in value:
         out["appName"] = value["app_name"]
     import capo_appmonetization.types.customer_segment
 
-    out["segment"] = capo_appmonetization.types.customer_segment.serialize_json(
+    out["segment"] = capo_appmonetization.types.customer_segment._serialize_json(
         value["segment"]
     )
     import capo_appmonetization.types.plan_recommendation_app_type
 
     out["appType"] = (
-        capo_appmonetization.types.plan_recommendation_app_type.serialize_json(
+        capo_appmonetization.types.plan_recommendation_app_type._serialize_json(
             value["app_type"]
         )
     )
     if "value_kind" in value:
         import capo_appmonetization.types.value_kind
 
-        out["valueKind"] = capo_appmonetization.types.value_kind.serialize_json(
+        out["valueKind"] = capo_appmonetization.types.value_kind._serialize_json(
             value["value_kind"]
         )
     import capo_appmonetization.types.billable_action_list
 
-    out["actions"] = capo_appmonetization.types.billable_action_list.serialize_json(
+    out["actions"] = capo_appmonetization.types.billable_action_list._serialize_json(
         value["actions"]
     )
     if "hourly_rate" in value:
@@ -104,51 +104,51 @@ def serialize_json(value: GetPlanRecommendationRequest) -> dict:
     if "features" in value:
         import capo_appmonetization.types.feature_scores
 
-        out["features"] = capo_appmonetization.types.feature_scores.serialize_json(
+        out["features"] = capo_appmonetization.types.feature_scores._serialize_json(
             value["features"]
         )
     if "costs" in value:
         import capo_appmonetization.types.cost_inputs
 
-        out["costs"] = capo_appmonetization.types.cost_inputs.serialize_json(
+        out["costs"] = capo_appmonetization.types.cost_inputs._serialize_json(
             value["costs"]
         )
     if "alternatives" in value:
         import capo_appmonetization.types.alternative_inputs
 
         out["alternatives"] = (
-            capo_appmonetization.types.alternative_inputs.serialize_json(
+            capo_appmonetization.types.alternative_inputs._serialize_json(
                 value["alternatives"]
             )
         )
     if "market" in value:
         import capo_appmonetization.types.market_inputs
 
-        out["market"] = capo_appmonetization.types.market_inputs.serialize_json(
+        out["market"] = capo_appmonetization.types.market_inputs._serialize_json(
             value["market"]
         )
     if "plan_options" in value:
         import capo_appmonetization.types.plan_options
 
-        out["planOptions"] = capo_appmonetization.types.plan_options.serialize_json(
+        out["planOptions"] = capo_appmonetization.types.plan_options._serialize_json(
             value["plan_options"]
         )
     if "context" in value:
         import capo_appmonetization.types.request_context
 
-        out["context"] = capo_appmonetization.types.request_context.serialize_json(
+        out["context"] = capo_appmonetization.types.request_context._serialize_json(
             value["context"]
         )
     return out
 
 
-def redact_sensitive(value: GetPlanRecommendationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GetPlanRecommendationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "actions" in value:
         import capo_appmonetization.types.billable_action_list
 
         out["actions"] = (
-            capo_appmonetization.types.billable_action_list.redact_sensitive(
+            capo_appmonetization.types.billable_action_list._redact_sensitive(
                 value["actions"]
             )
         )
@@ -161,27 +161,27 @@ def redact_sensitive(value: GetPlanRecommendationRequest) -> dict[str, Any]:
     if "costs" in value:
         import capo_appmonetization.types.cost_inputs
 
-        out["costs"] = capo_appmonetization.types.cost_inputs.redact_sensitive(
+        out["costs"] = capo_appmonetization.types.cost_inputs._redact_sensitive(
             value["costs"]
         )
     if "alternatives" in value:
         import capo_appmonetization.types.alternative_inputs
 
         out["alternatives"] = (
-            capo_appmonetization.types.alternative_inputs.redact_sensitive(
+            capo_appmonetization.types.alternative_inputs._redact_sensitive(
                 value["alternatives"]
             )
         )
     if "market" in value:
         import capo_appmonetization.types.market_inputs
 
-        out["market"] = capo_appmonetization.types.market_inputs.redact_sensitive(
+        out["market"] = capo_appmonetization.types.market_inputs._redact_sensitive(
             value["market"]
         )
     if "plan_options" in value:
         import capo_appmonetization.types.plan_options
 
-        out["plan_options"] = capo_appmonetization.types.plan_options.redact_sensitive(
+        out["plan_options"] = capo_appmonetization.types.plan_options._redact_sensitive(
             value["plan_options"]
         )
     if "context" in value:

@@ -40,7 +40,7 @@ class GetMicrovmImageBuildOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMicrovmImageBuildOutput:
+def _deserialize_json(data: dict) -> GetMicrovmImageBuildOutput:
     out: GetMicrovmImageBuildOutput = {}  # type: ignore[typeddict-item]
     if data.get("imageArn") is not None:
         out["image_arn"] = data["imageArn"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> GetMicrovmImageBuildOutput:
     if data.get("buildState") is not None:
         import capo_lambda_microvms.types.build_state
 
-        out["build_state"] = capo_lambda_microvms.types.build_state.deserialize_json(
+        out["build_state"] = capo_lambda_microvms.types.build_state._deserialize_json(
             data["buildState"]
         )
     else:
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> GetMicrovmImageBuildOutput:
     if data.get("architecture") is not None:
         import capo_lambda_microvms.types.architecture
 
-        out["architecture"] = capo_lambda_microvms.types.architecture.deserialize_json(
+        out["architecture"] = capo_lambda_microvms.types.architecture._deserialize_json(
             data["architecture"]
         )
     else:
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> GetMicrovmImageBuildOutput:
     if data.get("chipset") is not None:
         import capo_lambda_microvms.types.chipset
 
-        out["chipset"] = capo_lambda_microvms.types.chipset.deserialize_json(
+        out["chipset"] = capo_lambda_microvms.types.chipset._deserialize_json(
             data["chipset"]
         )
     else:
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> GetMicrovmImageBuildOutput:
         import capo_lambda_microvms.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_lambda_microvms.types._prelude.timestamp.deserialize_json(
+            capo_lambda_microvms.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> GetMicrovmImageBuildOutput:
         import capo_lambda_microvms.types.snapshot_build
 
         out["snapshot_build"] = (
-            capo_lambda_microvms.types.snapshot_build.deserialize_json(
+            capo_lambda_microvms.types.snapshot_build._deserialize_json(
                 data["snapshotBuild"]
             )
         )

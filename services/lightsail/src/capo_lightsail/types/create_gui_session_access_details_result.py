@@ -26,14 +26,14 @@ class CreateGUISessionAccessDetailsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateGUISessionAccessDetailsResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateGUISessionAccessDetailsResult:
     out: CreateGUISessionAccessDetailsResult = {}  # type: ignore[typeddict-item]
     if data.get("resourceName") is not None:
         out["resource_name"] = data["resourceName"]
     if data.get("status") is not None:
         import capo_lightsail.types.status
 
-        out["status"] = capo_lightsail.types.status.deserialize_aws_json_1_1(
+        out["status"] = capo_lightsail.types.status._deserialize_aws_json_1_1(
             data["status"]
         )
     if data.get("percentageComplete") is not None:
@@ -43,18 +43,18 @@ def deserialize_aws_json_1_1(data: dict) -> CreateGUISessionAccessDetailsResult:
     if data.get("sessions") is not None:
         import capo_lightsail.types.sessions
 
-        out["sessions"] = capo_lightsail.types.sessions.deserialize_aws_json_1_1(
+        out["sessions"] = capo_lightsail.types.sessions._deserialize_aws_json_1_1(
             data["sessions"]
         )
     return out
 
 
-def redact_sensitive(value: CreateGUISessionAccessDetailsResult) -> dict[str, Any]:
+def _redact_sensitive(value: CreateGUISessionAccessDetailsResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sessions" in value:
         import capo_lightsail.types.sessions
 
-        out["sessions"] = capo_lightsail.types.sessions.redact_sensitive(
+        out["sessions"] = capo_lightsail.types.sessions._redact_sensitive(
             value["sessions"]
         )
     return out

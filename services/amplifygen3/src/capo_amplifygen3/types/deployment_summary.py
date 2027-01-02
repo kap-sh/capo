@@ -61,7 +61,7 @@ class DeploymentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeploymentSummary:
+def _deserialize_json(data: dict) -> DeploymentSummary:
     out: DeploymentSummary = {}  # type: ignore[typeddict-item]
     if data.get("AppName") is not None:
         out["app_name"] = data["AppName"]
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> DeploymentSummary:
     if data.get("Status") is not None:
         import capo_amplifygen3.types.deployment_status
 
-        out["status"] = capo_amplifygen3.types.deployment_status.deserialize_json(
+        out["status"] = capo_amplifygen3.types.deployment_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> DeploymentSummary:
         import capo_amplifygen3.types.deployment_source_config
 
         out["source_config"] = (
-            capo_amplifygen3.types.deployment_source_config.deserialize_json(
+            capo_amplifygen3.types.deployment_source_config._deserialize_json(
                 data["SourceConfig"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> DeploymentSummary:
     if data.get("CreatedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["created_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -114,19 +114,19 @@ def deserialize_json(data: dict) -> DeploymentSummary:
     if data.get("StartedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["started_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["started_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["StartedAt"]
         )
     if data.get("EndedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["ended_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["ended_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["EndedAt"]
         )
     if data.get("ExpiredAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["expired_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["expired_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["ExpiredAt"]
         )
     if data.get("StatusReason") is not None:
@@ -135,7 +135,7 @@ def deserialize_json(data: dict) -> DeploymentSummary:
         import capo_amplifygen3.types.deployment_status_reason_code
 
         out["status_reason_code"] = (
-            capo_amplifygen3.types.deployment_status_reason_code.deserialize_json(
+            capo_amplifygen3.types.deployment_status_reason_code._deserialize_json(
                 data["StatusReasonCode"]
             )
         )

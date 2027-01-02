@@ -14,13 +14,13 @@ class ServiceNowSourceProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceNowSourceProperties) -> dict:
+def _serialize_json(value: ServiceNowSourceProperties) -> dict:
     out: dict = {}
     out["object"] = value["object"]
     return out
 
 
-def deserialize_json(data: dict) -> ServiceNowSourceProperties:
+def _deserialize_json(data: dict) -> ServiceNowSourceProperties:
     out: ServiceNowSourceProperties = {}  # type: ignore[typeddict-item]
     if data.get("object") is not None:
         out["object"] = data["object"]

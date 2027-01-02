@@ -35,7 +35,7 @@ class UpdateCollectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateCollectionRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateCollectionRequest) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     if "description" in value:
@@ -44,7 +44,7 @@ def serialize_aws_json_1_0(value: UpdateCollectionRequest) -> dict:
         import capo_opensearchserverless.types.vector_options
 
         out["vectorOptions"] = (
-            capo_opensearchserverless.types.vector_options.serialize_aws_json_1_0(
+            capo_opensearchserverless.types.vector_options._serialize_aws_json_1_0(
                 value["vector_options"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_0(value: UpdateCollectionRequest) -> dict:
         import capo_opensearchserverless.types.encryption_config
 
         out["encryptionConfig"] = (
-            capo_opensearchserverless.types.encryption_config.serialize_aws_json_1_0(
+            capo_opensearchserverless.types.encryption_config._serialize_aws_json_1_0(
                 value["encryption_config"]
             )
         )

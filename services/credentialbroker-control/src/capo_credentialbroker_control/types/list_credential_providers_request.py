@@ -31,7 +31,7 @@ class ListCredentialProvidersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCredentialProvidersRequest) -> dict:
+def _serialize_json(value: ListCredentialProvidersRequest) -> dict:
     out: dict = {}
     out["credentialProviderPoolIdentifier"] = value[
         "credential_provider_pool_identifier"
@@ -42,7 +42,7 @@ def serialize_json(value: ListCredentialProvidersRequest) -> dict:
         import capo_credentialbroker_control.types.provider_type_filter
 
         out["providerTypes"] = (
-            capo_credentialbroker_control.types.provider_type_filter.serialize_json(
+            capo_credentialbroker_control.types.provider_type_filter._serialize_json(
                 value["provider_types"]
             )
         )

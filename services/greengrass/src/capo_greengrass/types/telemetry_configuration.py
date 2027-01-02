@@ -19,20 +19,20 @@ class TelemetryConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TelemetryConfiguration:
+def _deserialize_json(data: dict) -> TelemetryConfiguration:
     out: TelemetryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationSyncStatus") is not None:
         import capo_greengrass.types.configuration_sync_status
 
         out["configuration_sync_status"] = (
-            capo_greengrass.types.configuration_sync_status.deserialize_json(
+            capo_greengrass.types.configuration_sync_status._deserialize_json(
                 data["ConfigurationSyncStatus"]
             )
         )
     if data.get("Telemetry") is not None:
         import capo_greengrass.types.telemetry
 
-        out["telemetry"] = capo_greengrass.types.telemetry.deserialize_json(
+        out["telemetry"] = capo_greengrass.types.telemetry._deserialize_json(
             data["Telemetry"]
         )
     return out

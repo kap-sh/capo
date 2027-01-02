@@ -34,12 +34,12 @@ class ValidationExecutedProof(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ValidationExecutedProof:
+def _deserialize_json(data: dict) -> ValidationExecutedProof:
     out: ValidationExecutedProof = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         import capo_continuum.types.validation_proof_code
 
-        out["code"] = capo_continuum.types.validation_proof_code.deserialize_json(
+        out["code"] = capo_continuum.types.validation_proof_code._deserialize_json(
             data["code"]
         )
     else:
@@ -47,26 +47,28 @@ def deserialize_json(data: dict) -> ValidationExecutedProof:
     if data.get("output") is not None:
         import capo_continuum.types.validation_proof_output
 
-        out["output"] = capo_continuum.types.validation_proof_output.deserialize_json(
+        out["output"] = capo_continuum.types.validation_proof_output._deserialize_json(
             data["output"]
         )
     if data.get("observedEffect") is not None:
         import capo_continuum.types.exploit_effect
 
-        out["observed_effect"] = capo_continuum.types.exploit_effect.deserialize_json(
+        out["observed_effect"] = capo_continuum.types.exploit_effect._deserialize_json(
             data["observedEffect"]
         )
     if data.get("setting") is not None:
         import capo_continuum.types.validation_proof_setting
 
-        out["setting"] = capo_continuum.types.validation_proof_setting.deserialize_json(
-            data["setting"]
+        out["setting"] = (
+            capo_continuum.types.validation_proof_setting._deserialize_json(
+                data["setting"]
+            )
         )
     if data.get("resultMaterials") is not None:
         import capo_continuum.types.validation_proof_result_materials
 
         out["result_materials"] = (
-            capo_continuum.types.validation_proof_result_materials.deserialize_json(
+            capo_continuum.types.validation_proof_result_materials._deserialize_json(
                 data["resultMaterials"]
             )
         )

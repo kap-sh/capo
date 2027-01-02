@@ -19,7 +19,7 @@ class InsightField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InsightField:
+def _deserialize_json(data: dict) -> InsightField:
     out: InsightField = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> InsightField:
     if data.get("Type") is not None:
         import capo_opensearch.types.insight_field_type
 
-        out["type"] = capo_opensearch.types.insight_field_type.deserialize_json(
+        out["type"] = capo_opensearch.types.insight_field_type._deserialize_json(
             data["Type"]
         )
     else:

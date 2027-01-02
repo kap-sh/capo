@@ -14,23 +14,23 @@ class OidcMemberDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OidcMemberDefinition) -> dict:
+def _serialize_aws_json_1_1(value: OidcMemberDefinition) -> dict:
     out: dict = {}
     if "groups" in value:
         import capo_sagemaker.types.groups
 
-        out["Groups"] = capo_sagemaker.types.groups.serialize_aws_json_1_1(
+        out["Groups"] = capo_sagemaker.types.groups._serialize_aws_json_1_1(
             value["groups"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OidcMemberDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> OidcMemberDefinition:
     out: OidcMemberDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Groups") is not None:
         import capo_sagemaker.types.groups
 
-        out["groups"] = capo_sagemaker.types.groups.deserialize_aws_json_1_1(
+        out["groups"] = capo_sagemaker.types.groups._deserialize_aws_json_1_1(
             data["Groups"]
         )
     return out

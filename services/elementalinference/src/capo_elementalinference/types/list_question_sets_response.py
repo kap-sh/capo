@@ -18,13 +18,13 @@ class ListQuestionSetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListQuestionSetsResponse:
+def _deserialize_json(data: dict) -> ListQuestionSetsResponse:
     out: ListQuestionSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("questionSets") is not None:
         import capo_elementalinference.types.question_set_summary_list
 
         out["question_sets"] = (
-            capo_elementalinference.types.question_set_summary_list.deserialize_json(
+            capo_elementalinference.types.question_set_summary_list._deserialize_json(
                 data["questionSets"]
             )
         )

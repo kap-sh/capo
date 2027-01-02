@@ -17,29 +17,29 @@ class DatabaseLFTagPolicyAndPermissions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatabaseLFTagPolicyAndPermissions) -> dict:
+def _serialize_json(value: DatabaseLFTagPolicyAndPermissions) -> dict:
     out: dict = {}
     import capo_dataexchange.types.list_of_lf_tags
 
-    out["Expression"] = capo_dataexchange.types.list_of_lf_tags.serialize_json(
+    out["Expression"] = capo_dataexchange.types.list_of_lf_tags._serialize_json(
         value["expression"]
     )
     import capo_dataexchange.types.list_of_database_lf_tag_policy_permissions
 
     out["Permissions"] = (
-        capo_dataexchange.types.list_of_database_lf_tag_policy_permissions.serialize_json(
+        capo_dataexchange.types.list_of_database_lf_tag_policy_permissions._serialize_json(
             value["permissions"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> DatabaseLFTagPolicyAndPermissions:
+def _deserialize_json(data: dict) -> DatabaseLFTagPolicyAndPermissions:
     out: DatabaseLFTagPolicyAndPermissions = {}  # type: ignore[typeddict-item]
     if data.get("Expression") is not None:
         import capo_dataexchange.types.list_of_lf_tags
 
-        out["expression"] = capo_dataexchange.types.list_of_lf_tags.deserialize_json(
+        out["expression"] = capo_dataexchange.types.list_of_lf_tags._deserialize_json(
             data["Expression"]
         )
     else:
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> DatabaseLFTagPolicyAndPermissions:
         import capo_dataexchange.types.list_of_database_lf_tag_policy_permissions
 
         out["permissions"] = (
-            capo_dataexchange.types.list_of_database_lf_tag_policy_permissions.deserialize_json(
+            capo_dataexchange.types.list_of_database_lf_tag_policy_permissions._deserialize_json(
                 data["Permissions"]
             )
         )

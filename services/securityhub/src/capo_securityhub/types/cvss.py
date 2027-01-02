@@ -24,7 +24,7 @@ class Cvss(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Cvss) -> dict:
+def _serialize_json(value: Cvss) -> dict:
     out: dict = {}
     if "version" in value:
         out["Version"] = value["version"]
@@ -45,13 +45,13 @@ def serialize_json(value: Cvss) -> dict:
     if "adjustments" in value:
         import capo_securityhub.types.adjustment_list
 
-        out["Adjustments"] = capo_securityhub.types.adjustment_list.serialize_json(
+        out["Adjustments"] = capo_securityhub.types.adjustment_list._serialize_json(
             value["adjustments"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Cvss:
+def _deserialize_json(data: dict) -> Cvss:
     out: Cvss = {}  # type: ignore[typeddict-item]
     if data.get("Version") is not None:
         out["version"] = data["Version"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> Cvss:
     if data.get("Adjustments") is not None:
         import capo_securityhub.types.adjustment_list
 
-        out["adjustments"] = capo_securityhub.types.adjustment_list.deserialize_json(
+        out["adjustments"] = capo_securityhub.types.adjustment_list._deserialize_json(
             data["Adjustments"]
         )
     return out

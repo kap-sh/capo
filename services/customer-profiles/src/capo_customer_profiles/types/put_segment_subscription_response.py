@@ -24,13 +24,13 @@ class PutSegmentSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutSegmentSubscriptionResponse:
+def _deserialize_json(data: dict) -> PutSegmentSubscriptionResponse:
     out: PutSegmentSubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_customer_profiles.types.segment_subscription_status
 
         out["status"] = (
-            capo_customer_profiles.types.segment_subscription_status.deserialize_json(
+            capo_customer_profiles.types.segment_subscription_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -38,14 +38,14 @@ def deserialize_json(data: dict) -> PutSegmentSubscriptionResponse:
         import capo_customer_profiles.types.schedule_configuration
 
         out["schedule_configuration"] = (
-            capo_customer_profiles.types.schedule_configuration.deserialize_json(
+            capo_customer_profiles.types.schedule_configuration._deserialize_json(
                 data["ScheduleConfiguration"]
             )
         )
     if data.get("StartedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["started_at"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["started_at"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["StartedAt"]
         )
     return out

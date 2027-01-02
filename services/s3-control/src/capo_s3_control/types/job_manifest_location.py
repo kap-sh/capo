@@ -24,7 +24,7 @@ class JobManifestLocation(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: JobManifestLocation, parent: Element, tag: str) -> None:
+def _serialize_xml(value: JobManifestLocation, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "ObjectArn").text = str(value["object_arn"])
     if "object_version_id" in value:
@@ -32,7 +32,7 @@ def serialize_xml(value: JobManifestLocation, parent: Element, tag: str) -> None
     SubElement(el, "ETag").text = str(value["e_tag"])
 
 
-def deserialize_xml(el: Element) -> JobManifestLocation:
+def _deserialize_xml(el: Element) -> JobManifestLocation:
     out: JobManifestLocation = {}  # type: ignore[typeddict-item]
     child_object_arn = el.find("ObjectArn")
     if child_object_arn is not None:

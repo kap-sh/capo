@@ -16,13 +16,13 @@ class UpdateBandwidthRateLimitScheduleInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateBandwidthRateLimitScheduleInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateBandwidthRateLimitScheduleInput) -> dict:
     out: dict = {}
     out["GatewayARN"] = value["gateway_arn"]
     import capo_storage_gateway.types.bandwidth_rate_limit_intervals
 
     out["BandwidthRateLimitIntervals"] = (
-        capo_storage_gateway.types.bandwidth_rate_limit_intervals.serialize_aws_json_1_1(
+        capo_storage_gateway.types.bandwidth_rate_limit_intervals._serialize_aws_json_1_1(
             value["bandwidth_rate_limit_intervals"]
         )
     )

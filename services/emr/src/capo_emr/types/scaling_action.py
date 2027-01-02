@@ -19,38 +19,38 @@ class ScalingAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScalingAction) -> dict:
+def _serialize_aws_json_1_1(value: ScalingAction) -> dict:
     out: dict = {}
     if "market" in value:
         import capo_emr.types.market_type
 
-        out["Market"] = capo_emr.types.market_type.serialize_aws_json_1_1(
+        out["Market"] = capo_emr.types.market_type._serialize_aws_json_1_1(
             value["market"]
         )
     if "simple_scaling_policy_configuration" in value:
         import capo_emr.types.simple_scaling_policy_configuration
 
         out["SimpleScalingPolicyConfiguration"] = (
-            capo_emr.types.simple_scaling_policy_configuration.serialize_aws_json_1_1(
+            capo_emr.types.simple_scaling_policy_configuration._serialize_aws_json_1_1(
                 value["simple_scaling_policy_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ScalingAction:
+def _deserialize_aws_json_1_1(data: dict) -> ScalingAction:
     out: ScalingAction = {}  # type: ignore[typeddict-item]
     if data.get("Market") is not None:
         import capo_emr.types.market_type
 
-        out["market"] = capo_emr.types.market_type.deserialize_aws_json_1_1(
+        out["market"] = capo_emr.types.market_type._deserialize_aws_json_1_1(
             data["Market"]
         )
     if data.get("SimpleScalingPolicyConfiguration") is not None:
         import capo_emr.types.simple_scaling_policy_configuration
 
         out["simple_scaling_policy_configuration"] = (
-            capo_emr.types.simple_scaling_policy_configuration.deserialize_aws_json_1_1(
+            capo_emr.types.simple_scaling_policy_configuration._deserialize_aws_json_1_1(
                 data["SimpleScalingPolicyConfiguration"]
             )
         )

@@ -9,5 +9,5 @@ LanguageLocales: TypeAlias = list["capo_connect.types.language_locale.LanguageLo
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LanguageLocales:
+def _deserialize_json(data: list) -> LanguageLocales:
     return [item for item in data if item is not None]

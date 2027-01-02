@@ -9,18 +9,20 @@ AuditImages: TypeAlias = list["capo_rekognition.types.audit_image.AuditImage"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AuditImages:
+def _deserialize_aws_json_1_1(data: list) -> AuditImages:
     import capo_rekognition.types.audit_image
 
     out: AuditImages = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_rekognition.types.audit_image.deserialize_aws_json_1_1(item))
+        out.append(capo_rekognition.types.audit_image._deserialize_aws_json_1_1(item))
     return out
 
 
-def redact_sensitive(value: AuditImages) -> list[Any]:
+def _redact_sensitive(value: AuditImages) -> list[Any]:
     import capo_rekognition.types.audit_image
 
-    return [capo_rekognition.types.audit_image.redact_sensitive(item) for item in value]
+    return [
+        capo_rekognition.types.audit_image._redact_sensitive(item) for item in value
+    ]

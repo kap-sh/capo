@@ -19,13 +19,13 @@ class DescribeInstancePropertiesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeInstancePropertiesResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeInstancePropertiesResult:
     out: DescribeInstancePropertiesResult = {}  # type: ignore[typeddict-item]
     if data.get("InstanceProperties") is not None:
         import capo_ssm.types.instance_properties
 
         out["instance_properties"] = (
-            capo_ssm.types.instance_properties.deserialize_aws_json_1_1(
+            capo_ssm.types.instance_properties._deserialize_aws_json_1_1(
                 data["InstanceProperties"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeInstancePropertiesResult:
     return out
 
 
-def redact_sensitive(value: DescribeInstancePropertiesResult) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeInstancePropertiesResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "instance_properties" in value:
         import capo_ssm.types.instance_properties
 
         out["instance_properties"] = (
-            capo_ssm.types.instance_properties.redact_sensitive(
+            capo_ssm.types.instance_properties._redact_sensitive(
                 value["instance_properties"]
             )
         )

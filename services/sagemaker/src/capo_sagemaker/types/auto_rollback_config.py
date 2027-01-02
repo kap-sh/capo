@@ -14,23 +14,23 @@ class AutoRollbackConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoRollbackConfig) -> dict:
+def _serialize_aws_json_1_1(value: AutoRollbackConfig) -> dict:
     out: dict = {}
     if "alarms" in value:
         import capo_sagemaker.types.alarm_list
 
-        out["Alarms"] = capo_sagemaker.types.alarm_list.serialize_aws_json_1_1(
+        out["Alarms"] = capo_sagemaker.types.alarm_list._serialize_aws_json_1_1(
             value["alarms"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AutoRollbackConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AutoRollbackConfig:
     out: AutoRollbackConfig = {}  # type: ignore[typeddict-item]
     if data.get("Alarms") is not None:
         import capo_sagemaker.types.alarm_list
 
-        out["alarms"] = capo_sagemaker.types.alarm_list.deserialize_aws_json_1_1(
+        out["alarms"] = capo_sagemaker.types.alarm_list._deserialize_aws_json_1_1(
             data["Alarms"]
         )
     return out

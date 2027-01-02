@@ -14,6 +14,6 @@ class GetDNSViewInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDNSViewInput) -> dict:
+def _serialize_json(value: GetDNSViewInput) -> dict:
     out: dict = {}
     return out

@@ -14,13 +14,13 @@ class BearerTokenAuthentication(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BearerTokenAuthentication) -> dict:
+def _serialize_aws_json_1_1(value: BearerTokenAuthentication) -> dict:
     out: dict = {}
     out["secretArn"] = value["secret_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BearerTokenAuthentication:
+def _deserialize_aws_json_1_1(data: dict) -> BearerTokenAuthentication:
     out: BearerTokenAuthentication = {}  # type: ignore[typeddict-item]
     if data.get("secretArn") is not None:
         out["secret_arn"] = data["secretArn"]

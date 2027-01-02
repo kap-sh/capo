@@ -19,5 +19,5 @@ class GetBucketAbacRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: GetBucketAbacRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: GetBucketAbacRequest, parent: Element, tag: str) -> None:
     SubElement(parent, tag)

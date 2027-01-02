@@ -21,13 +21,13 @@ class EvaluationInferenceConfigSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluationInferenceConfigSummary:
+def _deserialize_json(data: dict) -> EvaluationInferenceConfigSummary:
     out: EvaluationInferenceConfigSummary = {}  # type: ignore[typeddict-item]
     if data.get("modelConfigSummary") is not None:
         import capo_bedrock.types.evaluation_model_config_summary
 
         out["model_config_summary"] = (
-            capo_bedrock.types.evaluation_model_config_summary.deserialize_json(
+            capo_bedrock.types.evaluation_model_config_summary._deserialize_json(
                 data["modelConfigSummary"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> EvaluationInferenceConfigSummary:
         import capo_bedrock.types.evaluation_rag_config_summary
 
         out["rag_config_summary"] = (
-            capo_bedrock.types.evaluation_rag_config_summary.deserialize_json(
+            capo_bedrock.types.evaluation_rag_config_summary._deserialize_json(
                 data["ragConfigSummary"]
             )
         )

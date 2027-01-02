@@ -14,6 +14,6 @@ class GetOtaTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetOtaTaskRequest) -> dict:
+def _serialize_json(value: GetOtaTaskRequest) -> dict:
     out: dict = {}
     return out

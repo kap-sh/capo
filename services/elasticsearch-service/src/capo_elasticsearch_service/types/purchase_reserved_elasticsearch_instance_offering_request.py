@@ -26,7 +26,9 @@ class PurchaseReservedElasticsearchInstanceOfferingRequest(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PurchaseReservedElasticsearchInstanceOfferingRequest) -> dict:
+def _serialize_json(
+    value: PurchaseReservedElasticsearchInstanceOfferingRequest,
+) -> dict:
     out: dict = {}
     out["ReservedElasticsearchInstanceOfferingId"] = value[
         "reserved_elasticsearch_instance_offering_id"

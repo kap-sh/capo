@@ -22,12 +22,12 @@ class HadoopJarStepConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HadoopJarStepConfig) -> dict:
+def _serialize_aws_json_1_1(value: HadoopJarStepConfig) -> dict:
     out: dict = {}
     if "properties" in value:
         import capo_emr.types.key_value_list
 
-        out["Properties"] = capo_emr.types.key_value_list.serialize_aws_json_1_1(
+        out["Properties"] = capo_emr.types.key_value_list._serialize_aws_json_1_1(
             value["properties"]
         )
     if "jar" in value:
@@ -37,18 +37,18 @@ def serialize_aws_json_1_1(value: HadoopJarStepConfig) -> dict:
     if "args" in value:
         import capo_emr.types.xml_string_list
 
-        out["Args"] = capo_emr.types.xml_string_list.serialize_aws_json_1_1(
+        out["Args"] = capo_emr.types.xml_string_list._serialize_aws_json_1_1(
             value["args"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HadoopJarStepConfig:
+def _deserialize_aws_json_1_1(data: dict) -> HadoopJarStepConfig:
     out: HadoopJarStepConfig = {}  # type: ignore[typeddict-item]
     if data.get("Properties") is not None:
         import capo_emr.types.key_value_list
 
-        out["properties"] = capo_emr.types.key_value_list.deserialize_aws_json_1_1(
+        out["properties"] = capo_emr.types.key_value_list._deserialize_aws_json_1_1(
             data["Properties"]
         )
     if data.get("Jar") is not None:
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> HadoopJarStepConfig:
     if data.get("Args") is not None:
         import capo_emr.types.xml_string_list
 
-        out["args"] = capo_emr.types.xml_string_list.deserialize_aws_json_1_1(
+        out["args"] = capo_emr.types.xml_string_list._deserialize_aws_json_1_1(
             data["Args"]
         )
     return out

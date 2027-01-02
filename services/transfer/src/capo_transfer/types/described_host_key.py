@@ -44,7 +44,7 @@ class DescribedHostKey(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribedHostKey:
+def _deserialize_aws_json_1_1(data: dict) -> DescribedHostKey:
     out: DescribedHostKey = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -62,19 +62,19 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedHostKey:
         import capo_transfer.types.date_imported
 
         out["date_imported"] = (
-            capo_transfer.types.date_imported.deserialize_aws_json_1_1(
+            capo_transfer.types.date_imported._deserialize_aws_json_1_1(
                 data["DateImported"]
             )
         )
     if data.get("Tags") is not None:
         import capo_transfer.types.tags
 
-        out["tags"] = capo_transfer.types.tags.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_transfer.types.tags._deserialize_aws_json_1_1(data["Tags"])
     if data.get("StorageType") is not None:
         import capo_transfer.types.host_key_storage_type
 
         out["storage_type"] = (
-            capo_transfer.types.host_key_storage_type.deserialize_aws_json_1_1(
+            capo_transfer.types.host_key_storage_type._deserialize_aws_json_1_1(
                 data["StorageType"]
             )
         )

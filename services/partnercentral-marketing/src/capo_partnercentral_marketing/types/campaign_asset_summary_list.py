@@ -11,7 +11,7 @@ CampaignAssetSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> CampaignAssetSummaryList:
+def _deserialize_cbor(data: list) -> CampaignAssetSummaryList:
     import capo_partnercentral_marketing.types.campaign_asset_summary
 
     out: CampaignAssetSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_cbor(data: list) -> CampaignAssetSummaryList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_marketing.types.campaign_asset_summary.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_asset_summary._deserialize_cbor(
                 item
             )
         )

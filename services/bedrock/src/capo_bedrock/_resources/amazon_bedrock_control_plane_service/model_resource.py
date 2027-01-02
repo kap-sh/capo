@@ -74,7 +74,7 @@ class ModelResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetFoundationModel")
         )
         input_: capo_bedrock.types.get_foundation_model_request.GetFoundationModelRequest = {
@@ -140,7 +140,7 @@ class ModelResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListFoundationModels")
         )
         input_: capo_bedrock.types.list_foundation_models_request.ListFoundationModelsRequest = {}
@@ -207,7 +207,7 @@ class AsyncModelResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetFoundationModel")
         )
         input_: capo_bedrock.types.get_foundation_model_request.GetFoundationModelRequest = {
@@ -274,7 +274,7 @@ class AsyncModelResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListFoundationModels")
         )
         input_: capo_bedrock.types.list_foundation_models_request.ListFoundationModelsRequest = {}

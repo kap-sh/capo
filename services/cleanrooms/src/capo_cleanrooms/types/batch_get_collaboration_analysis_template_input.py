@@ -21,12 +21,12 @@ class BatchGetCollaborationAnalysisTemplateInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetCollaborationAnalysisTemplateInput) -> dict:
+def _serialize_json(value: BatchGetCollaborationAnalysisTemplateInput) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.analysis_template_arn_list
 
     out["analysisTemplateArns"] = (
-        capo_cleanrooms.types.analysis_template_arn_list.serialize_json(
+        capo_cleanrooms.types.analysis_template_arn_list._serialize_json(
             value["analysis_template_arns"]
         )
     )

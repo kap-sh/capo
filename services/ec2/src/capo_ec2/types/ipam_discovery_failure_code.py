@@ -12,9 +12,9 @@ IpamDiscoveryFailureCode: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> IpamDiscoveryFailureCode:
+def _from_ec2_query_text(text: str) -> IpamDiscoveryFailureCode:
     return cast(IpamDiscoveryFailureCode, text)
 
 
-def deserialize_ec2_query(el: Element) -> IpamDiscoveryFailureCode:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> IpamDiscoveryFailureCode:
+    return _from_ec2_query_text(el.text or "")

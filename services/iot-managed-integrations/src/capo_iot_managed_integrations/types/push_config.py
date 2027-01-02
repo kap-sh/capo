@@ -26,13 +26,13 @@ class PushConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PushConfig) -> dict:
+def _serialize_json(value: PushConfig) -> dict:
     out: dict = {}
     if "abort_config" in value:
         import capo_iot_managed_integrations.types.ota_task_abort_config
 
         out["AbortConfig"] = (
-            capo_iot_managed_integrations.types.ota_task_abort_config.serialize_json(
+            capo_iot_managed_integrations.types.ota_task_abort_config._serialize_json(
                 value["abort_config"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: PushConfig) -> dict:
         import capo_iot_managed_integrations.types.ota_task_execution_rollout_config
 
         out["RolloutConfig"] = (
-            capo_iot_managed_integrations.types.ota_task_execution_rollout_config.serialize_json(
+            capo_iot_managed_integrations.types.ota_task_execution_rollout_config._serialize_json(
                 value["rollout_config"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: PushConfig) -> dict:
         import capo_iot_managed_integrations.types.ota_task_timeout_config
 
         out["TimeoutConfig"] = (
-            capo_iot_managed_integrations.types.ota_task_timeout_config.serialize_json(
+            capo_iot_managed_integrations.types.ota_task_timeout_config._serialize_json(
                 value["timeout_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PushConfig:
+def _deserialize_json(data: dict) -> PushConfig:
     out: PushConfig = {}  # type: ignore[typeddict-item]
     if data.get("AbortConfig") is not None:
         import capo_iot_managed_integrations.types.ota_task_abort_config
 
         out["abort_config"] = (
-            capo_iot_managed_integrations.types.ota_task_abort_config.deserialize_json(
+            capo_iot_managed_integrations.types.ota_task_abort_config._deserialize_json(
                 data["AbortConfig"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> PushConfig:
         import capo_iot_managed_integrations.types.ota_task_execution_rollout_config
 
         out["rollout_config"] = (
-            capo_iot_managed_integrations.types.ota_task_execution_rollout_config.deserialize_json(
+            capo_iot_managed_integrations.types.ota_task_execution_rollout_config._deserialize_json(
                 data["RolloutConfig"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> PushConfig:
         import capo_iot_managed_integrations.types.ota_task_timeout_config
 
         out["timeout_config"] = (
-            capo_iot_managed_integrations.types.ota_task_timeout_config.deserialize_json(
+            capo_iot_managed_integrations.types.ota_task_timeout_config._deserialize_json(
                 data["TimeoutConfig"]
             )
         )

@@ -18,7 +18,7 @@ class DeleteIpamRoutingPolicyRegistrationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteIpamRoutingPolicyRegistrationResult:
+def _deserialize_ec2_query(el: Element) -> DeleteIpamRoutingPolicyRegistrationResult:
     out: DeleteIpamRoutingPolicyRegistrationResult = {}  # type: ignore[typeddict-item]
     child_ipam_routing_policy_registration_delta = el.find(
         "ipamRoutingPolicyRegistrationDelta"
@@ -27,7 +27,7 @@ def deserialize_ec2_query(el: Element) -> DeleteIpamRoutingPolicyRegistrationRes
         import capo_ec2.types.ipam_routing_policy_registration_delta
 
         out["ipam_routing_policy_registration_delta"] = (
-            capo_ec2.types.ipam_routing_policy_registration_delta.deserialize_ec2_query(
+            capo_ec2.types.ipam_routing_policy_registration_delta._deserialize_ec2_query(
                 child_ipam_routing_policy_registration_delta
             )
         )

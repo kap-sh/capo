@@ -17,12 +17,12 @@ class ListImageScanFindingAggregationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListImageScanFindingAggregationsRequest) -> dict:
+def _serialize_json(value: ListImageScanFindingAggregationsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_imagebuilder.types.filter
 
-        out["filter"] = capo_imagebuilder.types.filter.serialize_json(value["filter"])
+        out["filter"] = capo_imagebuilder.types.filter._serialize_json(value["filter"])
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out

@@ -17,7 +17,7 @@ class UpdateHITReviewStatusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateHITReviewStatusRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateHITReviewStatusRequest) -> dict:
     out: dict = {}
     out["HITId"] = value["hit_id"]
     if "revert" in value:

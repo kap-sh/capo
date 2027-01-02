@@ -28,7 +28,7 @@ class StartAssessmentReportExportInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartAssessmentReportExportInput) -> dict:
+def _serialize_cbor(value: StartAssessmentReportExportInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     out["project"] = value["project"]
@@ -38,7 +38,7 @@ def serialize_cbor(value: StartAssessmentReportExportInput) -> dict:
         import capo_assurance.types.assessment_report_control_id_list
 
         out["controlIds"] = (
-            capo_assurance.types.assessment_report_control_id_list.serialize_cbor(
+            capo_assurance.types.assessment_report_control_id_list._serialize_cbor(
                 value["control_ids"]
             )
         )

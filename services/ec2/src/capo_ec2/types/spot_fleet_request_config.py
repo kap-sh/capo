@@ -33,28 +33,30 @@ class SpotFleetRequestConfig(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SpotFleetRequestConfig:
+def _deserialize_ec2_query(el: Element) -> SpotFleetRequestConfig:
     out: SpotFleetRequestConfig = {}  # type: ignore[typeddict-item]
     child_activity_status = el.find("activityStatus")
     if child_activity_status is not None:
         import capo_ec2.types.activity_status
 
-        out["activity_status"] = capo_ec2.types.activity_status.deserialize_ec2_query(
+        out["activity_status"] = capo_ec2.types.activity_status._deserialize_ec2_query(
             child_activity_status
         )
     child_create_time = el.find("createTime")
     if child_create_time is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["create_time"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
-            child_create_time
+        out["create_time"] = (
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
+                child_create_time
+            )
         )
     child_spot_fleet_request_config = el.find("spotFleetRequestConfig")
     if child_spot_fleet_request_config is not None:
         import capo_ec2.types.spot_fleet_request_config_data
 
         out["spot_fleet_request_config"] = (
-            capo_ec2.types.spot_fleet_request_config_data.deserialize_ec2_query(
+            capo_ec2.types.spot_fleet_request_config_data._deserialize_ec2_query(
                 child_spot_fleet_request_config
             )
         )
@@ -66,7 +68,7 @@ def deserialize_ec2_query(el: Element) -> SpotFleetRequestConfig:
         import capo_ec2.types.batch_state
 
         out["spot_fleet_request_state"] = (
-            capo_ec2.types.batch_state.deserialize_ec2_query(
+            capo_ec2.types.batch_state._deserialize_ec2_query(
                 child_spot_fleet_request_state
             )
         )
@@ -74,17 +76,17 @@ def deserialize_ec2_query(el: Element) -> SpotFleetRequestConfig:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out
 
 
-def redact_sensitive(value: SpotFleetRequestConfig) -> dict[str, Any]:
+def _redact_sensitive(value: SpotFleetRequestConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "spot_fleet_request_config" in value:
         import capo_ec2.types.spot_fleet_request_config_data
 
         out["spot_fleet_request_config"] = (
-            capo_ec2.types.spot_fleet_request_config_data.redact_sensitive(
+            capo_ec2.types.spot_fleet_request_config_data._redact_sensitive(
                 value["spot_fleet_request_config"]
             )
         )

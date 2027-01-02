@@ -58,7 +58,7 @@ class CreateSecretRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSecretRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateSecretRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "client_request_token" in value:
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: CreateSecretRequest) -> dict:
         import capo_secrets_manager.types.secret_binary_type
 
         out["SecretBinary"] = (
-            capo_secrets_manager.types.secret_binary_type.serialize_aws_json_1_1(
+            capo_secrets_manager.types.secret_binary_type._serialize_aws_json_1_1(
                 value["secret_binary"]
             )
         )
@@ -80,14 +80,14 @@ def serialize_aws_json_1_1(value: CreateSecretRequest) -> dict:
     if "tags" in value:
         import capo_secrets_manager.types.tag_list_type
 
-        out["Tags"] = capo_secrets_manager.types.tag_list_type.serialize_aws_json_1_1(
+        out["Tags"] = capo_secrets_manager.types.tag_list_type._serialize_aws_json_1_1(
             value["tags"]
         )
     if "add_replica_regions" in value:
         import capo_secrets_manager.types.add_replica_region_list_type
 
         out["AddReplicaRegions"] = (
-            capo_secrets_manager.types.add_replica_region_list_type.serialize_aws_json_1_1(
+            capo_secrets_manager.types.add_replica_region_list_type._serialize_aws_json_1_1(
                 value["add_replica_regions"]
             )
         )
@@ -100,7 +100,7 @@ def serialize_aws_json_1_1(value: CreateSecretRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateSecretRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateSecretRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "secret_binary" in value:
         out["secret_binary"] = "*** Sensitive Data Redacted ***"

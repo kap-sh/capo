@@ -17,6 +17,6 @@ class GetCalculatedAttributeDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCalculatedAttributeDefinitionRequest) -> dict:
+def _serialize_json(value: GetCalculatedAttributeDefinitionRequest) -> dict:
     out: dict = {}
     return out

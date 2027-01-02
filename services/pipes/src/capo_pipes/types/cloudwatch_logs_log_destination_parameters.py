@@ -14,7 +14,7 @@ class CloudwatchLogsLogDestinationParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudwatchLogsLogDestinationParameters) -> dict:
+def _serialize_json(value: CloudwatchLogsLogDestinationParameters) -> dict:
     out: dict = {}
     out["LogGroupArn"] = value["log_group_arn"]
     return out

@@ -28,7 +28,7 @@ class UpdateThesaurusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateThesaurusRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateThesaurusRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     if "name" in value:
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: UpdateThesaurusRequest) -> dict:
     if "source_s3_path" in value:
         import capo_kendra.types.s3_path
 
-        out["SourceS3Path"] = capo_kendra.types.s3_path.serialize_aws_json_1_1(
+        out["SourceS3Path"] = capo_kendra.types.s3_path._serialize_aws_json_1_1(
             value["source_s3_path"]
         )
     return out

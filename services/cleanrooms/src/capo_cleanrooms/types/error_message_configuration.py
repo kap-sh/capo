@@ -14,20 +14,22 @@ class ErrorMessageConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ErrorMessageConfiguration) -> dict:
+def _serialize_json(value: ErrorMessageConfiguration) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.error_message_type
 
-    out["type"] = capo_cleanrooms.types.error_message_type.serialize_json(value["type"])
+    out["type"] = capo_cleanrooms.types.error_message_type._serialize_json(
+        value["type"]
+    )
     return out
 
 
-def deserialize_json(data: dict) -> ErrorMessageConfiguration:
+def _deserialize_json(data: dict) -> ErrorMessageConfiguration:
     out: ErrorMessageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_cleanrooms.types.error_message_type
 
-        out["type"] = capo_cleanrooms.types.error_message_type.deserialize_json(
+        out["type"] = capo_cleanrooms.types.error_message_type._deserialize_json(
             data["type"]
         )
     else:

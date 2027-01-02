@@ -11,7 +11,7 @@ ContentModerationDetections: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ContentModerationDetections:
+def _deserialize_aws_json_1_1(data: list) -> ContentModerationDetections:
     import capo_rekognition.types.content_moderation_detection
 
     out: ContentModerationDetections = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ContentModerationDetections:
         if item is None:
             continue
         out.append(
-            capo_rekognition.types.content_moderation_detection.deserialize_aws_json_1_1(
+            capo_rekognition.types.content_moderation_detection._deserialize_aws_json_1_1(
                 item
             )
         )

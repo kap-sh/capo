@@ -10,6 +10,6 @@ class DeleteResourceRecordSetProtectionsResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DeleteResourceRecordSetProtectionsResponse:
+def _deserialize_xml(el: Element) -> DeleteResourceRecordSetProtectionsResponse:
     out: DeleteResourceRecordSetProtectionsResponse = {}  # type: ignore[typeddict-item]
     return out

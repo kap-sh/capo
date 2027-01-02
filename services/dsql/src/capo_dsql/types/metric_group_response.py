@@ -14,12 +14,12 @@ class MetricGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MetricGroupResponse:
+def _deserialize_json(data: dict) -> MetricGroupResponse:
     out: MetricGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("metricGroup") is not None:
         import capo_dsql.types.metric_group
 
-        out["metric_group"] = capo_dsql.types.metric_group.deserialize_json(
+        out["metric_group"] = capo_dsql.types.metric_group._deserialize_json(
             data["metricGroup"]
         )
     else:

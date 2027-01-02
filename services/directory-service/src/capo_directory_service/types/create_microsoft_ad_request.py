@@ -41,7 +41,7 @@ class CreateMicrosoftADRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateMicrosoftADRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateMicrosoftADRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "short_name" in value:
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: CreateMicrosoftADRequest) -> dict:
     import capo_directory_service.types.directory_vpc_settings
 
     out["VpcSettings"] = (
-        capo_directory_service.types.directory_vpc_settings.serialize_aws_json_1_1(
+        capo_directory_service.types.directory_vpc_settings._serialize_aws_json_1_1(
             value["vpc_settings"]
         )
     )
@@ -60,21 +60,21 @@ def serialize_aws_json_1_1(value: CreateMicrosoftADRequest) -> dict:
         import capo_directory_service.types.directory_edition
 
         out["Edition"] = (
-            capo_directory_service.types.directory_edition.serialize_aws_json_1_1(
+            capo_directory_service.types.directory_edition._serialize_aws_json_1_1(
                 value["edition"]
             )
         )
     if "tags" in value:
         import capo_directory_service.types.tags
 
-        out["Tags"] = capo_directory_service.types.tags.serialize_aws_json_1_1(
+        out["Tags"] = capo_directory_service.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     if "network_type" in value:
         import capo_directory_service.types.network_type
 
         out["NetworkType"] = (
-            capo_directory_service.types.network_type.serialize_aws_json_1_1(
+            capo_directory_service.types.network_type._serialize_aws_json_1_1(
                 value["network_type"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_aws_json_1_1(value: CreateMicrosoftADRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateMicrosoftADRequest) -> dict:
+def _serialize_cbor(value: CreateMicrosoftADRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "short_name" in value:
@@ -93,30 +93,30 @@ def serialize_cbor(value: CreateMicrosoftADRequest) -> dict:
     import capo_directory_service.types.directory_vpc_settings
 
     out["VpcSettings"] = (
-        capo_directory_service.types.directory_vpc_settings.serialize_cbor(
+        capo_directory_service.types.directory_vpc_settings._serialize_cbor(
             value["vpc_settings"]
         )
     )
     if "edition" in value:
         import capo_directory_service.types.directory_edition
 
-        out["Edition"] = capo_directory_service.types.directory_edition.serialize_cbor(
+        out["Edition"] = capo_directory_service.types.directory_edition._serialize_cbor(
             value["edition"]
         )
     if "tags" in value:
         import capo_directory_service.types.tags
 
-        out["Tags"] = capo_directory_service.types.tags.serialize_cbor(value["tags"])
+        out["Tags"] = capo_directory_service.types.tags._serialize_cbor(value["tags"])
     if "network_type" in value:
         import capo_directory_service.types.network_type
 
-        out["NetworkType"] = capo_directory_service.types.network_type.serialize_cbor(
+        out["NetworkType"] = capo_directory_service.types.network_type._serialize_cbor(
             value["network_type"]
         )
     return out
 
 
-def redact_sensitive(value: CreateMicrosoftADRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateMicrosoftADRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

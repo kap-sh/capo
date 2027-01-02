@@ -19,7 +19,7 @@ UpdateSecurityGroupRuleDescriptionsIngressResult = TypedDict(
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> UpdateSecurityGroupRuleDescriptionsIngressResult:
     out: UpdateSecurityGroupRuleDescriptionsIngressResult = {}  # type: ignore[typeddict-item]

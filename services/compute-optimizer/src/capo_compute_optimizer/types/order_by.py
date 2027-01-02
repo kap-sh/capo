@@ -17,36 +17,38 @@ class OrderBy(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OrderBy) -> dict:
+def _serialize_aws_json_1_0(value: OrderBy) -> dict:
     out: dict = {}
     if "dimension" in value:
         import capo_compute_optimizer.types.dimension
 
         out["dimension"] = (
-            capo_compute_optimizer.types.dimension.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.dimension._serialize_aws_json_1_0(
                 value["dimension"]
             )
         )
     if "order" in value:
         import capo_compute_optimizer.types.order
 
-        out["order"] = capo_compute_optimizer.types.order.serialize_aws_json_1_0(
+        out["order"] = capo_compute_optimizer.types.order._serialize_aws_json_1_0(
             value["order"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OrderBy) -> dict:
+def _serialize_cbor(value: OrderBy) -> dict:
     out: dict = {}
     if "dimension" in value:
         import capo_compute_optimizer.types.dimension
 
-        out["dimension"] = capo_compute_optimizer.types.dimension.serialize_cbor(
+        out["dimension"] = capo_compute_optimizer.types.dimension._serialize_cbor(
             value["dimension"]
         )
     if "order" in value:
         import capo_compute_optimizer.types.order
 
-        out["order"] = capo_compute_optimizer.types.order.serialize_cbor(value["order"])
+        out["order"] = capo_compute_optimizer.types.order._serialize_cbor(
+            value["order"]
+        )
     return out

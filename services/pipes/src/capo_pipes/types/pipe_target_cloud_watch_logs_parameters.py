@@ -17,7 +17,7 @@ class PipeTargetCloudWatchLogsParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipeTargetCloudWatchLogsParameters) -> dict:
+def _serialize_json(value: PipeTargetCloudWatchLogsParameters) -> dict:
     out: dict = {}
     if "log_stream_name" in value:
         out["LogStreamName"] = value["log_stream_name"]
@@ -26,7 +26,7 @@ def serialize_json(value: PipeTargetCloudWatchLogsParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PipeTargetCloudWatchLogsParameters:
+def _deserialize_json(data: dict) -> PipeTargetCloudWatchLogsParameters:
     out: PipeTargetCloudWatchLogsParameters = {}  # type: ignore[typeddict-item]
     if data.get("LogStreamName") is not None:
         out["log_stream_name"] = data["LogStreamName"]

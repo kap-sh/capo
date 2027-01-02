@@ -28,7 +28,7 @@ class UnmaterializedCalculatedColumn(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnmaterializedCalculatedColumn) -> dict:
+def _serialize_json(value: UnmaterializedCalculatedColumn) -> dict:
     out: dict = {}
     out["ColumnId"] = value["column_id"]
     out["ColumnName"] = value["column_name"]
@@ -36,19 +36,19 @@ def serialize_json(value: UnmaterializedCalculatedColumn) -> dict:
     if "type" in value:
         import capo_quicksight.types.column_data_type
 
-        out["Type"] = capo_quicksight.types.column_data_type.serialize_json(
+        out["Type"] = capo_quicksight.types.column_data_type._serialize_json(
             value["type"]
         )
     if "sub_type" in value:
         import capo_quicksight.types.column_data_sub_type
 
-        out["SubType"] = capo_quicksight.types.column_data_sub_type.serialize_json(
+        out["SubType"] = capo_quicksight.types.column_data_sub_type._serialize_json(
             value["sub_type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> UnmaterializedCalculatedColumn:
+def _deserialize_json(data: dict) -> UnmaterializedCalculatedColumn:
     out: UnmaterializedCalculatedColumn = {}  # type: ignore[typeddict-item]
     if data.get("ColumnId") is not None:
         out["column_id"] = data["ColumnId"]
@@ -65,19 +65,19 @@ def deserialize_json(data: dict) -> UnmaterializedCalculatedColumn:
     if data.get("Type") is not None:
         import capo_quicksight.types.column_data_type
 
-        out["type"] = capo_quicksight.types.column_data_type.deserialize_json(
+        out["type"] = capo_quicksight.types.column_data_type._deserialize_json(
             data["Type"]
         )
     if data.get("SubType") is not None:
         import capo_quicksight.types.column_data_sub_type
 
-        out["sub_type"] = capo_quicksight.types.column_data_sub_type.deserialize_json(
+        out["sub_type"] = capo_quicksight.types.column_data_sub_type._deserialize_json(
             data["SubType"]
         )
     return out
 
 
-def redact_sensitive(value: UnmaterializedCalculatedColumn) -> dict[str, Any]:
+def _redact_sensitive(value: UnmaterializedCalculatedColumn) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expression" in value:
         out["expression"] = "*** Sensitive Data Redacted ***"

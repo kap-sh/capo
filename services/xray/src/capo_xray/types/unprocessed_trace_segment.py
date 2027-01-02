@@ -18,7 +18,7 @@ class UnprocessedTraceSegment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UnprocessedTraceSegment:
+def _deserialize_json(data: dict) -> UnprocessedTraceSegment:
     out: UnprocessedTraceSegment = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]

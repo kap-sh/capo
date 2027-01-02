@@ -11,9 +11,9 @@ CmafTimedMetadataId3Frame: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmafTimedMetadataId3Frame) -> str:
+def _serialize_json(value: CmafTimedMetadataId3Frame) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CmafTimedMetadataId3Frame:
+def _deserialize_json(data: str) -> CmafTimedMetadataId3Frame:
     return cast(CmafTimedMetadataId3Frame, data)

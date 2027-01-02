@@ -10,9 +10,9 @@ Fmp4NielsenId3Behavior: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Fmp4NielsenId3Behavior) -> str:
+def _serialize_json(value: Fmp4NielsenId3Behavior) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Fmp4NielsenId3Behavior:
+def _deserialize_json(data: str) -> Fmp4NielsenId3Behavior:
     return cast(Fmp4NielsenId3Behavior, data)

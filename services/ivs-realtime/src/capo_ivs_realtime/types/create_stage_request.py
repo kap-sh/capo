@@ -27,7 +27,7 @@ class CreateStageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateStageRequest) -> dict:
+def _serialize_json(value: CreateStageRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -35,19 +35,19 @@ def serialize_json(value: CreateStageRequest) -> dict:
         import capo_ivs_realtime.types.participant_token_configurations
 
         out["participantTokenConfigurations"] = (
-            capo_ivs_realtime.types.participant_token_configurations.serialize_json(
+            capo_ivs_realtime.types.participant_token_configurations._serialize_json(
                 value["participant_token_configurations"]
             )
         )
     if "tags" in value:
         import capo_ivs_realtime.types.tags
 
-        out["tags"] = capo_ivs_realtime.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_ivs_realtime.types.tags._serialize_json(value["tags"])
     if "auto_participant_recording_configuration" in value:
         import capo_ivs_realtime.types.auto_participant_recording_configuration
 
         out["autoParticipantRecordingConfiguration"] = (
-            capo_ivs_realtime.types.auto_participant_recording_configuration.serialize_json(
+            capo_ivs_realtime.types.auto_participant_recording_configuration._serialize_json(
                 value["auto_participant_recording_configuration"]
             )
         )

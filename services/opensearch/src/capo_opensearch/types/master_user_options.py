@@ -20,7 +20,7 @@ class MasterUserOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MasterUserOptions) -> dict:
+def _serialize_json(value: MasterUserOptions) -> dict:
     out: dict = {}
     if "master_user_arn" in value:
         out["MasterUserARN"] = value["master_user_arn"]
@@ -31,7 +31,7 @@ def serialize_json(value: MasterUserOptions) -> dict:
     return out
 
 
-def redact_sensitive(value: MasterUserOptions) -> dict[str, Any]:
+def _redact_sensitive(value: MasterUserOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "master_user_name" in value:
         out["master_user_name"] = "*** Sensitive Data Redacted ***"

@@ -21,13 +21,13 @@ class BatchGetCollectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BatchGetCollectionResponse:
+def _deserialize_aws_json_1_0(data: dict) -> BatchGetCollectionResponse:
     out: BatchGetCollectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("collectionDetails") is not None:
         import capo_opensearchserverless.types.collection_details
 
         out["collection_details"] = (
-            capo_opensearchserverless.types.collection_details.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.collection_details._deserialize_aws_json_1_0(
                 data["collectionDetails"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchGetCollectionResponse:
         import capo_opensearchserverless.types.collection_error_details
 
         out["collection_error_details"] = (
-            capo_opensearchserverless.types.collection_error_details.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.collection_error_details._deserialize_aws_json_1_0(
                 data["collectionErrorDetails"]
             )
         )

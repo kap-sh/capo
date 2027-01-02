@@ -29,7 +29,7 @@ class Snapshot(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Snapshot:
+def _deserialize_aws_json_1_1(data: dict) -> Snapshot:
     out: Snapshot = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> Snapshot:
         import capo_directory_service.types.snapshot_type
 
         out["type"] = (
-            capo_directory_service.types.snapshot_type.deserialize_aws_json_1_1(
+            capo_directory_service.types.snapshot_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> Snapshot:
         import capo_directory_service.types.snapshot_status
 
         out["status"] = (
-            capo_directory_service.types.snapshot_status.deserialize_aws_json_1_1(
+            capo_directory_service.types.snapshot_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> Snapshot:
         import capo_directory_service.types.start_time
 
         out["start_time"] = (
-            capo_directory_service.types.start_time.deserialize_aws_json_1_1(
+            capo_directory_service.types.start_time._deserialize_aws_json_1_1(
                 data["StartTime"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> Snapshot:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Snapshot:
+def _deserialize_cbor(data: dict) -> Snapshot:
     out: Snapshot = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -74,7 +74,7 @@ def deserialize_cbor(data: dict) -> Snapshot:
     if data.get("Type") is not None:
         import capo_directory_service.types.snapshot_type
 
-        out["type"] = capo_directory_service.types.snapshot_type.deserialize_cbor(
+        out["type"] = capo_directory_service.types.snapshot_type._deserialize_cbor(
             data["Type"]
         )
     if data.get("Name") is not None:
@@ -82,13 +82,13 @@ def deserialize_cbor(data: dict) -> Snapshot:
     if data.get("Status") is not None:
         import capo_directory_service.types.snapshot_status
 
-        out["status"] = capo_directory_service.types.snapshot_status.deserialize_cbor(
+        out["status"] = capo_directory_service.types.snapshot_status._deserialize_cbor(
             data["Status"]
         )
     if data.get("StartTime") is not None:
         import capo_directory_service.types.start_time
 
-        out["start_time"] = capo_directory_service.types.start_time.deserialize_cbor(
+        out["start_time"] = capo_directory_service.types.start_time._deserialize_cbor(
             data["StartTime"]
         )
     return out

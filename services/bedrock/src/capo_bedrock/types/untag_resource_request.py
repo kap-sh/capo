@@ -17,10 +17,10 @@ class UntagResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UntagResourceRequest) -> dict:
+def _serialize_json(value: UntagResourceRequest) -> dict:
     out: dict = {}
     out["resourceARN"] = value["resource_arn"]
     import capo_bedrock.types.tag_key_list
 
-    out["tagKeys"] = capo_bedrock.types.tag_key_list.serialize_json(value["tag_keys"])
+    out["tagKeys"] = capo_bedrock.types.tag_key_list._serialize_json(value["tag_keys"])
     return out

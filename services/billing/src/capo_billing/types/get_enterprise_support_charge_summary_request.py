@@ -14,7 +14,7 @@ class GetEnterpriseSupportChargeSummaryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetEnterpriseSupportChargeSummaryRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetEnterpriseSupportChargeSummaryRequest) -> dict:
     out: dict = {}
     out["billingMonth"] = value["billing_month"]
     return out

@@ -23,7 +23,7 @@ class DeleteDataCellsFilterRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteDataCellsFilterRequest) -> dict:
+def _serialize_json(value: DeleteDataCellsFilterRequest) -> dict:
     out: dict = {}
     if "table_catalog_id" in value:
         out["TableCatalogId"] = value["table_catalog_id"]

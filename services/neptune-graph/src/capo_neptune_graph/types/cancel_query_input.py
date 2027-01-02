@@ -16,6 +16,6 @@ class CancelQueryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelQueryInput) -> dict:
+def _serialize_json(value: CancelQueryInput) -> dict:
     out: dict = {}
     return out

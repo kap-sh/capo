@@ -27,7 +27,7 @@ class AwsDynamoDbTableProvisionedThroughput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsDynamoDbTableProvisionedThroughput) -> dict:
+def _serialize_json(value: AwsDynamoDbTableProvisionedThroughput) -> dict:
     out: dict = {}
     if "last_decrease_date_time" in value:
         out["LastDecreaseDateTime"] = value["last_decrease_date_time"]
@@ -42,7 +42,7 @@ def serialize_json(value: AwsDynamoDbTableProvisionedThroughput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsDynamoDbTableProvisionedThroughput:
+def _deserialize_json(data: dict) -> AwsDynamoDbTableProvisionedThroughput:
     out: AwsDynamoDbTableProvisionedThroughput = {}  # type: ignore[typeddict-item]
     if data.get("LastDecreaseDateTime") is not None:
         out["last_decrease_date_time"] = data["LastDecreaseDateTime"]

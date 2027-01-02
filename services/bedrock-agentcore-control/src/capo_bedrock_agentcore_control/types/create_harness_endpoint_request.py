@@ -37,7 +37,7 @@ class CreateHarnessEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateHarnessEndpointRequest) -> dict:
+def _serialize_json(value: CreateHarnessEndpointRequest) -> dict:
     out: dict = {}
     out["endpointName"] = value["endpoint_name"]
     if "target_version" in value:
@@ -49,7 +49,7 @@ def serialize_json(value: CreateHarnessEndpointRequest) -> dict:
     if "tags" in value:
         import capo_bedrock_agentcore_control.types.tags_map
 
-        out["tags"] = capo_bedrock_agentcore_control.types.tags_map.serialize_json(
+        out["tags"] = capo_bedrock_agentcore_control.types.tags_map._serialize_json(
             value["tags"]
         )
     return out

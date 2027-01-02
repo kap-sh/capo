@@ -31,7 +31,7 @@ class Result(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Result:
+def _deserialize_json(data: dict) -> Result:
     out: Result = {}  # type: ignore[typeddict-item]
     if data.get("analysisType") is not None:
         out["analysis_type"] = data["analysisType"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> Result:
         import capo_migrationhubstrategy.types.analysis_status_union
 
         out["analysis_status"] = (
-            capo_migrationhubstrategy.types.analysis_status_union.deserialize_json(
+            capo_migrationhubstrategy.types.analysis_status_union._deserialize_json(
                 data["analysisStatus"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> Result:
         import capo_migrationhubstrategy.types.antipattern_report_result_list
 
         out["antipattern_report_result_list"] = (
-            capo_migrationhubstrategy.types.antipattern_report_result_list.deserialize_json(
+            capo_migrationhubstrategy.types.antipattern_report_result_list._deserialize_json(
                 data["antipatternReportResultList"]
             )
         )

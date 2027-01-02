@@ -19,7 +19,7 @@ class GetFinancialRecordRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetFinancialRecordRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetFinancialRecordRequest) -> dict:
     out: dict = {}
     if "identifier" in value:
         out["identifier"] = value["identifier"]

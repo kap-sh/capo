@@ -14,6 +14,6 @@ class DeleteReservationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteReservationRequest) -> dict:
+def _serialize_json(value: DeleteReservationRequest) -> dict:
     out: dict = {}
     return out

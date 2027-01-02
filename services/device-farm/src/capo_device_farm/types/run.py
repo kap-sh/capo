@@ -136,7 +136,7 @@ class Run(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Run:
+def _deserialize_aws_json_1_1(data: dict) -> Run:
     out: Run = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -145,28 +145,28 @@ def deserialize_aws_json_1_1(data: dict) -> Run:
     if data.get("type") is not None:
         import capo_device_farm.types.test_type
 
-        out["type"] = capo_device_farm.types.test_type.deserialize_aws_json_1_1(
+        out["type"] = capo_device_farm.types.test_type._deserialize_aws_json_1_1(
             data["type"]
         )
     if data.get("platform") is not None:
         import capo_device_farm.types.device_platform
 
         out["platform"] = (
-            capo_device_farm.types.device_platform.deserialize_aws_json_1_1(
+            capo_device_farm.types.device_platform._deserialize_aws_json_1_1(
                 data["platform"]
             )
         )
     if data.get("created") is not None:
         import capo_device_farm.types.date_time
 
-        out["created"] = capo_device_farm.types.date_time.deserialize_aws_json_1_1(
+        out["created"] = capo_device_farm.types.date_time._deserialize_aws_json_1_1(
             data["created"]
         )
     if data.get("status") is not None:
         import capo_device_farm.types.execution_status
 
         out["status"] = (
-            capo_device_farm.types.execution_status.deserialize_aws_json_1_1(
+            capo_device_farm.types.execution_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -174,26 +174,26 @@ def deserialize_aws_json_1_1(data: dict) -> Run:
         import capo_device_farm.types.execution_result
 
         out["result"] = (
-            capo_device_farm.types.execution_result.deserialize_aws_json_1_1(
+            capo_device_farm.types.execution_result._deserialize_aws_json_1_1(
                 data["result"]
             )
         )
     if data.get("started") is not None:
         import capo_device_farm.types.date_time
 
-        out["started"] = capo_device_farm.types.date_time.deserialize_aws_json_1_1(
+        out["started"] = capo_device_farm.types.date_time._deserialize_aws_json_1_1(
             data["started"]
         )
     if data.get("stopped") is not None:
         import capo_device_farm.types.date_time
 
-        out["stopped"] = capo_device_farm.types.date_time.deserialize_aws_json_1_1(
+        out["stopped"] = capo_device_farm.types.date_time._deserialize_aws_json_1_1(
             data["stopped"]
         )
     if data.get("counters") is not None:
         import capo_device_farm.types.counters
 
-        out["counters"] = capo_device_farm.types.counters.deserialize_aws_json_1_1(
+        out["counters"] = capo_device_farm.types.counters._deserialize_aws_json_1_1(
             data["counters"]
         )
     if data.get("message") is not None:
@@ -206,7 +206,7 @@ def deserialize_aws_json_1_1(data: dict) -> Run:
         import capo_device_farm.types.billing_method
 
         out["billing_method"] = (
-            capo_device_farm.types.billing_method.deserialize_aws_json_1_1(
+            capo_device_farm.types.billing_method._deserialize_aws_json_1_1(
                 data["billingMethod"]
             )
         )
@@ -214,7 +214,7 @@ def deserialize_aws_json_1_1(data: dict) -> Run:
         import capo_device_farm.types.device_minutes
 
         out["device_minutes"] = (
-            capo_device_farm.types.device_minutes.deserialize_aws_json_1_1(
+            capo_device_farm.types.device_minutes._deserialize_aws_json_1_1(
                 data["deviceMinutes"]
             )
         )
@@ -222,7 +222,7 @@ def deserialize_aws_json_1_1(data: dict) -> Run:
         import capo_device_farm.types.network_profile
 
         out["network_profile"] = (
-            capo_device_farm.types.network_profile.deserialize_aws_json_1_1(
+            capo_device_farm.types.network_profile._deserialize_aws_json_1_1(
                 data["networkProfile"]
             )
         )
@@ -230,7 +230,7 @@ def deserialize_aws_json_1_1(data: dict) -> Run:
         import capo_device_farm.types.device_proxy
 
         out["device_proxy"] = (
-            capo_device_farm.types.device_proxy.deserialize_aws_json_1_1(
+            capo_device_farm.types.device_proxy._deserialize_aws_json_1_1(
                 data["deviceProxy"]
             )
         )
@@ -240,7 +240,7 @@ def deserialize_aws_json_1_1(data: dict) -> Run:
         import capo_device_farm.types.execution_result_code
 
         out["result_code"] = (
-            capo_device_farm.types.execution_result_code.deserialize_aws_json_1_1(
+            capo_device_farm.types.execution_result_code._deserialize_aws_json_1_1(
                 data["resultCode"]
             )
         )
@@ -259,20 +259,20 @@ def deserialize_aws_json_1_1(data: dict) -> Run:
     if data.get("radios") is not None:
         import capo_device_farm.types.radios
 
-        out["radios"] = capo_device_farm.types.radios.deserialize_aws_json_1_1(
+        out["radios"] = capo_device_farm.types.radios._deserialize_aws_json_1_1(
             data["radios"]
         )
     if data.get("location") is not None:
         import capo_device_farm.types.location
 
-        out["location"] = capo_device_farm.types.location.deserialize_aws_json_1_1(
+        out["location"] = capo_device_farm.types.location._deserialize_aws_json_1_1(
             data["location"]
         )
     if data.get("customerArtifactPaths") is not None:
         import capo_device_farm.types.customer_artifact_paths
 
         out["customer_artifact_paths"] = (
-            capo_device_farm.types.customer_artifact_paths.deserialize_aws_json_1_1(
+            capo_device_farm.types.customer_artifact_paths._deserialize_aws_json_1_1(
                 data["customerArtifactPaths"]
             )
         )
@@ -288,14 +288,14 @@ def deserialize_aws_json_1_1(data: dict) -> Run:
         import capo_device_farm.types.device_selection_result
 
         out["device_selection_result"] = (
-            capo_device_farm.types.device_selection_result.deserialize_aws_json_1_1(
+            capo_device_farm.types.device_selection_result._deserialize_aws_json_1_1(
                 data["deviceSelectionResult"]
             )
         )
     if data.get("vpcConfig") is not None:
         import capo_device_farm.types.vpc_config
 
-        out["vpc_config"] = capo_device_farm.types.vpc_config.deserialize_aws_json_1_1(
+        out["vpc_config"] = capo_device_farm.types.vpc_config._deserialize_aws_json_1_1(
             data["vpcConfig"]
         )
     if data.get("executionRoleArn") is not None:
@@ -304,7 +304,7 @@ def deserialize_aws_json_1_1(data: dict) -> Run:
         import capo_device_farm.types.environment_variables
 
         out["environment_variables"] = (
-            capo_device_farm.types.environment_variables.deserialize_aws_json_1_1(
+            capo_device_farm.types.environment_variables._deserialize_aws_json_1_1(
                 data["environmentVariables"]
             )
         )
@@ -312,25 +312,25 @@ def deserialize_aws_json_1_1(data: dict) -> Run:
         import capo_device_farm.types.insights_types
 
         out["insights_types"] = (
-            capo_device_farm.types.insights_types.deserialize_aws_json_1_1(
+            capo_device_farm.types.insights_types._deserialize_aws_json_1_1(
                 data["insightsTypes"]
             )
         )
     if data.get("insights") is not None:
         import capo_device_farm.types.run_insights
 
-        out["insights"] = capo_device_farm.types.run_insights.deserialize_aws_json_1_1(
+        out["insights"] = capo_device_farm.types.run_insights._deserialize_aws_json_1_1(
             data["insights"]
         )
     return out
 
 
-def redact_sensitive(value: Run) -> dict[str, Any]:
+def _redact_sensitive(value: Run) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "insights" in value:
         import capo_device_farm.types.run_insights
 
-        out["insights"] = capo_device_farm.types.run_insights.redact_sensitive(
+        out["insights"] = capo_device_farm.types.run_insights._redact_sensitive(
             value["insights"]
         )
     return out

@@ -18,21 +18,21 @@ class MCPToolDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MCPToolDetail) -> dict:
+def _serialize_json(value: MCPToolDetail) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "tool_classification" in value:
         import capo_devops_agent.types.tool_classification
 
         out["toolClassification"] = (
-            capo_devops_agent.types.tool_classification.serialize_json(
+            capo_devops_agent.types.tool_classification._serialize_json(
                 value["tool_classification"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MCPToolDetail:
+def _deserialize_json(data: dict) -> MCPToolDetail:
     out: MCPToolDetail = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> MCPToolDetail:
         import capo_devops_agent.types.tool_classification
 
         out["tool_classification"] = (
-            capo_devops_agent.types.tool_classification.deserialize_json(
+            capo_devops_agent.types.tool_classification._deserialize_json(
                 data["toolClassification"]
             )
         )

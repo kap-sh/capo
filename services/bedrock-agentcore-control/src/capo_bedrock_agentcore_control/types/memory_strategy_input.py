@@ -48,7 +48,7 @@ MemoryStrategyInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemoryStrategyInput) -> dict:
+def _serialize_json(value: MemoryStrategyInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"MemoryStrategyInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -57,7 +57,7 @@ def serialize_json(value: MemoryStrategyInput) -> dict:
         import capo_bedrock_agentcore_control.types.semantic_memory_strategy_input
 
         return {
-            "semanticMemoryStrategy": capo_bedrock_agentcore_control.types.semantic_memory_strategy_input.serialize_json(
+            "semanticMemoryStrategy": capo_bedrock_agentcore_control.types.semantic_memory_strategy_input._serialize_json(
                 value["semanticMemoryStrategy"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_json(value: MemoryStrategyInput) -> dict:
         import capo_bedrock_agentcore_control.types.summary_memory_strategy_input
 
         return {
-            "summaryMemoryStrategy": capo_bedrock_agentcore_control.types.summary_memory_strategy_input.serialize_json(
+            "summaryMemoryStrategy": capo_bedrock_agentcore_control.types.summary_memory_strategy_input._serialize_json(
                 value["summaryMemoryStrategy"]
             )
         }
@@ -73,7 +73,7 @@ def serialize_json(value: MemoryStrategyInput) -> dict:
         import capo_bedrock_agentcore_control.types.user_preference_memory_strategy_input
 
         return {
-            "userPreferenceMemoryStrategy": capo_bedrock_agentcore_control.types.user_preference_memory_strategy_input.serialize_json(
+            "userPreferenceMemoryStrategy": capo_bedrock_agentcore_control.types.user_preference_memory_strategy_input._serialize_json(
                 value["userPreferenceMemoryStrategy"]
             )
         }
@@ -81,7 +81,7 @@ def serialize_json(value: MemoryStrategyInput) -> dict:
         import capo_bedrock_agentcore_control.types.custom_memory_strategy_input
 
         return {
-            "customMemoryStrategy": capo_bedrock_agentcore_control.types.custom_memory_strategy_input.serialize_json(
+            "customMemoryStrategy": capo_bedrock_agentcore_control.types.custom_memory_strategy_input._serialize_json(
                 value["customMemoryStrategy"]
             )
         }
@@ -89,7 +89,7 @@ def serialize_json(value: MemoryStrategyInput) -> dict:
         import capo_bedrock_agentcore_control.types.episodic_memory_strategy_input
 
         return {
-            "episodicMemoryStrategy": capo_bedrock_agentcore_control.types.episodic_memory_strategy_input.serialize_json(
+            "episodicMemoryStrategy": capo_bedrock_agentcore_control.types.episodic_memory_strategy_input._serialize_json(
                 value["episodicMemoryStrategy"]
             )
         }
@@ -97,13 +97,13 @@ def serialize_json(value: MemoryStrategyInput) -> dict:
         raise SerializationError("MemoryStrategyInput: no variant present")
 
 
-def redact_sensitive(value: MemoryStrategyInput) -> dict[str, Any]:
+def _redact_sensitive(value: MemoryStrategyInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "semanticMemoryStrategy" in value:
         import capo_bedrock_agentcore_control.types.semantic_memory_strategy_input
 
         out["semanticMemoryStrategy"] = (
-            capo_bedrock_agentcore_control.types.semantic_memory_strategy_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.semantic_memory_strategy_input._redact_sensitive(
                 value["semanticMemoryStrategy"]
             )
         )
@@ -111,7 +111,7 @@ def redact_sensitive(value: MemoryStrategyInput) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.summary_memory_strategy_input
 
         out["summaryMemoryStrategy"] = (
-            capo_bedrock_agentcore_control.types.summary_memory_strategy_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.summary_memory_strategy_input._redact_sensitive(
                 value["summaryMemoryStrategy"]
             )
         )
@@ -119,7 +119,7 @@ def redact_sensitive(value: MemoryStrategyInput) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.user_preference_memory_strategy_input
 
         out["userPreferenceMemoryStrategy"] = (
-            capo_bedrock_agentcore_control.types.user_preference_memory_strategy_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.user_preference_memory_strategy_input._redact_sensitive(
                 value["userPreferenceMemoryStrategy"]
             )
         )
@@ -127,7 +127,7 @@ def redact_sensitive(value: MemoryStrategyInput) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.custom_memory_strategy_input
 
         out["customMemoryStrategy"] = (
-            capo_bedrock_agentcore_control.types.custom_memory_strategy_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.custom_memory_strategy_input._redact_sensitive(
                 value["customMemoryStrategy"]
             )
         )
@@ -135,7 +135,7 @@ def redact_sensitive(value: MemoryStrategyInput) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.episodic_memory_strategy_input
 
         out["episodicMemoryStrategy"] = (
-            capo_bedrock_agentcore_control.types.episodic_memory_strategy_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.episodic_memory_strategy_input._redact_sensitive(
                 value["episodicMemoryStrategy"]
             )
         )

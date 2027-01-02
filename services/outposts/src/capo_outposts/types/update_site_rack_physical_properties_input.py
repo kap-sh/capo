@@ -47,63 +47,63 @@ class UpdateSiteRackPhysicalPropertiesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSiteRackPhysicalPropertiesInput) -> dict:
+def _serialize_json(value: UpdateSiteRackPhysicalPropertiesInput) -> dict:
     out: dict = {}
     if "power_draw_kva" in value:
         import capo_outposts.types.power_draw_kva
 
-        out["PowerDrawKva"] = capo_outposts.types.power_draw_kva.serialize_json(
+        out["PowerDrawKva"] = capo_outposts.types.power_draw_kva._serialize_json(
             value["power_draw_kva"]
         )
     if "power_phase" in value:
         import capo_outposts.types.power_phase
 
-        out["PowerPhase"] = capo_outposts.types.power_phase.serialize_json(
+        out["PowerPhase"] = capo_outposts.types.power_phase._serialize_json(
             value["power_phase"]
         )
     if "power_connector" in value:
         import capo_outposts.types.power_connector
 
-        out["PowerConnector"] = capo_outposts.types.power_connector.serialize_json(
+        out["PowerConnector"] = capo_outposts.types.power_connector._serialize_json(
             value["power_connector"]
         )
     if "power_feed_drop" in value:
         import capo_outposts.types.power_feed_drop
 
-        out["PowerFeedDrop"] = capo_outposts.types.power_feed_drop.serialize_json(
+        out["PowerFeedDrop"] = capo_outposts.types.power_feed_drop._serialize_json(
             value["power_feed_drop"]
         )
     if "uplink_gbps" in value:
         import capo_outposts.types.uplink_gbps
 
-        out["UplinkGbps"] = capo_outposts.types.uplink_gbps.serialize_json(
+        out["UplinkGbps"] = capo_outposts.types.uplink_gbps._serialize_json(
             value["uplink_gbps"]
         )
     if "uplink_count" in value:
         import capo_outposts.types.uplink_count
 
-        out["UplinkCount"] = capo_outposts.types.uplink_count.serialize_json(
+        out["UplinkCount"] = capo_outposts.types.uplink_count._serialize_json(
             value["uplink_count"]
         )
     if "fiber_optic_cable_type" in value:
         import capo_outposts.types.fiber_optic_cable_type
 
         out["FiberOpticCableType"] = (
-            capo_outposts.types.fiber_optic_cable_type.serialize_json(
+            capo_outposts.types.fiber_optic_cable_type._serialize_json(
                 value["fiber_optic_cable_type"]
             )
         )
     if "optical_standard" in value:
         import capo_outposts.types.optical_standard
 
-        out["OpticalStandard"] = capo_outposts.types.optical_standard.serialize_json(
+        out["OpticalStandard"] = capo_outposts.types.optical_standard._serialize_json(
             value["optical_standard"]
         )
     if "maximum_supported_weight_lbs" in value:
         import capo_outposts.types.maximum_supported_weight_lbs
 
         out["MaximumSupportedWeightLbs"] = (
-            capo_outposts.types.maximum_supported_weight_lbs.serialize_json(
+            capo_outposts.types.maximum_supported_weight_lbs._serialize_json(
                 value["maximum_supported_weight_lbs"]
             )
         )

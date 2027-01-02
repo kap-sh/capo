@@ -25,26 +25,26 @@ class ConfigurationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfigurationSummary:
+def _deserialize_json(data: dict) -> ConfigurationSummary:
     out: ConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Sources") is not None:
         import capo_observabilityadmin.types.sources
 
-        out["sources"] = capo_observabilityadmin.types.sources.deserialize_json(
+        out["sources"] = capo_observabilityadmin.types.sources._deserialize_json(
             data["Sources"]
         )
     if data.get("DataSources") is not None:
         import capo_observabilityadmin.types.data_sources
 
         out["data_sources"] = (
-            capo_observabilityadmin.types.data_sources.deserialize_json(
+            capo_observabilityadmin.types.data_sources._deserialize_json(
                 data["DataSources"]
             )
         )
     if data.get("Processors") is not None:
         import capo_observabilityadmin.types.processors
 
-        out["processors"] = capo_observabilityadmin.types.processors.deserialize_json(
+        out["processors"] = capo_observabilityadmin.types.processors._deserialize_json(
             data["Processors"]
         )
     if data.get("ProcessorCount") is not None:
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> ConfigurationSummary:
     if data.get("Sinks") is not None:
         import capo_observabilityadmin.types.sinks
 
-        out["sinks"] = capo_observabilityadmin.types.sinks.deserialize_json(
+        out["sinks"] = capo_observabilityadmin.types.sinks._deserialize_json(
             data["Sinks"]
         )
     return out

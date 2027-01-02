@@ -11,12 +11,12 @@ DeviceQueueInfoList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DeviceQueueInfoList:
+def _deserialize_json(data: list) -> DeviceQueueInfoList:
     import capo_braket.types.device_queue_info
 
     out: DeviceQueueInfoList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_braket.types.device_queue_info.deserialize_json(item))
+        out.append(capo_braket.types.device_queue_info._deserialize_json(item))
     return out

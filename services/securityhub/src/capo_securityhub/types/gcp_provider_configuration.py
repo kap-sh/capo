@@ -24,7 +24,7 @@ class GcpProviderConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GcpProviderConfiguration) -> dict:
+def _serialize_json(value: GcpProviderConfiguration) -> dict:
     out: dict = {}
     if "aws_config_connector_arn" in value:
         out["AWSConfigConnectorArn"] = value["aws_config_connector_arn"]
@@ -32,14 +32,14 @@ def serialize_json(value: GcpProviderConfiguration) -> dict:
         import capo_securityhub.types.gcp_scope_configuration
 
         out["ScopeConfiguration"] = (
-            capo_securityhub.types.gcp_scope_configuration.serialize_json(
+            capo_securityhub.types.gcp_scope_configuration._serialize_json(
                 value["scope_configuration"]
             )
         )
     if "gcp_regions" in value:
         import capo_securityhub.types.gcp_region_list
 
-        out["GCPRegions"] = capo_securityhub.types.gcp_region_list.serialize_json(
+        out["GCPRegions"] = capo_securityhub.types.gcp_region_list._serialize_json(
             value["gcp_regions"]
         )
     return out

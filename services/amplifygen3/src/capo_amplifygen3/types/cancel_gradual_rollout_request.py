@@ -20,6 +20,6 @@ class CancelGradualRolloutRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelGradualRolloutRequest) -> dict:
+def _serialize_json(value: CancelGradualRolloutRequest) -> dict:
     out: dict = {}
     return out

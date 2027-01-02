@@ -14,12 +14,12 @@ class SplitOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SplitOperation) -> dict:
+def _serialize_json(value: SplitOperation) -> dict:
     out: dict = {}
     if "split_constructs" in value:
         import capo_mgn.types.split_constructs
 
-        out["splitConstructs"] = capo_mgn.types.split_constructs.serialize_json(
+        out["splitConstructs"] = capo_mgn.types.split_constructs._serialize_json(
             value["split_constructs"]
         )
     return out

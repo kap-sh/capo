@@ -20,7 +20,7 @@ class AWSAccount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AWSAccount) -> dict:
+def _serialize_json(value: AWSAccount) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]
@@ -31,7 +31,7 @@ def serialize_json(value: AWSAccount) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AWSAccount:
+def _deserialize_json(data: dict) -> AWSAccount:
     out: AWSAccount = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> AWSAccount:
     return out
 
 
-def redact_sensitive(value: AWSAccount) -> dict[str, Any]:
+def _redact_sensitive(value: AWSAccount) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email_address" in value:
         out["email_address"] = "*** Sensitive Data Redacted ***"

@@ -14,7 +14,7 @@ class CreateLimitResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateLimitResponse:
+def _deserialize_json(data: dict) -> CreateLimitResponse:
     out: CreateLimitResponse = {}  # type: ignore[typeddict-item]
     if data.get("limitId") is not None:
         out["limit_id"] = data["limitId"]

@@ -11,7 +11,7 @@ ModificationStateList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ModificationStateList:
+def _deserialize_aws_json_1_1(data: list) -> ModificationStateList:
     import capo_workspaces.types.modification_state
 
     out: ModificationStateList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> ModificationStateList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.modification_state.deserialize_aws_json_1_1(item)
+            capo_workspaces.types.modification_state._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ModificationStateList:
+def _deserialize_cbor(data: list) -> ModificationStateList:
     import capo_workspaces.types.modification_state
 
     out: ModificationStateList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_workspaces.types.modification_state.deserialize_cbor(item))
+        out.append(capo_workspaces.types.modification_state._deserialize_cbor(item))
     return out

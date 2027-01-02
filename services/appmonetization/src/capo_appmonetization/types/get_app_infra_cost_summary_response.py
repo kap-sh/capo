@@ -36,7 +36,7 @@ class GetAppInfraCostSummaryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAppInfraCostSummaryResponse:
+def _deserialize_json(data: dict) -> GetAppInfraCostSummaryResponse:
     out: GetAppInfraCostSummaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:
         out["app_id"] = data["appId"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> GetAppInfraCostSummaryResponse:
     if data.get("costType") is not None:
         import capo_appmonetization.types.cost_type
 
-        out["cost_type"] = capo_appmonetization.types.cost_type.deserialize_json(
+        out["cost_type"] = capo_appmonetization.types.cost_type._deserialize_json(
             data["costType"]
         )
     else:
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> GetAppInfraCostSummaryResponse:
     if data.get("currency") is not None:
         import capo_appmonetization.types.currency
 
-        out["currency"] = capo_appmonetization.types.currency.deserialize_json(
+        out["currency"] = capo_appmonetization.types.currency._deserialize_json(
             data["currency"]
         )
     else:
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> GetAppInfraCostSummaryResponse:
         import capo_appmonetization.types.infra_cost_summary_dimension
 
         out["group_by"] = (
-            capo_appmonetization.types.infra_cost_summary_dimension.deserialize_json(
+            capo_appmonetization.types.infra_cost_summary_dimension._deserialize_json(
                 data["groupBy"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> GetAppInfraCostSummaryResponse:
     if data.get("groups") is not None:
         import capo_appmonetization.types.cost_group_list
 
-        out["groups"] = capo_appmonetization.types.cost_group_list.deserialize_json(
+        out["groups"] = capo_appmonetization.types.cost_group_list._deserialize_json(
             data["groups"]
         )
     else:
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> GetAppInfraCostSummaryResponse:
     if data.get("startedAt") is not None:
         import capo_appmonetization.types.timestamp
 
-        out["started_at"] = capo_appmonetization.types.timestamp.deserialize_json(
+        out["started_at"] = capo_appmonetization.types.timestamp._deserialize_json(
             data["startedAt"]
         )
     else:
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> GetAppInfraCostSummaryResponse:
     if data.get("endedAt") is not None:
         import capo_appmonetization.types.timestamp
 
-        out["ended_at"] = capo_appmonetization.types.timestamp.deserialize_json(
+        out["ended_at"] = capo_appmonetization.types.timestamp._deserialize_json(
             data["endedAt"]
         )
     else:
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> GetAppInfraCostSummaryResponse:
     if data.get("updatedAt") is not None:
         import capo_appmonetization.types.timestamp
 
-        out["updated_at"] = capo_appmonetization.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_appmonetization.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:

@@ -29,7 +29,7 @@ class DescribedProfile(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribedProfile:
+def _deserialize_aws_json_1_1(data: dict) -> DescribedProfile:
     out: DescribedProfile = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -40,8 +40,10 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedProfile:
     if data.get("ProfileType") is not None:
         import capo_transfer.types.profile_type
 
-        out["profile_type"] = capo_transfer.types.profile_type.deserialize_aws_json_1_1(
-            data["ProfileType"]
+        out["profile_type"] = (
+            capo_transfer.types.profile_type._deserialize_aws_json_1_1(
+                data["ProfileType"]
+            )
         )
     if data.get("As2Id") is not None:
         out["as2_id"] = data["As2Id"]
@@ -49,12 +51,12 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedProfile:
         import capo_transfer.types.certificate_ids
 
         out["certificate_ids"] = (
-            capo_transfer.types.certificate_ids.deserialize_aws_json_1_1(
+            capo_transfer.types.certificate_ids._deserialize_aws_json_1_1(
                 data["CertificateIds"]
             )
         )
     if data.get("Tags") is not None:
         import capo_transfer.types.tags
 
-        out["tags"] = capo_transfer.types.tags.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_transfer.types.tags._deserialize_aws_json_1_1(data["Tags"])
     return out

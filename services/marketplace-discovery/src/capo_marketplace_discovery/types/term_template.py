@@ -21,12 +21,12 @@ TermTemplate: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TermTemplate:
+def _deserialize_json(data: dict) -> TermTemplate:
     if data.get("paymentScheduleTermTemplate") is not None:
         import capo_marketplace_discovery.types.payment_schedule_term_template
 
         return {
-            "paymentScheduleTermTemplate": capo_marketplace_discovery.types.payment_schedule_term_template.deserialize_json(
+            "paymentScheduleTermTemplate": capo_marketplace_discovery.types.payment_schedule_term_template._deserialize_json(
                 data["paymentScheduleTermTemplate"]
             )
         }

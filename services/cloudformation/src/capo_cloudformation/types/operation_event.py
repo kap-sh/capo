@@ -125,7 +125,7 @@ class OperationEvent(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> OperationEvent:
+def _deserialize_query(el: Element) -> OperationEvent:
     out: OperationEvent = {}  # type: ignore[typeddict-item]
     child_event_id = el.find("EventId")
     if child_event_id is not None:
@@ -141,7 +141,7 @@ def deserialize_query(el: Element) -> OperationEvent:
         import capo_cloudformation.types.operation_type
 
         out["operation_type"] = (
-            capo_cloudformation.types.operation_type.deserialize_query(
+            capo_cloudformation.types.operation_type._deserialize_query(
                 child_operation_type
             )
         )
@@ -150,7 +150,7 @@ def deserialize_query(el: Element) -> OperationEvent:
         import capo_cloudformation.types.beacon_stack_operation_status
 
         out["operation_status"] = (
-            capo_cloudformation.types.beacon_stack_operation_status.deserialize_query(
+            capo_cloudformation.types.beacon_stack_operation_status._deserialize_query(
                 child_operation_status
             )
         )
@@ -158,7 +158,7 @@ def deserialize_query(el: Element) -> OperationEvent:
     if child_event_type is not None:
         import capo_cloudformation.types.event_type
 
-        out["event_type"] = capo_cloudformation.types.event_type.deserialize_query(
+        out["event_type"] = capo_cloudformation.types.event_type._deserialize_query(
             child_event_type
         )
     child_logical_resource_id = el.find("LogicalResourceId")
@@ -174,21 +174,21 @@ def deserialize_query(el: Element) -> OperationEvent:
     if child_timestamp is not None:
         import capo_cloudformation.types.timestamp
 
-        out["timestamp"] = capo_cloudformation.types.timestamp.deserialize_query(
+        out["timestamp"] = capo_cloudformation.types.timestamp._deserialize_query(
             child_timestamp
         )
     child_start_time = el.find("StartTime")
     if child_start_time is not None:
         import capo_cloudformation.types.timestamp
 
-        out["start_time"] = capo_cloudformation.types.timestamp.deserialize_query(
+        out["start_time"] = capo_cloudformation.types.timestamp._deserialize_query(
             child_start_time
         )
     child_end_time = el.find("EndTime")
     if child_end_time is not None:
         import capo_cloudformation.types.timestamp
 
-        out["end_time"] = capo_cloudformation.types.timestamp.deserialize_query(
+        out["end_time"] = capo_cloudformation.types.timestamp._deserialize_query(
             child_end_time
         )
     child_resource_status = el.find("ResourceStatus")
@@ -196,7 +196,7 @@ def deserialize_query(el: Element) -> OperationEvent:
         import capo_cloudformation.types.resource_status
 
         out["resource_status"] = (
-            capo_cloudformation.types.resource_status.deserialize_query(
+            capo_cloudformation.types.resource_status._deserialize_query(
                 child_resource_status
             )
         )
@@ -216,7 +216,7 @@ def deserialize_query(el: Element) -> OperationEvent:
     if child_hook_status is not None:
         import capo_cloudformation.types.hook_status
 
-        out["hook_status"] = capo_cloudformation.types.hook_status.deserialize_query(
+        out["hook_status"] = capo_cloudformation.types.hook_status._deserialize_query(
             child_hook_status
         )
     child_hook_status_reason = el.find("HookStatusReason")
@@ -227,7 +227,7 @@ def deserialize_query(el: Element) -> OperationEvent:
         import capo_cloudformation.types.hook_invocation_point
 
         out["hook_invocation_point"] = (
-            capo_cloudformation.types.hook_invocation_point.deserialize_query(
+            capo_cloudformation.types.hook_invocation_point._deserialize_query(
                 child_hook_invocation_point
             )
         )
@@ -236,7 +236,7 @@ def deserialize_query(el: Element) -> OperationEvent:
         import capo_cloudformation.types.hook_failure_mode
 
         out["hook_failure_mode"] = (
-            capo_cloudformation.types.hook_failure_mode.deserialize_query(
+            capo_cloudformation.types.hook_failure_mode._deserialize_query(
                 child_hook_failure_mode
             )
         )
@@ -245,7 +245,7 @@ def deserialize_query(el: Element) -> OperationEvent:
         import capo_cloudformation.types.detailed_status
 
         out["detailed_status"] = (
-            capo_cloudformation.types.detailed_status.deserialize_query(
+            capo_cloudformation.types.detailed_status._deserialize_query(
                 child_detailed_status
             )
         )
@@ -254,7 +254,7 @@ def deserialize_query(el: Element) -> OperationEvent:
         import capo_cloudformation.types.hook_failure_mode
 
         out["validation_failure_mode"] = (
-            capo_cloudformation.types.hook_failure_mode.deserialize_query(
+            capo_cloudformation.types.hook_failure_mode._deserialize_query(
                 child_validation_failure_mode
             )
         )
@@ -266,7 +266,7 @@ def deserialize_query(el: Element) -> OperationEvent:
         import capo_cloudformation.types.validation_status
 
         out["validation_status"] = (
-            capo_cloudformation.types.validation_status.deserialize_query(
+            capo_cloudformation.types.validation_status._deserialize_query(
                 child_validation_status
             )
         )

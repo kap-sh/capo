@@ -25,7 +25,7 @@ class UpdateCredentialProviderRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCredentialProviderRequest) -> dict:
+def _serialize_json(value: UpdateCredentialProviderRequest) -> dict:
     out: dict = {}
     out["credentialProviderPoolIdentifier"] = value[
         "credential_provider_pool_identifier"
@@ -37,20 +37,20 @@ def serialize_json(value: UpdateCredentialProviderRequest) -> dict:
         import capo_credentialbroker_control.types.credential_provider_configuration_input
 
         out["providerConfigurationInput"] = (
-            capo_credentialbroker_control.types.credential_provider_configuration_input.serialize_json(
+            capo_credentialbroker_control.types.credential_provider_configuration_input._serialize_json(
                 value["provider_configuration_input"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateCredentialProviderRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateCredentialProviderRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "provider_configuration_input" in value:
         import capo_credentialbroker_control.types.credential_provider_configuration_input
 
         out["provider_configuration_input"] = (
-            capo_credentialbroker_control.types.credential_provider_configuration_input.redact_sensitive(
+            capo_credentialbroker_control.types.credential_provider_configuration_input._redact_sensitive(
                 value["provider_configuration_input"]
             )
         )

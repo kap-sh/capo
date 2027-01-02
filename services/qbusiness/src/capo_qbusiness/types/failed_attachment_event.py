@@ -24,7 +24,7 @@ class FailedAttachmentEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FailedAttachmentEvent:
+def _deserialize_json(data: dict) -> FailedAttachmentEvent:
     out: FailedAttachmentEvent = {}  # type: ignore[typeddict-item]
     if data.get("conversationId") is not None:
         out["conversation_id"] = data["conversationId"]
@@ -35,16 +35,16 @@ def deserialize_json(data: dict) -> FailedAttachmentEvent:
     if data.get("attachment") is not None:
         import capo_qbusiness.types.attachment_output
 
-        out["attachment"] = capo_qbusiness.types.attachment_output.deserialize_json(
+        out["attachment"] = capo_qbusiness.types.attachment_output._deserialize_json(
             data["attachment"]
         )
     return out
 
 
-def deserialize_event_json(message: Message) -> FailedAttachmentEvent:
+def _deserialize_event_json(message: Message) -> FailedAttachmentEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: FailedAttachmentEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

@@ -24,7 +24,7 @@ class ResourceDataSyncNotFoundException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncNotFoundException_:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncNotFoundException_:
     out: ResourceDataSyncNotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("SyncName") is not None:
         out["sync_name"] = data["SyncName"]
@@ -58,7 +58,7 @@ class ResourceDataSyncNotFoundException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ResourceDataSyncNotFoundException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

@@ -35,7 +35,7 @@ class ReplicaGlobalSecondaryIndexSettingsDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> ReplicaGlobalSecondaryIndexSettingsDescription:
     out: ReplicaGlobalSecondaryIndexSettingsDescription = {}  # type: ignore[typeddict-item]
@@ -46,8 +46,10 @@ def deserialize_aws_json_1_0(
     if data.get("IndexStatus") is not None:
         import capo_dynamodb.types.index_status
 
-        out["index_status"] = capo_dynamodb.types.index_status.deserialize_aws_json_1_0(
-            data["IndexStatus"]
+        out["index_status"] = (
+            capo_dynamodb.types.index_status._deserialize_aws_json_1_0(
+                data["IndexStatus"]
+            )
         )
     if data.get("ProvisionedReadCapacityUnits") is not None:
         out["provisioned_read_capacity_units"] = data["ProvisionedReadCapacityUnits"]
@@ -55,7 +57,7 @@ def deserialize_aws_json_1_0(
         import capo_dynamodb.types.auto_scaling_settings_description
 
         out["provisioned_read_capacity_auto_scaling_settings"] = (
-            capo_dynamodb.types.auto_scaling_settings_description.deserialize_aws_json_1_0(
+            capo_dynamodb.types.auto_scaling_settings_description._deserialize_aws_json_1_0(
                 data["ProvisionedReadCapacityAutoScalingSettings"]
             )
         )
@@ -65,7 +67,7 @@ def deserialize_aws_json_1_0(
         import capo_dynamodb.types.auto_scaling_settings_description
 
         out["provisioned_write_capacity_auto_scaling_settings"] = (
-            capo_dynamodb.types.auto_scaling_settings_description.deserialize_aws_json_1_0(
+            capo_dynamodb.types.auto_scaling_settings_description._deserialize_aws_json_1_0(
                 data["ProvisionedWriteCapacityAutoScalingSettings"]
             )
         )

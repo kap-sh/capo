@@ -7,9 +7,9 @@ ExpectedContractDurationTerm: TypeAlias = Literal["Months",]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExpectedContractDurationTerm) -> str:
+def _serialize_aws_json_1_0(value: ExpectedContractDurationTerm) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> ExpectedContractDurationTerm:
+def _deserialize_aws_json_1_0(data: str) -> ExpectedContractDurationTerm:
     return cast(ExpectedContractDurationTerm, data)

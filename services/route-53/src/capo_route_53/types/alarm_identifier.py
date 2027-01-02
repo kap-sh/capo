@@ -19,21 +19,21 @@ class AlarmIdentifier(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: AlarmIdentifier, parent: Element, tag: str) -> None:
+def _serialize_xml(value: AlarmIdentifier, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_route_53.types.cloud_watch_region
 
-    capo_route_53.types.cloud_watch_region.serialize_xml(value["region"], el, "Region")
+    capo_route_53.types.cloud_watch_region._serialize_xml(value["region"], el, "Region")
     SubElement(el, "Name").text = str(value["name"])
 
 
-def deserialize_xml(el: Element) -> AlarmIdentifier:
+def _deserialize_xml(el: Element) -> AlarmIdentifier:
     out: AlarmIdentifier = {}  # type: ignore[typeddict-item]
     child_region = el.find("Region")
     if child_region is not None:
         import capo_route_53.types.cloud_watch_region
 
-        out["region"] = capo_route_53.types.cloud_watch_region.deserialize_xml(
+        out["region"] = capo_route_53.types.cloud_watch_region._deserialize_xml(
             child_region
         )
     else:

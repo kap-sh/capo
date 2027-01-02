@@ -37,7 +37,7 @@ class UpdateDNSViewInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDNSViewInput) -> dict:
+def _serialize_json(value: UpdateDNSViewInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -47,7 +47,7 @@ def serialize_json(value: UpdateDNSViewInput) -> dict:
         import capo_route53globalresolver.types.dns_sec_validation_type
 
         out["dnssecValidation"] = (
-            capo_route53globalresolver.types.dns_sec_validation_type.serialize_json(
+            capo_route53globalresolver.types.dns_sec_validation_type._serialize_json(
                 value["dnssec_validation"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_json(value: UpdateDNSViewInput) -> dict:
         import capo_route53globalresolver.types.edns_client_subnet_type
 
         out["ednsClientSubnet"] = (
-            capo_route53globalresolver.types.edns_client_subnet_type.serialize_json(
+            capo_route53globalresolver.types.edns_client_subnet_type._serialize_json(
                 value["edns_client_subnet"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_json(value: UpdateDNSViewInput) -> dict:
         import capo_route53globalresolver.types.firewall_rules_fail_open_type
 
         out["firewallRulesFailOpen"] = (
-            capo_route53globalresolver.types.firewall_rules_fail_open_type.serialize_json(
+            capo_route53globalresolver.types.firewall_rules_fail_open_type._serialize_json(
                 value["firewall_rules_fail_open"]
             )
         )

@@ -20,12 +20,12 @@ class PutAttributeMappingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAttributeMappingRequest) -> dict:
+def _serialize_json(value: PutAttributeMappingRequest) -> dict:
     out: dict = {}
     out["certificateField"] = value["certificate_field"]
     import capo_rolesanywhere.types.mapping_rules
 
-    out["mappingRules"] = capo_rolesanywhere.types.mapping_rules.serialize_json(
+    out["mappingRules"] = capo_rolesanywhere.types.mapping_rules._serialize_json(
         value["mapping_rules"]
     )
     return out

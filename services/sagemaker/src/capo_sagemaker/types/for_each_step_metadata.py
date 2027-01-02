@@ -30,12 +30,12 @@ class ForEachStepMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ForEachStepMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> ForEachStepMetadata:
     out: ForEachStepMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_sagemaker.types.for_each_status
 
-        out["status"] = capo_sagemaker.types.for_each_status.deserialize_aws_json_1_1(
+        out["status"] = capo_sagemaker.types.for_each_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("InputItemCount") is not None:
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> ForEachStepMetadata:
         import capo_sagemaker.types.for_each_selector_result
 
         out["selector"] = (
-            capo_sagemaker.types.for_each_selector_result.deserialize_aws_json_1_1(
+            capo_sagemaker.types.for_each_selector_result._deserialize_aws_json_1_1(
                 data["Selector"]
             )
         )

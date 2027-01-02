@@ -47,7 +47,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_s3_control.types.get_data_access_result.GetDataAccessResult:
     out: capo_s3_control.types.get_data_access_result.GetDataAccessResult = (
-        capo_s3_control.types.get_data_access_result.deserialize_xml(
+        capo_s3_control.types.get_data_access_result._deserialize_xml(
             fromstring(response.read())
         )
     )
@@ -58,7 +58,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3_control.types.get_data_access_result.GetDataAccessResult:
     out: capo_s3_control.types.get_data_access_result.GetDataAccessResult = (
-        capo_s3_control.types.get_data_access_result.deserialize_xml(
+        capo_s3_control.types.get_data_access_result._deserialize_xml(
             fromstring(await response.aread())
         )
     )
@@ -126,7 +126,7 @@ def build_request(
         params.append(
             (
                 "permission",
-                capo_s3_control.types.permission.to_xml_text(input_["permission"]),
+                capo_s3_control.types.permission._to_xml_text(input_["permission"]),
             )
         )
     if "duration_seconds" in input_:
@@ -135,14 +135,16 @@ def build_request(
         params.append(
             (
                 "privilege",
-                capo_s3_control.types.privilege.to_xml_text(input_["privilege"]),
+                capo_s3_control.types.privilege._to_xml_text(input_["privilege"]),
             )
         )
     if "target_type" in input_:
         params.append(
             (
                 "targetType",
-                capo_s3_control.types.s3_prefix_type.to_xml_text(input_["target_type"]),
+                capo_s3_control.types.s3_prefix_type._to_xml_text(
+                    input_["target_type"]
+                ),
             )
         )
     if "audit_context" in input_:
@@ -151,7 +153,7 @@ def build_request(
         params.append(
             (
                 "instanceScope",
-                capo_s3_control.types.instance_scope.to_xml_text(
+                capo_s3_control.types.instance_scope._to_xml_text(
                     input_["instance_scope"]
                 ),
             )

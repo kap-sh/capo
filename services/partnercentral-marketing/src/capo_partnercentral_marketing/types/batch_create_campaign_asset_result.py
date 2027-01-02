@@ -24,7 +24,7 @@ class BatchCreateCampaignAssetResult(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchCreateCampaignAssetResult:
+def _deserialize_cbor(data: dict) -> BatchCreateCampaignAssetResult:
     out: BatchCreateCampaignAssetResult = {}  # type: ignore[typeddict-item]
     if data.get("SourceAssetTemplateId") is not None:
         out["source_asset_template_id"] = data["SourceAssetTemplateId"]
@@ -38,7 +38,7 @@ def deserialize_cbor(data: dict) -> BatchCreateCampaignAssetResult:
         import capo_partnercentral_marketing.types.campaign_asset_layout
 
         out["layout"] = (
-            capo_partnercentral_marketing.types.campaign_asset_layout.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_asset_layout._deserialize_cbor(
                 data["Layout"]
             )
         )

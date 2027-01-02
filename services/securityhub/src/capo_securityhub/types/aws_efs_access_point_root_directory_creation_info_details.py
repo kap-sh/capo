@@ -18,7 +18,7 @@ class AwsEfsAccessPointRootDirectoryCreationInfoDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEfsAccessPointRootDirectoryCreationInfoDetails) -> dict:
+def _serialize_json(value: AwsEfsAccessPointRootDirectoryCreationInfoDetails) -> dict:
     out: dict = {}
     if "owner_gid" in value:
         out["OwnerGid"] = value["owner_gid"]
@@ -29,7 +29,7 @@ def serialize_json(value: AwsEfsAccessPointRootDirectoryCreationInfoDetails) -> 
     return out
 
 
-def deserialize_json(data: dict) -> AwsEfsAccessPointRootDirectoryCreationInfoDetails:
+def _deserialize_json(data: dict) -> AwsEfsAccessPointRootDirectoryCreationInfoDetails:
     out: AwsEfsAccessPointRootDirectoryCreationInfoDetails = {}  # type: ignore[typeddict-item]
     if data.get("OwnerGid") is not None:
         out["owner_gid"] = data["OwnerGid"]

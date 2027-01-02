@@ -22,13 +22,13 @@ class DependencyDiscoveryConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DependencyDiscoveryConfig:
+def _deserialize_json(data: dict) -> DependencyDiscoveryConfig:
     out: DependencyDiscoveryConfig = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_resiliencehubv2.types.dependency_discovery_status
 
         out["status"] = (
-            capo_resiliencehubv2.types.dependency_discovery_status.deserialize_json(
+            capo_resiliencehubv2.types.dependency_discovery_status._deserialize_json(
                 data["status"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> DependencyDiscoveryConfig:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

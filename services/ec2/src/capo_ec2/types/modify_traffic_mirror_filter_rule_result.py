@@ -18,14 +18,14 @@ class ModifyTrafficMirrorFilterRuleResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyTrafficMirrorFilterRuleResult:
+def _deserialize_ec2_query(el: Element) -> ModifyTrafficMirrorFilterRuleResult:
     out: ModifyTrafficMirrorFilterRuleResult = {}  # type: ignore[typeddict-item]
     child_traffic_mirror_filter_rule = el.find("trafficMirrorFilterRule")
     if child_traffic_mirror_filter_rule is not None:
         import capo_ec2.types.traffic_mirror_filter_rule
 
         out["traffic_mirror_filter_rule"] = (
-            capo_ec2.types.traffic_mirror_filter_rule.deserialize_ec2_query(
+            capo_ec2.types.traffic_mirror_filter_rule._deserialize_ec2_query(
                 child_traffic_mirror_filter_rule
             )
         )

@@ -19,7 +19,7 @@ class StopColumnStatisticsTaskRunScheduleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopColumnStatisticsTaskRunScheduleRequest) -> dict:
+def _serialize_aws_json_1_1(value: StopColumnStatisticsTaskRunScheduleRequest) -> dict:
     out: dict = {}
     out["DatabaseName"] = value["database_name"]
     out["TableName"] = value["table_name"]

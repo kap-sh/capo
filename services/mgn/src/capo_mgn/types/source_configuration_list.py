@@ -11,21 +11,21 @@ SourceConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceConfigurationList) -> list:
+def _serialize_json(value: SourceConfigurationList) -> list:
     import capo_mgn.types.source_configuration
 
     out: list = []
     for item in value:
-        out.append(capo_mgn.types.source_configuration.serialize_json(item))
+        out.append(capo_mgn.types.source_configuration._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> SourceConfigurationList:
+def _deserialize_json(data: list) -> SourceConfigurationList:
     import capo_mgn.types.source_configuration
 
     out: SourceConfigurationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mgn.types.source_configuration.deserialize_json(item))
+        out.append(capo_mgn.types.source_configuration._deserialize_json(item))
     return out

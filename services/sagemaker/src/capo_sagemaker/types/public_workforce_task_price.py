@@ -14,23 +14,23 @@ class PublicWorkforceTaskPrice(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PublicWorkforceTaskPrice) -> dict:
+def _serialize_aws_json_1_1(value: PublicWorkforceTaskPrice) -> dict:
     out: dict = {}
     if "amount_in_usd" in value:
         import capo_sagemaker.types.usd
 
-        out["AmountInUsd"] = capo_sagemaker.types.usd.serialize_aws_json_1_1(
+        out["AmountInUsd"] = capo_sagemaker.types.usd._serialize_aws_json_1_1(
             value["amount_in_usd"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PublicWorkforceTaskPrice:
+def _deserialize_aws_json_1_1(data: dict) -> PublicWorkforceTaskPrice:
     out: PublicWorkforceTaskPrice = {}  # type: ignore[typeddict-item]
     if data.get("AmountInUsd") is not None:
         import capo_sagemaker.types.usd
 
-        out["amount_in_usd"] = capo_sagemaker.types.usd.deserialize_aws_json_1_1(
+        out["amount_in_usd"] = capo_sagemaker.types.usd._deserialize_aws_json_1_1(
             data["AmountInUsd"]
         )
     return out

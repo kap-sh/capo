@@ -22,13 +22,13 @@ class UpdateHostedZoneTierRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: UpdateHostedZoneTierRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_route_53.types.hosted_zone_tier
 
-    capo_route_53.types.hosted_zone_tier.serialize_xml(
+    capo_route_53.types.hosted_zone_tier._serialize_xml(
         value["hosted_zone_tier"], el, "HostedZoneTier"
     )
     if "dry_run" in value:

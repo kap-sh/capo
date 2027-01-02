@@ -21,12 +21,12 @@ AdditionalServiceRegistrationStep: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AdditionalServiceRegistrationStep:
+def _deserialize_json(data: dict) -> AdditionalServiceRegistrationStep:
     if data.get("oauth") is not None:
         import capo_devops_agent.types.o_auth_additional_step_details
 
         return {
-            "oauth": capo_devops_agent.types.o_auth_additional_step_details.deserialize_json(
+            "oauth": capo_devops_agent.types.o_auth_additional_step_details._deserialize_json(
                 data["oauth"]
             )
         }

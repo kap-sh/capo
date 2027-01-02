@@ -16,14 +16,14 @@ class Scte35ReturnToNetworkScheduleActionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scte35ReturnToNetworkScheduleActionSettings) -> dict:
+def _serialize_json(value: Scte35ReturnToNetworkScheduleActionSettings) -> dict:
     out: dict = {}
     if "splice_event_id" in value:
         out["spliceEventId"] = value["splice_event_id"]
     return out
 
 
-def deserialize_json(data: dict) -> Scte35ReturnToNetworkScheduleActionSettings:
+def _deserialize_json(data: dict) -> Scte35ReturnToNetworkScheduleActionSettings:
     out: Scte35ReturnToNetworkScheduleActionSettings = {}  # type: ignore[typeddict-item]
     if data.get("spliceEventId") is not None:
         out["splice_event_id"] = data["spliceEventId"]

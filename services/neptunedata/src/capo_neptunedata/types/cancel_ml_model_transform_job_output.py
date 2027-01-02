@@ -9,7 +9,7 @@ class CancelMLModelTransformJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CancelMLModelTransformJobOutput:
+def _deserialize_json(data: dict) -> CancelMLModelTransformJobOutput:
     out: CancelMLModelTransformJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]

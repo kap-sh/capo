@@ -11,16 +11,16 @@ CustomMLMemberAbilities: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomMLMemberAbilities) -> list:
+def _serialize_json(value: CustomMLMemberAbilities) -> list:
     import capo_cleanrooms.types.custom_ml_member_ability
 
     out: list = []
     for item in value:
-        out.append(capo_cleanrooms.types.custom_ml_member_ability.serialize_json(item))
+        out.append(capo_cleanrooms.types.custom_ml_member_ability._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> CustomMLMemberAbilities:
+def _deserialize_json(data: list) -> CustomMLMemberAbilities:
     import capo_cleanrooms.types.custom_ml_member_ability
 
     out: CustomMLMemberAbilities = []
@@ -28,6 +28,6 @@ def deserialize_json(data: list) -> CustomMLMemberAbilities:
         if item is None:
             continue
         out.append(
-            capo_cleanrooms.types.custom_ml_member_ability.deserialize_json(item)
+            capo_cleanrooms.types.custom_ml_member_ability._deserialize_json(item)
         )
     return out

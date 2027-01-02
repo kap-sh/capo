@@ -44,13 +44,13 @@ class ServiceLevelIndicatorMetric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceLevelIndicatorMetric:
+def _deserialize_json(data: dict) -> ServiceLevelIndicatorMetric:
     out: ServiceLevelIndicatorMetric = {}  # type: ignore[typeddict-item]
     if data.get("KeyAttributes") is not None:
         import capo_application_signals.types.attributes
 
         out["key_attributes"] = (
-            capo_application_signals.types.attributes.deserialize_json(
+            capo_application_signals.types.attributes._deserialize_json(
                 data["KeyAttributes"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> ServiceLevelIndicatorMetric:
         import capo_application_signals.types.service_level_indicator_metric_type
 
         out["metric_type"] = (
-            capo_application_signals.types.service_level_indicator_metric_type.deserialize_json(
+            capo_application_signals.types.service_level_indicator_metric_type._deserialize_json(
                 data["MetricType"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> ServiceLevelIndicatorMetric:
         import capo_application_signals.types.metric_data_queries
 
         out["metric_data_queries"] = (
-            capo_application_signals.types.metric_data_queries.deserialize_json(
+            capo_application_signals.types.metric_data_queries._deserialize_json(
                 data["MetricDataQueries"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> ServiceLevelIndicatorMetric:
         import capo_application_signals.types.dependency_config
 
         out["dependency_config"] = (
-            capo_application_signals.types.dependency_config.deserialize_json(
+            capo_application_signals.types.dependency_config._deserialize_json(
                 data["DependencyConfig"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> ServiceLevelIndicatorMetric:
         import capo_application_signals.types.metric_source
 
         out["metric_source"] = (
-            capo_application_signals.types.metric_source.deserialize_json(
+            capo_application_signals.types.metric_source._deserialize_json(
                 data["MetricSource"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> ServiceLevelIndicatorMetric:
         import capo_application_signals.types.composite_sli_config
 
         out["composite_sli_config"] = (
-            capo_application_signals.types.composite_sli_config.deserialize_json(
+            capo_application_signals.types.composite_sli_config._deserialize_json(
                 data["CompositeSliConfig"]
             )
         )

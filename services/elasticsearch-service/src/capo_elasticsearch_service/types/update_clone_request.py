@@ -29,13 +29,13 @@ class UpdateCloneRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCloneRequest) -> dict:
+def _serialize_json(value: UpdateCloneRequest) -> dict:
     out: dict = {}
     if "traffic_split_options" in value:
         import capo_elasticsearch_service.types.traffic_split_request_options
 
         out["TrafficSplitOptions"] = (
-            capo_elasticsearch_service.types.traffic_split_request_options.serialize_json(
+            capo_elasticsearch_service.types.traffic_split_request_options._serialize_json(
                 value["traffic_split_options"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_json(value: UpdateCloneRequest) -> dict:
         import capo_elasticsearch_service.types.cutover_request_options
 
         out["CutoverOptions"] = (
-            capo_elasticsearch_service.types.cutover_request_options.serialize_json(
+            capo_elasticsearch_service.types.cutover_request_options._serialize_json(
                 value["cutover_options"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: UpdateCloneRequest) -> dict:
         import capo_elasticsearch_service.types.retention_options
 
         out["RetentionOptions"] = (
-            capo_elasticsearch_service.types.retention_options.serialize_json(
+            capo_elasticsearch_service.types.retention_options._serialize_json(
                 value["retention_options"]
             )
         )

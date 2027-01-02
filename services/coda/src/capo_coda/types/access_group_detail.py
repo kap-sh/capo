@@ -28,7 +28,7 @@ class AccessGroupDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AccessGroupDetail:
+def _deserialize_aws_json_1_0(data: dict) -> AccessGroupDetail:
     out: AccessGroupDetail = {}  # type: ignore[typeddict-item]
     if data.get("AccessGroupArn") is not None:
         out["access_group_arn"] = data["AccessGroupArn"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> AccessGroupDetail:
     if data.get("CreatedAt") is not None:
         import capo_coda.types.timestamp
 
-        out["created_at"] = capo_coda.types.timestamp.deserialize_aws_json_1_0(
+        out["created_at"] = capo_coda.types.timestamp._deserialize_aws_json_1_0(
             data["CreatedAt"]
         )
     else:
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_0(data: dict) -> AccessGroupDetail:
     if data.get("UpdatedAt") is not None:
         import capo_coda.types.timestamp
 
-        out["updated_at"] = capo_coda.types.timestamp.deserialize_aws_json_1_0(
+        out["updated_at"] = capo_coda.types.timestamp._deserialize_aws_json_1_0(
             data["UpdatedAt"]
         )
     else:
@@ -63,5 +63,5 @@ def deserialize_aws_json_1_0(data: dict) -> AccessGroupDetail:
     if data.get("Tags") is not None:
         import capo_coda.types.tag_map
 
-        out["tags"] = capo_coda.types.tag_map.deserialize_aws_json_1_0(data["Tags"])
+        out["tags"] = capo_coda.types.tag_map._deserialize_aws_json_1_0(data["Tags"])
     return out

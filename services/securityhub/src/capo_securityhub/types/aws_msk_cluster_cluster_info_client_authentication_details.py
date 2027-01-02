@@ -26,13 +26,13 @@ class AwsMskClusterClusterInfoClientAuthenticationDetails(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsMskClusterClusterInfoClientAuthenticationDetails) -> dict:
+def _serialize_json(value: AwsMskClusterClusterInfoClientAuthenticationDetails) -> dict:
     out: dict = {}
     if "sasl" in value:
         import capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_sasl_details
 
         out["Sasl"] = (
-            capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_sasl_details.serialize_json(
+            capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_sasl_details._serialize_json(
                 value["sasl"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: AwsMskClusterClusterInfoClientAuthenticationDetails) -
         import capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_unauthenticated_details
 
         out["Unauthenticated"] = (
-            capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_unauthenticated_details.serialize_json(
+            capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_unauthenticated_details._serialize_json(
                 value["unauthenticated"]
             )
         )
@@ -48,20 +48,22 @@ def serialize_json(value: AwsMskClusterClusterInfoClientAuthenticationDetails) -
         import capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_tls_details
 
         out["Tls"] = (
-            capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_tls_details.serialize_json(
+            capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_tls_details._serialize_json(
                 value["tls"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsMskClusterClusterInfoClientAuthenticationDetails:
+def _deserialize_json(
+    data: dict,
+) -> AwsMskClusterClusterInfoClientAuthenticationDetails:
     out: AwsMskClusterClusterInfoClientAuthenticationDetails = {}  # type: ignore[typeddict-item]
     if data.get("Sasl") is not None:
         import capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_sasl_details
 
         out["sasl"] = (
-            capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_sasl_details.deserialize_json(
+            capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_sasl_details._deserialize_json(
                 data["Sasl"]
             )
         )
@@ -69,7 +71,7 @@ def deserialize_json(data: dict) -> AwsMskClusterClusterInfoClientAuthentication
         import capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_unauthenticated_details
 
         out["unauthenticated"] = (
-            capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_unauthenticated_details.deserialize_json(
+            capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_unauthenticated_details._deserialize_json(
                 data["Unauthenticated"]
             )
         )
@@ -77,7 +79,7 @@ def deserialize_json(data: dict) -> AwsMskClusterClusterInfoClientAuthentication
         import capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_tls_details
 
         out["tls"] = (
-            capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_tls_details.deserialize_json(
+            capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_tls_details._deserialize_json(
                 data["Tls"]
             )
         )

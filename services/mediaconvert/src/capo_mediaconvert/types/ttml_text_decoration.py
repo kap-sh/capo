@@ -10,9 +10,9 @@ TtmlTextDecoration: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TtmlTextDecoration) -> str:
+def _serialize_json(value: TtmlTextDecoration) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TtmlTextDecoration:
+def _deserialize_json(data: str) -> TtmlTextDecoration:
     return cast(TtmlTextDecoration, data)

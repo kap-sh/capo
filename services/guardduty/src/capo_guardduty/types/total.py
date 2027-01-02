@@ -16,7 +16,7 @@ class Total(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Total:
+def _deserialize_json(data: dict) -> Total:
     out: Total = {}  # type: ignore[typeddict-item]
     if data.get("amount") is not None:
         out["amount"] = data["amount"]

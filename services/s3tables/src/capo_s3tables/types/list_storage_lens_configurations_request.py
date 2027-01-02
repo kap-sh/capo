@@ -14,6 +14,6 @@ class ListStorageLensConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListStorageLensConfigurationsRequest) -> dict:
+def _serialize_json(value: ListStorageLensConfigurationsRequest) -> dict:
     out: dict = {}
     return out

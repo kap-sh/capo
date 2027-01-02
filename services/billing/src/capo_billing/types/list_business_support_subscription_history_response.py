@@ -17,7 +17,7 @@ class ListBusinessSupportSubscriptionHistoryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> ListBusinessSupportSubscriptionHistoryResponse:
     out: ListBusinessSupportSubscriptionHistoryResponse = {}  # type: ignore[typeddict-item]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_0(
         import capo_billing.types.business_support_subscription_contract_list
 
         out["subscription_contracts"] = (
-            capo_billing.types.business_support_subscription_contract_list.deserialize_aws_json_1_0(
+            capo_billing.types.business_support_subscription_contract_list._deserialize_aws_json_1_0(
                 data["subscriptionContracts"]
             )
         )

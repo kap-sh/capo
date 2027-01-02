@@ -11,7 +11,7 @@ class PsAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PsAttributes) -> dict:
+def _serialize_json(value: PsAttributes) -> dict:
     out: dict = {}
     out["format"] = value["format"]
     if "encoding" in value:

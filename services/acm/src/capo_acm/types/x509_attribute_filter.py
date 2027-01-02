@@ -65,7 +65,7 @@ X509AttributeFilter: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: X509AttributeFilter) -> dict:
+def _serialize_aws_json_1_1(value: X509AttributeFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"X509AttributeFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -74,7 +74,7 @@ def serialize_aws_json_1_1(value: X509AttributeFilter) -> dict:
         import capo_acm.types.subject_filter
 
         return {
-            "Subject": capo_acm.types.subject_filter.serialize_aws_json_1_1(
+            "Subject": capo_acm.types.subject_filter._serialize_aws_json_1_1(
                 value["Subject"]
             )
         }
@@ -82,7 +82,7 @@ def serialize_aws_json_1_1(value: X509AttributeFilter) -> dict:
         import capo_acm.types.subject_alternative_name_filter
 
         return {
-            "SubjectAlternativeName": capo_acm.types.subject_alternative_name_filter.serialize_aws_json_1_1(
+            "SubjectAlternativeName": capo_acm.types.subject_alternative_name_filter._serialize_aws_json_1_1(
                 value["SubjectAlternativeName"]
             )
         }
@@ -90,7 +90,7 @@ def serialize_aws_json_1_1(value: X509AttributeFilter) -> dict:
         import capo_acm.types.extended_key_usage_name
 
         return {
-            "ExtendedKeyUsage": capo_acm.types.extended_key_usage_name.serialize_aws_json_1_1(
+            "ExtendedKeyUsage": capo_acm.types.extended_key_usage_name._serialize_aws_json_1_1(
                 value["ExtendedKeyUsage"]
             )
         }
@@ -98,7 +98,7 @@ def serialize_aws_json_1_1(value: X509AttributeFilter) -> dict:
         import capo_acm.types.key_usage_name
 
         return {
-            "KeyUsage": capo_acm.types.key_usage_name.serialize_aws_json_1_1(
+            "KeyUsage": capo_acm.types.key_usage_name._serialize_aws_json_1_1(
                 value["KeyUsage"]
             )
         }
@@ -106,7 +106,7 @@ def serialize_aws_json_1_1(value: X509AttributeFilter) -> dict:
         import capo_acm.types.key_algorithm
 
         return {
-            "KeyAlgorithm": capo_acm.types.key_algorithm.serialize_aws_json_1_1(
+            "KeyAlgorithm": capo_acm.types.key_algorithm._serialize_aws_json_1_1(
                 value["KeyAlgorithm"]
             )
         }
@@ -116,7 +116,7 @@ def serialize_aws_json_1_1(value: X509AttributeFilter) -> dict:
         import capo_acm.types.timestamp_range
 
         return {
-            "NotAfter": capo_acm.types.timestamp_range.serialize_aws_json_1_1(
+            "NotAfter": capo_acm.types.timestamp_range._serialize_aws_json_1_1(
                 value["NotAfter"]
             )
         }
@@ -124,7 +124,7 @@ def serialize_aws_json_1_1(value: X509AttributeFilter) -> dict:
         import capo_acm.types.timestamp_range
 
         return {
-            "NotBefore": capo_acm.types.timestamp_range.serialize_aws_json_1_1(
+            "NotBefore": capo_acm.types.timestamp_range._serialize_aws_json_1_1(
                 value["NotBefore"]
             )
         }

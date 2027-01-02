@@ -20,7 +20,7 @@ class SendProjectSessionActionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SendProjectSessionActionResponse:
+def _deserialize_json(data: dict) -> SendProjectSessionActionResponse:
     out: SendProjectSessionActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Result") is not None:
         out["result"] = data["Result"]

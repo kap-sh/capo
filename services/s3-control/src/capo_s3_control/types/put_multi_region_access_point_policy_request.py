@@ -22,13 +22,13 @@ class PutMultiRegionAccessPointPolicyRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: PutMultiRegionAccessPointPolicyRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "ClientToken").text = str(value["client_token"])
     import capo_s3_control.types.put_multi_region_access_point_policy_input
 
-    capo_s3_control.types.put_multi_region_access_point_policy_input.serialize_xml(
+    capo_s3_control.types.put_multi_region_access_point_policy_input._serialize_xml(
         value["details"], el, "Details"
     )

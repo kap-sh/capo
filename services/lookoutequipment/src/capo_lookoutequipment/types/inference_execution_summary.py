@@ -67,7 +67,7 @@ class InferenceExecutionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InferenceExecutionSummary:
+def _deserialize_aws_json_1_0(data: dict) -> InferenceExecutionSummary:
     out: InferenceExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("ModelName") is not None:
         out["model_name"] = data["ModelName"]
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_0(data: dict) -> InferenceExecutionSummary:
         import capo_lookoutequipment.types.timestamp
 
         out["scheduled_start_time"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["ScheduledStartTime"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_0(data: dict) -> InferenceExecutionSummary:
         import capo_lookoutequipment.types.timestamp
 
         out["data_start_time"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["DataStartTime"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_0(data: dict) -> InferenceExecutionSummary:
         import capo_lookoutequipment.types.timestamp
 
         out["data_end_time"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["DataEndTime"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_0(data: dict) -> InferenceExecutionSummary:
         import capo_lookoutequipment.types.inference_input_configuration
 
         out["data_input_configuration"] = (
-            capo_lookoutequipment.types.inference_input_configuration.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.inference_input_configuration._deserialize_aws_json_1_0(
                 data["DataInputConfiguration"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_0(data: dict) -> InferenceExecutionSummary:
         import capo_lookoutequipment.types.inference_output_configuration
 
         out["data_output_configuration"] = (
-            capo_lookoutequipment.types.inference_output_configuration.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.inference_output_configuration._deserialize_aws_json_1_0(
                 data["DataOutputConfiguration"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_0(data: dict) -> InferenceExecutionSummary:
         import capo_lookoutequipment.types.s3_object
 
         out["customer_result_object"] = (
-            capo_lookoutequipment.types.s3_object.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.s3_object._deserialize_aws_json_1_0(
                 data["CustomerResultObject"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_aws_json_1_0(data: dict) -> InferenceExecutionSummary:
         import capo_lookoutequipment.types.inference_execution_status
 
         out["status"] = (
-            capo_lookoutequipment.types.inference_execution_status.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.inference_execution_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )

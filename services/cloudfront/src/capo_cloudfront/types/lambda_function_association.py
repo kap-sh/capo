@@ -22,19 +22,21 @@ class LambdaFunctionAssociation(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: LambdaFunctionAssociation, parent: Element, tag: str) -> None:
+def _serialize_xml(value: LambdaFunctionAssociation, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "LambdaFunctionARN").text = str(value["lambda_function_arn"])
     import capo_cloudfront.types.event_type
 
-    capo_cloudfront.types.event_type.serialize_xml(value["event_type"], el, "EventType")
+    capo_cloudfront.types.event_type._serialize_xml(
+        value["event_type"], el, "EventType"
+    )
     if "include_body" in value:
         SubElement(el, "IncludeBody").text = (
             "true" if value["include_body"] else "false"
         )
 
 
-def deserialize_xml(el: Element) -> LambdaFunctionAssociation:
+def _deserialize_xml(el: Element) -> LambdaFunctionAssociation:
     out: LambdaFunctionAssociation = {}  # type: ignore[typeddict-item]
     child_lambda_function_arn = el.find("LambdaFunctionARN")
     if child_lambda_function_arn is not None:
@@ -45,7 +47,7 @@ def deserialize_xml(el: Element) -> LambdaFunctionAssociation:
     if child_event_type is not None:
         import capo_cloudfront.types.event_type
 
-        out["event_type"] = capo_cloudfront.types.event_type.deserialize_xml(
+        out["event_type"] = capo_cloudfront.types.event_type._deserialize_xml(
             child_event_type
         )
     else:

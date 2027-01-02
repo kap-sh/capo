@@ -30,7 +30,7 @@ class SecurityGroupForVpc(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SecurityGroupForVpc:
+def _deserialize_ec2_query(el: Element) -> SecurityGroupForVpc:
     out: SecurityGroupForVpc = {}  # type: ignore[typeddict-item]
     child_description = el.find("description")
     if child_description is not None:
@@ -48,7 +48,7 @@ def deserialize_ec2_query(el: Element) -> SecurityGroupForVpc:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_primary_vpc_id = el.find("primaryVpcId")
     if child_primary_vpc_id is not None:
         out["primary_vpc_id"] = str(child_primary_vpc_id.text or "")

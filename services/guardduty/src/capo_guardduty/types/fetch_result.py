@@ -30,12 +30,12 @@ class FetchResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FetchResult:
+def _deserialize_json(data: dict) -> FetchResult:
     out: FetchResult = {}  # type: ignore[typeddict-item]
     if data.get("itemIds") is not None:
         import capo_guardduty.types.fetch_item_ids
 
-        out["item_ids"] = capo_guardduty.types.fetch_item_ids.deserialize_json(
+        out["item_ids"] = capo_guardduty.types.fetch_item_ids._deserialize_json(
             data["itemIds"]
         )
     if data.get("totalCount") is not None:
@@ -43,20 +43,22 @@ def deserialize_json(data: dict) -> FetchResult:
     if data.get("features") is not None:
         import capo_guardduty.types.fetch_detector_features
 
-        out["features"] = capo_guardduty.types.fetch_detector_features.deserialize_json(
-            data["features"]
+        out["features"] = (
+            capo_guardduty.types.fetch_detector_features._deserialize_json(
+                data["features"]
+            )
         )
     if data.get("verdict") is not None:
         import capo_guardduty.types.fetch_verdict
 
-        out["verdict"] = capo_guardduty.types.fetch_verdict.deserialize_json(
+        out["verdict"] = capo_guardduty.types.fetch_verdict._deserialize_json(
             data["verdict"]
         )
     if data.get("documentation") is not None:
         import capo_guardduty.types.finding_type_documentation
 
         out["documentation"] = (
-            capo_guardduty.types.finding_type_documentation.deserialize_json(
+            capo_guardduty.types.finding_type_documentation._deserialize_json(
                 data["documentation"]
             )
         )

@@ -12,9 +12,9 @@ AccessorNetworkType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessorNetworkType) -> str:
+def _serialize_json(value: AccessorNetworkType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AccessorNetworkType:
+def _deserialize_json(data: str) -> AccessorNetworkType:
     return cast(AccessorNetworkType, data)

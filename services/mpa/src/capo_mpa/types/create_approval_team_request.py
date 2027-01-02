@@ -34,35 +34,35 @@ class CreateApprovalTeamRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateApprovalTeamRequest) -> dict:
+def _serialize_json(value: CreateApprovalTeamRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     import capo_mpa.types.approval_strategy
 
-    out["ApprovalStrategy"] = capo_mpa.types.approval_strategy.serialize_json(
+    out["ApprovalStrategy"] = capo_mpa.types.approval_strategy._serialize_json(
         value["approval_strategy"]
     )
     import capo_mpa.types.approval_team_request_approvers
 
-    out["Approvers"] = capo_mpa.types.approval_team_request_approvers.serialize_json(
+    out["Approvers"] = capo_mpa.types.approval_team_request_approvers._serialize_json(
         value["approvers"]
     )
     out["Description"] = value["description"]
     import capo_mpa.types.policies_references
 
-    out["Policies"] = capo_mpa.types.policies_references.serialize_json(
+    out["Policies"] = capo_mpa.types.policies_references._serialize_json(
         value["policies"]
     )
     out["Name"] = value["name"]
     if "tags" in value:
         import capo_mpa.types.tags
 
-        out["Tags"] = capo_mpa.types.tags.serialize_json(value["tags"])
+        out["Tags"] = capo_mpa.types.tags._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateApprovalTeamRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateApprovalTeamRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

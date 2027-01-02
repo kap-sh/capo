@@ -8,6 +8,6 @@ class PutVectorsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutVectorsOutput:
+def _deserialize_json(data: dict) -> PutVectorsOutput:
     out: PutVectorsOutput = {}  # type: ignore[typeddict-item]
     return out

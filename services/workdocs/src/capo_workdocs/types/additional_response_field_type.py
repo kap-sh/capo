@@ -6,5 +6,5 @@ AdditionalResponseFieldType: TypeAlias = Literal["WEBURL",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdditionalResponseFieldType) -> str:
+def _serialize_json(value: AdditionalResponseFieldType) -> str:
     return value

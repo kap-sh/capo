@@ -19,25 +19,25 @@ class LimitsPerLabelSet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LimitsPerLabelSet) -> dict:
+def _serialize_json(value: LimitsPerLabelSet) -> dict:
     out: dict = {}
     import capo_amp.types.limits_per_label_set_entry
 
-    out["limits"] = capo_amp.types.limits_per_label_set_entry.serialize_json(
+    out["limits"] = capo_amp.types.limits_per_label_set_entry._serialize_json(
         value["limits"]
     )
     import capo_amp.types.label_set
 
-    out["labelSet"] = capo_amp.types.label_set.serialize_json(value["label_set"])
+    out["labelSet"] = capo_amp.types.label_set._serialize_json(value["label_set"])
     return out
 
 
-def deserialize_json(data: dict) -> LimitsPerLabelSet:
+def _deserialize_json(data: dict) -> LimitsPerLabelSet:
     out: LimitsPerLabelSet = {}  # type: ignore[typeddict-item]
     if data.get("limits") is not None:
         import capo_amp.types.limits_per_label_set_entry
 
-        out["limits"] = capo_amp.types.limits_per_label_set_entry.deserialize_json(
+        out["limits"] = capo_amp.types.limits_per_label_set_entry._deserialize_json(
             data["limits"]
         )
     else:
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> LimitsPerLabelSet:
     if data.get("labelSet") is not None:
         import capo_amp.types.label_set
 
-        out["label_set"] = capo_amp.types.label_set.deserialize_json(data["labelSet"])
+        out["label_set"] = capo_amp.types.label_set._deserialize_json(data["labelSet"])
     else:
         out["label_set"] = {}
     return out

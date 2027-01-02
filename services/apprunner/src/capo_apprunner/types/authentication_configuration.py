@@ -19,7 +19,7 @@ class AuthenticationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AuthenticationConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: AuthenticationConfiguration) -> dict:
     out: dict = {}
     if "connection_arn" in value:
         out["ConnectionArn"] = value["connection_arn"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_0(value: AuthenticationConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AuthenticationConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> AuthenticationConfiguration:
     out: AuthenticationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionArn") is not None:
         out["connection_arn"] = data["ConnectionArn"]

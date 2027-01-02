@@ -56,7 +56,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.create_multipart_upload_output.CreateMultipartUploadOutput:
     out: capo_s3.types.create_multipart_upload_output.CreateMultipartUploadOutput = (
-        capo_s3.types.create_multipart_upload_output.deserialize_xml(
+        capo_s3.types.create_multipart_upload_output._deserialize_xml(
             fromstring(response.read())
         )
     )
@@ -66,7 +66,7 @@ def handle_response(
         out["abort_rule_id"] = response.headers["x-amz-abort-rule-id"]
     if "x-amz-server-side-encryption" in response.headers:
         out["server_side_encryption"] = (
-            capo_s3.types.server_side_encryption.from_xml_text(
+            capo_s3.types.server_side_encryption._from_xml_text(
                 response.headers["x-amz-server-side-encryption"]
             )
         )
@@ -92,15 +92,15 @@ def handle_response(
             == "true"
         )
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     if "x-amz-checksum-algorithm" in response.headers:
-        out["checksum_algorithm"] = capo_s3.types.checksum_algorithm.from_xml_text(
+        out["checksum_algorithm"] = capo_s3.types.checksum_algorithm._from_xml_text(
             response.headers["x-amz-checksum-algorithm"]
         )
     if "x-amz-checksum-type" in response.headers:
-        out["checksum_type"] = capo_s3.types.checksum_type.from_xml_text(
+        out["checksum_type"] = capo_s3.types.checksum_type._from_xml_text(
             response.headers["x-amz-checksum-type"]
         )
     if "x-amz-version-id" in response.headers:
@@ -112,7 +112,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.create_multipart_upload_output.CreateMultipartUploadOutput:
     out: capo_s3.types.create_multipart_upload_output.CreateMultipartUploadOutput = (
-        capo_s3.types.create_multipart_upload_output.deserialize_xml(
+        capo_s3.types.create_multipart_upload_output._deserialize_xml(
             fromstring(await response.aread())
         )
     )
@@ -122,7 +122,7 @@ async def async_handle_response(
         out["abort_rule_id"] = response.headers["x-amz-abort-rule-id"]
     if "x-amz-server-side-encryption" in response.headers:
         out["server_side_encryption"] = (
-            capo_s3.types.server_side_encryption.from_xml_text(
+            capo_s3.types.server_side_encryption._from_xml_text(
                 response.headers["x-amz-server-side-encryption"]
             )
         )
@@ -148,15 +148,15 @@ async def async_handle_response(
             == "true"
         )
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     if "x-amz-checksum-algorithm" in response.headers:
-        out["checksum_algorithm"] = capo_s3.types.checksum_algorithm.from_xml_text(
+        out["checksum_algorithm"] = capo_s3.types.checksum_algorithm._from_xml_text(
             response.headers["x-amz-checksum-algorithm"]
         )
     if "x-amz-checksum-type" in response.headers:
-        out["checksum_type"] = capo_s3.types.checksum_type.from_xml_text(
+        out["checksum_type"] = capo_s3.types.checksum_type._from_xml_text(
             response.headers["x-amz-checksum-type"]
         )
     if "x-amz-version-id" in response.headers:
@@ -244,7 +244,7 @@ def build_request(
         for k, v in input_["metadata"].items():
             headers["x-amz-meta-" + k] = v
     if "acl" in input_:
-        headers["x-amz-acl"] = capo_s3.types.object_canned_acl.to_xml_text(
+        headers["x-amz-acl"] = capo_s3.types.object_canned_acl._to_xml_text(
             input_["acl"]
         )
     if "cache_control" in input_:
@@ -269,12 +269,12 @@ def build_request(
         headers["x-amz-grant-write-acp"] = input_["grant_write_acp"]
     if "server_side_encryption" in input_:
         headers["x-amz-server-side-encryption"] = (
-            capo_s3.types.server_side_encryption.to_xml_text(
+            capo_s3.types.server_side_encryption._to_xml_text(
                 input_["server_side_encryption"]
             )
         )
     if "storage_class" in input_:
-        headers["x-amz-storage-class"] = capo_s3.types.storage_class.to_xml_text(
+        headers["x-amz-storage-class"] = capo_s3.types.storage_class._to_xml_text(
             input_["storage_class"]
         )
     if "website_redirect_location" in input_:
@@ -302,13 +302,13 @@ def build_request(
             "true" if input_["bucket_key_enabled"] else "false"
         )
     if "request_payer" in input_:
-        headers["x-amz-request-payer"] = capo_s3.types.request_payer.to_xml_text(
+        headers["x-amz-request-payer"] = capo_s3.types.request_payer._to_xml_text(
             input_["request_payer"]
         )
     if "tagging" in input_:
         headers["x-amz-tagging"] = input_["tagging"]
     if "object_lock_mode" in input_:
-        headers["x-amz-object-lock-mode"] = capo_s3.types.object_lock_mode.to_xml_text(
+        headers["x-amz-object-lock-mode"] = capo_s3.types.object_lock_mode._to_xml_text(
             input_["object_lock_mode"]
         )
     if "object_lock_retain_until_date" in input_:
@@ -319,13 +319,13 @@ def build_request(
         )
     if "object_lock_legal_hold_status" in input_:
         headers["x-amz-object-lock-legal-hold"] = (
-            capo_s3.types.object_lock_legal_hold_status.to_xml_text(
+            capo_s3.types.object_lock_legal_hold_status._to_xml_text(
                 input_["object_lock_legal_hold_status"]
             )
         )
     if "object_lock_event_hold" in input_:
         headers["x-amz-object-lock-event-hold"] = (
-            capo_s3.types.object_lock_event_hold.to_xml_text(
+            capo_s3.types.object_lock_event_hold._to_xml_text(
                 input_["object_lock_event_hold"]
             )
         )
@@ -341,10 +341,10 @@ def build_request(
         headers["x-amz-expected-bucket-owner"] = input_["expected_bucket_owner"]
     if "checksum_algorithm" in input_:
         headers["x-amz-checksum-algorithm"] = (
-            capo_s3.types.checksum_algorithm.to_xml_text(input_["checksum_algorithm"])
+            capo_s3.types.checksum_algorithm._to_xml_text(input_["checksum_algorithm"])
         )
     if "checksum_type" in input_:
-        headers["x-amz-checksum-type"] = capo_s3.types.checksum_type.to_xml_text(
+        headers["x-amz-checksum-type"] = capo_s3.types.checksum_type._to_xml_text(
             input_["checksum_type"]
         )
     body: bytes | None = b""

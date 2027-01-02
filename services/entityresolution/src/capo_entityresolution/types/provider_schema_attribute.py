@@ -21,7 +21,7 @@ class ProviderSchemaAttribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProviderSchemaAttribute:
+def _deserialize_json(data: dict) -> ProviderSchemaAttribute:
     out: ProviderSchemaAttribute = {}  # type: ignore[typeddict-item]
     if data.get("fieldName") is not None:
         out["field_name"] = data["fieldName"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> ProviderSchemaAttribute:
         import capo_entityresolution.types.schema_attribute_type
 
         out["type"] = (
-            capo_entityresolution.types.schema_attribute_type.deserialize_json(
+            capo_entityresolution.types.schema_attribute_type._deserialize_json(
                 data["type"]
             )
         )

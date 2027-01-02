@@ -21,13 +21,13 @@ class BatchUpdateFirewallRuleError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchUpdateFirewallRuleError:
+def _deserialize_aws_json_1_1(data: dict) -> BatchUpdateFirewallRuleError:
     out: BatchUpdateFirewallRuleError = {}  # type: ignore[typeddict-item]
     if data.get("FirewallRule") is not None:
         import capo_route53resolver.types.update_firewall_rule_entry
 
         out["firewall_rule"] = (
-            capo_route53resolver.types.update_firewall_rule_entry.deserialize_aws_json_1_1(
+            capo_route53resolver.types.update_firewall_rule_entry._deserialize_aws_json_1_1(
                 data["FirewallRule"]
             )
         )

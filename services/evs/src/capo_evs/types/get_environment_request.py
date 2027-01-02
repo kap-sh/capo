@@ -14,7 +14,7 @@ class GetEnvironmentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetEnvironmentRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetEnvironmentRequest) -> dict:
     out: dict = {}
     out["environmentId"] = value["environment_id"]
     return out

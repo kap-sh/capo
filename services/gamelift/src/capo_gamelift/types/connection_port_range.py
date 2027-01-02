@@ -16,7 +16,7 @@ class ConnectionPortRange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectionPortRange) -> dict:
+def _serialize_aws_json_1_1(value: ConnectionPortRange) -> dict:
     out: dict = {}
     if "from_port" in value:
         out["FromPort"] = value["from_port"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: ConnectionPortRange) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConnectionPortRange:
+def _deserialize_aws_json_1_1(data: dict) -> ConnectionPortRange:
     out: ConnectionPortRange = {}  # type: ignore[typeddict-item]
     if data.get("FromPort") is not None:
         out["from_port"] = data["FromPort"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConnectionPortRange:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConnectionPortRange) -> dict:
+def _serialize_cbor(value: ConnectionPortRange) -> dict:
     out: dict = {}
     if "from_port" in value:
         out["FromPort"] = value["from_port"]
@@ -44,7 +44,7 @@ def serialize_cbor(value: ConnectionPortRange) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ConnectionPortRange:
+def _deserialize_cbor(data: dict) -> ConnectionPortRange:
     out: ConnectionPortRange = {}  # type: ignore[typeddict-item]
     if data.get("FromPort") is not None:
         out["from_port"] = data["FromPort"]
@@ -53,7 +53,7 @@ def deserialize_cbor(data: dict) -> ConnectionPortRange:
     return out
 
 
-def redact_sensitive(value: ConnectionPortRange) -> dict[str, Any]:
+def _redact_sensitive(value: ConnectionPortRange) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "from_port" in value:
         out["from_port"] = "*** Sensitive Data Redacted ***"

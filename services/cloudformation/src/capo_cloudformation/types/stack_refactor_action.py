@@ -61,14 +61,14 @@ class StackRefactorAction(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StackRefactorAction:
+def _deserialize_query(el: Element) -> StackRefactorAction:
     out: StackRefactorAction = {}  # type: ignore[typeddict-item]
     child_action = el.find("Action")
     if child_action is not None:
         import capo_cloudformation.types.stack_refactor_action_type
 
         out["action"] = (
-            capo_cloudformation.types.stack_refactor_action_type.deserialize_query(
+            capo_cloudformation.types.stack_refactor_action_type._deserialize_query(
                 child_action
             )
         )
@@ -77,7 +77,7 @@ def deserialize_query(el: Element) -> StackRefactorAction:
         import capo_cloudformation.types.stack_refactor_action_entity
 
         out["entity"] = (
-            capo_cloudformation.types.stack_refactor_action_entity.deserialize_query(
+            capo_cloudformation.types.stack_refactor_action_entity._deserialize_query(
                 child_entity
             )
         )
@@ -95,7 +95,7 @@ def deserialize_query(el: Element) -> StackRefactorAction:
         import capo_cloudformation.types.stack_refactor_detection
 
         out["detection"] = (
-            capo_cloudformation.types.stack_refactor_detection.deserialize_query(
+            capo_cloudformation.types.stack_refactor_detection._deserialize_query(
                 child_detection
             )
         )
@@ -107,7 +107,7 @@ def deserialize_query(el: Element) -> StackRefactorAction:
         import capo_cloudformation.types.stack_refactor_tag_resources
 
         out["tag_resources"] = (
-            capo_cloudformation.types.stack_refactor_tag_resources.deserialize_query(
+            capo_cloudformation.types.stack_refactor_tag_resources._deserialize_query(
                 child_tag_resources
             )
         )
@@ -116,7 +116,7 @@ def deserialize_query(el: Element) -> StackRefactorAction:
         import capo_cloudformation.types.stack_refactor_untag_resources
 
         out["untag_resources"] = (
-            capo_cloudformation.types.stack_refactor_untag_resources.deserialize_query(
+            capo_cloudformation.types.stack_refactor_untag_resources._deserialize_query(
                 child_untag_resources
             )
         )
@@ -125,7 +125,7 @@ def deserialize_query(el: Element) -> StackRefactorAction:
         import capo_cloudformation.types.resource_mapping
 
         out["resource_mapping"] = (
-            capo_cloudformation.types.resource_mapping.deserialize_query(
+            capo_cloudformation.types.resource_mapping._deserialize_query(
                 child_resource_mapping
             )
         )

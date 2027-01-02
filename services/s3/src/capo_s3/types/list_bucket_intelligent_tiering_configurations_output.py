@@ -27,7 +27,7 @@ class ListBucketIntelligentTieringConfigurationsOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListBucketIntelligentTieringConfigurationsOutput:
+def _deserialize_xml(el: Element) -> ListBucketIntelligentTieringConfigurationsOutput:
     out: ListBucketIntelligentTieringConfigurationsOutput = {}  # type: ignore[typeddict-item]
     child_is_truncated = el.find("IsTruncated")
     if child_is_truncated is not None:
@@ -42,7 +42,7 @@ def deserialize_xml(el: Element) -> ListBucketIntelligentTieringConfigurationsOu
         import capo_s3.types.intelligent_tiering_configuration_list
 
         out["intelligent_tiering_configuration_list"] = (
-            capo_s3.types.intelligent_tiering_configuration_list.deserialize_xml_flat(
+            capo_s3.types.intelligent_tiering_configuration_list._deserialize_xml_flat(
                 el, "IntelligentTieringConfiguration"
             )
         )

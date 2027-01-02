@@ -24,21 +24,21 @@ class ExecutionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExecutionDetails:
+def _deserialize_json(data: dict) -> ExecutionDetails:
     out: ExecutionDetails = {}  # type: ignore[typeddict-item]
     if data.get("mostRecentExecutionMessage") is not None:
         out["most_recent_execution_message"] = data["mostRecentExecutionMessage"]
     if data.get("mostRecentExecutionTime") is not None:
         import capo_appflow.types.date
 
-        out["most_recent_execution_time"] = capo_appflow.types.date.deserialize_json(
+        out["most_recent_execution_time"] = capo_appflow.types.date._deserialize_json(
             data["mostRecentExecutionTime"]
         )
     if data.get("mostRecentExecutionStatus") is not None:
         import capo_appflow.types.execution_status
 
         out["most_recent_execution_status"] = (
-            capo_appflow.types.execution_status.deserialize_json(
+            capo_appflow.types.execution_status._deserialize_json(
                 data["mostRecentExecutionStatus"]
             )
         )

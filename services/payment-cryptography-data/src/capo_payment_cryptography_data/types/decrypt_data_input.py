@@ -25,13 +25,13 @@ class DecryptDataInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DecryptDataInput) -> dict:
+def _serialize_json(value: DecryptDataInput) -> dict:
     out: dict = {}
     out["CipherText"] = value["cipher_text"]
     import capo_payment_cryptography_data.types.encryption_decryption_attributes
 
     out["DecryptionAttributes"] = (
-        capo_payment_cryptography_data.types.encryption_decryption_attributes.serialize_json(
+        capo_payment_cryptography_data.types.encryption_decryption_attributes._serialize_json(
             value["decryption_attributes"]
         )
     )
@@ -39,14 +39,14 @@ def serialize_json(value: DecryptDataInput) -> dict:
         import capo_payment_cryptography_data.types.wrapped_key
 
         out["WrappedKey"] = (
-            capo_payment_cryptography_data.types.wrapped_key.serialize_json(
+            capo_payment_cryptography_data.types.wrapped_key._serialize_json(
                 value["wrapped_key"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DecryptDataInput) -> dict[str, Any]:
+def _redact_sensitive(value: DecryptDataInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "cipher_text" in value:
         out["cipher_text"] = "*** Sensitive Data Redacted ***"
@@ -54,7 +54,7 @@ def redact_sensitive(value: DecryptDataInput) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.encryption_decryption_attributes
 
         out["decryption_attributes"] = (
-            capo_payment_cryptography_data.types.encryption_decryption_attributes.redact_sensitive(
+            capo_payment_cryptography_data.types.encryption_decryption_attributes._redact_sensitive(
                 value["decryption_attributes"]
             )
         )
@@ -62,7 +62,7 @@ def redact_sensitive(value: DecryptDataInput) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.wrapped_key
 
         out["wrapped_key"] = (
-            capo_payment_cryptography_data.types.wrapped_key.redact_sensitive(
+            capo_payment_cryptography_data.types.wrapped_key._redact_sensitive(
                 value["wrapped_key"]
             )
         )

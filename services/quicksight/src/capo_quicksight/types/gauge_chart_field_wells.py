@@ -18,55 +18,55 @@ class GaugeChartFieldWells(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GaugeChartFieldWells) -> dict:
+def _serialize_json(value: GaugeChartFieldWells) -> dict:
     out: dict = {}
     if "values" in value:
         import capo_quicksight.types.measure_field_list
 
-        out["Values"] = capo_quicksight.types.measure_field_list.serialize_json(
+        out["Values"] = capo_quicksight.types.measure_field_list._serialize_json(
             value["values"]
         )
     if "target_values" in value:
         import capo_quicksight.types.measure_field_list
 
-        out["TargetValues"] = capo_quicksight.types.measure_field_list.serialize_json(
+        out["TargetValues"] = capo_quicksight.types.measure_field_list._serialize_json(
             value["target_values"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> GaugeChartFieldWells:
+def _deserialize_json(data: dict) -> GaugeChartFieldWells:
     out: GaugeChartFieldWells = {}  # type: ignore[typeddict-item]
     if data.get("Values") is not None:
         import capo_quicksight.types.measure_field_list
 
-        out["values"] = capo_quicksight.types.measure_field_list.deserialize_json(
+        out["values"] = capo_quicksight.types.measure_field_list._deserialize_json(
             data["Values"]
         )
     if data.get("TargetValues") is not None:
         import capo_quicksight.types.measure_field_list
 
         out["target_values"] = (
-            capo_quicksight.types.measure_field_list.deserialize_json(
+            capo_quicksight.types.measure_field_list._deserialize_json(
                 data["TargetValues"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GaugeChartFieldWells) -> dict[str, Any]:
+def _redact_sensitive(value: GaugeChartFieldWells) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "values" in value:
         import capo_quicksight.types.measure_field_list
 
-        out["values"] = capo_quicksight.types.measure_field_list.redact_sensitive(
+        out["values"] = capo_quicksight.types.measure_field_list._redact_sensitive(
             value["values"]
         )
     if "target_values" in value:
         import capo_quicksight.types.measure_field_list
 
         out["target_values"] = (
-            capo_quicksight.types.measure_field_list.redact_sensitive(
+            capo_quicksight.types.measure_field_list._redact_sensitive(
                 value["target_values"]
             )
         )

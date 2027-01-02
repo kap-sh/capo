@@ -19,13 +19,13 @@ class ListAnalyticsDataLakeDataSetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAnalyticsDataLakeDataSetsResponse:
+def _deserialize_json(data: dict) -> ListAnalyticsDataLakeDataSetsResponse:
     out: ListAnalyticsDataLakeDataSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:
         import capo_connect.types.analytics_data_sets_results
 
         out["results"] = (
-            capo_connect.types.analytics_data_sets_results.deserialize_json(
+            capo_connect.types.analytics_data_sets_results._deserialize_json(
                 data["Results"]
             )
         )

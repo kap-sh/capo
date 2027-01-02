@@ -9,5 +9,5 @@ TransformIdList: TypeAlias = list["capo_glue.types.hash_string.HashString"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TransformIdList:
+def _deserialize_aws_json_1_1(data: list) -> TransformIdList:
     return [item for item in data if item is not None]

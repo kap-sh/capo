@@ -32,7 +32,7 @@ class CreateAdapterVersionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAdapterVersionRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateAdapterVersionRequest) -> dict:
     out: dict = {}
     out["AdapterId"] = value["adapter_id"]
     if "client_request_token" in value:
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: CreateAdapterVersionRequest) -> dict:
     import capo_textract.types.adapter_version_dataset_config
 
     out["DatasetConfig"] = (
-        capo_textract.types.adapter_version_dataset_config.serialize_aws_json_1_1(
+        capo_textract.types.adapter_version_dataset_config._serialize_aws_json_1_1(
             value["dataset_config"]
         )
     )
@@ -48,18 +48,18 @@ def serialize_aws_json_1_1(value: CreateAdapterVersionRequest) -> dict:
         out["KMSKeyId"] = value["kms_key_id"]
     import capo_textract.types.output_config
 
-    out["OutputConfig"] = capo_textract.types.output_config.serialize_aws_json_1_1(
+    out["OutputConfig"] = capo_textract.types.output_config._serialize_aws_json_1_1(
         value["output_config"]
     )
     if "tags" in value:
         import capo_textract.types.tag_map
 
-        out["Tags"] = capo_textract.types.tag_map.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_textract.types.tag_map._serialize_aws_json_1_1(value["tags"])
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateAdapterVersionRequest) -> dict:
+def _serialize_cbor(value: CreateAdapterVersionRequest) -> dict:
     out: dict = {}
     out["AdapterId"] = value["adapter_id"]
     if "client_request_token" in value:
@@ -67,7 +67,7 @@ def serialize_cbor(value: CreateAdapterVersionRequest) -> dict:
     import capo_textract.types.adapter_version_dataset_config
 
     out["DatasetConfig"] = (
-        capo_textract.types.adapter_version_dataset_config.serialize_cbor(
+        capo_textract.types.adapter_version_dataset_config._serialize_cbor(
             value["dataset_config"]
         )
     )
@@ -75,11 +75,11 @@ def serialize_cbor(value: CreateAdapterVersionRequest) -> dict:
         out["KMSKeyId"] = value["kms_key_id"]
     import capo_textract.types.output_config
 
-    out["OutputConfig"] = capo_textract.types.output_config.serialize_cbor(
+    out["OutputConfig"] = capo_textract.types.output_config._serialize_cbor(
         value["output_config"]
     )
     if "tags" in value:
         import capo_textract.types.tag_map
 
-        out["Tags"] = capo_textract.types.tag_map.serialize_cbor(value["tags"])
+        out["Tags"] = capo_textract.types.tag_map._serialize_cbor(value["tags"])
     return out

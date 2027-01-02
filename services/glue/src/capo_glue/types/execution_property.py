@@ -14,13 +14,13 @@ class ExecutionProperty(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExecutionProperty) -> dict:
+def _serialize_aws_json_1_1(value: ExecutionProperty) -> dict:
     out: dict = {}
     out["MaxConcurrentRuns"] = value.get("max_concurrent_runs", 0)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ExecutionProperty:
+def _deserialize_aws_json_1_1(data: dict) -> ExecutionProperty:
     out: ExecutionProperty = {}  # type: ignore[typeddict-item]
     if data.get("MaxConcurrentRuns") is not None:
         out["max_concurrent_runs"] = data["MaxConcurrentRuns"]

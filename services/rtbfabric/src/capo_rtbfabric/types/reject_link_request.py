@@ -17,6 +17,6 @@ class RejectLinkRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RejectLinkRequest) -> dict:
+def _serialize_json(value: RejectLinkRequest) -> dict:
     out: dict = {}
     return out

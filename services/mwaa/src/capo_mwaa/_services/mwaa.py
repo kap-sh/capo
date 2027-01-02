@@ -172,7 +172,7 @@ class MWAAClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[MWAAClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -244,9 +244,9 @@ class MWAAClient:
         ) -> dict[str, Any]:
             import capo_mwaa.types.create_cli_token_response
 
-            return capo_mwaa.types.create_cli_token_response.redact_sensitive(output)
+            return capo_mwaa.types.create_cli_token_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateCliToken", redact_output=_redact_output),
         )
@@ -377,9 +377,9 @@ class MWAAClient:
         ) -> dict[str, Any]:
             import capo_mwaa.types.create_environment_input
 
-            return capo_mwaa.types.create_environment_input.redact_sensitive(input_)
+            return capo_mwaa.types.create_environment_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateEnvironment", redact_input=_redact_input),
         )
@@ -483,11 +483,11 @@ class MWAAClient:
         ) -> dict[str, Any]:
             import capo_mwaa.types.create_web_login_token_response
 
-            return capo_mwaa.types.create_web_login_token_response.redact_sensitive(
+            return capo_mwaa.types.create_web_login_token_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateWebLoginToken", redact_output=_redact_output),
         )
@@ -536,7 +536,7 @@ class MWAAClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEnvironment")
         )
         input_: capo_mwaa.types.delete_environment_input.DeleteEnvironmentInput = {
@@ -588,9 +588,9 @@ class MWAAClient:
         ) -> dict[str, Any]:
             import capo_mwaa.types.get_environment_output
 
-            return capo_mwaa.types.get_environment_output.redact_sensitive(output)
+            return capo_mwaa.types.get_environment_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetEnvironment", redact_output=_redact_output),
         )
@@ -661,16 +661,16 @@ class MWAAClient:
         ) -> dict[str, Any]:
             import capo_mwaa.types.invoke_rest_api_request
 
-            return capo_mwaa.types.invoke_rest_api_request.redact_sensitive(input_)
+            return capo_mwaa.types.invoke_rest_api_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_mwaa.types.invoke_rest_api_response.InvokeRestApiResponse",
         ) -> dict[str, Any]:
             import capo_mwaa.types.invoke_rest_api_response
 
-            return capo_mwaa.types.invoke_rest_api_response.redact_sensitive(output)
+            return capo_mwaa.types.invoke_rest_api_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeRestApi",
@@ -729,7 +729,7 @@ class MWAAClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEnvironments")
         )
         input_: capo_mwaa.types.list_environments_input.ListEnvironmentsInput = {}
@@ -800,7 +800,7 @@ class MWAAClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_mwaa.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -848,7 +848,7 @@ class MWAAClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PublishMetrics")
         )
         input_: capo_mwaa.types.publish_metrics_input.PublishMetricsInput = {
@@ -896,7 +896,7 @@ class MWAAClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_mwaa.types.tag_resource_input.TagResourceInput = {
@@ -946,7 +946,7 @@ class MWAAClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_mwaa.types.untag_resource_input.UntagResourceInput = {
@@ -1076,9 +1076,9 @@ class MWAAClient:
         ) -> dict[str, Any]:
             import capo_mwaa.types.update_environment_input
 
-            return capo_mwaa.types.update_environment_input.redact_sensitive(input_)
+            return capo_mwaa.types.update_environment_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateEnvironment", redact_input=_redact_input),
         )

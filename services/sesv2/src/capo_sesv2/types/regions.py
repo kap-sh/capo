@@ -9,5 +9,5 @@ Regions: TypeAlias = list["capo_sesv2.types.region.Region"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Regions:
+def _deserialize_json(data: list) -> Regions:
     return [item for item in data if item is not None]

@@ -17,13 +17,13 @@ class ListExportTasksOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListExportTasksOutput:
+def _deserialize_json(data: dict) -> ListExportTasksOutput:
     out: ListExportTasksOutput = {}  # type: ignore[typeddict-item]
     if data.get("tasks") is not None:
         import capo_neptune_graph.types.export_task_summary_list
 
         out["tasks"] = (
-            capo_neptune_graph.types.export_task_summary_list.deserialize_json(
+            capo_neptune_graph.types.export_task_summary_list._deserialize_json(
                 data["tasks"]
             )
         )

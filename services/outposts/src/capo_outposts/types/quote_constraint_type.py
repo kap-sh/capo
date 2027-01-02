@@ -11,9 +11,9 @@ QuoteConstraintType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuoteConstraintType) -> str:
+def _serialize_json(value: QuoteConstraintType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> QuoteConstraintType:
+def _deserialize_json(data: str) -> QuoteConstraintType:
     return cast(QuoteConstraintType, data)

@@ -11,7 +11,7 @@ AIRecommendationJobSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AIRecommendationJobSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> AIRecommendationJobSummaryList:
     import capo_sagemaker.types.ai_recommendation_job_summary
 
     out: AIRecommendationJobSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> AIRecommendationJobSummaryList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.ai_recommendation_job_summary.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_job_summary._deserialize_aws_json_1_1(
                 item
             )
         )

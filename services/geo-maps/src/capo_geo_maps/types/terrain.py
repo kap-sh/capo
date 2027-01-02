@@ -9,5 +9,5 @@ Terrain: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Terrain) -> str:
+def _serialize_json(value: Terrain) -> str:
     return value

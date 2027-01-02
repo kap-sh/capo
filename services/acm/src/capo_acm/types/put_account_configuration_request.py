@@ -19,13 +19,13 @@ class PutAccountConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutAccountConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutAccountConfigurationRequest) -> dict:
     out: dict = {}
     if "expiry_events" in value:
         import capo_acm.types.expiry_events_configuration
 
         out["ExpiryEvents"] = (
-            capo_acm.types.expiry_events_configuration.serialize_aws_json_1_1(
+            capo_acm.types.expiry_events_configuration._serialize_aws_json_1_1(
                 value["expiry_events"]
             )
         )

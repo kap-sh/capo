@@ -26,6 +26,6 @@ class GetDocumentContentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDocumentContentRequest) -> dict:
+def _serialize_json(value: GetDocumentContentRequest) -> dict:
     out: dict = {}
     return out

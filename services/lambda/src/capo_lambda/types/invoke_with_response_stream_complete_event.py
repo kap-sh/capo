@@ -21,7 +21,7 @@ class InvokeWithResponseStreamCompleteEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvokeWithResponseStreamCompleteEvent:
+def _deserialize_json(data: dict) -> InvokeWithResponseStreamCompleteEvent:
     out: InvokeWithResponseStreamCompleteEvent = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
         out["error_code"] = data["ErrorCode"]
@@ -32,10 +32,10 @@ def deserialize_json(data: dict) -> InvokeWithResponseStreamCompleteEvent:
     return out
 
 
-def deserialize_event_json(message: Message) -> InvokeWithResponseStreamCompleteEvent:
+def _deserialize_event_json(message: Message) -> InvokeWithResponseStreamCompleteEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: InvokeWithResponseStreamCompleteEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

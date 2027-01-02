@@ -23,7 +23,7 @@ class UpdateLicenseSpecificationsForResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: UpdateLicenseSpecificationsForResourceRequest,
 ) -> dict:
     out: dict = {}
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(
         import capo_license_manager.types.license_specifications
 
         out["AddLicenseSpecifications"] = (
-            capo_license_manager.types.license_specifications.serialize_aws_json_1_1(
+            capo_license_manager.types.license_specifications._serialize_aws_json_1_1(
                 value["add_license_specifications"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(
         import capo_license_manager.types.license_specifications
 
         out["RemoveLicenseSpecifications"] = (
-            capo_license_manager.types.license_specifications.serialize_aws_json_1_1(
+            capo_license_manager.types.license_specifications._serialize_aws_json_1_1(
                 value["remove_license_specifications"]
             )
         )

@@ -9,5 +9,5 @@ Issues: TypeAlias = list["capo_opensearch.types.issue.Issue"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Issues:
+def _deserialize_json(data: list) -> Issues:
     return [item for item in data if item is not None]

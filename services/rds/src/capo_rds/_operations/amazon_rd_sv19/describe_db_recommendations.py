@@ -43,7 +43,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("DescribeDBRecommendationsResult")
     out: capo_rds.types.db_recommendations_message.DBRecommendationsMessage = (
-        capo_rds.types.db_recommendations_message.deserialize_query(
+        capo_rds.types.db_recommendations_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -56,7 +56,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("DescribeDBRecommendationsResult")
     out: capo_rds.types.db_recommendations_message.DBRecommendationsMessage = (
-        capo_rds.types.db_recommendations_message.deserialize_query(
+        capo_rds.types.db_recommendations_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -109,7 +109,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeDBRecommendations"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.describe_db_recommendations_message.serialize_query(
+    capo_rds.types.describe_db_recommendations_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

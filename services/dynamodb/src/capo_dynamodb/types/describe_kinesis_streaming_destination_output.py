@@ -19,7 +19,7 @@ class DescribeKinesisStreamingDestinationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeKinesisStreamingDestinationOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeKinesisStreamingDestinationOutput:
     out: DescribeKinesisStreamingDestinationOutput = {}  # type: ignore[typeddict-item]
     if data.get("TableName") is not None:
         out["table_name"] = data["TableName"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeKinesisStreamingDestinationO
         import capo_dynamodb.types.kinesis_data_stream_destinations
 
         out["kinesis_data_stream_destinations"] = (
-            capo_dynamodb.types.kinesis_data_stream_destinations.deserialize_aws_json_1_0(
+            capo_dynamodb.types.kinesis_data_stream_destinations._deserialize_aws_json_1_0(
                 data["KinesisDataStreamDestinations"]
             )
         )

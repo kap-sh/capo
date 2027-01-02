@@ -46,12 +46,12 @@ Card: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Card:
+def _deserialize_json(data: dict) -> Card:
     if data.get("textInput") is not None:
         import capo_qapps.types.text_input_card
 
         return {
-            "textInput": capo_qapps.types.text_input_card.deserialize_json(
+            "textInput": capo_qapps.types.text_input_card._deserialize_json(
                 data["textInput"]
             )
         }
@@ -59,19 +59,19 @@ def deserialize_json(data: dict) -> Card:
         import capo_qapps.types.q_query_card
 
         return {
-            "qQuery": capo_qapps.types.q_query_card.deserialize_json(data["qQuery"])
+            "qQuery": capo_qapps.types.q_query_card._deserialize_json(data["qQuery"])
         }
     elif data.get("qPlugin") is not None:
         import capo_qapps.types.q_plugin_card
 
         return {
-            "qPlugin": capo_qapps.types.q_plugin_card.deserialize_json(data["qPlugin"])
+            "qPlugin": capo_qapps.types.q_plugin_card._deserialize_json(data["qPlugin"])
         }
     elif data.get("fileUpload") is not None:
         import capo_qapps.types.file_upload_card
 
         return {
-            "fileUpload": capo_qapps.types.file_upload_card.deserialize_json(
+            "fileUpload": capo_qapps.types.file_upload_card._deserialize_json(
                 data["fileUpload"]
             )
         }
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> Card:
         import capo_qapps.types.form_input_card
 
         return {
-            "formInput": capo_qapps.types.form_input_card.deserialize_json(
+            "formInput": capo_qapps.types.form_input_card._deserialize_json(
                 data["formInput"]
             )
         }

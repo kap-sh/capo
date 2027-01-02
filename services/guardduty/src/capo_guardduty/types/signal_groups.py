@@ -9,12 +9,12 @@ SignalGroups: TypeAlias = list["capo_guardduty.types.signal_group.SignalGroup"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SignalGroups:
+def _deserialize_json(data: list) -> SignalGroups:
     import capo_guardduty.types.signal_group
 
     out: SignalGroups = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.signal_group.deserialize_json(item))
+        out.append(capo_guardduty.types.signal_group._deserialize_json(item))
     return out

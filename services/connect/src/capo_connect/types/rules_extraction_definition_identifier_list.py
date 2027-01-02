@@ -11,20 +11,20 @@ RulesExtractionDefinitionIdentifierList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RulesExtractionDefinitionIdentifierList) -> list:
+def _serialize_json(value: RulesExtractionDefinitionIdentifierList) -> list:
     import capo_connect.types.rules_extraction_definition_identifier
 
     out: list = []
     for item in value:
         out.append(
-            capo_connect.types.rules_extraction_definition_identifier.serialize_json(
+            capo_connect.types.rules_extraction_definition_identifier._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> RulesExtractionDefinitionIdentifierList:
+def _deserialize_json(data: list) -> RulesExtractionDefinitionIdentifierList:
     import capo_connect.types.rules_extraction_definition_identifier
 
     out: RulesExtractionDefinitionIdentifierList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> RulesExtractionDefinitionIdentifierList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.rules_extraction_definition_identifier.deserialize_json(
+            capo_connect.types.rules_extraction_definition_identifier._deserialize_json(
                 item
             )
         )

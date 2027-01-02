@@ -11,5 +11,5 @@ PublicIpAddressList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PublicIpAddressList:
+def _deserialize_aws_json_1_1(data: list) -> PublicIpAddressList:
     return [item for item in data if item is not None]

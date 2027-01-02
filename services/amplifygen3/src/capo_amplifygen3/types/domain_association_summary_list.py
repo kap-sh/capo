@@ -11,7 +11,7 @@ DomainAssociationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DomainAssociationSummaryList:
+def _deserialize_json(data: list) -> DomainAssociationSummaryList:
     import capo_amplifygen3.types.domain_association_summary
 
     out: DomainAssociationSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> DomainAssociationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_amplifygen3.types.domain_association_summary.deserialize_json(item)
+            capo_amplifygen3.types.domain_association_summary._deserialize_json(item)
         )
     return out

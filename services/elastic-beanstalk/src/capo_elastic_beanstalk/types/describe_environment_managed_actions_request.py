@@ -19,7 +19,7 @@ class DescribeEnvironmentManagedActionsRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeEnvironmentManagedActionsRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -32,6 +32,6 @@ def serialize_query(
     if "status" in value:
         import capo_elastic_beanstalk.types.action_status
 
-        capo_elastic_beanstalk.types.action_status.serialize_query(
+        capo_elastic_beanstalk.types.action_status._serialize_query(
             value["status"], pairs, f"{key_prefix}Status"
         )

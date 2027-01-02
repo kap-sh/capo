@@ -40,7 +40,7 @@ RelatedEventSourceAttributeCondition: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelatedEventSourceAttributeCondition) -> dict:
+def _serialize_json(value: RelatedEventSourceAttributeCondition) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RelatedEventSourceAttributeCondition: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -49,7 +49,7 @@ def serialize_json(value: RelatedEventSourceAttributeCondition) -> dict:
         import capo_connect.types.metric_filter_number_condition
 
         return {
-            "NumberCondition": capo_connect.types.metric_filter_number_condition.serialize_json(
+            "NumberCondition": capo_connect.types.metric_filter_number_condition._serialize_json(
                 value["NumberCondition"]
             )
         }
@@ -57,7 +57,7 @@ def serialize_json(value: RelatedEventSourceAttributeCondition) -> dict:
         import capo_connect.types.metric_filter_string_condition
 
         return {
-            "StringCondition": capo_connect.types.metric_filter_string_condition.serialize_json(
+            "StringCondition": capo_connect.types.metric_filter_string_condition._serialize_json(
                 value["StringCondition"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_json(value: RelatedEventSourceAttributeCondition) -> dict:
         import capo_connect.types.metric_filter_boolean_condition
 
         return {
-            "BooleanCondition": capo_connect.types.metric_filter_boolean_condition.serialize_json(
+            "BooleanCondition": capo_connect.types.metric_filter_boolean_condition._serialize_json(
                 value["BooleanCondition"]
             )
         }
@@ -75,12 +75,12 @@ def serialize_json(value: RelatedEventSourceAttributeCondition) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> RelatedEventSourceAttributeCondition:
+def _deserialize_json(data: dict) -> RelatedEventSourceAttributeCondition:
     if data.get("NumberCondition") is not None:
         import capo_connect.types.metric_filter_number_condition
 
         return {
-            "NumberCondition": capo_connect.types.metric_filter_number_condition.deserialize_json(
+            "NumberCondition": capo_connect.types.metric_filter_number_condition._deserialize_json(
                 data["NumberCondition"]
             )
         }
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> RelatedEventSourceAttributeCondition:
         import capo_connect.types.metric_filter_string_condition
 
         return {
-            "StringCondition": capo_connect.types.metric_filter_string_condition.deserialize_json(
+            "StringCondition": capo_connect.types.metric_filter_string_condition._deserialize_json(
                 data["StringCondition"]
             )
         }
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> RelatedEventSourceAttributeCondition:
         import capo_connect.types.metric_filter_boolean_condition
 
         return {
-            "BooleanCondition": capo_connect.types.metric_filter_boolean_condition.deserialize_json(
+            "BooleanCondition": capo_connect.types.metric_filter_boolean_condition._deserialize_json(
                 data["BooleanCondition"]
             )
         }

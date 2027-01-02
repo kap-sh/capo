@@ -19,7 +19,7 @@ class DescribeSnapshotOperationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSnapshotOperationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeSnapshotOperationRequest) -> dict:
     out: dict = {}
     out["SnapshotName"] = value["snapshot_name"]
     out["SnapshotOperationId"] = value["snapshot_operation_id"]

@@ -13,20 +13,20 @@ ApplicationStatusCheckAssociationSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ApplicationStatusCheckAssociationSet:
+def _deserialize_ec2_query(el: Element) -> ApplicationStatusCheckAssociationSet:
     import capo_ec2.types.application_status_check_association_object
 
     out: ApplicationStatusCheckAssociationSet = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.application_status_check_association_object.deserialize_ec2_query(
+            capo_ec2.types.application_status_check_association_object._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> ApplicationStatusCheckAssociationSet:
     import capo_ec2.types.application_status_check_association_object
@@ -34,7 +34,7 @@ def deserialize_ec2_query_flat(
     out: ApplicationStatusCheckAssociationSet = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.application_status_check_association_object.deserialize_ec2_query(
+            capo_ec2.types.application_status_check_association_object._deserialize_ec2_query(
                 child
             )
         )

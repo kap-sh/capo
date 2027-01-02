@@ -24,7 +24,7 @@ class Endpoint(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Endpoint:
+def _deserialize_query(el: Element) -> Endpoint:
     out: Endpoint = {}  # type: ignore[typeddict-item]
     child_address = el.find("Address")
     if child_address is not None:
@@ -36,7 +36,9 @@ def deserialize_query(el: Element) -> Endpoint:
     if child_vpc_endpoints is not None:
         import capo_redshift.types.vpc_endpoints_list
 
-        out["vpc_endpoints"] = capo_redshift.types.vpc_endpoints_list.deserialize_query(
-            child_vpc_endpoints
+        out["vpc_endpoints"] = (
+            capo_redshift.types.vpc_endpoints_list._deserialize_query(
+                child_vpc_endpoints
+            )
         )
     return out

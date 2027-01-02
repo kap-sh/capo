@@ -33,7 +33,7 @@ class ReplicationConfigurationDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReplicationConfigurationDescription:
+def _deserialize_json(data: dict) -> ReplicationConfigurationDescription:
     out: ReplicationConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("SourceFileSystemId") is not None:
         out["source_file_system_id"] = data["SourceFileSystemId"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> ReplicationConfigurationDescription:
     if data.get("CreationTime") is not None:
         import capo_efs.types.timestamp
 
-        out["creation_time"] = capo_efs.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_efs.types.timestamp._deserialize_json(
             data["CreationTime"]
         )
     else:
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> ReplicationConfigurationDescription:
     if data.get("Destinations") is not None:
         import capo_efs.types.destinations
 
-        out["destinations"] = capo_efs.types.destinations.deserialize_json(
+        out["destinations"] = capo_efs.types.destinations._deserialize_json(
             data["Destinations"]
         )
     else:

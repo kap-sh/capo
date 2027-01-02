@@ -31,7 +31,7 @@ class Agreement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Agreement:
+def _deserialize_json(data: dict) -> Agreement:
     out: Agreement = {}  # type: ignore[typeddict-item]
     if data.get("agreementName") is not None:
         out["agreement_name"] = data["agreementName"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> Agreement:
         import capo_endusermessaging.types.agreement_status
 
         out["agreement_status"] = (
-            capo_endusermessaging.types.agreement_status.deserialize_json(
+            capo_endusermessaging.types.agreement_status._deserialize_json(
                 data["agreementStatus"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> Agreement:
         import capo_endusermessaging.types._prelude.timestamp
 
         out["archived_at"] = (
-            capo_endusermessaging.types._prelude.timestamp.deserialize_json(
+            capo_endusermessaging.types._prelude.timestamp._deserialize_json(
                 data["archivedAt"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> Agreement:
         import capo_endusermessaging.types._prelude.timestamp
 
         out["effective_at"] = (
-            capo_endusermessaging.types._prelude.timestamp.deserialize_json(
+            capo_endusermessaging.types._prelude.timestamp._deserialize_json(
                 data["effectiveAt"]
             )
         )
@@ -77,14 +77,14 @@ def deserialize_json(data: dict) -> Agreement:
         import capo_endusermessaging.types._prelude.timestamp
 
         out["expires_at"] = (
-            capo_endusermessaging.types._prelude.timestamp.deserialize_json(
+            capo_endusermessaging.types._prelude.timestamp._deserialize_json(
                 data["expiresAt"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Agreement) -> dict[str, Any]:
+def _redact_sensitive(value: Agreement) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "agreement_url" in value:
         out["agreement_url"] = "*** Sensitive Data Redacted ***"

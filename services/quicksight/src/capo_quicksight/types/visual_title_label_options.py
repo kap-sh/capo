@@ -17,35 +17,35 @@ class VisualTitleLabelOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VisualTitleLabelOptions) -> dict:
+def _serialize_json(value: VisualTitleLabelOptions) -> dict:
     out: dict = {}
     if "visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["Visibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["Visibility"] = capo_quicksight.types.visibility._serialize_json(
             value["visibility"]
         )
     if "format_text" in value:
         import capo_quicksight.types.short_format_text
 
-        out["FormatText"] = capo_quicksight.types.short_format_text.serialize_json(
+        out["FormatText"] = capo_quicksight.types.short_format_text._serialize_json(
             value["format_text"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> VisualTitleLabelOptions:
+def _deserialize_json(data: dict) -> VisualTitleLabelOptions:
     out: VisualTitleLabelOptions = {}  # type: ignore[typeddict-item]
     if data.get("Visibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["Visibility"]
         )
     if data.get("FormatText") is not None:
         import capo_quicksight.types.short_format_text
 
-        out["format_text"] = capo_quicksight.types.short_format_text.deserialize_json(
+        out["format_text"] = capo_quicksight.types.short_format_text._deserialize_json(
             data["FormatText"]
         )
     return out

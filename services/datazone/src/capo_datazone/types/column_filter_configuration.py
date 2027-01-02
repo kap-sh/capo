@@ -16,26 +16,26 @@ class ColumnFilterConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnFilterConfiguration) -> dict:
+def _serialize_json(value: ColumnFilterConfiguration) -> dict:
     out: dict = {}
     if "included_column_names" in value:
         import capo_datazone.types.column_name_list
 
         out["includedColumnNames"] = (
-            capo_datazone.types.column_name_list.serialize_json(
+            capo_datazone.types.column_name_list._serialize_json(
                 value["included_column_names"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ColumnFilterConfiguration:
+def _deserialize_json(data: dict) -> ColumnFilterConfiguration:
     out: ColumnFilterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("includedColumnNames") is not None:
         import capo_datazone.types.column_name_list
 
         out["included_column_names"] = (
-            capo_datazone.types.column_name_list.deserialize_json(
+            capo_datazone.types.column_name_list._deserialize_json(
                 data["includedColumnNames"]
             )
         )

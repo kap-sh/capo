@@ -12,9 +12,9 @@ ProresFramerateConversionAlgorithm: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProresFramerateConversionAlgorithm) -> str:
+def _serialize_json(value: ProresFramerateConversionAlgorithm) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ProresFramerateConversionAlgorithm:
+def _deserialize_json(data: str) -> ProresFramerateConversionAlgorithm:
     return cast(ProresFramerateConversionAlgorithm, data)

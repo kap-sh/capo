@@ -17,19 +17,19 @@ class RerankingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RerankingConfiguration) -> dict:
+def _serialize_json(value: RerankingConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent_runtime.types.reranking_configuration_type
 
     out["type"] = (
-        capo_bedrock_agent_runtime.types.reranking_configuration_type.serialize_json(
+        capo_bedrock_agent_runtime.types.reranking_configuration_type._serialize_json(
             value["type"]
         )
     )
     import capo_bedrock_agent_runtime.types.bedrock_reranking_configuration
 
     out["bedrockRerankingConfiguration"] = (
-        capo_bedrock_agent_runtime.types.bedrock_reranking_configuration.serialize_json(
+        capo_bedrock_agent_runtime.types.bedrock_reranking_configuration._serialize_json(
             value["bedrock_reranking_configuration"]
         )
     )

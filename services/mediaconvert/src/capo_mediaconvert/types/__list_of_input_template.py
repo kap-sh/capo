@@ -11,21 +11,21 @@ __listOfInputTemplate: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfInputTemplate) -> list:
+def _serialize_json(value: __listOfInputTemplate) -> list:
     import capo_mediaconvert.types.input_template
 
     out: list = []
     for item in value:
-        out.append(capo_mediaconvert.types.input_template.serialize_json(item))
+        out.append(capo_mediaconvert.types.input_template._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfInputTemplate:
+def _deserialize_json(data: list) -> __listOfInputTemplate:
     import capo_mediaconvert.types.input_template
 
     out: __listOfInputTemplate = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediaconvert.types.input_template.deserialize_json(item))
+        out.append(capo_mediaconvert.types.input_template._deserialize_json(item))
     return out

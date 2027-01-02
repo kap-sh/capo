@@ -8,6 +8,6 @@ class UpdateCustomDetectionRuleOrgConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateCustomDetectionRuleOrgConfigurationResponse:
+def _deserialize_json(data: dict) -> UpdateCustomDetectionRuleOrgConfigurationResponse:
     out: UpdateCustomDetectionRuleOrgConfigurationResponse = {}  # type: ignore[typeddict-item]
     return out

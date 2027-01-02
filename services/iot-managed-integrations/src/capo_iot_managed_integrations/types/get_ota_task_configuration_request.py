@@ -14,6 +14,6 @@ class GetOtaTaskConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetOtaTaskConfigurationRequest) -> dict:
+def _serialize_json(value: GetOtaTaskConfigurationRequest) -> dict:
     out: dict = {}
     return out

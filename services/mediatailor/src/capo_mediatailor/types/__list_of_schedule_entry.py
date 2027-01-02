@@ -11,12 +11,12 @@ __listOfScheduleEntry: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfScheduleEntry:
+def _deserialize_json(data: list) -> __listOfScheduleEntry:
     import capo_mediatailor.types.schedule_entry
 
     out: __listOfScheduleEntry = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediatailor.types.schedule_entry.deserialize_json(item))
+        out.append(capo_mediatailor.types.schedule_entry._deserialize_json(item))
     return out

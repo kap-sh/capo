@@ -15,7 +15,7 @@ class SendMessageResponseInProgressEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SendMessageResponseInProgressEvent:
+def _deserialize_json(data: dict) -> SendMessageResponseInProgressEvent:
     out: SendMessageResponseInProgressEvent = {}  # type: ignore[typeddict-item]
     if data.get("responseId") is not None:
         out["response_id"] = data["responseId"]
@@ -24,10 +24,10 @@ def deserialize_json(data: dict) -> SendMessageResponseInProgressEvent:
     return out
 
 
-def deserialize_event_json(message: Message) -> SendMessageResponseInProgressEvent:
+def _deserialize_event_json(message: Message) -> SendMessageResponseInProgressEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: SendMessageResponseInProgressEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

@@ -18,26 +18,26 @@ class GeocodeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GeocodeResponse:
+def _deserialize_json(data: dict) -> GeocodeResponse:
     out: GeocodeResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResultItems") is not None:
         import capo_geo_places.types.geocode_result_item_list
 
         out["result_items"] = (
-            capo_geo_places.types.geocode_result_item_list.deserialize_json(
+            capo_geo_places.types.geocode_result_item_list._deserialize_json(
                 data["ResultItems"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GeocodeResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GeocodeResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "result_items" in value:
         import capo_geo_places.types.geocode_result_item_list
 
         out["result_items"] = (
-            capo_geo_places.types.geocode_result_item_list.redact_sensitive(
+            capo_geo_places.types.geocode_result_item_list._redact_sensitive(
                 value["result_items"]
             )
         )

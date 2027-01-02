@@ -21,14 +21,14 @@ class GetVpnConnectionDeviceTypesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetVpnConnectionDeviceTypesResult:
+def _deserialize_ec2_query(el: Element) -> GetVpnConnectionDeviceTypesResult:
     out: GetVpnConnectionDeviceTypesResult = {}  # type: ignore[typeddict-item]
     child_vpn_connection_device_types = el.find("vpnConnectionDeviceTypeSet")
     if child_vpn_connection_device_types is not None:
         import capo_ec2.types.vpn_connection_device_type_list
 
         out["vpn_connection_device_types"] = (
-            capo_ec2.types.vpn_connection_device_type_list.deserialize_ec2_query(
+            capo_ec2.types.vpn_connection_device_type_list._deserialize_ec2_query(
                 child_vpn_connection_device_types
             )
         )

@@ -25,20 +25,20 @@ class CreateSecurityGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSecurityGroupRequest) -> dict:
+def _serialize_json(value: CreateSecurityGroupRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_wickr.types.security_group_settings_request
 
     out["securityGroupSettings"] = (
-        capo_wickr.types.security_group_settings_request.serialize_json(
+        capo_wickr.types.security_group_settings_request._serialize_json(
             value["security_group_settings"]
         )
     )
     return out
 
 
-def redact_sensitive(value: CreateSecurityGroupRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateSecurityGroupRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_token" in value:
         out["client_token"] = "*** Sensitive Data Redacted ***"

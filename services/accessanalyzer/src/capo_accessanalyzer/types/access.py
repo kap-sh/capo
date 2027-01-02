@@ -17,16 +17,16 @@ class Access(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Access) -> dict:
+def _serialize_json(value: Access) -> dict:
     out: dict = {}
     import capo_accessanalyzer.types.actions_list
 
-    out["actions"] = capo_accessanalyzer.types.actions_list.serialize_json(
+    out["actions"] = capo_accessanalyzer.types.actions_list._serialize_json(
         value.get("actions", [])
     )
     import capo_accessanalyzer.types.resources_list
 
-    out["resources"] = capo_accessanalyzer.types.resources_list.serialize_json(
+    out["resources"] = capo_accessanalyzer.types.resources_list._serialize_json(
         value.get("resources", [])
     )
     return out

@@ -27,7 +27,7 @@ class AcceptTransitGatewayMulticastDomainAssociationsRequest(TypedDict, closed=T
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: AcceptTransitGatewayMulticastDomainAssociationsRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -50,7 +50,7 @@ def serialize_ec2_query(
     if "subnet_ids" in value:
         import capo_ec2.types.value_string_list
 
-        capo_ec2.types.value_string_list.serialize_ec2_query(
+        capo_ec2.types.value_string_list._serialize_ec2_query(
             value["subnet_ids"], pairs, f"{key_prefix}SubnetIds"
         )
     if "dry_run" in value:

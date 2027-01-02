@@ -11,18 +11,18 @@ __listOfCaptionDescriptionPreset: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfCaptionDescriptionPreset) -> list:
+def _serialize_json(value: __listOfCaptionDescriptionPreset) -> list:
     import capo_mediaconvert.types.caption_description_preset
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediaconvert.types.caption_description_preset.serialize_json(item)
+            capo_mediaconvert.types.caption_description_preset._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> __listOfCaptionDescriptionPreset:
+def _deserialize_json(data: list) -> __listOfCaptionDescriptionPreset:
     import capo_mediaconvert.types.caption_description_preset
 
     out: __listOfCaptionDescriptionPreset = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> __listOfCaptionDescriptionPreset:
         if item is None:
             continue
         out.append(
-            capo_mediaconvert.types.caption_description_preset.deserialize_json(item)
+            capo_mediaconvert.types.caption_description_preset._deserialize_json(item)
         )
     return out

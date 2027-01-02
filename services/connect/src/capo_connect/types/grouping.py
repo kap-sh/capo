@@ -14,5 +14,5 @@ Grouping: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Grouping) -> str:
+def _serialize_json(value: Grouping) -> str:
     return value

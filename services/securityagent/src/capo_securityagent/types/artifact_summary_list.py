@@ -11,12 +11,12 @@ ArtifactSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ArtifactSummaryList:
+def _deserialize_json(data: list) -> ArtifactSummaryList:
     import capo_securityagent.types.artifact_summary
 
     out: ArtifactSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityagent.types.artifact_summary.deserialize_json(item))
+        out.append(capo_securityagent.types.artifact_summary._deserialize_json(item))
     return out

@@ -11,7 +11,7 @@ FailureSpanDetailList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FailureSpanDetailList:
+def _deserialize_json(data: list) -> FailureSpanDetailList:
     import capo_bedrock_agentcore.types.failure_span_detail
 
     out: FailureSpanDetailList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> FailureSpanDetailList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore.types.failure_span_detail.deserialize_json(item)
+            capo_bedrock_agentcore.types.failure_span_detail._deserialize_json(item)
         )
     return out

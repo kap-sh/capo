@@ -11,13 +11,13 @@ DescribeWorkspaceDirectoriesFilterList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeWorkspaceDirectoriesFilterList) -> list:
+def _serialize_aws_json_1_1(value: DescribeWorkspaceDirectoriesFilterList) -> list:
     import capo_workspaces.types.describe_workspace_directories_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_workspaces.types.describe_workspace_directories_filter.serialize_aws_json_1_1(
+            capo_workspaces.types.describe_workspace_directories_filter._serialize_aws_json_1_1(
                 item
             )
         )
@@ -25,13 +25,13 @@ def serialize_aws_json_1_1(value: DescribeWorkspaceDirectoriesFilterList) -> lis
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeWorkspaceDirectoriesFilterList) -> list:
+def _serialize_cbor(value: DescribeWorkspaceDirectoriesFilterList) -> list:
     import capo_workspaces.types.describe_workspace_directories_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_workspaces.types.describe_workspace_directories_filter.serialize_cbor(
+            capo_workspaces.types.describe_workspace_directories_filter._serialize_cbor(
                 item
             )
         )

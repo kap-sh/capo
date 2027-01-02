@@ -10,5 +10,5 @@ PrincipalType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> PrincipalType:
+def _deserialize_cbor(data: str) -> PrincipalType:
     return cast(PrincipalType, data)

@@ -23,7 +23,7 @@ class FailoverAvailabilityZone(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> FailoverAvailabilityZone:
+def _deserialize_ec2_query(el: Element) -> FailoverAvailabilityZone:
     out: FailoverAvailabilityZone = {}  # type: ignore[typeddict-item]
     child_availability_zone = el.find("availabilityZone")
     if child_availability_zone is not None:

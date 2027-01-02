@@ -360,7 +360,7 @@ class AsyncRedshiftServerlessClient:
         self.usage_limit_resource = AsyncUsageLimitResource(self)
         self.workgroup_resource = AsyncWorkgroupResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -437,7 +437,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCustomDomainAssociation")
         )
         input_: capo_redshift_serverless.types.create_custom_domain_association_request.CreateCustomDomainAssociationRequest = {
@@ -494,7 +494,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRoleAssociation")
         )
         input_: capo_redshift_serverless.types.create_role_association_request.CreateRoleAssociationRequest = {
@@ -549,7 +549,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCustomDomainAssociation")
         )
         input_: capo_redshift_serverless.types.delete_custom_domain_association_request.DeleteCustomDomainAssociationRequest = {
@@ -598,7 +598,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_redshift_serverless.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {
@@ -652,7 +652,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRoleAssociation")
         )
         input_: capo_redshift_serverless.types.delete_role_association_request.DeleteRoleAssociationRequest = {
@@ -719,11 +719,11 @@ class AsyncRedshiftServerlessClient:
         ) -> dict[str, Any]:
             import capo_redshift_serverless.types.get_credentials_response
 
-            return capo_redshift_serverless.types.get_credentials_response.redact_sensitive(
+            return capo_redshift_serverless.types.get_credentials_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetCredentials", redact_output=_redact_output),
         )
@@ -783,7 +783,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCustomDomainAssociation")
         )
         input_: capo_redshift_serverless.types.get_custom_domain_association_request.GetCustomDomainAssociationRequest = {
@@ -836,7 +836,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIdentityCenterAuthToken")
         )
         input_: capo_redshift_serverless.types.get_identity_center_auth_token_request.GetIdentityCenterAuthTokenRequest = {
@@ -884,7 +884,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_redshift_serverless.types.get_resource_policy_request.GetResourcePolicyRequest = {
@@ -936,7 +936,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTrack")
         )
         input_: capo_redshift_serverless.types.get_track_request.GetTrackRequest = {
@@ -998,7 +998,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCustomDomainAssociations")
         )
         input_: capo_redshift_serverless.types.list_custom_domain_associations_request.ListCustomDomainAssociationsRequest = {}
@@ -1090,7 +1090,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRoleAssociations")
         )
         input_: capo_redshift_serverless.types.list_role_associations_request.ListRoleAssociationsRequest = {
@@ -1141,7 +1141,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_redshift_serverless.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1195,7 +1195,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTracks")
         )
         input_: capo_redshift_serverless.types.list_tracks_request.ListTracksRequest = {}
@@ -1275,7 +1275,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_redshift_serverless.types.put_resource_policy_request.PutResourcePolicyRequest = {
@@ -1328,7 +1328,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_redshift_serverless.types.tag_resource_request.TagResourceRequest = {
@@ -1380,7 +1380,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_redshift_serverless.types.untag_resource_request.UntagResourceRequest = {
@@ -1436,7 +1436,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCustomDomainAssociation")
         )
         input_: capo_redshift_serverless.types.update_custom_domain_association_request.UpdateCustomDomainAssociationRequest = {
@@ -1501,7 +1501,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEndpointAccess")
         )
         input_: capo_redshift_serverless.types.create_endpoint_access_request.CreateEndpointAccessRequest = {
@@ -1556,7 +1556,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEndpointAccess")
         )
         input_: capo_redshift_serverless.types.delete_endpoint_access_request.DeleteEndpointAccessRequest = {
@@ -1605,7 +1605,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEndpointAccess")
         )
         input_: capo_redshift_serverless.types.get_endpoint_access_request.GetEndpointAccessRequest = {
@@ -1664,7 +1664,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEndpointAccess")
         )
         input_: capo_redshift_serverless.types.list_endpoint_access_request.ListEndpointAccessRequest = {}
@@ -1756,7 +1756,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEndpointAccess")
         )
         input_: capo_redshift_serverless.types.update_endpoint_access_request.UpdateEndpointAccessRequest = {
@@ -1802,7 +1802,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetExpressConfiguration")
         )
         input_: capo_redshift_serverless.types.get_express_configuration_request.GetExpressConfigurationRequest = {}
@@ -1858,7 +1858,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateExpressConfiguration")
         )
         input_: capo_redshift_serverless.types.update_express_configuration_request.UpdateExpressConfigurationRequest = {}
@@ -1917,7 +1917,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListManagedWorkgroups")
         )
         input_: capo_redshift_serverless.types.list_managed_workgroups_request.ListManagedWorkgroupsRequest = {}
@@ -2041,7 +2041,7 @@ class AsyncRedshiftServerlessClient:
         ) -> dict[str, Any]:
             import capo_redshift_serverless.types.create_namespace_request
 
-            return capo_redshift_serverless.types.create_namespace_request.redact_sensitive(
+            return capo_redshift_serverless.types.create_namespace_request._redact_sensitive(
                 input_
             )
 
@@ -2050,11 +2050,11 @@ class AsyncRedshiftServerlessClient:
         ) -> dict[str, Any]:
             import capo_redshift_serverless.types.create_namespace_response
 
-            return capo_redshift_serverless.types.create_namespace_response.redact_sensitive(
+            return capo_redshift_serverless.types.create_namespace_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateNamespace",
@@ -2139,12 +2139,12 @@ class AsyncRedshiftServerlessClient:
             import capo_redshift_serverless.types.get_namespace_response
 
             return (
-                capo_redshift_serverless.types.get_namespace_response.redact_sensitive(
+                capo_redshift_serverless.types.get_namespace_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetNamespace", redact_output=_redact_output),
         )
@@ -2249,7 +2249,7 @@ class AsyncRedshiftServerlessClient:
         ) -> dict[str, Any]:
             import capo_redshift_serverless.types.update_namespace_request
 
-            return capo_redshift_serverless.types.update_namespace_request.redact_sensitive(
+            return capo_redshift_serverless.types.update_namespace_request._redact_sensitive(
                 input_
             )
 
@@ -2258,11 +2258,11 @@ class AsyncRedshiftServerlessClient:
         ) -> dict[str, Any]:
             import capo_redshift_serverless.types.update_namespace_response
 
-            return capo_redshift_serverless.types.update_namespace_response.redact_sensitive(
+            return capo_redshift_serverless.types.update_namespace_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateNamespace",
@@ -2355,11 +2355,11 @@ class AsyncRedshiftServerlessClient:
         ) -> dict[str, Any]:
             import capo_redshift_serverless.types.delete_namespace_response
 
-            return capo_redshift_serverless.types.delete_namespace_response.redact_sensitive(
+            return capo_redshift_serverless.types.delete_namespace_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteNamespace", redact_output=_redact_output),
         )
@@ -2420,11 +2420,11 @@ class AsyncRedshiftServerlessClient:
         ) -> dict[str, Any]:
             import capo_redshift_serverless.types.list_namespaces_response
 
-            return capo_redshift_serverless.types.list_namespaces_response.redact_sensitive(
+            return capo_redshift_serverless.types.list_namespaces_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListNamespaces", redact_output=_redact_output),
         )
@@ -2515,7 +2515,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLakehouseConfiguration")
         )
         input_: capo_redshift_serverless.types.update_lakehouse_configuration_request.UpdateLakehouseConfigurationRequest = {
@@ -2582,7 +2582,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ConvertRecoveryPointToSnapshot")
         )
         input_: capo_redshift_serverless.types.convert_recovery_point_to_snapshot_request.ConvertRecoveryPointToSnapshotRequest = {
@@ -2636,7 +2636,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRecoveryPoint")
         )
         input_: capo_redshift_serverless.types.get_recovery_point_request.GetRecoveryPointRequest = {
@@ -2695,7 +2695,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecoveryPoints")
         )
         input_: capo_redshift_serverless.types.list_recovery_points_request.ListRecoveryPointsRequest = {}
@@ -2797,11 +2797,11 @@ class AsyncRedshiftServerlessClient:
         ) -> dict[str, Any]:
             import capo_redshift_serverless.types.restore_from_recovery_point_response
 
-            return capo_redshift_serverless.types.restore_from_recovery_point_response.redact_sensitive(
+            return capo_redshift_serverless.types.restore_from_recovery_point_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RestoreFromRecoveryPoint", redact_output=_redact_output),
         )
@@ -2873,7 +2873,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreTableFromRecoveryPoint")
         )
         input_: capo_redshift_serverless.types.restore_table_from_recovery_point_request.RestoreTableFromRecoveryPointRequest = {
@@ -2944,7 +2944,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateReservation")
         )
         input_: capo_redshift_serverless.types.create_reservation_request.CreateReservationRequest = {
@@ -2999,7 +2999,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetReservation")
         )
         input_: capo_redshift_serverless.types.get_reservation_request.GetReservationRequest = {
@@ -3048,7 +3048,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetReservationOffering")
         )
         input_: capo_redshift_serverless.types.get_reservation_offering_request.GetReservationOfferingRequest = {
@@ -3100,7 +3100,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReservationOfferings")
         )
         input_: capo_redshift_serverless.types.list_reservation_offerings_request.ListReservationOfferingsRequest = {}
@@ -3178,7 +3178,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReservations")
         )
         input_: capo_redshift_serverless.types.list_reservations_request.ListReservationsRequest = {}
@@ -3268,7 +3268,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateScheduledAction")
         )
         input_: capo_redshift_serverless.types.create_scheduled_action_request.CreateScheduledActionRequest = {
@@ -3328,7 +3328,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteScheduledAction")
         )
         input_: capo_redshift_serverless.types.delete_scheduled_action_request.DeleteScheduledActionRequest = {
@@ -3376,7 +3376,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetScheduledAction")
         )
         input_: capo_redshift_serverless.types.get_scheduled_action_request.GetScheduledActionRequest = {
@@ -3433,7 +3433,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListScheduledActions")
         )
         input_: capo_redshift_serverless.types.list_scheduled_actions_request.ListScheduledActionsRequest = {}
@@ -3531,7 +3531,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateScheduledAction")
         )
         input_: capo_redshift_serverless.types.update_scheduled_action_request.UpdateScheduledActionRequest = {
@@ -3604,7 +3604,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSnapshot")
         )
         input_: capo_redshift_serverless.types.create_snapshot_request.CreateSnapshotRequest = {
@@ -3668,7 +3668,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSnapshotCopyConfiguration")
         )
         input_: capo_redshift_serverless.types.create_snapshot_copy_configuration_request.CreateSnapshotCopyConfigurationRequest = {
@@ -3724,7 +3724,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSnapshot")
         )
         input_: capo_redshift_serverless.types.delete_snapshot_request.DeleteSnapshotRequest = {
@@ -3774,7 +3774,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSnapshotCopyConfiguration")
         )
         input_: capo_redshift_serverless.types.delete_snapshot_copy_configuration_request.DeleteSnapshotCopyConfigurationRequest = {
@@ -3826,7 +3826,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSnapshot")
         )
         input_: capo_redshift_serverless.types.get_snapshot_request.GetSnapshotRequest = {}
@@ -3877,7 +3877,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTableRestoreStatus")
         )
         input_: capo_redshift_serverless.types.get_table_restore_status_request.GetTableRestoreStatusRequest = {
@@ -3935,7 +3935,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSnapshotCopyConfigurations")
         )
         input_: capo_redshift_serverless.types.list_snapshot_copy_configurations_request.ListSnapshotCopyConfigurationsRequest = {}
@@ -4027,7 +4027,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSnapshots")
         )
         input_: capo_redshift_serverless.types.list_snapshots_request.ListSnapshotsRequest = {}
@@ -4127,7 +4127,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTableRestoreStatus")
         )
         input_: capo_redshift_serverless.types.list_table_restore_status_request.ListTableRestoreStatusRequest = {}
@@ -4232,11 +4232,11 @@ class AsyncRedshiftServerlessClient:
         ) -> dict[str, Any]:
             import capo_redshift_serverless.types.restore_from_snapshot_response
 
-            return capo_redshift_serverless.types.restore_from_snapshot_response.redact_sensitive(
+            return capo_redshift_serverless.types.restore_from_snapshot_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RestoreFromSnapshot", redact_output=_redact_output),
         )
@@ -4319,7 +4319,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreTableFromSnapshot")
         )
         input_: capo_redshift_serverless.types.restore_table_from_snapshot_request.RestoreTableFromSnapshotRequest = {
@@ -4387,7 +4387,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSnapshot")
         )
         input_: capo_redshift_serverless.types.update_snapshot_request.UpdateSnapshotRequest = {
@@ -4441,7 +4441,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSnapshotCopyConfiguration")
         )
         input_: capo_redshift_serverless.types.update_snapshot_copy_configuration_request.UpdateSnapshotCopyConfigurationRequest = {
@@ -4505,7 +4505,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUsageLimit")
         )
         input_: capo_redshift_serverless.types.create_usage_limit_request.CreateUsageLimitRequest = {
@@ -4560,7 +4560,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUsageLimit")
         )
         input_: capo_redshift_serverless.types.delete_usage_limit_request.DeleteUsageLimitRequest = {
@@ -4611,7 +4611,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUsageLimit")
         )
         input_: capo_redshift_serverless.types.get_usage_limit_request.GetUsageLimitRequest = {
@@ -4671,7 +4671,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUsageLimits")
         )
         input_: capo_redshift_serverless.types.list_usage_limits_request.ListUsageLimitsRequest = {}
@@ -4762,7 +4762,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateUsageLimit")
         )
         input_: capo_redshift_serverless.types.update_usage_limit_request.UpdateUsageLimitRequest = {
@@ -4858,7 +4858,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorkgroup")
         )
         input_: capo_redshift_serverless.types.create_workgroup_request.CreateWorkgroupRequest = {
@@ -4935,7 +4935,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkgroup")
         )
         input_: capo_redshift_serverless.types.get_workgroup_request.GetWorkgroupRequest = {
@@ -5022,7 +5022,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWorkgroup")
         )
         input_: capo_redshift_serverless.types.update_workgroup_request.UpdateWorkgroupRequest = {
@@ -5097,7 +5097,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkgroup")
         )
         input_: capo_redshift_serverless.types.delete_workgroup_request.DeleteWorkgroupRequest = {
@@ -5152,7 +5152,7 @@ class AsyncRedshiftServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkgroups")
         )
         input_: capo_redshift_serverless.types.list_workgroups_request.ListWorkgroupsRequest = {}

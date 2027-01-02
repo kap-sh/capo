@@ -9,12 +9,12 @@ MemberErrorList: TypeAlias = list["capo_chime.types.member_error.MemberError"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MemberErrorList:
+def _deserialize_json(data: list) -> MemberErrorList:
     import capo_chime.types.member_error
 
     out: MemberErrorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_chime.types.member_error.deserialize_json(item))
+        out.append(capo_chime.types.member_error._deserialize_json(item))
     return out

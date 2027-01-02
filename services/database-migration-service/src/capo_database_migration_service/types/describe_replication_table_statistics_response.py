@@ -23,7 +23,7 @@ class DescribeReplicationTableStatisticsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeReplicationTableStatisticsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeReplicationTableStatisticsResponse:
     out: DescribeReplicationTableStatisticsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationConfigArn") is not None:
         out["replication_config_arn"] = data["ReplicationConfigArn"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeReplicationTableStatisticsRe
         import capo_database_migration_service.types.replication_table_statistics_list
 
         out["replication_table_statistics"] = (
-            capo_database_migration_service.types.replication_table_statistics_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.replication_table_statistics_list._deserialize_aws_json_1_1(
                 data["ReplicationTableStatistics"]
             )
         )

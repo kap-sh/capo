@@ -20,7 +20,7 @@ class PipelineDefinitionS3Location(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PipelineDefinitionS3Location) -> dict:
+def _serialize_aws_json_1_1(value: PipelineDefinitionS3Location) -> dict:
     out: dict = {}
     if "bucket" in value:
         out["Bucket"] = value["bucket"]

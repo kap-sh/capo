@@ -39,7 +39,7 @@ class RecommendedPlan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendedPlan:
+def _deserialize_json(data: dict) -> RecommendedPlan:
     out: RecommendedPlan = {}  # type: ignore[typeddict-item]
     if data.get("planCode") is not None:
         out["plan_code"] = data["planCode"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> RecommendedPlan:
         import capo_appmonetization.types.billing_cycle
 
         out["billing_cycle"] = (
-            capo_appmonetization.types.billing_cycle.deserialize_json(
+            capo_appmonetization.types.billing_cycle._deserialize_json(
                 data["billingCycle"]
             )
         )
@@ -66,14 +66,14 @@ def deserialize_json(data: dict) -> RecommendedPlan:
     if data.get("price") is not None:
         import capo_appmonetization.types.price
 
-        out["price"] = capo_appmonetization.types.price.deserialize_json(data["price"])
+        out["price"] = capo_appmonetization.types.price._deserialize_json(data["price"])
     else:
         raise DeserializationError("RecommendedPlan.price required")
     if data.get("includedQuotas") is not None:
         import capo_appmonetization.types.recommended_quota_list
 
         out["included_quotas"] = (
-            capo_appmonetization.types.recommended_quota_list.deserialize_json(
+            capo_appmonetization.types.recommended_quota_list._deserialize_json(
                 data["includedQuotas"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> RecommendedPlan:
         import capo_appmonetization.types.recommended_plan_code_list
 
         out["upgrade_plan_codes"] = (
-            capo_appmonetization.types.recommended_plan_code_list.deserialize_json(
+            capo_appmonetization.types.recommended_plan_code_list._deserialize_json(
                 data["upgradePlanCodes"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> RecommendedPlan:
         import capo_appmonetization.types.recommended_plan_code_list
 
         out["downgrade_plan_codes"] = (
-            capo_appmonetization.types.recommended_plan_code_list.deserialize_json(
+            capo_appmonetization.types.recommended_plan_code_list._deserialize_json(
                 data["downgradePlanCodes"]
             )
         )

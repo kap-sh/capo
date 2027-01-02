@@ -11,10 +11,10 @@ ResourcePermissionsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourcePermissionsList) -> list:
+def _serialize_json(value: ResourcePermissionsList) -> list:
     import capo_finspace_data.types.resource_permission
 
     out: list = []
     for item in value:
-        out.append(capo_finspace_data.types.resource_permission.serialize_json(item))
+        out.append(capo_finspace_data.types.resource_permission._serialize_json(item))
     return out

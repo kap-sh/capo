@@ -19,7 +19,7 @@ class GetInvitationInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetInvitationInput) -> dict:
+def _serialize_cbor(value: GetInvitationInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     if "invitee_account_id" in value:

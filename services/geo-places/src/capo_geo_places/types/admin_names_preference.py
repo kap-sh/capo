@@ -9,5 +9,5 @@ AdminNamesPreference: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AdminNamesPreference:
+def _deserialize_json(data: str) -> AdminNamesPreference:
     return cast(AdminNamesPreference, data)

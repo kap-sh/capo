@@ -9,27 +9,27 @@ ParameterValueList: TypeAlias = list["capo_coda.types.parameter_value.ParameterV
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ParameterValueList) -> list:
+def _serialize_aws_json_1_0(value: ParameterValueList) -> list:
     import capo_coda.types.parameter_value
 
     out: list = []
     for item in value:
-        out.append(capo_coda.types.parameter_value.serialize_aws_json_1_0(item))
+        out.append(capo_coda.types.parameter_value._serialize_aws_json_1_0(item))
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> ParameterValueList:
+def _deserialize_aws_json_1_0(data: list) -> ParameterValueList:
     import capo_coda.types.parameter_value
 
     out: ParameterValueList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_coda.types.parameter_value.deserialize_aws_json_1_0(item))
+        out.append(capo_coda.types.parameter_value._deserialize_aws_json_1_0(item))
     return out
 
 
-def redact_sensitive(value: ParameterValueList) -> list[Any]:
+def _redact_sensitive(value: ParameterValueList) -> list[Any]:
     import capo_coda.types.parameter_value
 
-    return [capo_coda.types.parameter_value.redact_sensitive(item) for item in value]
+    return [capo_coda.types.parameter_value._redact_sensitive(item) for item in value]

@@ -25,6 +25,6 @@ class ListAssetModelCompositeModelsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAssetModelCompositeModelsRequest) -> dict:
+def _serialize_json(value: ListAssetModelCompositeModelsRequest) -> dict:
     out: dict = {}
     return out

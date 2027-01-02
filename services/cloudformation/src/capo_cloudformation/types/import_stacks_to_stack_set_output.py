@@ -18,7 +18,7 @@ class ImportStacksToStackSetOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ImportStacksToStackSetOutput:
+def _deserialize_query(el: Element) -> ImportStacksToStackSetOutput:
     out: ImportStacksToStackSetOutput = {}  # type: ignore[typeddict-item]
     child_operation_id = el.find("OperationId")
     if child_operation_id is not None:

@@ -20,7 +20,7 @@ class CapacityProviderStrategyItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CapacityProviderStrategyItem) -> dict:
+def _serialize_aws_json_1_1(value: CapacityProviderStrategyItem) -> dict:
     out: dict = {}
     out["capacityProvider"] = value["capacity_provider"]
     out["weight"] = value.get("weight", 0)
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: CapacityProviderStrategyItem) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CapacityProviderStrategyItem:
+def _deserialize_aws_json_1_1(data: dict) -> CapacityProviderStrategyItem:
     out: CapacityProviderStrategyItem = {}  # type: ignore[typeddict-item]
     if data.get("capacityProvider") is not None:
         out["capacity_provider"] = data["capacityProvider"]

@@ -31,12 +31,12 @@ class ConnectorOAuth2Properties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectorOAuth2Properties) -> dict:
+def _serialize_aws_json_1_1(value: ConnectorOAuth2Properties) -> dict:
     out: dict = {}
     import capo_glue.types.connector_o_auth2_grant_type
 
     out["OAuth2GrantType"] = (
-        capo_glue.types.connector_o_auth2_grant_type.serialize_aws_json_1_1(
+        capo_glue.types.connector_o_auth2_grant_type._serialize_aws_json_1_1(
             value["o_auth2_grant_type"]
         )
     )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: ConnectorOAuth2Properties) -> dict:
         import capo_glue.types.client_credentials_properties
 
         out["ClientCredentialsProperties"] = (
-            capo_glue.types.client_credentials_properties.serialize_aws_json_1_1(
+            capo_glue.types.client_credentials_properties._serialize_aws_json_1_1(
                 value["client_credentials_properties"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: ConnectorOAuth2Properties) -> dict:
         import capo_glue.types.jwt_bearer_properties
 
         out["JWTBearerProperties"] = (
-            capo_glue.types.jwt_bearer_properties.serialize_aws_json_1_1(
+            capo_glue.types.jwt_bearer_properties._serialize_aws_json_1_1(
                 value["jwt_bearer_properties"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: ConnectorOAuth2Properties) -> dict:
         import capo_glue.types.connector_authorization_code_properties
 
         out["AuthorizationCodeProperties"] = (
-            capo_glue.types.connector_authorization_code_properties.serialize_aws_json_1_1(
+            capo_glue.types.connector_authorization_code_properties._serialize_aws_json_1_1(
                 value["authorization_code_properties"]
             )
         )

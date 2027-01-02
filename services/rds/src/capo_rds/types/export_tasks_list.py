@@ -11,19 +11,19 @@ ExportTasksList: TypeAlias = list["capo_rds.types.export_task.ExportTask"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ExportTasksList:
+def _deserialize_query(el: Element) -> ExportTasksList:
     import capo_rds.types.export_task
 
     out: ExportTasksList = []
     for child in el.findall("ExportTask"):
-        out.append(capo_rds.types.export_task.deserialize_query(child))
+        out.append(capo_rds.types.export_task._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ExportTasksList:
+def _deserialize_query_flat(parent: Element, tag: str) -> ExportTasksList:
     import capo_rds.types.export_task
 
     out: ExportTasksList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.export_task.deserialize_query(child))
+        out.append(capo_rds.types.export_task._deserialize_query(child))
     return out

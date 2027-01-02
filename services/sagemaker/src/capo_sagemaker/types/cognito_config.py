@@ -17,7 +17,7 @@ class CognitoConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CognitoConfig) -> dict:
+def _serialize_aws_json_1_1(value: CognitoConfig) -> dict:
     out: dict = {}
     if "user_pool" in value:
         out["UserPool"] = value["user_pool"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: CognitoConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CognitoConfig:
+def _deserialize_aws_json_1_1(data: dict) -> CognitoConfig:
     out: CognitoConfig = {}  # type: ignore[typeddict-item]
     if data.get("UserPool") is not None:
         out["user_pool"] = data["UserPool"]

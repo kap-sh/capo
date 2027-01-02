@@ -31,7 +31,7 @@ class GetCostAndUsageWithResourcesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetCostAndUsageWithResourcesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetCostAndUsageWithResourcesResponse:
     out: GetCostAndUsageWithResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextPageToken") is not None:
         out["next_page_token"] = data["NextPageToken"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetCostAndUsageWithResourcesResponse
         import capo_cost_explorer.types.group_definitions
 
         out["group_definitions"] = (
-            capo_cost_explorer.types.group_definitions.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.group_definitions._deserialize_aws_json_1_1(
                 data["GroupDefinitions"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetCostAndUsageWithResourcesResponse
         import capo_cost_explorer.types.results_by_time
 
         out["results_by_time"] = (
-            capo_cost_explorer.types.results_by_time.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.results_by_time._deserialize_aws_json_1_1(
                 data["ResultsByTime"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetCostAndUsageWithResourcesResponse
         import capo_cost_explorer.types.dimension_values_with_attributes_list
 
         out["dimension_value_attributes"] = (
-            capo_cost_explorer.types.dimension_values_with_attributes_list.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.dimension_values_with_attributes_list._deserialize_aws_json_1_1(
                 data["DimensionValueAttributes"]
             )
         )

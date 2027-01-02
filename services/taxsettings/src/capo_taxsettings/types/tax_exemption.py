@@ -32,12 +32,12 @@ class TaxExemption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TaxExemption:
+def _deserialize_json(data: dict) -> TaxExemption:
     out: TaxExemption = {}  # type: ignore[typeddict-item]
     if data.get("authority") is not None:
         import capo_taxsettings.types.authority
 
-        out["authority"] = capo_taxsettings.types.authority.deserialize_json(
+        out["authority"] = capo_taxsettings.types.authority._deserialize_json(
             data["authority"]
         )
     else:
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> TaxExemption:
         import capo_taxsettings.types.tax_exemption_type
 
         out["tax_exemption_type"] = (
-            capo_taxsettings.types.tax_exemption_type.deserialize_json(
+            capo_taxsettings.types.tax_exemption_type._deserialize_json(
                 data["taxExemptionType"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> TaxExemption:
         import capo_taxsettings.types._prelude.timestamp
 
         out["effective_date"] = (
-            capo_taxsettings.types._prelude.timestamp.deserialize_json(
+            capo_taxsettings.types._prelude.timestamp._deserialize_json(
                 data["effectiveDate"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> TaxExemption:
         import capo_taxsettings.types._prelude.timestamp
 
         out["expiration_date"] = (
-            capo_taxsettings.types._prelude.timestamp.deserialize_json(
+            capo_taxsettings.types._prelude.timestamp._deserialize_json(
                 data["expirationDate"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> TaxExemption:
         import capo_taxsettings.types._prelude.timestamp
 
         out["system_effective_date"] = (
-            capo_taxsettings.types._prelude.timestamp.deserialize_json(
+            capo_taxsettings.types._prelude.timestamp._deserialize_json(
                 data["systemEffectiveDate"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> TaxExemption:
         import capo_taxsettings.types.entity_exemption_account_status
 
         out["status"] = (
-            capo_taxsettings.types.entity_exemption_account_status.deserialize_json(
+            capo_taxsettings.types.entity_exemption_account_status._deserialize_json(
                 data["status"]
             )
         )

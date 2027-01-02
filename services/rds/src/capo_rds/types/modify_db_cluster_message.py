@@ -169,7 +169,7 @@ class ModifyDBClusterMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyDBClusterMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -208,7 +208,7 @@ def serialize_query(
     if "vpc_security_group_ids" in value:
         import capo_rds.types.vpc_security_group_id_list
 
-        capo_rds.types.vpc_security_group_id_list.serialize_query(
+        capo_rds.types.vpc_security_group_id_list._serialize_query(
             value["vpc_security_group_ids"], pairs, f"{key_prefix}VpcSecurityGroupIds"
         )
     if "port" in value:
@@ -245,7 +245,7 @@ def serialize_query(
     if "cloudwatch_logs_export_configuration" in value:
         import capo_rds.types.cloudwatch_logs_export_configuration
 
-        capo_rds.types.cloudwatch_logs_export_configuration.serialize_query(
+        capo_rds.types.cloudwatch_logs_export_configuration._serialize_query(
             value["cloudwatch_logs_export_configuration"],
             pairs,
             f"{key_prefix}CloudwatchLogsExportConfiguration",
@@ -275,7 +275,7 @@ def serialize_query(
     if "scaling_configuration" in value:
         import capo_rds.types.scaling_configuration
 
-        capo_rds.types.scaling_configuration.serialize_query(
+        capo_rds.types.scaling_configuration._serialize_query(
             value["scaling_configuration"], pairs, f"{key_prefix}ScalingConfiguration"
         )
     if "deletion_protection" in value:
@@ -331,7 +331,7 @@ def serialize_query(
     if "serverless_v2_scaling_configuration" in value:
         import capo_rds.types.serverless_v2_scaling_configuration
 
-        capo_rds.types.serverless_v2_scaling_configuration.serialize_query(
+        capo_rds.types.serverless_v2_scaling_configuration._serialize_query(
             value["serverless_v2_scaling_configuration"],
             pairs,
             f"{key_prefix}ServerlessV2ScalingConfiguration",
@@ -347,7 +347,7 @@ def serialize_query(
     if "database_insights_mode" in value:
         import capo_rds.types.database_insights_mode
 
-        capo_rds.types.database_insights_mode.serialize_query(
+        capo_rds.types.database_insights_mode._serialize_query(
             value["database_insights_mode"], pairs, f"{key_prefix}DatabaseInsightsMode"
         )
     if "enable_performance_insights" in value:
@@ -432,7 +432,7 @@ def serialize_query(
     if "master_user_authentication_type" in value:
         import capo_rds.types.master_user_authentication_type
 
-        capo_rds.types.master_user_authentication_type.serialize_query(
+        capo_rds.types.master_user_authentication_type._serialize_query(
             value["master_user_authentication_type"],
             pairs,
             f"{key_prefix}MasterUserAuthenticationType",
@@ -471,7 +471,7 @@ def serialize_query(
         )
 
 
-def redact_sensitive(value: ModifyDBClusterMessage) -> dict[str, Any]:
+def _redact_sensitive(value: ModifyDBClusterMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "master_user_password" in value:
         out["master_user_password"] = "*** Sensitive Data Redacted ***"

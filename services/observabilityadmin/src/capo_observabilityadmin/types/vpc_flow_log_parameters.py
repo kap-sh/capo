@@ -22,7 +22,7 @@ class VPCFlowLogParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VPCFlowLogParameters) -> dict:
+def _serialize_json(value: VPCFlowLogParameters) -> dict:
     out: dict = {}
     if "log_format" in value:
         out["LogFormat"] = value["log_format"]
@@ -34,14 +34,14 @@ def serialize_json(value: VPCFlowLogParameters) -> dict:
         import capo_observabilityadmin.types.vpc_flow_log_tag_field_specifications
 
         out["TagFieldSpecifications"] = (
-            capo_observabilityadmin.types.vpc_flow_log_tag_field_specifications.serialize_json(
+            capo_observabilityadmin.types.vpc_flow_log_tag_field_specifications._serialize_json(
                 value["tag_field_specifications"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VPCFlowLogParameters:
+def _deserialize_json(data: dict) -> VPCFlowLogParameters:
     out: VPCFlowLogParameters = {}  # type: ignore[typeddict-item]
     if data.get("LogFormat") is not None:
         out["log_format"] = data["LogFormat"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> VPCFlowLogParameters:
         import capo_observabilityadmin.types.vpc_flow_log_tag_field_specifications
 
         out["tag_field_specifications"] = (
-            capo_observabilityadmin.types.vpc_flow_log_tag_field_specifications.deserialize_json(
+            capo_observabilityadmin.types.vpc_flow_log_tag_field_specifications._deserialize_json(
                 data["TagFieldSpecifications"]
             )
         )

@@ -9,21 +9,21 @@ LayoutList: TypeAlias = list["capo_customer_profiles.types.layout_item.LayoutIte
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LayoutList:
+def _deserialize_json(data: list) -> LayoutList:
     import capo_customer_profiles.types.layout_item
 
     out: LayoutList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_customer_profiles.types.layout_item.deserialize_json(item))
+        out.append(capo_customer_profiles.types.layout_item._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: LayoutList) -> list[Any]:
+def _redact_sensitive(value: LayoutList) -> list[Any]:
     import capo_customer_profiles.types.layout_item
 
     return [
-        capo_customer_profiles.types.layout_item.redact_sensitive(item)
+        capo_customer_profiles.types.layout_item._redact_sensitive(item)
         for item in value
     ]

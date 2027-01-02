@@ -17,18 +17,18 @@ class SpendPrincipal(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SpendPrincipal) -> dict:
+def _serialize_aws_json_1_1(value: SpendPrincipal) -> dict:
     out: dict = {}
     import capo_budgets.types.spend_principal_type
 
-    out["Type"] = capo_budgets.types.spend_principal_type.serialize_aws_json_1_1(
+    out["Type"] = capo_budgets.types.spend_principal_type._serialize_aws_json_1_1(
         value["type"]
     )
     out["Id"] = value["id"]
     return out
 
 
-def redact_sensitive(value: SpendPrincipal) -> dict[str, Any]:
+def _redact_sensitive(value: SpendPrincipal) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "id" in value:
         out["id"] = "*** Sensitive Data Redacted ***"

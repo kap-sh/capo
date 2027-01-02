@@ -26,17 +26,17 @@ class BatchContainerOverrides(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchContainerOverrides) -> dict:
+def _serialize_json(value: BatchContainerOverrides) -> dict:
     out: dict = {}
     if "command" in value:
         import capo_pipes.types.string_list
 
-        out["Command"] = capo_pipes.types.string_list.serialize_json(value["command"])
+        out["Command"] = capo_pipes.types.string_list._serialize_json(value["command"])
     if "environment" in value:
         import capo_pipes.types.batch_environment_variable_list
 
         out["Environment"] = (
-            capo_pipes.types.batch_environment_variable_list.serialize_json(
+            capo_pipes.types.batch_environment_variable_list._serialize_json(
                 value["environment"]
             )
         )
@@ -46,24 +46,24 @@ def serialize_json(value: BatchContainerOverrides) -> dict:
         import capo_pipes.types.batch_resource_requirements_list
 
         out["ResourceRequirements"] = (
-            capo_pipes.types.batch_resource_requirements_list.serialize_json(
+            capo_pipes.types.batch_resource_requirements_list._serialize_json(
                 value["resource_requirements"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BatchContainerOverrides:
+def _deserialize_json(data: dict) -> BatchContainerOverrides:
     out: BatchContainerOverrides = {}  # type: ignore[typeddict-item]
     if data.get("Command") is not None:
         import capo_pipes.types.string_list
 
-        out["command"] = capo_pipes.types.string_list.deserialize_json(data["Command"])
+        out["command"] = capo_pipes.types.string_list._deserialize_json(data["Command"])
     if data.get("Environment") is not None:
         import capo_pipes.types.batch_environment_variable_list
 
         out["environment"] = (
-            capo_pipes.types.batch_environment_variable_list.deserialize_json(
+            capo_pipes.types.batch_environment_variable_list._deserialize_json(
                 data["Environment"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> BatchContainerOverrides:
         import capo_pipes.types.batch_resource_requirements_list
 
         out["resource_requirements"] = (
-            capo_pipes.types.batch_resource_requirements_list.deserialize_json(
+            capo_pipes.types.batch_resource_requirements_list._deserialize_json(
                 data["ResourceRequirements"]
             )
         )

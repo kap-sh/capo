@@ -21,7 +21,7 @@ class CustomerAccountContext(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CustomerAccountContext) -> dict:
+def _serialize_aws_json_1_0(value: CustomerAccountContext) -> dict:
     out: dict = {}
     if "account_identifier" in value:
         out["AccountIdentifier"] = value["account_identifier"]
@@ -29,14 +29,14 @@ def serialize_aws_json_1_0(value: CustomerAccountContext) -> dict:
         import capo_partnercentral_selling.types.account_customer
 
         out["Customer"] = (
-            capo_partnercentral_selling.types.account_customer.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.account_customer._serialize_aws_json_1_0(
                 value["customer"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CustomerAccountContext:
+def _deserialize_aws_json_1_0(data: dict) -> CustomerAccountContext:
     out: CustomerAccountContext = {}  # type: ignore[typeddict-item]
     if data.get("AccountIdentifier") is not None:
         out["account_identifier"] = data["AccountIdentifier"]
@@ -44,20 +44,20 @@ def deserialize_aws_json_1_0(data: dict) -> CustomerAccountContext:
         import capo_partnercentral_selling.types.account_customer
 
         out["customer"] = (
-            capo_partnercentral_selling.types.account_customer.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.account_customer._deserialize_aws_json_1_0(
                 data["Customer"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CustomerAccountContext) -> dict[str, Any]:
+def _redact_sensitive(value: CustomerAccountContext) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customer" in value:
         import capo_partnercentral_selling.types.account_customer
 
         out["customer"] = (
-            capo_partnercentral_selling.types.account_customer.redact_sensitive(
+            capo_partnercentral_selling.types.account_customer._redact_sensitive(
                 value["customer"]
             )
         )

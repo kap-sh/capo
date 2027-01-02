@@ -19,7 +19,7 @@ class ListVectorBucketsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListVectorBucketsOutput:
+def _deserialize_json(data: dict) -> ListVectorBucketsOutput:
     out: ListVectorBucketsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListVectorBucketsOutput:
         import capo_s3vectors.types.list_vector_buckets_output_list
 
         out["vector_buckets"] = (
-            capo_s3vectors.types.list_vector_buckets_output_list.deserialize_json(
+            capo_s3vectors.types.list_vector_buckets_output_list._deserialize_json(
                 data["vectorBuckets"]
             )
         )

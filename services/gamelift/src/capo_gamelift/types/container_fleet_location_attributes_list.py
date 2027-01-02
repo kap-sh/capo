@@ -11,7 +11,7 @@ ContainerFleetLocationAttributesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ContainerFleetLocationAttributesList:
+def _deserialize_aws_json_1_1(data: list) -> ContainerFleetLocationAttributesList:
     import capo_gamelift.types.container_fleet_location_attributes
 
     out: ContainerFleetLocationAttributesList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ContainerFleetLocationAttributesList
         if item is None:
             continue
         out.append(
-            capo_gamelift.types.container_fleet_location_attributes.deserialize_aws_json_1_1(
+            capo_gamelift.types.container_fleet_location_attributes._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> ContainerFleetLocationAttributesList
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ContainerFleetLocationAttributesList:
+def _deserialize_cbor(data: list) -> ContainerFleetLocationAttributesList:
     import capo_gamelift.types.container_fleet_location_attributes
 
     out: ContainerFleetLocationAttributesList = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> ContainerFleetLocationAttributesList:
         if item is None:
             continue
         out.append(
-            capo_gamelift.types.container_fleet_location_attributes.deserialize_cbor(
+            capo_gamelift.types.container_fleet_location_attributes._deserialize_cbor(
                 item
             )
         )

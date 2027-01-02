@@ -25,7 +25,7 @@ class BatchTableOptimizer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchTableOptimizer:
+def _deserialize_aws_json_1_1(data: dict) -> BatchTableOptimizer:
     out: BatchTableOptimizer = {}  # type: ignore[typeddict-item]
     if data.get("catalogId") is not None:
         out["catalog_id"] = data["catalogId"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchTableOptimizer:
         import capo_glue.types.table_optimizer
 
         out["table_optimizer"] = (
-            capo_glue.types.table_optimizer.deserialize_aws_json_1_1(
+            capo_glue.types.table_optimizer._deserialize_aws_json_1_1(
                 data["tableOptimizer"]
             )
         )

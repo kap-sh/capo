@@ -119,7 +119,7 @@ class Stack(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Stack:
+def _deserialize_query(el: Element) -> Stack:
     out: Stack = {}  # type: ignore[typeddict-item]
     child_stack_id = el.find("StackId")
     if child_stack_id is not None:
@@ -137,7 +137,7 @@ def deserialize_query(el: Element) -> Stack:
     if child_parameters is not None:
         import capo_cloudformation.types.parameters
 
-        out["parameters"] = capo_cloudformation.types.parameters.deserialize_query(
+        out["parameters"] = capo_cloudformation.types.parameters._deserialize_query(
             child_parameters
         )
     child_creation_time = el.find("CreationTime")
@@ -145,7 +145,7 @@ def deserialize_query(el: Element) -> Stack:
         import capo_cloudformation.types.creation_time
 
         out["creation_time"] = (
-            capo_cloudformation.types.creation_time.deserialize_query(
+            capo_cloudformation.types.creation_time._deserialize_query(
                 child_creation_time
             )
         )
@@ -154,7 +154,7 @@ def deserialize_query(el: Element) -> Stack:
         import capo_cloudformation.types.deletion_time
 
         out["deletion_time"] = (
-            capo_cloudformation.types.deletion_time.deserialize_query(
+            capo_cloudformation.types.deletion_time._deserialize_query(
                 child_deletion_time
             )
         )
@@ -163,7 +163,7 @@ def deserialize_query(el: Element) -> Stack:
         import capo_cloudformation.types.last_updated_time
 
         out["last_updated_time"] = (
-            capo_cloudformation.types.last_updated_time.deserialize_query(
+            capo_cloudformation.types.last_updated_time._deserialize_query(
                 child_last_updated_time
             )
         )
@@ -172,7 +172,7 @@ def deserialize_query(el: Element) -> Stack:
         import capo_cloudformation.types.rollback_configuration
 
         out["rollback_configuration"] = (
-            capo_cloudformation.types.rollback_configuration.deserialize_query(
+            capo_cloudformation.types.rollback_configuration._deserialize_query(
                 child_rollback_configuration
             )
         )
@@ -180,7 +180,7 @@ def deserialize_query(el: Element) -> Stack:
     if child_stack_status is not None:
         import capo_cloudformation.types.stack_status
 
-        out["stack_status"] = capo_cloudformation.types.stack_status.deserialize_query(
+        out["stack_status"] = capo_cloudformation.types.stack_status._deserialize_query(
             child_stack_status
         )
     child_stack_status_reason = el.find("StackStatusReason")
@@ -194,7 +194,7 @@ def deserialize_query(el: Element) -> Stack:
         import capo_cloudformation.types.deployment_config
 
         out["deployment_config"] = (
-            capo_cloudformation.types.deployment_config.deserialize_query(
+            capo_cloudformation.types.deployment_config._deserialize_query(
                 child_deployment_config
             )
         )
@@ -203,7 +203,7 @@ def deserialize_query(el: Element) -> Stack:
         import capo_cloudformation.types.notification_ar_ns
 
         out["notification_ar_ns"] = (
-            capo_cloudformation.types.notification_ar_ns.deserialize_query(
+            capo_cloudformation.types.notification_ar_ns._deserialize_query(
                 child_notification_ar_ns
             )
         )
@@ -214,14 +214,14 @@ def deserialize_query(el: Element) -> Stack:
     if child_capabilities is not None:
         import capo_cloudformation.types.capabilities
 
-        out["capabilities"] = capo_cloudformation.types.capabilities.deserialize_query(
+        out["capabilities"] = capo_cloudformation.types.capabilities._deserialize_query(
             child_capabilities
         )
     child_outputs = el.find("Outputs")
     if child_outputs is not None:
         import capo_cloudformation.types.outputs
 
-        out["outputs"] = capo_cloudformation.types.outputs.deserialize_query(
+        out["outputs"] = capo_cloudformation.types.outputs._deserialize_query(
             child_outputs
         )
     child_role_arn = el.find("RoleARN")
@@ -231,7 +231,7 @@ def deserialize_query(el: Element) -> Stack:
     if child_tags is not None:
         import capo_cloudformation.types.tags
 
-        out["tags"] = capo_cloudformation.types.tags.deserialize_query(child_tags)
+        out["tags"] = capo_cloudformation.types.tags._deserialize_query(child_tags)
     child_enable_termination_protection = el.find("EnableTerminationProtection")
     if child_enable_termination_protection is not None:
         out["enable_termination_protection"] = (
@@ -248,7 +248,7 @@ def deserialize_query(el: Element) -> Stack:
         import capo_cloudformation.types.stack_drift_information
 
         out["drift_information"] = (
-            capo_cloudformation.types.stack_drift_information.deserialize_query(
+            capo_cloudformation.types.stack_drift_information._deserialize_query(
                 child_drift_information
             )
         )
@@ -262,7 +262,7 @@ def deserialize_query(el: Element) -> Stack:
         import capo_cloudformation.types.deletion_mode
 
         out["deletion_mode"] = (
-            capo_cloudformation.types.deletion_mode.deserialize_query(
+            capo_cloudformation.types.deletion_mode._deserialize_query(
                 child_deletion_mode
             )
         )
@@ -271,7 +271,7 @@ def deserialize_query(el: Element) -> Stack:
         import capo_cloudformation.types.detailed_status
 
         out["detailed_status"] = (
-            capo_cloudformation.types.detailed_status.deserialize_query(
+            capo_cloudformation.types.detailed_status._deserialize_query(
                 child_detailed_status
             )
         )
@@ -280,7 +280,7 @@ def deserialize_query(el: Element) -> Stack:
         import capo_cloudformation.types.last_operations
 
         out["last_operations"] = (
-            capo_cloudformation.types.last_operations.deserialize_query(
+            capo_cloudformation.types.last_operations._deserialize_query(
                 child_last_operations
             )
         )

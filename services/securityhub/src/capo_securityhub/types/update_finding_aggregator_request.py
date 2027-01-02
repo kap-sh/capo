@@ -23,7 +23,7 @@ class UpdateFindingAggregatorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFindingAggregatorRequest) -> dict:
+def _serialize_json(value: UpdateFindingAggregatorRequest) -> dict:
     out: dict = {}
     if "finding_aggregator_arn" in value:
         out["FindingAggregatorArn"] = value["finding_aggregator_arn"]
@@ -32,7 +32,7 @@ def serialize_json(value: UpdateFindingAggregatorRequest) -> dict:
     if "regions" in value:
         import capo_securityhub.types.string_list
 
-        out["Regions"] = capo_securityhub.types.string_list.serialize_json(
+        out["Regions"] = capo_securityhub.types.string_list._serialize_json(
             value["regions"]
         )
     return out

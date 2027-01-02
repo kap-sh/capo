@@ -14,10 +14,10 @@ class GetLensOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetLensOutput:
+def _deserialize_json(data: dict) -> GetLensOutput:
     out: GetLensOutput = {}  # type: ignore[typeddict-item]
     if data.get("Lens") is not None:
         import capo_wellarchitected.types.lens
 
-        out["lens"] = capo_wellarchitected.types.lens.deserialize_json(data["Lens"])
+        out["lens"] = capo_wellarchitected.types.lens._deserialize_json(data["Lens"])
     return out

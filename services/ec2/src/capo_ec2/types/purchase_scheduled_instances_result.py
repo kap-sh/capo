@@ -18,14 +18,14 @@ class PurchaseScheduledInstancesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PurchaseScheduledInstancesResult:
+def _deserialize_ec2_query(el: Element) -> PurchaseScheduledInstancesResult:
     out: PurchaseScheduledInstancesResult = {}  # type: ignore[typeddict-item]
     child_scheduled_instance_set = el.find("scheduledInstanceSet")
     if child_scheduled_instance_set is not None:
         import capo_ec2.types.purchased_scheduled_instance_set
 
         out["scheduled_instance_set"] = (
-            capo_ec2.types.purchased_scheduled_instance_set.deserialize_ec2_query(
+            capo_ec2.types.purchased_scheduled_instance_set._deserialize_ec2_query(
                 child_scheduled_instance_set
             )
         )

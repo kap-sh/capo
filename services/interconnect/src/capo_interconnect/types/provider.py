@@ -30,7 +30,7 @@ Provider: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Provider) -> dict:
+def _serialize_aws_json_1_0(value: Provider) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Provider: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_aws_json_1_0(value: Provider) -> dict:
         raise SerializationError("Provider: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> Provider:
+def _deserialize_aws_json_1_0(data: dict) -> Provider:
     if data.get("cloudServiceProvider") is not None:
         return {"cloudServiceProvider": data["cloudServiceProvider"]}
     elif data.get("lastMileProvider") is not None:
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> Provider:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Provider) -> dict:
+def _serialize_cbor(value: Provider) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Provider: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -71,7 +71,7 @@ def serialize_cbor(value: Provider) -> dict:
         raise SerializationError("Provider: no variant present")
 
 
-def deserialize_cbor(data: dict) -> Provider:
+def _deserialize_cbor(data: dict) -> Provider:
     if data.get("cloudServiceProvider") is not None:
         return {"cloudServiceProvider": data["cloudServiceProvider"]}
     elif data.get("lastMileProvider") is not None:

@@ -27,7 +27,7 @@ class WorkforceVpcConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> WorkforceVpcConfigResponse:
+def _deserialize_aws_json_1_1(data: dict) -> WorkforceVpcConfigResponse:
     out: WorkforceVpcConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("VpcId") is not None:
         out["vpc_id"] = data["VpcId"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkforceVpcConfigResponse:
         import capo_sagemaker.types.workforce_security_group_ids
 
         out["security_group_ids"] = (
-            capo_sagemaker.types.workforce_security_group_ids.deserialize_aws_json_1_1(
+            capo_sagemaker.types.workforce_security_group_ids._deserialize_aws_json_1_1(
                 data["SecurityGroupIds"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkforceVpcConfigResponse:
         import capo_sagemaker.types.workforce_subnets
 
         out["subnets"] = (
-            capo_sagemaker.types.workforce_subnets.deserialize_aws_json_1_1(
+            capo_sagemaker.types.workforce_subnets._deserialize_aws_json_1_1(
                 data["Subnets"]
             )
         )

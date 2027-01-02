@@ -34,7 +34,7 @@ ReplyEngine: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReplyEngine) -> dict:
+def _serialize_aws_json_1_0(value: ReplyEngine) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ReplyEngine: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_aws_json_1_0(value: ReplyEngine) -> dict:
         import capo_mailmanager.types.lambda_reply_engine
 
         return {
-            "Lambda": capo_mailmanager.types.lambda_reply_engine.serialize_aws_json_1_0(
+            "Lambda": capo_mailmanager.types.lambda_reply_engine._serialize_aws_json_1_0(
                 value["Lambda"]
             )
         }
@@ -51,7 +51,7 @@ def serialize_aws_json_1_0(value: ReplyEngine) -> dict:
         import capo_mailmanager.types.agent_core_runtime_reply_engine
 
         return {
-            "AgentCoreRuntime": capo_mailmanager.types.agent_core_runtime_reply_engine.serialize_aws_json_1_0(
+            "AgentCoreRuntime": capo_mailmanager.types.agent_core_runtime_reply_engine._serialize_aws_json_1_0(
                 value["AgentCoreRuntime"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_aws_json_1_0(value: ReplyEngine) -> dict:
         import capo_mailmanager.types.agent_core_harness_reply_engine
 
         return {
-            "AgentCoreHarness": capo_mailmanager.types.agent_core_harness_reply_engine.serialize_aws_json_1_0(
+            "AgentCoreHarness": capo_mailmanager.types.agent_core_harness_reply_engine._serialize_aws_json_1_0(
                 value["AgentCoreHarness"]
             )
         }
@@ -67,12 +67,12 @@ def serialize_aws_json_1_0(value: ReplyEngine) -> dict:
         raise SerializationError("ReplyEngine: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> ReplyEngine:
+def _deserialize_aws_json_1_0(data: dict) -> ReplyEngine:
     if data.get("Lambda") is not None:
         import capo_mailmanager.types.lambda_reply_engine
 
         return {
-            "Lambda": capo_mailmanager.types.lambda_reply_engine.deserialize_aws_json_1_0(
+            "Lambda": capo_mailmanager.types.lambda_reply_engine._deserialize_aws_json_1_0(
                 data["Lambda"]
             )
         }
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplyEngine:
         import capo_mailmanager.types.agent_core_runtime_reply_engine
 
         return {
-            "AgentCoreRuntime": capo_mailmanager.types.agent_core_runtime_reply_engine.deserialize_aws_json_1_0(
+            "AgentCoreRuntime": capo_mailmanager.types.agent_core_runtime_reply_engine._deserialize_aws_json_1_0(
                 data["AgentCoreRuntime"]
             )
         }
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplyEngine:
         import capo_mailmanager.types.agent_core_harness_reply_engine
 
         return {
-            "AgentCoreHarness": capo_mailmanager.types.agent_core_harness_reply_engine.deserialize_aws_json_1_0(
+            "AgentCoreHarness": capo_mailmanager.types.agent_core_harness_reply_engine._deserialize_aws_json_1_0(
                 data["AgentCoreHarness"]
             )
         }
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplyEngine:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ReplyEngine) -> dict:
+def _serialize_cbor(value: ReplyEngine) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ReplyEngine: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -111,7 +111,7 @@ def serialize_cbor(value: ReplyEngine) -> dict:
         import capo_mailmanager.types.lambda_reply_engine
 
         return {
-            "Lambda": capo_mailmanager.types.lambda_reply_engine.serialize_cbor(
+            "Lambda": capo_mailmanager.types.lambda_reply_engine._serialize_cbor(
                 value["Lambda"]
             )
         }
@@ -119,7 +119,7 @@ def serialize_cbor(value: ReplyEngine) -> dict:
         import capo_mailmanager.types.agent_core_runtime_reply_engine
 
         return {
-            "AgentCoreRuntime": capo_mailmanager.types.agent_core_runtime_reply_engine.serialize_cbor(
+            "AgentCoreRuntime": capo_mailmanager.types.agent_core_runtime_reply_engine._serialize_cbor(
                 value["AgentCoreRuntime"]
             )
         }
@@ -127,7 +127,7 @@ def serialize_cbor(value: ReplyEngine) -> dict:
         import capo_mailmanager.types.agent_core_harness_reply_engine
 
         return {
-            "AgentCoreHarness": capo_mailmanager.types.agent_core_harness_reply_engine.serialize_cbor(
+            "AgentCoreHarness": capo_mailmanager.types.agent_core_harness_reply_engine._serialize_cbor(
                 value["AgentCoreHarness"]
             )
         }
@@ -135,12 +135,12 @@ def serialize_cbor(value: ReplyEngine) -> dict:
         raise SerializationError("ReplyEngine: no variant present")
 
 
-def deserialize_cbor(data: dict) -> ReplyEngine:
+def _deserialize_cbor(data: dict) -> ReplyEngine:
     if data.get("Lambda") is not None:
         import capo_mailmanager.types.lambda_reply_engine
 
         return {
-            "Lambda": capo_mailmanager.types.lambda_reply_engine.deserialize_cbor(
+            "Lambda": capo_mailmanager.types.lambda_reply_engine._deserialize_cbor(
                 data["Lambda"]
             )
         }
@@ -148,7 +148,7 @@ def deserialize_cbor(data: dict) -> ReplyEngine:
         import capo_mailmanager.types.agent_core_runtime_reply_engine
 
         return {
-            "AgentCoreRuntime": capo_mailmanager.types.agent_core_runtime_reply_engine.deserialize_cbor(
+            "AgentCoreRuntime": capo_mailmanager.types.agent_core_runtime_reply_engine._deserialize_cbor(
                 data["AgentCoreRuntime"]
             )
         }
@@ -156,7 +156,7 @@ def deserialize_cbor(data: dict) -> ReplyEngine:
         import capo_mailmanager.types.agent_core_harness_reply_engine
 
         return {
-            "AgentCoreHarness": capo_mailmanager.types.agent_core_harness_reply_engine.deserialize_cbor(
+            "AgentCoreHarness": capo_mailmanager.types.agent_core_harness_reply_engine._deserialize_cbor(
                 data["AgentCoreHarness"]
             )
         }

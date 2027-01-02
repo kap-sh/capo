@@ -11,7 +11,7 @@ SessionMappingSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SessionMappingSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> SessionMappingSummaryList:
     import capo_emr.types.session_mapping_summary
 
     out: SessionMappingSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> SessionMappingSummaryList:
         if item is None:
             continue
         out.append(
-            capo_emr.types.session_mapping_summary.deserialize_aws_json_1_1(item)
+            capo_emr.types.session_mapping_summary._deserialize_aws_json_1_1(item)
         )
     return out

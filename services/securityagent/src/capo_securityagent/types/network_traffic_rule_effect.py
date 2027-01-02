@@ -10,9 +10,9 @@ NetworkTrafficRuleEffect: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkTrafficRuleEffect) -> str:
+def _serialize_json(value: NetworkTrafficRuleEffect) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NetworkTrafficRuleEffect:
+def _deserialize_json(data: str) -> NetworkTrafficRuleEffect:
     return cast(NetworkTrafficRuleEffect, data)

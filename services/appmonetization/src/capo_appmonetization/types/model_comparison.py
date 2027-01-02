@@ -27,13 +27,13 @@ class ModelComparison(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ModelComparison:
+def _deserialize_json(data: dict) -> ModelComparison:
     out: ModelComparison = {}  # type: ignore[typeddict-item]
     if data.get("pricingModel") is not None:
         import capo_appmonetization.types.pricing_model
 
         out["pricing_model"] = (
-            capo_appmonetization.types.pricing_model.deserialize_json(
+            capo_appmonetization.types.pricing_model._deserialize_json(
                 data["pricingModel"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> ModelComparison:
     if data.get("monthlyRevenue") is not None:
         import capo_appmonetization.types.price
 
-        out["monthly_revenue"] = capo_appmonetization.types.price.deserialize_json(
+        out["monthly_revenue"] = capo_appmonetization.types.price._deserialize_json(
             data["monthlyRevenue"]
         )
     else:

@@ -11,7 +11,7 @@ UpgradeHistoryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UpgradeHistoryList:
+def _deserialize_json(data: list) -> UpgradeHistoryList:
     import capo_elasticsearch_service.types.upgrade_history
 
     out: UpgradeHistoryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> UpgradeHistoryList:
         if item is None:
             continue
         out.append(
-            capo_elasticsearch_service.types.upgrade_history.deserialize_json(item)
+            capo_elasticsearch_service.types.upgrade_history._deserialize_json(item)
         )
     return out

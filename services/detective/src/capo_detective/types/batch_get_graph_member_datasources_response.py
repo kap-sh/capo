@@ -21,13 +21,13 @@ class BatchGetGraphMemberDatasourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetGraphMemberDatasourcesResponse:
+def _deserialize_json(data: dict) -> BatchGetGraphMemberDatasourcesResponse:
     out: BatchGetGraphMemberDatasourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("MemberDatasources") is not None:
         import capo_detective.types.membership_datasources_list
 
         out["member_datasources"] = (
-            capo_detective.types.membership_datasources_list.deserialize_json(
+            capo_detective.types.membership_datasources_list._deserialize_json(
                 data["MemberDatasources"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> BatchGetGraphMemberDatasourcesResponse:
         import capo_detective.types.unprocessed_account_list
 
         out["unprocessed_accounts"] = (
-            capo_detective.types.unprocessed_account_list.deserialize_json(
+            capo_detective.types.unprocessed_account_list._deserialize_json(
                 data["UnprocessedAccounts"]
             )
         )

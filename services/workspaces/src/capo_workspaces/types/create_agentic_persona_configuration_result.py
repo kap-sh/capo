@@ -14,7 +14,7 @@ class CreateAgenticPersonaConfigurationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateAgenticPersonaConfigurationResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateAgenticPersonaConfigurationResult:
     out: CreateAgenticPersonaConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("AgenticPersonaConfigurationId") is not None:
         out["agentic_persona_configuration_id"] = data["AgenticPersonaConfigurationId"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateAgenticPersonaConfigurationRes
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateAgenticPersonaConfigurationResult:
+def _deserialize_cbor(data: dict) -> CreateAgenticPersonaConfigurationResult:
     out: CreateAgenticPersonaConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("AgenticPersonaConfigurationId") is not None:
         out["agentic_persona_configuration_id"] = data["AgenticPersonaConfigurationId"]

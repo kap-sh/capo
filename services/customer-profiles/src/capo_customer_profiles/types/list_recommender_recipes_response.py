@@ -19,7 +19,7 @@ class ListRecommenderRecipesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRecommenderRecipesResponse:
+def _deserialize_json(data: dict) -> ListRecommenderRecipesResponse:
     out: ListRecommenderRecipesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListRecommenderRecipesResponse:
         import capo_customer_profiles.types.recommender_recipes_list
 
         out["recommender_recipes"] = (
-            capo_customer_profiles.types.recommender_recipes_list.deserialize_json(
+            capo_customer_profiles.types.recommender_recipes_list._deserialize_json(
                 data["RecommenderRecipes"]
             )
         )

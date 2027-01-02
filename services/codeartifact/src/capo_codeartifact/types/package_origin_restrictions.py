@@ -17,27 +17,27 @@ class PackageOriginRestrictions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageOriginRestrictions) -> dict:
+def _serialize_json(value: PackageOriginRestrictions) -> dict:
     out: dict = {}
     import capo_codeartifact.types.allow_publish
 
-    out["publish"] = capo_codeartifact.types.allow_publish.serialize_json(
+    out["publish"] = capo_codeartifact.types.allow_publish._serialize_json(
         value["publish"]
     )
     import capo_codeartifact.types.allow_upstream
 
-    out["upstream"] = capo_codeartifact.types.allow_upstream.serialize_json(
+    out["upstream"] = capo_codeartifact.types.allow_upstream._serialize_json(
         value["upstream"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> PackageOriginRestrictions:
+def _deserialize_json(data: dict) -> PackageOriginRestrictions:
     out: PackageOriginRestrictions = {}  # type: ignore[typeddict-item]
     if data.get("publish") is not None:
         import capo_codeartifact.types.allow_publish
 
-        out["publish"] = capo_codeartifact.types.allow_publish.deserialize_json(
+        out["publish"] = capo_codeartifact.types.allow_publish._deserialize_json(
             data["publish"]
         )
     else:
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> PackageOriginRestrictions:
     if data.get("upstream") is not None:
         import capo_codeartifact.types.allow_upstream
 
-        out["upstream"] = capo_codeartifact.types.allow_upstream.deserialize_json(
+        out["upstream"] = capo_codeartifact.types.allow_upstream._deserialize_json(
             data["upstream"]
         )
     else:

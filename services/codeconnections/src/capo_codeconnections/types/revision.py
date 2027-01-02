@@ -29,7 +29,7 @@ class Revision(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Revision:
+def _deserialize_aws_json_1_0(data: dict) -> Revision:
     out: Revision = {}  # type: ignore[typeddict-item]
     if data.get("Branch") is not None:
         out["branch"] = data["Branch"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_0(data: dict) -> Revision:
         import capo_codeconnections.types.provider_type
 
         out["provider_type"] = (
-            capo_codeconnections.types.provider_type.deserialize_aws_json_1_0(
+            capo_codeconnections.types.provider_type._deserialize_aws_json_1_0(
                 data["ProviderType"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_0(data: dict) -> Revision:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Revision:
+def _deserialize_cbor(data: dict) -> Revision:
     out: Revision = {}  # type: ignore[typeddict-item]
     if data.get("Branch") is not None:
         out["branch"] = data["Branch"]
@@ -91,7 +91,7 @@ def deserialize_cbor(data: dict) -> Revision:
         import capo_codeconnections.types.provider_type
 
         out["provider_type"] = (
-            capo_codeconnections.types.provider_type.deserialize_cbor(
+            capo_codeconnections.types.provider_type._deserialize_cbor(
                 data["ProviderType"]
             )
         )

@@ -19,6 +19,6 @@ class ListCrossAccountAuthorizationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCrossAccountAuthorizationsRequest) -> dict:
+def _serialize_json(value: ListCrossAccountAuthorizationsRequest) -> dict:
     out: dict = {}
     return out

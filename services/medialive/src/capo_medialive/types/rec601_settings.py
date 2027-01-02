@@ -8,11 +8,11 @@ class Rec601Settings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Rec601Settings) -> dict:
+def _serialize_json(value: Rec601Settings) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> Rec601Settings:
+def _deserialize_json(data: dict) -> Rec601Settings:
     out: Rec601Settings = {}  # type: ignore[typeddict-item]
     return out

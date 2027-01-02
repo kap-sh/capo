@@ -29,7 +29,7 @@ class CreateModelCardExportJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateModelCardExportJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateModelCardExportJobRequest) -> dict:
     out: dict = {}
     if "model_card_name" in value:
         out["ModelCardName"] = value["model_card_name"]
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: CreateModelCardExportJobRequest) -> dict:
         import capo_sagemaker.types.model_card_export_output_config
 
         out["OutputConfig"] = (
-            capo_sagemaker.types.model_card_export_output_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_card_export_output_config._serialize_aws_json_1_1(
                 value["output_config"]
             )
         )

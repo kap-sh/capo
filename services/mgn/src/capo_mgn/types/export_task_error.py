@@ -19,14 +19,14 @@ class ExportTaskError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExportTaskError:
+def _deserialize_json(data: dict) -> ExportTaskError:
     out: ExportTaskError = {}  # type: ignore[typeddict-item]
     if data.get("errorDateTime") is not None:
         out["error_date_time"] = data["errorDateTime"]
     if data.get("errorData") is not None:
         import capo_mgn.types.export_error_data
 
-        out["error_data"] = capo_mgn.types.export_error_data.deserialize_json(
+        out["error_data"] = capo_mgn.types.export_error_data._deserialize_json(
             data["errorData"]
         )
     return out

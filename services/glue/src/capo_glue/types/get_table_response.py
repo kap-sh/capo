@@ -14,10 +14,10 @@ class GetTableResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetTableResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetTableResponse:
     out: GetTableResponse = {}  # type: ignore[typeddict-item]
     if data.get("Table") is not None:
         import capo_glue.types.table
 
-        out["table"] = capo_glue.types.table.deserialize_aws_json_1_1(data["Table"])
+        out["table"] = capo_glue.types.table._deserialize_aws_json_1_1(data["Table"])
     return out

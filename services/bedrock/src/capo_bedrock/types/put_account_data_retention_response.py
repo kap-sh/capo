@@ -17,12 +17,12 @@ class PutAccountDataRetentionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutAccountDataRetentionResponse:
+def _deserialize_json(data: dict) -> PutAccountDataRetentionResponse:
     out: PutAccountDataRetentionResponse = {}  # type: ignore[typeddict-item]
     if data.get("mode") is not None:
         import capo_bedrock.types.data_retention_mode
 
-        out["mode"] = capo_bedrock.types.data_retention_mode.deserialize_json(
+        out["mode"] = capo_bedrock.types.data_retention_mode._deserialize_json(
             data["mode"]
         )
     else:
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> PutAccountDataRetentionResponse:
     if data.get("updatedAt") is not None:
         import capo_bedrock.types.timestamp
 
-        out["updated_at"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     return out

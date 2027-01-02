@@ -6,9 +6,9 @@ SessionLifecycleTargetStatus: TypeAlias = Literal["ENDED",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionLifecycleTargetStatus) -> str:
+def _serialize_json(value: SessionLifecycleTargetStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SessionLifecycleTargetStatus:
+def _deserialize_json(data: str) -> SessionLifecycleTargetStatus:
     return cast(SessionLifecycleTargetStatus, data)

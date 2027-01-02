@@ -18,7 +18,7 @@ class VectorEnrichmentJobErrorDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VectorEnrichmentJobErrorDetails:
+def _deserialize_json(data: dict) -> VectorEnrichmentJobErrorDetails:
     out: VectorEnrichmentJobErrorDetails = {}  # type: ignore[typeddict-item]
     if data.get("ErrorType") is not None:
         out["error_type"] = data["ErrorType"]

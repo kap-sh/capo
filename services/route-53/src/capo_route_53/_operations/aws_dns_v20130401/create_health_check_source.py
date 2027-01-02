@@ -50,19 +50,19 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "HealthCheckSourceAlreadyExists":
-            raise capo_route_53.errors.health_check_source_already_exists.HealthCheckSourceAlreadyExists.from_xml(
+            raise capo_route_53.errors.health_check_source_already_exists.HealthCheckSourceAlreadyExists._from_xml(
                 error_el, message, response=response
             )
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "InvalidVPCId":
-            raise capo_route_53.errors.invalid_vpc_id.InvalidVPCId.from_xml(
+            raise capo_route_53.errors.invalid_vpc_id.InvalidVPCId._from_xml(
                 error_el, message, response=response
             )
         case "TooManyHealthCheckSources":
-            raise capo_route_53.errors.too_many_health_check_sources.TooManyHealthCheckSources.from_xml(
+            raise capo_route_53.errors.too_many_health_check_sources.TooManyHealthCheckSources._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -72,7 +72,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.create_health_check_source_response.CreateHealthCheckSourceResponse:
-    out: capo_route_53.types.create_health_check_source_response.CreateHealthCheckSourceResponse = capo_route_53.types.create_health_check_source_response.deserialize_xml(
+    out: capo_route_53.types.create_health_check_source_response.CreateHealthCheckSourceResponse = capo_route_53.types.create_health_check_source_response._deserialize_xml(
         fromstring(response.read())
     )
     if "Location" in response.headers:
@@ -85,7 +85,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.create_health_check_source_response.CreateHealthCheckSourceResponse:
-    out: capo_route_53.types.create_health_check_source_response.CreateHealthCheckSourceResponse = capo_route_53.types.create_health_check_source_response.deserialize_xml(
+    out: capo_route_53.types.create_health_check_source_response.CreateHealthCheckSourceResponse = capo_route_53.types.create_health_check_source_response._deserialize_xml(
         fromstring(await response.aread())
     )
     if "Location" in response.headers:
@@ -145,11 +145,11 @@ def build_request(
     if "caller_reference" in input_:
         SubElement(root, "CallerReference").text = input_["caller_reference"]
     if "health_check_source_config" in input_:
-        capo_route_53.types.health_check_source_config.serialize_xml(
+        capo_route_53.types.health_check_source_config._serialize_xml(
             input_["health_check_source_config"], root, "HealthCheckSourceConfig"
         )
     if "tags" in input_:
-        capo_route_53.types.tag_list.serialize_xml(input_["tags"], root, "Tags")
+        capo_route_53.types.tag_list._serialize_xml(input_["tags"], root, "Tags")
     body: bytes | None = tostring(root)
     headers["content-type"] = "application/xml"
     signer = (

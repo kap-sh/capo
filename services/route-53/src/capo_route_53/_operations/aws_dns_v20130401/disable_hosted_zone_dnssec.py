@@ -51,35 +51,35 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "ConcurrentModification":
-            raise capo_route_53.errors.concurrent_modification.ConcurrentModification.from_xml(
+            raise capo_route_53.errors.concurrent_modification.ConcurrentModification._from_xml(
                 error_el, message, response=response
             )
         case "DNSSECNotFound":
-            raise capo_route_53.errors.dnssec_not_found.DNSSECNotFound.from_xml(
+            raise capo_route_53.errors.dnssec_not_found.DNSSECNotFound._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_route_53.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_route_53.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "InvalidKeySigningKeyStatus":
-            raise capo_route_53.errors.invalid_key_signing_key_status.InvalidKeySigningKeyStatus.from_xml(
+            raise capo_route_53.errors.invalid_key_signing_key_status.InvalidKeySigningKeyStatus._from_xml(
                 error_el, message, response=response
             )
         case "InvalidKMSArn":
-            raise capo_route_53.errors.invalid_kms_arn.InvalidKMSArn.from_xml(
+            raise capo_route_53.errors.invalid_kms_arn.InvalidKMSArn._from_xml(
                 error_el, message, response=response
             )
         case "KeySigningKeyInParentDSRecord":
-            raise capo_route_53.errors.key_signing_key_in_parent_ds_record.KeySigningKeyInParentDSRecord.from_xml(
+            raise capo_route_53.errors.key_signing_key_in_parent_ds_record.KeySigningKeyInParentDSRecord._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchHostedZone":
-            raise capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone.from_xml(
+            raise capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -89,7 +89,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.disable_hosted_zone_dnssec_response.DisableHostedZoneDNSSECResponse:
-    out: capo_route_53.types.disable_hosted_zone_dnssec_response.DisableHostedZoneDNSSECResponse = capo_route_53.types.disable_hosted_zone_dnssec_response.deserialize_xml(
+    out: capo_route_53.types.disable_hosted_zone_dnssec_response.DisableHostedZoneDNSSECResponse = capo_route_53.types.disable_hosted_zone_dnssec_response._deserialize_xml(
         fromstring(response.read())
     )
     return out
@@ -98,7 +98,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.disable_hosted_zone_dnssec_response.DisableHostedZoneDNSSECResponse:
-    out: capo_route_53.types.disable_hosted_zone_dnssec_response.DisableHostedZoneDNSSECResponse = capo_route_53.types.disable_hosted_zone_dnssec_response.deserialize_xml(
+    out: capo_route_53.types.disable_hosted_zone_dnssec_response.DisableHostedZoneDNSSECResponse = capo_route_53.types.disable_hosted_zone_dnssec_response._deserialize_xml(
         fromstring(await response.aread())
     )
     return out

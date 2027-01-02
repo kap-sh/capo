@@ -41,7 +41,7 @@ class DescribeAlarmHistoryInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeAlarmHistoryInput) -> dict:
+def _serialize_aws_json_1_0(value: DescribeAlarmHistoryInput) -> dict:
     out: dict = {}
     if "alarm_name" in value:
         out["AlarmName"] = value["alarm_name"]
@@ -50,27 +50,27 @@ def serialize_aws_json_1_0(value: DescribeAlarmHistoryInput) -> dict:
     if "alarm_types" in value:
         import capo_cloudwatch.types.alarm_types
 
-        out["AlarmTypes"] = capo_cloudwatch.types.alarm_types.serialize_aws_json_1_0(
+        out["AlarmTypes"] = capo_cloudwatch.types.alarm_types._serialize_aws_json_1_0(
             value["alarm_types"]
         )
     if "history_item_type" in value:
         import capo_cloudwatch.types.history_item_type
 
         out["HistoryItemType"] = (
-            capo_cloudwatch.types.history_item_type.serialize_aws_json_1_0(
+            capo_cloudwatch.types.history_item_type._serialize_aws_json_1_0(
                 value["history_item_type"]
             )
         )
     if "start_date" in value:
         import capo_cloudwatch.types.timestamp
 
-        out["StartDate"] = capo_cloudwatch.types.timestamp.serialize_aws_json_1_0(
+        out["StartDate"] = capo_cloudwatch.types.timestamp._serialize_aws_json_1_0(
             value["start_date"]
         )
     if "end_date" in value:
         import capo_cloudwatch.types.timestamp
 
-        out["EndDate"] = capo_cloudwatch.types.timestamp.serialize_aws_json_1_0(
+        out["EndDate"] = capo_cloudwatch.types.timestamp._serialize_aws_json_1_0(
             value["end_date"]
         )
     if "max_records" in value:
@@ -80,14 +80,14 @@ def serialize_aws_json_1_0(value: DescribeAlarmHistoryInput) -> dict:
     if "scan_by" in value:
         import capo_cloudwatch.types.scan_by
 
-        out["ScanBy"] = capo_cloudwatch.types.scan_by.serialize_aws_json_1_0(
+        out["ScanBy"] = capo_cloudwatch.types.scan_by._serialize_aws_json_1_0(
             value["scan_by"]
         )
     return out
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeAlarmHistoryInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -100,25 +100,25 @@ def serialize_query(
     if "alarm_types" in value:
         import capo_cloudwatch.types.alarm_types
 
-        capo_cloudwatch.types.alarm_types.serialize_query(
+        capo_cloudwatch.types.alarm_types._serialize_query(
             value["alarm_types"], pairs, f"{key_prefix}AlarmTypes"
         )
     if "history_item_type" in value:
         import capo_cloudwatch.types.history_item_type
 
-        capo_cloudwatch.types.history_item_type.serialize_query(
+        capo_cloudwatch.types.history_item_type._serialize_query(
             value["history_item_type"], pairs, f"{key_prefix}HistoryItemType"
         )
     if "start_date" in value:
         import capo_cloudwatch.types.timestamp
 
-        capo_cloudwatch.types.timestamp.serialize_query(
+        capo_cloudwatch.types.timestamp._serialize_query(
             value["start_date"], pairs, f"{key_prefix}StartDate"
         )
     if "end_date" in value:
         import capo_cloudwatch.types.timestamp
 
-        capo_cloudwatch.types.timestamp.serialize_query(
+        capo_cloudwatch.types.timestamp._serialize_query(
             value["end_date"], pairs, f"{key_prefix}EndDate"
         )
     if "max_records" in value:
@@ -128,13 +128,13 @@ def serialize_query(
     if "scan_by" in value:
         import capo_cloudwatch.types.scan_by
 
-        capo_cloudwatch.types.scan_by.serialize_query(
+        capo_cloudwatch.types.scan_by._serialize_query(
             value["scan_by"], pairs, f"{key_prefix}ScanBy"
         )
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeAlarmHistoryInput) -> dict:
+def _serialize_cbor(value: DescribeAlarmHistoryInput) -> dict:
     out: dict = {}
     if "alarm_name" in value:
         out["AlarmName"] = value["alarm_name"]
@@ -143,25 +143,27 @@ def serialize_cbor(value: DescribeAlarmHistoryInput) -> dict:
     if "alarm_types" in value:
         import capo_cloudwatch.types.alarm_types
 
-        out["AlarmTypes"] = capo_cloudwatch.types.alarm_types.serialize_cbor(
+        out["AlarmTypes"] = capo_cloudwatch.types.alarm_types._serialize_cbor(
             value["alarm_types"]
         )
     if "history_item_type" in value:
         import capo_cloudwatch.types.history_item_type
 
-        out["HistoryItemType"] = capo_cloudwatch.types.history_item_type.serialize_cbor(
-            value["history_item_type"]
+        out["HistoryItemType"] = (
+            capo_cloudwatch.types.history_item_type._serialize_cbor(
+                value["history_item_type"]
+            )
         )
     if "start_date" in value:
         import capo_cloudwatch.types.timestamp
 
-        out["StartDate"] = capo_cloudwatch.types.timestamp.serialize_cbor(
+        out["StartDate"] = capo_cloudwatch.types.timestamp._serialize_cbor(
             value["start_date"]
         )
     if "end_date" in value:
         import capo_cloudwatch.types.timestamp
 
-        out["EndDate"] = capo_cloudwatch.types.timestamp.serialize_cbor(
+        out["EndDate"] = capo_cloudwatch.types.timestamp._serialize_cbor(
             value["end_date"]
         )
     if "max_records" in value:
@@ -171,5 +173,5 @@ def serialize_cbor(value: DescribeAlarmHistoryInput) -> dict:
     if "scan_by" in value:
         import capo_cloudwatch.types.scan_by
 
-        out["ScanBy"] = capo_cloudwatch.types.scan_by.serialize_cbor(value["scan_by"])
+        out["ScanBy"] = capo_cloudwatch.types.scan_by._serialize_cbor(value["scan_by"])
     return out

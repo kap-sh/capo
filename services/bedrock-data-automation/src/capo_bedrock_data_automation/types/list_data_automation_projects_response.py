@@ -15,13 +15,13 @@ class ListDataAutomationProjectsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDataAutomationProjectsResponse:
+def _deserialize_json(data: dict) -> ListDataAutomationProjectsResponse:
     out: ListDataAutomationProjectsResponse = {}  # type: ignore[typeddict-item]
     if data.get("projects") is not None:
         import capo_bedrock_data_automation.types.data_automation_project_summaries
 
         out["projects"] = (
-            capo_bedrock_data_automation.types.data_automation_project_summaries.deserialize_json(
+            capo_bedrock_data_automation.types.data_automation_project_summaries._deserialize_json(
                 data["projects"]
             )
         )
@@ -32,13 +32,13 @@ def deserialize_json(data: dict) -> ListDataAutomationProjectsResponse:
     return out
 
 
-def redact_sensitive(value: ListDataAutomationProjectsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListDataAutomationProjectsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "projects" in value:
         import capo_bedrock_data_automation.types.data_automation_project_summaries
 
         out["projects"] = (
-            capo_bedrock_data_automation.types.data_automation_project_summaries.redact_sensitive(
+            capo_bedrock_data_automation.types.data_automation_project_summaries._redact_sensitive(
                 value["projects"]
             )
         )

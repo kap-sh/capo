@@ -19,20 +19,22 @@ class TagFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagFilter) -> dict:
+def _serialize_aws_json_1_1(value: TagFilter) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
     if "values" in value:
         import capo_auto_scaling_plans.types.tag_values
 
-        out["Values"] = capo_auto_scaling_plans.types.tag_values.serialize_aws_json_1_1(
-            value["values"]
+        out["Values"] = (
+            capo_auto_scaling_plans.types.tag_values._serialize_aws_json_1_1(
+                value["values"]
+            )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TagFilter:
+def _deserialize_aws_json_1_1(data: dict) -> TagFilter:
     out: TagFilter = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -40,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> TagFilter:
         import capo_auto_scaling_plans.types.tag_values
 
         out["values"] = (
-            capo_auto_scaling_plans.types.tag_values.deserialize_aws_json_1_1(
+            capo_auto_scaling_plans.types.tag_values._deserialize_aws_json_1_1(
                 data["Values"]
             )
         )

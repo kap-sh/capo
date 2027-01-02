@@ -35,7 +35,7 @@ class ProvisionData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProvisionData:
+def _deserialize_aws_json_1_1(data: dict) -> ProvisionData:
     out: ProvisionData = {}  # type: ignore[typeddict-item]
     if data.get("ProvisionState") is not None:
         out["provision_state"] = data["ProvisionState"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisionData:
         import capo_database_migration_service.types.t_stamp
 
         out["date_provisioned"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["DateProvisioned"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisionData:
         import capo_database_migration_service.types.t_stamp
 
         out["date_new_provisioning_data_available"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["DateNewProvisioningDataAvailable"]
             )
         )

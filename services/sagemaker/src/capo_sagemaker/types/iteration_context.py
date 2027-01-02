@@ -20,7 +20,7 @@ class IterationContext(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IterationContext:
+def _deserialize_aws_json_1_1(data: dict) -> IterationContext:
     out: IterationContext = {}  # type: ignore[typeddict-item]
     if data.get("ParentStepName") is not None:
         out["parent_step_name"] = data["ParentStepName"]

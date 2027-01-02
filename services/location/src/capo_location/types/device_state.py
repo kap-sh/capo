@@ -32,21 +32,21 @@ class DeviceState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeviceState) -> dict:
+def _serialize_json(value: DeviceState) -> dict:
     out: dict = {}
     out["DeviceId"] = value["device_id"]
     import capo_location.types.timestamp
 
-    out["SampleTime"] = capo_location.types.timestamp.serialize_json(
+    out["SampleTime"] = capo_location.types.timestamp._serialize_json(
         value["sample_time"]
     )
     import capo_location.types.position
 
-    out["Position"] = capo_location.types.position.serialize_json(value["position"])
+    out["Position"] = capo_location.types.position._serialize_json(value["position"])
     if "accuracy" in value:
         import capo_location.types.positional_accuracy
 
-        out["Accuracy"] = capo_location.types.positional_accuracy.serialize_json(
+        out["Accuracy"] = capo_location.types.positional_accuracy._serialize_json(
             value["accuracy"]
         )
     if "ipv4_address" in value:
@@ -55,20 +55,20 @@ def serialize_json(value: DeviceState) -> dict:
         import capo_location.types.wi_fi_access_point_list
 
         out["WiFiAccessPoints"] = (
-            capo_location.types.wi_fi_access_point_list.serialize_json(
+            capo_location.types.wi_fi_access_point_list._serialize_json(
                 value["wi_fi_access_points"]
             )
         )
     if "cell_signals" in value:
         import capo_location.types.cell_signals
 
-        out["CellSignals"] = capo_location.types.cell_signals.serialize_json(
+        out["CellSignals"] = capo_location.types.cell_signals._serialize_json(
             value["cell_signals"]
         )
     return out
 
 
-def redact_sensitive(value: DeviceState) -> dict[str, Any]:
+def _redact_sensitive(value: DeviceState) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sample_time" in value:
         out["sample_time"] = "*** Sensitive Data Redacted ***"
@@ -77,7 +77,7 @@ def redact_sensitive(value: DeviceState) -> dict[str, Any]:
     if "accuracy" in value:
         import capo_location.types.positional_accuracy
 
-        out["accuracy"] = capo_location.types.positional_accuracy.redact_sensitive(
+        out["accuracy"] = capo_location.types.positional_accuracy._redact_sensitive(
             value["accuracy"]
         )
     return out

@@ -9,12 +9,12 @@ SettingsList: TypeAlias = list["capo_wickr.types.setting.Setting"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SettingsList:
+def _deserialize_json(data: list) -> SettingsList:
     import capo_wickr.types.setting
 
     out: SettingsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wickr.types.setting.deserialize_json(item))
+        out.append(capo_wickr.types.setting._deserialize_json(item))
     return out

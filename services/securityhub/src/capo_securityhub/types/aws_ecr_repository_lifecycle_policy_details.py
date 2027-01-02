@@ -18,7 +18,7 @@ class AwsEcrRepositoryLifecyclePolicyDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcrRepositoryLifecyclePolicyDetails) -> dict:
+def _serialize_json(value: AwsEcrRepositoryLifecyclePolicyDetails) -> dict:
     out: dict = {}
     if "lifecycle_policy_text" in value:
         out["LifecyclePolicyText"] = value["lifecycle_policy_text"]
@@ -27,7 +27,7 @@ def serialize_json(value: AwsEcrRepositoryLifecyclePolicyDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEcrRepositoryLifecyclePolicyDetails:
+def _deserialize_json(data: dict) -> AwsEcrRepositoryLifecyclePolicyDetails:
     out: AwsEcrRepositoryLifecyclePolicyDetails = {}  # type: ignore[typeddict-item]
     if data.get("LifecyclePolicyText") is not None:
         out["lifecycle_policy_text"] = data["LifecyclePolicyText"]

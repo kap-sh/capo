@@ -19,12 +19,12 @@ class PromptFlowNodeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptFlowNodeConfiguration) -> dict:
+def _serialize_json(value: PromptFlowNodeConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.prompt_flow_node_source_configuration
 
     out["sourceConfiguration"] = (
-        capo_bedrock_agent.types.prompt_flow_node_source_configuration.serialize_json(
+        capo_bedrock_agent.types.prompt_flow_node_source_configuration._serialize_json(
             value["source_configuration"]
         )
     )
@@ -32,20 +32,20 @@ def serialize_json(value: PromptFlowNodeConfiguration) -> dict:
         import capo_bedrock_agent.types.guardrail_configuration
 
         out["guardrailConfiguration"] = (
-            capo_bedrock_agent.types.guardrail_configuration.serialize_json(
+            capo_bedrock_agent.types.guardrail_configuration._serialize_json(
                 value["guardrail_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PromptFlowNodeConfiguration:
+def _deserialize_json(data: dict) -> PromptFlowNodeConfiguration:
     out: PromptFlowNodeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("sourceConfiguration") is not None:
         import capo_bedrock_agent.types.prompt_flow_node_source_configuration
 
         out["source_configuration"] = (
-            capo_bedrock_agent.types.prompt_flow_node_source_configuration.deserialize_json(
+            capo_bedrock_agent.types.prompt_flow_node_source_configuration._deserialize_json(
                 data["sourceConfiguration"]
             )
         )
@@ -55,20 +55,20 @@ def deserialize_json(data: dict) -> PromptFlowNodeConfiguration:
         import capo_bedrock_agent.types.guardrail_configuration
 
         out["guardrail_configuration"] = (
-            capo_bedrock_agent.types.guardrail_configuration.deserialize_json(
+            capo_bedrock_agent.types.guardrail_configuration._deserialize_json(
                 data["guardrailConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PromptFlowNodeConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: PromptFlowNodeConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source_configuration" in value:
         import capo_bedrock_agent.types.prompt_flow_node_source_configuration
 
         out["source_configuration"] = (
-            capo_bedrock_agent.types.prompt_flow_node_source_configuration.redact_sensitive(
+            capo_bedrock_agent.types.prompt_flow_node_source_configuration._redact_sensitive(
                 value["source_configuration"]
             )
         )

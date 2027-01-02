@@ -21,14 +21,14 @@ class ListTemplatesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListTemplatesResponse:
+def _deserialize_query(el: Element) -> ListTemplatesResponse:
     out: ListTemplatesResponse = {}  # type: ignore[typeddict-item]
     child_templates_metadata = el.find("TemplatesMetadata")
     if child_templates_metadata is not None:
         import capo_ses.types.template_metadata_list
 
         out["templates_metadata"] = (
-            capo_ses.types.template_metadata_list.deserialize_query(
+            capo_ses.types.template_metadata_list._deserialize_query(
                 child_templates_metadata
             )
         )

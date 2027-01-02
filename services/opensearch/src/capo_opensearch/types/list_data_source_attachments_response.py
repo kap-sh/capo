@@ -19,13 +19,13 @@ class ListDataSourceAttachmentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDataSourceAttachmentsResponse:
+def _deserialize_json(data: dict) -> ListDataSourceAttachmentsResponse:
     out: ListDataSourceAttachmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("attachments") is not None:
         import capo_opensearch.types.data_source_attachment_summary_list
 
         out["attachments"] = (
-            capo_opensearch.types.data_source_attachment_summary_list.deserialize_json(
+            capo_opensearch.types.data_source_attachment_summary_list._deserialize_json(
                 data["attachments"]
             )
         )

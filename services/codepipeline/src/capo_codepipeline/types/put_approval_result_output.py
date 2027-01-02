@@ -14,24 +14,26 @@ class PutApprovalResultOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutApprovalResultOutput:
+def _deserialize_aws_json_1_1(data: dict) -> PutApprovalResultOutput:
     out: PutApprovalResultOutput = {}  # type: ignore[typeddict-item]
     if data.get("approvedAt") is not None:
         import capo_codepipeline.types.timestamp
 
-        out["approved_at"] = capo_codepipeline.types.timestamp.deserialize_aws_json_1_1(
-            data["approvedAt"]
+        out["approved_at"] = (
+            capo_codepipeline.types.timestamp._deserialize_aws_json_1_1(
+                data["approvedAt"]
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PutApprovalResultOutput:
+def _deserialize_cbor(data: dict) -> PutApprovalResultOutput:
     out: PutApprovalResultOutput = {}  # type: ignore[typeddict-item]
     if data.get("approvedAt") is not None:
         import capo_codepipeline.types.timestamp
 
-        out["approved_at"] = capo_codepipeline.types.timestamp.deserialize_cbor(
+        out["approved_at"] = capo_codepipeline.types.timestamp._deserialize_cbor(
             data["approvedAt"]
         )
     return out

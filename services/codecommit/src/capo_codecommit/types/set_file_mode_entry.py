@@ -17,12 +17,12 @@ class SetFileModeEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SetFileModeEntry) -> dict:
+def _serialize_aws_json_1_1(value: SetFileModeEntry) -> dict:
     out: dict = {}
     out["filePath"] = value["file_path"]
     import capo_codecommit.types.file_mode_type_enum
 
-    out["fileMode"] = capo_codecommit.types.file_mode_type_enum.serialize_aws_json_1_1(
+    out["fileMode"] = capo_codecommit.types.file_mode_type_enum._serialize_aws_json_1_1(
         value["file_mode"]
     )
     return out

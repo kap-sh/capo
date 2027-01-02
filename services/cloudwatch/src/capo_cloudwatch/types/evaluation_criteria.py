@@ -22,7 +22,7 @@ EvaluationCriteria: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EvaluationCriteria) -> dict:
+def _serialize_aws_json_1_0(value: EvaluationCriteria) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EvaluationCriteria: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -31,7 +31,7 @@ def serialize_aws_json_1_0(value: EvaluationCriteria) -> dict:
         import capo_cloudwatch.types.alarm_prom_ql_criteria
 
         return {
-            "PromQLCriteria": capo_cloudwatch.types.alarm_prom_ql_criteria.serialize_aws_json_1_0(
+            "PromQLCriteria": capo_cloudwatch.types.alarm_prom_ql_criteria._serialize_aws_json_1_0(
                 value["PromQLCriteria"]
             )
         }
@@ -39,12 +39,12 @@ def serialize_aws_json_1_0(value: EvaluationCriteria) -> dict:
         raise SerializationError("EvaluationCriteria: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> EvaluationCriteria:
+def _deserialize_aws_json_1_0(data: dict) -> EvaluationCriteria:
     if data.get("PromQLCriteria") is not None:
         import capo_cloudwatch.types.alarm_prom_ql_criteria
 
         return {
-            "PromQLCriteria": capo_cloudwatch.types.alarm_prom_ql_criteria.deserialize_aws_json_1_0(
+            "PromQLCriteria": capo_cloudwatch.types.alarm_prom_ql_criteria._deserialize_aws_json_1_0(
                 data["PromQLCriteria"]
             )
         }
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> EvaluationCriteria:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: EvaluationCriteria, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if "$unknown" in value:
@@ -68,20 +68,20 @@ def serialize_query(
     elif "PromQLCriteria" in value:
         import capo_cloudwatch.types.alarm_prom_ql_criteria
 
-        capo_cloudwatch.types.alarm_prom_ql_criteria.serialize_query(
+        capo_cloudwatch.types.alarm_prom_ql_criteria._serialize_query(
             value["PromQLCriteria"], pairs, f"{prefix}.PromQLCriteria"
         )
     else:
         raise SerializationError("EvaluationCriteria: no variant present")
 
 
-def deserialize_query(el: Element) -> EvaluationCriteria:
+def _deserialize_query(el: Element) -> EvaluationCriteria:
     for child in el:
         if child.tag == "PromQLCriteria":
             import capo_cloudwatch.types.alarm_prom_ql_criteria
 
             return {
-                "PromQLCriteria": capo_cloudwatch.types.alarm_prom_ql_criteria.deserialize_query(
+                "PromQLCriteria": capo_cloudwatch.types.alarm_prom_ql_criteria._deserialize_query(
                     child
                 )
             }
@@ -91,7 +91,7 @@ def deserialize_query(el: Element) -> EvaluationCriteria:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EvaluationCriteria) -> dict:
+def _serialize_cbor(value: EvaluationCriteria) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EvaluationCriteria: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -100,7 +100,7 @@ def serialize_cbor(value: EvaluationCriteria) -> dict:
         import capo_cloudwatch.types.alarm_prom_ql_criteria
 
         return {
-            "PromQLCriteria": capo_cloudwatch.types.alarm_prom_ql_criteria.serialize_cbor(
+            "PromQLCriteria": capo_cloudwatch.types.alarm_prom_ql_criteria._serialize_cbor(
                 value["PromQLCriteria"]
             )
         }
@@ -108,12 +108,12 @@ def serialize_cbor(value: EvaluationCriteria) -> dict:
         raise SerializationError("EvaluationCriteria: no variant present")
 
 
-def deserialize_cbor(data: dict) -> EvaluationCriteria:
+def _deserialize_cbor(data: dict) -> EvaluationCriteria:
     if data.get("PromQLCriteria") is not None:
         import capo_cloudwatch.types.alarm_prom_ql_criteria
 
         return {
-            "PromQLCriteria": capo_cloudwatch.types.alarm_prom_ql_criteria.deserialize_cbor(
+            "PromQLCriteria": capo_cloudwatch.types.alarm_prom_ql_criteria._deserialize_cbor(
                 data["PromQLCriteria"]
             )
         }

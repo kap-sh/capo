@@ -6,5 +6,5 @@ ExcludeFilePatternList: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExcludeFilePatternList) -> list:
+def _serialize_json(value: ExcludeFilePatternList) -> list:
     return list(value)

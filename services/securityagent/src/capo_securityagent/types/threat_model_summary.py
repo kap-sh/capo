@@ -22,7 +22,7 @@ class ThreatModelSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ThreatModelSummary:
+def _deserialize_json(data: dict) -> ThreatModelSummary:
     out: ThreatModelSummary = {}  # type: ignore[typeddict-item]
     if data.get("threatModelId") is not None:
         out["threat_model_id"] = data["threatModelId"]

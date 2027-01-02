@@ -11,18 +11,18 @@ SheetElementRenderingRuleList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SheetElementRenderingRuleList) -> list:
+def _serialize_json(value: SheetElementRenderingRuleList) -> list:
     import capo_quicksight.types.sheet_element_rendering_rule
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.sheet_element_rendering_rule.serialize_json(item)
+            capo_quicksight.types.sheet_element_rendering_rule._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> SheetElementRenderingRuleList:
+def _deserialize_json(data: list) -> SheetElementRenderingRuleList:
     import capo_quicksight.types.sheet_element_rendering_rule
 
     out: SheetElementRenderingRuleList = []
@@ -30,15 +30,15 @@ def deserialize_json(data: list) -> SheetElementRenderingRuleList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.sheet_element_rendering_rule.deserialize_json(item)
+            capo_quicksight.types.sheet_element_rendering_rule._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: SheetElementRenderingRuleList) -> list[Any]:
+def _redact_sensitive(value: SheetElementRenderingRuleList) -> list[Any]:
     import capo_quicksight.types.sheet_element_rendering_rule
 
     return [
-        capo_quicksight.types.sheet_element_rendering_rule.redact_sensitive(item)
+        capo_quicksight.types.sheet_element_rendering_rule._redact_sensitive(item)
         for item in value
     ]

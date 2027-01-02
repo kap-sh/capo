@@ -35,7 +35,7 @@ ConfigurationBundleAction: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationBundleAction) -> dict:
+def _serialize_json(value: ConfigurationBundleAction) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ConfigurationBundleAction: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -44,7 +44,7 @@ def serialize_json(value: ConfigurationBundleAction) -> dict:
         import capo_bedrock_agentcore_control.types.static_override
 
         return {
-            "staticOverride": capo_bedrock_agentcore_control.types.static_override.serialize_json(
+            "staticOverride": capo_bedrock_agentcore_control.types.static_override._serialize_json(
                 value["staticOverride"]
             )
         }
@@ -52,7 +52,7 @@ def serialize_json(value: ConfigurationBundleAction) -> dict:
         import capo_bedrock_agentcore_control.types.weighted_override
 
         return {
-            "weightedOverride": capo_bedrock_agentcore_control.types.weighted_override.serialize_json(
+            "weightedOverride": capo_bedrock_agentcore_control.types.weighted_override._serialize_json(
                 value["weightedOverride"]
             )
         }
@@ -60,12 +60,12 @@ def serialize_json(value: ConfigurationBundleAction) -> dict:
         raise SerializationError("ConfigurationBundleAction: no variant present")
 
 
-def deserialize_json(data: dict) -> ConfigurationBundleAction:
+def _deserialize_json(data: dict) -> ConfigurationBundleAction:
     if data.get("staticOverride") is not None:
         import capo_bedrock_agentcore_control.types.static_override
 
         return {
-            "staticOverride": capo_bedrock_agentcore_control.types.static_override.deserialize_json(
+            "staticOverride": capo_bedrock_agentcore_control.types.static_override._deserialize_json(
                 data["staticOverride"]
             )
         }
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> ConfigurationBundleAction:
         import capo_bedrock_agentcore_control.types.weighted_override
 
         return {
-            "weightedOverride": capo_bedrock_agentcore_control.types.weighted_override.deserialize_json(
+            "weightedOverride": capo_bedrock_agentcore_control.types.weighted_override._deserialize_json(
                 data["weightedOverride"]
             )
         }

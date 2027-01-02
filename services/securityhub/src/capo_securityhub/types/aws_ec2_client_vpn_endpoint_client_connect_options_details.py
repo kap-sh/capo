@@ -24,7 +24,7 @@ class AwsEc2ClientVpnEndpointClientConnectOptionsDetails(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2ClientVpnEndpointClientConnectOptionsDetails) -> dict:
+def _serialize_json(value: AwsEc2ClientVpnEndpointClientConnectOptionsDetails) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
@@ -34,14 +34,14 @@ def serialize_json(value: AwsEc2ClientVpnEndpointClientConnectOptionsDetails) ->
         import capo_securityhub.types.aws_ec2_client_vpn_endpoint_client_connect_options_status_details
 
         out["Status"] = (
-            capo_securityhub.types.aws_ec2_client_vpn_endpoint_client_connect_options_status_details.serialize_json(
+            capo_securityhub.types.aws_ec2_client_vpn_endpoint_client_connect_options_status_details._serialize_json(
                 value["status"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2ClientVpnEndpointClientConnectOptionsDetails:
+def _deserialize_json(data: dict) -> AwsEc2ClientVpnEndpointClientConnectOptionsDetails:
     out: AwsEc2ClientVpnEndpointClientConnectOptionsDetails = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> AwsEc2ClientVpnEndpointClientConnectOptionsD
         import capo_securityhub.types.aws_ec2_client_vpn_endpoint_client_connect_options_status_details
 
         out["status"] = (
-            capo_securityhub.types.aws_ec2_client_vpn_endpoint_client_connect_options_status_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_client_vpn_endpoint_client_connect_options_status_details._deserialize_json(
                 data["Status"]
             )
         )

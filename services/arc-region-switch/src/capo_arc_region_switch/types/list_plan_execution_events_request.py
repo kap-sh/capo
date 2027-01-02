@@ -27,7 +27,7 @@ class ListPlanExecutionEventsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListPlanExecutionEventsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListPlanExecutionEventsRequest) -> dict:
     out: dict = {}
     out["planArn"] = value["plan_arn"]
     out["executionId"] = value["execution_id"]
@@ -41,7 +41,7 @@ def serialize_aws_json_1_0(value: ListPlanExecutionEventsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListPlanExecutionEventsRequest) -> dict:
+def _serialize_cbor(value: ListPlanExecutionEventsRequest) -> dict:
     out: dict = {}
     out["planArn"] = value["plan_arn"]
     out["executionId"] = value["execution_id"]

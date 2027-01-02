@@ -24,7 +24,7 @@ class DocumentSuggesterOptions(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DocumentSuggesterOptions, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -32,14 +32,14 @@ def serialize_query(
     if "fuzzy_matching" in value:
         import capo_cloudsearch.types.suggester_fuzzy_matching
 
-        capo_cloudsearch.types.suggester_fuzzy_matching.serialize_query(
+        capo_cloudsearch.types.suggester_fuzzy_matching._serialize_query(
             value["fuzzy_matching"], pairs, f"{key_prefix}FuzzyMatching"
         )
     if "sort_expression" in value:
         pairs.append((f"{key_prefix}SortExpression", str(value["sort_expression"])))
 
 
-def deserialize_query(el: Element) -> DocumentSuggesterOptions:
+def _deserialize_query(el: Element) -> DocumentSuggesterOptions:
     out: DocumentSuggesterOptions = {}  # type: ignore[typeddict-item]
     child_source_field = el.find("SourceField")
     if child_source_field is not None:
@@ -51,7 +51,7 @@ def deserialize_query(el: Element) -> DocumentSuggesterOptions:
         import capo_cloudsearch.types.suggester_fuzzy_matching
 
         out["fuzzy_matching"] = (
-            capo_cloudsearch.types.suggester_fuzzy_matching.deserialize_query(
+            capo_cloudsearch.types.suggester_fuzzy_matching._deserialize_query(
                 child_fuzzy_matching
             )
         )

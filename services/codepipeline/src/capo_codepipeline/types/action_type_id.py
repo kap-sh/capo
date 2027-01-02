@@ -23,16 +23,16 @@ class ActionTypeId(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActionTypeId) -> dict:
+def _serialize_aws_json_1_1(value: ActionTypeId) -> dict:
     out: dict = {}
     import capo_codepipeline.types.action_category
 
-    out["category"] = capo_codepipeline.types.action_category.serialize_aws_json_1_1(
+    out["category"] = capo_codepipeline.types.action_category._serialize_aws_json_1_1(
         value["category"]
     )
     import capo_codepipeline.types.action_owner
 
-    out["owner"] = capo_codepipeline.types.action_owner.serialize_aws_json_1_1(
+    out["owner"] = capo_codepipeline.types.action_owner._serialize_aws_json_1_1(
         value["owner"]
     )
     out["provider"] = value["provider"]
@@ -40,13 +40,13 @@ def serialize_aws_json_1_1(value: ActionTypeId) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ActionTypeId:
+def _deserialize_aws_json_1_1(data: dict) -> ActionTypeId:
     out: ActionTypeId = {}  # type: ignore[typeddict-item]
     if data.get("category") is not None:
         import capo_codepipeline.types.action_category
 
         out["category"] = (
-            capo_codepipeline.types.action_category.deserialize_aws_json_1_1(
+            capo_codepipeline.types.action_category._deserialize_aws_json_1_1(
                 data["category"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionTypeId:
     if data.get("owner") is not None:
         import capo_codepipeline.types.action_owner
 
-        out["owner"] = capo_codepipeline.types.action_owner.deserialize_aws_json_1_1(
+        out["owner"] = capo_codepipeline.types.action_owner._deserialize_aws_json_1_1(
             data["owner"]
         )
     else:
@@ -80,27 +80,27 @@ def deserialize_aws_json_1_1(data: dict) -> ActionTypeId:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ActionTypeId) -> dict:
+def _serialize_cbor(value: ActionTypeId) -> dict:
     out: dict = {}
     import capo_codepipeline.types.action_category
 
-    out["category"] = capo_codepipeline.types.action_category.serialize_cbor(
+    out["category"] = capo_codepipeline.types.action_category._serialize_cbor(
         value["category"]
     )
     import capo_codepipeline.types.action_owner
 
-    out["owner"] = capo_codepipeline.types.action_owner.serialize_cbor(value["owner"])
+    out["owner"] = capo_codepipeline.types.action_owner._serialize_cbor(value["owner"])
     out["provider"] = value["provider"]
     out["version"] = value["version"]
     return out
 
 
-def deserialize_cbor(data: dict) -> ActionTypeId:
+def _deserialize_cbor(data: dict) -> ActionTypeId:
     out: ActionTypeId = {}  # type: ignore[typeddict-item]
     if data.get("category") is not None:
         import capo_codepipeline.types.action_category
 
-        out["category"] = capo_codepipeline.types.action_category.deserialize_cbor(
+        out["category"] = capo_codepipeline.types.action_category._deserialize_cbor(
             data["category"]
         )
     else:
@@ -112,7 +112,7 @@ def deserialize_cbor(data: dict) -> ActionTypeId:
     if data.get("owner") is not None:
         import capo_codepipeline.types.action_owner
 
-        out["owner"] = capo_codepipeline.types.action_owner.deserialize_cbor(
+        out["owner"] = capo_codepipeline.types.action_owner._deserialize_cbor(
             data["owner"]
         )
     else:

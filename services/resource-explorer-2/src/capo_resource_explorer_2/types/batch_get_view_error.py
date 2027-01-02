@@ -11,7 +11,7 @@ class BatchGetViewError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetViewError:
+def _deserialize_json(data: dict) -> BatchGetViewError:
     out: BatchGetViewError = {}  # type: ignore[typeddict-item]
     if data.get("ViewArn") is not None:
         out["view_arn"] = data["ViewArn"]

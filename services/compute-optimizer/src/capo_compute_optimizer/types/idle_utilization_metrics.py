@@ -11,7 +11,7 @@ IdleUtilizationMetrics: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> IdleUtilizationMetrics:
+def _deserialize_aws_json_1_0(data: list) -> IdleUtilizationMetrics:
     import capo_compute_optimizer.types.idle_utilization_metric
 
     out: IdleUtilizationMetrics = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> IdleUtilizationMetrics:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.idle_utilization_metric.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.idle_utilization_metric._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> IdleUtilizationMetrics:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> IdleUtilizationMetrics:
+def _deserialize_cbor(data: list) -> IdleUtilizationMetrics:
     import capo_compute_optimizer.types.idle_utilization_metric
 
     out: IdleUtilizationMetrics = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> IdleUtilizationMetrics:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.idle_utilization_metric.deserialize_cbor(item)
+            capo_compute_optimizer.types.idle_utilization_metric._deserialize_cbor(item)
         )
     return out

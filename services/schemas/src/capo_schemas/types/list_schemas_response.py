@@ -19,14 +19,14 @@ class ListSchemasResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSchemasResponse:
+def _deserialize_json(data: dict) -> ListSchemasResponse:
     out: ListSchemasResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("Schemas") is not None:
         import capo_schemas.types.__list_of_schema_summary
 
-        out["schemas"] = capo_schemas.types.__list_of_schema_summary.deserialize_json(
+        out["schemas"] = capo_schemas.types.__list_of_schema_summary._deserialize_json(
             data["Schemas"]
         )
     return out

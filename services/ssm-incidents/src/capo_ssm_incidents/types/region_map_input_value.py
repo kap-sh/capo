@@ -14,7 +14,7 @@ class RegionMapInputValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegionMapInputValue) -> dict:
+def _serialize_json(value: RegionMapInputValue) -> dict:
     out: dict = {}
     if "sse_kms_key_id" in value:
         out["sseKmsKeyId"] = value["sse_kms_key_id"]

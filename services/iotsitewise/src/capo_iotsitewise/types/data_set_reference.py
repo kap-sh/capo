@@ -17,12 +17,12 @@ class DataSetReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataSetReference:
+def _deserialize_json(data: dict) -> DataSetReference:
     out: DataSetReference = {}  # type: ignore[typeddict-item]
     if data.get("datasetArn") is not None:
         out["dataset_arn"] = data["datasetArn"]
     if data.get("source") is not None:
         import capo_iotsitewise.types.source
 
-        out["source"] = capo_iotsitewise.types.source.deserialize_json(data["source"])
+        out["source"] = capo_iotsitewise.types.source._deserialize_json(data["source"])
     return out

@@ -26,7 +26,7 @@ Region: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Region) -> dict:
+def _serialize_json(value: Region) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Region: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: Region) -> dict:
         raise SerializationError("Region: no variant present")
 
 
-def deserialize_json(data: dict) -> Region:
+def _deserialize_json(data: dict) -> Region:
     if data.get("regionName") is not None:
         return {"regionName": data["regionName"]}
     elif data.get("regionNamePath") is not None:

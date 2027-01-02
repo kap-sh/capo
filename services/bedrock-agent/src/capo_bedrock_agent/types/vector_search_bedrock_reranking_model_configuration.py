@@ -21,21 +21,21 @@ class VectorSearchBedrockRerankingModelConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VectorSearchBedrockRerankingModelConfiguration) -> dict:
+def _serialize_json(value: VectorSearchBedrockRerankingModelConfiguration) -> dict:
     out: dict = {}
     out["modelArn"] = value["model_arn"]
     if "additional_model_request_fields" in value:
         import capo_bedrock_agent.types.additional_model_request_fields
 
         out["additionalModelRequestFields"] = (
-            capo_bedrock_agent.types.additional_model_request_fields.serialize_json(
+            capo_bedrock_agent.types.additional_model_request_fields._serialize_json(
                 value["additional_model_request_fields"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VectorSearchBedrockRerankingModelConfiguration:
+def _deserialize_json(data: dict) -> VectorSearchBedrockRerankingModelConfiguration:
     out: VectorSearchBedrockRerankingModelConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("modelArn") is not None:
         out["model_arn"] = data["modelArn"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> VectorSearchBedrockRerankingModelConfigurati
         import capo_bedrock_agent.types.additional_model_request_fields
 
         out["additional_model_request_fields"] = (
-            capo_bedrock_agent.types.additional_model_request_fields.deserialize_json(
+            capo_bedrock_agent.types.additional_model_request_fields._deserialize_json(
                 data["additionalModelRequestFields"]
             )
         )

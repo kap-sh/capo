@@ -22,13 +22,13 @@ class RecoveryDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecoveryDetails:
+def _deserialize_json(data: dict) -> RecoveryDetails:
     out: RecoveryDetails = {}  # type: ignore[typeddict-item]
     if data.get("earliestRecoverableTime") is not None:
         import capo_dsql.types._prelude.timestamp
 
         out["earliest_recoverable_time"] = (
-            capo_dsql.types._prelude.timestamp.deserialize_json(
+            capo_dsql.types._prelude.timestamp._deserialize_json(
                 data["earliestRecoverableTime"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> RecoveryDetails:
     if data.get("recoverableUntil") is not None:
         import capo_dsql.types._prelude.timestamp
 
-        out["recoverable_until"] = capo_dsql.types._prelude.timestamp.deserialize_json(
+        out["recoverable_until"] = capo_dsql.types._prelude.timestamp._deserialize_json(
             data["recoverableUntil"]
         )
     return out

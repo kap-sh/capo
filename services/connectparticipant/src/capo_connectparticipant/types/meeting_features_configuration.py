@@ -14,12 +14,12 @@ class MeetingFeaturesConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MeetingFeaturesConfiguration:
+def _deserialize_json(data: dict) -> MeetingFeaturesConfiguration:
     out: MeetingFeaturesConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Audio") is not None:
         import capo_connectparticipant.types.audio_features
 
-        out["audio"] = capo_connectparticipant.types.audio_features.deserialize_json(
+        out["audio"] = capo_connectparticipant.types.audio_features._deserialize_json(
             data["Audio"]
         )
     return out

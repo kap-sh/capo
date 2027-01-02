@@ -14,7 +14,7 @@ class DescribeExportInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeExportInput) -> dict:
+def _serialize_aws_json_1_0(value: DescribeExportInput) -> dict:
     out: dict = {}
     out["ExportArn"] = value["export_arn"]
     return out

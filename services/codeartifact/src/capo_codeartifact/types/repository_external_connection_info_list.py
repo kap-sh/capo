@@ -11,7 +11,7 @@ RepositoryExternalConnectionInfoList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RepositoryExternalConnectionInfoList:
+def _deserialize_json(data: list) -> RepositoryExternalConnectionInfoList:
     import capo_codeartifact.types.repository_external_connection_info
 
     out: RepositoryExternalConnectionInfoList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> RepositoryExternalConnectionInfoList:
         if item is None:
             continue
         out.append(
-            capo_codeartifact.types.repository_external_connection_info.deserialize_json(
+            capo_codeartifact.types.repository_external_connection_info._deserialize_json(
                 item
             )
         )

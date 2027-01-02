@@ -19,7 +19,7 @@ class AwsEcsTaskVolumeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcsTaskVolumeDetails) -> dict:
+def _serialize_json(value: AwsEcsTaskVolumeDetails) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -27,14 +27,14 @@ def serialize_json(value: AwsEcsTaskVolumeDetails) -> dict:
         import capo_securityhub.types.aws_ecs_task_volume_host_details
 
         out["Host"] = (
-            capo_securityhub.types.aws_ecs_task_volume_host_details.serialize_json(
+            capo_securityhub.types.aws_ecs_task_volume_host_details._serialize_json(
                 value["host"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsEcsTaskVolumeDetails:
+def _deserialize_json(data: dict) -> AwsEcsTaskVolumeDetails:
     out: AwsEcsTaskVolumeDetails = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> AwsEcsTaskVolumeDetails:
         import capo_securityhub.types.aws_ecs_task_volume_host_details
 
         out["host"] = (
-            capo_securityhub.types.aws_ecs_task_volume_host_details.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_volume_host_details._deserialize_json(
                 data["Host"]
             )
         )

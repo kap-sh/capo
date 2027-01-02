@@ -27,7 +27,7 @@ class TestRunSuccessCriteriaAlarmSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestRunSuccessCriteriaAlarmSummary:
+def _deserialize_json(data: dict) -> TestRunSuccessCriteriaAlarmSummary:
     out: TestRunSuccessCriteriaAlarmSummary = {}  # type: ignore[typeddict-item]
     if data.get("alarmArn") is not None:
         out["alarm_arn"] = data["alarmArn"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> TestRunSuccessCriteriaAlarmSummary:
         import capo_resiliencehubv2.types.test_source_outcome
 
         out["outcome"] = (
-            capo_resiliencehubv2.types.test_source_outcome.deserialize_json(
+            capo_resiliencehubv2.types.test_source_outcome._deserialize_json(
                 data["outcome"]
             )
         )

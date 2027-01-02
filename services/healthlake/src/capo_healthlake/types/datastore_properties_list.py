@@ -11,7 +11,7 @@ DatastorePropertiesList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> DatastorePropertiesList:
+def _deserialize_aws_json_1_0(data: list) -> DatastorePropertiesList:
     import capo_healthlake.types.datastore_properties
 
     out: DatastorePropertiesList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_0(data: list) -> DatastorePropertiesList:
         if item is None:
             continue
         out.append(
-            capo_healthlake.types.datastore_properties.deserialize_aws_json_1_0(item)
+            capo_healthlake.types.datastore_properties._deserialize_aws_json_1_0(item)
         )
     return out

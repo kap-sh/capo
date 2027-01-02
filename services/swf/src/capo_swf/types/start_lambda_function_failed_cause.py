@@ -6,5 +6,5 @@ StartLambdaFunctionFailedCause: TypeAlias = Literal["ASSUME_ROLE_FAILED",]
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: str) -> StartLambdaFunctionFailedCause:
+def _deserialize_aws_json_1_0(data: str) -> StartLambdaFunctionFailedCause:
     return cast(StartLambdaFunctionFailedCause, data)

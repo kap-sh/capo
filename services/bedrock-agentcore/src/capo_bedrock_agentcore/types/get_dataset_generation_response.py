@@ -65,7 +65,7 @@ class GetDatasetGenerationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDatasetGenerationResponse:
+def _deserialize_json(data: dict) -> GetDatasetGenerationResponse:
     out: GetDatasetGenerationResponse = {}  # type: ignore[typeddict-item]
     if data.get("generationId") is not None:
         out["generation_id"] = data["generationId"]
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> GetDatasetGenerationResponse:
         import capo_bedrock_agentcore.types.scenario_type
 
         out["scenario_type"] = (
-            capo_bedrock_agentcore.types.scenario_type.deserialize_json(
+            capo_bedrock_agentcore.types.scenario_type._deserialize_json(
                 data["scenarioType"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> GetDatasetGenerationResponse:
         import capo_bedrock_agentcore.types.dataset_generation_status
 
         out["status"] = (
-            capo_bedrock_agentcore.types.dataset_generation_status.deserialize_json(
+            capo_bedrock_agentcore.types.dataset_generation_status._deserialize_json(
                 data["status"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> GetDatasetGenerationResponse:
         import capo_bedrock_agentcore.types.generation_source_record
 
         out["source"] = (
-            capo_bedrock_agentcore.types.generation_source_record.deserialize_json(
+            capo_bedrock_agentcore.types.generation_source_record._deserialize_json(
                 data["source"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_json(data: dict) -> GetDatasetGenerationResponse:
         import capo_bedrock_agentcore.types.generation_results
 
         out["generation_results"] = (
-            capo_bedrock_agentcore.types.generation_results.deserialize_json(
+            capo_bedrock_agentcore.types.generation_results._deserialize_json(
                 data["generationResults"]
             )
         )
@@ -154,7 +154,7 @@ def deserialize_json(data: dict) -> GetDatasetGenerationResponse:
         import capo_bedrock_agentcore.types.redaction_summary
 
         out["redaction_summary"] = (
-            capo_bedrock_agentcore.types.redaction_summary.deserialize_json(
+            capo_bedrock_agentcore.types.redaction_summary._deserialize_json(
                 data["redactionSummary"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_json(data: dict) -> GetDatasetGenerationResponse:
         import capo_bedrock_agentcore.types.generation_error_details_list
 
         out["error_details"] = (
-            capo_bedrock_agentcore.types.generation_error_details_list.deserialize_json(
+            capo_bedrock_agentcore.types.generation_error_details_list._deserialize_json(
                 data["errorDetails"]
             )
         )

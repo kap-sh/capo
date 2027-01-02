@@ -22,21 +22,21 @@ class EnvironmentBackend(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnvironmentBackend:
+def _deserialize_json(data: dict) -> EnvironmentBackend:
     out: EnvironmentBackend = {}  # type: ignore[typeddict-item]
     if data.get("Auth") is not None:
         out["auth"] = data["Auth"]
     if data.get("Database") is not None:
         import capo_amplifygen3.types.database_config
 
-        out["database"] = capo_amplifygen3.types.database_config.deserialize_json(
+        out["database"] = capo_amplifygen3.types.database_config._deserialize_json(
             data["Database"]
         )
     if data.get("DatabaseLogConfig") is not None:
         import capo_amplifygen3.types.database_log_config
 
         out["database_log_config"] = (
-            capo_amplifygen3.types.database_log_config.deserialize_json(
+            capo_amplifygen3.types.database_log_config._deserialize_json(
                 data["DatabaseLogConfig"]
             )
         )

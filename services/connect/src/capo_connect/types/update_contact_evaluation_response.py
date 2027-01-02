@@ -17,7 +17,7 @@ class UpdateContactEvaluationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateContactEvaluationResponse:
+def _deserialize_json(data: dict) -> UpdateContactEvaluationResponse:
     out: UpdateContactEvaluationResponse = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationId") is not None:
         out["evaluation_id"] = data["EvaluationId"]

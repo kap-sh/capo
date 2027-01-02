@@ -50,7 +50,7 @@ class UpdateEnvironmentInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateEnvironmentInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateEnvironmentInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -72,7 +72,7 @@ def serialize_aws_json_1_0(value: UpdateEnvironmentInput) -> dict:
         import capo_proton.types.repository_branch_input
 
         out["provisioningRepository"] = (
-            capo_proton.types.repository_branch_input.serialize_aws_json_1_0(
+            capo_proton.types.repository_branch_input._serialize_aws_json_1_0(
                 value["provisioning_repository"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_aws_json_1_0(value: UpdateEnvironmentInput) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateEnvironmentInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateEnvironmentInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

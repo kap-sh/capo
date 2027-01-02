@@ -22,7 +22,7 @@ class GetAuthPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAuthPolicyResponse:
+def _deserialize_json(data: dict) -> GetAuthPolicyResponse:
     out: GetAuthPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("policy") is not None:
         out["policy"] = data["policy"]
@@ -31,13 +31,13 @@ def deserialize_json(data: dict) -> GetAuthPolicyResponse:
     if data.get("createdAt") is not None:
         import capo_vpc_lattice.types.timestamp
 
-        out["created_at"] = capo_vpc_lattice.types.timestamp.deserialize_json(
+        out["created_at"] = capo_vpc_lattice.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("lastUpdatedAt") is not None:
         import capo_vpc_lattice.types.timestamp
 
-        out["last_updated_at"] = capo_vpc_lattice.types.timestamp.deserialize_json(
+        out["last_updated_at"] = capo_vpc_lattice.types.timestamp._deserialize_json(
             data["lastUpdatedAt"]
         )
     return out

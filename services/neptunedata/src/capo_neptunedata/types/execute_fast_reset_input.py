@@ -16,11 +16,11 @@ class ExecuteFastResetInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecuteFastResetInput) -> dict:
+def _serialize_json(value: ExecuteFastResetInput) -> dict:
     out: dict = {}
     import capo_neptunedata.types.action
 
-    out["action"] = capo_neptunedata.types.action.serialize_json(value["action"])
+    out["action"] = capo_neptunedata.types.action._serialize_json(value["action"])
     if "token" in value:
         out["token"] = value["token"]
     return out

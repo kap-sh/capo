@@ -16,14 +16,14 @@ class SemanticOverrideConsolidationConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SemanticOverrideConsolidationConfigurationInput) -> dict:
+def _serialize_json(value: SemanticOverrideConsolidationConfigurationInput) -> dict:
     out: dict = {}
     out["appendToPrompt"] = value["append_to_prompt"]
     out["modelId"] = value["model_id"]
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: SemanticOverrideConsolidationConfigurationInput,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

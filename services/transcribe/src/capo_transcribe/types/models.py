@@ -9,24 +9,24 @@ Models: TypeAlias = list["capo_transcribe.types.language_model.LanguageModel"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Models:
+def _deserialize_aws_json_1_1(data: list) -> Models:
     import capo_transcribe.types.language_model
 
     out: Models = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_transcribe.types.language_model.deserialize_aws_json_1_1(item))
+        out.append(capo_transcribe.types.language_model._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> Models:
+def _deserialize_cbor(data: list) -> Models:
     import capo_transcribe.types.language_model
 
     out: Models = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_transcribe.types.language_model.deserialize_cbor(item))
+        out.append(capo_transcribe.types.language_model._deserialize_cbor(item))
     return out

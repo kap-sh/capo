@@ -13,19 +13,19 @@ JDBCDataTypeMapping: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: JDBCDataTypeMapping) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: JDBCDataTypeMapping) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_glue.types.glue_record_type
         import capo_glue.types.jdbc_data_type
 
-        out[capo_glue.types.jdbc_data_type.serialize_aws_json_1_1(key)] = (
-            capo_glue.types.glue_record_type.serialize_aws_json_1_1(value)
+        out[capo_glue.types.jdbc_data_type._serialize_aws_json_1_1(key)] = (
+            capo_glue.types.glue_record_type._serialize_aws_json_1_1(value)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> JDBCDataTypeMapping:
+def _deserialize_aws_json_1_1(data: dict) -> JDBCDataTypeMapping:
     out: JDBCDataTypeMapping = {}
     for key, value in data.items():
         import capo_glue.types.jdbc_data_type
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> JDBCDataTypeMapping:
             continue
         import capo_glue.types.glue_record_type
 
-        out[capo_glue.types.jdbc_data_type.deserialize_aws_json_1_1(key)] = (
-            capo_glue.types.glue_record_type.deserialize_aws_json_1_1(value)
+        out[capo_glue.types.jdbc_data_type._deserialize_aws_json_1_1(key)] = (
+            capo_glue.types.glue_record_type._deserialize_aws_json_1_1(value)
         )
     return out

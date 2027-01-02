@@ -17,7 +17,7 @@ class MethodSnapshot(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MethodSnapshot:
+def _deserialize_json(data: dict) -> MethodSnapshot:
     out: MethodSnapshot = {}  # type: ignore[typeddict-item]
     if data.get("authorizationType") is not None:
         out["authorization_type"] = data["authorizationType"]

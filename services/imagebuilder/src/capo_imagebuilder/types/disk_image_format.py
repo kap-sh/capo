@@ -10,9 +10,9 @@ DiskImageFormat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DiskImageFormat) -> str:
+def _serialize_json(value: DiskImageFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DiskImageFormat:
+def _deserialize_json(data: str) -> DiskImageFormat:
     return cast(DiskImageFormat, data)

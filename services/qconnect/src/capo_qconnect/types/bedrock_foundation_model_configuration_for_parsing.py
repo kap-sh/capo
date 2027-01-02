@@ -19,19 +19,19 @@ class BedrockFoundationModelConfigurationForParsing(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BedrockFoundationModelConfigurationForParsing) -> dict:
+def _serialize_json(value: BedrockFoundationModelConfigurationForParsing) -> dict:
     out: dict = {}
     out["modelArn"] = value["model_arn"]
     if "parsing_prompt" in value:
         import capo_qconnect.types.parsing_prompt
 
-        out["parsingPrompt"] = capo_qconnect.types.parsing_prompt.serialize_json(
+        out["parsingPrompt"] = capo_qconnect.types.parsing_prompt._serialize_json(
             value["parsing_prompt"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> BedrockFoundationModelConfigurationForParsing:
+def _deserialize_json(data: dict) -> BedrockFoundationModelConfigurationForParsing:
     out: BedrockFoundationModelConfigurationForParsing = {}  # type: ignore[typeddict-item]
     if data.get("modelArn") is not None:
         out["model_arn"] = data["modelArn"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> BedrockFoundationModelConfigurationForParsin
     if data.get("parsingPrompt") is not None:
         import capo_qconnect.types.parsing_prompt
 
-        out["parsing_prompt"] = capo_qconnect.types.parsing_prompt.deserialize_json(
+        out["parsing_prompt"] = capo_qconnect.types.parsing_prompt._deserialize_json(
             data["parsingPrompt"]
         )
     return out

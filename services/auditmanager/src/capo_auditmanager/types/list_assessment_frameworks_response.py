@@ -19,13 +19,13 @@ class ListAssessmentFrameworksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAssessmentFrameworksResponse:
+def _deserialize_json(data: dict) -> ListAssessmentFrameworksResponse:
     out: ListAssessmentFrameworksResponse = {}  # type: ignore[typeddict-item]
     if data.get("frameworkMetadataList") is not None:
         import capo_auditmanager.types.framework_metadata_list
 
         out["framework_metadata_list"] = (
-            capo_auditmanager.types.framework_metadata_list.deserialize_json(
+            capo_auditmanager.types.framework_metadata_list._deserialize_json(
                 data["frameworkMetadataList"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListAssessmentFrameworksResponse:
     return out
 
 
-def redact_sensitive(value: ListAssessmentFrameworksResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListAssessmentFrameworksResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "framework_metadata_list" in value:
         import capo_auditmanager.types.framework_metadata_list
 
         out["framework_metadata_list"] = (
-            capo_auditmanager.types.framework_metadata_list.redact_sensitive(
+            capo_auditmanager.types.framework_metadata_list._redact_sensitive(
                 value["framework_metadata_list"]
             )
         )

@@ -23,12 +23,12 @@ class SendAgentOrganizationalReportDataToS3Request(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendAgentOrganizationalReportDataToS3Request) -> dict:
+def _serialize_json(value: SendAgentOrganizationalReportDataToS3Request) -> dict:
     out: dict = {}
     import capo_wellarchitected.types.organizational_report_format
 
     out["format"] = (
-        capo_wellarchitected.types.organizational_report_format.serialize_json(
+        capo_wellarchitected.types.organizational_report_format._serialize_json(
             value["format"]
         )
     )

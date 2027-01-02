@@ -18,7 +18,7 @@ class GetClipOutput(TypedDict, closed=True):
     """<p>Traditional MP4 file that contains the media clip from the specified video stream. The output will contain the first 100 MB or the first 200 fragments from the specified start timestamp. For more information, see <a href="https://docs.aws.amazon.com/kinesisvideostreams/latest/dg/limits.html">Kinesis Video Streams Limits</a>. </p>"""
 
 
-def redact_sensitive(value: GetClipOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetClipOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:
         out["payload"] = "*** Streaming Data Redacted ***"

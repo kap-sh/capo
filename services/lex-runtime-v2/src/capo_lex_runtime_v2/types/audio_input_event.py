@@ -26,12 +26,12 @@ class AudioInputEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioInputEvent) -> dict:
+def _serialize_json(value: AudioInputEvent) -> dict:
     out: dict = {}
     if "audio_chunk" in value:
         import capo_lex_runtime_v2.types.audio_chunk
 
-        out["audioChunk"] = capo_lex_runtime_v2.types.audio_chunk.serialize_json(
+        out["audioChunk"] = capo_lex_runtime_v2.types.audio_chunk._serialize_json(
             value["audio_chunk"]
         )
     out["contentType"] = value["content_type"]
@@ -41,12 +41,12 @@ def serialize_json(value: AudioInputEvent) -> dict:
     return out
 
 
-def serialize_event_json(value: AudioInputEvent) -> bytes:
+def _serialize_event_json(value: AudioInputEvent) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
         ":event-type": "AudioInputEvent",
         ":content-type": "application/json",
     }
     payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
+    payload = json.dumps(_serialize_json(value)).encode("utf-8")
     return Message(headers=headers, payload=payload).encode()

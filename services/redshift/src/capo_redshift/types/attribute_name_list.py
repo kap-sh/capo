@@ -9,7 +9,7 @@ AttributeNameList: TypeAlias = list["capo_redshift.types.string.String"]
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AttributeNameList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -19,7 +19,7 @@ def serialize_query(
         pairs.append((f"{prefix}.AttributeName.{n}", str(item)))
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: AttributeNameList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:

@@ -6,9 +6,9 @@ NumericFilterSelectAllOptions: TypeAlias = Literal["FILTER_ALL_VALUES",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NumericFilterSelectAllOptions) -> str:
+def _serialize_json(value: NumericFilterSelectAllOptions) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NumericFilterSelectAllOptions:
+def _deserialize_json(data: str) -> NumericFilterSelectAllOptions:
     return cast(NumericFilterSelectAllOptions, data)

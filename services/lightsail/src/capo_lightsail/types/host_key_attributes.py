@@ -27,7 +27,7 @@ class HostKeyAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> HostKeyAttributes:
+def _deserialize_aws_json_1_1(data: dict) -> HostKeyAttributes:
     out: HostKeyAttributes = {}  # type: ignore[typeddict-item]
     if data.get("algorithm") is not None:
         out["algorithm"] = data["algorithm"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> HostKeyAttributes:
     if data.get("witnessedAt") is not None:
         import capo_lightsail.types.iso_date
 
-        out["witnessed_at"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["witnessed_at"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["witnessedAt"]
         )
     if data.get("fingerprintSHA1") is not None:
@@ -47,14 +47,16 @@ def deserialize_aws_json_1_1(data: dict) -> HostKeyAttributes:
         import capo_lightsail.types.iso_date
 
         out["not_valid_before"] = (
-            capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+            capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
                 data["notValidBefore"]
             )
         )
     if data.get("notValidAfter") is not None:
         import capo_lightsail.types.iso_date
 
-        out["not_valid_after"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
-            data["notValidAfter"]
+        out["not_valid_after"] = (
+            capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
+                data["notValidAfter"]
+            )
         )
     return out

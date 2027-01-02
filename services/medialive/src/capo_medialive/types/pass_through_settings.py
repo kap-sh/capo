@@ -8,11 +8,11 @@ class PassThroughSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PassThroughSettings) -> dict:
+def _serialize_json(value: PassThroughSettings) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> PassThroughSettings:
+def _deserialize_json(data: dict) -> PassThroughSettings:
     out: PassThroughSettings = {}  # type: ignore[typeddict-item]
     return out

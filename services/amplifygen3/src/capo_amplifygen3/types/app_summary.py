@@ -28,7 +28,7 @@ class AppSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AppSummary:
+def _deserialize_json(data: dict) -> AppSummary:
     out: AppSummary = {}  # type: ignore[typeddict-item]
     if data.get("AppName") is not None:
         out["app_name"] = data["AppName"]
@@ -42,14 +42,14 @@ def deserialize_json(data: dict) -> AppSummary:
         import capo_amplifygen3.types.app_source_config
 
         out["source_config"] = (
-            capo_amplifygen3.types.app_source_config.deserialize_json(
+            capo_amplifygen3.types.app_source_config._deserialize_json(
                 data["SourceConfig"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["created_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> AppSummary:
     if data.get("UpdatedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["updated_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     return out

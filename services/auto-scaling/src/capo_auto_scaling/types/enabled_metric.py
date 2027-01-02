@@ -22,7 +22,7 @@ class EnabledMetric(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EnabledMetric:
+def _deserialize_query(el: Element) -> EnabledMetric:
     out: EnabledMetric = {}  # type: ignore[typeddict-item]
     child_metric = el.find("Metric")
     if child_metric is not None:

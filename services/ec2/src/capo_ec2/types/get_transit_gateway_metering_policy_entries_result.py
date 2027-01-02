@@ -21,7 +21,7 @@ class GetTransitGatewayMeteringPolicyEntriesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetTransitGatewayMeteringPolicyEntriesResult:
+def _deserialize_ec2_query(el: Element) -> GetTransitGatewayMeteringPolicyEntriesResult:
     out: GetTransitGatewayMeteringPolicyEntriesResult = {}  # type: ignore[typeddict-item]
     child_transit_gateway_metering_policy_entries = el.find(
         "transitGatewayMeteringPolicyEntries"
@@ -30,7 +30,7 @@ def deserialize_ec2_query(el: Element) -> GetTransitGatewayMeteringPolicyEntries
         import capo_ec2.types.transit_gateway_metering_policy_entry_list
 
         out["transit_gateway_metering_policy_entries"] = (
-            capo_ec2.types.transit_gateway_metering_policy_entry_list.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_metering_policy_entry_list._deserialize_ec2_query(
                 child_transit_gateway_metering_policy_entries
             )
         )

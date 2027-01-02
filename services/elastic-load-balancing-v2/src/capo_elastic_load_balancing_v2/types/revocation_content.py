@@ -27,7 +27,7 @@ class RevocationContent(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RevocationContent, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -40,6 +40,6 @@ def serialize_query(
     if "revocation_type" in value:
         import capo_elastic_load_balancing_v2.types.revocation_type
 
-        capo_elastic_load_balancing_v2.types.revocation_type.serialize_query(
+        capo_elastic_load_balancing_v2.types.revocation_type._serialize_query(
             value["revocation_type"], pairs, f"{key_prefix}RevocationType"
         )

@@ -8,6 +8,6 @@ class RedactConversationMessageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RedactConversationMessageResponse:
+def _deserialize_json(data: dict) -> RedactConversationMessageResponse:
     out: RedactConversationMessageResponse = {}  # type: ignore[typeddict-item]
     return out

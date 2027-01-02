@@ -20,7 +20,7 @@ class ListServicesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListServicesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListServicesRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: ListServicesRequest) -> dict:
         import capo_servicediscovery.types.service_filters
 
         out["Filters"] = (
-            capo_servicediscovery.types.service_filters.serialize_aws_json_1_1(
+            capo_servicediscovery.types.service_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: ListServicesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListServicesRequest) -> dict:
+def _serialize_cbor(value: ListServicesRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -47,7 +47,7 @@ def serialize_cbor(value: ListServicesRequest) -> dict:
     if "filters" in value:
         import capo_servicediscovery.types.service_filters
 
-        out["Filters"] = capo_servicediscovery.types.service_filters.serialize_cbor(
+        out["Filters"] = capo_servicediscovery.types.service_filters._serialize_cbor(
             value["filters"]
         )
     return out

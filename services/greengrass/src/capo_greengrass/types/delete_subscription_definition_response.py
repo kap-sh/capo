@@ -8,6 +8,6 @@ class DeleteSubscriptionDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteSubscriptionDefinitionResponse:
+def _deserialize_json(data: dict) -> DeleteSubscriptionDefinitionResponse:
     out: DeleteSubscriptionDefinitionResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -14,14 +14,14 @@ class DocumentsMetadataConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentsMetadataConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DocumentsMetadataConfiguration) -> dict:
     out: dict = {}
     if "s3_prefix" in value:
         out["S3Prefix"] = value["s3_prefix"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DocumentsMetadataConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> DocumentsMetadataConfiguration:
     out: DocumentsMetadataConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("S3Prefix") is not None:
         out["s3_prefix"] = data["S3Prefix"]

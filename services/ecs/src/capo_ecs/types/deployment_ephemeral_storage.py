@@ -14,7 +14,7 @@ class DeploymentEphemeralStorage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeploymentEphemeralStorage:
+def _deserialize_aws_json_1_1(data: dict) -> DeploymentEphemeralStorage:
     out: DeploymentEphemeralStorage = {}  # type: ignore[typeddict-item]
     if data.get("kmsKeyId") is not None:
         out["kms_key_id"] = data["kmsKeyId"]

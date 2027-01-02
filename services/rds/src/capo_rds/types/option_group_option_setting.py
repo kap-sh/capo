@@ -34,7 +34,7 @@ class OptionGroupOptionSetting(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> OptionGroupOptionSetting:
+def _deserialize_query(el: Element) -> OptionGroupOptionSetting:
     out: OptionGroupOptionSetting = {}  # type: ignore[typeddict-item]
     child_setting_name = el.find("SettingName")
     if child_setting_name is not None:
@@ -64,7 +64,7 @@ def deserialize_query(el: Element) -> OptionGroupOptionSetting:
         import capo_rds.types.minimum_engine_version_per_allowed_value_list
 
         out["minimum_engine_version_per_allowed_value"] = (
-            capo_rds.types.minimum_engine_version_per_allowed_value_list.deserialize_query(
+            capo_rds.types.minimum_engine_version_per_allowed_value_list._deserialize_query(
                 child_minimum_engine_version_per_allowed_value
             )
         )

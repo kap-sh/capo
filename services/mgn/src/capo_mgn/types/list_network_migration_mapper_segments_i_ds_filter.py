@@ -11,5 +11,5 @@ ListNetworkMigrationMapperSegmentsIDsFilter: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNetworkMigrationMapperSegmentsIDsFilter) -> list:
+def _serialize_json(value: ListNetworkMigrationMapperSegmentsIDsFilter) -> list:
     return list(value)

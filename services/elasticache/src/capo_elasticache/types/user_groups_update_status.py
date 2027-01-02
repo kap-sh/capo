@@ -22,14 +22,14 @@ class UserGroupsUpdateStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> UserGroupsUpdateStatus:
+def _deserialize_query(el: Element) -> UserGroupsUpdateStatus:
     out: UserGroupsUpdateStatus = {}  # type: ignore[typeddict-item]
     child_user_group_ids_to_add = el.find("UserGroupIdsToAdd")
     if child_user_group_ids_to_add is not None:
         import capo_elasticache.types.user_group_id_list
 
         out["user_group_ids_to_add"] = (
-            capo_elasticache.types.user_group_id_list.deserialize_query(
+            capo_elasticache.types.user_group_id_list._deserialize_query(
                 child_user_group_ids_to_add
             )
         )
@@ -38,7 +38,7 @@ def deserialize_query(el: Element) -> UserGroupsUpdateStatus:
         import capo_elasticache.types.user_group_id_list
 
         out["user_group_ids_to_remove"] = (
-            capo_elasticache.types.user_group_id_list.deserialize_query(
+            capo_elasticache.types.user_group_id_list._deserialize_query(
                 child_user_group_ids_to_remove
             )
         )

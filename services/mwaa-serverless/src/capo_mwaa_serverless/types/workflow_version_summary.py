@@ -42,7 +42,7 @@ class WorkflowVersionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> WorkflowVersionSummary:
+def _deserialize_aws_json_1_0(data: dict) -> WorkflowVersionSummary:
     out: WorkflowVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("WorkflowVersion") is not None:
         out["workflow_version"] = data["WorkflowVersion"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkflowVersionSummary:
         import capo_mwaa_serverless.types.timestamp_value
 
         out["created_at"] = (
-            capo_mwaa_serverless.types.timestamp_value.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.timestamp_value._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkflowVersionSummary:
         import capo_mwaa_serverless.types.timestamp_value
 
         out["modified_at"] = (
-            capo_mwaa_serverless.types.timestamp_value.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.timestamp_value._deserialize_aws_json_1_0(
                 data["ModifiedAt"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkflowVersionSummary:
         import capo_mwaa_serverless.types.definition_s3_location
 
         out["definition_s3_location"] = (
-            capo_mwaa_serverless.types.definition_s3_location.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.definition_s3_location._deserialize_aws_json_1_0(
                 data["DefinitionS3Location"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkflowVersionSummary:
         import capo_mwaa_serverless.types.schedule_configuration
 
         out["schedule_configuration"] = (
-            capo_mwaa_serverless.types.schedule_configuration.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.schedule_configuration._deserialize_aws_json_1_0(
                 data["ScheduleConfiguration"]
             )
         )

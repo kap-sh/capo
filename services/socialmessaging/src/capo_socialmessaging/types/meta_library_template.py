@@ -38,7 +38,7 @@ class MetaLibraryTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetaLibraryTemplate) -> dict:
+def _serialize_json(value: MetaLibraryTemplate) -> dict:
     out: dict = {}
     out["templateName"] = value["template_name"]
     out["libraryTemplateName"] = value["library_template_name"]
@@ -48,7 +48,7 @@ def serialize_json(value: MetaLibraryTemplate) -> dict:
         import capo_socialmessaging.types.meta_library_template_button_inputs
 
         out["libraryTemplateButtonInputs"] = (
-            capo_socialmessaging.types.meta_library_template_button_inputs.serialize_json(
+            capo_socialmessaging.types.meta_library_template_button_inputs._serialize_json(
                 value["library_template_button_inputs"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_json(value: MetaLibraryTemplate) -> dict:
         import capo_socialmessaging.types.library_template_body_inputs
 
         out["libraryTemplateBodyInputs"] = (
-            capo_socialmessaging.types.library_template_body_inputs.serialize_json(
+            capo_socialmessaging.types.library_template_body_inputs._serialize_json(
                 value["library_template_body_inputs"]
             )
         )

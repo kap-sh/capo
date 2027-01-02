@@ -17,7 +17,7 @@ class PutPermissionPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutPermissionPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutPermissionPolicyRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     out["Policy"] = value["policy"]

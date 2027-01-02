@@ -31,7 +31,7 @@ class GetConnectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetConnectionResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetConnectionResponse:
     out: GetConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:
         out["catalog"] = data["Catalog"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetConnectionResponse:
         import capo_partnercentral_account.types.date_time
 
         out["updated_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._deserialize_aws_json_1_0(
                 data["UpdatedAt"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetConnectionResponse:
         import capo_partnercentral_account.types.connection_type_detail_map
 
         out["connection_types"] = (
-            capo_partnercentral_account.types.connection_type_detail_map.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.connection_type_detail_map._deserialize_aws_json_1_0(
                 data["ConnectionTypes"]
             )
         )
@@ -74,13 +74,13 @@ def deserialize_aws_json_1_0(data: dict) -> GetConnectionResponse:
     return out
 
 
-def redact_sensitive(value: GetConnectionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetConnectionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "connection_types" in value:
         import capo_partnercentral_account.types.connection_type_detail_map
 
         out["connection_types"] = (
-            capo_partnercentral_account.types.connection_type_detail_map.redact_sensitive(
+            capo_partnercentral_account.types.connection_type_detail_map._redact_sensitive(
                 value["connection_types"]
             )
         )

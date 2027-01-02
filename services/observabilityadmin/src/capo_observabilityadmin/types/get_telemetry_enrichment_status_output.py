@@ -21,13 +21,13 @@ class GetTelemetryEnrichmentStatusOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTelemetryEnrichmentStatusOutput:
+def _deserialize_json(data: dict) -> GetTelemetryEnrichmentStatusOutput:
     out: GetTelemetryEnrichmentStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_observabilityadmin.types.telemetry_enrichment_status
 
         out["status"] = (
-            capo_observabilityadmin.types.telemetry_enrichment_status.deserialize_json(
+            capo_observabilityadmin.types.telemetry_enrichment_status._deserialize_json(
                 data["Status"]
             )
         )

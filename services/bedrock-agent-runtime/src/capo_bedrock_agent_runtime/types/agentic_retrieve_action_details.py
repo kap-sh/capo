@@ -19,13 +19,13 @@ class AgenticRetrieveActionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgenticRetrieveActionDetails:
+def _deserialize_json(data: dict) -> AgenticRetrieveActionDetails:
     out: AgenticRetrieveActionDetails = {}  # type: ignore[typeddict-item]
     if data.get("inputQuery") is not None:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_message_content
 
         out["input_query"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_message_content.deserialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_message_content._deserialize_json(
                 data["inputQuery"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> AgenticRetrieveActionDetails:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_source_retriever_list
 
         out["source_retrievers"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_source_retriever_list.deserialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_source_retriever_list._deserialize_json(
                 data["sourceRetrievers"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> AgenticRetrieveActionDetails:
     return out
 
 
-def redact_sensitive(value: AgenticRetrieveActionDetails) -> dict[str, Any]:
+def _redact_sensitive(value: AgenticRetrieveActionDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_query" in value:
         out["input_query"] = "*** Sensitive Data Redacted ***"

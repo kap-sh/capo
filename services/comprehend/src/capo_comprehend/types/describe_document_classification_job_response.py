@@ -16,13 +16,13 @@ class DescribeDocumentClassificationJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeDocumentClassificationJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeDocumentClassificationJobResponse:
     out: DescribeDocumentClassificationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("DocumentClassificationJobProperties") is not None:
         import capo_comprehend.types.document_classification_job_properties
 
         out["document_classification_job_properties"] = (
-            capo_comprehend.types.document_classification_job_properties.deserialize_aws_json_1_1(
+            capo_comprehend.types.document_classification_job_properties._deserialize_aws_json_1_1(
                 data["DocumentClassificationJobProperties"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDocumentClassificationJobRes
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeDocumentClassificationJobResponse:
+def _deserialize_cbor(data: dict) -> DescribeDocumentClassificationJobResponse:
     out: DescribeDocumentClassificationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("DocumentClassificationJobProperties") is not None:
         import capo_comprehend.types.document_classification_job_properties
 
         out["document_classification_job_properties"] = (
-            capo_comprehend.types.document_classification_job_properties.deserialize_cbor(
+            capo_comprehend.types.document_classification_job_properties._deserialize_cbor(
                 data["DocumentClassificationJobProperties"]
             )
         )

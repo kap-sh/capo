@@ -36,7 +36,7 @@ class MarketplaceModelEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MarketplaceModelEndpoint:
+def _deserialize_json(data: dict) -> MarketplaceModelEndpoint:
     out: MarketplaceModelEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("endpointArn") is not None:
         out["endpoint_arn"] = data["endpointArn"]
@@ -49,13 +49,13 @@ def deserialize_json(data: dict) -> MarketplaceModelEndpoint:
     if data.get("status") is not None:
         import capo_bedrock.types.status
 
-        out["status"] = capo_bedrock.types.status.deserialize_json(data["status"])
+        out["status"] = capo_bedrock.types.status._deserialize_json(data["status"])
     if data.get("statusMessage") is not None:
         out["status_message"] = data["statusMessage"]
     if data.get("createdAt") is not None:
         import capo_bedrock.types.timestamp
 
-        out["created_at"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["created_at"] = capo_bedrock.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> MarketplaceModelEndpoint:
     if data.get("updatedAt") is not None:
         import capo_bedrock.types.timestamp
 
-        out["updated_at"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> MarketplaceModelEndpoint:
     if data.get("endpointConfig") is not None:
         import capo_bedrock.types.endpoint_config
 
-        out["endpoint_config"] = capo_bedrock.types.endpoint_config.deserialize_json(
+        out["endpoint_config"] = capo_bedrock.types.endpoint_config._deserialize_json(
             data["endpointConfig"]
         )
     else:

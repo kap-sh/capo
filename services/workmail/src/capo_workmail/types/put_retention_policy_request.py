@@ -27,7 +27,7 @@ class PutRetentionPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutRetentionPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutRetentionPolicyRequest) -> dict:
     out: dict = {}
     out["OrganizationId"] = value["organization_id"]
     if "id" in value:
@@ -38,14 +38,14 @@ def serialize_aws_json_1_1(value: PutRetentionPolicyRequest) -> dict:
     import capo_workmail.types.folder_configurations
 
     out["FolderConfigurations"] = (
-        capo_workmail.types.folder_configurations.serialize_aws_json_1_1(
+        capo_workmail.types.folder_configurations._serialize_aws_json_1_1(
             value["folder_configurations"]
         )
     )
     return out
 
 
-def redact_sensitive(value: PutRetentionPolicyRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutRetentionPolicyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

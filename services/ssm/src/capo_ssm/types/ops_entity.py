@@ -17,14 +17,14 @@ class OpsEntity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OpsEntity:
+def _deserialize_aws_json_1_1(data: dict) -> OpsEntity:
     out: OpsEntity = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
     if data.get("Data") is not None:
         import capo_ssm.types.ops_entity_item_map
 
-        out["data"] = capo_ssm.types.ops_entity_item_map.deserialize_aws_json_1_1(
+        out["data"] = capo_ssm.types.ops_entity_item_map._deserialize_aws_json_1_1(
             data["Data"]
         )
     return out

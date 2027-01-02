@@ -41,7 +41,7 @@ class CreateConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateConfigurationResponse:
+def _deserialize_json(data: dict) -> CreateConfigurationResponse:
     out: CreateConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> CreateConfigurationResponse:
         import capo_omics.types.run_configurations_response
 
         out["run_configurations"] = (
-            capo_omics.types.run_configurations_response.deserialize_json(
+            capo_omics.types.run_configurations_response._deserialize_json(
                 data["runConfigurations"]
             )
         )
@@ -65,12 +65,12 @@ def deserialize_json(data: dict) -> CreateConfigurationResponse:
         import capo_omics.types.configuration_timestamp
 
         out["creation_time"] = (
-            capo_omics.types.configuration_timestamp.deserialize_json(
+            capo_omics.types.configuration_timestamp._deserialize_json(
                 data["creationTime"]
             )
         )
     if data.get("tags") is not None:
         import capo_omics.types.tag_map
 
-        out["tags"] = capo_omics.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_omics.types.tag_map._deserialize_json(data["tags"])
     return out

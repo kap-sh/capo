@@ -10,9 +10,9 @@ GlobalTableSettingsReplicationMode: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GlobalTableSettingsReplicationMode) -> str:
+def _serialize_aws_json_1_0(value: GlobalTableSettingsReplicationMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> GlobalTableSettingsReplicationMode:
+def _deserialize_aws_json_1_0(data: str) -> GlobalTableSettingsReplicationMode:
     return cast(GlobalTableSettingsReplicationMode, data)

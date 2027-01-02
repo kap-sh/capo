@@ -9,9 +9,9 @@ DeletionProtectionType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeletionProtectionType) -> str:
+def _serialize_aws_json_1_1(value: DeletionProtectionType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> DeletionProtectionType:
+def _deserialize_aws_json_1_1(data: str) -> DeletionProtectionType:
     return cast(DeletionProtectionType, data)

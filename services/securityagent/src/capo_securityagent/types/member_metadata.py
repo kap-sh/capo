@@ -26,12 +26,12 @@ MemberMetadata: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MemberMetadata:
+def _deserialize_json(data: dict) -> MemberMetadata:
     if data.get("user") is not None:
         import capo_securityagent.types.user_metadata
 
         return {
-            "user": capo_securityagent.types.user_metadata.deserialize_json(
+            "user": capo_securityagent.types.user_metadata._deserialize_json(
                 data["user"]
             )
         }
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> MemberMetadata:
         import capo_securityagent.types.group_metadata
 
         return {
-            "group": capo_securityagent.types.group_metadata.deserialize_json(
+            "group": capo_securityagent.types.group_metadata._deserialize_json(
                 data["group"]
             )
         }

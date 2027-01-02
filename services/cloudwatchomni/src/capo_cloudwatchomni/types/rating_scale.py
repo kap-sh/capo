@@ -10,9 +10,9 @@ RatingScale: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RatingScale) -> str:
+def _serialize_cbor(value: RatingScale) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> RatingScale:
+def _deserialize_cbor(data: str) -> RatingScale:
     return cast(RatingScale, data)

@@ -26,14 +26,14 @@ class AnalysisPacketHeader(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AnalysisPacketHeader:
+def _deserialize_ec2_query(el: Element) -> AnalysisPacketHeader:
     out: AnalysisPacketHeader = {}  # type: ignore[typeddict-item]
     child_destination_addresses = el.find("destinationAddressSet")
     if child_destination_addresses is not None:
         import capo_ec2.types.ip_address_list
 
         out["destination_addresses"] = (
-            capo_ec2.types.ip_address_list.deserialize_ec2_query(
+            capo_ec2.types.ip_address_list._deserialize_ec2_query(
                 child_destination_addresses
             )
         )
@@ -42,7 +42,7 @@ def deserialize_ec2_query(el: Element) -> AnalysisPacketHeader:
         import capo_ec2.types.port_range_list
 
         out["destination_port_ranges"] = (
-            capo_ec2.types.port_range_list.deserialize_ec2_query(
+            capo_ec2.types.port_range_list._deserialize_ec2_query(
                 child_destination_port_ranges
             )
         )
@@ -53,7 +53,7 @@ def deserialize_ec2_query(el: Element) -> AnalysisPacketHeader:
     if child_source_addresses is not None:
         import capo_ec2.types.ip_address_list
 
-        out["source_addresses"] = capo_ec2.types.ip_address_list.deserialize_ec2_query(
+        out["source_addresses"] = capo_ec2.types.ip_address_list._deserialize_ec2_query(
             child_source_addresses
         )
     child_source_port_ranges = el.find("sourcePortRangeSet")
@@ -61,7 +61,7 @@ def deserialize_ec2_query(el: Element) -> AnalysisPacketHeader:
         import capo_ec2.types.port_range_list
 
         out["source_port_ranges"] = (
-            capo_ec2.types.port_range_list.deserialize_ec2_query(
+            capo_ec2.types.port_range_list._deserialize_ec2_query(
                 child_source_port_ranges
             )
         )

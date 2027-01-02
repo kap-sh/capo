@@ -48,7 +48,7 @@ class MigrationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MigrationSummary:
+def _deserialize_json(data: dict) -> MigrationSummary:
     out: MigrationSummary = {}  # type: ignore[typeddict-item]
     if data.get("migrationId") is not None:
         out["migration_id"] = data["migrationId"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> MigrationSummary:
         import capo_lex_model_building_service.types.locale
 
         out["v1_bot_locale"] = (
-            capo_lex_model_building_service.types.locale.deserialize_json(
+            capo_lex_model_building_service.types.locale._deserialize_json(
                 data["v1BotLocale"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> MigrationSummary:
         import capo_lex_model_building_service.types.migration_status
 
         out["migration_status"] = (
-            capo_lex_model_building_service.types.migration_status.deserialize_json(
+            capo_lex_model_building_service.types.migration_status._deserialize_json(
                 data["migrationStatus"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> MigrationSummary:
         import capo_lex_model_building_service.types.migration_strategy
 
         out["migration_strategy"] = (
-            capo_lex_model_building_service.types.migration_strategy.deserialize_json(
+            capo_lex_model_building_service.types.migration_strategy._deserialize_json(
                 data["migrationStrategy"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> MigrationSummary:
         import capo_lex_model_building_service.types.timestamp
 
         out["migration_timestamp"] = (
-            capo_lex_model_building_service.types.timestamp.deserialize_json(
+            capo_lex_model_building_service.types.timestamp._deserialize_json(
                 data["migrationTimestamp"]
             )
         )

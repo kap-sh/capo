@@ -14,14 +14,14 @@ class StopArchiveExportRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StopArchiveExportRequest) -> dict:
+def _serialize_aws_json_1_0(value: StopArchiveExportRequest) -> dict:
     out: dict = {}
     out["ExportId"] = value["export_id"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StopArchiveExportRequest) -> dict:
+def _serialize_cbor(value: StopArchiveExportRequest) -> dict:
     out: dict = {}
     out["ExportId"] = value["export_id"]
     return out

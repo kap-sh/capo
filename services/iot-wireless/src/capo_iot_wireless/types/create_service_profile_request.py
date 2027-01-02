@@ -27,7 +27,7 @@ class CreateServiceProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateServiceProfileRequest) -> dict:
+def _serialize_json(value: CreateServiceProfileRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -35,14 +35,14 @@ def serialize_json(value: CreateServiceProfileRequest) -> dict:
         import capo_iot_wireless.types.lo_ra_wan_service_profile
 
         out["LoRaWAN"] = (
-            capo_iot_wireless.types.lo_ra_wan_service_profile.serialize_json(
+            capo_iot_wireless.types.lo_ra_wan_service_profile._serialize_json(
                 value["lo_ra_wan"]
             )
         )
     if "tags" in value:
         import capo_iot_wireless.types.tag_list
 
-        out["Tags"] = capo_iot_wireless.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_iot_wireless.types.tag_list._serialize_json(value["tags"])
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     return out

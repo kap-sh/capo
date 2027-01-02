@@ -22,13 +22,13 @@ class GetTimeSeriesServiceStatisticsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTimeSeriesServiceStatisticsResult:
+def _deserialize_json(data: dict) -> GetTimeSeriesServiceStatisticsResult:
     out: GetTimeSeriesServiceStatisticsResult = {}  # type: ignore[typeddict-item]
     if data.get("TimeSeriesServiceStatistics") is not None:
         import capo_xray.types.time_series_service_statistics_list
 
         out["time_series_service_statistics"] = (
-            capo_xray.types.time_series_service_statistics_list.deserialize_json(
+            capo_xray.types.time_series_service_statistics_list._deserialize_json(
                 data["TimeSeriesServiceStatistics"]
             )
         )

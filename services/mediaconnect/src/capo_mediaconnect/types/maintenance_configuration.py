@@ -28,7 +28,7 @@ MaintenanceConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MaintenanceConfiguration) -> dict:
+def _serialize_json(value: MaintenanceConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"MaintenanceConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: MaintenanceConfiguration) -> dict:
         import capo_mediaconnect.types.preferred_day_time_maintenance_configuration
 
         return {
-            "preferredDayTime": capo_mediaconnect.types.preferred_day_time_maintenance_configuration.serialize_json(
+            "preferredDayTime": capo_mediaconnect.types.preferred_day_time_maintenance_configuration._serialize_json(
                 value["PreferredDayTime"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: MaintenanceConfiguration) -> dict:
         import capo_mediaconnect.types.default_maintenance_configuration
 
         return {
-            "default": capo_mediaconnect.types.default_maintenance_configuration.serialize_json(
+            "default": capo_mediaconnect.types.default_maintenance_configuration._serialize_json(
                 value["Default"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_json(value: MaintenanceConfiguration) -> dict:
         raise SerializationError("MaintenanceConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> MaintenanceConfiguration:
+def _deserialize_json(data: dict) -> MaintenanceConfiguration:
     if data.get("preferredDayTime") is not None:
         import capo_mediaconnect.types.preferred_day_time_maintenance_configuration
 
         return {
-            "PreferredDayTime": capo_mediaconnect.types.preferred_day_time_maintenance_configuration.deserialize_json(
+            "PreferredDayTime": capo_mediaconnect.types.preferred_day_time_maintenance_configuration._deserialize_json(
                 data["preferredDayTime"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> MaintenanceConfiguration:
         import capo_mediaconnect.types.default_maintenance_configuration
 
         return {
-            "Default": capo_mediaconnect.types.default_maintenance_configuration.deserialize_json(
+            "Default": capo_mediaconnect.types.default_maintenance_configuration._deserialize_json(
                 data["default"]
             )
         }

@@ -29,19 +29,19 @@ class CloudWatchLogsSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudWatchLogsSource) -> dict:
+def _serialize_json(value: CloudWatchLogsSource) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.evaluation_string_list
 
     out["serviceNames"] = (
-        capo_bedrock_agentcore.types.evaluation_string_list.serialize_json(
+        capo_bedrock_agentcore.types.evaluation_string_list._serialize_json(
             value["service_names"]
         )
     )
     import capo_bedrock_agentcore.types.log_group_name_list
 
     out["logGroupNames"] = (
-        capo_bedrock_agentcore.types.log_group_name_list.serialize_json(
+        capo_bedrock_agentcore.types.log_group_name_list._serialize_json(
             value.get("log_group_names", [])
         )
     )
@@ -49,7 +49,7 @@ def serialize_json(value: CloudWatchLogsSource) -> dict:
         import capo_bedrock_agentcore.types.log_group_name_prefix_list
 
         out["logGroupNamePrefixes"] = (
-            capo_bedrock_agentcore.types.log_group_name_prefix_list.serialize_json(
+            capo_bedrock_agentcore.types.log_group_name_prefix_list._serialize_json(
                 value["log_group_name_prefixes"]
             )
         )
@@ -57,20 +57,20 @@ def serialize_json(value: CloudWatchLogsSource) -> dict:
         import capo_bedrock_agentcore.types.cloud_watch_filter_config
 
         out["filterConfig"] = (
-            capo_bedrock_agentcore.types.cloud_watch_filter_config.serialize_json(
+            capo_bedrock_agentcore.types.cloud_watch_filter_config._serialize_json(
                 value["filter_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CloudWatchLogsSource:
+def _deserialize_json(data: dict) -> CloudWatchLogsSource:
     out: CloudWatchLogsSource = {}  # type: ignore[typeddict-item]
     if data.get("serviceNames") is not None:
         import capo_bedrock_agentcore.types.evaluation_string_list
 
         out["service_names"] = (
-            capo_bedrock_agentcore.types.evaluation_string_list.deserialize_json(
+            capo_bedrock_agentcore.types.evaluation_string_list._deserialize_json(
                 data["serviceNames"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> CloudWatchLogsSource:
         import capo_bedrock_agentcore.types.log_group_name_list
 
         out["log_group_names"] = (
-            capo_bedrock_agentcore.types.log_group_name_list.deserialize_json(
+            capo_bedrock_agentcore.types.log_group_name_list._deserialize_json(
                 data["logGroupNames"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> CloudWatchLogsSource:
         import capo_bedrock_agentcore.types.log_group_name_prefix_list
 
         out["log_group_name_prefixes"] = (
-            capo_bedrock_agentcore.types.log_group_name_prefix_list.deserialize_json(
+            capo_bedrock_agentcore.types.log_group_name_prefix_list._deserialize_json(
                 data["logGroupNamePrefixes"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> CloudWatchLogsSource:
         import capo_bedrock_agentcore.types.cloud_watch_filter_config
 
         out["filter_config"] = (
-            capo_bedrock_agentcore.types.cloud_watch_filter_config.deserialize_json(
+            capo_bedrock_agentcore.types.cloud_watch_filter_config._deserialize_json(
                 data["filterConfig"]
             )
         )

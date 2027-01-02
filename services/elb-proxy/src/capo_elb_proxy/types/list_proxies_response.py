@@ -17,12 +17,12 @@ class ListProxiesResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListProxiesResponse:
+def _deserialize_cbor(data: dict) -> ListProxiesResponse:
     out: ListProxiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_elb_proxy.types.proxy_summary_list
 
-        out["items"] = capo_elb_proxy.types.proxy_summary_list.deserialize_cbor(
+        out["items"] = capo_elb_proxy.types.proxy_summary_list._deserialize_cbor(
             data["items"]
         )
     else:

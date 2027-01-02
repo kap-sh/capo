@@ -73,14 +73,16 @@ class UpdateMaintenanceWindowTaskRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateMaintenanceWindowTaskRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateMaintenanceWindowTaskRequest) -> dict:
     out: dict = {}
     out["WindowId"] = value["window_id"]
     out["WindowTaskId"] = value["window_task_id"]
     if "targets" in value:
         import capo_ssm.types.targets
 
-        out["Targets"] = capo_ssm.types.targets.serialize_aws_json_1_1(value["targets"])
+        out["Targets"] = capo_ssm.types.targets._serialize_aws_json_1_1(
+            value["targets"]
+        )
     if "task_arn" in value:
         out["TaskArn"] = value["task_arn"]
     if "service_role_arn" in value:
@@ -89,7 +91,7 @@ def serialize_aws_json_1_1(value: UpdateMaintenanceWindowTaskRequest) -> dict:
         import capo_ssm.types.maintenance_window_task_parameters
 
         out["TaskParameters"] = (
-            capo_ssm.types.maintenance_window_task_parameters.serialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_task_parameters._serialize_aws_json_1_1(
                 value["task_parameters"]
             )
         )
@@ -97,7 +99,7 @@ def serialize_aws_json_1_1(value: UpdateMaintenanceWindowTaskRequest) -> dict:
         import capo_ssm.types.maintenance_window_task_invocation_parameters
 
         out["TaskInvocationParameters"] = (
-            capo_ssm.types.maintenance_window_task_invocation_parameters.serialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_task_invocation_parameters._serialize_aws_json_1_1(
                 value["task_invocation_parameters"]
             )
         )
@@ -110,7 +112,7 @@ def serialize_aws_json_1_1(value: UpdateMaintenanceWindowTaskRequest) -> dict:
     if "logging_info" in value:
         import capo_ssm.types.logging_info
 
-        out["LoggingInfo"] = capo_ssm.types.logging_info.serialize_aws_json_1_1(
+        out["LoggingInfo"] = capo_ssm.types.logging_info._serialize_aws_json_1_1(
             value["logging_info"]
         )
     if "name" in value:
@@ -123,7 +125,7 @@ def serialize_aws_json_1_1(value: UpdateMaintenanceWindowTaskRequest) -> dict:
         import capo_ssm.types.maintenance_window_task_cutoff_behavior
 
         out["CutoffBehavior"] = (
-            capo_ssm.types.maintenance_window_task_cutoff_behavior.serialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_task_cutoff_behavior._serialize_aws_json_1_1(
                 value["cutoff_behavior"]
             )
         )
@@ -131,14 +133,14 @@ def serialize_aws_json_1_1(value: UpdateMaintenanceWindowTaskRequest) -> dict:
         import capo_ssm.types.alarm_configuration
 
         out["AlarmConfiguration"] = (
-            capo_ssm.types.alarm_configuration.serialize_aws_json_1_1(
+            capo_ssm.types.alarm_configuration._serialize_aws_json_1_1(
                 value["alarm_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateMaintenanceWindowTaskRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateMaintenanceWindowTaskRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "task_parameters" in value:
         out["task_parameters"] = "*** Sensitive Data Redacted ***"
@@ -146,7 +148,7 @@ def redact_sensitive(value: UpdateMaintenanceWindowTaskRequest) -> dict[str, Any
         import capo_ssm.types.maintenance_window_task_invocation_parameters
 
         out["task_invocation_parameters"] = (
-            capo_ssm.types.maintenance_window_task_invocation_parameters.redact_sensitive(
+            capo_ssm.types.maintenance_window_task_invocation_parameters._redact_sensitive(
                 value["task_invocation_parameters"]
             )
         )

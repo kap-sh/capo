@@ -54,7 +54,7 @@ class ConfiguredTableAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfiguredTableAssociation:
+def _deserialize_json(data: dict) -> ConfiguredTableAssociation:
     out: ConfiguredTableAssociation = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -94,14 +94,14 @@ def deserialize_json(data: dict) -> ConfiguredTableAssociation:
         import capo_cleanrooms.types.configured_table_association_analysis_rule_type_list
 
         out["analysis_rule_types"] = (
-            capo_cleanrooms.types.configured_table_association_analysis_rule_type_list.deserialize_json(
+            capo_cleanrooms.types.configured_table_association_analysis_rule_type_list._deserialize_json(
                 data["analysisRuleTypes"]
             )
         )
     if data.get("createTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["create_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["create_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["createTime"]
         )
     else:
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> ConfiguredTableAssociation:
     if data.get("updateTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["update_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["update_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["updateTime"]
         )
     else:
@@ -126,7 +126,7 @@ def deserialize_json(data: dict) -> ConfiguredTableAssociation:
         import capo_cleanrooms.types.child_resource_list
 
         out["child_resources"] = (
-            capo_cleanrooms.types.child_resource_list.deserialize_json(
+            capo_cleanrooms.types.child_resource_list._deserialize_json(
                 data["childResources"]
             )
         )

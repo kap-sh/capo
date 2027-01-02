@@ -24,5 +24,5 @@ ResourceGroupByField: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceGroupByField) -> str:
+def _serialize_json(value: ResourceGroupByField) -> str:
     return value

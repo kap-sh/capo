@@ -24,13 +24,13 @@ class PutBucketLifecycleConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: PutBucketLifecycleConfigurationRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     if "lifecycle_configuration" in value:
         import capo_s3_control.types.lifecycle_configuration
 
-        capo_s3_control.types.lifecycle_configuration.serialize_xml(
+        capo_s3_control.types.lifecycle_configuration._serialize_xml(
             value["lifecycle_configuration"], el, "LifecycleConfiguration"
         )

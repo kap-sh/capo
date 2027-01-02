@@ -18,7 +18,7 @@ class AwsMountPoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsMountPoint) -> dict:
+def _serialize_json(value: AwsMountPoint) -> dict:
     out: dict = {}
     if "source_volume" in value:
         out["SourceVolume"] = value["source_volume"]
@@ -27,7 +27,7 @@ def serialize_json(value: AwsMountPoint) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsMountPoint:
+def _deserialize_json(data: dict) -> AwsMountPoint:
     out: AwsMountPoint = {}  # type: ignore[typeddict-item]
     if data.get("SourceVolume") is not None:
         out["source_volume"] = data["SourceVolume"]

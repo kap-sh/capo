@@ -11,7 +11,7 @@ ConfigurationBundleVersionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConfigurationBundleVersionSummaryList:
+def _deserialize_json(data: list) -> ConfigurationBundleVersionSummaryList:
     import capo_bedrock_agentcore_control.types.configuration_bundle_version_summary
 
     out: ConfigurationBundleVersionSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ConfigurationBundleVersionSummaryList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.configuration_bundle_version_summary.deserialize_json(
+            capo_bedrock_agentcore_control.types.configuration_bundle_version_summary._deserialize_json(
                 item
             )
         )

@@ -6,5 +6,5 @@ SubscriptionType: TypeAlias = Literal["ALL",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscriptionType) -> str:
+def _serialize_json(value: SubscriptionType) -> str:
     return value

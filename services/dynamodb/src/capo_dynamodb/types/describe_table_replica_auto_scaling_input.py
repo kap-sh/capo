@@ -14,7 +14,7 @@ class DescribeTableReplicaAutoScalingInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeTableReplicaAutoScalingInput) -> dict:
+def _serialize_aws_json_1_0(value: DescribeTableReplicaAutoScalingInput) -> dict:
     out: dict = {}
     out["TableName"] = value["table_name"]
     return out

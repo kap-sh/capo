@@ -20,7 +20,7 @@ class ListedGatewayInstance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListedGatewayInstance:
+def _deserialize_json(data: dict) -> ListedGatewayInstance:
     out: ListedGatewayInstance = {}  # type: ignore[typeddict-item]
     if data.get("gatewayArn") is not None:
         out["gateway_arn"] = data["gatewayArn"]
@@ -31,7 +31,9 @@ def deserialize_json(data: dict) -> ListedGatewayInstance:
     if data.get("instanceState") is not None:
         import capo_mediaconnect.types.instance_state
 
-        out["instance_state"] = capo_mediaconnect.types.instance_state.deserialize_json(
-            data["instanceState"]
+        out["instance_state"] = (
+            capo_mediaconnect.types.instance_state._deserialize_json(
+                data["instanceState"]
+            )
         )
     return out

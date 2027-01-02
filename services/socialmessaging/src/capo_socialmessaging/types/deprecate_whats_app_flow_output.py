@@ -8,6 +8,6 @@ class DeprecateWhatsAppFlowOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeprecateWhatsAppFlowOutput:
+def _deserialize_json(data: dict) -> DeprecateWhatsAppFlowOutput:
     out: DeprecateWhatsAppFlowOutput = {}  # type: ignore[typeddict-item]
     return out

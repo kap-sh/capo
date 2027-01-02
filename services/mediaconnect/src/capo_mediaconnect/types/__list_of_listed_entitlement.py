@@ -11,12 +11,12 @@ __listOfListedEntitlement: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfListedEntitlement:
+def _deserialize_json(data: list) -> __listOfListedEntitlement:
     import capo_mediaconnect.types.listed_entitlement
 
     out: __listOfListedEntitlement = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediaconnect.types.listed_entitlement.deserialize_json(item))
+        out.append(capo_mediaconnect.types.listed_entitlement._deserialize_json(item))
     return out

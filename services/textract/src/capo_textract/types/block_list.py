@@ -9,24 +9,24 @@ BlockList: TypeAlias = list["capo_textract.types.block.Block"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BlockList:
+def _deserialize_aws_json_1_1(data: list) -> BlockList:
     import capo_textract.types.block
 
     out: BlockList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_textract.types.block.deserialize_aws_json_1_1(item))
+        out.append(capo_textract.types.block._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> BlockList:
+def _deserialize_cbor(data: list) -> BlockList:
     import capo_textract.types.block
 
     out: BlockList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_textract.types.block.deserialize_cbor(item))
+        out.append(capo_textract.types.block._deserialize_cbor(item))
     return out

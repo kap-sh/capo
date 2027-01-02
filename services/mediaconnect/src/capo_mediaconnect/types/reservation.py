@@ -45,7 +45,7 @@ class Reservation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Reservation:
+def _deserialize_json(data: dict) -> Reservation:
     out: Reservation = {}  # type: ignore[typeddict-item]
     if data.get("currencyCode") is not None:
         out["currency_code"] = data["currencyCode"]
@@ -54,8 +54,10 @@ def deserialize_json(data: dict) -> Reservation:
     if data.get("durationUnits") is not None:
         import capo_mediaconnect.types.duration_units
 
-        out["duration_units"] = capo_mediaconnect.types.duration_units.deserialize_json(
-            data["durationUnits"]
+        out["duration_units"] = (
+            capo_mediaconnect.types.duration_units._deserialize_json(
+                data["durationUnits"]
+            )
         )
     if data.get("end") is not None:
         out["end"] = data["end"]
@@ -68,7 +70,7 @@ def deserialize_json(data: dict) -> Reservation:
     if data.get("priceUnits") is not None:
         import capo_mediaconnect.types.price_units
 
-        out["price_units"] = capo_mediaconnect.types.price_units.deserialize_json(
+        out["price_units"] = capo_mediaconnect.types.price_units._deserialize_json(
             data["priceUnits"]
         )
     if data.get("reservationArn") is not None:
@@ -79,7 +81,7 @@ def deserialize_json(data: dict) -> Reservation:
         import capo_mediaconnect.types.reservation_state
 
         out["reservation_state"] = (
-            capo_mediaconnect.types.reservation_state.deserialize_json(
+            capo_mediaconnect.types.reservation_state._deserialize_json(
                 data["reservationState"]
             )
         )
@@ -87,7 +89,7 @@ def deserialize_json(data: dict) -> Reservation:
         import capo_mediaconnect.types.resource_specification
 
         out["resource_specification"] = (
-            capo_mediaconnect.types.resource_specification.deserialize_json(
+            capo_mediaconnect.types.resource_specification._deserialize_json(
                 data["resourceSpecification"]
             )
         )

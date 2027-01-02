@@ -37,14 +37,14 @@ class ServiceNowConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceNowConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ServiceNowConfiguration) -> dict:
     out: dict = {}
     out["HostUrl"] = value["host_url"]
     out["SecretArn"] = value["secret_arn"]
     import capo_kendra.types.service_now_build_version_type
 
     out["ServiceNowBuildVersion"] = (
-        capo_kendra.types.service_now_build_version_type.serialize_aws_json_1_1(
+        capo_kendra.types.service_now_build_version_type._serialize_aws_json_1_1(
             value["service_now_build_version"]
         )
     )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: ServiceNowConfiguration) -> dict:
         import capo_kendra.types.service_now_knowledge_article_configuration
 
         out["KnowledgeArticleConfiguration"] = (
-            capo_kendra.types.service_now_knowledge_article_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.service_now_knowledge_article_configuration._serialize_aws_json_1_1(
                 value["knowledge_article_configuration"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: ServiceNowConfiguration) -> dict:
         import capo_kendra.types.service_now_service_catalog_configuration
 
         out["ServiceCatalogConfiguration"] = (
-            capo_kendra.types.service_now_service_catalog_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.service_now_service_catalog_configuration._serialize_aws_json_1_1(
                 value["service_catalog_configuration"]
             )
         )
@@ -68,14 +68,14 @@ def serialize_aws_json_1_1(value: ServiceNowConfiguration) -> dict:
         import capo_kendra.types.service_now_authentication_type
 
         out["AuthenticationType"] = (
-            capo_kendra.types.service_now_authentication_type.serialize_aws_json_1_1(
+            capo_kendra.types.service_now_authentication_type._serialize_aws_json_1_1(
                 value["authentication_type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ServiceNowConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceNowConfiguration:
     out: ServiceNowConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("HostUrl") is not None:
         out["host_url"] = data["HostUrl"]
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceNowConfiguration:
         import capo_kendra.types.service_now_build_version_type
 
         out["service_now_build_version"] = (
-            capo_kendra.types.service_now_build_version_type.deserialize_aws_json_1_1(
+            capo_kendra.types.service_now_build_version_type._deserialize_aws_json_1_1(
                 data["ServiceNowBuildVersion"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceNowConfiguration:
         import capo_kendra.types.service_now_knowledge_article_configuration
 
         out["knowledge_article_configuration"] = (
-            capo_kendra.types.service_now_knowledge_article_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.service_now_knowledge_article_configuration._deserialize_aws_json_1_1(
                 data["KnowledgeArticleConfiguration"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceNowConfiguration:
         import capo_kendra.types.service_now_service_catalog_configuration
 
         out["service_catalog_configuration"] = (
-            capo_kendra.types.service_now_service_catalog_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.service_now_service_catalog_configuration._deserialize_aws_json_1_1(
                 data["ServiceCatalogConfiguration"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceNowConfiguration:
         import capo_kendra.types.service_now_authentication_type
 
         out["authentication_type"] = (
-            capo_kendra.types.service_now_authentication_type.deserialize_aws_json_1_1(
+            capo_kendra.types.service_now_authentication_type._deserialize_aws_json_1_1(
                 data["AuthenticationType"]
             )
         )

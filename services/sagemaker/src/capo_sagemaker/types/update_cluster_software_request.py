@@ -29,7 +29,7 @@ class UpdateClusterSoftwareRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateClusterSoftwareRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateClusterSoftwareRequest) -> dict:
     out: dict = {}
     if "cluster_name" in value:
         out["ClusterName"] = value["cluster_name"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: UpdateClusterSoftwareRequest) -> dict:
         import capo_sagemaker.types.update_cluster_software_instance_groups
 
         out["InstanceGroups"] = (
-            capo_sagemaker.types.update_cluster_software_instance_groups.serialize_aws_json_1_1(
+            capo_sagemaker.types.update_cluster_software_instance_groups._serialize_aws_json_1_1(
                 value["instance_groups"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: UpdateClusterSoftwareRequest) -> dict:
         import capo_sagemaker.types.deployment_configuration
 
         out["DeploymentConfig"] = (
-            capo_sagemaker.types.deployment_configuration.serialize_aws_json_1_1(
+            capo_sagemaker.types.deployment_configuration._serialize_aws_json_1_1(
                 value["deployment_config"]
             )
         )

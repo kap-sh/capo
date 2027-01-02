@@ -24,25 +24,25 @@ class TrackingOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrackingOptions) -> dict:
+def _serialize_json(value: TrackingOptions) -> dict:
     out: dict = {}
     out["CustomRedirectDomain"] = value.get("custom_redirect_domain", "")
     if "https_policy" in value:
         import capo_sesv2.types.https_policy
 
-        out["HttpsPolicy"] = capo_sesv2.types.https_policy.serialize_json(
+        out["HttpsPolicy"] = capo_sesv2.types.https_policy._serialize_json(
             value["https_policy"]
         )
     if "message_threading" in value:
         import capo_sesv2.types.message_threading
 
-        out["MessageThreading"] = capo_sesv2.types.message_threading.serialize_json(
+        out["MessageThreading"] = capo_sesv2.types.message_threading._serialize_json(
             value["message_threading"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TrackingOptions:
+def _deserialize_json(data: dict) -> TrackingOptions:
     out: TrackingOptions = {}  # type: ignore[typeddict-item]
     if data.get("CustomRedirectDomain") is not None:
         out["custom_redirect_domain"] = data["CustomRedirectDomain"]
@@ -51,13 +51,13 @@ def deserialize_json(data: dict) -> TrackingOptions:
     if data.get("HttpsPolicy") is not None:
         import capo_sesv2.types.https_policy
 
-        out["https_policy"] = capo_sesv2.types.https_policy.deserialize_json(
+        out["https_policy"] = capo_sesv2.types.https_policy._deserialize_json(
             data["HttpsPolicy"]
         )
     if data.get("MessageThreading") is not None:
         import capo_sesv2.types.message_threading
 
-        out["message_threading"] = capo_sesv2.types.message_threading.deserialize_json(
+        out["message_threading"] = capo_sesv2.types.message_threading._deserialize_json(
             data["MessageThreading"]
         )
     return out

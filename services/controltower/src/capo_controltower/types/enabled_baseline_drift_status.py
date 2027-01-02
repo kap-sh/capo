@@ -9,9 +9,9 @@ EnabledBaselineDriftStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnabledBaselineDriftStatus) -> str:
+def _serialize_json(value: EnabledBaselineDriftStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EnabledBaselineDriftStatus:
+def _deserialize_json(data: str) -> EnabledBaselineDriftStatus:
     return cast(EnabledBaselineDriftStatus, data)

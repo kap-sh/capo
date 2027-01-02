@@ -11,12 +11,12 @@ FindingEvidenceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FindingEvidenceList:
+def _deserialize_json(data: list) -> FindingEvidenceList:
     import capo_continuum.types.finding_evidence
 
     out: FindingEvidenceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_continuum.types.finding_evidence.deserialize_json(item))
+        out.append(capo_continuum.types.finding_evidence._deserialize_json(item))
     return out

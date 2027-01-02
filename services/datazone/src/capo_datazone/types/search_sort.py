@@ -17,11 +17,11 @@ class SearchSort(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchSort) -> dict:
+def _serialize_json(value: SearchSort) -> dict:
     out: dict = {}
     out["attribute"] = value["attribute"]
     if "order" in value:
         import capo_datazone.types.sort_order
 
-        out["order"] = capo_datazone.types.sort_order.serialize_json(value["order"])
+        out["order"] = capo_datazone.types.sort_order._serialize_json(value["order"])
     return out

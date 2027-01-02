@@ -21,7 +21,7 @@ class AttachLoadBalancerTargetGroupsType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AttachLoadBalancerTargetGroupsType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -32,6 +32,6 @@ def serialize_query(
     if "target_group_ar_ns" in value:
         import capo_auto_scaling.types.target_group_ar_ns
 
-        capo_auto_scaling.types.target_group_ar_ns.serialize_query(
+        capo_auto_scaling.types.target_group_ar_ns._serialize_query(
             value["target_group_ar_ns"], pairs, f"{key_prefix}TargetGroupARNs"
         )

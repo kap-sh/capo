@@ -16,5 +16,5 @@ VpcConnectionState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> VpcConnectionState:
+def _deserialize_json(data: str) -> VpcConnectionState:
     return cast(VpcConnectionState, data)

@@ -11,9 +11,9 @@ ProxyIpv4Addressability: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProxyIpv4Addressability) -> str:
+def _serialize_cbor(value: ProxyIpv4Addressability) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> ProxyIpv4Addressability:
+def _deserialize_cbor(data: str) -> ProxyIpv4Addressability:
     return cast(ProxyIpv4Addressability, data)

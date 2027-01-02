@@ -38,7 +38,7 @@ class DatabaseInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatabaseInput) -> dict:
+def _serialize_aws_json_1_1(value: DatabaseInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -48,14 +48,14 @@ def serialize_aws_json_1_1(value: DatabaseInput) -> dict:
     if "parameters" in value:
         import capo_glue.types.parameters_map
 
-        out["Parameters"] = capo_glue.types.parameters_map.serialize_aws_json_1_1(
+        out["Parameters"] = capo_glue.types.parameters_map._serialize_aws_json_1_1(
             value["parameters"]
         )
     if "create_table_default_permissions" in value:
         import capo_glue.types.principal_permissions_list
 
         out["CreateTableDefaultPermissions"] = (
-            capo_glue.types.principal_permissions_list.serialize_aws_json_1_1(
+            capo_glue.types.principal_permissions_list._serialize_aws_json_1_1(
                 value["create_table_default_permissions"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: DatabaseInput) -> dict:
         import capo_glue.types.database_identifier
 
         out["TargetDatabase"] = (
-            capo_glue.types.database_identifier.serialize_aws_json_1_1(
+            capo_glue.types.database_identifier._serialize_aws_json_1_1(
                 value["target_database"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: DatabaseInput) -> dict:
         import capo_glue.types.federated_database
 
         out["FederatedDatabase"] = (
-            capo_glue.types.federated_database.serialize_aws_json_1_1(
+            capo_glue.types.federated_database._serialize_aws_json_1_1(
                 value["federated_database"]
             )
         )

@@ -22,7 +22,7 @@ class AccessBudget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccessBudget:
+def _deserialize_json(data: dict) -> AccessBudget:
     out: AccessBudget = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:
         out["resource_arn"] = data["resourceArn"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> AccessBudget:
         import capo_cleanroomsml.types.access_budget_details_list
 
         out["details"] = (
-            capo_cleanroomsml.types.access_budget_details_list.deserialize_json(
+            capo_cleanroomsml.types.access_budget_details_list._deserialize_json(
                 data["details"]
             )
         )

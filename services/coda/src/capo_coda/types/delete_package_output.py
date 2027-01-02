@@ -8,6 +8,6 @@ class DeletePackageOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeletePackageOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DeletePackageOutput:
     out: DeletePackageOutput = {}  # type: ignore[typeddict-item]
     return out

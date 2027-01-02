@@ -217,7 +217,7 @@ class PaymentCryptographyClient:
         self.alias_resource = AliasResource(self)
         self.key_resource = KeyResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[PaymentCryptographyClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -302,11 +302,11 @@ class PaymentCryptographyClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography.types.associate_mpa_team_input
 
-            return capo_payment_cryptography.types.associate_mpa_team_input.redact_sensitive(
+            return capo_payment_cryptography.types.associate_mpa_team_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AssociateMpaTeam", redact_input=_redact_input),
         )
@@ -361,7 +361,7 @@ class PaymentCryptographyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_payment_cryptography.types.delete_resource_policy_input.DeleteResourcePolicyInput = {
@@ -412,7 +412,7 @@ class PaymentCryptographyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableDefaultKeyReplicationRegions")
         )
         input_: capo_payment_cryptography.types.disable_default_key_replication_regions_input.DisableDefaultKeyReplicationRegionsInput = {
@@ -473,11 +473,11 @@ class PaymentCryptographyClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography.types.disassociate_mpa_team_input
 
-            return capo_payment_cryptography.types.disassociate_mpa_team_input.redact_sensitive(
+            return capo_payment_cryptography.types.disassociate_mpa_team_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisassociateMpaTeam", redact_input=_redact_input),
         )
@@ -531,7 +531,7 @@ class PaymentCryptographyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableDefaultKeyReplicationRegions")
         )
         input_: capo_payment_cryptography.types.enable_default_key_replication_regions_input.EnableDefaultKeyReplicationRegionsInput = {
@@ -593,7 +593,7 @@ class PaymentCryptographyClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography.types.export_key_input
 
-            return capo_payment_cryptography.types.export_key_input.redact_sensitive(
+            return capo_payment_cryptography.types.export_key_input._redact_sensitive(
                 input_
             )
 
@@ -602,11 +602,11 @@ class PaymentCryptographyClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography.types.export_key_output
 
-            return capo_payment_cryptography.types.export_key_output.redact_sensitive(
+            return capo_payment_cryptography.types.export_key_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ExportKey", redact_input=_redact_input, redact_output=_redact_output
@@ -671,11 +671,11 @@ class PaymentCryptographyClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography.types.get_certificate_signing_request_output
 
-            return capo_payment_cryptography.types.get_certificate_signing_request_output.redact_sensitive(
+            return capo_payment_cryptography.types.get_certificate_signing_request_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetCertificateSigningRequest", redact_output=_redact_output
@@ -725,7 +725,7 @@ class PaymentCryptographyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDefaultKeyReplicationRegions")
         )
         input_: capo_payment_cryptography.types.get_default_key_replication_regions_input.GetDefaultKeyReplicationRegionsInput = {}
@@ -775,7 +775,7 @@ class PaymentCryptographyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMpaTeamAssociation")
         )
         input_: capo_payment_cryptography.types.get_mpa_team_association_input.GetMpaTeamAssociationInput = {
@@ -831,7 +831,7 @@ class PaymentCryptographyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetParametersForExport")
         )
         input_: capo_payment_cryptography.types.get_parameters_for_export_input.GetParametersForExportInput = {
@@ -890,7 +890,7 @@ class PaymentCryptographyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetParametersForImport")
         )
         input_: capo_payment_cryptography.types.get_parameters_for_import_input.GetParametersForImportInput = {
@@ -943,7 +943,7 @@ class PaymentCryptographyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPublicKeyCertificate")
         )
         input_: capo_payment_cryptography.types.get_public_key_certificate_input.GetPublicKeyCertificateInput = {
@@ -993,7 +993,7 @@ class PaymentCryptographyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_payment_cryptography.types.get_resource_policy_input.GetResourcePolicyInput = {
@@ -1065,11 +1065,11 @@ class PaymentCryptographyClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography.types.import_key_input
 
-            return capo_payment_cryptography.types.import_key_input.redact_sensitive(
+            return capo_payment_cryptography.types.import_key_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportKey", redact_input=_redact_input)
         )
         input_: capo_payment_cryptography.types.import_key_input.ImportKeyInput = {
@@ -1137,7 +1137,7 @@ class PaymentCryptographyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_payment_cryptography.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -1224,7 +1224,7 @@ class PaymentCryptographyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_payment_cryptography.types.put_resource_policy_input.PutResourcePolicyInput = {
@@ -1279,7 +1279,7 @@ class PaymentCryptographyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_payment_cryptography.types.tag_resource_input.TagResourceInput = {
@@ -1333,7 +1333,7 @@ class PaymentCryptographyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_payment_cryptography.types.untag_resource_input.UntagResourceInput = {
@@ -1388,7 +1388,7 @@ class PaymentCryptographyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAlias")
         )
         input_: capo_payment_cryptography.types.create_alias_input.CreateAliasInput = {
@@ -1440,7 +1440,7 @@ class PaymentCryptographyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAlias")
         )
         input_: capo_payment_cryptography.types.get_alias_input.GetAliasInput = {
@@ -1493,7 +1493,7 @@ class PaymentCryptographyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAlias")
         )
         input_: capo_payment_cryptography.types.update_alias_input.UpdateAliasInput = {
@@ -1546,7 +1546,7 @@ class PaymentCryptographyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAlias")
         )
         input_: capo_payment_cryptography.types.delete_alias_input.DeleteAliasInput = {
@@ -1604,7 +1604,7 @@ class PaymentCryptographyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAliases")
         )
         input_: capo_payment_cryptography.types.list_aliases_input.ListAliasesInput = {}
@@ -1705,7 +1705,7 @@ class PaymentCryptographyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateKey")
         )
         input_: capo_payment_cryptography.types.create_key_input.CreateKeyInput = {
@@ -1766,7 +1766,7 @@ class PaymentCryptographyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetKey")
         )
         input_: capo_payment_cryptography.types.get_key_input.GetKeyInput = {
@@ -1819,7 +1819,7 @@ class PaymentCryptographyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteKey")
         )
         input_: capo_payment_cryptography.types.delete_key_input.DeleteKeyInput = {
@@ -1881,7 +1881,7 @@ class PaymentCryptographyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListKeys")
         )
         input_: capo_payment_cryptography.types.list_keys_input.ListKeysInput = {}
@@ -1968,7 +1968,7 @@ class PaymentCryptographyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddKeyReplicationRegions")
         )
         input_: capo_payment_cryptography.types.add_key_replication_regions_input.AddKeyReplicationRegionsInput = {
@@ -2022,7 +2022,7 @@ class PaymentCryptographyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveKeyReplicationRegions")
         )
         input_: capo_payment_cryptography.types.remove_key_replication_regions_input.RemoveKeyReplicationRegionsInput = {
@@ -2075,7 +2075,7 @@ class PaymentCryptographyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreKey")
         )
         input_: capo_payment_cryptography.types.restore_key_input.RestoreKeyInput = {
@@ -2127,7 +2127,7 @@ class PaymentCryptographyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartKeyUsage")
         )
         input_: capo_payment_cryptography.types.start_key_usage_input.StartKeyUsageInput = {
@@ -2179,7 +2179,7 @@ class PaymentCryptographyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopKeyUsage")
         )
         input_: capo_payment_cryptography.types.stop_key_usage_input.StopKeyUsageInput = {

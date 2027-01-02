@@ -21,21 +21,23 @@ class ProfileOutboundRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileOutboundRequest) -> dict:
+def _serialize_json(value: ProfileOutboundRequest) -> dict:
     out: dict = {}
     out["clientToken"] = value["client_token"]
     out["profileId"] = value["profile_id"]
     if "expiration_time" in value:
         import capo_connectcampaignsv2.types.time_stamp
 
-        out["expirationTime"] = capo_connectcampaignsv2.types.time_stamp.serialize_json(
-            value["expiration_time"]
+        out["expirationTime"] = (
+            capo_connectcampaignsv2.types.time_stamp._serialize_json(
+                value["expiration_time"]
+            )
         )
     if "event_trigger_context" in value:
         import capo_connectcampaignsv2.types.event_trigger_context
 
         out["eventTriggerContext"] = (
-            capo_connectcampaignsv2.types.event_trigger_context.serialize_json(
+            capo_connectcampaignsv2.types.event_trigger_context._serialize_json(
                 value["event_trigger_context"]
             )
         )

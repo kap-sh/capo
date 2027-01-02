@@ -10,9 +10,9 @@ PolicyEnforcementMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyEnforcementMode) -> str:
+def _serialize_json(value: PolicyEnforcementMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PolicyEnforcementMode:
+def _deserialize_json(data: str) -> PolicyEnforcementMode:
     return cast(PolicyEnforcementMode, data)

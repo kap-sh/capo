@@ -11,7 +11,7 @@ Ports: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Ports, pairs: list[tuple[str, str]], prefix: str) -> None:
+def _serialize_query(value: Ports, pairs: list[tuple[str, str]], prefix: str) -> None:
     if not value:
         pairs.append((prefix, ""))
         return
@@ -19,7 +19,7 @@ def serialize_query(value: Ports, pairs: list[tuple[str, str]], prefix: str) -> 
         pairs.append((f"{prefix}.member.{n}", str(item)))
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: Ports, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:

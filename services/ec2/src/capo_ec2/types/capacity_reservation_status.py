@@ -25,7 +25,7 @@ class CapacityReservationStatus(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CapacityReservationStatus:
+def _deserialize_ec2_query(el: Element) -> CapacityReservationStatus:
     out: CapacityReservationStatus = {}  # type: ignore[typeddict-item]
     child_capacity_reservation_id = el.find("capacityReservationId")
     if child_capacity_reservation_id is not None:

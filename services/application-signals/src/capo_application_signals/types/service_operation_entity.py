@@ -18,12 +18,12 @@ class ServiceOperationEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceOperationEntity) -> dict:
+def _serialize_json(value: ServiceOperationEntity) -> dict:
     out: dict = {}
     if "service" in value:
         import capo_application_signals.types.service_entity
 
-        out["Service"] = capo_application_signals.types.service_entity.serialize_json(
+        out["Service"] = capo_application_signals.types.service_entity._serialize_json(
             value["service"]
         )
     if "operation" in value:

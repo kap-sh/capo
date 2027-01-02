@@ -21,20 +21,20 @@ class GetTaxRegistrationDocumentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTaxRegistrationDocumentRequest) -> dict:
+def _serialize_json(value: GetTaxRegistrationDocumentRequest) -> dict:
     out: dict = {}
     if "destination_s3_location" in value:
         import capo_taxsettings.types.destination_s3_location
 
         out["destinationS3Location"] = (
-            capo_taxsettings.types.destination_s3_location.serialize_json(
+            capo_taxsettings.types.destination_s3_location._serialize_json(
                 value["destination_s3_location"]
             )
         )
     import capo_taxsettings.types.tax_document_metadata
 
     out["taxDocumentMetadata"] = (
-        capo_taxsettings.types.tax_document_metadata.serialize_json(
+        capo_taxsettings.types.tax_document_metadata._serialize_json(
             value["tax_document_metadata"]
         )
     )

@@ -11,20 +11,20 @@ MixedMeasureMappingList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MixedMeasureMappingList) -> list:
+def _serialize_aws_json_1_0(value: MixedMeasureMappingList) -> list:
     import capo_timestream_write.types.mixed_measure_mapping
 
     out: list = []
     for item in value:
         out.append(
-            capo_timestream_write.types.mixed_measure_mapping.serialize_aws_json_1_0(
+            capo_timestream_write.types.mixed_measure_mapping._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> MixedMeasureMappingList:
+def _deserialize_aws_json_1_0(data: list) -> MixedMeasureMappingList:
     import capo_timestream_write.types.mixed_measure_mapping
 
     out: MixedMeasureMappingList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> MixedMeasureMappingList:
         if item is None:
             continue
         out.append(
-            capo_timestream_write.types.mixed_measure_mapping.deserialize_aws_json_1_0(
+            capo_timestream_write.types.mixed_measure_mapping._deserialize_aws_json_1_0(
                 item
             )
         )

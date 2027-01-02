@@ -21,7 +21,7 @@ class QueryGenerationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryGenerationConfiguration) -> dict:
+def _serialize_json(value: QueryGenerationConfiguration) -> dict:
     out: dict = {}
     if "execution_timeout_seconds" in value:
         out["executionTimeoutSeconds"] = value["execution_timeout_seconds"]
@@ -29,14 +29,14 @@ def serialize_json(value: QueryGenerationConfiguration) -> dict:
         import capo_bedrock_agent.types.query_generation_context
 
         out["generationContext"] = (
-            capo_bedrock_agent.types.query_generation_context.serialize_json(
+            capo_bedrock_agent.types.query_generation_context._serialize_json(
                 value["generation_context"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> QueryGenerationConfiguration:
+def _deserialize_json(data: dict) -> QueryGenerationConfiguration:
     out: QueryGenerationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("executionTimeoutSeconds") is not None:
         out["execution_timeout_seconds"] = data["executionTimeoutSeconds"]
@@ -44,14 +44,14 @@ def deserialize_json(data: dict) -> QueryGenerationConfiguration:
         import capo_bedrock_agent.types.query_generation_context
 
         out["generation_context"] = (
-            capo_bedrock_agent.types.query_generation_context.deserialize_json(
+            capo_bedrock_agent.types.query_generation_context._deserialize_json(
                 data["generationContext"]
             )
         )
     return out
 
 
-def redact_sensitive(value: QueryGenerationConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: QueryGenerationConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "generation_context" in value:
         out["generation_context"] = "*** Sensitive Data Redacted ***"

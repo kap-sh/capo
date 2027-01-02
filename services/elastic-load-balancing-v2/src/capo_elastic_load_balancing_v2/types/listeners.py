@@ -11,23 +11,23 @@ Listeners: TypeAlias = list["capo_elastic_load_balancing_v2.types.listener.Liste
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Listeners:
+def _deserialize_query(el: Element) -> Listeners:
     import capo_elastic_load_balancing_v2.types.listener
 
     out: Listeners = []
     for child in el.findall("member"):
         out.append(
-            capo_elastic_load_balancing_v2.types.listener.deserialize_query(child)
+            capo_elastic_load_balancing_v2.types.listener._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> Listeners:
+def _deserialize_query_flat(parent: Element, tag: str) -> Listeners:
     import capo_elastic_load_balancing_v2.types.listener
 
     out: Listeners = []
     for child in parent.findall(tag):
         out.append(
-            capo_elastic_load_balancing_v2.types.listener.deserialize_query(child)
+            capo_elastic_load_balancing_v2.types.listener._deserialize_query(child)
         )
     return out

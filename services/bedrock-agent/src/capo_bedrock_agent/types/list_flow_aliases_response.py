@@ -19,13 +19,13 @@ class ListFlowAliasesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListFlowAliasesResponse:
+def _deserialize_json(data: dict) -> ListFlowAliasesResponse:
     out: ListFlowAliasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("flowAliasSummaries") is not None:
         import capo_bedrock_agent.types.flow_alias_summaries
 
         out["flow_alias_summaries"] = (
-            capo_bedrock_agent.types.flow_alias_summaries.deserialize_json(
+            capo_bedrock_agent.types.flow_alias_summaries._deserialize_json(
                 data["flowAliasSummaries"]
             )
         )

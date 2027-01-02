@@ -19,14 +19,14 @@ class EnableAllowedImagesSettingsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: EnableAllowedImagesSettingsRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "allowed_images_settings_state" in value:
         import capo_ec2.types.allowed_images_settings_enabled_state
 
-        capo_ec2.types.allowed_images_settings_enabled_state.serialize_ec2_query(
+        capo_ec2.types.allowed_images_settings_enabled_state._serialize_ec2_query(
             value["allowed_images_settings_state"],
             pairs,
             f"{key_prefix}AllowedImagesSettingsState",

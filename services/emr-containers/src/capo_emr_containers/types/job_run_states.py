@@ -9,10 +9,10 @@ JobRunStates: TypeAlias = list["capo_emr_containers.types.job_run_state.JobRunSt
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobRunStates) -> list:
+def _serialize_json(value: JobRunStates) -> list:
     import capo_emr_containers.types.job_run_state
 
     out: list = []
     for item in value:
-        out.append(capo_emr_containers.types.job_run_state.serialize_json(item))
+        out.append(capo_emr_containers.types.job_run_state._serialize_json(item))
     return out

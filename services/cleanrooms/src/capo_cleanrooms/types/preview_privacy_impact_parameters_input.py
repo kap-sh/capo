@@ -23,7 +23,7 @@ PreviewPrivacyImpactParametersInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PreviewPrivacyImpactParametersInput) -> dict:
+def _serialize_json(value: PreviewPrivacyImpactParametersInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PreviewPrivacyImpactParametersInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: PreviewPrivacyImpactParametersInput) -> dict:
         import capo_cleanrooms.types.differential_privacy_preview_parameters_input
 
         return {
-            "differentialPrivacy": capo_cleanrooms.types.differential_privacy_preview_parameters_input.serialize_json(
+            "differentialPrivacy": capo_cleanrooms.types.differential_privacy_preview_parameters_input._serialize_json(
                 value["differentialPrivacy"]
             )
         }

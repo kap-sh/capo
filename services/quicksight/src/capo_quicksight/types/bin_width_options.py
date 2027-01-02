@@ -17,7 +17,7 @@ class BinWidthOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BinWidthOptions) -> dict:
+def _serialize_json(value: BinWidthOptions) -> dict:
     out: dict = {}
     if "value" in value:
         out["Value"] = (
@@ -34,7 +34,7 @@ def serialize_json(value: BinWidthOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BinWidthOptions:
+def _deserialize_json(data: dict) -> BinWidthOptions:
     out: BinWidthOptions = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = float(data["Value"])

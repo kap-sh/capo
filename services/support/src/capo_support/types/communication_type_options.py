@@ -24,7 +24,7 @@ class CommunicationTypeOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CommunicationTypeOptions:
+def _deserialize_aws_json_1_1(data: dict) -> CommunicationTypeOptions:
     out: CommunicationTypeOptions = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> CommunicationTypeOptions:
         import capo_support.types.supported_hours_list
 
         out["supported_hours"] = (
-            capo_support.types.supported_hours_list.deserialize_aws_json_1_1(
+            capo_support.types.supported_hours_list._deserialize_aws_json_1_1(
                 data["supportedHours"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> CommunicationTypeOptions:
         import capo_support.types.dates_without_support_list
 
         out["dates_without_support"] = (
-            capo_support.types.dates_without_support_list.deserialize_aws_json_1_1(
+            capo_support.types.dates_without_support_list._deserialize_aws_json_1_1(
                 data["datesWithoutSupport"]
             )
         )

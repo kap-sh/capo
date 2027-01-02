@@ -51,47 +51,47 @@ class CreateLicenseVersionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLicenseVersionRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateLicenseVersionRequest) -> dict:
     out: dict = {}
     out["LicenseArn"] = value["license_arn"]
     out["LicenseName"] = value["license_name"]
     out["ProductName"] = value["product_name"]
     import capo_license_manager.types.issuer
 
-    out["Issuer"] = capo_license_manager.types.issuer.serialize_aws_json_1_1(
+    out["Issuer"] = capo_license_manager.types.issuer._serialize_aws_json_1_1(
         value["issuer"]
     )
     out["HomeRegion"] = value["home_region"]
     import capo_license_manager.types.datetime_range
 
-    out["Validity"] = capo_license_manager.types.datetime_range.serialize_aws_json_1_1(
+    out["Validity"] = capo_license_manager.types.datetime_range._serialize_aws_json_1_1(
         value["validity"]
     )
     if "license_metadata" in value:
         import capo_license_manager.types.metadata_list
 
         out["LicenseMetadata"] = (
-            capo_license_manager.types.metadata_list.serialize_aws_json_1_1(
+            capo_license_manager.types.metadata_list._serialize_aws_json_1_1(
                 value["license_metadata"]
             )
         )
     import capo_license_manager.types.entitlement_list
 
     out["Entitlements"] = (
-        capo_license_manager.types.entitlement_list.serialize_aws_json_1_1(
+        capo_license_manager.types.entitlement_list._serialize_aws_json_1_1(
             value["entitlements"]
         )
     )
     import capo_license_manager.types.consumption_configuration
 
     out["ConsumptionConfiguration"] = (
-        capo_license_manager.types.consumption_configuration.serialize_aws_json_1_1(
+        capo_license_manager.types.consumption_configuration._serialize_aws_json_1_1(
             value["consumption_configuration"]
         )
     )
     import capo_license_manager.types.license_status
 
-    out["Status"] = capo_license_manager.types.license_status.serialize_aws_json_1_1(
+    out["Status"] = capo_license_manager.types.license_status._serialize_aws_json_1_1(
         value["status"]
     )
     out["ClientToken"] = value["client_token"]

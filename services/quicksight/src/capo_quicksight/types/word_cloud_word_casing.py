@@ -9,9 +9,9 @@ WordCloudWordCasing: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WordCloudWordCasing) -> str:
+def _serialize_json(value: WordCloudWordCasing) -> str:
     return value
 
 
-def deserialize_json(data: str) -> WordCloudWordCasing:
+def _deserialize_json(data: str) -> WordCloudWordCasing:
     return cast(WordCloudWordCasing, data)

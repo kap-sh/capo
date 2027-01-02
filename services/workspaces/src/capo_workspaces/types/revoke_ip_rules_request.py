@@ -17,13 +17,13 @@ class RevokeIpRulesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RevokeIpRulesRequest) -> dict:
+def _serialize_aws_json_1_1(value: RevokeIpRulesRequest) -> dict:
     out: dict = {}
     out["GroupId"] = value["group_id"]
     import capo_workspaces.types.ip_revoked_rule_list
 
     out["UserRules"] = (
-        capo_workspaces.types.ip_revoked_rule_list.serialize_aws_json_1_1(
+        capo_workspaces.types.ip_revoked_rule_list._serialize_aws_json_1_1(
             value["user_rules"]
         )
     )
@@ -31,12 +31,12 @@ def serialize_aws_json_1_1(value: RevokeIpRulesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RevokeIpRulesRequest) -> dict:
+def _serialize_cbor(value: RevokeIpRulesRequest) -> dict:
     out: dict = {}
     out["GroupId"] = value["group_id"]
     import capo_workspaces.types.ip_revoked_rule_list
 
-    out["UserRules"] = capo_workspaces.types.ip_revoked_rule_list.serialize_cbor(
+    out["UserRules"] = capo_workspaces.types.ip_revoked_rule_list._serialize_cbor(
         value["user_rules"]
     )
     return out

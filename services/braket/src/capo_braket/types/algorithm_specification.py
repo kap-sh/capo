@@ -19,37 +19,37 @@ class AlgorithmSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AlgorithmSpecification) -> dict:
+def _serialize_json(value: AlgorithmSpecification) -> dict:
     out: dict = {}
     if "script_mode_config" in value:
         import capo_braket.types.script_mode_config
 
-        out["scriptModeConfig"] = capo_braket.types.script_mode_config.serialize_json(
+        out["scriptModeConfig"] = capo_braket.types.script_mode_config._serialize_json(
             value["script_mode_config"]
         )
     if "container_image" in value:
         import capo_braket.types.container_image
 
-        out["containerImage"] = capo_braket.types.container_image.serialize_json(
+        out["containerImage"] = capo_braket.types.container_image._serialize_json(
             value["container_image"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AlgorithmSpecification:
+def _deserialize_json(data: dict) -> AlgorithmSpecification:
     out: AlgorithmSpecification = {}  # type: ignore[typeddict-item]
     if data.get("scriptModeConfig") is not None:
         import capo_braket.types.script_mode_config
 
         out["script_mode_config"] = (
-            capo_braket.types.script_mode_config.deserialize_json(
+            capo_braket.types.script_mode_config._deserialize_json(
                 data["scriptModeConfig"]
             )
         )
     if data.get("containerImage") is not None:
         import capo_braket.types.container_image
 
-        out["container_image"] = capo_braket.types.container_image.deserialize_json(
+        out["container_image"] = capo_braket.types.container_image._deserialize_json(
             data["containerImage"]
         )
     return out

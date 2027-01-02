@@ -21,13 +21,13 @@ class DescribeAgentsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeAgentsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeAgentsResponse:
     out: DescribeAgentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentsInfo") is not None:
         import capo_application_discovery_service.types.agents_info
 
         out["agents_info"] = (
-            capo_application_discovery_service.types.agents_info.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.agents_info._deserialize_aws_json_1_1(
                 data["agentsInfo"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAgentsResponse:
     return out
 
 
-def redact_sensitive(value: DescribeAgentsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeAgentsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "agents_info" in value:
         import capo_application_discovery_service.types.agents_info
 
         out["agents_info"] = (
-            capo_application_discovery_service.types.agents_info.redact_sensitive(
+            capo_application_discovery_service.types.agents_info._redact_sensitive(
                 value["agents_info"]
             )
         )

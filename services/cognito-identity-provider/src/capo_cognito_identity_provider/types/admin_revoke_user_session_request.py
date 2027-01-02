@@ -27,7 +27,7 @@ class AdminRevokeUserSessionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdminRevokeUserSessionRequest) -> dict:
+def _serialize_aws_json_1_1(value: AdminRevokeUserSessionRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     out["Username"] = value["username"]
@@ -36,14 +36,14 @@ def serialize_aws_json_1_1(value: AdminRevokeUserSessionRequest) -> dict:
         import capo_cognito_identity_provider.types.revoke_associated_sessions_type
 
         out["RevokeAssociatedSessions"] = (
-            capo_cognito_identity_provider.types.revoke_associated_sessions_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.revoke_associated_sessions_type._serialize_aws_json_1_1(
                 value["revoke_associated_sessions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AdminRevokeUserSessionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AdminRevokeUserSessionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:
         out["username"] = "*** Sensitive Data Redacted ***"

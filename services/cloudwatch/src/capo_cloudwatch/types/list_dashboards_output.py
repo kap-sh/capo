@@ -21,13 +21,13 @@ class ListDashboardsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListDashboardsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListDashboardsOutput:
     out: ListDashboardsOutput = {}  # type: ignore[typeddict-item]
     if data.get("DashboardEntries") is not None:
         import capo_cloudwatch.types.dashboard_entries
 
         out["dashboard_entries"] = (
-            capo_cloudwatch.types.dashboard_entries.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.dashboard_entries._deserialize_aws_json_1_0(
                 data["DashboardEntries"]
             )
         )
@@ -37,14 +37,14 @@ def deserialize_aws_json_1_0(data: dict) -> ListDashboardsOutput:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListDashboardsOutput:
+def _deserialize_query(el: Element) -> ListDashboardsOutput:
     out: ListDashboardsOutput = {}  # type: ignore[typeddict-item]
     child_dashboard_entries = el.find("DashboardEntries")
     if child_dashboard_entries is not None:
         import capo_cloudwatch.types.dashboard_entries
 
         out["dashboard_entries"] = (
-            capo_cloudwatch.types.dashboard_entries.deserialize_query(
+            capo_cloudwatch.types.dashboard_entries._deserialize_query(
                 child_dashboard_entries
             )
         )
@@ -55,13 +55,13 @@ def deserialize_query(el: Element) -> ListDashboardsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListDashboardsOutput:
+def _deserialize_cbor(data: dict) -> ListDashboardsOutput:
     out: ListDashboardsOutput = {}  # type: ignore[typeddict-item]
     if data.get("DashboardEntries") is not None:
         import capo_cloudwatch.types.dashboard_entries
 
         out["dashboard_entries"] = (
-            capo_cloudwatch.types.dashboard_entries.deserialize_cbor(
+            capo_cloudwatch.types.dashboard_entries._deserialize_cbor(
                 data["DashboardEntries"]
             )
         )

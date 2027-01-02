@@ -77,9 +77,9 @@ class Listing:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_listing_output
 
-            return capo_datazone.types.get_listing_output.redact_sensitive(output)
+            return capo_datazone.types.get_listing_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetListing", redact_output=_redact_output),
         )
@@ -136,7 +136,7 @@ class Listing:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteListing")
         )
         input_: capo_datazone.types.delete_listing_input.DeleteListingInput = {
@@ -202,9 +202,9 @@ class AsyncListing:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_listing_output
 
-            return capo_datazone.types.get_listing_output.redact_sensitive(output)
+            return capo_datazone.types.get_listing_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetListing", redact_output=_redact_output),
         )
@@ -262,7 +262,7 @@ class AsyncListing:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteListing")
         )
         input_: capo_datazone.types.delete_listing_input.DeleteListingInput = {

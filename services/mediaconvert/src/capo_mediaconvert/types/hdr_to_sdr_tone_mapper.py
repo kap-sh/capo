@@ -10,9 +10,9 @@ HDRToSDRToneMapper: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HDRToSDRToneMapper) -> str:
+def _serialize_json(value: HDRToSDRToneMapper) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HDRToSDRToneMapper:
+def _deserialize_json(data: str) -> HDRToSDRToneMapper:
     return cast(HDRToSDRToneMapper, data)

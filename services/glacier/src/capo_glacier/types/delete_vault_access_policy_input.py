@@ -16,6 +16,6 @@ class DeleteVaultAccessPolicyInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteVaultAccessPolicyInput) -> dict:
+def _serialize_json(value: DeleteVaultAccessPolicyInput) -> dict:
     out: dict = {}
     return out

@@ -37,7 +37,7 @@ class ListEngagementResourceAssociationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListEngagementResourceAssociationsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListEngagementResourceAssociationsRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     if "max_results" in value:
@@ -50,7 +50,7 @@ def serialize_aws_json_1_0(value: ListEngagementResourceAssociationsRequest) -> 
         import capo_partnercentral_selling.types.resource_type
 
         out["ResourceType"] = (
-            capo_partnercentral_selling.types.resource_type.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.resource_type._serialize_aws_json_1_0(
                 value["resource_type"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_0(value: ListEngagementResourceAssociationsRequest) -> 
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: ListEngagementResourceAssociationsRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

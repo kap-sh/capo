@@ -29,7 +29,7 @@ class StartParticipantReplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartParticipantReplicationRequest) -> dict:
+def _serialize_json(value: StartParticipantReplicationRequest) -> dict:
     out: dict = {}
     out["sourceStageArn"] = value["source_stage_arn"]
     out["destinationStageArn"] = value["destination_stage_arn"]
@@ -40,7 +40,7 @@ def serialize_json(value: StartParticipantReplicationRequest) -> dict:
         import capo_ivs_realtime.types.participant_attributes
 
         out["attributes"] = (
-            capo_ivs_realtime.types.participant_attributes.serialize_json(
+            capo_ivs_realtime.types.participant_attributes._serialize_json(
                 value["attributes"]
             )
         )

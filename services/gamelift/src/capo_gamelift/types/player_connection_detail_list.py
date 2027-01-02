@@ -11,7 +11,7 @@ PlayerConnectionDetailList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PlayerConnectionDetailList:
+def _deserialize_aws_json_1_1(data: list) -> PlayerConnectionDetailList:
     import capo_gamelift.types.player_connection_detail
 
     out: PlayerConnectionDetailList = []
@@ -19,27 +19,27 @@ def deserialize_aws_json_1_1(data: list) -> PlayerConnectionDetailList:
         if item is None:
             continue
         out.append(
-            capo_gamelift.types.player_connection_detail.deserialize_aws_json_1_1(item)
+            capo_gamelift.types.player_connection_detail._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> PlayerConnectionDetailList:
+def _deserialize_cbor(data: list) -> PlayerConnectionDetailList:
     import capo_gamelift.types.player_connection_detail
 
     out: PlayerConnectionDetailList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_gamelift.types.player_connection_detail.deserialize_cbor(item))
+        out.append(capo_gamelift.types.player_connection_detail._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: PlayerConnectionDetailList) -> list[Any]:
+def _redact_sensitive(value: PlayerConnectionDetailList) -> list[Any]:
     import capo_gamelift.types.player_connection_detail
 
     return [
-        capo_gamelift.types.player_connection_detail.redact_sensitive(item)
+        capo_gamelift.types.player_connection_detail._redact_sensitive(item)
         for item in value
     ]

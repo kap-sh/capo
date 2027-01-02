@@ -19,7 +19,7 @@ class VisibilityConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VisibilityConfig) -> dict:
+def _serialize_aws_json_1_1(value: VisibilityConfig) -> dict:
     out: dict = {}
     out["SampledRequestsEnabled"] = value.get("sampled_requests_enabled", False)
     out["CloudWatchMetricsEnabled"] = value.get("cloud_watch_metrics_enabled", False)
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: VisibilityConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> VisibilityConfig:
+def _deserialize_aws_json_1_1(data: dict) -> VisibilityConfig:
     out: VisibilityConfig = {}  # type: ignore[typeddict-item]
     if data.get("SampledRequestsEnabled") is not None:
         out["sampled_requests_enabled"] = data["SampledRequestsEnabled"]

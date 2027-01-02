@@ -23,7 +23,9 @@ class DescribeBudgetNotificationsForAccountRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeBudgetNotificationsForAccountRequest) -> dict:
+def _serialize_aws_json_1_1(
+    value: DescribeBudgetNotificationsForAccountRequest,
+) -> dict:
     out: dict = {}
     out["AccountId"] = value["account_id"]
     if "max_results" in value:
@@ -33,7 +35,7 @@ def serialize_aws_json_1_1(value: DescribeBudgetNotificationsForAccountRequest) 
     if "metrics" in value:
         import capo_budgets.types.metrics_filter
 
-        out["Metrics"] = capo_budgets.types.metrics_filter.serialize_aws_json_1_1(
+        out["Metrics"] = capo_budgets.types.metrics_filter._serialize_aws_json_1_1(
             value["metrics"]
         )
     return out

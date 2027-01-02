@@ -21,13 +21,13 @@ class MonitoringConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonitoringConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: MonitoringConfiguration) -> dict:
     out: dict = {}
     if "cloud_watch_log_configuration" in value:
         import capo_emr.types.cloud_watch_log_configuration
 
         out["CloudWatchLogConfiguration"] = (
-            capo_emr.types.cloud_watch_log_configuration.serialize_aws_json_1_1(
+            capo_emr.types.cloud_watch_log_configuration._serialize_aws_json_1_1(
                 value["cloud_watch_log_configuration"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: MonitoringConfiguration) -> dict:
         import capo_emr.types.s3_logging_configuration
 
         out["S3LoggingConfiguration"] = (
-            capo_emr.types.s3_logging_configuration.serialize_aws_json_1_1(
+            capo_emr.types.s3_logging_configuration._serialize_aws_json_1_1(
                 value["s3_logging_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MonitoringConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> MonitoringConfiguration:
     out: MonitoringConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CloudWatchLogConfiguration") is not None:
         import capo_emr.types.cloud_watch_log_configuration
 
         out["cloud_watch_log_configuration"] = (
-            capo_emr.types.cloud_watch_log_configuration.deserialize_aws_json_1_1(
+            capo_emr.types.cloud_watch_log_configuration._deserialize_aws_json_1_1(
                 data["CloudWatchLogConfiguration"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> MonitoringConfiguration:
         import capo_emr.types.s3_logging_configuration
 
         out["s3_logging_configuration"] = (
-            capo_emr.types.s3_logging_configuration.deserialize_aws_json_1_1(
+            capo_emr.types.s3_logging_configuration._deserialize_aws_json_1_1(
                 data["S3LoggingConfiguration"]
             )
         )

@@ -18,21 +18,21 @@ class ApplicationPolicies(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationPolicies) -> dict:
+def _serialize_json(value: ApplicationPolicies) -> dict:
     out: dict = {}
     if "critical" in value:
         out["Critical"] = value["critical"]
     import capo_pca_connector_ad.types.application_policy_list
 
     out["Policies"] = (
-        capo_pca_connector_ad.types.application_policy_list.serialize_json(
+        capo_pca_connector_ad.types.application_policy_list._serialize_json(
             value["policies"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ApplicationPolicies:
+def _deserialize_json(data: dict) -> ApplicationPolicies:
     out: ApplicationPolicies = {}  # type: ignore[typeddict-item]
     if data.get("Critical") is not None:
         out["critical"] = data["Critical"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> ApplicationPolicies:
         import capo_pca_connector_ad.types.application_policy_list
 
         out["policies"] = (
-            capo_pca_connector_ad.types.application_policy_list.deserialize_json(
+            capo_pca_connector_ad.types.application_policy_list._deserialize_json(
                 data["Policies"]
             )
         )

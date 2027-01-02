@@ -17,14 +17,16 @@ class InventoryResultEntity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InventoryResultEntity:
+def _deserialize_aws_json_1_1(data: dict) -> InventoryResultEntity:
     out: InventoryResultEntity = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
     if data.get("Data") is not None:
         import capo_ssm.types.inventory_result_item_map
 
-        out["data"] = capo_ssm.types.inventory_result_item_map.deserialize_aws_json_1_1(
-            data["Data"]
+        out["data"] = (
+            capo_ssm.types.inventory_result_item_map._deserialize_aws_json_1_1(
+                data["Data"]
+            )
         )
     return out

@@ -24,7 +24,7 @@ class ServiceQuotaExceededException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ServiceQuotaExceededException_:
+def _deserialize_aws_json_1_0(data: dict) -> ServiceQuotaExceededException_:
     out: ServiceQuotaExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServiceQuotaExceededException_:
         import capo_verifiedpermissions.types.resource_type
 
         out["resource_type"] = (
-            capo_verifiedpermissions.types.resource_type.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.resource_type._deserialize_aws_json_1_0(
                 data["resourceType"]
             )
         )
@@ -76,7 +76,7 @@ class ServiceQuotaExceededException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_0(
+    def _from_aws_json_1_0(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ServiceQuotaExceededException":
-        return cls(deserialize_aws_json_1_0(data), message, response=response)
+        return cls(_deserialize_aws_json_1_0(data), message, response=response)

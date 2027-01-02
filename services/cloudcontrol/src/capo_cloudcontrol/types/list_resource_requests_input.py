@@ -22,7 +22,7 @@ class ListResourceRequestsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListResourceRequestsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListResourceRequestsInput) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_0(value: ListResourceRequestsInput) -> dict:
         import capo_cloudcontrol.types.resource_request_status_filter
 
         out["ResourceRequestStatusFilter"] = (
-            capo_cloudcontrol.types.resource_request_status_filter.serialize_aws_json_1_0(
+            capo_cloudcontrol.types.resource_request_status_filter._serialize_aws_json_1_0(
                 value["resource_request_status_filter"]
             )
         )

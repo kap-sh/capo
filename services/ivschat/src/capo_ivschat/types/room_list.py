@@ -9,12 +9,12 @@ RoomList: TypeAlias = list["capo_ivschat.types.room_summary.RoomSummary"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RoomList:
+def _deserialize_json(data: list) -> RoomList:
     import capo_ivschat.types.room_summary
 
     out: RoomList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ivschat.types.room_summary.deserialize_json(item))
+        out.append(capo_ivschat.types.room_summary._deserialize_json(item))
     return out

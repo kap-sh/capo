@@ -33,19 +33,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ApprovalRuleTemplateDoesNotExistException":
-            raise capo_codecommit.errors.approval_rule_template_does_not_exist_exception.ApprovalRuleTemplateDoesNotExistException.from_aws_json_1_1(
+            raise capo_codecommit.errors.approval_rule_template_does_not_exist_exception.ApprovalRuleTemplateDoesNotExistException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ApprovalRuleTemplateNameRequiredException":
-            raise capo_codecommit.errors.approval_rule_template_name_required_exception.ApprovalRuleTemplateNameRequiredException.from_aws_json_1_1(
+            raise capo_codecommit.errors.approval_rule_template_name_required_exception.ApprovalRuleTemplateNameRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidApprovalRuleTemplateDescriptionException":
-            raise capo_codecommit.errors.invalid_approval_rule_template_description_exception.InvalidApprovalRuleTemplateDescriptionException.from_aws_json_1_1(
+            raise capo_codecommit.errors.invalid_approval_rule_template_description_exception.InvalidApprovalRuleTemplateDescriptionException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidApprovalRuleTemplateNameException":
-            raise capo_codecommit.errors.invalid_approval_rule_template_name_exception.InvalidApprovalRuleTemplateNameException.from_aws_json_1_1(
+            raise capo_codecommit.errors.invalid_approval_rule_template_name_exception.InvalidApprovalRuleTemplateNameException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -55,7 +55,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_codecommit.types.update_approval_rule_template_description_output.UpdateApprovalRuleTemplateDescriptionOutput:
-    out: capo_codecommit.types.update_approval_rule_template_description_output.UpdateApprovalRuleTemplateDescriptionOutput = capo_codecommit.types.update_approval_rule_template_description_output.deserialize_aws_json_1_1(
+    out: capo_codecommit.types.update_approval_rule_template_description_output.UpdateApprovalRuleTemplateDescriptionOutput = capo_codecommit.types.update_approval_rule_template_description_output._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -64,7 +64,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codecommit.types.update_approval_rule_template_description_output.UpdateApprovalRuleTemplateDescriptionOutput:
-    out: capo_codecommit.types.update_approval_rule_template_description_output.UpdateApprovalRuleTemplateDescriptionOutput = capo_codecommit.types.update_approval_rule_template_description_output.deserialize_aws_json_1_1(
+    out: capo_codecommit.types.update_approval_rule_template_description_output.UpdateApprovalRuleTemplateDescriptionOutput = capo_codecommit.types.update_approval_rule_template_description_output._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -117,7 +117,7 @@ def build_request(
         "CodeCommit_20150413.UpdateApprovalRuleTemplateDescription"
     )
     body: bytes | None = json.dumps(
-        capo_codecommit.types.update_approval_rule_template_description_input.serialize_aws_json_1_1(
+        capo_codecommit.types.update_approval_rule_template_description_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

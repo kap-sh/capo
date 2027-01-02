@@ -9,18 +9,18 @@ Apps: TypeAlias = list["capo_amplify.types.app.App"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Apps:
+def _deserialize_json(data: list) -> Apps:
     import capo_amplify.types.app
 
     out: Apps = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_amplify.types.app.deserialize_json(item))
+        out.append(capo_amplify.types.app._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: Apps) -> list[Any]:
+def _redact_sensitive(value: Apps) -> list[Any]:
     import capo_amplify.types.app
 
-    return [capo_amplify.types.app.redact_sensitive(item) for item in value]
+    return [capo_amplify.types.app._redact_sensitive(item) for item in value]

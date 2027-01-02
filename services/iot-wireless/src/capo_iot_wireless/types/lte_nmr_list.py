@@ -9,10 +9,10 @@ LteNmrList: TypeAlias = list["capo_iot_wireless.types.lte_nmr_obj.LteNmrObj"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LteNmrList) -> list:
+def _serialize_json(value: LteNmrList) -> list:
     import capo_iot_wireless.types.lte_nmr_obj
 
     out: list = []
     for item in value:
-        out.append(capo_iot_wireless.types.lte_nmr_obj.serialize_json(item))
+        out.append(capo_iot_wireless.types.lte_nmr_obj._serialize_json(item))
     return out

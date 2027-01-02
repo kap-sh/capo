@@ -34,18 +34,18 @@ class ConsolidatedReportMetric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConsolidatedReportMetric:
+def _deserialize_json(data: dict) -> ConsolidatedReportMetric:
     out: ConsolidatedReportMetric = {}  # type: ignore[typeddict-item]
     if data.get("MetricType") is not None:
         import capo_wellarchitected.types.metric_type
 
-        out["metric_type"] = capo_wellarchitected.types.metric_type.deserialize_json(
+        out["metric_type"] = capo_wellarchitected.types.metric_type._deserialize_json(
             data["MetricType"]
         )
     if data.get("RiskCounts") is not None:
         import capo_wellarchitected.types.risk_counts
 
-        out["risk_counts"] = capo_wellarchitected.types.risk_counts.deserialize_json(
+        out["risk_counts"] = capo_wellarchitected.types.risk_counts._deserialize_json(
             data["RiskCounts"]
         )
     if data.get("WorkloadId") is not None:
@@ -58,14 +58,14 @@ def deserialize_json(data: dict) -> ConsolidatedReportMetric:
         import capo_wellarchitected.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_wellarchitected.types._prelude.timestamp.deserialize_json(
+            capo_wellarchitected.types._prelude.timestamp._deserialize_json(
                 data["UpdatedAt"]
             )
         )
     if data.get("Lenses") is not None:
         import capo_wellarchitected.types.lens_metrics
 
-        out["lenses"] = capo_wellarchitected.types.lens_metrics.deserialize_json(
+        out["lenses"] = capo_wellarchitected.types.lens_metrics._deserialize_json(
             data["Lenses"]
         )
     if data.get("LensesAppliedCount") is not None:

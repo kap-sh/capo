@@ -23,7 +23,7 @@ DiffieHellmanDerivationData: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DiffieHellmanDerivationData) -> dict:
+def _serialize_aws_json_1_0(value: DiffieHellmanDerivationData) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DiffieHellmanDerivationData: cannot serialize unknown variant {value['$unknown']['name']!r}"

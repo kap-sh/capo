@@ -40,7 +40,7 @@ class NetworkMigrationMappingJobDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkMigrationMappingJobDetails:
+def _deserialize_json(data: dict) -> NetworkMigrationMappingJobDetails:
     out: NetworkMigrationMappingJobDetails = {}  # type: ignore[typeddict-item]
     if data.get("jobID") is not None:
         out["job_id"] = data["jobID"]
@@ -51,13 +51,13 @@ def deserialize_json(data: dict) -> NetworkMigrationMappingJobDetails:
     if data.get("createdAt") is not None:
         import capo_mgn.types._prelude.timestamp
 
-        out["created_at"] = capo_mgn.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_mgn.types._prelude.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("endedAt") is not None:
         import capo_mgn.types._prelude.timestamp
 
-        out["ended_at"] = capo_mgn.types._prelude.timestamp.deserialize_json(
+        out["ended_at"] = capo_mgn.types._prelude.timestamp._deserialize_json(
             data["endedAt"]
         )
     if data.get("status") is not None:

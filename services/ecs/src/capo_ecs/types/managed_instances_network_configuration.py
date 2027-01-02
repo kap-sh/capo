@@ -16,35 +16,35 @@ class ManagedInstancesNetworkConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedInstancesNetworkConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ManagedInstancesNetworkConfiguration) -> dict:
     out: dict = {}
     if "subnets" in value:
         import capo_ecs.types.string_list
 
-        out["subnets"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
+        out["subnets"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
             value["subnets"]
         )
     if "security_groups" in value:
         import capo_ecs.types.string_list
 
-        out["securityGroups"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
+        out["securityGroups"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
             value["security_groups"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ManagedInstancesNetworkConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ManagedInstancesNetworkConfiguration:
     out: ManagedInstancesNetworkConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("subnets") is not None:
         import capo_ecs.types.string_list
 
-        out["subnets"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
+        out["subnets"] = capo_ecs.types.string_list._deserialize_aws_json_1_1(
             data["subnets"]
         )
     if data.get("securityGroups") is not None:
         import capo_ecs.types.string_list
 
-        out["security_groups"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
+        out["security_groups"] = capo_ecs.types.string_list._deserialize_aws_json_1_1(
             data["securityGroups"]
         )
     return out

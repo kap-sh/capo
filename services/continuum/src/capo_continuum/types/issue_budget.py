@@ -14,13 +14,13 @@ class IssueBudget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IssueBudget) -> dict:
+def _serialize_json(value: IssueBudget) -> dict:
     out: dict = {}
     out["maxIssuesPerScan"] = value["max_issues_per_scan"]
     return out
 
 
-def deserialize_json(data: dict) -> IssueBudget:
+def _deserialize_json(data: dict) -> IssueBudget:
     out: IssueBudget = {}  # type: ignore[typeddict-item]
     if data.get("maxIssuesPerScan") is not None:
         out["max_issues_per_scan"] = data["maxIssuesPerScan"]

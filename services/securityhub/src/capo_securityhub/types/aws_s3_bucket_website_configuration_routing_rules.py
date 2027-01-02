@@ -11,20 +11,20 @@ AwsS3BucketWebsiteConfigurationRoutingRules: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsS3BucketWebsiteConfigurationRoutingRules) -> list:
+def _serialize_json(value: AwsS3BucketWebsiteConfigurationRoutingRules) -> list:
     import capo_securityhub.types.aws_s3_bucket_website_configuration_routing_rule
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_s3_bucket_website_configuration_routing_rule.serialize_json(
+            capo_securityhub.types.aws_s3_bucket_website_configuration_routing_rule._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsS3BucketWebsiteConfigurationRoutingRules:
+def _deserialize_json(data: list) -> AwsS3BucketWebsiteConfigurationRoutingRules:
     import capo_securityhub.types.aws_s3_bucket_website_configuration_routing_rule
 
     out: AwsS3BucketWebsiteConfigurationRoutingRules = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsS3BucketWebsiteConfigurationRoutingRules:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_s3_bucket_website_configuration_routing_rule.deserialize_json(
+            capo_securityhub.types.aws_s3_bucket_website_configuration_routing_rule._deserialize_json(
                 item
             )
         )

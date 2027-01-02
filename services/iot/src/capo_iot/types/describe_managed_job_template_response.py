@@ -38,7 +38,7 @@ class DescribeManagedJobTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeManagedJobTemplateResponse:
+def _deserialize_json(data: dict) -> DescribeManagedJobTemplateResponse:
     out: DescribeManagedJobTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("templateName") is not None:
         out["template_name"] = data["templateName"]
@@ -51,14 +51,14 @@ def deserialize_json(data: dict) -> DescribeManagedJobTemplateResponse:
     if data.get("environments") is not None:
         import capo_iot.types.environments
 
-        out["environments"] = capo_iot.types.environments.deserialize_json(
+        out["environments"] = capo_iot.types.environments._deserialize_json(
             data["environments"]
         )
     if data.get("documentParameters") is not None:
         import capo_iot.types.document_parameters
 
         out["document_parameters"] = (
-            capo_iot.types.document_parameters.deserialize_json(
+            capo_iot.types.document_parameters._deserialize_json(
                 data["documentParameters"]
             )
         )

@@ -6,9 +6,9 @@ DependencyType: TypeAlias = Literal["LambdaLayer",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DependencyType) -> str:
+def _serialize_json(value: DependencyType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DependencyType:
+def _deserialize_json(data: str) -> DependencyType:
     return cast(DependencyType, data)

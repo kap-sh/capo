@@ -21,7 +21,7 @@ SchedulingMaxPriorityOverride: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchedulingMaxPriorityOverride) -> dict:
+def _serialize_json(value: SchedulingMaxPriorityOverride) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SchedulingMaxPriorityOverride: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: SchedulingMaxPriorityOverride) -> dict:
         import capo_deadline.types.scheduling_max_priority_override_always_schedule_first
 
         return {
-            "alwaysScheduleFirst": capo_deadline.types.scheduling_max_priority_override_always_schedule_first.serialize_json(
+            "alwaysScheduleFirst": capo_deadline.types.scheduling_max_priority_override_always_schedule_first._serialize_json(
                 value["alwaysScheduleFirst"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: SchedulingMaxPriorityOverride) -> dict:
         raise SerializationError("SchedulingMaxPriorityOverride: no variant present")
 
 
-def deserialize_json(data: dict) -> SchedulingMaxPriorityOverride:
+def _deserialize_json(data: dict) -> SchedulingMaxPriorityOverride:
     if data.get("alwaysScheduleFirst") is not None:
         import capo_deadline.types.scheduling_max_priority_override_always_schedule_first
 
         return {
-            "alwaysScheduleFirst": capo_deadline.types.scheduling_max_priority_override_always_schedule_first.deserialize_json(
+            "alwaysScheduleFirst": capo_deadline.types.scheduling_max_priority_override_always_schedule_first._deserialize_json(
                 data["alwaysScheduleFirst"]
             )
         }

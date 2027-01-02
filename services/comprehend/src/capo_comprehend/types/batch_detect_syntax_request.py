@@ -19,19 +19,19 @@ class BatchDetectSyntaxRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchDetectSyntaxRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchDetectSyntaxRequest) -> dict:
     out: dict = {}
     import capo_comprehend.types.customer_input_string_list
 
     out["TextList"] = (
-        capo_comprehend.types.customer_input_string_list.serialize_aws_json_1_1(
+        capo_comprehend.types.customer_input_string_list._serialize_aws_json_1_1(
             value["text_list"]
         )
     )
     import capo_comprehend.types.syntax_language_code
 
     out["LanguageCode"] = (
-        capo_comprehend.types.syntax_language_code.serialize_aws_json_1_1(
+        capo_comprehend.types.syntax_language_code._serialize_aws_json_1_1(
             value["language_code"]
         )
     )
@@ -39,22 +39,22 @@ def serialize_aws_json_1_1(value: BatchDetectSyntaxRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchDetectSyntaxRequest) -> dict:
+def _serialize_cbor(value: BatchDetectSyntaxRequest) -> dict:
     out: dict = {}
     import capo_comprehend.types.customer_input_string_list
 
-    out["TextList"] = capo_comprehend.types.customer_input_string_list.serialize_cbor(
+    out["TextList"] = capo_comprehend.types.customer_input_string_list._serialize_cbor(
         value["text_list"]
     )
     import capo_comprehend.types.syntax_language_code
 
-    out["LanguageCode"] = capo_comprehend.types.syntax_language_code.serialize_cbor(
+    out["LanguageCode"] = capo_comprehend.types.syntax_language_code._serialize_cbor(
         value["language_code"]
     )
     return out
 
 
-def redact_sensitive(value: BatchDetectSyntaxRequest) -> dict[str, Any]:
+def _redact_sensitive(value: BatchDetectSyntaxRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text_list" in value:
         out["text_list"] = "*** Sensitive Data Redacted ***"

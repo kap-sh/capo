@@ -19,7 +19,7 @@ class HttpRouteHeader(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpRouteHeader) -> dict:
+def _serialize_json(value: HttpRouteHeader) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "invert" in value:
@@ -27,13 +27,13 @@ def serialize_json(value: HttpRouteHeader) -> dict:
     if "match" in value:
         import capo_app_mesh.types.header_match_method
 
-        out["match"] = capo_app_mesh.types.header_match_method.serialize_json(
+        out["match"] = capo_app_mesh.types.header_match_method._serialize_json(
             value["match"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> HttpRouteHeader:
+def _deserialize_json(data: dict) -> HttpRouteHeader:
     out: HttpRouteHeader = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> HttpRouteHeader:
     if data.get("match") is not None:
         import capo_app_mesh.types.header_match_method
 
-        out["match"] = capo_app_mesh.types.header_match_method.deserialize_json(
+        out["match"] = capo_app_mesh.types.header_match_method._deserialize_json(
             data["match"]
         )
     return out

@@ -14,13 +14,13 @@ class EntityRecognizerEntityList(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntityRecognizerEntityList) -> dict:
+def _serialize_aws_json_1_1(value: EntityRecognizerEntityList) -> dict:
     out: dict = {}
     out["S3Uri"] = value["s3_uri"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerEntityList:
+def _deserialize_aws_json_1_1(data: dict) -> EntityRecognizerEntityList:
     out: EntityRecognizerEntityList = {}  # type: ignore[typeddict-item]
     if data.get("S3Uri") is not None:
         out["s3_uri"] = data["S3Uri"]
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerEntityList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EntityRecognizerEntityList) -> dict:
+def _serialize_cbor(value: EntityRecognizerEntityList) -> dict:
     out: dict = {}
     out["S3Uri"] = value["s3_uri"]
     return out
 
 
-def deserialize_cbor(data: dict) -> EntityRecognizerEntityList:
+def _deserialize_cbor(data: dict) -> EntityRecognizerEntityList:
     out: EntityRecognizerEntityList = {}  # type: ignore[typeddict-item]
     if data.get("S3Uri") is not None:
         out["s3_uri"] = data["S3Uri"]

@@ -12,9 +12,9 @@ BeaconEventType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BeaconEventType) -> str:
+def _serialize_json(value: BeaconEventType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BeaconEventType:
+def _deserialize_json(data: str) -> BeaconEventType:
     return cast(BeaconEventType, data)

@@ -30,7 +30,7 @@ UpdateReplicationSetAction: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateReplicationSetAction) -> dict:
+def _serialize_json(value: UpdateReplicationSetAction) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"UpdateReplicationSetAction: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: UpdateReplicationSetAction) -> dict:
         import capo_ssm_incidents.types.add_region_action
 
         return {
-            "addRegionAction": capo_ssm_incidents.types.add_region_action.serialize_json(
+            "addRegionAction": capo_ssm_incidents.types.add_region_action._serialize_json(
                 value["addRegionAction"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_json(value: UpdateReplicationSetAction) -> dict:
         import capo_ssm_incidents.types.delete_region_action
 
         return {
-            "deleteRegionAction": capo_ssm_incidents.types.delete_region_action.serialize_json(
+            "deleteRegionAction": capo_ssm_incidents.types.delete_region_action._serialize_json(
                 value["deleteRegionAction"]
             )
         }

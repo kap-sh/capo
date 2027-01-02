@@ -16,10 +16,10 @@ class PermissionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PermissionInput) -> dict:
+def _serialize_json(value: PermissionInput) -> dict:
     out: dict = {}
     import capo_qapps.types.action
 
-    out["action"] = capo_qapps.types.action.serialize_json(value["action"])
+    out["action"] = capo_qapps.types.action._serialize_json(value["action"])
     out["principal"] = value["principal"]
     return out

@@ -25,7 +25,7 @@ class MergeMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MergeMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> MergeMetadata:
     out: MergeMetadata = {}  # type: ignore[typeddict-item]
     if data.get("isMerged") is not None:
         out["is_merged"] = data["isMerged"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> MergeMetadata:
         import capo_codecommit.types.merge_option_type_enum
 
         out["merge_option"] = (
-            capo_codecommit.types.merge_option_type_enum.deserialize_aws_json_1_1(
+            capo_codecommit.types.merge_option_type_enum._deserialize_aws_json_1_1(
                 data["mergeOption"]
             )
         )

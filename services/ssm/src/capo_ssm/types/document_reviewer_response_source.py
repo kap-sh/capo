@@ -27,31 +27,31 @@ class DocumentReviewerResponseSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DocumentReviewerResponseSource:
+def _deserialize_aws_json_1_1(data: dict) -> DocumentReviewerResponseSource:
     out: DocumentReviewerResponseSource = {}  # type: ignore[typeddict-item]
     if data.get("CreateTime") is not None:
         import capo_ssm.types.date_time
 
-        out["create_time"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["create_time"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["CreateTime"]
         )
     if data.get("UpdatedTime") is not None:
         import capo_ssm.types.date_time
 
-        out["updated_time"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["updated_time"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["UpdatedTime"]
         )
     if data.get("ReviewStatus") is not None:
         import capo_ssm.types.review_status
 
-        out["review_status"] = capo_ssm.types.review_status.deserialize_aws_json_1_1(
+        out["review_status"] = capo_ssm.types.review_status._deserialize_aws_json_1_1(
             data["ReviewStatus"]
         )
     if data.get("Comment") is not None:
         import capo_ssm.types.document_review_comment_list
 
         out["comment"] = (
-            capo_ssm.types.document_review_comment_list.deserialize_aws_json_1_1(
+            capo_ssm.types.document_review_comment_list._deserialize_aws_json_1_1(
                 data["Comment"]
             )
         )

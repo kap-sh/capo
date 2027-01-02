@@ -34,7 +34,7 @@ class TargetedSentimentMention(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TargetedSentimentMention:
+def _deserialize_aws_json_1_1(data: dict) -> TargetedSentimentMention:
     out: TargetedSentimentMention = {}  # type: ignore[typeddict-item]
     if data.get("Score") is not None:
         out["score"] = float(data["Score"])
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> TargetedSentimentMention:
         import capo_comprehend.types.targeted_sentiment_entity_type
 
         out["type"] = (
-            capo_comprehend.types.targeted_sentiment_entity_type.deserialize_aws_json_1_1(
+            capo_comprehend.types.targeted_sentiment_entity_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> TargetedSentimentMention:
         import capo_comprehend.types.mention_sentiment
 
         out["mention_sentiment"] = (
-            capo_comprehend.types.mention_sentiment.deserialize_aws_json_1_1(
+            capo_comprehend.types.mention_sentiment._deserialize_aws_json_1_1(
                 data["MentionSentiment"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> TargetedSentimentMention:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TargetedSentimentMention:
+def _deserialize_cbor(data: dict) -> TargetedSentimentMention:
     out: TargetedSentimentMention = {}  # type: ignore[typeddict-item]
     if data.get("Score") is not None:
         out["score"] = float(data["Score"])
@@ -78,7 +78,7 @@ def deserialize_cbor(data: dict) -> TargetedSentimentMention:
         import capo_comprehend.types.targeted_sentiment_entity_type
 
         out["type"] = (
-            capo_comprehend.types.targeted_sentiment_entity_type.deserialize_cbor(
+            capo_comprehend.types.targeted_sentiment_entity_type._deserialize_cbor(
                 data["Type"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_cbor(data: dict) -> TargetedSentimentMention:
         import capo_comprehend.types.mention_sentiment
 
         out["mention_sentiment"] = (
-            capo_comprehend.types.mention_sentiment.deserialize_cbor(
+            capo_comprehend.types.mention_sentiment._deserialize_cbor(
                 data["MentionSentiment"]
             )
         )

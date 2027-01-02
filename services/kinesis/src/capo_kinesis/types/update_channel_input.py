@@ -29,14 +29,14 @@ class UpdateChannelInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateChannelInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateChannelInput) -> dict:
     out: dict = {}
     out["ChannelARN"] = value["channel_arn"]
     if "s3_destination_configuration" in value:
         import capo_kinesis.types.s3_destination_update_input
 
         out["S3DestinationConfiguration"] = (
-            capo_kinesis.types.s3_destination_update_input.serialize_aws_json_1_1(
+            capo_kinesis.types.s3_destination_update_input._serialize_aws_json_1_1(
                 value["s3_destination_configuration"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: UpdateChannelInput) -> dict:
         import capo_kinesis.types.s3_tables_destination_update_input
 
         out["S3TablesDestinationConfiguration"] = (
-            capo_kinesis.types.s3_tables_destination_update_input.serialize_aws_json_1_1(
+            capo_kinesis.types.s3_tables_destination_update_input._serialize_aws_json_1_1(
                 value["s3_tables_destination_configuration"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: UpdateChannelInput) -> dict:
         import capo_kinesis.types.channel_logging_update_input
 
         out["LoggingConfiguration"] = (
-            capo_kinesis.types.channel_logging_update_input.serialize_aws_json_1_1(
+            capo_kinesis.types.channel_logging_update_input._serialize_aws_json_1_1(
                 value["logging_configuration"]
             )
         )

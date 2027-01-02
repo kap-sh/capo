@@ -29,7 +29,7 @@ class CreateInterruptibleCapacityReservationAllocationResult(TypedDict, closed=T
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> CreateInterruptibleCapacityReservationAllocationResult:
     out: CreateInterruptibleCapacityReservationAllocationResult = {}  # type: ignore[typeddict-item]
@@ -46,7 +46,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.interruptible_capacity_reservation_allocation_status
 
         out["status"] = (
-            capo_ec2.types.interruptible_capacity_reservation_allocation_status.deserialize_ec2_query(
+            capo_ec2.types.interruptible_capacity_reservation_allocation_status._deserialize_ec2_query(
                 child_status
             )
         )
@@ -55,7 +55,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.interruption_type
 
         out["interruption_type"] = (
-            capo_ec2.types.interruption_type.deserialize_ec2_query(
+            capo_ec2.types.interruption_type._deserialize_ec2_query(
                 child_interruption_type
             )
         )

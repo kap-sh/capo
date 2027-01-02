@@ -34,14 +34,14 @@ class Output(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Output) -> dict:
+def _serialize_aws_json_1_1(value: Output) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "kinesis_streams_output" in value:
         import capo_kinesis_analytics_v2.types.kinesis_streams_output
 
         out["KinesisStreamsOutput"] = (
-            capo_kinesis_analytics_v2.types.kinesis_streams_output.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.kinesis_streams_output._serialize_aws_json_1_1(
                 value["kinesis_streams_output"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: Output) -> dict:
         import capo_kinesis_analytics_v2.types.kinesis_firehose_output
 
         out["KinesisFirehoseOutput"] = (
-            capo_kinesis_analytics_v2.types.kinesis_firehose_output.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.kinesis_firehose_output._serialize_aws_json_1_1(
                 value["kinesis_firehose_output"]
             )
         )
@@ -57,14 +57,14 @@ def serialize_aws_json_1_1(value: Output) -> dict:
         import capo_kinesis_analytics_v2.types.lambda_output
 
         out["LambdaOutput"] = (
-            capo_kinesis_analytics_v2.types.lambda_output.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.lambda_output._serialize_aws_json_1_1(
                 value["lambda_output"]
             )
         )
     import capo_kinesis_analytics_v2.types.destination_schema
 
     out["DestinationSchema"] = (
-        capo_kinesis_analytics_v2.types.destination_schema.serialize_aws_json_1_1(
+        capo_kinesis_analytics_v2.types.destination_schema._serialize_aws_json_1_1(
             value["destination_schema"]
         )
     )

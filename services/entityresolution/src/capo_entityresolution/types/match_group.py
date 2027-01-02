@@ -18,13 +18,13 @@ class MatchGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MatchGroup:
+def _deserialize_json(data: dict) -> MatchGroup:
     out: MatchGroup = {}  # type: ignore[typeddict-item]
     if data.get("records") is not None:
         import capo_entityresolution.types.matched_records_list
 
         out["records"] = (
-            capo_entityresolution.types.matched_records_list.deserialize_json(
+            capo_entityresolution.types.matched_records_list._deserialize_json(
                 data["records"]
             )
         )

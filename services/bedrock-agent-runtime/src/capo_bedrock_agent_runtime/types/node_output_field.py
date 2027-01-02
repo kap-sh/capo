@@ -29,7 +29,7 @@ class NodeOutputField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NodeOutputField:
+def _deserialize_json(data: dict) -> NodeOutputField:
     out: NodeOutputField = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> NodeOutputField:
         import capo_bedrock_agent_runtime.types.node_execution_content
 
         out["content"] = (
-            capo_bedrock_agent_runtime.types.node_execution_content.deserialize_json(
+            capo_bedrock_agent_runtime.types.node_execution_content._deserialize_json(
                 data["content"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> NodeOutputField:
         import capo_bedrock_agent_runtime.types.node_output_next_list
 
         out["next"] = (
-            capo_bedrock_agent_runtime.types.node_output_next_list.deserialize_json(
+            capo_bedrock_agent_runtime.types.node_output_next_list._deserialize_json(
                 data["next"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> NodeOutputField:
         import capo_bedrock_agent_runtime.types.flow_node_io_data_type
 
         out["type"] = (
-            capo_bedrock_agent_runtime.types.flow_node_io_data_type.deserialize_json(
+            capo_bedrock_agent_runtime.types.flow_node_io_data_type._deserialize_json(
                 data["type"]
             )
         )

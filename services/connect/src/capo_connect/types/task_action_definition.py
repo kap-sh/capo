@@ -25,7 +25,7 @@ class TaskActionDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskActionDefinition) -> dict:
+def _serialize_json(value: TaskActionDefinition) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -34,13 +34,13 @@ def serialize_json(value: TaskActionDefinition) -> dict:
     if "references" in value:
         import capo_connect.types.contact_references
 
-        out["References"] = capo_connect.types.contact_references.serialize_json(
+        out["References"] = capo_connect.types.contact_references._serialize_json(
             value["references"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TaskActionDefinition:
+def _deserialize_json(data: dict) -> TaskActionDefinition:
     out: TaskActionDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> TaskActionDefinition:
     if data.get("References") is not None:
         import capo_connect.types.contact_references
 
-        out["references"] = capo_connect.types.contact_references.deserialize_json(
+        out["references"] = capo_connect.types.contact_references._deserialize_json(
             data["References"]
         )
     return out

@@ -16,13 +16,13 @@ class TagListMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TagListMessage:
+def _deserialize_query(el: Element) -> TagListMessage:
     out: TagListMessage = {}  # type: ignore[typeddict-item]
     child_tag_list = el.find("TagList")
     if child_tag_list is not None:
         import capo_elasticache.types.tag_list
 
-        out["tag_list"] = capo_elasticache.types.tag_list.deserialize_query(
+        out["tag_list"] = capo_elasticache.types.tag_list._deserialize_query(
             child_tag_list
         )
     return out

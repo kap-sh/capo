@@ -14,5 +14,5 @@ FetchType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> FetchType:
+def _deserialize_json(data: str) -> FetchType:
     return cast(FetchType, data)

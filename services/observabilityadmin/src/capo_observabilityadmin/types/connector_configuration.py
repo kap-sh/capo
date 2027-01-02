@@ -21,7 +21,7 @@ ConnectorConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorConfiguration) -> dict:
+def _serialize_json(value: ConnectorConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ConnectorConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: ConnectorConfiguration) -> dict:
         import capo_observabilityadmin.types.azure_connector_configuration
 
         return {
-            "Azure": capo_observabilityadmin.types.azure_connector_configuration.serialize_json(
+            "Azure": capo_observabilityadmin.types.azure_connector_configuration._serialize_json(
                 value["Azure"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: ConnectorConfiguration) -> dict:
         raise SerializationError("ConnectorConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> ConnectorConfiguration:
+def _deserialize_json(data: dict) -> ConnectorConfiguration:
     if data.get("Azure") is not None:
         import capo_observabilityadmin.types.azure_connector_configuration
 
         return {
-            "Azure": capo_observabilityadmin.types.azure_connector_configuration.deserialize_json(
+            "Azure": capo_observabilityadmin.types.azure_connector_configuration._deserialize_json(
                 data["Azure"]
             )
         }

@@ -22,13 +22,13 @@ class WorkerConfigurationRevisionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkerConfigurationRevisionSummary:
+def _deserialize_json(data: dict) -> WorkerConfigurationRevisionSummary:
     out: WorkerConfigurationRevisionSummary = {}  # type: ignore[typeddict-item]
     if data.get("creationTime") is not None:
         import capo_kafkaconnect.types.__timestamp_iso8601
 
         out["creation_time"] = (
-            capo_kafkaconnect.types.__timestamp_iso8601.deserialize_json(
+            capo_kafkaconnect.types.__timestamp_iso8601._deserialize_json(
                 data["creationTime"]
             )
         )

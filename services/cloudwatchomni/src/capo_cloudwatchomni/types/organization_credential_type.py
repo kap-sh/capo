@@ -10,5 +10,5 @@ OrganizationCredentialType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OrganizationCredentialType) -> str:
+def _serialize_cbor(value: OrganizationCredentialType) -> str:
     return value

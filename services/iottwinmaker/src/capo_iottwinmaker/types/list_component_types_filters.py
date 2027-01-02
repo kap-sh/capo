@@ -11,12 +11,12 @@ ListComponentTypesFilters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListComponentTypesFilters) -> list:
+def _serialize_json(value: ListComponentTypesFilters) -> list:
     import capo_iottwinmaker.types.list_component_types_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_iottwinmaker.types.list_component_types_filter.serialize_json(item)
+            capo_iottwinmaker.types.list_component_types_filter._serialize_json(item)
         )
     return out

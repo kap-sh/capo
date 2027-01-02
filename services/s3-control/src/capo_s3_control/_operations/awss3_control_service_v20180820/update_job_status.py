@@ -43,23 +43,23 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "BadRequestException":
-            raise capo_s3_control.errors.bad_request_exception.BadRequestException.from_xml(
+            raise capo_s3_control.errors.bad_request_exception.BadRequestException._from_xml(
                 error_el, message, response=response
             )
         case "InternalServiceException":
-            raise capo_s3_control.errors.internal_service_exception.InternalServiceException.from_xml(
+            raise capo_s3_control.errors.internal_service_exception.InternalServiceException._from_xml(
                 error_el, message, response=response
             )
         case "JobStatusException":
-            raise capo_s3_control.errors.job_status_exception.JobStatusException.from_xml(
+            raise capo_s3_control.errors.job_status_exception.JobStatusException._from_xml(
                 error_el, message, response=response
             )
         case "NotFoundException":
-            raise capo_s3_control.errors.not_found_exception.NotFoundException.from_xml(
+            raise capo_s3_control.errors.not_found_exception.NotFoundException._from_xml(
                 error_el, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_s3_control.errors.too_many_requests_exception.TooManyRequestsException.from_xml(
+            raise capo_s3_control.errors.too_many_requests_exception.TooManyRequestsException._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -70,7 +70,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_s3_control.types.update_job_status_result.UpdateJobStatusResult:
     out: capo_s3_control.types.update_job_status_result.UpdateJobStatusResult = (
-        capo_s3_control.types.update_job_status_result.deserialize_xml(
+        capo_s3_control.types.update_job_status_result._deserialize_xml(
             fromstring(response.read())
         )
     )
@@ -81,7 +81,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3_control.types.update_job_status_result.UpdateJobStatusResult:
     out: capo_s3_control.types.update_job_status_result.UpdateJobStatusResult = (
-        capo_s3_control.types.update_job_status_result.deserialize_xml(
+        capo_s3_control.types.update_job_status_result._deserialize_xml(
             fromstring(await response.aread())
         )
     )
@@ -145,7 +145,7 @@ def build_request(
         params.append(
             (
                 "requestedJobStatus",
-                capo_s3_control.types.requested_job_status.to_xml_text(
+                capo_s3_control.types.requested_job_status._to_xml_text(
                     input_["requested_job_status"]
                 ),
             )

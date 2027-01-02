@@ -16,13 +16,13 @@ class GetLoggingOptionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetLoggingOptionsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetLoggingOptionsResponse:
     out: GetLoggingOptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("cloudWatchLogDelivery") is not None:
         import capo_iotfleetwise.types.cloud_watch_log_delivery_options
 
         out["cloud_watch_log_delivery"] = (
-            capo_iotfleetwise.types.cloud_watch_log_delivery_options.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.cloud_watch_log_delivery_options._deserialize_aws_json_1_0(
                 data["cloudWatchLogDelivery"]
             )
         )

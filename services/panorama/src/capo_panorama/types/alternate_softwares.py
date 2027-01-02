@@ -11,7 +11,7 @@ AlternateSoftwares: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AlternateSoftwares:
+def _deserialize_json(data: list) -> AlternateSoftwares:
     import capo_panorama.types.alternate_software_metadata
 
     out: AlternateSoftwares = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AlternateSoftwares:
         if item is None:
             continue
         out.append(
-            capo_panorama.types.alternate_software_metadata.deserialize_json(item)
+            capo_panorama.types.alternate_software_metadata._deserialize_json(item)
         )
     return out

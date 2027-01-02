@@ -30,13 +30,13 @@ class ListInvestigationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInvestigationsRequest) -> dict:
+def _serialize_json(value: ListInvestigationsRequest) -> dict:
     out: dict = {}
     if "filter_criteria" in value:
         import capo_guardduty.types.investigation_filter_criteria
 
         out["filterCriteria"] = (
-            capo_guardduty.types.investigation_filter_criteria.serialize_json(
+            capo_guardduty.types.investigation_filter_criteria._serialize_json(
                 value["filter_criteria"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: ListInvestigationsRequest) -> dict:
         import capo_guardduty.types.investigation_sort_criteria
 
         out["sortCriteria"] = (
-            capo_guardduty.types.investigation_sort_criteria.serialize_json(
+            capo_guardduty.types.investigation_sort_criteria._serialize_json(
                 value["sort_criteria"]
             )
         )

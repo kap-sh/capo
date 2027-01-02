@@ -9,9 +9,9 @@ MySQLAuthenticationMethod: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MySQLAuthenticationMethod) -> str:
+def _serialize_aws_json_1_1(value: MySQLAuthenticationMethod) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> MySQLAuthenticationMethod:
+def _deserialize_aws_json_1_1(data: str) -> MySQLAuthenticationMethod:
     return cast(MySQLAuthenticationMethod, data)

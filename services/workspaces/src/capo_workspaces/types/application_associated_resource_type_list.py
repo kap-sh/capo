@@ -11,13 +11,13 @@ ApplicationAssociatedResourceTypeList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApplicationAssociatedResourceTypeList) -> list:
+def _serialize_aws_json_1_1(value: ApplicationAssociatedResourceTypeList) -> list:
     import capo_workspaces.types.application_associated_resource_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_workspaces.types.application_associated_resource_type.serialize_aws_json_1_1(
+            capo_workspaces.types.application_associated_resource_type._serialize_aws_json_1_1(
                 item
             )
         )
@@ -25,13 +25,13 @@ def serialize_aws_json_1_1(value: ApplicationAssociatedResourceTypeList) -> list
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ApplicationAssociatedResourceTypeList) -> list:
+def _serialize_cbor(value: ApplicationAssociatedResourceTypeList) -> list:
     import capo_workspaces.types.application_associated_resource_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_workspaces.types.application_associated_resource_type.serialize_cbor(
+            capo_workspaces.types.application_associated_resource_type._serialize_cbor(
                 item
             )
         )

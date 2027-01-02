@@ -31,14 +31,14 @@ class ListLabelsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListLabelsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListLabelsRequest) -> dict:
     out: dict = {}
     out["LabelGroupName"] = value["label_group_name"]
     if "interval_start_time" in value:
         import capo_lookoutequipment.types.timestamp
 
         out["IntervalStartTime"] = (
-            capo_lookoutequipment.types.timestamp.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._serialize_aws_json_1_0(
                 value["interval_start_time"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_0(value: ListLabelsRequest) -> dict:
         import capo_lookoutequipment.types.timestamp
 
         out["IntervalEndTime"] = (
-            capo_lookoutequipment.types.timestamp.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._serialize_aws_json_1_0(
                 value["interval_end_time"]
             )
         )

@@ -16,55 +16,57 @@ class ContextualAccentPalette(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContextualAccentPalette) -> dict:
+def _serialize_json(value: ContextualAccentPalette) -> dict:
     out: dict = {}
     if "connection" in value:
         import capo_quicksight.types.palette
 
-        out["Connection"] = capo_quicksight.types.palette.serialize_json(
+        out["Connection"] = capo_quicksight.types.palette._serialize_json(
             value["connection"]
         )
     if "visualization" in value:
         import capo_quicksight.types.palette
 
-        out["Visualization"] = capo_quicksight.types.palette.serialize_json(
+        out["Visualization"] = capo_quicksight.types.palette._serialize_json(
             value["visualization"]
         )
     if "insight" in value:
         import capo_quicksight.types.palette
 
-        out["Insight"] = capo_quicksight.types.palette.serialize_json(value["insight"])
+        out["Insight"] = capo_quicksight.types.palette._serialize_json(value["insight"])
     if "automation" in value:
         import capo_quicksight.types.palette
 
-        out["Automation"] = capo_quicksight.types.palette.serialize_json(
+        out["Automation"] = capo_quicksight.types.palette._serialize_json(
             value["automation"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ContextualAccentPalette:
+def _deserialize_json(data: dict) -> ContextualAccentPalette:
     out: ContextualAccentPalette = {}  # type: ignore[typeddict-item]
     if data.get("Connection") is not None:
         import capo_quicksight.types.palette
 
-        out["connection"] = capo_quicksight.types.palette.deserialize_json(
+        out["connection"] = capo_quicksight.types.palette._deserialize_json(
             data["Connection"]
         )
     if data.get("Visualization") is not None:
         import capo_quicksight.types.palette
 
-        out["visualization"] = capo_quicksight.types.palette.deserialize_json(
+        out["visualization"] = capo_quicksight.types.palette._deserialize_json(
             data["Visualization"]
         )
     if data.get("Insight") is not None:
         import capo_quicksight.types.palette
 
-        out["insight"] = capo_quicksight.types.palette.deserialize_json(data["Insight"])
+        out["insight"] = capo_quicksight.types.palette._deserialize_json(
+            data["Insight"]
+        )
     if data.get("Automation") is not None:
         import capo_quicksight.types.palette
 
-        out["automation"] = capo_quicksight.types.palette.deserialize_json(
+        out["automation"] = capo_quicksight.types.palette._deserialize_json(
             data["Automation"]
         )
     return out

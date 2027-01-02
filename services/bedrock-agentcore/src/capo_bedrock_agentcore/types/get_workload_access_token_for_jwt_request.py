@@ -17,14 +17,14 @@ class GetWorkloadAccessTokenForJWTRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWorkloadAccessTokenForJWTRequest) -> dict:
+def _serialize_json(value: GetWorkloadAccessTokenForJWTRequest) -> dict:
     out: dict = {}
     out["workloadName"] = value["workload_name"]
     out["userToken"] = value["user_token"]
     return out
 
 
-def redact_sensitive(value: GetWorkloadAccessTokenForJWTRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GetWorkloadAccessTokenForJWTRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_token" in value:
         out["user_token"] = "*** Sensitive Data Redacted ***"

@@ -21,13 +21,13 @@ class SpeakerSearchDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SpeakerSearchDetails:
+def _deserialize_json(data: dict) -> SpeakerSearchDetails:
     out: SpeakerSearchDetails = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:
         import capo_chime_sdk_voice.types.speaker_search_result_list
 
         out["results"] = (
-            capo_chime_sdk_voice.types.speaker_search_result_list.deserialize_json(
+            capo_chime_sdk_voice.types.speaker_search_result_list._deserialize_json(
                 data["Results"]
             )
         )

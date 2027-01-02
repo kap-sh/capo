@@ -23,7 +23,7 @@ class Definition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Definition:
+def _deserialize_json(data: dict) -> Definition:
     out: Definition = {}  # type: ignore[typeddict-item]
     if data.get("ModelHandle") is not None:
         out["model_handle"] = data["ModelHandle"]
@@ -32,13 +32,13 @@ def deserialize_json(data: dict) -> Definition:
     if data.get("Checksum") is not None:
         import capo_sagemaker_edge.types.checksum
 
-        out["checksum"] = capo_sagemaker_edge.types.checksum.deserialize_json(
+        out["checksum"] = capo_sagemaker_edge.types.checksum._deserialize_json(
             data["Checksum"]
         )
     if data.get("State") is not None:
         import capo_sagemaker_edge.types.model_state
 
-        out["state"] = capo_sagemaker_edge.types.model_state.deserialize_json(
+        out["state"] = capo_sagemaker_edge.types.model_state._deserialize_json(
             data["State"]
         )
     return out

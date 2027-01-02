@@ -17,12 +17,12 @@ class ListResourceProfileDetectionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListResourceProfileDetectionsResponse:
+def _deserialize_json(data: dict) -> ListResourceProfileDetectionsResponse:
     out: ListResourceProfileDetectionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("detections") is not None:
         import capo_macie2.types.__list_of_detection
 
-        out["detections"] = capo_macie2.types.__list_of_detection.deserialize_json(
+        out["detections"] = capo_macie2.types.__list_of_detection._deserialize_json(
             data["detections"]
         )
     if data.get("nextToken") is not None:

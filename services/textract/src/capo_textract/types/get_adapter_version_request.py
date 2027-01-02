@@ -17,7 +17,7 @@ class GetAdapterVersionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAdapterVersionRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetAdapterVersionRequest) -> dict:
     out: dict = {}
     out["AdapterId"] = value["adapter_id"]
     out["AdapterVersion"] = value["adapter_version"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: GetAdapterVersionRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAdapterVersionRequest) -> dict:
+def _serialize_cbor(value: GetAdapterVersionRequest) -> dict:
     out: dict = {}
     out["AdapterId"] = value["adapter_id"]
     out["AdapterVersion"] = value["adapter_version"]

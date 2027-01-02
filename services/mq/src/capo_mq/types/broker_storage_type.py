@@ -10,9 +10,9 @@ BrokerStorageType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrokerStorageType) -> str:
+def _serialize_json(value: BrokerStorageType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BrokerStorageType:
+def _deserialize_json(data: str) -> BrokerStorageType:
     return cast(BrokerStorageType, data)

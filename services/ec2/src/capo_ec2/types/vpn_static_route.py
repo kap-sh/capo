@@ -22,7 +22,7 @@ class VpnStaticRoute(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VpnStaticRoute:
+def _deserialize_ec2_query(el: Element) -> VpnStaticRoute:
     out: VpnStaticRoute = {}  # type: ignore[typeddict-item]
     child_destination_cidr_block = el.find("destinationCidrBlock")
     if child_destination_cidr_block is not None:
@@ -31,12 +31,12 @@ def deserialize_ec2_query(el: Element) -> VpnStaticRoute:
     if child_source is not None:
         import capo_ec2.types.vpn_static_route_source
 
-        out["source"] = capo_ec2.types.vpn_static_route_source.deserialize_ec2_query(
+        out["source"] = capo_ec2.types.vpn_static_route_source._deserialize_ec2_query(
             child_source
         )
     child_state = el.find("state")
     if child_state is not None:
         import capo_ec2.types.vpn_state
 
-        out["state"] = capo_ec2.types.vpn_state.deserialize_ec2_query(child_state)
+        out["state"] = capo_ec2.types.vpn_state._deserialize_ec2_query(child_state)
     return out

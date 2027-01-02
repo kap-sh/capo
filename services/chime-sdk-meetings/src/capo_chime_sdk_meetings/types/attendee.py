@@ -29,7 +29,7 @@ class Attendee(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Attendee:
+def _deserialize_json(data: dict) -> Attendee:
     out: Attendee = {}  # type: ignore[typeddict-item]
     if data.get("ExternalUserId") is not None:
         out["external_user_id"] = data["ExternalUserId"]
@@ -41,14 +41,14 @@ def deserialize_json(data: dict) -> Attendee:
         import capo_chime_sdk_meetings.types.attendee_capabilities
 
         out["capabilities"] = (
-            capo_chime_sdk_meetings.types.attendee_capabilities.deserialize_json(
+            capo_chime_sdk_meetings.types.attendee_capabilities._deserialize_json(
                 data["Capabilities"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Attendee) -> dict[str, Any]:
+def _redact_sensitive(value: Attendee) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "external_user_id" in value:
         out["external_user_id"] = "*** Sensitive Data Redacted ***"

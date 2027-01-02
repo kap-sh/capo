@@ -18,7 +18,7 @@ class RemoteAgentBearerTokenConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoteAgentBearerTokenConfig) -> dict:
+def _serialize_json(value: RemoteAgentBearerTokenConfig) -> dict:
     out: dict = {}
     out["tokenName"] = value["token_name"]
     out["tokenValue"] = value["token_value"]
@@ -26,7 +26,7 @@ def serialize_json(value: RemoteAgentBearerTokenConfig) -> dict:
     return out
 
 
-def redact_sensitive(value: RemoteAgentBearerTokenConfig) -> dict[str, Any]:
+def _redact_sensitive(value: RemoteAgentBearerTokenConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "token_value" in value:
         out["token_value"] = "*** Sensitive Data Redacted ***"

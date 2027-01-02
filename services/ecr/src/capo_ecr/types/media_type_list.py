@@ -9,5 +9,5 @@ MediaTypeList: TypeAlias = list["capo_ecr.types.media_type.MediaType"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MediaTypeList) -> list:
+def _serialize_aws_json_1_1(value: MediaTypeList) -> list:
     return list(value)

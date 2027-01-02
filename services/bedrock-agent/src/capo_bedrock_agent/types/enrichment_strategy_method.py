@@ -6,9 +6,9 @@ EnrichmentStrategyMethod: TypeAlias = Literal["CHUNK_ENTITY_EXTRACTION",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnrichmentStrategyMethod) -> str:
+def _serialize_json(value: EnrichmentStrategyMethod) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EnrichmentStrategyMethod:
+def _deserialize_json(data: str) -> EnrichmentStrategyMethod:
     return cast(EnrichmentStrategyMethod, data)

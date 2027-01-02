@@ -23,7 +23,7 @@ class RemediationProposalBody(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RemediationProposalBody:
+def _deserialize_json(data: dict) -> RemediationProposalBody:
     out: RemediationProposalBody = {}  # type: ignore[typeddict-item]
     if data.get("patch") is not None:
         out["patch"] = data["patch"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> RemediationProposalBody:
     if data.get("format") is not None:
         import capo_continuum.types.patch_format
 
-        out["format"] = capo_continuum.types.patch_format.deserialize_json(
+        out["format"] = capo_continuum.types.patch_format._deserialize_json(
             data["format"]
         )
     if data.get("filename") is not None:

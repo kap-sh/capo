@@ -95,7 +95,7 @@ class RouteVehicleSpan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteVehicleSpan:
+def _deserialize_json(data: dict) -> RouteVehicleSpan:
     out: RouteVehicleSpan = {}  # type: ignore[typeddict-item]
     if data.get("BestCaseDuration") is not None:
         out["best_case_duration"] = data["BestCaseDuration"]
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> RouteVehicleSpan:
         import capo_geo_routes.types.route_span_car_access_attribute_list
 
         out["car_access"] = (
-            capo_geo_routes.types.route_span_car_access_attribute_list.deserialize_json(
+            capo_geo_routes.types.route_span_car_access_attribute_list._deserialize_json(
                 data["CarAccess"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> RouteVehicleSpan:
         import capo_geo_routes.types.route_span_dynamic_speed_details
 
         out["dynamic_speed"] = (
-            capo_geo_routes.types.route_span_dynamic_speed_details.deserialize_json(
+            capo_geo_routes.types.route_span_dynamic_speed_details._deserialize_json(
                 data["DynamicSpeed"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> RouteVehicleSpan:
     if data.get("Gate") is not None:
         import capo_geo_routes.types.route_span_gate_attribute
 
-        out["gate"] = capo_geo_routes.types.route_span_gate_attribute.deserialize_json(
+        out["gate"] = capo_geo_routes.types.route_span_gate_attribute._deserialize_json(
             data["Gate"]
         )
     if data.get("GeometryOffset") is not None:
@@ -140,26 +140,26 @@ def deserialize_json(data: dict) -> RouteVehicleSpan:
     if data.get("Incidents") is not None:
         import capo_geo_routes.types.index_list
 
-        out["incidents"] = capo_geo_routes.types.index_list.deserialize_json(
+        out["incidents"] = capo_geo_routes.types.index_list._deserialize_json(
             data["Incidents"]
         )
     if data.get("Names") is not None:
         import capo_geo_routes.types.localized_string_list
 
-        out["names"] = capo_geo_routes.types.localized_string_list.deserialize_json(
+        out["names"] = capo_geo_routes.types.localized_string_list._deserialize_json(
             data["Names"]
         )
     if data.get("Notices") is not None:
         import capo_geo_routes.types.index_list
 
-        out["notices"] = capo_geo_routes.types.index_list.deserialize_json(
+        out["notices"] = capo_geo_routes.types.index_list._deserialize_json(
             data["Notices"]
         )
     if data.get("RailwayCrossing") is not None:
         import capo_geo_routes.types.route_span_railway_crossing_attribute
 
         out["railway_crossing"] = (
-            capo_geo_routes.types.route_span_railway_crossing_attribute.deserialize_json(
+            capo_geo_routes.types.route_span_railway_crossing_attribute._deserialize_json(
                 data["RailwayCrossing"]
             )
         )
@@ -169,21 +169,23 @@ def deserialize_json(data: dict) -> RouteVehicleSpan:
         import capo_geo_routes.types.route_span_road_attribute_list
 
         out["road_attributes"] = (
-            capo_geo_routes.types.route_span_road_attribute_list.deserialize_json(
+            capo_geo_routes.types.route_span_road_attribute_list._deserialize_json(
                 data["RoadAttributes"]
             )
         )
     if data.get("RouteNumbers") is not None:
         import capo_geo_routes.types.route_number_list
 
-        out["route_numbers"] = capo_geo_routes.types.route_number_list.deserialize_json(
-            data["RouteNumbers"]
+        out["route_numbers"] = (
+            capo_geo_routes.types.route_number_list._deserialize_json(
+                data["RouteNumbers"]
+            )
         )
     if data.get("ScooterAccess") is not None:
         import capo_geo_routes.types.route_span_scooter_access_attribute_list
 
         out["scooter_access"] = (
-            capo_geo_routes.types.route_span_scooter_access_attribute_list.deserialize_json(
+            capo_geo_routes.types.route_span_scooter_access_attribute_list._deserialize_json(
                 data["ScooterAccess"]
             )
         )
@@ -191,28 +193,28 @@ def deserialize_json(data: dict) -> RouteVehicleSpan:
         import capo_geo_routes.types.route_span_speed_limit_details
 
         out["speed_limit"] = (
-            capo_geo_routes.types.route_span_speed_limit_details.deserialize_json(
+            capo_geo_routes.types.route_span_speed_limit_details._deserialize_json(
                 data["SpeedLimit"]
             )
         )
     if data.get("TollSystems") is not None:
         import capo_geo_routes.types.index_list
 
-        out["toll_systems"] = capo_geo_routes.types.index_list.deserialize_json(
+        out["toll_systems"] = capo_geo_routes.types.index_list._deserialize_json(
             data["TollSystems"]
         )
     if data.get("TruckAccess") is not None:
         import capo_geo_routes.types.route_span_truck_access_attribute_list
 
         out["truck_access"] = (
-            capo_geo_routes.types.route_span_truck_access_attribute_list.deserialize_json(
+            capo_geo_routes.types.route_span_truck_access_attribute_list._deserialize_json(
                 data["TruckAccess"]
             )
         )
     if data.get("TruckRoadTypes") is not None:
         import capo_geo_routes.types.index_list
 
-        out["truck_road_types"] = capo_geo_routes.types.index_list.deserialize_json(
+        out["truck_road_types"] = capo_geo_routes.types.index_list._deserialize_json(
             data["TruckRoadTypes"]
         )
     if data.get("TypicalDuration") is not None:
@@ -222,11 +224,11 @@ def deserialize_json(data: dict) -> RouteVehicleSpan:
     if data.get("Zones") is not None:
         import capo_geo_routes.types.index_list
 
-        out["zones"] = capo_geo_routes.types.index_list.deserialize_json(data["Zones"])
+        out["zones"] = capo_geo_routes.types.index_list._deserialize_json(data["Zones"])
     return out
 
 
-def redact_sensitive(value: RouteVehicleSpan) -> dict[str, Any]:
+def _redact_sensitive(value: RouteVehicleSpan) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "best_case_duration" in value:
         out["best_case_duration"] = "*** Sensitive Data Redacted ***"
@@ -234,7 +236,7 @@ def redact_sensitive(value: RouteVehicleSpan) -> dict[str, Any]:
         import capo_geo_routes.types.route_span_car_access_attribute_list
 
         out["car_access"] = (
-            capo_geo_routes.types.route_span_car_access_attribute_list.redact_sensitive(
+            capo_geo_routes.types.route_span_car_access_attribute_list._redact_sensitive(
                 value["car_access"]
             )
         )
@@ -248,7 +250,7 @@ def redact_sensitive(value: RouteVehicleSpan) -> dict[str, Any]:
         import capo_geo_routes.types.route_span_dynamic_speed_details
 
         out["dynamic_speed"] = (
-            capo_geo_routes.types.route_span_dynamic_speed_details.redact_sensitive(
+            capo_geo_routes.types.route_span_dynamic_speed_details._redact_sensitive(
                 value["dynamic_speed"]
             )
         )
@@ -259,7 +261,7 @@ def redact_sensitive(value: RouteVehicleSpan) -> dict[str, Any]:
     if "names" in value:
         import capo_geo_routes.types.localized_string_list
 
-        out["names"] = capo_geo_routes.types.localized_string_list.redact_sensitive(
+        out["names"] = capo_geo_routes.types.localized_string_list._redact_sensitive(
             value["names"]
         )
     if "railway_crossing" in value:
@@ -270,21 +272,23 @@ def redact_sensitive(value: RouteVehicleSpan) -> dict[str, Any]:
         import capo_geo_routes.types.route_span_road_attribute_list
 
         out["road_attributes"] = (
-            capo_geo_routes.types.route_span_road_attribute_list.redact_sensitive(
+            capo_geo_routes.types.route_span_road_attribute_list._redact_sensitive(
                 value["road_attributes"]
             )
         )
     if "route_numbers" in value:
         import capo_geo_routes.types.route_number_list
 
-        out["route_numbers"] = capo_geo_routes.types.route_number_list.redact_sensitive(
-            value["route_numbers"]
+        out["route_numbers"] = (
+            capo_geo_routes.types.route_number_list._redact_sensitive(
+                value["route_numbers"]
+            )
         )
     if "scooter_access" in value:
         import capo_geo_routes.types.route_span_scooter_access_attribute_list
 
         out["scooter_access"] = (
-            capo_geo_routes.types.route_span_scooter_access_attribute_list.redact_sensitive(
+            capo_geo_routes.types.route_span_scooter_access_attribute_list._redact_sensitive(
                 value["scooter_access"]
             )
         )
@@ -292,7 +296,7 @@ def redact_sensitive(value: RouteVehicleSpan) -> dict[str, Any]:
         import capo_geo_routes.types.route_span_speed_limit_details
 
         out["speed_limit"] = (
-            capo_geo_routes.types.route_span_speed_limit_details.redact_sensitive(
+            capo_geo_routes.types.route_span_speed_limit_details._redact_sensitive(
                 value["speed_limit"]
             )
         )
@@ -300,7 +304,7 @@ def redact_sensitive(value: RouteVehicleSpan) -> dict[str, Any]:
         import capo_geo_routes.types.route_span_truck_access_attribute_list
 
         out["truck_access"] = (
-            capo_geo_routes.types.route_span_truck_access_attribute_list.redact_sensitive(
+            capo_geo_routes.types.route_span_truck_access_attribute_list._redact_sensitive(
                 value["truck_access"]
             )
         )

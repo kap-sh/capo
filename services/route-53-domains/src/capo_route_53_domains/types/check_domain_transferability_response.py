@@ -24,13 +24,13 @@ class CheckDomainTransferabilityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CheckDomainTransferabilityResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CheckDomainTransferabilityResponse:
     out: CheckDomainTransferabilityResponse = {}  # type: ignore[typeddict-item]
     if data.get("Transferability") is not None:
         import capo_route_53_domains.types.domain_transferability
 
         out["transferability"] = (
-            capo_route_53_domains.types.domain_transferability.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.domain_transferability._deserialize_aws_json_1_1(
                 data["Transferability"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> CheckDomainTransferabilityResponse:
         import capo_route_53_domains.types.price_with_currency
 
         out["price"] = (
-            capo_route_53_domains.types.price_with_currency.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.price_with_currency._deserialize_aws_json_1_1(
                 data["Price"]
             )
         )
@@ -48,13 +48,13 @@ def deserialize_aws_json_1_1(data: dict) -> CheckDomainTransferabilityResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CheckDomainTransferabilityResponse:
+def _deserialize_cbor(data: dict) -> CheckDomainTransferabilityResponse:
     out: CheckDomainTransferabilityResponse = {}  # type: ignore[typeddict-item]
     if data.get("Transferability") is not None:
         import capo_route_53_domains.types.domain_transferability
 
         out["transferability"] = (
-            capo_route_53_domains.types.domain_transferability.deserialize_cbor(
+            capo_route_53_domains.types.domain_transferability._deserialize_cbor(
                 data["Transferability"]
             )
         )
@@ -63,7 +63,9 @@ def deserialize_cbor(data: dict) -> CheckDomainTransferabilityResponse:
     if data.get("Price") is not None:
         import capo_route_53_domains.types.price_with_currency
 
-        out["price"] = capo_route_53_domains.types.price_with_currency.deserialize_cbor(
-            data["Price"]
+        out["price"] = (
+            capo_route_53_domains.types.price_with_currency._deserialize_cbor(
+                data["Price"]
+            )
         )
     return out

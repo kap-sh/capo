@@ -28,12 +28,12 @@ class BatchGetTableOptimizerError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchGetTableOptimizerError:
+def _deserialize_aws_json_1_1(data: dict) -> BatchGetTableOptimizerError:
     out: BatchGetTableOptimizerError = {}  # type: ignore[typeddict-item]
     if data.get("error") is not None:
         import capo_glue.types.error_detail
 
-        out["error"] = capo_glue.types.error_detail.deserialize_aws_json_1_1(
+        out["error"] = capo_glue.types.error_detail._deserialize_aws_json_1_1(
             data["error"]
         )
     if data.get("catalogId") is not None:
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetTableOptimizerError:
     if data.get("type") is not None:
         import capo_glue.types.table_optimizer_type
 
-        out["type"] = capo_glue.types.table_optimizer_type.deserialize_aws_json_1_1(
+        out["type"] = capo_glue.types.table_optimizer_type._deserialize_aws_json_1_1(
             data["type"]
         )
     return out

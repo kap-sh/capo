@@ -11,19 +11,19 @@ IntelligentTieringAccessTier: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: IntelligentTieringAccessTier) -> str:
+def _to_xml_text(value: IntelligentTieringAccessTier) -> str:
     return value
 
 
-def from_xml_text(text: str) -> IntelligentTieringAccessTier:
+def _from_xml_text(text: str) -> IntelligentTieringAccessTier:
     return cast(IntelligentTieringAccessTier, text)
 
 
-def serialize_xml(
+def _serialize_xml(
     value: IntelligentTieringAccessTier, parent: Element, tag: str
 ) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> IntelligentTieringAccessTier:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> IntelligentTieringAccessTier:
+    return _from_xml_text(el.text or "")

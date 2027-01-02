@@ -37,35 +37,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "APICallRateForCustomerExceededFault":
-            raise capo_memorydb.errors.api_call_rate_for_customer_exceeded_fault.APICallRateForCustomerExceededFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.api_call_rate_for_customer_exceeded_fault.APICallRateForCustomerExceededFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ClusterNotFoundFault":
-            raise capo_memorydb.errors.cluster_not_found_fault.ClusterNotFoundFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.cluster_not_found_fault.ClusterNotFoundFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidClusterStateFault":
-            raise capo_memorydb.errors.invalid_cluster_state_fault.InvalidClusterStateFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.invalid_cluster_state_fault.InvalidClusterStateFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidKMSKeyFault":
-            raise capo_memorydb.errors.invalid_kms_key_fault.InvalidKMSKeyFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.invalid_kms_key_fault.InvalidKMSKeyFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterCombinationException":
-            raise capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_aws_json_1_1(
+            raise capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_memorydb.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_aws_json_1_1(
+            raise capo_memorydb.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ShardNotFoundFault":
-            raise capo_memorydb.errors.shard_not_found_fault.ShardNotFoundFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.shard_not_found_fault.ShardNotFoundFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TestFailoverNotAvailableFault":
-            raise capo_memorydb.errors.test_failover_not_available_fault.TestFailoverNotAvailableFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.test_failover_not_available_fault.TestFailoverNotAvailableFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -76,7 +76,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.failover_shard_response.FailoverShardResponse:
     out: capo_memorydb.types.failover_shard_response.FailoverShardResponse = (
-        capo_memorydb.types.failover_shard_response.deserialize_aws_json_1_1(
+        capo_memorydb.types.failover_shard_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -87,7 +87,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.failover_shard_response.FailoverShardResponse:
     out: capo_memorydb.types.failover_shard_response.FailoverShardResponse = (
-        capo_memorydb.types.failover_shard_response.deserialize_aws_json_1_1(
+        capo_memorydb.types.failover_shard_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -139,7 +139,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonMemoryDB.FailoverShard"
     body: bytes | None = json.dumps(
-        capo_memorydb.types.failover_shard_request.serialize_aws_json_1_1(input_),
+        capo_memorydb.types.failover_shard_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

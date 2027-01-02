@@ -21,13 +21,13 @@ class BatchGetSecurityControlsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetSecurityControlsResponse:
+def _deserialize_json(data: dict) -> BatchGetSecurityControlsResponse:
     out: BatchGetSecurityControlsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SecurityControls") is not None:
         import capo_securityhub.types.security_controls
 
         out["security_controls"] = (
-            capo_securityhub.types.security_controls.deserialize_json(
+            capo_securityhub.types.security_controls._deserialize_json(
                 data["SecurityControls"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> BatchGetSecurityControlsResponse:
         import capo_securityhub.types.unprocessed_security_controls
 
         out["unprocessed_ids"] = (
-            capo_securityhub.types.unprocessed_security_controls.deserialize_json(
+            capo_securityhub.types.unprocessed_security_controls._deserialize_json(
                 data["UnprocessedIds"]
             )
         )

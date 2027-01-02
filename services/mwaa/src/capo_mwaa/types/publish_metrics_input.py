@@ -17,9 +17,11 @@ class PublishMetricsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublishMetricsInput) -> dict:
+def _serialize_json(value: PublishMetricsInput) -> dict:
     out: dict = {}
     import capo_mwaa.types.metric_data
 
-    out["MetricData"] = capo_mwaa.types.metric_data.serialize_json(value["metric_data"])
+    out["MetricData"] = capo_mwaa.types.metric_data._serialize_json(
+        value["metric_data"]
+    )
     return out

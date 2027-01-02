@@ -19,19 +19,21 @@ class BatchCreateDelegationByAssessmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateDelegationByAssessmentRequest) -> dict:
+def _serialize_json(value: BatchCreateDelegationByAssessmentRequest) -> dict:
     out: dict = {}
     import capo_auditmanager.types.create_delegation_requests
 
     out["createDelegationRequests"] = (
-        capo_auditmanager.types.create_delegation_requests.serialize_json(
+        capo_auditmanager.types.create_delegation_requests._serialize_json(
             value["create_delegation_requests"]
         )
     )
     return out
 
 
-def redact_sensitive(value: BatchCreateDelegationByAssessmentRequest) -> dict[str, Any]:
+def _redact_sensitive(
+    value: BatchCreateDelegationByAssessmentRequest,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "create_delegation_requests" in value:
         out["create_delegation_requests"] = "*** Sensitive Data Redacted ***"

@@ -37,13 +37,13 @@ class HealthCheckConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: HealthCheckConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: HealthCheckConfiguration) -> dict:
     out: dict = {}
     if "protocol" in value:
         import capo_apprunner.types.health_check_protocol
 
         out["Protocol"] = (
-            capo_apprunner.types.health_check_protocol.serialize_aws_json_1_0(
+            capo_apprunner.types.health_check_protocol._serialize_aws_json_1_0(
                 value["protocol"]
             )
         )
@@ -60,13 +60,13 @@ def serialize_aws_json_1_0(value: HealthCheckConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> HealthCheckConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> HealthCheckConfiguration:
     out: HealthCheckConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Protocol") is not None:
         import capo_apprunner.types.health_check_protocol
 
         out["protocol"] = (
-            capo_apprunner.types.health_check_protocol.deserialize_aws_json_1_0(
+            capo_apprunner.types.health_check_protocol._deserialize_aws_json_1_0(
                 data["Protocol"]
             )
         )

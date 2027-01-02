@@ -11,12 +11,12 @@ DestinationEndpointTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationEndpointTypeList) -> list:
+def _serialize_json(value: DestinationEndpointTypeList) -> list:
     import capo_mediaconnect.types.destination_endpoint_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediaconnect.types.destination_endpoint_type.serialize_json(item)
+            capo_mediaconnect.types.destination_endpoint_type._serialize_json(item)
         )
     return out

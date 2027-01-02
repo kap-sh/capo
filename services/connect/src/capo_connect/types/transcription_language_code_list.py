@@ -11,9 +11,9 @@ TranscriptionLanguageCodeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TranscriptionLanguageCodeList) -> list:
+def _serialize_json(value: TranscriptionLanguageCodeList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> TranscriptionLanguageCodeList:
+def _deserialize_json(data: list) -> TranscriptionLanguageCodeList:
     return [item for item in data if item is not None]

@@ -10,9 +10,9 @@ ControlSortDirection: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlSortDirection) -> str:
+def _serialize_json(value: ControlSortDirection) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ControlSortDirection:
+def _deserialize_json(data: str) -> ControlSortDirection:
     return cast(ControlSortDirection, data)

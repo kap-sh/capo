@@ -22,19 +22,19 @@ class SourceConnectionDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SourceConnectionDetail:
+def _deserialize_aws_json_1_1(data: dict) -> SourceConnectionDetail:
     out: SourceConnectionDetail = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_service_catalog.types.source_type
 
-        out["type"] = capo_service_catalog.types.source_type.deserialize_aws_json_1_1(
+        out["type"] = capo_service_catalog.types.source_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("ConnectionParameters") is not None:
         import capo_service_catalog.types.source_connection_parameters
 
         out["connection_parameters"] = (
-            capo_service_catalog.types.source_connection_parameters.deserialize_aws_json_1_1(
+            capo_service_catalog.types.source_connection_parameters._deserialize_aws_json_1_1(
                 data["ConnectionParameters"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> SourceConnectionDetail:
         import capo_service_catalog.types.last_sync
 
         out["last_sync"] = (
-            capo_service_catalog.types.last_sync.deserialize_aws_json_1_1(
+            capo_service_catalog.types.last_sync._deserialize_aws_json_1_1(
                 data["LastSync"]
             )
         )
@@ -50,26 +50,26 @@ def deserialize_aws_json_1_1(data: dict) -> SourceConnectionDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SourceConnectionDetail:
+def _deserialize_cbor(data: dict) -> SourceConnectionDetail:
     out: SourceConnectionDetail = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_service_catalog.types.source_type
 
-        out["type"] = capo_service_catalog.types.source_type.deserialize_cbor(
+        out["type"] = capo_service_catalog.types.source_type._deserialize_cbor(
             data["Type"]
         )
     if data.get("ConnectionParameters") is not None:
         import capo_service_catalog.types.source_connection_parameters
 
         out["connection_parameters"] = (
-            capo_service_catalog.types.source_connection_parameters.deserialize_cbor(
+            capo_service_catalog.types.source_connection_parameters._deserialize_cbor(
                 data["ConnectionParameters"]
             )
         )
     if data.get("LastSync") is not None:
         import capo_service_catalog.types.last_sync
 
-        out["last_sync"] = capo_service_catalog.types.last_sync.deserialize_cbor(
+        out["last_sync"] = capo_service_catalog.types.last_sync._deserialize_cbor(
             data["LastSync"]
         )
     return out

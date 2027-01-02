@@ -11,12 +11,12 @@ MatchedPolicyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MatchedPolicyList:
+def _deserialize_json(data: list) -> MatchedPolicyList:
     import capo_iam_toolbox.types.matched_policy
 
     out: MatchedPolicyList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iam_toolbox.types.matched_policy.deserialize_json(item))
+        out.append(capo_iam_toolbox.types.matched_policy._deserialize_json(item))
     return out

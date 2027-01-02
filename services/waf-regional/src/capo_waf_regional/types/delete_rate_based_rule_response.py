@@ -14,7 +14,7 @@ class DeleteRateBasedRuleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteRateBasedRuleResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteRateBasedRuleResponse:
     out: DeleteRateBasedRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChangeToken") is not None:
         out["change_token"] = data["ChangeToken"]

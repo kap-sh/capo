@@ -19,7 +19,7 @@ class NewUserAgentDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NewUserAgentDetail:
+def _deserialize_json(data: dict) -> NewUserAgentDetail:
     out: NewUserAgentDetail = {}  # type: ignore[typeddict-item]
     if data.get("UserAgent") is not None:
         out["user_agent"] = data["UserAgent"]

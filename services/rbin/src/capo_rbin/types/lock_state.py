@@ -10,9 +10,9 @@ LockState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LockState) -> str:
+def _serialize_json(value: LockState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> LockState:
+def _deserialize_json(data: str) -> LockState:
     return cast(LockState, data)

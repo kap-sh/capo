@@ -20,7 +20,7 @@ class ProgrammaticAccessDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProgrammaticAccessDetails:
+def _deserialize_json(data: dict) -> ProgrammaticAccessDetails:
     out: ProgrammaticAccessDetails = {}  # type: ignore[typeddict-item]
     if data.get("accessKeyId") is not None:
         out["access_key_id"] = data["accessKeyId"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> ProgrammaticAccessDetails:
         import capo_account_access_runtime.types._prelude.timestamp
 
         out["expires_at"] = (
-            capo_account_access_runtime.types._prelude.timestamp.deserialize_json(
+            capo_account_access_runtime.types._prelude.timestamp._deserialize_json(
                 data["expiresAt"]
             )
         )

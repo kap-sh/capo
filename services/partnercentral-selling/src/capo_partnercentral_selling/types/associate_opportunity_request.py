@@ -26,14 +26,14 @@ class AssociateOpportunityRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AssociateOpportunityRequest) -> dict:
+def _serialize_aws_json_1_0(value: AssociateOpportunityRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["OpportunityIdentifier"] = value["opportunity_identifier"]
     import capo_partnercentral_selling.types.related_entity_type
 
     out["RelatedEntityType"] = (
-        capo_partnercentral_selling.types.related_entity_type.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.related_entity_type._serialize_aws_json_1_0(
             value["related_entity_type"]
         )
     )

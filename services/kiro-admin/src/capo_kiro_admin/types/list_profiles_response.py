@@ -19,12 +19,12 @@ class ListProfilesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListProfilesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListProfilesResponse:
     out: ListProfilesResponse = {}  # type: ignore[typeddict-item]
     if data.get("profiles") is not None:
         import capo_kiro_admin.types.profile_list
 
-        out["profiles"] = capo_kiro_admin.types.profile_list.deserialize_aws_json_1_0(
+        out["profiles"] = capo_kiro_admin.types.profile_list._deserialize_aws_json_1_0(
             data["profiles"]
         )
     else:
@@ -35,12 +35,12 @@ def deserialize_aws_json_1_0(data: dict) -> ListProfilesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListProfilesResponse:
+def _deserialize_cbor(data: dict) -> ListProfilesResponse:
     out: ListProfilesResponse = {}  # type: ignore[typeddict-item]
     if data.get("profiles") is not None:
         import capo_kiro_admin.types.profile_list
 
-        out["profiles"] = capo_kiro_admin.types.profile_list.deserialize_cbor(
+        out["profiles"] = capo_kiro_admin.types.profile_list._deserialize_cbor(
             data["profiles"]
         )
     else:
@@ -50,12 +50,12 @@ def deserialize_cbor(data: dict) -> ListProfilesResponse:
     return out
 
 
-def redact_sensitive(value: ListProfilesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListProfilesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "profiles" in value:
         import capo_kiro_admin.types.profile_list
 
-        out["profiles"] = capo_kiro_admin.types.profile_list.redact_sensitive(
+        out["profiles"] = capo_kiro_admin.types.profile_list._redact_sensitive(
             value["profiles"]
         )
     return out

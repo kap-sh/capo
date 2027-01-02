@@ -22,18 +22,18 @@ class ConditionalSplitActivity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConditionalSplitActivity) -> dict:
+def _serialize_json(value: ConditionalSplitActivity) -> dict:
     out: dict = {}
     if "condition" in value:
         import capo_pinpoint.types.condition
 
-        out["Condition"] = capo_pinpoint.types.condition.serialize_json(
+        out["Condition"] = capo_pinpoint.types.condition._serialize_json(
             value["condition"]
         )
     if "evaluation_wait_time" in value:
         import capo_pinpoint.types.wait_time
 
-        out["EvaluationWaitTime"] = capo_pinpoint.types.wait_time.serialize_json(
+        out["EvaluationWaitTime"] = capo_pinpoint.types.wait_time._serialize_json(
             value["evaluation_wait_time"]
         )
     if "false_activity" in value:
@@ -43,18 +43,18 @@ def serialize_json(value: ConditionalSplitActivity) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ConditionalSplitActivity:
+def _deserialize_json(data: dict) -> ConditionalSplitActivity:
     out: ConditionalSplitActivity = {}  # type: ignore[typeddict-item]
     if data.get("Condition") is not None:
         import capo_pinpoint.types.condition
 
-        out["condition"] = capo_pinpoint.types.condition.deserialize_json(
+        out["condition"] = capo_pinpoint.types.condition._deserialize_json(
             data["Condition"]
         )
     if data.get("EvaluationWaitTime") is not None:
         import capo_pinpoint.types.wait_time
 
-        out["evaluation_wait_time"] = capo_pinpoint.types.wait_time.deserialize_json(
+        out["evaluation_wait_time"] = capo_pinpoint.types.wait_time._deserialize_json(
             data["EvaluationWaitTime"]
         )
     if data.get("FalseActivity") is not None:

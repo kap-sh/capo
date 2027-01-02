@@ -14,6 +14,6 @@ class DisassociateWirelessGatewayFromThingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateWirelessGatewayFromThingRequest) -> dict:
+def _serialize_json(value: DisassociateWirelessGatewayFromThingRequest) -> dict:
     out: dict = {}
     return out

@@ -27,7 +27,7 @@ class RenameTableRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RenameTableRequest) -> dict:
+def _serialize_json(value: RenameTableRequest) -> dict:
     out: dict = {}
     if "new_namespace_name" in value:
         out["newNamespaceName"] = value["new_namespace_name"]

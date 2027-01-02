@@ -17,13 +17,15 @@ class SearchPublicRecordsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchPublicRecordsResponse:
+def _deserialize_json(data: dict) -> SearchPublicRecordsResponse:
     out: SearchPublicRecordsResponse = {}  # type: ignore[typeddict-item]
     if data.get("records") is not None:
         import capo_agent_discovery.types.public_record_list
 
-        out["records"] = capo_agent_discovery.types.public_record_list.deserialize_json(
-            data["records"]
+        out["records"] = (
+            capo_agent_discovery.types.public_record_list._deserialize_json(
+                data["records"]
+            )
         )
     else:
         out["records"] = []

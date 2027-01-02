@@ -11,7 +11,7 @@ class PlatformCommand(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlatformCommand) -> dict:
+def _serialize_json(value: PlatformCommand) -> dict:
     out: dict = {}
     if "linux" in value:
         out["linux"] = value["linux"]
@@ -20,7 +20,7 @@ def serialize_json(value: PlatformCommand) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PlatformCommand:
+def _deserialize_json(data: dict) -> PlatformCommand:
     out: PlatformCommand = {}  # type: ignore[typeddict-item]
     if data.get("linux") is not None:
         out["linux"] = data["linux"]

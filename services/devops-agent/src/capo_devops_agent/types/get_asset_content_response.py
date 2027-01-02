@@ -18,12 +18,12 @@ class GetAssetContentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAssetContentResponse:
+def _deserialize_json(data: dict) -> GetAssetContentResponse:
     out: GetAssetContentResponse = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:
         import capo_devops_agent.types.asset_zip_content
 
-        out["content"] = capo_devops_agent.types.asset_zip_content.deserialize_json(
+        out["content"] = capo_devops_agent.types.asset_zip_content._deserialize_json(
             data["content"]
         )
     else:

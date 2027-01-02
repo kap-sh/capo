@@ -9,5 +9,5 @@ BatchEntryCompletionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> BatchEntryCompletionStatus:
+def _deserialize_json(data: str) -> BatchEntryCompletionStatus:
     return cast(BatchEntryCompletionStatus, data)

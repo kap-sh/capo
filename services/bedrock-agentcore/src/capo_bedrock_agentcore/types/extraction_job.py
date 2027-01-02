@@ -9,7 +9,7 @@ class ExtractionJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExtractionJob) -> dict:
+def _serialize_json(value: ExtractionJob) -> dict:
     out: dict = {}
     out["jobId"] = value["job_id"]
     return out

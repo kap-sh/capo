@@ -20,6 +20,6 @@ class DisassociateSecurityKeyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateSecurityKeyRequest) -> dict:
+def _serialize_json(value: DisassociateSecurityKeyRequest) -> dict:
     out: dict = {}
     return out

@@ -32,7 +32,7 @@ class PublisherAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PublisherAssociation:
+def _deserialize_json(data: dict) -> PublisherAssociation:
     out: PublisherAssociation = {}  # type: ignore[typeddict-item]
     if data.get("recordArn") is not None:
         out["record_arn"] = data["recordArn"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> PublisherAssociation:
         import capo_agent_registry_control.types.association_status
 
         out["status"] = (
-            capo_agent_registry_control.types.association_status.deserialize_json(
+            capo_agent_registry_control.types.association_status._deserialize_json(
                 data["status"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> PublisherAssociation:
     return out
 
 
-def redact_sensitive(value: PublisherAssociation) -> dict[str, Any]:
+def _redact_sensitive(value: PublisherAssociation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "status_reason" in value:
         out["status_reason"] = "*** Sensitive Data Redacted ***"

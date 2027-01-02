@@ -37,13 +37,13 @@ class ComputeQuotaResourceConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ComputeQuotaResourceConfig) -> dict:
+def _serialize_aws_json_1_1(value: ComputeQuotaResourceConfig) -> dict:
     out: dict = {}
     if "instance_type" in value:
         import capo_sagemaker.types.cluster_instance_type
 
         out["InstanceType"] = (
-            capo_sagemaker.types.cluster_instance_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_instance_type._serialize_aws_json_1_1(
                 value["instance_type"]
             )
         )
@@ -75,20 +75,20 @@ def serialize_aws_json_1_1(value: ComputeQuotaResourceConfig) -> dict:
         import capo_sagemaker.types.accelerator_partition_config
 
         out["AcceleratorPartition"] = (
-            capo_sagemaker.types.accelerator_partition_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.accelerator_partition_config._serialize_aws_json_1_1(
                 value["accelerator_partition"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ComputeQuotaResourceConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ComputeQuotaResourceConfig:
     out: ComputeQuotaResourceConfig = {}  # type: ignore[typeddict-item]
     if data.get("InstanceType") is not None:
         import capo_sagemaker.types.cluster_instance_type
 
         out["instance_type"] = (
-            capo_sagemaker.types.cluster_instance_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_instance_type._deserialize_aws_json_1_1(
                 data["InstanceType"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_1(data: dict) -> ComputeQuotaResourceConfig:
         import capo_sagemaker.types.accelerator_partition_config
 
         out["accelerator_partition"] = (
-            capo_sagemaker.types.accelerator_partition_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.accelerator_partition_config._deserialize_aws_json_1_1(
                 data["AcceleratorPartition"]
             )
         )

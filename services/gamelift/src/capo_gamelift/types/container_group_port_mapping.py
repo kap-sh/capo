@@ -26,7 +26,7 @@ class ContainerGroupPortMapping(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ContainerGroupPortMapping:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerGroupPortMapping:
     out: ContainerGroupPortMapping = {}  # type: ignore[typeddict-item]
     if data.get("ContainerName") is not None:
         out["container_name"] = data["ContainerName"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerGroupPortMapping:
         import capo_gamelift.types.container_port_mapping_list
 
         out["container_port_mappings"] = (
-            capo_gamelift.types.container_port_mapping_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.container_port_mapping_list._deserialize_aws_json_1_1(
                 data["ContainerPortMappings"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerGroupPortMapping:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ContainerGroupPortMapping:
+def _deserialize_cbor(data: dict) -> ContainerGroupPortMapping:
     out: ContainerGroupPortMapping = {}  # type: ignore[typeddict-item]
     if data.get("ContainerName") is not None:
         out["container_name"] = data["ContainerName"]
@@ -54,20 +54,20 @@ def deserialize_cbor(data: dict) -> ContainerGroupPortMapping:
         import capo_gamelift.types.container_port_mapping_list
 
         out["container_port_mappings"] = (
-            capo_gamelift.types.container_port_mapping_list.deserialize_cbor(
+            capo_gamelift.types.container_port_mapping_list._deserialize_cbor(
                 data["ContainerPortMappings"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ContainerGroupPortMapping) -> dict[str, Any]:
+def _redact_sensitive(value: ContainerGroupPortMapping) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "container_port_mappings" in value:
         import capo_gamelift.types.container_port_mapping_list
 
         out["container_port_mappings"] = (
-            capo_gamelift.types.container_port_mapping_list.redact_sensitive(
+            capo_gamelift.types.container_port_mapping_list._redact_sensitive(
                 value["container_port_mappings"]
             )
         )

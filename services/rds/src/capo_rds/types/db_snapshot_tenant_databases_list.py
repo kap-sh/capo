@@ -13,19 +13,19 @@ DBSnapshotTenantDatabasesList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBSnapshotTenantDatabasesList:
+def _deserialize_query(el: Element) -> DBSnapshotTenantDatabasesList:
     import capo_rds.types.db_snapshot_tenant_database
 
     out: DBSnapshotTenantDatabasesList = []
     for child in el.findall("DBSnapshotTenantDatabase"):
-        out.append(capo_rds.types.db_snapshot_tenant_database.deserialize_query(child))
+        out.append(capo_rds.types.db_snapshot_tenant_database._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DBSnapshotTenantDatabasesList:
+def _deserialize_query_flat(parent: Element, tag: str) -> DBSnapshotTenantDatabasesList:
     import capo_rds.types.db_snapshot_tenant_database
 
     out: DBSnapshotTenantDatabasesList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.db_snapshot_tenant_database.deserialize_query(child))
+        out.append(capo_rds.types.db_snapshot_tenant_database._deserialize_query(child))
     return out

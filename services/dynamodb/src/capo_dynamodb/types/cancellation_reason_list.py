@@ -11,7 +11,7 @@ CancellationReasonList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> CancellationReasonList:
+def _deserialize_aws_json_1_0(data: list) -> CancellationReasonList:
     import capo_dynamodb.types.cancellation_reason
 
     out: CancellationReasonList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_0(data: list) -> CancellationReasonList:
         if item is None:
             continue
         out.append(
-            capo_dynamodb.types.cancellation_reason.deserialize_aws_json_1_0(item)
+            capo_dynamodb.types.cancellation_reason._deserialize_aws_json_1_0(item)
         )
     return out

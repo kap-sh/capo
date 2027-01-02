@@ -27,33 +27,33 @@ class TableOptimizer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TableOptimizer:
+def _deserialize_aws_json_1_1(data: dict) -> TableOptimizer:
     out: TableOptimizer = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_glue.types.table_optimizer_type
 
-        out["type"] = capo_glue.types.table_optimizer_type.deserialize_aws_json_1_1(
+        out["type"] = capo_glue.types.table_optimizer_type._deserialize_aws_json_1_1(
             data["type"]
         )
     if data.get("configuration") is not None:
         import capo_glue.types.table_optimizer_configuration
 
         out["configuration"] = (
-            capo_glue.types.table_optimizer_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.table_optimizer_configuration._deserialize_aws_json_1_1(
                 data["configuration"]
             )
         )
     if data.get("lastRun") is not None:
         import capo_glue.types.table_optimizer_run
 
-        out["last_run"] = capo_glue.types.table_optimizer_run.deserialize_aws_json_1_1(
+        out["last_run"] = capo_glue.types.table_optimizer_run._deserialize_aws_json_1_1(
             data["lastRun"]
         )
     if data.get("configurationSource") is not None:
         import capo_glue.types.configuration_source
 
         out["configuration_source"] = (
-            capo_glue.types.configuration_source.deserialize_aws_json_1_1(
+            capo_glue.types.configuration_source._deserialize_aws_json_1_1(
                 data["configurationSource"]
             )
         )

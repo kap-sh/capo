@@ -19,12 +19,12 @@ QueryConstraint: TypeAlias = QueryConstraintRequireOverlapMember | UnknownUnionM
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QueryConstraint:
+def _deserialize_json(data: dict) -> QueryConstraint:
     if data.get("requireOverlap") is not None:
         import capo_cleanrooms.types.query_constraint_require_overlap
 
         return {
-            "requireOverlap": capo_cleanrooms.types.query_constraint_require_overlap.deserialize_json(
+            "requireOverlap": capo_cleanrooms.types.query_constraint_require_overlap._deserialize_json(
                 data["requireOverlap"]
             )
         }

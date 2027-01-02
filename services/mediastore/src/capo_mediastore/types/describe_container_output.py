@@ -14,12 +14,12 @@ class DescribeContainerOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeContainerOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeContainerOutput:
     out: DescribeContainerOutput = {}  # type: ignore[typeddict-item]
     if data.get("Container") is not None:
         import capo_mediastore.types.container
 
-        out["container"] = capo_mediastore.types.container.deserialize_aws_json_1_1(
+        out["container"] = capo_mediastore.types.container._deserialize_aws_json_1_1(
             data["Container"]
         )
     return out

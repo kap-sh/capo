@@ -11,18 +11,18 @@ AwsRdsDbDomainMemberships: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRdsDbDomainMemberships) -> list:
+def _serialize_json(value: AwsRdsDbDomainMemberships) -> list:
     import capo_securityhub.types.aws_rds_db_domain_membership
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_rds_db_domain_membership.serialize_json(item)
+            capo_securityhub.types.aws_rds_db_domain_membership._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsRdsDbDomainMemberships:
+def _deserialize_json(data: list) -> AwsRdsDbDomainMemberships:
     import capo_securityhub.types.aws_rds_db_domain_membership
 
     out: AwsRdsDbDomainMemberships = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> AwsRdsDbDomainMemberships:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_rds_db_domain_membership.deserialize_json(item)
+            capo_securityhub.types.aws_rds_db_domain_membership._deserialize_json(item)
         )
     return out

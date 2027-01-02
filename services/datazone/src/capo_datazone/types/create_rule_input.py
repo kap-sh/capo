@@ -35,21 +35,21 @@ class CreateRuleInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRuleInput) -> dict:
+def _serialize_json(value: CreateRuleInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_datazone.types.rule_target
 
-    out["target"] = capo_datazone.types.rule_target.serialize_json(value["target"])
+    out["target"] = capo_datazone.types.rule_target._serialize_json(value["target"])
     import capo_datazone.types.rule_action
 
-    out["action"] = capo_datazone.types.rule_action.serialize_json(value["action"])
+    out["action"] = capo_datazone.types.rule_action._serialize_json(value["action"])
     import capo_datazone.types.rule_scope
 
-    out["scope"] = capo_datazone.types.rule_scope.serialize_json(value["scope"])
+    out["scope"] = capo_datazone.types.rule_scope._serialize_json(value["scope"])
     import capo_datazone.types.rule_detail
 
-    out["detail"] = capo_datazone.types.rule_detail.serialize_json(value["detail"])
+    out["detail"] = capo_datazone.types.rule_detail._serialize_json(value["detail"])
     if "description" in value:
         out["description"] = value["description"]
     if "client_token" in value:
@@ -57,7 +57,7 @@ def serialize_json(value: CreateRuleInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateRuleInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateRuleInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

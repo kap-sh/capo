@@ -25,13 +25,13 @@ class LakeFormationDataPermissionAsset(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LakeFormationDataPermissionAsset:
+def _deserialize_json(data: dict) -> LakeFormationDataPermissionAsset:
     out: LakeFormationDataPermissionAsset = {}  # type: ignore[typeddict-item]
     if data.get("LakeFormationDataPermissionDetails") is not None:
         import capo_dataexchange.types.lake_formation_data_permission_details
 
         out["lake_formation_data_permission_details"] = (
-            capo_dataexchange.types.lake_formation_data_permission_details.deserialize_json(
+            capo_dataexchange.types.lake_formation_data_permission_details._deserialize_json(
                 data["LakeFormationDataPermissionDetails"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> LakeFormationDataPermissionAsset:
         import capo_dataexchange.types.list_of_lf_permissions
 
         out["permissions"] = (
-            capo_dataexchange.types.list_of_lf_permissions.deserialize_json(
+            capo_dataexchange.types.list_of_lf_permissions._deserialize_json(
                 data["Permissions"]
             )
         )

@@ -10,9 +10,9 @@ SuppressionListScope: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuppressionListScope) -> str:
+def _serialize_json(value: SuppressionListScope) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SuppressionListScope:
+def _deserialize_json(data: str) -> SuppressionListScope:
     return cast(SuppressionListScope, data)

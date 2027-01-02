@@ -34,7 +34,7 @@ class TestCaseScenario(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestCaseScenario:
+def _deserialize_json(data: dict) -> TestCaseScenario:
     out: TestCaseScenario = {}  # type: ignore[typeddict-item]
     if data.get("testCaseScenarioId") is not None:
         out["test_case_scenario_id"] = data["testCaseScenarioId"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> TestCaseScenario:
         import capo_iotdeviceadvisor.types.test_case_scenario_type
 
         out["test_case_scenario_type"] = (
-            capo_iotdeviceadvisor.types.test_case_scenario_type.deserialize_json(
+            capo_iotdeviceadvisor.types.test_case_scenario_type._deserialize_json(
                 data["testCaseScenarioType"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> TestCaseScenario:
         import capo_iotdeviceadvisor.types.test_case_scenario_status
 
         out["status"] = (
-            capo_iotdeviceadvisor.types.test_case_scenario_status.deserialize_json(
+            capo_iotdeviceadvisor.types.test_case_scenario_status._deserialize_json(
                 data["status"]
             )
         )

@@ -14,12 +14,12 @@ class ScanEc2InstanceWithFindingsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScanEc2InstanceWithFindingsResult:
+def _deserialize_json(data: dict) -> ScanEc2InstanceWithFindingsResult:
     out: ScanEc2InstanceWithFindingsResult = {}  # type: ignore[typeddict-item]
     if data.get("ebsVolumes") is not None:
         import capo_guardduty.types.ebs_volumes_result
 
-        out["ebs_volumes"] = capo_guardduty.types.ebs_volumes_result.deserialize_json(
+        out["ebs_volumes"] = capo_guardduty.types.ebs_volumes_result._deserialize_json(
             data["ebsVolumes"]
         )
     return out

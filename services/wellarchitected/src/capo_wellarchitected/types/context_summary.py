@@ -46,7 +46,7 @@ class ContextSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContextSummary:
+def _deserialize_json(data: dict) -> ContextSummary:
     out: ContextSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> ContextSummary:
     if data.get("contextType") is not None:
         import capo_wellarchitected.types.context_type
 
-        out["context_type"] = capo_wellarchitected.types.context_type.deserialize_json(
+        out["context_type"] = capo_wellarchitected.types.context_type._deserialize_json(
             data["contextType"]
         )
     else:
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> ContextSummary:
     if data.get("content") is not None:
         import capo_wellarchitected.types.context_content
 
-        out["content"] = capo_wellarchitected.types.context_content.deserialize_json(
+        out["content"] = capo_wellarchitected.types.context_content._deserialize_json(
             data["content"]
         )
     else:
@@ -84,14 +84,14 @@ def deserialize_json(data: dict) -> ContextSummary:
         import capo_wellarchitected.types.application_type
 
         out["application_type"] = (
-            capo_wellarchitected.types.application_type.deserialize_json(
+            capo_wellarchitected.types.application_type._deserialize_json(
                 data["applicationType"]
             )
         )
     if data.get("criticality") is not None:
         import capo_wellarchitected.types.criticality
 
-        out["criticality"] = capo_wellarchitected.types.criticality.deserialize_json(
+        out["criticality"] = capo_wellarchitected.types.criticality._deserialize_json(
             data["criticality"]
         )
     if data.get("createdBy") is not None:
@@ -119,14 +119,14 @@ def deserialize_json(data: dict) -> ContextSummary:
     return out
 
 
-def redact_sensitive(value: ContextSummary) -> dict[str, Any]:
+def _redact_sensitive(value: ContextSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:
         out["title"] = "*** Sensitive Data Redacted ***"
     if "content" in value:
         import capo_wellarchitected.types.context_content
 
-        out["content"] = capo_wellarchitected.types.context_content.redact_sensitive(
+        out["content"] = capo_wellarchitected.types.context_content._redact_sensitive(
             value["content"]
         )
     return out

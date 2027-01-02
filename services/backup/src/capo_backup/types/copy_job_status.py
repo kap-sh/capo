@@ -18,9 +18,9 @@ CopyJobStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CopyJobStatus) -> str:
+def _serialize_json(value: CopyJobStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CopyJobStatus:
+def _deserialize_json(data: str) -> CopyJobStatus:
     return cast(CopyJobStatus, data)

@@ -37,19 +37,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_connectcampaignsv2.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_connectcampaignsv2.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_connectcampaignsv2.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_connectcampaignsv2.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_connectcampaignsv2.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_connectcampaignsv2.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_connectcampaignsv2.errors.validation_exception.ValidationException.from_json(
+            raise capo_connectcampaignsv2.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -59,7 +59,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_connectcampaignsv2.types.get_connect_instance_config_response.GetConnectInstanceConfigResponse:
-    out: capo_connectcampaignsv2.types.get_connect_instance_config_response.GetConnectInstanceConfigResponse = capo_connectcampaignsv2.types.get_connect_instance_config_response.deserialize_json(
+    out: capo_connectcampaignsv2.types.get_connect_instance_config_response.GetConnectInstanceConfigResponse = capo_connectcampaignsv2.types.get_connect_instance_config_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -68,7 +68,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_connectcampaignsv2.types.get_connect_instance_config_response.GetConnectInstanceConfigResponse:
-    out: capo_connectcampaignsv2.types.get_connect_instance_config_response.GetConnectInstanceConfigResponse = capo_connectcampaignsv2.types.get_connect_instance_config_response.deserialize_json(
+    out: capo_connectcampaignsv2.types.get_connect_instance_config_response.GetConnectInstanceConfigResponse = capo_connectcampaignsv2.types.get_connect_instance_config_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out

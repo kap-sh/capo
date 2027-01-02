@@ -30,13 +30,13 @@ class PublicAccessConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PublicAccessConfiguration:
+def _deserialize_json(data: dict) -> PublicAccessConfiguration:
     out: PublicAccessConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("publicAclAccess") is not None:
         import capo_guardduty.types.public_access_status
 
         out["public_acl_access"] = (
-            capo_guardduty.types.public_access_status.deserialize_json(
+            capo_guardduty.types.public_access_status._deserialize_json(
                 data["publicAclAccess"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> PublicAccessConfiguration:
         import capo_guardduty.types.public_access_status
 
         out["public_policy_access"] = (
-            capo_guardduty.types.public_access_status.deserialize_json(
+            capo_guardduty.types.public_access_status._deserialize_json(
                 data["publicPolicyAccess"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> PublicAccessConfiguration:
         import capo_guardduty.types.public_acl_ignore_behavior
 
         out["public_acl_ignore_behavior"] = (
-            capo_guardduty.types.public_acl_ignore_behavior.deserialize_json(
+            capo_guardduty.types.public_acl_ignore_behavior._deserialize_json(
                 data["publicAclIgnoreBehavior"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> PublicAccessConfiguration:
         import capo_guardduty.types.public_bucket_restrict_behavior
 
         out["public_bucket_restrict_behavior"] = (
-            capo_guardduty.types.public_bucket_restrict_behavior.deserialize_json(
+            capo_guardduty.types.public_bucket_restrict_behavior._deserialize_json(
                 data["publicBucketRestrictBehavior"]
             )
         )

@@ -18,14 +18,14 @@ class CitationSpan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CitationSpan) -> dict:
+def _serialize_json(value: CitationSpan) -> dict:
     out: dict = {}
     out["beginOffsetInclusive"] = value.get("begin_offset_inclusive", 0)
     out["endOffsetExclusive"] = value.get("end_offset_exclusive", 0)
     return out
 
 
-def deserialize_json(data: dict) -> CitationSpan:
+def _deserialize_json(data: dict) -> CitationSpan:
     out: CitationSpan = {}  # type: ignore[typeddict-item]
     if data.get("beginOffsetInclusive") is not None:
         out["begin_offset_inclusive"] = data["beginOffsetInclusive"]

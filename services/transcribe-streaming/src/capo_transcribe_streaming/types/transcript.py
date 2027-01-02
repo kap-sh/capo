@@ -14,12 +14,12 @@ class Transcript(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Transcript:
+def _deserialize_json(data: dict) -> Transcript:
     out: Transcript = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:
         import capo_transcribe_streaming.types.result_list
 
-        out["results"] = capo_transcribe_streaming.types.result_list.deserialize_json(
+        out["results"] = capo_transcribe_streaming.types.result_list._deserialize_json(
             data["Results"]
         )
     return out

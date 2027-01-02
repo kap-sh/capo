@@ -16,14 +16,16 @@ class DeregisterGatewayInstanceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeregisterGatewayInstanceResponse:
+def _deserialize_json(data: dict) -> DeregisterGatewayInstanceResponse:
     out: DeregisterGatewayInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayInstanceArn") is not None:
         out["gateway_instance_arn"] = data["gatewayInstanceArn"]
     if data.get("instanceState") is not None:
         import capo_mediaconnect.types.instance_state
 
-        out["instance_state"] = capo_mediaconnect.types.instance_state.deserialize_json(
-            data["instanceState"]
+        out["instance_state"] = (
+            capo_mediaconnect.types.instance_state._deserialize_json(
+                data["instanceState"]
+            )
         )
     return out

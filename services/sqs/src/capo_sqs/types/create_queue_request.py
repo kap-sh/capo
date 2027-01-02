@@ -20,17 +20,17 @@ class CreateQueueRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateQueueRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateQueueRequest) -> dict:
     out: dict = {}
     out["QueueName"] = value["queue_name"]
     if "attributes" in value:
         import capo_sqs.types.queue_attribute_map
 
-        out["Attributes"] = capo_sqs.types.queue_attribute_map.serialize_aws_json_1_0(
+        out["Attributes"] = capo_sqs.types.queue_attribute_map._serialize_aws_json_1_0(
             value["attributes"]
         )
     if "tags" in value:
         import capo_sqs.types.tag_map
 
-        out["tags"] = capo_sqs.types.tag_map.serialize_aws_json_1_0(value["tags"])
+        out["tags"] = capo_sqs.types.tag_map._serialize_aws_json_1_0(value["tags"])
     return out

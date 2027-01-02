@@ -34,7 +34,7 @@ class EnvironmentConfigurationUserParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentConfigurationUserParameter) -> dict:
+def _serialize_json(value: EnvironmentConfigurationUserParameter) -> dict:
     out: dict = {}
     if "environment_id" in value:
         out["environmentId"] = value["environment_id"]
@@ -44,7 +44,7 @@ def serialize_json(value: EnvironmentConfigurationUserParameter) -> dict:
         import capo_datazone.types.environment_resolved_account
 
         out["environmentResolvedAccount"] = (
-            capo_datazone.types.environment_resolved_account.serialize_json(
+            capo_datazone.types.environment_resolved_account._serialize_json(
                 value["environment_resolved_account"]
             )
         )
@@ -54,14 +54,14 @@ def serialize_json(value: EnvironmentConfigurationUserParameter) -> dict:
         import capo_datazone.types.environment_parameters_list
 
         out["environmentParameters"] = (
-            capo_datazone.types.environment_parameters_list.serialize_json(
+            capo_datazone.types.environment_parameters_list._serialize_json(
                 value["environment_parameters"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EnvironmentConfigurationUserParameter:
+def _deserialize_json(data: dict) -> EnvironmentConfigurationUserParameter:
     out: EnvironmentConfigurationUserParameter = {}  # type: ignore[typeddict-item]
     if data.get("environmentId") is not None:
         out["environment_id"] = data["environmentId"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> EnvironmentConfigurationUserParameter:
         import capo_datazone.types.environment_resolved_account
 
         out["environment_resolved_account"] = (
-            capo_datazone.types.environment_resolved_account.deserialize_json(
+            capo_datazone.types.environment_resolved_account._deserialize_json(
                 data["environmentResolvedAccount"]
             )
         )
@@ -81,14 +81,14 @@ def deserialize_json(data: dict) -> EnvironmentConfigurationUserParameter:
         import capo_datazone.types.environment_parameters_list
 
         out["environment_parameters"] = (
-            capo_datazone.types.environment_parameters_list.deserialize_json(
+            capo_datazone.types.environment_parameters_list._deserialize_json(
                 data["environmentParameters"]
             )
         )
     return out
 
 
-def redact_sensitive(value: EnvironmentConfigurationUserParameter) -> dict[str, Any]:
+def _redact_sensitive(value: EnvironmentConfigurationUserParameter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environment_configuration_name" in value:
         out["environment_configuration_name"] = "*** Sensitive Data Redacted ***"

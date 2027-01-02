@@ -20,10 +20,12 @@ class UpdateWorkspaceThemeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWorkspaceThemeRequest) -> dict:
+def _serialize_json(value: UpdateWorkspaceThemeRequest) -> dict:
     out: dict = {}
     if "theme" in value:
         import capo_connect.types.workspace_theme
 
-        out["Theme"] = capo_connect.types.workspace_theme.serialize_json(value["theme"])
+        out["Theme"] = capo_connect.types.workspace_theme._serialize_json(
+            value["theme"]
+        )
     return out

@@ -11,21 +11,21 @@ AnalysisTypes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisTypes) -> list:
+def _serialize_json(value: AnalysisTypes) -> list:
     import capo_codeguru_reviewer.types.analysis_type
 
     out: list = []
     for item in value:
-        out.append(capo_codeguru_reviewer.types.analysis_type.serialize_json(item))
+        out.append(capo_codeguru_reviewer.types.analysis_type._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> AnalysisTypes:
+def _deserialize_json(data: list) -> AnalysisTypes:
     import capo_codeguru_reviewer.types.analysis_type
 
     out: AnalysisTypes = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codeguru_reviewer.types.analysis_type.deserialize_json(item))
+        out.append(capo_codeguru_reviewer.types.analysis_type._deserialize_json(item))
     return out

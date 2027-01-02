@@ -53,67 +53,67 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "AuthorizationNotFound":
-            raise capo_neptune.errors.authorization_not_found_fault.AuthorizationNotFoundFault.from_query(
+            raise capo_neptune.errors.authorization_not_found_fault.AuthorizationNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "CertificateNotFound":
-            raise capo_neptune.errors.certificate_not_found_fault.CertificateNotFoundFault.from_query(
+            raise capo_neptune.errors.certificate_not_found_fault.CertificateNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBInstanceAlreadyExists":
-            raise capo_neptune.errors.db_instance_already_exists_fault.DBInstanceAlreadyExistsFault.from_query(
+            raise capo_neptune.errors.db_instance_already_exists_fault.DBInstanceAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "DBInstanceNotFound":
-            raise capo_neptune.errors.db_instance_not_found_fault.DBInstanceNotFoundFault.from_query(
+            raise capo_neptune.errors.db_instance_not_found_fault.DBInstanceNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBParameterGroupNotFound":
-            raise capo_neptune.errors.db_parameter_group_not_found_fault.DBParameterGroupNotFoundFault.from_query(
+            raise capo_neptune.errors.db_parameter_group_not_found_fault.DBParameterGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBSecurityGroupNotFound":
-            raise capo_neptune.errors.db_security_group_not_found_fault.DBSecurityGroupNotFoundFault.from_query(
+            raise capo_neptune.errors.db_security_group_not_found_fault.DBSecurityGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBUpgradeDependencyFailure":
-            raise capo_neptune.errors.db_upgrade_dependency_failure_fault.DBUpgradeDependencyFailureFault.from_query(
+            raise capo_neptune.errors.db_upgrade_dependency_failure_fault.DBUpgradeDependencyFailureFault._from_query(
                 error_el, message, response=response
             )
         case "DomainNotFoundFault":
-            raise capo_neptune.errors.domain_not_found_fault.DomainNotFoundFault.from_query(
+            raise capo_neptune.errors.domain_not_found_fault.DomainNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InsufficientDBInstanceCapacity":
-            raise capo_neptune.errors.insufficient_db_instance_capacity_fault.InsufficientDBInstanceCapacityFault.from_query(
+            raise capo_neptune.errors.insufficient_db_instance_capacity_fault.InsufficientDBInstanceCapacityFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBInstanceState":
-            raise capo_neptune.errors.invalid_db_instance_state_fault.InvalidDBInstanceStateFault.from_query(
+            raise capo_neptune.errors.invalid_db_instance_state_fault.InvalidDBInstanceStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBSecurityGroupState":
-            raise capo_neptune.errors.invalid_db_security_group_state_fault.InvalidDBSecurityGroupStateFault.from_query(
+            raise capo_neptune.errors.invalid_db_security_group_state_fault.InvalidDBSecurityGroupStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidVPCNetworkStateFault":
-            raise capo_neptune.errors.invalid_vpc_network_state_fault.InvalidVPCNetworkStateFault.from_query(
+            raise capo_neptune.errors.invalid_vpc_network_state_fault.InvalidVPCNetworkStateFault._from_query(
                 error_el, message, response=response
             )
         case "OptionGroupNotFoundFault":
-            raise capo_neptune.errors.option_group_not_found_fault.OptionGroupNotFoundFault.from_query(
+            raise capo_neptune.errors.option_group_not_found_fault.OptionGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "ProvisionedIopsNotAvailableInAZFault":
-            raise capo_neptune.errors.provisioned_iops_not_available_in_az_fault.ProvisionedIopsNotAvailableInAZFault.from_query(
+            raise capo_neptune.errors.provisioned_iops_not_available_in_az_fault.ProvisionedIopsNotAvailableInAZFault._from_query(
                 error_el, message, response=response
             )
         case "StorageQuotaExceeded":
-            raise capo_neptune.errors.storage_quota_exceeded_fault.StorageQuotaExceededFault.from_query(
+            raise capo_neptune.errors.storage_quota_exceeded_fault.StorageQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "StorageTypeNotSupported":
-            raise capo_neptune.errors.storage_type_not_supported_fault.StorageTypeNotSupportedFault.from_query(
+            raise capo_neptune.errors.storage_type_not_supported_fault.StorageTypeNotSupportedFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -126,7 +126,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("ModifyDBInstanceResult")
     out: capo_neptune.types.modify_db_instance_result.ModifyDBInstanceResult = (
-        capo_neptune.types.modify_db_instance_result.deserialize_query(
+        capo_neptune.types.modify_db_instance_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -139,7 +139,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("ModifyDBInstanceResult")
     out: capo_neptune.types.modify_db_instance_result.ModifyDBInstanceResult = (
-        capo_neptune.types.modify_db_instance_result.deserialize_query(
+        capo_neptune.types.modify_db_instance_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -192,7 +192,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ModifyDBInstance"))
     pairs.append(("Version", "2014-10-31"))
-    capo_neptune.types.modify_db_instance_message.serialize_query(input_, pairs, "")
+    capo_neptune.types.modify_db_instance_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

@@ -21,7 +21,7 @@ class ClusterDrainPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterDrainPolicy) -> dict:
+def _serialize_aws_json_1_1(value: ClusterDrainPolicy) -> dict:
     out: dict = {}
     if "drain_timeout_in_seconds" in value:
         out["DrainTimeoutInSeconds"] = value["drain_timeout_in_seconds"]
@@ -29,14 +29,14 @@ def serialize_aws_json_1_1(value: ClusterDrainPolicy) -> dict:
         import capo_sagemaker.types.cluster_on_drain_timeout
 
         out["OnDrainTimeout"] = (
-            capo_sagemaker.types.cluster_on_drain_timeout.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_on_drain_timeout._serialize_aws_json_1_1(
                 value["on_drain_timeout"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ClusterDrainPolicy:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterDrainPolicy:
     out: ClusterDrainPolicy = {}  # type: ignore[typeddict-item]
     if data.get("DrainTimeoutInSeconds") is not None:
         out["drain_timeout_in_seconds"] = data["DrainTimeoutInSeconds"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterDrainPolicy:
         import capo_sagemaker.types.cluster_on_drain_timeout
 
         out["on_drain_timeout"] = (
-            capo_sagemaker.types.cluster_on_drain_timeout.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_on_drain_timeout._deserialize_aws_json_1_1(
                 data["OnDrainTimeout"]
             )
         )

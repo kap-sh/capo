@@ -19,12 +19,12 @@ class ServiceJobEvaluateOnExit(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceJobEvaluateOnExit) -> dict:
+def _serialize_json(value: ServiceJobEvaluateOnExit) -> dict:
     out: dict = {}
     if "action" in value:
         import capo_batch.types.service_job_retry_action
 
-        out["action"] = capo_batch.types.service_job_retry_action.serialize_json(
+        out["action"] = capo_batch.types.service_job_retry_action._serialize_json(
             value["action"]
         )
     if "on_status_reason" in value:
@@ -32,12 +32,12 @@ def serialize_json(value: ServiceJobEvaluateOnExit) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ServiceJobEvaluateOnExit:
+def _deserialize_json(data: dict) -> ServiceJobEvaluateOnExit:
     out: ServiceJobEvaluateOnExit = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:
         import capo_batch.types.service_job_retry_action
 
-        out["action"] = capo_batch.types.service_job_retry_action.deserialize_json(
+        out["action"] = capo_batch.types.service_job_retry_action._deserialize_json(
             data["action"]
         )
     if data.get("onStatusReason") is not None:

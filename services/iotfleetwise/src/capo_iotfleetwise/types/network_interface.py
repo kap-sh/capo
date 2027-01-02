@@ -33,19 +33,21 @@ class NetworkInterface(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: NetworkInterface) -> dict:
+def _serialize_aws_json_1_0(value: NetworkInterface) -> dict:
     out: dict = {}
     out["interfaceId"] = value["interface_id"]
     import capo_iotfleetwise.types.network_interface_type
 
-    out["type"] = capo_iotfleetwise.types.network_interface_type.serialize_aws_json_1_0(
-        value["type"]
+    out["type"] = (
+        capo_iotfleetwise.types.network_interface_type._serialize_aws_json_1_0(
+            value["type"]
+        )
     )
     if "can_interface" in value:
         import capo_iotfleetwise.types.can_interface
 
         out["canInterface"] = (
-            capo_iotfleetwise.types.can_interface.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.can_interface._serialize_aws_json_1_0(
                 value["can_interface"]
             )
         )
@@ -53,7 +55,7 @@ def serialize_aws_json_1_0(value: NetworkInterface) -> dict:
         import capo_iotfleetwise.types.obd_interface
 
         out["obdInterface"] = (
-            capo_iotfleetwise.types.obd_interface.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.obd_interface._serialize_aws_json_1_0(
                 value["obd_interface"]
             )
         )
@@ -61,7 +63,7 @@ def serialize_aws_json_1_0(value: NetworkInterface) -> dict:
         import capo_iotfleetwise.types.vehicle_middleware
 
         out["vehicleMiddleware"] = (
-            capo_iotfleetwise.types.vehicle_middleware.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.vehicle_middleware._serialize_aws_json_1_0(
                 value["vehicle_middleware"]
             )
         )
@@ -69,14 +71,14 @@ def serialize_aws_json_1_0(value: NetworkInterface) -> dict:
         import capo_iotfleetwise.types.custom_decoding_interface
 
         out["customDecodingInterface"] = (
-            capo_iotfleetwise.types.custom_decoding_interface.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.custom_decoding_interface._serialize_aws_json_1_0(
                 value["custom_decoding_interface"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> NetworkInterface:
+def _deserialize_aws_json_1_0(data: dict) -> NetworkInterface:
     out: NetworkInterface = {}  # type: ignore[typeddict-item]
     if data.get("interfaceId") is not None:
         out["interface_id"] = data["interfaceId"]
@@ -86,7 +88,7 @@ def deserialize_aws_json_1_0(data: dict) -> NetworkInterface:
         import capo_iotfleetwise.types.network_interface_type
 
         out["type"] = (
-            capo_iotfleetwise.types.network_interface_type.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.network_interface_type._deserialize_aws_json_1_0(
                 data["type"]
             )
         )
@@ -100,7 +102,7 @@ def deserialize_aws_json_1_0(data: dict) -> NetworkInterface:
         import capo_iotfleetwise.types.can_interface
 
         out["can_interface"] = (
-            capo_iotfleetwise.types.can_interface.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.can_interface._deserialize_aws_json_1_0(
                 data["canInterface"]
             )
         )
@@ -108,7 +110,7 @@ def deserialize_aws_json_1_0(data: dict) -> NetworkInterface:
         import capo_iotfleetwise.types.obd_interface
 
         out["obd_interface"] = (
-            capo_iotfleetwise.types.obd_interface.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.obd_interface._deserialize_aws_json_1_0(
                 data["obdInterface"]
             )
         )
@@ -116,7 +118,7 @@ def deserialize_aws_json_1_0(data: dict) -> NetworkInterface:
         import capo_iotfleetwise.types.vehicle_middleware
 
         out["vehicle_middleware"] = (
-            capo_iotfleetwise.types.vehicle_middleware.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.vehicle_middleware._deserialize_aws_json_1_0(
                 data["vehicleMiddleware"]
             )
         )
@@ -124,7 +126,7 @@ def deserialize_aws_json_1_0(data: dict) -> NetworkInterface:
         import capo_iotfleetwise.types.custom_decoding_interface
 
         out["custom_decoding_interface"] = (
-            capo_iotfleetwise.types.custom_decoding_interface.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.custom_decoding_interface._deserialize_aws_json_1_0(
                 data["customDecodingInterface"]
             )
         )

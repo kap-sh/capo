@@ -19,12 +19,12 @@ class DescribeLaunchConfigurationTemplatesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeLaunchConfigurationTemplatesResponse:
+def _deserialize_json(data: dict) -> DescribeLaunchConfigurationTemplatesResponse:
     out: DescribeLaunchConfigurationTemplatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_drs.types.launch_configuration_templates
 
-        out["items"] = capo_drs.types.launch_configuration_templates.deserialize_json(
+        out["items"] = capo_drs.types.launch_configuration_templates._deserialize_json(
             data["items"]
         )
     if data.get("nextToken") is not None:
@@ -32,14 +32,14 @@ def deserialize_json(data: dict) -> DescribeLaunchConfigurationTemplatesResponse
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: DescribeLaunchConfigurationTemplatesResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_drs.types.launch_configuration_templates
 
-        out["items"] = capo_drs.types.launch_configuration_templates.redact_sensitive(
+        out["items"] = capo_drs.types.launch_configuration_templates._redact_sensitive(
             value["items"]
         )
     return out

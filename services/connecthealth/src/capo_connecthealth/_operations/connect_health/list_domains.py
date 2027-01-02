@@ -37,7 +37,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_connecthealth.types.list_domains_output.ListDomainsOutput:
     out: capo_connecthealth.types.list_domains_output.ListDomainsOutput = (
-        capo_connecthealth.types.list_domains_output.deserialize_json(
+        capo_connecthealth.types.list_domains_output._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -48,7 +48,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_connecthealth.types.list_domains_output.ListDomainsOutput:
     out: capo_connecthealth.types.list_domains_output.ListDomainsOutput = (
-        capo_connecthealth.types.list_domains_output.deserialize_json(
+        capo_connecthealth.types.list_domains_output._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -100,7 +100,9 @@ def build_request(
         params.append(
             (
                 "status",
-                capo_connecthealth.types.domain_status.serialize_json(input_["status"]),
+                capo_connecthealth.types.domain_status._serialize_json(
+                    input_["status"]
+                ),
             )
         )
     if "max_results" in input_:

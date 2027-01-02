@@ -63,7 +63,7 @@ class UpdateKxEnvironmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateKxEnvironmentResponse:
+def _deserialize_json(data: dict) -> UpdateKxEnvironmentResponse:
     out: UpdateKxEnvironmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -74,19 +74,19 @@ def deserialize_json(data: dict) -> UpdateKxEnvironmentResponse:
     if data.get("status") is not None:
         import capo_finspace.types.environment_status
 
-        out["status"] = capo_finspace.types.environment_status.deserialize_json(
+        out["status"] = capo_finspace.types.environment_status._deserialize_json(
             data["status"]
         )
     if data.get("tgwStatus") is not None:
         import capo_finspace.types.tgw_status
 
-        out["tgw_status"] = capo_finspace.types.tgw_status.deserialize_json(
+        out["tgw_status"] = capo_finspace.types.tgw_status._deserialize_json(
             data["tgwStatus"]
         )
     if data.get("dnsStatus") is not None:
         import capo_finspace.types.dns_status
 
-        out["dns_status"] = capo_finspace.types.dns_status.deserialize_json(
+        out["dns_status"] = capo_finspace.types.dns_status._deserialize_json(
             data["dnsStatus"]
         )
     if data.get("errorMessage") is not None:
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> UpdateKxEnvironmentResponse:
         import capo_finspace.types.transit_gateway_configuration
 
         out["transit_gateway_configuration"] = (
-            capo_finspace.types.transit_gateway_configuration.deserialize_json(
+            capo_finspace.types.transit_gateway_configuration._deserialize_json(
                 data["transitGatewayConfiguration"]
             )
         )
@@ -111,27 +111,27 @@ def deserialize_json(data: dict) -> UpdateKxEnvironmentResponse:
         import capo_finspace.types.custom_dns_configuration
 
         out["custom_dns_configuration"] = (
-            capo_finspace.types.custom_dns_configuration.deserialize_json(
+            capo_finspace.types.custom_dns_configuration._deserialize_json(
                 data["customDNSConfiguration"]
             )
         )
     if data.get("creationTimestamp") is not None:
         import capo_finspace.types.timestamp
 
-        out["creation_timestamp"] = capo_finspace.types.timestamp.deserialize_json(
+        out["creation_timestamp"] = capo_finspace.types.timestamp._deserialize_json(
             data["creationTimestamp"]
         )
     if data.get("updateTimestamp") is not None:
         import capo_finspace.types.timestamp
 
-        out["update_timestamp"] = capo_finspace.types.timestamp.deserialize_json(
+        out["update_timestamp"] = capo_finspace.types.timestamp._deserialize_json(
             data["updateTimestamp"]
         )
     if data.get("availabilityZoneIds") is not None:
         import capo_finspace.types.availability_zone_ids
 
         out["availability_zone_ids"] = (
-            capo_finspace.types.availability_zone_ids.deserialize_json(
+            capo_finspace.types.availability_zone_ids._deserialize_json(
                 data["availabilityZoneIds"]
             )
         )

@@ -17,25 +17,29 @@ class ListAttendeesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAttendeesResponse:
+def _deserialize_json(data: dict) -> ListAttendeesResponse:
     out: ListAttendeesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Attendees") is not None:
         import capo_chime_sdk_meetings.types.attendee_list
 
-        out["attendees"] = capo_chime_sdk_meetings.types.attendee_list.deserialize_json(
-            data["Attendees"]
+        out["attendees"] = (
+            capo_chime_sdk_meetings.types.attendee_list._deserialize_json(
+                data["Attendees"]
+            )
         )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     return out
 
 
-def redact_sensitive(value: ListAttendeesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListAttendeesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attendees" in value:
         import capo_chime_sdk_meetings.types.attendee_list
 
-        out["attendees"] = capo_chime_sdk_meetings.types.attendee_list.redact_sensitive(
-            value["attendees"]
+        out["attendees"] = (
+            capo_chime_sdk_meetings.types.attendee_list._redact_sensitive(
+                value["attendees"]
+            )
         )
     return out

@@ -9,9 +9,9 @@ ImpactedServicesList: TypeAlias = list["capo_security_ir.types.aws_service.AwsSe
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImpactedServicesList) -> list:
+def _serialize_json(value: ImpactedServicesList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ImpactedServicesList:
+def _deserialize_json(data: list) -> ImpactedServicesList:
     return [item for item in data if item is not None]

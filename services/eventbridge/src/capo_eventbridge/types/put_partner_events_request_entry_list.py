@@ -11,13 +11,13 @@ PutPartnerEventsRequestEntryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutPartnerEventsRequestEntryList) -> list:
+def _serialize_aws_json_1_1(value: PutPartnerEventsRequestEntryList) -> list:
     import capo_eventbridge.types.put_partner_events_request_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_eventbridge.types.put_partner_events_request_entry.serialize_aws_json_1_1(
+            capo_eventbridge.types.put_partner_events_request_entry._serialize_aws_json_1_1(
                 item
             )
         )

@@ -11,7 +11,7 @@ IdleDimensions: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> IdleDimensions:
+def _deserialize_aws_json_1_0(data: list) -> IdleDimensions:
     import capo_compute_optimizer.types.idle_dimension
 
     out: IdleDimensions = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_0(data: list) -> IdleDimensions:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.idle_dimension.deserialize_aws_json_1_0(item)
+            capo_compute_optimizer.types.idle_dimension._deserialize_aws_json_1_0(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> IdleDimensions:
+def _deserialize_cbor(data: list) -> IdleDimensions:
     import capo_compute_optimizer.types.idle_dimension
 
     out: IdleDimensions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_compute_optimizer.types.idle_dimension.deserialize_cbor(item))
+        out.append(capo_compute_optimizer.types.idle_dimension._deserialize_cbor(item))
     return out

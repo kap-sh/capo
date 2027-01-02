@@ -8,6 +8,6 @@ class UpdateLogLevelsByResourceTypesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateLogLevelsByResourceTypesResponse:
+def _deserialize_json(data: dict) -> UpdateLogLevelsByResourceTypesResponse:
     out: UpdateLogLevelsByResourceTypesResponse = {}  # type: ignore[typeddict-item]
     return out

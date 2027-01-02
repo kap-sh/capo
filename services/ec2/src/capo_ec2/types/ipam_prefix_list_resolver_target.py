@@ -56,7 +56,7 @@ class IpamPrefixListResolverTarget(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamPrefixListResolverTarget:
+def _deserialize_ec2_query(el: Element) -> IpamPrefixListResolverTarget:
     out: IpamPrefixListResolverTarget = {}  # type: ignore[typeddict-item]
     child_ipam_prefix_list_resolver_target_id = el.find(
         "ipamPrefixListResolverTargetId"
@@ -105,7 +105,7 @@ def deserialize_ec2_query(el: Element) -> IpamPrefixListResolverTarget:
         import capo_ec2.types.ipam_prefix_list_resolver_target_state
 
         out["state"] = (
-            capo_ec2.types.ipam_prefix_list_resolver_target_state.deserialize_ec2_query(
+            capo_ec2.types.ipam_prefix_list_resolver_target_state._deserialize_ec2_query(
                 child_state
             )
         )
@@ -113,5 +113,5 @@ def deserialize_ec2_query(el: Element) -> IpamPrefixListResolverTarget:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

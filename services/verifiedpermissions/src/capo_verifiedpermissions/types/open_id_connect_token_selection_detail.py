@@ -28,12 +28,12 @@ OpenIdConnectTokenSelectionDetail: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> OpenIdConnectTokenSelectionDetail:
+def _deserialize_aws_json_1_0(data: dict) -> OpenIdConnectTokenSelectionDetail:
     if data.get("accessTokenOnly") is not None:
         import capo_verifiedpermissions.types.open_id_connect_access_token_configuration_detail
 
         return {
-            "accessTokenOnly": capo_verifiedpermissions.types.open_id_connect_access_token_configuration_detail.deserialize_aws_json_1_0(
+            "accessTokenOnly": capo_verifiedpermissions.types.open_id_connect_access_token_configuration_detail._deserialize_aws_json_1_0(
                 data["accessTokenOnly"]
             )
         }
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> OpenIdConnectTokenSelectionDetail:
         import capo_verifiedpermissions.types.open_id_connect_identity_token_configuration_detail
 
         return {
-            "identityTokenOnly": capo_verifiedpermissions.types.open_id_connect_identity_token_configuration_detail.deserialize_aws_json_1_0(
+            "identityTokenOnly": capo_verifiedpermissions.types.open_id_connect_identity_token_configuration_detail._deserialize_aws_json_1_0(
                 data["identityTokenOnly"]
             )
         }
@@ -56,13 +56,13 @@ def deserialize_aws_json_1_0(data: dict) -> OpenIdConnectTokenSelectionDetail:
         )
 
 
-def redact_sensitive(value: OpenIdConnectTokenSelectionDetail) -> dict[str, Any]:
+def _redact_sensitive(value: OpenIdConnectTokenSelectionDetail) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "accessTokenOnly" in value:
         import capo_verifiedpermissions.types.open_id_connect_access_token_configuration_detail
 
         out["accessTokenOnly"] = (
-            capo_verifiedpermissions.types.open_id_connect_access_token_configuration_detail.redact_sensitive(
+            capo_verifiedpermissions.types.open_id_connect_access_token_configuration_detail._redact_sensitive(
                 value["accessTokenOnly"]
             )
         )
@@ -70,7 +70,7 @@ def redact_sensitive(value: OpenIdConnectTokenSelectionDetail) -> dict[str, Any]
         import capo_verifiedpermissions.types.open_id_connect_identity_token_configuration_detail
 
         out["identityTokenOnly"] = (
-            capo_verifiedpermissions.types.open_id_connect_identity_token_configuration_detail.redact_sensitive(
+            capo_verifiedpermissions.types.open_id_connect_identity_token_configuration_detail._redact_sensitive(
                 value["identityTokenOnly"]
             )
         )

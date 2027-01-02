@@ -14,7 +14,7 @@ class CreateSchemaResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSchemaResponse:
+def _deserialize_json(data: dict) -> CreateSchemaResponse:
     out: CreateSchemaResponse = {}  # type: ignore[typeddict-item]
     if data.get("SchemaArn") is not None:
         out["schema_arn"] = data["SchemaArn"]

@@ -35,11 +35,11 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "DirectConnectClientException":
-            raise capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException.from_cbor(
+            raise capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException._from_cbor(
                 data, message, response=response
             )
         case "DirectConnectServerException":
-            raise capo_direct_connect.errors.direct_connect_server_exception.DirectConnectServerException.from_cbor(
+            raise capo_direct_connect.errors.direct_connect_server_exception.DirectConnectServerException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -48,7 +48,7 @@ def handle_error(response: zapros.Response) -> Never:
 
 def handle_response(response: zapros.Response) -> capo_direct_connect.types.lag.Lag:
     out: capo_direct_connect.types.lag.Lag = (
-        capo_direct_connect.types.lag.deserialize_cbor(cbor.loads(response.read()))
+        capo_direct_connect.types.lag._deserialize_cbor(cbor.loads(response.read()))
     )
     return out
 
@@ -57,7 +57,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_direct_connect.types.lag.Lag:
     out: capo_direct_connect.types.lag.Lag = (
-        capo_direct_connect.types.lag.deserialize_cbor(
+        capo_direct_connect.types.lag._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -110,7 +110,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_direct_connect.types.delete_lag_request.serialize_cbor(input_)
+        capo_direct_connect.types.delete_lag_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

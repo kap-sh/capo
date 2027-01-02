@@ -14,7 +14,7 @@ class AddPolicyGrantOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AddPolicyGrantOutput:
+def _deserialize_json(data: dict) -> AddPolicyGrantOutput:
     out: AddPolicyGrantOutput = {}  # type: ignore[typeddict-item]
     if data.get("grantId") is not None:
         out["grant_id"] = data["grantId"]

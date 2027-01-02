@@ -17,14 +17,14 @@ class HdfsNameNode(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HdfsNameNode) -> dict:
+def _serialize_aws_json_1_1(value: HdfsNameNode) -> dict:
     out: dict = {}
     out["Hostname"] = value["hostname"]
     out["Port"] = value["port"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HdfsNameNode:
+def _deserialize_aws_json_1_1(data: dict) -> HdfsNameNode:
     out: HdfsNameNode = {}  # type: ignore[typeddict-item]
     if data.get("Hostname") is not None:
         out["hostname"] = data["Hostname"]
@@ -38,14 +38,14 @@ def deserialize_aws_json_1_1(data: dict) -> HdfsNameNode:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: HdfsNameNode) -> dict:
+def _serialize_cbor(value: HdfsNameNode) -> dict:
     out: dict = {}
     out["Hostname"] = value["hostname"]
     out["Port"] = value["port"]
     return out
 
 
-def deserialize_cbor(data: dict) -> HdfsNameNode:
+def _deserialize_cbor(data: dict) -> HdfsNameNode:
     out: HdfsNameNode = {}  # type: ignore[typeddict-item]
     if data.get("Hostname") is not None:
         out["hostname"] = data["Hostname"]

@@ -19,7 +19,7 @@ class CreateDataQualityEvaluationConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateDataQualityEvaluationConfigResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateDataQualityEvaluationConfigResponse:
     out: CreateDataQualityEvaluationConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateDataQualityEvaluationConfigRes
         import capo_glue.types.data_quality_evaluation_run_mode
 
         out["evaluation_run_mode"] = (
-            capo_glue.types.data_quality_evaluation_run_mode.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_evaluation_run_mode._deserialize_aws_json_1_1(
                 data["EvaluationRunMode"]
             )
         )

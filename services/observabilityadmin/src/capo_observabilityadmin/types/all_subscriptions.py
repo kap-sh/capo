@@ -8,11 +8,11 @@ class AllSubscriptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AllSubscriptions) -> dict:
+def _serialize_json(value: AllSubscriptions) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> AllSubscriptions:
+def _deserialize_json(data: dict) -> AllSubscriptions:
     out: AllSubscriptions = {}  # type: ignore[typeddict-item]
     return out

@@ -22,7 +22,7 @@ LakeFormationScopeUnion: TypeAlias = (
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: LakeFormationScopeUnion, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if "$unknown" in value:
@@ -32,20 +32,20 @@ def serialize_query(
     elif "LakeFormationQuery" in value:
         import capo_redshift.types.lake_formation_query
 
-        capo_redshift.types.lake_formation_query.serialize_query(
+        capo_redshift.types.lake_formation_query._serialize_query(
             value["LakeFormationQuery"], pairs, f"{prefix}.LakeFormationQuery"
         )
     else:
         raise SerializationError("LakeFormationScopeUnion: no variant present")
 
 
-def deserialize_query(el: Element) -> LakeFormationScopeUnion:
+def _deserialize_query(el: Element) -> LakeFormationScopeUnion:
     for child in el:
         if child.tag == "LakeFormationQuery":
             import capo_redshift.types.lake_formation_query
 
             return {
-                "LakeFormationQuery": capo_redshift.types.lake_formation_query.deserialize_query(
+                "LakeFormationQuery": capo_redshift.types.lake_formation_query._deserialize_query(
                     child
                 )
             }

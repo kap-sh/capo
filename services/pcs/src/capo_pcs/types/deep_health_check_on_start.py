@@ -21,13 +21,13 @@ class DeepHealthCheckOnStart(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeepHealthCheckOnStart) -> dict:
+def _serialize_aws_json_1_0(value: DeepHealthCheckOnStart) -> dict:
     out: dict = {}
     if "profile" in value:
         import capo_pcs.types.deep_health_check_on_start_profile
 
         out["profile"] = (
-            capo_pcs.types.deep_health_check_on_start_profile.serialize_aws_json_1_0(
+            capo_pcs.types.deep_health_check_on_start_profile._serialize_aws_json_1_0(
                 value["profile"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_0(value: DeepHealthCheckOnStart) -> dict:
         import capo_pcs.types.deep_health_check_on_start_repair_action
 
         out["repairAction"] = (
-            capo_pcs.types.deep_health_check_on_start_repair_action.serialize_aws_json_1_0(
+            capo_pcs.types.deep_health_check_on_start_repair_action._serialize_aws_json_1_0(
                 value["repair_action"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DeepHealthCheckOnStart:
+def _deserialize_aws_json_1_0(data: dict) -> DeepHealthCheckOnStart:
     out: DeepHealthCheckOnStart = {}  # type: ignore[typeddict-item]
     if data.get("profile") is not None:
         import capo_pcs.types.deep_health_check_on_start_profile
 
         out["profile"] = (
-            capo_pcs.types.deep_health_check_on_start_profile.deserialize_aws_json_1_0(
+            capo_pcs.types.deep_health_check_on_start_profile._deserialize_aws_json_1_0(
                 data["profile"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeepHealthCheckOnStart:
         import capo_pcs.types.deep_health_check_on_start_repair_action
 
         out["repair_action"] = (
-            capo_pcs.types.deep_health_check_on_start_repair_action.deserialize_aws_json_1_0(
+            capo_pcs.types.deep_health_check_on_start_repair_action._deserialize_aws_json_1_0(
                 data["repairAction"]
             )
         )

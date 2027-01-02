@@ -23,22 +23,22 @@ class Mount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mount) -> dict:
+def _serialize_json(value: Mount) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["relativePath"] = value["relative_path"]
     import capo_iotsitewise.types.mount_source
 
-    out["source"] = capo_iotsitewise.types.mount_source.serialize_json(value["source"])
+    out["source"] = capo_iotsitewise.types.mount_source._serialize_json(value["source"])
     import capo_iotsitewise.types.mount_storage_type
 
-    out["storageType"] = capo_iotsitewise.types.mount_storage_type.serialize_json(
+    out["storageType"] = capo_iotsitewise.types.mount_storage_type._serialize_json(
         value["storage_type"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> Mount:
+def _deserialize_json(data: dict) -> Mount:
     out: Mount = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> Mount:
     if data.get("source") is not None:
         import capo_iotsitewise.types.mount_source
 
-        out["source"] = capo_iotsitewise.types.mount_source.deserialize_json(
+        out["source"] = capo_iotsitewise.types.mount_source._deserialize_json(
             data["source"]
         )
     else:
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> Mount:
         import capo_iotsitewise.types.mount_storage_type
 
         out["storage_type"] = (
-            capo_iotsitewise.types.mount_storage_type.deserialize_json(
+            capo_iotsitewise.types.mount_storage_type._deserialize_json(
                 data["storageType"]
             )
         )

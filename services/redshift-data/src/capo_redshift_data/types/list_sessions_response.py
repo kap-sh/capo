@@ -17,13 +17,13 @@ class ListSessionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListSessionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListSessionsResponse:
     out: ListSessionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Sessions") is not None:
         import capo_redshift_data.types.session_list
 
         out["sessions"] = (
-            capo_redshift_data.types.session_list.deserialize_aws_json_1_1(
+            capo_redshift_data.types.session_list._deserialize_aws_json_1_1(
                 data["Sessions"]
             )
         )

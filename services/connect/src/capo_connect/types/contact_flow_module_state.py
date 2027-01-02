@@ -9,9 +9,9 @@ ContactFlowModuleState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactFlowModuleState) -> str:
+def _serialize_json(value: ContactFlowModuleState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ContactFlowModuleState:
+def _deserialize_json(data: str) -> ContactFlowModuleState:
     return cast(ContactFlowModuleState, data)

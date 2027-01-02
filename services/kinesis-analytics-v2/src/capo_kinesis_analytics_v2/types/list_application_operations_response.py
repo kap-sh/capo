@@ -17,13 +17,13 @@ class ListApplicationOperationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListApplicationOperationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListApplicationOperationsResponse:
     out: ListApplicationOperationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationOperationInfoList") is not None:
         import capo_kinesis_analytics_v2.types.application_operation_info_list
 
         out["application_operation_info_list"] = (
-            capo_kinesis_analytics_v2.types.application_operation_info_list.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_operation_info_list._deserialize_aws_json_1_1(
                 data["ApplicationOperationInfoList"]
             )
         )

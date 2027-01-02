@@ -31,7 +31,7 @@ class ViewFrame(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ViewFrame) -> dict:
+def _serialize_json(value: ViewFrame) -> dict:
     out: dict = {}
     out["StartColumnIndex"] = value["start_column_index"]
     if "column_range" in value:
@@ -39,7 +39,7 @@ def serialize_json(value: ViewFrame) -> dict:
     if "hidden_columns" in value:
         import capo_databrew.types.hidden_column_list
 
-        out["HiddenColumns"] = capo_databrew.types.hidden_column_list.serialize_json(
+        out["HiddenColumns"] = capo_databrew.types.hidden_column_list._serialize_json(
             value["hidden_columns"]
         )
     if "start_row_index" in value:
@@ -49,7 +49,7 @@ def serialize_json(value: ViewFrame) -> dict:
     if "analytics" in value:
         import capo_databrew.types.analytics_mode
 
-        out["Analytics"] = capo_databrew.types.analytics_mode.serialize_json(
+        out["Analytics"] = capo_databrew.types.analytics_mode._serialize_json(
             value["analytics"]
         )
     return out

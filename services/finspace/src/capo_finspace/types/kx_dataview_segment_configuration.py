@@ -20,12 +20,12 @@ class KxDataviewSegmentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KxDataviewSegmentConfiguration) -> dict:
+def _serialize_json(value: KxDataviewSegmentConfiguration) -> dict:
     out: dict = {}
     import capo_finspace.types.segment_configuration_db_path_list
 
     out["dbPaths"] = (
-        capo_finspace.types.segment_configuration_db_path_list.serialize_json(
+        capo_finspace.types.segment_configuration_db_path_list._serialize_json(
             value["db_paths"]
         )
     )
@@ -34,13 +34,13 @@ def serialize_json(value: KxDataviewSegmentConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> KxDataviewSegmentConfiguration:
+def _deserialize_json(data: dict) -> KxDataviewSegmentConfiguration:
     out: KxDataviewSegmentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("dbPaths") is not None:
         import capo_finspace.types.segment_configuration_db_path_list
 
         out["db_paths"] = (
-            capo_finspace.types.segment_configuration_db_path_list.deserialize_json(
+            capo_finspace.types.segment_configuration_db_path_list._deserialize_json(
                 data["dbPaths"]
             )
         )

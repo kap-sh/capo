@@ -29,7 +29,7 @@ class CreateSolNetworkPackageOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSolNetworkPackageOutput:
+def _deserialize_json(data: dict) -> CreateSolNetworkPackageOutput:
     out: CreateSolNetworkPackageOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> CreateSolNetworkPackageOutput:
         import capo_tnb.types.nsd_onboarding_state
 
         out["nsd_onboarding_state"] = (
-            capo_tnb.types.nsd_onboarding_state.deserialize_json(
+            capo_tnb.types.nsd_onboarding_state._deserialize_json(
                 data["nsdOnboardingState"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> CreateSolNetworkPackageOutput:
         import capo_tnb.types.nsd_operational_state
 
         out["nsd_operational_state"] = (
-            capo_tnb.types.nsd_operational_state.deserialize_json(
+            capo_tnb.types.nsd_operational_state._deserialize_json(
                 data["nsdOperationalState"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> CreateSolNetworkPackageOutput:
     if data.get("nsdUsageState") is not None:
         import capo_tnb.types.nsd_usage_state
 
-        out["nsd_usage_state"] = capo_tnb.types.nsd_usage_state.deserialize_json(
+        out["nsd_usage_state"] = capo_tnb.types.nsd_usage_state._deserialize_json(
             data["nsdUsageState"]
         )
     else:
@@ -82,11 +82,11 @@ def deserialize_json(data: dict) -> CreateSolNetworkPackageOutput:
     if data.get("tags") is not None:
         import capo_tnb.types.tag_map
 
-        out["tags"] = capo_tnb.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_tnb.types.tag_map._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: CreateSolNetworkPackageOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateSolNetworkPackageOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

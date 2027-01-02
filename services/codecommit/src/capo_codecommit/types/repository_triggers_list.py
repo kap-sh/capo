@@ -11,18 +11,18 @@ RepositoryTriggersList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RepositoryTriggersList) -> list:
+def _serialize_aws_json_1_1(value: RepositoryTriggersList) -> list:
     import capo_codecommit.types.repository_trigger
 
     out: list = []
     for item in value:
         out.append(
-            capo_codecommit.types.repository_trigger.serialize_aws_json_1_1(item)
+            capo_codecommit.types.repository_trigger._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> RepositoryTriggersList:
+def _deserialize_aws_json_1_1(data: list) -> RepositoryTriggersList:
     import capo_codecommit.types.repository_trigger
 
     out: RepositoryTriggersList = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> RepositoryTriggersList:
         if item is None:
             continue
         out.append(
-            capo_codecommit.types.repository_trigger.deserialize_aws_json_1_1(item)
+            capo_codecommit.types.repository_trigger._deserialize_aws_json_1_1(item)
         )
     return out

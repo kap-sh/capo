@@ -20,6 +20,6 @@ class DeleteQueueFleetAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteQueueFleetAssociationRequest) -> dict:
+def _serialize_json(value: DeleteQueueFleetAssociationRequest) -> dict:
     out: dict = {}
     return out

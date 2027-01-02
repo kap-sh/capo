@@ -35,7 +35,7 @@ class CopyDestinationImageSetProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CopyDestinationImageSetProperties:
+def _deserialize_json(data: dict) -> CopyDestinationImageSetProperties:
     out: CopyDestinationImageSetProperties = {}  # type: ignore[typeddict-item]
     if data.get("imageSetId") is not None:
         out["image_set_id"] = data["imageSetId"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> CopyDestinationImageSetProperties:
         import capo_medical_imaging.types.image_set_state
 
         out["image_set_state"] = (
-            capo_medical_imaging.types.image_set_state.deserialize_json(
+            capo_medical_imaging.types.image_set_state._deserialize_json(
                 data["imageSetState"]
             )
         )
@@ -57,20 +57,20 @@ def deserialize_json(data: dict) -> CopyDestinationImageSetProperties:
         import capo_medical_imaging.types.image_set_workflow_status
 
         out["image_set_workflow_status"] = (
-            capo_medical_imaging.types.image_set_workflow_status.deserialize_json(
+            capo_medical_imaging.types.image_set_workflow_status._deserialize_json(
                 data["imageSetWorkflowStatus"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_medical_imaging.types.date
 
-        out["created_at"] = capo_medical_imaging.types.date.deserialize_json(
+        out["created_at"] = capo_medical_imaging.types.date._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_medical_imaging.types.date
 
-        out["updated_at"] = capo_medical_imaging.types.date.deserialize_json(
+        out["updated_at"] = capo_medical_imaging.types.date._deserialize_json(
             data["updatedAt"]
         )
     if data.get("imageSetArn") is not None:

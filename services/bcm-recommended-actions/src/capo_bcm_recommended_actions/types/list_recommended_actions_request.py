@@ -24,13 +24,13 @@ class ListRecommendedActionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListRecommendedActionsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListRecommendedActionsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_bcm_recommended_actions.types.request_filter
 
         out["filter"] = (
-            capo_bcm_recommended_actions.types.request_filter.serialize_aws_json_1_0(
+            capo_bcm_recommended_actions.types.request_filter._serialize_aws_json_1_0(
                 value["filter"]
             )
         )

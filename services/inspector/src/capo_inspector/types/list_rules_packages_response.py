@@ -19,13 +19,13 @@ class ListRulesPackagesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListRulesPackagesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListRulesPackagesResponse:
     out: ListRulesPackagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("rulesPackageArns") is not None:
         import capo_inspector.types.list_returned_arn_list
 
         out["rules_package_arns"] = (
-            capo_inspector.types.list_returned_arn_list.deserialize_aws_json_1_1(
+            capo_inspector.types.list_returned_arn_list._deserialize_aws_json_1_1(
                 data["rulesPackageArns"]
             )
         )

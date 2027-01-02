@@ -23,22 +23,22 @@ class MigrationOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MigrationOptions) -> dict:
+def _serialize_json(value: MigrationOptions) -> dict:
     out: dict = {}
     import capo_opensearch.types.migration_source
 
-    out["source"] = capo_opensearch.types.migration_source.serialize_json(
+    out["source"] = capo_opensearch.types.migration_source._serialize_json(
         value["source"]
     )
     import capo_opensearch.types.migration_workspace
 
-    out["workspace"] = capo_opensearch.types.migration_workspace.serialize_json(
+    out["workspace"] = capo_opensearch.types.migration_workspace._serialize_json(
         value["workspace"]
     )
     if "export_options" in value:
         import capo_opensearch.types.export_options
 
-        out["exportOptions"] = capo_opensearch.types.export_options.serialize_json(
+        out["exportOptions"] = capo_opensearch.types.export_options._serialize_json(
             value["export_options"]
         )
     if "conflict_resolution" in value:

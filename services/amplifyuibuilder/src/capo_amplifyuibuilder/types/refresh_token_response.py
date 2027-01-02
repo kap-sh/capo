@@ -16,7 +16,7 @@ class RefreshTokenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RefreshTokenResponse:
+def _deserialize_json(data: dict) -> RefreshTokenResponse:
     out: RefreshTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("accessToken") is not None:
         out["access_token"] = data["accessToken"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> RefreshTokenResponse:
     return out
 
 
-def redact_sensitive(value: RefreshTokenResponse) -> dict[str, Any]:
+def _redact_sensitive(value: RefreshTokenResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:
         out["access_token"] = "*** Sensitive Data Redacted ***"

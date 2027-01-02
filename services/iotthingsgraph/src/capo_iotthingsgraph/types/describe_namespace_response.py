@@ -28,7 +28,7 @@ class DescribeNamespaceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeNamespaceResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeNamespaceResponse:
     out: DescribeNamespaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("namespaceArn") is not None:
         out["namespace_arn"] = data["namespaceArn"]

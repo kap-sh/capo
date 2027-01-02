@@ -36,7 +36,7 @@ class DescribeCertificateProviderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeCertificateProviderResponse:
+def _deserialize_json(data: dict) -> DescribeCertificateProviderResponse:
     out: DescribeCertificateProviderResponse = {}  # type: ignore[typeddict-item]
     if data.get("certificateProviderName") is not None:
         out["certificate_provider_name"] = data["certificateProviderName"]
@@ -48,20 +48,20 @@ def deserialize_json(data: dict) -> DescribeCertificateProviderResponse:
         import capo_iot.types.certificate_provider_account_default_for_operations
 
         out["account_default_for_operations"] = (
-            capo_iot.types.certificate_provider_account_default_for_operations.deserialize_json(
+            capo_iot.types.certificate_provider_account_default_for_operations._deserialize_json(
                 data["accountDefaultForOperations"]
             )
         )
     if data.get("creationDate") is not None:
         import capo_iot.types.date_type
 
-        out["creation_date"] = capo_iot.types.date_type.deserialize_json(
+        out["creation_date"] = capo_iot.types.date_type._deserialize_json(
             data["creationDate"]
         )
     if data.get("lastModifiedDate") is not None:
         import capo_iot.types.date_type
 
-        out["last_modified_date"] = capo_iot.types.date_type.deserialize_json(
+        out["last_modified_date"] = capo_iot.types.date_type._deserialize_json(
             data["lastModifiedDate"]
         )
     return out

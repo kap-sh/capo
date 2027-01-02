@@ -18,7 +18,7 @@ class InstanceCreditSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceCreditSpecification:
+def _deserialize_ec2_query(el: Element) -> InstanceCreditSpecification:
     out: InstanceCreditSpecification = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")
     if child_instance_id is not None:

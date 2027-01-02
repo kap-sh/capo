@@ -17,14 +17,14 @@ class DescribeEngineDefaultParametersResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeEngineDefaultParametersResult:
+def _deserialize_query(el: Element) -> DescribeEngineDefaultParametersResult:
     out: DescribeEngineDefaultParametersResult = {}  # type: ignore[typeddict-item]
     child_engine_defaults = el.find("EngineDefaults")
     if child_engine_defaults is not None:
         import capo_elasticache.types.engine_defaults
 
         out["engine_defaults"] = (
-            capo_elasticache.types.engine_defaults.deserialize_query(
+            capo_elasticache.types.engine_defaults._deserialize_query(
                 child_engine_defaults
             )
         )

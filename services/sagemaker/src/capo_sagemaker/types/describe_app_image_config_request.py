@@ -16,7 +16,7 @@ class DescribeAppImageConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAppImageConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeAppImageConfigRequest) -> dict:
     out: dict = {}
     if "app_image_config_name" in value:
         out["AppImageConfigName"] = value["app_image_config_name"]

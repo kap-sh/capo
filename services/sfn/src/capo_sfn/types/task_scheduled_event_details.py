@@ -33,7 +33,7 @@ class TaskScheduledEventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TaskScheduledEventDetails:
+def _deserialize_aws_json_1_0(data: dict) -> TaskScheduledEventDetails:
     out: TaskScheduledEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:
         out["resource_type"] = data["resourceType"]
@@ -59,14 +59,14 @@ def deserialize_aws_json_1_0(data: dict) -> TaskScheduledEventDetails:
         import capo_sfn.types.task_credentials
 
         out["task_credentials"] = (
-            capo_sfn.types.task_credentials.deserialize_aws_json_1_0(
+            capo_sfn.types.task_credentials._deserialize_aws_json_1_0(
                 data["taskCredentials"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TaskScheduledEventDetails) -> dict[str, Any]:
+def _redact_sensitive(value: TaskScheduledEventDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:
         out["parameters"] = "*** Sensitive Data Redacted ***"

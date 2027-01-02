@@ -26,7 +26,7 @@ class SearchUsersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchUsersRequest) -> dict:
+def _serialize_aws_json_1_1(value: SearchUsersRequest) -> dict:
     out: dict = {}
     out["CollectionId"] = value["collection_id"]
     if "user_id" in value:

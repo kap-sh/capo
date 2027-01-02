@@ -86,7 +86,7 @@ class Instance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Instance:
+def _deserialize_aws_json_1_1(data: dict) -> Instance:
     out: Instance = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -97,14 +97,14 @@ def deserialize_aws_json_1_1(data: dict) -> Instance:
     if data.get("createdAt") is not None:
         import capo_lightsail.types.iso_date
 
-        out["created_at"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["created_at"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("location") is not None:
         import capo_lightsail.types.resource_location
 
         out["location"] = (
-            capo_lightsail.types.resource_location.deserialize_aws_json_1_1(
+            capo_lightsail.types.resource_location._deserialize_aws_json_1_1(
                 data["location"]
             )
         )
@@ -112,14 +112,14 @@ def deserialize_aws_json_1_1(data: dict) -> Instance:
         import capo_lightsail.types.resource_type
 
         out["resource_type"] = (
-            capo_lightsail.types.resource_type.deserialize_aws_json_1_1(
+            capo_lightsail.types.resource_type._deserialize_aws_json_1_1(
                 data["resourceType"]
             )
         )
     if data.get("tags") is not None:
         import capo_lightsail.types.tag_list
 
-        out["tags"] = capo_lightsail.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_lightsail.types.tag_list._deserialize_aws_json_1_1(
             data["tags"]
         )
     if data.get("blueprintId") is not None:
@@ -131,7 +131,7 @@ def deserialize_aws_json_1_1(data: dict) -> Instance:
     if data.get("addOns") is not None:
         import capo_lightsail.types.add_on_list
 
-        out["add_ons"] = capo_lightsail.types.add_on_list.deserialize_aws_json_1_1(
+        out["add_ons"] = capo_lightsail.types.add_on_list._deserialize_aws_json_1_1(
             data["addOns"]
         )
     if data.get("isStaticIp") is not None:
@@ -144,7 +144,7 @@ def deserialize_aws_json_1_1(data: dict) -> Instance:
         import capo_lightsail.types.ipv6_address_list
 
         out["ipv6_addresses"] = (
-            capo_lightsail.types.ipv6_address_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.ipv6_address_list._deserialize_aws_json_1_1(
                 data["ipv6Addresses"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_aws_json_1_1(data: dict) -> Instance:
         import capo_lightsail.types.ip_address_type
 
         out["ip_address_type"] = (
-            capo_lightsail.types.ip_address_type.deserialize_aws_json_1_1(
+            capo_lightsail.types.ip_address_type._deserialize_aws_json_1_1(
                 data["ipAddressType"]
             )
         )
@@ -160,7 +160,7 @@ def deserialize_aws_json_1_1(data: dict) -> Instance:
         import capo_lightsail.types.instance_hardware
 
         out["hardware"] = (
-            capo_lightsail.types.instance_hardware.deserialize_aws_json_1_1(
+            capo_lightsail.types.instance_hardware._deserialize_aws_json_1_1(
                 data["hardware"]
             )
         )
@@ -168,14 +168,14 @@ def deserialize_aws_json_1_1(data: dict) -> Instance:
         import capo_lightsail.types.instance_networking
 
         out["networking"] = (
-            capo_lightsail.types.instance_networking.deserialize_aws_json_1_1(
+            capo_lightsail.types.instance_networking._deserialize_aws_json_1_1(
                 data["networking"]
             )
         )
     if data.get("state") is not None:
         import capo_lightsail.types.instance_state
 
-        out["state"] = capo_lightsail.types.instance_state.deserialize_aws_json_1_1(
+        out["state"] = capo_lightsail.types.instance_state._deserialize_aws_json_1_1(
             data["state"]
         )
     if data.get("username") is not None:
@@ -186,7 +186,7 @@ def deserialize_aws_json_1_1(data: dict) -> Instance:
         import capo_lightsail.types.instance_metadata_options
 
         out["metadata_options"] = (
-            capo_lightsail.types.instance_metadata_options.deserialize_aws_json_1_1(
+            capo_lightsail.types.instance_metadata_options._deserialize_aws_json_1_1(
                 data["metadataOptions"]
             )
         )
@@ -194,7 +194,7 @@ def deserialize_aws_json_1_1(data: dict) -> Instance:
         import capo_lightsail.types.instance_health_status
 
         out["instance_status"] = (
-            capo_lightsail.types.instance_health_status.deserialize_aws_json_1_1(
+            capo_lightsail.types.instance_health_status._deserialize_aws_json_1_1(
                 data["instanceStatus"]
             )
         )
@@ -202,7 +202,7 @@ def deserialize_aws_json_1_1(data: dict) -> Instance:
         import capo_lightsail.types.instance_health_status
 
         out["system_status"] = (
-            capo_lightsail.types.instance_health_status.deserialize_aws_json_1_1(
+            capo_lightsail.types.instance_health_status._deserialize_aws_json_1_1(
                 data["systemStatus"]
             )
         )

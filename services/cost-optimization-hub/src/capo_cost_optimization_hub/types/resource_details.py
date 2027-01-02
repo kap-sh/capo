@@ -184,12 +184,12 @@ ResourceDetails: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ResourceDetails:
+def _deserialize_aws_json_1_0(data: dict) -> ResourceDetails:
     if data.get("lambdaFunction") is not None:
         import capo_cost_optimization_hub.types.lambda_function
 
         return {
-            "lambdaFunction": capo_cost_optimization_hub.types.lambda_function.deserialize_aws_json_1_0(
+            "lambdaFunction": capo_cost_optimization_hub.types.lambda_function._deserialize_aws_json_1_0(
                 data["lambdaFunction"]
             )
         }
@@ -197,7 +197,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceDetails:
         import capo_cost_optimization_hub.types.ecs_service
 
         return {
-            "ecsService": capo_cost_optimization_hub.types.ecs_service.deserialize_aws_json_1_0(
+            "ecsService": capo_cost_optimization_hub.types.ecs_service._deserialize_aws_json_1_0(
                 data["ecsService"]
             )
         }
@@ -205,7 +205,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceDetails:
         import capo_cost_optimization_hub.types.ec2_instance
 
         return {
-            "ec2Instance": capo_cost_optimization_hub.types.ec2_instance.deserialize_aws_json_1_0(
+            "ec2Instance": capo_cost_optimization_hub.types.ec2_instance._deserialize_aws_json_1_0(
                 data["ec2Instance"]
             )
         }
@@ -213,7 +213,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceDetails:
         import capo_cost_optimization_hub.types.ebs_volume
 
         return {
-            "ebsVolume": capo_cost_optimization_hub.types.ebs_volume.deserialize_aws_json_1_0(
+            "ebsVolume": capo_cost_optimization_hub.types.ebs_volume._deserialize_aws_json_1_0(
                 data["ebsVolume"]
             )
         }
@@ -221,7 +221,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceDetails:
         import capo_cost_optimization_hub.types.ec2_auto_scaling_group
 
         return {
-            "ec2AutoScalingGroup": capo_cost_optimization_hub.types.ec2_auto_scaling_group.deserialize_aws_json_1_0(
+            "ec2AutoScalingGroup": capo_cost_optimization_hub.types.ec2_auto_scaling_group._deserialize_aws_json_1_0(
                 data["ec2AutoScalingGroup"]
             )
         }
@@ -229,7 +229,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceDetails:
         import capo_cost_optimization_hub.types.ec2_reserved_instances
 
         return {
-            "ec2ReservedInstances": capo_cost_optimization_hub.types.ec2_reserved_instances.deserialize_aws_json_1_0(
+            "ec2ReservedInstances": capo_cost_optimization_hub.types.ec2_reserved_instances._deserialize_aws_json_1_0(
                 data["ec2ReservedInstances"]
             )
         }
@@ -237,7 +237,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceDetails:
         import capo_cost_optimization_hub.types.rds_reserved_instances
 
         return {
-            "rdsReservedInstances": capo_cost_optimization_hub.types.rds_reserved_instances.deserialize_aws_json_1_0(
+            "rdsReservedInstances": capo_cost_optimization_hub.types.rds_reserved_instances._deserialize_aws_json_1_0(
                 data["rdsReservedInstances"]
             )
         }
@@ -245,7 +245,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceDetails:
         import capo_cost_optimization_hub.types.elasti_cache_reserved_instances
 
         return {
-            "elastiCacheReservedInstances": capo_cost_optimization_hub.types.elasti_cache_reserved_instances.deserialize_aws_json_1_0(
+            "elastiCacheReservedInstances": capo_cost_optimization_hub.types.elasti_cache_reserved_instances._deserialize_aws_json_1_0(
                 data["elastiCacheReservedInstances"]
             )
         }
@@ -253,7 +253,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceDetails:
         import capo_cost_optimization_hub.types.open_search_reserved_instances
 
         return {
-            "openSearchReservedInstances": capo_cost_optimization_hub.types.open_search_reserved_instances.deserialize_aws_json_1_0(
+            "openSearchReservedInstances": capo_cost_optimization_hub.types.open_search_reserved_instances._deserialize_aws_json_1_0(
                 data["openSearchReservedInstances"]
             )
         }
@@ -261,7 +261,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceDetails:
         import capo_cost_optimization_hub.types.redshift_reserved_instances
 
         return {
-            "redshiftReservedInstances": capo_cost_optimization_hub.types.redshift_reserved_instances.deserialize_aws_json_1_0(
+            "redshiftReservedInstances": capo_cost_optimization_hub.types.redshift_reserved_instances._deserialize_aws_json_1_0(
                 data["redshiftReservedInstances"]
             )
         }
@@ -269,7 +269,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceDetails:
         import capo_cost_optimization_hub.types.ec2_instance_savings_plans
 
         return {
-            "ec2InstanceSavingsPlans": capo_cost_optimization_hub.types.ec2_instance_savings_plans.deserialize_aws_json_1_0(
+            "ec2InstanceSavingsPlans": capo_cost_optimization_hub.types.ec2_instance_savings_plans._deserialize_aws_json_1_0(
                 data["ec2InstanceSavingsPlans"]
             )
         }
@@ -277,7 +277,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceDetails:
         import capo_cost_optimization_hub.types.compute_savings_plans
 
         return {
-            "computeSavingsPlans": capo_cost_optimization_hub.types.compute_savings_plans.deserialize_aws_json_1_0(
+            "computeSavingsPlans": capo_cost_optimization_hub.types.compute_savings_plans._deserialize_aws_json_1_0(
                 data["computeSavingsPlans"]
             )
         }
@@ -285,7 +285,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceDetails:
         import capo_cost_optimization_hub.types.sage_maker_savings_plans
 
         return {
-            "sageMakerSavingsPlans": capo_cost_optimization_hub.types.sage_maker_savings_plans.deserialize_aws_json_1_0(
+            "sageMakerSavingsPlans": capo_cost_optimization_hub.types.sage_maker_savings_plans._deserialize_aws_json_1_0(
                 data["sageMakerSavingsPlans"]
             )
         }
@@ -293,7 +293,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceDetails:
         import capo_cost_optimization_hub.types.rds_db_instance
 
         return {
-            "rdsDbInstance": capo_cost_optimization_hub.types.rds_db_instance.deserialize_aws_json_1_0(
+            "rdsDbInstance": capo_cost_optimization_hub.types.rds_db_instance._deserialize_aws_json_1_0(
                 data["rdsDbInstance"]
             )
         }
@@ -301,7 +301,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceDetails:
         import capo_cost_optimization_hub.types.rds_db_instance_storage
 
         return {
-            "rdsDbInstanceStorage": capo_cost_optimization_hub.types.rds_db_instance_storage.deserialize_aws_json_1_0(
+            "rdsDbInstanceStorage": capo_cost_optimization_hub.types.rds_db_instance_storage._deserialize_aws_json_1_0(
                 data["rdsDbInstanceStorage"]
             )
         }
@@ -309,7 +309,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceDetails:
         import capo_cost_optimization_hub.types.aurora_db_cluster_storage
 
         return {
-            "auroraDbClusterStorage": capo_cost_optimization_hub.types.aurora_db_cluster_storage.deserialize_aws_json_1_0(
+            "auroraDbClusterStorage": capo_cost_optimization_hub.types.aurora_db_cluster_storage._deserialize_aws_json_1_0(
                 data["auroraDbClusterStorage"]
             )
         }
@@ -317,7 +317,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceDetails:
         import capo_cost_optimization_hub.types.dynamo_db_reserved_capacity
 
         return {
-            "dynamoDbReservedCapacity": capo_cost_optimization_hub.types.dynamo_db_reserved_capacity.deserialize_aws_json_1_0(
+            "dynamoDbReservedCapacity": capo_cost_optimization_hub.types.dynamo_db_reserved_capacity._deserialize_aws_json_1_0(
                 data["dynamoDbReservedCapacity"]
             )
         }
@@ -325,7 +325,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceDetails:
         import capo_cost_optimization_hub.types.memory_db_reserved_instances
 
         return {
-            "memoryDbReservedInstances": capo_cost_optimization_hub.types.memory_db_reserved_instances.deserialize_aws_json_1_0(
+            "memoryDbReservedInstances": capo_cost_optimization_hub.types.memory_db_reserved_instances._deserialize_aws_json_1_0(
                 data["memoryDbReservedInstances"]
             )
         }
@@ -333,7 +333,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceDetails:
         import capo_cost_optimization_hub.types.nat_gateway
 
         return {
-            "natGateway": capo_cost_optimization_hub.types.nat_gateway.deserialize_aws_json_1_0(
+            "natGateway": capo_cost_optimization_hub.types.nat_gateway._deserialize_aws_json_1_0(
                 data["natGateway"]
             )
         }
@@ -341,7 +341,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceDetails:
         import capo_cost_optimization_hub.types.dynamo_db_table
 
         return {
-            "dynamoDbTable": capo_cost_optimization_hub.types.dynamo_db_table.deserialize_aws_json_1_0(
+            "dynamoDbTable": capo_cost_optimization_hub.types.dynamo_db_table._deserialize_aws_json_1_0(
                 data["dynamoDbTable"]
             )
         }
@@ -349,7 +349,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceDetails:
         import capo_cost_optimization_hub.types.elasti_cache_cluster
 
         return {
-            "elastiCacheCluster": capo_cost_optimization_hub.types.elasti_cache_cluster.deserialize_aws_json_1_0(
+            "elastiCacheCluster": capo_cost_optimization_hub.types.elasti_cache_cluster._deserialize_aws_json_1_0(
                 data["elastiCacheCluster"]
             )
         }
@@ -357,7 +357,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceDetails:
         import capo_cost_optimization_hub.types.memory_db_cluster
 
         return {
-            "memoryDbCluster": capo_cost_optimization_hub.types.memory_db_cluster.deserialize_aws_json_1_0(
+            "memoryDbCluster": capo_cost_optimization_hub.types.memory_db_cluster._deserialize_aws_json_1_0(
                 data["memoryDbCluster"]
             )
         }
@@ -365,7 +365,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceDetails:
         import capo_cost_optimization_hub.types.document_db_cluster
 
         return {
-            "documentDbCluster": capo_cost_optimization_hub.types.document_db_cluster.deserialize_aws_json_1_0(
+            "documentDbCluster": capo_cost_optimization_hub.types.document_db_cluster._deserialize_aws_json_1_0(
                 data["documentDbCluster"]
             )
         }
@@ -373,7 +373,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceDetails:
         import capo_cost_optimization_hub.types.work_spaces
 
         return {
-            "workSpaces": capo_cost_optimization_hub.types.work_spaces.deserialize_aws_json_1_0(
+            "workSpaces": capo_cost_optimization_hub.types.work_spaces._deserialize_aws_json_1_0(
                 data["workSpaces"]
             )
         }
@@ -381,7 +381,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceDetails:
         import capo_cost_optimization_hub.types.sage_maker_endpoint
 
         return {
-            "sageMakerEndpoint": capo_cost_optimization_hub.types.sage_maker_endpoint.deserialize_aws_json_1_0(
+            "sageMakerEndpoint": capo_cost_optimization_hub.types.sage_maker_endpoint._deserialize_aws_json_1_0(
                 data["sageMakerEndpoint"]
             )
         }

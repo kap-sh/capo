@@ -14,7 +14,7 @@ class DeleteQueryDefinitionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteQueryDefinitionRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteQueryDefinitionRequest) -> dict:
     out: dict = {}
     out["queryDefinitionId"] = value["query_definition_id"]
     return out

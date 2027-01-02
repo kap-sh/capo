@@ -19,13 +19,13 @@ class ListCloudConnectorsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListCloudConnectorsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListCloudConnectorsResult:
     out: ListCloudConnectorsResult = {}  # type: ignore[typeddict-item]
     if data.get("CloudConnectors") is not None:
         import capo_ssm.types.cloud_connector_summary_list
 
         out["cloud_connectors"] = (
-            capo_ssm.types.cloud_connector_summary_list.deserialize_aws_json_1_1(
+            capo_ssm.types.cloud_connector_summary_list._deserialize_aws_json_1_1(
                 data["CloudConnectors"]
             )
         )

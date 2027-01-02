@@ -10,9 +10,9 @@ WebhookHmacAlgorithm: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WebhookHmacAlgorithm) -> str:
+def _serialize_cbor(value: WebhookHmacAlgorithm) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> WebhookHmacAlgorithm:
+def _deserialize_cbor(data: str) -> WebhookHmacAlgorithm:
     return cast(WebhookHmacAlgorithm, data)

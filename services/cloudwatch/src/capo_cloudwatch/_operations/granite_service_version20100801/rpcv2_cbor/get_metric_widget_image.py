@@ -33,7 +33,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch.types.get_metric_widget_image_output.GetMetricWidgetImageOutput:
-    out: capo_cloudwatch.types.get_metric_widget_image_output.GetMetricWidgetImageOutput = capo_cloudwatch.types.get_metric_widget_image_output.deserialize_cbor(
+    out: capo_cloudwatch.types.get_metric_widget_image_output.GetMetricWidgetImageOutput = capo_cloudwatch.types.get_metric_widget_image_output._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -42,7 +42,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch.types.get_metric_widget_image_output.GetMetricWidgetImageOutput:
-    out: capo_cloudwatch.types.get_metric_widget_image_output.GetMetricWidgetImageOutput = capo_cloudwatch.types.get_metric_widget_image_output.deserialize_cbor(
+    out: capo_cloudwatch.types.get_metric_widget_image_output.GetMetricWidgetImageOutput = capo_cloudwatch.types.get_metric_widget_image_output._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -97,7 +97,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_cloudwatch.types.get_metric_widget_image_input.serialize_cbor(input_)
+        capo_cloudwatch.types.get_metric_widget_image_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

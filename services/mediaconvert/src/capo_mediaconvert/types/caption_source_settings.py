@@ -51,13 +51,13 @@ class CaptionSourceSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaptionSourceSettings) -> dict:
+def _serialize_json(value: CaptionSourceSettings) -> dict:
     out: dict = {}
     if "ancillary_source_settings" in value:
         import capo_mediaconvert.types.ancillary_source_settings
 
         out["ancillarySourceSettings"] = (
-            capo_mediaconvert.types.ancillary_source_settings.serialize_json(
+            capo_mediaconvert.types.ancillary_source_settings._serialize_json(
                 value["ancillary_source_settings"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_json(value: CaptionSourceSettings) -> dict:
         import capo_mediaconvert.types.dvb_sub_source_settings
 
         out["dvbSubSourceSettings"] = (
-            capo_mediaconvert.types.dvb_sub_source_settings.serialize_json(
+            capo_mediaconvert.types.dvb_sub_source_settings._serialize_json(
                 value["dvb_sub_source_settings"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_json(value: CaptionSourceSettings) -> dict:
         import capo_mediaconvert.types.embedded_source_settings
 
         out["embeddedSourceSettings"] = (
-            capo_mediaconvert.types.embedded_source_settings.serialize_json(
+            capo_mediaconvert.types.embedded_source_settings._serialize_json(
                 value["embedded_source_settings"]
             )
         )
@@ -81,21 +81,21 @@ def serialize_json(value: CaptionSourceSettings) -> dict:
         import capo_mediaconvert.types.file_source_settings
 
         out["fileSourceSettings"] = (
-            capo_mediaconvert.types.file_source_settings.serialize_json(
+            capo_mediaconvert.types.file_source_settings._serialize_json(
                 value["file_source_settings"]
             )
         )
     if "source_type" in value:
         import capo_mediaconvert.types.caption_source_type
 
-        out["sourceType"] = capo_mediaconvert.types.caption_source_type.serialize_json(
+        out["sourceType"] = capo_mediaconvert.types.caption_source_type._serialize_json(
             value["source_type"]
         )
     if "teletext_source_settings" in value:
         import capo_mediaconvert.types.teletext_source_settings
 
         out["teletextSourceSettings"] = (
-            capo_mediaconvert.types.teletext_source_settings.serialize_json(
+            capo_mediaconvert.types.teletext_source_settings._serialize_json(
                 value["teletext_source_settings"]
             )
         )
@@ -103,7 +103,7 @@ def serialize_json(value: CaptionSourceSettings) -> dict:
         import capo_mediaconvert.types.track_source_settings
 
         out["trackSourceSettings"] = (
-            capo_mediaconvert.types.track_source_settings.serialize_json(
+            capo_mediaconvert.types.track_source_settings._serialize_json(
                 value["track_source_settings"]
             )
         )
@@ -111,20 +111,20 @@ def serialize_json(value: CaptionSourceSettings) -> dict:
         import capo_mediaconvert.types.webvtt_hls_source_settings
 
         out["webvttHlsSourceSettings"] = (
-            capo_mediaconvert.types.webvtt_hls_source_settings.serialize_json(
+            capo_mediaconvert.types.webvtt_hls_source_settings._serialize_json(
                 value["webvtt_hls_source_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CaptionSourceSettings:
+def _deserialize_json(data: dict) -> CaptionSourceSettings:
     out: CaptionSourceSettings = {}  # type: ignore[typeddict-item]
     if data.get("ancillarySourceSettings") is not None:
         import capo_mediaconvert.types.ancillary_source_settings
 
         out["ancillary_source_settings"] = (
-            capo_mediaconvert.types.ancillary_source_settings.deserialize_json(
+            capo_mediaconvert.types.ancillary_source_settings._deserialize_json(
                 data["ancillarySourceSettings"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> CaptionSourceSettings:
         import capo_mediaconvert.types.dvb_sub_source_settings
 
         out["dvb_sub_source_settings"] = (
-            capo_mediaconvert.types.dvb_sub_source_settings.deserialize_json(
+            capo_mediaconvert.types.dvb_sub_source_settings._deserialize_json(
                 data["dvbSubSourceSettings"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> CaptionSourceSettings:
         import capo_mediaconvert.types.embedded_source_settings
 
         out["embedded_source_settings"] = (
-            capo_mediaconvert.types.embedded_source_settings.deserialize_json(
+            capo_mediaconvert.types.embedded_source_settings._deserialize_json(
                 data["embeddedSourceSettings"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_json(data: dict) -> CaptionSourceSettings:
         import capo_mediaconvert.types.file_source_settings
 
         out["file_source_settings"] = (
-            capo_mediaconvert.types.file_source_settings.deserialize_json(
+            capo_mediaconvert.types.file_source_settings._deserialize_json(
                 data["fileSourceSettings"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_json(data: dict) -> CaptionSourceSettings:
         import capo_mediaconvert.types.caption_source_type
 
         out["source_type"] = (
-            capo_mediaconvert.types.caption_source_type.deserialize_json(
+            capo_mediaconvert.types.caption_source_type._deserialize_json(
                 data["sourceType"]
             )
         )
@@ -164,7 +164,7 @@ def deserialize_json(data: dict) -> CaptionSourceSettings:
         import capo_mediaconvert.types.teletext_source_settings
 
         out["teletext_source_settings"] = (
-            capo_mediaconvert.types.teletext_source_settings.deserialize_json(
+            capo_mediaconvert.types.teletext_source_settings._deserialize_json(
                 data["teletextSourceSettings"]
             )
         )
@@ -172,7 +172,7 @@ def deserialize_json(data: dict) -> CaptionSourceSettings:
         import capo_mediaconvert.types.track_source_settings
 
         out["track_source_settings"] = (
-            capo_mediaconvert.types.track_source_settings.deserialize_json(
+            capo_mediaconvert.types.track_source_settings._deserialize_json(
                 data["trackSourceSettings"]
             )
         )
@@ -180,7 +180,7 @@ def deserialize_json(data: dict) -> CaptionSourceSettings:
         import capo_mediaconvert.types.webvtt_hls_source_settings
 
         out["webvtt_hls_source_settings"] = (
-            capo_mediaconvert.types.webvtt_hls_source_settings.deserialize_json(
+            capo_mediaconvert.types.webvtt_hls_source_settings._deserialize_json(
                 data["webvttHlsSourceSettings"]
             )
         )

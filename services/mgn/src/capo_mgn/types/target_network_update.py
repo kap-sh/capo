@@ -23,7 +23,7 @@ class TargetNetworkUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetNetworkUpdate) -> dict:
+def _serialize_json(value: TargetNetworkUpdate) -> dict:
     out: dict = {}
     if "topology" in value:
         out["topology"] = value["topology"]

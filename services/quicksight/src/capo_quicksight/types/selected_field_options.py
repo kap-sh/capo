@@ -6,9 +6,9 @@ SelectedFieldOptions: TypeAlias = Literal["ALL_FIELDS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelectedFieldOptions) -> str:
+def _serialize_json(value: SelectedFieldOptions) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SelectedFieldOptions:
+def _deserialize_json(data: str) -> SelectedFieldOptions:
     return cast(SelectedFieldOptions, data)

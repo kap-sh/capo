@@ -19,18 +19,18 @@ class DocumentAttribute(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentAttribute) -> dict:
+def _serialize_aws_json_1_1(value: DocumentAttribute) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     import capo_kendra.types.document_attribute_value
 
-    out["Value"] = capo_kendra.types.document_attribute_value.serialize_aws_json_1_1(
+    out["Value"] = capo_kendra.types.document_attribute_value._serialize_aws_json_1_1(
         value["value"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DocumentAttribute:
+def _deserialize_aws_json_1_1(data: dict) -> DocumentAttribute:
     out: DocumentAttribute = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentAttribute:
         import capo_kendra.types.document_attribute_value
 
         out["value"] = (
-            capo_kendra.types.document_attribute_value.deserialize_aws_json_1_1(
+            capo_kendra.types.document_attribute_value._deserialize_aws_json_1_1(
                 data["Value"]
             )
         )

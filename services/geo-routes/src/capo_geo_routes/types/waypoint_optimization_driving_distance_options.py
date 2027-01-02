@@ -14,7 +14,7 @@ class WaypointOptimizationDrivingDistanceOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaypointOptimizationDrivingDistanceOptions) -> dict:
+def _serialize_json(value: WaypointOptimizationDrivingDistanceOptions) -> dict:
     out: dict = {}
     out["DrivingDistance"] = value.get("driving_distance", 5)
     return out

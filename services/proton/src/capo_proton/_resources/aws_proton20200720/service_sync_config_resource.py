@@ -80,7 +80,7 @@ class ServiceSyncConfigResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateServiceSyncConfig")
         )
         input_: capo_proton.types.create_service_sync_config_input.CreateServiceSyncConfigInput = {
@@ -133,7 +133,7 @@ class ServiceSyncConfigResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetServiceSyncConfig")
         )
         input_: capo_proton.types.get_service_sync_config_input.GetServiceSyncConfigInput = {
@@ -191,7 +191,7 @@ class ServiceSyncConfigResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateServiceSyncConfig")
         )
         input_: capo_proton.types.update_service_sync_config_input.UpdateServiceSyncConfigInput = {
@@ -245,7 +245,7 @@ class ServiceSyncConfigResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteServiceSyncConfig")
         )
         input_: capo_proton.types.delete_service_sync_config_input.DeleteServiceSyncConfigInput = {
@@ -309,7 +309,7 @@ class AsyncServiceSyncConfigResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateServiceSyncConfig")
         )
         input_: capo_proton.types.create_service_sync_config_input.CreateServiceSyncConfigInput = {
@@ -363,7 +363,7 @@ class AsyncServiceSyncConfigResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetServiceSyncConfig")
         )
         input_: capo_proton.types.get_service_sync_config_input.GetServiceSyncConfigInput = {
@@ -422,7 +422,7 @@ class AsyncServiceSyncConfigResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateServiceSyncConfig")
         )
         input_: capo_proton.types.update_service_sync_config_input.UpdateServiceSyncConfigInput = {
@@ -477,7 +477,7 @@ class AsyncServiceSyncConfigResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteServiceSyncConfig")
         )
         input_: capo_proton.types.delete_service_sync_config_input.DeleteServiceSyncConfigInput = {

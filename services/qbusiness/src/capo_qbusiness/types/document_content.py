@@ -25,7 +25,7 @@ DocumentContent: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentContent) -> dict:
+def _serialize_json(value: DocumentContent) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DocumentContent: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -34,11 +34,11 @@ def serialize_json(value: DocumentContent) -> dict:
         import capo_qbusiness.types._prelude.blob
 
         return {
-            "blob": capo_qbusiness.types._prelude.blob.serialize_json(value["blob"])
+            "blob": capo_qbusiness.types._prelude.blob._serialize_json(value["blob"])
         }
     elif "s3" in value:
         import capo_qbusiness.types.s3
 
-        return {"s3": capo_qbusiness.types.s3.serialize_json(value["s3"])}
+        return {"s3": capo_qbusiness.types.s3._serialize_json(value["s3"])}
     else:
         raise SerializationError("DocumentContent: no variant present")

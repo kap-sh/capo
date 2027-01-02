@@ -19,13 +19,13 @@ class RestartChannelPipelinesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RestartChannelPipelinesRequest) -> dict:
+def _serialize_json(value: RestartChannelPipelinesRequest) -> dict:
     out: dict = {}
     if "pipeline_ids" in value:
         import capo_medialive.types.__list_of_channel_pipeline_id_to_restart
 
         out["pipelineIds"] = (
-            capo_medialive.types.__list_of_channel_pipeline_id_to_restart.serialize_json(
+            capo_medialive.types.__list_of_channel_pipeline_id_to_restart._serialize_json(
                 value["pipeline_ids"]
             )
         )

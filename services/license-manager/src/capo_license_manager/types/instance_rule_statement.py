@@ -31,13 +31,13 @@ class InstanceRuleStatement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceRuleStatement) -> dict:
+def _serialize_aws_json_1_1(value: InstanceRuleStatement) -> dict:
     out: dict = {}
     if "and_rule_statement" in value:
         import capo_license_manager.types.and_rule_statement
 
         out["AndRuleStatement"] = (
-            capo_license_manager.types.and_rule_statement.serialize_aws_json_1_1(
+            capo_license_manager.types.and_rule_statement._serialize_aws_json_1_1(
                 value["and_rule_statement"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: InstanceRuleStatement) -> dict:
         import capo_license_manager.types.or_rule_statement
 
         out["OrRuleStatement"] = (
-            capo_license_manager.types.or_rule_statement.serialize_aws_json_1_1(
+            capo_license_manager.types.or_rule_statement._serialize_aws_json_1_1(
                 value["or_rule_statement"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: InstanceRuleStatement) -> dict:
         import capo_license_manager.types.matching_rule_statement
 
         out["MatchingRuleStatement"] = (
-            capo_license_manager.types.matching_rule_statement.serialize_aws_json_1_1(
+            capo_license_manager.types.matching_rule_statement._serialize_aws_json_1_1(
                 value["matching_rule_statement"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_aws_json_1_1(value: InstanceRuleStatement) -> dict:
         import capo_license_manager.types.script_rule_statement
 
         out["ScriptRuleStatement"] = (
-            capo_license_manager.types.script_rule_statement.serialize_aws_json_1_1(
+            capo_license_manager.types.script_rule_statement._serialize_aws_json_1_1(
                 value["script_rule_statement"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InstanceRuleStatement:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceRuleStatement:
     out: InstanceRuleStatement = {}  # type: ignore[typeddict-item]
     if data.get("AndRuleStatement") is not None:
         import capo_license_manager.types.and_rule_statement
 
         out["and_rule_statement"] = (
-            capo_license_manager.types.and_rule_statement.deserialize_aws_json_1_1(
+            capo_license_manager.types.and_rule_statement._deserialize_aws_json_1_1(
                 data["AndRuleStatement"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceRuleStatement:
         import capo_license_manager.types.or_rule_statement
 
         out["or_rule_statement"] = (
-            capo_license_manager.types.or_rule_statement.deserialize_aws_json_1_1(
+            capo_license_manager.types.or_rule_statement._deserialize_aws_json_1_1(
                 data["OrRuleStatement"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceRuleStatement:
         import capo_license_manager.types.matching_rule_statement
 
         out["matching_rule_statement"] = (
-            capo_license_manager.types.matching_rule_statement.deserialize_aws_json_1_1(
+            capo_license_manager.types.matching_rule_statement._deserialize_aws_json_1_1(
                 data["MatchingRuleStatement"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceRuleStatement:
         import capo_license_manager.types.script_rule_statement
 
         out["script_rule_statement"] = (
-            capo_license_manager.types.script_rule_statement.deserialize_aws_json_1_1(
+            capo_license_manager.types.script_rule_statement._deserialize_aws_json_1_1(
                 data["ScriptRuleStatement"]
             )
         )

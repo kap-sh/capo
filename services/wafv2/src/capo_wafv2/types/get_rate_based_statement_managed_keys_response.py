@@ -20,13 +20,13 @@ class GetRateBasedStatementManagedKeysResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetRateBasedStatementManagedKeysResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetRateBasedStatementManagedKeysResponse:
     out: GetRateBasedStatementManagedKeysResponse = {}  # type: ignore[typeddict-item]
     if data.get("ManagedKeysIPV4") is not None:
         import capo_wafv2.types.rate_based_statement_managed_keys_ip_set
 
         out["managed_keys_ipv4"] = (
-            capo_wafv2.types.rate_based_statement_managed_keys_ip_set.deserialize_aws_json_1_1(
+            capo_wafv2.types.rate_based_statement_managed_keys_ip_set._deserialize_aws_json_1_1(
                 data["ManagedKeysIPV4"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetRateBasedStatementManagedKeysResp
         import capo_wafv2.types.rate_based_statement_managed_keys_ip_set
 
         out["managed_keys_ipv6"] = (
-            capo_wafv2.types.rate_based_statement_managed_keys_ip_set.deserialize_aws_json_1_1(
+            capo_wafv2.types.rate_based_statement_managed_keys_ip_set._deserialize_aws_json_1_1(
                 data["ManagedKeysIPV6"]
             )
         )

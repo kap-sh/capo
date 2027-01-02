@@ -10,5 +10,5 @@ PayPalEnvironmentType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PayPalEnvironmentType:
+def _deserialize_json(data: str) -> PayPalEnvironmentType:
     return cast(PayPalEnvironmentType, data)

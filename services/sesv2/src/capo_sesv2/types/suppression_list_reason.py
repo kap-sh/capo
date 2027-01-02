@@ -10,9 +10,9 @@ SuppressionListReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuppressionListReason) -> str:
+def _serialize_json(value: SuppressionListReason) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SuppressionListReason:
+def _deserialize_json(data: str) -> SuppressionListReason:
     return cast(SuppressionListReason, data)

@@ -33,13 +33,13 @@ class CreateFirewallPolicyV2Request(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateFirewallPolicyV2Request) -> dict:
+def _serialize_aws_json_1_0(value: CreateFirewallPolicyV2Request) -> dict:
     out: dict = {}
     out["FirewallPolicyV2Name"] = value["firewall_policy_v2_name"]
     import capo_network_firewall.types.firewall_policy_v2
 
     out["FirewallPolicyV2"] = (
-        capo_network_firewall.types.firewall_policy_v2.serialize_aws_json_1_0(
+        capo_network_firewall.types.firewall_policy_v2._serialize_aws_json_1_0(
             value["firewall_policy_v2"]
         )
     )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_0(value: CreateFirewallPolicyV2Request) -> dict:
     if "tags" in value:
         import capo_network_firewall.types.tag_list
 
-        out["Tags"] = capo_network_firewall.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_network_firewall.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     if "dry_run" in value:
@@ -57,7 +57,7 @@ def serialize_aws_json_1_0(value: CreateFirewallPolicyV2Request) -> dict:
         import capo_network_firewall.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_network_firewall.types.encryption_configuration.serialize_aws_json_1_0(
+            capo_network_firewall.types.encryption_configuration._serialize_aws_json_1_0(
                 value["encryption_configuration"]
             )
         )
@@ -65,13 +65,13 @@ def serialize_aws_json_1_0(value: CreateFirewallPolicyV2Request) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateFirewallPolicyV2Request) -> dict:
+def _serialize_cbor(value: CreateFirewallPolicyV2Request) -> dict:
     out: dict = {}
     out["FirewallPolicyV2Name"] = value["firewall_policy_v2_name"]
     import capo_network_firewall.types.firewall_policy_v2
 
     out["FirewallPolicyV2"] = (
-        capo_network_firewall.types.firewall_policy_v2.serialize_cbor(
+        capo_network_firewall.types.firewall_policy_v2._serialize_cbor(
             value["firewall_policy_v2"]
         )
     )
@@ -80,14 +80,16 @@ def serialize_cbor(value: CreateFirewallPolicyV2Request) -> dict:
     if "tags" in value:
         import capo_network_firewall.types.tag_list
 
-        out["Tags"] = capo_network_firewall.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_network_firewall.types.tag_list._serialize_cbor(
+            value["tags"]
+        )
     if "dry_run" in value:
         out["DryRun"] = value["dry_run"]
     if "encryption_configuration" in value:
         import capo_network_firewall.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_network_firewall.types.encryption_configuration.serialize_cbor(
+            capo_network_firewall.types.encryption_configuration._serialize_cbor(
                 value["encryption_configuration"]
             )
         )

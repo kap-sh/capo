@@ -34,7 +34,7 @@ class CapabilityGrantSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CapabilityGrantSummary:
+def _deserialize_aws_json_1_0(data: dict) -> CapabilityGrantSummary:
     out: CapabilityGrantSummary = {}  # type: ignore[typeddict-item]
     if data.get("CapabilityGrantArn") is not None:
         out["capability_grant_arn"] = data["CapabilityGrantArn"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> CapabilityGrantSummary:
     if data.get("Type") is not None:
         import capo_coda.types.grant_type
 
-        out["type"] = capo_coda.types.grant_type.deserialize_aws_json_1_0(data["Type"])
+        out["type"] = capo_coda.types.grant_type._deserialize_aws_json_1_0(data["Type"])
     else:
         import typing
 
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> CapabilityGrantSummary:
     if data.get("Status") is not None:
         import capo_coda.types.grant_status
 
-        out["status"] = capo_coda.types.grant_status.deserialize_aws_json_1_0(
+        out["status"] = capo_coda.types.grant_status._deserialize_aws_json_1_0(
             data["Status"]
         )
     else:
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_0(data: dict) -> CapabilityGrantSummary:
     if data.get("CreatedAt") is not None:
         import capo_coda.types.timestamp
 
-        out["created_at"] = capo_coda.types.timestamp.deserialize_aws_json_1_0(
+        out["created_at"] = capo_coda.types.timestamp._deserialize_aws_json_1_0(
             data["CreatedAt"]
         )
     else:
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_0(data: dict) -> CapabilityGrantSummary:
     if data.get("UpdatedAt") is not None:
         import capo_coda.types.timestamp
 
-        out["updated_at"] = capo_coda.types.timestamp.deserialize_aws_json_1_0(
+        out["updated_at"] = capo_coda.types.timestamp._deserialize_aws_json_1_0(
             data["UpdatedAt"]
         )
     else:

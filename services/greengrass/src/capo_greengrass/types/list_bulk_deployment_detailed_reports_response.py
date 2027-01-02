@@ -19,13 +19,13 @@ class ListBulkDeploymentDetailedReportsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListBulkDeploymentDetailedReportsResponse:
+def _deserialize_json(data: dict) -> ListBulkDeploymentDetailedReportsResponse:
     out: ListBulkDeploymentDetailedReportsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Deployments") is not None:
         import capo_greengrass.types.bulk_deployment_results
 
         out["deployments"] = (
-            capo_greengrass.types.bulk_deployment_results.deserialize_json(
+            capo_greengrass.types.bulk_deployment_results._deserialize_json(
                 data["Deployments"]
             )
         )

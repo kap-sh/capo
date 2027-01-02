@@ -39,25 +39,25 @@ class GetPositionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPositionResponse:
+def _deserialize_json(data: dict) -> GetPositionResponse:
     out: GetPositionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Position") is not None:
         import capo_iot_wireless.types.position_coordinate
 
-        out["position"] = capo_iot_wireless.types.position_coordinate.deserialize_json(
+        out["position"] = capo_iot_wireless.types.position_coordinate._deserialize_json(
             data["Position"]
         )
     if data.get("Accuracy") is not None:
         import capo_iot_wireless.types.accuracy
 
-        out["accuracy"] = capo_iot_wireless.types.accuracy.deserialize_json(
+        out["accuracy"] = capo_iot_wireless.types.accuracy._deserialize_json(
             data["Accuracy"]
         )
     if data.get("SolverType") is not None:
         import capo_iot_wireless.types.position_solver_type
 
         out["solver_type"] = (
-            capo_iot_wireless.types.position_solver_type.deserialize_json(
+            capo_iot_wireless.types.position_solver_type._deserialize_json(
                 data["SolverType"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> GetPositionResponse:
         import capo_iot_wireless.types.position_solver_provider
 
         out["solver_provider"] = (
-            capo_iot_wireless.types.position_solver_provider.deserialize_json(
+            capo_iot_wireless.types.position_solver_provider._deserialize_json(
                 data["SolverProvider"]
             )
         )

@@ -21,7 +21,7 @@ ProtectedJobOutputConfigurationInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProtectedJobOutputConfigurationInput) -> dict:
+def _serialize_json(value: ProtectedJobOutputConfigurationInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ProtectedJobOutputConfigurationInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: ProtectedJobOutputConfigurationInput) -> dict:
         import capo_cleanrooms.types.protected_job_member_output_configuration_input
 
         return {
-            "member": capo_cleanrooms.types.protected_job_member_output_configuration_input.serialize_json(
+            "member": capo_cleanrooms.types.protected_job_member_output_configuration_input._serialize_json(
                 value["member"]
             )
         }

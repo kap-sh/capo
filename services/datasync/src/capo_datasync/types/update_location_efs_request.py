@@ -32,7 +32,7 @@ class UpdateLocationEfsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateLocationEfsRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateLocationEfsRequest) -> dict:
     out: dict = {}
     out["LocationArn"] = value["location_arn"]
     if "subdirectory" in value:
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: UpdateLocationEfsRequest) -> dict:
         import capo_datasync.types.efs_in_transit_encryption
 
         out["InTransitEncryption"] = (
-            capo_datasync.types.efs_in_transit_encryption.serialize_aws_json_1_1(
+            capo_datasync.types.efs_in_transit_encryption._serialize_aws_json_1_1(
                 value["in_transit_encryption"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: UpdateLocationEfsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateLocationEfsRequest) -> dict:
+def _serialize_cbor(value: UpdateLocationEfsRequest) -> dict:
     out: dict = {}
     out["LocationArn"] = value["location_arn"]
     if "subdirectory" in value:
@@ -66,7 +66,7 @@ def serialize_cbor(value: UpdateLocationEfsRequest) -> dict:
         import capo_datasync.types.efs_in_transit_encryption
 
         out["InTransitEncryption"] = (
-            capo_datasync.types.efs_in_transit_encryption.serialize_cbor(
+            capo_datasync.types.efs_in_transit_encryption._serialize_cbor(
                 value["in_transit_encryption"]
             )
         )

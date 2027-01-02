@@ -17,32 +17,32 @@ class CapabilityOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CapabilityOptions) -> dict:
+def _serialize_aws_json_1_0(value: CapabilityOptions) -> dict:
     out: dict = {}
     if "outbound_edi" in value:
         import capo_b2bi.types.outbound_edi_options
 
         out["outboundEdi"] = (
-            capo_b2bi.types.outbound_edi_options.serialize_aws_json_1_0(
+            capo_b2bi.types.outbound_edi_options._serialize_aws_json_1_0(
                 value["outbound_edi"]
             )
         )
     if "inbound_edi" in value:
         import capo_b2bi.types.inbound_edi_options
 
-        out["inboundEdi"] = capo_b2bi.types.inbound_edi_options.serialize_aws_json_1_0(
+        out["inboundEdi"] = capo_b2bi.types.inbound_edi_options._serialize_aws_json_1_0(
             value["inbound_edi"]
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CapabilityOptions:
+def _deserialize_aws_json_1_0(data: dict) -> CapabilityOptions:
     out: CapabilityOptions = {}  # type: ignore[typeddict-item]
     if data.get("outboundEdi") is not None:
         import capo_b2bi.types.outbound_edi_options
 
         out["outbound_edi"] = (
-            capo_b2bi.types.outbound_edi_options.deserialize_aws_json_1_0(
+            capo_b2bi.types.outbound_edi_options._deserialize_aws_json_1_0(
                 data["outboundEdi"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_0(data: dict) -> CapabilityOptions:
         import capo_b2bi.types.inbound_edi_options
 
         out["inbound_edi"] = (
-            capo_b2bi.types.inbound_edi_options.deserialize_aws_json_1_0(
+            capo_b2bi.types.inbound_edi_options._deserialize_aws_json_1_0(
                 data["inboundEdi"]
             )
         )

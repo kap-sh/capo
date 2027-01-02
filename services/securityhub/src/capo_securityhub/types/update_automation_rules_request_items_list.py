@@ -11,13 +11,13 @@ UpdateAutomationRulesRequestItemsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAutomationRulesRequestItemsList) -> list:
+def _serialize_json(value: UpdateAutomationRulesRequestItemsList) -> list:
     import capo_securityhub.types.update_automation_rules_request_item
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.update_automation_rules_request_item.serialize_json(
+            capo_securityhub.types.update_automation_rules_request_item._serialize_json(
                 item
             )
         )

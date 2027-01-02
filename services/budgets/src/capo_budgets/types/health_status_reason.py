@@ -12,9 +12,9 @@ HealthStatusReason: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HealthStatusReason) -> str:
+def _serialize_aws_json_1_1(value: HealthStatusReason) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> HealthStatusReason:
+def _deserialize_aws_json_1_1(data: str) -> HealthStatusReason:
     return cast(HealthStatusReason, data)

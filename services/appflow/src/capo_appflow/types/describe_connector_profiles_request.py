@@ -28,20 +28,20 @@ class DescribeConnectorProfilesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeConnectorProfilesRequest) -> dict:
+def _serialize_json(value: DescribeConnectorProfilesRequest) -> dict:
     out: dict = {}
     if "connector_profile_names" in value:
         import capo_appflow.types.connector_profile_name_list
 
         out["connectorProfileNames"] = (
-            capo_appflow.types.connector_profile_name_list.serialize_json(
+            capo_appflow.types.connector_profile_name_list._serialize_json(
                 value["connector_profile_names"]
             )
         )
     if "connector_type" in value:
         import capo_appflow.types.connector_type
 
-        out["connectorType"] = capo_appflow.types.connector_type.serialize_json(
+        out["connectorType"] = capo_appflow.types.connector_type._serialize_json(
             value["connector_type"]
         )
     if "connector_label" in value:

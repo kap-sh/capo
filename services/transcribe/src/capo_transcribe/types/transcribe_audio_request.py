@@ -55,24 +55,24 @@ class TranscribeAudioRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TranscribeAudioRequest) -> dict:
+def _serialize_aws_json_1_1(value: TranscribeAudioRequest) -> dict:
     out: dict = {}
     import capo_transcribe.types.sync_media
 
-    out["Media"] = capo_transcribe.types.sync_media.serialize_aws_json_1_1(
+    out["Media"] = capo_transcribe.types.sync_media._serialize_aws_json_1_1(
         value["media"]
     )
     if "language" in value:
         import capo_transcribe.types.sync_language
 
-        out["Language"] = capo_transcribe.types.sync_language.serialize_aws_json_1_1(
+        out["Language"] = capo_transcribe.types.sync_language._serialize_aws_json_1_1(
             value["language"]
         )
     if "language_detection_mode" in value:
         import capo_transcribe.types.language_detection_mode
 
         out["LanguageDetectionMode"] = (
-            capo_transcribe.types.language_detection_mode.serialize_aws_json_1_1(
+            capo_transcribe.types.language_detection_mode._serialize_aws_json_1_1(
                 value["language_detection_mode"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_aws_json_1_1(value: TranscribeAudioRequest) -> dict:
         import capo_transcribe.types.sync_language_options
 
         out["LanguageOptions"] = (
-            capo_transcribe.types.sync_language_options.serialize_aws_json_1_1(
+            capo_transcribe.types.sync_language_options._serialize_aws_json_1_1(
                 value["language_options"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_aws_json_1_1(value: TranscribeAudioRequest) -> dict:
         import capo_transcribe.types.vocabulary_settings_list
 
         out["VocabularySettings"] = (
-            capo_transcribe.types.vocabulary_settings_list.serialize_aws_json_1_1(
+            capo_transcribe.types.vocabulary_settings_list._serialize_aws_json_1_1(
                 value["vocabulary_settings"]
             )
         )
@@ -102,7 +102,7 @@ def serialize_aws_json_1_1(value: TranscribeAudioRequest) -> dict:
         import capo_transcribe.types.vocabulary_filter_settings
 
         out["VocabularyFilterSettings"] = (
-            capo_transcribe.types.vocabulary_filter_settings.serialize_aws_json_1_1(
+            capo_transcribe.types.vocabulary_filter_settings._serialize_aws_json_1_1(
                 value["vocabulary_filter_settings"]
             )
         )
@@ -110,7 +110,7 @@ def serialize_aws_json_1_1(value: TranscribeAudioRequest) -> dict:
         import capo_transcribe.types.content_redaction
 
         out["ContentRedaction"] = (
-            capo_transcribe.types.content_redaction.serialize_aws_json_1_1(
+            capo_transcribe.types.content_redaction._serialize_aws_json_1_1(
                 value["content_redaction"]
             )
         )
@@ -118,7 +118,7 @@ def serialize_aws_json_1_1(value: TranscribeAudioRequest) -> dict:
         import capo_transcribe.types.sync_output_configuration
 
         out["OutputConfiguration"] = (
-            capo_transcribe.types.sync_output_configuration.serialize_aws_json_1_1(
+            capo_transcribe.types.sync_output_configuration._serialize_aws_json_1_1(
                 value["output_configuration"]
             )
         )
@@ -126,22 +126,22 @@ def serialize_aws_json_1_1(value: TranscribeAudioRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TranscribeAudioRequest) -> dict:
+def _serialize_cbor(value: TranscribeAudioRequest) -> dict:
     out: dict = {}
     import capo_transcribe.types.sync_media
 
-    out["Media"] = capo_transcribe.types.sync_media.serialize_cbor(value["media"])
+    out["Media"] = capo_transcribe.types.sync_media._serialize_cbor(value["media"])
     if "language" in value:
         import capo_transcribe.types.sync_language
 
-        out["Language"] = capo_transcribe.types.sync_language.serialize_cbor(
+        out["Language"] = capo_transcribe.types.sync_language._serialize_cbor(
             value["language"]
         )
     if "language_detection_mode" in value:
         import capo_transcribe.types.language_detection_mode
 
         out["LanguageDetectionMode"] = (
-            capo_transcribe.types.language_detection_mode.serialize_cbor(
+            capo_transcribe.types.language_detection_mode._serialize_cbor(
                 value["language_detection_mode"]
             )
         )
@@ -149,7 +149,7 @@ def serialize_cbor(value: TranscribeAudioRequest) -> dict:
         import capo_transcribe.types.sync_language_options
 
         out["LanguageOptions"] = (
-            capo_transcribe.types.sync_language_options.serialize_cbor(
+            capo_transcribe.types.sync_language_options._serialize_cbor(
                 value["language_options"]
             )
         )
@@ -163,7 +163,7 @@ def serialize_cbor(value: TranscribeAudioRequest) -> dict:
         import capo_transcribe.types.vocabulary_settings_list
 
         out["VocabularySettings"] = (
-            capo_transcribe.types.vocabulary_settings_list.serialize_cbor(
+            capo_transcribe.types.vocabulary_settings_list._serialize_cbor(
                 value["vocabulary_settings"]
             )
         )
@@ -171,7 +171,7 @@ def serialize_cbor(value: TranscribeAudioRequest) -> dict:
         import capo_transcribe.types.vocabulary_filter_settings
 
         out["VocabularyFilterSettings"] = (
-            capo_transcribe.types.vocabulary_filter_settings.serialize_cbor(
+            capo_transcribe.types.vocabulary_filter_settings._serialize_cbor(
                 value["vocabulary_filter_settings"]
             )
         )
@@ -179,7 +179,7 @@ def serialize_cbor(value: TranscribeAudioRequest) -> dict:
         import capo_transcribe.types.content_redaction
 
         out["ContentRedaction"] = (
-            capo_transcribe.types.content_redaction.serialize_cbor(
+            capo_transcribe.types.content_redaction._serialize_cbor(
                 value["content_redaction"]
             )
         )
@@ -187,7 +187,7 @@ def serialize_cbor(value: TranscribeAudioRequest) -> dict:
         import capo_transcribe.types.sync_output_configuration
 
         out["OutputConfiguration"] = (
-            capo_transcribe.types.sync_output_configuration.serialize_cbor(
+            capo_transcribe.types.sync_output_configuration._serialize_cbor(
                 value["output_configuration"]
             )
         )

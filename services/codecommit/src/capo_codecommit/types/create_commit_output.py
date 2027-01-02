@@ -23,7 +23,7 @@ class CreateCommitOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateCommitOutput:
+def _deserialize_aws_json_1_1(data: dict) -> CreateCommitOutput:
     out: CreateCommitOutput = {}  # type: ignore[typeddict-item]
     if data.get("commitId") is not None:
         out["commit_id"] = data["commitId"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateCommitOutput:
         import capo_codecommit.types.files_metadata
 
         out["files_added"] = (
-            capo_codecommit.types.files_metadata.deserialize_aws_json_1_1(
+            capo_codecommit.types.files_metadata._deserialize_aws_json_1_1(
                 data["filesAdded"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateCommitOutput:
         import capo_codecommit.types.files_metadata
 
         out["files_updated"] = (
-            capo_codecommit.types.files_metadata.deserialize_aws_json_1_1(
+            capo_codecommit.types.files_metadata._deserialize_aws_json_1_1(
                 data["filesUpdated"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateCommitOutput:
         import capo_codecommit.types.files_metadata
 
         out["files_deleted"] = (
-            capo_codecommit.types.files_metadata.deserialize_aws_json_1_1(
+            capo_codecommit.types.files_metadata._deserialize_aws_json_1_1(
                 data["filesDeleted"]
             )
         )

@@ -17,7 +17,7 @@ class ScanStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScanStatus:
+def _deserialize_json(data: dict) -> ScanStatus:
     out: ScanStatus = {}  # type: ignore[typeddict-item]
     if data.get("statusCode") is not None:
         out["status_code"] = data["statusCode"]

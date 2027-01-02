@@ -27,20 +27,20 @@ class DescribeKeyPairsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: DescribeKeyPairsRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "key_names" in value:
         import capo_ec2.types.key_name_string_list
 
-        capo_ec2.types.key_name_string_list.serialize_ec2_query(
+        capo_ec2.types.key_name_string_list._serialize_ec2_query(
             value["key_names"], pairs, f"{key_prefix}KeyName"
         )
     if "key_pair_ids" in value:
         import capo_ec2.types.key_pair_id_string_list
 
-        capo_ec2.types.key_pair_id_string_list.serialize_ec2_query(
+        capo_ec2.types.key_pair_id_string_list._serialize_ec2_query(
             value["key_pair_ids"], pairs, f"{key_prefix}KeyPairId"
         )
     if "include_public_key" in value:
@@ -55,6 +55,6 @@ def serialize_ec2_query(
     if "filters" in value:
         import capo_ec2.types.filter_list
 
-        capo_ec2.types.filter_list.serialize_ec2_query(
+        capo_ec2.types.filter_list._serialize_ec2_query(
             value["filters"], pairs, f"{key_prefix}Filter"
         )

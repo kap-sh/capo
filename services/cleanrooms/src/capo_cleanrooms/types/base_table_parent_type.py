@@ -9,5 +9,5 @@ BaseTableParentType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> BaseTableParentType:
+def _deserialize_json(data: str) -> BaseTableParentType:
     return cast(BaseTableParentType, data)

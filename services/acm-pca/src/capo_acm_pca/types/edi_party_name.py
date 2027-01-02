@@ -16,7 +16,7 @@ class EdiPartyName(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EdiPartyName) -> dict:
+def _serialize_aws_json_1_1(value: EdiPartyName) -> dict:
     out: dict = {}
     out["PartyName"] = value["party_name"]
     if "name_assigner" in value:
@@ -24,7 +24,7 @@ def serialize_aws_json_1_1(value: EdiPartyName) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EdiPartyName:
+def _deserialize_aws_json_1_1(data: dict) -> EdiPartyName:
     out: EdiPartyName = {}  # type: ignore[typeddict-item]
     if data.get("PartyName") is not None:
         out["party_name"] = data["PartyName"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> EdiPartyName:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EdiPartyName) -> dict:
+def _serialize_cbor(value: EdiPartyName) -> dict:
     out: dict = {}
     out["PartyName"] = value["party_name"]
     if "name_assigner" in value:
@@ -44,7 +44,7 @@ def serialize_cbor(value: EdiPartyName) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> EdiPartyName:
+def _deserialize_cbor(data: dict) -> EdiPartyName:
     out: EdiPartyName = {}  # type: ignore[typeddict-item]
     if data.get("PartyName") is not None:
         out["party_name"] = data["PartyName"]

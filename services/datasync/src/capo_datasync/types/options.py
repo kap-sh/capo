@@ -67,43 +67,43 @@ class Options(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Options) -> dict:
+def _serialize_aws_json_1_1(value: Options) -> dict:
     out: dict = {}
     if "verify_mode" in value:
         import capo_datasync.types.verify_mode
 
-        out["VerifyMode"] = capo_datasync.types.verify_mode.serialize_aws_json_1_1(
+        out["VerifyMode"] = capo_datasync.types.verify_mode._serialize_aws_json_1_1(
             value["verify_mode"]
         )
     if "overwrite_mode" in value:
         import capo_datasync.types.overwrite_mode
 
         out["OverwriteMode"] = (
-            capo_datasync.types.overwrite_mode.serialize_aws_json_1_1(
+            capo_datasync.types.overwrite_mode._serialize_aws_json_1_1(
                 value["overwrite_mode"]
             )
         )
     if "atime" in value:
         import capo_datasync.types.atime
 
-        out["Atime"] = capo_datasync.types.atime.serialize_aws_json_1_1(value["atime"])
+        out["Atime"] = capo_datasync.types.atime._serialize_aws_json_1_1(value["atime"])
     if "mtime" in value:
         import capo_datasync.types.mtime
 
-        out["Mtime"] = capo_datasync.types.mtime.serialize_aws_json_1_1(value["mtime"])
+        out["Mtime"] = capo_datasync.types.mtime._serialize_aws_json_1_1(value["mtime"])
     if "uid" in value:
         import capo_datasync.types.uid
 
-        out["Uid"] = capo_datasync.types.uid.serialize_aws_json_1_1(value["uid"])
+        out["Uid"] = capo_datasync.types.uid._serialize_aws_json_1_1(value["uid"])
     if "gid" in value:
         import capo_datasync.types.gid
 
-        out["Gid"] = capo_datasync.types.gid.serialize_aws_json_1_1(value["gid"])
+        out["Gid"] = capo_datasync.types.gid._serialize_aws_json_1_1(value["gid"])
     if "preserve_deleted_files" in value:
         import capo_datasync.types.preserve_deleted_files
 
         out["PreserveDeletedFiles"] = (
-            capo_datasync.types.preserve_deleted_files.serialize_aws_json_1_1(
+            capo_datasync.types.preserve_deleted_files._serialize_aws_json_1_1(
                 value["preserve_deleted_files"]
             )
         )
@@ -111,7 +111,7 @@ def serialize_aws_json_1_1(value: Options) -> dict:
         import capo_datasync.types.preserve_devices
 
         out["PreserveDevices"] = (
-            capo_datasync.types.preserve_devices.serialize_aws_json_1_1(
+            capo_datasync.types.preserve_devices._serialize_aws_json_1_1(
                 value["preserve_devices"]
             )
         )
@@ -119,7 +119,7 @@ def serialize_aws_json_1_1(value: Options) -> dict:
         import capo_datasync.types.posix_permissions
 
         out["PosixPermissions"] = (
-            capo_datasync.types.posix_permissions.serialize_aws_json_1_1(
+            capo_datasync.types.posix_permissions._serialize_aws_json_1_1(
                 value["posix_permissions"]
             )
         )
@@ -128,83 +128,87 @@ def serialize_aws_json_1_1(value: Options) -> dict:
     if "task_queueing" in value:
         import capo_datasync.types.task_queueing
 
-        out["TaskQueueing"] = capo_datasync.types.task_queueing.serialize_aws_json_1_1(
+        out["TaskQueueing"] = capo_datasync.types.task_queueing._serialize_aws_json_1_1(
             value["task_queueing"]
         )
     if "log_level" in value:
         import capo_datasync.types.log_level
 
-        out["LogLevel"] = capo_datasync.types.log_level.serialize_aws_json_1_1(
+        out["LogLevel"] = capo_datasync.types.log_level._serialize_aws_json_1_1(
             value["log_level"]
         )
     if "transfer_mode" in value:
         import capo_datasync.types.transfer_mode
 
-        out["TransferMode"] = capo_datasync.types.transfer_mode.serialize_aws_json_1_1(
+        out["TransferMode"] = capo_datasync.types.transfer_mode._serialize_aws_json_1_1(
             value["transfer_mode"]
         )
     if "security_descriptor_copy_flags" in value:
         import capo_datasync.types.smb_security_descriptor_copy_flags
 
         out["SecurityDescriptorCopyFlags"] = (
-            capo_datasync.types.smb_security_descriptor_copy_flags.serialize_aws_json_1_1(
+            capo_datasync.types.smb_security_descriptor_copy_flags._serialize_aws_json_1_1(
                 value["security_descriptor_copy_flags"]
             )
         )
     if "object_tags" in value:
         import capo_datasync.types.object_tags
 
-        out["ObjectTags"] = capo_datasync.types.object_tags.serialize_aws_json_1_1(
+        out["ObjectTags"] = capo_datasync.types.object_tags._serialize_aws_json_1_1(
             value["object_tags"]
         )
     if "object_metadata" in value:
         import capo_datasync.types.object_metadata
 
         out["ObjectMetadata"] = (
-            capo_datasync.types.object_metadata.serialize_aws_json_1_1(
+            capo_datasync.types.object_metadata._serialize_aws_json_1_1(
                 value["object_metadata"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Options:
+def _deserialize_aws_json_1_1(data: dict) -> Options:
     out: Options = {}  # type: ignore[typeddict-item]
     if data.get("VerifyMode") is not None:
         import capo_datasync.types.verify_mode
 
-        out["verify_mode"] = capo_datasync.types.verify_mode.deserialize_aws_json_1_1(
+        out["verify_mode"] = capo_datasync.types.verify_mode._deserialize_aws_json_1_1(
             data["VerifyMode"]
         )
     if data.get("OverwriteMode") is not None:
         import capo_datasync.types.overwrite_mode
 
         out["overwrite_mode"] = (
-            capo_datasync.types.overwrite_mode.deserialize_aws_json_1_1(
+            capo_datasync.types.overwrite_mode._deserialize_aws_json_1_1(
                 data["OverwriteMode"]
             )
         )
     if data.get("Atime") is not None:
         import capo_datasync.types.atime
 
-        out["atime"] = capo_datasync.types.atime.deserialize_aws_json_1_1(data["Atime"])
+        out["atime"] = capo_datasync.types.atime._deserialize_aws_json_1_1(
+            data["Atime"]
+        )
     if data.get("Mtime") is not None:
         import capo_datasync.types.mtime
 
-        out["mtime"] = capo_datasync.types.mtime.deserialize_aws_json_1_1(data["Mtime"])
+        out["mtime"] = capo_datasync.types.mtime._deserialize_aws_json_1_1(
+            data["Mtime"]
+        )
     if data.get("Uid") is not None:
         import capo_datasync.types.uid
 
-        out["uid"] = capo_datasync.types.uid.deserialize_aws_json_1_1(data["Uid"])
+        out["uid"] = capo_datasync.types.uid._deserialize_aws_json_1_1(data["Uid"])
     if data.get("Gid") is not None:
         import capo_datasync.types.gid
 
-        out["gid"] = capo_datasync.types.gid.deserialize_aws_json_1_1(data["Gid"])
+        out["gid"] = capo_datasync.types.gid._deserialize_aws_json_1_1(data["Gid"])
     if data.get("PreserveDeletedFiles") is not None:
         import capo_datasync.types.preserve_deleted_files
 
         out["preserve_deleted_files"] = (
-            capo_datasync.types.preserve_deleted_files.deserialize_aws_json_1_1(
+            capo_datasync.types.preserve_deleted_files._deserialize_aws_json_1_1(
                 data["PreserveDeletedFiles"]
             )
         )
@@ -212,7 +216,7 @@ def deserialize_aws_json_1_1(data: dict) -> Options:
         import capo_datasync.types.preserve_devices
 
         out["preserve_devices"] = (
-            capo_datasync.types.preserve_devices.deserialize_aws_json_1_1(
+            capo_datasync.types.preserve_devices._deserialize_aws_json_1_1(
                 data["PreserveDevices"]
             )
         )
@@ -220,7 +224,7 @@ def deserialize_aws_json_1_1(data: dict) -> Options:
         import capo_datasync.types.posix_permissions
 
         out["posix_permissions"] = (
-            capo_datasync.types.posix_permissions.deserialize_aws_json_1_1(
+            capo_datasync.types.posix_permissions._deserialize_aws_json_1_1(
                 data["PosixPermissions"]
             )
         )
@@ -230,21 +234,21 @@ def deserialize_aws_json_1_1(data: dict) -> Options:
         import capo_datasync.types.task_queueing
 
         out["task_queueing"] = (
-            capo_datasync.types.task_queueing.deserialize_aws_json_1_1(
+            capo_datasync.types.task_queueing._deserialize_aws_json_1_1(
                 data["TaskQueueing"]
             )
         )
     if data.get("LogLevel") is not None:
         import capo_datasync.types.log_level
 
-        out["log_level"] = capo_datasync.types.log_level.deserialize_aws_json_1_1(
+        out["log_level"] = capo_datasync.types.log_level._deserialize_aws_json_1_1(
             data["LogLevel"]
         )
     if data.get("TransferMode") is not None:
         import capo_datasync.types.transfer_mode
 
         out["transfer_mode"] = (
-            capo_datasync.types.transfer_mode.deserialize_aws_json_1_1(
+            capo_datasync.types.transfer_mode._deserialize_aws_json_1_1(
                 data["TransferMode"]
             )
         )
@@ -252,21 +256,21 @@ def deserialize_aws_json_1_1(data: dict) -> Options:
         import capo_datasync.types.smb_security_descriptor_copy_flags
 
         out["security_descriptor_copy_flags"] = (
-            capo_datasync.types.smb_security_descriptor_copy_flags.deserialize_aws_json_1_1(
+            capo_datasync.types.smb_security_descriptor_copy_flags._deserialize_aws_json_1_1(
                 data["SecurityDescriptorCopyFlags"]
             )
         )
     if data.get("ObjectTags") is not None:
         import capo_datasync.types.object_tags
 
-        out["object_tags"] = capo_datasync.types.object_tags.deserialize_aws_json_1_1(
+        out["object_tags"] = capo_datasync.types.object_tags._deserialize_aws_json_1_1(
             data["ObjectTags"]
         )
     if data.get("ObjectMetadata") is not None:
         import capo_datasync.types.object_metadata
 
         out["object_metadata"] = (
-            capo_datasync.types.object_metadata.deserialize_aws_json_1_1(
+            capo_datasync.types.object_metadata._deserialize_aws_json_1_1(
                 data["ObjectMetadata"]
             )
         )
@@ -274,54 +278,54 @@ def deserialize_aws_json_1_1(data: dict) -> Options:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Options) -> dict:
+def _serialize_cbor(value: Options) -> dict:
     out: dict = {}
     if "verify_mode" in value:
         import capo_datasync.types.verify_mode
 
-        out["VerifyMode"] = capo_datasync.types.verify_mode.serialize_cbor(
+        out["VerifyMode"] = capo_datasync.types.verify_mode._serialize_cbor(
             value["verify_mode"]
         )
     if "overwrite_mode" in value:
         import capo_datasync.types.overwrite_mode
 
-        out["OverwriteMode"] = capo_datasync.types.overwrite_mode.serialize_cbor(
+        out["OverwriteMode"] = capo_datasync.types.overwrite_mode._serialize_cbor(
             value["overwrite_mode"]
         )
     if "atime" in value:
         import capo_datasync.types.atime
 
-        out["Atime"] = capo_datasync.types.atime.serialize_cbor(value["atime"])
+        out["Atime"] = capo_datasync.types.atime._serialize_cbor(value["atime"])
     if "mtime" in value:
         import capo_datasync.types.mtime
 
-        out["Mtime"] = capo_datasync.types.mtime.serialize_cbor(value["mtime"])
+        out["Mtime"] = capo_datasync.types.mtime._serialize_cbor(value["mtime"])
     if "uid" in value:
         import capo_datasync.types.uid
 
-        out["Uid"] = capo_datasync.types.uid.serialize_cbor(value["uid"])
+        out["Uid"] = capo_datasync.types.uid._serialize_cbor(value["uid"])
     if "gid" in value:
         import capo_datasync.types.gid
 
-        out["Gid"] = capo_datasync.types.gid.serialize_cbor(value["gid"])
+        out["Gid"] = capo_datasync.types.gid._serialize_cbor(value["gid"])
     if "preserve_deleted_files" in value:
         import capo_datasync.types.preserve_deleted_files
 
         out["PreserveDeletedFiles"] = (
-            capo_datasync.types.preserve_deleted_files.serialize_cbor(
+            capo_datasync.types.preserve_deleted_files._serialize_cbor(
                 value["preserve_deleted_files"]
             )
         )
     if "preserve_devices" in value:
         import capo_datasync.types.preserve_devices
 
-        out["PreserveDevices"] = capo_datasync.types.preserve_devices.serialize_cbor(
+        out["PreserveDevices"] = capo_datasync.types.preserve_devices._serialize_cbor(
             value["preserve_devices"]
         )
     if "posix_permissions" in value:
         import capo_datasync.types.posix_permissions
 
-        out["PosixPermissions"] = capo_datasync.types.posix_permissions.serialize_cbor(
+        out["PosixPermissions"] = capo_datasync.types.posix_permissions._serialize_cbor(
             value["posix_permissions"]
         )
     if "bytes_per_second" in value:
@@ -329,93 +333,95 @@ def serialize_cbor(value: Options) -> dict:
     if "task_queueing" in value:
         import capo_datasync.types.task_queueing
 
-        out["TaskQueueing"] = capo_datasync.types.task_queueing.serialize_cbor(
+        out["TaskQueueing"] = capo_datasync.types.task_queueing._serialize_cbor(
             value["task_queueing"]
         )
     if "log_level" in value:
         import capo_datasync.types.log_level
 
-        out["LogLevel"] = capo_datasync.types.log_level.serialize_cbor(
+        out["LogLevel"] = capo_datasync.types.log_level._serialize_cbor(
             value["log_level"]
         )
     if "transfer_mode" in value:
         import capo_datasync.types.transfer_mode
 
-        out["TransferMode"] = capo_datasync.types.transfer_mode.serialize_cbor(
+        out["TransferMode"] = capo_datasync.types.transfer_mode._serialize_cbor(
             value["transfer_mode"]
         )
     if "security_descriptor_copy_flags" in value:
         import capo_datasync.types.smb_security_descriptor_copy_flags
 
         out["SecurityDescriptorCopyFlags"] = (
-            capo_datasync.types.smb_security_descriptor_copy_flags.serialize_cbor(
+            capo_datasync.types.smb_security_descriptor_copy_flags._serialize_cbor(
                 value["security_descriptor_copy_flags"]
             )
         )
     if "object_tags" in value:
         import capo_datasync.types.object_tags
 
-        out["ObjectTags"] = capo_datasync.types.object_tags.serialize_cbor(
+        out["ObjectTags"] = capo_datasync.types.object_tags._serialize_cbor(
             value["object_tags"]
         )
     if "object_metadata" in value:
         import capo_datasync.types.object_metadata
 
-        out["ObjectMetadata"] = capo_datasync.types.object_metadata.serialize_cbor(
+        out["ObjectMetadata"] = capo_datasync.types.object_metadata._serialize_cbor(
             value["object_metadata"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> Options:
+def _deserialize_cbor(data: dict) -> Options:
     out: Options = {}  # type: ignore[typeddict-item]
     if data.get("VerifyMode") is not None:
         import capo_datasync.types.verify_mode
 
-        out["verify_mode"] = capo_datasync.types.verify_mode.deserialize_cbor(
+        out["verify_mode"] = capo_datasync.types.verify_mode._deserialize_cbor(
             data["VerifyMode"]
         )
     if data.get("OverwriteMode") is not None:
         import capo_datasync.types.overwrite_mode
 
-        out["overwrite_mode"] = capo_datasync.types.overwrite_mode.deserialize_cbor(
+        out["overwrite_mode"] = capo_datasync.types.overwrite_mode._deserialize_cbor(
             data["OverwriteMode"]
         )
     if data.get("Atime") is not None:
         import capo_datasync.types.atime
 
-        out["atime"] = capo_datasync.types.atime.deserialize_cbor(data["Atime"])
+        out["atime"] = capo_datasync.types.atime._deserialize_cbor(data["Atime"])
     if data.get("Mtime") is not None:
         import capo_datasync.types.mtime
 
-        out["mtime"] = capo_datasync.types.mtime.deserialize_cbor(data["Mtime"])
+        out["mtime"] = capo_datasync.types.mtime._deserialize_cbor(data["Mtime"])
     if data.get("Uid") is not None:
         import capo_datasync.types.uid
 
-        out["uid"] = capo_datasync.types.uid.deserialize_cbor(data["Uid"])
+        out["uid"] = capo_datasync.types.uid._deserialize_cbor(data["Uid"])
     if data.get("Gid") is not None:
         import capo_datasync.types.gid
 
-        out["gid"] = capo_datasync.types.gid.deserialize_cbor(data["Gid"])
+        out["gid"] = capo_datasync.types.gid._deserialize_cbor(data["Gid"])
     if data.get("PreserveDeletedFiles") is not None:
         import capo_datasync.types.preserve_deleted_files
 
         out["preserve_deleted_files"] = (
-            capo_datasync.types.preserve_deleted_files.deserialize_cbor(
+            capo_datasync.types.preserve_deleted_files._deserialize_cbor(
                 data["PreserveDeletedFiles"]
             )
         )
     if data.get("PreserveDevices") is not None:
         import capo_datasync.types.preserve_devices
 
-        out["preserve_devices"] = capo_datasync.types.preserve_devices.deserialize_cbor(
-            data["PreserveDevices"]
+        out["preserve_devices"] = (
+            capo_datasync.types.preserve_devices._deserialize_cbor(
+                data["PreserveDevices"]
+            )
         )
     if data.get("PosixPermissions") is not None:
         import capo_datasync.types.posix_permissions
 
         out["posix_permissions"] = (
-            capo_datasync.types.posix_permissions.deserialize_cbor(
+            capo_datasync.types.posix_permissions._deserialize_cbor(
                 data["PosixPermissions"]
             )
         )
@@ -424,39 +430,39 @@ def deserialize_cbor(data: dict) -> Options:
     if data.get("TaskQueueing") is not None:
         import capo_datasync.types.task_queueing
 
-        out["task_queueing"] = capo_datasync.types.task_queueing.deserialize_cbor(
+        out["task_queueing"] = capo_datasync.types.task_queueing._deserialize_cbor(
             data["TaskQueueing"]
         )
     if data.get("LogLevel") is not None:
         import capo_datasync.types.log_level
 
-        out["log_level"] = capo_datasync.types.log_level.deserialize_cbor(
+        out["log_level"] = capo_datasync.types.log_level._deserialize_cbor(
             data["LogLevel"]
         )
     if data.get("TransferMode") is not None:
         import capo_datasync.types.transfer_mode
 
-        out["transfer_mode"] = capo_datasync.types.transfer_mode.deserialize_cbor(
+        out["transfer_mode"] = capo_datasync.types.transfer_mode._deserialize_cbor(
             data["TransferMode"]
         )
     if data.get("SecurityDescriptorCopyFlags") is not None:
         import capo_datasync.types.smb_security_descriptor_copy_flags
 
         out["security_descriptor_copy_flags"] = (
-            capo_datasync.types.smb_security_descriptor_copy_flags.deserialize_cbor(
+            capo_datasync.types.smb_security_descriptor_copy_flags._deserialize_cbor(
                 data["SecurityDescriptorCopyFlags"]
             )
         )
     if data.get("ObjectTags") is not None:
         import capo_datasync.types.object_tags
 
-        out["object_tags"] = capo_datasync.types.object_tags.deserialize_cbor(
+        out["object_tags"] = capo_datasync.types.object_tags._deserialize_cbor(
             data["ObjectTags"]
         )
     if data.get("ObjectMetadata") is not None:
         import capo_datasync.types.object_metadata
 
-        out["object_metadata"] = capo_datasync.types.object_metadata.deserialize_cbor(
+        out["object_metadata"] = capo_datasync.types.object_metadata._deserialize_cbor(
             data["ObjectMetadata"]
         )
     return out

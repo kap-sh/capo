@@ -26,13 +26,13 @@ class S3DestinationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3DestinationSettings) -> dict:
+def _serialize_json(value: S3DestinationSettings) -> dict:
     out: dict = {}
     if "access_control" in value:
         import capo_mediaconvert.types.s3_destination_access_control
 
         out["accessControl"] = (
-            capo_mediaconvert.types.s3_destination_access_control.serialize_json(
+            capo_mediaconvert.types.s3_destination_access_control._serialize_json(
                 value["access_control"]
             )
         )
@@ -40,26 +40,26 @@ def serialize_json(value: S3DestinationSettings) -> dict:
         import capo_mediaconvert.types.s3_encryption_settings
 
         out["encryption"] = (
-            capo_mediaconvert.types.s3_encryption_settings.serialize_json(
+            capo_mediaconvert.types.s3_encryption_settings._serialize_json(
                 value["encryption"]
             )
         )
     if "storage_class" in value:
         import capo_mediaconvert.types.s3_storage_class
 
-        out["storageClass"] = capo_mediaconvert.types.s3_storage_class.serialize_json(
+        out["storageClass"] = capo_mediaconvert.types.s3_storage_class._serialize_json(
             value["storage_class"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> S3DestinationSettings:
+def _deserialize_json(data: dict) -> S3DestinationSettings:
     out: S3DestinationSettings = {}  # type: ignore[typeddict-item]
     if data.get("accessControl") is not None:
         import capo_mediaconvert.types.s3_destination_access_control
 
         out["access_control"] = (
-            capo_mediaconvert.types.s3_destination_access_control.deserialize_json(
+            capo_mediaconvert.types.s3_destination_access_control._deserialize_json(
                 data["accessControl"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> S3DestinationSettings:
         import capo_mediaconvert.types.s3_encryption_settings
 
         out["encryption"] = (
-            capo_mediaconvert.types.s3_encryption_settings.deserialize_json(
+            capo_mediaconvert.types.s3_encryption_settings._deserialize_json(
                 data["encryption"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> S3DestinationSettings:
         import capo_mediaconvert.types.s3_storage_class
 
         out["storage_class"] = (
-            capo_mediaconvert.types.s3_storage_class.deserialize_json(
+            capo_mediaconvert.types.s3_storage_class._deserialize_json(
                 data["storageClass"]
             )
         )

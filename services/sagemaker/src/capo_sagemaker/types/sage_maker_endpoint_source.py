@@ -16,7 +16,7 @@ class SageMakerEndpointSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SageMakerEndpointSource) -> dict:
+def _serialize_aws_json_1_1(value: SageMakerEndpointSource) -> dict:
     out: dict = {}
     if "endpoint_name" in value:
         out["EndpointName"] = value["endpoint_name"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: SageMakerEndpointSource) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SageMakerEndpointSource:
+def _deserialize_aws_json_1_1(data: dict) -> SageMakerEndpointSource:
     out: SageMakerEndpointSource = {}  # type: ignore[typeddict-item]
     if data.get("EndpointName") is not None:
         out["endpoint_name"] = data["EndpointName"]

@@ -14,14 +14,14 @@ class DeleteRuleSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteRuleSetRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteRuleSetRequest) -> dict:
     out: dict = {}
     out["RuleSetId"] = value["rule_set_id"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteRuleSetRequest) -> dict:
+def _serialize_cbor(value: DeleteRuleSetRequest) -> dict:
     out: dict = {}
     out["RuleSetId"] = value["rule_set_id"]
     return out

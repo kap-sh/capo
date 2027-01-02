@@ -20,7 +20,7 @@ class SetIdentityNotificationTopicRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: SetIdentityNotificationTopicRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -29,7 +29,7 @@ def serialize_query(
     pairs.append((f"{key_prefix}Identity", str(value["identity"])))
     import capo_ses.types.notification_type
 
-    capo_ses.types.notification_type.serialize_query(
+    capo_ses.types.notification_type._serialize_query(
         value["notification_type"], pairs, f"{key_prefix}NotificationType"
     )
     if "sns_topic" in value:

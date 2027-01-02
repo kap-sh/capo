@@ -22,7 +22,7 @@ class DeleteDataTransformationProfileResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteDataTransformationProfileResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteDataTransformationProfileResponse:
     out: DeleteDataTransformationProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProfileId") is not None:
         out["profile_id"] = data["ProfileId"]
@@ -33,8 +33,10 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteDataTransformationProfileRespo
     if data.get("DeletionTime") is not None:
         import capo_healthlake.types.date_time
 
-        out["deletion_time"] = capo_healthlake.types.date_time.deserialize_aws_json_1_0(
-            data["DeletionTime"]
+        out["deletion_time"] = (
+            capo_healthlake.types.date_time._deserialize_aws_json_1_0(
+                data["DeletionTime"]
+            )
         )
     else:
         import datetime

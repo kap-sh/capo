@@ -33,7 +33,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ResourceContention":
-            raise capo_auto_scaling.errors.resource_contention_fault.ResourceContentionFault.from_query(
+            raise capo_auto_scaling.errors.resource_contention_fault.ResourceContentionFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -45,7 +45,7 @@ def handle_response(
 ) -> capo_auto_scaling.types.describe_account_limits_answer.DescribeAccountLimitsAnswer:
     root = fromstring(response.read())
     result = root.find("DescribeAccountLimitsResult")
-    out: capo_auto_scaling.types.describe_account_limits_answer.DescribeAccountLimitsAnswer = capo_auto_scaling.types.describe_account_limits_answer.deserialize_query(
+    out: capo_auto_scaling.types.describe_account_limits_answer.DescribeAccountLimitsAnswer = capo_auto_scaling.types.describe_account_limits_answer._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -56,7 +56,7 @@ async def async_handle_response(
 ) -> capo_auto_scaling.types.describe_account_limits_answer.DescribeAccountLimitsAnswer:
     root = fromstring(await response.aread())
     result = root.find("DescribeAccountLimitsResult")
-    out: capo_auto_scaling.types.describe_account_limits_answer.DescribeAccountLimitsAnswer = capo_auto_scaling.types.describe_account_limits_answer.deserialize_query(
+    out: capo_auto_scaling.types.describe_account_limits_answer.DescribeAccountLimitsAnswer = capo_auto_scaling.types.describe_account_limits_answer._deserialize_query(
         result if result is not None else root
     )
     return out

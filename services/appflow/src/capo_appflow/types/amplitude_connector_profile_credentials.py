@@ -17,14 +17,14 @@ class AmplitudeConnectorProfileCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmplitudeConnectorProfileCredentials) -> dict:
+def _serialize_json(value: AmplitudeConnectorProfileCredentials) -> dict:
     out: dict = {}
     out["apiKey"] = value["api_key"]
     out["secretKey"] = value["secret_key"]
     return out
 
 
-def redact_sensitive(value: AmplitudeConnectorProfileCredentials) -> dict[str, Any]:
+def _redact_sensitive(value: AmplitudeConnectorProfileCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_key" in value:
         out["api_key"] = "*** Sensitive Data Redacted ***"

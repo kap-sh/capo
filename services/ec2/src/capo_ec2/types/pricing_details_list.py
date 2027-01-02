@@ -11,19 +11,19 @@ PricingDetailsList: TypeAlias = list["capo_ec2.types.pricing_detail.PricingDetai
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PricingDetailsList:
+def _deserialize_ec2_query(el: Element) -> PricingDetailsList:
     import capo_ec2.types.pricing_detail
 
     out: PricingDetailsList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.pricing_detail.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.pricing_detail._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> PricingDetailsList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> PricingDetailsList:
     import capo_ec2.types.pricing_detail
 
     out: PricingDetailsList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.pricing_detail.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.pricing_detail._deserialize_ec2_query(child))
     return out

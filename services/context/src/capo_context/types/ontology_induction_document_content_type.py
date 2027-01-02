@@ -17,9 +17,9 @@ OntologyInductionDocumentContentType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OntologyInductionDocumentContentType) -> str:
+def _serialize_cbor(value: OntologyInductionDocumentContentType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> OntologyInductionDocumentContentType:
+def _deserialize_cbor(data: str) -> OntologyInductionDocumentContentType:
     return cast(OntologyInductionDocumentContentType, data)

@@ -9,5 +9,5 @@ EdgeTypeList: TypeAlias = list["capo_context.types.edge_type_name.EdgeTypeName"]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EdgeTypeList) -> list:
+def _serialize_cbor(value: EdgeTypeList) -> list:
     return list(value)

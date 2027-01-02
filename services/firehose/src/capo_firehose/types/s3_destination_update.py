@@ -43,7 +43,7 @@ class S3DestinationUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3DestinationUpdate) -> dict:
+def _serialize_aws_json_1_1(value: S3DestinationUpdate) -> dict:
     out: dict = {}
     if "role_arn" in value:
         out["RoleARN"] = value["role_arn"]
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: S3DestinationUpdate) -> dict:
         import capo_firehose.types.buffering_hints
 
         out["BufferingHints"] = (
-            capo_firehose.types.buffering_hints.serialize_aws_json_1_1(
+            capo_firehose.types.buffering_hints._serialize_aws_json_1_1(
                 value["buffering_hints"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: S3DestinationUpdate) -> dict:
         import capo_firehose.types.compression_format
 
         out["CompressionFormat"] = (
-            capo_firehose.types.compression_format.serialize_aws_json_1_1(
+            capo_firehose.types.compression_format._serialize_aws_json_1_1(
                 value["compression_format"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: S3DestinationUpdate) -> dict:
         import capo_firehose.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_firehose.types.encryption_configuration.serialize_aws_json_1_1(
+            capo_firehose.types.encryption_configuration._serialize_aws_json_1_1(
                 value["encryption_configuration"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_aws_json_1_1(value: S3DestinationUpdate) -> dict:
         import capo_firehose.types.cloud_watch_logging_options
 
         out["CloudWatchLoggingOptions"] = (
-            capo_firehose.types.cloud_watch_logging_options.serialize_aws_json_1_1(
+            capo_firehose.types.cloud_watch_logging_options._serialize_aws_json_1_1(
                 value["cloud_watch_logging_options"]
             )
         )

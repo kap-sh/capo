@@ -11,7 +11,7 @@ genericAttachmentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> genericAttachmentList:
+def _deserialize_json(data: list) -> genericAttachmentList:
     import capo_lex_runtime_service.types.generic_attachment
 
     out: genericAttachmentList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> genericAttachmentList:
         if item is None:
             continue
         out.append(
-            capo_lex_runtime_service.types.generic_attachment.deserialize_json(item)
+            capo_lex_runtime_service.types.generic_attachment._deserialize_json(item)
         )
     return out

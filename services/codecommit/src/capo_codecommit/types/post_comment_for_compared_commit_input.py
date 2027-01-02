@@ -30,7 +30,7 @@ class PostCommentForComparedCommitInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PostCommentForComparedCommitInput) -> dict:
+def _serialize_aws_json_1_1(value: PostCommentForComparedCommitInput) -> dict:
     out: dict = {}
     out["repositoryName"] = value["repository_name"]
     if "before_commit_id" in value:
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: PostCommentForComparedCommitInput) -> dict:
     if "location" in value:
         import capo_codecommit.types.location
 
-        out["location"] = capo_codecommit.types.location.serialize_aws_json_1_1(
+        out["location"] = capo_codecommit.types.location._serialize_aws_json_1_1(
             value["location"]
         )
     out["content"] = value["content"]

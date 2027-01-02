@@ -17,13 +17,13 @@ class ListEvaluationFormAIVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEvaluationFormAIVersionsResponse:
+def _deserialize_json(data: dict) -> ListEvaluationFormAIVersionsResponse:
     out: ListEvaluationFormAIVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AIVersionSummaries") is not None:
         import capo_connect.types.evaluation_form_ai_version_summary_list
 
         out["ai_version_summaries"] = (
-            capo_connect.types.evaluation_form_ai_version_summary_list.deserialize_json(
+            capo_connect.types.evaluation_form_ai_version_summary_list._deserialize_json(
                 data["AIVersionSummaries"]
             )
         )

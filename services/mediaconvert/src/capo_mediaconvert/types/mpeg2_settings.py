@@ -180,13 +180,13 @@ class Mpeg2Settings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mpeg2Settings) -> dict:
+def _serialize_json(value: Mpeg2Settings) -> dict:
     out: dict = {}
     if "adaptive_quantization" in value:
         import capo_mediaconvert.types.mpeg2_adaptive_quantization
 
         out["adaptiveQuantization"] = (
-            capo_mediaconvert.types.mpeg2_adaptive_quantization.serialize_json(
+            capo_mediaconvert.types.mpeg2_adaptive_quantization._serialize_json(
                 value["adaptive_quantization"]
             )
         )
@@ -195,14 +195,14 @@ def serialize_json(value: Mpeg2Settings) -> dict:
     if "codec_level" in value:
         import capo_mediaconvert.types.mpeg2_codec_level
 
-        out["codecLevel"] = capo_mediaconvert.types.mpeg2_codec_level.serialize_json(
+        out["codecLevel"] = capo_mediaconvert.types.mpeg2_codec_level._serialize_json(
             value["codec_level"]
         )
     if "codec_profile" in value:
         import capo_mediaconvert.types.mpeg2_codec_profile
 
         out["codecProfile"] = (
-            capo_mediaconvert.types.mpeg2_codec_profile.serialize_json(
+            capo_mediaconvert.types.mpeg2_codec_profile._serialize_json(
                 value["codec_profile"]
             )
         )
@@ -210,7 +210,7 @@ def serialize_json(value: Mpeg2Settings) -> dict:
         import capo_mediaconvert.types.mpeg2_dynamic_sub_gop
 
         out["dynamicSubGop"] = (
-            capo_mediaconvert.types.mpeg2_dynamic_sub_gop.serialize_json(
+            capo_mediaconvert.types.mpeg2_dynamic_sub_gop._serialize_json(
                 value["dynamic_sub_gop"]
             )
         )
@@ -218,7 +218,7 @@ def serialize_json(value: Mpeg2Settings) -> dict:
         import capo_mediaconvert.types.mpeg2_framerate_control
 
         out["framerateControl"] = (
-            capo_mediaconvert.types.mpeg2_framerate_control.serialize_json(
+            capo_mediaconvert.types.mpeg2_framerate_control._serialize_json(
                 value["framerate_control"]
             )
         )
@@ -226,7 +226,7 @@ def serialize_json(value: Mpeg2Settings) -> dict:
         import capo_mediaconvert.types.mpeg2_framerate_conversion_algorithm
 
         out["framerateConversionAlgorithm"] = (
-            capo_mediaconvert.types.mpeg2_framerate_conversion_algorithm.serialize_json(
+            capo_mediaconvert.types.mpeg2_framerate_conversion_algorithm._serialize_json(
                 value["framerate_conversion_algorithm"]
             )
         )
@@ -250,7 +250,7 @@ def serialize_json(value: Mpeg2Settings) -> dict:
         import capo_mediaconvert.types.mpeg2_gop_size_units
 
         out["gopSizeUnits"] = (
-            capo_mediaconvert.types.mpeg2_gop_size_units.serialize_json(
+            capo_mediaconvert.types.mpeg2_gop_size_units._serialize_json(
                 value["gop_size_units"]
             )
         )
@@ -266,7 +266,7 @@ def serialize_json(value: Mpeg2Settings) -> dict:
         import capo_mediaconvert.types.mpeg2_interlace_mode
 
         out["interlaceMode"] = (
-            capo_mediaconvert.types.mpeg2_interlace_mode.serialize_json(
+            capo_mediaconvert.types.mpeg2_interlace_mode._serialize_json(
                 value["interlace_mode"]
             )
         )
@@ -274,7 +274,7 @@ def serialize_json(value: Mpeg2Settings) -> dict:
         import capo_mediaconvert.types.mpeg2_intra_dc_precision
 
         out["intraDcPrecision"] = (
-            capo_mediaconvert.types.mpeg2_intra_dc_precision.serialize_json(
+            capo_mediaconvert.types.mpeg2_intra_dc_precision._serialize_json(
                 value["intra_dc_precision"]
             )
         )
@@ -289,7 +289,7 @@ def serialize_json(value: Mpeg2Settings) -> dict:
     if "par_control" in value:
         import capo_mediaconvert.types.mpeg2_par_control
 
-        out["parControl"] = capo_mediaconvert.types.mpeg2_par_control.serialize_json(
+        out["parControl"] = capo_mediaconvert.types.mpeg2_par_control._serialize_json(
             value["par_control"]
         )
     if "par_denominator" in value:
@@ -300,7 +300,7 @@ def serialize_json(value: Mpeg2Settings) -> dict:
         import capo_mediaconvert.types.__list_of_frame_metric_type
 
         out["perFrameMetrics"] = (
-            capo_mediaconvert.types.__list_of_frame_metric_type.serialize_json(
+            capo_mediaconvert.types.__list_of_frame_metric_type._serialize_json(
                 value["per_frame_metrics"]
             )
         )
@@ -308,7 +308,7 @@ def serialize_json(value: Mpeg2Settings) -> dict:
         import capo_mediaconvert.types.mpeg2_quality_tuning_level
 
         out["qualityTuningLevel"] = (
-            capo_mediaconvert.types.mpeg2_quality_tuning_level.serialize_json(
+            capo_mediaconvert.types.mpeg2_quality_tuning_level._serialize_json(
                 value["quality_tuning_level"]
             )
         )
@@ -316,7 +316,7 @@ def serialize_json(value: Mpeg2Settings) -> dict:
         import capo_mediaconvert.types.mpeg2_rate_control_mode
 
         out["rateControlMode"] = (
-            capo_mediaconvert.types.mpeg2_rate_control_mode.serialize_json(
+            capo_mediaconvert.types.mpeg2_rate_control_mode._serialize_json(
                 value["rate_control_mode"]
             )
         )
@@ -324,7 +324,7 @@ def serialize_json(value: Mpeg2Settings) -> dict:
         import capo_mediaconvert.types.mpeg2_scan_type_conversion_mode
 
         out["scanTypeConversionMode"] = (
-            capo_mediaconvert.types.mpeg2_scan_type_conversion_mode.serialize_json(
+            capo_mediaconvert.types.mpeg2_scan_type_conversion_mode._serialize_json(
                 value["scan_type_conversion_mode"]
             )
         )
@@ -332,7 +332,7 @@ def serialize_json(value: Mpeg2Settings) -> dict:
         import capo_mediaconvert.types.mpeg2_scene_change_detect
 
         out["sceneChangeDetect"] = (
-            capo_mediaconvert.types.mpeg2_scene_change_detect.serialize_json(
+            capo_mediaconvert.types.mpeg2_scene_change_detect._serialize_json(
                 value["scene_change_detect"]
             )
         )
@@ -343,7 +343,7 @@ def serialize_json(value: Mpeg2Settings) -> dict:
     if "slow_pal" in value:
         import capo_mediaconvert.types.mpeg2_slow_pal
 
-        out["slowPal"] = capo_mediaconvert.types.mpeg2_slow_pal.serialize_json(
+        out["slowPal"] = capo_mediaconvert.types.mpeg2_slow_pal._serialize_json(
             value["slow_pal"]
         )
     if "softness" in value:
@@ -352,40 +352,40 @@ def serialize_json(value: Mpeg2Settings) -> dict:
         import capo_mediaconvert.types.mpeg2_spatial_adaptive_quantization
 
         out["spatialAdaptiveQuantization"] = (
-            capo_mediaconvert.types.mpeg2_spatial_adaptive_quantization.serialize_json(
+            capo_mediaconvert.types.mpeg2_spatial_adaptive_quantization._serialize_json(
                 value["spatial_adaptive_quantization"]
             )
         )
     if "syntax" in value:
         import capo_mediaconvert.types.mpeg2_syntax
 
-        out["syntax"] = capo_mediaconvert.types.mpeg2_syntax.serialize_json(
+        out["syntax"] = capo_mediaconvert.types.mpeg2_syntax._serialize_json(
             value["syntax"]
         )
     if "telecine" in value:
         import capo_mediaconvert.types.mpeg2_telecine
 
-        out["telecine"] = capo_mediaconvert.types.mpeg2_telecine.serialize_json(
+        out["telecine"] = capo_mediaconvert.types.mpeg2_telecine._serialize_json(
             value["telecine"]
         )
     if "temporal_adaptive_quantization" in value:
         import capo_mediaconvert.types.mpeg2_temporal_adaptive_quantization
 
         out["temporalAdaptiveQuantization"] = (
-            capo_mediaconvert.types.mpeg2_temporal_adaptive_quantization.serialize_json(
+            capo_mediaconvert.types.mpeg2_temporal_adaptive_quantization._serialize_json(
                 value["temporal_adaptive_quantization"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Mpeg2Settings:
+def _deserialize_json(data: dict) -> Mpeg2Settings:
     out: Mpeg2Settings = {}  # type: ignore[typeddict-item]
     if data.get("adaptiveQuantization") is not None:
         import capo_mediaconvert.types.mpeg2_adaptive_quantization
 
         out["adaptive_quantization"] = (
-            capo_mediaconvert.types.mpeg2_adaptive_quantization.deserialize_json(
+            capo_mediaconvert.types.mpeg2_adaptive_quantization._deserialize_json(
                 data["adaptiveQuantization"]
             )
         )
@@ -394,14 +394,16 @@ def deserialize_json(data: dict) -> Mpeg2Settings:
     if data.get("codecLevel") is not None:
         import capo_mediaconvert.types.mpeg2_codec_level
 
-        out["codec_level"] = capo_mediaconvert.types.mpeg2_codec_level.deserialize_json(
-            data["codecLevel"]
+        out["codec_level"] = (
+            capo_mediaconvert.types.mpeg2_codec_level._deserialize_json(
+                data["codecLevel"]
+            )
         )
     if data.get("codecProfile") is not None:
         import capo_mediaconvert.types.mpeg2_codec_profile
 
         out["codec_profile"] = (
-            capo_mediaconvert.types.mpeg2_codec_profile.deserialize_json(
+            capo_mediaconvert.types.mpeg2_codec_profile._deserialize_json(
                 data["codecProfile"]
             )
         )
@@ -409,7 +411,7 @@ def deserialize_json(data: dict) -> Mpeg2Settings:
         import capo_mediaconvert.types.mpeg2_dynamic_sub_gop
 
         out["dynamic_sub_gop"] = (
-            capo_mediaconvert.types.mpeg2_dynamic_sub_gop.deserialize_json(
+            capo_mediaconvert.types.mpeg2_dynamic_sub_gop._deserialize_json(
                 data["dynamicSubGop"]
             )
         )
@@ -417,7 +419,7 @@ def deserialize_json(data: dict) -> Mpeg2Settings:
         import capo_mediaconvert.types.mpeg2_framerate_control
 
         out["framerate_control"] = (
-            capo_mediaconvert.types.mpeg2_framerate_control.deserialize_json(
+            capo_mediaconvert.types.mpeg2_framerate_control._deserialize_json(
                 data["framerateControl"]
             )
         )
@@ -425,7 +427,7 @@ def deserialize_json(data: dict) -> Mpeg2Settings:
         import capo_mediaconvert.types.mpeg2_framerate_conversion_algorithm
 
         out["framerate_conversion_algorithm"] = (
-            capo_mediaconvert.types.mpeg2_framerate_conversion_algorithm.deserialize_json(
+            capo_mediaconvert.types.mpeg2_framerate_conversion_algorithm._deserialize_json(
                 data["framerateConversionAlgorithm"]
             )
         )
@@ -441,7 +443,7 @@ def deserialize_json(data: dict) -> Mpeg2Settings:
         import capo_mediaconvert.types.mpeg2_gop_size_units
 
         out["gop_size_units"] = (
-            capo_mediaconvert.types.mpeg2_gop_size_units.deserialize_json(
+            capo_mediaconvert.types.mpeg2_gop_size_units._deserialize_json(
                 data["gopSizeUnits"]
             )
         )
@@ -457,7 +459,7 @@ def deserialize_json(data: dict) -> Mpeg2Settings:
         import capo_mediaconvert.types.mpeg2_interlace_mode
 
         out["interlace_mode"] = (
-            capo_mediaconvert.types.mpeg2_interlace_mode.deserialize_json(
+            capo_mediaconvert.types.mpeg2_interlace_mode._deserialize_json(
                 data["interlaceMode"]
             )
         )
@@ -465,7 +467,7 @@ def deserialize_json(data: dict) -> Mpeg2Settings:
         import capo_mediaconvert.types.mpeg2_intra_dc_precision
 
         out["intra_dc_precision"] = (
-            capo_mediaconvert.types.mpeg2_intra_dc_precision.deserialize_json(
+            capo_mediaconvert.types.mpeg2_intra_dc_precision._deserialize_json(
                 data["intraDcPrecision"]
             )
         )
@@ -480,8 +482,10 @@ def deserialize_json(data: dict) -> Mpeg2Settings:
     if data.get("parControl") is not None:
         import capo_mediaconvert.types.mpeg2_par_control
 
-        out["par_control"] = capo_mediaconvert.types.mpeg2_par_control.deserialize_json(
-            data["parControl"]
+        out["par_control"] = (
+            capo_mediaconvert.types.mpeg2_par_control._deserialize_json(
+                data["parControl"]
+            )
         )
     if data.get("parDenominator") is not None:
         out["par_denominator"] = data["parDenominator"]
@@ -491,7 +495,7 @@ def deserialize_json(data: dict) -> Mpeg2Settings:
         import capo_mediaconvert.types.__list_of_frame_metric_type
 
         out["per_frame_metrics"] = (
-            capo_mediaconvert.types.__list_of_frame_metric_type.deserialize_json(
+            capo_mediaconvert.types.__list_of_frame_metric_type._deserialize_json(
                 data["perFrameMetrics"]
             )
         )
@@ -499,7 +503,7 @@ def deserialize_json(data: dict) -> Mpeg2Settings:
         import capo_mediaconvert.types.mpeg2_quality_tuning_level
 
         out["quality_tuning_level"] = (
-            capo_mediaconvert.types.mpeg2_quality_tuning_level.deserialize_json(
+            capo_mediaconvert.types.mpeg2_quality_tuning_level._deserialize_json(
                 data["qualityTuningLevel"]
             )
         )
@@ -507,7 +511,7 @@ def deserialize_json(data: dict) -> Mpeg2Settings:
         import capo_mediaconvert.types.mpeg2_rate_control_mode
 
         out["rate_control_mode"] = (
-            capo_mediaconvert.types.mpeg2_rate_control_mode.deserialize_json(
+            capo_mediaconvert.types.mpeg2_rate_control_mode._deserialize_json(
                 data["rateControlMode"]
             )
         )
@@ -515,7 +519,7 @@ def deserialize_json(data: dict) -> Mpeg2Settings:
         import capo_mediaconvert.types.mpeg2_scan_type_conversion_mode
 
         out["scan_type_conversion_mode"] = (
-            capo_mediaconvert.types.mpeg2_scan_type_conversion_mode.deserialize_json(
+            capo_mediaconvert.types.mpeg2_scan_type_conversion_mode._deserialize_json(
                 data["scanTypeConversionMode"]
             )
         )
@@ -523,7 +527,7 @@ def deserialize_json(data: dict) -> Mpeg2Settings:
         import capo_mediaconvert.types.mpeg2_scene_change_detect
 
         out["scene_change_detect"] = (
-            capo_mediaconvert.types.mpeg2_scene_change_detect.deserialize_json(
+            capo_mediaconvert.types.mpeg2_scene_change_detect._deserialize_json(
                 data["sceneChangeDetect"]
             )
         )
@@ -534,7 +538,7 @@ def deserialize_json(data: dict) -> Mpeg2Settings:
     if data.get("slowPal") is not None:
         import capo_mediaconvert.types.mpeg2_slow_pal
 
-        out["slow_pal"] = capo_mediaconvert.types.mpeg2_slow_pal.deserialize_json(
+        out["slow_pal"] = capo_mediaconvert.types.mpeg2_slow_pal._deserialize_json(
             data["slowPal"]
         )
     if data.get("softness") is not None:
@@ -543,27 +547,27 @@ def deserialize_json(data: dict) -> Mpeg2Settings:
         import capo_mediaconvert.types.mpeg2_spatial_adaptive_quantization
 
         out["spatial_adaptive_quantization"] = (
-            capo_mediaconvert.types.mpeg2_spatial_adaptive_quantization.deserialize_json(
+            capo_mediaconvert.types.mpeg2_spatial_adaptive_quantization._deserialize_json(
                 data["spatialAdaptiveQuantization"]
             )
         )
     if data.get("syntax") is not None:
         import capo_mediaconvert.types.mpeg2_syntax
 
-        out["syntax"] = capo_mediaconvert.types.mpeg2_syntax.deserialize_json(
+        out["syntax"] = capo_mediaconvert.types.mpeg2_syntax._deserialize_json(
             data["syntax"]
         )
     if data.get("telecine") is not None:
         import capo_mediaconvert.types.mpeg2_telecine
 
-        out["telecine"] = capo_mediaconvert.types.mpeg2_telecine.deserialize_json(
+        out["telecine"] = capo_mediaconvert.types.mpeg2_telecine._deserialize_json(
             data["telecine"]
         )
     if data.get("temporalAdaptiveQuantization") is not None:
         import capo_mediaconvert.types.mpeg2_temporal_adaptive_quantization
 
         out["temporal_adaptive_quantization"] = (
-            capo_mediaconvert.types.mpeg2_temporal_adaptive_quantization.deserialize_json(
+            capo_mediaconvert.types.mpeg2_temporal_adaptive_quantization._deserialize_json(
                 data["temporalAdaptiveQuantization"]
             )
         )

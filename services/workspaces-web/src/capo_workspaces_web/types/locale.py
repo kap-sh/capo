@@ -18,9 +18,9 @@ Locale: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Locale) -> str:
+def _serialize_json(value: Locale) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Locale:
+def _deserialize_json(data: str) -> Locale:
     return cast(Locale, data)

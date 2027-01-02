@@ -14,26 +14,26 @@ class SMBLocalGroups(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SMBLocalGroups) -> dict:
+def _serialize_aws_json_1_1(value: SMBLocalGroups) -> dict:
     out: dict = {}
     if "gateway_admins" in value:
         import capo_storage_gateway.types.user_list
 
         out["GatewayAdmins"] = (
-            capo_storage_gateway.types.user_list.serialize_aws_json_1_1(
+            capo_storage_gateway.types.user_list._serialize_aws_json_1_1(
                 value["gateway_admins"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SMBLocalGroups:
+def _deserialize_aws_json_1_1(data: dict) -> SMBLocalGroups:
     out: SMBLocalGroups = {}  # type: ignore[typeddict-item]
     if data.get("GatewayAdmins") is not None:
         import capo_storage_gateway.types.user_list
 
         out["gateway_admins"] = (
-            capo_storage_gateway.types.user_list.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.user_list._deserialize_aws_json_1_1(
                 data["GatewayAdmins"]
             )
         )

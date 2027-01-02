@@ -22,7 +22,7 @@ Relationship = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Relationship:
+def _deserialize_json(data: dict) -> Relationship:
     out: Relationship = {}  # type: ignore[typeddict-item]
     if data.get("From") is not None:
         out["from"] = data["From"]

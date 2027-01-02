@@ -16,7 +16,7 @@ class IpamPrefixListResolverVersionEntry(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamPrefixListResolverVersionEntry:
+def _deserialize_ec2_query(el: Element) -> IpamPrefixListResolverVersionEntry:
     out: IpamPrefixListResolverVersionEntry = {}  # type: ignore[typeddict-item]
     child_cidr = el.find("cidr")
     if child_cidr is not None:

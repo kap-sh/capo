@@ -25,7 +25,7 @@ class OidcJwtConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OidcJwtConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: OidcJwtConfiguration) -> dict:
     out: dict = {}
     out["IssuerUrl"] = value["issuer_url"]
     out["ClaimAttributePath"] = value["claim_attribute_path"]
@@ -33,14 +33,14 @@ def serialize_aws_json_1_1(value: OidcJwtConfiguration) -> dict:
     import capo_sso_admin.types.jwks_retrieval_option
 
     out["JwksRetrievalOption"] = (
-        capo_sso_admin.types.jwks_retrieval_option.serialize_aws_json_1_1(
+        capo_sso_admin.types.jwks_retrieval_option._serialize_aws_json_1_1(
             value["jwks_retrieval_option"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OidcJwtConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> OidcJwtConfiguration:
     out: OidcJwtConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("IssuerUrl") is not None:
         out["issuer_url"] = data["IssuerUrl"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> OidcJwtConfiguration:
         import capo_sso_admin.types.jwks_retrieval_option
 
         out["jwks_retrieval_option"] = (
-            capo_sso_admin.types.jwks_retrieval_option.deserialize_aws_json_1_1(
+            capo_sso_admin.types.jwks_retrieval_option._deserialize_aws_json_1_1(
                 data["JwksRetrievalOption"]
             )
         )

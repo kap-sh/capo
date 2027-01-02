@@ -21,14 +21,14 @@ class TimestreamResources(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TimestreamResources) -> dict:
+def _serialize_aws_json_1_0(value: TimestreamResources) -> dict:
     out: dict = {}
     out["timestreamDatabaseName"] = value["timestream_database_name"]
     out["timestreamTableName"] = value["timestream_table_name"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> TimestreamResources:
+def _deserialize_aws_json_1_0(data: dict) -> TimestreamResources:
     out: TimestreamResources = {}  # type: ignore[typeddict-item]
     if data.get("timestreamDatabaseName") is not None:
         out["timestream_database_name"] = data["timestreamDatabaseName"]

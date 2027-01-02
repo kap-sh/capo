@@ -28,7 +28,7 @@ class PutCoreNetworkPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutCoreNetworkPolicyRequest) -> dict:
+def _serialize_json(value: PutCoreNetworkPolicyRequest) -> dict:
     out: dict = {}
     out["PolicyDocument"] = value["policy_document"]
     if "description" in value:

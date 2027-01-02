@@ -26,13 +26,13 @@ class RuleStatement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RuleStatement) -> dict:
+def _serialize_aws_json_1_1(value: RuleStatement) -> dict:
     out: dict = {}
     if "license_configuration_rule_statement" in value:
         import capo_license_manager.types.license_configuration_rule_statement
 
         out["LicenseConfigurationRuleStatement"] = (
-            capo_license_manager.types.license_configuration_rule_statement.serialize_aws_json_1_1(
+            capo_license_manager.types.license_configuration_rule_statement._serialize_aws_json_1_1(
                 value["license_configuration_rule_statement"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: RuleStatement) -> dict:
         import capo_license_manager.types.license_rule_statement
 
         out["LicenseRuleStatement"] = (
-            capo_license_manager.types.license_rule_statement.serialize_aws_json_1_1(
+            capo_license_manager.types.license_rule_statement._serialize_aws_json_1_1(
                 value["license_rule_statement"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_aws_json_1_1(value: RuleStatement) -> dict:
         import capo_license_manager.types.instance_rule_statement
 
         out["InstanceRuleStatement"] = (
-            capo_license_manager.types.instance_rule_statement.serialize_aws_json_1_1(
+            capo_license_manager.types.instance_rule_statement._serialize_aws_json_1_1(
                 value["instance_rule_statement"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RuleStatement:
+def _deserialize_aws_json_1_1(data: dict) -> RuleStatement:
     out: RuleStatement = {}  # type: ignore[typeddict-item]
     if data.get("LicenseConfigurationRuleStatement") is not None:
         import capo_license_manager.types.license_configuration_rule_statement
 
         out["license_configuration_rule_statement"] = (
-            capo_license_manager.types.license_configuration_rule_statement.deserialize_aws_json_1_1(
+            capo_license_manager.types.license_configuration_rule_statement._deserialize_aws_json_1_1(
                 data["LicenseConfigurationRuleStatement"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> RuleStatement:
         import capo_license_manager.types.license_rule_statement
 
         out["license_rule_statement"] = (
-            capo_license_manager.types.license_rule_statement.deserialize_aws_json_1_1(
+            capo_license_manager.types.license_rule_statement._deserialize_aws_json_1_1(
                 data["LicenseRuleStatement"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> RuleStatement:
         import capo_license_manager.types.instance_rule_statement
 
         out["instance_rule_statement"] = (
-            capo_license_manager.types.instance_rule_statement.deserialize_aws_json_1_1(
+            capo_license_manager.types.instance_rule_statement._deserialize_aws_json_1_1(
                 data["InstanceRuleStatement"]
             )
         )

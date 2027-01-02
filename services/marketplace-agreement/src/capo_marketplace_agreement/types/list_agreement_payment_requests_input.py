@@ -38,7 +38,7 @@ class ListAgreementPaymentRequestsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAgreementPaymentRequestsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListAgreementPaymentRequestsInput) -> dict:
     out: dict = {}
     out["partyType"] = value["party_type"]
     if "agreement_type" in value:
@@ -51,7 +51,7 @@ def serialize_aws_json_1_0(value: ListAgreementPaymentRequestsInput) -> dict:
         import capo_marketplace_agreement.types.payment_request_status
 
         out["status"] = (
-            capo_marketplace_agreement.types.payment_request_status.serialize_aws_json_1_0(
+            capo_marketplace_agreement.types.payment_request_status._serialize_aws_json_1_0(
                 value["status"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_aws_json_1_0(value: ListAgreementPaymentRequestsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAgreementPaymentRequestsInput) -> dict:
+def _serialize_cbor(value: ListAgreementPaymentRequestsInput) -> dict:
     out: dict = {}
     out["partyType"] = value["party_type"]
     if "agreement_type" in value:
@@ -76,7 +76,7 @@ def serialize_cbor(value: ListAgreementPaymentRequestsInput) -> dict:
         import capo_marketplace_agreement.types.payment_request_status
 
         out["status"] = (
-            capo_marketplace_agreement.types.payment_request_status.serialize_cbor(
+            capo_marketplace_agreement.types.payment_request_status._serialize_cbor(
                 value["status"]
             )
         )

@@ -21,13 +21,13 @@ class ClusterSharedEnvironmentConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterSharedEnvironmentConfig) -> dict:
+def _serialize_aws_json_1_1(value: ClusterSharedEnvironmentConfig) -> dict:
     out: dict = {}
     if "f_sx_lustre_deletion_policy" in value:
         import capo_sagemaker.types.cluster_f_sx_lustre_deletion_policy
 
         out["FSxLustreDeletionPolicy"] = (
-            capo_sagemaker.types.cluster_f_sx_lustre_deletion_policy.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_f_sx_lustre_deletion_policy._serialize_aws_json_1_1(
                 value["f_sx_lustre_deletion_policy"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: ClusterSharedEnvironmentConfig) -> dict:
         import capo_sagemaker.types.f_sx_lustre_config
 
         out["FSxLustreConfig"] = (
-            capo_sagemaker.types.f_sx_lustre_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.f_sx_lustre_config._serialize_aws_json_1_1(
                 value["f_sx_lustre_config"]
             )
         )

@@ -21,20 +21,20 @@ class TotalAggregationOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TotalAggregationOption) -> dict:
+def _serialize_json(value: TotalAggregationOption) -> dict:
     out: dict = {}
     out["FieldId"] = value["field_id"]
     import capo_quicksight.types.total_aggregation_function
 
     out["TotalAggregationFunction"] = (
-        capo_quicksight.types.total_aggregation_function.serialize_json(
+        capo_quicksight.types.total_aggregation_function._serialize_json(
             value["total_aggregation_function"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> TotalAggregationOption:
+def _deserialize_json(data: dict) -> TotalAggregationOption:
     out: TotalAggregationOption = {}  # type: ignore[typeddict-item]
     if data.get("FieldId") is not None:
         out["field_id"] = data["FieldId"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> TotalAggregationOption:
         import capo_quicksight.types.total_aggregation_function
 
         out["total_aggregation_function"] = (
-            capo_quicksight.types.total_aggregation_function.deserialize_json(
+            capo_quicksight.types.total_aggregation_function._deserialize_json(
                 data["TotalAggregationFunction"]
             )
         )

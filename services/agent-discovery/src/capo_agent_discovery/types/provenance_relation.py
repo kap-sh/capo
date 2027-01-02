@@ -11,5 +11,5 @@ ProvenanceRelation: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ProvenanceRelation:
+def _deserialize_json(data: str) -> ProvenanceRelation:
     return cast(ProvenanceRelation, data)

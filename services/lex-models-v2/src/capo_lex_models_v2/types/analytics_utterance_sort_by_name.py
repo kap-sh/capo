@@ -6,5 +6,5 @@ AnalyticsUtteranceSortByName: TypeAlias = Literal["UtteranceTimestamp",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsUtteranceSortByName) -> str:
+def _serialize_json(value: AnalyticsUtteranceSortByName) -> str:
     return value

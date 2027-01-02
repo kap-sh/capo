@@ -21,7 +21,7 @@ class RegisterOpentdfConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegisterOpentdfConfigResponse:
+def _deserialize_json(data: dict) -> RegisterOpentdfConfigResponse:
     out: RegisterOpentdfConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("clientId") is not None:
         out["client_id"] = data["clientId"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> RegisterOpentdfConfigResponse:
     return out
 
 
-def redact_sensitive(value: RegisterOpentdfConfigResponse) -> dict[str, Any]:
+def _redact_sensitive(value: RegisterOpentdfConfigResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_secret" in value:
         out["client_secret"] = "*** Sensitive Data Redacted ***"

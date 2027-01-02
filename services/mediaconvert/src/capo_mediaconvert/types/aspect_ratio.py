@@ -16,7 +16,7 @@ class AspectRatio(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AspectRatio:
+def _deserialize_json(data: dict) -> AspectRatio:
     out: AspectRatio = {}  # type: ignore[typeddict-item]
     if data.get("denominator") is not None:
         out["denominator"] = data["denominator"]

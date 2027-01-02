@@ -37,19 +37,19 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidArgsException":
-            raise capo_acm_pca.errors.invalid_args_exception.InvalidArgsException.from_cbor(
+            raise capo_acm_pca.errors.invalid_args_exception.InvalidArgsException._from_cbor(
                 data, message, response=response
             )
         case "InvalidPolicyException":
-            raise capo_acm_pca.errors.invalid_policy_exception.InvalidPolicyException.from_cbor(
+            raise capo_acm_pca.errors.invalid_policy_exception.InvalidPolicyException._from_cbor(
                 data, message, response=response
             )
         case "InvalidTagException":
-            raise capo_acm_pca.errors.invalid_tag_exception.InvalidTagException.from_cbor(
+            raise capo_acm_pca.errors.invalid_tag_exception.InvalidTagException._from_cbor(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_acm_pca.errors.limit_exceeded_exception.LimitExceededException.from_cbor(
+            raise capo_acm_pca.errors.limit_exceeded_exception.LimitExceededException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -59,7 +59,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_acm_pca.types.create_certificate_authority_response.CreateCertificateAuthorityResponse:
-    out: capo_acm_pca.types.create_certificate_authority_response.CreateCertificateAuthorityResponse = capo_acm_pca.types.create_certificate_authority_response.deserialize_cbor(
+    out: capo_acm_pca.types.create_certificate_authority_response.CreateCertificateAuthorityResponse = capo_acm_pca.types.create_certificate_authority_response._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -68,7 +68,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_acm_pca.types.create_certificate_authority_response.CreateCertificateAuthorityResponse:
-    out: capo_acm_pca.types.create_certificate_authority_response.CreateCertificateAuthorityResponse = capo_acm_pca.types.create_certificate_authority_response.deserialize_cbor(
+    out: capo_acm_pca.types.create_certificate_authority_response.CreateCertificateAuthorityResponse = capo_acm_pca.types.create_certificate_authority_response._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -123,7 +123,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_acm_pca.types.create_certificate_authority_request.serialize_cbor(input_)
+        capo_acm_pca.types.create_certificate_authority_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

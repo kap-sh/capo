@@ -31,13 +31,13 @@ class GetUsageLinesEstimatedCostResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetUsageLinesEstimatedCostResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetUsageLinesEstimatedCostResponse:
     out: GetUsageLinesEstimatedCostResponse = {}  # type: ignore[typeddict-item]
     if data.get("rateType") is not None:
         import capo_bcm_pricing_calculator.types.rate_type
 
         out["rate_type"] = (
-            capo_bcm_pricing_calculator.types.rate_type.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.rate_type._deserialize_aws_json_1_0(
                 data["rateType"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetUsageLinesEstimatedCostResponse:
         import capo_bcm_pricing_calculator.types.currency_code
 
         out["currency"] = (
-            capo_bcm_pricing_calculator.types.currency_code.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.currency_code._deserialize_aws_json_1_0(
                 data["currency"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetUsageLinesEstimatedCostResponse:
         import capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_line_item_list
 
         out["line_items"] = (
-            capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_line_item_list.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_line_item_list._deserialize_aws_json_1_0(
                 data["lineItems"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetUsageLinesEstimatedCostResponse:
         import capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_errors
 
         out["errors"] = (
-            capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_errors.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_errors._deserialize_aws_json_1_0(
                 data["errors"]
             )
         )

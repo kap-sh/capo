@@ -14,23 +14,23 @@ class GetDeviceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDeviceResponse:
+def _deserialize_json(data: dict) -> GetDeviceResponse:
     out: GetDeviceResponse = {}  # type: ignore[typeddict-item]
     if data.get("device") is not None:
         import capo_workspaces_thin_client.types.device
 
-        out["device"] = capo_workspaces_thin_client.types.device.deserialize_json(
+        out["device"] = capo_workspaces_thin_client.types.device._deserialize_json(
             data["device"]
         )
     return out
 
 
-def redact_sensitive(value: GetDeviceResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetDeviceResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "device" in value:
         import capo_workspaces_thin_client.types.device
 
-        out["device"] = capo_workspaces_thin_client.types.device.redact_sensitive(
+        out["device"] = capo_workspaces_thin_client.types.device._redact_sensitive(
             value["device"]
         )
     return out

@@ -14,12 +14,12 @@ class ConfirmationStatusFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfirmationStatusFilter) -> dict:
+def _serialize_json(value: ConfirmationStatusFilter) -> dict:
     out: dict = {}
     import capo_managedblockchain_query.types.confirmation_status_include_list
 
     out["include"] = (
-        capo_managedblockchain_query.types.confirmation_status_include_list.serialize_json(
+        capo_managedblockchain_query.types.confirmation_status_include_list._serialize_json(
             value["include"]
         )
     )

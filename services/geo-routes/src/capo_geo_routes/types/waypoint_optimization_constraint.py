@@ -13,5 +13,5 @@ WaypointOptimizationConstraint: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> WaypointOptimizationConstraint:
+def _deserialize_json(data: str) -> WaypointOptimizationConstraint:
     return cast(WaypointOptimizationConstraint, data)

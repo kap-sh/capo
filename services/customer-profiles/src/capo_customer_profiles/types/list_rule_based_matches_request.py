@@ -20,6 +20,6 @@ class ListRuleBasedMatchesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRuleBasedMatchesRequest) -> dict:
+def _serialize_json(value: ListRuleBasedMatchesRequest) -> dict:
     out: dict = {}
     return out

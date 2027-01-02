@@ -44,13 +44,13 @@ class ListObjectAnnotationsOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListObjectAnnotationsOutput:
+def _deserialize_xml(el: Element) -> ListObjectAnnotationsOutput:
     out: ListObjectAnnotationsOutput = {}  # type: ignore[typeddict-item]
     child_annotations = el.find("Annotations")
     if child_annotations is not None:
         import capo_s3.types.annotation_list
 
-        out["annotations"] = capo_s3.types.annotation_list.deserialize_xml(
+        out["annotations"] = capo_s3.types.annotation_list._deserialize_xml(
             child_annotations
         )
     child_bucket = el.find("Bucket")

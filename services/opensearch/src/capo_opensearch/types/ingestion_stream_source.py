@@ -16,22 +16,22 @@ class IngestionStreamSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IngestionStreamSource) -> dict:
+def _serialize_json(value: IngestionStreamSource) -> dict:
     out: dict = {}
     import capo_opensearch.types.ingestion_stream_s3_source
 
-    out["S3"] = capo_opensearch.types.ingestion_stream_s3_source.serialize_json(
+    out["S3"] = capo_opensearch.types.ingestion_stream_s3_source._serialize_json(
         value["s3"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> IngestionStreamSource:
+def _deserialize_json(data: dict) -> IngestionStreamSource:
     out: IngestionStreamSource = {}  # type: ignore[typeddict-item]
     if data.get("S3") is not None:
         import capo_opensearch.types.ingestion_stream_s3_source
 
-        out["s3"] = capo_opensearch.types.ingestion_stream_s3_source.deserialize_json(
+        out["s3"] = capo_opensearch.types.ingestion_stream_s3_source._deserialize_json(
             data["S3"]
         )
     else:

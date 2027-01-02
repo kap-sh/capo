@@ -37,28 +37,28 @@ class CreatePracticeRunConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePracticeRunConfigurationRequest) -> dict:
+def _serialize_json(value: CreatePracticeRunConfigurationRequest) -> dict:
     out: dict = {}
     out["resourceIdentifier"] = value["resource_identifier"]
     if "blocked_windows" in value:
         import capo_arc_zonal_shift.types.blocked_windows
 
         out["blockedWindows"] = (
-            capo_arc_zonal_shift.types.blocked_windows.serialize_json(
+            capo_arc_zonal_shift.types.blocked_windows._serialize_json(
                 value["blocked_windows"]
             )
         )
     if "blocked_dates" in value:
         import capo_arc_zonal_shift.types.blocked_dates
 
-        out["blockedDates"] = capo_arc_zonal_shift.types.blocked_dates.serialize_json(
+        out["blockedDates"] = capo_arc_zonal_shift.types.blocked_dates._serialize_json(
             value["blocked_dates"]
         )
     if "blocking_alarms" in value:
         import capo_arc_zonal_shift.types.blocking_alarms
 
         out["blockingAlarms"] = (
-            capo_arc_zonal_shift.types.blocking_alarms.serialize_json(
+            capo_arc_zonal_shift.types.blocking_alarms._serialize_json(
                 value["blocking_alarms"]
             )
         )
@@ -66,13 +66,13 @@ def serialize_json(value: CreatePracticeRunConfigurationRequest) -> dict:
         import capo_arc_zonal_shift.types.allowed_windows
 
         out["allowedWindows"] = (
-            capo_arc_zonal_shift.types.allowed_windows.serialize_json(
+            capo_arc_zonal_shift.types.allowed_windows._serialize_json(
                 value["allowed_windows"]
             )
         )
     import capo_arc_zonal_shift.types.outcome_alarms
 
-    out["outcomeAlarms"] = capo_arc_zonal_shift.types.outcome_alarms.serialize_json(
+    out["outcomeAlarms"] = capo_arc_zonal_shift.types.outcome_alarms._serialize_json(
         value["outcome_alarms"]
     )
     return out

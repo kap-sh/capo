@@ -11,5 +11,5 @@ __listOfGetDiscoveredSchemaVersionItemInput: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfGetDiscoveredSchemaVersionItemInput) -> list:
+def _serialize_json(value: __listOfGetDiscoveredSchemaVersionItemInput) -> list:
     return list(value)

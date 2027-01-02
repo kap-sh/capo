@@ -34,7 +34,7 @@ class TaskInstanceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TaskInstanceSummary:
+def _deserialize_aws_json_1_0(data: dict) -> TaskInstanceSummary:
     out: TaskInstanceSummary = {}  # type: ignore[typeddict-item]
     if data.get("WorkflowArn") is not None:
         out["workflow_arn"] = data["WorkflowArn"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(data: dict) -> TaskInstanceSummary:
         import capo_mwaa_serverless.types.task_instance_status
 
         out["status"] = (
-            capo_mwaa_serverless.types.task_instance_status.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.task_instance_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )

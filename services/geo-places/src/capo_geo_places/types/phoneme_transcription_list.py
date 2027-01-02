@@ -11,21 +11,21 @@ PhonemeTranscriptionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PhonemeTranscriptionList:
+def _deserialize_json(data: list) -> PhonemeTranscriptionList:
     import capo_geo_places.types.phoneme_transcription
 
     out: PhonemeTranscriptionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_geo_places.types.phoneme_transcription.deserialize_json(item))
+        out.append(capo_geo_places.types.phoneme_transcription._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: PhonemeTranscriptionList) -> list[Any]:
+def _redact_sensitive(value: PhonemeTranscriptionList) -> list[Any]:
     import capo_geo_places.types.phoneme_transcription
 
     return [
-        capo_geo_places.types.phoneme_transcription.redact_sensitive(item)
+        capo_geo_places.types.phoneme_transcription._redact_sensitive(item)
         for item in value
     ]

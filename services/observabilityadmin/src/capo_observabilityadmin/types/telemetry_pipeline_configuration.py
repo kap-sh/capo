@@ -14,13 +14,13 @@ class TelemetryPipelineConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TelemetryPipelineConfiguration) -> dict:
+def _serialize_json(value: TelemetryPipelineConfiguration) -> dict:
     out: dict = {}
     out["Body"] = value["body"]
     return out
 
 
-def deserialize_json(data: dict) -> TelemetryPipelineConfiguration:
+def _deserialize_json(data: dict) -> TelemetryPipelineConfiguration:
     out: TelemetryPipelineConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Body") is not None:
         out["body"] = data["Body"]

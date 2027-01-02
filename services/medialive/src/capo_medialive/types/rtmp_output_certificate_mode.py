@@ -10,9 +10,9 @@ RtmpOutputCertificateMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RtmpOutputCertificateMode) -> str:
+def _serialize_json(value: RtmpOutputCertificateMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RtmpOutputCertificateMode:
+def _deserialize_json(data: str) -> RtmpOutputCertificateMode:
     return cast(RtmpOutputCertificateMode, data)

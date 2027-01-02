@@ -13,23 +13,23 @@ ExportFilterPerLabelMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ExportFilterPerLabelMap) -> dict:
+def _serialize_json(input_to_serialize: ExportFilterPerLabelMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_neptune_graph.types.export_filter_element
 
-        out[key] = capo_neptune_graph.types.export_filter_element.serialize_json(value)
+        out[key] = capo_neptune_graph.types.export_filter_element._serialize_json(value)
     return out
 
 
-def deserialize_json(data: dict) -> ExportFilterPerLabelMap:
+def _deserialize_json(data: dict) -> ExportFilterPerLabelMap:
     out: ExportFilterPerLabelMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_neptune_graph.types.export_filter_element
 
-        out[key] = capo_neptune_graph.types.export_filter_element.deserialize_json(
+        out[key] = capo_neptune_graph.types.export_filter_element._deserialize_json(
             value
         )
     return out

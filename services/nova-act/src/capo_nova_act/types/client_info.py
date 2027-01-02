@@ -16,7 +16,7 @@ class ClientInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientInfo) -> dict:
+def _serialize_json(value: ClientInfo) -> dict:
     out: dict = {}
     out["compatibilityVersion"] = value["compatibility_version"]
     if "sdk_version" in value:

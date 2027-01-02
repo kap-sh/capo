@@ -34,7 +34,7 @@ class CreateIpAccessSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIpAccessSettingsRequest) -> dict:
+def _serialize_json(value: CreateIpAccessSettingsRequest) -> dict:
     out: dict = {}
     if "display_name" in value:
         out["displayName"] = value["display_name"]
@@ -43,20 +43,20 @@ def serialize_json(value: CreateIpAccessSettingsRequest) -> dict:
     if "tags" in value:
         import capo_workspaces_web.types.tag_list
 
-        out["tags"] = capo_workspaces_web.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_workspaces_web.types.tag_list._serialize_json(value["tags"])
     if "customer_managed_key" in value:
         out["customerManagedKey"] = value["customer_managed_key"]
     if "additional_encryption_context" in value:
         import capo_workspaces_web.types.encryption_context_map
 
         out["additionalEncryptionContext"] = (
-            capo_workspaces_web.types.encryption_context_map.serialize_json(
+            capo_workspaces_web.types.encryption_context_map._serialize_json(
                 value["additional_encryption_context"]
             )
         )
     import capo_workspaces_web.types.ip_rule_list
 
-    out["ipRules"] = capo_workspaces_web.types.ip_rule_list.serialize_json(
+    out["ipRules"] = capo_workspaces_web.types.ip_rule_list._serialize_json(
         value["ip_rules"]
     )
     if "client_token" in value:
@@ -64,7 +64,7 @@ def serialize_json(value: CreateIpAccessSettingsRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateIpAccessSettingsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateIpAccessSettingsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:
         out["display_name"] = "*** Sensitive Data Redacted ***"
@@ -73,7 +73,9 @@ def redact_sensitive(value: CreateIpAccessSettingsRequest) -> dict[str, Any]:
     if "tags" in value:
         import capo_workspaces_web.types.tag_list
 
-        out["tags"] = capo_workspaces_web.types.tag_list.redact_sensitive(value["tags"])
+        out["tags"] = capo_workspaces_web.types.tag_list._redact_sensitive(
+            value["tags"]
+        )
     if "ip_rules" in value:
         out["ip_rules"] = "*** Sensitive Data Redacted ***"
     return out

@@ -18,13 +18,13 @@ class S3Origin(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: S3Origin, parent: Element, tag: str) -> None:
+def _serialize_xml(value: S3Origin, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "DomainName").text = str(value["domain_name"])
     SubElement(el, "OriginAccessIdentity").text = str(value["origin_access_identity"])
 
 
-def deserialize_xml(el: Element) -> S3Origin:
+def _deserialize_xml(el: Element) -> S3Origin:
     out: S3Origin = {}  # type: ignore[typeddict-item]
     child_domain_name = el.find("DomainName")
     if child_domain_name is not None:

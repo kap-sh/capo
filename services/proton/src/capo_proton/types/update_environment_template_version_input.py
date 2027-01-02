@@ -27,7 +27,7 @@ class UpdateEnvironmentTemplateVersionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateEnvironmentTemplateVersionInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateEnvironmentTemplateVersionInput) -> dict:
     out: dict = {}
     out["templateName"] = value["template_name"]
     out["majorVersion"] = value["major_version"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: UpdateEnvironmentTemplateVersionInput) -> dict
     return out
 
 
-def redact_sensitive(value: UpdateEnvironmentTemplateVersionInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateEnvironmentTemplateVersionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

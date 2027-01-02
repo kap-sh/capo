@@ -20,6 +20,6 @@ class ListLimitsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListLimitsRequest) -> dict:
+def _serialize_json(value: ListLimitsRequest) -> dict:
     out: dict = {}
     return out

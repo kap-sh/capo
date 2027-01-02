@@ -10,9 +10,9 @@ ClusterFSxLustreDeletionPolicy: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterFSxLustreDeletionPolicy) -> str:
+def _serialize_aws_json_1_1(value: ClusterFSxLustreDeletionPolicy) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ClusterFSxLustreDeletionPolicy:
+def _deserialize_aws_json_1_1(data: str) -> ClusterFSxLustreDeletionPolicy:
     return cast(ClusterFSxLustreDeletionPolicy, data)

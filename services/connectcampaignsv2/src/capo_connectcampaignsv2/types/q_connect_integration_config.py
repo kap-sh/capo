@@ -13,7 +13,7 @@ class QConnectIntegrationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QConnectIntegrationConfig) -> dict:
+def _serialize_json(value: QConnectIntegrationConfig) -> dict:
     out: dict = {}
     out["knowledgeBaseArn"] = value["knowledge_base_arn"]
     return out

@@ -24,7 +24,7 @@ MatchPrincipalEntry: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatchPrincipalEntry) -> dict:
+def _serialize_json(value: MatchPrincipalEntry) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"MatchPrincipalEntry: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_json(value: MatchPrincipalEntry) -> dict:
         import capo_bedrock_agentcore_control.types.iam_principal
 
         return {
-            "iamPrincipal": capo_bedrock_agentcore_control.types.iam_principal.serialize_json(
+            "iamPrincipal": capo_bedrock_agentcore_control.types.iam_principal._serialize_json(
                 value["iamPrincipal"]
             )
         }
@@ -41,12 +41,12 @@ def serialize_json(value: MatchPrincipalEntry) -> dict:
         raise SerializationError("MatchPrincipalEntry: no variant present")
 
 
-def deserialize_json(data: dict) -> MatchPrincipalEntry:
+def _deserialize_json(data: dict) -> MatchPrincipalEntry:
     if data.get("iamPrincipal") is not None:
         import capo_bedrock_agentcore_control.types.iam_principal
 
         return {
-            "iamPrincipal": capo_bedrock_agentcore_control.types.iam_principal.deserialize_json(
+            "iamPrincipal": capo_bedrock_agentcore_control.types.iam_principal._deserialize_json(
                 data["iamPrincipal"]
             )
         }

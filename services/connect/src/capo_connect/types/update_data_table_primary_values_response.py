@@ -16,13 +16,13 @@ class UpdateDataTablePrimaryValuesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateDataTablePrimaryValuesResponse:
+def _deserialize_json(data: dict) -> UpdateDataTablePrimaryValuesResponse:
     out: UpdateDataTablePrimaryValuesResponse = {}  # type: ignore[typeddict-item]
     if data.get("LockVersion") is not None:
         import capo_connect.types.data_table_lock_version
 
         out["lock_version"] = (
-            capo_connect.types.data_table_lock_version.deserialize_json(
+            capo_connect.types.data_table_lock_version._deserialize_json(
                 data["LockVersion"]
             )
         )

@@ -16,7 +16,7 @@ class InternalFailureException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InternalFailureException_:
+def _deserialize_aws_json_1_1(data: dict) -> InternalFailureException_:
     out: InternalFailureException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(data: dict) -> InternalFailureException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> InternalFailureException_:
+def _deserialize_cbor(data: dict) -> InternalFailureException_:
     out: InternalFailureException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -54,13 +54,13 @@ class InternalFailureException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InternalFailureException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)
 
     @classmethod
-    def from_cbor(
+    def _from_cbor(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InternalFailureException":
-        return cls(deserialize_cbor(data), message, response=response)
+        return cls(_deserialize_cbor(data), message, response=response)

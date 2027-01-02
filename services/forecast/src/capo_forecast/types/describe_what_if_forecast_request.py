@@ -14,7 +14,7 @@ class DescribeWhatIfForecastRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeWhatIfForecastRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeWhatIfForecastRequest) -> dict:
     out: dict = {}
     out["WhatIfForecastArn"] = value["what_if_forecast_arn"]
     return out

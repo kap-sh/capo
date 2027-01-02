@@ -16,7 +16,7 @@ class UpdateInferenceComponentOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateInferenceComponentOutput:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateInferenceComponentOutput:
     out: UpdateInferenceComponentOutput = {}  # type: ignore[typeddict-item]
     if data.get("InferenceComponentArn") is not None:
         out["inference_component_arn"] = data["InferenceComponentArn"]

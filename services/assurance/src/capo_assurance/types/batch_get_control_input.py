@@ -17,10 +17,10 @@ class BatchGetControlInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetControlInput) -> dict:
+def _serialize_cbor(value: BatchGetControlInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     import capo_assurance.types.control_key_list
 
-    out["keys"] = capo_assurance.types.control_key_list.serialize_cbor(value["keys"])
+    out["keys"] = capo_assurance.types.control_key_list._serialize_cbor(value["keys"])
     return out

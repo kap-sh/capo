@@ -9,9 +9,9 @@ Scheme: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scheme) -> str:
+def _serialize_json(value: Scheme) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Scheme:
+def _deserialize_json(data: str) -> Scheme:
     return cast(Scheme, data)

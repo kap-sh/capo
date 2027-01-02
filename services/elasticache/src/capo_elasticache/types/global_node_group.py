@@ -18,7 +18,7 @@ class GlobalNodeGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GlobalNodeGroup:
+def _deserialize_query(el: Element) -> GlobalNodeGroup:
     out: GlobalNodeGroup = {}  # type: ignore[typeddict-item]
     child_global_node_group_id = el.find("GlobalNodeGroupId")
     if child_global_node_group_id is not None:

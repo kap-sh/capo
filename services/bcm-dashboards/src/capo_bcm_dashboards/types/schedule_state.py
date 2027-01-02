@@ -9,9 +9,9 @@ ScheduleState: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ScheduleState) -> str:
+def _serialize_aws_json_1_0(value: ScheduleState) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> ScheduleState:
+def _deserialize_aws_json_1_0(data: str) -> ScheduleState:
     return cast(ScheduleState, data)

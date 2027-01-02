@@ -19,13 +19,13 @@ class ListRoutingControlsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListRoutingControlsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListRoutingControlsResponse:
     out: ListRoutingControlsResponse = {}  # type: ignore[typeddict-item]
     if data.get("RoutingControls") is not None:
         import capo_route53_recovery_cluster.types.routing_controls
 
         out["routing_controls"] = (
-            capo_route53_recovery_cluster.types.routing_controls.deserialize_aws_json_1_0(
+            capo_route53_recovery_cluster.types.routing_controls._deserialize_aws_json_1_0(
                 data["RoutingControls"]
             )
         )

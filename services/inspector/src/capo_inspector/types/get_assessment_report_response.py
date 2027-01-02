@@ -17,12 +17,12 @@ class GetAssessmentReportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetAssessmentReportResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetAssessmentReportResponse:
     out: GetAssessmentReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_inspector.types.report_status
 
-        out["status"] = capo_inspector.types.report_status.deserialize_aws_json_1_1(
+        out["status"] = capo_inspector.types.report_status._deserialize_aws_json_1_1(
             data["status"]
         )
     else:

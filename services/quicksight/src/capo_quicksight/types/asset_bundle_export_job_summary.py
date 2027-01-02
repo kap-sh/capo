@@ -39,13 +39,13 @@ class AssetBundleExportJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssetBundleExportJobSummary:
+def _deserialize_json(data: dict) -> AssetBundleExportJobSummary:
     out: AssetBundleExportJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("JobStatus") is not None:
         import capo_quicksight.types.asset_bundle_export_job_status
 
         out["job_status"] = (
-            capo_quicksight.types.asset_bundle_export_job_status.deserialize_json(
+            capo_quicksight.types.asset_bundle_export_job_status._deserialize_json(
                 data["JobStatus"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> AssetBundleExportJobSummary:
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["created_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["created_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("AssetBundleExportJobId") is not None:
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> AssetBundleExportJobSummary:
         import capo_quicksight.types.asset_bundle_export_format
 
         out["export_format"] = (
-            capo_quicksight.types.asset_bundle_export_format.deserialize_json(
+            capo_quicksight.types.asset_bundle_export_format._deserialize_json(
                 data["ExportFormat"]
             )
         )

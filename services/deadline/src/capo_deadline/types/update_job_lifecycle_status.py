@@ -6,5 +6,5 @@ UpdateJobLifecycleStatus: TypeAlias = Literal["ARCHIVED",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateJobLifecycleStatus) -> str:
+def _serialize_json(value: UpdateJobLifecycleStatus) -> str:
     return value

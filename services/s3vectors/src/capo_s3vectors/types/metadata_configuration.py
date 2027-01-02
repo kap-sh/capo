@@ -21,32 +21,32 @@ class MetadataConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataConfiguration) -> dict:
+def _serialize_json(value: MetadataConfiguration) -> dict:
     out: dict = {}
     import capo_s3vectors.types.non_filterable_metadata_keys
 
     out["nonFilterableMetadataKeys"] = (
-        capo_s3vectors.types.non_filterable_metadata_keys.serialize_json(
+        capo_s3vectors.types.non_filterable_metadata_keys._serialize_json(
             value.get("non_filterable_metadata_keys", [])
         )
     )
     import capo_s3vectors.types.text_search_configurations
 
     out["textSearchConfigurations"] = (
-        capo_s3vectors.types.text_search_configurations.serialize_json(
+        capo_s3vectors.types.text_search_configurations._serialize_json(
             value.get("text_search_configurations", [])
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> MetadataConfiguration:
+def _deserialize_json(data: dict) -> MetadataConfiguration:
     out: MetadataConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("nonFilterableMetadataKeys") is not None:
         import capo_s3vectors.types.non_filterable_metadata_keys
 
         out["non_filterable_metadata_keys"] = (
-            capo_s3vectors.types.non_filterable_metadata_keys.deserialize_json(
+            capo_s3vectors.types.non_filterable_metadata_keys._deserialize_json(
                 data["nonFilterableMetadataKeys"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> MetadataConfiguration:
         import capo_s3vectors.types.text_search_configurations
 
         out["text_search_configurations"] = (
-            capo_s3vectors.types.text_search_configurations.deserialize_json(
+            capo_s3vectors.types.text_search_configurations._deserialize_json(
                 data["textSearchConfigurations"]
             )
         )

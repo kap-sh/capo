@@ -16,13 +16,13 @@ class SampleTrainingSessionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SampleTrainingSessionOutput:
+def _deserialize_json(data: dict) -> SampleTrainingSessionOutput:
     out: SampleTrainingSessionOutput = {}  # type: ignore[typeddict-item]
     if data.get("body") is not None:
         import capo_sagemakertrainingsessionruntime.types.inference_body
 
         out["body"] = (
-            capo_sagemakertrainingsessionruntime.types.inference_body.deserialize_json(
+            capo_sagemakertrainingsessionruntime.types.inference_body._deserialize_json(
                 data["body"]
             )
         )
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> SampleTrainingSessionOutput:
     return out
 
 
-def redact_sensitive(value: SampleTrainingSessionOutput) -> dict[str, Any]:
+def _redact_sensitive(value: SampleTrainingSessionOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Sensitive Data Redacted ***"

@@ -55,7 +55,7 @@ _ChatOutputStream: TypeAlias = (
 ChatOutputStream: TypeAlias = AnyIterator[_ChatOutputStream]
 
 
-def deserialize_event_json(
+def _deserialize_event_json(
     message: Message, *, response: zapros.Response
 ) -> _ChatOutputStream:
     headers = message.headers
@@ -79,7 +79,7 @@ def deserialize_event_json(
             import capo_qbusiness.types.text_output_event
 
             return {
-                "textEvent": capo_qbusiness.types.text_output_event.deserialize_event_json(
+                "textEvent": capo_qbusiness.types.text_output_event._deserialize_event_json(
                     message
                 )
             }
@@ -87,7 +87,7 @@ def deserialize_event_json(
             import capo_qbusiness.types.metadata_event
 
             return {
-                "metadataEvent": capo_qbusiness.types.metadata_event.deserialize_event_json(
+                "metadataEvent": capo_qbusiness.types.metadata_event._deserialize_event_json(
                     message
                 )
             }
@@ -95,7 +95,7 @@ def deserialize_event_json(
             import capo_qbusiness.types.action_review_event
 
             return {
-                "actionReviewEvent": capo_qbusiness.types.action_review_event.deserialize_event_json(
+                "actionReviewEvent": capo_qbusiness.types.action_review_event._deserialize_event_json(
                     message
                 )
             }
@@ -103,7 +103,7 @@ def deserialize_event_json(
             import capo_qbusiness.types.failed_attachment_event
 
             return {
-                "failedAttachmentEvent": capo_qbusiness.types.failed_attachment_event.deserialize_event_json(
+                "failedAttachmentEvent": capo_qbusiness.types.failed_attachment_event._deserialize_event_json(
                     message
                 )
             }
@@ -111,7 +111,7 @@ def deserialize_event_json(
             import capo_qbusiness.types.auth_challenge_request_event
 
             return {
-                "authChallengeRequestEvent": capo_qbusiness.types.auth_challenge_request_event.deserialize_event_json(
+                "authChallengeRequestEvent": capo_qbusiness.types.auth_challenge_request_event._deserialize_event_json(
                     message
                 )
             }

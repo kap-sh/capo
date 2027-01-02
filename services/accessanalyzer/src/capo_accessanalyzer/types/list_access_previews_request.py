@@ -19,6 +19,6 @@ class ListAccessPreviewsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAccessPreviewsRequest) -> dict:
+def _serialize_json(value: ListAccessPreviewsRequest) -> dict:
     out: dict = {}
     return out

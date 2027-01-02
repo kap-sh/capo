@@ -28,12 +28,12 @@ SourceEndpointConnectionDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SourceEndpointConnectionDetails:
+def _deserialize_json(data: dict) -> SourceEndpointConnectionDetails:
     if data.get("standard") is not None:
         import capo_mediaconnect.types.standard_source_endpoint_connection_details
 
         return {
-            "Standard": capo_mediaconnect.types.standard_source_endpoint_connection_details.deserialize_json(
+            "Standard": capo_mediaconnect.types.standard_source_endpoint_connection_details._deserialize_json(
                 data["standard"]
             )
         }
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> SourceEndpointConnectionDetails:
         import capo_mediaconnect.types.router_output_source_endpoint_connection_details
 
         return {
-            "RouterOutput": capo_mediaconnect.types.router_output_source_endpoint_connection_details.deserialize_json(
+            "RouterOutput": capo_mediaconnect.types.router_output_source_endpoint_connection_details._deserialize_json(
                 data["routerOutput"]
             )
         }

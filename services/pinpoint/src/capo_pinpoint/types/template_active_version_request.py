@@ -14,7 +14,7 @@ class TemplateActiveVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateActiveVersionRequest) -> dict:
+def _serialize_json(value: TemplateActiveVersionRequest) -> dict:
     out: dict = {}
     if "version" in value:
         out["Version"] = value["version"]

@@ -37,16 +37,18 @@ class GetLineageEventOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetLineageEventOutput:
+def _deserialize_json(data: dict) -> GetLineageEventOutput:
     out: GetLineageEventOutput = {}  # type: ignore[typeddict-item]
     if data.get("event") is not None:
         import capo_datazone.types.lineage_event
 
-        out["event"] = capo_datazone.types.lineage_event.deserialize_json(data["event"])
+        out["event"] = capo_datazone.types.lineage_event._deserialize_json(
+            data["event"]
+        )
     return out
 
 
-def redact_sensitive(value: GetLineageEventOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetLineageEventOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "event" in value:
         out["event"] = "*** Sensitive Data Redacted ***"

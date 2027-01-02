@@ -8,6 +8,6 @@ class WorkflowsServerlessPropertiesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkflowsServerlessPropertiesOutput:
+def _deserialize_json(data: dict) -> WorkflowsServerlessPropertiesOutput:
     out: WorkflowsServerlessPropertiesOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -13,7 +13,7 @@ class SearchResultLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchResultLocation) -> dict:
+def _serialize_json(value: SearchResultLocation) -> dict:
     out: dict = {}
     if "search_result_index" in value:
         out["searchResultIndex"] = value["search_result_index"]
@@ -24,7 +24,7 @@ def serialize_json(value: SearchResultLocation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SearchResultLocation:
+def _deserialize_json(data: dict) -> SearchResultLocation:
     out: SearchResultLocation = {}  # type: ignore[typeddict-item]
     if data.get("searchResultIndex") is not None:
         out["search_result_index"] = data["searchResultIndex"]

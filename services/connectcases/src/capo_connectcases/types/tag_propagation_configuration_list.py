@@ -11,18 +11,18 @@ TagPropagationConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagPropagationConfigurationList) -> list:
+def _serialize_json(value: TagPropagationConfigurationList) -> list:
     import capo_connectcases.types.tag_propagation_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_connectcases.types.tag_propagation_configuration.serialize_json(item)
+            capo_connectcases.types.tag_propagation_configuration._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> TagPropagationConfigurationList:
+def _deserialize_json(data: list) -> TagPropagationConfigurationList:
     import capo_connectcases.types.tag_propagation_configuration
 
     out: TagPropagationConfigurationList = []
@@ -30,6 +30,8 @@ def deserialize_json(data: list) -> TagPropagationConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_connectcases.types.tag_propagation_configuration.deserialize_json(item)
+            capo_connectcases.types.tag_propagation_configuration._deserialize_json(
+                item
+            )
         )
     return out

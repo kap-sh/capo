@@ -16,7 +16,7 @@ class MediaTooLargeException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MediaTooLargeException_:
+def _deserialize_json(data: dict) -> MediaTooLargeException_:
     out: MediaTooLargeException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -48,7 +48,7 @@ class MediaTooLargeException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "MediaTooLargeException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

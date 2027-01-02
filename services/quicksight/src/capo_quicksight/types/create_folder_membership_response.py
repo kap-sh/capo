@@ -20,7 +20,7 @@ class CreateFolderMembershipResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateFolderMembershipResponse:
+def _deserialize_json(data: dict) -> CreateFolderMembershipResponse:
     out: CreateFolderMembershipResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         out["status"] = data["Status"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> CreateFolderMembershipResponse:
     if data.get("FolderMember") is not None:
         import capo_quicksight.types.folder_member
 
-        out["folder_member"] = capo_quicksight.types.folder_member.deserialize_json(
+        out["folder_member"] = capo_quicksight.types.folder_member._deserialize_json(
             data["FolderMember"]
         )
     if data.get("RequestId") is not None:

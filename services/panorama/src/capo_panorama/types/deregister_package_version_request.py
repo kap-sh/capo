@@ -31,6 +31,6 @@ class DeregisterPackageVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeregisterPackageVersionRequest) -> dict:
+def _serialize_json(value: DeregisterPackageVersionRequest) -> dict:
     out: dict = {}
     return out

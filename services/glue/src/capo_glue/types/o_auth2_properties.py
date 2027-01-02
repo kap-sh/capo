@@ -29,13 +29,13 @@ class OAuth2Properties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OAuth2Properties:
+def _deserialize_aws_json_1_1(data: dict) -> OAuth2Properties:
     out: OAuth2Properties = {}  # type: ignore[typeddict-item]
     if data.get("OAuth2GrantType") is not None:
         import capo_glue.types.o_auth2_grant_type
 
         out["o_auth2_grant_type"] = (
-            capo_glue.types.o_auth2_grant_type.deserialize_aws_json_1_1(
+            capo_glue.types.o_auth2_grant_type._deserialize_aws_json_1_1(
                 data["OAuth2GrantType"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> OAuth2Properties:
         import capo_glue.types.o_auth2_client_application
 
         out["o_auth2_client_application"] = (
-            capo_glue.types.o_auth2_client_application.deserialize_aws_json_1_1(
+            capo_glue.types.o_auth2_client_application._deserialize_aws_json_1_1(
                 data["OAuth2ClientApplication"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> OAuth2Properties:
         import capo_glue.types.token_url_parameters_map
 
         out["token_url_parameters_map"] = (
-            capo_glue.types.token_url_parameters_map.deserialize_aws_json_1_1(
+            capo_glue.types.token_url_parameters_map._deserialize_aws_json_1_1(
                 data["TokenUrlParametersMap"]
             )
         )

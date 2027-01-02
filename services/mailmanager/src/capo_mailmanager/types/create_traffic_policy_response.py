@@ -14,7 +14,7 @@ class CreateTrafficPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateTrafficPolicyResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateTrafficPolicyResponse:
     out: CreateTrafficPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrafficPolicyId") is not None:
         out["traffic_policy_id"] = data["TrafficPolicyId"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateTrafficPolicyResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateTrafficPolicyResponse:
+def _deserialize_cbor(data: dict) -> CreateTrafficPolicyResponse:
     out: CreateTrafficPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrafficPolicyId") is not None:
         out["traffic_policy_id"] = data["TrafficPolicyId"]

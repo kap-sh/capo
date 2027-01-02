@@ -35,7 +35,7 @@ class UpdateDatasetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDatasetRequest) -> dict:
+def _serialize_json(value: UpdateDatasetRequest) -> dict:
     out: dict = {}
     if "workspace_name" in value:
         out["workspaceName"] = value["workspace_name"]
@@ -45,18 +45,18 @@ def serialize_json(value: UpdateDatasetRequest) -> dict:
     if "dataset_config" in value:
         import capo_iotsitewise.types.dataset_config
 
-        out["datasetConfig"] = capo_iotsitewise.types.dataset_config.serialize_json(
+        out["datasetConfig"] = capo_iotsitewise.types.dataset_config._serialize_json(
             value["dataset_config"]
         )
     if "metadata" in value:
         import capo_iotsitewise.types.metadata
 
-        out["metadata"] = capo_iotsitewise.types.metadata.serialize_json(
+        out["metadata"] = capo_iotsitewise.types.metadata._serialize_json(
             value["metadata"]
         )
     import capo_iotsitewise.types.dataset_source
 
-    out["datasetSource"] = capo_iotsitewise.types.dataset_source.serialize_json(
+    out["datasetSource"] = capo_iotsitewise.types.dataset_source._serialize_json(
         value["dataset_source"]
     )
     if "client_token" in value:

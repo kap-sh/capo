@@ -28,7 +28,7 @@ PrivateConnectionMode: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivateConnectionMode) -> dict:
+def _serialize_json(value: PrivateConnectionMode) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PrivateConnectionMode: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: PrivateConnectionMode) -> dict:
         import capo_securityagent.types.service_managed_input
 
         return {
-            "serviceManaged": capo_securityagent.types.service_managed_input.serialize_json(
+            "serviceManaged": capo_securityagent.types.service_managed_input._serialize_json(
                 value["serviceManaged"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: PrivateConnectionMode) -> dict:
         import capo_securityagent.types.self_managed_input
 
         return {
-            "selfManaged": capo_securityagent.types.self_managed_input.serialize_json(
+            "selfManaged": capo_securityagent.types.self_managed_input._serialize_json(
                 value["selfManaged"]
             )
         }
@@ -53,13 +53,13 @@ def serialize_json(value: PrivateConnectionMode) -> dict:
         raise SerializationError("PrivateConnectionMode: no variant present")
 
 
-def redact_sensitive(value: PrivateConnectionMode) -> dict[str, Any]:
+def _redact_sensitive(value: PrivateConnectionMode) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "serviceManaged" in value:
         import capo_securityagent.types.service_managed_input
 
         out["serviceManaged"] = (
-            capo_securityagent.types.service_managed_input.redact_sensitive(
+            capo_securityagent.types.service_managed_input._redact_sensitive(
                 value["serviceManaged"]
             )
         )
@@ -67,7 +67,7 @@ def redact_sensitive(value: PrivateConnectionMode) -> dict[str, Any]:
         import capo_securityagent.types.self_managed_input
 
         out["selfManaged"] = (
-            capo_securityagent.types.self_managed_input.redact_sensitive(
+            capo_securityagent.types.self_managed_input._redact_sensitive(
                 value["selfManaged"]
             )
         )

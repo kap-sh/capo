@@ -23,34 +23,36 @@ class FilterCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterCriteria) -> dict:
+def _serialize_json(value: FilterCriteria) -> dict:
     out: dict = {}
     if "severity" in value:
         import capo_detective.types.string_filter
 
-        out["Severity"] = capo_detective.types.string_filter.serialize_json(
+        out["Severity"] = capo_detective.types.string_filter._serialize_json(
             value["severity"]
         )
     if "status" in value:
         import capo_detective.types.string_filter
 
-        out["Status"] = capo_detective.types.string_filter.serialize_json(
+        out["Status"] = capo_detective.types.string_filter._serialize_json(
             value["status"]
         )
     if "state" in value:
         import capo_detective.types.string_filter
 
-        out["State"] = capo_detective.types.string_filter.serialize_json(value["state"])
+        out["State"] = capo_detective.types.string_filter._serialize_json(
+            value["state"]
+        )
     if "entity_arn" in value:
         import capo_detective.types.string_filter
 
-        out["EntityArn"] = capo_detective.types.string_filter.serialize_json(
+        out["EntityArn"] = capo_detective.types.string_filter._serialize_json(
             value["entity_arn"]
         )
     if "created_time" in value:
         import capo_detective.types.date_filter
 
-        out["CreatedTime"] = capo_detective.types.date_filter.serialize_json(
+        out["CreatedTime"] = capo_detective.types.date_filter._serialize_json(
             value["created_time"]
         )
     return out

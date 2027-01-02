@@ -16,13 +16,13 @@ class UpdatedHarnessEnvironmentArtifact(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedHarnessEnvironmentArtifact) -> dict:
+def _serialize_json(value: UpdatedHarnessEnvironmentArtifact) -> dict:
     out: dict = {}
     if "optional_value" in value:
         import capo_bedrock_agentcore_control.types.harness_environment_artifact
 
         out["optionalValue"] = (
-            capo_bedrock_agentcore_control.types.harness_environment_artifact.serialize_json(
+            capo_bedrock_agentcore_control.types.harness_environment_artifact._serialize_json(
                 value["optional_value"]
             )
         )

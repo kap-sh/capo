@@ -141,7 +141,7 @@ class CloudSearchDomainClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[CloudSearchDomainClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -240,7 +240,7 @@ class CloudSearchDomainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("Search")
         )
         input_: capo_cloudsearch_domain.types.search_request.SearchRequest = {
@@ -317,7 +317,7 @@ class CloudSearchDomainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("Suggest")
         )
         input_: capo_cloudsearch_domain.types.suggest_request.SuggestRequest = {
@@ -372,13 +372,11 @@ class CloudSearchDomainClient:
         ) -> dict[str, Any]:
             import capo_cloudsearch_domain.types.upload_documents_request
 
-            return (
-                capo_cloudsearch_domain.types.upload_documents_request.redact_sensitive(
-                    input_
-                )
+            return capo_cloudsearch_domain.types.upload_documents_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UploadDocuments", redact_input=_redact_input),
         )

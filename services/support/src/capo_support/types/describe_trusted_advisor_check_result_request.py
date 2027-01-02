@@ -16,7 +16,7 @@ class DescribeTrustedAdvisorCheckResultRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeTrustedAdvisorCheckResultRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeTrustedAdvisorCheckResultRequest) -> dict:
     out: dict = {}
     out["checkId"] = value["check_id"]
     if "language" in value:

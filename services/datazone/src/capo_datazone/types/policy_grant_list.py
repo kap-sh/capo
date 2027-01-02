@@ -11,12 +11,12 @@ PolicyGrantList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PolicyGrantList:
+def _deserialize_json(data: list) -> PolicyGrantList:
     import capo_datazone.types.policy_grant_member
 
     out: PolicyGrantList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.policy_grant_member.deserialize_json(item))
+        out.append(capo_datazone.types.policy_grant_member._deserialize_json(item))
     return out

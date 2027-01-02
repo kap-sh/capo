@@ -24,14 +24,14 @@ class DeleteKnowledgeBaseDocumentsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteKnowledgeBaseDocumentsRequest) -> dict:
+def _serialize_json(value: DeleteKnowledgeBaseDocumentsRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     import capo_bedrock_agent.types.document_identifiers
 
     out["documentIdentifiers"] = (
-        capo_bedrock_agent.types.document_identifiers.serialize_json(
+        capo_bedrock_agent.types.document_identifiers._serialize_json(
             value["document_identifiers"]
         )
     )

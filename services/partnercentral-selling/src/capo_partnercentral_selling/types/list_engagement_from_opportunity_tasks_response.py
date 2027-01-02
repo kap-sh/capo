@@ -18,13 +18,13 @@ class ListEngagementFromOpportunityTasksResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListEngagementFromOpportunityTasksResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListEngagementFromOpportunityTasksResponse:
     out: ListEngagementFromOpportunityTasksResponse = {}  # type: ignore[typeddict-item]
     if data.get("TaskSummaries") is not None:
         import capo_partnercentral_selling.types.list_engagement_from_opportunity_task_summaries
 
         out["task_summaries"] = (
-            capo_partnercentral_selling.types.list_engagement_from_opportunity_task_summaries.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.list_engagement_from_opportunity_task_summaries._deserialize_aws_json_1_0(
                 data["TaskSummaries"]
             )
         )

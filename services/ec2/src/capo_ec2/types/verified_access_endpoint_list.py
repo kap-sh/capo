@@ -13,19 +13,25 @@ VerifiedAccessEndpointList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VerifiedAccessEndpointList:
+def _deserialize_ec2_query(el: Element) -> VerifiedAccessEndpointList:
     import capo_ec2.types.verified_access_endpoint
 
     out: VerifiedAccessEndpointList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.verified_access_endpoint.deserialize_ec2_query(child))
+        out.append(
+            capo_ec2.types.verified_access_endpoint._deserialize_ec2_query(child)
+        )
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> VerifiedAccessEndpointList:
+def _deserialize_ec2_query_flat(
+    parent: Element, tag: str
+) -> VerifiedAccessEndpointList:
     import capo_ec2.types.verified_access_endpoint
 
     out: VerifiedAccessEndpointList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.verified_access_endpoint.deserialize_ec2_query(child))
+        out.append(
+            capo_ec2.types.verified_access_endpoint._deserialize_ec2_query(child)
+        )
     return out

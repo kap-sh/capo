@@ -13,26 +13,26 @@ PlatformBranchSummaryList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PlatformBranchSummaryList:
+def _deserialize_query(el: Element) -> PlatformBranchSummaryList:
     import capo_elastic_beanstalk.types.platform_branch_summary
 
     out: PlatformBranchSummaryList = []
     for child in el.findall("member"):
         out.append(
-            capo_elastic_beanstalk.types.platform_branch_summary.deserialize_query(
+            capo_elastic_beanstalk.types.platform_branch_summary._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> PlatformBranchSummaryList:
+def _deserialize_query_flat(parent: Element, tag: str) -> PlatformBranchSummaryList:
     import capo_elastic_beanstalk.types.platform_branch_summary
 
     out: PlatformBranchSummaryList = []
     for child in parent.findall(tag):
         out.append(
-            capo_elastic_beanstalk.types.platform_branch_summary.deserialize_query(
+            capo_elastic_beanstalk.types.platform_branch_summary._deserialize_query(
                 child
             )
         )

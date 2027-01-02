@@ -19,7 +19,7 @@ class ResourceTagsDescriptionMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ResourceTagsDescriptionMessage:
+def _deserialize_query(el: Element) -> ResourceTagsDescriptionMessage:
     out: ResourceTagsDescriptionMessage = {}  # type: ignore[typeddict-item]
     child_resource_arn = el.find("ResourceArn")
     if child_resource_arn is not None:
@@ -28,7 +28,7 @@ def deserialize_query(el: Element) -> ResourceTagsDescriptionMessage:
     if child_resource_tags is not None:
         import capo_elastic_beanstalk.types.tag_list
 
-        out["resource_tags"] = capo_elastic_beanstalk.types.tag_list.deserialize_query(
+        out["resource_tags"] = capo_elastic_beanstalk.types.tag_list._deserialize_query(
             child_resource_tags
         )
     return out

@@ -13,19 +13,19 @@ WarningDetails: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> WarningDetails:
+def _deserialize_query(el: Element) -> WarningDetails:
     import capo_cloudformation.types.warning_detail
 
     out: WarningDetails = []
     for child in el.findall("member"):
-        out.append(capo_cloudformation.types.warning_detail.deserialize_query(child))
+        out.append(capo_cloudformation.types.warning_detail._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> WarningDetails:
+def _deserialize_query_flat(parent: Element, tag: str) -> WarningDetails:
     import capo_cloudformation.types.warning_detail
 
     out: WarningDetails = []
     for child in parent.findall(tag):
-        out.append(capo_cloudformation.types.warning_detail.deserialize_query(child))
+        out.append(capo_cloudformation.types.warning_detail._deserialize_query(child))
     return out

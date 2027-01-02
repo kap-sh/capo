@@ -31,7 +31,7 @@ class MemorySessionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MemorySessionSummary:
+def _deserialize_json(data: dict) -> MemorySessionSummary:
     out: MemorySessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("memoryId") is not None:
         out["memory_id"] = data["memoryId"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> MemorySessionSummary:
         import capo_bedrock_agent_runtime.types.date_timestamp
 
         out["session_start_time"] = (
-            capo_bedrock_agent_runtime.types.date_timestamp.deserialize_json(
+            capo_bedrock_agent_runtime.types.date_timestamp._deserialize_json(
                 data["sessionStartTime"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> MemorySessionSummary:
         import capo_bedrock_agent_runtime.types.date_timestamp
 
         out["session_expiry_time"] = (
-            capo_bedrock_agent_runtime.types.date_timestamp.deserialize_json(
+            capo_bedrock_agent_runtime.types.date_timestamp._deserialize_json(
                 data["sessionExpiryTime"]
             )
         )

@@ -14,5 +14,5 @@ ClusterState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ClusterState:
+def _deserialize_json(data: str) -> ClusterState:
     return cast(ClusterState, data)

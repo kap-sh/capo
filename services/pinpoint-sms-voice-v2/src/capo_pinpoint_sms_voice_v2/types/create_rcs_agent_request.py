@@ -26,7 +26,7 @@ class CreateRcsAgentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateRcsAgentRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateRcsAgentRequest) -> dict:
     out: dict = {}
     if "deletion_protection_enabled" in value:
         out["DeletionProtectionEnabled"] = value["deletion_protection_enabled"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_0(value: CreateRcsAgentRequest) -> dict:
     if "tags" in value:
         import capo_pinpoint_sms_voice_v2.types.tag_list
 
-        out["Tags"] = capo_pinpoint_sms_voice_v2.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_pinpoint_sms_voice_v2.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     if "client_token" in value:

@@ -6,5 +6,5 @@ ResourceServerManagedByType: TypeAlias = Literal["COGNITO",]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> ResourceServerManagedByType:
+def _deserialize_aws_json_1_1(data: str) -> ResourceServerManagedByType:
     return cast(ResourceServerManagedByType, data)

@@ -10,9 +10,9 @@ NodeRole: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeRole) -> str:
+def _serialize_json(value: NodeRole) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NodeRole:
+def _deserialize_json(data: str) -> NodeRole:
     return cast(NodeRole, data)

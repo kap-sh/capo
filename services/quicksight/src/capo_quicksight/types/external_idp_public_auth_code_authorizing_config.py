@@ -19,14 +19,14 @@ class ExternalIdpPublicAuthCodeAuthorizingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExternalIdpPublicAuthCodeAuthorizingConfig) -> dict:
+def _serialize_json(value: ExternalIdpPublicAuthCodeAuthorizingConfig) -> dict:
     out: dict = {}
     out["ClientId"] = value["client_id"]
     out["IssuerUrl"] = value["issuer_url"]
     return out
 
 
-def deserialize_json(data: dict) -> ExternalIdpPublicAuthCodeAuthorizingConfig:
+def _deserialize_json(data: dict) -> ExternalIdpPublicAuthCodeAuthorizingConfig:
     out: ExternalIdpPublicAuthCodeAuthorizingConfig = {}  # type: ignore[typeddict-item]
     if data.get("ClientId") is not None:
         out["client_id"] = data["ClientId"]

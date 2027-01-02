@@ -22,14 +22,14 @@ class DescribeHybridADUpdateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeHybridADUpdateRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeHybridADUpdateRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     if "update_type" in value:
         import capo_directory_service.types.hybrid_update_type
 
         out["UpdateType"] = (
-            capo_directory_service.types.hybrid_update_type.serialize_aws_json_1_1(
+            capo_directory_service.types.hybrid_update_type._serialize_aws_json_1_1(
                 value["update_type"]
             )
         )
@@ -39,14 +39,14 @@ def serialize_aws_json_1_1(value: DescribeHybridADUpdateRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeHybridADUpdateRequest) -> dict:
+def _serialize_cbor(value: DescribeHybridADUpdateRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     if "update_type" in value:
         import capo_directory_service.types.hybrid_update_type
 
         out["UpdateType"] = (
-            capo_directory_service.types.hybrid_update_type.serialize_cbor(
+            capo_directory_service.types.hybrid_update_type._serialize_cbor(
                 value["update_type"]
             )
         )

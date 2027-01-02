@@ -34,12 +34,12 @@ class UpdateRevenueAttributionInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateRevenueAttributionInput) -> dict:
+def _serialize_cbor(value: UpdateRevenueAttributionInput) -> dict:
     out: dict = {}
     import capo_partnercentral_revenue_measurement.types.catalog_name
 
     out["Catalog"] = (
-        capo_partnercentral_revenue_measurement.types.catalog_name.serialize_cbor(
+        capo_partnercentral_revenue_measurement.types.catalog_name._serialize_cbor(
             value["catalog"]
         )
     )
@@ -53,7 +53,7 @@ def serialize_cbor(value: UpdateRevenueAttributionInput) -> dict:
         import capo_partnercentral_revenue_measurement.types.revenue_attribution_context
 
         out["Context"] = (
-            capo_partnercentral_revenue_measurement.types.revenue_attribution_context.serialize_cbor(
+            capo_partnercentral_revenue_measurement.types.revenue_attribution_context._serialize_cbor(
                 value["context"]
             )
         )

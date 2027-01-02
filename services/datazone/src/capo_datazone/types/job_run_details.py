@@ -19,12 +19,12 @@ JobRunDetails: TypeAlias = JobRunDetailsLineageRunDetailsMember | UnknownUnionMe
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobRunDetails:
+def _deserialize_json(data: dict) -> JobRunDetails:
     if data.get("lineageRunDetails") is not None:
         import capo_datazone.types.lineage_run_details
 
         return {
-            "lineageRunDetails": capo_datazone.types.lineage_run_details.deserialize_json(
+            "lineageRunDetails": capo_datazone.types.lineage_run_details._deserialize_json(
                 data["lineageRunDetails"]
             )
         }

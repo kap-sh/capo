@@ -9,5 +9,5 @@ AgentIdList: TypeAlias = list["capo_inspector.types.agent_id.AgentId"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AgentIdList) -> list:
+def _serialize_aws_json_1_1(value: AgentIdList) -> list:
     return list(value)

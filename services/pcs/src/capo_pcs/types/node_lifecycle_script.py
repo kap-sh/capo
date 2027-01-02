@@ -29,36 +29,36 @@ class NodeLifecycleScript(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: NodeLifecycleScript) -> dict:
+def _serialize_aws_json_1_0(value: NodeLifecycleScript) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_pcs.types.script_source
 
-    out["scriptSource"] = capo_pcs.types.script_source.serialize_aws_json_1_0(
+    out["scriptSource"] = capo_pcs.types.script_source._serialize_aws_json_1_0(
         value["script_source"]
     )
     if "arguments" in value:
         import capo_pcs.types.node_lifecycle_script_arguments
 
         out["arguments"] = (
-            capo_pcs.types.node_lifecycle_script_arguments.serialize_aws_json_1_0(
+            capo_pcs.types.node_lifecycle_script_arguments._serialize_aws_json_1_0(
                 value["arguments"]
             )
         )
     import capo_pcs.types.on_error
 
-    out["onError"] = capo_pcs.types.on_error.serialize_aws_json_1_0(
+    out["onError"] = capo_pcs.types.on_error._serialize_aws_json_1_0(
         value.get("on_error", "TERMINATE")
     )
     import capo_pcs.types.execution_policy
 
-    out["executionPolicy"] = capo_pcs.types.execution_policy.serialize_aws_json_1_0(
+    out["executionPolicy"] = capo_pcs.types.execution_policy._serialize_aws_json_1_0(
         value.get("execution_policy", "FIRST_BOOT_ONLY")
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> NodeLifecycleScript:
+def _deserialize_aws_json_1_0(data: dict) -> NodeLifecycleScript:
     out: NodeLifecycleScript = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> NodeLifecycleScript:
     if data.get("scriptSource") is not None:
         import capo_pcs.types.script_source
 
-        out["script_source"] = capo_pcs.types.script_source.deserialize_aws_json_1_0(
+        out["script_source"] = capo_pcs.types.script_source._deserialize_aws_json_1_0(
             data["scriptSource"]
         )
     else:
@@ -76,14 +76,14 @@ def deserialize_aws_json_1_0(data: dict) -> NodeLifecycleScript:
         import capo_pcs.types.node_lifecycle_script_arguments
 
         out["arguments"] = (
-            capo_pcs.types.node_lifecycle_script_arguments.deserialize_aws_json_1_0(
+            capo_pcs.types.node_lifecycle_script_arguments._deserialize_aws_json_1_0(
                 data["arguments"]
             )
         )
     if data.get("onError") is not None:
         import capo_pcs.types.on_error
 
-        out["on_error"] = capo_pcs.types.on_error.deserialize_aws_json_1_0(
+        out["on_error"] = capo_pcs.types.on_error._deserialize_aws_json_1_0(
             data["onError"]
         )
     else:
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_0(data: dict) -> NodeLifecycleScript:
         import capo_pcs.types.execution_policy
 
         out["execution_policy"] = (
-            capo_pcs.types.execution_policy.deserialize_aws_json_1_0(
+            capo_pcs.types.execution_policy._deserialize_aws_json_1_0(
                 data["executionPolicy"]
             )
         )

@@ -30,7 +30,7 @@ class AnalysisTransitGatewayPolicyTableEntry(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AnalysisTransitGatewayPolicyTableEntry:
+def _deserialize_ec2_query(el: Element) -> AnalysisTransitGatewayPolicyTableEntry:
     out: AnalysisTransitGatewayPolicyTableEntry = {}  # type: ignore[typeddict-item]
     child_rule_number = el.find("ruleNumber")
     if child_rule_number is not None:
@@ -48,15 +48,17 @@ def deserialize_ec2_query(el: Element) -> AnalysisTransitGatewayPolicyTableEntry
     if child_source_port_range is not None:
         import capo_ec2.types.port_range
 
-        out["source_port_range"] = capo_ec2.types.port_range.deserialize_ec2_query(
+        out["source_port_range"] = capo_ec2.types.port_range._deserialize_ec2_query(
             child_source_port_range
         )
     child_destination_port_range = el.find("destinationPortRange")
     if child_destination_port_range is not None:
         import capo_ec2.types.port_range
 
-        out["destination_port_range"] = capo_ec2.types.port_range.deserialize_ec2_query(
-            child_destination_port_range
+        out["destination_port_range"] = (
+            capo_ec2.types.port_range._deserialize_ec2_query(
+                child_destination_port_range
+            )
         )
     child_target_route_table_id = el.find("targetRouteTableId")
     if child_target_route_table_id is not None:

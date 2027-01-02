@@ -20,6 +20,6 @@ class ListPrivateGraphEndpointsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPrivateGraphEndpointsInput) -> dict:
+def _serialize_json(value: ListPrivateGraphEndpointsInput) -> dict:
     out: dict = {}
     return out

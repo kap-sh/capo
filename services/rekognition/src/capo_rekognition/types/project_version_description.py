@@ -91,7 +91,7 @@ class ProjectVersionDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProjectVersionDescription:
+def _deserialize_aws_json_1_1(data: dict) -> ProjectVersionDescription:
     out: ProjectVersionDescription = {}  # type: ignore[typeddict-item]
     if data.get("ProjectVersionArn") is not None:
         out["project_version_arn"] = data["ProjectVersionArn"]
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectVersionDescription:
         import capo_rekognition.types.date_time
 
         out["creation_timestamp"] = (
-            capo_rekognition.types.date_time.deserialize_aws_json_1_1(
+            capo_rekognition.types.date_time._deserialize_aws_json_1_1(
                 data["CreationTimestamp"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectVersionDescription:
         import capo_rekognition.types.project_version_status
 
         out["status"] = (
-            capo_rekognition.types.project_version_status.deserialize_aws_json_1_1(
+            capo_rekognition.types.project_version_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectVersionDescription:
         import capo_rekognition.types.date_time
 
         out["training_end_timestamp"] = (
-            capo_rekognition.types.date_time.deserialize_aws_json_1_1(
+            capo_rekognition.types.date_time._deserialize_aws_json_1_1(
                 data["TrainingEndTimestamp"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectVersionDescription:
         import capo_rekognition.types.output_config
 
         out["output_config"] = (
-            capo_rekognition.types.output_config.deserialize_aws_json_1_1(
+            capo_rekognition.types.output_config._deserialize_aws_json_1_1(
                 data["OutputConfig"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectVersionDescription:
         import capo_rekognition.types.training_data_result
 
         out["training_data_result"] = (
-            capo_rekognition.types.training_data_result.deserialize_aws_json_1_1(
+            capo_rekognition.types.training_data_result._deserialize_aws_json_1_1(
                 data["TrainingDataResult"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectVersionDescription:
         import capo_rekognition.types.testing_data_result
 
         out["testing_data_result"] = (
-            capo_rekognition.types.testing_data_result.deserialize_aws_json_1_1(
+            capo_rekognition.types.testing_data_result._deserialize_aws_json_1_1(
                 data["TestingDataResult"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectVersionDescription:
         import capo_rekognition.types.evaluation_result
 
         out["evaluation_result"] = (
-            capo_rekognition.types.evaluation_result.deserialize_aws_json_1_1(
+            capo_rekognition.types.evaluation_result._deserialize_aws_json_1_1(
                 data["EvaluationResult"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectVersionDescription:
         import capo_rekognition.types.ground_truth_manifest
 
         out["manifest_summary"] = (
-            capo_rekognition.types.ground_truth_manifest.deserialize_aws_json_1_1(
+            capo_rekognition.types.ground_truth_manifest._deserialize_aws_json_1_1(
                 data["ManifestSummary"]
             )
         )
@@ -177,7 +177,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectVersionDescription:
         import capo_rekognition.types.customization_feature
 
         out["feature"] = (
-            capo_rekognition.types.customization_feature.deserialize_aws_json_1_1(
+            capo_rekognition.types.customization_feature._deserialize_aws_json_1_1(
                 data["Feature"]
             )
         )
@@ -187,7 +187,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectVersionDescription:
         import capo_rekognition.types.customization_feature_config
 
         out["feature_config"] = (
-            capo_rekognition.types.customization_feature_config.deserialize_aws_json_1_1(
+            capo_rekognition.types.customization_feature_config._deserialize_aws_json_1_1(
                 data["FeatureConfig"]
             )
         )

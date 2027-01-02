@@ -11,7 +11,7 @@ ProvisioningProfileListDefinition: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProvisioningProfileListDefinition:
+def _deserialize_json(data: list) -> ProvisioningProfileListDefinition:
     import capo_iot_managed_integrations.types.provisioning_profile_summary
 
     out: ProvisioningProfileListDefinition = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ProvisioningProfileListDefinition:
         if item is None:
             continue
         out.append(
-            capo_iot_managed_integrations.types.provisioning_profile_summary.deserialize_json(
+            capo_iot_managed_integrations.types.provisioning_profile_summary._deserialize_json(
                 item
             )
         )

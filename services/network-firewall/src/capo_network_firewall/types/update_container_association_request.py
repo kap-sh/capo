@@ -38,7 +38,7 @@ class UpdateContainerAssociationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateContainerAssociationRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateContainerAssociationRequest) -> dict:
     out: dict = {}
     if "container_association_name" in value:
         out["ContainerAssociationName"] = value["container_association_name"]
@@ -49,21 +49,21 @@ def serialize_aws_json_1_0(value: UpdateContainerAssociationRequest) -> dict:
     import capo_network_firewall.types.container_monitoring_type
 
     out["Type"] = (
-        capo_network_firewall.types.container_monitoring_type.serialize_aws_json_1_0(
+        capo_network_firewall.types.container_monitoring_type._serialize_aws_json_1_0(
             value["type"]
         )
     )
     import capo_network_firewall.types.container_monitoring_configurations
 
     out["ContainerMonitoringConfigurations"] = (
-        capo_network_firewall.types.container_monitoring_configurations.serialize_aws_json_1_0(
+        capo_network_firewall.types.container_monitoring_configurations._serialize_aws_json_1_0(
             value["container_monitoring_configurations"]
         )
     )
     if "tags" in value:
         import capo_network_firewall.types.tag_list
 
-        out["Tags"] = capo_network_firewall.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_network_firewall.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     out["UpdateToken"] = value["update_token"]
@@ -71,7 +71,7 @@ def serialize_aws_json_1_0(value: UpdateContainerAssociationRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateContainerAssociationRequest) -> dict:
+def _serialize_cbor(value: UpdateContainerAssociationRequest) -> dict:
     out: dict = {}
     if "container_association_name" in value:
         out["ContainerAssociationName"] = value["container_association_name"]
@@ -81,19 +81,21 @@ def serialize_cbor(value: UpdateContainerAssociationRequest) -> dict:
         out["Description"] = value["description"]
     import capo_network_firewall.types.container_monitoring_type
 
-    out["Type"] = capo_network_firewall.types.container_monitoring_type.serialize_cbor(
+    out["Type"] = capo_network_firewall.types.container_monitoring_type._serialize_cbor(
         value["type"]
     )
     import capo_network_firewall.types.container_monitoring_configurations
 
     out["ContainerMonitoringConfigurations"] = (
-        capo_network_firewall.types.container_monitoring_configurations.serialize_cbor(
+        capo_network_firewall.types.container_monitoring_configurations._serialize_cbor(
             value["container_monitoring_configurations"]
         )
     )
     if "tags" in value:
         import capo_network_firewall.types.tag_list
 
-        out["Tags"] = capo_network_firewall.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_network_firewall.types.tag_list._serialize_cbor(
+            value["tags"]
+        )
     out["UpdateToken"] = value["update_token"]
     return out

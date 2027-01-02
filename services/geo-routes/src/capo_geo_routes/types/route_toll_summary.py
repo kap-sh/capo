@@ -16,23 +16,23 @@ class RouteTollSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteTollSummary:
+def _deserialize_json(data: dict) -> RouteTollSummary:
     out: RouteTollSummary = {}  # type: ignore[typeddict-item]
     if data.get("Total") is not None:
         import capo_geo_routes.types.route_toll_price_summary
 
-        out["total"] = capo_geo_routes.types.route_toll_price_summary.deserialize_json(
+        out["total"] = capo_geo_routes.types.route_toll_price_summary._deserialize_json(
             data["Total"]
         )
     return out
 
 
-def redact_sensitive(value: RouteTollSummary) -> dict[str, Any]:
+def _redact_sensitive(value: RouteTollSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "total" in value:
         import capo_geo_routes.types.route_toll_price_summary
 
-        out["total"] = capo_geo_routes.types.route_toll_price_summary.redact_sensitive(
+        out["total"] = capo_geo_routes.types.route_toll_price_summary._redact_sensitive(
             value["total"]
         )
     return out

@@ -11,7 +11,7 @@ ReservationsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ReservationsList:
+def _deserialize_aws_json_1_1(data: list) -> ReservationsList:
     import capo_redshift_serverless.types.reservation
 
     out: ReservationsList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ReservationsList:
         if item is None:
             continue
         out.append(
-            capo_redshift_serverless.types.reservation.deserialize_aws_json_1_1(item)
+            capo_redshift_serverless.types.reservation._deserialize_aws_json_1_1(item)
         )
     return out

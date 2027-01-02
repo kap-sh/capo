@@ -11,7 +11,7 @@ OAuthClientApplicationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> OAuthClientApplicationSummaryList:
+def _deserialize_json(data: list) -> OAuthClientApplicationSummaryList:
     import capo_quicksight.types.o_auth_client_application_summary
 
     out: OAuthClientApplicationSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> OAuthClientApplicationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.o_auth_client_application_summary.deserialize_json(
+            capo_quicksight.types.o_auth_client_application_summary._deserialize_json(
                 item
             )
         )

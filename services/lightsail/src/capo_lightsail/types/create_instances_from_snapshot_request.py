@@ -52,18 +52,18 @@ class CreateInstancesFromSnapshotRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateInstancesFromSnapshotRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateInstancesFromSnapshotRequest) -> dict:
     out: dict = {}
     import capo_lightsail.types.string_list
 
-    out["instanceNames"] = capo_lightsail.types.string_list.serialize_aws_json_1_1(
+    out["instanceNames"] = capo_lightsail.types.string_list._serialize_aws_json_1_1(
         value["instance_names"]
     )
     if "attached_disk_mapping" in value:
         import capo_lightsail.types.attached_disk_map
 
         out["attachedDiskMapping"] = (
-            capo_lightsail.types.attached_disk_map.serialize_aws_json_1_1(
+            capo_lightsail.types.attached_disk_map._serialize_aws_json_1_1(
                 value["attached_disk_mapping"]
             )
         )
@@ -78,20 +78,22 @@ def serialize_aws_json_1_1(value: CreateInstancesFromSnapshotRequest) -> dict:
     if "tags" in value:
         import capo_lightsail.types.tag_list
 
-        out["tags"] = capo_lightsail.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_lightsail.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "add_ons" in value:
         import capo_lightsail.types.add_on_request_list
 
-        out["addOns"] = capo_lightsail.types.add_on_request_list.serialize_aws_json_1_1(
-            value["add_ons"]
+        out["addOns"] = (
+            capo_lightsail.types.add_on_request_list._serialize_aws_json_1_1(
+                value["add_ons"]
+            )
         )
     if "ip_address_type" in value:
         import capo_lightsail.types.ip_address_type
 
         out["ipAddressType"] = (
-            capo_lightsail.types.ip_address_type.serialize_aws_json_1_1(
+            capo_lightsail.types.ip_address_type._serialize_aws_json_1_1(
                 value["ip_address_type"]
             )
         )

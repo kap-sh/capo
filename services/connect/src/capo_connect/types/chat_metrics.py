@@ -25,27 +25,27 @@ class ChatMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChatMetrics:
+def _deserialize_json(data: dict) -> ChatMetrics:
     out: ChatMetrics = {}  # type: ignore[typeddict-item]
     if data.get("ChatContactMetrics") is not None:
         import capo_connect.types.chat_contact_metrics
 
         out["chat_contact_metrics"] = (
-            capo_connect.types.chat_contact_metrics.deserialize_json(
+            capo_connect.types.chat_contact_metrics._deserialize_json(
                 data["ChatContactMetrics"]
             )
         )
     if data.get("AgentMetrics") is not None:
         import capo_connect.types.participant_metrics
 
-        out["agent_metrics"] = capo_connect.types.participant_metrics.deserialize_json(
+        out["agent_metrics"] = capo_connect.types.participant_metrics._deserialize_json(
             data["AgentMetrics"]
         )
     if data.get("CustomerMetrics") is not None:
         import capo_connect.types.participant_metrics
 
         out["customer_metrics"] = (
-            capo_connect.types.participant_metrics.deserialize_json(
+            capo_connect.types.participant_metrics._deserialize_json(
                 data["CustomerMetrics"]
             )
         )

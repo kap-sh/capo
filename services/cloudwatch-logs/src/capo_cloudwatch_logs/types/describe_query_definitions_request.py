@@ -28,13 +28,13 @@ class DescribeQueryDefinitionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeQueryDefinitionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeQueryDefinitionsRequest) -> dict:
     out: dict = {}
     if "query_language" in value:
         import capo_cloudwatch_logs.types.query_language
 
         out["queryLanguage"] = (
-            capo_cloudwatch_logs.types.query_language.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.query_language._serialize_aws_json_1_1(
                 value["query_language"]
             )
         )

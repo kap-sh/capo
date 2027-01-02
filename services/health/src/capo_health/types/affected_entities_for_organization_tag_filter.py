@@ -13,7 +13,7 @@ AffectedEntitiesForOrganizationTagFilter: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     input_to_serialize: AffectedEntitiesForOrganizationTagFilter,
 ) -> dict:
     out: dict = {}
@@ -21,7 +21,7 @@ def serialize_aws_json_1_1(
         import capo_health.types.affected_entities_for_organization_tag_value_list
 
         out[key] = (
-            capo_health.types.affected_entities_for_organization_tag_value_list.serialize_aws_json_1_1(
+            capo_health.types.affected_entities_for_organization_tag_value_list._serialize_aws_json_1_1(
                 value
             )
         )
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(
+def _serialize_cbor(
     input_to_serialize: AffectedEntitiesForOrganizationTagFilter,
 ) -> dict:
     out: dict = {}
@@ -37,7 +37,7 @@ def serialize_cbor(
         import capo_health.types.affected_entities_for_organization_tag_value_list
 
         out[key] = (
-            capo_health.types.affected_entities_for_organization_tag_value_list.serialize_cbor(
+            capo_health.types.affected_entities_for_organization_tag_value_list._serialize_cbor(
                 value
             )
         )

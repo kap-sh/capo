@@ -11,5 +11,5 @@ TableReferenceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TableReferenceType:
+def _deserialize_json(data: str) -> TableReferenceType:
     return cast(TableReferenceType, data)

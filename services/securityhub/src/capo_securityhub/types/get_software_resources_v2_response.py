@@ -19,13 +19,13 @@ class GetSoftwareResourcesV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSoftwareResourcesV2Response:
+def _deserialize_json(data: dict) -> GetSoftwareResourcesV2Response:
     out: GetSoftwareResourcesV2Response = {}  # type: ignore[typeddict-item]
     if data.get("SoftwareResources") is not None:
         import capo_securityhub.types.software_resource_result_list
 
         out["software_resources"] = (
-            capo_securityhub.types.software_resource_result_list.deserialize_json(
+            capo_securityhub.types.software_resource_result_list._deserialize_json(
                 data["SoftwareResources"]
             )
         )

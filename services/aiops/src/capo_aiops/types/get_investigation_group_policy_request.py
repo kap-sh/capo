@@ -16,6 +16,6 @@ class GetInvestigationGroupPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInvestigationGroupPolicyRequest) -> dict:
+def _serialize_json(value: GetInvestigationGroupPolicyRequest) -> dict:
     out: dict = {}
     return out

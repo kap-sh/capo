@@ -14,7 +14,7 @@ class CancelRunBatchRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelRunBatchRequest) -> dict:
+def _serialize_json(value: CancelRunBatchRequest) -> dict:
     out: dict = {}
     out["batchId"] = value["batch_id"]
     return out

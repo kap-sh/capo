@@ -22,18 +22,18 @@ class AssociateDataSegmentEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateDataSegmentEntry) -> dict:
+def _serialize_json(value: AssociateDataSegmentEntry) -> dict:
     out: dict = {}
     out["sourceDatasetId"] = value["source_dataset_id"]
     out["timeSeriesId"] = value["time_series_id"]
     import capo_iotsitewise.types.time_in_nanos
 
-    out["startTimestamp"] = capo_iotsitewise.types.time_in_nanos.serialize_json(
+    out["startTimestamp"] = capo_iotsitewise.types.time_in_nanos._serialize_json(
         value["start_timestamp"]
     )
     import capo_iotsitewise.types.time_in_nanos
 
-    out["endTimestamp"] = capo_iotsitewise.types.time_in_nanos.serialize_json(
+    out["endTimestamp"] = capo_iotsitewise.types.time_in_nanos._serialize_json(
         value["end_timestamp"]
     )
     return out

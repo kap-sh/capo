@@ -19,13 +19,13 @@ class DescribeMaintenanceWindowExecutionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeMaintenanceWindowExecutionsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeMaintenanceWindowExecutionsResult:
     out: DescribeMaintenanceWindowExecutionsResult = {}  # type: ignore[typeddict-item]
     if data.get("WindowExecutions") is not None:
         import capo_ssm.types.maintenance_window_execution_list
 
         out["window_executions"] = (
-            capo_ssm.types.maintenance_window_execution_list.deserialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_execution_list._deserialize_aws_json_1_1(
                 data["WindowExecutions"]
             )
         )

@@ -19,13 +19,13 @@ class DescribeInstancePatchesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeInstancePatchesResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeInstancePatchesResult:
     out: DescribeInstancePatchesResult = {}  # type: ignore[typeddict-item]
     if data.get("Patches") is not None:
         import capo_ssm.types.patch_compliance_data_list
 
         out["patches"] = (
-            capo_ssm.types.patch_compliance_data_list.deserialize_aws_json_1_1(
+            capo_ssm.types.patch_compliance_data_list._deserialize_aws_json_1_1(
                 data["Patches"]
             )
         )

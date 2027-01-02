@@ -27,13 +27,13 @@ class ResourceDiscoveryStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceDiscoveryStatus:
+def _deserialize_json(data: dict) -> ResourceDiscoveryStatus:
     out: ResourceDiscoveryStatus = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_resiliencehubv2.types.resource_discovery_run_status
 
         out["status"] = (
-            capo_resiliencehubv2.types.resource_discovery_run_status.deserialize_json(
+            capo_resiliencehubv2.types.resource_discovery_run_status._deserialize_json(
                 data["status"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> ResourceDiscoveryStatus:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["last_run_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["lastRunAt"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> ResourceDiscoveryStatus:
         import capo_resiliencehubv2.types.resource_discovery_error_code
 
         out["error_code"] = (
-            capo_resiliencehubv2.types.resource_discovery_error_code.deserialize_json(
+            capo_resiliencehubv2.types.resource_discovery_error_code._deserialize_json(
                 data["errorCode"]
             )
         )

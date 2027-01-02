@@ -29,13 +29,13 @@ class ListReplicationFindingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListReplicationFindingsResponse:
+def _deserialize_json(data: dict) -> ListReplicationFindingsResponse:
     out: ListReplicationFindingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationFindingsList") is not None:
         import capo_connect.types.replication_findings_list
 
         out["replication_findings_list"] = (
-            capo_connect.types.replication_findings_list.deserialize_json(
+            capo_connect.types.replication_findings_list._deserialize_json(
                 data["ReplicationFindingsList"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> ListReplicationFindingsResponse:
         import capo_connect.types.approximate_drifted_resource_counts
 
         out["approximate_drifted_resource_counts"] = (
-            capo_connect.types.approximate_drifted_resource_counts.deserialize_json(
+            capo_connect.types.approximate_drifted_resource_counts._deserialize_json(
                 data["ApproximateDriftedResourceCounts"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> ListReplicationFindingsResponse:
         import capo_connect.types.resource_replication_statuses
 
         out["resource_replication_statuses"] = (
-            capo_connect.types.resource_replication_statuses.deserialize_json(
+            capo_connect.types.resource_replication_statuses._deserialize_json(
                 data["ResourceReplicationStatuses"]
             )
         )

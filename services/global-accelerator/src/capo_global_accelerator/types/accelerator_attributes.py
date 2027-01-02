@@ -25,7 +25,7 @@ class AcceleratorAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AcceleratorAttributes:
+def _deserialize_aws_json_1_1(data: dict) -> AcceleratorAttributes:
     out: AcceleratorAttributes = {}  # type: ignore[typeddict-item]
     if data.get("FlowLogsEnabled") is not None:
         out["flow_logs_enabled"] = data["FlowLogsEnabled"]

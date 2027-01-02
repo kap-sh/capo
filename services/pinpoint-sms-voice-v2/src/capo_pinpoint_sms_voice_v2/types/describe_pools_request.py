@@ -28,13 +28,13 @@ class DescribePoolsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribePoolsRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribePoolsRequest) -> dict:
     out: dict = {}
     if "pool_ids" in value:
         import capo_pinpoint_sms_voice_v2.types.pool_id_list
 
         out["PoolIds"] = (
-            capo_pinpoint_sms_voice_v2.types.pool_id_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.pool_id_list._serialize_aws_json_1_0(
                 value["pool_ids"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_0(value: DescribePoolsRequest) -> dict:
         import capo_pinpoint_sms_voice_v2.types.pool_filter_list
 
         out["Filters"] = (
-            capo_pinpoint_sms_voice_v2.types.pool_filter_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.pool_filter_list._serialize_aws_json_1_0(
                 value["filters"]
             )
         )

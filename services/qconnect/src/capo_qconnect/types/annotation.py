@@ -11,7 +11,7 @@ class Annotation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Annotation) -> dict:
+def _serialize_json(value: Annotation) -> dict:
     out: dict = {}
     if "title" in value:
         out["title"] = value["title"]
@@ -20,7 +20,7 @@ def serialize_json(value: Annotation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Annotation:
+def _deserialize_json(data: dict) -> Annotation:
     out: Annotation = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:
         out["title"] = data["title"]

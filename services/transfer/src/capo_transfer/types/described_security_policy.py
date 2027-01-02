@@ -48,7 +48,7 @@ class DescribedSecurityPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribedSecurityPolicy:
+def _deserialize_aws_json_1_1(data: dict) -> DescribedSecurityPolicy:
     out: DescribedSecurityPolicy = {}  # type: ignore[typeddict-item]
     if data.get("Fips") is not None:
         out["fips"] = data["Fips"]
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedSecurityPolicy:
         import capo_transfer.types.security_policy_options
 
         out["ssh_ciphers"] = (
-            capo_transfer.types.security_policy_options.deserialize_aws_json_1_1(
+            capo_transfer.types.security_policy_options._deserialize_aws_json_1_1(
                 data["SshCiphers"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedSecurityPolicy:
         import capo_transfer.types.security_policy_options
 
         out["ssh_kexs"] = (
-            capo_transfer.types.security_policy_options.deserialize_aws_json_1_1(
+            capo_transfer.types.security_policy_options._deserialize_aws_json_1_1(
                 data["SshKexs"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedSecurityPolicy:
         import capo_transfer.types.security_policy_options
 
         out["ssh_macs"] = (
-            capo_transfer.types.security_policy_options.deserialize_aws_json_1_1(
+            capo_transfer.types.security_policy_options._deserialize_aws_json_1_1(
                 data["SshMacs"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedSecurityPolicy:
         import capo_transfer.types.security_policy_options
 
         out["tls_ciphers"] = (
-            capo_transfer.types.security_policy_options.deserialize_aws_json_1_1(
+            capo_transfer.types.security_policy_options._deserialize_aws_json_1_1(
                 data["TlsCiphers"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedSecurityPolicy:
         import capo_transfer.types.security_policy_options
 
         out["ssh_host_key_algorithms"] = (
-            capo_transfer.types.security_policy_options.deserialize_aws_json_1_1(
+            capo_transfer.types.security_policy_options._deserialize_aws_json_1_1(
                 data["SshHostKeyAlgorithms"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedSecurityPolicy:
         import capo_transfer.types.security_policy_resource_type
 
         out["type"] = (
-            capo_transfer.types.security_policy_resource_type.deserialize_aws_json_1_1(
+            capo_transfer.types.security_policy_resource_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedSecurityPolicy:
         import capo_transfer.types.security_policy_protocols
 
         out["protocols"] = (
-            capo_transfer.types.security_policy_protocols.deserialize_aws_json_1_1(
+            capo_transfer.types.security_policy_protocols._deserialize_aws_json_1_1(
                 data["Protocols"]
             )
         )

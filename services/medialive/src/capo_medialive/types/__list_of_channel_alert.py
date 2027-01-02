@@ -11,12 +11,12 @@ __listOfChannelAlert: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfChannelAlert:
+def _deserialize_json(data: list) -> __listOfChannelAlert:
     import capo_medialive.types.channel_alert
 
     out: __listOfChannelAlert = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_medialive.types.channel_alert.deserialize_json(item))
+        out.append(capo_medialive.types.channel_alert._deserialize_json(item))
     return out

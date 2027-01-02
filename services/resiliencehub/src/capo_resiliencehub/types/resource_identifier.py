@@ -19,13 +19,13 @@ class ResourceIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceIdentifier:
+def _deserialize_json(data: dict) -> ResourceIdentifier:
     out: ResourceIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("logicalResourceId") is not None:
         import capo_resiliencehub.types.logical_resource_id
 
         out["logical_resource_id"] = (
-            capo_resiliencehub.types.logical_resource_id.deserialize_json(
+            capo_resiliencehub.types.logical_resource_id._deserialize_json(
                 data["logicalResourceId"]
             )
         )

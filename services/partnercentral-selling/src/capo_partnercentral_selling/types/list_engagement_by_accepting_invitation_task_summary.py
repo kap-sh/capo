@@ -45,7 +45,7 @@ class ListEngagementByAcceptingInvitationTaskSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> ListEngagementByAcceptingInvitationTaskSummary:
     out: ListEngagementByAcceptingInvitationTaskSummary = {}  # type: ignore[typeddict-item]
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_0(
         import capo_partnercentral_selling.types.date_time
 
         out["start_time"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["StartTime"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(
         import capo_partnercentral_selling.types.task_status
 
         out["task_status"] = (
-            capo_partnercentral_selling.types.task_status.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.task_status._deserialize_aws_json_1_0(
                 data["TaskStatus"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_0(
         import capo_partnercentral_selling.types.reason_code
 
         out["reason_code"] = (
-            capo_partnercentral_selling.types.reason_code.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.reason_code._deserialize_aws_json_1_0(
                 data["ReasonCode"]
             )
         )

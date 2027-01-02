@@ -14,6 +14,6 @@ class DeleteEmailIdentityRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteEmailIdentityRequest) -> dict:
+def _serialize_json(value: DeleteEmailIdentityRequest) -> dict:
     out: dict = {}
     return out

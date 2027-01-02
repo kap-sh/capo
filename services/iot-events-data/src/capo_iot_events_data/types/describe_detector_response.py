@@ -14,12 +14,12 @@ class DescribeDetectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeDetectorResponse:
+def _deserialize_json(data: dict) -> DescribeDetectorResponse:
     out: DescribeDetectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("detector") is not None:
         import capo_iot_events_data.types.detector
 
-        out["detector"] = capo_iot_events_data.types.detector.deserialize_json(
+        out["detector"] = capo_iot_events_data.types.detector._deserialize_json(
             data["detector"]
         )
     return out

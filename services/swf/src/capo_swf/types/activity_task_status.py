@@ -14,7 +14,7 @@ class ActivityTaskStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ActivityTaskStatus:
+def _deserialize_aws_json_1_0(data: dict) -> ActivityTaskStatus:
     out: ActivityTaskStatus = {}  # type: ignore[typeddict-item]
     if data.get("cancelRequested") is not None:
         out["cancel_requested"] = data["cancelRequested"]

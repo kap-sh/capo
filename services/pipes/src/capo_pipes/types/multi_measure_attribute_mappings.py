@@ -11,18 +11,18 @@ MultiMeasureAttributeMappings: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiMeasureAttributeMappings) -> list:
+def _serialize_json(value: MultiMeasureAttributeMappings) -> list:
     import capo_pipes.types.multi_measure_attribute_mapping
 
     out: list = []
     for item in value:
         out.append(
-            capo_pipes.types.multi_measure_attribute_mapping.serialize_json(item)
+            capo_pipes.types.multi_measure_attribute_mapping._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> MultiMeasureAttributeMappings:
+def _deserialize_json(data: list) -> MultiMeasureAttributeMappings:
     import capo_pipes.types.multi_measure_attribute_mapping
 
     out: MultiMeasureAttributeMappings = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> MultiMeasureAttributeMappings:
         if item is None:
             continue
         out.append(
-            capo_pipes.types.multi_measure_attribute_mapping.deserialize_json(item)
+            capo_pipes.types.multi_measure_attribute_mapping._deserialize_json(item)
         )
     return out

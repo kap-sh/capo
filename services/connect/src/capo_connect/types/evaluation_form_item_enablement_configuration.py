@@ -23,19 +23,19 @@ class EvaluationFormItemEnablementConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormItemEnablementConfiguration) -> dict:
+def _serialize_json(value: EvaluationFormItemEnablementConfiguration) -> dict:
     out: dict = {}
     import capo_connect.types.evaluation_form_item_enablement_condition
 
     out["Condition"] = (
-        capo_connect.types.evaluation_form_item_enablement_condition.serialize_json(
+        capo_connect.types.evaluation_form_item_enablement_condition._serialize_json(
             value["condition"]
         )
     )
     import capo_connect.types.evaluation_form_item_enablement_action
 
     out["Action"] = (
-        capo_connect.types.evaluation_form_item_enablement_action.serialize_json(
+        capo_connect.types.evaluation_form_item_enablement_action._serialize_json(
             value["action"]
         )
     )
@@ -43,20 +43,20 @@ def serialize_json(value: EvaluationFormItemEnablementConfiguration) -> dict:
         import capo_connect.types.evaluation_form_item_enablement_action
 
         out["DefaultAction"] = (
-            capo_connect.types.evaluation_form_item_enablement_action.serialize_json(
+            capo_connect.types.evaluation_form_item_enablement_action._serialize_json(
                 value["default_action"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EvaluationFormItemEnablementConfiguration:
+def _deserialize_json(data: dict) -> EvaluationFormItemEnablementConfiguration:
     out: EvaluationFormItemEnablementConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Condition") is not None:
         import capo_connect.types.evaluation_form_item_enablement_condition
 
         out["condition"] = (
-            capo_connect.types.evaluation_form_item_enablement_condition.deserialize_json(
+            capo_connect.types.evaluation_form_item_enablement_condition._deserialize_json(
                 data["Condition"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> EvaluationFormItemEnablementConfiguration:
         import capo_connect.types.evaluation_form_item_enablement_action
 
         out["action"] = (
-            capo_connect.types.evaluation_form_item_enablement_action.deserialize_json(
+            capo_connect.types.evaluation_form_item_enablement_action._deserialize_json(
                 data["Action"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> EvaluationFormItemEnablementConfiguration:
         import capo_connect.types.evaluation_form_item_enablement_action
 
         out["default_action"] = (
-            capo_connect.types.evaluation_form_item_enablement_action.deserialize_json(
+            capo_connect.types.evaluation_form_item_enablement_action._deserialize_json(
                 data["DefaultAction"]
             )
         )

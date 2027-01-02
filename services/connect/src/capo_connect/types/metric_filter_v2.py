@@ -22,7 +22,7 @@ class MetricFilterV2(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricFilterV2) -> dict:
+def _serialize_json(value: MetricFilterV2) -> dict:
     out: dict = {}
     if "metric_filter_key" in value:
         out["MetricFilterKey"] = value["metric_filter_key"]
@@ -30,7 +30,7 @@ def serialize_json(value: MetricFilterV2) -> dict:
         import capo_connect.types.metric_filter_value_list
 
         out["MetricFilterValues"] = (
-            capo_connect.types.metric_filter_value_list.serialize_json(
+            capo_connect.types.metric_filter_value_list._serialize_json(
                 value["metric_filter_values"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_json(value: MetricFilterV2) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MetricFilterV2:
+def _deserialize_json(data: dict) -> MetricFilterV2:
     out: MetricFilterV2 = {}  # type: ignore[typeddict-item]
     if data.get("MetricFilterKey") is not None:
         out["metric_filter_key"] = data["MetricFilterKey"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> MetricFilterV2:
         import capo_connect.types.metric_filter_value_list
 
         out["metric_filter_values"] = (
-            capo_connect.types.metric_filter_value_list.deserialize_json(
+            capo_connect.types.metric_filter_value_list._deserialize_json(
                 data["MetricFilterValues"]
             )
         )

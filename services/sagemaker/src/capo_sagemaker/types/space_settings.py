@@ -49,13 +49,13 @@ class SpaceSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SpaceSettings) -> dict:
+def _serialize_aws_json_1_1(value: SpaceSettings) -> dict:
     out: dict = {}
     if "jupyter_server_app_settings" in value:
         import capo_sagemaker.types.jupyter_server_app_settings
 
         out["JupyterServerAppSettings"] = (
-            capo_sagemaker.types.jupyter_server_app_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.jupyter_server_app_settings._serialize_aws_json_1_1(
                 value["jupyter_server_app_settings"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: SpaceSettings) -> dict:
         import capo_sagemaker.types.kernel_gateway_app_settings
 
         out["KernelGatewayAppSettings"] = (
-            capo_sagemaker.types.kernel_gateway_app_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.kernel_gateway_app_settings._serialize_aws_json_1_1(
                 value["kernel_gateway_app_settings"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: SpaceSettings) -> dict:
         import capo_sagemaker.types.space_code_editor_app_settings
 
         out["CodeEditorAppSettings"] = (
-            capo_sagemaker.types.space_code_editor_app_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.space_code_editor_app_settings._serialize_aws_json_1_1(
                 value["code_editor_app_settings"]
             )
         )
@@ -79,21 +79,21 @@ def serialize_aws_json_1_1(value: SpaceSettings) -> dict:
         import capo_sagemaker.types.space_jupyter_lab_app_settings
 
         out["JupyterLabAppSettings"] = (
-            capo_sagemaker.types.space_jupyter_lab_app_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.space_jupyter_lab_app_settings._serialize_aws_json_1_1(
                 value["jupyter_lab_app_settings"]
             )
         )
     if "app_type" in value:
         import capo_sagemaker.types.app_type
 
-        out["AppType"] = capo_sagemaker.types.app_type.serialize_aws_json_1_1(
+        out["AppType"] = capo_sagemaker.types.app_type._serialize_aws_json_1_1(
             value["app_type"]
         )
     if "space_storage_settings" in value:
         import capo_sagemaker.types.space_storage_settings
 
         out["SpaceStorageSettings"] = (
-            capo_sagemaker.types.space_storage_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.space_storage_settings._serialize_aws_json_1_1(
                 value["space_storage_settings"]
             )
         )
@@ -101,7 +101,7 @@ def serialize_aws_json_1_1(value: SpaceSettings) -> dict:
         import capo_sagemaker.types.feature_status
 
         out["SpaceManagedResources"] = (
-            capo_sagemaker.types.feature_status.serialize_aws_json_1_1(
+            capo_sagemaker.types.feature_status._serialize_aws_json_1_1(
                 value["space_managed_resources"]
             )
         )
@@ -109,7 +109,7 @@ def serialize_aws_json_1_1(value: SpaceSettings) -> dict:
         import capo_sagemaker.types.custom_file_systems
 
         out["CustomFileSystems"] = (
-            capo_sagemaker.types.custom_file_systems.serialize_aws_json_1_1(
+            capo_sagemaker.types.custom_file_systems._serialize_aws_json_1_1(
                 value["custom_file_systems"]
             )
         )
@@ -117,20 +117,20 @@ def serialize_aws_json_1_1(value: SpaceSettings) -> dict:
         import capo_sagemaker.types.feature_status
 
         out["RemoteAccess"] = (
-            capo_sagemaker.types.feature_status.serialize_aws_json_1_1(
+            capo_sagemaker.types.feature_status._serialize_aws_json_1_1(
                 value["remote_access"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SpaceSettings:
+def _deserialize_aws_json_1_1(data: dict) -> SpaceSettings:
     out: SpaceSettings = {}  # type: ignore[typeddict-item]
     if data.get("JupyterServerAppSettings") is not None:
         import capo_sagemaker.types.jupyter_server_app_settings
 
         out["jupyter_server_app_settings"] = (
-            capo_sagemaker.types.jupyter_server_app_settings.deserialize_aws_json_1_1(
+            capo_sagemaker.types.jupyter_server_app_settings._deserialize_aws_json_1_1(
                 data["JupyterServerAppSettings"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_1(data: dict) -> SpaceSettings:
         import capo_sagemaker.types.kernel_gateway_app_settings
 
         out["kernel_gateway_app_settings"] = (
-            capo_sagemaker.types.kernel_gateway_app_settings.deserialize_aws_json_1_1(
+            capo_sagemaker.types.kernel_gateway_app_settings._deserialize_aws_json_1_1(
                 data["KernelGatewayAppSettings"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_aws_json_1_1(data: dict) -> SpaceSettings:
         import capo_sagemaker.types.space_code_editor_app_settings
 
         out["code_editor_app_settings"] = (
-            capo_sagemaker.types.space_code_editor_app_settings.deserialize_aws_json_1_1(
+            capo_sagemaker.types.space_code_editor_app_settings._deserialize_aws_json_1_1(
                 data["CodeEditorAppSettings"]
             )
         )
@@ -154,21 +154,21 @@ def deserialize_aws_json_1_1(data: dict) -> SpaceSettings:
         import capo_sagemaker.types.space_jupyter_lab_app_settings
 
         out["jupyter_lab_app_settings"] = (
-            capo_sagemaker.types.space_jupyter_lab_app_settings.deserialize_aws_json_1_1(
+            capo_sagemaker.types.space_jupyter_lab_app_settings._deserialize_aws_json_1_1(
                 data["JupyterLabAppSettings"]
             )
         )
     if data.get("AppType") is not None:
         import capo_sagemaker.types.app_type
 
-        out["app_type"] = capo_sagemaker.types.app_type.deserialize_aws_json_1_1(
+        out["app_type"] = capo_sagemaker.types.app_type._deserialize_aws_json_1_1(
             data["AppType"]
         )
     if data.get("SpaceStorageSettings") is not None:
         import capo_sagemaker.types.space_storage_settings
 
         out["space_storage_settings"] = (
-            capo_sagemaker.types.space_storage_settings.deserialize_aws_json_1_1(
+            capo_sagemaker.types.space_storage_settings._deserialize_aws_json_1_1(
                 data["SpaceStorageSettings"]
             )
         )
@@ -176,7 +176,7 @@ def deserialize_aws_json_1_1(data: dict) -> SpaceSettings:
         import capo_sagemaker.types.feature_status
 
         out["space_managed_resources"] = (
-            capo_sagemaker.types.feature_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.feature_status._deserialize_aws_json_1_1(
                 data["SpaceManagedResources"]
             )
         )
@@ -184,7 +184,7 @@ def deserialize_aws_json_1_1(data: dict) -> SpaceSettings:
         import capo_sagemaker.types.custom_file_systems
 
         out["custom_file_systems"] = (
-            capo_sagemaker.types.custom_file_systems.deserialize_aws_json_1_1(
+            capo_sagemaker.types.custom_file_systems._deserialize_aws_json_1_1(
                 data["CustomFileSystems"]
             )
         )
@@ -192,7 +192,7 @@ def deserialize_aws_json_1_1(data: dict) -> SpaceSettings:
         import capo_sagemaker.types.feature_status
 
         out["remote_access"] = (
-            capo_sagemaker.types.feature_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.feature_status._deserialize_aws_json_1_1(
                 data["RemoteAccess"]
             )
         )

@@ -32,7 +32,7 @@ class CreateContentAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateContentAssociationRequest) -> dict:
+def _serialize_json(value: CreateContentAssociationRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -40,12 +40,12 @@ def serialize_json(value: CreateContentAssociationRequest) -> dict:
     import capo_qconnect.types.content_association_contents
 
     out["association"] = (
-        capo_qconnect.types.content_association_contents.serialize_json(
+        capo_qconnect.types.content_association_contents._serialize_json(
             value["association"]
         )
     )
     if "tags" in value:
         import capo_qconnect.types.tags
 
-        out["tags"] = capo_qconnect.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_qconnect.types.tags._serialize_json(value["tags"])
     return out

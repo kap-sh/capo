@@ -21,14 +21,14 @@ class DescribeNetworkInterfacePermissionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeNetworkInterfacePermissionsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeNetworkInterfacePermissionsResult:
     out: DescribeNetworkInterfacePermissionsResult = {}  # type: ignore[typeddict-item]
     child_network_interface_permissions = el.find("networkInterfacePermissions")
     if child_network_interface_permissions is not None:
         import capo_ec2.types.network_interface_permission_list
 
         out["network_interface_permissions"] = (
-            capo_ec2.types.network_interface_permission_list.deserialize_ec2_query(
+            capo_ec2.types.network_interface_permission_list._deserialize_ec2_query(
                 child_network_interface_permissions
             )
         )

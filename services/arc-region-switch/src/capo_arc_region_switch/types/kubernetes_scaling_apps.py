@@ -11,20 +11,20 @@ KubernetesScalingApps: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: KubernetesScalingApps) -> list:
+def _serialize_aws_json_1_0(value: KubernetesScalingApps) -> list:
     import capo_arc_region_switch.types.kubernetes_scaling_application
 
     out: list = []
     for item in value:
         out.append(
-            capo_arc_region_switch.types.kubernetes_scaling_application.serialize_aws_json_1_0(
+            capo_arc_region_switch.types.kubernetes_scaling_application._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> KubernetesScalingApps:
+def _deserialize_aws_json_1_0(data: list) -> KubernetesScalingApps:
     import capo_arc_region_switch.types.kubernetes_scaling_application
 
     out: KubernetesScalingApps = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> KubernetesScalingApps:
         if item is None:
             continue
         out.append(
-            capo_arc_region_switch.types.kubernetes_scaling_application.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.kubernetes_scaling_application._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -40,20 +40,20 @@ def deserialize_aws_json_1_0(data: list) -> KubernetesScalingApps:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: KubernetesScalingApps) -> list:
+def _serialize_cbor(value: KubernetesScalingApps) -> list:
     import capo_arc_region_switch.types.kubernetes_scaling_application
 
     out: list = []
     for item in value:
         out.append(
-            capo_arc_region_switch.types.kubernetes_scaling_application.serialize_cbor(
+            capo_arc_region_switch.types.kubernetes_scaling_application._serialize_cbor(
                 item
             )
         )
     return out
 
 
-def deserialize_cbor(data: list) -> KubernetesScalingApps:
+def _deserialize_cbor(data: list) -> KubernetesScalingApps:
     import capo_arc_region_switch.types.kubernetes_scaling_application
 
     out: KubernetesScalingApps = []
@@ -61,7 +61,7 @@ def deserialize_cbor(data: list) -> KubernetesScalingApps:
         if item is None:
             continue
         out.append(
-            capo_arc_region_switch.types.kubernetes_scaling_application.deserialize_cbor(
+            capo_arc_region_switch.types.kubernetes_scaling_application._deserialize_cbor(
                 item
             )
         )

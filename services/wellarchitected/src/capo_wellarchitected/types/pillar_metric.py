@@ -20,20 +20,22 @@ class PillarMetric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PillarMetric:
+def _deserialize_json(data: dict) -> PillarMetric:
     out: PillarMetric = {}  # type: ignore[typeddict-item]
     if data.get("PillarId") is not None:
         out["pillar_id"] = data["PillarId"]
     if data.get("RiskCounts") is not None:
         import capo_wellarchitected.types.risk_counts
 
-        out["risk_counts"] = capo_wellarchitected.types.risk_counts.deserialize_json(
+        out["risk_counts"] = capo_wellarchitected.types.risk_counts._deserialize_json(
             data["RiskCounts"]
         )
     if data.get("Questions") is not None:
         import capo_wellarchitected.types.question_metrics
 
-        out["questions"] = capo_wellarchitected.types.question_metrics.deserialize_json(
-            data["Questions"]
+        out["questions"] = (
+            capo_wellarchitected.types.question_metrics._deserialize_json(
+                data["Questions"]
+            )
         )
     return out

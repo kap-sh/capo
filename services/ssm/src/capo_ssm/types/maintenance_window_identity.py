@@ -61,7 +61,7 @@ class MaintenanceWindowIdentity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowIdentity:
+def _deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowIdentity:
     out: MaintenanceWindowIdentity = {}  # type: ignore[typeddict-item]
     if data.get("WindowId") is not None:
         out["window_id"] = data["WindowId"]
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowIdentity:
     return out
 
 
-def redact_sensitive(value: MaintenanceWindowIdentity) -> dict[str, Any]:
+def _redact_sensitive(value: MaintenanceWindowIdentity) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

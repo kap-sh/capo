@@ -17,12 +17,12 @@ class UpdateBridgeStateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBridgeStateRequest) -> dict:
+def _serialize_json(value: UpdateBridgeStateRequest) -> dict:
     out: dict = {}
     if "desired_state" in value:
         import capo_mediaconnect.types.desired_state
 
-        out["desiredState"] = capo_mediaconnect.types.desired_state.serialize_json(
+        out["desiredState"] = capo_mediaconnect.types.desired_state._serialize_json(
             value["desired_state"]
         )
     return out

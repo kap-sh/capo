@@ -64,7 +64,7 @@ class ImageDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ImageDetail:
+def _deserialize_aws_json_1_1(data: dict) -> ImageDetail:
     out: ImageDetail = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:
         out["registry_id"] = data["registryId"]
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageDetail:
     if data.get("imageTags") is not None:
         import capo_ecr.types.image_tag_list
 
-        out["image_tags"] = capo_ecr.types.image_tag_list.deserialize_aws_json_1_1(
+        out["image_tags"] = capo_ecr.types.image_tag_list._deserialize_aws_json_1_1(
             data["imageTags"]
         )
     if data.get("imageSizeInBytes") is not None:
@@ -83,14 +83,16 @@ def deserialize_aws_json_1_1(data: dict) -> ImageDetail:
     if data.get("imagePushedAt") is not None:
         import capo_ecr.types.push_timestamp
 
-        out["image_pushed_at"] = capo_ecr.types.push_timestamp.deserialize_aws_json_1_1(
-            data["imagePushedAt"]
+        out["image_pushed_at"] = (
+            capo_ecr.types.push_timestamp._deserialize_aws_json_1_1(
+                data["imagePushedAt"]
+            )
         )
     if data.get("imageScanStatus") is not None:
         import capo_ecr.types.image_scan_status
 
         out["image_scan_status"] = (
-            capo_ecr.types.image_scan_status.deserialize_aws_json_1_1(
+            capo_ecr.types.image_scan_status._deserialize_aws_json_1_1(
                 data["imageScanStatus"]
             )
         )
@@ -98,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageDetail:
         import capo_ecr.types.image_scan_findings_summary
 
         out["image_scan_findings_summary"] = (
-            capo_ecr.types.image_scan_findings_summary.deserialize_aws_json_1_1(
+            capo_ecr.types.image_scan_findings_summary._deserialize_aws_json_1_1(
                 data["imageScanFindingsSummary"]
             )
         )
@@ -110,7 +112,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageDetail:
         import capo_ecr.types.recorded_pull_timestamp
 
         out["last_recorded_pull_time"] = (
-            capo_ecr.types.recorded_pull_timestamp.deserialize_aws_json_1_1(
+            capo_ecr.types.recorded_pull_timestamp._deserialize_aws_json_1_1(
                 data["lastRecordedPullTime"]
             )
         )
@@ -119,14 +121,14 @@ def deserialize_aws_json_1_1(data: dict) -> ImageDetail:
     if data.get("imageStatus") is not None:
         import capo_ecr.types.image_status
 
-        out["image_status"] = capo_ecr.types.image_status.deserialize_aws_json_1_1(
+        out["image_status"] = capo_ecr.types.image_status._deserialize_aws_json_1_1(
             data["imageStatus"]
         )
     if data.get("lastArchivedAt") is not None:
         import capo_ecr.types.last_archived_at_timestamp
 
         out["last_archived_at"] = (
-            capo_ecr.types.last_archived_at_timestamp.deserialize_aws_json_1_1(
+            capo_ecr.types.last_archived_at_timestamp._deserialize_aws_json_1_1(
                 data["lastArchivedAt"]
             )
         )
@@ -134,7 +136,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageDetail:
         import capo_ecr.types.last_activated_at_timestamp
 
         out["last_activated_at"] = (
-            capo_ecr.types.last_activated_at_timestamp.deserialize_aws_json_1_1(
+            capo_ecr.types.last_activated_at_timestamp._deserialize_aws_json_1_1(
                 data["lastActivatedAt"]
             )
         )

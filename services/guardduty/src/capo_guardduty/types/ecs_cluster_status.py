@@ -12,5 +12,5 @@ EcsClusterStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> EcsClusterStatus:
+def _deserialize_json(data: str) -> EcsClusterStatus:
     return cast(EcsClusterStatus, data)

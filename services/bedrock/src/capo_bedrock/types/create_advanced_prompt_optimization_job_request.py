@@ -37,7 +37,7 @@ class CreateAdvancedPromptOptimizationJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAdvancedPromptOptimizationJobRequest) -> dict:
+def _serialize_json(value: CreateAdvancedPromptOptimizationJobRequest) -> dict:
     out: dict = {}
     out["jobName"] = value["job_name"]
     if "job_description" in value:
@@ -47,14 +47,14 @@ def serialize_json(value: CreateAdvancedPromptOptimizationJobRequest) -> dict:
     import capo_bedrock.types.advanced_prompt_optimization_input_config
 
     out["inputConfig"] = (
-        capo_bedrock.types.advanced_prompt_optimization_input_config.serialize_json(
+        capo_bedrock.types.advanced_prompt_optimization_input_config._serialize_json(
             value["input_config"]
         )
     )
     import capo_bedrock.types.advanced_prompt_optimization_output_config
 
     out["outputConfig"] = (
-        capo_bedrock.types.advanced_prompt_optimization_output_config.serialize_json(
+        capo_bedrock.types.advanced_prompt_optimization_output_config._serialize_json(
             value["output_config"]
         )
     )
@@ -63,10 +63,12 @@ def serialize_json(value: CreateAdvancedPromptOptimizationJobRequest) -> dict:
     if "tags" in value:
         import capo_bedrock.types.tag_list
 
-        out["tags"] = capo_bedrock.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_bedrock.types.tag_list._serialize_json(value["tags"])
     import capo_bedrock.types.model_configurations
 
-    out["modelConfigurations"] = capo_bedrock.types.model_configurations.serialize_json(
-        value["model_configurations"]
+    out["modelConfigurations"] = (
+        capo_bedrock.types.model_configurations._serialize_json(
+            value["model_configurations"]
+        )
     )
     return out

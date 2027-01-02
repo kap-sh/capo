@@ -75,7 +75,7 @@ class Membership(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Membership:
+def _deserialize_json(data: dict) -> Membership:
     out: Membership = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> Membership:
     if data.get("createTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["create_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["create_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["createTime"]
         )
     else:
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> Membership:
     if data.get("updateTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["update_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["update_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["updateTime"]
         )
     else:
@@ -139,7 +139,7 @@ def deserialize_json(data: dict) -> Membership:
         import capo_cleanrooms.types.member_abilities
 
         out["member_abilities"] = (
-            capo_cleanrooms.types.member_abilities.deserialize_json(
+            capo_cleanrooms.types.member_abilities._deserialize_json(
                 data["memberAbilities"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_json(data: dict) -> Membership:
         import capo_cleanrooms.types.ml_member_abilities
 
         out["ml_member_abilities"] = (
-            capo_cleanrooms.types.ml_member_abilities.deserialize_json(
+            capo_cleanrooms.types.ml_member_abilities._deserialize_json(
                 data["mlMemberAbilities"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_json(data: dict) -> Membership:
         import capo_cleanrooms.types.membership_query_log_status
 
         out["query_log_status"] = (
-            capo_cleanrooms.types.membership_query_log_status.deserialize_json(
+            capo_cleanrooms.types.membership_query_log_status._deserialize_json(
                 data["queryLogStatus"]
             )
         )
@@ -172,7 +172,7 @@ def deserialize_json(data: dict) -> Membership:
         import capo_cleanrooms.types.membership_job_log_status
 
         out["job_log_status"] = (
-            capo_cleanrooms.types.membership_job_log_status.deserialize_json(
+            capo_cleanrooms.types.membership_job_log_status._deserialize_json(
                 data["jobLogStatus"]
             )
         )
@@ -180,7 +180,7 @@ def deserialize_json(data: dict) -> Membership:
         import capo_cleanrooms.types.membership_protected_query_result_configuration
 
         out["default_result_configuration"] = (
-            capo_cleanrooms.types.membership_protected_query_result_configuration.deserialize_json(
+            capo_cleanrooms.types.membership_protected_query_result_configuration._deserialize_json(
                 data["defaultResultConfiguration"]
             )
         )
@@ -188,7 +188,7 @@ def deserialize_json(data: dict) -> Membership:
         import capo_cleanrooms.types.membership_protected_job_result_configuration
 
         out["default_job_result_configuration"] = (
-            capo_cleanrooms.types.membership_protected_job_result_configuration.deserialize_json(
+            capo_cleanrooms.types.membership_protected_job_result_configuration._deserialize_json(
                 data["defaultJobResultConfiguration"]
             )
         )
@@ -196,7 +196,7 @@ def deserialize_json(data: dict) -> Membership:
         import capo_cleanrooms.types.membership_payment_configuration
 
         out["payment_configuration"] = (
-            capo_cleanrooms.types.membership_payment_configuration.deserialize_json(
+            capo_cleanrooms.types.membership_payment_configuration._deserialize_json(
                 data["paymentConfiguration"]
             )
         )

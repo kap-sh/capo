@@ -16,12 +16,12 @@ class RebootWorkspacesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RebootWorkspacesRequest) -> dict:
+def _serialize_aws_json_1_1(value: RebootWorkspacesRequest) -> dict:
     out: dict = {}
     import capo_workspaces.types.reboot_workspace_requests
 
     out["RebootWorkspaceRequests"] = (
-        capo_workspaces.types.reboot_workspace_requests.serialize_aws_json_1_1(
+        capo_workspaces.types.reboot_workspace_requests._serialize_aws_json_1_1(
             value["reboot_workspace_requests"]
         )
     )
@@ -29,12 +29,12 @@ def serialize_aws_json_1_1(value: RebootWorkspacesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RebootWorkspacesRequest) -> dict:
+def _serialize_cbor(value: RebootWorkspacesRequest) -> dict:
     out: dict = {}
     import capo_workspaces.types.reboot_workspace_requests
 
     out["RebootWorkspaceRequests"] = (
-        capo_workspaces.types.reboot_workspace_requests.serialize_cbor(
+        capo_workspaces.types.reboot_workspace_requests._serialize_cbor(
             value["reboot_workspace_requests"]
         )
     )

@@ -11,7 +11,7 @@ RepositorySyncDefinitionList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> RepositorySyncDefinitionList:
+def _deserialize_aws_json_1_0(data: list) -> RepositorySyncDefinitionList:
     import capo_proton.types.repository_sync_definition
 
     out: RepositorySyncDefinitionList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_0(data: list) -> RepositorySyncDefinitionList:
         if item is None:
             continue
         out.append(
-            capo_proton.types.repository_sync_definition.deserialize_aws_json_1_0(item)
+            capo_proton.types.repository_sync_definition._deserialize_aws_json_1_0(item)
         )
     return out

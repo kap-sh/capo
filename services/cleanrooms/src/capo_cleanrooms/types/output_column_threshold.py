@@ -18,14 +18,14 @@ class OutputColumnThreshold(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputColumnThreshold) -> dict:
+def _serialize_json(value: OutputColumnThreshold) -> dict:
     out: dict = {}
     out["outputColumnName"] = value["output_column_name"]
     out["minimumIdentityCount"] = value["minimum_identity_count"]
     return out
 
 
-def deserialize_json(data: dict) -> OutputColumnThreshold:
+def _deserialize_json(data: dict) -> OutputColumnThreshold:
     out: OutputColumnThreshold = {}  # type: ignore[typeddict-item]
     if data.get("outputColumnName") is not None:
         out["output_column_name"] = data["outputColumnName"]

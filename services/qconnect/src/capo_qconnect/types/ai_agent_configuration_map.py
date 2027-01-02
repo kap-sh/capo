@@ -13,23 +13,25 @@ AIAgentConfigurationMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: AIAgentConfigurationMap) -> dict:
+def _serialize_json(input_to_serialize: AIAgentConfigurationMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_qconnect.types.ai_agent_configuration_data
 
-        out[key] = capo_qconnect.types.ai_agent_configuration_data.serialize_json(value)
+        out[key] = capo_qconnect.types.ai_agent_configuration_data._serialize_json(
+            value
+        )
     return out
 
 
-def deserialize_json(data: dict) -> AIAgentConfigurationMap:
+def _deserialize_json(data: dict) -> AIAgentConfigurationMap:
     out: AIAgentConfigurationMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_qconnect.types.ai_agent_configuration_data
 
-        out[key] = capo_qconnect.types.ai_agent_configuration_data.deserialize_json(
+        out[key] = capo_qconnect.types.ai_agent_configuration_data._deserialize_json(
             value
         )
     return out

@@ -36,7 +36,7 @@ SearchSortExpression: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchSortExpression) -> dict:
+def _serialize_json(value: SearchSortExpression) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SearchSortExpression: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -45,7 +45,7 @@ def serialize_json(value: SearchSortExpression) -> dict:
         import capo_deadline.types.user_jobs_first
 
         return {
-            "userJobsFirst": capo_deadline.types.user_jobs_first.serialize_json(
+            "userJobsFirst": capo_deadline.types.user_jobs_first._serialize_json(
                 value["userJobsFirst"]
             )
         }
@@ -53,7 +53,7 @@ def serialize_json(value: SearchSortExpression) -> dict:
         import capo_deadline.types.field_sort_expression
 
         return {
-            "fieldSort": capo_deadline.types.field_sort_expression.serialize_json(
+            "fieldSort": capo_deadline.types.field_sort_expression._serialize_json(
                 value["fieldSort"]
             )
         }
@@ -61,7 +61,7 @@ def serialize_json(value: SearchSortExpression) -> dict:
         import capo_deadline.types.parameter_sort_expression
 
         return {
-            "parameterSort": capo_deadline.types.parameter_sort_expression.serialize_json(
+            "parameterSort": capo_deadline.types.parameter_sort_expression._serialize_json(
                 value["parameterSort"]
             )
         }

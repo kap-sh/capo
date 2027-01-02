@@ -32,7 +32,7 @@ class CreateArchiveRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateArchiveRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateArchiveRequest) -> dict:
     out: dict = {}
     out["ArchiveName"] = value["archive_name"]
     out["EventSourceArn"] = value["event_source_arn"]

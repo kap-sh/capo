@@ -13,5 +13,5 @@ ListingBadgeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ListingBadgeType:
+def _deserialize_json(data: str) -> ListingBadgeType:
     return cast(ListingBadgeType, data)

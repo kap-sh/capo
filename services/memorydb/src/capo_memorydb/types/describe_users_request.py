@@ -23,14 +23,14 @@ class DescribeUsersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeUsersRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeUsersRequest) -> dict:
     out: dict = {}
     if "user_name" in value:
         out["UserName"] = value["user_name"]
     if "filters" in value:
         import capo_memorydb.types.filter_list
 
-        out["Filters"] = capo_memorydb.types.filter_list.serialize_aws_json_1_1(
+        out["Filters"] = capo_memorydb.types.filter_list._serialize_aws_json_1_1(
             value["filters"]
         )
     if "max_results" in value:
@@ -41,14 +41,14 @@ def serialize_aws_json_1_1(value: DescribeUsersRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeUsersRequest) -> dict:
+def _serialize_cbor(value: DescribeUsersRequest) -> dict:
     out: dict = {}
     if "user_name" in value:
         out["UserName"] = value["user_name"]
     if "filters" in value:
         import capo_memorydb.types.filter_list
 
-        out["Filters"] = capo_memorydb.types.filter_list.serialize_cbor(
+        out["Filters"] = capo_memorydb.types.filter_list._serialize_cbor(
             value["filters"]
         )
     if "max_results" in value:

@@ -13,13 +13,13 @@ CompositeComponentTypesRequest: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: CompositeComponentTypesRequest) -> dict:
+def _serialize_json(input_to_serialize: CompositeComponentTypesRequest) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_iottwinmaker.types.composite_component_type_request
 
         out[key] = (
-            capo_iottwinmaker.types.composite_component_type_request.serialize_json(
+            capo_iottwinmaker.types.composite_component_type_request._serialize_json(
                 value
             )
         )

@@ -34,7 +34,7 @@ class UpdateConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateConfigurationRequest) -> dict:
     out: dict = {}
     if "account_id" in value:
         out["accountId"] = value["account_id"]
@@ -42,7 +42,7 @@ def serialize_json(value: UpdateConfigurationRequest) -> dict:
         import capo_inspector2.types.ecr_configuration
 
         out["ecrConfiguration"] = (
-            capo_inspector2.types.ecr_configuration.serialize_json(
+            capo_inspector2.types.ecr_configuration._serialize_json(
                 value["ecr_configuration"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: UpdateConfigurationRequest) -> dict:
         import capo_inspector2.types.ec2_configuration
 
         out["ec2Configuration"] = (
-            capo_inspector2.types.ec2_configuration.serialize_json(
+            capo_inspector2.types.ec2_configuration._serialize_json(
                 value["ec2_configuration"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: UpdateConfigurationRequest) -> dict:
         import capo_inspector2.types.ami_configuration
 
         out["amiConfiguration"] = (
-            capo_inspector2.types.ami_configuration.serialize_json(
+            capo_inspector2.types.ami_configuration._serialize_json(
                 value["ami_configuration"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_json(value: UpdateConfigurationRequest) -> dict:
         import capo_inspector2.types.update_configuration_inheritance
 
         out["updateConfigurationInheritance"] = (
-            capo_inspector2.types.update_configuration_inheritance.serialize_json(
+            capo_inspector2.types.update_configuration_inheritance._serialize_json(
                 value["update_configuration_inheritance"]
             )
         )

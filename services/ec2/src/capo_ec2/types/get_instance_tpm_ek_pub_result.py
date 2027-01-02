@@ -25,7 +25,7 @@ class GetInstanceTpmEkPubResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetInstanceTpmEkPubResult:
+def _deserialize_ec2_query(el: Element) -> GetInstanceTpmEkPubResult:
     out: GetInstanceTpmEkPubResult = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")
     if child_instance_id is not None:
@@ -34,14 +34,14 @@ def deserialize_ec2_query(el: Element) -> GetInstanceTpmEkPubResult:
     if child_key_type is not None:
         import capo_ec2.types.ek_pub_key_type
 
-        out["key_type"] = capo_ec2.types.ek_pub_key_type.deserialize_ec2_query(
+        out["key_type"] = capo_ec2.types.ek_pub_key_type._deserialize_ec2_query(
             child_key_type
         )
     child_key_format = el.find("keyFormat")
     if child_key_format is not None:
         import capo_ec2.types.ek_pub_key_format
 
-        out["key_format"] = capo_ec2.types.ek_pub_key_format.deserialize_ec2_query(
+        out["key_format"] = capo_ec2.types.ek_pub_key_format._deserialize_ec2_query(
             child_key_format
         )
     child_key_value = el.find("keyValue")
@@ -50,7 +50,7 @@ def deserialize_ec2_query(el: Element) -> GetInstanceTpmEkPubResult:
     return out
 
 
-def redact_sensitive(value: GetInstanceTpmEkPubResult) -> dict[str, Any]:
+def _redact_sensitive(value: GetInstanceTpmEkPubResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key_value" in value:
         out["key_value"] = "*** Sensitive Data Redacted ***"

@@ -67,7 +67,7 @@ class ReplicaDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ReplicaDescription:
+def _deserialize_aws_json_1_0(data: dict) -> ReplicaDescription:
     out: ReplicaDescription = {}  # type: ignore[typeddict-item]
     if data.get("RegionName") is not None:
         out["region_name"] = data["RegionName"]
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicaDescription:
         import capo_dynamodb.types.replica_status
 
         out["replica_status"] = (
-            capo_dynamodb.types.replica_status.deserialize_aws_json_1_0(
+            capo_dynamodb.types.replica_status._deserialize_aws_json_1_0(
                 data["ReplicaStatus"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicaDescription:
         import capo_dynamodb.types.provisioned_throughput_override
 
         out["provisioned_throughput_override"] = (
-            capo_dynamodb.types.provisioned_throughput_override.deserialize_aws_json_1_0(
+            capo_dynamodb.types.provisioned_throughput_override._deserialize_aws_json_1_0(
                 data["ProvisionedThroughputOverride"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicaDescription:
         import capo_dynamodb.types.on_demand_throughput_override
 
         out["on_demand_throughput_override"] = (
-            capo_dynamodb.types.on_demand_throughput_override.deserialize_aws_json_1_0(
+            capo_dynamodb.types.on_demand_throughput_override._deserialize_aws_json_1_0(
                 data["OnDemandThroughputOverride"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicaDescription:
         import capo_dynamodb.types.table_warm_throughput_description
 
         out["warm_throughput"] = (
-            capo_dynamodb.types.table_warm_throughput_description.deserialize_aws_json_1_0(
+            capo_dynamodb.types.table_warm_throughput_description._deserialize_aws_json_1_0(
                 data["WarmThroughput"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicaDescription:
         import capo_dynamodb.types.replica_global_secondary_index_description_list
 
         out["global_secondary_indexes"] = (
-            capo_dynamodb.types.replica_global_secondary_index_description_list.deserialize_aws_json_1_0(
+            capo_dynamodb.types.replica_global_secondary_index_description_list._deserialize_aws_json_1_0(
                 data["GlobalSecondaryIndexes"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicaDescription:
         import capo_dynamodb.types.date
 
         out["replica_inaccessible_date_time"] = (
-            capo_dynamodb.types.date.deserialize_aws_json_1_0(
+            capo_dynamodb.types.date._deserialize_aws_json_1_0(
                 data["ReplicaInaccessibleDateTime"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicaDescription:
         import capo_dynamodb.types.table_class_summary
 
         out["replica_table_class_summary"] = (
-            capo_dynamodb.types.table_class_summary.deserialize_aws_json_1_0(
+            capo_dynamodb.types.table_class_summary._deserialize_aws_json_1_0(
                 data["ReplicaTableClassSummary"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicaDescription:
         import capo_dynamodb.types.global_table_settings_replication_mode
 
         out["global_table_settings_replication_mode"] = (
-            capo_dynamodb.types.global_table_settings_replication_mode.deserialize_aws_json_1_0(
+            capo_dynamodb.types.global_table_settings_replication_mode._deserialize_aws_json_1_0(
                 data["GlobalTableSettingsReplicationMode"]
             )
         )

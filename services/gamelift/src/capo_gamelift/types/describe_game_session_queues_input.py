@@ -24,13 +24,13 @@ class DescribeGameSessionQueuesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeGameSessionQueuesInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeGameSessionQueuesInput) -> dict:
     out: dict = {}
     if "names" in value:
         import capo_gamelift.types.game_session_queue_name_or_arn_list
 
         out["Names"] = (
-            capo_gamelift.types.game_session_queue_name_or_arn_list.serialize_aws_json_1_1(
+            capo_gamelift.types.game_session_queue_name_or_arn_list._serialize_aws_json_1_1(
                 value["names"]
             )
         )
@@ -42,13 +42,13 @@ def serialize_aws_json_1_1(value: DescribeGameSessionQueuesInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeGameSessionQueuesInput) -> dict:
+def _serialize_cbor(value: DescribeGameSessionQueuesInput) -> dict:
     out: dict = {}
     if "names" in value:
         import capo_gamelift.types.game_session_queue_name_or_arn_list
 
         out["Names"] = (
-            capo_gamelift.types.game_session_queue_name_or_arn_list.serialize_cbor(
+            capo_gamelift.types.game_session_queue_name_or_arn_list._serialize_cbor(
                 value["names"]
             )
         )

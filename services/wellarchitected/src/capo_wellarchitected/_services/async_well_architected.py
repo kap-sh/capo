@@ -449,7 +449,7 @@ class AsyncWellArchitectedClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncWellArchitectedClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -520,7 +520,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateLenses")
         )
         input_: capo_wellarchitected.types.associate_lenses_input.AssociateLensesInput = {
@@ -574,7 +574,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateProfiles")
         )
         input_: capo_wellarchitected.types.associate_profiles_input.AssociateProfilesInput = {
@@ -627,7 +627,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAgentBasicProfile")
         )
         input_: capo_wellarchitected.types.create_agent_basic_profile_request.CreateAgentBasicProfileRequest = {}
@@ -692,7 +692,7 @@ class AsyncWellArchitectedClient:
         ) -> dict[str, Any]:
             import capo_wellarchitected.types.create_agent_context_request
 
-            return capo_wellarchitected.types.create_agent_context_request.redact_sensitive(
+            return capo_wellarchitected.types.create_agent_context_request._redact_sensitive(
                 input_
             )
 
@@ -701,11 +701,11 @@ class AsyncWellArchitectedClient:
         ) -> dict[str, Any]:
             import capo_wellarchitected.types.create_agent_context_response
 
-            return capo_wellarchitected.types.create_agent_context_response.redact_sensitive(
+            return capo_wellarchitected.types.create_agent_context_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAgentContext",
@@ -786,7 +786,7 @@ class AsyncWellArchitectedClient:
             import capo_wellarchitected.types.create_agent_goal_request
 
             return (
-                capo_wellarchitected.types.create_agent_goal_request.redact_sensitive(
+                capo_wellarchitected.types.create_agent_goal_request._redact_sensitive(
                     input_
                 )
             )
@@ -797,12 +797,12 @@ class AsyncWellArchitectedClient:
             import capo_wellarchitected.types.create_agent_goal_response
 
             return (
-                capo_wellarchitected.types.create_agent_goal_response.redact_sensitive(
+                capo_wellarchitected.types.create_agent_goal_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAgentGoal",
@@ -895,7 +895,7 @@ class AsyncWellArchitectedClient:
         ) -> dict[str, Any]:
             import capo_wellarchitected.types.create_agent_organizational_profile_request
 
-            return capo_wellarchitected.types.create_agent_organizational_profile_request.redact_sensitive(
+            return capo_wellarchitected.types.create_agent_organizational_profile_request._redact_sensitive(
                 input_
             )
 
@@ -904,11 +904,11 @@ class AsyncWellArchitectedClient:
         ) -> dict[str, Any]:
             import capo_wellarchitected.types.create_agent_organizational_profile_response
 
-            return capo_wellarchitected.types.create_agent_organizational_profile_response.redact_sensitive(
+            return capo_wellarchitected.types.create_agent_organizational_profile_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAgentOrganizationalProfile",
@@ -988,7 +988,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAgentOrganizationalReport")
         )
         input_: capo_wellarchitected.types.create_agent_organizational_report_request.CreateAgentOrganizationalReportRequest = {}
@@ -1073,7 +1073,7 @@ class AsyncWellArchitectedClient:
         ) -> dict[str, Any]:
             import capo_wellarchitected.types.create_agent_profile_request
 
-            return capo_wellarchitected.types.create_agent_profile_request.redact_sensitive(
+            return capo_wellarchitected.types.create_agent_profile_request._redact_sensitive(
                 input_
             )
 
@@ -1082,11 +1082,11 @@ class AsyncWellArchitectedClient:
         ) -> dict[str, Any]:
             import capo_wellarchitected.types.create_agent_profile_response
 
-            return capo_wellarchitected.types.create_agent_profile_response.redact_sensitive(
+            return capo_wellarchitected.types.create_agent_profile_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAgentProfile",
@@ -1162,7 +1162,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLensShare")
         )
         input_: capo_wellarchitected.types.create_lens_share_input.CreateLensShareInput = {
@@ -1231,7 +1231,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLensVersion")
         )
         input_: capo_wellarchitected.types.create_lens_version_input.CreateLensVersionInput = {
@@ -1293,7 +1293,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMilestone")
         )
         input_: capo_wellarchitected.types.create_milestone_input.CreateMilestoneInput = {
@@ -1364,7 +1364,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProfile")
         )
         input_: capo_wellarchitected.types.create_profile_input.CreateProfileInput = {}
@@ -1431,7 +1431,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProfileShare")
         )
         input_: capo_wellarchitected.types.create_profile_share_input.CreateProfileShareInput = {
@@ -1504,7 +1504,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateReviewTemplate")
         )
         input_: capo_wellarchitected.types.create_review_template_input.CreateReviewTemplateInput = {}
@@ -1573,7 +1573,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTemplateShare")
         )
         input_: capo_wellarchitected.types.create_template_share_input.CreateTemplateShareInput = {
@@ -1690,7 +1690,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorkload")
         )
         input_: capo_wellarchitected.types.create_workload_input.CreateWorkloadInput = {}
@@ -1787,7 +1787,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorkloadShare")
         )
         input_: capo_wellarchitected.types.create_workload_share_input.CreateWorkloadShareInput = {
@@ -1846,7 +1846,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAgentContext")
         )
         input_: capo_wellarchitected.types.delete_agent_context_request.DeleteAgentContextRequest = {
@@ -1901,7 +1901,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAgentGoal")
         )
         input_: capo_wellarchitected.types.delete_agent_goal_request.DeleteAgentGoalRequest = {
@@ -1952,7 +1952,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAgentOrganizationalReport")
         )
         input_: capo_wellarchitected.types.delete_agent_organizational_report_request.DeleteAgentOrganizationalReportRequest = {
@@ -2003,7 +2003,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAgentProfile")
         )
         input_: capo_wellarchitected.types.delete_agent_profile_request.DeleteAgentProfileRequest = {
@@ -2053,7 +2053,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAgentProfilePolicy")
         )
         input_: capo_wellarchitected.types.delete_agent_profile_policy_request.DeleteAgentProfilePolicyRequest = {
@@ -2103,7 +2103,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAgentRecommendationPolicy")
         )
         input_: capo_wellarchitected.types.delete_agent_recommendation_policy_request.DeleteAgentRecommendationPolicyRequest = {
@@ -2158,7 +2158,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLens")
         )
         input_: capo_wellarchitected.types.delete_lens_input.DeleteLensInput = {
@@ -2213,7 +2213,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLensShare")
         )
         input_: capo_wellarchitected.types.delete_lens_share_input.DeleteLensShareInput = {
@@ -2269,7 +2269,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProfile")
         )
         input_: capo_wellarchitected.types.delete_profile_input.DeleteProfileInput = {
@@ -2325,7 +2325,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProfileShare")
         )
         input_: capo_wellarchitected.types.delete_profile_share_input.DeleteProfileShareInput = {
@@ -2381,7 +2381,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteReviewTemplate")
         )
         input_: capo_wellarchitected.types.delete_review_template_input.DeleteReviewTemplateInput = {
@@ -2437,7 +2437,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTemplateShare")
         )
         input_: capo_wellarchitected.types.delete_template_share_input.DeleteTemplateShareInput = {
@@ -2490,7 +2490,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkload")
         )
         input_: capo_wellarchitected.types.delete_workload_input.DeleteWorkloadInput = {
@@ -2543,7 +2543,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkloadShare")
         )
         input_: capo_wellarchitected.types.delete_workload_share_input.DeleteWorkloadShareInput = {
@@ -2596,7 +2596,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateLenses")
         )
         input_: capo_wellarchitected.types.disassociate_lenses_input.DisassociateLensesInput = {
@@ -2650,7 +2650,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateProfiles")
         )
         input_: capo_wellarchitected.types.disassociate_profiles_input.DisassociateProfilesInput = {
@@ -2705,7 +2705,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExportLens")
         )
         input_: capo_wellarchitected.types.export_lens_input.ExportLensInput = {
@@ -2767,12 +2767,12 @@ class AsyncWellArchitectedClient:
             import capo_wellarchitected.types.get_agent_context_response
 
             return (
-                capo_wellarchitected.types.get_agent_context_response.redact_sensitive(
+                capo_wellarchitected.types.get_agent_context_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAgentContext", redact_output=_redact_output),
         )
@@ -2831,11 +2831,11 @@ class AsyncWellArchitectedClient:
         ) -> dict[str, Any]:
             import capo_wellarchitected.types.get_agent_goal_response
 
-            return capo_wellarchitected.types.get_agent_goal_response.redact_sensitive(
+            return capo_wellarchitected.types.get_agent_goal_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAgentGoal", redact_output=_redact_output),
         )
@@ -2887,7 +2887,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAgentOrganizationalReport")
         )
         input_: capo_wellarchitected.types.get_agent_organizational_report_request.GetAgentOrganizationalReportRequest = {
@@ -3000,7 +3000,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAgentOrganizationalReportData")
         )
         input_: capo_wellarchitected.types.get_agent_organizational_report_data_request.GetAgentOrganizationalReportDataRequest = {
@@ -3044,7 +3044,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAgentPreferences")
         )
         input_: capo_wellarchitected.types.get_agent_preferences_request.GetAgentPreferencesRequest = {}
@@ -3100,12 +3100,12 @@ class AsyncWellArchitectedClient:
             import capo_wellarchitected.types.get_agent_profile_response
 
             return (
-                capo_wellarchitected.types.get_agent_profile_response.redact_sensitive(
+                capo_wellarchitected.types.get_agent_profile_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAgentProfile", redact_output=_redact_output),
         )
@@ -3156,7 +3156,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAgentProfilePolicy")
         )
         input_: capo_wellarchitected.types.get_agent_profile_policy_request.GetAgentProfilePolicyRequest = {
@@ -3215,11 +3215,11 @@ class AsyncWellArchitectedClient:
         ) -> dict[str, Any]:
             import capo_wellarchitected.types.get_agent_recommendation_response
 
-            return capo_wellarchitected.types.get_agent_recommendation_response.redact_sensitive(
+            return capo_wellarchitected.types.get_agent_recommendation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAgentRecommendation", redact_output=_redact_output),
         )
@@ -3279,11 +3279,11 @@ class AsyncWellArchitectedClient:
         ) -> dict[str, Any]:
             import capo_wellarchitected.types.get_agent_recommendation_generation_response
 
-            return capo_wellarchitected.types.get_agent_recommendation_generation_response.redact_sensitive(
+            return capo_wellarchitected.types.get_agent_recommendation_generation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAgentRecommendationGeneration", redact_output=_redact_output
@@ -3337,7 +3337,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAgentRecommendationPolicy")
         )
         input_: capo_wellarchitected.types.get_agent_recommendation_policy_request.GetAgentRecommendationPolicyRequest = {
@@ -3389,7 +3389,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAnswer")
         )
         input_: capo_wellarchitected.types.get_answer_input.GetAnswerInput = {
@@ -3454,7 +3454,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConsolidatedReport")
         )
         input_: capo_wellarchitected.types.get_consolidated_report_input.GetConsolidatedReportInput = {}
@@ -3535,7 +3535,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGlobalSettings")
         )
 
@@ -3585,7 +3585,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLens")
         )
         input_: capo_wellarchitected.types.get_lens_input.GetLensInput = {
@@ -3638,7 +3638,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLensReview")
         )
         input_: capo_wellarchitected.types.get_lens_review_input.GetLensReviewInput = {
@@ -3692,7 +3692,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLensReviewReport")
         )
         input_: capo_wellarchitected.types.get_lens_review_report_input.GetLensReviewReportInput = {
@@ -3752,7 +3752,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLensVersionDifference")
         )
         input_: capo_wellarchitected.types.get_lens_version_difference_input.GetLensVersionDifferenceInput = {
@@ -3804,7 +3804,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMilestone")
         )
         input_: capo_wellarchitected.types.get_milestone_input.GetMilestoneInput = {
@@ -3859,7 +3859,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProfile")
         )
         input_: capo_wellarchitected.types.get_profile_input.GetProfileInput = {
@@ -3905,7 +3905,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProfileTemplate")
         )
         input_: capo_wellarchitected.types.get_profile_template_input.GetProfileTemplateInput = {}
@@ -3955,7 +3955,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetReviewTemplate")
         )
         input_: capo_wellarchitected.types.get_review_template_input.GetReviewTemplateInput = {
@@ -4007,7 +4007,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetReviewTemplateAnswer")
         )
         input_: capo_wellarchitected.types.get_review_template_answer_input.GetReviewTemplateAnswerInput = {
@@ -4060,7 +4060,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetReviewTemplateLensReview")
         )
         input_: capo_wellarchitected.types.get_review_template_lens_review_input.GetReviewTemplateLensReviewInput = {
@@ -4108,7 +4108,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkload")
         )
         input_: capo_wellarchitected.types.get_workload_input.GetWorkloadInput = {
@@ -4166,7 +4166,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportLens")
         )
         input_: capo_wellarchitected.types.import_lens_input.ImportLensInput = {}
@@ -4233,11 +4233,11 @@ class AsyncWellArchitectedClient:
         ) -> dict[str, Any]:
             import capo_wellarchitected.types.list_agent_contexts_response
 
-            return capo_wellarchitected.types.list_agent_contexts_response.redact_sensitive(
+            return capo_wellarchitected.types.list_agent_contexts_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAgentContexts", redact_output=_redact_output),
         )
@@ -4329,12 +4329,12 @@ class AsyncWellArchitectedClient:
             import capo_wellarchitected.types.list_agent_goals_response
 
             return (
-                capo_wellarchitected.types.list_agent_goals_response.redact_sensitive(
+                capo_wellarchitected.types.list_agent_goals_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAgentGoals", redact_output=_redact_output),
         )
@@ -4422,7 +4422,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAgentOrganizationalReports")
         )
         input_: capo_wellarchitected.types.list_agent_organizational_reports_request.ListAgentOrganizationalReportsRequest = {}
@@ -4512,11 +4512,11 @@ class AsyncWellArchitectedClient:
         ) -> dict[str, Any]:
             import capo_wellarchitected.types.list_agent_profiles_response
 
-            return capo_wellarchitected.types.list_agent_profiles_response.redact_sensitive(
+            return capo_wellarchitected.types.list_agent_profiles_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAgentProfiles", redact_output=_redact_output),
         )
@@ -4603,7 +4603,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAgentRecommendationGenerations")
         )
         input_: capo_wellarchitected.types.list_agent_recommendation_generations_request.ListAgentRecommendationGenerationsRequest = {
@@ -4699,7 +4699,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAgentRecommendationItems")
         )
         input_: capo_wellarchitected.types.list_agent_recommendation_items_request.ListAgentRecommendationItemsRequest = {
@@ -4802,11 +4802,11 @@ class AsyncWellArchitectedClient:
         ) -> dict[str, Any]:
             import capo_wellarchitected.types.list_agent_recommendations_response
 
-            return capo_wellarchitected.types.list_agent_recommendations_response.redact_sensitive(
+            return capo_wellarchitected.types.list_agent_recommendations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAgentRecommendations", redact_output=_redact_output),
         )
@@ -4910,7 +4910,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAnswers")
         )
         input_: capo_wellarchitected.types.list_answers_input.ListAnswersInput = {
@@ -5017,7 +5017,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCheckDetails")
         )
         input_: capo_wellarchitected.types.list_check_details_input.ListCheckDetailsInput = {
@@ -5123,7 +5123,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCheckSummaries")
         )
         input_: capo_wellarchitected.types.list_check_summaries_input.ListCheckSummariesInput = {
@@ -5227,7 +5227,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLenses")
         )
         input_: capo_wellarchitected.types.list_lenses_input.ListLensesInput = {}
@@ -5330,7 +5330,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLensReviewImprovements")
         )
         input_: capo_wellarchitected.types.list_lens_review_improvements_input.ListLensReviewImprovementsInput = {
@@ -5431,7 +5431,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLensReviews")
         )
         input_: capo_wellarchitected.types.list_lens_reviews_input.ListLensReviewsInput = {
@@ -5524,7 +5524,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLensShares")
         )
         input_: capo_wellarchitected.types.list_lens_shares_input.ListLensSharesInput = {
@@ -5613,7 +5613,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMilestones")
         )
         input_: capo_wellarchitected.types.list_milestones_input.ListMilestonesInput = {
@@ -5700,7 +5700,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNotifications")
         )
         input_: capo_wellarchitected.types.list_notifications_input.ListNotificationsInput = {}
@@ -5788,7 +5788,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProfileNotifications")
         )
         input_: capo_wellarchitected.types.list_profile_notifications_input.ListProfileNotificationsInput = {}
@@ -5877,7 +5877,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProfiles")
         )
         input_: capo_wellarchitected.types.list_profiles_input.ListProfilesInput = {}
@@ -5975,7 +5975,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProfileShares")
         )
         input_: capo_wellarchitected.types.list_profile_shares_input.ListProfileSharesInput = {
@@ -6070,7 +6070,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReviewTemplateAnswers")
         )
         input_: capo_wellarchitected.types.list_review_template_answers_input.ListReviewTemplateAnswersInput = {
@@ -6154,7 +6154,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReviewTemplates")
         )
         input_: capo_wellarchitected.types.list_review_templates_input.ListReviewTemplatesInput = {}
@@ -6249,7 +6249,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListShareInvitations")
         )
         input_: capo_wellarchitected.types.list_share_invitations_input.ListShareInvitationsInput = {}
@@ -6347,7 +6347,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_wellarchitected.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -6407,7 +6407,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTemplateShares")
         )
         input_: capo_wellarchitected.types.list_template_shares_input.ListTemplateSharesInput = {
@@ -6500,7 +6500,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkloads")
         )
         input_: capo_wellarchitected.types.list_workloads_input.ListWorkloadsInput = {}
@@ -6589,7 +6589,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkloadShares")
         )
         input_: capo_wellarchitected.types.list_workload_shares_input.ListWorkloadSharesInput = {
@@ -6677,7 +6677,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAgentPreferences")
         )
         input_: capo_wellarchitected.types.put_agent_preferences_request.PutAgentPreferencesRequest = {
@@ -6729,7 +6729,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAgentProfilePolicy")
         )
         input_: capo_wellarchitected.types.put_agent_profile_policy_request.PutAgentProfilePolicyRequest = {
@@ -6795,11 +6795,11 @@ class AsyncWellArchitectedClient:
         ) -> dict[str, Any]:
             import capo_wellarchitected.types.put_agent_recommendation_feedback_request
 
-            return capo_wellarchitected.types.put_agent_recommendation_feedback_request.redact_sensitive(
+            return capo_wellarchitected.types.put_agent_recommendation_feedback_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PutAgentRecommendationFeedback", redact_input=_redact_input
@@ -6859,7 +6859,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAgentRecommendationPolicy")
         )
         input_: capo_wellarchitected.types.put_agent_recommendation_policy_request.PutAgentRecommendationPolicyRequest = {
@@ -6916,7 +6916,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendAgentOrganizationalReportDataToS3")
         )
         input_: capo_wellarchitected.types.send_agent_organizational_report_data_to_s3_request.SendAgentOrganizationalReportDataToS3Request = {
@@ -6985,11 +6985,11 @@ class AsyncWellArchitectedClient:
         ) -> dict[str, Any]:
             import capo_wellarchitected.types.start_agent_recommendation_generation_request
 
-            return capo_wellarchitected.types.start_agent_recommendation_generation_request.redact_sensitive(
+            return capo_wellarchitected.types.start_agent_recommendation_generation_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartAgentRecommendationGeneration", redact_input=_redact_input
@@ -7047,7 +7047,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_wellarchitected.types.tag_resource_input.TagResourceInput = {
@@ -7097,7 +7097,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_wellarchitected.types.untag_resource_input.UntagResourceInput = {
@@ -7166,7 +7166,7 @@ class AsyncWellArchitectedClient:
         ) -> dict[str, Any]:
             import capo_wellarchitected.types.update_agent_context_request
 
-            return capo_wellarchitected.types.update_agent_context_request.redact_sensitive(
+            return capo_wellarchitected.types.update_agent_context_request._redact_sensitive(
                 input_
             )
 
@@ -7175,11 +7175,11 @@ class AsyncWellArchitectedClient:
         ) -> dict[str, Any]:
             import capo_wellarchitected.types.update_agent_context_response
 
-            return capo_wellarchitected.types.update_agent_context_response.redact_sensitive(
+            return capo_wellarchitected.types.update_agent_context_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAgentContext",
@@ -7264,7 +7264,7 @@ class AsyncWellArchitectedClient:
             import capo_wellarchitected.types.update_agent_goal_request
 
             return (
-                capo_wellarchitected.types.update_agent_goal_request.redact_sensitive(
+                capo_wellarchitected.types.update_agent_goal_request._redact_sensitive(
                     input_
                 )
             )
@@ -7275,12 +7275,12 @@ class AsyncWellArchitectedClient:
             import capo_wellarchitected.types.update_agent_goal_response
 
             return (
-                capo_wellarchitected.types.update_agent_goal_response.redact_sensitive(
+                capo_wellarchitected.types.update_agent_goal_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAgentGoal",
@@ -7372,7 +7372,7 @@ class AsyncWellArchitectedClient:
         ) -> dict[str, Any]:
             import capo_wellarchitected.types.update_agent_organizational_profile_request
 
-            return capo_wellarchitected.types.update_agent_organizational_profile_request.redact_sensitive(
+            return capo_wellarchitected.types.update_agent_organizational_profile_request._redact_sensitive(
                 input_
             )
 
@@ -7381,11 +7381,11 @@ class AsyncWellArchitectedClient:
         ) -> dict[str, Any]:
             import capo_wellarchitected.types.update_agent_organizational_profile_response
 
-            return capo_wellarchitected.types.update_agent_organizational_profile_response.redact_sensitive(
+            return capo_wellarchitected.types.update_agent_organizational_profile_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAgentOrganizationalProfile",
@@ -7489,7 +7489,7 @@ class AsyncWellArchitectedClient:
         ) -> dict[str, Any]:
             import capo_wellarchitected.types.update_agent_profile_request
 
-            return capo_wellarchitected.types.update_agent_profile_request.redact_sensitive(
+            return capo_wellarchitected.types.update_agent_profile_request._redact_sensitive(
                 input_
             )
 
@@ -7498,11 +7498,11 @@ class AsyncWellArchitectedClient:
         ) -> dict[str, Any]:
             import capo_wellarchitected.types.update_agent_profile_response
 
-            return capo_wellarchitected.types.update_agent_profile_response.redact_sensitive(
+            return capo_wellarchitected.types.update_agent_profile_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAgentProfile",
@@ -7585,11 +7585,11 @@ class AsyncWellArchitectedClient:
         ) -> dict[str, Any]:
             import capo_wellarchitected.types.update_agent_recommendation_status_request
 
-            return capo_wellarchitected.types.update_agent_recommendation_status_request.redact_sensitive(
+            return capo_wellarchitected.types.update_agent_recommendation_status_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAgentRecommendationStatus", redact_input=_redact_input
@@ -7662,7 +7662,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAnswer")
         )
         input_: capo_wellarchitected.types.update_answer_input.UpdateAnswerInput = {
@@ -7732,7 +7732,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGlobalSettings")
         )
         input_: capo_wellarchitected.types.update_global_settings_input.UpdateGlobalSettingsInput = {}
@@ -7791,7 +7791,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIntegration")
         )
         input_: capo_wellarchitected.types.update_integration_input.UpdateIntegrationInput = {
@@ -7855,7 +7855,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLensReview")
         )
         input_: capo_wellarchitected.types.update_lens_review_input.UpdateLensReviewInput = {
@@ -7921,7 +7921,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProfile")
         )
         input_: capo_wellarchitected.types.update_profile_input.UpdateProfileInput = {
@@ -7993,7 +7993,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateReviewTemplate")
         )
         input_: capo_wellarchitected.types.update_review_template_input.UpdateReviewTemplateInput = {
@@ -8071,7 +8071,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateReviewTemplateAnswer")
         )
         input_: capo_wellarchitected.types.update_review_template_answer_input.UpdateReviewTemplateAnswerInput = {
@@ -8139,7 +8139,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateReviewTemplateLensReview")
         )
         input_: capo_wellarchitected.types.update_review_template_lens_review_input.UpdateReviewTemplateLensReviewInput = {
@@ -8198,7 +8198,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateShareInvitation")
         )
         input_: capo_wellarchitected.types.update_share_invitation_input.UpdateShareInvitationInput = {
@@ -8303,7 +8303,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWorkload")
         )
         input_: capo_wellarchitected.types.update_workload_input.UpdateWorkloadInput = {
@@ -8391,7 +8391,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWorkloadShare")
         )
         input_: capo_wellarchitected.types.update_workload_share_input.UpdateWorkloadShareInput = {
@@ -8448,7 +8448,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpgradeLensReview")
         )
         input_: capo_wellarchitected.types.upgrade_lens_review_input.UpgradeLensReviewInput = {
@@ -8510,7 +8510,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpgradeProfileVersion")
         )
         input_: capo_wellarchitected.types.upgrade_profile_version_input.UpgradeProfileVersionInput = {
@@ -8569,7 +8569,7 @@ class AsyncWellArchitectedClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpgradeReviewTemplateLensReview")
         )
         input_: capo_wellarchitected.types.upgrade_review_template_lens_review_input.UpgradeReviewTemplateLensReviewInput = {

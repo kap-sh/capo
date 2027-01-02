@@ -19,13 +19,15 @@ class GetRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRecommendationsResponse:
+def _deserialize_json(data: dict) -> GetRecommendationsResponse:
     out: GetRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("recommendations") is not None:
         import capo_wisdom.types.recommendation_list
 
-        out["recommendations"] = capo_wisdom.types.recommendation_list.deserialize_json(
-            data["recommendations"]
+        out["recommendations"] = (
+            capo_wisdom.types.recommendation_list._deserialize_json(
+                data["recommendations"]
+            )
         )
     else:
         out["recommendations"] = []
@@ -33,26 +35,28 @@ def deserialize_json(data: dict) -> GetRecommendationsResponse:
         import capo_wisdom.types.recommendation_trigger_list
 
         out["triggers"] = (
-            capo_wisdom.types.recommendation_trigger_list.deserialize_json(
+            capo_wisdom.types.recommendation_trigger_list._deserialize_json(
                 data["triggers"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetRecommendationsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetRecommendationsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "recommendations" in value:
         import capo_wisdom.types.recommendation_list
 
-        out["recommendations"] = capo_wisdom.types.recommendation_list.redact_sensitive(
-            value["recommendations"]
+        out["recommendations"] = (
+            capo_wisdom.types.recommendation_list._redact_sensitive(
+                value["recommendations"]
+            )
         )
     if "triggers" in value:
         import capo_wisdom.types.recommendation_trigger_list
 
         out["triggers"] = (
-            capo_wisdom.types.recommendation_trigger_list.redact_sensitive(
+            capo_wisdom.types.recommendation_trigger_list._redact_sensitive(
                 value["triggers"]
             )
         )

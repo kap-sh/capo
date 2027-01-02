@@ -34,14 +34,14 @@ class CollapseConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CollapseConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: CollapseConfiguration) -> dict:
     out: dict = {}
     out["DocumentAttributeKey"] = value["document_attribute_key"]
     if "sorting_configurations" in value:
         import capo_kendra.types.sorting_configuration_list
 
         out["SortingConfigurations"] = (
-            capo_kendra.types.sorting_configuration_list.serialize_aws_json_1_1(
+            capo_kendra.types.sorting_configuration_list._serialize_aws_json_1_1(
                 value["sorting_configurations"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: CollapseConfiguration) -> dict:
         import capo_kendra.types.missing_attribute_key_strategy
 
         out["MissingAttributeKeyStrategy"] = (
-            capo_kendra.types.missing_attribute_key_strategy.serialize_aws_json_1_1(
+            capo_kendra.types.missing_attribute_key_strategy._serialize_aws_json_1_1(
                 value["missing_attribute_key_strategy"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: CollapseConfiguration) -> dict:
         import capo_kendra.types.expand_configuration
 
         out["ExpandConfiguration"] = (
-            capo_kendra.types.expand_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.expand_configuration._serialize_aws_json_1_1(
                 value["expand_configuration"]
             )
         )

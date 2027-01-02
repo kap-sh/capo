@@ -42,7 +42,7 @@ class UpdateAccessControlApplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAccessControlApplicationRequest) -> dict:
+def _serialize_json(value: UpdateAccessControlApplicationRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -52,7 +52,7 @@ def serialize_json(value: UpdateAccessControlApplicationRequest) -> dict:
         import capo_quicksight.types.idp_authorizing_config_update_input
 
         out["IdpAuthorizingConfiguration"] = (
-            capo_quicksight.types.idp_authorizing_config_update_input.serialize_json(
+            capo_quicksight.types.idp_authorizing_config_update_input._serialize_json(
                 value["idp_authorizing_configuration"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_json(value: UpdateAccessControlApplicationRequest) -> dict:
         import capo_quicksight.types.quick_authentication_config_input
 
         out["QuickAuthenticationConfiguration"] = (
-            capo_quicksight.types.quick_authentication_config_input.serialize_json(
+            capo_quicksight.types.quick_authentication_config_input._serialize_json(
                 value["quick_authentication_configuration"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_json(value: UpdateAccessControlApplicationRequest) -> dict:
         import capo_quicksight.types.access_control_application_status
 
         out["Status"] = (
-            capo_quicksight.types.access_control_application_status.serialize_json(
+            capo_quicksight.types.access_control_application_status._serialize_json(
                 value["status"]
             )
         )

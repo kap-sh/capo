@@ -17,7 +17,7 @@ class VersionUpdateByJobsConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VersionUpdateByJobsConfig) -> dict:
+def _serialize_json(value: VersionUpdateByJobsConfig) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["enabled"] = value["enabled"]
@@ -26,7 +26,7 @@ def serialize_json(value: VersionUpdateByJobsConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VersionUpdateByJobsConfig:
+def _deserialize_json(data: dict) -> VersionUpdateByJobsConfig:
     out: VersionUpdateByJobsConfig = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

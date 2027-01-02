@@ -19,7 +19,7 @@ class RuleOption(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> RuleOption:
+def _deserialize_ec2_query(el: Element) -> RuleOption:
     out: RuleOption = {}  # type: ignore[typeddict-item]
     child_keyword = el.find("keyword")
     if child_keyword is not None:
@@ -28,7 +28,7 @@ def deserialize_ec2_query(el: Element) -> RuleOption:
     if child_settings is not None:
         import capo_ec2.types.string_list
 
-        out["settings"] = capo_ec2.types.string_list.deserialize_ec2_query(
+        out["settings"] = capo_ec2.types.string_list._deserialize_ec2_query(
             child_settings
         )
     return out

@@ -65,7 +65,7 @@ class CreateRegistryRecordRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRegistryRecordRequest) -> dict:
+def _serialize_json(value: CreateRegistryRecordRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "display_name" in value:
@@ -74,14 +74,14 @@ def serialize_json(value: CreateRegistryRecordRequest) -> dict:
         out["description"] = value["description"]
     import capo_agent_registry_control.types.record_type
 
-    out["recordType"] = capo_agent_registry_control.types.record_type.serialize_json(
+    out["recordType"] = capo_agent_registry_control.types.record_type._serialize_json(
         value["record_type"]
     )
     if "descriptors" in value:
         import capo_agent_registry_control.types.descriptors
 
         out["descriptors"] = (
-            capo_agent_registry_control.types.descriptors.serialize_json(
+            capo_agent_registry_control.types.descriptors._serialize_json(
                 value["descriptors"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_json(value: CreateRegistryRecordRequest) -> dict:
         import capo_agent_registry_control.types.registry_record_artifact_upload
 
         out["artifact"] = (
-            capo_agent_registry_control.types.registry_record_artifact_upload.serialize_json(
+            capo_agent_registry_control.types.registry_record_artifact_upload._serialize_json(
                 value["artifact"]
             )
         )
@@ -101,7 +101,7 @@ def serialize_json(value: CreateRegistryRecordRequest) -> dict:
         import capo_agent_registry_control.types.provenance_list
 
         out["provenance"] = (
-            capo_agent_registry_control.types.provenance_list.serialize_json(
+            capo_agent_registry_control.types.provenance_list._serialize_json(
                 value["provenance"]
             )
         )
@@ -110,13 +110,13 @@ def serialize_json(value: CreateRegistryRecordRequest) -> dict:
     if "tags" in value:
         import capo_agent_registry_control.types.tags_map
 
-        out["tags"] = capo_agent_registry_control.types.tags_map.serialize_json(
+        out["tags"] = capo_agent_registry_control.types.tags_map._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateRegistryRecordRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateRegistryRecordRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -124,7 +124,7 @@ def redact_sensitive(value: CreateRegistryRecordRequest) -> dict[str, Any]:
         import capo_agent_registry_control.types.descriptors
 
         out["descriptors"] = (
-            capo_agent_registry_control.types.descriptors.redact_sensitive(
+            capo_agent_registry_control.types.descriptors._redact_sensitive(
                 value["descriptors"]
             )
         )
@@ -132,7 +132,7 @@ def redact_sensitive(value: CreateRegistryRecordRequest) -> dict[str, Any]:
         import capo_agent_registry_control.types.registry_record_artifact_upload
 
         out["artifact"] = (
-            capo_agent_registry_control.types.registry_record_artifact_upload.redact_sensitive(
+            capo_agent_registry_control.types.registry_record_artifact_upload._redact_sensitive(
                 value["artifact"]
             )
         )

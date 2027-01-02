@@ -9,9 +9,9 @@ DkimSigningKeyLength: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DkimSigningKeyLength) -> str:
+def _serialize_json(value: DkimSigningKeyLength) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DkimSigningKeyLength:
+def _deserialize_json(data: str) -> DkimSigningKeyLength:
     return cast(DkimSigningKeyLength, data)

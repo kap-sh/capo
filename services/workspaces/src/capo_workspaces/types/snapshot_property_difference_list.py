@@ -11,7 +11,7 @@ SnapshotPropertyDifferenceList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SnapshotPropertyDifferenceList:
+def _deserialize_aws_json_1_1(data: list) -> SnapshotPropertyDifferenceList:
     import capo_workspaces.types.snapshot_property_difference
 
     out: SnapshotPropertyDifferenceList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> SnapshotPropertyDifferenceList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.snapshot_property_difference.deserialize_aws_json_1_1(
+            capo_workspaces.types.snapshot_property_difference._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> SnapshotPropertyDifferenceList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> SnapshotPropertyDifferenceList:
+def _deserialize_cbor(data: list) -> SnapshotPropertyDifferenceList:
     import capo_workspaces.types.snapshot_property_difference
 
     out: SnapshotPropertyDifferenceList = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> SnapshotPropertyDifferenceList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.snapshot_property_difference.deserialize_cbor(item)
+            capo_workspaces.types.snapshot_property_difference._deserialize_cbor(item)
         )
     return out

@@ -35,7 +35,7 @@ class InvestigationAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvestigationAction:
+def _deserialize_json(data: dict) -> InvestigationAction:
     out: InvestigationAction = {}  # type: ignore[typeddict-item]
     if data.get("investigationId") is not None:
         out["investigation_id"] = data["investigationId"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> InvestigationAction:
     if data.get("actionType") is not None:
         import capo_security_ir.types.action_type
 
-        out["action_type"] = capo_security_ir.types.action_type.deserialize_json(
+        out["action_type"] = capo_security_ir.types.action_type._deserialize_json(
             data["actionType"]
         )
     else:
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> InvestigationAction:
     if data.get("status") is not None:
         import capo_security_ir.types.execution_status
 
-        out["status"] = capo_security_ir.types.execution_status.deserialize_json(
+        out["status"] = capo_security_ir.types.execution_status._deserialize_json(
             data["status"]
         )
     else:
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> InvestigationAction:
         import capo_security_ir.types._prelude.timestamp
 
         out["last_updated"] = (
-            capo_security_ir.types._prelude.timestamp.deserialize_json(
+            capo_security_ir.types._prelude.timestamp._deserialize_json(
                 data["lastUpdated"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> InvestigationAction:
         import capo_security_ir.types.investigation_feedback
 
         out["feedback"] = (
-            capo_security_ir.types.investigation_feedback.deserialize_json(
+            capo_security_ir.types.investigation_feedback._deserialize_json(
                 data["feedback"]
             )
         )

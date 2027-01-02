@@ -13,7 +13,7 @@ OutOfSyncReasons: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OutOfSyncReasons:
+def _deserialize_json(data: dict) -> OutOfSyncReasons:
     out: OutOfSyncReasons = {}
     for key, value in data.items():
         import capo_network_security_manager.types.policy_firewall_type
@@ -23,10 +23,10 @@ def deserialize_json(data: dict) -> OutOfSyncReasons:
         import capo_network_security_manager.types.firewall_sync_reason
 
         out[
-            capo_network_security_manager.types.policy_firewall_type.deserialize_json(
+            capo_network_security_manager.types.policy_firewall_type._deserialize_json(
                 key
             )
-        ] = capo_network_security_manager.types.firewall_sync_reason.deserialize_json(
+        ] = capo_network_security_manager.types.firewall_sync_reason._deserialize_json(
             value
         )
     return out

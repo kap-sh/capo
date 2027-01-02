@@ -29,7 +29,7 @@ class ListBackendJobsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBackendJobsRequest) -> dict:
+def _serialize_json(value: ListBackendJobsRequest) -> dict:
     out: dict = {}
     if "job_id" in value:
         out["jobId"] = value["job_id"]

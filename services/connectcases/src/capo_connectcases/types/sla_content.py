@@ -16,13 +16,13 @@ class SlaContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SlaContent:
+def _deserialize_json(data: dict) -> SlaContent:
     out: SlaContent = {}  # type: ignore[typeddict-item]
     if data.get("slaConfiguration") is not None:
         import capo_connectcases.types.sla_configuration
 
         out["sla_configuration"] = (
-            capo_connectcases.types.sla_configuration.deserialize_json(
+            capo_connectcases.types.sla_configuration._deserialize_json(
                 data["slaConfiguration"]
             )
         )
@@ -31,13 +31,13 @@ def deserialize_json(data: dict) -> SlaContent:
     return out
 
 
-def redact_sensitive(value: SlaContent) -> dict[str, Any]:
+def _redact_sensitive(value: SlaContent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sla_configuration" in value:
         import capo_connectcases.types.sla_configuration
 
         out["sla_configuration"] = (
-            capo_connectcases.types.sla_configuration.redact_sensitive(
+            capo_connectcases.types.sla_configuration._redact_sensitive(
                 value["sla_configuration"]
             )
         )

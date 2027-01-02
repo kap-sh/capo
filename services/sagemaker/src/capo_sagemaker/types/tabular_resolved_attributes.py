@@ -14,13 +14,13 @@ class TabularResolvedAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TabularResolvedAttributes:
+def _deserialize_aws_json_1_1(data: dict) -> TabularResolvedAttributes:
     out: TabularResolvedAttributes = {}  # type: ignore[typeddict-item]
     if data.get("ProblemType") is not None:
         import capo_sagemaker.types.problem_type
 
         out["problem_type"] = (
-            capo_sagemaker.types.problem_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.problem_type._deserialize_aws_json_1_1(
                 data["ProblemType"]
             )
         )

@@ -27,13 +27,13 @@ class UpdateSseConnectRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSseConnectRequest) -> dict:
+def _serialize_json(value: UpdateSseConnectRequest) -> dict:
     out: dict = {}
     if "sse_regions" in value:
         import capo_networkmanager.types.sse_region_name_list
 
         out["SseRegions"] = (
-            capo_networkmanager.types.sse_region_name_list.serialize_json(
+            capo_networkmanager.types.sse_region_name_list._serialize_json(
                 value["sse_regions"]
             )
         )

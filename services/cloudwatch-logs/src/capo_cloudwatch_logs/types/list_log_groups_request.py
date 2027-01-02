@@ -49,7 +49,7 @@ class ListLogGroupsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListLogGroupsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListLogGroupsRequest) -> dict:
     out: dict = {}
     if "log_group_name_pattern" in value:
         out["logGroupNamePattern"] = value["log_group_name_pattern"]
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: ListLogGroupsRequest) -> dict:
         import capo_cloudwatch_logs.types.log_group_class
 
         out["logGroupClass"] = (
-            capo_cloudwatch_logs.types.log_group_class.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.log_group_class._serialize_aws_json_1_1(
                 value["log_group_class"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: ListLogGroupsRequest) -> dict:
         import capo_cloudwatch_logs.types.account_ids
 
         out["accountIdentifiers"] = (
-            capo_cloudwatch_logs.types.account_ids.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.account_ids._serialize_aws_json_1_1(
                 value["account_identifiers"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: ListLogGroupsRequest) -> dict:
         import capo_cloudwatch_logs.types.data_source_filters
 
         out["dataSources"] = (
-            capo_cloudwatch_logs.types.data_source_filters.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.data_source_filters._serialize_aws_json_1_1(
                 value["data_sources"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_aws_json_1_1(value: ListLogGroupsRequest) -> dict:
         import capo_cloudwatch_logs.types.field_index_names
 
         out["fieldIndexNames"] = (
-            capo_cloudwatch_logs.types.field_index_names.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.field_index_names._serialize_aws_json_1_1(
                 value["field_index_names"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_aws_json_1_1(value: ListLogGroupsRequest) -> dict:
         import capo_cloudwatch_logs.types.tag_filters
 
         out["logGroupTags"] = (
-            capo_cloudwatch_logs.types.tag_filters.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.tag_filters._serialize_aws_json_1_1(
                 value["log_group_tags"]
             )
         )

@@ -21,13 +21,13 @@ class GetAccessControlEffectResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetAccessControlEffectResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetAccessControlEffectResponse:
     out: GetAccessControlEffectResponse = {}  # type: ignore[typeddict-item]
     if data.get("Effect") is not None:
         import capo_workmail.types.access_control_rule_effect
 
         out["effect"] = (
-            capo_workmail.types.access_control_rule_effect.deserialize_aws_json_1_1(
+            capo_workmail.types.access_control_rule_effect._deserialize_aws_json_1_1(
                 data["Effect"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetAccessControlEffectResponse:
         import capo_workmail.types.access_control_rule_name_list
 
         out["matched_rules"] = (
-            capo_workmail.types.access_control_rule_name_list.deserialize_aws_json_1_1(
+            capo_workmail.types.access_control_rule_name_list._deserialize_aws_json_1_1(
                 data["MatchedRules"]
             )
         )

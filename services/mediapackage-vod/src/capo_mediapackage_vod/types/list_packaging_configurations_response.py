@@ -19,7 +19,7 @@ class ListPackagingConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPackagingConfigurationsResponse:
+def _deserialize_json(data: dict) -> ListPackagingConfigurationsResponse:
     out: ListPackagingConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListPackagingConfigurationsResponse:
         import capo_mediapackage_vod.types.__list_of_packaging_configuration
 
         out["packaging_configurations"] = (
-            capo_mediapackage_vod.types.__list_of_packaging_configuration.deserialize_json(
+            capo_mediapackage_vod.types.__list_of_packaging_configuration._deserialize_json(
                 data["packagingConfigurations"]
             )
         )

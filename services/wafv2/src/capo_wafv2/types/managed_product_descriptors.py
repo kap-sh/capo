@@ -11,7 +11,7 @@ ManagedProductDescriptors: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ManagedProductDescriptors:
+def _deserialize_aws_json_1_1(data: list) -> ManagedProductDescriptors:
     import capo_wafv2.types.managed_product_descriptor
 
     out: ManagedProductDescriptors = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ManagedProductDescriptors:
         if item is None:
             continue
         out.append(
-            capo_wafv2.types.managed_product_descriptor.deserialize_aws_json_1_1(item)
+            capo_wafv2.types.managed_product_descriptor._deserialize_aws_json_1_1(item)
         )
     return out

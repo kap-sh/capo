@@ -20,12 +20,12 @@ class TagResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagResourceRequest) -> dict:
+def _serialize_aws_json_1_1(value: TagResourceRequest) -> dict:
     out: dict = {}
     if "instance_arn" in value:
         out["InstanceArn"] = value["instance_arn"]
     out["ResourceArn"] = value["resource_arn"]
     import capo_sso_admin.types.tag_list
 
-    out["Tags"] = capo_sso_admin.types.tag_list.serialize_aws_json_1_1(value["tags"])
+    out["Tags"] = capo_sso_admin.types.tag_list._serialize_aws_json_1_1(value["tags"])
     return out

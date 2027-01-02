@@ -26,7 +26,7 @@ class SageMakerEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SageMakerEndpoint) -> dict:
+def _serialize_json(value: SageMakerEndpoint) -> dict:
     out: dict = {}
     out["initialInstanceCount"] = value["initial_instance_count"]
     out["instanceType"] = value["instance_type"]
@@ -36,11 +36,11 @@ def serialize_json(value: SageMakerEndpoint) -> dict:
     if "vpc" in value:
         import capo_bedrock.types.vpc_config
 
-        out["vpc"] = capo_bedrock.types.vpc_config.serialize_json(value["vpc"])
+        out["vpc"] = capo_bedrock.types.vpc_config._serialize_json(value["vpc"])
     return out
 
 
-def deserialize_json(data: dict) -> SageMakerEndpoint:
+def _deserialize_json(data: dict) -> SageMakerEndpoint:
     out: SageMakerEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("initialInstanceCount") is not None:
         out["initial_instance_count"] = data["initialInstanceCount"]
@@ -59,5 +59,5 @@ def deserialize_json(data: dict) -> SageMakerEndpoint:
     if data.get("vpc") is not None:
         import capo_bedrock.types.vpc_config
 
-        out["vpc"] = capo_bedrock.types.vpc_config.deserialize_json(data["vpc"])
+        out["vpc"] = capo_bedrock.types.vpc_config._deserialize_json(data["vpc"])
     return out

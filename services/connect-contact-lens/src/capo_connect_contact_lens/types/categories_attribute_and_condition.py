@@ -16,13 +16,13 @@ class CategoriesAttributeAndCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CategoriesAttributeAndCondition) -> dict:
+def _serialize_json(value: CategoriesAttributeAndCondition) -> dict:
     out: dict = {}
     if "tag_conditions" in value:
         import capo_connect_contact_lens.types.tag_and_condition_list
 
         out["TagConditions"] = (
-            capo_connect_contact_lens.types.tag_and_condition_list.serialize_json(
+            capo_connect_contact_lens.types.tag_and_condition_list._serialize_json(
                 value["tag_conditions"]
             )
         )

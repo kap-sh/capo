@@ -22,7 +22,7 @@ class DisableLoggingMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DisableLoggingMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -33,12 +33,12 @@ def serialize_query(
     if "log_destination_type" in value:
         import capo_redshift.types.log_destination_type
 
-        capo_redshift.types.log_destination_type.serialize_query(
+        capo_redshift.types.log_destination_type._serialize_query(
             value["log_destination_type"], pairs, f"{key_prefix}LogDestinationType"
         )
     if "log_exports" in value:
         import capo_redshift.types.log_type_list
 
-        capo_redshift.types.log_type_list.serialize_query(
+        capo_redshift.types.log_type_list._serialize_query(
             value["log_exports"], pairs, f"{key_prefix}LogExports"
         )

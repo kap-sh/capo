@@ -28,17 +28,17 @@ class StartContactConversationalAnalyticsJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartContactConversationalAnalyticsJobRequest) -> dict:
+def _serialize_json(value: StartContactConversationalAnalyticsJobRequest) -> dict:
     out: dict = {}
     import capo_connect.types.analytics_modes
 
-    out["AnalyticsModes"] = capo_connect.types.analytics_modes.serialize_json(
+    out["AnalyticsModes"] = capo_connect.types.analytics_modes._serialize_json(
         value["analytics_modes"]
     )
     import capo_connect.types.analytics_configuration
 
     out["AnalyticsConfiguration"] = (
-        capo_connect.types.analytics_configuration.serialize_json(
+        capo_connect.types.analytics_configuration._serialize_json(
             value["analytics_configuration"]
         )
     )

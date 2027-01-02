@@ -38,7 +38,7 @@ class GetAppRevenueSummaryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAppRevenueSummaryResponse:
+def _deserialize_json(data: dict) -> GetAppRevenueSummaryResponse:
     out: GetAppRevenueSummaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:
         out["app_id"] = data["appId"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> GetAppRevenueSummaryResponse:
     if data.get("currency") is not None:
         import capo_appmonetization.types.currency
 
-        out["currency"] = capo_appmonetization.types.currency.deserialize_json(
+        out["currency"] = capo_appmonetization.types.currency._deserialize_json(
             data["currency"]
         )
     else:
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> GetAppRevenueSummaryResponse:
         import capo_appmonetization.types.revenue_summary_dimension
 
         out["group_by"] = (
-            capo_appmonetization.types.revenue_summary_dimension.deserialize_json(
+            capo_appmonetization.types.revenue_summary_dimension._deserialize_json(
                 data["groupBy"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> GetAppRevenueSummaryResponse:
     if data.get("groups") is not None:
         import capo_appmonetization.types.revenue_group_list
 
-        out["groups"] = capo_appmonetization.types.revenue_group_list.deserialize_json(
+        out["groups"] = capo_appmonetization.types.revenue_group_list._deserialize_json(
             data["groups"]
         )
     else:
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> GetAppRevenueSummaryResponse:
     if data.get("updatedAt") is not None:
         import capo_appmonetization.types.timestamp
 
-        out["updated_at"] = capo_appmonetization.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_appmonetization.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:

@@ -24,7 +24,7 @@ class GetApplicationRevisionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetApplicationRevisionOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetApplicationRevisionOutput:
     out: GetApplicationRevisionOutput = {}  # type: ignore[typeddict-item]
     if data.get("applicationName") is not None:
         out["application_name"] = data["applicationName"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetApplicationRevisionOutput:
         import capo_codedeploy.types.revision_location
 
         out["revision"] = (
-            capo_codedeploy.types.revision_location.deserialize_aws_json_1_1(
+            capo_codedeploy.types.revision_location._deserialize_aws_json_1_1(
                 data["revision"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetApplicationRevisionOutput:
         import capo_codedeploy.types.generic_revision_info
 
         out["revision_info"] = (
-            capo_codedeploy.types.generic_revision_info.deserialize_aws_json_1_1(
+            capo_codedeploy.types.generic_revision_info._deserialize_aws_json_1_1(
                 data["revisionInfo"]
             )
         )
@@ -48,21 +48,21 @@ def deserialize_aws_json_1_1(data: dict) -> GetApplicationRevisionOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetApplicationRevisionOutput:
+def _deserialize_cbor(data: dict) -> GetApplicationRevisionOutput:
     out: GetApplicationRevisionOutput = {}  # type: ignore[typeddict-item]
     if data.get("applicationName") is not None:
         out["application_name"] = data["applicationName"]
     if data.get("revision") is not None:
         import capo_codedeploy.types.revision_location
 
-        out["revision"] = capo_codedeploy.types.revision_location.deserialize_cbor(
+        out["revision"] = capo_codedeploy.types.revision_location._deserialize_cbor(
             data["revision"]
         )
     if data.get("revisionInfo") is not None:
         import capo_codedeploy.types.generic_revision_info
 
         out["revision_info"] = (
-            capo_codedeploy.types.generic_revision_info.deserialize_cbor(
+            capo_codedeploy.types.generic_revision_info._deserialize_cbor(
                 data["revisionInfo"]
             )
         )

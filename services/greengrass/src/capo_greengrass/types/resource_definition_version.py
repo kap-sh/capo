@@ -14,23 +14,23 @@ class ResourceDefinitionVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceDefinitionVersion) -> dict:
+def _serialize_json(value: ResourceDefinitionVersion) -> dict:
     out: dict = {}
     if "resources" in value:
         import capo_greengrass.types.__list_of_resource
 
-        out["Resources"] = capo_greengrass.types.__list_of_resource.serialize_json(
+        out["Resources"] = capo_greengrass.types.__list_of_resource._serialize_json(
             value["resources"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ResourceDefinitionVersion:
+def _deserialize_json(data: dict) -> ResourceDefinitionVersion:
     out: ResourceDefinitionVersion = {}  # type: ignore[typeddict-item]
     if data.get("Resources") is not None:
         import capo_greengrass.types.__list_of_resource
 
-        out["resources"] = capo_greengrass.types.__list_of_resource.deserialize_json(
+        out["resources"] = capo_greengrass.types.__list_of_resource._deserialize_json(
             data["Resources"]
         )
     return out

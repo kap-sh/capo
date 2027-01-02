@@ -11,21 +11,21 @@ VideoConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoConfigurations) -> list:
+def _serialize_json(value: VideoConfigurations) -> list:
     import capo_bedrock_agent.types.video_configuration
 
     out: list = []
     for item in value:
-        out.append(capo_bedrock_agent.types.video_configuration.serialize_json(item))
+        out.append(capo_bedrock_agent.types.video_configuration._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> VideoConfigurations:
+def _deserialize_json(data: list) -> VideoConfigurations:
     import capo_bedrock_agent.types.video_configuration
 
     out: VideoConfigurations = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock_agent.types.video_configuration.deserialize_json(item))
+        out.append(capo_bedrock_agent.types.video_configuration._deserialize_json(item))
     return out

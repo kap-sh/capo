@@ -15,13 +15,13 @@ class ModifyDBSubnetGroupResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ModifyDBSubnetGroupResult:
+def _deserialize_query(el: Element) -> ModifyDBSubnetGroupResult:
     out: ModifyDBSubnetGroupResult = {}  # type: ignore[typeddict-item]
     child_db_subnet_group = el.find("DBSubnetGroup")
     if child_db_subnet_group is not None:
         import capo_neptune.types.db_subnet_group
 
-        out["db_subnet_group"] = capo_neptune.types.db_subnet_group.deserialize_query(
+        out["db_subnet_group"] = capo_neptune.types.db_subnet_group._deserialize_query(
             child_db_subnet_group
         )
     return out

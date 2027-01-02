@@ -26,14 +26,14 @@ class GetConnectionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetConnectionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetConnectionsRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
     if "filter" in value:
         import capo_glue.types.get_connections_filter
 
-        out["Filter"] = capo_glue.types.get_connections_filter.serialize_aws_json_1_1(
+        out["Filter"] = capo_glue.types.get_connections_filter._serialize_aws_json_1_1(
             value["filter"]
         )
     if "hide_password" in value:

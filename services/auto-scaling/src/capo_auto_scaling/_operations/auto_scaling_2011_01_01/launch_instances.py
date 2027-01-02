@@ -42,15 +42,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "IdempotentCallInProgress":
-            raise capo_auto_scaling.errors.idempotent_call_in_progress_fault.IdempotentCallInProgressFault.from_query(
+            raise capo_auto_scaling.errors.idempotent_call_in_progress_fault.IdempotentCallInProgressFault._from_query(
                 error_el, message, response=response
             )
         case "IdempotentParameterMismatch":
-            raise capo_auto_scaling.errors.idempotent_parameter_mismatch_error.IdempotentParameterMismatchError.from_query(
+            raise capo_auto_scaling.errors.idempotent_parameter_mismatch_error.IdempotentParameterMismatchError._from_query(
                 error_el, message, response=response
             )
         case "ResourceContention":
-            raise capo_auto_scaling.errors.resource_contention_fault.ResourceContentionFault.from_query(
+            raise capo_auto_scaling.errors.resource_contention_fault.ResourceContentionFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -63,7 +63,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("LaunchInstancesResult")
     out: capo_auto_scaling.types.launch_instances_result.LaunchInstancesResult = (
-        capo_auto_scaling.types.launch_instances_result.deserialize_query(
+        capo_auto_scaling.types.launch_instances_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -76,7 +76,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("LaunchInstancesResult")
     out: capo_auto_scaling.types.launch_instances_result.LaunchInstancesResult = (
-        capo_auto_scaling.types.launch_instances_result.deserialize_query(
+        capo_auto_scaling.types.launch_instances_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -129,7 +129,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "LaunchInstances"))
     pairs.append(("Version", "2011-01-01"))
-    capo_auto_scaling.types.launch_instances_request.serialize_query(input_, pairs, "")
+    capo_auto_scaling.types.launch_instances_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

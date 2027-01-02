@@ -30,14 +30,14 @@ class ListReviewPolicyResultsForHITRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListReviewPolicyResultsForHITRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListReviewPolicyResultsForHITRequest) -> dict:
     out: dict = {}
     out["HITId"] = value["hit_id"]
     if "policy_levels" in value:
         import capo_mturk.types.review_policy_level_list
 
         out["PolicyLevels"] = (
-            capo_mturk.types.review_policy_level_list.serialize_aws_json_1_1(
+            capo_mturk.types.review_policy_level_list._serialize_aws_json_1_1(
                 value["policy_levels"]
             )
         )

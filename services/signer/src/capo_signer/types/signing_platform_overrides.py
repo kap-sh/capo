@@ -19,39 +19,39 @@ class SigningPlatformOverrides(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SigningPlatformOverrides) -> dict:
+def _serialize_json(value: SigningPlatformOverrides) -> dict:
     out: dict = {}
     if "signing_configuration" in value:
         import capo_signer.types.signing_configuration_overrides
 
         out["signingConfiguration"] = (
-            capo_signer.types.signing_configuration_overrides.serialize_json(
+            capo_signer.types.signing_configuration_overrides._serialize_json(
                 value["signing_configuration"]
             )
         )
     if "signing_image_format" in value:
         import capo_signer.types.image_format
 
-        out["signingImageFormat"] = capo_signer.types.image_format.serialize_json(
+        out["signingImageFormat"] = capo_signer.types.image_format._serialize_json(
             value["signing_image_format"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SigningPlatformOverrides:
+def _deserialize_json(data: dict) -> SigningPlatformOverrides:
     out: SigningPlatformOverrides = {}  # type: ignore[typeddict-item]
     if data.get("signingConfiguration") is not None:
         import capo_signer.types.signing_configuration_overrides
 
         out["signing_configuration"] = (
-            capo_signer.types.signing_configuration_overrides.deserialize_json(
+            capo_signer.types.signing_configuration_overrides._deserialize_json(
                 data["signingConfiguration"]
             )
         )
     if data.get("signingImageFormat") is not None:
         import capo_signer.types.image_format
 
-        out["signing_image_format"] = capo_signer.types.image_format.deserialize_json(
+        out["signing_image_format"] = capo_signer.types.image_format._deserialize_json(
             data["signingImageFormat"]
         )
     return out

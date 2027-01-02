@@ -31,6 +31,6 @@ class ListExperimentDefinitionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListExperimentDefinitionsRequest) -> dict:
+def _serialize_json(value: ListExperimentDefinitionsRequest) -> dict:
     out: dict = {}
     return out

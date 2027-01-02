@@ -71,7 +71,7 @@ class TablePolicyResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTablePolicy")
         )
         input_: capo_s3tables.types.delete_table_policy_request.DeleteTablePolicyRequest = {
@@ -127,7 +127,7 @@ class TablePolicyResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTablePolicy")
         )
         input_: capo_s3tables.types.get_table_policy_request.GetTablePolicyRequest = {
@@ -183,7 +183,7 @@ class TablePolicyResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutTablePolicy")
         )
         input_: capo_s3tables.types.put_table_policy_request.PutTablePolicyRequest = {
@@ -244,7 +244,7 @@ class AsyncTablePolicyResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTablePolicy")
         )
         input_: capo_s3tables.types.delete_table_policy_request.DeleteTablePolicyRequest = {
@@ -301,7 +301,7 @@ class AsyncTablePolicyResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTablePolicy")
         )
         input_: capo_s3tables.types.get_table_policy_request.GetTablePolicyRequest = {
@@ -358,7 +358,7 @@ class AsyncTablePolicyResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutTablePolicy")
         )
         input_: capo_s3tables.types.put_table_policy_request.PutTablePolicyRequest = {

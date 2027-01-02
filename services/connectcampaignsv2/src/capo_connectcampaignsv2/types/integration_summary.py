@@ -38,12 +38,12 @@ IntegrationSummary: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntegrationSummary:
+def _deserialize_json(data: dict) -> IntegrationSummary:
     if data.get("customerProfiles") is not None:
         import capo_connectcampaignsv2.types.customer_profiles_integration_summary
 
         return {
-            "customerProfiles": capo_connectcampaignsv2.types.customer_profiles_integration_summary.deserialize_json(
+            "customerProfiles": capo_connectcampaignsv2.types.customer_profiles_integration_summary._deserialize_json(
                 data["customerProfiles"]
             )
         }
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> IntegrationSummary:
         import capo_connectcampaignsv2.types.q_connect_integration_summary
 
         return {
-            "qConnect": capo_connectcampaignsv2.types.q_connect_integration_summary.deserialize_json(
+            "qConnect": capo_connectcampaignsv2.types.q_connect_integration_summary._deserialize_json(
                 data["qConnect"]
             )
         }
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> IntegrationSummary:
         import capo_connectcampaignsv2.types.lambda_integration_summary
 
         return {
-            "lambda": capo_connectcampaignsv2.types.lambda_integration_summary.deserialize_json(
+            "lambda": capo_connectcampaignsv2.types.lambda_integration_summary._deserialize_json(
                 data["lambda"]
             )
         }

@@ -31,13 +31,13 @@ class OnDeviceServiceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OnDeviceServiceConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: OnDeviceServiceConfiguration) -> dict:
     out: dict = {}
     if "nfs_on_device_service" in value:
         import capo_snowball.types.nfs_on_device_service_configuration
 
         out["NFSOnDeviceService"] = (
-            capo_snowball.types.nfs_on_device_service_configuration.serialize_aws_json_1_1(
+            capo_snowball.types.nfs_on_device_service_configuration._serialize_aws_json_1_1(
                 value["nfs_on_device_service"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: OnDeviceServiceConfiguration) -> dict:
         import capo_snowball.types.tgw_on_device_service_configuration
 
         out["TGWOnDeviceService"] = (
-            capo_snowball.types.tgw_on_device_service_configuration.serialize_aws_json_1_1(
+            capo_snowball.types.tgw_on_device_service_configuration._serialize_aws_json_1_1(
                 value["tgw_on_device_service"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: OnDeviceServiceConfiguration) -> dict:
         import capo_snowball.types.eks_on_device_service_configuration
 
         out["EKSOnDeviceService"] = (
-            capo_snowball.types.eks_on_device_service_configuration.serialize_aws_json_1_1(
+            capo_snowball.types.eks_on_device_service_configuration._serialize_aws_json_1_1(
                 value["eks_on_device_service"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_aws_json_1_1(value: OnDeviceServiceConfiguration) -> dict:
         import capo_snowball.types.s3_on_device_service_configuration
 
         out["S3OnDeviceService"] = (
-            capo_snowball.types.s3_on_device_service_configuration.serialize_aws_json_1_1(
+            capo_snowball.types.s3_on_device_service_configuration._serialize_aws_json_1_1(
                 value["s3_on_device_service"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OnDeviceServiceConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> OnDeviceServiceConfiguration:
     out: OnDeviceServiceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("NFSOnDeviceService") is not None:
         import capo_snowball.types.nfs_on_device_service_configuration
 
         out["nfs_on_device_service"] = (
-            capo_snowball.types.nfs_on_device_service_configuration.deserialize_aws_json_1_1(
+            capo_snowball.types.nfs_on_device_service_configuration._deserialize_aws_json_1_1(
                 data["NFSOnDeviceService"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> OnDeviceServiceConfiguration:
         import capo_snowball.types.tgw_on_device_service_configuration
 
         out["tgw_on_device_service"] = (
-            capo_snowball.types.tgw_on_device_service_configuration.deserialize_aws_json_1_1(
+            capo_snowball.types.tgw_on_device_service_configuration._deserialize_aws_json_1_1(
                 data["TGWOnDeviceService"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> OnDeviceServiceConfiguration:
         import capo_snowball.types.eks_on_device_service_configuration
 
         out["eks_on_device_service"] = (
-            capo_snowball.types.eks_on_device_service_configuration.deserialize_aws_json_1_1(
+            capo_snowball.types.eks_on_device_service_configuration._deserialize_aws_json_1_1(
                 data["EKSOnDeviceService"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> OnDeviceServiceConfiguration:
         import capo_snowball.types.s3_on_device_service_configuration
 
         out["s3_on_device_service"] = (
-            capo_snowball.types.s3_on_device_service_configuration.deserialize_aws_json_1_1(
+            capo_snowball.types.s3_on_device_service_configuration._deserialize_aws_json_1_1(
                 data["S3OnDeviceService"]
             )
         )
@@ -106,13 +106,13 @@ def deserialize_aws_json_1_1(data: dict) -> OnDeviceServiceConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OnDeviceServiceConfiguration) -> dict:
+def _serialize_cbor(value: OnDeviceServiceConfiguration) -> dict:
     out: dict = {}
     if "nfs_on_device_service" in value:
         import capo_snowball.types.nfs_on_device_service_configuration
 
         out["NFSOnDeviceService"] = (
-            capo_snowball.types.nfs_on_device_service_configuration.serialize_cbor(
+            capo_snowball.types.nfs_on_device_service_configuration._serialize_cbor(
                 value["nfs_on_device_service"]
             )
         )
@@ -120,7 +120,7 @@ def serialize_cbor(value: OnDeviceServiceConfiguration) -> dict:
         import capo_snowball.types.tgw_on_device_service_configuration
 
         out["TGWOnDeviceService"] = (
-            capo_snowball.types.tgw_on_device_service_configuration.serialize_cbor(
+            capo_snowball.types.tgw_on_device_service_configuration._serialize_cbor(
                 value["tgw_on_device_service"]
             )
         )
@@ -128,7 +128,7 @@ def serialize_cbor(value: OnDeviceServiceConfiguration) -> dict:
         import capo_snowball.types.eks_on_device_service_configuration
 
         out["EKSOnDeviceService"] = (
-            capo_snowball.types.eks_on_device_service_configuration.serialize_cbor(
+            capo_snowball.types.eks_on_device_service_configuration._serialize_cbor(
                 value["eks_on_device_service"]
             )
         )
@@ -136,20 +136,20 @@ def serialize_cbor(value: OnDeviceServiceConfiguration) -> dict:
         import capo_snowball.types.s3_on_device_service_configuration
 
         out["S3OnDeviceService"] = (
-            capo_snowball.types.s3_on_device_service_configuration.serialize_cbor(
+            capo_snowball.types.s3_on_device_service_configuration._serialize_cbor(
                 value["s3_on_device_service"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> OnDeviceServiceConfiguration:
+def _deserialize_cbor(data: dict) -> OnDeviceServiceConfiguration:
     out: OnDeviceServiceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("NFSOnDeviceService") is not None:
         import capo_snowball.types.nfs_on_device_service_configuration
 
         out["nfs_on_device_service"] = (
-            capo_snowball.types.nfs_on_device_service_configuration.deserialize_cbor(
+            capo_snowball.types.nfs_on_device_service_configuration._deserialize_cbor(
                 data["NFSOnDeviceService"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_cbor(data: dict) -> OnDeviceServiceConfiguration:
         import capo_snowball.types.tgw_on_device_service_configuration
 
         out["tgw_on_device_service"] = (
-            capo_snowball.types.tgw_on_device_service_configuration.deserialize_cbor(
+            capo_snowball.types.tgw_on_device_service_configuration._deserialize_cbor(
                 data["TGWOnDeviceService"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_cbor(data: dict) -> OnDeviceServiceConfiguration:
         import capo_snowball.types.eks_on_device_service_configuration
 
         out["eks_on_device_service"] = (
-            capo_snowball.types.eks_on_device_service_configuration.deserialize_cbor(
+            capo_snowball.types.eks_on_device_service_configuration._deserialize_cbor(
                 data["EKSOnDeviceService"]
             )
         )
@@ -173,7 +173,7 @@ def deserialize_cbor(data: dict) -> OnDeviceServiceConfiguration:
         import capo_snowball.types.s3_on_device_service_configuration
 
         out["s3_on_device_service"] = (
-            capo_snowball.types.s3_on_device_service_configuration.deserialize_cbor(
+            capo_snowball.types.s3_on_device_service_configuration._deserialize_cbor(
                 data["S3OnDeviceService"]
             )
         )

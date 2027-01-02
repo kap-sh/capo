@@ -11,13 +11,13 @@ HttpHeaderList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HttpHeaderList) -> list:
+def _serialize_aws_json_1_1(value: HttpHeaderList) -> list:
     import capo_cognito_identity_provider.types.http_header
 
     out: list = []
     for item in value:
         out.append(
-            capo_cognito_identity_provider.types.http_header.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.http_header._serialize_aws_json_1_1(
                 item
             )
         )

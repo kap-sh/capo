@@ -19,13 +19,13 @@ class ListPolicyGenerationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPolicyGenerationsResponse:
+def _deserialize_json(data: dict) -> ListPolicyGenerationsResponse:
     out: ListPolicyGenerationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("policyGenerations") is not None:
         import capo_accessanalyzer.types.policy_generation_list
 
         out["policy_generations"] = (
-            capo_accessanalyzer.types.policy_generation_list.deserialize_json(
+            capo_accessanalyzer.types.policy_generation_list._deserialize_json(
                 data["policyGenerations"]
             )
         )

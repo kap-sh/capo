@@ -21,13 +21,13 @@ class EnvironmentDeploymentDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentDeploymentDetails) -> dict:
+def _serialize_json(value: EnvironmentDeploymentDetails) -> dict:
     out: dict = {}
     if "overall_deployment_status" in value:
         import capo_datazone.types.overall_deployment_status
 
         out["overallDeploymentStatus"] = (
-            capo_datazone.types.overall_deployment_status.serialize_json(
+            capo_datazone.types.overall_deployment_status._serialize_json(
                 value["overall_deployment_status"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: EnvironmentDeploymentDetails) -> dict:
         import capo_datazone.types.environment_failure_reasons
 
         out["environmentFailureReasons"] = (
-            capo_datazone.types.environment_failure_reasons.serialize_json(
+            capo_datazone.types.environment_failure_reasons._serialize_json(
                 value["environment_failure_reasons"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EnvironmentDeploymentDetails:
+def _deserialize_json(data: dict) -> EnvironmentDeploymentDetails:
     out: EnvironmentDeploymentDetails = {}  # type: ignore[typeddict-item]
     if data.get("overallDeploymentStatus") is not None:
         import capo_datazone.types.overall_deployment_status
 
         out["overall_deployment_status"] = (
-            capo_datazone.types.overall_deployment_status.deserialize_json(
+            capo_datazone.types.overall_deployment_status._deserialize_json(
                 data["overallDeploymentStatus"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> EnvironmentDeploymentDetails:
         import capo_datazone.types.environment_failure_reasons
 
         out["environment_failure_reasons"] = (
-            capo_datazone.types.environment_failure_reasons.deserialize_json(
+            capo_datazone.types.environment_failure_reasons._deserialize_json(
                 data["environmentFailureReasons"]
             )
         )

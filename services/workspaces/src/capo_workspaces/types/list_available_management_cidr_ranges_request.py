@@ -22,7 +22,7 @@ class ListAvailableManagementCidrRangesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAvailableManagementCidrRangesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListAvailableManagementCidrRangesRequest) -> dict:
     out: dict = {}
     out["ManagementCidrRangeConstraint"] = value["management_cidr_range_constraint"]
     if "max_results" in value:
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: ListAvailableManagementCidrRangesRequest) -> d
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAvailableManagementCidrRangesRequest) -> dict:
+def _serialize_cbor(value: ListAvailableManagementCidrRangesRequest) -> dict:
     out: dict = {}
     out["ManagementCidrRangeConstraint"] = value["management_cidr_range_constraint"]
     if "max_results" in value:

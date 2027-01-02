@@ -25,12 +25,12 @@ class OptionStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OptionStatus:
+def _deserialize_json(data: dict) -> OptionStatus:
     out: OptionStatus = {}  # type: ignore[typeddict-item]
     if data.get("CreationDate") is not None:
         import capo_opensearch.types.update_timestamp
 
-        out["creation_date"] = capo_opensearch.types.update_timestamp.deserialize_json(
+        out["creation_date"] = capo_opensearch.types.update_timestamp._deserialize_json(
             data["CreationDate"]
         )
     else:
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> OptionStatus:
     if data.get("UpdateDate") is not None:
         import capo_opensearch.types.update_timestamp
 
-        out["update_date"] = capo_opensearch.types.update_timestamp.deserialize_json(
+        out["update_date"] = capo_opensearch.types.update_timestamp._deserialize_json(
             data["UpdateDate"]
         )
     else:
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> OptionStatus:
     if data.get("State") is not None:
         import capo_opensearch.types.option_state
 
-        out["state"] = capo_opensearch.types.option_state.deserialize_json(
+        out["state"] = capo_opensearch.types.option_state._deserialize_json(
             data["State"]
         )
     else:

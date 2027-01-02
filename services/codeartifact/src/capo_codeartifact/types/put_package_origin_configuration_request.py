@@ -34,12 +34,12 @@ class PutPackageOriginConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutPackageOriginConfigurationRequest) -> dict:
+def _serialize_json(value: PutPackageOriginConfigurationRequest) -> dict:
     out: dict = {}
     import capo_codeartifact.types.package_origin_restrictions
 
     out["restrictions"] = (
-        capo_codeartifact.types.package_origin_restrictions.serialize_json(
+        capo_codeartifact.types.package_origin_restrictions._serialize_json(
             value["restrictions"]
         )
     )

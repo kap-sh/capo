@@ -274,7 +274,7 @@ class AsyncObservabilityAdminClient:
         # resources
         self.telemetry_pipeline_resource = AsyncTelemetryPipelineResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncObservabilityAdminClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -353,7 +353,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateCentralizationRuleForOrganization"),
         )
@@ -426,12 +426,12 @@ class AsyncObservabilityAdminClient:
             import capo_observabilityadmin.types.create_connector_input
 
             return (
-                capo_observabilityadmin.types.create_connector_input.redact_sensitive(
+                capo_observabilityadmin.types.create_connector_input._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateConnector", redact_input=_redact_input),
         )
@@ -492,7 +492,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDatasetIntegration")
         )
         input_: capo_observabilityadmin.types.create_dataset_integration_input.CreateDatasetIntegrationInput = {
@@ -551,7 +551,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateS3TableIntegration")
         )
         input_: capo_observabilityadmin.types.create_s3_table_integration_input.CreateS3TableIntegrationInput = {
@@ -611,7 +611,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTelemetryRule")
         )
         input_: capo_observabilityadmin.types.create_telemetry_rule_input.CreateTelemetryRuleInput = {
@@ -671,7 +671,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTelemetryRuleForOrganization")
         )
         input_: capo_observabilityadmin.types.create_telemetry_rule_for_organization_input.CreateTelemetryRuleForOrganizationInput = {
@@ -722,7 +722,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteCentralizationRuleForOrganization"),
         )
@@ -774,7 +774,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnector")
         )
         input_: capo_observabilityadmin.types.delete_connector_input.DeleteConnectorInput = {
@@ -822,7 +822,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDatasetIntegration")
         )
         input_: capo_observabilityadmin.types.delete_dataset_integration_input.DeleteDatasetIntegrationInput = {
@@ -871,7 +871,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteS3TableIntegration")
         )
         input_: capo_observabilityadmin.types.delete_s3_table_integration_input.DeleteS3TableIntegrationInput = {
@@ -919,7 +919,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTelemetryRule")
         )
         input_: capo_observabilityadmin.types.delete_telemetry_rule_input.DeleteTelemetryRuleInput = {
@@ -967,7 +967,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTelemetryRuleForOrganization")
         )
         input_: capo_observabilityadmin.types.delete_telemetry_rule_for_organization_input.DeleteTelemetryRuleForOrganizationInput = {
@@ -1017,7 +1017,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCentralizationRuleForOrganization")
         )
         input_: capo_observabilityadmin.types.get_centralization_rule_for_organization_input.GetCentralizationRuleForOrganizationInput = {
@@ -1067,7 +1067,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnector")
         )
         input_: capo_observabilityadmin.types.get_connector_input.GetConnectorInput = {
@@ -1117,7 +1117,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnectorTelemetryManifest")
         )
         input_: capo_observabilityadmin.types.get_connector_telemetry_manifest_input.GetConnectorTelemetryManifestInput = {
@@ -1171,7 +1171,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnectorTelemetrySetup")
         )
         input_: capo_observabilityadmin.types.get_connector_telemetry_setup_input.GetConnectorTelemetrySetupInput = {
@@ -1223,7 +1223,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDatasetIntegration")
         )
         input_: capo_observabilityadmin.types.get_dataset_integration_input.GetDatasetIntegrationInput = {
@@ -1273,7 +1273,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetS3TableIntegration")
         )
         input_: capo_observabilityadmin.types.get_s3_table_integration_input.GetS3TableIntegrationInput = {
@@ -1316,7 +1316,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTelemetryEnrichmentStatus")
         )
 
@@ -1355,7 +1355,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTelemetryEvaluationStatus")
         )
 
@@ -1395,7 +1395,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetTelemetryEvaluationStatusForOrganization"),
         )
@@ -1445,7 +1445,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTelemetryRule")
         )
         input_: capo_observabilityadmin.types.get_telemetry_rule_input.GetTelemetryRuleInput = {
@@ -1495,7 +1495,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTelemetryRuleForOrganization")
         )
         input_: capo_observabilityadmin.types.get_telemetry_rule_for_organization_input.GetTelemetryRuleForOrganizationInput = {
@@ -1545,7 +1545,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetThirdPartyTelemetryEnrichment")
         )
         input_: capo_observabilityadmin.types.get_third_party_telemetry_enrichment_input.GetThirdPartyTelemetryEnrichmentInput = {
@@ -1604,7 +1604,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCentralizationRulesForOrganization")
         )
         input_: capo_observabilityadmin.types.list_centralization_rules_for_organization_input.ListCentralizationRulesForOrganizationInput = {}
@@ -1700,8 +1700,10 @@ class AsyncObservabilityAdminClient:
         ) -> dict[str, Any]:
             import capo_observabilityadmin.types.list_connectors_input
 
-            return capo_observabilityadmin.types.list_connectors_input.redact_sensitive(
-                input_
+            return (
+                capo_observabilityadmin.types.list_connectors_input._redact_sensitive(
+                    input_
+                )
             )
 
         def _redact_output(
@@ -1710,12 +1712,12 @@ class AsyncObservabilityAdminClient:
             import capo_observabilityadmin.types.list_connectors_output
 
             return (
-                capo_observabilityadmin.types.list_connectors_output.redact_sensitive(
+                capo_observabilityadmin.types.list_connectors_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListConnectors",
@@ -1803,7 +1805,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDatasetIntegrations")
         )
         input_: capo_observabilityadmin.types.list_dataset_integrations_input.ListDatasetIntegrationsInput = {}
@@ -1896,7 +1898,7 @@ class AsyncObservabilityAdminClient:
         ) -> dict[str, Any]:
             import capo_observabilityadmin.types.list_resources_by_connector_input
 
-            return capo_observabilityadmin.types.list_resources_by_connector_input.redact_sensitive(
+            return capo_observabilityadmin.types.list_resources_by_connector_input._redact_sensitive(
                 input_
             )
 
@@ -1905,11 +1907,11 @@ class AsyncObservabilityAdminClient:
         ) -> dict[str, Any]:
             import capo_observabilityadmin.types.list_resources_by_connector_output
 
-            return capo_observabilityadmin.types.list_resources_by_connector_output.redact_sensitive(
+            return capo_observabilityadmin.types.list_resources_by_connector_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListResourcesByConnector",
@@ -1990,7 +1992,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceTelemetry")
         )
         input_: capo_observabilityadmin.types.list_resource_telemetry_input.ListResourceTelemetryInput = {}
@@ -2117,7 +2119,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceTelemetryForOrganization")
         )
         input_: capo_observabilityadmin.types.list_resource_telemetry_for_organization_input.ListResourceTelemetryForOrganizationInput = {}
@@ -2230,7 +2232,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListS3TableIntegrations")
         )
         input_: capo_observabilityadmin.types.list_s3_table_integrations_input.ListS3TableIntegrationsInput = {}
@@ -2308,7 +2310,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_observabilityadmin.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -2365,7 +2367,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTelemetryRules")
         )
         input_: capo_observabilityadmin.types.list_telemetry_rules_input.ListTelemetryRulesInput = {}
@@ -2462,7 +2464,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTelemetryRulesForOrganization")
         )
         input_: capo_observabilityadmin.types.list_telemetry_rules_for_organization_input.ListTelemetryRulesForOrganizationInput = {}
@@ -2569,7 +2571,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListThirdPartyTelemetryEnrichments")
         )
         input_: capo_observabilityadmin.types.list_third_party_telemetry_enrichments_input.ListThirdPartyTelemetryEnrichmentsInput = {}
@@ -2673,11 +2675,11 @@ class AsyncObservabilityAdminClient:
         ) -> dict[str, Any]:
             import capo_observabilityadmin.types.put_connector_telemetry_manifest_input
 
-            return capo_observabilityadmin.types.put_connector_telemetry_manifest_input.redact_sensitive(
+            return capo_observabilityadmin.types.put_connector_telemetry_manifest_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PutConnectorTelemetryManifest", redact_input=_redact_input
@@ -2728,7 +2730,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartTelemetryEnrichment")
         )
 
@@ -2776,7 +2778,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartTelemetryEvaluation")
         )
         input_: capo_observabilityadmin.types.start_telemetry_evaluation_input.StartTelemetryEvaluationInput = {}
@@ -2829,7 +2831,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartTelemetryEvaluationForOrganization"),
         )
@@ -2889,7 +2891,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartThirdPartyTelemetryEnrichment")
         )
         input_: capo_observabilityadmin.types.start_third_party_telemetry_enrichment_input.StartThirdPartyTelemetryEnrichmentInput = {
@@ -2935,7 +2937,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopTelemetryEnrichment")
         )
 
@@ -2973,7 +2975,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopTelemetryEvaluation")
         )
 
@@ -3011,7 +3013,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopTelemetryEvaluationForOrganization")
         )
 
@@ -3059,7 +3061,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopThirdPartyTelemetryEnrichment")
         )
         input_: capo_observabilityadmin.types.stop_third_party_telemetry_enrichment_input.StopThirdPartyTelemetryEnrichmentInput = {
@@ -3110,7 +3112,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_observabilityadmin.types.tag_resource_input.TagResourceInput = {
@@ -3166,7 +3168,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TestTelemetryPipeline")
         )
         input_: capo_observabilityadmin.types.test_telemetry_pipeline_input.TestTelemetryPipelineInput = {
@@ -3219,7 +3221,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_observabilityadmin.types.untag_resource_input.UntagResourceInput = {
@@ -3273,7 +3275,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateCentralizationRuleForOrganization"),
         )
@@ -3327,7 +3329,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDatasetIntegration")
         )
         input_: capo_observabilityadmin.types.update_dataset_integration_input.UpdateDatasetIntegrationInput = {
@@ -3382,7 +3384,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTelemetryRule")
         )
         input_: capo_observabilityadmin.types.update_telemetry_rule_input.UpdateTelemetryRuleInput = {
@@ -3436,7 +3438,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTelemetryRuleForOrganization")
         )
         input_: capo_observabilityadmin.types.update_telemetry_rule_for_organization_input.UpdateTelemetryRuleForOrganizationInput = {
@@ -3486,7 +3488,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ValidateTelemetryPipelineConfiguration")
         )
         input_: capo_observabilityadmin.types.validate_telemetry_pipeline_configuration_input.ValidateTelemetryPipelineConfigurationInput = {
@@ -3543,7 +3545,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTelemetryPipeline")
         )
         input_: capo_observabilityadmin.types.create_telemetry_pipeline_input.CreateTelemetryPipelineInput = {
@@ -3596,7 +3598,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTelemetryPipeline")
         )
         input_: capo_observabilityadmin.types.get_telemetry_pipeline_input.GetTelemetryPipelineInput = {
@@ -3648,7 +3650,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTelemetryPipeline")
         )
         input_: capo_observabilityadmin.types.update_telemetry_pipeline_input.UpdateTelemetryPipelineInput = {
@@ -3700,7 +3702,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTelemetryPipeline")
         )
         input_: capo_observabilityadmin.types.delete_telemetry_pipeline_input.DeleteTelemetryPipelineInput = {
@@ -3755,7 +3757,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTelemetryPipelines")
         )
         input_: capo_observabilityadmin.types.list_telemetry_pipelines_input.ListTelemetryPipelinesInput = {}
@@ -3834,7 +3836,7 @@ class AsyncObservabilityAdminClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartTelemetryPipelineRefresh")
         )
         input_: capo_observabilityadmin.types.start_telemetry_pipeline_refresh_input.StartTelemetryPipelineRefreshInput = {

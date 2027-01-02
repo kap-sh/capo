@@ -32,26 +32,26 @@ class ImportAs2805KeyCryptogram(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ImportAs2805KeyCryptogram) -> dict:
+def _serialize_aws_json_1_0(value: ImportAs2805KeyCryptogram) -> dict:
     out: dict = {}
     import capo_payment_cryptography.types.as2805_key_variant
 
     out["As2805KeyVariant"] = (
-        capo_payment_cryptography.types.as2805_key_variant.serialize_aws_json_1_0(
+        capo_payment_cryptography.types.as2805_key_variant._serialize_aws_json_1_0(
             value["as2805_key_variant"]
         )
     )
     import capo_payment_cryptography.types.key_modes_of_use
 
     out["KeyModesOfUse"] = (
-        capo_payment_cryptography.types.key_modes_of_use.serialize_aws_json_1_0(
+        capo_payment_cryptography.types.key_modes_of_use._serialize_aws_json_1_0(
             value["key_modes_of_use"]
         )
     )
     import capo_payment_cryptography.types.key_algorithm
 
     out["KeyAlgorithm"] = (
-        capo_payment_cryptography.types.key_algorithm.serialize_aws_json_1_0(
+        capo_payment_cryptography.types.key_algorithm._serialize_aws_json_1_0(
             value["key_algorithm"]
         )
     )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_0(value: ImportAs2805KeyCryptogram) -> dict:
     return out
 
 
-def redact_sensitive(value: ImportAs2805KeyCryptogram) -> dict[str, Any]:
+def _redact_sensitive(value: ImportAs2805KeyCryptogram) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "wrapped_key_cryptogram" in value:
         out["wrapped_key_cryptogram"] = "*** Sensitive Data Redacted ***"

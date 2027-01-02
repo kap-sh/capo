@@ -14,7 +14,7 @@ class RegisterOrganizationDelegatedAdminInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RegisterOrganizationDelegatedAdminInput) -> dict:
+def _serialize_cbor(value: RegisterOrganizationDelegatedAdminInput) -> dict:
     out: dict = {}
     out["accountId"] = value["account_id"]
     return out

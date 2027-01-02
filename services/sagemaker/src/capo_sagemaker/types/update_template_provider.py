@@ -16,13 +16,13 @@ class UpdateTemplateProvider(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateTemplateProvider) -> dict:
+def _serialize_aws_json_1_1(value: UpdateTemplateProvider) -> dict:
     out: dict = {}
     if "cfn_template_provider" in value:
         import capo_sagemaker.types.cfn_update_template_provider
 
         out["CfnTemplateProvider"] = (
-            capo_sagemaker.types.cfn_update_template_provider.serialize_aws_json_1_1(
+            capo_sagemaker.types.cfn_update_template_provider._serialize_aws_json_1_1(
                 value["cfn_template_provider"]
             )
         )

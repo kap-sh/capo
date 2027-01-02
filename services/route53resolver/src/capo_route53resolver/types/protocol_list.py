@@ -9,21 +9,21 @@ ProtocolList: TypeAlias = list["capo_route53resolver.types.protocol.Protocol"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProtocolList) -> list:
+def _serialize_aws_json_1_1(value: ProtocolList) -> list:
     import capo_route53resolver.types.protocol
 
     out: list = []
     for item in value:
-        out.append(capo_route53resolver.types.protocol.serialize_aws_json_1_1(item))
+        out.append(capo_route53resolver.types.protocol._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ProtocolList:
+def _deserialize_aws_json_1_1(data: list) -> ProtocolList:
     import capo_route53resolver.types.protocol
 
     out: ProtocolList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_route53resolver.types.protocol.deserialize_aws_json_1_1(item))
+        out.append(capo_route53resolver.types.protocol._deserialize_aws_json_1_1(item))
     return out

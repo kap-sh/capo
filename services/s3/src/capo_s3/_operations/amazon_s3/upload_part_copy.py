@@ -51,14 +51,14 @@ def handle_response(
     payload = response.read()
     out: capo_s3.types.upload_part_copy_output.UploadPartCopyOutput = {}  # type: ignore[typeddict-item]
     if payload:
-        out["copy_part_result"] = capo_s3.types.copy_part_result.deserialize_xml(
+        out["copy_part_result"] = capo_s3.types.copy_part_result._deserialize_xml(
             fromstring(payload)
         )
     if "x-amz-copy-source-version-id" in response.headers:
         out["copy_source_version_id"] = response.headers["x-amz-copy-source-version-id"]
     if "x-amz-server-side-encryption" in response.headers:
         out["server_side_encryption"] = (
-            capo_s3.types.server_side_encryption.from_xml_text(
+            capo_s3.types.server_side_encryption._from_xml_text(
                 response.headers["x-amz-server-side-encryption"]
             )
         )
@@ -80,7 +80,7 @@ def handle_response(
             == "true"
         )
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     if "x-amz-version-id" in response.headers:
@@ -94,14 +94,14 @@ async def async_handle_response(
     payload = await response.aread()
     out: capo_s3.types.upload_part_copy_output.UploadPartCopyOutput = {}  # type: ignore[typeddict-item]
     if payload:
-        out["copy_part_result"] = capo_s3.types.copy_part_result.deserialize_xml(
+        out["copy_part_result"] = capo_s3.types.copy_part_result._deserialize_xml(
             fromstring(payload)
         )
     if "x-amz-copy-source-version-id" in response.headers:
         out["copy_source_version_id"] = response.headers["x-amz-copy-source-version-id"]
     if "x-amz-server-side-encryption" in response.headers:
         out["server_side_encryption"] = (
-            capo_s3.types.server_side_encryption.from_xml_text(
+            capo_s3.types.server_side_encryption._from_xml_text(
                 response.headers["x-amz-server-side-encryption"]
             )
         )
@@ -123,7 +123,7 @@ async def async_handle_response(
             == "true"
         )
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     if "x-amz-version-id" in response.headers:
@@ -248,7 +248,7 @@ def build_request(
             "copy_source_sse_customer_key_md5"
         ]
     if "request_payer" in input_:
-        headers["x-amz-request-payer"] = capo_s3.types.request_payer.to_xml_text(
+        headers["x-amz-request-payer"] = capo_s3.types.request_payer._to_xml_text(
             input_["request_payer"]
         )
     if "expected_bucket_owner" in input_:

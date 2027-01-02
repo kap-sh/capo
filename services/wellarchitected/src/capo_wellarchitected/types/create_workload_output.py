@@ -15,7 +15,7 @@ class CreateWorkloadOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateWorkloadOutput:
+def _deserialize_json(data: dict) -> CreateWorkloadOutput:
     out: CreateWorkloadOutput = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadId") is not None:
         out["workload_id"] = data["WorkloadId"]

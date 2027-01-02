@@ -17,12 +17,12 @@ class InheritedAdditionalAnalyses(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InheritedAdditionalAnalyses:
+def _deserialize_json(data: dict) -> InheritedAdditionalAnalyses:
     out: InheritedAdditionalAnalyses = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         import capo_cleanrooms.types.additional_analyses
 
-        out["value"] = capo_cleanrooms.types.additional_analyses.deserialize_json(
+        out["value"] = capo_cleanrooms.types.additional_analyses._deserialize_json(
             data["value"]
         )
     else:
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> InheritedAdditionalAnalyses:
         import capo_cleanrooms.types.inherited_additional_analyses_source_list
 
         out["sources"] = (
-            capo_cleanrooms.types.inherited_additional_analyses_source_list.deserialize_json(
+            capo_cleanrooms.types.inherited_additional_analyses_source_list._deserialize_json(
                 data["sources"]
             )
         )

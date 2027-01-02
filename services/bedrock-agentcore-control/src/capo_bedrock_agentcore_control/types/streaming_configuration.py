@@ -9,14 +9,14 @@ class StreamingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamingConfiguration) -> dict:
+def _serialize_json(value: StreamingConfiguration) -> dict:
     out: dict = {}
     if "enable_response_streaming" in value:
         out["enableResponseStreaming"] = value["enable_response_streaming"]
     return out
 
 
-def deserialize_json(data: dict) -> StreamingConfiguration:
+def _deserialize_json(data: dict) -> StreamingConfiguration:
     out: StreamingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("enableResponseStreaming") is not None:
         out["enable_response_streaming"] = data["enableResponseStreaming"]

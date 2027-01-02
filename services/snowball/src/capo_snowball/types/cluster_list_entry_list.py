@@ -11,7 +11,7 @@ ClusterListEntryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ClusterListEntryList:
+def _deserialize_aws_json_1_1(data: list) -> ClusterListEntryList:
     import capo_snowball.types.cluster_list_entry
 
     out: ClusterListEntryList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> ClusterListEntryList:
         if item is None:
             continue
         out.append(
-            capo_snowball.types.cluster_list_entry.deserialize_aws_json_1_1(item)
+            capo_snowball.types.cluster_list_entry._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ClusterListEntryList:
+def _deserialize_cbor(data: list) -> ClusterListEntryList:
     import capo_snowball.types.cluster_list_entry
 
     out: ClusterListEntryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_snowball.types.cluster_list_entry.deserialize_cbor(item))
+        out.append(capo_snowball.types.cluster_list_entry._deserialize_cbor(item))
     return out

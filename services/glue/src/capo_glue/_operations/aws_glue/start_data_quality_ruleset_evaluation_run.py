@@ -37,23 +37,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConflictException":
-            raise capo_glue.errors.conflict_exception.ConflictException.from_aws_json_1_1(
+            raise capo_glue.errors.conflict_exception.ConflictException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EntityNotFoundException":
-            raise capo_glue.errors.entity_not_found_exception.EntityNotFoundException.from_aws_json_1_1(
+            raise capo_glue.errors.entity_not_found_exception.EntityNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServiceException":
-            raise capo_glue.errors.internal_service_exception.InternalServiceException.from_aws_json_1_1(
+            raise capo_glue.errors.internal_service_exception.InternalServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_glue.errors.invalid_input_exception.InvalidInputException.from_aws_json_1_1(
+            raise capo_glue.errors.invalid_input_exception.InvalidInputException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationTimeoutException":
-            raise capo_glue.errors.operation_timeout_exception.OperationTimeoutException.from_aws_json_1_1(
+            raise capo_glue.errors.operation_timeout_exception.OperationTimeoutException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -63,7 +63,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_glue.types.start_data_quality_ruleset_evaluation_run_response.StartDataQualityRulesetEvaluationRunResponse:
-    out: capo_glue.types.start_data_quality_ruleset_evaluation_run_response.StartDataQualityRulesetEvaluationRunResponse = capo_glue.types.start_data_quality_ruleset_evaluation_run_response.deserialize_aws_json_1_1(
+    out: capo_glue.types.start_data_quality_ruleset_evaluation_run_response.StartDataQualityRulesetEvaluationRunResponse = capo_glue.types.start_data_quality_ruleset_evaluation_run_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -72,7 +72,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_glue.types.start_data_quality_ruleset_evaluation_run_response.StartDataQualityRulesetEvaluationRunResponse:
-    out: capo_glue.types.start_data_quality_ruleset_evaluation_run_response.StartDataQualityRulesetEvaluationRunResponse = capo_glue.types.start_data_quality_ruleset_evaluation_run_response.deserialize_aws_json_1_1(
+    out: capo_glue.types.start_data_quality_ruleset_evaluation_run_response.StartDataQualityRulesetEvaluationRunResponse = capo_glue.types.start_data_quality_ruleset_evaluation_run_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -123,7 +123,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSGlue.StartDataQualityRulesetEvaluationRun"
     body: bytes | None = json.dumps(
-        capo_glue.types.start_data_quality_ruleset_evaluation_run_request.serialize_aws_json_1_1(
+        capo_glue.types.start_data_quality_ruleset_evaluation_run_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

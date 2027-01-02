@@ -11,20 +11,20 @@ SignalFetchInformationList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SignalFetchInformationList) -> list:
+def _serialize_aws_json_1_0(value: SignalFetchInformationList) -> list:
     import capo_iotfleetwise.types.signal_fetch_information
 
     out: list = []
     for item in value:
         out.append(
-            capo_iotfleetwise.types.signal_fetch_information.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.signal_fetch_information._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> SignalFetchInformationList:
+def _deserialize_aws_json_1_0(data: list) -> SignalFetchInformationList:
     import capo_iotfleetwise.types.signal_fetch_information
 
     out: SignalFetchInformationList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> SignalFetchInformationList:
         if item is None:
             continue
         out.append(
-            capo_iotfleetwise.types.signal_fetch_information.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.signal_fetch_information._deserialize_aws_json_1_0(
                 item
             )
         )

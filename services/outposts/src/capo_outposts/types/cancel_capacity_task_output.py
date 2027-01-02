@@ -8,6 +8,6 @@ class CancelCapacityTaskOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CancelCapacityTaskOutput:
+def _deserialize_json(data: dict) -> CancelCapacityTaskOutput:
     out: CancelCapacityTaskOutput = {}  # type: ignore[typeddict-item]
     return out

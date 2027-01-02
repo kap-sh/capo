@@ -17,13 +17,13 @@ class ListMetadataTransferJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListMetadataTransferJobsResponse:
+def _deserialize_json(data: dict) -> ListMetadataTransferJobsResponse:
     out: ListMetadataTransferJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("metadataTransferJobSummaries") is not None:
         import capo_iottwinmaker.types.metadata_transfer_job_summaries
 
         out["metadata_transfer_job_summaries"] = (
-            capo_iottwinmaker.types.metadata_transfer_job_summaries.deserialize_json(
+            capo_iottwinmaker.types.metadata_transfer_job_summaries._deserialize_json(
                 data["metadataTransferJobSummaries"]
             )
         )

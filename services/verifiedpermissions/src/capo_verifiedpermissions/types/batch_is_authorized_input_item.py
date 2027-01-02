@@ -30,13 +30,13 @@ class BatchIsAuthorizedInputItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchIsAuthorizedInputItem) -> dict:
+def _serialize_aws_json_1_0(value: BatchIsAuthorizedInputItem) -> dict:
     out: dict = {}
     if "principal" in value:
         import capo_verifiedpermissions.types.entity_identifier
 
         out["principal"] = (
-            capo_verifiedpermissions.types.entity_identifier.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.entity_identifier._serialize_aws_json_1_0(
                 value["principal"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_0(value: BatchIsAuthorizedInputItem) -> dict:
         import capo_verifiedpermissions.types.action_identifier
 
         out["action"] = (
-            capo_verifiedpermissions.types.action_identifier.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.action_identifier._serialize_aws_json_1_0(
                 value["action"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_0(value: BatchIsAuthorizedInputItem) -> dict:
         import capo_verifiedpermissions.types.entity_identifier
 
         out["resource"] = (
-            capo_verifiedpermissions.types.entity_identifier.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.entity_identifier._serialize_aws_json_1_0(
                 value["resource"]
             )
         )
@@ -60,20 +60,20 @@ def serialize_aws_json_1_0(value: BatchIsAuthorizedInputItem) -> dict:
         import capo_verifiedpermissions.types.context_definition
 
         out["context"] = (
-            capo_verifiedpermissions.types.context_definition.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.context_definition._serialize_aws_json_1_0(
                 value["context"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> BatchIsAuthorizedInputItem:
+def _deserialize_aws_json_1_0(data: dict) -> BatchIsAuthorizedInputItem:
     out: BatchIsAuthorizedInputItem = {}  # type: ignore[typeddict-item]
     if data.get("principal") is not None:
         import capo_verifiedpermissions.types.entity_identifier
 
         out["principal"] = (
-            capo_verifiedpermissions.types.entity_identifier.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.entity_identifier._deserialize_aws_json_1_0(
                 data["principal"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchIsAuthorizedInputItem:
         import capo_verifiedpermissions.types.action_identifier
 
         out["action"] = (
-            capo_verifiedpermissions.types.action_identifier.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.action_identifier._deserialize_aws_json_1_0(
                 data["action"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchIsAuthorizedInputItem:
         import capo_verifiedpermissions.types.entity_identifier
 
         out["resource"] = (
-            capo_verifiedpermissions.types.entity_identifier.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.entity_identifier._deserialize_aws_json_1_0(
                 data["resource"]
             )
         )
@@ -97,20 +97,20 @@ def deserialize_aws_json_1_0(data: dict) -> BatchIsAuthorizedInputItem:
         import capo_verifiedpermissions.types.context_definition
 
         out["context"] = (
-            capo_verifiedpermissions.types.context_definition.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.context_definition._deserialize_aws_json_1_0(
                 data["context"]
             )
         )
     return out
 
 
-def redact_sensitive(value: BatchIsAuthorizedInputItem) -> dict[str, Any]:
+def _redact_sensitive(value: BatchIsAuthorizedInputItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "principal" in value:
         import capo_verifiedpermissions.types.entity_identifier
 
         out["principal"] = (
-            capo_verifiedpermissions.types.entity_identifier.redact_sensitive(
+            capo_verifiedpermissions.types.entity_identifier._redact_sensitive(
                 value["principal"]
             )
         )
@@ -118,7 +118,7 @@ def redact_sensitive(value: BatchIsAuthorizedInputItem) -> dict[str, Any]:
         import capo_verifiedpermissions.types.action_identifier
 
         out["action"] = (
-            capo_verifiedpermissions.types.action_identifier.redact_sensitive(
+            capo_verifiedpermissions.types.action_identifier._redact_sensitive(
                 value["action"]
             )
         )
@@ -126,7 +126,7 @@ def redact_sensitive(value: BatchIsAuthorizedInputItem) -> dict[str, Any]:
         import capo_verifiedpermissions.types.entity_identifier
 
         out["resource"] = (
-            capo_verifiedpermissions.types.entity_identifier.redact_sensitive(
+            capo_verifiedpermissions.types.entity_identifier._redact_sensitive(
                 value["resource"]
             )
         )
@@ -134,7 +134,7 @@ def redact_sensitive(value: BatchIsAuthorizedInputItem) -> dict[str, Any]:
         import capo_verifiedpermissions.types.context_definition
 
         out["context"] = (
-            capo_verifiedpermissions.types.context_definition.redact_sensitive(
+            capo_verifiedpermissions.types.context_definition._redact_sensitive(
                 value["context"]
             )
         )

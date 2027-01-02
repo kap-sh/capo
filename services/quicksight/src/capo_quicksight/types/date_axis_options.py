@@ -14,24 +14,24 @@ class DateAxisOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DateAxisOptions) -> dict:
+def _serialize_json(value: DateAxisOptions) -> dict:
     out: dict = {}
     if "missing_date_visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["MissingDateVisibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["MissingDateVisibility"] = capo_quicksight.types.visibility._serialize_json(
             value["missing_date_visibility"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DateAxisOptions:
+def _deserialize_json(data: dict) -> DateAxisOptions:
     out: DateAxisOptions = {}  # type: ignore[typeddict-item]
     if data.get("MissingDateVisibility") is not None:
         import capo_quicksight.types.visibility
 
         out["missing_date_visibility"] = (
-            capo_quicksight.types.visibility.deserialize_json(
+            capo_quicksight.types.visibility._deserialize_json(
                 data["MissingDateVisibility"]
             )
         )

@@ -32,7 +32,7 @@ class VCpuInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VCpuInfo:
+def _deserialize_ec2_query(el: Element) -> VCpuInfo:
     out: VCpuInfo = {}  # type: ignore[typeddict-item]
     child_default_v_cpus = el.find("defaultVCpus")
     if child_default_v_cpus is not None:
@@ -47,7 +47,7 @@ def deserialize_ec2_query(el: Element) -> VCpuInfo:
     if child_valid_cores is not None:
         import capo_ec2.types.core_count_list
 
-        out["valid_cores"] = capo_ec2.types.core_count_list.deserialize_ec2_query(
+        out["valid_cores"] = capo_ec2.types.core_count_list._deserialize_ec2_query(
             child_valid_cores
         )
     child_valid_threads_per_core = el.find("validThreadsPerCore")
@@ -55,7 +55,7 @@ def deserialize_ec2_query(el: Element) -> VCpuInfo:
         import capo_ec2.types.threads_per_core_list
 
         out["valid_threads_per_core"] = (
-            capo_ec2.types.threads_per_core_list.deserialize_ec2_query(
+            capo_ec2.types.threads_per_core_list._deserialize_ec2_query(
                 child_valid_threads_per_core
             )
         )

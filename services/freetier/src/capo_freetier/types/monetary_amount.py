@@ -17,7 +17,7 @@ class MonetaryAmount(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> MonetaryAmount:
+def _deserialize_aws_json_1_0(data: dict) -> MonetaryAmount:
     out: MonetaryAmount = {}  # type: ignore[typeddict-item]
     if data.get("amount") is not None:
         out["amount"] = float(data["amount"])
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_0(data: dict) -> MonetaryAmount:
     if data.get("unit") is not None:
         import capo_freetier.types.currency_code
 
-        out["unit"] = capo_freetier.types.currency_code.deserialize_aws_json_1_0(
+        out["unit"] = capo_freetier.types.currency_code._deserialize_aws_json_1_0(
             data["unit"]
         )
     else:

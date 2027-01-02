@@ -21,13 +21,13 @@ class ListGameServerGroupsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListGameServerGroupsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListGameServerGroupsOutput:
     out: ListGameServerGroupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameServerGroups") is not None:
         import capo_gamelift.types.game_server_groups
 
         out["game_server_groups"] = (
-            capo_gamelift.types.game_server_groups.deserialize_aws_json_1_1(
+            capo_gamelift.types.game_server_groups._deserialize_aws_json_1_1(
                 data["GameServerGroups"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListGameServerGroupsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListGameServerGroupsOutput:
+def _deserialize_cbor(data: dict) -> ListGameServerGroupsOutput:
     out: ListGameServerGroupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameServerGroups") is not None:
         import capo_gamelift.types.game_server_groups
 
         out["game_server_groups"] = (
-            capo_gamelift.types.game_server_groups.deserialize_cbor(
+            capo_gamelift.types.game_server_groups._deserialize_cbor(
                 data["GameServerGroups"]
             )
         )

@@ -31,7 +31,7 @@ class JoinInstruction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JoinInstruction) -> dict:
+def _serialize_json(value: JoinInstruction) -> dict:
     out: dict = {}
     out["LeftOperand"] = value["left_operand"]
     out["RightOperand"] = value["right_operand"]
@@ -39,7 +39,7 @@ def serialize_json(value: JoinInstruction) -> dict:
         import capo_quicksight.types.join_key_properties
 
         out["LeftJoinKeyProperties"] = (
-            capo_quicksight.types.join_key_properties.serialize_json(
+            capo_quicksight.types.join_key_properties._serialize_json(
                 value["left_join_key_properties"]
             )
         )
@@ -47,18 +47,18 @@ def serialize_json(value: JoinInstruction) -> dict:
         import capo_quicksight.types.join_key_properties
 
         out["RightJoinKeyProperties"] = (
-            capo_quicksight.types.join_key_properties.serialize_json(
+            capo_quicksight.types.join_key_properties._serialize_json(
                 value["right_join_key_properties"]
             )
         )
     import capo_quicksight.types.join_type
 
-    out["Type"] = capo_quicksight.types.join_type.serialize_json(value["type"])
+    out["Type"] = capo_quicksight.types.join_type._serialize_json(value["type"])
     out["OnClause"] = value["on_clause"]
     return out
 
 
-def deserialize_json(data: dict) -> JoinInstruction:
+def _deserialize_json(data: dict) -> JoinInstruction:
     out: JoinInstruction = {}  # type: ignore[typeddict-item]
     if data.get("LeftOperand") is not None:
         out["left_operand"] = data["LeftOperand"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> JoinInstruction:
         import capo_quicksight.types.join_key_properties
 
         out["left_join_key_properties"] = (
-            capo_quicksight.types.join_key_properties.deserialize_json(
+            capo_quicksight.types.join_key_properties._deserialize_json(
                 data["LeftJoinKeyProperties"]
             )
         )
@@ -80,14 +80,14 @@ def deserialize_json(data: dict) -> JoinInstruction:
         import capo_quicksight.types.join_key_properties
 
         out["right_join_key_properties"] = (
-            capo_quicksight.types.join_key_properties.deserialize_json(
+            capo_quicksight.types.join_key_properties._deserialize_json(
                 data["RightJoinKeyProperties"]
             )
         )
     if data.get("Type") is not None:
         import capo_quicksight.types.join_type
 
-        out["type"] = capo_quicksight.types.join_type.deserialize_json(data["Type"])
+        out["type"] = capo_quicksight.types.join_type._deserialize_json(data["Type"])
     else:
         import typing
 

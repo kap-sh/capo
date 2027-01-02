@@ -17,7 +17,7 @@ class CreateTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateTemplateResponse:
+def _deserialize_json(data: dict) -> CreateTemplateResponse:
     out: CreateTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("templateId") is not None:
         out["template_id"] = data["templateId"]

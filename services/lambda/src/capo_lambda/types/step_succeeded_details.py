@@ -19,18 +19,18 @@ class StepSucceededDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StepSucceededDetails:
+def _deserialize_json(data: dict) -> StepSucceededDetails:
     out: StepSucceededDetails = {}  # type: ignore[typeddict-item]
     if data.get("Result") is not None:
         import capo_lambda.types.event_result
 
-        out["result"] = capo_lambda.types.event_result.deserialize_json(data["Result"])
+        out["result"] = capo_lambda.types.event_result._deserialize_json(data["Result"])
     else:
         raise DeserializationError("StepSucceededDetails.result required")
     if data.get("RetryDetails") is not None:
         import capo_lambda.types.retry_details
 
-        out["retry_details"] = capo_lambda.types.retry_details.deserialize_json(
+        out["retry_details"] = capo_lambda.types.retry_details._deserialize_json(
             data["RetryDetails"]
         )
     else:
@@ -38,10 +38,12 @@ def deserialize_json(data: dict) -> StepSucceededDetails:
     return out
 
 
-def redact_sensitive(value: StepSucceededDetails) -> dict[str, Any]:
+def _redact_sensitive(value: StepSucceededDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "result" in value:
         import capo_lambda.types.event_result
 
-        out["result"] = capo_lambda.types.event_result.redact_sensitive(value["result"])
+        out["result"] = capo_lambda.types.event_result._redact_sensitive(
+            value["result"]
+        )
     return out

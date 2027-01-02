@@ -14,23 +14,23 @@ class GetComponentOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetComponentOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetComponentOutput:
     out: GetComponentOutput = {}  # type: ignore[typeddict-item]
     if data.get("component") is not None:
         import capo_proton.types.component
 
-        out["component"] = capo_proton.types.component.deserialize_aws_json_1_0(
+        out["component"] = capo_proton.types.component._deserialize_aws_json_1_0(
             data["component"]
         )
     return out
 
 
-def redact_sensitive(value: GetComponentOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetComponentOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "component" in value:
         import capo_proton.types.component
 
-        out["component"] = capo_proton.types.component.redact_sensitive(
+        out["component"] = capo_proton.types.component._redact_sensitive(
             value["component"]
         )
     return out

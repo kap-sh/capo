@@ -23,7 +23,7 @@ class CodeInterpreterInvocationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CodeInterpreterInvocationOutput:
+def _deserialize_json(data: dict) -> CodeInterpreterInvocationOutput:
     out: CodeInterpreterInvocationOutput = {}  # type: ignore[typeddict-item]
     if data.get("executionOutput") is not None:
         out["execution_output"] = data["executionOutput"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> CodeInterpreterInvocationOutput:
     if data.get("files") is not None:
         import capo_bedrock_agent_runtime.types.files
 
-        out["files"] = capo_bedrock_agent_runtime.types.files.deserialize_json(
+        out["files"] = capo_bedrock_agent_runtime.types.files._deserialize_json(
             data["files"]
         )
     if data.get("executionTimeout") is not None:
@@ -40,13 +40,13 @@ def deserialize_json(data: dict) -> CodeInterpreterInvocationOutput:
     if data.get("metadata") is not None:
         import capo_bedrock_agent_runtime.types.metadata
 
-        out["metadata"] = capo_bedrock_agent_runtime.types.metadata.deserialize_json(
+        out["metadata"] = capo_bedrock_agent_runtime.types.metadata._deserialize_json(
             data["metadata"]
         )
     return out
 
 
-def redact_sensitive(value: CodeInterpreterInvocationOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CodeInterpreterInvocationOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "metadata" in value:
         out["metadata"] = "*** Sensitive Data Redacted ***"

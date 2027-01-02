@@ -31,7 +31,7 @@ class AccountPlanningInvitationPayload(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AccountPlanningInvitationPayload) -> dict:
+def _serialize_aws_json_1_0(value: AccountPlanningInvitationPayload) -> dict:
     out: dict = {}
     if "account_identifier" in value:
         out["AccountIdentifier"] = value["account_identifier"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: AccountPlanningInvitationPayload) -> dict:
         import capo_partnercentral_selling.types.account_customer
 
         out["Customer"] = (
-            capo_partnercentral_selling.types.account_customer.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.account_customer._serialize_aws_json_1_0(
                 value["customer"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: AccountPlanningInvitationPayload) -> dict:
         import capo_partnercentral_selling.types.sender_contact_list
 
         out["SenderContacts"] = (
-            capo_partnercentral_selling.types.sender_contact_list.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.sender_contact_list._serialize_aws_json_1_0(
                 value["sender_contacts"]
             )
         )
@@ -55,14 +55,14 @@ def serialize_aws_json_1_0(value: AccountPlanningInvitationPayload) -> dict:
         import capo_partnercentral_selling.types.preferred_contact_window
 
         out["PreferredContact"] = (
-            capo_partnercentral_selling.types.preferred_contact_window.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.preferred_contact_window._serialize_aws_json_1_0(
                 value["preferred_contact"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AccountPlanningInvitationPayload:
+def _deserialize_aws_json_1_0(data: dict) -> AccountPlanningInvitationPayload:
     out: AccountPlanningInvitationPayload = {}  # type: ignore[typeddict-item]
     if data.get("AccountIdentifier") is not None:
         out["account_identifier"] = data["AccountIdentifier"]
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_0(data: dict) -> AccountPlanningInvitationPayload:
         import capo_partnercentral_selling.types.account_customer
 
         out["customer"] = (
-            capo_partnercentral_selling.types.account_customer.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.account_customer._deserialize_aws_json_1_0(
                 data["Customer"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_0(data: dict) -> AccountPlanningInvitationPayload:
         import capo_partnercentral_selling.types.sender_contact_list
 
         out["sender_contacts"] = (
-            capo_partnercentral_selling.types.sender_contact_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.sender_contact_list._deserialize_aws_json_1_0(
                 data["SenderContacts"]
             )
         )
@@ -86,20 +86,20 @@ def deserialize_aws_json_1_0(data: dict) -> AccountPlanningInvitationPayload:
         import capo_partnercentral_selling.types.preferred_contact_window
 
         out["preferred_contact"] = (
-            capo_partnercentral_selling.types.preferred_contact_window.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.preferred_contact_window._deserialize_aws_json_1_0(
                 data["PreferredContact"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AccountPlanningInvitationPayload) -> dict[str, Any]:
+def _redact_sensitive(value: AccountPlanningInvitationPayload) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customer" in value:
         import capo_partnercentral_selling.types.account_customer
 
         out["customer"] = (
-            capo_partnercentral_selling.types.account_customer.redact_sensitive(
+            capo_partnercentral_selling.types.account_customer._redact_sensitive(
                 value["customer"]
             )
         )
@@ -107,7 +107,7 @@ def redact_sensitive(value: AccountPlanningInvitationPayload) -> dict[str, Any]:
         import capo_partnercentral_selling.types.sender_contact_list
 
         out["sender_contacts"] = (
-            capo_partnercentral_selling.types.sender_contact_list.redact_sensitive(
+            capo_partnercentral_selling.types.sender_contact_list._redact_sensitive(
                 value["sender_contacts"]
             )
         )

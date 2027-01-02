@@ -11,12 +11,12 @@ DeliverabilityTestReports: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DeliverabilityTestReports:
+def _deserialize_json(data: list) -> DeliverabilityTestReports:
     import capo_sesv2.types.deliverability_test_report
 
     out: DeliverabilityTestReports = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sesv2.types.deliverability_test_report.deserialize_json(item))
+        out.append(capo_sesv2.types.deliverability_test_report._deserialize_json(item))
     return out

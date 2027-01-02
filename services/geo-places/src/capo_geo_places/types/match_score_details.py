@@ -19,7 +19,7 @@ class MatchScoreDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MatchScoreDetails:
+def _deserialize_json(data: dict) -> MatchScoreDetails:
     out: MatchScoreDetails = {}  # type: ignore[typeddict-item]
     if data.get("Overall") is not None:
         out["overall"] = float(data["Overall"])
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> MatchScoreDetails:
         import capo_geo_places.types.component_match_scores
 
         out["components"] = (
-            capo_geo_places.types.component_match_scores.deserialize_json(
+            capo_geo_places.types.component_match_scores._deserialize_json(
                 data["Components"]
             )
         )

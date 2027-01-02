@@ -16,13 +16,13 @@ class GetFindingsPublicationConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFindingsPublicationConfigurationResponse:
+def _deserialize_json(data: dict) -> GetFindingsPublicationConfigurationResponse:
     out: GetFindingsPublicationConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("securityHubConfiguration") is not None:
         import capo_macie2.types.security_hub_configuration
 
         out["security_hub_configuration"] = (
-            capo_macie2.types.security_hub_configuration.deserialize_json(
+            capo_macie2.types.security_hub_configuration._deserialize_json(
                 data["securityHubConfiguration"]
             )
         )

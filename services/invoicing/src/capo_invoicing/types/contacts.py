@@ -9,25 +9,25 @@ Contacts: TypeAlias = list["capo_invoicing.types.contact.Contact"]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Contacts) -> list:
+def _serialize_aws_json_1_0(value: Contacts) -> list:
     import capo_invoicing.types.contact
 
     out: list = []
     for item in value:
-        out.append(capo_invoicing.types.contact.serialize_aws_json_1_0(item))
+        out.append(capo_invoicing.types.contact._serialize_aws_json_1_0(item))
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> Contacts:
+def _deserialize_aws_json_1_0(data: list) -> Contacts:
     import capo_invoicing.types.contact
 
     out: Contacts = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_invoicing.types.contact.deserialize_aws_json_1_0(item))
+        out.append(capo_invoicing.types.contact._deserialize_aws_json_1_0(item))
     return out
 
 
-def redact_sensitive(value: Contacts) -> list[Any]:
+def _redact_sensitive(value: Contacts) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

@@ -20,7 +20,7 @@ class ListResourceTagsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListResourceTagsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListResourceTagsRequest) -> dict:
     out: dict = {}
     out["KeyId"] = value["key_id"]
     if "limit" in value:

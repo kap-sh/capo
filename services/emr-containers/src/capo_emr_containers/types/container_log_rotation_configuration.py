@@ -17,14 +17,14 @@ class ContainerLogRotationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContainerLogRotationConfiguration) -> dict:
+def _serialize_json(value: ContainerLogRotationConfiguration) -> dict:
     out: dict = {}
     out["rotationSize"] = value["rotation_size"]
     out["maxFilesToKeep"] = value["max_files_to_keep"]
     return out
 
 
-def deserialize_json(data: dict) -> ContainerLogRotationConfiguration:
+def _deserialize_json(data: dict) -> ContainerLogRotationConfiguration:
     out: ContainerLogRotationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("rotationSize") is not None:
         out["rotation_size"] = data["rotationSize"]

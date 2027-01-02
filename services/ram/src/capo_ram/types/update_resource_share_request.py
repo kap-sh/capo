@@ -21,7 +21,7 @@ class UpdateResourceShareRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateResourceShareRequest) -> dict:
+def _serialize_json(value: UpdateResourceShareRequest) -> dict:
     out: dict = {}
     out["resourceShareArn"] = value["resource_share_arn"]
     if "name" in value:

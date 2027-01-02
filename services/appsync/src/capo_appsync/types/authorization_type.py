@@ -6,9 +6,9 @@ AuthorizationType: TypeAlias = Literal["AWS_IAM",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthorizationType) -> str:
+def _serialize_json(value: AuthorizationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AuthorizationType:
+def _deserialize_json(data: str) -> AuthorizationType:
     return cast(AuthorizationType, data)

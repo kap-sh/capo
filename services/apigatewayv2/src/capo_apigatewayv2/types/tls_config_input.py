@@ -16,7 +16,7 @@ class TlsConfigInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TlsConfigInput) -> dict:
+def _serialize_json(value: TlsConfigInput) -> dict:
     out: dict = {}
     if "server_name_to_verify" in value:
         out["serverNameToVerify"] = value["server_name_to_verify"]

@@ -26,12 +26,12 @@ class StringListConfigurationOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StringListConfigurationOptions:
+def _deserialize_json(data: dict) -> StringListConfigurationOptions:
     out: StringListConfigurationOptions = {}  # type: ignore[typeddict-item]
     if data.get("DefaultValue") is not None:
         import capo_securityhub.types.string_list
 
-        out["default_value"] = capo_securityhub.types.string_list.deserialize_json(
+        out["default_value"] = capo_securityhub.types.string_list._deserialize_json(
             data["DefaultValue"]
         )
     if data.get("Re2Expression") is not None:

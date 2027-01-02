@@ -19,7 +19,7 @@ class SplitCreditResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SplitCreditResponse:
+def _deserialize_aws_json_1_0(data: dict) -> SplitCreditResponse:
     out: SplitCreditResponse = {}  # type: ignore[typeddict-item]
     if data.get("parentCreditId") is not None:
         out["parent_credit_id"] = data["parentCreditId"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(data: dict) -> SplitCreditResponse:
         import capo_billing.types.child_credits
 
         out["child_credits"] = (
-            capo_billing.types.child_credits.deserialize_aws_json_1_0(
+            capo_billing.types.child_credits._deserialize_aws_json_1_0(
                 data["childCredits"]
             )
         )

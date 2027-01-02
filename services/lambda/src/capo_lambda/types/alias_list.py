@@ -9,12 +9,12 @@ AliasList: TypeAlias = list["capo_lambda.types.alias_configuration.AliasConfigur
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AliasList:
+def _deserialize_json(data: list) -> AliasList:
     import capo_lambda.types.alias_configuration
 
     out: AliasList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lambda.types.alias_configuration.deserialize_json(item))
+        out.append(capo_lambda.types.alias_configuration._deserialize_json(item))
     return out

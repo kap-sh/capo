@@ -19,13 +19,13 @@ class GetInstancesHealthStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetInstancesHealthStatusResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetInstancesHealthStatusResponse:
     out: GetInstancesHealthStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_servicediscovery.types.instance_health_status_map
 
         out["status"] = (
-            capo_servicediscovery.types.instance_health_status_map.deserialize_aws_json_1_1(
+            capo_servicediscovery.types.instance_health_status_map._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> GetInstancesHealthStatusResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetInstancesHealthStatusResponse:
+def _deserialize_cbor(data: dict) -> GetInstancesHealthStatusResponse:
     out: GetInstancesHealthStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_servicediscovery.types.instance_health_status_map
 
         out["status"] = (
-            capo_servicediscovery.types.instance_health_status_map.deserialize_cbor(
+            capo_servicediscovery.types.instance_health_status_map._deserialize_cbor(
                 data["Status"]
             )
         )

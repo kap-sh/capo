@@ -20,7 +20,7 @@ DoubleRange = TypedDict(
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DoubleRange:
+def _deserialize_query(el: Element) -> DoubleRange:
     out: DoubleRange = {}  # type: ignore[typeddict-item]
     child_from = el.find("From")
     if child_from is not None:

@@ -34,14 +34,14 @@ class NetworkAcl(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NetworkAcl:
+def _deserialize_ec2_query(el: Element) -> NetworkAcl:
     out: NetworkAcl = {}  # type: ignore[typeddict-item]
     child_associations = el.find("associationSet")
     if child_associations is not None:
         import capo_ec2.types.network_acl_association_list
 
         out["associations"] = (
-            capo_ec2.types.network_acl_association_list.deserialize_ec2_query(
+            capo_ec2.types.network_acl_association_list._deserialize_ec2_query(
                 child_associations
             )
         )
@@ -49,7 +49,7 @@ def deserialize_ec2_query(el: Element) -> NetworkAcl:
     if child_entries is not None:
         import capo_ec2.types.network_acl_entry_list
 
-        out["entries"] = capo_ec2.types.network_acl_entry_list.deserialize_ec2_query(
+        out["entries"] = capo_ec2.types.network_acl_entry_list._deserialize_ec2_query(
             child_entries
         )
     child_is_default = el.find("default")
@@ -62,7 +62,7 @@ def deserialize_ec2_query(el: Element) -> NetworkAcl:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_vpc_id = el.find("vpcId")
     if child_vpc_id is not None:
         out["vpc_id"] = str(child_vpc_id.text or "")

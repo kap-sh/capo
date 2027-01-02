@@ -14,14 +14,14 @@ class EphemeralStorage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EphemeralStorage) -> dict:
+def _serialize_json(value: EphemeralStorage) -> dict:
     out: dict = {}
     if "size_in_gi_b" in value:
         out["sizeInGiB"] = value["size_in_gi_b"]
     return out
 
 
-def deserialize_json(data: dict) -> EphemeralStorage:
+def _deserialize_json(data: dict) -> EphemeralStorage:
     out: EphemeralStorage = {}  # type: ignore[typeddict-item]
     if data.get("sizeInGiB") is not None:
         out["size_in_gi_b"] = data["sizeInGiB"]

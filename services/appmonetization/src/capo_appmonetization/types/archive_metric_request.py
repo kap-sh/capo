@@ -17,6 +17,6 @@ class ArchiveMetricRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArchiveMetricRequest) -> dict:
+def _serialize_json(value: ArchiveMetricRequest) -> dict:
     out: dict = {}
     return out

@@ -16,26 +16,26 @@ class ProfileConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ProfileConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: ProfileConfiguration) -> dict:
     out: dict = {}
     if "default_profiles" in value:
         import capo_healthlake.types.default_profiles
 
         out["DefaultProfiles"] = (
-            capo_healthlake.types.default_profiles.serialize_aws_json_1_0(
+            capo_healthlake.types.default_profiles._serialize_aws_json_1_0(
                 value["default_profiles"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ProfileConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> ProfileConfiguration:
     out: ProfileConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DefaultProfiles") is not None:
         import capo_healthlake.types.default_profiles
 
         out["default_profiles"] = (
-            capo_healthlake.types.default_profiles.deserialize_aws_json_1_0(
+            capo_healthlake.types.default_profiles._deserialize_aws_json_1_0(
                 data["DefaultProfiles"]
             )
         )

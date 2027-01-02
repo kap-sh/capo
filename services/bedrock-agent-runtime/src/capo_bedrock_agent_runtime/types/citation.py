@@ -21,13 +21,13 @@ class Citation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Citation:
+def _deserialize_json(data: dict) -> Citation:
     out: Citation = {}  # type: ignore[typeddict-item]
     if data.get("generatedResponsePart") is not None:
         import capo_bedrock_agent_runtime.types.generated_response_part
 
         out["generated_response_part"] = (
-            capo_bedrock_agent_runtime.types.generated_response_part.deserialize_json(
+            capo_bedrock_agent_runtime.types.generated_response_part._deserialize_json(
                 data["generatedResponsePart"]
             )
         )
@@ -35,20 +35,20 @@ def deserialize_json(data: dict) -> Citation:
         import capo_bedrock_agent_runtime.types.retrieved_references
 
         out["retrieved_references"] = (
-            capo_bedrock_agent_runtime.types.retrieved_references.deserialize_json(
+            capo_bedrock_agent_runtime.types.retrieved_references._deserialize_json(
                 data["retrievedReferences"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Citation) -> dict[str, Any]:
+def _redact_sensitive(value: Citation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "generated_response_part" in value:
         import capo_bedrock_agent_runtime.types.generated_response_part
 
         out["generated_response_part"] = (
-            capo_bedrock_agent_runtime.types.generated_response_part.redact_sensitive(
+            capo_bedrock_agent_runtime.types.generated_response_part._redact_sensitive(
                 value["generated_response_part"]
             )
         )
@@ -56,7 +56,7 @@ def redact_sensitive(value: Citation) -> dict[str, Any]:
         import capo_bedrock_agent_runtime.types.retrieved_references
 
         out["retrieved_references"] = (
-            capo_bedrock_agent_runtime.types.retrieved_references.redact_sensitive(
+            capo_bedrock_agent_runtime.types.retrieved_references._redact_sensitive(
                 value["retrieved_references"]
             )
         )

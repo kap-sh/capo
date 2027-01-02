@@ -11,5 +11,5 @@ CustomLineItemArns: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomLineItemArns) -> list:
+def _serialize_json(value: CustomLineItemArns) -> list:
     return list(value)

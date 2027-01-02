@@ -17,7 +17,7 @@ class PresignedUrlConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PresignedUrlConfig) -> dict:
+def _serialize_json(value: PresignedUrlConfig) -> dict:
     out: dict = {}
     if "role_arn" in value:
         out["roleArn"] = value["role_arn"]
@@ -26,7 +26,7 @@ def serialize_json(value: PresignedUrlConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PresignedUrlConfig:
+def _deserialize_json(data: dict) -> PresignedUrlConfig:
     out: PresignedUrlConfig = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]

@@ -34,7 +34,7 @@ RecoveryPlanStepConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecoveryPlanStepConfiguration) -> dict:
+def _serialize_json(value: RecoveryPlanStepConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RecoveryPlanStepConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: RecoveryPlanStepConfiguration) -> dict:
         import capo_drs.types.server_step_configuration
 
         return {
-            "serverStepConfiguration": capo_drs.types.server_step_configuration.serialize_json(
+            "serverStepConfiguration": capo_drs.types.server_step_configuration._serialize_json(
                 value["serverStepConfiguration"]
             )
         }
@@ -51,7 +51,7 @@ def serialize_json(value: RecoveryPlanStepConfiguration) -> dict:
         import capo_drs.types.wait_step_configuration
 
         return {
-            "waitStepConfiguration": capo_drs.types.wait_step_configuration.serialize_json(
+            "waitStepConfiguration": capo_drs.types.wait_step_configuration._serialize_json(
                 value["waitStepConfiguration"]
             )
         }
@@ -59,12 +59,12 @@ def serialize_json(value: RecoveryPlanStepConfiguration) -> dict:
         raise SerializationError("RecoveryPlanStepConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> RecoveryPlanStepConfiguration:
+def _deserialize_json(data: dict) -> RecoveryPlanStepConfiguration:
     if data.get("serverStepConfiguration") is not None:
         import capo_drs.types.server_step_configuration
 
         return {
-            "serverStepConfiguration": capo_drs.types.server_step_configuration.deserialize_json(
+            "serverStepConfiguration": capo_drs.types.server_step_configuration._deserialize_json(
                 data["serverStepConfiguration"]
             )
         }
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> RecoveryPlanStepConfiguration:
         import capo_drs.types.wait_step_configuration
 
         return {
-            "waitStepConfiguration": capo_drs.types.wait_step_configuration.deserialize_json(
+            "waitStepConfiguration": capo_drs.types.wait_step_configuration._deserialize_json(
                 data["waitStepConfiguration"]
             )
         }

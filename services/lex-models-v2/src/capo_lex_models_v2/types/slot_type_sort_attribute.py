@@ -9,5 +9,5 @@ SlotTypeSortAttribute: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlotTypeSortAttribute) -> str:
+def _serialize_json(value: SlotTypeSortAttribute) -> str:
     return value

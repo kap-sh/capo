@@ -19,13 +19,13 @@ class ListNetworkMigrationCodeGenerationSegmentsResponse(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListNetworkMigrationCodeGenerationSegmentsResponse:
+def _deserialize_json(data: dict) -> ListNetworkMigrationCodeGenerationSegmentsResponse:
     out: ListNetworkMigrationCodeGenerationSegmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_mgn.types.network_migration_code_generation_segments_list
 
         out["items"] = (
-            capo_mgn.types.network_migration_code_generation_segments_list.deserialize_json(
+            capo_mgn.types.network_migration_code_generation_segments_list._deserialize_json(
                 data["items"]
             )
         )

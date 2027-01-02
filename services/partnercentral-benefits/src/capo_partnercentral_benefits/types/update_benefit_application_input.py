@@ -43,7 +43,7 @@ class UpdateBenefitApplicationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateBenefitApplicationInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateBenefitApplicationInput) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["ClientToken"] = value["client_token"]
@@ -59,7 +59,7 @@ def serialize_aws_json_1_0(value: UpdateBenefitApplicationInput) -> dict:
         import capo_partnercentral_benefits.types.contacts
 
         out["PartnerContacts"] = (
-            capo_partnercentral_benefits.types.contacts.serialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.contacts._serialize_aws_json_1_0(
                 value["partner_contacts"]
             )
         )
@@ -67,20 +67,20 @@ def serialize_aws_json_1_0(value: UpdateBenefitApplicationInput) -> dict:
         import capo_partnercentral_benefits.types.file_input_details
 
         out["FileDetails"] = (
-            capo_partnercentral_benefits.types.file_input_details.serialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.file_input_details._serialize_aws_json_1_0(
                 value["file_details"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateBenefitApplicationInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateBenefitApplicationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "partner_contacts" in value:
         import capo_partnercentral_benefits.types.contacts
 
         out["partner_contacts"] = (
-            capo_partnercentral_benefits.types.contacts.redact_sensitive(
+            capo_partnercentral_benefits.types.contacts._redact_sensitive(
                 value["partner_contacts"]
             )
         )

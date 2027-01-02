@@ -174,7 +174,7 @@ class S3Settings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3Settings) -> dict:
+def _serialize_aws_json_1_1(value: S3Settings) -> dict:
     out: dict = {}
     if "service_access_role_arn" in value:
         out["ServiceAccessRoleArn"] = value["service_access_role_arn"]
@@ -192,7 +192,7 @@ def serialize_aws_json_1_1(value: S3Settings) -> dict:
         import capo_database_migration_service.types.compression_type_value
 
         out["CompressionType"] = (
-            capo_database_migration_service.types.compression_type_value.serialize_aws_json_1_1(
+            capo_database_migration_service.types.compression_type_value._serialize_aws_json_1_1(
                 value["compression_type"]
             )
         )
@@ -200,7 +200,7 @@ def serialize_aws_json_1_1(value: S3Settings) -> dict:
         import capo_database_migration_service.types.encryption_mode_value
 
         out["EncryptionMode"] = (
-            capo_database_migration_service.types.encryption_mode_value.serialize_aws_json_1_1(
+            capo_database_migration_service.types.encryption_mode_value._serialize_aws_json_1_1(
                 value["encryption_mode"]
             )
         )
@@ -210,7 +210,7 @@ def serialize_aws_json_1_1(value: S3Settings) -> dict:
         import capo_database_migration_service.types.data_format_value
 
         out["DataFormat"] = (
-            capo_database_migration_service.types.data_format_value.serialize_aws_json_1_1(
+            capo_database_migration_service.types.data_format_value._serialize_aws_json_1_1(
                 value["data_format"]
             )
         )
@@ -218,7 +218,7 @@ def serialize_aws_json_1_1(value: S3Settings) -> dict:
         import capo_database_migration_service.types.encoding_type_value
 
         out["EncodingType"] = (
-            capo_database_migration_service.types.encoding_type_value.serialize_aws_json_1_1(
+            capo_database_migration_service.types.encoding_type_value._serialize_aws_json_1_1(
                 value["encoding_type"]
             )
         )
@@ -232,7 +232,7 @@ def serialize_aws_json_1_1(value: S3Settings) -> dict:
         import capo_database_migration_service.types.parquet_version_value
 
         out["ParquetVersion"] = (
-            capo_database_migration_service.types.parquet_version_value.serialize_aws_json_1_1(
+            capo_database_migration_service.types.parquet_version_value._serialize_aws_json_1_1(
                 value["parquet_version"]
             )
         )
@@ -254,7 +254,7 @@ def serialize_aws_json_1_1(value: S3Settings) -> dict:
         import capo_database_migration_service.types.date_partition_sequence_value
 
         out["DatePartitionSequence"] = (
-            capo_database_migration_service.types.date_partition_sequence_value.serialize_aws_json_1_1(
+            capo_database_migration_service.types.date_partition_sequence_value._serialize_aws_json_1_1(
                 value["date_partition_sequence"]
             )
         )
@@ -262,7 +262,7 @@ def serialize_aws_json_1_1(value: S3Settings) -> dict:
         import capo_database_migration_service.types.date_partition_delimiter_value
 
         out["DatePartitionDelimiter"] = (
-            capo_database_migration_service.types.date_partition_delimiter_value.serialize_aws_json_1_1(
+            capo_database_migration_service.types.date_partition_delimiter_value._serialize_aws_json_1_1(
                 value["date_partition_delimiter"]
             )
         )
@@ -282,7 +282,7 @@ def serialize_aws_json_1_1(value: S3Settings) -> dict:
         import capo_database_migration_service.types.canned_acl_for_objects_value
 
         out["CannedAclForObjects"] = (
-            capo_database_migration_service.types.canned_acl_for_objects_value.serialize_aws_json_1_1(
+            capo_database_migration_service.types.canned_acl_for_objects_value._serialize_aws_json_1_1(
                 value["canned_acl_for_objects"]
             )
         )
@@ -311,7 +311,7 @@ def serialize_aws_json_1_1(value: S3Settings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3Settings:
+def _deserialize_aws_json_1_1(data: dict) -> S3Settings:
     out: S3Settings = {}  # type: ignore[typeddict-item]
     if data.get("ServiceAccessRoleArn") is not None:
         out["service_access_role_arn"] = data["ServiceAccessRoleArn"]
@@ -329,7 +329,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3Settings:
         import capo_database_migration_service.types.compression_type_value
 
         out["compression_type"] = (
-            capo_database_migration_service.types.compression_type_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.compression_type_value._deserialize_aws_json_1_1(
                 data["CompressionType"]
             )
         )
@@ -337,7 +337,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3Settings:
         import capo_database_migration_service.types.encryption_mode_value
 
         out["encryption_mode"] = (
-            capo_database_migration_service.types.encryption_mode_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.encryption_mode_value._deserialize_aws_json_1_1(
                 data["EncryptionMode"]
             )
         )
@@ -347,7 +347,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3Settings:
         import capo_database_migration_service.types.data_format_value
 
         out["data_format"] = (
-            capo_database_migration_service.types.data_format_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.data_format_value._deserialize_aws_json_1_1(
                 data["DataFormat"]
             )
         )
@@ -355,7 +355,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3Settings:
         import capo_database_migration_service.types.encoding_type_value
 
         out["encoding_type"] = (
-            capo_database_migration_service.types.encoding_type_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.encoding_type_value._deserialize_aws_json_1_1(
                 data["EncodingType"]
             )
         )
@@ -369,7 +369,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3Settings:
         import capo_database_migration_service.types.parquet_version_value
 
         out["parquet_version"] = (
-            capo_database_migration_service.types.parquet_version_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.parquet_version_value._deserialize_aws_json_1_1(
                 data["ParquetVersion"]
             )
         )
@@ -391,7 +391,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3Settings:
         import capo_database_migration_service.types.date_partition_sequence_value
 
         out["date_partition_sequence"] = (
-            capo_database_migration_service.types.date_partition_sequence_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.date_partition_sequence_value._deserialize_aws_json_1_1(
                 data["DatePartitionSequence"]
             )
         )
@@ -399,7 +399,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3Settings:
         import capo_database_migration_service.types.date_partition_delimiter_value
 
         out["date_partition_delimiter"] = (
-            capo_database_migration_service.types.date_partition_delimiter_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.date_partition_delimiter_value._deserialize_aws_json_1_1(
                 data["DatePartitionDelimiter"]
             )
         )
@@ -419,7 +419,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3Settings:
         import capo_database_migration_service.types.canned_acl_for_objects_value
 
         out["canned_acl_for_objects"] = (
-            capo_database_migration_service.types.canned_acl_for_objects_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.canned_acl_for_objects_value._deserialize_aws_json_1_1(
                 data["CannedAclForObjects"]
             )
         )

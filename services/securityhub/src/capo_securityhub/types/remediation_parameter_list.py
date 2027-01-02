@@ -11,12 +11,12 @@ RemediationParameterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RemediationParameterList:
+def _deserialize_json(data: list) -> RemediationParameterList:
     import capo_securityhub.types.remediation_parameter
 
     out: RemediationParameterList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.remediation_parameter.deserialize_json(item))
+        out.append(capo_securityhub.types.remediation_parameter._deserialize_json(item))
     return out

@@ -29,12 +29,12 @@ class CreateRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRule) -> dict:
+def _serialize_json(value: CreateRule) -> dict:
     out: dict = {}
     if "location" in value:
         import capo_dlm.types.location_values
 
-        out["Location"] = capo_dlm.types.location_values.serialize_json(
+        out["Location"] = capo_dlm.types.location_values._serialize_json(
             value["location"]
         )
     if "interval" in value:
@@ -42,28 +42,28 @@ def serialize_json(value: CreateRule) -> dict:
     if "interval_unit" in value:
         import capo_dlm.types.interval_unit_values
 
-        out["IntervalUnit"] = capo_dlm.types.interval_unit_values.serialize_json(
+        out["IntervalUnit"] = capo_dlm.types.interval_unit_values._serialize_json(
             value["interval_unit"]
         )
     if "times" in value:
         import capo_dlm.types.times_list
 
-        out["Times"] = capo_dlm.types.times_list.serialize_json(value["times"])
+        out["Times"] = capo_dlm.types.times_list._serialize_json(value["times"])
     if "cron_expression" in value:
         out["CronExpression"] = value["cron_expression"]
     if "scripts" in value:
         import capo_dlm.types.scripts_list
 
-        out["Scripts"] = capo_dlm.types.scripts_list.serialize_json(value["scripts"])
+        out["Scripts"] = capo_dlm.types.scripts_list._serialize_json(value["scripts"])
     return out
 
 
-def deserialize_json(data: dict) -> CreateRule:
+def _deserialize_json(data: dict) -> CreateRule:
     out: CreateRule = {}  # type: ignore[typeddict-item]
     if data.get("Location") is not None:
         import capo_dlm.types.location_values
 
-        out["location"] = capo_dlm.types.location_values.deserialize_json(
+        out["location"] = capo_dlm.types.location_values._deserialize_json(
             data["Location"]
         )
     if data.get("Interval") is not None:
@@ -71,17 +71,17 @@ def deserialize_json(data: dict) -> CreateRule:
     if data.get("IntervalUnit") is not None:
         import capo_dlm.types.interval_unit_values
 
-        out["interval_unit"] = capo_dlm.types.interval_unit_values.deserialize_json(
+        out["interval_unit"] = capo_dlm.types.interval_unit_values._deserialize_json(
             data["IntervalUnit"]
         )
     if data.get("Times") is not None:
         import capo_dlm.types.times_list
 
-        out["times"] = capo_dlm.types.times_list.deserialize_json(data["Times"])
+        out["times"] = capo_dlm.types.times_list._deserialize_json(data["Times"])
     if data.get("CronExpression") is not None:
         out["cron_expression"] = data["CronExpression"]
     if data.get("Scripts") is not None:
         import capo_dlm.types.scripts_list
 
-        out["scripts"] = capo_dlm.types.scripts_list.deserialize_json(data["Scripts"])
+        out["scripts"] = capo_dlm.types.scripts_list._deserialize_json(data["Scripts"])
     return out

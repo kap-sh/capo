@@ -14,23 +14,25 @@ class TrustedCaCertificate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrustedCaCertificate) -> dict:
+def _serialize_json(value: TrustedCaCertificate) -> dict:
     out: dict = {}
     import capo_securityagent.types.ca_certificate_source
 
-    out["source"] = capo_securityagent.types.ca_certificate_source.serialize_json(
+    out["source"] = capo_securityagent.types.ca_certificate_source._serialize_json(
         value["source"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> TrustedCaCertificate:
+def _deserialize_json(data: dict) -> TrustedCaCertificate:
     out: TrustedCaCertificate = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         import capo_securityagent.types.ca_certificate_source
 
-        out["source"] = capo_securityagent.types.ca_certificate_source.deserialize_json(
-            data["source"]
+        out["source"] = (
+            capo_securityagent.types.ca_certificate_source._deserialize_json(
+                data["source"]
+            )
         )
     else:
         out["source"] = {"$unknown": {"name": ""}}

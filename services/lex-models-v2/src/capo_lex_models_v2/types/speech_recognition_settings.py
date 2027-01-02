@@ -21,13 +21,13 @@ class SpeechRecognitionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpeechRecognitionSettings) -> dict:
+def _serialize_json(value: SpeechRecognitionSettings) -> dict:
     out: dict = {}
     if "speech_model_preference" in value:
         import capo_lex_models_v2.types.speech_model_preference
 
         out["speechModelPreference"] = (
-            capo_lex_models_v2.types.speech_model_preference.serialize_json(
+            capo_lex_models_v2.types.speech_model_preference._serialize_json(
                 value["speech_model_preference"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: SpeechRecognitionSettings) -> dict:
         import capo_lex_models_v2.types.speech_model_config
 
         out["speechModelConfig"] = (
-            capo_lex_models_v2.types.speech_model_config.serialize_json(
+            capo_lex_models_v2.types.speech_model_config._serialize_json(
                 value["speech_model_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SpeechRecognitionSettings:
+def _deserialize_json(data: dict) -> SpeechRecognitionSettings:
     out: SpeechRecognitionSettings = {}  # type: ignore[typeddict-item]
     if data.get("speechModelPreference") is not None:
         import capo_lex_models_v2.types.speech_model_preference
 
         out["speech_model_preference"] = (
-            capo_lex_models_v2.types.speech_model_preference.deserialize_json(
+            capo_lex_models_v2.types.speech_model_preference._deserialize_json(
                 data["speechModelPreference"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> SpeechRecognitionSettings:
         import capo_lex_models_v2.types.speech_model_config
 
         out["speech_model_config"] = (
-            capo_lex_models_v2.types.speech_model_config.deserialize_json(
+            capo_lex_models_v2.types.speech_model_config._deserialize_json(
                 data["speechModelConfig"]
             )
         )

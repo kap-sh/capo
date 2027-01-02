@@ -11,5 +11,5 @@ ValidationProofResultChange: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ValidationProofResultChange:
+def _deserialize_json(data: str) -> ValidationProofResultChange:
     return cast(ValidationProofResultChange, data)

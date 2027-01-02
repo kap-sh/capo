@@ -24,13 +24,13 @@ class TermDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TermDetails:
+def _deserialize_json(data: dict) -> TermDetails:
     out: TermDetails = {}  # type: ignore[typeddict-item]
     if data.get("usageBasedPricingTerm") is not None:
         import capo_bedrock.types.pricing_term
 
         out["usage_based_pricing_term"] = (
-            capo_bedrock.types.pricing_term.deserialize_json(
+            capo_bedrock.types.pricing_term._deserialize_json(
                 data["usageBasedPricingTerm"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> TermDetails:
     if data.get("legalTerm") is not None:
         import capo_bedrock.types.legal_term
 
-        out["legal_term"] = capo_bedrock.types.legal_term.deserialize_json(
+        out["legal_term"] = capo_bedrock.types.legal_term._deserialize_json(
             data["legalTerm"]
         )
     else:
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> TermDetails:
     if data.get("supportTerm") is not None:
         import capo_bedrock.types.support_term
 
-        out["support_term"] = capo_bedrock.types.support_term.deserialize_json(
+        out["support_term"] = capo_bedrock.types.support_term._deserialize_json(
             data["supportTerm"]
         )
     else:
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> TermDetails:
     if data.get("validityTerm") is not None:
         import capo_bedrock.types.validity_term
 
-        out["validity_term"] = capo_bedrock.types.validity_term.deserialize_json(
+        out["validity_term"] = capo_bedrock.types.validity_term._deserialize_json(
             data["validityTerm"]
         )
     return out

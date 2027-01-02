@@ -11,18 +11,18 @@ SecurityGroupIds: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SecurityGroupIds) -> list:
+def _serialize_aws_json_1_1(value: SecurityGroupIds) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> SecurityGroupIds:
+def _deserialize_aws_json_1_1(data: list) -> SecurityGroupIds:
     return [item for item in data if item is not None]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SecurityGroupIds) -> list:
+def _serialize_cbor(value: SecurityGroupIds) -> list:
     return list(value)
 
 
-def deserialize_cbor(data: list) -> SecurityGroupIds:
+def _deserialize_cbor(data: list) -> SecurityGroupIds:
     return [item for item in data if item is not None]

@@ -19,7 +19,7 @@ class UpdateBrandPublishedVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateBrandPublishedVersionResponse:
+def _deserialize_json(data: dict) -> UpdateBrandPublishedVersionResponse:
     out: UpdateBrandPublishedVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:
         out["request_id"] = data["RequestId"]

@@ -37,7 +37,7 @@ class GetMLTaskRunResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetMLTaskRunResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetMLTaskRunResponse:
     out: GetMLTaskRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("TransformId") is not None:
         out["transform_id"] = data["TransformId"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetMLTaskRunResponse:
     if data.get("Status") is not None:
         import capo_glue.types.task_status_type
 
-        out["status"] = capo_glue.types.task_status_type.deserialize_aws_json_1_1(
+        out["status"] = capo_glue.types.task_status_type._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("LogGroupName") is not None:
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetMLTaskRunResponse:
         import capo_glue.types.task_run_properties
 
         out["properties"] = (
-            capo_glue.types.task_run_properties.deserialize_aws_json_1_1(
+            capo_glue.types.task_run_properties._deserialize_aws_json_1_1(
                 data["Properties"]
             )
         )
@@ -64,19 +64,19 @@ def deserialize_aws_json_1_1(data: dict) -> GetMLTaskRunResponse:
     if data.get("StartedOn") is not None:
         import capo_glue.types.timestamp
 
-        out["started_on"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["started_on"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["StartedOn"]
         )
     if data.get("LastModifiedOn") is not None:
         import capo_glue.types.timestamp
 
-        out["last_modified_on"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["last_modified_on"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["LastModifiedOn"]
         )
     if data.get("CompletedOn") is not None:
         import capo_glue.types.timestamp
 
-        out["completed_on"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["completed_on"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["CompletedOn"]
         )
     if data.get("ExecutionTime") is not None:

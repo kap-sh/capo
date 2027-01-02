@@ -27,7 +27,7 @@ class RenewDomainRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RenewDomainRequest) -> dict:
+def _serialize_aws_json_1_1(value: RenewDomainRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     if "duration_in_years" in value:
@@ -36,14 +36,14 @@ def serialize_aws_json_1_1(value: RenewDomainRequest) -> dict:
     if "consent" in value:
         import capo_route_53_domains.types.consent
 
-        out["Consent"] = capo_route_53_domains.types.consent.serialize_aws_json_1_1(
+        out["Consent"] = capo_route_53_domains.types.consent._serialize_aws_json_1_1(
             value["consent"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RenewDomainRequest) -> dict:
+def _serialize_cbor(value: RenewDomainRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     if "duration_in_years" in value:
@@ -52,7 +52,7 @@ def serialize_cbor(value: RenewDomainRequest) -> dict:
     if "consent" in value:
         import capo_route_53_domains.types.consent
 
-        out["Consent"] = capo_route_53_domains.types.consent.serialize_cbor(
+        out["Consent"] = capo_route_53_domains.types.consent._serialize_cbor(
             value["consent"]
         )
     return out

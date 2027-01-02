@@ -21,7 +21,7 @@ class TransitGatewayAttachmentPropagation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayAttachmentPropagation:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayAttachmentPropagation:
     out: TransitGatewayAttachmentPropagation = {}  # type: ignore[typeddict-item]
     child_transit_gateway_route_table_id = el.find("transitGatewayRouteTableId")
     if child_transit_gateway_route_table_id is not None:
@@ -33,7 +33,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayAttachmentPropagation:
         import capo_ec2.types.transit_gateway_propagation_state
 
         out["state"] = (
-            capo_ec2.types.transit_gateway_propagation_state.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_propagation_state._deserialize_ec2_query(
                 child_state
             )
         )

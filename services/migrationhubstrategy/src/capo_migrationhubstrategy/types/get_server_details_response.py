@@ -24,7 +24,7 @@ class GetServerDetailsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetServerDetailsResponse:
+def _deserialize_json(data: dict) -> GetServerDetailsResponse:
     out: GetServerDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> GetServerDetailsResponse:
         import capo_migrationhubstrategy.types.server_detail
 
         out["server_detail"] = (
-            capo_migrationhubstrategy.types.server_detail.deserialize_json(
+            capo_migrationhubstrategy.types.server_detail._deserialize_json(
                 data["serverDetail"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> GetServerDetailsResponse:
         import capo_migrationhubstrategy.types.associated_applications
 
         out["associated_applications"] = (
-            capo_migrationhubstrategy.types.associated_applications.deserialize_json(
+            capo_migrationhubstrategy.types.associated_applications._deserialize_json(
                 data["associatedApplications"]
             )
         )

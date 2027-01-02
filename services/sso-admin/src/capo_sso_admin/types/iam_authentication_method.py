@@ -14,13 +14,13 @@ class IamAuthenticationMethod(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IamAuthenticationMethod) -> dict:
+def _serialize_aws_json_1_1(value: IamAuthenticationMethod) -> dict:
     out: dict = {}
     out["ActorPolicy"] = value["actor_policy"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IamAuthenticationMethod:
+def _deserialize_aws_json_1_1(data: dict) -> IamAuthenticationMethod:
     out: IamAuthenticationMethod = {}  # type: ignore[typeddict-item]
     if data.get("ActorPolicy") is not None:
         out["actor_policy"] = data["ActorPolicy"]

@@ -17,23 +17,23 @@ class EncryptionConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncryptionConfig) -> dict:
+def _serialize_json(value: EncryptionConfig) -> dict:
     out: dict = {}
     import capo_connect.types.encryption_type
 
-    out["EncryptionType"] = capo_connect.types.encryption_type.serialize_json(
+    out["EncryptionType"] = capo_connect.types.encryption_type._serialize_json(
         value["encryption_type"]
     )
     out["KeyId"] = value["key_id"]
     return out
 
 
-def deserialize_json(data: dict) -> EncryptionConfig:
+def _deserialize_json(data: dict) -> EncryptionConfig:
     out: EncryptionConfig = {}  # type: ignore[typeddict-item]
     if data.get("EncryptionType") is not None:
         import capo_connect.types.encryption_type
 
-        out["encryption_type"] = capo_connect.types.encryption_type.deserialize_json(
+        out["encryption_type"] = capo_connect.types.encryption_type._deserialize_json(
             data["EncryptionType"]
         )
     else:

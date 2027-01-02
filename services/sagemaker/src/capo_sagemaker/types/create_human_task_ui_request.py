@@ -21,20 +21,20 @@ class CreateHumanTaskUiRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateHumanTaskUiRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateHumanTaskUiRequest) -> dict:
     out: dict = {}
     if "human_task_ui_name" in value:
         out["HumanTaskUiName"] = value["human_task_ui_name"]
     if "ui_template" in value:
         import capo_sagemaker.types.ui_template
 
-        out["UiTemplate"] = capo_sagemaker.types.ui_template.serialize_aws_json_1_1(
+        out["UiTemplate"] = capo_sagemaker.types.ui_template._serialize_aws_json_1_1(
             value["ui_template"]
         )
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

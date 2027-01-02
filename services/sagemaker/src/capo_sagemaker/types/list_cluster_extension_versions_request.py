@@ -20,7 +20,7 @@ class ListClusterExtensionVersionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListClusterExtensionVersionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListClusterExtensionVersionsRequest) -> dict:
     out: dict = {}
     if "extension_name" in value:
         out["ExtensionName"] = value["extension_name"]

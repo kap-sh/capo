@@ -21,13 +21,13 @@ class LambdaLinuxProcessParams(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaLinuxProcessParams) -> dict:
+def _serialize_json(value: LambdaLinuxProcessParams) -> dict:
     out: dict = {}
     if "isolation_mode" in value:
         import capo_greengrassv2.types.lambda_isolation_mode
 
         out["isolationMode"] = (
-            capo_greengrassv2.types.lambda_isolation_mode.serialize_json(
+            capo_greengrassv2.types.lambda_isolation_mode._serialize_json(
                 value["isolation_mode"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: LambdaLinuxProcessParams) -> dict:
         import capo_greengrassv2.types.lambda_container_params
 
         out["containerParams"] = (
-            capo_greengrassv2.types.lambda_container_params.serialize_json(
+            capo_greengrassv2.types.lambda_container_params._serialize_json(
                 value["container_params"]
             )
         )

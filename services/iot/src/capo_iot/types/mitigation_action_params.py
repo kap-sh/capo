@@ -41,13 +41,13 @@ class MitigationActionParams(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MitigationActionParams) -> dict:
+def _serialize_json(value: MitigationActionParams) -> dict:
     out: dict = {}
     if "update_device_certificate_params" in value:
         import capo_iot.types.update_device_certificate_params
 
         out["updateDeviceCertificateParams"] = (
-            capo_iot.types.update_device_certificate_params.serialize_json(
+            capo_iot.types.update_device_certificate_params._serialize_json(
                 value["update_device_certificate_params"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_json(value: MitigationActionParams) -> dict:
         import capo_iot.types.update_ca_certificate_params
 
         out["updateCACertificateParams"] = (
-            capo_iot.types.update_ca_certificate_params.serialize_json(
+            capo_iot.types.update_ca_certificate_params._serialize_json(
                 value["update_ca_certificate_params"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_json(value: MitigationActionParams) -> dict:
         import capo_iot.types.add_things_to_thing_group_params
 
         out["addThingsToThingGroupParams"] = (
-            capo_iot.types.add_things_to_thing_group_params.serialize_json(
+            capo_iot.types.add_things_to_thing_group_params._serialize_json(
                 value["add_things_to_thing_group_params"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: MitigationActionParams) -> dict:
         import capo_iot.types.replace_default_policy_version_params
 
         out["replaceDefaultPolicyVersionParams"] = (
-            capo_iot.types.replace_default_policy_version_params.serialize_json(
+            capo_iot.types.replace_default_policy_version_params._serialize_json(
                 value["replace_default_policy_version_params"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_json(value: MitigationActionParams) -> dict:
         import capo_iot.types.enable_io_t_logging_params
 
         out["enableIoTLoggingParams"] = (
-            capo_iot.types.enable_io_t_logging_params.serialize_json(
+            capo_iot.types.enable_io_t_logging_params._serialize_json(
                 value["enable_io_t_logging_params"]
             )
         )
@@ -87,20 +87,20 @@ def serialize_json(value: MitigationActionParams) -> dict:
         import capo_iot.types.publish_finding_to_sns_params
 
         out["publishFindingToSnsParams"] = (
-            capo_iot.types.publish_finding_to_sns_params.serialize_json(
+            capo_iot.types.publish_finding_to_sns_params._serialize_json(
                 value["publish_finding_to_sns_params"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MitigationActionParams:
+def _deserialize_json(data: dict) -> MitigationActionParams:
     out: MitigationActionParams = {}  # type: ignore[typeddict-item]
     if data.get("updateDeviceCertificateParams") is not None:
         import capo_iot.types.update_device_certificate_params
 
         out["update_device_certificate_params"] = (
-            capo_iot.types.update_device_certificate_params.deserialize_json(
+            capo_iot.types.update_device_certificate_params._deserialize_json(
                 data["updateDeviceCertificateParams"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> MitigationActionParams:
         import capo_iot.types.update_ca_certificate_params
 
         out["update_ca_certificate_params"] = (
-            capo_iot.types.update_ca_certificate_params.deserialize_json(
+            capo_iot.types.update_ca_certificate_params._deserialize_json(
                 data["updateCACertificateParams"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> MitigationActionParams:
         import capo_iot.types.add_things_to_thing_group_params
 
         out["add_things_to_thing_group_params"] = (
-            capo_iot.types.add_things_to_thing_group_params.deserialize_json(
+            capo_iot.types.add_things_to_thing_group_params._deserialize_json(
                 data["addThingsToThingGroupParams"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> MitigationActionParams:
         import capo_iot.types.replace_default_policy_version_params
 
         out["replace_default_policy_version_params"] = (
-            capo_iot.types.replace_default_policy_version_params.deserialize_json(
+            capo_iot.types.replace_default_policy_version_params._deserialize_json(
                 data["replaceDefaultPolicyVersionParams"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> MitigationActionParams:
         import capo_iot.types.enable_io_t_logging_params
 
         out["enable_io_t_logging_params"] = (
-            capo_iot.types.enable_io_t_logging_params.deserialize_json(
+            capo_iot.types.enable_io_t_logging_params._deserialize_json(
                 data["enableIoTLoggingParams"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> MitigationActionParams:
         import capo_iot.types.publish_finding_to_sns_params
 
         out["publish_finding_to_sns_params"] = (
-            capo_iot.types.publish_finding_to_sns_params.deserialize_json(
+            capo_iot.types.publish_finding_to_sns_params._deserialize_json(
                 data["publishFindingToSnsParams"]
             )
         )

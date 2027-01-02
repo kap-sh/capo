@@ -17,12 +17,12 @@ class GetGroupsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetGroupsResult:
+def _deserialize_json(data: dict) -> GetGroupsResult:
     out: GetGroupsResult = {}  # type: ignore[typeddict-item]
     if data.get("Groups") is not None:
         import capo_xray.types.group_summary_list
 
-        out["groups"] = capo_xray.types.group_summary_list.deserialize_json(
+        out["groups"] = capo_xray.types.group_summary_list._deserialize_json(
             data["Groups"]
         )
     if data.get("NextToken") is not None:

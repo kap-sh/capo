@@ -30,7 +30,7 @@ class UpdateRuntimeAliasRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRuntimeAliasRequest) -> dict:
+def _serialize_json(value: UpdateRuntimeAliasRequest) -> dict:
     out: dict = {}
     out["RuntimeVersion"] = value["runtime_version"]
     if "description" in value:
@@ -39,7 +39,7 @@ def serialize_json(value: UpdateRuntimeAliasRequest) -> dict:
         import capo_lambda_core.types.runtime_release_lifecycle
 
         out["ReleaseLifecycle"] = (
-            capo_lambda_core.types.runtime_release_lifecycle.serialize_json(
+            capo_lambda_core.types.runtime_release_lifecycle._serialize_json(
                 value["release_lifecycle"]
             )
         )

@@ -9,21 +9,21 @@ CompatibleArchitectures: TypeAlias = list["capo_lambda.types.architecture.Archit
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompatibleArchitectures) -> list:
+def _serialize_json(value: CompatibleArchitectures) -> list:
     import capo_lambda.types.architecture
 
     out: list = []
     for item in value:
-        out.append(capo_lambda.types.architecture.serialize_json(item))
+        out.append(capo_lambda.types.architecture._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> CompatibleArchitectures:
+def _deserialize_json(data: list) -> CompatibleArchitectures:
     import capo_lambda.types.architecture
 
     out: CompatibleArchitectures = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lambda.types.architecture.deserialize_json(item))
+        out.append(capo_lambda.types.architecture._deserialize_json(item))
     return out

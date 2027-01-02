@@ -19,30 +19,30 @@ class ObjectLambdaTransformationConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ObjectLambdaTransformationConfiguration, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_s3_control.types.object_lambda_transformation_configuration_actions_list
 
-    capo_s3_control.types.object_lambda_transformation_configuration_actions_list.serialize_xml(
+    capo_s3_control.types.object_lambda_transformation_configuration_actions_list._serialize_xml(
         value["actions"], el, "Actions"
     )
     import capo_s3_control.types.object_lambda_content_transformation
 
-    capo_s3_control.types.object_lambda_content_transformation.serialize_xml(
+    capo_s3_control.types.object_lambda_content_transformation._serialize_xml(
         value["content_transformation"], el, "ContentTransformation"
     )
 
 
-def deserialize_xml(el: Element) -> ObjectLambdaTransformationConfiguration:
+def _deserialize_xml(el: Element) -> ObjectLambdaTransformationConfiguration:
     out: ObjectLambdaTransformationConfiguration = {}  # type: ignore[typeddict-item]
     child_actions = el.find("Actions")
     if child_actions is not None:
         import capo_s3_control.types.object_lambda_transformation_configuration_actions_list
 
         out["actions"] = (
-            capo_s3_control.types.object_lambda_transformation_configuration_actions_list.deserialize_xml(
+            capo_s3_control.types.object_lambda_transformation_configuration_actions_list._deserialize_xml(
                 child_actions
             )
         )
@@ -53,7 +53,7 @@ def deserialize_xml(el: Element) -> ObjectLambdaTransformationConfiguration:
         import capo_s3_control.types.object_lambda_content_transformation
 
         out["content_transformation"] = (
-            capo_s3_control.types.object_lambda_content_transformation.deserialize_xml(
+            capo_s3_control.types.object_lambda_content_transformation._deserialize_xml(
                 child_content_transformation
             )
         )

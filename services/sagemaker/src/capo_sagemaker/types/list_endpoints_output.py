@@ -19,13 +19,13 @@ class ListEndpointsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListEndpointsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListEndpointsOutput:
     out: ListEndpointsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Endpoints") is not None:
         import capo_sagemaker.types.endpoint_summary_list
 
         out["endpoints"] = (
-            capo_sagemaker.types.endpoint_summary_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.endpoint_summary_list._deserialize_aws_json_1_1(
                 data["Endpoints"]
             )
         )

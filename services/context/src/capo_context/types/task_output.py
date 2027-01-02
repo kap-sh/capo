@@ -19,12 +19,12 @@ TaskOutput: TypeAlias = TaskOutputChangeSetMember | UnknownUnionMember
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TaskOutput:
+def _deserialize_cbor(data: dict) -> TaskOutput:
     if data.get("changeSet") is not None:
         import capo_context.types.change_set_reference
 
         return {
-            "changeSet": capo_context.types.change_set_reference.deserialize_cbor(
+            "changeSet": capo_context.types.change_set_reference._deserialize_cbor(
                 data["changeSet"]
             )
         }

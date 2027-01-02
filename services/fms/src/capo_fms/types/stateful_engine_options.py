@@ -19,19 +19,19 @@ class StatefulEngineOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StatefulEngineOptions:
+def _deserialize_aws_json_1_1(data: dict) -> StatefulEngineOptions:
     out: StatefulEngineOptions = {}  # type: ignore[typeddict-item]
     if data.get("RuleOrder") is not None:
         import capo_fms.types.rule_order
 
-        out["rule_order"] = capo_fms.types.rule_order.deserialize_aws_json_1_1(
+        out["rule_order"] = capo_fms.types.rule_order._deserialize_aws_json_1_1(
             data["RuleOrder"]
         )
     if data.get("StreamExceptionPolicy") is not None:
         import capo_fms.types.stream_exception_policy
 
         out["stream_exception_policy"] = (
-            capo_fms.types.stream_exception_policy.deserialize_aws_json_1_1(
+            capo_fms.types.stream_exception_policy._deserialize_aws_json_1_1(
                 data["StreamExceptionPolicy"]
             )
         )
@@ -39,19 +39,19 @@ def deserialize_aws_json_1_1(data: dict) -> StatefulEngineOptions:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StatefulEngineOptions:
+def _deserialize_cbor(data: dict) -> StatefulEngineOptions:
     out: StatefulEngineOptions = {}  # type: ignore[typeddict-item]
     if data.get("RuleOrder") is not None:
         import capo_fms.types.rule_order
 
-        out["rule_order"] = capo_fms.types.rule_order.deserialize_cbor(
+        out["rule_order"] = capo_fms.types.rule_order._deserialize_cbor(
             data["RuleOrder"]
         )
     if data.get("StreamExceptionPolicy") is not None:
         import capo_fms.types.stream_exception_policy
 
         out["stream_exception_policy"] = (
-            capo_fms.types.stream_exception_policy.deserialize_cbor(
+            capo_fms.types.stream_exception_policy._deserialize_cbor(
                 data["StreamExceptionPolicy"]
             )
         )

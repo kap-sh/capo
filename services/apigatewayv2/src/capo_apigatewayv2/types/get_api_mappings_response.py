@@ -19,12 +19,12 @@ class GetApiMappingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetApiMappingsResponse:
+def _deserialize_json(data: dict) -> GetApiMappingsResponse:
     out: GetApiMappingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_apigatewayv2.types.__list_of_api_mapping
 
-        out["items"] = capo_apigatewayv2.types.__list_of_api_mapping.deserialize_json(
+        out["items"] = capo_apigatewayv2.types.__list_of_api_mapping._deserialize_json(
             data["items"]
         )
     if data.get("nextToken") is not None:

@@ -11,7 +11,7 @@ LatestSyncBlockerList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> LatestSyncBlockerList:
+def _deserialize_aws_json_1_0(data: list) -> LatestSyncBlockerList:
     import capo_codeconnections.types.sync_blocker
 
     out: LatestSyncBlockerList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_0(data: list) -> LatestSyncBlockerList:
         if item is None:
             continue
         out.append(
-            capo_codeconnections.types.sync_blocker.deserialize_aws_json_1_0(item)
+            capo_codeconnections.types.sync_blocker._deserialize_aws_json_1_0(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> LatestSyncBlockerList:
+def _deserialize_cbor(data: list) -> LatestSyncBlockerList:
     import capo_codeconnections.types.sync_blocker
 
     out: LatestSyncBlockerList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codeconnections.types.sync_blocker.deserialize_cbor(item))
+        out.append(capo_codeconnections.types.sync_blocker._deserialize_cbor(item))
     return out

@@ -81,13 +81,13 @@ class BatchReadSuccessfulResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchReadSuccessfulResponse:
+def _deserialize_json(data: dict) -> BatchReadSuccessfulResponse:
     out: BatchReadSuccessfulResponse = {}  # type: ignore[typeddict-item]
     if data.get("ListObjectAttributes") is not None:
         import capo_clouddirectory.types.batch_list_object_attributes_response
 
         out["list_object_attributes"] = (
-            capo_clouddirectory.types.batch_list_object_attributes_response.deserialize_json(
+            capo_clouddirectory.types.batch_list_object_attributes_response._deserialize_json(
                 data["ListObjectAttributes"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> BatchReadSuccessfulResponse:
         import capo_clouddirectory.types.batch_list_object_children_response
 
         out["list_object_children"] = (
-            capo_clouddirectory.types.batch_list_object_children_response.deserialize_json(
+            capo_clouddirectory.types.batch_list_object_children_response._deserialize_json(
                 data["ListObjectChildren"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> BatchReadSuccessfulResponse:
         import capo_clouddirectory.types.batch_get_object_information_response
 
         out["get_object_information"] = (
-            capo_clouddirectory.types.batch_get_object_information_response.deserialize_json(
+            capo_clouddirectory.types.batch_get_object_information_response._deserialize_json(
                 data["GetObjectInformation"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> BatchReadSuccessfulResponse:
         import capo_clouddirectory.types.batch_get_object_attributes_response
 
         out["get_object_attributes"] = (
-            capo_clouddirectory.types.batch_get_object_attributes_response.deserialize_json(
+            capo_clouddirectory.types.batch_get_object_attributes_response._deserialize_json(
                 data["GetObjectAttributes"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> BatchReadSuccessfulResponse:
         import capo_clouddirectory.types.batch_list_attached_indices_response
 
         out["list_attached_indices"] = (
-            capo_clouddirectory.types.batch_list_attached_indices_response.deserialize_json(
+            capo_clouddirectory.types.batch_list_attached_indices_response._deserialize_json(
                 data["ListAttachedIndices"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_json(data: dict) -> BatchReadSuccessfulResponse:
         import capo_clouddirectory.types.batch_list_object_parent_paths_response
 
         out["list_object_parent_paths"] = (
-            capo_clouddirectory.types.batch_list_object_parent_paths_response.deserialize_json(
+            capo_clouddirectory.types.batch_list_object_parent_paths_response._deserialize_json(
                 data["ListObjectParentPaths"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_json(data: dict) -> BatchReadSuccessfulResponse:
         import capo_clouddirectory.types.batch_list_object_policies_response
 
         out["list_object_policies"] = (
-            capo_clouddirectory.types.batch_list_object_policies_response.deserialize_json(
+            capo_clouddirectory.types.batch_list_object_policies_response._deserialize_json(
                 data["ListObjectPolicies"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_json(data: dict) -> BatchReadSuccessfulResponse:
         import capo_clouddirectory.types.batch_list_policy_attachments_response
 
         out["list_policy_attachments"] = (
-            capo_clouddirectory.types.batch_list_policy_attachments_response.deserialize_json(
+            capo_clouddirectory.types.batch_list_policy_attachments_response._deserialize_json(
                 data["ListPolicyAttachments"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_json(data: dict) -> BatchReadSuccessfulResponse:
         import capo_clouddirectory.types.batch_lookup_policy_response
 
         out["lookup_policy"] = (
-            capo_clouddirectory.types.batch_lookup_policy_response.deserialize_json(
+            capo_clouddirectory.types.batch_lookup_policy_response._deserialize_json(
                 data["LookupPolicy"]
             )
         )
@@ -159,7 +159,7 @@ def deserialize_json(data: dict) -> BatchReadSuccessfulResponse:
         import capo_clouddirectory.types.batch_list_index_response
 
         out["list_index"] = (
-            capo_clouddirectory.types.batch_list_index_response.deserialize_json(
+            capo_clouddirectory.types.batch_list_index_response._deserialize_json(
                 data["ListIndex"]
             )
         )
@@ -167,7 +167,7 @@ def deserialize_json(data: dict) -> BatchReadSuccessfulResponse:
         import capo_clouddirectory.types.batch_list_outgoing_typed_links_response
 
         out["list_outgoing_typed_links"] = (
-            capo_clouddirectory.types.batch_list_outgoing_typed_links_response.deserialize_json(
+            capo_clouddirectory.types.batch_list_outgoing_typed_links_response._deserialize_json(
                 data["ListOutgoingTypedLinks"]
             )
         )
@@ -175,7 +175,7 @@ def deserialize_json(data: dict) -> BatchReadSuccessfulResponse:
         import capo_clouddirectory.types.batch_list_incoming_typed_links_response
 
         out["list_incoming_typed_links"] = (
-            capo_clouddirectory.types.batch_list_incoming_typed_links_response.deserialize_json(
+            capo_clouddirectory.types.batch_list_incoming_typed_links_response._deserialize_json(
                 data["ListIncomingTypedLinks"]
             )
         )
@@ -183,7 +183,7 @@ def deserialize_json(data: dict) -> BatchReadSuccessfulResponse:
         import capo_clouddirectory.types.batch_get_link_attributes_response
 
         out["get_link_attributes"] = (
-            capo_clouddirectory.types.batch_get_link_attributes_response.deserialize_json(
+            capo_clouddirectory.types.batch_get_link_attributes_response._deserialize_json(
                 data["GetLinkAttributes"]
             )
         )
@@ -191,7 +191,7 @@ def deserialize_json(data: dict) -> BatchReadSuccessfulResponse:
         import capo_clouddirectory.types.batch_list_object_parents_response
 
         out["list_object_parents"] = (
-            capo_clouddirectory.types.batch_list_object_parents_response.deserialize_json(
+            capo_clouddirectory.types.batch_list_object_parents_response._deserialize_json(
                 data["ListObjectParents"]
             )
         )

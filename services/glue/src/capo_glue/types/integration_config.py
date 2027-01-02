@@ -25,7 +25,7 @@ class IntegrationConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IntegrationConfig) -> dict:
+def _serialize_aws_json_1_1(value: IntegrationConfig) -> dict:
     out: dict = {}
     if "refresh_interval" in value:
         out["RefreshInterval"] = value["refresh_interval"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: IntegrationConfig) -> dict:
         import capo_glue.types.integration_source_properties_map
 
         out["SourceProperties"] = (
-            capo_glue.types.integration_source_properties_map.serialize_aws_json_1_1(
+            capo_glue.types.integration_source_properties_map._serialize_aws_json_1_1(
                 value["source_properties"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: IntegrationConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IntegrationConfig:
+def _deserialize_aws_json_1_1(data: dict) -> IntegrationConfig:
     out: IntegrationConfig = {}  # type: ignore[typeddict-item]
     if data.get("RefreshInterval") is not None:
         out["refresh_interval"] = data["RefreshInterval"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> IntegrationConfig:
         import capo_glue.types.integration_source_properties_map
 
         out["source_properties"] = (
-            capo_glue.types.integration_source_properties_map.deserialize_aws_json_1_1(
+            capo_glue.types.integration_source_properties_map._deserialize_aws_json_1_1(
                 data["SourceProperties"]
             )
         )

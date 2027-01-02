@@ -34,7 +34,7 @@ class EvaluatedRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EvaluatedRule:
+def _deserialize_aws_json_1_1(data: dict) -> EvaluatedRule:
     out: EvaluatedRule = {}  # type: ignore[typeddict-item]
     if data.get("ruleId") is not None:
         out["rule_id"] = data["ruleId"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> EvaluatedRule:
         import capo_frauddetector.types.list_of_strings
 
         out["outcomes"] = (
-            capo_frauddetector.types.list_of_strings.deserialize_aws_json_1_1(
+            capo_frauddetector.types.list_of_strings._deserialize_aws_json_1_1(
                 data["outcomes"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> EvaluatedRule:
     return out
 
 
-def redact_sensitive(value: EvaluatedRule) -> dict[str, Any]:
+def _redact_sensitive(value: EvaluatedRule) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expression" in value:
         out["expression"] = "*** Sensitive Data Redacted ***"

@@ -22,13 +22,13 @@ class ListWorkspaceInstancesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListWorkspaceInstancesRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListWorkspaceInstancesRequest) -> dict:
     out: dict = {}
     if "provision_states" in value:
         import capo_workspaces_instances.types.provision_states
 
         out["ProvisionStates"] = (
-            capo_workspaces_instances.types.provision_states.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.provision_states._serialize_aws_json_1_0(
                 value["provision_states"]
             )
         )
@@ -40,13 +40,13 @@ def serialize_aws_json_1_0(value: ListWorkspaceInstancesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListWorkspaceInstancesRequest) -> dict:
+def _serialize_cbor(value: ListWorkspaceInstancesRequest) -> dict:
     out: dict = {}
     if "provision_states" in value:
         import capo_workspaces_instances.types.provision_states
 
         out["ProvisionStates"] = (
-            capo_workspaces_instances.types.provision_states.serialize_cbor(
+            capo_workspaces_instances.types.provision_states._serialize_cbor(
                 value["provision_states"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_cbor(value: ListWorkspaceInstancesRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: ListWorkspaceInstancesRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ListWorkspaceInstancesRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:
         out["next_token"] = "*** Sensitive Data Redacted ***"

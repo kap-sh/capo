@@ -9,12 +9,12 @@ Problems: TypeAlias = list["capo_device_farm.types.problem.Problem"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Problems:
+def _deserialize_aws_json_1_1(data: list) -> Problems:
     import capo_device_farm.types.problem
 
     out: Problems = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_device_farm.types.problem.deserialize_aws_json_1_1(item))
+        out.append(capo_device_farm.types.problem._deserialize_aws_json_1_1(item))
     return out

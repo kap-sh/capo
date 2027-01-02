@@ -21,7 +21,7 @@ class EntitlementUsage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EntitlementUsage:
+def _deserialize_aws_json_1_1(data: dict) -> EntitlementUsage:
     out: EntitlementUsage = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntitlementUsage:
         import capo_license_manager.types.entitlement_data_unit
 
         out["unit"] = (
-            capo_license_manager.types.entitlement_data_unit.deserialize_aws_json_1_1(
+            capo_license_manager.types.entitlement_data_unit._deserialize_aws_json_1_1(
                 data["Unit"]
             )
         )

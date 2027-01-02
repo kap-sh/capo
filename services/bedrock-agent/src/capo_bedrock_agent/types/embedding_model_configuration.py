@@ -16,26 +16,26 @@ class EmbeddingModelConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmbeddingModelConfiguration) -> dict:
+def _serialize_json(value: EmbeddingModelConfiguration) -> dict:
     out: dict = {}
     if "bedrock_embedding_model_configuration" in value:
         import capo_bedrock_agent.types.bedrock_embedding_model_configuration
 
         out["bedrockEmbeddingModelConfiguration"] = (
-            capo_bedrock_agent.types.bedrock_embedding_model_configuration.serialize_json(
+            capo_bedrock_agent.types.bedrock_embedding_model_configuration._serialize_json(
                 value["bedrock_embedding_model_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EmbeddingModelConfiguration:
+def _deserialize_json(data: dict) -> EmbeddingModelConfiguration:
     out: EmbeddingModelConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("bedrockEmbeddingModelConfiguration") is not None:
         import capo_bedrock_agent.types.bedrock_embedding_model_configuration
 
         out["bedrock_embedding_model_configuration"] = (
-            capo_bedrock_agent.types.bedrock_embedding_model_configuration.deserialize_json(
+            capo_bedrock_agent.types.bedrock_embedding_model_configuration._deserialize_json(
                 data["bedrockEmbeddingModelConfiguration"]
             )
         )

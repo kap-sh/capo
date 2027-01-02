@@ -14,25 +14,25 @@ class SplitString(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SplitString) -> dict:
+def _serialize_aws_json_1_1(value: SplitString) -> dict:
     out: dict = {}
     import capo_cloudwatch_logs.types.split_string_entries
 
     out["entries"] = (
-        capo_cloudwatch_logs.types.split_string_entries.serialize_aws_json_1_1(
+        capo_cloudwatch_logs.types.split_string_entries._serialize_aws_json_1_1(
             value["entries"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SplitString:
+def _deserialize_aws_json_1_1(data: dict) -> SplitString:
     out: SplitString = {}  # type: ignore[typeddict-item]
     if data.get("entries") is not None:
         import capo_cloudwatch_logs.types.split_string_entries
 
         out["entries"] = (
-            capo_cloudwatch_logs.types.split_string_entries.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.split_string_entries._deserialize_aws_json_1_1(
                 data["entries"]
             )
         )

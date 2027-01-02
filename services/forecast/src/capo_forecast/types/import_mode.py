@@ -9,9 +9,9 @@ ImportMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportMode) -> str:
+def _serialize_aws_json_1_1(value: ImportMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ImportMode:
+def _deserialize_aws_json_1_1(data: str) -> ImportMode:
     return cast(ImportMode, data)

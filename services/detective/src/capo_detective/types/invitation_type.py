@@ -9,5 +9,5 @@ InvitationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> InvitationType:
+def _deserialize_json(data: str) -> InvitationType:
     return cast(InvitationType, data)

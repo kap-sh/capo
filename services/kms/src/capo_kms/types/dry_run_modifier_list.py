@@ -11,10 +11,10 @@ DryRunModifierList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DryRunModifierList) -> list:
+def _serialize_aws_json_1_1(value: DryRunModifierList) -> list:
     import capo_kms.types.dry_run_modifier_type
 
     out: list = []
     for item in value:
-        out.append(capo_kms.types.dry_run_modifier_type.serialize_aws_json_1_1(item))
+        out.append(capo_kms.types.dry_run_modifier_type._serialize_aws_json_1_1(item))
     return out

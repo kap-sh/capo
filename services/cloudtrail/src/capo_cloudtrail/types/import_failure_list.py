@@ -11,7 +11,7 @@ ImportFailureList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ImportFailureList:
+def _deserialize_aws_json_1_1(data: list) -> ImportFailureList:
     import capo_cloudtrail.types.import_failure_list_item
 
     out: ImportFailureList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ImportFailureList:
         if item is None:
             continue
         out.append(
-            capo_cloudtrail.types.import_failure_list_item.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.import_failure_list_item._deserialize_aws_json_1_1(
                 item
             )
         )

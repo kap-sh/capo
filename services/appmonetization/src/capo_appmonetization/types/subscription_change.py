@@ -14,12 +14,12 @@ class SubscriptionChange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SubscriptionChange:
+def _deserialize_json(data: dict) -> SubscriptionChange:
     out: SubscriptionChange = {}  # type: ignore[typeddict-item]
     if data.get("effectiveAt") is not None:
         import capo_appmonetization.types.timestamp
 
-        out["effective_at"] = capo_appmonetization.types.timestamp.deserialize_json(
+        out["effective_at"] = capo_appmonetization.types.timestamp._deserialize_json(
             data["effectiveAt"]
         )
     else:

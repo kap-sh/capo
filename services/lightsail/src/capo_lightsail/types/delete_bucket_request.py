@@ -17,7 +17,7 @@ class DeleteBucketRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteBucketRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteBucketRequest) -> dict:
     out: dict = {}
     out["bucketName"] = value["bucket_name"]
     if "force_delete" in value:

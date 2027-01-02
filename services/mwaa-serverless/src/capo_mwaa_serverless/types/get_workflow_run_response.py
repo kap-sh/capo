@@ -36,7 +36,7 @@ class GetWorkflowRunResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetWorkflowRunResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetWorkflowRunResponse:
     out: GetWorkflowRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("WorkflowArn") is not None:
         out["workflow_arn"] = data["WorkflowArn"]
@@ -47,14 +47,14 @@ def deserialize_aws_json_1_0(data: dict) -> GetWorkflowRunResponse:
     if data.get("RunType") is not None:
         import capo_mwaa_serverless.types.run_type
 
-        out["run_type"] = capo_mwaa_serverless.types.run_type.deserialize_aws_json_1_0(
+        out["run_type"] = capo_mwaa_serverless.types.run_type._deserialize_aws_json_1_0(
             data["RunType"]
         )
     if data.get("OverrideParameters") is not None:
         import capo_mwaa_serverless.types.object_map
 
         out["override_parameters"] = (
-            capo_mwaa_serverless.types.object_map.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.object_map._deserialize_aws_json_1_0(
                 data["OverrideParameters"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetWorkflowRunResponse:
         import capo_mwaa_serverless.types.workflow_run_detail
 
         out["run_detail"] = (
-            capo_mwaa_serverless.types.workflow_run_detail.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.workflow_run_detail._deserialize_aws_json_1_0(
                 data["RunDetail"]
             )
         )
@@ -70,14 +70,14 @@ def deserialize_aws_json_1_0(data: dict) -> GetWorkflowRunResponse:
         import capo_mwaa_serverless.types.on_behalf_of_details
 
         out["on_behalf_of"] = (
-            capo_mwaa_serverless.types.on_behalf_of_details.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.on_behalf_of_details._deserialize_aws_json_1_0(
                 data["OnBehalfOf"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetWorkflowRunResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetWorkflowRunResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "override_parameters" in value:
         out["override_parameters"] = "*** Sensitive Data Redacted ***"
@@ -85,7 +85,7 @@ def redact_sensitive(value: GetWorkflowRunResponse) -> dict[str, Any]:
         import capo_mwaa_serverless.types.on_behalf_of_details
 
         out["on_behalf_of"] = (
-            capo_mwaa_serverless.types.on_behalf_of_details.redact_sensitive(
+            capo_mwaa_serverless.types.on_behalf_of_details._redact_sensitive(
                 value["on_behalf_of"]
             )
         )

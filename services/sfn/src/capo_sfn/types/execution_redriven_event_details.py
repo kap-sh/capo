@@ -14,7 +14,7 @@ class ExecutionRedrivenEventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ExecutionRedrivenEventDetails:
+def _deserialize_aws_json_1_0(data: dict) -> ExecutionRedrivenEventDetails:
     out: ExecutionRedrivenEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("redriveCount") is not None:
         out["redrive_count"] = data["redriveCount"]

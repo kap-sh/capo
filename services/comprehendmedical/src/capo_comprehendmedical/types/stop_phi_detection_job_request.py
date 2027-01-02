@@ -14,14 +14,14 @@ class StopPHIDetectionJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopPHIDetectionJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: StopPHIDetectionJobRequest) -> dict:
     out: dict = {}
     out["JobId"] = value["job_id"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StopPHIDetectionJobRequest) -> dict:
+def _serialize_cbor(value: StopPHIDetectionJobRequest) -> dict:
     out: dict = {}
     out["JobId"] = value["job_id"]
     return out

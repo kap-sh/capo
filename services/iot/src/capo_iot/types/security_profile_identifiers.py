@@ -11,12 +11,12 @@ SecurityProfileIdentifiers: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SecurityProfileIdentifiers:
+def _deserialize_json(data: list) -> SecurityProfileIdentifiers:
     import capo_iot.types.security_profile_identifier
 
     out: SecurityProfileIdentifiers = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.security_profile_identifier.deserialize_json(item))
+        out.append(capo_iot.types.security_profile_identifier._deserialize_json(item))
     return out

@@ -21,7 +21,7 @@ class PutAppInstanceUserExpirationSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutAppInstanceUserExpirationSettingsResponse:
+def _deserialize_json(data: dict) -> PutAppInstanceUserExpirationSettingsResponse:
     out: PutAppInstanceUserExpirationSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppInstanceUserArn") is not None:
         out["app_instance_user_arn"] = data["AppInstanceUserArn"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> PutAppInstanceUserExpirationSettingsResponse
         import capo_chime_sdk_identity.types.expiration_settings
 
         out["expiration_settings"] = (
-            capo_chime_sdk_identity.types.expiration_settings.deserialize_json(
+            capo_chime_sdk_identity.types.expiration_settings._deserialize_json(
                 data["ExpirationSettings"]
             )
         )

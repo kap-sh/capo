@@ -29,12 +29,12 @@ class SearchJobBackupsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchJobBackupsResult:
+def _deserialize_json(data: dict) -> SearchJobBackupsResult:
     out: SearchJobBackupsResult = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_backupsearch.types.search_job_state
 
-        out["status"] = capo_backupsearch.types.search_job_state.deserialize_json(
+        out["status"] = capo_backupsearch.types.search_job_state._deserialize_json(
             data["Status"]
         )
     if data.get("StatusMessage") is not None:
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> SearchJobBackupsResult:
     if data.get("ResourceType") is not None:
         import capo_backupsearch.types.resource_type
 
-        out["resource_type"] = capo_backupsearch.types.resource_type.deserialize_json(
+        out["resource_type"] = capo_backupsearch.types.resource_type._deserialize_json(
             data["ResourceType"]
         )
     if data.get("BackupResourceArn") is not None:
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> SearchJobBackupsResult:
         import capo_backupsearch.types._prelude.timestamp
 
         out["index_creation_time"] = (
-            capo_backupsearch.types._prelude.timestamp.deserialize_json(
+            capo_backupsearch.types._prelude.timestamp._deserialize_json(
                 data["IndexCreationTime"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> SearchJobBackupsResult:
         import capo_backupsearch.types._prelude.timestamp
 
         out["backup_creation_time"] = (
-            capo_backupsearch.types._prelude.timestamp.deserialize_json(
+            capo_backupsearch.types._prelude.timestamp._deserialize_json(
                 data["BackupCreationTime"]
             )
         )

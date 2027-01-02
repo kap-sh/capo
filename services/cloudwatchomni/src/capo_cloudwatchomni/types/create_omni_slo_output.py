@@ -16,12 +16,12 @@ class CreateOmniSloOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateOmniSloOutput:
+def _deserialize_cbor(data: dict) -> CreateOmniSloOutput:
     out: CreateOmniSloOutput = {}  # type: ignore[typeddict-item]
     if data.get("slo") is not None:
         import capo_cloudwatchomni.types.omni_slo
 
-        out["slo"] = capo_cloudwatchomni.types.omni_slo.deserialize_cbor(data["slo"])
+        out["slo"] = capo_cloudwatchomni.types.omni_slo._deserialize_cbor(data["slo"])
     else:
         raise DeserializationError("CreateOmniSloOutput.slo required")
     return out

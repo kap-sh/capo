@@ -11,21 +11,21 @@ DetectorDebugOptions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetectorDebugOptions) -> list:
+def _serialize_json(value: DetectorDebugOptions) -> list:
     import capo_iot_events.types.detector_debug_option
 
     out: list = []
     for item in value:
-        out.append(capo_iot_events.types.detector_debug_option.serialize_json(item))
+        out.append(capo_iot_events.types.detector_debug_option._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> DetectorDebugOptions:
+def _deserialize_json(data: list) -> DetectorDebugOptions:
     import capo_iot_events.types.detector_debug_option
 
     out: DetectorDebugOptions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot_events.types.detector_debug_option.deserialize_json(item))
+        out.append(capo_iot_events.types.detector_debug_option._deserialize_json(item))
     return out

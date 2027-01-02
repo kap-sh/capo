@@ -26,13 +26,13 @@ class UpdateMethodResponseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMethodResponseRequest) -> dict:
+def _serialize_json(value: UpdateMethodResponseRequest) -> dict:
     out: dict = {}
     if "patch_operations" in value:
         import capo_api_gateway.types.list_of_patch_operation
 
         out["patchOperations"] = (
-            capo_api_gateway.types.list_of_patch_operation.serialize_json(
+            capo_api_gateway.types.list_of_patch_operation._serialize_json(
                 value["patch_operations"]
             )
         )

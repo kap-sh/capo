@@ -18,37 +18,37 @@ class TenantConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: TenantConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(value: TenantConfig, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "parameter_definitions" in value:
         import capo_cloudfront.types.parameter_definitions
 
-        capo_cloudfront.types.parameter_definitions.serialize_xml(
+        capo_cloudfront.types.parameter_definitions._serialize_xml(
             value["parameter_definitions"], el, "ParameterDefinitions"
         )
 
 
-def deserialize_xml(el: Element) -> TenantConfig:
+def _deserialize_xml(el: Element) -> TenantConfig:
     out: TenantConfig = {}  # type: ignore[typeddict-item]
     child_parameter_definitions = el.find("ParameterDefinitions")
     if child_parameter_definitions is not None:
         import capo_cloudfront.types.parameter_definitions
 
         out["parameter_definitions"] = (
-            capo_cloudfront.types.parameter_definitions.deserialize_xml(
+            capo_cloudfront.types.parameter_definitions._deserialize_xml(
                 child_parameter_definitions
             )
         )
     return out
 
 
-def redact_sensitive(value: TenantConfig) -> dict[str, Any]:
+def _redact_sensitive(value: TenantConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameter_definitions" in value:
         import capo_cloudfront.types.parameter_definitions
 
         out["parameter_definitions"] = (
-            capo_cloudfront.types.parameter_definitions.redact_sensitive(
+            capo_cloudfront.types.parameter_definitions._redact_sensitive(
                 value["parameter_definitions"]
             )
         )

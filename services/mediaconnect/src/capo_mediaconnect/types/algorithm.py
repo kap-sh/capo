@@ -10,9 +10,9 @@ Algorithm: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Algorithm) -> str:
+def _serialize_json(value: Algorithm) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Algorithm:
+def _deserialize_json(data: str) -> Algorithm:
     return cast(Algorithm, data)

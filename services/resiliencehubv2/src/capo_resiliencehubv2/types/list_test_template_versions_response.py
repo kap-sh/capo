@@ -17,13 +17,13 @@ class ListTestTemplateVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTestTemplateVersionsResponse:
+def _deserialize_json(data: dict) -> ListTestTemplateVersionsResponse:
     out: ListTestTemplateVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("testTemplateVersions") is not None:
         import capo_resiliencehubv2.types.test_template_version_summary_list
 
         out["test_template_versions"] = (
-            capo_resiliencehubv2.types.test_template_version_summary_list.deserialize_json(
+            capo_resiliencehubv2.types.test_template_version_summary_list._deserialize_json(
                 data["testTemplateVersions"]
             )
         )

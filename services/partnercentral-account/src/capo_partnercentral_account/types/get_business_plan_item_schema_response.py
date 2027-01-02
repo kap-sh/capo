@@ -23,7 +23,7 @@ class GetBusinessPlanItemSchemaResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetBusinessPlanItemSchemaResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetBusinessPlanItemSchemaResponse:
     out: GetBusinessPlanItemSchemaResponse = {}  # type: ignore[typeddict-item]
     if data.get("PlanId") is not None:
         out["plan_id"] = data["PlanId"]

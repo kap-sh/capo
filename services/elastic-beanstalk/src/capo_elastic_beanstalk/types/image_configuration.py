@@ -19,19 +19,19 @@ class ImageConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ImageConfiguration, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "source" in value:
         import capo_elastic_beanstalk.types.image_source
 
-        capo_elastic_beanstalk.types.image_source.serialize_query(
+        capo_elastic_beanstalk.types.image_source._serialize_query(
             value["source"], pairs, f"{key_prefix}Source"
         )
     if "build" in value:
         import capo_elastic_beanstalk.types.image_build_configuration
 
-        capo_elastic_beanstalk.types.image_build_configuration.serialize_query(
+        capo_elastic_beanstalk.types.image_build_configuration._serialize_query(
             value["build"], pairs, f"{key_prefix}Build"
         )

@@ -20,7 +20,7 @@ class DeleteVocabularyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteVocabularyResponse:
+def _deserialize_json(data: dict) -> DeleteVocabularyResponse:
     out: DeleteVocabularyResponse = {}  # type: ignore[typeddict-item]
     if data.get("VocabularyArn") is not None:
         out["vocabulary_arn"] = data["VocabularyArn"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> DeleteVocabularyResponse:
     if data.get("State") is not None:
         import capo_connect.types.vocabulary_state
 
-        out["state"] = capo_connect.types.vocabulary_state.deserialize_json(
+        out["state"] = capo_connect.types.vocabulary_state._deserialize_json(
             data["State"]
         )
     else:

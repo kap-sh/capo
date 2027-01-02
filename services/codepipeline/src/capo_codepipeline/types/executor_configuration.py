@@ -21,13 +21,13 @@ class ExecutorConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExecutorConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ExecutorConfiguration) -> dict:
     out: dict = {}
     if "lambda_executor_configuration" in value:
         import capo_codepipeline.types.lambda_executor_configuration
 
         out["lambdaExecutorConfiguration"] = (
-            capo_codepipeline.types.lambda_executor_configuration.serialize_aws_json_1_1(
+            capo_codepipeline.types.lambda_executor_configuration._serialize_aws_json_1_1(
                 value["lambda_executor_configuration"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: ExecutorConfiguration) -> dict:
         import capo_codepipeline.types.job_worker_executor_configuration
 
         out["jobWorkerExecutorConfiguration"] = (
-            capo_codepipeline.types.job_worker_executor_configuration.serialize_aws_json_1_1(
+            capo_codepipeline.types.job_worker_executor_configuration._serialize_aws_json_1_1(
                 value["job_worker_executor_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ExecutorConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ExecutorConfiguration:
     out: ExecutorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("lambdaExecutorConfiguration") is not None:
         import capo_codepipeline.types.lambda_executor_configuration
 
         out["lambda_executor_configuration"] = (
-            capo_codepipeline.types.lambda_executor_configuration.deserialize_aws_json_1_1(
+            capo_codepipeline.types.lambda_executor_configuration._deserialize_aws_json_1_1(
                 data["lambdaExecutorConfiguration"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExecutorConfiguration:
         import capo_codepipeline.types.job_worker_executor_configuration
 
         out["job_worker_executor_configuration"] = (
-            capo_codepipeline.types.job_worker_executor_configuration.deserialize_aws_json_1_1(
+            capo_codepipeline.types.job_worker_executor_configuration._deserialize_aws_json_1_1(
                 data["jobWorkerExecutorConfiguration"]
             )
         )
@@ -64,13 +64,13 @@ def deserialize_aws_json_1_1(data: dict) -> ExecutorConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExecutorConfiguration) -> dict:
+def _serialize_cbor(value: ExecutorConfiguration) -> dict:
     out: dict = {}
     if "lambda_executor_configuration" in value:
         import capo_codepipeline.types.lambda_executor_configuration
 
         out["lambdaExecutorConfiguration"] = (
-            capo_codepipeline.types.lambda_executor_configuration.serialize_cbor(
+            capo_codepipeline.types.lambda_executor_configuration._serialize_cbor(
                 value["lambda_executor_configuration"]
             )
         )
@@ -78,20 +78,20 @@ def serialize_cbor(value: ExecutorConfiguration) -> dict:
         import capo_codepipeline.types.job_worker_executor_configuration
 
         out["jobWorkerExecutorConfiguration"] = (
-            capo_codepipeline.types.job_worker_executor_configuration.serialize_cbor(
+            capo_codepipeline.types.job_worker_executor_configuration._serialize_cbor(
                 value["job_worker_executor_configuration"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ExecutorConfiguration:
+def _deserialize_cbor(data: dict) -> ExecutorConfiguration:
     out: ExecutorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("lambdaExecutorConfiguration") is not None:
         import capo_codepipeline.types.lambda_executor_configuration
 
         out["lambda_executor_configuration"] = (
-            capo_codepipeline.types.lambda_executor_configuration.deserialize_cbor(
+            capo_codepipeline.types.lambda_executor_configuration._deserialize_cbor(
                 data["lambdaExecutorConfiguration"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_cbor(data: dict) -> ExecutorConfiguration:
         import capo_codepipeline.types.job_worker_executor_configuration
 
         out["job_worker_executor_configuration"] = (
-            capo_codepipeline.types.job_worker_executor_configuration.deserialize_cbor(
+            capo_codepipeline.types.job_worker_executor_configuration._deserialize_cbor(
                 data["jobWorkerExecutorConfiguration"]
             )
         )

@@ -22,7 +22,7 @@ class AutoUpgradeMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AutoUpgradeMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> AutoUpgradeMetadata:
     out: AutoUpgradeMetadata = {}  # type: ignore[typeddict-item]
     if data.get("TargetVersion") is not None:
         out["target_version"] = data["TargetVersion"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutoUpgradeMetadata:
     if data.get("Status") is not None:
         import capo_glue.types.auto_upgrade_status
 
-        out["status"] = capo_glue.types.auto_upgrade_status.deserialize_aws_json_1_1(
+        out["status"] = capo_glue.types.auto_upgrade_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("AnalysisId") is not None:

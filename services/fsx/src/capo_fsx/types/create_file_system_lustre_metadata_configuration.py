@@ -19,14 +19,16 @@ class CreateFileSystemLustreMetadataConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateFileSystemLustreMetadataConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: CreateFileSystemLustreMetadataConfiguration) -> dict:
     out: dict = {}
     if "iops" in value:
         out["Iops"] = value["iops"]
     if "mode" in value:
         import capo_fsx.types.metadata_configuration_mode
 
-        out["Mode"] = capo_fsx.types.metadata_configuration_mode.serialize_aws_json_1_1(
-            value["mode"]
+        out["Mode"] = (
+            capo_fsx.types.metadata_configuration_mode._serialize_aws_json_1_1(
+                value["mode"]
+            )
         )
     return out

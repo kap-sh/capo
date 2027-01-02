@@ -20,12 +20,12 @@ class ListOutboundResponsibilityTransfersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListOutboundResponsibilityTransfersRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListOutboundResponsibilityTransfersRequest) -> dict:
     out: dict = {}
     import capo_organizations.types.responsibility_transfer_type
 
     out["Type"] = (
-        capo_organizations.types.responsibility_transfer_type.serialize_aws_json_1_1(
+        capo_organizations.types.responsibility_transfer_type._serialize_aws_json_1_1(
             value["type"]
         )
     )

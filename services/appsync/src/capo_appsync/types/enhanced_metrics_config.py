@@ -22,39 +22,39 @@ class EnhancedMetricsConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnhancedMetricsConfig) -> dict:
+def _serialize_json(value: EnhancedMetricsConfig) -> dict:
     out: dict = {}
     import capo_appsync.types.resolver_level_metrics_behavior
 
     out["resolverLevelMetricsBehavior"] = (
-        capo_appsync.types.resolver_level_metrics_behavior.serialize_json(
+        capo_appsync.types.resolver_level_metrics_behavior._serialize_json(
             value["resolver_level_metrics_behavior"]
         )
     )
     import capo_appsync.types.data_source_level_metrics_behavior
 
     out["dataSourceLevelMetricsBehavior"] = (
-        capo_appsync.types.data_source_level_metrics_behavior.serialize_json(
+        capo_appsync.types.data_source_level_metrics_behavior._serialize_json(
             value["data_source_level_metrics_behavior"]
         )
     )
     import capo_appsync.types.operation_level_metrics_config
 
     out["operationLevelMetricsConfig"] = (
-        capo_appsync.types.operation_level_metrics_config.serialize_json(
+        capo_appsync.types.operation_level_metrics_config._serialize_json(
             value["operation_level_metrics_config"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> EnhancedMetricsConfig:
+def _deserialize_json(data: dict) -> EnhancedMetricsConfig:
     out: EnhancedMetricsConfig = {}  # type: ignore[typeddict-item]
     if data.get("resolverLevelMetricsBehavior") is not None:
         import capo_appsync.types.resolver_level_metrics_behavior
 
         out["resolver_level_metrics_behavior"] = (
-            capo_appsync.types.resolver_level_metrics_behavior.deserialize_json(
+            capo_appsync.types.resolver_level_metrics_behavior._deserialize_json(
                 data["resolverLevelMetricsBehavior"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> EnhancedMetricsConfig:
         import capo_appsync.types.data_source_level_metrics_behavior
 
         out["data_source_level_metrics_behavior"] = (
-            capo_appsync.types.data_source_level_metrics_behavior.deserialize_json(
+            capo_appsync.types.data_source_level_metrics_behavior._deserialize_json(
                 data["dataSourceLevelMetricsBehavior"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> EnhancedMetricsConfig:
         import capo_appsync.types.operation_level_metrics_config
 
         out["operation_level_metrics_config"] = (
-            capo_appsync.types.operation_level_metrics_config.deserialize_json(
+            capo_appsync.types.operation_level_metrics_config._deserialize_json(
                 data["operationLevelMetricsConfig"]
             )
         )

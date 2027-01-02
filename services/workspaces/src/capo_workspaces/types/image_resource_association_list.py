@@ -11,7 +11,7 @@ ImageResourceAssociationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ImageResourceAssociationList:
+def _deserialize_aws_json_1_1(data: list) -> ImageResourceAssociationList:
     import capo_workspaces.types.image_resource_association
 
     out: ImageResourceAssociationList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ImageResourceAssociationList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.image_resource_association.deserialize_aws_json_1_1(
+            capo_workspaces.types.image_resource_association._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> ImageResourceAssociationList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ImageResourceAssociationList:
+def _deserialize_cbor(data: list) -> ImageResourceAssociationList:
     import capo_workspaces.types.image_resource_association
 
     out: ImageResourceAssociationList = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> ImageResourceAssociationList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.image_resource_association.deserialize_cbor(item)
+            capo_workspaces.types.image_resource_association._deserialize_cbor(item)
         )
     return out

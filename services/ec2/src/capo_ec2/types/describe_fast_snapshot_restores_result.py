@@ -21,14 +21,14 @@ class DescribeFastSnapshotRestoresResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeFastSnapshotRestoresResult:
+def _deserialize_ec2_query(el: Element) -> DescribeFastSnapshotRestoresResult:
     out: DescribeFastSnapshotRestoresResult = {}  # type: ignore[typeddict-item]
     child_fast_snapshot_restores = el.find("fastSnapshotRestoreSet")
     if child_fast_snapshot_restores is not None:
         import capo_ec2.types.describe_fast_snapshot_restore_success_set
 
         out["fast_snapshot_restores"] = (
-            capo_ec2.types.describe_fast_snapshot_restore_success_set.deserialize_ec2_query(
+            capo_ec2.types.describe_fast_snapshot_restore_success_set._deserialize_ec2_query(
                 child_fast_snapshot_restores
             )
         )

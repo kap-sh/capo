@@ -29,7 +29,7 @@ class VpcPeeringAuthorization(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> VpcPeeringAuthorization:
+def _deserialize_aws_json_1_1(data: dict) -> VpcPeeringAuthorization:
     out: VpcPeeringAuthorization = {}  # type: ignore[typeddict-item]
     if data.get("GameLiftAwsAccountId") is not None:
         out["game_lift_aws_account_id"] = data["GameLiftAwsAccountId"]
@@ -40,20 +40,22 @@ def deserialize_aws_json_1_1(data: dict) -> VpcPeeringAuthorization:
     if data.get("CreationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["creation_time"] = capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("ExpirationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["expiration_time"] = capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
-            data["ExpirationTime"]
+        out["expiration_time"] = (
+            capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
+                data["ExpirationTime"]
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> VpcPeeringAuthorization:
+def _deserialize_cbor(data: dict) -> VpcPeeringAuthorization:
     out: VpcPeeringAuthorization = {}  # type: ignore[typeddict-item]
     if data.get("GameLiftAwsAccountId") is not None:
         out["game_lift_aws_account_id"] = data["GameLiftAwsAccountId"]
@@ -64,13 +66,13 @@ def deserialize_cbor(data: dict) -> VpcPeeringAuthorization:
     if data.get("CreationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["creation_time"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["creation_time"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("ExpirationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["expiration_time"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["expiration_time"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["ExpirationTime"]
         )
     return out

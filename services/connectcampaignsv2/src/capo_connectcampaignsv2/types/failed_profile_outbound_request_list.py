@@ -11,7 +11,7 @@ FailedProfileOutboundRequestList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FailedProfileOutboundRequestList:
+def _deserialize_json(data: list) -> FailedProfileOutboundRequestList:
     import capo_connectcampaignsv2.types.failed_profile_outbound_request
 
     out: FailedProfileOutboundRequestList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> FailedProfileOutboundRequestList:
         if item is None:
             continue
         out.append(
-            capo_connectcampaignsv2.types.failed_profile_outbound_request.deserialize_json(
+            capo_connectcampaignsv2.types.failed_profile_outbound_request._deserialize_json(
                 item
             )
         )

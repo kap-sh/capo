@@ -9,12 +9,12 @@ FilterList: TypeAlias = list["capo_database_migration_service.types.filter.Filte
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FilterList) -> list:
+def _serialize_aws_json_1_1(value: FilterList) -> list:
     import capo_database_migration_service.types.filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_database_migration_service.types.filter.serialize_aws_json_1_1(item)
+            capo_database_migration_service.types.filter._serialize_aws_json_1_1(item)
         )
     return out

@@ -27,13 +27,13 @@ class UpdateKxEnvironmentNetworkRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateKxEnvironmentNetworkRequest) -> dict:
+def _serialize_json(value: UpdateKxEnvironmentNetworkRequest) -> dict:
     out: dict = {}
     if "transit_gateway_configuration" in value:
         import capo_finspace.types.transit_gateway_configuration
 
         out["transitGatewayConfiguration"] = (
-            capo_finspace.types.transit_gateway_configuration.serialize_json(
+            capo_finspace.types.transit_gateway_configuration._serialize_json(
                 value["transit_gateway_configuration"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_json(value: UpdateKxEnvironmentNetworkRequest) -> dict:
         import capo_finspace.types.custom_dns_configuration
 
         out["customDNSConfiguration"] = (
-            capo_finspace.types.custom_dns_configuration.serialize_json(
+            capo_finspace.types.custom_dns_configuration._serialize_json(
                 value["custom_dns_configuration"]
             )
         )

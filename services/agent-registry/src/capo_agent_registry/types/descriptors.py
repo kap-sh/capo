@@ -40,13 +40,13 @@ class Descriptors(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Descriptors:
+def _deserialize_json(data: dict) -> Descriptors:
     out: Descriptors = {}  # type: ignore[typeddict-item]
     if data.get("mcpServer") is not None:
         import capo_agent_registry.types.mcp_server_descriptor
 
         out["mcp_server"] = (
-            capo_agent_registry.types.mcp_server_descriptor.deserialize_json(
+            capo_agent_registry.types.mcp_server_descriptor._deserialize_json(
                 data["mcpServer"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> Descriptors:
         import capo_agent_registry.types.a2a_agent_card_descriptor
 
         out["a2a_agent_card"] = (
-            capo_agent_registry.types.a2a_agent_card_descriptor.deserialize_json(
+            capo_agent_registry.types.a2a_agent_card_descriptor._deserialize_json(
                 data["a2aAgentCard"]
             )
         )
@@ -62,46 +62,46 @@ def deserialize_json(data: dict) -> Descriptors:
         import capo_agent_registry.types.agent_skills_definition_descriptor
 
         out["agent_skills_definition"] = (
-            capo_agent_registry.types.agent_skills_definition_descriptor.deserialize_json(
+            capo_agent_registry.types.agent_skills_definition_descriptor._deserialize_json(
                 data["agentSkillsDefinition"]
             )
         )
     if data.get("custom") is not None:
         import capo_agent_registry.types.custom_descriptor
 
-        out["custom"] = capo_agent_registry.types.custom_descriptor.deserialize_json(
+        out["custom"] = capo_agent_registry.types.custom_descriptor._deserialize_json(
             data["custom"]
         )
     if data.get("http") is not None:
         import capo_agent_registry.types.http_descriptor
 
-        out["http"] = capo_agent_registry.types.http_descriptor.deserialize_json(
+        out["http"] = capo_agent_registry.types.http_descriptor._deserialize_json(
             data["http"]
         )
     if data.get("agui") is not None:
         import capo_agent_registry.types.ag_ui_descriptor
 
-        out["agui"] = capo_agent_registry.types.ag_ui_descriptor.deserialize_json(
+        out["agui"] = capo_agent_registry.types.ag_ui_descriptor._deserialize_json(
             data["agui"]
         )
     if data.get("signatureAgentCard") is not None:
         import capo_agent_registry.types.signature_agent_card_descriptor
 
         out["signature_agent_card"] = (
-            capo_agent_registry.types.signature_agent_card_descriptor.deserialize_json(
+            capo_agent_registry.types.signature_agent_card_descriptor._deserialize_json(
                 data["signatureAgentCard"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Descriptors) -> dict[str, Any]:
+def _redact_sensitive(value: Descriptors) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "mcp_server" in value:
         import capo_agent_registry.types.mcp_server_descriptor
 
         out["mcp_server"] = (
-            capo_agent_registry.types.mcp_server_descriptor.redact_sensitive(
+            capo_agent_registry.types.mcp_server_descriptor._redact_sensitive(
                 value["mcp_server"]
             )
         )
@@ -109,7 +109,7 @@ def redact_sensitive(value: Descriptors) -> dict[str, Any]:
         import capo_agent_registry.types.a2a_agent_card_descriptor
 
         out["a2a_agent_card"] = (
-            capo_agent_registry.types.a2a_agent_card_descriptor.redact_sensitive(
+            capo_agent_registry.types.a2a_agent_card_descriptor._redact_sensitive(
                 value["a2a_agent_card"]
             )
         )
@@ -117,21 +117,21 @@ def redact_sensitive(value: Descriptors) -> dict[str, Any]:
         import capo_agent_registry.types.agent_skills_definition_descriptor
 
         out["agent_skills_definition"] = (
-            capo_agent_registry.types.agent_skills_definition_descriptor.redact_sensitive(
+            capo_agent_registry.types.agent_skills_definition_descriptor._redact_sensitive(
                 value["agent_skills_definition"]
             )
         )
     if "custom" in value:
         import capo_agent_registry.types.custom_descriptor
 
-        out["custom"] = capo_agent_registry.types.custom_descriptor.redact_sensitive(
+        out["custom"] = capo_agent_registry.types.custom_descriptor._redact_sensitive(
             value["custom"]
         )
     if "signature_agent_card" in value:
         import capo_agent_registry.types.signature_agent_card_descriptor
 
         out["signature_agent_card"] = (
-            capo_agent_registry.types.signature_agent_card_descriptor.redact_sensitive(
+            capo_agent_registry.types.signature_agent_card_descriptor._redact_sensitive(
                 value["signature_agent_card"]
             )
         )

@@ -17,7 +17,7 @@ class ExperimentTemplateStopCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExperimentTemplateStopCondition:
+def _deserialize_json(data: dict) -> ExperimentTemplateStopCondition:
     out: ExperimentTemplateStopCondition = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         out["source"] = data["source"]

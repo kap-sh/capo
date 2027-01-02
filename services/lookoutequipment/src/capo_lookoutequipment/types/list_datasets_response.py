@@ -19,7 +19,7 @@ class ListDatasetsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListDatasetsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListDatasetsResponse:
     out: ListDatasetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListDatasetsResponse:
         import capo_lookoutequipment.types.dataset_summaries
 
         out["dataset_summaries"] = (
-            capo_lookoutequipment.types.dataset_summaries.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.dataset_summaries._deserialize_aws_json_1_0(
                 data["DatasetSummaries"]
             )
         )

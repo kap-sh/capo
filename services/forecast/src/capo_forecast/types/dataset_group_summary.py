@@ -22,7 +22,7 @@ class DatasetGroupSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DatasetGroupSummary:
+def _deserialize_aws_json_1_1(data: dict) -> DatasetGroupSummary:
     out: DatasetGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("DatasetGroupArn") is not None:
         out["dataset_group_arn"] = data["DatasetGroupArn"]
@@ -31,14 +31,14 @@ def deserialize_aws_json_1_1(data: dict) -> DatasetGroupSummary:
     if data.get("CreationTime") is not None:
         import capo_forecast.types.timestamp
 
-        out["creation_time"] = capo_forecast.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_forecast.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModificationTime") is not None:
         import capo_forecast.types.timestamp
 
         out["last_modification_time"] = (
-            capo_forecast.types.timestamp.deserialize_aws_json_1_1(
+            capo_forecast.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModificationTime"]
             )
         )

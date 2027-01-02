@@ -21,13 +21,13 @@ class ListFleetDeploymentsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListFleetDeploymentsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListFleetDeploymentsOutput:
     out: ListFleetDeploymentsOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetDeployments") is not None:
         import capo_gamelift.types.fleet_deployments
 
         out["fleet_deployments"] = (
-            capo_gamelift.types.fleet_deployments.deserialize_aws_json_1_1(
+            capo_gamelift.types.fleet_deployments._deserialize_aws_json_1_1(
                 data["FleetDeployments"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListFleetDeploymentsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListFleetDeploymentsOutput:
+def _deserialize_cbor(data: dict) -> ListFleetDeploymentsOutput:
     out: ListFleetDeploymentsOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetDeployments") is not None:
         import capo_gamelift.types.fleet_deployments
 
         out["fleet_deployments"] = (
-            capo_gamelift.types.fleet_deployments.deserialize_cbor(
+            capo_gamelift.types.fleet_deployments._deserialize_cbor(
                 data["FleetDeployments"]
             )
         )

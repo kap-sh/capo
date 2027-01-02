@@ -19,13 +19,13 @@ class FrontOfQuotaSharesDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FrontOfQuotaSharesDetail:
+def _deserialize_json(data: dict) -> FrontOfQuotaSharesDetail:
     out: FrontOfQuotaSharesDetail = {}  # type: ignore[typeddict-item]
     if data.get("quotaShares") is not None:
         import capo_batch.types.front_of_quota_shares_job_summary_map
 
         out["quota_shares"] = (
-            capo_batch.types.front_of_quota_shares_job_summary_map.deserialize_json(
+            capo_batch.types.front_of_quota_shares_job_summary_map._deserialize_json(
                 data["quotaShares"]
             )
         )

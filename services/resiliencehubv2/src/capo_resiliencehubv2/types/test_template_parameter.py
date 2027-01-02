@@ -24,7 +24,7 @@ class TestTemplateParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestTemplateParameter:
+def _deserialize_json(data: dict) -> TestTemplateParameter:
     out: TestTemplateParameter = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> TestTemplateParameter:
     if data.get("type") is not None:
         import capo_resiliencehubv2.types.parameter_type
 
-        out["type"] = capo_resiliencehubv2.types.parameter_type.deserialize_json(
+        out["type"] = capo_resiliencehubv2.types.parameter_type._deserialize_json(
             data["type"]
         )
     else:

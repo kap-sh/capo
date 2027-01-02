@@ -18,26 +18,26 @@ class CpuPerformanceFactorRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CpuPerformanceFactorRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "references" in value:
         import capo_ec2.types.performance_factor_reference_set_request
 
-        capo_ec2.types.performance_factor_reference_set_request.serialize_ec2_query(
+        capo_ec2.types.performance_factor_reference_set_request._serialize_ec2_query(
             value["references"], pairs, f"{key_prefix}Reference"
         )
 
 
-def deserialize_ec2_query(el: Element) -> CpuPerformanceFactorRequest:
+def _deserialize_ec2_query(el: Element) -> CpuPerformanceFactorRequest:
     out: CpuPerformanceFactorRequest = {}  # type: ignore[typeddict-item]
     child_references = el.find("Reference")
     if child_references is not None:
         import capo_ec2.types.performance_factor_reference_set_request
 
         out["references"] = (
-            capo_ec2.types.performance_factor_reference_set_request.deserialize_ec2_query(
+            capo_ec2.types.performance_factor_reference_set_request._deserialize_ec2_query(
                 child_references
             )
         )

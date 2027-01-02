@@ -9,9 +9,9 @@ SharePointOnlineAuthenticationType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SharePointOnlineAuthenticationType) -> str:
+def _serialize_aws_json_1_1(value: SharePointOnlineAuthenticationType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SharePointOnlineAuthenticationType:
+def _deserialize_aws_json_1_1(data: str) -> SharePointOnlineAuthenticationType:
     return cast(SharePointOnlineAuthenticationType, data)

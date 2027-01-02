@@ -9,5 +9,5 @@ UploadIds: TypeAlias = list["capo_support.types.upload_id.UploadId"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UploadIds) -> list:
+def _serialize_aws_json_1_1(value: UploadIds) -> list:
     return list(value)

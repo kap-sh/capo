@@ -16,26 +16,26 @@ class InputStartingPositionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InputStartingPositionConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: InputStartingPositionConfiguration) -> dict:
     out: dict = {}
     if "input_starting_position" in value:
         import capo_kinesis_analytics.types.input_starting_position
 
         out["InputStartingPosition"] = (
-            capo_kinesis_analytics.types.input_starting_position.serialize_aws_json_1_1(
+            capo_kinesis_analytics.types.input_starting_position._serialize_aws_json_1_1(
                 value["input_starting_position"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InputStartingPositionConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> InputStartingPositionConfiguration:
     out: InputStartingPositionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("InputStartingPosition") is not None:
         import capo_kinesis_analytics.types.input_starting_position
 
         out["input_starting_position"] = (
-            capo_kinesis_analytics.types.input_starting_position.deserialize_aws_json_1_1(
+            capo_kinesis_analytics.types.input_starting_position._deserialize_aws_json_1_1(
                 data["InputStartingPosition"]
             )
         )

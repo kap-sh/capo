@@ -19,7 +19,7 @@ class GetResilienceScoreResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetResilienceScoreResponse:
+def _deserialize_json(data: dict) -> GetResilienceScoreResponse:
     out: GetResilienceScoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("serviceArn") is not None:
         out["service_arn"] = data["serviceArn"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> GetResilienceScoreResponse:
         import capo_resiliencehubv2.types.resilience_score
 
         out["resilience_score"] = (
-            capo_resiliencehubv2.types.resilience_score.deserialize_json(
+            capo_resiliencehubv2.types.resilience_score._deserialize_json(
                 data["resilienceScore"]
             )
         )

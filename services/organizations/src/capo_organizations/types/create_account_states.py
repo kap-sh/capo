@@ -11,12 +11,12 @@ CreateAccountStates: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAccountStates) -> list:
+def _serialize_aws_json_1_1(value: CreateAccountStates) -> list:
     import capo_organizations.types.create_account_state
 
     out: list = []
     for item in value:
         out.append(
-            capo_organizations.types.create_account_state.serialize_aws_json_1_1(item)
+            capo_organizations.types.create_account_state._serialize_aws_json_1_1(item)
         )
     return out

@@ -14,7 +14,7 @@ class GetStreamRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetStreamRequest) -> dict:
+def _serialize_json(value: GetStreamRequest) -> dict:
     out: dict = {}
     out["channelArn"] = value["channel_arn"]
     return out

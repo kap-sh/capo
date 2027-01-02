@@ -21,7 +21,7 @@ class SseConnectSseRegion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SseConnectSseRegion:
+def _deserialize_json(data: dict) -> SseConnectSseRegion:
     out: SseConnectSseRegion = {}  # type: ignore[typeddict-item]
     if data.get("RegionName") is not None:
         out["region_name"] = data["RegionName"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> SseConnectSseRegion:
         import capo_networkmanager.types.sse_connect_peer_health_status
 
         out["peer_health_status"] = (
-            capo_networkmanager.types.sse_connect_peer_health_status.deserialize_json(
+            capo_networkmanager.types.sse_connect_peer_health_status._deserialize_json(
                 data["PeerHealthStatus"]
             )
         )

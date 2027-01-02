@@ -9,9 +9,9 @@ ChannelPrivacy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelPrivacy) -> str:
+def _serialize_json(value: ChannelPrivacy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ChannelPrivacy:
+def _deserialize_json(data: str) -> ChannelPrivacy:
     return cast(ChannelPrivacy, data)

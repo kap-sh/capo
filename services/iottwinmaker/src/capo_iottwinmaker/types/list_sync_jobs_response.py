@@ -19,13 +19,13 @@ class ListSyncJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSyncJobsResponse:
+def _deserialize_json(data: dict) -> ListSyncJobsResponse:
     out: ListSyncJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("syncJobSummaries") is not None:
         import capo_iottwinmaker.types.sync_job_summaries
 
         out["sync_job_summaries"] = (
-            capo_iottwinmaker.types.sync_job_summaries.deserialize_json(
+            capo_iottwinmaker.types.sync_job_summaries._deserialize_json(
                 data["syncJobSummaries"]
             )
         )

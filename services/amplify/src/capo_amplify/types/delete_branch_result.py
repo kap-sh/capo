@@ -16,21 +16,21 @@ class DeleteBranchResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteBranchResult:
+def _deserialize_json(data: dict) -> DeleteBranchResult:
     out: DeleteBranchResult = {}  # type: ignore[typeddict-item]
     if data.get("branch") is not None:
         import capo_amplify.types.branch
 
-        out["branch"] = capo_amplify.types.branch.deserialize_json(data["branch"])
+        out["branch"] = capo_amplify.types.branch._deserialize_json(data["branch"])
     else:
         raise DeserializationError("DeleteBranchResult.branch required")
     return out
 
 
-def redact_sensitive(value: DeleteBranchResult) -> dict[str, Any]:
+def _redact_sensitive(value: DeleteBranchResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "branch" in value:
         import capo_amplify.types.branch
 
-        out["branch"] = capo_amplify.types.branch.redact_sensitive(value["branch"])
+        out["branch"] = capo_amplify.types.branch._redact_sensitive(value["branch"])
     return out

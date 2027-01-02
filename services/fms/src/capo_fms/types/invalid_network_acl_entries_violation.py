@@ -26,7 +26,7 @@ class InvalidNetworkAclEntriesViolation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InvalidNetworkAclEntriesViolation:
+def _deserialize_aws_json_1_1(data: dict) -> InvalidNetworkAclEntriesViolation:
     out: InvalidNetworkAclEntriesViolation = {}  # type: ignore[typeddict-item]
     if data.get("Vpc") is not None:
         out["vpc"] = data["Vpc"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> InvalidNetworkAclEntriesViolation:
         import capo_fms.types.entry_violations
 
         out["entry_violations"] = (
-            capo_fms.types.entry_violations.deserialize_aws_json_1_1(
+            capo_fms.types.entry_violations._deserialize_aws_json_1_1(
                 data["EntryViolations"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> InvalidNetworkAclEntriesViolation:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> InvalidNetworkAclEntriesViolation:
+def _deserialize_cbor(data: dict) -> InvalidNetworkAclEntriesViolation:
     out: InvalidNetworkAclEntriesViolation = {}  # type: ignore[typeddict-item]
     if data.get("Vpc") is not None:
         out["vpc"] = data["Vpc"]
@@ -61,7 +61,7 @@ def deserialize_cbor(data: dict) -> InvalidNetworkAclEntriesViolation:
     if data.get("EntryViolations") is not None:
         import capo_fms.types.entry_violations
 
-        out["entry_violations"] = capo_fms.types.entry_violations.deserialize_cbor(
+        out["entry_violations"] = capo_fms.types.entry_violations._deserialize_cbor(
             data["EntryViolations"]
         )
     return out

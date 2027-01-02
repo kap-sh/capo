@@ -35,7 +35,7 @@ class UpdateSourceServerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSourceServerRequest) -> dict:
+def _serialize_json(value: UpdateSourceServerRequest) -> dict:
     out: dict = {}
     if "account_id" in value:
         out["accountID"] = value["account_id"]
@@ -44,7 +44,7 @@ def serialize_json(value: UpdateSourceServerRequest) -> dict:
         import capo_mgn.types.source_server_connector_action
 
         out["connectorAction"] = (
-            capo_mgn.types.source_server_connector_action.serialize_json(
+            capo_mgn.types.source_server_connector_action._serialize_json(
                 value["connector_action"]
             )
         )

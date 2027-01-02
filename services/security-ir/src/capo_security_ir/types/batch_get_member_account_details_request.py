@@ -17,11 +17,11 @@ class BatchGetMemberAccountDetailsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetMemberAccountDetailsRequest) -> dict:
+def _serialize_json(value: BatchGetMemberAccountDetailsRequest) -> dict:
     out: dict = {}
     import capo_security_ir.types.aws_account_ids
 
-    out["accountIds"] = capo_security_ir.types.aws_account_ids.serialize_json(
+    out["accountIds"] = capo_security_ir.types.aws_account_ids._serialize_json(
         value["account_ids"]
     )
     return out

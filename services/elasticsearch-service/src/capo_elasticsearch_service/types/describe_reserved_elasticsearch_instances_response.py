@@ -19,7 +19,7 @@ class DescribeReservedElasticsearchInstancesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeReservedElasticsearchInstancesResponse:
+def _deserialize_json(data: dict) -> DescribeReservedElasticsearchInstancesResponse:
     out: DescribeReservedElasticsearchInstancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> DescribeReservedElasticsearchInstancesRespon
         import capo_elasticsearch_service.types.reserved_elasticsearch_instance_list
 
         out["reserved_elasticsearch_instances"] = (
-            capo_elasticsearch_service.types.reserved_elasticsearch_instance_list.deserialize_json(
+            capo_elasticsearch_service.types.reserved_elasticsearch_instance_list._deserialize_json(
                 data["ReservedElasticsearchInstances"]
             )
         )

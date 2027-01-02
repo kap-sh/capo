@@ -11,7 +11,7 @@ CategoriesWithMostFindings: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CategoriesWithMostFindings:
+def _deserialize_json(data: list) -> CategoriesWithMostFindings:
     import capo_codeguru_security.types.category_with_finding_num
 
     out: CategoriesWithMostFindings = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> CategoriesWithMostFindings:
         if item is None:
             continue
         out.append(
-            capo_codeguru_security.types.category_with_finding_num.deserialize_json(
+            capo_codeguru_security.types.category_with_finding_num._deserialize_json(
                 item
             )
         )

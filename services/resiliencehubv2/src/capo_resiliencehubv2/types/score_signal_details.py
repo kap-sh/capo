@@ -34,12 +34,12 @@ ScoreSignalDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScoreSignalDetails:
+def _deserialize_json(data: dict) -> ScoreSignalDetails:
     if data.get("failureModeFindingSeverity") is not None:
         import capo_resiliencehubv2.types.failure_mode_finding_severity_details
 
         return {
-            "failureModeFindingSeverity": capo_resiliencehubv2.types.failure_mode_finding_severity_details.deserialize_json(
+            "failureModeFindingSeverity": capo_resiliencehubv2.types.failure_mode_finding_severity_details._deserialize_json(
                 data["failureModeFindingSeverity"]
             )
         }
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> ScoreSignalDetails:
         import capo_resiliencehubv2.types.failure_mode_finding_resolution_rate_details
 
         return {
-            "failureModeFindingResolutionRate": capo_resiliencehubv2.types.failure_mode_finding_resolution_rate_details.deserialize_json(
+            "failureModeFindingResolutionRate": capo_resiliencehubv2.types.failure_mode_finding_resolution_rate_details._deserialize_json(
                 data["failureModeFindingResolutionRate"]
             )
         }
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> ScoreSignalDetails:
         import capo_resiliencehubv2.types.test_run_success_rate_details
 
         return {
-            "testRunSuccessRate": capo_resiliencehubv2.types.test_run_success_rate_details.deserialize_json(
+            "testRunSuccessRate": capo_resiliencehubv2.types.test_run_success_rate_details._deserialize_json(
                 data["testRunSuccessRate"]
             )
         }

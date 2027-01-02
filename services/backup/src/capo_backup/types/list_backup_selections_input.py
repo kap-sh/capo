@@ -19,6 +19,6 @@ class ListBackupSelectionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBackupSelectionsInput) -> dict:
+def _serialize_json(value: ListBackupSelectionsInput) -> dict:
     out: dict = {}
     return out

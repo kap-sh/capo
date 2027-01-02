@@ -11,7 +11,7 @@ ReviewSourceSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ReviewSourceSummaryList:
+def _deserialize_json(data: list) -> ReviewSourceSummaryList:
     import capo_marketplace_discovery.types.review_source_summary
 
     out: ReviewSourceSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ReviewSourceSummaryList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.review_source_summary.deserialize_json(
+            capo_marketplace_discovery.types.review_source_summary._deserialize_json(
                 item
             )
         )

@@ -13,9 +13,9 @@ ConversionTaskState: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> ConversionTaskState:
+def _from_ec2_query_text(text: str) -> ConversionTaskState:
     return cast(ConversionTaskState, text)
 
 
-def deserialize_ec2_query(el: Element) -> ConversionTaskState:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> ConversionTaskState:
+    return _from_ec2_query_text(el.text or "")

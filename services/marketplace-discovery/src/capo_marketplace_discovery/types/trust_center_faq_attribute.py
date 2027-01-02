@@ -20,7 +20,7 @@ class TrustCenterFaqAttribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TrustCenterFaqAttribute:
+def _deserialize_json(data: dict) -> TrustCenterFaqAttribute:
     out: TrustCenterFaqAttribute = {}  # type: ignore[typeddict-item]
     if data.get("question") is not None:
         out["question"] = data["question"]

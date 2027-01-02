@@ -17,14 +17,16 @@ class DeleteFileCacheResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteFileCacheResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteFileCacheResponse:
     out: DeleteFileCacheResponse = {}  # type: ignore[typeddict-item]
     if data.get("FileCacheId") is not None:
         out["file_cache_id"] = data["FileCacheId"]
     if data.get("Lifecycle") is not None:
         import capo_fsx.types.file_cache_lifecycle
 
-        out["lifecycle"] = capo_fsx.types.file_cache_lifecycle.deserialize_aws_json_1_1(
-            data["Lifecycle"]
+        out["lifecycle"] = (
+            capo_fsx.types.file_cache_lifecycle._deserialize_aws_json_1_1(
+                data["Lifecycle"]
+            )
         )
     return out

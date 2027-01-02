@@ -11,9 +11,9 @@ OveragePolicy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OveragePolicy) -> str:
+def _serialize_json(value: OveragePolicy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OveragePolicy:
+def _deserialize_json(data: str) -> OveragePolicy:
     return cast(OveragePolicy, data)

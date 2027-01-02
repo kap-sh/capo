@@ -14,14 +14,14 @@ class CloudWatchLogsConfigurationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CloudWatchLogsConfigurationType) -> dict:
+def _serialize_aws_json_1_1(value: CloudWatchLogsConfigurationType) -> dict:
     out: dict = {}
     if "log_group_arn" in value:
         out["LogGroupArn"] = value["log_group_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CloudWatchLogsConfigurationType:
+def _deserialize_aws_json_1_1(data: dict) -> CloudWatchLogsConfigurationType:
     out: CloudWatchLogsConfigurationType = {}  # type: ignore[typeddict-item]
     if data.get("LogGroupArn") is not None:
         out["log_group_arn"] = data["LogGroupArn"]

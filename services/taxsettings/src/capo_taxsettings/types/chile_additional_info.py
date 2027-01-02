@@ -21,26 +21,28 @@ class ChileAdditionalInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChileAdditionalInfo) -> dict:
+def _serialize_json(value: ChileAdditionalInfo) -> dict:
     out: dict = {}
     if "document_type" in value:
         import capo_taxsettings.types.chile_document_type
 
-        out["documentType"] = capo_taxsettings.types.chile_document_type.serialize_json(
-            value["document_type"]
+        out["documentType"] = (
+            capo_taxsettings.types.chile_document_type._serialize_json(
+                value["document_type"]
+            )
         )
     if "business_activity" in value:
         out["businessActivity"] = value["business_activity"]
     return out
 
 
-def deserialize_json(data: dict) -> ChileAdditionalInfo:
+def _deserialize_json(data: dict) -> ChileAdditionalInfo:
     out: ChileAdditionalInfo = {}  # type: ignore[typeddict-item]
     if data.get("documentType") is not None:
         import capo_taxsettings.types.chile_document_type
 
         out["document_type"] = (
-            capo_taxsettings.types.chile_document_type.deserialize_json(
+            capo_taxsettings.types.chile_document_type._deserialize_json(
                 data["documentType"]
             )
         )

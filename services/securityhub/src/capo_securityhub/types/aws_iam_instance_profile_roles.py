@@ -11,18 +11,18 @@ AwsIamInstanceProfileRoles: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsIamInstanceProfileRoles) -> list:
+def _serialize_json(value: AwsIamInstanceProfileRoles) -> list:
     import capo_securityhub.types.aws_iam_instance_profile_role
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_iam_instance_profile_role.serialize_json(item)
+            capo_securityhub.types.aws_iam_instance_profile_role._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsIamInstanceProfileRoles:
+def _deserialize_json(data: list) -> AwsIamInstanceProfileRoles:
     import capo_securityhub.types.aws_iam_instance_profile_role
 
     out: AwsIamInstanceProfileRoles = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> AwsIamInstanceProfileRoles:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_iam_instance_profile_role.deserialize_json(item)
+            capo_securityhub.types.aws_iam_instance_profile_role._deserialize_json(item)
         )
     return out

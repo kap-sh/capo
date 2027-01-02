@@ -16,14 +16,14 @@ class Regex(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Regex) -> dict:
+def _serialize_aws_json_1_1(value: Regex) -> dict:
     out: dict = {}
     if "regex_string" in value:
         out["RegexString"] = value["regex_string"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Regex:
+def _deserialize_aws_json_1_1(data: dict) -> Regex:
     out: Regex = {}  # type: ignore[typeddict-item]
     if data.get("RegexString") is not None:
         out["regex_string"] = data["RegexString"]

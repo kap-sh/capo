@@ -14,14 +14,14 @@ class DescribeWorkspaceSnapshotsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeWorkspaceSnapshotsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeWorkspaceSnapshotsRequest) -> dict:
     out: dict = {}
     out["WorkspaceId"] = value["workspace_id"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeWorkspaceSnapshotsRequest) -> dict:
+def _serialize_cbor(value: DescribeWorkspaceSnapshotsRequest) -> dict:
     out: dict = {}
     out["WorkspaceId"] = value["workspace_id"]
     return out

@@ -28,7 +28,7 @@ class HttpAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpAction) -> dict:
+def _serialize_json(value: HttpAction) -> dict:
     out: dict = {}
     out["url"] = value["url"]
     if "confirmation_url" in value:
@@ -36,23 +36,23 @@ def serialize_json(value: HttpAction) -> dict:
     if "headers" in value:
         import capo_iot.types.header_list
 
-        out["headers"] = capo_iot.types.header_list.serialize_json(value["headers"])
+        out["headers"] = capo_iot.types.header_list._serialize_json(value["headers"])
     if "auth" in value:
         import capo_iot.types.http_authorization
 
-        out["auth"] = capo_iot.types.http_authorization.serialize_json(value["auth"])
+        out["auth"] = capo_iot.types.http_authorization._serialize_json(value["auth"])
     if "enable_batching" in value:
         out["enableBatching"] = value["enable_batching"]
     if "batch_config" in value:
         import capo_iot.types.batch_config
 
-        out["batchConfig"] = capo_iot.types.batch_config.serialize_json(
+        out["batchConfig"] = capo_iot.types.batch_config._serialize_json(
             value["batch_config"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> HttpAction:
+def _deserialize_json(data: dict) -> HttpAction:
     out: HttpAction = {}  # type: ignore[typeddict-item]
     if data.get("url") is not None:
         out["url"] = data["url"]
@@ -63,17 +63,17 @@ def deserialize_json(data: dict) -> HttpAction:
     if data.get("headers") is not None:
         import capo_iot.types.header_list
 
-        out["headers"] = capo_iot.types.header_list.deserialize_json(data["headers"])
+        out["headers"] = capo_iot.types.header_list._deserialize_json(data["headers"])
     if data.get("auth") is not None:
         import capo_iot.types.http_authorization
 
-        out["auth"] = capo_iot.types.http_authorization.deserialize_json(data["auth"])
+        out["auth"] = capo_iot.types.http_authorization._deserialize_json(data["auth"])
     if data.get("enableBatching") is not None:
         out["enable_batching"] = data["enableBatching"]
     if data.get("batchConfig") is not None:
         import capo_iot.types.batch_config
 
-        out["batch_config"] = capo_iot.types.batch_config.deserialize_json(
+        out["batch_config"] = capo_iot.types.batch_config._deserialize_json(
             data["batchConfig"]
         )
     return out

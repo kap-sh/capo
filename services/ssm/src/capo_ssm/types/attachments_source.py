@@ -22,19 +22,21 @@ class AttachmentsSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttachmentsSource) -> dict:
+def _serialize_aws_json_1_1(value: AttachmentsSource) -> dict:
     out: dict = {}
     if "key" in value:
         import capo_ssm.types.attachments_source_key
 
-        out["Key"] = capo_ssm.types.attachments_source_key.serialize_aws_json_1_1(
+        out["Key"] = capo_ssm.types.attachments_source_key._serialize_aws_json_1_1(
             value["key"]
         )
     if "values" in value:
         import capo_ssm.types.attachments_source_values
 
-        out["Values"] = capo_ssm.types.attachments_source_values.serialize_aws_json_1_1(
-            value["values"]
+        out["Values"] = (
+            capo_ssm.types.attachments_source_values._serialize_aws_json_1_1(
+                value["values"]
+            )
         )
     if "name" in value:
         out["Name"] = value["name"]

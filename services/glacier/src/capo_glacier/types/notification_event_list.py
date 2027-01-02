@@ -9,9 +9,9 @@ NotificationEventList: TypeAlias = list["capo_glacier.types.string.string"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationEventList) -> list:
+def _serialize_json(value: NotificationEventList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> NotificationEventList:
+def _deserialize_json(data: list) -> NotificationEventList:
     return [item for item in data if item is not None]

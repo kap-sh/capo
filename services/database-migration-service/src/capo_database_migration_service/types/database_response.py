@@ -38,7 +38,7 @@ class DatabaseResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DatabaseResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DatabaseResponse:
     out: DatabaseResponse = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseId") is not None:
         out["database_id"] = data["DatabaseId"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> DatabaseResponse:
         import capo_database_migration_service.types.server_short_info_response
 
         out["server"] = (
-            capo_database_migration_service.types.server_short_info_response.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.server_short_info_response._deserialize_aws_json_1_1(
                 data["Server"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> DatabaseResponse:
         import capo_database_migration_service.types.database_instance_software_details_response
 
         out["software_details"] = (
-            capo_database_migration_service.types.database_instance_software_details_response.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.database_instance_software_details_response._deserialize_aws_json_1_1(
                 data["SoftwareDetails"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> DatabaseResponse:
         import capo_database_migration_service.types.collectors_list
 
         out["collectors"] = (
-            capo_database_migration_service.types.collectors_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.collectors_list._deserialize_aws_json_1_1(
                 data["Collectors"]
             )
         )

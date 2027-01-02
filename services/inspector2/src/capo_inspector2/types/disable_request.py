@@ -19,19 +19,19 @@ class DisableRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisableRequest) -> dict:
+def _serialize_json(value: DisableRequest) -> dict:
     out: dict = {}
     if "account_ids" in value:
         import capo_inspector2.types.account_id_set
 
-        out["accountIds"] = capo_inspector2.types.account_id_set.serialize_json(
+        out["accountIds"] = capo_inspector2.types.account_id_set._serialize_json(
             value["account_ids"]
         )
     if "resource_types" in value:
         import capo_inspector2.types.disable_resource_type_list
 
         out["resourceTypes"] = (
-            capo_inspector2.types.disable_resource_type_list.serialize_json(
+            capo_inspector2.types.disable_resource_type_list._serialize_json(
                 value["resource_types"]
             )
         )

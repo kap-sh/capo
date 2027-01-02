@@ -25,13 +25,13 @@ class GetTemporaryDataLocationCredentialsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTemporaryDataLocationCredentialsResponse:
+def _deserialize_json(data: dict) -> GetTemporaryDataLocationCredentialsResponse:
     out: GetTemporaryDataLocationCredentialsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Credentials") is not None:
         import capo_lakeformation.types.temporary_credentials
 
         out["credentials"] = (
-            capo_lakeformation.types.temporary_credentials.deserialize_json(
+            capo_lakeformation.types.temporary_credentials._deserialize_json(
                 data["Credentials"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> GetTemporaryDataLocationCredentialsResponse:
         import capo_lakeformation.types.path_string_list
 
         out["accessible_data_locations"] = (
-            capo_lakeformation.types.path_string_list.deserialize_json(
+            capo_lakeformation.types.path_string_list._deserialize_json(
                 data["AccessibleDataLocations"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> GetTemporaryDataLocationCredentialsResponse:
         import capo_lakeformation.types.credentials_scope
 
         out["credentials_scope"] = (
-            capo_lakeformation.types.credentials_scope.deserialize_json(
+            capo_lakeformation.types.credentials_scope._deserialize_json(
                 data["CredentialsScope"]
             )
         )

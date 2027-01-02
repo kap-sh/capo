@@ -15,7 +15,7 @@ class ServiceEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceEntity) -> dict:
+def _serialize_json(value: ServiceEntity) -> dict:
     out: dict = {}
     if "type" in value:
         out["Type"] = value["type"]

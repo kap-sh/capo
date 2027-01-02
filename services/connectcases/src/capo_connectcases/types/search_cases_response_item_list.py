@@ -11,7 +11,7 @@ SearchCasesResponseItemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SearchCasesResponseItemList:
+def _deserialize_json(data: list) -> SearchCasesResponseItemList:
     import capo_connectcases.types.search_cases_response_item
 
     out: SearchCasesResponseItemList = []
@@ -20,6 +20,6 @@ def deserialize_json(data: list) -> SearchCasesResponseItemList:
             out.append(None)
             continue
         out.append(
-            capo_connectcases.types.search_cases_response_item.deserialize_json(item)
+            capo_connectcases.types.search_cases_response_item._deserialize_json(item)
         )
     return out

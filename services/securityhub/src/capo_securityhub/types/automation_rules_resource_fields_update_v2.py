@@ -16,24 +16,26 @@ class AutomationRulesResourceFieldsUpdateV2(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomationRulesResourceFieldsUpdateV2) -> dict:
+def _serialize_json(value: AutomationRulesResourceFieldsUpdateV2) -> dict:
     out: dict = {}
     if "criticality" in value:
         import capo_securityhub.types.resource_criticality
 
-        out["Criticality"] = capo_securityhub.types.resource_criticality.serialize_json(
-            value["criticality"]
+        out["Criticality"] = (
+            capo_securityhub.types.resource_criticality._serialize_json(
+                value["criticality"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AutomationRulesResourceFieldsUpdateV2:
+def _deserialize_json(data: dict) -> AutomationRulesResourceFieldsUpdateV2:
     out: AutomationRulesResourceFieldsUpdateV2 = {}  # type: ignore[typeddict-item]
     if data.get("Criticality") is not None:
         import capo_securityhub.types.resource_criticality
 
         out["criticality"] = (
-            capo_securityhub.types.resource_criticality.deserialize_json(
+            capo_securityhub.types.resource_criticality._deserialize_json(
                 data["Criticality"]
             )
         )

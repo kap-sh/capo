@@ -14,7 +14,7 @@ class DeleteActivationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteActivationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteActivationRequest) -> dict:
     out: dict = {}
     out["ActivationId"] = value["activation_id"]
     return out

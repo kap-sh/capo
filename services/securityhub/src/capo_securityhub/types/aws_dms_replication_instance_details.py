@@ -54,7 +54,7 @@ class AwsDmsReplicationInstanceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsDmsReplicationInstanceDetails) -> dict:
+def _serialize_json(value: AwsDmsReplicationInstanceDetails) -> dict:
     out: dict = {}
     if "allocated_storage" in value:
         out["AllocatedStorage"] = value["allocated_storage"]
@@ -80,7 +80,7 @@ def serialize_json(value: AwsDmsReplicationInstanceDetails) -> dict:
         import capo_securityhub.types.aws_dms_replication_instance_replication_subnet_group_details
 
         out["ReplicationSubnetGroup"] = (
-            capo_securityhub.types.aws_dms_replication_instance_replication_subnet_group_details.serialize_json(
+            capo_securityhub.types.aws_dms_replication_instance_replication_subnet_group_details._serialize_json(
                 value["replication_subnet_group"]
             )
         )
@@ -88,14 +88,14 @@ def serialize_json(value: AwsDmsReplicationInstanceDetails) -> dict:
         import capo_securityhub.types.aws_dms_replication_instance_vpc_security_groups_list
 
         out["VpcSecurityGroups"] = (
-            capo_securityhub.types.aws_dms_replication_instance_vpc_security_groups_list.serialize_json(
+            capo_securityhub.types.aws_dms_replication_instance_vpc_security_groups_list._serialize_json(
                 value["vpc_security_groups"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsDmsReplicationInstanceDetails:
+def _deserialize_json(data: dict) -> AwsDmsReplicationInstanceDetails:
     out: AwsDmsReplicationInstanceDetails = {}  # type: ignore[typeddict-item]
     if data.get("AllocatedStorage") is not None:
         out["allocated_storage"] = data["AllocatedStorage"]
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> AwsDmsReplicationInstanceDetails:
         import capo_securityhub.types.aws_dms_replication_instance_replication_subnet_group_details
 
         out["replication_subnet_group"] = (
-            capo_securityhub.types.aws_dms_replication_instance_replication_subnet_group_details.deserialize_json(
+            capo_securityhub.types.aws_dms_replication_instance_replication_subnet_group_details._deserialize_json(
                 data["ReplicationSubnetGroup"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_json(data: dict) -> AwsDmsReplicationInstanceDetails:
         import capo_securityhub.types.aws_dms_replication_instance_vpc_security_groups_list
 
         out["vpc_security_groups"] = (
-            capo_securityhub.types.aws_dms_replication_instance_vpc_security_groups_list.deserialize_json(
+            capo_securityhub.types.aws_dms_replication_instance_vpc_security_groups_list._deserialize_json(
                 data["VpcSecurityGroups"]
             )
         )

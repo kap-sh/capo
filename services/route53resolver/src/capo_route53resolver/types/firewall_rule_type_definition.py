@@ -30,7 +30,7 @@ class FirewallRuleTypeDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FirewallRuleTypeDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> FirewallRuleTypeDefinition:
     out: FirewallRuleTypeDefinition = {}  # type: ignore[typeddict-item]
     if data.get("RuleType") is not None:
         out["rule_type"] = data["RuleType"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> FirewallRuleTypeDefinition:
         import capo_route53resolver.types.subscription_info
 
         out["subscription_info"] = (
-            capo_route53resolver.types.subscription_info.deserialize_aws_json_1_1(
+            capo_route53resolver.types.subscription_info._deserialize_aws_json_1_1(
                 data["SubscriptionInfo"]
             )
         )

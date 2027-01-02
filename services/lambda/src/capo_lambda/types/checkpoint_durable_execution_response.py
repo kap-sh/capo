@@ -19,7 +19,7 @@ class CheckpointDurableExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CheckpointDurableExecutionResponse:
+def _deserialize_json(data: dict) -> CheckpointDurableExecutionResponse:
     out: CheckpointDurableExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("CheckpointToken") is not None:
         out["checkpoint_token"] = data["CheckpointToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> CheckpointDurableExecutionResponse:
         import capo_lambda.types.checkpoint_updated_execution_state
 
         out["new_execution_state"] = (
-            capo_lambda.types.checkpoint_updated_execution_state.deserialize_json(
+            capo_lambda.types.checkpoint_updated_execution_state._deserialize_json(
                 data["NewExecutionState"]
             )
         )
@@ -38,13 +38,13 @@ def deserialize_json(data: dict) -> CheckpointDurableExecutionResponse:
     return out
 
 
-def redact_sensitive(value: CheckpointDurableExecutionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CheckpointDurableExecutionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "new_execution_state" in value:
         import capo_lambda.types.checkpoint_updated_execution_state
 
         out["new_execution_state"] = (
-            capo_lambda.types.checkpoint_updated_execution_state.redact_sensitive(
+            capo_lambda.types.checkpoint_updated_execution_state._redact_sensitive(
                 value["new_execution_state"]
             )
         )

@@ -25,33 +25,33 @@ class ClusterStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ClusterStatus:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterStatus:
     out: ClusterStatus = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:
         import capo_emr.types.cluster_state
 
-        out["state"] = capo_emr.types.cluster_state.deserialize_aws_json_1_1(
+        out["state"] = capo_emr.types.cluster_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("StateChangeReason") is not None:
         import capo_emr.types.cluster_state_change_reason
 
         out["state_change_reason"] = (
-            capo_emr.types.cluster_state_change_reason.deserialize_aws_json_1_1(
+            capo_emr.types.cluster_state_change_reason._deserialize_aws_json_1_1(
                 data["StateChangeReason"]
             )
         )
     if data.get("Timeline") is not None:
         import capo_emr.types.cluster_timeline
 
-        out["timeline"] = capo_emr.types.cluster_timeline.deserialize_aws_json_1_1(
+        out["timeline"] = capo_emr.types.cluster_timeline._deserialize_aws_json_1_1(
             data["Timeline"]
         )
     if data.get("ErrorDetails") is not None:
         import capo_emr.types.error_detail_list
 
         out["error_details"] = (
-            capo_emr.types.error_detail_list.deserialize_aws_json_1_1(
+            capo_emr.types.error_detail_list._deserialize_aws_json_1_1(
                 data["ErrorDetails"]
             )
         )

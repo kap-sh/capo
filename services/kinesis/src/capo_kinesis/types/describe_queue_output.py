@@ -16,13 +16,13 @@ class DescribeQueueOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeQueueOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeQueueOutput:
     out: DescribeQueueOutput = {}  # type: ignore[typeddict-item]
     if data.get("QueueDescription") is not None:
         import capo_kinesis.types.queue_description
 
         out["queue_description"] = (
-            capo_kinesis.types.queue_description.deserialize_aws_json_1_1(
+            capo_kinesis.types.queue_description._deserialize_aws_json_1_1(
                 data["QueueDescription"]
             )
         )

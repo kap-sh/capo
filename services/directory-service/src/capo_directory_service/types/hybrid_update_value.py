@@ -19,13 +19,13 @@ class HybridUpdateValue(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> HybridUpdateValue:
+def _deserialize_aws_json_1_1(data: dict) -> HybridUpdateValue:
     out: HybridUpdateValue = {}  # type: ignore[typeddict-item]
     if data.get("InstanceIds") is not None:
         import capo_directory_service.types.assessment_instance_ids
 
         out["instance_ids"] = (
-            capo_directory_service.types.assessment_instance_ids.deserialize_aws_json_1_1(
+            capo_directory_service.types.assessment_instance_ids._deserialize_aws_json_1_1(
                 data["InstanceIds"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> HybridUpdateValue:
         import capo_directory_service.types.customer_dns_ips
 
         out["dns_ips"] = (
-            capo_directory_service.types.customer_dns_ips.deserialize_aws_json_1_1(
+            capo_directory_service.types.customer_dns_ips._deserialize_aws_json_1_1(
                 data["DnsIps"]
             )
         )
@@ -41,20 +41,22 @@ def deserialize_aws_json_1_1(data: dict) -> HybridUpdateValue:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> HybridUpdateValue:
+def _deserialize_cbor(data: dict) -> HybridUpdateValue:
     out: HybridUpdateValue = {}  # type: ignore[typeddict-item]
     if data.get("InstanceIds") is not None:
         import capo_directory_service.types.assessment_instance_ids
 
         out["instance_ids"] = (
-            capo_directory_service.types.assessment_instance_ids.deserialize_cbor(
+            capo_directory_service.types.assessment_instance_ids._deserialize_cbor(
                 data["InstanceIds"]
             )
         )
     if data.get("DnsIps") is not None:
         import capo_directory_service.types.customer_dns_ips
 
-        out["dns_ips"] = capo_directory_service.types.customer_dns_ips.deserialize_cbor(
-            data["DnsIps"]
+        out["dns_ips"] = (
+            capo_directory_service.types.customer_dns_ips._deserialize_cbor(
+                data["DnsIps"]
+            )
         )
     return out

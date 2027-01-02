@@ -27,7 +27,7 @@ class LiteralOptions(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: LiteralOptions, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -59,7 +59,7 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> LiteralOptions:
+def _deserialize_query(el: Element) -> LiteralOptions:
     out: LiteralOptions = {}  # type: ignore[typeddict-item]
     child_default_value = el.find("DefaultValue")
     if child_default_value is not None:

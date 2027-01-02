@@ -16,13 +16,13 @@ class QueueSlurmConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> QueueSlurmConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> QueueSlurmConfiguration:
     out: QueueSlurmConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("slurmCustomSettings") is not None:
         import capo_pcs.types.slurm_custom_settings
 
         out["slurm_custom_settings"] = (
-            capo_pcs.types.slurm_custom_settings.deserialize_aws_json_1_0(
+            capo_pcs.types.slurm_custom_settings._deserialize_aws_json_1_0(
                 data["slurmCustomSettings"]
             )
         )

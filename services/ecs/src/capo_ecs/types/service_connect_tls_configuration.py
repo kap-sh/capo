@@ -21,12 +21,12 @@ class ServiceConnectTlsConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceConnectTlsConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ServiceConnectTlsConfiguration) -> dict:
     out: dict = {}
     import capo_ecs.types.service_connect_tls_certificate_authority
 
     out["issuerCertificateAuthority"] = (
-        capo_ecs.types.service_connect_tls_certificate_authority.serialize_aws_json_1_1(
+        capo_ecs.types.service_connect_tls_certificate_authority._serialize_aws_json_1_1(
             value["issuer_certificate_authority"]
         )
     )
@@ -37,13 +37,13 @@ def serialize_aws_json_1_1(value: ServiceConnectTlsConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ServiceConnectTlsConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceConnectTlsConfiguration:
     out: ServiceConnectTlsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("issuerCertificateAuthority") is not None:
         import capo_ecs.types.service_connect_tls_certificate_authority
 
         out["issuer_certificate_authority"] = (
-            capo_ecs.types.service_connect_tls_certificate_authority.deserialize_aws_json_1_1(
+            capo_ecs.types.service_connect_tls_certificate_authority._deserialize_aws_json_1_1(
                 data["issuerCertificateAuthority"]
             )
         )

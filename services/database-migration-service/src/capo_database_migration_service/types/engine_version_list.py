@@ -11,7 +11,7 @@ EngineVersionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EngineVersionList:
+def _deserialize_aws_json_1_1(data: list) -> EngineVersionList:
     import capo_database_migration_service.types.engine_version
 
     out: EngineVersionList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> EngineVersionList:
         if item is None:
             continue
         out.append(
-            capo_database_migration_service.types.engine_version.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.engine_version._deserialize_aws_json_1_1(
                 item
             )
         )

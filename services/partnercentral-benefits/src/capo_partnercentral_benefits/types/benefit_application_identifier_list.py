@@ -11,5 +11,5 @@ BenefitApplicationIdentifierList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BenefitApplicationIdentifierList) -> list:
+def _serialize_aws_json_1_0(value: BenefitApplicationIdentifierList) -> list:
     return list(value)

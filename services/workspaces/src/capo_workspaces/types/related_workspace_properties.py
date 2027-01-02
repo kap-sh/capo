@@ -25,7 +25,7 @@ class RelatedWorkspaceProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RelatedWorkspaceProperties:
+def _deserialize_aws_json_1_1(data: dict) -> RelatedWorkspaceProperties:
     out: RelatedWorkspaceProperties = {}  # type: ignore[typeddict-item]
     if data.get("WorkspaceId") is not None:
         out["workspace_id"] = data["WorkspaceId"]
@@ -34,14 +34,14 @@ def deserialize_aws_json_1_1(data: dict) -> RelatedWorkspaceProperties:
     if data.get("State") is not None:
         import capo_workspaces.types.workspace_state
 
-        out["state"] = capo_workspaces.types.workspace_state.deserialize_aws_json_1_1(
+        out["state"] = capo_workspaces.types.workspace_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("Type") is not None:
         import capo_workspaces.types.standby_workspace_relationship_type
 
         out["type"] = (
-            capo_workspaces.types.standby_workspace_relationship_type.deserialize_aws_json_1_1(
+            capo_workspaces.types.standby_workspace_relationship_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> RelatedWorkspaceProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RelatedWorkspaceProperties:
+def _deserialize_cbor(data: dict) -> RelatedWorkspaceProperties:
     out: RelatedWorkspaceProperties = {}  # type: ignore[typeddict-item]
     if data.get("WorkspaceId") is not None:
         out["workspace_id"] = data["WorkspaceId"]
@@ -58,14 +58,14 @@ def deserialize_cbor(data: dict) -> RelatedWorkspaceProperties:
     if data.get("State") is not None:
         import capo_workspaces.types.workspace_state
 
-        out["state"] = capo_workspaces.types.workspace_state.deserialize_cbor(
+        out["state"] = capo_workspaces.types.workspace_state._deserialize_cbor(
             data["State"]
         )
     if data.get("Type") is not None:
         import capo_workspaces.types.standby_workspace_relationship_type
 
         out["type"] = (
-            capo_workspaces.types.standby_workspace_relationship_type.deserialize_cbor(
+            capo_workspaces.types.standby_workspace_relationship_type._deserialize_cbor(
                 data["Type"]
             )
         )

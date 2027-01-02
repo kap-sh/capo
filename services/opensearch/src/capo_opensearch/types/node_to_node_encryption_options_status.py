@@ -19,13 +19,13 @@ class NodeToNodeEncryptionOptionsStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NodeToNodeEncryptionOptionsStatus:
+def _deserialize_json(data: dict) -> NodeToNodeEncryptionOptionsStatus:
     out: NodeToNodeEncryptionOptionsStatus = {}  # type: ignore[typeddict-item]
     if data.get("Options") is not None:
         import capo_opensearch.types.node_to_node_encryption_options
 
         out["options"] = (
-            capo_opensearch.types.node_to_node_encryption_options.deserialize_json(
+            capo_opensearch.types.node_to_node_encryption_options._deserialize_json(
                 data["Options"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> NodeToNodeEncryptionOptionsStatus:
     if data.get("Status") is not None:
         import capo_opensearch.types.option_status
 
-        out["status"] = capo_opensearch.types.option_status.deserialize_json(
+        out["status"] = capo_opensearch.types.option_status._deserialize_json(
             data["Status"]
         )
     else:

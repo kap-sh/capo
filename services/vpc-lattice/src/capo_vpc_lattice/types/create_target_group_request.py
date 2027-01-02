@@ -26,14 +26,14 @@ class CreateTargetGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTargetGroupRequest) -> dict:
+def _serialize_json(value: CreateTargetGroupRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["type"] = value["type"]
     if "config" in value:
         import capo_vpc_lattice.types.target_group_config
 
-        out["config"] = capo_vpc_lattice.types.target_group_config.serialize_json(
+        out["config"] = capo_vpc_lattice.types.target_group_config._serialize_json(
             value["config"]
         )
     if "client_token" in value:
@@ -41,5 +41,5 @@ def serialize_json(value: CreateTargetGroupRequest) -> dict:
     if "tags" in value:
         import capo_vpc_lattice.types.tag_map
 
-        out["tags"] = capo_vpc_lattice.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_vpc_lattice.types.tag_map._serialize_json(value["tags"])
     return out

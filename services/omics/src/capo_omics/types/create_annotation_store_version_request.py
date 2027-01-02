@@ -26,7 +26,7 @@ class CreateAnnotationStoreVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAnnotationStoreVersionRequest) -> dict:
+def _serialize_json(value: CreateAnnotationStoreVersionRequest) -> dict:
     out: dict = {}
     out["versionName"] = value["version_name"]
     if "description" in value:
@@ -34,11 +34,11 @@ def serialize_json(value: CreateAnnotationStoreVersionRequest) -> dict:
     if "version_options" in value:
         import capo_omics.types.version_options
 
-        out["versionOptions"] = capo_omics.types.version_options.serialize_json(
+        out["versionOptions"] = capo_omics.types.version_options._serialize_json(
             value["version_options"]
         )
     if "tags" in value:
         import capo_omics.types.tag_map
 
-        out["tags"] = capo_omics.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_omics.types.tag_map._serialize_json(value["tags"])
     return out

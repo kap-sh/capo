@@ -18,7 +18,7 @@ class InvalidStateException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvalidStateException_:
+def _deserialize_json(data: dict) -> InvalidStateException_:
     out: InvalidStateException_ = {}  # type: ignore[typeddict-item]
     if data.get("clusterName") is not None:
         out["cluster_name"] = data["clusterName"]
@@ -50,7 +50,7 @@ class InvalidStateException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidStateException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

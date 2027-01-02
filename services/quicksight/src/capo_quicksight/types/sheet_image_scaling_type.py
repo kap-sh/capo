@@ -11,9 +11,9 @@ SheetImageScalingType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SheetImageScalingType) -> str:
+def _serialize_json(value: SheetImageScalingType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SheetImageScalingType:
+def _deserialize_json(data: str) -> SheetImageScalingType:
     return cast(SheetImageScalingType, data)

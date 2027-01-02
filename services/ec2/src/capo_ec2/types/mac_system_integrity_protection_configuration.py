@@ -46,14 +46,14 @@ class MacSystemIntegrityProtectionConfiguration(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> MacSystemIntegrityProtectionConfiguration:
+def _deserialize_ec2_query(el: Element) -> MacSystemIntegrityProtectionConfiguration:
     out: MacSystemIntegrityProtectionConfiguration = {}  # type: ignore[typeddict-item]
     child_apple_internal = el.find("appleInternal")
     if child_apple_internal is not None:
         import capo_ec2.types.mac_system_integrity_protection_setting_status
 
         out["apple_internal"] = (
-            capo_ec2.types.mac_system_integrity_protection_setting_status.deserialize_ec2_query(
+            capo_ec2.types.mac_system_integrity_protection_setting_status._deserialize_ec2_query(
                 child_apple_internal
             )
         )
@@ -62,7 +62,7 @@ def deserialize_ec2_query(el: Element) -> MacSystemIntegrityProtectionConfigurat
         import capo_ec2.types.mac_system_integrity_protection_setting_status
 
         out["base_system"] = (
-            capo_ec2.types.mac_system_integrity_protection_setting_status.deserialize_ec2_query(
+            capo_ec2.types.mac_system_integrity_protection_setting_status._deserialize_ec2_query(
                 child_base_system
             )
         )
@@ -71,7 +71,7 @@ def deserialize_ec2_query(el: Element) -> MacSystemIntegrityProtectionConfigurat
         import capo_ec2.types.mac_system_integrity_protection_setting_status
 
         out["debugging_restrictions"] = (
-            capo_ec2.types.mac_system_integrity_protection_setting_status.deserialize_ec2_query(
+            capo_ec2.types.mac_system_integrity_protection_setting_status._deserialize_ec2_query(
                 child_debugging_restrictions
             )
         )
@@ -80,7 +80,7 @@ def deserialize_ec2_query(el: Element) -> MacSystemIntegrityProtectionConfigurat
         import capo_ec2.types.mac_system_integrity_protection_setting_status
 
         out["d_trace_restrictions"] = (
-            capo_ec2.types.mac_system_integrity_protection_setting_status.deserialize_ec2_query(
+            capo_ec2.types.mac_system_integrity_protection_setting_status._deserialize_ec2_query(
                 child_d_trace_restrictions
             )
         )
@@ -89,7 +89,7 @@ def deserialize_ec2_query(el: Element) -> MacSystemIntegrityProtectionConfigurat
         import capo_ec2.types.mac_system_integrity_protection_setting_status
 
         out["filesystem_protections"] = (
-            capo_ec2.types.mac_system_integrity_protection_setting_status.deserialize_ec2_query(
+            capo_ec2.types.mac_system_integrity_protection_setting_status._deserialize_ec2_query(
                 child_filesystem_protections
             )
         )
@@ -98,7 +98,7 @@ def deserialize_ec2_query(el: Element) -> MacSystemIntegrityProtectionConfigurat
         import capo_ec2.types.mac_system_integrity_protection_setting_status
 
         out["kext_signing"] = (
-            capo_ec2.types.mac_system_integrity_protection_setting_status.deserialize_ec2_query(
+            capo_ec2.types.mac_system_integrity_protection_setting_status._deserialize_ec2_query(
                 child_kext_signing
             )
         )
@@ -107,7 +107,7 @@ def deserialize_ec2_query(el: Element) -> MacSystemIntegrityProtectionConfigurat
         import capo_ec2.types.mac_system_integrity_protection_setting_status
 
         out["nvram_protections"] = (
-            capo_ec2.types.mac_system_integrity_protection_setting_status.deserialize_ec2_query(
+            capo_ec2.types.mac_system_integrity_protection_setting_status._deserialize_ec2_query(
                 child_nvram_protections
             )
         )
@@ -116,7 +116,7 @@ def deserialize_ec2_query(el: Element) -> MacSystemIntegrityProtectionConfigurat
         import capo_ec2.types.mac_system_integrity_protection_setting_status
 
         out["status"] = (
-            capo_ec2.types.mac_system_integrity_protection_setting_status.deserialize_ec2_query(
+            capo_ec2.types.mac_system_integrity_protection_setting_status._deserialize_ec2_query(
                 child_status
             )
         )

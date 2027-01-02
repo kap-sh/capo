@@ -19,7 +19,7 @@ class CreateMicrovmShellAuthTokenRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMicrovmShellAuthTokenRequest) -> dict:
+def _serialize_json(value: CreateMicrovmShellAuthTokenRequest) -> dict:
     out: dict = {}
     out["expirationInMinutes"] = value["expiration_in_minutes"]
     return out

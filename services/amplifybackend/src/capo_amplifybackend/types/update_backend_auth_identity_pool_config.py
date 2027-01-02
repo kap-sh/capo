@@ -14,7 +14,7 @@ class UpdateBackendAuthIdentityPoolConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBackendAuthIdentityPoolConfig) -> dict:
+def _serialize_json(value: UpdateBackendAuthIdentityPoolConfig) -> dict:
     out: dict = {}
     if "unauthenticated_login" in value:
         out["unauthenticatedLogin"] = value["unauthenticated_login"]

@@ -14,7 +14,7 @@ class ExpireSessionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExpireSessionRequest) -> dict:
+def _serialize_aws_json_1_1(value: ExpireSessionRequest) -> dict:
     out: dict = {}
     if "session_id" in value:
         out["SessionId"] = value["session_id"]
@@ -22,7 +22,7 @@ def serialize_aws_json_1_1(value: ExpireSessionRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExpireSessionRequest) -> dict:
+def _serialize_cbor(value: ExpireSessionRequest) -> dict:
     out: dict = {}
     if "session_id" in value:
         out["SessionId"] = value["session_id"]

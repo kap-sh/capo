@@ -17,12 +17,12 @@ class GetTraceGraphResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTraceGraphResult:
+def _deserialize_json(data: dict) -> GetTraceGraphResult:
     out: GetTraceGraphResult = {}  # type: ignore[typeddict-item]
     if data.get("Services") is not None:
         import capo_xray.types.service_list
 
-        out["services"] = capo_xray.types.service_list.deserialize_json(
+        out["services"] = capo_xray.types.service_list._deserialize_json(
             data["Services"]
         )
     if data.get("NextToken") is not None:

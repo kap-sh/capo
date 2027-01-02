@@ -8,6 +8,6 @@ class ResourceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceConfig) -> dict:
+def _serialize_json(value: ResourceConfig) -> dict:
     out: dict = {}
     return out

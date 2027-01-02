@@ -10,9 +10,9 @@ OAuth2GrantType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OAuth2GrantType) -> str:
+def _serialize_json(value: OAuth2GrantType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OAuth2GrantType:
+def _deserialize_json(data: str) -> OAuth2GrantType:
     return cast(OAuth2GrantType, data)

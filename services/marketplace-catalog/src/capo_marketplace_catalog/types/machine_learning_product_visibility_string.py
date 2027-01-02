@@ -12,9 +12,9 @@ MachineLearningProductVisibilityString: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MachineLearningProductVisibilityString) -> str:
+def _serialize_json(value: MachineLearningProductVisibilityString) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MachineLearningProductVisibilityString:
+def _deserialize_json(data: str) -> MachineLearningProductVisibilityString:
     return cast(MachineLearningProductVisibilityString, data)

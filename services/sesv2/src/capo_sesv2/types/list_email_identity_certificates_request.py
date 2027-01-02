@@ -20,7 +20,7 @@ class ListEmailIdentityCertificatesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEmailIdentityCertificatesRequest) -> dict:
+def _serialize_json(value: ListEmailIdentityCertificatesRequest) -> dict:
     out: dict = {}
     out["EmailIdentity"] = value["email_identity"]
     if "next_token" in value:

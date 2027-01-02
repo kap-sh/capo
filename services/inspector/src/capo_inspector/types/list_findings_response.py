@@ -17,13 +17,13 @@ class ListFindingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListFindingsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListFindingsResponse:
     out: ListFindingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("findingArns") is not None:
         import capo_inspector.types.list_returned_arn_list
 
         out["finding_arns"] = (
-            capo_inspector.types.list_returned_arn_list.deserialize_aws_json_1_1(
+            capo_inspector.types.list_returned_arn_list._deserialize_aws_json_1_1(
                 data["findingArns"]
             )
         )

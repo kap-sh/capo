@@ -8,19 +8,19 @@ AuthScheme: TypeAlias = Literal["SECRETS",]
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: AuthScheme) -> str:
+def _to_query_text(value: AuthScheme) -> str:
     return value
 
 
-def from_query_text(text: str) -> AuthScheme:
+def _from_query_text(text: str) -> AuthScheme:
     return cast(AuthScheme, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: AuthScheme, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> AuthScheme:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> AuthScheme:
+    return _from_query_text(el.text or "")

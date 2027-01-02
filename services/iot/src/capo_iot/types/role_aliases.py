@@ -9,5 +9,5 @@ RoleAliases: TypeAlias = list["capo_iot.types.role_alias.RoleAlias"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RoleAliases:
+def _deserialize_json(data: list) -> RoleAliases:
     return [item for item in data if item is not None]

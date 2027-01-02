@@ -24,7 +24,7 @@ class CreateManagedThingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateManagedThingResponse:
+def _deserialize_json(data: dict) -> CreateManagedThingResponse:
     out: CreateManagedThingResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> CreateManagedThingResponse:
         import capo_iot_managed_integrations.types.created_at
 
         out["created_at"] = (
-            capo_iot_managed_integrations.types.created_at.deserialize_json(
+            capo_iot_managed_integrations.types.created_at._deserialize_json(
                 data["CreatedAt"]
             )
         )

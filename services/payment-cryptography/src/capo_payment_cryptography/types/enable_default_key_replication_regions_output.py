@@ -14,13 +14,13 @@ class EnableDefaultKeyReplicationRegionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EnableDefaultKeyReplicationRegionsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> EnableDefaultKeyReplicationRegionsOutput:
     out: EnableDefaultKeyReplicationRegionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("EnabledReplicationRegions") is not None:
         import capo_payment_cryptography.types.regions
 
         out["enabled_replication_regions"] = (
-            capo_payment_cryptography.types.regions.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.regions._deserialize_aws_json_1_0(
                 data["EnabledReplicationRegions"]
             )
         )

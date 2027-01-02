@@ -25,12 +25,12 @@ class QueryExecutionStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QueryExecutionStatus:
+def _deserialize_json(data: dict) -> QueryExecutionStatus:
     out: QueryExecutionStatus = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:
         import capo_athena.types.query_execution_state
 
-        out["state"] = capo_athena.types.query_execution_state.deserialize_json(
+        out["state"] = capo_athena.types.query_execution_state._deserialize_json(
             data["State"]
         )
     if data.get("StateChangeReason") is not None:
@@ -38,19 +38,19 @@ def deserialize_json(data: dict) -> QueryExecutionStatus:
     if data.get("SubmissionDateTime") is not None:
         import capo_athena.types.date
 
-        out["submission_date_time"] = capo_athena.types.date.deserialize_json(
+        out["submission_date_time"] = capo_athena.types.date._deserialize_json(
             data["SubmissionDateTime"]
         )
     if data.get("CompletionDateTime") is not None:
         import capo_athena.types.date
 
-        out["completion_date_time"] = capo_athena.types.date.deserialize_json(
+        out["completion_date_time"] = capo_athena.types.date._deserialize_json(
             data["CompletionDateTime"]
         )
     if data.get("AthenaError") is not None:
         import capo_athena.types.athena_error
 
-        out["athena_error"] = capo_athena.types.athena_error.deserialize_json(
+        out["athena_error"] = capo_athena.types.athena_error._deserialize_json(
             data["AthenaError"]
         )
     return out

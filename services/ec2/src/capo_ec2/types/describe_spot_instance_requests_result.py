@@ -21,14 +21,14 @@ class DescribeSpotInstanceRequestsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeSpotInstanceRequestsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeSpotInstanceRequestsResult:
     out: DescribeSpotInstanceRequestsResult = {}  # type: ignore[typeddict-item]
     child_spot_instance_requests = el.find("spotInstanceRequestSet")
     if child_spot_instance_requests is not None:
         import capo_ec2.types.spot_instance_request_list
 
         out["spot_instance_requests"] = (
-            capo_ec2.types.spot_instance_request_list.deserialize_ec2_query(
+            capo_ec2.types.spot_instance_request_list._deserialize_ec2_query(
                 child_spot_instance_requests
             )
         )
@@ -38,13 +38,13 @@ def deserialize_ec2_query(el: Element) -> DescribeSpotInstanceRequestsResult:
     return out
 
 
-def redact_sensitive(value: DescribeSpotInstanceRequestsResult) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeSpotInstanceRequestsResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "spot_instance_requests" in value:
         import capo_ec2.types.spot_instance_request_list
 
         out["spot_instance_requests"] = (
-            capo_ec2.types.spot_instance_request_list.redact_sensitive(
+            capo_ec2.types.spot_instance_request_list._redact_sensitive(
                 value["spot_instance_requests"]
             )
         )

@@ -20,12 +20,12 @@ class DescribeAppBlocksRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAppBlocksRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeAppBlocksRequest) -> dict:
     out: dict = {}
     if "arns" in value:
         import capo_appstream.types.arn_list
 
-        out["Arns"] = capo_appstream.types.arn_list.serialize_aws_json_1_1(
+        out["Arns"] = capo_appstream.types.arn_list._serialize_aws_json_1_1(
             value["arns"]
         )
     if "next_token" in value:
@@ -36,12 +36,12 @@ def serialize_aws_json_1_1(value: DescribeAppBlocksRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeAppBlocksRequest) -> dict:
+def _serialize_cbor(value: DescribeAppBlocksRequest) -> dict:
     out: dict = {}
     if "arns" in value:
         import capo_appstream.types.arn_list
 
-        out["Arns"] = capo_appstream.types.arn_list.serialize_cbor(value["arns"])
+        out["Arns"] = capo_appstream.types.arn_list._serialize_cbor(value["arns"])
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     if "max_results" in value:

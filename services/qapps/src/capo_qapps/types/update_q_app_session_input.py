@@ -20,11 +20,13 @@ class UpdateQAppSessionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateQAppSessionInput) -> dict:
+def _serialize_json(value: UpdateQAppSessionInput) -> dict:
     out: dict = {}
     out["sessionId"] = value["session_id"]
     if "values" in value:
         import capo_qapps.types.card_value_list
 
-        out["values"] = capo_qapps.types.card_value_list.serialize_json(value["values"])
+        out["values"] = capo_qapps.types.card_value_list._serialize_json(
+            value["values"]
+        )
     return out

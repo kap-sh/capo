@@ -19,21 +19,21 @@ class ClinicalNoteGenerationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClinicalNoteGenerationSettings) -> dict:
+def _serialize_json(value: ClinicalNoteGenerationSettings) -> dict:
     out: dict = {}
     out["OutputBucketName"] = value["output_bucket_name"]
     if "note_template" in value:
         import capo_transcribe_streaming.types.medical_scribe_note_template
 
         out["NoteTemplate"] = (
-            capo_transcribe_streaming.types.medical_scribe_note_template.serialize_json(
+            capo_transcribe_streaming.types.medical_scribe_note_template._serialize_json(
                 value["note_template"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ClinicalNoteGenerationSettings:
+def _deserialize_json(data: dict) -> ClinicalNoteGenerationSettings:
     out: ClinicalNoteGenerationSettings = {}  # type: ignore[typeddict-item]
     if data.get("OutputBucketName") is not None:
         out["output_bucket_name"] = data["OutputBucketName"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> ClinicalNoteGenerationSettings:
         import capo_transcribe_streaming.types.medical_scribe_note_template
 
         out["note_template"] = (
-            capo_transcribe_streaming.types.medical_scribe_note_template.deserialize_json(
+            capo_transcribe_streaming.types.medical_scribe_note_template._deserialize_json(
                 data["NoteTemplate"]
             )
         )

@@ -8,6 +8,6 @@ class TagResourceResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TagResourceResult:
+def _deserialize_json(data: dict) -> TagResourceResult:
     out: TagResourceResult = {}  # type: ignore[typeddict-item]
     return out

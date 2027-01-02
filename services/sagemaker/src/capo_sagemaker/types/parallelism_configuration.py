@@ -16,14 +16,14 @@ class ParallelismConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ParallelismConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ParallelismConfiguration) -> dict:
     out: dict = {}
     if "max_parallel_execution_steps" in value:
         out["MaxParallelExecutionSteps"] = value["max_parallel_execution_steps"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ParallelismConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ParallelismConfiguration:
     out: ParallelismConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("MaxParallelExecutionSteps") is not None:
         out["max_parallel_execution_steps"] = data["MaxParallelExecutionSteps"]

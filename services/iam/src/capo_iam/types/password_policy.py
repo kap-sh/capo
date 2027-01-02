@@ -44,7 +44,7 @@ class PasswordPolicy(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PasswordPolicy:
+def _deserialize_query(el: Element) -> PasswordPolicy:
     out: PasswordPolicy = {}  # type: ignore[typeddict-item]
     child_minimum_password_length = el.find("MinimumPasswordLength")
     if child_minimum_password_length is not None:

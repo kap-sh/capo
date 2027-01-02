@@ -9,5 +9,5 @@ WaveIDsFilter: TypeAlias = list["capo_mgn.types.wave_id.WaveID"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaveIDsFilter) -> list:
+def _serialize_json(value: WaveIDsFilter) -> list:
     return list(value)

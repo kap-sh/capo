@@ -11,5 +11,5 @@ GroupFilterValues: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupFilterValues) -> list:
+def _serialize_json(value: GroupFilterValues) -> list:
     return list(value)

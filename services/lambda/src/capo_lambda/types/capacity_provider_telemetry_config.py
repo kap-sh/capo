@@ -16,26 +16,26 @@ class CapacityProviderTelemetryConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityProviderTelemetryConfig) -> dict:
+def _serialize_json(value: CapacityProviderTelemetryConfig) -> dict:
     out: dict = {}
     if "logging_config" in value:
         import capo_lambda.types.capacity_provider_logging_config
 
         out["LoggingConfig"] = (
-            capo_lambda.types.capacity_provider_logging_config.serialize_json(
+            capo_lambda.types.capacity_provider_logging_config._serialize_json(
                 value["logging_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CapacityProviderTelemetryConfig:
+def _deserialize_json(data: dict) -> CapacityProviderTelemetryConfig:
     out: CapacityProviderTelemetryConfig = {}  # type: ignore[typeddict-item]
     if data.get("LoggingConfig") is not None:
         import capo_lambda.types.capacity_provider_logging_config
 
         out["logging_config"] = (
-            capo_lambda.types.capacity_provider_logging_config.deserialize_json(
+            capo_lambda.types.capacity_provider_logging_config._deserialize_json(
                 data["LoggingConfig"]
             )
         )

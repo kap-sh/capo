@@ -23,7 +23,7 @@ class UpgradeRequiredException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpgradeRequiredException_:
+def _deserialize_aws_json_1_1(data: dict) -> UpgradeRequiredException_:
     out: UpgradeRequiredException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpgradeRequiredException_:
         import capo_appconfigcloudextension.types.upgrade_required_reason
 
         out["reason"] = (
-            capo_appconfigcloudextension.types.upgrade_required_reason.deserialize_aws_json_1_1(
+            capo_appconfigcloudextension.types.upgrade_required_reason._deserialize_aws_json_1_1(
                 data["reason"]
             )
         )
@@ -78,7 +78,7 @@ class UpgradeRequiredException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "UpgradeRequiredException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

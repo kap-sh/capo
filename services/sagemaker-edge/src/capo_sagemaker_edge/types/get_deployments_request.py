@@ -19,7 +19,7 @@ class GetDeploymentsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDeploymentsRequest) -> dict:
+def _serialize_json(value: GetDeploymentsRequest) -> dict:
     out: dict = {}
     if "device_name" in value:
         out["DeviceName"] = value["device_name"]

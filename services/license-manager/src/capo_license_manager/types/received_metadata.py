@@ -29,13 +29,13 @@ class ReceivedMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReceivedMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> ReceivedMetadata:
     out: ReceivedMetadata = {}  # type: ignore[typeddict-item]
     if data.get("ReceivedStatus") is not None:
         import capo_license_manager.types.received_status
 
         out["received_status"] = (
-            capo_license_manager.types.received_status.deserialize_aws_json_1_1(
+            capo_license_manager.types.received_status._deserialize_aws_json_1_1(
                 data["ReceivedStatus"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReceivedMetadata:
         import capo_license_manager.types.allowed_operation_list
 
         out["allowed_operations"] = (
-            capo_license_manager.types.allowed_operation_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.allowed_operation_list._deserialize_aws_json_1_1(
                 data["AllowedOperations"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReceivedMetadata:
         import capo_license_manager.types.grant_type
 
         out["grant_type"] = (
-            capo_license_manager.types.grant_type.deserialize_aws_json_1_1(
+            capo_license_manager.types.grant_type._deserialize_aws_json_1_1(
                 data["GrantType"]
             )
         )

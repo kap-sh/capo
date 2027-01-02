@@ -152,7 +152,7 @@ class AwsSecurityFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsSecurityFinding) -> dict:
+def _serialize_json(value: AwsSecurityFinding) -> dict:
     out: dict = {}
     if "schema_version" in value:
         out["SchemaVersion"] = value["schema_version"]
@@ -173,7 +173,7 @@ def serialize_json(value: AwsSecurityFinding) -> dict:
     if "types" in value:
         import capo_securityhub.types.type_list
 
-        out["Types"] = capo_securityhub.types.type_list.serialize_json(value["types"])
+        out["Types"] = capo_securityhub.types.type_list._serialize_json(value["types"])
     if "first_observed_at" in value:
         out["FirstObservedAt"] = value["first_observed_at"]
     if "last_observed_at" in value:
@@ -185,7 +185,7 @@ def serialize_json(value: AwsSecurityFinding) -> dict:
     if "severity" in value:
         import capo_securityhub.types.severity
 
-        out["Severity"] = capo_securityhub.types.severity.serialize_json(
+        out["Severity"] = capo_securityhub.types.severity._serialize_json(
             value["severity"]
         )
     if "confidence" in value:
@@ -199,7 +199,7 @@ def serialize_json(value: AwsSecurityFinding) -> dict:
     if "remediation" in value:
         import capo_securityhub.types.remediation
 
-        out["Remediation"] = capo_securityhub.types.remediation.serialize_json(
+        out["Remediation"] = capo_securityhub.types.remediation._serialize_json(
             value["remediation"]
         )
     if "source_url" in value:
@@ -207,124 +207,126 @@ def serialize_json(value: AwsSecurityFinding) -> dict:
     if "product_fields" in value:
         import capo_securityhub.types.field_map
 
-        out["ProductFields"] = capo_securityhub.types.field_map.serialize_json(
+        out["ProductFields"] = capo_securityhub.types.field_map._serialize_json(
             value["product_fields"]
         )
     if "user_defined_fields" in value:
         import capo_securityhub.types.field_map
 
-        out["UserDefinedFields"] = capo_securityhub.types.field_map.serialize_json(
+        out["UserDefinedFields"] = capo_securityhub.types.field_map._serialize_json(
             value["user_defined_fields"]
         )
     if "malware" in value:
         import capo_securityhub.types.malware_list
 
-        out["Malware"] = capo_securityhub.types.malware_list.serialize_json(
+        out["Malware"] = capo_securityhub.types.malware_list._serialize_json(
             value["malware"]
         )
     if "network" in value:
         import capo_securityhub.types.network
 
-        out["Network"] = capo_securityhub.types.network.serialize_json(value["network"])
+        out["Network"] = capo_securityhub.types.network._serialize_json(
+            value["network"]
+        )
     if "network_path" in value:
         import capo_securityhub.types.network_path_list
 
-        out["NetworkPath"] = capo_securityhub.types.network_path_list.serialize_json(
+        out["NetworkPath"] = capo_securityhub.types.network_path_list._serialize_json(
             value["network_path"]
         )
     if "process" in value:
         import capo_securityhub.types.process_details
 
-        out["Process"] = capo_securityhub.types.process_details.serialize_json(
+        out["Process"] = capo_securityhub.types.process_details._serialize_json(
             value["process"]
         )
     if "threats" in value:
         import capo_securityhub.types.threat_list
 
-        out["Threats"] = capo_securityhub.types.threat_list.serialize_json(
+        out["Threats"] = capo_securityhub.types.threat_list._serialize_json(
             value["threats"]
         )
     if "threat_intel_indicators" in value:
         import capo_securityhub.types.threat_intel_indicator_list
 
         out["ThreatIntelIndicators"] = (
-            capo_securityhub.types.threat_intel_indicator_list.serialize_json(
+            capo_securityhub.types.threat_intel_indicator_list._serialize_json(
                 value["threat_intel_indicators"]
             )
         )
     if "resources" in value:
         import capo_securityhub.types.resource_list
 
-        out["Resources"] = capo_securityhub.types.resource_list.serialize_json(
+        out["Resources"] = capo_securityhub.types.resource_list._serialize_json(
             value["resources"]
         )
     if "compliance" in value:
         import capo_securityhub.types.compliance
 
-        out["Compliance"] = capo_securityhub.types.compliance.serialize_json(
+        out["Compliance"] = capo_securityhub.types.compliance._serialize_json(
             value["compliance"]
         )
     if "verification_state" in value:
         import capo_securityhub.types.verification_state
 
         out["VerificationState"] = (
-            capo_securityhub.types.verification_state.serialize_json(
+            capo_securityhub.types.verification_state._serialize_json(
                 value["verification_state"]
             )
         )
     if "workflow_state" in value:
         import capo_securityhub.types.workflow_state
 
-        out["WorkflowState"] = capo_securityhub.types.workflow_state.serialize_json(
+        out["WorkflowState"] = capo_securityhub.types.workflow_state._serialize_json(
             value["workflow_state"]
         )
     if "workflow" in value:
         import capo_securityhub.types.workflow
 
-        out["Workflow"] = capo_securityhub.types.workflow.serialize_json(
+        out["Workflow"] = capo_securityhub.types.workflow._serialize_json(
             value["workflow"]
         )
     if "record_state" in value:
         import capo_securityhub.types.record_state
 
-        out["RecordState"] = capo_securityhub.types.record_state.serialize_json(
+        out["RecordState"] = capo_securityhub.types.record_state._serialize_json(
             value["record_state"]
         )
     if "related_findings" in value:
         import capo_securityhub.types.related_finding_list
 
         out["RelatedFindings"] = (
-            capo_securityhub.types.related_finding_list.serialize_json(
+            capo_securityhub.types.related_finding_list._serialize_json(
                 value["related_findings"]
             )
         )
     if "note" in value:
         import capo_securityhub.types.note
 
-        out["Note"] = capo_securityhub.types.note.serialize_json(value["note"])
+        out["Note"] = capo_securityhub.types.note._serialize_json(value["note"])
     if "vulnerabilities" in value:
         import capo_securityhub.types.vulnerability_list
 
         out["Vulnerabilities"] = (
-            capo_securityhub.types.vulnerability_list.serialize_json(
+            capo_securityhub.types.vulnerability_list._serialize_json(
                 value["vulnerabilities"]
             )
         )
     if "patch_summary" in value:
         import capo_securityhub.types.patch_summary
 
-        out["PatchSummary"] = capo_securityhub.types.patch_summary.serialize_json(
+        out["PatchSummary"] = capo_securityhub.types.patch_summary._serialize_json(
             value["patch_summary"]
         )
     if "action" in value:
         import capo_securityhub.types.action
 
-        out["Action"] = capo_securityhub.types.action.serialize_json(value["action"])
+        out["Action"] = capo_securityhub.types.action._serialize_json(value["action"])
     if "finding_provider_fields" in value:
         import capo_securityhub.types.finding_provider_fields
 
         out["FindingProviderFields"] = (
-            capo_securityhub.types.finding_provider_fields.serialize_json(
+            capo_securityhub.types.finding_provider_fields._serialize_json(
                 value["finding_provider_fields"]
             )
         )
@@ -334,7 +336,7 @@ def serialize_json(value: AwsSecurityFinding) -> dict:
         import capo_securityhub.types.generator_details
 
         out["GeneratorDetails"] = (
-            capo_securityhub.types.generator_details.serialize_json(
+            capo_securityhub.types.generator_details._serialize_json(
                 value["generator_details"]
             )
         )
@@ -345,13 +347,13 @@ def serialize_json(value: AwsSecurityFinding) -> dict:
     if "detection" in value:
         import capo_securityhub.types.detection
 
-        out["Detection"] = capo_securityhub.types.detection.serialize_json(
+        out["Detection"] = capo_securityhub.types.detection._serialize_json(
             value["detection"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsSecurityFinding:
+def _deserialize_json(data: dict) -> AwsSecurityFinding:
     out: AwsSecurityFinding = {}  # type: ignore[typeddict-item]
     if data.get("SchemaVersion") is not None:
         out["schema_version"] = data["SchemaVersion"]
@@ -372,7 +374,7 @@ def deserialize_json(data: dict) -> AwsSecurityFinding:
     if data.get("Types") is not None:
         import capo_securityhub.types.type_list
 
-        out["types"] = capo_securityhub.types.type_list.deserialize_json(data["Types"])
+        out["types"] = capo_securityhub.types.type_list._deserialize_json(data["Types"])
     if data.get("FirstObservedAt") is not None:
         out["first_observed_at"] = data["FirstObservedAt"]
     if data.get("LastObservedAt") is not None:
@@ -384,7 +386,7 @@ def deserialize_json(data: dict) -> AwsSecurityFinding:
     if data.get("Severity") is not None:
         import capo_securityhub.types.severity
 
-        out["severity"] = capo_securityhub.types.severity.deserialize_json(
+        out["severity"] = capo_securityhub.types.severity._deserialize_json(
             data["Severity"]
         )
     if data.get("Confidence") is not None:
@@ -398,7 +400,7 @@ def deserialize_json(data: dict) -> AwsSecurityFinding:
     if data.get("Remediation") is not None:
         import capo_securityhub.types.remediation
 
-        out["remediation"] = capo_securityhub.types.remediation.deserialize_json(
+        out["remediation"] = capo_securityhub.types.remediation._deserialize_json(
             data["Remediation"]
         )
     if data.get("SourceUrl") is not None:
@@ -406,126 +408,128 @@ def deserialize_json(data: dict) -> AwsSecurityFinding:
     if data.get("ProductFields") is not None:
         import capo_securityhub.types.field_map
 
-        out["product_fields"] = capo_securityhub.types.field_map.deserialize_json(
+        out["product_fields"] = capo_securityhub.types.field_map._deserialize_json(
             data["ProductFields"]
         )
     if data.get("UserDefinedFields") is not None:
         import capo_securityhub.types.field_map
 
-        out["user_defined_fields"] = capo_securityhub.types.field_map.deserialize_json(
+        out["user_defined_fields"] = capo_securityhub.types.field_map._deserialize_json(
             data["UserDefinedFields"]
         )
     if data.get("Malware") is not None:
         import capo_securityhub.types.malware_list
 
-        out["malware"] = capo_securityhub.types.malware_list.deserialize_json(
+        out["malware"] = capo_securityhub.types.malware_list._deserialize_json(
             data["Malware"]
         )
     if data.get("Network") is not None:
         import capo_securityhub.types.network
 
-        out["network"] = capo_securityhub.types.network.deserialize_json(
+        out["network"] = capo_securityhub.types.network._deserialize_json(
             data["Network"]
         )
     if data.get("NetworkPath") is not None:
         import capo_securityhub.types.network_path_list
 
-        out["network_path"] = capo_securityhub.types.network_path_list.deserialize_json(
-            data["NetworkPath"]
+        out["network_path"] = (
+            capo_securityhub.types.network_path_list._deserialize_json(
+                data["NetworkPath"]
+            )
         )
     if data.get("Process") is not None:
         import capo_securityhub.types.process_details
 
-        out["process"] = capo_securityhub.types.process_details.deserialize_json(
+        out["process"] = capo_securityhub.types.process_details._deserialize_json(
             data["Process"]
         )
     if data.get("Threats") is not None:
         import capo_securityhub.types.threat_list
 
-        out["threats"] = capo_securityhub.types.threat_list.deserialize_json(
+        out["threats"] = capo_securityhub.types.threat_list._deserialize_json(
             data["Threats"]
         )
     if data.get("ThreatIntelIndicators") is not None:
         import capo_securityhub.types.threat_intel_indicator_list
 
         out["threat_intel_indicators"] = (
-            capo_securityhub.types.threat_intel_indicator_list.deserialize_json(
+            capo_securityhub.types.threat_intel_indicator_list._deserialize_json(
                 data["ThreatIntelIndicators"]
             )
         )
     if data.get("Resources") is not None:
         import capo_securityhub.types.resource_list
 
-        out["resources"] = capo_securityhub.types.resource_list.deserialize_json(
+        out["resources"] = capo_securityhub.types.resource_list._deserialize_json(
             data["Resources"]
         )
     if data.get("Compliance") is not None:
         import capo_securityhub.types.compliance
 
-        out["compliance"] = capo_securityhub.types.compliance.deserialize_json(
+        out["compliance"] = capo_securityhub.types.compliance._deserialize_json(
             data["Compliance"]
         )
     if data.get("VerificationState") is not None:
         import capo_securityhub.types.verification_state
 
         out["verification_state"] = (
-            capo_securityhub.types.verification_state.deserialize_json(
+            capo_securityhub.types.verification_state._deserialize_json(
                 data["VerificationState"]
             )
         )
     if data.get("WorkflowState") is not None:
         import capo_securityhub.types.workflow_state
 
-        out["workflow_state"] = capo_securityhub.types.workflow_state.deserialize_json(
+        out["workflow_state"] = capo_securityhub.types.workflow_state._deserialize_json(
             data["WorkflowState"]
         )
     if data.get("Workflow") is not None:
         import capo_securityhub.types.workflow
 
-        out["workflow"] = capo_securityhub.types.workflow.deserialize_json(
+        out["workflow"] = capo_securityhub.types.workflow._deserialize_json(
             data["Workflow"]
         )
     if data.get("RecordState") is not None:
         import capo_securityhub.types.record_state
 
-        out["record_state"] = capo_securityhub.types.record_state.deserialize_json(
+        out["record_state"] = capo_securityhub.types.record_state._deserialize_json(
             data["RecordState"]
         )
     if data.get("RelatedFindings") is not None:
         import capo_securityhub.types.related_finding_list
 
         out["related_findings"] = (
-            capo_securityhub.types.related_finding_list.deserialize_json(
+            capo_securityhub.types.related_finding_list._deserialize_json(
                 data["RelatedFindings"]
             )
         )
     if data.get("Note") is not None:
         import capo_securityhub.types.note
 
-        out["note"] = capo_securityhub.types.note.deserialize_json(data["Note"])
+        out["note"] = capo_securityhub.types.note._deserialize_json(data["Note"])
     if data.get("Vulnerabilities") is not None:
         import capo_securityhub.types.vulnerability_list
 
         out["vulnerabilities"] = (
-            capo_securityhub.types.vulnerability_list.deserialize_json(
+            capo_securityhub.types.vulnerability_list._deserialize_json(
                 data["Vulnerabilities"]
             )
         )
     if data.get("PatchSummary") is not None:
         import capo_securityhub.types.patch_summary
 
-        out["patch_summary"] = capo_securityhub.types.patch_summary.deserialize_json(
+        out["patch_summary"] = capo_securityhub.types.patch_summary._deserialize_json(
             data["PatchSummary"]
         )
     if data.get("Action") is not None:
         import capo_securityhub.types.action
 
-        out["action"] = capo_securityhub.types.action.deserialize_json(data["Action"])
+        out["action"] = capo_securityhub.types.action._deserialize_json(data["Action"])
     if data.get("FindingProviderFields") is not None:
         import capo_securityhub.types.finding_provider_fields
 
         out["finding_provider_fields"] = (
-            capo_securityhub.types.finding_provider_fields.deserialize_json(
+            capo_securityhub.types.finding_provider_fields._deserialize_json(
                 data["FindingProviderFields"]
             )
         )
@@ -535,7 +539,7 @@ def deserialize_json(data: dict) -> AwsSecurityFinding:
         import capo_securityhub.types.generator_details
 
         out["generator_details"] = (
-            capo_securityhub.types.generator_details.deserialize_json(
+            capo_securityhub.types.generator_details._deserialize_json(
                 data["GeneratorDetails"]
             )
         )
@@ -546,7 +550,7 @@ def deserialize_json(data: dict) -> AwsSecurityFinding:
     if data.get("Detection") is not None:
         import capo_securityhub.types.detection
 
-        out["detection"] = capo_securityhub.types.detection.deserialize_json(
+        out["detection"] = capo_securityhub.types.detection._deserialize_json(
             data["Detection"]
         )
     return out

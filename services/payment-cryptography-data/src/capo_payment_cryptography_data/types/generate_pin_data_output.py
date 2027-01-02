@@ -31,7 +31,7 @@ class GeneratePinDataOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GeneratePinDataOutput:
+def _deserialize_json(data: dict) -> GeneratePinDataOutput:
     out: GeneratePinDataOutput = {}  # type: ignore[typeddict-item]
     if data.get("GenerationKeyArn") is not None:
         out["generation_key_arn"] = data["GenerationKeyArn"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> GeneratePinDataOutput:
         import capo_payment_cryptography_data.types.pin_data
 
         out["pin_data"] = (
-            capo_payment_cryptography_data.types.pin_data.deserialize_json(
+            capo_payment_cryptography_data.types.pin_data._deserialize_json(
                 data["PinData"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> GeneratePinDataOutput:
     return out
 
 
-def redact_sensitive(value: GeneratePinDataOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GeneratePinDataOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "encrypted_pin_block" in value:
         out["encrypted_pin_block"] = "*** Sensitive Data Redacted ***"
@@ -74,7 +74,7 @@ def redact_sensitive(value: GeneratePinDataOutput) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.pin_data
 
         out["pin_data"] = (
-            capo_payment_cryptography_data.types.pin_data.redact_sensitive(
+            capo_payment_cryptography_data.types.pin_data._redact_sensitive(
                 value["pin_data"]
             )
         )

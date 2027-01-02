@@ -19,31 +19,33 @@ class ContextEnrichmentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContextEnrichmentConfiguration) -> dict:
+def _serialize_json(value: ContextEnrichmentConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.context_enrichment_type
 
-    out["type"] = capo_bedrock_agent.types.context_enrichment_type.serialize_json(
+    out["type"] = capo_bedrock_agent.types.context_enrichment_type._serialize_json(
         value["type"]
     )
     if "bedrock_foundation_model_configuration" in value:
         import capo_bedrock_agent.types.bedrock_foundation_model_context_enrichment_configuration
 
         out["bedrockFoundationModelConfiguration"] = (
-            capo_bedrock_agent.types.bedrock_foundation_model_context_enrichment_configuration.serialize_json(
+            capo_bedrock_agent.types.bedrock_foundation_model_context_enrichment_configuration._serialize_json(
                 value["bedrock_foundation_model_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ContextEnrichmentConfiguration:
+def _deserialize_json(data: dict) -> ContextEnrichmentConfiguration:
     out: ContextEnrichmentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_agent.types.context_enrichment_type
 
-        out["type"] = capo_bedrock_agent.types.context_enrichment_type.deserialize_json(
-            data["type"]
+        out["type"] = (
+            capo_bedrock_agent.types.context_enrichment_type._deserialize_json(
+                data["type"]
+            )
         )
     else:
         import typing
@@ -55,7 +57,7 @@ def deserialize_json(data: dict) -> ContextEnrichmentConfiguration:
         import capo_bedrock_agent.types.bedrock_foundation_model_context_enrichment_configuration
 
         out["bedrock_foundation_model_configuration"] = (
-            capo_bedrock_agent.types.bedrock_foundation_model_context_enrichment_configuration.deserialize_json(
+            capo_bedrock_agent.types.bedrock_foundation_model_context_enrichment_configuration._deserialize_json(
                 data["bedrockFoundationModelConfiguration"]
             )
         )

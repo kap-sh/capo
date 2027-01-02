@@ -16,14 +16,14 @@ class AwsEc2InstanceNetworkInterfacesDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2InstanceNetworkInterfacesDetails) -> dict:
+def _serialize_json(value: AwsEc2InstanceNetworkInterfacesDetails) -> dict:
     out: dict = {}
     if "network_interface_id" in value:
         out["NetworkInterfaceId"] = value["network_interface_id"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2InstanceNetworkInterfacesDetails:
+def _deserialize_json(data: dict) -> AwsEc2InstanceNetworkInterfacesDetails:
     out: AwsEc2InstanceNetworkInterfacesDetails = {}  # type: ignore[typeddict-item]
     if data.get("NetworkInterfaceId") is not None:
         out["network_interface_id"] = data["NetworkInterfaceId"]

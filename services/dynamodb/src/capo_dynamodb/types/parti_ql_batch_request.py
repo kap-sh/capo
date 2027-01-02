@@ -11,12 +11,12 @@ PartiQLBatchRequest: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PartiQLBatchRequest) -> list:
+def _serialize_aws_json_1_0(value: PartiQLBatchRequest) -> list:
     import capo_dynamodb.types.batch_statement_request
 
     out: list = []
     for item in value:
         out.append(
-            capo_dynamodb.types.batch_statement_request.serialize_aws_json_1_0(item)
+            capo_dynamodb.types.batch_statement_request._serialize_aws_json_1_0(item)
         )
     return out

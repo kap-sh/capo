@@ -16,13 +16,13 @@ class ServiceAffiliation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceAffiliation) -> dict:
+def _serialize_aws_json_1_1(value: ServiceAffiliation) -> dict:
     out: dict = {}
     out["ServiceAffiliationCode"] = value["service_affiliation_code"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ServiceAffiliation:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceAffiliation:
     out: ServiceAffiliation = {}  # type: ignore[typeddict-item]
     if data.get("ServiceAffiliationCode") is not None:
         out["service_affiliation_code"] = data["ServiceAffiliationCode"]
@@ -32,13 +32,13 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceAffiliation:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ServiceAffiliation) -> dict:
+def _serialize_cbor(value: ServiceAffiliation) -> dict:
     out: dict = {}
     out["ServiceAffiliationCode"] = value["service_affiliation_code"]
     return out
 
 
-def deserialize_cbor(data: dict) -> ServiceAffiliation:
+def _deserialize_cbor(data: dict) -> ServiceAffiliation:
     out: ServiceAffiliation = {}  # type: ignore[typeddict-item]
     if data.get("ServiceAffiliationCode") is not None:
         out["service_affiliation_code"] = data["ServiceAffiliationCode"]

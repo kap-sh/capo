@@ -11,20 +11,20 @@ MultiMeasureAttributeMappingList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MultiMeasureAttributeMappingList) -> list:
+def _serialize_aws_json_1_0(value: MultiMeasureAttributeMappingList) -> list:
     import capo_timestream_write.types.multi_measure_attribute_mapping
 
     out: list = []
     for item in value:
         out.append(
-            capo_timestream_write.types.multi_measure_attribute_mapping.serialize_aws_json_1_0(
+            capo_timestream_write.types.multi_measure_attribute_mapping._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> MultiMeasureAttributeMappingList:
+def _deserialize_aws_json_1_0(data: list) -> MultiMeasureAttributeMappingList:
     import capo_timestream_write.types.multi_measure_attribute_mapping
 
     out: MultiMeasureAttributeMappingList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> MultiMeasureAttributeMappingList:
         if item is None:
             continue
         out.append(
-            capo_timestream_write.types.multi_measure_attribute_mapping.deserialize_aws_json_1_0(
+            capo_timestream_write.types.multi_measure_attribute_mapping._deserialize_aws_json_1_0(
                 item
             )
         )

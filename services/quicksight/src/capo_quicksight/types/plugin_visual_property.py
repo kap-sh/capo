@@ -16,7 +16,7 @@ class PluginVisualProperty(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PluginVisualProperty) -> dict:
+def _serialize_json(value: PluginVisualProperty) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -25,7 +25,7 @@ def serialize_json(value: PluginVisualProperty) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PluginVisualProperty:
+def _deserialize_json(data: dict) -> PluginVisualProperty:
     out: PluginVisualProperty = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

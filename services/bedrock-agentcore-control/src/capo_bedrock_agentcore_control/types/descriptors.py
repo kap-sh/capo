@@ -31,25 +31,29 @@ class Descriptors(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Descriptors) -> dict:
+def _serialize_json(value: Descriptors) -> dict:
     out: dict = {}
     if "mcp" in value:
         import capo_bedrock_agentcore_control.types.mcp_descriptor
 
-        out["mcp"] = capo_bedrock_agentcore_control.types.mcp_descriptor.serialize_json(
-            value["mcp"]
+        out["mcp"] = (
+            capo_bedrock_agentcore_control.types.mcp_descriptor._serialize_json(
+                value["mcp"]
+            )
         )
     if "a2a" in value:
         import capo_bedrock_agentcore_control.types.a2a_descriptor
 
-        out["a2a"] = capo_bedrock_agentcore_control.types.a2a_descriptor.serialize_json(
-            value["a2a"]
+        out["a2a"] = (
+            capo_bedrock_agentcore_control.types.a2a_descriptor._serialize_json(
+                value["a2a"]
+            )
         )
     if "custom" in value:
         import capo_bedrock_agentcore_control.types.custom_descriptor
 
         out["custom"] = (
-            capo_bedrock_agentcore_control.types.custom_descriptor.serialize_json(
+            capo_bedrock_agentcore_control.types.custom_descriptor._serialize_json(
                 value["custom"]
             )
         )
@@ -57,20 +61,20 @@ def serialize_json(value: Descriptors) -> dict:
         import capo_bedrock_agentcore_control.types.agent_skills_descriptor
 
         out["agentSkills"] = (
-            capo_bedrock_agentcore_control.types.agent_skills_descriptor.serialize_json(
+            capo_bedrock_agentcore_control.types.agent_skills_descriptor._serialize_json(
                 value["agent_skills"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Descriptors:
+def _deserialize_json(data: dict) -> Descriptors:
     out: Descriptors = {}  # type: ignore[typeddict-item]
     if data.get("mcp") is not None:
         import capo_bedrock_agentcore_control.types.mcp_descriptor
 
         out["mcp"] = (
-            capo_bedrock_agentcore_control.types.mcp_descriptor.deserialize_json(
+            capo_bedrock_agentcore_control.types.mcp_descriptor._deserialize_json(
                 data["mcp"]
             )
         )
@@ -78,7 +82,7 @@ def deserialize_json(data: dict) -> Descriptors:
         import capo_bedrock_agentcore_control.types.a2a_descriptor
 
         out["a2a"] = (
-            capo_bedrock_agentcore_control.types.a2a_descriptor.deserialize_json(
+            capo_bedrock_agentcore_control.types.a2a_descriptor._deserialize_json(
                 data["a2a"]
             )
         )
@@ -86,7 +90,7 @@ def deserialize_json(data: dict) -> Descriptors:
         import capo_bedrock_agentcore_control.types.custom_descriptor
 
         out["custom"] = (
-            capo_bedrock_agentcore_control.types.custom_descriptor.deserialize_json(
+            capo_bedrock_agentcore_control.types.custom_descriptor._deserialize_json(
                 data["custom"]
             )
         )
@@ -94,7 +98,7 @@ def deserialize_json(data: dict) -> Descriptors:
         import capo_bedrock_agentcore_control.types.agent_skills_descriptor
 
         out["agent_skills"] = (
-            capo_bedrock_agentcore_control.types.agent_skills_descriptor.deserialize_json(
+            capo_bedrock_agentcore_control.types.agent_skills_descriptor._deserialize_json(
                 data["agentSkills"]
             )
         )

@@ -11,7 +11,7 @@ EnvironmentBlueprintSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EnvironmentBlueprintSummaries:
+def _deserialize_json(data: list) -> EnvironmentBlueprintSummaries:
     import capo_datazone.types.environment_blueprint_summary
 
     out: EnvironmentBlueprintSummaries = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> EnvironmentBlueprintSummaries:
         if item is None:
             continue
         out.append(
-            capo_datazone.types.environment_blueprint_summary.deserialize_json(item)
+            capo_datazone.types.environment_blueprint_summary._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: EnvironmentBlueprintSummaries) -> list[Any]:
+def _redact_sensitive(value: EnvironmentBlueprintSummaries) -> list[Any]:
     import capo_datazone.types.environment_blueprint_summary
 
     return [
-        capo_datazone.types.environment_blueprint_summary.redact_sensitive(item)
+        capo_datazone.types.environment_blueprint_summary._redact_sensitive(item)
         for item in value
     ]

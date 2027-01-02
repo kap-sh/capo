@@ -38,7 +38,7 @@ class DescribeEdgeConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeEdgeConfigurationOutput:
+def _deserialize_json(data: dict) -> DescribeEdgeConfigurationOutput:
     out: DescribeEdgeConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("StreamName") is not None:
         out["stream_name"] = data["StreamName"]
@@ -47,19 +47,19 @@ def deserialize_json(data: dict) -> DescribeEdgeConfigurationOutput:
     if data.get("CreationTime") is not None:
         import capo_kinesis_video.types.timestamp
 
-        out["creation_time"] = capo_kinesis_video.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_kinesis_video.types.timestamp._deserialize_json(
             data["CreationTime"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_kinesis_video.types.timestamp
 
-        out["last_updated_time"] = capo_kinesis_video.types.timestamp.deserialize_json(
+        out["last_updated_time"] = capo_kinesis_video.types.timestamp._deserialize_json(
             data["LastUpdatedTime"]
         )
     if data.get("SyncStatus") is not None:
         import capo_kinesis_video.types.sync_status
 
-        out["sync_status"] = capo_kinesis_video.types.sync_status.deserialize_json(
+        out["sync_status"] = capo_kinesis_video.types.sync_status._deserialize_json(
             data["SyncStatus"]
         )
     if data.get("FailedStatusDetails") is not None:
@@ -67,26 +67,26 @@ def deserialize_json(data: dict) -> DescribeEdgeConfigurationOutput:
     if data.get("EdgeConfig") is not None:
         import capo_kinesis_video.types.edge_config
 
-        out["edge_config"] = capo_kinesis_video.types.edge_config.deserialize_json(
+        out["edge_config"] = capo_kinesis_video.types.edge_config._deserialize_json(
             data["EdgeConfig"]
         )
     if data.get("EdgeAgentStatus") is not None:
         import capo_kinesis_video.types.edge_agent_status
 
         out["edge_agent_status"] = (
-            capo_kinesis_video.types.edge_agent_status.deserialize_json(
+            capo_kinesis_video.types.edge_agent_status._deserialize_json(
                 data["EdgeAgentStatus"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DescribeEdgeConfigurationOutput) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeEdgeConfigurationOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "edge_config" in value:
         import capo_kinesis_video.types.edge_config
 
-        out["edge_config"] = capo_kinesis_video.types.edge_config.redact_sensitive(
+        out["edge_config"] = capo_kinesis_video.types.edge_config._redact_sensitive(
             value["edge_config"]
         )
     return out

@@ -14,9 +14,9 @@ class SlurmRestRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SlurmRestRequest) -> dict:
+def _serialize_aws_json_1_0(value: SlurmRestRequest) -> dict:
     out: dict = {}
     import capo_pcs.types.slurm_rest_mode
 
-    out["mode"] = capo_pcs.types.slurm_rest_mode.serialize_aws_json_1_0(value["mode"])
+    out["mode"] = capo_pcs.types.slurm_rest_mode._serialize_aws_json_1_0(value["mode"])
     return out

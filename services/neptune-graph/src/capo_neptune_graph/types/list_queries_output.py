@@ -14,12 +14,12 @@ class ListQueriesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListQueriesOutput:
+def _deserialize_json(data: dict) -> ListQueriesOutput:
     out: ListQueriesOutput = {}  # type: ignore[typeddict-item]
     if data.get("queries") is not None:
         import capo_neptune_graph.types.query_summary_list
 
-        out["queries"] = capo_neptune_graph.types.query_summary_list.deserialize_json(
+        out["queries"] = capo_neptune_graph.types.query_summary_list._deserialize_json(
             data["queries"]
         )
     else:

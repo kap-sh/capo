@@ -6,5 +6,5 @@ FlowExecutionErrorType: TypeAlias = Literal["ExecutionTimedOut",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> FlowExecutionErrorType:
+def _deserialize_json(data: str) -> FlowExecutionErrorType:
     return cast(FlowExecutionErrorType, data)

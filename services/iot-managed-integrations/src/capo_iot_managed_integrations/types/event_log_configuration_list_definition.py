@@ -11,7 +11,7 @@ EventLogConfigurationListDefinition: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EventLogConfigurationListDefinition:
+def _deserialize_json(data: list) -> EventLogConfigurationListDefinition:
     import capo_iot_managed_integrations.types.event_log_configuration_summary
 
     out: EventLogConfigurationListDefinition = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> EventLogConfigurationListDefinition:
         if item is None:
             continue
         out.append(
-            capo_iot_managed_integrations.types.event_log_configuration_summary.deserialize_json(
+            capo_iot_managed_integrations.types.event_log_configuration_summary._deserialize_json(
                 item
             )
         )

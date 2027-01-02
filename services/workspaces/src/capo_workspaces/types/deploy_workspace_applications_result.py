@@ -16,13 +16,13 @@ class DeployWorkspaceApplicationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeployWorkspaceApplicationsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DeployWorkspaceApplicationsResult:
     out: DeployWorkspaceApplicationsResult = {}  # type: ignore[typeddict-item]
     if data.get("Deployment") is not None:
         import capo_workspaces.types.work_space_application_deployment
 
         out["deployment"] = (
-            capo_workspaces.types.work_space_application_deployment.deserialize_aws_json_1_1(
+            capo_workspaces.types.work_space_application_deployment._deserialize_aws_json_1_1(
                 data["Deployment"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> DeployWorkspaceApplicationsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeployWorkspaceApplicationsResult:
+def _deserialize_cbor(data: dict) -> DeployWorkspaceApplicationsResult:
     out: DeployWorkspaceApplicationsResult = {}  # type: ignore[typeddict-item]
     if data.get("Deployment") is not None:
         import capo_workspaces.types.work_space_application_deployment
 
         out["deployment"] = (
-            capo_workspaces.types.work_space_application_deployment.deserialize_cbor(
+            capo_workspaces.types.work_space_application_deployment._deserialize_cbor(
                 data["Deployment"]
             )
         )

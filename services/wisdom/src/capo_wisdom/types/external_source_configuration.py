@@ -17,18 +17,18 @@ class ExternalSourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExternalSourceConfiguration) -> dict:
+def _serialize_json(value: ExternalSourceConfiguration) -> dict:
     out: dict = {}
     out["source"] = value["source"]
     import capo_wisdom.types.configuration
 
-    out["configuration"] = capo_wisdom.types.configuration.serialize_json(
+    out["configuration"] = capo_wisdom.types.configuration._serialize_json(
         value["configuration"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> ExternalSourceConfiguration:
+def _deserialize_json(data: dict) -> ExternalSourceConfiguration:
     out: ExternalSourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         out["source"] = data["source"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> ExternalSourceConfiguration:
     if data.get("configuration") is not None:
         import capo_wisdom.types.configuration
 
-        out["configuration"] = capo_wisdom.types.configuration.deserialize_json(
+        out["configuration"] = capo_wisdom.types.configuration._deserialize_json(
             data["configuration"]
         )
     else:

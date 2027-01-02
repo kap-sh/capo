@@ -11,19 +11,19 @@ EnabledMetrics: TypeAlias = list["capo_auto_scaling.types.enabled_metric.Enabled
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EnabledMetrics:
+def _deserialize_query(el: Element) -> EnabledMetrics:
     import capo_auto_scaling.types.enabled_metric
 
     out: EnabledMetrics = []
     for child in el.findall("member"):
-        out.append(capo_auto_scaling.types.enabled_metric.deserialize_query(child))
+        out.append(capo_auto_scaling.types.enabled_metric._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> EnabledMetrics:
+def _deserialize_query_flat(parent: Element, tag: str) -> EnabledMetrics:
     import capo_auto_scaling.types.enabled_metric
 
     out: EnabledMetrics = []
     for child in parent.findall(tag):
-        out.append(capo_auto_scaling.types.enabled_metric.deserialize_query(child))
+        out.append(capo_auto_scaling.types.enabled_metric._deserialize_query(child))
     return out

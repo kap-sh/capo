@@ -14,13 +14,13 @@ class UpdateFreeTierConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFreeTierConfig) -> dict:
+def _serialize_json(value: UpdateFreeTierConfig) -> dict:
     out: dict = {}
     out["Activated"] = value["activated"]
     return out
 
 
-def deserialize_json(data: dict) -> UpdateFreeTierConfig:
+def _deserialize_json(data: dict) -> UpdateFreeTierConfig:
     out: UpdateFreeTierConfig = {}  # type: ignore[typeddict-item]
     if data.get("Activated") is not None:
         out["activated"] = data["Activated"]

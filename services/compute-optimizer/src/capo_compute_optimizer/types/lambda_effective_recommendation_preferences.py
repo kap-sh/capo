@@ -16,13 +16,13 @@ class LambdaEffectiveRecommendationPreferences(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> LambdaEffectiveRecommendationPreferences:
+def _deserialize_aws_json_1_0(data: dict) -> LambdaEffectiveRecommendationPreferences:
     out: LambdaEffectiveRecommendationPreferences = {}  # type: ignore[typeddict-item]
     if data.get("savingsEstimationMode") is not None:
         import capo_compute_optimizer.types.lambda_savings_estimation_mode
 
         out["savings_estimation_mode"] = (
-            capo_compute_optimizer.types.lambda_savings_estimation_mode.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.lambda_savings_estimation_mode._deserialize_aws_json_1_0(
                 data["savingsEstimationMode"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_0(data: dict) -> LambdaEffectiveRecommendationPrefere
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LambdaEffectiveRecommendationPreferences:
+def _deserialize_cbor(data: dict) -> LambdaEffectiveRecommendationPreferences:
     out: LambdaEffectiveRecommendationPreferences = {}  # type: ignore[typeddict-item]
     if data.get("savingsEstimationMode") is not None:
         import capo_compute_optimizer.types.lambda_savings_estimation_mode
 
         out["savings_estimation_mode"] = (
-            capo_compute_optimizer.types.lambda_savings_estimation_mode.deserialize_cbor(
+            capo_compute_optimizer.types.lambda_savings_estimation_mode._deserialize_cbor(
                 data["savingsEstimationMode"]
             )
         )

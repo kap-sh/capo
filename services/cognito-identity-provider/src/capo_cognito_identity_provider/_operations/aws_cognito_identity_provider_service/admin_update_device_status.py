@@ -40,35 +40,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalErrorException":
-            raise capo_cognito_identity_provider.errors.internal_error_exception.InternalErrorException.from_aws_json_1_1(
+            raise capo_cognito_identity_provider.errors.internal_error_exception.InternalErrorException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_cognito_identity_provider.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_cognito_identity_provider.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidUserPoolConfigurationException":
-            raise capo_cognito_identity_provider.errors.invalid_user_pool_configuration_exception.InvalidUserPoolConfigurationException.from_aws_json_1_1(
+            raise capo_cognito_identity_provider.errors.invalid_user_pool_configuration_exception.InvalidUserPoolConfigurationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NotAuthorizedException":
-            raise capo_cognito_identity_provider.errors.not_authorized_exception.NotAuthorizedException.from_aws_json_1_1(
+            raise capo_cognito_identity_provider.errors.not_authorized_exception.NotAuthorizedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationNotEnabledException":
-            raise capo_cognito_identity_provider.errors.operation_not_enabled_exception.OperationNotEnabledException.from_aws_json_1_1(
+            raise capo_cognito_identity_provider.errors.operation_not_enabled_exception.OperationNotEnabledException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_cognito_identity_provider.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_cognito_identity_provider.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_cognito_identity_provider.errors.too_many_requests_exception.TooManyRequestsException.from_aws_json_1_1(
+            raise capo_cognito_identity_provider.errors.too_many_requests_exception.TooManyRequestsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UserNotFoundException":
-            raise capo_cognito_identity_provider.errors.user_not_found_exception.UserNotFoundException.from_aws_json_1_1(
+            raise capo_cognito_identity_provider.errors.user_not_found_exception.UserNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -138,7 +138,7 @@ def build_request(
         "AWSCognitoIdentityProviderService.AdminUpdateDeviceStatus"
     )
     body: bytes | None = json.dumps(
-        capo_cognito_identity_provider.types.admin_update_device_status_request.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.admin_update_device_status_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

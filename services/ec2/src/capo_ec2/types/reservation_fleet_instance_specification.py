@@ -35,7 +35,7 @@ class ReservationFleetInstanceSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ReservationFleetInstanceSpecification,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -44,13 +44,13 @@ def serialize_ec2_query(
     if "instance_type" in value:
         import capo_ec2.types.instance_type
 
-        capo_ec2.types.instance_type.serialize_ec2_query(
+        capo_ec2.types.instance_type._serialize_ec2_query(
             value["instance_type"], pairs, f"{key_prefix}InstanceType"
         )
     if "instance_platform" in value:
         import capo_ec2.types.capacity_reservation_instance_platform
 
-        capo_ec2.types.capacity_reservation_instance_platform.serialize_ec2_query(
+        capo_ec2.types.capacity_reservation_instance_platform._serialize_ec2_query(
             value["instance_platform"], pairs, f"{key_prefix}InstancePlatform"
         )
     if "weight" in value:

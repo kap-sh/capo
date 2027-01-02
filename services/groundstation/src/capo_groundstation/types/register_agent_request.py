@@ -20,20 +20,20 @@ class RegisterAgentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterAgentRequest) -> dict:
+def _serialize_json(value: RegisterAgentRequest) -> dict:
     out: dict = {}
     import capo_groundstation.types.discovery_data
 
-    out["discoveryData"] = capo_groundstation.types.discovery_data.serialize_json(
+    out["discoveryData"] = capo_groundstation.types.discovery_data._serialize_json(
         value["discovery_data"]
     )
     import capo_groundstation.types.agent_details
 
-    out["agentDetails"] = capo_groundstation.types.agent_details.serialize_json(
+    out["agentDetails"] = capo_groundstation.types.agent_details._serialize_json(
         value["agent_details"]
     )
     if "tags" in value:
         import capo_groundstation.types.tags_map
 
-        out["tags"] = capo_groundstation.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_groundstation.types.tags_map._serialize_json(value["tags"])
     return out

@@ -9,5 +9,5 @@ TableType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TableType:
+def _deserialize_json(data: str) -> TableType:
     return cast(TableType, data)

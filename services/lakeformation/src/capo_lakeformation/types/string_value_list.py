@@ -9,5 +9,5 @@ StringValueList: TypeAlias = list["capo_lakeformation.types.string_value.StringV
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StringValueList) -> list:
+def _serialize_json(value: StringValueList) -> list:
     return list(value)

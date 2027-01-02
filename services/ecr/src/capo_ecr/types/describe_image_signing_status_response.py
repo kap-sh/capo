@@ -25,14 +25,14 @@ class DescribeImageSigningStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeImageSigningStatusResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeImageSigningStatusResponse:
     out: DescribeImageSigningStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("repositoryName") is not None:
         out["repository_name"] = data["repositoryName"]
     if data.get("imageId") is not None:
         import capo_ecr.types.image_identifier
 
-        out["image_id"] = capo_ecr.types.image_identifier.deserialize_aws_json_1_1(
+        out["image_id"] = capo_ecr.types.image_identifier._deserialize_aws_json_1_1(
             data["imageId"]
         )
     if data.get("registryId") is not None:
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeImageSigningStatusResponse:
         import capo_ecr.types.image_signing_status_list
 
         out["signing_statuses"] = (
-            capo_ecr.types.image_signing_status_list.deserialize_aws_json_1_1(
+            capo_ecr.types.image_signing_status_list._deserialize_aws_json_1_1(
                 data["signingStatuses"]
             )
         )

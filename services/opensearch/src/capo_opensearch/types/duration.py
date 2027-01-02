@@ -17,23 +17,23 @@ class Duration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Duration) -> dict:
+def _serialize_json(value: Duration) -> dict:
     out: dict = {}
     if "value" in value:
         out["Value"] = value["value"]
     if "unit" in value:
         import capo_opensearch.types.time_unit
 
-        out["Unit"] = capo_opensearch.types.time_unit.serialize_json(value["unit"])
+        out["Unit"] = capo_opensearch.types.time_unit._serialize_json(value["unit"])
     return out
 
 
-def deserialize_json(data: dict) -> Duration:
+def _deserialize_json(data: dict) -> Duration:
     out: Duration = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]
     if data.get("Unit") is not None:
         import capo_opensearch.types.time_unit
 
-        out["unit"] = capo_opensearch.types.time_unit.deserialize_json(data["Unit"])
+        out["unit"] = capo_opensearch.types.time_unit._deserialize_json(data["Unit"])
     return out

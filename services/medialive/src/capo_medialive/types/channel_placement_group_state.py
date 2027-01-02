@@ -15,5 +15,5 @@ ChannelPlacementGroupState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ChannelPlacementGroupState:
+def _deserialize_json(data: str) -> ChannelPlacementGroupState:
     return cast(ChannelPlacementGroupState, data)

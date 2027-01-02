@@ -12,5 +12,5 @@ PricingModelType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PricingModelType:
+def _deserialize_json(data: str) -> PricingModelType:
     return cast(PricingModelType, data)

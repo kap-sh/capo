@@ -47,7 +47,7 @@ class CreateConfigurationBundleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConfigurationBundleRequest) -> dict:
+def _serialize_json(value: CreateConfigurationBundleRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -57,7 +57,7 @@ def serialize_json(value: CreateConfigurationBundleRequest) -> dict:
     import capo_bedrock_agentcore_control.types.component_configuration_map
 
     out["components"] = (
-        capo_bedrock_agentcore_control.types.component_configuration_map.serialize_json(
+        capo_bedrock_agentcore_control.types.component_configuration_map._serialize_json(
             value["components"]
         )
     )
@@ -69,7 +69,7 @@ def serialize_json(value: CreateConfigurationBundleRequest) -> dict:
         import capo_bedrock_agentcore_control.types.version_created_by_source
 
         out["createdBy"] = (
-            capo_bedrock_agentcore_control.types.version_created_by_source.serialize_json(
+            capo_bedrock_agentcore_control.types.version_created_by_source._serialize_json(
                 value["created_by"]
             )
         )
@@ -78,13 +78,13 @@ def serialize_json(value: CreateConfigurationBundleRequest) -> dict:
     if "tags" in value:
         import capo_bedrock_agentcore_control.types.tags_map
 
-        out["tags"] = capo_bedrock_agentcore_control.types.tags_map.serialize_json(
+        out["tags"] = capo_bedrock_agentcore_control.types.tags_map._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateConfigurationBundleRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateConfigurationBundleRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -92,7 +92,7 @@ def redact_sensitive(value: CreateConfigurationBundleRequest) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.component_configuration_map
 
         out["components"] = (
-            capo_bedrock_agentcore_control.types.component_configuration_map.redact_sensitive(
+            capo_bedrock_agentcore_control.types.component_configuration_map._redact_sensitive(
                 value["components"]
             )
         )

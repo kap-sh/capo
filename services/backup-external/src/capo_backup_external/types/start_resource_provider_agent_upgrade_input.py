@@ -14,6 +14,6 @@ class StartResourceProviderAgentUpgradeInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartResourceProviderAgentUpgradeInput) -> dict:
+def _serialize_json(value: StartResourceProviderAgentUpgradeInput) -> dict:
     out: dict = {}
     return out

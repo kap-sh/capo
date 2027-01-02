@@ -33,13 +33,13 @@ class UpdateDeploymentInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDeploymentInput) -> dict:
+def _serialize_json(value: UpdateDeploymentInput) -> dict:
     out: dict = {}
     out["deploymentId"] = value["deployment_id"]
     import capo_launch_wizard.types.deployment_specifications
 
     out["specifications"] = (
-        capo_launch_wizard.types.deployment_specifications.serialize_json(
+        capo_launch_wizard.types.deployment_specifications._serialize_json(
             value["specifications"]
         )
     )
@@ -54,7 +54,7 @@ def serialize_json(value: UpdateDeploymentInput) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateDeploymentInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateDeploymentInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "specifications" in value:
         out["specifications"] = "*** Sensitive Data Redacted ***"

@@ -23,13 +23,13 @@ class ListMetricDataQueryDefinitionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListMetricDataQueryDefinitionsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListMetricDataQueryDefinitionsOutput:
     out: ListMetricDataQueryDefinitionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_cloudwatch.types.metric_data_query_definition_summaries
 
         out["items"] = (
-            capo_cloudwatch.types.metric_data_query_definition_summaries.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_data_query_definition_summaries._deserialize_aws_json_1_0(
                 data["Items"]
             )
         )
@@ -39,14 +39,14 @@ def deserialize_aws_json_1_0(data: dict) -> ListMetricDataQueryDefinitionsOutput
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListMetricDataQueryDefinitionsOutput:
+def _deserialize_query(el: Element) -> ListMetricDataQueryDefinitionsOutput:
     out: ListMetricDataQueryDefinitionsOutput = {}  # type: ignore[typeddict-item]
     child_items = el.find("Items")
     if child_items is not None:
         import capo_cloudwatch.types.metric_data_query_definition_summaries
 
         out["items"] = (
-            capo_cloudwatch.types.metric_data_query_definition_summaries.deserialize_query(
+            capo_cloudwatch.types.metric_data_query_definition_summaries._deserialize_query(
                 child_items
             )
         )
@@ -57,13 +57,13 @@ def deserialize_query(el: Element) -> ListMetricDataQueryDefinitionsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListMetricDataQueryDefinitionsOutput:
+def _deserialize_cbor(data: dict) -> ListMetricDataQueryDefinitionsOutput:
     out: ListMetricDataQueryDefinitionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_cloudwatch.types.metric_data_query_definition_summaries
 
         out["items"] = (
-            capo_cloudwatch.types.metric_data_query_definition_summaries.deserialize_cbor(
+            capo_cloudwatch.types.metric_data_query_definition_summaries._deserialize_cbor(
                 data["Items"]
             )
         )

@@ -41,14 +41,14 @@ class SnapshotSchedule(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SnapshotSchedule:
+def _deserialize_query(el: Element) -> SnapshotSchedule:
     out: SnapshotSchedule = {}  # type: ignore[typeddict-item]
     child_schedule_definitions = el.find("ScheduleDefinitions")
     if child_schedule_definitions is not None:
         import capo_redshift.types.schedule_definition_list
 
         out["schedule_definitions"] = (
-            capo_redshift.types.schedule_definition_list.deserialize_query(
+            capo_redshift.types.schedule_definition_list._deserialize_query(
                 child_schedule_definitions
             )
         )
@@ -62,13 +62,13 @@ def deserialize_query(el: Element) -> SnapshotSchedule:
     if child_tags is not None:
         import capo_redshift.types.tag_list
 
-        out["tags"] = capo_redshift.types.tag_list.deserialize_query(child_tags)
+        out["tags"] = capo_redshift.types.tag_list._deserialize_query(child_tags)
     child_next_invocations = el.find("NextInvocations")
     if child_next_invocations is not None:
         import capo_redshift.types.scheduled_snapshot_time_list
 
         out["next_invocations"] = (
-            capo_redshift.types.scheduled_snapshot_time_list.deserialize_query(
+            capo_redshift.types.scheduled_snapshot_time_list._deserialize_query(
                 child_next_invocations
             )
         )
@@ -80,7 +80,7 @@ def deserialize_query(el: Element) -> SnapshotSchedule:
         import capo_redshift.types.associated_cluster_list
 
         out["associated_clusters"] = (
-            capo_redshift.types.associated_cluster_list.deserialize_query(
+            capo_redshift.types.associated_cluster_list._deserialize_query(
                 child_associated_clusters
             )
         )

@@ -20,9 +20,9 @@ EnvironmentStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentStatus) -> str:
+def _serialize_json(value: EnvironmentStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EnvironmentStatus:
+def _deserialize_json(data: str) -> EnvironmentStatus:
     return cast(EnvironmentStatus, data)

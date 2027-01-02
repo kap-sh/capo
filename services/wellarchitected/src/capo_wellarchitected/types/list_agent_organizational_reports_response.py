@@ -17,13 +17,13 @@ class ListAgentOrganizationalReportsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAgentOrganizationalReportsResponse:
+def _deserialize_json(data: dict) -> ListAgentOrganizationalReportsResponse:
     out: ListAgentOrganizationalReportsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_wellarchitected.types.organizational_report_summary_list
 
         out["items"] = (
-            capo_wellarchitected.types.organizational_report_summary_list.deserialize_json(
+            capo_wellarchitected.types.organizational_report_summary_list._deserialize_json(
                 data["items"]
             )
         )

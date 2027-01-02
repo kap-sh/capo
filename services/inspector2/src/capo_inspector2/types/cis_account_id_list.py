@@ -9,5 +9,5 @@ CisAccountIdList: TypeAlias = list["capo_inspector2.types.account_id.AccountId"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CisAccountIdList:
+def _deserialize_json(data: list) -> CisAccountIdList:
     return [item for item in data if item is not None]

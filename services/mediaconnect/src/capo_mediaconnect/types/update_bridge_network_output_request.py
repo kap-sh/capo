@@ -22,7 +22,7 @@ class UpdateBridgeNetworkOutputRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBridgeNetworkOutputRequest) -> dict:
+def _serialize_json(value: UpdateBridgeNetworkOutputRequest) -> dict:
     out: dict = {}
     if "ip_address" in value:
         out["ipAddress"] = value["ip_address"]
@@ -33,7 +33,7 @@ def serialize_json(value: UpdateBridgeNetworkOutputRequest) -> dict:
     if "protocol" in value:
         import capo_mediaconnect.types.protocol
 
-        out["protocol"] = capo_mediaconnect.types.protocol.serialize_json(
+        out["protocol"] = capo_mediaconnect.types.protocol._serialize_json(
             value["protocol"]
         )
     if "ttl" in value:

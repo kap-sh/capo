@@ -11,12 +11,12 @@ ContextTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ContextTypeList:
+def _deserialize_json(data: list) -> ContextTypeList:
     import capo_elementalinference.types.context_type
 
     out: ContextTypeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_elementalinference.types.context_type.deserialize_json(item))
+        out.append(capo_elementalinference.types.context_type._deserialize_json(item))
     return out

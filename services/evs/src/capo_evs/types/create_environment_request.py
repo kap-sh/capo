@@ -55,7 +55,7 @@ class CreateEnvironmentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateEnvironmentRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateEnvironmentRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -66,14 +66,14 @@ def serialize_aws_json_1_0(value: CreateEnvironmentRequest) -> dict:
     if "tags" in value:
         import capo_evs.types.request_tag_map
 
-        out["tags"] = capo_evs.types.request_tag_map.serialize_aws_json_1_0(
+        out["tags"] = capo_evs.types.request_tag_map._serialize_aws_json_1_0(
             value["tags"]
         )
     if "service_access_security_groups" in value:
         import capo_evs.types.service_access_security_groups
 
         out["serviceAccessSecurityGroups"] = (
-            capo_evs.types.service_access_security_groups.serialize_aws_json_1_0(
+            capo_evs.types.service_access_security_groups._serialize_aws_json_1_0(
                 value["service_access_security_groups"]
             )
         )
@@ -81,39 +81,39 @@ def serialize_aws_json_1_0(value: CreateEnvironmentRequest) -> dict:
     out["serviceAccessSubnetId"] = value["service_access_subnet_id"]
     import capo_evs.types.vcf_version
 
-    out["vcfVersion"] = capo_evs.types.vcf_version.serialize_aws_json_1_0(
+    out["vcfVersion"] = capo_evs.types.vcf_version._serialize_aws_json_1_0(
         value["vcf_version"]
     )
     out["termsAccepted"] = value["terms_accepted"]
     import capo_evs.types.initial_vlans
 
-    out["initialVlans"] = capo_evs.types.initial_vlans.serialize_aws_json_1_0(
+    out["initialVlans"] = capo_evs.types.initial_vlans._serialize_aws_json_1_0(
         value["initial_vlans"]
     )
     if "connectivity_info" in value:
         import capo_evs.types.connectivity_info
 
         out["connectivityInfo"] = (
-            capo_evs.types.connectivity_info.serialize_aws_json_1_0(
+            capo_evs.types.connectivity_info._serialize_aws_json_1_0(
                 value["connectivity_info"]
             )
         )
     if "license_info" in value:
         import capo_evs.types.license_info_list
 
-        out["licenseInfo"] = capo_evs.types.license_info_list.serialize_aws_json_1_0(
+        out["licenseInfo"] = capo_evs.types.license_info_list._serialize_aws_json_1_0(
             value["license_info"]
         )
     if "hosts" in value:
         import capo_evs.types.host_info_for_create_list
 
-        out["hosts"] = capo_evs.types.host_info_for_create_list.serialize_aws_json_1_0(
+        out["hosts"] = capo_evs.types.host_info_for_create_list._serialize_aws_json_1_0(
             value["hosts"]
         )
     if "vcf_hostnames" in value:
         import capo_evs.types.vcf_hostnames
 
-        out["vcfHostnames"] = capo_evs.types.vcf_hostnames.serialize_aws_json_1_0(
+        out["vcfHostnames"] = capo_evs.types.vcf_hostnames._serialize_aws_json_1_0(
             value["vcf_hostnames"]
         )
     if "site_id" in value:
@@ -121,12 +121,12 @@ def serialize_aws_json_1_0(value: CreateEnvironmentRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateEnvironmentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateEnvironmentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "license_info" in value:
         import capo_evs.types.license_info_list
 
-        out["license_info"] = capo_evs.types.license_info_list.redact_sensitive(
+        out["license_info"] = capo_evs.types.license_info_list._redact_sensitive(
             value["license_info"]
         )
     return out

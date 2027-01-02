@@ -17,17 +17,17 @@ class StatsEvent(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> StatsEvent:
+def _deserialize_xml(el: Element) -> StatsEvent:
     out: StatsEvent = {}  # type: ignore[typeddict-item]
     return out
 
 
-def deserialize_event_xml(message: Message) -> StatsEvent:
+def _deserialize_event_xml(message: Message) -> StatsEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: StatsEvent = {}  # type: ignore[typeddict-item]
     if payload:
         import capo_s3.types.stats
 
-        out["details"] = capo_s3.types.stats.deserialize_xml(fromstring(payload))
+        out["details"] = capo_s3.types.stats._deserialize_xml(fromstring(payload))
     return out

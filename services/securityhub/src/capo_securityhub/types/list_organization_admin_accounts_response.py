@@ -22,12 +22,12 @@ class ListOrganizationAdminAccountsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListOrganizationAdminAccountsResponse:
+def _deserialize_json(data: dict) -> ListOrganizationAdminAccountsResponse:
     out: ListOrganizationAdminAccountsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AdminAccounts") is not None:
         import capo_securityhub.types.admin_accounts
 
-        out["admin_accounts"] = capo_securityhub.types.admin_accounts.deserialize_json(
+        out["admin_accounts"] = capo_securityhub.types.admin_accounts._deserialize_json(
             data["AdminAccounts"]
         )
     if data.get("NextToken") is not None:
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> ListOrganizationAdminAccountsResponse:
     if data.get("Feature") is not None:
         import capo_securityhub.types.security_hub_feature
 
-        out["feature"] = capo_securityhub.types.security_hub_feature.deserialize_json(
+        out["feature"] = capo_securityhub.types.security_hub_feature._deserialize_json(
             data["Feature"]
         )
     return out

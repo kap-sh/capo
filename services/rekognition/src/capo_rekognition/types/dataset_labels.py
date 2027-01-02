@@ -9,5 +9,5 @@ DatasetLabels: TypeAlias = list["capo_rekognition.types.dataset_label.DatasetLab
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatasetLabels) -> list:
+def _serialize_aws_json_1_1(value: DatasetLabels) -> list:
     return list(value)

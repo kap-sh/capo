@@ -14,23 +14,23 @@ class GoogleDriveParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GoogleDriveParameters) -> dict:
+def _serialize_json(value: GoogleDriveParameters) -> dict:
     out: dict = {}
     if "auth_type" in value:
         import capo_quicksight.types.auth_type
 
-        out["AuthType"] = capo_quicksight.types.auth_type.serialize_json(
+        out["AuthType"] = capo_quicksight.types.auth_type._serialize_json(
             value["auth_type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> GoogleDriveParameters:
+def _deserialize_json(data: dict) -> GoogleDriveParameters:
     out: GoogleDriveParameters = {}  # type: ignore[typeddict-item]
     if data.get("AuthType") is not None:
         import capo_quicksight.types.auth_type
 
-        out["auth_type"] = capo_quicksight.types.auth_type.deserialize_json(
+        out["auth_type"] = capo_quicksight.types.auth_type._deserialize_json(
             data["AuthType"]
         )
     return out

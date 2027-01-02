@@ -28,7 +28,7 @@ class GlossaryTermItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GlossaryTermItem:
+def _deserialize_aws_json_1_1(data: dict) -> GlossaryTermItem:
     out: GlossaryTermItem = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -39,13 +39,13 @@ def deserialize_aws_json_1_1(data: dict) -> GlossaryTermItem:
     if data.get("CreatedAt") is not None:
         import capo_glue.types.created_at
 
-        out["created_at"] = capo_glue.types.created_at.deserialize_aws_json_1_1(
+        out["created_at"] = capo_glue.types.created_at._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_glue.types.updated_at
 
-        out["updated_at"] = capo_glue.types.updated_at.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_glue.types.updated_at._deserialize_aws_json_1_1(
             data["UpdatedAt"]
         )
     return out

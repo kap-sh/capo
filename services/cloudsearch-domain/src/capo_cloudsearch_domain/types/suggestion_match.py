@@ -19,7 +19,7 @@ class SuggestionMatch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SuggestionMatch:
+def _deserialize_json(data: dict) -> SuggestionMatch:
     out: SuggestionMatch = {}  # type: ignore[typeddict-item]
     if data.get("suggestion") is not None:
         out["suggestion"] = data["suggestion"]

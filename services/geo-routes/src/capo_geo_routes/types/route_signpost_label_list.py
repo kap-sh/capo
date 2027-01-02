@@ -11,21 +11,21 @@ RouteSignpostLabelList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RouteSignpostLabelList:
+def _deserialize_json(data: list) -> RouteSignpostLabelList:
     import capo_geo_routes.types.route_signpost_label
 
     out: RouteSignpostLabelList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_geo_routes.types.route_signpost_label.deserialize_json(item))
+        out.append(capo_geo_routes.types.route_signpost_label._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: RouteSignpostLabelList) -> list[Any]:
+def _redact_sensitive(value: RouteSignpostLabelList) -> list[Any]:
     import capo_geo_routes.types.route_signpost_label
 
     return [
-        capo_geo_routes.types.route_signpost_label.redact_sensitive(item)
+        capo_geo_routes.types.route_signpost_label._redact_sensitive(item)
         for item in value
     ]

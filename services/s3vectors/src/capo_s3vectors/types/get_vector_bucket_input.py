@@ -21,7 +21,7 @@ class GetVectorBucketInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetVectorBucketInput) -> dict:
+def _serialize_json(value: GetVectorBucketInput) -> dict:
     out: dict = {}
     if "vector_bucket_name" in value:
         out["vectorBucketName"] = value["vector_bucket_name"]

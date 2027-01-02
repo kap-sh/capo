@@ -11,12 +11,12 @@ SqlStatementResults: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SqlStatementResults:
+def _deserialize_json(data: list) -> SqlStatementResults:
     import capo_rds_data.types.sql_statement_result
 
     out: SqlStatementResults = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_rds_data.types.sql_statement_result.deserialize_json(item))
+        out.append(capo_rds_data.types.sql_statement_result._deserialize_json(item))
     return out

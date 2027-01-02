@@ -40,7 +40,7 @@ class AnalysisSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AnalysisSummary:
+def _deserialize_aws_json_1_1(data: dict) -> AnalysisSummary:
     out: AnalysisSummary = {}  # type: ignore[typeddict-item]
     if data.get("EstimatedCompletionTime") is not None:
         out["estimated_completion_time"] = data["EstimatedCompletionTime"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> AnalysisSummary:
         import capo_cost_explorer.types.analysis_status
 
         out["analysis_status"] = (
-            capo_cost_explorer.types.analysis_status.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.analysis_status._deserialize_aws_json_1_1(
                 data["AnalysisStatus"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> AnalysisSummary:
         import capo_cost_explorer.types.error_code
 
         out["error_code"] = (
-            capo_cost_explorer.types.error_code.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.error_code._deserialize_aws_json_1_1(
                 data["ErrorCode"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> AnalysisSummary:
         import capo_cost_explorer.types.commitment_purchase_analysis_configuration
 
         out["commitment_purchase_analysis_configuration"] = (
-            capo_cost_explorer.types.commitment_purchase_analysis_configuration.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.commitment_purchase_analysis_configuration._deserialize_aws_json_1_1(
                 data["CommitmentPurchaseAnalysisConfiguration"]
             )
         )

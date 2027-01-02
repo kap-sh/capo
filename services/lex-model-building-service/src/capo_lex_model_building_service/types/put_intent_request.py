@@ -82,21 +82,21 @@ class PutIntentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutIntentRequest) -> dict:
+def _serialize_json(value: PutIntentRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     if "slots" in value:
         import capo_lex_model_building_service.types.slot_list
 
-        out["slots"] = capo_lex_model_building_service.types.slot_list.serialize_json(
+        out["slots"] = capo_lex_model_building_service.types.slot_list._serialize_json(
             value["slots"]
         )
     if "sample_utterances" in value:
         import capo_lex_model_building_service.types.intent_utterance_list
 
         out["sampleUtterances"] = (
-            capo_lex_model_building_service.types.intent_utterance_list.serialize_json(
+            capo_lex_model_building_service.types.intent_utterance_list._serialize_json(
                 value["sample_utterances"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_json(value: PutIntentRequest) -> dict:
         import capo_lex_model_building_service.types.prompt
 
         out["confirmationPrompt"] = (
-            capo_lex_model_building_service.types.prompt.serialize_json(
+            capo_lex_model_building_service.types.prompt._serialize_json(
                 value["confirmation_prompt"]
             )
         )
@@ -112,7 +112,7 @@ def serialize_json(value: PutIntentRequest) -> dict:
         import capo_lex_model_building_service.types.statement
 
         out["rejectionStatement"] = (
-            capo_lex_model_building_service.types.statement.serialize_json(
+            capo_lex_model_building_service.types.statement._serialize_json(
                 value["rejection_statement"]
             )
         )
@@ -120,7 +120,7 @@ def serialize_json(value: PutIntentRequest) -> dict:
         import capo_lex_model_building_service.types.follow_up_prompt
 
         out["followUpPrompt"] = (
-            capo_lex_model_building_service.types.follow_up_prompt.serialize_json(
+            capo_lex_model_building_service.types.follow_up_prompt._serialize_json(
                 value["follow_up_prompt"]
             )
         )
@@ -128,7 +128,7 @@ def serialize_json(value: PutIntentRequest) -> dict:
         import capo_lex_model_building_service.types.statement
 
         out["conclusionStatement"] = (
-            capo_lex_model_building_service.types.statement.serialize_json(
+            capo_lex_model_building_service.types.statement._serialize_json(
                 value["conclusion_statement"]
             )
         )
@@ -136,7 +136,7 @@ def serialize_json(value: PutIntentRequest) -> dict:
         import capo_lex_model_building_service.types.code_hook
 
         out["dialogCodeHook"] = (
-            capo_lex_model_building_service.types.code_hook.serialize_json(
+            capo_lex_model_building_service.types.code_hook._serialize_json(
                 value["dialog_code_hook"]
             )
         )
@@ -144,7 +144,7 @@ def serialize_json(value: PutIntentRequest) -> dict:
         import capo_lex_model_building_service.types.fulfillment_activity
 
         out["fulfillmentActivity"] = (
-            capo_lex_model_building_service.types.fulfillment_activity.serialize_json(
+            capo_lex_model_building_service.types.fulfillment_activity._serialize_json(
                 value["fulfillment_activity"]
             )
         )
@@ -158,7 +158,7 @@ def serialize_json(value: PutIntentRequest) -> dict:
         import capo_lex_model_building_service.types.kendra_configuration
 
         out["kendraConfiguration"] = (
-            capo_lex_model_building_service.types.kendra_configuration.serialize_json(
+            capo_lex_model_building_service.types.kendra_configuration._serialize_json(
                 value["kendra_configuration"]
             )
         )
@@ -166,7 +166,7 @@ def serialize_json(value: PutIntentRequest) -> dict:
         import capo_lex_model_building_service.types.input_context_list
 
         out["inputContexts"] = (
-            capo_lex_model_building_service.types.input_context_list.serialize_json(
+            capo_lex_model_building_service.types.input_context_list._serialize_json(
                 value["input_contexts"]
             )
         )
@@ -174,7 +174,7 @@ def serialize_json(value: PutIntentRequest) -> dict:
         import capo_lex_model_building_service.types.output_context_list
 
         out["outputContexts"] = (
-            capo_lex_model_building_service.types.output_context_list.serialize_json(
+            capo_lex_model_building_service.types.output_context_list._serialize_json(
                 value["output_contexts"]
             )
         )

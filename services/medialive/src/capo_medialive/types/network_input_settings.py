@@ -26,13 +26,13 @@ class NetworkInputSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkInputSettings) -> dict:
+def _serialize_json(value: NetworkInputSettings) -> dict:
     out: dict = {}
     if "hls_input_settings" in value:
         import capo_medialive.types.hls_input_settings
 
         out["hlsInputSettings"] = (
-            capo_medialive.types.hls_input_settings.serialize_json(
+            capo_medialive.types.hls_input_settings._serialize_json(
                 value["hls_input_settings"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: NetworkInputSettings) -> dict:
         import capo_medialive.types.network_input_server_validation
 
         out["serverValidation"] = (
-            capo_medialive.types.network_input_server_validation.serialize_json(
+            capo_medialive.types.network_input_server_validation._serialize_json(
                 value["server_validation"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: NetworkInputSettings) -> dict:
         import capo_medialive.types.multicast_input_settings
 
         out["multicastInputSettings"] = (
-            capo_medialive.types.multicast_input_settings.serialize_json(
+            capo_medialive.types.multicast_input_settings._serialize_json(
                 value["multicast_input_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NetworkInputSettings:
+def _deserialize_json(data: dict) -> NetworkInputSettings:
     out: NetworkInputSettings = {}  # type: ignore[typeddict-item]
     if data.get("hlsInputSettings") is not None:
         import capo_medialive.types.hls_input_settings
 
         out["hls_input_settings"] = (
-            capo_medialive.types.hls_input_settings.deserialize_json(
+            capo_medialive.types.hls_input_settings._deserialize_json(
                 data["hlsInputSettings"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> NetworkInputSettings:
         import capo_medialive.types.network_input_server_validation
 
         out["server_validation"] = (
-            capo_medialive.types.network_input_server_validation.deserialize_json(
+            capo_medialive.types.network_input_server_validation._deserialize_json(
                 data["serverValidation"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> NetworkInputSettings:
         import capo_medialive.types.multicast_input_settings
 
         out["multicast_input_settings"] = (
-            capo_medialive.types.multicast_input_settings.deserialize_json(
+            capo_medialive.types.multicast_input_settings._deserialize_json(
                 data["multicastInputSettings"]
             )
         )

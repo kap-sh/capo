@@ -19,24 +19,24 @@ class GroupMembers(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupMembers) -> dict:
+def _serialize_json(value: GroupMembers) -> dict:
     out: dict = {}
     if "member_groups" in value:
         import capo_qbusiness.types.member_groups
 
-        out["memberGroups"] = capo_qbusiness.types.member_groups.serialize_json(
+        out["memberGroups"] = capo_qbusiness.types.member_groups._serialize_json(
             value["member_groups"]
         )
     if "member_users" in value:
         import capo_qbusiness.types.member_users
 
-        out["memberUsers"] = capo_qbusiness.types.member_users.serialize_json(
+        out["memberUsers"] = capo_qbusiness.types.member_users._serialize_json(
             value["member_users"]
         )
     if "s3_path_for_group_members" in value:
         import capo_qbusiness.types.s3
 
-        out["s3PathForGroupMembers"] = capo_qbusiness.types.s3.serialize_json(
+        out["s3PathForGroupMembers"] = capo_qbusiness.types.s3._serialize_json(
             value["s3_path_for_group_members"]
         )
     return out

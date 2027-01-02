@@ -16,7 +16,7 @@ class DescribeEntityAggregatesForOrganizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeEntityAggregatesForOrganizationResponse:
     out: DescribeEntityAggregatesForOrganizationResponse = {}  # type: ignore[typeddict-item]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(
         import capo_health.types.organization_entity_aggregates_list
 
         out["organization_entity_aggregates"] = (
-            capo_health.types.organization_entity_aggregates_list.deserialize_aws_json_1_1(
+            capo_health.types.organization_entity_aggregates_list._deserialize_aws_json_1_1(
                 data["organizationEntityAggregates"]
             )
         )
@@ -32,13 +32,13 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeEntityAggregatesForOrganizationResponse:
+def _deserialize_cbor(data: dict) -> DescribeEntityAggregatesForOrganizationResponse:
     out: DescribeEntityAggregatesForOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("organizationEntityAggregates") is not None:
         import capo_health.types.organization_entity_aggregates_list
 
         out["organization_entity_aggregates"] = (
-            capo_health.types.organization_entity_aggregates_list.deserialize_cbor(
+            capo_health.types.organization_entity_aggregates_list._deserialize_cbor(
                 data["organizationEntityAggregates"]
             )
         )

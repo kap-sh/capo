@@ -42,7 +42,7 @@ class GetTrainingDatasetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTrainingDatasetResponse:
+def _deserialize_json(data: dict) -> GetTrainingDatasetResponse:
     out: GetTrainingDatasetResponse = {}  # type: ignore[typeddict-item]
     if data.get("createTime") is not None:
         import datetime
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> GetTrainingDatasetResponse:
     if data.get("trainingData") is not None:
         import capo_cleanroomsml.types.dataset_list
 
-        out["training_data"] = capo_cleanroomsml.types.dataset_list.deserialize_json(
+        out["training_data"] = capo_cleanroomsml.types.dataset_list._deserialize_json(
             data["trainingData"]
         )
     else:
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> GetTrainingDatasetResponse:
         import capo_cleanroomsml.types.training_dataset_status
 
         out["status"] = (
-            capo_cleanroomsml.types.training_dataset_status.deserialize_json(
+            capo_cleanroomsml.types.training_dataset_status._deserialize_json(
                 data["status"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> GetTrainingDatasetResponse:
     if data.get("tags") is not None:
         import capo_cleanroomsml.types.tag_map
 
-        out["tags"] = capo_cleanroomsml.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_cleanroomsml.types.tag_map._deserialize_json(data["tags"])
     if data.get("description") is not None:
         out["description"] = data["description"]
     return out

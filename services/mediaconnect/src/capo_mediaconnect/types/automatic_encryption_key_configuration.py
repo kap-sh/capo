@@ -8,11 +8,11 @@ class AutomaticEncryptionKeyConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomaticEncryptionKeyConfiguration) -> dict:
+def _serialize_json(value: AutomaticEncryptionKeyConfiguration) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> AutomaticEncryptionKeyConfiguration:
+def _deserialize_json(data: dict) -> AutomaticEncryptionKeyConfiguration:
     out: AutomaticEncryptionKeyConfiguration = {}  # type: ignore[typeddict-item]
     return out

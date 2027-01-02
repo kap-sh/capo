@@ -71,18 +71,18 @@ class DescribeSigningJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeSigningJobResponse:
+def _deserialize_json(data: dict) -> DescribeSigningJobResponse:
     out: DescribeSigningJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:
         out["job_id"] = data["jobId"]
     if data.get("source") is not None:
         import capo_signer.types.source
 
-        out["source"] = capo_signer.types.source.deserialize_json(data["source"])
+        out["source"] = capo_signer.types.source._deserialize_json(data["source"])
     if data.get("signingMaterial") is not None:
         import capo_signer.types.signing_material
 
-        out["signing_material"] = capo_signer.types.signing_material.deserialize_json(
+        out["signing_material"] = capo_signer.types.signing_material._deserialize_json(
             data["signingMaterial"]
         )
     if data.get("platformId") is not None:
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> DescribeSigningJobResponse:
         import capo_signer.types.signing_platform_overrides
 
         out["overrides"] = (
-            capo_signer.types.signing_platform_overrides.deserialize_json(
+            capo_signer.types.signing_platform_overrides._deserialize_json(
                 data["overrides"]
             )
         )
@@ -105,26 +105,26 @@ def deserialize_json(data: dict) -> DescribeSigningJobResponse:
         import capo_signer.types.signing_parameters
 
         out["signing_parameters"] = (
-            capo_signer.types.signing_parameters.deserialize_json(
+            capo_signer.types.signing_parameters._deserialize_json(
                 data["signingParameters"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_signer.types.timestamp
 
-        out["created_at"] = capo_signer.types.timestamp.deserialize_json(
+        out["created_at"] = capo_signer.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("completedAt") is not None:
         import capo_signer.types.timestamp
 
-        out["completed_at"] = capo_signer.types.timestamp.deserialize_json(
+        out["completed_at"] = capo_signer.types.timestamp._deserialize_json(
             data["completedAt"]
         )
     if data.get("signatureExpiresAt") is not None:
         import capo_signer.types.timestamp
 
-        out["signature_expires_at"] = capo_signer.types.timestamp.deserialize_json(
+        out["signature_expires_at"] = capo_signer.types.timestamp._deserialize_json(
             data["signatureExpiresAt"]
         )
     if data.get("requestedBy") is not None:
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> DescribeSigningJobResponse:
     if data.get("status") is not None:
         import capo_signer.types.signing_status
 
-        out["status"] = capo_signer.types.signing_status.deserialize_json(
+        out["status"] = capo_signer.types.signing_status._deserialize_json(
             data["status"]
         )
     if data.get("statusReason") is not None:
@@ -141,14 +141,14 @@ def deserialize_json(data: dict) -> DescribeSigningJobResponse:
         import capo_signer.types.signing_job_revocation_record
 
         out["revocation_record"] = (
-            capo_signer.types.signing_job_revocation_record.deserialize_json(
+            capo_signer.types.signing_job_revocation_record._deserialize_json(
                 data["revocationRecord"]
             )
         )
     if data.get("signedObject") is not None:
         import capo_signer.types.signed_object
 
-        out["signed_object"] = capo_signer.types.signed_object.deserialize_json(
+        out["signed_object"] = capo_signer.types.signed_object._deserialize_json(
             data["signedObject"]
         )
     if data.get("jobOwner") is not None:

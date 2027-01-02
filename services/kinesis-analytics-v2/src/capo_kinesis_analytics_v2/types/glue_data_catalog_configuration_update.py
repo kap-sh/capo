@@ -14,7 +14,7 @@ class GlueDataCatalogConfigurationUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GlueDataCatalogConfigurationUpdate) -> dict:
+def _serialize_aws_json_1_1(value: GlueDataCatalogConfigurationUpdate) -> dict:
     out: dict = {}
     out["DatabaseARNUpdate"] = value["database_arn_update"]
     return out

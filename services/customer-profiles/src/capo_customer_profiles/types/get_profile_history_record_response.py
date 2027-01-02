@@ -37,7 +37,7 @@ class GetProfileHistoryRecordResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetProfileHistoryRecordResponse:
+def _deserialize_json(data: dict) -> GetProfileHistoryRecordResponse:
     out: GetProfileHistoryRecordResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> GetProfileHistoryRecordResponse:
     if data.get("CreatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["created_at"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["created_at"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -61,14 +61,14 @@ def deserialize_json(data: dict) -> GetProfileHistoryRecordResponse:
         import capo_customer_profiles.types.timestamp
 
         out["last_updated_at"] = (
-            capo_customer_profiles.types.timestamp.deserialize_json(
+            capo_customer_profiles.types.timestamp._deserialize_json(
                 data["LastUpdatedAt"]
             )
         )
     if data.get("ActionType") is not None:
         import capo_customer_profiles.types.action_type
 
-        out["action_type"] = capo_customer_profiles.types.action_type.deserialize_json(
+        out["action_type"] = capo_customer_profiles.types.action_type._deserialize_json(
             data["ActionType"]
         )
     else:
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> GetProfileHistoryRecordResponse:
     return out
 
 
-def redact_sensitive(value: GetProfileHistoryRecordResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetProfileHistoryRecordResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

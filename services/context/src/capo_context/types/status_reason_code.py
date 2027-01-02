@@ -10,5 +10,5 @@ StatusReasonCode: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> StatusReasonCode:
+def _deserialize_cbor(data: str) -> StatusReasonCode:
     return cast(StatusReasonCode, data)

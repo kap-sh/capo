@@ -11,12 +11,12 @@ FindingCategoryCounts: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingCategoryCounts:
+def _deserialize_json(data: dict) -> FindingCategoryCounts:
     out: FindingCategoryCounts = {}
     for key, value in data.items():
         import capo_s3tables.types.finding_category
 
         if value is None:
             continue
-        out[capo_s3tables.types.finding_category.deserialize_json(key)] = value
+        out[capo_s3tables.types.finding_category._deserialize_json(key)] = value
     return out

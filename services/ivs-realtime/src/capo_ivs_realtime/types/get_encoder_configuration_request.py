@@ -14,7 +14,7 @@ class GetEncoderConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEncoderConfigurationRequest) -> dict:
+def _serialize_json(value: GetEncoderConfigurationRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     return out

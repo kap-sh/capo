@@ -202,7 +202,7 @@ class ManagedBlockchainClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[ManagedBlockchainClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -285,7 +285,7 @@ class ManagedBlockchainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAccessor")
         )
         input_: capo_managedblockchain.types.create_accessor_input.CreateAccessorInput = {
@@ -358,11 +358,11 @@ class ManagedBlockchainClient:
         ) -> dict[str, Any]:
             import capo_managedblockchain.types.create_member_input
 
-            return capo_managedblockchain.types.create_member_input.redact_sensitive(
+            return capo_managedblockchain.types.create_member_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateMember", redact_input=_redact_input),
         )
@@ -446,11 +446,11 @@ class ManagedBlockchainClient:
         ) -> dict[str, Any]:
             import capo_managedblockchain.types.create_network_input
 
-            return capo_managedblockchain.types.create_network_input.redact_sensitive(
+            return capo_managedblockchain.types.create_network_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateNetwork", redact_input=_redact_input),
         )
@@ -529,7 +529,7 @@ class ManagedBlockchainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateNode")
         )
         input_: capo_managedblockchain.types.create_node_input.CreateNodeInput = {
@@ -602,7 +602,7 @@ class ManagedBlockchainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProposal")
         )
         input_: capo_managedblockchain.types.create_proposal_input.CreateProposalInput = {
@@ -660,7 +660,7 @@ class ManagedBlockchainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccessor")
         )
         input_: capo_managedblockchain.types.delete_accessor_input.DeleteAccessorInput = {
@@ -712,7 +712,7 @@ class ManagedBlockchainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMember")
         )
         input_: capo_managedblockchain.types.delete_member_input.DeleteMemberInput = {
@@ -769,7 +769,7 @@ class ManagedBlockchainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNode")
         )
         input_: capo_managedblockchain.types.delete_node_input.DeleteNodeInput = {
@@ -821,7 +821,7 @@ class ManagedBlockchainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccessor")
         )
         input_: capo_managedblockchain.types.get_accessor_input.GetAccessorInput = {
@@ -872,7 +872,7 @@ class ManagedBlockchainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMember")
         )
         input_: capo_managedblockchain.types.get_member_input.GetMemberInput = {
@@ -922,7 +922,7 @@ class ManagedBlockchainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetNetwork")
         )
         input_: capo_managedblockchain.types.get_network_input.GetNetworkInput = {
@@ -977,7 +977,7 @@ class ManagedBlockchainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetNode")
         )
         input_: capo_managedblockchain.types.get_node_input.GetNodeInput = {
@@ -1031,7 +1031,7 @@ class ManagedBlockchainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProposal")
         )
         input_: capo_managedblockchain.types.get_proposal_input.GetProposalInput = {
@@ -1090,7 +1090,7 @@ class ManagedBlockchainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccessors")
         )
         input_: capo_managedblockchain.types.list_accessors_input.ListAccessorsInput = {}
@@ -1180,7 +1180,7 @@ class ManagedBlockchainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInvitations")
         )
         input_: capo_managedblockchain.types.list_invitations_input.ListInvitationsInput = {}
@@ -1270,7 +1270,7 @@ class ManagedBlockchainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMembers")
         )
         input_: capo_managedblockchain.types.list_members_input.ListMembersInput = {
@@ -1376,7 +1376,7 @@ class ManagedBlockchainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNetworks")
         )
         input_: capo_managedblockchain.types.list_networks_input.ListNetworksInput = {}
@@ -1480,7 +1480,7 @@ class ManagedBlockchainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNodes")
         )
         input_: capo_managedblockchain.types.list_nodes_input.ListNodesInput = {
@@ -1577,7 +1577,7 @@ class ManagedBlockchainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProposals")
         )
         input_: capo_managedblockchain.types.list_proposals_input.ListProposalsInput = {
@@ -1665,7 +1665,7 @@ class ManagedBlockchainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProposalVotes")
         )
         input_: capo_managedblockchain.types.list_proposal_votes_input.ListProposalVotesInput = {
@@ -1746,7 +1746,7 @@ class ManagedBlockchainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_managedblockchain.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1796,7 +1796,7 @@ class ManagedBlockchainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectInvitation")
         )
         input_: capo_managedblockchain.types.reject_invitation_input.RejectInvitationInput = {
@@ -1847,7 +1847,7 @@ class ManagedBlockchainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_managedblockchain.types.tag_resource_request.TagResourceRequest = {
@@ -1898,7 +1898,7 @@ class ManagedBlockchainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_managedblockchain.types.untag_resource_request.UntagResourceRequest = {
@@ -1954,7 +1954,7 @@ class ManagedBlockchainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMember")
         )
         input_: capo_managedblockchain.types.update_member_input.UpdateMemberInput = {
@@ -2016,7 +2016,7 @@ class ManagedBlockchainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateNode")
         )
         input_: capo_managedblockchain.types.update_node_input.UpdateNodeInput = {
@@ -2077,7 +2077,7 @@ class ManagedBlockchainClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("VoteOnProposal")
         )
         input_: capo_managedblockchain.types.vote_on_proposal_input.VoteOnProposalInput = {

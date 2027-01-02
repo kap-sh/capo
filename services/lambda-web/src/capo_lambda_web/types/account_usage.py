@@ -9,7 +9,7 @@ class AccountUsage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountUsage:
+def _deserialize_json(data: dict) -> AccountUsage:
     out: AccountUsage = {}  # type: ignore[typeddict-item]
     if data.get("functionCount") is not None:
         out["function_count"] = data["functionCount"]

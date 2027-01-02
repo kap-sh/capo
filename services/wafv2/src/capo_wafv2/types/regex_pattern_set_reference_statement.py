@@ -27,18 +27,18 @@ class RegexPatternSetReferenceStatement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegexPatternSetReferenceStatement) -> dict:
+def _serialize_aws_json_1_1(value: RegexPatternSetReferenceStatement) -> dict:
     out: dict = {}
     out["ARN"] = value["arn"]
     import capo_wafv2.types.field_to_match
 
-    out["FieldToMatch"] = capo_wafv2.types.field_to_match.serialize_aws_json_1_1(
+    out["FieldToMatch"] = capo_wafv2.types.field_to_match._serialize_aws_json_1_1(
         value["field_to_match"]
     )
     import capo_wafv2.types.text_transformations
 
     out["TextTransformations"] = (
-        capo_wafv2.types.text_transformations.serialize_aws_json_1_1(
+        capo_wafv2.types.text_transformations._serialize_aws_json_1_1(
             value["text_transformations"]
         )
     )
@@ -46,14 +46,14 @@ def serialize_aws_json_1_1(value: RegexPatternSetReferenceStatement) -> dict:
         import capo_wafv2.types.pre_parse_text_transformations
 
         out["PreParseTextTransformations"] = (
-            capo_wafv2.types.pre_parse_text_transformations.serialize_aws_json_1_1(
+            capo_wafv2.types.pre_parse_text_transformations._serialize_aws_json_1_1(
                 value["pre_parse_text_transformations"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RegexPatternSetReferenceStatement:
+def _deserialize_aws_json_1_1(data: dict) -> RegexPatternSetReferenceStatement:
     out: RegexPatternSetReferenceStatement = {}  # type: ignore[typeddict-item]
     if data.get("ARN") is not None:
         out["arn"] = data["ARN"]
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> RegexPatternSetReferenceStatement:
         import capo_wafv2.types.field_to_match
 
         out["field_to_match"] = (
-            capo_wafv2.types.field_to_match.deserialize_aws_json_1_1(
+            capo_wafv2.types.field_to_match._deserialize_aws_json_1_1(
                 data["FieldToMatch"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> RegexPatternSetReferenceStatement:
         import capo_wafv2.types.text_transformations
 
         out["text_transformations"] = (
-            capo_wafv2.types.text_transformations.deserialize_aws_json_1_1(
+            capo_wafv2.types.text_transformations._deserialize_aws_json_1_1(
                 data["TextTransformations"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> RegexPatternSetReferenceStatement:
         import capo_wafv2.types.pre_parse_text_transformations
 
         out["pre_parse_text_transformations"] = (
-            capo_wafv2.types.pre_parse_text_transformations.deserialize_aws_json_1_1(
+            capo_wafv2.types.pre_parse_text_transformations._deserialize_aws_json_1_1(
                 data["PreParseTextTransformations"]
             )
         )

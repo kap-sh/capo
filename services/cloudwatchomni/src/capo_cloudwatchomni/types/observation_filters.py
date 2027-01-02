@@ -31,13 +31,13 @@ class ObservationFilters(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ObservationFilters) -> dict:
+def _serialize_cbor(value: ObservationFilters) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_cloudwatchomni.types.observation_status_list
 
         out["status"] = (
-            capo_cloudwatchomni.types.observation_status_list.serialize_cbor(
+            capo_cloudwatchomni.types.observation_status_list._serialize_cbor(
                 value["status"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_cbor(value: ObservationFilters) -> dict:
         import capo_cloudwatchomni.types.observation_severity_list
 
         out["severity"] = (
-            capo_cloudwatchomni.types.observation_severity_list.serialize_cbor(
+            capo_cloudwatchomni.types.observation_severity_list._serialize_cbor(
                 value["severity"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_cbor(value: ObservationFilters) -> dict:
         import capo_cloudwatchomni.types.intelligence_service_name_list
 
         out["services"] = (
-            capo_cloudwatchomni.types.intelligence_service_name_list.serialize_cbor(
+            capo_cloudwatchomni.types.intelligence_service_name_list._serialize_cbor(
                 value["services"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_cbor(value: ObservationFilters) -> dict:
         import capo_cloudwatchomni.types.intelligence_time_range
 
         out["timeRange"] = (
-            capo_cloudwatchomni.types.intelligence_time_range.serialize_cbor(
+            capo_cloudwatchomni.types.intelligence_time_range._serialize_cbor(
                 value["time_range"]
             )
         )

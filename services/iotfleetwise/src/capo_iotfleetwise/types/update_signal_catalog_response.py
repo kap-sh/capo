@@ -17,7 +17,7 @@ class UpdateSignalCatalogResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateSignalCatalogResponse:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateSignalCatalogResponse:
     out: UpdateSignalCatalogResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

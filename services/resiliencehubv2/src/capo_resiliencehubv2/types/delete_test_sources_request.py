@@ -22,14 +22,14 @@ class DeleteTestSourcesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteTestSourcesRequest) -> dict:
+def _serialize_json(value: DeleteTestSourcesRequest) -> dict:
     out: dict = {}
     out["testId"] = value["test_id"]
     out["serviceArn"] = value["service_arn"]
     import capo_resiliencehubv2.types.test_source_input_list
 
     out["testSources"] = (
-        capo_resiliencehubv2.types.test_source_input_list.serialize_json(
+        capo_resiliencehubv2.types.test_source_input_list._serialize_json(
             value["test_sources"]
         )
     )

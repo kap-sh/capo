@@ -8,6 +8,6 @@ class VoteOnProposalOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VoteOnProposalOutput:
+def _deserialize_json(data: dict) -> VoteOnProposalOutput:
     out: VoteOnProposalOutput = {}  # type: ignore[typeddict-item]
     return out

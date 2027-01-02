@@ -16,26 +16,26 @@ class SrtGroupSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SrtGroupSettings) -> dict:
+def _serialize_json(value: SrtGroupSettings) -> dict:
     out: dict = {}
     if "input_loss_action" in value:
         import capo_medialive.types.input_loss_action_for_udp_out
 
         out["inputLossAction"] = (
-            capo_medialive.types.input_loss_action_for_udp_out.serialize_json(
+            capo_medialive.types.input_loss_action_for_udp_out._serialize_json(
                 value["input_loss_action"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SrtGroupSettings:
+def _deserialize_json(data: dict) -> SrtGroupSettings:
     out: SrtGroupSettings = {}  # type: ignore[typeddict-item]
     if data.get("inputLossAction") is not None:
         import capo_medialive.types.input_loss_action_for_udp_out
 
         out["input_loss_action"] = (
-            capo_medialive.types.input_loss_action_for_udp_out.deserialize_json(
+            capo_medialive.types.input_loss_action_for_udp_out._deserialize_json(
                 data["inputLossAction"]
             )
         )

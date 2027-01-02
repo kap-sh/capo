@@ -20,7 +20,7 @@ class EnvironmentNetworkConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentNetworkConfigRequest) -> dict:
+def _serialize_json(value: EnvironmentNetworkConfigRequest) -> dict:
     out: dict = {}
     if "build_network_connector_arn" in value:
         out["BuildNetworkConnectorArn"] = value["build_network_connector_arn"]

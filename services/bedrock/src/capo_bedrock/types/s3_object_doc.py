@@ -14,13 +14,13 @@ class S3ObjectDoc(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3ObjectDoc) -> dict:
+def _serialize_json(value: S3ObjectDoc) -> dict:
     out: dict = {}
     out["uri"] = value["uri"]
     return out
 
 
-def deserialize_json(data: dict) -> S3ObjectDoc:
+def _deserialize_json(data: dict) -> S3ObjectDoc:
     out: S3ObjectDoc = {}  # type: ignore[typeddict-item]
     if data.get("uri") is not None:
         out["uri"] = data["uri"]

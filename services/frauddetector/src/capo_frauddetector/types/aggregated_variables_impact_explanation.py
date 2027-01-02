@@ -22,13 +22,13 @@ class AggregatedVariablesImpactExplanation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AggregatedVariablesImpactExplanation:
+def _deserialize_aws_json_1_1(data: dict) -> AggregatedVariablesImpactExplanation:
     out: AggregatedVariablesImpactExplanation = {}  # type: ignore[typeddict-item]
     if data.get("eventVariableNames") is not None:
         import capo_frauddetector.types.list_of_strings
 
         out["event_variable_names"] = (
-            capo_frauddetector.types.list_of_strings.deserialize_aws_json_1_1(
+            capo_frauddetector.types.list_of_strings._deserialize_aws_json_1_1(
                 data["eventVariableNames"]
             )
         )

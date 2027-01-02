@@ -40,7 +40,7 @@ FilterClause: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterClause) -> dict:
+def _serialize_json(value: FilterClause) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"FilterClause: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -48,14 +48,14 @@ def serialize_json(value: FilterClause) -> dict:
     elif "filter" in value:
         import capo_datazone.types.filter
 
-        return {"filter": capo_datazone.types.filter.serialize_json(value["filter"])}
+        return {"filter": capo_datazone.types.filter._serialize_json(value["filter"])}
     elif "and" in value:
         import capo_datazone.types.filter_list
 
-        return {"and": capo_datazone.types.filter_list.serialize_json(value["and"])}
+        return {"and": capo_datazone.types.filter_list._serialize_json(value["and"])}
     elif "or" in value:
         import capo_datazone.types.filter_list
 
-        return {"or": capo_datazone.types.filter_list.serialize_json(value["or"])}
+        return {"or": capo_datazone.types.filter_list._serialize_json(value["or"])}
     else:
         raise SerializationError("FilterClause: no variant present")

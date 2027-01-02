@@ -16,14 +16,14 @@ class ListProjectsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListProjectsResponse:
+def _deserialize_json(data: dict) -> ListProjectsResponse:
     out: ListProjectsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("items") is not None:
         import capo_codecatalyst.types.project_summaries
 
-        out["items"] = capo_codecatalyst.types.project_summaries.deserialize_json(
+        out["items"] = capo_codecatalyst.types.project_summaries._deserialize_json(
             data["items"]
         )
     return out

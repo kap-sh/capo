@@ -9,9 +9,9 @@ FreeTrialStatusValue: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FreeTrialStatusValue) -> str:
+def _serialize_json(value: FreeTrialStatusValue) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FreeTrialStatusValue:
+def _deserialize_json(data: str) -> FreeTrialStatusValue:
     return cast(FreeTrialStatusValue, data)

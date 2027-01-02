@@ -16,7 +16,7 @@ class MSTeamsBidirectionalConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MSTeamsBidirectionalConfiguration) -> dict:
+def _serialize_json(value: MSTeamsBidirectionalConfiguration) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     if "enabled" in value:
@@ -24,7 +24,7 @@ def serialize_json(value: MSTeamsBidirectionalConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MSTeamsBidirectionalConfiguration:
+def _deserialize_json(data: dict) -> MSTeamsBidirectionalConfiguration:
     out: MSTeamsBidirectionalConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]

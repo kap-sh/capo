@@ -14,7 +14,7 @@ class StartAccessRequestResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartAccessRequestResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartAccessRequestResponse:
     out: StartAccessRequestResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccessRequestId") is not None:
         out["access_request_id"] = data["AccessRequestId"]

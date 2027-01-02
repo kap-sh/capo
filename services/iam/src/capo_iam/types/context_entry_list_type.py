@@ -9,7 +9,7 @@ ContextEntryListType: TypeAlias = list["capo_iam.types.context_entry.ContextEntr
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ContextEntryListType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_iam.types.context_entry
@@ -18,12 +18,12 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_iam.types.context_entry.serialize_query(
+        capo_iam.types.context_entry._serialize_query(
             item, pairs, f"{prefix}.member.{n}"
         )
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: ContextEntryListType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_iam.types.context_entry
@@ -32,4 +32,4 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_iam.types.context_entry.serialize_query(item, pairs, f"{prefix}.{n}")
+        capo_iam.types.context_entry._serialize_query(item, pairs, f"{prefix}.{n}")

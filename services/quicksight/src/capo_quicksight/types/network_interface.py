@@ -29,7 +29,7 @@ class NetworkInterface(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkInterface:
+def _deserialize_json(data: dict) -> NetworkInterface:
     out: NetworkInterface = {}  # type: ignore[typeddict-item]
     if data.get("SubnetId") is not None:
         out["subnet_id"] = data["SubnetId"]
@@ -40,8 +40,10 @@ def deserialize_json(data: dict) -> NetworkInterface:
     if data.get("Status") is not None:
         import capo_quicksight.types.network_interface_status
 
-        out["status"] = capo_quicksight.types.network_interface_status.deserialize_json(
-            data["Status"]
+        out["status"] = (
+            capo_quicksight.types.network_interface_status._deserialize_json(
+                data["Status"]
+            )
         )
     if data.get("NetworkInterfaceId") is not None:
         out["network_interface_id"] = data["NetworkInterfaceId"]

@@ -19,7 +19,7 @@ class CreateChangeSetOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateChangeSetOutput:
+def _deserialize_query(el: Element) -> CreateChangeSetOutput:
     out: CreateChangeSetOutput = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:

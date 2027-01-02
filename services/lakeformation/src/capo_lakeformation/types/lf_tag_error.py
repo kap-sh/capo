@@ -17,18 +17,18 @@ class LFTagError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LFTagError:
+def _deserialize_json(data: dict) -> LFTagError:
     out: LFTagError = {}  # type: ignore[typeddict-item]
     if data.get("LFTag") is not None:
         import capo_lakeformation.types.lf_tag_pair
 
-        out["lf_tag"] = capo_lakeformation.types.lf_tag_pair.deserialize_json(
+        out["lf_tag"] = capo_lakeformation.types.lf_tag_pair._deserialize_json(
             data["LFTag"]
         )
     if data.get("Error") is not None:
         import capo_lakeformation.types.error_detail
 
-        out["error"] = capo_lakeformation.types.error_detail.deserialize_json(
+        out["error"] = capo_lakeformation.types.error_detail._deserialize_json(
             data["Error"]
         )
     return out

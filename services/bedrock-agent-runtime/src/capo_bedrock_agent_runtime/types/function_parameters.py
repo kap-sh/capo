@@ -11,7 +11,7 @@ FunctionParameters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FunctionParameters:
+def _deserialize_json(data: list) -> FunctionParameters:
     import capo_bedrock_agent_runtime.types.function_parameter
 
     out: FunctionParameters = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> FunctionParameters:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.function_parameter.deserialize_json(item)
+            capo_bedrock_agent_runtime.types.function_parameter._deserialize_json(item)
         )
     return out

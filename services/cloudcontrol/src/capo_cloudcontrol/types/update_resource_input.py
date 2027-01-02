@@ -31,7 +31,7 @@ class UpdateResourceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateResourceInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateResourceInput) -> dict:
     out: dict = {}
     out["TypeName"] = value["type_name"]
     if "type_version_id" in value:
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: UpdateResourceInput) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateResourceInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateResourceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "patch_document" in value:
         out["patch_document"] = "*** Sensitive Data Redacted ***"

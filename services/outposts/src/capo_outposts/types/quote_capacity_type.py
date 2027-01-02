@@ -10,9 +10,9 @@ QuoteCapacityType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuoteCapacityType) -> str:
+def _serialize_json(value: QuoteCapacityType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> QuoteCapacityType:
+def _deserialize_json(data: str) -> QuoteCapacityType:
     return cast(QuoteCapacityType, data)

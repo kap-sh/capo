@@ -19,16 +19,16 @@ class RelationPattern(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelationPattern) -> dict:
+def _serialize_json(value: RelationPattern) -> dict:
     out: dict = {}
     import capo_datazone.types.relation_type
 
-    out["relationType"] = capo_datazone.types.relation_type.serialize_json(
+    out["relationType"] = capo_datazone.types.relation_type._serialize_json(
         value["relation_type"]
     )
     import capo_datazone.types.relation_direction
 
-    out["relationDirection"] = capo_datazone.types.relation_direction.serialize_json(
+    out["relationDirection"] = capo_datazone.types.relation_direction._serialize_json(
         value["relation_direction"]
     )
     if "max_path_length" in value:

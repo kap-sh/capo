@@ -68,7 +68,7 @@ class Vp9Settings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Vp9Settings) -> dict:
+def _serialize_json(value: Vp9Settings) -> dict:
     out: dict = {}
     if "bitrate" in value:
         out["bitrate"] = value["bitrate"]
@@ -76,7 +76,7 @@ def serialize_json(value: Vp9Settings) -> dict:
         import capo_mediaconvert.types.vp9_framerate_control
 
         out["framerateControl"] = (
-            capo_mediaconvert.types.vp9_framerate_control.serialize_json(
+            capo_mediaconvert.types.vp9_framerate_control._serialize_json(
                 value["framerate_control"]
             )
         )
@@ -84,7 +84,7 @@ def serialize_json(value: Vp9Settings) -> dict:
         import capo_mediaconvert.types.vp9_framerate_conversion_algorithm
 
         out["framerateConversionAlgorithm"] = (
-            capo_mediaconvert.types.vp9_framerate_conversion_algorithm.serialize_json(
+            capo_mediaconvert.types.vp9_framerate_conversion_algorithm._serialize_json(
                 value["framerate_conversion_algorithm"]
             )
         )
@@ -109,7 +109,7 @@ def serialize_json(value: Vp9Settings) -> dict:
     if "par_control" in value:
         import capo_mediaconvert.types.vp9_par_control
 
-        out["parControl"] = capo_mediaconvert.types.vp9_par_control.serialize_json(
+        out["parControl"] = capo_mediaconvert.types.vp9_par_control._serialize_json(
             value["par_control"]
         )
     if "par_denominator" in value:
@@ -120,7 +120,7 @@ def serialize_json(value: Vp9Settings) -> dict:
         import capo_mediaconvert.types.vp9_quality_tuning_level
 
         out["qualityTuningLevel"] = (
-            capo_mediaconvert.types.vp9_quality_tuning_level.serialize_json(
+            capo_mediaconvert.types.vp9_quality_tuning_level._serialize_json(
                 value["quality_tuning_level"]
             )
         )
@@ -128,14 +128,14 @@ def serialize_json(value: Vp9Settings) -> dict:
         import capo_mediaconvert.types.vp9_rate_control_mode
 
         out["rateControlMode"] = (
-            capo_mediaconvert.types.vp9_rate_control_mode.serialize_json(
+            capo_mediaconvert.types.vp9_rate_control_mode._serialize_json(
                 value["rate_control_mode"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Vp9Settings:
+def _deserialize_json(data: dict) -> Vp9Settings:
     out: Vp9Settings = {}  # type: ignore[typeddict-item]
     if data.get("bitrate") is not None:
         out["bitrate"] = data["bitrate"]
@@ -143,7 +143,7 @@ def deserialize_json(data: dict) -> Vp9Settings:
         import capo_mediaconvert.types.vp9_framerate_control
 
         out["framerate_control"] = (
-            capo_mediaconvert.types.vp9_framerate_control.deserialize_json(
+            capo_mediaconvert.types.vp9_framerate_control._deserialize_json(
                 data["framerateControl"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_json(data: dict) -> Vp9Settings:
         import capo_mediaconvert.types.vp9_framerate_conversion_algorithm
 
         out["framerate_conversion_algorithm"] = (
-            capo_mediaconvert.types.vp9_framerate_conversion_algorithm.deserialize_json(
+            capo_mediaconvert.types.vp9_framerate_conversion_algorithm._deserialize_json(
                 data["framerateConversionAlgorithm"]
             )
         )
@@ -168,7 +168,7 @@ def deserialize_json(data: dict) -> Vp9Settings:
     if data.get("parControl") is not None:
         import capo_mediaconvert.types.vp9_par_control
 
-        out["par_control"] = capo_mediaconvert.types.vp9_par_control.deserialize_json(
+        out["par_control"] = capo_mediaconvert.types.vp9_par_control._deserialize_json(
             data["parControl"]
         )
     if data.get("parDenominator") is not None:
@@ -179,7 +179,7 @@ def deserialize_json(data: dict) -> Vp9Settings:
         import capo_mediaconvert.types.vp9_quality_tuning_level
 
         out["quality_tuning_level"] = (
-            capo_mediaconvert.types.vp9_quality_tuning_level.deserialize_json(
+            capo_mediaconvert.types.vp9_quality_tuning_level._deserialize_json(
                 data["qualityTuningLevel"]
             )
         )
@@ -187,7 +187,7 @@ def deserialize_json(data: dict) -> Vp9Settings:
         import capo_mediaconvert.types.vp9_rate_control_mode
 
         out["rate_control_mode"] = (
-            capo_mediaconvert.types.vp9_rate_control_mode.deserialize_json(
+            capo_mediaconvert.types.vp9_rate_control_mode._deserialize_json(
                 data["rateControlMode"]
             )
         )

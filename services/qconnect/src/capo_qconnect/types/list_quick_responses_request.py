@@ -20,6 +20,6 @@ class ListQuickResponsesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListQuickResponsesRequest) -> dict:
+def _serialize_json(value: ListQuickResponsesRequest) -> dict:
     out: dict = {}
     return out

@@ -17,7 +17,7 @@ class GuardrailImageCoverage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailImageCoverage:
+def _deserialize_json(data: dict) -> GuardrailImageCoverage:
     out: GuardrailImageCoverage = {}  # type: ignore[typeddict-item]
     if data.get("guarded") is not None:
         out["guarded"] = data["guarded"]

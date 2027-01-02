@@ -16,7 +16,7 @@ class UpdateHITTypeOfHITRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateHITTypeOfHITRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateHITTypeOfHITRequest) -> dict:
     out: dict = {}
     out["HITId"] = value["hit_id"]
     out["HITTypeId"] = value["hit_type_id"]

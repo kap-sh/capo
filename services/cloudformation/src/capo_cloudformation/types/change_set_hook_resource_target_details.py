@@ -26,7 +26,7 @@ class ChangeSetHookResourceTargetDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ChangeSetHookResourceTargetDetails:
+def _deserialize_query(el: Element) -> ChangeSetHookResourceTargetDetails:
     out: ChangeSetHookResourceTargetDetails = {}  # type: ignore[typeddict-item]
     child_logical_resource_id = el.find("LogicalResourceId")
     if child_logical_resource_id is not None:
@@ -39,7 +39,7 @@ def deserialize_query(el: Element) -> ChangeSetHookResourceTargetDetails:
         import capo_cloudformation.types.change_action
 
         out["resource_action"] = (
-            capo_cloudformation.types.change_action.deserialize_query(
+            capo_cloudformation.types.change_action._deserialize_query(
                 child_resource_action
             )
         )

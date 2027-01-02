@@ -9,9 +9,9 @@ ProvisionedResourceCleanupSetting: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProvisionedResourceCleanupSetting) -> str:
+def _serialize_json(value: ProvisionedResourceCleanupSetting) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ProvisionedResourceCleanupSetting:
+def _deserialize_json(data: str) -> ProvisionedResourceCleanupSetting:
     return cast(ProvisionedResourceCleanupSetting, data)

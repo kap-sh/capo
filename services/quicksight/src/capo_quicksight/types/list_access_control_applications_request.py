@@ -24,6 +24,6 @@ class ListAccessControlApplicationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAccessControlApplicationsRequest) -> dict:
+def _serialize_json(value: ListAccessControlApplicationsRequest) -> dict:
     out: dict = {}
     return out

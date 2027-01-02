@@ -31,18 +31,18 @@ class SchemaDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchemaDefinition) -> dict:
+def _serialize_json(value: SchemaDefinition) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.schema_type
 
-    out["type"] = capo_bedrock_agentcore_control.types.schema_type.serialize_json(
+    out["type"] = capo_bedrock_agentcore_control.types.schema_type._serialize_json(
         value["type"]
     )
     if "properties" in value:
         import capo_bedrock_agentcore_control.types.schema_properties
 
         out["properties"] = (
-            capo_bedrock_agentcore_control.types.schema_properties.serialize_json(
+            capo_bedrock_agentcore_control.types.schema_properties._serialize_json(
                 value["properties"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: SchemaDefinition) -> dict:
         import capo_bedrock_agentcore_control.types.required_properties
 
         out["required"] = (
-            capo_bedrock_agentcore_control.types.required_properties.serialize_json(
+            capo_bedrock_agentcore_control.types.required_properties._serialize_json(
                 value["required"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: SchemaDefinition) -> dict:
         import capo_bedrock_agentcore_control.types.schema_definition
 
         out["items"] = (
-            capo_bedrock_agentcore_control.types.schema_definition.serialize_json(
+            capo_bedrock_agentcore_control.types.schema_definition._serialize_json(
                 value["items"]
             )
         )
@@ -67,13 +67,15 @@ def serialize_json(value: SchemaDefinition) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SchemaDefinition:
+def _deserialize_json(data: dict) -> SchemaDefinition:
     out: SchemaDefinition = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_agentcore_control.types.schema_type
 
-        out["type"] = capo_bedrock_agentcore_control.types.schema_type.deserialize_json(
-            data["type"]
+        out["type"] = (
+            capo_bedrock_agentcore_control.types.schema_type._deserialize_json(
+                data["type"]
+            )
         )
     else:
         import typing
@@ -85,7 +87,7 @@ def deserialize_json(data: dict) -> SchemaDefinition:
         import capo_bedrock_agentcore_control.types.schema_properties
 
         out["properties"] = (
-            capo_bedrock_agentcore_control.types.schema_properties.deserialize_json(
+            capo_bedrock_agentcore_control.types.schema_properties._deserialize_json(
                 data["properties"]
             )
         )
@@ -93,7 +95,7 @@ def deserialize_json(data: dict) -> SchemaDefinition:
         import capo_bedrock_agentcore_control.types.required_properties
 
         out["required"] = (
-            capo_bedrock_agentcore_control.types.required_properties.deserialize_json(
+            capo_bedrock_agentcore_control.types.required_properties._deserialize_json(
                 data["required"]
             )
         )
@@ -101,7 +103,7 @@ def deserialize_json(data: dict) -> SchemaDefinition:
         import capo_bedrock_agentcore_control.types.schema_definition
 
         out["items"] = (
-            capo_bedrock_agentcore_control.types.schema_definition.deserialize_json(
+            capo_bedrock_agentcore_control.types.schema_definition._deserialize_json(
                 data["items"]
             )
         )

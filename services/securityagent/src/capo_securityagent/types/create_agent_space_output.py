@@ -41,7 +41,7 @@ class CreateAgentSpaceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAgentSpaceOutput:
+def _deserialize_json(data: dict) -> CreateAgentSpaceOutput:
     out: CreateAgentSpaceOutput = {}  # type: ignore[typeddict-item]
     if data.get("agentSpaceId") is not None:
         out["agent_space_id"] = data["agentSpaceId"]
@@ -56,14 +56,14 @@ def deserialize_json(data: dict) -> CreateAgentSpaceOutput:
     if data.get("awsResources") is not None:
         import capo_securityagent.types.aws_resources
 
-        out["aws_resources"] = capo_securityagent.types.aws_resources.deserialize_json(
+        out["aws_resources"] = capo_securityagent.types.aws_resources._deserialize_json(
             data["awsResources"]
         )
     if data.get("targetDomainIds") is not None:
         import capo_securityagent.types.target_domain_id_list
 
         out["target_domain_ids"] = (
-            capo_securityagent.types.target_domain_id_list.deserialize_json(
+            capo_securityagent.types.target_domain_id_list._deserialize_json(
                 data["targetDomainIds"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> CreateAgentSpaceOutput:
         import capo_securityagent.types.code_review_settings
 
         out["code_review_settings"] = (
-            capo_securityagent.types.code_review_settings.deserialize_json(
+            capo_securityagent.types.code_review_settings._deserialize_json(
                 data["codeReviewSettings"]
             )
         )

@@ -11,7 +11,7 @@ BatchCreateCampaignAssetResults: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> BatchCreateCampaignAssetResults:
+def _deserialize_cbor(data: list) -> BatchCreateCampaignAssetResults:
     import capo_partnercentral_marketing.types.batch_create_campaign_asset_result
 
     out: BatchCreateCampaignAssetResults = []
@@ -19,7 +19,7 @@ def deserialize_cbor(data: list) -> BatchCreateCampaignAssetResults:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_marketing.types.batch_create_campaign_asset_result.deserialize_cbor(
+            capo_partnercentral_marketing.types.batch_create_campaign_asset_result._deserialize_cbor(
                 item
             )
         )

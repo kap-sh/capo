@@ -21,7 +21,7 @@ class ProductionVariantServerlessUpdateConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProductionVariantServerlessUpdateConfig) -> dict:
+def _serialize_aws_json_1_1(value: ProductionVariantServerlessUpdateConfig) -> dict:
     out: dict = {}
     if "max_concurrency" in value:
         out["MaxConcurrency"] = value["max_concurrency"]

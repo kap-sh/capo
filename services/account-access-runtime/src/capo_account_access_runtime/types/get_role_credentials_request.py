@@ -26,6 +26,6 @@ class GetRoleCredentialsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRoleCredentialsRequest) -> dict:
+def _serialize_json(value: GetRoleCredentialsRequest) -> dict:
     out: dict = {}
     return out

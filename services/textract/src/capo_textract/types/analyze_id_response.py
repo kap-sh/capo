@@ -23,13 +23,13 @@ class AnalyzeIDResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AnalyzeIDResponse:
+def _deserialize_aws_json_1_1(data: dict) -> AnalyzeIDResponse:
     out: AnalyzeIDResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityDocuments") is not None:
         import capo_textract.types.identity_document_list
 
         out["identity_documents"] = (
-            capo_textract.types.identity_document_list.deserialize_aws_json_1_1(
+            capo_textract.types.identity_document_list._deserialize_aws_json_1_1(
                 data["IdentityDocuments"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> AnalyzeIDResponse:
         import capo_textract.types.document_metadata
 
         out["document_metadata"] = (
-            capo_textract.types.document_metadata.deserialize_aws_json_1_1(
+            capo_textract.types.document_metadata._deserialize_aws_json_1_1(
                 data["DocumentMetadata"]
             )
         )
@@ -47,13 +47,13 @@ def deserialize_aws_json_1_1(data: dict) -> AnalyzeIDResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AnalyzeIDResponse:
+def _deserialize_cbor(data: dict) -> AnalyzeIDResponse:
     out: AnalyzeIDResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityDocuments") is not None:
         import capo_textract.types.identity_document_list
 
         out["identity_documents"] = (
-            capo_textract.types.identity_document_list.deserialize_cbor(
+            capo_textract.types.identity_document_list._deserialize_cbor(
                 data["IdentityDocuments"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_cbor(data: dict) -> AnalyzeIDResponse:
         import capo_textract.types.document_metadata
 
         out["document_metadata"] = (
-            capo_textract.types.document_metadata.deserialize_cbor(
+            capo_textract.types.document_metadata._deserialize_cbor(
                 data["DocumentMetadata"]
             )
         )

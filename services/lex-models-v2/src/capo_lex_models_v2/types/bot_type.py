@@ -9,9 +9,9 @@ BotType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BotType) -> str:
+def _serialize_json(value: BotType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BotType:
+def _deserialize_json(data: str) -> BotType:
     return cast(BotType, data)

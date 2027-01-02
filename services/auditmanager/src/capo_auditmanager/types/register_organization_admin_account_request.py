@@ -14,7 +14,7 @@ class RegisterOrganizationAdminAccountRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterOrganizationAdminAccountRequest) -> dict:
+def _serialize_json(value: RegisterOrganizationAdminAccountRequest) -> dict:
     out: dict = {}
     out["adminAccountId"] = value["admin_account_id"]
     return out

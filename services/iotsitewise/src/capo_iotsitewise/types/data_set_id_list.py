@@ -9,5 +9,5 @@ DataSetIdList: TypeAlias = list["capo_iotsitewise.types.dataset_id.DatasetId"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetIdList) -> list:
+def _serialize_json(value: DataSetIdList) -> list:
     return list(value)

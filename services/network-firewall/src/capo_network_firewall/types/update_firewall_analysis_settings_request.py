@@ -28,13 +28,13 @@ class UpdateFirewallAnalysisSettingsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateFirewallAnalysisSettingsRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateFirewallAnalysisSettingsRequest) -> dict:
     out: dict = {}
     if "enabled_analysis_types" in value:
         import capo_network_firewall.types.enabled_analysis_types
 
         out["EnabledAnalysisTypes"] = (
-            capo_network_firewall.types.enabled_analysis_types.serialize_aws_json_1_0(
+            capo_network_firewall.types.enabled_analysis_types._serialize_aws_json_1_0(
                 value["enabled_analysis_types"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_0(value: UpdateFirewallAnalysisSettingsRequest) -> dict
         import capo_network_firewall.types.firewall_type
 
         out["FirewallType"] = (
-            capo_network_firewall.types.firewall_type.serialize_aws_json_1_0(
+            capo_network_firewall.types.firewall_type._serialize_aws_json_1_0(
                 value["firewall_type"]
             )
         )
@@ -56,13 +56,13 @@ def serialize_aws_json_1_0(value: UpdateFirewallAnalysisSettingsRequest) -> dict
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateFirewallAnalysisSettingsRequest) -> dict:
+def _serialize_cbor(value: UpdateFirewallAnalysisSettingsRequest) -> dict:
     out: dict = {}
     if "enabled_analysis_types" in value:
         import capo_network_firewall.types.enabled_analysis_types
 
         out["EnabledAnalysisTypes"] = (
-            capo_network_firewall.types.enabled_analysis_types.serialize_cbor(
+            capo_network_firewall.types.enabled_analysis_types._serialize_cbor(
                 value["enabled_analysis_types"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_cbor(value: UpdateFirewallAnalysisSettingsRequest) -> dict:
     if "firewall_type" in value:
         import capo_network_firewall.types.firewall_type
 
-        out["FirewallType"] = capo_network_firewall.types.firewall_type.serialize_cbor(
+        out["FirewallType"] = capo_network_firewall.types.firewall_type._serialize_cbor(
             value["firewall_type"]
         )
     return out

@@ -20,13 +20,13 @@ class StartServiceSoftwareUpdateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartServiceSoftwareUpdateRequest) -> dict:
+def _serialize_json(value: StartServiceSoftwareUpdateRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     if "schedule_at" in value:
         import capo_opensearch.types.schedule_at
 
-        out["ScheduleAt"] = capo_opensearch.types.schedule_at.serialize_json(
+        out["ScheduleAt"] = capo_opensearch.types.schedule_at._serialize_json(
             value["schedule_at"]
         )
     if "desired_start_time" in value:

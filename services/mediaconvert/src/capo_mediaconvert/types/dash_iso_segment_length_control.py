@@ -11,9 +11,9 @@ DashIsoSegmentLengthControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashIsoSegmentLengthControl) -> str:
+def _serialize_json(value: DashIsoSegmentLengthControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DashIsoSegmentLengthControl:
+def _deserialize_json(data: str) -> DashIsoSegmentLengthControl:
     return cast(DashIsoSegmentLengthControl, data)

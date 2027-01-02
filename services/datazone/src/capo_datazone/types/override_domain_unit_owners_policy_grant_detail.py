@@ -9,14 +9,14 @@ class OverrideDomainUnitOwnersPolicyGrantDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OverrideDomainUnitOwnersPolicyGrantDetail) -> dict:
+def _serialize_json(value: OverrideDomainUnitOwnersPolicyGrantDetail) -> dict:
     out: dict = {}
     if "include_child_domain_units" in value:
         out["includeChildDomainUnits"] = value["include_child_domain_units"]
     return out
 
 
-def deserialize_json(data: dict) -> OverrideDomainUnitOwnersPolicyGrantDetail:
+def _deserialize_json(data: dict) -> OverrideDomainUnitOwnersPolicyGrantDetail:
     out: OverrideDomainUnitOwnersPolicyGrantDetail = {}  # type: ignore[typeddict-item]
     if data.get("includeChildDomainUnits") is not None:
         out["include_child_domain_units"] = data["includeChildDomainUnits"]

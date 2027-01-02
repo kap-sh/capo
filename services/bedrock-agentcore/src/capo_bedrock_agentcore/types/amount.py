@@ -17,18 +17,18 @@ class Amount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Amount) -> dict:
+def _serialize_json(value: Amount) -> dict:
     out: dict = {}
     out["value"] = value["value"]
     import capo_bedrock_agentcore.types.currency
 
-    out["currency"] = capo_bedrock_agentcore.types.currency.serialize_json(
+    out["currency"] = capo_bedrock_agentcore.types.currency._serialize_json(
         value["currency"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> Amount:
+def _deserialize_json(data: dict) -> Amount:
     out: Amount = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> Amount:
     if data.get("currency") is not None:
         import capo_bedrock_agentcore.types.currency
 
-        out["currency"] = capo_bedrock_agentcore.types.currency.deserialize_json(
+        out["currency"] = capo_bedrock_agentcore.types.currency._deserialize_json(
             data["currency"]
         )
     else:

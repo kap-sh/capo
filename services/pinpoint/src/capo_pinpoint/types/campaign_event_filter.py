@@ -17,35 +17,35 @@ class CampaignEventFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CampaignEventFilter) -> dict:
+def _serialize_json(value: CampaignEventFilter) -> dict:
     out: dict = {}
     if "dimensions" in value:
         import capo_pinpoint.types.event_dimensions
 
-        out["Dimensions"] = capo_pinpoint.types.event_dimensions.serialize_json(
+        out["Dimensions"] = capo_pinpoint.types.event_dimensions._serialize_json(
             value["dimensions"]
         )
     if "filter_type" in value:
         import capo_pinpoint.types.filter_type
 
-        out["FilterType"] = capo_pinpoint.types.filter_type.serialize_json(
+        out["FilterType"] = capo_pinpoint.types.filter_type._serialize_json(
             value["filter_type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CampaignEventFilter:
+def _deserialize_json(data: dict) -> CampaignEventFilter:
     out: CampaignEventFilter = {}  # type: ignore[typeddict-item]
     if data.get("Dimensions") is not None:
         import capo_pinpoint.types.event_dimensions
 
-        out["dimensions"] = capo_pinpoint.types.event_dimensions.deserialize_json(
+        out["dimensions"] = capo_pinpoint.types.event_dimensions._deserialize_json(
             data["Dimensions"]
         )
     if data.get("FilterType") is not None:
         import capo_pinpoint.types.filter_type
 
-        out["filter_type"] = capo_pinpoint.types.filter_type.deserialize_json(
+        out["filter_type"] = capo_pinpoint.types.filter_type._deserialize_json(
             data["FilterType"]
         )
     return out

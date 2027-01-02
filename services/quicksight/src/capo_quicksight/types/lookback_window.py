@@ -20,19 +20,19 @@ class LookbackWindow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LookbackWindow) -> dict:
+def _serialize_json(value: LookbackWindow) -> dict:
     out: dict = {}
     out["ColumnName"] = value["column_name"]
     out["Size"] = value["size"]
     import capo_quicksight.types.lookback_window_size_unit
 
-    out["SizeUnit"] = capo_quicksight.types.lookback_window_size_unit.serialize_json(
+    out["SizeUnit"] = capo_quicksight.types.lookback_window_size_unit._serialize_json(
         value["size_unit"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> LookbackWindow:
+def _deserialize_json(data: dict) -> LookbackWindow:
     out: LookbackWindow = {}  # type: ignore[typeddict-item]
     if data.get("ColumnName") is not None:
         out["column_name"] = data["ColumnName"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> LookbackWindow:
         import capo_quicksight.types.lookback_window_size_unit
 
         out["size_unit"] = (
-            capo_quicksight.types.lookback_window_size_unit.deserialize_json(
+            capo_quicksight.types.lookback_window_size_unit._deserialize_json(
                 data["SizeUnit"]
             )
         )

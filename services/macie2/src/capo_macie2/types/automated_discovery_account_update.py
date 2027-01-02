@@ -19,7 +19,7 @@ class AutomatedDiscoveryAccountUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedDiscoveryAccountUpdate) -> dict:
+def _serialize_json(value: AutomatedDiscoveryAccountUpdate) -> dict:
     out: dict = {}
     if "account_id" in value:
         out["accountId"] = value["account_id"]
@@ -27,7 +27,7 @@ def serialize_json(value: AutomatedDiscoveryAccountUpdate) -> dict:
         import capo_macie2.types.automated_discovery_account_status
 
         out["status"] = (
-            capo_macie2.types.automated_discovery_account_status.serialize_json(
+            capo_macie2.types.automated_discovery_account_status._serialize_json(
                 value["status"]
             )
         )

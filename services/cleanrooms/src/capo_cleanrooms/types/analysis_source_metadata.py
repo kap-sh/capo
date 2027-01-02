@@ -21,12 +21,12 @@ AnalysisSourceMetadata: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnalysisSourceMetadata:
+def _deserialize_json(data: dict) -> AnalysisSourceMetadata:
     if data.get("artifacts") is not None:
         import capo_cleanrooms.types.analysis_template_artifact_metadata
 
         return {
-            "artifacts": capo_cleanrooms.types.analysis_template_artifact_metadata.deserialize_json(
+            "artifacts": capo_cleanrooms.types.analysis_template_artifact_metadata._deserialize_json(
                 data["artifacts"]
             )
         }

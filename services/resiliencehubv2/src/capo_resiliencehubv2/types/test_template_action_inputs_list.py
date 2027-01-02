@@ -11,12 +11,12 @@ TestTemplateActionInputsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestTemplateActionInputsList) -> list:
+def _serialize_json(value: TestTemplateActionInputsList) -> list:
     import capo_resiliencehubv2.types.test_template_action_input
 
     out: list = []
     for item in value:
         out.append(
-            capo_resiliencehubv2.types.test_template_action_input.serialize_json(item)
+            capo_resiliencehubv2.types.test_template_action_input._serialize_json(item)
         )
     return out

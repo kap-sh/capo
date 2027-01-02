@@ -20,7 +20,7 @@ class DefaultEbsStorageSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DefaultEbsStorageSettings) -> dict:
+def _serialize_aws_json_1_1(value: DefaultEbsStorageSettings) -> dict:
     out: dict = {}
     if "default_ebs_volume_size_in_gb" in value:
         out["DefaultEbsVolumeSizeInGb"] = value["default_ebs_volume_size_in_gb"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: DefaultEbsStorageSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DefaultEbsStorageSettings:
+def _deserialize_aws_json_1_1(data: dict) -> DefaultEbsStorageSettings:
     out: DefaultEbsStorageSettings = {}  # type: ignore[typeddict-item]
     if data.get("DefaultEbsVolumeSizeInGb") is not None:
         out["default_ebs_volume_size_in_gb"] = data["DefaultEbsVolumeSizeInGb"]

@@ -10,9 +10,9 @@ AudioNormalizationPeakCalculation: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioNormalizationPeakCalculation) -> str:
+def _serialize_json(value: AudioNormalizationPeakCalculation) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AudioNormalizationPeakCalculation:
+def _deserialize_json(data: str) -> AudioNormalizationPeakCalculation:
     return cast(AudioNormalizationPeakCalculation, data)

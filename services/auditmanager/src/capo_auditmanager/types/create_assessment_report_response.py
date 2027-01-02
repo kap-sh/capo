@@ -16,26 +16,26 @@ class CreateAssessmentReportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAssessmentReportResponse:
+def _deserialize_json(data: dict) -> CreateAssessmentReportResponse:
     out: CreateAssessmentReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("assessmentReport") is not None:
         import capo_auditmanager.types.assessment_report
 
         out["assessment_report"] = (
-            capo_auditmanager.types.assessment_report.deserialize_json(
+            capo_auditmanager.types.assessment_report._deserialize_json(
                 data["assessmentReport"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateAssessmentReportResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAssessmentReportResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "assessment_report" in value:
         import capo_auditmanager.types.assessment_report
 
         out["assessment_report"] = (
-            capo_auditmanager.types.assessment_report.redact_sensitive(
+            capo_auditmanager.types.assessment_report._redact_sensitive(
                 value["assessment_report"]
             )
         )

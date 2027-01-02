@@ -38,15 +38,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ImportConflictException":
-            raise capo_dynamodb.errors.import_conflict_exception.ImportConflictException.from_aws_json_1_0(
+            raise capo_dynamodb.errors.import_conflict_exception.ImportConflictException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_dynamodb.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_0(
+            raise capo_dynamodb.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ResourceInUseException":
-            raise capo_dynamodb.errors.resource_in_use_exception.ResourceInUseException.from_aws_json_1_0(
+            raise capo_dynamodb.errors.resource_in_use_exception.ResourceInUseException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_dynamodb.types.import_table_output.ImportTableOutput:
     out: capo_dynamodb.types.import_table_output.ImportTableOutput = (
-        capo_dynamodb.types.import_table_output.deserialize_aws_json_1_0(
+        capo_dynamodb.types.import_table_output._deserialize_aws_json_1_0(
             json.loads(response.read() or b"{}")
         )
     )
@@ -68,7 +68,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_dynamodb.types.import_table_output.ImportTableOutput:
     out: capo_dynamodb.types.import_table_output.ImportTableOutput = (
-        capo_dynamodb.types.import_table_output.deserialize_aws_json_1_0(
+        capo_dynamodb.types.import_table_output._deserialize_aws_json_1_0(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -125,7 +125,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "DynamoDB_20120810.ImportTable"
     body: bytes | None = json.dumps(
-        capo_dynamodb.types.import_table_input.serialize_aws_json_1_0(input_),
+        capo_dynamodb.types.import_table_input._serialize_aws_json_1_0(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.0"

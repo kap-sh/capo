@@ -17,12 +17,12 @@ class GetBundlesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetBundlesResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetBundlesResult:
     out: GetBundlesResult = {}  # type: ignore[typeddict-item]
     if data.get("bundles") is not None:
         import capo_lightsail.types.bundle_list
 
-        out["bundles"] = capo_lightsail.types.bundle_list.deserialize_aws_json_1_1(
+        out["bundles"] = capo_lightsail.types.bundle_list._deserialize_aws_json_1_1(
             data["bundles"]
         )
     if data.get("nextPageToken") is not None:

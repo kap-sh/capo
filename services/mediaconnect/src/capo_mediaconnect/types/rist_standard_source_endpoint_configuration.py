@@ -11,14 +11,14 @@ class RistStandardSourceEndpointConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RistStandardSourceEndpointConfiguration) -> dict:
+def _serialize_json(value: RistStandardSourceEndpointConfiguration) -> dict:
     out: dict = {}
     out["destinationIngestPort"] = value["destination_ingest_port"]
     out["recoveryLatencyMilliseconds"] = value["recovery_latency_milliseconds"]
     return out
 
 
-def deserialize_json(data: dict) -> RistStandardSourceEndpointConfiguration:
+def _deserialize_json(data: dict) -> RistStandardSourceEndpointConfiguration:
     out: RistStandardSourceEndpointConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("destinationIngestPort") is not None:
         out["destination_ingest_port"] = data["destinationIngestPort"]

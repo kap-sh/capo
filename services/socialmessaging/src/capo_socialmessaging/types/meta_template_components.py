@@ -7,5 +7,5 @@ MetaTemplateComponents: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetaTemplateComponents) -> str:
+def _serialize_json(value: MetaTemplateComponents) -> str:
     return base64.b64encode(value).decode("ascii")

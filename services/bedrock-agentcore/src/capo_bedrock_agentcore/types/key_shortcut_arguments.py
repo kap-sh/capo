@@ -14,9 +14,9 @@ class KeyShortcutArguments(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KeyShortcutArguments) -> dict:
+def _serialize_json(value: KeyShortcutArguments) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.key_list
 
-    out["keys"] = capo_bedrock_agentcore.types.key_list.serialize_json(value["keys"])
+    out["keys"] = capo_bedrock_agentcore.types.key_list._serialize_json(value["keys"])
     return out
